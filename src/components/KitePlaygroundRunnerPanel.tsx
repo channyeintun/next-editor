@@ -276,11 +276,10 @@ function KitePlaygroundRunnerPanel() {
   );
 
   useEffect(() => {
-    // `.kite` files are highlighted with Monaco's `rust` grammar (see
-    // languageForPath) — there is no Kite grammar, and Rust is much the closest
-    // fit. Only one runner panel is ever mounted, so registering the same
-    // language id here and in the Rust panel never collides.
-    const disposable = monaco.languages.registerDocumentFormattingEditProvider("rust", {
+    // `.kite` files carry the first-party `kite` language id registered by
+    // monaco/kiteLanguage.ts. This used to register against `rust`, because
+    // that is the grammar Kite borrowed before it had one of its own.
+    const disposable = monaco.languages.registerDocumentFormattingEditProvider("kite", {
       displayName: "kitec fmt (Kite)",
       provideDocumentFormattingEdits: provideKiteFormattingEdits,
     });
@@ -289,7 +288,7 @@ function KitePlaygroundRunnerPanel() {
 
   const handleFormat = async () => {
     const editor = editorRef.current;
-    if (editor?.getModel()?.getLanguageId() === "rust") {
+    if (editor?.getModel()?.getLanguageId() === "kite") {
       const action = editor.getAction("editor.action.formatDocument");
       if (action) {
         await action.run();
