@@ -162,6 +162,80 @@ for `MODAL_PROXY_TOKEN_ID`, and the `ws-...` value for
 For local development, put the same names in `infra/.dev.vars`, which is
 gitignored, and run both servers with `bun run dev:all`.
 
+### Switch Modal workspaces
+
+Changing the active Modal profile only changes the CLI. The production Worker
+continues using its existing URL and proxy credentials until its secrets are
+updated. A workspace switch does not require changing the D1 feature flag.
+
+1. Select the destination profile and verify its workspace and deployment:
+
+   ```sh
+   modal profile list
+   modal profile activate sre-course
+   modal profile current
+   modal app list --json
+   modal app history next-editor-voxcpm2 --json
+   ```
+
+   Replace `sre-course` with the destination profile when switching elsewhere.
+   Check the app's deployment history against the intended code revision; an
+   existing deployment is not necessarily current. If needed, deploy the
+   intended revision using the command in section 1. Make sure the CLI's
+   environment is the one containing the deployment.
+
+2. Obtain the destination's `jobs` URL from its Modal deployment. For
+   `sre-course`, it is
+   `https://sre-course--next-editor-voxcpm2-jobs.modal.run`. Create a proxy
+   token in that workspace and, if RBAC is enabled, allow it in the deployment
+   environment as described in section 1. The token secret is shown only once;
+   never commit it, put it in shell history, or share it in logs.
+
+3. Update all three production secrets together so the Worker cannot receive a
+   URL and token pair from different workspaces. In the same shell, create a
+   private temporary JSON file and open it in your editor:
+
+   ```sh
+   TOKEN_FILE=$(mktemp -t voxcpm2-secrets)
+   chmod 600 "$TOKEN_FILE"
+   "${EDITOR:-vi}" "$TOKEN_FILE"
+   ```
+
+   Enter the destination values, replacing the placeholders:
+
+   ```json
+   {
+     "VOXCPM2_MODAL_JOBS_URL": "https://WORKSPACE--next-editor-voxcpm2-jobs.modal.run",
+     "MODAL_PROXY_TOKEN_ID": "wk-REPLACE_ME",
+     "MODAL_PROXY_TOKEN_SECRET": "ws-REPLACE_ME"
+   }
+   ```
+
+   Save the file, then apply it and remove the temporary copy:
+
+   ```sh
+   bunx wrangler secret bulk "$TOKEN_FILE" --config infra/wrangler.toml
+   rm -f "$TOKEN_FILE"
+   ```
+
+   Check that Wrangler reports success. If it fails, do not assume the Worker
+   was switched; resolve the error and retry with a valid token. Remove the
+   temporary file when finished, including after a failure. `secret list` shows
+   names, not values, so it cannot prove which workspace the Worker uses.
+
+4. Render an uncached Burmese dialog in Studio with a reference recording to
+   verify the complete Worker-to-Modal path. An authenticated request reaching
+   the jobs app alone does not verify GPU synthesis. Update `infra/.dev.vars`
+   separately if local development should use the new workspace too.
+
+Keep the previous deployment and credentials until the new path works if a
+rollback is needed. Rolling back requires restoring the previous jobs URL and
+matching proxy token pair together; switching the Modal CLI profile alone does
+not roll back production. A token's secret cannot be retrieved again, so create
+a new token in that workspace if the old secret is unavailable. The legacy
+`VOXCPM2_MODAL_ENDPOINT` is separate and is still needed for a Worker rollback
+to the old synchronous endpoint.
+
 ## 3. Apply the D1 migration
 
 Apply migrations before enabling anyone:
