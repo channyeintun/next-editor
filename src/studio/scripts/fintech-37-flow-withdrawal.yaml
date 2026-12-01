@@ -642,7 +642,7 @@ scenes:
   - id: hook
     chapter: Flow ၁၊ crypto withdrawal
     narration: >-
-      ငွေ system ထဲကနေ အပြင်ကို ထွက်သွားတဲ့ crypto withdrawal က end-to-end flow သုံးခုထဲမှာ အဆင့် အများဆုံးပါ။
+      money system ထဲကနေ အပြင်ကို ထွက်သွားတဲ့ crypto withdrawal က end-to-end flow သုံးခုထဲမှာ အဆင့် အများဆုံးပါ။
       chain က confirm လုပ်ပြီးရင် ပို့လိုက်တဲ့ ETH ကို ပြန်ယူလို့ မရတော့လို့ပါ။ [[mark:pt-flow0]] ဒါကြောင့်
       ပြန်မရတဲ့ အဆင့်ကို မရောက်ခင် ကျန်တဲ့ အရာအားလုံး ပြင်ဆင်ပြီးသား ဖြစ်နေရပါမယ်။
       [[mark:sc-user]] user တစ်ယောက်က ETH သုည ဒသမ ငါး ကို အပြင်က address တစ်ခုဆီ ထုတ်မယ်

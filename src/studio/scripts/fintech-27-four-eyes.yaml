@@ -650,7 +650,7 @@ scenes:
       [[mark:pt-m4]] fee schedule နဲ့ limit ပြောင်းတာလည်း ပါပါတယ်။ ငွေ တစ်ပြားမှ မရွှေ့ပေမဲ့ နောက်
       transaction တိုင်းရဲ့ ပမာဏကို ပြောင်းသွားလို့ပါ။ [[mark:where-2]] engineering ဘက်မှာလည်း
       အတူတူပါပဲ။ main ထဲ merge လုပ်တာ၊ production ကို deploy လုပ်တာ၊ infrastructure ပြောင်းတာတွေက
-      ငွေ system မှာ sensitive action တွေပါ၊ code တစ်ကြောင်းက manual correction တစ်ခုထက် ငွေ
+      money system မှာ sensitive action တွေပါ၊ code တစ်ကြောင်းက manual correction တစ်ခုထက် ငွေ
       ပိုများများ ရွှေ့နိုင်လို့ပါ။ ဒါကြောင့် review နဲ့ approval ကို များသောအားဖြင့် မဖြစ်မနေ လိုအပ်အောင် ထားကြပါတယ်။
     sources:
       - {

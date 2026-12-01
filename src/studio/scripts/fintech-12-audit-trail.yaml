@@ -445,7 +445,7 @@ scenes:
   - id: hook
     chapter: Blocked လို့ပဲ သိမ်းရင်
     narration: >-
-      ငွေ system တစ်ခုက withdrawal တစ်ခုကို ပိတ်လိုက်တိုင်း ဒါမှမဟုတ် ခွင့်ပြုလိုက်တိုင်း၊ အဲဒီ
+      money system တစ်ခုက withdrawal တစ်ခုကို ပိတ်လိုက်တိုင်း ဒါမှမဟုတ် ခွင့်ပြုလိုက်တိုင်း၊ အဲဒီ
       ဆုံးဖြတ်ချက်ကို နှစ်ပေါင်းများစွာ ကြာမှ ရှင်းပြခိုင်းခံရနိုင်ပါတယ်။ [[mark:sel-check]] ဒီ function က
       withdrawal ကို စစ်တဲ့ risk rule ပါ။ KYC ဆိုတာ user ရဲ့ identity ကို ဘယ်အဆင့်ထိ စစ်ပြီးပြီလဲ
       ဆိုတာပါ၊ အဲဒီ level နိမ့်ပြီး ပမာဏ ကြီးရင် ပိတ်ပါတယ်။ device အသစ်ကနေ ယူရို ၅၀၀ ကျော် ထုတ်ရင်လည်း
@@ -493,7 +493,7 @@ scenes:
   - id: asks
     chapter: Audit က ဘာမေးလဲ
     narration: >-
-      [[mark:show-asks]] ငွေ system တွေက auditor နဲ့ regulator ရဲ့ စစ်ဆေးမှု အမျိုးမျိုးကို ခံရပါတယ်။
+      [[mark:show-asks]] money system တွေက auditor နဲ့ regulator ရဲ့ စစ်ဆေးမှု အမျိုးမျိုးကို ခံရပါတယ်။
       [[mark:pt-q1]] ပထမ မေးခွန်းက user တွေရဲ့ ငွေကို company ငွေနဲ့ ရောမထားဘူးလား၊ company
       expense အတွက် မသုံးဘူးလား ဆိုတာပါ။ [[mark:pt-q2]] ဒုတိယက revenue တိုင်းကို ရှင်းပြနိုင်လား၊ လ
       တစ်လရဲ့ fee revenue ကို ဘယ် transaction တွေက ဖြစ်စေလဲ ညွှန်ပြနိုင်လား ဆိုတာပါ။ [[mark:asks-2]]

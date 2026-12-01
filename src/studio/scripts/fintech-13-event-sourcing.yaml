@@ -446,7 +446,7 @@ scenes:
   - id: hook
     chapter: State ဘေးက log
     narration: >-
-      ငွေ system မှာ audit trail လိုတဲ့အခါ ပုံမှန် လုပ်ကြတာက balance column ကို update လုပ်ပြီး ဘေးက
+      money system မှာ audit trail လိုတဲ့အခါ ပုံမှန် လုပ်ကြတာက balance column ကို update လုပ်ပြီး ဘေးက
       log table ထဲမှာ row တစ်ကြောင်း ထည့်တာပါ။ [[mark:show-drift]] ဒီ design မှာ write နှစ်ခု
       ရှိပါတယ်။ [[mark:pt-st]] state တစ်ခုရယ်၊ အဲဒီ state ဘယ်လို ဖြစ်လာလဲ ဆိုတဲ့ မှတ်တမ်း တစ်ခုရယ်ပါ။
       [[mark:drift-2]] နှစ်ခုကြားမှာ crash ဖြစ်တာ၊ log ရေးဖို့ မေ့သွားတဲ့ code လမ်းကြောင်း တစ်ခု
@@ -639,7 +639,7 @@ scenes:
   - id: old-event
     chapter: နှစ်တွေ အကြာက event
     narration: >-
-      [[mark:close-project]] နောက်ထပ် ဈေး တစ်ခုက အချိန်ပါ။ [[mark:type-v1]] ငွေ system က event တွေကို
+      [[mark:close-project]] နောက်ထပ် ဈေး တစ်ခုက အချိန်ပါ။ [[mark:type-v1]] money system က event တွေကို
       နှစ်ပေါင်းများစွာ သိမ်းထားရပါတယ်။ ဒီ JSON က multi-currency မထည့်ခင် ရေးခဲ့တဲ့ version တစ် event
       ပါ၊ currency field မပါပါဘူး။ ဒီနေ့ code က အဲဒီ event ကို fold လုပ်ရင် ဘာဖြစ်မလဲ ခန့်မှန်းကြည့်ပါ။
       [[mark:run-3]] run လိုက်ရအောင်။ [[mark:pt-v1]] error နဲ့ ရပ်သွားပါတယ်။ ဒီနေ့ apply က currency ကို

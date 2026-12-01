@@ -489,7 +489,7 @@ scenes:
   - id: hook
     chapter: ဖျက်ခိုင်းရင် ဘာလုပ်မလဲ
     narration: >-
-      ငွေ system တစ်ခုကို user တစ်ယောက်က ကိုယ့်ရဲ့ personal data အားလုံး ဖျက်ပေးပါ လို့
+      money system တစ်ခုကို user တစ်ယောက်က ကိုယ့်ရဲ့ personal data အားလုံး ဖျက်ပေးပါ လို့
       တောင်းဆိုလာတယ် ဆိုပါစို့။ [[mark:sel-receipt]] ဒီ program မှာ deposit event တွေ ရှိပြီး၊ event
       တစ်ခုစီထဲမှာ receipt ပို့ရမယ့် email ပါပါတယ်၊ ဒါက personal data ပါ။ [[mark:sel-post]] တစ်ချိန်တည်းမှာ
       ငွေကို ledger ထဲ post လုပ်ပါတယ်။ ledger ရော event log ရော append-only ဖြစ်လို့ ဘယ်တော့မှ

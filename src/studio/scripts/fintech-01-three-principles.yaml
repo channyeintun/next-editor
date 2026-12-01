@@ -358,7 +358,7 @@ lesson:
         <rect x="120" y="540" width="560" height="130" rx="18" fill="#121824" stroke="#9aa5b8" stroke-width="2.5"/><use href="#i-code" x="142" y="573" width="64" height="64" style="color:#9aa5b8"/><text x="440" y="593.4" font-size="32" text-anchor="middle" fill="#e9edf5" font-weight="600">bug ticket</text><text x="440" y="637.7" font-size="24" text-anchor="middle" fill="#8a94a8">row ကို ပြင်၊ deploy လုပ်၊ ပြီးပြီ</text>
         <path d="M400 440L400 526" fill="none" stroke="#9aa5b8" stroke-width="3.5" stroke-linecap="round" pathLength="1" marker-end="url(#ah-gray)"/>
         <circle cx="674" cy="546" r="24" fill="#0b0e14" stroke="#68d391" stroke-width="3"/><use href="#i-check" x="660.2" y="532.2" width="27.599999999999998" height="27.599999999999998" style="color:#68d391" stroke-width="5"/>
-        <g class="in"><text x="920" y="262" font-size="26" fill="#8a94a8">ငွေ system</text></g>
+        <g class="in"><text x="920" y="262" font-size="26" fill="#8a94a8">money system</text></g>
         <g class="in"><rect x="920" y="300" width="560" height="130" rx="18" fill="#121824" stroke="#fc8181" stroke-width="2.5"/><rect x="920" y="300" width="560" height="130" rx="18" fill="#fc8181" opacity="0.13"/><use href="#i-wallet" x="942" y="333" width="64" height="64" style="color:#fc8181"/><text x="1240" y="353.4" font-size="32" text-anchor="middle" fill="#e9edf5" font-weight="600" class="mono">user:1042  200.00</text><text x="1240" y="397.7" font-size="24" text-anchor="middle" fill="#8a94a8">bank က 100.00 ပဲ ပို့ခဲ့တယ်</text></g>
         <g class="in"><rect x="920" y="470" width="559.1" height="50" rx="25" fill="#fc8181" opacity="0.16"/><rect x="920" y="470" width="559.1" height="50" rx="25" fill="none" stroke="#fc8181" stroke-width="2"/><text x="1199.5" y="504.1" font-size="26" text-anchor="middle" fill="#fc8181" font-weight="700">+100.00 EUR — ဘယ်ကမှ မလာတဲ့ ငွေ</text></g>
         </svg>
@@ -378,7 +378,7 @@ lesson:
         <rect x="120" y="540" width="560" height="130" rx="18" fill="#121824" stroke="#9aa5b8" stroke-width="2.5"/><use href="#i-code" x="142" y="573" width="64" height="64" style="color:#9aa5b8"/><text x="440" y="593.4" font-size="32" text-anchor="middle" fill="#e9edf5" font-weight="600">bug ticket</text><text x="440" y="637.7" font-size="24" text-anchor="middle" fill="#8a94a8">row ကို ပြင်၊ deploy လုပ်၊ ပြီးပြီ</text>
         <path d="M400 440L400 526" fill="none" stroke="#9aa5b8" stroke-width="3.5" stroke-linecap="round" pathLength="1" marker-end="url(#ah-gray)"/>
         <circle cx="674" cy="546" r="24" fill="#0b0e14" stroke="#68d391" stroke-width="3"/><use href="#i-check" x="660.2" y="532.2" width="27.599999999999998" height="27.599999999999998" style="color:#68d391" stroke-width="5"/>
-        <text x="920" y="262" font-size="26" fill="#8a94a8">ငွေ system</text>
+        <text x="920" y="262" font-size="26" fill="#8a94a8">money system</text>
         <rect x="920" y="300" width="560" height="130" rx="18" fill="#121824" stroke="#fc8181" stroke-width="2.5"/><rect x="920" y="300" width="560" height="130" rx="18" fill="#fc8181" opacity="0.13"/><use href="#i-wallet" x="942" y="333" width="64" height="64" style="color:#fc8181"/><text x="1240" y="353.4" font-size="32" text-anchor="middle" fill="#e9edf5" font-weight="600" class="mono">user:1042  200.00</text><text x="1240" y="397.7" font-size="24" text-anchor="middle" fill="#8a94a8">bank က 100.00 ပဲ ပို့ခဲ့တယ်</text>
         <rect x="920" y="470" width="559.1" height="50" rx="25" fill="#fc8181" opacity="0.16"/><rect x="920" y="470" width="559.1" height="50" rx="25" fill="none" stroke="#fc8181" stroke-width="2"/><text x="1199.5" y="504.1" font-size="26" text-anchor="middle" fill="#fc8181" font-weight="700">+100.00 EUR — ဘယ်ကမှ မလာတဲ့ ငွေ</text>
         <g class="in"><circle cx="990" cy="640" r="56" fill="#121824" stroke="#6cb2f5" stroke-width="2.5"/><use href="#i-user" x="960.6" y="610.6" width="58.800000000000004" height="58.800000000000004" style="color:#6cb2f5"/><text x="990" y="738" font-size="28" text-anchor="middle" fill="#e9edf5" font-weight="600">User</text><text x="990" y="776" font-size="23" text-anchor="middle" fill="#8a94a8">ထုတ်သွားနိုင်ပြီ</text></g>
@@ -422,12 +422,12 @@ scenes:
       မင်္ဂလာပါ ခင်ဗျာ၊ Fintech Engineering course ကို ကြိုဆိုပါတယ်။ ဒီ course က backend နဲ့ distributed system တွေကို ကျွမ်းကျင်ပြီးသား engineer တွေ fintech ထဲ ဝင်ဖို့ လိုတဲ့ ငွေ domain ကို သင်ပေးဖို့ပါ။
       Voytek Pitula ရေးတဲ့ Fintech Engineering Handbook ကို အခြေခံထားပါတယ်။
       [[mark:show-why]] ပုံမှန် app တစ်ခုမှာ row တစ်ကြောင်း မှားရင် အဲဒါ bug တစ်ခုပါ။ [[mark:pt-ticket]]
-      ticket ဖွင့်၊ row ကို ပြင်၊ deploy လုပ်ပြီးရင် ပြဿနာ ပြီးသွားပါတယ်။ [[mark:why-2]] ငွေ system မှာတော့
+      ticket ဖွင့်၊ row ကို ပြင်၊ deploy လုပ်ပြီးရင် ပြဿနာ ပြီးသွားပါတယ်။ [[mark:why-2]] money system မှာတော့
       balance row တစ်ကြောင်း မှားတာဟာ ငွေ ပေါ်လာတာ ဒါမှမဟုတ် ပျောက်သွားတာ ဖြစ်ပါတယ်။
       [[mark:pt-gap]] ဒီ user ရဲ့ balance က ယူရို ၂၀၀ ဖြစ်နေပေမဲ့ bank က တကယ် ပို့ခဲ့တာ ၁၀၀ ပဲ
       ရှိပါတယ်၊ ကျန်တဲ့ ၁၀၀ က ဘယ်ကမှ မလာပါဘူး။ [[mark:why-3]] အဲဒီ ငွေကို user က ထုတ်သွားပြီး
       ဖြစ်နိုင်လို့ row ကို ပြန်ပြင်ရုံနဲ့ မပြီးပါဘူး။ [[mark:pt-aud]] auditor က ဒီ ကိန်းဂဏန်း ဘယ်က
-      ရလာလဲ ဆိုတဲ့ သက်သေ တောင်းပါမယ်၊ regulator ကလည်း စစ်ဆေးပါမယ်။ ဆိုလိုတာက ငွေ system မှာ bug တစ်ခုကြောင့် ဆုံးရှုံးရတာက ပြင်ရတဲ့ အချိန် မဟုတ်ဘဲ ငွေနဲ့
+      ရလာလဲ ဆိုတဲ့ သက်သေ တောင်းပါမယ်၊ regulator ကလည်း စစ်ဆေးပါမယ်။ ဆိုလိုတာက money system မှာ bug တစ်ခုကြောင့် ဆုံးရှုံးရတာက ပြင်ရတဲ့ အချိန် မဟုတ်ဘဲ ငွေနဲ့
       ယုံကြည်မှု ဖြစ်ပါတယ်။
     sources:
       - {
@@ -735,7 +735,7 @@ scenes:
       ledger ပါ၊ ledger ဆိုတာ ငွေ အရွေ့အပြောင်းတိုင်းကို မှတ်ထားတဲ့ စာရင်းပါ။ [[mark:pt-p4]] စတုတ္ထက
       ငွေကို ရွှေ့တဲ့ flow တွေကို ခုနကလို crash နဲ့ retry ကြားမှာ ဘယ်လို မှန်အောင် run မလဲ
       ဆိုတာပါ။ [[mark:map-2]] ပြီးရင် provider နဲ့ bank လို ကိုယ် မထိန်းနိုင်တဲ့ အပြင်ဘက်၊ ဘယ်သူ
-      ဘာလုပ်ခွင့် ရှိလဲ ဆိုတဲ့ control တွေ၊ ငွေ system ကို test လုပ်နည်းတွေ လာပါမယ်။ [[mark:map-3]]
+      ဘာလုပ်ခွင့် ရှိလဲ ဆိုတဲ့ control တွေ၊ money system ကို test လုပ်နည်းတွေ လာပါမယ်။ [[mark:map-3]]
       နောက်ဆုံး နှစ်ပိုင်းက card၊ bank rail၊ trading၊ crypto လို domain ဝေါဟာရတွေနဲ့၊ pattern အားလုံးကို
       ပေါင်းသုံးတဲ့ end to end flow သုံးခု ဖြစ်ပြီး၊ system design interview lesson တစ်ခုနဲ့ ပြီးပါမယ်။
       [[mark:pt-each]] lesson တိုင်းမှာ run လို့ရတဲ့ Go code နဲ့ အဲဒီ ခေါင်းစဉ်အကြောင်း interview မှာ
@@ -826,7 +826,7 @@ scenes:
       ငွေ တူသွားလို့ အချင်းချင်း ကြေသွားတာပါ။ [[mark:try-why]] စုစုပေါင်း check တစ်ခုက တစ်ခုခု
       မှားနေတယ် ဆိုတာကို ပြနိုင်ပေမဲ့ ဘာမှားလဲ ဆိုတာ မပြနိုင်ပါဘူး။ ဒါကြောင့် နောက်ပိုင်းမှာ
       transaction တစ်ခုချင်း၊ account တစ်ခုချင်း အဆင့်ထိ စစ်တဲ့ နည်းတွေ လိုလာပါတယ်။ [[mark:recap]]
-      ပြန်ချုပ်ရရင်၊ ငွေ system တစ်ခုမှာ ငွေ မဖန်တီးရ၊ မပျောက်ရ၊ ဘာကိုမှ အလိုလို မယုံရ ဆိုတဲ့ မူ
+      ပြန်ချုပ်ရရင်၊ money system တစ်ခုမှာ ငွေ မဖန်တီးရ၊ မပျောက်ရ၊ ဘာကိုမှ အလိုလို မယုံရ ဆိုတဲ့ မူ
       သုံးချက်ကို ထိန်းရပါတယ်။ နောက် lesson မှာတော့ အခြေခံအကျဆုံး မေးခွန်းကနေ စပါမယ်၊ ငွေပမာဏကို
       ဘယ် type နဲ့ ကိုယ်စားပြုမလဲ၊ float ဘာလို့ မသုံးရလဲ ဆိုတာပါ။
     sources:

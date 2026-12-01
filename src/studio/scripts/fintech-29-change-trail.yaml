@@ -486,7 +486,7 @@ scenes:
   - id: hook
     chapter: Code ကိုယ်တိုင်ရဲ့ audit trail
     narration: >-
-      ငွေ system မှာ ledger entry တိုင်းအတွက် ဘယ်သူ၊ ဘာကြောင့်၊ ဘယ်တော့ ဆိုတာကို ပြနိုင်ရပါတယ်။ ဒါပေမဲ့ အဲဒီ entry တွေကို ရေးတဲ့ code ကိုယ်တိုင်ကရော။ regulated ဖြစ်တဲ့ နေရာမှာ auditor က များသောအားဖြင့် ဒီ code ကို ဘယ်သူ ရေးလဲ၊ ဘယ်သူ approve လုပ်လဲ၊ production ကို ဘယ်တော့ ရောက်လဲ ဆိုတာကိုပါ မေးပါတယ်။ [[mark:sel-changes]] ဒီ record သုံးခုက merge request သုံးခုပါ။ တစ်ခုစီမှာ commit၊ author၊ approver၊ ဘာကြောင့် ပြောင်းလဲ ဆိုတဲ့ ticket နဲ့ CI check ရလဒ် ပါပါတယ်။ [[mark:sel-review]] ဒီ function က change တစ်ခု main branch ကို မရောက်ခင် ဖြတ်ရမယ့် gate ပါ။ approve လုပ်တဲ့သူက ရေးတဲ့သူ မဖြစ်ရဘူး၊ ticket ရှိရမယ်၊ check တွေ pass ဖြစ်ရမယ်။ change သုံးခုကို ဒီ gate နဲ့ စစ်ကြည့်ရအောင်။ [[mark:run-1]] run လိုက်ရအောင်။
+      money system မှာ ledger entry တိုင်းအတွက် ဘယ်သူ၊ ဘာကြောင့်၊ ဘယ်တော့ ဆိုတာကို ပြနိုင်ရပါတယ်။ ဒါပေမဲ့ အဲဒီ entry တွေကို ရေးတဲ့ code ကိုယ်တိုင်ကရော။ regulated ဖြစ်တဲ့ နေရာမှာ auditor က များသောအားဖြင့် ဒီ code ကို ဘယ်သူ ရေးလဲ၊ ဘယ်သူ approve လုပ်လဲ၊ production ကို ဘယ်တော့ ရောက်လဲ ဆိုတာကိုပါ မေးပါတယ်။ [[mark:sel-changes]] ဒီ record သုံးခုက merge request သုံးခုပါ။ တစ်ခုစီမှာ commit၊ author၊ approver၊ ဘာကြောင့် ပြောင်းလဲ ဆိုတဲ့ ticket နဲ့ CI check ရလဒ် ပါပါတယ်။ [[mark:sel-review]] ဒီ function က change တစ်ခု main branch ကို မရောက်ခင် ဖြတ်ရမယ့် gate ပါ။ approve လုပ်တဲ့သူက ရေးတဲ့သူ မဖြစ်ရဘူး၊ ticket ရှိရမယ်၊ check တွေ pass ဖြစ်ရမယ်။ change သုံးခုကို ဒီ gate နဲ့ စစ်ကြည့်ရအောင်။ [[mark:run-1]] run လိုက်ရအောင်။
     sources:
       - {
           title: "Fintech Engineering Handbook — The change trail (SDLC) (Voytek Pitula, CC BY 4.0)",

@@ -509,7 +509,7 @@ scenes:
   - id: hook
     chapter: KYC နဲ့ customer state
     narration: >-
-      ငွေ system တစ်ခုက ငွေကို မှန်မှန်ကန်ကန် ရွှေ့ရုံနဲ့ မလုံလောက်ပါဘူး၊ ဘယ်သူ့ငွေကို ဘယ်သူ့ဆီ
+      money system တစ်ခုက ငွေကို မှန်မှန်ကန်ကန် ရွှေ့ရုံနဲ့ မလုံလောက်ပါဘူး၊ ဘယ်သူ့ငွေကို ဘယ်သူ့ဆီ
       ရွှေ့နေလဲ ဆိုတာကိုပါ သိရပါတယ်။ [[mark:sel-states]] KYC ဆိုတာ Know Your Customer ပါ၊ customer က
       တကယ် ဘယ်သူလဲ ဆိုတာကို စစ်ဆေးတာပါ။ စစ်ပြီး မပြီး ဆိုတာကို customer ရဲ့ state အဖြစ် သိမ်းထားပြီး၊
       ဒီ program မှာ pending၊ verified နဲ့ restricted ဆိုပြီး သုံးမျိုး ရှိပါတယ်။ [[mark:sel-gate]] gate
