@@ -91,10 +91,10 @@ description.
 
 ### Part 7 · Testing
 
-| #   | Lesson                                                 | What it teaches                    | Runs | Figure steps | Minutes |
-| --- | ------------------------------------------------------ | ---------------------------------- | ---- | ------------ | ------- |
-| 30  | `fintech-30-property-testing` — Property-based testing | property-based testing             | 3    | 13           | 9.0     |
-| 31  | `fintech-31-testing-menu` — ငွေ system အတွက် test နည်းများ | the testing menu for money systems | 3    | 16           | 9.3     |
+| #   | Lesson                                                    | What it teaches                    | Runs | Figure steps | Minutes |
+| --- | --------------------------------------------------------- | ---------------------------------- | ---- | ------------ | ------- |
+| 30  | `fintech-30-property-testing` — Property-based testing    | property-based testing             | 3    | 13           | 9.0     |
+| 31  | `fintech-31-testing-menu` — money system အတွက် test နည်းများ | the testing menu for money systems | 3    | 16           | 9.3     |
 
 ### Part 8 · Know your domain
 

@@ -789,7 +789,7 @@ scenes:
       တစ်ထောင့် ကိုးဆယ့်ရှစ် ကျော် ဖြစ်ပါတယ်။ ဆိုလိုတာက index ရဲ့ တန်ဖိုး တစ်ဝက်လောက်က ဖြတ်ချမှု
       သေးသေးလေးတွေ စုပြီး ပျောက်သွားခဲ့တာပါ။ ဒါက binary float bug မဟုတ်ဘဲ decimal truncation bug
       ပါ။ [[mark:pt-lesson]] update တိုင်း ဘက်တစ်ဘက်တည်းကို ဖြတ်တော့ bias က နေ့တိုင်း
-      စုလာတာပါ၊ balance ကို update တိုင်း တစ်ဘက်တည်းကို round လုပ်တဲ့ ငွေ system မှာလည်း ဒီလိုပဲ စုလာနိုင်ပါတယ်။
+      စုလာတာပါ၊ balance ကို update တိုင်း တစ်ဘက်တည်းကို round လုပ်တဲ့ money system မှာလည်း ဒီလိုပဲ စုလာနိုင်ပါတယ်။
     sources:
       - {
           title: "R. W. Floyd, SAIL note citing the Toronto Star, 29 Nov 1983 (Vancouver index)",

@@ -477,7 +477,7 @@ scenes:
   - id: hook
     chapter: Flow ၃၊ conversion နဲ့ cashback
     narration: >-
-      ငွေ system အတွင်းမှာပဲ ရွေ့တဲ့ conversion မှာ မယုံရတဲ့ rail လည်း မရှိ၊ ပြန်ယူမရတဲ့ broadcast လည်း
+      money system အတွင်းမှာပဲ ရွေ့တဲ့ conversion မှာ မယုံရတဲ့ rail လည်း မရှိ၊ ပြန်ယူမရတဲ့ broadcast လည်း
       မရှိပါဘူး။ အခက်က ငွေပမာဏကို ဘယ်လို ကိုယ်စားပြုလဲ၊ ဘယ်လို round လုပ်လဲ ဆိုတဲ့ layer မှာ ရှိပြီး၊ No
       invented data၊ ငွေကို မရှိဘဲ မဖန်တီးရဘူး ဆိုတဲ့ မူကို အပြင်းဆုံး စမ်းတဲ့ flow ပါ။ [[mark:sel-paid]] ဒီ
       program မှာ user က ယူရို တစ်ထောင်ကို USDC ပြောင်းပါတယ်။ [[mark:sel-early]] ပထမ နည်းက rate ကို ဒသမ

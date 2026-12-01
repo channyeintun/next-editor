@@ -372,7 +372,7 @@ scenes:
     chapter: Created at တစ်ခုတည်း မလုံလောက်ဘူး
     narration: >-
       ငွေ အရွေ့အပြောင်း တစ်ခုကို database ထဲ သိမ်းတဲ့အခါ ပုံမှန် backend မှာဆိုရင် created at column
-      တစ်ခုတည်း ထည့်လေ့ ရှိပါတယ်။ ငွေ system မှာ ဒါ မလုံလောက်ပါဘူး။ [[mark:sel-data]] ဒီမှာ PSP က
+      တစ်ခုတည်း ထည့်လေ့ ရှိပါတယ်။ money system မှာ ဒါ မလုံလောက်ပါဘူး။ [[mark:sel-data]] ဒီမှာ PSP က
       capture လုပ်ပြီးသား card payment သုံးခု ရှိပါတယ်။ တစ်ခုချင်းမှာ အချိန် နှစ်ခု ပါပြီး၊ ပထမက
       payment ဖြစ်တဲ့ အချိန်၊ ဒုတိယက ကိုယ့် system က မှတ်လိုက်တဲ့ အချိန်ပါ။ [[mark:sel-tx3]] တတိယ
       payment က ဇန်နဝါရီ ၃၁ ရက်၊ သန်းခေါင် မထိုးခင် နှစ်မိနစ်မှာ ဖြစ်ပါတယ်။ ကိုယ့် system က
@@ -445,7 +445,7 @@ scenes:
   - id: three
     chapter: Value၊ booking၊ settlement
     narration: >-
-      [[mark:show-three]] ငွေ system မှာ transaction တစ်ခုကို အချိန် သုံးခုနဲ့ ကြည့်ပါတယ်။
+      [[mark:show-three]] money system မှာ transaction တစ်ခုကို အချိန် သုံးခုနဲ့ ကြည့်ပါတယ်။
       [[mark:pt-tvalue]] value time ဆိုတာ စီးပွားရေးအရ ဖြစ်ခဲ့တဲ့ အချိန်ပါ၊ card payment ဆိုရင် user က
       ငွေ ပေးလိုက်တဲ့ အချိန်ပါ။ [[mark:three-2]] booking time ကတော့ ကိုယ့် ledger က အဲဒီ entry ကို
       မှတ်လိုက်တဲ့ အချိန်ပါ၊ data ဘယ်လို ဝင်လာလဲ ပေါ်မူတည်ပြီး စက္ကန့်ပိုင်းကနေ ရက်ပိုင်းအထိ

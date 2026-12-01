@@ -624,7 +624,7 @@ scenes:
   - id: hook
     chapter: Flow ၂၊ card deposit
     narration: >-
-      ငွေ system ထဲကို ငွေ ဝင်လာတဲ့ flow မှာ အခက်က နေရာ ပြောင်းသွားပါတယ်။ withdrawal မှာ နှစ်ခါ
+      money system ထဲကို ငွေ ဝင်လာတဲ့ flow မှာ အခက်က နေရာ ပြောင်းသွားပါတယ်။ withdrawal မှာ နှစ်ခါ
       မပို့ဖို့ပါ၊ card deposit မှာတော့ အပြင်ကမ္ဘာ ပြောတာကို မယုံဖို့နဲ့ တကယ် မရောက်သေးတဲ့ ငွေကို credit
       မလုပ်ဖို့ ဖြစ်လာပါတယ်။ [[mark:pt-req]] user တစ်ယောက်က card နဲ့ ယူရို ၁၀၀ ဖြည့်မယ် ဆိုပါစို့။ submit ကို
       client က retry လုပ်နိုင်လို့ PSP ဆီမှာ deposit ဖွင့်တာကိုလည်း idempotency key နဲ့ပဲ လုပ်ပါတယ်။
@@ -1091,7 +1091,7 @@ scenes:
       deposit ကိုလည်း settlement batch ရောက်မှ reconciliation က ရှာတွေ့ပြီး credit လုပ်တာ တွေ့ရပါမယ်၊ အဲဒီ
       မတိုင်ခင် user ဘက်မှာ ဘာမှ မပေါ်ပါဘူး။ [[mark:recap]] ပြန်ချုပ်ရရင်၊ card deposit မှာ အဆင့်တိုင်းက
       happy path signal ကို မယုံပါဘူး၊ webhook ကို API နဲ့ စစ်ပြီး ငွေ တကယ် ရောက်တာကို reconciliation နဲ့
-      အတည်ပြုပါတယ်။ နောက် lesson မှာ ငွေ system အတွင်းမှာပဲ ရွေ့တဲ့
+      အတည်ပြုပါတယ်။ နောက် lesson မှာ money system အတွင်းမှာပဲ ရွေ့တဲ့
       conversion ကို ကြည့်ပါမယ်၊ ယူရိုကနေ USDC ပြောင်းပြီး cashback ပေးတဲ့အခါ ဆင့်တစ်ပြားမှ မပေါ်မပျောက်အောင်
       ဘယ်လို လုပ်မလဲ ဆိုတာပါ။
     sources:
