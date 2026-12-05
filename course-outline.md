@@ -6,7 +6,8 @@
 >
 > - **Language:** Natural, clear, and engaging Burmese (with English technical terms where appropriate).
 > - **Explain From Scratch:** Never assume prior knowledge. Always start from the absolute origin and fundamentals—explain _what_ it is, _when_ it was created, _by whom_, and _why_ it exists before diving into how it works today (e.g., when discussing the school system, explain its historical origin such as the Prussian education model; when discussing Feynman's technique, introduce Richard Feynman and why he developed it).
-> - **Depth & Tone:** Practical, grounded, and honest—written from the perspective of a 29-year-old founder/creator (Next Editor) sharing hard-earned life lessons, book insights, and real-world experience. Avoid preachy or overly academic language.
+> - **Grounded in Great Books:** While the course outline and direction come from the creator's personal experience and knowledge (29-year-old founder of Next Editor), **design and back every lesson with insights, frameworks, and evidence from books by great authors** (e.g., Daniel Kahneman's _Thinking, Fast and Slow_, Richard Feynman's _Surely You're Joking, Mr. Feynman!_, Yuval Noah Harari's _Sapiens_, James Clear's _Atomic Habits_, Cal Newport's _Deep Work_, Dale Carnegie's _How to Win Friends and Influence People_, Malcolm Gladwell's _Outliers_, etc.) rather than relying on personal opinion alone.
+> - **Depth & Tone:** Practical, grounded, and honest—blending the rigor of great authors with real-world founder experience. Avoid preachy or overly academic language.
 > - **Structure per Lesson:**
 >   1. **Origin & Context (အစနှင့် နောက်ခံသမိုင်း)**
 >   2. **Core Concept (အဓိက သဘောတရား)**
