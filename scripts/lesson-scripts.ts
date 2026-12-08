@@ -9,6 +9,9 @@
 //       and the files in the working tree that differ from HEAD
 //   bun scripts/lesson-scripts.ts publish --remote|--local [--dry-run] [--allow-removals]
 //       put what the live index does not have yet, then the index
+//   bun scripts/lesson-scripts.ts clean --remote|--local [--dry-run]
+//       delete the live index and the script objects it names, so a later
+//       publish writes every script again (never touches lessons or other keys)
 //
 // --remote writes to PRODUCTION, the bucket nexteditor.dev serves. A person
 // runs it, or an agent on that person's word; it uses their wrangler login.
@@ -295,8 +298,8 @@ function liveIndex(
   return { index, text: encodePublishedScriptIndex(index) };
 }
 
-/** Run one put; the result is null when it worked, else what wrangler said. */
-function put(command: string[]): Promise<string | null> {
+/** Run one wrangler command; the result is null when it worked, else what wrangler said. */
+function runWrangler(command: string[]): Promise<string | null> {
   return new Promise((done) => {
     const child = spawn(command[0], command.slice(1), {
       cwd: ROOT,
@@ -311,42 +314,44 @@ function put(command: string[]): Promise<string | null> {
 }
 
 /**
- * Run the puts in order: the first alone, so only one wrangler refreshes an
- * expired login and writes it back, then `atOnce` at a time. Stops at the
- * first put that fails every try: no put starts after that. True when all of
- * them worked.
+ * Run wrangler commands in order: the first alone, so only one wrangler
+ * refreshes an expired login and writes it back, then `atOnce` at a time.
+ * Stops at the first command that fails every try: no command starts after
+ * that. True when all of them worked.
  */
-async function putAll(
+async function runWranglerAll(
   commands: { label: string; command: string[] }[],
   atOnce: number,
+  verb: { present: string; past: string },
 ): Promise<boolean> {
   let next = 0;
   let done = 0;
   let failed = false;
-  const putNext = async () => {
+  const runNext = async () => {
     const { label, command } = commands[next++];
-    let problem = await put(command);
-    // A put names its object by its bytes (or is the index, written whole), so
-    // sending it again is safe; a dropped connection on a slow line should not
-    // cost the whole publish.
+    let problem = await runWrangler(command);
+    // Objects are content-addressed (and deletes / index puts are idempotent),
+    // so retrying after a dropped connection on a slow line is safe.
     for (let attempt = 2; problem !== null && attempt <= PUT_ATTEMPTS && !failed; attempt++) {
-      console.error(`  putting ${label} failed; trying again (${attempt} of ${PUT_ATTEMPTS})`);
+      console.error(
+        `  ${verb.present} ${label} failed; trying again (${attempt} of ${PUT_ATTEMPTS})`,
+      );
       const pauseMs = Math.min(PUT_FIRST_PAUSE_MS * 2 ** (attempt - 2), PUT_LONGEST_PAUSE_MS);
       await new Promise((resume) => setTimeout(resume, pauseMs));
-      problem = await put(command);
+      problem = await runWrangler(command);
     }
     if (problem !== null) {
       failed = true;
-      console.error(`putting ${label} failed:\n${problem}`);
+      console.error(`${verb.present} ${label} failed:\n${problem}`);
       return;
     }
     done += 1;
-    console.log(`  put ${label} (${done}/${commands.length})`);
+    console.log(`  ${verb.past} ${label} (${done}/${commands.length})`);
   };
   const worker = async () => {
-    while (!failed && next < commands.length) await putNext();
+    while (!failed && next < commands.length) await runNext();
   };
-  if (commands.length > 0) await putNext();
+  if (commands.length > 0) await runNext();
   await Promise.all(Array.from({ length: atOnce }, worker));
   return !failed;
 }
@@ -486,7 +491,12 @@ async function publish(args: string[]): Promise<number> {
       return 0;
     }
     // Local puts each start their own copy of the local bucket on one folder: one at a time.
-    if (!(await putAll(puts, destination === "remote" ? REMOTE_PUTS_AT_ONCE : 1))) {
+    if (
+      !(await runWranglerAll(puts, destination === "remote" ? REMOTE_PUTS_AT_ONCE : 1, {
+        present: "putting",
+        past: "put",
+      }))
+    ) {
       console.error(
         "publish stopped: the index was not put, so nothing reads the objects put so far",
       );
@@ -500,13 +510,62 @@ async function publish(args: string[]): Promise<number> {
       }
       writeFileSync(indexFile, plan.indexText);
       // Last: an index never names an object that is not in the bucket.
-      if (!(await putAll([indexPut], 1))) return 1;
+      if (!(await runWranglerAll([indexPut], 1, { present: "putting", past: "put" }))) return 1;
     }
     console.log(`published HEAD ${head.slice(0, 10)} to ${bucket} (${destination})`);
     return 0;
   } finally {
     if (!dryRun) rmSync(files, { recursive: true, force: true });
   }
+}
+
+async function clean(args: string[]): Promise<number> {
+  const destination = destinationOf(args, "clean");
+  const dryRun = args.includes("--dry-run");
+  const bucket = bucketName();
+  const live = liveIndex(bucket, destination);
+  if (!live) {
+    console.log(`the ${destination} bucket has no lesson index: nothing to clean up`);
+    return 0;
+  }
+
+  const ids = [...new Set(Object.values(live.index.lessons).map((entry) => entry.id))].sort();
+  const indexDelete = {
+    label: "the index",
+    command: wrangler(destination, ["delete", `${bucket}/${PUBLISHED_SCRIPT_INDEX_KEY}`]),
+  };
+  const objectDeletes = ids.map((id) => ({
+    label: id.slice(0, 12),
+    command: wrangler(destination, ["delete", `${bucket}/${publishedScriptObjectKey(id)}`]),
+  }));
+
+  console.log(
+    `\n${objectDeletes.length} script object(s) and the index to delete from ${bucket} (${destination})`,
+  );
+  if (dryRun) {
+    console.log(printable(indexDelete.command));
+    for (const { command } of objectDeletes) console.log(printable(command));
+    return 0;
+  }
+
+  // Delete the index first so the live index never names deleted objects.
+  if (!(await runWranglerAll([indexDelete], 1, { present: "deleting", past: "deleted" }))) {
+    console.error("clean stopped: the index was not deleted");
+    return 1;
+  }
+  if (
+    !(await runWranglerAll(objectDeletes, destination === "remote" ? REMOTE_PUTS_AT_ONCE : 1, {
+      present: "deleting",
+      past: "deleted",
+    }))
+  ) {
+    console.error(
+      "clean stopped: the index was deleted, but some script objects could not be deleted",
+    );
+    return 1;
+  }
+  console.log(`cleaned published lesson scripts from ${bucket} (${destination})`);
+  return 0;
 }
 
 async function main(): Promise<number> {
@@ -516,9 +575,11 @@ async function main(): Promise<number> {
       return list(args);
     case "publish":
       return publish(args);
+    case "clean":
+      return clean(args);
     default:
       console.error(
-        "usage: bun scripts/lesson-scripts.ts <list --remote|--local | publish --remote|--local [--dry-run] [--allow-removals]>",
+        "usage: bun scripts/lesson-scripts.ts <list --remote|--local | publish --remote|--local [--dry-run] [--allow-removals] | clean --remote|--local [--dry-run]>",
       );
       return 2;
   }
