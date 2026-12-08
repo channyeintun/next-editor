@@ -1,0 +1,431 @@
+# Life, Learning & Career Mastery — Lesson 5.2 (Burmese)
+# Module 5: Career Strategy & Understanding Systems
+# Topic: Understanding History & Systems (School System & Money/Banking System)
+# Anchor books: Weapons of Mass Instruction (Gatto); Creative Schools (Ken Robinson); Debt (David Graeber); The Ascent of Money (Niall Ferguson)
+schemaVersion: 1
+
+lesson:
+  slug: life-mastery-18-history-systems-money
+  title: "Life & Career 18: ကျောင်းပညာရေးစနစ်နှင့် ငွေကြေးဘဏ်စနစ်၏ သမိုင်းကို နားလည်ခြင်း"
+  locale: my-MM
+  workspace:
+    lessonType: javascript
+    name: Life & Career Mastery
+    entryFilePath: notebook/18-history-systems-money.md
+    sidebarStartsCollapsed: true
+    files:
+      README.md: |
+        # ဘဝ၊ အသိပညာနှင့် အသက်မွေးဝမ်းကျောင်းဆိုင်ရာ လက်တွေ့လမ်းညွှန်
+
+        ## Module 5 — Lesson 5.2
+        - **Lesson 5.2**: ကမ္ဘာ့စနစ်များနှင့် သမိုင်းကို နားလည်ခြင်း (`notebook/18-history-systems-money.md`)
+        - Anchor Books: *Creative Schools* (Ken Robinson), *Debt: The First 5,000 Years* (David Graeber), *The Ascent of Money* (Niall Ferguson)
+      notebook/18-history-systems-money.md: |+
+        # Lesson 5.2 — Understanding History & Systems (School & Money)
+
+        ## Core Principle
+        > "Modern institutions were designed for specific historical eras — learn their origin so you use them wisely instead of blindly obeying outdated rules."
+
+        ## My Default Script Audit
+      package.json: |
+        {
+          "name": "life-career-mastery",
+          "private": true,
+          "version": "1.0.0",
+          "scripts": {
+            "dev": "echo concept lesson: nothing to run"
+          }
+        }
+  slides:
+    - id: school-1
+      contentType: html
+      name: "Origin of the Factory-Era School System"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+        <style>
+          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
+          .mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+          @keyframes dr{from{stroke-dasharray:1;stroke-dashoffset:1;opacity:.2}to{stroke-dasharray:1;stroke-dashoffset:0;opacity:1}}
+          .in{animation:in .55s ease-out both}
+          .d1{animation-delay:.2s}.d2{animation-delay:.38s}
+          .dr{animation:dr 1.3s ease-out both}
+          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+        </style>
+        <defs>
+          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
+          <radialGradient id="g1" cx="0.5" cy="0.25" r="0.75"><stop offset="0" stop-color="#f6c453" stop-opacity="0.14"/><stop offset="1" stop-color="#f6c453" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="#0b0e14"/>
+        <rect width="1600" height="900" fill="url(#dots)"/>
+        <rect width="1600" height="900" fill="url(#g1)"/>
+        <text x="80" y="84" font-size="22" fill="#f6c453" font-weight="700" letter-spacing="0.16em">MODULE 5 · LESSON 5.2 · HISTORY OF SCHOOLING</text>
+        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">ခေါင်းလောင်းသံ၊ အတန်းလိုက်စားပွဲနဲ့ အသက်တူအုပ်စုတွေ ဘယ်ကစလာတာလဲ</text>
+        <line x1="150" y1="310" x2="1450" y2="310" stroke="#f6c453" stroke-width="5" class="dr" pathLength="1"/>
+        <circle cx="260" cy="310" r="20" fill="#f6c453"/>
+        <text x="260" y="268" font-size="22" class="mono" text-anchor="middle" fill="#f6c453" font-weight="700">1763 PRUSSIA</text>
+        <text x="260" y="365" font-size="21" text-anchor="middle" fill="#cbd5e0">Frederick the Great</text>
+        <circle cx="800" cy="310" r="20" fill="#4fd1c5"/>
+        <text x="800" y="268" font-size="22" class="mono" text-anchor="middle" fill="#4fd1c5" font-weight="700">1840s US &amp; EUROPE</text>
+        <text x="800" y="365" font-size="21" text-anchor="middle" fill="#cbd5e0">Humboldt &amp; Horace Mann</text>
+        <circle cx="1340" cy="310" r="20" fill="#b794f6"/>
+        <text x="1340" y="268" font-size="22" class="mono" text-anchor="middle" fill="#b794f6" font-weight="700">21st CENTURY</text>
+        <text x="1340" y="365" font-size="21" text-anchor="middle" fill="#cbd5e0">AI &amp; Creative Economy</text>
+        <g class="in d1">
+          <rect x="95" y="425" width="675" height="365" rx="22" fill="#121824" stroke="#68d391" stroke-width="2.5"/>
+          <text x="135" y="488" font-size="28" fill="#68d391" font-weight="700">What It Brilliantly Achieved</text>
+          <text x="135" y="550" font-size="23" fill="#edf2f7">• လူတိုင်း စာရေးစာဖတ် တတ်မြောက်စေခဲ့ (Mass Literacy)</text>
+          <text x="135" y="605" font-size="23" fill="#edf2f7">• စက်မှုခေတ် စက်ရုံနဲ့ ရုံးလုပ်ငန်းတွေအတွက်</text>
+          <text x="135" y="645" font-size="23" fill="#cbd5e0">  အချိန်တိကျမှုနဲ့ စည်းကမ်းလိုက်နာမှု တည်ဆောက်ပေး</text>
+          <text x="135" y="720" font-size="22" fill="#68d391">သမိုင်းအရ ကြီးမားတဲ့ အောင်မြင်မှု ဖြစ်ခဲ့ပါတယ်</text>
+        </g>
+        <g class="in d2">
+          <rect x="830" y="425" width="675" height="365" rx="22" fill="#121824" stroke="#fc8181" stroke-width="2.5"/>
+          <text x="870" y="488" font-size="28" fill="#fc8181" font-weight="700">What It Never Designed to Teach</text>
+          <text x="870" y="550" font-size="23" fill="#edf2f7">• ကိုယ်တိုင် သင်ယူတတ်မှု (Self-Directed Learning)</text>
+          <text x="870" y="605" font-size="23" fill="#edf2f7">• တီထွင်ဖန်တီးမှုနဲ့ အဖြေမသိသေးတဲ့ ပြဿနာဖြေရှင်းမှု</text>
+          <text x="870" y="660" font-size="23" fill="#edf2f7">• ငွေကြေးပညာ၊ EQ နဲ့ လက်တွေ့ဘဝ မဟာဗျူဟာ</text>
+          <text x="870" y="725" font-size="22" fill="#fc8181">ဒါကြောင့် ကျောင်းပြီးတာနဲ့ ကိုယ့်ပညာရေးကို ကိုယ်တာဝန်ယူပါ</text>
+        </g>
+        </svg>
+    - id: money-1
+      contentType: html
+      name: "5,000 Years of Money & Banking Evolution"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+        <style>
+          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
+          .mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+          @keyframes fl{0%{offset-distance:0%;opacity:0}10%{opacity:1}90%{opacity:1}100%{offset-distance:100%;opacity:0}}
+          .in{animation:in .55s ease-out both}
+          .d1{animation-delay:.15s}.d2{animation-delay:.3s}.d3{animation-delay:.45s}
+          .coin{opacity:0;offset-path:path('M 160 480 L 1440 480');animation:fl 4s linear infinite}
+          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+        </style>
+        <defs>
+          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
+          <radialGradient id="g1" cx="0.7" cy="0.5" r="0.65"><stop offset="0" stop-color="#4fd1c5" stop-opacity="0.15"/><stop offset="1" stop-color="#4fd1c5" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="#0b0e14"/>
+        <rect width="1600" height="900" fill="url(#dots)"/>
+        <rect width="1600" height="900" fill="url(#g1)"/>
+        <text x="80" y="84" font-size="22" fill="#4fd1c5" font-weight="700" letter-spacing="0.16em">DAVID GRAEBER · NIALL FERGUSON · RAY DALIO</text>
+        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">ငွေကြေးနဲ့ ဘဏ်စနစ် နှစ် ၅,၀၀၀ ဆင့်ကဲဖြစ်စဉ်</text>
+        <line x1="150" y1="480" x2="1450" y2="480" stroke="#4fd1c5" stroke-width="5" stroke-dasharray="12 8"/>
+        <circle r="11" fill="#f6c453" class="coin"/>
+        <g class="in">
+          <rect x="85" y="235" width="335" height="205" rx="20" fill="#121824" stroke="#f6c453" stroke-width="2.5"/>
+          <text x="115" y="285" font-size="21" class="mono" fill="#f6c453" font-weight="700">3000–600 BCE</text>
+          <text x="115" y="328" font-size="25" fill="#edf2f7" font-weight="700">Ledgers &amp; Coins</text>
+          <text x="115" y="375" font-size="20" fill="#cbd5e0">အကြွေးစာရင်း IOU တွေကနေ</text>
+          <text x="115" y="408" font-size="20" fill="#cbd5e0">Lydian သတ္တုဒင်္ဂါးများ စတင်</text>
+        </g>
+        <g class="in d1">
+          <rect x="445" y="520" width="340" height="225" rx="20" fill="#121824" stroke="#4fd1c5" stroke-width="2.5"/>
+          <text x="475" y="570" font-size="21" class="mono" fill="#4fd1c5" font-weight="700">1400s–1800s</text>
+          <text x="475" y="613" font-size="25" fill="#edf2f7" font-weight="700">Fractional Banking</text>
+          <text x="475" y="660" font-size="20" fill="#cbd5e0">Medici နဲ့ ပန်းထိမ်ဘဏ်တွေက</text>
+          <text x="475" y="693" font-size="20" fill="#cbd5e0">အပ်ငွေတချို့ချန်ပြီး ချေးငွေဖန်တီး</text>
+        </g>
+        <g class="in d2">
+          <rect x="815" y="235" width="335" height="205" rx="20" fill="#121824" stroke="#b794f6" stroke-width="2.5"/>
+          <text x="845" y="285" font-size="21" class="mono" fill="#b794f6" font-weight="700">1944 BRETTON WOODS</text>
+          <text x="845" y="328" font-size="25" fill="#edf2f7" font-weight="700">Gold Standard</text>
+          <text x="845" y="375" font-size="20" fill="#cbd5e0">ကမ္ဘာ့ငွေကြေးတွေကို USD နဲ့</text>
+          <text x="845" y="408" font-size="20" fill="#cbd5e0">ရွှေတန်ဖိုးနဲ့ ချိတ်ဆက်ခဲ့</text>
+        </g>
+        <g class="in d3">
+          <rect x="1175" y="520" width="345" height="225" rx="20" fill="#121824" stroke="#fc8181" stroke-width="3"/>
+          <text x="1205" y="570" font-size="21" class="mono" fill="#fc8181" font-weight="700">1971 NIXON SHOCK</text>
+          <text x="1205" y="613" font-size="25" fill="#edf2f7" font-weight="700">Pure Fiat &amp; Inflation</text>
+          <text x="1205" y="660" font-size="20" fill="#cbd5e0">ရွှေနဲ့ ဖြုတ်ချလိုက်ပြီးနောက်</text>
+          <text x="1205" y="693" font-size="20" fill="#fc8181">ဗဟိုဘဏ်ငွေရိုက်မှုနဲ့ ငွေဖောင်းပွမှု</text>
+        </g>
+        </svg>
+    - id: literacy-1
+      contentType: html
+      name: "Why System Literacy Matters for Your Life"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+        <style>
+          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
+          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+          .in{animation:in .55s ease-out both}
+          .d1{animation-delay:.22s}
+          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+        </style>
+        <defs>
+          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
+          <radialGradient id="g1" cx="0.72" cy="0.45" r="0.6"><stop offset="0" stop-color="#68d391" stop-opacity="0.15"/><stop offset="1" stop-color="#68d391" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="#0b0e14"/>
+        <rect width="1600" height="900" fill="url(#dots)"/>
+        <rect width="1600" height="900" fill="url(#g1)"/>
+        <text x="80" y="84" font-size="22" fill="#68d391" font-weight="700" letter-spacing="0.16em">GROUNDED FINANCIAL &amp; SYSTEM LITERACY</text>
+        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">စနစ်ကို နားလည်ခြင်းက ငွေ၊ အလုပ်နဲ့ အနာဂတ်အမြင်ကို ပြောင်းပေးတယ်</text>
+        <g class="in">
+          <rect x="100" y="255" width="650" height="510" rx="24" fill="#121824" stroke="#fc8181" stroke-width="2.5"/>
+          <text x="425" y="325" font-size="30" text-anchor="middle" fill="#fc8181" font-weight="700">Outdated Default Script</text>
+          <text x="145" y="420" font-size="24" fill="#edf2f7">• ဘွဲ့လက်မှတ်ရရင် သင်ယူမှု ပြီးပြီလို့ ထင်ခြင်း</text>
+          <text x="145" y="495" font-size="24" fill="#edf2f7">• ငွေသားချည်း ခေါင်းအုံးအောက် စုထားရင်</text>
+          <text x="145" y="538" font-size="24" fill="#cbd5e0">  Inflation ကြောင့် ဝယ်နိုင်အား နှစ်တိုင်း လျော့ကျ</text>
+          <text x="145" y="625" font-size="23" fill="#fc8181">စနစ်ရဲ့ စည်းမျဉ်းကို မသိဘဲ မျက်စိမှိတ် လိုက်နေခြင်း</text>
+        </g>
+        <g class="in d1">
+          <rect x="850" y="255" width="650" height="510" rx="24" fill="#121824" stroke="#68d391" stroke-width="3"/>
+          <rect x="850" y="255" width="650" height="510" rx="24" fill="#68d391" opacity="0.06"/>
+          <text x="1175" y="325" font-size="30" text-anchor="middle" fill="#68d391" font-weight="700">System-Literate Strategy</text>
+          <text x="895" y="420" font-size="24" fill="#edf2f7">• ကျောင်းပညာကို အခြေခံယူပြီး တစ်သက်တာ</text>
+          <text x="895" y="463" font-size="24" fill="#edf2f7">  ကိုယ်တိုင်သင်ယူမှုနဲ့ ဖြည့်စွက်ပါ</text>
+          <text x="895" y="540" font-size="24" fill="#edf2f7">• ဝင်ငွေရှာနိုင်တဲ့ စွမ်းရည် (Skills) နဲ့</text>
+          <text x="895" y="583" font-size="24" fill="#edf2f7">  ထုတ်လုပ်နိုင်စွမ်းရှိတဲ့ ပိုင်ဆိုင်မှု (Assets) မှာ ရင်းနှီးပါ</text>
+          <text x="895" y="665" font-size="23" fill="#68d391" font-weight="600">အမြန်ချမ်းသာနည်း မဟုတ်ဘဲ ရေရှည်တည်ငြိမ်မှု တည်ဆောက်</text>
+        </g>
+        </svg>
+  whiteboardAssets:
+    - id: wb-title
+      kind: text
+      x: 270
+      y: 165
+      width: 780
+      height: 48
+      text: "How to Audit Any System"
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: wb-1
+      kind: rectangle
+      x: 280
+      y: 255
+      width: 790
+      height: 85
+      rounded: true
+      strokeColor: "#1971c2"
+    - id: wb-t1
+      kind: text
+      x: 300
+      y: 279
+      width: 750
+      height: 40
+      text: "1. Who built this & in what century?"
+      fontSize: 28
+      strokeColor: "#1971c2"
+      align: center
+    - id: wb-2
+      kind: rectangle
+      x: 280
+      y: 370
+      width: 790
+      height: 85
+      rounded: true
+      strokeColor: "#f08c00"
+    - id: wb-t2
+      kind: text
+      x: 300
+      y: 394
+      width: 750
+      height: 40
+      text: "2. What problem was it meant to solve?"
+      fontSize: 28
+      strokeColor: "#f08c00"
+      align: center
+    - id: wb-3
+      kind: rectangle
+      x: 280
+      y: 485
+      width: 790
+      height: 85
+      rounded: true
+      strokeColor: "#2f9e44"
+    - id: wb-t3
+      kind: text
+      x: 300
+      y: 509
+      width: 750
+      height: 40
+      text: "3. Keep the good; upgrade the rest!"
+      fontSize: 28
+      strokeColor: "#2f9e44"
+      align: center
+
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 502
+
+runtime:
+  kind: webcontainer
+  adapterVersion: 1
+  defaultMode: live
+  initCommand: ""
+  runCommand: pnpm dev
+  environment: {}
+
+scenes:
+  - id: school
+    chapter: ကျောင်းပညာရေးစနစ်၏ မူလသမိုင်းနှင့် ရည်ရွယ်ချက်
+    narration: >-
+      [[mark:show-sch]] ကမ္ဘာတစ်ဝှမ်း စာသင်ခန်းတိုင်းမှာ ဘာကြောင့် ခေါင်းလောင်းသံတွေ၊ အတန်းလိုက် စားပွဲတွေ၊
+      အသက်တူအုပ်စုခွဲတာတွေ ရှိနေတာလဲ။ လူ့အဖွဲ့အစည်းကြီးဟာ ဥပဒေ၊ နိုင်ငံရေး၊ ကျောင်းပညာရေးနဲ့
+      ငွေကြေးဘဏ်စနစ်တွေနဲ့ လည်ပတ်နေပါတယ်။ [[mark:pt-pru]] ခေတ်သစ်ကျောင်းစနစ်ဟာ ၁၇၆၃ ခုနှစ်
+      Prussia နိုင်ငံ Frederick the Great ကနေ စတင်ခဲ့ပြီး ၁၈၄၀ ကျော်မှာ Horace Mann တို့က တစ်ကမ္ဘာလုံး
+      ပျံ့နှံ့အောင် ယူသုံးခဲ့တာပါ။ ဒီစနစ်ဟာ လူတိုင်း စာတတ်မြောက်ဖို့နဲ့ စက်မှုခေတ် စက်ရုံရုံးလုပ်ငန်းတွေအတွက်
+      အချိန်တိကျမှု၊ စည်းကမ်းလိုက်နာမှုတွေကို အလွန်အောင်မြင်စွာ တည်ဆောက်ပေးနိုင်ခဲ့ပါတယ်။ [[mark:pt-lim]]
+      ဒါပေမဲ့ မူလရည်ရွယ်ချက်ကိုက တီထွင်ဖန်တီးမှု၊ ကိုယ်တိုင်သင်ယူမှုနဲ့ ငွေကြေးပညာ သင်ဖို့ မဟုတ်ခဲ့လို့
+      ကျောင်းပြီးတာနဲ့ ကိုယ့်ပညာရေးကို ကိုယ်တိုင် တာဝန်ယူဖို့ လိုအပ်တာ ဖြစ်ပါတယ်။
+    sources:
+      - {
+          title: "Sir Ken Robinson — Creative Schools (Penguin)",
+          url: "https://www.penguinrandomhouse.com/books/317014/creative-schools-by-ken-robinson-phd-and-lou-aronica/",
+        }
+    actions:
+      - { id: show-sch, type: slide.show, at: { mark: show-sch }, slideId: school-1 }
+      - { id: pt-pru, type: slide.point, at: { mark: pt-pru }, target: { x: 0.163, y: 0.34 } }
+      - { id: pt-lim, type: slide.point, at: { mark: pt-lim }, target: { x: 0.73, y: 0.56 } }
+
+  - id: money
+    chapter: ငွေကြေးနှင့် ဘဏ်စနစ် နှစ် ၅,၀၀၀ သမိုင်းကြောင်း
+    narration: >-
+      [[mark:show-mon]] ဒုတိယ မဖြစ်မနေ သိထားရမယ့် စနစ်ကတော့ ငွေကြေးနဲ့ ဘဏ်စနစ်ပါ။ မနုဿဗေဒပညာရှင်
+      David Graeber ရဲ့ Debt စာအုပ်အရ လူသားတွေဟာ ပစ္စည်းချင်းလဲလှယ်တာထက် အကြွေးစာရင်း IOU တွေကနေ
+      စတင်ခဲ့ပြီး ဘီစီ ၆၀၀ လောက်မှာ Lydian သတ္တုဒင်္ဂါးတွေ ပေါ်လာခဲ့ပါတယ်။ [[mark:pt-bank]] နောက်ပိုင်း
+      Medici နဲ့ ပန်းထိမ်ဘဏ်တွေက အပ်ငွေတချို့ပဲ ချန်ပြီး ချေးငွေဖန်တီးတဲ့ Fractional-Reserve Banking
+      စနစ် စတင်ခဲ့ပါတယ်။ [[mark:pt-1971]] ၁၉၄၄ Bretton Woods မှာ ငွေကြေးတွေကို ရွှေနဲ့ ချိတ်ဆက်ခဲ့ပေမဲ့
+      ၁၉၇၁ Nixon Shock မှာ ရွှေနဲ့ အပြီးအပြတ် ဖြုတ်ချလိုက်ပြီး ဗဟိုဘဏ်တွေ ထိန်းချုပ်တဲ့ Pure Fiat
+      ငွေကြေးခေတ် ရောက်လာပါတယ်။ ဒါကြောင့် ငွေသားချည်း စုထားရင် ငွေဖောင်းပွမှု Inflation ကြောင့်
+      ဝယ်နိုင်အား နှစ်တိုင်း တိတ်တဆိတ် လျော့ကျနေတာ ဖြစ်ပါတယ်။
+    sources:
+      - {
+          title: "David Graeber — Debt: The First 5,000 Years (Melville House)",
+          url: "https://www.mhpbooks.com/books/debt/",
+        }
+      - {
+          title: "Niall Ferguson — The Ascent of Money (Penguin)",
+          url: "https://www.niallferguson.com/books/the-ascent-of-money",
+        }
+    actions:
+      - { id: show-mon, type: slide.show, at: { mark: show-mon }, slideId: money-1 }
+      - { id: pt-bank, type: slide.point, at: { mark: pt-bank }, target: { x: 0.384, y: 0.69 } }
+      - { id: pt-1971, type: slide.point, at: { mark: pt-1971 }, target: { x: 0.842, y: 0.69 } }
+
+  - id: literacy
+    chapter: စနစ်ကို နားလည်ခြင်းမှ လက်တွေ့ဘဝ မဟာဗျူဟာသို့
+    narration: >-
+      [[mark:show-lit]] ဒီသမိုင်းတွေကို သိခြင်းက စနစ်ကို မုန်းတီးဖို့ မဟုတ်ဘဲ ပညာသတိနဲ့ အသုံးချဖို့ပါ။
+      [[mark:pt-out]] ဘွဲ့ရရင် သင်ယူမှုပြီးပြီ၊ ငွေသားချည်း စုထားရင် လုံခြုံပြီဆိုတဲ့ အရင်ရာစုက
+      default script တွေကို မျက်စိမှိတ် မလိုက်ပါနဲ့။ [[mark:pt-str]] အဲဒီအစား ကျောင်းပညာကို အခြေခံယူပြီး
+      တစ်သက်တာ ကိုယ်တိုင်သင်ယူမှုနဲ့ ဖြည့်စွက်ပါ။ ဝင်ငွေရှာနိုင်တဲ့ စွမ်းရည် Skills တွေနဲ့ ရေရှည်
+      တန်ဖိုးထုတ်ပေးတဲ့ Assets တွေမှာ စနစ်တကျ ရင်းနှီးမြှုပ်နှံပါ။
+    sources:
+      - {
+          title: "Ray Dalio — Principles for Dealing with the Changing World Order",
+          url: "https://www.principles.com/the-changing-world-order/",
+        }
+    actions:
+      - { id: show-lit, type: slide.show, at: { mark: show-lit }, slideId: literacy-1 }
+      - { id: pt-out, type: slide.point, at: { mark: pt-out }, target: { x: 0.265, y: 0.38 } }
+      - { id: pt-str, type: slide.point, at: { mark: pt-str }, target: { x: 0.735, y: 0.38 } }
+
+  - id: audit
+    chapter: မည်သည့်စနစ်ကိုမဆို စစ်ဆေးမေးခွန်း ၃ ခု
+    narration: >-
+      [[mark:close-slide]] ကျောင်း၊ ဘဏ်၊ ကုမ္ပဏီ၊ ဥပဒေ ဘယ်စနစ်ကိုမဆို လေ့လာတဲ့အခါ whiteboard ပေါ်က
+      မေးခွန်း သုံးခုကို မေးကြည့်ပါ။ [[mark:draw-1]] ပထမ၊ ဒီစနစ်ကို ဘယ်ရာစုမှာ ဘယ်သူတွေက စတင်တည်ထောင်ခဲ့တာလဲ။
+      [[mark:draw-2]] ဒုတိယ၊ အဲဒီခေတ်က ဘယ်ပြဿနာကို ဖြေရှင်းဖို့ ဒီဇိုင်းဆွဲခဲ့တာလဲ။ [[mark:draw-3]]
+      တတိယ၊ ဒီနေ့ခေတ်အထိ အသုံးဝင်နေသေးတဲ့ အပိုင်းကို ယူသုံးပြီး ခေတ်နောက်ကျနေတဲ့ အပိုင်းကို ကိုယ်တိုင်
+      အဆင့်မြှင့်တင်ပါ။
+    sources:
+      - {
+          title: "John Taylor Gatto — Weapons of Mass Instruction",
+          url: "https://www.newsociety.com/Books/W/Weapons-of-Mass-Instruction",
+        }
+    actions:
+      - { id: close-slide, type: slide.close, at: { mark: close-slide } }
+      - id: draw-1
+        type: whiteboard.apply
+        at: { mark: draw-1 }
+        open: true
+        upsertIds: [wb-title, wb-1, wb-t1]
+        drawMs: 1200
+      - id: draw-2
+        type: whiteboard.apply
+        at: { mark: draw-2 }
+        upsertIds: [wb-2, wb-t2]
+        drawMs: 900
+      - id: draw-3
+        type: whiteboard.apply
+        at: { mark: draw-3 }
+        upsertIds: [wb-3, wb-t3]
+        drawMs: 900
+      - {
+          id: pt-wb3,
+          type: whiteboard.point,
+          at: { afterAction: draw-3 },
+          target: { assetId: wb-t3 },
+        }
+
+  - id: practice
+    chapter: Default Script Audit လေ့ကျင့်ခန်း
+    narration: >-
+      [[mark:open-nb]] အခု notebook ထဲမှာ ဒီ lesson ရဲ့ အဓိကအချက် သုံးချက်နဲ့ Default Script Audit
+      လေ့ကျင့်ခန်းကို ထည့်သွင်းလိုက်ပါမယ်။ [[mark:type-nb]] မှတ်ထားရမယ့် အချက် သုံးချက်က ပထမ၊
+      ကျောင်းပညာရေးစနစ်ဟာ စက်မှုခေတ် စာတတ်မြောက်ရေးအတွက် ဒီဇိုင်းဆွဲခဲ့တာမို့ ကိုယ်တိုင်သင်ယူမှုနဲ့
+      ဖြည့်စွက်ရပါမယ်။ ဒုတိယ၊ ၁၉၇၁ နောက်ပိုင်း Fiat ငွေကြေးစနစ်မှာ Inflation ကြောင့် ငွေသားချည်း
+      စုထားရုံနဲ့ ဝယ်နိုင်အား ကျဆင်းပါတယ်။ တတိယ၊ စနစ်တိုင်းရဲ့ သမိုင်းကို သိထားမှ ပညာသတိနဲ့
+      အသုံးချနိုင်ပါမယ်။ [[mark:sel-ex]] ဒီနေရာမှာ pause လုပ်ပြီး ကျောင်းနဲ့ လူမှုပတ်ဝန်းကျင်ကနေ
+      ကိုယ်အမွေရထားတဲ့ အောင်မြင်မှုနဲ့ ငွေကြေးဆိုင်ရာ default script နှစ်ခုကို ရေးချစစ်ဆေးကြည့်ပါ။
+      ဒီစနစ်တွေ အားလုံးဟာ သဘာဝနိယာမတွေ မဟုတ်ဘဲ လူသားတွေ ဖန်တီးထားတဲ့ စည်းမျဉ်းတွေ ဖြစ်ပါတယ်။
+      နောက်ဆုံး lesson 5.3 မှာတော့ Reality နဲ့ Perspective ကွာခြားချက်၊ Game Theory နဲ့ သင်ခန်းစာ
+      အားလုံးကို ပေါင်းစည်းမယ့် Personal Operating System ကို အတူတည်ဆောက်ကြပါမယ်။
+    sources:
+      - {
+          title: "Life, Learning & Career Mastery Course Outline — Lesson 5.2",
+          url: "https://github.com/channyeintun/next-editor",
+        }
+    actions:
+      - { id: close-wb, type: whiteboard.apply, at: { mark: open-nb }, open: false }
+      - {
+          id: open-nb,
+          type: workspace.openFile,
+          at: { afterAction: close-wb },
+          path: notebook/18-history-systems-money.md,
+        }
+      - id: type-nb
+        type: editor.type
+        at: { mark: type-nb }
+        target:
+          {
+            file: notebook/18-history-systems-money.md,
+            after: "## My Default Script Audit\n",
+            occurrence: 1,
+          }
+        text: |
+
+          ### 3 Key Takeaways
+          1. Factory-era schooling built mass literacy, not self-directed learning or financial skill.
+          2. Post-1971 fiat currency loses purchasing power via inflation; invest in skills and assets.
+          3. Knowing a system's history lets you keep what works and upgrade outdated scripts.
+
+          ### Default Script Audit (Pause & Fill In)
+          - **Inherited script #1 about education/career I absorbed growing up:** 
+          - **Inherited script #2 about money/saving I absorbed growing up:** 
+          - **Which parts still serve me vs. which outdated rules I am replacing today:** 
+        cadence: line-by-line
+      - id: sel-ex
+        type: editor.select
+        at: { mark: sel-ex }
+        target:
+          {
+            file: notebook/18-history-systems-money.md,
+            text: "### Default Script Audit (Pause & Fill In)\n- **Inherited script #1 about education/career I absorbed growing up:** ",
+            occurrence: 1,
+          }
+      - {
+          id: expect-nb,
+          type: expect.file,
+          at: { afterAction: type-nb },
+          path: notebook/18-history-systems-money.md,
+          contains: "### Default Script Audit",
+        }
+
+checks:
+  - { type: timing.p95Ms, max: 300 }

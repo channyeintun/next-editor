@@ -1,0 +1,455 @@
+# Life, Learning & Career Mastery — Lesson 5.3 (Burmese) + Course Capstone
+# Module 5: Career Strategy & Understanding Systems
+# Topic: Reality vs. Perspective, Game Theory & Your Personal Operating System
+# Anchor books: Sapiens (Harari); Theory of Games (von Neumann & Morgenstern); The Evolution of Cooperation (Axelrod); Finite and Infinite Games (Carse)
+schemaVersion: 1
+
+lesson:
+  slug: life-mastery-19-reality-game-theory
+  title: "Life & Career 19: Reality vs. Perspective၊ Game Theory နှင့် Personal Operating System"
+  locale: my-MM
+  workspace:
+    lessonType: javascript
+    name: Life & Career Mastery
+    entryFilePath: notebook/19-personal-operating-system.md
+    sidebarStartsCollapsed: true
+    files:
+      README.md: |
+        # ဘဝ၊ အသိပညာနှင့် အသက်မွေးဝမ်းကျောင်းဆိုင်ရာ လက်တွေ့လမ်းညွှန်
+
+        ## Module 5 — Lesson 5.3 & Course Capstone
+        - **Lesson 5.3**: Reality vs. Perspective & Game Theory (`notebook/19-personal-operating-system.md`)
+        - Anchor Books: *Sapiens* (Harari), *Theory of Games* (von Neumann & Morgenstern), *The Evolution of Cooperation* (Axelrod), *Finite and Infinite Games* (Carse)
+      notebook/19-personal-operating-system.md: |+
+        # Lesson 5.3 & Capstone — Reality, Game Theory & My Personal OS
+
+        ## Core Principle
+        > "Play iterated positive-sum games with long-term people — trust compounds faster than any shortcut."
+
+        ## My 5-Module Personal Operating System
+      package.json: |
+        {
+          "name": "life-career-mastery",
+          "private": true,
+          "version": "1.0.0",
+          "scripts": {
+            "dev": "echo concept lesson: nothing to run"
+          }
+        }
+  slides:
+    - id: reality-1
+      contentType: html
+      name: "3 Layers of Reality — Yuval Noah Harari"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+        <style>
+          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
+          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+          @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+          .in{animation:in .55s ease-out both}
+          .d1{animation-delay:.18s}.d2{animation-delay:.35s}
+          .ring{transform-box:fill-box;transform-origin:center;animation:pulse 3.6s ease-in-out infinite}
+          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+        </style>
+        <defs>
+          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
+          <radialGradient id="g1" cx="0.28" cy="0.54" r="0.55"><stop offset="0" stop-color="#b794f6" stop-opacity="0.16"/><stop offset="1" stop-color="#b794f6" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="#0b0e14"/>
+        <rect width="1600" height="900" fill="url(#dots)"/>
+        <rect width="1600" height="900" fill="url(#g1)"/>
+        <text x="80" y="84" font-size="22" fill="#b794f6" font-weight="700" letter-spacing="0.16em">MODULE 5 · LESSON 5.3 · SAPIENS (YUVAL NOAH HARARI)</text>
+        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">စာရွက်တစ်ရွက်က ဘာကြောင့် လူ့ဘဝတွေကို ထိန်းချုပ်နိုင်တာလဲ — Reality ၃ လွှာ</text>
+        <circle cx="385" cy="525" r="245" fill="#b794f6" opacity="0.1" stroke="#b794f6" stroke-width="3" stroke-dasharray="12 8" class="ring"/>
+        <circle cx="385" cy="525" r="165" fill="#f6c453" opacity="0.12" stroke="#f6c453" stroke-width="3"/>
+        <circle cx="385" cy="525" r="88" fill="#4fd1c5" opacity="0.24" stroke="#4fd1c5" stroke-width="3.5"/>
+        <text x="385" y="520" font-size="22" text-anchor="middle" fill="#edf2f7" font-weight="700">Objective</text>
+        <text x="385" y="548" font-size="18" text-anchor="middle" fill="#4fd1c5">Physics</text>
+        <text x="385" y="395" font-size="21" text-anchor="middle" fill="#f6c453" font-weight="700">Subjective</text>
+        <text x="385" y="315" font-size="22" text-anchor="middle" fill="#b794f6" font-weight="700">Intersubjective</text>
+        <g class="in">
+          <rect x="705" y="230" width="805" height="170" rx="20" fill="#121824" stroke="#4fd1c5" stroke-width="2.5"/>
+          <text x="745" y="285" font-size="27" fill="#4fd1c5" font-weight="700">1. Objective Reality (သဘာဝအရှိတရား)</text>
+          <text x="745" y="335" font-size="22" fill="#edf2f7">ကမ္ဘာ့ဆွဲအား၊ ရူပဗေဒ၊ အိုနာသေ — ဘယ်သူမှ မယုံလည်း အမှန်တကယ် ရှိနေ</text>
+        </g>
+        <g class="in d1">
+          <rect x="705" y="425" width="805" height="170" rx="20" fill="#121824" stroke="#f6c453" stroke-width="2.5"/>
+          <text x="745" y="480" font-size="27" fill="#f6c453" font-weight="700">2. Subjective Reality (ကိုယ်ပိုင်ခံစားချက်)</text>
+          <text x="745" y="530" font-size="22" fill="#edf2f7">ကိုယ်တစ်ဦးတည်းရဲ့ ဝမ်းနည်းမှု၊ ကြောက်စိတ်၊ မျှော်လင့်ချက်များ</text>
+        </g>
+        <g class="in d2">
+          <rect x="705" y="620" width="805" height="190" rx="20" fill="#121824" stroke="#b794f6" stroke-width="3"/>
+          <rect x="705" y="620" width="805" height="190" rx="20" fill="#b794f6" opacity="0.08"/>
+          <text x="745" y="675" font-size="27" fill="#b794f6" font-weight="700">3. Intersubjective Reality (စုပေါင်းသဘောတူ ကမ္ဘာ)</text>
+          <text x="745" y="725" font-size="22" fill="#edf2f7">ငွေစက္ကူ၊ ဘွဲ့လက်မှတ်၊ ကုမ္ပဏီ၊ ရာထူး — လူသန်းပေါင်းများစွာ ဝိုင်းယုံလို့သာ တန်ဖိုးရှိ</text>
+          <text x="745" y="768" font-size="21" fill="#b794f6">ဒါကိုမြင်ရင် ရာထူးဂုဏ်ပကာသနကို မကိုးကွယ်ဘဲ စနစ်ကို ဉာဏ်ရှိရှိ သုံးနိုင်မယ်</text>
+        </g>
+        </svg>
+    - id: game-1
+      contentType: html
+      name: "Game Theory — Prisoner's Dilemma & Nash Equilibrium"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+        <style>
+          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
+          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+          @keyframes glow{0%,100%{stroke-opacity:.5}50%{stroke-opacity:1}}
+          .in{animation:in .55s ease-out both}
+          .d1{animation-delay:.22s}
+          .win{animation:glow 2.2s ease-in-out infinite}
+          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+        </style>
+        <defs>
+          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
+          <radialGradient id="g1" cx="0.32" cy="0.54" r="0.55"><stop offset="0" stop-color="#68d391" stop-opacity="0.14"/><stop offset="1" stop-color="#68d391" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="#0b0e14"/>
+        <rect width="1600" height="900" fill="url(#dots)"/>
+        <rect width="1600" height="900" fill="url(#g1)"/>
+        <text x="80" y="84" font-size="22" fill="#4fd1c5" font-weight="700" letter-spacing="0.16em">GAME THEORY · JOHN VON NEUMANN &amp; JOHN NASH</text>
+        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">Prisoner's Dilemma — ကိုယ်ကျိုးချည်းတွက်ရင် နှစ်ဖက်လုံး ဘာကြောင့် ရှုံးသွားတာလဲ</text>
+        <text x="415" y="265" font-size="23" text-anchor="middle" fill="#68d391" font-weight="700">Partner: Cooperate</text>
+        <text x="725" y="265" font-size="23" text-anchor="middle" fill="#fc8181" font-weight="700">Partner: Defect (Cheat)</text>
+        <text x="155" y="405" font-size="23" text-anchor="middle" fill="#68d391" font-weight="700">You: Cooperate</text>
+        <text x="155" y="645" font-size="23" text-anchor="middle" fill="#fc8181" font-weight="700">You: Defect</text>
+        <rect x="270" y="295" width="290" height="210" rx="18" fill="#121824" stroke="#68d391" stroke-width="4" class="win"/>
+        <rect x="270" y="295" width="290" height="210" rx="18" fill="#68d391" opacity="0.1"/>
+        <text x="415" y="382" font-size="30" text-anchor="middle" fill="#68d391" font-weight="800">+3 , +3</text>
+        <text x="415" y="432" font-size="22" text-anchor="middle" fill="#edf2f7">Win-Win · Mutual Trust</text>
+        <rect x="580" y="295" width="290" height="210" rx="18" fill="#121824" stroke="#f6c453" stroke-width="2.5"/>
+        <text x="725" y="382" font-size="30" text-anchor="middle" fill="#f6c453" font-weight="800">0 , +5</text>
+        <text x="725" y="432" font-size="22" text-anchor="middle" fill="#cbd5e0">Naive Sucker Trap</text>
+        <rect x="270" y="535" width="290" height="210" rx="18" fill="#121824" stroke="#f6c453" stroke-width="2.5"/>
+        <text x="415" y="622" font-size="30" text-anchor="middle" fill="#f6c453" font-weight="800">+5 , 0</text>
+        <text x="415" y="672" font-size="22" text-anchor="middle" fill="#cbd5e0">One-Shot Scam</text>
+        <rect x="580" y="535" width="290" height="210" rx="18" fill="#121824" stroke="#fc8181" stroke-width="3"/>
+        <rect x="580" y="535" width="290" height="210" rx="18" fill="#fc8181" opacity="0.1"/>
+        <text x="725" y="622" font-size="30" text-anchor="middle" fill="#fc8181" font-weight="800">+1 , +1</text>
+        <text x="725" y="672" font-size="22" text-anchor="middle" fill="#fc8181">Nash Trap · Both Lose</text>
+        <g class="in d1">
+          <rect x="935" y="295" width="575" height="450" rx="22" fill="#121824" stroke="#4fd1c5" stroke-width="2.5"/>
+          <text x="975" y="362" font-size="28" fill="#4fd1c5" font-weight="700">Zero-Sum vs. Iterated Games</text>
+          <text x="975" y="425" font-size="23" fill="#edf2f7">• John von Neumann — Game Theory နဲ့</text>
+          <text x="975" y="465" font-size="23" fill="#cbd5e0">  ခေတ်သစ်ကွန်ပျူတာ architecture ဖန်တီးရှင်</text>
+          <text x="975" y="535" font-size="23" fill="#edf2f7">• တစ်ခါတည်း ကစားတဲ့ One-Shot Game မှာ</text>
+          <text x="975" y="575" font-size="23" fill="#fc8181">  လိမ်သူက ခဏမြတ်သလို ထင်ရပေမဲ့</text>
+          <text x="975" y="645" font-size="24" fill="#68d391" font-weight="600">ဘဝနဲ့ Career က ထပ်ခါတလဲလဲ ကစားရတဲ့</text>
+          <text x="975" y="688" font-size="24" fill="#68d391" font-weight="600">Iterated Positive-Sum Game ဖြစ်ပါတယ်</text>
+        </g>
+        </svg>
+    - id: capstone-1
+      contentType: html
+      name: "Course Capstone — Your 5-Module Personal Operating System"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+        <style>
+          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
+          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+          @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+          .in{animation:in .55s ease-out both}
+          .d1{animation-delay:.12s}.d2{animation-delay:.24s}.d3{animation-delay:.36s}.d4{animation-delay:.48s}
+          .core{transform-box:fill-box;transform-origin:center;animation:pulse 3s ease-in-out infinite}
+          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+        </style>
+        <defs>
+          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
+          <radialGradient id="g1" cx="0.5" cy="0.52" r="0.65"><stop offset="0" stop-color="#f6c453" stop-opacity="0.16"/><stop offset="1" stop-color="#f6c453" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="#0b0e14"/>
+        <rect width="1600" height="900" fill="url(#dots)"/>
+        <rect width="1600" height="900" fill="url(#g1)"/>
+        <text x="80" y="84" font-size="22" fill="#f6c453" font-weight="700" letter-spacing="0.16em">COURSE CAPSTONE · PERSONAL OPERATING SYSTEM</text>
+        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">သင်ခန်းစာ ၅ ခုလုံးကို ပေါင်းစည်းမယ့် ကိုယ်ပိုင် ဘဝလည်ပတ်မှုစနစ်</text>
+        <g class="in">
+          <rect x="110" y="210" width="1380" height="105" rx="18" fill="#121824" stroke="#4fd1c5" stroke-width="2.5"/>
+          <text x="150" y="272" font-size="26" fill="#4fd1c5" font-weight="700">M1 · Learning Stack</text>
+          <text x="485" y="272" font-size="23" fill="#edf2f7">Feynman Technique · Sequential Foundations · Deliberate Habits · Execution</text>
+        </g>
+        <g class="in d1">
+          <rect x="110" y="335" width="1380" height="105" rx="18" fill="#121824" stroke="#f6c453" stroke-width="2.5"/>
+          <text x="150" y="397" font-size="26" fill="#f6c453" font-weight="700">M2 · Character &amp; Clarity</text>
+          <text x="485" y="397" font-size="23" fill="#edf2f7">100% Integrity · Clear Mind (အကြည်ဓာတ်) · Resilience · Digital Minimalism · Mentors</text>
+        </g>
+        <g class="in d2">
+          <rect x="110" y="460" width="1380" height="105" rx="18" fill="#121824" stroke="#b794f6" stroke-width="2.5"/>
+          <text x="150" y="522" font-size="26" fill="#b794f6" font-weight="700">M3 · Upgraded Mind</text>
+          <text x="485" y="522" font-size="23" fill="#edf2f7">သုတ + ရသ Reading · System 2 &amp; Inversion · EQ Pause &amp; Name · Open-Minded Dots</text>
+        </g>
+        <g class="in d3">
+          <rect x="110" y="585" width="1380" height="105" rx="18" fill="#121824" stroke="#68d391" stroke-width="2.5"/>
+          <text x="150" y="647" font-size="26" fill="#68d391" font-weight="700">M4 · Human Connection</text>
+          <text x="485" y="647" font-size="23" fill="#edf2f7">Luck Surface Area · Weak Ties · Listen First &amp; Gentleness · STAR &amp; Giver Network</text>
+        </g>
+        <g class="in d4">
+          <rect x="110" y="710" width="1380" height="115" rx="18" fill="#121824" stroke="#edf2f7" stroke-width="3" class="core"/>
+          <rect x="110" y="710" width="1380" height="115" rx="18" fill="#68d391" opacity="0.08"/>
+          <text x="150" y="778" font-size="27" fill="#edf2f7" font-weight="800">M5 · Systems &amp; Games</text>
+          <text x="485" y="778" font-size="24" fill="#68d391" font-weight="600">Compounding Career Portfolio · System Literacy · Iterated Positive-Sum Games</text>
+        </g>
+        </svg>
+  whiteboardAssets:
+    - id: wb-title
+      kind: text
+      x: 270
+      y: 165
+      width: 780
+      height: 48
+      text: "Axelrod's 4 Rules of Tit-for-Tat"
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: wb-1
+      kind: rectangle
+      x: 265
+      y: 265
+      width: 380
+      height: 150
+      rounded: true
+      strokeColor: "#2f9e44"
+    - id: wb-t1
+      kind: text
+      x: 280
+      y: 310
+      width: 350
+      height: 60
+      text: "1. Be Nice\nStart with trust"
+      fontSize: 28
+      strokeColor: "#2f9e44"
+      align: center
+    - id: wb-2
+      kind: rectangle
+      x: 700
+      y: 265
+      width: 380
+      height: 150
+      rounded: true
+      strokeColor: "#e03131"
+    - id: wb-t2
+      kind: text
+      x: 715
+      y: 310
+      width: 350
+      height: 60
+      text: "2. Be Firm\nSet clear boundaries"
+      fontSize: 28
+      strokeColor: "#e03131"
+      align: center
+    - id: wb-3
+      kind: rectangle
+      x: 265
+      y: 455
+      width: 380
+      height: 150
+      rounded: true
+      strokeColor: "#1971c2"
+    - id: wb-t3
+      kind: text
+      x: 280
+      y: 500
+      width: 350
+      height: 60
+      text: "3. Forgive\nDo not hold grudges"
+      fontSize: 28
+      strokeColor: "#1971c2"
+      align: center
+    - id: wb-4
+      kind: rectangle
+      x: 700
+      y: 455
+      width: 380
+      height: 150
+      rounded: true
+      strokeColor: "#f08c00"
+    - id: wb-t4
+      kind: text
+      x: 715
+      y: 500
+      width: 350
+      height: 60
+      text: "4. Be Clear\nPredictable ethics"
+      fontSize: 28
+      strokeColor: "#f08c00"
+      align: center
+
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 503
+
+runtime:
+  kind: webcontainer
+  adapterVersion: 1
+  defaultMode: live
+  initCommand: ""
+  runCommand: pnpm dev
+  environment: {}
+
+scenes:
+  - id: reality
+    chapter: Reality နှင့် Perspective — အရှိတရား ၃ လွှာ
+    narration: >-
+      [[mark:show-real]] နောက်ဆုံး lesson 5.3 မှ ကြိုဆိုပါတယ်။ ဘာကြောင့် စာရွက်တစ်ရွက်ဖြစ်တဲ့ ငွေစက္ကူနဲ့
+      ဘွဲ့လက်မှတ်က လူ့ဘဝတွေအပေါ် ကြီးမားတဲ့ အာဏာ ရှိနေတာလဲ။ သမိုင်းပညာရှင် Yuval Noah Harari ရဲ့
+      Sapiens စာအုပ်က အရှိတရား သုံးလွှာကို ခွဲပြပါတယ်။ [[mark:pt-obj]] အတွင်းဆုံး Objective Reality က
+      ကမ္ဘာ့ဆွဲအားနဲ့ အိုနာသေလို ဘယ်သူမှ မယုံလည်း ရှိနေတဲ့ သဘာဝတရားပါ။ ဒုတိယ Subjective Reality က
+      ကိုယ်တစ်ဦးတည်းရဲ့ ခံစားချက်ပါ။ [[mark:pt-inter]] အပြင်ဆုံး Intersubjective Reality ကတော့ ငွေ၊
+      ကုမ္ပဏီ၊ ဘွဲ့လက်မှတ်နဲ့ ရာထူးတွေပါ — လူသန်းပေါင်းများစွာ ဝိုင်းယုံကြည်သဘောတူထားလို့သာ တန်ဖိုးရှိတာ
+      ဖြစ်ပါတယ်။ ဒီကွာခြားချက်ကို မြင်တဲ့အခါ ရာထူးဂုဏ်ပကာသနကို ကျွန်ခံမကိုးကွယ်ဘဲ လူ့အဖွဲ့အစည်းနဲ့
+      ဉာဏ်ရှိရှိ ညှိနှိုင်းပူးပေါင်းနိုင်လာပါတယ်။
+    sources:
+      - {
+          title: "Yuval Noah Harari — Sapiens: A Brief History of Humankind",
+          url: "https://www.ynharari.com/book/sapiens-2/",
+        }
+    actions:
+      - { id: show-real, type: slide.show, at: { mark: show-real }, slideId: reality-1 }
+      - { id: pt-obj, type: slide.point, at: { mark: pt-obj }, target: { x: 0.69, y: 0.34 } }
+      - { id: pt-inter, type: slide.point, at: { mark: pt-inter }, target: { x: 0.69, y: 0.78 } }
+
+  - id: game
+    chapter: Game Theory၊ Prisoner's Dilemma နှင့် Iterated Games
+    narration: >-
+      [[mark:show-game]] အဲဒီလူ့အဖွဲ့အစည်းထဲ ညှိနှိုင်းဆုံးဖြတ်ဖို့ အကောင်းဆုံး ကိရိယာကတော့ Game Theory ပါ။
+      ခေတ်သစ်ကွန်ပျူတာ architecture ကို ဖန်တီးခဲ့တဲ့ ပါရမီရှင် John von Neumann နဲ့ နိုဘယ်ဆုရှင်
+      John Nash တို့က လူသားတွေရဲ့ မဟာဗျူဟာ အပြန်အလှန် တုံ့ပြန်ပုံကို ဖော်ထုတ်ခဲ့ပါတယ်။ [[mark:pt-nash]]
+      Prisoner's Dilemma ဇယားမှာ နှစ်ဖက်လုံးက ကိုယ်ကျိုးချည်းတွက်ပြီး သစ္စာဖောက်ကြရင် နှစ်ဦးစလုံး
+      အရှုံးနဲ့ ပိတ်မိတဲ့ Nash Trap ထဲ ရောက်သွားပါတယ်။ [[mark:pt-win]] တစ်ခါတည်း ကစားတဲ့ One-Shot Game မှာ
+      လိမ်သူက ခဏမြတ်သလို ထင်ရပေမဲ့ ဘဝနဲ့ Career ဟာ James Carse ပြောသလို ထပ်ခါတလဲလဲ ကစားရတဲ့
+      Iterated Positive-Sum Game ဖြစ်ပါတယ်။ ရေရှည်မှာ ယုံကြည်မှုနဲ့ Win-Win ပူးပေါင်းဆောင်ရွက်သူတွေကသာ
+      အနိုင်ရပါတယ်။
+    sources:
+      - {
+          title: "John von Neumann & Oskar Morgenstern — Theory of Games and Economic Behavior (1944)",
+          url: "https://press.princeton.edu/books/paperback/9780691130613/theory-of-games-and-economic-behavior",
+        }
+      - {
+          title: "James P. Carse — Finite and Infinite Games (Free Press)",
+          url: "https://www.simonandschuster.com/books/Finite-and-Infinite-Games/James-Carse/9781476731711",
+        }
+    actions:
+      - { id: show-game, type: slide.show, at: { mark: show-game }, slideId: game-1 }
+      - { id: pt-nash, type: slide.point, at: { mark: pt-nash }, target: { x: 0.453, y: 0.71 } }
+      - { id: pt-win, type: slide.point, at: { mark: pt-win }, target: { x: 0.259, y: 0.44 } }
+
+  - id: titfortat
+    chapter: Robert Axelrod ၏ Tit-for-Tat စည်းမျဉ်း ၄ ချက်
+    narration: >-
+      [[mark:close-slide]] Iterated Game ထဲမှာ အနိုင်ရဆုံး မဟာဗျူဟာဖြစ်တဲ့ Robert Axelrod ရဲ့ Tit-for-Tat
+      စည်းမျဉ်း လေးချက်ကို whiteboard ပေါ်မှာ ဆွဲထားကြရအောင်။ [[mark:draw-12]] ပထမ၊ Be Nice — အမြဲတမ်း
+      ယုံကြည်မှုနဲ့ ရိုးသားစွာ စတင်ပါ။ ဒုတိယ၊ Be Firm — တစ်ဖက်သားက အခွင့်အရေးယူ လိမ်လည်လာရင် ငြိမ်မခံဘဲ
+      ပြတ်သားတဲ့ စည်းတားပါ။ [[mark:draw-34]] တတိယ၊ Forgive — သူပြန်ကောင်းမွန်လာရင် အငြိုးမထားဘဲ
+      ပူးပေါင်းမှု ပြန်စပါ။ စတုတ္ထ၊ Be Clear — သင့်ကိုယ်ကျင့်တရားနဲ့ စည်းမျဉ်းကို လူတိုင်း ရှင်းရှင်းလင်းလင်း
+      သိနေပါစေ။ ဒါဟာ Module 2 က သီလနဲ့ Module 4 က People Skills ကို သင်္ချာနည်းကျ သက်သေပြလိုက်တာပါ။
+    sources:
+      - {
+          title: "Robert Axelrod — The Evolution of Cooperation (Basic Books)",
+          url: "https://www.hachettebookgroup.com/titles/robert-axelrod/the-evolution-of-cooperation/9780465005642/",
+        }
+    actions:
+      - { id: close-slide, type: slide.close, at: { mark: close-slide } }
+      - id: draw-12
+        type: whiteboard.apply
+        at: { mark: draw-12 }
+        open: true
+        upsertIds: [wb-title, wb-1, wb-t1, wb-2, wb-t2]
+        drawMs: 1800
+      - id: draw-34
+        type: whiteboard.apply
+        at: { mark: draw-34 }
+        upsertIds: [wb-3, wb-t3, wb-4, wb-t4]
+        drawMs: 1500
+      - {
+          id: pt-wb4,
+          type: whiteboard.point,
+          at: { afterAction: draw-34 },
+          target: { assetId: wb-t4 },
+        }
+
+  - id: capstone
+    chapter: Course Capstone — သင်ခန်းစာ ၅ ခုလုံးကို ပေါင်းစည်းခြင်း
+    narration: >-
+      [[mark:show-cap]] အခု ကျွန်တော်တို့ သင်တန်းတစ်ခုလုံးရဲ့ ပန်းတိုင်ဖြစ်တဲ့ Module ငါးခုလုံး ပေါင်းစည်းပုံကို
+      ကြည့်ကြရအောင်။ [[mark:pt-m12]] Module 1 မှာ Feynman နဲ့ အခြေခံအဆင့်လိုက် သင်ယူမှုကို တည်ဆောက်ခဲ့ပြီး
+      Module 2 မှာ ၁၀၀ ရာခိုင်နှုန်း ကိုယ်ကျင့်တရား၊ စိတ်အကြည်ဓာတ်နဲ့ Attention ကာကွယ်မှု ကျောက်ဆူးချခဲ့ပါတယ်။
+      [[mark:pt-m34]] Module 3 မှာ သုတရသ စာဖတ်ခြင်း၊ System 2 နဲ့ EQ ကို အဆင့်မြှင့်ပြီး Module 4 မှာ
+      Luck Surface Area၊ နားထောင်တတ်မှုနဲ့ Giver Networking ကို တည်ဆောက်ခဲ့ပါတယ်။ [[mark:pt-m5]]
+      နောက်ဆုံး Module 5 မှာတော့ Career Portfolio၊ စနစ်သမိုင်းနဲ့ Iterated Positive-Sum Games တွေနဲ့
+      တစ်သက်တာ လမ်းပြမြေပုံ ပြည့်စုံသွားပါပြီ။
+    sources:
+      - {
+          title: "Life, Learning & Career Mastery — Full 5-Module Course Synthesis",
+          url: "https://github.com/channyeintun/next-editor",
+        }
+    actions:
+      - { id: close-wb, type: whiteboard.apply, at: { mark: show-cap }, open: false }
+      - { id: show-cap, type: slide.show, at: { afterAction: close-wb }, slideId: capstone-1 }
+      - { id: pt-m12, type: slide.point, at: { mark: pt-m12 }, target: { x: 0.2, y: 0.33 } }
+      - { id: pt-m34, type: slide.point, at: { mark: pt-m34 }, target: { x: 0.2, y: 0.61 } }
+      - { id: pt-m5, type: slide.point, at: { mark: pt-m5 }, target: { x: 0.2, y: 0.89 } }
+
+  - id: practice
+    chapter: တစ်မျက်နှာ Personal Operating System တည်ဆောက်ခြင်း
+    narration: >-
+      [[mark:open-nb]] အခု နောက်ဆုံး notebook ထဲမှာ တစ်သက်တာ သုံးနိုင်မယ့် တစ်မျက်နှာစာ Personal Operating
+      System Capstone ပုံစံကို ထည့်သွင်းလိုက်ပါမယ်။ [[mark:type-nb]] မှတ်ထားရမယ့် အချက် သုံးချက်က ပထမ၊
+      သဘာဝအရှိတရား Objective Reality နဲ့ လူတွေဖန်တီးထားတဲ့ Intersubjective script တွေကို ခွဲခြားမြင်ပါ။
+      ဒုတိယ၊ ဘဝနဲ့ Career ဟာ တစ်ခါတည်း ကစားရတဲ့ Zero-Sum တိုက်ပွဲမဟုတ်ဘဲ ထပ်ခါတလဲလဲ ကစားရတဲ့
+      Iterated Positive-Sum Game ဖြစ်ပါတယ်။ တတိယ၊ ရေရှည်မှာ Tit-for-Tat နည်းအတိုင်း ရိုးသားစွာစတင်ပြီး
+      ပြတ်သားတဲ့စည်း၊ ခွင့်လွှတ်မှုနဲ့ ရှင်းလင်းတဲ့ ကိုယ်ကျင့်တရားကို ကိုင်စွဲပါ။ [[mark:sel-ex]]
+      ဒီနေရာမှာ pause လုပ်ပြီး Module 1 ကနေ Module 5 အထိ ကိုယ့်ရဲ့ ကတိကဝတ် ငါးချက်ကို ရေးဖြည့်ကာ
+      နေ့စဉ်မြင်နိုင်တဲ့ နေရာမှာ သိမ်းထားလိုက်ပါ။ ဒီသင်တန်းတစ်ခုလုံးကို အစအဆုံး အတူလိုက်ပါ
+      သင်ယူခဲ့တဲ့အတွက် ကျေးဇူးအများကြီးတင်ပါတယ်။ ရိုးသားမှု၊ စိတ်အကြည်ဓာတ်နဲ့ ရေရှည် Win-Win စိတ်ဓာတ်နဲ့
+      ကိုယ်ပိုင် Career Portfolio ကို လက်တွေ့ တည်ဆောက်နိုင်ပါစေလို့ ဆုမွန်ကောင်း တောင်းလိုက်ပါတယ်။
+    sources:
+      - {
+          title: "Life, Learning & Career Mastery Course Outline — Capstone",
+          url: "https://github.com/channyeintun/next-editor",
+        }
+    actions:
+      - { id: close-cap, type: slide.close, at: { mark: open-nb } }
+      - {
+          id: open-nb,
+          type: workspace.openFile,
+          at: { afterAction: close-cap },
+          path: notebook/19-personal-operating-system.md,
+        }
+      - id: type-nb
+        type: editor.type
+        at: { mark: type-nb }
+        target:
+          {
+            file: notebook/19-personal-operating-system.md,
+            after: "## My 5-Module Personal Operating System\n",
+            occurrence: 1,
+          }
+        text: |
+
+          ### 3 Key Takeaways (Lesson 5.3)
+          1. Separate Objective Reality from Intersubjective social scripts (titles, prestige, money).
+          2. Life and career are Iterated Positive-Sum Games, not one-shot zero-sum battles.
+          3. Tit-for-Tat wins long-term: start nice, hold firm boundaries, forgive fast, stay clear.
+
+          ### Course Capstone — 1-Page Personal OS (Pause & Fill In)
+          - **M1 Learning Stack (1 foundation + 1 output this month):** 
+          - **M2 Character & Clarity (3 non-negotiables + 1 leak sealed):** 
+          - **M3 Thinking & Reading (1 bias to catch + Suta/Rasa plan):** 
+          - **M4 Relationship Commitment (giving & listening first):** 
+          - **M5 Career & Game Board (12-month Portfolio + positive-sum games):** 
+        cadence: line-by-line
+      - id: sel-ex
+        type: editor.select
+        at: { mark: sel-ex }
+        target:
+          {
+            file: notebook/19-personal-operating-system.md,
+            text: "### Course Capstone — 1-Page Personal OS (Pause & Fill In)\n- **M1 Learning Stack (1 foundation + 1 output this month):** ",
+            occurrence: 1,
+          }
+      - {
+          id: expect-nb,
+          type: expect.file,
+          at: { afterAction: type-nb },
+          path: notebook/19-personal-operating-system.md,
+          contains: "### Course Capstone — 1-Page Personal OS",
+        }
+
+checks:
+  - { type: timing.p95Ms, max: 300 }

@@ -1,0 +1,447 @@
+# Life, Learning & Career Mastery — Lesson 5.1 (Burmese)
+# Module 5: Career Strategy & Understanding Systems
+# Topic: Career Portfolio & Strategic Job Hunting
+# Anchor books: So Good They Can't Ignore You (Cal Newport); The Startup of You (Reid Hoffman); The Almanack of Naval Ravikant
+schemaVersion: 1
+
+lesson:
+  slug: life-mastery-17-career-portfolio-job-hunt
+  title: "Life & Career 17: Career Portfolio နှင့် မဟာဗျူဟာကျသော အလုပ်ရှာဖွေခြင်း"
+  locale: my-MM
+  workspace:
+    lessonType: javascript
+    name: Life & Career Mastery
+    entryFilePath: notebook/17-career-portfolio-job-hunt.md
+    sidebarStartsCollapsed: true
+    files:
+      README.md: |
+        # ဘဝ၊ အသိပညာနှင့် အသက်မွေးဝမ်းကျောင်းဆိုင်ရာ လက်တွေ့လမ်းညွှန်
+
+        ## Module 5 — Lesson 5.1
+        - **Lesson 5.1**: Career Portfolio & Strategic Job Hunting (`notebook/17-career-portfolio-job-hunt.md`)
+        - Anchor Books: *So Good They Can't Ignore You* (Cal Newport), *The Startup of You* (Reid Hoffman), *The Almanack of Naval Ravikant*
+      notebook/17-career-portfolio-job-hunt.md: |+
+        # Lesson 5.1 — Career Portfolio & Strategic Job Hunting
+
+        ## Core Principle
+        > "Your career has no reset button on time spent — treat every role as a permanent chapter in your compounding portfolio."
+
+        ## My 3-Company Strategic Research & Pitch
+      package.json: |
+        {
+          "name": "life-career-mastery",
+          "private": true,
+          "version": "1.0.0",
+          "scripts": {
+            "dev": "echo concept lesson: nothing to run"
+          }
+        }
+  slides:
+    - id: portfolio-1
+      contentType: html
+      name: "Spray-and-Pray vs Compounding Career Portfolio"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+        <style>
+          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
+          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+          @keyframes dr{from{stroke-dasharray:1;stroke-dashoffset:1;opacity:.2}to{stroke-dasharray:1;stroke-dashoffset:0;opacity:1}}
+          .in{animation:in .55s ease-out both}
+          .d1{animation-delay:.22s}
+          .dr{animation:dr 1.3s ease-out both}
+          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+        </style>
+        <defs>
+          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
+          <radialGradient id="g1" cx="0.72" cy="0.35" r="0.6"><stop offset="0" stop-color="#68d391" stop-opacity="0.16"/><stop offset="1" stop-color="#68d391" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="#0b0e14"/>
+        <rect width="1600" height="900" fill="url(#dots)"/>
+        <rect width="1600" height="900" fill="url(#g1)"/>
+        <text x="80" y="84" font-size="22" fill="#4fd1c5" font-weight="700" letter-spacing="0.16em">MODULE 5 · LESSON 5.1 · CAREER PORTFOLIO</text>
+        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">လူ့ဘဝက တိုတောင်းတယ် — အလုပ်ကို ကြုံရာကျပန်း မလျှောက်ဘဲ Portfolio တည်ဆောက်ပါ</text>
+        <g class="in">
+          <rect x="95" y="245" width="645" height="535" rx="24" fill="#121824" stroke="#fc8181" stroke-width="2.5"/>
+          <text x="418" y="315" font-size="30" text-anchor="middle" fill="#fc8181" font-weight="700">✗ Spray &amp; Pray (100 Generic CVs)</text>
+          <path d="M 165 510 L 660 510" fill="none" stroke="#fc8181" stroke-width="4" stroke-dasharray="10 8" class="dr" pathLength="1"/>
+          <text x="145" y="425" font-size="24" fill="#edf2f7">• တူညီတဲ့ CV တစ်စောင်တည်း ကုမ္ပဏီ ၁၀၀ ဆီ ပို့</text>
+          <text x="145" y="590" font-size="24" fill="#cbd5e0">• တွေ့ရာအလုပ် ဝင်လိုက်ပြီး ၂ နှစ်အကြာမှာ</text>
+          <text x="145" y="635" font-size="24" fill="#fc8181">  တိုးတက်မှုမရှိဘဲ အဖိုးတန် လူငယ်ဘဝ ကုန်သွား</text>
+          <text x="145" y="715" font-size="22" fill="#94a3b8">ကုန်သွားတဲ့ အချိန်အတွက် Reset ခလုတ် မရှိပါဘူး</text>
+        </g>
+        <g class="in d1">
+          <rect x="860" y="245" width="645" height="535" rx="24" fill="#121824" stroke="#68d391" stroke-width="3"/>
+          <rect x="860" y="245" width="645" height="535" rx="24" fill="#68d391" opacity="0.06"/>
+          <text x="1182" y="315" font-size="30" text-anchor="middle" fill="#68d391" font-weight="700">✓ Compounding Career Portfolio</text>
+          <path d="M 930 530 C 1070 520, 1180 465, 1435 375" fill="none" stroke="#68d391" stroke-width="6" stroke-linecap="round" class="dr" pathLength="1" style="animation-delay:.25s"/>
+          <text x="910" y="595" font-size="24" fill="#edf2f7">• အလုပ်တိုင်း၊ project တိုင်းဟာ တစ်သက်တာ</text>
+          <text x="910" y="640" font-size="24" fill="#edf2f7">  Portfolio ထဲက အမြဲကျန်မယ့် အခန်းကဏ္ဍများ</text>
+          <text x="910" y="715" font-size="23" fill="#68d391" font-weight="600">ဝန်ထမ်း၊ Freelancer၊ Founder — ဘယ်လမ်းရွေးရွေး</text>
+          <text x="910" y="752" font-size="23" fill="#68d391" font-weight="600">ရည်ရွယ်ချက်ရှိရှိ ရွေးမှ အတိုးပွားပါတယ်</text>
+        </g>
+        </svg>
+    - id: assets-1
+      contentType: html
+      name: "4 Assets Inside a Career Portfolio"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+        <style>
+          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
+          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+          .in{animation:in .55s ease-out both}
+          .d1{animation-delay:.15s}.d2{animation-delay:.3s}.d3{animation-delay:.45s}
+          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+        </style>
+        <defs>
+          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
+          <radialGradient id="g1" cx="0.5" cy="0.5" r="0.7"><stop offset="0" stop-color="#f6c453" stop-opacity="0.14"/><stop offset="1" stop-color="#f6c453" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="#0b0e14"/>
+        <rect width="1600" height="900" fill="url(#dots)"/>
+        <rect width="1600" height="900" fill="url(#g1)"/>
+        <text x="80" y="84" font-size="22" fill="#f6c453" font-weight="700" letter-spacing="0.16em">CAL NEWPORT · REID HOFFMAN · NAVAL RAVIKANT</text>
+        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">Career Portfolio ထဲမှာ စုဆောင်းရမယ့် ရေရှည်ပိုင်ဆိုင်မှု ၄ မျိုး</text>
+        <g class="in">
+          <rect x="95" y="220" width="680" height="275" rx="22" fill="#121824" stroke="#4fd1c5" stroke-width="2.5"/>
+          <text x="135" y="280" font-size="29" fill="#4fd1c5" font-weight="700">1. Career Capital (ရှားပါးတန်ဖိုးရှိ စွမ်းရည်)</text>
+          <text x="135" y="338" font-size="23" fill="#edf2f7">Cal Newport — ဝါသနာနောက် မျက်စိမှိတ် မလိုက်ဘဲ</text>
+          <text x="135" y="378" font-size="23" fill="#cbd5e0">ဈေးကွက်က မဖြစ်မနေ လိုအပ်တဲ့ Specific Knowledge</text>
+          <text x="135" y="422" font-size="22" fill="#4fd1c5">ကိုယ်ပိုင် အရင်းအနှီးအဖြစ် စုဆောင်းပါ</text>
+        </g>
+        <g class="in d1">
+          <rect x="825" y="220" width="680" height="275" rx="22" fill="#121824" stroke="#68d391" stroke-width="2.5"/>
+          <text x="865" y="280" font-size="29" fill="#68d391" font-weight="700">2. Proof of Work (လက်တွေ့သက်သေ)</text>
+          <text x="865" y="338" font-size="23" fill="#edf2f7">CV ပေါ်က စာကြောင်းတွေထက် တကယ်လွှင့်တင်ထားတဲ့</text>
+          <text x="865" y="378" font-size="23" fill="#cbd5e0">projects၊ ဆောင်းပါးတွေနဲ့ တိုင်းတာနိုင်တဲ့ ရလဒ်များ</text>
+          <text x="865" y="422" font-size="22" fill="#68d391">Show, don't just claim on paper</text>
+        </g>
+        <g class="in d2">
+          <rect x="95" y="535" width="680" height="275" rx="22" fill="#121824" stroke="#f6c453" stroke-width="2.5"/>
+          <text x="135" y="595" font-size="29" fill="#f6c453" font-weight="700">3. Reputation &amp; Trust Trail</text>
+          <text x="135" y="653" font-size="23" fill="#edf2f7">အတူအလုပ်လုပ်ဖူးသူတိုင်းက "သူနဲ့ နောက်တစ်ခါ</text>
+          <text x="135" y="693" font-size="23" fill="#cbd5e0">ထပ်တွဲလုပ်ချင်တယ်" လို့ ပြောစေမယ့် ဂုဏ်သိက္ခာ</text>
+          <text x="135" y="738" font-size="22" fill="#f6c453">Naval — Accountability + Leverage</text>
+        </g>
+        <g class="in d3">
+          <rect x="825" y="535" width="680" height="275" rx="22" fill="#121824" stroke="#b794f6" stroke-width="2.5"/>
+          <text x="865" y="595" font-size="29" fill="#b794f6" font-weight="700">4. Learning Velocity &amp; Integrity</text>
+          <text x="865" y="653" font-size="23" fill="#edf2f7">အသက်မွေးဝမ်းကျောင်း အစောပိုင်းမှာ လစာအနည်းငယ်</text>
+          <text x="865" y="693" font-size="23" fill="#cbd5e0">ပိုရတာထက် သင်ယူမှုအမြန်နှုန်းနဲ့ အဖွဲ့သားကောင်းကို ရွေး</text>
+          <text x="865" y="738" font-size="22" fill="#b794f6">Reid Hoffman — Permanent Beta Mindset</text>
+        </g>
+        </svg>
+    - id: playbook-1
+      contentType: html
+      name: "Strategic Job-Hunting Playbook"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+        <style>
+          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
+          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+          @keyframes fl{0%{offset-distance:0%;opacity:0}12%{opacity:1}88%{opacity:1}100%{offset-distance:100%;opacity:0}}
+          .in{animation:in .55s ease-out both}
+          .d1{animation-delay:.18s}.d2{animation-delay:.35s}
+          .fl{opacity:0;offset-path:path('M 485 495 L 1115 495');animation:fl 2.8s linear infinite}
+          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+        </style>
+        <defs>
+          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
+          <radialGradient id="g1" cx="0.5" cy="0.52" r="0.6"><stop offset="0" stop-color="#4fd1c5" stop-opacity="0.14"/><stop offset="1" stop-color="#4fd1c5" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="#0b0e14"/>
+        <rect width="1600" height="900" fill="url(#dots)"/>
+        <rect width="1600" height="900" fill="url(#g1)"/>
+        <text x="80" y="84" font-size="22" fill="#4fd1c5" font-weight="700" letter-spacing="0.16em">STRATEGIC JOB-HUNTING PLAYBOOK</text>
+        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">ကုမ္ပဏီတစ်ခုကို သုတေသနပြုပြီး လျှောက်ထားမယ့် ၃ ဆင့် မဟာဗျူဟာ</text>
+        <line x1="490" y1="495" x2="1110" y2="495" stroke="#4fd1c5" stroke-width="5" stroke-dasharray="10 8"/>
+        <circle r="10" fill="#f6c453" class="fl"/>
+        <g class="in">
+          <rect x="95" y="295" width="400" height="405" rx="24" fill="#121824" stroke="#4fd1c5" stroke-width="3"/>
+          <text x="295" y="368" font-size="29" text-anchor="middle" fill="#4fd1c5" font-weight="700">1. Deep Research</text>
+          <text x="135" y="445" font-size="23" fill="#edf2f7">• သူတို့ Product ကို ကိုယ်တိုင်သုံး</text>
+          <text x="135" y="495" font-size="23" fill="#edf2f7">• ဘယ်လို ဝင်ငွေရှာလဲ လေ့လာ</text>
+          <text x="135" y="545" font-size="23" fill="#edf2f7">• ခေါင်းဆောင်တွေရဲ့ စရိုက်နဲ့</text>
+          <text x="135" y="585" font-size="23" fill="#4fd1c5">  အဖွဲ့ယဉ်ကျေးမှုကို စစ်ဆေး</text>
+        </g>
+        <g class="in d1">
+          <rect x="600" y="295" width="400" height="405" rx="24" fill="#121824" stroke="#f6c453" stroke-width="3"/>
+          <text x="800" y="368" font-size="29" text-anchor="middle" fill="#f6c453" font-weight="700">2. Tailor to Problems</text>
+          <text x="640" y="445" font-size="23" fill="#edf2f7">• ယေဘုယျ CV မပို့ဘဲ သူတို့</text>
+          <text x="640" y="495" font-size="23" fill="#edf2f7">  လက်ရှိ ရင်ဆိုင်နေရတဲ့ ပြဿနာ</text>
+          <text x="640" y="545" font-size="23" fill="#edf2f7">  တစ်ခုကို ကိုယ်ဘယ်လိုကူညီ</text>
+          <text x="640" y="585" font-size="23" fill="#f6c453">  ဖြေရှင်းပေးနိုင်မလဲ ပြသပါ</text>
+        </g>
+        <g class="in d2">
+          <rect x="1105" y="295" width="400" height="405" rx="24" fill="#121824" stroke="#68d391" stroke-width="3"/>
+          <text x="1305" y="368" font-size="29" text-anchor="middle" fill="#68d391" font-weight="700">3. ABZ Planning</text>
+          <text x="1145" y="445" font-size="23" fill="#edf2f7">• Plan A — လက်ရှိ အကောင်းဆုံးလမ်း</text>
+          <text x="1145" y="495" font-size="23" fill="#edf2f7">• Plan B — အခြေအနေပြောင်းရင်</text>
+          <text x="1145" y="545" font-size="23" fill="#edf2f7">  ချက်ချင်းပြောင်းမယ့် အရန်လမ်း</text>
+          <text x="1145" y="585" font-size="23" fill="#68d391">• Plan Z — အနိမ့်ဆုံး လုံခြုံရေးကြိုး</text>
+        </g>
+        </svg>
+  whiteboardAssets:
+    - id: wb-title
+      kind: text
+      x: 270
+      y: 165
+      width: 780
+      height: 48
+      text: "The 3-Sentence Target Pitch"
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: wb-1
+      kind: rectangle
+      x: 265
+      y: 285
+      width: 240
+      height: 185
+      rounded: true
+      strokeColor: "#1971c2"
+    - id: wb-t1
+      kind: text
+      x: 280
+      y: 345
+      width: 210
+      height: 70
+      text: "1. I Used\nYour Product"
+      fontSize: 28
+      strokeColor: "#1971c2"
+      align: center
+    - id: wb-a1
+      kind: freedraw
+      stroke: arrow-right
+      x: 510
+      y: 360
+      width: 40
+      height: 36
+      strokeColor: "#1e1e1e"
+    - id: wb-2
+      kind: rectangle
+      x: 555
+      y: 285
+      width: 240
+      height: 185
+      rounded: true
+      strokeColor: "#f08c00"
+    - id: wb-t2
+      kind: text
+      x: 570
+      y: 345
+      width: 210
+      height: 70
+      text: "2. I Spotted\nOne Gap"
+      fontSize: 28
+      strokeColor: "#f08c00"
+      align: center
+    - id: wb-a2
+      kind: freedraw
+      stroke: arrow-right
+      x: 800
+      y: 360
+      width: 40
+      height: 36
+      strokeColor: "#1e1e1e"
+    - id: wb-3
+      kind: rectangle
+      x: 845
+      y: 285
+      width: 240
+      height: 185
+      rounded: true
+      strokeColor: "#2f9e44"
+    - id: wb-t3
+      kind: text
+      x: 860
+      y: 345
+      width: 210
+      height: 70
+      text: "3. Here Is\nHow I Help"
+      fontSize: 28
+      strokeColor: "#2f9e44"
+      align: center
+
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 501
+
+runtime:
+  kind: webcontainer
+  adapterVersion: 1
+  defaultMode: live
+  initCommand: ""
+  runCommand: pnpm dev
+  environment: {}
+
+scenes:
+  - id: portfolio
+    chapter: Career Portfolio — ပြန်ဖျက်မရနိုင်သော တစ်သက်တာ လက်ရာ
+    narration: >-
+      [[mark:show-port]] နောက်ဆုံး Module 5 မှ ကြိုဆိုပါတယ်။ ဘာကြောင့် လူငယ်ထောင်ပေါင်းများစွာဟာ
+      တူညီတဲ့ CV တစ်စောင်တည်းကို ကုမ္ပဏီ ၁၀၀ ဆီ လျှောက်ပို့ပြီး တွေ့ရာအလုပ် ဝင်လိုက်တဲ့အခါ နှစ်နှစ်အကြာမှာ
+      တိုးတက်မှုမရှိဘဲ နောင်တရနေတတ်ကြတာလဲ။ [[mark:pt-spray]] စက်မှုခေတ်က တစ်ကုမ္ပဏီတည်း အနှစ် ၄၀ လုပ်တဲ့
+      ဇာတ်ညွှန်းဟာ ကုန်ဆုံးသွားပါပြီ။ ကုန်သွားတဲ့ ငယ်ရွယ်ချိန်အတွက် Reset ခလုတ် မရှိပါဘူး။ [[mark:pt-comp]]
+      ဒါကြောင့် ကိုယ့်အသက်မွေးဝမ်းကျောင်းကို တစ်သက်တာ Career Portfolio အဖြစ် မြင်ပါ။ ဝန်ထမ်းဖြစ်စေ၊
+      freelancer ဖြစ်စေ၊ founder ဖြစ်စေ ကိုယ်ဝင်တဲ့ အလုပ်တိုင်း၊ ဖန်တီးတဲ့ project တိုင်းဟာ အတိုးပွားနေမယ့်
+      အမြဲတမ်း အခန်းကဏ္ဍတွေ ဖြစ်ပါတယ်။
+    sources:
+      - {
+          title: "Reid Hoffman & Ben Casnocha — The Startup of You (Currency)",
+          url: "https://www.thestartupofyou.com/",
+        }
+    actions:
+      - { id: show-port, type: slide.show, at: { mark: show-port }, slideId: portfolio-1 }
+      - { id: pt-spray, type: slide.point, at: { mark: pt-spray }, target: { x: 0.26, y: 0.38 } }
+      - { id: pt-comp, type: slide.point, at: { mark: pt-comp }, target: { x: 0.74, y: 0.38 } }
+
+  - id: assets
+    chapter: Career Portfolio ထဲက ရေရှည်ပိုင်ဆိုင်မှု ၄ မျိုး
+    narration: >-
+      [[mark:show-assets]] ခိုင်မာတဲ့ Career Portfolio တစ်ခုထဲမှာ စုဆောင်းရမယ့် ပိုင်ဆိုင်မှု လေးမျိုး ရှိပါတယ်။
+      [[mark:pt-a1]] ပထမ၊ Cal Newport ရဲ့ Career Capital နဲ့ Naval Ravikant ရဲ့ Specific Knowledge —
+      ဈေးကွက်က မဖြစ်မနေ လိုအပ်တဲ့ ရှားပါးစွမ်းရည်တွေပါ။ [[mark:pt-a2]] ဒုတိယ၊ Proof of Work —
+      စာရွက်ပေါ်က ကြေညာချက်ထက် တကယ်လွှင့်တင်ထားတဲ့ project တွေနဲ့ တိုင်းတာနိုင်တဲ့ ရလဒ်တွေပါ။
+      [[mark:pt-a3]] တတိယ၊ Reputation & Trust Trail — အတူလုပ်ဖူးသူတိုင်းက နောက်တစ်ခါ ထပ်တွဲလုပ်ချင်စေတဲ့
+      ဂုဏ်သိက္ခာပါ။ [[mark:pt-a4]] စတုတ္ထ၊ Learning Velocity — အစောပိုင်းနှစ်တွေမှာ လစာအနည်းငယ် ပိုရတာထက်
+      အမြန်ဆုံး သင်ယူနိုင်ပြီး ကိုယ်ကျင့်တရားကောင်းတဲ့ အဖွဲ့သားတွေကြား အလုပ်လုပ်ခွင့် ဖြစ်ပါတယ်။
+    sources:
+      - {
+          title: "Cal Newport — So Good They Can't Ignore You (Grand Central)",
+          url: "https://calnewport.com/books/so-good/",
+        }
+      - {
+          title: "Eric Jorgenson — The Almanack of Naval Ravikant",
+          url: "https://www.navalmanack.com/",
+        }
+    actions:
+      - { id: show-assets, type: slide.show, at: { mark: show-assets }, slideId: assets-1 }
+      - { id: pt-a1, type: slide.point, at: { mark: pt-a1 }, target: { x: 0.27, y: 0.34 } }
+      - { id: pt-a2, type: slide.point, at: { mark: pt-a2 }, target: { x: 0.73, y: 0.34 } }
+      - { id: pt-a3, type: slide.point, at: { mark: pt-a3 }, target: { x: 0.27, y: 0.69 } }
+      - { id: pt-a4, type: slide.point, at: { mark: pt-a4 }, target: { x: 0.73, y: 0.69 } }
+
+  - id: playbook
+    chapter: မဟာဗျူဟာကျသော အလုပ်ရှာဖွေရေး ၃ ဆင့်
+    narration: >-
+      [[mark:show-play]] ဒါကြောင့် အလုပ်လျှောက်တဲ့အခါ အရေအတွက်မပြိုင်ဘဲ မဟာဗျူဟာ သုံးဆင့်ကို သုံးပါ။
+      [[mark:pt-p1]] အဆင့် ၁၊ Deep Research — ကိုယ်တကယ် လေးစားတဲ့ ကုမ္ပဏီအနည်းငယ်ကို ရွေးပြီး သူတို့ product
+      ကို ကိုယ်တိုင်သုံးကြည့်ပါ၊ စီးပွားရေးပုံစံနဲ့ ခေါင်းဆောင်တွေရဲ့ စရိုက်ကို လေ့လာပါ။ [[mark:pt-p2]]
+      အဆင့် ၂၊ Tailor to Problems — သူတို့လက်ရှိ ရင်ဆိုင်နေရတဲ့ ပြဿနာတစ်ခုကို ကိုယ်ဘယ်လို ကူညီဖြေရှင်း
+      ပေးနိုင်မလဲဆိုတာ တိတိကျကျ ပြသပြီး လျှောက်ထားပါ။ [[mark:pt-p3]] အဆင့် ၃၊ Reid Hoffman ရဲ့ ABZ Planning
+      နဲ့ Plan A လမ်းကြောင်း၊ အခြေအနေပြောင်းရင် ကူးမယ့် Plan B နဲ့ ဘာပဲဖြစ်ဖြစ် မပြိုလဲမယ့် Plan Z
+      လုံခြုံရေးကြိုးကို အမြဲဆွဲထားပါ။
+    sources:
+      - {
+          title: "Reid Hoffman — ABZ Planning Framework (The Startup of You)",
+          url: "https://www.thestartupofyou.com/",
+        }
+    actions:
+      - { id: show-play, type: slide.show, at: { mark: show-play }, slideId: playbook-1 }
+      - { id: pt-p1, type: slide.point, at: { mark: pt-p1 }, target: { x: 0.184, y: 0.44 } }
+      - { id: pt-p2, type: slide.point, at: { mark: pt-p2 }, target: { x: 0.5, y: 0.44 } }
+      - { id: pt-p3, type: slide.point, at: { mark: pt-p3 }, target: { x: 0.816, y: 0.44 } }
+
+  - id: pitch
+    chapter: စာကြောင်း ၃ ကြောင်း Target Pitch ပုံစံ
+    narration: >-
+      [[mark:close-slide]] ကုမ္ပဏီတစ်ခုကို သာမန် CV ထက် အဆပေါင်းများစွာ ထင်ရှားစေမယ့် စာကြောင်း သုံးကြောင်း
+      pitch ကို whiteboard ပေါ်မှာ ဆွဲထားကြရအောင်။ [[mark:draw-1]] ပထမစာကြောင်း — ခင်ဗျားတို့ product ကို
+      ကိုယ်တိုင်သုံးကြည့်ပြီး ဘယ်အချက်ကို သဘောကျကြောင်း ပြောပါ။ [[mark:draw-2]] ဒုတိယစာကြောင်း —
+      အသုံးပြုရင်း တွေ့ခဲ့ရတဲ့ တိကျတဲ့ အခက်အခဲ သို့မဟုတ် တိုးတက်နိုင်တဲ့ အချက်တစ်ခုကို ညွှန်ပြပါ။
+      [[mark:draw-3]] တတိယစာကြောင်း — ကိုယ့်ရဲ့ skill နဲ့ proof of work ကိုသုံးပြီး အဲဒီအချက်ကို
+      ဘယ်လို ကူညီဖြေရှင်းပေးနိုင်မလဲ တင်ပြလိုက်ပါ။
+    sources:
+      - {
+          title: "Cal Newport — Career Capital & Remarkable Work",
+          url: "https://calnewport.com/books/so-good/",
+        }
+    actions:
+      - { id: close-slide, type: slide.close, at: { mark: close-slide } }
+      - id: draw-1
+        type: whiteboard.apply
+        at: { mark: draw-1 }
+        open: true
+        upsertIds: [wb-title, wb-1, wb-t1]
+        drawMs: 1200
+      - id: draw-2
+        type: whiteboard.apply
+        at: { mark: draw-2 }
+        upsertIds: [wb-a1, wb-2, wb-t2]
+        drawMs: 1200
+      - id: draw-3
+        type: whiteboard.apply
+        at: { mark: draw-3 }
+        upsertIds: [wb-a2, wb-3, wb-t3]
+        drawMs: 1200
+      - {
+          id: pt-wb3,
+          type: whiteboard.point,
+          at: { afterAction: draw-3 },
+          target: { assetId: wb-t3 },
+        }
+
+  - id: practice
+    chapter: ကုမ္ပဏီ ၃ ခု သုတေသန လေ့ကျင့်ခန်း
+    narration: >-
+      [[mark:open-nb]] အခု notebook ထဲမှာ ဒီ lesson ရဲ့ အဓိကအချက် သုံးချက်နဲ့ ကုမ္ပဏီ သုံးခု သုတေသနပြု
+      pitch ရေးမယ့် လေ့ကျင့်ခန်းကို ထည့်သွင်းလိုက်ပါမယ်။ [[mark:type-nb]] မှတ်ထားရမယ့် အချက် သုံးချက်က
+      ပထမ၊ ကြုံရာကျပန်း မလျှောက်ဘဲ တစ်သက်တာ Career Portfolio ကို တည်ဆောက်ပါ။ ဒုတိယ၊ Career Capital၊
+      Proof of Work နဲ့ ဂုဏ်သိက္ခာကို အဓိက စုဆောင်းပါ။ တတိယ၊ အစောပိုင်းမှာ လစာအနည်းငယ်ထက် သင်ယူမှုအမြန်နှုန်းနဲ့
+      အဖွဲ့ကောင်းကို ဦးစားပေးပါ။ [[mark:sel-ex]] ဒီနေရာမှာ pause လုပ်ပြီး ကိုယ်တကယ် လေးစားတဲ့ ကုမ္ပဏီ သို့မဟုတ်
+      အဖွဲ့ သုံးခုကို ရွေးကာ တစ်ခုချင်းစီအတွက် စာကြောင်း သုံးကြောင်း pitch ရေးကြည့်ပါ။ အသက်မွေးဝမ်းကျောင်းကို
+      ပညာသတိနဲ့ လျှောက်လှမ်းဖို့ဆိုရင် ကျွန်တော်တို့ ဖြတ်သန်းနေရတဲ့ ကျောင်းပညာရေးစနစ်နဲ့ ငွေကြေးဘဏ်စနစ်တွေရဲ့
+      သမိုင်းကို သိဖို့ လိုပါတယ်။ နောက် lesson 5.2 မှာ အဲဒီစနစ်ကြီး နှစ်ခုကို အစအဆုံး လေ့လာကြပါမယ်။
+    sources:
+      - {
+          title: "Life, Learning & Career Mastery Course Outline — Lesson 5.1",
+          url: "https://github.com/channyeintun/next-editor",
+        }
+    actions:
+      - { id: close-wb, type: whiteboard.apply, at: { mark: open-nb }, open: false }
+      - {
+          id: open-nb,
+          type: workspace.openFile,
+          at: { afterAction: close-wb },
+          path: notebook/17-career-portfolio-job-hunt.md,
+        }
+      - id: type-nb
+        type: editor.type
+        at: { mark: type-nb }
+        target:
+          {
+            file: notebook/17-career-portfolio-job-hunt.md,
+            after: "## My 3-Company Strategic Research & Pitch\n",
+            occurrence: 1,
+          }
+        text: |
+
+          ### 3 Key Takeaways
+          1. Treat every job and project as a permanent chapter in your Career Portfolio.
+          2. Accumulate 4 assets: Career Capital, Proof of Work, Reputation, and Learning Velocity.
+          3. Research deeply and pitch solutions to specific problems instead of blasting generic CVs.
+
+          ### 30-Minute Target Company Pitch (Pause & Fill In)
+          - **3 companies or teams I genuinely admire:** 
+          - **Company #1 — Product insight & one real problem I noticed:** 
+          - **My 3-sentence pitch for how I can help solve it:** 
+          - **My current Plan A / Plan B / Plan Z:** 
+        cadence: line-by-line
+      - id: sel-ex
+        type: editor.select
+        at: { mark: sel-ex }
+        target:
+          {
+            file: notebook/17-career-portfolio-job-hunt.md,
+            text: "### 30-Minute Target Company Pitch (Pause & Fill In)\n- **3 companies or teams I genuinely admire:** ",
+            occurrence: 1,
+          }
+      - {
+          id: expect-nb,
+          type: expect.file,
+          at: { afterAction: type-nb },
+          path: notebook/17-career-portfolio-job-hunt.md,
+          contains: "### 30-Minute Target Company Pitch",
+        }
+
+checks:
+  - { type: timing.p95Ms, max: 300 }
