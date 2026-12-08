@@ -1,277 +1,928 @@
-# Life, Learning & Career Mastery — Lesson 3.3 (Burmese)
-# Module 3: Thinking, Psychology & Reading
-# Topic: Emotional Intelligence (EQ) & Emotional Regulation
-# Anchor books: Emotional Intelligence (Daniel Goleman); How Emotions Are Made (Lisa Feldman Barrett); Man's Search for Meaning (Viktor Frankl)
+# Life, Learning & Career Mastery — Lesson 3.3 (12):
+# Emotional Intelligence (EQ) & Emotional Regulation (Masterclass Edition)
+#
+# Deep concept lesson teaching:
+#   1) Relatable Yangon workplace hook: a high-IQ team lead receives an unfair
+#      group-chat critique at 4 PM and fires back a sarcastic reply in 45 seconds,
+#      damaging a 2-year relationship (Amygdala Hijack) — why IQ opens doors
+#      while EQ determines how far you go.
+#   2) Origin & Brain Science: Peter Salovey & John Mayer (1990), Daniel Goleman's
+#      5 Pillars of EQ (1995), Joseph LeDoux's fast low road (~12ms) vs slow high
+#      road (~24ms+), Jill Bolte Taylor's 90-Second Chemical Rule, and Lisa
+#      Feldman Barrett's Interoception & Emotional Granularity.
+#   3) Whiteboard 1: Amygdala Hijack vs. Regulated Response Loop (Stimulus ->
+#      90-Second Wave -> Viktor Frankl's Pause & Affect Labeling -> Prefrontal
+#      Cortex Re-engagement -> Chosen Response).
+#   4) Worked Example: Matthew Lieberman's UCLA Affect Labeling fMRI study +
+#      Low vs High Emotional Granularity + concrete Before/After Burmese dialogue.
+#   5) Deep Mechanics: James Gross's Cognitive Reappraisal vs Suppression vs
+#      Impulsive Venting, and Cognitive vs Emotional vs Compassionate Empathy
+#      (why Empathy does not mean agreement or being a pushover).
+#   6) Real-World Playbook: Physiological Sigh & Box Breathing (vagus nerve
+#      hardware reset) + Right Time, Right Place, Right Person matrix.
+#   7) Whiteboard 2: Worked 3-option Burmese workplace conflict quiz.
+#   8) Recap, 15-minute EQ Trigger & Regulation Log in notes.md, and bridge to
+#      Lesson 13 (Open-mindedness, Filtering Bad Signals & Connecting the Dots).
+#
+# Validate with:
+#   bun scripts/studio-director.ts src/studio/scripts/life-mastery-12-emotional-intelligence.yaml
+#   bun scripts/studio-compile-check.ts src/studio/scripts/life-mastery-12-emotional-intelligence.yaml
 schemaVersion: 1
 
 lesson:
   slug: life-mastery-12-emotional-intelligence
-  title: "Life & Career 12: Emotional Intelligence (EQ) နှင့် စိတ်ခံစားမှု ထိန်းချုပ်ခြင်း"
+  title: "Life Mastery 12: Emotional Intelligence (EQ) နှင့် စိတ်ခံစားမှု ထိန်းကျောင်းခြင်း"
   locale: my-MM
   workspace:
     lessonType: javascript
-    name: Life & Career Mastery
-    entryFilePath: notebook/12-emotional-intelligence.md
+    name: Life, Learning & Career Mastery
+    entryFilePath: notes.md
     sidebarStartsCollapsed: true
     files:
-      README.md: |
-        # ဘဝ၊ အသိပညာနှင့် အသက်မွေးဝမ်းကျောင်းဆိုင်ရာ လက်တွေ့လမ်းညွှန်
+      notes.md: |
+        # Lesson 12: Emotional Intelligence (EQ) & Emotional Regulation
 
-        ## Module 3 — Lesson 3.3
-        - **Lesson 3.3**: Emotional Intelligence (EQ) နှင့် စိတ်ခံစားမှု ထိန်းချုပ်ခြင်း (`notebook/12-emotional-intelligence.md`)
-        - Anchor Books: *Emotional Intelligence* (Goleman), *How Emotions Are Made* (Barrett), *Man's Search for Meaning* (Frankl)
-      notebook/12-emotional-intelligence.md: |+
-        # Lesson 3.3 — Emotional Intelligence (EQ) & Regulation
+        ## 1. EQ အခြေခံနှင့် ဦးနှောက်သိပ္ပံ (EQ Pillars & Brain Science)
+        - **Salovey & Mayer (1990) + Daniel Goleman (1995)**: EQ ၏ အဓိက မဏ္ဍိုင် ၅ ခု — Self-Awareness (မိမိကိုယ်ကို သိမြင်မှု)၊ Self-Regulation (စိတ်ထိန်းကျောင်းမှု)၊ Intrinsic Motivation (အတွင်းစိတ် စေ့ဆော်မှု)၊ Empathy (ကိုယ်ချင်းစာ နားလည်မှု)၊ Social Skills (လူမှုဆက်ဆံရေး စွမ်းရည်)။
+        - **Joseph LeDoux (Dual Pathway)**: သတင်းအချက်အလက်က Thalamus ကနေ Amygdala ဆီ Low Road (~12ms) နဲ့ အမြန်ရောက်ပြီး၊ Prefrontal Cortex ဆီ High Road (~24ms+) နဲ့ ပိုနှေးပြီး ရောက်ပါတယ်။
+        - **Jill Bolte Taylor (90-Second Chemical Rule)**: ဒေါသ/ကြောက်စိတ် ဟော်မုန်းလှိုင်းဟာ ခန္ဓာကိုယ်ထဲမှာ စက္ကန့် ၉၀ အတွင်း ဖြတ်သန်းပြီး ပြယ်သွားပါတယ်။ ၉၀ စက္ကန့် ကျော်ပြီး ဆက်ဒေါသထွက်နေတာက ကိုယ့်အတွေးနဲ့ ပြန်မီးမွှေးနေလို့ပါ။
+        - **Lisa Feldman Barrett (Emotional Granularity & Interoception)**: စိတ်ခံစားမှုဆိုတာ ထိန်းမရတဲ့ ခလုတ်မဟုတ်ဘဲ ဦးနှောက်က ခန္ဓာကိုယ်အချက်ပြမှုနဲ့ အတွေ့အကြုံပေါ် အခြေခံပြီး ခန့်မှန်းတည်ဆောက်ထားတာ ဖြစ်ပါတယ်။
 
-        ## Core Principle
-        > "Between stimulus and response there is a space. In that space is our power to choose our response."
-        > — Viktor E. Frankl
+        ## 2. စိတ်ခံစားမှု ထိန်းကျောင်းနည်းစနစ် (Regulation Mechanisms)
+        - **Viktor Frankl's Space**: Stimulus (လှုံ့ဆော်မှု) နဲ့ Response (တုံ့ပြန်မှု) ကြားက နေရာလွတ်ထဲမှာ ကိုယ့်ရွေးချယ်ခွင့် စွမ်းအား ရှိပါတယ်။
+        - **Affect Labeling (Matthew Lieberman, UCLA)**: ခံစားချက်ကို တိကျတဲ့ စကားလုံးနဲ့ နာမည်တပ်လိုက်ရုံနဲ့ Amygdala အရှိန်ကျပြီး Prefrontal Cortex ပြန်အလုပ်လုပ်လာပါတယ်။
+        - **James Gross (Reappraisal vs. Suppression)**: ခံစားချက်ကို မျိုသိပ်တာ (Suppression) က ဖိအားစုပြီး ပေါက်ကွဲစေပေမဲ့၊ အဖြစ်အပျက်ရဲ့ အဓိပ္ပာယ်ကို ပြန်သုံးသပ်တာ (Cognitive Reappraisal) က စိတ်ဖိစီးမှုကို အရင်းက လျှော့ချပေးပါတယ်။
+        - **Hardware Reset**: Physiological Sigh (နှစ်ချက်ဆင့် ရှူသွင်း + ရှည်ရှည် ရှူထုတ်) နဲ့ Box Breathing (4-4-4-4) က Vagus Nerve ကို နှိုးပြီး နှလုံးခုန်နှုန်းကို စက္ကန့်ပိုင်းအတွင်း ချပေးပါတယ်။
 
-        ## My Pause & Name Protocol
+        ## 3. Empathy ၃ မျိုးနှင့် မှန်ကန်သော ဖွင့်ထုတ်မှု
+        - **Cognitive Empathy** (သူ့အမြင်ကို ဦးနှောက်နဲ့ နားလည်ခြင်း) vs **Emotional Empathy** (သူ့ခံစားချက် ကူးစက်ခံစားခြင်း) vs **Compassionate Empathy** (နားလည်ပြီး လက်တွေ့ အကူအညီပေးခြင်း)။
+        - **Empathy ≠ Agreement or Pushover**: သူ့အမြင်ကို နားလည်ပေးတာဟာ သူမှန်တယ်လို့ သဘောတူတာ မဟုတ်သလို ကိုယ့်နယ်နိမိတ် စွန့်လွှတ်တာလည်း မဟုတ်ပါ။
+        - **Expression Matrix**: Right Time (မိနစ် ၂၀ မှ တစ်ညအိပ် စောင့်) · Right Place (1-on-1 တိတ်ဆိတ်ရာ) · Right Person (ယုံကြည်ရသူ/တိုက်ရိုက်သက်ဆိုင်သူ)။
+
+        ## 4. ၁၅ မိနစ် လက်တွေ့ လေ့ကျင့်ခန်း (EQ Trigger & Regulation Log)
+        - မကြာသေးခင်က ကိုယ့်ကို ဒေါသထွက်စေခဲ့တဲ့ ဒါမှမဟုတ် စိတ်ရှုပ်စေခဲ့တဲ့ အဖြစ်အပျက် ၁ ခုကို ရွေးပါ။
+        - ခန္ဓာကိုယ်ထဲ ဘယ်နေရာမှာ တင်းမာခဲ့သလဲ (Interoception) နဲ့ တိကျတဲ့ ခံစားချက်နာမည် (Granularity) ကို ရေးချပါ။
+        - နောက်တစ်ကြိမ် အလားတူ ကြုံရင် သုံးမယ့် Pause & 1-on-1 စကားလုံး ၁ ကြောင်း ကြိုတင် ပြင်ဆင်ထားပါ။
+      index.html: |
+        <!doctype html>
+        <html lang="my">
+          <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>Life Mastery 12: Emotional Intelligence (EQ) &amp; Regulation</title>
+            <link rel="stylesheet" href="style.css" />
+          </head>
+          <body>
+            <main class="card">
+              <p class="course">Life, Learning &amp; Career Mastery · Lesson 12</p>
+              <h1>Emotional Intelligence (EQ) နှင့် စိတ်ခံစားမှု ထိန်းကျောင်းခြင်း</h1>
+            </main>
+          </body>
+        </html>
+      style.css: |
+        body {
+          margin: 0;
+          min-height: 100vh;
+          display: grid;
+          place-items: center;
+          font-family: "Noto Sans Myanmar", "Myanmar Sangam MN", "Padauk", system-ui, sans-serif;
+          background: #0f172a;
+          color: #f8fafc;
+        }
+        .card {
+          padding: 2rem 2.5rem;
+          background: #1e293b;
+          border: 2px solid #38bdf8;
+          border-radius: 16px;
+        }
+        .course {
+          margin: 0 0 0.5rem;
+          color: #38bdf8;
+          font-weight: 600;
+        }
+        h1 {
+          margin: 0;
+          line-height: 1.6;
+        }
       package.json: |
         {
-          "name": "life-career-mastery",
+          "name": "life-mastery-12",
           "private": true,
           "version": "1.0.0",
           "scripts": {
             "dev": "echo concept lesson: nothing to run"
           }
         }
+
   slides:
-    - id: hijack-1
+    # Slide 1: Hook — 4:00 PM Group Chat Amygdala Hijack
+    - id: s1-hook-1
       contentType: html
-      name: "Amygdala Hijack vs Prefrontal Cortex"
+      name: "Hook: ညနေ ၄ နာရီ Group Chat ပေါက်ကွဲမှု"
       content: |
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-        <style>
-          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
-          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-          @keyframes fast{0%{offset-distance:0%;opacity:0}12%{opacity:1}88%{opacity:1}100%{offset-distance:100%;opacity:0}}
-          @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
-          .in{animation:in .55s ease-out both}
-          .d1{animation-delay:.22s}
-          .fast{opacity:0;offset-path:path('M 230 500 Q 490 660 810 610');animation:fast 1.4s linear infinite}
-          .calm{opacity:0;offset-path:path('M 230 500 Q 520 310 810 340');animation:fast 3.1s linear infinite}
-          .alarm{transform-box:fill-box;transform-origin:center;animation:pulse 1.5s ease-in-out infinite}
-          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
-        </style>
-        <defs>
-          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
-          <radialGradient id="g1" cx="0.6" cy="0.5" r="0.6"><stop offset="0" stop-color="#fc8181" stop-opacity="0.14"/><stop offset="1" stop-color="#fc8181" stop-opacity="0"/></radialGradient>
-        </defs>
-        <rect width="1600" height="900" fill="#0b0e14"/>
-        <rect width="1600" height="900" fill="url(#dots)"/>
-        <rect width="1600" height="900" fill="url(#g1)"/>
-        <text x="80" y="84" font-size="22" fill="#fc8181" font-weight="700" letter-spacing="0.16em">MODULE 3 · LESSON 3.3 · EMOTIONAL INTELLIGENCE</text>
-        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">စက္ကန့် ၃၀ ဒေါသတစ်ချက်က နှစ်ချီတည်ဆောက်ထားတာကို ဘာကြောင့် ဖျက်ဆီးနိုင်တာလဲ</text>
-        <rect x="85" y="430" width="230" height="140" rx="22" fill="#121824" stroke="#f6c453" stroke-width="3"/>
-        <text x="200" y="492" font-size="26" text-anchor="middle" fill="#f6c453" font-weight="700">Trigger</text>
-        <text x="200" y="532" font-size="21" text-anchor="middle" fill="#cbd5e0">ဝေဖန်မှု / စော်ကားမှု</text>
-        <path d="M 315 500 Q 520 310 810 340" fill="none" stroke="#68d391" stroke-width="5"/>
-        <path d="M 315 500 Q 490 660 810 610" fill="none" stroke="#fc8181" stroke-width="5" stroke-dasharray="10 8"/>
-        <circle r="10" fill="#68d391" class="calm"/>
-        <circle r="11" fill="#fc8181" class="fast"/>
-        <g class="in">
-          <rect x="820" y="235" width="690" height="230" rx="22" fill="#121824" stroke="#68d391" stroke-width="3"/>
-          <text x="860" y="295" font-size="29" fill="#68d391" font-weight="700">Prefrontal Cortex (Executive Mind)</text>
-          <text x="860" y="348" font-size="23" fill="#edf2f7">ရေရှည်အကျိုးဆက်ကို စဉ်းစားပြီး တည်ငြိမ်စွာ</text>
-          <text x="860" y="388" font-size="23" fill="#cbd5e0">တုံ့ပြန်နိုင်တဲ့ ဦးနှောက်ရှေ့ပိုင်း — အချိန်အနည်းငယ် ပိုယူ</text>
-          <text x="860" y="432" font-size="22" fill="#68d391" font-weight="600">EQ ဆိုတာ ဒီလမ်းကြောင်းကို ဖွင့်ပေးနိုင်စွမ်းပါ</text>
-        </g>
-        <g class="in d1">
-          <rect x="820" y="510" width="690" height="245" rx="22" fill="#121824" stroke="#fc8181" stroke-width="3"/>
-          <circle cx="1455" cy="560" r="16" fill="#fc8181" class="alarm"/>
-          <text x="860" y="570" font-size="29" fill="#fc8181" font-weight="700">Amygdala Hijack (Instant Alarm)</text>
-          <text x="860" y="625" font-size="23" fill="#edf2f7">အန္တရာယ်အချက်ပေးခေါင်းလောင်းက ယုတ္တိဗေဒကို</text>
-          <text x="860" y="665" font-size="23" fill="#cbd5e0">ကျော်တက်ပြီး Fight-or-Flight တုံ့ပြန်မှု ချက်ချင်းလုပ်</text>
-          <text x="860" y="715" font-size="22" fill="#fc8181" font-weight="600">ရလဒ် — နောင်တရစေမယ့် စာတို၊ စကားလုံးတွေ ထွက်သွား</text>
-        </g>
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 30px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .sub{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#94a3b8}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes pulseRed{0%,100%{stroke-opacity:.5;transform:scale(1)}50%{stroke-opacity:1;transform:scale(1.03)}}
+            @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+            .alert{transform-origin:1170px 440px;animation:pulseRed 2s ease-in-out infinite}
+            .c1{animation:fadeUp .55s ease-out both}.c2{animation:fadeUp .55s .25s ease-out both}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="88" class="tag" fill="#ef4444">MODULE 3 · LESSON 12 · EMOTIONAL INTELLIGENCE (EQ)</text>
+          <text x="100" y="148" class="title">၄၅ စက္ကန့်အတွင်း ၂ နှစ်စာ ယုံကြည်မှုကို ဖျက်ဆီးလိုက်တဲ့ စာတစ်ကြောင်း</text>
+          <g class="c1">
+            <rect x="100" y="210" width="670" height="440" rx="22" fill="#111c34" stroke="#38bdf8" stroke-width="2.5"/>
+            <text x="140" y="268" class="tag" fill="#38bdf8">4:00 PM · PROJECT GROUP CHAT (24 MEMBERS)</text>
+            <rect x="140" y="300" width="590" height="125" rx="16" fill="#2a1215" stroke="#ef4444" stroke-width="2"/>
+            <text x="168" y="344" class="body" fill="#fca5a5">Manager: “ဒီ Feature က ဘာလို့ ဒီလောက် နှေးနေတာလဲ?</text>
+            <text x="168" y="384" class="body" fill="#fca5a5">အဖွဲ့ကို သေချာ မကြီးကြပ်နိုင်ဘူးလား?”</text>
+            <text x="140" y="470" class="tag" fill="#f59e0b">4:00:45 PM · ကိုမင်း (HIGH-IQ TEAM LEAD) REPLY</text>
+            <rect x="140" y="495" width="590" height="120" rx="16" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2"/>
+            <text x="168" y="540" class="body" fill="#fde68a">“Requirement ခဏခဏ ပြောင်းနေတာကို မသိဘဲ</text>
+            <text x="168" y="580" class="body" fill="#fde68a">လာအပြစ်တင်နေရင် ကိုယ်တိုင်ပဲ ရေးကြည့်လိုက်ပါ!”</text>
+          </g>
+          <g class="c2">
+            <rect x="830" y="210" width="670" height="440" rx="22" fill="#2a1215" stroke="#ef4444" stroke-width="3" class="alert"/>
+            <text x="870" y="268" class="tag" fill="#f87171">AMYGDALA HIJACK · THE HIDDEN COST</text>
+            <text x="870" y="330" class="h2" fill="#fca5a5">IQ မြင့်ပေမဲ့ ဘာဖြစ်သွားသလဲ?</text>
+            <text x="870" y="395" class="body">• တကယ်တမ်း ကိုမင်းက ပိတ်ရက်ပါ အချိန်ပို လုပ်ခဲ့သူ</text>
+            <text x="870" y="445" class="body">• အချက်အလက်အရ သူ မှန်နေပေမဲ့ လူ ၂၄ ယောက်ရှေ့</text>
+            <text x="870" y="485" class="body">  ဒေါသနဲ့ ချေပလိုက်လို့ ၂ နှစ်စာ ယုံကြည်မှု ပျက်စီး</text>
+            <rect x="870" y="530" width="590" height="86" rx="14" fill="#450a0a" stroke="#f87171" stroke-width="2"/>
+            <text x="1165" y="582" text-anchor="middle" class="h2" fill="#fde68a">IQ က တံခါးဖွင့်ပေး — EQ က ဘယ်လောက်ဝေးဝေး သွားနိုင်မလဲ ဆုံးဖြတ်</text>
+          </g>
+          <rect x="100" y="695" width="1400" height="125" rx="18" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+          <text x="800" y="748" text-anchor="middle" class="h2" fill="#38bdf8">အဓိက မေးခွန်း: ထက်မြက်တဲ့ လူတစ်ယောက်ရဲ့ ဦးနှောက်က စက္ကန့် ၄၅ အတွင်း ဘာကြောင့် ပြန်ပေးဆွဲခံရတာလဲ?</text>
+          <text x="800" y="792" text-anchor="middle" class="body">ဒီနေ့ ဦးနှောက်သိပ္ပံ၊ စိတ်ပညာနဲ့ လက်တွေ့ ထိန်းကျောင်းနည်းစနစ်ကို အခြေခံကနေ လေ့လာသွားပါမယ်</text>
         </svg>
-    - id: modes-1
+
+    # Slide 2A: Salovey & Mayer (1990) + Daniel Goleman's 5 Pillars of EQ
+    - id: s2-goleman-5
       contentType: html
-      name: "Suppression vs Venting vs Regulation"
+      name: "Daniel Goleman ၏ EQ မဏ္ဍိုင် ၅ ခု"
       content: |
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-        <style>
-          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
-          @keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-          @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
-          @keyframes wave{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-          .in{animation:in .55s ease-out both}
-          .d1{animation-delay:.18s}.d2{animation-delay:.35s}
-          .shake{animation:shake .6s ease-in-out infinite}
-          .wave{animation:wave 2.6s ease-in-out infinite}
-          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
-        </style>
-        <defs>
-          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
-          <radialGradient id="g1" cx="0.8" cy="0.3" r="0.6"><stop offset="0" stop-color="#68d391" stop-opacity="0.15"/><stop offset="1" stop-color="#68d391" stop-opacity="0"/></radialGradient>
-        </defs>
-        <rect width="1600" height="900" fill="#0b0e14"/>
-        <rect width="1600" height="900" fill="url(#dots)"/>
-        <rect width="1600" height="900" fill="url(#g1)"/>
-        <text x="80" y="84" font-size="22" fill="#4fd1c5" font-weight="700" letter-spacing="0.16em">EMOTIONAL REGULATION · NOT SUPPRESSION</text>
-        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">EQ မြင့်တယ်ဆိုတာ စိတ်ကို မျိုသိပ်တာ မဟုတ်ဘူး — စနစ်တကျ ကိုင်တွယ်တာ</text>
-        <g class="in">
-          <rect x="90" y="245" width="445" height="535" rx="24" fill="#121824" stroke="#f6c453" stroke-width="2.5"/>
-          <text x="312" y="318" font-size="30" text-anchor="middle" fill="#f6c453" font-weight="700">1. Suppression</text>
-          <rect x="242" y="355" width="140" height="75" rx="14" fill="#f6c453" opacity="0.2" stroke="#f6c453" stroke-width="2.5" class="shake"/>
-          <text x="312" y="402" font-size="22" text-anchor="middle" fill="#f6c453" font-weight="700">Pressure!</text>
-          <text x="130" y="505" font-size="24" fill="#edf2f7">ခံစားချက်ကို အတင်းဖိနှိပ်</text>
-          <text x="130" y="548" font-size="24" fill="#cbd5e0">မျိုသိပ်ထားခြင်း</text>
-          <text x="130" y="630" font-size="22" fill="#f6c453">ရေရှည်မှာ Burnout ဖြစ်ပြီး</text>
-          <text x="130" y="670" font-size="22" fill="#f6c453">တစ်နေ့ အပြင်းအထန် ပေါက်ကွဲ</text>
-        </g>
-        <g class="in d1">
-          <rect x="578" y="245" width="445" height="535" rx="24" fill="#121824" stroke="#fc8181" stroke-width="2.5"/>
-          <text x="800" y="318" font-size="30" text-anchor="middle" fill="#fc8181" font-weight="700">2. Impulsive Venting</text>
-          <polygon points="800,348 825,382 868,376 838,408 860,440 800,422 740,440 762,408 732,376 775,382" fill="#fc8181" opacity="0.3" stroke="#fc8181" stroke-width="2.5"/>
-          <text x="618" y="505" font-size="24" fill="#edf2f7">စိတ်ထဲရှိတဲ့အတိုင်း လူကြားထဲ</text>
-          <text x="618" y="548" font-size="24" fill="#cbd5e0">Social media ပေါ် ပေါက်ကွဲခြင်း</text>
-          <text x="618" y="630" font-size="22" fill="#fc8181">ခဏစိတ်ပေါ့သလို ထင်ရပေမဲ့</text>
-          <text x="618" y="670" font-size="22" fill="#fc8181">ဆက်ဆံရေးနဲ့ ဂုဏ်သိက္ခာ ပျက်စီး</text>
-        </g>
-        <g class="in d2">
-          <rect x="1065" y="245" width="445" height="535" rx="24" fill="#121824" stroke="#68d391" stroke-width="3"/>
-          <rect x="1065" y="245" width="445" height="535" rx="24" fill="#68d391" opacity="0.06"/>
-          <text x="1287" y="318" font-size="30" text-anchor="middle" fill="#68d391" font-weight="700">3. Regulation (EQ)</text>
-          <path d="M 1165 398 Q 1225 360 1287 398 T 1410 398" fill="none" stroke="#68d391" stroke-width="6" stroke-linecap="round" class="wave"/>
-          <text x="1105" y="505" font-size="24" fill="#edf2f7">ခံစားချက်လှိုင်းကို သတိထားမြင်</text>
-          <text x="1105" y="548" font-size="24" fill="#edf2f7">နာမည်တပ်ပြီး ခဏစောင့်ခြင်း</text>
-          <text x="1105" y="630" font-size="22" fill="#68d391" font-weight="600">Stimulus နဲ့ Response ကြား</text>
-          <text x="1105" y="670" font-size="22" fill="#68d391" font-weight="600">ရွေးချယ်ခွင့် နေရာလွတ် ဖန်တီး</text>
-        </g>
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 21px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+            .p1{animation:rise .45s ease-out both}.p2{animation:rise .45s .12s ease-out both}.p3{animation:rise .45s .24s ease-out both}
+            .p4{animation:rise .45s .36s ease-out both}.p5{animation:rise .45s .48s ease-out both}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="86" class="tag" fill="#38bdf8">ORIGIN · SALOVEY &amp; MAYER (1990) · DANIEL GOLEMAN (1995)</text>
+          <text x="100" y="144" class="title">Emotional Intelligence (EQ) ၏ အဓိက မဏ္ဍိုင် ၅ ခု</text>
+          <text x="100" y="200" class="tag" fill="#94a3b8">PERSONAL COMPETENCE (မိမိကိုယ်ကို စီမံခန့်ခွဲမှု)</text>
+          <g class="p1">
+            <rect x="100" y="220" width="445" height="255" rx="20" fill="#0f213a" stroke="#38bdf8" stroke-width="2.5"/>
+            <text x="135" y="276" class="h2" fill="#38bdf8">၁။ Self-Awareness</text>
+            <text x="135" y="318" class="body" fill="#bae6fd">မိမိစိတ်ကို သိမြင်ခြင်း</text>
+            <text x="135" y="370" class="body">အခု ငါ ဘာခံစားနေရလဲ၊</text>
+            <text x="135" y="408" class="body">ဘယ် Trigger က ငါ့ကို</text>
+            <text x="135" y="446" class="body">လှုပ်ခတ်စေသလဲ သတိထားမြင်</text>
+          </g>
+          <g class="p2">
+            <rect x="577" y="220" width="445" height="255" rx="20" fill="#0d281f" stroke="#22c55e" stroke-width="3"/>
+            <text x="612" y="276" class="h2" fill="#4ade80">၂။ Self-Regulation ★</text>
+            <text x="612" y="318" class="body" fill="#bbf7d0">စိတ်ကို ထိန်းကျောင်းခြင်း</text>
+            <text x="612" y="370" class="body">စိတ်လိုက်မာန်ပါ မတုံ့ပြန်ဘဲ</text>
+            <text x="612" y="408" class="body">ခဏရပ်ပြီး ရေရှည်အကျိုးအတွက်</text>
+            <text x="612" y="446" class="body">အသိဉာဏ်နဲ့ ရွေးချယ်တုံ့ပြန်</text>
+          </g>
+          <g class="p3">
+            <rect x="1055" y="220" width="445" height="255" rx="20" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2.5"/>
+            <text x="1090" y="276" class="h2" fill="#fbbf24">၃။ Intrinsic Motivation</text>
+            <text x="1090" y="318" class="body" fill="#fde68a">အတွင်းစိတ် စေ့ဆော်မှု</text>
+            <text x="1090" y="370" class="body">ချီးကျူးမှုနဲ့ ရာထူးသက်သက်ထက်</text>
+            <text x="1090" y="408" class="body">တန်ဖိုးနဲ့ တိုးတက်မှုအပေါ်</text>
+            <text x="1090" y="446" class="body">အခြေခံပြီး ဇွဲရှိရှိ ဆက်လုပ်</text>
+          </g>
+          <text x="100" y="538" class="tag" fill="#94a3b8">SOCIAL COMPETENCE (သူတစ်ပါးနှင့် ဆက်ဆံပူးပေါင်းမှု)</text>
+          <g class="p4">
+            <rect x="100" y="558" width="675" height="260" rx="20" fill="#171936" stroke="#a78bfa" stroke-width="2.5"/>
+            <text x="140" y="616" class="h2" fill="#c084fc">၄။ Empathy (ကိုယ်ချင်းစာ နားလည်မှု)</text>
+            <text x="140" y="672" class="body">တစ်ဖက်လူရဲ့ စကားလုံးနောက်ကွယ်က ဖိအား၊ စိုးရိမ်မှုနဲ့</text>
+            <text x="140" y="712" class="body">ရှုထောင့်ကို သေချာဖတ်နိုင်စွမ်း (သဘောတူစရာ မလိုဘဲ နားလည်နိုင်)</text>
+            <text x="140" y="766" class="body" fill="#ddd6fe">ရလဒ်: ပဋိပက္ခကို ပုဂ္ဂိုလ်ရေး မတိုက်ခိုက်ဘဲ ပြဿနာကို ဖြေရှင်းနိုင်</text>
+          </g>
+          <g class="p5">
+            <rect x="825" y="558" width="675" height="260" rx="20" fill="#111c34" stroke="#38bdf8" stroke-width="2.5"/>
+            <text x="865" y="616" class="h2" fill="#38bdf8">၅။ Social Skills (လူမှုဆက်ဆံရေး စွမ်းရည်)</text>
+            <text x="865" y="672" class="body">တင်းမာနေတဲ့ အဖွဲ့ကို ပြန်တည်ငြိမ်အောင် ညှိနှိုင်းနိုင်စွမ်း၊</text>
+            <text x="865" y="712" class="body">ရှင်းလင်းတဲ့ Feedback ပေးနိုင်စွမ်းနဲ့ ယုံကြည်မှု တည်ဆောက်နိုင်စွမ်း</text>
+            <text x="865" y="766" class="body" fill="#bae6fd">ရလဒ်: လူတွေက ကိုယ်နဲ့အတူ ရေရှည် အလုပ်တွဲလုပ်ချင်လာ</text>
+          </g>
         </svg>
-    - id: channel-1
+
+    # Slide 2B: Joseph LeDoux Dual Pathway + Jill Bolte Taylor 90-Second Rule
+    - id: s2-brain-roads
       contentType: html
-      name: "Right Time, Right Place, Right Person"
+      name: "ဦးနှောက်လမ်းကြောင်း နှစ်ခုနှင့် စက္ကန့် ၉၀ ဥပဒေသ"
       content: |
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-        <style>
-          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
-          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-          .in{animation:in .55s ease-out both}
-          .d1{animation-delay:.18s}.d2{animation-delay:.35s}
-          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
-        </style>
-        <defs>
-          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
-          <radialGradient id="g1" cx="0.5" cy="0.2" r="0.8"><stop offset="0" stop-color="#b794f6" stop-opacity="0.15"/><stop offset="1" stop-color="#b794f6" stop-opacity="0"/></radialGradient>
-        </defs>
-        <rect width="1600" height="900" fill="#0b0e14"/>
-        <rect width="1600" height="900" fill="url(#dots)"/>
-        <rect width="1600" height="900" fill="url(#g1)"/>
-        <text x="80" y="84" font-size="22" fill="#b794f6" font-weight="700" letter-spacing="0.16em">EXPRESSION MATRIX · EQ IN PRACTICE</text>
-        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">ခံစားချက်ကို မှန်ကန်တဲ့ အချိန်၊ နေရာ၊ လူဆီမှာပဲ ဖွင့်ထုတ်ပါ</text>
-        <g class="in">
-          <rect x="100" y="255" width="440" height="475" rx="24" fill="#121824" stroke="#4fd1c5" stroke-width="2.5"/>
-          <text x="320" y="330" font-size="30" text-anchor="middle" fill="#4fd1c5" font-weight="700">Right Time (အချိန်)</text>
-          <text x="140" y="425" font-size="24" fill="#edf2f7">ဒေါသလှိုင်း အမြင့်ဆုံးအချိန်မှာ</text>
-          <text x="140" y="468" font-size="24" fill="#edf2f7">ဘယ်တော့မှ reply မပြန်ပါနဲ့</text>
-          <text x="140" y="555" font-size="22" fill="#4fd1c5">မိနစ် ၂၀ မှ တစ်ညအိပ် စောင့်ပြီး</text>
-          <text x="140" y="595" font-size="22" fill="#cbd5e0">စိတ်ငြိမ်မှ တိတိကျကျ ပြောပါ</text>
-        </g>
-        <g class="in d1">
-          <rect x="580" y="255" width="440" height="475" rx="24" fill="#121824" stroke="#f6c453" stroke-width="2.5"/>
-          <text x="800" y="330" font-size="30" text-anchor="middle" fill="#f6c453" font-weight="700">Right Place (နေရာ)</text>
-          <text x="620" y="425" font-size="24" fill="#edf2f7">Group chat နဲ့ Public feed မှာ</text>
-          <text x="620" y="468" font-size="24" fill="#edf2f7">လူသိရှင်ကြား ပေါက်ကွဲတာ ရှောင်ပါ</text>
-          <text x="620" y="555" font-size="22" fill="#f6c453">တိတ်ဆိတ်တဲ့ 1-on-1 စကားဝိုင်း</text>
-          <text x="620" y="595" font-size="22" fill="#cbd5e0">ဒါမှမဟုတ် ကိုယ်ပိုင် Journal မှာ ဖြေရှင်း</text>
-        </g>
-        <g class="in d2">
-          <rect x="1060" y="255" width="440" height="475" rx="24" fill="#121824" stroke="#b794f6" stroke-width="2.5"/>
-          <text x="1280" y="330" font-size="30" text-anchor="middle" fill="#b794f6" font-weight="700">Right Person (လူ)</text>
-          <text x="1100" y="425" font-size="24" fill="#edf2f7">Client တွေ၊ ဂျူနီယာတွေအပေါ်</text>
-          <text x="1100" y="468" font-size="24" fill="#edf2f7">ကိုယ့်ဖိအားကို ပုံမချပါနဲ့</text>
-          <text x="1100" y="555" font-size="22" fill="#b794f6">ယုံကြည်ရတဲ့ Mentor၊ မိတ်ဆွေစစ်နဲ့</text>
-          <text x="1100" y="595" font-size="22" fill="#cbd5e0">ပြဿနာဖြေရှင်းဖို့ ရင်ဖွင့်တိုင်ပင်ပါ</text>
-        </g>
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes dashMove{to{stroke-dashoffset:-36}}
+            @keyframes pulseDot{0%,100%{r:10}50%{r:14}}
+            .fastLine{stroke-dasharray:12 6;animation:dashMove .9s linear infinite}
+            .slowLine{stroke-dasharray:12 6;animation:dashMove 2.2s linear infinite}
+            .peakDot{animation:pulseDot 1.8s ease-in-out infinite}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="84" class="tag" fill="#f59e0b">NEUROSCIENCE · JOSEPH LEDOUX &amp; JILL BOLTE TAYLOR</text>
+          <text x="100" y="142" class="title">ဦးနှောက်လမ်းကြောင်း ၂ ခု (12ms vs 24ms+) နှင့် စက္ကန့် ၉၀ ဟော်မုန်းလှိုင်း</text>
+          <rect x="100" y="290" width="230" height="130" rx="18" fill="#2b1b0e" stroke="#f59e0b" stroke-width="3"/>
+          <text x="215" y="346" text-anchor="middle" class="h2" fill="#fbbf24">Thalamus</text>
+          <text x="215" y="388" text-anchor="middle" class="body">အာရုံခံ ဗဟိုဌာန</text>
+          <path d="M 330 335 Q 530 205 790 250" fill="none" stroke="#22c55e" stroke-width="5" class="slowLine"/>
+          <text x="550" y="218" text-anchor="middle" class="body" fill="#4ade80">High Road (~24ms+ · စဉ်းစားသုံးသပ်)</text>
+          <path d="M 330 375 Q 530 480 790 435" fill="none" stroke="#ef4444" stroke-width="6" class="fastLine"/>
+          <text x="550" y="476" text-anchor="middle" class="body" fill="#f87171">Low Road (~12ms · ၂ ဆ ပိုမြန်!)</text>
+          <rect x="800" y="190" width="700" height="140" rx="18" fill="#0d281f" stroke="#22c55e" stroke-width="2.5"/>
+          <text x="835" y="242" class="h2" fill="#4ade80">Prefrontal Cortex (Executive Mind)</text>
+          <text x="835" y="290" class="body">အချက်အလက် စစ်ဆေး၊ ရေရှည်အကျိုးဆက် တွက်ချက်ပြီး တုံ့ပြန်</text>
+          <rect x="800" y="365" width="700" height="145" rx="18" fill="#2a1215" stroke="#ef4444" stroke-width="3"/>
+          <text x="835" y="418" class="h2" fill="#fca5a5">Amygdala (Instant Survival Alarm)</text>
+          <text x="835" y="466" class="body">ယုတ္တိဗေဒထက် အရင်ရောက်ပြီး Fight-or-Flight ဟော်မုန်း လွှတ်ပစ်</text>
+          <rect x="100" y="555" width="1400" height="275" rx="22" fill="#111c34" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="140" y="608" class="tag" fill="#38bdf8">JILL BOLTE TAYLOR · THE 90-SECOND CHEMICAL RULE</text>
+          <line x1="160" y1="765" x2="960" y2="765" stroke="#475569" stroke-width="3"/>
+          <path d="M 160 765 Q 320 620 460 660 T 860 765" fill="none" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="385" cy="662" r="11" fill="#ef4444" class="peakDot"/>
+          <text x="160" y="798" class="body" fill="#94a3b8">0s (Trigger)</text>
+          <text x="385" y="638" text-anchor="middle" class="body" fill="#fca5a5">Adrenaline Peak</text>
+          <text x="860" y="798" text-anchor="middle" class="body" fill="#4ade80">90s (ဓာတုလှိုင်း ပြယ်)</text>
+          <rect x="1010" y="620" width="450" height="175" rx="16" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+          <text x="1040" y="668" class="h2" fill="#fde68a">စက္ကန့် ၉၀ ကျော်ရင်?</text>
+          <text x="1040" y="716" class="body">ခန္ဓာကိုယ်က ဓာတုလှိုင်း ပြီးသွားပြီ။</text>
+          <text x="1040" y="756" class="body" fill="#fca5a5">ဆက်ဒေါသထွက်နေတာက ကိုယ့်အတွေးနဲ့</text>
+          <text x="1040" y="788" class="body" fill="#fca5a5">ခလုတ်ကို ထပ်ခါထပ်ခါ ပြန်နှိပ်နေလို့ပါ</text>
         </svg>
+
+    # Slide 2C: Lisa Feldman Barrett — Constructed Emotion & Granularity
+    - id: s2-barrett-granularity
+      contentType: html
+      name: "Lisa Feldman Barrett: ခံစားချက်တည်ဆောက်ပုံနှင့် Granularity"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes glow{0%,100%{stroke-opacity:.65}50%{stroke-opacity:1}}
+            .g{animation:glow 2.2s ease-in-out infinite}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="86" class="tag" fill="#a78bfa">LISA FELDMAN BARRETT · HOW EMOTIONS ARE MADE</text>
+          <text x="100" y="144" class="title">စိတ်ခံစားမှုက ထိန်းမရတဲ့ ခလုတ် မဟုတ်ဘူး — ဦးနှောက်ရဲ့ ခန့်မှန်းချက်ပါ</text>
+          <rect x="100" y="210" width="660" height="585" rx="22" fill="#2a1215" stroke="#ef4444" stroke-width="2.5"/>
+          <text x="140" y="272" class="tag" fill="#f87171">OLD MYTH · LOW GRANULARITY</text>
+          <text x="140" y="328" class="h2" fill="#fca5a5">“သူ ငါ့ကို ဒေါသထွက်အောင် လုပ်တယ်”</text>
+          <rect x="140" y="368" width="580" height="115" rx="16" fill="#450a0a" stroke="#ef4444" stroke-width="2"/>
+          <text x="430" y="420" text-anchor="middle" class="h2" fill="#fca5a5">ဝါးတားတား တံဆိပ် (Blurry)</text>
+          <text x="430" y="460" text-anchor="middle" class="body">“စိတ်တိုတယ် · စိတ်ရှုပ်တယ် · မကောင်းဘူး”</text>
+          <text x="140" y="540" class="body">• ခံစားချက်ကို ခွဲခြားမမြင်နိုင်လို့ ဦးနှောက်က</text>
+          <text x="140" y="582" class="body">  ဘယ်လို ဖြေရှင်းရမလဲ မသိဘဲ ပေါက်ကွဲပစ်</text>
+          <text x="140" y="640" class="body">• ခန္ဓာကိုယ် ပင်ပန်းမှု၊ အိပ်ရေးပျက်မှု (Interoception)</text>
+          <text x="140" y="682" class="body">  ကိုတောင် တစ်ဖက်လူအပေါ် ဒေါသလို့ မှားဖတ်မိ</text>
+          <text x="140" y="748" class="body" fill="#fca5a5">ရလဒ်: အမြဲတမ်း ခံစားချက်ရဲ့ သားကောင် ဖြစ်နေ</text>
+          <rect x="840" y="210" width="660" height="585" rx="22" fill="#0d281f" stroke="#22c55e" stroke-width="3" class="g"/>
+          <text x="880" y="272" class="tag" fill="#4ade80">NEW SCIENCE · HIGH GRANULARITY</text>
+          <text x="880" y="328" class="h2" fill="#86efac">“ဦးနှောက်က အချက်ပြမှုကို ခန့်မှန်းနေတာ”</text>
+          <rect x="880" y="368" width="580" height="115" rx="16" fill="#14532d" stroke="#22c55e" stroke-width="2"/>
+          <text x="1170" y="420" text-anchor="middle" class="h2" fill="#86efac">တိကျတဲ့ မှန်ဘီလူး (Sharp Lens)</text>
+          <text x="1170" y="460" text-anchor="middle" class="body">“အသိအမှတ်မပြုခံရ · Deadline စိုးရိမ် · ပင်ပန်း”</text>
+          <text x="880" y="540" class="body">• Interoception — ခန္ဓာကိုယ် ရင်တုန်၊ ပုခုံးတင်းတာကို</text>
+          <text x="880" y="582" class="body">  အန္တရာယ်အစစ် မဟုတ်မှန်း အရင် စစ်ဆေးနိုင်</text>
+          <text x="880" y="640" class="body">• Emotional Granularity — ဝေါဟာရ တိကျလေ</text>
+          <text x="880" y="682" class="body">  ဦးနှောက်က တိကျတဲ့ ဖြေရှင်းနည်း ရွေးနိုင်လေ</text>
+          <text x="880" y="748" class="body" fill="#4ade80">ရလဒ်: ခံစားချက်ကို အချက်အလက် (Data) အဖြစ် သုံးနိုင်</text>
+        </svg>
+
+    # Slide 4A: Worked Example — Matthew Lieberman Affect Labeling & Granularity
+    - id: s4-labeling-worked
+      contentType: html
+      name: "Affect Labeling သိပ္ပံနှင့် ခံစားချက် တိကျစွာ ခွဲခြမ်းစိတ်ဖြာခြင်း"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes slideR{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:translateX(0)}}
+            .a1{animation:slideR .55s ease-out both}.a2{animation:slideR .55s .25s ease-out both}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="86" class="tag" fill="#38bdf8">WORKED EXAMPLE · MATTHEW LIEBERMAN (UCLA fMRI STUDY)</text>
+          <text x="100" y="144" class="title">Name It to Tame It — တိကျစွာ နာမည်တပ်လိုက်ရင် ဦးနှောက်ထဲ ဘာဖြစ်သလဲ</text>
+          <g class="a1">
+            <rect x="100" y="215" width="640" height="445" rx="22" fill="#2a1215" stroke="#ef4444" stroke-width="2.5"/>
+            <text x="140" y="276" class="tag" fill="#f87171">BEFORE · VAGUE LABEL (LOW GRANULARITY)</text>
+            <rect x="140" y="310" width="560" height="105" rx="14" fill="#450a0a" stroke="#ef4444" stroke-width="2"/>
+            <text x="420" y="372" text-anchor="middle" class="h2" fill="#fca5a5">“ငါ အရမ်း ဒေါသထွက်တယ်!”</text>
+            <text x="140" y="472" class="body">• ဦးနှောက်ထဲ ဖြစ်ပျက်ပုံ:</text>
+            <text x="140" y="516" class="body" fill="#fca5a5">  Amygdala မီးနီ ဆက်တိုက် လင်းနေ</text>
+            <text x="140" y="566" class="body">• ရလဒ်:</text>
+            <text x="140" y="610" class="body" fill="#fca5a5">  “သူ့ကို ပြန်နိုင်အောင် ချေပမယ်” ဆိုတဲ့ တွန်းအားပဲ ရှိ</text>
+          </g>
+          <path d="M 755 435 L 845 435 M 825 415 L 848 435 L 825 455" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+          <g class="a2">
+            <rect x="860" y="215" width="640" height="445" rx="22" fill="#0d281f" stroke="#22c55e" stroke-width="3"/>
+            <text x="900" y="276" class="tag" fill="#4ade80">AFTER · PRECISE AFFECT LABELING</text>
+            <rect x="900" y="310" width="560" height="145" rx="14" fill="#14532d" stroke="#22c55e" stroke-width="2"/>
+            <text x="928" y="356" class="body" fill="#bbf7d0">“၁။ ပိတ်ရက် အလုပ်လုပ်ပေးတာ အသိအမှတ်မပြုခံရလို့</text>
+            <text x="928" y="394" class="body" fill="#bbf7d0">  ဝမ်းနည်းတယ် (Overlooked)။</text>
+            <text x="928" y="432" class="body" fill="#fde68a">၂။ Deadline မမီမှာ စိုးရိမ်နေတယ် (Anxious)။”</text>
+            <text x="900" y="508" class="body">• UCLA fMRI သက်သေ:</text>
+            <text x="900" y="552" class="body" fill="#86efac">  Right Ventrolateral PFC နိုးလာပြီး Amygdala အရှိန် ကျ</text>
+            <text x="900" y="608" class="body" fill="#4ade80">• ဖြေရှင်းချက် ပေါ်လာ: Scope နဲ့ Timeline ရှင်းပြဖို့ လို</text>
+          </g>
+          <rect x="100" y="705" width="1400" height="115" rx="18" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+          <text x="800" y="754" text-anchor="middle" class="h2" fill="#38bdf8">လက်တွေ့ စည်းမျဉ်း: “ငါ ဒေါသထွက်နေတယ်” အစား “ငါ့စိတ်ထဲ [တိကျတဲ့ ခံစားချက်] ဖြစ်နေတာကို သတိထားမိတယ်”</text>
+          <text x="800" y="796" text-anchor="middle" class="body">ခံစားချက်နဲ့ ကိုယ့်ကိုယ်ကိုယ် ခွဲထုတ်လိုက်တာနဲ့ စိတ်က အေးဆေးတဲ့ စောင့်ကြည့်သူ (Observer) နေရာ ပြန်ရောက်လာ</text>
+        </svg>
+
+    # Slide 4B: Worked Example — Before vs After Burmese Workplace Dialogue
+    - id: s4-dialogue-before-after
+      contentType: html
+      name: "လက်တွေ့ မြန်မာရုံးခွင် စကားပြော Before vs After"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+            .u1{animation:fadeUp .5s ease-out both}.u2{animation:fadeUp .5s .25s ease-out both}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="86" class="tag" fill="#f59e0b">CONCRETE COMPARISON · SAME PROBLEM, DIFFERENT EQ</text>
+          <text x="100" y="144" class="title">ကိုမင်းရဲ့ ညနေ ၄ နာရီ Group Chat တုံ့ပြန်မှု — Before vs After</text>
+          <g class="u1">
+            <rect x="100" y="210" width="675" height="600" rx="22" fill="#2a1215" stroke="#ef4444" stroke-width="2.5"/>
+            <text x="140" y="272" class="tag" fill="#f87171">BEFORE · 45s HIJACK (PUBLIC GROUP CHAT)</text>
+            <rect x="140" y="305" width="595" height="175" rx="16" fill="#450a0a" stroke="#ef4444" stroke-width="2"/>
+            <text x="170" y="355" class="body" fill="#fca5a5">“Requirement ခဏခဏ ပြောင်းနေတာကို မသိဘဲ</text>
+            <text x="170" y="395" class="body" fill="#fca5a5">လာအပြစ်တင်နေရင် ကိုယ်တိုင်ပဲ ရေးကြည့်လိုက်ပါ။</text>
+            <text x="170" y="435" class="body" fill="#fca5a5">ကျွန်တော်တို့ ပိတ်ရက်ပါ အလကား လုပ်နေတာ မဟုတ်ဘူး!”</text>
+            <text x="140" y="542" class="h2" fill="#fca5a5">ဘာတွေ ဆုံးရှုံးသွားသလဲ?</text>
+            <text x="140" y="596" class="body">• Manager က လူ ၂၄ ယောက်ရှေ့ အရှက်ရပြီး ခုခံလာ</text>
+            <text x="140" y="642" class="body">• တကယ့် Scope ပြဿနာ ပျောက်ပြီး Ego တိုက်ပွဲ ဖြစ်</text>
+            <text x="140" y="688" class="body">• Junior တွေလည်း စိတ်မလုံခြုံ ဖြစ်ကုန်</text>
+            <text x="140" y="756" class="h2" fill="#f87171">ရလဒ်: ခဏ စိတ်ပေါ့ပေမဲ့ Career ထိခိုက်</text>
+          </g>
+          <g class="u2">
+            <rect x="825" y="210" width="675" height="600" rx="22" fill="#0d281f" stroke="#22c55e" stroke-width="3"/>
+            <text x="865" y="272" class="tag" fill="#4ade80">AFTER · 20-MIN PAUSE + 1-ON-1 REGULATED REPLY</text>
+            <rect x="865" y="305" width="595" height="215" rx="16" fill="#14532d" stroke="#22c55e" stroke-width="2"/>
+            <text x="895" y="352" class="body" fill="#bbf7d0">Group Chat (တိုတို): “အစ်ကို၊ Timeline အသေးစိတ်</text>
+            <text x="895" y="390" class="body" fill="#bbf7d0">4:30 မှာ 1-on-1 ခဏ ဆွေးနွေးခွင့် ပြုပါ။”</text>
+            <text x="895" y="442" class="body" fill="#fde68a">1-on-1 မှာ: “Feature အသစ် ၃ ခု တိုးလာလို့ ပိတ်ရက်ပါ</text>
+            <text x="895" y="480" class="body" fill="#fde68a">လုပ်ခဲ့ပါတယ်။ ဘယ်တစ်ခု အရင်ထွက်မလဲ အတူ ညှိရအောင်။”</text>
+            <text x="865" y="575" class="h2" fill="#86efac">ဘာတွေ အနိုင်ရသွားသလဲ?</text>
+            <text x="865" y="628" class="body">• ကိုယ့်ကြိုးစားမှုနဲ့ နယ်နိမိတ်ကို တည်ငြိမ်စွာ ပြနိုင်</text>
+            <text x="865" y="674" class="body">• Manager ကို အချက်အလက်နဲ့ Priority ပြန်ရွေးစေနိုင်</text>
+            <text x="865" y="756" class="h2" fill="#4ade80">ရလဒ်: ပြဿနာလည်း ပြေလည်၊ ခေါင်းဆောင်မှု ဂုဏ်တက်</text>
+          </g>
+        </svg>
+
+    # Slide 5A: Deep Mechanics 1 — James Gross Suppression vs Venting vs Reappraisal
+    - id: s5-suppression-vs-reappraisal
+      contentType: html
+      name: "မျိုသိပ်ခြင်း၊ ပေါက်ကွဲခြင်းနှင့် Cognitive Reappraisal"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+            @keyframes wave{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+            .shk{animation:shake .7s ease-in-out infinite}.wav{animation:wave 2.4s ease-in-out infinite}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="86" class="tag" fill="#38bdf8">DEEP MECHANICS · JAMES GROSS (STANFORD PROCESS MODEL)</text>
+          <text x="100" y="144" class="title">EQ မြင့်တယ်ဆိုတာ မျိုသိပ်တာ မဟုတ်ဘူး — အဓိပ္ပာယ်ကို ပြန်သုံးသပ်တာပါ</text>
+          <rect x="90" y="215" width="445" height="600" rx="22" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2.5"/>
+          <text x="312" y="275" text-anchor="middle" class="tag" fill="#fbbf24">TRAP 1 · SUPPRESSION</text>
+          <text x="312" y="328" text-anchor="middle" class="h2" fill="#fde68a">အတင်း မျိုသိပ်ထားခြင်း</text>
+          <rect x="222" y="365" width="180" height="72" rx="14" fill="#451a03" stroke="#f59e0b" stroke-width="2.5" class="shk"/>
+          <text x="312" y="410" text-anchor="middle" class="h2" fill="#fbbf24">ဖိအားအိုး!</text>
+          <text x="128" y="505" class="body">• မျက်နှာပေါ် မပြဘဲ အထဲမှာ</text>
+          <text x="128" y="545" class="body">  အတင်း ဖိနှိပ်သိမ်းဆည်း</text>
+          <text x="128" y="610" class="body" fill="#fde68a">• James Gross သုတေသန:</text>
+          <text x="128" y="650" class="body" fill="#fde68a">  သွေးပေါင်တက်၊ မှတ်ဉာဏ်ကျ၊</text>
+          <text x="128" y="690" class="body" fill="#fde68a">  တစ်နေ့ အပြင်းအထန် ပေါက်ကွဲ</text>
+          <rect x="577" y="215" width="445" height="600" rx="22" fill="#2a1215" stroke="#ef4444" stroke-width="2.5"/>
+          <text x="800" y="275" text-anchor="middle" class="tag" fill="#f87171">TRAP 2 · IMPULSIVE VENTING</text>
+          <text x="800" y="328" text-anchor="middle" class="h2" fill="#fca5a5">စိတ်လိုက်မာန်ပါ ပေါက်ကွဲခြင်း</text>
+          <polygon points="800,358 824,390 864,386 836,416 856,446 800,428 744,446 764,416 736,386 776,390" fill="#450a0a" stroke="#ef4444" stroke-width="2.5"/>
+          <text x="615" y="505" class="body">• ဒေါသထွက်တိုင်း Group Chat၊</text>
+          <text x="615" y="545" class="body">  Social Media ပေါ် ဖွင့်ချ</text>
+          <text x="615" y="610" class="body" fill="#fca5a5">• သိပ္ပံတွေ့ရှိချက်:</text>
+          <text x="615" y="650" class="body" fill="#fca5a5">  ပေါက်ကွဲလေ ဒေါသလမ်းကြောင်း</text>
+          <text x="615" y="690" class="body" fill="#fca5a5">  ပိုအားကောင်းလာပြီး ဂုဏ်သိက္ခာပျက်</text>
+          <rect x="1065" y="215" width="445" height="600" rx="22" fill="#0d281f" stroke="#22c55e" stroke-width="3"/>
+          <text x="1287" y="275" text-anchor="middle" class="tag" fill="#4ade80">MASTERY · REAPPRAISAL</text>
+          <text x="1287" y="328" text-anchor="middle" class="h2" fill="#86efac">အဓိပ္ပာယ် ပြန်သုံးသပ်ခြင်း</text>
+          <path d="M 1165 405 Q 1225 365 1287 405 T 1410 405" fill="none" stroke="#22c55e" stroke-width="6" stroke-linecap="round" class="wav"/>
+          <text x="1103" y="505" class="body">• “သူ ငါ့ကို တမင်တိုက်ခိုက်တာလား၊</text>
+          <text x="1103" y="545" class="body">  Client ဖိအားကြောင့် စိုးရိမ်နေတာလား”</text>
+          <text x="1103" y="610" class="body" fill="#86efac">• Cognitive Reappraisal:</text>
+          <text x="1103" y="650" class="body" fill="#86efac">  အဖြစ်အပျက်ကို ရှုထောင့်ပြောင်းမြင်</text>
+          <text x="1103" y="690" class="body" fill="#86efac">  လိုက်တာနဲ့ စိတ်ဖိစီးမှု အရင်းက လျော့</text>
+        </svg>
+
+    # Slide 5B: Deep Mechanics 2 — 3 Types of Empathy & Boundaries
+    - id: s5-empathy-3types
+      contentType: html
+      name: "Empathy ၃ မျိုးနှင့် နယ်နိမိတ် ထိန်းသိမ်းခြင်း"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes glow{0%,100%{filter:drop-shadow(0 0 0 #22c55e)}50%{filter:drop-shadow(0 0 12px rgba(34,197,94,.4))}}
+            .best{animation:glow 2.4s ease-in-out infinite}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="86" class="tag" fill="#a78bfa">SOCIAL EQ · PAUL EKMAN &amp; DANIEL GOLEMAN</text>
+          <text x="100" y="144" class="title">Empathy ၃ မျိုး — ဘာကြောင့် Empathy ဆိုတာ အားနည်းတာ မဟုတ်သလဲ</text>
+          <rect x="90" y="215" width="445" height="445" rx="22" fill="#0f213a" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="130" y="275" class="tag" fill="#38bdf8">1 · COGNITIVE EMPATHY</text>
+          <text x="130" y="328" class="h2" fill="#bae6fd">ဦးနှောက်ဖြင့် နားလည်ခြင်း</text>
+          <text x="130" y="395" class="body">တစ်ဖက်လူ ဘာတွေးနေလဲ၊</text>
+          <text x="130" y="435" class="body">ဘာဖိအား ရှိနေလဲ မြင်နိုင်စွမ်း။</text>
+          <text x="130" y="515" class="body" fill="#94a3b8">အားသာချက်: ညှိနှိုင်းရေး ကောင်း</text>
+          <text x="130" y="560" class="body" fill="#fca5a5">သတိပြုရန်: ဒါချည်းဆို အေးစက်</text>
+          <rect x="577" y="215" width="445" height="445" rx="22" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2.5"/>
+          <text x="617" y="275" class="tag" fill="#fbbf24">2 · EMOTIONAL EMPATHY</text>
+          <text x="617" y="328" class="h2" fill="#fde68a">ခံစားချက် ကူးစက်ခံစားခြင်း</text>
+          <text x="617" y="395" class="body">သူ ဝမ်းနည်းရင် ကိုယ်ပါ လိုက်ဝမ်းနည်း၊</text>
+          <text x="617" y="435" class="body">သူ ပူပန်ရင် ကိုယ်ပါ လိုက်ပူပန်။</text>
+          <text x="617" y="515" class="body" fill="#94a3b8">အားသာချက်: ရင်းနှီးမှု မြန်</text>
+          <text x="617" y="560" class="body" fill="#fca5a5">သတိပြုရန်: Burnout မြန်ပြီး အဖြေမထွက်</text>
+          <g class="best">
+            <rect x="1065" y="215" width="445" height="445" rx="22" fill="#0d281f" stroke="#22c55e" stroke-width="3"/>
+            <text x="1105" y="275" class="tag" fill="#4ade80">3 · COMPASSIONATE EMPATHY ★</text>
+            <text x="1105" y="328" class="h2" fill="#86efac">နားလည်ပြီး အကူအညီပေးခြင်း</text>
+            <text x="1105" y="395" class="body">သူ့အခြေအနေကို နားလည်ပေးရင်း</text>
+            <text x="1105" y="435" class="body">ကိုယ်တိုင် တည်ငြိမ်စွာ အဖြေရှာပေး။</text>
+            <text x="1105" y="515" class="body" fill="#86efac">ခေါင်းဆောင်ကောင်းတွေရဲ့ အဆင့်:</text>
+            <text x="1105" y="560" class="body" fill="#4ade80">စိတ်လည်း မနစ်မြုပ်၊ လက်တွေ့လည်း ကူ</text>
+          </g>
+          <rect x="90" y="700" width="1420" height="125" rx="18" fill="#1e293b" stroke="#a78bfa" stroke-width="2.5"/>
+          <text x="800" y="752" text-anchor="middle" class="h2" fill="#c084fc">အရေးကြီး စည်းမျဉ်း: Empathy ≠ သဘောတူခြင်း (Agreement) · Empathy ≠ အလျှော့ပေးခြင်း (Pushover)</text>
+          <text x="800" y="796" text-anchor="middle" class="body">“အစ်ကို ဖိအားများနေတာ ကျွန်တော် နားလည်ပါတယ်” လို့ ပြောရင်း “ဒါပေမဲ့ အရည်အသွေးအတွက် ၂ ရက် ပိုလိုမယ်” လို့ ခိုင်မာစွာ ရပ်တည်နိုင်</text>
+        </svg>
+
+    # Slide 6: Real-World Playbook — Hardware Reset & Expression Matrix
+    - id: s6-playbook-reset
+      contentType: html
+      name: "ခန္ဓာကိုယ် Reset နည်းလမ်းနှင့် မှန်ကန်သော ဖွင့်ထုတ်မှု စနစ်"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 21px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes breathe{0%,100%{transform:scale(.94);opacity:.75}50%{transform:scale(1.06);opacity:1}}
+            .br{transform-origin:270px 330px;animation:breathe 4s ease-in-out infinite}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="84" class="tag" fill="#4ade80">REAL-WORLD PLAYBOOK · HARDWARE RESET + EXPRESSION MATRIX</text>
+          <text x="100" y="140" class="title">စိတ်တင်းမာချိန် ချက်ချင်းသုံးနိုင်တဲ့ ခန္ဓာကိုယ် Reset နဲ့ ဖွင့်ထုတ်မှု စည်းမျဉ်း</text>
+          <rect x="100" y="195" width="1400" height="270" rx="22" fill="#0f213a" stroke="#38bdf8" stroke-width="2.5"/>
+          <circle cx="270" cy="330" r="78" fill="#0c4a6e" stroke="#38bdf8" stroke-width="4" class="br"/>
+          <text x="270" y="324" text-anchor="middle" class="h2" fill="#bae6fd">Vagus</text>
+          <text x="270" y="358" text-anchor="middle" class="body" fill="#7dd3fc">Nerve Reset</text>
+          <rect x="400" y="225" width="510" height="210" rx="16" fill="#111c34" stroke="#22c55e" stroke-width="2"/>
+          <text x="430" y="272" class="h2" fill="#4ade80">၁။ Physiological Sigh (Stanford)</text>
+          <text x="430" y="318" class="body">• နှာခေါင်းကနေ ၂ ချက်ဆင့် ရှူသွင်း (အပြည့် + ထပ်ဖြည့်)</text>
+          <text x="430" y="358" class="body">• ပါးစပ်ကနေ ဖြည်းဖြည်း ရှည်ရှည် ရှူထုတ်</text>
+          <text x="430" y="402" class="body" fill="#86efac">၂ ကြိမ် ၃ ကြိမ် လုပ်ရုံနဲ့ နှလုံးခုန်နှုန်း ချက်ချင်း ကျ</text>
+          <rect x="945" y="225" width="515" height="210" rx="16" fill="#111c34" stroke="#a78bfa" stroke-width="2"/>
+          <text x="975" y="272" class="h2" fill="#c084fc">၂။ Box Breathing (4-4-4-4)</text>
+          <text x="975" y="318" class="body">• ၄ စက္ကန့် ရှူသွင်း · ၄ စက္ကန့် အောင့်ထား</text>
+          <text x="975" y="358" class="body">• ၄ စက္ကန့် ရှူထုတ် · ၄ စက္ကန့် ခဏနား</text>
+          <text x="975" y="402" class="body" fill="#ddd6fe">အစည်းအဝေးနဲ့ ညှိနှိုင်းမှု မဝင်ခင် အကောင်းဆုံး</text>
+          <rect x="100" y="500" width="440" height="325" rx="20" fill="#111c34" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="320" y="556" text-anchor="middle" class="h2" fill="#38bdf8">Right Time (အချိန်)</text>
+          <text x="135" y="616" class="body">ဒေါသလှိုင်း အမြင့်ဆုံးအချိန်မှာ</text>
+          <text x="135" y="654" class="body">ဘယ်တော့မှ စာမပြန်ပါနဲ့။</text>
+          <text x="135" y="724" class="body" fill="#7dd3fc">မိနစ် ၂၀ မှ တစ်ညအိပ် စောင့်ပြီး</text>
+          <text x="135" y="764" class="body" fill="#7dd3fc">Draft ထဲ ရေးထား၊ ပြီးမှ ပြန်ဖတ်ပါ။</text>
+          <rect x="580" y="500" width="440" height="325" rx="20" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2.5"/>
+          <text x="800" y="556" text-anchor="middle" class="h2" fill="#fbbf24">Right Place (နေရာ)</text>
+          <text x="615" y="616" class="body">Group Chat နဲ့ Public Feed မှာ</text>
+          <text x="615" y="654" class="body">လူသိရှင်ကြား ပေါက်ကွဲတာ ရှောင်ပါ။</text>
+          <text x="615" y="724" class="body" fill="#fde68a">တိတ်ဆိတ်တဲ့ 1-on-1 စကားဝိုင်း</text>
+          <text x="615" y="764" class="body" fill="#fde68a">ဒါမှမဟုတ် ကိုယ်ပိုင် Journal မှာ ဖြေရှင်း။</text>
+          <rect x="1060" y="500" width="440" height="325" rx="20" fill="#171936" stroke="#a78bfa" stroke-width="2.5"/>
+          <text x="1280" y="556" text-anchor="middle" class="h2" fill="#c084fc">Right Person (လူ)</text>
+          <text x="1095" y="616" class="body">Client နဲ့ ဂျူနီယာတွေအပေါ်</text>
+          <text x="1095" y="654" class="body">ကိုယ့်ဖိအားကို ပုံမချပါနဲ့။</text>
+          <text x="1095" y="724" class="body" fill="#ddd6fe">ယုံကြည်ရတဲ့ Mentor၊ မိတ်ဆွေစစ်နဲ့</text>
+          <text x="1095" y="764" class="body" fill="#ddd6fe">ပြဿနာဖြေရှင်းဖို့သာ တိုင်ပင်ပါ။</text>
+        </svg>
+
+    # Slide 8: Recap & Bridge to Lesson 13
+    - id: s8-recap-bridge
+      contentType: html
+      name: "EQ စနစ် ပြန်ချုပ်ခြင်းနှင့် Lesson 13 ချိတ်ဆက်မှု"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+            .s1{animation:fadeUp .5s ease-out both}.s2{animation:fadeUp .5s .15s ease-out both}.s3{animation:fadeUp .5s .3s ease-out both}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="86" class="tag" fill="#38bdf8">RECAP · MODULE 3 THINKING &amp; PSYCHOLOGY ARC</text>
+          <text x="100" y="144" class="title">နေ့စဉ်သုံး EQ စနစ် ၄ ဆင့်နှင့် Module 3 ချိတ်ဆက်မှု</text>
+          <g class="s1">
+            <rect x="100" y="210" width="320" height="250" rx="20" fill="#0f213a" stroke="#38bdf8" stroke-width="2.5"/>
+            <text x="260" y="268" text-anchor="middle" class="h2" fill="#38bdf8">၁။ Pause 90s</text>
+            <text x="260" y="330" text-anchor="middle" class="body">Physiological Sigh နဲ့</text>
+            <text x="260" y="370" text-anchor="middle" class="body">ဓာတုလှိုင်း ကျော်ဖြတ်</text>
+            <rect x="460" y="210" width="320" height="250" rx="20" fill="#171936" stroke="#a78bfa" stroke-width="2.5"/>
+            <text x="620" y="268" text-anchor="middle" class="h2" fill="#c084fc">၂။ Label It</text>
+            <text x="620" y="330" text-anchor="middle" class="body">ခံစားချက် အစစ်ကို</text>
+            <text x="620" y="370" text-anchor="middle" class="body">တိတိကျကျ နာမည်တပ်</text>
+            <rect x="820" y="210" width="320" height="250" rx="20" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2.5"/>
+            <text x="980" y="268" text-anchor="middle" class="h2" fill="#fbbf24">၃။ Reappraise</text>
+            <text x="980" y="330" text-anchor="middle" class="body">တစ်ဖက်လူရဲ့ ဖိအားနဲ့</text>
+            <text x="980" y="370" text-anchor="middle" class="body">ရှုထောင့်ကို ပြန်သုံးသပ်</text>
+            <rect x="1180" y="210" width="320" height="250" rx="20" fill="#0d281f" stroke="#22c55e" stroke-width="3"/>
+            <text x="1340" y="268" text-anchor="middle" class="h2" fill="#4ade80">၄။ Choose</text>
+            <text x="1340" y="330" text-anchor="middle" class="body">မှန်တဲ့ အချိန်၊ နေရာမှာ</text>
+            <text x="1340" y="370" text-anchor="middle" class="body">နယ်နိမိတ်နဲ့ တုံ့ပြန်</text>
+          </g>
+          <g class="s2">
+            <rect x="100" y="520" width="430" height="190" rx="18" fill="#111c34" stroke="#475569" stroke-width="2"/>
+            <text x="135" y="572" class="tag" fill="#94a3b8">LESSON 11 (DONE)</text>
+            <text x="135" y="618" class="h2">System 1 vs 2 &amp; Biases</text>
+            <text x="135" y="665" class="body">အတွေး ဘက်လိုက်မှုတွေကို မြင်</text>
+            <rect x="585" y="520" width="430" height="190" rx="18" fill="#0d281f" stroke="#22c55e" stroke-width="3"/>
+            <text x="620" y="572" class="tag" fill="#4ade80">LESSON 12 (TODAY)</text>
+            <text x="620" y="618" class="h2" fill="#86efac">EQ &amp; Regulation</text>
+            <text x="620" y="665" class="body">စိတ်ခံစားမှုလှိုင်းကို ထိန်းကျောင်း</text>
+            <rect x="1070" y="520" width="430" height="190" rx="18" fill="#171936" stroke="#a78bfa" stroke-width="2.5"/>
+            <text x="1105" y="572" class="tag" fill="#c084fc">LESSON 13 (NEXT)</text>
+            <text x="1105" y="618" class="h2" fill="#ddd6fe">Open-Mindedness &amp; Signals</text>
+            <text x="1105" y="665" class="body">သတင်းအမှား စစ်ထုတ်၊ ချိတ်ဆက်</text>
+          </g>
+          <g class="s3">
+            <rect x="100" y="752" width="1400" height="86" rx="16" fill="#1e293b" stroke="#22c55e" stroke-width="2"/>
+            <text x="800" y="805" text-anchor="middle" class="h2" fill="#86efac">စိတ်ခံစားမှုက အမိန့်ပေးသူ မဟုတ်ဘူး — အသိဉာဏ်နဲ့ ဖတ်ရမယ့် အချက်အလက် (Data) ပါ</text>
+          </g>
+        </svg>
+
   whiteboardAssets:
-    - id: wb-title
-      kind: text
-      x: 270
-      y: 165
-      width: 780
-      height: 48
-      text: "Pause & Name (Affect Labeling)"
-      fontSize: 36
-      strokeColor: "#1e1e1e"
-    - id: wb-1
-      kind: rectangle
-      x: 265
-      y: 285
-      width: 240
-      height: 185
-      rounded: true
-      strokeColor: "#e03131"
-    - id: wb-t1
-      kind: text
-      x: 280
-      y: 345
-      width: 210
-      height: 70
-      text: "1. Pause\nBefore Reply"
-      fontSize: 28
-      strokeColor: "#e03131"
-      align: center
-    - id: wb-a1
-      kind: freedraw
-      stroke: arrow-right
-      x: 510
-      y: 360
-      width: 40
-      height: 36
-      strokeColor: "#1e1e1e"
-    - id: wb-2
-      kind: rectangle
-      x: 555
-      y: 285
-      width: 240
-      height: 185
-      rounded: true
-      strokeColor: "#1971c2"
-    - id: wb-t2
-      kind: text
-      x: 570
-      y: 345
-      width: 210
-      height: 70
-      text: "2. Name It\nExact Feeling"
-      fontSize: 28
-      strokeColor: "#1971c2"
-      align: center
-    - id: wb-a2
-      kind: freedraw
-      stroke: arrow-right
-      x: 800
-      y: 360
-      width: 40
-      height: 36
-      strokeColor: "#1e1e1e"
-    - id: wb-3
-      kind: rectangle
-      x: 845
-      y: 285
-      width: 240
-      height: 185
-      rounded: true
-      strokeColor: "#2f9e44"
-    - id: wb-t3
-      kind: text
-      x: 860
-      y: 345
-      width: 210
-      height: 70
-      text: "3. Choose\nBest Outcome"
-      fontSize: 28
-      strokeColor: "#2f9e44"
-      align: center
+    # Board 1 (Scene 3): Amygdala Hijack vs Regulated Response Loop
+    - {
+        id: b1-title,
+        kind: text,
+        x: 260,
+        y: 160,
+        width: 810,
+        height: 46,
+        text: "Amygdala Hijack vs Regulated Loop",
+        fontSize: 36,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: b1-stim,
+        kind: rectangle,
+        x: 260,
+        y: 225,
+        width: 195,
+        height: 92,
+        rounded: true,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: b1-stim-t,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 238,
+        width: 185,
+        height: 66,
+        text: "Stimulus\nဝေဖန်မှု",
+        fontSize: 28,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: b1-a1,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 460,
+        y: 254,
+        width: 38,
+        height: 36,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: b1-hijack,
+        kind: rectangle,
+        x: 505,
+        y: 225,
+        width: 245,
+        height: 92,
+        rounded: true,
+        strokeColor: "#e03131",
+        backgroundColor: "#ffe3e3",
+        fillStyle: hachure,
+      }
+    - {
+        id: b1-hijack-t,
+        kind: text,
+        align: center,
+        x: 510,
+        y: 238,
+        width: 235,
+        height: 66,
+        text: "Amygdala 12ms\nချက်ချင်း ပေါက်ကွဲ",
+        fontSize: 28,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: b1-a2,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 755,
+        y: 254,
+        width: 38,
+        height: 36,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: b1-regret,
+        kind: rectangle,
+        x: 800,
+        y: 225,
+        width: 270,
+        height: 92,
+        rounded: true,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: b1-regret-t,
+        kind: text,
+        align: center,
+        x: 805,
+        y: 238,
+        width: 260,
+        height: 66,
+        text: "45s Reply\nဆက်ဆံရေး ပျက်",
+        fontSize: 28,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: b1-adown,
+        kind: freedraw,
+        stroke: arrow-down,
+        x: 338,
+        y: 324,
+        width: 36,
+        height: 44,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: b1-wave,
+        kind: rectangle,
+        x: 260,
+        y: 376,
+        width: 235,
+        height: 112,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: b1-wave-t,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 396,
+        width: 225,
+        height: 70,
+        text: "1. 90s Wave\nခဏရပ် အသက်ရှူ",
+        fontSize: 28,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: b1-a3,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 500,
+        y: 414,
+        width: 36,
+        height: 36,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: b1-name,
+        kind: rectangle,
+        x: 540,
+        y: 376,
+        width: 245,
+        height: 112,
+        rounded: true,
+        strokeColor: "#6741d9",
+        backgroundColor: "#e5dbff",
+        fillStyle: hachure,
+      }
+    - {
+        id: b1-name-t,
+        kind: text,
+        align: center,
+        x: 545,
+        y: 396,
+        width: 235,
+        height: 70,
+        text: "2. Frankl Pause\nနာမည်တပ် (Label)",
+        fontSize: 28,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: b1-a4,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 790,
+        y: 414,
+        width: 36,
+        height: 36,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: b1-pfc,
+        kind: rectangle,
+        x: 830,
+        y: 376,
+        width: 245,
+        height: 112,
+        rounded: true,
+        strokeColor: "#2f9e44",
+        backgroundColor: "#d3f9d8",
+        fillStyle: hachure,
+      }
+    - {
+        id: b1-pfc-t,
+        kind: text,
+        align: center,
+        x: 835,
+        y: 396,
+        width: 235,
+        height: 70,
+        text: "3. PFC Choice\nရည်ရွယ်ချက်ရှိ တုံ့ပြန်",
+        fontSize: 28,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: b1-note,
+        kind: text,
+        x: 260,
+        y: 530,
+        width: 815,
+        height: 44,
+        text: "Stimulus နဲ့ Response ကြား နေရာလွတ် = EQ စွမ်းအား",
+        fontSize: 28,
+        strokeColor: "#1971c2",
+      }
+
+    # Board 2 (Scene 7): Worked 3-Option Quiz
+    - {
+        id: q-title,
+        kind: text,
+        x: 260,
+        y: 160,
+        width: 820,
+        height: 46,
+        text: "Quiz: Group Chat မှာ မတရား အပြစ်တင်ခံရရင်?",
+        fontSize: 36,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: q-a,
+        kind: rectangle,
+        x: 265,
+        y: 235,
+        width: 800,
+        height: 76,
+        rounded: true,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: q-a-t,
+        kind: text,
+        x: 285,
+        y: 254,
+        width: 760,
+        height: 38,
+        text: "က) ချက်ချင်း စာရှည်နဲ့ ပြန်ချေပမယ် (Hijack)",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: q-b,
+        kind: rectangle,
+        x: 265,
+        y: 330,
+        width: 800,
+        height: 76,
+        rounded: true,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: q-b-t,
+        kind: text,
+        x: 285,
+        y: 349,
+        width: 760,
+        height: 38,
+        text: "ခ) ဘာမှ မပြောဘဲ မျိုသိပ်ထားမယ် (Suppression)",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: q-c,
+        kind: rectangle,
+        x: 265,
+        y: 425,
+        width: 800,
+        height: 86,
+        rounded: true,
+        strokeColor: "#2f9e44",
+        backgroundColor: "#d3f9d8",
+        fillStyle: hachure,
+      }
+    - {
+        id: q-c-t,
+        kind: text,
+        x: 285,
+        y: 448,
+        width: 720,
+        height: 38,
+        text: "ဂ) ၉၀ စက္ကန့်ရပ်၊ နာမည်တပ်ပြီး 1-on-1 ညှိမယ်",
+        fontSize: 28,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: q-ok,
+        kind: freedraw,
+        stroke: check,
+        x: 1010,
+        y: 446,
+        width: 44,
+        height: 44,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: q-why,
+        kind: text,
+        x: 265,
+        y: 540,
+        width: 810,
+        height: 44,
+        text: "နယ်နိမိတ်လည်း ကာကွယ်၊ ဂုဏ်သိက္ခာနဲ့ ဆက်ဆံရေးပါ ထိန်းနိုင်!",
+        fontSize: 28,
+        strokeColor: "#1971c2",
+      }
 
 build:
   voiceProfile: pocket-alba-v1
-  seed: 303
+  seed: 9112
 
 runtime:
   kind: webcontainer
@@ -282,173 +933,438 @@ runtime:
   environment: {}
 
 scenes:
-  - id: hijack
-    chapter: Amygdala Hijack နှင့် ဦးနှောက်၏ စိတ်ခံစားမှုလမ်းကြောင်း
+  - id: hook
+    chapter: ညနေ ၄ နာရီ Group Chat ပေါက်ကွဲမှုနဲ့ IQ vs EQ
     narration: >-
-      [[mark:show-hijack]] ပြီးခဲ့တဲ့ lesson မှာ System 1 ရဲ့ ယုတ္တိဗေဒ bias တွေကို ကြည့်ခဲ့ပါပြီ။
-      အခုတော့ System 1 ကို အပြင်းထန်ဆုံး မောင်းနှင်နေတဲ့ စိတ်ခံစားမှု Emotional Intelligence အကြောင်း
-      လေ့လာပါမယ်။ ဘာကြောင့် group chat ထဲက ဒေါသတစ်ချက်၊ အစည်းအဝေးထဲက စကားတစ်ခွန်းက နှစ်နဲ့ချီ
-      တည်ဆောက်ထားတဲ့ ယုံကြည်မှုကို စက္ကန့် ၃၀ အတွင်း ဖျက်ဆီးပစ်နိုင်တာလဲ။ [[mark:pt-amyg]]
-      Daniel Goleman က ဒါကို Amygdala Hijack လို့ ခေါ်ပါတယ်။ ဝေဖန်မှု ဒါမှမဟုတ် စော်ကားမှု ကြုံတဲ့အခါ
-      ဦးနှောက်ရဲ့ အချက်ပေးခေါင်းလောင်း Amygdala က ယုတ္တိဗေဒကို ကျော်တက်ပြီး Fight-or-Flight တုံ့ပြန်မှုကို
-      ချက်ချင်း နှိုးလိုက်တာပါ။ [[mark:pt-pfc]] ရေရှည်အကျိုးဆက်ကို စဉ်းစားပေးတဲ့ ဦးနှောက်ရှေ့ပိုင်း
-      Prefrontal Cortex က အချိန်အနည်းငယ် ပိုယူပါတယ်။ EQ ဆိုတာ အဲဒီ အေးဆေးတည်ငြိမ်တဲ့ လမ်းကြောင်းဆီ
-      အချိန်ပေးပြီး ပြန်ပြောင်းပေးနိုင်တဲ့ စွမ်းရည် ဖြစ်ပါတယ်။
+      [[mark:h-open]] မင်္ဂလာပါ ခင်ဗျာ။ ပြီးခဲ့တဲ့ သင်ခန်းစာ ၁၁ မှာ ကျွန်တော်တို့ System 1 နဲ့ System 2 ရဲ့
+      အတွေး ဘက်လိုက်မှုတွေကို လေ့လာခဲ့ပြီးပါပြီ။ ဒီနေ့ သင်ခန်းစာ ၁၂ မှာတော့ အဲဒီ System 1 ကို အပြင်းထန်ဆုံး
+      မောင်းနှင်နေတဲ့ Emotional Intelligence ခေါ် EQ နဲ့ စိတ်ခံစားမှု ထိန်းကျောင်းခြင်းကို အခြေခံကနေ
+      နက်နက်ရှိုင်းရှိုင်း လေ့လာကြပါမယ်။
+      [[mark:h-story]] အဓိပ္ပာယ်တွေ စမပြောခင် ရန်ကုန်က နည်းပညာကုမ္ပဏီတစ်ခုမှာ တကယ်ဖြစ်လေ့ရှိတဲ့ ဇာတ်လမ်းလေး
+      တစ်ခုကို ကြည့်ကြည့်ရအောင်ပါ။ ကိုမင်းက အရမ်းတော်တဲ့ High-IQ Team Lead တစ်ယောက်ပါ။ ပြီးခဲ့တဲ့ စနေ၊
+      တနင်္ဂနွေ နှစ်ရက်လုံး အိမ်မပြန်ဘဲ အဖွဲ့အတွက် အချိန်ပို အလုပ်လုပ်ပေးခဲ့ပါတယ်။
+      [[mark:h-msg]] တနင်္လာနေ့ ညနေ ၄ နာရီမှာ လူ ၂၄ ယောက် ရှိတဲ့ Project Group Chat ထဲကနေ Manager ရဲ့
+      မက်ဆေ့ချ်တစ်စောင် ဝင်လာပါတယ်။ ဒီ Feature က ဘာလို့ ဒီလောက် နှေးနေတာလဲ၊ အဖွဲ့ကို သေချာ မကြီးကြပ်နိုင်ဘူးလား
+      ဆိုတဲ့ မတရားပြီး ထိခိုက်စေတဲ့ ဝေဖန်ချက်ပါ။
+      [[mark:h-reply]] ကိုမင်းရဲ့ ရင်ဘတ်ထဲမှာ ချက်ချင်း ပူထူသွားပါတယ်။ စက္ကန့် ၄၅ အတွင်းမှာပဲ Requirement
+      ခဏခဏ ပြောင်းနေတာကို မသိဘဲ လာအပြစ်တင်နေရင် ကိုယ်တိုင်ပဲ ရေးကြည့်လိုက်ပါ လို့ Group Chat ထဲမှာတင်
+      ခနဲ့တဲ့တဲ့ စာတစ်ကြောင်း ပြန်ပို့လိုက်ပါတော့တယ်။
+      [[mark:h-cost]] အချက်အလက်အရ ကိုမင်း မှန်နေတာ ဖြစ်နိုင်ပါတယ်။ ဒါပေမဲ့ အဲဒီ ၄၅ စက္ကန့်စာ ဒေါသတစ်ချက်က
+      နှစ်နှစ်လုံးလုံး ကြိုးစားတည်ဆောက်ထားတဲ့ Manager နဲ့ ယုံကြည်မှုကို ချက်ချင်း ဖျက်ဆီးပစ်လိုက်ပါတယ်။
+      ဒီဖြစ်ရပ်ကို Daniel Goleman က Amygdala Hijack လို့ ခေါ်ပါတယ်။
+      [[mark:h-iqeq]] လက်တွေ့ Career လောကမှာ IQ မြင့်တာက အင်တာဗျူး တံခါးတွေကို ဖွင့်ပေးနိုင်ပါတယ်။
+      ဒါပေမဲ့ ကိုယ် ဘယ်လောက်ဝေးဝေး တက်နိုင်မလဲ၊ လူတွေက ကိုယ်နဲ့အတူ ရေရှည် အလုပ်တွဲလုပ်ချင်မလား ဆိုတာကိုတော့
+      EQ ကပဲ ဆုံးဖြတ်ပေးတာပါ။ ဘာကြောင့် ထက်မြက်တဲ့ ဦးနှောက်က ၄၅ စက္ကန့်အတွင်း ပြန်ပေးဆွဲခံရတာလဲ၊
+      ဘယ်လို ပြန်ထိန်းမလဲ ဆိုတာ အခု သိပ္ပံနည်းကျ ကြည့်ကြရအောင်ပါ။
     sources:
       - {
-          title: "Daniel Goleman — Emotional Intelligence (Bantam Books)",
+          title: "Daniel Goleman — Emotional Intelligence: Why It Can Matter More Than IQ (1995)",
           url: "https://www.danielgoleman.info/topics/emotional-intelligence/",
         }
+    actions:
+      - { id: show-s1, type: slide.show, at: { mark: h-open, offsetMs: -300 }, slideId: s1-hook-1 }
+      - { id: pt-s1-msg, type: slide.point, at: { mark: h-msg }, target: { x: 0.27, y: 0.40 } }
+      - { id: pt-s1-reply, type: slide.point, at: { mark: h-reply }, target: { x: 0.27, y: 0.61 } }
+      - { id: pt-s1-cost, type: slide.point, at: { mark: h-cost }, target: { x: 0.73, y: 0.47 } }
+      - { id: pt-s1-iqeq, type: slide.point, at: { mark: h-iqeq }, target: { x: 0.73, y: 0.64 } }
+
+  - id: origin-science
+    chapter: EQ သမိုင်း၊ ဦးနှောက်လမ်းကြောင်း နှစ်ခုနဲ့ ခံစားချက်တည်ဆောက်ပုံ
+    narration: >-
+      [[mark:o-goleman]] EQ ဆိုတဲ့ အယူအဆကို ၁၉၉၀ ပြည့်နှစ်မှာ စိတ်ပညာရှင် Peter Salovey နဲ့ John Mayer တို့က
+      သိပ္ပံနည်းကျ စတင် ဖော်ထုတ်ခဲ့ပြီး၊ ၁၉၉၅ ခုနှစ်မှာ Daniel Goleman ရဲ့ Emotional Intelligence စာအုပ်ကြောင့်
+      တစ်ကမ္ဘာလုံး သိလာခဲ့တာပါ။ Goleman က EQ ကို အဓိက မဏ္ဍိုင် ၅ ခု ခွဲပြထားပါတယ်။
+      [[mark:o-internal]] အပေါ်တန်း ၃ ခုက မိမိကိုယ်ကို စီမံခန့်ခွဲမှုပါ။ ပထမ — Self-Awareness၊ အခု ငါ ဘာခံစားနေရလဲ
+      သတိထားမြင်နိုင်စွမ်း။ ဒုတိယ — Self-Regulation၊ စိတ်လိုက်မာန်ပါ မတုံ့ပြန်ဘဲ ထိန်းကျောင်းနိုင်စွမ်း။
+      တတိယ — Intrinsic Motivation၊ ရာထူးနဲ့ ချီးကျူးမှုသက်သက်ထက် အတွင်းစိတ် တန်ဖိုးနဲ့ ဇွဲရှိရှိ လုပ်နိုင်စွမ်းပါ။
+      [[mark:o-social]] အောက်တန်း ၂ ခုကတော့ သူတစ်ပါးနဲ့ ဆက်ဆံပူးပေါင်းမှုပါ။ စတုတ္ထ — Empathy၊ တစ်ဖက်လူရဲ့
+      စကားလုံးနောက်ကွယ်က ဖိအားနဲ့ ရှုထောင့်ကို ဖတ်နိုင်စွမ်း။ ပဉ္စမ — Social Skills၊ တင်းမာမှုတွေကို ညှိနှိုင်းပြီး
+      ယုံကြည်မှု တည်ဆောက်နိုင်စွမ်း ဖြစ်ပါတယ်။
+      [[mark:o-ledoux]] အခု ဦးနှောက်ထဲမှာ ဘာဖြစ်နေလဲ ကြည့်ရအောင်ပါ။ ဦးနှောက်သိပ္ပံပညာရှင် Joseph LeDoux ရဲ့
+      တွေ့ရှိချက်အရ ဝေဖန်မှုတစ်ခု ကြားလိုက်တာနဲ့ သတင်းအချက်အလက်က အာရုံခံဗဟို Thalamus ကနေ လမ်းကြောင်း နှစ်ခု
+      ခွဲထွက်သွားပါတယ်။
+      [[mark:o-low]] ပထမ လမ်းကြောင်း Low Road က အန္တရာယ်အချက်ပေး ခေါင်းလောင်း Amygdala ဆီကို ၁၂ မီလီစက္ကန့်အတွင်း
+      တိုက်ရိုက် ရောက်သွားပါတယ်။ ဒုတိယ လမ်းကြောင်း High Road ကတော့ ရေရှည်အကျိုးဆက် စဉ်းစားပေးတဲ့ Prefrontal Cortex
+      ဆီကို ၂၄ မီလီစက္ကန့်ကျော်မှ ရောက်တာပါ။
+      [[mark:o-90s]] Amygdala က ၂ ဆ ပိုမြန်နေလို့ ယုတ္တိဗေဒ မနိုးခင်မှာပဲ Fight-or-Flight ဟော်မုန်းတွေ ခန္ဓာကိုယ်ထဲ
+      ပန်းထုတ်လိုက်ပါတယ်။ ဒါပေမဲ့ Harvard ဦးနှောက်သိပ္ပံပညာရှင် Jill Bolte Taylor ရဲ့ နာမည်ကျော် စက္ကန့် ၉၀
+      ဥပဒေသကို သိထားဖို့ လိုပါတယ်။
+      [[mark:o-90b]] အဲဒီ ဒေါသဟော်မုန်းလှိုင်းဟာ ခန္ဓာကိုယ်သွေးကြောထဲမှာ ဖြတ်သန်းပြီး ပြယ်သွားဖို့ အချိန်
+      စက္ကန့် ၉၀ ပဲ ကြာပါတယ်။ စက္ကန့် ၉၀ ကျော်ပြီး မိနစ်ပိုင်း၊ နာရီပိုင်း ဆက်ဒေါသထွက်နေတယ် ဆိုရင်တော့
+      ခန္ဓာကိုယ်ကြောင့် မဟုတ်တော့ဘဲ၊ ကိုယ့်အတွေးထဲမှာ သူ့အပြစ်ကို ပြန်တွေးပြီး ခလုတ်ကို ထပ်ခါထပ်ခါ ပြန်နှိပ်နေလို့ပါ။
+      [[mark:o-barrett]] နောက်ထပ် ခေတ်သစ် သိပ္ပံတွေ့ရှိချက်တစ်ခုကတော့ Lisa Feldman Barrett ရဲ့ How Emotions Are Made
+      စာအုပ်ထဲကပါ။ အရင်က လူတွေက ဒေါသဆိုတာ နှိပ်လိုက်ရင် ထိန်းမရအောင် ပေါက်ထွက်လာတဲ့ ခလုတ်လို့ ထင်ခဲ့ကြတယ်။
+      [[mark:o-gran]] တကယ်တော့ ဦးနှောက်က ခန္ဓာကိုယ်တွင်း အချက်ပြမှု Interoception — ဥပမာ ရင်တုန်တာ၊ ပုခုံးတင်းတာ၊
+      အိပ်ရေးပျက်တာတွေကို အတိတ်အတွေ့အကြုံနဲ့ ပေါင်းပြီး ခန့်မှန်းတည်ဆောက်လိုက်တာပါ။ ဒါကြောင့် ကိုယ့်ခံစားချက်ကို
+      တိတိကျကျ ခွဲခြားနိုင်တဲ့ Emotional Granularity မြင့်လေ၊ ခံစားချက်ရဲ့ သားကောင် မဖြစ်ဘဲ အချက်အလက်အဖြစ်
+      ပြန်အသုံးချနိုင်လေ ဖြစ်ပါတယ်။
+    sources:
       - {
-          title: "Lisa Feldman Barrett — How Emotions Are Made (Mariner Books)",
+          title: "Peter Salovey & John D. Mayer (1990) — Emotional Intelligence",
+          url: "https://journals.sagepub.com/doi/10.2190/DUGG-P24E-52WK-6CDG",
+        }
+      - {
+          title: "Joseph LeDoux — The Emotional Brain (Dual Pathway)",
+          url: "https://www.cns.nyu.edu/ledoux/",
+        }
+      - {
+          title: "Jill Bolte Taylor — My Stroke of Insight (90-Second Rule)",
+          url: "https://www.drjilltaylor.com/",
+        }
+      - {
+          title: "Lisa Feldman Barrett — How Emotions Are Made",
           url: "https://lisafeldmanbarrett.com/books/how-emotions-are-made/",
         }
     actions:
-      - { id: show-hijack, type: slide.show, at: { mark: show-hijack }, slideId: hijack-1 }
-      - { id: pt-amyg, type: slide.point, at: { mark: pt-amyg }, target: { x: 0.72, y: 0.65 } }
-      - { id: pt-pfc, type: slide.point, at: { mark: pt-pfc }, target: { x: 0.72, y: 0.35 } }
+      - { id: show-s2a, type: slide.show, at: { mark: o-goleman }, slideId: s2-goleman-5 }
+      - {
+          id: pt-s2a-int,
+          type: slide.point,
+          at: { mark: o-internal },
+          target: { x: 0.50, y: 0.38 },
+        }
+      - { id: pt-s2a-soc, type: slide.point, at: { mark: o-social }, target: { x: 0.50, y: 0.74 } }
+      - { id: show-s2b, type: slide.show, at: { mark: o-ledoux }, slideId: s2-brain-roads }
+      - { id: pt-s2b-low, type: slide.point, at: { mark: o-low }, target: { x: 0.65, y: 0.48 } }
+      - { id: pt-s2b-90s, type: slide.point, at: { mark: o-90s }, target: { x: 0.35, y: 0.76 } }
+      - { id: pt-s2b-90b, type: slide.point, at: { mark: o-90b }, target: { x: 0.77, y: 0.78 } }
+      - { id: show-s2c, type: slide.show, at: { mark: o-barrett }, slideId: s2-barrett-granularity }
+      - { id: pt-s2c-gran, type: slide.point, at: { mark: o-gran }, target: { x: 0.73, y: 0.55 } }
 
-  - id: modes
-    chapter: မျိုသိပ်ခြင်း၊ ပေါက်ကွဲခြင်းနှင့် ထိန်းကျောင်းခြင်း
+  - id: mechanism-wb
+    chapter: Amygdala Hijack နှင့် Regulated Response Loop
     narration: >-
-      [[mark:show-modes]] လူတော်တော်များများက EQ မြင့်တယ်ဆိုတာ စိတ်ခံစားချက်မရှိသလို ဟန်ဆောင်ပြီး
-      အကုန်မျိုသိပ်ထားတာလို့ အထင်မှားတတ်ကြပါတယ်။ [[mark:pt-sup]] Suppression လို အတင်းဖိနှိပ်ထားရင်
-      ဖိအားအိုးလို စုပုံလာပြီး burnout ဖြစ်ကာ တစ်နေ့ အပြင်းအထန် ပေါက်ကွဲတတ်ပါတယ်။ တစ်ဖက်မှာ
-      Impulsive Venting လို တွေ့ကရာလူနဲ့ social media ပေါ် ပေါက်ကွဲလိုက်ရင်လည်း ဂုဏ်သိက္ခာနဲ့
-      ဆက်ဆံရေး ပျက်စီးပါတယ်။ [[mark:pt-reg]] စစ်မှန်တဲ့ Emotional Regulation ကတော့ ခံစားချက်လှိုင်းကို
-      သတိထားမြင်ပြီး Viktor Frankl ပြောတဲ့ Stimulus နဲ့ Response ကြားက ရွေးချယ်ခွင့် နေရာလွတ်ထဲမှာ
-      အသိဉာဏ်နဲ့ တုံ့ပြန်တာ ဖြစ်ပါတယ်။
+      [[mark:wb1-open]] ကဲ၊ အခု ဒီသိပ္ပံအချက်အလက် အားလုံးကို နေ့စဉ် အသုံးချနိုင်တဲ့ လမ်းကြောင်းမြေပုံအဖြစ်
+      Whiteboard ပေါ်မှာ တစ်ဆင့်ချင်း ဆွဲကြည့်ကြရအောင်ပါ။
+      [[mark:wb1-stim]] အစကတော့ Stimulus ပါ။ ရုံး Group Chat က မတရားတဲ့ ဝေဖန်မှု၊ လမ်းပေါ်မှာ ကားဖြတ်မောင်းတာ၊
+      Client ရဲ့ မမျှတတဲ့ တောင်းဆိုမှု — ဒါတွေက ကျွန်တော်တို့ ထိန်းချုပ်လို့ မရတဲ့ ပြင်ပ လှုံ့ဆော်မှုတွေပါ။
+      [[mark:wb1-hijack]] အပေါ်လမ်းကြောင်းက Default ဖြစ်နေတဲ့ Amygdala Hijack လမ်းကြောင်းပါ။ ၁၂ မီလီစက္ကန့်အတွင်း
+      Amygdala က ချက်ချင်း နှိုးလိုက်ပြီး၊ စက္ကန့် ၄၅ အတွင်း နောင်တရစေမယ့် Reply တွေ၊ စကားလုံးတွေ ထွက်သွားကာ
+      နှစ်ချီတည်ဆောက်ထားတဲ့ ဆက်ဆံရေး ပျက်စီးသွားပါတယ်။
+      [[mark:wb1-wave]] အခု အောက်လမ်းကြောင်းဖြစ်တဲ့ Regulated Response Loop ကို ကြည့်ပါ။ အဆင့် ၁ ကတော့
+      စက္ကန့် ၉၀ ဟော်မုန်းလှိုင်းကို ကျော်ဖြတ်ဖို့ ခဏရပ်ပြီး အသက်ရှူလိုက်တာပါ။ စာရိုက်နေတဲ့ လက်ကို ဖုန်းကနေ
+      ခဏ ဖယ်ထားလိုက်ပါ။
+      [[mark:wb1-name]] အဆင့် ၂ ကတော့ Viktor Frankl ရဲ့ နေရာလွတ်ထဲ ဝင်ပြီး ကိုယ့်ခံစားချက်ကို နာမည်တပ်
+      Affect Labeling လုပ်တာပါ။ ငါ အခု ဒေါသထွက်နေတာလား၊ မလေးစားခံရသလို ခံစားရတာလား၊ စိုးရိမ်နေတာလား ဆိုတာကို
+      တိတိကျကျ ဖော်ထုတ်လိုက်ပါ။
+      [[mark:wb1-pfc]] အဲဒီလို ရပ်ပြီး နာမည်တပ်လိုက်တာနဲ့ အဆင့် ၃ — ဦးနှောက်ရှေ့ပိုင်း Prefrontal Cortex
+      ပြန်နိုးလာပါတယ်။ အဲဒီအခါမှ သူ့ကို အနိုင်ယူချင်တာထက် ငါ တကယ် လိုချင်တဲ့ ရေရှည်ရလဒ်က ဘာလဲလို့ မေးပြီး
+      ရည်ရွယ်ချက်ရှိရှိ တုံ့ပြန်နိုင်သွားတာပါ။
+      [[mark:wb1-note]] စိတ်ပညာရှင် Viktor Frankl ပြောခဲ့သလိုပါပဲ။ Stimulus နဲ့ Response ကြားမှာ နေရာလွတ်
+      တစ်ခု ရှိပါတယ်။ အဲဒီ နေရာလွတ်ကို ချဲ့ထွင်နိုင်စွမ်းဟာ EQ ရဲ့ အဓိက စွမ်းအား ဖြစ်ပါတယ်။
     sources:
       - {
           title: "Viktor E. Frankl — Man's Search for Meaning (Beacon Press)",
           url: "https://www.beacon.org/Mans-Search-for-Meaning-P1353.aspx",
         }
     actions:
-      - { id: show-modes, type: slide.show, at: { mark: show-modes }, slideId: modes-1 }
-      - { id: pt-sup, type: slide.point, at: { mark: pt-sup }, target: { x: 0.195, y: 0.38 } }
-      - { id: pt-reg, type: slide.point, at: { mark: pt-reg }, target: { x: 0.805, y: 0.38 } }
-
-  - id: channel
-    chapter: မှန်ကန်သော အချိန်၊ နေရာနှင့် လူ
-    narration: >-
-      [[mark:show-ch]] ဒါကြောင့် လေးလံတဲ့ စိတ်ခံစားချက်တွေကို ဖွင့်ထုတ်ဖို့ လိုလာတဲ့အခါ စည်းမျဉ်း သုံးခုကို
-      လိုက်နာပါ။ [[mark:pt-time]] ပထမ၊ Right Time — ဒေါသလှိုင်း အမြင့်ဆုံးအချိန်မှာ ဘယ်တော့မှ စာမပြန်ပါနဲ့။
-      အနည်းဆုံး မိနစ် ၂၀ ဒါမှမဟုတ် တစ်ညအိပ် စောင့်ပါ။ [[mark:pt-place]] ဒုတိယ၊ Right Place — group chat နဲ့
-      public feed မှာ လူသိရှင်ကြား ပေါက်ကွဲမယ့်အစား တိတ်ဆိတ်တဲ့ 1-on-1 စကားဝိုင်းမှာ ပြောပါ။ [[mark:pt-person]]
-      တတိယ၊ Right Person — client တွေ၊ ဂျူနီယာတွေအပေါ် ကိုယ့်ဖိအားကို ပုံမချဘဲ ယုံကြည်ရတဲ့ mentor ဒါမှမဟုတ်
-      မိတ်ဆွေစစ်နဲ့ ပြဿနာဖြေရှင်းဖို့သာ ရင်ဖွင့်တိုင်ပင်ပါ။
-    sources:
+      - { id: close-s2c, type: slide.close, at: { mark: wb1-open } }
       - {
-          title: "Peter Salovey & John D. Mayer (1990) — Emotional Intelligence",
-          url: "https://journals.sagepub.com/doi/10.2190/DUGG-P24E-52WK-6CDG",
+          id: wb1-init,
+          type: whiteboard.apply,
+          at: { mark: wb1-open },
+          open: true,
+          upsertIds: [b1-title],
+          drawMs: 800,
         }
-    actions:
-      - { id: show-ch, type: slide.show, at: { mark: show-ch }, slideId: channel-1 }
-      - { id: pt-time, type: slide.point, at: { mark: pt-time }, target: { x: 0.2, y: 0.4 } }
-      - { id: pt-place, type: slide.point, at: { mark: pt-place }, target: { x: 0.5, y: 0.4 } }
-      - { id: pt-person, type: slide.point, at: { mark: pt-person }, target: { x: 0.8, y: 0.4 } }
+      - {
+          id: wb1-draw-stim,
+          type: whiteboard.apply,
+          at: { mark: wb1-stim },
+          upsertIds: [b1-stim, b1-stim-t],
+          drawMs: 900,
+        }
+      - {
+          id: wb1-draw-hijack,
+          type: whiteboard.apply,
+          at: { mark: wb1-hijack },
+          upsertIds: [b1-a1, b1-hijack, b1-hijack-t, b1-a2, b1-regret, b1-regret-t],
+          drawMs: 1400,
+        }
+      - {
+          id: wb1-draw-wave,
+          type: whiteboard.apply,
+          at: { mark: wb1-wave },
+          upsertIds: [b1-adown, b1-wave, b1-wave-t],
+          drawMs: 1100,
+        }
+      - {
+          id: wb1-draw-name,
+          type: whiteboard.apply,
+          at: { mark: wb1-name },
+          upsertIds: [b1-a3, b1-name, b1-name-t],
+          drawMs: 1100,
+        }
+      - {
+          id: wb1-draw-pfc,
+          type: whiteboard.apply,
+          at: { mark: wb1-pfc },
+          upsertIds: [b1-a4, b1-pfc, b1-pfc-t],
+          drawMs: 1100,
+        }
+      - {
+          id: wb1-draw-note,
+          type: whiteboard.apply,
+          at: { mark: wb1-note },
+          upsertIds: [b1-note],
+          drawMs: 900,
+        }
+      - {
+          id: wb1-pt-name,
+          type: whiteboard.point,
+          at: { afterAction: wb1-draw-note },
+          target: { assetId: b1-name },
+        }
 
-  - id: protocol
-    chapter: Pause & Name — Affect Labeling နည်းလမ်း
+  - id: worked-example
+    chapter: Affect Labeling သိပ္ပံနဲ့ လက်တွေ့ မြန်မာရုံးခွင် ဥပမာ
     narration: >-
-      [[mark:close-slide]] စိတ်တိုတာ၊ စိုးရိမ်တာ ဝင်လာတဲ့အခါ ချက်ချင်းသုံးနိုင်တဲ့ Pause and Name နည်းလမ်းကို
-      whiteboard ပေါ်မှာ ဆွဲထားကြရအောင်။ [[mark:draw-p1]] အဆင့် ၁၊ စာမပြန်ခင်၊ စကားမပြောခင် ခဏရပ်ပြီး
-      အသက်ရှူပါ။ [[mark:draw-p2]] အဆင့် ၂၊ Affect Labeling လုပ်ပြီး ကိုယ်တကယ် ခံစားနေရတာကို တိတိကျကျ
-      နာမည်တပ်ပါ။ ငါ ဒေါသထွက်နေတာလား၊ မလေးစားခံရသလို ခံစားရတာလား၊ ကျရှုံးမှာ ကြောက်နေတာလား။ နာမည်တပ်လိုက်ရုံနဲ့
-      Amygdala အရှိန် ချက်ချင်း ကျသွားပါတယ်။ [[mark:draw-p3]] အဆင့် ၃၊ သူ့ကို အပြစ်ပေးချင်တာထက် ငါတကယ်
-      လိုချင်တဲ့ အပြုသဘောရလဒ်က ဘာလဲလို့ မေးပြီး တုံ့ပြန်ပါ။
+      [[mark:w-open]] အခု နာမည်တပ်ရုံနဲ့ တကယ် အလုပ်ဖြစ်သလား ဆိုတာကို UCLA က ဦးနှောက်သိပ္ပံပညာရှင်
+      Matthew Lieberman ရဲ့ နာမည်ကျော် fMRI သုတေသနနဲ့ ကိုမင်းရဲ့ ဥပမာပေါ်မှာ လက်တွေ့ တွက်ကြည့်ရအောင်ပါ။
+      [[mark:w-low]] လူအများစုက ခံစားချက် ဝင်လာရင် ငါ အရမ်း ဒေါသထွက်တယ်၊ စိတ်ရှုပ်တယ် ဆိုပြီး ဝါးတားတား
+      တံဆိပ်ကပ်လိုက်ကြပါတယ်။ အဲဒီလို Low Granularity ဖြစ်နေချိန်မှာ Amygdala က မီးနီ ဆက်တိုက် လင်းနေပြီး
+      သူ့ကို ပြန်နိုင်အောင် ချေပမယ် ဆိုတဲ့ တွန်းအားပဲ ရှိနေပါတယ်။
+      [[mark:w-high]] Lieberman ရဲ့ fMRI စမ်းသပ်မှုမှာတော့ စမ်းသပ်ခံတွေကို ကိုယ့်ခံစားချက်ကို တိကျတဲ့
+      စကားလုံးနဲ့ နာမည်တပ်ခိုင်းလိုက်တာနဲ့၊ ဦးနှောက်ရှေ့ပိုင်း Right Ventrolateral Prefrontal Cortex
+      ချက်ချင်း နိုးထလာပြီး Amygdala ရဲ့ လှုပ်ရှားမှု သိသိသာသာ ကျဆင်းသွားတာကို တွေ့ခဲ့ရပါတယ်။
+      [[mark:w-diag]] ကိုမင်းသာ ခဏရပ်ပြီး တိတိကျကျ ခွဲခြမ်းစိတ်ဖြာကြည့်ရင် ဒီလို မြင်လာမှာပါ။ ငါ တကယ်
+      ခံစားနေရတာက ဒေါသတစ်ခုတည်း မဟုတ်ဘူး — ပိတ်ရက် အလုပ်လုပ်ပေးတာ အသိအမှတ်မပြုခံရလို့ ဝမ်းနည်းနေတာရယ်၊
+      Deadline မမီမှာ စိုးရိမ်နေတာရယ် ဖြစ်ပါတယ်။
+      [[mark:w-rule]] အဲဒီလို ငါ ဒေါသထွက်နေတယ် အစား ငါ့စိတ်ထဲ အသိအမှတ်မပြုခံရသလို ခံစားမှု ဖြစ်နေတာကို
+      သတိထားမိတယ် လို့ ပြောင်းပြောလိုက်တာနဲ့ ကိုယ်က မုန်တိုင်းထဲက လူမဟုတ်တော့ဘဲ စောင့်ကြည့်သူ နေရာ
+      ပြန်ရောက်သွားပြီး တကယ့် ဖြေရှင်းချက်ကို မြင်လာပါတယ်။
+      [[mark:w-before]] အခု စကားပြော Before နဲ့ After ကို ယှဉ်ကြည့်ပါ။ Before မှာ ကိုမင်းက Group Chat ထဲ
+      စက္ကန့် ၄၅ နဲ့ ခနဲ့တဲ့တဲ့ ပြန်ချေပလိုက်တော့ Manager က လူ ၂၄ ယောက်ရှေ့ အရှက်ရပြီး ပြန်ခုခံလာပါတယ်။
+      တကယ့် Scope ပြဿနာ ပျောက်သွားပြီး Ego တိုက်ပွဲ ဖြစ်သွားတာပါ။
+      [[mark:w-after]] After မှာတော့ ကိုမင်းက မိနစ် ၂၀ ခဏစောင့်ပြီး Group Chat မှာ အစ်ကို၊ Timeline အသေးစိတ်
+      ၄ နာရီခွဲမှာ 1-on-1 ခဏ ဆွေးနွေးခွင့် ပြုပါ လို့ပဲ တိုတို တည်ငြိမ်စွာ ပြန်ပါတယ်။ ပြီးမှ 1-on-1 မှာ
+      Feature အသစ် ၃ ခု တိုးလာလို့ ပိတ်ရက်ပါ လုပ်ခဲ့ကြောင်းနဲ့ ဘယ်တစ်ခု အရင်ထွက်မလဲ အတူညှိဖို့ ပြောလိုက်ပါတယ်။
+      နယ်နိမိတ်လည်း မပျက်ဘဲ ခေါင်းဆောင်မှု ဂုဏ်သိက္ခာပါ ပိုတက်သွားတာကို မြင်ရမှာပါ။
     sources:
       - {
-          title: "Matthew Lieberman et al. — Putting Feelings into Words (Affect Labeling)",
+          title: "Matthew D. Lieberman et al. (2007) — Putting Feelings Into Words: Affect Labeling Disrupts Amygdala Activity",
           url: "https://pubmed.ncbi.nlm.nih.gov/17576282/",
         }
     actions:
-      - { id: close-slide, type: slide.close, at: { mark: close-slide } }
-      - id: draw-p1
-        type: whiteboard.apply
-        at: { mark: draw-p1 }
-        open: true
-        upsertIds: [wb-title, wb-1, wb-t1]
-        drawMs: 1200
-      - id: draw-p2
-        type: whiteboard.apply
-        at: { mark: draw-p2 }
-        upsertIds: [wb-a1, wb-2, wb-t2]
-        drawMs: 1200
-      - id: draw-p3
-        type: whiteboard.apply
-        at: { mark: draw-p3 }
-        upsertIds: [wb-a2, wb-3, wb-t3]
-        drawMs: 1200
+      - { id: wb1-close, type: whiteboard.apply, at: { mark: w-open }, open: false }
+      - { id: show-s4a, type: slide.show, at: { mark: w-open }, slideId: s4-labeling-worked }
+      - { id: pt-s4a-low, type: slide.point, at: { mark: w-low }, target: { x: 0.26, y: 0.45 } }
+      - { id: pt-s4a-high, type: slide.point, at: { mark: w-high }, target: { x: 0.74, y: 0.58 } }
+      - { id: pt-s4a-diag, type: slide.point, at: { mark: w-diag }, target: { x: 0.74, y: 0.42 } }
+      - { id: pt-s4a-rule, type: slide.point, at: { mark: w-rule }, target: { x: 0.50, y: 0.85 } }
       - {
-          id: pt-p3,
-          type: whiteboard.point,
-          at: { afterAction: draw-p3 },
-          target: { assetId: wb-t3 },
+          id: show-s4b,
+          type: slide.show,
+          at: { mark: w-before },
+          slideId: s4-dialogue-before-after,
         }
+      - { id: pt-s4b-bef, type: slide.point, at: { mark: w-before }, target: { x: 0.27, y: 0.48 } }
+      - { id: pt-s4b-aft, type: slide.point, at: { mark: w-after }, target: { x: 0.73, y: 0.48 } }
 
-  - id: practice
-    chapter: Pause & Name လေ့ကျင့်ခန်း
+  - id: deep-mechanics
+    chapter: မျိုသိပ်ခြင်း vs Reappraisal နှင့် Empathy ၃ မျိုး
     narration: >-
-      [[mark:open-nb]] အခု notebook ထဲမှာ ဒီ lesson ရဲ့ အဓိကအချက် သုံးချက်နဲ့ Pause and Name လေ့ကျင့်ခန်းကို
-      ထည့်သွင်းလိုက်ပါမယ်။ [[mark:type-nb]] မှတ်ထားရမယ့် အချက် သုံးချက်က ပထမ၊ Amygdala Hijack ဖြစ်ချိန်
-      ခဏရပ်ပေးမှ ဦးနှောက်ရှေ့ပိုင်း Prefrontal Cortex အလုပ်လုပ်နိုင်ပါတယ်။ ဒုတိယ၊ မျိုသိပ်တာရော
-      ပေါက်ကွဲတာပါ ရှောင်ပြီး Affect Labeling နဲ့ ထိန်းကျောင်းပါ။ တတိယ၊ ခံစားချက်ကို မှန်ကန်တဲ့ အချိန်၊
-      နေရာ၊ လူဆီမှာပဲ ဖွင့်ထုတ်ပါ။ [[mark:sel-ex]] ဒီနေရာမှာ pause လုပ်ပြီး မကြာသေးခင်က ကိုယ့်ကို
-      စိတ်အနှောင့်အယှက်ဖြစ်စေခဲ့တဲ့ အဖြစ်အပျက် တစ်ခုကို Pause and Name နည်းနဲ့ ပြန်သုံးသပ်ရေးချကြည့်ပါ။
-      ကိုယ့်စိတ်ခံစားချက်ကို ထိန်းကျောင်းနိုင်ပြီဆိုရင် သူများကို အလွယ်တကူ တံဆိပ်မကပ်ဘဲ Open-minded ဖြစ်အောင်
-      နောက် lesson 3.4 မှာ ဆက်လေ့လာသွားကြပါမယ်။
+      [[mark:dm-open]] ဒီနေရာမှာ လူတော်တော်များများ အထင်မှားတတ်တဲ့ အနက်ရှိုင်းဆုံး ထောင်ချောက် နှစ်ခုကို
+      ရှင်းလင်းပေးချင်ပါတယ်။ ပထမ ထောင်ချောက်က EQ မြင့်တယ်ဆိုတာ စိတ်ခံစားချက် မရှိသလို ဟန်ဆောင်ပြီး
+      အကုန် မျိုသိပ်ထားတာလို့ ထင်မိတာပါ။
+      [[mark:dm-sup]] Stanford စိတ်ပညာရှင် James Gross ရဲ့ သုတေသနတွေအရ ခံစားချက်ကို အတင်း မျိုသိပ်တဲ့
+      Suppression နည်းက ဖိအားအိုးလိုပါပဲ။ အပြင်ပန်း တည်ငြိမ်သလို ထင်ရပေမဲ့ ခန္ဓာကိုယ်ထဲမှာ သွေးပေါင်တက်၊
+      မှတ်ဉာဏ်ကျ၊ Burnout ဖြစ်ပြီး တစ်နေ့ မထင်မှတ်တဲ့ ကိစ္စသေးသေးလေးမှာ အပြင်းအထန် ပေါက်ကွဲတတ်ပါတယ်။
+      [[mark:dm-vent]] တစ်ဖက်အစွန်းဖြစ်တဲ့ Impulsive Venting — ဒေါသထွက်တိုင်း Social Media ပေါ် တင်တာ၊
+      တွေ့ကရာလူကို အော်ဟစ်ပေါက်ကွဲတာကလည်း စိတ်ပေါ့သွားတယ် ထင်ရပေမဲ့ ဦးနှောက်ထဲက ဒေါသလမ်းကြောင်းကို
+      ပိုအားကောင်းစေပြီး ဂုဏ်သိက္ခာကို ထိခိုက်စေပါတယ်။
+      [[mark:dm-reap]] James Gross ညွှန်ပြတဲ့ အကောင်းဆုံး နည်းလမ်းက Cognitive Reappraisal ခေါ်တဲ့ အဓိပ္ပာယ်
+      ပြန်သုံးသပ်ခြင်းပါ။ Manager ဝေဖန်လာတဲ့အခါ သူ ငါ့ကို တမင်တိုက်ခိုက်တာလို့ပဲ မြင်မယ့်အစား၊ Client ဘက်က
+      ဖိအားများနေလို့ သူကိုယ်တိုင် စိုးရိမ်နေတာ ဖြစ်နိုင်တယ်လို့ ရှုထောင့်ပြောင်းကြည့်လိုက်တာနဲ့
+      စိတ်ဖိစီးမှုက အရင်းကနေ လျော့ကျသွားပါတယ်။
+      [[mark:dm-emp]] ဒုတိယ အရေးကြီးတဲ့ သဘောတရားကတော့ Empathy ပါ။ Paul Ekman နဲ့ Daniel Goleman တို့က
+      Empathy ကို ၃ မျိုး ခွဲပြထားပါတယ်။ ပထမ — Cognitive Empathy၊ တစ်ဖက်လူ ဘာတွေးနေလဲ ဦးနှောက်နဲ့
+      နားလည်တာပါ။ ဒုတိယ — Emotional Empathy၊ သူ ဝမ်းနည်းပူပန်တာကို ကိုယ်ပါ လိုက်ကူးစက် ခံစားတာပါ။
+      [[mark:dm-comp]] Emotional Empathy များလွန်းရင် ခေါင်းဆောင်တစ်ယောက်အနေနဲ့ Burnout မြန်ပြီး အဖြေမထွက်တော့ပါဘူး။
+      အကောင်းဆုံးအဆင့်ကတော့ တတိယ — Compassionate Empathy ပါ။ တစ်ဖက်လူရဲ့ အခက်အခဲကို နားလည်ပေးရင်း
+      ကိုယ်တိုင် စိတ်မနစ်မြုပ်ဘဲ လက်တွေ့ အဖြေရှာ ကူညီပေးနိုင်တာ ဖြစ်ပါတယ်။
+      [[mark:dm-bound]] နောက်ဆုံး မှတ်ထားရမယ့် စည်းမျဉ်းက Empathy ဆိုတာ သဘောတူတာ မဟုတ်သလို အလျှော့ပေးတဲ့
+      Pushover ဖြစ်တာလည်း မဟုတ်ပါဘူး။ အစ်ကို ဖိအားများနေတာ ကျွန်တော် နားလည်ပါတယ် လို့ ပြောရင်း
+      ဒါပေမဲ့ အရည်အသွေးအတွက် ၂ ရက် ပိုလိုပါမယ် လို့ ကိုယ့်နယ်နိမိတ်ကို ခိုင်ခိုင်မာမာ ရပ်တည်နိုင်တာကမှ
+      စစ်မှန်တဲ့ EQ မြင့်မားမှု ဖြစ်ပါတယ်။
     sources:
       - {
-          title: "Life, Learning & Career Mastery Course Outline — Lesson 3.3",
-          url: "https://github.com/channyeintun/next-editor",
+          title: "James J. Gross — Emotion Regulation: Conceptual and Empirical Foundations (Stanford)",
+          url: "https://spl.stanford.edu/publications",
+        }
+      - {
+          title: "Daniel Goleman & Paul Ekman — Three Kinds of Empathy",
+          url: "https://www.paulekman.com/blog/types-of-empathy/",
         }
     actions:
-      - { id: close-wb, type: whiteboard.apply, at: { mark: open-nb }, open: false }
       - {
-          id: open-nb,
-          type: workspace.openFile,
-          at: { afterAction: close-wb },
-          path: notebook/12-emotional-intelligence.md,
+          id: show-s5a,
+          type: slide.show,
+          at: { mark: dm-open },
+          slideId: s5-suppression-vs-reappraisal,
         }
-      - id: type-nb
-        type: editor.type
-        at: { mark: type-nb }
-        target:
-          {
-            file: notebook/12-emotional-intelligence.md,
-            after: "## My Pause & Name Protocol\n",
-            occurrence: 1,
-          }
-        text: |
+      - { id: pt-s5a-sup, type: slide.point, at: { mark: dm-sup }, target: { x: 0.20, y: 0.56 } }
+      - { id: pt-s5a-vent, type: slide.point, at: { mark: dm-vent }, target: { x: 0.50, y: 0.56 } }
+      - { id: pt-s5a-reap, type: slide.point, at: { mark: dm-reap }, target: { x: 0.80, y: 0.56 } }
+      - { id: show-s5b, type: slide.show, at: { mark: dm-emp }, slideId: s5-empathy-3types }
+      - { id: pt-s5b-comp, type: slide.point, at: { mark: dm-comp }, target: { x: 0.80, y: 0.48 } }
+      - {
+          id: pt-s5b-bound,
+          type: slide.point,
+          at: { mark: dm-bound },
+          target: { x: 0.50, y: 0.85 },
+        }
 
-          ### 3 Key Takeaways
-          1. Pause during an Amygdala Hijack so your Prefrontal Cortex can catch up.
-          2. Emotional regulation is neither bottling up nor impulsive venting.
-          3. Share heavy feelings at the right time, in a private place, with the right person.
+  - id: real-world-playbook
+    chapter: ခန္ဓာကိုယ် Reset နည်းလမ်းနဲ့ မှန်ကန်သော ဖွင့်ထုတ်မှု စနစ်
+    narration: >-
+      [[mark:pb-open]] တကယ်တမ်း ဒေါသထွက်နေချိန်၊ စိုးရိမ်နေချိန်မှာ ကိုယ့်ကိုယ်ကိုယ် စိတ်ငြိမ်အောင်နေ လို့
+      ဦးနှောက်နဲ့ အမိန့်ပေးရုံနဲ့ မရတတ်ပါဘူး။ ဘာလို့လဲဆိုတော့ ခန္ဓာကိုယ်က တိုက်ပွဲဝင်မုဒ်ထဲ ရောက်နေလို့ပါ။
+      အဲဒီအခါ ခန္ဓာကိုယ်ကနေ ဦးနှောက်ကို ပြန်ထိန်းတဲ့ Hardware Reset နည်းလမ်း နှစ်ခုကို သုံးရပါတယ်။
+      [[mark:pb-sigh]] ပထမ နည်းလမ်းက Stanford ဦးနှောက်သိပ္ပံ သုတေသနတွေက ညွှန်ပြတဲ့ Physiological Sigh ပါ။
+      နှာခေါင်းကနေ လေကို တစ်ချက် အပြည့် ရှူသွင်းပြီး၊ ထပ်ပြီး တစ်ချက်တိုတို ထပ်ဖြည့် ရှူသွင်းလိုက်ပါ။
+      ပြီးရင် ပါးစပ်ကနေ ဖြည်းဖြည်းနဲ့ ရှည်ရှည် ရှူထုတ်လိုက်ပါ။ ဒါက Vagus Nerve ကို နှိုးပေးလို့
+      ၂ ကြိမ် ၃ ကြိမ် လုပ်ရုံနဲ့ နှလုံးခုန်နှုန်း ချက်ချင်း ကျသွားပါတယ်။
+      [[mark:pb-box]] ဒုတိယ နည်းလမ်းကတော့ အစည်းအဝေး ဒါမှမဟုတ် အရေးကြီး ညှိနှိုင်းမှု မဝင်ခင် သုံးနိုင်တဲ့
+      Box Breathing ပါ။ ၄ စက္ကန့် ရှူသွင်း၊ ၄ စက္ကန့် အောင့်ထား၊ ၄ စက္ကန့် ရှူထုတ်၊ ၄ စက္ကန့် ခဏနား —
+      တစ်မိနစ်လောက် လုပ်လိုက်ရုံနဲ့ Prefrontal Cortex ပြန်ကြည်လင်လာပါတယ်။
+      [[mark:pb-time]] ခန္ဓာကိုယ် တည်ငြိမ်သွားပြီးနောက် လေးလံတဲ့ ခံစားချက်တွေကို ဖွင့်ထုတ်ဖို့ လိုလာရင်
+      Expression Matrix စည်းမျဉ်း ၃ ခုကို လိုက်နာပါ။ ပထမ — Right Time၊ ဒေါသလှိုင်း အမြင့်ဆုံးအချိန်မှာ
+      ဘယ်တော့မှ စာမပြန်ပါနဲ့။ မိနစ် ၂၀ ကနေ တစ်ညအိပ် စောင့်ပြီး Draft ထဲ ရေးထားကာ နောက်မှ ပြန်ဖတ်ပါ။
+      [[mark:pb-place]] ဒုတိယ — Right Place၊ Group Chat နဲ့ Public Social Media မှာ လူသိရှင်ကြား
+      ပေါက်ကွဲမယ့်အစား တိတ်ဆိတ်တဲ့ 1-on-1 စကားဝိုင်း ဒါမှမဟုတ် ကိုယ်ပိုင် Journal ထဲမှာပဲ ဖြေရှင်းပါ။
+      [[mark:pb-person]] တတိယ — Right Person၊ ကိုယ့် Client တွေနဲ့ ဂျူနီယာတွေအပေါ် ကိုယ့်ဖိအားကို ပုံမချဘဲ
+      တိုက်ရိုက်သက်ဆိုင်သူ၊ ဒါမှမဟုတ် ယုံကြည်ရတဲ့ Mentor နဲ့ မိတ်ဆွေစစ်ဆီမှာပဲ ပြဿနာဖြေရှင်းဖို့
+      ရင်ဖွင့်တိုင်ပင်ပါ။
+    sources:
+      - {
+          title: "Balban, Huberman et al. (2023) — Brief Structured Respiration Practices Enhance Mood and Reduce Physiological Arousal (Cell Reports Medicine)",
+          url: "https://pubmed.ncbi.nlm.nih.gov/36630953/",
+        }
+    actions:
+      - { id: show-s6, type: slide.show, at: { mark: pb-open }, slideId: s6-playbook-reset }
+      - { id: pt-s6-sigh, type: slide.point, at: { mark: pb-sigh }, target: { x: 0.41, y: 0.37 } }
+      - { id: pt-s6-box, type: slide.point, at: { mark: pb-box }, target: { x: 0.75, y: 0.37 } }
+      - { id: pt-s6-time, type: slide.point, at: { mark: pb-time }, target: { x: 0.20, y: 0.74 } }
+      - { id: pt-s6-place, type: slide.point, at: { mark: pb-place }, target: { x: 0.50, y: 0.74 } }
+      - {
+          id: pt-s6-person,
+          type: slide.point,
+          at: { mark: pb-person },
+          target: { x: 0.80, y: 0.74 },
+        }
 
-          ### Pause & Name Reflection (Pause & Fill In)
-          - **A recent situation that triggered irritation or defensiveness:** 
-          - **Exact emotion underneath the surface (e.g., overwhelmed, unheard, afraid):** 
-          - **What constructive outcome do I actually want here?** 
-          - **Who is one trusted person I can talk through hard moments with?** 
-        cadence: line-by-line
+  - id: worked-quiz
+    chapter: လက်တွေ့ ရုံးခွင်ပဋိပက္ခ Quiz
+    narration: >-
+      [[mark:q-open]] အခု ကျွန်တော်တို့ သင်ယူခဲ့တာတွေကို လက်တွေ့ Quiz တစ်ခုနဲ့ စမ်းကြည့်ကြရအောင်ပါ။
+      Project Deadline မတိုင်ခင် တစ်ရက်အလိုမှာ Client ဒါမှမဟုတ် Manager က တစ်ဖွဲ့လုံး ရှိတဲ့ Group Chat
+      ထဲမှာ ကိုယ့်အဖွဲ့ကို မတရား အပြစ်တင်လာတယ် ဆိုပါစို့။
+      [[mark:q-ab]] ရွေးချယ်စရာ သုံးခု ရှိပါတယ်။ က — ကိုယ့်အဖွဲ့ မမှားကြောင်း သက်သေပြဖို့ ချက်ချင်း
+      စာရှည်ကြီးနဲ့ Group Chat ထဲ ပြန်ချေပလိုက်မယ်။ ခ — ပဋိပက္ခ မဖြစ်ချင်လို့ ဘာမှ မပြောဘဲ
+      စိတ်ထဲမှာပဲ မျိုသိပ်ထားလိုက်မယ်။
+      [[mark:q-c]] ဂ — စက္ကန့် ၉၀ ခဏရပ်ပြီး Physiological Sigh နဲ့ အသက်ရှူမယ်၊ ကိုယ့်ခံစားချက်ကို
+      တိတိကျကျ နာမည်တပ်မယ်၊ ပြီးမှ Group Chat မှာ တိုတို အသိအမှတ်ပြုပြီး 1-on-1 စကားဝိုင်းမှာ
+      အချက်အလက်နဲ့ ညှိနှိုင်းမယ်။ ခဏ စဉ်းစားကြည့်ပါ။ ဘယ်အဖြေက EQ အမြင့်ဆုံးလဲ။
+      [[mark:q-ans]] အဖြေမှန်က ဂ ပါ။ က ကို ရွေးရင် Amygdala Hijack ဖြစ်ပြီး လူကြားထဲ Ego တိုက်ပွဲ ဖြစ်ကာ
+      ယုံကြည်မှု ပျက်စီးပါမယ်။ ခ ကို ရွေးရင် Suppression ဖြစ်ပြီး ကိုယ့်အဖွဲ့လည်း အကာအကွယ် မရ၊ ကိုယ်တိုင်လည်း
+      အထဲမှာ မကျေနပ်မှု စုပုံပြီး Burnout ဖြစ်သွားပါမယ်။
+      [[mark:q-why]] ဂ ကို ရွေးလိုက်ခြင်းအားဖြင့် ခန္ဓာကိုယ်နဲ့ စိတ်ကို အရင် ထိန်းကျောင်းပြီး၊ မှန်ကန်တဲ့
+      အချိန်နဲ့ နေရာမှာ ကိုယ့်အဖွဲ့ရဲ့ နယ်နိမိတ်ကိုလည်း ကာကွယ်နိုင်သလို၊ ဂုဏ်သိက္ခာနဲ့ ရေရှည်
+      ဆက်ဆံရေးကိုပါ အပြည့်အဝ ထိန်းသိမ်းနိုင်မှာ ဖြစ်ပါတယ်။
+    sources:
+      - {
+          title: "Daniel Goleman — Working with Emotional Intelligence",
+          url: "https://www.danielgoleman.info/topics/emotional-intelligence/",
+        }
+    actions:
+      - { id: close-s6, type: slide.close, at: { mark: q-open } }
+      - {
+          id: wb2-open,
+          type: whiteboard.apply,
+          at: { mark: q-open },
+          open: true,
+          clear: true,
+          upsertIds: [q-title],
+          drawMs: 800,
+        }
+      - {
+          id: wb2-ab,
+          type: whiteboard.apply,
+          at: { mark: q-ab },
+          upsertIds: [q-a, q-a-t, q-b, q-b-t],
+          drawMs: 1400,
+        }
+      - {
+          id: wb2-c,
+          type: whiteboard.apply,
+          at: { mark: q-c },
+          upsertIds: [q-c, q-c-t],
+          drawMs: 1100,
+        }
+      - { id: wb2-ans, type: whiteboard.apply, at: { mark: q-ans }, upsertIds: [q-ok], drawMs: 800 }
+      - {
+          id: wb2-why,
+          type: whiteboard.apply,
+          at: { mark: q-why },
+          upsertIds: [q-why],
+          drawMs: 900,
+        }
+
+  - id: recap-practice
+    chapter: ပြန်ချုပ်ခြင်း၊ ၁၅ မိနစ် လေ့ကျင့်ခန်းနှင့် Lesson 13 ချိတ်ဆက်မှု
+    narration: >-
+      [[mark:r-open]] ကဲ၊ ဒီနေ့ သင်ခန်းစာ တစ်ခုလုံးကို နေ့စဉ်သုံး EQ စနစ် ၄ ဆင့်နဲ့ ပြန်ချုပ်ကြည့်ရအောင်ပါ။
+      အဆင့် ၁ — စိတ်လှုပ်ခတ်လာတာနဲ့ စက္ကန့် ၉၀ ခဏရပ်ပြီး Physiological Sigh နဲ့ ဓာတုလှိုင်းကို ကျော်ဖြတ်ပါ။
+      [[mark:r-steps]] အဆင့် ၂ — Affect Labeling နဲ့ ကိုယ့်ခံစားချက် အစစ်ကို တိတိကျကျ နာမည်တပ်ပါ။
+      အဆင့် ၃ — Cognitive Reappraisal နဲ့ တစ်ဖက်လူရဲ့ ဖိအားနဲ့ ရှုထောင့်ကို ပြန်သုံးသပ်ပါ။
+      အဆင့် ၄ — မှန်ကန်တဲ့ အချိန်၊ နေရာ၊ လူဆီမှာ ကိုယ့်နယ်နိမိတ်နဲ့ ရည်ရွယ်ချက်ရှိရှိ တုံ့ပြန်ပါ။
+      [[mark:r-bridge]] Module 3 ရဲ့ ချိတ်ဆက်မှုကို ကြည့်ပါ။ သင်ခန်းစာ ၁၁ မှာ အတွေး ဘက်လိုက်မှုတွေကို
+      မြင်တတ်ခဲ့ပြီး၊ ဒီနေ့ သင်ခန်းစာ ၁၂ မှာ စိတ်ခံစားမှုလှိုင်းကို ထိန်းကျောင်းတတ်လာပါပြီ။ ကိုယ့်စိတ်ကို
+      တည်ငြိမ်အောင် ထိန်းနိုင်မှ နောက်သင်ခန်းစာ ၁၃ ဖြစ်တဲ့ Open-mindedness နဲ့ သတင်းအချက်အလက် အမှားတွေကို
+      စစ်ထုတ် ချိတ်ဆက်ခြင်းကို အကောင်းဆုံး လုပ်နိုင်မှာပါ။
+      [[mark:ex-open]] အခု မှတ်စုဖိုင်ထဲက ၁၅ မိနစ် လက်တွေ့ လေ့ကျင့်ခန်းကို ဖွင့်ကြည့်ကြရအောင်ပါ။
+      ဒီသင်ခန်းစာ ပြီးတာနဲ့ မကြာသေးခင်က ကိုယ့်ကို ဒေါသထွက်စေခဲ့တဲ့ ဒါမှမဟုတ် စိတ်ရှုပ်စေခဲ့တဲ့
+      အဖြစ်အပျက် ၁ ခုကို ရွေးပြီး လေ့ကျင့်ခန်း ဇယားထဲမှာ ဖြည့်ကြည့်ပါ။
+      [[mark:ex-type]] ခန္ဓာကိုယ်ထဲ ဘယ်နေရာမှာ တင်းမာခဲ့သလဲ၊ တိကျတဲ့ ခံစားချက် နာမည်က ဘာလဲ၊
+      တစ်ဖက်လူရဲ့ ဖိအားက ဘာဖြစ်နိုင်မလဲ၊ နောက်တစ်ကြိမ် ကြုံရင် သုံးမယ့် 1-on-1 စကားလုံးက ဘာလဲ
+      ဆိုတာကို လက်တွေ့ ချရေးကြည့်ပါ။
+      [[mark:r-end]] နောက်ဆုံး မှတ်ထားရမယ့် စကားတစ်ခွန်းက — စိတ်ခံစားမှုဆိုတာ ကိုယ့်ကို အမိန့်ပေးမယ့်
+      အရှင်သခင် မဟုတ်ပါဘူး၊ အသိဉာဏ်နဲ့ ဖတ်ရှုပြီး ပိုကောင်းတဲ့ ဆုံးဖြတ်ချက်ချဖို့ သုံးရမယ့် အချက်အလက်
+      Data တစ်ခုသာ ဖြစ်ပါတယ်။ နောက် သင်ခန်းစာ ၁၃ မှာ ပြန်ဆုံကြပါမယ် ခင်ဗျာ။
+    sources:
+      - {
+          title: "Life, Learning & Career Mastery — Module 3 Lesson 12",
+          url: "https://nexteditor.dev",
+        }
+    actions:
+      - { id: wb2-close, type: whiteboard.apply, at: { mark: r-open }, open: false }
+      - { id: show-s8, type: slide.show, at: { mark: r-open }, slideId: s8-recap-bridge }
+      - { id: pt-s8-steps, type: slide.point, at: { mark: r-steps }, target: { x: 0.62, y: 0.37 } }
+      - {
+          id: pt-s8-bridge,
+          type: slide.point,
+          at: { mark: r-bridge },
+          target: { x: 0.80, y: 0.68 },
+        }
+      - { id: close-s8, type: slide.close, at: { mark: ex-open } }
+      - { id: open-notes, type: workspace.openFile, at: { mark: ex-open }, path: notes.md }
       - id: sel-ex
         type: editor.select
-        at: { mark: sel-ex }
+        at: { mark: ex-open }
         target:
-          {
-            file: notebook/12-emotional-intelligence.md,
-            text: "### Pause & Name Reflection (Pause & Fill In)\n- **A recent situation that triggered irritation or defensiveness:** ",
-            occurrence: 1,
-          }
-      - {
-          id: expect-nb,
-          type: expect.file,
-          at: { afterAction: type-nb },
-          path: notebook/12-emotional-intelligence.md,
-          contains: "### Pause & Name Reflection",
-        }
+          file: notes.md
+          text: "## 4. ၁၅ မိနစ် လက်တွေ့ လေ့ကျင့်ခန်း (EQ Trigger & Regulation Log)"
+          occurrence: 1
+      - id: type-log
+        type: editor.type
+        at: { mark: ex-type }
+        target:
+          file: notes.md
+          after: "- နောက်တစ်ကြိမ် အလားတူ ကြုံရင် သုံးမယ့် Pause & 1-on-1 စကားလုံး ၁ ကြောင်း ကြိုတင် ပြင်ဆင်ထားပါ။\n"
+          occurrence: 1
+        text: "\n### ကိုယ်ပိုင် EQ Trigger & Regulation Log (ဖြည့်စွက်ရန်)\n- ဖြစ်ရပ် (Trigger): ...\n- ခန္ဓာကိုယ် အချက်ပြမှု (Interoception — ရင်တုန်/ပုခုံးတင်း/အသက်ရှူမြန်): ...\n- တိကျတဲ့ ခံစားချက် (Affect Labeling — ဒေါသအစား အစစ်အမှန်): ...\n- တစ်ဖက်လူရဲ့ ဖြစ်နိုင်ခြေ ဖိအား (Cognitive Reappraisal): ...\n- နောက်တစ်ကြိမ် သုံးမယ့် 1-on-1 တည်ငြိမ်စကားလုံး: ...\n"
+        cadence: line-by-line
 
 checks:
   - { type: timing.p95Ms, max: 300 }

@@ -1,261 +1,973 @@
-# Life, Learning & Career Mastery — Lesson 4.2 (Burmese)
-# Module 4: Communication, People Skills & Networking
-# Topic: Effective Communication — Depth, Warmth & Listening First
-# Anchor books: How to Win Friends and Influence People (Dale Carnegie); Never Split the Difference (Chris Voss); Nonviolent Communication (Marshall Rosenberg)
+# Life, Learning & Career Mastery — Lesson 4.2 (15):
+# Effective Communication — Depth, Warmth & Listening First (Masterclass Edition)
+#
+# Deep concept lesson teaching:
+#   1) Concrete Yangon office hook: Two Burmese PMs deliver the exact same bad news —
+#      one triggers defensiveness & silence, the other builds deep trust & buy-in;
+#      plus the Communication Iceberg (10% Surface Tricks vs 90% Reading & Clarity).
+#   2) Origin & Science: Amy Cuddy's Warmth x Competence framework (Warmth judged first),
+#      Dale Carnegie (1936: genuine curiosity, names, avoiding "You're wrong" ego traps),
+#      Chris Voss (Tactical Empathy, Mirroring, Labeling, "That's right" vs "You're right",
+#      Calibrated "How/What" Questions), and Marshall Rosenberg (Nonviolent Communication
+#      OFNR: Observation, Feeling, Need, Request).
+#   3) Whiteboard 1: The 4-Step Listening-First Communication Engine.
+#   4) Concrete Worked Examples: OFNR Fact-vs-Judgment breakdown + two side-by-side
+#      Before/After Burmese dialogues (Missed Workplace Deadline & Client Discount Push).
+#   5) Deep Mechanics: 3 Listening Traps (Waiting-to-Talk, Premature Fixing, One-Upping),
+#      Myanmar High-Context clarity ("Kind is Clear") & Kim Scott's Radical Candor.
+#   6) Daily 5-Rule Communication Playbook including Sincere Praise vs Cheap Flattery
+#      and the Closest Circle Test.
+#   7) Whiteboard 2: Worked 3-Option Burmese Office Conflict Quiz.
+#   8) Recap, 15-Minute Real Conversation Rewrite & Listening Audit in notes.md,
+#      and bridge to Lesson 16 (Soft Skills, Presentations, Interviews & Giver Networking).
+#
+# Validate with:
+#   bun scripts/studio-director.ts src/studio/scripts/life-mastery-15-effective-communication.yaml
+#   bun scripts/studio-compile-check.ts src/studio/scripts/life-mastery-15-effective-communication.yaml
 schemaVersion: 1
 
 lesson:
   slug: life-mastery-15-effective-communication
-  title: "Life & Career 15: ထိရောက်သော ပြောဆိုဆက်ဆံရေးနှင့် နားထောင်တတ်မှု စွမ်းအား"
+  title: "Life Mastery 15: ထိရောက်သော ပြောဆိုဆက်ဆံရေး — Depth, Warmth & Listening First"
   locale: my-MM
   workspace:
     lessonType: javascript
-    name: Life & Career Mastery
-    entryFilePath: notebook/15-effective-communication.md
+    name: Life, Learning & Career Mastery
+    entryFilePath: notes.md
     sidebarStartsCollapsed: true
     files:
-      README.md: |
-        # ဘဝ၊ အသိပညာနှင့် အသက်မွေးဝမ်းကျောင်းဆိုင်ရာ လက်တွေ့လမ်းညွှန်
+      notes.md: |
+        # Lesson 15: Effective Communication — Depth, Warmth & Listening First
 
-        ## Module 4 — Lesson 4.2
-        - **Lesson 4.2**: ထိရောက်သော ပြောဆိုဆက်ဆံရေး (`notebook/15-effective-communication.md`)
-        - Anchor Books: *How to Win Friends and Influence People* (Carnegie), *Never Split the Difference* (Voss), *Nonviolent Communication* (Rosenberg)
-      notebook/15-effective-communication.md: |+
-        # Lesson 4.2 — Effective Communication
+        ## 1. ဆက်ဆံရေး ရေခဲတောင်နှင့် Warmth × Competence
+        - **Communication Iceberg**: အပေါ်ယံ ၁၀% (လေယူလေသိမ်း၊ speaking tricks) ထက် ရေအောက် ၉၀% (စာဖတ်အား၊ အတွေးကြည်လင်မှု၊ ဘာသာစကားနဲ့ စိတ်ရင်း) က ပိုအရေးကြီးတယ်။
+        - **Warmth × Competence (Amy Cuddy)**: လူ့ဦးနှောက်က တစ်ဖက်သား ဘယ်လောက် တော်သလဲ (Competence) မကြည့်ခင် ငါ့အပေါ် စေတနာရှိရဲ့လား (Warmth) ကို အရင် စစ်ဆေးတယ်။ Warmth မရှိတဲ့ Competence က သံသယနဲ့ မနာလိုမှုပဲ ဖြစ်စေတယ်။
 
-        ## Core Principle
-        > "Talk to someone about themselves and they will listen for hours — listen first, speak last."
-        > — Inspired by Dale Carnegie
+        ## 2. နားထောင်မှု အခြေခံ စနစ် ၃ ခု (Carnegie · Chris Voss · Rosenberg OFNR)
+        - **Dale Carnegie (1936)**: စိတ်ရင်းနဲ့ စူးစမ်းလိုစိတ်ထားပါ၊ နာမည်မှတ်မိပါ၊ တစ်ဖက်သား စိတ်ဝင်စားရာကနေ စပြောပါ၊ "မင်းမှားတယ်" လို့ Ego ကို တိုက်ရိုက် မထိပါးပါနဲ့။
+        - **Chris Voss (Tactical Empathy)**:
+          - **Mirroring**: တစ်ဖက်သား ပြောတဲ့ နောက်ဆုံး စကား ၁–၃ လုံးကို မေးခွန်းလေသံနဲ့ ပြန်ထပ်ပေးခြင်း။
+          - **Labeling**: "စိတ်ပူနေပုံ ရတယ်..." / "အချိန်မလောက်မှာ စိုးရိမ်နေပုံ ရတယ်..." လို့ ခံစားချက်ကို အမည်တပ်ပေးခြင်း။
+          - **"That's right" vs "You're right"**: ပြီးပြီးရော သဘောတူတဲ့ "You're right" မဟုတ်ဘဲ "ဟုတ်တယ်၊ ငါ့ခံစားချက်ကို အတိအကျ နားလည်သွားပြီ" ဆိုတဲ့ "That's right" ကို ဦးတည်ပါ။
+          - **Calibrated Questions**: "ဘာလို့လဲ (Why)" အစား "ဘယ်လို (How)" နဲ့ "ဘာတွေ (What)" မေးခွန်းများ သုံးပါ။
+        - **Marshall Rosenberg (NVC — OFNR)**:
+          1. **Observation (အဖြစ်အပျက်)**: အကဲဖြတ်ချက် မပါတဲ့ မျက်မြင်အချက်အလက်။
+          2. **Feeling (ခံစားချက်)**: အပြစ်တင်တာ မဟုတ်ဘဲ ကိုယ့်စိတ်ခံစားချက်။
+          3. **Need (လိုအပ်ချက်)**: ကိုယ် တန်ဖိုးထားတဲ့ ရည်မှန်းချက် (ဥပမာ — Client ယုံကြည်မှု၊ အချိန်မှန်မှု)။
+          4. **Request (တောင်းဆိုချက်)**: လက်တွေ့ လုပ်ဆောင်လို့ရတဲ့ တိကျသော အဆိုပြုချက်။
 
-        ## My Listen-First Communication Practice
+        ## 3. ထောင်ချောက် ၃ ခု၊ High-Context ယဉ်ကျေးမှုနှင့် Radical Candor
+        - **3 Listening Traps**: (၁) Waiting-to-Talk (ပြန်ပြောဖို့ စောင့်နားထောင်ခြင်း)၊ (၂) Premature Fixing (မမေးဘဲ အကြံပေးဖြေရှင်းခြင်း)၊ (၃) One-Upping (ငါ့အတွေ့အကြုံက ပိုဆိုး/ပိုတော်တယ် ဖြတ်ပြောခြင်း)။
+        - **Radical Candor (Kim Scott)**: Care Personally + Challenge Directly။ မြန်မာ့ High-Context ယဉ်ကျေးမှုမှာ အားနာလို့ မပြောဘဲ နောက်ကွယ် စိတ်ဆိုးတာ (Ruinous Empathy / Passive-Aggressive) ကို ရှောင်ပြီး "Kind is Clear" (ကြင်နာမှုဆိုတာ ရှင်းလင်းပြတ်သားခြင်း) ကို ကျင့်သုံးပါ။
+        - **The Closest Circle Test**: သူဌေးနဲ့ Client ရှေ့တင် မဟုတ်ဘဲ မိဘ၊ မိသားစုနဲ့ ဂျူနီယာတွေအပေါ် စစ်မှန်တဲ့ ကြင်နာမှုကို နေ့စဉ် လေ့ကျင့်ပါ။
+
+        ## 4. ၁၅ မိနစ် လက်တွေ့ လေ့ကျင့်ခန်း (Real Conversation Rewrite & Listening Audit)
+        - မကြာသေးခင်က အဆင်မပြေခဲ့တဲ့ သို့မဟုတ် ပြောရခက်နေတဲ့ စကားဝိုင်း ၁ ခုကို ရွေးပါ။
+        - အရင်က ပြောမိတဲ့ (သို့) ပြောချင်နေတဲ့ Blame/Passive စကားကို OFNR + Voss Calibrated Question အဖြစ် ပြန်ရေးပါ။
+        - ဒီနေ့ တွေ့မယ့် လူတစ်ယောက်အတွက် 70/30 Listen-First နဲ့ တိကျတဲ့ Sincere Praise ၁ ကြောင်း ပြင်ဆင်ပါ။
+      index.html: |
+        <!doctype html>
+        <html lang="my">
+          <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>Life Mastery 15: Effective Communication — Depth, Warmth &amp; Listening First</title>
+            <link rel="stylesheet" href="style.css" />
+          </head>
+          <body>
+            <main class="card">
+              <p class="course">Life, Learning &amp; Career Mastery · Lesson 15</p>
+              <h1>Effective Communication — Depth, Warmth &amp; Listening First</h1>
+            </main>
+          </body>
+        </html>
+      style.css: |
+        body {
+          margin: 0;
+          min-height: 100vh;
+          display: grid;
+          place-items: center;
+          font-family: "Noto Sans Myanmar", "Myanmar Sangam MN", "Padauk", system-ui, sans-serif;
+          background: #0f172a;
+          color: #f8fafc;
+        }
+        .card {
+          padding: 2rem 2.5rem;
+          background: #1e293b;
+          border: 2px solid #38bdf8;
+          border-radius: 16px;
+        }
+        .course {
+          margin: 0 0 0.5rem;
+          color: #38bdf8;
+          font-weight: 600;
+        }
+        h1 {
+          margin: 0;
+          line-height: 1.6;
+        }
       package.json: |
         {
-          "name": "life-career-mastery",
+          "name": "life-mastery-15",
           "private": true,
           "version": "1.0.0",
           "scripts": {
             "dev": "echo concept lesson: nothing to run"
           }
         }
+
   slides:
-    - id: iceberg-1
+    # Slide 1A: Hook — Two Yangon Project Managers, Exact Same Bad News
+    - id: s1-hook-1
+      contentType: html
+      name: "Hook: တူညီတဲ့ သတင်းဆိုး — ရလဒ် နှစ်မျိုး"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 46px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 30px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+            @keyframes pulseGlow{0%,100%{filter:drop-shadow(0 0 0 #22c55e)}50%{filter:drop-shadow(0 0 14px rgba(34,197,94,.45))}}
+            .c1{animation:fadeUp .55s ease-out both}
+            .c2{animation:fadeUp .55s .25s ease-out both;animation-fill-mode:both}
+            .win{animation:pulseGlow 2.8s ease-in-out infinite}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="90" class="tag" fill="#38bdf8">LESSON 15 · MODULE 4 · EFFECTIVE COMMUNICATION</text>
+          <text x="100" y="154" class="title">ရန်ကုန်ရုံးခန်းထဲက တူညီတဲ့ သတင်းဆိုး — ဘာကြောင့် ရလဒ် ၂ မျိုး ဖြစ်တာလဲ?</text>
+          <g class="c1">
+            <rect x="100" y="220" width="665" height="515" rx="24" fill="#2a1215" stroke="#ef4444" stroke-width="2.5"/>
+            <text x="145" y="280" class="tag" fill="#f87171">PM ကိုအောင် · TALKING TO WIN</text>
+            <text x="145" y="335" class="h2" fill="#fca5a5">“မင်းတို့ ဘာလို့ အမြဲ နောက်ကျနေတာလဲ!”</text>
+            <rect x="145" y="375" width="575" height="115" rx="14" fill="#1e1b2e" stroke="#ef4444" stroke-width="1.5"/>
+            <text x="175" y="420" class="body" fill="#fecaca">• အခြေအနေ မမေးဘဲ ချက်ချင်း အပြစ်တင်</text>
+            <text x="175" y="462" class="body" fill="#fecaca">• ကိုယ် မှန်ကြောင်း သက်သေပြဖို့ပဲ အာရုံစိုက်</text>
+            <text x="145" y="545" class="h2" fill="#f87171">ရလဒ်: ချက်ချင်း ခံစစ်ဝင်သွား</text>
+            <text x="145" y="595" class="body">အသင်းသားတွေ တိတ်ဆိတ်သွား၊ အချင်းချင်း အပြစ်ပုံချ၊</text>
+            <text x="145" y="635" class="body">နောက်တစ်ခါ ပြဿနာဖြစ်ရင် ကြိုမပြောဘဲ ဖုံးကွယ်ကုန်</text>
+            <text x="145" y="695" class="tag" fill="#ef4444">OUTCOME: DEFENSIVENESS &amp; BROKEN TRUST</text>
+          </g>
+          <g class="c2 win">
+            <rect x="835" y="220" width="665" height="515" rx="24" fill="#0d281f" stroke="#22c55e" stroke-width="3"/>
+            <text x="880" y="280" class="tag" fill="#4ade80">PM မသီတာ · LISTENING TO UNDERSTAND</text>
+            <text x="880" y="335" class="h2" fill="#86efac">“ဒီအပတ် ဖိအားများနေပုံ ရတယ်... ဘာခက်နေလဲ?”</text>
+            <rect x="880" y="375" width="575" height="115" rx="14" fill="#102a22" stroke="#22c55e" stroke-width="1.5"/>
+            <text x="910" y="420" class="body" fill="#bbf7d0">• တစ်ဖက်သားရဲ့ အခက်အခဲကို အရင် နားထောင်</text>
+            <text x="910" y="462" class="body" fill="#bbf7d0">• ပြီးမှ Client ရက်ချိန်းအတွက် အတူ ဖြေရှင်းနည်း ရှာ</text>
+            <text x="880" y="545" class="h2" fill="#4ade80">ရလဒ်: ယုံကြည်မှုနဲ့ အမြန် ပူးပေါင်းမှု</text>
+            <text x="880" y="595" class="body">အသင်းသားတွေက အမှန်အတိုင်း ဖွင့်ပြောလာပြီး</text>
+            <text x="880" y="635" class="body">သောကြာနေ့ အမီ ပြီးအောင် ကိုယ်တိုင် တာဝန်ယူ ဖြေရှင်း</text>
+            <text x="880" y="695" class="tag" fill="#4ade80">OUTCOME: DEEP TRUST &amp; RAPID BUY-IN</text>
+          </g>
+          <rect x="100" y="772" width="1400" height="78" rx="16" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+          <text x="800" y="822" text-anchor="middle" class="h2" fill="#bae6fd">ဆက်ဆံရေးဆိုတာ စကားချောအောင် ပြောတာ မဟုတ် — တစ်ဖက်သား နားလည်ခံရတယ်လို့ ခံစားစေတာ</text>
+        </svg>
+
+    # Slide 1B: The Communication Iceberg — Depth Before Polish
+    - id: s1-hook-2
       contentType: html
       name: "The Communication Iceberg — Depth Before Polish"
       content: |
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-        <style>
-          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
-          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-          @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-          .in{animation:in .55s ease-out both}
-          .d1{animation-delay:.22s}
-          .ice{animation:bob 4s ease-in-out infinite}
-          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
-        </style>
-        <defs>
-          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
-          <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e2a3a" stop-opacity="0.7"/><stop offset="1" stop-color="#0b0e14" stop-opacity="0.95"/></linearGradient>
-        </defs>
-        <rect width="1600" height="900" fill="#0b0e14"/>
-        <rect width="1600" height="900" fill="url(#dots)"/>
-        <rect x="0" y="425" width="1600" height="475" fill="url(#sea)"/>
-        <line x1="0" y1="425" x2="1600" y2="425" stroke="#4fd1c5" stroke-width="3" stroke-dasharray="12 8"/>
-        <text x="80" y="84" font-size="22" fill="#4fd1c5" font-weight="700" letter-spacing="0.16em">MODULE 4 · LESSON 4.2 · EFFECTIVE COMMUNICATION</text>
-        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">စကားပြောနည်းလှည့်ကွက်တွေထက် အတွေးနဲ့ ဘာသာစကား အခြေခံက ပိုအရေးကြီးတယ်</text>
-        <g class="ice">
-          <polygon points="380,250 475,425 285,425" fill="#e2e8f0" opacity="0.9" stroke="#f6c453" stroke-width="3"/>
-          <polygon points="285,425 475,425 585,610 495,790 250,775 180,595" fill="#4fd1c5" opacity="0.24" stroke="#4fd1c5" stroke-width="3.5"/>
-          <text x="380" y="390" font-size="20" text-anchor="middle" fill="#0b0e14" font-weight="800">10% Tricks</text>
-          <text x="380" y="555" font-size="28" text-anchor="middle" fill="#edf2f7" font-weight="700">90% Foundation</text>
-          <text x="380" y="605" font-size="22" text-anchor="middle" fill="#4fd1c5" font-weight="600">Reading · Clarity</text>
-          <text x="380" y="645" font-size="22" text-anchor="middle" fill="#4fd1c5" font-weight="600">Language · Sincerity</text>
-        </g>
-        <g class="in">
-          <rect x="690" y="220" width="820" height="175" rx="22" fill="#121824" stroke="#f6c453" stroke-width="2.5"/>
-          <text x="730" y="278" font-size="28" fill="#f6c453" font-weight="700">Visible Surface (10%): Speaking Techniques</text>
-          <text x="730" y="330" font-size="23" fill="#cbd5e0">လေယူလေသိမ်း၊ body language နဲ့ sales lines တွေချည်း သုံးရင်</text>
-          <text x="730" y="368" font-size="23" fill="#fc8181">လူတွေက အတုအယောင်မှန်း ချက်ချင်း ခံစားသိရှိသွားတတ်တယ်</text>
-        </g>
-        <g class="in d1">
-          <rect x="690" y="470" width="820" height="310" rx="22" fill="#121824" stroke="#4fd1c5" stroke-width="3"/>
-          <text x="730" y="532" font-size="29" fill="#4fd1c5" font-weight="700">Hidden Base (90%): Depth Before Polish</text>
-          <text x="730" y="595" font-size="24" fill="#edf2f7">• စာများများဖတ်ထားမှ ဝေါဟာရကြွယ်ပြီး အတွေးကြည်လင်မယ်</text>
-          <text x="730" y="650" font-size="24" fill="#edf2f7">• ဘာသာစကားစွမ်းရည် ခိုင်မာမှ ရှုပ်ထွေးတာကို ရှင်းအောင် ပြောနိုင်မယ်</text>
-          <text x="730" y="715" font-size="24" fill="#68d391" font-weight="600">အတွေးရှင်းလင်းသူရဲ့ ရိုးရှင်းတဲ့ စကားက လှည့်ကွက်အားလုံးထက် သာ</text>
-        </g>
+          <style>
+            .bg{fill:#0b1120}.title{font:700 46px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 29px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+            @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+            .ice{animation:bob 4s ease-in-out infinite}
+            .c1{animation:fadeUp .55s ease-out both}.c2{animation:fadeUp .55s .2s ease-out both}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <defs>
+            <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#0e2a3a" stop-opacity="0.72"/>
+              <stop offset="1" stop-color="#0b1120" stop-opacity="0.96"/>
+            </linearGradient>
+          </defs>
+          <rect width="1600" height="900" class="bg"/>
+          <rect x="0" y="425" width="1600" height="475" fill="url(#sea)"/>
+          <line x1="0" y1="425" x2="1600" y2="425" stroke="#38bdf8" stroke-width="3" stroke-dasharray="12 8"/>
+          <text x="100" y="88" class="tag" fill="#38bdf8">THE COMMUNICATION ICEBERG · DEPTH BEFORE POLISH</text>
+          <text x="100" y="152" class="title">စကားပြော လှည့်ကွက်တွေထက် အတွေးနဲ့ စိတ်ရင်း အခြေခံက ၉၀% အရေးကြီး</text>
+          <g class="ice">
+            <polygon points="380,250 478,425 282,425" fill="#e2e8f0" opacity="0.92" stroke="#f59e0b" stroke-width="3"/>
+            <polygon points="282,425 478,425 585,610 495,795 250,780 180,595" fill="#38bdf8" opacity="0.22" stroke="#38bdf8" stroke-width="3.5"/>
+            <text x="380" y="388" text-anchor="middle" font-size="21" font-weight="800" fill="#0b1120">10% Tricks</text>
+            <text x="380" y="555" text-anchor="middle" class="h2" fill="#f8fafc">90% Foundation</text>
+            <text x="380" y="605" text-anchor="middle" class="body" fill="#7dd3fc">Reading · Clear Thinking</text>
+            <text x="380" y="645" text-anchor="middle" class="body" fill="#7dd3fc">Listening · Sincerity</text>
+          </g>
+          <g class="c1">
+            <rect x="680" y="215" width="820" height="175" rx="22" fill="#111c34" stroke="#f59e0b" stroke-width="2.5"/>
+            <text x="720" y="272" class="h2" fill="#fbbf24">အပေါ်ယံ ၁၀% · Surface Speaking Techniques</text>
+            <text x="720" y="322" class="body">လေယူလေသိမ်း၊ body language နဲ့ ကျက်ထားတဲ့ sales lines တွေချည်း သုံးရင်</text>
+            <text x="720" y="362" class="body" fill="#fca5a5">တစ်ဖက်သားက ဟန်ဆောင်နေမှန်း ချက်ချင်း ခံစားသိရှိသွားတတ်တယ်</text>
+          </g>
+          <g class="c2">
+            <rect x="680" y="468" width="820" height="335" rx="22" fill="#111c34" stroke="#38bdf8" stroke-width="3"/>
+            <text x="720" y="528" class="h2" fill="#38bdf8">ရေအောက် ၉၀% · Depth Before Polish</text>
+            <text x="720" y="586" class="body">• စာများများဖတ်ထားမှ ဝေါဟာရကြွယ်ပြီး အတွေးကြည်လင်မယ်</text>
+            <text x="720" y="638" class="body">• ဘာသာစကားစွမ်းရည် ခိုင်မာမှ ရှုပ်ထွေးတာကို ရိုးရှင်းအောင် ပြောနိုင်မယ်</text>
+            <text x="720" y="690" class="body">• တကယ် နားထောင်တတ်တဲ့ စိတ်ရင်းရှိမှ ယုံကြည်မှု တည်ဆောက်နိုင်မယ်</text>
+            <text x="720" y="756" class="h2" fill="#4ade80">အတွေးရှင်းပြီး စိတ်ရင်းမှန်သူရဲ့ ရိုးရှင်းတဲ့ စကားက လှည့်ကွက်အားလုံးထက် သာ</text>
+          </g>
         </svg>
-    - id: pillars-1
+
+    # Slide 2A: Amy Cuddy's Warmth x Competence Matrix
+    - id: s2-science-1
       contentType: html
-      name: "4 Pillars of Warmth & Listening First"
+      name: "Amy Cuddy: Warmth × Competence Matrix"
       content: |
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-        <style>
-          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
-          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-          .in{animation:in .55s ease-out both}
-          .d1{animation-delay:.15s}.d2{animation-delay:.3s}.d3{animation-delay:.45s}
-          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
-        </style>
-        <defs>
-          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
-          <radialGradient id="g1" cx="0.5" cy="0.2" r="0.8"><stop offset="0" stop-color="#68d391" stop-opacity="0.14"/><stop offset="1" stop-color="#68d391" stop-opacity="0"/></radialGradient>
-        </defs>
-        <rect width="1600" height="900" fill="#0b0e14"/>
-        <rect width="1600" height="900" fill="url(#dots)"/>
-        <rect width="1600" height="900" fill="url(#g1)"/>
-        <text x="80" y="84" font-size="22" fill="#68d391" font-weight="700" letter-spacing="0.16em">DALE CARNEGIE · CHRIS VOSS · NONVIOLENT COMMUNICATION</text>
-        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">လူတိုင်း ချစ်ခင်လေးစားစေမယ့် ဆက်ဆံရေး မဏ္ဍိုင် ၄ ခု</text>
-        <g class="in">
-          <rect x="95" y="220" width="680" height="275" rx="22" fill="#121824" stroke="#4fd1c5" stroke-width="2.5"/>
-          <text x="135" y="280" font-size="29" fill="#4fd1c5" font-weight="700">1. Good Listener First</text>
-          <text x="135" y="338" font-size="23" fill="#edf2f7">ပြန်ပြောဖို့ စောင့်နားထောင်တာ မဟုတ်ဘဲ</text>
-          <text x="135" y="378" font-size="23" fill="#cbd5e0">တစ်ဖက်သားကို တကယ် နားလည်ဖို့ ဂရုတစိုက် နားထောင်ပါ</text>
-          <text x="135" y="425" font-size="22" fill="#4fd1c5">Chris Voss: Mirroring &amp; Tactical Empathy</text>
-        </g>
-        <g class="in d1">
-          <rect x="825" y="220" width="680" height="275" rx="22" fill="#121824" stroke="#f6c453" stroke-width="2.5"/>
-          <text x="865" y="280" font-size="29" fill="#f6c453" font-weight="700">2. Sincere Appreciation</text>
-          <text x="865" y="338" font-size="23" fill="#edf2f7">မြှောက်ပင့်ပြောတဲ့ Flattery မဟုတ်ဘဲ</text>
-          <text x="865" y="378" font-size="23" fill="#cbd5e0">သူ့ကြိုးစားမှုရဲ့ တိကျတဲ့ အချက်ကို စိတ်ရင်းနဲ့ ချီးကျူးပါ</text>
-          <text x="865" y="425" font-size="22" fill="#f6c453">Dale Carnegie: Specific &amp; Honest Praise</text>
-        </g>
-        <g class="in d2">
-          <rect x="95" y="535" width="680" height="275" rx="22" fill="#121824" stroke="#68d391" stroke-width="2.5"/>
-          <text x="135" y="595" font-size="29" fill="#68d391" font-weight="700">3. Smile &amp; Warmth</text>
-          <text x="135" y="653" font-size="23" fill="#edf2f7">ပြုံးရွှင်တဲ့ မျက်နှာ၊ ကြင်နာတဲ့ လေသံနဲ့</text>
-          <text x="135" y="693" font-size="23" fill="#cbd5e0">နာမည်မှတ်မိခြင်းက တစ်ဖက်သားရဲ့ ကာကွယ်စိတ်ကို ပြေစေ</text>
-          <text x="135" y="740" font-size="22" fill="#68d391">အပေးအယူ မမျှော်ကိုးဘဲ ကူညီပေးကမ်းတတ်မှု</text>
-        </g>
-        <g class="in d3">
-          <rect x="825" y="535" width="680" height="275" rx="22" fill="#121824" stroke="#b794f6" stroke-width="2.5"/>
-          <text x="865" y="595" font-size="29" fill="#b794f6" font-weight="700">4. Speak Without Blame</text>
-          <text x="865" y="653" font-size="23" fill="#edf2f7">Marshall Rosenberg ရဲ့ Nonviolent Communication —</text>
-          <text x="865" y="693" font-size="23" fill="#cbd5e0">လူပုဂ္ဂိုလ်ကို မတိုက်ခိုက်ဘဲ အဖြစ်အပျက်နဲ့ လိုအပ်ချက်ကို ပြော</text>
-          <text x="865" y="740" font-size="22" fill="#b794f6">ပြဿနာကို အတူဖြေရှင်းဖို့ ဦးတည်ပါ</text>
-        </g>
+          <style>
+            .bg{fill:#0b1120}.title{font:700 45px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 21px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes glow{0%,100%{stroke-width:3}50%{stroke-width:5.5}}
+            .best{animation:glow 2.4s ease-in-out infinite}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="86" class="tag" fill="#a78bfa">SOCIAL PSYCHOLOGY · FISKE, CUDDY &amp; GLICK (HARVARD / PRINCETON)</text>
+          <text x="100" y="148" class="title">ဦးနှောက်က “တော်သလား” မကြည့်ခင် “စိတ်ချရသလား (Warmth)” ကို အရင်စစ်</text>
+          <line x1="250" y1="770" x2="1470" y2="770" stroke="#64748b" stroke-width="3"/>
+          <line x1="250" y1="210" x2="250" y2="770" stroke="#64748b" stroke-width="3"/>
+          <text x="860" y="832" text-anchor="middle" class="h2" fill="#38bdf8">COMPETENCE (တတ်ကျွမ်းမှု · စွမ်းဆောင်ရည်) →</text>
+          <text x="165" y="490" text-anchor="middle" class="h2" fill="#4ade80" transform="rotate(-90 165 490)">WARMTH (နွေးထွေးမှု · စေတနာ) →</text>
+          <rect x="285" y="220" width="560" height="250" rx="20" fill="#171936" stroke="#a78bfa" stroke-width="2.5"/>
+          <text x="325" y="275" class="tag" fill="#c084fc">HIGH WARMTH · LOW COMPETENCE</text>
+          <text x="325" y="330" class="h2" fill="#ddd6fe">သဘောကောင်းပေမဲ့ အားမကိုးရ</text>
+          <text x="325" y="382" class="body">လူချစ်လူခင် များပေမဲ့ အရေးကြီးတဲ့</text>
+          <text x="325" y="420" class="body">တာဝန်တွေ ပေးအပ်ဖို့ တွန့်ဆုတ်ခံရတတ်</text>
+          <rect x="885" y="220" width="560" height="250" rx="20" fill="#0d281f" stroke="#22c55e" class="best"/>
+          <text x="925" y="275" class="tag" fill="#4ade80">HIGH WARMTH · HIGH COMPETENCE ★</text>
+          <text x="925" y="330" class="h2" fill="#86efac">လေးစားယုံကြည်မှုနှင့် ဩဇာ (Admiration)</text>
+          <text x="925" y="382" class="body">စေတနာရှိမှန်း ယုံကြည်ပြီးသား ဖြစ်လို့</text>
+          <text x="925" y="420" class="body" fill="#bbf7d0">ကိုယ့်အရည်အချင်းနဲ့ အကြံဉာဏ်ကို ချက်ချင်း လက်ခံ</text>
+          <rect x="285" y="495" width="560" height="245" rx="20" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+          <text x="325" y="550" class="tag" fill="#94a3b8">LOW WARMTH · LOW COMPETENCE</text>
+          <text x="325" y="605" class="h2" fill="#cbd5e1">လျစ်လျူရှုခံရခြင်း (Disregard)</text>
+          <text x="325" y="657" class="body">ယုံကြည်မှုလည်း မရှိ၊ စွမ်းရည်လည်း မပြနိုင်လို့</text>
+          <text x="325" y="695" class="body">ဆက်ဆံရေးနဲ့ အခွင့်အလမ်းတွေ ဝေးကွာ</text>
+          <rect x="885" y="495" width="560" height="245" rx="20" fill="#2a1215" stroke="#ef4444" stroke-width="2.5"/>
+          <text x="925" y="550" class="tag" fill="#f87171">LOW WARMTH · HIGH COMPETENCE</text>
+          <text x="925" y="605" class="h2" fill="#fca5a5">သံသယနှင့် မနာလိုမှု (Envy &amp; Threat)</text>
+          <text x="925" y="657" class="body">“ဒီလူ တော်တော့ တော်တယ်၊ ဒါပေမဲ့ ငါ့ဘက်ကလား?”</text>
+          <text x="925" y="695" class="body" fill="#fecaca">Warmth မပြနိုင်ရင် တော်လေလေ လူတွေ ကြောက်လေလေ</text>
         </svg>
-    - id: home-1
+
+    # Slide 2B: The 3 Classic Pillars (Carnegie, Chris Voss, Marshall Rosenberg)
+    - id: s2-science-2
       contentType: html
-      name: "The Closest Circle Test"
+      name: "ဆက်ဆံရေး သိပ္ပံ မဏ္ဍိုင်ကြီး ၃ ခု"
       content: |
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-        <style>
-          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
-          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-          @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
-          .in{animation:in .55s ease-out both}
-          .d1{animation-delay:.22s}
-          .heart{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out infinite}
-          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
-        </style>
-        <defs>
-          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
-          <radialGradient id="g1" cx="0.5" cy="0.52" r="0.6"><stop offset="0" stop-color="#f6c453" stop-opacity="0.15"/><stop offset="1" stop-color="#f6c453" stop-opacity="0"/></radialGradient>
-        </defs>
-        <rect width="1600" height="900" fill="#0b0e14"/>
-        <rect width="1600" height="900" fill="url(#dots)"/>
-        <rect width="1600" height="900" fill="url(#g1)"/>
-        <text x="80" y="84" font-size="22" fill="#f6c453" font-weight="700" letter-spacing="0.16em">THE CLOSEST CIRCLE TEST</text>
-        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">သူစိမ်းနဲ့ အထက်လူကြီးရှေ့တင် မဟုတ်ဘဲ အနီးကပ်ဆုံးလူတွေကိုပါ ကြင်နာပါ</text>
-        <g class="in">
-          <rect x="110" y="255" width="620" height="515" rx="24" fill="#121824" stroke="#fc8181" stroke-width="2.5"/>
-          <text x="420" y="325" font-size="30" text-anchor="middle" fill="#fc8181" font-weight="700">✗ Performative Politeness</text>
-          <text x="155" y="420" font-size="25" fill="#edf2f7">• သူဌေးနဲ့ client ရှေ့မှာ ပြုံးချိုနေပြီး</text>
-          <text x="155" y="472" font-size="25" fill="#cbd5e0">  မိဘ၊ မောင်နှမ၊ ဂျူနီယာတွေကို စိတ်တိုအော်ငေါက်</text>
-          <text x="155" y="555" font-size="24" fill="#fc8181">အဲဒါ ဆက်ဆံရေး ကျွမ်းကျင်တာ မဟုတ်ဘဲ</text>
-          <text x="155" y="598" font-size="24" fill="#fc8181">အကျိုးအမြတ်ကြည့် ဟန်ဆောင်နေတာပါ</text>
-        </g>
-        <g class="in d1">
-          <rect x="870" y="255" width="620" height="515" rx="24" fill="#121824" stroke="#68d391" stroke-width="3"/>
-          <rect x="870" y="255" width="620" height="515" rx="24" fill="#68d391" opacity="0.07"/>
-          <circle cx="1180" cy="395" r="46" fill="#68d391" opacity="0.2" stroke="#68d391" stroke-width="3" class="heart"/>
-          <text x="1180" y="405" font-size="28" text-anchor="middle" fill="#68d391" font-weight="700">♥</text>
-          <text x="1180" y="325" font-size="30" text-anchor="middle" fill="#68d391" font-weight="700">✓ Authentic Gentleness</text>
-          <text x="915" y="505" font-size="25" fill="#edf2f7">• ကိုယ့်ကို အချစ်ဆုံး မိသားစု၊ သူငယ်ချင်းနဲ့</text>
-          <text x="915" y="555" font-size="25" fill="#edf2f7">  လုပ်ဖော်ကိုင်ဖက်တိုင်းကို ကြင်နာစွာ ဆက်ဆံ</text>
-          <text x="915" y="640" font-size="24" fill="#68d391" font-weight="600">အိမ်မှာ လေ့ကျင့်ထားတဲ့ ကြင်နာမှုက</text>
-          <text x="915" y="685" font-size="24" fill="#68d391" font-weight="600">အခန်းတိုင်းထဲ သဘာဝကျကျ ပါသွားပါတယ်</text>
-        </g>
+          <style>
+            .bg{fill:#0b1120}.title{font:700 45px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 21px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 19px system-ui,sans-serif;letter-spacing:1.4px}
+            @keyframes slideUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+            .p1{animation:slideUp .5s ease-out both}.p2{animation:slideUp .5s .2s ease-out both}.p3{animation:slideUp .5s .4s ease-out both}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="88" class="tag" fill="#f59e0b">THREE MASTER FRAMEWORKS · 1936 TO MODERN NEGOTIATION</text>
+          <text x="100" y="150" class="title">လူသားဆက်ဆံရေးကို ပြောင်းလဲခဲ့တဲ့ ဂန္ထဝင် ပညာရှင် ၃ ဦး</text>
+          <g class="p1">
+            <rect x="90" y="215" width="445" height="585" rx="22" fill="#111c34" stroke="#38bdf8" stroke-width="2.5"/>
+            <text x="125" y="275" class="tag" fill="#38bdf8">1936 · HUMAN RELATIONS</text>
+            <text x="125" y="330" class="h2" fill="#7dd3fc">Dale Carnegie</text>
+            <text x="125" y="370" class="body" fill="#94a3b8">How to Win Friends &amp; Influence People</text>
+            <line x1="125" y1="398" x2="500" y2="398" stroke="#1e3a5f" stroke-width="2"/>
+            <text x="125" y="452" class="body">• စိတ်ရင်းနဲ့ စူးစမ်းလိုစိတ် (Curious)</text>
+            <text x="125" y="505" class="body">• တစ်ဖက်သား နာမည်ကို မှတ်မိခြင်း</text>
+            <text x="125" y="558" class="body">• သူ စိတ်ဝင်စားရာကနေ စပြောခြင်း</text>
+            <text x="125" y="611" class="body">• “မင်းမှားတယ်” လို့ Ego မထိပါးခြင်း</text>
+            <rect x="125" y="665" width="375" height="95" rx="14" fill="#0c2d48"/>
+            <text x="150" y="706" class="body" fill="#bae6fd">အဓိက: ငြင်းခုံနိုင်တာက လူကို</text>
+            <text x="150" y="740" class="body" fill="#bae6fd">ဘယ်တော့မှ စိတ်ပြောင်းမပေးဘူး</text>
+          </g>
+          <g class="p2">
+            <rect x="578" y="215" width="445" height="585" rx="22" fill="#171936" stroke="#a78bfa" stroke-width="2.5"/>
+            <text x="613" y="275" class="tag" fill="#c084fc">FBI NEGOTIATION · TACTICAL EMPATHY</text>
+            <text x="613" y="330" class="h2" fill="#ddd6fe">Chris Voss</text>
+            <text x="613" y="370" class="body" fill="#94a3b8">Never Split the Difference</text>
+            <line x1="613" y1="398" x2="988" y2="398" stroke="#312e81" stroke-width="2"/>
+            <text x="613" y="452" class="body">• Mirroring: နောက်ဆုံး ၁–၃ လုံး ပြန်ထပ်</text>
+            <text x="613" y="505" class="body">• Labeling: “...ဖြစ်နေပုံ ရတယ်”</text>
+            <text x="613" y="558" class="body">• “That's right” ကို ဦးတည်ပါ</text>
+            <text x="613" y="611" class="body">• Calibrated “How / What” မေးခွန်း</text>
+            <rect x="613" y="665" width="375" height="95" rx="14" fill="#2e1065"/>
+            <text x="638" y="706" class="body" fill="#e9d5ff">အဓိက: “You're right” က ပြီးပြီးရော</text>
+            <text x="638" y="740" class="body" fill="#e9d5ff">“That's right” မှ တကယ့် ယုံကြည်မှု</text>
+          </g>
+          <g class="p3">
+            <rect x="1065" y="215" width="445" height="585" rx="22" fill="#0d281f" stroke="#22c55e" stroke-width="2.5"/>
+            <text x="1100" y="275" class="tag" fill="#4ade80">NONVIOLENT COMMUNICATION</text>
+            <text x="1100" y="330" class="h2" fill="#86efac">Marshall Rosenberg</text>
+            <text x="1100" y="370" class="body" fill="#94a3b8">OFNR Compassionate Clarity</text>
+            <line x1="1100" y1="398" x2="1475" y2="398" stroke="#14532d" stroke-width="2"/>
+            <text x="1100" y="452" class="body">• O — Observation (အဖြစ်အပျက်)</text>
+            <text x="1100" y="505" class="body">• F — Feeling (ကိုယ့်ခံစားချက်)</text>
+            <text x="1100" y="558" class="body">• N — Need (အရေးကြီး လိုအပ်ချက်)</text>
+            <text x="1100" y="611" class="body">• R — Request (တိကျ တောင်းဆိုချက်)</text>
+            <rect x="1100" y="665" width="375" height="95" rx="14" fill="#052e16"/>
+            <text x="1125" y="706" class="body" fill="#bbf7d0">အဓိက: အဖြစ်အပျက်နဲ့ အကဲဖြတ်</text>
+            <text x="1125" y="740" class="body" fill="#bbf7d0">အပြစ်တင်မှုကို ခွဲခြားပြောဆိုခြင်း</text>
+          </g>
         </svg>
+
+    # Slide 4A: OFNR Breakdown — Separating Observation from Judgment
+    - id: s4-ofnr-1
+      contentType: html
+      name: "OFNR 4-Step Formula: အဖြစ်အပျက် vs အကဲဖြတ်မှု"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 45px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.4px}
+            @keyframes fadeIn{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:translateX(0)}}
+            .s1{animation:fadeIn .45s ease-out both}.s2{animation:fadeIn .45s .15s ease-out both}
+            .s3{animation:fadeIn .45s .3s ease-out both}.s4{animation:fadeIn .45s .45s ease-out both}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="86" class="tag" fill="#22c55e">MARSHALL ROSENBERG · NONVIOLENT COMMUNICATION (OFNR)</text>
+          <text x="100" y="148" class="title">အပြစ်မတင်ဘဲ ပြတ်သားစွာ ပြောဆိုနည်း — OFNR အဆင့် ၄ ဆင့်</text>
+          <g class="s1">
+            <rect x="100" y="205" width="1400" height="140" rx="18" fill="#111c34" stroke="#38bdf8" stroke-width="2.5"/>
+            <rect x="125" y="232" width="190" height="86" rx="14" fill="#0c2d48" stroke="#38bdf8" stroke-width="2"/>
+            <text x="220" y="286" text-anchor="middle" class="h2" fill="#38bdf8">1. O · Fact</text>
+            <text x="350" y="268" class="h2" fill="#f8fafc">Observation — ကင်မရာ ရိုက်ထားသလို အဖြစ်အပျက်ကိုပဲ ပြော</text>
+            <text x="350" y="314" class="body"><tspan fill="#f87171">✗ “မင်းက တာဝန်မဲ့တယ်”</tspan><tspan fill="#64748b">   →   </tspan><tspan fill="#4ade80">✓ “အစီရင်ခံစာက ၂ ရက် နောက်ကျပြီး ရောက်လာတယ်”</tspan></text>
+          </g>
+          <g class="s2">
+            <rect x="100" y="370" width="1400" height="140" rx="18" fill="#171936" stroke="#a78bfa" stroke-width="2.5"/>
+            <rect x="125" y="397" width="190" height="86" rx="14" fill="#2e1065" stroke="#a78bfa" stroke-width="2"/>
+            <text x="220" y="451" text-anchor="middle" class="h2" fill="#c084fc">2. F · Feel</text>
+            <text x="350" y="433" class="h2" fill="#f8fafc">Feeling — စွပ်စွဲချက် မဟုတ်ဘဲ ကိုယ့်ခံစားချက် အစစ်ကို ပြော</text>
+            <text x="350" y="479" class="body"><tspan fill="#f87171">✗ “မင်း ငါ့ကို ဂရုမစိုက်ဘူး ခံစားရ”</tspan><tspan fill="#64748b">  →  </tspan><tspan fill="#4ade80">✓ “Client launch အတွက် ငါ စိုးရိမ်မိတယ်”</tspan></text>
+          </g>
+          <g class="s3">
+            <rect x="100" y="535" width="1400" height="140" rx="18" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2.5"/>
+            <rect x="125" y="562" width="190" height="86" rx="14" fill="#451a03" stroke="#f59e0b" stroke-width="2"/>
+            <text x="220" y="616" text-anchor="middle" class="h2" fill="#fbbf24">3. N · Need</text>
+            <text x="350" y="598" class="h2" fill="#f8fafc">Need — နှစ်ဖက်လုံး တန်ဖိုးထားတဲ့ ဘုံလိုအပ်ချက်ကို ချိတ်ဆက်</text>
+            <text x="350" y="644" class="body" fill="#fde68a">“ငါတို့ အဖွဲ့ရဲ့ ယုံကြည်စိတ်ချရမှုနဲ့ အချိန်မှန် ပေးပို့နိုင်မှုက နှစ်ဖက်လုံးအတွက် အရေးကြီးလို့ပါ”</text>
+          </g>
+          <g class="s4">
+            <rect x="100" y="700" width="1400" height="145" rx="18" fill="#0d281f" stroke="#22c55e" stroke-width="3"/>
+            <rect x="125" y="728" width="190" height="88" rx="14" fill="#052e16" stroke="#22c55e" stroke-width="2"/>
+            <text x="220" y="782" text-anchor="middle" class="h2" fill="#4ade80">4. R · Ask</text>
+            <text x="350" y="763" class="h2" fill="#86efac">Request + Voss “How/What” — ရှေ့ဆက်လုပ်မယ့် တိကျတဲ့ အဆိုပြုချက်</text>
+            <text x="350" y="810" class="body" fill="#bbf7d0">“သောကြာနေ့ အမီ နှစ်ဖက်လုံး အဆင်ပြေအောင် handoff ကို ဘယ်လို စီစဉ်ကြရင် ကောင်းမလဲ?”</text>
+          </g>
+        </svg>
+
+    # Slide 4B: Before/After Dialogue 1 — Workplace Missed Deadline
+    - id: s4-example-1
+      contentType: html
+      name: "Before / After 1: ရုံးခွင် Deadline နောက်ကျခြင်း"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 45px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.4px}
+            @keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+            .box{transform-origin:center;animation:pop .5s ease-out both}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="86" class="tag" fill="#38bdf8">WORKED EXAMPLE 1 · WORKPLACE DEADLINE CONFLICT</text>
+          <text x="100" y="148" class="title">လုပ်ဖော်ကိုင်ဖက် Deadline ၂ ရက် နောက်ကျသွားတဲ့အခါ</text>
+          <g class="box">
+            <rect x="95" y="215" width="675" height="600" rx="24" fill="#2a1215" stroke="#ef4444" stroke-width="2.5"/>
+            <text x="135" y="275" class="tag" fill="#f87171">✗ BEFORE · TOXIC BLAME (EGO ATTACK)</text>
+            <rect x="135" y="305" width="595" height="195" rx="16" fill="#1e1b2e" stroke="#ef4444" stroke-width="1.5"/>
+            <text x="165" y="355" class="h2" fill="#fca5a5">“မင်း အမြဲတမ်း Deadline နောက်ကျနေတာပဲ!</text>
+            <text x="165" y="402" class="h2" fill="#fca5a5">ဘာလို့ အချိန်မလေးစားရတာလဲ?</text>
+            <text x="165" y="450" class="body" fill="#fecaca">ငါ့အပိုင်းပါ အကုန် ပျက်ကုန်ပြီ!”</text>
+            <text x="135" y="560" class="h2" fill="#f87171">ဘာကြောင့် ကျရှုံးသလဲ?</text>
+            <text x="135" y="612" class="body">• “အမြဲတမ်း” ဆိုတဲ့ ယေဘုယျ စွပ်စွဲချက်က Ego ကို ထိ</text>
+            <text x="135" y="660" class="body">• “ဘာလို့လဲ (Why)” မေးခွန်းက ဆင်ခြေပေးဖို့ တွန်းအားပေး</text>
+            <text x="135" y="708" class="body">• တစ်ဖက်သား ဦးနှောက် Fight-or-Flight ဝင်ပြီး</text>
+            <text x="135" y="750" class="body" fill="#fca5a5">  ပြဿနာ ဖြေရှင်းမယ့်အစား ကိုယ့်ကိုယ်ကိုယ် ကာကွယ်</text>
+          </g>
+          <g class="box">
+            <rect x="830" y="215" width="675" height="600" rx="24" fill="#0d281f" stroke="#22c55e" stroke-width="3"/>
+            <text x="870" y="275" class="tag" fill="#4ade80">✓ AFTER · OFNR + VOSS CALIBRATED QUESTION</text>
+            <rect x="870" y="305" width="595" height="235" rx="16" fill="#102a22" stroke="#22c55e" stroke-width="2"/>
+            <text x="900" y="352" class="body" fill="#bbf7d0"><tspan font-weight="700" fill="#38bdf8">[O]</tspan> “အစီရင်ခံစာ ၂ ရက် နောက်ကျတာ တွေ့ရတယ်၊</text>
+            <text x="900" y="396" class="body" fill="#bbf7d0"><tspan font-weight="700" fill="#c084fc">[F]</tspan> Client launch အတွက် စိုးရိမ်မိတယ်။</text>
+            <text x="900" y="440" class="body" fill="#bbf7d0"><tspan font-weight="700" fill="#fbbf24">[N]</tspan> ငါတို့ နှစ်ဖက်လုံး သောကြာနေ့ အမီ ပြီးချင်တယ် —</text>
+            <text x="900" y="484" class="body" fill="#86efac"><tspan font-weight="700" fill="#4ade80">[R]</tspan> handoff ကို ဘယ်လို စီစဉ်ကြရင် အဆင်ပြေမလဲ?”</text>
+            <text x="870" y="595" class="h2" fill="#4ade80">ဘာကြောင့် အလုပ်ဖြစ်သလဲ?</text>
+            <text x="870" y="647" class="body">• လူကို မတိုက်ခိုက်ဘဲ အဖြစ်အပျက်ကိုပဲ ရှင်းရှင်း ပြော</text>
+            <text x="870" y="695" class="body">• “ဘယ်လို (How)” မေးခွန်းက တစ်ဖက်သားကို</text>
+            <text x="870" y="740" class="body" fill="#86efac">  အဖြေရှာတဲ့ ဘက် (Problem-Solver) ဖြစ်အောင် ခေါ်သွား</text>
+          </g>
+        </svg>
+
+    # Slide 4C: Before/After Dialogue 2 — Client Pushing for Impossible Discount
+    - id: s4-example-2
+      contentType: html
+      name: "Before / After 2: Client က ဈေးအလွန်လျှော့ခိုင်းတဲ့အခါ"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 45px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.4px}
+            @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+            .c{animation:fadeUp .5s ease-out both}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="86" class="tag" fill="#a78bfa">WORKED EXAMPLE 2 · CLIENT NEGOTIATION (CHRIS VOSS)</text>
+          <text x="100" y="148" class="title">Client က “၄၀% လျှော့ပေးမှ အပ်မယ်” လို့ ဖိအားပေးလာတဲ့အခါ</text>
+          <g class="c">
+            <rect x="95" y="215" width="675" height="600" rx="24" fill="#2a1215" stroke="#ef4444" stroke-width="2.5"/>
+            <text x="135" y="275" class="tag" fill="#f87171">✗ BEFORE · DEFENSIVE PUSHBACK</text>
+            <rect x="135" y="305" width="595" height="185" rx="16" fill="#1e1b2e" stroke="#ef4444" stroke-width="1.5"/>
+            <text x="165" y="355" class="h2" fill="#fca5a5">“မဖြစ်နိုင်ပါဘူး! ကျွန်တော်တို့ ဈေးက</text>
+            <text x="165" y="402" class="h2" fill="#fca5a5">တန်ဖိုးနဲ့ ထိုက်တန်ပါတယ်။</text>
+            <text x="165" y="448" class="body" fill="#fecaca">အဲဒီဈေးနဲ့တော့ လုံးဝ လုပ်မပေးနိုင်ဘူး!”</text>
+            <text x="135" y="555" class="h2" fill="#f87171">ရလဒ်: Zero-Sum တင်းမာမှု</text>
+            <text x="135" y="608" class="body">• Client က ကိုယ့်ကို ဂရုမစိုက်ဘူးလို့ ခံစားရ</text>
+            <text x="135" y="658" class="body">• Ego ပြိုင်ဆိုင်မှု ဖြစ်ပြီး တခြား Agency ဆီ ပြောင်းသွား</text>
+            <text x="135" y="708" class="body" fill="#fca5a5">• ဒါမှမဟုတ် အရှုံးခံ လျှော့ပေးလိုက်ရပြီး စိတ်ပျက်</text>
+          </g>
+          <g class="c">
+            <rect x="830" y="215" width="675" height="600" rx="24" fill="#0d281f" stroke="#22c55e" stroke-width="3"/>
+            <text x="870" y="275" class="tag" fill="#4ade80">✓ AFTER · MIRROR + LABEL + CALIBRATED HOW</text>
+            <rect x="870" y="305" width="595" height="245" rx="16" fill="#102a22" stroke="#22c55e" stroke-width="2"/>
+            <text x="900" y="352" class="body" fill="#bbf7d0"><tspan font-weight="700" fill="#c084fc">[Mirror]</tspan> “၄၀ ရာခိုင်နှုန်း လျှော့ချင်တယ်...?”</text>
+            <text x="900" y="398" class="body" fill="#bbf7d0"><tspan font-weight="700" fill="#38bdf8">[Label]</tspan> “ဒီသုံးလပတ် Budget တော်တော် ကျပ်နေပုံ ရပါတယ်။”</text>
+            <text x="900" y="444" class="body" fill="#fde68a">(Client: “ဟုတ်တယ်၊ အထက်က Budget ဖြတ်ထားလို့ပါ”)</text>
+            <text x="900" y="492" class="body" fill="#86efac"><tspan font-weight="700" fill="#4ade80">[How]</tspan> “အရည်အသွေး မကျဘဲ Phase 1 နဲ့ 2 ခွဲလုပ်ရင် ဘယ်လိုလဲ?”</text>
+            <text x="870" y="605" class="h2" fill="#4ade80">ရလဒ်: Win-Win ညှိနှိုင်းမှု</text>
+            <text x="870" y="657" class="body">• Client က “ငါ့အခက်အခဲကို နားလည်တယ်” လို့ ခံစားရ</text>
+            <text x="870" y="705" class="body">• ဈေးမချဘဲ Scope ကို အဆင့်ခွဲပြီး နှစ်ဖက်လုံး အဆင်ပြေ</text>
+            <text x="870" y="752" class="body" fill="#86efac">• ယုံကြည်မှုကြောင့် ရေရှည် Client ဖြစ်လာ</text>
+          </g>
+        </svg>
+
+    # Slide 5A: The 3 Listening Traps Where Smart People Fail
+    - id: s5-traps-1
+      contentType: html
+      name: "လူတော်တွေ ကျတတ်တဲ့ နားထောင်မှု ထောင်ချောက် ၃ ခု"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 45px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 21px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 19px system-ui,sans-serif;letter-spacing:1.4px}
+            @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+            .t1{animation:up .5s ease-out both}.t2{animation:up .5s .2s ease-out both}.t3{animation:up .5s .4s ease-out both}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="88" class="tag" fill="#ef4444">DEEP MECHANICS · WHY SMART PEOPLE STILL FAIL AT LISTENING</text>
+          <text x="100" y="150" class="title">ဉာဏ်ကောင်းသူတွေ အများဆုံး ကျတတ်တဲ့ နားထောင်မှု ထောင်ချောက် ၃ ခု</text>
+          <g class="t1">
+            <rect x="90" y="215" width="445" height="585" rx="22" fill="#2a1215" stroke="#ef4444" stroke-width="2.5"/>
+            <text x="125" y="275" class="tag" fill="#f87171">TRAP 1 · WAITING TO TALK</text>
+            <text x="125" y="330" class="h2" fill="#fca5a5">ပြန်ပြောဖို့ စောင့်နားထောင်</text>
+            <text x="125" y="395" class="body">တစ်ဖက်သား စကားပြောနေတုန်း</text>
+            <text x="125" y="435" class="body">နားထောင်ချင်ယောင် ဆောင်ပြီး</text>
+            <text x="125" y="475" class="body">စိတ်ထဲမှာ ကိုယ် ပြန်ချေပမယ့်</text>
+            <text x="125" y="515" class="body">စကားကိုပဲ ကြိုစီနေခြင်း</text>
+            <rect x="125" y="610" width="375" height="145" rx="14" fill="#102a22" stroke="#22c55e" stroke-width="2"/>
+            <text x="150" y="655" class="tag" fill="#4ade80">FIX · THE 2-SECOND PAUSE</text>
+            <text x="150" y="696" class="body" fill="#bbf7d0">သူ စကားဆုံးမှ ၂ စက္ကန့် ငြိမ်ပြီး</text>
+            <text x="150" y="732" class="body" fill="#bbf7d0">အဓိကအချက်ကို အရင် ပြန်ချုပ်ပြ</text>
+          </g>
+          <g class="t2">
+            <rect x="578" y="215" width="445" height="585" rx="22" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2.5"/>
+            <text x="613" y="275" class="tag" fill="#fbbf24">TRAP 2 · PREMATURE FIXING</text>
+            <text x="613" y="330" class="h2" fill="#fde68a">မမေးဘဲ အကြံပေး ဖြေရှင်း</text>
+            <text x="613" y="395" class="body">လုပ်ဖော်ကိုင်ဖက်၊ မိတ်ဆွေက</text>
+            <text x="613" y="435" class="body">ရင်ဖွင့်ရုံ ပြောနေချိန်မှာ</text>
+            <text x="613" y="475" class="body">“အဲဒါ လွယ်ပါတယ်၊ ဒီလိုလုပ်”</text>
+            <text x="613" y="515" class="body">ဆိုပြီး ချက်ချင်း ဆရာလုပ်ခြင်း</text>
+            <rect x="613" y="610" width="375" height="145" rx="14" fill="#102a22" stroke="#22c55e" stroke-width="2"/>
+            <text x="638" y="655" class="tag" fill="#4ade80">FIX · HEARD OR HELPED?</text>
+            <text x="638" y="696" class="body" fill="#bbf7d0">“အခု ရင်ဖွင့်ချင်တာလား၊ အတူ</text>
+            <text x="638" y="732" class="body" fill="#bbf7d0">အဖြေရှာစေချင်တာလား” အရင်မေး</text>
+          </g>
+          <g class="t3">
+            <rect x="1065" y="215" width="445" height="585" rx="22" fill="#171936" stroke="#a78bfa" stroke-width="2.5"/>
+            <text x="1100" y="275" class="tag" fill="#c084fc">TRAP 3 · ONE-UPPING</text>
+            <text x="1100" y="330" class="h2" fill="#ddd6fe">ငါ့အကြောင်း ဖြတ်လုပြော</text>
+            <text x="1100" y="395" class="body">သူက ပင်ပန်းကြောင်း ပြောချိန်</text>
+            <text x="1100" y="435" class="body">“မင်းက တော်သေးတယ်၊ ငါဆို</text>
+            <text x="1100" y="475" class="body">မနေ့က ည ၂ နာရီထိ...” လို့</text>
+            <text x="1100" y="515" class="body">မီးမောင်းကို ကိုယ့်ဆီ လုယူခြင်း</text>
+            <rect x="1100" y="610" width="375" height="145" rx="14" fill="#102a22" stroke="#22c55e" stroke-width="2"/>
+            <text x="1125" y="655" class="tag" fill="#4ade80">FIX · KEEP THE SPOTLIGHT</text>
+            <text x="1125" y="696" class="body" fill="#bbf7d0">မီးမောင်းကို သူ့ဆီမှာပဲ ထားပြီး</text>
+            <text x="1125" y="732" class="body" fill="#bbf7d0">“အဲဒီအချိန် ဘယ်လိုခံစားရလဲ?” မေး</text>
+          </g>
+        </svg>
+
+    # Slide 5B: Myanmar High-Context Culture & Radical Candor
+    - id: s5-candor-1
+      contentType: html
+      name: "မြန်မာ့ High-Context ယဉ်ကျေးမှုနှင့် Radical Candor"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 21px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 19px system-ui,sans-serif;letter-spacing:1.4px}
+            @keyframes pulse{0%,100%{stroke-width:3}50%{stroke-width:5.5}}
+            .rc{animation:pulse 2.4s ease-in-out infinite}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="86" class="tag" fill="#38bdf8">KIM SCOTT · RADICAL CANDOR IN MYANMAR HIGH-CONTEXT CULTURE</text>
+          <text x="100" y="148" class="title">အားနာမှုနဲ့ ရိုင်းစိုင်းမှုကြား — “Kind is Clear” (ကြင်နာစွာ ပြတ်သားခြင်း)</text>
+          <line x1="250" y1="765" x2="1470" y2="765" stroke="#64748b" stroke-width="3"/>
+          <line x1="250" y1="210" x2="250" y2="765" stroke="#64748b" stroke-width="3"/>
+          <text x="860" y="828" text-anchor="middle" class="h2" fill="#fbbf24">CHALLENGE DIRECTLY (ပြတ်သားစွာ ထောက်ပြခြင်း) →</text>
+          <text x="165" y="485" text-anchor="middle" class="h2" fill="#4ade80" transform="rotate(-90 165 485)">CARE PERSONALLY (စိတ်ရင်းနဲ့ ဂရုစိုက်ခြင်း) →</text>
+          <rect x="285" y="220" width="560" height="248" rx="20" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2.5"/>
+          <text x="325" y="274" class="tag" fill="#fbbf24">RUINOUS EMPATHY (အားနာလွန်း ထောင်ချောက်)</text>
+          <text x="325" y="328" class="h2" fill="#fde68a">အားနာလို့ မပြောဘဲ နောက်ကွယ် စိတ်ဆိုး</text>
+          <text x="325" y="378" class="body">မြန်မာ့ High-Context မှာ အဖြစ်အများဆုံး!</text>
+          <text x="325" y="416" class="body">“ရပါတယ်” ပြုံးပြောပြီး ပြဿနာ ပိုကြီးသွားစေ</text>
+          <rect x="885" y="220" width="560" height="248" rx="20" fill="#0d281f" stroke="#22c55e" class="rc"/>
+          <text x="925" y="274" class="tag" fill="#4ade80">RADICAL CANDOR ★ (KIND IS CLEAR)</text>
+          <text x="925" y="328" class="h2" fill="#86efac">စိတ်ရင်းနဲ့ ဂရုစိုက် + ရှင်းလင်းစွာ ထောက်ပြ</text>
+          <text x="925" y="378" class="body">“မင်း တိုးတက်စေချင်လို့ ပွင့်ပွင့်လင်းလင်း</text>
+          <text x="925" y="416" class="body" fill="#bbf7d0">ပြောမယ် — ဒီအပိုင်းက ပြင်ဖို့ လိုနေတယ်”</text>
+          <rect x="285" y="492" width="560" height="248" rx="20" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+          <text x="325" y="546" class="tag" fill="#94a3b8">MANIPULATIVE INSINCERITY</text>
+          <text x="325" y="600" class="h2" fill="#cbd5e1">ရှေ့တစ်မျိုး နောက်ကွယ်တစ်မျိုး</text>
+          <text x="325" y="650" class="body">မျက်နှာချင်းဆိုင် ချီးကျူးပြီး နောက်ကွယ်မှာ</text>
+          <text x="325" y="688" class="body">အတင်းပြောခြင်း — ယုံကြည်မှု အမြန်ဆုံး ပျက်</text>
+          <rect x="885" y="492" width="560" height="248" rx="20" fill="#2a1215" stroke="#ef4444" stroke-width="2.5"/>
+          <text x="925" y="546" class="tag" fill="#f87171">OBNOXIOUS AGGRESSION</text>
+          <text x="925" y="600" class="h2" fill="#fca5a5">ဂရုမစိုက်ဘဲ ရင့်သီးစွာ တိုက်ခိုက်</text>
+          <text x="925" y="650" class="body">“ငါက ပွင့်လင်းတာ” လို့ ဆင်ခြေပေးပြီး</text>
+          <text x="925" y="688" class="body" fill="#fecaca">တစ်ဖက်သား ဂုဏ်သိက္ခာကို ထိခိုက်အောင် ပြော</text>
+        </svg>
+
+    # Slide 6: Daily 5-Rule Burmese Communication Playbook
+    - id: s6-playbook-1
+      contentType: html
+      name: "နေ့စဉ် အသုံးချ ဆက်ဆံရေး စည်းမျဉ်း ၅ ချက်"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 45px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 26px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 21px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 19px system-ui,sans-serif;letter-spacing:1.4px}
+            @keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+            .r{animation:fadeIn .5s ease-out both}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="84" class="tag" fill="#38bdf8">OPERATING SYSTEM · DAILY COMMUNICATION PLAYBOOK</text>
+          <text x="100" y="144" class="title">ဘဝနဲ့ အလုပ်ခွင်အတွက် နေ့စဉ် ဆက်ဆံရေး စည်းမျဉ်း ၅ ချက်</text>
+          <g class="r">
+            <rect x="100" y="195" width="675" height="190" rx="20" fill="#111c34" stroke="#38bdf8" stroke-width="2.5"/>
+            <text x="135" y="248" class="h2" fill="#38bdf8">၁။ 70 / 30 Listen-to-Talk Rule</text>
+            <text x="135" y="295" class="body">အရေးကြီးတဲ့ အစည်းအဝေးနဲ့ ညှိနှိုင်းမှုတွေမှာ</text>
+            <text x="135" y="335" class="body">၇၀% နားထောင်ပြီး ၃၀% ပဲ တိတိကျကျ ပြောပါ</text>
+          </g>
+          <g class="r">
+            <rect x="825" y="195" width="675" height="190" rx="20" fill="#171936" stroke="#a78bfa" stroke-width="2.5"/>
+            <text x="860" y="248" class="h2" fill="#c084fc">၂။ Label Emotions Before Logic</text>
+            <text x="860" y="295" class="body">ဒေါသ သို့မဟုတ် စိုးရိမ်စိတ် ပြင်းနေချိန် အကျိုးအကြောင်း မပြောနဲ့</text>
+            <text x="860" y="335" class="body">“စိတ်ရှုပ်နေပုံ ရတယ်...” လို့ ခံစားချက် အရင် ဖြေလျှော့ပါ</text>
+          </g>
+          <g class="r">
+            <rect x="100" y="415" width="675" height="190" rx="20" fill="#0d281f" stroke="#22c55e" stroke-width="2.5"/>
+            <text x="135" y="468" class="h2" fill="#4ade80">၃။ Sincere Praise vs Cheap Flattery</text>
+            <text x="135" y="515" class="body">“မင်း အရမ်းတော်တယ်” ဆိုတဲ့ ယေဘုယျ မြှောက်ပင့်မှုအစား</text>
+            <text x="135" y="555" class="body" fill="#bbf7d0">တိကျတဲ့ ကြိုးစားမှု + တကယ့် အကျိုးသက်ရောက်မှုကို ချီးကျူးပါ</text>
+          </g>
+          <g class="r">
+            <rect x="825" y="415" width="675" height="190" rx="20" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2.5"/>
+            <text x="860" y="468" class="h2" fill="#fbbf24">၄။ Swap “Why?” for “How / What?”</text>
+            <text x="860" y="515" class="body">“ဘာလို့ မှားတာလဲ?” က အပြစ်တင်သလို ခံစားရစေတယ်</text>
+            <text x="860" y="555" class="body" fill="#fde68a">“ဘယ်အပိုင်းက အခက်ဆုံးလဲ? ဘယ်လို ပြင်ကြမလဲ?” ပြောင်းမေးပါ</text>
+          </g>
+          <g class="r">
+            <rect x="100" y="635" width="1400" height="195" rx="22" fill="#13203b" stroke="#22c55e" stroke-width="3"/>
+            <text x="145" y="695" class="tag" fill="#4ade80">RULE 5 · THE CLOSEST CIRCLE TEST (အစစ်အမှန် စမ်းသပ်ချက်)</text>
+            <text x="145" y="748" class="h2" fill="#f8fafc">သူဌေးနဲ့ Client ရှေ့တင် ပြုံးချိုပြီး မိဘ၊ မိသားစုနဲ့ ဂျူနီယာတွေကို အော်ငေါက်ရင် အတုပဲ!</text>
+            <text x="145" y="794" class="body" fill="#86efac">အနီးကပ်ဆုံး လူတွေအပေါ် နေ့စဉ် လေ့ကျင့်ထားတဲ့ ကြင်နာမှုက ဘယ်အစည်းအဝေးခန်းထဲ ဝင်ဝင် သဘာဝကျကျ ပါသွားတယ်</text>
+          </g>
+        </svg>
+
+    # Slide 8: Recap & Bridge to Lesson 16
+    - id: s8-recap-1
+      contentType: html
+      name: "အနှစ်ချုပ်နှင့် Lesson 16 အဆက်"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 45px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 21px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 19px system-ui,sans-serif;letter-spacing:1.4px}
+            @keyframes glow{0%,100%{filter:drop-shadow(0 0 0 #38bdf8)}50%{filter:drop-shadow(0 0 14px rgba(56,189,248,.45))}}
+            .next{animation:glow 2.6s ease-in-out infinite}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="88" class="tag" fill="#38bdf8">LESSON 15 RECAP · YOUR COMMUNICATION OPERATING SYSTEM</text>
+          <text x="100" y="150" class="title">ထိရောက်သော ဆက်ဆံရေး စနစ် တစ်ခုလုံး အနှစ်ချုပ်</text>
+          <rect x="100" y="215" width="320" height="310" rx="20" fill="#111c34" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="260" y="275" text-anchor="middle" class="tag" fill="#38bdf8">1. FOUNDATION</text>
+          <text x="260" y="330" text-anchor="middle" class="h2">Warmth First</text>
+          <text x="260" y="388" text-anchor="middle" class="body">၉၀% အတွေးကြည်လင်မှု</text>
+          <text x="260" y="428" text-anchor="middle" class="body">နွေးထွေးမှု အရင်ပြမှ</text>
+          <text x="260" y="468" text-anchor="middle" class="body">တတ်ကျွမ်းမှုကို ယုံမယ်</text>
+          <rect x="460" y="215" width="320" height="310" rx="20" fill="#171936" stroke="#a78bfa" stroke-width="2.5"/>
+          <text x="620" y="275" text-anchor="middle" class="tag" fill="#c084fc">2. ENGINE</text>
+          <text x="620" y="330" text-anchor="middle" class="h2">Listen &amp; Label</text>
+          <text x="620" y="388" text-anchor="middle" class="body">Mirroring + Labeling</text>
+          <text x="620" y="428" text-anchor="middle" class="body">“That's right” ရအောင်</text>
+          <text x="620" y="468" text-anchor="middle" class="body">အရင် နားလည်ပေး</text>
+          <rect x="820" y="215" width="320" height="310" rx="20" fill="#0d281f" stroke="#22c55e" stroke-width="2.5"/>
+          <text x="980" y="275" text-anchor="middle" class="tag" fill="#4ade80">3. CLARITY</text>
+          <text x="980" y="330" text-anchor="middle" class="h2">OFNR + Candor</text>
+          <text x="980" y="388" text-anchor="middle" class="body">အဖြစ်အပျက် + ခံစားချက်</text>
+          <text x="980" y="428" text-anchor="middle" class="body">How/What မေးခွန်းနဲ့</text>
+          <text x="980" y="468" text-anchor="middle" class="body">Kind is Clear ကျင့်သုံး</text>
+          <rect x="1180" y="215" width="320" height="310" rx="20" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2.5"/>
+          <text x="1340" y="275" text-anchor="middle" class="tag" fill="#fbbf24">4. CHARACTER</text>
+          <text x="1340" y="330" text-anchor="middle" class="h2">Closest Circle</text>
+          <text x="1340" y="388" text-anchor="middle" class="body">တိကျတဲ့ ချီးကျူးမှုနဲ့</text>
+          <text x="1340" y="428" text-anchor="middle" class="body">မိသားစု၊ ဂျူနီယာအပေါ်</text>
+          <text x="1340" y="468" text-anchor="middle" class="body">စစ်မှန်တဲ့ ကြင်နာမှု</text>
+          <g class="next">
+            <rect x="100" y="590" width="1400" height="225" rx="24" fill="#13203b" stroke="#38bdf8" stroke-width="3"/>
+            <text x="150" y="655" class="tag" fill="#38bdf8">UP NEXT · LESSON 16 (MODULE 4.3)</text>
+            <text x="150" y="715" class="h2" fill="#f8fafc">Soft Skills, Presentations, Interviews &amp; Giver Networking</text>
+            <text x="150" y="770" class="body" fill="#bae6fd">ဒီနေ့ သင်ယူခဲ့တဲ့ Listening-First နဲ့ Warmth အခြေခံကို စင်မြင့်ပေါ်၊ အင်တာဗျူးခန်းနဲ့ ရေရှည် Networking ထဲ ဘယ်လို အသုံးချမလဲ</text>
+          </g>
+        </svg>
+
   whiteboardAssets:
-    - id: wb-title
-      kind: text
-      x: 270
-      y: 165
-      width: 780
-      height: 48
-      text: "Sincere Praise vs. Cheap Flattery"
-      fontSize: 36
-      strokeColor: "#1e1e1e"
-    - id: wb-bad
-      kind: rectangle
-      x: 275
-      y: 265
-      width: 365
-      height: 265
-      rounded: true
-      strokeColor: "#e03131"
-      strokeStyle: dashed
-    - id: wb-bad-h
-      kind: text
-      x: 290
-      y: 295
-      width: 335
-      height: 40
-      text: "Cheap Flattery"
-      fontSize: 30
-      strokeColor: "#e03131"
-      align: center
-    - id: wb-bad-1
-      kind: text
-      x: 290
-      y: 380
-      width: 335
-      height: 80
-      text: "Vague & fake:\nYou are so smart!"
-      fontSize: 28
-      strokeColor: "#1e1e1e"
-      align: center
-    - id: wb-arr
-      kind: freedraw
-      stroke: arrow-right
-      x: 652
-      y: 380
-      width: 56
-      height: 36
-      strokeColor: "#1971c2"
-    - id: wb-good
-      kind: rectangle
-      x: 720
-      y: 265
-      width: 365
-      height: 265
-      rounded: true
-      strokeColor: "#2f9e44"
-    - id: wb-good-h
-      kind: text
-      x: 735
-      y: 295
-      width: 335
-      height: 40
-      text: "Sincere Praise"
-      fontSize: 30
-      strokeColor: "#2f9e44"
-      align: center
-    - id: wb-good-1
-      kind: text
-      x: 735
-      y: 380
-      width: 335
-      height: 80
-      text: "Specific effort\n+ real impact"
-      fontSize: 28
-      strokeColor: "#2f9e44"
-      align: center
+    # Board 1 (Scene 3): The 4-Step Listening-First Communication Engine
+    - {
+        id: b1-title,
+        kind: text,
+        x: 260,
+        y: 158,
+        width: 820,
+        height: 46,
+        text: "Listening-First Communication Engine",
+        fontSize: 36,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: b1-s1,
+        kind: rectangle,
+        x: 265,
+        y: 230,
+        width: 375,
+        height: 130,
+        rounded: true,
+        strokeColor: "#1971c2",
+        backgroundColor: "#d0ebff",
+        fillStyle: hachure,
+      }
+    - {
+        id: b1-s1-t,
+        kind: text,
+        align: center,
+        x: 272,
+        y: 248,
+        width: 360,
+        height: 36,
+        text: "1. Listen to Understand",
+        fontSize: 28,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: b1-s1-s,
+        kind: text,
+        align: center,
+        x: 272,
+        y: 300,
+        width: 360,
+        height: 36,
+        text: "ပြန်ပြောဖို့ မစောင့်ဘဲ နားထောင်",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: b1-arr1,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 650,
+        y: 275,
+        width: 44,
+        height: 40,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: b1-s2,
+        kind: rectangle,
+        x: 705,
+        y: 230,
+        width: 375,
+        height: 130,
+        rounded: true,
+        strokeColor: "#6741d9",
+        backgroundColor: "#e5dbff",
+        fillStyle: hachure,
+      }
+    - {
+        id: b1-s2-t,
+        kind: text,
+        align: center,
+        x: 712,
+        y: 248,
+        width: 360,
+        height: 36,
+        text: "2. Mirror & Label",
+        fontSize: 28,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: b1-s2-s,
+        kind: text,
+        align: center,
+        x: 712,
+        y: 300,
+        width: 360,
+        height: 36,
+        text: "“စိတ်ပူနေပုံ ရတယ်” ခံစားချက်ဖော်",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: b1-arr2,
+        kind: freedraw,
+        stroke: arrow-down,
+        x: 872,
+        y: 372,
+        width: 40,
+        height: 44,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: b1-s3,
+        kind: rectangle,
+        x: 705,
+        y: 428,
+        width: 375,
+        height: 130,
+        rounded: true,
+        strokeColor: "#2f9e44",
+        backgroundColor: "#d3f9d8",
+        fillStyle: hachure,
+      }
+    - {
+        id: b1-s3-t,
+        kind: text,
+        align: center,
+        x: 712,
+        y: 446,
+        width: 360,
+        height: 36,
+        text: "3. “That's right” ရယူ",
+        fontSize: 28,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: b1-s3-s,
+        kind: text,
+        align: center,
+        x: 712,
+        y: 498,
+        width: 360,
+        height: 36,
+        text: "တကယ် နားလည်ခံရပြီလို့ ခံစားစေ",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: b1-arr3,
+        kind: freedraw,
+        stroke: arrow-left,
+        x: 650,
+        y: 473,
+        width: 44,
+        height: 40,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: b1-s4,
+        kind: rectangle,
+        x: 265,
+        y: 428,
+        width: 375,
+        height: 130,
+        rounded: true,
+        strokeColor: "#f08c00",
+        backgroundColor: "#fff3bf",
+        fillStyle: hachure,
+      }
+    - {
+        id: b1-s4-t,
+        kind: text,
+        align: center,
+        x: 272,
+        y: 446,
+        width: 360,
+        height: 36,
+        text: "4. OFNR + How/What",
+        fontSize: 28,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: b1-s4-s,
+        kind: text,
+        align: center,
+        x: 272,
+        y: 498,
+        width: 360,
+        height: 36,
+        text: "အဖြစ်အပျက်နဲ့ ဖြေရှင်းနည်း မေး",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: b1-note,
+        kind: text,
+        x: 265,
+        y: 586,
+        width: 815,
+        height: 38,
+        text: "အရင် နားလည်ပေးမှ နောက်မှ ကိုယ့်စကားကို လက်ခံမယ်!",
+        fontSize: 28,
+        strokeColor: "#1971c2",
+      }
+
+    # Board 2 (Scene 7): Worked 3-Option Burmese Office Conflict Quiz
+    - {
+        id: q-title,
+        kind: text,
+        x: 260,
+        y: 158,
+        width: 820,
+        height: 46,
+        text: "Quiz: Presentation မတိုင်ခင် ၁ ရက်အလို ဒေတာ မပြီးရင်?",
+        fontSize: 36,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: q-a,
+        kind: rectangle,
+        x: 270,
+        y: 235,
+        width: 790,
+        height: 76,
+        rounded: true,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: q-a-t,
+        kind: text,
+        x: 290,
+        y: 254,
+        width: 750,
+        height: 36,
+        text: "က) “မင်း အမြဲ အချိန်မလေးစားဘူး” ဆူပူမယ် (Blame)",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: q-b,
+        kind: rectangle,
+        x: 270,
+        y: 330,
+        width: 790,
+        height: 76,
+        rounded: true,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: q-b-t,
+        kind: text,
+        x: 290,
+        y: 349,
+        width: 750,
+        height: 36,
+        text: "ခ) “ရပါတယ်” ပြုံးပြောပြီး နောက်ကွယ် စိတ်ဆိုးမယ် (Passive)",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: q-c,
+        kind: rectangle,
+        x: 270,
+        y: 425,
+        width: 790,
+        height: 88,
+        rounded: true,
+        strokeColor: "#2f9e44",
+        backgroundColor: "#d3f9d8",
+        fillStyle: hachure,
+      }
+    - {
+        id: q-c-t,
+        kind: text,
+        x: 290,
+        y: 450,
+        width: 705,
+        height: 36,
+        text: "ဂ) ခံစားချက် Label လုပ်ပြီး ၅ နာရီ အမီ ဘယ်လိုကူရမလဲ မေးမယ်",
+        fontSize: 28,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: q-ok,
+        kind: freedraw,
+        stroke: check,
+        x: 1004,
+        y: 446,
+        width: 44,
+        height: 44,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: q-why,
+        kind: text,
+        x: 265,
+        y: 545,
+        width: 815,
+        height: 40,
+        text: "Tactical Empathy + OFNR Request = ယုံကြည်မှုနဲ့ အဖြေ နှစ်ခုလုံး ရ!",
+        fontSize: 28,
+        strokeColor: "#1971c2",
+      }
 
 build:
   voiceProfile: pocket-alba-v1
-  seed: 402
+  seed: 9115
 
 runtime:
   kind: webcontainer
@@ -266,166 +978,473 @@ runtime:
   environment: {}
 
 scenes:
-  - id: iceberg
-    chapter: စကားပြောနည်းလှည့်ကွက်ထက် အတွေးနှင့် ဘာသာစကား အခြေခံ
+  - id: hook
+    chapter: တူညီတဲ့ သတင်းဆိုး — ဘာကြောင့် ရလဒ် နှစ်မျိုး ဖြစ်တာလဲ
     narration: >-
-      [[mark:show-ice]] ဘာကြောင့် communication hack တွေ၊ ကျက်ထားတဲ့ sales line တွေ ပြောတဲ့အခါ လူတွေက
-      ချက်ချင်း သံသယဝင်သွားပြီး တချို့အေးဆေးတဲ့ လူတွေကျတော့ အခန်းထဲဝင်လာရုံနဲ့ လူတိုင်း လေးစားနွေးထွေးသွားရတာလဲ။
-      [[mark:pt-tip]] ဆက်ဆံရေးဟာ ရေခဲတောင်တစ်လုံးလိုပါပဲ။ အပေါ်ယံ ၁၀ ရာခိုင်နှုန်းက လေယူလေသိမ်းနဲ့
-      စကားပြောနည်းစနစ်တွေပါ။ အဲဒါတွေချည်း အားကိုးရင် ဟန်ဆောင်မှန်း ချက်ချင်း ပေါ်သွားပါတယ်။
-      [[mark:pt-base]] ရေအောက် ၉၀ ရာခိုင်နှုန်း အခြေခံကတော့ စာများများဖတ်ထားခြင်း၊ ဘာသာစကားစွမ်းရည်
-      ခိုင်မာခြင်းနဲ့ အတွေးကြည်လင်ခြင်း ဖြစ်ပါတယ်။ ကိုယ့်အတွေး ရှုပ်ထွေးပြီး ဝေါဟာရ နည်းနေရင်
-      ဘယ်စကားပြောနည်းစနစ်ကမှ မကယ်နိုင်ပါဘူး။
+      [[mark:h-open]] မင်္ဂလာပါ ခင်ဗျာ။ အရင် သင်ခန်းစာ ၁၄ မှာ People Skills က ကိုယ့်ရဲ့ Luck Surface Area ကို
+      ဘယ်လို အဆပေါင်းများစွာ ချဲ့ထွင်ပေးလဲ ကြည့်ခဲ့ကြပါပြီ။ ဒီနေ့ သင်ခန်းစာ ၁၅ မှာတော့ အဲဒီ ဆက်ဆံရေး
+      စွမ်းအားရဲ့ နှလုံးသားဖြစ်တဲ့ ထိရောက်သော ပြောဆိုဆက်ဆံရေး — Depth, Warmth and Listening First အကြောင်းကို
+      အခြေခံကနေ နက်နက်ရှိုင်းရှိုင်း လေ့လာကြပါမယ်။
+      [[mark:h-pm1]] အရင်ဆုံး ရန်ကုန်က ကုမ္ပဏီတစ်ခုထဲက တကယ့် အဖြစ်အပျက်တစ်ခုကို မြင်ယောင်ကြည့်ပါ။ Project Manager
+      နှစ်ယောက်ဖြစ်တဲ့ ကိုအောင်နဲ့ မသီတာဟာ တူညီတဲ့ သတင်းဆိုးတစ်ခုကို ကိုယ့်အဖွဲ့သားတွေဆီ ပြောရမယ့် အခြေအနေနဲ့
+      ကြုံရပါတယ်။ Client အတွက် ပေးရမယ့် အလုပ်က ရက်နောက်ကျနေပါပြီ။ ကိုအောင်က အစည်းအဝေးခန်းထဲ ဝင်ဝင်ချင်း
+      မင်းတို့ ဘာလို့ အမြဲတမ်း နောက်ကျနေတာလဲ၊ အချိန်မလေးစားဘူးလား လို့ ချက်ချင်း အပြစ်တင်လိုက်ပါတယ်။
+      [[mark:h-pm1-res]] ဘာဖြစ်သွားလဲ။ အခန်းထဲက အသင်းသားတွေ ချက်ချင်း ခံစစ်ဝင်သွားပြီး တိတ်ဆိတ်သွားကြတယ်။
+      စိတ်ထဲမှာ နာကြည်းသွားပြီး အချင်းချင်း အပြစ်ပုံချကြတယ်။ နောက်တစ်ခါ ပြဿနာဖြစ်ရင်လည်း ကိုအောင့်ကို ကြိုမပြောဘဲ
+      ဖုံးကွယ်ထားကြတော့တယ်။
+      [[mark:h-pm2]] အခု မသီတာကို ကြည့်ပါ။ တူညီတဲ့ ရက်နောက်ကျမှုပါပဲ။ ဒါပေမဲ့ မသီတာက အရင်ဆုံး ဒီအပတ်ထဲ
+      အလုပ်တွေ ပိပြီး ဖိအားများနေပုံ ရတယ်နော်၊ ဘယ်အပိုင်းမှာ အခက်ခဲဆုံး ဖြစ်နေလဲ အရင် ပြောပြပါဦး လို့
+      အေးအေးဆေးဆေး နားထောင်ပေးလိုက်ပါတယ်။ ပြီးမှ Client ရက်ချိန်း အမီ နှစ်ဖက်လုံး အဆင်ပြေအောင် ဘယ်လို
+      ခွဲလုပ်ကြမလဲ လို့ အတူ အဖြေရှာပါတယ်။
+      [[mark:h-pm2-res]] ရလဒ်က လုံးဝ ပြောင်းပြန်ပါ။ အသင်းသားတွေက အခက်အခဲ အမှန်ကို ဖွင့်ပြောလာပြီး
+      သောကြာနေ့ အမီ ပြီးအောင် ကိုယ်တိုင် တာဝန်ယူ ကြိုးစားပေးကြပါတယ်။ ဒီဖြစ်ရပ်က အရေးကြီးဆုံး အမှန်တရားကို
+      ပြနေပါတယ်။ ထိရောက်တဲ့ ဆက်ဆံရေးဆိုတာ စကားချောအောင် ပြောတတ်တာ၊ ငြင်းခုံနိုင်တာ မဟုတ်ပါဘူး။
+      တစ်ဖက်သားက ငါ့ကို တကယ် နားလည်ပေးတယ်လို့ ခံစားရအောင် လုပ်နိုင်ခြင်း ဖြစ်ပါတယ်။
+      [[mark:h-ice]] ဒါကို နားလည်ဖို့ ဆက်ဆံရေး ရေခဲတောင်ကို ကြည့်ကြည့်ပါ။ လူအများစုက အပေါ်ယံ ၁၀ ရာခိုင်နှုန်း
+      ဖြစ်တဲ့ လေယူလေသိမ်း၊ body language နဲ့ ကျက်ထားတဲ့ sales line တွေကိုပဲ လိုက်ရှာနေကြတယ်။ အဲဒီ လှည့်ကွက်တွေချည်း
+      သုံးရင် တစ်ဖက်သားက အတုအယောင်မှန်း ချက်ချင်း ခံစားသိရှိပြီး သံသယ ဝင်သွားတတ်ပါတယ်။
+      [[mark:h-base]] တကယ့် စွမ်းအား ၉၀ ရာခိုင်နှုန်းက ရေအောက် အခြေခံမှာ ရှိပါတယ်။ စာများများဖတ်ထားလို့
+      အတွေးကြည်လင်ခြင်း၊ ဘာသာစကားစွမ်းရည် ခိုင်မာခြင်း၊ တကယ် နားထောင်တတ်ခြင်းနဲ့ စိတ်ရင်းမှန်ခြင်း ဖြစ်ပါတယ်။
+      အတွေးရှင်းပြီး စိတ်ရင်းမှန်သူရဲ့ ရိုးရှင်းတဲ့ စကားတစ်ခွန်းဟာ ဘယ်လှည့်ကွက်ထက်မဆို အဆပေါင်းများစွာ
+      ပိုထိရောက်ပါတယ်။
     sources:
       - {
           title: "Dale Carnegie — How to Win Friends and Influence People (1936)",
           url: "https://www.dalecarnegie.com/en/resources/how-to-win-friends-and-influence-people",
         }
     actions:
-      - { id: show-ice, type: slide.show, at: { mark: show-ice }, slideId: iceberg-1 }
-      - { id: pt-tip, type: slide.point, at: { mark: pt-tip }, target: { x: 0.68, y: 0.34 } }
-      - { id: pt-base, type: slide.point, at: { mark: pt-base }, target: { x: 0.68, y: 0.62 } }
+      - { id: show-s1a, type: slide.show, at: { mark: h-open, offsetMs: -400 }, slideId: s1-hook-1 }
+      - { id: pt-s1a-pm1, type: slide.point, at: { mark: h-pm1 }, target: { x: 0.27, y: 0.43 } }
+      - {
+          id: pt-s1a-pm1r,
+          type: slide.point,
+          at: { mark: h-pm1-res },
+          target: { x: 0.27, y: 0.67 },
+        }
+      - { id: pt-s1a-pm2, type: slide.point, at: { mark: h-pm2 }, target: { x: 0.73, y: 0.43 } }
+      - {
+          id: pt-s1a-pm2r,
+          type: slide.point,
+          at: { mark: h-pm2-res },
+          target: { x: 0.50, y: 0.90 },
+        }
+      - { id: show-s1b, type: slide.show, at: { mark: h-ice }, slideId: s1-hook-2 }
+      - { id: pt-s1b-tip, type: slide.point, at: { mark: h-ice }, target: { x: 0.68, y: 0.34 } }
+      - { id: pt-s1b-base, type: slide.point, at: { mark: h-base }, target: { x: 0.68, y: 0.68 } }
 
-  - id: pillars
-    chapter: နားထောင်တတ်မှုနှင့် ကြင်နာမှု မဏ္ဍိုင် ၄ ခု
+  - id: origin-science
+    chapter: ဆက်ဆံရေး သိပ္ပံနှင့် ဂန္ထဝင် မဏ္ဍိုင်ကြီး ၄ ခု
     narration: >-
-      [[mark:show-pil]] ၁၉၃၆ ခုနှစ် Dale Carnegie ကနေ ခေတ်သစ် FBI ညှိနှိုင်းရေးမှူး Chris Voss နဲ့
-      Marshall Rosenberg အထိ ဆက်ဆံရေးပညာရှင် အားလုံး တညီတညွတ်တည်း ပြောတဲ့ မဏ္ဍိုင် လေးခု ရှိပါတယ်။
-      [[mark:pt-l1]] ပထမ၊ Good Listener First — ပြန်ပြောဖို့ စောင့်နားထောင်တာ မဟုတ်ဘဲ တစ်ဖက်သားကို
-      တကယ် နားလည်ဖို့ ဂရုတစိုက် နားထောင်ပါ။ [[mark:pt-l2]] ဒုတိယ၊ Sincere Appreciation — မြှောက်ပင့်တာ
-      မဟုတ်ဘဲ သူ့ကြိုးစားမှုကို စိတ်ရင်းနဲ့ ချီးကျူးပါ။ [[mark:pt-l3]] တတိယ၊ ပြုံးရွှင်တဲ့ မျက်နှာ၊
-      နာမည်မှတ်မိခြင်းနဲ့ အပေးအယူမမျှော်ဘဲ ကူညီတတ်မှုပါ။ [[mark:pt-l4]] စတုတ္ထ၊ လူပုဂ္ဂိုလ်ကို
-      အပြစ်မတင်ဘဲ အဖြစ်အပျက်နဲ့ လိုအပ်ချက်ကိုသာ ရှင်းရှင်းလင်းလင်း ပြောဆိုတဲ့ Nonviolent Communication
-      ဖြစ်ပါတယ်။
+      [[mark:sc-open]] အခု ဘာကြောင့် နားထောင်မှုနဲ့ နွေးထွေးမှုက စကားတတ်ခြင်းထက် ပိုအစွမ်းထက်နေရတာလဲ ဆိုတာကို
+      စိတ်ပညာ သိပ္ပံနဲ့ ဂန္ထဝင် ပညာရှင်ကြီးတွေရဲ့ သုတေသနတွေနဲ့ ကြည့်ကြရအောင်ပါ။
+      [[mark:sc-cuddy]] ပထမဆုံး ဟားဗတ်နဲ့ ပရင်စတန် တက္ကသိုလ်က စိတ်ပညာရှင် Susan Fiske၊ Amy Cuddy နဲ့
+      Peter Glick တို့ရဲ့ နာမည်ကျော် Warmth and Competence သုတေသနကို ကြည့်ပါ။ လူတစ်ယောက်နဲ့ စတွေ့တဲ့
+      စက္ကန့်ပိုင်းအတွင်းမှာ ကျွန်တော်တို့ ဦးနှောက်က မေးခွန်း နှစ်ခုကို အလိုအလျောက် စစ်ဆေးပါတယ်။
+      [[mark:sc-warmth]] ပထမမေးခွန်းက ဒီလူ ငါ့အပေါ် စေတနာ ရှိရဲ့လား၊ စိတ်ချရရဲ့လား ဆိုတဲ့ Warmth ပါ။
+      ဒုတိယမေးခွန်းက ဒီလူ ဘယ်လောက် တော်သလဲ ဆိုတဲ့ Competence ပါ။ အံ့ဩစရာကောင်းတာက ဦးနှောက်ဟာ
+      Warmth ကို အမြဲ အရင်ဆုံး စစ်ဆေးပါတယ်။
+      [[mark:sc-threat]] အကယ်၍ ကိုယ်က အရမ်းတော်နေပေမဲ့ Warmth မပြနိုင်ရင် ညာဘက်အောက် အကွက်ထဲ ရောက်သွားပါတယ်။
+      လူတွေက ဒီလူ တော်တော့ တော်တယ်၊ ဒါပေမဲ့ ငါ့ကို အသုံးချမှာလား ဆိုပြီး သံသယနဲ့ မနာလိုမှုပဲ ဖြစ်လာပါတယ်။
+      Warmth ကို အရင် တည်ဆောက်ပြီးမှ Competence ကို ပြနိုင်မှသာ ညာဘက်အပေါ် အကွက်ဖြစ်တဲ့ စစ်မှန်တဲ့ လေးစားမှုနဲ့
+      ဩဇာကို ရရှိတာပါ။
+      [[mark:sc-3p]] ဒီ Warmth နဲ့ ယုံကြည်မှုကို လက်တွေ့ ဘယ်လို တည်ဆောက်မလဲ ဆိုတာကို ခေတ်အဆက်ဆက်
+      ပညာရှင်ကြီး ၃ ဦးက စနစ်တကျ ဖော်ထုတ်ခဲ့ကြပါတယ်။
+      [[mark:sc-carnegie]] ပထမ ပညာရှင်က ၁၉၃၆ ခုနှစ်မှာ How to Win Friends and Influence People စာအုပ်ကို
+      ရေးခဲ့တဲ့ Dale Carnegie ပါ။ သူ့ရဲ့ အဓိက စည်းမျဉ်းတွေက တစ်ဖက်သားအပေါ် စိတ်ရင်းနဲ့ စူးစမ်းလိုစိတ် ထားပါ၊
+      သူ့နာမည်ကို မှတ်မိအောင် ခေါ်ပါ၊ ကိုယ်လိုချင်တာ မပြောခင် သူ စိတ်ဝင်စားရာကနေ စပြောပါ၊ ပြီးတော့ မင်းမှားတယ်
+      လို့ Ego ကို တိုက်ရိုက် မထိပါးပါနဲ့ ဆိုတာပါ။ ငြင်းခုံလို့ အနိုင်ရလိုက်တာဟာ တစ်ဖက်သားရဲ့ စိတ်ကို
+      ဘယ်တော့မှ ပြောင်းလဲမပေးနိုင်ပါဘူး။
+      [[mark:sc-voss]] ဒုတိယ ပညာရှင်က FBI ရဲ့ အကြီးတန်း ဓားစာခံ ညှိနှိုင်းရေးမှူးဟောင်း Chris Voss ပါ။
+      သူ့ရဲ့ Never Split the Difference စာအုပ်မှာ Tactical Empathy ဆိုတဲ့ နည်းဗျူဟာကို သင်ပေးပါတယ်။
+      တစ်ဖက်သား ပြောတဲ့ နောက်ဆုံး စကား ၁ လုံးကနေ ၃ လုံးကို မေးခွန်းလေသံနဲ့ ပြန်ထပ်ပေးတဲ့ Mirroring၊
+      စိတ်ပူနေပုံ ရတယ် လို့ ခံစားချက်ကို အမည်တပ်ပေးတဲ့ Labeling နဲ့ ဘာလို့လဲ အစား ဘယ်လို၊ ဘာတွေ ဆိုတဲ့
+      Calibrated Question တွေကို သုံးပါတယ်။
+      [[mark:sc-voss2]] Chris Voss ရဲ့ အကျော်ကြားဆုံး ထိုးထွင်းမြင်မှုက You're right နဲ့ That's right
+      ကွာခြားချက်ပါ။ လူတစ်ယောက်က မင်းပြောတာ မှန်ပါတယ် လို့ ပြောတာဟာ မင်း စကားမြန်မြန်ရပ်အောင် ပြီးပြီးရော
+      သဘောတူလိုက်တာ ဖြစ်တတ်ပါတယ်။ တကယ် အလုပ်ဖြစ်တာက ဟုတ်တယ်၊ ငါ့ခံစားချက်ကို အတိအကျ နားလည်သွားပြီ ဆိုတဲ့
+      That's right အခိုက်အတန့်ကို ရအောင် ဖန်တီးနိုင်ခြင်းပါ။
+      [[mark:sc-rosenberg]] တတိယ ပညာရှင်က စိတ်ပညာရှင် Marshall Rosenberg ပါ။ သူ့ရဲ့ Nonviolent Communication
+      စနစ်ကတော့ O F N R — Observation, Feeling, Need, Request အဆင့် ၄ ဆင့်နဲ့ အဖြစ်အပျက် အမှန်ကို
+      ပုဂ္ဂိုလ်ရေး အပြစ်တင်မှုကနေ ခွဲထုတ်ပြီး ရှင်းရှင်းလင်းလင်း ပြောဆိုနည်း ဖြစ်ပါတယ်။
     sources:
       - {
-          title: "Chris Voss — Never Split the Difference (Harper Business)",
+          title: "Amy Cuddy — Warmth and Competence (Stereotype Content Model, Fiske et al.)",
+          url: "https://pubmed.ncbi.nlm.nih.gov/12051578/",
+        }
+      - {
+          title: "Chris Voss — Never Split the Difference (Black Swan Group)",
           url: "https://www.blackswanltd.com/never-split-the-difference",
         }
       - {
-          title: "Marshall Rosenberg — Nonviolent Communication (PuddleDancer Press)",
+          title: "Marshall Rosenberg — Center for Nonviolent Communication",
           url: "https://www.cnvc.org/",
         }
     actions:
-      - { id: show-pil, type: slide.show, at: { mark: show-pil }, slideId: pillars-1 }
-      - { id: pt-l1, type: slide.point, at: { mark: pt-l1 }, target: { x: 0.27, y: 0.34 } }
-      - { id: pt-l2, type: slide.point, at: { mark: pt-l2 }, target: { x: 0.73, y: 0.34 } }
-      - { id: pt-l3, type: slide.point, at: { mark: pt-l3 }, target: { x: 0.27, y: 0.69 } }
-      - { id: pt-l4, type: slide.point, at: { mark: pt-l4 }, target: { x: 0.73, y: 0.69 } }
+      - { id: show-s2a, type: slide.show, at: { mark: sc-open }, slideId: s2-science-1 }
+      - { id: pt-s2a-axes, type: slide.point, at: { mark: sc-cuddy }, target: { x: 0.50, y: 0.88 } }
+      - {
+          id: pt-s2a-best,
+          type: slide.point,
+          at: { mark: sc-warmth },
+          target: { x: 0.73, y: 0.38 },
+        }
+      - {
+          id: pt-s2a-threat,
+          type: slide.point,
+          at: { mark: sc-threat },
+          target: { x: 0.73, y: 0.68 },
+        }
+      - { id: show-s2b, type: slide.show, at: { mark: sc-3p }, slideId: s2-science-2 }
+      - {
+          id: pt-s2b-car,
+          type: slide.point,
+          at: { mark: sc-carnegie },
+          target: { x: 0.20, y: 0.56 },
+        }
+      - { id: pt-s2b-vos, type: slide.point, at: { mark: sc-voss }, target: { x: 0.50, y: 0.56 } }
+      - { id: pt-s2b-vos2, type: slide.point, at: { mark: sc-voss2 }, target: { x: 0.50, y: 0.78 } }
+      - {
+          id: pt-s2b-ros,
+          type: slide.point,
+          at: { mark: sc-rosenberg },
+          target: { x: 0.80, y: 0.56 },
+        }
 
-  - id: home
-    chapter: အနီးကပ်ဆုံး လူတွေအပေါ် ကြင်နာမှု စမ်းသပ်ချက်
+  - id: listening-engine
+    chapter: Listening-First Communication Engine
     narration: >-
-      [[mark:show-home]] မြန်မာ့လူမှုပတ်ဝန်းကျင်နဲ့ မိသားစုတွေမှာ အထူးသတိထားရမယ့် အချက်တစ်ခု ရှိပါတယ်။
-      [[mark:pt-perf]] တချို့လူတွေက သူဌေးနဲ့ client ရှေ့မှာ ပြုံးချိုယဉ်ကျေးနေပြီး အိမ်ပြန်ရောက်ရင်
-      မိဘ၊ မောင်နှမ၊ ဂျူနီယာတွေကို စိတ်တိုအော်ငေါက်တတ်ကြပါတယ်။ အဲဒါ ဆက်ဆံရေး ကောင်းတာ မဟုတ်ဘဲ
-      အကျိုးအမြတ်ကြည့် ဟန်ဆောင်နေတာပါ။ [[mark:pt-auth]] စစ်မှန်တဲ့ ကြင်နာမှုကို ကိုယ့်အနားမှာ
-      အမြဲရှိနေတဲ့ မိသားစုနဲ့ လုပ်ဖော်ကိုင်ဖက်တွေဆီကနေ စတင်လေ့ကျင့်ပါ။ အိမ်မှာ တကယ် ကြင်နာတတ်သူရဲ့
-      နွေးထွေးမှုက ဘယ်အစည်းအဝေးခန်းထဲ ဝင်ဝင် သဘာဝကျကျ ပါသွားပါလိမ့်မယ်။
+      [[mark:le-open]] အခု ဒီပညာရှင်ကြီးတွေရဲ့ အနှစ်သာရအားလုံးကို ပေါင်းစည်းပြီး လက်တွေ့ နေ့စဉ် သုံးနိုင်မယ့်
+      Listening-First Communication Engine ကို whiteboard ပေါ်မှာ တစ်ဆင့်ချင်း ဆွဲကြည့်ကြရအောင်ပါ။
+      [[mark:le-s1]] အဆင့် ၁ — Listen to Understand ပါ။ တစ်ဖက်သား စကားပြောနေချိန်မှာ ငါ ဘာပြန်ချေပမလဲ လို့
+      စောင့်နားထောင်တာ မဟုတ်ဘဲ၊ သူ့မျက်လုံးထဲကနေ ကမ္ဘာကြီးကို ဘယ်လို မြင်နေသလဲ ဆိုတာကို တကယ် နားလည်ဖို့
+      အပြည့်အဝ အာရုံစိုက် နားထောင်ပါ။
+      [[mark:le-s2]] အဆင့် ၂ — Mirror and Label ပါ။ သူ ပြောတဲ့ အဓိက စကားလုံး ၁ လုံးကနေ ၃ လုံးကို
+      ညင်ညင်သာသာ ပြန်ထပ်ပေးပြီး၊ သူ့စိတ်ထဲက ခံစားချက်ကို စိတ်ပူနေပုံ ရတယ်၊ ဖိအားများနေပုံ ရတယ် လို့
+      Label တပ်ပေးလိုက်ပါ။ ခံစားချက်ကို အမည်တပ်ပေးလိုက်တဲ့အခါ ဦးနှောက်ထဲက ဒေါသနဲ့ စိုးရိမ်စိတ် ချက်ချင်း
+      လျော့ကျသွားကြောင်း အာရုံကြောသိပ္ပံက သက်သေပြထားပါတယ်။
+      [[mark:le-s3]] အဆင့် ၃ — That's right ချိတ်ဆက်မှု ရယူခြင်း ပါ။ ကိုယ်က သူ့အခြေအနေနဲ့ ခံစားချက်ကို
+      အတိအကျ ပြန်ချုပ်ပြလိုက်တဲ့အခါ တစ်ဖက်သားက ဟုတ်တယ်၊ အတိအကျပဲ၊ ငါပြောချင်တာ အဲဒါပဲ လို့ ပြန်ပြောလာပါလိမ့်မယ်။
+      အဲဒီ အခိုက်အတန့် ရောက်မှသာ သူ့ရဲ့ ကာကွယ်စိတ် တံခါးကြီး ပွင့်သွားတာပါ။
+      [[mark:le-s4]] အဆင့် ၄ — OFNR နဲ့ Calibrated Question ပါ။ တံခါးပွင့်သွားပြီ ဆိုမှ ကိုယ့်ဘက်က
+      အဖြစ်အပျက်၊ ခံစားချက်၊ လိုအပ်ချက်ကို OFNR အတိုင်း ရှင်းရှင်းလင်းလင်း ပြောပြီး၊ ဘယ်လို ဖြေရှင်းကြမလဲ
+      ဆိုတဲ့ How သို့မဟုတ် What မေးခွန်းနဲ့ ပူးပေါင်းဆောင်ရွက်မှုကို ဖိတ်ခေါ်လိုက်ပါ။
+      [[mark:le-note]] ဒီ အဆင့် ၄ ဆင့်ရဲ့ အဓိက ဥပဒေသက တစ်ကြောင်းတည်းပါ။ အရင် နားလည်ပေးမှ နောက်မှ
+      ကိုယ့်စကားကို လက်ခံမယ်။
+      [[mark:le-pt]] လူအများစုက အဆင့် ၁၊ ၂၊ ၃ ကို ကျော်ပြီး အဆင့် ၄ ကနေ တန်းစပြောမိလို့ ဘယ်လောက် မှန်တဲ့
+      စကားပဲ ပြောပြော ငြင်းပယ်ခံရတာ ဖြစ်ပါတယ်။ အဆင့်အတိုင်း သွားကြည့်လိုက်ရင် ဆက်ဆံရေးတိုင်း အံ့ဩစရာကောင်းလောက်အောင်
+      ပြေလည်သွားပါလိမ့်မယ်။
     sources:
       - {
-          title: "Dale Carnegie — Fundamental Techniques in Handling People",
-          url: "https://www.dalecarnegie.com/en/resources/how-to-win-friends-and-influence-people",
+          title: "Affect Labeling Reduces Amygdala Response (Lieberman et al., UCLA, 2007)",
+          url: "https://pubmed.ncbi.nlm.nih.gov/17576282/",
         }
     actions:
-      - { id: show-home, type: slide.show, at: { mark: show-home }, slideId: home-1 }
-      - { id: pt-perf, type: slide.point, at: { mark: pt-perf }, target: { x: 0.26, y: 0.39 } }
-      - { id: pt-auth, type: slide.point, at: { mark: pt-auth }, target: { x: 0.74, y: 0.39 } }
+      - { id: close-s2b, type: slide.close, at: { mark: le-open } }
+      - {
+          id: wb1-open,
+          type: whiteboard.apply,
+          at: { mark: le-open },
+          open: true,
+          upsertIds: [b1-title],
+          drawMs: 800,
+        }
+      - {
+          id: wb1-s1,
+          type: whiteboard.apply,
+          at: { mark: le-s1 },
+          upsertIds: [b1-s1, b1-s1-t, b1-s1-s],
+          drawMs: 1200,
+        }
+      - {
+          id: wb1-s2,
+          type: whiteboard.apply,
+          at: { mark: le-s2 },
+          upsertIds: [b1-arr1, b1-s2, b1-s2-t, b1-s2-s],
+          drawMs: 1300,
+        }
+      - {
+          id: wb1-s3,
+          type: whiteboard.apply,
+          at: { mark: le-s3 },
+          upsertIds: [b1-arr2, b1-s3, b1-s3-t, b1-s3-s],
+          drawMs: 1300,
+        }
+      - {
+          id: wb1-s4,
+          type: whiteboard.apply,
+          at: { mark: le-s4 },
+          upsertIds: [b1-arr3, b1-s4, b1-s4-t, b1-s4-s],
+          drawMs: 1300,
+        }
+      - {
+          id: wb1-note,
+          type: whiteboard.apply,
+          at: { mark: le-note },
+          upsertIds: [b1-note],
+          drawMs: 900,
+        }
+      - { id: wb1-pt-s3, type: whiteboard.point, at: { mark: le-pt }, target: { assetId: b1-s3 } }
 
-  - id: praise
-    chapter: စစ်မှန်သော ချီးကျူးမှုနှင့် မြှောက်ပင့်မှု ကွာခြားချက်
+  - id: worked-examples
+    chapter: လက်တွေ့ စကားဝိုင်း နှိုင်းယှဉ်ချက် Before & After
     narration: >-
-      [[mark:close-slide]] စစ်မှန်တဲ့ ချီးကျူးမှုနဲ့ မြှောက်ပင့်မှု ဘယ်လိုကွာလဲ whiteboard ပေါ်မှာ
-      ကြည့်ရအောင်။ [[mark:draw-bad]] ဘယ်ဘက်က Cheap Flattery ပါ — မင်းက အရမ်းတော်တာပဲလို့ အကြောင်းအရင်း
-      မပါဘဲ ယေဘုယျ ပြောလိုက်တာမျိုးပါ။ [[mark:draw-good]] ညာဘက်ကတော့ Sincere Praise ပါ — သူ့ရဲ့
-      တိကျတဲ့ ကြိုးစားမှုနဲ့ အဲဒီကြိုးစားမှုက ဘယ်လိုအကျိုးသက်ရောက်မှု ရှိခဲ့လဲဆိုတာ ထည့်ပြောပေးတာပါ။
-      အဲဒီလို တိကျတဲ့ ချီးကျူးစကားတစ်ခွန်းက လူတစ်ယောက်ရဲ့ တစ်နေ့လုံးကို အားအင်ပြည့်သွားစေနိုင်ပါတယ်။
+      [[mark:we-open]] အခု သီအိုရီသက်သက် မဟုတ်ဘဲ ရန်ကုန် အလုပ်ခွင်နဲ့ Client ညှိနှိုင်းမှုတွေမှာ တကယ် သုံးလို့ရမယ့်
+      Before and After စကားဝိုင်း နှစ်ခုကို အသေးစိတ် ခွဲခြမ်းစိတ်ဖြာကြည့်ရအောင်ပါ။
+      [[mark:we-o]] ပထမဆုံး OFNR ကို တိတိကျကျ ခွဲတတ်ဖို့ ကြည့်ပါ။ အဆင့် ၁ Observation မှာ ကင်မရာ ရိုက်ထားသလို
+      မျက်မြင်အချက်အလက်ကိုပဲ ပြောရပါတယ်။ မင်းက တာဝန်မဲ့တယ် ဆိုတာ အကဲဖြတ်ချက်ပါ။ အစီရင်ခံစာက ၂ ရက် နောက်ကျပြီး
+      ရောက်လာတယ် ဆိုတာကမှ အဖြစ်အပျက် အစစ်ပါ။
+      [[mark:we-fn]] အဆင့် ၂ Feeling မှာ မင်း ငါ့ကို ဂရုမစိုက်ဘူး လို့ စွပ်စွဲမယ့်အစား Client launch အတွက် ငါ
+      စိုးရိမ်မိတယ် လို့ ကိုယ့်ခံစားချက် အစစ်ကို ပြောပါ။ အဆင့် ၃ Need မှာ ငါတို့ အဖွဲ့ရဲ့ ယုံကြည်စိတ်ချရမှုက
+      နှစ်ဖက်လုံးအတွက် အရေးကြီးတယ် လို့ ဘုံရည်မှန်းချက်ကို ချိတ်ဆက်ပေးပါ။
+      [[mark:we-r]] အဆင့် ၄ Request မှာတော့ သောကြာနေ့ အမီ နှစ်ဖက်လုံး အဆင်ပြေအောင် handoff ကို ဘယ်လို
+      စီစဉ်ကြရင် ကောင်းမလဲ လို့ Chris Voss ရဲ့ Calibrated Question နဲ့ ပေါင်းလိုက်ပါ။
+      [[mark:we-ex1-bad]] အခု လက်တွေ့ ဥပမာ ၁ — လုပ်ဖော်ကိုင်ဖက်က Deadline ၂ ရက် နောက်ကျသွားတဲ့အခါ ဘယ်ဘက်က
+      Toxic Blame ကို ကြည့်ပါ။ မင်း အမြဲတမ်း Deadline နောက်ကျနေတာပဲ၊ ဘာလို့ အချိန်မလေးစားရတာလဲ၊ ငါ့အပိုင်းပါ
+      အကုန် ပျက်ကုန်ပြီ လို့ ပြောလိုက်ရင် အမြဲတမ်း ဆိုတဲ့ စကားက သူ့ Ego ကို တိုက်ခိုက်ပြီး၊ ဘာလို့လဲ ဆိုတဲ့
+      မေးခွန်းက ဆင်ခြေပေးဖို့ပဲ တွန်းအားပေးလိုက်ပါတယ်။
+      [[mark:we-ex1-good]] ညာဘက်က OFNR နဲ့ Voss မေးခွန်းကို ကြည့်ပါ။ အစီရင်ခံစာ ၂ ရက် နောက်ကျတာ တွေ့ရတယ်၊
+      Client launch အတွက် စိုးရိမ်မိတယ်၊ ငါတို့ နှစ်ဖက်လုံး သောကြာနေ့ အမီ ပြီးချင်တယ် — handoff ကို ဘယ်လို
+      စီစဉ်ကြရင် အဆင်ပြေမလဲ။ ဒီစကားမှာ ပျော့ညံ့မှု တစ်စက်မှ မပါပါဘူး။ ပြဿနာကို ပြတ်ပြတ်သားသား ထောက်ပြထားပြီး၊
+      တစ်ဖက်သားကို ခံစစ်သမား မဟုတ်ဘဲ အတူ အဖြေရှာသူ ဖြစ်သွားအောင် ခေါ်သွားတာပါ။
+      [[mark:we-ex2-bad]] အခု လက်တွေ့ ဥပမာ ၂ — Freelancer သို့မဟုတ် Agency တစ်ခုကို Client က ၄၀ ရာခိုင်နှုန်း
+      လျှော့ပေးမှ အပ်မယ် လို့ ဖိအားပေးလာတဲ့ အခြေအနေပါ။ ဘယ်ဘက်လို မဖြစ်နိုင်ပါဘူး၊ ကျွန်တော်တို့ ဈေးက
+      တန်ဖိုးနဲ့ ထိုက်တန်တယ်၊ လုံးဝ လုပ်မပေးနိုင်ဘူး လို့ ချက်ချင်း ငြင်းလိုက်ရင် Zero-Sum တင်းမာမှု ဖြစ်ပြီး
+      Client ဆုံးရှုံးသွားနိုင်ပါတယ်။
+      [[mark:we-ex2-good]] ညာဘက်က Chris Voss နည်းကို ကြည့်ပါ။ အရင်ဆုံး ၄၀ ရာခိုင်နှုန်း လျှော့ချင်တယ် ဆိုပြီး
+      ညင်ညင်သာသာ Mirror လုပ်ပါ။ ပြီးရင် ဒီသုံးလပတ် Budget တော်တော် ကျပ်နေပုံ ရပါတယ် လို့ Label တပ်ပေးပါ။
+      Client က ဟုတ်တယ်၊ အထက်က Budget ဖြတ်ထားလို့ပါ လို့ ဖွင့်ပြောလာတဲ့အခါကျမှ အရည်အသွေး မကျဘဲ Phase 1 နဲ့
+      Phase 2 ခွဲလုပ်ပေးရင် ဘယ်လိုလဲ လို့ Calibrated How မေးခွန်း မေးလိုက်ပါ။ ကိုယ့်ဈေးနှုန်း တန်ဖိုးလည်း
+      မကျဘဲ Client ရဲ့ ယုံကြည်မှုကိုပါ ရရှိသွားပါလိမ့်မယ်။
+    sources:
+      - {
+          title: "Marshall Rosenberg — Nonviolent Communication: A Language of Life",
+          url: "https://www.cnvc.org/learn/what-is-nvc",
+        }
+      - {
+          title: "Chris Voss — Calibrated Questions & Tactical Empathy",
+          url: "https://www.blackswanltd.com/our-team/chris-voss",
+        }
+    actions:
+      - { id: wb1-close, type: whiteboard.apply, at: { mark: we-open }, open: false }
+      - { id: show-s4a, type: slide.show, at: { mark: we-open }, slideId: s4-ofnr-1 }
+      - { id: pt-s4a-o, type: slide.point, at: { mark: we-o }, target: { x: 0.50, y: 0.30 } }
+      - { id: pt-s4a-fn, type: slide.point, at: { mark: we-fn }, target: { x: 0.50, y: 0.58 } }
+      - { id: pt-s4a-r, type: slide.point, at: { mark: we-r }, target: { x: 0.50, y: 0.85 } }
+      - { id: show-s4b, type: slide.show, at: { mark: we-ex1-bad }, slideId: s4-example-1 }
+      - {
+          id: pt-s4b-bad,
+          type: slide.point,
+          at: { mark: we-ex1-bad },
+          target: { x: 0.27, y: 0.48 },
+        }
+      - {
+          id: pt-s4b-good,
+          type: slide.point,
+          at: { mark: we-ex1-good },
+          target: { x: 0.73, y: 0.48 },
+        }
+      - { id: show-s4c, type: slide.show, at: { mark: we-ex2-bad }, slideId: s4-example-2 }
+      - {
+          id: pt-s4c-bad,
+          type: slide.point,
+          at: { mark: we-ex2-bad },
+          target: { x: 0.27, y: 0.48 },
+        }
+      - {
+          id: pt-s4c-good,
+          type: slide.point,
+          at: { mark: we-ex2-good },
+          target: { x: 0.73, y: 0.48 },
+        }
+
+  - id: deep-mechanics
+    chapter: နားထောင်မှု ထောင်ချောက် ၃ ခုနှင့် Radical Candor
+    narration: >-
+      [[mark:dm-open]] အခု ဉာဏ်ကောင်းပြီး စေတနာရှိတဲ့ လူတော်တွေတောင် နေ့စဉ် ကျတတ်တဲ့ နားထောင်မှု ထောင်ချောက်
+      ၃ ခုကို ကြည့်ကြရအောင်ပါ။ ကိုယ်တိုင်ရော ဒီ ၃ ခုထဲက ဘယ်တစ်ခုကို မသိလိုက်ဘဲ လုပ်မိနေသလဲ စစ်ကြည့်ပါ။
+      [[mark:dm-t1]] ထောင်ချောက် ၁ — Waiting to Talk ပါ။ တစ်ဖက်သား စကားပြောနေတုန်း ခေါင်းညိတ်နေပေမဲ့
+      စိတ်ထဲမှာ သူ စကားရပ်တာနဲ့ ငါ ဘာပြန်ပြောမလဲ ဆိုတာကိုပဲ ကြိုစီနေတာပါ။ ဖြေရှင်းနည်းက ရိုးရှင်းပါတယ်။
+      သူ စကားဆုံးသွားရင် ချက်ချင်း ပြန်မပြောဘဲ ၂ စက္ကန့် ငြိမ်လိုက်ပြီး သူ့အဓိကအချက်ကို အရင် ပြန်ချုပ်ပြပါ။
+      [[mark:dm-t2]] ထောင်ချောက် ၂ — Premature Fixing ခေါ်တဲ့ မမေးဘဲ အကြံပေးဖြေရှင်းခြင်း ပါ။ လူတော်တွေ
+      အဖြစ်အများဆုံးပါပဲ။ သူငယ်ချင်း ဒါမှမဟုတ် လုပ်ဖော်ကိုင်ဖက်က စိတ်ညစ်လို့ ရင်ဖွင့်ရုံ ပြောနေချိန်မှာ
+      အဲဒါ လွယ်ပါတယ်၊ ဒီလိုလုပ်လိုက် ဆိုပြီး ချက်ချင်း ဆရာဝင်လုပ်မိတာပါ။ ဖြေရှင်းနည်းက အခု ရင်ဖွင့်ချင်ရုံလား၊
+      အတူ အဖြေရှာစေချင်တာလား လို့ အရင် မေးလိုက်ပါ။
+      [[mark:dm-t3]] ထောင်ချောက် ၃ — One-Upping ပါ။ တစ်ဖက်သားက ဒီနေ့ အလုပ်ပင်ပန်းလိုက်တာ လို့ ပြောချိန်မှာ
+      မင်းက တော်သေးတယ်၊ ငါဆို မနေ့က ည ၂ နာရီအထိ လုပ်ရတာ ဆိုပြီး စကားဝိုင်းရဲ့ မီးမောင်းကို ကိုယ့်ဆီ
+      ဖြတ်လုလိုက်တာပါ။ စိတ်ရင်းက ကိုယ်ချင်းစာပြချင်တာ ဖြစ်နိုင်ပေမဲ့ တစ်ဖက်သားကတော့ ငါ့ခံစားချက်ကို
+      အသေးအဖွဲ လုပ်လိုက်ပြီ လို့ ခံစားသွားရပါတယ်။ မီးမောင်းကို သူ့ဆီမှာပဲ ထားပေးပါ။
+      [[mark:dm-candor]] နောက်ထပ် မြန်မာ့လူမှုပတ်ဝန်းကျင်အတွက် အထူးအရေးကြီးတဲ့ အပိုင်းက High-Context ယဉ်ကျေးမှုနဲ့
+      Kim Scott ရဲ့ Radical Candor ပါ။ မြန်မာ့ယဉ်ကျေးမှုမှာ မျက်နှာပျက်မှာ စိုးတာ၊ အားနာတာတွေ များတဲ့အတွက်
+      ဘယ်ဘက်အပေါ် အကွက်ဖြစ်တဲ့ Ruinous Empathy ထောင်ချောက်ထဲ ကျတတ်ပါတယ်။
+      [[mark:dm-ruin]] အားနာလို့ ရှေ့မှာ ရပါတယ်၊ ကိစ္စမရှိပါဘူး လို့ ပြုံးပြောလိုက်ပြီး နောက်ကွယ်ကျမှ
+      စိတ်ဆိုးနေတာ၊ အတင်းပြောတာ၊ ဒါမှမဟုတ် အလုပ်ပျက်မှ ပေါက်ကွဲတာမျိုးပါ။ အဲဒါဟာ တကယ့် ကြင်နာမှု မဟုတ်ပါဘူး။
+      တစ်ဖက်သားကို ပြင်ဆင်ခွင့် မပေးဘဲ နစ်နာအောင် လုပ်နေတာ ဖြစ်ပါတယ်။
+      [[mark:dm-agg]] တစ်ဖက်မှာလည်း ညာဘက်အောက် အကွက်ဖြစ်တဲ့ Obnoxious Aggression — ငါက ပွင့်လင်းတာ လို့
+      ဆင်ခြေပေးပြီး စိတ်ရင်း ဂရုစိုက်မှု မပါဘဲ ရင့်သီးစွာ တိုက်ခိုက်တာကိုလည်း ရှောင်ရပါမယ်။
+      [[mark:dm-rc]] အကောင်းဆုံး လမ်းကြောင်းက ညာဘက်အပေါ် အကွက်ဖြစ်တဲ့ Radical Candor ပါ။ စိတ်ရင်းနဲ့
+      ဂရုစိုက်မှု Care Personally နဲ့ ပြတ်သားစွာ ထောက်ပြမှု Challenge Directly နှစ်ခုလုံးကို တွဲသုံးတာပါ။
+      Kind is Clear — တကယ့် ကြင်နာမှုဆိုတာ ဝေ့ဝိုက်နေတာ မဟုတ်ဘဲ၊ ယဉ်ကျေးနွေးထွေးစွာနဲ့ ရှင်းရှင်းလင်းလင်း
+      ပြတ်သားစွာ ပြောဆိုပေးခြင်းပဲ ဖြစ်ပါတယ်။
+    sources:
+      - {
+          title: "Kim Scott — Radical Candor: Be a Kick-Ass Boss Without Losing Your Humanity",
+          url: "https://www.radicalcandor.com/",
+        }
+      - {
+          title: "Erin Meyer — The Culture Map (High-Context vs Low-Context Communication)",
+          url: "https://erinmeyer.com/books/the-culture-map/",
+        }
+    actions:
+      - { id: show-s5a, type: slide.show, at: { mark: dm-open }, slideId: s5-traps-1 }
+      - { id: pt-s5a-t1, type: slide.point, at: { mark: dm-t1 }, target: { x: 0.20, y: 0.56 } }
+      - { id: pt-s5a-t2, type: slide.point, at: { mark: dm-t2 }, target: { x: 0.50, y: 0.56 } }
+      - { id: pt-s5a-t3, type: slide.point, at: { mark: dm-t3 }, target: { x: 0.80, y: 0.56 } }
+      - { id: show-s5b, type: slide.show, at: { mark: dm-candor }, slideId: s5-candor-1 }
+      - { id: pt-s5b-ruin, type: slide.point, at: { mark: dm-ruin }, target: { x: 0.35, y: 0.38 } }
+      - { id: pt-s5b-agg, type: slide.point, at: { mark: dm-agg }, target: { x: 0.73, y: 0.68 } }
+      - { id: pt-s5b-rc, type: slide.point, at: { mark: dm-rc }, target: { x: 0.73, y: 0.38 } }
+
+  - id: playbook
+    chapter: နေ့စဉ် အသုံးချ ဆက်ဆံရေး စည်းမျဉ်း ၅ ချက်
+    narration: >-
+      [[mark:pb-open]] အခု ဒီသဘောတရားတွေ အားလုံးကို မနက်ဖြန်ကစပြီး လက်တွေ့ အသုံးချနိုင်မယ့် နေ့စဉ်
+      ဆက်ဆံရေး စည်းမျဉ်း ၅ ချက်ကို ကြည့်ကြရအောင်ပါ။
+      [[mark:pb-r1]] စည်းမျဉ်း ၁ — 70 30 Listen-to-Talk Rule ပါ။ အရေးကြီးတဲ့ အစည်းအဝေး၊ Client တွေ့ဆုံပွဲနဲ့
+      ညှိနှိုင်းမှုတွေမှာ အချိန် ၇၀ ရာခိုင်နှုန်းကို နားထောင်ပြီး ၃၀ ရာခိုင်နှုန်းပဲ တိတိကျကျ ပြောပါ။
+      နားထောင်နိုင်လေလေ ကိုယ်ပြောလိုက်တဲ့ ၃၀ ရာခိုင်နှုန်းက အလေးချိန် ပိုစီးလေလေပါပဲ။
+      [[mark:pb-r2]] စည်းမျဉ်း ၂ — Label Emotions Before Logic ပါ။ တစ်ဖက်သားက ဒေါသထွက်နေချိန်၊ စိတ်ရှုပ်နေချိန်မှာ
+      အကျိုးအကြောင်း ဘယ်လောက် ရှင်းပြပြ ဦးနှောက်ထဲ မဝင်ပါဘူး။ ခံစားချက်ကို အရင် Label တပ် ဖြေလျှော့ပေးပြီးမှ
+      အချက်အလက်ကို ပြောပါ။
+      [[mark:pb-r3]] စည်းမျဉ်း ၃ — Sincere Praise versus Cheap Flattery ပါ။ မင်း အရမ်းတော်တာပဲ လို့
+      အကြောင်းအရင်း မပါဘဲ ယေဘုယျ မြှောက်ပင့်တာက ဟန်ဆောင်မှန်း သိသာပါတယ်။ စစ်မှန်တဲ့ ချီးကျူးမှုဆိုတာ
+      မနေ့က Client slide ထဲက ဒေတာဇယားကို ရှင်းအောင် ပြန်ဆွဲပေးလို့ အစည်းအဝေး အမြန် ပြီးသွားတယ်၊ ကျေးဇူးပဲ
+      ဆိုတဲ့ တိကျတဲ့ ကြိုးစားမှုနဲ့ အကျိုးသက်ရောက်မှုကို တွဲပြောပေးတာပါ။
+      [[mark:pb-r4]] စည်းမျဉ်း ၄ — Why အစား How နဲ့ What ပြောင်းမေးပါ။ ဘာလို့ မှားတာလဲ ဆိုတဲ့ မေးခွန်းက
+      တရားခံ စစ်သလို ခံစားရစေပါတယ်။ ဘယ်အပိုင်းက အခက်ဆုံး ဖြစ်နေလဲ၊ နောက်တစ်ခါ မဖြစ်အောင် ဘယ်လို ပြင်ကြမလဲ
+      လို့ ပြောင်းမေးလိုက်ပါ။
+      [[mark:pb-r5]] နောက်ဆုံး စည်းမျဉ်း ၅ — The Closest Circle Test ပါ။ တချို့လူတွေက သူဌေးနဲ့ Client ရှေ့မှာ
+      အရမ်း ယဉ်ကျေးပြုံးချိုနေပြီး အိမ်ပြန်ရောက်ရင် မိဘ၊ မောင်နှမ၊ အိမ်ထောင်ဖက်နဲ့ ဂျူနီယာတွေကို စိတ်တိုအော်ငေါက်တတ်ကြပါတယ်။
+      အဲဒါ ဆက်ဆံရေး ကောင်းတာ မဟုတ်ဘဲ အကျိုးအမြတ်ကြည့် ဟန်ဆောင်နေတာပါ။ အနီးကပ်ဆုံး လူတွေအပေါ် နေ့စဉ်
+      လေ့ကျင့်ထားတဲ့ စစ်မှန်တဲ့ ကြင်နာမှုကသာ ဘယ်အစည်းအဝေးခန်းထဲ ဝင်ဝင် သဘာဝကျကျ ပါသွားမှာ ဖြစ်ပါတယ်။
     sources:
       - {
           title: "Dale Carnegie — Give Honest and Sincere Appreciation",
           url: "https://www.dalecarnegie.com/en/resources/how-to-win-friends-and-influence-people",
         }
     actions:
-      - { id: close-slide, type: slide.close, at: { mark: close-slide } }
-      - id: draw-bad
-        type: whiteboard.apply
-        at: { mark: draw-bad }
-        open: true
-        upsertIds: [wb-title, wb-bad, wb-bad-h, wb-bad-1]
-        drawMs: 1500
-      - id: draw-good
-        type: whiteboard.apply
-        at: { mark: draw-good }
-        upsertIds: [wb-arr, wb-good, wb-good-h, wb-good-1]
-        drawMs: 1500
-      - {
-          id: pt-good,
-          type: whiteboard.point,
-          at: { afterAction: draw-good },
-          target: { assetId: wb-good-1 },
-        }
+      - { id: show-s6, type: slide.show, at: { mark: pb-open }, slideId: s6-playbook-1 }
+      - { id: pt-s6-r1, type: slide.point, at: { mark: pb-r1 }, target: { x: 0.27, y: 0.32 } }
+      - { id: pt-s6-r2, type: slide.point, at: { mark: pb-r2 }, target: { x: 0.73, y: 0.32 } }
+      - { id: pt-s6-r3, type: slide.point, at: { mark: pb-r3 }, target: { x: 0.27, y: 0.56 } }
+      - { id: pt-s6-r4, type: slide.point, at: { mark: pb-r4 }, target: { x: 0.73, y: 0.56 } }
+      - { id: pt-s6-r5, type: slide.point, at: { mark: pb-r5 }, target: { x: 0.50, y: 0.81 } }
 
-  - id: practice
-    chapter: Listen First နှင့် Sincere Compliment လေ့ကျင့်ခန်း
+  - id: quiz
+    chapter: လက်တွေ့ ဆုံးဖြတ်ချက် Quiz
     narration: >-
-      [[mark:open-nb]] အခု notebook ထဲမှာ ဒီ lesson ရဲ့ အဓိကအချက် သုံးချက်နဲ့ နေ့စဉ် လက်တွေ့လေ့ကျင့်ခန်းကို
-      ထည့်သွင်းလိုက်ပါမယ်။ [[mark:type-nb]] မှတ်ထားရမယ့် အချက် သုံးချက်က ပထမ၊ စကားပြောကောင်းဖို့
-      လှည့်ကွက်တွေထက် စာဖတ်ခြင်းနဲ့ ဘာသာစကားစွမ်းရည်ကို အရင်ခိုင်မာအောင် တည်ဆောက်ပါ။ ဒုတိယ၊
-      ပြန်ပြောဖို့ မစောင့်ဘဲ နားလည်ဖို့ အရင်နားထောင်ပါ။ တတိယ၊ မိသားစုနဲ့ အနီးကပ်ဆုံးလူတွေဆီကစပြီး
-      ကြင်နာမှုနဲ့ စစ်မှန်တဲ့ ချီးကျူးမှုကို ကျင့်သုံးပါ။ [[mark:sel-ex]] ဒီနေရာမှာ pause လုပ်ပြီး
-      ဒီနေ့ စကားပြောမယ့် လူတစ်ယောက်အတွက် Listen First စည်းမျဉ်းနဲ့ တိကျတဲ့ ချီးကျူးစကား တစ်ကြောင်းကို
-      ကြိုတင်ရေးမှတ်ကြည့်ပါ။ အဲဒီနောက် အလုပ်ခွင်၊ presentation နဲ့ interview တွေမှာ ဘယ်လိုအသုံးချမလဲဆိုတာ
-      နောက် lesson 4.3 Soft Skills နဲ့ Networking မှာ ဆက်လေ့လာကြပါမယ်။
+      [[mark:q-open]] အခု လက်တွေ့ Quiz တစ်ခုနဲ့ ကိုယ့်ရဲ့ ဆက်ဆံရေး ဆုံးဖြတ်ချက်ကို စမ်းကြည့်ရအောင်ပါ။
+      မနက်ဖြန် မနက် အရေးကြီးတဲ့ Client presentation ရှိနေပါတယ်။ ဒါပေမဲ့ ဒီနေ့ နေ့လယ်မှာ လုပ်ဖော်ကိုင်ဖက်က
+      သူ့အပိုင်း ဒေတာတွေ မပြီးသေးဘူးလို့ လာပြောတယ်။ ကိုယ် ဘယ်လို တုံ့ပြန်မလဲ။
+      [[mark:q-ab]] ရွေးချယ်စရာ သုံးခု ရှိပါတယ်။ က — မင်း အမြဲတမ်း အချိန်မလေးစားဘူး၊ ငါ့အလုပ်ပါ ပျက်ကုန်ပြီ
+      လို့ ဆူပူအပြစ်တင်မယ်။ ခ — အားနာလို့ ရပါတယ်၊ ကိစ္စမရှိဘူး လို့ ပြုံးပြောပြီး နောက်ကွယ်ကျမှ စိတ်ဆိုးကာ
+      တစ်ယောက်တည်း ညလုံးပေါက် လုပ်မယ်။
+      [[mark:q-c]] ဂ — ဒေတာတွေ များပြီး ဖိအားများနေပုံ ရတယ်နော် လို့ ခံစားချက် Label လုပ်ပေးပြီး၊ မနက်ဖြန်
+      Client presentation အတွက် ဒီနေ့ ညနေ ၅ နာရီ အမီ ပြီးအောင် ဘယ်အပိုင်းကို ငါ ကူပေးရမလဲ လို့ OFNR နဲ့
+      Calibrated Question မေးမယ်။ ခဏ စဉ်းစားကြည့်ပါ။ ဘယ်အဖြေက အကောင်းဆုံးလဲ။
+      [[mark:q-ans]] အဖြေမှန်က ဂ ပါ။ က ကို ရွေးရင် Blame ဖြစ်လို့ တစ်ဖက်သား ခံစစ်ဝင်သွားပြီး ယုံကြည်မှုပါ
+      ပျက်ကာ အလုပ်လည်း ပိုနှေးသွားပါမယ်။ ခ ကို ရွေးရင် Ruinous Empathy နဲ့ Passive-Aggressive ဖြစ်ပြီး
+      ပြဿနာ မပြေလည်တဲ့အပြင် ဆက်ဆံရေးကို တိတ်တဆိတ် အဆိပ်ခတ်သလို ဖြစ်သွားပါမယ်။
+      [[mark:q-why]] ဂ ကို ရွေးလိုက်ခြင်းအားဖြင့် Tactical Empathy နဲ့ OFNR Request ကို တွဲသုံးလိုက်တာ ဖြစ်လို့
+      လုပ်ဖော်ကိုင်ဖက်ရဲ့ ယုံကြည်မှုကိုလည်း ရသလို ညနေ ၅ နာရီ အမီ Presentation ဒေတာကိုလည်း အတူ ပြီးစီးအောင်
+      ဖြေရှင်းနိုင်သွားပါတယ်။
     sources:
       - {
-          title: "Life, Learning & Career Mastery Course Outline — Lesson 4.2",
-          url: "https://github.com/channyeintun/next-editor",
+          title: "Chris Voss & Marshall Rosenberg — Applied Workplace Conflict Resolution",
+          url: "https://www.blackswanltd.com/never-split-the-difference",
         }
     actions:
-      - { id: close-wb, type: whiteboard.apply, at: { mark: open-nb }, open: false }
+      - { id: close-s6, type: slide.close, at: { mark: q-open } }
       - {
-          id: open-nb,
-          type: workspace.openFile,
-          at: { afterAction: close-wb },
-          path: notebook/15-effective-communication.md,
+          id: wb2-open,
+          type: whiteboard.apply,
+          at: { mark: q-open },
+          open: true,
+          clear: true,
+          upsertIds: [q-title],
+          drawMs: 800,
         }
-      - id: type-nb
-        type: editor.type
-        at: { mark: type-nb }
-        target:
-          {
-            file: notebook/15-effective-communication.md,
-            after: "## My Listen-First Communication Practice\n",
-            occurrence: 1,
-          }
-        text: |
+      - {
+          id: wb2-ab,
+          type: whiteboard.apply,
+          at: { mark: q-ab },
+          upsertIds: [q-a, q-a-t, q-b, q-b-t],
+          drawMs: 1400,
+        }
+      - {
+          id: wb2-c,
+          type: whiteboard.apply,
+          at: { mark: q-c },
+          upsertIds: [q-c, q-c-t],
+          drawMs: 1100,
+        }
+      - { id: wb2-ans, type: whiteboard.apply, at: { mark: q-ans }, upsertIds: [q-ok], drawMs: 700 }
+      - {
+          id: wb2-why,
+          type: whiteboard.apply,
+          at: { mark: q-why },
+          upsertIds: [q-why],
+          drawMs: 1000,
+        }
 
-          ### 3 Key Takeaways
-          1. Build reading, clear thinking, and language depth before speaking techniques.
-          2. Practice Listen First, Speak Last with genuine curiosity and tactical empathy.
-          3. Start kindness and sincere, specific appreciation with the people closest to you.
-
-          ### Today's Communication Practice (Pause & Fill In)
-          - **One conversation today where I will listen first without interrupting:** 
-          - **One specific, sincere compliment I will give (effort + why it mattered):** 
-          - **One family member or junior teammate I will speak to with extra patience today:** 
-        cadence: line-by-line
+  - id: recap-practice
+    chapter: အနှစ်ချုပ်၊ ၁၅ မိနစ် လေ့ကျင့်ခန်းနှင့် Lesson 16 အဆက်
+    narration: >-
+      [[mark:rc-open]] ကဲ၊ ဒီနေ့ သင်ခန်းစာ တစ်ခုလုံးကို ပြန်ချုပ်ကြည့်ရအောင်ပါ။ ထိရောက်သော ပြောဆိုဆက်ဆံရေး
+      စနစ်မှာ မဏ္ဍိုင် ၄ ခု ချိတ်ဆက်နေပါတယ်။
+      [[mark:rc-12]] ပထမ၊ Warmth First နဲ့ ၉၀ ရာခိုင်နှုန်း အတွေးကြည်လင်မှု အခြေခံကို တည်ဆောက်ပါ။ ဒုတိယ၊
+      ပြန်ပြောဖို့ မစောင့်ဘဲ Mirroring နဲ့ Labeling သုံးကာ That's right ရအောင် အရင် နားလည်ပေးပါ။
+      [[mark:rc-34]] တတိယ၊ OFNR နဲ့ Radical Candor သုံးပြီး အားနာလွန်းတာနဲ့ ရင့်သီးတာ နှစ်ခုလုံးကို ရှောင်ကာ
+      Kind is Clear ကျင့်သုံးပါ။ စတုတ္ထ၊ တိကျတဲ့ ချီးကျူးမှုနဲ့ အနီးကပ်ဆုံး မိသားစု၊ ဂျူနီယာတွေအပေါ်
+      စစ်မှန်တဲ့ ကြင်နာမှုကို နေ့စဉ် လေ့ကျင့်ပါ။
+      [[mark:ex-open]] အခု မှတ်စုဖိုင် notes.md ထဲက ၁၅ မိနစ် လက်တွေ့ လေ့ကျင့်ခန်းကို ဖွင့်ကြည့်ပါ။
+      မကြာသေးခင်က အဆင်မပြေခဲ့တဲ့ သို့မဟုတ် ပြောရခက်နေတဲ့ စကားဝိုင်း တစ်ခုကို ရွေးပြီး၊ လက်တွေ့ ပြန်ရေးကြည့်မယ့်
+      Template လေး ထည့်ပေးလိုက်ပါမယ်။
+      [[mark:ex-type]] ဒီနေရာမှာ pause လုပ်ပြီး ကိုယ် ပြောချင်နေတဲ့ အပြစ်တင်စကား ဒါမှမဟုတ် အားနာစကားကို
+      OFNR နဲ့ How/What မေးခွန်းအဖြစ် ပြန်ရေးကြည့်ပါ။ ပြီးရင် ဒီနေ့ တွေ့မယ့် လူတစ်ယောက်အတွက် 70 30
+      နားထောင်မှုနဲ့ တိကျတဲ့ Sincere Praise တစ်ကြောင်းကိုပါ တစ်ခါတည်း ချရေးထားလိုက်ပါ။
+      [[mark:rc-end]] မှတ်ထားရမယ့် တစ်ကြောင်းတည်းသော အနှစ်သာရက — လူတွေဟာ ကိုယ် ဘယ်လောက် တော်မှန်း မသိခင်
+      ကိုယ် ဘယ်လောက် ဂရုစိုက်ပြီး နားလည်ပေးသလဲ ဆိုတာကိုပဲ အရင် ခံစားကြည့်ကြတာပါ။ နောက် သင်ခန်းစာ ၁၆
+      Soft Skills, Presentations, Interviews and Giver Networking မှာတော့ ဒီ Listening-First နဲ့ Warmth
+      အခြေခံကို စင်မြင့်ပေါ်၊ အင်တာဗျူးခန်းနဲ့ ရေရှည် Networking ထဲ ဘယ်လို အသုံးချမလဲ ဆက်လေ့လာကြပါမယ်။
+      ကျေးဇူးတင်ပါတယ် ခင်ဗျာ။
+    sources:
+      - {
+          title: "Life, Learning & Career Mastery — Lesson 15 Practice",
+          url: "https://nexteditor.dev",
+        }
+    actions:
+      - { id: wb2-close, type: whiteboard.apply, at: { mark: rc-open }, open: false }
+      - { id: show-s8, type: slide.show, at: { mark: rc-open }, slideId: s8-recap-1 }
+      - { id: pt-s8-12, type: slide.point, at: { mark: rc-12 }, target: { x: 0.30, y: 0.42 } }
+      - { id: pt-s8-34, type: slide.point, at: { mark: rc-34 }, target: { x: 0.72, y: 0.42 } }
+      - { id: close-s8, type: slide.close, at: { mark: ex-open } }
+      - { id: open-notes, type: workspace.openFile, at: { mark: ex-open }, path: notes.md }
       - id: sel-ex
         type: editor.select
-        at: { mark: sel-ex }
+        at: { mark: ex-open }
         target:
-          {
-            file: notebook/15-effective-communication.md,
-            text: "### Today's Communication Practice (Pause & Fill In)\n- **One conversation today where I will listen first without interrupting:** ",
-            occurrence: 1,
-          }
-      - {
-          id: expect-nb,
-          type: expect.file,
-          at: { afterAction: type-nb },
-          path: notebook/15-effective-communication.md,
-          contains: "### Today's Communication Practice",
-        }
+          file: notes.md
+          text: "## 4. ၁၅ မိနစ် လက်တွေ့ လေ့ကျင့်ခန်း (Real Conversation Rewrite & Listening Audit)"
+          occurrence: 1
+      - id: type-ex
+        type: editor.type
+        at: { mark: ex-type }
+        target:
+          file: notes.md
+          after: "- ဒီနေ့ တွေ့မယ့် လူတစ်ယောက်အတွက် 70/30 Listen-First နဲ့ တိကျတဲ့ Sincere Praise ၁ ကြောင်း ပြင်ဆင်ပါ။\n"
+          occurrence: 1
+        text: "\n### My Conversation Rewrite & Listening Audit (Fill In)\n- **Difficult conversation I am rewriting:** \n- **Old reaction (Blame / Passive):** \n- **New OFNR + Voss How/What script:** \n- **Today's 70/30 Listen-First person & trap I will avoid:** \n- **One specific Sincere Praise (effort + real impact) I will give today:** \n"
+        cadence: line-by-line
 
 checks:
   - { type: timing.p95Ms, max: 300 }
