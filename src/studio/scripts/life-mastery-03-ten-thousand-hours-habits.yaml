@@ -1,0 +1,518 @@
+# Life, Learning & Career Mastery — Lesson 1.3 (Burmese)
+# Module 1: The Art of Learning & Mastery
+# Topic: 10,000 Hours, Patterns & Habits
+# Anchor books: Outliers; Peak; The First 20 Hours; Atomic Habits
+schemaVersion: 1
+
+lesson:
+  slug: life-mastery-03-ten-thousand-hours-habits
+  title: "Life & Career 03: နာရီ ၁၀,၀၀၀ စည်းမျဉ်း၊ Pattern များနှင့် အလေ့အကျင့်"
+  locale: my-MM
+  workspace:
+    lessonType: javascript
+    name: Life & Career Mastery
+    entryFilePath: notebook/03-ten-thousand-hours-habits.md
+    sidebarStartsCollapsed: true
+    files:
+      README.md: |
+        # ဘဝ၊ အသိပညာနှင့် အသက်မွေးဝမ်းကျောင်းဆိုင်ရာ လက်တွေ့လမ်းညွှန်
+
+        ## Module 1 — Lesson 1.3
+        - **Lesson 1.3**: နာရီ ၁၀,၀၀၀ စည်းမျဉ်း၊ Pattern များနှင့် အလေ့အကျင့် (`notebook/03-ten-thousand-hours-habits.md`)
+        - Anchor Books: *Outliers*, *Peak*, *The First 20 Hours*, *Atomic Habits*
+      notebook/03-ten-thousand-hours-habits.md: |+
+        # Lesson 1.3 — 10,000 Hours, Patterns & Atomic Habits
+
+        ## Core Principle
+        > "You do not rise to the level of your goals. You fall to the level of your systems."
+        > — James Clear
+
+        ## My 20-Hour & Identity Habit Plan
+      package.json: |
+        {
+          "name": "life-career-mastery",
+          "private": true,
+          "version": "1.0.0",
+          "scripts": {
+            "dev": "echo concept lesson: nothing to run"
+          }
+        }
+  slides:
+    - id: hook-1
+      contentType: html
+      name: "10 Years vs 1 Year Repeated 10 Times"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+        <style>
+          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
+          .mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+          @keyframes dr{from{stroke-dasharray:1;stroke-dashoffset:1;opacity:.2}to{stroke-dasharray:1;stroke-dashoffset:0;opacity:1}}
+          .in{animation:in .55s ease-out both}
+          .d1{animation-delay:.22s}
+          .dr{animation:dr 1.1s ease-out both}
+          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+        </style>
+        <defs>
+          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
+          <radialGradient id="g1" cx="0.2" cy="0.2" r="0.8"><stop offset="0" stop-color="#f6c453" stop-opacity="0.14"/><stop offset="1" stop-color="#f6c453" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="#0b0e14"/>
+        <rect width="1600" height="900" fill="url(#dots)"/>
+        <rect width="1600" height="900" fill="url(#g1)"/>
+        <text x="80" y="84" font-size="22" fill="#f6c453" font-weight="700" letter-spacing="0.16em">MODULE 1 · LESSON 1.3</text>
+        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">၁၀ နှစ် အတွေ့အကြုံလား၊ ၁ နှစ်စာကို ၁၀ ခါ ထပ်လုပ်တာလား</text>
+        <line x1="170" y1="730" x2="1460" y2="730" stroke="#475569" stroke-width="3"/>
+        <line x1="170" y1="730" x2="170" y2="240" stroke="#475569" stroke-width="3"/>
+        <text x="1450" y="778" font-size="23" text-anchor="end" fill="#8a94a8">Time (Years) →</text>
+        <text x="150" y="260" font-size="23" text-anchor="end" fill="#8a94a8">Skill Level</text>
+        <path d="M180 680 L340 590 L1420 580" fill="none" stroke="#fc8181" stroke-width="5" stroke-dasharray="12 8" class="dr" pathLength="1"/>
+        <g class="in">
+          <rect x="860" y="605" width="520" height="96" rx="16" fill="#121824" stroke="#fc8181" stroke-width="2.5"/>
+          <text x="890" y="646" font-size="25" fill="#fc8181" font-weight="700">Naive Practice (Autopilot)</text>
+          <text x="890" y="682" font-size="21" fill="#cbd5e0">လုပ်နေကျအတိုင်း ထပ်လုပ်ရုံနဲ့ အဆင့်မတက်</text>
+        </g>
+        <path d="M180 680 L340 590 L520 510 L720 430 L940 355 L1180 295 L1420 250" fill="none" stroke="#68d391" stroke-width="6" stroke-linecap="round" class="dr" pathLength="1" style="animation-delay:.3s"/>
+        <g class="in d1">
+          <rect x="820" y="220" width="560" height="98" rx="16" fill="#121824" stroke="#68d391" stroke-width="2.5"/>
+          <text x="850" y="262" font-size="25" fill="#68d391" font-weight="700">Deliberate Practice + Feedback</text>
+          <text x="850" y="298" font-size="21" fill="#cbd5e0">ကိုယ့်အားနည်းချက်ကို တမင်ချိန်ပြီး ပြင်ဆင်လေ့ကျင့်</text>
+        </g>
+        </svg>
+    - id: curve-1
+      contentType: html
+      name: "First 20 Hours vs 10,000 Hours"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+        <style>
+          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
+          .mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+          @keyframes dr{from{stroke-dasharray:1;stroke-dashoffset:1;opacity:.2}to{stroke-dasharray:1;stroke-dashoffset:0;opacity:1}}
+          @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+          .in{animation:in .55s ease-out both}
+          .d1{animation-delay:.22s}
+          .dr{animation:dr 1.1s ease-out both}
+          .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-in-out infinite}
+          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+        </style>
+        <defs>
+          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
+          <radialGradient id="g1" cx="0.25" cy="0.3" r="0.7"><stop offset="0" stop-color="#4fd1c5" stop-opacity="0.15"/><stop offset="1" stop-color="#4fd1c5" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="#0b0e14"/>
+        <rect width="1600" height="900" fill="url(#dots)"/>
+        <rect width="1600" height="900" fill="url(#g1)"/>
+        <text x="80" y="84" font-size="22" fill="#4fd1c5" font-weight="700" letter-spacing="0.16em">THE TWO HORIZONS OF SKILL</text>
+        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">နာရီ ၂၀ နဲ့ အသုံးချနိုင်မယ် — နာရီ ၁၀,၀၀၀ နဲ့ ထိပ်တန်းရောက်မယ်</text>
+        <line x1="160" y1="720" x2="1460" y2="720" stroke="#475569" stroke-width="3"/>
+        <line x1="160" y1="720" x2="160" y2="240" stroke="#475569" stroke-width="3"/>
+        <path d="M170 710 C 230 690, 290 420, 460 390 C 700 350, 1050 305, 1410 265" fill="none" stroke="#4fd1c5" stroke-width="6" stroke-linecap="round" class="dr" pathLength="1"/>
+        <line x1="460" y1="390" x2="460" y2="720" stroke="#f6c453" stroke-width="2.5" stroke-dasharray="8 8"/>
+        <circle cx="460" cy="390" r="18" fill="#f6c453" class="pulse"/>
+        <g class="in">
+          <rect x="200" y="230" width="510" height="126" rx="18" fill="#121824" stroke="#f6c453" stroke-width="2.5"/>
+          <text x="232" y="276" font-size="27" fill="#f6c453" font-weight="700">First 20 Hours (Josh Kaufman)</text>
+          <text x="232" y="314" font-size="22" fill="#edf2f7">တစ်နေ့ ၄၅ မိနစ် × ၁ လ = အခြေခံ သုံးတတ်ပြီ</text>
+          <text x="232" y="344" font-size="20" fill="#8a94a8">စွမ်းရည်ကို အစိတ်အပိုင်း ခွဲပြီး အရေးကြီးဆုံး ၂၀% အရင်ကျင့်</text>
+        </g>
+        <circle cx="1410" cy="265" r="18" fill="#b794f6" class="pulse"/>
+        <g class="in d1">
+          <rect x="860" y="370" width="560" height="156" rx="18" fill="#121824" stroke="#b794f6" stroke-width="2.5"/>
+          <text x="892" y="418" font-size="27" fill="#b794f6" font-weight="700">10,000 Hours (Anders Ericsson)</text>
+          <text x="892" y="458" font-size="22" fill="#edf2f7">ကမ္ဘာ့အဆင့် ကျွမ်းကျင်မှုနဲ့ Pattern Recognition</text>
+          <text x="892" y="496" font-size="21" fill="#8a94a8">Chess grandmaster တွေက အကွက်တစ်ခုချင်း မမှတ်ဘဲ</text>
+          <text x="892" y="520" font-size="21" fill="#4fd1c5">Chunking နဲ့ ပုံစံအစုလိုက် မြင်နိုင်သွားတယ်</text>
+        </g>
+        </svg>
+    - id: habits-1
+      contentType: html
+      name: "Atomic Habits Loop & Compounding"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+        <style>
+          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
+          .mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+          @keyframes dr{from{stroke-dasharray:1;stroke-dashoffset:1;opacity:.2}to{stroke-dasharray:1;stroke-dashoffset:0;opacity:1}}
+          @keyframes fl{0%{offset-distance:0%;opacity:0}10%{opacity:1}90%{opacity:1}100%{offset-distance:100%;opacity:0}}
+          .in{animation:in .5s ease-out both}
+          .d1{animation-delay:.2s}.d2{animation-delay:.35s}
+          .dr{animation:dr 1s ease-out both}
+          .fl{opacity:0;offset-path:path('M 420 330 A 190 190 0 1 1 419 330');animation:fl 4s linear infinite}
+          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+        </style>
+        <defs>
+          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
+          <radialGradient id="g1" cx="0.28" cy="0.55" r="0.5"><stop offset="0" stop-color="#68d391" stop-opacity="0.14"/><stop offset="1" stop-color="#68d391" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="#0b0e14"/>
+        <rect width="1600" height="900" fill="url(#dots)"/>
+        <rect width="1600" height="900" fill="url(#g1)"/>
+        <text x="80" y="84" font-size="22" fill="#68d391" font-weight="700" letter-spacing="0.16em">ATOMIC HABITS · JAMES CLEAR</text>
+        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">စိတ်အားထက်သန်မှုထက် စနစ်နဲ့ အလေ့အကျင့်က အနိုင်ရတယ်</text>
+        <circle cx="420" cy="520" r="190" fill="none" stroke="#2d3748" stroke-width="5" stroke-dasharray="10 8"/>
+        <circle r="10" fill="#68d391" class="fl"/>
+        <g class="in">
+          <rect x="300" y="275" width="240" height="76" rx="18" fill="#121824" stroke="#f6c453" stroke-width="2.5"/>
+          <text x="420" y="322" font-size="26" text-anchor="middle" fill="#f6c453" font-weight="700">1. Cue (အချက်ပြ)</text>
+        </g>
+        <g class="in d1">
+          <rect x="530" y="482" width="240" height="76" rx="18" fill="#121824" stroke="#4fd1c5" stroke-width="2.5"/>
+          <text x="650" y="529" font-size="26" text-anchor="middle" fill="#4fd1c5" font-weight="700">2. Craving (လိုချင်စိတ်)</text>
+        </g>
+        <g class="in d2">
+          <rect x="300" y="685" width="240" height="76" rx="18" fill="#121824" stroke="#68d391" stroke-width="2.5"/>
+          <text x="420" y="732" font-size="26" text-anchor="middle" fill="#68d391" font-weight="700">3. Response (လုပ်ဆောင်)</text>
+        </g>
+        <g class="in d2">
+          <rect x="70" y="482" width="240" height="76" rx="18" fill="#121824" stroke="#b794f6" stroke-width="2.5"/>
+          <text x="190" y="529" font-size="26" text-anchor="middle" fill="#b794f6" font-weight="700">4. Reward (ဆုလာဘ်)</text>
+        </g>
+        <text x="420" y="514" font-size="26" text-anchor="middle" fill="#edf2f7" font-weight="700">Habit</text>
+        <text x="420" y="548" font-size="24" text-anchor="middle" fill="#8a94a8">Loop</text>
+        <g class="in d1">
+          <rect x="860" y="255" width="650" height="240" rx="22" fill="#121824" stroke="#68d391" stroke-width="2.5"/>
+          <text x="900" y="314" font-size="28" fill="#68d391" font-weight="700">1% Better Every Day</text>
+          <path d="M910 445 C 1080 440, 1260 415, 1445 295" fill="none" stroke="#68d391" stroke-width="5" class="dr" pathLength="1"/>
+          <text x="910" y="388" font-size="36" fill="#edf2f7" font-weight="800" class="mono">1.01 ^ 365 = 37.78x</text>
+          <text x="910" y="432" font-size="22" fill="#8a94a8">တစ်နေ့ ၁% တိုးတက်ရုံနဲ့ တစ်နှစ်အတွင်း ၃၇ ဆကျော် ကွာသွား</text>
+        </g>
+        <g class="in d2">
+          <rect x="860" y="535" width="650" height="240" rx="22" fill="#121824" stroke="#f6c453" stroke-width="2.5"/>
+          <text x="900" y="594" font-size="28" fill="#f6c453" font-weight="700">Identity-Based Habits</text>
+          <text x="900" y="648" font-size="24" fill="#fc8181">✗ "စာအုပ် ၂၀ ဖတ်မယ်" (Outcome)</text>
+          <text x="900" y="702" font-size="24" fill="#68d391" font-weight="600">✓ "ငါဟာ နေ့တိုင်း စာဖတ်သူ ဖြစ်တယ်" (Identity)</text>
+          <text x="900" y="746" font-size="21" fill="#8a94a8">ပတ်ဝန်းကျင်ကို ပြင်ပြီး ကောင်းတဲ့အကျင့်ကို လုပ်ရလွယ်အောင်ထား</text>
+        </g>
+        </svg>
+  whiteboardAssets:
+    - id: wb-title
+      kind: text
+      x: 270
+      y: 165
+      width: 780
+      height: 48
+      text: "The 3 Ingredients of Deliberate Practice"
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: wb-b1
+      kind: rectangle
+      x: 275
+      y: 250
+      width: 240
+      height: 150
+      rounded: true
+      strokeColor: "#1971c2"
+    - id: wb-t1
+      kind: text
+      x: 285
+      y: 285
+      width: 220
+      height: 40
+      text: "1. Specific"
+      fontSize: 28
+      strokeColor: "#1971c2"
+      align: center
+    - id: wb-s1
+      kind: text
+      x: 285
+      y: 335
+      width: 220
+      height: 36
+      text: "Sub-skill goal"
+      fontSize: 28
+      strokeColor: "#1e1e1e"
+      align: center
+    - id: wb-a1
+      kind: freedraw
+      stroke: arrow-right
+      x: 525
+      y: 305
+      width: 45
+      height: 36
+      strokeColor: "#6741d9"
+    - id: wb-b2
+      kind: rectangle
+      x: 580
+      y: 250
+      width: 240
+      height: 150
+      rounded: true
+      strokeColor: "#f08c00"
+    - id: wb-t2
+      kind: text
+      x: 590
+      y: 285
+      width: 220
+      height: 40
+      text: "2. Stretch"
+      fontSize: 28
+      strokeColor: "#f08c00"
+      align: center
+    - id: wb-s2
+      kind: text
+      x: 590
+      y: 335
+      width: 220
+      height: 36
+      text: "Beyond comfort"
+      fontSize: 28
+      strokeColor: "#1e1e1e"
+      align: center
+    - id: wb-a2
+      kind: freedraw
+      stroke: arrow-right
+      x: 830
+      y: 305
+      width: 45
+      height: 36
+      strokeColor: "#6741d9"
+    - id: wb-b3
+      kind: rectangle
+      x: 885
+      y: 250
+      width: 205
+      height: 150
+      rounded: true
+      strokeColor: "#2f9e44"
+    - id: wb-t3
+      kind: text
+      x: 895
+      y: 285
+      width: 185
+      height: 40
+      text: "3. Feedback"
+      fontSize: 28
+      strokeColor: "#2f9e44"
+      align: center
+    - id: wb-s3
+      kind: text
+      x: 895
+      y: 335
+      width: 185
+      height: 36
+      text: "Fix fast"
+      fontSize: 28
+      strokeColor: "#1e1e1e"
+      align: center
+    - id: wb-foot
+      kind: rectangle
+      x: 275
+      y: 455
+      width: 815
+      height: 120
+      rounded: true
+      strokeColor: "#e03131"
+      strokeStyle: dashed
+    - id: wb-foot-txt
+      kind: text
+      x: 295
+      y: 495
+      width: 775
+      height: 44
+      text: "Hours alone don't build mastery; feedback does."
+      fontSize: 30
+      strokeColor: "#e03131"
+      align: center
+
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 103
+
+runtime:
+  kind: webcontainer
+  adapterVersion: 1
+  defaultMode: live
+  initCommand: ""
+  runCommand: pnpm dev
+  environment: {}
+
+scenes:
+  - id: hook
+    chapter: ၁၀ နှစ် အတွေ့အကြုံလား ၁ နှစ်စာ ၁၀ ခါလား
+    narration: >-
+      [[mark:show-hook]] တချို့လူတွေက ကားမောင်းတာ နှစ် ၂၀ ရှိပြီ ဖြစ်ပေမဲ့ ပြိုင်ကားမောင်းသမား မဖြစ်လာပါဘူး။
+      အလုပ်တစ်ခုမှာ ၁၀ နှစ် လုပ်ခဲ့ပေမဲ့ တချို့က တကယ့် ၁၀ နှစ်စာ အတွေ့အကြုံ ရပြီး တချို့ကတော့
+      ပထမတစ်နှစ်စာကိုပဲ ဆယ်ခါ ပြန်ထပ်လုပ်နေတာ ဖြစ်တတ်ပါတယ်။ [[mark:pt-naive]] အနီရောင်မျဉ်းက Naive Practice ပါ။
+      အလိုအလျောက် လုပ်နေကျအတိုင်း ထပ်ခါထပ်ခါ လုပ်ရုံနဲ့ စွမ်းရည်က တစ်နေရာမှာ ရပ်တန့်သွားပါတယ်။
+      [[mark:pt-delib]] အစိမ်းရောင်မျဉ်းက Deliberate Practice ပါ။ ကိုယ့်အားနည်းချက်ကို တမင်ချိန်ပြီး
+      feedback နဲ့ ပြင်ဆင်လေ့ကျင့်မှသာ နှစ်အလိုက် တကယ် တက်လာတာ ဖြစ်ပါတယ်။
+    sources:
+      - {
+          title: "Anders Ericsson & Robert Pool — Peak: Secrets from the New Science of Expertise",
+          url: "https://www.harpercollins.com/products/peak-anders-ericssonrobert-pool",
+        }
+    actions:
+      - { id: show-hook, type: slide.show, at: { mark: show-hook }, slideId: hook-1 }
+      - { id: pt-naive, type: slide.point, at: { mark: pt-naive }, target: { x: 0.7, y: 0.775 } }
+      - { id: pt-delib, type: slide.point, at: { mark: pt-delib }, target: { x: 0.69, y: 0.35 } }
+
+  - id: horizons
+    chapter: နာရီ ၂၀ နှင့် နာရီ ၁၀,၀၀၀ ၏ ကွာခြားချက်
+    narration: >-
+      [[mark:show-curve]] Malcolm Gladwell ရဲ့ Outliers စာအုပ်ကြောင့် နာရီ ၁၀,၀၀၀ စည်းမျဉ်းကို
+      လူတိုင်း ကြားဖူးကြပါတယ်။ ဒါပေမဲ့ တစ်ခု သတိထားရမှာက နာရီ ၁၀,၀၀၀ ဆိုတာ ကမ္ဘာ့အဆင့် ထိပ်တန်း
+      ဖြစ်ဖို့ လိုအပ်တဲ့ အချိန်ပါ။ [[mark:pt-20h]] စွမ်းရည်အသစ်တစ်ခုကို လက်တွေ့ အသုံးချနိုင်တဲ့
+      အဆင့်ရောက်ဖို့ကတော့ Josh Kaufman ပြောတဲ့ ပထမ နာရီ ၂၀ နဲ့တင် လုံလောက်ပါတယ်။ တစ်နေ့ ၄၅ မိနစ်စီ
+      တစ်လလောက် အာရုံစိုက် လေ့ကျင့်ရုံနဲ့ မတတ်ရာကနေ ကောင်းကောင်း သုံးတတ်တဲ့အဆင့် ရောက်နိုင်ပါတယ်။
+      [[mark:pt-10k]] နာရီ ၁၀,၀၀၀ အထိ ဆက်သွားတဲ့အခါ ဦးနှောက်ထဲမှာ Chunking လို့ခေါ်တဲ့ Pattern Library
+      တည်ဆောက်မိသွားပါတယ်။ စစ်တုရင် Grandmaster တွေဟာ အကွက်တစ်ခုချင်း မမှတ်ဘဲ ပုံစံအစုအဝေးလိုက်
+      တစ်ချက်ကြည့်ရုံနဲ့ မြင်နိုင်သွားတာ အဲဒီ pattern library ကြောင့်ပါ။
+    sources:
+      - { title: "Josh Kaufman — The First 20 Hours (Portfolio)", url: "https://first20hours.com/" }
+      - {
+          title: "Malcolm Gladwell — Outliers (Little, Brown)",
+          url: "https://www.gladwellbooks.com/titles/malcolm-gladwell/outliers/9780316017930/",
+        }
+    actions:
+      - { id: show-curve, type: slide.show, at: { mark: show-curve }, slideId: curve-1 }
+      - { id: pt-20h, type: slide.point, at: { mark: pt-20h }, target: { x: 0.285, y: 0.39 } }
+      - { id: pt-10k, type: slide.point, at: { mark: pt-10k }, target: { x: 0.71, y: 0.585 } }
+
+  - id: habits
+    chapter: Atomic Habits နှင့် နေ့စဉ် စနစ်တည်ဆောက်ခြင်း
+    narration: >-
+      [[mark:show-habits]] နာရီ ၂၀ ပဲဖြစ်ဖြစ် နာရီ ၁၀,၀၀၀ ပဲဖြစ်ဖြစ် စိတ်အားထက်သန်မှု Motivation တစ်ခုတည်းနဲ့
+      ဘယ်တော့မှ မရောက်နိုင်ပါဘူး။ Motivation က ရာသီဥတုလို အမြဲပြောင်းနေလို့ပါ။ [[mark:pt-loop]]
+      James Clear ရဲ့ Atomic Habits မှာ အလေ့အကျင့်တိုင်းကို Cue၊ Craving၊ Response၊ Reward ဆိုတဲ့
+      အဆင့်လေးဆင့်နဲ့ ဖွဲ့စည်းထားပါတယ်။ ကောင်းတဲ့အကျင့်ကို မျက်စိရှေ့မှာ မြင်သာပြီး စရလွယ်အောင်
+      ပတ်ဝန်းကျင်ကို ပြင်ဆင်ထားဖို့ လိုပါတယ်။ [[mark:pt-compound]] တစ်နေ့ကို ၁ ရာခိုင်နှုန်းလောက်ပဲ
+      ပိုတိုးတက်အောင် လုပ်သွားရင် တစ်နှစ်အတွင်း ၃၇ ဆကျော် ကွာခြားသွားပါတယ်။ [[mark:pt-identity]]
+      အရေးအကြီးဆုံးက စာအုပ် ၂၀ ဖတ်မယ်ဆိုတဲ့ ရလဒ်ထက် ငါဟာ နေ့တိုင်း စာဖတ်သူတစ်ယောက် ဖြစ်တယ်ဆိုတဲ့
+      Identity ကို တည်ဆောက်တာပါ။
+    sources:
+      - {
+          title: "James Clear — Atomic Habits (Avery)",
+          url: "https://jamesclear.com/atomic-habits",
+        }
+    actions:
+      - { id: show-habits, type: slide.show, at: { mark: show-habits }, slideId: habits-1 }
+      - { id: pt-loop, type: slide.point, at: { mark: pt-loop }, target: { x: 0.262, y: 0.62 } }
+      - {
+          id: pt-compound,
+          type: slide.point,
+          at: { mark: pt-compound },
+          target: { x: 0.74, y: 0.495 },
+        }
+      - {
+          id: pt-identity,
+          type: slide.point,
+          at: { mark: pt-identity },
+          target: { x: 0.74, y: 0.805 },
+        }
+
+  - id: traps
+    chapter: Deliberate Practice ၏ အချက် ၃ ချက်
+    narration: >-
+      [[mark:close-slide]] လက်တွေ့မှာ နာရီတွေ အများကြီး ကုန်ပြီး တိုးတက်မှု မမြင်ရတဲ့ ထောင်ချောက်က
+      လွတ်ဖို့ Deliberate Practice ရဲ့ အချက် သုံးချက်ကို whiteboard ပေါ်မှာ မှတ်ထားရအောင်။ [[mark:draw-3]]
+      ပထမက Specific ပါ၊ အားလုံးကို ရောပြီး မကျင့်ဘဲ အစိတ်အပိုင်းသေးသေးတစ်ခုကို တိတိကျကျ ရွေးကျင့်ပါ။
+      ဒုတိယက Stretch ပါ၊ သက်သောင့်သက်သာ ဖြစ်နေတဲ့ ဇုန်ထဲကနေ နည်းနည်းကျော်ပြီး စိန်ခေါ်မှုရှိတာကို
+      လုပ်ပါ။ တတိယက Feedback ပါ၊ ကိုယ့်အမှားကို ချက်ချင်းမြင်အောင် စစ်ဆေးပြီး ပြန်ပြင်ပါ။
+      [[mark:draw-foot]] အချိန်နာရီ များရုံနဲ့ ကျွမ်းကျင်သူ မဖြစ်ပါဘူး။ အမှားကို
+      ချက်ချင်းပြင်တဲ့ feedback loop ရှိမှသာ တကယ် ကျွမ်းကျင်လာတာ ဖြစ်ပါတယ်။
+    sources:
+      - {
+          title: "Anders Ericsson & Robert Pool — Peak: Deliberate Practice",
+          url: "https://www.harpercollins.com/products/peak-anders-ericssonrobert-pool",
+        }
+    actions:
+      - { id: close-slide, type: slide.close, at: { mark: close-slide } }
+      - id: draw-3
+        type: whiteboard.apply
+        at: { mark: draw-3 }
+        open: true
+        upsertIds:
+          - wb-title
+          - wb-b1
+          - wb-t1
+          - wb-s1
+          - wb-a1
+          - wb-b2
+          - wb-t2
+          - wb-s2
+          - wb-a2
+          - wb-b3
+          - wb-t3
+          - wb-s3
+        drawMs: 3600
+      - id: draw-foot
+        type: whiteboard.apply
+        at: { mark: draw-foot }
+        upsertIds:
+          - wb-foot
+          - wb-foot-txt
+        drawMs: 900
+      - {
+          id: pt-foot,
+          type: whiteboard.point,
+          at: { afterAction: draw-foot },
+          target: { assetId: wb-foot-txt },
+        }
+
+  - id: practice
+    chapter: ၁၅ မိနစ် 20-Hour & Habit Blueprint
+    narration: >-
+      [[mark:open-nb]] အခု notebook ထဲမှာ ဒီနေ့ lesson ရဲ့ အဓိကအချက် သုံးချက်နဲ့ ၁၅ မိနစ်
+      လေ့ကျင့်ခန်းကို ထည့်လိုက်ပါမယ်။ [[mark:type-nb]] မှတ်ထားရမယ့် အချက် သုံးချက်က ပထမ၊ စွမ်းရည်အသစ်ကို
+      အသုံးချတတ်ဖို့ ပထမ နာရီ ၂၀ ကို အရင်ချိန်ပါ။ ဒုတိယ၊ အချိန်ကြာရုံထက် feedback ပါတဲ့ Deliberate Practice ကို
+      သုံးပါ။ တတိယ၊ Motivation ကို မစောင့်ဘဲ နေ့စဉ် ၁၅ မိနစ် စနစ်နဲ့ Identity ကို တည်ဆောက်ပါ။
+      [[mark:sel-ex]] ဒီနေရာမှာ pause လုပ်ပြီး ကိုယ်သင်ချင်တဲ့ စွမ်းရည်တစ်ခုကို အစိတ်အပိုင်း သုံးခုခွဲကာ
+      နေ့စဉ် ဘယ်အချိန်၊ ဘယ်နေရာမှာ ၁၅ မိနစ် ကျင့်မလဲဆိုတဲ့ cue ကို ရေးချကြည့်ပါ။ စွမ်းရည်ကြီးတွေဟာ
+      တစ်နေ့တည်းနဲ့ မဖြစ်ဘဲ နေ့စဉ်အလေ့အကျင့် သေးသေးလေးတွေ စုပေါင်းရာက ဖြစ်လာတာပါ။ နောက် lesson မှာတော့
+      အချိန်အကန့်အသတ်ရှိတဲ့ ဘဝမှာ ဘယ်အရာကို သင်ရင် အကျိုးအမြတ် ROI အမြင့်ဆုံး ဖြစ်မလဲဆိုတာ ဆက်လေ့လာသွားကြပါမယ်။
+    sources:
+      - {
+          title: "Life, Learning & Career Mastery Course Outline — Lesson 1.3",
+          url: "https://github.com/channyeintun/next-editor",
+        }
+    actions:
+      - { id: close-wb, type: whiteboard.apply, at: { mark: open-nb }, open: false }
+      - {
+          id: open-nb,
+          type: workspace.openFile,
+          at: { afterAction: close-wb },
+          path: notebook/03-ten-thousand-hours-habits.md,
+        }
+      - id: type-nb
+        type: editor.type
+        at: { mark: type-nb }
+        target:
+          {
+            file: notebook/03-ten-thousand-hours-habits.md,
+            after: "## My 20-Hour & Identity Habit Plan\n",
+            occurrence: 1,
+          }
+        text: |
+
+          ### 3 Key Takeaways
+          1. Use the first 20 focused hours to reach practical competence fast.
+          2. Deliberate practice requires a specific target, stretch, and fast feedback.
+          3. Build identity-based daily systems instead of waiting for motivation.
+
+          ### 15-Minute Habit Blueprint (Pause & Fill In)
+          - **Skill I am building:** 
+          - **3 core sub-skills to drill first:** 
+          - **Daily Cue (Time + Place):** 
+          - **Identity statement ("I am someone who..."):** 
+        cadence: line-by-line
+      - id: sel-ex
+        type: editor.select
+        at: { mark: sel-ex }
+        target:
+          {
+            file: notebook/03-ten-thousand-hours-habits.md,
+            text: "### 15-Minute Habit Blueprint (Pause & Fill In)\n- **Skill I am building:** ",
+            occurrence: 1,
+          }
+      - {
+          id: expect-nb,
+          type: expect.file,
+          at: { afterAction: type-nb },
+          path: notebook/03-ten-thousand-hours-habits.md,
+          contains: "### 15-Minute Habit Blueprint",
+        }
+
+checks:
+  - { type: timing.p95Ms, max: 300 }

@@ -1,0 +1,690 @@
+# Life, Learning & Career Mastery — Lesson 1.1 (Burmese)
+# Module 1: The Art of Learning & Mastery
+# Topic: Learn How to Learn & The Feynman Technique
+# Anchor books: Make It Stick; Surely You're Joking, Mr. Feynman!; Ultralearning
+schemaVersion: 1
+
+lesson:
+  slug: life-mastery-01-feynman-technique
+  title: "Life & Career 01: သင်ယူခြင်းအတတ်ပညာနှင့် Feynman Technique"
+  locale: my-MM
+  workspace:
+    lessonType: javascript
+    name: Life & Career Mastery
+    entryFilePath: notebook/01-feynman-technique.md
+    sidebarStartsCollapsed: true
+    files:
+      README.md: |
+        # ဘဝ၊ အသိပညာနှင့် အသက်မွေးဝမ်းကျောင်းဆိုင်ရာ လက်တွေ့လမ်းညွှန်
+
+        ## Module 1 — သင်ယူမှုအနုပညာနှင့် ကျွမ်းကျင်မှုတည်ဆောက်ခြင်း
+        - **Lesson 1.1**: သင်ယူခြင်းအတတ်ပညာနှင့် Feynman Technique (`notebook/01-feynman-technique.md`)
+        - Anchor Books: *Make It Stick*, *Surely You're Joking, Mr. Feynman!*, *Ultralearning*
+
+        ဒီ lesson ကို ဘယ်နေရာမှာမဆို pause လုပ်ပြီး `notebook/01-feynman-technique.md` ထဲမှာ ကိုယ်တိုင် ရေးချ လေ့ကျင့်နိုင်ပါတယ်။
+      notebook/01-feynman-technique.md: |+
+        # Lesson 1.1 — Feynman Technique & Active Recall
+
+        ## Core Principle
+        > "Knowing the name of something is not the same as knowing something."
+        > — Richard Feynman
+
+        ## My Practice Sheet
+      package.json: |
+        {
+          "name": "life-career-mastery",
+          "private": true,
+          "version": "1.0.0",
+          "scripts": {
+            "dev": "echo concept lesson: nothing to run"
+          }
+        }
+  slides:
+    - id: hook-1
+      contentType: html
+      name: "Illusion of Competence 1/2"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+        <style>
+          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
+          .mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+          @keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+          @keyframes dr{from{stroke-dasharray:1;stroke-dashoffset:1;opacity:.2}to{stroke-dasharray:1;stroke-dashoffset:0;opacity:1}}
+          @keyframes pulse{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+          .in{animation:in .55s ease-out both}
+          .d1{animation-delay:.18s}
+          .dr{animation:dr .9s ease-out both}
+          .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.6s ease-in-out infinite}
+          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+        </style>
+        <defs>
+          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
+          <radialGradient id="g1" cx="0.15" cy="0.15" r="0.85"><stop offset="0" stop-color="#f6c453" stop-opacity="0.15"/><stop offset="1" stop-color="#f6c453" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="#0b0e14"/>
+        <rect width="1600" height="900" fill="url(#dots)"/>
+        <rect width="1600" height="900" fill="url(#g1)"/>
+        <text x="80" y="84" font-size="22" fill="#f6c453" font-weight="700" letter-spacing="0.16em">MODULE 1 · LESSON 1.1</text>
+        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">နာမည်သိတာနဲ့ တကယ်နားလည်တာ မတူဘူး</text>
+        <g class="in">
+          <rect x="110" y="230" width="600" height="540" rx="26" fill="#121824" stroke="#fc8181" stroke-width="2.5"/>
+          <rect x="110" y="230" width="600" height="540" rx="26" fill="#fc8181" opacity="0.06"/>
+          <text x="410" y="294" font-size="28" text-anchor="middle" fill="#fc8181" font-weight="700">Illusion of Competence</text>
+          <text x="410" y="336" font-size="23" text-anchor="middle" fill="#8a94a8">စာကြောင်းတွေ highlight လုပ်ပြီး ပြန်ဖတ်ရုံ</text>
+          <rect x="230" y="395" width="360" height="190" rx="18" fill="none" stroke="#fc8181" stroke-width="2.5" stroke-dasharray="10 8" class="dr" pathLength="1"/>
+          <rect x="295" y="458" width="230" height="62" rx="31" fill="#fc8181" opacity="0.18" class="pulse"/>
+          <text x="410" y="498" font-size="30" text-anchor="middle" fill="#edf2f7" font-weight="700" class="mono">"Feynman"</text>
+          <text x="410" y="648" font-size="24" text-anchor="middle" fill="#cbd5e0">မျက်စိထဲ ရင်းနှီးလာတာကို</text>
+          <text x="410" y="688" font-size="24" text-anchor="middle" fill="#fc8181" font-weight="600">တကယ်တတ်ပြီလို့ ဦးနှောက်က လှည့်စားတယ်</text>
+        </g>
+        </svg>
+    - id: hook-2
+      contentType: html
+      name: "Illusion of Competence 2/2"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+        <style>
+          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
+          .mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+          @keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+          @keyframes dr{from{stroke-dasharray:1;stroke-dashoffset:1;opacity:.2}to{stroke-dasharray:1;stroke-dashoffset:0;opacity:1}}
+          @keyframes pulse{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+          .in{animation:in .55s ease-out both}
+          .dr{animation:dr 1s ease-out both}
+          .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out infinite}
+          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+        </style>
+        <defs>
+          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
+          <radialGradient id="g1" cx="0.15" cy="0.15" r="0.85"><stop offset="0" stop-color="#f6c453" stop-opacity="0.15"/><stop offset="1" stop-color="#f6c453" stop-opacity="0"/></radialGradient>
+          <radialGradient id="g2" cx="0.82" cy="0.5" r="0.5"><stop offset="0" stop-color="#4fd1c5" stop-opacity="0.16"/><stop offset="1" stop-color="#4fd1c5" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="#0b0e14"/>
+        <rect width="1600" height="900" fill="url(#dots)"/>
+        <rect width="1600" height="900" fill="url(#g1)"/>
+        <rect width="1600" height="900" fill="url(#g2)"/>
+        <text x="80" y="84" font-size="22" fill="#f6c453" font-weight="700" letter-spacing="0.16em">MODULE 1 · LESSON 1.1</text>
+        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">နာမည်သိတာနဲ့ တကယ်နားလည်တာ မတူဘူး</text>
+        <g opacity="0.65">
+          <rect x="110" y="230" width="600" height="540" rx="26" fill="#121824" stroke="#fc8181" stroke-width="2"/>
+          <text x="410" y="294" font-size="28" text-anchor="middle" fill="#fc8181" font-weight="700">Illusion of Competence</text>
+          <text x="410" y="336" font-size="23" text-anchor="middle" fill="#8a94a8">စာကြောင်းတွေ highlight လုပ်ပြီး ပြန်ဖတ်ရုံ</text>
+          <rect x="230" y="395" width="360" height="190" rx="18" fill="none" stroke="#fc8181" stroke-width="2" stroke-dasharray="10 8"/>
+          <rect x="295" y="458" width="230" height="62" rx="31" fill="#fc8181" opacity="0.16"/>
+          <text x="410" y="498" font-size="30" text-anchor="middle" fill="#edf2f7" font-weight="700" class="mono">"Feynman"</text>
+          <text x="410" y="648" font-size="24" text-anchor="middle" fill="#cbd5e0">မျက်စိထဲ ရင်းနှီးလာတာကို</text>
+          <text x="410" y="688" font-size="24" text-anchor="middle" fill="#fc8181" font-weight="600">တကယ်တတ်ပြီလို့ ဦးနှောက်က လှည့်စားတယ်</text>
+        </g>
+        <g class="in">
+          <rect x="890" y="230" width="600" height="540" rx="26" fill="#121824" stroke="#4fd1c5" stroke-width="3"/>
+          <rect x="890" y="230" width="600" height="540" rx="26" fill="#4fd1c5" opacity="0.08"/>
+          <text x="1190" y="294" font-size="28" text-anchor="middle" fill="#4fd1c5" font-weight="700">True Understanding</text>
+          <text x="1190" y="336" font-size="23" text-anchor="middle" fill="#8a94a8">ကိုယ်ပိုင်စကားလုံးနဲ့ ပြန်ရှင်းပြနိုင်ခြင်း</text>
+          <path d="M1050 470 L1190 420 L1330 470 L1275 565 L1105 565 Z" fill="none" stroke="#4fd1c5" stroke-width="3" class="dr" pathLength="1"/>
+          <path d="M1050 470 L1275 565 M1330 470 L1105 565 M1190 420 L1190 520" fill="none" stroke="#f6c453" stroke-width="2" opacity="0.75" class="dr" pathLength="1"/>
+          <circle cx="1190" cy="420" r="14" fill="#4fd1c5" class="pulse"/>
+          <circle cx="1050" cy="470" r="12" fill="#f6c453"/>
+          <circle cx="1330" cy="470" r="12" fill="#f6c453"/>
+          <circle cx="1105" cy="565" r="12" fill="#b794f6"/>
+          <circle cx="1275" cy="565" r="12" fill="#b794f6"/>
+          <circle cx="1190" cy="505" r="16" fill="#68d391" class="pulse"/>
+          <text x="1190" y="648" font-size="24" text-anchor="middle" fill="#edf2f7">ဘယ်လို အလုပ်လုပ်လဲ၊ ဘာကြောင့်လဲ</text>
+          <text x="1190" y="688" font-size="24" text-anchor="middle" fill="#4fd1c5" font-weight="600">အချိတ်အဆက် မိမိ ရှင်းပြနိုင်မှ တကယ်တတ်တာ</text>
+        </g>
+        </svg>
+    - id: origin-1
+      contentType: html
+      name: "Information Shift Timeline"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+        <style>
+          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
+          .mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+          @keyframes dr{from{stroke-dasharray:1;stroke-dashoffset:1;opacity:.2}to{stroke-dasharray:1;stroke-dashoffset:0;opacity:1}}
+          @keyframes fl{0%{offset-distance:0%;opacity:0}12%{opacity:1}85%{opacity:1}100%{offset-distance:100%;opacity:0}}
+          .in{animation:in .55s ease-out both}
+          .d1{animation-delay:.15s}.d2{animation-delay:.3s}.d3{animation-delay:.45s}
+          .dr{animation:dr 1.1s ease-out both}
+          .fl{opacity:0;offset-path:path('M 180 430 L 1420 430');animation:fl 3s linear infinite}
+          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+        </style>
+        <defs>
+          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
+          <radialGradient id="g1" cx="0.5" cy="0.2" r="0.8"><stop offset="0" stop-color="#6cb2f5" stop-opacity="0.14"/><stop offset="1" stop-color="#6cb2f5" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="#0b0e14"/>
+        <rect width="1600" height="900" fill="url(#dots)"/>
+        <rect width="1600" height="900" fill="url(#g1)"/>
+        <text x="80" y="84" font-size="22" fill="#6cb2f5" font-weight="700" letter-spacing="0.16em">ORIGIN &amp; CONTEXT</text>
+        <text x="80" y="152" font-size="46" fill="#edf2f7" font-weight="700">အချက်အလက် ရှားပါးခေတ်ကနေ ပေါများခေတ်ဆီ</text>
+        <path d="M180 430 L1420 430" fill="none" stroke="#334155" stroke-width="5" stroke-linecap="round" class="dr" pathLength="1"/>
+        <circle r="9" fill="#f6c453" class="fl"/>
+        <g class="in">
+          <circle cx="240" cy="430" r="22" fill="#121824" stroke="#8a94a8" stroke-width="4"/>
+          <text x="240" y="370" font-size="24" text-anchor="middle" fill="#8a94a8" font-weight="700" class="mono">1960s</text>
+          <text x="240" y="505" font-size="27" text-anchor="middle" fill="#edf2f7" font-weight="600">စာကြည့်တိုက်ခေတ်</text>
+          <text x="240" y="545" font-size="21" text-anchor="middle" fill="#8a94a8">စာအုပ်ရှာရ ခက်ခဲတယ်</text>
+          <text x="240" y="580" font-size="21" text-anchor="middle" fill="#8a94a8">အလွတ်ကျက်မှ မှတ်မိ</text>
+        </g>
+        <g class="in d1">
+          <circle cx="615" cy="430" r="22" fill="#121824" stroke="#6cb2f5" stroke-width="4"/>
+          <text x="615" y="370" font-size="24" text-anchor="middle" fill="#6cb2f5" font-weight="700" class="mono">2000s</text>
+          <text x="615" y="505" font-size="27" text-anchor="middle" fill="#edf2f7" font-weight="600">Internet &amp; Search</text>
+          <text x="615" y="545" font-size="21" text-anchor="middle" fill="#8a94a8">စက္ကန့်ပိုင်းနဲ့ ရှာလို့ရ</text>
+          <text x="615" y="580" font-size="21" text-anchor="middle" fill="#8a94a8">Course တွေ ပေါများလာ</text>
+        </g>
+        <g class="in d2">
+          <circle cx="990" cy="430" r="22" fill="#121824" stroke="#b794f6" stroke-width="4"/>
+          <text x="990" y="370" font-size="24" text-anchor="middle" fill="#b794f6" font-weight="700" class="mono">2020s</text>
+          <text x="990" y="505" font-size="27" text-anchor="middle" fill="#edf2f7" font-weight="600">AI &amp; Infinite Content</text>
+          <text x="990" y="545" font-size="21" text-anchor="middle" fill="#8a94a8">ဘာမေးမေး အဖြေချက်ချင်းရ</text>
+          <text x="990" y="580" font-size="21" text-anchor="middle" fill="#8a94a8">သတင်းအချက်အလက် လျှံနေ</text>
+        </g>
+        <g class="in d3">
+          <circle cx="1360" cy="430" r="26" fill="#f6c453" stroke="#edf2f7" stroke-width="3"/>
+          <text x="1360" y="370" font-size="24" text-anchor="middle" fill="#f6c453" font-weight="700" class="mono">TODAY</text>
+          <text x="1360" y="505" font-size="27" text-anchor="middle" fill="#f6c453" font-weight="700">Meta-Learning Edge</text>
+          <text x="1360" y="545" font-size="21" text-anchor="middle" fill="#edf2f7">အမြန်နားလည်၊ ပြန်ချိတ်ဆက်</text>
+          <text x="1360" y="580" font-size="21" text-anchor="middle" fill="#4fd1c5">လက်တွေ့သုံးနိုင်သူက အနိုင်ရ</text>
+        </g>
+        <rect x="200" y="690" width="1200" height="110" rx="20" fill="#121824" stroke="#f6c453" stroke-width="2"/>
+        <text x="800" y="756" font-size="28" text-anchor="middle" fill="#edf2f7" font-weight="600">Richard Feynman 1965 Nobel Physicist — ဘာသာရပ်တိုင်းကို အရိုးရှင်းဆုံး ဖြေချပြသူ</text>
+        </svg>
+    - id: feynman-1
+      contentType: html
+      name: "Feynman Loop 1/3"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+        <style>
+          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
+          .mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+          @keyframes dr{from{stroke-dasharray:1;stroke-dashoffset:1;opacity:.2}to{stroke-dasharray:1;stroke-dashoffset:0;opacity:1}}
+          .in{animation:in .5s ease-out both}
+          .dr{animation:dr .8s ease-out both}
+          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+        </style>
+        <defs>
+          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
+          <radialGradient id="g1" cx="0.2" cy="0.2" r="0.8"><stop offset="0" stop-color="#4fd1c5" stop-opacity="0.14"/><stop offset="1" stop-color="#4fd1c5" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="#0b0e14"/>
+        <rect width="1600" height="900" fill="url(#dots)"/>
+        <rect width="1600" height="900" fill="url(#g1)"/>
+        <text x="80" y="84" font-size="22" fill="#4fd1c5" font-weight="700" letter-spacing="0.16em">THE FEYNMAN TECHNIQUE</text>
+        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">တကယ်နားလည်အောင် သင်ယူတဲ့ အဆင့် ၄ ဆင့်</text>
+        <g class="in">
+          <rect x="80" y="250" width="330" height="270" rx="22" fill="#121824" stroke="#f6c453" stroke-width="2.5"/>
+          <rect x="80" y="250" width="330" height="270" rx="22" fill="#f6c453" opacity="0.08"/>
+          <circle cx="132" cy="304" r="24" fill="#f6c453"/>
+          <text x="132" y="313" font-size="26" text-anchor="middle" fill="#0b0e14" font-weight="800">1</text>
+          <text x="172" y="314" font-size="27" fill="#edf2f7" font-weight="700">Choose &amp; Study</text>
+          <text x="112" y="380" font-size="23" fill="#cbd5e0">ခေါင်းစဉ်တစ်ခုတည်း ရွေးပါ</text>
+          <text x="112" y="422" font-size="23" fill="#8a94a8">စာရွက်အလွတ် ထိပ်မှာ</text>
+          <text x="112" y="462" font-size="23" fill="#8a94a8">နာမည်ရေးပြီး စတင်လေ့လာ</text>
+        </g>
+        <path d="M415 385 L465 385" fill="none" stroke="#f6c453" stroke-width="4" stroke-linecap="round" class="dr" pathLength="1"/>
+        <g class="in" style="animation-delay:.2s">
+          <rect x="470" y="250" width="330" height="270" rx="22" fill="#121824" stroke="#4fd1c5" stroke-width="2.5"/>
+          <rect x="470" y="250" width="330" height="270" rx="22" fill="#4fd1c5" opacity="0.08"/>
+          <circle cx="522" cy="304" r="24" fill="#4fd1c5"/>
+          <text x="522" y="313" font-size="26" text-anchor="middle" fill="#0b0e14" font-weight="800">2</text>
+          <text x="562" y="314" font-size="26" fill="#edf2f7" font-weight="700">Teach a 12-Year-Old</text>
+          <text x="502" y="380" font-size="23" fill="#cbd5e0">စာအုပ်ပိတ်ပြီး ရှင်းပြပါ</text>
+          <text x="502" y="422" font-size="23" fill="#8a94a8">ဝေါဟာရအကြီးကြီးတွေ</text>
+          <text x="502" y="462" font-size="23" fill="#4fd1c5" font-weight="600">လုံးဝ မသုံးဘဲ ရိုးရိုးရေးချ</text>
+        </g>
+        </svg>
+    - id: feynman-2
+      contentType: html
+      name: "Feynman Loop 2/3"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+        <style>
+          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
+          .mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+          @keyframes dr{from{stroke-dasharray:1;stroke-dashoffset:1;opacity:.2}to{stroke-dasharray:1;stroke-dashoffset:0;opacity:1}}
+          @keyframes fl{0%{offset-distance:0%;opacity:0}12%{opacity:1}85%{opacity:1}100%{offset-distance:100%;opacity:0}}
+          .in{animation:in .5s ease-out both}
+          .dr{animation:dr .8s ease-out both}
+          .fl{opacity:0;offset-path:path('M 1355 525 C 1355 615, 245 615, 245 525');animation:fl 3.2s linear infinite}
+          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+        </style>
+        <defs>
+          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
+          <radialGradient id="g1" cx="0.2" cy="0.2" r="0.8"><stop offset="0" stop-color="#4fd1c5" stop-opacity="0.14"/><stop offset="1" stop-color="#4fd1c5" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="#0b0e14"/>
+        <rect width="1600" height="900" fill="url(#dots)"/>
+        <rect width="1600" height="900" fill="url(#g1)"/>
+        <text x="80" y="84" font-size="22" fill="#4fd1c5" font-weight="700" letter-spacing="0.16em">THE FEYNMAN TECHNIQUE</text>
+        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">တကယ်နားလည်အောင် သင်ယူတဲ့ အဆင့် ၄ ဆင့်</text>
+        <g>
+          <rect x="80" y="250" width="330" height="270" rx="22" fill="#121824" stroke="#f6c453" stroke-width="2"/>
+          <circle cx="132" cy="304" r="24" fill="#f6c453"/>
+          <text x="132" y="313" font-size="26" text-anchor="middle" fill="#0b0e14" font-weight="800">1</text>
+          <text x="172" y="314" font-size="27" fill="#edf2f7" font-weight="700">Choose &amp; Study</text>
+          <text x="112" y="380" font-size="23" fill="#cbd5e0">ခေါင်းစဉ်တစ်ခုတည်း ရွေးပါ</text>
+          <text x="112" y="422" font-size="23" fill="#8a94a8">စာရွက်အလွတ် ထိပ်မှာ</text>
+          <text x="112" y="462" font-size="23" fill="#8a94a8">နာမည်ရေးပြီး စတင်လေ့လာ</text>
+          <path d="M415 385 L465 385" fill="none" stroke="#f6c453" stroke-width="4" stroke-linecap="round"/>
+          <rect x="470" y="250" width="330" height="270" rx="22" fill="#121824" stroke="#4fd1c5" stroke-width="2"/>
+          <circle cx="522" cy="304" r="24" fill="#4fd1c5"/>
+          <text x="522" y="313" font-size="26" text-anchor="middle" fill="#0b0e14" font-weight="800">2</text>
+          <text x="562" y="314" font-size="26" fill="#edf2f7" font-weight="700">Teach a 12-Year-Old</text>
+          <text x="502" y="380" font-size="23" fill="#cbd5e0">စာအုပ်ပိတ်ပြီး ရှင်းပြပါ</text>
+          <text x="502" y="422" font-size="23" fill="#8a94a8">ဝေါဟာရအကြီးကြီးတွေ</text>
+          <text x="502" y="462" font-size="23" fill="#4fd1c5" font-weight="600">လုံးဝ မသုံးဘဲ ရိုးရိုးရေးချ</text>
+        </g>
+        <path d="M805 385 L855 385" fill="none" stroke="#fc8181" stroke-width="4" stroke-linecap="round" class="dr" pathLength="1"/>
+        <g class="in">
+          <rect x="860" y="250" width="330" height="270" rx="22" fill="#121824" stroke="#fc8181" stroke-width="2.5"/>
+          <rect x="860" y="250" width="330" height="270" rx="22" fill="#fc8181" opacity="0.09"/>
+          <circle cx="912" cy="304" r="24" fill="#fc8181"/>
+          <text x="912" y="313" font-size="26" text-anchor="middle" fill="#0b0e14" font-weight="800">3</text>
+          <text x="952" y="314" font-size="27" fill="#edf2f7" font-weight="700">Find the Gaps</text>
+          <text x="892" y="380" font-size="23" fill="#cbd5e0">ထစ်ငေါ့တဲ့ နေရာကို မှတ်</text>
+          <text x="892" y="422" font-size="23" fill="#fc8181" font-weight="600">အဲဒီနေရာက ကိုယ်</text>
+          <text x="892" y="462" font-size="23" fill="#fc8181" font-weight="600">တကယ် နားမလည်သေးတာပဲ</text>
+        </g>
+        <path d="M1195 385 L1245 385" fill="none" stroke="#b794f6" stroke-width="4" stroke-linecap="round" class="dr" pathLength="1"/>
+        <g class="in" style="animation-delay:.22s">
+          <rect x="1250" y="250" width="270" height="270" rx="22" fill="#121824" stroke="#b794f6" stroke-width="2.5"/>
+          <rect x="1250" y="250" width="270" height="270" rx="22" fill="#b794f6" opacity="0.09"/>
+          <circle cx="1302" cy="304" r="24" fill="#b794f6"/>
+          <text x="1302" y="313" font-size="26" text-anchor="middle" fill="#0b0e14" font-weight="800">4</text>
+          <text x="1342" y="314" font-size="26" fill="#edf2f7" font-weight="700">Simplify</text>
+          <text x="1282" y="380" font-size="23" fill="#cbd5e0">ဥပမာနဲ့ ချိတ်</text>
+          <text x="1282" y="422" font-size="23" fill="#8a94a8">ပြန်ဖတ်ပြီး</text>
+          <text x="1282" y="462" font-size="23" fill="#b794f6" font-weight="600">ထပ်ရှင်းပြပါ</text>
+        </g>
+        <path d="M1355 525 C 1355 615, 245 615, 245 525" fill="none" stroke="#68d391" stroke-width="3" stroke-dasharray="10 8" class="dr" pathLength="1"/>
+        <circle r="8" fill="#68d391" class="fl"/>
+        <text x="800" y="638" font-size="24" text-anchor="middle" fill="#68d391" font-weight="600">Feedback Loop — ချောမွေ့တဲ့အထိ ပြန်လည်စစ်ဆေး</text>
+        </svg>
+    - id: feynman-3
+      contentType: html
+      name: "Feynman Loop 3/3 — Active Recall"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+        <style>
+          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
+          .mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+          @keyframes grow1{from{width:0}to{width:170px}}
+          @keyframes grow2{from{width:0}to{width:640px}}
+          .in{animation:in .5s ease-out both}
+          .b1{animation:grow1 .9s ease-out both}
+          .b2{animation:grow2 1.1s ease-out .2s both}
+          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+        </style>
+        <defs>
+          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
+          <radialGradient id="g1" cx="0.2" cy="0.2" r="0.8"><stop offset="0" stop-color="#4fd1c5" stop-opacity="0.14"/><stop offset="1" stop-color="#4fd1c5" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="#0b0e14"/>
+        <rect width="1600" height="900" fill="url(#dots)"/>
+        <rect width="1600" height="900" fill="url(#g1)"/>
+        <text x="80" y="84" font-size="22" fill="#4fd1c5" font-weight="700" letter-spacing="0.16em">MAKE IT STICK · COGNITIVE SCIENCE</text>
+        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">Active Recall နဲ့ Spaced Repetition က ဘာကြောင့် အလုပ်ဖြစ်လဲ</text>
+        <g class="in">
+          <rect x="100" y="230" width="1400" height="230" rx="22" fill="#121824" stroke="#2d3748" stroke-width="2"/>
+          <text x="150" y="302" font-size="27" fill="#fc8181" font-weight="700">Passive Rereading</text>
+          <text x="150" y="338" font-size="21" fill="#8a94a8">Highlight လုပ်၊ ထပ်ခါထပ်ခါ ဖတ်</text>
+          <rect x="520" y="282" width="760" height="42" rx="21" fill="#1a2130"/>
+          <rect x="520" y="282" width="170" height="42" rx="21" fill="#fc8181" class="b1"/>
+          <text x="1315" y="312" font-size="26" fill="#fc8181" font-weight="700" class="mono">Low</text>
+          <text x="150" y="402" font-size="27" fill="#68d391" font-weight="700">Active Recall + Teaching</text>
+          <text x="150" y="438" font-size="21" fill="#8a94a8">စာအုပ်ပိတ်ပြီး ဦးနှောက်ထဲက ဆွဲထုတ်</text>
+          <rect x="520" y="382" width="760" height="42" rx="21" fill="#1a2130"/>
+          <rect x="520" y="382" width="640" height="42" rx="21" fill="#68d391" class="b2"/>
+          <text x="1315" y="412" font-size="26" fill="#68d391" font-weight="700" class="mono">High</text>
+        </g>
+        <g class="in" style="animation-delay:.25s">
+          <rect x="100" y="510" width="440" height="270" rx="22" fill="#121824" stroke="#f6c453" stroke-width="2.5"/>
+          <text x="140" y="574" font-size="28" fill="#f6c453" font-weight="700">1. Desirable Difficulty</text>
+          <text x="140" y="628" font-size="23" fill="#cbd5e0">ဦးနှောက်နည်းနည်း ပင်ပန်းမှ</text>
+          <text x="140" y="668" font-size="23" fill="#8a94a8">မှတ်ဉာဏ်လမ်းကြောင်းတွေ</text>
+          <text x="140" y="708" font-size="23" fill="#8a94a8">တကယ် ခိုင်မာလာတယ်</text>
+        </g>
+        <g class="in" style="animation-delay:.38s">
+          <rect x="580" y="510" width="440" height="270" rx="22" fill="#121824" stroke="#4fd1c5" stroke-width="2.5"/>
+          <text x="620" y="574" font-size="28" fill="#4fd1c5" font-weight="700">2. Spaced Repetition</text>
+          <text x="620" y="628" font-size="23" fill="#cbd5e0">မေ့ခါနီး အချိန်မှာ ပြန်နွှေးပါ</text>
+          <text x="620" y="668" font-size="23" fill="#8a94a8">၁ ရက်၊ ၃ ရက်၊ ၁ ပတ် ခြားပြီး</text>
+          <text x="620" y="708" font-size="23" fill="#8a94a8">ပြန်ဆွဲထုတ်မှ ရေရှည်စွဲတယ်</text>
+        </g>
+        <g class="in" style="animation-delay:.5s">
+          <rect x="1060" y="510" width="440" height="270" rx="22" fill="#121824" stroke="#b794f6" stroke-width="2.5"/>
+          <text x="1100" y="574" font-size="28" fill="#b794f6" font-weight="700">3. Jargon Check</text>
+          <text x="1100" y="628" font-size="23" fill="#cbd5e0">စကားလုံးအကြီးကြီးနောက်မှာ</text>
+          <text x="1100" y="668" font-size="23" fill="#8a94a8">မသိသေးတာကို ဖုံးမထားပါနဲ့</text>
+          <text x="1100" y="708" font-size="23" fill="#8a94a8">ရိုးရိုးရှင်းပြနိုင်မှ ကျော်ပါ</text>
+        </g>
+        </svg>
+  whiteboardAssets:
+    - id: wb-title
+      kind: text
+      x: 270
+      y: 165
+      width: 780
+      height: 48
+      text: "Passive Trap vs Active Retrieval"
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: wb-bad-box
+      kind: rectangle
+      x: 270
+      y: 245
+      width: 360
+      height: 310
+      strokeColor: "#e03131"
+      rounded: true
+      strokeStyle: dashed
+    - id: wb-bad-label
+      kind: text
+      x: 290
+      y: 268
+      width: 320
+      height: 40
+      text: "Tutorial Trap"
+      fontSize: 30
+      strokeColor: "#e03131"
+      align: center
+    - id: wb-bad-line1
+      kind: text
+      x: 290
+      y: 335
+      width: 320
+      height: 40
+      text: "Watch + Highlight"
+      fontSize: 28
+      strokeColor: "#1e1e1e"
+      align: center
+    - id: wb-bad-line2
+      kind: text
+      x: 290
+      y: 410
+      width: 320
+      height: 40
+      text: "Feels familiar"
+      fontSize: 28
+      strokeColor: "#1e1e1e"
+      align: center
+    - id: wb-bad-line3
+      kind: text
+      x: 290
+      y: 480
+      width: 320
+      height: 40
+      text: "Blank at interview"
+      fontSize: 28
+      strokeColor: "#e03131"
+      align: center
+    - id: wb-arrow
+      kind: freedraw
+      stroke: arrow-right
+      x: 645
+      y: 380
+      width: 60
+      height: 40
+      strokeColor: "#1971c2"
+    - id: wb-good-box
+      kind: rectangle
+      x: 720
+      y: 245
+      width: 360
+      height: 310
+      strokeColor: "#2f9e44"
+      rounded: true
+    - id: wb-good-label
+      kind: text
+      x: 740
+      y: 268
+      width: 320
+      height: 40
+      text: "Feynman Loop"
+      fontSize: 30
+      strokeColor: "#2f9e44"
+      align: center
+    - id: wb-good-line1
+      kind: text
+      x: 740
+      y: 335
+      width: 320
+      height: 40
+      text: "Close the notes"
+      fontSize: 28
+      strokeColor: "#1e1e1e"
+      align: center
+    - id: wb-good-line2
+      kind: text
+      x: 740
+      y: 410
+      width: 320
+      height: 40
+      text: "Explain out loud"
+      fontSize: 28
+      strokeColor: "#1e1e1e"
+      align: center
+    - id: wb-good-line3
+      kind: text
+      x: 740
+      y: 480
+      width: 320
+      height: 40
+      text: "Fix every gap"
+      fontSize: 28
+      strokeColor: "#2f9e44"
+      align: center
+
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 101
+
+runtime:
+  kind: webcontainer
+  adapterVersion: 1
+  defaultMode: live
+  initCommand: ""
+  runCommand: pnpm dev
+  environment: {}
+
+scenes:
+  - id: hook
+    chapter: နာမည်သိတာနဲ့ တကယ်နားလည်တာ
+    narration: >-
+      [[mark:show-hook1]] စာအုပ်တစ်အုပ်ကို အစအဆုံးဖတ်၊ အရောင်စုံ highlight တွေလုပ်၊ video course တွေ
+      ဆက်တိုက်ကြည့်ပြီး နောက်တစ်ပတ်ကျတော့ ဘာမှပြန်မပြောနိုင် ဖြစ်ဖူးပါသလား။ [[mark:pt-illusion]]
+      စိတ်ပညာမှာ ဒါကို Illusion of Competence လို့ ခေါ်ပါတယ်။ စာမျက်နှာတွေကို ထပ်ခါထပ်ခါ မြင်နေရတော့
+      ဦးနှောက်က မျက်စိထဲ ရင်းနှီးလာတာကိုပဲ ငါတတ်သွားပြီလို့ အထင်မှားသွားတာပါ။ [[mark:show-hook2]]
+      နိုဘယ်ဆုရှင် ရူပဗေဒပညာရှင် Richard Feynman ပြောခဲ့တဲ့ စကားတစ်ခွန်း ရှိပါတယ်။ အရာတစ်ခုရဲ့ နာမည်ကို
+      သိတာနဲ့ အဲဒီအရာကို တကယ်နားလည်တာ လုံးဝ မတူဘူးတဲ့။ [[mark:pt-true]] ဥပမာ ဒီနေ့ course တစ်ခုလုံးမှာ
+      ကျွန်တော်တို့ ဘဝ၊ အသိပညာနဲ့ အသက်မွေးဝမ်းကျောင်းအတွက် အခြေခံအကျဆုံး စွမ်းရည်ဖြစ်တဲ့ သင်ယူခြင်းအတတ်ပညာ
+      Learn How to Learn ကနေ စတင်သွားကြပါမယ်။
+    sources:
+      - {
+          title: "Richard P. Feynman — Surely You're Joking, Mr. Feynman! (W. W. Norton)",
+          url: "https://wwnorton.com/books/Surely-Youre-Joking-Mr-Feynman/",
+        }
+      - {
+          title: "Brown, Roediger & McDaniel — Make It Stick (Harvard University Press)",
+          url: "https://www.hup.harvard.edu/books/9780674729018",
+        }
+    actions:
+      - { id: show-hook1, type: slide.show, at: { mark: show-hook1 }, slideId: hook-1 }
+      - {
+          id: pt-illusion,
+          type: slide.point,
+          at: { mark: pt-illusion },
+          target: { x: 0.256, y: 0.365 },
+        }
+      - { id: show-hook2, type: slide.show, at: { mark: show-hook2 }, slideId: hook-2 }
+      - { id: pt-true, type: slide.point, at: { mark: pt-true }, target: { x: 0.744, y: 0.365 } }
+
+  - id: origin
+    chapter: ဘာကြောင့် အခုခေတ်မှာ ပိုအရေးကြီးလဲ
+    narration: >-
+      [[mark:show-origin]] လွန်ခဲ့တဲ့ နှစ်ငါးဆယ်လောက်ကဆိုရင် အသိပညာဆိုတာ ရှားပါးပါတယ်။ စာကြည့်တိုက်သွားရတယ်၊
+      စာအုပ်ရှာရတယ်၊ အလွတ်ကျက်ထားမှ မှတ်မိပါတယ်။ [[mark:pt-ai]] ဒီနေ့ Internet နဲ့ AI ခေတ်မှာတော့
+      ဘာမေးမေး စက္ကန့်ပိုင်းအတွင်း အဖြေရနေပါပြီ။ အချက်အလက်ကို ရှာနိုင်တာက အားသာချက် မဟုတ်တော့ပါဘူး။
+      [[mark:pt-edge]] တကယ့် အားသာချက်က ရလာတဲ့ အသိပညာကို မြန်မြန်ဆန်ဆန် နားလည်၊ ကိုယ့်ဦးနှောက်ထဲမှာ
+      ပြန်ချိတ်ဆက်ပြီး လက်တွေ့အသုံးချနိုင်တဲ့ Meta-Learning စွမ်းရည်ပါ။ Richard Feynman ဟာ သူ့ရဲ့
+      ကျောင်းသားဘဝကတည်းက ခက်ခဲတဲ့ ရူပဗေဒသီအိုရီတွေကို မှတ်စုစာအုပ်အလွတ်တစ်အုပ်ထဲမှာ အရိုးရှင်းဆုံး
+      ပြန်ရေးချရင်း ဒီနည်းလမ်းကို တည်ဆောက်ခဲ့တာ ဖြစ်ပါတယ်။
+    sources:
+      - {
+          title: "Scott H. Young — Ultralearning (Harper Business)",
+          url: "https://www.scotthyoung.com/blog/ultralearning/",
+        }
+    actions:
+      - { id: show-origin, type: slide.show, at: { mark: show-origin }, slideId: origin-1 }
+      - { id: pt-ai, type: slide.point, at: { mark: pt-ai }, target: { x: 0.619, y: 0.585 } }
+      - { id: pt-edge, type: slide.point, at: { mark: pt-edge }, target: { x: 0.85, y: 0.585 } }
+
+  - id: framework
+    chapter: Feynman Technique ၄ ဆင့်နှင့် Active Recall
+    narration: >-
+      [[mark:show-f1]] Feynman Technique မှာ ရိုးရှင်းပေမဲ့ အရမ်းထိရောက်တဲ့ အဆင့် လေးဆင့် ရှိပါတယ်။
+      [[mark:pt-step1]] ပထမအဆင့်က ကိုယ်သင်ချင်တဲ့ ခေါင်းစဉ်တစ်ခုကို ရွေးပြီး စာရွက်အလွတ်တစ်ရွက်ရဲ့ ထိပ်မှာ
+      နာမည်တပ် လေ့လာပါ။ [[mark:pt-step2]] ဒုတိယအဆင့်က အရေးကြီးဆုံးပါ။ စာအုပ်ကို ပိတ်လိုက်ပြီး အသက် ဆယ့်နှစ်နှစ်အရွယ်
+      ကလေးတစ်ယောက် နားလည်အောင် ကိုယ်ပိုင်စကားလုံးနဲ့ ပြန်ရှင်းပြ ရေးချကြည့်ပါ။ ဝေါဟာရအကြီးကြီးတွေ
+      လုံးဝ မသုံးပါနဲ့။ [[mark:show-f2]] [[mark:pt-step3]] တတိယအဆင့်မှာ ကိုယ်ရေးနေရင်း ထစ်ငေါ့သွားတဲ့နေရာ၊
+      စကားလုံးအကြီးကြီးနဲ့ ဖုံးလိုက်ချင်တဲ့ နေရာတွေ ပေါ်လာပါလိမ့်မယ်။ အဲဒီနေရာတွေက ကိုယ် တကယ်
+      နားမလည်သေးတဲ့ ဟာကွက်တွေပါ။ [[mark:pt-step4]] စတုတ္ထအဆင့်က မူရင်းစာအုပ်ဆီ ပြန်သွား၊ အဲဒီဟာကွက်ကို
+      ပြန်ဖြည့်ပြီး နေ့စဉ်ဘဝထဲက ဥပမာတစ်ခုနဲ့ ချိတ်ဆက်ကာ ချောမွေ့တဲ့အထိ ထပ်ရှင်းပြတာပါ။
+      [[mark:show-f3]] Make It Stick စာအုပ်ထဲက သုတေသနတွေကလည်း ဒါကို အတည်ပြုပါတယ်။ [[mark:pt-recall]]
+      စာကို ထပ်ဖတ်နေတာထက် စာအုပ်ပိတ်ပြီး ဦးနှောက်ထဲက ပြန်ဆွဲထုတ်ရတဲ့ Active Recall နဲ့ မေ့ခါနီးမှာ
+      ပြန်နွှေးပေးတဲ့ Spaced Repetition က ဦးနှောက်ကို Desirable Difficulty ပေးပြီး မှတ်ဉာဏ်ကို အဆပေါင်းများစွာ
+      ခိုင်မာစေပါတယ်။
+    sources:
+      - {
+          title: "Brown, Roediger & McDaniel — Make It Stick: Retrieval Practice",
+          url: "https://www.hup.harvard.edu/books/9780674729018",
+        }
+      - {
+          title: "Farnam Street — The Feynman Technique",
+          url: "https://fs.blog/feynman-technique/",
+        }
+    actions:
+      - { id: show-f1, type: slide.show, at: { mark: show-f1 }, slideId: feynman-1 }
+      - { id: pt-step1, type: slide.point, at: { mark: pt-step1 }, target: { x: 0.153, y: 0.375 } }
+      - { id: pt-step2, type: slide.point, at: { mark: pt-step2 }, target: { x: 0.397, y: 0.375 } }
+      - { id: show-f2, type: slide.show, at: { mark: show-f2 }, slideId: feynman-2 }
+      - { id: pt-step3, type: slide.point, at: { mark: pt-step3 }, target: { x: 0.641, y: 0.375 } }
+      - { id: pt-step4, type: slide.point, at: { mark: pt-step4 }, target: { x: 0.866, y: 0.375 } }
+      - { id: show-f3, type: slide.show, at: { mark: show-f3 }, slideId: feynman-3 }
+      - { id: pt-recall, type: slide.point, at: { mark: pt-recall }, target: { x: 0.25, y: 0.475 } }
+
+  - id: traps
+    chapter: လက်တွေ့ထောင်ချောက်နှင့် အသုံးချမှု
+    narration: >-
+      [[mark:close-slide]] လက်တွေ့ဘဝမှာ ကျွန်တော်တို့ အများဆုံး ကျတတ်တဲ့ ထောင်ချောက်ကို whiteboard ပေါ်မှာ
+      ယှဉ်ဆွဲကြည့်ရအောင်။ [[mark:draw-bad]] ဘယ်ဘက်က Tutorial Trap ပါ။ Coding tutorial တွေ၊ စီးပွားရေး
+      video တွေ အပိုင်းဆယ်ပိုင်း ဆက်တိုက်ကြည့်ပြီး ခေါင်းညိတ်နေတာ၊ စာအုပ်ထဲမှာ အဝါရောင် highlight တွေ
+      တစ်မျက်နှာလုံး ခြယ်ထားတာက ကြည့်နေတုန်းမှာ အရမ်းနားလည်သလို ခံစားရပါတယ်။ ဒါပေမဲ့ interview ခန်းထဲရောက်တဲ့အခါ၊
+      တကယ့် project မှာ သုံးရတဲ့အခါ ခေါင်းထဲမှာ ဗလာ ဖြစ်သွားတတ်ပါတယ်။ [[mark:draw-good]] ညာဘက်က
+      Feynman Loop ပါ။ ဘယ်အကြောင်းအရာမဆို သင်ပြီးတာနဲ့ note ကို ပိတ်ပါ၊ ကိုယ့်ဘာသာ အသံထွက် ရှင်းပြကြည့်ပါ။
+      [[mark:pt-gap]] ထစ်သွားတဲ့နေရာကို ချက်ချင်းပြန်ပြင်တဲ့ အလေ့အကျင့်ကပဲ tutorial ကြည့်နေရုံကနေ
+      တကယ်တတ်မြောက်သူအဖြစ် ပြောင်းပေးတာ ဖြစ်ပါတယ်။
+    sources:
+      - {
+          title: "Scott H. Young — Ultralearning: Retrieval & Feedback",
+          url: "https://www.scotthyoung.com/blog/ultralearning/",
+        }
+    actions:
+      - { id: close-slide, type: slide.close, at: { mark: close-slide } }
+      - id: draw-bad
+        type: whiteboard.apply
+        at: { mark: draw-bad }
+        open: true
+        upsertIds:
+          - wb-title
+          - wb-bad-box
+          - wb-bad-label
+          - wb-bad-line1
+          - wb-bad-line2
+          - wb-bad-line3
+        drawMs: 2400
+      - id: draw-good
+        type: whiteboard.apply
+        at: { mark: draw-good }
+        upsertIds:
+          - wb-arrow
+          - wb-good-box
+          - wb-good-label
+          - wb-good-line1
+          - wb-good-line2
+          - wb-good-line3
+        drawMs: 2400
+      - {
+          id: pt-gap,
+          type: whiteboard.point,
+          at: { mark: pt-gap },
+          target: { assetId: wb-good-line3 },
+        }
+
+  - id: practice
+    chapter: ၁၅ မိနစ် လက်တွေ့လေ့ကျင့်ခန်း
+    narration: >-
+      [[mark:open-nb]] အခု ကျွန်တော်တို့ရဲ့ notebook file ကို ဖွင့်ပြီး ဒီနေ့အတွက် အဓိကမှတ်စုနဲ့
+      ၁၅ မိနစ် လက်တွေ့လေ့ကျင့်ခန်းကို ရေးထည့်ထားလိုက်ပါမယ်။ [[mark:type-nb]] ဒီ lesson ကနေ ယူသွားရမယ့်
+      အချက် သုံးချက် ရှိပါတယ်။ ပထမ၊ စာပြန်ဖတ်ရုံနဲ့ နားလည်ပြီလို့ မယူဆပါနဲ့။ ဒုတိယ၊ ရိုးရိုးရှင်းရှင်း
+      မရှင်းပြနိုင်သေးရင် အဲဒီနေရာမှာ ဟာကွက်ရှိနေပါပြီ။ တတိယ၊ စာအုပ်ပိတ်ပြီး ပြန်ဆွဲထုတ်တဲ့ Active Recall ကို
+      နေ့စဉ်သုံးပါ။ [[mark:sel-ex]] ဒီနေရာမှာ lesson ကို ခဏ pause လုပ်ပြီး ကိုယ်ပြီးခဲ့တဲ့ အပတ်က ဖတ်ခဲ့တဲ့
+      ခေါင်းစဉ်တစ်ခုကို စာအုပ်မကြည့်ဘဲ ဒီ notebook ထဲမှာ ရိုးရိုးရှင်းရှင်း ချရေးကြည့်ပါ။ ထစ်သွားတဲ့ နေရာကို
+      အမှတ်အသားလုပ်ပြီးမှ ပြန်ရှာဖတ်ပါ။ တကယ်နားလည်ခြင်းဆိုတာ ရှုပ်ထွေးတာကို ရိုးရှင်းအောင် ပြန်ပြောနိုင်ခြင်းပါ။
+      နောက် lesson မှာတော့ ကိုယ်မသိသေးတာကိုတောင် မသိဘဲ ဖြစ်နေတတ်တဲ့ Unknown Unknowns တွေကို ဘယ်လို
+      ရှာဖွေပြီး အဆင့်ဆင့် သင်ယူမလဲဆိုတာ ဆက်လေ့လာသွားကြပါမယ်။
+    sources:
+      - {
+          title: "Life, Learning & Career Mastery Course Outline — Lesson 1.1",
+          url: "https://github.com/channyeintun/next-editor",
+        }
+    actions:
+      - { id: close-wb, type: whiteboard.apply, at: { mark: open-nb }, open: false }
+      - {
+          id: open-nb,
+          type: workspace.openFile,
+          at: { afterAction: close-wb },
+          path: notebook/01-feynman-technique.md,
+        }
+      - id: type-nb
+        type: editor.type
+        at: { mark: type-nb }
+        target:
+          { file: notebook/01-feynman-technique.md, after: "## My Practice Sheet\n", occurrence: 1 }
+        text: |
+
+          ### 3 Key Takeaways
+          1. Familiarity from rereading is not true understanding.
+          2. If you need heavy jargon to explain it, you found a knowledge gap.
+          3. Active recall + spaced repetition build lasting mental models.
+
+          ### 15-Minute Feynman Exercise (Pause & Fill In)
+          - **Topic I studied this week:** 
+          - **My 12-year-old explanation (no jargon):** 
+          - **Where I got stuck (my real gap):** 
+          - **Simple everyday analogy:** 
+        cadence: line-by-line
+      - id: sel-ex
+        type: editor.select
+        at: { mark: sel-ex }
+        target:
+          {
+            file: notebook/01-feynman-technique.md,
+            text: "### 15-Minute Feynman Exercise (Pause & Fill In)\n- **Topic I studied this week:** ",
+            occurrence: 1,
+          }
+      - {
+          id: expect-nb,
+          type: expect.file,
+          at: { afterAction: type-nb },
+          path: notebook/01-feynman-technique.md,
+          contains: "### 15-Minute Feynman Exercise",
+        }
+
+checks:
+  - { type: timing.p95Ms, max: 300 }

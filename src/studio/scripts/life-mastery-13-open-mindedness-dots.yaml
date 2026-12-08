@@ -1,0 +1,432 @@
+# Life, Learning & Career Mastery — Lesson 3.4 (Burmese)
+# Module 3: Thinking, Psychology & Reading
+# Topic: Open-mindedness, Filtering Bad Signals & Connecting the Dots
+# Anchor books: Principles (Ray Dalio); The Signal and the Noise (Nate Silver); Science and Sanity (Korzybski); Steve Jobs (2005)
+schemaVersion: 1
+
+lesson:
+  slug: life-mastery-13-open-mindedness-dots
+  title: "Life & Career 13: Open-mindedness၊ Signal စစ်ထုတ်ခြင်းနှင့် Dots ချိတ်ဆက်ခြင်း"
+  locale: my-MM
+  workspace:
+    lessonType: javascript
+    name: Life & Career Mastery
+    entryFilePath: notebook/13-open-mindedness-dots.md
+    sidebarStartsCollapsed: true
+    files:
+      README.md: |
+        # ဘဝ၊ အသိပညာနှင့် အသက်မွေးဝမ်းကျောင်းဆိုင်ရာ လက်တွေ့လမ်းညွှန်
+
+        ## Module 3 — Lesson 3.4
+        - **Lesson 3.4**: Open-mindedness & Connecting the Dots (`notebook/13-open-mindedness-dots.md`)
+        - Anchor Books: *Principles* (Ray Dalio), *The Signal and the Noise* (Nate Silver), *Steve Jobs*
+      notebook/13-open-mindedness-dots.md: |+
+        # Lesson 3.4 — Open-mindedness & Connecting the Dots
+
+        ## Core Principle
+        > "The map is not the territory — and you can only connect the dots looking backward."
+
+        ## My Curiosity Swap & Signal Filter
+      package.json: |
+        {
+          "name": "life-career-mastery",
+          "private": true,
+          "version": "1.0.0",
+          "scripts": {
+            "dev": "echo concept lesson: nothing to run"
+          }
+        }
+  slides:
+    - id: map-1
+      contentType: html
+      name: "The Map Is Not the Territory — Avoiding Labels"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+        <style>
+          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
+          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+          @keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+          .in{animation:in .55s ease-out both}
+          .d1{animation-delay:.22s}
+          .glow{animation:pulse 3s ease-in-out infinite}
+          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+        </style>
+        <defs>
+          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
+          <radialGradient id="g1" cx="0.72" cy="0.45" r="0.6"><stop offset="0" stop-color="#4fd1c5" stop-opacity="0.16"/><stop offset="1" stop-color="#4fd1c5" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="#0b0e14"/>
+        <rect width="1600" height="900" fill="url(#dots)"/>
+        <rect width="1600" height="900" fill="url(#g1)"/>
+        <text x="80" y="84" font-size="22" fill="#4fd1c5" font-weight="700" letter-spacing="0.16em">MODULE 3 · LESSON 3.4 · MAP VS TERRITORY</text>
+        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">လူတွေကို တံဆိပ်ကပ်လိုက်ရင် လက်တွေ့အမှန်တရားကို မမြင်တော့ဘူး</text>
+        <g class="in">
+          <rect x="100" y="235" width="640" height="550" rx="24" fill="#121824" stroke="#fc8181" stroke-width="2.5"/>
+          <text x="420" y="305" font-size="30" text-anchor="middle" fill="#fc8181" font-weight="700">Rigid Labels (Over-Abstraction)</text>
+          <rect x="165" y="355" width="220" height="68" rx="12" fill="#fc8181" opacity="0.16" stroke="#fc8181" stroke-width="2"/>
+          <text x="275" y="398" font-size="23" text-anchor="middle" fill="#fc8181" font-weight="700">"ပျင်းတဲ့လူ"</text>
+          <rect x="445" y="355" width="220" height="68" rx="12" fill="#fc8181" opacity="0.16" stroke="#fc8181" stroke-width="2"/>
+          <text x="555" y="398" font-size="23" text-anchor="middle" fill="#fc8181" font-weight="700">"မာနကြီးသူ"</text>
+          <text x="145" y="510" font-size="24" fill="#edf2f7">• Code နဲ့ သင်္ချာမှာ Abstraction ကောင်းပေမဲ့</text>
+          <text x="145" y="555" font-size="24" fill="#edf2f7">  သက်ရှိလူသားတွေကို သေတ္တာထဲ ပိတ်ထည့်လို့မရ</text>
+          <text x="145" y="635" font-size="23" fill="#cbd5e0">Fundamental Attribution Error — သူ့အခြေအနေကို</text>
+          <text x="145" y="675" font-size="23" fill="#fc8181">မကြည့်ဘဲ စရိုက်တစ်ခုတည်းနဲ့ အပြစ်တင်မိ</text>
+        </g>
+        <g class="in d1">
+          <rect x="860" y="235" width="640" height="550" rx="24" fill="#121824" stroke="#4fd1c5" stroke-width="3"/>
+          <rect x="860" y="235" width="640" height="550" rx="24" fill="#4fd1c5" opacity="0.06"/>
+          <text x="1180" y="305" font-size="30" text-anchor="middle" fill="#4fd1c5" font-weight="700">Radical Open-Mindedness (Ray Dalio)</text>
+          <circle cx="1180" cy="405" r="56" fill="none" stroke="#4fd1c5" stroke-width="3" class="glow"/>
+          <text x="1180" y="413" font-size="22" text-anchor="middle" fill="#edf2f7" font-weight="700">Context</text>
+          <text x="905" y="520" font-size="24" fill="#edf2f7">• "ငါ့မြေပုံက လက်တွေ့မြေပြင် အစစ် မဟုတ်သေးဘူး"</text>
+          <text x="905" y="575" font-size="24" fill="#edf2f7">• Strong views, loosely held — သဘောထားကွဲလွဲမှုကို</text>
+          <text x="905" y="618" font-size="24" fill="#edf2f7">  ခြိမ်းခြောက်မှုမဟုတ်ဘဲ သင်ယူခွင့်အဖြစ် မြင်</text>
+          <text x="905" y="695" font-size="23" fill="#68d391" font-weight="600">အကဲဖြတ်မယ့်အစား စူးစမ်းမေးခွန်းထုတ်ပါ</text>
+        </g>
+        </svg>
+    - id: signal-1
+      contentType: html
+      name: "Signal vs Noise Information Filter"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+        <style>
+          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
+          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+          @keyframes pass{0%{offset-distance:0%;opacity:0}15%{opacity:1}85%{opacity:1}100%{offset-distance:100%;opacity:0}}
+          @keyframes drop{0%{transform:translateY(0);opacity:1}100%{transform:translateY(95px);opacity:0}}
+          .in{animation:in .55s ease-out both}
+          .d1{animation-delay:.22s}
+          .sig{opacity:0;offset-path:path('M 230 480 L 1360 480');animation:pass 2.8s linear infinite}
+          .sig2{opacity:0;offset-path:path('M 230 440 L 760 475 L 1360 475');animation:pass 2.8s linear 1.1s infinite}
+          .noi{animation:drop 2.1s ease-in infinite}
+          .noi2{animation:drop 2.1s ease-in .8s infinite}
+          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+        </style>
+        <defs>
+          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
+          <radialGradient id="g1" cx="0.5" cy="0.5" r="0.6"><stop offset="0" stop-color="#f6c453" stop-opacity="0.14"/><stop offset="1" stop-color="#f6c453" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="#0b0e14"/>
+        <rect width="1600" height="900" fill="url(#dots)"/>
+        <rect width="1600" height="900" fill="url(#g1)"/>
+        <text x="80" y="84" font-size="22" fill="#f6c453" font-weight="700" letter-spacing="0.16em">THE SIGNAL AND THE NOISE · CLAUDE SHANNON</text>
+        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">Garbage In, Garbage Out — မကောင်းတဲ့ Signal တွေကို စစ်ထုတ်ပါ</text>
+        <g class="in">
+          <rect x="90" y="340" width="350" height="280" rx="22" fill="#121824" stroke="#94a3b8" stroke-width="2.5"/>
+          <text x="265" y="405" font-size="28" text-anchor="middle" fill="#edf2f7" font-weight="700">Daily Inputs</text>
+          <text x="125" y="465" font-size="22" fill="#fc8181">• အတင်းအဖျင်းနဲ့ ကောလာဟလ</text>
+          <text x="125" y="510" font-size="22" fill="#fc8181">• ဒေါသဆွတဲ့ Outrage posts</text>
+          <text x="125" y="560" font-size="22" fill="#4fd1c5">• အထောက်အထားရှိတဲ့ သုတေသန</text>
+        </g>
+        <polygon points="590,320 930,415 930,545 590,640" fill="#121824" stroke="#f6c453" stroke-width="3.5"/>
+        <polygon points="590,320 930,415 930,545 590,640" fill="#f6c453" opacity="0.1"/>
+        <text x="740" y="475" font-size="28" text-anchor="middle" fill="#f6c453" font-weight="700">Critical</text>
+        <text x="740" y="512" font-size="26" text-anchor="middle" fill="#edf2f7" font-weight="600">Signal Filter</text>
+        <circle cx="660" cy="645" r="10" fill="#fc8181" class="noi"/>
+        <circle cx="770" cy="635" r="10" fill="#fc8181" class="noi2"/>
+        <text x="720" y="795" font-size="24" text-anchor="middle" fill="#fc8181" font-weight="600">Bad Signals Dropped (Noise)</text>
+        <line x1="930" y1="480" x2="1125" y2="480" stroke="#4fd1c5" stroke-width="6"/>
+        <circle r="10" fill="#4fd1c5" class="sig"/>
+        <circle r="9" fill="#68d391" class="sig2"/>
+        <g class="in d1">
+          <rect x="1135" y="340" width="375" height="280" rx="22" fill="#121824" stroke="#68d391" stroke-width="3"/>
+          <rect x="1135" y="340" width="375" height="280" rx="22" fill="#68d391" opacity="0.07"/>
+          <text x="1322" y="405" font-size="28" text-anchor="middle" fill="#68d391" font-weight="700">Clean Mental Model</text>
+          <text x="1175" y="470" font-size="23" fill="#edf2f7">အရည်အသွေးကောင်းတဲ့ Signal</text>
+          <text x="1175" y="515" font-size="23" fill="#edf2f7">တွေပဲ ဝင်လာမှ</text>
+          <text x="1175" y="565" font-size="23" fill="#68d391" font-weight="600">မှန်ကန်တဲ့ ဆုံးဖြတ်ချက် ထွက်</text>
+        </g>
+        </svg>
+    - id: dots-1
+      contentType: html
+      name: "Connecting the Dots Constellation"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+        <style>
+          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
+          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+          @keyframes dr{from{stroke-dasharray:1;stroke-dashoffset:1;opacity:.2}to{stroke-dasharray:1;stroke-dashoffset:0;opacity:1}}
+          @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+          .in{animation:in .55s ease-out both}
+          .dr{animation:dr 1.4s ease-out both}
+          .star{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out infinite}
+          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+        </style>
+        <defs>
+          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
+          <radialGradient id="g1" cx="0.5" cy="0.5" r="0.65"><stop offset="0" stop-color="#b794f6" stop-opacity="0.18"/><stop offset="1" stop-color="#b794f6" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="#0b0e14"/>
+        <rect width="1600" height="900" fill="url(#dots)"/>
+        <rect width="1600" height="900" fill="url(#g1)"/>
+        <text x="80" y="84" font-size="22" fill="#b794f6" font-weight="700" letter-spacing="0.16em">CONNECTING THE DOTS · STEVE JOBS</text>
+        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">ဘဝရဲ့ အစက်အပြောက်တွေက နောက်ပြန်ကြည့်မှ ချိတ်ဆက်သွားတာပါ</text>
+        <path d="M 240 590 L 520 350 L 820 530 L 1110 320 L 1360 470" fill="none" stroke="#b794f6" stroke-width="5" class="dr" pathLength="1"/>
+        <path d="M 520 350 L 820 270 L 1110 320" fill="none" stroke="#4fd1c5" stroke-width="3" stroke-dasharray="8 8" class="dr" pathLength="1" style="animation-delay:.3s"/>
+        <circle cx="240" cy="590" r="24" fill="#4fd1c5" class="star"/>
+        <text x="240" y="655" font-size="23" text-anchor="middle" fill="#edf2f7" font-weight="600">စာအုပ်တစ်အုပ်</text>
+        <circle cx="520" cy="350" r="24" fill="#f6c453" class="star" style="animation-delay:.3s"/>
+        <text x="520" y="302" font-size="23" text-anchor="middle" fill="#edf2f7" font-weight="600">မထင်မှတ်တဲ့ Skill</text>
+        <circle cx="820" cy="530" r="24" fill="#fc8181" class="star" style="animation-delay:.6s"/>
+        <text x="820" y="595" font-size="23" text-anchor="middle" fill="#edf2f7" font-weight="600">အရင်က ကျရှုံးမှု</text>
+        <circle cx="1110" cy="320" r="24" fill="#b794f6" class="star" style="animation-delay:.9s"/>
+        <text x="1110" y="272" font-size="23" text-anchor="middle" fill="#edf2f7" font-weight="600">မိတ်ဆွေတစ်ဦး</text>
+        <circle cx="1360" cy="470" r="34" fill="#68d391" class="star" style="animation-delay:1.2s"/>
+        <text x="1360" y="545" font-size="26" text-anchor="middle" fill="#68d391" font-weight="700">Breakthrough!</text>
+        <g class="in">
+          <rect x="200" y="720" width="1200" height="105" rx="20" fill="#121824" stroke="#68d391" stroke-width="2.5"/>
+          <text x="800" y="782" font-size="26" text-anchor="middle" fill="#edf2f7" font-weight="600">စိတ်တံခါးဖွင့်ထားပြီး အတွေ့အကြုံကောင်းတွေ စုထားမှ နောင်နှစ်တွေမှာ မထင်မှတ်ဘဲ ချိတ်ဆက်လာမယ်</text>
+        </g>
+        </svg>
+  whiteboardAssets:
+    - id: wb-title
+      kind: text
+      x: 270
+      y: 165
+      width: 780
+      height: 48
+      text: "The Curiosity Swap"
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: wb-old
+      kind: rectangle
+      x: 275
+      y: 265
+      width: 365
+      height: 265
+      rounded: true
+      strokeColor: "#e03131"
+      strokeStyle: dashed
+    - id: wb-old-h
+      kind: text
+      x: 290
+      y: 295
+      width: 335
+      height: 40
+      text: "Drop Quick Label"
+      fontSize: 30
+      strokeColor: "#e03131"
+      align: center
+    - id: wb-old-1
+      kind: text
+      x: 290
+      y: 380
+      width: 335
+      height: 80
+      text: "They are lazy\nor useless"
+      fontSize: 28
+      strokeColor: "#1e1e1e"
+      align: center
+    - id: wb-arr
+      kind: freedraw
+      stroke: arrow-right
+      x: 652
+      y: 380
+      width: 56
+      height: 36
+      strokeColor: "#1971c2"
+    - id: wb-new
+      kind: rectangle
+      x: 720
+      y: 265
+      width: 365
+      height: 265
+      rounded: true
+      strokeColor: "#2f9e44"
+    - id: wb-new-h
+      kind: text
+      x: 735
+      y: 295
+      width: 335
+      height: 40
+      text: "Ask 2 Questions"
+      fontSize: 30
+      strokeColor: "#2f9e44"
+      align: center
+    - id: wb-new-1
+      kind: text
+      x: 735
+      y: 380
+      width: 335
+      height: 80
+      text: "What context?\nWhat can I learn?"
+      fontSize: 28
+      strokeColor: "#2f9e44"
+      align: center
+
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 304
+
+runtime:
+  kind: webcontainer
+  adapterVersion: 1
+  defaultMode: live
+  initCommand: ""
+  runCommand: pnpm dev
+  environment: {}
+
+scenes:
+  - id: map
+    chapter: မြေပုံသည် မြေပြင်မဟုတ် — လူများကို တံဆိပ်ကပ်ခြင်း၏ အန္တရာယ်
+    narration: >-
+      [[mark:show-map]] စိတ်ခံစားချက်ကို ထိန်းကျောင်းနိုင်ပြီဆိုရင် Module 3 ရဲ့ နောက်ဆုံးအဆင့်ဖြစ်တဲ့
+      Open-mindedness အကြောင်း လေ့လာပါမယ်။ တူညီတဲ့ ကမ္ဘာထဲ နေထိုင်နေပေမဲ့ အမြဲအဆိုးမြင်တတ်သူတွေက
+      ကိုယ့်ရှေ့က အခွင့်အလမ်းတိုင်းကို လွဲချော်နေချိန်မှာ စူးစမ်းတတ်သူတွေက ဘာကြောင့် လမ်းသစ်တွေ
+      မြင်နေရတာလဲ။       [[mark:pt-label]] Alfred Korzybski ပြောခဲ့သလို The map isn't the territory ပါ။
+      Code နဲ့ သင်္ချာမှာ abstraction လုပ်တာ ကောင်းပေမဲ့ သက်ရှိလူသားတွေကို ပျင်းတဲ့လူ၊ မာနကြီးသူလို့
+      သေတ္တာထဲ ပိတ်ထည့်တံဆိပ်ကပ်လိုက်ရင် Fundamental Attribution Error ဖြစ်ပြီး သူ့ရဲ့ လက်တွေ့အခြေအနေကို
+      မမြင်နိုင်တော့ပါဘူး။ [[mark:pt-open]] Ray Dalio ရဲ့ Radical Open-Mindedness အရ ကိုယ့်အမြင်ကို
+      အကြွင်းမဲ့ အမှန်လို့ မယူဆဘဲ သဘောထားကွဲလွဲမှုကို သင်ယူခွင့်အဖြစ် ကြိုဆိုတတ်ဖို့ လိုပါတယ်။
+    sources:
+      - {
+          title: "Ray Dalio — Principles: Be Radically Open-Minded (Simon & Schuster)",
+          url: "https://www.principles.com/",
+        }
+      - {
+          title: "Alfred Korzybski — Science and Sanity (Institute of General Semantics)",
+          url: "https://www.generalsemantics.org/",
+        }
+    actions:
+      - { id: show-map, type: slide.show, at: { mark: show-map }, slideId: map-1 }
+      - { id: pt-label, type: slide.point, at: { mark: pt-label }, target: { x: 0.26, y: 0.36 } }
+      - { id: pt-open, type: slide.point, at: { mark: pt-open }, target: { x: 0.74, y: 0.36 } }
+
+  - id: signal
+    chapter: Signal နှင့် Noise စစ်ထုတ်ခြင်း
+    narration: >-
+      [[mark:show-sig]] စိတ်သဘောထား ကျယ်ပြန့်တယ်ဆိုတာ တွေ့သမျှ အမှိုက်အားလုံး ဦးနှောက်ထဲ ထည့်ရမယ်လို့
+      မဆိုလိုပါဘူး။ Claude Shannon နဲ့ Nate Silver တို့ရဲ့ Signal versus Noise သဘောတရားအရ နေ့စဉ်
+      ဝင်လာတဲ့ အချက်အလက်တွေကို စစ်ထုတ်တတ်ဖို့ လိုပါတယ်။ [[mark:pt-filter]] အတင်းအဖျင်း၊ ကောလာဟလနဲ့
+      ဒေါသဆွတဲ့ outrage post တွေဟာ Bad Signals တွေပါ။ Garbage In, Garbage Out မို့ အဲဒီအဆိပ်တွေ
+      ဦးနှောက်ထဲ ဝင်များလာရင် ကိုယ့်ကောက်ချက်တွေလည်း အဆိုးမြင်ပြီး ပျက်စီးကုန်ပါတယ်။ [[mark:pt-clean]]
+      အထောက်အထားရှိတဲ့ သုတေသနနဲ့ လက်တွေ့အတွေ့အကြုံကောင်းတွေကိုပဲ ရွေးချယ်လက်ခံမှ ကြည်လင်တဲ့ Mental Model
+      တည်ဆောက်နိုင်မှာပါ။
+    sources:
+      - {
+          title: "Nate Silver — The Signal and the Noise (Penguin Press)",
+          url: "https://www.penguinrandomhouse.com/books/305825/the-signal-and-the-noise-by-nate-silver/",
+        }
+    actions:
+      - { id: show-sig, type: slide.show, at: { mark: show-sig }, slideId: signal-1 }
+      - { id: pt-filter, type: slide.point, at: { mark: pt-filter }, target: { x: 0.46, y: 0.56 } }
+      - { id: pt-clean, type: slide.point, at: { mark: pt-clean }, target: { x: 0.826, y: 0.48 } }
+
+  - id: dots
+    chapter: ဘဝ၏ အစက်အပြောက်များကို ချိတ်ဆက်ခြင်း
+    narration: >-
+      [[mark:show-dots]] စိတ်တံခါးဖွင့်ပြီး Signal ကောင်းတွေ စုဆောင်းထားတဲ့အခါ အံ့ဩစရာ ဖြစ်လာပါတယ်။
+      Steve Jobs ၂၀၀၅ စတန်းဖို့ဒ်မိန့်ခွန်းမှာ ပြောခဲ့တဲ့ Connecting the Dots ပါ။ [[mark:pt-const]]
+      ကိုယ်ဖတ်ခဲ့တဲ့ စာအုပ်တစ်အုပ်၊ မထင်မှတ်ဘဲ သင်ခဲ့တဲ့ skill တစ်ခု၊ အရင်က ကျရှုံးမှုတစ်ခုနဲ့ ခင်မင်ခဲ့တဲ့
+      မိတ်ဆွေတစ်ဦးဟာ အဲဒီအချိန်တုန်းကတော့ သီးခြားစီလို ထင်ရပါတယ်။ [[mark:pt-break]] ဒါပေမဲ့
+      နောင်နှစ်အနည်းငယ်အကြာ ပြန်ကြည့်လိုက်ချိန်မှာ အဲဒီအစက်အပြောက်တွေ အားလုံး မထင်မှတ်ဘဲ ချိတ်ဆက်သွားပြီး
+      ကိုယ်ပိုင် Breakthrough ကြီးတစ်ခု ဖြစ်လာတတ်ပါတယ်။
+    sources:
+      - {
+          title: "Steve Jobs — 2005 Stanford Commencement Address",
+          url: "https://news.stanford.edu/stories/2005/06/youve-got-find-love-jobs-says",
+        }
+    actions:
+      - { id: show-dots, type: slide.show, at: { mark: show-dots }, slideId: dots-1 }
+      - { id: pt-const, type: slide.point, at: { mark: pt-const }, target: { x: 0.325, y: 0.39 } }
+      - { id: pt-break, type: slide.point, at: { mark: pt-break }, target: { x: 0.85, y: 0.62 } }
+
+  - id: swap
+    chapter: Curiosity Swap — တံဆိပ်ကပ်မှုကို မေးခွန်းဖြင့် အစားထိုးခြင်း
+    narration: >-
+      [[mark:close-slide]] လက်တွေ့ဘဝမှာ အလွယ်တကူ အကဲဖြတ်မိတဲ့ အကျင့်ကို ဖျောက်ဖို့ whiteboard ပေါ်က
+      Curiosity Swap ကို လေ့ကျင့်ကြည့်ရအောင်။ [[mark:draw-old]] ဘယ်ဘက်က တံဆိပ်ကပ်မှုပါ — သူက ပျင်းတယ်၊
+      အသုံးမကျဘူးလို့ ချက်ချင်း သေတ္တာထဲ ပိတ်လိုက်တာမျိုးပါ။ [[mark:draw-new]] အဲဒီအစား ညာဘက်လို
+      စူးစမ်းမေးခွန်း နှစ်ခုနဲ့ အစားထိုးပါ — သူ ဘယ်လိုအခြေအနေနဲ့ အကန့်အသတ်တွေ ရင်ဆိုင်နေရတာ ဖြစ်နိုင်မလဲ၊
+      ဒီနေရာကနေ ငါ ဘာသင်ယူနိုင်သေးလဲ။
+    sources:
+      - {
+          title: "Ray Dalio — Principles: Overcoming Ego & Blind Spots",
+          url: "https://www.principles.com/",
+        }
+    actions:
+      - { id: close-slide, type: slide.close, at: { mark: close-slide } }
+      - id: draw-old
+        type: whiteboard.apply
+        at: { mark: draw-old }
+        open: true
+        upsertIds: [wb-title, wb-old, wb-old-h, wb-old-1]
+        drawMs: 1500
+      - id: draw-new
+        type: whiteboard.apply
+        at: { mark: draw-new }
+        upsertIds: [wb-arr, wb-new, wb-new-h, wb-new-1]
+        drawMs: 1500
+      - {
+          id: pt-new,
+          type: whiteboard.point,
+          at: { afterAction: draw-new },
+          target: { assetId: wb-new-1 },
+        }
+
+  - id: practice
+    chapter: Curiosity Swap လေ့ကျင့်ခန်းနှင့် Module 4 အကူးအပြောင်း
+    narration: >-
+      [[mark:open-nb]] အခု notebook ထဲမှာ Module 3 ရဲ့ နောက်ဆုံးအနှစ်ချုပ်နဲ့ Curiosity Swap လေ့ကျင့်ခန်းကို
+      ထည့်သွင်းလိုက်ပါမယ်။ [[mark:type-nb]] မှတ်ထားရမယ့် အချက် သုံးချက်က ပထမ၊ လူတွေကို တံဆိပ်မကပ်ဘဲ
+      မြေပုံနဲ့ မြေပြင်ကို ခွဲခြားမြင်ပါ။ ဒုတိယ၊ အတင်းအဖျင်းနဲ့ Bad Signals တွေကို စစ်ထုတ်ပစ်ပါ။
+      တတိယ၊ စိတ်တံခါးဖွင့်ပြီး အတွေ့အကြုံကောင်းတွေ စုထားမှ ဘဝရဲ့ Dots တွေ ချိတ်ဆက်လာပါမယ်။
+      [[mark:sel-ex]] ဒီနေရာမှာ pause လုပ်ပြီး မကြာသေးခင်က ကိုယ်အလွယ်တကူ တံဆိပ်ကပ်လိုက်မိတဲ့ လူ ဒါမှမဟုတ်
+      နယ်ပယ်တစ်ခုကို ရွေးကာ စူးစမ်းမေးခွန်း နှစ်ခု ပြောင်းရေးကြည့်ပါ။ အခု Module 3 မှာ စာဖတ်ခြင်း၊
+      bias ထိန်းခြင်း၊ EQ နဲ့ Open-mindedness တွေ ပြည့်စုံသွားပါပြီ။ နောက် Module 4 Lesson 4.1 မှာတော့
+      ဘဝအောင်မြင်မှုရဲ့ အရေးကြီးဆုံး စွမ်းရည်ဖြစ်တဲ့ People Skills နဲ့ Luck Surface Area အကြောင်း
+      စတင်လေ့လာသွားကြပါမယ်။
+    sources:
+      - {
+          title: "Life, Learning & Career Mastery Course Outline — Lesson 3.4",
+          url: "https://github.com/channyeintun/next-editor",
+        }
+    actions:
+      - { id: close-wb, type: whiteboard.apply, at: { mark: open-nb }, open: false }
+      - {
+          id: open-nb,
+          type: workspace.openFile,
+          at: { afterAction: close-wb },
+          path: notebook/13-open-mindedness-dots.md,
+        }
+      - id: type-nb
+        type: editor.type
+        at: { mark: type-nb }
+        target:
+          {
+            file: notebook/13-open-mindedness-dots.md,
+            after: "## My Curiosity Swap & Signal Filter\n",
+            occurrence: 1,
+          }
+        text: |
+
+          ### 3 Key Takeaways
+          1. The map is not the territory: do not trap living people inside rigid labels.
+          2. Filter out bad signals (gossip, outrage, rumors) to protect your mental models.
+          3. Stay radically open-minded so diverse life dots connect into breakthroughs later.
+
+          ### Curiosity Swap Exercise (Pause & Fill In)
+          - **One person or field I recently dismissed with a quick label:** 
+          - **Curiosity Q1 — What constraints or context might they be facing?** 
+          - **Curiosity Q2 — What useful perspective can I still learn here?** 
+          - **One source of daily noise/gossip I will filter out starting today:** 
+        cadence: line-by-line
+      - id: sel-ex
+        type: editor.select
+        at: { mark: sel-ex }
+        target:
+          {
+            file: notebook/13-open-mindedness-dots.md,
+            text: "### Curiosity Swap Exercise (Pause & Fill In)\n- **One person or field I recently dismissed with a quick label:** ",
+            occurrence: 1,
+          }
+      - {
+          id: expect-nb,
+          type: expect.file,
+          at: { afterAction: type-nb },
+          path: notebook/13-open-mindedness-dots.md,
+          contains: "### Curiosity Swap Exercise",
+        }
+
+checks:
+  - { type: timing.p95Ms, max: 300 }
