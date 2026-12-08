@@ -1,261 +1,554 @@
-# Life, Learning & Career Mastery — Lesson 4.1 (Burmese)
-# Module 4: Communication, People Skills & Networking
-# Topic: People Skills — The Most Important Life Skill & Luck Surface Area
-# Anchor books: Success and Luck (Robert Frank); The Luck Factor (Richard Wiseman); The Strength of Weak Ties (Mark Granovetter)
+# Life, Learning & Career Mastery — Lesson 4.1 (14):
+# People Skills — The Ultimate Multiplier & Luck Surface Area (Masterclass Edition)
+#
+# Deep concept lesson teaching:
+#   1) Hook: Ko Aung & Ko Min — identical talent & effort in Year 1, radically
+#      different trajectories by Year 5.
+#   2) The 70% Luck vs. 30% Controllable heuristic (honestly framed as founder
+#      heuristic backed by Robert Frank & Michael Mauboussin's empirical work
+#      on luck vs. skill — humility + agency).
+#   3) Additive vs. Multiplicative Math on Whiteboard 1:
+#      (Talent + Effort) × People Skills -> 9 × 0.2 = 1.8 vs 7 × 1.5 = 10.5,
+#      because every major opportunity is held by another human being.
+#   4) Mark Granovetter's 1973 Strength of Weak Ties + animated network graph
+#      (strong-tie information bubbles vs. warm weak-tie bridges).
+#   5) Jason Roberts's Luck Surface Area (Doing × Telling geometric area) +
+#      Richard Wiseman's 10-year Luck Factor research (newspaper experiment &
+#      open, relaxed noticeability).
+#   6) Burmese workplace realities & 3 common traps (Silent Martyr, Confusing
+#      People Skills with Sycophancy, Empty Clout Spam).
+#   7) Worked 3-option Quiz on Whiteboard 2 + 15-minute 3 Zero-Ask Check-In
+#      exercise in notes.md + bridge to Lesson 4.2.
+#
+# Validate with:
+#   bun scripts/studio-director.ts src/studio/scripts/life-mastery-14-people-skills-luck.yaml
+#   bun scripts/studio-compile-check.ts src/studio/scripts/life-mastery-14-people-skills-luck.yaml
 schemaVersion: 1
 
 lesson:
   slug: life-mastery-14-people-skills-luck
-  title: "Life & Career 14: People Skills — ဘဝ၏ အရေးကြီးဆုံး စွမ်းရည်နှင့် Luck Surface Area"
+  title: "Life Mastery 14: People Skills — The Ultimate Multiplier & Luck Surface Area"
   locale: my-MM
   workspace:
     lessonType: javascript
-    name: Life & Career Mastery
-    entryFilePath: notebook/14-people-skills-luck.md
+    name: Life, Learning & Career Mastery
+    entryFilePath: notes.md
     sidebarStartsCollapsed: true
     files:
-      README.md: |
-        # ဘဝ၊ အသိပညာနှင့် အသက်မွေးဝမ်းကျောင်းဆိုင်ရာ လက်တွေ့လမ်းညွှန်
+      notes.md: |
+        # Lesson 14: People Skills — The Ultimate Multiplier & Luck Surface Area
 
-        ## Module 4 — Lesson 4.1
-        - **Lesson 4.1**: People Skills — ဘဝ၏ အရေးကြီးဆုံး စွမ်းရည် (`notebook/14-people-skills-luck.md`)
-        - Anchor Books: *Success and Luck* (Robert Frank), *The Luck Factor* (Richard Wiseman), *The Strength of Weak Ties* (Granovetter)
-      notebook/14-people-skills-luck.md: |+
-        # Lesson 4.1 — People Skills & Luck Surface Area
+        ## 1. ကံတရား ၇၀% နှင့် ထိန်းချုပ်နိုင်သော ၃၀%
+        - ၇၀% ကံတရားနှင့် အချိန်အခါ — မွေးရာပါ အခြေအနေ၊ ခေတ်ရေစီးကြောင်း၊ မထိန်းချုပ်နိုင်သော အချက်များ (နှိမ့်ချတတ်ရန် ဝန်ခံထားပါ)
+        - ၃၀% ကိုယ်ထိန်းချုပ်နိုင်သော အပိုင်း — Talent (ပါရမီ/ကျွမ်းကျင်မှု) + Effort (ကြိုးစားမှု) + People Skills (လူမှုဆက်ဆံရေး)
+        - အပေါင်းပုံစံ မဟုတ်ဘဲ အမြှောက်ပုံစံ — (Talent + Effort) × People Skills
 
-        ## Core Principle
-        > "Almost every major opportunity in life is held by another human being."
+        ## 2. Strength of Weak Ties နှင့် Luck Surface Area
+        - Mark Granovetter (၁၉၇၃) — အလုပ်အကိုင်နှင့် အခွင့်အလမ်းသစ် အများစုသည် ရင်းနှီးလွန်းသူများထက် နွေးထွေးသော အသိအကျွမ်း (Weak Ties) များမှ လာသည်
+        - Luck Surface Area = Doing × Telling — တကယ် လုပ်ပြနိုင်မှု × တန်ဖိုးရှိရှိ မျှဝေဆက်သွယ်မှု
+        - Open Noticeability — စိုးရိမ်စိတ်ဖြင့် ကျဉ်းမြောင်းမနေဘဲ ပွင့်လင်းနွေးထွေးစွာ လေ့လာဆက်ဆံခြင်း
 
-        ## My Luck Surface Area Action Plan
+        ## 3. ၁၅ မိနစ် လက်တွေ့ လေ့ကျင့်ခန်း (Zero-Ask Check-In ၃ စောင်)
+        - အဆက်အသွယ် ပြတ်နေပြီး စိတ်ဝင်စားဖွယ် အလုပ်လုပ်နေသူ ၃ ဦးကို ရွေးပါ။
+        - ဘာအကူအညီမှ မတောင်းဘဲ စိတ်ရင်းဖြင့် နှုတ်ဆက်ချီးကျူးစာ တစ်စောင်စီ ပို့ပါ။
+      index.html: |
+        <!doctype html>
+        <html lang="my">
+          <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>Life Mastery 14: People Skills & Luck Surface Area</title>
+            <link rel="stylesheet" href="style.css" />
+          </head>
+          <body>
+            <main class="card">
+              <p class="course">Life, Learning &amp; Career Mastery · Lesson 14</p>
+              <h1>People Skills &amp; Luck Surface Area</h1>
+            </main>
+          </body>
+        </html>
+      style.css: |
+        body {
+          margin: 0;
+          min-height: 100vh;
+          display: grid;
+          place-items: center;
+          font-family: "Noto Sans Myanmar", "Myanmar Sangam MN", "Padauk", system-ui, sans-serif;
+          background: #0f172a;
+          color: #f8fafc;
+        }
+        .card {
+          padding: 2rem 2.5rem;
+          background: #1e293b;
+          border: 2px solid #f59e0b;
+          border-radius: 16px;
+        }
+        .course {
+          margin: 0 0 0.5rem;
+          color: #f59e0b;
+          font-weight: 600;
+        }
+        h1 {
+          margin: 0;
+          line-height: 1.6;
+        }
       package.json: |
         {
-          "name": "life-career-mastery",
+          "name": "life-mastery-14",
           "private": true,
           "version": "1.0.0",
           "scripts": {
             "dev": "echo concept lesson: nothing to run"
           }
         }
+
   slides:
-    - id: luck-1
+    # Slide 1A: Hook 1 — Year 1: Ko Aung & Ko Min Start Equally
+    - id: s1-hook-1
       contentType: html
-      name: "70% Luck vs 30% Controllable Multiplier"
+      name: "Hook 1: တစ်နှစ်တည်း ကျောင်းပြီးတဲ့ ကိုအောင် နဲ့ ကိုမင်း"
       content: |
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-        <style>
-          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
-          .mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
-          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-          @keyframes dr{from{stroke-dasharray:1;stroke-dashoffset:1;opacity:.2}to{stroke-dasharray:1;stroke-dashoffset:0;opacity:1}}
-          .in{animation:in .55s ease-out both}
-          .d1{animation-delay:.2s}.d2{animation-delay:.38s}
-          .dr{animation:dr 1.3s ease-out both}
-          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
-        </style>
-        <defs>
-          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
-          <radialGradient id="g1" cx="0.28" cy="0.54" r="0.55"><stop offset="0" stop-color="#f6c453" stop-opacity="0.16"/><stop offset="1" stop-color="#f6c453" stop-opacity="0"/></radialGradient>
-        </defs>
-        <rect width="1600" height="900" fill="#0b0e14"/>
-        <rect width="1600" height="900" fill="url(#dots)"/>
-        <rect width="1600" height="900" fill="url(#g1)"/>
-        <text x="80" y="84" font-size="22" fill="#f6c453" font-weight="700" letter-spacing="0.16em">MODULE 4 · LESSON 4.1 · PEOPLE SKILLS</text>
-        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">တူညီတဲ့ အရည်အချင်း ရှိပေမဲ့ တချို့က ဘာကြောင့် အခွင့်အလမ်း ပိုရတာလဲ</text>
-        <circle cx="385" cy="515" r="215" fill="none" stroke="#1e293b" stroke-width="58"/>
-        <circle cx="385" cy="515" r="215" fill="none" stroke="#64748b" stroke-width="58" stroke-dasharray="946 405" transform="rotate(-90 385 515)"/>
-        <circle cx="385" cy="515" r="215" fill="none" stroke="#f6c453" stroke-width="58" stroke-dasharray="405 946" stroke-dashoffset="-946" transform="rotate(-90 385 515)" class="dr" pathLength="1"/>
-        <text x="385" y="495" font-size="46" text-anchor="middle" fill="#f6c453" font-weight="800">30%</text>
-        <text x="385" y="538" font-size="22" text-anchor="middle" fill="#edf2f7" font-weight="600">Controllable</text>
-        <text x="385" y="576" font-size="20" text-anchor="middle" fill="#94a3b8">vs. 70% Luck &amp; Timing</text>
-        <g class="in d1">
-          <rect x="705" y="255" width="805" height="225" rx="22" fill="#121824" stroke="#f6c453" stroke-width="2.5"/>
-          <text x="745" y="315" font-size="28" fill="#f6c453" font-weight="700">Why Acknowledge the 70% Luck?</text>
-          <text x="745" y="368" font-size="23" fill="#edf2f7">ကံတရားနဲ့ မွေးရာပါအခြေအနေ ပါဝင်ကြောင်း ဝန်ခံထားရင်</text>
-          <text x="745" y="410" font-size="23" fill="#cbd5e0">အောင်မြင်ချိန်မှာ မာနမကြီးဘဲ နှိမ့်ချတတ်ပြီး</text>
-          <text x="745" y="452" font-size="23" fill="#cbd5e0">မထိန်းချုပ်နိုင်တာထက် ကိုယ်ထိန်းချုပ်နိုင်တဲ့ ၃၀% ကို အာရုံစိုက်နိုင်</text>
-        </g>
-        <g class="in d2">
-          <rect x="705" y="520" width="805" height="250" rx="22" fill="#121824" stroke="#68d391" stroke-width="3"/>
-          <rect x="705" y="520" width="805" height="250" rx="22" fill="#68d391" opacity="0.07"/>
-          <text x="745" y="582" font-size="28" fill="#68d391" font-weight="700">The People Skills Multiplier</text>
-          <text x="745" y="646" font-size="30" class="mono" fill="#edf2f7" font-weight="700">(Talent + Effort) × People Skills</text>
-          <text x="745" y="706" font-size="23" fill="#cbd5e0">ဘဝရဲ့ အကြီးမားဆုံး အခွင့်အလမ်းတိုင်းဟာ တခြားလူတစ်ယောက်</text>
-          <text x="745" y="746" font-size="23" fill="#68d391">လက်ထဲမှာ ရှိနေတာမို့ People Skills က မြှောက်ကိန်း ဖြစ်ပါတယ်</text>
-        </g>
+          <style>
+            .bg{fill:#0b1120}.title{font:700 46px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 32px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 23px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+            @keyframes eqPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+            .c1{animation:fadeUp .6s ease-out both}.c2{animation:fadeUp .6s .2s ease-out both}
+            .eq{transform-origin:800px 480px;animation:eqPulse 2.4s ease-in-out infinite}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="92" class="tag" fill="#f59e0b">MODULE 4 · LESSON 14 · PEOPLE SKILLS &amp; LUCK SURFACE AREA</text>
+          <text x="100" y="156" class="title">တစ်နှစ်တည်း အလုပ်စဝင်တဲ့ ဘွဲ့ရ လူငယ် နှစ်ယောက်</text>
+          <g class="c1">
+            <rect x="100" y="235" width="580" height="500" rx="24" fill="#111c34" stroke="#38bdf8" stroke-width="3"/>
+            <text x="390" y="300" text-anchor="middle" class="tag" fill="#38bdf8">YEAR 1 · STARTING LINE</text>
+            <circle cx="390" cy="400" r="56" fill="#1e3a5f" stroke="#38bdf8" stroke-width="3"/>
+            <text x="390" y="412" text-anchor="middle" class="h2" fill="#e0f2fe">ကိုအောင်</text>
+            <text x="390" y="510" text-anchor="middle" class="body">• တက္ကသိုလ်နဲ့ အမှတ် အတူတူ</text>
+            <text x="390" y="560" text-anchor="middle" class="body">• Coding နဲ့ ကျွမ်းကျင်မှု အတူတူ</text>
+            <text x="390" y="610" text-anchor="middle" class="body">• တစ်နေ့ ၁၀ နာရီ ကြိုးစားတာချင်း အတူတူ</text>
+            <text x="390" y="685" text-anchor="middle" class="h2" fill="#7dd3fc">စတင်ချိန် လစာ: တူတူပဲ</text>
+          </g>
+          <g class="eq">
+            <circle cx="800" cy="480" r="46" fill="#1e293b" stroke="#fbbf24" stroke-width="3"/>
+            <text x="800" y="494" text-anchor="middle" class="title" fill="#fbbf24">=</text>
+          </g>
+          <g class="c2">
+            <rect x="920" y="235" width="580" height="500" rx="24" fill="#171936" stroke="#a78bfa" stroke-width="3"/>
+            <text x="1210" y="300" text-anchor="middle" class="tag" fill="#c084fc">YEAR 1 · STARTING LINE</text>
+            <circle cx="1210" cy="400" r="56" fill="#312e81" stroke="#c084fc" stroke-width="3"/>
+            <text x="1210" y="412" text-anchor="middle" class="h2" fill="#ede9fe">ကိုမင်း</text>
+            <text x="1210" y="510" text-anchor="middle" class="body">• တက္ကသိုလ်နဲ့ အမှတ် အတူတူ</text>
+            <text x="1210" y="560" text-anchor="middle" class="body">• Coding နဲ့ ကျွမ်းကျင်မှု အတူတူ</text>
+            <text x="1210" y="610" text-anchor="middle" class="body">• တစ်နေ့ ၁၀ နာရီ ကြိုးစားတာချင်း အတူတူ</text>
+            <text x="1210" y="685" text-anchor="middle" class="h2" fill="#ddd6fe">စတင်ချိန် လစာ: တူတူပဲ</text>
+          </g>
+          <text x="800" y="815" text-anchor="middle" class="body" fill="#94a3b8">အခြေခံ စွမ်းရည်နဲ့ အလုပ်ကြိုးစားမှု တစ်ထပ်တည်း တူနေပေမဲ့ ၅ နှစ်ကြာရင် ဘာဖြစ်သွားမလဲ?</text>
         </svg>
-    - id: surface-1
+
+    # Slide 1B: Hook 2 — Year 5 Divergence
+    - id: s1-hook-2
       contentType: html
-      name: "Luck Surface Area — Doing x Telling"
+      name: "Hook 2: ၅ နှစ်အကြာ ကွာဟသွားတဲ့ လမ်းကြောင်း နှစ်ခု"
       content: |
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-        <style>
-          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
-          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-          @keyframes grow{from{transform:scale(0.32);opacity:.3}to{transform:scale(1);opacity:1}}
-          .in{animation:in .55s ease-out both}
-          .d1{animation-delay:.25s}
-          .area{transform-box:fill-box;transform-origin:bottom left;animation:grow 1.4s ease-out both}
-          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
-        </style>
-        <defs>
-          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
-          <radialGradient id="g1" cx="0.35" cy="0.55" r="0.6"><stop offset="0" stop-color="#4fd1c5" stop-opacity="0.16"/><stop offset="1" stop-color="#4fd1c5" stop-opacity="0"/></radialGradient>
-        </defs>
-        <rect width="1600" height="900" fill="#0b0e14"/>
-        <rect width="1600" height="900" fill="url(#dots)"/>
-        <rect width="1600" height="900" fill="url(#g1)"/>
-        <text x="80" y="84" font-size="22" fill="#4fd1c5" font-weight="700" letter-spacing="0.16em">LUCK SURFACE AREA · JASON ROBERTS</text>
-        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">ကံကောင်းခြင်းကို ဖန်တီးယူနည်း — Doing × Telling</text>
-        <line x1="180" y1="755" x2="880" y2="755" stroke="#475569" stroke-width="4"/>
-        <line x1="180" y1="755" x2="180" y2="265" stroke="#475569" stroke-width="4"/>
-        <text x="530" y="810" font-size="24" text-anchor="middle" fill="#f6c453" font-weight="700">Telling &amp; Connecting (မျှဝေချိတ်ဆက်မှု) →</text>
-        <text x="125" y="510" font-size="24" text-anchor="middle" fill="#4fd1c5" font-weight="700" transform="rotate(-90 125 510)">Doing Great Work (တကယ်လုပ်ပြမှု) →</text>
-        <rect x="184" y="295" width="640" height="456" rx="16" fill="#4fd1c5" opacity="0.16" stroke="#4fd1c5" stroke-width="3.5" class="area"/>
-        <rect x="184" y="590" width="210" height="161" rx="10" fill="#fc8181" opacity="0.22" stroke="#fc8181" stroke-width="2" stroke-dasharray="8 6"/>
-        <text x="289" y="665" font-size="20" text-anchor="middle" fill="#fc8181" font-weight="700">Silent Solo</text>
-        <text x="289" y="698" font-size="18" text-anchor="middle" fill="#cbd5e0">Small Area</text>
-        <text x="535" y="455" font-size="36" text-anchor="middle" fill="#4fd1c5" font-weight="800">Huge Luck</text>
-        <text x="535" y="505" font-size="34" text-anchor="middle" fill="#edf2f7" font-weight="700">Surface Area</text>
-        <g class="in d1">
-          <rect x="945" y="275" width="565" height="470" rx="24" fill="#121824" stroke="#f6c453" stroke-width="2.5"/>
-          <text x="985" y="340" font-size="28" fill="#f6c453" font-weight="700">How Serendipity Finds You</text>
-          <text x="985" y="410" font-size="23" fill="#edf2f7">• တိတ်တိတ်လေး တော်နေရုံနဲ့ ဘယ်သူမှ မသိနိုင်</text>
-          <text x="985" y="472" font-size="23" fill="#edf2f7">• ဘာမှမလုပ်ဘဲ ကြွားဝါရုံနဲ့လည်း ယုံကြည်မှု မရ</text>
-          <text x="985" y="545" font-size="24" fill="#68d391" font-weight="600">အရည်အသွေးကောင်းတဲ့ အလုပ်ကို လုပ်ပြပြီး</text>
-          <text x="985" y="588" font-size="24" fill="#68d391" font-weight="600">ကိုယ့်သင်ယူမှုကို ရိုးသားစွာ မျှဝေချိတ်ဆက်တဲ့အခါ</text>
-          <text x="985" y="655" font-size="23" fill="#cbd5e0">မထင်မှတ်တဲ့ အခွင့်အလမ်းတွေ ကိုယ့်ဆီ</text>
-          <text x="985" y="695" font-size="23" fill="#cbd5e0">အလိုလို ဝင်လာတတ်ပါတယ်</text>
-        </g>
+          <style>
+            .bg{fill:#0b1120}.title{font:700 46px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 30px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 23px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes grow{from{stroke-dashoffset:420}to{stroke-dashoffset:0}}
+            @keyframes glow{0%,100%{filter:drop-shadow(0 0 0 #22c55e)}50%{filter:drop-shadow(0 0 14px rgba(34,197,94,.45))}}
+            .lineA{stroke-dasharray:420;animation:grow 1.4s ease-out both}
+            .lineM{stroke-dasharray:420;animation:grow 1.4s .25s ease-out both}
+            .win{animation:glow 2.5s ease-in-out infinite}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="92" class="tag" fill="#f59e0b">YEAR 5 · THE INVISIBLE GAP</text>
+          <text x="100" y="156" class="title">၅ နှစ်ကြာတော့ ဘာကြောင့် တစ်ယောက်ကပဲ အခွင့်အလမ်းတွေ ဆက်တိုက်ရတာလဲ</text>
+          <rect x="100" y="225" width="660" height="445" rx="24" fill="#1e1b24" stroke="#64748b" stroke-width="2.5"/>
+          <text x="145" y="290" class="tag" fill="#94a3b8">ကိုအောင် · FLAT CEILING</text>
+          <path d="M150 450 L690 420" fill="none" stroke="#94a3b8" stroke-width="6" stroke-linecap="round" class="lineA"/>
+          <text x="145" y="510" class="h2" fill="#e2e8f0">တစ်ယောက်တည်း ကြိတ်ကြိုးစား</text>
+          <text x="145" y="560" class="body">• ရုံးထဲမှာ စကားနည်း၊ ဘယ်သူနဲ့မှ မချိတ်ဆက်</text>
+          <text x="145" y="605" class="body">• “ငါ့လက်ရာကောင်းရင် သူ့ဘာသာ မြင်မှာပဲ” ထင်</text>
+          <text x="145" y="648" class="body" fill="#fca5a5">ရလဒ်: ၅ နှစ်ကြာလည်း နေရာဟောင်းမှာပဲ ပိတ်မိ</text>
+          <g class="win">
+            <rect x="840" y="225" width="660" height="445" rx="24" fill="#0d281f" stroke="#22c55e" stroke-width="3"/>
+            <text x="885" y="290" class="tag" fill="#4ade80">ကိုမင်း · COMPOUNDING OPPORTUNITIES</text>
+            <path d="M890 460 Q1120 440 1440 295" fill="none" stroke="#22c55e" stroke-width="7" stroke-linecap="round" class="lineM"/>
+            <text x="885" y="510" class="h2" fill="#86efac">ကျွမ်းကျင်မှု + လူတွေရဲ့ ယုံကြည်မှု</text>
+            <text x="885" y="560" class="body">• Dream team တွေက လူကိုယ်တိုင် လှမ်းခေါ်</text>
+            <text x="885" y="605" class="body">• Co-founder ကမ်းလှမ်းမှုနဲ့ နိုင်ငံတကာ အလုပ်တွေ ရ</text>
+            <text x="885" y="648" class="body" fill="#86efac">ရလဒ်: ကံကောင်းသလို မြင်ရပေမဲ့ တကယ်က စနစ်ကြောင့်!</text>
+          </g>
+          <rect x="100" y="725" width="1400" height="105" rx="18" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+          <text x="800" y="772" text-anchor="middle" class="h2" fill="#fde68a">ကိုမင်းက ပိုတော်သွားတာ မဟုတ်ဘူး — ကိုယ့်ဆီ အခွင့်အလမ်း လာမယ့် မျက်နှာစာကို ချဲ့လိုက်တာ</text>
+          <text x="800" y="810" text-anchor="middle" class="body">အဲဒီ မျက်နှာစာ ဘယ်လို အလုပ်လုပ်သလဲ၊ ကံတရားနဲ့ ဘယ်လို ဆက်စပ်သလဲ ခွဲကြည့်ကြမယ်</text>
         </svg>
-    - id: ties-1
+
+    # Slide 2: 70% Luck vs 30% Controllable Donut Chart
+    - id: s2-pie-70-30
       contentType: html
-      name: "The Strength of Weak Ties — Mark Granovetter"
+      name: "ကံတရား ၇၀% နှင့် ထိန်းချုပ်နိုင်သော ၃၀%"
       content: |
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-        <style>
-          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
-          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-          @keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
-          .in{animation:in .55s ease-out both}
-          .d1{animation-delay:.22s}
-          .bridge{animation:pulse 2.2s ease-in-out infinite}
-          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
-        </style>
-        <defs>
-          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
-          <radialGradient id="g1" cx="0.35" cy="0.52" r="0.55"><stop offset="0" stop-color="#b794f6" stop-opacity="0.16"/><stop offset="1" stop-color="#b794f6" stop-opacity="0"/></radialGradient>
-        </defs>
-        <rect width="1600" height="900" fill="#0b0e14"/>
-        <rect width="1600" height="900" fill="url(#dots)"/>
-        <rect width="1600" height="900" fill="url(#g1)"/>
-        <text x="80" y="84" font-size="22" fill="#b794f6" font-weight="700" letter-spacing="0.16em">THE STRENGTH OF WEAK TIES · MARK GRANOVETTER</text>
-        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">အလုပ်သစ်နဲ့ အခွင့်အလမ်း အများစုဟာ ရင်းနှီးသူတွေထက် Weak Ties က လာတယ်</text>
-        <circle cx="340" cy="520" r="160" fill="#4fd1c5" opacity="0.08" stroke="#4fd1c5" stroke-width="2.5"/>
-        <circle cx="340" cy="520" r="46" fill="#121824" stroke="#4fd1c5" stroke-width="3.5"/>
-        <text x="340" y="528" font-size="22" text-anchor="middle" fill="#edf2f7" font-weight="700">YOU</text>
-        <circle cx="255" cy="435" r="22" fill="#4fd1c5"/><circle cx="425" cy="445" r="22" fill="#4fd1c5"/><circle cx="270" cy="610" r="22" fill="#4fd1c5"/><circle cx="415" cy="605" r="22" fill="#4fd1c5"/>
-        <text x="340" y="725" font-size="22" text-anchor="middle" fill="#4fd1c5" font-weight="700">Close Circle (တူညီတဲ့ သတင်းပဲ သိ)</text>
-        <line x1="448" y1="455" x2="735" y2="335" stroke="#f6c453" stroke-width="5" stroke-dasharray="10 8" class="bridge"/>
-        <line x1="448" y1="585" x2="735" y2="665" stroke="#f6c453" stroke-width="5" stroke-dasharray="10 8" class="bridge"/>
-        <circle cx="775" cy="325" r="42" fill="#121824" stroke="#f6c453" stroke-width="3"/>
-        <text x="775" y="333" font-size="19" text-anchor="middle" fill="#f6c453" font-weight="700">Bridge</text>
-        <circle cx="775" cy="675" r="42" fill="#121824" stroke="#f6c453" stroke-width="3"/>
-        <text x="775" y="683" font-size="19" text-anchor="middle" fill="#f6c453" font-weight="700">Bridge</text>
-        <g class="in d1">
-          <rect x="910" y="255" width="600" height="500" rx="24" fill="#121824" stroke="#b794f6" stroke-width="2.5"/>
-          <text x="950" y="325" font-size="29" fill="#b794f6" font-weight="700">Why Weak Ties Open New Worlds</text>
-          <text x="950" y="395" font-size="24" fill="#edf2f7">• နေ့တိုင်း တွေ့နေတဲ့ သူငယ်ချင်းအရင်းတွေက</text>
-          <text x="950" y="438" font-size="24" fill="#cbd5e0">  ကိုယ်သိတဲ့ သတင်းတွေပဲ သိနေတတ်တယ်</text>
-          <text x="950" y="515" font-size="24" fill="#edf2f7">• တခြားနယ်ပယ်က ခင်မင်ဖူးသူတွေ (Weak Ties)</text>
-          <text x="950" y="558" font-size="24" fill="#cbd5e0">  ကတော့ ကမ္ဘာသစ်ဆီ ချိတ်ပေးတဲ့ တံတားတွေပါ</text>
-          <text x="950" y="640" font-size="24" fill="#f6c453" font-weight="600">နွေးထွေးပြီး ယုံကြည်ရတဲ့ လူဖြစ်နေရင်</text>
-          <text x="950" y="685" font-size="24" fill="#68d391" font-weight="600">အခွင့်အလမ်းပေါ်တိုင်း သင့်နာမည်ကို သတိရကြမယ်</text>
-        </g>
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 29px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            .big{font:800 58px "Noto Sans Myanmar",system-ui,sans-serif}
+            @keyframes drawArc{from{stroke-dashoffset:1256}to{stroke-dashoffset:879}}
+            @keyframes fadeIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+            .arc30{stroke-dasharray:1256;animation:drawArc 1.5s ease-out both}
+            .b1{animation:fadeIn .5s ease-out both}.b2{animation:fadeIn .5s .25s ease-out both}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="88" class="tag" fill="#38bdf8">PART 1 · HONEST REALITY · FOUNDER HEURISTIC + RESEARCH</text>
+          <text x="100" y="150" class="title">အောင်မြင်မှုရဲ့ ရိုးသားတဲ့ ခွဲဝေမှု — ၇၀% ကံတရား vs ၃၀% ထိန်းချုပ်နိုင်မှု</text>
+          <circle cx="400" cy="515" r="200" fill="none" stroke="#334155" stroke-width="64"/>
+          <circle cx="400" cy="515" r="200" fill="none" stroke="#f59e0b" stroke-width="64" transform="rotate(-90 400 515)" class="arc30"/>
+          <text x="400" y="498" text-anchor="middle" class="big" fill="#fbbf24">၃၀%</text>
+          <text x="400" y="544" text-anchor="middle" class="h2" fill="#f8fafc">ကိုယ်ထိန်းချုပ်နိုင်</text>
+          <text x="400" y="584" text-anchor="middle" class="body" fill="#94a3b8">ကျန် ၇၀% = ကံတရားနဲ့ အချိန်အခါ</text>
+          <g class="b1">
+            <rect x="720" y="235" width="780" height="240" rx="22" fill="#131c31" stroke="#64748b" stroke-width="2.5"/>
+            <text x="760" y="295" class="h2" fill="#cbd5e1">၇၀% မထိန်းချုပ်နိုင်သော ကံတရား (Luck &amp; Timing)</text>
+            <text x="760" y="345" class="body">• မွေးဖွားရာ နိုင်ငံ၊ မိသားစု အခြေအနေ၊ ကျန်းမာရေး အစ</text>
+            <text x="760" y="390" class="body">• ခေတ်ရေစီးကြောင်း၊ စီးပွားရေး အတက်အကျ၊ ကြုံရတဲ့ အချိန်အခါ</text>
+            <text x="760" y="440" class="body" fill="#93c5fd">→ ဒါကို ဝန်ခံထားမှ အောင်မြင်ရင် မာနမကြီးဘဲ နှိမ့်ချတတ်မယ်</text>
+          </g>
+          <g class="b2">
+            <rect x="720" y="515" width="780" height="270" rx="22" fill="#2b1b0e" stroke="#f59e0b" stroke-width="3"/>
+            <text x="760" y="575" class="h2" fill="#fbbf24">၃၀% ကိုယ့်လက်ထဲက အင်အား ၃ ခု (Controllable)</text>
+            <text x="760" y="628" class="body">၁။ Talent — သင်ယူတည်ဆောက်ထားတဲ့ စွမ်းရည်နဲ့ ပါရမီ</text>
+            <text x="760" y="672" class="body">၂။ Effort — စနစ်တကျ ဇွဲရှိရှိ ကြိုးစားအားထုတ်မှု</text>
+            <text x="760" y="716" class="body" fill="#86efac">၃။ People Skills — ကျန် နှစ်ခုကို အဆပေါင်းများစွာ ချဲ့ပေးမယ့် သော့ချက်!</text>
+            <text x="760" y="762" class="body" fill="#fde68a">→ Paradox of Skill: လူတိုင်း တော်လာလေ၊ လူမှုဆက်ဆံရေးနဲ့ ကံက ပိုဆုံးဖြတ်လေ!</text>
+          </g>
         </svg>
+
+    # Slide 4A: Granovetter 1973 Origin
+    - id: s4-weak-ties-1
+      contentType: html
+      name: "Mark Granovetter (၁၉၇၃) — Strength of Weak Ties"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 30px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 23px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            .stat{font:800 62px "Noto Sans Myanmar",system-ui,sans-serif}
+            @keyframes growBar{from{width:0}to{width:var(--w)}}
+            .b-strong{animation:fadeIn .6s ease-out both}
+            @keyframes fadeIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+            .c1{animation:fadeIn .6s ease-out both}.c2{animation:fadeIn .6s .25s ease-out both}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="88" class="tag" fill="#a78bfa">PART 3 · ORIGIN &amp; EVIDENCE · 1973 SOCIOLOGY DISCOVERY</text>
+          <text x="100" y="150" class="title">အလုပ်ကောင်းတွေ တကယ် ဘယ်သူ့ဆီက ရလာတာလဲ? (၁၉၇၃ သုတေသန)</text>
+          <g class="c1">
+            <rect x="100" y="220" width="1400" height="175" rx="22" fill="#131c31" stroke="#38bdf8" stroke-width="2.5"/>
+            <text x="145" y="280" class="h2" fill="#38bdf8">Mark Granovetter ရဲ့ ဘော်စတွန် သုတေသန (၁၉၇၃)</text>
+            <text x="145" y="330" class="body">အလုပ်သစ် ပြောင်းသွားတဲ့ ပညာရှင် ရာပေါင်းများစွာကို “ဒီအလုပ်အကြောင်း ဘယ်သူ ပြောပြတာလဲ” မေးကြည့်ခဲ့တယ်</text>
+            <text x="145" y="370" class="body" fill="#94a3b8">လူတိုင်း ထင်တာက အရင်းနှီးဆုံး သူငယ်ချင်းတွေဆီက ဖြစ်မယ် — ဒါပေမဲ့ ရလဒ်က ပြောင်းပြန် ဖြစ်နေတယ်!</text>
+          </g>
+          <g class="c2">
+            <rect x="100" y="445" width="660" height="350" rx="24" fill="#1e1b2e" stroke="#64748b" stroke-width="2.5"/>
+            <text x="145" y="505" class="tag" fill="#94a3b8">STRONG TIES · အရင်းနှီးဆုံး မိတ်ဆွေများ</text>
+            <text x="145" y="605" class="stat" fill="#94a3b8">၁၆.၇%</text>
+            <text x="145" y="665" class="h2" fill="#e2e8f0">တစ်ပတ် ၂ ကြိမ်ထက် ပိုတွေ့သူများ</text>
+            <text x="145" y="715" class="body">ကိုယ်နဲ့ အမြဲ အတူရှိနေလို့ သူတို့ သိသမျှ သတင်းက</text>
+            <text x="145" y="755" class="body" fill="#fca5a5">ကိုယ် သိပြီးသား အဝိုင်းထဲကပဲ ထပ်တလဲလဲ ဖြစ်နေတယ်</text>
+            <rect x="840" y="445" width="660" height="350" rx="24" fill="#0d281f" stroke="#22c55e" stroke-width="3.5"/>
+            <text x="885" y="505" class="tag" fill="#4ade80">WEAK TIES · နွေးထွေးသော အသိအကျွမ်းများ</text>
+            <text x="885" y="605" class="stat" fill="#4ade80">၈၃.၃%</text>
+            <text x="885" y="665" class="h2" fill="#86efac">တစ်ခါတလေပဲ တွေ့ရတဲ့ အသိများ</text>
+            <text x="885" y="715" class="body">တခြား ကုမ္ပဏီ၊ တခြား နယ်ပယ်၊ တခြား နိုင်ငံတွေမှာ</text>
+            <text x="885" y="755" class="body" fill="#86efac">လှုပ်ရှားနေလို့ ကိုယ် လုံးဝ မမြင်ရတဲ့ တံခါးသစ်တွေ ဖွင့်ပေးတယ်</text>
+          </g>
+        </svg>
+
+    # Slide 4B: Animated Network Graph — Strong Tie Bubble vs Weak Tie Bridge
+    - id: s4-weak-ties-2
+      contentType: html
+      name: "Network Graph: အသိအကျွမ်း တံတားများ၏ စွမ်းအား"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes flow{to{stroke-dashoffset:-48}}
+            @keyframes pulseNode{0%,100%{r:34}50%{r:40}}
+            .bridge{stroke-dasharray:14 10;animation:flow 1.4s linear infinite}
+            .you{animation:pulseNode 2.4s ease-in-out infinite}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="88" class="tag" fill="#22c55e">THE MECHANISM · NON-REDUNDANT INFORMATION BRIDGES</text>
+          <text x="100" y="148" class="title">ဘာကြောင့် နွေးထွေးတဲ့ အသိအကျွမ်း (Weak Ties) က တံတား ဖြစ်နေတာလဲ</text>
+          <!-- Cluster A: Strong Ties Bubble -->
+          <circle cx="380" cy="480" r="245" fill="#1e293b" fill-opacity=".45" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="10 8"/>
+          <text x="380" y="280" text-anchor="middle" class="h2" fill="#7dd3fc">ကိုယ့် အရင်းနှီးဆုံး အဝိုင်း (Cluster A)</text>
+          <line x1="250" y1="420" x2="490" y2="480" stroke="#38bdf8" stroke-width="5"/>
+          <line x1="250" y1="420" x2="310" y2="600" stroke="#38bdf8" stroke-width="5"/>
+          <line x1="310" y1="600" x2="490" y2="480" stroke="#38bdf8" stroke-width="5"/>
+          <line x1="250" y1="420" x2="395" y2="365" stroke="#38bdf8" stroke-width="5"/>
+          <line x1="395" y1="365" x2="490" y2="480" stroke="#38bdf8" stroke-width="5"/>
+          <circle cx="250" cy="420" r="26" fill="#0f213a" stroke="#38bdf8" stroke-width="3"/>
+          <circle cx="310" cy="600" r="26" fill="#0f213a" stroke="#38bdf8" stroke-width="3"/>
+          <circle cx="395" cy="365" r="26" fill="#0f213a" stroke="#38bdf8" stroke-width="3"/>
+          <circle cx="490" cy="480" r="36" fill="#1d4ed8" stroke="#fbbf24" stroke-width="4" class="you"/>
+          <text x="490" y="489" text-anchor="middle" class="h2" fill="#fff">သင်</text>
+          <text x="380" y="688" text-anchor="middle" class="body" fill="#94a3b8">အားလုံး အချင်းချင်း သိနေလို့ သတင်းတူတွေပဲ လည်နေ</text>
+          <!-- Bridge Edge -->
+          <line x1="528" y1="480" x2="1040" y2="480" stroke="#fbbf24" stroke-width="7" class="bridge"/>
+          <rect x="645" y="405" width="280" height="58" rx="14" fill="#3b1d0b" stroke="#fbbf24" stroke-width="2.5"/>
+          <text x="785" y="443" text-anchor="middle" class="h2" fill="#fde68a">Weak Tie တံတား</text>
+          <text x="785" y="528" text-anchor="middle" class="body" fill="#fbbf24">အဟောင်း မဟုတ်တဲ့ အခွင့်အလမ်းသစ်</text>
+          <!-- Cluster B: New World -->
+          <circle cx="1220" cy="480" r="245" fill="#0d281f" fill-opacity=".5" stroke="#22c55e" stroke-width="3"/>
+          <text x="1220" y="280" text-anchor="middle" class="h2" fill="#4ade80">ကမ္ဘာသစ် (Cluster B · Global / Startup)</text>
+          <line x1="1075" y1="480" x2="1240" y2="370" stroke="#22c55e" stroke-width="4"/>
+          <line x1="1075" y1="480" x2="1265" y2="590" stroke="#22c55e" stroke-width="4"/>
+          <line x1="1240" y1="370" x2="1370" y2="475" stroke="#22c55e" stroke-width="4"/>
+          <line x1="1265" y1="590" x2="1370" y2="475" stroke="#22c55e" stroke-width="4"/>
+          <circle cx="1075" cy="480" r="32" fill="#14532d" stroke="#4ade80" stroke-width="3.5"/>
+          <text x="1075" y="488" text-anchor="middle" class="body" fill="#dcfce7">အသိ</text>
+          <circle cx="1240" cy="370" r="26" fill="#064e3b" stroke="#4ade80" stroke-width="2.5"/>
+          <circle cx="1265" cy="590" r="26" fill="#064e3b" stroke="#4ade80" stroke-width="2.5"/>
+          <circle cx="1370" cy="475" r="26" fill="#064e3b" stroke="#4ade80" stroke-width="2.5"/>
+          <text x="1220" y="688" text-anchor="middle" class="body" fill="#86efac">Co-founder · နိုင်ငံတကာ အလုပ် · ရင်းနှီးမြှုပ်နှံသူ</text>
+          <rect x="100" y="768" width="1400" height="84" rx="16" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+          <text x="800" y="818" text-anchor="middle" class="h2" fill="#e2e8f0">အသိတစ်ယောက်က ကိုယ့်ကို ယုံကြည်ပြီး သတိရလိုက်တဲ့ တစ်ခဏမှာ တံတားတစ်စင်း ပွင့်သွားတယ်</text>
+        </svg>
+
+    # Slide 5A: Luck Surface Area = Doing x Telling
+    - id: s5-lsa-grid
+      contentType: html
+      name: "Luck Surface Area = Doing × Telling"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes expandArea{from{transform:scale(.2);opacity:.2}to{transform:scale(1);opacity:1}}
+            .lsa{transform-origin:220px 720px;animation:expandArea 1.4s ease-out both}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="88" class="tag" fill="#f59e0b">PART 4 · JASON ROBERTS · LUCK SURFACE AREA</text>
+          <text x="100" y="148" class="title">Luck Surface Area = Doing (လုပ်ပြမှု) × Telling (မျှဝေဆက်သွယ်မှု)</text>
+          <!-- Axes -->
+          <line x1="220" y1="720" x2="880" y2="720" stroke="#94a3b8" stroke-width="4"/>
+          <line x1="220" y1="720" x2="220" y2="230" stroke="#94a3b8" stroke-width="4"/>
+          <text x="550" y="775" text-anchor="middle" class="h2" fill="#38bdf8">Telling — လူတွေနဲ့ မျှဝေဆက်သွယ်မှု →</text>
+          <text x="145" y="475" text-anchor="middle" class="h2" fill="#4ade80" transform="rotate(-90 145 475)">Doing — တကယ် လုပ်နိုင်စွမ်း →</text>
+          <!-- Large Ideal Area -->
+          <g class="lsa">
+            <rect x="224" y="290" width="590" height="426" rx="14" fill="#22c55e" fill-opacity=".22" stroke="#22c55e" stroke-width="4"/>
+            <text x="520" y="455" text-anchor="middle" class="title" fill="#86efac">ဧရာမ Luck Surface Area</text>
+            <text x="520" y="510" text-anchor="middle" class="h2" fill="#dcfce7">တကယ် လုပ် × တန်ဖိုးရှိရှိ မျှဝေ</text>
+            <text x="520" y="558" text-anchor="middle" class="body" fill="#bbf7d0">ကံကောင်းမှုတွေ လာရိုက်ခတ်မယ့် ဧရိယာ အဆမတန် ကျယ်!</text>
+          </g>
+          <!-- Thin Doing-only sliver -->
+          <rect x="224" y="290" width="76" height="426" fill="#38bdf8" fill-opacity=".35" stroke="#38bdf8" stroke-width="2.5"/>
+          <!-- Flat Telling-only strip -->
+          <rect x="224" y="644" width="590" height="72" fill="#ef4444" fill-opacity=".35" stroke="#ef4444" stroke-width="2.5"/>
+          <!-- Right side Legend Cards -->
+          <rect x="945" y="240" width="555" height="165" rx="18" fill="#0f213a" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="980" y="292" class="h2" fill="#38bdf8">၁။ Doing များ၊ Telling ၀ (တိတ်တိတ်တော်)</text>
+          <text x="980" y="336" class="body">အမြင့်ရှိပေမဲ့ အကျယ်မရှိလို့ ဧရိယာ သေးငယ်</text>
+          <text x="980" y="376" class="body" fill="#94a3b8">ဘယ်သူမှ မသိတဲ့ ပညာရှင်က အခွင့်အလမ်း လွတ်တယ်</text>
+          <rect x="945" y="432" width="555" height="165" rx="18" fill="#2a1215" stroke="#ef4444" stroke-width="2.5"/>
+          <text x="980" y="484" class="h2" fill="#f87171">၂။ Doing ၀၊ Telling များ (အပြောသက်သက်)</text>
+          <text x="980" y="528" class="body">အလုပ်မရှိဘဲ ကြွားနေရင် ယုံကြည်မှု ချက်ချင်း ပြိုကျ</text>
+          <text x="980" y="568" class="body" fill="#fca5a5">အမြှောက်ပုံစံမှာ Doing = ၀ ဆိုရင် ရလဒ်လည်း ၀ ပဲ!</text>
+          <rect x="945" y="624" width="555" height="165" rx="18" fill="#0d281f" stroke="#22c55e" stroke-width="3"/>
+          <text x="980" y="676" class="h2" fill="#4ade80">၃။ Doing × Warm Telling (အောင်နိုင်သူ)</text>
+          <text x="980" y="720" class="body">ကိုယ်တည်ဆောက်ထားတာကို ရိုးသားစွာ မျှဝေပြောပြ</text>
+          <text x="980" y="760" class="body" fill="#86efac">အခွင့်အလမ်းတွေက ကိုယ့်ဆီ အလိုလို လာရှာတယ်</text>
+        </svg>
+
+    # Slide 5B: Richard Wiseman's Luck Factor — Newspaper Experiment
+    - id: s5-wiseman
+      contentType: html
+      name: "Richard Wiseman — ကံကောင်းသူများရဲ့ စိတ်နေစိတ်ထား"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 29px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes highlightAd{0%,100%{stroke:#f59e0b;stroke-width:3}50%{stroke:#fde68a;stroke-width:6}}
+            .ad{animation:highlightAd 2s ease-in-out infinite}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="88" class="tag" fill="#38bdf8">RICHARD WISEMAN · 10-YEAR LUCK PSYCHOLOGY STUDY</text>
+          <text x="100" y="148" class="title">“ကံကောင်းသူ” နဲ့ “ကံဆိုးသူ” ကြားက သတင်းစာ စမ်းသပ်ချက်</text>
+          <!-- Newspaper Graphic -->
+          <rect x="100" y="220" width="600" height="585" rx="20" fill="#1e293b" stroke="#64748b" stroke-width="3"/>
+          <text x="400" y="278" text-anchor="middle" class="tag" fill="#94a3b8">THE EXPERIMENT · COUNT THE PHOTOS</text>
+          <line x1="140" y1="302" x2="660" y2="302" stroke="#475569" stroke-width="2"/>
+          <rect x="145" y="330" width="510" height="230" rx="16" fill="#3b1d0b" class="ad"/>
+          <text x="400" y="395" text-anchor="middle" class="h2" fill="#fde68a">စာမျက်နှာ ၂ — စာလုံးအကြီးကြီး:</text>
+          <text x="400" y="452" text-anchor="middle" class="h2" fill="#fbbf24">“ဆက်မရေတော့နဲ့ — ဒီစာမြင်ရင်</text>
+          <text x="400" y="498" text-anchor="middle" class="h2" fill="#fbbf24">ပေါင် ၂၅၀ ချက်ချင်း ယူပါ!”</text>
+          <text x="400" y="630" text-anchor="middle" class="body" fill="#fca5a5">“ငါကံဆိုးတယ်” ဆိုသူများ: စိုးရိမ်စိတ်နဲ့ ပုံပဲ ငုံ့ရေ → မမြင်!</text>
+          <text x="400" y="685" text-anchor="middle" class="body" fill="#86efac">“ငါကံကောင်းတယ်” ဆိုသူများ: ပေါ့ပါးပွင့်လင်း → စက္ကန့်ပိုင်းနဲ့ မြင်!</text>
+          <text x="400" y="750" text-anchor="middle" class="body" fill="#94a3b8">ကံက မှော်အတတ် မဟုတ် — စိတ်အခြေအနေနဲ့ ပွင့်လင်းမှုပါ</text>
+          <!-- 3 Behaviors of Lucky People -->
+          <rect x="760" y="220" width="740" height="175" rx="20" fill="#0f213a" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="800" y="278" class="h2" fill="#38bdf8">၁။ ပွင့်လင်းတဲ့ အာရုံ (Relaxed Openness)</text>
+          <text x="800" y="328" class="body">တစ်ခုတည်းကို တင်းကျပ်စွာ ငုံ့ကြည့်မနေဘဲ ပတ်ဝန်းကျင်က</text>
+          <text x="800" y="366" class="body" fill="#94a3b8">မထင်မှတ်တဲ့ အခွင့်အလမ်းတွေကို မြင်အောင် မျက်စိဖွင့်ထားတယ်</text>
+          <rect x="760" y="425" width="740" height="175" rx="20" fill="#0d281f" stroke="#22c55e" stroke-width="2.5"/>
+          <text x="800" y="483" class="h2" fill="#4ade80">၂။ နွေးထွေးတဲ့ လူမှုကွန်ရက် (Warm Network)</text>
+          <text x="800" y="533" class="body">လူသစ်တွေနဲ့ စကားပြောရတာ မကြောက်ဘဲ ရိုးရိုးသားသား</text>
+          <text x="800" y="571" class="body" fill="#86efac">စိတ်ဝင်စားမှု ပြတတ်လို့ အသိအကျွမ်းကွန်ရက် အမြဲ ကျယ်တယ်</text>
+          <rect x="760" y="630" width="740" height="175" rx="20" fill="#1e1b4b" stroke="#a78bfa" stroke-width="2.5"/>
+          <text x="800" y="688" class="h2" fill="#c084fc">၃။ အရှုံးကို အခွင့်အလမ်း ပြောင်း (Resilient Framing)</text>
+          <text x="800" y="738" class="body">မအောင်မြင်တဲ့အခါ စိတ်ဓာတ်ကျ ရပ်မသွားဘဲ သင်ခန်းစာယူပြီး</text>
+          <text x="800" y="776" class="body" fill="#ddd6fe">နောက်တစ်ကြိမ် ထပ်စမ်းရဲလို့ ကံကောင်းမှုနဲ့ ပြန်ဆုံနိုင်တယ်</text>
+        </svg>
+
+    # Slide 6: 3 Common Traps in Burmese Career Culture
+    - id: s6-traps
+      contentType: html
+      name: "မြန်မာ့လုပ်ငန်းခွင်မှာ အတွေ့များတဲ့ ထောင်ချောက် ၃ ခု"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+            .t1{animation:rise .5s ease-out both}.t2{animation:rise .5s .2s ease-out both}.t3{animation:rise .5s .4s ease-out both}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="88" class="tag" fill="#ef4444">PART 5 · BURMESE WORKPLACE REALITIES · 3 TRAPS TO AVOID</text>
+          <text x="100" y="148" class="title">People Skills အပေါ် အထင်လွဲတတ်တဲ့ ထောင်ချောက် ၃ ခု</text>
+          <g class="t1">
+            <rect x="90" y="220" width="445" height="450" rx="22" fill="#2a1215" stroke="#ef4444" stroke-width="2.5"/>
+            <text x="130" y="280" class="tag" fill="#f87171">TRAP 1 · SILENT MARTYR</text>
+            <text x="130" y="335" class="h2" fill="#fca5a5">“တော်ရင် သူ့ဘာသာ မြင်မှာပဲ”</text>
+            <text x="130" y="405" class="body">တစ်ယောက်တည်း ကြိတ်လုပ်နေပြီး</text>
+            <text x="130" y="445" class="body">ဘယ်သူ့ကိုမှ မပြောပြဘဲ စောင့်နေခြင်း</text>
+            <text x="130" y="525" class="body" fill="#fde68a">အမှန်တရား: လူတိုင်း ကိုယ့်အလုပ်နဲ့</text>
+            <text x="130" y="565" class="body" fill="#fde68a">ကိုယ် ရှုပ်နေတယ် — မပြောပြရင်</text>
+            <text x="130" y="605" class="body" fill="#fde68a">သင့်တန်ဖိုးကို မမြင်နိုင်ကြဘူး</text>
+          </g>
+          <g class="t2">
+            <rect x="578" y="220" width="445" height="450" rx="22" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2.5"/>
+            <text x="618" y="280" class="tag" fill="#fbbf24">TRAP 2 · SYCOPHANCY MYTH</text>
+            <text x="618" y="335" class="h2" fill="#fde68a">“ဖားတာ = People Skills”</text>
+            <text x="618" y="405" class="body">မျက်နှာလိုမျက်နှာရ လုပ်တာ၊</text>
+            <text x="618" y="445" class="body">ရုံးတွင်း နိုင်ငံရေး ကစားတာလို့ ထင်ခြင်း</text>
+            <text x="618" y="525" class="body" fill="#86efac">အမှန်တရား: စစ်မှန်တဲ့ People Skills</text>
+            <text x="618" y="565" class="body" fill="#86efac">ဆိုတာ ကတိတည်မှု၊ နွေးထွေးမှုနဲ့</text>
+            <text x="618" y="605" class="body" fill="#86efac">သူများ အဆင်ပြေအောင် ကူညီမှုပါ</text>
+          </g>
+          <g class="t3">
+            <rect x="1065" y="220" width="445" height="450" rx="22" fill="#1e1b4b" stroke="#a78bfa" stroke-width="2.5"/>
+            <text x="1105" y="280" class="tag" fill="#c084fc">TRAP 3 · EMPTY CLOUT</text>
+            <text x="1105" y="335" class="h2" fill="#ddd6fe">“အလုပ်မရှိဘဲ ကြွားနေခြင်း”</text>
+            <text x="1105" y="405" class="body">Doing မခိုင်မာဘဲ ဆိုရှယ်မီဒီယာပေါ်</text>
+            <text x="1105" y="445" class="body">တစ်ချိန်လုံး နာမည်ကြီးအောင် လုပ်ခြင်း</text>
+            <text x="1105" y="525" class="body" fill="#fca5a5">အမှန်တရား: ပထမအခေါက် လူသိမယ်</text>
+            <text x="1105" y="565" class="body" fill="#fca5a5">ဒါပေမဲ့ တကယ် အလုပ်အပ်ချိန် မနိုင်ရင်</text>
+            <text x="1105" y="605" class="body" fill="#fca5a5">ယုံကြည်မှု တစ်သက်လုံး ပျက်တယ်</text>
+          </g>
+          <rect x="90" y="715" width="1420" height="105" rx="18" fill="#0d281f" stroke="#22c55e" stroke-width="2.5"/>
+          <text x="800" y="762" text-anchor="middle" class="h2" fill="#86efac">စစ်မှန်တဲ့ People Skills = “ဒီလူနဲ့ အတူအလုပ်လုပ်ရတာ စိတ်ချရပြီး စိတ်ချမ်းသာတယ်”</text>
+          <text x="800" y="800" text-anchor="middle" class="body">အဲဒီ ခံစားချက်ကို ပေးနိုင်သူတိုင်း ဘယ်ခေတ် ဘယ်နိုင်ငံရောက်ရောက် အခွင့်အလမ်း မပြတ်ဘူး</text>
+        </svg>
+
+    # Slide 8: Summary & Bridge to Lesson 4.2
+    - id: s8-summary
+      contentType: html
+      name: "အနှစ်ချုပ် ၃ ချက်နှင့် Lesson 15 သို့ ချိတ်ဆက်မှု"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+            .k1{animation:fadeUp .5s ease-out both}.k2{animation:fadeUp .5s .15s ease-out both}.k3{animation:fadeUp .5s .3s ease-out both}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="88" class="tag" fill="#22c55e">KEY TAKEAWAYS · LESSON 14</text>
+          <text x="100" y="148" class="title">ဒီသင်ခန်းစာက မှတ်သားသွားရမယ့် အနှစ်ချုပ် ၃ ချက်</text>
+          <g class="k1">
+            <rect x="100" y="220" width="1400" height="145" rx="20" fill="#0f213a" stroke="#38bdf8" stroke-width="2.5"/>
+            <text x="145" y="278" class="h2" fill="#38bdf8">၁။ ၇၀% ကံတရားကို နှိမ့်ချစွာ လက်ခံပြီး ၃၀% ကို အမြင့်ဆုံး ချဲ့ပါ</text>
+            <text x="145" y="328" class="body">မထိန်းချုပ်နိုင်တာကို အပြစ်မတင်ဘဲ ကိုယ့်လက်ထဲက Talent၊ Effort နဲ့ People Skills ကို အားစိုက်ပါ</text>
+          </g>
+          <g class="k2">
+            <rect x="100" y="395" width="1400" height="145" rx="20" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2.5"/>
+            <text x="145" y="453" class="h2" fill="#fbbf24">၂။ People Skills သည် အပေါင်းကိန်း မဟုတ် — အမြှောက်ကိန်း (Multiplier)</text>
+            <text x="145" y="503" class="body">အခွင့်အလမ်းတိုင်းကို လူတွေက ကိုင်ထားလို့ ယုံကြည်မှုနဲ့ ဆက်ဆံရေးက စွမ်းရည်ကို အဆပေါင်းများစွာ မြှင့်ပေးတယ်</text>
+          </g>
+          <g class="k3">
+            <rect x="100" y="570" width="1400" height="145" rx="20" fill="#0d281f" stroke="#22c55e" stroke-width="2.5"/>
+            <text x="145" y="628" class="h2" fill="#4ade80">၃။ Doing × Telling နဲ့ နွေးထွေးသော Weak Ties တံတားများ တည်ဆောက်ပါ</text>
+            <text x="145" y="678" class="body">တကယ် လုပ်ပြပြီး ရိုးသားစွာ မျှဝေပေးနေရင် မထင်မှတ်တဲ့ ကမ္ဘာသစ်တွေဆီက အခွင့်အလမ်းတွေ ရောက်လာမယ်</text>
+          </g>
+          <rect x="100" y="750" width="1400" height="90" rx="18" fill="#1e1b4b" stroke="#a78bfa" stroke-width="2.5"/>
+          <text x="800" y="805" text-anchor="middle" class="h2" fill="#ddd6fe">နောက်သင်ခန်းစာ (Lesson 15): ဟန်မဆောင်ဘဲ စစ်မှန်တဲ့ ဆက်ဆံရေးကို ဘယ်လို တည်ဆောက်မလဲ?</text>
+        </svg>
+
   whiteboardAssets:
-    - id: wb-title
-      kind: text
-      x: 270
-      y: 165
-      width: 780
-      height: 48
-      text: "The Zero-Ask Check-In Formula"
-      fontSize: 36
-      strokeColor: "#1e1e1e"
-    - id: wb-1
-      kind: rectangle
-      x: 265
-      y: 285
-      width: 240
-      height: 185
-      rounded: true
-      strokeColor: "#1971c2"
-    - id: wb-t1
-      kind: text
-      x: 280
-      y: 345
-      width: 210
-      height: 70
-      text: "1. Notice\nTheir Work"
-      fontSize: 28
-      strokeColor: "#1971c2"
-      align: center
-    - id: wb-a1
-      kind: freedraw
-      stroke: arrow-right
-      x: 510
-      y: 360
-      width: 40
-      height: 36
-      strokeColor: "#1e1e1e"
-    - id: wb-2
-      kind: rectangle
-      x: 555
-      y: 285
-      width: 240
-      height: 185
-      rounded: true
-      strokeColor: "#f08c00"
-    - id: wb-t2
-      kind: text
-      x: 570
-      y: 345
-      width: 210
-      height: 70
-      text: "2. Sincere\nNote"
-      fontSize: 28
-      strokeColor: "#f08c00"
-      align: center
-    - id: wb-a2
-      kind: freedraw
-      stroke: arrow-right
-      x: 800
-      y: 360
-      width: 40
-      height: 36
-      strokeColor: "#1e1e1e"
-    - id: wb-3
-      kind: rectangle
-      x: 845
-      y: 285
-      width: 240
-      height: 185
-      rounded: true
-      strokeColor: "#2f9e44"
-    - id: wb-t3
-      kind: text
-      x: 860
-      y: 345
-      width: 210
-      height: 70
-      text: "3. Zero Ask\nNo Favor"
-      fontSize: 28
-      strokeColor: "#2f9e44"
-      align: center
+    # Board 1 (Scene 3): Additive vs Multiplicative Formula + Ko Aung vs Ko Min
+    - { id: b1-title, kind: text, x: 265, y: 160, width: 820, height: 46, text: "People Skills = အမြှောက်ကိန်း", fontSize: 36 }
+    - { id: b1-add, kind: rectangle, x: 270, y: 225, width: 380, height: 110, rounded: true, strokeColor: "#e03131" }
+    - { id: b1-add-t, kind: text, align: center, x: 275, y: 238, width: 370, height: 36, text: "အပေါင်းပုံစံ (မှား)", fontSize: 28, strokeColor: "#e03131" }
+    - { id: b1-add-s, kind: text, align: center, x: 275, y: 284, width: 370, height: 34, text: "Skill + Effort + People", fontSize: 28 }
+    - { id: b1-arrow, kind: freedraw, stroke: arrow-right, x: 656, y: 260, width: 40, height: 38, strokeColor: "#f08c00" }
+    - { id: b1-mul, kind: rectangle, x: 702, y: 225, width: 385, height: 110, rounded: true, strokeColor: "#2f9e44", backgroundColor: "#d3f9d8", fillStyle: hachure }
+    - { id: b1-mul-t, kind: text, align: center, x: 707, y: 238, width: 375, height: 36, text: "အမြှောက်ပုံစံ (မှန်)", fontSize: 28, strokeColor: "#2f9e44" }
+    - { id: b1-mul-s, kind: text, align: center, x: 707, y: 284, width: 375, height: 34, text: "(Skill+Effort) x People", fontSize: 28 }
+    - { id: b1-aung, kind: rectangle, x: 270, y: 375, width: 385, height: 120, rounded: true, strokeColor: "#6741d9" }
+    - { id: b1-aung-t, kind: text, align: center, x: 275, y: 390, width: 375, height: 36, text: "ကိုအောင် (9 x 0.2)", fontSize: 28, strokeColor: "#6741d9" }
+    - { id: b1-aung-s, kind: text, align: center, x: 275, y: 440, width: 375, height: 36, text: "ရလဒ် = 1.8 (ပိတ်မိ)", fontSize: 28 }
+    - { id: b1-min, kind: rectangle, x: 702, y: 375, width: 385, height: 120, rounded: true, strokeColor: "#1971c2", backgroundColor: "#d0ebff", fillStyle: hachure }
+    - { id: b1-min-t, kind: text, align: center, x: 707, y: 390, width: 375, height: 36, text: "ကိုမင်း (7 x 1.5)", fontSize: 28, strokeColor: "#1971c2" }
+    - { id: b1-min-s, kind: text, align: center, x: 707, y: 440, width: 375, height: 36, text: "ရလဒ် = 10.5 (အဆ ၆ ဆ)", fontSize: 28 }
+    - { id: b1-foot, kind: text, x: 270, y: 540, width: 815, height: 42, text: "အခွင့်အလမ်းတိုင်းကို လူတွေက ကိုင်ထားတယ်", fontSize: 28, strokeColor: "#1971c2" }
+
+    # Board 2 (Scene 7): Worked 3-Option Quiz
+    - { id: q-title, kind: text, x: 265, y: 160, width: 825, height: 46, text: "Quiz: Project ပြီးသွားရင် ဘာလုပ်မလဲ?", fontSize: 36 }
+    - { id: q-a, kind: rectangle, x: 270, y: 235, width: 810, height: 74, rounded: true, strokeColor: "#e03131" }
+    - { id: q-a-t, kind: text, x: 288, y: 253, width: 775, height: 36, text: "က) ဘယ်သူ့မှ မပြဘဲ သိမ်းထားမယ် (0 Telling)", fontSize: 28 }
+    - { id: q-b, kind: rectangle, x: 270, y: 328, width: 810, height: 74, rounded: true, strokeColor: "#f08c00" }
+    - { id: q-b-t, kind: text, x: 288, y: 346, width: 775, height: 36, text: "ခ) နေ့တိုင်း ကိုယ့်ကိုယ်ကိုယ် ကြွားမယ် (Hype)", fontSize: 28 }
+    - { id: q-c, kind: rectangle, x: 270, y: 422, width: 810, height: 86, rounded: true, strokeColor: "#2f9e44", backgroundColor: "#d3f9d8", fillStyle: hachure }
+    - { id: q-c-t, kind: text, x: 288, y: 446, width: 730, height: 36, text: "ဂ) သင်ခန်းစာတို မျှဝေပြီး တန်ဖိုးပေးမယ်", fontSize: 28, strokeColor: "#2f9e44" }
+    - { id: q-ok, kind: freedraw, stroke: check, x: 1022, y: 442, width: 44, height: 44, strokeColor: "#2f9e44" }
+    - { id: q-why, kind: text, x: 270, y: 540, width: 815, height: 42, text: "Doing x Helpful Telling = Weak Ties & ယုံကြည်မှု", fontSize: 28, strokeColor: "#1971c2" }
 
 build:
   voiceProfile: pocket-alba-v1
-  seed: 401
+  seed: 9114
 
 runtime:
   kind: webcontainer
@@ -266,165 +559,303 @@ runtime:
   environment: {}
 
 scenes:
-  - id: luck
-    chapter: ကံတရား ၇၀% နှင့် ထိန်းချုပ်နိုင်သော ၃၀%
+  - id: hook-two-graduates
+    chapter: ကိုအောင် နဲ့ ကိုမင်း — ၅ နှစ်အကြာ ကွာဟချက်
     narration: >-
-      [[mark:show-luck]] Module 4 မှ ကြိုဆိုပါတယ်။ အရည်အချင်းချင်း တူညီတဲ့ လူငယ် နှစ်ယောက် တစ်ချိန်တည်း
-      စတင်ပေမဲ့ ငါးနှစ်အကြာမှာ တစ်ယောက်က dream team တွေ၊ co-founder ဖိတ်ခေါ်မှုတွေနဲ့ နိုင်ငံတကာ
-      အခွင့်အလမ်းတွေ ရနေချိန် နောက်တစ်ယောက်က ဘာကြောင့် တစ်နေရာတည်းမှာ ပိတ်မိနေတတ်တာလဲ။ [[mark:pt-pie]]
-      စီးပွားရေးပညာရှင် Robert Frank ရဲ့ Success and Luck သုတေသနအရ ဘဝအောင်မြင်မှုမှာ ကံတရားနဲ့
-      အချိန်အခါက ၇၀ ရာခိုင်နှုန်းလောက် ပါဝင်နေပါတယ်။ ဒါကို ရိုးရိုးသားသား ဝန်ခံထားမှ အောင်မြင်ချိန်
-      မာနမကြီးဘဲ ကိုယ်ထိန်းချုပ်နိုင်တဲ့ ၃၀ ရာခိုင်နှုန်းကို အပြည့်အဝ အာရုံစိုက်နိုင်မှာပါ။
-      [[mark:pt-mult]] အဲဒီ ၃၀ ရာခိုင်နှုန်းထဲမှာ ပါရမီနဲ့ ကြိုးစားမှုထက် အရေးအကြီးဆုံး မြှောက်ကိန်းက
-      People Skills ဖြစ်ပါတယ်။ ဘာကြောင့်လဲဆိုတော့ ဘဝရဲ့ အကြီးမားဆုံး အခွင့်အလမ်းတိုင်းဟာ တခြားလူတစ်ယောက်
-      လက်ထဲမှာ ရှိနေလို့ပါ။
+      [[mark:h-open]] မင်္ဂလာပါ ခင်ဗျာ။ Module 3 မှာ ကိုယ့်စိတ်ရဲ့ ဘက်လိုက်မှုတွေကို ထိန်းပြီး စိတ်ခံစားမှု
+      EQ ကို တည်ငြိမ်အောင် လေ့ကျင့်ခဲ့ကြပြီးပြီ ဖြစ်ပါတယ်။ အခု Module 4 ကနေ စပြီး အခြားလူသားတွေနဲ့
+      ယုံကြည်မှု၊ ဆက်ဆံရေးနဲ့ အခွင့်အလမ်း ကွန်ရက်တွေကို ဘယ်လို တည်ဆောက်မလဲ ဆိုတာကို လေ့လာကြမှာပါ။
+      [[mark:h-start]] ဒီနေ့ သင်ခန်းစာ ၁၄ ကို လက်တွေ့ဘဝထဲက ဇာတ်လမ်းတစ်ခုနဲ့ စကြည့်ရအောင်ပါ။ ရန်ကုန်က
+      တက္ကသိုလ် တစ်ခုတည်းကနေ တစ်နှစ်တည်း ဘွဲ့ရလာတဲ့ ကိုအောင် နဲ့ ကိုမင်း ဆိုတဲ့ လူငယ် နှစ်ယောက် ရှိတယ်
+      ဆိုပါစို့။
+      [[mark:h-equal]] နှစ်ယောက်လုံး အမှတ်တူတယ်၊ Technical skill တူတယ်၊ အလုပ်စဝင်တဲ့ လစာလည်း တူတယ်။
+      တစ်နေ့ကို ၁၀ နာရီလောက် အလုပ်ကြိုးစားတာချင်းတောင် တစ်ထပ်တည်း တူနေကြပါတယ်။
+      [[mark:h-five]] ဒါပေမဲ့ ၅ နှစ် ကြာသွားတဲ့အခါ အံ့ဩစရာ ကွာခြားချက်တစ်ခု ဖြစ်လာပါတယ်။ ကိုအောင်ကတော့
+      အရင် ရုံးခန်းထဲမှာပဲ တစ်ယောက်တည်း ကြိတ်ကြိုးစားရင်း ရာထူးလည်း သိပ်မတက်၊ လစာလည်း သိပ်မတက်ဘဲ
+      ငါ ဒီလောက် ကြိုးစားတာတောင် ဘာလို့ ဘယ်သူမှ မမြင်ကြတာလဲ လို့ စိတ်ပျက်နေပါတယ်။
+      [[mark:h-min]] တစ်ဖက်မှာ ကိုမင်းကျတော့ Dream team တွေက လူကိုယ်တိုင် လှမ်းဖိတ်ကြတယ်၊ Startup
+      တစ်ခုက Co-founder လုပ်ဖို့ ကမ်းလှမ်းတယ်၊ နိုင်ငံတကာ Remote အလုပ်တွေပါ ဆက်တိုက် ရလာပါတယ်။
+      အပြင်က ကြည့်ရင် ကိုမင်းက သိပ်ကံကောင်းတာပဲ လို့ ထင်ရပါလိမ့်မယ်။
+      [[mark:h-q]] တကယ်တမ်း ကိုမင်းက ကိုအောင့်ထက် ဉာဏ်ပိုကောင်းသွားတာ မဟုတ်ပါဘူး။ သူက ဘဝမှာ
+      အခွင့်အလမ်းတွေ လာရိုက်ခတ်မယ့် မျက်နှာစာကို စနစ်တကျ ချဲ့ထွင်နိုင်ခဲ့တာပါ။ အဲဒီ ယန္တရား ဘယ်လို
+      အလုပ်လုပ်သလဲ ဆိုတာကို ဒီနေ့ အခြေခံကနေ အသေးစိတ် ခွဲခြမ်းစိတ်ဖြာကြပါမယ်။
     sources:
-      - {
-          title: "Robert H. Frank — Success and Luck (Princeton University Press)",
-          url: "https://press.princeton.edu/books/hardcover/9780691167404/success-and-luck",
-        }
+      - { title: "Success and Luck: Good Fortune and the Myth of Meritocracy (Robert H. Frank)", url: "https://press.princeton.edu/books/hardcover/9780691167404/success-and-luck" }
+      - { title: "The Luck Factor (Richard Wiseman)", url: "https://richardwiseman.wordpress.com/books/the-luck-factor/" }
     actions:
-      - { id: show-luck, type: slide.show, at: { mark: show-luck }, slideId: luck-1 }
-      - { id: pt-pie, type: slide.point, at: { mark: pt-pie }, target: { x: 0.24, y: 0.62 } }
-      - { id: pt-mult, type: slide.point, at: { mark: pt-mult }, target: { x: 0.69, y: 0.72 } }
+      - { id: show-s1a, type: slide.show, at: { mark: h-open, offsetMs: -400 }, slideId: s1-hook-1 }
+      - { id: pt-s1a-aung, type: slide.point, at: { mark: h-start }, target: { x: 0.25, y: 0.56 } }
+      - { id: pt-s1a-eq, type: slide.point, at: { mark: h-equal }, target: { x: 0.50, y: 0.54 } }
+      - { id: show-s1b, type: slide.show, at: { mark: h-five }, slideId: s1-hook-2 }
+      - { id: pt-s1b-aung, type: slide.point, at: { mark: h-five }, target: { x: 0.27, y: 0.58 } }
+      - { id: pt-s1b-min, type: slide.point, at: { mark: h-min }, target: { x: 0.73, y: 0.58 } }
+      - { id: pt-s1b-q, type: slide.point, at: { mark: h-q }, target: { x: 0.50, y: 0.85 } }
 
-  - id: surface
-    chapter: Luck Surface Area — ကံကောင်းမှု မျက်နှာစာ ချဲ့ထွင်ခြင်း
+  - id: luck-vs-controllable
+    chapter: ကံတရား ၇၀ ရာခိုင်နှုန်းနှင့် ထိန်းချုပ်နိုင်သော ၃၀ ရာခိုင်နှုန်း
     narration: >-
-      [[mark:show-surf]] ဒါဆို ကံကောင်းခြင်းကို ဘယ်လိုဖန်တီးယူမလဲ။ Jason Roberts က Luck Surface Area
-      ဆိုတဲ့ ဖော်မြူလာနဲ့ ရှင်းပြပါတယ်။ [[mark:pt-area]] ကိုယ်လုပ်ပြတဲ့ အလုပ်ရဲ့ အရည်အသွေး Doing နဲ့
-      လူတွေဆီ မျှဝေချိတ်ဆက်မှု Telling နှစ်ခုကို မြှောက်လိုက်တဲ့ ဧရိယာ ဖြစ်ပါတယ်။ [[mark:pt-seren]]
-      အခန်းထဲမှာ တိတ်တိတ်လေး တော်နေရုံနဲ့ ဘယ်သူမှ မသိနိုင်သလို ဘာမှမလုပ်ဘဲ ကြွားဝါရုံနဲ့လည်း
-      ယုံကြည်မှု မရပါဘူး။ တကယ်ကောင်းတဲ့ အလုပ်ကို ဖန်တီးပြီး ရိုးသားစွာ မျှဝေချိတ်ဆက်တဲ့အခါ မထင်မှတ်တဲ့
-      အခွင့်အလမ်းတွေ ကိုယ့်ဆီ အလိုလို ဝင်လာတတ်ပါတယ်။
+      [[mark:l-open]] ပထမဆုံး ကျွန်တော်တို့ ရိုးရိုးသားသား ဝန်ခံရမယ့် အမှန်တရား တစ်ခု ရှိပါတယ်။
+      လက်တွေ့ဘဝ အောင်မြင်မှုမှာ ကိုယ် ကြိုးစားတိုင်း ရာနှုန်းပြည့် ကိုယ့်လက်ထဲမှာ ရှိနေတာ မဟုတ်ပါဘူး။
+      Founder တစ်ယောက်ရဲ့ လက်တွေ့အမြင်အရ ပြောရရင် ဘဝအောင်မြင်မှုရဲ့ ၇၀ ရာခိုင်နှုန်းလောက်က
+      ကံတရားနဲ့ အချိန်အခါ ဖြစ်ပြီး၊ ၃၀ ရာခိုင်နှုန်းလောက်ကပဲ ကိုယ် တိုက်ရိုက် ထိန်းချုပ်နိုင်တဲ့ အပိုင်း ဖြစ်ပါတယ်။
+      [[mark:l-70]] ဒီ ၇၀ နဲ့ ၃၀ အချိုးက ဓာတ်ခွဲခန်းထဲက သေသေချာချာ တိုင်းထားတဲ့ ရူပဗေဒ ကိန်းသေ မဟုတ်ဘဲ
+      လက်တွေ့ လမ်းညွှန်စံနှုန်း တစ်ခု ဖြစ်ပါတယ်။ ဒါပေမဲ့ စီးပွားရေးပညာရှင် Robert Frank နဲ့ Michael Mauboussin
+      တို့ရဲ့ သုတေသနတွေကလည်း ယှဉ်ပြိုင်မှု ပြင်းထန်တဲ့ နယ်ပယ်တွေမှာ ကံတရားက အလွန်ကြီးမားတဲ့ အခန်းကဏ္ဍက
+      ပါဝင်ကြောင်း သက်သေပြထားပါတယ်။
+      [[mark:l-humble]] ကိုယ် ဘယ်နိုင်ငံမှာ မွေးလာလဲ၊ ဘယ်လို မိသားစုမှာ ကြီးပြင်းလာလဲ၊ ကိုယ် ကျောင်းပြီးတဲ့
+      နှစ်မှာ စီးပွားရေး ကောင်းနေလား ဆိုတာတွေကို ဘယ်သူမှ ရွေးမွေးလို့ မရပါဘူး။ ဒီ ၇၀ ရာခိုင်နှုန်းကို
+      ရိုးသားစွာ ဝန်ခံထားခြင်းက အကျိုး နှစ်ခု ပေးပါတယ်။ ပထမ — ကိုယ် အောင်မြင်လာတဲ့အခါ ငါ တော်လွန်းလို့
+      ဖြစ်တာပဲ ဆိုတဲ့ မာနကို ထိန်းပေးပြီး နှိမ့်ချတတ်စေပါတယ်။
+      [[mark:l-30]] ဒုတိယ — ကိုယ် မထိန်းချုပ်နိုင်တဲ့ ၇၀ ရာခိုင်နှုန်းကို ထိုင်ညည်းနေမယ့်အစား၊ ကိုယ့်လက်ထဲ
+      တကယ် ရှိနေတဲ့ ၃၀ ရာခိုင်နှုန်းကို အစွမ်းကုန် ချဲ့ထွင်ဖို့ အာရုံစိုက်နိုင်စေပါတယ်။ အဲဒီ ၃၀ ရာခိုင်နှုန်း
+      ထဲမှာ အဓိက အင်အား သုံးခု ရှိပါတယ်။ Talent ခေါ်တဲ့ စွမ်းရည်၊ Effort ခေါ်တဲ့ ကြိုးစားမှုနဲ့
+      People Skills ခေါ်တဲ့ လူမှုဆက်ဆံရေး စွမ်းရည်တို့ ဖြစ်ပါတယ်။
+      [[mark:l-paradox]] ဒီနေရာမှာ Paradox of Skill ဆိုတဲ့ စိတ်ဝင်စားစရာ တွေ့ရှိချက် တစ်ခု ရှိပါတယ်။
+      ခေတ်မီ နယ်ပယ်တွေမှာ လူတိုင်းက အွန်လိုင်းကနေ သင်ယူနိုင်လာလို့ Technical skill ချင်း သိပ်မကွာတော့တဲ့အခါ၊
+      နောက်ဆုံး အနိုင်အရှုံးကို ဆုံးဖြတ်ပေးသွားတာက လူမှုဆက်ဆံရေးနဲ့ ကံအခွင့်အလမ်း ဖြစ်လာတယ် ဆိုတာပါပဲ။
+      အဲဒါကြောင့် ထိန်းချုပ်နိုင်တဲ့ ၃၀ ရာခိုင်နှုန်းထဲမှာ People Skills က ဘာလို့ အရေးကြီးဆုံး ဖြစ်နေသလဲ
+      Whiteboard ပေါ်မှာ သင်္ချာနဲ့ တွက်ပြပါမယ်။
     sources:
-      - {
-          title: "Richard Wiseman — The Luck Factor (Miramax)",
-          url: "https://richardwiseman.wordpress.com/",
-        }
+      - { title: "Success and Luck (Robert H. Frank, Princeton University Press)", url: "https://press.princeton.edu/books/hardcover/9780691167404/success-and-luck" }
+      - { title: "The Success Equation: Untangling Skill and Luck (Michael J. Mauboussin)", url: "https://hbr.org/2012/11/untangling-skill-and-luck" }
     actions:
-      - { id: show-surf, type: slide.show, at: { mark: show-surf }, slideId: surface-1 }
-      - { id: pt-area, type: slide.point, at: { mark: pt-area }, target: { x: 0.334, y: 0.54 } }
-      - { id: pt-seren, type: slide.point, at: { mark: pt-seren }, target: { x: 0.76, y: 0.42 } }
+      - { id: show-s2, type: slide.show, at: { mark: l-open }, slideId: s2-pie-70-30 }
+      - { id: pt-s2-70, type: slide.point, at: { mark: l-70 }, target: { x: 0.70, y: 0.38 } }
+      - { id: pt-s2-humble, type: slide.point, at: { mark: l-humble }, target: { x: 0.70, y: 0.49 } }
+      - { id: pt-s2-30, type: slide.point, at: { mark: l-30 }, target: { x: 0.70, y: 0.72 } }
+      - { id: pt-s2-paradox, type: slide.point, at: { mark: l-paradox }, target: { x: 0.70, y: 0.84 } }
 
-  - id: ties
-    chapter: Weak Ties များ၏ စွမ်းအား
+  - id: multiplier-math-board
+    chapter: အပေါင်းကိန်း မဟုတ်ဘဲ အမြှောက်ကိန်း ဖြစ်နေတဲ့ သင်္ချာ
     narration: >-
-      [[mark:show-ties]] ၁၉၇၃ ခုနှစ်က လူမှုဗေဒပညာရှင် Mark Granovetter ရဲ့ ကျော်ကြားတဲ့ သုတေသန
-      The Strength of Weak Ties က အံ့ဩစရာတစ်ခု တွေ့ရှိခဲ့ပါတယ်။ [[mark:pt-bridge]] နေ့တိုင်း
-      အတူရှိနေတဲ့ သူငယ်ချင်းအရင်းတွေက ကိုယ်သိတဲ့ သတင်းတွေပဲ သိနေတတ်ပါတယ်။ အလုပ်အကိုင်သစ်နဲ့
-      ဘဝအချိုးအကွေ့ အများစုဟာ တခြားနယ်ပယ်က ခင်မင်ဖူးတဲ့ မိတ်ဆွေတွေဖြစ်တဲ့ Weak Ties တံတားတွေကတစ်ဆင့်
-      ရောက်လာတာ ဖြစ်ပါတယ်။ [[mark:pt-warm]] ဒါကြောင့် နွေးထွေးပြီး ယုံကြည်ရတဲ့ လူဖြစ်နေရင် အခွင့်အလမ်း
-      ပေါ်တိုင်း လူတွေက သင့်နာမည်ကို သတိတရ ညွှန်းပေးကြမှာပါ။
+      [[mark:m-open]] လူအများစုက People Skills ကို ရှိရင်ကောင်းတယ်၊ မရှိလည်း ငါ့ရဲ့ Technical skill နဲ့
+      အစားထိုးလို့ ရပါတယ် လို့ ထင်တတ်ကြပါတယ်။ အဲဒီ အတွေးက အပေါင်းပုံစံ အတွေးပါ။
+      [[mark:m-add]] အပေါင်းပုံစံမှာဆိုရင် ကိုယ့်ရဲ့ Skill နဲ့ Effort က အရမ်းမြင့်နေရင် People Skills က
+      သုည နီးပါး ဖြစ်နေလည်း စုစုပေါင်း ရမှတ် မြင့်နေဦးမယ်လို့ ထင်ရပါတယ်။ ဒါပေမဲ့ လက်တွေ့ကမ္ဘာက အပေါင်းပုံစံနဲ့
+      အလုပ်မလုပ်ပါဘူး။
+      [[mark:m-mul]] လက်တွေ့ဘဝက အမြှောက်ပုံစံနဲ့ အလုပ်လုပ်ပါတယ်။ Talent နဲ့ Effort ကို ပေါင်းပြီးမှ
+      People Skills နဲ့ မြှောက်ရတာ ဖြစ်ပါတယ်။ ဘာဖြစ်လို့ အမြှောက်ကိန်း ဖြစ်နေရတာလဲ ခုနက ကိုအောင် နဲ့
+      ကိုမင်း ဥပမာနဲ့ ကိန်းဂဏန်း ထည့်တွက်ကြည့်ရအောင်ပါ။
+      [[mark:m-aung]] ကိုအောင်က တကယ် တော်ပါတယ်။ သူ့ရဲ့ Skill နဲ့ Effort ပေါင်းလဒ်က ၁၀ မှတ်မှာ ၉ မှတ်
+      ရတယ် ဆိုပါစို့။ ဒါပေမဲ့ သူက ဘယ်သူနဲ့မှ ဆက်ဆံရေး မတည်ဆောက်ဘူး၊ အစည်းအဝေးမှာ မရှင်းပြတတ်ဘူး၊
+      အဖွဲ့သားတွေနဲ့ ပူးပေါင်းရ ခက်တယ် ဆိုရင် သူ့ရဲ့ People Skills အမြှောက်ကိန်းက ၀ ဒသမ ၂ ပဲ ဖြစ်သွားပါမယ်။
+      ၉ ကို ၀ ဒသမ ၂ နဲ့ မြှောက်လိုက်တော့ သူ့ရဲ့ လက်တွေ့ အကျိုးသက်ရောက်မှုက ၁ ဒသမ ၈ ပဲ ကျန်ပါတော့တယ်။
+      [[mark:m-min]] အခု ကိုမင်းကို ကြည့်ပါ။ ကိုမင်းက Technical မှာ ကိုအောင့်ထက်တောင် နည်းနည်း လျော့ပြီး
+      ၇ မှတ်ပဲ ရတယ် ဆိုပါစို့။ ဒါပေမဲ့ သူက ယုံကြည်စိတ်ချရတယ်၊ နားထောင်တတ်တယ်၊ အဖွဲ့ကို ကူညီတတ်လို့
+      သူ့ရဲ့ People Skills အမြှောက်ကိန်းက ၁ ဒသမ ၅ ဖြစ်နေပါတယ်။ ၇ ကို ၁ ဒသမ ၅ နဲ့ မြှောက်လိုက်တဲ့အခါ
+      ၁၀ ဒသမ ၅ ရသွားပါတယ်။ ကိုအောင့်ထက် ၆ ဆနီးပါး ပိုမြင့်တဲ့ ရလဒ်ပါ။
+      [[mark:m-why]] ဒီသင်္ချာ ဘာကြောင့် မှန်နေရသလဲ ဆိုတဲ့ အခြေခံ အကြောင်းရင်းက ရိုးရှင်းပြီး ရှောင်လွှဲလို့
+      မရပါဘူး။ သင့်ဘဝမှာ ရမယ့် အခွင့်အလမ်းကြီးတိုင်း — အလုပ်ကမ်းလှမ်းမှု၊ ရာထူးတိုးမှု၊ ရင်းနှီးမြှုပ်နှံမှု၊
+      Co-founder ဖိတ်ခေါ်မှု၊ ဖောက်သည်ကြီးတွေ — အားလုံးကို စက်ရုပ်တွေက ပေးတာ မဟုတ်ပါဘူး။
+      [[mark:m-why2]] နောက်ထပ် လူသားတစ်ယောက်ရဲ့ လက်ထဲမှာ ကိုင်ထားတာ ဖြစ်ပါတယ်။ အဲဒီလူသားက သင့်ကို
+      ယုံကြည်ပြီး အတူအလုပ်လုပ်ချင်စိတ် မရှိရင် သင့်ရဲ့ ၉ မှတ်တန် စွမ်းရည်က အခန်းထဲမှာပဲ ပိတ်မိနေမှာ
+      ဖြစ်ပါတယ်။
     sources:
-      - {
-          title: "Mark Granovetter (1973) — The Strength of Weak Ties (American Journal of Sociology)",
-          url: "https://www.journals.uchicago.edu/doi/10.1086/225469",
-        }
+      - { title: "Success and Luck — Social Amplification of Talent (Robert H. Frank)", url: "https://press.princeton.edu/books/hardcover/9780691167404/success-and-luck" }
     actions:
-      - { id: show-ties, type: slide.show, at: { mark: show-ties }, slideId: ties-1 }
-      - { id: pt-bridge, type: slide.point, at: { mark: pt-bridge }, target: { x: 0.484, y: 0.42 } }
-      - { id: pt-warm, type: slide.point, at: { mark: pt-warm }, target: { x: 0.75, y: 0.74 } }
+      - { id: close-s2, type: slide.close, at: { mark: m-open } }
+      - { id: wb1-open, type: whiteboard.apply, at: { mark: m-open }, open: true, upsertIds: [b1-title], drawMs: 800 }
+      - { id: wb1-add, type: whiteboard.apply, at: { mark: m-add }, upsertIds: [b1-add, b1-add-t, b1-add-s], drawMs: 1200 }
+      - { id: wb1-mul, type: whiteboard.apply, at: { mark: m-mul }, upsertIds: [b1-arrow, b1-mul, b1-mul-t, b1-mul-s], drawMs: 1400 }
+      - { id: wb1-aung, type: whiteboard.apply, at: { mark: m-aung }, upsertIds: [b1-aung, b1-aung-t, b1-aung-s], drawMs: 1200 }
+      - { id: wb1-min, type: whiteboard.apply, at: { mark: m-min }, upsertIds: [b1-min, b1-min-t, b1-min-s], drawMs: 1200 }
+      - { id: wb1-foot, type: whiteboard.apply, at: { mark: m-why }, upsertIds: [b1-foot], drawMs: 900 }
 
-  - id: checkin
-    chapter: Zero-Ask Check-In နည်းလမ်း
+  - id: weak-ties-origin
+    chapter: Mark Granovetter နှင့် အသိအကျွမ်း တံတားများ၏ စွမ်းအား
     narration: >-
-      [[mark:close-slide]] Weak Ties တွေကို အတုအယောင်မဆန်ဘဲ ပြန်လည်နွေးထွေးစေတဲ့ Zero-Ask Check-In
-      နည်းလမ်းကို whiteboard ပေါ်မှာ ဆွဲထားကြရအောင်။ [[mark:draw-c1]] အဆင့် ၁၊ အဆက်အသွယ် ပြတ်နေပေမဲ့
-      စိတ်ဝင်စားစရာ အလုပ်လုပ်နေတဲ့ မိတ်ဆွေတစ်ယောက်ရဲ့ လက်ရာကို သတိထားကြည့်ပါ။ [[mark:draw-c2]]
-      အဆင့် ၂၊ သူလုပ်ထားတဲ့ အရာထဲက ကိုယ်တကယ် သဘောကျတဲ့ အချက်ကို စိတ်ရင်းနဲ့ စာတိုလေး ပို့ပါ။
-      [[mark:draw-c3]] အဆင့် ၃၊ အရေးကြီးဆုံးက ဘာအကူအညီမှ မတောင်းဘဲ နေကောင်းကျန်းမာဖို့ပဲ ဆုတောင်းပေးလိုက်ပါ။
+      [[mark:wt-open]] ကဲ၊ လူတွေက အခွင့်အလမ်းကို ကိုင်ထားတယ် ဆိုတာ သိပြီဆိုရင် နောက်တစ်ဆင့် မေးခွန်းက
+      ဘယ်လို လူတွေဆီကနေ အခွင့်အလမ်းသစ် အများဆုံး လာတတ်သလဲ ဆိုတာပါ။ ဒီမေးခွန်းကို ၁၉၇၃ ခုနှစ်မှာ
+      လူမှုဗေဒပညာရှင် Mark Granovetter က အမေရိကန်နိုင်ငံ ဘော်စတွန်မြို့က ပညာရှင် ရာပေါင်းများစွာကို
+      တကယ် လိုက်မေးပြီး သုတေသန လုပ်ခဲ့ပါတယ်။
+      [[mark:wt-strong]] သူက မကြာသေးခင်က အလုပ်သစ် ပြောင်းသွားသူတွေကို ဒီအလုပ်အကြောင်း ဘယ်သူ
+      ပြောပြလို့ သိသွားတာလဲ၊ အဲဒီလူနဲ့ ဘယ်လောက် မကြာခဏ တွေ့ဖြစ်လဲ လို့ မေးခဲ့ပါတယ်။ လူတိုင်း ထင်ထားတာက
+      ကိုယ့်ရဲ့ အရင်းနှီးဆုံး မိတ်ဆွေတွေ၊ တစ်ပတ် နှစ်ကြိမ်ထက် ပိုတွေ့နေတဲ့ Strong Ties တွေဆီက ရမှာပဲ
+      လို့ ထင်ခဲ့ကြပါတယ်။ ဒါပေမဲ့ တကယ်တမ်း Strong Ties တွေဆီက ရတာ ၁၆ ဒသမ ၇ ရာခိုင်နှုန်းပဲ ရှိခဲ့ပါတယ်။
+      [[mark:wt-weak]] ကျန်တဲ့ ၈၃ ရာခိုင်နှုန်းကျော်က တစ်နှစ်နေမှ တစ်ခါ နှစ်ခါပဲ တွေ့ဖြစ်တဲ့၊ တစ်ခါတလေပဲ
+      စကားပြောဖြစ်တဲ့ နွေးထွေးသော အသိအကျွမ်း Weak Ties တွေဆီကနေ ရလာတာကို တွေ့ရှိခဲ့ပါတယ်။ နောက်ပိုင်း
+      ၂၀၂၂ ခုနှစ် LinkedIn ရဲ့ လူသန်း ၂၀ ကျော်ပါဝင်တဲ့ ကြီးမားတဲ့ လေ့လာမှုကလည်း ဒီတွေ့ရှိချက်ကို
+      ထပ်မံ အတည်ပြုခဲ့ပါတယ်။
+      [[mark:wt-graph]] ဘာကြောင့် အဲဒီလို ဖြစ်နေရတာလဲ ကွန်ရက်ပုံလေးနဲ့ ကြည့်လိုက်ရင် ချက်ချင်း
+      သဘောပေါက်သွားပါမယ်။ ဘယ်ဘက်က Cluster A ကို ကြည့်ပါ။ ကိုယ်နဲ့ နေ့တိုင်း လက်ဖက်ရည် အတူသောက်နေတဲ့
+      အရင်းနှီးဆုံး သူငယ်ချင်း ငါးယောက်က အချင်းချင်းလည်း သိနေကြတယ်၊ တစ်မြို့တည်း၊ တစ်နယ်ပယ်တည်းမှာပဲ
+      ရှိနေကြပါတယ်။ အဲဒါကြောင့် သူတို့ သိသမျှ အလုပ်အကိုင်နဲ့ သတင်းအချက်အလက် အများစုက ကိုယ် သိပြီးသားတွေပဲ
+      ထပ်တလဲလဲ ဖြစ်နေတတ်ပါတယ်။
+      [[mark:wt-bridge]] အခု အလယ်က အဝါရောင် တံတားလေးကို ကြည့်ပါ။ ဟိုးအရင် နှစ်နှစ်လောက်က Hackathon
+      တစ်ခုမှာ ဆုံဖူးတဲ့ အသိတစ်ယောက်၊ ဒါမှမဟုတ် တခြား ကုမ္ပဏီမှာ လုပ်နေတဲ့ အစ်ကိုတစ်ယောက်က ညာဘက်က
+      Cluster B ဆိုတဲ့ ကိုယ် လုံးဝ မရောက်ဖူးတဲ့ ကမ္ဘာသစ်ထဲမှာ ရှိနေပါတယ်။
+      [[mark:wt-bridge2]] အဲဒီ Cluster B မှာ Senior နေရာတစ်ခု လစ်လပ်သွားတဲ့အခါ၊ ဒါမှမဟုတ် Startup
+      အသစ်တစ်ခု စဖို့ လူရှာတဲ့အခါ၊ အဲဒီ အသိအကျွမ်း တစ်ယောက်က ဟာ ဒီကိစ္စနဲ့ဆိုရင် ကိုမင်းကို
+      သွားသတိရတယ် လို့ နာမည် တစ်ခွန်း ထုတ်ပြောလိုက်တာနဲ့ တံတားတစ်စင်း ပွင့်သွားတာ ဖြစ်ပါတယ်။
+      [[mark:wt-note]] ဒါက အရင်းနှီးဆုံး သူငယ်ချင်းတွေ မလိုဘူးလို့ ပြောတာ မဟုတ်ပါဘူး။ Strong Ties တွေက
+      ကိုယ် စိတ်ဓာတ်ကျချိန်၊ ခက်ခဲချိန်မှာ စိတ်ခွန်အားနဲ့ ကျောထောက်နောက်ခံ ပေးပါတယ်။ Weak Ties တွေကတော့
+      ကိုယ့်ရဲ့ သတင်းအချက်အလက် ပူဖောင်းအပြင်ဘက်က ကမ္ဘာသစ်တွေဆီ တံတားထိုးပေးတာ ဖြစ်ပါတယ်။ နှစ်ခုလုံး
+      အရေးကြီးပါတယ်။
     sources:
-      - {
-          title: "Michael Mauboussin — The Success Equation (Harvard Business Review Press)",
-          url: "https://hbr.org/product/the-success-equation-untangling-skill-and-luck-in-business-sports-and-investing/11119-HBK-ENG",
-        }
+      - { title: "The Strength of Weak Ties (Mark S. Granovetter, American Journal of Sociology, 1973)", url: "https://www.jstor.org/stable/2776392" }
+      - { title: "A Causal Test of the Strength of Weak Ties (Rajkumar et al., Science, 2022)", url: "https://www.science.org/doi/10.1126/science.abl4476" }
     actions:
-      - { id: close-slide, type: slide.close, at: { mark: close-slide } }
-      - id: draw-c1
-        type: whiteboard.apply
-        at: { mark: draw-c1 }
-        open: true
-        upsertIds: [wb-title, wb-1, wb-t1]
-        drawMs: 1200
-      - id: draw-c2
-        type: whiteboard.apply
-        at: { mark: draw-c2 }
-        upsertIds: [wb-a1, wb-2, wb-t2]
-        drawMs: 1200
-      - id: draw-c3
-        type: whiteboard.apply
-        at: { mark: draw-c3 }
-        upsertIds: [wb-a2, wb-3, wb-t3]
-        drawMs: 1200
-      - {
-          id: pt-wb3,
-          type: whiteboard.point,
-          at: { afterAction: draw-c3 },
-          target: { assetId: wb-t3 },
-        }
+      - { id: wb1-close, type: whiteboard.apply, at: { mark: wt-open }, open: false }
+      - { id: show-s4a, type: slide.show, at: { mark: wt-open }, slideId: s4-weak-ties-1 }
+      - { id: pt-s4a-strong, type: slide.point, at: { mark: wt-strong }, target: { x: 0.27, y: 0.68 } }
+      - { id: pt-s4a-weak, type: slide.point, at: { mark: wt-weak }, target: { x: 0.73, y: 0.68 } }
+      - { id: show-s4b, type: slide.show, at: { mark: wt-graph }, slideId: s4-weak-ties-2 }
+      - { id: pt-s4b-a, type: slide.point, at: { mark: wt-graph }, target: { x: 0.25, y: 0.55 } }
+      - { id: pt-s4b-br, type: slide.point, at: { mark: wt-bridge }, target: { x: 0.50, y: 0.52 } }
+      - { id: pt-s4b-b, type: slide.point, at: { mark: wt-note }, target: { x: 0.76, y: 0.55 } }
 
-  - id: practice
-    chapter: Zero-Ask Check-In လေ့ကျင့်ခန်း
+  - id: luck-surface-area-wiseman
+    chapter: Luck Surface Area နှင့် ကံကောင်းသူများရဲ့ စိတ်နေစိတ်ထား
     narration: >-
-      [[mark:open-nb]] အခု notebook ထဲမှာ ဒီ lesson ရဲ့ အဓိကအချက် သုံးချက်နဲ့ Zero-Ask Check-In
-      လေ့ကျင့်ခန်းကို ထည့်သွင်းလိုက်ပါမယ်။ [[mark:type-nb]] မှတ်ထားရမယ့် အချက် သုံးချက်က ပထမ၊
-      ကံတရား ၇၀ ရာခိုင်နှုန်းကို နှိမ့်ချစွာ လက်ခံပြီး ကိုယ်ထိန်းချုပ်နိုင်တဲ့ ၃၀ ရာခိုင်နှုန်းထဲက
-      People Skills ကို မြှင့်တင်ပါ။ ဒုတိယ၊ အလုပ်ကောင်းလုပ်ပြီး ရိုးသားစွာ မျှဝေခြင်းဖြင့် Luck Surface
-      Area ကို ချဲ့ပါ။ တတိယ၊ Weak Ties မိတ်ဆွေတွေနဲ့ စစ်မှန်စွာ ချိတ်ဆက်ထားပါ။ [[mark:sel-ex]]
-      ဒီနေရာမှာ pause လုပ်ပြီး အဆက်အသွယ် ပြတ်နေတဲ့ မိတ်ဆွေ သုံးယောက်ကို စာရင်းချကာ တစ်ယောက်ဆီကို
-      Zero-Ask စာတိုလေး အခုချက်ချင်း ပို့ကြည့်ပါ။ အဲဒီလို ချိတ်ဆက်တဲ့အခါ ဟန်ဆောင်မှုမပါဘဲ တကယ်ထိရောက်တဲ့
-      ပြောဆိုဆက်ဆံရေးကို ဘယ်လိုတည်ဆောက်မလဲဆိုတာ နောက် lesson 4.2 မှာ ဆက်လေ့လာကြပါမယ်။
+      [[mark:ls-open]] အခု Weak Ties တွေ ကိုယ့်ကို သတိရလာအောင်၊ ကံကောင်းမှုတွေ ကိုယ့်ဆီ လာရိုက်ခတ်မယ့်
+      ဧရိယာကို ဘယ်လို ချဲ့မလဲ ဆိုတဲ့ လက်တွေ့ ပုံသေနည်းကို ကြည့်ကြရအောင်ပါ။ နည်းပညာ စွန့်ဦးတီထွင်သူ
+      Jason Roberts က ဒါကို Luck Surface Area လို့ နာမည်ပေးခဲ့ပါတယ်။ ပုံသေနည်းက အလွန် ရိုးရှင်းပြီး
+      ထိရောက်ပါတယ်။ Doing နဲ့ Telling ရဲ့ မြှောက်လဒ် ဖြစ်ပါတယ်။
+      [[mark:ls-do]] ဂရပ်ပေါ်က ဒေါင်လိုက် ဝင်ရိုးက Doing ပါ။ ကိုယ် တကယ် ဝါသနာပါပြီး လေးလေးနက်နက်
+      တည်ဆောက်နေတဲ့ အလုပ်၊ ကျွမ်းကျင်မှုနဲ့ ရလဒ်တွေ ဖြစ်ပါတယ်။ အလျားလိုက် ဝင်ရိုးကတော့ Telling ပါ။
+      ကိုယ် လုပ်နေတာ၊ သင်ယူနေတာတွေကို ဘယ်နှယောက်နဲ့ မျှဝေဆက်သွယ်နေသလဲ ဆိုတဲ့ အကျယ်အဝန်း ဖြစ်ပါတယ်။
+      [[mark:ls-sliver]] ဘယ်ဘက်က အပြာရောင် အစင်းပါးလေးကို ကြည့်ပါ။ တချို့လူတွေက Doing မှာ အရမ်းမြင့်တယ်၊
+      တိတ်တိတ်လေး အခန်းပိတ်ပြီး အရမ်းကောင်းတဲ့ ပရောဂျက်တွေ ရေးတယ်။ ဒါပေမဲ့ ဘယ်သူ့ကိုမှ မပြောပြဘူး၊
+      Telling က သုည နီးပါး ဖြစ်နေတော့ သူ့ရဲ့ ဧရိယာက အစင်းပါးလေးပဲ ကျန်ပါတယ်။
+      [[mark:ls-flat]] အောက်ခြေက အနီရောင် အပြားလေးကျတော့ ပြောင်းပြန်ပါ။ ဘာမှ သေချာ မလုပ်တတ်ဘဲ
+      Telling သက်သက် အော်ဟစ်ကြွားဝါနေတာပါ။ Doing က သုည နီးပါး ဖြစ်နေရင် မြှောက်လဒ်ကလည်း သုညပဲ
+      ဖြစ်ပြီး ခဏအတွင်း ယုံကြည်မှု ပြိုကျသွားပါတယ်။ ဒါကြောင့် အစိမ်းရောင် လေးထောင့်ကွက်ကြီးလို
+      တကယ် လုပ်ပြနိုင်မှုနဲ့ ရိုးသားတန်ဖိုးရှိတဲ့ မျှဝေမှု နှစ်ခုလုံးကို တွဲချဲ့မှ ဧရာမ Luck Surface Area
+      ဖြစ်လာတာပါ။
+      [[mark:w-open]] နောက်ထပ် စိတ်ဝင်စားစရာ သုတေသနတစ်ခုက စိတ်ပညာရှင် Richard Wiseman ရဲ့ ၁၀ နှစ်ကြာ
+      လေ့လာမှု ဖြစ်ပါတယ်။ သူက ကိုယ့်ကိုယ်ကိုယ် ကံအရမ်းကောင်းတယ်လို့ ခံစားရသူတွေနဲ့ ကံအရမ်းဆိုးတယ်လို့
+      ခံစားရသူတွေကို ခေါ်ပြီး သတင်းစာတစ်စောင် ပေးကာ အထဲမှာ ဓာတ်ပုံ ဘယ်နှပုံ ပါသလဲ ရေခိုင်းခဲ့ပါတယ်။
+      [[mark:w-exp]] သတင်းစာ စာမျက်နှာ ၂ မှာ စာမျက်နှာ တစ်ဝက်လောက် ကြီးတဲ့ စာလုံးကြီးတွေနဲ့
+      ဆက်မရေတော့နဲ့၊ ဒီစာကို မြင်ကြောင်း ပြောပြရင် ပေါင် ၂၅၀ ချက်ချင်း ရမယ် လို့ ရေးထားပါတယ်။
+      အံ့ဩစရာက ငါကံဆိုးတယ်လို့ ပြောသူ အများစုက စိုးရိမ်စိတ် တင်းကျပ်စွာနဲ့ ဓာတ်ပုံတွေကိုပဲ ငုံ့ရေနေပြီး
+      အဲဒီ ဧရာမ စာကြောင်းကြီးကို မမြင်ဘဲ ကျော်သွားကြပါတယ်။
+      [[mark:w-three]] ငါကံကောင်းတယ်လို့ ပြောသူတွေကတော့ စိတ်ပေါ့ပါး ပွင့်လင်းနေလို့ စက္ကန့်ပိုင်းအတွင်း
+      အဲဒီ ကြော်ငြာကို မြင်သွားကြပါတယ်။ Wiseman က ကံကောင်းသူတွေမှာ တူညီတဲ့ အလေ့အကျင့် သုံးခု ရှိတယ်လို့
+      ကောက်ချက်ချခဲ့ပါတယ်။ ပွင့်လင်းတဲ့ အာရုံနဲ့ ပတ်ဝန်းကျင်ကို မြင်အောင် ကြည့်တတ်ခြင်း၊ လူသစ်တွေနဲ့
+      နွေးထွေးစွာ ဆက်ဆံပြီး ကွန်ရက်ချဲ့ခြင်းနဲ့၊ မအောင်မြင်တဲ့အခါ အရှုံးကို သင်ခန်းစာအဖြစ် ပြောင်းပြီး
+      ထပ်စမ်းရဲခြင်းတို့ ဖြစ်ပါတယ်။
     sources:
-      - {
-          title: "Life, Learning & Career Mastery Course Outline — Lesson 4.1",
-          url: "https://github.com/channyeintun/next-editor",
-        }
+      - { title: "How to Increase Your Luck Surface Area (Jason Roberts, Codus Operandi)", url: "https://www.codusoperandi.com/posts/increasing-your-luck-surface-area" }
+      - { title: "The Luck Factor — Newspaper Experiment (Richard Wiseman)", url: "https://www.richardwiseman.com/resources/The_Luck_Factor.pdf" }
     actions:
-      - { id: close-wb, type: whiteboard.apply, at: { mark: open-nb }, open: false }
-      - {
-          id: open-nb,
-          type: workspace.openFile,
-          at: { afterAction: close-wb },
-          path: notebook/14-people-skills-luck.md,
-        }
-      - id: type-nb
-        type: editor.type
-        at: { mark: type-nb }
-        target:
-          {
-            file: notebook/14-people-skills-luck.md,
-            after: "## My Luck Surface Area Action Plan\n",
-            occurrence: 1,
-          }
-        text: |
+      - { id: show-s5a, type: slide.show, at: { mark: ls-open }, slideId: s5-lsa-grid }
+      - { id: pt-s5a-axes, type: slide.point, at: { mark: ls-do }, target: { x: 0.34, y: 0.56 } }
+      - { id: pt-s5a-sliver, type: slide.point, at: { mark: ls-sliver }, target: { x: 0.72, y: 0.36 } }
+      - { id: pt-s5a-flat, type: slide.point, at: { mark: ls-flat }, target: { x: 0.72, y: 0.58 } }
+      - { id: show-s5b, type: slide.show, at: { mark: w-open }, slideId: s5-wiseman }
+      - { id: pt-s5b-ad, type: slide.point, at: { mark: w-exp }, target: { x: 0.25, y: 0.50 } }
+      - { id: pt-s5b-3, type: slide.point, at: { mark: w-three }, target: { x: 0.70, y: 0.56 } }
 
-          ### 3 Key Takeaways
-          1. People Skills multiply Talent and Effort because humans hold most opportunities.
-          2. Expand Luck Surface Area by pairing great work (Doing) with honest sharing (Telling).
-          3. Weak ties bridge you to new worlds beyond your immediate daily circle.
+  - id: burmese-traps
+    chapter: မြန်မာ့လုပ်ငန်းခွင်ထဲက အထင်လွဲမှု ထောင်ချောက် ၃ ခု
+    narration: >-
+      [[mark:bt-open]] အခု ကျွန်တော်တို့ မြန်မာလူငယ်တွေနဲ့ လုပ်ငန်းခွင်ထဲမှာ People Skills အကြောင်း
+      ပြောလိုက်တိုင်း ကြုံရတတ်တဲ့ အထင်လွဲမှု ထောင်ချောက် သုံးခုကို ပွင့်ပွင့်လင်းလင်း ကြည့်ကြရအောင်ပါ။
+      [[mark:bt-1]] ပထမ ထောင်ချောက်က တော်ရင် သူ့ဘာသာ မြင်လာမှာပဲ ဆိုတဲ့ Silent Martyr အတွေးပါ။
+      ကျွန်တော်တို့ ငယ်ငယ်ကတည်းက ကိုယ်လုပ်တာကို ကိုယ်ပြန်မပြောရဘူး၊ ကြွားရာကျတယ် လို့ သင်ခံခဲ့ရပါတယ်။
+      ဒါပေမဲ့ လက်တွေ့ လုပ်ငန်းခွင်မှာ လူတိုင်းက ကိုယ့်ပြဿနာနဲ့ကိုယ် ရှုပ်နေကြတာပါ။ ကိုယ် ဘာတွေ
+      တည်ဆောက်နေလဲ၊ ဘာပြဿနာ ဖြေရှင်းလိုက်နိုင်လဲ ဆိုတာကို ရှင်းရှင်းလင်းလင်း မျှဝေမပြရင် ဘယ်မန်နေဂျာ၊
+      ဘယ် Founder မှ စိတ်ဖတ်ပြီး မမြင်နိုင်ပါဘူး။
+      [[mark:bt-2]] ဒုတိယ ထောင်ချောက်က People Skills ကို မျက်နှာလိုမျက်နှာရ ဖားတာ၊ ရုံးတွင်း နိုင်ငံရေး
+      ကစားတာလို့ အထင်လွဲပြီး မုန်းတီးမိတာပါ။ အဲဒါကြောင့် တော်တဲ့ လူငယ်တချို့က ငါကတော့ ဘယ်သူ့ကိုမှ
+      မဖားဘူး ဆိုပြီး လူမှုဆက်ဆံရေးကိုပါ လုံးဝ ပိတ်ချပစ်လိုက်ကြပါတယ်။
+      [[mark:bt-2b]] တကယ်တမ်း ဖားတာက အတုအယောင်ပါ၊ ရေရှည်မှာ လူတိုင်း သိသွားပါတယ်။ စစ်မှန်တဲ့
+      People Skills ဆိုတာ ဖားတာ မဟုတ်ဘဲ ကတိတည်တာ၊ နွေးထွေးတာ၊ သူများရဲ့ ကြိုးစားမှုကို
+      အသိအမှတ်ပြုတာနဲ့ အဖွဲ့သားတွေ အလုပ်လုပ်ရ လွယ်အောင် ကူညီပေးတာ ဖြစ်ပါတယ်။
+      [[mark:bt-3]] တတိယ ထောင်ချောက်ကတော့ အလုပ်မရှိဘဲ ဆိုရှယ်မီဒီယာပေါ် တစ်ချိန်လုံး ကိုယ့်ကိုယ်ကိုယ်
+      ကြော်ငြာနေတဲ့ Empty Clout ထောင်ချောက်ပါ။ ပထမအခေါက် လူသိများကောင်း များသွားနိုင်ပေမဲ့ တကယ်
+      အလုပ်အပ်ချိန်မှာ Doing မခိုင်မာရင် ဂုဏ်သတင်း တစ်ခါတည်း ပျက်သွားပါတယ်။
+      [[mark:bt-win]] အနှစ်ချုပ်ပြောရရင် စစ်မှန်တဲ့ People Skills ဆိုတာ ရှုပ်ထွေးတဲ့ လှည့်ကွက် မဟုတ်ပါဘူး။
+      ဒီလူနဲ့ အတူအလုပ်လုပ်ရတာ စိတ်ချရတယ်၊ စိတ်ချမ်းသာတယ် ဆိုတဲ့ ခံစားချက်ကို ကိုယ်နဲ့ ဆုံဖူးသူတိုင်းရဲ့
+      စိတ်ထဲမှာ ချန်ထားနိုင်ခြင်းပဲ ဖြစ်ပါတယ်။
+    sources:
+      - { title: "Give and Take — Authenticity vs Self-Promotion (Adam Grant)", url: "https://adamgrant.net/book/give-and-take/" }
+    actions:
+      - { id: show-s6, type: slide.show, at: { mark: bt-open }, slideId: s6-traps }
+      - { id: pt-s6-t1, type: slide.point, at: { mark: bt-1 }, target: { x: 0.20, y: 0.50 } }
+      - { id: pt-s6-t2, type: slide.point, at: { mark: bt-2 }, target: { x: 0.50, y: 0.50 } }
+      - { id: pt-s6-t3, type: slide.point, at: { mark: bt-3 }, target: { x: 0.80, y: 0.50 } }
+      - { id: pt-s6-win, type: slide.point, at: { mark: bt-win }, target: { x: 0.50, y: 0.85 } }
 
-          ### Zero-Ask Check-In Exercise (Pause & Fill In)
-          - **3 interesting people I have lost touch with:** 
-          - **1 sincere, zero-ask check-in message I will send today:** 
-          - **1 useful thing I built or learned that I can share publicly this week:** 
-        cadence: line-by-line
+  - id: worked-quiz-board
+    chapter: လက်တွေ့ Quiz — Luck Surface Area ချဲ့ထွင်ခြင်း
+    narration: >-
+      [[mark:q-open]] အခု ကျွန်တော်တို့ သင်ယူခဲ့တာတွေကို လက်တွေ့ အခြေအနေတစ်ခုနဲ့ Quiz စမ်းဖြေကြည့်ရအောင်ပါ။
+      သင်က ရုံးမှာ အသုံးဝင်တဲ့ အလိုအလျောက် အစီရင်ခံစာ စနစ်တစ်ခု၊ ဒါမှမဟုတ် ကိုယ်ပိုင် Side project
+      တစ်ခုကို အောင်အောင်မြင်မြင် တည်ဆောက်ပြီးသွားပြီ ဆိုပါစို့။ ဘာဆက်လုပ်မလဲ။
+      [[mark:q-ab]] ရွေးချယ်စရာ သုံးခု ရှိပါတယ်။ က — ကြွားသလို ဖြစ်မှာစိုးလို့ ဘယ်သူ့ကိုမှ မပြောဘဲ
+      ကိုယ့်ကွန်ပျူတာထဲမှာပဲ တိတ်တိတ်လေး သိမ်းထားလိုက်မယ်။ ခ — ငါ ဘယ်လောက် တော်ကြောင်း၊ ဘယ်သူမှ
+      မလုပ်နိုင်တာကို လုပ်ပြလိုက်ကြောင်း နေ့တိုင်း ဆိုရှယ်မီဒီယာပေါ် ကြွားဝါ ပို့စ်တင်မယ်။
+      [[mark:q-c]] ဂ — ဒီပရောဂျက်ကို ဘာပြဿနာ ကြုံလို့ တည်ဆောက်ခဲ့တာလဲ၊ ဘယ်အခက်အခဲကို ဘယ်လို
+      ကျော်ဖြတ်ခဲ့လဲ ဆိုတဲ့ သင်ခန်းစာ မှတ်စုတိုလေး ရေးပြီး တခြားသူတွေလည်း အသုံးတည့်အောင် မျှဝေပေးမယ်။
+      ခဏ စဉ်းစားကြည့်ပါ။ ဘယ်အဖြေက Luck Surface Area ကို အထိရောက်ဆုံး ချဲ့ပေးမလဲ။
+      [[mark:q-ans]] အဖြေမှန်က ဂ ပါ။ က ကို ရွေးရင် Doing ရှိပေမဲ့ Telling က သုည ဖြစ်နေလို့ ကိုယ့်ရဲ့
+      ကြိုးစားမှုကို ဘယ်သူမှ မသိဘဲ အခွင့်အလမ်း လွတ်သွားပါမယ်။ ခ ကို ရွေးရင်တော့ Ego ကို ရှေ့တန်းတင်တဲ့
+      ကြွားဝါမှု ဖြစ်သွားပြီး ဖတ်ရသူတွေ စိတ်အနှောင့်အယှက် ဖြစ်ကာ ယုံကြည်မှု လျော့သွားပါမယ်။
+      [[mark:q-why]] ဂ ကို ရွေးလိုက်တဲ့အခါ ကိုယ်က ကြွားနေတာ မဟုတ်ဘဲ တခြားသူတွေ အကျိုးရှိအောင်
+      လက်တွေ့ သင်ခန်းစာ မျှဝေပေးနေတာ ဖြစ်ပါတယ်။ အဲဒီလို တန်ဖိုးရှိတဲ့ မှတ်စုတိုလေး တစ်ပုဒ်ကြောင့်
+      တခြား ကုမ္ပဏီက Senior တွေ၊ Founder တွေက သင့်ကို သတိထားမိသွားပြီး အရည်အသွေးမြင့် Weak Ties
+      တံတားတွေ အလိုလို တည်ဆောက်မိသွားတာ ဖြစ်ပါတယ်။
+    sources:
+      - { title: "Show Your Work! (Austin Kleon) & Luck Surface Area (Jason Roberts)", url: "https://www.codusoperandi.com/posts/increasing-your-luck-surface-area" }
+    actions:
+      - { id: close-s6, type: slide.close, at: { mark: q-open } }
+      - { id: wb2-open, type: whiteboard.apply, at: { mark: q-open }, open: true, clear: true, upsertIds: [q-title], drawMs: 800 }
+      - { id: wb2-ab, type: whiteboard.apply, at: { mark: q-ab }, upsertIds: [q-a, q-a-t, q-b, q-b-t], drawMs: 1400 }
+      - { id: wb2-c, type: whiteboard.apply, at: { mark: q-c }, upsertIds: [q-c, q-c-t], drawMs: 1000 }
+      - { id: wb2-ans, type: whiteboard.apply, at: { mark: q-ans }, upsertIds: [q-ok], drawMs: 600 }
+      - { id: wb2-why, type: whiteboard.apply, at: { mark: q-why }, upsertIds: [q-why], drawMs: 900 }
+
+  - id: actionable-exercise
+    chapter: အနှစ်ချုပ်၊ ၁၅ မိနစ် လေ့ကျင့်ခန်းနှင့် နောက်သင်ခန်းစာ
+    narration: >-
+      [[mark:sum-open]] ဒီနေ့ သင်ခန်းစာရဲ့ အနှစ်ချုပ် သုံးချက်ကို ပြန်စုစည်းကြည့်ရအောင်ပါ။
+      ပထမ — ဘဝရဲ့ ၇၀ ရာခိုင်နှုန်း ကံတရားကို နှိမ့်ချစွာ လက်ခံထားပြီး၊ ကိုယ့်လက်ထဲက ၃၀ ရာခိုင်နှုန်းကို
+      အပြည့်အဝ အားစိုက်ပါ။
+      [[mark:sum-23]] ဒုတိယ — People Skills ဟာ အပေါင်းကိန်း မဟုတ်ဘဲ Talent နဲ့ Effort ကို အဆပေါင်းများစွာ
+      မြှင့်ပေးမယ့် အမြှောက်ကိန်း Multiplier ဖြစ်ပါတယ်။ တတိယ — တကယ် လုပ်ပြနိုင်မှု Doing နဲ့ တန်ဖိုးရှိရှိ
+      မျှဝေမှု Telling ကို တွဲဖက်ပြီး နွေးထွေးတဲ့ Weak Ties တံတားတွေကို စိတ်ရှည်လက်ရှည် တည်ဆောက်ပါ။
+      [[mark:sum-next]] ဒီနေရာမှာ သဘာဝကျကျ မေးခွန်းတစ်ခု ပေါ်လာပါလိမ့်မယ်။ ဟန်မဆောင်ဘဲ၊ မဖားဘဲ
+      စစ်မှန်တဲ့ People Skills နဲ့ ယုံကြည်မှုကို နေ့စဉ် စကားပြောဆိုရာမှာ တကယ် ဘယ်လို တည်ဆောက်မလဲ
+      ဆိုတာပါ။ အဲဒါကို နောက်သင်ခန်းစာ ၁၅ ဖြစ်တဲ့ Effective Communication မှာ အသေးစိတ် ဆက်လေ့လာကြပါမယ်။
+      [[mark:ex-open]] အခုတော့ ဒီနေ့ချက်ချင်း လုပ်လို့ရတဲ့ ၁၅ မိနစ် လေ့ကျင့်ခန်းကို မှတ်စုထဲမှာ
+      ကြည့်ကြည့်ပါ။ သင် အဆက်အသွယ် ပြတ်နေပေမဲ့ စိတ်ဝင်စားဖွယ် အလုပ်တွေ လုပ်နေတဲ့ အသိအကျွမ်း သုံးယောက်ကို
+      စာရင်းပြုစုပါ။ ကျောင်းနေဖက်ဟောင်း၊ ရုံးဟောင်းက လုပ်ဖော်ကိုင်ဖက်၊ ဒါမှမဟုတ် ပွဲတစ်ခုမှာ
+      ဆုံဖူးသူ ဖြစ်နိုင်ပါတယ်။
+      [[mark:ex-type]] ပြီးရင် ဘာအကူအညီမှ မတောင်းဘဲ Zero-Ask Check-In စာတို တစ်စောင်စီ ပို့ကြည့်ပါ။
+      ဥပမာ မကြာသေးခင်က မင်းလုပ်ထားတဲ့ ပရောဂျက်ကို တွေ့လိုက်တယ်၊ အဲဒီအပိုင်းလေးကို တကယ် သဘောကျမိတယ်၊
+      နေကောင်းအဆင်ပြေဖို့ မျှော်လင့်ပါတယ် ဆိုတာမျိုး စိတ်ရင်းနဲ့ ရေးပို့လိုက်ပါ။ ဒီနေ့ ပို့လိုက်တဲ့
+      ရိုးသားနွေးထွေးတဲ့ စာတို သုံးစောင်က နောက်တစ်နှစ် နှစ်နှစ်မှာ သင့်ဘဝအတွက် အရေးအကြီးဆုံး တံတားတစ်စင်း
+      ဖြစ်လာနိုင်ပါတယ်။
+      [[mark:ex-end]] ပြန်ချုပ်ရရင် — ကံတရားကို ထိုင်စောင့်နေမယ့်အစား တကယ် လုပ်ပြပြီး နွေးထွေးစွာ
+      ချိတ်ဆက်ခြင်းဖြင့် ကိုယ့်ရဲ့ Luck Surface Area ကို ဒီနေ့ကစပြီး ချဲ့ထွင်လိုက်ပါ။ သင်ခန်းစာ ၁၅ မှာ
+      ပြန်ဆုံကြပါမယ် ခင်ဗျာ။
+    sources:
+      - { title: "Life, Learning & Career Mastery — Module 4.1 Actionable Practice", url: "https://nexteditor.dev" }
+    actions:
+      - { id: wb2-close, type: whiteboard.apply, at: { mark: sum-open }, open: false }
+      - { id: show-s8, type: slide.show, at: { mark: sum-open }, slideId: s8-summary }
+      - { id: pt-s8-1, type: slide.point, at: { mark: sum-open }, target: { x: 0.45, y: 0.34 } }
+      - { id: pt-s8-23, type: slide.point, at: { mark: sum-23 }, target: { x: 0.45, y: 0.65 } }
+      - { id: pt-s8-next, type: slide.point, at: { mark: sum-next }, target: { x: 0.50, y: 0.89 } }
+      - { id: close-s8, type: slide.close, at: { mark: ex-open } }
+      - { id: open-notes, type: workspace.openFile, at: { mark: ex-open }, path: notes.md }
       - id: sel-ex
         type: editor.select
-        at: { mark: sel-ex }
+        at: { mark: ex-open }
         target:
-          {
-            file: notebook/14-people-skills-luck.md,
-            text: "### Zero-Ask Check-In Exercise (Pause & Fill In)\n- **3 interesting people I have lost touch with:** ",
-            occurrence: 1,
-          }
-      - {
-          id: expect-nb,
-          type: expect.file,
-          at: { afterAction: type-nb },
-          path: notebook/14-people-skills-luck.md,
-          contains: "### Zero-Ask Check-In Exercise",
-        }
+          file: notes.md
+          text: "## 3. ၁၅ မိနစ် လက်တွေ့ လေ့ကျင့်ခန်း (Zero-Ask Check-In ၃ စောင်)"
+          occurrence: 1
+      - id: type-ex
+        type: editor.type
+        at: { mark: ex-type }
+        target:
+          file: notes.md
+          after: "- ဘာအကူအညီမှ မတောင်းဘဲ စိတ်ရင်းဖြင့် နှုတ်ဆက်ချီးကျူးစာ တစ်စောင်စီ ပို့ပါ။\n"
+          occurrence: 1
+        text: "\n## 4. ကျွန်ုပ်၏ Zero-Ask Check-In စာရင်း\n- လူ ၁: [အမည်] — မကြာသေးခင်က သဘောကျခဲ့သည့် လက်ရာ/အကြောင်းအရာ\n- လူ ၂: [အမည်] — စိတ်ရင်းဖြင့် ကျေးဇူးတင်စရာ သို့မဟုတ် ချီးကျူးစရာ အချက်\n- လူ ၃: [အမည်] — နွေးထွေးစွာ နှုတ်ဆက်စာ (ဘာအကူအညီမှ မတောင်းပါ)\n- မျှဝေမည့် Doing မှတ်စု ၁ ခု: ဒီအပတ် သင်ယူဖြေရှင်းခဲ့သည့် လက်တွေ့ သင်ခန်းစာ\n"
+        cadence: line-by-line
 
 checks:
   - { type: timing.p95Ms, max: 300 }

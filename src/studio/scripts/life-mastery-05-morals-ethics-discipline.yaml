@@ -1,290 +1,563 @@
-# Life, Learning & Career Mastery — Lesson 2.1 (Burmese)
-# Module 2: Ethics, Mindset & Inner Peace
-# Topic: Morals, Ethics & Self-Enforcement
-# Anchor books: Nicomachean Ethics; Meditations; The 7 Habits of Highly Effective People
+# Life, Learning & Career Mastery — Lesson 2.1 (05):
+# Morals, Ethics & Self-Discipline (Masterclass Edition)
+#
+# Deep concept lesson teaching:
+#   1) Why brilliant people ruin 10 years of trust in 1 afternoon (Ko Zaw case).
+#   2) Evolutionary & economic origin of morals: Trust as transaction-cost reducer.
+#   3) Law vs. Ethics vs. Morals layered whiteboard (external floor -> self-enforcement).
+#   4) Pancasila (ငါးပါးသီလ) as a secular, practical reliability & mental-hygiene OS.
+#   5) Character Ethic vs. Personality Ethic & Aristotle's virtue-as-repeated-habit.
+#   6) Self-Discipline mechanics: Bright-Line Rules (100% > 98%) & Environment Design.
+#   7) Worked 3-option Quiz board (client demo security-bug dilemma) & 3-rule Personal Code.
+#
+# Validate with:
+#   bun scripts/studio-director.ts src/studio/scripts/life-mastery-05-morals-ethics-discipline.yaml
+#   bun scripts/studio-compile-check.ts src/studio/scripts/life-mastery-05-morals-ethics-discipline.yaml
 schemaVersion: 1
 
 lesson:
   slug: life-mastery-05-morals-ethics-discipline
-  title: "Life & Career 05: ကိုယ်ကျင့်တရားနှင့် စည်းကမ်း"
+  title: "Life Mastery 05: Morals, Ethics & Self-Discipline"
   locale: my-MM
   workspace:
     lessonType: javascript
-    name: Life & Career Mastery
-    entryFilePath: notebook/05-morals-ethics-discipline.md
+    name: Life, Learning & Career Mastery
+    entryFilePath: notes.md
     sidebarStartsCollapsed: true
     files:
-      README.md: |
-        # ဘဝ၊ အသိပညာနှင့် အသက်မွေးဝမ်းကျောင်းဆိုင်ရာ လက်တွေ့လမ်းညွှန်
+      notes.md: |
+        # Lesson 05: Morals, Ethics & Self-Discipline
 
-        ## Module 2 — Lesson 2.1
-        - **Lesson 2.1**: ကိုယ်ကျင့်တရားနှင့် စည်းကမ်း (`notebook/05-morals-ethics-discipline.md`)
-        - Anchor Books: *Nicomachean Ethics*, *Meditations*, *The 7 Habits of Highly Effective People*
-      notebook/05-morals-ethics-discipline.md: |+
-        # Lesson 2.1 — Morals, Ethics & Self-Enforcement
+        ## 1. Law vs. Ethics vs. Morals
+        - Law (ဥပဒေ) — ပြင်ပက အတင်းအကျပ် ထိန်းတဲ့ အနိမ့်ဆုံး ကြမ်းပြင်
+        - Ethics (ကျင့်ဝတ်) — အသက်မွေးဝမ်းကျောင်းနဲ့ အသိုင်းအဝိုင်း စည်းမျဉ်း
+        - Morals (ကိုယ်ကျင့်တရား) — ဘယ်သူမှ မကြည့်တဲ့အချိန် ကိုယ့်ကိုယ်ကိုယ် ထိန်းတဲ့ အတွင်း အိမ်မြှောင်
 
-        ## Core Principle
-        > "It takes 20 years to build a reputation and five minutes to ruin it."
-        > — Warren Buffett
+        ## 2. ငါးပါးသီလ — လက်တွေ့ ယုံကြည်မှု စနစ် (Practical Reliability OS)
+        - မညှဉ်းဆဲခြင်း — အနိုင်ကျင့်မှုနဲ့ လုပ်ဖော်ကိုင်ဖက်ကို ထိခိုက်စေတဲ့ လုပ်ရပ် ရှောင်ခြင်း
+        - မခိုးယူခြင်း — Client ငွေ၊ Code IP၊ အသင်းဖော် Credit နဲ့ အလုပ်ချိန်ကို လေးစားခြင်း
+        - စည်းကမ်းထိန်းခြင်း — ရာထူးအာဏာ အလွဲသုံးစား မလုပ်ဘဲ ဆက်ဆံရေး နယ်နိမိတ် စောင့်ခြင်း
+        - မှန်ကန်စွာ ပြောခြင်း — ကိုယ့်စကားက စာချုပ်ဖြစ်ပြီး အမှားနဲ့ Deadline ကို ပွင့်လင်းခြင်း
+        - သတိကြည်လင်ခြင်း — ဆုံးဖြတ်ချက် မှားစေမယ့် မူးယစ်စေတဲ့ အကျင့်တွေကို ရှောင်ခြင်း
 
-        ## My Personal Integrity Code
+        ## 3. Character Ethic & Bright-Line Self-Discipline
+        - Character Ethic — မြေအောက် အမြစ် (ဖိအားအောက်မှာ ခိုင်မြဲ) vs Personality Ethic (အပေါ်ယံ ဟန်ဆောင်မှု)
+        - Aristotle's Habit — ကိုယ်ကျင့်တရားဆိုတာ တစ်ခါပြောတဲ့ မိန့်ခွန်း မဟုတ်၊ နေ့စဉ် လေ့ကျင့်မှု
+        - Bright-Line Rule — ၁၀၀% စည်းကမ်းက ၉၈% ထက် ပိုထိန်းရလွယ်တယ် (နေ့တိုင်း စိတ်ထဲ ညှိမနေရ)
+
+        ## 4. ၁၅ မိနစ် လက်တွေ့ လေ့ကျင့်ခန်း (My 3 Non-Negotiable Rules)
+        - ဘယ်သူမှ မသိနိုင်ရင်တောင် ငါ ဘယ်တော့မှ မကျော်မယ့် စည်း ၃ ခုကို ချရေးပါ။
+      index.html: |
+        <!doctype html>
+        <html lang="my">
+          <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>Life Mastery 05: Morals, Ethics & Self-Discipline</title>
+            <link rel="stylesheet" href="style.css" />
+          </head>
+          <body>
+            <main class="card">
+              <p class="course">Life, Learning &amp; Career Mastery · Lesson 05</p>
+              <h1>Morals, Ethics &amp; Self-Discipline</h1>
+            </main>
+          </body>
+        </html>
+      style.css: |
+        body {
+          margin: 0;
+          min-height: 100vh;
+          display: grid;
+          place-items: center;
+          font-family: "Noto Sans Myanmar", "Myanmar Sangam MN", "Padauk", system-ui, sans-serif;
+          background: #0f172a;
+          color: #f8fafc;
+        }
+        .card {
+          padding: 2rem 2.5rem;
+          background: #1e293b;
+          border: 2px solid #38bdf8;
+          border-radius: 16px;
+        }
+        .course {
+          margin: 0 0 0.5rem;
+          color: #38bdf8;
+          font-weight: 600;
+        }
+        h1 {
+          margin: 0;
+          line-height: 1.6;
+        }
       package.json: |
         {
-          "name": "life-career-mastery",
+          "name": "life-mastery-05",
           "private": true,
           "version": "1.0.0",
           "scripts": {
             "dev": "echo concept lesson: nothing to run"
           }
         }
+
   slides:
-    - id: rings-1
+    # Slide 1A: Hook — 10 Years Built, 1 Afternoon Destroyed
+    - id: s1-hook-collapse
       contentType: html
-      name: "Law vs Ethics vs Morals Concentric Rings"
+      name: "Hook: ၁၀ နှစ် တည်ဆောက်၊ တစ်နေ့ခင်းတည်း ပျက်စီး"
       content: |
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-        <style>
-          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
-          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-          @keyframes dr{from{stroke-dasharray:1;stroke-dashoffset:1;opacity:.2}to{stroke-dasharray:1;stroke-dashoffset:0;opacity:1}}
-          @keyframes pulse{0%,100%{transform:scale(1);opacity:.75}50%{transform:scale(1.06);opacity:1}}
-          .in{animation:in .55s ease-out both}
-          .d1{animation-delay:.18s}.d2{animation-delay:.35s}
-          .dr{animation:dr 1.1s ease-out both}
-          .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.6s ease-in-out infinite}
-          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
-        </style>
-        <defs>
-          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
-          <radialGradient id="g1" cx="0.3" cy="0.55" r="0.55"><stop offset="0" stop-color="#f6c453" stop-opacity="0.16"/><stop offset="1" stop-color="#f6c453" stop-opacity="0"/></radialGradient>
-        </defs>
-        <rect width="1600" height="900" fill="#0b0e14"/>
-        <rect width="1600" height="900" fill="url(#dots)"/>
-        <rect width="1600" height="900" fill="url(#g1)"/>
-        <text x="80" y="84" font-size="22" fill="#f6c453" font-weight="700" letter-spacing="0.16em">MODULE 2 · LESSON 2.1</text>
-        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">ဘယ်သူမှ မကြည့်နေချိန် လုပ်တဲ့အရာက ကိုယ့်စစ်မှန်တဲ့ အဆင့်အတန်း</text>
-        <circle cx="450" cy="525" r="280" fill="#121824" stroke="#6cb2f5" stroke-width="3" stroke-dasharray="10 8" class="dr" pathLength="1"/>
-        <circle cx="450" cy="525" r="195" fill="#161f30" stroke="#4fd1c5" stroke-width="3" class="dr" pathLength="1" style="animation-delay:.2s"/>
-        <circle cx="450" cy="525" r="110" fill="#f6c453" opacity="0.2" class="pulse"/>
-        <circle cx="450" cy="525" r="110" fill="none" stroke="#f6c453" stroke-width="4"/>
-        <text x="450" y="518" font-size="26" text-anchor="middle" fill="#f6c453" font-weight="700">Morals</text>
-        <text x="450" y="552" font-size="20" text-anchor="middle" fill="#edf2f7">အတွင်းစိတ် စည်းမျဉ်း</text>
-        <text x="450" y="382" font-size="23" text-anchor="middle" fill="#4fd1c5" font-weight="700">Ethics (လူမှုကျင့်ဝတ်)</text>
-        <text x="450" y="290" font-size="23" text-anchor="middle" fill="#6cb2f5" font-weight="700">Law (ပြဋ္ဌာန်းဥပဒေ)</text>
-        <g class="in">
-          <rect x="830" y="255" width="680" height="150" rx="20" fill="#121824" stroke="#6cb2f5" stroke-width="2.5"/>
-          <text x="870" y="308" font-size="27" fill="#6cb2f5" font-weight="700">1. Law — အပြင်က ထိန်းကျောင်းမှု</text>
-          <text x="870" y="352" font-size="22" fill="#cbd5e0">ရဲ၊ တရားရုံး၊ ပြစ်ဒဏ်ကြောက်လို့ လိုက်နာရတဲ့ အနိမ့်ဆုံးစည်း</text>
-        </g>
-        <g class="in d1">
-          <rect x="830" y="435" width="680" height="150" rx="20" fill="#121824" stroke="#4fd1c5" stroke-width="2.5"/>
-          <text x="870" y="488" font-size="27" fill="#4fd1c5" font-weight="700">2. Ethics — အဖွဲ့အစည်းနဲ့ ပညာရှင် ကျင့်ဝတ်</text>
-          <text x="870" y="532" font-size="22" fill="#cbd5e0">ဆရာဝန်၊ အင်ဂျင်နီယာ၊ စီးပွားရေးလုပ်ငန်းတွေရဲ့ ယုံကြည်မှုစံနှုန်း</text>
-        </g>
-        <g class="in d2">
-          <rect x="830" y="615" width="680" height="165" rx="20" fill="#121824" stroke="#f6c453" stroke-width="3"/>
-          <rect x="830" y="615" width="680" height="165" rx="20" fill="#f6c453" opacity="0.1"/>
-          <text x="870" y="668" font-size="27" fill="#f6c453" font-weight="700">3. Morals &amp; Self-Enforcement ★</text>
-          <text x="870" y="712" font-size="22" fill="#edf2f7">ဘယ်သူမှ မမြင်၊ ဘယ်ကင်မရာမှ မရှိချိန် ကိုယ့်ဘာသာ စောင့်ထိန်းခြင်း</text>
-          <text x="870" y="750" font-size="21" fill="#68d391">သီလနဲ့ ကိုယ်ကျင့်တရားက ဉာဏ်ပညာနဲ့ စိတ်အေးချမ်းမှုရဲ့ အုတ်မြစ်</text>
-        </g>
+          <style>
+            .bg{fill:#0b1120}.title{font:700 46px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 30px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes growUp{from{transform:scaleY(.2);opacity:.3}to{transform:scaleY(1);opacity:1}}
+            @keyframes crackPulse{0%,100%{stroke-opacity:.5;transform:scale(1)}50%{stroke-opacity:1;transform:scale(1.04)}}
+            .bar{transform-origin:bottom;animation:growUp .9s ease-out both}
+            .crash{transform-origin:1170px 480px;animation:crackPulse 2s ease-in-out infinite}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="90" class="tag" fill="#38bdf8">LESSON 05 · MODULE 2 · MORALS, ETHICS &amp; SELF-DISCIPLINE</text>
+          <text x="100" y="152" class="title">၁၀ နှစ် တည်ဆောက်ခဲ့တဲ့ ယုံကြည်မှု — တစ်နေ့ခင်းတည်း ပျက်စီးသွားပုံ</text>
+          <rect x="100" y="220" width="760" height="540" rx="22" fill="#0f213a" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="145" y="280" class="tag" fill="#38bdf8">YEAR 1 TO YEAR 10 · SLOW COMPOUNDING TRUST</text>
+          <rect x="160" y="590" width="90" height="90" rx="8" fill="#0284c7" class="bar"/>
+          <rect x="280" y="520" width="90" height="160" rx="8" fill="#0ea5e9" class="bar"/>
+          <rect x="400" y="440" width="90" height="240" rx="8" fill="#38bdf8" class="bar"/>
+          <rect x="520" y="365" width="90" height="315" rx="8" fill="#22c55e" class="bar"/>
+          <rect x="640" y="310" width="110" height="370" rx="10" fill="#4ade80" class="bar"/>
+          <text x="695" y="355" text-anchor="middle" class="h2" fill="#052e16">Tech Lead</text>
+          <text x="160" y="725" class="body" fill="#94a3b8">အလုပ် ကြိုးစား၊ Deadline မှန်၊ ဖောက်သည်နဲ့ အဖွဲ့ ယုံကြည်</text>
+          <g class="crash">
+            <rect x="920" y="220" width="580" height="540" rx="22" fill="#2a1215" stroke="#ef4444" stroke-width="3"/>
+            <text x="965" y="280" class="tag" fill="#f87171">1 AFTERNOON · ONE SECRET SHORTCUT</text>
+            <path d="M1210 330 L1175 425 L1235 450 L1185 555" fill="none" stroke="#ef4444" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="1210" y="610" text-anchor="middle" class="h2" fill="#fca5a5">Vendor Kickback + Invoice ၂၀% တင်</text>
+            <text x="1210" y="660" text-anchor="middle" class="body">“ဘယ်သူမှ သိမှာ မဟုတ်ဘူး” — တစ်ခါတည်းပဲ</text>
+            <text x="1210" y="715" text-anchor="middle" class="h2" fill="#f87171">ဂုဏ်သတင်း ၁၀ နှစ်စာ → သုည</text>
+          </g>
+          <rect x="100" y="790" width="1400" height="72" rx="14" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+          <text x="800" y="835" text-anchor="middle" class="h2" fill="#fde68a">အသိပညာနဲ့ Skill က အမြန်နှုန်းပေးတယ် — ကိုယ်ကျင့်တရား မရှိရင် ဘရိတ်မပါတဲ့ ပြိုင်ကားလိုပဲ</text>
         </svg>
-    - id: trust-1
+
+    # Slide 1B: Skill x Character Multiplier
+    - id: s1-skill-character
       contentType: html
-      name: "Trust Compounding vs 5-Minute Collapse"
+      name: "Skill x Character တွဲဖက်မှု"
       content: |
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-        <style>
-          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
-          .mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
-          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-          @keyframes dr{from{stroke-dasharray:1;stroke-dashoffset:1;opacity:.2}to{stroke-dasharray:1;stroke-dashoffset:0;opacity:1}}
-          @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.16)}}
-          .in{animation:in .55s ease-out both}
-          .d1{animation-delay:.22s}
-          .dr{animation:dr 1.1s ease-out both}
-          .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2s ease-in-out infinite}
-          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
-        </style>
-        <defs>
-          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
-          <radialGradient id="g1" cx="0.72" cy="0.3" r="0.6"><stop offset="0" stop-color="#fc8181" stop-opacity="0.16"/><stop offset="1" stop-color="#fc8181" stop-opacity="0"/></radialGradient>
-        </defs>
-        <rect width="1600" height="900" fill="#0b0e14"/>
-        <rect width="1600" height="900" fill="url(#dots)"/>
-        <rect width="1600" height="900" fill="url(#g1)"/>
-        <text x="80" y="84" font-size="22" fill="#68d391" font-weight="700" letter-spacing="0.16em">THE ECONOMICS OF TRUST</text>
-        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">ယုံကြည်မှုကို တည်ဆောက်ဖို့ နှစ် ၂၀ — ပျက်စီးဖို့ ၅ မိနစ်</text>
-        <line x1="160" y1="730" x2="1460" y2="730" stroke="#475569" stroke-width="3"/>
-        <line x1="160" y1="730" x2="160" y2="240" stroke="#475569" stroke-width="3"/>
-        <path d="M180 700 C 480 680, 820 560, 1120 280" fill="none" stroke="#68d391" stroke-width="6" stroke-linecap="round" class="dr" pathLength="1"/>
-        <path d="M1120 280 L1165 710 L1410 715" fill="none" stroke="#fc8181" stroke-width="6" stroke-linecap="round" class="dr" pathLength="1" style="animation-delay:.45s"/>
-        <circle cx="1120" cy="280" r="18" fill="#fc8181" class="pulse"/>
-        <g class="in">
-          <rect x="240" y="255" width="560" height="145" rx="20" fill="#121824" stroke="#68d391" stroke-width="2.5"/>
-          <text x="275" y="308" font-size="27" fill="#68d391" font-weight="700">High-Trust Compounding</text>
-          <text x="275" y="352" font-size="22" fill="#edf2f7">ကတိတည်သူ၊ ရိုးသားသူဆီ အကောင်းဆုံး</text>
-          <text x="275" y="384" font-size="22" fill="#8a94a8">အခွင့်အလမ်းနဲ့ စီးပွားဖက်တွေ အလိုလို စုဝေးလာ</text>
-        </g>
-        <g class="in d1">
-          <rect x="1195" y="330" width="320" height="230" rx="20" fill="#121824" stroke="#fc8181" stroke-width="2.5"/>
-          <text x="1225" y="386" font-size="26" fill="#fc8181" font-weight="700">1 Shortcut</text>
-          <text x="1225" y="432" font-size="22" fill="#cbd5e0">ခိုးဝှက်၊ လိမ်လည်၊</text>
-          <text x="1225" y="468" font-size="22" fill="#cbd5e0">ကတိဖျက်တဲ့ တစ်ခဏ</text>
-          <text x="1225" y="520" font-size="22" fill="#fc8181" font-weight="600">အားလုံး သုညပြန်ရောက်</text>
-        </g>
+          <style>
+            .bg{fill:#0b1120}.title{font:700 46px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 30px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .big{font:800 54px system-ui,sans-serif}.tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes glow{0%,100%{filter:drop-shadow(0 0 0 #22c55e)}50%{filter:drop-shadow(0 0 16px rgba(34,197,94,.5))}}
+            .g{animation:glow 2.4s ease-in-out infinite}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="90" class="tag" fill="#4ade80">BRIDGE FROM MODULE 1 · WHY MODULE 2 STARTS HERE</text>
+          <text x="100" y="152" class="title">ကျွမ်းကျင်မှု (Skill) × ကိုယ်ကျင့်တရား (Character) = ရေရှည် တန်ဖိုး</text>
+          <rect x="100" y="230" width="420" height="470" rx="22" fill="#2a1215" stroke="#ef4444" stroke-width="2.5"/>
+          <text x="310" y="295" text-anchor="middle" class="tag" fill="#f87171">HIGH SKILL × LOW CHARACTER</text>
+          <text x="310" y="385" text-anchor="middle" class="big" fill="#fca5a5">10 × 0 = 0</text>
+          <text x="310" y="470" text-anchor="middle" class="h2">အန္တရာယ်ရှိတဲ့ ပါရမီရှင်</text>
+          <text x="310" y="535" text-anchor="middle" class="body">တော်ပေမဲ့ မယုံရလို့</text>
+          <text x="310" y="575" text-anchor="middle" class="body">အရေးကြီးတဲ့ အခွင့်အလမ်းတိုင်းက</text>
+          <text x="310" y="615" text-anchor="middle" class="body" fill="#fca5a5">တံခါးပိတ်သွားတယ်</text>
+          <rect x="590" y="230" width="420" height="470" rx="22" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2.5"/>
+          <text x="800" y="295" text-anchor="middle" class="tag" fill="#fbbf24">LOW SKILL × HIGH CHARACTER</text>
+          <text x="800" y="385" text-anchor="middle" class="big" fill="#fde68a">2 × 10 = 20</text>
+          <text x="800" y="470" text-anchor="middle" class="h2">သဘောကောင်းပေမဲ့ အားနည်း</text>
+          <text x="800" y="535" text-anchor="middle" class="body">ရိုးသားပြီး ယုံကြည်ရပေမဲ့</text>
+          <text x="800" y="575" text-anchor="middle" class="body">Module 1 စွမ်းရည်တွေ မရှိရင်</text>
+          <text x="800" y="615" text-anchor="middle" class="body" fill="#fde68a">ကြီးမားတဲ့ ပြဿနာ မဖြေရှင်းနိုင်</text>
+          <g class="g">
+            <rect x="1080" y="230" width="420" height="470" rx="22" fill="#0d281f" stroke="#22c55e" stroke-width="3"/>
+            <text x="1290" y="295" text-anchor="middle" class="tag" fill="#4ade80">HIGH SKILL × HIGH CHARACTER</text>
+            <text x="1290" y="385" text-anchor="middle" class="big" fill="#86efac">10 × 10 = 100</text>
+            <text x="1290" y="470" text-anchor="middle" class="h2">ယုံကြည်အားကိုးရတဲ့ ပညာရှင်</text>
+            <text x="1290" y="535" text-anchor="middle" class="body">Remote အလုပ်၊ နိုင်ငံတကာ Client၊</text>
+            <text x="1290" y="575" text-anchor="middle" class="body">Co-founder နဲ့ Investor တွေ</text>
+            <text x="1290" y="615" text-anchor="middle" class="body" fill="#86efac">ကိုယ်တိုင် လိုက်ရှာရတဲ့သူ</text>
+          </g>
+          <rect x="100" y="750" width="1400" height="84" rx="16" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+          <text x="800" y="802" text-anchor="middle" class="h2" fill="#7dd3fc">Remote Work နဲ့ AI ခေတ်မှာ ဘယ်သူမှ စောင့်ကြည့်မနေဘူး — ကိုယ့်စည်းကမ်းကပဲ ကိုယ့်တန်ဖိုးကို ဆုံးဖြတ်တယ်</text>
         </svg>
-    - id: pillars-1
+
+    # Slide 2: Evolutionary & Economic Origin of Morals (Trust lowers transaction costs)
+    - id: s2-trust-economy
       contentType: html
-      name: "Character as an Operating System"
+      name: "ကိုယ်ကျင့်တရား ဘာကြောင့် ပေါ်လာသလဲ — Trust Economy"
       content: |
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-        <style>
-          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
-          @keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-          .in{animation:in .55s ease-out both}
-          .d1{animation-delay:.18s}.d2{animation-delay:.35s}
-          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
-        </style>
-        <defs>
-          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
-          <radialGradient id="g1" cx="0.5" cy="0.2" r="0.8"><stop offset="0" stop-color="#4fd1c5" stop-opacity="0.14"/><stop offset="1" stop-color="#4fd1c5" stop-opacity="0"/></radialGradient>
-        </defs>
-        <rect width="1600" height="900" fill="#0b0e14"/>
-        <rect width="1600" height="900" fill="url(#dots)"/>
-        <rect width="1600" height="900" fill="url(#g1)"/>
-        <text x="80" y="84" font-size="22" fill="#4fd1c5" font-weight="700" letter-spacing="0.16em">SELF-ENFORCEMENT PRINCIPLES</text>
-        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">စည်းကမ်းဆိုတာ ချုပ်နှောင်မှု မဟုတ်ဘူး — လွတ်လပ်မှုရဲ့ အခြေခံ</text>
-        <g class="in">
-          <rect x="90" y="250" width="440" height="490" rx="24" fill="#121824" stroke="#f6c453" stroke-width="2.5"/>
-          <rect x="90" y="250" width="440" height="100" rx="24" fill="#f6c453" opacity="0.14"/>
-          <text x="310" y="312" font-size="28" text-anchor="middle" fill="#f6c453" font-weight="700">1. Aristotle: Virtue as Habit</text>
-          <text x="130" y="425" font-size="24" fill="#edf2f7">ကိုယ်ကျင့်တရားဆိုတာ</text>
-          <text x="130" y="468" font-size="24" fill="#edf2f7">တစ်ခါတလေ စိတ်ကူးပေါက်မှ</text>
-          <text x="130" y="511" font-size="24" fill="#edf2f7">လုပ်တဲ့ အရာမဟုတ်ဘူး</text>
-          <text x="130" y="585" font-size="23" fill="#f6c453" font-weight="600">နေ့စဉ် ထပ်တလဲလဲ လေ့ကျင့်</text>
-          <text x="130" y="625" font-size="23" fill="#8a94a8">တည်ဆောက်ရတဲ့ ကြွက်သားပါ</text>
-        </g>
-        <g class="in d1">
-          <rect x="580" y="250" width="440" height="490" rx="24" fill="#121824" stroke="#4fd1c5" stroke-width="2.5"/>
-          <rect x="580" y="250" width="440" height="100" rx="24" fill="#4fd1c5" opacity="0.14"/>
-          <text x="800" y="312" font-size="28" text-anchor="middle" fill="#4fd1c5" font-weight="700">2. Sila: Clear Conscience</text>
-          <text x="620" y="425" font-size="24" fill="#edf2f7">လိပ်ပြာလုံတဲ့ စိတ်ဟာ</text>
-          <text x="620" y="468" font-size="24" fill="#edf2f7">နောင်တနဲ့ စိုးရိမ်ပူပန်မှု</text>
-          <text x="620" y="511" font-size="24" fill="#edf2f7">ကင်းစင်စေတယ်</text>
-          <text x="620" y="585" font-size="23" fill="#4fd1c5" font-weight="600">သီလခိုင်မှ သမာဓိနဲ့ ပညာ</text>
-          <text x="620" y="625" font-size="23" fill="#8a94a8">တည်ငြိမ်စွာ ဖြစ်ထွန်းနိုင်</text>
-        </g>
-        <g class="in d2">
-          <rect x="1070" y="250" width="440" height="490" rx="24" fill="#121824" stroke="#68d391" stroke-width="2.5"/>
-          <rect x="1070" y="250" width="440" height="100" rx="24" fill="#68d391" opacity="0.14"/>
-          <text x="1290" y="312" font-size="28" text-anchor="middle" fill="#68d391" font-weight="700">3. Rule of 100%</text>
-          <text x="1110" y="425" font-size="24" fill="#edf2f7">၉၉% စောင့်ထိန်းတာထက်</text>
-          <text x="1110" y="468" font-size="24" fill="#edf2f7">၁၀၀% အပြတ် စောင့်ထိန်းတာက</text>
-          <text x="1110" y="511" font-size="24" fill="#edf2f7">စိတ်စွမ်းအင် ပိုသက်သာတယ်</text>
-          <text x="1110" y="585" font-size="23" fill="#68d391" font-weight="600">ခြွင်းချက်မရှိ ချမှတ်ထားရင်</text>
-          <text x="1110" y="625" font-size="23" fill="#8a94a8">အချိန်တိုင်း တွေးမနေရတော့</text>
-        </g>
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes flow{to{stroke-dashoffset:-40}}
+            .dash{stroke-dasharray:12 8;animation:flow 1.4s linear infinite}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="86" class="tag" fill="#f59e0b">PART 1 · ORIGIN &amp; ECONOMICS OF TRUST</text>
+          <text x="100" y="144" class="title">လူသားတွေ ကိုယ်ကျင့်တရားကို ဘာကြောင့် တီထွင်ခဲ့ကြတာလဲ?</text>
+          <rect x="100" y="205" width="420" height="140" rx="16" fill="#13203b" stroke="#38bdf8" stroke-width="2"/>
+          <text x="310" y="255" text-anchor="middle" class="h2" fill="#38bdf8">၁။ မျိုးနွယ်စု (၁၅၀ ဦး)</text>
+          <text x="310" y="305" text-anchor="middle" class="body">တစ်ယောက်မျက်နှာ တစ်ယောက်သိ</text>
+          <line x1="520" y1="275" x2="590" y2="275" stroke="#fbbf24" stroke-width="4" class="dash"/>
+          <rect x="590" y="205" width="420" height="140" rx="16" fill="#1e1b4b" stroke="#a78bfa" stroke-width="2"/>
+          <text x="800" y="255" text-anchor="middle" class="h2" fill="#c084fc">၂။ မြို့ပြနဲ့ ဟမ်မူရာဘီ ဥပဒေ</text>
+          <text x="800" y="305" text-anchor="middle" class="body">မသိတဲ့သူချင်း ကုန်သွယ်နိုင်ဖို့ စည်းမျဉ်း</text>
+          <line x1="1010" y1="275" x2="1080" y2="275" stroke="#fbbf24" stroke-width="4" class="dash"/>
+          <rect x="1080" y="205" width="420" height="140" rx="16" fill="#0d281f" stroke="#22c55e" stroke-width="2"/>
+          <text x="1290" y="255" text-anchor="middle" class="h2" fill="#4ade80">၃။ ခေတ်မီ ကမ္ဘာ့စီးပွားရေး</text>
+          <text x="1290" y="305" text-anchor="middle" class="body">သန်းပေါင်းများစွာ ချိတ်ဆက် လုပ်ကိုင်</text>
+          <rect x="100" y="395" width="670" height="360" rx="22" fill="#2a1215" stroke="#ef4444" stroke-width="2.5"/>
+          <text x="145" y="455" class="tag" fill="#f87171">LOW-TRUST ENVIRONMENT · HIGH FRICTION TAX</text>
+          <text x="145" y="510" class="h2" fill="#fca5a5">ယုံကြည်မှု နည်းတဲ့ အသင်းအဖွဲ့</text>
+          <text x="145" y="570" class="body">• အလုပ်သေးသေးလေးအတွက် စာချုပ် ၅ ခု၊ ရှေ့နေ ၃ ဦး လို</text>
+          <text x="145" y="618" class="body">• ငွေကြိုပေးရမှာ ကြောက်၊ အလုပ်လုပ်ပေးရမှာ ကြောက်</text>
+          <text x="145" y="666" class="body">• အချိန်နဲ့ စွမ်းအင် တစ်ဝက်က စောင့်ကြည့်စစ်ဆေးနေရင်း ကုန်</text>
+          <text x="145" y="720" class="h2" fill="#f87171">Transaction Cost အလွန်မြင့် → တိုးတက်မှု နှေး</text>
+          <rect x="830" y="395" width="670" height="360" rx="22" fill="#0d281f" stroke="#22c55e" stroke-width="3"/>
+          <text x="875" y="455" class="tag" fill="#4ade80">HIGH-TRUST ENVIRONMENT · SPEED MULTIPLIER</text>
+          <text x="875" y="510" class="h2" fill="#86efac">ယုံကြည်မှု မြင့်တဲ့ အသင်းအဖွဲ့</text>
+          <text x="875" y="570" class="body">• “ငါ တာဝန်ယူမယ်” တစ်ခွန်းနဲ့ အလုပ် ချက်ချင်း စနိုင်</text>
+          <text x="875" y="618" class="body">• စစ်ဆေးစောင့်ကြည့်စရိတ် နည်းလို့ ဖန်တီးမှုဘက် အာရုံစိုက်နိုင်</text>
+          <text x="875" y="666" class="body">• အသင်းကြီးကြီးတွေ၊ Startup တွေ ၁၀ ဆ မြန်မြန် ကြီးထွား</text>
+          <text x="875" y="720" class="h2" fill="#4ade80">ကိုယ်ကျင့်တရား = လူ့အဖွဲ့အစည်းရဲ့ ချောဆီ</text>
+          <rect x="100" y="790" width="1400" height="70" rx="14" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+          <text x="800" y="834" text-anchor="middle" class="body" fill="#fde68a">ကိုယ်ကျင့်တရားဆိုတာ “သနားစရာ လူကောင်း” ဖြစ်ဖို့ မဟုတ် — ကြီးမားတဲ့ ပူးပေါင်းမှု ဖြစ်မြောက်စေတဲ့ အခြေခံ အင်ဂျင်</text>
         </svg>
+
+    # Slide 4A: Pancasila as Practical Reliability OS (Pillars 1-3)
+    - id: s4-pancasila-1
+      contentType: html
+      name: "ငါးပါးသီလ — လက်တွေ့ ယုံကြည်မှု စနစ် (အပိုင်း ၁)"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+            .c1{animation:up .5s ease-out both}.c2{animation:up .5s .2s ease-out both}.c3{animation:up .5s .4s ease-out both}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="86" class="tag" fill="#38bdf8">PART 2 · PANCASILA AS A PRACTICAL RELIABILITY SYSTEM</text>
+          <text x="100" y="144" class="title">ငါးပါးသီလကို ခေတ်မီ လုပ်ငန်းခွင် စည်းကမ်းအဖြစ် နားလည်ခြင်း (၁ – ၃)</text>
+          <g class="c1">
+            <rect x="100" y="215" width="440" height="540" rx="22" fill="#0f213a" stroke="#38bdf8" stroke-width="2.5"/>
+            <text x="140" y="278" class="tag" fill="#38bdf8">RULE 1 · NON-HARM</text>
+            <text x="140" y="332" class="h2" fill="#f8fafc">၁။ မညှဉ်းဆဲ မဖျက်ဆီးခြင်း</text>
+            <text x="140" y="380" class="body" fill="#7dd3fc">(ပါဏာတိပါတာ ရှောင်ကြဉ်မှု)</text>
+            <text x="140" y="455" class="body">ခေတ်မီ လုပ်ငန်းခွင် အဓိပ္ပာယ်:</text>
+            <text x="140" y="505" class="body">• လုပ်ဖော်ကိုင်ဖက်ကို နောက်ကျော</text>
+            <text x="140" y="545" class="body">  ဓားထိုး ချောက်ချတာ မလုပ်ဘူး</text>
+            <text x="140" y="605" class="body">• စားသုံးသူ ဘေးအန္တရာယ် ဖြစ်စေမယ့်</text>
+            <text x="140" y="645" class="body">  အရည်အသွေး လိမ်ညာမှု မလုပ်ဘူး</text>
+          </g>
+          <g class="c2">
+            <rect x="580" y="215" width="440" height="540" rx="22" fill="#0d281f" stroke="#22c55e" stroke-width="2.5"/>
+            <text x="620" y="278" class="tag" fill="#4ade80">RULE 2 · NON-STEALING</text>
+            <text x="620" y="332" class="h2" fill="#f8fafc">၂။ မပေးတာ မယူခြင်း</text>
+            <text x="620" y="380" class="body" fill="#86efac">(အဒိန္နာဒါနာ ရှောင်ကြဉ်မှု)</text>
+            <text x="620" y="455" class="body">ခေတ်မီ လုပ်ငန်းခွင် အဓိပ္ပာယ်:</text>
+            <text x="620" y="505" class="body">• Client ငွေ၊ Invoice ကော်မရှင်</text>
+            <text x="620" y="545" class="body">  တိတ်တိတ် ဖြတ်စားတာ မလုပ်ဘူး</text>
+            <text x="620" y="605" class="body">• အသင်းဖော်ရဲ့ Code IP နဲ့ Credit ကို</text>
+            <text x="620" y="645" class="body">  ကိုယ့်နာမည်တပ် မခိုးဘူး</text>
+          </g>
+          <g class="c3">
+            <rect x="1060" y="215" width="440" height="540" rx="22" fill="#1e1b4b" stroke="#a78bfa" stroke-width="2.5"/>
+            <text x="1100" y="278" class="tag" fill="#c084fc">RULE 3 · RESPECT BOUNDARIES</text>
+            <text x="1100" y="332" class="h2" fill="#f8fafc">၃။ နယ်နိမိတ် စောင့်ထိန်းခြင်း</text>
+            <text x="1100" y="380" class="body" fill="#ddd6fe">(ကာမေသုမိစ္ဆာစာရာ ရှောင်ကြဉ်မှု)</text>
+            <text x="1100" y="455" class="body">ခေတ်မီ လုပ်ငန်းခွင် အဓိပ္ပာယ်:</text>
+            <text x="1100" y="505" class="body">• မိသားစုနဲ့ ယုံကြည်မှု သစ္စာကို</text>
+            <text x="1100" y="545" class="body">  အလွယ်တကူ မဖျက်ဆီးဘူး</text>
+            <text x="1100" y="605" class="body">• ရာထူးအာဏာ သုံးပြီး လက်အောက်</text>
+            <text x="1100" y="645" class="body">  ဝန်ထမ်းအပေါ် အမြတ်မထုတ်ဘူး</text>
+          </g>
+          <rect x="100" y="790" width="1400" height="68" rx="14" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+          <text x="800" y="833" text-anchor="middle" class="body" fill="#cbd5e1">ဒီစည်းကမ်းတွေက တရားဟောဖို့ မဟုတ် — ဘယ်လုပ်ငန်းခွင်မှာမဆို “ဒီလူနဲ့ တွဲလုပ်ရင် စိတ်ချရတယ်” ဖြစ်စေတဲ့ အခြေခံ</text>
+        </svg>
+
+    # Slide 4B: Pancasila Pillars 4 & 5 + Zero Cognitive Overhead
+    - id: s4-pancasila-2
+      contentType: html
+      name: "ငါးပါးသီလ (အပိုင်း ၂) — စကားသစ္စာနဲ့ ကြည်လင်တဲ့ ဆုံးဖြတ်ချက်"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 30px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes pulse{0%,100%{stroke-opacity:.6}50%{stroke-opacity:1}}
+            .p{animation:pulse 2.2s ease-in-out infinite}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="86" class="tag" fill="#f59e0b">RULES 4 &amp; 5 · TRUTH AS A CONTRACT &amp; PROTECTING JUDGMENT</text>
+          <text x="100" y="144" class="title">စကားသစ္စာနဲ့ ဆုံးဖြတ်ချက် ကြည်လင်မှု — ဘာလို့ စိတ်ပေါ့ပါးစေတာလဲ</text>
+          <rect x="100" y="215" width="675" height="390" rx="22" fill="#2b1b0e" stroke="#f59e0b" stroke-width="3" class="p"/>
+          <text x="140" y="278" class="tag" fill="#fbbf24">RULE 4 · RADICAL TRUTHFULNESS</text>
+          <text x="140" y="334" class="h2" fill="#fde68a">၄။ မှန်ကန်စွာ ပြောဆိုခြင်း (မုသာဝါဒါ ရှောင်)</text>
+          <text x="140" y="400" class="body">• ကိုယ့်စကား = တရားဝင် စာချုပ်တစ်ခုလို တန်ဖိုးထား</text>
+          <text x="140" y="452" class="body">• မမီနိုင်တဲ့ Deadline ကို “မီပါတယ်” လို့ မလိမ်ဘူး</text>
+          <text x="140" y="504" class="body">• Code ထဲ Bug ပါသွားရင် မဖုံးဘဲ ချက်ချင်း ဝန်ခံပြင်ဆင်</text>
+          <text x="140" y="556" class="body" fill="#fde68a">• မလိမ်ရင် ဘယ်သူ့ကို ဘာပြောခဲ့လဲ မှတ်နေစရာ မလိုဘူး!</text>
+          <rect x="825" y="215" width="675" height="390" rx="22" fill="#0f213a" stroke="#38bdf8" stroke-width="3"/>
+          <text x="865" y="278" class="tag" fill="#38bdf8">RULE 5 · PROTECTING CLARITY OF JUDGMENT</text>
+          <text x="865" y="334" class="h2" fill="#7dd3fc">၅။ သတိလွတ်စေတဲ့ မူးယစ်မှု ရှောင် (သုရာမေရယ)</text>
+          <text x="865" y="400" class="body">• ကျန် ၄ ပါးလုံးကို စောင့်ထိန်းပေးတာက ကြည်လင်တဲ့ သတိပဲ</text>
+          <text x="865" y="452" class="body">• မူးယစ်နေချိန် ၁ မိနစ် အမှားက နှစ်ချီ ဘဝကို ဖျက်နိုင်</text>
+          <text x="865" y="504" class="body">• အရက်၊ မူးယစ်ဆေးသာမက သတိလွတ်စေတဲ့ လောင်းကစားနဲ့</text>
+          <text x="865" y="556" class="body" fill="#7dd3fc">  စိတ်လိုက်မာန်ပါ ကျင့်ဝတ်ပျက်မှုတွေကနေ ဦးနှောက်ကို ကာကွယ်</text>
+          <rect x="100" y="655" width="1400" height="175" rx="20" fill="#0d281f" stroke="#22c55e" stroke-width="2.5"/>
+          <text x="800" y="715" text-anchor="middle" class="h2" fill="#86efac">အကြီးဆုံး လက်တွေ့ အကျိုးကျေးဇူး: Cognitive Overhead သုည</text>
+          <text x="800" y="765" text-anchor="middle" class="body">လိမ်ထားတဲ့သူက ဖုန်းမြည်တိုင်း လန့်နေရတယ် — ရိုးသားသူကတော့ ဦးနှောက်စွမ်းအင် ၁၀၀% ကို တည်ဆောက်မှုထဲ ထည့်နိုင်တယ်</text>
+        </svg>
+
+    # Slide 5A: Character Ethic vs Personality Ethic (Tree Metaphor)
+    - id: s5-tree-ethic
+      contentType: html
+      name: "Character Ethic vs Personality Ethic — အမြစ်နဲ့ အရွက်"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes sway{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
+            .crown{transform-origin:430px 440px;animation:sway 3.2s ease-in-out infinite}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="86" class="tag" fill="#a78bfa">PART 3 · CHARACTER ETHIC VS. PERSONALITY ETHIC</text>
+          <text x="100" y="144" class="title">အပေါ်ယံ ဟန်ဆောင်မှုနဲ့ မြေအောက် အမြစ် — ဘယ်အရာက မုန်တိုင်းခံနိုင်သလဲ?</text>
+          <rect x="90" y="210" width="660" height="610" rx="22" fill="#111c34" stroke="#475569" stroke-width="2"/>
+          <line x1="130" y1="535" x2="710" y2="535" stroke="#94a3b8" stroke-width="3" stroke-dasharray="10 6"/>
+          <text x="695" y="520" text-anchor="end" class="tag" fill="#94a3b8">GROUND LINE</text>
+          <g class="crown">
+            <rect x="405" y="385" width="50" height="150" rx="8" fill="#78350f"/>
+            <circle cx="430" cy="340" r="105" fill="#166534" stroke="#4ade80" stroke-width="3"/>
+            <text x="430" y="330" text-anchor="middle" class="h2" fill="#dcfce7">Personality</text>
+            <text x="430" y="368" text-anchor="middle" class="body" fill="#bbf7d0">လူမြင်ကွင်း အရွက်</text>
+          </g>
+          <path d="M420 535 C400 620 320 660 250 740 M430 535 C430 640 420 700 435 770 M440 535 C470 620 540 660 610 740" fill="none" stroke="#f59e0b" stroke-width="9" stroke-linecap="round"/>
+          <text x="430" y="655" text-anchor="middle" class="h2" fill="#fde68a">Character Ethic (အတွင်း အမြစ်)</text>
+          <text x="430" y="795" text-anchor="middle" class="body" fill="#fbbf24">ဘယ်သူမှ မမြင်ပေမဲ့ မုန်တိုင်းတိုက်ရင် ထိန်းပေးတာ</text>
+          <rect x="810" y="210" width="690" height="285" rx="20" fill="#2a1215" stroke="#ef4444" stroke-width="2.5"/>
+          <text x="850" y="268" class="tag" fill="#f87171">PERSONALITY ETHIC · SURFACE CHARM</text>
+          <text x="850" y="320" class="h2" fill="#fca5a5">အပေါ်ယံ ဟန်ဆောင်မှု သက်သက်</text>
+          <text x="850" y="375" class="body">• စကားပြော ချိုသာ၊ LinkedIn ပေါ်မှာ ပုံရိပ်လှအောင် ပြင်</text>
+          <text x="850" y="420" class="body">• ၃ လလောက် လူတွေကို အထင်ကြီးအောင် လုပ်နိုင်တယ်</text>
+          <text x="850" y="465" class="body" fill="#fca5a5">• ဖိအားနဲ့ ငွေကြေး စမ်းသပ်မှု လာတာနဲ့ အမြစ်မရှိလို့ ပြိုလဲ</text>
+          <rect x="810" y="535" width="690" height="285" rx="20" fill="#0d281f" stroke="#22c55e" stroke-width="3"/>
+          <text x="850" y="593" class="tag" fill="#4ade80">CHARACTER ETHIC · DEEP ROOTS</text>
+          <text x="850" y="645" class="h2" fill="#86efac">အတွင်း ကိုယ်ကျင့်တရား အမြစ်</text>
+          <text x="850" y="700" class="body">• ကတိတည်မှု၊ တာဝန်ခံမှု၊ ရိုးသားမှု၊ စိတ်ရှည်မှု</text>
+          <text x="850" y="745" class="body">• ဘယ်သူမှ မသိတဲ့အချိန်မှာပါ စံနှုန်း မလျှော့ဘူး</text>
+          <text x="850" y="790" class="body" fill="#86efac">• အချိန်ကြာလေ ယုံကြည်မှု အတိုးပေါ် အတိုးဆင့်လေ</text>
+        </svg>
+
+    # Slide 5B: Aristotle's Virtue as Repeated Habit
+    - id: s5-aristotle-habit
+      contentType: html
+      name: "Aristotle ရဲ့ အလေ့အကျင့် သံသရာ (Virtue as Habit)"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes dash{to{stroke-dashoffset:-36}}
+            .f{stroke-dasharray:10 8;animation:dash 1.2s linear infinite}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="86" class="tag" fill="#38bdf8">ARISTOTLE'S HABIT ENGINE · CHARACTER IS TRAINED, NOT PREACHED</text>
+          <text x="100" y="144" class="title">ကိုယ်ကျင့်တရားဆိုတာ ကြွက်သားလိုပဲ — နေ့စဉ် အသေးစား လေ့ကျင့်မှုက တည်ဆောက်တာ</text>
+          <rect x="100" y="250" width="310" height="270" rx="20" fill="#0f213a" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="255" y="310" text-anchor="middle" class="tag" fill="#38bdf8">STEP 1 · MICRO REP</text>
+          <text x="255" y="365" text-anchor="middle" class="h2" fill="#f8fafc">အသေးစား ရိုးသားမှု</text>
+          <text x="255" y="425" text-anchor="middle" class="body">၅ မိနစ် Bug ဝန်ခံ၊</text>
+          <text x="255" y="465" text-anchor="middle" class="body">ပိုအမ်းငွေ ပြန်ပေး</text>
+          <line x1="410" y1="385" x2="470" y2="385" stroke="#fbbf24" stroke-width="5" class="f"/>
+          <rect x="470" y="250" width="310" height="270" rx="20" fill="#1e1b4b" stroke="#a78bfa" stroke-width="2.5"/>
+          <text x="625" y="310" text-anchor="middle" class="tag" fill="#c084fc">STEP 2 · HABIT</text>
+          <text x="625" y="365" text-anchor="middle" class="h2" fill="#f8fafc">အလိုအလျောက် အကျင့်</text>
+          <text x="625" y="425" text-anchor="middle" class="body">အကြိမ် ၁၀၀ လုပ်ရင်</text>
+          <text x="625" y="465" text-anchor="middle" class="body">တွေးမနေဘဲ မှန်တာရွေး</text>
+          <line x1="780" y1="385" x2="840" y2="385" stroke="#fbbf24" stroke-width="5" class="f"/>
+          <rect x="840" y="250" width="310" height="270" rx="20" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2.5"/>
+          <text x="995" y="310" text-anchor="middle" class="tag" fill="#fbbf24">STEP 3 · IDENTITY</text>
+          <text x="995" y="365" text-anchor="middle" class="h2" fill="#f8fafc">ကိုယ်ပိုင် သရုပ်မှန်</text>
+          <text x="995" y="425" text-anchor="middle" class="body">“ငါက စကားတည်တဲ့သူ”</text>
+          <text x="995" y="465" text-anchor="middle" class="body">ဆိုတဲ့ ခိုင်မာတဲ့ ယုံကြည်ချက်</text>
+          <line x1="1150" y1="385" x2="1210" y2="385" stroke="#fbbf24" stroke-width="5" class="f"/>
+          <rect x="1210" y="250" width="290" height="270" rx="20" fill="#0d281f" stroke="#22c55e" stroke-width="3"/>
+          <text x="1355" y="310" text-anchor="middle" class="tag" fill="#4ade80">STEP 4 · CRISIS READY</text>
+          <text x="1355" y="365" text-anchor="middle" class="h2" fill="#86efac">ကြီးမားတဲ့ စမ်းသပ်မှု</text>
+          <text x="1355" y="425" text-anchor="middle" class="body">သိန်းရာချီ မက်လုံး</text>
+          <text x="1355" y="465" text-anchor="middle" class="body">လာလည်း မယိုင်လဲ</text>
+          <rect x="100" y="600" width="1400" height="205" rx="22" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+          <text x="800" y="665" text-anchor="middle" class="h2" fill="#7dd3fc">“အသေးအမွှား ကိစ္စတွေမှာ လိမ်နေပြီး အရေးကြီးမှ ရိုးသားမယ်” လို့ တွေးတာက ထောင်ချောက်ပါ</text>
+          <text x="800" y="725" text-anchor="middle" class="body">အလေးမ မကျင့်ဘဲ ပေါင် ၂၀၀ ချက်ချင်း မလို့ မရသလို — နေ့စဉ် အသေးစား ကတိတည်မှုတွေကပဲ</text>
+          <text x="800" y="768" text-anchor="middle" class="body">တကယ့် အကျပ်အတည်း ရောက်လာတဲ့နေ့မှာ ကိုယ့်ကို ကာကွယ်ပေးမှာ ဖြစ်ပါတယ်</text>
+        </svg>
+
+    # Slide 6: Self-Discipline — Bright-Line Rules (100% > 98%) & Environment Design
+    - id: s6-bright-lines
+      contentType: html
+      name: "Self-Discipline: Bright-Line Rules (၁၀၀% က ၉၈% ထက် လွယ်)"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes slideDown{0%{transform:translate(0,0)}100%{transform:translate(210px,135px)}}
+            .ball{animation:slideDown 2.6s ease-in infinite}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="86" class="tag" fill="#f59e0b">PART 4 · SELF-DISCIPLINE WITHOUT WILLPOWER BURNOUT</text>
+          <text x="100" y="144" class="title">စိတ်ဓာတ်အင်အား (Willpower) ကို မမှီခိုနဲ့ — Bright-Line စည်းကမ်းနဲ့ ပတ်ဝန်းကျင် တည်ဆောက်ပါ</text>
+          <rect x="100" y="215" width="675" height="450" rx="22" fill="#2a1215" stroke="#ef4444" stroke-width="2.5"/>
+          <text x="140" y="275" class="tag" fill="#f87171">98% RULE · DAILY NEGOTIATION TRAP</text>
+          <text x="140" y="328" class="h2" fill="#fca5a5">“အရေးပေါ်ရင်တော့ ခြွင်းချက် လုပ်မယ်” (၉၈%)</text>
+          <path d="M160 410 Q380 430 620 570" fill="none" stroke="#ef4444" stroke-width="6"/>
+          <circle cx="170" cy="412" r="14" fill="#fbbf24" class="ball"/>
+          <text x="140" y="610" class="body">ည ၉ နာရီ ပင်ပန်းချိန်တိုင်း ဦးနှောက်က “ဒီတစ်ခါလေးပဲ”</text>
+          <text x="140" y="646" class="body" fill="#fca5a5">လို့ ညှိနှိုင်းရင်း တဖြည်းဖြည်း လျှောဆင်းသွားတယ်</text>
+          <rect x="825" y="215" width="675" height="450" rx="22" fill="#0d281f" stroke="#22c55e" stroke-width="3"/>
+          <text x="865" y="275" class="tag" fill="#4ade80">100% BRIGHT-LINE RULE · ZERO DEBATE</text>
+          <text x="865" y="328" class="h2" fill="#86efac">“ဒီစည်းကို ဘယ်တော့မှ မကျော်ဘူး” (၁၀၀%)</text>
+          <line x1="875" y1="470" x2="1445" y2="470" stroke="#4ade80" stroke-width="8"/>
+          <rect x="960" y="385" width="380" height="62" rx="12" fill="#166534"/>
+          <text x="1150" y="425" text-anchor="middle" class="h2" fill="#dcfce7">တစ်ခါတည်း ဆုံးဖြတ်ပြီးသား</text>
+          <text x="865" y="545" class="body">• နေ့တိုင်း ကိုယ့်စိတ်နဲ့ ညှိနှိုင်းနေစရာ မလိုလို့ စွမ်းအင် သက်သာ</text>
+          <text x="865" y="592" class="body">• ဥပမာ: ငွေစာရင်း တစ်ကျပ်မှ မဖျောက် / ကတိပျက်မယ့်အစား ကြိုပြော</text>
+          <text x="865" y="640" class="body" fill="#86efac">• ပတ်ဝန်းကျင် ဒီဇိုင်း: ပွင့်လင်းတဲ့ မှတ်တမ်း + မှန်ကန်တဲ့ အဖွဲ့ ရွေး</text>
+          <rect x="100" y="715" width="1400" height="115" rx="18" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+          <text x="800" y="763" text-anchor="middle" class="h2" fill="#7dd3fc">Self-Discipline ဆိုတာ နေ့တိုင်း ကိုယ့်ကိုယ်ကိုယ် နှိပ်စက်နေတာ မဟုတ်ဘူး</text>
+          <text x="800" y="805" text-anchor="middle" class="body">စိတ်ကြည်လင်နေချိန် ကြိုချထားတဲ့ Bright-Line စည်းကမ်းနဲ့ ပတ်ဝန်းကျင်က ဖိအားများချိန်မှာ အလိုအလျောက် ကာကွယ်ပေးတာ</text>
+        </svg>
+
+    # Slide 7: 3 Common Integrity Traps
+    - id: s7-common-traps
+      contentType: html
+      name: "လုပ်ငန်းခွင်မှာ အကျများဆုံး ကိုယ်ကျင့်တရား ထောင်ချောက် ၃ ခု"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes fadeIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+            .t1{animation:fadeIn .5s ease-out both}.t2{animation:fadeIn .5s .18s ease-out both}.t3{animation:fadeIn .5s .36s ease-out both}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="86" class="tag" fill="#ef4444">REAL-WORLD TRAPS · RATIONALIZATIONS THAT DESTROY CAREERS</text>
+          <text x="100" y="144" class="title">လူတော်တွေတောင် ကျတတ်တဲ့ စိတ်ဖြေ ဆင်ခြေ ၃ ခု</text>
+          <g class="t1">
+            <rect x="100" y="220" width="440" height="530" rx="22" fill="#2a1215" stroke="#ef4444" stroke-width="2.5"/>
+            <text x="140" y="285" class="tag" fill="#f87171">TRAP 1 · SOCIAL PROOF EXCUSE</text>
+            <text x="140" y="345" class="h2" fill="#fca5a5">“သူများတွေလည်း လုပ်နေတာပဲ”</text>
+            <text x="140" y="425" class="body">ဈေးကွက်ထဲမှာ ကော်မရှင်စားတာ၊</text>
+            <text x="140" y="468" class="body">လိမ်ပြောတာ များနေလို့ ကိုယ်လည်း</text>
+            <text x="140" y="511" class="body">လိုက်လုပ်မိခြင်း။</text>
+            <text x="140" y="600" class="body" fill="#86efac">အမှန်တရား: လူများစု မရိုးသားတဲ့</text>
+            <text x="140" y="643" class="body" fill="#86efac">ဈေးကွက်မှာ ရိုးသားသူက</text>
+            <text x="140" y="686" class="body" fill="#86efac">အရှားပါးဆုံး Premium တန်ဖိုး ရတယ်</text>
+          </g>
+          <g class="t2">
+            <rect x="580" y="220" width="440" height="530" rx="22" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2.5"/>
+            <text x="620" y="285" class="tag" fill="#fbbf24">TRAP 2 · ONE-TIME EXCEPTION</text>
+            <text x="620" y="345" class="h2" fill="#fde68a">“ဒီတစ်ခါလေးပဲ၊ နောက်မလုပ်ဘူး”</text>
+            <text x="620" y="425" class="body">ပထမဆုံး တစ်ခါ ကျော်လိုက်တာနဲ့</text>
+            <text x="620" y="468" class="body">ဦးနှောက်ရဲ့ ရှက်စိတ်နဲ့ ကြောက်စိတ်</text>
+            <text x="620" y="511" class="body">တံတိုင်း ကျိုးပျက်သွားတယ်။</text>
+            <text x="620" y="600" class="body" fill="#fde68a">ဒုတိယအကြိမ်က ပထမအကြိမ်ထက်</text>
+            <text x="620" y="643" class="body" fill="#fde68a">၁၀ ဆ ပိုလွယ်သွားပြီး အကျင့်အဖြစ်</text>
+            <text x="620" y="686" class="body" fill="#fde68a">အမြစ်တွယ်သွားတတ်တယ်</text>
+          </g>
+          <g class="t3">
+            <rect x="1060" y="220" width="440" height="530" rx="22" fill="#1e1b4b" stroke="#a78bfa" stroke-width="2.5"/>
+            <text x="1100" y="285" class="tag" fill="#c084fc">TRAP 3 · I'LL FIX IT SILENTLY</text>
+            <text x="1100" y="345" class="h2" fill="#ddd6fe">“နောက်မှ တိတ်တိတ် ပြန်ပြင်မယ်”</text>
+            <text x="1100" y="425" class="body">အမှားတစ်ခုကို ဖုံးဖို့ နောက်ထပ်</text>
+            <text x="1100" y="468" class="body">လိမ်ညာမှု ၃ ခု ထပ်တည်ဆောက်ရင်း</text>
+            <text x="1100" y="511" class="body">ပြဿနာ သေးသေးက ဗုံးကြီး ဖြစ်လာ။</text>
+            <text x="1100" y="600" class="body" fill="#7dd3fc">လူတွေက ရိုးသားတဲ့ အမှားကို</text>
+            <text x="1100" y="643" class="body" fill="#7dd3fc">ခွင့်လွှတ်တတ်တယ် — ဖုံးကွယ်မှုကို</text>
+            <text x="1100" y="686" class="body" fill="#7dd3fc">တော့ ဘယ်တော့မှ မမေ့ဘူး</text>
+          </g>
+        </svg>
+
+    # Slide 8: Takeaways & Bridge to Lesson 2.2
+    - id: s8-takeaways
+      contentType: html
+      name: "အနှစ်ချုပ် ၃ ချက်နှင့် Lesson 2.2 သို့ ချိတ်ဆက်မှု"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes glow{0%,100%{stroke-opacity:.6}50%{stroke-opacity:1}}
+            .nxt{animation:glow 2.2s ease-in-out infinite}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="86" class="tag" fill="#4ade80">KEY TAKEAWAYS · LESSON 05 COMPLETE</text>
+          <text x="100" y="144" class="title">ဒီသင်ခန်းစာကနေ ယူသွားရမယ့် အနှစ်ချုပ် ၃ ချက်</text>
+          <rect x="100" y="215" width="1400" height="145" rx="18" fill="#0f213a" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="145" y="275" class="h2" fill="#38bdf8">၁။ Trust is Economic Infrastructure</text>
+          <text x="145" y="325" class="body">ကိုယ်ကျင့်တရားက Transaction Cost ကို လျှော့ချပြီး ရေရှည် အခွင့်အလမ်းတွေကို အတိုးပေါ် အတိုးဆင့်စေတယ်။</text>
+          <rect x="100" y="390" width="1400" height="145" rx="18" fill="#0d281f" stroke="#22c55e" stroke-width="2.5"/>
+          <text x="145" y="450" class="h2" fill="#4ade80">၂။ Character Ethic + Daily Reps</text>
+          <text x="145" y="500" class="body">ငါးပါးသီလကို လက်တွေ့ ယုံကြည်မှု စနစ်အဖြစ် သုံးပြီး နေ့စဉ် အသေးစား ကတိတည်မှုတွေနဲ့ အမြစ်ခိုင်အောင် လေ့ကျင့်ပါ။</text>
+          <rect x="100" y="565" width="1400" height="145" rx="18" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2.5"/>
+          <text x="145" y="625" class="h2" fill="#fbbf24">၃။ 100% Bright-Line Rules Over Willpower</text>
+          <text x="145" y="675" class="body">ဘယ်သူမှ မသိနိုင်ချိန်မှာတောင် မကျော်မယ့် စည်း ၃ ခုကို ကြိုသတ်မှတ်ထားရင် နေ့စဉ် စိတ်ညှိနှိုင်းမှု မလိုတော့ဘူး။</text>
+          <rect x="100" y="745" width="1400" height="95" rx="16" fill="#1e1b4b" stroke="#a78bfa" stroke-width="3" class="nxt"/>
+          <text x="800" y="786" text-anchor="middle" class="tag" fill="#c084fc">NEXT UP · LESSON 2.2 (06)</text>
+          <text x="800" y="822" text-anchor="middle" class="h2" fill="#f8fafc">ပြင်ပ စည်းကမ်း ခိုင်ပြီ — အတွင်းစိတ်ကို နောက်ကျိစေတဲ့ နီဝရဏတရား ၅ ပါးကို ဘယ်လို ရှင်းမလဲ?</text>
+        </svg>
+
   whiteboardAssets:
-    - id: wb-title
-      kind: text
-      x: 270
-      y: 165
-      width: 780
-      height: 48
-      text: "99% Is Hard; 100% Is Free"
-      fontSize: 36
-      strokeColor: "#1e1e1e"
-    - id: wb-99
-      kind: rectangle
-      x: 275
-      y: 255
-      width: 365
-      height: 295
-      rounded: true
-      strokeColor: "#e03131"
-      strokeStyle: dashed
-    - id: wb-99-h
-      kind: text
-      x: 290
-      y: 280
-      width: 335
-      height: 40
-      text: "99% Rule"
-      fontSize: 30
-      strokeColor: "#e03131"
-      align: center
-    - id: wb-99-1
-      kind: text
-      x: 290
-      y: 350
-      width: 335
-      height: 40
-      text: "Just this once..."
-      fontSize: 28
-      strokeColor: "#1e1e1e"
-      align: center
-    - id: wb-99-2
-      kind: text
-      x: 290
-      y: 425
-      width: 335
-      height: 40
-      text: "Endless debate"
-      fontSize: 28
-      strokeColor: "#e03131"
-      align: center
-    - id: wb-arr
-      kind: freedraw
-      stroke: arrow-right
-      x: 652
-      y: 385
-      width: 56
-      height: 36
-      strokeColor: "#1971c2"
-    - id: wb-100
-      kind: rectangle
-      x: 720
-      y: 255
-      width: 365
-      height: 295
-      rounded: true
-      strokeColor: "#2f9e44"
-    - id: wb-100-h
-      kind: text
-      x: 735
-      y: 280
-      width: 335
-      height: 40
-      text: "100% Standard"
-      fontSize: 30
-      strokeColor: "#2f9e44"
-      align: center
-    - id: wb-100-1
-      kind: text
-      x: 735
-      y: 350
-      width: 335
-      height: 40
-      text: "One clear line"
-      fontSize: 28
-      strokeColor: "#1e1e1e"
-      align: center
-    - id: wb-100-2
-      kind: text
-      x: 735
-      y: 425
-      width: 335
-      height: 40
-      text: "Zero guilt, calm mind"
-      fontSize: 28
-      strokeColor: "#2f9e44"
-      align: center
+    # Board 1 (Scene 3): Law vs Ethics vs Morals 3-Layer Stack
+    - { id: b1-title, kind: text, x: 265, y: 162, width: 820, height: 46, text: "Law · Ethics · Morals အလွှာ ၃ ထပ်", fontSize: 36 }
+    - { id: b1-law, kind: rectangle, x: 270, y: 230, width: 810, height: 112, rounded: true, strokeColor: "#e03131" }
+    - { id: b1-law-t, kind: text, x: 290, y: 245, width: 770, height: 36, text: "၁။ Law (ဥပဒေ) — ပြင်ပ အနိမ့်ဆုံး ကြမ်းပြင်", fontSize: 28, strokeColor: "#e03131" }
+    - { id: b1-law-s, kind: text, x: 290, y: 290, width: 770, height: 34, text: "ထောင်မကျရုံ အပြင်က အတင်းအကျပ် ထိန်းတာ", fontSize: 28 }
+    - { id: b1-eth, kind: rectangle, x: 270, y: 365, width: 810, height: 112, rounded: true, strokeColor: "#f08c00" }
+    - { id: b1-eth-t, kind: text, x: 290, y: 380, width: 770, height: 36, text: "၂။ Ethics (ကျင့်ဝတ်) — အသိုင်းအဝိုင်း စည်းမျဉ်း", fontSize: 28, strokeColor: "#f08c00" }
+    - { id: b1-eth-s, kind: text, x: 290, y: 425, width: 770, height: 34, text: "ဆရာဝန်၊ အင်ဂျင်နီယာ၊ လုပ်ငန်းခွင် စံနှုန်း", fontSize: 28 }
+    - { id: b1-mor, kind: rectangle, x: 270, y: 500, width: 810, height: 128, rounded: true, strokeColor: "#2f9e44", backgroundColor: "#d3f9d8", fillStyle: hachure }
+    - { id: b1-mor-t, kind: text, x: 290, y: 518, width: 770, height: 36, text: "၃။ Morals (ကိုယ်ကျင့်တရား) — အတွင်း အိမ်မြှောင်", fontSize: 28, strokeColor: "#2f9e44" }
+    - { id: b1-mor-s, kind: text, x: 290, y: 566, width: 770, height: 34, text: "ဘယ်သူမှ မကြည့်ချိန် ကိုယ့်ကိုယ်ကိုယ် ထိန်းတာ", fontSize: 28 }
+
+    # Board 2 (Scene 7): Worked 3-Option Quiz — Client Demo Bug Dilemma
+    - { id: q-title, kind: text, x: 265, y: 162, width: 820, height: 46, text: "Quiz: Demo မတိုင်ခင် Bug ဖွက်ခိုင်းရင်?", fontSize: 36 }
+    - { id: q-a, kind: rectangle, x: 270, y: 235, width: 800, height: 74, rounded: true, strokeColor: "#e03131" }
+    - { id: q-a-t, kind: text, x: 290, y: 253, width: 760, height: 36, text: "က) ငြိမ်ပြီး ဖွက်ပေးမယ် (ခဏတာ အဆင်ပြေ)", fontSize: 28 }
+    - { id: q-b, kind: rectangle, x: 270, y: 329, width: 800, height: 74, rounded: true, strokeColor: "#f08c00" }
+    - { id: q-b-t, kind: text, x: 290, y: 347, width: 760, height: 36, text: "ခ) Group chat ထဲ မန်နေဂျာကို အော်ပြောမယ်", fontSize: 28 }
+    - { id: q-c, kind: rectangle, x: 270, y: 423, width: 800, height: 88, rounded: true, strokeColor: "#2f9e44", backgroundColor: "#d3f9d8", fillStyle: hachure }
+    - { id: q-c-t, kind: text, x: 290, y: 447, width: 710, height: 36, text: "ဂ) Risk ပြ၊ အဖြေရှာ၊ မလိမ်တဲ့ စည်း ထိန်းမယ်", fontSize: 28, strokeColor: "#2f9e44" }
+    - { id: q-ok, kind: freedraw, stroke: check, x: 1010, y: 445, width: 44, height: 44, strokeColor: "#2f9e44" }
+    - { id: q-why, kind: text, x: 270, y: 540, width: 810, height: 42, text: "မလိမ်ဘဲ အဖြေရှာမှ ယုံကြည်မှု ရေရှည် ခိုင်မယ်", fontSize: 28, strokeColor: "#1971c2" }
 
 build:
   voiceProfile: pocket-alba-v1
-  seed: 201
+  seed: 9105
 
 runtime:
   kind: webcontainer
@@ -295,166 +568,294 @@ runtime:
   environment: {}
 
 scenes:
-  - id: hook
-    chapter: Law၊ Ethics နှင့် Morals ကွာခြားချက်
+  - id: hook-trust-collapse
+    chapter: ၁၀ နှစ် တည်ဆောက်၊ တစ်နေ့ခင်းတည်း ပျက်စီး
     narration: >-
-      [[mark:show-rings]] Module 1 မှာ သင်ယူမှုစွမ်းရည်တွေ တည်ဆောက်ခဲ့ပြီးပါပြီ။ အခု Module 2 မှာတော့
-      ဘဝနဲ့ အသက်မွေးဝမ်းကျောင်းကို ရေရှည်တည်တံ့အောင် ထိန်းပေးမယ့် ကျောက်ဆူးဖြစ်တဲ့ ကိုယ်ကျင့်တရားနဲ့
-      အတွင်းစိတ်တည်ငြိမ်မှုအကြောင်း စတင်ကြပါမယ်။ [[mark:pt-law]] အပြင်ဆုံးအဝိုင်းက Law ပါ၊ ပြစ်ဒဏ်ကြောက်လို့
-      လိုက်နာရတဲ့ အနိမ့်ဆုံးစည်း ဖြစ်ပါတယ်။ [[mark:pt-ethics]] အလယ်အဝိုင်းက Ethics ပါ၊ ပညာရှင်နဲ့
-      အဖွဲ့အစည်းတွေကြား ထားရှိရတဲ့ ကျင့်ဝတ်ပါ။ [[mark:pt-morals]] အတွင်းဆုံးအနှစ်ကတော့ Morals နဲ့
-      Self-Enforcement ပါ။ ဘယ်သူမှ မမြင်၊ ဘယ်ကင်မရာမှ မရှိတဲ့အချိန်မှာ ကိုယ့်ကိုယ်ကိုယ် ထိန်းကွပ်စောင့်ထိန်းတာဟာ
-      လူတစ်ယောက်ရဲ့ စစ်မှန်တဲ့ အဆင့်အတန်း ဖြစ်ပါတယ်။
+      [[mark:h-open]] မင်္ဂလာပါ ခင်ဗျာ။ Module 1 မှာ ကျွန်တော်တို့ အခြေခံကနေ မှန်မှန်ကန်ကန် သင်ယူနည်းနဲ့
+      ကျွမ်းကျင်မှု တည်ဆောက်နည်းတွေကို လေ့လာခဲ့ပြီးပါပြီ။ ဒီနေ့ကစပြီး Module 2 ဖြစ်တဲ့ အတွင်းစိတ်နဲ့
+      ကိုယ်ကျင့်တရား ခိုင်မာမှု အပိုင်းကို ဝင်ရောက်မှာ ဖြစ်ပါတယ်။
+      [[mark:h-story]] အဓိပ္ပာယ်တွေ စမပြောခင် လက်တွေ့ဖြစ်ရပ်လေး တစ်ခုကို ကြည့်ကြည့်ရအောင်ပါ။ ရန်ကုန်က
+      နည်းပညာကုမ္ပဏီတစ်ခုမှာ ကိုဇော် ဆိုတဲ့ Tech Lead တစ်ယောက် ရှိတယ် ဆိုပါစို့။ သူက ၁၀ နှစ်လုံးလုံး
+      အလုပ် ကြိုးစားတယ်၊ Deadline မှန်တယ်၊ ကုမ္ပဏီပိုင်ရှင်ရော ဖောက်သည်တွေကပါ အပြည့်အဝ ယုံကြည်ကြလို့
+      Server နဲ့ ဝယ်ယူရေး ဆုံးဖြတ်ခွင့်အကုန် ပေးထားပါတယ်။
+      [[mark:h-crash]] တစ်နေ့ခင်းမှာတော့ ဝယ်ယူမယ့် Vendor တစ်ခုက သူ့ကို တိတ်တိတ်လေး ကမ်းလှမ်းတယ်။
+      Invoice ဈေးကို ၂၀ ရာခိုင်နှုန်း ပိုတင်ပေးရင် ကော်မရှင် သိန်း ၃၀ ကို ကိုဇော့် ကိုယ်ပိုင် ဘဏ်အကောင့်ထဲ
+      လွှဲပေးမယ်တဲ့။ ကိုဇော်က တွေးတယ်။ ငါ ၁၀ နှစ်လုံး ကြိုးစားခဲ့တာပဲ၊ ဒီတစ်ခါလေး ဘယ်သူမှ သိမှာ မဟုတ်ဘူး
+      ဆိုပြီး လက်ခံလိုက်ပါတယ်။
+      [[mark:h-after]] ခြောက်လအကြာ စာရင်းစစ်တော့ အဲဒီ Invoice ပေါ်သွားပါတယ်။ ကိုဇော် အလုပ်ထုတ်ခံရရုံတင်
+      မကဘူး၊ ရန်ကုန်လို အသိုင်းအဝိုင်း ကျဉ်းကျဉ်းလေးထဲမှာ သတင်းက တစ်ပတ်အတွင်း ပျံ့သွားပြီး ၁၀ နှစ်စာ
+      တည်ဆောက်ခဲ့တဲ့ ဂုဏ်သတင်းက တစ်နေ့ခင်းတည်းနဲ့ သုည ဖြစ်သွားခဲ့ပါတယ်။
+      [[mark:h-mult]] ဒီနေရာမှာ သေချာ မြင်ကြည့်ပါ။ Module 1 က သင်ပေးခဲ့တဲ့ ကျွမ်းကျင်မှု Skill ဆိုတာ
+      ကားတစ်စီးရဲ့ အင်ဂျင်အားနဲ့ တူပါတယ်။ ကိုယ်ကျင့်တရား Character ကတော့ စတီယာရင်နဲ့ ဘရိတ်ပါ။ Skill ၁၀ မှတ်
+      ရှိနေပေမဲ့ Character က သုည ဖြစ်နေရင် မြှောက်လဒ်က သုည ဖြစ်သွားရုံမက အန္တရာယ်ရှိတဲ့ ပါရမီရှင်
+      ဖြစ်သွားပါတယ်။
+      [[mark:h-remote]] အထူးသဖြင့် ဒီနေ့ခေတ် Remote Work နဲ့ AI ခေတ်မှာ ကိုယ့်နောက်ကနေ ဘယ်သူမှ မျက်စိဒေါက်ထောက်
+      စောင့်ကြည့်မနေပါဘူး။ ကိုယ့်ကိုယ်ကိုယ် မထိန်းနိုင်ရင် ခဏတာ ဖြတ်လမ်းလိုက်လို့ ရပေမဲ့၊ ရေရှည်
+      အခွင့်အလမ်းကြီးတွေအကုန် ဆုံးရှုံးရမှာပါ။ ဒါကြောင့် ကိုယ်ကျင့်တရားနဲ့ ကိုယ်ပိုင်စည်းကမ်းရဲ့ လက်တွေ့
+      အလုပ်လုပ်ပုံကို အခြေခံကနေ နားလည်ဖို့ အရေးကြီးပါတယ်။
     sources:
-      - {
-          title: "Aristotle — Nicomachean Ethics",
-          url: "https://plato.stanford.edu/entries/aristotle-ethics/",
-        }
-      - {
-          title: "Stephen R. Covey — The 7 Habits of Highly Effective People",
-          url: "https://www.franklincovey.com/the-7-habits/",
-        }
+      - { title: "The 7 Habits of Highly Effective People — Character Ethic (Stephen R. Covey)", url: "https://www.franklincovey.com/the-7-habits/" }
     actions:
-      - { id: show-rings, type: slide.show, at: { mark: show-rings }, slideId: rings-1 }
-      - { id: pt-law, type: slide.point, at: { mark: pt-law }, target: { x: 0.69, y: 0.42 } }
-      - { id: pt-ethics, type: slide.point, at: { mark: pt-ethics }, target: { x: 0.69, y: 0.62 } }
-      - { id: pt-morals, type: slide.point, at: { mark: pt-morals }, target: { x: 0.69, y: 0.82 } }
+      - { id: show-s1a, type: slide.show, at: { mark: h-open, offsetMs: -400 }, slideId: s1-hook-collapse }
+      - { id: pt-s1a-grow, type: slide.point, at: { mark: h-story }, target: { x: 0.44, y: 0.50 } }
+      - { id: pt-s1a-crash, type: slide.point, at: { mark: h-crash }, target: { x: 0.76, y: 0.52 } }
+      - { id: pt-s1a-bar, type: slide.point, at: { mark: h-after }, target: { x: 0.50, y: 0.92 } }
+      - { id: show-s1b, type: slide.show, at: { mark: h-mult }, slideId: s1-skill-character }
+      - { id: pt-s1b-bad, type: slide.point, at: { mark: h-mult }, target: { x: 0.19, y: 0.45 } }
+      - { id: pt-s1b-win, type: slide.point, at: { mark: h-remote }, target: { x: 0.81, y: 0.45 } }
 
-  - id: trust
-    chapter: ယုံကြည်မှု၏ စီးပွားရေးတန်ဖိုး
+  - id: why-morals-evolved
+    chapter: ကိုယ်ကျင့်တရား ဘာကြောင့် ပေါ်ပေါက်လာသလဲ
     narration: >-
-      [[mark:show-trust]] တချို့က ကိုယ်ကျင့်တရားဆိုတာ ရှေးရိုးစွဲ စကားလုံးလို့ ထင်တတ်ကြပါတယ်။ တကယ်တော့
-      ခေတ်သစ်စီးပွားရေးနဲ့ အသက်မွေးဝမ်းကျောင်းမှာ ကိုယ်ကျင့်တရားက လက်တွေ့အကျဆုံး မဟာဗျူဟာပါ။
-      [[mark:pt-comp]] Warren Buffett ပြောသလို ဂုဏ်သိက္ခာနဲ့ ယုံကြည်မှုကို တည်ဆောက်ဖို့ နှစ် ၂၀
-      ကြာပေမဲ့ ပျက်စီးဖို့ ၅ မိနစ်ပဲ ကြာပါတယ်။ ကတိတည်ပြီး ရိုးသားသူဆီကို အကောင်းဆုံး စီးပွားဖက်တွေ၊
-      ရာထူးတွေနဲ့ အခွင့်အလမ်းတွေက အတိုးပွားသလို စုဝေးလာပါတယ်။ [[mark:pt-drop]] အချောင်လမ်းလိုက်ပြီး
-      လိမ်ညာလိုက်တဲ့ တစ်ခဏမှာတော့ နှစ်ပေါင်းများစွာ စုထားသမျှ ယုံကြည်မှုအားလုံး သုညပြန်ရောက်သွားတတ်ပါတယ်။
+      [[mark:ev-open]] အခု အခြေခံ မေးခွန်းတစ်ခု မေးကြည့်ရအောင်ပါ။ လူသားတွေ ကိုယ်ကျင့်တရားနဲ့ စည်းမျဉ်းတွေကို
+      ဘာကြောင့် တီထွင်ခဲ့ကြတာလဲ။ တချို့က ဒါဟာ လူကြီးတွေက လူငယ်တွေကို ချုပ်ချယ်ချင်လို့ ထားခဲ့တဲ့
+      ပိတ်ပင်ချက်တွေလို့ ထင်တတ်ကြပါတယ်။ တကယ်တမ်း သမိုင်းနဲ့ စီးပွားရေး ရှုထောင့်က ကြည့်ရင် လုံးဝ ပြောင်းပြန်ပါ။
+      [[mark:ev-tribe]] ရှေးဦးလူသားတွေ အမဲလိုက်စုဆောင်းနေတဲ့ ခေတ်တုန်းက မျိုးနွယ်စုတစ်ခုမှာ လူ ၁၅၀ လောက်ပဲ
+      ရှိပါတယ်။ တစ်ယောက်မျက်နှာ တစ်ယောက် သိနေလို့ အစားအသောက် ခိုးစားရင်၊ ကတိဖျက်ရင် တစ်ရွာလုံး ချက်ချင်း
+      သိပြီး ဝိုင်းဖယ်ကြဉ်လိုက်ကြပါတယ်။
+      [[mark:ev-city]] ဒါပေမဲ့ စိုက်ပျိုးရေးခေတ် ရောက်လာပြီး မြို့ကြီးတွေ ပေါ်လာတဲ့အခါ လူပေါင်း သောင်းချီ
+      အတူနေလာကြတယ်။ တစ်ခါမှ မမြင်ဖူးတဲ့ ကုန်သည်ဆီက ဆန်ဝယ်ဖို့၊ မသိတဲ့ လက်သမားကို အိမ်ဆောက်ခိုင်းဖို့
+      လိုလာပါတယ်။ အဲဒီအချိန်မှာ လွန်ခဲ့တဲ့ နှစ်ပေါင်း ၃,၇၀၀ ကျော်က ဘေဘီလုံရဲ့ ဟမ်မူရာဘီ ဥပဒေလို
+      စာနဲ့ရေးထားတဲ့ စည်းမျဉ်းတွေနဲ့ ဘုံကိုယ်ကျင့်တရား စံနှုန်းတွေ ပေါ်ပေါက်လာခဲ့တာ ဖြစ်ပါတယ်။
+      [[mark:ev-low]] စီးပွားရေးပညာမှာ ဒါကို Transaction Cost လို့ ခေါ်ပါတယ်။ ဘယ်သူ့ကိုမှ မယုံရတဲ့
+      ပတ်ဝန်းကျင်ကို စဉ်းစားကြည့်ပါ။ ပစ္စည်းလေး တစ်ခု ဝယ်ဖို့တောင် ရှေ့နေ ၃ ယောက် ခေါ်ရမယ်၊ စာချုပ် ၅ စောင်
+      ချုပ်ရမယ်၊ ပစ္စည်း အတုလား အစစ်လား အကြိမ်ကြိမ် စစ်နေရမယ်။ အလုပ်ချိန်နဲ့ ငွေ တစ်ဝက်ကျော်က ဖန်တီးမှုဆီ
+      မရောက်ဘဲ တစ်ယောက်ကိုတစ်ယောက် စောင့်ကြည့်နေရင်း ကုန်သွားပါတယ်။
+      [[mark:ev-high]] ဆန့်ကျင်ဘက်အနေနဲ့ ယုံကြည်မှု မြင့်တဲ့ အသင်းအဖွဲ့တစ်ခုမှာတော့ အလုပ်တစ်ခုကို
+      ငါ တာဝန်ယူလိုက်မယ် လို့ ပြောလိုက်တာနဲ့ ကျန်တဲ့သူတွေ စိတ်ချလက်ချ ကိုယ့်အပိုင်း ကိုယ် ဆက်လုပ်နိုင်ပါတယ်။
+      စစ်ဆေးစောင့်ကြည့်စရိတ် နည်းသွားလို့ အသင်းက ၁၀ ဆ ပိုမြန်မြန် တိုးတက်နိုင်ပါတယ်။ ဒါကြောင့်
+      ကိုယ်ကျင့်တရားဆိုတာ လူအချင်းချင်း ကြီးမားစွာ ပူးပေါင်းနိုင်အောင် ချောမွေ့စေတဲ့ လူ့အဖွဲ့အစည်းရဲ့
+      အခြေခံ ချောဆီပဲ ဖြစ်ပါတယ်။
     sources:
-      - {
-          title: "Marcus Aurelius — Meditations (Modern Library)",
-          url: "https://www.penguinrandomhouse.com/books/4488/meditations-by-marcus-aurelius/",
-        }
+      - { title: "Sapiens: A Brief History of Humankind — Shared Trust & Cooperation (Yuval Noah Harari)", url: "https://www.ynharari.com/book/sapiens-2/" }
+      - { title: "Code of Hammurabi — Britannica", url: "https://www.britannica.com/topic/Code-of-Hammurabi" }
     actions:
-      - { id: show-trust, type: slide.show, at: { mark: show-trust }, slideId: trust-1 }
-      - { id: pt-comp, type: slide.point, at: { mark: pt-comp }, target: { x: 0.325, y: 0.425 } }
-      - { id: pt-drop, type: slide.point, at: { mark: pt-drop }, target: { x: 0.845, y: 0.59 } }
+      - { id: show-s2, type: slide.show, at: { mark: ev-open }, slideId: s2-trust-economy }
+      - { id: pt-s2-tribe, type: slide.point, at: { mark: ev-tribe }, target: { x: 0.20, y: 0.30 } }
+      - { id: pt-s2-city, type: slide.point, at: { mark: ev-city }, target: { x: 0.50, y: 0.30 } }
+      - { id: pt-s2-low, type: slide.point, at: { mark: ev-low }, target: { x: 0.27, y: 0.64 } }
+      - { id: pt-s2-high, type: slide.point, at: { mark: ev-high }, target: { x: 0.73, y: 0.64 } }
 
-  - id: pillars
-    chapter: ကိုယ်ကျင့်တရားနှင့် စည်းကမ်း၏ မဏ္ဍိုင် ၃ ခု
+  - id: morals-ethics-law-board
+    chapter: Law၊ Ethics နဲ့ Morals အလွှာ ၃ ထပ်
     narration: >-
-      [[mark:show-pillars]] ကိုယ်ကျင့်တရားနဲ့ စည်းကမ်းကို နေ့စဉ်ဘဝမှာ လက်တွေ့ထိန်းနိုင်ဖို့ မဏ္ဍိုင် သုံးခု
-      ရှိပါတယ်။ [[mark:pt-p1]] ပထမ၊ အရစ္စတိုတယ် ပြောခဲ့သလို ကောင်းမြတ်မှုဆိုတာ အလေ့အကျင့်ပါ။ ကိစ္စသေးသေးလေးတွေမှာ
-      ရိုးသားအောင် နေ့စဉ်လေ့ကျင့်ထားမှ စမ်းသပ်မှုကြီးလာတဲ့အခါ ခိုင်မြဲနိုင်မှာပါ။ [[mark:pt-p2]] ဒုတိယ၊
-      ဗုဒ္ဓဘာသာရဲ့ သီလအခြေခံအရ လိပ်ပြာလုံတဲ့သူဟာ နောင်တကင်းပြီး စိတ်အေးချမ်းပါတယ်။ စိတ်တည်ငြိမ်မှ
-      သမာဓိနဲ့ ဉာဏ်ပညာ ပွင့်လင်းလာပါတယ်။ [[mark:pt-p3]] တတိယက Rule of 100 Percent ပါ။ ခြွင်းချက်မရှိ
-      ကိုယ့်စည်းမျဉ်းကို အပြတ်ချမှတ်ထားခြင်းက အချိန်တိုင်း စိတ်ထဲမှာ ငြင်းခုံနေရတဲ့ ပင်ပန်းမှုကနေ လွတ်မြောက်စေပါတယ်။
+      [[mark:lm-open]] အခု လူအများစု ရောထွေးတတ်တဲ့ စကားလုံး ၃ လုံးကို Whiteboard ပေါ်မှာ ရှင်းရှင်းလင်းလင်း
+      ခွဲခြားကြည့်ရအောင်ပါ။ Law ခေါ်တဲ့ ဥပဒေ၊ Ethics ခေါ်တဲ့ ကျင့်ဝတ်နဲ့ Morals ခေါ်တဲ့ ကိုယ်ကျင့်တရားပါ။
+      [[mark:lm-law]] ပထမ အလွှာဖြစ်တဲ့ Law ဥပဒေဆိုတာ လူ့အဖွဲ့အစည်းရဲ့ အနိမ့်ဆုံး ကြမ်းပြင်ပါ။ ခိုးရင်၊
+      လူသတ်ရင်၊ စာချုပ်ချိုးဖောက်ရင် ရဲနဲ့ တရားရုံးက ပြင်ပကနေ အတင်းအကျပ် အရေးယူတဲ့ စနစ်ပါ။ ဒါပေမဲ့
+      ဥပဒေ တစ်ခုတည်းနဲ့ ဘဝကို တိုင်းတာရင် အရမ်း အားနည်းပါတယ်။ ဥပဒေအရ ထောင်မကျပေမဲ့ လူတွေရဲ့ ယုံကြည်မှုကို
+      ဖျက်ဆီးနိုင်တဲ့ ကိစ္စတွေ အများကြီး ရှိနေလို့ပါ။
+      [[mark:lm-eth]] ဒုတိယ အလွှာကတော့ Ethics ခေါ်တဲ့ အသက်မွေးဝမ်းကျောင်း ကျင့်ဝတ်ပါ။ ဆရာဝန်တွေက
+      လူနာရဲ့ လျှို့ဝှက်ချက်ကို မပေါက်ကြားစေရဘူး၊ Software အင်ဂျင်နီယာတွေက သုံးစွဲသူရဲ့ Data ကို
+      အလွဲသုံးစား မလုပ်ရဘူး၊ သတင်းထောက်တွေက အချက်အလက် အတည်ပြုပြီးမှ ရေးရမယ် ဆိုတဲ့ အသိုင်းအဝိုင်းအလိုက်
+      သတ်မှတ်ထားတဲ့ စံနှုန်းတွေ ဖြစ်ပါတယ်။
+      [[mark:lm-mor]] တတိယနဲ့ အမြင့်ဆုံး အလွှာကတော့ Morals ခေါ်တဲ့ အတွင်း ကိုယ်ကျင့်တရားပါ။ ဒါက
+      ဥပဒေလည်း မမိနိုင်ဘူး၊ ကုမ္ပဏီကလည်း မသိနိုင်ဘူး၊ ည ၂ နာရီမှာ ကိုယ်တစ်ယောက်တည်း ရှိနေတဲ့အချိန်
+      ကိုယ့်ကိုယ်ကိုယ် ဘယ်လို ထိန်းသိမ်းသလဲ ဆိုတဲ့ အတွင်း အိမ်မြှောင် ဖြစ်ပါတယ်။
+      [[mark:lm-self]] ဘာကြောင့် ဒီတတိယ အလွှာ Self-Enforcement က အရေးကြီးဆုံးလဲ။ ဥပဒေကိုပဲ ကြောက်တဲ့သူက
+      CCTV ပျက်သွားတာနဲ့ ဖောက်ဖျက်တော့မှာပါ။ ကိုယ်တိုင် အတွင်းစိတ်ကနေ စည်းကမ်းထိန်းနိုင်သူကတော့ ဘယ်နေရာ၊
+      ဘယ်နိုင်ငံ၊ ဘယ် Remote အလုပ်မှာပဲ နေနေ ယုံကြည်မှုကို အလိုအလျောက် တည်ဆောက်နိုင်ပါတယ်။
     sources:
-      - {
-          title: "Clayton Christensen — How Will You Measure Your Life? (Harper Business)",
-          url: "https://www.harpercollins.com/products/how-will-you-measure-your-life-clayton-m-christensenjames-allworthkaren-dillon",
-        }
+      - { title: "Law, Ethics, and Morality — Stanford Encyclopedia of Philosophy", url: "https://plato.stanford.edu/entries/morality-definition/" }
     actions:
-      - { id: show-pillars, type: slide.show, at: { mark: show-pillars }, slideId: pillars-1 }
-      - { id: pt-p1, type: slide.point, at: { mark: pt-p1 }, target: { x: 0.194, y: 0.72 } }
-      - { id: pt-p2, type: slide.point, at: { mark: pt-p2 }, target: { x: 0.5, y: 0.72 } }
-      - { id: pt-p3, type: slide.point, at: { mark: pt-p3 }, target: { x: 0.806, y: 0.72 } }
+      - { id: close-s2, type: slide.close, at: { mark: lm-open } }
+      - { id: wb1-open, type: whiteboard.apply, at: { mark: lm-open }, open: true, upsertIds: [b1-title], drawMs: 800 }
+      - { id: wb1-law, type: whiteboard.apply, at: { mark: lm-law }, upsertIds: [b1-law, b1-law-t, b1-law-s], drawMs: 1200 }
+      - { id: wb1-eth, type: whiteboard.apply, at: { mark: lm-eth }, upsertIds: [b1-eth, b1-eth-t, b1-eth-s], drawMs: 1200 }
+      - { id: wb1-mor, type: whiteboard.apply, at: { mark: lm-mor }, upsertIds: [b1-mor, b1-mor-t, b1-mor-s], drawMs: 1400 }
+      - { id: wb1-pt-mor, type: whiteboard.point, at: { mark: lm-self }, target: { assetId: b1-mor } }
 
-  - id: rule100
-    chapter: ၉၉ ရာခိုင်နှုန်း ထောင်ချောက်နှင့် ၁၀၀ ရာခိုင်နှုန်း စံနှုန်း
+  - id: pancasila-operating-system
+    chapter: ငါးပါးသီလကို လက်တွေ့ ယုံကြည်မှု စနစ်အဖြစ် သုံးခြင်း
     narration: >-
-      [[mark:close-slide]] Harvard Business School ပါမောက္ခ Clayton Christensen ရှင်းပြခဲ့တဲ့
-      ၉၉ ရာခိုင်နှုန်းနဲ့ ၁၀၀ ရာခိုင်နှုန်း ကွာခြားချက်ကို whiteboard ပေါ်မှာ ကြည့်ရအောင်။ [[mark:draw-99]]
-      ၉၉ ရာခိုင်နှုန်းပဲ စောင့်ထိန်းမယ်ဆိုရင် ဒီတစ်ခါတည်းပါပဲ ဆိုတဲ့ ခြွင်းချက်တွေ အမြဲပေါ်လာပြီး
-      စိတ်ထဲမှာ အချိန်တိုင်း တွန့်ဆုတ် ငြင်းခုံနေရပါတယ်။ [[mark:draw-100]] ၁၀၀ ရာခိုင်နှုန်း
-      အပြတ်ချမှတ်ထားရင်တော့ စည်းတစ်ကြောင်းတည်း ပြတ်ပြတ်သားသား ရှိနေတဲ့အတွက် စိတ်စွမ်းအင် လုံးဝ
-      မကုန်ဘဲ အေးချမ်းလွတ်လပ်သွားပါတယ်။
+      [[mark:ps-open]] ကျွန်တော်တို့ မြန်မာ့ယဉ်ကျေးမှုမှာ ကလေးဘဝကတည်းက ကြားဖူးနေကျ ငါးပါးသီလကို
+      ဒီနေ့ ဘာသာရေး တရားဟောတဲ့ ပုံစံနဲ့ မဟုတ်ဘဲ၊ လွန်ခဲ့တဲ့ နှစ် ၂,၅၀၀ ကတည်းက ဒီဇိုင်းဆွဲထားတဲ့
+      လက်တွေ့ ယုံကြည်မှု Operating System တစ်ခုအဖြစ် ပြန်ကြည့်ကြည့်ရအောင်ပါ။
+      [[mark:ps-1]] ပထမ စည်းကမ်းက မညှဉ်းဆဲ မဖျက်ဆီးခြင်းပါ။ ခေတ်မီ လုပ်ငန်းခွင်ထဲမှာဆိုရင်
+      ကိုယ် ရာထူးတက်ဖို့ လုပ်ဖော်ကိုင်ဖက်ကို နောက်ကျောဓားထိုး ချောက်ချတာ၊ အနိုင်ကျင့်တာ၊ ဒါမှမဟုတ်
+      သုံးစွဲသူ ဘေးအန္တရာယ်ဖြစ်စေမယ့် ပစ္စည်းအတုကို ရောင်းချတာမျိုး လုံးဝ မလုပ်ခြင်း ဖြစ်ပါတယ်။
+      [[mark:ps-2]] ဒုတိယ စည်းကမ်းက မပေးတာ မယူခြင်းပါ။ ပိုက်ဆံအိတ် နှိုက်မှ ခိုးတာ မဟုတ်ပါဘူး။
+      Client ရဲ့ ငွေကို Invoice ဈေးတင် ဖြတ်စားတာ၊ ကုမ္ပဏီရဲ့ Code နဲ့ Data ကို တိတ်တိတ် ကူးယူရောင်းစားတာ၊
+      အသင်းဖော် ညလုံးပေါက် လုပ်ထားတဲ့ အလုပ်ကို ကိုယ့်နာမည်တပ် Credit ယူတာ၊ အလုပ်ချိန် ၈ နာရီစာ
+      လစာယူပြီး ၂ နာရီပဲ အလုပ်လုပ်တာ အားလုံးဟာ ယုံကြည်မှုကို ခိုးယူနေတာပါပဲ။
+      [[mark:ps-3]] တတိယ စည်းကမ်းက ဆက်ဆံရေး နယ်နိမိတ် စောင့်ထိန်းခြင်းပါ။ မိသားစု သစ္စာကို ထိန်းသိမ်းရုံတင်
+      မကဘဲ၊ လုပ်ငန်းခွင်မှာ ကိုယ့်ရာထူးအာဏာကို အသုံးချပြီး လက်အောက်ဝန်ထမ်း ဒါမှမဟုတ် ကျောင်းသားတွေအပေါ်
+      မလျော်ကန်တဲ့ အမြတ်ထုတ်မှု မလုပ်ခြင်း ဖြစ်ပါတယ်။
+      [[mark:ps-4]] စတုတ္ထ စည်းကမ်းဖြစ်တဲ့ မှန်ကန်စွာ ပြောဆိုခြင်းကတော့ Career တစ်ခုလုံးမှာ တန်ဖိုးအကြီးဆုံးပါ။
+      ကိုယ့်စကားကို တရားဝင် စာချုပ်တစ်ခုလို သဘောထားပါ။ မမီနိုင်တဲ့ Deadline ကို မန်နေဂျာ ကြိုက်အောင်
+      မီပါတယ်လို့ မလိမ်ပါနဲ့။ ကိုယ်ရေးတဲ့ Code မှာ အမှားပါသွားရင် ဖုံးကွယ်မနေဘဲ ချက်ချင်း ဝန်ခံပြီး
+      ဖြေရှင်းပါ။ အလုပ်ရှာတဲ့အခါ CV ထဲမှာ ကိုယ် တကယ် မလုပ်ဖူးတဲ့ အတွေ့အကြုံတွေ ထည့်မလိမ်ပါနဲ့။
+      [[mark:ps-5]] ပဉ္စမ စည်းကမ်းကတော့ သတိလွတ်စေတဲ့ မူးယစ်မှုတွေကို ရှောင်ကြဉ်ခြင်းပါ။ ဘာကြောင့် ဒါက
+      ကျန် ၄ ပါးလုံးရဲ့ အစောင့်အရှောက် ဖြစ်နေတာလဲ။ လူတစ်ယောက် သတိကြည်လင်နေချိန်မှာ ကိုယ့်စည်းကမ်းကို
+      ထိန်းနိုင်ပေမဲ့၊ မူးယစ်နေတဲ့ တစ်ညတည်းမှာ နှစ်ချီ တည်ဆောက်ထားတဲ့ ဘဝနဲ့ ဂုဏ်သိက္ခာကို ဖျက်ဆီးမိတဲ့
+      ဖြစ်ရပ်တွေ အများကြီး ရှိလို့ပါ။
+      [[mark:ps-calm]] ဒီ ၅ ချက်ကို လိုက်နာရင် ရလာတဲ့ အကြီးဆုံး လက်တွေ့ အကျိုးကျေးဇူးက Cognitive Overhead
+      သုည ဖြစ်သွားတာပါ။ လိမ်ထားတဲ့သူက ဖုန်းမြည်တိုင်း လန့်နေရတယ်၊ ဘယ်သူ့ကို ဘယ်ပုံပြင် ပြောထားမိလဲ
+      အမြဲ မှတ်နေရတယ်။ ဘာမှ ဖုံးကွယ်စရာ မရှိသူကတော့ ညတိုင်း အေးအေးဆေးဆေး အိပ်နိုင်ပြီး ဦးနှောက်စွမ်းအင်
+      ၁၀၀ ရာခိုင်နှုန်းလုံးကို တန်ဖိုးဖန်တီးမှုထဲ ထည့်သုံးနိုင်ပါတယ်။
     sources:
-      - {
-          title: "Clayton Christensen — 100% Is Easier Than 98%",
-          url: "https://hbr.org/2010/07/how-will-you-measure-your-life",
-        }
+      - { title: "The Five Precepts (Pañcasīla) — Access to Insight (Pali Canon)", url: "https://www.accesstoinsight.org/ptf/dhamma/sila/pancasila.html" }
     actions:
-      - { id: close-slide, type: slide.close, at: { mark: close-slide } }
-      - id: draw-99
-        type: whiteboard.apply
-        at: { mark: draw-99 }
-        open: true
-        upsertIds: [wb-title, wb-99, wb-99-h, wb-99-1, wb-99-2]
-        drawMs: 1800
-      - id: draw-100
-        type: whiteboard.apply
-        at: { mark: draw-100 }
-        upsertIds: [wb-arr, wb-100, wb-100-h, wb-100-1, wb-100-2]
-        drawMs: 1800
-      - {
-          id: pt-100,
-          type: whiteboard.point,
-          at: { afterAction: draw-100 },
-          target: { assetId: wb-100-2 },
-        }
+      - { id: wb1-close, type: whiteboard.apply, at: { mark: ps-open }, open: false }
+      - { id: show-s4a, type: slide.show, at: { mark: ps-open }, slideId: s4-pancasila-1 }
+      - { id: pt-s4a-1, type: slide.point, at: { mark: ps-1 }, target: { x: 0.20, y: 0.56 } }
+      - { id: pt-s4a-2, type: slide.point, at: { mark: ps-2 }, target: { x: 0.50, y: 0.56 } }
+      - { id: pt-s4a-3, type: slide.point, at: { mark: ps-3 }, target: { x: 0.80, y: 0.56 } }
+      - { id: show-s4b, type: slide.show, at: { mark: ps-4 }, slideId: s4-pancasila-2 }
+      - { id: pt-s4b-4, type: slide.point, at: { mark: ps-4 }, target: { x: 0.28, y: 0.45 } }
+      - { id: pt-s4b-5, type: slide.point, at: { mark: ps-5 }, target: { x: 0.72, y: 0.45 } }
+      - { id: pt-s4b-calm, type: slide.point, at: { mark: ps-calm }, target: { x: 0.50, y: 0.82 } }
 
-  - id: practice
-    chapter: ၁၅ မိနစ် Personal Code of Ethics
+  - id: character-vs-personality-habit
+    chapter: Character Ethic နဲ့ Aristotle ရဲ့ အလေ့အကျင့် သဘောတရား
     narration: >-
-      [[mark:open-nb]] အခု notebook ထဲမှာ ဒီ lesson ရဲ့ အဓိကအချက် သုံးချက်နဲ့ ကိုယ်ပိုင် Integrity Code
-      ရေးဆွဲဖို့ ၁၅ မိနစ် လေ့ကျင့်ခန်းကို ထည့်သွင်းလိုက်ပါမယ်။ [[mark:type-nb]] မှတ်ထားရမယ့် အချက် သုံးချက်က
-      ပထမ၊ ဘယ်သူမှ မကြည့်ချိန် ကိုယ့်ဘာသာ စောင့်ထိန်းတဲ့ Self-Enforcement ကို တည်ဆောက်ပါ။ ဒုတိယ၊
-      ယုံကြည်မှုဟာ ဘဝမှာ အမြင့်ဆုံး အတိုးပွားပေးတဲ့ အရင်းအနှီး ဖြစ်ပါတယ်။ တတိယ၊ အရေးကြီးတဲ့ စည်းမျဉ်းတွေမှာ
-      ခြွင်းချက်မရှိ ၁၀၀ ရာခိုင်နှုန်း စံနှုန်းကို သုံးပါ။ [[mark:sel-ex]] ဒီနေရာမှာ pause လုပ်ပြီး
-      ဘယ်လောက်အကျိုးအမြတ် ရရ လုံးဝမချိုးဖောက်မယ့် ကိုယ်ပိုင် ကိုယ်ကျင့်တရား စည်းမျဉ်း သုံးချက်ကို
-      ချရေးကြည့်ပါ။ ကိုယ်ကျင့်တရား ခိုင်မာလာပြီဆိုရင် နောက် lesson 2.2 မှာ ကိုယ့်စိတ်ကို နောက်ကျိစေတဲ့
-      နီဝရဏတရား ငါးပါးကို ဖယ်ရှားပြီး စိတ်ကြည်လင်မှု အကြည်ဓာတ်ကို ဘယ်လို တည်ဆောက်မလဲ ဆက်လေ့လာကြပါမယ်။
+      [[mark:cp-open]] အခု ခေတ်သစ် အောင်မြင်ရေး စာပေတွေမှာ အရမ်း အရေးကြီးတဲ့ ခွဲခြားမှုတစ်ခုကို ကြည့်ရအောင်ပါ။
+      Character Ethic ခေါ်တဲ့ အတွင်း ကိုယ်ကျင့်တရား အခြေခံနဲ့ Personality Ethic ခေါ်တဲ့ အပေါ်ယံ
+      ဟန်ဆောင်မှု အခြေခံပါ။
+      [[mark:cp-pers]] Personality Ethic ဆိုတာ သစ်ပင်တစ်ပင်ရဲ့ အပေါ်က အရွက်တွေကို ဆေးလှလှ သုတ်ထားတာနဲ့
+      တူပါတယ်။ စကားပြော ချိုသာအောင် လေ့ကျင့်မယ်၊ အစည်းအဝေးမှာ ယုံကြည်မှုရှိဟန် ဆောင်မယ်၊ LinkedIn ပေါ်မှာ
+      ပုံရိပ်ကောင်းအောင် ရေးမယ်။ ဒီနည်းက လူစိမ်းတွေကို ၃ လလောက် အထင်ကြီးအောင် လုပ်ပေးနိုင်ပါတယ်။
+      ဒါပေမဲ့ တကယ် အတူ တွဲလုပ်ကြည့်ပြီး ဖိအားနဲ့ အကျိုးစီးပွား စမ်းသပ်မှု ဝင်လာတဲ့အခါ အောက်မှာ အမြစ်
+      မရှိရင် ချက်ချင်း ပြိုလဲသွားပါတယ်။
+      [[mark:cp-char]] Character Ethic ကတော့ မြေအောက်ထဲ နက်နက် ထိုးဆင်းနေတဲ့ အမြစ်ပါ။ ဘယ်သူမှ ချက်ချင်း
+      မမြင်နိုင်ပေမဲ့ ကတိတည်မှု၊ ရိုးသားမှု၊ တာဝန်ခံမှုနဲ့ တရားမျှတမှုတွေ ဖြစ်ပါတယ်။ မုန်တိုင်းကြီး တိုက်လာတဲ့အခါ
+      အရွက်လှတဲ့ အပင်က လဲသွားပြီး အမြစ်ခိုင်တဲ့ အပင်ပဲ ရပ်တည်ကျန်ရစ်မှာ ဖြစ်ပါတယ်။
+      [[mark:cp-aris]] ဒါဆို Character ကို ဘယ်လို တည်ဆောက်မလဲ။ လွန်ခဲ့တဲ့ နှစ် ၂,၃၀၀ ကျော်က ဂရိအတွေးအခေါ်ပညာရှင်
+      Aristotle က အရမ်း လက်တွေ့ကျတဲ့ အချက်တစ်ခု ထောက်ပြခဲ့ပါတယ်။ ကိုယ်ကျင့်တရားဆိုတာ မွေးရာပါ ပါရမီလည်း
+      မဟုတ်ဘူး၊ စာအုပ်ဖတ်ရုံနဲ့ ရတဲ့ သီအိုရီလည်း မဟုတ်ဘူး — ထပ်ခါထပ်ခါ လုပ်ဆောင်ခြင်းကနေ ဖြစ်လာတဲ့
+      အလေ့အကျင့် Habit ပါတဲ့။
+      [[mark:cp-reps]] ကြွက်သား လေ့ကျင့်သလိုပဲ မြင်ကြည့်ပါ။ နေ့စဉ် ဈေးဝယ်လို့ ပိုအမ်းလာတဲ့ ၁,၀၀၀ ကျပ်ကို
+      ပြန်ပေးတာ၊ ကိုယ် ၅ မိနစ် နောက်ကျရင် ယာဉ်ကြောပိတ်လို့ပါလို့ မလိမ်ဘဲ နောက်ကျသွားလို့ တောင်းပန်ပါတယ်
+      ပြောတာ၊ Code Review မှာ ကိုယ့်အမှားကို ဝန်ခံတာမျိုး အသေးစား လေ့ကျင့်မှုတွေကို အကြိမ် ၁၀၀ လုပ်လာတဲ့အခါ
+      အဲဒါက ကိုယ့်ရဲ့ Identity ဖြစ်လာပါတယ်။
+      [[mark:cp-crisis]] အသေးအမွှားတွေမှာ လိမ်နေပြီး သိန်းရာချီ မက်လုံးကြီး လာမှ ငါ ရိုးသားပြမယ် လို့
+      ထင်တာက Gym တစ်ခါမှ မသွားဘဲ ပေါင် ၂၀၀ ချက်ချင်း မမယ် ပြောသလိုပါပဲ။ နေ့စဉ် အသေးစား ရိုးသားမှုတွေကပဲ
+      တကယ့် စမ်းသပ်မှုကြီး လာတဲ့နေ့မှာ ကိုယ့်ကို မယိုင်လဲအောင် ထိန်းပေးတာပါ။
     sources:
-      - {
-          title: "Life, Learning & Career Mastery Course Outline — Lesson 2.1",
-          url: "https://github.com/channyeintun/next-editor",
-        }
+      - { title: "Nicomachean Ethics, Book II — Virtue as Habit (Aristotle)", url: "https://plato.stanford.edu/entries/aristotle-ethics/" }
+      - { title: "The 7 Habits of Highly Effective People (Stephen R. Covey)", url: "https://www.franklincovey.com/the-7-habits/" }
     actions:
-      - { id: close-wb, type: whiteboard.apply, at: { mark: open-nb }, open: false }
-      - {
-          id: open-nb,
-          type: workspace.openFile,
-          at: { afterAction: close-wb },
-          path: notebook/05-morals-ethics-discipline.md,
-        }
-      - id: type-nb
-        type: editor.type
-        at: { mark: type-nb }
-        target:
-          {
-            file: notebook/05-morals-ethics-discipline.md,
-            after: "## My Personal Integrity Code\n",
-            occurrence: 1,
-          }
-        text: |
+      - { id: show-s5a, type: slide.show, at: { mark: cp-open }, slideId: s5-tree-ethic }
+      - { id: pt-s5a-pers, type: slide.point, at: { mark: cp-pers }, target: { x: 0.72, y: 0.39 } }
+      - { id: pt-s5a-char, type: slide.point, at: { mark: cp-char }, target: { x: 0.72, y: 0.75 } }
+      - { id: show-s5b, type: slide.show, at: { mark: cp-aris }, slideId: s5-aristotle-habit }
+      - { id: pt-s5b-reps, type: slide.point, at: { mark: cp-reps }, target: { x: 0.39, y: 0.42 } }
+      - { id: pt-s5b-crisis, type: slide.point, at: { mark: cp-crisis }, target: { x: 0.85, y: 0.42 } }
 
-          ### 3 Key Takeaways
-          1. Self-enforcement when nobody watches defines real character.
-          2. High trust compounds over decades; one shortcut destroys it in minutes.
-          3. A 100% personal standard saves mental energy and keeps conscience clear.
+  - id: self-discipline-bright-lines
+    chapter: Self-Discipline — Bright-Line စည်းကမ်းနဲ့ ပတ်ဝန်းကျင် ဒီဇိုင်း
+    narration: >-
+      [[mark:sd-open]] အခု လက်တွေ့ အကျဆုံး အပိုင်းဖြစ်တဲ့ Self-Discipline ကိုယ်ပိုင်စည်းကမ်း ထိန်းသိမ်းနည်းကို
+      ကြည့်ကြမယ်။ လူအများစုက စည်းကမ်းဆိုတာ စိတ်ဓာတ်အင်အား Willpower နဲ့ အံကြိတ် တောင့်ခံနေရတာလို့
+      ထင်ကြပါတယ်။ ဒါပေမဲ့ စိတ်ပညာ သုတေသနတွေအရ Willpower ဆိုတာ ဖုန်းဘက်ထရီလိုပဲ တစ်နေကုန် အလုပ်လုပ်ပြီး
+      ည ၉ နာရီ ရောက်ရင် အားကုန်သွားတတ်ပါတယ်။
+      [[mark:sd-98]] ဒါကြောင့် ၉၈ ရာခိုင်နှုန်း စည်းကမ်းတွေက အမြဲ ကျရှုံးပါတယ်။ ဥပမာ ငါ မလိမ်ဘူး၊
+      ဒါပေမဲ့ အရမ်း အရေးကြီးတဲ့ အခြေအနေဆိုရင်တော့ ခြွင်းချက် လုပ်မယ် လို့ ထားမိရင် ဘာဖြစ်မလဲ။ ဖိအားများပြီး
+      ပင်ပန်းနေတိုင်း ကိုယ့်ဦးနှောက်က ဒီတစ်ခါက အရေးကြီးတဲ့ ခြွင်းချက်ပါလို့ ဆင်ခြေပေးပြီး နေ့တိုင်း
+      စိတ်ထဲမှာ ညှိနှိုင်းနေရင်း တဖြည်းဖြည်း လျှောဆင်းသွားပါတယ်။
+      [[mark:sd-100]] ဖြေရှင်းနည်းကတော့ Bright-Line Rule ခေါ်တဲ့ ၁၀၀ ရာခိုင်နှုန်း ပြတ်သားတဲ့ စည်းမျဉ်း
+      ချထားတာပါ။ ၁၀၀ ရာခိုင်နှုန်းက ၉၈ ရာခိုင်နှုန်းထက် ပိုထိန်းရ လွယ်ပါတယ်။ ဘာလို့လဲဆိုတော့
+      ငါ ငွေစာရင်း တစ်ကျပ်မှ မဖျောက်ဘူး၊ ငါ ဖောက်သည်ကို ဘယ်တော့မှ မလိမ်ဘူး လို့ စိတ်ကြည်လင်နေချိန်မှာ
+      တစ်ခါတည်း ဆုံးဖြတ်ပြီးသား ဖြစ်သွားလို့ ဖိအားဝင်လာချိန်မှာ ဦးနှောက်နဲ့ ညှိနှိုင်းစရာ မလိုတော့ပါဘူး။
+      [[mark:sd-env]] ဒုတိယ အင်ဂျင်နီယာ နည်းလမ်းကတော့ Environment Design ပတ်ဝန်းကျင် ဒီဇိုင်းပါ။ ကိုယ့်စိတ်ကို
+      အလွန်အကျွံ ယုံကြည်ပြီး မက်လုံးကြီးတဲ့ အမှောင်ထဲ တမင် ဝင်မစမ်းပါနဲ့။ ငွေကြေး ကိုင်တွယ်ရရင် နှစ်ဦး
+      စစ်ဆေးတဲ့ စနစ် ထားပါ၊ ဝယ်ယူရေး လုပ်ရင် Vendor ၃ ခုရဲ့ ဈေးနှုန်းကို ပွင့်လင်းမြင်သာစွာ မှတ်တမ်းတင်ပါ၊
+      စည်းကမ်းလိုက်နာတဲ့ အသင်းအဖွဲ့နဲ့ လူတွေကို ရွေးပေါင်းပါ။
+      [[mark:sd-sum]] တကယ့် Self-Discipline ဆိုတာ နေ့တိုင်း ကိုယ့်ကိုယ်ကိုယ် အံကြိတ် နှိပ်စက်နေတာ မဟုတ်ပါဘူး။
+      ရှင်းလင်းတဲ့ Bright-Line စည်းကမ်းနဲ့ ပွင့်လင်းတဲ့ ပတ်ဝန်းကျင်ကို ကြိုတည်ဆောက်ထားပြီး၊ မှန်ကန်တဲ့
+      ရွေးချယ်မှုကို အလိုအလျောက် လုပ်မိအောင် စီမံထားခြင်းပဲ ဖြစ်ပါတယ်။
+    sources:
+      - { title: "How Will You Measure Your Life? — 100% vs. 98% Rule (Clayton M. Christensen)", url: "https://hbr.org/2010/07/how-will-you-measure-your-life" }
+    actions:
+      - { id: show-s6, type: slide.show, at: { mark: sd-open }, slideId: s6-bright-lines }
+      - { id: pt-s6-98, type: slide.point, at: { mark: sd-98 }, target: { x: 0.27, y: 0.50 } }
+      - { id: pt-s6-100, type: slide.point, at: { mark: sd-100 }, target: { x: 0.72, y: 0.50 } }
+      - { id: pt-s6-env, type: slide.point, at: { mark: sd-env }, target: { x: 0.72, y: 0.72 } }
+      - { id: pt-s6-sum, type: slide.point, at: { mark: sd-sum }, target: { x: 0.50, y: 0.86 } }
 
-          ### 15-Minute Integrity Exercise (Pause & Fill In)
-          - **Non-Negotiable Rule 1 (Work & Promises):** 
-          - **Non-Negotiable Rule 2 (Honesty & Money):** 
-          - **Non-Negotiable Rule 3 (How I treat people with less power):** 
-          - **One small promise I will keep 100% this week:** 
-        cadence: line-by-line
+  - id: traps-and-quiz-board
+    chapter: ရှောင်ရန် ထောင်ချောက် ၃ ခုနှင့် လက်တွေ့ Quiz
+    narration: >-
+      [[mark:tr-open]] လုပ်ငန်းခွင်ထဲမှာ လူတော်တွေတောင် ကျတတ်တဲ့ စိတ်ဖြေ ဆင်ခြေ ၃ ခုကို သတိထားဖို့
+      လိုပါတယ်။ ပထမက သူများတွေလည်း လုပ်နေတာပဲ ဆိုတဲ့ ဆင်ခြေပါ။ တကယ်တော့ လူများစု မရိုးသားတဲ့ ဈေးကွက်ထဲမှာ
+      ရိုးသားပြီး ယုံကြည်ရတဲ့သူက အရှားပါးဆုံး Premium တန်ဖိုးကို ရရှိတတ်ပါတယ်။
+      [[mark:tr-23]] ဒုတိယက ဒီတစ်ခါလေးပဲ နောက်မလုပ်ဘူး ဆိုတဲ့ ဆင်ခြေပါ။ ပထမ တစ်ခါ ကျော်လိုက်တာနဲ့
+      အတွင်းစိတ်ရဲ့ တံတိုင်း ကျိုးသွားလို့ ဒုတိယအကြိမ်က ၁၀ ဆ ပိုလွယ်သွားပါတယ်။ တတိယက နောက်မှ တိတ်တိတ်
+      ပြန်ပြင်လိုက်မယ် ဆိုတာပါ။ လူတွေက ရိုးသားတဲ့ အမှားကို ခွင့်လွှတ်တတ်ပေမဲ့ ဖုံးကွယ်လိမ်ညာမှုကိုတော့
+      ဘယ်တော့မှ မမေ့ပါဘူး။
+      [[mark:q-open]] အခု လက်တွေ့ Quiz တစ်ခုနဲ့ စမ်းကြည့်ရအောင်ပါ။ မနက်ဖြန် သိန်း ၅၀၀ တန် Client Demo
+      ကြီး ရှိနေချိန်မှာ ကိုယ်က Security Bug တစ်ခု တွေ့လိုက်တယ်။ မန်နေဂျာက ဒီ Bug ကို Demo မှာ မပြောနဲ့၊
+      စာချုပ်ရပြီးမှ နောက်တစ်ပတ် တိတ်တိတ် ပြင်လိုက်မယ် လို့ ပြောလာတယ်။ ကိုယ် ဘာရွေးမလဲ။
+      [[mark:q-ab]] ရွေးချယ်စရာ သုံးခု ရှိပါတယ်။ က — မန်နေဂျာ စိတ်မဆိုးအောင် ငြိမ်ပြီး ဖွက်ပေးလိုက်မယ်။
+      ခ — Group chat ထဲမှာ မန်နေဂျာက လိမ်ခိုင်းနေတယ်လို့ လူသိရှင်ကြား အော်ပြောပြီး သူရဲကောင်း လုပ်မယ်။
+      [[mark:q-c]] ဂ — မန်နေဂျာနဲ့ သီးသန့် တွေ့ပြီး ဒီ Bug ကြောင့် Client Data ပေါက်သွားရင် ကုမ္ပဏီပါ
+      ပျက်နိုင်တဲ့ Risk ကို အချက်အလက်နဲ့ ပြမယ်၊ တစ်နာရီအတွင်း ယာယီကာကွယ်နည်း ဒါမှမဟုတ် Client ကို
+      ပွင့်ပွင့်လင်းလင်း အသိပေးမယ့် ဖြေရှင်းချက် ကမ်းလှမ်းမယ်၊ တကယ် လိမ်ခိုင်းနေရင်တော့ ကိုယ့် Bright-Line
+      စည်းကို ခိုင်ခိုင် ထိန်းမယ်။ ဘယ်အဖြေက အမှန်ဆုံးလဲ။
+      [[mark:q-ans]] အဖြေမှန်က ဂ ပါ။ က ကို ရွေးရင် ခဏတာ အဆင်ပြေပေမဲ့ နောက်ပိုင်း Bug ပေါက်သွားတဲ့အခါ
+      ကိုယ့်ဂုဏ်သိက္ခာပါ ပျက်ပြီး၊ မန်နေဂျာကလည်း ကိုယ့်ကို စည်းကမ်းဖောက်ခိုင်းလို့ ရတဲ့သူလို့ မြင်သွားပါမယ်။
+      ခ ကို ရွေးရင် စိတ်ခံစားချက်နဲ့ ဖြေရှင်းမိပြီး အဖွဲ့တွင်း ဆက်ဆံရေး ပျက်စေပါတယ်။ ဂ ကတော့
+      မလိမ်တဲ့ စည်းကမ်းကို ထိန်းရင်း လက်တွေ့ အဖြေပါ ယူလာပေးတဲ့ ရင့်ကျက်တဲ့ Character Ethic ပဲ ဖြစ်ပါတယ်။
+    sources:
+      - { title: "ACM Code of Ethics and Professional Conduct", url: "https://www.acm.org/code-of-ethics" }
+    actions:
+      - { id: show-s7, type: slide.show, at: { mark: tr-open }, slideId: s7-common-traps }
+      - { id: pt-s7-1, type: slide.point, at: { mark: tr-open }, target: { x: 0.20, y: 0.52 } }
+      - { id: pt-s7-23, type: slide.point, at: { mark: tr-23 }, target: { x: 0.78, y: 0.52 } }
+      - { id: close-s7, type: slide.close, at: { mark: q-open } }
+      - { id: wb2-open, type: whiteboard.apply, at: { mark: q-open }, open: true, clear: true, upsertIds: [q-title], drawMs: 800 }
+      - { id: wb2-ab, type: whiteboard.apply, at: { mark: q-ab }, upsertIds: [q-a, q-a-t, q-b, q-b-t], drawMs: 1400 }
+      - { id: wb2-c, type: whiteboard.apply, at: { mark: q-c }, upsertIds: [q-c, q-c-t], drawMs: 1000 }
+      - { id: wb2-ans, type: whiteboard.apply, at: { mark: q-ans }, upsertIds: [q-ok, q-why], drawMs: 1000 }
+
+  - id: personal-code-practice
+    chapter: အနှစ်ချုပ်နှင့် ၁၅ မိနစ် ကိုယ်ပိုင်စည်းကမ်း လေ့ကျင့်ခန်း
+    narration: >-
+      [[mark:tk-open]] ဒီနေ့ သင်ခန်းစာကနေ အနှစ်ချုပ် ၃ ချက် ယူသွားကြရအောင်ပါ။ ပထမ — ကိုယ်ကျင့်တရားဆိုတာ
+      လူ့အဖွဲ့အစည်းနဲ့ စီးပွားရေးရဲ့ ယုံကြည်မှု အခြေခံအဆောက်အအုံ ဖြစ်ပြီး Transaction Cost ကို လျှော့ချပေးတယ်။
+      [[mark:tk-23]] ဒုတိယ — ငါးပါးသီလကို လက်တွေ့ ယုံကြည်မှု စနစ်အဖြစ် အသုံးချပြီး နေ့စဉ် အသေးစား
+      ကတိတည်မှုတွေနဲ့ Character အမြစ်ကို ခိုင်မာအောင် လေ့ကျင့်ပါ။ တတိယ — Willpower ကို မမှီခိုဘဲ
+      ၁၀၀ ရာခိုင်နှုန်း Bright-Line စည်းကမ်းတွေ ကြိုသတ်မှတ်ထားပါ။
+      [[mark:ex-open]] အခု ၁၅ မိနစ် လက်တွေ့ လေ့ကျင့်ခန်းအတွက် မှတ်စုဖိုင်ကို ဖွင့်ကြည့်ကြမယ်။
+      ဘယ်သူမှ ဘယ်တော့မှ မသိနိုင်ရင်တောင် ငါ ဘယ်တော့မှ မကျော်မယ့် ကိုယ်ပိုင် Bright-Line စည်း ၃ ခုကို
+      တိတိကျကျ ချရေးရမှာ ဖြစ်ပါတယ်။
+      [[mark:ex-type]] ဥပမာအနေနဲ့ မှတ်စုထဲမှာ ရေးပြထားသလို — ပထမ၊ အလုပ်နဲ့ ငွေကြေးမှာ ဘယ်လောက်ပဲ သေးသေး
+      မရိုးသားတဲ့ ကော်မရှင်နဲ့ လိမ်ညာမှု လုံးဝ မလုပ်ဘူး။ ဒုတိယ၊ အမှားဖြစ်ရင် မဖုံးဘဲ ၂၄ နာရီအတွင်း
+      ဖြေရှင်းချက်နဲ့အတူ ပွင့်လင်းစွာ အသိပေးမယ်။ တတိယ၊ မလုပ်နိုင်တဲ့ ကတိကို လူကြိုက်အောင် မပေးဘူး၊
+      ပေးပြီးသား ကတိကိုတော့ အဆုံးထိ တာဝန်ယူမယ်။ ဒီနေ့ပဲ ကိုယ့်ရဲ့ စည်း ၃ ခုကို ချရေးထားပါ။
+      [[mark:tk-bridge]] ကဲ၊ အခု ပြင်ပ လုပ်ရပ်တွေအတွက် ကိုယ်ကျင့်တရား စည်းကမ်း ခိုင်မာသွားပါပြီ။
+      ဒါပေမဲ့ တစ်ခါတလေ အပြင်မှာ ဘာအနှောင့်အယှက်မှ မရှိဘဲနဲ့ စားပွဲမှာ ၃ နာရီ ထိုင်နေတာတောင်
+      အလုပ်တစ်ခုမှ မပြီးဘဲ ကိုယ့်စိတ်ထဲက ရှုပ်ထွေးနောက်ကျိနေတတ်ပါတယ်။ နောက်သင်ခန်းစာ Lesson 2.2 မှာ
+      အဲဒီ အတွင်းစိတ်ကို ပိတ်ပင်နေတဲ့ နီဝရဏတရား ၅ ပါးနဲ့ စိတ်ကြည်လင်မှု တည်ဆောက်နည်းကို ဆက်လေ့လာကြပါမယ်။
+      ကျေးဇူးတင်ပါတယ် ခင်ဗျာ။
+    sources:
+      - { title: "Life, Learning & Career Mastery — Module 2.1 Practice", url: "https://nexteditor.dev" }
+    actions:
+      - { id: wb2-close, type: whiteboard.apply, at: { mark: tk-open }, open: false }
+      - { id: show-s8, type: slide.show, at: { mark: tk-open }, slideId: s8-takeaways }
+      - { id: pt-s8-1, type: slide.point, at: { mark: tk-open }, target: { x: 0.35, y: 0.32 } }
+      - { id: pt-s8-23, type: slide.point, at: { mark: tk-23 }, target: { x: 0.35, y: 0.70 } }
+      - { id: close-s8, type: slide.close, at: { mark: ex-open } }
+      - { id: open-notes, type: workspace.openFile, at: { mark: ex-open }, path: notes.md }
       - id: sel-ex
         type: editor.select
-        at: { mark: sel-ex }
+        at: { mark: ex-open }
         target:
-          {
-            file: notebook/05-morals-ethics-discipline.md,
-            text: "### 15-Minute Integrity Exercise (Pause & Fill In)\n- **Non-Negotiable Rule 1 (Work & Promises):** ",
-            occurrence: 1,
-          }
-      - {
-          id: expect-nb,
-          type: expect.file,
-          at: { afterAction: type-nb },
-          path: notebook/05-morals-ethics-discipline.md,
-          contains: "### 15-Minute Integrity Exercise",
-        }
+          file: notes.md
+          text: "## 4. ၁၅ မိနစ် လက်တွေ့ လေ့ကျင့်ခန်း (My 3 Non-Negotiable Rules)"
+          occurrence: 1
+      - id: type-code
+        type: editor.type
+        at: { mark: ex-type }
+        target:
+          file: notes.md
+          after: "- ဘယ်သူမှ မသိနိုင်ရင်တောင် ငါ ဘယ်တော့မှ မကျော်မယ့် စည်း ၃ ခုကို ချရေးပါ။\n"
+          occurrence: 1
+        text: |
+          1. ငွေကြေးနဲ့ Credit မှာ မရိုးသားတဲ့ ဖြတ်လမ်း လုံးဝ မလိုက်ဘူး။
+          2. အမှားဖြစ်ရင် မဖုံးဘဲ ၂၄ နာရီအတွင်း အဖြေနဲ့အတူ ပွင့်လင်းစွာ ပြောမယ်။
+          3. မလုပ်နိုင်တာကို ကတိမပေးဘူး — ပေးပြီးသား ကတိကို အဆုံးထိ တာဝန်ယူမယ်။
+        cadence: line-by-line
 
 checks:
   - { type: timing.p95Ms, max: 300 }
