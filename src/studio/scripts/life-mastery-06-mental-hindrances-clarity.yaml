@@ -1,271 +1,749 @@
-# Life, Learning & Career Mastery — Lesson 2.2 (Burmese)
-# Module 2: Ethics, Mindset & Inner Peace
-# Topic: Mental Hindrances (နီဝရဏတရား ၅ ပါး) & Clarity (အကြည်ဓာတ်)
-# Anchor books: Sangarava Sutta; Mindfulness in Plain English; Stillness Is the Key
+# Life, Learning & Career Mastery — Lesson 2.2 (06):
+# Mental Hindrances & Mind Clarity (Masterclass Edition)
+#
+# Deep concept lesson teaching:
+#   1) Hook: A smart developer staring at a screen for 3 hours with 18 tabs open,
+#      stung by a teammate's comment, scrolling Telegram/Facebook -> 0 deep work.
+#   2) Origin: 2,500-year-old Pali 5 Hindrances (နီဝရဏတရား ၅ ပါး) and the iconic
+#      5 Water Bowl Similes explaining why the mind loses clarity (အကြည်ဓာတ်).
+#   3) Attention Residue & Deep Work mechanics (multi-step Whiteboard 1): why
+#      a 30-second chat check leaves 15–25 minutes of cognitive drag.
+#   4) Deep animated Water Bowl slides for each of the 5 hindrances:
+#      (1) ကာမစ္ဆန္ဒ = colored dye, (2) ဗျာပါဒ = boiling water,
+#      (3) ထိနမိဒ္ဓ = algae/moss, (4) ဥဒ္ဓစ္စကုက္ကုစ္စ = wind-rippled water,
+#      (5) ဝိစိကိစ္ဆာ = muddy dark water.
+#   5) Exact targeted Reset Protocols + "Name It to Tame It".
+#   6) Worked 3-option Quiz board (harsh PR review + Telegram urge) & 15-min
+#      Mental Noise Diagnostic exercise.
+#
+# Validate with:
+#   bun scripts/studio-director.ts src/studio/scripts/life-mastery-06-mental-hindrances-clarity.yaml
+#   bun scripts/studio-compile-check.ts src/studio/scripts/life-mastery-06-mental-hindrances-clarity.yaml
 schemaVersion: 1
 
 lesson:
   slug: life-mastery-06-mental-hindrances-clarity
-  title: "Life & Career 06: နီဝရဏတရားများနှင့် စိတ်ကြည်လင်မှု"
+  title: "Life Mastery 06: Mental Hindrances & Mind Clarity"
   locale: my-MM
   workspace:
     lessonType: javascript
-    name: Life & Career Mastery
-    entryFilePath: notebook/06-mental-hindrances-clarity.md
+    name: Life, Learning & Career Mastery
+    entryFilePath: notes.md
     sidebarStartsCollapsed: true
     files:
-      README.md: |
-        # ဘဝ၊ အသိပညာနှင့် အသက်မွေးဝမ်းကျောင်းဆိုင်ရာ လက်တွေ့လမ်းညွှန်
+      notes.md: |
+        # Lesson 06: Mental Hindrances & Mind Clarity
 
-        ## Module 2 — Lesson 2.2
-        - **Lesson 2.2**: နီဝရဏတရားများနှင့် စိတ်ကြည်လင်မှု (`notebook/06-mental-hindrances-clarity.md`)
-        - Anchor Texts: *Sangarava Sutta*, *Mindfulness in Plain English*, *Stillness Is the Key*
-      notebook/06-mental-hindrances-clarity.md: |+
-        # Lesson 2.2 — The 5 Mental Hindrances & Clarity
+        ## 1. နီဝရဏတရား ၅ ပါး (5 Water Bowl Similes)
+        1. ကာမစ္ဆန္ဒ (Sensory Craving) — ဆေးဆိုးထားတဲ့ ရေ (အာရုံသစ်၊ Feed၊ Cheap Dopamine လိုက်ရှာ)
+        2. ဗျာပါဒ (Ill-will & Anger) — ဆူပွက်နေတဲ့ ရေ (အငြိုး၊ ဒေါသ၊ ဝေဖန်ခံရမှုကြောင့် ပူလောင်)
+        3. ထိနမိဒ္ဓ (Sloth & Torpor) — ရေညှိဖုံးနေတဲ့ ရေ (ငိုက်မျဉ်း၊ လေးလံ၊ အိပ်ရေးပျက်၊ ရွှေ့ဆိုင်း)
+        4. ဥဒ္ဓစ္စကုက္ကုစ္စ (Restlessness & Worry) — လေတိုက် လှိုင်းထနေတဲ့ ရေ (အတွေးပြေး၊ နောင်တ၊ စိုးရိမ်)
+        5. ဝိစိကိစ္ဆာ (Cynical Doubt) — မှောင်မိုက် နောက်ကျိနေတဲ့ ရေ (ကိုယ့်ကိုယ်ကိုယ် သံသယ၊ မဆုံးဖြတ်နိုင်)
 
-        ## Core Principle
-        > Only a still, clear bowl of water reflects your true face clearly.
-        > — Sangarava Sutta
+        ## 2. Attention Residue & Reset Protocols
+        - Attention Residue — ၃၀ စက္ကန့် Telegram ကြည့်ရုံနဲ့ ဦးနှောက်မှာ ၁၅ မှ ၂၅ မိနစ် အာရုံအကြွင်းအကျန် ကျန်
+        - Name It to Tame It — “ငါ မတော်တာ မဟုတ်၊ အခု ဝင်နေတာ ဥဒ္ဓစ္စ” လို့ နာမည်တပ်လိုက်တာနဲ့ အားလျော့သွား
 
-        ## My Mental Clarity Log
+        ## 3. ၁၅ မိနစ် လက်တွေ့ လေ့ကျင့်ခန်း (Mental Noise Diagnostic)
+        - အာရုံလွင့်တိုင်း Trigger + ဘယ်နီဝရဏလဲ + ဘယ် Reset သုံးမလဲ မှတ်တမ်းတင်ပါ။
+      index.html: |
+        <!doctype html>
+        <html lang="my">
+          <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>Life Mastery 06: Mental Hindrances & Mind Clarity</title>
+            <link rel="stylesheet" href="style.css" />
+          </head>
+          <body>
+            <main class="card">
+              <p class="course">Life, Learning &amp; Career Mastery · Lesson 06</p>
+              <h1>Mental Hindrances &amp; Mind Clarity</h1>
+            </main>
+          </body>
+        </html>
+      style.css: |
+        body {
+          margin: 0;
+          min-height: 100vh;
+          display: grid;
+          place-items: center;
+          font-family: "Noto Sans Myanmar", "Myanmar Sangam MN", "Padauk", system-ui, sans-serif;
+          background: #0f172a;
+          color: #f8fafc;
+        }
+        .card {
+          padding: 2rem 2.5rem;
+          background: #1e293b;
+          border: 2px solid #38bdf8;
+          border-radius: 16px;
+        }
+        .course {
+          margin: 0 0 0.5rem;
+          color: #38bdf8;
+          font-weight: 600;
+        }
+        h1 {
+          margin: 0;
+          line-height: 1.6;
+        }
       package.json: |
         {
-          "name": "life-career-mastery",
+          "name": "life-mastery-06",
           "private": true,
           "version": "1.0.0",
           "scripts": {
             "dev": "echo concept lesson: nothing to run"
           }
         }
+
   slides:
-    - id: bowls-1
+    # Slide 1A: Hook — 3 Hours, 18 Tabs, 0 Deep Work
+    - id: s1-hook-tabs
       contentType: html
-      name: "5 Water-Bowl Metaphors 1/2"
+      name: "Hook: ၃ နာရီ၊ Tab ၁၈ ခု၊ အလုပ် ၀%"
       content: |
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-        <style>
-          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
-          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-          @keyframes rise{0%{transform:translateY(18px);opacity:0}40%{opacity:.9}100%{transform:translateY(-22px);opacity:0}}
-          @keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
-          .in{animation:in .55s ease-out both}
-          .d1{animation-delay:.18s}.d2{animation-delay:.36s}
-          .bub1{animation:rise 1.8s ease-in infinite}
-          .bub2{animation:rise 2.2s ease-in .6s infinite}
-          .swirl{animation:pulse 2.2s ease-in-out infinite}
-          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
-        </style>
-        <defs>
-          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
-          <radialGradient id="g1" cx="0.2" cy="0.2" r="0.8"><stop offset="0" stop-color="#b794f6" stop-opacity="0.14"/><stop offset="1" stop-color="#b794f6" stop-opacity="0"/></radialGradient>
-        </defs>
-        <rect width="1600" height="900" fill="#0b0e14"/>
-        <rect width="1600" height="900" fill="url(#dots)"/>
-        <rect width="1600" height="900" fill="url(#g1)"/>
-        <text x="80" y="84" font-size="22" fill="#b794f6" font-weight="700" letter-spacing="0.16em">MODULE 2 · LESSON 2.2 · SANGARAVA SUTTA</text>
-        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">စိတ်ကို နောက်ကျိစေတဲ့ နီဝရဏတရား ၅ ပါး — ရေဇလုံ ဥပမာ</text>
-        <g class="in">
-          <rect x="85" y="230" width="450" height="545" rx="24" fill="#121824" stroke="#f6c453" stroke-width="2.5"/>
-          <path d="M180 410 Q180 515 310 515 Q440 515 440 410 Z" fill="#2d1e3e" stroke="#f6c453" stroke-width="3"/>
-          <ellipse cx="310" cy="410" rx="130" ry="26" fill="#d53f8c" opacity="0.55" class="swirl"/>
-          <ellipse cx="310" cy="410" rx="80" ry="14" fill="#f6c453" opacity="0.45" class="swirl"/>
-          <text x="310" y="310" font-size="28" text-anchor="middle" fill="#f6c453" font-weight="700">1. ကာမစ္ဆန္ဒ (Craving)</text>
-          <text x="310" y="348" font-size="21" text-anchor="middle" fill="#8a94a8">ဆိုးဆေးရောနေသော ရေ</text>
-          <text x="310" y="605" font-size="23" text-anchor="middle" fill="#edf2f7">အာရုံခံစားမှုနောက် တစ်ခုပြီးတစ်ခု</text>
-          <text x="310" y="645" font-size="23" text-anchor="middle" fill="#cbd5e0">လိုက်နေလို့ စိတ်အရောင်စွန်းနေ</text>
-          <text x="310" y="705" font-size="21" text-anchor="middle" fill="#f6c453">အလုပ်လုပ်ရင်း ဖုန်းခဏခဏ ဖွင့်ချင်</text>
-        </g>
-        <g class="in d1">
-          <rect x="575" y="230" width="450" height="545" rx="24" fill="#121824" stroke="#fc8181" stroke-width="2.5"/>
-          <path d="M670 410 Q670 515 800 515 Q930 515 930 410 Z" fill="#3b181f" stroke="#fc8181" stroke-width="3"/>
-          <ellipse cx="800" cy="410" rx="130" ry="26" fill="#fc8181" opacity="0.45"/>
-          <circle cx="760" cy="400" r="9" fill="#fc8181" class="bub1"/>
-          <circle cx="815" cy="395" r="11" fill="#f6ad55" class="bub2"/>
-          <circle cx="845" cy="404" r="7" fill="#fc8181" class="bub1"/>
-          <text x="800" y="310" font-size="28" text-anchor="middle" fill="#fc8181" font-weight="700">2. ဗျာပါဒ (Ill-Will)</text>
-          <text x="800" y="348" font-size="21" text-anchor="middle" fill="#8a94a8">ပွက်ပွက်ဆူနေသော ရေ</text>
-          <text x="800" y="605" font-size="23" text-anchor="middle" fill="#edf2f7">ဒေါသ၊ မကျေနပ်မှု၊ အငြိုးအတေးကြောင့်</text>
-          <text x="800" y="645" font-size="23" text-anchor="middle" fill="#cbd5e0">ဆုံးဖြတ်ချက် မှားယွင်းစေတယ်</text>
-          <text x="800" y="705" font-size="21" text-anchor="middle" fill="#fc8181">ပူလောင်နေချိန် မှန်ကန်စွာ မမြင်နိုင်</text>
-        </g>
-        <g class="in d2">
-          <rect x="1065" y="230" width="450" height="545" rx="24" fill="#121824" stroke="#68d391" stroke-width="2.5"/>
-          <path d="M1160 410 Q1160 515 1290 515 Q1420 515 1420 410 Z" fill="#182e24" stroke="#68d391" stroke-width="3"/>
-          <ellipse cx="1290" cy="410" rx="130" ry="26" fill="#2f855a" opacity="0.7"/>
-          <ellipse cx="1250" cy="408" rx="45" ry="12" fill="#68d391" opacity="0.5"/>
-          <ellipse cx="1335" cy="412" rx="42" ry="11" fill="#68d391" opacity="0.45"/>
-          <text x="1290" y="310" font-size="28" text-anchor="middle" fill="#68d391" font-weight="700">3. ထိနမိဒ္ဓ (Sloth)</text>
-          <text x="1290" y="348" font-size="21" text-anchor="middle" fill="#8a94a8">ရေညှိဖုံးနေသော ရေ</text>
-          <text x="1290" y="605" font-size="23" text-anchor="middle" fill="#edf2f7">ပျင်းရိငိုက်မျဉ်းမှုနဲ့ အချိန်ဆွဲခြင်းက</text>
-          <text x="1290" y="645" font-size="23" text-anchor="middle" fill="#cbd5e0">စိတ်စွမ်းအင်ကို ဖုံးအုပ်ထားတယ်</text>
-          <text x="1290" y="705" font-size="21" text-anchor="middle" fill="#68d391">လှုပ်ရှားမှုနဲ့ အလင်းရောင် ပြန်လိုအပ်</text>
-        </g>
+          <style>
+            .bg{fill:#0b1120}.title{font:700 46px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 30px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes ping{0%,100%{opacity:.4;transform:scale(.95)}50%{opacity:1;transform:scale(1.06)}}
+            @keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+            .notif{transform-origin:center;animation:ping 1.8s ease-in-out infinite}
+            .cur{animation:blink 1.1s step-end infinite}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="88" class="tag" fill="#38bdf8">LESSON 06 · MODULE 2 · MENTAL HINDRANCES &amp; CLARITY</text>
+          <text x="100" y="150" class="title">စားပွဲမှာ ၃ နာရီ ထိုင်နေပေမဲ့ — ဘာလို့ အလုပ်တစ်ခုမှ မပြီးတာလဲ?</text>
+          <rect x="100" y="210" width="920" height="530" rx="20" fill="#111c34" stroke="#475569" stroke-width="2.5"/>
+          <rect x="100" y="210" width="920" height="58" rx="20" fill="#1e293b"/>
+          <rect x="122" y="224" width="115" height="32" rx="8" fill="#334155"/><text x="179" y="246" text-anchor="middle" class="body" font-size="16">VS Code</text>
+          <rect x="247" y="224" width="115" height="32" rx="8" fill="#7c2d12"/><text x="304" y="246" text-anchor="middle" class="body" font-size="16" fill="#fdba74">PR Review</text>
+          <rect x="372" y="224" width="115" height="32" rx="8" fill="#1e3a8a"/><text x="429" y="246" text-anchor="middle" class="body" font-size="16" fill="#93c5fd">Telegram (9)</text>
+          <rect x="497" y="224" width="115" height="32" rx="8" fill="#312e81"/><text x="554" y="246" text-anchor="middle" class="body" font-size="16" fill="#c4b5fd">Facebook</text>
+          <rect x="622" y="224" width="115" height="32" rx="8" fill="#7f1d1d"/><text x="679" y="246" text-anchor="middle" class="body" font-size="16" fill="#fca5a5">YouTube</text>
+          <rect x="747" y="224" width="130" height="32" rx="8" fill="#334155"/><text x="812" y="246" text-anchor="middle" class="body" font-size="16">+ 13 tabs…</text>
+          <text x="150" y="345" class="h2" fill="#94a3b8">// feature.ts — ၂:၀၀ PM မှ ၅:၀၀ PM</text>
+          <rect x="150" y="385" width="14" height="34" fill="#38bdf8" class="cur"/>
+          <rect x="150" y="455" width="820" height="108" rx="14" fill="#2a1215" stroke="#ef4444" stroke-width="2" class="notif"/>
+          <text x="185" y="498" class="h2" fill="#fca5a5">Teammate Comment: “ဒီ logic က အဆင်မပြေဘူး ပြန်ရေးပါ”</text>
+          <text x="185" y="540" class="body" fill="#fecaca">စိတ်ထဲ ပူလောင် → ခဏ နားမယ်ဆိုပြီး Telegram / Facebook ပွတ် → ၃ နာရီ ကုန်</text>
+          <rect x="150" y="610" width="820" height="82" rx="14" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+          <text x="185" y="660" class="h2" fill="#f87171">ညနေ ၅:၀၀ ရလဒ်: Code ၀ ကြောင်း · စွမ်းအင် ၁၀၀% ကုန်</text>
+          <rect x="1060" y="210" width="440" height="530" rx="22" fill="#171936" stroke="#a78bfa" stroke-width="2.5"/>
+          <text x="1100" y="275" class="tag" fill="#c084fc">THE HIDDEN PROBLEM</text>
+          <text x="1100" y="338" class="h2" fill="#f8fafc">ပြဿနာက ဉာဏ်ရည်</text>
+          <text x="1100" y="382" class="h2" fill="#f8fafc">မဟုတ်ဘူး!</text>
+          <text x="1100" y="455" class="body">အခန်းထဲမှာ တိတ်ဆိတ်နေလည်း</text>
+          <text x="1100" y="500" class="body">ကိုယ့်စိတ်ထဲက ရေကန်က</text>
+          <text x="1100" y="545" class="body" fill="#fde68a">ဆူပွက်၊ နောက်ကျိ၊ လှိုင်းထနေရင်</text>
+          <text x="1100" y="590" class="body" fill="#fde68a">ဘာအလုပ်မှ နက်နက် မလုပ်နိုင်ဘူး</text>
+          <text x="1100" y="675" class="h2" fill="#38bdf8">အကြည်ဓာတ် ပျောက်ဆုံးခြင်း</text>
+          <rect x="100" y="775" width="1400" height="72" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+          <text x="800" y="820" text-anchor="middle" class="h2" fill="#7dd3fc">ပြင်ပ အနှောင့်အယှက် မရှိချိန်မှာတောင် အတွင်းစိတ် အတားအဆီး ၅ မျိုးက ကိုယ့်ကို ပိတ်ဆို့နေတတ်တယ်</text>
         </svg>
-    - id: bowls-2
+
+    # Slide 2: Overview of the 5 Water Bowls (Pali 5 Hindrances)
+    - id: s2-five-bowls-overview
       contentType: html
-      name: "5 Water-Bowl Metaphors 2/2"
+      name: "နီဝရဏတရား ၅ ပါး — ရေခွက် ၅ ခွက် ဥပမာ"
       content: |
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-        <style>
-          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
-          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-          @keyframes wave{0%,100%{transform:translateX(-8px)}50%{transform:translateX(8px)}}
-          @keyframes pulse{0%,100%{opacity:.45}50%{opacity:.95}}
-          .in{animation:in .55s ease-out both}
-          .d1{animation-delay:.2s}
-          .wave{animation:wave 1.5s ease-in-out infinite}
-          .mud{animation:pulse 2.4s ease-in-out infinite}
-          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
-        </style>
-        <defs>
-          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
-          <radialGradient id="g1" cx="0.5" cy="0.2" r="0.8"><stop offset="0" stop-color="#6cb2f5" stop-opacity="0.14"/><stop offset="1" stop-color="#6cb2f5" stop-opacity="0"/></radialGradient>
-        </defs>
-        <rect width="1600" height="900" fill="#0b0e14"/>
-        <rect width="1600" height="900" fill="url(#dots)"/>
-        <rect width="1600" height="900" fill="url(#g1)"/>
-        <text x="80" y="84" font-size="22" fill="#6cb2f5" font-weight="700" letter-spacing="0.16em">MODULE 2 · LESSON 2.2 · SANGARAVA SUTTA</text>
-        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">ကျန် နီဝရဏ ၂ ပါး — စိတ်ပျံ့လွင့်မှုနှင့် ယုံမှားသံသယ</text>
-        <g class="in">
-          <rect x="130" y="235" width="630" height="540" rx="24" fill="#121824" stroke="#6cb2f5" stroke-width="2.5"/>
-          <path d="M295 425 Q295 535 445 535 Q595 535 595 425 Z" fill="#15263d" stroke="#6cb2f5" stroke-width="3"/>
-          <path d="M310 422 Q345 405 380 422 T450 422 T520 422 T580 422" fill="none" stroke="#6cb2f5" stroke-width="4" class="wave"/>
-          <path d="M325 442 Q360 428 395 442 T465 442 T535 442" fill="none" stroke="#4fd1c5" stroke-width="3" opacity="0.7" class="wave"/>
-          <text x="445" y="315" font-size="29" text-anchor="middle" fill="#6cb2f5" font-weight="700">4. ဥဒ္ဓစ္စ ကုက္ကုစ္စ (Restlessness)</text>
-          <text x="445" y="355" font-size="22" text-anchor="middle" fill="#8a94a8">လေတိုက်လို့ လှိုင်းထနေသော ရေ</text>
-          <text x="445" y="615" font-size="24" text-anchor="middle" fill="#edf2f7">အတိတ်အမှားကို နောင်တရ၊ အနာဂတ်ကို ပူပန်</text>
-          <text x="445" y="660" font-size="23" text-anchor="middle" fill="#cbd5e0">လက်ရှိပစ္စုပ္ပန်မှာ စိတ်ငြိမ်အောင် မထားနိုင်</text>
-          <text x="445" y="720" font-size="21" text-anchor="middle" fill="#6cb2f5">Overthinking ကြောင့် စွမ်းအင်အလဟဿ ကုန်</text>
-        </g>
-        <g class="in d1">
-          <rect x="840" y="235" width="630" height="540" rx="24" fill="#121824" stroke="#b794f6" stroke-width="2.5"/>
-          <path d="M1005 425 Q1005 535 1155 535 Q1305 535 1305 425 Z" fill="#1d1829" stroke="#b794f6" stroke-width="3"/>
-          <ellipse cx="1155" cy="425" rx="150" ry="26" fill="#4a3f5c" opacity="0.85" class="mud"/>
-          <text x="1110" y="438" font-size="34" fill="#b794f6" font-weight="800" class="mud">?</text>
-          <text x="1155" y="428" font-size="40" fill="#edf2f7" font-weight="800" class="mud">?</text>
-          <text x="1200" y="440" font-size="32" fill="#b794f6" font-weight="800" class="mud">?</text>
-          <text x="1155" y="315" font-size="29" text-anchor="middle" fill="#b794f6" font-weight="700">5. ဝိစိကိစ္ဆာ (Doubt)</text>
-          <text x="1155" y="355" font-size="22" text-anchor="middle" fill="#8a94a8">အမှောင်ထဲက ရွှံ့နောက်ရေ</text>
-          <text x="1155" y="615" font-size="24" text-anchor="middle" fill="#edf2f7">ငါလုပ်နိုင်ပါ့မလား၊ မှန်ပါ့မလား သံသယများ</text>
-          <text x="1155" y="660" font-size="23" text-anchor="middle" fill="#cbd5e0">Analysis Paralysis ဖြစ်ပြီး ခြေတစ်လှမ်းမှ မလှမ်းနိုင်</text>
-          <text x="1155" y="720" font-size="21" text-anchor="middle" fill="#b794f6">စမ်းသပ်လုပ်ကြည့်မှ ရွှံ့နောက်တွေ ကြည်လာမယ်</text>
-        </g>
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 26px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+            .b{animation:bob 3s ease-in-out infinite}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="86" class="tag" fill="#38bdf8">PART 1 · 2,500-YEAR DIAGNOSTIC MAP · THE 5 HINDRANCES (နီဝရဏ ၅ ပါး)</text>
+          <text x="100" y="144" class="title">ကြည်လင်တဲ့ ရေခွက်ထဲ ကိုယ့်မျက်နှာ မမြင်ရတော့တဲ့ အကြောင်းရင်း ၅ မျိုး</text>
+          <rect x="80" y="210" width="265" height="450" rx="20" fill="#2a1224" stroke="#f472b6" stroke-width="2.5"/>
+          <g class="b"><path d="M135 335 Q212 395 290 335 L278 395 Q212 430 147 395 Z" fill="#db2777" fill-opacity=".75" stroke="#f472b6" stroke-width="3"/><ellipse cx="212" cy="335" rx="78" ry="18" fill="#ec4899" stroke="#f9a8d4" stroke-width="2"/></g>
+          <text x="212" y="265" text-anchor="middle" class="tag" fill="#f472b6">1 · CRAVING</text>
+          <text x="212" y="475" text-anchor="middle" class="h2" fill="#fbcfe8">ကာမစ္ဆန္ဒ</text>
+          <text x="212" y="520" text-anchor="middle" class="body" fill="#f9a8d4">ဆေးဆိုးထားတဲ့ ရေ</text>
+          <text x="212" y="575" text-anchor="middle" class="body">အာရုံသစ်၊ Feed၊</text>
+          <text x="212" y="610" text-anchor="middle" class="body">အပျော်အပါး လိုက်ရှာ</text>
+
+          <rect x="373" y="210" width="265" height="450" rx="20" fill="#2a1215" stroke="#ef4444" stroke-width="2.5"/>
+          <g class="b"><path d="M428 335 Q505 395 583 335 L571 395 Q505 430 440 395 Z" fill="#dc2626" fill-opacity=".8" stroke="#f87171" stroke-width="3"/><ellipse cx="505" cy="335" rx="78" ry="18" fill="#ef4444" stroke="#fca5a5" stroke-width="2"/></g>
+          <text x="505" y="265" text-anchor="middle" class="tag" fill="#f87171">2 · ILL-WILL</text>
+          <text x="505" y="475" text-anchor="middle" class="h2" fill="#fca5a5">ဗျာပါဒ</text>
+          <text x="505" y="520" text-anchor="middle" class="body" fill="#fecaca">ဆူပွက်နေတဲ့ ရေ</text>
+          <text x="505" y="575" text-anchor="middle" class="body">ဒေါသ၊ အငြိုး၊</text>
+          <text x="505" y="610" text-anchor="middle" class="body">ဝေဖန်ခံရလို့ ပူလောင်</text>
+
+          <rect x="666" y="210" width="265" height="450" rx="20" fill="#0d281f" stroke="#22c55e" stroke-width="2.5"/>
+          <g class="b"><path d="M721 335 Q798 395 876 335 L864 395 Q798 430 733 395 Z" fill="#15803d" fill-opacity=".8" stroke="#4ade80" stroke-width="3"/><ellipse cx="798" cy="335" rx="78" ry="18" fill="#166534" stroke="#86efac" stroke-width="2"/></g>
+          <text x="798" y="265" text-anchor="middle" class="tag" fill="#4ade80">3 · SLOTH</text>
+          <text x="798" y="475" text-anchor="middle" class="h2" fill="#86efac">ထိနမိဒ္ဓ</text>
+          <text x="798" y="520" text-anchor="middle" class="body" fill="#bbf7d0">ရေညှိဖုံးနေတဲ့ ရေ</text>
+          <text x="798" y="575" text-anchor="middle" class="body">ငိုက်မျဉ်း၊ လေးလံ၊</text>
+          <text x="798" y="610" text-anchor="middle" class="body">အလုပ် ရွှေ့ဆိုင်း</text>
+
+          <rect x="959" y="210" width="265" height="450" rx="20" fill="#0f213a" stroke="#38bdf8" stroke-width="2.5"/>
+          <g class="b"><path d="M1014 335 Q1091 395 1169 335 L1157 395 Q1091 430 1026 395 Z" fill="#0369a1" fill-opacity=".8" stroke="#38bdf8" stroke-width="3"/><ellipse cx="1091" cy="335" rx="78" ry="18" fill="#0284c7" stroke="#7dd3fc" stroke-width="2"/></g>
+          <text x="1091" y="265" text-anchor="middle" class="tag" fill="#38bdf8">4 · RESTLESS</text>
+          <text x="1091" y="475" text-anchor="middle" class="h2" fill="#7dd3fc">ဥဒ္ဓစ္စကုက္ကုစ္စ</text>
+          <text x="1091" y="520" text-anchor="middle" class="body" fill="#bae6fd">လေတိုက် လှိုင်းထရေ</text>
+          <text x="1091" y="575" text-anchor="middle" class="body">အတွေးပြေး၊ နောင်တ၊</text>
+          <text x="1091" y="610" text-anchor="middle" class="body">အနာဂတ် စိုးရိမ်</text>
+
+          <rect x="1252" y="210" width="268" height="450" rx="20" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2.5"/>
+          <g class="b"><path d="M1308 335 Q1386 395 1464 335 L1452 395 Q1386 430 1320 395 Z" fill="#78350f" fill-opacity=".85" stroke="#fbbf24" stroke-width="3"/><ellipse cx="1386" cy="335" rx="78" ry="18" fill="#451a03" stroke="#fde68a" stroke-width="2"/></g>
+          <text x="1386" y="265" text-anchor="middle" class="tag" fill="#fbbf24">5 · DOUBT</text>
+          <text x="1386" y="475" text-anchor="middle" class="h2" fill="#fde68a">ဝိစိကိစ္ဆာ</text>
+          <text x="1386" y="520" text-anchor="middle" class="body" fill="#fef3c7">မှောင်မိုက် နောက်ကျိရေ</text>
+          <text x="1386" y="575" text-anchor="middle" class="body">သံသယ၊ မယုံကြည်၊</text>
+          <text x="1386" y="610" text-anchor="middle" class="body">မဆုံးဖြတ်နိုင်</text>
+
+          <rect x="80" y="715" width="1440" height="115" rx="18" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+          <text x="800" y="764" text-anchor="middle" class="h2" fill="#e0f2fe">အကြည်ဓာတ် (Mental Clarity) ဆိုတာ ရေခွက် ငြိမ်ပြီး ကြည်လင်နေတဲ့ အခြေအနေပါ</text>
+          <text x="800" y="806" text-anchor="middle" class="body">ဘယ်ရေခွက် ဖြစ်နေလဲ တိတိကျကျ သိမှ မှန်ကန်တဲ့ ဆေးကို ထည့်နိုင်မှာ ဖြစ်ပါတယ်</text>
         </svg>
-    - id: clarity-1
+
+    # Slide 4A: Bowl 1 — Sensory Craving (Colored Dye)
+    - id: s4-bowl-craving
       contentType: html
-      name: "Crystal-Clear Still Water — အကြည်ဓာတ်"
+      name: "ရေခွက် ၁: ကာမစ္ဆန္ဒ — ဆေးဆိုးထားတဲ့ ရေ"
       content: |
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-        <style>
-          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
-          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-          @keyframes glow{0%,100%{opacity:.4;transform:scale(1)}50%{opacity:.9;transform:scale(1.05)}}
-          .in{animation:in .55s ease-out both}
-          .d1{animation-delay:.2s}.d2{animation-delay:.35s}
-          .glow{transform-box:fill-box;transform-origin:center;animation:glow 3s ease-in-out infinite}
-          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
-        </style>
-        <defs>
-          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
-          <radialGradient id="g1" cx="0.3" cy="0.52" r="0.5"><stop offset="0" stop-color="#4fd1c5" stop-opacity="0.22"/><stop offset="1" stop-color="#4fd1c5" stop-opacity="0"/></radialGradient>
-        </defs>
-        <rect width="1600" height="900" fill="#0b0e14"/>
-        <rect width="1600" height="900" fill="url(#dots)"/>
-        <rect width="1600" height="900" fill="url(#g1)"/>
-        <text x="80" y="84" font-size="22" fill="#4fd1c5" font-weight="700" letter-spacing="0.16em">MENTAL CLARITY · အကြည်ဓာတ်</text>
-        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">ရေဇလုံ ငြိမ်သက်ကြည်လင်မှ အမှန်တရားကို ပြတ်ပြတ်သားသား မြင်ရတယ်</text>
-        <g class="in">
-          <circle cx="430" cy="520" r="215" fill="none" stroke="#4fd1c5" stroke-width="2" opacity="0.4" class="glow"/>
-          <path d="M250 475 Q250 615 430 615 Q610 615 610 475 Z" fill="#102a36" stroke="#4fd1c5" stroke-width="3.5"/>
-          <ellipse cx="430" cy="475" rx="180" ry="34" fill="#4fd1c5" opacity="0.32"/>
-          <ellipse cx="430" cy="475" rx="115" ry="18" fill="#edf2f7" opacity="0.25" class="glow"/>
-          <text x="430" y="700" font-size="30" text-anchor="middle" fill="#4fd1c5" font-weight="700">အကြည်ဓာတ် (Stillness &amp; Clarity)</text>
-          <text x="430" y="742" font-size="22" text-anchor="middle" fill="#8a94a8">နီဝရဏ ၅ ပါး ကင်းစင်ချိန် ဉာဏ်အမြင် ကြည်လင်လာ</text>
-        </g>
-        <g class="in d1">
-          <rect x="780" y="250" width="730" height="150" rx="20" fill="#121824" stroke="#f6c453" stroke-width="2.5"/>
-          <text x="820" y="305" font-size="27" fill="#f6c453" font-weight="700">1. Notice &amp; Name (သတိကပ်ပြီး နာမည်တပ်ပါ)</text>
-          <text x="820" y="352" font-size="22" fill="#edf2f7">ငါဒေါသထွက်နေတယ်၊ ငါစိတ်ပျံ့နေတယ်လို့ သိလိုက်တာနဲ့ အရှိန်ကျသွား</text>
-        </g>
-        <g class="in d1">
-          <rect x="780" y="430" width="730" height="150" rx="20" fill="#121824" stroke="#4fd1c5" stroke-width="2.5"/>
-          <text x="820" y="485" font-size="27" fill="#4fd1c5" font-weight="700">2. Don't Fight — Observe (မတွန်းလှန်ဘဲ ကြည့်ပါ)</text>
-          <text x="820" y="532" font-size="22" fill="#edf2f7">ရေနောက်ကို လက်နဲ့မမွှေဘဲ ခဏငြိမ်ထားလိုက်မှ အနည်ထိုင်ပြီး ကြည်လာ</text>
-        </g>
-        <g class="in d2">
-          <rect x="780" y="610" width="730" height="150" rx="20" fill="#121824" stroke="#68d391" stroke-width="2.5"/>
-          <text x="820" y="665" font-size="27" fill="#68d391" font-weight="700">3. Return to One Anchor (အာရုံတစ်ခုတည်း ပြန်ကပ်)</text>
-          <text x="820" y="712" font-size="22" fill="#edf2f7">အသက်ရှူသွင်းရှူထုတ် သုံးကြိမ် သို့မဟုတ် လက်ရှိအလုပ်တစ်ခုဆီ ပြန်လာပါ</text>
-        </g>
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes swirl{0%{transform:translate(0,0) scale(.9);opacity:.7}50%{transform:translate(26px,14px) scale(1.15);opacity:1}100%{transform:translate(0,0) scale(.9);opacity:.7}}
+            @keyframes drip{0%{transform:translateY(-24px);opacity:0}50%{opacity:1}100%{transform:translateY(34px);opacity:0}}
+            .d1{animation:swirl 3s ease-in-out infinite}.d2{animation:swirl 3.6s .8s ease-in-out infinite}
+            .drop{animation:drip 1.9s ease-in infinite}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="86" class="tag" fill="#f472b6">HINDRANCE 1 OF 5 · SENSORY CRAVING (ကာမစ္ဆန္ဒ)</text>
+          <text x="100" y="144" class="title">ရေခွက် ၁ — ဆေးရောင်စုံ ဖျော်ထည့်ထားတဲ့ ရေ (အာရုံသစ် တပ်မက်မှု)</text>
+          <rect x="100" y="210" width="600" height="580" rx="24" fill="#171128" stroke="#f472b6" stroke-width="2.5"/>
+          <circle cx="400" cy="300" r="14" fill="#ec4899" class="drop"/>
+          <circle cx="430" cy="275" r="10" fill="#fbbf24" class="drop"/>
+          <path d="M180 450 Q400 560 620 450 L585 620 Q400 695 215 620 Z" fill="#831843" fill-opacity=".8" stroke="#f472b6" stroke-width="4"/>
+          <ellipse cx="400" cy="450" rx="220" ry="44" fill="#be185d" stroke="#f9a8d4" stroke-width="3"/>
+          <circle cx="340" cy="465" r="32" fill="#f43f5e" fill-opacity=".65" class="d1"/>
+          <circle cx="450" cy="495" r="38" fill="#f59e0b" fill-opacity=".55" class="d2"/>
+          <circle cx="395" cy="545" r="28" fill="#a855f7" fill-opacity=".65" class="d1"/>
+          <text x="400" y="735" text-anchor="middle" class="h2" fill="#fbcfe8">အရောင်တွေ လှပေမဲ့ ကိုယ့်မျက်နှာ မမြင်ရ</text>
+          <rect x="760" y="210" width="740" height="270" rx="20" fill="#111c34" stroke="#ec4899" stroke-width="2.5"/>
+          <text x="800" y="268" class="tag" fill="#f472b6">HOW IT LOOKS IN MODERN WORK</text>
+          <text x="800" y="325" class="body">• အလုပ် ခက်လာတာနဲ့ စားစရာ ရှာ၊ ဖုန်းဖွင့်၊ YouTube သွားကြည့်</text>
+          <text x="800" y="375" class="body">• လုပ်လက်စ Project မပြီးဘဲ Framework အသစ် ထပ်ပြောင်းချင်</text>
+          <text x="800" y="425" class="body" fill="#f9a8d4">• ဦးနှောက်က ပျင်းရိမှုကို မခံနိုင်ဘဲ အရောင်စုံ အာရုံသစ် တောင်းဆိုနေ</text>
+          <rect x="760" y="515" width="740" height="275" rx="20" fill="#0d281f" stroke="#22c55e" stroke-width="2.5"/>
+          <text x="800" y="573" class="tag" fill="#4ade80">TARGETED RESET PROTOCOL</text>
+          <text x="800" y="630" class="body">၁။ ဖုန်းကို တခြားအခန်း ထား — အာရုံသစ် ဝင်ပေါက်ကို ရုပ်ပိုင်းဆိုင်ရာ ပိတ်ပါ</text>
+          <text x="800" y="680" class="body">၂။ “နောက် ၂၅ မိနစ် ပြီးမှ ကြည့်မယ်” လို့ ဆုကို နောက်ဆုတ် (Delay, Don't Fight)</text>
+          <text x="800" y="730" class="body" fill="#86efac">၃။ အလုပ်စတင်ချိန် ပထမ ၁၀ မိနစ်ရဲ့ ပျင်းရိမှုကို ဖြတ်ကျော်နိုင်ရင် စိတ်ဝင်စားမှု ပြန်ဝင်</text>
         </svg>
+
+    # Slide 4B: Bowl 2 — Ill-will & Anger (Boiling Water)
+    - id: s4-bowl-anger
+      contentType: html
+      name: "ရေခွက် ၂: ဗျာပါဒ — ဆူပွက်နေတဲ့ ရေ"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes rise{0%{transform:translateY(28px) scale(.7);opacity:.2}60%{opacity:1}100%{transform:translateY(-45px) scale(1.2);opacity:0}}
+            .b1{animation:rise 1.6s ease-out infinite}.b2{animation:rise 2s .5s ease-out infinite}.b3{animation:rise 1.8s 1s ease-out infinite}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="86" class="tag" fill="#f87171">HINDRANCE 2 OF 5 · ILL-WILL &amp; ANGER (ဗျာပါဒ)</text>
+          <text x="100" y="144" class="title">ရေခွက် ၂ — မီးပေါ်တင်ထားလို့ ဆူပွက်နေတဲ့ ရေ (ဒေါသနဲ့ အငြိုး)</text>
+          <rect x="100" y="210" width="600" height="580" rx="24" fill="#230e10" stroke="#ef4444" stroke-width="2.5"/>
+          <circle cx="325" cy="400" r="14" fill="none" stroke="#fca5a5" stroke-width="3" class="b1"/>
+          <circle cx="400" cy="380" r="18" fill="none" stroke="#fde68a" stroke-width="3" class="b2"/>
+          <circle cx="475" cy="410" r="12" fill="none" stroke="#fca5a5" stroke-width="3" class="b3"/>
+          <path d="M180 450 Q400 560 620 450 L585 610 Q400 685 215 610 Z" fill="#991b1b" fill-opacity=".88" stroke="#f87171" stroke-width="4"/>
+          <ellipse cx="400" cy="450" rx="220" ry="44" fill="#dc2626" stroke="#fca5a5" stroke-width="3"/>
+          <path d="M270 675 Q310 635 350 675 Q400 625 450 675 Q490 635 530 675" fill="none" stroke="#f97316" stroke-width="7" stroke-linecap="round"/>
+          <text x="400" y="740" text-anchor="middle" class="h2" fill="#fca5a5">ပွက်နေတဲ့ ရေထဲ ငုံ့ကြည့်ရင် အပူပဲ ဟပ်မယ်</text>
+          <rect x="760" y="210" width="740" height="270" rx="20" fill="#111c34" stroke="#ef4444" stroke-width="2.5"/>
+          <text x="800" y="268" class="tag" fill="#f87171">HOW IT LOOKS IN MODERN WORK</text>
+          <text x="800" y="325" class="body">• Teammate ရဲ့ Code Review ကြမ်းလို့ တစ်နေကုန် စိတ်ထဲ ပြန်တွေးပြီး ပူလောင်</text>
+          <text x="800" y="375" class="body">• Boss မမျှတဘူး၊ Bug မတွေ့ဘူးဆိုပြီး ကိုယ့်ကိုယ်ကိုယ်ပါ ပြန်မုန်းတီး</text>
+          <text x="800" y="425" class="body" fill="#fca5a5">• ဒေါသဝင်ချိန်မှာ Prefrontal Cortex ပိတ်သွားလို့ တွေးခေါ်မှု စွမ်းရည် ထက်ဝက်ကျ</text>
+          <rect x="760" y="515" width="740" height="275" rx="20" fill="#0d281f" stroke="#22c55e" stroke-width="2.5"/>
+          <text x="800" y="573" class="tag" fill="#4ade80">TARGETED RESET PROTOCOL</text>
+          <text x="800" y="630" class="body">၁။ မီးဖိုပေါ်က ချ — စခရင်ရှေ့က ထပြီး ၃ မိနစ် ရေသောက်၊ မျက်နှာသစ်ပါ</text>
+          <text x="800" y="680" class="body">၂။ “သူ့ဝေဖန်ချက် = ငါ့လူပုဂ္ဂိုလ် မဟုတ်၊ Code ရဲ့ အချက်အလက်” လို့ ခွဲထုတ်ပါ</text>
+          <text x="800" y="730" class="body" fill="#86efac">၃။ ဒေါသထွက်နေချိန် Chat / Email ဘယ်တော့မှ မပို့နဲ့ — အေးသွားမှ ပြန်စာရေးပါ</text>
+        </svg>
+
+    # Slide 5A: Bowl 3 — Sloth & Torpor (Moss/Algae)
+    - id: s5-bowl-sloth
+      contentType: html
+      name: "ရေခွက် ၃: ထိနမိဒ္ဓ — ရေညှိဖုံးနေတဲ့ ရေ"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes creep{0%,100%{transform:scaleX(1)}50%{transform:scaleX(1.06)}}
+            .moss{transform-origin:400px 450px;animation:creep 3.4s ease-in-out infinite}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="86" class="tag" fill="#4ade80">HINDRANCE 3 OF 5 · SLOTH &amp; TORPOR (ထိနမိဒ္ဓ)</text>
+          <text x="100" y="144" class="title">ရေခွက် ၃ — ရေညှိတွေ အထပ်လိုက် ဖုံးနေတဲ့ ရေ (ထိုင်းမှိုင်း လေးလံမှု)</text>
+          <rect x="100" y="210" width="600" height="580" rx="24" fill="#0c1f17" stroke="#22c55e" stroke-width="2.5"/>
+          <path d="M180 450 Q400 560 620 450 L585 620 Q400 695 215 620 Z" fill="#14532d" fill-opacity=".85" stroke="#4ade80" stroke-width="4"/>
+          <ellipse cx="400" cy="450" rx="220" ry="44" fill="#166534" stroke="#86efac" stroke-width="3"/>
+          <g class="moss">
+            <ellipse cx="320" cy="445" rx="75" ry="22" fill="#4d7c0f" stroke="#a3e635" stroke-width="2"/>
+            <ellipse cx="445" cy="458" rx="95" ry="24" fill="#3f6212" stroke="#84cc16" stroke-width="2"/>
+            <ellipse cx="385" cy="432" rx="65" ry="18" fill="#65a30d"/>
+          </g>
+          <text x="400" y="735" text-anchor="middle" class="h2" fill="#86efac">ရေက ငြိမ်နေပေမဲ့ ရေညှိပိတ်နေလို့ မမြင်ရ</text>
+          <rect x="760" y="210" width="740" height="270" rx="20" fill="#111c34" stroke="#22c55e" stroke-width="2.5"/>
+          <text x="800" y="268" class="tag" fill="#4ade80">HOW IT LOOKS IN MODERN WORK</text>
+          <text x="800" y="325" class="body">• ည ၂ နာရီထိ ဖုန်းကြည့်ပြီး နေ့လယ်မှာ ခေါင်းလေး၊ မျက်ခွံလေး၊ စာဖတ်မဝင်</text>
+          <text x="800" y="375" class="body">• ထမင်းများများ စားပြီး အိပ်ရာပေါ် လှဲရင်း “ခဏနေမှ လုပ်မယ်” ရွှေ့ဆိုင်း</text>
+          <text x="800" y="425" class="body" fill="#86efac">• စိတ်ဓာတ်မကောင်းတာ မဟုတ် — ရုပ်ပိုင်း စွမ်းအင်နဲ့ အိပ်ရေး ပျက်နေတာ များ</text>
+          <rect x="760" y="515" width="740" height="275" rx="20" fill="#0f213a" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="800" y="573" class="tag" fill="#38bdf8">TARGETED RESET PROTOCOL</text>
+          <text x="800" y="630" class="body">၁။ ထိုင်မနေနဲ့ — ၅ မိနစ် အပြင်ထွက် လမ်းလျှောက်၊ နေရောင်ခံ၊ ရေအေးသောက်</text>
+          <text x="800" y="680" class="body">၂။ တကယ် အိပ်ရေးပျက်နေရင် ၂၀ မိနစ် Power Nap ယူ (၂ နာရီ ငိုက်နေတာထက် သာ)</text>
+          <text x="800" y="730" class="body" fill="#7dd3fc">၃။ ည ၇ နာရီခွဲ – ၈ နာရီ အိပ်ချိန်ကို အလုပ်စွမ်းရည်ရဲ့ အခြေခံအဖြစ် ကာကွယ်ပါ</text>
+        </svg>
+
+    # Slide 5B: Bowl 4 — Restlessness & Worry (Wind-Rippled Water)
+    - id: s5-bowl-restless
+      contentType: html
+      name: "ရေခွက် ၄: ဥဒ္ဓစ္စကုက္ကုစ္စ — လေတိုက် လှိုင်းထနေတဲ့ ရေ"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes wave{0%,100%{transform:translateX(-14px)}50%{transform:translateX(14px)}}
+            @keyframes wind{0%{stroke-dashoffset:80}100%{stroke-dashoffset:0}}
+            .w{animation:wave 1.5s ease-in-out infinite}
+            .air{stroke-dasharray:40 20;animation:wind 1.4s linear infinite}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="86" class="tag" fill="#38bdf8">HINDRANCE 4 OF 5 · RESTLESSNESS &amp; WORRY (ဥဒ္ဓစ္စကုက္ကုစ္စ)</text>
+          <text x="100" y="144" class="title">ရေခွက် ၄ — လေပြင်းတိုက်လို့ လှိုင်းထနေတဲ့ ရေ (ပျံ့လွင့်မှုနဲ့ နောင်တ)</text>
+          <rect x="100" y="210" width="600" height="580" rx="24" fill="#0b1a30" stroke="#38bdf8" stroke-width="2.5"/>
+          <path d="M160 320 Q300 295 440 320 T620 315" fill="none" stroke="#7dd3fc" stroke-width="4" class="air"/>
+          <path d="M190 365 Q330 345 470 365 T610 360" fill="none" stroke="#38bdf8" stroke-width="4" class="air"/>
+          <path d="M180 460 Q400 565 620 460 L585 620 Q400 695 215 620 Z" fill="#075985" fill-opacity=".85" stroke="#38bdf8" stroke-width="4"/>
+          <g class="w">
+            <path d="M195 455 Q245 420 295 455 T395 455 T495 455 T605 455" fill="none" stroke="#bae6fd" stroke-width="6" stroke-linecap="round"/>
+            <path d="M225 495 Q275 465 325 495 T425 495 T525 495" fill="none" stroke="#7dd3fc" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <text x="400" y="735" text-anchor="middle" class="h2" fill="#7dd3fc">ရေကြည်နေလည်း လှိုင်းထနေရင် ပုံရိပ် ပျက်တယ်</text>
+          <rect x="760" y="210" width="740" height="270" rx="20" fill="#111c34" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="800" y="268" class="tag" fill="#38bdf8">HOW IT LOOKS IN MODERN WORK</text>
+          <text x="800" y="325" class="body">• ဥဒ္ဓစ္စ (Restlessness): အတွေးက တစ်စက္ကန့်မငြိမ်ဘဲ အလုပ် ၅ ခုကြား ခုန်နေ</text>
+          <text x="800" y="375" class="body">• ကုက္ကုစ္စ (Worry/Remorse): မနေ့က အမှား နောင်တရ၊ နောက်လ စရိတ် စိုးရိမ်</text>
+          <text x="800" y="425" class="body" fill="#7dd3fc">• AI ခေတ် ငါ ကျန်ခဲ့မလား ဆိုတဲ့ FOMO က စိတ်ကို အဆက်မပြတ် လှိုင်းထစေ</text>
+          <rect x="760" y="515" width="740" height="275" rx="20" fill="#0d281f" stroke="#22c55e" stroke-width="2.5"/>
+          <text x="800" y="573" class="tag" fill="#4ade80">TARGETED RESET PROTOCOL</text>
+          <text x="800" y="630" class="body">၁။ ၂ မိနစ် Paper Brain-Dump: ခေါင်းထဲက စိုးရိမ်မှုအကုန် စက္ကူပေါ် ချရေးထုတ်ပါ</text>
+          <text x="800" y="680" class="body">၂။ အသက် ရှည်ရှည် ရှူထုတ် (၄ စက္ကန့် ရှူသွင်း၊ ၆ စက္ကန့် ဖြည်းဖြည်း ရှူထုတ်) ၅ ကြိမ်</text>
+          <text x="800" y="730" class="body" fill="#86efac">၃။ ဒီ ၁ နာရီအတွက် အလုပ် ၁ ခုတည်းကိုပဲ စက္ကူပေါ် ဝိုင်းပြပြီး ကျန်တာ ခဏ ပိတ်ထား</text>
+        </svg>
+
+    # Slide 6A: Bowl 5 — Cynical Doubt (Muddy Dark Water)
+    - id: s6-bowl-doubt
+      contentType: html
+      name: "ရေခွက် ၅: ဝိစိကိစ္ဆာ — မှောင်မိုက် နောက်ကျိနေတဲ့ ရေ"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes fog{0%,100%{opacity:.55;transform:translateX(-10px)}50%{opacity:.95;transform:translateX(10px)}}
+            .m{animation:fog 3s ease-in-out infinite}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="86" class="tag" fill="#fbbf24">HINDRANCE 5 OF 5 · CYNICAL DOUBT (ဝိစိကိစ္ဆာ)</text>
+          <text x="100" y="144" class="title">ရေခွက် ၅ — အမှောင်ခန်းထဲက ရွှံ့နောက်နေတဲ့ ရေ (သံသယနဲ့ မဆုံးဖြတ်နိုင်မှု)</text>
+          <rect x="100" y="210" width="600" height="580" rx="24" fill="#1a1309" stroke="#f59e0b" stroke-width="2.5"/>
+          <path d="M180 450 Q400 560 620 450 L585 620 Q400 695 215 620 Z" fill="#451a03" stroke="#d97706" stroke-width="4"/>
+          <ellipse cx="400" cy="450" rx="220" ry="44" fill="#291406" stroke="#fbbf24" stroke-width="3"/>
+          <g class="m">
+            <ellipse cx="345" cy="520" rx="85" ry="28" fill="#78350f" fill-opacity=".8"/>
+            <ellipse cx="455" cy="560" rx="95" ry="26" fill="#92400e" fill-opacity=".75"/>
+            <text x="400" y="405" text-anchor="middle" font-size="76" font-weight="800" fill="#fbbf24">? ? ?</text>
+          </g>
+          <text x="400" y="735" text-anchor="middle" class="h2" fill="#fde68a">ဘာမှ မမြင်ရလို့ ခြေတစ်လှမ်းမှ မစနိုင်</text>
+          <rect x="760" y="210" width="740" height="270" rx="20" fill="#111c34" stroke="#f59e0b" stroke-width="2.5"/>
+          <text x="800" y="268" class="tag" fill="#fbbf24">HOW IT LOOKS IN MODERN WORK</text>
+          <text x="800" y="325" class="body">• “ငါ တကယ်ရော တတ်နိုင်ပါ့မလား၊ ဒီလမ်း ရွေးတာ မှားနေရင် ဘယ်လိုလုပ်မလဲ”</text>
+          <text x="800" y="375" class="body">• Analysis Paralysis: Tutorial ၁၀ ခု နှိုင်းယှဉ်နေရင်း တစ်ခုမှ မစဖြစ်</text>
+          <text x="800" y="425" class="body" fill="#fde68a">• ဝေဖန်ပိုင်းခြားတဲ့ သိချင်စိတ် မဟုတ်ဘဲ၊ အလုပ်မစအောင် ဆွဲထားတဲ့ သံသယ</text>
+          <rect x="760" y="515" width="740" height="275" rx="20" fill="#0d281f" stroke="#22c55e" stroke-width="2.5"/>
+          <text x="800" y="573" class="tag" fill="#4ade80">TARGETED RESET PROTOCOL</text>
+          <text x="800" y="630" class="body">၁။ ကြီးကြီးမားမား ဆုံးဖြတ်မနေနဲ့ — ၁၀ မိနစ်စာ စမ်းသပ်မှု (Tiny Experiment) စပါ</text>
+          <text x="800" y="680" class="body">၂။ “ပြီးပြည့်စုံမှ စမယ်” အစား “ပထမ ကြမ်းကြမ်း ဗားရှင်း ၁ ခု ထွက်အောင် ရေးမယ်”</text>
+          <text x="800" y="730" class="body" fill="#86efac">၃။ လက်တွေ့ စလုပ်လိုက်မှ ရွှံ့တွေ အောက်ကျပြီး အမြင် ပြန်ကြည်လာတယ်</text>
+        </svg>
+
+    # Slide 6B: 5-to-5 Reset Cheatsheet Matrix
+    - id: s6-reset-protocols
+      contentType: html
+      name: "နီဝရဏ ၅ ပါးအတွက် တိကျတဲ့ Reset Protocol ဇယား"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 26px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes fadeIn{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:translateX(0)}}
+            .r1{animation:fadeIn .4s ease-out both}.r2{animation:fadeIn .4s .1s ease-out both}
+            .r3{animation:fadeIn .4s .2s ease-out both}.r4{animation:fadeIn .4s .3s ease-out both}.r5{animation:fadeIn .4s .4s ease-out both}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="84" class="tag" fill="#4ade80">MASTER DIAGNOSTIC TABLE · MATCH THE HINDRANCE TO THE RESET</text>
+          <text x="100" y="140" class="title">ရောဂါနဲ့ ဆေး တည့်အောင် ပေးပါ — ၅ မိနစ် Reset Protocol ဇယား</text>
+          <g class="r1"><rect x="100" y="195" width="1400" height="110" rx="16" fill="#2a1224" stroke="#f472b6" stroke-width="2"/><text x="140" y="258" class="h2" fill="#f9a8d4">၁။ ကာမစ္ဆန္ဒ (ဆေးဆိုးရေ)</text><text x="580" y="258" class="body">→ ဖုန်း တခြားအခန်း ထား၊ Tab ၁ ခုတည်း ဖွင့်၊ ဆုကို ၂၅ မိနစ် နောက်ဆုတ်</text></g>
+          <g class="r2"><rect x="100" y="325" width="1400" height="110" rx="16" fill="#2a1215" stroke="#ef4444" stroke-width="2"/><text x="140" y="388" class="h2" fill="#fca5a5">၂။ ဗျာပါဒ (ဆူပွက်ရေ)</text><text x="580" y="388" class="body">→ ၃ မိနစ် ထလျှောက် ရေသောက်၊ လူနဲ့ အချက်အလက် ခွဲမြင်၊ ပူနေချိန် Reply မပို့</text></g>
+          <g class="r3"><rect x="100" y="455" width="1400" height="110" rx="16" fill="#0d281f" stroke="#22c55e" stroke-width="2"/><text x="140" y="518" class="h2" fill="#86efac">၃။ ထိနမိဒ္ဓ (ရေညှိရေ)</text><text x="580" y="518" class="body">→ ၅ မိနစ် လမ်းလျှောက် နေရောင်ခံ၊ လိုအပ်ရင် ၂၀ မိနစ် Power Nap ယူ</text></g>
+          <g class="r4"><rect x="100" y="585" width="1400" height="110" rx="16" fill="#0f213a" stroke="#38bdf8" stroke-width="2"/><text x="140" y="648" class="h2" fill="#7dd3fc">၄။ ဥဒ္ဓစ္စကုက္ကုစ္စ (လှိုင်းထရေ)</text><text x="580" y="648" class="body">→ ၂ မိနစ် Paper Brain-Dump ချရေး၊ အသက် ရှည်ရှည် ရှူထုတ်၊ အလုပ် ၁ ခု ရွေး</text></g>
+          <g class="r5"><rect x="100" y="715" width="1400" height="110" rx="16" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2"/><text x="140" y="778" class="h2" fill="#fde68a">၅။ ဝိစိကိစ္ဆာ (ရွှံ့နောက်ရေ)</text><text x="580" y="778" class="body">→ ၁၀ မိနစ် Tiny Experiment စလုပ် — ပြီးပြည့်စုံမှု မရှာဘဲ ပထမ ခြေလှမ်း စ</text></g>
+        </svg>
+
+    # Slide 7: Name It to Tame It 3-Step Loop
+    - id: s7-name-to-tame
+      contentType: html
+      name: "နာမည်တပ်လိုက်တာနဲ့ ထိန်းချုပ်နိုင်ပြီ (Name It to Tame It)"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 30px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes flow{to{stroke-dashoffset:-36}}
+            .arr{stroke-dasharray:10 8;animation:flow 1.2s linear infinite}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="86" class="tag" fill="#a78bfa">THE METACOGNITION SWITCH · NAME IT TO TAME IT</text>
+          <text x="100" y="144" class="title">အတွင်းရန်သူကို နာမည်တပ်လိုက်တာနဲ့ သူ့အာဏာ ထက်ဝက် လျော့သွားတယ်</text>
+          <rect x="100" y="235" width="400" height="390" rx="22" fill="#0f213a" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="300" y="298" text-anchor="middle" class="tag" fill="#38bdf8">STEP 1 · CATCH</text>
+          <text x="300" y="360" text-anchor="middle" class="h2" fill="#f8fafc">သတိထားမိခြင်း</text>
+          <text x="300" y="435" text-anchor="middle" class="body">Tab ပြောင်းတော့မယ့်</text>
+          <text x="300" y="478" text-anchor="middle" class="body">စက္ကန့်ပိုင်းမှာ “ဟေး ခဏ”</text>
+          <text x="300" y="521" text-anchor="middle" class="body" fill="#7dd3fc">လို့ ရပ်ကြည့်လိုက်ပါ</text>
+          <line x1="500" y1="430" x2="600" y2="430" stroke="#fbbf24" stroke-width="6" class="arr"/>
+          <rect x="600" y="235" width="400" height="390" rx="22" fill="#1e1b4b" stroke="#a78bfa" stroke-width="2.5"/>
+          <text x="800" y="298" text-anchor="middle" class="tag" fill="#c084fc">STEP 2 · LABEL</text>
+          <text x="800" y="360" text-anchor="middle" class="h2" fill="#f8fafc">ရေခွက် နာမည်တပ်</text>
+          <text x="800" y="435" text-anchor="middle" class="body">“ငါ မတော်ဘူး” အစား</text>
+          <text x="800" y="478" text-anchor="middle" class="body">“အခု ဝင်နေတာ</text>
+          <text x="800" y="521" text-anchor="middle" class="body" fill="#ddd6fe">ဥဒ္ဓစ္စ လှိုင်းထနေတာပဲ”</text>
+          <line x1="1000" y1="430" x2="1100" y2="430" stroke="#fbbf24" stroke-width="6" class="arr"/>
+          <rect x="1100" y="235" width="400" height="390" rx="22" fill="#0d281f" stroke="#22c55e" stroke-width="3"/>
+          <text x="1300" y="298" text-anchor="middle" class="tag" fill="#4ade80">STEP 3 · RESET</text>
+          <text x="1300" y="360" text-anchor="middle" class="h2" fill="#86efac">တိကျတဲ့ Reset သုံး</text>
+          <text x="1300" y="435" text-anchor="middle" class="body">ကိုယ်နဲ့ စိတ်ခံစားချက်ကို</text>
+          <text x="1300" y="478" text-anchor="middle" class="body">ခွဲမြင်ပြီး ၃ မိနစ် Reset နဲ့</text>
+          <text x="1300" y="521" text-anchor="middle" class="body" fill="#86efac">အကြည်ဓာတ် ပြန်ယူ</text>
+          <rect x="100" y="690" width="1400" height="125" rx="18" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+          <text x="800" y="742" text-anchor="middle" class="h2" fill="#fde68a">မှားတတ်တဲ့ အချက်: ရေညှိဖုံးနေတာကို ကော်ဖီ ၃ ခွက်သောက်ပြီး ဥဒ္ဓစ္စ လှိုင်းထအောင် လုပ်မိတတ်တယ်</text>
+          <text x="800" y="786" text-anchor="middle" class="body">နာမည်တပ်တတ်မှ ရေခွက် ၁ ခုကို ရှင်းရင်း နောက်ရေခွက် ၁ ခုထဲ မရောက်သွားမှာ ဖြစ်ပါတယ်</text>
+        </svg>
+
+    # Slide 8: Takeaways & Bridge to Lesson 2.3
+    - id: s8-takeaways
+      contentType: html
+      name: "အနှစ်ချုပ် ၃ ချက်နှင့် Lesson 2.3 သို့ ချိတ်ဆက်မှု"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes glow{0%,100%{stroke-opacity:.6}50%{stroke-opacity:1}}
+            .nxt{animation:glow 2.2s ease-in-out infinite}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="86" class="tag" fill="#4ade80">KEY TAKEAWAYS · LESSON 06 COMPLETE</text>
+          <text x="100" y="144" class="title">စိတ်ကြည်လင်မှု (အကြည်ဓာတ်) အတွက် အနှစ်ချုပ် ၃ ချက်</text>
+          <rect x="100" y="215" width="1400" height="145" rx="18" fill="#0f213a" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="145" y="275" class="h2" fill="#38bdf8">၁။ Attention Residue is Real</text>
+          <text x="145" y="325" class="body">၃၀ စက္ကန့် Telegram စစ်ရုံနဲ့ ဦးနှောက်မှာ ၁၅ မှ ၂၅ မိနစ် အာရုံအကြွင်းအကျန် ကျန်လို့ Tab ၁ ခုတည်း ကာကွယ်ပါ။</text>
+          <rect x="100" y="390" width="1400" height="145" rx="18" fill="#0d281f" stroke="#22c55e" stroke-width="2.5"/>
+          <text x="145" y="450" class="h2" fill="#4ade80">၂။ Diagnose the Exact Water Bowl</text>
+          <text x="145" y="500" class="body">ဆေးဆိုး၊ ဆူပွက်၊ ရေညှိ၊ လှိုင်းထ၊ ရွှံ့နောက် — ဘယ်နီဝရဏ ဝင်နေလဲ နာမည်တပ်လိုက်တာနဲ့ ကိုယ့်ကိုယ်ကိုယ် အပြစ်တင်မှု ရပ်သွားတယ်။</text>
+          <rect x="100" y="565" width="1400" height="145" rx="18" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2.5"/>
+          <text x="145" y="625" class="h2" fill="#fbbf24">၃။ Apply the Targeted 3-Minute Reset</text>
+          <text x="145" y="675" class="body">အတင်း အံကြိတ်မနေဘဲ နီဝရဏအလိုက် ရုပ်ပိုင်းနဲ့ စိတ်ပိုင်း Reset ကို ၃ မိနစ် လုပ်ပြီး Deep Work ပြန်စပါ။</text>
+          <rect x="100" y="745" width="1400" height="95" rx="16" fill="#1e1b4b" stroke="#a78bfa" stroke-width="3" class="nxt"/>
+          <text x="800" y="786" text-anchor="middle" class="tag" fill="#c084fc">NEXT UP · LESSON 2.3 (07)</text>
+          <text x="800" y="822" text-anchor="middle" class="h2" fill="#f8fafc">နေ့စဉ် အာရုံ ကြည်လာပြီ — တကယ့် အကျပ်အတည်းနဲ့ ဆုံးရှုံးမှုကြီးတွေ လာတဲ့အခါ စိတ်မပြိုလဲအောင် ဘယ်လို ခံနိုင်ရည် တည်ဆောက်မလဲ?</text>
+        </svg>
+
   whiteboardAssets:
-    - id: wb-title
-      kind: text
-      x: 270
-      y: 165
-      width: 780
-      height: 48
-      text: "The 3-Step Clarity Reset (60 Seconds)"
-      fontSize: 36
-      strokeColor: "#1e1e1e"
-    - id: wb-s1
-      kind: rectangle
-      x: 280
-      y: 250
-      width: 790
-      height: 85
-      rounded: true
-      strokeColor: "#6741d9"
-    - id: wb-t1
-      kind: text
-      x: 300
-      y: 274
-      width: 750
-      height: 40
-      text: "1. Pause: Step away from the screen"
-      fontSize: 28
-      strokeColor: "#6741d9"
-      align: center
-    - id: wb-s2
-      kind: rectangle
-      x: 280
-      y: 365
-      width: 790
-      height: 85
-      rounded: true
-      strokeColor: "#f08c00"
-    - id: wb-t2
-      kind: text
-      x: 300
-      y: 389
-      width: 750
-      height: 40
-      text: "2. Label: Which of the 5 hindrances is here?"
-      fontSize: 28
-      strokeColor: "#f08c00"
-      align: center
-    - id: wb-s3
-      kind: rectangle
-      x: 280
-      y: 480
-      width: 790
-      height: 85
-      rounded: true
-      strokeColor: "#2f9e44"
-    - id: wb-t3
-      kind: text
-      x: 300
-      y: 504
-      width: 750
-      height: 40
-      text: "3. Settle: 3 slow breaths, then 1 next step"
-      fontSize: 28
-      strokeColor: "#2f9e44"
-      align: center
+    # Board 1 (Scene 3): Attention Residue & Deep Work Mechanics
+    - {
+        id: b1-title,
+        kind: text,
+        x: 265,
+        y: 162,
+        width: 820,
+        height: 46,
+        text: "Attention Residue ဘာလို့ အလုပ်ပျက်စေလဲ",
+        fontSize: 36,
+      }
+    - {
+        id: b1-a,
+        kind: rectangle,
+        x: 270,
+        y: 235,
+        width: 230,
+        height: 105,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: b1-a-t,
+        kind: text,
+        align: center,
+        x: 280,
+        y: 268,
+        width: 210,
+        height: 36,
+        text: "Deep Work",
+        fontSize: 28,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: b1-arr1,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 505,
+        y: 268,
+        width: 44,
+        height: 40,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: b1-sw,
+        kind: rectangle,
+        x: 555,
+        y: 235,
+        width: 230,
+        height: 105,
+        rounded: true,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: b1-sw-t,
+        kind: text,
+        align: center,
+        x: 565,
+        y: 268,
+        width: 210,
+        height: 36,
+        text: "30s Telegram",
+        fontSize: 28,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: b1-arr2,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 790,
+        y: 268,
+        width: 44,
+        height: 40,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: b1-res,
+        kind: rectangle,
+        x: 840,
+        y: 235,
+        width: 240,
+        height: 105,
+        rounded: true,
+        strokeColor: "#e03131",
+        backgroundColor: "#ffe3e3",
+        fillStyle: hachure,
+      }
+    - {
+        id: b1-res-t,
+        kind: text,
+        align: center,
+        x: 848,
+        y: 268,
+        width: 224,
+        height: 36,
+        text: "20m Drag!",
+        fontSize: 28,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: b1-bad,
+        kind: rectangle,
+        x: 270,
+        y: 380,
+        width: 810,
+        height: 96,
+        rounded: true,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: b1-bad-t,
+        kind: text,
+        x: 290,
+        y: 408,
+        width: 770,
+        height: 36,
+        text: "Tab ၁၈ ခု + ခဏခဏ စစ် → Deep Work ၀ မိနစ်",
+        fontSize: 28,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: b1-good,
+        kind: rectangle,
+        x: 270,
+        y: 506,
+        width: 810,
+        height: 112,
+        rounded: true,
+        strokeColor: "#2f9e44",
+        backgroundColor: "#d3f9d8",
+        fillStyle: hachure,
+      }
+    - {
+        id: b1-good-t,
+        kind: text,
+        x: 290,
+        y: 540,
+        width: 770,
+        height: 36,
+        text: "Tab ၁ ခု + ဖုန်းပိတ် ၆၀ မိနစ် → အကြည်ဓာတ် ပြန်ရ",
+        fontSize: 28,
+        strokeColor: "#2f9e44",
+      }
+
+    # Board 2 (Scene 7): Worked 3-Option Quiz — Harsh PR Review + Telegram Urge
+    - {
+        id: q-title,
+        kind: text,
+        x: 265,
+        y: 162,
+        width: 820,
+        height: 46,
+        text: "Quiz: PR Comment ကြမ်းလို့ စိတ်တိုရင်?",
+        fontSize: 36,
+      }
+    - {
+        id: q-a,
+        kind: rectangle,
+        x: 270,
+        y: 235,
+        width: 800,
+        height: 74,
+        rounded: true,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: q-a-t,
+        kind: text,
+        x: 290,
+        y: 253,
+        width: 760,
+        height: 36,
+        text: "က) ဒေါသနဲ့ ဆက်ရိုက်မယ် (ပွက်နေတဲ့ ရေ)",
+        fontSize: 28,
+      }
+    - {
+        id: q-b,
+        kind: rectangle,
+        x: 270,
+        y: 329,
+        width: 800,
+        height: 74,
+        rounded: true,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: q-b-t,
+        kind: text,
+        x: 290,
+        y: 347,
+        width: 760,
+        height: 36,
+        text: "ခ) စိတ်ပြေအောင် Telegram ၂၀ မိနစ် ပွတ်မယ်",
+        fontSize: 28,
+      }
+    - {
+        id: q-c,
+        kind: rectangle,
+        x: 270,
+        y: 423,
+        width: 800,
+        height: 88,
+        rounded: true,
+        strokeColor: "#2f9e44",
+        backgroundColor: "#d3f9d8",
+        fillStyle: hachure,
+      }
+    - {
+        id: q-c-t,
+        kind: text,
+        x: 290,
+        y: 447,
+        width: 710,
+        height: 36,
+        text: "ဂ) နာမည်တပ်၊ ၃ မိနစ် ထလျှောက်၊ Tab ၁ ခု ပြန်စ",
+        fontSize: 28,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: q-ok,
+        kind: freedraw,
+        stroke: check,
+        x: 1010,
+        y: 445,
+        width: 44,
+        height: 44,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: q-why,
+        kind: text,
+        x: 270,
+        y: 540,
+        width: 810,
+        height: 42,
+        text: "ဗျာပါဒကို အရင်အေးစေမှ အကြည်ဓာတ် ပြန်ရမယ်",
+        fontSize: 28,
+        strokeColor: "#1971c2",
+      }
 
 build:
   voiceProfile: pocket-alba-v1
-  seed: 202
+  seed: 9106
 
 runtime:
   kind: webcontainer
@@ -276,177 +754,387 @@ runtime:
   environment: {}
 
 scenes:
-  - id: bowls1
-    chapter: နီဝရဏတရား ၁ မှ ၃ — ရေဇလုံ ဥပမာ
+  - id: hook-three-hours-zero-work
+    chapter: စားပွဲမှာ ၃ နာရီ ထိုင်နေပေမဲ့ အလုပ် ၀ ရာခိုင်နှုန်း
     narration: >-
-      [[mark:show-b1]] ပြီးခဲ့တဲ့ lesson မှာ ကိုယ်ကျင့်တရား သီလခိုင်မာအောင် တည်ဆောက်ခဲ့ပါပြီ။ ဒါပေမဲ့
-      တစ်ခါတလေ အလုပ်စားပွဲရှေ့ထိုင်နေပေမဲ့ ခေါင်းထဲမှာ မြူခိုးတွေ ပိတ်နေသလို၊ စိတ်မကြည်မလင် ဖြစ်နေတတ်ပါတယ်။
-      ဗုဒ္ဓဘာသာ သင်္ဂါရဝသုတ်မှာ စိတ်ကို နောက်ကျိပိတ်ဆို့စေတဲ့ နီဝရဏတရား ငါးပါးကို ရေဇလုံ ငါးခုနဲ့
-      အရမ်းလှအောင် ဥပမာပေးထားပါတယ်။ [[mark:pt-crave]] ပထမ၊ ကာမစ္ဆန္ဒက ဆိုးဆေးရောနေတဲ့ ရေပါ။ အာရုံသစ်တွေနောက်
-      လိုက်ချင်စိတ်ကြောင့် အလုပ်လုပ်နေရင်း ဖုန်းခဏခဏ ဖွင့်ကြည့်ချင်နေတာမျိုးပါ။ [[mark:pt-anger]]
-      ဒုတိယ၊ ဗျာပါဒက ပွက်ပွက်ဆူနေတဲ့ ရေပါ။ ဒေါသနဲ့ မကျေနပ်မှုကြောင့် စိတ်ပူလောင်နေချိန် ဘယ်ဆုံးဖြတ်ချက်မှ
-      မမှန်နိုင်ပါဘူး။ [[mark:pt-sloth]] တတိယ၊ ထိနမိဒ္ဓက ရေညှိဖုံးနေတဲ့ ရေပါ။ ပျင်းရိငိုက်မျဉ်းမှုနဲ့
-      အချိန်ဆွဲခြင်းက ကိုယ့်စိတ်စွမ်းအင်ကို ဖုံးအုပ်ထားတာ ဖြစ်ပါတယ်။
+      [[mark:h-open]] မင်္ဂလာပါ ခင်ဗျာ။ ပြီးခဲ့တဲ့ သင်ခန်းစာမှာ ကျွန်တော်တို့ ပြင်ပလုပ်ရပ်တွေအတွက်
+      ကိုယ်ကျင့်တရားနဲ့ Bright-Line စည်းကမ်းတွေ ချမှတ်ခဲ့ပြီးပါပြီ။ ဒီနေ့တော့ အတွင်းစိတ်ရဲ့
+      ကြည်လင်မှုဖြစ်တဲ့ အကြည်ဓာတ်ကို ဘယ်လို ကာကွယ်မလဲ ဆိုတာ လေ့လာကြမယ်။
+      [[mark:h-scene]] လက်တွေ့ မြင်ကွင်းလေး တစ်ခုကို စဉ်းစားကြည့်ပါ။ နေ့လယ် ၂ နာရီမှာ တော်တဲ့
+      Developer တစ်ယောက်က အရေးကြီးတဲ့ Feature တစ်ခု ရေးဖို့ စားပွဲမှာ ထိုင်လိုက်တယ်။ အခန်းထဲမှာ
+      ဘယ်သူမှ မနှောင့်ယှက်ဘူး၊ အင်တာနက် ကောင်းတယ်၊ ကော်ဖီတစ်ခွက်လည်း ရှိတယ်။
+      [[mark:h-chaos]] ဒါပေမဲ့ သူ့ Browser မှာ Tab ၁၈ ခု ဖွင့်ထားတယ်။ အလုပ်စခါနီးမှာ အသင်းဖော်တစ်ယောက်ရဲ့
+      PR Comment တစ်ခု ဖတ်မိလိုက်တယ်။ ဒီ logic က အဆင်မပြေဘူး ပြန်ရေးပါ တဲ့။ စိတ်ထဲ နည်းနည်း
+      ပူသွားတယ်။ အဲဒီပူလောင်မှုကို ရှောင်ချင်လို့ ခဏပဲ ကြည့်မယ်ဆိုပြီး Telegram ဖွင့်တယ်၊ ပြီးတော့
+      Facebook ခဏ ပွတ်တယ်၊ YouTube ဗီဒီယိုတစ်ပုဒ် ကလစ်မိတယ်။
+      [[mark:h-zero]] ညနေ ၅ နာရီ ထိုးသွားတော့ စားပွဲမှာ ၃ နာရီလုံး ထိုင်နေပေမဲ့ Code တစ်ကြောင်းမှ
+      ပြီးမသွားဘူး။ ပိုဆိုးတာက အလုပ် မပြီးဘဲနဲ့ လူက အရမ်း မောပန်းနွမ်းနယ်ပြီး ကိုယ့်ကိုယ်ကိုယ်
+      အပြစ်တင်နေရပါတယ်။
+      [[mark:h-why]] ဒီနေရာမှာ သေချာ နားလည်ဖို့က ပြဿနာဟာ ဉာဏ်ရည် မမီတာလည်း မဟုတ်ဘူး၊ ပျင်းတာ
+      သက်သက်လည်း မဟုတ်ပါဘူး။ ကိုယ့်စိတ်ထဲက ရေကန်က ဆူပွက်နေလို့၊ လှိုင်းထနေလို့၊ နောက်ကျိနေလို့
+      အကြည်ဓာတ် ပျောက်ဆုံးနေတာ ဖြစ်ပါတယ်။ ဒီနေ့ အဲဒီ အတွင်းအတားအဆီး ၅ မျိုးကို တစ်ခုချင်း
+      ခွဲခြမ်းစိတ်ဖြာသွားကြပါမယ်။
     sources:
       - {
-          title: "Sangarava Sutta (SN 46.55) — The Five Hindrances",
-          url: "https://suttacentral.net/sn46.55/en/sujato",
-        }
-      - {
-          title: "Bhante Henepola Gunaratana — Mindfulness in Plain English",
-          url: "https://wisdomexperience.org/product/mindfulness-plain-english/",
+          title: "Deep Work: Rules for Focused Success in a Distracted World (Cal Newport)",
+          url: "https://calnewport.com/books/deep-work/",
         }
     actions:
-      - { id: show-b1, type: slide.show, at: { mark: show-b1 }, slideId: bowls-1 }
-      - { id: pt-crave, type: slide.point, at: { mark: pt-crave }, target: { x: 0.194, y: 0.38 } }
-      - { id: pt-anger, type: slide.point, at: { mark: pt-anger }, target: { x: 0.5, y: 0.38 } }
-      - { id: pt-sloth, type: slide.point, at: { mark: pt-sloth }, target: { x: 0.806, y: 0.38 } }
+      - {
+          id: show-s1,
+          type: slide.show,
+          at: { mark: h-open, offsetMs: -400 },
+          slideId: s1-hook-tabs,
+        }
+      - { id: pt-s1-tabs, type: slide.point, at: { mark: h-scene }, target: { x: 0.35, y: 0.27 } }
+      - { id: pt-s1-pr, type: slide.point, at: { mark: h-chaos }, target: { x: 0.35, y: 0.56 } }
+      - { id: pt-s1-zero, type: slide.point, at: { mark: h-zero }, target: { x: 0.35, y: 0.73 } }
+      - { id: pt-s1-why, type: slide.point, at: { mark: h-why }, target: { x: 0.80, y: 0.54 } }
 
-  - id: bowls2
-    chapter: နီဝရဏတရား ၄ နှင့် ၅ — လှိုင်းထရေနှင့် ရွှံ့နောက်ရေ
+  - id: origin-five-hindrances
+    chapter: နှစ် ၂,၅၀၀ သက်တမ်းရှိ ရေခွက် ၅ ခွက် ဥပမာ
     narration: >-
-      [[mark:show-b2]] ကျန်တဲ့ နီဝရဏ နှစ်ပါးကတော့ ခေတ်သစ် အလုပ်ခွင်မှာ အများဆုံး ကြုံရတဲ့ စိတ်အနှောင့်အယှက်တွေပါ။
-      [[mark:pt-restless]] စတုတ္ထ၊ ဥဒ္ဓစ္စ ကုက္ကုစ္စက လေတိုက်လို့ လှိုင်းထနေတဲ့ ရေဇလုံနဲ့ တူပါတယ်။
-      အတိတ်က မှားခဲ့တာကို နောင်တရ၊ အနာဂတ်အတွက် ပူပန်နေရင်း လက်ရှိအချိန်မှာ စိတ်မငြိမ်နိုင်ဘဲ
-      Overthinking ဖြစ်နေတာပါ။ [[mark:pt-doubt]] ပဉ္စမ၊ ဝိစိကိစ္ဆာက အမှောင်ထဲက ရွှံ့နောက်ရေပါ။
-      ငါလုပ်နိုင်ပါ့မလား၊ ဒီလမ်းမှန်ပါ့မလားလို့ သံသယလွန်ကဲပြီး Analysis Paralysis ဖြစ်ကာ ခြေတစ်လှမ်းမှ
-      ရှေ့မတိုးနိုင် ဖြစ်သွားတတ်ပါတယ်။
+      [[mark:or-open]] လွန်ခဲ့တဲ့ နှစ်ပေါင်း ၂,၅၀၀ ကျော်က ပါဠိကျမ်းဂန်တွေထဲမှာ စိတ်ရဲ့ ကြည်လင်မှုကို
+      ပိတ်ပင်တတ်တဲ့ အတွင်းအတားအဆီး ၅ မျိုးကို နီဝရဏတရား ၅ ပါး လို့ စနစ်တကျ ခွဲခြားမှတ်တမ်းတင်ခဲ့ပါတယ်။
+      နီဝရဏ ဆိုတဲ့ စကားလုံးရဲ့ အဓိပ္ပာယ်ကိုယ်တိုင်က ဖုံးကွယ်ပိတ်ဆို့တတ်တဲ့ အရာ လို့ ဆိုလိုပါတယ်။
+      [[mark:or-mirror]] အဲဒီ ၅ မျိုးကို ဘယ်လို နားလည်ရမလဲဆိုတော့ အရမ်း ထိမိတဲ့ ဥပမာတစ်ခု ရှိပါတယ်။
+      ကိုယ့်ရှေ့မှာ ကြည်လင်ငြိမ်သက်နေတဲ့ ရေခွက်ကြီးတစ်ခွက် ရှိတယ် ဆိုပါစို့။ ရေက ကြည်ပြီး ငြိမ်နေရင်
+      ငုံ့ကြည့်လိုက်တာနဲ့ ကိုယ့်မျက်နှာရဲ့ အမှန်တရားကို မှန်ထဲကြည့်သလို ရှင်းရှင်းလင်းလင်း မြင်ရပါတယ်။
+      အဲဒါက မြန်မာတွေ ခေါ်တဲ့ အကြည်ဓာတ်ပါ။
+      [[mark:or-five]] ဒါပေမဲ့ အဲဒီရေခွက်ထဲကို အနှောင့်အယှက် ၅ မျိုးထဲက တစ်မျိုးမျိုး ဝင်လာတာနဲ့
+      ပုံရိပ်ကို မမြင်ရတော့ပါဘူး။ ပထမ — ဆေးရောင်စုံ ဖျော်ထည့်ထားတဲ့ ရေ၊ ကာမစ္ဆန္ဒ။ ဒုတိယ —
+      မီးပေါ်တင်ထားလို့ ဆူပွက်နေတဲ့ ရေ၊ ဗျာပါဒ။ တတိယ — ရေညှိတွေ ဖုံးနေတဲ့ ရေ၊ ထိနမိဒ္ဓ။
+      [[mark:or-45]] စတုတ္ထ — လေပြင်းတိုက်လို့ လှိုင်းထနေတဲ့ ရေ၊ ဥဒ္ဓစ္စကုက္ကုစ္စ။ ပဉ္စမ — အမှောင်ခန်းထဲက
+      ရွှံ့နောက်နေတဲ့ ရေ၊ ဝိစိကိစ္ဆာ။ ဒီ ၅ မျိုးကို သေချာ မသိသေးခင် ခေတ်သစ် ဦးနှောက်သိပ္ပံက
+      တွေ့ရှိထားတဲ့ Attention Residue ယန္တရားကို Whiteboard ပေါ်မှာ အရင် ဆွဲကြည့်ကြရအောင်ပါ။
     sources:
       - {
-          title: "Sangarava Sutta (SN 46.55) — Similes of the Five Hindrances",
-          url: "https://suttacentral.net/sn46.55/en/sujato",
+          title: "Sangarava Sutta (SN 46.55) — The Five Hindrances Water Similes",
+          url: "https://www.accesstoinsight.org/tipitaka/sn/sn46/sn46.055.wlsh.html",
         }
     actions:
-      - { id: show-b2, type: slide.show, at: { mark: show-b2 }, slideId: bowls-2 }
+      - { id: show-s2, type: slide.show, at: { mark: or-open }, slideId: s2-five-bowls-overview }
+      - { id: pt-s2-13, type: slide.point, at: { mark: or-five }, target: { x: 0.31, y: 0.45 } }
+      - { id: pt-s2-45, type: slide.point, at: { mark: or-45 }, target: { x: 0.78, y: 0.45 } }
+
+  - id: attention-residue-board
+    chapter: Attention Residue နဲ့ Deep Work ယန္တရား
+    narration: >-
+      [[mark:ar-open]] ခေတ်သစ် စိတ်ပညာနဲ့ အာရုံစူးစိုက်မှု သုတေသနမှာ Attention Residue ခေါ်တဲ့
+      အာရုံအကြွင်းအကျန် သဘောတရား ရှိပါတယ်။ လူအများစုက Telegram ကို စက္ကန့် ၃၀ ပဲ ဖွင့်ကြည့်တာ၊
+      ဘာမှ မကုန်ပါဘူး လို့ ထင်တတ်ကြပါတယ်။
+      [[mark:ar-step1]] တကယ်တမ်း ဦးနှောက်ထဲမှာ ဘာဖြစ်သွားလဲ ကြည့်ပါ။ ကိုယ်က Deep Work နဲ့
+      ခက်ခဲတဲ့ ပြဿနာတစ်ခုကို စဉ်းစားနေတဲ့အချိန် ဦးနှောက်ရဲ့ Working Memory ထဲမှာ အချက်အလက်တွေ
+      စီတန်းတည်ဆောက်ထားရပါတယ်။
+      [[mark:ar-step2]] အဲဒီအချိန်မှာ Notification မြည်လာလို့ Telegram ကို ၃၀ စက္ကန့်လေးပဲ ဖွင့်ကြည့်ပြီး
+      ပြန်ပိတ်လိုက်တယ် ဆိုပါစို့။ မျက်စိကတော့ Code ဆီ ပြန်ရောက်လာပါပြီ။
+      [[mark:ar-drag]] ဒါပေမဲ့ သုတေသနတွေအရ ဦးနှောက်ရဲ့ အာရုံတစ်စိတ်တစ်ပိုင်းက ခုနက မက်ဆေ့ချ်ထဲမှာ
+      ကျန်ရစ်နေခဲ့ပါတယ်။ အဲဒီ အာရုံအကြွင်းအကျန် ရှင်းသွားပြီး မူလ နက်နဲတဲ့ အတွေးအဆင့်ကို ပြန်ရောက်ဖို့
+      ၁၅ မိနစ်ကနေ ၂၅ မိနစ်အထိ ကြာတတ်ပါတယ်။
+      [[mark:ar-bad]] အခု တွက်ကြည့်ပါ။ ၁၀ မိနစ်တစ်ခါလောက် Telegram ဒါမှမဟုတ် Facebook ကို စက္ကန့် ၃၀
+      လှမ်းကြည့်နေတဲ့ Developer တစ်ယောက်ဟာ တစ်နေကုန် ၃ နာရီ စားပွဲမှာ ထိုင်နေပေမဲ့၊ Deep Work အဆင့်ကို
+      တစ်မိနစ်မှ မရောက်ဘဲ အမြဲတမ်း အကြွင်းအကျန် ထူထဲနေတဲ့ အခြေအနေထဲမှာပဲ ပိတ်မိနေတာ ဖြစ်ပါတယ်။
+      [[mark:ar-good]] ဒါကြောင့် Tab ၁ ခုတည်း ဖွင့်ပြီး ဖုန်းကို ဘေးဖယ်ကာ မိနစ် ၆၀ တိတိ ဆက်တိုက်
+      အလုပ်လုပ်တဲ့သူက Tab ၁၈ ခု ဖွင့်ပြီး ၅ နာရီ ထိုင်နေတဲ့သူထက် အရည်အသွေးရော အရေအတွက်ပါ အဆပေါင်းများစွာ
+      ပိုထွက်လာတာပါ။ အခု အဲဒီ Tab တွေကို လှမ်းနှိပ်ချင်အောင် အတွင်းကနေ တွန်းနေတဲ့ ရေခွက် ၅ ခွက်ကို
+      တစ်ခွက်ချင်း အသေးစိတ် ကြည့်ကြမယ်။
+    sources:
       - {
-          id: pt-restless,
+          title: "Why Is It So Hard to Do My Work? — Attention Residue (Sophie Leroy, 2009)",
+          url: "https://www.sciencedirect.com/science/article/abs/pii/S0749597809000399",
+        }
+      - { title: "Deep Work (Cal Newport)", url: "https://calnewport.com/books/deep-work/" }
+    actions:
+      - { id: close-s2, type: slide.close, at: { mark: ar-open } }
+      - {
+          id: wb1-open,
+          type: whiteboard.apply,
+          at: { mark: ar-open },
+          open: true,
+          upsertIds: [b1-title],
+          drawMs: 800,
+        }
+      - {
+          id: wb1-a,
+          type: whiteboard.apply,
+          at: { mark: ar-step1 },
+          upsertIds: [b1-a, b1-a-t],
+          drawMs: 900,
+        }
+      - {
+          id: wb1-sw,
+          type: whiteboard.apply,
+          at: { mark: ar-step2 },
+          upsertIds: [b1-arr1, b1-sw, b1-sw-t],
+          drawMs: 1100,
+        }
+      - {
+          id: wb1-drag,
+          type: whiteboard.apply,
+          at: { mark: ar-drag },
+          upsertIds: [b1-arr2, b1-res, b1-res-t],
+          drawMs: 1200,
+        }
+      - {
+          id: wb1-bad,
+          type: whiteboard.apply,
+          at: { mark: ar-bad },
+          upsertIds: [b1-bad, b1-bad-t],
+          drawMs: 1000,
+        }
+      - {
+          id: wb1-good,
+          type: whiteboard.apply,
+          at: { mark: ar-good },
+          upsertIds: [b1-good, b1-good-t],
+          drawMs: 1100,
+        }
+
+  - id: hindrances-1-2-dye-boiling
+    chapter: ရေခွက် ၁ နဲ့ ၂ — ဆေးဆိုးရေနဲ့ ဆူပွက်ရေ
+    narration: >-
+      [[mark:h1-open]] ပထမဆုံး ရေခွက်က ကာမစ္ဆန္ဒ ခေါ်တဲ့ အာရုံသစ် တပ်မက်မှုပါ။ ကြည်လင်နေတဲ့ ရေခွက်ထဲကို
+      အနီ၊ အဝါ၊ အပြာ ဆေးရောင်စုံတွေ ဖျော်ထည့်လိုက်သလိုပါပဲ။ အရောင်တွေက ကြည့်လို့ လှပေမဲ့
+      ကိုယ့်မျက်နှာ အစစ်အမှန်ကိုတော့ ဘယ်လိုမှ မမြင်ရတော့ပါဘူး။
+      [[mark:h1-work]] ခေတ်မီ လုပ်ငန်းခွင်မှာ ဒါက ဘယ်လို ပေါ်လာသလဲ။ ခက်ခဲတဲ့ Bug တစ်ခု ဒါမှမဟုတ်
+      ပျင်းစရာကောင်းတဲ့ စာအုပ်တစ်အုပ်နဲ့ တွေ့တာနဲ့ ဦးနှောက်က ပျင်းရိမှုကို မခံနိုင်ဘဲ အရောင်စုံ
+      အာရုံသစ်တွေ တောင်းဆိုလာတယ်။ စားစရာ ထရှာမယ်၊ ဖုန်းထဲက ဗီဒီယိုတို ကြည့်မယ်၊ ဒါမှမဟုတ် လုပ်လက်စ
+      Project မပြီးဘဲ Framework အသစ်တစ်ခု ပြောင်းလေ့လာချင်လာတယ်။
+      [[mark:h1-reset]] ဒီရေခွက်အတွက် Reset က စိတ်ဓာတ်အင်အားနဲ့ အံကြိတ်မတိုက်ဘဲ၊ ဖုန်းကို တခြားအခန်း
+      ပို့ထားပြီး ၂၅ မိနစ် ပြီးမှ ကြည့်မယ် လို့ ဆုကို နောက်ဆုတ်လိုက်တာပါ။ ပထမ ၁၀ မိနစ်ရဲ့
+      ပျင်းရိမှုကို ကျော်သွားတာနဲ့ အလုပ်ထဲ စိတ်ဝင်စားမှု ပြန်ဝင်လာပါလိမ့်မယ်။
+      [[mark:h2-open]] ဒုတိယ ရေခွက်က ဗျာပါဒ ခေါ်တဲ့ ဒေါသနဲ့ အငြိုးပါ။ မီးဖိုပေါ် တင်ထားလို့
+      ပွက်ပွက်ဆူနေတဲ့ ရေခွက်နဲ့ တူပါတယ်။ ဆူပွက်နေတဲ့ ရေထဲ ငုံ့ကြည့်ရင် ပုံရိပ် မမြင်ရဘဲ မျက်နှာကို
+      ရေနွေးငွေ့ အပူပဲ ဟပ်မှာပါ။
+      [[mark:h2-work]] အလုပ်ခွင်ထဲမှာ Teammate တစ်ယောက်ရဲ့ ဝေဖန်ချက် ကြမ်းသွားတာ၊ Boss မမျှတတာ၊
+      ဒါမှမဟုတ် ကိုယ့် Code ကိုယ် မရှင်းနိုင်လို့ ကိုယ့်ကိုယ်ကိုယ် ပြန်မုန်းတီးမိတာမျိုးတွေက ဗျာပါဒပါ။
+      ဒေါသပူနေတဲ့အချိန်မှာ ဦးနှောက်ရဲ့ စဉ်းစားဆင်ခြင်တဲ့ အပိုင်း ပိတ်သွားပြီး ခုခံကာကွယ်တဲ့
+      တုံ့ပြန်မှုပဲ အလုပ်လုပ်ပါတယ်။
+      [[mark:h2-reset]] ဆူနေတဲ့ ရေကို အေးစေချင်ရင် မီးဖိုပေါ်က အရင် ချရပါမယ်။ စခရင်ရှေ့က ထပြီး
+      ၃ မိနစ် ရေသောက်၊ မျက်နှာသစ်ပါ။ သူ့ဝေဖန်ချက်က ငါ့လူပုဂ္ဂိုလ်ကို တိုက်ခိုက်တာ မဟုတ်ဘဲ Code ရဲ့
+      အချက်အလက်ကို ပြောတာလို့ ခွဲထုတ်ပါ။ စိတ်ပူနေချိန် Chat နဲ့ Email ဘယ်တော့မှ ပြန်မပို့ပါနဲ့။
+    sources:
+      - {
+          title: "Samaññaphala Sutta (DN 2) — Overcoming the Five Hindrances",
+          url: "https://www.accesstoinsight.org/tipitaka/dn/dn.02.0.than.html",
+        }
+    actions:
+      - { id: wb1-close, type: whiteboard.apply, at: { mark: h1-open }, open: false }
+      - { id: show-s4a, type: slide.show, at: { mark: h1-open }, slideId: s4-bowl-craving }
+      - { id: pt-s4a-work, type: slide.point, at: { mark: h1-work }, target: { x: 0.70, y: 0.38 } }
+      - {
+          id: pt-s4a-reset,
           type: slide.point,
-          at: { mark: pt-restless },
-          target: { x: 0.278, y: 0.385 },
+          at: { mark: h1-reset },
+          target: { x: 0.70, y: 0.72 },
         }
-      - { id: pt-doubt, type: slide.point, at: { mark: pt-doubt }, target: { x: 0.722, y: 0.385 } }
+      - { id: show-s4b, type: slide.show, at: { mark: h2-open }, slideId: s4-bowl-anger }
+      - { id: pt-s4b-work, type: slide.point, at: { mark: h2-work }, target: { x: 0.70, y: 0.38 } }
+      - {
+          id: pt-s4b-reset,
+          type: slide.point,
+          at: { mark: h2-reset },
+          target: { x: 0.70, y: 0.72 },
+        }
 
-  - id: clarity
-    chapter: အကြည်ဓာတ် တည်ဆောက်ခြင်း
+  - id: hindrances-3-4-algae-wind
+    chapter: ရေခွက် ၃ နဲ့ ၄ — ရေညှိဖုံးရေနဲ့ လှိုင်းထရေ
     narration: >-
-      [[mark:show-clarity]] ဒီနီဝရဏ ငါးပါး ကင်းစင်သွားတဲ့အခါ ရေဇလုံဟာ ငြိမ်သက်ကြည်လင်ပြီး ကိုယ့်မျက်နှာကို
-      မှန်တစ်ချပ်လို ပြတ်ပြတ်သားသား မြင်ရပါတယ်။ အဲဒီအခြေအနေကို မြန်မာလို အကြည်ဓာတ်လို့ ခေါ်ပါတယ်။
-      [[mark:pt-name]] ပထမနည်းလမ်းက သတိကပ်ပြီး နာမည်တပ်တာပါ။ ငါအခု ဒေါသဖြစ်နေတယ်၊ ငါအခု စိတ်ပျံ့နေတယ်လို့
-      နာမည်တပ်လိုက်ရုံနဲ့ အဲဒီစိတ်ရဲ့ ထိန်းချုပ်မှု တစ်ဝက်လောက် လျော့သွားပါတယ်။ [[mark:pt-obs]]
-      ဒုတိယက အတင်းမတွန်းလှန်ဘဲ ကြည့်တာပါ။ ရွှံ့နောက်ရေကို လက်နဲ့မမွှေဘဲ ခဏငြိမ်ထားမှ အနည်ထိုင်ပြီး
-      ကြည်လာသလိုပါပဲ။ [[mark:pt-anchor]] တတိယကတော့ အသက်ရှူသွင်းရှူထုတ် သုံးကြိမ်လောက် အာရုံစိုက်ပြီး
-      လက်ရှိအလုပ်တစ်ခုတည်းဆီ ပြန်ကပ်လာတာ ဖြစ်ပါတယ်။
+      [[mark:h3-open]] တတိယ ရေခွက်က ထိနမိဒ္ဓ ခေါ်တဲ့ ထိုင်းမှိုင်း လေးလံမှုပါ။ ရေခွက်က မဆူဘူး၊ မလှုပ်ဘူး၊
+      ဒါပေမဲ့ မျက်နှာပြင်တစ်ခုလုံးကို ရေညှိတွေ အထပ်လိုက် ဖုံးပိတ်နေသလိုပါပဲ။ အဲဒီအခါလည်း ကိုယ့်ပုံရိပ်ကို
+      မမြင်ရတော့ပါဘူး။
+      [[mark:h3-work]] ည ၂ နာရီထိ ဖုန်းကြည့်ထားလို့ မနက်ပိုင်း ခေါင်းလေးနေတာ၊ နေ့လယ်စာ ထမင်းအများကြီး
+      စားပြီး မျက်ခွံလေးကာ အိပ်ရာပေါ် လှဲရင်း ခဏနေမှ လုပ်မယ်လို့ အလုပ်ရွှေ့ဆိုင်းနေတာတွေက ထိနမိဒ္ဓပါ။
+      အရေးကြီးတာက ဒါဟာ ကိုယ်က ပျင်းရိတဲ့ လူဆိုးမို့ မဟုတ်ဘဲ ရုပ်ပိုင်း စွမ်းအင်နဲ့ အိပ်ရေး
+      ပျက်နေတာကြောင့် ဖြစ်တာ များပါတယ်။
+      [[mark:h3-reset]] ရေညှိကို ဖယ်ဖို့ ထိုင်ငိုက်နေလို့ မရပါဘူး။ ချက်ချင်း ထပြီး ၅ မိနစ် အပြင်ထွက်
+      လမ်းလျှောက်ပါ၊ နေရောင်ခံပါ၊ ရေအေးသောက်ပါ။ တကယ် အိပ်ရေးပျက်နေရင် စားပွဲမှာ ၂ နာရီ ငိုက်နေမယ့်အစား
+      မိနစ် ၂၀ Power Nap ယူလိုက်တာက အများကြီး ပိုထိရောက်ပါတယ်။
+      [[mark:h4-open]] စတုတ္ထ ရေခွက်ကတော့ ခေတ်သစ် လူငယ်တွေမှာ အဖြစ်အများဆုံး ဥဒ္ဓစ္စကုက္ကုစ္စ ခေါ်တဲ့
+      စိတ်ပျံ့လွင့်မှုနဲ့ စိုးရိမ်နောင်တပါ။ ရေက ကြည်လင်နေပေမဲ့ လေပြင်းတိုက်လို့ မျက်နှာပြင်တစ်ခုလုံး
+      လှိုင်းတွေ တဝုန်းဝုန်း ထနေတဲ့ ရေခွက်နဲ့ တူပါတယ်။
+      [[mark:h4-work]] ဥဒ္ဓစ္စဆိုတာ အတွေးက တစ်စက္ကန့်မှ မငြိမ်ဘဲ အလုပ် ၅ ခုကြား ခုန်နေတာပါ။ ကုက္ကုစ္စကတော့
+      မနေ့က ပြောမှားခဲ့တဲ့ စကားကို နောင်တရနေတာ၊ နောက်လ စရိတ်နဲ့ AI ခေတ်မှာ ငါ ကျန်ခဲ့မလား ဆိုတဲ့
+      FOMO စိုးရိမ်မှုတွေနဲ့ ပူပန်နေတာပါ။ စိတ်က အတိတ်နဲ့ အနာဂတ်ကြား ပြေးနေလို့ ပစ္စုပ္ပန် အလုပ်ထဲ
+      မရှိတော့ပါဘူး။
+      [[mark:h4-reset]] လှိုင်းထနေတဲ့ စိတ်ကို ငြိမ်စေဖို့ အကောင်းဆုံး Reset က ၂ မိနစ် Paper Brain-Dump ပါ။
+      ခေါင်းထဲ လှည့်ပတ်နေတဲ့ စိုးရိမ်မှုနဲ့ လုပ်စရာအကုန် စက္ကူပေါ် ချရေးထုတ်လိုက်ပါ။ ပြီးရင် ၄ စက္ကန့်
+      ရှူသွင်းပြီး ၆ စက္ကန့် ဖြည်းဖြည်း ရှူထုတ်တာ ၅ ကြိမ် လုပ်ကာ၊ ဒီတစ်နာရီအတွက် အလုပ် ၁ ခုတည်းကိုပဲ
+      စက္ကူပေါ် ဝိုင်းပြပြီး စလုပ်ပါ။
     sources:
       - {
-          title: "Ryan Holiday — Stillness Is the Key (Portfolio)",
-          url: "https://ryanholiday.net/stillness-is-the-key/",
+          title: "The Five Mental Hindrances and Their Conquest (Nyanaponika Thera)",
+          url: "https://www.accesstoinsight.org/lib/authors/nyanaponika/wheel026.html",
         }
     actions:
-      - { id: show-clarity, type: slide.show, at: { mark: show-clarity }, slideId: clarity-1 }
-      - { id: pt-name, type: slide.point, at: { mark: pt-name }, target: { x: 0.72, y: 0.38 } }
-      - { id: pt-obs, type: slide.point, at: { mark: pt-obs }, target: { x: 0.72, y: 0.58 } }
-      - { id: pt-anchor, type: slide.point, at: { mark: pt-anchor }, target: { x: 0.72, y: 0.78 } }
+      - { id: show-s5a, type: slide.show, at: { mark: h3-open }, slideId: s5-bowl-sloth }
+      - { id: pt-s5a-work, type: slide.point, at: { mark: h3-work }, target: { x: 0.70, y: 0.38 } }
+      - {
+          id: pt-s5a-reset,
+          type: slide.point,
+          at: { mark: h3-reset },
+          target: { x: 0.70, y: 0.72 },
+        }
+      - { id: show-s5b, type: slide.show, at: { mark: h4-open }, slideId: s5-bowl-restless }
+      - { id: pt-s5b-work, type: slide.point, at: { mark: h4-work }, target: { x: 0.70, y: 0.38 } }
+      - {
+          id: pt-s5b-reset,
+          type: slide.point,
+          at: { mark: h4-reset },
+          target: { x: 0.70, y: 0.72 },
+        }
 
-  - id: reset
-    chapter: စက္ကန့် ၆၀ စိတ်ကြည်လင်ရေး Reset
+  - id: hindrance-5-doubt-and-resets
+    chapter: ရေခွက် ၅ — ဝိစိကိစ္ဆာနဲ့ ၅ မျိုး Reset ဇယား
     narration: >-
-      [[mark:close-slide]] အလုပ်ထဲမှာ စိတ်ရှုပ်ထွေးလာတိုင်း စက္ကန့် ၆၀ အတွင်း ပြန်ကြည်လင်အောင် လုပ်နိုင်တဲ့
-      နည်းလမ်းကို whiteboard ပေါ်မှာ မှတ်ထားရအောင်။ [[mark:draw-s1]] အဆင့် ၁၊ ဖန်သားပြင်ရှေ့ကနေ
-      ခဏရပ်ပြီး မျက်စိလွှဲလိုက်ပါ။ [[mark:draw-s2]] အဆင့် ၂၊ ငါ့ရေဇလုံထဲမှာ အခု နီဝရဏ ငါးပါးထဲက
-      ဘယ်တစ်ခု ဝင်နေလဲလို့ ရိုးရိုးသားသား နာမည်တပ်ပါ။ [[mark:draw-s3]] အဆင့် ၃၊ အသက်ရှူသွင်းရှူထုတ်
-      သုံးကြိမ် ဖြည်းဖြည်းလုပ်ပြီး အသေးဆုံး နောက်တစ်လှမ်းကိုပဲ စလုပ်ပါ။
+      [[mark:h5-open]] ပဉ္စမနဲ့ နောက်ဆုံး ရေခွက်က ဝိစိကိစ္ဆာ ခေါ်တဲ့ သံသယနဲ့ မဆုံးဖြတ်နိုင်မှုပါ။
+      အမှောင်ခန်းထဲမှာ ရွှံ့တွေနဲ့ နောက်ကျိနေတဲ့ ရေခွက်နဲ့ တူပါတယ်။ ဘာမှ မမြင်ရတဲ့အတွက် ခြေတစ်လှမ်းမှ
+      ရှေ့မတိုးရဲတော့ပါဘူး။
+      [[mark:h5-work]] ဒီနေရာမှာ သိပ္ပံနည်းကျ မေးခွန်းထုတ်တာနဲ့ ဝိစိကိစ္ဆာကို ခွဲတတ်ရပါမယ်။
+      သိချင်စိတ်နဲ့ စူးစမ်းတာက ရှေ့ဆက်ဖို့ ဖြစ်ပေမဲ့၊ ဝိစိကိစ္ဆာကတော့ ငါ တကယ်ရော တတ်နိုင်ပါ့မလား၊
+      ဒီ Programming language ရွေးတာ မှားနေရင် ဘယ်လိုလုပ်မလဲ ဆိုပြီး Tutorial ၁၀ ခု နှိုင်းယှဉ်နေရင်း
+      တစ်ခုမှ မစဖြစ်အောင် ဆွဲထားတဲ့ Analysis Paralysis ဖြစ်ပါတယ်။
+      [[mark:h5-reset]] ရွှံ့နောက်နေတဲ့ သံသယကို ခေါင်းထဲမှာ ဆက်တွေးနေရုံနဲ့ မကြည်လာပါဘူး။ Reset က
+      ကြီးကြီးမားမား ဆုံးဖြတ်ချက် မချဘဲ ၁၀ မိနစ်စာ Tiny Experiment စမ်းသပ်မှုလေး တစ်ခု စလုပ်လိုက်တာပါ။
+      ပြီးပြည့်စုံတဲ့ ပထမ ဗားရှင်း မရှာဘဲ ကြမ်းကြမ်း ဗားရှင်း ၁ ခု ထွက်အောင် စရေးလိုက်တဲ့အခါ လက်တွေ့
+      အချက်အလက်တွေ ထွက်လာပြီး ရွှံ့တွေ အောက်ကျကာ အမြင် ပြန်ကြည်လာပါတယ်။
+      [[mark:mat-all]] အခု ၅ မျိုးလုံးကို တစ်စုတည်း ဇယားထဲမှာ ပြန်ကြည့်ကြည့်ပါ။ ကာမစ္ဆန္ဒအတွက် ဖုန်းဖယ်ပြီး
+      ဆုနောက်ဆုတ်မယ်။ ဗျာပါဒအတွက် ၃ မိနစ် ထလျှောက်ပြီး အေးစေမယ်။ ထိနမိဒ္ဓအတွက် လှုပ်ရှားမှု ဒါမှမဟုတ်
+      Power Nap ယူမယ်။
+      [[mark:mat-45]] ဥဒ္ဓစ္စကုက္ကုစ္စအတွက် Paper Brain-Dump နဲ့ အသက် ရှည်ရှည် ရှူထုတ်မယ်။ ဝိစိကိစ္ဆာအတွက်
+      ၁၀ မိနစ် Tiny Experiment စလုပ်မယ်။ ရောဂါနဲ့ ဆေး တည့်အောင် ပေးတတ်သွားရင် နေ့တိုင်း အကြည်ဓာတ်ကို
+      ကိုယ်တိုင် ပြန်တည်ဆောက်နိုင်ပါပြီ။
     sources:
       - {
-          title: "Bhante Henepola Gunaratana — Mindfulness in Plain English: Dealing with Distractions",
-          url: "https://wisdomexperience.org/product/mindfulness-plain-english/",
+          title: "The War of Art — Overcoming Internal Resistance (Steven Pressfield)",
+          url: "https://stevenpressfield.com/books/the-war-of-art/",
         }
     actions:
-      - { id: close-slide, type: slide.close, at: { mark: close-slide } }
-      - id: draw-s1
-        type: whiteboard.apply
-        at: { mark: draw-s1 }
-        open: true
-        upsertIds: [wb-title, wb-s1, wb-t1]
-        drawMs: 1200
-      - id: draw-s2
-        type: whiteboard.apply
-        at: { mark: draw-s2 }
-        upsertIds: [wb-s2, wb-t2]
-        drawMs: 900
-      - id: draw-s3
-        type: whiteboard.apply
-        at: { mark: draw-s3 }
-        upsertIds: [wb-s3, wb-t3]
-        drawMs: 900
+      - { id: show-s6a, type: slide.show, at: { mark: h5-open }, slideId: s6-bowl-doubt }
+      - { id: pt-s6a-work, type: slide.point, at: { mark: h5-work }, target: { x: 0.70, y: 0.38 } }
       - {
-          id: pt-s3,
-          type: whiteboard.point,
-          at: { afterAction: draw-s3 },
-          target: { assetId: wb-t3 },
+          id: pt-s6a-reset,
+          type: slide.point,
+          at: { mark: h5-reset },
+          target: { x: 0.70, y: 0.72 },
         }
+      - { id: show-s6b, type: slide.show, at: { mark: mat-all }, slideId: s6-reset-protocols }
+      - { id: pt-s6b-13, type: slide.point, at: { mark: mat-all }, target: { x: 0.50, y: 0.42 } }
+      - { id: pt-s6b-45, type: slide.point, at: { mark: mat-45 }, target: { x: 0.50, y: 0.78 } }
 
-  - id: practice
-    chapter: ၁၅ မိနစ် နီဝရဏ စစ်တမ်းနှင့် အကြည်ဓာတ် လေ့ကျင့်ခန်း
+  - id: name-it-and-quiz-board
+    chapter: နာမည်တပ် ထိန်းချုပ်ခြင်းနှင့် လက်တွေ့ Quiz
     narration: >-
-      [[mark:open-nb]] အခု notebook ထဲမှာ ဒီ lesson ရဲ့ အဓိကအချက် သုံးချက်နဲ့ ၁၅ မိနစ် လေ့ကျင့်ခန်းကို
-      ထည့်လိုက်ပါမယ်။ [[mark:type-nb]] မှတ်ထားရမယ့် အချက် သုံးချက်က ပထမ၊ စိတ်မကြည်လင်ချိန် အရေးကြီး
-      ဆုံးဖြတ်ချက်တွေ မချပါနဲ့။ ဒုတိယ၊ နီဝရဏ ငါးပါးကို နာမည်တပ်နိုင်တာနဲ့ သူတို့ရဲ့ စွမ်းအား လျော့ကျသွားပါတယ်။
-      တတိယ၊ စိတ်အေးချမ်း ကြည်လင်တဲ့ အကြည်ဓာတ်က ထက်မြက်တဲ့ ဉာဏ်ပညာရဲ့ အခြေခံပါ။ [[mark:sel-ex]]
-      ဒီနေရာမှာ pause လုပ်ပြီး ပြီးခဲ့တဲ့ တစ်ပတ်အတွင်း ကိုယ့်ကို အများဆုံး နှောင့်ယှက်ခဲ့တဲ့ နီဝရဏ နှစ်ခုနဲ့
-      သူတို့ပေါ်လာတိုင်း သုံးမယ့် စက္ကန့် ၆၀ reset ကို ရေးချကြည့်ပါ။ စိတ်ကို ကြည်လင်အောင် ထိန်းတတ်လာပြီဆိုရင်
-      နောက် lesson 2.3 မှာ ဘဝရဲ့ အတက်အကျ မမြဲခြင်းတရားနဲ့ စိတ်ဖိစီးမှုတွေကို ဘယ်လို ကြံ့ကြံ့ခံ ကျော်လွှားမလဲ
-      ဆက်လေ့လာသွားကြပါမယ်။
+      [[mark:nt-open]] စိတ်ပညာနဲ့ ဦးနှောက်သိပ္ပံမှာ အရမ်း အစွမ်းထက်တဲ့ နည်းလမ်းတစ်ခု ရှိပါတယ်။ Name It
+      to Tame It ပါ။ ကိုယ် အာရုံလွင့်ပြီး Tab ပြောင်းတော့မယ့် စက္ကန့်ပိုင်းမှာ ခဏ ရပ်ပြီး ငါ မတော်ဘူးလို့
+      ကိုယ့်ကိုယ်ကိုယ် မဆဲဘဲ၊ အခု ဝင်နေတာ ဗျာပါဒပဲ၊ ဒါမှမဟုတ် ဥဒ္ဓစ္စ လှိုင်းထနေတာပဲ လို့ နာမည်တပ်လိုက်ပါ။
+      [[mark:nt-trap]] နာမည်တပ်လိုက်တာနဲ့ ကိုယ်က ရေလှိုင်းထဲ မျောနေတဲ့သူ မဟုတ်တော့ဘဲ ကမ်းပေါ်ကနေ
+      ကြည့်နေတဲ့သူ ဖြစ်သွားပါတယ်။ ပြီးတော့ မှားတတ်တဲ့ အချက်တစ်ခုကို ရှောင်နိုင်ပါတယ်။ အိပ်ရေးပျက်
+      ရေညှိဖုံးနေတာကို ကော်ဖီ ၃ ခွက် ဆင့်သောက်လိုက်ရင် ရေညှိကနေ ဥဒ္ဓစ္စ လှိုင်းထတဲ့ ရေခွက်ထဲ
+      တိုက်ရိုက် ရောက်သွားတတ်လို့ပါ။
+      [[mark:q-open]] အခု လက်တွေ့ Quiz တစ်ခုနဲ့ စမ်းကြည့်ရအောင်ပါ။ ကိုယ်က ခက်ခဲတဲ့ Design Spec
+      ရေးဖို့ ထိုင်လိုက်ချိန်မှာ အသင်းဖော်ရဲ့ ကြမ်းတမ်းတဲ့ PR Comment တစ်ခု ဖတ်မိပြီး စိတ်ထဲ ပူလောင်လာတယ်။
+      လက်က Telegram ဖွင့်ချင်နေပြီ။ ဘာလုပ်သင့်လဲ။
+      [[mark:q-ab]] ရွေးချယ်စရာ သုံးခုပါ။ က — စိတ်တိုနေပေမဲ့ အံကြိတ်ပြီး Spec ကို ဆက်ရိုက်နေမယ်။
+      ခ — စိတ်ပြေအောင် Telegram နဲ့ Facebook ကို ၂၀ မိနစ်လောက် ခဏ ပွတ်လိုက်မယ်။
+      [[mark:q-c]] ဂ — အခု ဝင်နေတာ ဗျာပါဒ ဆူပွက်ရေပဲလို့ နာမည်တပ်မယ်၊ ၃ မိနစ် ထလျှောက် ရေသောက်မယ်၊
+      PR Comment အတွက် အချက်အလက် ၂ ကြောင်း မှတ်ထားပြီး Tab တွေအကုန်ပိတ်ကာ ၁၅ မိနစ် Timer နဲ့
+      Spec ပြန်စမယ်။ ဘယ်အဖြေက အမှန်ဆုံးလဲ။
+      [[mark:q-ans]] အဖြေမှန်က ဂ ပါ။ က ကို ရွေးရင် ပွက်နေတဲ့ ရေနဲ့ အလုပ်လုပ်မိလို့ တွေးခေါ်မှု
+      မကြည်လင်ဘဲ ခုခံကာကွယ်တဲ့ စာတွေပဲ ထွက်လာပါမယ်။ ခ ကို ရွေးရင် ဆူပွက်ရေထဲကို ဆေးဆိုးရေနဲ့
+      Attention Residue ထပ်လောင်းထည့်လိုက်သလို ဖြစ်ပြီး နောက် ၁ နာရီခွဲလုံး ပျက်စီးသွားပါမယ်။
+      ဂ ကတော့ ဗျာပါဒကို အရင် အေးစေပြီးမှ Tab ၁ ခုတည်းနဲ့ အကြည်ဓာတ် ပြန်တည်ဆောက်တဲ့ အမှန်ကန်ဆုံး နည်းပါ။
     sources:
       - {
-          title: "Life, Learning & Career Mastery Course Outline — Lesson 2.2",
-          url: "https://github.com/channyeintun/next-editor",
+          title: "Putting Feelings into Words — Affect Labeling (Matthew Lieberman, UCLA)",
+          url: "https://pubmed.ncbi.nlm.nih.gov/17576282/",
         }
     actions:
-      - { id: close-wb, type: whiteboard.apply, at: { mark: open-nb }, open: false }
+      - { id: show-s7, type: slide.show, at: { mark: nt-open }, slideId: s7-name-to-tame }
+      - { id: pt-s7-step, type: slide.point, at: { mark: nt-open }, target: { x: 0.50, y: 0.45 } }
+      - { id: pt-s7-trap, type: slide.point, at: { mark: nt-trap }, target: { x: 0.50, y: 0.83 } }
+      - { id: close-s7, type: slide.close, at: { mark: q-open } }
       - {
-          id: open-nb,
-          type: workspace.openFile,
-          at: { afterAction: close-wb },
-          path: notebook/06-mental-hindrances-clarity.md,
+          id: wb2-open,
+          type: whiteboard.apply,
+          at: { mark: q-open },
+          open: true,
+          clear: true,
+          upsertIds: [q-title],
+          drawMs: 800,
         }
-      - id: type-nb
-        type: editor.type
-        at: { mark: type-nb }
-        target:
-          {
-            file: notebook/06-mental-hindrances-clarity.md,
-            after: "## My Mental Clarity Log\n",
-            occurrence: 1,
-          }
-        text: |
+      - {
+          id: wb2-ab,
+          type: whiteboard.apply,
+          at: { mark: q-ab },
+          upsertIds: [q-a, q-a-t, q-b, q-b-t],
+          drawMs: 1400,
+        }
+      - {
+          id: wb2-c,
+          type: whiteboard.apply,
+          at: { mark: q-c },
+          upsertIds: [q-c, q-c-t],
+          drawMs: 1000,
+        }
+      - {
+          id: wb2-ans,
+          type: whiteboard.apply,
+          at: { mark: q-ans },
+          upsertIds: [q-ok, q-why],
+          drawMs: 1000,
+        }
 
-          ### 3 Key Takeaways
-          1. Never make major life or career decisions while the mental water is muddy.
-          2. Naming a hindrance (craving, anger, sloth, restlessness, doubt) weakens its grip.
-          3. Stillness and mental clarity (အကြည်ဓာတ်) let true insight surface naturally.
-
-          ### 15-Minute Hindrance Audit (Pause & Fill In)
-          - **Top hindrance that distracted me this week:** 
-          - **What usually triggers it:** 
-          - **My 60-second reset ritual:** 
-          - **5-minute silent breathing check-in completed? (Yes/No):** 
-        cadence: line-by-line
+  - id: mental-noise-practice
+    chapter: အနှစ်ချုပ်နှင့် ၁၅ မိနစ် Mental Noise Diagnostic လေ့ကျင့်ခန်း
+    narration: >-
+      [[mark:tk-open]] ဒီသင်ခန်းစာကနေ ယူသွားရမယ့် အနှစ်ချုပ် ၃ ချက်ပါ။ ပထမ — Attention Residue ကြောင့်
+      ၃၀ စက္ကန့် Chat စစ်ရုံနဲ့ မိနစ် ၂၀ အာရုံပျက်တတ်လို့ Deep Work ချိန်မှာ Tab ၁ ခုတည်း ကာကွယ်ပါ။
+      [[mark:tk-23]] ဒုတိယ — ဆေးဆိုး၊ ဆူပွက်၊ ရေညှိ၊ လှိုင်းထ၊ ရွှံ့နောက် ဆိုတဲ့ နီဝရဏ ၅ ပါးထဲက
+      ဘယ်တစ်ခု ဝင်နေလဲ တိတိကျကျ နာမည်တပ်ပါ။ တတိယ — ကိုယ့်ကိုယ်ကိုယ် မဆဲဘဲ သက်ဆိုင်ရာ ၃ မိနစ်
+      Reset Protocol ကို ချက်ချင်း အသုံးချပါ။
+      [[mark:ex-open]] အခု ၁၅ မိနစ် လက်တွေ့ လေ့ကျင့်ခန်းအတွက် မှတ်စုဖိုင်ကို ကြည့်ကြမယ်။ ဒီနေ့ကစပြီး
+      ၃ ရက်တိတိ ကိုယ် အာရုံလွင့်တိုင်း၊ အလုပ် ရွှေ့ဆိုင်းတိုင်း Mental Noise Diagnostic မှတ်တမ်းလေး
+      ချရေးကြည့်ပါ။
+      [[mark:ex-type]] မှတ်စုထဲမှာ ရေးပြထားသလို အချက် ၃ ချက်ပဲ မှတ်ပါ — ဘယ်အချိန် ဘာကြောင့် ဖြစ်လဲ
+      ဆိုတဲ့ Trigger၊ နီဝရဏ ၅ ပါးထဲက ဘယ်ရေခွက် ဝင်နေတာလဲ ဆိုတဲ့ Label၊ ပြီးတော့ ဘယ် Reset Protocol
+      သုံးလိုက်လဲ ဆိုတာပါ။ ၃ ရက် မှတ်လိုက်တာနဲ့ ကိုယ့်အလုပ်ကို အများဆုံး ဖျက်ဆီးနေတဲ့ နံပါတ် ၁
+      ရေခွက်ကို ရှင်းရှင်းလင်းလင်း မြင်သွားပါလိမ့်မယ်။
+      [[mark:tk-bridge]] ကဲ၊ နေ့စဉ် အာရုံ ကြည်လင်အောင် ထိန်းတတ်သွားပြီ ဆိုပါစို့။ ဒါပေမဲ့ တကယ့်ဘဝမှာ
+      အလုပ်ပြုတ်တာ၊ ဖောက်သည်ကြီး ဆုံးရှုံးတာ၊ ကျန်းမာရေး ထိခိုက်တာလို ကြီးမားတဲ့ လှိုင်းလုံးကြီးတွေ
+      ရိုက်ခတ်လာတဲ့အခါ စိတ်မပြိုလဲအောင် ဘယ်လို ခံနိုင်ရည် တည်ဆောက်မလဲ။ နောက်သင်ခန်းစာ Lesson 2.3 မှာ
+      မမြဲခြင်းတရား၊ လောကဓံ ၈ ပါးနဲ့ Stoic ခံနိုင်ရည် ပညာကို ဆက်လေ့လာကြပါမယ်။ ကျေးဇူးတင်ပါတယ် ခင်ဗျာ။
+    sources:
+      - {
+          title: "Life, Learning & Career Mastery — Module 2.2 Practice",
+          url: "https://nexteditor.dev",
+        }
+    actions:
+      - { id: wb2-close, type: whiteboard.apply, at: { mark: tk-open }, open: false }
+      - { id: show-s8, type: slide.show, at: { mark: tk-open }, slideId: s8-takeaways }
+      - { id: pt-s8-1, type: slide.point, at: { mark: tk-open }, target: { x: 0.35, y: 0.32 } }
+      - { id: pt-s8-23, type: slide.point, at: { mark: tk-23 }, target: { x: 0.35, y: 0.70 } }
+      - { id: close-s8, type: slide.close, at: { mark: ex-open } }
+      - { id: open-notes, type: workspace.openFile, at: { mark: ex-open }, path: notes.md }
       - id: sel-ex
         type: editor.select
-        at: { mark: sel-ex }
+        at: { mark: ex-open }
         target:
-          {
-            file: notebook/06-mental-hindrances-clarity.md,
-            text: "### 15-Minute Hindrance Audit (Pause & Fill In)\n- **Top hindrance that distracted me this week:** ",
-            occurrence: 1,
-          }
-      - {
-          id: expect-nb,
-          type: expect.file,
-          at: { afterAction: type-nb },
-          path: notebook/06-mental-hindrances-clarity.md,
-          contains: "### 15-Minute Hindrance Audit",
-        }
+          file: notes.md
+          text: "## 3. ၁၅ မိနစ် လက်တွေ့ လေ့ကျင့်ခန်း (Mental Noise Diagnostic)"
+          occurrence: 1
+      - id: type-log
+        type: editor.type
+        at: { mark: ex-type }
+        target:
+          file: notes.md
+          after: "- အာရုံလွင့်တိုင်း Trigger + ဘယ်နီဝရဏလဲ + ဘယ် Reset သုံးမလဲ မှတ်တမ်းတင်ပါ။\n"
+          occurrence: 1
+        text: |
+          - နေ့လယ် ၂:၃၀ | Trigger: PR Comment ကြမ်း | ရေခွက်: ဗျာပါဒ | Reset: ၃ မိနစ် လမ်းလျှောက် ရေသောက်
+          - နေ့လယ် ၃:၄၅ | Trigger: Bug မရှင်းနိုင် | ရေခွက်: ကာမစ္ဆန္ဒ | Reset: ဖုန်း တခြားအခန်းထား ၂၅ မိနစ် Timer
+          - ည ၉:၀၀ | Trigger: အလုပ်များ စိုးရိမ် | ရေခွက်: ဥဒ္ဓစ္စ | Reset: ၂ မိနစ် Paper Brain-Dump + ၁ ခု ရွေး
+        cadence: line-by-line
 
 checks:
   - { type: timing.p95Ms, max: 300 }
