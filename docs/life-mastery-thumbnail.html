@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="my">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Life &amp; Career Mastery thumbnail</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400..700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=block"
+    />
+    <!--
+      Life & Career Mastery course (Burmese) lesson thumbnail, 1280×720 (16:9).
+      Click a stop on the route under the frame, or press ← / →, to load another lesson
+      from LESSONS, or render the whole set with `bun docs/life-mastery-thumbnails/render.ts`.
+    -->
+    <style>
+      :root {
+        --ground: #0b0e14;
+        --card: #121824;
+        --rule: #2a3345;
+        --muted: #8a94a8;
+        --ink: #e9edf5;
+        --gold: #f6c453;
+        --teal: #4fd1c5;
+        --violet: #b794f6;
+        --blue: #60a5fa;
+        --gray: #9aa5b8;
+        --accent: var(--gold);
+        --sans:
+          Inter, "SF Pro Display", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+          "Noto Sans Myanmar", sans-serif;
+        --mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+        --mm: "Noto Sans Myanmar", Inter, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-width: max-content;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        padding: 32px 16px;
+        background: #2b2b2e;
+        font-family: var(--sans);
+      }
+
+      #thumb {
+        position: relative;
+        width: 1280px;
+        height: 720px;
+        flex: none;
+        overflow: hidden;
+        color: var(--ink);
+        background-color: var(--ground);
+        background-image: radial-gradient(#1b2232 1.3px, transparent 1.3px);
+        background-size: 32px 32px;
+        background-position: 16px 16px;
+      }
+
+      #thumb::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 960px;
+        height: 620px;
+        background: radial-gradient(
+          ellipse at 0 0,
+          color-mix(in srgb, var(--accent) 18%, transparent),
+          transparent 70%
+        );
+      }
+
+      .content {
+        position: relative;
+        z-index: 1;
+        height: 100%;
+        padding: 52px 64px 48px;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        gap: 28px;
+      }
+
+      .top-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font-family: var(--mono);
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+
+      .kicker-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 12px var(--accent);
+      }
+
+      .part-badge {
+        font-family: var(--mono);
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+        padding: 6px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--rule);
+        background: color-mix(in srgb, var(--card) 85%, transparent);
+      }
+
+      .main-grid {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 44px;
+        align-items: center;
+      }
+
+      .left-col {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .lesson-num {
+        font-family: var(--mono);
+        font-size: 84px;
+        font-weight: 800;
+        line-height: 0.95;
+        letter-spacing: -0.04em;
+        color: var(--accent);
+      }
+
+      .title {
+        font-family: var(--mm);
+        font-size: 40px;
+        font-weight: 700;
+        line-height: 1.42;
+        color: var(--ink);
+        margin: 0;
+      }
+
+      .subtitle {
+        font-family: var(--sans);
+        font-size: 19px;
+        font-weight: 500;
+        line-height: 1.5;
+        color: var(--muted);
+        margin: 0;
+      }
+
+      .board {
+        background: color-mix(in srgb, var(--card) 92%, transparent);
+        border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--rule));
+        border-radius: 20px;
+        padding: 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      }
+
+      .diagram {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .node {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 13px 16px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--rule);
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      .node.highlight {
+        border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+        background: color-mix(in srgb, var(--accent) 10%, transparent);
+      }
+
+      .node-tag {
+        font-family: var(--mono);
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--accent);
+        letter-spacing: 0.04em;
+      }
+
+      .arrow {
+        text-align: center;
+        font-family: var(--mono);
+        font-size: 14px;
+        color: var(--muted);
+        line-height: 1;
+      }
+
+      .real-line {
+        padding-top: 14px;
+        border-top: 1px dashed var(--rule);
+        font-family: var(--mono);
+        font-size: 14px;
+        line-height: 1.5;
+        color: var(--accent);
+      }
+
+      .footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-top: 1px solid var(--rule);
+        padding-top: 18px;
+      }
+
+      .chips {
+        display: flex;
+        gap: 10px;
+      }
+
+      .chip {
+        font-family: var(--mono);
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--gray);
+        padding: 5px 12px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--rule);
+      }
+
+      .brand {
+        font-family: var(--mono);
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--muted);
+        letter-spacing: 0.04em;
+      }
+
+      /* Navigation bar below the 1280x720 frame (not captured in screenshot) */
+      #nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        max-width: 1280px;
+        justify-content: center;
+      }
+
+      #nav button {
+        font-family: var(--mono);
+        font-size: 12px;
+        padding: 6px 10px;
+        border-radius: 6px;
+        border: 1px solid #444;
+        background: #1b1e26;
+        color: #ccc;
+        cursor: pointer;
+      }
+
+      #nav button.active {
+        background: var(--gold);
+        color: #0b0e14;
+        border-color: var(--gold);
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="thumb" data-part="1">
+      <div class="content">
+        <div class="top-bar">
+          <div class="kicker">
+            <span class="kicker-dot"></span>
+            <span>LIFE &amp; CAREER MASTERY</span>
+          </div>
+          <div class="part-badge" id="part-badge">PART 1 · LEARNING MASTERY</div>
+        </div>
+
+        <div class="main-grid">
+          <div class="left-col">
+            <div class="lesson-num" id="lesson-num">01</div>
+            <h1 class="title" id="lesson-title"></h1>
+            <p class="subtitle" id="lesson-sub"></p>
+          </div>
+
+          <div class="board">
+            <div class="diagram" id="diagram"></div>
+            <div class="real-line" id="real-line"></div>
+          </div>
+        </div>
+
+        <div class="footer">
+          <div class="chips" id="chips"></div>
+          <div class="brand">BURMESE EDITION · 16 LESSONS</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="nav"></div>
+
+    <script>
+      const PARTS = {
+        1: { name: "PART 1 · LEARNING MASTERY", color: "var(--gold)" },
+        2: { name: "PART 2 · INNER FOUNDATION", color: "var(--teal)" },
+        3: { name: "PART 3 · MINDSET & THINKING", color: "var(--violet)" },
+        4: { name: "PART 4 · PEOPLE & CAREER", color: "var(--blue)" },
+      };
+
+      window.LESSONS = [
+        {
+          number: 1,
+          slug: "life-mastery-01-feynman-technique",
+          part: 1,
+          title: "သင်ယူခြင်းအတတ်ပညာနှင့် Feynman Technique",
+          sub: "Master any concept by explaining it simply without jargon.",
+          nodes: [
+            { label: "1. Choose a Concept", tag: "STUDY" },
+            { label: "2. Teach It to a Child", tag: "SIMPLIFY", highlight: true },
+            { label: "3. Identify Knowledge Gaps", tag: "REVIEW" },
+          ],
+          real: "\"If you can't explain it simply, you don't understand it well enough.\"",
+          chips: ["Active Recall", "Mental Models", "Clarity"],
+        },
+        {
+          number: 2,
+          slug: "life-mastery-02-knowns-unknowns",
+          part: 1,
+          title: "မသိသေးသောအရာများကို သိမြင်ခြင်းနှင့် အဆင့်ဆင့်သင်ယူမှု",
+          sub: "Navigate from unconscious incompetence to true mastery.",
+          nodes: [
+            { label: "Unknown Unknowns", tag: "BLIND SPOT" },
+            { label: "Known Unknowns", tag: "AWARENESS", highlight: true },
+            { label: "Structured Step-by-Step Learning", tag: "GROWTH" },
+          ],
+          real: '"Knowing what you don\'t know is the beginning of wisdom."',
+          chips: ["Self-Awareness", "Roadmaps", "Deliberate Learning"],
+        },
+        {
+          number: 3,
+          slug: "life-mastery-03-ten-thousand-hours-habits",
+          part: 1,
+          title: "နာရီ ၁၀,၀၀၀ စည်းမျဉ်း၊ Pattern များနှင့် အလေ့အကျင့်",
+          sub: "Build compounding habits and recognize deep domain patterns.",
+          nodes: [
+            { label: "Daily Atomic Habits", tag: "CONSISTENCY" },
+            { label: "Pattern Recognition", tag: "10,000 HRS", highlight: true },
+            { label: "Compounding Mastery", tag: "EXPERTISE" },
+          ],
+          real: '"We are what we repeatedly do. Excellence is a habit."',
+          chips: ["Deliberate Practice", "Patterns", "Compounding"],
+        },
+        {
+          number: 4,
+          slug: "life-mastery-04-learning-roi-execution",
+          part: 1,
+          title: "သင်ယူမှု၏ အကျိုးအမြတ် (ROI) နှင့် လက်တွေ့အသုံးချခြင်း",
+          sub: "Turn passive knowledge into measurable real-world results.",
+          nodes: [
+            { label: "High-Leverage Skills", tag: "INPUT" },
+            { label: "Real-World Execution", tag: "ACTION", highlight: true },
+            { label: "Measurable Career ROI", tag: "OUTCOME" },
+          ],
+          real: '"Knowledge without execution is just entertainment."',
+          chips: ["Learning ROI", "Execution", "Leverage"],
+        },
+        {
+          number: 5,
+          slug: "life-mastery-05-morals-ethics-discipline",
+          part: 2,
+          title: "ကိုယ်ကျင့်တရားနှင့် စည်းကမ်း",
+          sub: "Character, integrity, and self-discipline as long-term foundations.",
+          nodes: [
+            { label: "Personal Ethics & Integrity", tag: "CHARACTER" },
+            { label: "Self-Discipline", tag: "DAILY", highlight: true },
+            { label: "Unshakeable Trust", tag: "REPUTATION" },
+          ],
+          real: '"Discipline is choosing between what you want now and what you want most."',
+          chips: ["Ethics", "Integrity", "Self-Discipline"],
+        },
+        {
+          number: 6,
+          slug: "life-mastery-06-mental-hindrances-clarity",
+          part: 2,
+          title: "နီဝရဏတရားများနှင့် စိတ်ကြည်လင်မှု",
+          sub: "Overcome mental hindrances to achieve deep focus and clarity.",
+          nodes: [
+            { label: "5 Mental Hindrances", tag: "NOISE" },
+            { label: "Mindful Observation", tag: "AWARENESS", highlight: true },
+            { label: "Clear, Focused Mind", tag: "CLARITY" },
+          ],
+          real: '"A calm mind sees the path that an anxious mind misses."',
+          chips: ["Mindfulness", "Mental Clarity", "Focus"],
+        },
+        {
+          number: 7,
+          slug: "life-mastery-07-impermanence-resilience",
+          part: 2,
+          title: "မမြဲခြင်းတရားနှင့် စိတ်ဖိစီးမှုကို ကျော်လွှားခြင်း",
+          sub: "Embrace impermanence to build emotional resilience under stress.",
+          nodes: [
+            { label: "Change & Uncertainty", tag: "REALITY" },
+            { label: "Acceptance & Detachment", tag: "RESILIENCE", highlight: true },
+            { label: "Calm Under Pressure", tag: "STRENGTH" },
+          ],
+          real: '"This too shall pass — adapt, endure, and keep moving."',
+          chips: ["Impermanence", "Resilience", "Stress Mastery"],
+        },
+        {
+          number: 8,
+          slug: "life-mastery-08-fulfillment-attention-economy",
+          part: 2,
+          title: "စစ်မှန်သော ပျော်ရွှင်မှုနှင့် Attention Economy မှ လွတ်မြောက်ခြင်း",
+          sub: "Reclaim your attention from algorithms and find true fulfillment.",
+          nodes: [
+            { label: "Algorithmic Distraction", tag: "TRAP" },
+            { label: "Reclaim Your Attention", tag: "FREEDOM", highlight: true },
+            { label: "Deep Fulfillment", tag: "PURPOSE" },
+          ],
+          real: '"Where your attention goes, your life energy flows."',
+          chips: ["Attention", "Digital Minimalism", "Fulfillment"],
+        },
+        {
+          number: 9,
+          slug: "life-mastery-09-choosing-mentors",
+          part: 3,
+          title: "သင်ယူရာတွင် ဆရာနှင့် ပတ်ဝန်းကျင် ရွေးချယ်တတ်မှု",
+          sub: "Accelerate growth by choosing the right mentors and environment.",
+          nodes: [
+            { label: "Curate Your Environment", tag: "CONTEXT" },
+            { label: "Learn from Proven Mentors", tag: "GUIDANCE", highlight: true },
+            { label: "Exponential Growth", tag: "VELOCITY" },
+          ],
+          real: '"You become the average of the five people you spend the most time with."',
+          chips: ["Mentorship", "Environment", "Peer Group"],
+        },
+        {
+          number: 10,
+          slug: "life-mastery-10-balanced-reading",
+          part: 3,
+          title: "သုတနှင့် ရသ မျှတစွာ စာဖတ်ခြင်း",
+          sub: "Balance analytical non-fiction with empathetic literature.",
+          nodes: [
+            { label: "သုတ (Non-Fiction & Logic)", tag: "KNOWLEDGE" },
+            { label: "ရသ (Literature & Empathy)", tag: "WISDOM", highlight: true },
+            { label: "Well-Rounded Perspective", tag: "SYNTHESIS" },
+          ],
+          real: '"Reading sharpens the mind; stories humanize the heart."',
+          chips: ["Balanced Reading", "Critical Thinking", "Empathy"],
+        },
+        {
+          number: 11,
+          slug: "life-mastery-11-system1-system2-biases",
+          part: 3,
+          title: "System 1 vs. System 2 နှင့် Cognitive Biases များ",
+          sub: "Recognize fast vs. slow thinking and avoid cognitive traps.",
+          nodes: [
+            { label: "System 1: Fast & Intuitive", tag: "AUTO" },
+            { label: "System 2: Slow & Analytical", tag: "DELIBERATE", highlight: true },
+            { label: "Debiased Decisions", tag: "JUDGMENT" },
+          ],
+          real: '"Slow down System 1 when the stakes are high."',
+          chips: ["System 1 & 2", "Cognitive Biases", "Decision Making"],
+        },
+        {
+          number: 12,
+          slug: "life-mastery-12-emotional-intelligence",
+          part: 3,
+          title: "Emotional Intelligence (EQ) နှင့် စိတ်ခံစားမှု ထိန်းချုပ်ခြင်း",
+          sub: "Master self-awareness, self-regulation, and empathy.",
+          nodes: [
+            { label: "Self-Awareness", tag: "RECOGNIZE" },
+            { label: "Emotional Regulation", tag: "PAUSE", highlight: true },
+            { label: "Empathetic Leadership", tag: "EQ" },
+          ],
+          real: '"Between stimulus and response there is a space — choose your response."',
+          chips: ["EQ", "Self-Regulation", "Empathy"],
+        },
+        {
+          number: 13,
+          slug: "life-mastery-13-open-mindedness-dots",
+          part: 4,
+          title: "Open-mindedness၊ Signal စစ်ထုတ်ခြင်းနှင့် Dots ချိတ်ဆက်ခြင်း",
+          sub: "Filter signal from noise and connect ideas across domains.",
+          nodes: [
+            { label: "Filter Signal from Noise", tag: "DISCERN" },
+            { label: "Stay Open-Minded", tag: "CURIOSITY", highlight: true },
+            { label: "Connect the Dots", tag: "INSIGHT" },
+          ],
+          real: '"Creativity is just connecting things across unexpected domains."',
+          chips: ["Open-Mindedness", "Signal vs Noise", "Synthesis"],
+        },
+        {
+          number: 14,
+          slug: "life-mastery-14-people-skills-luck",
+          part: 4,
+          title: "People Skills — ဘဝ၏ အရေးကြီးဆုံး စွမ်းရည်နှင့် Luck Surface Area",
+          sub: "Expand your luck surface area through genuine human connection.",
+          nodes: [
+            { label: "Do Meaningful Work", tag: "CRAFT" },
+            { label: "Share & Connect Authentically", tag: "PEOPLE", highlight: true },
+            { label: "Expanded Luck Surface Area", tag: "OPPORTUNITY" },
+          ],
+          real: '"Luck = Doing things × Telling people about them."',
+          chips: ["People Skills", "Luck Surface Area", "Trust"],
+        },
+        {
+          number: 15,
+          slug: "life-mastery-15-effective-communication",
+          part: 4,
+          title: "ထိရောက်သော ပြောဆိုဆက်ဆံရေးနှင့် နားထောင်တတ်မှု စွမ်းအား",
+          sub: "Communicate with clarity and listen to truly understand.",
+          nodes: [
+            { label: "Active Deep Listening", tag: "LISTEN" },
+            { label: "Clear, Structured Expression", tag: "SPEAK", highlight: true },
+            { label: "Alignment & Influence", tag: "IMPACT" },
+          ],
+          real: '"Most people listen to reply; great communicators listen to understand."',
+          chips: ["Communication", "Active Listening", "Clarity"],
+        },
+        {
+          number: 16,
+          slug: "life-mastery-16-soft-skills-networking",
+          part: 4,
+          title: "Soft Skills၊ Presentation၊ Interview နှင့် Networking",
+          sub: "Present with confidence, ace interviews, and build lasting networks.",
+          nodes: [
+            { label: "Storytelling & Presentation", tag: "STAGE" },
+            { label: "Interview Mastery", tag: "CAREER", highlight: true },
+            { label: "Authentic Networking", tag: "COMMUNITY" },
+          ],
+          real: '"Your network is built on how much value you give before you ask."',
+          chips: ["Presentation", "Interviews", "Networking"],
+        },
+      ];
+
+      function renderLesson(index) {
+        const lesson = window.LESSONS[index];
+        const part = PARTS[lesson.part];
+        const thumb = document.getElementById("thumb");
+        thumb.style.setProperty("--accent", part.color);
+
+        document.getElementById("part-badge").textContent = part.name;
+        document.getElementById("lesson-num").textContent = String(lesson.number).padStart(2, "0");
+        document.getElementById("lesson-title").textContent = lesson.title;
+        document.getElementById("lesson-sub").textContent = lesson.sub;
+        document.getElementById("real-line").textContent = lesson.real;
+
+        const diagram = document.getElementById("diagram");
+        diagram.innerHTML = "";
+        lesson.nodes.forEach((n, i) => {
+          const nodeEl = document.createElement("div");
+          nodeEl.className = "node" + (n.highlight ? " highlight" : "");
+          nodeEl.innerHTML = `<span>${n.label}</span><span class="node-tag">${n.tag}</span>`;
+          diagram.appendChild(nodeEl);
+          if (i < lesson.nodes.length - 1) {
+            const arrow = document.createElement("div");
+            arrow.className = "arrow";
+            arrow.textContent = "↓";
+            diagram.appendChild(arrow);
+          }
+        });
+
+        const chips = document.getElementById("chips");
+        chips.innerHTML = "";
+        lesson.chips.forEach((c) => {
+          const el = document.createElement("span");
+          el.className = "chip";
+          el.textContent = c;
+          chips.appendChild(el);
+        });
+
+        document.querySelectorAll("#nav button").forEach((btn, i) => {
+          btn.classList.toggle("active", i === index);
+        });
+      }
+
+      window.showLesson = (num) => {
+        const idx = window.LESSONS.findIndex((l) => l.number === num);
+        if (idx >= 0) renderLesson(idx);
+      };
+
+      const nav = document.getElementById("nav");
+      window.LESSONS.forEach((l, i) => {
+        const btn = document.createElement("button");
+        btn.textContent = String(l.number).padStart(2, "0");
+        btn.onclick = () => renderLesson(i);
+        nav.appendChild(btn);
+      });
+
+      let current = 0;
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") {
+          current = (current + 1) % window.LESSONS.length;
+          renderLesson(current);
+        } else if (e.key === "ArrowLeft") {
+          current = (current - 1 + window.LESSONS.length) % window.LESSONS.length;
+          renderLesson(current);
+        }
+      });
+
+      renderLesson(0);
+      window.thumbReady = document.fonts.ready;
+    </script>
+  </body>
+</html>
