@@ -1,349 +1,990 @@
-# Life, Learning & Career Mastery — Lesson 1.2 (Burmese)
-# Module 1: The Art of Learning & Mastery
-# Topic: Knowns, Unknowns & Sequential Mastery
-# Anchor books: Peak; Think Again; The Four Stages of Competence
+# Life, Learning & Career Mastery — Lesson 1.2 (02):
+# Knowns, Unknowns & Sequential Mastery (Masterclass Edition)
+#
+# Deep concept lesson teaching:
+#   1) Relatable Yangon hook: the "2-Hour Crash Course Illusion" (Ko Min Thu
+#      watching a 2-hour React/AI tutorial, peaking in confidence, then hitting
+#      production reality) & the full Dunning-Kruger Curve.
+#   2) Origin & Science: Kruger & Dunning's 1999 Cornell experiments (Dual
+#      Burden of Incompetence & False Consensus Effect), Donald Rumsfeld /
+#      Johari-style 4 Quadrants of Knowledge (Known Knowns, Known Unknowns,
+#      Unknown Knowns, Unknown Unknowns), and Noel Burch's Four Stages of
+#      Competence.
+#   3) Whiteboard 1: The Blindspot Discovery Loop — turning Unknown Unknowns
+#      into Known Unknowns and then Known Knowns via roadmaps, mentors,
+#      reality tests, and walk-back prerequisite repair.
+#   4) Concrete Worked Example: Sequential Mastery (Level A -> B -> C) vs
+#      building a 5th floor without pillars, plus a 12-week concrete numbers
+#      comparison between Shortcut Learner vs Sequential Learner.
+#   5) Deep Mechanics: Surviving the Valley of Despair (why feeling dumb is
+#      actually an epistemic upgrade), Epistemic Humility & Adam Grant's
+#      Think Again (Preacher, Prosecutor, Politician vs Scientist Mode), and
+#      Confident Humility / Calibration.
+#   6) Myanmar Career & Learning Playbook: 4 concrete operating rules.
+#   7) Whiteboard 2: Worked 3-Option Burmese Quiz (Data Analytics career switch
+#      technical test scenario).
+#   8) Recap, 15-Minute Prerequisite & Blindspot Audit exercise in `notes.md`,
+#      and smooth bridge to Lesson 03 (10,000 Hours & Deliberate Practice).
+#
+# Validate with:
+#   bun scripts/studio-director.ts src/studio/scripts/life-mastery-02-knowns-unknowns.yaml
+#   bun scripts/studio-compile-check.ts src/studio/scripts/life-mastery-02-knowns-unknowns.yaml
 schemaVersion: 1
 
 lesson:
   slug: life-mastery-02-knowns-unknowns
-  title: "Life & Career 02: မသိသေးသောအရာများကို သိမြင်ခြင်းနှင့် အဆင့်ဆင့်သင်ယူမှု"
+  title: "Life Mastery 02: မသိသေးသောအရာများကို သိမြင်ခြင်းနှင့် အဆင့်ဆင့်သင်ယူမှု"
   locale: my-MM
   workspace:
     lessonType: javascript
-    name: Life & Career Mastery
-    entryFilePath: notebook/02-knowns-unknowns.md
+    name: Life, Learning & Career Mastery
+    entryFilePath: notes.md
     sidebarStartsCollapsed: true
     files:
-      README.md: |
-        # ဘဝ၊ အသိပညာနှင့် အသက်မွေးဝမ်းကျောင်းဆိုင်ရာ လက်တွေ့လမ်းညွှန်
+      notes.md: |
+        # Lesson 02: Knowns, Unknowns & Sequential Mastery
 
-        ## Module 1 — Lesson 1.2
-        - **Lesson 1.2**: မသိသေးသောအရာများကို သိမြင်ခြင်းနှင့် အဆင့်ဆင့်သင်ယူမှု (`notebook/02-knowns-unknowns.md`)
-        - Anchor Books: *Peak*, *Think Again*, *The Four Stages of Competence*
-      notebook/02-knowns-unknowns.md: |+
-        # Lesson 1.2 — Knowns, Unknowns & Sequential Mastery
+        ## 1. Dunning-Kruger Effect & အသိပညာ အကွက် ၄ ကွက်
+        - **Dual Burden of Incompetence** — စွမ်းရည်နည်းနေချိန်မှာ ကိုယ် ဘယ်လောက် မတတ်သေးလဲ တိုင်းတာနိုင်တဲ့ ဉာဏ်ပါ နည်းနေတတ်ခြင်း (Kruger & Dunning, 1999)
+        - **Known Knowns** — ကိုယ်သိနေမှန်း သိပြီး နေ့စဉ် ကျွမ်းကျင်စွာ သုံးနေတဲ့ စွမ်းရည်များ
+        - **Known Unknowns** — ကိုယ်မသိသေးမှန်း သိနေလို့ စာရင်းလုပ် သင်ယူနိုင်တဲ့ ခေါင်းစဉ်များ
+        - **Unknown Knowns** — အတွေ့အကြုံအရ အလိုလို တတ်နေပြီး ပြန်သင်ပေးမှ သတိထားမိတဲ့ Tacit Skills
+        - **Unknown Unknowns** — ကိုယ်မသိမှန်းတောင် မသိသေးတဲ့ မျက်ကွယ်နေရာများ (အန္တရာယ်အကြီးဆုံး + အခွင့်အလမ်းအကြီးဆုံး)
 
-        ## Core Principle
-        > "The greatest enemy of knowledge is not ignorance, it is the illusion of knowledge."
+        ## 2. Four Stages of Competence & Sequential Mastery
+        - **Stage 1: Unconscious Incompetence** — မတတ်မှန်း မသိသေး (Peak of Mount Stupid)
+        - **Stage 2: Conscious Incompetence** — မတတ်မှန်း သိလာ (Valley of Despair — တကယ် တိုးတက်စပြုတဲ့နေရာ!)
+        - **Stage 3: Conscious Competence** — အာရုံစိုက်ပြီး မှန်အောင် လုပ်နိုင် (Slope of Enlightenment)
+        - **Stage 4: Unconscious Competence** — အလိုလို ကျွမ်းကျင်စွာ လုပ်နိုင် (Plateau of Sustainability)
+        - **Sequential Mastery** — Level A (Foundations) -> Level B (Core Craft) -> Level C (Scale & Production)။ Level C မှာ ထစ်တိုင်း A နဲ့ B ကို ပြန်စစ်ပါ။
 
-        ## My Prerequisite & Blindspot Map
+        ## 3. Epistemic Humility (Adam Grant — Think Again)
+        - **Preacher** (ကိုယ့်အယူအဆကို ဟောပြော) / **Prosecutor** (သူများအမှားကို စစ်ဆေး) / **Politician** (လူကြိုက်များအောင် ပြော) တို့ကို ရှောင်ပါ။
+        - **Scientist Mode** — ကိုယ့်အယူအဆကို Hypothesis လို့ သဘောထားပြီး အချက်အလက်အသစ် တွေ့ရင် ဝမ်းသာစွာ ပြင်ဆင်ပါ (Confident Humility)။
+
+        ## 4. ၁၅ မိနစ် လက်တွေ့ လေ့ကျင့်ခန်း (Prerequisite & Blindspot Audit)
+        - ကိုယ်လက်ရှိ သင်ချင်နေတဲ့ အဆင့်မြင့် စွမ်းရည် (Level C) တစ်ခုကို ရွေးပါ။
+        - အဲဒီနယ်ပယ်ရဲ့ Roadmap သို့မဟုတ် Senior တစ်ယောက်ရဲ့ လမ်းညွှန်ကို ရှာကြည့်ပြီး ကိုယ်မသိသေးတဲ့ အခြေခံ A နဲ့ B ခေါင်းစဉ်တွေကို အစဉ်လိုက် ချရေးပါ။
+      index.html: |
+        <!doctype html>
+        <html lang="my">
+          <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>Life Mastery 02: Knowns, Unknowns &amp; Sequential Mastery</title>
+            <link rel="stylesheet" href="style.css" />
+          </head>
+          <body>
+            <main class="card">
+              <p class="course">Life, Learning &amp; Career Mastery · Lesson 02</p>
+              <h1>Knowns, Unknowns &amp; Sequential Mastery</h1>
+            </main>
+          </body>
+        </html>
+      style.css: |
+        body {
+          margin: 0;
+          min-height: 100vh;
+          display: grid;
+          place-items: center;
+          font-family: "Noto Sans Myanmar", "Myanmar Sangam MN", "Padauk", system-ui, sans-serif;
+          background: #0f172a;
+          color: #f8fafc;
+        }
+        .card {
+          padding: 2rem 2.5rem;
+          background: #1e293b;
+          border: 2px solid #38bdf8;
+          border-radius: 16px;
+        }
+        .course {
+          margin: 0 0 0.5rem;
+          color: #38bdf8;
+          font-weight: 600;
+        }
+        h1 {
+          margin: 0;
+          line-height: 1.6;
+        }
       package.json: |
         {
-          "name": "life-career-mastery",
+          "name": "life-mastery-02",
           "private": true,
           "version": "1.0.0",
           "scripts": {
             "dev": "echo concept lesson: nothing to run"
           }
         }
+
   slides:
-    - id: hook-1
+    # Slide 1A: Hook 1 — 2-Hour Crash Course vs Monday Reality
+    - id: s1-hook-1
       contentType: html
-      name: "Dunning-Kruger Curve"
+      name: "Hook 1: ၂ နာရီ Crash Course နဲ့ တနင်္လာနေ့ လက်တွေ့"
       content: |
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-        <style>
-          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
-          .mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
-          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-          @keyframes dr{from{stroke-dasharray:1;stroke-dashoffset:1;opacity:.2}to{stroke-dasharray:1;stroke-dashoffset:0;opacity:1}}
-          @keyframes pulse{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:1;transform:scale(1.12)}}
-          .in{animation:in .55s ease-out both}
-          .d1{animation-delay:.2s}.d2{animation-delay:.4s}
-          .dr{animation:dr 1.2s ease-out both}
-          .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-in-out infinite}
-          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
-        </style>
-        <defs>
-          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
-          <radialGradient id="g1" cx="0.2" cy="0.2" r="0.8"><stop offset="0" stop-color="#fc8181" stop-opacity="0.14"/><stop offset="1" stop-color="#fc8181" stop-opacity="0"/></radialGradient>
-        </defs>
-        <rect width="1600" height="900" fill="#0b0e14"/>
-        <rect width="1600" height="900" fill="url(#dots)"/>
-        <rect width="1600" height="900" fill="url(#g1)"/>
-        <text x="80" y="84" font-size="22" fill="#fc8181" font-weight="700" letter-spacing="0.16em">MODULE 1 · LESSON 1.2</text>
-        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">နည်းနည်းသိလေ အကုန်သိပြီ ထင်လေ — ဘာကြောင့်လဲ</text>
-        <line x1="170" y1="740" x2="1450" y2="740" stroke="#475569" stroke-width="3"/>
-        <line x1="170" y1="740" x2="170" y2="250" stroke="#475569" stroke-width="3"/>
-        <text x="1440" y="788" font-size="23" text-anchor="end" fill="#8a94a8" font-weight="600">Real Competence →</text>
-        <text x="150" y="268" font-size="23" text-anchor="end" fill="#8a94a8" font-weight="600">Confidence</text>
-        <path d="M180 730 C 260 680, 310 290, 410 290 C 510 290, 560 660, 720 660 C 900 660, 1120 420, 1410 340" fill="none" stroke="#4fd1c5" stroke-width="6" stroke-linecap="round" class="dr" pathLength="1"/>
-        <g class="in">
-          <circle cx="410" cy="290" r="18" fill="#fc8181" class="pulse"/>
-          <rect x="448" y="245" width="380" height="95" rx="16" fill="#121824" stroke="#fc8181" stroke-width="2.5"/>
-          <text x="472" y="286" font-size="25" fill="#fc8181" font-weight="700">Peak of Mount Stupid</text>
-          <text x="472" y="320" font-size="21" fill="#cbd5e0">Unknown Unknowns ကို မမြင်သေး</text>
-        </g>
-        <g class="in d1">
-          <circle cx="720" cy="660" r="16" fill="#f6c453"/>
-          <rect x="570" y="545" width="370" height="92" rx="16" fill="#121824" stroke="#f6c453" stroke-width="2.5"/>
-          <text x="595" y="586" font-size="25" fill="#f6c453" font-weight="700">Valley of Despair</text>
-          <text x="595" y="618" font-size="21" fill="#cbd5e0">မသိသေးတာ များမှန်း သိလာတဲ့နေရာ</text>
-        </g>
-        <g class="in d2">
-          <circle cx="1360" cy="355" r="16" fill="#68d391"/>
-          <rect x="1030" y="235" width="420" height="92" rx="16" fill="#121824" stroke="#68d391" stroke-width="2.5"/>
-          <text x="1055" y="276" font-size="25" fill="#68d391" font-weight="700">Slope of Enlightenment</text>
-          <text x="1055" y="308" font-size="21" fill="#cbd5e0">အခြေခံခိုင်မာလာတဲ့ စစ်မှန်သော ယုံကြည်မှု</text>
-        </g>
+          <style>
+            .bg{fill:#0b1120}.title{font:700 46px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .sub{font:500 23px "Noto Sans Myanmar",system-ui,sans-serif;fill:#94a3b8}
+            .h2{font:700 30px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            .big{font:800 42px "Noto Sans Myanmar",system-ui,sans-serif}
+            @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+            @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+            .c1{animation:fadeUp .55s ease-out both}.c2{animation:fadeUp .55s .22s ease-out both}
+            .boom{transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-in-out infinite}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="92" class="tag" fill="#38bdf8">MODULE 1 · LESSON 02 · KNOWNS, UNKNOWNS &amp; SEQUENTIAL MASTERY</text>
+          <text x="100" y="154" class="title">၂ နာရီ Crash Course ကြည့်ပြီး တကယ့် အလုပ်နဲ့ တွေ့တဲ့အခါ</text>
+          <g class="c1">
+            <rect x="100" y="220" width="660" height="470" rx="24" fill="#0d281f" stroke="#22c55e" stroke-width="2.5"/>
+            <text x="145" y="280" class="tag" fill="#4ade80">SUNDAY NIGHT · YOUTUBE CRASH COURSE</text>
+            <text x="145" y="336" class="h2" fill="#86efac">ကိုမင်းသူ — ၂ နာရီနဲ့ AI App ဆောက်ကြည့်</text>
+            <rect x="145" y="374" width="570" height="110" rx="16" fill="#111c34" stroke="#38bdf8" stroke-width="2"/>
+            <text x="175" y="420" class="body" fill="#e2e8f0">YouTube ဗီဒီယိုအတိုင်း Copy-Paste လိုက်ရိုက်</text>
+            <text x="175" y="458" class="body" fill="#7dd3fc">Localhost မှာ Chat UI လှလှလေး ပေါ်လာပြီ!</text>
+            <text x="430" y="560" text-anchor="middle" class="big" fill="#4ade80">Confidence: 95%</text>
+            <text x="430" y="616" text-anchor="middle" class="body" fill="#bbf7d0">“React နဲ့ AI Agents ငါ တတ်သွားပြီ! Freelance လက်ခံလို့ရပြီ”</text>
+          </g>
+          <g class="c2">
+            <rect x="840" y="220" width="660" height="470" rx="24" fill="#2a1215" stroke="#ef4444" stroke-width="2.5"/>
+            <text x="885" y="280" class="tag" fill="#f87171">MONDAY MORNING · REAL CLIENT PROJECT</text>
+            <text x="885" y="336" class="h2" fill="#fca5a5">တကယ့် Production Error တွေနဲ့ ထိပ်တိုက်တွေ့</text>
+            <rect x="885" y="374" width="570" height="145" rx="16" fill="#1c1018" stroke="#f59e0b" stroke-width="2"/>
+            <text x="915" y="416" class="body" fill="#fde68a">• User ၅၀ ပြိုင်သုံးတော့ API Rate Limit &amp; Timeout</text>
+            <text x="915" y="454" class="body" fill="#fde68a">• Auth Token သက်တမ်းကုန်တော့ App တစ်ခုလုံး Crash</text>
+            <text x="915" y="492" class="body" fill="#fde68a">• Async Race Condition ကြောင့် State တွေ ရှုပ်ကုန်</text>
+            <g class="boom">
+              <text x="1170" y="585" text-anchor="middle" class="big" fill="#f87171">Confidence: 10%</text>
+            </g>
+            <text x="1170" y="636" text-anchor="middle" class="body" fill="#fecaca">“ဘာမှန်းတောင် မသိတော့ဘူး... ငါ ဒီနယ်ပယ်နဲ့ မတန်ဘူးထင်တယ်”</text>
+          </g>
+          <rect x="100" y="730" width="1400" height="110" rx="20" fill="#171936" stroke="#a78bfa" stroke-width="2"/>
+          <text x="800" y="778" text-anchor="middle" class="h2" fill="#ddd6fe">ဘာကြောင့် နည်းနည်းပဲ သိချိန်မှာ ယုံကြည်မှု အမြင့်ဆုံး ဖြစ်နေတတ်တာလဲ?</text>
+          <text x="800" y="818" text-anchor="middle" class="sub">ကိုမင်းသူ ဉာဏ်မကောင်းလို့ မဟုတ်ပါ — လူသားဦးနှောက်ရဲ့ မျက်ကွယ်ယန္တရားကြောင့်ပါ</text>
         </svg>
-    - id: johari-1
+
+    # Slide 1B: Hook 2 — Dunning-Kruger Curve
+    - id: s1-hook-2
       contentType: html
-      name: "Knowns & Unknowns Matrix 1/2"
+      name: "Hook 2: Dunning-Kruger Curve"
       content: |
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-        <style>
-          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
-          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-          .in{animation:in .5s ease-out both}
-          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
-        </style>
-        <defs>
-          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
-          <radialGradient id="g1" cx="0.2" cy="0.2" r="0.8"><stop offset="0" stop-color="#6cb2f5" stop-opacity="0.14"/><stop offset="1" stop-color="#6cb2f5" stop-opacity="0"/></radialGradient>
-        </defs>
-        <rect width="1600" height="900" fill="#0b0e14"/>
-        <rect width="1600" height="900" fill="url(#dots)"/>
-        <rect width="1600" height="900" fill="url(#g1)"/>
-        <text x="80" y="84" font-size="22" fill="#6cb2f5" font-weight="700" letter-spacing="0.16em">THE 4 QUADRANTS OF KNOWLEDGE</text>
-        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">သိတာနဲ့ မသိတာရဲ့ အကွက် ၄ ကွက်</text>
-        <g class="in">
-          <rect x="120" y="220" width="650" height="280" rx="22" fill="#121824" stroke="#68d391" stroke-width="2.5"/>
-          <rect x="120" y="220" width="650" height="280" rx="22" fill="#68d391" opacity="0.08"/>
-          <text x="160" y="284" font-size="30" fill="#68d391" font-weight="700">1. Known Knowns</text>
-          <text x="160" y="338" font-size="25" fill="#edf2f7">ကိုယ်သိနေမှန်း ကိုယ်တိုင်သိတဲ့အရာများ</text>
-          <text x="160" y="388" font-size="22" fill="#8a94a8">နေ့စဉ် ကျွမ်းကျင်စွာ သုံးနေတဲ့ စွမ်းရည်တွေ</text>
-          <text x="160" y="438" font-size="22" fill="#68d391">ဥပမာ — စာစီစာရိုက်၊ ကိုယ့်နေ့စဉ် အလုပ်တာဝန်</text>
-        </g>
-        <g class="in" style="animation-delay:.2s">
-          <rect x="830" y="220" width="650" height="280" rx="22" fill="#121824" stroke="#f6c453" stroke-width="2.5"/>
-          <rect x="830" y="220" width="650" height="280" rx="22" fill="#f6c453" opacity="0.08"/>
-          <text x="870" y="284" font-size="30" fill="#f6c453" font-weight="700">2. Known Unknowns</text>
-          <text x="870" y="338" font-size="25" fill="#edf2f7">ကိုယ်မသိသေးမှန်း သိနေတဲ့အရာများ</text>
-          <text x="870" y="388" font-size="22" fill="#8a94a8">သင်ယူဖို့ စာရင်းထဲ ထည့်ထားနိုင်တဲ့ ခေါင်းစဉ်တွေ</text>
-          <text x="870" y="438" font-size="22" fill="#f6c453">ဥပမာ — ငါ System Design မတတ်သေးဘူး</text>
-        </g>
+          <style>
+            .bg{fill:#0b1120}.title{font:700 46px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 26px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 21px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes draw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+            @keyframes pulse{0%,100%{opacity:.65;transform:scale(1)}50%{opacity:1;transform:scale(1.18)}}
+            .curve{animation:draw 1.4s ease-out both}
+            .dot{transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-in-out infinite}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="90" class="tag" fill="#f59e0b">THE DUNNING-KRUGER EFFECT · CONFIDENCE VS. COMPETENCE</text>
+          <text x="100" y="150" class="title">နည်းနည်းသိလေ အကုန်သိပြီ ထင်လေ — ယုံကြည်မှု မျဉ်းကွေး</text>
+          <line x1="170" y1="740" x2="1480" y2="740" stroke="#475569" stroke-width="3.5"/>
+          <line x1="170" y1="740" x2="170" y2="230" stroke="#475569" stroke-width="3.5"/>
+          <text x="1475" y="790" text-anchor="end" class="h2" fill="#94a3b8">တကယ့် ကျွမ်းကျင်မှု (Real Competence) →</text>
+          <text x="152" y="252" text-anchor="end" class="h2" fill="#94a3b8">Confidence</text>
+          <path d="M180 725 C 250 670, 295 280, 395 280 C 495 280, 565 655, 730 655 C 930 655, 1140 430, 1430 355" fill="none" stroke="#38bdf8" stroke-width="7" stroke-linecap="round" class="curve" pathLength="1"/>
+          <circle cx="395" cy="280" r="18" fill="#ef4444" class="dot"/>
+          <rect x="435" y="220" width="445" height="118" rx="18" fill="#2a1215" stroke="#ef4444" stroke-width="2.5"/>
+          <text x="462" y="264" class="h2" fill="#f87171">1. Peak of Mount Stupid</text>
+          <text x="462" y="302" class="body">Unknown Unknowns တွေကို လုံးဝ မမြင်သေး</text>
+          <circle cx="730" cy="655" r="17" fill="#f59e0b"/>
+          <rect x="530" y="490" width="440" height="122" rx="18" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2.5"/>
+          <text x="556" y="534" class="h2" fill="#fbbf24">2. Valley of Despair</text>
+          <text x="556" y="572" class="body">ငါ မသိသေးတာ အများကြီးပါလား သိလာချိန်</text>
+          <circle cx="1110" cy="465" r="16" fill="#a78bfa"/>
+          <rect x="1030" y="510" width="445" height="116" rx="18" fill="#171936" stroke="#a78bfa" stroke-width="2.5"/>
+          <text x="1056" y="554" class="h2" fill="#c084fc">3. Slope of Enlightenment</text>
+          <text x="1056" y="592" class="body">အခြေခံ A/B ကို အဆင့်ဆင့် ပြန်တည်ဆောက်</text>
+          <circle cx="1415" cy="358" r="16" fill="#22c55e"/>
+          <rect x="1020" y="215" width="465" height="118" rx="18" fill="#0d281f" stroke="#22c55e" stroke-width="2.5"/>
+          <text x="1048" y="259" class="h2" fill="#4ade80">4. Plateau of Sustainability</text>
+          <text x="1048" y="297" class="body">တကယ့် စွမ်းရည်နဲ့ ကိုက်ညီတဲ့ တည်ငြိမ် ယုံကြည်မှု</text>
         </svg>
-    - id: johari-2
+
+    # Slide 2A: 1999 Cornell Experiment (Kruger & Dunning)
+    - id: s2-dk-science
       contentType: html
-      name: "Knowns & Unknowns Matrix 2/2"
+      name: "၁၉၉၉ Cornell စမ်းသပ်ချက် (Kruger & Dunning)"
       content: |
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-        <style>
-          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
-          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-          @keyframes pulse{0%,100%{stroke-opacity:.5}50%{stroke-opacity:1}}
-          .in{animation:in .5s ease-out both}
-          .glow{animation:pulse 2s ease-in-out infinite}
-          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
-        </style>
-        <defs>
-          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
-          <radialGradient id="g2" cx="0.78" cy="0.78" r="0.5"><stop offset="0" stop-color="#fc8181" stop-opacity="0.2"/><stop offset="1" stop-color="#fc8181" stop-opacity="0"/></radialGradient>
-        </defs>
-        <rect width="1600" height="900" fill="#0b0e14"/>
-        <rect width="1600" height="900" fill="url(#dots)"/>
-        <rect width="1600" height="900" fill="url(#g2)"/>
-        <text x="80" y="84" font-size="22" fill="#6cb2f5" font-weight="700" letter-spacing="0.16em">THE 4 QUADRANTS OF KNOWLEDGE</text>
-        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">သိတာနဲ့ မသိတာရဲ့ အကွက် ၄ ကွက်</text>
-        <g opacity="0.72">
-          <rect x="120" y="220" width="650" height="280" rx="22" fill="#121824" stroke="#68d391" stroke-width="2"/>
-          <text x="160" y="284" font-size="30" fill="#68d391" font-weight="700">1. Known Knowns</text>
-          <text x="160" y="338" font-size="25" fill="#edf2f7">ကိုယ်သိနေမှန်း ကိုယ်တိုင်သိတဲ့အရာများ</text>
-          <text x="160" y="388" font-size="22" fill="#8a94a8">နေ့စဉ် ကျွမ်းကျင်စွာ သုံးနေတဲ့ စွမ်းရည်တွေ</text>
-          <rect x="830" y="220" width="650" height="280" rx="22" fill="#121824" stroke="#f6c453" stroke-width="2"/>
-          <text x="870" y="284" font-size="30" fill="#f6c453" font-weight="700">2. Known Unknowns</text>
-          <text x="870" y="338" font-size="25" fill="#edf2f7">ကိုယ်မသိသေးမှန်း သိနေတဲ့အရာများ</text>
-          <text x="870" y="388" font-size="22" fill="#8a94a8">သင်ယူဖို့ စာရင်းထဲ ထည့်ထားနိုင်တဲ့ ခေါင်းစဉ်တွေ</text>
-        </g>
-        <g class="in">
-          <rect x="120" y="545" width="650" height="280" rx="22" fill="#121824" stroke="#b794f6" stroke-width="2.5"/>
-          <rect x="120" y="545" width="650" height="280" rx="22" fill="#b794f6" opacity="0.08"/>
-          <text x="160" y="609" font-size="30" fill="#b794f6" font-weight="700">3. Unknown Knowns</text>
-          <text x="160" y="663" font-size="25" fill="#edf2f7">အလေ့အကျင့်အရ တတ်နေပြီး မေ့နေတဲ့အရာများ</text>
-          <text x="160" y="713" font-size="22" fill="#8a94a8">အတွေ့အကြုံက ရလာတဲ့ intuition နဲ့ tacits skills</text>
-          <text x="160" y="763" font-size="22" fill="#b794f6">တခြားသူကို ပြန်သင်ပေးမှ ပြန်ပေါ်လာတတ်တယ်</text>
-        </g>
-        <g class="in" style="animation-delay:.22s">
-          <rect x="830" y="545" width="650" height="280" rx="22" fill="#121824" stroke="#fc8181" stroke-width="3.5" class="glow"/>
-          <rect x="830" y="545" width="650" height="280" rx="22" fill="#fc8181" opacity="0.12"/>
-          <text x="870" y="609" font-size="30" fill="#fc8181" font-weight="700">4. Unknown Unknowns ★</text>
-          <text x="870" y="663" font-size="25" fill="#edf2f7">ကိုယ်မသိမှန်းတောင် မသိတဲ့ မျက်ကွယ်နေရာများ</text>
-          <text x="870" y="713" font-size="22" fill="#cbd5e0">အန္တရာယ်အကြီးဆုံးဖြစ်သလို အခွင့်အလမ်းအကြီးဆုံး</text>
-          <text x="870" y="763" font-size="22" fill="#fc8181" font-weight="600">စာကျယ်ကျယ်ဖတ်၊ mentor နဲ့ ဆွေးနွေးမှ မြင်လာ</text>
-        </g>
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            .num{font:800 44px system-ui,sans-serif}
+            @keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+            .bar{transform-box:fill-box;transform-origin:bottom;animation:grow .8s ease-out both}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="88" class="tag" fill="#38bdf8">ORIGIN &amp; SCIENCE · CORNELL UNIVERSITY (1999)</text>
+          <text x="100" y="148" class="title">Kruger &amp; Dunning စမ်းသပ်ချက် — ဘာကြောင့် အမှန်ကို မမြင်တာလဲ</text>
+          <rect x="100" y="210" width="760" height="470" rx="22" fill="#111c34" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="140" y="264" class="h2" fill="#38bdf8">အောက်ဆုံး ၂၅% အဖွဲ့၏ ရလဒ် (Logic, Grammar, Humor)</text>
+          <line x1="170" y1="590" x2="790" y2="590" stroke="#475569" stroke-width="3"/>
+          <rect x="240" y="518" width="160" height="72" rx="10" fill="#ef4444" class="bar"/>
+          <text x="320" y="500" text-anchor="middle" class="num" fill="#f87171">12th</text>
+          <text x="320" y="632" text-anchor="middle" class="body">တကယ့် ရမှတ်</text>
+          <text x="320" y="660" text-anchor="middle" class="body" fill="#94a3b8">(Actual Score)</text>
+          <rect x="520" y="340" width="160" height="250" rx="10" fill="#f59e0b" class="bar"/>
+          <text x="600" y="322" text-anchor="middle" class="num" fill="#fbbf24">62nd</text>
+          <text x="600" y="632" text-anchor="middle" class="body">ကိုယ့်ကိုယ်ကိုယ် ထင်မှတ်ချက်</text>
+          <text x="600" y="660" text-anchor="middle" class="body" fill="#94a3b8">(Self-Estimate)</text>
+          <rect x="900" y="210" width="600" height="220" rx="22" fill="#2a1215" stroke="#ef4444" stroke-width="2.5"/>
+          <text x="940" y="264" class="tag" fill="#f87171">1. DUAL BURDEN OF INCOMPETENCE</text>
+          <text x="940" y="314" class="h2" fill="#fca5a5">နှစ်ထပ် ဝန်ထုပ်ဝန်ပိုး</text>
+          <text x="940" y="358" class="body">အလုပ်တစ်ခုကို မှန်အောင် လုပ်ဖို့ လိုတဲ့ စွမ်းရည်နဲ့</text>
+          <text x="940" y="394" class="body">ကိုယ်မှားနေမှန်း သိဖို့ လိုတဲ့ စွမ်းရည်က အတူတူပဲ!</text>
+          <rect x="900" y="460" width="600" height="220" rx="22" fill="#171936" stroke="#a78bfa" stroke-width="2.5"/>
+          <text x="940" y="514" class="tag" fill="#c084fc">2. FALSE CONSENSUS EFFECT</text>
+          <text x="940" y="564" class="h2" fill="#ddd6fe">တကယ်တော်သူတွေ ဘာလို့ နှိမ့်ချမိလဲ</text>
+          <text x="940" y="608" class="body">ထိပ်ဆုံး ၂၅% က ကိုယ့်အတွက် လွယ်နေတော့</text>
+          <text x="940" y="644" class="body">တခြားသူတွေလည်း ဒီလောက်တော့ သိမှာပဲလို့ တွက်မိ</text>
+          <rect x="100" y="715" width="1400" height="115" rx="18" fill="#0d281f" stroke="#22c55e" stroke-width="2"/>
+          <text x="800" y="764" text-anchor="middle" class="h2" fill="#4ade80">စမ်းသပ်ချက်ရဲ့ မျှော်လင့်ချက် — Training ပေးလိုက်တာနဲ့ ကိုယ့်အမှားကိုယ် ချက်ချင်း မြင်လာတယ်</text>
+          <text x="800" y="804" text-anchor="middle" class="body">အခြေခံ ပညာ တိုးလာတာနဲ့အမျှ ကိုယ့်အရည်အချင်းကို တိုင်းတာနိုင်စွမ်းပါ အတူ တိုးတက်လာပါတယ်</text>
         </svg>
-    - id: pyramid-1
+
+    # Slide 2B: The 4 Quadrants of Knowledge
+    - id: s2-quadrants
       contentType: html
-      name: "Sequential Mastery Pyramid"
+      name: "အသိပညာ အကွက် ၄ ကွက် (4 Quadrants)"
       content: |
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-        <style>
-          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
-          @keyframes in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
-          @keyframes tilt{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2.5deg)}}
-          .in{animation:in .55s ease-out both}
-          .d1{animation-delay:.18s}.d2{animation-delay:.36s}
-          .wobble{transform-box:fill-box;transform-origin:bottom center;animation:tilt 2.4s ease-in-out infinite}
-          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
-        </style>
-        <defs>
-          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
-          <radialGradient id="g1" cx="0.25" cy="0.5" r="0.6"><stop offset="0" stop-color="#4fd1c5" stop-opacity="0.14"/><stop offset="1" stop-color="#4fd1c5" stop-opacity="0"/></radialGradient>
-        </defs>
-        <rect width="1600" height="900" fill="#0b0e14"/>
-        <rect width="1600" height="900" fill="url(#dots)"/>
-        <rect width="1600" height="900" fill="url(#g1)"/>
-        <text x="80" y="84" font-size="22" fill="#4fd1c5" font-weight="700" letter-spacing="0.16em">SEQUENTIAL MASTERY</text>
-        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">A မခိုင်ဘဲ C ကို ခုန်တက်ရင် ဘာဖြစ်မလဲ</text>
-        <g>
-          <text x="430" y="232" font-size="28" text-anchor="middle" fill="#68d391" font-weight="700">အဆင့်ဆင့် ခိုင်မာသော အုတ်မြစ်</text>
-          <g class="in">
-            <rect x="130" y="610" width="600" height="115" rx="18" fill="#121824" stroke="#68d391" stroke-width="3"/>
-            <rect x="130" y="610" width="600" height="115" rx="18" fill="#68d391" opacity="0.12"/>
-            <text x="430" y="660" font-size="28" text-anchor="middle" fill="#68d391" font-weight="700">Level A — Foundations</text>
-            <text x="430" y="700" font-size="22" text-anchor="middle" fill="#cbd5e0">ဂဏန်းသင်္ချာ · Logic · HTTP &amp; JS Core</text>
-          </g>
-          <g class="in d1">
-            <rect x="200" y="465" width="460" height="115" rx="18" fill="#121824" stroke="#4fd1c5" stroke-width="3"/>
-            <rect x="200" y="465" width="460" height="115" rx="18" fill="#4fd1c5" opacity="0.12"/>
-            <text x="430" y="515" font-size="28" text-anchor="middle" fill="#4fd1c5" font-weight="700">Level B — Core Craft</text>
-            <text x="430" y="555" font-size="22" text-anchor="middle" fill="#cbd5e0">Algebra · State &amp; Architecture</text>
-          </g>
-          <g class="in d2">
-            <rect x="275" y="320" width="310" height="115" rx="18" fill="#121824" stroke="#f6c453" stroke-width="3"/>
-            <rect x="275" y="320" width="310" height="115" rx="18" fill="#f6c453" opacity="0.12"/>
-            <text x="430" y="370" font-size="28" text-anchor="middle" fill="#f6c453" font-weight="700">Level C — Mastery</text>
-            <text x="430" y="410" font-size="22" text-anchor="middle" fill="#cbd5e0">Calculus · Production AI</text>
-          </g>
-        </g>
-        <g>
-          <text x="1180" y="232" font-size="28" text-anchor="middle" fill="#fc8181" font-weight="700">ဖြတ်လမ်းလိုက်ပြီး ခုန်ကျော်ခြင်း</text>
-          <rect x="920" y="610" width="520" height="115" rx="18" fill="none" stroke="#fc8181" stroke-width="2.5" stroke-dasharray="10 8"/>
-          <text x="1180" y="676" font-size="25" text-anchor="middle" fill="#fc8181">A ကို ကျော်သွားတယ် — ဟာကွက်ကြီး</text>
-          <rect x="980" y="465" width="400" height="115" rx="18" fill="none" stroke="#fc8181" stroke-width="2.5" stroke-dasharray="10 8"/>
-          <text x="1180" y="531" font-size="25" text-anchor="middle" fill="#fc8181">B ကို မခိုင်ဘဲ ဖြတ်သွား</text>
-          <g class="wobble">
-            <rect x="1025" y="315" width="310" height="115" rx="18" fill="#121824" stroke="#fc8181" stroke-width="3"/>
-            <rect x="1025" y="315" width="310" height="115" rx="18" fill="#fc8181" opacity="0.14"/>
-            <text x="1180" y="365" font-size="28" text-anchor="middle" fill="#edf2f7" font-weight="700">Level C — Fragile!</text>
-            <text x="1180" y="405" font-size="22" text-anchor="middle" fill="#fc8181">Error တစ်ခုနဲ့ ပြိုလဲသွား</text>
-          </g>
-        </g>
+          <style>
+            .bg{fill:#0b1120}.title{font:700 46px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 30px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes glow{0%,100%{stroke-opacity:.6}50%{stroke-opacity:1}}
+            .hot{animation:glow 2s ease-in-out infinite}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="88" class="tag" fill="#38bdf8">THE 4 QUADRANTS OF KNOWLEDGE · JOHARI &amp; RUMSFELD MATRIX</text>
+          <text x="100" y="148" class="title">သိတာနဲ့ မသိတာရဲ့ အကွက် ၄ ကွက်</text>
+          <rect x="100" y="205" width="675" height="295" rx="22" fill="#0d281f" stroke="#22c55e" stroke-width="2.5"/>
+          <text x="140" y="262" class="h2" fill="#4ade80">1. Known Knowns (သိမှန်း သိ)</text>
+          <text x="140" y="314" class="body" fill="#f8fafc">ကိုယ်တတ်နေမှန်း ကိုယ်တိုင်သိပြီး နေ့စဉ် သုံးနေတဲ့ စွမ်းရည်</text>
+          <text x="140" y="362" class="body">ဥပမာ — Excel ဇယားဆွဲတတ်၊ HTML/CSS အခြေခံ ရေးတတ်</text>
+          <text x="140" y="422" class="body" fill="#86efac">အသုံးချပုံ: ယုံကြည်စိတ်ချစွာ အလုပ်အပ်ခံနိုင်တဲ့ အပိုင်း</text>
+          <rect x="825" y="205" width="675" height="295" rx="22" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2.5"/>
+          <text x="865" y="262" class="h2" fill="#fbbf24">2. Known Unknowns (မသိမှန်း သိ)</text>
+          <text x="865" y="314" class="body" fill="#f8fafc">ငါ ဒါ မတတ်သေးဘူးလို့ ရှင်းရှင်းလင်းလင်း သိနေတဲ့ အရာများ</text>
+          <text x="865" y="362" class="body">ဥပမာ — ငါ SQL Indexing နဲ့ System Design မတတ်သေးဘူး</text>
+          <text x="865" y="422" class="body" fill="#fde68a">အသုံးချပုံ: စာရင်းလုပ်ပြီး စနစ်တကျ သင်ယူလို့ ရတဲ့ အပိုင်း</text>
+          <rect x="100" y="535" width="675" height="295" rx="22" fill="#171936" stroke="#a78bfa" stroke-width="2.5"/>
+          <text x="140" y="592" class="h2" fill="#c084fc">3. Unknown Knowns (တတ်မှန်း မေ့နေ)</text>
+          <text x="140" y="644" class="body" fill="#f8fafc">အတွေ့အကြုံအရ အလိုလို တတ်နေပြီး သတိမထားမိတဲ့ Tacit Skills</text>
+          <text x="140" y="692" class="body">ဥပမာ — ဖောက်သည် မျက်နှာရိပ် ဖတ်တတ်၊ Bug အနံ့ခံတတ်</text>
+          <text x="140" y="752" class="body" fill="#ddd6fe">အသုံးချပုံ: တခြားသူကို ပြန်သင်ပေးမှ ကိုယ့်စွမ်းရည် ပေါ်လာ</text>
+          <rect x="825" y="535" width="675" height="295" rx="22" fill="#2a1215" stroke="#ef4444" stroke-width="3.5" class="hot"/>
+          <text x="865" y="592" class="h2" fill="#f87171">4. Unknown Unknowns ★ (မသိမှန်း မသိ)</text>
+          <text x="865" y="644" class="body" fill="#f8fafc">ကိုယ်မသိသေးမှန်းတောင် လုံးဝ မရိပ်မိတဲ့ မျက်ကွယ်နေရာများ</text>
+          <text x="865" y="692" class="body">ဥပမာ — Race Condition, Cashflow Trap, Tax Law ရှိမှန်း မသိ</text>
+          <text x="865" y="752" class="body" fill="#fca5a5">အန္တရာယ်အကြီးဆုံးဖြစ်သလို တွေ့လိုက်ရင် အခွင့်အလမ်းအကြီးဆုံး!</text>
         </svg>
+
+    # Slide 2C: Four Stages of Competence (Noel Burch)
+    - id: s2-competence
+      contentType: html
+      name: "ကျွမ်းကျင်မှု အဆင့် ၄ ဆင့် (Four Stages of Competence)"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 26px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 21px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+            .s1{animation:fadeUp .45s ease-out both}.s2{animation:fadeUp .45s .15s ease-out both}
+            .s3{animation:fadeUp .45s .30s ease-out both}.s4{animation:fadeUp .45s .45s ease-out both}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="88" class="tag" fill="#a78bfa">NOEL BURCH · GORDON TRAINING INTERNATIONAL</text>
+          <text x="100" y="148" class="title">ကျွမ်းကျင်မှု အဆင့် ၄ ဆင့် — ကားမောင်းသင်တဲ့ ဥပမာနဲ့ ကြည့်မယ်</text>
+          <g class="s1">
+            <rect x="90" y="230" width="330" height="470" rx="22" fill="#2a1215" stroke="#ef4444" stroke-width="2.5"/>
+            <text x="120" y="282" class="tag" fill="#f87171">STAGE 1</text>
+            <text x="120" y="330" class="h2" fill="#fca5a5">Unconscious</text>
+            <text x="120" y="366" class="h2" fill="#fca5a5">Incompetence</text>
+            <text x="120" y="420" class="body" fill="#f8fafc">မတတ်မှန်း မသိသေး</text>
+            <text x="120" y="476" class="body">“ကားမောင်းတာ လွယ်လွယ်</text>
+            <text x="120" y="510" class="body">လေးပဲ၊ ဂီယာထိုး မောင်းရုံ”</text>
+            <text x="120" y="610" class="body" fill="#f87171">အန္တရာယ်: ယုံကြည်မှုလွန်ကဲ</text>
+          </g>
+          <g class="s2">
+            <rect x="455" y="230" width="330" height="470" rx="22" fill="#2b1b0e" stroke="#f59e0b" stroke-width="3"/>
+            <text x="485" y="282" class="tag" fill="#fbbf24">STAGE 2 ★ UPGRADE</text>
+            <text x="485" y="330" class="h2" fill="#fde68a">Conscious</text>
+            <text x="485" y="366" class="h2" fill="#fde68a">Incompetence</text>
+            <text x="485" y="420" class="body" fill="#f8fafc">မတတ်မှန်း သိလာ</text>
+            <text x="485" y="476" class="body">“မှန်ကြည့်၊ အချက်ပြ၊ ဘရိတ်</text>
+            <text x="485" y="510" class="body">အကုန် ပြိုင်တူ မနိုင်ဘူး!”</text>
+            <text x="485" y="610" class="body" fill="#fbbf24">စိတ်ညစ်ပေမဲ့ တကယ် တိုးတက်စ</text>
+          </g>
+          <g class="s3">
+            <rect x="820" y="230" width="330" height="470" rx="22" fill="#111c34" stroke="#38bdf8" stroke-width="2.5"/>
+            <text x="850" y="282" class="tag" fill="#38bdf8">STAGE 3</text>
+            <text x="850" y="330" class="h2" fill="#7dd3fc">Conscious</text>
+            <text x="850" y="366" class="h2" fill="#7dd3fc">Competence</text>
+            <text x="850" y="420" class="body" fill="#f8fafc">အာရုံစိုက်ရင် တတ်ပြီ</text>
+            <text x="850" y="476" class="body">သီချင်းပိတ်ပြီး သေချာ</text>
+            <text x="850" y="510" class="body">အာရုံစိုက် မောင်းနိုင်ပြီ</text>
+            <text x="850" y="610" class="body" fill="#38bdf8">အားစိုက်ထုတ်မှု လိုသေး</text>
+          </g>
+          <g class="s4">
+            <rect x="1185" y="230" width="325" height="470" rx="22" fill="#0d281f" stroke="#22c55e" stroke-width="2.5"/>
+            <text x="1215" y="282" class="tag" fill="#4ade80">STAGE 4</text>
+            <text x="1215" y="330" class="h2" fill="#86efac">Unconscious</text>
+            <text x="1215" y="366" class="h2" fill="#86efac">Competence</text>
+            <text x="1215" y="420" class="body" fill="#f8fafc">အလိုလို ကျွမ်းကျင်</text>
+            <text x="1215" y="476" class="body">စကားပြောရင်း လမ်းကြော</text>
+            <text x="1215" y="510" class="body">ချောချောမွေ့မွေ့ မောင်းနိုင်</text>
+            <text x="1215" y="610" class="body" fill="#4ade80">ဒါပေမဲ့ ပြန်စစ်ဖို့ မမေ့နဲ့</text>
+          </g>
+          <rect x="90" y="735" width="1420" height="95" rx="18" fill="#171936" stroke="#a78bfa" stroke-width="2"/>
+          <text x="800" y="792" text-anchor="middle" class="h2" fill="#ddd6fe">လူအများစုက Stage 2 မှာ စိတ်ဓာတ်ကျပြီး ထွက်ပြေးကြ — တကယ်တော့ Stage 2 က ပညာရဲ့ တံခါးဝပါ!</text>
+        </svg>
+
+    # Slide 4A: Sequential Mastery Pyramid vs Fragile Shortcut
+    - id: s4-pyramid
+      contentType: html
+      name: "အဆင့်ဆင့် သင်ယူမှု ပိရမစ် vs ဖြတ်လမ်း"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes wobble{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2.2deg)}}
+            .frag{transform-box:fill-box;transform-origin:bottom center;animation:wobble 2.2s ease-in-out infinite}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="88" class="tag" fill="#38bdf8">SEQUENTIAL MASTERY · PREREQUISITE ARCHITECTURE</text>
+          <text x="100" y="148" class="title">အောက်ထပ်တိုင် မခိုင်ဘဲ ၅ ထပ်မြောက် ဆောက်ရင် ဘာဖြစ်မလဲ</text>
+          <text x="440" y="222" text-anchor="middle" class="h2" fill="#4ade80">အဆင့်ဆင့် တည်ဆောက်မှု (A → B → C)</text>
+          <rect x="260" y="265" width="360" height="125" rx="18" fill="#2b1b0e" stroke="#f59e0b" stroke-width="3"/>
+          <text x="440" y="315" text-anchor="middle" class="h2" fill="#fbbf24">Level C — Scale &amp; AI</text>
+          <text x="440" y="358" text-anchor="middle" class="body">Production AI Agents · Calculus</text>
+          <rect x="190" y="425" width="500" height="125" rx="18" fill="#111c34" stroke="#38bdf8" stroke-width="3"/>
+          <text x="440" y="475" text-anchor="middle" class="h2" fill="#38bdf8">Level B — Core Craft</text>
+          <text x="440" y="518" text-anchor="middle" class="body">Async, State, Auth, Error Handling · Algebra</text>
+          <rect x="115" y="585" width="650" height="125" rx="18" fill="#0d281f" stroke="#22c55e" stroke-width="3"/>
+          <text x="440" y="635" text-anchor="middle" class="h2" fill="#4ade80">Level A — Foundations</text>
+          <text x="440" y="678" text-anchor="middle" class="body">JS Core, HTTP, Data Types · ဂဏန်းသင်္ချာ</text>
+          <text x="1165" y="222" text-anchor="middle" class="h2" fill="#f87171">ဖြတ်လမ်းလိုက် ခုန်ကျော်ခြင်း</text>
+          <g class="frag">
+            <rect x="985" y="265" width="360" height="125" rx="18" fill="#2a1215" stroke="#ef4444" stroke-width="3.5"/>
+            <text x="1165" y="315" text-anchor="middle" class="h2" fill="#fca5a5">Level C — Fragile!</text>
+            <text x="1165" y="358" text-anchor="middle" class="body" fill="#fecaca">Error တစ်ခုနဲ့ အကုန် ပြိုလဲ</text>
+          </g>
+          <rect x="915" y="425" width="500" height="125" rx="18" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="10 8"/>
+          <text x="1165" y="495" text-anchor="middle" class="h2" fill="#f87171">Level B မခိုင်ဘဲ ကျော်သွား</text>
+          <rect x="850" y="585" width="630" height="125" rx="18" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="10 8"/>
+          <text x="1165" y="655" text-anchor="middle" class="h2" fill="#f87171">Level A ဟာကွက်ကြီး ကျန်နေ</text>
+          <rect x="100" y="750" width="1400" height="90" rx="18" fill="#171936" stroke="#a78bfa" stroke-width="2"/>
+          <text x="800" y="805" text-anchor="middle" class="h2" fill="#ddd6fe">Rule of Thumb: Level C မှာ ဘယ်လိုမှ နားမလည်နိုင်အောင် ထစ်နေရင် C ကို ထပ်မဖတ်နဲ့ — A/B ကို ပြန်စစ်ပါ!</text>
+        </svg>
+
+    # Slide 4B: Concrete Worked Example — 12-Week Numbers Comparison
+    - id: s4-comparison
+      contentType: html
+      name: "၁၂ ပတ် လက်တွေ့ နှိုင်းယှဉ်ချက် (Shortcut vs Sequential)"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            .big{font:800 36px "Noto Sans Myanmar",system-ui,sans-serif}
+            @keyframes fadeIn{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:translateX(0)}}
+            .a{animation:fadeIn .55s ease-out both}.b{animation:fadeIn .55s .25s ease-out both}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="88" class="tag" fill="#f59e0b">WORKED EXAMPLE · 12-WEEK REALITY COMPARISON</text>
+          <text x="100" y="148" class="title">တူညီတဲ့ ၁၂ ပတ် — ဖြတ်လမ်းသမား vs အဆင့်ဆင့် သင်သူ</text>
+          <g class="a">
+            <rect x="100" y="210" width="670" height="500" rx="22" fill="#2a1215" stroke="#ef4444" stroke-width="2.5"/>
+            <text x="140" y="266" class="tag" fill="#f87171">LEARNER A · SHORTCUT JUMP TO LEVEL C</text>
+            <text x="140" y="318" class="h2" fill="#fca5a5">Week 1 ကတည်းက AI Agent တန်းဆောက်</text>
+            <text x="140" y="376" class="body">• Week 1–2: Tutorial ၅ ခု Copy-Paste လုပ် (အရမ်းမြန်ထင်)</text>
+            <text x="140" y="422" class="body">• Week 3–7: Error တိုင်းကို ChatGPT မှာ ရမ်းကူးဖြေ</text>
+            <text x="140" y="468" class="body">• Week 8–12: Bug တစ်ခုပြင် နောက်တစ်ခုပေါ်၊ စိတ်ကုန်</text>
+            <rect x="140" y="520" width="590" height="150" rx="16" fill="#1c1018" stroke="#ef4444" stroke-width="2"/>
+            <text x="170" y="568" class="big" fill="#f87171">၁၂ ပတ် ရလဒ်: 0 Production Apps</text>
+            <text x="170" y="614" class="body" fill="#fecaca">အချိန် ၈၀% က မသိတဲ့ Error တွေ ရှာရင်း ကုန်သွား</text>
+            <text x="170" y="648" class="body" fill="#94a3b8">အင်တာဗျူးမှာ အခြေခံမေးတော့ တစ်ခုမှ မဖြေနိုင်</text>
+          </g>
+          <g class="b">
+            <rect x="830" y="210" width="670" height="500" rx="22" fill="#0d281f" stroke="#22c55e" stroke-width="3"/>
+            <text x="870" y="266" class="tag" fill="#4ade80">LEARNER B · SEQUENTIAL MASTERY (A → B → C)</text>
+            <text x="870" y="318" class="h2" fill="#86efac">အုတ်မြစ် ခိုင်အောင် အရင်ချပြီးမှ တက်</text>
+            <text x="870" y="376" class="body">• Week 1–4 (Level A): JS Core, HTTP, Async/Await အပိုင်</text>
+            <text x="870" y="422" class="body">• Week 5–8 (Level B): REST API, Auth, State, Error Handling</text>
+            <text x="870" y="468" class="body">• Week 9–12 (Level C): Production AI Agents ၂ ခု တည်ဆောက်</text>
+            <rect x="870" y="520" width="590" height="150" rx="16" fill="#0f213a" stroke="#22c55e" stroke-width="2"/>
+            <text x="900" y="568" class="big" fill="#4ade80">၁၂ ပတ် ရလဒ်: 2 Live Production Apps</text>
+            <text x="900" y="614" class="body" fill="#bbf7d0">Debug လုပ်နှုန်း ၄ ဆ ပိုမြန် — ကိုယ်ပိုင် Architecture ချနိုင်</text>
+            <text x="900" y="648" class="body" fill="#7dd3fc">“Slow is smooth, and smooth is fast”</text>
+          </g>
+          <rect x="100" y="745" width="1400" height="90" rx="18" fill="#111c34" stroke="#38bdf8" stroke-width="2"/>
+          <text x="800" y="800" text-anchor="middle" class="h2" fill="#7dd3fc">ဖြတ်လမ်းက ပထမ ၂ ပတ်မှာ မြန်သလို ထင်ရပေမဲ့ ၃ လကြာရင် အဆင့်ဆင့် သင်သူက အပြတ်အသတ် ကျော်တက်သွားတယ်</text>
+        </svg>
+
+    # Slide 5A: Navigating the Valley of Despair
+    - id: s5-valley
+      contentType: html
+      name: "Valley of Despair ကို ဖြတ်ကျော်နည်း"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes glow{0%,100%{opacity:.75}50%{opacity:1}}
+            .g{animation:glow 2.4s ease-in-out infinite}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="88" class="tag" fill="#f59e0b">DEEP MECHANICS · SURVIVING THE VALLEY OF DESPAIR</text>
+          <text x="100" y="148" class="title">ကိုယ့်ကိုယ်ကိုယ် “ငါ တော်တော် ညံ့ပါလား” ခံစားရခြင်းက တိုးတက်မှု အစစ်ပါ</text>
+          <rect x="100" y="215" width="1400" height="175" rx="22" fill="#2b1b0e" stroke="#f59e0b" stroke-width="3" class="g"/>
+          <text x="145" y="272" class="h2" fill="#fbbf24">ဘာကြောင့် Valley of Despair က ကောင်းတဲ့ လက္ခဏာလဲ?</text>
+          <text x="145" y="320" class="body" fill="#f8fafc">မင်းရဲ့ အရည်အချင်း ကျသွားတာ မဟုတ်ဘူး — မင်းရဲ့ “အရည်အသွေး တိုင်းတာတဲ့ မျက်လုံး (Taste &amp; Radar)” အဆင့်မြင့်သွားတာ!</text>
+          <text x="145" y="362" class="body" fill="#fde68a">အရင်က မမြင်ခဲ့တဲ့ ကိုယ့်ဟာကွက်တွေကို အခု မြင်လာနိုင်ပြီဆိုတာ Stage 1 ကနေ Stage 2 ကို Level Up ဖြစ်သွားတာပါ</text>
+          <rect x="100" y="435" width="440" height="365" rx="22" fill="#111c34" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="135" y="492" class="tag" fill="#38bdf8">SURVIVAL RULE 1</text>
+          <text x="135" y="542" class="h2" fill="#7dd3fc">ခံစားချက်ကို နာမည်တပ်</text>
+          <text x="135" y="600" class="body">“ငါ ဉာဏ်မကောင်းဘူး” အစား</text>
+          <text x="135" y="640" class="body">“ငါ Valley ထဲ ရောက်နေပြီ၊</text>
+          <text x="135" y="680" class="body">ပုံမှန် အဆင့်ပဲ” လို့ ပြောပါ</text>
+          <text x="135" y="748" class="body" fill="#38bdf8">→ ရှက်စိတ် ပျောက်ပြီး တည်ငြိမ်လာ</text>
+          <rect x="580" y="435" width="440" height="365" rx="22" fill="#171936" stroke="#a78bfa" stroke-width="2.5"/>
+          <text x="615" y="492" class="tag" fill="#c084fc">SURVIVAL RULE 2</text>
+          <text x="615" y="542" class="h2" fill="#ddd6fe">ပန်းတိုင်ကို သေးသေး ခွဲချ</text>
+          <text x="615" y="600" class="body">တောင်ကြီးတစ်ခုလုံး မကြည့်ဘဲ</text>
+          <text x="615" y="640" class="body">ဒီတစ်ပတ် ဖြည့်ရမယ့်</text>
+          <text x="615" y="680" class="body">Level A ခေါင်းစဉ် ၁ ခုပဲ ရွေးပါ</text>
+          <text x="615" y="748" class="body" fill="#c084fc">→ အောင်မြင်မှု အသေးလေးတွေ စုမိ</text>
+          <rect x="1060" y="435" width="440" height="365" rx="22" fill="#0d281f" stroke="#22c55e" stroke-width="2.5"/>
+          <text x="1095" y="492" class="tag" fill="#4ade80">SURVIVAL RULE 3</text>
+          <text x="1095" y="542" class="h2" fill="#86efac">Progress Log မှတ်ထား</text>
+          <text x="1095" y="600" class="body">လွန်ခဲ့တဲ့ ၃၀ ရက်က ကိုယ်နဲ့ပဲ</text>
+          <text x="1095" y="640" class="body">ပြန်ယှဉ်ပါ — ၁၀ နှစ် Senior နဲ့</text>
+          <text x="1095" y="680" class="body">သွားမယှဉ်ပါနဲ့</text>
+          <text x="1095" y="748" class="body" fill="#4ade80">→ မထွက်ပြေးဘဲ ဆက်တက်နိုင်</text>
+        </svg>
+
+    # Slide 5B: Epistemic Humility — Adam Grant's 4 Mindsets (Think Again)
+    - id: s5-modes
+      contentType: html
+      name: "Adam Grant ၏ စိတ်နေသဘောထား ၄ မျိုး (Think Again)"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 27px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 21px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes winGlow{0%,100%{filter:drop-shadow(0 0 0 #22c55e)}50%{filter:drop-shadow(0 0 14px rgba(34,197,94,.45))}}
+            .sci{animation:winGlow 2.4s ease-in-out infinite}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="88" class="tag" fill="#a78bfa">EPISTEMIC HUMILITY · ADAM GRANT — THINK AGAIN</text>
+          <text x="100" y="148" class="title">သင်ယူမှုကို ပိတ်ဆို့တဲ့ စိတ် ၃ မျိုးနဲ့ သိပ္ပံပညာရှင် စိတ်ထား</text>
+          <rect x="90" y="215" width="330" height="465" rx="22" fill="#2a1215" stroke="#ef4444" stroke-width="2.5"/>
+          <text x="122" y="270" class="tag" fill="#f87171">TRAP 1</text>
+          <text x="122" y="320" class="h2" fill="#fca5a5">Preacher Mode</text>
+          <text x="122" y="362" class="body" fill="#f8fafc">တရားဟောဆရာ</text>
+          <text x="122" y="425" class="body">ကိုယ့်အယူအဆကို</text>
+          <text x="122" y="462" class="body">အမှန်ဆုံးလို့ ကာကွယ်</text>
+          <text x="122" y="545" class="body" fill="#fca5a5">“ငါ့နည်းက အမှန်ပဲ၊</text>
+          <text x="122" y="582" class="body" fill="#fca5a5">မင်းတို့ လိုက်လုပ်!”</text>
+          <rect x="455" y="215" width="330" height="465" rx="22" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2.5"/>
+          <text x="487" y="270" class="tag" fill="#fbbf24">TRAP 2</text>
+          <text x="487" y="320" class="h2" fill="#fde68a">Prosecutor Mode</text>
+          <text x="487" y="362" class="body" fill="#f8fafc">ရှေ့နေ စစ်ဆေးသူ</text>
+          <text x="487" y="425" class="body">တခြားသူရဲ့ အမှားကို</text>
+          <text x="487" y="462" class="body">ရှာပြီး အနိုင်ယူချင်</text>
+          <text x="487" y="545" class="body" fill="#fde68a">“မင်းပြောတာ မှားနေပြီ၊</text>
+          <text x="487" y="582" class="body" fill="#fde68a">ငါ နိုင်တယ်!”</text>
+          <rect x="820" y="215" width="330" height="465" rx="22" fill="#171936" stroke="#a78bfa" stroke-width="2.5"/>
+          <text x="852" y="270" class="tag" fill="#c084fc">TRAP 3</text>
+          <text x="852" y="320" class="h2" fill="#ddd6fe">Politician Mode</text>
+          <text x="852" y="362" class="body" fill="#f8fafc">နိုင်ငံရေးသမား</text>
+          <text x="852" y="425" class="body">အမှန်တရားထက်</text>
+          <text x="852" y="462" class="body">လူကြိုက်များဖို့ ဦးစားပေး</text>
+          <text x="852" y="545" class="body" fill="#ddd6fe">“မသိဘူးပြောရင်</text>
+          <text x="852" y="582" class="body" fill="#ddd6fe">မျက်နှာပျက်မယ်!”</text>
+          <g class="sci">
+            <rect x="1185" y="215" width="325" height="465" rx="22" fill="#0d281f" stroke="#22c55e" stroke-width="3.5"/>
+            <text x="1217" y="270" class="tag" fill="#4ade80">GOLD STANDARD</text>
+            <text x="1217" y="320" class="h2" fill="#86efac">Scientist Mode</text>
+            <text x="1217" y="362" class="body" fill="#f8fafc">သိပ္ပံပညာရှင်</text>
+            <text x="1217" y="425" class="body">ကိုယ့်အတွေးကို</text>
+            <text x="1217" y="462" class="body">Hypothesis လို့ သဘောထား</text>
+            <text x="1217" y="545" class="body" fill="#86efac">“ငါ မှားနေတာ သိရရင်</text>
+            <text x="1217" y="582" class="body" fill="#86efac">ပိုတော်လာဖို့ အခွင့်အရေး!”</text>
+          </g>
+          <rect x="90" y="725" width="1420" height="105" rx="18" fill="#111c34" stroke="#38bdf8" stroke-width="2"/>
+          <text x="800" y="772" text-anchor="middle" class="h2" fill="#38bdf8">Confident Humility (ယုံကြည်မှုရှိသော နှိမ့်ချမှု)</text>
+          <text x="800" y="810" text-anchor="middle" class="body">“ငါ အခု အကုန် မသိသေးဘူး — ဒါပေမဲ့ ငါ ဘာမဆို စနစ်တကျ သင်ယူနိုင်တယ်” ဆိုတဲ့ ချိန်ခွင်လျှာ</text>
+        </svg>
+
+    # Slide 6: Real-World Playbook — 4 Operating Rules
+    - id: s6-playbook
+      contentType: html
+      name: "မြန်မာ လုပ်ငန်းခွင်နဲ့ သင်ယူမှု Playbook"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+            .r1{animation:fadeUp .45s ease-out both}.r2{animation:fadeUp .45s .15s ease-out both}
+            .r3{animation:fadeUp .45s .30s ease-out both}.r4{animation:fadeUp .45s .45s ease-out both}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="88" class="tag" fill="#22c55e">CAREER &amp; LEARNING PLAYBOOK · 4 OPERATING RULES</text>
+          <text x="100" y="148" class="title">Unknown Unknowns တွေကို အနိုင်ယူမယ့် လက်တွေ့ စည်းမျဉ်း ၄ ချက်</text>
+          <g class="r1">
+            <rect x="100" y="210" width="675" height="275" rx="22" fill="#111c34" stroke="#38bdf8" stroke-width="2.5"/>
+            <text x="140" y="266" class="tag" fill="#38bdf8">RULE 01 · MAP BEFORE YOU DIG</text>
+            <text x="140" y="318" class="h2" fill="#7dd3fc">မတူးခင် မြေပုံ အရင်ကြည့်</text>
+            <text x="140" y="372" class="body">ဘာသာရပ်အသစ် မစခင် Syllabus / Roadmap</text>
+            <text x="140" y="410" class="body">တစ်ခုလုံးကို ၃၀ မိနစ် အပေါ်စီးက ဖတ်ပါ</text>
+            <text x="140" y="454" class="body" fill="#38bdf8">→ ကိုယ်မသိသေးတာ ဘယ်လောက်ကျယ်လဲ မြင်မယ်</text>
+          </g>
+          <g class="r2">
+            <rect x="825" y="210" width="675" height="275" rx="22" fill="#171936" stroke="#a78bfa" stroke-width="2.5"/>
+            <text x="865" y="266" class="tag" fill="#c084fc">RULE 02 · THE 20% EXPLORATION TAX</text>
+            <text x="865" y="318" class="h2" fill="#ddd6fe">အချိန် ၂၀% ကို နယ်ပယ်ကျယ်ကျယ် ဖတ်</text>
+            <text x="865" y="372" class="body">၈၀% ကို ကိုယ့်အဓိက ကျွမ်းကျင်မှုမှာ သုံးပြီး</text>
+            <text x="865" y="410" class="body">၂၀% ကို ဆက်စပ်နယ်ပယ် (Finance, UX, Ops) ဖတ်ပါ</text>
+            <text x="865" y="454" class="body" fill="#c084fc">→ မျက်ကွယ်နေရာတွေကို စောစော ဖမ်းမိမယ်</text>
+          </g>
+          <g class="r3">
+            <rect x="100" y="525" width="675" height="275" rx="22" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2.5"/>
+            <text x="140" y="581" class="tag" fill="#fbbf24">RULE 03 · WALK-BACK DEBUGGING</text>
+            <text x="140" y="633" class="h2" fill="#fde68a">၃၀ မိနစ် ထစ်ရင် အောက်တစ်ဆင့် ဆင်း</text>
+            <text x="140" y="687" class="body">Level C မှာ နာရီနဲ့ချီ ခေါင်းမစားဘဲ</text>
+            <text x="140" y="725" class="body">“ဒီမှာ ဘယ် Level A/B အခြေခံ လိုနေလဲ” မေးပါ</text>
+            <text x="140" y="769" class="body" fill="#fbbf24">→ အချိန်ကုန် ၄ ဆ သက်သာမယ်</text>
+          </g>
+          <g class="r4">
+            <rect x="825" y="525" width="675" height="275" rx="22" fill="#0d281f" stroke="#22c55e" stroke-width="2.5"/>
+            <text x="865" y="581" class="tag" fill="#4ade80">RULE 04 · REALITY CALIBRATION</text>
+            <text x="865" y="633" class="h2" fill="#86efac">Senior / Reality Test နဲ့ အမြဲ ချိန်ညှိ</text>
+            <text x="865" y="687" class="body">Code Review, Mock Interview, ဖောက်သည်အစစ်</text>
+            <text x="865" y="725" class="body">ရှေ့မှာ စောစော စမ်းသပ်ပြီး Feedback ယူပါ</text>
+            <text x="865" y="769" class="body" fill="#4ade80">→ ယုံကြည်မှုနဲ့ တကယ့်စွမ်းရည် ကိုက်ညီလာမယ်</text>
+          </g>
+        </svg>
+
+    # Slide 8: Recap & Bridge to Lesson 03
+    - id: s8-recap
+      contentType: html
+      name: "Lesson 02 အနှစ်ချုပ်နဲ့ Lesson 03 သို့ တံတား"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+            .p1{animation:fadeUp .45s ease-out both}.p2{animation:fadeUp .45s .15s ease-out both}
+            .p3{animation:fadeUp .45s .30s ease-out both}.p4{animation:fadeUp .45s .45s ease-out both}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="88" class="tag" fill="#38bdf8">LESSON 02 RECAP · MODULE 1 CONTINUITY</text>
+          <text x="100" y="148" class="title">ဒီနေ့ မှတ်ထားရမယ့် အဓိက မဏ္ဍိုင် ၄ ခု</text>
+          <g class="p1">
+            <rect x="90" y="215" width="330" height="330" rx="22" fill="#2a1215" stroke="#ef4444" stroke-width="2.5"/>
+            <text x="122" y="272" class="tag" fill="#f87171">01 · SPOT ILLUSION</text>
+            <text x="122" y="324" class="h2" fill="#fca5a5">ယုံကြည်မှုကို စစ်</text>
+            <text x="122" y="382" class="body">အစောပိုင်း ယုံကြည်မှု</text>
+            <text x="122" y="420" class="body">မြင့်လွန်းနေရင် မျက်ကွယ်</text>
+            <text x="122" y="458" class="body">ရှိနေမှန်း သတိထားပါ</text>
+          </g>
+          <g class="p2">
+            <rect x="455" y="215" width="330" height="330" rx="22" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2.5"/>
+            <text x="487" y="272" class="tag" fill="#fbbf24">02 · EXPOSE GAPS</text>
+            <text x="487" y="324" class="h2" fill="#fde68a">UU → KU ပြောင်း</text>
+            <text x="487" y="382" class="body">Roadmap, Mentor နဲ့</text>
+            <text x="487" y="420" class="body">လက်တွေ့ စမ်းသပ်မှုနဲ့</text>
+            <text x="487" y="458" class="body">မျက်ကွယ်ကို မြင်အောင်ရှာ</text>
+          </g>
+          <g class="p3">
+            <rect x="820" y="215" width="330" height="330" rx="22" fill="#111c34" stroke="#38bdf8" stroke-width="2.5"/>
+            <text x="852" y="272" class="tag" fill="#38bdf8">03 · SEQUENCE</text>
+            <text x="852" y="324" class="h2" fill="#7dd3fc">A → B → C တည်ဆောက်</text>
+            <text x="852" y="382" class="body">Level C မှာ ထစ်တိုင်း</text>
+            <text x="852" y="420" class="body">Level A နဲ့ B ကို</text>
+            <text x="852" y="458" class="body">ပြန်စစ်ပြီး အရင်ဖြည့်ပါ</text>
+          </g>
+          <g class="p4">
+            <rect x="1185" y="215" width="325" height="330" rx="22" fill="#0d281f" stroke="#22c55e" stroke-width="2.5"/>
+            <text x="1217" y="272" class="tag" fill="#4ade80">04 · SCIENTIST</text>
+            <text x="1217" y="324" class="h2" fill="#86efac">Confident Humility</text>
+            <text x="1217" y="382" class="body">Valley မှာ မထွက်ပြေးဘဲ</text>
+            <text x="1217" y="420" class="body">အမှားတွေ့တိုင်း ဝမ်းသာစွာ</text>
+            <text x="1217" y="458" class="body">ပြင်ဆင် တိုးတက်ပါ</text>
+          </g>
+          <rect x="90" y="600" width="1420" height="215" rx="22" fill="#171936" stroke="#a78bfa" stroke-width="2.5"/>
+          <text x="135" y="660" class="tag" fill="#c084fc">NEXT UP · LESSON 03</text>
+          <text x="135" y="715" class="h2" fill="#f8fafc">10,000 Hours, Deliberate Practice, Patterns &amp; Habits</text>
+          <text x="135" y="768" class="body">မသိသေးတဲ့ မြေပုံကို မြင်ပြီဆိုတော့ အဲဒီလမ်းပေါ်မှာ နေ့စဉ် ဘယ်လို စနစ်တကျ လေ့ကျင့်ပြီး အလေ့အကျင့် တည်ဆောက်မလဲ?</text>
+        </svg>
+
   whiteboardAssets:
-    - id: wb-title
-      kind: text
-      x: 270
-      y: 165
-      width: 780
-      height: 48
-      text: "Prerequisite Tree: Don't Skip Step A"
-      fontSize: 36
-      strokeColor: "#1e1e1e"
-    - id: wb-a
-      kind: rectangle
-      x: 280
-      y: 260
-      width: 220
-      height: 110
-      rounded: true
-      strokeColor: "#2f9e44"
-    - id: wb-a-txt
-      kind: text
-      x: 290
-      y: 295
-      width: 200
-      height: 40
-      text: "A: Basics"
-      fontSize: 28
-      strokeColor: "#2f9e44"
-      align: center
-    - id: wb-arr1
-      kind: freedraw
-      stroke: arrow-right
-      x: 515
-      y: 295
-      width: 55
-      height: 40
-      strokeColor: "#1971c2"
-    - id: wb-b
-      kind: rectangle
-      x: 580
-      y: 260
-      width: 220
-      height: 110
-      rounded: true
-      strokeColor: "#1971c2"
-    - id: wb-b-txt
-      kind: text
-      x: 590
-      y: 295
-      width: 200
-      height: 40
-      text: "B: Patterns"
-      fontSize: 28
-      strokeColor: "#1971c2"
-      align: center
-    - id: wb-arr2
-      kind: freedraw
-      stroke: arrow-right
-      x: 815
-      y: 295
-      width: 55
-      height: 40
-      strokeColor: "#1971c2"
-    - id: wb-c
-      kind: rectangle
-      x: 880
-      y: 260
-      width: 200
-      height: 110
-      rounded: true
-      strokeColor: "#f08c00"
-    - id: wb-c-txt
-      kind: text
-      x: 890
-      y: 295
-      width: 180
-      height: 40
-      text: "C: Scale"
-      fontSize: 28
-      strokeColor: "#f08c00"
-      align: center
-    - id: wb-rule-box
-      kind: rectangle
-      x: 280
-      y: 430
-      width: 800
-      height: 150
-      rounded: true
-      strokeColor: "#6741d9"
-      strokeStyle: dashed
-    - id: wb-rule-1
-      kind: text
-      x: 300
-      y: 460
-      width: 760
-      height: 40
-      text: "Stuck on C? Walk back to B or A."
-      fontSize: 30
-      strokeColor: "#6741d9"
-      align: center
-    - id: wb-rule-2
-      kind: text
-      x: 300
-      y: 518
-      width: 760
-      height: 40
-      text: "Ask: What do experts know I miss?"
-      fontSize: 28
-      strokeColor: "#1e1e1e"
-      align: center
+    # Board 1 (Scene 3): The Blindspot Discovery Loop
+    - {
+        id: b1-title,
+        kind: text,
+        x: 260,
+        y: 158,
+        width: 830,
+        height: 46,
+        text: "Blindspot Discovery Loop (မျက်ကွယ် ရှာဖွေစက်ဝိုင်း)",
+        fontSize: 36,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: b1-uu,
+        kind: rectangle,
+        x: 265,
+        y: 235,
+        width: 235,
+        height: 125,
+        rounded: true,
+        strokeColor: "#e03131",
+        backgroundColor: "#ffe3e3",
+        fillStyle: hachure,
+      }
+    - {
+        id: b1-uu-t,
+        kind: text,
+        align: center,
+        x: 270,
+        y: 252,
+        width: 225,
+        height: 36,
+        text: "Unknown Unknowns",
+        fontSize: 28,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: b1-uu-s,
+        kind: text,
+        align: center,
+        x: 270,
+        y: 300,
+        width: 225,
+        height: 36,
+        text: "မသိမှန်း မသိ",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: b1-arr1,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 510,
+        y: 278,
+        width: 45,
+        height: 36,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: b1-ku,
+        kind: rectangle,
+        x: 565,
+        y: 235,
+        width: 235,
+        height: 125,
+        rounded: true,
+        strokeColor: "#f08c00",
+        backgroundColor: "#fff3bf",
+        fillStyle: hachure,
+      }
+    - {
+        id: b1-ku-t,
+        kind: text,
+        align: center,
+        x: 570,
+        y: 252,
+        width: 225,
+        height: 36,
+        text: "Known Unknowns",
+        fontSize: 28,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: b1-ku-s,
+        kind: text,
+        align: center,
+        x: 570,
+        y: 300,
+        width: 225,
+        height: 36,
+        text: "မသိမှန်း သိ",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: b1-arr2,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 810,
+        y: 278,
+        width: 45,
+        height: 36,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: b1-kk,
+        kind: rectangle,
+        x: 865,
+        y: 235,
+        width: 225,
+        height: 125,
+        rounded: true,
+        strokeColor: "#2f9e44",
+        backgroundColor: "#d3f9d8",
+        fillStyle: hachure,
+      }
+    - {
+        id: b1-kk-t,
+        kind: text,
+        align: center,
+        x: 870,
+        y: 252,
+        width: 215,
+        height: 36,
+        text: "Known Knowns",
+        fontSize: 28,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: b1-kk-s,
+        kind: text,
+        align: center,
+        x: 870,
+        y: 300,
+        width: 215,
+        height: 36,
+        text: "တကယ် တတ်",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: b1-mech1,
+        kind: rectangle,
+        x: 265,
+        y: 410,
+        width: 390,
+        height: 180,
+        rounded: true,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: b1-m1-t,
+        kind: text,
+        align: center,
+        x: 275,
+        y: 428,
+        width: 370,
+        height: 36,
+        text: "1. Expose Blindspots",
+        fontSize: 28,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: b1-m1-s1,
+        kind: text,
+        align: center,
+        x: 275,
+        y: 478,
+        width: 370,
+        height: 36,
+        text: "Roadmap · Mentor ·",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: b1-m1-s2,
+        kind: text,
+        align: center,
+        x: 275,
+        y: 526,
+        width: 370,
+        height: 36,
+        text: "လက်တွေ့ Project စမ်း",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: b1-mech2,
+        kind: rectangle,
+        x: 685,
+        y: 410,
+        width: 405,
+        height: 180,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: b1-m2-t,
+        kind: text,
+        align: center,
+        x: 695,
+        y: 428,
+        width: 385,
+        height: 36,
+        text: "2. Sequence A -> B -> C",
+        fontSize: 28,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: b1-m2-s1,
+        kind: text,
+        align: center,
+        x: 695,
+        y: 478,
+        width: 385,
+        height: 36,
+        text: "C မှာ ထစ်ရင် B/A ပြန်စစ်",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: b1-m2-s2,
+        kind: text,
+        align: center,
+        x: 695,
+        y: 526,
+        width: 385,
+        height: 36,
+        text: "Feynman နဲ့ ပြန်ရှင်း",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+
+    # Board 2 (Scene 7): Worked 3-Option Burmese Quiz
+    - {
+        id: q-title,
+        kind: text,
+        x: 265,
+        y: 162,
+        width: 820,
+        height: 46,
+        text: "Quiz: Data Test မှာ ထစ်သွားရင် ဘာလုပ်မလဲ?",
+        fontSize: 36,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: q-a,
+        kind: rectangle,
+        x: 270,
+        y: 240,
+        width: 790,
+        height: 74,
+        rounded: true,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: q-a-t,
+        kind: text,
+        x: 290,
+        y: 258,
+        width: 750,
+        height: 36,
+        text: "က) Power BI ဗီဒီယို နောက်ထပ် ၁၀ နာရီ ထပ်ကြည့်မယ်",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: q-b,
+        kind: rectangle,
+        x: 270,
+        y: 334,
+        width: 790,
+        height: 74,
+        rounded: true,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: q-b-t,
+        kind: text,
+        x: 290,
+        y: 352,
+        width: 750,
+        height: 36,
+        text: "ခ) ငါ ဉာဏ်မမီဘူးဆိုပြီး Data လမ်းကို စွန့်လွှတ်မယ်",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: q-c,
+        kind: rectangle,
+        x: 270,
+        y: 428,
+        width: 790,
+        height: 86,
+        rounded: true,
+        strokeColor: "#2f9e44",
+        backgroundColor: "#d3f9d8",
+        fillStyle: hachure,
+      }
+    - {
+        id: q-c-t,
+        kind: text,
+        x: 290,
+        y: 452,
+        width: 705,
+        height: 36,
+        text: "ဂ) Roadmap စစ်ပြီး SQL နဲ့ Stats အခြေခံ A/B ပြန်ဖြည့်မယ်",
+        fontSize: 28,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: q-ok,
+        kind: freedraw,
+        stroke: check,
+        x: 1004,
+        y: 448,
+        width: 44,
+        height: 44,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: q-why,
+        kind: text,
+        x: 270,
+        y: 545,
+        width: 810,
+        height: 40,
+        text: "Unknown Unknown ကို မြင်ပြီ — A/B ပြန်ဖြည့်မှ C ခိုင်မယ်!",
+        fontSize: 28,
+        strokeColor: "#1971c2",
+      }
 
 build:
   voiceProfile: pocket-alba-v1
-  seed: 102
+  seed: 9102
 
 runtime:
   kind: webcontainer
@@ -355,190 +996,437 @@ runtime:
 
 scenes:
   - id: hook
-    chapter: နည်းနည်းသိလေ အကုန်သိပြီ ထင်လေ
+    chapter: ၂ နာရီ Crash Course ထောင်ချောက်နဲ့ Dunning-Kruger
     narration: >-
-      [[mark:show-hook]] ပြီးခဲ့တဲ့ lesson မှာ Feynman Technique နဲ့ ကိုယ့်နားလည်မှု ဟာကွက်တွေကို ရှာနည်း
-      လေ့လာခဲ့ပါတယ်။ ဒါပေမဲ့ ပိုကြီးတဲ့ ပြဿနာတစ်ခု ရှိနေပါသေးတယ်။ အဲဒါက ကိုယ်မသိသေးတာကိုတောင် မသိဘဲ
-      ဖြစ်နေတတ်တာပါ။ [[mark:pt-mount]] စိတ်ပညာမှာ Dunning-Kruger Effect လို့ ခေါ်ပါတယ်။ ဘာသာရပ်အသစ်တစ်ခုကို
-      တစ်ပတ်လောက် လေ့လာပြီးတာနဲ့ ငါတော်တော်သိနေပြီလို့ ယုံကြည်မှု အမြင့်ဆုံး ဖြစ်သွားတတ်ပါတယ်။
-      [[mark:pt-valley]] နောက်ထပ် နက်နက်နဲနဲ ဆက်လေ့လာမှ ငါမသိသေးတာတွေ အများကြီးပါလားလို့ သဘောပေါက်ပြီး
-      ယုံကြည်မှု ပြုတ်ကျသွားတဲ့ Valley of Despair ကို ဖြတ်ရပါတယ်။ [[mark:pt-slope]] အဲဒီအဆင့်ကို
-      စိတ်ရှည်ရှည် ဖြတ်ကျော်နိုင်မှ စစ်မှန်တဲ့ ကျွမ်းကျင်မှုနဲ့ တည်ငြိမ်တဲ့ ယုံကြည်မှုကို ရလာတာ ဖြစ်ပါတယ်။
+      [[mark:h-open]] မင်္ဂလာပါ ခင်ဗျာ။ ပြီးခဲ့တဲ့ Lesson 1 မှာ Feynman Technique နဲ့ ကိုယ်သိထားတဲ့
+      အကြောင်းအရာထဲက ဟာကွက်တွေကို ဘယ်လို ရှာမလဲ လေ့လာခဲ့ကြပါတယ်။ ဒီနေ့ Lesson 2 မှာတော့ အဲဒီထက်
+      ပိုနက်ရှိုင်းပြီး လူတိုင်းလိုလို ကြုံဖူးတဲ့ ထောင်ချောက်တစ်ခု အကြောင်း ပြောကြရအောင်ပါ။
+      [[mark:h-sun]] ရန်ကုန်က လူငယ် developer ကိုမင်းသူ အကြောင်း စဉ်းစားကြည့်ပါ။ တနင်္ဂနွေ ညမှာ
+      သူက YouTube ပေါ်က ၂ နာရီစာ React နဲ့ AI Agent Crash Course ဗီဒီယိုတစ်ခုကို ကြည့်ပြီး
+      အတိုင်းအတာ လိုက်ရိုက်ကြည့်လိုက်တယ်။ ခဏလေးအတွင်း သူ့စက်ထဲမှာ Chat UI လှလှလေး အလုပ်လုပ်လာတော့
+      သူ့ယုံကြည်မှုက ၉၅ ရာခိုင်နှုန်းအထိ ထိုးတက်သွားတယ်။
+      [[mark:h-mon]] ဒါပေမဲ့ တနင်္လာနေ့ မနက် တကယ့် Client project ကို ကိုင်လိုက်တဲ့အခါ အားလုံး
+      ပြောင်းပြန် ဖြစ်ကုန်ပါတယ်။ User ၅၀ ပြိုင်သုံးတော့ API Rate Limit နဲ့ Timeout တွေ တက်လာတယ်၊
+      Auth Token သက်တမ်းကုန်တော့ App Crash ဖြစ်တယ်၊ Async Race Condition ကြောင့် State တွေ ရှုပ်ကုန်တယ်။
+      [[mark:h-drop]] ကိုမင်းသူရဲ့ ယုံကြည်မှုက ၉၅ ရာခိုင်နှုန်းကနေ ၁၀ ရာခိုင်နှုန်းအထိ တစ်မနက်တည်း
+      ပြုတ်ကျသွားပြီး ငါ ဒီနယ်ပယ်နဲ့ မတန်ဘူး ထင်တယ်လို့ စိတ်ဓာတ်ကျသွားပါတယ်။ ဒီလို ဖြစ်ရတာ ကိုမင်းသူ
+      ဉာဏ်မကောင်းလို့ မဟုတ်ပါဘူး။ လူသားဦးနှောက်ရဲ့ မျက်ကွယ်ယန္တရားကြောင့်ပါ။
+      [[mark:h-dk]] စိတ်ပညာမှာ ဒီဖြစ်စဉ်ကို Dunning-Kruger Effect လို့ ခေါ်ပါတယ်။ ပုံထဲက မျဉ်းကွေးကို
+      ကြည့်ပါ။ ဘာသာရပ်အသစ်တစ်ခုကို နည်းနည်းလေး စသိလိုက်ချိန်မှာ ကိုယ်မသိသေးတဲ့ အရာတွေကို လုံးဝ
+      မမြင်ရသေးလို့ Peak of Mount Stupid လို့ ခေါ်တဲ့ ယုံကြည်မှု အမြင့်ဆုံး တောင်ထိပ်ကို တန်းရောက်သွားတတ်ပါတယ်။
+      [[mark:h-val]] နောက်ပိုင်း တကယ့်လက်တွေ့နဲ့ တွေ့မှ ငါမသိသေးတာတွေက ပင်လယ်ကြီးလောက် ကျယ်ပါလားလို့
+      သဘောပေါက်ပြီး Valley of Despair ထဲ ပြုတ်ကျပါတယ်။ အဲဒီ ချိုင့်ဝှမ်းကို စိတ်ရှည်ရှည် ဖြတ်ကျော်ပြီး
+      အခြေခံတွေ ပြန်တည်ဆောက်နိုင်မှ Slope of Enlightenment ကနေ စစ်မှန်ပြီး တည်ငြိမ်တဲ့ ကျွမ်းကျင်မှု
+      Plateau of Sustainability ကို ရောက်ရှိတာ ဖြစ်ပါတယ်။
     sources:
-      - {
-          title: "Adam Grant — Think Again (Viking)",
-          url: "https://adamgrant.net/book/think-again/",
-        }
       - {
           title: "Kruger & Dunning — Unskilled and Unaware of It (1999)",
           url: "https://psycnet.apa.org/record/1999-15054-002",
         }
+      - {
+          title: "Adam Grant — Think Again (Viking)",
+          url: "https://adamgrant.net/book/think-again/",
+        }
     actions:
-      - { id: show-hook, type: slide.show, at: { mark: show-hook }, slideId: hook-1 }
-      - { id: pt-mount, type: slide.point, at: { mark: pt-mount }, target: { x: 0.398, y: 0.365 } }
-      - { id: pt-valley, type: slide.point, at: { mark: pt-valley }, target: { x: 0.47, y: 0.695 } }
-      - { id: pt-slope, type: slide.point, at: { mark: pt-slope }, target: { x: 0.775, y: 0.365 } }
+      - { id: show-s1a, type: slide.show, at: { mark: h-open, offsetMs: -400 }, slideId: s1-hook-1 }
+      - { id: pt-s1a-sun, type: slide.point, at: { mark: h-sun }, target: { x: 0.27, y: 0.62 } }
+      - { id: pt-s1a-mon, type: slide.point, at: { mark: h-mon }, target: { x: 0.73, y: 0.50 } }
+      - { id: pt-s1a-drop, type: slide.point, at: { mark: h-drop }, target: { x: 0.73, y: 0.66 } }
+      - { id: show-s1b, type: slide.show, at: { mark: h-dk }, slideId: s1-hook-2 }
+      - { id: pt-s1b-peak, type: slide.point, at: { mark: h-dk }, target: { x: 0.40, y: 0.31 } }
+      - { id: pt-s1b-val, type: slide.point, at: { mark: h-val }, target: { x: 0.46, y: 0.72 } }
 
-  - id: johari
-    chapter: သိတာနဲ့ မသိတာ အကွက် ၄ ကွက်
+  - id: science-quadrants
+    chapter: ၁၉၉၉ Cornell စမ်းသပ်ချက်၊ အကွက် ၄ ကွက်နဲ့ အဆင့် ၄ ဆင့်
     narration: >-
-      [[mark:show-j1]] ဆိုကရေးတီးစ် ပြောခဲ့တဲ့ နာမည်ကြီး စကားရှိပါတယ်။ ငါသိတာ တစ်ခုပဲ ရှိတယ်၊ အဲဒါက
-      ငါဘာမှမသိသေးဘူး ဆိုတာပဲတဲ့။ ဒီအတွေးကို အသိပညာ အကွက် လေးကွက်နဲ့ ခွဲကြည့်ရအောင်။ [[mark:pt-kk]]
-      ပထမအကွက်က Known Knowns ပါ၊ ကိုယ်သိနေမှန်း ကိုယ်တိုင်သိပြီး နေ့စဉ်သုံးနေတဲ့ စွမ်းရည်တွေ ဖြစ်ပါတယ်။
-      [[mark:pt-ku]] ဒုတိယက Known Unknowns ပါ၊ ငါ System Design မတတ်သေးဘူး၊ စာရင်းအင်း မတတ်သေးဘူးလို့
-      ကိုယ်မသိမှန်း သိနေတဲ့ အရာတွေပါ။ ဒါတွေက စာရင်းလုပ်ပြီး သင်ယူလို့ ရပါတယ်။ [[mark:show-j2]]
-      [[mark:pt-uk]] တတိယက Unknown Knowns ပါ၊ အတွေ့အကြုံအရ အလိုလို တတ်နေပြီး သတိမထားမိတဲ့ စွမ်းရည်တွေပါ။
-      [[mark:pt-uu]] စတုတ္ထအကွက်ဖြစ်တဲ့ Unknown Unknowns ကတော့ အန္တရာယ်အကြီးဆုံးဖြစ်သလို အခွင့်အလမ်းလည်း
-      အကြီးဆုံးပါ။ ကိုယ်မသိမှန်းတောင် မသိတဲ့ မျက်ကွယ်နေရာတွေကို မြင်လာဖို့ဆိုရင် နယ်ပယ်စုံက စာတွေ
-      ကျယ်ကျယ်ဖတ်တာ၊ ကိုယ့်ထက် အတွေ့အကြုံရှိတဲ့ mentor တွေနဲ့ ဆွေးနွေးတာတွေ မဖြစ်မနေ လိုအပ်ပါတယ်။
+      [[mark:sc-open]] Dunning-Kruger Effect ဆိုတာ အင်တာနက်ပေါ်က ဟာသပုံ တစ်ခု မဟုတ်ပါဘူး။ ၁၉၉၉ ခုနှစ်မှာ
+      Cornell တက္ကသိုလ်က စိတ်ပညာရှင် David Dunning နဲ့ Justin Kruger တို့က ကျောင်းသားတွေကို ယုတ္တိဗေဒ
+      Logic၊ အင်္ဂလိပ်သဒ္ဒါ Grammar နဲ့ ဟာသဉာဏ် စမ်းသပ်ချက်တွေ ဖြေခိုင်းပြီး သိပ္ပံနည်းကျ တွေ့ရှိခဲ့တာပါ။
+      [[mark:sc-bar]] ရလဒ်က အရမ်း အံ့သြစရာ ကောင်းပါတယ်။ စာမေးပွဲမှာ အောက်ဆုံး ၂၅ ရာခိုင်နှုန်းထဲ ကျပြီး
+      ပျမ်းမျှ ၁၂ ရာခိုင်နှုန်း အဆင့်ပဲ ရခဲ့တဲ့ ကျောင်းသားတွေက သူတို့ကိုယ်သူတို့ ၆၂ ရာခိုင်နှုန်း
+      အထက်လောက် တော်မယ်လို့ ခန့်မှန်းခဲ့ကြပါတယ်။
+      [[mark:sc-dual]] ဘာကြောင့် ဒီလောက်အထိ ကွာဟသွားတာလဲ။ Kruger နဲ့ Dunning က Dual Burden of
+      Incompetence ခေါ်တဲ့ နှစ်ထပ် ဝန်ထုပ်ဝန်ပိုးလို့ ရှင်းပြပါတယ်။ အလုပ်တစ်ခုကို မှန်အောင် လုပ်ဖို့
+      လိုအပ်တဲ့ ကျွမ်းကျင်မှုနဲ့၊ ကိုယ်မှားနေမှန်း သိမြင်နိုင်ဖို့ လိုအပ်တဲ့ ကျွမ်းကျင်မှုက အတူတူပဲ
+      ဖြစ်နေလို့ပါ။ သဒ္ဒါ မသိရင် ကိုယ့်စာကြောင်း မှားနေမှန်းလည်း မသိနိုင်ပါဘူး။
+      [[mark:sc-top]] တစ်ဖက်မှာတော့ ထိပ်ဆုံး ၂၅ ရာခိုင်နှုန်း ဝင်တဲ့ တကယ်တော်သူတွေက ကိုယ့်အရည်အချင်းကို
+      နည်းနည်း လျှော့တွက်တတ်ကြပါတယ်။ ကိုယ့်အတွက် လွယ်နေတော့ တခြားသူတွေလည်း ဒီလောက်တော့ သိမှာပဲလို့
+      ထင်မိတဲ့ False Consensus Effect ကြောင့်ပါ။ ဒါပေမဲ့ သတင်းကောင်းကတော့ အောက်ဆုံးအဖွဲ့ကို အခြေခံ
+      သင်တန်းပေးလိုက်တာနဲ့ သူတို့အရင်က ဘယ်လောက် မှားခဲ့လဲ ချက်ချင်း ပြန်မြင်လာကြပါတယ်။
+      [[mark:q4-open]] ဒီမျက်ကွယ်ကို ရှင်းရှင်းလင်းလင်း မြင်နိုင်ဖို့ ကျွန်တော်တို့ရဲ့ အသိပညာကို
+      အကွက် ၄ ကွက် ခွဲကြည့်ရအောင်ပါ။ ဆိုကရေးတီးစ်က ငါသိတာ တစ်ခုပဲ ရှိတယ်၊ အဲဒါက ငါဘာမှ မသိသေးဘူး
+      ဆိုတာပဲလို့ ပြောခဲ့သလို၊ နောက်ပိုင်း Johari Window နဲ့ Donald Rumsfeld တို့က ဒီဇယားကို
+      လူသိများအောင် ချပြခဲ့ကြပါတယ်။
+      [[mark:q4-top]] ပထမ အကွက်က Known Knowns ပါ။ ကိုယ်တတ်နေမှန်း ကိုယ်တိုင်သိပြီး နေ့စဉ် ကျွမ်းကျင်စွာ
+      သုံးနေတဲ့ Excel၊ HTML အခြေခံလို စွမ်းရည်တွေပါ။ ဒုတိယ အကွက်က Known Unknowns ပါ။ ငါ SQL Indexing
+      မတတ်သေးဘူး၊ System Design မတတ်သေးဘူးလို့ ကိုယ်မသိမှန်း သိနေတဲ့ အရာတွေပါ။ ဒါတွေက စာရင်းလုပ်ပြီး
+      စနစ်တကျ သင်ယူလို့ ရပါတယ်။
+      [[mark:q4-bot]] တတိယ အကွက်က Unknown Knowns ပါ။ အတွေ့အကြုံအရ အလိုလို တတ်နေပြီး သတိမထားမိတဲ့
+      Tacit Skills တွေ ဖြစ်ပြီး တခြားသူကို ပြန်သင်ပေးမှ ပေါ်လာတတ်ပါတယ်။ စတုတ္ထ အကွက်ဖြစ်တဲ့ Unknown
+      Unknowns ကတော့ အရေးအကြီးဆုံးပါ။ ကိုယ်မသိသေးမှန်းတောင် လုံးဝ မရိပ်မိတဲ့ မျက်ကွယ်နေရာတွေ
+      ဖြစ်ပြီး အန္တရာယ်အကြီးဆုံး ဖြစ်သလို ရှာတွေ့လိုက်ရင် အခွင့်အလမ်းလည်း အကြီးဆုံး ဖြစ်ပါတယ်။
+      [[mark:st-open]] ဒီအကွက် ၄ ကွက်ကို အချိန်နဲ့ တွဲကြည့်လိုက်ရင် Noel Burch နဲ့ Gordon Training
+      International က ဖော်ထုတ်ခဲ့တဲ့ Four Stages of Competence ခေါ် ကျွမ်းကျင်မှု အဆင့် ၄ ဆင့်
+      ပေါ်လာပါတယ်။ ကားမောင်းသင်တဲ့ ဥပမာနဲ့ ကြည့်ပါ။ Stage 1 Unconscious Incompetence မှာ
+      မမောင်းဖူးသေးလို့ ကားမောင်းတာ လွယ်လွယ်လေး ထင်နေတတ်ပါတယ်။
+      [[mark:st-234]] Stage 2 Conscious Incompetence ရောက်မှ မှန်ကြည့်၊ အချက်ပြ၊ ဘရိတ်အုပ် အကုန်
+      ပြိုင်တူ မနိုင်မှန်း သိပြီး စိတ်ညစ်ရပါတယ်။ ဒါပေမဲ့ သေချာ မှတ်ထားပါ။ Stage 2 က ရှုံးနိမ့်တာ
+      မဟုတ်ဘဲ ပညာရဲ့ တံခါးဝပါ။ အဲဒီကနေ ဆက်လေ့ကျင့်မှ အာရုံစိုက်ရင် မှန်အောင် မောင်းနိုင်တဲ့ Stage 3
+      Conscious Competence နဲ့ အလိုလို ချောချောမွေ့မွေ့ မောင်းနိုင်တဲ့ Stage 4 Unconscious
+      Competence ကို ရောက်သွားမှာ ဖြစ်ပါတယ်။
     sources:
       - {
-          title: "The Four Stages of Competence — Noel Burch & Gordon Training",
+          title: "Kruger & Dunning — Unskilled and Unaware of It (1999, JPSP)",
+          url: "https://psycnet.apa.org/record/1999-15054-002",
+        }
+      - {
+          title: "The Four Stages of Competence — Gordon Training International",
           url: "https://www.gordontraining.com/free-workplace-articles/learning-a-new-skill-is-easier-said-than-done/",
         }
     actions:
-      - { id: show-j1, type: slide.show, at: { mark: show-j1 }, slideId: johari-1 }
-      - { id: pt-kk, type: slide.point, at: { mark: pt-kk }, target: { x: 0.25, y: 0.345 } }
-      - { id: pt-ku, type: slide.point, at: { mark: pt-ku }, target: { x: 0.68, y: 0.345 } }
-      - { id: show-j2, type: slide.show, at: { mark: show-j2 }, slideId: johari-2 }
-      - { id: pt-uk, type: slide.point, at: { mark: pt-uk }, target: { x: 0.25, y: 0.705 } }
-      - { id: pt-uu, type: slide.point, at: { mark: pt-uu }, target: { x: 0.68, y: 0.705 } }
+      - { id: show-s2a, type: slide.show, at: { mark: sc-open }, slideId: s2-dk-science }
+      - { id: pt-s2a-bar, type: slide.point, at: { mark: sc-bar }, target: { x: 0.30, y: 0.50 } }
+      - { id: pt-s2a-dual, type: slide.point, at: { mark: sc-dual }, target: { x: 0.75, y: 0.36 } }
+      - { id: pt-s2a-top, type: slide.point, at: { mark: sc-top }, target: { x: 0.75, y: 0.64 } }
+      - { id: show-s2b, type: slide.show, at: { mark: q4-open }, slideId: s2-quadrants }
+      - { id: pt-s2b-top, type: slide.point, at: { mark: q4-top }, target: { x: 0.72, y: 0.38 } }
+      - { id: pt-s2b-bot, type: slide.point, at: { mark: q4-bot }, target: { x: 0.72, y: 0.76 } }
+      - { id: show-s2c, type: slide.show, at: { mark: st-open }, slideId: s2-competence }
+      - { id: pt-s2c-2, type: slide.point, at: { mark: st-234 }, target: { x: 0.39, y: 0.52 } }
 
-  - id: sequential
-    chapter: အဆင့်ဆင့် သင်ယူမှု၏ အရေးပါပုံ
+  - id: blindspot-loop
+    chapter: Blindspot Discovery Loop — မျက်ကွယ်ကို မြင်အောင် ရှာနည်း
     narration: >-
-      [[mark:show-pyr]] Unknown Unknowns တွေကို သိလာပြီဆိုရင် နောက်ထပ် အရေးကြီးတဲ့ စည်းမျဉ်းတစ်ခုက
-      Sequential Mastery ပါ။ အသိပညာဆိုတာ အုတ်မြစ်ပေါ်မှာ အဆင့်ဆင့် တည်ဆောက်ရတဲ့ ပိရမစ်တစ်ခုနဲ့ တူပါတယ်။
-      [[mark:pt-solid]] ဘယ်ဘက်ပုံကို ကြည့်ပါ။ အခြေခံ ဂဏန်းသင်္ချာ Level A ခိုင်မှ Algebra Level B ကို
-      နားလည်မယ်၊ Algebra ခိုင်မှ Calculus Level C ကို ကောင်းကောင်း တွက်နိုင်မှာပါ။ Software Engineering မှာလည်း
-      JavaScript နဲ့ HTTP အခြေခံ ခိုင်မှ framework ကြီးတွေကို ကျွမ်းကျွမ်းကျင်ကျင် ကိုင်တွယ်နိုင်မှာ ဖြစ်ပါတယ်။
-      [[mark:pt-fragile]] ညာဘက်ပုံလို ဖြတ်လမ်းလိုက်ပြီး A နဲ့ B ကို ကျော်ကာ C ကို တန်းခုန်တက်လိုက်ရင်
-      အပေါ်ယံတော့ အလုပ်ဖြစ်သလို ထင်ရပေမဲ့ တကယ့် production error တစ်ခု ကြုံလာတာနဲ့ တစ်ခုလုံး ပြိုလဲသွားတတ်ပါတယ်။
+      [[mark:wb1-open]] ကဲ၊ အခု လက်တွေ့ အရေးအကြီးဆုံး မေးခွန်းကို Whiteboard ပေါ်မှာ ဆွဲပြီး
+      ဖြေရှင်းကြရအောင်ပါ။ ကိုယ်မသိမှန်းတောင် မသိသေးတဲ့ Unknown Unknowns တွေကို ဘယ်လို ရှာဖွေပြီး
+      တကယ့် ကျွမ်းကျင်မှု ဖြစ်အောင် ပြောင်းလဲမလဲ။ ဒါကို ကျွန်တော်တို့ Blindspot Discovery Loop
+      လို့ ခေါ်ပါတယ်။
+      [[mark:wb1-uu]] ဘယ်ဘက်ဆုံး အနီရောင် အကွက်ကို ကြည့်ပါ။ အစပိုင်းမှာ ကျွန်တော်တို့ အားလုံးက
+      Unknown Unknowns ခေါ်တဲ့ မသိမှန်း မသိသေးတဲ့ အဆင့်မှာ ရှိနေပါတယ်။ ဒီအဆင့်မှာ Google ရှာချင်ရင်တောင်
+      ဘာစကားလုံး ရိုက်ရှာရမှန်း မသိသေးပါဘူး။
+      [[mark:wb1-ku]] ဒါကြောင့် ပထမဆုံး ရည်မှန်းချက်က အကုန် ချက်ချင်း တတ်ဖို့ မဟုတ်ပါဘူး။
+      Unknown Unknowns တွေကို အလယ်က အဝါရောင် အကွက်ဖြစ်တဲ့ Known Unknowns ခေါ် မသိမှန်း သိတဲ့
+      စာရင်းထဲ ဆွဲထုတ်ဖို့ပါ။ မသိမှန်း သိလာပြီဆိုတာနဲ့ အဲဒီပြဿနာ တစ်ဝက် ပြီးသွားပါပြီ။
+      [[mark:wb1-kk]] အဲဒီ Known Unknowns တွေကို စနစ်တကျ သင်ယူပြီး လက်တွေ့ လေ့ကျင့်လိုက်မှ ညာဘက်ဆုံး
+      အစိမ်းရောင် အကွက်ဖြစ်တဲ့ Known Knowns ခေါ် တကယ် တတ်မြောက်တဲ့ စွမ်းရည်တွေ ဖြစ်လာတာပါ။
+      [[mark:wb1-m1]] ဒါဆို အနီကနေ အဝါကို ဘယ်လို ကူးမလဲ။ ဘယ်ဘက်အောက်က Expose Blindspots နည်းလမ်း
+      သုံးခုကို သုံးပါ။ ပထမ — နယ်ပယ်တစ်ခုရဲ့ Roadmap ဒါမှမဟုတ် တက္ကသိုလ် Syllabus အပြည့်အစုံကို
+      အပေါ်စီးက ဖတ်ပါ။ ဒုတိယ — ကိုယ့်ထက် အတွေ့အကြုံရှိတဲ့ Mentor ဒါမှမဟုတ် Senior ကို ကျွန်တော်
+      ဘာတွေ လွတ်နေလဲလို့ မေးပါ။ တတိယ — Tutorial ကြည့်နေရုံနဲ့ မရပ်ဘဲ လက်တွေ့ Project အသေးတစ်ခု
+      ကိုယ်တိုင် ဆောက်စမ်းပါ။ လက်တွေ့က မင်းရဲ့ မျက်ကွယ်ကို ချက်ချင်း ဖော်ထုတ်ပေးပါလိမ့်မယ်။
+      [[mark:wb1-m2]] နောက်တစ်ဆင့် အဝါကနေ အစိမ်းကို ကူးဖို့ကတော့ ညာဘက်အောက်က Sequence A to B to C
+      နည်းလမ်းပါ။ ပေါ်လာတဲ့ Known Unknowns တွေကို တွေ့ကရာ မသင်ဘဲ အခြေခံ A၊ အလယ်အလတ် B၊ အဆင့်မြင့် C
+      အစဉ်လိုက် စီပါ။ C မှာ ထစ်နေရင် B နဲ့ A ကို ပြန်စစ်ပါ။
+      [[mark:wb1-feyn]] ပြီးရင် Lesson 1 မှာ သင်ခဲ့တဲ့ Feynman Technique နဲ့ ကိုယ်တတ်ပြီ ထင်တဲ့အရာကို
+      စကားလုံး ရိုးရိုးလေးနဲ့ ပြန်ရှင်းကြည့်ပါ။ ရှင်းမပြနိုင်တဲ့ နေရာတိုင်းက နောက်ထပ် ဖြည့်ရမယ့်
+      အခြေခံ ဟာကွက်တွေ ဖြစ်ပါတယ်။ ဒီစက်ဝိုင်းအတိုင်း ပတ်နေသရွေ့ ဘယ်နယ်ပယ်ကိုမဆို ကျွမ်းကျင်အောင်
+      တည်ဆောက်နိုင်ပါတယ်။
+    sources:
+      - {
+          title: "Anders Ericsson & Robert Pool — Peak: Secrets from the New Science of Expertise",
+          url: "https://www.harpercollins.com/products/peak-anders-ericssonrobert-pool",
+        }
+    actions:
+      - { id: close-s2c, type: slide.close, at: { mark: wb1-open } }
+      - {
+          id: wb1-open-a,
+          type: whiteboard.apply,
+          at: { mark: wb1-open },
+          open: true,
+          upsertIds: [b1-title],
+          drawMs: 800,
+        }
+      - {
+          id: wb1-uu-a,
+          type: whiteboard.apply,
+          at: { mark: wb1-uu },
+          upsertIds: [b1-uu, b1-uu-t, b1-uu-s],
+          drawMs: 1100,
+        }
+      - {
+          id: wb1-ku-a,
+          type: whiteboard.apply,
+          at: { mark: wb1-ku },
+          upsertIds: [b1-arr1, b1-ku, b1-ku-t, b1-ku-s],
+          drawMs: 1200,
+        }
+      - {
+          id: wb1-kk-a,
+          type: whiteboard.apply,
+          at: { mark: wb1-kk },
+          upsertIds: [b1-arr2, b1-kk, b1-kk-t, b1-kk-s],
+          drawMs: 1200,
+        }
+      - {
+          id: wb1-m1-a,
+          type: whiteboard.apply,
+          at: { mark: wb1-m1 },
+          upsertIds: [b1-mech1, b1-m1-t, b1-m1-s1, b1-m1-s2],
+          drawMs: 1400,
+        }
+      - {
+          id: wb1-m2-a,
+          type: whiteboard.apply,
+          at: { mark: wb1-m2 },
+          upsertIds: [b1-mech2, b1-m2-t, b1-m2-s1, b1-m2-s2],
+          drawMs: 1400,
+        }
+      - {
+          id: wb1-pt-feyn,
+          type: whiteboard.point,
+          at: { mark: wb1-feyn },
+          target: { assetId: b1-m2-s2 },
+        }
+
+  - id: sequential-mastery
+    chapter: အဆင့်ဆင့် သင်ယူမှုနဲ့ ၁၂ ပတ် လက်တွေ့ နှိုင်းယှဉ်ချက်
+    narration: >-
+      [[mark:seq-open]] အခု Sequential Mastery ခေါ်တဲ့ အဆင့်ဆင့် သင်ယူမှုက ဘာကြောင့် ဒီလောက် အရေးကြီးသလဲ
+      လက်တွေ့ ဥပမာနဲ့ ကိန်းဂဏန်း အတိအကျ တွက်ကြည့်ကြမယ်။ အသိပညာဆိုတာ အထပ်မြင့် တိုက်တစ်လုံး
+      ဆောက်တာနဲ့ အတူတူပါပဲ။
+      [[mark:seq-solid]] ဘယ်ဘက်ပုံကို ကြည့်ပါ။ Level A ဖြစ်တဲ့ အခြေခံ အုတ်မြစ် — ဥပမာ ဂဏန်းသင်္ချာ၊
+      ဒါမှမဟုတ် JavaScript Core နဲ့ HTTP အခြေခံ ခိုင်မာမှ Level B ဖြစ်တဲ့ Algebra၊ ဒါမှမဟုတ်
+      Async၊ State နဲ့ Auth ကို နားလည်နိုင်ပါမယ်။ Level B ခိုင်မှသာ Level C ဖြစ်တဲ့ Calculus နဲ့
+      Production AI Agents တွေကို ယုံကြည်စိတ်ချစွာ တည်ဆောက်နိုင်မှာ ဖြစ်ပါတယ်။
+      [[mark:seq-frag]] ညာဘက်ပုံမှာလို အောက်ထပ်တိုင် A နဲ့ B ကို မခိုင်ဘဲ ၅ ထပ်မြောက် Level C ကို
+      တန်းခုန်တက်လိုက်ရင် ဘာဖြစ်မလဲ။ Demo မှာတော့ ခဏတာ အလုပ်ဖြစ်သလို ထင်ရပေမဲ့၊ တကယ့် Production
+      Error တစ်ခု ဝင်လာတာနဲ့ အောက်ခံတိုင် မရှိလို့ တစ်တိုက်လုံး ပြိုလဲသွားတတ်ပါတယ်။
+      [[mark:seq-rule]] ဒါကြောင့် အရေးကြီးတဲ့ စည်းမျဉ်းတစ်ခု မှတ်ထားပါ။ Level C ခေါင်းစဉ်တစ်ခုကို
+      ဘယ်လိုမှ နားမလည်နိုင်အောင် ထစ်နေပြီဆိုရင် အဲဒီ Level C ကိုပဲ ထပ်ခါထပ်ခါ ဖတ်မနေပါနဲ့။
+      ခြေတစ်လှမ်း ပြန်ဆုတ်ပြီး ဘယ် Level A ဒါမှမဟုတ် Level B အခြေခံ ကျန်နေလဲ အရင် ပြန်စစ်ပါ။
+      [[mark:cmp-open]] ဒီအချက်ကို ပိုမြင်သာအောင် လူနှစ်ယောက်ရဲ့ တူညီတဲ့ ၁၂ ပတ် ခရီးကို ကိန်းဂဏန်းနဲ့
+      နှိုင်းယှဉ်ကြည့်ရအောင်ပါ။ နှစ်ယောက်လုံးရဲ့ ပန်းတိုင်က AI Agent ပါတဲ့ Web App တစ်ခုကို
+      Production အထိ တည်ဆောက်နိုင်ဖို့ ဖြစ်ပါတယ်။
+      [[mark:cmp-a]] ဘယ်ဘက်က Learner A က Week 1 ကတည်းက AI Agent Tutorial ၅ ခုကို တန်း Copy-Paste
+      လုပ်ပြီး ခုန်တက်လိုက်တယ်။ ပထမ ၂ ပတ်မှာ သူ အရမ်းမြန်နေသလို ခံစားရတယ်။ ဒါပေမဲ့ Week 3 ကနေ
+      Week 12 အထိ အခြေခံ Async နဲ့ HTTP နားမလည်လို့ Error တိုင်းကို AI မှာ ရမ်းကူးဖြေရင်း
+      အချိန် ၈၀ ရာခိုင်နှုန်း ကုန်သွားပြီး ၁၂ ပတ်ပြည့်တော့ Live App တစ်ခုမှ မထွက်လာပါဘူး။
+      [[mark:cmp-b]] ညာဘက်က Learner B ကတော့ ပထမ ၄ ပတ်ကို Level A ဖြစ်တဲ့ JS Core၊ HTTP နဲ့ Async ကို
+      အပိုင် ကျက်မှတ်လေ့ကျင့်တယ်။ Week 5 ကနေ 8 အထိ Level B ဖြစ်တဲ့ REST API၊ Auth နဲ့ Error
+      Handling ကို တည်ဆောက်တယ်။ နောက်ဆုံး ၄ ပတ်ရောက်မှ Level C AI Agents ကို ကိုင်လိုက်တော့
+      Debug လုပ်နှုန်း ၄ ဆ ပိုမြန်ပြီး ၁၂ ပတ်အတွင်း တကယ် အလုပ်လုပ်တဲ့ Live Production App ၂ ခု
+      ထွက်လာပါတယ်။ နှေးနှေးနဲ့ မှန်မှန် သွားခြင်းက တကယ်တော့ အမြန်ဆုံး လမ်းကြောင်းပါ။
     sources:
       - {
           title: "Anders Ericsson & Robert Pool — Peak (Houghton Mifflin Harcourt)",
           url: "https://www.harpercollins.com/products/peak-anders-ericssonrobert-pool",
         }
     actions:
-      - { id: show-pyr, type: slide.show, at: { mark: show-pyr }, slideId: pyramid-1 }
-      - { id: pt-solid, type: slide.point, at: { mark: pt-solid }, target: { x: 0.27, y: 0.755 } }
+      - { id: wb1-close, type: whiteboard.apply, at: { mark: seq-open }, open: false }
+      - { id: show-s4a, type: slide.show, at: { mark: seq-open }, slideId: s4-pyramid }
       - {
-          id: pt-fragile,
+          id: pt-s4a-solid,
           type: slide.point,
-          at: { mark: pt-fragile },
-          target: { x: 0.738, y: 0.44 },
+          at: { mark: seq-solid },
+          target: { x: 0.27, y: 0.72 },
         }
+      - { id: pt-s4a-frag, type: slide.point, at: { mark: seq-frag }, target: { x: 0.73, y: 0.38 } }
+      - { id: pt-s4a-rule, type: slide.point, at: { mark: seq-rule }, target: { x: 0.50, y: 0.88 } }
+      - { id: show-s4b, type: slide.show, at: { mark: cmp-open }, slideId: s4-comparison }
+      - { id: pt-s4b-a, type: slide.point, at: { mark: cmp-a }, target: { x: 0.27, y: 0.65 } }
+      - { id: pt-s4b-b, type: slide.point, at: { mark: cmp-b }, target: { x: 0.73, y: 0.65 } }
 
-  - id: traps
-    chapter: ဖြတ်လမ်းထောင်ချောက်နှင့် Prerequisite စစ်ဆေးခြင်း
+  - id: valley-and-humility
+    chapter: Valley of Despair ကို ဖြတ်ကျော်ခြင်းနဲ့ Scientist Mode
     narration: >-
-      [[mark:close-slide]] လက်တွေ့မှာ ခေါင်းစဉ်တစ်ခုကို သင်ရင်း ဘယ်လိုမှ နားမလည်နိုင်အောင် ခက်နေပြီဆိုရင်
-      ကိုယ် ဉာဏ်မကောင်းလို့ မဟုတ်ပါဘူး။ [[mark:draw-chain]] အများအားဖြင့် Level C မှာ ထစ်နေတာက
-      သူ့အောက်က Level A ဒါမှမဟုတ် Level B မှာ ဟာကွက်ကျန်ခဲ့လို့ပါ။ ဥပမာ AI agents တွေ တည်ဆောက်ရင်း
-      ရှုပ်ထွေးနေရင် API request response အခြေခံနဲ့ async flow ကို ပြန်စစ်ကြည့်ဖို့ လိုနေတာ ဖြစ်နိုင်ပါတယ်။
-      [[mark:draw-rule]] ဒါကြောင့် ခက်ခဲတဲ့ အဆင့်တစ်ခုမှာ ရပ်တန့်နေတိုင်း ရှေ့ဆက်အတင်း
-      မတွန်းဘဲ ခြေတစ်လှမ်း ပြန်ဆုတ်ပြီး ဘယ်အခြေခံ ကျန်ခဲ့လဲဆိုတာ အရင်စစ်ဆေးပါ။ ပြီးတော့ ကိုယ့်နယ်ပယ်က
-      ကျွမ်းကျင်သူတွေ သိနေပြီး ငါမသိသေးတာ ဘာလဲလို့ အမြဲမေးခွန်းထုတ်ပါ။
+      [[mark:val-open]] အခု စိတ်ပိုင်းဆိုင်ရာ အခက်ခဲဆုံး အပိုင်းတစ်ခုကို ပြောကြရအောင်ပါ။ ကိုယ်မသိသေးတဲ့
+      Unknown Unknowns တွေကို မြင်လာပြီး Valley of Despair ထဲ ရောက်တဲ့အခါ လူတိုင်းလိုလို ငါ
+      တော်တော် ညံ့ပါလား၊ ငါ ဒါနဲ့ မကိုက်ဘူး ထင်တယ်လို့ ခံစားရတတ်ပါတယ်။
+      [[mark:val-why]] ဒီနေရာမှာ အရေးကြီးတဲ့ အမှန်တရားတစ်ခုကို သတိရပါ။ ကိုယ့်ကိုယ်ကိုယ် ညံ့နေမှန်း
+      ခံစားလာရတာက မင်းရဲ့ အရည်အချင်း ကျဆင်းသွားလို့ မဟုတ်ပါဘူး။ မင်းရဲ့ အရည်အသွေး တိုင်းတာနိုင်တဲ့
+      မျက်လုံးနဲ့ Radar အဆင့်မြင့်သွားလို့ပါ။ အရင်က မမြင်ခဲ့တဲ့ ဟာကွက်တွေကို အခု မြင်လာနိုင်ပြီ
+      ဆိုတာ Stage 1 ကနေ Stage 2 ကို တကယ် Level Up ဖြစ်သွားတဲ့ သက်သေပါ။
+      [[mark:val-rules]] ဒီ Valley ကို မထွက်ပြေးဘဲ ဖြတ်ကျော်ဖို့ နည်းလမ်း ၃ ခု ရှိပါတယ်။ ပထမ —
+      ခံစားချက်ကို နာမည်တပ်ပါ။ ငါ ဉာဏ်မကောင်းဘူး အစား ငါ Valley of Despair ထဲ ရောက်နေပြီ၊ ဒါ
+      ပုံမှန် အဆင့်ပဲလို့ ပြောပါ။ ဒုတိယ — တောင်ကြီးတစ်ခုလုံး မကြည့်ဘဲ ဒီတစ်ပတ် ဖြည့်ရမယ့် Level A
+      ခေါင်းစဉ် တစ်ခုတည်းကိုပဲ သေးသေး ခွဲချပါ။
+      [[mark:val-log]] တတိယ — Progress Log မှတ်ထားပါ။ ကိုယ့်ကိုယ်ကိုယ် ၁၀ နှစ် အတွေ့အကြုံရှိတဲ့
+      Senior နဲ့ သွားမယှဉ်ဘဲ၊ လွန်ခဲ့တဲ့ ရက် ၃၀ က ကိုယ့်ကိုယ်ကိုယ်နဲ့ပဲ ပြန်ယှဉ်ပါ။ ဒါဆိုရင်
+      တိုးတက်နေတာကို မျက်စိနဲ့ မြင်ပြီး ဆက်တက်နိုင်မှာ ဖြစ်ပါတယ်။
+      [[mark:ag-open]] နောက်ထပ် အရေးကြီးတဲ့ စိတ်နေသဘောထားတစ်ခုက Epistemic Humility ပါ။ Wharton
+      စိတ်ပညာရှင် Adam Grant က သူ့ရဲ့ Think Again စာအုပ်မှာ လူတွေ တွေးခေါ်တဲ့ စိတ်နေသဘောထား ၄ မျိုးကို
+      ခွဲပြထားပါတယ်။
+      [[mark:ag-traps]] ပထမ သုံးမျိုးက သင်ယူမှုကို ပိတ်ဆို့တဲ့ ထောင်ချောက်တွေပါ။ Preacher Mode ခေါ်
+      တရားဟောဆရာ စိတ်က ကိုယ့်အယူအဆကို အမှန်ဆုံးလို့ အသေကာကွယ်ပါတယ်။ Prosecutor Mode ခေါ် ရှေ့နေစိတ်က
+      သူများအမှားကို ရှာပြီး အနိုင်ယူချင်ပါတယ်။ Politician Mode ခေါ် နိုင်ငံရေးသမားစိတ်ကတော့
+      အမှန်တရားထက် လူကြိုက်များဖို့၊ မသိဘူးပြောရင် မျက်နှာပျက်မှာ ကြောက်ပြီး ဟန်ဆောင်တတ်ပါတယ်။
+      [[mark:ag-sci]] ကျွန်တော်တို့ မွေးမြူရမှာက စတုတ္ထတစ်မျိုးဖြစ်တဲ့ Scientist Mode ခေါ်
+      သိပ္ပံပညာရှင် စိတ်ထားပါ။ ကိုယ်သိထားတာကို အသေအချာ အမှန်တရားလို့ မယူဆဘဲ စမ်းသပ်ခံ Hypothesis
+      တစ်ခုလို့ပဲ သဘောထားပါ။ အချက်အလက်အသစ် တွေ့လို့ ကိုယ်မှားနေမှန်း သိရရင် ရှက်မနေဘဲ ပိုတော်လာဖို့
+      အခွင့်အရေးအဖြစ် ဝမ်းသာစွာ ပြင်ဆင်ပါ။ ဒါကို Adam Grant က Confident Humility လို့ ခေါ်ပါတယ်။
+      ငါ အခု အကုန် မသိသေးဘူး၊ ဒါပေမဲ့ ငါ ဘာမဆို စနစ်တကျ သင်ယူနိုင်တယ် ဆိုတဲ့ ချိန်ခွင်လျှာပါ။
     sources:
       - {
-          title: "Adam Grant — Think Again: Confident Humility",
+          title: "Adam Grant — Think Again: The Power of Knowing What You Don't Know",
           url: "https://adamgrant.net/book/think-again/",
         }
     actions:
-      - { id: close-slide, type: slide.close, at: { mark: close-slide } }
-      - id: draw-chain
-        type: whiteboard.apply
-        at: { mark: draw-chain }
-        open: true
-        upsertIds:
-          - wb-title
-          - wb-a
-          - wb-a-txt
-          - wb-arr1
-          - wb-b
-          - wb-b-txt
-          - wb-arr2
-          - wb-c
-          - wb-c-txt
-        drawMs: 2700
-      - id: draw-rule
-        type: whiteboard.apply
-        at: { mark: draw-rule }
-        upsertIds:
-          - wb-rule-box
-          - wb-rule-1
-          - wb-rule-2
-        drawMs: 1200
+      - { id: show-s5a, type: slide.show, at: { mark: val-open }, slideId: s5-valley }
+      - { id: pt-s5a-why, type: slide.point, at: { mark: val-why }, target: { x: 0.50, y: 0.34 } }
+      - { id: pt-s5a-r12, type: slide.point, at: { mark: val-rules }, target: { x: 0.35, y: 0.68 } }
+      - { id: pt-s5a-r3, type: slide.point, at: { mark: val-log }, target: { x: 0.80, y: 0.68 } }
+      - { id: show-s5b, type: slide.show, at: { mark: ag-open }, slideId: s5-modes }
       - {
-          id: pt-rule,
-          type: whiteboard.point,
-          at: { afterAction: draw-rule },
-          target: { assetId: wb-rule-1 },
+          id: pt-s5b-traps,
+          type: slide.point,
+          at: { mark: ag-traps },
+          target: { x: 0.40, y: 0.50 },
         }
+      - { id: pt-s5b-sci, type: slide.point, at: { mark: ag-sci }, target: { x: 0.84, y: 0.50 } }
 
-  - id: practice
-    chapter: ၁၅ မိနစ် Prerequisite Audit
+  - id: career-playbook
+    chapter: မြန်မာ လုပ်ငန်းခွင်နဲ့ သင်ယူမှု Playbook စည်းမျဉ်း ၄ ချက်
     narration: >-
-      [[mark:open-nb]] အခု ကျွန်တော်တို့ရဲ့ notebook ထဲမှာ ဒီ lesson ရဲ့ အဓိကအချက် သုံးချက်နဲ့
-      ၁၅ မိနစ် Prerequisite Audit လေ့ကျင့်ခန်းကို ထည့်သွင်းလိုက်ပါမယ်။ [[mark:type-nb]] မှတ်ထားရမယ့်
-      အချက် သုံးချက်က ပထမ၊ ယုံကြည်မှု အလွန်မြင့်နေချိန်မှာ ကိုယ့်မျက်ကွယ်နေရာကို ပြန်စစ်ပါ။ ဒုတိယ၊
-      Unknown Unknowns တွေကို Known Unknowns ဖြစ်အောင် နယ်ပယ်ကျယ်ကျယ် ဖတ်ပြီး mentor မေးပါ။ တတိယ၊
-      အဆင့်မြင့်တာမှာ ထစ်တိုင်း အခြေခံ A နဲ့ B ကို ပြန်ဖြည့်ပါ။ [[mark:sel-ex]] ဒီနေရာမှာ pause လုပ်ပြီး
-      ကိုယ်လက်ရှိ သင်ချင်နေတဲ့ အဆင့်မြင့် စွမ်းရည်တစ်ခုကို ရွေးပါ။ သူ့ရဲ့ roadmap ကို ရှာပြီး ကိုယ်မသိသေးတဲ့
-      အခြေခံ ခေါင်းစဉ် ငါးခုကို အစဉ်လိုက် ရေးချကြည့်ပါ။ မသိသေးတာကို မြင်အောင် ကြည့်နိုင်ခြင်းက ဉာဏ်ပညာရဲ့
-      အစပါ။ နောက် lesson မှာတော့ အဲဒီအဆင့်ဆင့် လမ်းကြောင်းပေါ်မှာ နာရီ ၁၀,၀၀၀ စည်းမျဉ်းနဲ့ နေ့စဉ်
-      အလေ့အကျင့်တွေကို ဘယ်လို တည်ဆောက်မလဲ ဆက်လေ့လာသွားကြပါမယ်။
+      [[mark:pb-open]] အခု ဒီသဘောတရားတွေ အားလုံးကို မြန်မာ လုပ်ငန်းခွင်နဲ့ နေ့စဉ် သင်ယူမှုမှာ
+      ချက်ချင်း အသုံးချလို့ရမယ့် Operating Rules ၄ ချက်အဖြစ် စုစည်းကြည့်ရအောင်ပါ။
+      [[mark:pb-1]] စည်းမျဉ်း ၁ — Map Before You Dig ပါ။ ဘာသာရပ်အသစ် ဒါမှမဟုတ် အလုပ်တာဝန်အသစ်တစ်ခု
+      မစခင် ဗီဒီယိုတွေ တန်းမကြည့်ဘဲ အဲဒီနယ်ပယ်ရဲ့ Roadmap ဒါမှမဟုတ် Syllabus တစ်ခုလုံးကို မိနစ် ၃၀
+      အပေါ်စီးက အရင် ဖတ်ပါ။ အဲဒီ မိနစ် ၃၀ က ကိုယ့်ရဲ့ Unknown Unknowns တစ်ဝက်ကျော်ကို ချက်ချင်း
+      မြင်သာစေပါလိမ့်မယ်။
+      [[mark:pb-2]] စည်းမျဉ်း ၂ — The 20 Percent Exploration Tax ပါ။ ကိုယ့်သင်ယူမှု အချိန် ၈၀
+      ရာခိုင်နှုန်းကို အဓိက အသက်မွေးဝမ်းကျောင်း စွမ်းရည်မှာ သုံးပြီး၊ ကျန်တဲ့ ၂၀ ရာခိုင်နှုန်းကိုတော့
+      ဆက်စပ်နယ်ပယ်တွေ — ဥပမာ Developer ဆိုရင် Finance၊ UX နဲ့ Business Operations တွေကို ကျယ်ကျယ်
+      ဖတ်ပေးပါ။ နယ်ပယ်စုံ မြင်တတ်မှ မျက်ကွယ်နေရာတွေကို စောစော ဖမ်းမိမှာပါ။
+      [[mark:pb-3]] စည်းမျဉ်း ၃ — Walk-Back Debugging ပါ။ Level C ပြဿနာတစ်ခုမှာ မိနစ် ၃၀ ထက်ပိုပြီး
+      ဘာမှန်းမသိ ထစ်နေပြီဆိုရင် ခေါင်းမာပြီး ဆက်မတိုးပါနဲ့။ ရပ်လိုက်ပြီး ဒီပြဿနာကို ဖြေရှင်းဖို့
+      ဘယ် Level A ဒါမှမဟုတ် Level B အခြေခံ ငါ မသိသေးတာလဲလို့ မေးပြီး အောက်တစ်ဆင့် ပြန်ဆင်းပါ။
+      [[mark:pb-4]] စည်းမျဉ်း ၄ — Reality Calibration ပါ။ ကိုယ်တတ်ပြီလို့ ကိုယ့်ဘာသာ မဆုံးဖြတ်ပါနဲ့။
+      Code Review ခံတာ၊ Mock Interview ဖြေတာ၊ တကယ့် ဖောက်သည်အသေးတစ်ခုနဲ့ စောစော စမ်းသပ်တာမျိုးနဲ့
+      ကိုယ့်ယုံကြည်မှုနဲ့ တကယ့်စွမ်းရည်ကို အမြဲ ချိန်ညှိပေးပါ။
+    sources:
+      - { title: "roadmap.sh — Developer & Tech Career Roadmaps", url: "https://roadmap.sh/" }
+    actions:
+      - { id: show-s6, type: slide.show, at: { mark: pb-open }, slideId: s6-playbook }
+      - { id: pt-s6-1, type: slide.point, at: { mark: pb-1 }, target: { x: 0.27, y: 0.39 } }
+      - { id: pt-s6-2, type: slide.point, at: { mark: pb-2 }, target: { x: 0.73, y: 0.39 } }
+      - { id: pt-s6-3, type: slide.point, at: { mark: pb-3 }, target: { x: 0.27, y: 0.73 } }
+      - { id: pt-s6-4, type: slide.point, at: { mark: pb-4 }, target: { x: 0.73, y: 0.73 } }
+
+  - id: worked-quiz
+    chapter: လက်တွေ့ Quiz — Data Analyst အင်တာဗျူး ပုစ္ဆာ
+    narration: >-
+      [[mark:q-open]] အခု လက်တွေ့ Quiz တစ်ခုနဲ့ ကိုယ့်နားလည်မှုကို စမ်းသပ်ကြည့်ရအောင်ပါ။ ရန်ကုန်က
+      Marketing ဘွဲ့ရ လူငယ်တစ်ယောက်က Data Analyst အဖြစ် ပြောင်းလုပ်ချင်လို့ Power BI ဗီဒီယို
+      ၃ နာရီ ကြည့်ပြီး Dashboard လှလှလေး တစ်ခု ဆွဲလိုက်တယ်။ ပြီးတော့ အင်တာဗျူး ဝင်ဖြေတဲ့အခါ
+      SQL Joins၊ မသန့်ရှင်းတဲ့ Data ရှင်းလင်းရေးနဲ့ အခြေခံ Statistics မေးခွန်းတွေမှာ လုံးဝ ထစ်သွားတယ်။
+      [[mark:q-ab]] ဒီအခြေအနေမှာ သူ ဘာဆက်လုပ်သင့်လဲ။ ရွေးချယ်စရာ သုံးခု ရှိပါတယ်။ က — Power BI
+      ဗီဒီယို နောက်ထပ် ၁၀ နာရီ ထပ်ကြည့်ပြီး Dashboard တွေ ပိုလှအောင် လေ့ကျင့်မယ်။ ခ — ငါ
+      ဉာဏ်မမီဘူး၊ Data နယ်ပယ်က ငါနဲ့ မကိုက်ဘူးဆိုပြီး စွန့်လွှတ်လိုက်မယ်။
+      [[mark:q-c]] ဂ — Data Analyst Roadmap ကို သေချာ ပြန်စစ်ပြီး သူ လွတ်သွားတဲ့ Level A နဲ့ B
+      အခြေခံတွေဖြစ်တဲ့ SQL နဲ့ Statistics ကို အစဉ်လိုက် ပြန်ဖြည့်မယ်။ ခဏ စဉ်းစားကြည့်ပါ။
+      ဘယ်အဖြေက အမှန်ကန်ဆုံးလဲ။
+      [[mark:q-ans]] အဖြေမှန်က ဂ ပါ။ က ကို ရွေးရင် Level C Tool ဖြစ်တဲ့ Power BI ကိုပဲ ထပ်တလဲလဲ
+      လှအောင် လုပ်နေပေမဲ့ တကယ့် ဟာကွက်ဖြစ်တဲ့ SQL နဲ့ Stats ကို မဖြည့်မိလို့ အင်တာဗျူးတိုင်းမှာ
+      ထပ်ထစ်နေဦးမှာပါ။ ခ ကို ရွေးရင်တော့ Valley of Despair ထဲ ရောက်ကာမှ ကိုယ်ပေးခဲ့တဲ့
+      သင်ခန်းစာကြေး အကုန် အလကား ဖြစ်သွားမယ့် ထောင်ချောက်ပါ။
+      [[mark:q-why]] ဂ ကို ရွေးလိုက်ခြင်းအားဖြင့် အင်တာဗျူးမှာ ကျရှုံးခဲ့တာကို ရှက်စရာလို့ မမြင်ဘဲ၊
+      ကိုယ့်ရဲ့ Unknown Unknowns တွေကို Known Unknowns အဖြစ် ဖော်ထုတ်ပေးလိုက်တဲ့ တန်ဖိုးရှိတဲ့
+      Reality Test အဖြစ် အသုံးချလိုက်တာ ဖြစ်ပါတယ်။ အခြေခံ A နဲ့ B ကို ပြန်ဖြည့်ပြီးမှ Power BI
+      ပြန်ကိုင်ရင် တကယ့် Senior အဆင့် ခွဲခြမ်းစိတ်ဖြာနိုင်သူ ဖြစ်လာမှာပါ။
     sources:
       - {
-          title: "Life, Learning & Career Mastery Course Outline — Lesson 1.2",
-          url: "https://github.com/channyeintun/next-editor",
+          title: "Adam Grant — Think Again: Scientist Mode in Action",
+          url: "https://adamgrant.net/book/think-again/",
         }
     actions:
-      - { id: close-wb, type: whiteboard.apply, at: { mark: open-nb }, open: false }
+      - { id: close-s6, type: slide.close, at: { mark: q-open } }
       - {
-          id: open-nb,
-          type: workspace.openFile,
-          at: { afterAction: close-wb },
-          path: notebook/02-knowns-unknowns.md,
+          id: wb2-open,
+          type: whiteboard.apply,
+          at: { mark: q-open },
+          open: true,
+          clear: true,
+          upsertIds: [q-title],
+          drawMs: 800,
         }
-      - id: type-nb
-        type: editor.type
-        at: { mark: type-nb }
-        target:
-          {
-            file: notebook/02-knowns-unknowns.md,
-            after: "## My Prerequisite & Blindspot Map\n",
-            occurrence: 1,
-          }
-        text: |
+      - {
+          id: wb2-ab,
+          type: whiteboard.apply,
+          at: { mark: q-ab },
+          upsertIds: [q-a, q-a-t, q-b, q-b-t],
+          drawMs: 1400,
+        }
+      - {
+          id: wb2-c,
+          type: whiteboard.apply,
+          at: { mark: q-c },
+          upsertIds: [q-c, q-c-t],
+          drawMs: 1000,
+        }
+      - {
+          id: wb2-ans,
+          type: whiteboard.apply,
+          at: { mark: q-ans },
+          upsertIds: [q-ok, q-why],
+          drawMs: 1000,
+        }
+      - { id: wb2-pt-why, type: whiteboard.point, at: { mark: q-why }, target: { assetId: q-why } }
 
-          ### 3 Key Takeaways
-          1. High early confidence often hides Unknown Unknowns.
-          2. Turn Unknown Unknowns into Known Unknowns via broad reading and mentors.
-          3. When stuck at Level C, audit and repair Level A and Level B first.
-
-          ### 15-Minute Prerequisite Audit (Pause & Fill In)
-          - **Target advanced skill (Level C):** 
-          - **Prerequisite 1 (Level A foundation):** 
-          - **Prerequisite 2 (Level A foundation):** 
-          - **Prerequisite 3 (Level B core craft):** 
-          - **One Unknown Unknown I discovered from a roadmap:** 
-        cadence: line-by-line
+  - id: recap-practice
+    chapter: ပြန်လည်သုံးသပ်ချက်၊ ၁၅ မိနစ် Prerequisite Audit နဲ့ နောက်သင်ခန်းစာ
+    narration: >-
+      [[mark:rc-open]] ဒီနေ့ သင်ခန်းစာရဲ့ အဓိက မဏ္ဍိုင် ၄ ခုကို ပြန်ချုပ်ကြည့်ရအောင်ပါ။ ပထမ —
+      အစောပိုင်း ယုံကြည်မှု အလွန်မြင့်နေချိန်မှာ ကိုယ့်မျက်ကွယ်နေရာကို သတိထား စစ်ဆေးပါ။ ဒုတိယ —
+      Roadmap၊ Mentor နဲ့ လက်တွေ့ Project တွေနဲ့ Unknown Unknowns တွေကို Known Unknowns အဖြစ်
+      ဆွဲထုတ်ပါ။
+      [[mark:rc-34]] တတိယ — Sequential Mastery အတိုင်း Level A၊ B၊ C အစဉ်လိုက် တည်ဆောက်ပြီး C မှာ
+      ထစ်တိုင်း A နဲ့ B ကို ပြန်ဖြည့်ပါ။ စတုတ္ထ — Valley of Despair ထဲ ရောက်ချိန်မှာ မထွက်ပြေးဘဲ
+      Scientist Mode နဲ့ Confident Humility ကို မွေးမြူပါ။
+      [[mark:ex-open]] အခု ကျွန်တော်တို့ရဲ့ မှတ်စု notes.md ကို ဖွင့်ပြီး ဒီနေ့ရဲ့ ၁၅ မိနစ် လက်တွေ့
+      လေ့ကျင့်ခန်းဖြစ်တဲ့ Prerequisite and Blindspot Audit ကို ကြည့်ကြည့်ပါ။
+      [[mark:ex-type]] မှတ်စုအောက်ဆုံးမှာ ကိုယ်တိုင် ဖြည့်စွက်နိုင်မယ့် Template လေးကို ကျွန်တော်
+      အခု ရိုက်ထည့်ပေးလိုက်ပါပြီ။ ဗီဒီယိုကို ခဏ Pause လုပ်ပြီး ကိုယ်လက်ရှိ သင်ချင်နေတဲ့ အဆင့်မြင့်
+      Level C စွမ်းရည် တစ်ခုကို ရွေးပါ။ သူ့ရဲ့ Roadmap ကို ရှာကြည့်ပြီး ကိုယ်လွတ်နေတဲ့ Level A
+      အခြေခံ ၂ ခု၊ Level B အလယ်အလတ် ၂ ခုနဲ့ ဒီနေ့ အသစ်တွေ့လိုက်တဲ့ Unknown Unknown ၁ ခုကို
+      တိတိကျကျ ချရေးကြည့်ပါ။
+      [[mark:rc-end]] တစ်ကြောင်းတည်း မှတ်ထားရမယ့် စကားကတော့ — အသိပညာရဲ့ အကြီးဆုံး ရန်သူက မသိခြင်း
+      မဟုတ်ဘဲ၊ သိပြီလို့ ထင်ယောင်ထင်မှား ဖြစ်ခြင်းပါ။ မသိသေးတာကို ရဲရဲဝံ့ဝံ့ မြင်အောင် ကြည့်နိုင်ခြင်းက
+      စစ်မှန်တဲ့ ဉာဏ်ပညာရဲ့ အစဖြစ်ပါတယ်။
+      [[mark:rc-next]] နောက် Lesson 3 မှာတော့ အခု ရှာတွေ့ထားတဲ့ အဆင့်ဆင့် လမ်းကြောင်းပေါ်မှာ
+      နာရီ ၁၀,၀၀၀ စည်းမျဉ်း၊ Deliberate Practice နဲ့ နေ့စဉ် အလေ့အကျင့်တွေကို ဘယ်လို စနစ်တကျ
+      တည်ဆောက်မလဲ ဆက်လက် လေ့လာသွားကြပါမယ်။ ကျေးဇူးအများကြီး တင်ပါတယ် ခင်ဗျာ။
+    sources:
+      - {
+          title: "Life, Learning & Career Mastery Course Outline — Lesson 02",
+          url: "https://nexteditor.dev",
+        }
+    actions:
+      - { id: wb2-close, type: whiteboard.apply, at: { mark: rc-open }, open: false }
+      - { id: show-s8, type: slide.show, at: { mark: rc-open }, slideId: s8-recap }
+      - { id: pt-s8-34, type: slide.point, at: { mark: rc-34 }, target: { x: 0.72, y: 0.42 } }
+      - { id: close-s8, type: slide.close, at: { mark: ex-open } }
+      - { id: open-notes, type: workspace.openFile, at: { mark: ex-open }, path: notes.md }
       - id: sel-ex
         type: editor.select
-        at: { mark: sel-ex }
+        at: { mark: ex-open }
         target:
-          {
-            file: notebook/02-knowns-unknowns.md,
-            text: "### 15-Minute Prerequisite Audit (Pause & Fill In)\n- **Target advanced skill (Level C):** ",
-            occurrence: 1,
-          }
+          file: notes.md
+          text: "## 4. ၁၅ မိနစ် လက်တွေ့ လေ့ကျင့်ခန်း (Prerequisite & Blindspot Audit)"
+          occurrence: 1
+      - id: type-template
+        type: editor.type
+        at: { mark: ex-type }
+        target:
+          file: notes.md
+          after: "- အဲဒီနယ်ပယ်ရဲ့ Roadmap သို့မဟုတ် Senior တစ်ယောက်ရဲ့ လမ်းညွှန်ကို ရှာကြည့်ပြီး ကိုယ်မသိသေးတဲ့ အခြေခံ A နဲ့ B ခေါင်းစဉ်တွေကို အစဉ်လိုက် ချရေးပါ။\n"
+          occurrence: 1
+        text: |
+
+          ### ကိုယ်ပိုင် Prerequisite & Blindspot Map (Pause & Fill In)
+          - **Target Skill (Level C):** 
+          - **Level A Foundation 1:** 
+          - **Level A Foundation 2:** 
+          - **Level B Core Craft 1:** 
+          - **Level B Core Craft 2:** 
+          - **Roadmap ကြည့်မှ အသစ်တွေ့တဲ့ Unknown Unknown:** 
+          - **ဒီတစ်ပတ် အရင်ဆုံး ဖြည့်မယ့် ၁ ခု:** 
+        cadence: line-by-line
       - {
-          id: expect-nb,
+          id: expect-notes,
           type: expect.file,
-          at: { afterAction: type-nb },
-          path: notebook/02-knowns-unknowns.md,
-          contains: "### 15-Minute Prerequisite Audit",
+          at: { afterAction: type-template },
+          path: notes.md,
+          contains: "### ကိုယ်ပိုင် Prerequisite & Blindspot Map",
         }
 
 checks:
