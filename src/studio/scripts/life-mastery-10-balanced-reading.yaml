@@ -1,264 +1,771 @@
-# Life, Learning & Career Mastery — Lesson 3.1 (Burmese)
-# Module 3: Thinking, Psychology & Reading
-# Topic: Balanced Reading — Knowledge (သုတ) & Literature (ရသ)
-# Anchor books: How to Read a Book (Mortimer Adler); Empathy/Fiction research (Oatley, Kidd & Castano)
+# Life, Learning & Career Mastery — Lesson 3.1 (10):
+# Balanced Reading: Non-Fiction (သုတ) & Literary Fiction (ရသ)
+#
+# Deep concept lesson teaching:
+#   1) Two unbalanced readers (dry logic-only vs escapist emotion-only) and
+#      the historical origin of reading as humanity's external memory.
+#   2) Cognitive mechanics of Suta (compressed mental models) and Rasa
+#      (Keith Oatley's social flight simulator; Kidd & Castano Theory of Mind
+#      empathy research; Burmese & English prose rhythm and nuance).
+#   3) Mortimer Adler & Charles Van Doren's 4 Levels of Reading (Elementary,
+#      Inspectional 15-minute X-ray, Analytical active questioning, Syntopical
+#      multi-author comparison) with a concrete worked 300-page book walkthrough.
+#   4) Three reading traps, a worked 3-option whiteboard quiz, and the
+#      1-for-1 Balanced Reading Diet exercise bridging to Lesson 3.2.
+#
+# Validate with:
+#   bun scripts/studio-director.ts src/studio/scripts/life-mastery-10-balanced-reading.yaml
+#   bun scripts/studio-compile-check.ts src/studio/scripts/life-mastery-10-balanced-reading.yaml
 schemaVersion: 1
 
 lesson:
   slug: life-mastery-10-balanced-reading
-  title: "Life & Career 10: သုတနှင့် ရသ မျှတစွာ စာဖတ်ခြင်း"
+  title: "Life Mastery 10: သုတနှင့် ရသ မျှတစွာ စာဖတ်ခြင်း"
   locale: my-MM
   workspace:
     lessonType: javascript
-    name: Life & Career Mastery
-    entryFilePath: notebook/10-balanced-reading.md
+    name: Life, Learning & Career Mastery
+    entryFilePath: notes.md
     sidebarStartsCollapsed: true
     files:
-      README.md: |
-        # ဘဝ၊ အသိပညာနှင့် အသက်မွေးဝမ်းကျောင်းဆိုင်ရာ လက်တွေ့လမ်းညွှန်
+      notes.md: |
+        # Lesson 10: သုတနှင့် ရသ မျှတစွာ စာဖတ်ခြင်း (Balanced Reading)
 
-        ## Module 3 — Lesson 3.1
-        - **Lesson 3.1**: သုတနှင့် ရသ မျှတစွာ စာဖတ်ခြင်း (`notebook/10-balanced-reading.md`)
-        - Anchor Books: *How to Read a Book* (Adler & Van Doren), Empathy & Fiction research (Oatley, Kidd & Castano)
-      notebook/10-balanced-reading.md: |+
-        # Lesson 3.1 — Balanced Reading: သုတ (Knowledge) & ရသ (Literature)
+        ## 1. စာဖတ်ခြင်း၏ တောင်ပံ နှစ်ဖက်
+        - သုတ (Non-Fiction) — ဆယ်စုနှစ်နဲ့ချီ စမ်းသပ်ထားတဲ့ တွေးခေါ်ပုံ၊ သမိုင်းနဲ့ နည်းစနစ်တွေကို နာရီပိုင်းအတွင်း ချုံ့သင်ယူခြင်း
+        - ရသ (Literary Fiction) — လူ့စိတ်သဘာဝကို အတွင်းထဲကနေ ဝင်ခံစားလေ့ကျင့်ပေးတဲ့ Social Flight Simulator (စာနာစိတ်၊ ဘာသာစကား စည်းချက်၊ အနုစိတ်အမြင်)
 
-        ## Core Principle
-        > "Non-fiction sharpens the intellect; literature enlarges the heart."
+        ## 2. Mortimer Adler ၏ စာဖတ်အဆင့် ၄ ဆင့်
+        1. Elementary — စာလုံးပေါင်းနဲ့ ဝါကျ အဓိပ္ပာယ် ဖတ်တတ်ရုံ
+        2. Inspectional — ၁၅ မိနစ် X-ray စစ်ပြီး စာအုပ်တစ်အုပ်ရဲ့ အရိုးစုကို ကြိုမြင်ခြင်း
+        3. Analytical — စာရေးသူကို မေးခွန်း ၄ ခု ပြန်ထုတ်ပြီး အပြန်အလှန် ဆွေးနွေးဖတ်ခြင်း
+        4. Syntopical — မေးခွန်းတစ်ခုတည်းအပေါ် စာအုပ် ၃ အုပ်နှင့်အထက် ယှဉ်ဖတ်ပြီး ကိုယ်ပိုင်အမြင် ထုတ်ခြင်း
 
-        ## My 1-for-1 Reading Diet
+        ## 3. ၁၅ မိနစ် လက်တွေ့ လေ့ကျင့်ခန်း (1-for-1 Reading Diet)
+        - ဒီလ ဖတ်မယ့် သုတ စာအုပ် ၁ အုပ်နဲ့ ရသ စာအုပ် ၁ အုပ်ကို တွဲရွေးပါ။
+        - စာအုပ်အသစ် မစခင် ၁၅ မိနစ် Inspectional X-ray အရင် စစ်ကြည့်ပါ။
+        - တစ်ခန်း ပြီးတိုင်း ကိုယ်ပိုင်စကားလုံးနဲ့ ဝါကျ ၅ ကြောင်း ပြန်ချရေးပါ။
+      index.html: |
+        <!doctype html>
+        <html lang="my">
+          <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>Life Mastery 10: Balanced Reading</title>
+            <link rel="stylesheet" href="style.css" />
+          </head>
+          <body>
+            <main class="card">
+              <p class="course">Life, Learning &amp; Career Mastery · Lesson 10</p>
+              <h1>သုတနှင့် ရသ မျှတစွာ စာဖတ်ခြင်း</h1>
+            </main>
+          </body>
+        </html>
+      style.css: |
+        body {
+          margin: 0;
+          min-height: 100vh;
+          display: grid;
+          place-items: center;
+          font-family: "Noto Sans Myanmar", "Myanmar Sangam MN", "Padauk", system-ui, sans-serif;
+          background: #0f172a;
+          color: #f8fafc;
+        }
+        .card {
+          padding: 2rem 2.5rem;
+          background: #1e293b;
+          border: 2px solid #38bdf8;
+          border-radius: 16px;
+        }
+        .course {
+          margin: 0 0 0.5rem;
+          color: #38bdf8;
+          font-weight: 600;
+        }
+        h1 {
+          margin: 0;
+          line-height: 1.6;
+        }
       package.json: |
         {
-          "name": "life-career-mastery",
+          "name": "life-mastery-10",
           "private": true,
           "version": "1.0.0",
           "scripts": {
             "dev": "echo concept lesson: nothing to run"
           }
         }
+
   slides:
-    - id: wings-1
+    # Slide 1: Hook — Two Unbalanced Readers
+    - id: s1-hook
       contentType: html
-      name: "Two Wings of Reading — Suta & Rasa"
+      name: "မမျှတတဲ့ စာဖတ်သူ နှစ်ဦး"
       content: |
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-        <style>
-          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
-          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-          @keyframes rock{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}
-          .in{animation:in .55s ease-out both}
-          .d1{animation-delay:.22s}
-          .beam{transform-box:fill-box;transform-origin:center;animation:rock 4.2s ease-in-out infinite}
-          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
-        </style>
-        <defs>
-          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
-          <radialGradient id="g1" cx="0.5" cy="0.3" r="0.7"><stop offset="0" stop-color="#f6c453" stop-opacity="0.14"/><stop offset="1" stop-color="#f6c453" stop-opacity="0"/></radialGradient>
-        </defs>
-        <rect width="1600" height="900" fill="#0b0e14"/>
-        <rect width="1600" height="900" fill="url(#dots)"/>
-        <rect width="1600" height="900" fill="url(#g1)"/>
-        <text x="80" y="84" font-size="22" fill="#f6c453" font-weight="700" letter-spacing="0.16em">MODULE 3 · LESSON 3.1 · BALANCED READING</text>
-        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">ဉာဏ်ပညာကြီးဖို့ သုတနဲ့ ရသ အတောင်ပံ နှစ်ဖက်လုံး လိုတယ်</text>
-        <polygon points="800,745 755,830 845,830" fill="#2d3748" stroke="#f6c453" stroke-width="3"/>
-        <line x1="800" y1="745" x2="800" y2="275" stroke="#475569" stroke-width="5"/>
-        <g class="beam">
-          <line x1="340" y1="300" x2="1260" y2="300" stroke="#f6c453" stroke-width="7" stroke-linecap="round"/>
-          <circle cx="800" cy="300" r="14" fill="#f6c453"/>
-        </g>
-        <g class="in">
-          <rect x="110" y="345" width="600" height="390" rx="24" fill="#121824" stroke="#4fd1c5" stroke-width="3"/>
-          <rect x="110" y="345" width="600" height="90" rx="24" fill="#4fd1c5" opacity="0.14"/>
-          <text x="410" y="402" font-size="32" text-anchor="middle" fill="#4fd1c5" font-weight="700">သုတ (Suta · Non-Fiction)</text>
-          <text x="155" y="492" font-size="25" fill="#edf2f7">• သိပ္ပံ၊ သမိုင်း၊ စီးပွားရေး၊ နည်းပညာ</text>
-          <text x="155" y="552" font-size="25" fill="#edf2f7">• ယုတ္တိဗေဒနဲ့ ပြဿနာဖြေရှင်းနိုင်စွမ်း ထက်စေ</text>
-          <text x="155" y="612" font-size="25" fill="#edf2f7">• ကမ္ဘာကြီး ဘယ်လိုလည်ပတ်လဲ နားလည်စေ</text>
-          <text x="155" y="685" font-size="23" fill="#4fd1c5" font-weight="600">သုတချည်းပဲ ဖတ်ရင် စက်ရုပ်လို အေးစက်သွားတတ်</text>
-        </g>
-        <g class="in d1">
-          <rect x="890" y="345" width="600" height="390" rx="24" fill="#121824" stroke="#b794f6" stroke-width="3"/>
-          <rect x="890" y="345" width="600" height="90" rx="24" fill="#b794f6" opacity="0.14"/>
-          <text x="1190" y="402" font-size="32" text-anchor="middle" fill="#b794f6" font-weight="700">ရသ (Rasa · Literature)</text>
-          <text x="935" y="492" font-size="25" fill="#edf2f7">• ဝတ္ထု၊ ကဗျာ၊ အတ္ထုပ္ပတ္တိ၊ စာပေလက်ရာများ</text>
-          <text x="935" y="552" font-size="25" fill="#edf2f7">• သူများဘဝထဲ ဝင်ခံစားကြည့်တဲ့ Social Simulator</text>
-          <text x="935" y="612" font-size="25" fill="#edf2f7">• စာနာစိတ်၊ စိတ်နှလုံးနူးညံ့မှုနဲ့ လူသားဆန်မှု ပေး</text>
-          <text x="935" y="685" font-size="23" fill="#b794f6" font-weight="600">ရသချည်းပဲ ဖတ်ရင် လက်တွေ့ကိရိယာ အားနည်းတတ်</text>
-        </g>
+          <style>
+            .bg{fill:#0b1120}.title{font:700 46px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 30px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes tiltL{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(-2deg)}}
+            @keyframes tiltR{0%,100%{transform:rotate(5deg)}50%{transform:rotate(2deg)}}
+            @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+            .c1{animation:fadeUp .6s ease-out both}.c2{animation:fadeUp .6s .25s ease-out both}
+            .w1{transform-origin:430px 410px;animation:tiltL 2.8s ease-in-out infinite}
+            .w2{transform-origin:1170px 410px;animation:tiltR 2.8s ease-in-out infinite}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="90" class="tag" fill="#38bdf8">MODULE 3 · LESSON 10 · BALANCED READING (SUTA &amp; RASA)</text>
+          <text x="100" y="154" class="title">စာဖတ်များပေမဲ့ ဘာလို့ မပြည့်စုံသေးတာလဲ?</text>
+          <g class="c1">
+            <rect x="100" y="220" width="660" height="520" rx="24" fill="#0f213a" stroke="#38bdf8" stroke-width="2.5"/>
+            <text x="145" y="282" class="tag" fill="#38bdf8">READER A · ONLY DRY NON-FICTION</text>
+            <text x="145" y="335" class="h2" fill="#f8fafc">ကိုသန့် — တစ်နှစ် စီးပွားရေးနဲ့ နည်းပညာ ၅၀ အုပ်</text>
+            <g class="w1">
+              <rect x="210" y="380" width="440" height="72" rx="14" fill="#1e3a5f" stroke="#38bdf8" stroke-width="2"/>
+              <text x="430" y="426" text-anchor="middle" class="h2" fill="#7dd3fc">Logic ၁၀၀% · Empathy ၁၀%</text>
+            </g>
+            <text x="145" y="515" class="body">✓ ဗျူဟာ၊ KPI၊ Framework တွေ အကုန် ကျွမ်းတယ်</text>
+            <text x="145" y="565" class="body" fill="#fca5a5">✗ အသင်းသားတွေနဲ့ ပြောရင် စက်ရုပ်လို အေးစက်တယ်</text>
+            <text x="145" y="615" class="body" fill="#fca5a5">✗ စာရေးရင် တောင့်တင်းပြီး လူ့စိတ်ကို မဖတ်တတ်ဘူး</text>
+            <text x="145" y="685" class="body" fill="#94a3b8">“တောင်ပံ တစ်ဖက်တည်းနဲ့ ပျံနေတဲ့ ငှက်လိုပဲ”</text>
+          </g>
+          <g class="c2">
+            <rect x="840" y="220" width="660" height="520" rx="24" fill="#2a1224" stroke="#f472b6" stroke-width="2.5"/>
+            <text x="885" y="282" class="tag" fill="#f472b6">READER B · ONLY ESCAPIST DRAMA</text>
+            <text x="885" y="335" class="h2" fill="#f8fafc">မမေ — အချစ်ဝတ္ထုနဲ့ ဖျော်ဖြေရေးပဲ ဖတ်သူ</text>
+            <g class="w2">
+              <rect x="950" y="380" width="440" height="72" rx="14" fill="#4a1d3a" stroke="#f472b6" stroke-width="2"/>
+              <text x="1170" y="426" text-anchor="middle" class="h2" fill="#fbcfe8">Emotion ၁၀၀% · Systems ၁၀%</text>
+            </g>
+            <text x="885" y="515" class="body">✓ ခံစားချက် နူးညံ့ပြီး စိတ်ကူးယဉ် အားကောင်းတယ်</text>
+            <text x="885" y="565" class="body" fill="#fca5a5">✗ ငွေကြေး၊ အလုပ်အကိုင် ဆုံးဖြတ်ရင် ကိရိယာ မရှိဘူး</text>
+            <text x="885" y="615" class="body" fill="#fca5a5">✗ ဖျော်ဖြေရေးထဲ နစ်ပြီး လက်တွေ့ပြဿနာ မရှင်းနိုင်ဘူး</text>
+            <text x="885" y="685" class="body" fill="#94a3b8">“ခံစားချက် ပြည့်ပေမဲ့ မြေပုံ မပါတဲ့ ခရီးသွားလိုပဲ”</text>
+          </g>
+          <rect x="100" y="778" width="1400" height="76" rx="16" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+          <text x="800" y="826" text-anchor="middle" class="h2" fill="#fde68a">ဘဝအတွက် လိုအပ်တာက ဦးနှောက်ကို ထက်စေတဲ့ သုတ နဲ့ နှလုံးသားကို ကျယ်စေတဲ့ ရသ နှစ်ခုလုံးပါ</text>
         </svg>
-    - id: adler-1
+
+    # Slide 2: Origin — External Memory Timeline
+    - id: s2-origin
       contentType: html
-      name: "Mortimer Adler — 4 Levels of Reading"
+      name: "စာဖတ်ခြင်း၏ သမိုင်း — လူသားမျိုးနွယ်၏ ပြင်ပမှတ်ဉာဏ်"
       content: |
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-        <style>
-          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
-          .mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
-          @keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-          .in{animation:in .55s ease-out both}
-          .d1{animation-delay:.15s}.d2{animation-delay:.3s}.d3{animation-delay:.45s}
-          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
-        </style>
-        <defs>
-          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
-          <radialGradient id="g1" cx="0.78" cy="0.25" r="0.65"><stop offset="0" stop-color="#68d391" stop-opacity="0.16"/><stop offset="1" stop-color="#68d391" stop-opacity="0"/></radialGradient>
-        </defs>
-        <rect width="1600" height="900" fill="#0b0e14"/>
-        <rect width="1600" height="900" fill="url(#dots)"/>
-        <rect width="1600" height="900" fill="url(#g1)"/>
-        <text x="80" y="84" font-size="22" fill="#68d391" font-weight="700" letter-spacing="0.16em">HOW TO READ A BOOK · MORTIMER ADLER</text>
-        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">စာအုပ်အရေအတွက် မပြိုင်ဘဲ Active Reading အဆင့် ၄ ဆင့်နဲ့ ဖတ်ပါ</text>
-        <g class="in">
-          <rect x="90" y="635" width="320" height="175" rx="20" fill="#121824" stroke="#64748b" stroke-width="2.5"/>
-          <text x="120" y="685" font-size="22" class="mono" fill="#94a3b8" font-weight="700">LEVEL 1</text>
-          <text x="120" y="726" font-size="27" fill="#edf2f7" font-weight="700">Elementary</text>
-          <text x="120" y="772" font-size="21" fill="#8a94a8">စာကြောင်းအဓိပ္ပာယ် နားလည်ရုံ</text>
-        </g>
-        <g class="in d1">
-          <rect x="450" y="510" width="320" height="300" rx="20" fill="#121824" stroke="#4fd1c5" stroke-width="2.5"/>
-          <text x="480" y="560" font-size="22" class="mono" fill="#4fd1c5" font-weight="700">LEVEL 2</text>
-          <text x="480" y="602" font-size="27" fill="#edf2f7" font-weight="700">Inspectional</text>
-          <text x="480" y="655" font-size="21" fill="#cbd5e0">မာတိကာနဲ့ အဓိကဖွဲ့စည်းပုံကို</text>
-          <text x="480" y="692" font-size="21" fill="#cbd5e0">မြန်မြန် ခြုံငုံကြည့်ပြီး</text>
-          <text x="480" y="730" font-size="21" fill="#4fd1c5">နက်နက်ဖတ်သင့်မသင့် ရွေး</text>
-        </g>
-        <g class="in d2">
-          <rect x="810" y="385" width="320" height="425" rx="20" fill="#121824" stroke="#f6c453" stroke-width="3"/>
-          <rect x="810" y="385" width="320" height="425" rx="20" fill="#f6c453" opacity="0.06"/>
-          <text x="840" y="438" font-size="22" class="mono" fill="#f6c453" font-weight="700">LEVEL 3 · ACTIVE</text>
-          <text x="840" y="482" font-size="27" fill="#edf2f7" font-weight="700">Analytical</text>
-          <text x="840" y="542" font-size="21" fill="#edf2f7">စာရေးဆရာနဲ့ အပြန်အလှန်</text>
-          <text x="840" y="580" font-size="21" fill="#edf2f7">မေးခွန်းထုတ်၊ ငြင်းခုန်၊</text>
-          <text x="840" y="618" font-size="21" fill="#edf2f7">ကိုယ့်စကားလုံးနဲ့ ပြန်ချုပ်</text>
-          <text x="840" y="700" font-size="21" fill="#f6c453" font-weight="600">Feynman နည်းနဲ့ ချိတ်ဆက်</text>
-        </g>
-        <g class="in d3">
-          <rect x="1170" y="250" width="340" height="560" rx="20" fill="#121824" stroke="#68d391" stroke-width="3"/>
-          <rect x="1170" y="250" width="340" height="560" rx="20" fill="#68d391" opacity="0.08"/>
-          <text x="1200" y="305" font-size="22" class="mono" fill="#68d391" font-weight="700">LEVEL 4 · MASTERY</text>
-          <text x="1200" y="350" font-size="27" fill="#edf2f7" font-weight="700">Syntopical</text>
-          <text x="1200" y="415" font-size="21" fill="#edf2f7">ခေါင်းစဉ်တစ်ခုတည်းကို</text>
-          <text x="1200" y="455" font-size="21" fill="#edf2f7">စာအုပ်ပေါင်းများစွာ ယှဉ်ဖတ်ပြီး</text>
-          <text x="1200" y="495" font-size="21" fill="#edf2f7">ကိုယ်ပိုင်အမြင်သစ် တည်ဆောက်</text>
-          <text x="1200" y="620" font-size="22" fill="#68d391" font-weight="700">စာအုပ် ၅၀ ကျော်ဖတ်တာထက်</text>
-          <text x="1200" y="660" font-size="22" fill="#68d391" font-weight="700">စာအုပ် ၁၀ အုပ်ကို</text>
-          <text x="1200" y="700" font-size="22" fill="#68d391" font-weight="700">နက်နက်ရှိုင်းရှိုင်း ချေဖျက်ပါ</text>
-        </g>
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 26px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes flow{to{stroke-dashoffset:-32}}
+            @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+            .line{stroke-dasharray:10 6;animation:flow 1.4s linear infinite}
+            .n1{animation:rise .5s ease-out both}.n2{animation:rise .5s .15s ease-out both}
+            .n3{animation:rise .5s .3s ease-out both}.n4{animation:rise .5s .45s ease-out both}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="88" class="tag" fill="#f59e0b">PART 1 · ORIGIN &amp; HISTORY · EXTERNAL MEMORY</text>
+          <text x="100" y="150" class="title">စာပေဆိုတာ လူသားမျိုးနွယ်ရဲ့ ပြင်ပမှတ်ဉာဏ် (External Memory)</text>
+          <line x1="210" y1="310" x2="1390" y2="310" stroke="#38bdf8" stroke-width="5" class="line"/>
+          <g class="n1">
+            <circle cx="240" cy="310" r="24" fill="#0f213a" stroke="#38bdf8" stroke-width="4"/>
+            <rect x="90" y="365" width="310" height="310" rx="18" fill="#111c34" stroke="#38bdf8" stroke-width="2"/>
+            <text x="245" y="420" text-anchor="middle" class="tag" fill="#38bdf8">နှုတ်ပြောခေတ်</text>
+            <text x="245" y="468" text-anchor="middle" class="h2" fill="#f8fafc">Oral Memory</text>
+            <text x="245" y="528" text-anchor="middle" class="body">ပညာရှိ တစ်ယောက်</text>
+            <text x="245" y="564" text-anchor="middle" class="body">ကွယ်လွန်တာနဲ့ သူ့အတွေ့အကြုံ</text>
+            <text x="245" y="600" text-anchor="middle" class="body" fill="#fca5a5">အကုန် ပျောက်ကွယ်ခဲ့ရတယ်</text>
+          </g>
+          <g class="n2">
+            <circle cx="610" cy="310" r="24" fill="#2b1b0e" stroke="#f59e0b" stroke-width="4"/>
+            <rect x="455" y="365" width="310" height="310" rx="18" fill="#23180f" stroke="#f59e0b" stroke-width="2"/>
+            <text x="610" y="420" text-anchor="middle" class="tag" fill="#fbbf24">ကျောက်စာ · ပေစာ</text>
+            <text x="610" y="468" text-anchor="middle" class="h2" fill="#f8fafc">Manuscripts</text>
+            <text x="610" y="528" text-anchor="middle" class="body">ပညာကို မျိုးဆက်ကျော်</text>
+            <text x="610" y="564" text-anchor="middle" class="body">သိမ်းနိုင်လာပေမဲ့ ရှားပါးလို့</text>
+            <text x="610" y="600" text-anchor="middle" class="body" fill="#fde68a">လူနည်းစုပဲ ဖတ်ခွင့်ရခဲ့တယ်</text>
+          </g>
+          <g class="n3">
+            <circle cx="980" cy="310" r="24" fill="#1e1b4b" stroke="#a78bfa" stroke-width="4"/>
+            <rect x="825" y="365" width="310" height="310" rx="18" fill="#1b183d" stroke="#a78bfa" stroke-width="2"/>
+            <text x="980" y="420" text-anchor="middle" class="tag" fill="#c084fc">၁၄၄၀ · GUTENBERG</text>
+            <text x="980" y="468" text-anchor="middle" class="h2" fill="#f8fafc">ပုံနှိပ်စက် တော်လှန်ရေး</text>
+            <text x="980" y="528" text-anchor="middle" class="body">စာအုပ်တစ်အုပ် ဈေးချိုလာပြီး</text>
+            <text x="980" y="564" text-anchor="middle" class="body">သိပ္ပံနဲ့ ဝတ္ထုစာပေတွေ</text>
+            <text x="980" y="600" text-anchor="middle" class="body" fill="#ddd6fe">သာမန်လူထုထံ ပျံ့နှံ့သွားတယ်</text>
+          </g>
+          <g class="n4">
+            <circle cx="1350" cy="310" r="24" fill="#0d281f" stroke="#22c55e" stroke-width="4"/>
+            <rect x="1195" y="365" width="310" height="310" rx="18" fill="#0e261d" stroke="#22c55e" stroke-width="2.5"/>
+            <text x="1350" y="420" text-anchor="middle" class="tag" fill="#4ade80">ဒီနေ့ခေတ် · ABUNDANCE</text>
+            <text x="1350" y="468" text-anchor="middle" class="h2" fill="#f8fafc">သတင်းအချက်အလက် ပင်လယ်</text>
+            <text x="1350" y="528" text-anchor="middle" class="body">စာအုပ်ရှားတဲ့ ပြဿနာ မဟုတ်တော့</text>
+            <text x="1350" y="564" text-anchor="middle" class="body">“ဘာကို ရွေးပြီး ဘယ်လို ဖတ်မလဲ”</text>
+            <text x="1350" y="600" text-anchor="middle" class="body" fill="#86efac">ဆိုတာက အဓိက စွမ်းရည် ဖြစ်လာ</text>
+          </g>
+          <rect x="90" y="725" width="1415" height="105" rx="18" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+          <text x="800" y="772" text-anchor="middle" class="h2" fill="#7dd3fc">မြန်မာ့စာပေ အစဉ်အလာ: သုတ (ကြားနာ သိရှိအပ်သော ပညာ) နှင့် ရသ (နှလုံးသားထဲ စိမ့်ဝင်သော အရသာ)</text>
+          <text x="800" y="810" text-anchor="middle" class="body">အသက် ၂၀ အရွယ် လူငယ်တစ်ယောက်က စာဖတ်ခြင်းဖြင့် နှစ်ပေါင်း ၂,၀၀၀ စာ အတွေ့အကြုံကို ငှားသုံးနိုင်တယ်</text>
         </svg>
-    - id: diet-1
+
+    # Slide 3A: Suta Mechanics — Compression Engine
+    - id: s3-suta
       contentType: html
-      name: "The 1-for-1 Reading Diet"
+      name: "သုတ စာပေ၏ ဦးနှောက်စွမ်းအား — Mental Model ချုံ့ယူခြင်း"
       content: |
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-        <style>
-          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
-          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-          @keyframes fl{0%{offset-distance:0%;opacity:0}12%{opacity:1}88%{opacity:1}100%{offset-distance:100%;opacity:0}}
-          .in{animation:in .55s ease-out both}
-          .d1{animation-delay:.18s}.d2{animation-delay:.35s}
-          .fl{opacity:0;offset-path:path('M 480 485 L 1120 485');animation:fl 2.6s linear infinite}
-          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
-        </style>
-        <defs>
-          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
-          <radialGradient id="g1" cx="0.5" cy="0.54" r="0.6"><stop offset="0" stop-color="#4fd1c5" stop-opacity="0.14"/><stop offset="1" stop-color="#4fd1c5" stop-opacity="0"/></radialGradient>
-        </defs>
-        <rect width="1600" height="900" fill="#0b0e14"/>
-        <rect width="1600" height="900" fill="url(#dots)"/>
-        <rect width="1600" height="900" fill="url(#g1)"/>
-        <text x="80" y="84" font-size="22" fill="#4fd1c5" font-weight="700" letter-spacing="0.16em">THE 1-FOR-1 READING DIET</text>
-        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">လက်တွေ့ကျင့်သုံးဖို့ ၁ အုပ်ချင်း အလှည့်ကျ စာဖတ်အစီအစဉ်</text>
-        <line x1="490" y1="485" x2="1110" y2="485" stroke="#4fd1c5" stroke-width="5" stroke-dasharray="10 8"/>
-        <circle r="10" fill="#f6c453" class="fl"/>
-        <g class="in">
-          <rect x="95" y="305" width="400" height="360" rx="24" fill="#121824" stroke="#4fd1c5" stroke-width="3"/>
-          <text x="295" y="380" font-size="30" text-anchor="middle" fill="#4fd1c5" font-weight="700">1 Book · သုတ</text>
-          <text x="135" y="455" font-size="24" fill="#edf2f7">နည်းပညာ၊ သမိုင်း၊ စိတ်ပညာ</text>
-          <text x="135" y="500" font-size="24" fill="#cbd5e0">သို့မဟုတ် ကိုယ့်အလုပ်နယ်ပယ်</text>
-          <text x="135" y="575" font-size="22" fill="#4fd1c5">ဦးနှောက်ကို ထက်မြက်စေ</text>
-        </g>
-        <g class="in d1">
-          <rect x="600" y="305" width="400" height="360" rx="24" fill="#121824" stroke="#b794f6" stroke-width="3"/>
-          <text x="800" y="380" font-size="30" text-anchor="middle" fill="#b794f6" font-weight="700">1 Book · ရသ</text>
-          <text x="640" y="455" font-size="24" fill="#edf2f7">မြန်မာ သို့မဟုတ် ကမ္ဘာ့ဝတ္ထု၊</text>
-          <text x="640" y="500" font-size="24" fill="#cbd5e0">ကဗျာ၊ အတ္ထုပ္ပတ္တိ စာအုပ်ကောင်း</text>
-          <text x="640" y="575" font-size="22" fill="#b794f6">နှလုံးသားကို နူးညံ့စေ</text>
-        </g>
-        <g class="in d2">
-          <rect x="1105" y="305" width="400" height="360" rx="24" fill="#121824" stroke="#68d391" stroke-width="3"/>
-          <text x="1305" y="380" font-size="30" text-anchor="middle" fill="#68d391" font-weight="700">5-Sentence Output</text>
-          <text x="1145" y="455" font-size="24" fill="#edf2f7">တစ်အုပ်ပြီးတိုင်း ကိုယ့်စကားလုံးနဲ့</text>
-          <text x="1145" y="500" font-size="24" fill="#cbd5e0">စာကြောင်း ၅ ကြောင်း ပြန်ရေးချ</text>
-          <text x="1145" y="575" font-size="22" fill="#68d391">ဖတ်သမျှ တကယ် မှတ်မိကျန်ခဲ့</text>
-        </g>
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}.big{font:800 46px "Noto Sans Myanmar",system-ui,sans-serif}
+            @keyframes compress{0%,100%{transform:translateX(0)}50%{transform:translateX(14px)}}
+            .arr{animation:compress 1.4s ease-in-out infinite}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="88" class="tag" fill="#38bdf8">PART 2A · SUTA (NON-FICTION) MECHANICS</text>
+          <text x="100" y="150" class="title">သုတ (Non-Fiction) — ဆယ်စုနှစ် ၃ ခုစာ ပညာကို ၈ နာရီထဲ ချုံ့ယူခြင်း</text>
+          <rect x="100" y="235" width="440" height="390" rx="22" fill="#13203b" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="320" y="305" text-anchor="middle" class="tag" fill="#7dd3fc">AUTHOR'S LIFE WORK</text>
+          <text x="320" y="380" text-anchor="middle" class="big" fill="#38bdf8">နှစ် ၂၀ – ၃၀</text>
+          <text x="320" y="455" text-anchor="middle" class="body">သုတေသန၊ အမှားပေါင်းရာချီ၊</text>
+          <text x="320" y="495" text-anchor="middle" class="body">လက်တွေ့ စမ်းသပ်မှုတွေနဲ့</text>
+          <text x="320" y="535" text-anchor="middle" class="body">သမိုင်း အချက်အလက်တွေ</text>
+          <g class="arr">
+            <path d="M575 430 L690 430 M668 408 L694 430 L668 452" fill="none" stroke="#fbbf24" stroke-width="7" stroke-linecap="round"/>
+            <text x="632" y="395" text-anchor="middle" class="tag" fill="#fbbf24">COMPRESS</text>
+          </g>
+          <rect x="720" y="235" width="780" height="390" rx="22" fill="#0d281f" stroke="#22c55e" stroke-width="3"/>
+          <text x="765" y="295" class="tag" fill="#4ade80">WHAT SUTA GIVES YOUR BRAIN (၈ နာရီ စာဖတ်ချိန်)</text>
+          <text x="765" y="362" class="h2" fill="#f8fafc">၁။ စမ်းသပ်ပြီး Mental Models</text>
+          <text x="765" y="402" class="body">ကိုယ်တိုင် အရှုံးမခံရဘဲ သူများရဲ့ အမှားသင်ခန်းစာကို ကြိုသိနိုင်တယ်</text>
+          <text x="765" y="468" class="h2" fill="#f8fafc">၂။ သမိုင်းနဲ့ စနစ် အမြင် (Systems View)</text>
+          <text x="765" y="508" class="body">စီးပွားရေး၊ သိပ္ပံ၊ နည်းပညာတွေ ဘယ်လို အလုပ်လုပ်လဲ မြေပုံရတယ်</text>
+          <text x="765" y="574" class="h2" fill="#f8fafc">၃။ ပြဿနာ ဖြေရှင်းနိုင်တဲ့ လက်နက်</text>
+          <text x="765" y="612" class="body">စိတ်ခံစားချက် မဟုတ်ဘဲ အချက်အလက်နဲ့ ကျိုးကြောင်းဆက်စပ် တတ်လာ</text>
+          <rect x="100" y="680" width="1400" height="135" rx="18" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+          <text x="800" y="736" text-anchor="middle" class="h2" fill="#fde68a">ဒါပေမဲ့ သုတချည်းပဲ ဖတ်ရင် ဘာလိုအပ်ချက် ကျန်နေသလဲ?</text>
+          <text x="800" y="782" text-anchor="middle" class="body">သုတက ကမ္ဘာကြီးကို အပြင်ကနေ ခွဲခြမ်းစိတ်ဖြာပြတယ် — လူတစ်ယောက်ရဲ့ အတွင်းစိတ်ထဲ ဝင်နေကြည့်ခွင့် မပေးဘူး</text>
         </svg>
+
+    # Slide 3B: Rasa Mechanics — Social Flight Simulator
+    - id: s3-rasa
+      contentType: html
+      name: "ရသ စာပေ၏ ဦးနှောက်စွမ်းအား — Social Flight Simulator"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes pulse{0%,100%{r:108;stroke-opacity:.6}50%{r:122;stroke-opacity:1}}
+            .ring{animation:pulse 2.4s ease-in-out infinite}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="88" class="tag" fill="#c084fc">PART 2B · RASA (LITERARY FICTION) · COGNITIVE NEUROSCIENCE</text>
+          <text x="100" y="150" class="title">ရသ စာပေဆိုတာ ဦးနှောက်ထဲက Social Flight Simulator ပါ</text>
+          <circle cx="380" cy="465" r="175" fill="#1e1b4b" fill-opacity=".6" stroke="#a78bfa" stroke-width="3"/>
+          <circle cx="380" cy="465" r="112" fill="#312e81" stroke="#f472b6" stroke-width="4" class="ring"/>
+          <text x="380" y="452" text-anchor="middle" class="h2" fill="#fbcfe8">Theory of Mind</text>
+          <text x="380" y="492" text-anchor="middle" class="body" fill="#ddd6fe">သူတစ်ပါး စိတ်ကို ဖတ်နိုင်စွမ်း</text>
+          <text x="380" y="695" text-anchor="middle" class="body" fill="#c084fc">လေယာဉ်မှူးတွေ Flight Simulator မှာ</text>
+          <text x="380" y="732" text-anchor="middle" class="body" fill="#c084fc">လေ့ကျင့်သလို ဝတ္ထုက လူမှုဘဝကို လေ့ကျင့်ပေး</text>
+          <rect x="680" y="220" width="820" height="175" rx="20" fill="#1e1b4b" stroke="#c084fc" stroke-width="2.5"/>
+          <text x="720" y="274" class="h2" fill="#c084fc">၁။ စာနာစိတ်နဲ့ အမြင်ရှုထောင့် (Empathy)</text>
+          <text x="720" y="320" class="body">အသက်၊ လူတန်းစား၊ ခေတ် မတူတဲ့ ဇာတ်ကောင်တွေရဲ့ ဖိနပ်ထဲ</text>
+          <text x="720" y="360" class="body">ဝင်လျှောက်ကြည့်ရင်း တကယ့်လူတွေကို နားလည်လာတယ်</text>
+          <rect x="680" y="425" width="820" height="175" rx="20" fill="#2a1224" stroke="#f472b6" stroke-width="2.5"/>
+          <text x="720" y="479" class="h2" fill="#f472b6">၂။ မသေချာမှုနဲ့ လူ့စိတ်အနုစိတ် (Nuance)</text>
+          <text x="720" y="525" class="body">အဖြူနဲ့ အမည်း နှစ်မျိုးတည်း မဟုတ်ဘဲ လူတွေ ဘာကြောင့်</text>
+          <text x="720" y="565" class="body">ဝေခွဲမရ ဖြစ်သလဲ၊ အမှားလုပ်မိသလဲ မြင်တတ်လာတယ်</text>
+          <rect x="680" y="630" width="820" height="175" rx="20" fill="#0f213a" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="720" y="684" class="h2" fill="#38bdf8">၃။ ဘာသာစကား စည်းချက်နဲ့ ဆွဲဆောင်နိုင်စွမ်း</text>
+          <text x="720" y="730" class="body">မြန်မာရော အင်္ဂလိပ်ပါ ဝေါဟာရ ကြွယ်ဝလာပြီး စာရေး၊</text>
+          <text x="720" y="770" class="body">စကားပြော၊ Pitch လုပ်တဲ့အခါ လူတွေ နှလုံးသားထိ ရောက်တယ်</text>
+        </svg>
+
+    # Slide 4: Mortimer Adler's 4 Levels of Reading
+    - id: s4-adler
+      contentType: html
+      name: "Mortimer Adler ၏ စာဖတ်အဆင့် ၄ ဆင့်"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 26px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes step{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+            .s1{animation:step .5s ease-out both}.s2{animation:step .5s .15s ease-out both}
+            .s3{animation:step .5s .3s ease-out both}.s4{animation:step .5s .45s ease-out both}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="88" class="tag" fill="#38bdf8">PART 3 · HOW TO READ ACTIVELY · MORTIMER ADLER (1940 / 1972)</text>
+          <text x="100" y="150" class="title">စာဖတ်ခြင်း အဆင့် ၄ ဆင့် — ကျောင်းမှာ အဆင့် ၁ ပဲ သင်ခဲ့ရတယ်</text>
+          <g class="s1">
+            <rect x="90" y="590" width="335" height="225" rx="18" fill="#1e293b" stroke="#64748b" stroke-width="2.5"/>
+            <text x="120" y="640" class="tag" fill="#94a3b8">LEVEL 1 · ELEMENTARY</text>
+            <text x="120" y="684" class="h2" fill="#e2e8f0">အခြေခံ စာဖတ်</text>
+            <text x="120" y="732" class="body">“ဒီဝါကျ ဘာပြောတာလဲ”</text>
+            <text x="120" y="772" class="body" fill="#94a3b8">စာလုံးဖတ်တတ်ရုံ အဆင့်</text>
+          </g>
+          <g class="s2">
+            <rect x="455" y="475" width="335" height="340" rx="18" fill="#0f213a" stroke="#38bdf8" stroke-width="2.5"/>
+            <text x="485" y="525" class="tag" fill="#38bdf8">LEVEL 2 · INSPECTIONAL</text>
+            <text x="485" y="569" class="h2" fill="#7dd3fc">၁၅ မိနစ် X-Ray</text>
+            <text x="485" y="622" class="body">“ဒီစာအုပ် တစ်အုပ်လုံးက</text>
+            <text x="485" y="658" class="body">ဘာအကြောင်းလဲ”</text>
+            <text x="485" y="718" class="body" fill="#7dd3fc">မာတိကာနဲ့ အဓိကအခန်းကို</text>
+            <text x="485" y="754" class="body" fill="#7dd3fc">အမြန်စစ်ပြီး ဖတ်သင့်မသင့် ဆုံးဖြတ်</text>
+          </g>
+          <g class="s3">
+            <rect x="820" y="345" width="335" height="470" rx="18" fill="#1e1b4b" stroke="#a78bfa" stroke-width="2.5"/>
+            <text x="850" y="395" class="tag" fill="#c084fc">LEVEL 3 · ANALYTICAL</text>
+            <text x="850" y="439" class="h2" fill="#ddd6fe">ခွဲခြမ်းစိတ်ဖြာ ဖတ်</text>
+            <text x="850" y="492" class="body">စာရေးသူနဲ့ စကားပြောသလို</text>
+            <text x="850" y="528" class="body">မေးခွန်းထုတ်၊ ငြင်းခုန်၊</text>
+            <text x="850" y="564" class="body">ကိုယ်ပိုင်စကားနဲ့ ပြန်ချုပ်</text>
+            <text x="850" y="636" class="body" fill="#c084fc">အချိန်ပေးပြီး နက်နက်</text>
+            <text x="850" y="672" class="body" fill="#c084fc">ဝါးစားရမယ့် စာအုပ်ကောင်းတွေ</text>
+            <text x="850" y="708" class="body" fill="#c084fc">အတွက် အဓိက အဆင့်</text>
+          </g>
+          <g class="s4">
+            <rect x="1185" y="215" width="335" height="600" rx="18" fill="#0d281f" stroke="#22c55e" stroke-width="3"/>
+            <text x="1215" y="265" class="tag" fill="#4ade80">LEVEL 4 · SYNTOPICAL</text>
+            <text x="1215" y="309" class="h2" fill="#86efac">စာအုပ်များ ယှဉ်ဖတ်</text>
+            <text x="1215" y="366" class="body">မေးခွန်းကြီး တစ်ခုတည်းအတွက်</text>
+            <text x="1215" y="402" class="body">စာရေးသူ ၃ ဦးနဲ့အထက်ကို</text>
+            <text x="1215" y="438" class="body">စားပွဲတစ်ဝိုင်းတည်း တင်ပြီး</text>
+            <text x="1215" y="474" class="body">အမြင်ချင်း ယှဉ်စစ်ခြင်း</text>
+            <text x="1215" y="556" class="body" fill="#86efac">ဘယ်စာရေးသူ တစ်ယောက်ရဲ့</text>
+            <text x="1215" y="592" class="body" fill="#86efac">နောက်လိုက်မှ မဖြစ်တော့ဘဲ</text>
+            <text x="1215" y="628" class="body" fill="#86efac">ကိုယ်ပိုင် အတွေးအခေါ်</text>
+            <text x="1215" y="664" class="body" fill="#86efac">တည်ဆောက်နိုင်တဲ့ အမြင့်ဆုံးအဆင့်</text>
+          </g>
+        </svg>
+
+    # Slide 5A: Inspectional Reading — 15-Minute X-Ray Protocol
+    - id: s5-xray
+      contentType: html
+      name: "၁၅ မိနစ် X-Ray စစ်ဆေးနည်း (Inspectional Reading)"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes scan{0%,100%{transform:translateY(0)}50%{transform:translateY(290px)}}
+            .beam{animation:scan 3.2s ease-in-out infinite}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="88" class="tag" fill="#38bdf8">WORKED WALKTHROUGH · LEVEL 2 · THE 15-MINUTE X-RAY</text>
+          <text x="100" y="150" class="title">စာမျက်နှာ ၃၀၀ ပါ စာအုပ်တစ်အုပ်ကို စမဖတ်ခင် ၁၅ မိနစ် X-Ray စစ်နည်း</text>
+          <rect x="100" y="220" width="380" height="460" rx="22" fill="#111c34" stroke="#38bdf8" stroke-width="3"/>
+          <rect x="135" y="265" width="310" height="360" rx="12" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+          <line x1="165" y1="320" x2="415" y2="320" stroke="#64748b" stroke-width="8" stroke-linecap="round"/>
+          <line x1="165" y1="365" x2="380" y2="365" stroke="#475569" stroke-width="6" stroke-linecap="round"/>
+          <line x1="165" y1="415" x2="405" y2="415" stroke="#475569" stroke-width="6" stroke-linecap="round"/>
+          <line x1="165" y1="465" x2="355" y2="465" stroke="#475569" stroke-width="6" stroke-linecap="round"/>
+          <line x1="165" y1="515" x2="395" y2="515" stroke="#475569" stroke-width="6" stroke-linecap="round"/>
+          <rect x="125" y="275" width="330" height="18" rx="9" fill="#38bdf8" fill-opacity=".45" class="beam"/>
+          <text x="290" y="660" text-anchor="middle" class="h2" fill="#7dd3fc">၃၀၀ မျက်နှာ → ၁၅ မိနစ်</text>
+          <rect x="540" y="220" width="960" height="125" rx="18" fill="#0f213a" stroke="#38bdf8" stroke-width="2"/>
+          <text x="580" y="270" class="h2" fill="#38bdf8">မိနစ် ၁–၃: ခေါင်းစဉ်၊ အမှာစာနဲ့ မာတိကာ (Table of Contents)</text>
+          <text x="580" y="314" class="body">စာအုပ်ရဲ့ အရိုးစုမြေပုံကို အရင်ကြည့် — ဘယ်အခန်းတွေက ကိုယ့်ပြဿနာနဲ့ တိုက်ရိုက်ဆိုင်လဲ</text>
+          <rect x="540" y="370" width="960" height="125" rx="18" fill="#1e1b4b" stroke="#a78bfa" stroke-width="2"/>
+          <text x="580" y="420" class="h2" fill="#c084fc">မိနစ် ၄–၁၀: အဓိက အခန်း ၂ ခုရဲ့ အစနဲ့ အဆုံးကို မြန်မြန် ဖတ်</text>
+          <text x="580" y="464" class="body">နောက်ဆုံးအခန်း အနှစ်ချုပ်နဲ့ Index ထဲက အထပ်ထပ်ပါတဲ့ ဝေါဟာရတွေကို စစ်ကြည့်ပါ</text>
+          <rect x="540" y="520" width="960" height="160" rx="18" fill="#0d281f" stroke="#22c55e" stroke-width="2.5"/>
+          <text x="580" y="570" class="h2" fill="#4ade80">မိနစ် ၁၁–၁၅: ဆုံးဖြတ်ချက် ၃ မျိုးထဲက ၁ ခု ရွေးချယ်ပါ</text>
+          <text x="580" y="616" class="body">① ပစ်ချမယ် (တန်ဖိုးမရှိ)  ·  ② အခန်း ၂ ခုပဲ ဖတ်မယ်  ·  ③ အစအဆုံး Analytical နက်နက်ဖတ်မယ်</text>
+          <text x="580" y="656" class="body" fill="#86efac">စာအုပ်တိုင်းကို စာမျက်နှာ ၁ ကနေ ၃၀၀ ထိ အတင်း ဖတ်ပြီးဖို့ မလိုပါဘူး!</text>
+          <rect x="100" y="725" width="1400" height="92" rx="16" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+          <text x="800" y="781" text-anchor="middle" class="h2" fill="#fde68a">ကောင်းတဲ့ စာအုပ်အတွက် အချိန်ပေးနိုင်ဖို့၊ မတန်တဲ့ စာအုပ်ကို မြန်မြန် လွှတ်ချတတ်ရမယ်</text>
+        </svg>
+
+    # Slide 5B: Analytical & Syntopical Reading
+    - id: s5-analytical
+      contentType: html
+      name: "Analytical မေးခွန်း ၄ ခု နှင့် Syntopical ယှဉ်ဖတ်နည်း"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes glow{0%,100%{stroke-opacity:.6}50%{stroke-opacity:1}}
+            .syn{animation:glow 2.2s ease-in-out infinite}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="88" class="tag" fill="#c084fc">WORKED WALKTHROUGH · LEVEL 3 (ANALYTICAL) &amp; LEVEL 4 (SYNTOPICAL)</text>
+          <text x="100" y="150" class="title">အဝါရောင် Highlight ဆွဲမယ့်အစား စာရေးသူနဲ့ စကားပြောဖတ်နည်း</text>
+          <rect x="100" y="215" width="820" height="590" rx="22" fill="#141838" stroke="#a78bfa" stroke-width="2.5"/>
+          <text x="140" y="272" class="tag" fill="#c084fc">ANALYTICAL · စာအုပ်ကို မေးရမယ့် မေးခွန်း ၄ ခု</text>
+          <text x="140" y="335" class="h2" fill="#38bdf8">၁။ တစ်အုပ်လုံးရဲ့ အဓိက ပြဿနာက ဘာလဲ?</text>
+          <text x="140" y="375" class="body">စာရေးသူ ဖြေရှင်းချင်နေတဲ့ မေးခွန်းကို ဝါကျ ၂ ကြောင်းနဲ့ ချုပ်ကြည့်</text>
+          <text x="140" y="445" class="h2" fill="#fbbf24">၂။ သူ့ရဲ့ အဓိက အဆိုနဲ့ သက်သေက ဘာတွေလဲ?</text>
+          <text x="140" y="485" class="body">စကားလုံး အလှတွေ ဖယ်ပြီး အကျိုးအကြောင်း ဆက်စပ်မှုကို ရှာပါ</text>
+          <text x="140" y="555" class="h2" fill="#f472b6">၃။ ဒါ တကယ် မှန်သလား? ဘယ်အပိုင်း လိုနေသေးလဲ?</text>
+          <text x="140" y="595" class="body">နားလည်အောင် အရင် ဖတ်ပြီးမှ သဘောတူလား၊ မတူလား စာဘေးမှာ မှတ်ချက်ရေး</text>
+          <text x="140" y="665" class="h2" fill="#4ade80">၄။ ဒါမှန်ရင် ငါ့ဘဝမှာ ဘာပြောင်းလုပ်ရမလဲ? (So What?)</text>
+          <text x="140" y="705" class="body">Lesson 1.1 Feynman နည်းအတိုင်း ကိုယ်ပိုင်စကားနဲ့ ၅ ကြောင်း ပြန်ရှင်းကြည့်</text>
+          <text x="140" y="768" class="body" fill="#94a3b8">စာဘေးမှာ မေးခွန်းနဲ့ သဘောထား ရေးထားမှ ဦးနှောက်က တကယ် မှတ်မိတယ်</text>
+          <rect x="960" y="215" width="540" height="590" rx="22" fill="#0d281f" stroke="#22c55e" stroke-width="3" class="syn"/>
+          <text x="1000" y="272" class="tag" fill="#4ade80">SYNTOPICAL · စာအုပ် ၃ အုပ် ယှဉ်ဖတ်</text>
+          <rect x="1010" y="315" width="130" height="90" rx="14" fill="#13203b" stroke="#38bdf8" stroke-width="2"/>
+          <text x="1075" y="368" text-anchor="middle" class="h2" fill="#7dd3fc">စာအုပ် ၁</text>
+          <rect x="1165" y="315" width="130" height="90" rx="14" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2"/>
+          <text x="1230" y="368" text-anchor="middle" class="h2" fill="#fde68a">စာအုပ် ၂</text>
+          <rect x="1320" y="315" width="130" height="90" rx="14" fill="#1e1b4b" stroke="#a78bfa" stroke-width="2"/>
+          <text x="1385" y="368" text-anchor="middle" class="h2" fill="#ddd6fe">စာအုပ် ၃</text>
+          <path d="M1075 415 L1230 485 M1230 415 L1230 485 M1385 415 L1230 485" stroke="#4ade80" stroke-width="4" stroke-linecap="round"/>
+          <rect x="1010" y="495" width="440" height="95" rx="16" fill="#14532d" stroke="#4ade80" stroke-width="2.5"/>
+          <text x="1230" y="538" text-anchor="middle" class="h2" fill="#f8fafc">ကိုယ်ပိုင် ပေါင်းစည်း အမြင်</text>
+          <text x="1230" y="572" text-anchor="middle" class="body" fill="#86efac">ဥပမာ: ခေါင်းဆောင်မှု စာအုပ် ၃ အုပ် ယှဉ်စစ်</text>
+          <text x="1000" y="645" class="body">• ဘယ်အချက်မှာ သုံးယောက်လုံး တူသလဲ</text>
+          <text x="1000" y="690" class="body">• ဘယ်အချက်မှာ အမြင်ကွဲသလဲ</text>
+          <text x="1000" y="735" class="body" fill="#86efac">• မြန်မာ့ လက်တွေ့နဲ့ ဘာကို ယူသုံးမလဲ</text>
+        </svg>
+
+    # Slide 6: Three Common Reading Traps
+    - id: s6-traps
+      contentType: html
+      name: "စာဖတ်သူတွေ အကျများတဲ့ ထောင်ချောက် ၃ ခု"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes warn{0%,100%{stroke-opacity:.55}50%{stroke-opacity:1}}
+            .w{animation:warn 2.2s ease-in-out infinite}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="88" class="tag" fill="#f59e0b">PART 4 · COMMON TRAPS TO AVOID</text>
+          <text x="100" y="150" class="title">စာဖတ်နေပေမဲ့ ဘဝမပြောင်းစေတဲ့ ထောင်ချောက် ၃ ခု</text>
+          <rect x="90" y="220" width="445" height="535" rx="22" fill="#2a1215" stroke="#ef4444" stroke-width="2.5" class="w"/>
+          <text x="130" y="282" class="tag" fill="#f87171">TRAP 1 · BOOK-COUNT EGO</text>
+          <text x="130" y="338" class="h2" fill="#fca5a5">အုပ်ရေ ပြိုင်ခြင်း</text>
+          <text x="130" y="408" class="body">“ဒီနှစ် အုပ် ၅၀ ပြီးပြီ” လို့</text>
+          <text x="130" y="448" class="body">ဆိုရှယ်မီဒီယာ တင်ချင်ရုံနဲ့</text>
+          <text x="130" y="488" class="body">အမြန် ကျော်ဖတ်သွားခြင်း</text>
+          <text x="130" y="575" class="body" fill="#fca5a5">အမှန်တရား: ၅ အုပ်ကို နက်နက်ဖတ်ပြီး</text>
+          <text x="130" y="615" class="body" fill="#fca5a5">တကယ် ကျင့်သုံးတာက ၅၀ အုပ်</text>
+          <text x="130" y="655" class="body" fill="#fca5a5">အပေါ်ယံ ဖတ်တာထက် ၁၀ ဆ သာတယ်</text>
+          <rect x="577" y="220" width="445" height="535" rx="22" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2.5" class="w"/>
+          <text x="617" y="282" class="tag" fill="#fbbf24">TRAP 2 · HIGHLIGHTER ILLUSION</text>
+          <text x="617" y="338" class="h2" fill="#fde68a">အဝါရောင် တားရုံ ထောင်ချောက်</text>
+          <text x="617" y="408" class="body">စာမျက်နှာတိုင်း အဝါရောင်</text>
+          <text x="617" y="448" class="body">Highlight တားလိုက်တော့</text>
+          <text x="617" y="488" class="body">တတ်သွားသလို ထင်မှတ်မှားခြင်း</text>
+          <text x="617" y="575" class="body" fill="#fde68a">အဖြေ: စာအုပ် ပိတ်ပြီး ကိုယ့်စကားနဲ့</text>
+          <text x="617" y="615" class="body" fill="#fde68a">ပြန်မရှင်းပြနိုင်ရင် ဦးနှောက်ထဲ</text>
+          <text x="617" y="655" class="body" fill="#fde68a">တကယ် မဝင်သေးပါဘူး</text>
+          <rect x="1065" y="220" width="445" height="535" rx="22" fill="#1e1b4b" stroke="#a78bfa" stroke-width="2.5" class="w"/>
+          <text x="1105" y="282" class="tag" fill="#c084fc">TRAP 3 · ONE-WING DIET</text>
+          <text x="1105" y="338" class="h2" fill="#ddd6fe">အစားအသောက် တစ်မျိုးတည်း</text>
+          <text x="1105" y="408" class="body">သုတချည်း ဖတ်ရင် ခြောက်ကပ်</text>
+          <text x="1105" y="448" class="body">အေးစက်သွားပြီး၊ ဖျော်ဖြေရေးချည်း</text>
+          <text x="1105" y="488" class="body">ဖတ်ရင် တွေးခေါ်ကိရိယာ ပျောက်</text>
+          <text x="1105" y="575" class="body" fill="#ddd6fe">အဖြေ: ကိုယ်ခန္ဓာအတွက် အသားဓာတ်နဲ့</text>
+          <text x="1105" y="615" class="body" fill="#ddd6fe">ဗီတာမင် တွဲစားသလို သုတနဲ့ ရသ</text>
+          <text x="1105" y="655" class="body" fill="#ddd6fe">မျှတအောင် တွဲဖတ်ပါ</text>
+        </svg>
+
+    # Slide 8: 1-for-1 Reading Diet & Bridge
+    - id: s8-diet
+      contentType: html
+      name: "1-for-1 Balanced Reading Diet နှင့် အနှစ်ချုပ်"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
+            @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+            .plus{transform-origin:800px 410px;animation:pulse 2.2s ease-in-out infinite}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="88" class="tag" fill="#4ade80">PART 5 · YOUR 1-FOR-1 READING DIET &amp; TAKEAWAYS</text>
+          <text x="100" y="150" class="title">လက်တွေ့ အလွယ်ဆုံး စနစ် — ၁ အုပ် တွဲ ၁ အုပ် (1-for-1 Diet)</text>
+          <rect x="100" y="230" width="600" height="360" rx="24" fill="#0f213a" stroke="#38bdf8" stroke-width="3"/>
+          <text x="400" y="295" text-anchor="middle" class="tag" fill="#38bdf8">BOOK 1 · သုတ (NON-FICTION)</text>
+          <text x="400" y="352" text-anchor="middle" class="h2" fill="#f8fafc">ဦးနှောက်ကို ထက်မြက်စေဖို့</text>
+          <text x="400" y="420" text-anchor="middle" class="body">သိပ္ပံ၊ သမိုင်း၊ စီးပွားရေး၊</text>
+          <text x="400" y="460" text-anchor="middle" class="body">နည်းပညာ၊ စိတ်ပညာ စာအုပ် ၁ အုပ်</text>
+          <text x="400" y="532" text-anchor="middle" class="body" fill="#7dd3fc">→ မနက်ခင်း ဦးနှောက်ကြည်ချိန် X-ray + Analytical</text>
+          <g class="plus">
+            <circle cx="800" cy="410" r="54" fill="#14532d" stroke="#4ade80" stroke-width="4"/>
+            <text x="800" y="426" text-anchor="middle" class="title" fill="#86efac">+</text>
+          </g>
+          <rect x="900" y="230" width="600" height="360" rx="24" fill="#1e1b4b" stroke="#c084fc" stroke-width="3"/>
+          <text x="1200" y="295" text-anchor="middle" class="tag" fill="#c084fc">BOOK 2 · ရသ (LITERATURE)</text>
+          <text x="1200" y="352" text-anchor="middle" class="h2" fill="#f8fafc">နှလုံးသားကို ကျယ်ပြန့်စေဖို့</text>
+          <text x="1200" y="420" text-anchor="middle" class="body">မြန်မာ သို့မဟုတ် နိုင်ငံတကာ ဝတ္ထုကောင်း၊</text>
+          <text x="1200" y="460" text-anchor="middle" class="body">ဝတ္ထုတို၊ အတ္ထုပ္ပတ္တိ စာအုပ် ၁ အုပ်</text>
+          <text x="1200" y="532" text-anchor="middle" class="body" fill="#ddd6fe">→ ညအိပ်ရာမဝင်ခင် ဖုန်းချပြီး နှလုံးသားထဲ ခံစားဖတ်</text>
+          <rect x="100" y="640" width="1400" height="190" rx="20" fill="#1e293b" stroke="#22c55e" stroke-width="2.5"/>
+          <text x="145" y="698" class="h2" fill="#86efac">အနှစ်ချုပ် ၃ ချက်:</text>
+          <text x="145" y="744" class="body">၁။ သုတက စနစ်နဲ့ ကိရိယာ ပေးတယ်၊ ရသက စာနာစိတ်နဲ့ လူသားဆန်မှု ပေးတယ်</text>
+          <text x="145" y="786" class="body">၂။ ၁၅ မိနစ် X-ray စစ်ပြီး တန်တဲ့စာအုပ်ကိုပဲ မေးခွန်းထုတ် ဖတ်ပါ  ·  ၃။ တစ်ခန်းပြီးတိုင်း ၅ ကြောင်း ပြန်ချုပ်ပါ</text>
+        </svg>
+
   whiteboardAssets:
-    - id: wb-title
-      kind: text
-      x: 270
-      y: 165
-      width: 780
-      height: 48
-      text: "3 Active Reading Questions"
-      fontSize: 36
-      strokeColor: "#1e1e1e"
-    - id: wb-1
-      kind: rectangle
-      x: 280
-      y: 255
-      width: 790
-      height: 85
-      rounded: true
-      strokeColor: "#1971c2"
-    - id: wb-t1
-      kind: text
-      x: 300
-      y: 279
-      width: 750
-      height: 40
-      text: "1. What is the author claiming?"
-      fontSize: 28
-      strokeColor: "#1971c2"
-      align: center
-    - id: wb-2
-      kind: rectangle
-      x: 280
-      y: 370
-      width: 790
-      height: 85
-      rounded: true
-      strokeColor: "#f08c00"
-    - id: wb-t2
-      kind: text
-      x: 300
-      y: 394
-      width: 750
-      height: 40
-      text: "2. Where do I agree or doubt?"
-      fontSize: 28
-      strokeColor: "#f08c00"
-      align: center
-    - id: wb-3
-      kind: rectangle
-      x: 280
-      y: 485
-      width: 790
-      height: 85
-      rounded: true
-      strokeColor: "#2f9e44"
-    - id: wb-t3
-      kind: text
-      x: 300
-      y: 509
-      width: 750
-      height: 40
-      text: "3. How does this change my life?"
-      fontSize: 28
-      strokeColor: "#2f9e44"
-      align: center
+    # Board 1 (Scene 3): Whole-Mind Two-Wing Engine
+    - {
+        id: b1-title,
+        kind: text,
+        x: 265,
+        y: 162,
+        width: 780,
+        height: 46,
+        text: "ဦးနှောက်နဲ့ နှလုံးသား — စာပေ တောင်ပံ ၂ ဖက်",
+        fontSize: 36,
+      }
+    - {
+        id: b1-suta,
+        kind: rectangle,
+        x: 270,
+        y: 235,
+        width: 375,
+        height: 150,
+        rounded: true,
+        strokeColor: "#1971c2",
+        backgroundColor: "#d0ebff",
+        fillStyle: hachure,
+      }
+    - {
+        id: b1-suta-t,
+        kind: text,
+        align: center,
+        x: 280,
+        y: 252,
+        width: 355,
+        height: 36,
+        text: "သုတ (Non-Fiction)",
+        fontSize: 28,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: b1-suta-1,
+        kind: text,
+        align: center,
+        x: 280,
+        y: 298,
+        width: 355,
+        height: 34,
+        text: "Mental Models + Logic",
+        fontSize: 28,
+      }
+    - {
+        id: b1-suta-2,
+        kind: text,
+        align: center,
+        x: 280,
+        y: 338,
+        width: 355,
+        height: 34,
+        text: "နှစ် ၃၀ ပညာ → ၈ နာရီ",
+        fontSize: 28,
+      }
+    - {
+        id: b1-rasa,
+        kind: rectangle,
+        x: 690,
+        y: 235,
+        width: 375,
+        height: 150,
+        rounded: true,
+        strokeColor: "#6741d9",
+        backgroundColor: "#e5dbff",
+        fillStyle: hachure,
+      }
+    - {
+        id: b1-rasa-t,
+        kind: text,
+        align: center,
+        x: 700,
+        y: 252,
+        width: 355,
+        height: 36,
+        text: "ရသ (Literature)",
+        fontSize: 28,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: b1-rasa-1,
+        kind: text,
+        align: center,
+        x: 700,
+        y: 298,
+        width: 355,
+        height: 34,
+        text: "Social Flight Simulator",
+        fontSize: 28,
+      }
+    - {
+        id: b1-rasa-2,
+        kind: text,
+        align: center,
+        x: 700,
+        y: 338,
+        width: 355,
+        height: 34,
+        text: "Empathy + စကားအလှ",
+        fontSize: 28,
+      }
+    - {
+        id: b1-arr,
+        kind: freedraw,
+        stroke: arrow-down,
+        x: 645,
+        y: 400,
+        width: 44,
+        height: 48,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: b1-whole,
+        kind: rectangle,
+        x: 320,
+        y: 465,
+        width: 700,
+        height: 130,
+        rounded: true,
+        strokeColor: "#2f9e44",
+        backgroundColor: "#d3f9d8",
+        fillStyle: hachure,
+      }
+    - {
+        id: b1-whole-t,
+        kind: text,
+        align: center,
+        x: 335,
+        y: 486,
+        width: 670,
+        height: 36,
+        text: "ပြည့်စုံတဲ့ ဉာဏ်ပညာ (Whole Mind)",
+        fontSize: 28,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: b1-whole-s,
+        kind: text,
+        align: center,
+        x: 335,
+        y: 536,
+        width: 670,
+        height: 36,
+        text: "ပြဿနာ ရှင်းနိုင် + လူ့စိတ်ကို နားလည်နိုင်",
+        fontSize: 28,
+      }
+
+    # Board 2 (Scene 7): Worked Quiz — Tough 300-Page Book
+    - {
+        id: q-title,
+        kind: text,
+        x: 265,
+        y: 162,
+        width: 820,
+        height: 46,
+        text: "Quiz: စာအုပ်အသစ် ပထမအခန်းမှာ ပျင်းလာရင်?",
+        fontSize: 36,
+      }
+    - {
+        id: q-a,
+        kind: rectangle,
+        x: 270,
+        y: 238,
+        width: 790,
+        height: 74,
+        rounded: true,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: q-a-t,
+        kind: text,
+        x: 290,
+        y: 256,
+        width: 750,
+        height: 36,
+        text: "က) အစအဆုံး အတင်း ပြီးအောင် ဖတ်ပြီး Highlight ဆွဲ",
+        fontSize: 28,
+      }
+    - {
+        id: q-b,
+        kind: rectangle,
+        x: 270,
+        y: 332,
+        width: 790,
+        height: 74,
+        rounded: true,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: q-b-t,
+        kind: text,
+        x: 290,
+        y: 350,
+        width: 750,
+        height: 36,
+        text: "ခ) ချက်ချင်း ပိတ်ပြီး ဗီဒီယို အတိုလေးပဲ ကြည့်မယ်",
+        fontSize: 28,
+      }
+    - {
+        id: q-c,
+        kind: rectangle,
+        x: 270,
+        y: 426,
+        width: 790,
+        height: 86,
+        rounded: true,
+        strokeColor: "#2f9e44",
+        backgroundColor: "#d3f9d8",
+        fillStyle: hachure,
+      }
+    - {
+        id: q-c-t,
+        kind: text,
+        x: 290,
+        y: 450,
+        width: 710,
+        height: 36,
+        text: "ဂ) ၁၅ မိနစ် X-ray စစ်ပြီး တန်တဲ့ အခန်းပဲ ဖတ်မယ်",
+        fontSize: 28,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: q-ok,
+        kind: freedraw,
+        stroke: check,
+        x: 1004,
+        y: 446,
+        width: 44,
+        height: 44,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: q-why,
+        kind: text,
+        x: 270,
+        y: 545,
+        width: 810,
+        height: 40,
+        text: "အချိန် မဖြုန်းဘဲ တကယ်တန်တဲ့ အခန်းကို နက်နက် ဝါးစားနိုင်!",
+        fontSize: 28,
+        strokeColor: "#1971c2",
+      }
 
 build:
   voiceProfile: pocket-alba-v1
-  seed: 301
+  seed: 9110
 
 runtime:
   kind: webcontainer
@@ -269,169 +776,359 @@ runtime:
   environment: {}
 
 scenes:
-  - id: wings
-    chapter: သုတနှင့် ရသ — ဉာဏ်ပညာ၏ အတောင်ပံနှစ်ဖက်
+  - id: hook
+    chapter: မမျှတတဲ့ စာဖတ်သူ နှစ်ဦး
     narration: >-
-      [[mark:show-wings]] Module 3 မှ ကြိုဆိုပါတယ်။ အခု ကျွန်တော်တို့ရဲ့ ဦးနှောက်နဲ့ တွေးခေါ်မှုစွမ်းရည်ကို
-      အဆင့်မြှင့်ဖို့ ပထမဆုံး အခြေခံဖြစ်တဲ့ စာဖတ်ခြင်းကနေ စတင်ပါမယ်။ တချို့လူတွေက တစ်နှစ်ကို စီးပွားရေးနဲ့
-      self-help စာအုပ် ၅၀ ဖတ်ပေမဲ့ လူတွေအပေါ် အေးစက်ပြီး စက်ရုပ်လို တွေးနေတတ်ပါတယ်။ တချို့ကျတော့
-      ဖျော်ဖြေရေးပဲ ဖတ်ပြီး လက်တွေ့ပြဿနာဖြေရှင်းဖို့ ကိရိယာ အားနည်းနေတတ်ပါတယ်။ [[mark:pt-suta]]
-      မြန်မာစာပေ အစဉ်အလာမှာ သုတနဲ့ ရသကို မျှတအောင် ဖတ်ဖို့ သွန်သင်ပါတယ်။ သုတစာပေဖြစ်တဲ့ သိပ္ပံ၊ သမိုင်း၊
-      စီးပွားရေးတွေက ဦးနှောက်ကို ထက်မြက်စေပြီး ကမ္ဘာကြီး ဘယ်လိုလည်ပတ်လဲ နားလည်စေပါတယ်။ [[mark:pt-rasa]]
-      ရသစာပေဖြစ်တဲ့ ဝတ္ထု၊ ကဗျာ၊ အတ္ထုပ္ပတ္တိတွေကတော့ စိတ်ပညာသုတေသီ Keith Oatley ပြောသလို Social Flight
-      Simulator ဖြစ်ပြီး တခြားလူတစ်ယောက်ရဲ့ ဘဝထဲ ဝင်ခံစားကြည့်ခြင်းအားဖြင့် စာနာစိတ်နဲ့ စိတ်နှလုံးနူးညံ့မှုကို
-      တည်ဆောက်ပေးပါတယ်။
+      [[mark:h-open]] မင်္ဂလာပါ ခင်ဗျာ။ Module 2 မှာ ကျွန်တော်တို့ စိတ်ဓာတ်၊ ကိုယ်ကျင့်တရားနဲ့
+      ပတ်ဝန်းကျင်ကို ခိုင်မာအောင် တည်ဆောက်ပြီးသွားပါပြီ။ အခု Module 3 မှာတော့ ကျွန်တော်တို့ ဦးနှောက်
+      ဘယ်လို စာဖတ်သလဲ၊ ဘယ်လို တွေးခေါ်သလဲ၊ စိတ်ခံစားချက်ကို ဘယ်လို ထိန်းသလဲ ဆိုတာတွေကို အဆင့်မြှင့်သွားမှာ
+      ဖြစ်ပါတယ်။
+      [[mark:h-intro]] ဒီနေ့ သင်ခန်းစာကတော့ သုတနဲ့ ရသ မျှတစွာ စာဖတ်ခြင်း အကြောင်းပါ။ စာဖတ်တာ ကောင်းတယ်လို့
+      လူတိုင်း ပြောကြပေမဲ့၊ လက်တွေ့ဘဝမှာ စာဖတ်အားကောင်းတဲ့ လူနှစ်ယောက်ကို အရင် ယှဉ်ကြည့်ရအောင်ပါ။
+      [[mark:h-thant]] ပထမ တစ်ယောက်က ကိုသန့်ပါ။ သူက တစ်နှစ်ကို စီးပွားရေး၊ စီမံခန့်ခွဲမှုနဲ့ နည်းပညာ
+      စာအုပ် ၅၀ ကျော် ဖတ်ပါတယ်။ အစည်းအဝေးတိုင်းမှာ ဗျူဟာတွေ၊ KPI တွေ၊ စနစ်တွေကို ရေပက်မဝင်အောင်
+      ပြောနိုင်ပါတယ်။ ဒါပေမဲ့ သူ့အသင်းသားတွေက သူနဲ့ အလုပ်လုပ်ရတာ အေးစက်လွန်းတယ်လို့ ခံစားရပါတယ်။
+      [[mark:h-thant2]] သူ အီးမေးလ် ရေးရင် စက်ရုပ်လို တောင့်တင်းနေတယ်။ လုပ်ဖော်ကိုင်ဖက် တစ်ယောက် စိတ်ဓာတ်ကျနေရင်
+      ဘယ်လို နှစ်သိမ့်ရမလဲ နားမလည်ဘူး။ အချက်အလက်တွေ အများကြီး သိပေမဲ့ လူ့စိတ်သဘာဝရဲ့ အနုစိတ်မှုကို
+      မမြင်တတ်လို့ ခေါင်းဆောင်ကောင်း တစ်ယောက် ဖြစ်မလာပါဘူး။
+      [[mark:h-may]] ဒုတိယ တစ်ယောက်ကတော့ မမေပါ။ သူကလည်း စာဖတ်ဝါသနာ ပါပါတယ်။ ဒါပေမဲ့ ဖျော်ဖြေရေး
+      အချစ်ဝတ္ထုတွေ၊ ဇာတ်လမ်းတိုတွေနဲ့ လူမှုကွန်ရက်က ခံစားချက်ပို့စ်တွေကိုပဲ အချိန်ကုန်ခံ ဖတ်လေ့ရှိပါတယ်။
+      သူက စိတ်နှလုံး နူးညံ့ပေမဲ့ ငွေကြေးစီမံခန့်ခွဲဖို့၊ အလုပ်အကိုင် ဆုံးဖြတ်ဖို့၊ စာချုပ်တစ်ခု စစ်ဖို့
+      လာတဲ့အခါ ခွဲခြမ်းစိတ်ဖြာနိုင်တဲ့ တွေးခေါ်ကိရိယာ တစ်ခုမှ ရှိမနေပါဘူး။
+      [[mark:h-q]] ဒီနှစ်ယောက်လုံး စာဖတ်နေကြတာချင်း အတူတူ ဘာကြောင့် တစ်ဖက်စောင်းနင်း ဖြစ်နေကြတာလဲ။
+      အဖြေကတော့ ဦးနှောက်ကို ထက်မြက်စေတဲ့ သုတ နဲ့ နှလုံးသားကို ကျယ်ပြန့်စေတဲ့ ရသ တောင်ပံ နှစ်ဖက်ကို
+      မျှတအောင် မဖတ်မိကြလို့ပဲ ဖြစ်ပါတယ်။
     sources:
       - {
-          title: "Keith Oatley — Fiction: Simulation of Social Worlds (Trends in Cognitive Sciences)",
-          url: "https://pubmed.ncbi.nlm.nih.gov/27449184/",
+          title: "How to Read a Book (Mortimer J. Adler & Charles Van Doren)",
+          url: "https://en.wikipedia.org/wiki/How_to_Read_a_Book",
         }
     actions:
-      - { id: show-wings, type: slide.show, at: { mark: show-wings }, slideId: wings-1 }
-      - { id: pt-suta, type: slide.point, at: { mark: pt-suta }, target: { x: 0.256, y: 0.48 } }
-      - { id: pt-rasa, type: slide.point, at: { mark: pt-rasa }, target: { x: 0.744, y: 0.48 } }
+      - { id: show-s1, type: slide.show, at: { mark: h-open, offsetMs: -400 }, slideId: s1-hook }
+      - { id: pt-s1-a, type: slide.point, at: { mark: h-thant }, target: { x: 0.27, y: 0.48 } }
+      - { id: pt-s1-a2, type: slide.point, at: { mark: h-thant2 }, target: { x: 0.27, y: 0.66 } }
+      - { id: pt-s1-b, type: slide.point, at: { mark: h-may }, target: { x: 0.73, y: 0.56 } }
+      - { id: pt-s1-q, type: slide.point, at: { mark: h-q }, target: { x: 0.50, y: 0.90 } }
 
-  - id: adler
-    chapter: Mortimer Adler ၏ စာဖတ်နည်း အဆင့် ၄ ဆင့်
+  - id: reading-origin
+    chapter: စာပေ၏ သမိုင်းနှင့် သုတ ရသ အခြေခံ
     narration: >-
-      [[mark:show-adler]] စာဖတ်ရာမှာ ဘာဖတ်မလဲလိုပဲ ဘယ်လိုဖတ်မလဲက အရေးကြီးပါတယ်။ Mortimer Adler ရဲ့
-      ဂန္ထဝင်စာအုပ် How to Read a Book မှာ စာဖတ်ခြင်း အဆင့် လေးဆင့်ကို ခွဲပြထားပါတယ်။ [[mark:pt-l2]]
-      ပထမအဆင့် Elementary က စာကြောင်းနားလည်ရုံပါ။ ဒုတိယအဆင့် Inspectional က မာတိကာနဲ့ အဓိကဖွဲ့စည်းပုံကို
-      မြန်မြန် ခြုံငုံကြည့်ပြီး ဒီစာအုပ်ကို နက်နက်ဖတ်သင့်မသင့် ဆုံးဖြတ်တာပါ။ [[mark:pt-l3]] တတိယအဆင့်
-      Analytical Reading မှာတော့ စာရေးဆရာနဲ့ အပြန်အလှန် မေးခွန်းထုတ်၊ ငြင်းခုန်ပြီး Lesson 1.1 က
-      Feynman နည်းလို ကိုယ့်စကားလုံးနဲ့ ပြန်ချုပ်ပါတယ်။ [[mark:pt-l4]] အမြင့်ဆုံး Syntopical Reading
-      ကတော့ ခေါင်းစဉ်တစ်ခုတည်းကို စာအုပ်ပေါင်းများစွာ ယှဉ်ဖတ်ပြီး ကိုယ်ပိုင်အမြင်သစ် တည်ဆောက်တာပါ။
-      တစ်နှစ် စာအုပ် ၅၀ ကျော် အပေါ်ယံဖတ်တာထက် စာအုပ် ၁၀ အုပ်ကို နက်နက်ရှိုင်းရှိုင်း ချေဖျက်တာက အဆပေါင်းများစွာ
-      ပိုတန်ဖိုးရှိပါတယ်။
+      [[mark:or-open]] စာဖတ်ခြင်းက ဘာကြောင့် ဒီလောက် အစွမ်းထက်သလဲ ဆိုတာကို သမိုင်းအစကနေ ကြည့်ကြည့်ရအောင်ပါ။
+      လွန်ခဲ့တဲ့ နှစ်ထောင်ပေါင်းများစွာက လူသားတွေမှာ စာရေးသားမှု မရှိသေးခင်က အသိပညာ အားလုံးကို နှုတ်တိုက်ပဲ
+      မှတ်သားခဲ့ကြရပါတယ်။
+      [[mark:or-oral]] အဲဒီခေတ်မှာ အတွေ့အကြုံ အရင့်ကျက်ဆုံး ဆေးဆရာ ဒါမှမဟုတ် လက်မှုပညာရှင် တစ်ယောက်
+      ကွယ်လွန်သွားတာနဲ့ သူ တစ်သက်လုံး စုဆောင်းထားတဲ့ ပညာအများစုက သူနဲ့အတူ ပျောက်ကွယ်သွားခဲ့ရပါတယ်။
+      မျိုးဆက်သစ်တိုင်းက အစကနေ ပြန်စမ်းသပ်နေခဲ့ရတာပါ။
+      [[mark:or-ms]] စာရေးသားမှု ပေါ်လာပြီး ကျောက်စာတွေ၊ မြန်မာ့ ပေစာ ပုရပိုက်တွေ ပေါ်လာတဲ့အခါ လူသားတွေဟာ
+      ဦးနှောက်ပြင်ပမှာ ပညာကို သိမ်းဆည်းနိုင်တဲ့ ပြင်ပမှတ်ဉာဏ် External Memory ကို ပိုင်ဆိုင်လာကြပါတယ်။
+      ဒါပေမဲ့ လက်ရေးနဲ့ ကူးရလို့ စာအုပ်တစ်အုပ်က အလွန် ရှားပါးပြီး လူနည်းစုပဲ ဖတ်ခွင့်ရခဲ့ပါတယ်။
+      [[mark:or-gut]] ၁၄၄၀ ပြည့်နှစ်မှာ Johannes Gutenberg က ရွှေ့ပြောင်းနိုင်တဲ့ ခဲစာလုံး ပုံနှိပ်စက်ကို
+      တီထွင်လိုက်ပြီးနောက်မှာတော့ ကမ္ဘာကြီး တစ်ခုလုံး ပြောင်းလဲသွားပါတယ်။ စာအုပ်တွေ ဈေးချိုလာပြီး
+      သိပ္ပံပညာတွေ၊ သမိုင်းမှတ်တမ်းတွေနဲ့ ဝတ္ထုစာပေတွေ သာမန်လူထုလက်ထဲ ရောက်လာခဲ့ပါတယ်။
+      [[mark:or-now]] ဒီနေ့ခေတ်မှာတော့ စာအုပ်ရှားတဲ့ ပြဿနာ မရှိတော့ပါဘူး။ ဖုန်းတစ်လုံး ရှိရုံနဲ့
+      စာအုပ်သန်းပေါင်းများစွာ ဖတ်နိုင်နေပါပြီ။ အခုခေတ်ရဲ့ တကယ့် စိန်ခေါ်မှုက စာအုပ် ရှာဖို့ မဟုတ်ဘဲ၊
+      ဘယ်စာကို ရွေးဖတ်မလဲ၊ ဘယ်လို ဖတ်မလဲ ဆိုတာပဲ ဖြစ်ပါတယ်။
+      [[mark:or-mm]] မြန်မာ့စာပေ အစဉ်အလာမှာ ရှေးပညာရှိတွေက စာပေကို အဓိက နှစ်မျိုး ခွဲထားပါတယ်။
+      သုတ ဆိုတာက ကြားနာသိရှိအပ်တဲ့ အသိပညာ၊ သိပ္ပံ၊ သမိုင်းနဲ့ နည်းပညာ စာပေတွေပါ။ ရသ ဆိုတာကတော့
+      နှလုံးသားထဲထိ စိမ့်ဝင်ခံစားရတဲ့ ဝတ္ထု၊ ကဗျာ၊ အတ္ထုပ္ပတ္တိနဲ့ စာပေအနုပညာတွေ ဖြစ်ပါတယ်။ စာဖတ်ခြင်းကြောင့်
+      အသက် ၂၀ အရွယ် လူငယ်တစ်ယောက်က နှစ်ပေါင်း ၂,၀၀၀ စာ လူသားတွေရဲ့ အတွေ့အကြုံကို ငှားသုံးနိုင်တာပါ။
     sources:
       - {
-          title: "Mortimer J. Adler & Charles Van Doren — How to Read a Book (Touchstone)",
-          url: "https://www.simonandschuster.com/books/How-to-Read-a-Book/Mortimer-J-Adler/9780671212094",
+          title: "Printing Press & Knowledge Diffusion — Encyclopaedia Britannica",
+          url: "https://www.britannica.com/technology/printing-press",
         }
     actions:
-      - { id: show-adler, type: slide.show, at: { mark: show-adler }, slideId: adler-1 }
-      - { id: pt-l2, type: slide.point, at: { mark: pt-l2 }, target: { x: 0.38, y: 0.69 } }
-      - { id: pt-l3, type: slide.point, at: { mark: pt-l3 }, target: { x: 0.606, y: 0.56 } }
-      - { id: pt-l4, type: slide.point, at: { mark: pt-l4 }, target: { x: 0.838, y: 0.42 } }
+      - { id: show-s2, type: slide.show, at: { mark: or-open }, slideId: s2-origin }
+      - { id: pt-s2-oral, type: slide.point, at: { mark: or-oral }, target: { x: 0.16, y: 0.54 } }
+      - { id: pt-s2-ms, type: slide.point, at: { mark: or-ms }, target: { x: 0.38, y: 0.54 } }
+      - { id: pt-s2-gut, type: slide.point, at: { mark: or-gut }, target: { x: 0.61, y: 0.54 } }
+      - { id: pt-s2-now, type: slide.point, at: { mark: or-now }, target: { x: 0.84, y: 0.54 } }
+      - { id: pt-s2-mm, type: slide.point, at: { mark: or-mm }, target: { x: 0.50, y: 0.86 } }
 
-  - id: diet
-    chapter: ၁ အုပ်ချင်း အလှည့်ကျ စာဖတ်အစီအစဉ်
+  - id: suta-and-rasa-engine
+    chapter: သုတနှင့် ရသ — ဦးနှောက်ထဲ ဘယ်လို အလုပ်လုပ်သလဲ
     narration: >-
-      [[mark:show-diet]] လက်တွေ့ဘဝမှာ အသုံးချဖို့ အလွယ်ကူဆုံးနည်းကတော့ 1-for-1 Reading Diet ပါ။
-      [[mark:pt-pair]] သုတစာအုပ် တစ်အုပ် ဖတ်ပြီးတိုင်း ရသစာအုပ် တစ်အုပ် အလှည့်ကျ တွဲဖတ်ပါ။ မြန်မာစာပေရော
-      နိုင်ငံတကာစာပေပါ ရောစပ်ဖတ်နိုင်ပါတယ်။ [[mark:pt-out]] စာအုပ်တစ်အုပ် ပြီးတိုင်း နောက်တစ်အုပ်
-      ချက်ချင်းမကူးဘဲ ကိုယ့်စကားလုံးနဲ့ စာကြောင်း ငါးကြောင်းလောက် ပြန်ရေးချလိုက်မှသာ ဖတ်သမျှဟာ
-      ဦးနှောက်ထဲမှာ တကယ် ကျန်ခဲ့မှာပါ။
+      [[mark:sr-open]] အခု စိတ်ပညာနဲ့ ဦးနှောက်သိပ္ပံ ရှုထောင့်ကနေ သုတနဲ့ ရသ နှစ်မျိုးက ကျွန်တော်တို့
+      ဦးနှောက်ကို ဘယ်လို ကွဲပြားစွာ လေ့ကျင့်ပေးသလဲ ကြည့်ရအောင်ပါ။
+      [[mark:sr-suta]] ပထမ သုတ စာပေပါ။ ကောင်းမွန်တဲ့ Non-Fiction စာအုပ်တစ်အုပ် ဆိုတာ စာရေးသူ တစ်ယောက်ရဲ့
+      နှစ် ၂၀ ကနေ ၃၀ စာ သုတေသန၊ လက်တွေ့ စမ်းသပ်မှုနဲ့ အမှားပေါင်း ရာချီကို စာမျက်နှာ ၃၀၀ ထဲ ချုံ့ထည့်ပေးထားတဲ့
+      Compression ဖိုင်တစ်ခုနဲ့ တူပါတယ်။
+      [[mark:sr-suta2]] ကျွန်တော်တို့က ၈ နာရီလောက် အချိန်ပေး ဖတ်လိုက်ရုံနဲ့ သူတို့ နှစ်ပေါင်းများစွာ
+      အရှုံးခံ ရှာဖွေခဲ့ရတဲ့ Mental Models တွေ၊ သမိုင်းသင်ခန်းစာတွေနဲ့ ပြဿနာဖြေရှင်းနည်း စနစ်တွေကို
+      ကိုယ့်ဦးနှောက်ထဲ တိုက်ရိုက် ထည့်သွင်းနိုင်ပါတယ်။
+      [[mark:sr-suta3]] ဒါပေမဲ့ သုတချည်းပဲ ဖတ်ရင် ကန့်သတ်ချက် တစ်ခု ရှိပါတယ်။ သုတက ကမ္ဘာကြီးကို
+      အပြင်ကနေ ခွဲခြမ်းစိတ်ဖြာပြတာ ဖြစ်ပြီး၊ တခြားလူတစ်ယောက်ရဲ့ ခံစားချက် အတွင်းကမ္ဘာထဲကို ဝင်နေကြည့်ခွင့်
+      မပေးပါဘူး။
+      [[mark:sr-rasa]] အဲဒီ ကွက်လပ်ကို ဖြည့်ပေးတာက ရသ စာပေပါ။ စိတ်ပညာရှင် Keith Oatley က ရသဝတ္ထုကောင်းတွေကို
+      လူမှုဘဝအတွက် Flight Simulator လို့ တင်စားခဲ့ပါတယ်။ လေယာဉ်မှူးတွေဟာ တကယ် မပျံသန်းခင် Simulator ထဲမှာ
+      မုန်တိုင်းတွေ၊ အရေးပေါ်အခြေအနေတွေကို ဘေးကင်းကင်းနဲ့ လေ့ကျင့်ကြရပါတယ်။
+      [[mark:sr-rasa2]] အဲဒီလိုပဲ ရသစာပေ ဖတ်တဲ့အခါ ကျွန်တော်တို့ ဦးနှောက်က ဇာတ်ကောင်တွေရဲ့ အကြောက်တရား၊
+      ဆုံးဖြတ်ချက် ဝေခွဲမရမှု၊ ဝမ်းနည်းမှုနဲ့ မျှော်လင့်ချက်တွေကို ကိုယ်တိုင် ကြုံရသလို Simulate လုပ်ပြီး
+      လေ့ကျင့်ပေးပါတယ်။ ၂၀၁၃ ခုနှစ်မှာ စိတ်ပညာရှင် David Kidd နဲ့ Emanuele Castano တို့ရဲ့ စမ်းသပ်မှုမှာလည်း
+      အရည်အသွေးရှိတဲ့ Literary Fiction ဖတ်သူတွေဟာ တစ်ဖက်လူရဲ့ စိတ်ခံစားချက်နဲ့ အတွေးကို ခန့်မှန်းနိုင်စွမ်း
+      Theory of Mind ပိုမြင့်မားတာကို တွေ့ရှိခဲ့ပါတယ်။
+      [[mark:sr-rasa3]] ဒါ့အပြင် ရသစာပေက မြန်မာဘာသာမှာရော အင်္ဂလိပ်ဘာသာမှာပါ စကားလုံး ရွေးချယ်မှု၊
+      ဝါကျ စည်းချက်နဲ့ အနုစိတ် ဖော်ပြနိုင်စွမ်းကို သိသိသာသာ တိုးတက်စေပါတယ်။ ဒီစွမ်းရည်က အလုပ်ခွင်မှာ
+      စာရေးတဲ့အခါ၊ Pitch လုပ်တဲ့အခါ၊ လူတွေကို ဆွဲဆောင်ပြောဆိုတဲ့အခါ အကြီးအကျယ် အသုံးဝင်ပါတယ်။
+      [[mark:sr-wb]] ဘုတ်ပေါ်မှာ ပုံဆွဲ ချုပ်ကြည့်ရအောင်ပါ။ ဘယ်ဘက်က သုတက ကျွန်တော်တို့ကို ခိုင်မာတဲ့
+      Mental Models တွေနဲ့ ကျိုးကြောင်းဆက်စပ်နိုင်စွမ်း ပေးပါတယ်။
+      [[mark:sr-wb2]] ညာဘက်က ရသကတော့ Social Flight Simulator လိုပဲ စာနာစိတ်၊ လူ့စိတ်အနုစိတ်မှုနဲ့
+      ဘာသာစကား အလှအပကို တည်ဆောက်ပေးပါတယ်။
+      [[mark:sr-wb3]] ဒီ တောင်ပံ နှစ်ဖက် ပေါင်းစည်းလိုက်မှပဲ ပြဿနာကိုလည်း ထက်ထက်မြက်မြက် ဖြေရှင်းနိုင်၊
+      လူသားတွေရဲ့ နှလုံးသားကိုလည်း နားလည်နိုင်တဲ့ ပြည့်စုံတဲ့ ဉာဏ်ပညာ Whole Mind ဖြစ်လာတာ ဖြစ်ပါတယ်။
     sources:
       - {
-          title: "David Comer Kidd & Emanuele Castano — Reading Literary Fiction Improves Theory of Mind (Science)",
+          title: "Reading Literary Fiction Improves Theory of Mind (Kidd & Castano, Science 2013)",
           url: "https://www.science.org/doi/10.1126/science.1239918",
         }
+      - {
+          title: "Fiction: Simulation of Social Worlds (Keith Oatley, Trends in Cognitive Sciences)",
+          url: "https://www.cell.com/trends/cognitive-sciences/fulltext/S1364-6613(16)30070-5",
+        }
     actions:
-      - { id: show-diet, type: slide.show, at: { mark: show-diet }, slideId: diet-1 }
-      - { id: pt-pair, type: slide.point, at: { mark: pt-pair }, target: { x: 0.5, y: 0.46 } }
-      - { id: pt-out, type: slide.point, at: { mark: pt-out }, target: { x: 0.816, y: 0.46 } }
+      - { id: show-s3a, type: slide.show, at: { mark: sr-open }, slideId: s3-suta }
+      - { id: pt-s3a-1, type: slide.point, at: { mark: sr-suta }, target: { x: 0.20, y: 0.45 } }
+      - { id: pt-s3a-2, type: slide.point, at: { mark: sr-suta2 }, target: { x: 0.68, y: 0.48 } }
+      - { id: pt-s3a-3, type: slide.point, at: { mark: sr-suta3 }, target: { x: 0.50, y: 0.84 } }
+      - { id: show-s3b, type: slide.show, at: { mark: sr-rasa }, slideId: s3-rasa }
+      - { id: pt-s3b-1, type: slide.point, at: { mark: sr-rasa }, target: { x: 0.24, y: 0.52 } }
+      - { id: pt-s3b-2, type: slide.point, at: { mark: sr-rasa2 }, target: { x: 0.68, y: 0.34 } }
+      - { id: pt-s3b-3, type: slide.point, at: { mark: sr-rasa3 }, target: { x: 0.68, y: 0.78 } }
+      - { id: close-s3b, type: slide.close, at: { mark: sr-wb } }
+      - {
+          id: wb1-open,
+          type: whiteboard.apply,
+          at: { mark: sr-wb },
+          open: true,
+          upsertIds: [b1-title, b1-suta, b1-suta-t, b1-suta-1, b1-suta-2],
+          drawMs: 1600,
+        }
+      - {
+          id: wb1-rasa,
+          type: whiteboard.apply,
+          at: { mark: sr-wb2 },
+          upsertIds: [b1-rasa, b1-rasa-t, b1-rasa-1, b1-rasa-2],
+          drawMs: 1400,
+        }
+      - {
+          id: wb1-whole,
+          type: whiteboard.apply,
+          at: { mark: sr-wb3 },
+          upsertIds: [b1-arr, b1-whole, b1-whole-t, b1-whole-s],
+          drawMs: 1400,
+        }
 
-  - id: questions
-    chapter: Active Reading မေးခွန်း ၃ ခု
+  - id: adler-four-levels
+    chapter: Mortimer Adler ၏ စာဖတ်အဆင့် ၄ ဆင့်
     narration: >-
-      [[mark:close-slide]] စာအုပ်တစ်အုပ် ဖတ်တဲ့အခါ အိပ်မငိုက်ဘဲ ဦးနှောက်နိုးနေအောင် whiteboard ပေါ်က
-      မေးခွန်း သုံးခုကို အမြဲမေးပါ။ [[mark:draw-q1]] ပထမ၊ ဒီစာရေးဆရာက ဘယ်အချက်ကို အဓိက အဆိုပြုနေတာလဲ။
-      [[mark:draw-q2]] ဒုတိယ၊ ဘယ်အပိုင်းကို ငါသဘောတူပြီး ဘယ်အပိုင်းကို သံသယရှိလဲ။ [[mark:draw-q3]]
-      တတိယ၊ ဒီစာအုပ်ထဲက အတွေးက ငါ့ဘဝနဲ့ လုပ်ရပ်ကို ဘယ်လိုပြောင်းလဲစေမလဲ။ ဒီမေးခွန်း သုံးခုက စာဖတ်တာကို
-      စာရေးဆရာနဲ့ တိုက်ရိုက်စကားပြောနေသလို ဖြစ်စေပါတယ်။
+      [[mark:ad-open]] ကဲ၊ ဘာတွေ ဖတ်ရမလဲ သိပြီဆိုတော့ အခု ဘယ်လို ဖတ်ရမလဲ ဆိုတဲ့ အပိုင်းကို သွားကြမယ်။
+      လူအများစုက စာဖတ်တယ် ဆိုတာ မျက်လုံးနဲ့ စာကြောင်းတွေကို အစကနေ အဆုံး ဖြတ်ကြည့်သွားတာလို့ ထင်ကြပါတယ်။
+      တကယ်တော့ စာဖတ်ခြင်းက ရေကူးတာလိုပဲ ကျွမ်းကျင်မှု အဆင့်ဆင့် ရှိတဲ့ ပညာရပ်ပါ။
+      [[mark:ad-origin]] ၁၉၄၀ ပြည့်နှစ်မှာ ဒဿနပညာရှင် Mortimer Adler နဲ့ နောက်ပိုင်း Charles Van Doren
+      တို့က စာဖတ်ခြင်းကို အဆင့် ၄ ဆင့် ခွဲပြခဲ့ပါတယ်။ ဝမ်းနည်းစရာကောင်းတာက ကျွန်တော်တို့ ကျောင်းစနစ်မှာ
+      အဆင့် ၁ တစ်ခုတည်းကိုပဲ သင်ပေးလိုက်ပြီး ကျန်တဲ့ ၃ ဆင့်ကို မသင်ပေးဘဲ လွှတ်လိုက်တာပါ။
+      [[mark:ad-l1]] အဆင့် ၁ က Elementary Reading ပါ။ စာလုံးပေါင်း ဖတ်တတ်ပြီး ဒီဝါကျ ဘာပြောနေသလဲ
+      နားလည်ရုံ အဆင့် ဖြစ်ပါတယ်။ မူလတန်း ပြီးကတည်းက လူတိုင်း ဒီအဆင့် ရောက်ပြီးသားပါ။
+      [[mark:ad-l2]] အဆင့် ၂ က Inspectional Reading ပါ။ အချိန်တိုအတွင်း စာအုပ်တစ်အုပ်လုံးရဲ့ အရိုးစုကို
+      X-ray ရိုက်သလို ကြိုတင် စစ်ဆေးတဲ့ နည်းဖြစ်ပါတယ်။ ဒီစာအုပ်က ဘာအကြောင်းလဲ၊ ကိုယ့်အတွက် တကယ်
+      အချိန်ပေးဖတ်ဖို့ တန်ရဲ့လား ဆိုတာကို ၁၅ မိနစ်အတွင်း ဆုံးဖြတ်နိုင်စေပါတယ်။
+      [[mark:ad-l3]] အဆင့် ၃ က Analytical Reading ခေါ်တဲ့ ခွဲခြမ်းစိတ်ဖြာ ဖတ်ခြင်းပါ။ ဒါကတော့ တကယ်
+      တန်ဖိုးရှိတဲ့ စာအုပ်ကောင်းတစ်အုပ်ကို အချိန်ပေးပြီး စာရေးသူနဲ့ စကားပြောသလို မေးခွန်းထုတ်၊
+      သက်သေစစ်၊ ငြင်းခုန်ပြီး ဦးနှောက်ထဲ နက်နက်ရှိုင်းရှိုင်း စုပ်ယူတဲ့ အဆင့် ဖြစ်ပါတယ်။
+      [[mark:ad-l4]] နောက်ဆုံး အမြင့်ဆုံး အဆင့် ၄ ကတော့ Syntopical Reading ပါ။ ကိုယ် ဖြေရှင်းချင်တဲ့
+      မေးခွန်းကြီး တစ်ခုတည်းအပေါ်မှာ စာအုပ် ၃ အုပ်နဲ့အထက် ယှဉ်ဖတ်ပြီး၊ ဘယ်စာရေးသူ တစ်ယောက်တည်းရဲ့
+      နောက်လိုက်မှ မဖြစ်ဘဲ ကိုယ်ပိုင် အတွေးအခေါ် အသစ် တည်ဆောက်တဲ့ အဆင့် ဖြစ်ပါတယ်။
     sources:
       - {
-          title: "Mortimer J. Adler — How to Read a Book: The Four Basic Questions",
-          url: "https://www.simonandschuster.com/books/How-to-Read-a-Book/Mortimer-J-Adler/9780671212094",
+          title: "How to Read a Book — Revised Edition (Mortimer J. Adler & Charles Van Doren, 1972)",
+          url: "https://en.wikipedia.org/wiki/How_to_Read_a_Book",
         }
     actions:
-      - { id: close-slide, type: slide.close, at: { mark: close-slide } }
-      - id: draw-q1
-        type: whiteboard.apply
-        at: { mark: draw-q1 }
-        open: true
-        upsertIds: [wb-title, wb-1, wb-t1]
-        drawMs: 1200
-      - id: draw-q2
-        type: whiteboard.apply
-        at: { mark: draw-q2 }
-        upsertIds: [wb-2, wb-t2]
-        drawMs: 900
-      - id: draw-q3
-        type: whiteboard.apply
-        at: { mark: draw-q3 }
-        upsertIds: [wb-3, wb-t3]
-        drawMs: 900
-      - {
-          id: pt-q3,
-          type: whiteboard.point,
-          at: { afterAction: draw-q3 },
-          target: { assetId: wb-t3 },
-        }
+      - { id: wb1-close, type: whiteboard.apply, at: { mark: ad-open }, open: false }
+      - { id: show-s4, type: slide.show, at: { mark: ad-open }, slideId: s4-adler }
+      - { id: pt-s4-1, type: slide.point, at: { mark: ad-l1 }, target: { x: 0.16, y: 0.78 } }
+      - { id: pt-s4-2, type: slide.point, at: { mark: ad-l2 }, target: { x: 0.39, y: 0.68 } }
+      - { id: pt-s4-3, type: slide.point, at: { mark: ad-l3 }, target: { x: 0.62, y: 0.56 } }
+      - { id: pt-s4-4, type: slide.point, at: { mark: ad-l4 }, target: { x: 0.85, y: 0.45 } }
 
-  - id: practice
-    chapter: ၁၅ မိနစ် စာဖတ်အစီအစဉ် လေ့ကျင့်ခန်း
+  - id: active-reading-worked
+    chapter: စာအုပ်တစ်အုပ်ကို လက်တွေ့ Active ဖတ်ပြခြင်း
     narration: >-
-      [[mark:open-nb]] အခု notebook ထဲမှာ ဒီ lesson ရဲ့ အဓိကအချက် သုံးချက်နဲ့ ကိုယ်ပိုင် 1-for-1 Reading Diet
-      ဆွဲဖို့ လေ့ကျင့်ခန်းကို ထည့်သွင်းလိုက်ပါမယ်။ [[mark:type-nb]] မှတ်ထားရမယ့် အချက် သုံးချက်က ပထမ၊
-      သုတက ဦးနှောက်ကို ထက်မြက်စေပြီး ရသက စာနာစိတ်နဲ့ နှလုံးသားကို နူးညံ့စေပါတယ်။ ဒုတိယ၊ စာအုပ်အရေအတွက်
-      မပြိုင်ဘဲ Active Reading နဲ့ မေးခွန်းထုတ်ဖတ်ပါ။ တတိယ၊ တစ်အုပ်ပြီးတိုင်း ကိုယ့်စကားလုံးနဲ့ စာကြောင်း
-      ငါးကြောင်း ပြန်ချုပ်ပါ။ [[mark:sel-ex]] ဒီနေရာမှာ pause လုပ်ပြီး ဒီလအတွက် ကိုယ်ဖတ်မယ့် သုတ တစ်အုပ်နဲ့
-      ရသ တစ်အုပ်ကို ရေးချကြည့်ပါ။ စာများများဖတ်ပြီး အသိပညာတွေ ဝင်လာတဲ့အခါ ကျွန်တော်တို့ ဦးနှောက်က
-      အဲဒီအချက်အလက်တွေကို ဘယ်လိုလှည့်စားတတ်လဲဆိုတာ နောက် lesson 3.2 System 1 နဲ့ System 2 မှာ
-      ဆက်လေ့လာကြပါမယ်။
+      [[mark:aw-open]] သဘောတရား သက်သက် မထားဘဲ၊ စာမျက်နှာ ၃၀၀ ပါတဲ့ စီးပွားရေး ဒါမှမဟုတ် စိတ်ပညာ
+      စာအုပ်အသစ် တစ်အုပ် လက်ထဲ ရောက်လာရင် ဘယ်လို လက်တွေ့ ဖတ်မလဲ တစ်ဆင့်ချင်း လုပ်ပြပါမယ်။
+      [[mark:aw-m1]] စာမျက်နှာ ၁ ကနေ ချက်ချင်း စမဖတ်ပါနဲ့။ ပထမ ၃ မိနစ်မှာ ခေါင်းစဉ်၊ ခေါင်းစဉ်ငယ်၊
+      အမှာစာနဲ့ မာတိကာကို သေချာ ကြည့်ပါ။ မာတိကာဟာ ခရီးသွားမြေပုံနဲ့ တူပါတယ်။ ဒီစာအုပ်မှာ အခန်း ၁၂ ခန်း
+      ရှိရင် ဘယ် ၃ ခန်းက အဓိက နှလုံးသားလဲ ဆိုတာ ကြိုမြင်ရပါတယ်။
+      [[mark:aw-m2]] နောက် ၇ မိနစ်မှာတော့ အဲဒီ အဓိက အခန်း ၂ ခုရဲ့ အစ စာမျက်နှာတွေနဲ့ နောက်ဆုံး
+      အနှစ်ချုပ် အခန်းကို မြန်မြန် လှန်ဖတ်ပါ။ စာအုပ်နောက်က Index မှာ အထပ်ထပ် ပါနေတဲ့ အဓိက ဝေါဟာရတွေကိုလည်း
+      တစ်ချက် ကြည့်လိုက်ပါ။
+      [[mark:aw-m3]] ၁၅ မိနစ် ပြည့်တဲ့အခါ ကိုယ် ဆုံးဖြတ်ချက် ၃ မျိုးထဲက တစ်ခု ချနိုင်ပါပြီ။ တကယ်
+      အနှစ်သာရ မရှိဘဲ ဆွဲဆန့်ထားတဲ့ စာအုပ်ဆိုရင် အားမနာဘဲ ပိတ်ချလိုက်ပါ။ တချို့ အခန်းပဲ အသုံးဝင်ရင်
+      အဲဒီ ၂ ခန်းပဲ ဖတ်ပါ။ တကယ် လေးနက်တဲ့ စာအုပ်ကောင်း ဖြစ်နေမှ အဆင့် ၃ Analytical Reading ကို သွားပါ။
+      [[mark:aw-an1]] Analytical ဖတ်တဲ့အခါ ခဲတံတစ်ချောင်း ကိုင်ထားပြီး စာရေးသူကို မေးခွန်း ၄ ခု
+      အဆက်မပြတ် ပြန်မေးပါ။ ပထမ — ဒီစာအုပ် တစ်အုပ်လုံးက ဘယ်ပြဿနာကြီးကို ဖြေရှင်းဖို့ ကြိုးစားနေတာလဲ။
+      ဒုတိယ — စာရေးသူရဲ့ အဓိက အဆိုတွေက ဘာလဲ၊ ဘာသက်သေတွေနဲ့ ထောက်ပြထားသလဲ။
+      [[mark:aw-an2]] တတိယ — သူပြောတာ တကယ် မှန်ရဲ့လား၊ ဘယ်အခြေအနေမှာ မမှန်နိုင်ဘူးလဲ။ ဒီနေရာမှာ
+      အရေးကြီးတာက စာရေးသူ ပြောတာကို သေချာ နားလည်အောင် အရင်ဖတ်ပြီးမှ သဘောမတူကြောင်း ဝေဖန်ရမှာပါ။
+      စတုတ္ထ — ဒါ မှန်တယ်ဆိုရင် ငါ့အလုပ်နဲ့ ဘဝမှာ ဘာပြောင်းလုပ်ရမလဲ။
+      [[mark:aw-feyn]] အခန်းတစ်ခန်း ပြီးတိုင်း စာအုပ်ကို ခဏ ပိတ်ပြီး၊ Lesson 1.1 မှာ သင်ခဲ့တဲ့
+      Feynman နည်းအတိုင်း ကိုယ်ပိုင်စကားလုံးနဲ့ ဝါကျ ၅ ကြောင်း စာအုပ်နောက်ဆုံး စာမျက်နှာမှာ ချရေးကြည့်ပါ။
+      အဝါရောင် Highlight အကြောင်း ၁၀၀ ဆွဲတာထက် အဲဒီ ၅ ကြောင်းက ဦးနှောက်ထဲမှာ ၁၀ ဆ ပိုမြဲပါတယ်။
+      [[mark:aw-syn]] နောက်ဆုံး Syntopical အဆင့် ဥပမာပါ။ ကိုယ်က ခေါင်းဆောင်မှု အကြောင်း တကယ် တတ်ချင်ရင်
+      စာအုပ်တစ်အုပ်တည်း ဖတ်ပြီး ကျမ်းကိုး မလုပ်ပါနဲ့။ စစ်ဘက်ခေါင်းဆောင်မှု၊ နည်းပညာ Startup ခေါင်းဆောင်မှုနဲ့
+      သမိုင်းဝင် ခေါင်းဆောင်မှု စာအုပ် ၃ အုပ်ကို ယှဉ်ဖတ်ကြည့်ပါ။ သုံးယောက်လုံး တူတဲ့အချက်က အခြေခံနိယာမ
+      ဖြစ်ပြီး၊ ကွဲလွဲတဲ့အချက်တွေကနေ ကိုယ့်မြန်မာ့ လက်တွေ့နဲ့ အသင့်တော်ဆုံး နည်းလမ်းကို ထုတ်ယူနိုင်မှာပါ။
     sources:
       - {
-          title: "Life, Learning & Career Mastery Course Outline — Lesson 3.1",
-          url: "https://github.com/channyeintun/next-editor",
+          title: "Make It Stick — Active Recall & Generation (Brown, Roediger & McDaniel)",
+          url: "https://www.hup.harvard.edu/books/9780674729018",
+        }
+      - {
+          title: "How to Read a Book — Analytical & Syntopical Rules (Adler & Van Doren)",
+          url: "https://en.wikipedia.org/wiki/How_to_Read_a_Book",
         }
     actions:
-      - { id: close-wb, type: whiteboard.apply, at: { mark: open-nb }, open: false }
+      - { id: show-s5a, type: slide.show, at: { mark: aw-open }, slideId: s5-xray }
+      - { id: pt-s5a-1, type: slide.point, at: { mark: aw-m1 }, target: { x: 0.64, y: 0.31 } }
+      - { id: pt-s5a-2, type: slide.point, at: { mark: aw-m2 }, target: { x: 0.64, y: 0.48 } }
+      - { id: pt-s5a-3, type: slide.point, at: { mark: aw-m3 }, target: { x: 0.64, y: 0.68 } }
+      - { id: show-s5b, type: slide.show, at: { mark: aw-an1 }, slideId: s5-analytical }
+      - { id: pt-s5b-1, type: slide.point, at: { mark: aw-an1 }, target: { x: 0.32, y: 0.44 } }
+      - { id: pt-s5b-2, type: slide.point, at: { mark: aw-an2 }, target: { x: 0.32, y: 0.68 } }
+      - { id: pt-s5b-f, type: slide.point, at: { mark: aw-feyn }, target: { x: 0.32, y: 0.80 } }
+      - { id: pt-s5b-s, type: slide.point, at: { mark: aw-syn }, target: { x: 0.77, y: 0.56 } }
+
+  - id: reading-traps
+    chapter: ရှောင်ကြဉ်ရမယ့် စာဖတ်ထောင်ချောက် ၃ ခု
+    narration: >-
+      [[mark:tr-open]] လက်တွေ့မှာ စာဖတ်ဝါသနာ ပါတဲ့ လူငယ်တွေတောင် အလွယ်တကူ ကျသွားတတ်တဲ့ ထောင်ချောက်
+      ၃ ခု ရှိပါတယ်။ ဒါတွေကို ကြိုသိထားရင် အချိန်အများကြီး သက်သာပါမယ်။
+      [[mark:tr-1]] ပထမ ထောင်ချောက်က အုပ်ရေ ပြိုင်ခြင်း Book-Count Ego ပါ။ တစ်နှစ် အုပ် ၅၀ ပြီးရမယ်
+      ဆိုတဲ့ ဂဏန်းကို လိုက်ရင်း စာအုပ်တွေကို မြန်မြန် ပြီးအောင် ကျော်ဖတ်သွားတတ်ကြပါတယ်။ တကယ်တမ်း
+      စာအုပ် ၅ အုပ်ကို နက်နက်ရှိုင်းရှိုင်း ဖတ်ပြီး ဘဝထဲ ထည့်သုံးတာက၊ အုပ် ၅၀ ကို အပေါ်ယံ ဖတ်ပြီး
+      တစ်ခုမှ မမှတ်မိတာထက် ဆယ်ဆမက ပိုတန်ဖိုး ရှိပါတယ်။
+      [[mark:tr-2]] ဒုတိယ ထောင်ချောက်က အဝါရောင် Highlight တားရုံ ထောင်ချောက်ပါ။ စာမျက်နှာတိုင်း
+      အဝါရောင် တားလိုက်တော့ စိတ်ထဲမှာ ငါ အများကြီး လေ့လာပြီးပြီလို့ ထင်မှတ်မှား Illusion of Competence
+      ဖြစ်သွားပါတယ်။ စာအုပ် ပိတ်ပြီး ကိုယ့်ဘာသာ ပြန်မရှင်းပြနိုင်ရင် အဲဒီ အဝါရောင်တွေက စာရွက်ပေါ်မှာပဲ
+      ကျန်ခဲ့တာပါ။
+      [[mark:tr-3]] တတိယ ထောင်ချောက်ကတော့ အစားအသောက် တစ်မျိုးတည်း စားသလို One-Wing Diet ပါ။
+      သုတချည်းပဲ ဖတ်နေရင် လူက ခြောက်ကပ် အေးစက်လာတတ်သလို၊ ဖျော်ဖြေရေးချည်းပဲ ဖတ်နေရင်လည်း
+      လက်တွေ့ဘဝ ပြဿနာတွေ ရှင်းနိုင်တဲ့ တွေးခေါ်ကိရိယာတွေ ပျောက်သွားပါတယ်။ ခန္ဓာကိုယ်အတွက် အသားဓာတ်နဲ့
+      ဗီတာမင် မျှတအောင် စားရသလို၊ ဦးနှောက်အတွက်လည်း သုတနဲ့ ရသ တွဲဖတ်ဖို့ လိုအပ်ပါတယ်။
+    sources:
       - {
-          id: open-nb,
-          type: workspace.openFile,
-          at: { afterAction: close-wb },
-          path: notebook/10-balanced-reading.md,
+          title: "Improving Students' Learning With Effective Learning Techniques (Dunlosky et al., 2013)",
+          url: "https://journals.sagepub.com/doi/10.1177/1529100612453266",
         }
-      - id: type-nb
-        type: editor.type
-        at: { mark: type-nb }
-        target:
-          {
-            file: notebook/10-balanced-reading.md,
-            after: "## My 1-for-1 Reading Diet\n",
-            occurrence: 1,
-          }
-        text: |
+    actions:
+      - { id: show-s6, type: slide.show, at: { mark: tr-open }, slideId: s6-traps }
+      - { id: pt-s6-1, type: slide.point, at: { mark: tr-1 }, target: { x: 0.20, y: 0.54 } }
+      - { id: pt-s6-2, type: slide.point, at: { mark: tr-2 }, target: { x: 0.50, y: 0.54 } }
+      - { id: pt-s6-3, type: slide.point, at: { mark: tr-3 }, target: { x: 0.80, y: 0.54 } }
 
-          ### 3 Key Takeaways
-          1. Balance Suta (logic and models) with Rasa (empathy and human depth).
-          2. Practice Analytical Reading: question the author instead of chasing book counts.
-          3. Write a 5-sentence summary in your own words after every book.
+  - id: reading-quiz
+    chapter: လက်တွေ့ စမ်းသပ် Quiz
+    narration: >-
+      [[mark:q-open]] ကဲ၊ အခု ဘုတ်ပေါ်မှာ လက်တွေ့ Quiz တစ်ခုနဲ့ ကိုယ့်နားလည်မှုကို စစ်ကြည့်ရအောင်ပါ။
+      သင်က စီးပွားရေး စာအုပ်အသစ် စာမျက်နှာ ၃၀၀ ပါ တစ်အုပ် ဝယ်လာတယ်။ ပထမ အခန်း ဖတ်ကြည့်တော့ ရှည်လျားပြီး
+      အရမ်း ပျင်းစရာကောင်းနေတယ်။ ဘယ်လို လုပ်မလဲ။
+      [[mark:q-ab]] ရွေးချယ်စရာ သုံးခုပါ။ က — ပိုက်ဆံပေး ဝယ်ထားတာမို့ အစအဆုံး မပြီးမချင်း အတင်း ဖတ်ပြီး
+      စာမျက်နှာတိုင်း Highlight ဆွဲမယ်။ ခ — စာအုပ်ဖတ်တာ ပျင်းစရာကြီးဆိုပြီး ချက်ချင်း ပိတ်ကာ
+      သုံးမိနစ်စာ ဗီဒီယို အတိုလေးပဲ ကြည့်လိုက်မယ်။
+      [[mark:q-c]] ဂ — ချက်ချင်း အရှုံးမပေးသေးဘဲ၊ ၁၅ မိနစ် Inspectional X-ray စစ်ပြီး မာတိကာနဲ့
+      အဓိကအခန်းတွေကို အရင် ရှာမယ်။ တကယ် တန်တဲ့ အခန်း ၂ ခု ၃ ခု တွေ့မှ မေးခွန်းထုတ် ဖတ်ပြီး၊ မတန်ရင်
+      ရဲရဲ လွှတ်ချလိုက်မယ်။ ခဏ စဉ်းစားကြည့်ပါ။ ဘယ်အဖြေက အထိရောက်ဆုံးလဲ။
+      [[mark:q-ans]] အဖြေမှန်က ဂ ပါ။ က ကို ရွေးရင် စာအုပ်တန်ဖိုး ငါးထောင်လောက် နှမြောမိလို့ ကိုယ့်ဘဝရဲ့
+      တန်ဖိုးကြီးတဲ့ နာရီ ၂၀ ကို အလဟဿ ဖြုန်းပစ်သလို ဖြစ်သွားပါမယ်။ ခ ကို ရွေးရင်တော့ သုံးမိနစ်စာ
+      အနှစ်ချုပ်လေးတွေ ကြည့်ရင်း တကယ့် နက်နဲတဲ့ အကျိုးအကြောင်း ဆက်စပ်မှုကို ဘယ်တော့မှ မမြင်တော့ပါဘူး။
+      ဂ ကို ရွေးလိုက်ခြင်းအားဖြင့် အချိန်ကိုလည်း မဖြုန်းမိသလို၊ တကယ် တန်ဖိုးရှိတဲ့ အခန်းတွေကို
+      နက်နက်ရှိုင်းရှိုင်း ဝါးစားသင်ယူနိုင်မှာ ဖြစ်ပါတယ်။
+    sources:
+      - {
+          title: "How to Read a Book — Inspectional Reading (Adler & Van Doren)",
+          url: "https://en.wikipedia.org/wiki/How_to_Read_a_Book",
+        }
+    actions:
+      - { id: close-s6, type: slide.close, at: { mark: q-open } }
+      - {
+          id: wb2-open,
+          type: whiteboard.apply,
+          at: { mark: q-open },
+          open: true,
+          clear: true,
+          upsertIds: [q-title],
+          drawMs: 800,
+        }
+      - {
+          id: wb2-ab,
+          type: whiteboard.apply,
+          at: { mark: q-ab },
+          upsertIds: [q-a, q-a-t, q-b, q-b-t],
+          drawMs: 1400,
+        }
+      - {
+          id: wb2-c,
+          type: whiteboard.apply,
+          at: { mark: q-c },
+          upsertIds: [q-c, q-c-t],
+          drawMs: 1000,
+        }
+      - {
+          id: wb2-ans,
+          type: whiteboard.apply,
+          at: { mark: q-ans },
+          upsertIds: [q-ok, q-why],
+          drawMs: 1000,
+        }
 
-          ### 15-Minute Reading Diet Setup (Pause & Fill In)
-          - **Next Suta (Non-fiction) book I will read actively:** 
-          - **Next Rasa (Fiction / Memoir / Poetry) book I will pair with it:** 
-          - **My daily 20-minute phone-free reading slot:** 
-          - **5-sentence reflection from the last book I read:** 
-        cadence: line-by-line
+  - id: balanced-diet-practice
+    chapter: 1-for-1 Reading Diet နှင့် လက်တွေ့ လေ့ကျင့်ခန်း
+    narration: >-
+      [[mark:bd-open]] ဒီနေ့ သင်ခန်းစာကို လက်တွေ့ အသုံးချဖို့ အရိုးရှင်းဆုံး စနစ်တစ်ခု ပေးချင်ပါတယ်။
+      အဲဒါကတော့ တစ်အုပ် တွဲ တစ်အုပ် 1-for-1 Balanced Reading Diet ပါ။
+      [[mark:bd-pair]] သုတ စာအုပ် တစ်အုပ် ဖတ်တိုင်း၊ ဘေးမှာ မြန်မာ ဒါမှမဟုတ် နိုင်ငံတကာ ရသဝတ္ထုကောင်း၊
+      ဝတ္ထုတို ဒါမှမဟုတ် အတ္ထုပ္ပတ္တိ စာအုပ် တစ်အုပ်ကို အမြဲ တွဲထားပါ။ မနက်ခင်း ဦးနှောက်ကြည်လင်နေချိန်မှာ
+      သုတ စာအုပ်ကို X-ray နဲ့ Analytical နည်းနဲ့ ဖတ်ပြီး၊ ညအိပ်ရာ မဝင်ခင် ဖုန်းချထားချိန်မှာတော့
+      ရသ စာအုပ်ကို စိတ်အေးလက်အေး ခံစားဖတ်ကြည့်ပါ။
+      [[mark:bd-sum]] အနှစ်ချုပ် ၃ ချက်ကို မှတ်ထားပါ။ ပထမ — သုတက တွေးခေါ်ကိရိယာနဲ့ စနစ် ပေးပြီး၊
+      ရသက စာနာစိတ်နဲ့ လူသားဆန်မှု ပေးပါတယ်။ ဒုတိယ — စာအုပ်အသစ် မစခင် ၁၅ မိနစ် X-ray အရင် စစ်ပြီးမှ
+      တန်တဲ့အခန်းကို မေးခွန်းထုတ် ဖတ်ပါ။ တတိယ — တစ်ခန်း ပြီးတိုင်း ကိုယ်ပိုင်စကားလုံးနဲ့ ဝါကျ ၅ ကြောင်း
+      ပြန်ချုပ်ရေးပါ။
+      [[mark:ex-open]] အခု မှတ်စုထဲက ၁၅ မိနစ် လက်တွေ့ လေ့ကျင့်ခန်းကို ကြည့်ကြည့်ပါ။ ဒီလအတွက်
+      ကိုယ်ဖတ်မယ့် သုတ စာအုပ် ၁ အုပ်နဲ့ ရသ စာအုပ် ၁ အုပ်ကို အခုပဲ ချရေးပြီး တွဲရွေးလိုက်ပါ။
+      [[mark:ex-type]] ပြီးရင် ပထမဆုံး စာအုပ်ကို ၁၅ မိနစ် X-ray စစ်ပြီး၊ ကိုယ် ဖြေရှင်းချင်တဲ့
+      မေးခွန်းတစ်ခုနဲ့ ဝါကျ ၅ ကြောင်း အနှစ်ချုပ် ဇယားလေးကို မှတ်စုထဲမှာ ထည့်ရေးထားလိုက်ပါ။
+      [[mark:bd-bridge]] အခု စာဖတ်ခြင်းကနေ အသိပညာတွေ ဦးနှောက်ထဲ ဝင်လာပြီဆိုတော့ နောက်သင်ခန်းစာ
+      Lesson 11 မှာ ကျွန်တော်တို့ ဦးနှောက်က အဲဒီ အချက်အလက်တွေကို ဘယ်လို ဘက်လိုက် တွေးတတ်သလဲ ဆိုတဲ့
+      System 1 နဲ့ System 2 အကြောင်းကို ဆက်လေ့လာသွားကြမယ် ခင်ဗျာ။
+    sources:
+      - {
+          title: "Life, Learning & Career Mastery — Module 3.1 Practice",
+          url: "https://nexteditor.dev",
+        }
+    actions:
+      - { id: wb2-close, type: whiteboard.apply, at: { mark: bd-open }, open: false }
+      - { id: show-s8, type: slide.show, at: { mark: bd-open }, slideId: s8-diet }
+      - { id: pt-s8-pair, type: slide.point, at: { mark: bd-pair }, target: { x: 0.50, y: 0.45 } }
+      - { id: pt-s8-sum, type: slide.point, at: { mark: bd-sum }, target: { x: 0.50, y: 0.82 } }
+      - { id: close-s8, type: slide.close, at: { mark: ex-open } }
+      - { id: open-notes, type: workspace.openFile, at: { mark: ex-open }, path: notes.md }
       - id: sel-ex
         type: editor.select
-        at: { mark: sel-ex }
+        at: { mark: ex-open }
         target:
-          {
-            file: notebook/10-balanced-reading.md,
-            text: "### 15-Minute Reading Diet Setup (Pause & Fill In)\n- **Next Suta (Non-fiction) book I will read actively:** ",
-            occurrence: 1,
-          }
-      - {
-          id: expect-nb,
-          type: expect.file,
-          at: { afterAction: type-nb },
-          path: notebook/10-balanced-reading.md,
-          contains: "### 15-Minute Reading Diet Setup",
-        }
+          file: notes.md
+          text: "## 3. ၁၅ မိနစ် လက်တွေ့ လေ့ကျင့်ခန်း (1-for-1 Reading Diet)"
+          occurrence: 1
+      - id: type-ex
+        type: editor.type
+        at: { mark: ex-type }
+        target:
+          file: notes.md
+          after: "- တစ်ခန်း ပြီးတိုင်း ကိုယ်ပိုင်စကားလုံးနဲ့ ဝါကျ ၅ ကြောင်း ပြန်ချရေးပါ။\n"
+          occurrence: 1
+        text: "\n## 4. ဒီလအတွက် ကိုယ်ပိုင် Reading Diet မှတ်တမ်း\n- သုတ (Non-Fiction): ________________________________\n- ရသ (Literature): __________________________________\n- ၁၅ မိနစ် X-ray မေးခွန်း: ဒီစာအုပ်ကနေ ဘာပြဿနာ ဖြေရှင်းမလဲ?\n- ဝါကျ ၅ ကြောင်း အနှစ်ချုပ် (ကိုယ်ပိုင်စကားဖြင့်):\n"
+        cadence: line-by-line
 
 checks:
   - { type: timing.p95Ms, max: 300 }
