@@ -1,0 +1,426 @@
+# Life, Learning & Career Mastery — Lesson 2.5 (Burmese)
+# Module 2: Ethics, Mindset & Inner Peace
+# Topic: Choosing Mentors & Environments Wisely
+# Anchor books: Mastery (Robert Greene); Kalama Sutta; Mangala Sutta
+schemaVersion: 1
+
+lesson:
+  slug: life-mastery-09-choosing-mentors
+  title: "Life & Career 09: သင်ယူရာတွင် ဆရာနှင့် ပတ်ဝန်းကျင် ရွေးချယ်တတ်မှု"
+  locale: my-MM
+  workspace:
+    lessonType: javascript
+    name: Life & Career Mastery
+    entryFilePath: notebook/09-choosing-mentors.md
+    sidebarStartsCollapsed: true
+    files:
+      README.md: |
+        # ဘဝ၊ အသိပညာနှင့် အသက်မွေးဝမ်းကျောင်းဆိုင်ရာ လက်တွေ့လမ်းညွှန်
+
+        ## Module 2 — Lesson 2.5
+        - **Lesson 2.5**: သင်ယူရာတွင် ဆရာနှင့် ပတ်ဝန်းကျင် ရွေးချယ်တတ်မှု (`notebook/09-choosing-mentors.md`)
+        - Anchor Texts: *Mastery* (Robert Greene), *Kalama Sutta*, *Mangala Sutta*
+      notebook/09-choosing-mentors.md: |+
+        # Lesson 2.5 — Choosing Mentors & Environments Wisely
+
+        ## Core Principle
+        > "Do not accept a teaching merely out of respect for the teacher — test it in your own experience."
+        > — Kalama Sutta
+
+        ## My Personal Board of Directors
+      package.json: |
+        {
+          "name": "life-career-mastery",
+          "private": true,
+          "version": "1.0.0",
+          "scripts": {
+            "dev": "echo concept lesson: nothing to run"
+          }
+        }
+  slides:
+    - id: prism-1
+      contentType: html
+      name: "Unbundling the Mentor — Prism Illustration"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+        <style>
+          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
+          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+          @keyframes dr{from{stroke-dasharray:1;stroke-dashoffset:1;opacity:.2}to{stroke-dasharray:1;stroke-dashoffset:0;opacity:1}}
+          @keyframes fl{0%{offset-distance:0%;opacity:0}12%{opacity:1}88%{opacity:1}100%{offset-distance:100%;opacity:0}}
+          .in{animation:in .55s ease-out both}
+          .d1{animation-delay:.2s}.d2{animation-delay:.38s}
+          .dr{animation:dr 1s ease-out both}
+          .fl1{opacity:0;offset-path:path('M 140 490 L 620 490 L 960 350');animation:fl 2.8s linear infinite}
+          .fl2{opacity:0;offset-path:path('M 140 490 L 620 490 L 960 640');animation:fl 2.8s linear 1.1s infinite}
+          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+        </style>
+        <defs>
+          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
+          <radialGradient id="g1" cx="0.4" cy="0.54" r="0.55"><stop offset="0" stop-color="#4fd1c5" stop-opacity="0.16"/><stop offset="1" stop-color="#4fd1c5" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="#0b0e14"/>
+        <rect width="1600" height="900" fill="url(#dots)"/>
+        <rect width="1600" height="900" fill="url(#g1)"/>
+        <text x="80" y="84" font-size="22" fill="#4fd1c5" font-weight="700" letter-spacing="0.16em">MODULE 2 · LESSON 2.5 · UNBUNDLING MENTORS</text>
+        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">ဆရာတစ်ယောက်ဆီက ပညာကို ယူပါ — စရိုက်တိုင်းကို မျက်စိမှိတ် မကူးယူပါနဲ့</text>
+        <rect x="85" y="425" width="250" height="130" rx="20" fill="#121824" stroke="#edf2f7" stroke-width="2.5"/>
+        <text x="210" y="482" font-size="27" text-anchor="middle" fill="#edf2f7" font-weight="700">A Real Mentor</text>
+        <text x="210" y="520" font-size="21" text-anchor="middle" fill="#8a94a8">လူသားမို့ အားသာချက်နဲ့</text>
+        <text x="210" y="544" font-size="21" text-anchor="middle" fill="#8a94a8">အားနည်းချက် ရောနေ</text>
+        <line x1="335" y1="490" x2="545" y2="490" stroke="#edf2f7" stroke-width="6" class="dr" pathLength="1"/>
+        <polygon points="620,335 760,600 480,600" fill="#121824" stroke="#4fd1c5" stroke-width="4"/>
+        <polygon points="620,335 760,600 480,600" fill="#4fd1c5" opacity="0.12"/>
+        <text x="620" y="505" font-size="26" text-anchor="middle" fill="#4fd1c5" font-weight="700">Critical</text>
+        <text x="620" y="540" font-size="24" text-anchor="middle" fill="#edf2f7" font-weight="600">Prism</text>
+        <line x1="705" y1="440" x2="950" y2="350" stroke="#68d391" stroke-width="6" class="dr" pathLength="1" style="animation-delay:.25s"/>
+        <line x1="705" y1="540" x2="950" y2="640" stroke="#fc8181" stroke-width="6" stroke-dasharray="10 8" class="dr" pathLength="1" style="animation-delay:.35s"/>
+        <circle r="9" fill="#68d391" class="fl1"/>
+        <circle r="9" fill="#fc8181" class="fl2"/>
+        <g class="in d1">
+          <rect x="960" y="245" width="550" height="205" rx="22" fill="#121824" stroke="#68d391" stroke-width="3"/>
+          <rect x="960" y="245" width="550" height="205" rx="22" fill="#68d391" opacity="0.08"/>
+          <text x="1000" y="305" font-size="28" fill="#68d391" font-weight="700">✓ Adopt: Skill &amp; Craft</text>
+          <text x="1000" y="358" font-size="23" fill="#edf2f7">သူ့ရဲ့ နည်းပညာကျွမ်းကျင်မှု၊ တွေးခေါ်ပုံ၊</text>
+          <text x="1000" y="400" font-size="23" fill="#cbd5e0">ပြဿနာဖြေရှင်းနည်းတွေကို အပြည့်အဝ သင်ယူပါ</text>
+        </g>
+        <g class="in d2">
+          <rect x="960" y="535" width="550" height="205" rx="22" fill="#121824" stroke="#fc8181" stroke-width="2.5"/>
+          <text x="1000" y="595" font-size="28" fill="#fc8181" font-weight="700">✗ Filter Out: Ego &amp; Flaws</text>
+          <text x="1000" y="648" font-size="23" fill="#edf2f7">သူ့ရဲ့ မာန၊ ဒေါသ၊ မရိုးသားမှု ဒါမှမဟုတ်</text>
+          <text x="1000" y="690" font-size="23" fill="#cbd5e0">သူများကို နှိမ့်ချတတ်တဲ့ အကျင့်တွေကို ချန်ထားခဲ့ပါ</text>
+        </g>
+        </svg>
+    - id: radar-1
+      contentType: html
+      name: "False Guru vs True Mentor"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+        <style>
+          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
+          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+          .in{animation:in .55s ease-out both}
+          .d1{animation-delay:.22s}
+          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+        </style>
+        <defs>
+          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
+          <radialGradient id="g1" cx="0.5" cy="0.2" r="0.8"><stop offset="0" stop-color="#f6c453" stop-opacity="0.14"/><stop offset="1" stop-color="#f6c453" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="#0b0e14"/>
+        <rect width="1600" height="900" fill="url(#dots)"/>
+        <rect width="1600" height="900" fill="url(#g1)"/>
+        <text x="80" y="84" font-size="22" fill="#f6c453" font-weight="700" letter-spacing="0.16em">MENTOR DIAGNOSTIC RADAR</text>
+        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">ဆရာအတုနဲ့ ဆရာစစ်ကို ဘယ်လိုခွဲခြားမလဲ</text>
+        <g class="in">
+          <rect x="100" y="235" width="660" height="555" rx="24" fill="#121824" stroke="#fc8181" stroke-width="2.5"/>
+          <rect x="100" y="235" width="660" height="96" rx="24" fill="#fc8181" opacity="0.14"/>
+          <text x="430" y="295" font-size="30" text-anchor="middle" fill="#fc8181" font-weight="700">✗ False Guru Red Flags</text>
+          <text x="145" y="405" font-size="25" fill="#edf2f7">• မေးခွန်းထုတ်တာကို မကြိုက်ဘူး၊ ကိုးကွယ်ခံချင်တယ်</text>
+          <text x="145" y="480" font-size="25" fill="#edf2f7">• ငါပြောတာပဲ အမှန်ဆိုတဲ့ အကြွင်းမဲ့ သေချာမှု ရောင်းတယ်</text>
+          <text x="145" y="555" font-size="25" fill="#edf2f7">• သူ့ရဲ့ အမှားတွေ၊ ကျရှုံးမှုတွေကို ဖုံးကွယ်ထားတယ်</text>
+          <text x="145" y="630" font-size="25" fill="#edf2f7">• တပည့်ကို သူ့အပေါ် အမြဲမှီခိုနေအောင် ဆွဲထားတယ်</text>
+          <text x="145" y="715" font-size="23" fill="#fc8181" font-weight="600">လက်တွေ့ရလဒ်ထက် Hype နဲ့ ခံစားချက်ပဲ ရောင်းတယ်</text>
+        </g>
+        <g class="in d1">
+          <rect x="840" y="235" width="660" height="555" rx="24" fill="#121824" stroke="#68d391" stroke-width="3"/>
+          <rect x="840" y="235" width="660" height="96" rx="24" fill="#68d391" opacity="0.14"/>
+          <text x="1170" y="295" font-size="30" text-anchor="middle" fill="#68d391" font-weight="700">✓ True Mentor Green Flags</text>
+          <text x="885" y="405" font-size="25" fill="#edf2f7">• ဘာတွေးရမလဲထက် ဘယ်လိုတွေးရမလဲ သင်ပေးတယ်</text>
+          <text x="885" y="480" font-size="25" fill="#edf2f7">• မေးခွန်းထုတ်တာ၊ စိန်ခေါ်ဆွေးနွေးတာကို ကြိုဆိုတယ်</text>
+          <text x="885" y="555" font-size="25" fill="#edf2f7">• ကိုယ်တိုင် မသိသေးတာနဲ့ အမှားတွေကို ပွင့်ပွင့်လင်းလင်း ဝန်ခံ</text>
+          <text x="885" y="630" font-size="25" fill="#edf2f7">• တပည့်ကို ကိုယ့်ခြေထောက်ပေါ် ရပ်နိုင်အောင် လွှတ်ပေး</text>
+          <text x="885" y="715" font-size="23" fill="#68d391" font-weight="600">ပြောစကားနဲ့ လုပ်ရပ် တစ်ထပ်တည်း ကျတယ်</text>
+        </g>
+        </svg>
+    - id: board-1
+      contentType: html
+      name: "Personal Board of Directors"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+        <style>
+          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
+          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+          @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+          .in{animation:in .55s ease-out both}
+          .d1{animation-delay:.18s}.d2{animation-delay:.35s}
+          .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.6s ease-in-out infinite}
+          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+        </style>
+        <defs>
+          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
+          <radialGradient id="g1" cx="0.5" cy="0.54" r="0.55"><stop offset="0" stop-color="#b794f6" stop-opacity="0.16"/><stop offset="1" stop-color="#b794f6" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="#0b0e14"/>
+        <rect width="1600" height="900" fill="url(#dots)"/>
+        <rect width="1600" height="900" fill="url(#g1)"/>
+        <text x="80" y="84" font-size="22" fill="#b794f6" font-weight="700" letter-spacing="0.16em">ENVIRONMENT &amp; PERSONAL BOARD</text>
+        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">အသေဝနာ စ ဗာလာနံ — ကိုယ့်ပတ်ဝန်းကျင်က ကိုယ့်အနာဂတ်</text>
+        <line x1="800" y1="530" x2="360" y2="360" stroke="#4fd1c5" stroke-width="3" stroke-dasharray="8 6"/>
+        <line x1="800" y1="530" x2="1240" y2="360" stroke="#f6c453" stroke-width="3" stroke-dasharray="8 6"/>
+        <line x1="800" y1="530" x2="360" y2="710" stroke="#68d391" stroke-width="3" stroke-dasharray="8 6"/>
+        <line x1="800" y1="530" x2="1240" y2="710" stroke="#b794f6" stroke-width="3" stroke-dasharray="8 6"/>
+        <circle cx="800" cy="530" r="95" fill="#121824" stroke="#edf2f7" stroke-width="3.5" class="pulse"/>
+        <text x="800" y="525" font-size="28" text-anchor="middle" fill="#edf2f7" font-weight="700">YOU</text>
+        <text x="800" y="560" font-size="20" text-anchor="middle" fill="#8a94a8">Average of 5</text>
+        <g class="in">
+          <rect x="110" y="275" width="470" height="150" rx="20" fill="#121824" stroke="#4fd1c5" stroke-width="2.5"/>
+          <text x="145" y="330" font-size="26" fill="#4fd1c5" font-weight="700">1. Craft Mentor (ပညာဆရာ)</text>
+          <text x="145" y="378" font-size="22" fill="#cbd5e0">ကိုယ့်နယ်ပယ်မှာ လက်တွေ့ ထိပ်တန်းလုပ်နေသူ</text>
+        </g>
+        <g class="in d1">
+          <rect x="1020" y="275" width="470" height="150" rx="20" fill="#121824" stroke="#f6c453" stroke-width="2.5"/>
+          <text x="1055" y="330" font-size="26" fill="#f6c453" font-weight="700">2. Character Mentor (စိတ်ဓာတ်ဆရာ)</text>
+          <text x="1055" y="378" font-size="22" fill="#cbd5e0">ကိုယ်ကျင့်တရားနဲ့ ဘဝနေထိုင်မှု စံပြဖြစ်သူ</text>
+        </g>
+        <g class="in d1">
+          <rect x="110" y="635" width="470" height="150" rx="20" fill="#121824" stroke="#68d391" stroke-width="2.5"/>
+          <text x="145" y="690" font-size="26" fill="#68d391" font-weight="700">3. Peer Builders (အတူတိုးတက်ဖော်)</text>
+          <text x="145" y="738" font-size="22" fill="#cbd5e0">အတင်းအဖျင်းမပြောဘဲ အတူဖန်တီးနေတဲ့ မိတ်ဆွေများ</text>
+        </g>
+        <g class="in d2">
+          <rect x="1020" y="635" width="470" height="150" rx="20" fill="#121824" stroke="#b794f6" stroke-width="2.5"/>
+          <text x="1055" y="690" font-size="26" fill="#b794f6" font-weight="700">4. Mentors in Books (စာအုပ်ထဲက ဆရာ)</text>
+          <text x="1055" y="738" font-size="22" fill="#cbd5e0">သမိုင်းတစ်လျှောက် အတော်ဆုံး ပညာရှင်တွေရဲ့ စာအုပ်များ</text>
+        </g>
+        </svg>
+  whiteboardAssets:
+    - id: wb-title
+      kind: text
+      x: 270
+      y: 165
+      width: 780
+      height: 48
+      text: "Kalama Sutta Verification Rule"
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: wb-1
+      kind: rectangle
+      x: 280
+      y: 255
+      width: 790
+      height: 85
+      rounded: true
+      strokeColor: "#1971c2"
+    - id: wb-t1
+      kind: text
+      x: 300
+      y: 279
+      width: 750
+      height: 40
+      text: "1. Respect the teacher, not blindly"
+      fontSize: 28
+      strokeColor: "#1971c2"
+      align: center
+    - id: wb-2
+      kind: rectangle
+      x: 280
+      y: 370
+      width: 790
+      height: 85
+      rounded: true
+      strokeColor: "#f08c00"
+    - id: wb-t2
+      kind: text
+      x: 300
+      y: 394
+      width: 750
+      height: 40
+      text: "2. Test every claim in real life"
+      fontSize: 28
+      strokeColor: "#f08c00"
+      align: center
+    - id: wb-3
+      kind: rectangle
+      x: 280
+      y: 485
+      width: 790
+      height: 85
+      rounded: true
+      strokeColor: "#2f9e44"
+    - id: wb-t3
+      kind: text
+      x: 300
+      y: 509
+      width: 750
+      height: 40
+      text: "3. Keep what works; drop what harms"
+      fontSize: 28
+      strokeColor: "#2f9e44"
+      align: center
+
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 205
+
+runtime:
+  kind: webcontainer
+  adapterVersion: 1
+  defaultMode: live
+  initCommand: ""
+  runCommand: pnpm dev
+  environment: {}
+
+scenes:
+  - id: prism
+    chapter: ဆရာတစ်ယောက်ဆီက ပညာနှင့် စရိုက်ကို ခွဲယူတတ်ခြင်း
+    narration: >-
+      [[mark:show-prism]] ပြီးခဲ့တဲ့ lesson မှာ ကိုယ့်အာရုံကို ကာကွယ်နည်း လေ့လာခဲ့ပါပြီ။ အခု Module 2 ရဲ့
+      နောက်ဆုံးအပိုင်းအနေနဲ့ ကိုယ့်အာရုံကို ဘယ်သူ့စကား၊ ဘယ်လိုပတ်ဝန်းကျင်မှာ အပ်နှံသင့်လဲဆိုတာ
+      ဆွေးနွေးကြပါမယ်။ လူတော်တော်များများက ဆရာတစ်ယောက်ကို လေးစားမိရင် သူပြောသမျှ၊ လုပ်သမျှ အကုန်
+      မျက်စိမှိတ် ကူးယူတတ်ကြပါတယ်။ [[mark:pt-adopt]] ဒါပေမဲ့ ဘယ်ဆရာမှ ပြီးပြည့်စုံတဲ့ လူသား မဟုတ်ပါဘူး။
+      Critical Prism လို ခွဲခြားစစ်ထုတ်တတ်ဖို့ လိုပါတယ်။ သူ့ရဲ့ ပညာရပ်ကျွမ်းကျင်မှု၊ ပြဿနာဖြေရှင်းနည်းတွေကို
+      အပြည့်အဝ သင်ယူပါ။ [[mark:pt-filter]] တစ်ချိန်တည်းမှာ သူ့မှာ ရှိနေနိုင်တဲ့ မာန၊ ဒေါသ၊ မရိုးသားမှုလို
+      ကိုယ်ကျင့်တရား အားနည်းချက်တွေကိုတော့ ပြတ်ပြတ်သားသား စစ်ထုတ်ချန်ထားခဲ့ပါ။
+    sources:
+      - {
+          title: "Robert Greene — Mastery: Submit to Reality & Choose the Right Mentor",
+          url: "https://powerseductionandwar.com/books/",
+        }
+    actions:
+      - { id: show-prism, type: slide.show, at: { mark: show-prism }, slideId: prism-1 }
+      - { id: pt-adopt, type: slide.point, at: { mark: pt-adopt }, target: { x: 0.77, y: 0.42 } }
+      - { id: pt-filter, type: slide.point, at: { mark: pt-filter }, target: { x: 0.77, y: 0.78 } }
+
+  - id: radar
+    chapter: ဆရာအတုနှင့် ဆရာစစ် ခွဲခြားနည်း
+    narration: >-
+      [[mark:show-radar]] ဒီနေ့ခေတ် social media ပေါ်မှာ ကိုယ့်ကိုယ်ကိုယ် guru လို့ ခေါ်နေသူတွေ အများကြီး
+      ရှိပါတယ်။ ဆရာအတုနဲ့ ဆရာစစ်ကို ခွဲခြားဖို့ အချက်တွေကို ယှဉ်ကြည့်ရအောင်။ [[mark:pt-red]]
+      ဆရာအတုတွေဟာ မေးခွန်းထုတ်တာကို မကြိုက်ဘဲ ကိုးကွယ်ခံချင်ကြပါတယ်။ အမှားတွေကို ဖုံးကွယ်ထားပြီး
+      တပည့်ကို သူတို့အပေါ် အမြဲမှီခိုနေအောင် ဆွဲထားတတ်ပါတယ်။ [[mark:pt-green]] ဆရာစစ်တွေကတော့
+      ဘာတွေးရမလဲဆိုတာထက် ဘယ်လိုတွေးရမလဲဆိုတာ သင်ပေးပါတယ်။ မေးခွန်းထုတ်တာကို ကြိုဆိုပြီး ကိုယ့်အမှားကို
+      ပွင့်ပွင့်လင်းလင်း ဝန်ခံကာ တပည့်ကို ကိုယ့်ခြေထောက်ပေါ် ရပ်နိုင်အောင် လွှတ်ပေးတတ်ကြပါတယ်။
+    sources:
+      - {
+          title: "Kalama Sutta (AN 3.65) — Criterion for Testing Teachings",
+          url: "https://suttacentral.net/an3.65/en/sujato",
+        }
+    actions:
+      - { id: show-radar, type: slide.show, at: { mark: show-radar }, slideId: radar-1 }
+      - { id: pt-red, type: slide.point, at: { mark: pt-red }, target: { x: 0.27, y: 0.36 } }
+      - { id: pt-green, type: slide.point, at: { mark: pt-green }, target: { x: 0.73, y: 0.36 } }
+
+  - id: board
+    chapter: မင်္ဂလသုတ် ပတ်ဝန်းကျင်နှင့် Personal Board of Directors
+    narration: >-
+      [[mark:show-board]] မင်္ဂလသုတ်ရဲ့ ပထမဆုံး မင်္ဂလာတရားက လူမိုက်ကို မပေါင်းဘဲ ပညာရှိကို ပေါင်းသင်းခြင်း
+      ဖြစ်ပါတယ်။ Jim Rohn ပြောသလို ကျွန်တော်တို့ဟာ အချိန်အများဆုံး အတူနေတဲ့ လူငါးယောက်ရဲ့ ပျမ်းမျှ
+      ဖြစ်လာတတ်ပါတယ်။ [[mark:pt-craft]] ဒါကြောင့် ကိုယ့်ဘဝအတွက် ဆရာတစ်ယောက်တည်း အားမကိုးဘဲ Personal
+      Board of Directors လေးနေရာ တည်ဆောက်ထားပါ။ ပညာသင်ဖို့ Craft Mentor၊ ကိုယ်ကျင့်တရား စံပြဖြစ်တဲ့
+      Character Mentor၊ [[mark:pt-books]] အတူတိုးတက်နေတဲ့ Peer Builders တွေနဲ့ ကိုယ့်အနားမှာ ဆရာကောင်း
+      မရှိသေးရင်တောင် ကမ္ဘာ့အတော်ဆုံး ပညာရှင်တွေ ရေးခဲ့တဲ့ စာအုပ်တွေထဲက Mentors in Books တွေကို
+      နေ့စဉ် မှီဝဲနိုင်ပါတယ်။
+    sources:
+      - {
+          title: "Mangala Sutta (Kp 5) — Wise Association",
+          url: "https://suttacentral.net/kp5/en/sujato",
+        }
+    actions:
+      - { id: show-board, type: slide.show, at: { mark: show-board }, slideId: board-1 }
+      - { id: pt-craft, type: slide.point, at: { mark: pt-craft }, target: { x: 0.21, y: 0.42 } }
+      - { id: pt-books, type: slide.point, at: { mark: pt-books }, target: { x: 0.78, y: 0.82 } }
+
+  - id: kalama
+    chapter: ကာလာမသုတ် စိစစ်ရေး စည်းမျဉ်း
+    narration: >-
+      [[mark:close-slide]] ဘယ်ဆရာ၊ ဘယ်စာအုပ်၊ ဘယ်ဗီဒီယိုကိုမဆို နားထောင်တဲ့အခါ whiteboard ပေါ်က
+      ကာလာမသုတ် စိစစ်ရေး စည်းမျဉ်း သုံးချက်ကို သုံးပါ။ [[mark:draw-k1]] ပထမ၊ ဆရာကို လေးစားပါ၊
+      ဒါပေမဲ့ မျက်စိမှိတ် မယုံပါနဲ့။ [[mark:draw-k2]] ဒုတိယ၊ သင်ကြားချက်တိုင်းကို ကိုယ်တိုင်
+      လက်တွေ့ဘဝထဲမှာ စမ်းသပ်စစ်ဆေးပါ။ [[mark:draw-k3]] တတိယ၊ တကယ်အကျိုးရှိပြီး လက်တွေ့အလုပ်ဖြစ်တာကို
+      ယူပါ၊ ထိခိုက်စေတာကို ရဲရဲစွန့်လွှတ်ပါ။
+    sources:
+      - {
+          title: "Kalama Sutta (AN 3.65) — Freedom of Inquiry",
+          url: "https://suttacentral.net/an3.65/en/sujato",
+        }
+    actions:
+      - { id: close-slide, type: slide.close, at: { mark: close-slide } }
+      - id: draw-k1
+        type: whiteboard.apply
+        at: { mark: draw-k1 }
+        open: true
+        upsertIds: [wb-title, wb-1, wb-t1]
+        drawMs: 1200
+      - id: draw-k2
+        type: whiteboard.apply
+        at: { mark: draw-k2 }
+        upsertIds: [wb-2, wb-t2]
+        drawMs: 900
+      - id: draw-k3
+        type: whiteboard.apply
+        at: { mark: draw-k3 }
+        upsertIds: [wb-3, wb-t3]
+        drawMs: 900
+      - {
+          id: pt-k3,
+          type: whiteboard.point,
+          at: { afterAction: draw-k3 },
+          target: { assetId: wb-t3 },
+        }
+
+  - id: practice
+    chapter: ၁၅ မိနစ် Personal Board နှင့် Module 3 အကူးအပြောင်း
+    narration: >-
+      [[mark:open-nb]] အခု notebook ထဲမှာ Module 2 ရဲ့ နောက်ဆုံးအနှစ်ချုပ်နဲ့ Personal Board of Directors
+      ရေးဆွဲဖို့ ၁၅ မိနစ် လေ့ကျင့်ခန်းကို ထည့်သွင်းလိုက်ပါမယ်။ [[mark:type-nb]] မှတ်ထားရမယ့် အချက် သုံးချက်က
+      ပထမ၊ ဆရာတစ်ယောက်ဆီက ပညာနဲ့ စရိုက်ကို ခွဲခြားယူတတ်ပါစေ။ ဒုတိယ၊ မေးခွန်းထုတ်ခွင့်ပေးပြီး လွတ်လပ်စွာ
+      တွေးတတ်အောင် သင်ပေးတဲ့ ဆရာစစ်ကို ရွေးပါ။ တတိယ၊ လက်တွေ့ဘဝမှာ ဆရာကောင်း ရှားရင်တောင် စာအုပ်တွေထဲက
+      အတော်ဆုံး ဆရာတွေကို ပေါင်းသင်းပါ။ [[mark:sel-ex]] ဒီနေရာမှာ pause လုပ်ပြီး ကိုယ့်ရဲ့ Personal Board
+      နေရာ လေးခုအတွက် နာမည်တွေနဲ့ စာအုပ်တွေကို ရေးချကြည့်ပါ။ အခု Module 2 မှာ ကိုယ်ကျင့်တရားနဲ့
+      အတွင်းစိတ်တည်ငြိမ်မှု ကျောက်ဆူးချပြီးပါပြီ။ နောက် Module 3 Lesson 3.1 မှာတော့ ဦးနှောက်နဲ့ တွေးခေါ်မှုကို
+      အဆင့်မြှင့်ပေးမယ့် သုတနဲ့ ရသ မျှတစွာ စာဖတ်ခြင်းအကြောင်း စတင်လေ့လာသွားကြပါမယ်။
+    sources:
+      - {
+          title: "Life, Learning & Career Mastery Course Outline — Lesson 2.5",
+          url: "https://github.com/channyeintun/next-editor",
+        }
+    actions:
+      - { id: close-wb, type: whiteboard.apply, at: { mark: open-nb }, open: false }
+      - {
+          id: open-nb,
+          type: workspace.openFile,
+          at: { afterAction: close-wb },
+          path: notebook/09-choosing-mentors.md,
+        }
+      - id: type-nb
+        type: editor.type
+        at: { mark: type-nb }
+        target:
+          {
+            file: notebook/09-choosing-mentors.md,
+            after: "## My Personal Board of Directors\n",
+            occurrence: 1,
+          }
+        text: |
+
+          ### 3 Key Takeaways
+          1. Unbundle mentors: adopt their verified craft, filter out ego or ethical flaws.
+          2. True mentors welcome questions and teach you how to think independently.
+          3. Build a 4-seat Personal Board including peers and great authors in books.
+
+          ### 15-Minute Mentor & Environment Audit (Pause & Fill In)
+          - **Craft Mentor (alive or via work):** 
+          - **Character Mentor (whose values I admire):** 
+          - **Peer Builders I want to spend more time with:** 
+          - **One draining or cynical influence I will step back from:** 
+        cadence: line-by-line
+      - id: sel-ex
+        type: editor.select
+        at: { mark: sel-ex }
+        target:
+          {
+            file: notebook/09-choosing-mentors.md,
+            text: "### 15-Minute Mentor & Environment Audit (Pause & Fill In)\n- **Craft Mentor (alive or via work):** ",
+            occurrence: 1,
+          }
+      - {
+          id: expect-nb,
+          type: expect.file,
+          at: { afterAction: type-nb },
+          path: notebook/09-choosing-mentors.md,
+          contains: "### 15-Minute Mentor & Environment Audit",
+        }
+
+checks:
+  - { type: timing.p95Ms, max: 300 }

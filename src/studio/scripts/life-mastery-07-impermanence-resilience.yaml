@@ -1,0 +1,454 @@
+# Life, Learning & Career Mastery — Lesson 2.3 (Burmese)
+# Module 2: Ethics, Mindset & Inner Peace
+# Topic: Impermanence (အနိစ္စ), Lokadhamma & Resilience
+# Anchor books: Meditations; Enchiridion; Man's Search for Meaning; The Obstacle Is the Way
+schemaVersion: 1
+
+lesson:
+  slug: life-mastery-07-impermanence-resilience
+  title: "Life & Career 07: မမြဲခြင်းတရားနှင့် စိတ်ဖိစီးမှုကို ကျော်လွှားခြင်း"
+  locale: my-MM
+  workspace:
+    lessonType: javascript
+    name: Life & Career Mastery
+    entryFilePath: notebook/07-impermanence-resilience.md
+    sidebarStartsCollapsed: true
+    files:
+      README.md: |
+        # ဘဝ၊ အသိပညာနှင့် အသက်မွေးဝမ်းကျောင်းဆိုင်ရာ လက်တွေ့လမ်းညွှန်
+
+        ## Module 2 — Lesson 2.3
+        - **Lesson 2.3**: မမြဲခြင်းတရားနှင့် စိတ်ဖိစီးမှုကို ကျော်လွှားခြင်း (`notebook/07-impermanence-resilience.md`)
+        - Anchor Books: *Meditations*, *Enchiridion*, *Man's Search for Meaning*, *The Obstacle Is the Way*
+      notebook/07-impermanence-resilience.md: |+
+        # Lesson 2.3 — Impermanence, Lokadhamma & Stoic Resilience
+
+        ## Core Principle
+        > "You have power over your mind — not outside events. Realize this, and you will find strength."
+        > — Marcus Aurelius
+
+        ## My Dichotomy of Control Sheet
+      package.json: |
+        {
+          "name": "life-career-mastery",
+          "private": true,
+          "version": "1.0.0",
+          "scripts": {
+            "dev": "echo concept lesson: nothing to run"
+          }
+        }
+  slides:
+    - id: wave-1
+      contentType: html
+      name: "The 8 Worldly Winds — လောကဓံတရား ၈ ပါး"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+        <style>
+          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
+          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+          @keyframes dr{from{stroke-dasharray:1;stroke-dashoffset:1;opacity:.2}to{stroke-dasharray:1;stroke-dashoffset:0;opacity:1}}
+          @keyframes fl{0%{offset-distance:0%;opacity:0}10%{opacity:1}90%{opacity:1}100%{offset-distance:100%;opacity:0}}
+          .in{animation:in .55s ease-out both}
+          .d1{animation-delay:.22s}
+          .dr{animation:dr 1.2s ease-out both}
+          .fl{opacity:0;offset-path:path('M 120 480 C 260 270, 380 270, 480 480 C 580 690, 700 690, 800 480 C 900 270, 1020 270, 1120 480 C 1220 690, 1340 690, 1480 480');animation:fl 4.2s linear infinite}
+          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+        </style>
+        <defs>
+          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
+          <radialGradient id="g1" cx="0.5" cy="0.5" r="0.65"><stop offset="0" stop-color="#4fd1c5" stop-opacity="0.14"/><stop offset="1" stop-color="#4fd1c5" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="#0b0e14"/>
+        <rect width="1600" height="900" fill="url(#dots)"/>
+        <rect width="1600" height="900" fill="url(#g1)"/>
+        <text x="80" y="84" font-size="22" fill="#4fd1c5" font-weight="700" letter-spacing="0.16em">MODULE 2 · LESSON 2.3 · ANICCA &amp; LOKADHAMMA</text>
+        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">လောကဓံတရား ၈ ပါး — အတက်ရှိသလို အကျလည်း အမြဲရှိတယ်</text>
+        <line x1="110" y1="480" x2="1490" y2="480" stroke="#f6c453" stroke-width="3" stroke-dasharray="10 8"/>
+        <text x="1480" y="462" font-size="22" text-anchor="end" fill="#f6c453" font-weight="700">Equanimity Baseline (ဥပေက္ခာ တည်ငြိမ်မှု)</text>
+        <path d="M120 480 C 260 270, 380 270, 480 480 C 580 690, 700 690, 800 480 C 900 270, 1020 270, 1120 480 C 1220 690, 1340 690, 1480 480" fill="none" stroke="#4fd1c5" stroke-width="5" class="dr" pathLength="1"/>
+        <circle r="11" fill="#f6c453" class="fl"/>
+        <g class="in">
+          <rect x="195" y="218" width="230" height="84" rx="16" fill="#121824" stroke="#68d391" stroke-width="2.5"/>
+          <text x="310" y="255" font-size="24" text-anchor="middle" fill="#68d391" font-weight="700">လာဘ်ရခြင်း / ချီးမွမ်းခံရ</text>
+          <text x="310" y="286" font-size="20" text-anchor="middle" fill="#8a94a8">Gain · Praise</text>
+          <rect x="835" y="218" width="230" height="84" rx="16" fill="#121824" stroke="#68d391" stroke-width="2.5"/>
+          <text x="950" y="255" font-size="24" text-anchor="middle" fill="#68d391" font-weight="700">ကျော်ကြား / ချမ်းသာ</text>
+          <text x="950" y="286" font-size="20" text-anchor="middle" fill="#8a94a8">Fame · Pleasure</text>
+        </g>
+        <g class="in d1">
+          <rect x="515" y="675" width="245" height="84" rx="16" fill="#121824" stroke="#fc8181" stroke-width="2.5"/>
+          <text x="637" y="712" font-size="24" text-anchor="middle" fill="#fc8181" font-weight="700">ဆုံးရှုံး / ကဲ့ရဲ့ခံရ</text>
+          <text x="637" y="743" font-size="20" text-anchor="middle" fill="#8a94a8">Loss · Blame</text>
+          <rect x="1155" y="675" width="245" height="84" rx="16" fill="#121824" stroke="#fc8181" stroke-width="2.5"/>
+          <text x="1277" y="712" font-size="24" text-anchor="middle" fill="#fc8181" font-weight="700">မထင်ရှား / ဆင်းရဲ</text>
+          <text x="1277" y="743" font-size="20" text-anchor="middle" fill="#8a94a8">Obscurity · Pain</text>
+        </g>
+        </svg>
+    - id: control-1
+      contentType: html
+      name: "Stoic Dichotomy of Control"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+        <style>
+          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
+          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+          @keyframes pulse{0%,100%{transform:scale(1);opacity:.75}50%{transform:scale(1.05);opacity:1}}
+          .in{animation:in .55s ease-out both}
+          .d1{animation-delay:.22s}
+          .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.6s ease-in-out infinite}
+          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+        </style>
+        <defs>
+          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
+          <radialGradient id="g1" cx="0.3" cy="0.54" r="0.5"><stop offset="0" stop-color="#68d391" stop-opacity="0.16"/><stop offset="1" stop-color="#68d391" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="#0b0e14"/>
+        <rect width="1600" height="900" fill="url(#dots)"/>
+        <rect width="1600" height="900" fill="url(#g1)"/>
+        <text x="80" y="84" font-size="22" fill="#68d391" font-weight="700" letter-spacing="0.16em">STOICISM · EPICTETUS &amp; MARCUS AURELIUS</text>
+        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">စိတ်ဖိစီးမှု လျှော့ချဖို့ ထိန်းချုပ်နိုင်တာနဲ့ မထိန်းချုပ်နိုင်တာ ခွဲပါ</text>
+        <circle cx="460" cy="530" r="275" fill="#121824" stroke="#fc8181" stroke-width="3" stroke-dasharray="12 8"/>
+        <text x="460" y="315" font-size="25" text-anchor="middle" fill="#fc8181" font-weight="700">Outside My Control</text>
+        <text x="460" y="352" font-size="21" text-anchor="middle" fill="#8a94a8">စီးပွားရေး · သူများအမြင် · အတိတ်</text>
+        <circle cx="460" cy="560" r="155" fill="#68d391" opacity="0.16" class="pulse"/>
+        <circle cx="460" cy="560" r="155" fill="none" stroke="#68d391" stroke-width="4"/>
+        <text x="460" y="542" font-size="28" text-anchor="middle" fill="#68d391" font-weight="700">In My Control</text>
+        <text x="460" y="582" font-size="22" text-anchor="middle" fill="#edf2f7">ကြိုးစားမှု · သဘောထား</text>
+        <text x="460" y="618" font-size="22" text-anchor="middle" fill="#edf2f7">တုံ့ပြန်မှု · ကိုယ်ကျင့်တရား</text>
+        <g class="in">
+          <rect x="820" y="255" width="700" height="235" rx="22" fill="#121824" stroke="#68d391" stroke-width="2.5"/>
+          <text x="860" y="315" font-size="28" fill="#68d391" font-weight="700">100% Energy → Inner Circle</text>
+          <text x="860" y="368" font-size="23" fill="#edf2f7">အလုပ်ပြုတ်တာ၊ ဈေးကွက်ကျတာကို မထိန်းနိုင်ပေမဲ့</text>
+          <text x="860" y="410" font-size="23" fill="#cbd5e0">နေ့စဉ် စွမ်းရည်တင်တာ၊ ပြင်ဆင်တာနဲ့ တုံ့ပြန်ပုံကို</text>
+          <text x="860" y="452" font-size="23" fill="#68d391" font-weight="600">ကိုယ်တိုင် ၁၀၀% အပြည့်အဝ ထိန်းချုပ်နိုင်တယ်</text>
+        </g>
+        <g class="in d1">
+          <rect x="820" y="530" width="700" height="235" rx="22" fill="#121824" stroke="#f6c453" stroke-width="2.5"/>
+          <text x="860" y="590" font-size="28" fill="#f6c453" font-weight="700">Viktor Frankl &amp; Amor Fati</text>
+          <text x="860" y="642" font-size="23" fill="#edf2f7">ဖြစ်ရပ်ကို မပြောင်းနိုင်ရင် အဓိပ္ပာယ်ဖွင့်ပုံကို ပြောင်းပါ</text>
+          <text x="860" y="684" font-size="23" fill="#cbd5e0">ဒီအခက်အခဲက ငါ့ကို ဘယ်စွမ်းရည် ပိုခိုင်မာစေမလဲ</text>
+          <text x="860" y="726" font-size="23" fill="#f6c453" font-weight="600">အတားအဆီးကိုယ်တိုင်က ရှေ့ဆက်ရမယ့် လမ်းဖြစ်လာ</text>
+        </g>
+        </svg>
+    - id: resilience-1
+      contentType: html
+      name: "Fragile vs Resilient vs Antifragile"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+        <style>
+          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
+          @keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+          .in{animation:in .55s ease-out both}
+          .d1{animation-delay:.18s}.d2{animation-delay:.36s}
+          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+        </style>
+        <defs>
+          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
+          <radialGradient id="g1" cx="0.8" cy="0.3" r="0.7"><stop offset="0" stop-color="#f6c453" stop-opacity="0.15"/><stop offset="1" stop-color="#f6c453" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="#0b0e14"/>
+        <rect width="1600" height="900" fill="url(#dots)"/>
+        <rect width="1600" height="900" fill="url(#g1)"/>
+        <text x="80" y="84" font-size="22" fill="#f6c453" font-weight="700" letter-spacing="0.16em">RESILIENCE &amp; REALISTIC OPTIMISM</text>
+        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">လေမုန်တိုင်းတိုက်တဲ့အခါ တုံ့ပြန်ပုံ ၃ မျိုး</text>
+        <g class="in">
+          <rect x="90" y="250" width="440" height="500" rx="24" fill="#121824" stroke="#fc8181" stroke-width="2.5"/>
+          <text x="310" y="325" font-size="30" text-anchor="middle" fill="#fc8181" font-weight="700">1. Fragile (ဖန်ခွက်)</text>
+          <text x="310" y="370" font-size="22" text-anchor="middle" fill="#8a94a8">မြဲနေရမယ်လို့ စွဲလမ်းခြင်း</text>
+          <text x="130" y="460" font-size="23" fill="#cbd5e0">အောင်မြင်မှုကို အမြဲတည်မယ်ထင်</text>
+          <text x="130" y="505" font-size="23" fill="#cbd5e0">ဆုံးရှုံးမှုကြုံတာနဲ့ ကွဲအက်ပြိုလဲ</text>
+          <text x="130" y="610" font-size="22" fill="#fc8181">အပြောင်းအလဲတိုင်းက ခြိမ်းခြောက်မှု</text>
+        </g>
+        <g class="in d1">
+          <rect x="580" y="250" width="440" height="500" rx="24" fill="#121824" stroke="#4fd1c5" stroke-width="2.5"/>
+          <text x="800" y="325" font-size="30" text-anchor="middle" fill="#4fd1c5" font-weight="700">2. Resilient (ရာဘာဘောလုံး)</text>
+          <text x="800" y="370" font-size="22" text-anchor="middle" fill="#8a94a8">မမြဲခြင်းကို နားလည်လက်ခံခြင်း</text>
+          <text x="620" y="460" font-size="23" fill="#cbd5e0">ဒါလည်း တစ်နေ့ ပြီးသွားမှာပဲလို့</text>
+          <text x="620" y="505" font-size="23" fill="#cbd5e0">အနိစ္စသဘောနဲ့ ခံနိုင်ရည်ရှိတယ်</text>
+          <text x="620" y="610" font-size="22" fill="#4fd1c5">လဲကျပေမဲ့ မူလအဆင့် ပြန်ထနိုင်</text>
+        </g>
+        <g class="in d2">
+          <rect x="1070" y="250" width="440" height="500" rx="24" fill="#121824" stroke="#f6c453" stroke-width="3"/>
+          <rect x="1070" y="250" width="440" height="500" rx="24" fill="#f6c453" opacity="0.08"/>
+          <text x="1290" y="325" font-size="30" text-anchor="middle" fill="#f6c453" font-weight="700">3. Antifragile (ကြွက်သား)</text>
+          <text x="1290" y="370" font-size="22" text-anchor="middle" fill="#8a94a8">အခက်အခဲကနေ ပိုသန်မာလာခြင်း</text>
+          <text x="1110" y="460" font-size="23" fill="#edf2f7">ဖိအားနဲ့ ကျရှုံးမှုတိုင်းကို</text>
+          <text x="1110" y="505" font-size="23" fill="#edf2f7">သင်ခန်းစာနဲ့ ခွန်အားအဖြစ် ပြောင်း</text>
+          <text x="1110" y="610" font-size="22" fill="#f6c453" font-weight="600">မုန်တိုင်းပြီးတိုင်း အရင်ထက် ပိုမြင့်</text>
+        </g>
+        </svg>
+  whiteboardAssets:
+    - id: wb-title
+      kind: text
+      x: 270
+      y: 165
+      width: 780
+      height: 48
+      text: "Stress Triage: Drop vs Act"
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: wb-out
+      kind: rectangle
+      x: 275
+      y: 255
+      width: 365
+      height: 295
+      rounded: true
+      strokeColor: "#e03131"
+      strokeStyle: dashed
+    - id: wb-out-h
+      kind: text
+      x: 290
+      y: 280
+      width: 335
+      height: 40
+      text: "Release (No Control)"
+      fontSize: 28
+      strokeColor: "#e03131"
+      align: center
+    - id: wb-out-1
+      kind: text
+      x: 290
+      y: 355
+      width: 335
+      height: 40
+      text: "Market crashes"
+      fontSize: 28
+      strokeColor: "#1e1e1e"
+      align: center
+    - id: wb-out-2
+      kind: text
+      x: 290
+      y: 425
+      width: 335
+      height: 40
+      text: "Others' gossip"
+      fontSize: 28
+      strokeColor: "#1e1e1e"
+      align: center
+    - id: wb-arr
+      kind: freedraw
+      stroke: arrow-right
+      x: 652
+      y: 385
+      width: 56
+      height: 36
+      strokeColor: "#1971c2"
+    - id: wb-in
+      kind: rectangle
+      x: 720
+      y: 255
+      width: 365
+      height: 295
+      rounded: true
+      strokeColor: "#2f9e44"
+    - id: wb-in-h
+      kind: text
+      x: 735
+      y: 280
+      width: 335
+      height: 40
+      text: "Act (Full Control)"
+      fontSize: 28
+      strokeColor: "#2f9e44"
+      align: center
+    - id: wb-in-1
+      kind: text
+      x: 735
+      y: 355
+      width: 335
+      height: 40
+      text: "Daily skill prep"
+      fontSize: 28
+      strokeColor: "#1e1e1e"
+      align: center
+    - id: wb-in-2
+      kind: text
+      x: 735
+      y: 425
+      width: 335
+      height: 40
+      text: "Calm response"
+      fontSize: 28
+      strokeColor: "#2f9e44"
+      align: center
+
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 203
+
+runtime:
+  kind: webcontainer
+  adapterVersion: 1
+  defaultMode: live
+  initCommand: ""
+  runCommand: pnpm dev
+  environment: {}
+
+scenes:
+  - id: wave
+    chapter: လောကဓံတရား ၈ ပါးနှင့် မမြဲခြင်းတရား
+    narration: >-
+      [[mark:show-wave]] ပြီးခဲ့တဲ့ lesson မှာ စိတ်အကြည်ဓာတ်ကို ထိန်းနည်း လေ့လာခဲ့ပါပြီ။ ဒါပေမဲ့
+      အပြင်လောကမှာ အလုပ်ပြုတ်တာ၊ စီးပွားရေး ကျတာ၊ မမျှော်လင့်တဲ့ ဆုံးရှုံးမှုတွေ ကြုံလာတဲ့အခါ ကျွန်တော်တို့
+      ဘာကြောင့် ပြိုလဲသွားတတ်ကြတာလဲ။ အဓိကအကြောင်းက မမြဲတဲ့ အရာတွေကို အမြဲတည်နေရမယ်လို့ စွဲလမ်းထားမိလို့ပါ။
+      [[mark:pt-up]] ဗုဒ္ဓဘာသာမှာ လောကဓံတရား ရှစ်ပါးကို လှိုင်းလုံးကြီးတစ်ခုလို ရှင်းပြပါတယ်။ လာဘ်ရခြင်း၊
+      ချီးမွမ်းခံရခြင်း၊ ကျော်ကြားခြင်း၊ ချမ်းသာခြင်းဆိုတဲ့ အတက်လှိုင်းတွေ ရှိသလို၊ [[mark:pt-down]]
+      ဆုံးရှုံးခြင်း၊ ကဲ့ရဲ့ခံရခြင်း၊ မထင်ရှားခြင်း၊ ဆင်းရဲခြင်းဆိုတဲ့ အကျလှိုင်းတွေလည်း အမြဲတမ်း
+      အလှည့်ကျ လာနေပါတယ်။ အနိစ္စဆိုတဲ့ မမြဲခြင်းတရားကို နားလည်ထားရင် အတက်မှာ မမောက်မာသလို အကျမှာလည်း
+      ဒါလည်း တစ်နေ့ ပြီးသွားမှာပဲဆိုတဲ့ ဥပေက္ခာ တည်ငြိမ်မှုနဲ့ ခံနိုင်ရည် ရှိလာပါတယ်။
+    sources:
+      - {
+          title: "Lokavipatti Sutta (AN 8.6) — The Eight Worldly Conditions",
+          url: "https://suttacentral.net/an8.6/en/sujato",
+        }
+    actions:
+      - { id: show-wave, type: slide.show, at: { mark: show-wave }, slideId: wave-1 }
+      - { id: pt-up, type: slide.point, at: { mark: pt-up }, target: { x: 0.194, y: 0.34 } }
+      - { id: pt-down, type: slide.point, at: { mark: pt-down }, target: { x: 0.4, y: 0.855 } }
+
+  - id: stoic
+    chapter: Stoicism နှင့် ထိန်းချုပ်နိုင်မှု နှစ်ပိုင်းခွဲခြင်း
+    narration: >-
+      [[mark:show-control]] အရှေ့တိုင်းရဲ့ အနိစ္စတရားနဲ့ အံ့ဩစရာကောင်းလောက်အောင် တူညီတဲ့ အနောက်တိုင်း
+      အတွေးအခေါ်ကတော့ Stoicism ပါ။ Epictetus နဲ့ ရောမဧကရာဇ် Marcus Aurelius တို့က လောကမှာ ရှိသမျှကို
+      နှစ်ပိုင်းပဲ ခွဲပြပါတယ်။ [[mark:pt-inner]] အတွင်းစက်ဝိုင်းက ကိုယ် ၁၀၀ ရာခိုင်နှုန်း ထိန်းချုပ်နိုင်တဲ့
+      အရာတွေပါ။ ကိုယ့်ကြိုးစားမှု၊ ကိုယ့်သဘောထား၊ ကိုယ့်တုံ့ပြန်မှုနဲ့ ကိုယ်ကျင့်တရားတွေ ဖြစ်ပါတယ်။
+      အပြင်စက်ဝိုင်းကတော့ စီးပွားရေးအခြေအနေ၊ သူများအမြင်နဲ့ အတိတ်က ဖြစ်ရပ်တွေပါ။ [[mark:pt-frankl]]
+      စိတ်ဖိစီးမှု အများစုဟာ မထိန်းချုပ်နိုင်တဲ့ အပြင်စက်ဝိုင်းအတွက် စွမ်းအင်ကုန်နေလို့ ဖြစ်တာပါ။
+      Viktor Frankl ပြောခဲ့သလို အခြေအနေကို မပြောင်းနိုင်တော့တဲ့အခါ အဲဒီအခြေအနေအပေါ် ကိုယ်ထားတဲ့
+      သဘောထားကို ရွေးချယ်ခွင့်က ကျွန်တော်တို့ လက်ထဲမှာ အမြဲရှိနေပါတယ်။
+    sources:
+      - {
+          title: "Epictetus — Enchiridion",
+          url: "https://classics.mit.edu/Epictetus/epicench.html",
+        }
+      - {
+          title: "Viktor E. Frankl — Man's Search for Meaning (Beacon Press)",
+          url: "https://www.beacon.org/Mans-Search-for-Meaning-P1353.aspx",
+        }
+    actions:
+      - { id: show-control, type: slide.show, at: { mark: show-control }, slideId: control-1 }
+      - { id: pt-inner, type: slide.point, at: { mark: pt-inner }, target: { x: 0.288, y: 0.72 } }
+      - { id: pt-frankl, type: slide.point, at: { mark: pt-frankl }, target: { x: 0.73, y: 0.76 } }
+
+  - id: resilience
+    chapter: Fragile၊ Resilient နှင့် Antifragile တုံ့ပြန်ပုံ ၃ မျိုး
+    narration: >-
+      [[mark:show-res]] လောကဓံ မုန်တိုင်းတိုက်တဲ့အခါ လူတွေရဲ့ တုံ့ပြန်ပုံ သုံးမျိုး ကွာခြားပါတယ်။
+      [[mark:pt-frag]] ပထမက Fragile ဖန်ခွက်လို လူတွေပါ။ အားလုံး အဆင်ပြေနေရမယ်လို့ ယူဆထားတော့
+      အခက်အခဲတစ်ခုကြုံတာနဲ့ ကွဲအက်ပြိုလဲသွားတတ်ပါတယ်။ [[mark:pt-resil]] ဒုတိယက Resilient ရာဘာဘောလုံးလို
+      လူတွေပါ။ မမြဲခြင်းတရားကို လက်ခံထားတဲ့အတွက် လဲကျသွားလည်း မူလအခြေအနေဆီ ပြန်ထနိုင်ပါတယ်။
+      [[mark:pt-anti]] တတိယက Antifragile ကြွက်သားလို လူတွေပါ။ ကြွက်သားက အလေးမပြီး ဖိအားပေးမှ
+      ပိုသန်မာလာသလို အခက်အခဲတိုင်းကို သင်ခန်းစာနဲ့ ခွန်အားအဖြစ် ပြောင်းယူနိုင်တဲ့ သူတွေပါ။
+      ဒါပေမဲ့ တစ်ခု သတိထားရမှာက မမြဲဘူးဆိုပြီး ဘာမှမလုပ်ဘဲ အရှုံးပေးတဲ့ ဝါဒ မဟုတ်ပါဘူး။ စိတ်မတုန်လှုပ်ဘဲ
+      အကောင်းဆုံး ဆက်လုပ်တဲ့ လက်တွေ့ကျ အကောင်းမြင်ဝါဒ ဖြစ်ပါတယ်။
+    sources:
+      - {
+          title: "Ryan Holiday — The Obstacle Is the Way (Portfolio)",
+          url: "https://ryanholiday.net/the-obstacle-is-the-way/",
+        }
+    actions:
+      - { id: show-res, type: slide.show, at: { mark: show-res }, slideId: resilience-1 }
+      - { id: pt-frag, type: slide.point, at: { mark: pt-frag }, target: { x: 0.194, y: 0.41 } }
+      - { id: pt-resil, type: slide.point, at: { mark: pt-resil }, target: { x: 0.5, y: 0.41 } }
+      - { id: pt-anti, type: slide.point, at: { mark: pt-anti }, target: { x: 0.806, y: 0.41 } }
+
+  - id: triage
+    chapter: စိတ်ဖိစီးမှု ခွဲခြားစစ်ဆေးခြင်း
+    narration: >-
+      [[mark:close-slide]] စိတ်ဖိစီးမှု များလာတဲ့ နေ့တိုင်းမှာ whiteboard ပေါ်က Stress Triage နှစ်ကော်လံကို
+      ဆွဲကြည့်ပါ။ [[mark:draw-out]] ဘယ်ဘက်မှာ ကိုယ်မထိန်းချုပ်နိုင်တဲ့ ဈေးကွက်အတက်အကျ၊ သူများပြောစကားတွေကို
+      ချရေးပြီး စိတ်ထဲက လွှတ်ချလိုက်ပါ။ [[mark:draw-in]] ညာဘက်မှာတော့ ကိုယ်ဒီနေ့ ချက်ချင်းလုပ်နိုင်တဲ့
+      စွမ်းရည်ပြင်ဆင်မှုနဲ့ တည်ငြိမ်တဲ့ တုံ့ပြန်မှုတွေကို ရေးချပြီး အဲဒီဘက်မှာပဲ စွမ်းအင်အားလုံး
+      ပုံအောလိုက်ပါ။
+    sources:
+      - {
+          title: "Marcus Aurelius — Meditations: Focus on What You Control",
+          url: "https://www.penguinrandomhouse.com/books/4488/meditations-by-marcus-aurelius/",
+        }
+    actions:
+      - { id: close-slide, type: slide.close, at: { mark: close-slide } }
+      - id: draw-out
+        type: whiteboard.apply
+        at: { mark: draw-out }
+        open: true
+        upsertIds: [wb-title, wb-out, wb-out-h, wb-out-1, wb-out-2]
+        drawMs: 1800
+      - id: draw-in
+        type: whiteboard.apply
+        at: { mark: draw-in }
+        upsertIds: [wb-arr, wb-in, wb-in-h, wb-in-1, wb-in-2]
+        drawMs: 1800
+      - {
+          id: pt-in,
+          type: whiteboard.point,
+          at: { afterAction: draw-in },
+          target: { assetId: wb-in-2 },
+        }
+
+  - id: practice
+    chapter: ၁၅ မိနစ် Dichotomy of Control လေ့ကျင့်ခန်း
+    narration: >-
+      [[mark:open-nb]] အခု notebook ထဲမှာ ဒီ lesson ရဲ့ အဓိကအချက် သုံးချက်နဲ့ ၁၅ မိနစ် လေ့ကျင့်ခန်းကို
+      ရေးထည့်လိုက်ပါမယ်။ [[mark:type-nb]] မှတ်ထားရမယ့် အချက် သုံးချက်က ပထမ၊ လောကဓံအတက်အကျဟာ မမြဲတဲ့
+      သဘာဝတရားမို့ အတက်မှာ မမောက်မာဘဲ အကျမှာ မပြိုလဲပါနဲ့။ ဒုတိယ၊ စွမ်းအင်အားလုံးကို ကိုယ်ထိန်းချုပ်နိုင်တဲ့
+      အတွင်းစက်ဝိုင်းထဲမှာပဲ ရင်းပါ။ တတိယ၊ အခက်အခဲတိုင်းကို သင်ခန်းစာအဖြစ် ပြောင်းယူပါ။ [[mark:sel-ex]]
+      ဒီနေရာမှာ pause လုပ်ပြီး လက်ရှိ ကိုယ့်ကို အများဆုံး စိတ်ဖိစီးစေတဲ့ ကိစ္စတစ်ခုကို ရေးချကာ မထိန်းနိုင်တဲ့
+      အပိုင်းနဲ့ ဒီနေ့ ကိုယ်လုပ်နိုင်တဲ့ အပိုင်း နှစ်ပိုင်းခွဲကြည့်ပါ။ မမြဲခြင်းတရားနဲ့ စိတ်ခိုင်မာလာပြီဆိုရင်
+      နောက် lesson 2.4 မှာ ခေတ်သစ်လူသားတွေရဲ့ အကြီးဆုံး အာရုံခိုးသူဖြစ်တဲ့ Attention Economy ကနေ လွတ်မြောက်ပြီး
+      စစ်မှန်တဲ့ ပျော်ရွှင်မှုကို ဘယ်လိုရှာမလဲ ဆက်လေ့လာသွားကြပါမယ်။
+    sources:
+      - {
+          title: "Life, Learning & Career Mastery Course Outline — Lesson 2.3",
+          url: "https://github.com/channyeintun/next-editor",
+        }
+    actions:
+      - { id: close-wb, type: whiteboard.apply, at: { mark: open-nb }, open: false }
+      - {
+          id: open-nb,
+          type: workspace.openFile,
+          at: { afterAction: close-wb },
+          path: notebook/07-impermanence-resilience.md,
+        }
+      - id: type-nb
+        type: editor.type
+        at: { mark: type-nb }
+        target:
+          {
+            file: notebook/07-impermanence-resilience.md,
+            after: "## My Dichotomy of Control Sheet\n",
+            occurrence: 1,
+          }
+        text: |
+
+          ### 3 Key Takeaways
+          1. Gain and loss are temporary waves; equanimity keeps you steady through both.
+          2. Invest 100% of your energy inside your Circle of Control.
+          3. Turn setbacks into fuel for growth instead of passive resignation.
+
+          ### 15-Minute Stress Triage (Pause & Fill In)
+          - **Current stressor on my mind:** 
+          - **Outside my control (I choose to release):** 
+          - **100% inside my control (1 concrete action today):** 
+          - **How this obstacle can make me stronger:** 
+        cadence: line-by-line
+      - id: sel-ex
+        type: editor.select
+        at: { mark: sel-ex }
+        target:
+          {
+            file: notebook/07-impermanence-resilience.md,
+            text: "### 15-Minute Stress Triage (Pause & Fill In)\n- **Current stressor on my mind:** ",
+            occurrence: 1,
+          }
+      - {
+          id: expect-nb,
+          type: expect.file,
+          at: { afterAction: type-nb },
+          path: notebook/07-impermanence-resilience.md,
+          contains: "### 15-Minute Stress Triage",
+        }
+
+checks:
+  - { type: timing.p95Ms, max: 300 }

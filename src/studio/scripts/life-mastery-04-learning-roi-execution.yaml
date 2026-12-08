@@ -1,0 +1,430 @@
+# Life, Learning & Career Mastery — Lesson 1.4 (Burmese)
+# Module 1: The Art of Learning & Mastery
+# Topic: Learning ROI & Execution
+# Anchor books: Antifragile (Lindy Effect); The Almanack of Naval Ravikant; So Good They Can't Ignore You
+schemaVersion: 1
+
+lesson:
+  slug: life-mastery-04-learning-roi-execution
+  title: "Life & Career 04: သင်ယူမှု၏ အကျိုးအမြတ် (ROI) နှင့် လက်တွေ့အသုံးချခြင်း"
+  locale: my-MM
+  workspace:
+    lessonType: javascript
+    name: Life & Career Mastery
+    entryFilePath: notebook/04-learning-roi-execution.md
+    sidebarStartsCollapsed: true
+    files:
+      README.md: |
+        # ဘဝ၊ အသိပညာနှင့် အသက်မွေးဝမ်းကျောင်းဆိုင်ရာ လက်တွေ့လမ်းညွှန်
+
+        ## Module 1 — Lesson 1.4
+        - **Lesson 1.4**: သင်ယူမှု၏ အကျိုးအမြတ် (ROI) နှင့် လက်တွေ့အသုံးချခြင်း (`notebook/04-learning-roi-execution.md`)
+        - Anchor Books: *Antifragile*, *The Almanack of Naval Ravikant*, *So Good They Can't Ignore You*
+      notebook/04-learning-roi-execution.md: |+
+        # Lesson 1.4 — Learning ROI, Lindy Effect & Execution
+
+        ## Core Principle
+        > "Study microeconomics, game theory, psychology, persuasion, ethics, mathematics, and computers — foundations that compound forever."
+        > — Naval Ravikant
+
+        ## My Learning ROI Audit
+      package.json: |
+        {
+          "name": "life-career-mastery",
+          "private": true,
+          "version": "1.0.0",
+          "scripts": {
+            "dev": "echo concept lesson: nothing to run"
+          }
+        }
+  slides:
+    - id: lindy-1
+      contentType: html
+      name: "Lindy Effect & Knowledge Half-Life"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+        <style>
+          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
+          .mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+          @keyframes dr{from{stroke-dasharray:1;stroke-dashoffset:1;opacity:.2}to{stroke-dasharray:1;stroke-dashoffset:0;opacity:1}}
+          .in{animation:in .55s ease-out both}
+          .d1{animation-delay:.22s}
+          .dr{animation:dr 1.2s ease-out both}
+          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+        </style>
+        <defs>
+          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
+          <radialGradient id="g1" cx="0.2" cy="0.2" r="0.8"><stop offset="0" stop-color="#f6c453" stop-opacity="0.14"/><stop offset="1" stop-color="#f6c453" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="#0b0e14"/>
+        <rect width="1600" height="900" fill="url(#dots)"/>
+        <rect width="1600" height="900" fill="url(#g1)"/>
+        <text x="80" y="84" font-size="22" fill="#f6c453" font-weight="700" letter-spacing="0.16em">MODULE 1 · LESSON 1.4 · LINDY EFFECT</text>
+        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">ခေတ်စားတဲ့ Tool တွေ ဟောင်းသွားချိန် အခြေခံတရားတွေ ကျန်ခဲ့တယ်</text>
+        <line x1="170" y1="730" x2="1450" y2="730" stroke="#475569" stroke-width="3"/>
+        <line x1="170" y1="730" x2="170" y2="250" stroke="#475569" stroke-width="3"/>
+        <text x="1440" y="778" font-size="23" text-anchor="end" fill="#8a94a8">Years Ahead →</text>
+        <text x="150" y="268" font-size="23" text-anchor="end" fill="#8a94a8">Value</text>
+        <path d="M180 330 C 480 325, 920 315, 1420 295" fill="none" stroke="#f6c453" stroke-width="6" stroke-linecap="round" class="dr" pathLength="1"/>
+        <path d="M180 350 C 310 380, 440 620, 680 685 C 940 715, 1200 720, 1420 722" fill="none" stroke="#fc8181" stroke-width="5" stroke-dasharray="10 8" class="dr" pathLength="1" style="animation-delay:.25s"/>
+        <g class="in">
+          <rect x="740" y="210" width="660" height="106" rx="18" fill="#121824" stroke="#f6c453" stroke-width="2.5"/>
+          <text x="772" y="255" font-size="26" fill="#f6c453" font-weight="700">Lindy Knowledge (Timeless Foundations)</text>
+          <text x="772" y="294" font-size="22" fill="#edf2f7">Logic · Writing · Economics · Psychology · Systems</text>
+        </g>
+        <g class="in d1">
+          <rect x="690" y="535" width="690" height="118" rx="18" fill="#121824" stroke="#fc8181" stroke-width="2.5"/>
+          <text x="722" y="580" font-size="26" fill="#fc8181" font-weight="700">Short Half-Life Knowledge (Hype &amp; Tools)</text>
+          <text x="722" y="618" font-size="22" fill="#cbd5e0">၂ နှစ်တစ်ခါ ပြောင်းတဲ့ framework / trend တွေ</text>
+          <text x="722" y="644" font-size="20" fill="#8a94a8">လိုအပ်မှ မြန်မြန်သင်ပါ — အားလုံးကို ကြိုစုမထားပါနဲ့</text>
+        </g>
+        </svg>
+    - id: roi-1
+      contentType: html
+      name: "Learning ROI Pyramid 1/2"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+        <style>
+          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
+          .mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+          @keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+          .in{animation:in .5s ease-out both}
+          .d1{animation-delay:.18s}.d2{animation-delay:.35s}
+          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+        </style>
+        <defs>
+          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
+          <radialGradient id="g1" cx="0.3" cy="0.5" r="0.7"><stop offset="0" stop-color="#4fd1c5" stop-opacity="0.14"/><stop offset="1" stop-color="#4fd1c5" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="#0b0e14"/>
+        <rect width="1600" height="900" fill="url(#dots)"/>
+        <rect width="1600" height="900" fill="url(#g1)"/>
+        <text x="80" y="84" font-size="22" fill="#4fd1c5" font-weight="700" letter-spacing="0.16em">LEARNING ROI ALLOCATION</text>
+        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">သင်ယူမှုအချိန်ကို အလွှာ ၃ လွှာ ခွဲဝေရင်းနှီးပါ</text>
+        <g class="in">
+          <rect x="140" y="610" width="660" height="155" rx="22" fill="#121824" stroke="#f6c453" stroke-width="3"/>
+          <rect x="140" y="610" width="660" height="155" rx="22" fill="#f6c453" opacity="0.12"/>
+          <text x="470" y="666" font-size="30" text-anchor="middle" fill="#f6c453" font-weight="700">60% · Timeless Foundations</text>
+          <text x="470" y="716" font-size="23" text-anchor="middle" fill="#edf2f7">တွေးခေါ်မှု · စာရေးသားမှု · စီးပွားရေး · လူ့စိတ်ပညာ</text>
+        </g>
+        <g class="in d1">
+          <rect x="220" y="425" width="500" height="150" rx="22" fill="#121824" stroke="#4fd1c5" stroke-width="3"/>
+          <rect x="220" y="425" width="500" height="150" rx="22" fill="#4fd1c5" opacity="0.12"/>
+          <text x="470" y="481" font-size="29" text-anchor="middle" fill="#4fd1c5" font-weight="700">30% · Core Craft &amp; Leverage</text>
+          <text x="470" y="531" font-size="23" text-anchor="middle" fill="#edf2f7">ကိုယ့်အသက်မွေးဝမ်းကျောင်း ပင်မပညာရပ်</text>
+        </g>
+        <g class="in d2">
+          <rect x="300" y="245" width="340" height="145" rx="22" fill="#121824" stroke="#b794f6" stroke-width="3"/>
+          <rect x="300" y="245" width="340" height="145" rx="22" fill="#b794f6" opacity="0.12"/>
+          <text x="470" y="301" font-size="28" text-anchor="middle" fill="#b794f6" font-weight="700">10% · New Tools</text>
+          <text x="470" y="349" font-size="22" text-anchor="middle" fill="#edf2f7">ခေတ်ပေါ် AI &amp; Frameworks</text>
+        </g>
+        <g class="in d2">
+          <rect x="880" y="245" width="620" height="520" rx="24" fill="#121824" stroke="#2d3748" stroke-width="2.5"/>
+          <text x="920" y="314" font-size="30" fill="#68d391" font-weight="700">Naval's 4 Forms of Leverage</text>
+          <text x="920" y="362" font-size="22" fill="#8a94a8">ကိုယ့်ကြိုးစားမှုကို အဆပွားပေးတဲ့ မောင်းတံ ၄ ခု</text>
+          <rect x="920" y="400" width="250" height="140" rx="16" fill="#1a2233" stroke="#68d391" stroke-width="2"/>
+          <text x="1045" y="458" font-size="26" text-anchor="middle" fill="#68d391" font-weight="700">Code</text>
+          <text x="1045" y="502" font-size="20" text-anchor="middle" fill="#cbd5e0">Permissionless</text>
+          <rect x="1210" y="400" width="250" height="140" rx="16" fill="#1a2233" stroke="#4fd1c5" stroke-width="2"/>
+          <text x="1335" y="458" font-size="26" text-anchor="middle" fill="#4fd1c5" font-weight="700">Media</text>
+          <text x="1335" y="502" font-size="20" text-anchor="middle" fill="#cbd5e0">Permissionless</text>
+          <rect x="920" y="575" width="250" height="140" rx="16" fill="#1a2233" stroke="#f6c453" stroke-width="2"/>
+          <text x="1045" y="633" font-size="26" text-anchor="middle" fill="#f6c453" font-weight="700">Capital</text>
+          <text x="1045" y="677" font-size="20" text-anchor="middle" fill="#8a94a8">Permissioned</text>
+          <rect x="1210" y="575" width="250" height="140" rx="16" fill="#1a2233" stroke="#b794f6" stroke-width="2"/>
+          <text x="1335" y="633" font-size="26" text-anchor="middle" fill="#b794f6" font-weight="700">Labor</text>
+          <text x="1335" y="677" font-size="20" text-anchor="middle" fill="#8a94a8">Permissioned</text>
+        </g>
+        </svg>
+    - id: roi-2
+      contentType: html
+      name: "Learning ROI — Consumption vs Shipping"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+        <style>
+          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
+          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+          @keyframes fl{0%{offset-distance:0%;opacity:0}12%{opacity:1}85%{opacity:1}100%{offset-distance:100%;opacity:0}}
+          .in{animation:in .5s ease-out both}
+          .d1{animation-delay:.2s}
+          .fl{opacity:0;offset-path:path('M 340 600 L 1260 600');animation:fl 2.4s linear infinite}
+          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+        </style>
+        <defs>
+          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
+          <radialGradient id="g1" cx="0.7" cy="0.3" r="0.7"><stop offset="0" stop-color="#68d391" stop-opacity="0.15"/><stop offset="1" stop-color="#68d391" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="#0b0e14"/>
+        <rect width="1600" height="900" fill="url(#dots)"/>
+        <rect width="1600" height="900" fill="url(#g1)"/>
+        <text x="80" y="84" font-size="22" fill="#68d391" font-weight="700" letter-spacing="0.16em">EXECUTION MULTIPLIER</text>
+        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">လက်တွေ့မသုံးတဲ့ အသိပညာရဲ့ ROI က သုညပဲ</text>
+        <g class="in">
+          <rect x="120" y="240" width="620" height="260" rx="22" fill="#121824" stroke="#fc8181" stroke-width="2.5"/>
+          <text x="160" y="302" font-size="29" fill="#fc8181" font-weight="700">Just-in-Case Learning</text>
+          <text x="160" y="356" font-size="23" fill="#cbd5e0">တစ်နေ့သုံးလိုသုံးငြား course ၂၀ ဝယ်စုထား</text>
+          <text x="160" y="402" font-size="23" fill="#8a94a8">တကယ်သုံးချိန်ကျ မေ့ကုန်ပြီး stress ပဲ ကျန်</text>
+          <text x="160" y="454" font-size="23" fill="#fc8181" font-weight="600">Productive Procrastination ထောင်ချောက်</text>
+        </g>
+        <g class="in d1">
+          <rect x="860" y="240" width="620" height="260" rx="22" fill="#121824" stroke="#68d391" stroke-width="3"/>
+          <rect x="860" y="240" width="620" height="260" rx="22" fill="#68d391" opacity="0.08"/>
+          <text x="900" y="302" font-size="29" fill="#68d391" font-weight="700">Just-in-Time Learning</text>
+          <text x="900" y="356" font-size="23" fill="#edf2f7">တကယ့် Project တစ်ခုကို အရင်စလုပ်</text>
+          <text x="900" y="402" font-size="23" fill="#cbd5e0">လမ်းမှာ လိုအပ်လာတဲ့ အရာကို ချက်ချင်းရှာသင်</text>
+          <text x="900" y="454" font-size="23" fill="#68d391" font-weight="600">Ship လုပ်တိုင်း Portfolio နဲ့ ယုံကြည်မှု တက်လာ</text>
+        </g>
+        <rect x="160" y="555" width="1280" height="200" rx="24" fill="#121824" stroke="#4fd1c5" stroke-width="2.5"/>
+        <path d="M340 600 L1260 600" fill="none" stroke="#4fd1c5" stroke-width="4" stroke-dasharray="10 8"/>
+        <circle r="10" fill="#f6c453" class="fl"/>
+        <text x="340" y="665" font-size="27" text-anchor="middle" fill="#f6c453" font-weight="700">1. Learn 30%</text>
+        <text x="800" y="665" font-size="27" text-anchor="middle" fill="#4fd1c5" font-weight="700">2. Build &amp; Ship 70%</text>
+        <text x="1260" y="665" font-size="27" text-anchor="middle" fill="#68d391" font-weight="700">3. Real Feedback</text>
+        <text x="800" y="720" font-size="22" text-anchor="middle" fill="#8a94a8">Cal Newport — Career Capital ဆိုတာ ရှားပါးပြီး တန်ဖိုးရှိတဲ့ လက်တွေ့စွမ်းရည်ကို တည်ဆောက်ခြင်း</text>
+        </svg>
+  whiteboardAssets:
+    - id: wb-title
+      kind: text
+      x: 270
+      y: 165
+      width: 780
+      height: 48
+      text: "Learning ROI Filter: Before You Enroll"
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: wb-q1
+      kind: rectangle
+      x: 275
+      y: 250
+      width: 810
+      height: 85
+      rounded: true
+      strokeColor: "#1971c2"
+    - id: wb-t1
+      kind: text
+      x: 295
+      y: 274
+      width: 770
+      height: 40
+      text: "1. Will this still matter in 5-10 years?"
+      fontSize: 28
+      strokeColor: "#1971c2"
+      align: center
+    - id: wb-q2
+      kind: rectangle
+      x: 275
+      y: 365
+      width: 810
+      height: 85
+      rounded: true
+      strokeColor: "#f08c00"
+    - id: wb-t2
+      kind: text
+      x: 295
+      y: 389
+      width: 770
+      height: 40
+      text: "2. What real project uses this in 30 days?"
+      fontSize: 28
+      strokeColor: "#f08c00"
+      align: center
+    - id: wb-q3
+      kind: rectangle
+      x: 275
+      y: 480
+      width: 810
+      height: 90
+      rounded: true
+      strokeColor: "#2f9e44"
+    - id: wb-t3
+      kind: text
+      x: 295
+      y: 506
+      width: 770
+      height: 40
+      text: "3. If neither is yes, skip and ship."
+      fontSize: 28
+      strokeColor: "#2f9e44"
+      align: center
+
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 104
+
+runtime:
+  kind: webcontainer
+  adapterVersion: 1
+  defaultMode: live
+  initCommand: ""
+  runCommand: pnpm dev
+  environment: {}
+
+scenes:
+  - id: hook
+    chapter: အချိန်အကန့်အသတ်နဲ့ Knowledge Half-Life
+    narration: >-
+      [[mark:show-lindy]] ပြီးခဲ့တဲ့ lesson မှာ နာရီ ၂၀ နဲ့ နေ့စဉ် အလေ့အကျင့် တည်ဆောက်နည်းကို
+      လေ့လာခဲ့ပါတယ်။ ဒါပေမဲ့ မေးခွန်းတစ်ခု ကျန်နေပါသေးတယ်။ ကျွန်တော်တို့မှာ အချိန်က အကန့်အသတ် ရှိနေတော့
+      ဘယ်အရာကို ရွေးသင်ရင် အကျိုးအမြတ် ROI အမြင့်ဆုံး ဖြစ်မလဲ။ [[mark:pt-lindy]] Nassim Taleb ရဲ့
+      Lindy Effect အရ နှစ်ပေါင်းများစွာ တည်တံ့လာတဲ့ အသိပညာတွေဟာ နောက်နှစ်ပေါင်းများစွာလည်း ဆက်တည်တံ့နေဦးမှာပါ။
+      Logic၊ စာရေးသားမှု၊ စီးပွားရေးနဲ့ လူ့စိတ်ပညာလို အခြေခံတရားတွေက ဘယ်ခေတ်ရောက်ရောက် တန်ဖိုးမကျပါဘူး။
+      [[mark:pt-hype]] ဆန့်ကျင်ဘက်အနေနဲ့ ခေတ်စားနေတဲ့ framework တွေ၊ tool အသစ်တွေကတော့ နှစ်နှစ်လောက်နေရင်
+      အသစ်ထွက်ပြီး ဟောင်းသွားတတ်ပါတယ်။
+    sources:
+      - {
+          title: "Nassim Nicholas Taleb — Antifragile: The Lindy Effect (Random House)",
+          url: "https://www.penguinrandomhouse.com/books/176227/antifragile-by-nassim-nicholas-taleb/",
+        }
+    actions:
+      - { id: show-lindy, type: slide.show, at: { mark: show-lindy }, slideId: lindy-1 }
+      - { id: pt-lindy, type: slide.point, at: { mark: pt-lindy }, target: { x: 0.669, y: 0.365 } }
+      - { id: pt-hype, type: slide.point, at: { mark: pt-hype }, target: { x: 0.647, y: 0.735 } }
+
+  - id: pyramid
+    chapter: Learning ROI အလွှာ ၃ လွှာနှင့် Leverage
+    narration: >-
+      [[mark:show-roi1]] ဒါကြောင့် ကိုယ့်သင်ယူမှုအချိန်ကို ရင်းနှီးမြှုပ်နှံမှု Portfolio တစ်ခုလို
+      အလွှာ သုံးလွှာ ခွဲထားသင့်ပါတယ်။ [[mark:pt-60]] ၆၀ ရာခိုင်နှုန်းကို ဘယ်တော့မှ မဟောင်းတဲ့
+      Timeless Foundations တွေမှာ ရင်းပါ။ [[mark:pt-30]] ၃၀ ရာခိုင်နှုန်းကို ကိုယ့်အသက်မွေးဝမ်းကျောင်းရဲ့
+      ပင်မပညာရပ် Core Craft မှာ ရင်းပါ။ ကျန်တဲ့ ၁၀ ရာခိုင်နှုန်းကိုပဲ ခေတ်ပေါ် AI နဲ့ tool အသစ်တွေအတွက်
+      သုံးပါ။ [[mark:pt-lev]] Naval Ravikant ပြောတဲ့ Leverage လေးမျိုးထဲမှာ Code နဲ့ Media က ဘယ်သူ့ခွင့်ပြုချက်မှ
+      မလိုဘဲ ကိုယ်အိပ်နေချိန်မှာတောင် အလုပ်လုပ်ပေးနိုင်တဲ့ Permissionless Leverage တွေ ဖြစ်ပါတယ်။
+      ကိုယ့်ပင်မပညာကို Code ဒါမှမဟုတ် Media နဲ့ တွဲနိုင်ရင် Learning ROI က အဆပေါင်းများစွာ တက်သွားပါတယ်။
+    sources:
+      - {
+          title: "Eric Jorgenson — The Almanack of Naval Ravikant",
+          url: "https://www.navalmanack.com/",
+        }
+    actions:
+      - { id: show-roi1, type: slide.show, at: { mark: show-roi1 }, slideId: roi-1 }
+      - { id: pt-60, type: slide.point, at: { mark: pt-60 }, target: { x: 0.294, y: 0.865 } }
+      - { id: pt-30, type: slide.point, at: { mark: pt-30 }, target: { x: 0.294, y: 0.655 } }
+      - { id: pt-lev, type: slide.point, at: { mark: pt-lev }, target: { x: 0.744, y: 0.42 } }
+
+  - id: execution
+    chapter: Just-in-Case vs Just-in-Time လက်တွေ့အသုံးချခြင်း
+    narration: >-
+      [[mark:show-roi2]] နောက်ထပ် အရေးအကြီးဆုံး ဥပဒေသက လက်တွေ့မသုံးတဲ့ အသိပညာရဲ့ ROI ဟာ သုညပဲ
+      ဖြစ်တယ်ဆိုတာပါ။ [[mark:pt-jic]] တစ်နေ့သုံးလိုသုံးငြား course ၂၀ ဝယ်စုပြီး နားထောင်နေတာကို
+      Just-in-Case Learning လို့ ခေါ်ပါတယ်။ ဒါက အလုပ်လုပ်နေသလို ခံစားရပေမဲ့ တကယ်တော့ အချိန်ဆွဲနေတဲ့
+      Productive Procrastination ထောင်ချောက်ပါ။ [[mark:pt-jit]] အဲဒီအစား Just-in-Time Learning ကို
+      သုံးပါ။ တကယ့် project တစ်ခုကို အရင်စလုပ်ပါ၊ လမ်းမှာ လိုအပ်လာတဲ့ ပညာကိုမှ ချက်ချင်းရှာသင်ပြီး
+      လက်တွေ့ထည့်သုံးပါ။ [[mark:pt-ship]] သင်ယူချိန် ၃၀ ရာခိုင်နှုန်း၊ ကိုယ်တိုင် ဖန်တီးထုတ်လုပ်ချိန်
+      ၇၀ ရာခိုင်နှုန်း ထားမှသာ Cal Newport ပြောတဲ့ ရှားပါးတန်ဖိုးရှိ Career Capital ကို တည်ဆောက်နိုင်မှာပါ။
+    sources:
+      - {
+          title: "Cal Newport — So Good They Can't Ignore You (Grand Central)",
+          url: "https://calnewport.com/books/so-good/",
+        }
+    actions:
+      - { id: show-roi2, type: slide.show, at: { mark: show-roi2 }, slideId: roi-2 }
+      - { id: pt-jic, type: slide.point, at: { mark: pt-jic }, target: { x: 0.268, y: 0.565 } }
+      - { id: pt-jit, type: slide.point, at: { mark: pt-jit }, target: { x: 0.73, y: 0.565 } }
+      - { id: pt-ship, type: slide.point, at: { mark: pt-ship }, target: { x: 0.5, y: 0.765 } }
+
+  - id: filter
+    chapter: Course အသစ်မဝယ်ခင် စစ်ရမယ့် မေးခွန်း ၃ ခု
+    narration: >-
+      [[mark:close-slide]] နောက်တစ်ခါ course အသစ်တစ်ခု၊ စာအုပ်အသစ်တစ်အုပ် စတော့မယ်ဆိုရင် whiteboard ပေါ်က
+      ROI Filter သုံးချက်နဲ့ အရင်စစ်ဆေးပါ။ [[mark:draw-q1]] ပထမမေးခွန်း၊ ဒီအသိပညာဟာ နောက် ၅ နှစ်ကနေ
+      ၁၀ နှစ်အတွင်းမှာ အသုံးဝင်နေဦးမလား။ [[mark:draw-q2]] ဒုတိယမေးခွန်း၊ နောက် ရက် ၃၀ အတွင်းမှာ
+      ဒါကို ချက်ချင်းထည့်သုံးမယ့် တကယ့် project ငါ့မှာ ရှိလား။       [[mark:draw-q3]] နှစ်ခုလုံး အဖြေက မဟုတ်ဘူးဆိုရင် အဲဒီ course ကို ကျော်လိုက်ပြီး ကိုယ့်လက်ရှိ project ကိုသာ
+      ပြီးအောင် ဆက်လုပ်ပါ။
+    sources:
+      - {
+          title: "Cal Newport — So Good They Can't Ignore You: Career Capital",
+          url: "https://calnewport.com/books/so-good/",
+        }
+    actions:
+      - { id: close-slide, type: slide.close, at: { mark: close-slide } }
+      - id: draw-q1
+        type: whiteboard.apply
+        at: { mark: draw-q1 }
+        open: true
+        upsertIds: [wb-title, wb-q1, wb-t1]
+        drawMs: 1200
+      - id: draw-q2
+        type: whiteboard.apply
+        at: { mark: draw-q2 }
+        upsertIds: [wb-q2, wb-t2]
+        drawMs: 900
+      - id: draw-q3
+        type: whiteboard.apply
+        at: { mark: draw-q3 }
+        upsertIds: [wb-q3, wb-t3]
+        drawMs: 900
+      - {
+          id: pt-q3,
+          type: whiteboard.point,
+          at: { afterAction: draw-q3 },
+          target: { assetId: wb-t3 },
+        }
+
+  - id: practice
+    chapter: ၁၅ မိနစ် Learning ROI Audit နှင့် Module 2 အကူးအပြောင်း
+    narration: >-
+      [[mark:open-nb]] အခု notebook ထဲမှာ Module 1 ရဲ့ နောက်ဆုံးအနှစ်ချုပ်နဲ့ ၁၅ မိနစ် ROI Audit
+      လေ့ကျင့်ခန်းကို ထည့်သွင်းလိုက်ပါမယ်။ [[mark:type-nb]] မှတ်ထားရမယ့် အချက် သုံးချက်က ပထမ၊
+      ခေတ်ပေါ် tool တွေထက် Lindy foundations တွေမှာ အချိန်ပိုရင်းပါ။ ဒုတိယ၊ Just-in-Case စုဆောင်းနေတာကို
+      ရပ်ပြီး Just-in-Time လက်တွေ့ဖန်တီးပါ။ တတိယ၊ Code နဲ့ Media leverage ကို သုံးပြီး ကိုယ့်စွမ်းရည်ကို
+      အဆပွားပါ။ [[mark:sel-ex]] ဒီနေရာမှာ pause လုပ်ပြီး ပြီးခဲ့တဲ့ ၃ လအတွင်း ကိုယ်သင်ခဲ့သမျှကို ပြန်စစ်ကာ
+      နောက် ရက် ၃၀ အတွင်း အပြီးသတ်မယ့် တကယ့် project တစ်ခုတည်းကို ရေးချကြည့်ပါ။ အခု Module 1 မှာ
+      ဘယ်လိုထိထိရောက်ရောက် သင်ယူမလဲဆိုတာ ပြီးသွားပါပြီ။ ဒါပေမဲ့ ပညာဘယ်လောက်တော်တော် ကိုယ်ကျင့်တရားနဲ့
+      စိတ်တည်ငြိမ်မှု မရှိရင် ခရီးမရောက်နိုင်ပါဘူး။ နောက် Module 2 Lesson 2.1 မှာ ကိုယ်ကျင့်တရားနဲ့
+      မိမိကိုယ်ကို စည်းကမ်းထိန်းသိမ်းခြင်းအကြောင်း စတင်လေ့လာသွားကြပါမယ်။
+    sources:
+      - {
+          title: "Life, Learning & Career Mastery Course Outline — Lesson 1.4",
+          url: "https://github.com/channyeintun/next-editor",
+        }
+    actions:
+      - { id: close-wb, type: whiteboard.apply, at: { mark: open-nb }, open: false }
+      - {
+          id: open-nb,
+          type: workspace.openFile,
+          at: { afterAction: close-wb },
+          path: notebook/04-learning-roi-execution.md,
+        }
+      - id: type-nb
+        type: editor.type
+        at: { mark: type-nb }
+        target:
+          {
+            file: notebook/04-learning-roi-execution.md,
+            after: "## My Learning ROI Audit\n",
+            occurrence: 1,
+          }
+        text: |
+
+          ### 3 Key Takeaways
+          1. Invest 60% of learning time in Lindy foundations that never expire.
+          2. Replace Just-in-Case bookmarking with Just-in-Time shipping.
+          3. Multiply skill output with permissionless leverage (Code & Media).
+
+          ### 15-Minute Learning ROI Audit (Pause & Fill In)
+          - **Low-ROI consumption I will drop this month:** 
+          - **One Lindy foundation I will deepen:** 
+          - **One real project I will ship in 30 days:** 
+          - **How I will share it publicly (Code / Media):** 
+        cadence: line-by-line
+      - id: sel-ex
+        type: editor.select
+        at: { mark: sel-ex }
+        target:
+          {
+            file: notebook/04-learning-roi-execution.md,
+            text: "### 15-Minute Learning ROI Audit (Pause & Fill In)\n- **Low-ROI consumption I will drop this month:** ",
+            occurrence: 1,
+          }
+      - {
+          id: expect-nb,
+          type: expect.file,
+          at: { afterAction: type-nb },
+          path: notebook/04-learning-roi-execution.md,
+          contains: "### 15-Minute Learning ROI Audit",
+        }
+
+checks:
+  - { type: timing.p95Ms, max: 300 }

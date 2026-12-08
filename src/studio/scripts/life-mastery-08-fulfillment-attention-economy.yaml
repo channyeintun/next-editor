@@ -1,0 +1,458 @@
+# Life, Learning & Career Mastery — Lesson 2.4 (Burmese)
+# Module 2: Ethics, Mindset & Inner Peace
+# Topic: True Fulfillment vs. The Attention Economy
+# Anchor books: Stolen Focus; Digital Minimalism; Dopamine Nation; Flow
+schemaVersion: 1
+
+lesson:
+  slug: life-mastery-08-fulfillment-attention-economy
+  title: "Life & Career 08: စစ်မှန်သော ပျော်ရွှင်မှုနှင့် Attention Economy မှ လွတ်မြောက်ခြင်း"
+  locale: my-MM
+  workspace:
+    lessonType: javascript
+    name: Life & Career Mastery
+    entryFilePath: notebook/08-fulfillment-attention-economy.md
+    sidebarStartsCollapsed: true
+    files:
+      README.md: |
+        # ဘဝ၊ အသိပညာနှင့် အသက်မွေးဝမ်းကျောင်းဆိုင်ရာ လက်တွေ့လမ်းညွှန်
+
+        ## Module 2 — Lesson 2.4
+        - **Lesson 2.4**: စစ်မှန်သော ပျော်ရွှင်မှုနှင့် Attention Economy (`notebook/08-fulfillment-attention-economy.md`)
+        - Anchor Books: *Stolen Focus*, *Digital Minimalism*, *Dopamine Nation*, *Flow*
+      notebook/08-fulfillment-attention-economy.md: |+
+        # Lesson 2.4 — True Fulfillment vs. The Attention Economy
+
+        ## Core Principle
+        > "If you are not paying for the product, your attention is the product."
+
+        ## My Attention Defense Plan
+      package.json: |
+        {
+          "name": "life-career-mastery",
+          "private": true,
+          "version": "1.0.0",
+          "scripts": {
+            "dev": "echo concept lesson: nothing to run"
+          }
+        }
+  slides:
+    - id: slot-1
+      contentType: html
+      name: "The Infinite-Scroll Slot Machine"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+        <style>
+          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
+          .mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+          @keyframes scroll{0%{transform:translateY(0)}50%{transform:translateY(-65px)}100%{transform:translateY(0)}}
+          @keyframes blink{0%,100%{opacity:.4}50%{opacity:1}}
+          .in{animation:in .55s ease-out both}
+          .d1{animation-delay:.2s}.d2{animation-delay:.35s}
+          .feed{animation:scroll 3.4s ease-in-out infinite}
+          .bell{animation:blink 1.6s ease-in-out infinite}
+          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+        </style>
+        <defs>
+          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
+          <radialGradient id="g1" cx="0.25" cy="0.5" r="0.6"><stop offset="0" stop-color="#fc8181" stop-opacity="0.16"/><stop offset="1" stop-color="#fc8181" stop-opacity="0"/></radialGradient>
+          <clipPath id="screen"><rect x="215" y="290" width="290" height="420" rx="20"/></clipPath>
+        </defs>
+        <rect width="1600" height="900" fill="#0b0e14"/>
+        <rect width="1600" height="900" fill="url(#dots)"/>
+        <rect width="1600" height="900" fill="url(#g1)"/>
+        <text x="80" y="84" font-size="22" fill="#fc8181" font-weight="700" letter-spacing="0.16em">MODULE 2 · LESSON 2.4 · ATTENTION ECONOMY</text>
+        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">ဖုန်း ၂ နာရီ Scroll ပြီး ဘာကြောင့် စိတ်ထဲ ဟာတာတာ ကျန်ခဲ့တာလဲ</text>
+        <g class="in">
+          <rect x="195" y="235" width="330" height="535" rx="38" fill="#121824" stroke="#475569" stroke-width="4"/>
+          <rect x="315" y="254" width="90" height="12" rx="6" fill="#2d3748"/>
+          <g clip-path="url(#screen)">
+            <rect x="215" y="290" width="290" height="420" fill="#0f172a"/>
+            <g class="feed">
+              <rect x="232" y="308" width="256" height="110" rx="14" fill="#1e293b" stroke="#fc8181" stroke-width="2"/>
+              <text x="252" y="352" font-size="21" fill="#fc8181" font-weight="700">Short Video · 15s</text>
+              <text x="252" y="388" font-size="18" fill="#94a3b8">Auto-play next clip...</text>
+              <rect x="232" y="436" width="256" height="110" rx="14" fill="#1e293b" stroke="#f6c453" stroke-width="2"/>
+              <text x="252" y="480" font-size="21" fill="#f6c453" font-weight="700">Red Notification!</text>
+              <text x="252" y="516" font-size="18" fill="#94a3b8">Variable Reward Pull</text>
+              <rect x="232" y="564" width="256" height="110" rx="14" fill="#1e293b" stroke="#b794f6" stroke-width="2"/>
+              <text x="252" y="608" font-size="21" fill="#b794f6" font-weight="700">Outrage Post</text>
+              <text x="252" y="644" font-size="18" fill="#94a3b8">Infinite Feed Never Ends</text>
+            </g>
+          </g>
+          <circle cx="498" cy="260" r="24" fill="#fc8181" class="bell"/>
+          <text x="498" y="269" font-size="22" text-anchor="middle" fill="#0b0e14" font-weight="800">99+</text>
+        </g>
+        <g class="in d1">
+          <rect x="640" y="250" width="870" height="225" rx="22" fill="#121824" stroke="#fc8181" stroke-width="2.5"/>
+          <text x="680" y="310" font-size="29" fill="#fc8181" font-weight="700">Variable Reward = Pocket Slot Machine</text>
+          <text x="680" y="362" font-size="23" fill="#edf2f7">Pull-to-refresh လုပ်တိုင်း ဘာပေါ်လာမလဲ မသိရတာက</text>
+          <text x="680" y="404" font-size="23" fill="#cbd5e0">ကာစီနို စလော့စက်လို ဦးနှောက်ကို Dopamine စွဲစေတယ်</text>
+          <text x="680" y="446" font-size="22" fill="#fc8181">ဒီ product ကို အလကားသုံးနေရရင် ကိုယ့်အာရုံကပဲ ရောင်းကုန်ပစ္စည်းပါ</text>
+        </g>
+        <g class="in d2">
+          <rect x="640" y="515" width="870" height="245" rx="22" fill="#121824" stroke="#f6c453" stroke-width="2.5"/>
+          <text x="680" y="575" font-size="29" fill="#f6c453" font-weight="700">The Dopamine Pain-Pleasure Balance (Anna Lembke)</text>
+          <text x="680" y="628" font-size="23" fill="#edf2f7">အားထုတ်မှုမရှိဘဲ ရတဲ့ Cheap Dopamine များလာလေ</text>
+          <text x="680" y="670" font-size="23" fill="#cbd5e0">ဦးနှောက်က ချိန်ခွင်လျှာပြန်ညှိဖို့ Baseline ကို အောက်ချလိုက်တယ်</text>
+          <text x="680" y="716" font-size="23" fill="#f6c453" font-weight="600">ရလဒ် — စာဖတ်တာ၊ အလုပ်လုပ်တာတွေ အားလုံး ပျင်းစရာဖြစ်ကုန်</text>
+        </g>
+        </svg>
+    - id: flow-1
+      contentType: html
+      name: "Cheap Pleasure vs Earned Fulfillment"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+        <style>
+          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
+          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+          @keyframes dr{from{stroke-dasharray:1;stroke-dashoffset:1;opacity:.2}to{stroke-dasharray:1;stroke-dashoffset:0;opacity:1}}
+          .in{animation:in .55s ease-out both}
+          .d1{animation-delay:.22s}
+          .dr{animation:dr 1.2s ease-out both}
+          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+        </style>
+        <defs>
+          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
+          <radialGradient id="g1" cx="0.72" cy="0.3" r="0.65"><stop offset="0" stop-color="#68d391" stop-opacity="0.16"/><stop offset="1" stop-color="#68d391" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="#0b0e14"/>
+        <rect width="1600" height="900" fill="url(#dots)"/>
+        <rect width="1600" height="900" fill="url(#g1)"/>
+        <text x="80" y="84" font-size="22" fill="#68d391" font-weight="700" letter-spacing="0.16em">PLEASURE VS FULFILLMENT · FLOW STATE</text>
+        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">ခဏတာ ပျော်ရွှင်မှုနဲ့ ရေရှည် ပြည့်ဝကျေနပ်မှု ကွာခြားချက်</text>
+        <line x1="150" y1="530" x2="1460" y2="530" stroke="#475569" stroke-width="2.5" stroke-dasharray="8 8"/>
+        <text x="1455" y="515" font-size="20" text-anchor="end" fill="#8a94a8">Baseline Mood</text>
+        <path d="M170 530 L260 390 L330 610 L420 420 L500 645 L590 460 L670 680 L760 510 L840 705" fill="none" stroke="#fc8181" stroke-width="5" class="dr" pathLength="1"/>
+        <path d="M170 530 C 310 565, 420 550, 560 460 C 760 340, 1080 285, 1430 245" fill="none" stroke="#68d391" stroke-width="6" stroke-linecap="round" class="dr" pathLength="1" style="animation-delay:.3s"/>
+        <g class="in">
+          <rect x="880" y="210" width="600" height="145" rx="20" fill="#121824" stroke="#68d391" stroke-width="2.5"/>
+          <text x="915" y="262" font-size="27" fill="#68d391" font-weight="700">Earned Fulfillment &amp; Flow</text>
+          <text x="915" y="306" font-size="22" fill="#edf2f7">အစမှာ ခက်ခဲပေမဲ့ အာရုံစူးစိုက် ဖန်တီးပြီးချိန်</text>
+          <text x="915" y="340" font-size="22" fill="#68d391">နက်ရှိုင်းတဲ့ ကျေနပ်မှုနဲ့ ကိုယ့်ကိုယ်ကိုယ် လေးစားမှု ရ</text>
+        </g>
+        <g class="in d1">
+          <rect x="190" y="675" width="640" height="125" rx="20" fill="#121824" stroke="#fc8181" stroke-width="2.5"/>
+          <text x="225" y="725" font-size="26" fill="#fc8181" font-weight="700">Cheap Pleasure Spike &amp; Crash</text>
+          <text x="225" y="768" font-size="22" fill="#cbd5e0">ခဏတက်ပြီး ချက်ချင်းပြုတ်ကျ — အမြဲ ပိုလိုချင်လာ</text>
+        </g>
+        </svg>
+    - id: defense-1
+      contentType: html
+      name: "3 Shields of Digital Minimalism"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+        <style>
+          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
+          @keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+          .in{animation:in .55s ease-out both}
+          .d1{animation-delay:.18s}.d2{animation-delay:.35s}
+          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+        </style>
+        <defs>
+          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
+          <radialGradient id="g1" cx="0.5" cy="0.2" r="0.8"><stop offset="0" stop-color="#4fd1c5" stop-opacity="0.14"/><stop offset="1" stop-color="#4fd1c5" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="#0b0e14"/>
+        <rect width="1600" height="900" fill="url(#dots)"/>
+        <rect width="1600" height="900" fill="url(#g1)"/>
+        <text x="80" y="84" font-size="22" fill="#4fd1c5" font-weight="700" letter-spacing="0.16em">DIGITAL MINIMALISM · CAL NEWPORT</text>
+        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">ကိုယ့်အာရုံကို ပြန်သိမ်းပိုက်မယ့် ဒိုင်း ၃ ခု</text>
+        <g class="in">
+          <rect x="90" y="255" width="440" height="490" rx="24" fill="#121824" stroke="#f6c453" stroke-width="2.5"/>
+          <text x="310" y="330" font-size="30" text-anchor="middle" fill="#f6c453" font-weight="700">1. Kill Non-Human Alerts</text>
+          <text x="130" y="420" font-size="24" fill="#edf2f7">လူသားမဟုတ်တဲ့ app တွေရဲ့</text>
+          <text x="130" y="464" font-size="24" fill="#edf2f7">notification အားလုံး ပိတ်ပါ</text>
+          <text x="130" y="545" font-size="22" fill="#8a94a8">ဖုန်းက ကိုယ့်ကို ခေါ်တာမဟုတ်ဘဲ</text>
+          <text x="130" y="585" font-size="22" fill="#f6c453">ကိုယ်လိုအပ်မှ ဖွင့်ကြည့်ပါ</text>
+        </g>
+        <g class="in d1">
+          <rect x="580" y="255" width="440" height="490" rx="24" fill="#121824" stroke="#4fd1c5" stroke-width="2.5"/>
+          <text x="800" y="330" font-size="30" text-anchor="middle" fill="#4fd1c5" font-weight="700">2. Sacred Focus Block</text>
+          <text x="620" y="420" font-size="24" fill="#edf2f7">မနက်ခင်း ပထမ ၆၀ မိနစ်</text>
+          <text x="620" y="464" font-size="24" fill="#edf2f7">ဖုန်းကို တခြားအခန်းမှာ ထားပါ</text>
+          <text x="620" y="545" font-size="22" fill="#8a94a8">ဦးနှောက်အကြည်ဆုံးအချိန်ကို</text>
+          <text x="620" y="585" font-size="22" fill="#4fd1c5">ကိုယ့်အိပ်မက်အတွက်ပဲ သုံးပါ</text>
+        </g>
+        <g class="in d2">
+          <rect x="1070" y="255" width="440" height="490" rx="24" fill="#121824" stroke="#68d391" stroke-width="2.5"/>
+          <text x="1290" y="330" font-size="30" text-anchor="middle" fill="#68d391" font-weight="700">3. High-Quality Leisure</text>
+          <text x="1110" y="420" font-size="24" fill="#edf2f7">အားလပ်ချိန်မှာ Passive scroll</text>
+          <text x="1110" y="464" font-size="24" fill="#edf2f7">လုပ်မယ့်အစား Active အရာရွေးပါ</text>
+          <text x="1110" y="545" font-size="22" fill="#8a94a8">စာဖတ်၊ အားကစား၊ ဂီတ၊</text>
+          <text x="1110" y="585" font-size="22" fill="#68d391">မိတ်ဆွေနဲ့ မျက်နှာချင်းဆိုင် စကားပြော</text>
+        </g>
+        </svg>
+  whiteboardAssets:
+    - id: wb-title
+      kind: text
+      x: 270
+      y: 165
+      width: 780
+      height: 48
+      text: "The Friction Flip: Design Your Room"
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: wb-bad
+      kind: rectangle
+      x: 275
+      y: 255
+      width: 365
+      height: 295
+      rounded: true
+      strokeColor: "#e03131"
+      strokeStyle: dashed
+    - id: wb-bad-h
+      kind: text
+      x: 290
+      y: 280
+      width: 335
+      height: 40
+      text: "Add Friction"
+      fontSize: 30
+      strokeColor: "#e03131"
+      align: center
+    - id: wb-bad-1
+      kind: text
+      x: 290
+      y: 350
+      width: 335
+      height: 40
+      text: "Phone in next room"
+      fontSize: 28
+      strokeColor: "#1e1e1e"
+      align: center
+    - id: wb-bad-2
+      kind: text
+      x: 290
+      y: 425
+      width: 335
+      height: 40
+      text: "Log out of feeds"
+      fontSize: 28
+      strokeColor: "#e03131"
+      align: center
+    - id: wb-arr
+      kind: freedraw
+      stroke: arrow-right
+      x: 652
+      y: 385
+      width: 56
+      height: 36
+      strokeColor: "#1971c2"
+    - id: wb-good
+      kind: rectangle
+      x: 720
+      y: 255
+      width: 365
+      height: 295
+      rounded: true
+      strokeColor: "#2f9e44"
+    - id: wb-good-h
+      kind: text
+      x: 735
+      y: 280
+      width: 335
+      height: 40
+      text: "Remove Friction"
+      fontSize: 30
+      strokeColor: "#2f9e44"
+      align: center
+    - id: wb-good-1
+      kind: text
+      x: 735
+      y: 350
+      width: 335
+      height: 40
+      text: "Book on your desk"
+      fontSize: 28
+      strokeColor: "#1e1e1e"
+      align: center
+    - id: wb-good-2
+      kind: text
+      x: 735
+      y: 425
+      width: 335
+      height: 40
+      text: "Deep work ready"
+      fontSize: 28
+      strokeColor: "#2f9e44"
+      align: center
+
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 204
+
+runtime:
+  kind: webcontainer
+  adapterVersion: 1
+  defaultMode: live
+  initCommand: ""
+  runCommand: pnpm dev
+  environment: {}
+
+scenes:
+  - id: hook
+    chapter: Attention Economy နှင့် အိတ်ကပ်ထဲက စလော့စက်
+    narration: >-
+      [[mark:show-slot]] ညဘက်အိပ်ခါနီး ငါးမိနစ်ပဲ ဖုန်းကြည့်မယ်ဆိုပြီး နှစ်နာရီလောက် ဗီဒီယိုအတိုတွေ
+      ဆက်တိုက် scroll ပြီးတဲ့အခါ တကယ်ပျော်သွားပါသလား။ အများစုက ပင်ပန်းပြီး စိတ်ထဲ ဟာတာတာ ကျန်ခဲ့တတ်ပါတယ်။
+      [[mark:pt-slot]] ခေတ်သစ် tech ကုမ္ပဏီကြီးတွေဟာ ကျွန်တော်တို့ရဲ့ အာရုံစိုက်ချိန်ကို ငွေအဖြစ် ပြောင်းတဲ့
+      Attention Economy စီးပွားရေးပုံစံနဲ့ လည်ပတ်နေပါတယ်။ Pull-to-refresh နဲ့ infinite scroll တွေဟာ
+      ကာစီနိုက စလော့စက်လို Variable Reward နည်းပညာနဲ့ တမင်ဒီဇိုင်းဆွဲထားတာပါ။ [[mark:pt-dopa]]
+      စိတ်ရောဂါပါမောက္ခ Anna Lembke ရဲ့ Dopamine Nation စာအုပ်အရ အားထုတ်မှုမရှိဘဲ ရတဲ့ Cheap Dopamine တွေ
+      များလာလေ ဦးနှောက်က ပျော်ရွှင်မှု Baseline ကို အောက်ချလိုက်လေ ဖြစ်ပြီး စာဖတ်တာ၊ အလုပ်လုပ်တာတွေ
+      အားလုံး ပျင်းစရာ ဖြစ်ကုန်ပါတယ်။
+    sources:
+      - {
+          title: "Anna Lembke — Dopamine Nation (Dutton)",
+          url: "https://www.annalembke.com/dopamine-nation",
+        }
+      - { title: "Johann Hari — Stolen Focus (Crown)", url: "https://stolenfocusbook.com/" }
+    actions:
+      - { id: show-slot, type: slide.show, at: { mark: show-slot }, slideId: slot-1 }
+      - { id: pt-slot, type: slide.point, at: { mark: pt-slot }, target: { x: 0.67, y: 0.42 } }
+      - { id: pt-dopa, type: slide.point, at: { mark: pt-dopa }, target: { x: 0.67, y: 0.78 } }
+
+  - id: flow
+    chapter: ခဏတာ ပျော်ရွှင်မှုနှင့် စစ်မှန်သော ပြည့်ဝကျေနပ်မှု
+    narration: >-
+      [[mark:show-flow]] ဒါကြောင့် ခဏတာ ပျော်ရွှင်မှု Pleasure နဲ့ ရေရှည် ပြည့်ဝကျေနပ်မှု Fulfillment ကို
+      ပြတ်ပြတ်သားသား ခွဲခြားသိဖို့ လိုပါတယ်။ [[mark:pt-cheap]] အနီရောင်မျဉ်းက Cheap Pleasure ပါ။
+      စက္ကန့်ပိုင်းအတွင်း ခဏတက်သွားပေမဲ့ ချက်ချင်း အောက်ပြန်ပြုတ်ကျပြီး ပိုပိုလိုချင်လာတဲ့ စက်ဝိုင်းထဲ
+      ပိတ်မိသွားစေပါတယ်။ [[mark:pt-flow]] အစိမ်းရောင်မျဉ်းကတော့ Mihaly Csikszentmihalyi ပြောတဲ့
+      Flow State နဲ့ Earned Fulfillment ပါ။ ခက်ခဲတဲ့ project တစ်ခုကို အာရုံစူးစိုက်ပြီး ပြီးအောင် ဖန်တီးလိုက်ချိန်၊
+      စာအုပ်ကောင်းတစ်အုပ် ဖတ်ပြီးချိန် ရလာတဲ့ နက်ရှိုင်းတဲ့ ကျေနပ်မှုက အစမှာ အားထုတ်ရပေမဲ့ ရေရှည်မှာ
+      ကိုယ့်ကိုယ်ကိုယ် လေးစားမှုနဲ့ စစ်မှန်တဲ့ ပျော်ရွှင်မှုကို ပေးပါတယ်။
+    sources:
+      - {
+          title: "Mihaly Csikszentmihalyi — Flow: The Psychology of Optimal Experience",
+          url: "https://www.harpercollins.com/products/flow-mihaly-csikszentmihalyi",
+        }
+    actions:
+      - { id: show-flow, type: slide.show, at: { mark: show-flow }, slideId: flow-1 }
+      - { id: pt-cheap, type: slide.point, at: { mark: pt-cheap }, target: { x: 0.32, y: 0.855 } }
+      - { id: pt-flow, type: slide.point, at: { mark: pt-flow }, target: { x: 0.74, y: 0.38 } }
+
+  - id: defense
+    chapter: အာရုံကို ပြန်သိမ်းပိုက်မယ့် ဒိုင်း ၃ ခု
+    narration: >-
+      [[mark:show-def]] ကမ္ဘာ့အတော်ဆုံး အင်ဂျင်နီယာတွေ ရေးထားတဲ့ algorithm တွေကို စိတ်အားတစ်ခုတည်းနဲ့
+      မနိုင်နိုင်ပါဘူး။ Cal Newport ရဲ့ Digital Minimalism ကနေ ကိုယ့်အာရုံကို ကာကွယ်ဖို့ ဒိုင်း သုံးခု
+      တည်ဆောက်ကြပါမယ်။ [[mark:pt-d1]] ပထမ၊ လူသားမဟုတ်တဲ့ app တွေရဲ့ notification အားလုံးကို ပိတ်ပါ။
+      ဖုန်းက ကိုယ့်ကို ခေါ်နေတာ မဟုတ်ဘဲ ကိုယ်လိုအပ်မှ ဖွင့်ကြည့်တဲ့ အလေ့အကျင့် ပြန်ယူပါ။ [[mark:pt-d2]]
+      ဒုတိယ၊ မနက်ခင်း ပထမ ၆၀ မိနစ်မှာ ဖုန်းကို တခြားအခန်းမှာ ထားပြီး ဦးနှောက်အကြည်ဆုံးအချိန်ကို
+      ကိုယ့်အိပ်မက်အတွက်ပဲ သုံးပါ။ [[mark:pt-d3]] တတိယ၊ အားလပ်ချိန်မှာ ဖုန်း scroll နေမယ့်အစား
+      စာဖတ်တာ၊ အားကစားလုပ်တာ၊ မိတ်ဆွေနဲ့ မျက်နှာချင်းဆိုင် စကားပြောတာလို High-Quality Leisure တွေနဲ့
+      အစားထိုးပါ။
+    sources:
+      - {
+          title: "Cal Newport — Digital Minimalism (Portfolio)",
+          url: "https://calnewport.com/books/digital-minimalism/",
+        }
+    actions:
+      - { id: show-def, type: slide.show, at: { mark: show-def }, slideId: defense-1 }
+      - { id: pt-d1, type: slide.point, at: { mark: pt-d1 }, target: { x: 0.194, y: 0.41 } }
+      - { id: pt-d2, type: slide.point, at: { mark: pt-d2 }, target: { x: 0.5, y: 0.41 } }
+      - { id: pt-d3, type: slide.point, at: { mark: pt-d3 }, target: { x: 0.806, y: 0.41 } }
+
+  - id: friction
+    chapter: Friction Flip — ပတ်ဝန်းကျင်ကို ပြန်ဒီဇိုင်းဆွဲခြင်း
+    narration: >-
+      [[mark:close-slide]] စိတ်အားနဲ့ အမြဲတိုက်ခိုက်မနေဘဲ ပတ်ဝန်းကျင်ရဲ့ Friction ကို ပြောင်းပြန်လှန်နည်း
+      whiteboard ပေါ်မှာ ကြည့်ရအောင်။ [[mark:draw-bad]] ဘယ်ဘက်က Add Friction ပါ။ အာရုံခိုးတဲ့ social feed
+      တွေကို log out လုပ်ထားပါ၊ ဖုန်းကို စားပွဲပေါ်မတင်ဘဲ တခြားအခန်းမှာ ထားပြီး ယူရခက်အောင် လုပ်ထားပါ။
+      [[mark:draw-good]] ညာဘက်က Remove Friction ပါ။ ဖတ်မယ့် စာအုပ်ကို ခေါင်းအုံးဘေးမှာ တင်ထားပါ၊
+      လုပ်မယ့် project ကို စားပွဲပေါ်မှာ အဆင်သင့် ဖွင့်ထားပါ။ အကျင့်ကောင်းကို လွယ်အောင်၊ အကျင့်ဆိုးကို
+      ခက်အောင် ဒီဇိုင်းဆွဲလိုက်ရုံပါပဲ။
+    sources:
+      - {
+          title: "Cal Newport — Digital Minimalism: Attention Architecture",
+          url: "https://calnewport.com/books/digital-minimalism/",
+        }
+    actions:
+      - { id: close-slide, type: slide.close, at: { mark: close-slide } }
+      - id: draw-bad
+        type: whiteboard.apply
+        at: { mark: draw-bad }
+        open: true
+        upsertIds: [wb-title, wb-bad, wb-bad-h, wb-bad-1, wb-bad-2]
+        drawMs: 1800
+      - id: draw-good
+        type: whiteboard.apply
+        at: { mark: draw-good }
+        upsertIds: [wb-arr, wb-good, wb-good-h, wb-good-1, wb-good-2]
+        drawMs: 1800
+      - {
+          id: pt-good,
+          type: whiteboard.point,
+          at: { afterAction: draw-good },
+          target: { assetId: wb-good-2 },
+        }
+
+  - id: practice
+    chapter: ၁၅ မိနစ် Attention Audit လေ့ကျင့်ခန်း
+    narration: >-
+      [[mark:open-nb]] အခု notebook ထဲမှာ ဒီ lesson ရဲ့ အဓိကအချက် သုံးချက်နဲ့ ၁၅ မိနစ် Attention Audit
+      လေ့ကျင့်ခန်းကို ထည့်လိုက်ပါမယ်။ [[mark:type-nb]] မှတ်ထားရမယ့် အချက် သုံးချက်က ပထမ၊ အလကားသုံးရတဲ့
+      feed တွေမှာ ကိုယ့်အာရုံစိုက်ချိန်ဟာ ရောင်းကုန်ပစ္စည်း ဖြစ်ပါတယ်။ ဒုတိယ၊ ခဏတာ Cheap Pleasure ထက်
+      အားထုတ်ဖန်တီးရတဲ့ Earned Fulfillment ကို ရွေးပါ။ တတိယ၊ စိတ်အားတစ်ခုတည်း အားမကိုးဘဲ Friction Flip
+      နဲ့ ပတ်ဝန်းကျင်ကို ပြင်ပါ။ [[mark:sel-ex]] ဒီနေရာမှာ pause လုပ်ပြီး ကိုယ့်ဖုန်း Screen Time ကို
+      ဖွင့်ကြည့်ကာ အချိန်အများဆုံး ယူနေတဲ့ app နှစ်ခုရဲ့ notification ကို အခုချက်ချင်း ပိတ်ကြည့်ပါ။
+      ကိုယ့်အာရုံကို ကိုယ်ပြန်ပိုင်ဆိုင်ပြီဆိုရင် နောက် lesson 2.5 မှာ ဘယ်လိုဆရာနဲ့ ပတ်ဝန်းကျင်ကို
+      ရွေးချယ်သင်ယူသင့်လဲဆိုတာ ဆက်လေ့လာသွားကြပါမယ်။
+    sources:
+      - {
+          title: "Life, Learning & Career Mastery Course Outline — Lesson 2.4",
+          url: "https://github.com/channyeintun/next-editor",
+        }
+    actions:
+      - { id: close-wb, type: whiteboard.apply, at: { mark: open-nb }, open: false }
+      - {
+          id: open-nb,
+          type: workspace.openFile,
+          at: { afterAction: close-wb },
+          path: notebook/08-fulfillment-attention-economy.md,
+        }
+      - id: type-nb
+        type: editor.type
+        at: { mark: type-nb }
+        target:
+          {
+            file: notebook/08-fulfillment-attention-economy.md,
+            after: "## My Attention Defense Plan\n",
+            occurrence: 1,
+          }
+        text: |
+
+          ### 3 Key Takeaways
+          1. Infinite feeds are engineered as variable-reward slot machines for your attention.
+          2. Cheap dopamine lowers your baseline; Flow and earned craft build deep fulfillment.
+          3. Flip friction: make distractions hard to reach and deep work effortless to start.
+
+          ### 15-Minute Attention Audit (Pause & Fill In)
+          - **Top 2 time-draining apps on my Screen Time report:** 
+          - **Notifications I turned off right now:** 
+          - **My daily phone-free Deep Work window:** 
+          - **One High-Quality Leisure activity I will do this week:** 
+        cadence: line-by-line
+      - id: sel-ex
+        type: editor.select
+        at: { mark: sel-ex }
+        target:
+          {
+            file: notebook/08-fulfillment-attention-economy.md,
+            text: "### 15-Minute Attention Audit (Pause & Fill In)\n- **Top 2 time-draining apps on my Screen Time report:** ",
+            occurrence: 1,
+          }
+      - {
+          id: expect-nb,
+          type: expect.file,
+          at: { afterAction: type-nb },
+          path: notebook/08-fulfillment-attention-economy.md,
+          contains: "### 15-Minute Attention Audit",
+        }
+
+checks:
+  - { type: timing.p95Ms, max: 300 }

@@ -1,0 +1,431 @@
+# Life, Learning & Career Mastery — Lesson 4.2 (Burmese)
+# Module 4: Communication, People Skills & Networking
+# Topic: Effective Communication — Depth, Warmth & Listening First
+# Anchor books: How to Win Friends and Influence People (Dale Carnegie); Never Split the Difference (Chris Voss); Nonviolent Communication (Marshall Rosenberg)
+schemaVersion: 1
+
+lesson:
+  slug: life-mastery-15-effective-communication
+  title: "Life & Career 15: ထိရောက်သော ပြောဆိုဆက်ဆံရေးနှင့် နားထောင်တတ်မှု စွမ်းအား"
+  locale: my-MM
+  workspace:
+    lessonType: javascript
+    name: Life & Career Mastery
+    entryFilePath: notebook/15-effective-communication.md
+    sidebarStartsCollapsed: true
+    files:
+      README.md: |
+        # ဘဝ၊ အသိပညာနှင့် အသက်မွေးဝမ်းကျောင်းဆိုင်ရာ လက်တွေ့လမ်းညွှန်
+
+        ## Module 4 — Lesson 4.2
+        - **Lesson 4.2**: ထိရောက်သော ပြောဆိုဆက်ဆံရေး (`notebook/15-effective-communication.md`)
+        - Anchor Books: *How to Win Friends and Influence People* (Carnegie), *Never Split the Difference* (Voss), *Nonviolent Communication* (Rosenberg)
+      notebook/15-effective-communication.md: |+
+        # Lesson 4.2 — Effective Communication
+
+        ## Core Principle
+        > "Talk to someone about themselves and they will listen for hours — listen first, speak last."
+        > — Inspired by Dale Carnegie
+
+        ## My Listen-First Communication Practice
+      package.json: |
+        {
+          "name": "life-career-mastery",
+          "private": true,
+          "version": "1.0.0",
+          "scripts": {
+            "dev": "echo concept lesson: nothing to run"
+          }
+        }
+  slides:
+    - id: iceberg-1
+      contentType: html
+      name: "The Communication Iceberg — Depth Before Polish"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+        <style>
+          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
+          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+          @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+          .in{animation:in .55s ease-out both}
+          .d1{animation-delay:.22s}
+          .ice{animation:bob 4s ease-in-out infinite}
+          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+        </style>
+        <defs>
+          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
+          <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e2a3a" stop-opacity="0.7"/><stop offset="1" stop-color="#0b0e14" stop-opacity="0.95"/></linearGradient>
+        </defs>
+        <rect width="1600" height="900" fill="#0b0e14"/>
+        <rect width="1600" height="900" fill="url(#dots)"/>
+        <rect x="0" y="425" width="1600" height="475" fill="url(#sea)"/>
+        <line x1="0" y1="425" x2="1600" y2="425" stroke="#4fd1c5" stroke-width="3" stroke-dasharray="12 8"/>
+        <text x="80" y="84" font-size="22" fill="#4fd1c5" font-weight="700" letter-spacing="0.16em">MODULE 4 · LESSON 4.2 · EFFECTIVE COMMUNICATION</text>
+        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">စကားပြောနည်းလှည့်ကွက်တွေထက် အတွေးနဲ့ ဘာသာစကား အခြေခံက ပိုအရေးကြီးတယ်</text>
+        <g class="ice">
+          <polygon points="380,250 475,425 285,425" fill="#e2e8f0" opacity="0.9" stroke="#f6c453" stroke-width="3"/>
+          <polygon points="285,425 475,425 585,610 495,790 250,775 180,595" fill="#4fd1c5" opacity="0.24" stroke="#4fd1c5" stroke-width="3.5"/>
+          <text x="380" y="390" font-size="20" text-anchor="middle" fill="#0b0e14" font-weight="800">10% Tricks</text>
+          <text x="380" y="555" font-size="28" text-anchor="middle" fill="#edf2f7" font-weight="700">90% Foundation</text>
+          <text x="380" y="605" font-size="22" text-anchor="middle" fill="#4fd1c5" font-weight="600">Reading · Clarity</text>
+          <text x="380" y="645" font-size="22" text-anchor="middle" fill="#4fd1c5" font-weight="600">Language · Sincerity</text>
+        </g>
+        <g class="in">
+          <rect x="690" y="220" width="820" height="175" rx="22" fill="#121824" stroke="#f6c453" stroke-width="2.5"/>
+          <text x="730" y="278" font-size="28" fill="#f6c453" font-weight="700">Visible Surface (10%): Speaking Techniques</text>
+          <text x="730" y="330" font-size="23" fill="#cbd5e0">လေယူလေသိမ်း၊ body language နဲ့ sales lines တွေချည်း သုံးရင်</text>
+          <text x="730" y="368" font-size="23" fill="#fc8181">လူတွေက အတုအယောင်မှန်း ချက်ချင်း ခံစားသိရှိသွားတတ်တယ်</text>
+        </g>
+        <g class="in d1">
+          <rect x="690" y="470" width="820" height="310" rx="22" fill="#121824" stroke="#4fd1c5" stroke-width="3"/>
+          <text x="730" y="532" font-size="29" fill="#4fd1c5" font-weight="700">Hidden Base (90%): Depth Before Polish</text>
+          <text x="730" y="595" font-size="24" fill="#edf2f7">• စာများများဖတ်ထားမှ ဝေါဟာရကြွယ်ပြီး အတွေးကြည်လင်မယ်</text>
+          <text x="730" y="650" font-size="24" fill="#edf2f7">• ဘာသာစကားစွမ်းရည် ခိုင်မာမှ ရှုပ်ထွေးတာကို ရှင်းအောင် ပြောနိုင်မယ်</text>
+          <text x="730" y="715" font-size="24" fill="#68d391" font-weight="600">အတွေးရှင်းလင်းသူရဲ့ ရိုးရှင်းတဲ့ စကားက လှည့်ကွက်အားလုံးထက် သာ</text>
+        </g>
+        </svg>
+    - id: pillars-1
+      contentType: html
+      name: "4 Pillars of Warmth & Listening First"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+        <style>
+          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
+          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+          .in{animation:in .55s ease-out both}
+          .d1{animation-delay:.15s}.d2{animation-delay:.3s}.d3{animation-delay:.45s}
+          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+        </style>
+        <defs>
+          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
+          <radialGradient id="g1" cx="0.5" cy="0.2" r="0.8"><stop offset="0" stop-color="#68d391" stop-opacity="0.14"/><stop offset="1" stop-color="#68d391" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="#0b0e14"/>
+        <rect width="1600" height="900" fill="url(#dots)"/>
+        <rect width="1600" height="900" fill="url(#g1)"/>
+        <text x="80" y="84" font-size="22" fill="#68d391" font-weight="700" letter-spacing="0.16em">DALE CARNEGIE · CHRIS VOSS · NONVIOLENT COMMUNICATION</text>
+        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">လူတိုင်း ချစ်ခင်လေးစားစေမယ့် ဆက်ဆံရေး မဏ္ဍိုင် ၄ ခု</text>
+        <g class="in">
+          <rect x="95" y="220" width="680" height="275" rx="22" fill="#121824" stroke="#4fd1c5" stroke-width="2.5"/>
+          <text x="135" y="280" font-size="29" fill="#4fd1c5" font-weight="700">1. Good Listener First</text>
+          <text x="135" y="338" font-size="23" fill="#edf2f7">ပြန်ပြောဖို့ စောင့်နားထောင်တာ မဟုတ်ဘဲ</text>
+          <text x="135" y="378" font-size="23" fill="#cbd5e0">တစ်ဖက်သားကို တကယ် နားလည်ဖို့ ဂရုတစိုက် နားထောင်ပါ</text>
+          <text x="135" y="425" font-size="22" fill="#4fd1c5">Chris Voss: Mirroring &amp; Tactical Empathy</text>
+        </g>
+        <g class="in d1">
+          <rect x="825" y="220" width="680" height="275" rx="22" fill="#121824" stroke="#f6c453" stroke-width="2.5"/>
+          <text x="865" y="280" font-size="29" fill="#f6c453" font-weight="700">2. Sincere Appreciation</text>
+          <text x="865" y="338" font-size="23" fill="#edf2f7">မြှောက်ပင့်ပြောတဲ့ Flattery မဟုတ်ဘဲ</text>
+          <text x="865" y="378" font-size="23" fill="#cbd5e0">သူ့ကြိုးစားမှုရဲ့ တိကျတဲ့ အချက်ကို စိတ်ရင်းနဲ့ ချီးကျူးပါ</text>
+          <text x="865" y="425" font-size="22" fill="#f6c453">Dale Carnegie: Specific &amp; Honest Praise</text>
+        </g>
+        <g class="in d2">
+          <rect x="95" y="535" width="680" height="275" rx="22" fill="#121824" stroke="#68d391" stroke-width="2.5"/>
+          <text x="135" y="595" font-size="29" fill="#68d391" font-weight="700">3. Smile &amp; Warmth</text>
+          <text x="135" y="653" font-size="23" fill="#edf2f7">ပြုံးရွှင်တဲ့ မျက်နှာ၊ ကြင်နာတဲ့ လေသံနဲ့</text>
+          <text x="135" y="693" font-size="23" fill="#cbd5e0">နာမည်မှတ်မိခြင်းက တစ်ဖက်သားရဲ့ ကာကွယ်စိတ်ကို ပြေစေ</text>
+          <text x="135" y="740" font-size="22" fill="#68d391">အပေးအယူ မမျှော်ကိုးဘဲ ကူညီပေးကမ်းတတ်မှု</text>
+        </g>
+        <g class="in d3">
+          <rect x="825" y="535" width="680" height="275" rx="22" fill="#121824" stroke="#b794f6" stroke-width="2.5"/>
+          <text x="865" y="595" font-size="29" fill="#b794f6" font-weight="700">4. Speak Without Blame</text>
+          <text x="865" y="653" font-size="23" fill="#edf2f7">Marshall Rosenberg ရဲ့ Nonviolent Communication —</text>
+          <text x="865" y="693" font-size="23" fill="#cbd5e0">လူပုဂ္ဂိုလ်ကို မတိုက်ခိုက်ဘဲ အဖြစ်အပျက်နဲ့ လိုအပ်ချက်ကို ပြော</text>
+          <text x="865" y="740" font-size="22" fill="#b794f6">ပြဿနာကို အတူဖြေရှင်းဖို့ ဦးတည်ပါ</text>
+        </g>
+        </svg>
+    - id: home-1
+      contentType: html
+      name: "The Closest Circle Test"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+        <style>
+          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
+          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+          @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+          .in{animation:in .55s ease-out both}
+          .d1{animation-delay:.22s}
+          .heart{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out infinite}
+          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+        </style>
+        <defs>
+          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
+          <radialGradient id="g1" cx="0.5" cy="0.52" r="0.6"><stop offset="0" stop-color="#f6c453" stop-opacity="0.15"/><stop offset="1" stop-color="#f6c453" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="#0b0e14"/>
+        <rect width="1600" height="900" fill="url(#dots)"/>
+        <rect width="1600" height="900" fill="url(#g1)"/>
+        <text x="80" y="84" font-size="22" fill="#f6c453" font-weight="700" letter-spacing="0.16em">THE CLOSEST CIRCLE TEST</text>
+        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">သူစိမ်းနဲ့ အထက်လူကြီးရှေ့တင် မဟုတ်ဘဲ အနီးကပ်ဆုံးလူတွေကိုပါ ကြင်နာပါ</text>
+        <g class="in">
+          <rect x="110" y="255" width="620" height="515" rx="24" fill="#121824" stroke="#fc8181" stroke-width="2.5"/>
+          <text x="420" y="325" font-size="30" text-anchor="middle" fill="#fc8181" font-weight="700">✗ Performative Politeness</text>
+          <text x="155" y="420" font-size="25" fill="#edf2f7">• သူဌေးနဲ့ client ရှေ့မှာ ပြုံးချိုနေပြီး</text>
+          <text x="155" y="472" font-size="25" fill="#cbd5e0">  မိဘ၊ မောင်နှမ၊ ဂျူနီယာတွေကို စိတ်တိုအော်ငေါက်</text>
+          <text x="155" y="555" font-size="24" fill="#fc8181">အဲဒါ ဆက်ဆံရေး ကျွမ်းကျင်တာ မဟုတ်ဘဲ</text>
+          <text x="155" y="598" font-size="24" fill="#fc8181">အကျိုးအမြတ်ကြည့် ဟန်ဆောင်နေတာပါ</text>
+        </g>
+        <g class="in d1">
+          <rect x="870" y="255" width="620" height="515" rx="24" fill="#121824" stroke="#68d391" stroke-width="3"/>
+          <rect x="870" y="255" width="620" height="515" rx="24" fill="#68d391" opacity="0.07"/>
+          <circle cx="1180" cy="395" r="46" fill="#68d391" opacity="0.2" stroke="#68d391" stroke-width="3" class="heart"/>
+          <text x="1180" y="405" font-size="28" text-anchor="middle" fill="#68d391" font-weight="700">♥</text>
+          <text x="1180" y="325" font-size="30" text-anchor="middle" fill="#68d391" font-weight="700">✓ Authentic Gentleness</text>
+          <text x="915" y="505" font-size="25" fill="#edf2f7">• ကိုယ့်ကို အချစ်ဆုံး မိသားစု၊ သူငယ်ချင်းနဲ့</text>
+          <text x="915" y="555" font-size="25" fill="#edf2f7">  လုပ်ဖော်ကိုင်ဖက်တိုင်းကို ကြင်နာစွာ ဆက်ဆံ</text>
+          <text x="915" y="640" font-size="24" fill="#68d391" font-weight="600">အိမ်မှာ လေ့ကျင့်ထားတဲ့ ကြင်နာမှုက</text>
+          <text x="915" y="685" font-size="24" fill="#68d391" font-weight="600">အခန်းတိုင်းထဲ သဘာဝကျကျ ပါသွားပါတယ်</text>
+        </g>
+        </svg>
+  whiteboardAssets:
+    - id: wb-title
+      kind: text
+      x: 270
+      y: 165
+      width: 780
+      height: 48
+      text: "Sincere Praise vs. Cheap Flattery"
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: wb-bad
+      kind: rectangle
+      x: 275
+      y: 265
+      width: 365
+      height: 265
+      rounded: true
+      strokeColor: "#e03131"
+      strokeStyle: dashed
+    - id: wb-bad-h
+      kind: text
+      x: 290
+      y: 295
+      width: 335
+      height: 40
+      text: "Cheap Flattery"
+      fontSize: 30
+      strokeColor: "#e03131"
+      align: center
+    - id: wb-bad-1
+      kind: text
+      x: 290
+      y: 380
+      width: 335
+      height: 80
+      text: "Vague & fake:\nYou are so smart!"
+      fontSize: 28
+      strokeColor: "#1e1e1e"
+      align: center
+    - id: wb-arr
+      kind: freedraw
+      stroke: arrow-right
+      x: 652
+      y: 380
+      width: 56
+      height: 36
+      strokeColor: "#1971c2"
+    - id: wb-good
+      kind: rectangle
+      x: 720
+      y: 265
+      width: 365
+      height: 265
+      rounded: true
+      strokeColor: "#2f9e44"
+    - id: wb-good-h
+      kind: text
+      x: 735
+      y: 295
+      width: 335
+      height: 40
+      text: "Sincere Praise"
+      fontSize: 30
+      strokeColor: "#2f9e44"
+      align: center
+    - id: wb-good-1
+      kind: text
+      x: 735
+      y: 380
+      width: 335
+      height: 80
+      text: "Specific effort\n+ real impact"
+      fontSize: 28
+      strokeColor: "#2f9e44"
+      align: center
+
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 402
+
+runtime:
+  kind: webcontainer
+  adapterVersion: 1
+  defaultMode: live
+  initCommand: ""
+  runCommand: pnpm dev
+  environment: {}
+
+scenes:
+  - id: iceberg
+    chapter: စကားပြောနည်းလှည့်ကွက်ထက် အတွေးနှင့် ဘာသာစကား အခြေခံ
+    narration: >-
+      [[mark:show-ice]] ဘာကြောင့် communication hack တွေ၊ ကျက်ထားတဲ့ sales line တွေ ပြောတဲ့အခါ လူတွေက
+      ချက်ချင်း သံသယဝင်သွားပြီး တချို့အေးဆေးတဲ့ လူတွေကျတော့ အခန်းထဲဝင်လာရုံနဲ့ လူတိုင်း လေးစားနွေးထွေးသွားရတာလဲ။
+      [[mark:pt-tip]] ဆက်ဆံရေးဟာ ရေခဲတောင်တစ်လုံးလိုပါပဲ။ အပေါ်ယံ ၁၀ ရာခိုင်နှုန်းက လေယူလေသိမ်းနဲ့
+      စကားပြောနည်းစနစ်တွေပါ။ အဲဒါတွေချည်း အားကိုးရင် ဟန်ဆောင်မှန်း ချက်ချင်း ပေါ်သွားပါတယ်။
+      [[mark:pt-base]] ရေအောက် ၉၀ ရာခိုင်နှုန်း အခြေခံကတော့ စာများများဖတ်ထားခြင်း၊ ဘာသာစကားစွမ်းရည်
+      ခိုင်မာခြင်းနဲ့ အတွေးကြည်လင်ခြင်း ဖြစ်ပါတယ်။ ကိုယ့်အတွေး ရှုပ်ထွေးပြီး ဝေါဟာရ နည်းနေရင်
+      ဘယ်စကားပြောနည်းစနစ်ကမှ မကယ်နိုင်ပါဘူး။
+    sources:
+      - {
+          title: "Dale Carnegie — How to Win Friends and Influence People (1936)",
+          url: "https://www.dalecarnegie.com/en/resources/how-to-win-friends-and-influence-people",
+        }
+    actions:
+      - { id: show-ice, type: slide.show, at: { mark: show-ice }, slideId: iceberg-1 }
+      - { id: pt-tip, type: slide.point, at: { mark: pt-tip }, target: { x: 0.68, y: 0.34 } }
+      - { id: pt-base, type: slide.point, at: { mark: pt-base }, target: { x: 0.68, y: 0.62 } }
+
+  - id: pillars
+    chapter: နားထောင်တတ်မှုနှင့် ကြင်နာမှု မဏ္ဍိုင် ၄ ခု
+    narration: >-
+      [[mark:show-pil]] ၁၉၃၆ ခုနှစ် Dale Carnegie ကနေ ခေတ်သစ် FBI ညှိနှိုင်းရေးမှူး Chris Voss နဲ့
+      Marshall Rosenberg အထိ ဆက်ဆံရေးပညာရှင် အားလုံး တညီတညွတ်တည်း ပြောတဲ့ မဏ္ဍိုင် လေးခု ရှိပါတယ်။
+      [[mark:pt-l1]] ပထမ၊ Good Listener First — ပြန်ပြောဖို့ စောင့်နားထောင်တာ မဟုတ်ဘဲ တစ်ဖက်သားကို
+      တကယ် နားလည်ဖို့ ဂရုတစိုက် နားထောင်ပါ။ [[mark:pt-l2]] ဒုတိယ၊ Sincere Appreciation — မြှောက်ပင့်တာ
+      မဟုတ်ဘဲ သူ့ကြိုးစားမှုကို စိတ်ရင်းနဲ့ ချီးကျူးပါ။ [[mark:pt-l3]] တတိယ၊ ပြုံးရွှင်တဲ့ မျက်နှာ၊
+      နာမည်မှတ်မိခြင်းနဲ့ အပေးအယူမမျှော်ဘဲ ကူညီတတ်မှုပါ။ [[mark:pt-l4]] စတုတ္ထ၊ လူပုဂ္ဂိုလ်ကို
+      အပြစ်မတင်ဘဲ အဖြစ်အပျက်နဲ့ လိုအပ်ချက်ကိုသာ ရှင်းရှင်းလင်းလင်း ပြောဆိုတဲ့ Nonviolent Communication
+      ဖြစ်ပါတယ်။
+    sources:
+      - {
+          title: "Chris Voss — Never Split the Difference (Harper Business)",
+          url: "https://www.blackswanltd.com/never-split-the-difference",
+        }
+      - {
+          title: "Marshall Rosenberg — Nonviolent Communication (PuddleDancer Press)",
+          url: "https://www.cnvc.org/",
+        }
+    actions:
+      - { id: show-pil, type: slide.show, at: { mark: show-pil }, slideId: pillars-1 }
+      - { id: pt-l1, type: slide.point, at: { mark: pt-l1 }, target: { x: 0.27, y: 0.34 } }
+      - { id: pt-l2, type: slide.point, at: { mark: pt-l2 }, target: { x: 0.73, y: 0.34 } }
+      - { id: pt-l3, type: slide.point, at: { mark: pt-l3 }, target: { x: 0.27, y: 0.69 } }
+      - { id: pt-l4, type: slide.point, at: { mark: pt-l4 }, target: { x: 0.73, y: 0.69 } }
+
+  - id: home
+    chapter: အနီးကပ်ဆုံး လူတွေအပေါ် ကြင်နာမှု စမ်းသပ်ချက်
+    narration: >-
+      [[mark:show-home]] မြန်မာ့လူမှုပတ်ဝန်းကျင်နဲ့ မိသားစုတွေမှာ အထူးသတိထားရမယ့် အချက်တစ်ခု ရှိပါတယ်။
+      [[mark:pt-perf]] တချို့လူတွေက သူဌေးနဲ့ client ရှေ့မှာ ပြုံးချိုယဉ်ကျေးနေပြီး အိမ်ပြန်ရောက်ရင်
+      မိဘ၊ မောင်နှမ၊ ဂျူနီယာတွေကို စိတ်တိုအော်ငေါက်တတ်ကြပါတယ်။ အဲဒါ ဆက်ဆံရေး ကောင်းတာ မဟုတ်ဘဲ
+      အကျိုးအမြတ်ကြည့် ဟန်ဆောင်နေတာပါ။ [[mark:pt-auth]] စစ်မှန်တဲ့ ကြင်နာမှုကို ကိုယ့်အနားမှာ
+      အမြဲရှိနေတဲ့ မိသားစုနဲ့ လုပ်ဖော်ကိုင်ဖက်တွေဆီကနေ စတင်လေ့ကျင့်ပါ။ အိမ်မှာ တကယ် ကြင်နာတတ်သူရဲ့
+      နွေးထွေးမှုက ဘယ်အစည်းအဝေးခန်းထဲ ဝင်ဝင် သဘာဝကျကျ ပါသွားပါလိမ့်မယ်။
+    sources:
+      - {
+          title: "Dale Carnegie — Fundamental Techniques in Handling People",
+          url: "https://www.dalecarnegie.com/en/resources/how-to-win-friends-and-influence-people",
+        }
+    actions:
+      - { id: show-home, type: slide.show, at: { mark: show-home }, slideId: home-1 }
+      - { id: pt-perf, type: slide.point, at: { mark: pt-perf }, target: { x: 0.26, y: 0.39 } }
+      - { id: pt-auth, type: slide.point, at: { mark: pt-auth }, target: { x: 0.74, y: 0.39 } }
+
+  - id: praise
+    chapter: စစ်မှန်သော ချီးကျူးမှုနှင့် မြှောက်ပင့်မှု ကွာခြားချက်
+    narration: >-
+      [[mark:close-slide]] စစ်မှန်တဲ့ ချီးကျူးမှုနဲ့ မြှောက်ပင့်မှု ဘယ်လိုကွာလဲ whiteboard ပေါ်မှာ
+      ကြည့်ရအောင်။ [[mark:draw-bad]] ဘယ်ဘက်က Cheap Flattery ပါ — မင်းက အရမ်းတော်တာပဲလို့ အကြောင်းအရင်း
+      မပါဘဲ ယေဘုယျ ပြောလိုက်တာမျိုးပါ။ [[mark:draw-good]] ညာဘက်ကတော့ Sincere Praise ပါ — သူ့ရဲ့
+      တိကျတဲ့ ကြိုးစားမှုနဲ့ အဲဒီကြိုးစားမှုက ဘယ်လိုအကျိုးသက်ရောက်မှု ရှိခဲ့လဲဆိုတာ ထည့်ပြောပေးတာပါ။
+      အဲဒီလို တိကျတဲ့ ချီးကျူးစကားတစ်ခွန်းက လူတစ်ယောက်ရဲ့ တစ်နေ့လုံးကို အားအင်ပြည့်သွားစေနိုင်ပါတယ်။
+    sources:
+      - {
+          title: "Dale Carnegie — Give Honest and Sincere Appreciation",
+          url: "https://www.dalecarnegie.com/en/resources/how-to-win-friends-and-influence-people",
+        }
+    actions:
+      - { id: close-slide, type: slide.close, at: { mark: close-slide } }
+      - id: draw-bad
+        type: whiteboard.apply
+        at: { mark: draw-bad }
+        open: true
+        upsertIds: [wb-title, wb-bad, wb-bad-h, wb-bad-1]
+        drawMs: 1500
+      - id: draw-good
+        type: whiteboard.apply
+        at: { mark: draw-good }
+        upsertIds: [wb-arr, wb-good, wb-good-h, wb-good-1]
+        drawMs: 1500
+      - {
+          id: pt-good,
+          type: whiteboard.point,
+          at: { afterAction: draw-good },
+          target: { assetId: wb-good-1 },
+        }
+
+  - id: practice
+    chapter: Listen First နှင့် Sincere Compliment လေ့ကျင့်ခန်း
+    narration: >-
+      [[mark:open-nb]] အခု notebook ထဲမှာ ဒီ lesson ရဲ့ အဓိကအချက် သုံးချက်နဲ့ နေ့စဉ် လက်တွေ့လေ့ကျင့်ခန်းကို
+      ထည့်သွင်းလိုက်ပါမယ်။ [[mark:type-nb]] မှတ်ထားရမယ့် အချက် သုံးချက်က ပထမ၊ စကားပြောကောင်းဖို့
+      လှည့်ကွက်တွေထက် စာဖတ်ခြင်းနဲ့ ဘာသာစကားစွမ်းရည်ကို အရင်ခိုင်မာအောင် တည်ဆောက်ပါ။ ဒုတိယ၊
+      ပြန်ပြောဖို့ မစောင့်ဘဲ နားလည်ဖို့ အရင်နားထောင်ပါ။ တတိယ၊ မိသားစုနဲ့ အနီးကပ်ဆုံးလူတွေဆီကစပြီး
+      ကြင်နာမှုနဲ့ စစ်မှန်တဲ့ ချီးကျူးမှုကို ကျင့်သုံးပါ။ [[mark:sel-ex]] ဒီနေရာမှာ pause လုပ်ပြီး
+      ဒီနေ့ စကားပြောမယ့် လူတစ်ယောက်အတွက် Listen First စည်းမျဉ်းနဲ့ တိကျတဲ့ ချီးကျူးစကား တစ်ကြောင်းကို
+      ကြိုတင်ရေးမှတ်ကြည့်ပါ။ အဲဒီနောက် အလုပ်ခွင်၊ presentation နဲ့ interview တွေမှာ ဘယ်လိုအသုံးချမလဲဆိုတာ
+      နောက် lesson 4.3 Soft Skills နဲ့ Networking မှာ ဆက်လေ့လာကြပါမယ်။
+    sources:
+      - {
+          title: "Life, Learning & Career Mastery Course Outline — Lesson 4.2",
+          url: "https://github.com/channyeintun/next-editor",
+        }
+    actions:
+      - { id: close-wb, type: whiteboard.apply, at: { mark: open-nb }, open: false }
+      - {
+          id: open-nb,
+          type: workspace.openFile,
+          at: { afterAction: close-wb },
+          path: notebook/15-effective-communication.md,
+        }
+      - id: type-nb
+        type: editor.type
+        at: { mark: type-nb }
+        target:
+          {
+            file: notebook/15-effective-communication.md,
+            after: "## My Listen-First Communication Practice\n",
+            occurrence: 1,
+          }
+        text: |
+
+          ### 3 Key Takeaways
+          1. Build reading, clear thinking, and language depth before speaking techniques.
+          2. Practice Listen First, Speak Last with genuine curiosity and tactical empathy.
+          3. Start kindness and sincere, specific appreciation with the people closest to you.
+
+          ### Today's Communication Practice (Pause & Fill In)
+          - **One conversation today where I will listen first without interrupting:** 
+          - **One specific, sincere compliment I will give (effort + why it mattered):** 
+          - **One family member or junior teammate I will speak to with extra patience today:** 
+        cadence: line-by-line
+      - id: sel-ex
+        type: editor.select
+        at: { mark: sel-ex }
+        target:
+          {
+            file: notebook/15-effective-communication.md,
+            text: "### Today's Communication Practice (Pause & Fill In)\n- **One conversation today where I will listen first without interrupting:** ",
+            occurrence: 1,
+          }
+      - {
+          id: expect-nb,
+          type: expect.file,
+          at: { afterAction: type-nb },
+          path: notebook/15-effective-communication.md,
+          contains: "### Today's Communication Practice",
+        }
+
+checks:
+  - { type: timing.p95Ms, max: 300 }

@@ -1,0 +1,444 @@
+# Life, Learning & Career Mastery — Lesson 3.2 (Burmese)
+# Module 3: Thinking, Psychology & Reading
+# Topic: How the Brain Works & Cognitive Biases (System 1 vs. System 2)
+# Anchor books: Thinking, Fast and Slow (Daniel Kahneman); Poor Charlie's Almanack (Charlie Munger)
+schemaVersion: 1
+
+lesson:
+  slug: life-mastery-11-system1-system2-biases
+  title: "Life & Career 11: System 1 vs. System 2 နှင့် Cognitive Biases များ"
+  locale: my-MM
+  workspace:
+    lessonType: javascript
+    name: Life & Career Mastery
+    entryFilePath: notebook/11-system1-system2-biases.md
+    sidebarStartsCollapsed: true
+    files:
+      README.md: |
+        # ဘဝ၊ အသိပညာနှင့် အသက်မွေးဝမ်းကျောင်းဆိုင်ရာ လက်တွေ့လမ်းညွှန်
+
+        ## Module 3 — Lesson 3.2
+        - **Lesson 3.2**: ဦးနှောက်၏ အလုပ်လုပ်ပုံနှင့် Cognitive Biases (`notebook/11-system1-system2-biases.md`)
+        - Anchor Books: *Thinking, Fast and Slow* (Kahneman), *Poor Charlie's Almanack* (Munger)
+      notebook/11-system1-system2-biases.md: |+
+        # Lesson 3.2 — System 1 vs. System 2 & Cognitive Biases
+
+        ## Core Principle
+        > "Nothing in life is as important as you think it is, while you are thinking about it."
+        > — Daniel Kahneman
+
+        ## My Debiasing & Steelmanning Practice
+      package.json: |
+        {
+          "name": "life-career-mastery",
+          "private": true,
+          "version": "1.0.0",
+          "scripts": {
+            "dev": "echo concept lesson: nothing to run"
+          }
+        }
+  slides:
+    - id: systems-1
+      contentType: html
+      name: "System 1 vs System 2 Dual Brain Engine"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+        <style>
+          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
+          .mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+          @keyframes fast{0%{offset-distance:0%;opacity:0}10%{opacity:1}90%{opacity:1}100%{offset-distance:100%;opacity:0}}
+          @keyframes slow{0%{offset-distance:0%;opacity:0}10%{opacity:1}90%{opacity:1}100%{offset-distance:100%;opacity:0}}
+          .in{animation:in .55s ease-out both}
+          .d1{animation-delay:.22s}
+          .f1{opacity:0;offset-path:path('M 145 365 L 690 365');animation:fast 1.2s linear infinite}
+          .s1{opacity:0;offset-path:path('M 905 365 L 1455 365');animation:slow 4.2s linear infinite}
+          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+        </style>
+        <defs>
+          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
+          <radialGradient id="g1" cx="0.25" cy="0.35" r="0.55"><stop offset="0" stop-color="#f6c453" stop-opacity="0.16"/><stop offset="1" stop-color="#f6c453" stop-opacity="0"/></radialGradient>
+          <radialGradient id="g2" cx="0.75" cy="0.35" r="0.55"><stop offset="0" stop-color="#4fd1c5" stop-opacity="0.16"/><stop offset="1" stop-color="#4fd1c5" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="#0b0e14"/>
+        <rect width="1600" height="900" fill="url(#dots)"/>
+        <rect width="1600" height="900" fill="url(#g1)"/>
+        <rect width="1600" height="900" fill="url(#g2)"/>
+        <text x="80" y="84" font-size="22" fill="#f6c453" font-weight="700" letter-spacing="0.16em">MODULE 3 · LESSON 3.2 · THINKING, FAST AND SLOW</text>
+        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">လူတော်တွေတောင် ဘာကြောင့် ဆုံးဖြတ်ချက် အကြီးအကျယ် မှားတတ်တာလဲ</text>
+        <g class="in">
+          <rect x="95" y="235" width="665" height="555" rx="24" fill="#121824" stroke="#f6c453" stroke-width="3"/>
+          <text x="140" y="302" font-size="32" fill="#f6c453" font-weight="700">System 1 — Fast Autopilot</text>
+          <line x1="145" y1="365" x2="690" y2="365" stroke="#2d3748" stroke-width="8" stroke-linecap="round"/>
+          <circle r="11" fill="#f6c453" class="f1"/>
+          <text x="140" y="452" font-size="25" fill="#edf2f7">• မြန်ဆန်တယ်၊ အလိုအလျောက် တုံ့ပြန်တယ်</text>
+          <text x="140" y="514" font-size="25" fill="#edf2f7">• စွမ်းအင်ချွေတာဖို့ ဖြတ်လမ်း (Heuristics) သုံးတယ်</text>
+          <text x="140" y="576" font-size="25" fill="#edf2f7">• ဥပမာ — ၂ + ၂ တွက်တာ၊ ဒေါသမျက်နှာ ဖတ်တာ</text>
+          <text x="140" y="655" font-size="24" fill="#fc8181" font-weight="600">အားနည်းချက် — ရှုပ်ထွေးတဲ့ ဆုံးဖြတ်ချက်မှာ</text>
+          <text x="140" y="698" font-size="24" fill="#fc8181" font-weight="600">ဘက်လိုက်မှု (Biases) တွေ အလွယ်တကူ ဝင်လာ</text>
+        </g>
+        <g class="in d1">
+          <rect x="840" y="235" width="665" height="555" rx="24" fill="#121824" stroke="#4fd1c5" stroke-width="3"/>
+          <text x="885" y="302" font-size="32" fill="#4fd1c5" font-weight="700">System 2 — Slow Analyst</text>
+          <line x1="905" y1="365" x2="1455" y2="365" stroke="#2d3748" stroke-width="8" stroke-linecap="round"/>
+          <circle r="11" fill="#4fd1c5" class="s1"/>
+          <text x="885" y="452" font-size="25" fill="#edf2f7">• နှေးကွေးတယ်၊ စနစ်တကျ တွေးခေါ်သုံးသပ်တယ်</text>
+          <text x="885" y="514" font-size="25" fill="#edf2f7">• စွမ်းအင်အများကြီး ကုန်လို့ ပျင်းတတ်တယ်</text>
+          <text x="885" y="576" font-size="25" fill="#edf2f7">• ဥပမာ — ၁၇ × ၂၄ တွက်တာ၊ အလုပ်ပြောင်းဖို့ စဉ်းစားတာ</text>
+          <text x="885" y="655" font-size="24" fill="#68d391" font-weight="600">အားသာချက် — အရေးကြီးတဲ့ ဆုံးဖြတ်ချက်တွေမှာ</text>
+          <text x="885" y="698" font-size="24" fill="#68d391" font-weight="600">တမင်နှိုးဆွသုံးမှ မှန်ကန်တဲ့ ရလဒ်ထွက်</text>
+        </g>
+        </svg>
+    - id: biases-1
+      contentType: html
+      name: "4 High-Impact Cognitive Biases"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+        <style>
+          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
+          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+          .in{animation:in .55s ease-out both}
+          .d1{animation-delay:.15s}.d2{animation-delay:.3s}.d3{animation-delay:.45s}
+          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+        </style>
+        <defs>
+          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
+          <radialGradient id="g1" cx="0.5" cy="0.5" r="0.7"><stop offset="0" stop-color="#fc8181" stop-opacity="0.12"/><stop offset="1" stop-color="#fc8181" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="#0b0e14"/>
+        <rect width="1600" height="900" fill="url(#dots)"/>
+        <rect width="1600" height="900" fill="url(#g1)"/>
+        <text x="80" y="84" font-size="22" fill="#fc8181" font-weight="700" letter-spacing="0.16em">4 HIGH-IMPACT COGNITIVE BIASES</text>
+        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">နေ့စဉ်ဘဝနဲ့ အလုပ်မှာ အတွေ့အများဆုံး အတွေးဘက်လိုက်မှု ၄ မျိုး</text>
+        <g class="in">
+          <rect x="95" y="220" width="680" height="275" rx="22" fill="#121824" stroke="#f6c453" stroke-width="2.5"/>
+          <text x="135" y="280" font-size="29" fill="#f6c453" font-weight="700">1. Confirmation Bias</text>
+          <text x="135" y="335" font-size="23" fill="#edf2f7">ကိုယ်ယုံကြည်ထားတာ မှန်ကြောင်း သက်သေပြတဲ့</text>
+          <text x="135" y="375" font-size="23" fill="#cbd5e0">အချက်တွေကိုပဲ ရွေးရှာပြီး ဆန့်ကျင်ဘက်အထောက်အထားကို</text>
+          <text x="135" y="415" font-size="23" fill="#f6c453">လျစ်လျူရှုမိခြင်း</text>
+        </g>
+        <g class="in d1">
+          <rect x="825" y="220" width="680" height="275" rx="22" fill="#121824" stroke="#b794f6" stroke-width="2.5"/>
+          <text x="865" y="280" font-size="29" fill="#b794f6" font-weight="700">2. Dunning-Kruger Effect</text>
+          <text x="865" y="335" font-size="23" fill="#edf2f7">နယ်ပယ်တစ်ခုကို နည်းနည်းလေးပဲ သိထားချိန်မှာ</text>
+          <text x="865" y="375" font-size="23" fill="#cbd5e0">Unknown Unknowns တွေကို မမြင်ဘဲ</text>
+          <text x="865" y="415" font-size="23" fill="#b794f6">ကိုယ့်ကိုယ်ကိုယ် အလွန်အမင်း ယုံကြည်မှု လွန်ကဲခြင်း</text>
+        </g>
+        <g class="in d2">
+          <rect x="95" y="535" width="680" height="275" rx="22" fill="#121824" stroke="#4fd1c5" stroke-width="2.5"/>
+          <text x="135" y="595" font-size="29" fill="#4fd1c5" font-weight="700">3. Availability Heuristic</text>
+          <text x="135" y="650" font-size="23" fill="#edf2f7">လတ်တလော viral ဖြစ်နေတဲ့ သတင်း၊ ကြောက်စရာ</text>
+          <text x="135" y="690" font-size="23" fill="#cbd5e0">ဖြစ်ရပ်တစ်ခုကို ကြည့်ပြီး ဖြစ်နိုင်ခြေ အလွန်များတယ်လို့</text>
+          <text x="135" y="730" font-size="23" fill="#4fd1c5">လွဲမှားစွာ ခန့်မှန်းခြင်း</text>
+        </g>
+        <g class="in d3">
+          <rect x="825" y="535" width="680" height="275" rx="22" fill="#121824" stroke="#fc8181" stroke-width="2.5"/>
+          <text x="865" y="595" font-size="29" fill="#fc8181" font-weight="700">4. Sunk Cost Fallacy</text>
+          <text x="865" y="650" font-size="23" fill="#edf2f7">အချိန်နဲ့ ငွေ အများကြီး ရင်းထားပြီးသားမို့ နှမြောပြီး</text>
+          <text x="865" y="690" font-size="23" fill="#cbd5e0">မတိုးတက်တော့တဲ့ အလုပ်၊ ဆက်ဆံရေး၊ project ထဲမှာ</text>
+          <text x="865" y="730" font-size="23" fill="#fc8181">ဆက်ပိတ်မိနေခြင်း</text>
+        </g>
+        </svg>
+    - id: invert-1
+      contentType: html
+      name: "Charlie Munger — Inversion & Steelmanning"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+        <style>
+          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
+          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+          @keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+          .in{animation:in .55s ease-out both}
+          .d1{animation-delay:.22s}
+          .orbit{transform-box:fill-box;transform-origin:center;animation:spin 14s linear infinite}
+          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+        </style>
+        <defs>
+          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
+          <radialGradient id="g1" cx="0.5" cy="0.5" r="0.65"><stop offset="0" stop-color="#68d391" stop-opacity="0.14"/><stop offset="1" stop-color="#68d391" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="#0b0e14"/>
+        <rect width="1600" height="900" fill="url(#dots)"/>
+        <rect width="1600" height="900" fill="url(#g1)"/>
+        <text x="80" y="84" font-size="22" fill="#68d391" font-weight="700" letter-spacing="0.16em">DEBIASING TOOLKIT · CHARLIE MUNGER</text>
+        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">Invert, Always Invert — ပြောင်းပြန်လှန်တွေးပြီး အမှားရှောင်ပါ</text>
+        <g class="in">
+          <rect x="100" y="295" width="520" height="390" rx="24" fill="#121824" stroke="#4fd1c5" stroke-width="2.5"/>
+          <text x="360" y="370" font-size="30" text-anchor="middle" fill="#4fd1c5" font-weight="700">Forward Question</text>
+          <text x="145" y="455" font-size="25" fill="#edf2f7">"ဒီအစီအစဉ် ဘယ်လို အောင်မြင်မလဲ"</text>
+          <text x="145" y="520" font-size="23" fill="#8a94a8">အကောင်းမြင်လွန်ပြီး ကိုယ်မမြင်တဲ့</text>
+          <text x="145" y="560" font-size="23" fill="#8a94a8">အန္တရာယ်တွေ ကျော်သွားတတ်တယ်</text>
+        </g>
+        <circle cx="800" cy="490" r="88" fill="#121824" stroke="#f6c453" stroke-width="3" stroke-dasharray="14 10" class="orbit"/>
+        <text x="800" y="500" font-size="26" text-anchor="middle" fill="#f6c453" font-weight="700">INVERT</text>
+        <g class="in d1">
+          <rect x="980" y="295" width="520" height="390" rx="24" fill="#121824" stroke="#68d391" stroke-width="3"/>
+          <rect x="980" y="295" width="520" height="390" rx="24" fill="#68d391" opacity="0.08"/>
+          <text x="1240" y="370" font-size="30" text-anchor="middle" fill="#68d391" font-weight="700">Inverted Question</text>
+          <text x="1025" y="455" font-size="25" fill="#edf2f7">"ဒါ ဘယ်လို ကျရှုံးနိုင်သလဲ"</text>
+          <text x="1025" y="520" font-size="23" fill="#cbd5e0">"ငါ မှားနေကြောင်း ဘယ်သက်သေက</text>
+          <text x="1025" y="560" font-size="23" fill="#cbd5e0">ပြနိုင်မလဲ" ဆိုပြီး ကြိုတင်ရှာဖွေ</text>
+          <text x="1025" y="630" font-size="23" fill="#68d391" font-weight="600">မိုက်မဲတဲ့ အမှားကြီးတွေ ရှောင်နိုင်</text>
+        </g>
+        </svg>
+  whiteboardAssets:
+    - id: wb-title
+      kind: text
+      x: 270
+      y: 165
+      width: 780
+      height: 48
+      text: "High-Stakes Decision Brake"
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: wb-1
+      kind: rectangle
+      x: 265
+      y: 285
+      width: 240
+      height: 185
+      rounded: true
+      strokeColor: "#e03131"
+    - id: wb-t1
+      kind: text
+      x: 280
+      y: 345
+      width: 210
+      height: 70
+      text: "1. Pause\nSystem 1"
+      fontSize: 28
+      strokeColor: "#e03131"
+      align: center
+    - id: wb-a1
+      kind: freedraw
+      stroke: arrow-right
+      x: 510
+      y: 360
+      width: 40
+      height: 36
+      strokeColor: "#1e1e1e"
+    - id: wb-2
+      kind: rectangle
+      x: 555
+      y: 285
+      width: 240
+      height: 185
+      rounded: true
+      strokeColor: "#f08c00"
+    - id: wb-t2
+      kind: text
+      x: 570
+      y: 345
+      width: 210
+      height: 70
+      text: "2. Invert\nFailure"
+      fontSize: 28
+      strokeColor: "#f08c00"
+      align: center
+    - id: wb-a2
+      kind: freedraw
+      stroke: arrow-right
+      x: 800
+      y: 360
+      width: 40
+      height: 36
+      strokeColor: "#1e1e1e"
+    - id: wb-3
+      kind: rectangle
+      x: 845
+      y: 285
+      width: 240
+      height: 185
+      rounded: true
+      strokeColor: "#2f9e44"
+    - id: wb-t3
+      kind: text
+      x: 860
+      y: 345
+      width: 210
+      height: 70
+      text: "3. Steelman\nOpposite"
+      fontSize: 28
+      strokeColor: "#2f9e44"
+      align: center
+
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 302
+
+runtime:
+  kind: webcontainer
+  adapterVersion: 1
+  defaultMode: live
+  initCommand: ""
+  runCommand: pnpm dev
+  environment: {}
+
+scenes:
+  - id: dual
+    chapter: System 1 နှင့် System 2 — ဦးနှောက်၏ အင်ဂျင်နှစ်လုံး
+    narration: >-
+      [[mark:show-sys]] အလွန်ထက်မြက်တဲ့ လူတွေတောင် အလုပ်ရွေးတာ၊ ငွေရင်းနှီးတာနဲ့ ဆက်ဆံရေးတွေမှာ
+      ဘာကြောင့် ဆုံးဖြတ်ချက် အကြီးအကျယ် မှားတတ်ကြတာလဲ။ နိုဘယ်ဆုရှင် Daniel Kahneman နဲ့ Amos Tversky တို့ရဲ့
+      Thinking, Fast and Slow သုတေသနက လူသားဦးနှောက်မှာ အင်ဂျင် နှစ်လုံး ရှိကြောင်း ဖော်ထုတ်ခဲ့ပါတယ်။
+      [[mark:pt-s1]] System 1 က မြန်ဆန်ပြီး အလိုအလျောက် လည်ပတ်တဲ့ autopilot ပါ။ စွမ်းအင်ချွေတာဖို့
+      ဖြတ်လမ်းတွေ သုံးတာမို့ ရှုပ်ထွေးတဲ့ ဆုံးဖြတ်ချက်တွေမှာ ဘက်လိုက်မှု Cognitive Biases တွေ အလွယ်တကူ
+      ဝင်လာတတ်ပါတယ်။ [[mark:pt-s2]] System 2 ကတော့ နှေးကွေးပြီး နက်နဲစွာ စဉ်းစားတဲ့ analyst ပါ။
+      စွမ်းအင်ကုန်လို့ ပျင်းတတ်တာကြောင့် အရေးကြီးတဲ့ ဆုံးဖြတ်ချက်တွေမှာ ကျွန်တော်တို့ ကိုယ်တိုင်
+      တမင်နှိုးဆွသုံးမှ အလုပ်လုပ်ပါတယ်။
+    sources:
+      - {
+          title: "Daniel Kahneman — Thinking, Fast and Slow (Farrar, Straus and Giroux)",
+          url: "https://us.macmillan.com/books/9780374533557/thinkingfastandslow",
+        }
+    actions:
+      - { id: show-sys, type: slide.show, at: { mark: show-sys }, slideId: systems-1 }
+      - { id: pt-s1, type: slide.point, at: { mark: pt-s1 }, target: { x: 0.27, y: 0.36 } }
+      - { id: pt-s2, type: slide.point, at: { mark: pt-s2 }, target: { x: 0.73, y: 0.36 } }
+
+  - id: biases
+    chapter: အဖြစ်အများဆုံး Cognitive Biases ၄ မျိုး
+    narration: >-
+      [[mark:show-biases]] နေ့စဉ်ဘဝနဲ့ အလုပ်ခွင်မှာ အကြီးမားဆုံး ထိခိုက်စေတတ်တဲ့ Cognitive Bias လေးမျိုးကို
+      ကြည့်ကြရအောင်။ [[mark:pt-b1]] ပထမ၊ Confirmation Bias ပါ။ ကိုယ်ယုံကြည်ထားတာ မှန်ကြောင်း သက်သေပြတဲ့
+      အချက်တွေကိုပဲ ရွေးရှာပြီး ဆန့်ကျင်ဘက်အထောက်အထားကို မျက်စိမှိတ်ထားမိတာ ဖြစ်ပါတယ်။ [[mark:pt-b2]]
+      ဒုတိယ၊ Dunning-Kruger Effect ပါ။ Lesson 1.2 က Unknown Unknowns တွေကို မမြင်သေးဘဲ နည်းနည်းလေး သိရုံနဲ့
+      ယုံကြည်မှု လွန်ကဲနေတတ်တာပါ။ [[mark:pt-b3]] တတိယ၊ Availability Heuristic က လတ်တလော viral ဖြစ်တဲ့
+      သတင်းတစ်ပုဒ်ကို ကြည့်ပြီး ဖြစ်နိုင်ခြေ အလွန်များတယ်လို့ မှားခန့်မှန်းမိတာ ဖြစ်ပါတယ်။ [[mark:pt-b4]]
+      စတုတ္ထ၊ Sunk Cost Fallacy ကတော့ အချိန်နဲ့ ငွေ ရင်းထားပြီးသားမို့ နှမြောပြီး မတိုးတက်တော့တဲ့ အလုပ်နဲ့
+      project ထဲမှာ ဆက်ပိတ်မိနေတာ ဖြစ်ပါတယ်။
+    sources:
+      - {
+          title: "Justin Kruger & David Dunning (1999) — Unskilled and Unaware of It",
+          url: "https://pubmed.ncbi.nlm.nih.gov/10626367/",
+        }
+    actions:
+      - { id: show-biases, type: slide.show, at: { mark: show-biases }, slideId: biases-1 }
+      - { id: pt-b1, type: slide.point, at: { mark: pt-b1 }, target: { x: 0.27, y: 0.34 } }
+      - { id: pt-b2, type: slide.point, at: { mark: pt-b2 }, target: { x: 0.73, y: 0.34 } }
+      - { id: pt-b3, type: slide.point, at: { mark: pt-b3 }, target: { x: 0.27, y: 0.69 } }
+      - { id: pt-b4, type: slide.point, at: { mark: pt-b4 }, target: { x: 0.73, y: 0.69 } }
+
+  - id: inversion
+    chapter: Charlie Munger ၏ Inversion နည်းပညာ
+    narration: >-
+      [[mark:show-inv]] ဒီ bias တွေကို ဘယ်လိုကာကွယ်မလဲ။ ရင်းနှီးမြှုပ်နှံမှု ပညာရှင် Charlie Munger ရဲ့
+      အကျော်ကြားဆုံး စကားက Invert, always invert — အမြဲတမ်း ပြောင်းပြန်လှန်တွေးပါ ဖြစ်ပါတယ်။
+      [[mark:pt-fwd]] ဘယ်လိုအောင်မြင်မလဲလို့ တည့်တည့်တွေးတဲ့အခါ System 1 က အကောင်းမြင်လွန်ပြီး အန္တရာယ်တွေကို
+      ကျော်သွားတတ်ပါတယ်။ [[mark:pt-inv]] အဲဒီအစား ဒီအစီအစဉ် ဘယ်လိုကျရှုံးနိုင်သလဲ၊ ငါ မှားနေကြောင်း
+      ဘယ်သက်သေက ပြနိုင်မလဲလို့ ပြောင်းပြန်မေးလိုက်တဲ့အခါ System 2 နိုးလာပြီး မိုက်မဲတဲ့ အမှားကြီးတွေကို
+      ကြိုတင်ရှောင်နိုင်ပါတယ်။
+    sources:
+      - {
+          title: "Charlie Munger — Poor Charlie's Almanack (Stripe Press)",
+          url: "https://press.stripe.com/poor-charlies-almanack",
+        }
+    actions:
+      - { id: show-inv, type: slide.show, at: { mark: show-inv }, slideId: invert-1 }
+      - { id: pt-fwd, type: slide.point, at: { mark: pt-fwd }, target: { x: 0.225, y: 0.44 } }
+      - { id: pt-inv, type: slide.point, at: { mark: pt-inv }, target: { x: 0.775, y: 0.44 } }
+
+  - id: brake
+    chapter: အရေးကြီးဆုံးဖြတ်ချက် ဘရိတ် ၃ ဆင့်
+    narration: >-
+      [[mark:close-slide]] အရေးကြီးတဲ့ ဆုံးဖြတ်ချက်တိုင်းမှာ သုံးနိုင်တဲ့ ဘရိတ် သုံးဆင့်ကို whiteboard ပေါ်မှာ
+      ဆွဲထားကြရအောင်။ [[mark:draw-b1]] အဆင့် ၁၊ System 1 ရဲ့ ချက်ချင်းတုံ့ပြန်ချင်စိတ်ကို ခဏရပ်ပြီး
+      တစ်ညအိပ် စဉ်းစားပါ။ [[mark:draw-b2]] အဆင့် ၂၊ Inversion သုံးပြီး ဒီဆုံးဖြတ်ချက် ဘယ်လိုကျရှုံးနိုင်လဲ
+      စာရင်းချပါ။ [[mark:draw-b3]] အဆင့် ၃၊ Steelmanning လုပ်ပြီး ကိုယ့်အမြင်နဲ့ ဆန့်ကျင်ဘက် အခိုင်မာဆုံး
+      အကြောင်းပြချက်ကို ရိုးရိုးသားသား ရေးချကြည့်ပါ။
+    sources:
+      - {
+          title: "Daniel Kahneman — Thinking, Fast and Slow: Premortem & Debiasing",
+          url: "https://us.macmillan.com/books/9780374533557/thinkingfastandslow",
+        }
+    actions:
+      - { id: close-slide, type: slide.close, at: { mark: close-slide } }
+      - id: draw-b1
+        type: whiteboard.apply
+        at: { mark: draw-b1 }
+        open: true
+        upsertIds: [wb-title, wb-1, wb-t1]
+        drawMs: 1200
+      - id: draw-b2
+        type: whiteboard.apply
+        at: { mark: draw-b2 }
+        upsertIds: [wb-a1, wb-2, wb-t2]
+        drawMs: 1200
+      - id: draw-b3
+        type: whiteboard.apply
+        at: { mark: draw-b3 }
+        upsertIds: [wb-a2, wb-3, wb-t3]
+        drawMs: 1200
+      - {
+          id: pt-wb3,
+          type: whiteboard.point,
+          at: { afterAction: draw-b3 },
+          target: { assetId: wb-t3 },
+        }
+
+  - id: practice
+    chapter: ၁၀ မိနစ် Steelmanning လေ့ကျင့်ခန်း
+    narration: >-
+      [[mark:open-nb]] အခု notebook ထဲမှာ ဒီ lesson ရဲ့ အဓိကအချက် သုံးချက်နဲ့ ၁၀ မိနစ် Steelmanning
+      လေ့ကျင့်ခန်းကို ထည့်သွင်းလိုက်ပါမယ်။ [[mark:type-nb]] မှတ်ထားရမယ့် အချက် သုံးချက်က ပထမ၊
+      System 1 ဟာ မြန်ပေမဲ့ ရှုပ်ထွေးတဲ့ ဆုံးဖြတ်ချက်တွေမှာ bias တွေ ဝင်တတ်ပါတယ်။ ဒုတိယ၊
+      Confirmation Bias နဲ့ Sunk Cost Fallacy တွေကို ကိုယ့်ဆီမှာ အမြဲစောင့်ကြည့်ပါ။ တတိယ၊
+      အရေးကြီးဆုံးဖြတ်ချက်တိုင်းကို Inversion နဲ့ ပြောင်းပြန်စစ်ဆေးပါ။ [[mark:sel-ex]] ဒီနေရာမှာ pause
+      လုပ်ပြီး လက်ရှိ ကိုယ်ခိုင်ခိုင်မာမာ ယုံကြည်ထားတဲ့ အလုပ် သို့မဟုတ် ဘဝဆုံးဖြတ်ချက် တစ်ခုကို ရွေးကာ
+      အဲဒီအမြင်နဲ့ ဆန့်ကျင်ဘက် အခိုင်မာဆုံး အကြောင်းပြချက်ကို ရေးချကြည့်ပါ။ ယုတ္တိဗေဒ bias တွေကို
+      သိပြီဆိုရင် System 1 ကို နောက်ကွယ်ကနေ တိတ်တဆိတ် မောင်းနှင်နေတဲ့ စိတ်ခံစားချက်တွေကို ထိန်းကျောင်းဖို့
+      နောက် lesson 3.3 Emotional Intelligence မှာ ဆက်လေ့လာကြပါမယ်။
+    sources:
+      - {
+          title: "Life, Learning & Career Mastery Course Outline — Lesson 3.2",
+          url: "https://github.com/channyeintun/next-editor",
+        }
+    actions:
+      - { id: close-wb, type: whiteboard.apply, at: { mark: open-nb }, open: false }
+      - {
+          id: open-nb,
+          type: workspace.openFile,
+          at: { afterAction: close-wb },
+          path: notebook/11-system1-system2-biases.md,
+        }
+      - id: type-nb
+        type: editor.type
+        at: { mark: type-nb }
+        target:
+          {
+            file: notebook/11-system1-system2-biases.md,
+            after: "## My Debiasing & Steelmanning Practice\n",
+            occurrence: 1,
+          }
+        text: |
+
+          ### 3 Key Takeaways
+          1. System 1 is fast and automatic; deliberately engage System 2 for high-stakes choices.
+          2. Watch for Confirmation Bias, Dunning-Kruger, Availability Heuristic, and Sunk Cost.
+          3. Use Inversion ("How could this fail?") before committing time or money.
+
+          ### 10-Minute Steelmanning Challenge (Pause & Fill In)
+          - **One big career or life decision I currently hold:** 
+          - **The strongest honest argument AGAINST my own view:** 
+          - **One Sunk Cost I might be holding onto out of fear:** 
+          - **What concrete evidence would make me change my mind?** 
+        cadence: line-by-line
+      - id: sel-ex
+        type: editor.select
+        at: { mark: sel-ex }
+        target:
+          {
+            file: notebook/11-system1-system2-biases.md,
+            text: "### 10-Minute Steelmanning Challenge (Pause & Fill In)\n- **One big career or life decision I currently hold:** ",
+            occurrence: 1,
+          }
+      - {
+          id: expect-nb,
+          type: expect.file,
+          at: { afterAction: type-nb },
+          path: notebook/11-system1-system2-biases.md,
+          contains: "### 10-Minute Steelmanning Challenge",
+        }
+
+checks:
+  - { type: timing.p95Ms, max: 300 }

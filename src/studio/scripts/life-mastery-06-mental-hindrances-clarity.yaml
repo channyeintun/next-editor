@@ -1,0 +1,452 @@
+# Life, Learning & Career Mastery — Lesson 2.2 (Burmese)
+# Module 2: Ethics, Mindset & Inner Peace
+# Topic: Mental Hindrances (နီဝရဏတရား ၅ ပါး) & Clarity (အကြည်ဓာတ်)
+# Anchor books: Sangarava Sutta; Mindfulness in Plain English; Stillness Is the Key
+schemaVersion: 1
+
+lesson:
+  slug: life-mastery-06-mental-hindrances-clarity
+  title: "Life & Career 06: နီဝရဏတရားများနှင့် စိတ်ကြည်လင်မှု"
+  locale: my-MM
+  workspace:
+    lessonType: javascript
+    name: Life & Career Mastery
+    entryFilePath: notebook/06-mental-hindrances-clarity.md
+    sidebarStartsCollapsed: true
+    files:
+      README.md: |
+        # ဘဝ၊ အသိပညာနှင့် အသက်မွေးဝမ်းကျောင်းဆိုင်ရာ လက်တွေ့လမ်းညွှန်
+
+        ## Module 2 — Lesson 2.2
+        - **Lesson 2.2**: နီဝရဏတရားများနှင့် စိတ်ကြည်လင်မှု (`notebook/06-mental-hindrances-clarity.md`)
+        - Anchor Texts: *Sangarava Sutta*, *Mindfulness in Plain English*, *Stillness Is the Key*
+      notebook/06-mental-hindrances-clarity.md: |+
+        # Lesson 2.2 — The 5 Mental Hindrances & Clarity
+
+        ## Core Principle
+        > Only a still, clear bowl of water reflects your true face clearly.
+        > — Sangarava Sutta
+
+        ## My Mental Clarity Log
+      package.json: |
+        {
+          "name": "life-career-mastery",
+          "private": true,
+          "version": "1.0.0",
+          "scripts": {
+            "dev": "echo concept lesson: nothing to run"
+          }
+        }
+  slides:
+    - id: bowls-1
+      contentType: html
+      name: "5 Water-Bowl Metaphors 1/2"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+        <style>
+          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
+          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+          @keyframes rise{0%{transform:translateY(18px);opacity:0}40%{opacity:.9}100%{transform:translateY(-22px);opacity:0}}
+          @keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+          .in{animation:in .55s ease-out both}
+          .d1{animation-delay:.18s}.d2{animation-delay:.36s}
+          .bub1{animation:rise 1.8s ease-in infinite}
+          .bub2{animation:rise 2.2s ease-in .6s infinite}
+          .swirl{animation:pulse 2.2s ease-in-out infinite}
+          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+        </style>
+        <defs>
+          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
+          <radialGradient id="g1" cx="0.2" cy="0.2" r="0.8"><stop offset="0" stop-color="#b794f6" stop-opacity="0.14"/><stop offset="1" stop-color="#b794f6" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="#0b0e14"/>
+        <rect width="1600" height="900" fill="url(#dots)"/>
+        <rect width="1600" height="900" fill="url(#g1)"/>
+        <text x="80" y="84" font-size="22" fill="#b794f6" font-weight="700" letter-spacing="0.16em">MODULE 2 · LESSON 2.2 · SANGARAVA SUTTA</text>
+        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">စိတ်ကို နောက်ကျိစေတဲ့ နီဝရဏတရား ၅ ပါး — ရေဇလုံ ဥပမာ</text>
+        <g class="in">
+          <rect x="85" y="230" width="450" height="545" rx="24" fill="#121824" stroke="#f6c453" stroke-width="2.5"/>
+          <path d="M180 410 Q180 515 310 515 Q440 515 440 410 Z" fill="#2d1e3e" stroke="#f6c453" stroke-width="3"/>
+          <ellipse cx="310" cy="410" rx="130" ry="26" fill="#d53f8c" opacity="0.55" class="swirl"/>
+          <ellipse cx="310" cy="410" rx="80" ry="14" fill="#f6c453" opacity="0.45" class="swirl"/>
+          <text x="310" y="310" font-size="28" text-anchor="middle" fill="#f6c453" font-weight="700">1. ကာမစ္ဆန္ဒ (Craving)</text>
+          <text x="310" y="348" font-size="21" text-anchor="middle" fill="#8a94a8">ဆိုးဆေးရောနေသော ရေ</text>
+          <text x="310" y="605" font-size="23" text-anchor="middle" fill="#edf2f7">အာရုံခံစားမှုနောက် တစ်ခုပြီးတစ်ခု</text>
+          <text x="310" y="645" font-size="23" text-anchor="middle" fill="#cbd5e0">လိုက်နေလို့ စိတ်အရောင်စွန်းနေ</text>
+          <text x="310" y="705" font-size="21" text-anchor="middle" fill="#f6c453">အလုပ်လုပ်ရင်း ဖုန်းခဏခဏ ဖွင့်ချင်</text>
+        </g>
+        <g class="in d1">
+          <rect x="575" y="230" width="450" height="545" rx="24" fill="#121824" stroke="#fc8181" stroke-width="2.5"/>
+          <path d="M670 410 Q670 515 800 515 Q930 515 930 410 Z" fill="#3b181f" stroke="#fc8181" stroke-width="3"/>
+          <ellipse cx="800" cy="410" rx="130" ry="26" fill="#fc8181" opacity="0.45"/>
+          <circle cx="760" cy="400" r="9" fill="#fc8181" class="bub1"/>
+          <circle cx="815" cy="395" r="11" fill="#f6ad55" class="bub2"/>
+          <circle cx="845" cy="404" r="7" fill="#fc8181" class="bub1"/>
+          <text x="800" y="310" font-size="28" text-anchor="middle" fill="#fc8181" font-weight="700">2. ဗျာပါဒ (Ill-Will)</text>
+          <text x="800" y="348" font-size="21" text-anchor="middle" fill="#8a94a8">ပွက်ပွက်ဆူနေသော ရေ</text>
+          <text x="800" y="605" font-size="23" text-anchor="middle" fill="#edf2f7">ဒေါသ၊ မကျေနပ်မှု၊ အငြိုးအတေးကြောင့်</text>
+          <text x="800" y="645" font-size="23" text-anchor="middle" fill="#cbd5e0">ဆုံးဖြတ်ချက် မှားယွင်းစေတယ်</text>
+          <text x="800" y="705" font-size="21" text-anchor="middle" fill="#fc8181">ပူလောင်နေချိန် မှန်ကန်စွာ မမြင်နိုင်</text>
+        </g>
+        <g class="in d2">
+          <rect x="1065" y="230" width="450" height="545" rx="24" fill="#121824" stroke="#68d391" stroke-width="2.5"/>
+          <path d="M1160 410 Q1160 515 1290 515 Q1420 515 1420 410 Z" fill="#182e24" stroke="#68d391" stroke-width="3"/>
+          <ellipse cx="1290" cy="410" rx="130" ry="26" fill="#2f855a" opacity="0.7"/>
+          <ellipse cx="1250" cy="408" rx="45" ry="12" fill="#68d391" opacity="0.5"/>
+          <ellipse cx="1335" cy="412" rx="42" ry="11" fill="#68d391" opacity="0.45"/>
+          <text x="1290" y="310" font-size="28" text-anchor="middle" fill="#68d391" font-weight="700">3. ထိနမိဒ္ဓ (Sloth)</text>
+          <text x="1290" y="348" font-size="21" text-anchor="middle" fill="#8a94a8">ရေညှိဖုံးနေသော ရေ</text>
+          <text x="1290" y="605" font-size="23" text-anchor="middle" fill="#edf2f7">ပျင်းရိငိုက်မျဉ်းမှုနဲ့ အချိန်ဆွဲခြင်းက</text>
+          <text x="1290" y="645" font-size="23" text-anchor="middle" fill="#cbd5e0">စိတ်စွမ်းအင်ကို ဖုံးအုပ်ထားတယ်</text>
+          <text x="1290" y="705" font-size="21" text-anchor="middle" fill="#68d391">လှုပ်ရှားမှုနဲ့ အလင်းရောင် ပြန်လိုအပ်</text>
+        </g>
+        </svg>
+    - id: bowls-2
+      contentType: html
+      name: "5 Water-Bowl Metaphors 2/2"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+        <style>
+          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
+          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+          @keyframes wave{0%,100%{transform:translateX(-8px)}50%{transform:translateX(8px)}}
+          @keyframes pulse{0%,100%{opacity:.45}50%{opacity:.95}}
+          .in{animation:in .55s ease-out both}
+          .d1{animation-delay:.2s}
+          .wave{animation:wave 1.5s ease-in-out infinite}
+          .mud{animation:pulse 2.4s ease-in-out infinite}
+          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+        </style>
+        <defs>
+          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
+          <radialGradient id="g1" cx="0.5" cy="0.2" r="0.8"><stop offset="0" stop-color="#6cb2f5" stop-opacity="0.14"/><stop offset="1" stop-color="#6cb2f5" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="#0b0e14"/>
+        <rect width="1600" height="900" fill="url(#dots)"/>
+        <rect width="1600" height="900" fill="url(#g1)"/>
+        <text x="80" y="84" font-size="22" fill="#6cb2f5" font-weight="700" letter-spacing="0.16em">MODULE 2 · LESSON 2.2 · SANGARAVA SUTTA</text>
+        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">ကျန် နီဝရဏ ၂ ပါး — စိတ်ပျံ့လွင့်မှုနှင့် ယုံမှားသံသယ</text>
+        <g class="in">
+          <rect x="130" y="235" width="630" height="540" rx="24" fill="#121824" stroke="#6cb2f5" stroke-width="2.5"/>
+          <path d="M295 425 Q295 535 445 535 Q595 535 595 425 Z" fill="#15263d" stroke="#6cb2f5" stroke-width="3"/>
+          <path d="M310 422 Q345 405 380 422 T450 422 T520 422 T580 422" fill="none" stroke="#6cb2f5" stroke-width="4" class="wave"/>
+          <path d="M325 442 Q360 428 395 442 T465 442 T535 442" fill="none" stroke="#4fd1c5" stroke-width="3" opacity="0.7" class="wave"/>
+          <text x="445" y="315" font-size="29" text-anchor="middle" fill="#6cb2f5" font-weight="700">4. ဥဒ္ဓစ္စ ကုက္ကုစ္စ (Restlessness)</text>
+          <text x="445" y="355" font-size="22" text-anchor="middle" fill="#8a94a8">လေတိုက်လို့ လှိုင်းထနေသော ရေ</text>
+          <text x="445" y="615" font-size="24" text-anchor="middle" fill="#edf2f7">အတိတ်အမှားကို နောင်တရ၊ အနာဂတ်ကို ပူပန်</text>
+          <text x="445" y="660" font-size="23" text-anchor="middle" fill="#cbd5e0">လက်ရှိပစ္စုပ္ပန်မှာ စိတ်ငြိမ်အောင် မထားနိုင်</text>
+          <text x="445" y="720" font-size="21" text-anchor="middle" fill="#6cb2f5">Overthinking ကြောင့် စွမ်းအင်အလဟဿ ကုန်</text>
+        </g>
+        <g class="in d1">
+          <rect x="840" y="235" width="630" height="540" rx="24" fill="#121824" stroke="#b794f6" stroke-width="2.5"/>
+          <path d="M1005 425 Q1005 535 1155 535 Q1305 535 1305 425 Z" fill="#1d1829" stroke="#b794f6" stroke-width="3"/>
+          <ellipse cx="1155" cy="425" rx="150" ry="26" fill="#4a3f5c" opacity="0.85" class="mud"/>
+          <text x="1110" y="438" font-size="34" fill="#b794f6" font-weight="800" class="mud">?</text>
+          <text x="1155" y="428" font-size="40" fill="#edf2f7" font-weight="800" class="mud">?</text>
+          <text x="1200" y="440" font-size="32" fill="#b794f6" font-weight="800" class="mud">?</text>
+          <text x="1155" y="315" font-size="29" text-anchor="middle" fill="#b794f6" font-weight="700">5. ဝိစိကိစ္ဆာ (Doubt)</text>
+          <text x="1155" y="355" font-size="22" text-anchor="middle" fill="#8a94a8">အမှောင်ထဲက ရွှံ့နောက်ရေ</text>
+          <text x="1155" y="615" font-size="24" text-anchor="middle" fill="#edf2f7">ငါလုပ်နိုင်ပါ့မလား၊ မှန်ပါ့မလား သံသယများ</text>
+          <text x="1155" y="660" font-size="23" text-anchor="middle" fill="#cbd5e0">Analysis Paralysis ဖြစ်ပြီး ခြေတစ်လှမ်းမှ မလှမ်းနိုင်</text>
+          <text x="1155" y="720" font-size="21" text-anchor="middle" fill="#b794f6">စမ်းသပ်လုပ်ကြည့်မှ ရွှံ့နောက်တွေ ကြည်လာမယ်</text>
+        </g>
+        </svg>
+    - id: clarity-1
+      contentType: html
+      name: "Crystal-Clear Still Water — အကြည်ဓာတ်"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+        <style>
+          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
+          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+          @keyframes glow{0%,100%{opacity:.4;transform:scale(1)}50%{opacity:.9;transform:scale(1.05)}}
+          .in{animation:in .55s ease-out both}
+          .d1{animation-delay:.2s}.d2{animation-delay:.35s}
+          .glow{transform-box:fill-box;transform-origin:center;animation:glow 3s ease-in-out infinite}
+          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+        </style>
+        <defs>
+          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
+          <radialGradient id="g1" cx="0.3" cy="0.52" r="0.5"><stop offset="0" stop-color="#4fd1c5" stop-opacity="0.22"/><stop offset="1" stop-color="#4fd1c5" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="#0b0e14"/>
+        <rect width="1600" height="900" fill="url(#dots)"/>
+        <rect width="1600" height="900" fill="url(#g1)"/>
+        <text x="80" y="84" font-size="22" fill="#4fd1c5" font-weight="700" letter-spacing="0.16em">MENTAL CLARITY · အကြည်ဓာတ်</text>
+        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">ရေဇလုံ ငြိမ်သက်ကြည်လင်မှ အမှန်တရားကို ပြတ်ပြတ်သားသား မြင်ရတယ်</text>
+        <g class="in">
+          <circle cx="430" cy="520" r="215" fill="none" stroke="#4fd1c5" stroke-width="2" opacity="0.4" class="glow"/>
+          <path d="M250 475 Q250 615 430 615 Q610 615 610 475 Z" fill="#102a36" stroke="#4fd1c5" stroke-width="3.5"/>
+          <ellipse cx="430" cy="475" rx="180" ry="34" fill="#4fd1c5" opacity="0.32"/>
+          <ellipse cx="430" cy="475" rx="115" ry="18" fill="#edf2f7" opacity="0.25" class="glow"/>
+          <text x="430" y="700" font-size="30" text-anchor="middle" fill="#4fd1c5" font-weight="700">အကြည်ဓာတ် (Stillness &amp; Clarity)</text>
+          <text x="430" y="742" font-size="22" text-anchor="middle" fill="#8a94a8">နီဝရဏ ၅ ပါး ကင်းစင်ချိန် ဉာဏ်အမြင် ကြည်လင်လာ</text>
+        </g>
+        <g class="in d1">
+          <rect x="780" y="250" width="730" height="150" rx="20" fill="#121824" stroke="#f6c453" stroke-width="2.5"/>
+          <text x="820" y="305" font-size="27" fill="#f6c453" font-weight="700">1. Notice &amp; Name (သတိကပ်ပြီး နာမည်တပ်ပါ)</text>
+          <text x="820" y="352" font-size="22" fill="#edf2f7">ငါဒေါသထွက်နေတယ်၊ ငါစိတ်ပျံ့နေတယ်လို့ သိလိုက်တာနဲ့ အရှိန်ကျသွား</text>
+        </g>
+        <g class="in d1">
+          <rect x="780" y="430" width="730" height="150" rx="20" fill="#121824" stroke="#4fd1c5" stroke-width="2.5"/>
+          <text x="820" y="485" font-size="27" fill="#4fd1c5" font-weight="700">2. Don't Fight — Observe (မတွန်းလှန်ဘဲ ကြည့်ပါ)</text>
+          <text x="820" y="532" font-size="22" fill="#edf2f7">ရေနောက်ကို လက်နဲ့မမွှေဘဲ ခဏငြိမ်ထားလိုက်မှ အနည်ထိုင်ပြီး ကြည်လာ</text>
+        </g>
+        <g class="in d2">
+          <rect x="780" y="610" width="730" height="150" rx="20" fill="#121824" stroke="#68d391" stroke-width="2.5"/>
+          <text x="820" y="665" font-size="27" fill="#68d391" font-weight="700">3. Return to One Anchor (အာရုံတစ်ခုတည်း ပြန်ကပ်)</text>
+          <text x="820" y="712" font-size="22" fill="#edf2f7">အသက်ရှူသွင်းရှူထုတ် သုံးကြိမ် သို့မဟုတ် လက်ရှိအလုပ်တစ်ခုဆီ ပြန်လာပါ</text>
+        </g>
+        </svg>
+  whiteboardAssets:
+    - id: wb-title
+      kind: text
+      x: 270
+      y: 165
+      width: 780
+      height: 48
+      text: "The 3-Step Clarity Reset (60 Seconds)"
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: wb-s1
+      kind: rectangle
+      x: 280
+      y: 250
+      width: 790
+      height: 85
+      rounded: true
+      strokeColor: "#6741d9"
+    - id: wb-t1
+      kind: text
+      x: 300
+      y: 274
+      width: 750
+      height: 40
+      text: "1. Pause: Step away from the screen"
+      fontSize: 28
+      strokeColor: "#6741d9"
+      align: center
+    - id: wb-s2
+      kind: rectangle
+      x: 280
+      y: 365
+      width: 790
+      height: 85
+      rounded: true
+      strokeColor: "#f08c00"
+    - id: wb-t2
+      kind: text
+      x: 300
+      y: 389
+      width: 750
+      height: 40
+      text: "2. Label: Which of the 5 hindrances is here?"
+      fontSize: 28
+      strokeColor: "#f08c00"
+      align: center
+    - id: wb-s3
+      kind: rectangle
+      x: 280
+      y: 480
+      width: 790
+      height: 85
+      rounded: true
+      strokeColor: "#2f9e44"
+    - id: wb-t3
+      kind: text
+      x: 300
+      y: 504
+      width: 750
+      height: 40
+      text: "3. Settle: 3 slow breaths, then 1 next step"
+      fontSize: 28
+      strokeColor: "#2f9e44"
+      align: center
+
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 202
+
+runtime:
+  kind: webcontainer
+  adapterVersion: 1
+  defaultMode: live
+  initCommand: ""
+  runCommand: pnpm dev
+  environment: {}
+
+scenes:
+  - id: bowls1
+    chapter: နီဝရဏတရား ၁ မှ ၃ — ရေဇလုံ ဥပမာ
+    narration: >-
+      [[mark:show-b1]] ပြီးခဲ့တဲ့ lesson မှာ ကိုယ်ကျင့်တရား သီလခိုင်မာအောင် တည်ဆောက်ခဲ့ပါပြီ။ ဒါပေမဲ့
+      တစ်ခါတလေ အလုပ်စားပွဲရှေ့ထိုင်နေပေမဲ့ ခေါင်းထဲမှာ မြူခိုးတွေ ပိတ်နေသလို၊ စိတ်မကြည်မလင် ဖြစ်နေတတ်ပါတယ်။
+      ဗုဒ္ဓဘာသာ သင်္ဂါရဝသုတ်မှာ စိတ်ကို နောက်ကျိပိတ်ဆို့စေတဲ့ နီဝရဏတရား ငါးပါးကို ရေဇလုံ ငါးခုနဲ့
+      အရမ်းလှအောင် ဥပမာပေးထားပါတယ်။ [[mark:pt-crave]] ပထမ၊ ကာမစ္ဆန္ဒက ဆိုးဆေးရောနေတဲ့ ရေပါ။ အာရုံသစ်တွေနောက်
+      လိုက်ချင်စိတ်ကြောင့် အလုပ်လုပ်နေရင်း ဖုန်းခဏခဏ ဖွင့်ကြည့်ချင်နေတာမျိုးပါ။ [[mark:pt-anger]]
+      ဒုတိယ၊ ဗျာပါဒက ပွက်ပွက်ဆူနေတဲ့ ရေပါ။ ဒေါသနဲ့ မကျေနပ်မှုကြောင့် စိတ်ပူလောင်နေချိန် ဘယ်ဆုံးဖြတ်ချက်မှ
+      မမှန်နိုင်ပါဘူး။ [[mark:pt-sloth]] တတိယ၊ ထိနမိဒ္ဓက ရေညှိဖုံးနေတဲ့ ရေပါ။ ပျင်းရိငိုက်မျဉ်းမှုနဲ့
+      အချိန်ဆွဲခြင်းက ကိုယ့်စိတ်စွမ်းအင်ကို ဖုံးအုပ်ထားတာ ဖြစ်ပါတယ်။
+    sources:
+      - {
+          title: "Sangarava Sutta (SN 46.55) — The Five Hindrances",
+          url: "https://suttacentral.net/sn46.55/en/sujato",
+        }
+      - {
+          title: "Bhante Henepola Gunaratana — Mindfulness in Plain English",
+          url: "https://wisdomexperience.org/product/mindfulness-plain-english/",
+        }
+    actions:
+      - { id: show-b1, type: slide.show, at: { mark: show-b1 }, slideId: bowls-1 }
+      - { id: pt-crave, type: slide.point, at: { mark: pt-crave }, target: { x: 0.194, y: 0.38 } }
+      - { id: pt-anger, type: slide.point, at: { mark: pt-anger }, target: { x: 0.5, y: 0.38 } }
+      - { id: pt-sloth, type: slide.point, at: { mark: pt-sloth }, target: { x: 0.806, y: 0.38 } }
+
+  - id: bowls2
+    chapter: နီဝရဏတရား ၄ နှင့် ၅ — လှိုင်းထရေနှင့် ရွှံ့နောက်ရေ
+    narration: >-
+      [[mark:show-b2]] ကျန်တဲ့ နီဝရဏ နှစ်ပါးကတော့ ခေတ်သစ် အလုပ်ခွင်မှာ အများဆုံး ကြုံရတဲ့ စိတ်အနှောင့်အယှက်တွေပါ။
+      [[mark:pt-restless]] စတုတ္ထ၊ ဥဒ္ဓစ္စ ကုက္ကုစ္စက လေတိုက်လို့ လှိုင်းထနေတဲ့ ရေဇလုံနဲ့ တူပါတယ်။
+      အတိတ်က မှားခဲ့တာကို နောင်တရ၊ အနာဂတ်အတွက် ပူပန်နေရင်း လက်ရှိအချိန်မှာ စိတ်မငြိမ်နိုင်ဘဲ
+      Overthinking ဖြစ်နေတာပါ။ [[mark:pt-doubt]] ပဉ္စမ၊ ဝိစိကိစ္ဆာက အမှောင်ထဲက ရွှံ့နောက်ရေပါ။
+      ငါလုပ်နိုင်ပါ့မလား၊ ဒီလမ်းမှန်ပါ့မလားလို့ သံသယလွန်ကဲပြီး Analysis Paralysis ဖြစ်ကာ ခြေတစ်လှမ်းမှ
+      ရှေ့မတိုးနိုင် ဖြစ်သွားတတ်ပါတယ်။
+    sources:
+      - {
+          title: "Sangarava Sutta (SN 46.55) — Similes of the Five Hindrances",
+          url: "https://suttacentral.net/sn46.55/en/sujato",
+        }
+    actions:
+      - { id: show-b2, type: slide.show, at: { mark: show-b2 }, slideId: bowls-2 }
+      - {
+          id: pt-restless,
+          type: slide.point,
+          at: { mark: pt-restless },
+          target: { x: 0.278, y: 0.385 },
+        }
+      - { id: pt-doubt, type: slide.point, at: { mark: pt-doubt }, target: { x: 0.722, y: 0.385 } }
+
+  - id: clarity
+    chapter: အကြည်ဓာတ် တည်ဆောက်ခြင်း
+    narration: >-
+      [[mark:show-clarity]] ဒီနီဝရဏ ငါးပါး ကင်းစင်သွားတဲ့အခါ ရေဇလုံဟာ ငြိမ်သက်ကြည်လင်ပြီး ကိုယ့်မျက်နှာကို
+      မှန်တစ်ချပ်လို ပြတ်ပြတ်သားသား မြင်ရပါတယ်။ အဲဒီအခြေအနေကို မြန်မာလို အကြည်ဓာတ်လို့ ခေါ်ပါတယ်။
+      [[mark:pt-name]] ပထမနည်းလမ်းက သတိကပ်ပြီး နာမည်တပ်တာပါ။ ငါအခု ဒေါသဖြစ်နေတယ်၊ ငါအခု စိတ်ပျံ့နေတယ်လို့
+      နာမည်တပ်လိုက်ရုံနဲ့ အဲဒီစိတ်ရဲ့ ထိန်းချုပ်မှု တစ်ဝက်လောက် လျော့သွားပါတယ်။ [[mark:pt-obs]]
+      ဒုတိယက အတင်းမတွန်းလှန်ဘဲ ကြည့်တာပါ။ ရွှံ့နောက်ရေကို လက်နဲ့မမွှေဘဲ ခဏငြိမ်ထားမှ အနည်ထိုင်ပြီး
+      ကြည်လာသလိုပါပဲ။ [[mark:pt-anchor]] တတိယကတော့ အသက်ရှူသွင်းရှူထုတ် သုံးကြိမ်လောက် အာရုံစိုက်ပြီး
+      လက်ရှိအလုပ်တစ်ခုတည်းဆီ ပြန်ကပ်လာတာ ဖြစ်ပါတယ်။
+    sources:
+      - {
+          title: "Ryan Holiday — Stillness Is the Key (Portfolio)",
+          url: "https://ryanholiday.net/stillness-is-the-key/",
+        }
+    actions:
+      - { id: show-clarity, type: slide.show, at: { mark: show-clarity }, slideId: clarity-1 }
+      - { id: pt-name, type: slide.point, at: { mark: pt-name }, target: { x: 0.72, y: 0.38 } }
+      - { id: pt-obs, type: slide.point, at: { mark: pt-obs }, target: { x: 0.72, y: 0.58 } }
+      - { id: pt-anchor, type: slide.point, at: { mark: pt-anchor }, target: { x: 0.72, y: 0.78 } }
+
+  - id: reset
+    chapter: စက္ကန့် ၆၀ စိတ်ကြည်လင်ရေး Reset
+    narration: >-
+      [[mark:close-slide]] အလုပ်ထဲမှာ စိတ်ရှုပ်ထွေးလာတိုင်း စက္ကန့် ၆၀ အတွင်း ပြန်ကြည်လင်အောင် လုပ်နိုင်တဲ့
+      နည်းလမ်းကို whiteboard ပေါ်မှာ မှတ်ထားရအောင်။ [[mark:draw-s1]] အဆင့် ၁၊ ဖန်သားပြင်ရှေ့ကနေ
+      ခဏရပ်ပြီး မျက်စိလွှဲလိုက်ပါ။ [[mark:draw-s2]] အဆင့် ၂၊ ငါ့ရေဇလုံထဲမှာ အခု နီဝရဏ ငါးပါးထဲက
+      ဘယ်တစ်ခု ဝင်နေလဲလို့ ရိုးရိုးသားသား နာမည်တပ်ပါ။ [[mark:draw-s3]] အဆင့် ၃၊ အသက်ရှူသွင်းရှူထုတ်
+      သုံးကြိမ် ဖြည်းဖြည်းလုပ်ပြီး အသေးဆုံး နောက်တစ်လှမ်းကိုပဲ စလုပ်ပါ။
+    sources:
+      - {
+          title: "Bhante Henepola Gunaratana — Mindfulness in Plain English: Dealing with Distractions",
+          url: "https://wisdomexperience.org/product/mindfulness-plain-english/",
+        }
+    actions:
+      - { id: close-slide, type: slide.close, at: { mark: close-slide } }
+      - id: draw-s1
+        type: whiteboard.apply
+        at: { mark: draw-s1 }
+        open: true
+        upsertIds: [wb-title, wb-s1, wb-t1]
+        drawMs: 1200
+      - id: draw-s2
+        type: whiteboard.apply
+        at: { mark: draw-s2 }
+        upsertIds: [wb-s2, wb-t2]
+        drawMs: 900
+      - id: draw-s3
+        type: whiteboard.apply
+        at: { mark: draw-s3 }
+        upsertIds: [wb-s3, wb-t3]
+        drawMs: 900
+      - {
+          id: pt-s3,
+          type: whiteboard.point,
+          at: { afterAction: draw-s3 },
+          target: { assetId: wb-t3 },
+        }
+
+  - id: practice
+    chapter: ၁၅ မိနစ် နီဝရဏ စစ်တမ်းနှင့် အကြည်ဓာတ် လေ့ကျင့်ခန်း
+    narration: >-
+      [[mark:open-nb]] အခု notebook ထဲမှာ ဒီ lesson ရဲ့ အဓိကအချက် သုံးချက်နဲ့ ၁၅ မိနစ် လေ့ကျင့်ခန်းကို
+      ထည့်လိုက်ပါမယ်။ [[mark:type-nb]] မှတ်ထားရမယ့် အချက် သုံးချက်က ပထမ၊ စိတ်မကြည်လင်ချိန် အရေးကြီး
+      ဆုံးဖြတ်ချက်တွေ မချပါနဲ့။ ဒုတိယ၊ နီဝရဏ ငါးပါးကို နာမည်တပ်နိုင်တာနဲ့ သူတို့ရဲ့ စွမ်းအား လျော့ကျသွားပါတယ်။
+      တတိယ၊ စိတ်အေးချမ်း ကြည်လင်တဲ့ အကြည်ဓာတ်က ထက်မြက်တဲ့ ဉာဏ်ပညာရဲ့ အခြေခံပါ။ [[mark:sel-ex]]
+      ဒီနေရာမှာ pause လုပ်ပြီး ပြီးခဲ့တဲ့ တစ်ပတ်အတွင်း ကိုယ့်ကို အများဆုံး နှောင့်ယှက်ခဲ့တဲ့ နီဝရဏ နှစ်ခုနဲ့
+      သူတို့ပေါ်လာတိုင်း သုံးမယ့် စက္ကန့် ၆၀ reset ကို ရေးချကြည့်ပါ။ စိတ်ကို ကြည်လင်အောင် ထိန်းတတ်လာပြီဆိုရင်
+      နောက် lesson 2.3 မှာ ဘဝရဲ့ အတက်အကျ မမြဲခြင်းတရားနဲ့ စိတ်ဖိစီးမှုတွေကို ဘယ်လို ကြံ့ကြံ့ခံ ကျော်လွှားမလဲ
+      ဆက်လေ့လာသွားကြပါမယ်။
+    sources:
+      - {
+          title: "Life, Learning & Career Mastery Course Outline — Lesson 2.2",
+          url: "https://github.com/channyeintun/next-editor",
+        }
+    actions:
+      - { id: close-wb, type: whiteboard.apply, at: { mark: open-nb }, open: false }
+      - {
+          id: open-nb,
+          type: workspace.openFile,
+          at: { afterAction: close-wb },
+          path: notebook/06-mental-hindrances-clarity.md,
+        }
+      - id: type-nb
+        type: editor.type
+        at: { mark: type-nb }
+        target:
+          {
+            file: notebook/06-mental-hindrances-clarity.md,
+            after: "## My Mental Clarity Log\n",
+            occurrence: 1,
+          }
+        text: |
+
+          ### 3 Key Takeaways
+          1. Never make major life or career decisions while the mental water is muddy.
+          2. Naming a hindrance (craving, anger, sloth, restlessness, doubt) weakens its grip.
+          3. Stillness and mental clarity (အကြည်ဓာတ်) let true insight surface naturally.
+
+          ### 15-Minute Hindrance Audit (Pause & Fill In)
+          - **Top hindrance that distracted me this week:** 
+          - **What usually triggers it:** 
+          - **My 60-second reset ritual:** 
+          - **5-minute silent breathing check-in completed? (Yes/No):** 
+        cadence: line-by-line
+      - id: sel-ex
+        type: editor.select
+        at: { mark: sel-ex }
+        target:
+          {
+            file: notebook/06-mental-hindrances-clarity.md,
+            text: "### 15-Minute Hindrance Audit (Pause & Fill In)\n- **Top hindrance that distracted me this week:** ",
+            occurrence: 1,
+          }
+      - {
+          id: expect-nb,
+          type: expect.file,
+          at: { afterAction: type-nb },
+          path: notebook/06-mental-hindrances-clarity.md,
+          contains: "### 15-Minute Hindrance Audit",
+        }
+
+checks:
+  - { type: timing.p95Ms, max: 300 }

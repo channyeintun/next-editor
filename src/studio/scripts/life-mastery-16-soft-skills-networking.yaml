@@ -1,0 +1,429 @@
+# Life, Learning & Career Mastery — Lesson 4.3 (Burmese)
+# Module 4: Communication, People Skills & Networking
+# Topic: Soft Skills, Presentations, Interviews & Giver Networking
+# Anchor books: Give and Take (Adam Grant); Never Eat Alone (Keith Ferrazzi); Resonate (Nancy Duarte)
+schemaVersion: 1
+
+lesson:
+  slug: life-mastery-16-soft-skills-networking
+  title: "Life & Career 16: Soft Skills၊ Presentation၊ Interview နှင့် Networking"
+  locale: my-MM
+  workspace:
+    lessonType: javascript
+    name: Life & Career Mastery
+    entryFilePath: notebook/16-soft-skills-networking.md
+    sidebarStartsCollapsed: true
+    files:
+      README.md: |
+        # ဘဝ၊ အသိပညာနှင့် အသက်မွေးဝမ်းကျောင်းဆိုင်ရာ လက်တွေ့လမ်းညွှန်
+
+        ## Module 4 — Lesson 4.3
+        - **Lesson 4.3**: Soft Skills & Networking (`notebook/16-soft-skills-networking.md`)
+        - Anchor Books: *Give and Take* (Adam Grant), *Never Eat Alone* (Keith Ferrazzi), *Resonate* (Nancy Duarte)
+      notebook/16-soft-skills-networking.md: |+
+        # Lesson 4.3 — Soft Skills, Presentations & Authentic Networking
+
+        ## Core Principle
+        > "Hard skills earn you the seat; soft skills and generosity open the doors."
+
+        ## My 2-Minute Story & Giver Networking Plan
+      package.json: |
+        {
+          "name": "life-career-mastery",
+          "private": true,
+          "version": "1.0.0",
+          "scripts": {
+            "dev": "echo concept lesson: nothing to run"
+          }
+        }
+  slides:
+    - id: window-1
+      contentType: html
+      name: "The 45-Minute Interview Window"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+        <style>
+          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
+          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+          @keyframes beam{0%,100%{opacity:.22}50%{opacity:.48}}
+          .in{animation:in .55s ease-out both}
+          .d1{animation-delay:.22s}
+          .spot{animation:beam 3s ease-in-out infinite}
+          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+        </style>
+        <defs>
+          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
+          <radialGradient id="g1" cx="0.72" cy="0.48" r="0.55"><stop offset="0" stop-color="#f6c453" stop-opacity="0.16"/><stop offset="1" stop-color="#f6c453" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="#0b0e14"/>
+        <rect width="1600" height="900" fill="url(#dots)"/>
+        <rect width="1600" height="900" fill="url(#g1)"/>
+        <text x="80" y="84" font-size="22" fill="#f6c453" font-weight="700" letter-spacing="0.16em">MODULE 4 · LESSON 4.3 · HARD SKILLS + SOFT SKILLS</text>
+        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">တော်နေရုံနဲ့ မလုံလောက်ဘူး — ၄၅ မိနစ် Interview Window ထဲမှာ မြင်သာအောင် ပြနိုင်ရမယ်</text>
+        <g class="in">
+          <rect x="100" y="245" width="625" height="535" rx="24" fill="#121824" stroke="#64748b" stroke-width="2.5"/>
+          <text x="412" y="315" font-size="29" text-anchor="middle" fill="#94a3b8" font-weight="700">Hidden Core Skill Only</text>
+          <rect x="245" y="365" width="335" height="115" rx="16" fill="#1e293b" stroke="#475569" stroke-width="2" stroke-dasharray="8 6"/>
+          <text x="412" y="432" font-size="25" text-anchor="middle" fill="#94a3b8">Strong Skills in Fog</text>
+          <text x="145" y="555" font-size="24" fill="#edf2f7">• ကိုယ်လုပ်ထားတာကို ရှင်းအောင် မပြောပြတတ်</text>
+          <text x="145" y="610" font-size="24" fill="#cbd5e0">• တွေးခေါ်ပုံကို အသံထွက်မရှင်းဘဲ တိတ်နေ</text>
+          <text x="145" y="685" font-size="23" fill="#fc8181">ရလဒ် — Interview မှာ တကယ့်အရည်အချင်း မပေါ်လွင်</text>
+        </g>
+        <g class="in d1">
+          <rect x="875" y="245" width="625" height="535" rx="24" fill="#121824" stroke="#f6c453" stroke-width="3"/>
+          <polygon points="1188,330 960,515 1416,515" fill="#f6c453" class="spot"/>
+          <text x="1188" y="315" font-size="29" text-anchor="middle" fill="#f6c453" font-weight="700">Core Skill + Soft Skills Spotlight</text>
+          <rect x="1010" y="385" width="355" height="105" rx="16" fill="#121824" stroke="#68d391" stroke-width="3"/>
+          <text x="1188" y="448" font-size="26" text-anchor="middle" fill="#68d391" font-weight="700">Clear Value &amp; Impact!</text>
+          <text x="920" y="565" font-size="24" fill="#edf2f7">• တွေးခေါ်ပုံကို စနစ်တကျ အသံထွက် ရှင်းပြတတ်</text>
+          <text x="920" y="620" font-size="24" fill="#edf2f7">• STAR ပုံစံနဲ့ ရလဒ်ကို တိတိကျကျ ပြောနိုင်</text>
+          <text x="920" y="685" font-size="23" fill="#68d391" font-weight="600">စူးစမ်းမေးခွန်းကောင်းတွေ ပြန်မေးပြီး ယုံကြည်မှု ရယူ</text>
+        </g>
+        </svg>
+    - id: story-1
+      contentType: html
+      name: "Presentation Story Arc — Nancy Duarte"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+        <style>
+          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
+          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+          @keyframes dr{from{stroke-dasharray:1;stroke-dashoffset:1;opacity:.2}to{stroke-dasharray:1;stroke-dashoffset:0;opacity:1}}
+          @keyframes fl{0%{offset-distance:0%;opacity:0}10%{opacity:1}90%{opacity:1}100%{offset-distance:100%;opacity:0}}
+          .in{animation:in .55s ease-out both}
+          .d1{animation-delay:.18s}.d2{animation-delay:.35s}
+          .dr{animation:dr 1.3s ease-out both}
+          .dot{opacity:0;offset-path:path('M 190 540 C 370 540, 440 650, 600 650 C 780 650, 860 310, 1050 310 C 1220 310, 1290 380, 1410 380');animation:fl 4.2s linear infinite}
+          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+        </style>
+        <defs>
+          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
+          <radialGradient id="g1" cx="0.65" cy="0.35" r="0.6"><stop offset="0" stop-color="#4fd1c5" stop-opacity="0.16"/><stop offset="1" stop-color="#4fd1c5" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="#0b0e14"/>
+        <rect width="1600" height="900" fill="url(#dots)"/>
+        <rect width="1600" height="900" fill="url(#g1)"/>
+        <text x="80" y="84" font-size="22" fill="#4fd1c5" font-weight="700" letter-spacing="0.16em">PRESENTATION &amp; PUBLIC SPEAKING · RESONATE</text>
+        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">စင်ပေါ်တက်တဲ့အခါ ကြောက်စိတ်လျော့ပြီး ရှင်းလင်းစေမယ့် ၄ ဆင့် ဖွဲ့စည်းပုံ</text>
+        <path d="M 190 540 C 370 540, 440 650, 600 650 C 780 650, 860 310, 1050 310 C 1220 310, 1290 380, 1410 380" fill="none" stroke="#4fd1c5" stroke-width="6" stroke-linecap="round" class="dr" pathLength="1"/>
+        <circle r="12" fill="#f6c453" class="dot"/>
+        <g class="in">
+          <rect x="90" y="340" width="280" height="150" rx="18" fill="#121824" stroke="#94a3b8" stroke-width="2.5"/>
+          <text x="230" y="395" font-size="25" text-anchor="middle" fill="#edf2f7" font-weight="700">1. Context</text>
+          <text x="230" y="445" font-size="21" text-anchor="middle" fill="#94a3b8">လက်ရှိအခြေအနေ</text>
+        </g>
+        <g class="in d1">
+          <rect x="445" y="685" width="315" height="145" rx="18" fill="#121824" stroke="#fc8181" stroke-width="2.5"/>
+          <text x="602" y="740" font-size="25" text-anchor="middle" fill="#fc8181" font-weight="700">2. Problem / Tension</text>
+          <text x="602" y="790" font-size="21" text-anchor="middle" fill="#cbd5e0">ဘာကြောင့် အရေးကြီးလဲ</text>
+        </g>
+        <g class="in d1">
+          <rect x="875" y="215" width="340" height="145" rx="18" fill="#121824" stroke="#68d391" stroke-width="3"/>
+          <text x="1045" y="270" font-size="25" text-anchor="middle" fill="#68d391" font-weight="700">3. Clear Solution</text>
+          <text x="1045" y="320" font-size="21" text-anchor="middle" fill="#edf2f7">ကိုယ်ဖြေရှင်းတဲ့ လမ်းကြောင်း</text>
+        </g>
+        <g class="in d2">
+          <rect x="1225" y="430" width="295" height="155" rx="18" fill="#121824" stroke="#f6c453" stroke-width="3"/>
+          <text x="1372" y="488" font-size="25" text-anchor="middle" fill="#f6c453" font-weight="700">4. Takeaway</text>
+          <text x="1372" y="538" font-size="21" text-anchor="middle" fill="#edf2f7">ပရိသတ် ယူသွားရမယ့်</text>
+          <text x="1372" y="568" font-size="21" text-anchor="middle" fill="#f6c453">အဓိကအချက် ၁ ခု</text>
+        </g>
+        </svg>
+    - id: giver-1
+      contentType: html
+      name: "Give and Take Networking — Adam Grant"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+        <style>
+          svg{font-family:Inter,"SF Pro Display",system-ui,"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",sans-serif}
+          @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+          .in{animation:in .55s ease-out both}
+          .d1{animation-delay:.22s}
+          @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+        </style>
+        <defs>
+          <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1c2434"/></pattern>
+          <radialGradient id="g1" cx="0.72" cy="0.45" r="0.6"><stop offset="0" stop-color="#68d391" stop-opacity="0.16"/><stop offset="1" stop-color="#68d391" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="#0b0e14"/>
+        <rect width="1600" height="900" fill="url(#dots)"/>
+        <rect width="1600" height="900" fill="url(#g1)"/>
+        <text x="80" y="84" font-size="22" fill="#68d391" font-weight="700" letter-spacing="0.16em">AUTHENTIC NETWORKING · ADAM GRANT &amp; KEITH FERRAZZI</text>
+        <text x="80" y="152" font-size="48" fill="#edf2f7" font-weight="700">အကူအညီ မလိုခင်ကတည်းက တန်ဖိုးပေးပြီး ကွန်ရက်တည်ဆောက်ပါ</text>
+        <g class="in">
+          <rect x="100" y="245" width="650" height="535" rx="24" fill="#121824" stroke="#fc8181" stroke-width="2.5"/>
+          <rect x="100" y="245" width="650" height="92" rx="24" fill="#fc8181" opacity="0.14"/>
+          <text x="425" y="305" font-size="30" text-anchor="middle" fill="#fc8181" font-weight="700">✗ Taker Networking (Dead End)</text>
+          <text x="145" y="415" font-size="25" fill="#edf2f7">• အလုပ်လိုမှ သူစိမ်းတွေဆီ "အလုပ်ပေးပါ" စာပို့</text>
+          <text x="145" y="490" font-size="25" fill="#edf2f7">• Mentor လုပ်ပေးပါလို့ အဆက်အသွယ်မရှိဘဲ တောင်း</text>
+          <text x="145" y="565" font-size="25" fill="#edf2f7">• ကိုယ်ဘာရမလဲပဲ ကြည့်ပြီး ပွဲတွေမှာ ကတ်လိုက်ဝေ</text>
+          <text x="145" y="665" font-size="23" fill="#fc8181" font-weight="600">ရလဒ် — ဘယ်သူမှ မပြန်ချင်တဲ့ အေးစက်စက် ဆက်ဆံရေး</text>
+        </g>
+        <g class="in d1">
+          <rect x="850" y="245" width="650" height="535" rx="24" fill="#121824" stroke="#68d391" stroke-width="3"/>
+          <rect x="850" y="245" width="650" height="92" rx="24" fill="#68d391" opacity="0.14"/>
+          <text x="1175" y="305" font-size="30" text-anchor="middle" fill="#68d391" font-weight="700">✓ Giver Networking (Lifelong Net)</text>
+          <text x="895" y="415" font-size="25" fill="#edf2f7">• ကိုယ်သင်ယူထားတဲ့ notes၊ tools တွေ မျှဝေပေး</text>
+          <text x="895" y="490" font-size="25" fill="#edf2f7">• လုပ်ဖော်ကိုင်ဖက်နဲ့ ရွယ်တူတွေကို စေတနာနဲ့ ကူညီ</text>
+          <text x="895" y="565" font-size="25" fill="#edf2f7">• မလိုအပ်ခင်ကတည်းက စစ်မှန်တဲ့ မိတ်ဆွေဖွဲ့ထား</text>
+          <text x="895" y="665" font-size="23" fill="#68d391" font-weight="600">ရလဒ် — တစ်သက်တာ ယုံကြည်မှုနဲ့ အပြန်အလှန် ပံ့ပိုးမှု</text>
+        </g>
+        </svg>
+  whiteboardAssets:
+    - id: wb-title
+      kind: text
+      x: 270
+      y: 165
+      width: 780
+      height: 48
+      text: "STAR Interview Answer Map"
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: wb-s
+      kind: rectangle
+      x: 265
+      y: 265
+      width: 380
+      height: 150
+      rounded: true
+      strokeColor: "#1971c2"
+    - id: wb-st
+      kind: text
+      x: 280
+      y: 310
+      width: 350
+      height: 60
+      text: "S · Situation\nBrief context"
+      fontSize: 28
+      strokeColor: "#1971c2"
+      align: center
+    - id: wb-t
+      kind: rectangle
+      x: 700
+      y: 265
+      width: 380
+      height: 150
+      rounded: true
+      strokeColor: "#f08c00"
+    - id: wb-tt
+      kind: text
+      x: 715
+      y: 310
+      width: 350
+      height: 60
+      text: "T · Task\nYour clear goal"
+      fontSize: 28
+      strokeColor: "#f08c00"
+      align: center
+    - id: wb-a
+      kind: rectangle
+      x: 265
+      y: 455
+      width: 380
+      height: 150
+      rounded: true
+      strokeColor: "#6741d9"
+    - id: wb-at
+      kind: text
+      x: 280
+      y: 500
+      width: 350
+      height: 60
+      text: "A · Action\nWhat YOU built"
+      fontSize: 28
+      strokeColor: "#6741d9"
+      align: center
+    - id: wb-r
+      kind: rectangle
+      x: 700
+      y: 455
+      width: 380
+      height: 150
+      rounded: true
+      strokeColor: "#2f9e44"
+    - id: wb-rt
+      kind: text
+      x: 715
+      y: 500
+      width: 350
+      height: 60
+      text: "R · Result\nMeasurable impact"
+      fontSize: 28
+      strokeColor: "#2f9e44"
+      align: center
+
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 403
+
+runtime:
+  kind: webcontainer
+  adapterVersion: 1
+  defaultMode: live
+  initCommand: ""
+  runCommand: pnpm dev
+  environment: {}
+
+scenes:
+  - id: window
+    chapter: Hard Skills နှင့် Soft Skills — ၄၅ မိနစ် Interview Window
+    narration: >-
+      [[mark:show-win]] အလုပ်မှာ တကယ်တော်တဲ့ developer တွေ၊ designer တွေ၊ analyst တွေဟာ ဘာကြောင့် ၄၅ မိနစ်
+      interview window ထဲမှာ ကိုယ့်ထက် နည်းပညာ မသာသူတွေကို ရှုံးသွားတတ်ကြတာလဲ။ ၁၉၆၈ ခုနှစ်က Paul Whitmore
+      စတင်သုံးခဲ့တဲ့ Hard Skills နဲ့ Soft Skills မှာ ထူးခြားတာက Soft Skills တွေဟာ လေ့ကျင့်ရ အခက်ဆုံးနဲ့
+      တစ်သက်လုံး တန်ဖိုးမကျတဲ့ စွမ်းရည်တွေ ဖြစ်နေတာပါ။ [[mark:pt-fog]] ကိုယ့်မှာ core skill တွေ
+      ဘယ်လောက်ကောင်းကောင်း ရှင်းအောင် မပြောပြတတ်ရင် interview ခန်းထဲမှာ မြူတွေ ဖုံးနေသလို ဖြစ်သွားပါတယ်။
+      [[mark:pt-spot]] Soft Skills ကတော့ ကိုယ့်အရည်အချင်းပေါ် မီးမောင်းထိုးပြတဲ့ spotlight ပါ။ တွေးခေါ်ပုံကို
+      အသံထွက် ရှင်းပြတတ်ပြီး စူးစမ်းမေးခွန်းကောင်းတွေ ပြန်မေးနိုင်ရင် ယုံကြည်မှု ချက်ချင်း ရနိုင်ပါတယ်။
+    sources:
+      - {
+          title: "Carmine Gallo — Talk Like TED (St. Martin's Press)",
+          url: "https://us.macmillan.com/books/9781250041128/talkliketed",
+        }
+    actions:
+      - { id: show-win, type: slide.show, at: { mark: show-win }, slideId: window-1 }
+      - { id: pt-fog, type: slide.point, at: { mark: pt-fog }, target: { x: 0.258, y: 0.44 } }
+      - { id: pt-spot, type: slide.point, at: { mark: pt-spot }, target: { x: 0.742, y: 0.44 } }
+
+  - id: story
+    chapter: Presentation နှင့် Public Speaking ၄ ဆင့် ဖွဲ့စည်းပုံ
+    narration: >-
+      [[mark:show-story]] လူအများရှေ့ စကားပြောရမှာ ကြောက်စိတ်လျော့အောင် Nancy Duarte ရဲ့ Resonate ထဲက
+      ရိုးရှင်းတဲ့ လေးဆင့် ဖွဲ့စည်းပုံကို သုံးပါ။ [[mark:pt-tens]] ပထမ Context လက်ရှိအခြေအနေကို
+      တိုတိုပြောပြီး ဒုတိယ Problem — ဘာကြောင့် ဒီပြဿနာက အရေးကြီးလဲဆိုတဲ့ တင်းမာမှုကို ပြပါ။
+      [[mark:pt-sol]] တတိယ Clear Solution ကိုယ်ဖြေရှင်းတဲ့ လမ်းကြောင်းကို ရှင်းပြပြီး စတုတ္ထ ပရိသတ်
+      ယူသွားရမယ့် အဓိက Takeaway တစ်ခုတည်းနဲ့ ပိတ်ပါ။ ကိုယ့်ကို လူတွေ ဘယ်လိုထင်မလဲဆိုတဲ့ ego ထက်
+      ပရိသတ်ကို ဘယ်လိုအကျိုးပြုမလဲလို့ အာရုံပြောင်းလိုက်တာနဲ့ စင်ပေါ်ကြောက်စိတ် တစ်ဝက်ကျော် ပျောက်သွားပါတယ်။
+    sources:
+      - {
+          title: "Nancy Duarte — Resonate: Present Visual Stories That Transform Audiences",
+          url: "https://www.duarte.com/books/resonate/",
+        }
+    actions:
+      - { id: show-story, type: slide.show, at: { mark: show-story }, slideId: story-1 }
+      - { id: pt-tens, type: slide.point, at: { mark: pt-tens }, target: { x: 0.376, y: 0.82 } }
+      - { id: pt-sol, type: slide.point, at: { mark: pt-sol }, target: { x: 0.653, y: 0.31 } }
+
+  - id: giver
+    chapter: Give and Take — ရေရှည်တည်တံ့သော Networking
+    narration: >-
+      [[mark:show-give]] Networking ဆိုတာ အခမ်းအနားတွေမှာ နာမည်ကတ် လိုက်ဝေတာ မဟုတ်ပါဘူး။ Wharton
+      ပါမောက္ခ Adam Grant ရဲ့ Give and Take နဲ့ Keith Ferrazzi ရဲ့ Never Eat Alone စာအုပ်တွေက
+      ကွန်ရက်တည်ဆောက်ပုံ နှစ်မျိုးကို ယှဉ်ပြပါတယ်။ [[mark:pt-taker]] Taker Networking ကတော့ အလုပ်လိုမှ
+      သူစိမ်းတွေဆီ အလုပ်ပေးပါ၊ mentor လုပ်ပေးပါလို့ တောင်းဆိုတာပါ။ ဘယ်သူမှ မပြန်ချင်တဲ့ အေးစက်စက်
+      ဆက်ဆံရေး ဖြစ်သွားတတ်ပါတယ်။ [[mark:pt-giver]] Giver Networking ကတော့ အကူအညီ မလိုအပ်ခင်ကတည်းက
+      ကိုယ်သင်ယူထားတဲ့ notes တွေ၊ tools တွေ မျှဝေပေးပြီး ရွယ်တူမိတ်ဆွေတွေကို စေတနာနဲ့ ကူညီပေးထားတာပါ။
+      အဲဒီစေတနာက တစ်သက်တာ ယုံကြည်မှုကွန်ရက် ဖြစ်လာပါတယ်။
+    sources:
+      - {
+          title: "Adam Grant — Give and Take (Viking)",
+          url: "https://adamgrant.net/book/give-and-take/",
+        }
+      - {
+          title: "Keith Ferrazzi — Never Eat Alone (Currency)",
+          url: "https://www.keithferrazzi.com/never-eat-alone",
+        }
+    actions:
+      - { id: show-give, type: slide.show, at: { mark: show-give }, slideId: giver-1 }
+      - { id: pt-taker, type: slide.point, at: { mark: pt-taker }, target: { x: 0.265, y: 0.36 } }
+      - { id: pt-giver, type: slide.point, at: { mark: pt-giver }, target: { x: 0.735, y: 0.36 } }
+
+  - id: star
+    chapter: STAR အင်တာဗျူး ဖြေဆိုနည်း မြေပုံ
+    narration: >-
+      [[mark:close-slide]] အင်တာဗျူးမှာ project အတွေ့အကြုံ မေးတဲ့အခါ မရှုပ်ထွေးအောင် whiteboard ပေါ်က
+      STAR မြေပုံ လေးကွက်နဲ့ ဖြေပါ။ [[mark:draw-st]] S Situation အခြေအနေကို တိုတိုပြောပါ၊ T Task
+      ကိုယ့်တာဝန်နဲ့ ပန်းတိုင်ကို ပြောပါ။ [[mark:draw-ar]] A Action မှာ အဖွဲ့လိုက်လုပ်တာချည်း မပြောဘဲ
+      ကိုယ်တိုင် တိတိကျကျ ဘာလုပ်ခဲ့လဲ ရှင်းပြပါ။ R Result မှာတော့ ကိန်းဂဏန်း ဒါမှမဟုတ် လက်တွေ့ရလဒ်နဲ့
+      အဆုံးသတ်ပါ။
+    sources:
+      - {
+          title: "Behavioral Interview STAR Method — Career Strategy Guide",
+          url: "https://capd.mit.edu/resources/the-star-method-for-behavioral-interviews/",
+        }
+    actions:
+      - { id: close-slide, type: slide.close, at: { mark: close-slide } }
+      - id: draw-st
+        type: whiteboard.apply
+        at: { mark: draw-st }
+        open: true
+        upsertIds: [wb-title, wb-s, wb-st, wb-t, wb-tt]
+        drawMs: 1800
+      - id: draw-ar
+        type: whiteboard.apply
+        at: { mark: draw-ar }
+        upsertIds: [wb-a, wb-at, wb-r, wb-rt]
+        drawMs: 1500
+      - {
+          id: pt-r,
+          type: whiteboard.point,
+          at: { afterAction: draw-ar },
+          target: { assetId: wb-rt },
+        }
+
+  - id: practice
+    chapter: ၂ မိနစ် ဗီဒီယို လေ့ကျင့်ခန်းနှင့် Module 5 အကူးအပြောင်း
+    narration: >-
+      [[mark:open-nb]] အခု notebook ထဲမှာ Module 4 ရဲ့ နောက်ဆုံးအနှစ်ချုပ်နဲ့ ၂ မိနစ် ဗီဒီယို
+      လေ့ကျင့်ခန်းကို ထည့်သွင်းလိုက်ပါမယ်။ [[mark:type-nb]] မှတ်ထားရမယ့် အချက် သုံးချက်က ပထမ၊
+      Soft Skills တွေက သင့် Core Skills တွေကို Interview မှာ ပေါ်လွင်စေတဲ့ spotlight ဖြစ်ပါတယ်။
+      ဒုတိယ၊ Presentation နဲ့ Interview တိုင်းကို Context, Problem, Action, Result အစီအစဉ်နဲ့ ပြောပါ။
+      တတိယ၊ အကူအညီမလိုခင်ကတည်းက Giver စိတ်ဓာတ်နဲ့ တန်ဖိုးပေးပြီး ကွန်ရက်တည်ဆောက်ပါ။ [[mark:sel-ex]]
+      ဒီနေရာမှာ pause လုပ်ပြီး ကိုယ်လုပ်ခဲ့တဲ့ project တစ်ခုကို STAR ပုံစံနဲ့ ဖုန်းကင်မရာရှေ့မှာ
+      နှစ်မိနစ် စမ်းပြောရိုက်ကူးကာ ပြန်နားထောင်ကြည့်ပါ။ အခု Module 4 ပြီးဆုံးသွားပါပြီ။ နောက်ဆုံး
+      Module 5 Lesson 5.1 မှာတော့ တစ်သက်တာ Career Portfolio ကို မဟာဗျူဟာကျကျ တည်ဆောက်ပြီး
+      အလုပ်ရွေးချယ်လျှောက်ထားနည်းကို ဆက်လေ့လာသွားကြပါမယ်။
+    sources:
+      - {
+          title: "Life, Learning & Career Mastery Course Outline — Lesson 4.3",
+          url: "https://github.com/channyeintun/next-editor",
+        }
+    actions:
+      - { id: close-wb, type: whiteboard.apply, at: { mark: open-nb }, open: false }
+      - {
+          id: open-nb,
+          type: workspace.openFile,
+          at: { afterAction: close-wb },
+          path: notebook/16-soft-skills-networking.md,
+        }
+      - id: type-nb
+        type: editor.type
+        at: { mark: type-nb }
+        target:
+          {
+            file: notebook/16-soft-skills-networking.md,
+            after: "## My 2-Minute Story & Giver Networking Plan\n",
+            occurrence: 1,
+          }
+        text: |
+
+          ### 3 Key Takeaways
+          1. Soft skills act as the spotlight that makes your hard skills visible in interviews.
+          2. Structure stories cleanly with Context -> Problem -> Action -> Result (STAR).
+          3. Build relationships before you need them by sharing helpful work as a Giver.
+
+          ### 2-Minute Story & Giver Challenge (Pause & Fill In)
+          - **Project I will explain in a 2-minute practice video:** 
+          - **Situation & Task (1 sentence):** 
+          - **My Specific Action & Measurable Result:** 
+          - **One helpful resource or kind feedback I will share with a peer this week:** 
+        cadence: line-by-line
+      - id: sel-ex
+        type: editor.select
+        at: { mark: sel-ex }
+        target:
+          {
+            file: notebook/16-soft-skills-networking.md,
+            text: "### 2-Minute Story & Giver Challenge (Pause & Fill In)\n- **Project I will explain in a 2-minute practice video:** ",
+            occurrence: 1,
+          }
+      - {
+          id: expect-nb,
+          type: expect.file,
+          at: { afterAction: type-nb },
+          path: notebook/16-soft-skills-networking.md,
+          contains: "### 2-Minute Story & Giver Challenge",
+        }
+
+checks:
+  - { type: timing.p95Ms, max: 300 }
