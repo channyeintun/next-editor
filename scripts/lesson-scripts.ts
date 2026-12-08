@@ -4,12 +4,12 @@
 // A new or changed lesson reaches nexteditor.dev/studio with no build and no
 // deploy.
 //
-//   bun scripts/lesson-scripts.ts list --remote|--local
+//   bun scripts/lesson-scripts.ts list --remote|--local [--course <name>]
 //       the lessons at HEAD against the live index (added, changed, removed),
 //       and the files in the working tree that differ from HEAD
-//   bun scripts/lesson-scripts.ts publish --remote|--local [--dry-run] [--allow-removals]
+//   bun scripts/lesson-scripts.ts publish --remote|--local [--course <name>] [--dry-run] [--allow-removals]
 //       put what the live index does not have yet, then the index
-//   bun scripts/lesson-scripts.ts clean --remote|--local [--dry-run]
+//   bun scripts/lesson-scripts.ts clean --remote|--local [--course <name>] [--dry-run]
 //       delete the live index and the script objects it names, so a later
 //       publish writes every script again (never touches lessons or other keys)
 //
@@ -161,15 +161,24 @@ function headScripts(checkout: ScriptsCheckout): { name: string; bytes: Uint8Arr
   });
 }
 
+/** Whether a lesson slug belongs to the given course prefix (e.g. "life-mastery"). */
+function matchesCourse(slug: string, course: string): boolean {
+  const prefix = course.endsWith("-") ? course : `${course}-`;
+  return slug === course || slug.startsWith(prefix);
+}
+
 /** The index HEAD's scripts make, and every file that cannot be in it, with the reason. */
 async function headIndex(
   checkout: ScriptsCheckout,
   head: string,
+  course: string | null = null,
 ): Promise<{ index: PublishedScriptIndex; failures: string[]; bytesOf: Map<string, Uint8Array> }> {
   const lessons = Object.create(null) as Record<string, PublishedScriptEntry>;
   const failures: string[] = [];
   const bytesOf = new Map<string, Uint8Array>();
   for (const { name, bytes } of headScripts(checkout)) {
+    const slugFromName = lessonSlugOfFileName(name);
+    if (course && !matchesCourse(slugFromName ?? name, course)) continue;
     const file = `${checkout.prefix}${name}`;
     try {
       const { entry, script } = await publishedScriptFileOf(bytes);
@@ -178,7 +187,7 @@ async function headIndex(
         failures.push(`${file}: ${problem}`);
         continue;
       }
-      lessons[lessonSlugOfFileName(name)!] = entry;
+      lessons[slugFromName!] = entry;
       bytesOf.set(entry.id, bytes);
     } catch (error) {
       failures.push(`${file}: ${error instanceof Error ? error.message : String(error)}`);
@@ -369,19 +378,57 @@ function destinationOf(args: string[], command: string): Destination {
   return remote ? "remote" : "local";
 }
 
+function courseOf(args: string[]): string | null {
+  for (let i = 0; i < args.length; i++) {
+    const arg = args[i];
+    if (arg.startsWith("--course=")) {
+      const value = arg.slice("--course=".length).trim();
+      if (!value) {
+        throw new Error("--course requires a course name (for example, --course life-mastery)");
+      }
+      return value;
+    }
+    if (arg === "--course") {
+      const value = args[i + 1]?.trim();
+      if (!value || value.startsWith("-")) {
+        throw new Error("--course requires a course name (for example, --course life-mastery)");
+      }
+      return value;
+    }
+  }
+  return null;
+}
+
+function filterIndexByCourse(index: PublishedScriptIndex, course: string): PublishedScriptIndex {
+  const lessons = Object.create(null) as Record<string, PublishedScriptEntry>;
+  for (const [slug, entry] of Object.entries(index.lessons)) {
+    if (matchesCourse(slug, course)) {
+      lessons[slug] = entry;
+    }
+  }
+  return { ...index, lessons };
+}
+
 async function list(args: string[]): Promise<number> {
   const destination = destinationOf(args, "list");
+  const course = courseOf(args);
   const checkout = scriptsCheckout();
   const head = git(checkout.top, ["rev-parse", "HEAD"]).toString().trim();
-  const { index, failures } = await headIndex(checkout, head);
+  const { index, failures } = await headIndex(checkout, head, course);
   const live = liveIndex(bucketName(), destination);
+  const liveForCompare = live
+    ? course
+      ? filterIndexByCourse(live.index, course)
+      : live.index
+    : null;
 
+  const scope = course ? ` (${course})` : "";
   console.log(
     live
-      ? `\nHEAD ${head.slice(0, 10)} against the ${destination} index built from ${live.index.source.slice(0, 10)}:`
-      : `\nHEAD ${head.slice(0, 10)}; the ${destination} bucket has no lesson index yet:`,
+      ? `\nHEAD ${head.slice(0, 10)}${scope} against the ${destination} index built from ${live.index.source.slice(0, 10)}:`
+      : `\nHEAD ${head.slice(0, 10)}${scope}; the ${destination} bucket has no lesson index yet:`,
   );
-  const changes = lessonChanges(index, live?.index ?? null);
+  const changes = lessonChanges(index, liveForCompare);
   for (const [label, slugs] of Object.entries(changes)) {
     console.log(`  ${label}: ${slugs.length}`);
     for (const slug of slugs) console.log(`    ${slug}`);
@@ -390,7 +437,12 @@ async function list(args: string[]): Promise<number> {
     console.log(`  not valid at HEAD (a publish refuses): ${failures.length}`);
     for (const failure of failures) console.log(`    ${failure}`);
   }
-  const working = workingTreeChanges(checkout);
+  const working = workingTreeChanges(checkout).filter((line) => {
+    if (!course) return true;
+    const fileName = line.slice(3).split("/").pop() ?? "";
+    const slug = lessonSlugOfFileName(fileName);
+    return matchesCourse(slug ?? fileName, course);
+  });
   console.log(`\nIn the working tree and not at HEAD (not published): ${working.length}`);
   for (const line of working) console.log(`  ${line}`);
   return 0;
@@ -398,6 +450,7 @@ async function list(args: string[]): Promise<number> {
 
 async function publish(args: string[]): Promise<number> {
   const destination = destinationOf(args, "publish");
+  const course = courseOf(args);
   const dryRun = args.includes("--dry-run");
   const allowRemovals = args.includes("--allow-removals");
   const checkout = scriptsCheckout();
@@ -409,8 +462,11 @@ async function publish(args: string[]): Promise<number> {
       `HEAD ${head.slice(0, 10)} is not on origin/main (as this checkout last fetched it): push it first`,
     );
   }
-  const { index, failures, bytesOf } = await headIndex(checkout, head);
+  const { index: courseIndex, failures, bytesOf } = await headIndex(checkout, head, course);
   refusals.push(...failures);
+  if (course && Object.keys(courseIndex.lessons).length === 0 && failures.length === 0) {
+    refusals.push(`no lesson scripts at HEAD match course "${course}"`);
+  }
 
   const bucket = bucketName();
   const live = liveIndex(bucket, destination);
@@ -423,15 +479,38 @@ async function publish(args: string[]): Promise<number> {
     );
   }
 
+  const nextLessons = Object.create(null) as Record<string, PublishedScriptEntry>;
+  if (course && live) {
+    for (const [slug, entry] of Object.entries(live.index.lessons)) {
+      if (!matchesCourse(slug, course)) {
+        nextLessons[slug] = entry;
+      }
+    }
+  }
+  for (const [slug, entry] of Object.entries(courseIndex.lessons)) {
+    nextLessons[slug] = entry;
+  }
+  const index: PublishedScriptIndex = {
+    version: PUBLISHED_SCRIPT_INDEX_VERSION,
+    source: head,
+    lessons: nextLessons,
+  };
+
   const plan = planPublish({
     next: index,
     live,
     allowRemovals,
-    defaultLessons: STUDIO_DEFAULT_LESSONS,
+    defaultLessons:
+      course && !live
+        ? STUDIO_DEFAULT_LESSONS.filter((lesson) => matchesCourse(lesson.slug, course))
+        : STUDIO_DEFAULT_LESSONS,
   });
   refusals.push(...plan.refusals);
+  const scope = course
+    ? ` (course ${course}: ${Object.keys(courseIndex.lessons).length} in course, ${Object.keys(index.lessons).length} total)`
+    : "";
   console.log(
-    `\n${Object.keys(index.lessons).length} lessons at HEAD ${head.slice(0, 10)}: ` +
+    `\n${Object.keys(index.lessons).length} lessons at HEAD ${head.slice(0, 10)}${scope}: ` +
       `${plan.added.length} added, ${plan.changed.length} changed, ${plan.removed.length} removed`,
   );
   // Compared only with a commit this checkout knows and that HEAD descends from.
@@ -521,6 +600,7 @@ async function publish(args: string[]): Promise<number> {
 
 async function clean(args: string[]): Promise<number> {
   const destination = destinationOf(args, "clean");
+  const course = courseOf(args);
   const dryRun = args.includes("--dry-run");
   const bucket = bucketName();
   const live = liveIndex(bucket, destination);
@@ -529,30 +609,93 @@ async function clean(args: string[]): Promise<number> {
     return 0;
   }
 
-  const ids = [...new Set(Object.values(live.index.lessons).map((entry) => entry.id))].sort();
-  const indexDelete = {
-    label: "the index",
-    command: wrangler(destination, ["delete", `${bucket}/${PUBLISHED_SCRIPT_INDEX_KEY}`]),
-  };
-  const objectDeletes = ids.map((id) => ({
+  const remainingLessons = Object.create(null) as Record<string, PublishedScriptEntry>;
+  const removedEntries: PublishedScriptEntry[] = [];
+  for (const [slug, entry] of Object.entries(live.index.lessons)) {
+    if (course && !matchesCourse(slug, course)) {
+      remainingLessons[slug] = entry;
+    } else {
+      removedEntries.push(entry);
+    }
+  }
+  if (course && removedEntries.length === 0) {
+    console.log(
+      `the ${destination} index has no lessons matching course "${course}": nothing to clean up`,
+    );
+    return 0;
+  }
+
+  const remainingIds = new Set(Object.values(remainingLessons).map((entry) => entry.id));
+  const idsToDelete = [
+    ...new Set(removedEntries.map((entry) => entry.id).filter((id) => !remainingIds.has(id))),
+  ].sort();
+  const deleteEntireIndex = Object.keys(remainingLessons).length === 0;
+
+  const objectDeletes = idsToDelete.map((id) => ({
     label: id.slice(0, 12),
     command: wrangler(destination, ["delete", `${bucket}/${publishedScriptObjectKey(id)}`]),
   }));
 
-  console.log(
-    `\n${objectDeletes.length} script object(s) and the index to delete from ${bucket} (${destination})`,
-  );
-  if (dryRun) {
-    console.log(printable(indexDelete.command));
-    for (const { command } of objectDeletes) console.log(printable(command));
-    return 0;
+  if (deleteEntireIndex) {
+    const indexDelete = {
+      label: "the index",
+      command: wrangler(destination, ["delete", `${bucket}/${PUBLISHED_SCRIPT_INDEX_KEY}`]),
+    };
+    console.log(
+      `\n${objectDeletes.length} script object(s) and the index to delete from ${bucket} (${destination})`,
+    );
+    if (dryRun) {
+      console.log(printable(indexDelete.command));
+      for (const { command } of objectDeletes) console.log(printable(command));
+      return 0;
+    }
+
+    // Delete the index first so the live index never names deleted objects.
+    if (!(await runWranglerAll([indexDelete], 1, { present: "deleting", past: "deleted" }))) {
+      console.error("clean stopped: the index was not deleted");
+      return 1;
+    }
+  } else {
+    const nextIndexText = encodePublishedScriptIndex({
+      version: PUBLISHED_SCRIPT_INDEX_VERSION,
+      source: live.index.source,
+      lessons: remainingLessons,
+    });
+    const files = dryRun
+      ? join(tmpdir(), "lesson-scripts-XXXXXX")
+      : mkdtempSync(join(tmpdir(), "lesson-scripts-"));
+    try {
+      const indexFile = join(files, "index.json");
+      const indexPut = {
+        label: "the index",
+        command: wrangler(destination, [
+          "put",
+          `${bucket}/${PUBLISHED_SCRIPT_INDEX_KEY}`,
+          "--file",
+          indexFile,
+          "--content-type",
+          PUBLISHED_SCRIPT_INDEX_CONTENT_TYPE,
+        ]),
+      };
+      console.log(
+        `\nremoving ${removedEntries.length} lesson(s) for course "${course}" from the index and ${objectDeletes.length} script object(s) from ${bucket} (${destination})`,
+      );
+      if (dryRun) {
+        console.log(printable(indexPut.command));
+        for (const { command } of objectDeletes) console.log(printable(command));
+        return 0;
+      }
+      writeFileSync(indexFile, nextIndexText);
+      // Update the index first so it never names deleted objects.
+      if (!(await runWranglerAll([indexPut], 1, { present: "putting", past: "put" }))) {
+        console.error("clean stopped: the index was not updated");
+        return 1;
+      }
+    } finally {
+      if (!dryRun) rmSync(files, { recursive: true, force: true });
+    }
   }
 
-  // Delete the index first so the live index never names deleted objects.
-  if (!(await runWranglerAll([indexDelete], 1, { present: "deleting", past: "deleted" }))) {
-    console.error("clean stopped: the index was not deleted");
-    return 1;
-  }
   if (
     !(await runWranglerAll(objectDeletes, destination === "remote" ? REMOTE_PUTS_AT_ONCE : 1, {
       present: "deleting",
@@ -560,7 +703,7 @@ async function clean(args: string[]): Promise<number> {
     }))
   ) {
     console.error(
-      "clean stopped: the index was deleted, but some script objects could not be deleted",
+      "clean stopped: the index was updated, but some script objects could not be deleted",
     );
     return 1;
   }
@@ -579,7 +722,7 @@ async function main(): Promise<number> {
       return clean(args);
     default:
       console.error(
-        "usage: bun scripts/lesson-scripts.ts <list --remote|--local | publish --remote|--local [--dry-run] [--allow-removals] | clean --remote|--local [--dry-run]>",
+        "usage: bun scripts/lesson-scripts.ts <list --remote|--local [--course <name>] | publish --remote|--local [--course <name>] [--dry-run] [--allow-removals] | clean --remote|--local [--course <name>] [--dry-run]>",
       );
       return 2;
   }
