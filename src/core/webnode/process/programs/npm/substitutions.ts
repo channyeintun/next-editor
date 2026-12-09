@@ -4,6 +4,7 @@
 // installed from their WebAssembly builds under the original name, and napi-rs
 // platform families get their `wasm32-wasi` member. The generic rule for
 // optional platform packages (skip native, keep wasm32) is `platformDecision`.
+import satisfies from "semver/functions/satisfies";
 import intersects from "semver/ranges/intersects";
 import validRange from "semver/ranges/valid";
 import type { PackageVersion } from "./registry";
@@ -44,9 +45,16 @@ const TABLE: Readonly<Record<string, TableEntry>> = {
   "@parcel/watcher": { source: "@parcel/watcher-wasm" },
 };
 
+interface CompanionEntry {
+  name: string;
+  /** Applies only when the resolved package version satisfies this range (prereleases included). */
+  range?: string;
+}
+
 /** Package name → the package installed beside it at the same version. */
-const COMPANIONS: Readonly<Record<string, string>> = {
-  "@tailwindcss/oxide": "@tailwindcss/oxide-wasm32-wasi",
+const COMPANIONS: Readonly<Record<string, CompanionEntry>> = {
+  "@tailwindcss/oxide": { name: "@tailwindcss/oxide-wasm32-wasi" },
+  typescript: { name: "@typescript/typescript-wasip1-wasm", range: ">=7.1.0-0" },
 };
 
 /**
@@ -107,9 +115,17 @@ export function wasiFamilyMember(name: string): string | null {
 }
 
 /** The package added beside `name` at the same version, or null. */
-export function companionOf(name: string): Companion | null {
-  const companion = COMPANIONS[name];
-  return companion ? { name: companion } : null;
+export function companionOf(name: string, version?: string): Companion | null {
+  const entry = COMPANIONS[name];
+  if (!entry) {
+    return null;
+  }
+  if (entry.range !== undefined) {
+    if (!version || !satisfies(version, entry.range, { includePrerelease: true })) {
+      return null;
+    }
+  }
+  return { name: entry.name };
 }
 
 /** What the installer does with one resolved version, for this platform. */
@@ -132,7 +148,11 @@ function excludes(list: string[] | undefined, value: string): boolean {
 
 /** True for a package built as WebAssembly for WASI (runs here). */
 export function isWasmPackage(version: Pick<PackageVersion, "name" | "cpu">): boolean {
-  return (version.cpu ?? []).includes("wasm32") || version.name.endsWith("-wasm32-wasi");
+  return (
+    (version.cpu ?? []).includes("wasm32") ||
+    version.name.endsWith("-wasm32-wasi") ||
+    version.name.endsWith("-wasip1-wasm")
+  );
 }
 
 /**
