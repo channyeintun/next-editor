@@ -3,48 +3,61 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Learning roadmap poster</title>
+    <title>Next Editor — Learning Roadmap Poster (14 Burmese Courses)</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&family=Google+Sans+Code:wght@400..700&family=Noto+Sans+Myanmar:wght@400;700&display=block"
+      href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&family=Google+Sans+Code:wght@400..700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=block"
     />
     <!--
-      The learning roadmap for the twelve Burmese courses, 1080×1350 (4:5, the tallest
-      image a Facebook feed shows whole). Same brand as docs/css-course-poster.html:
-      cream page, ink, yellow/purple/teal, Google Sans + Google Sans Code, Burmese in
-      Noto Sans Myanmar.
+      Next Editor Learning Roadmap — all 14 Burmese courses, 1080×1350 (4:5 portrait,
+      rendered at 2× = 2160×2700 via `bun docs/learning-roadmap-poster-render.ts`).
 
-      The left rail is the web developer path, in the order to take it; the two dashed
-      notes on it are what the courses assume but do not teach (HTML, JavaScript). The
-      right column holds the six courses that need none of the others, ordered by who
-      they are for: Go first (no programming at all), then the two for developers last:
-      Architect Path (growing into the architect role) and Claude FDE (fitting Claude
-      into a company's work, marked new). Six cards fill the column to the foot of the
-      rail, so a seventh needs a new layout, not a tighter one. Lesson counts and hours
-      are the published playlists' (393 lessons, about 54 hours, 2026-11-21); the
-      English Rust Crash Course is not counted.
+      Dark editorial house style aligned with Next Editor's brand mark and lesson slides:
+      - Left column: Web Developer Path (6 ordered stops + 2 prerequisite gates)
+      - Right column: Languages & AI (4 standalone courses in a 2×2 grid) +
+        Systems, Architecture & Fintech (3 courses, with Fintech Engineering marked NEW)
+      - Full-width foundation strip: Life & Career Mastery (marked NEW, with its 5 modules)
 
-      Render it with `bun docs/learning-roadmap-poster-render.ts` (writes
-      docs/learning-roadmap-poster.png).
+      Totals: 14 courses, 452 lessons, 63+ hours (393 lessons / 54+ h from the original 12
+      playlists + 40 lessons / 6.0 h Fintech Engineering + 19 lessons / ~3.3 h Life & Career
+      Mastery; English-only crash courses are not counted).
     -->
     <style>
       :root {
-        --bg: #f0efe9;
-        --ink: #1e1e1e;
-        --yellow: #ffd255;
-        --yellow-dk: #f2b705;
-        --purple: #6d57ff;
-        --purple-lt: #c9c0ff;
-        --teal: #4de5d6;
-        --teal-dk: #08877a;
+        --ground: #0b0f17;
+        --surface: #121926;
+        --surface-2: #161f30;
+        --border: rgba(255, 255, 255, 0.1);
+        --border-strong: rgba(255, 255, 255, 0.16);
+        --ink: #f4f7fb;
+        --muted: #9aa7bd;
+        --sub: #cbd5e4;
+
+        --cyan: #4de5d6;
+        --cyan-dim: rgba(77, 229, 214, 0.14);
+        --cyan-bd: rgba(77, 229, 214, 0.36);
+
+        --violet: #a78bfa;
+        --violet-dim: rgba(167, 139, 250, 0.14);
+        --violet-bd: rgba(167, 139, 250, 0.36);
+
         --coral: #ff8f7e;
-        --gray: #5f6368;
-        --white: #ffffff;
+        --coral-dim: rgba(255, 143, 126, 0.14);
+        --coral-bd: rgba(255, 143, 126, 0.36);
+
+        --emerald: #4ade80;
+        --emerald-dim: rgba(74, 222, 128, 0.14);
+        --emerald-bd: rgba(74, 222, 128, 0.36);
+
+        --gold: #ffd255;
+        --gold-dim: rgba(255, 210, 85, 0.14);
+        --gold-bd: rgba(255, 210, 85, 0.42);
+
         --sans: "Google Sans", "Noto Sans Myanmar", system-ui, sans-serif;
         --mono: "Google Sans Code", "Noto Sans Myanmar", ui-monospace, monospace;
-        --mm: "Noto Sans Myanmar", "Google Sans", sans-serif;
+        --mm: "Noto Sans Myanmar", "Google Sans", system-ui, sans-serif;
       }
 
       * {
@@ -56,7 +69,7 @@
         display: flex;
         justify-content: center;
         padding: 32px 16px;
-        background: #2b2b2e;
+        background: #1c1d22;
       }
 
       #poster {
@@ -65,413 +78,704 @@
         height: 1350px;
         flex: none;
         overflow: hidden;
+        padding: 38px 46px 30px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
         color: var(--ink);
         font-family: var(--sans);
-        background-color: var(--bg);
-        background-image: radial-gradient(rgb(30 30 30 / 0.07) 1.6px, transparent 1.6px);
-        background-size: 32px 32px;
-        background-position: 16px 16px;
+        background-color: var(--ground);
+        background-image:
+          radial-gradient(circle at 12% 6%, rgba(77, 229, 214, 0.15), transparent 38%),
+          radial-gradient(circle at 88% 12%, rgba(109, 87, 255, 0.16), transparent 40%),
+          radial-gradient(circle at 50% 88%, rgba(255, 210, 85, 0.11), transparent 44%),
+          radial-gradient(rgba(255, 255, 255, 0.06) 1.25px, transparent 1.25px);
+        background-size:
+          100% 100%,
+          100% 100%,
+          100% 100%,
+          28px 28px;
+        background-position:
+          0 0,
+          0 0,
+          0 0,
+          14px 14px;
       }
 
-      .latin {
-        font-family: var(--sans);
-      }
-
-      .series {
+      /* Subtle top brand accent bar */
+      #poster::before {
+        content: "";
         position: absolute;
-        left: 64px;
-        top: 52px;
-        font: 700 34px/1 var(--mono);
-        letter-spacing: -0.01em;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 6px;
+        background: linear-gradient(90deg, var(--cyan) 0%, var(--gold) 50%, var(--violet) 100%);
       }
 
-      .series .brace {
-        color: var(--yellow-dk);
+      /* ---- Header ---- */
+
+      .header {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
       }
 
-      .lang {
-        position: absolute;
-        right: 64px;
-        top: 40px;
-        padding: 8px 28px 12px;
+      .top-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font: 700 21px/1 var(--mono);
+        letter-spacing: 0.04em;
+        color: var(--sub);
+      }
+
+      .eyebrow .brace {
+        color: var(--gold);
+      }
+
+      .top-pills {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 16px 7px;
         border-radius: 999px;
-        background: var(--purple);
-        color: var(--white);
-        font: 700 28px/1.3 var(--mm);
+        font: 700 17px/1.2 var(--mm);
+        white-space: nowrap;
+      }
+
+      .pill-lang {
+        background: rgba(109, 87, 255, 0.22);
+        border: 1.5px solid rgba(167, 139, 250, 0.5);
+        color: #e4dcff;
+      }
+
+      .pill-free {
+        background: var(--gold);
+        color: #14171f;
+        font-family: var(--mm);
+      }
+
+      .pill-free .en {
+        font: 700 15px/1 var(--mono);
+        letter-spacing: 0.06em;
+        opacity: 0.85;
+      }
+
+      .hero-row {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
       }
 
       .headline {
-        position: absolute;
-        left: 64px;
-        top: 106px;
         margin: 0;
-        font: 700 58px/1.4 var(--mm);
-        letter-spacing: 0;
+        font: 700 47px/1.36 var(--mm);
+        letter-spacing: -0.005em;
+        color: var(--ink);
       }
 
-      .headline .latin {
-        letter-spacing: -0.02em;
+      .headline .grad {
+        font-family: var(--sans);
+        background: linear-gradient(95deg, var(--cyan) 0%, var(--gold) 55%, var(--violet) 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
       }
 
-      .headline .mark {
-        background: linear-gradient(
-          transparent 62%,
-          rgb(77 229 214 / 0.55) 62% 92%,
-          transparent 92%
-        );
+      .stats {
+        display: flex;
+        gap: 10px;
+        flex: none;
+        padding-bottom: 6px;
       }
 
-      .free {
-        position: absolute;
-        right: 64px;
-        top: 122px;
-        width: 164px;
-        height: 164px;
-        border: 5px solid var(--ink);
-        border-radius: 50%;
-        background: var(--yellow);
-        box-shadow: 7px 7px 0 var(--ink);
-        transform: rotate(10deg);
+      .stat {
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 2px;
+        min-width: 104px;
+        padding: 9px 14px 10px;
+        border-radius: 14px;
+        background: rgba(18, 25, 38, 0.92);
+        border: 1.5px solid var(--border-strong);
       }
 
-      .free .mm {
-        font: 700 36px/1.4 var(--mm);
+      .stat .val {
+        font: 700 26px/1.05 var(--mono);
+        color: var(--ink);
       }
 
-      .free .en {
-        font: 700 22px/1 var(--mono);
-        letter-spacing: 0.14em;
+      .stat.s1 .val {
+        color: var(--cyan);
+      }
+      .stat.s2 .val {
+        color: var(--gold);
+      }
+      .stat.s3 .val {
+        color: var(--violet);
       }
 
-      .stats {
-        position: absolute;
-        left: 64px;
-        top: 286px;
-        display: flex;
-        gap: 12px;
+      .stat .lbl {
+        margin-top: 4px;
+        font: 600 13px/1 var(--mono);
+        letter-spacing: 0.04em;
+        color: var(--muted);
+        text-transform: uppercase;
       }
 
-      .stat {
-        padding: 8px 18px 10px;
-        border: 3px solid var(--ink);
-        border-radius: 999px;
-        background: var(--white);
-        box-shadow: 4px 4px 0 var(--ink);
-        font: 700 24px/1 var(--mono);
-        white-space: nowrap;
-      }
-
-      .stat b {
-        color: var(--purple);
-      }
-
-      /* ---- the map ---- */
+      /* ---- Main 2-column map ---- */
 
       .map {
-        position: absolute;
-        left: 64px;
-        right: 64px;
-        top: 352px;
         display: grid;
-        grid-template-columns: 548px 1fr;
-        column-gap: 30px;
+        grid-template-columns: 454px minmax(0, 1fr);
+        column-gap: 22px;
+        align-items: stretch;
       }
 
-      .col-title {
+      .col {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+
+      .section-head {
         display: flex;
         align-items: center;
         gap: 10px;
-        height: 44px;
-        margin: 0 0 8px;
-        font: 700 25px/1.6 var(--mm);
+        margin: 0 0 11px;
+        font: 700 19px/1.4 var(--mm);
+        color: var(--ink);
         white-space: nowrap;
       }
 
-      .col-title .tag {
-        padding: 5px 13px 7px;
+      .section-tag {
+        display: inline-flex;
+        align-items: center;
+        padding: 4px 11px 5px;
         border-radius: 999px;
-        background: var(--ink);
-        color: var(--white);
-        font: 700 20px/1 var(--mono);
+        font: 700 13.5px/1 var(--mono);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
       }
+
+      .tag-cyan {
+        background: var(--cyan-dim);
+        border: 1.5px solid var(--cyan-bd);
+        color: var(--cyan);
+      }
+
+      .tag-violet {
+        background: var(--violet-dim);
+        border: 1.5px solid var(--violet-bd);
+        color: #c9b8ff;
+      }
+
+      .tag-emerald {
+        background: var(--emerald-dim);
+        border: 1.5px solid var(--emerald-bd);
+        color: #86efac;
+      }
+
+      .tag-gold {
+        background: var(--gold-dim);
+        border: 1.5px solid var(--gold-bd);
+        color: var(--gold);
+      }
+
+      /* ---- Left column: Web developer rail ---- */
 
       .rail {
         position: relative;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 9px;
+      }
+
+      .rail::before {
+        content: "";
+        position: absolute;
+        left: 17px;
+        top: 16px;
+        bottom: 34px;
+        width: 3px;
+        border-radius: 2px;
+        background: linear-gradient(180deg, var(--cyan) 0%, rgba(167, 139, 250, 0.75) 100%);
+        opacity: 0.55;
+      }
+
+      .gate,
+      .stop {
+        position: relative;
+        display: grid;
+        grid-template-columns: 36px 1fr;
+        column-gap: 12px;
+        align-items: center;
+      }
+
+      .gate .dot {
+        justify-self: center;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--ground);
+        border: 2.5px solid var(--cyan);
+      }
+
+      .gate .note {
+        justify-self: start;
+        padding: 4px 13px 5px;
+        border-radius: 999px;
+        border: 1.5px dashed rgba(77, 229, 214, 0.45);
+        background: rgba(77, 229, 214, 0.07);
+        font: 600 15px/1.45 var(--mm);
+        color: #c8f7f1;
+        white-space: nowrap;
+      }
+
+      .gate .note b {
+        font-family: var(--mono);
+        color: var(--cyan);
+      }
+
+      .stop .num {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: var(--surface-2);
+        border: 2px solid var(--cyan);
+        color: var(--cyan);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font: 700 16px/1 var(--mono);
+        box-shadow: 0 0 14px rgba(77, 229, 214, 0.22);
+      }
+
+      .card-stop {
+        background: var(--surface);
+        border: 1.5px solid var(--border);
+        border-left: 3.5px solid var(--cyan);
+        border-radius: 14px;
+        padding: 12px 14px 12px 15px;
+        min-width: 0;
+      }
+
+      .card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .course-name {
+        font: 700 19px/1.2 var(--sans);
+        letter-spacing: -0.01em;
+        color: var(--ink);
+        white-space: nowrap;
+      }
+
+      .lessons {
+        flex: none;
+        padding: 3px 8px 4px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--border-strong);
+        font: 700 12.5px/1 var(--mono);
+        color: var(--sub);
+        white-space: nowrap;
+      }
+
+      .course-what {
+        margin-top: 4px;
+        font: 500 15px/1.5 var(--mm);
+        color: var(--muted);
+        white-space: nowrap;
+      }
+
+      /* ---- Right column: 2 thematic groups ---- */
+
+      .right-col {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 20px;
+        min-width: 0;
+      }
+
+      .grid-2x2 {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 11px;
+      }
+
+      .mini-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background: var(--surface);
+        border: 1.5px solid var(--border);
+        border-radius: 14px;
+        padding: 12px 12px 12px;
+        min-height: 132px;
+        min-width: 0;
+      }
+
+      .mini-card .meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        margin-bottom: 8px;
+      }
+
+      .who {
+        display: inline-flex;
+        align-items: center;
+        padding: 2px 8px 3px;
+        border-radius: 999px;
+        font: 700 11.5px/1.4 var(--mm);
+        white-space: nowrap;
+      }
+
+      .who-gold {
+        background: var(--gold-dim);
+        color: #ffe28a;
+        border: 1px solid rgba(255, 210, 85, 0.35);
+      }
+
+      .who-coral {
+        background: var(--coral-dim);
+        color: #ffb8ad;
+        border: 1px solid rgba(255, 143, 126, 0.35);
+      }
+
+      .who-violet {
+        background: var(--violet-dim);
+        color: #d6c8ff;
+        border: 1px solid rgba(167, 139, 250, 0.35);
+      }
+
+      .who-cyan {
+        background: var(--cyan-dim);
+        color: #9ff3ea;
+        border: 1px solid rgba(77, 229, 214, 0.35);
+      }
+
+      .who-emerald {
+        background: var(--emerald-dim);
+        color: #a7f3c0;
+        border: 1px solid rgba(74, 222, 128, 0.35);
+      }
+
+      .mini-card .course-name {
+        font-size: 18.5px;
+        white-space: normal;
+      }
+
+      .mini-card .course-what {
+        margin-top: 4px;
+        font-size: 14.5px;
+        line-height: 1.48;
+        white-space: normal;
+      }
+
+      .stack-3 {
         display: flex;
         flex-direction: column;
         gap: 11px;
       }
 
-      /* The road itself: one ink line behind every stop. */
-      .rail::before {
-        content: "";
-        position: absolute;
-        left: 20px;
-        top: 20px;
-        bottom: 44px;
-        width: 10px;
-        border-radius: 5px;
-        background: var(--ink);
+      .sys-card {
+        background: var(--surface);
+        border: 1.5px solid var(--border);
+        border-radius: 14px;
+        padding: 13px 15px 13px;
+        min-width: 0;
       }
 
-      .stop,
-      .gate {
-        position: relative;
-        display: grid;
-        grid-template-columns: 50px 1fr;
-        column-gap: 14px;
-        align-items: center;
+      .sys-card.is-new {
+        background: linear-gradient(
+          135deg,
+          rgba(74, 222, 128, 0.11) 0%,
+          rgba(18, 25, 38, 0.96) 62%
+        );
+        border-color: rgba(74, 222, 128, 0.48);
+        box-shadow: 0 0 24px rgba(74, 222, 128, 0.08);
       }
 
-      .num {
-        width: 50px;
-        height: 50px;
-        border: 4px solid var(--ink);
-        border-radius: 50%;
-        background: var(--yellow);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font: 700 26px/1 var(--sans);
-      }
-
-      .course {
-        border: 3px solid var(--ink);
-        border-radius: 18px;
-        background: var(--white);
-        box-shadow: 6px 6px 0 var(--ink);
-        padding: 9px 16px 8px 18px;
-      }
-
-      .course .top {
+      .sys-card .top-line {
         display: flex;
         align-items: center;
         justify-content: space-between;
+        gap: 8px;
+      }
+
+      .sys-card .title-group {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: nowrap;
+      }
+
+      .sys-card .right-meta {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        flex: none;
+      }
+
+      .sys-card .course-name {
+        font-size: 18.5px;
+      }
+
+      .sys-card .course-what {
+        margin-top: 5px;
+        font-size: 15px;
+        line-height: 1.48;
+        white-space: nowrap;
+      }
+
+      .new-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 2px 8px 3px;
+        border-radius: 6px;
+        background: var(--gold);
+        color: #14171f;
+        font: 700 12px/1 var(--mono);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .new-badge.emerald {
+        background: var(--emerald);
+      }
+
+      /* ---- Full-width foundation spotlight: Life & Career Mastery ---- */
+
+      .foundation {
+        position: relative;
+        background: linear-gradient(
+          130deg,
+          rgba(255, 210, 85, 0.14) 0%,
+          rgba(18, 25, 38, 0.96) 52%,
+          rgba(255, 143, 126, 0.1) 100%
+        );
+        border: 1.5px solid var(--gold-bd);
+        border-radius: 18px;
+        padding: 18px 22px 17px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+      }
+
+      .foundation-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .foundation-left {
+        display: flex;
+        align-items: center;
         gap: 10px;
       }
 
-      .course .name {
-        font: 700 27px/1.2 var(--sans);
+      .foundation-title {
+        font: 700 24px/1.2 var(--sans);
+        color: #fff6dc;
         letter-spacing: -0.01em;
-        white-space: nowrap;
       }
 
-      .count {
-        flex: none;
-        padding: 4px 10px 6px;
-        border: 2.5px solid var(--ink);
-        border-radius: 999px;
-        background: var(--yellow);
-        font: 700 18px/1 var(--mono);
-        white-space: nowrap;
-      }
-
-      .course .what {
-        margin-top: 1px;
-        font: 700 22px/1.62 var(--mm);
-        color: #3c3f43;
-        white-space: nowrap;
-      }
-
-      .gate .dot {
-        justify-self: center;
-        width: 26px;
-        height: 26px;
-        border: 4px solid var(--ink);
-        border-radius: 50%;
-        background: var(--white);
-      }
-
-      .gate .note {
-        justify-self: start;
-        padding: 3px 16px 5px;
-        border: 3px dashed var(--ink);
-        border-radius: 999px;
-        background: var(--bg);
-        font: 700 21px/1.62 var(--mm);
-        white-space: nowrap;
-      }
-
-      .gate .note b {
-        font-family: var(--sans);
-        color: var(--purple);
-      }
-
-      .side {
-        display: flex;
-        flex-direction: column;
-        gap: 23px;
-        padding-top: 12px;
-      }
-
-      .side .course {
-        position: relative;
-        padding: 22px 18px 7px;
-        box-shadow: 8px 8px 0 var(--ink);
-      }
-
-      .side .course.new {
-        background: #fff4c7;
-      }
-
-      .side .course .badge {
-        display: inline-block;
-        margin-left: 10px;
-        padding: 3px 10px 5px;
-        border: 2.5px solid var(--ink);
-        border-radius: 8px;
-        background: var(--purple);
-        color: var(--white);
-        font: 700 16px/1 var(--mono);
-        letter-spacing: 0.08em;
-        vertical-align: 5px;
-      }
-
-      .side .course .who {
-        position: absolute;
-        left: 16px;
-        top: -20px;
-        padding: 3px 12px 5px;
-        border: 3px solid var(--ink);
-        border-radius: 999px;
-        font: 700 17px/1.62 var(--mm);
-        white-space: nowrap;
-      }
-
-      .side .course .name {
-        white-space: normal;
-        font-size: 26px;
-      }
-
-      .side .course .what {
-        white-space: normal;
-        margin-top: 2px;
-        font-size: 20px;
-        line-height: 1.62;
-      }
-
-      /* The count sits on the card's top border, opposite the audience tag. */
-      .side .course .count {
-        position: absolute;
-        right: 12px;
-        top: -15px;
-        font-size: 15px;
-      }
-
-      /* ---- link + footer ---- */
-
-      .card {
-        position: absolute;
-        border: 4px solid var(--ink);
-        box-shadow: 12px 12px 0 var(--ink);
-      }
-
-      .link {
-        left: 64px;
-        right: 64px;
-        top: 1176px;
-        height: 80px;
-        border-radius: 22px;
-        background: var(--white);
-        box-shadow: 10px 10px 0 var(--ink);
+      .foundation-right {
         display: flex;
         align-items: center;
-        gap: 18px;
-        padding: 0 30px;
-        font: 700 33px/1 var(--mono);
+        gap: 8px;
       }
 
-      .link .tab {
-        position: absolute;
-        left: 26px;
-        top: -22px;
-        padding: 6px 16px 8px;
-        border-radius: 999px;
-        background: var(--ink);
-        color: var(--white);
-        font: 700 22px/1 var(--mono);
+      .foundation-desc {
+        margin-top: 5px;
+        font: 500 16px/1.5 var(--mm);
+        color: #e6dcc4;
       }
 
-      .link .host {
-        color: var(--purple);
+      .pillars {
+        margin-top: 11px;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 8px;
       }
 
-      .link .path {
-        color: var(--teal-dk);
-      }
-
-      .link .go {
-        margin-left: auto;
-        width: 50px;
-        height: 50px;
-        border-radius: 50%;
-        background: var(--yellow);
-        border: 3px solid var(--ink);
+      .pillar {
         display: flex;
         align-items: center;
         justify-content: center;
-        font: 700 26px/1 var(--sans);
+        gap: 6px;
+        padding: 6px 8px 7px;
+        border-radius: 10px;
+        background: rgba(11, 15, 23, 0.65);
+        border: 1px solid rgba(255, 210, 85, 0.24);
+        font: 600 13.5px/1.2 var(--mm);
+        color: #f4ebd3;
+        white-space: nowrap;
       }
 
-      .footer {
-        position: absolute;
-        left: 64px;
-        right: 64px;
-        bottom: 30px;
+      .pillar b {
+        font-family: var(--mono);
+        font-size: 12.5px;
+        color: var(--gold);
+      }
+
+      /* ---- CTA Link + Footer ---- */
+
+      .bottom {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .cta-bar {
         display: flex;
         align-items: center;
         justify-content: space-between;
+        gap: 16px;
+        padding: 13px 20px 13px 22px;
+        border-radius: 16px;
+        background: var(--surface-2);
+        border: 1.5px solid var(--border-strong);
+      }
+
+      .cta-left {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .cta-tag {
+        padding: 5px 12px 6px;
+        border-radius: 999px;
+        background: rgba(77, 229, 214, 0.14);
+        border: 1px solid var(--cyan-bd);
+        color: var(--cyan);
+        font: 700 14px/1 var(--mono);
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      .cta-url {
+        font: 700 26px/1 var(--mono);
+        letter-spacing: -0.01em;
+      }
+
+      .cta-url .host {
+        color: var(--ink);
+      }
+
+      .cta-url .path {
+        color: var(--cyan);
+      }
+
+      .cta-arrow {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--cyan), var(--gold));
+        color: #0b0f17;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font: 700 22px/1 var(--sans);
+        flex: none;
+      }
+
+      .footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 4px;
       }
 
       .brand {
         display: flex;
         align-items: center;
-        gap: 14px;
-        font: 700 30px/1 var(--sans);
+        gap: 11px;
+        font: 700 23px/1 var(--sans);
+        color: var(--ink);
       }
 
       .brand svg {
-        width: 50px;
-        height: 50px;
+        width: 38px;
+        height: 38px;
       }
 
       .oss {
-        font: 700 24px/1 var(--mono);
-        color: var(--gray);
+        font: 600 18px/1 var(--mono);
+        color: var(--muted);
       }
     </style>
   </head>
   <body>
     <div id="poster">
-      <div class="series">
-        <span class="brace">{</span> Learning roadmap <span class="brace">}</span>
-      </div>
-      <div class="lang">မြန်မာလို</div>
+      <!-- Header -->
+      <header class="header">
+        <div class="top-bar">
+          <div class="eyebrow">
+            <span class="brace">{</span> LEARNING ROADMAP <span class="brace">}</span>
+          </div>
+          <div class="top-pills">
+            <span class="pill pill-lang">မြန်မာလို</span>
+            <span class="pill pill-free">အခမဲ့ <span class="en">FREE</span></span>
+          </div>
+        </div>
 
-      <h1 class="headline">
-        ဘယ်ကနေ စလေ့လာရမလဲ<br />
-        ဒီ <span class="latin mark">Roadmap</span> အတိုင်း လိုက်ပါ
-      </h1>
+        <div class="hero-row">
+          <h1 class="headline">
+            ဘယ်ကနေ စလေ့လာရမလဲ<br />
+            ဒီ <span class="grad">Roadmap</span> အတိုင်း လိုက်ပါ
+          </h1>
+          <div class="stats">
+            <div class="stat s1">
+              <span class="val">14</span>
+              <span class="lbl">Courses</span>
+            </div>
+            <div class="stat s2">
+              <span class="val">452</span>
+              <span class="lbl">Lessons</span>
+            </div>
+            <div class="stat s3">
+              <span class="val">63+</span>
+              <span class="lbl">Hours</span>
+            </div>
+          </div>
+        </div>
+      </header>
 
-      <div class="free" aria-label="Free">
-        <span class="mm">အခမဲ့</span>
-        <span class="en">FREE</span>
-      </div>
+      <!-- Main 2-column curriculum map -->
+      <main class="map">
+        <!-- Left column: Ordered Web Developer Path -->
+        <section class="col">
+          <h2 class="section-head">
+            <span class="section-tag tag-cyan">01 → 06</span>
+            Web developer လမ်းကြောင်း
+          </h2>
 
-      <div class="stats">
-        <span class="stat"><b>12</b> courses</span>
-        <span class="stat"><b>393</b> lessons</span>
-        <span class="stat"><b>54+</b> hours</span>
-      </div>
-
-      <div class="map">
-        <section>
-          <h2 class="col-title"><span class="tag">1 → 6</span> Web developer လမ်းကြောင်း</h2>
           <div class="rail">
             <div class="gate">
               <span class="dot"></span>
@@ -479,23 +783,24 @@
             </div>
 
             <div class="stop">
-              <span class="num">1</span>
-              <div class="course">
-                <div class="top">
-                  <span class="name">CSS Course</span><span class="count">43 lessons</span>
+              <span class="num">01</span>
+              <div class="card-stop">
+                <div class="card-top">
+                  <span class="course-name">CSS Course</span>
+                  <span class="lessons">43 lessons</span>
                 </div>
-                <div class="what">Box model ကနေ Tailwind CSS အထိ</div>
+                <div class="course-what">Box model ကနေ Tailwind CSS အထိ</div>
               </div>
             </div>
 
             <div class="stop">
-              <span class="num">2</span>
-              <div class="course">
-                <div class="top">
-                  <span class="name">Accessibility Course</span
-                  ><span class="count">20 lessons</span>
+              <span class="num">02</span>
+              <div class="card-stop">
+                <div class="card-top">
+                  <span class="course-name">Accessibility Course</span>
+                  <span class="lessons">20 lessons</span>
                 </div>
-                <div class="what">လူတိုင်း သုံးလို့ရတဲ့ web page ဆောက်မယ်</div>
+                <div class="course-what">လူတိုင်း သုံးလို့ရတဲ့ web page ဆောက်မယ်</div>
               </div>
             </div>
 
@@ -505,131 +810,228 @@
             </div>
 
             <div class="stop">
-              <span class="num">3</span>
-              <div class="course">
-                <div class="top">
-                  <span class="name">React 19 Crash Course</span
-                  ><span class="count">13 lessons</span>
+              <span class="num">03</span>
+              <div class="card-stop">
+                <div class="card-top">
+                  <span class="course-name">React 19 Crash Course</span>
+                  <span class="lessons">13 lessons</span>
                 </div>
-                <div class="what">Component ကနေ Server Component အထိ</div>
+                <div class="course-what">Component ကနေ Server Component အထိ</div>
               </div>
             </div>
 
             <div class="stop">
-              <span class="num">4</span>
-              <div class="course">
-                <div class="top">
-                  <span class="name">TypeScript Course</span><span class="count">34 lessons</span>
+              <span class="num">04</span>
+              <div class="card-stop">
+                <div class="card-top">
+                  <span class="course-name">TypeScript Course</span>
+                  <span class="lessons">34 lessons</span>
                 </div>
-                <div class="what">Type တွေနဲ့ bug ကို စောစော ဖမ်းမယ်</div>
+                <div class="course-what">Type တွေနဲ့ bug ကို စောစော ဖမ်းမယ်</div>
               </div>
             </div>
 
             <div class="stop">
-              <span class="num">5</span>
-              <div class="course">
-                <div class="top">
-                  <span class="name">Testing Course</span><span class="count">32 lessons</span>
+              <span class="num">05</span>
+              <div class="card-stop">
+                <div class="card-top">
+                  <span class="course-name">Testing Course</span>
+                  <span class="lessons">32 lessons</span>
                 </div>
-                <div class="what">Vitest, TDD နဲ့ AI ခေတ်ရဲ့ testing</div>
+                <div class="course-what">Vitest, TDD နဲ့ AI ခေတ်ရဲ့ testing</div>
               </div>
             </div>
 
             <div class="stop">
-              <span class="num">6</span>
-              <div class="course">
-                <div class="top">
-                  <span class="name">Learn AI</span><span class="count">20 lessons</span>
+              <span class="num">06</span>
+              <div class="card-stop">
+                <div class="card-top">
+                  <span class="course-name">Learn AI</span>
+                  <span class="lessons">20 lessons</span>
                 </div>
-                <div class="what">Website ထဲ AI feature ထည့်မယ်</div>
+                <div class="course-what">Website ထဲ AI feature ထည့်မယ်</div>
               </div>
             </div>
           </div>
         </section>
 
-        <section>
-          <h2 class="col-title">ကြိုက်တဲ့အချိန် စလို့ရ</h2>
-          <div class="side">
-            <div class="course">
-              <span class="who" style="background: var(--yellow)">Programming အသစ်စသူ</span>
-              <span class="count">35 lessons</span>
-              <div class="name">Go Course</div>
-              <div class="what">Variable ကနေ goroutine အထိ</div>
+        <!-- Right column: Languages & AI + Systems, Architecture & Fintech -->
+        <div class="right-col">
+          <section class="col">
+            <h2 class="section-head">
+              <span class="section-tag tag-violet">Languages &amp; AI</span>
+              ကြိုက်တဲ့အချိန် စလို့ရ
+            </h2>
+
+            <div class="grid-2x2">
+              <div class="mini-card">
+                <div class="meta">
+                  <span class="who who-gold">အသစ်စသူ</span>
+                  <span class="lessons">35 lessons</span>
+                </div>
+                <div>
+                  <div class="course-name">Go Course</div>
+                  <div class="course-what">Variable ကနေ goroutine အထိ</div>
+                </div>
+              </div>
+
+              <div class="mini-card">
+                <div class="meta">
+                  <span class="who who-coral">Language ၁ ခု သိသူ</span>
+                  <span class="lessons">20 lessons</span>
+                </div>
+                <div>
+                  <div class="course-name">Rust From Zero</div>
+                  <div class="course-what">Ownership ကို အခြေခံကနေ</div>
+                </div>
+              </div>
+
+              <div class="mini-card">
+                <div class="meta">
+                  <span class="who who-violet">Code မလို</span>
+                  <span class="lessons">32 lessons</span>
+                </div>
+                <div>
+                  <div class="course-name">AI Builder Course</div>
+                  <div class="course-what">AI agent နဲ့ product ဆောက်နည်း</div>
+                </div>
+              </div>
+
+              <div class="mini-card">
+                <div class="meta">
+                  <span class="who who-cyan">Claude သုံးမယ့်သူ</span>
+                  <span class="lessons">56 lessons</span>
+                </div>
+                <div>
+                  <div class="course-name">Claude FDE</div>
+                  <div class="course-what">Claude ကို အလုပ်ထဲ တပ်ဆင်နည်း</div>
+                </div>
+              </div>
             </div>
+          </section>
 
-            <div class="course">
-              <span class="who" style="background: var(--purple-lt)">Code မရေးတတ်လည်း ရ</span>
-              <span class="count">32 lessons</span>
-              <div class="name">AI Builder Course</div>
-              <div class="what">AI agent နဲ့ product ဆောက်နည်း</div>
+          <section class="col">
+            <h2 class="section-head">
+              <span class="section-tag tag-emerald">Systems &amp; Scale</span>
+              Production, Architecture &amp; Fintech
+            </h2>
+
+            <div class="stack-3">
+              <div class="sys-card">
+                <div class="top-line">
+                  <div class="title-group">
+                    <span class="course-name">Site Reliability Engineering</span>
+                  </div>
+                  <div class="right-meta">
+                    <span class="who who-cyan">Code မပါ</span>
+                    <span class="lessons">32 lessons</span>
+                  </div>
+                </div>
+                <div class="course-what">Production ကို စိတ်ချရအောင် ထိန်းသိမ်းနည်း</div>
+              </div>
+
+              <div class="sys-card">
+                <div class="top-line">
+                  <div class="title-group">
+                    <span class="course-name">Architect Path</span>
+                  </div>
+                  <div class="right-meta">
+                    <span class="who who-violet">Developer များ</span>
+                    <span class="lessons">56 lessons</span>
+                  </div>
+                </div>
+                <div class="course-what">Developer ကနေ Software Architect အထိ</div>
+              </div>
+
+              <div class="sys-card is-new">
+                <div class="top-line">
+                  <div class="title-group">
+                    <span class="course-name">Fintech Engineering</span>
+                    <span class="new-badge emerald">NEW</span>
+                  </div>
+                  <div class="right-meta">
+                    <span class="who who-emerald">Senior Dev</span>
+                    <span class="lessons">40 lessons</span>
+                  </div>
+                </div>
+                <div class="course-what">Ledger, Payment နဲ့ ငွေကြေးစနစ် engineering</div>
+              </div>
             </div>
-
-            <div class="course">
-              <span class="who" style="background: var(--teal)">Code မပါ</span>
-              <span class="count">32 lessons</span>
-              <div class="name">Site Reliability Engineering</div>
-              <div class="what">Production ကို စိတ်ချရအောင်</div>
-            </div>
-
-            <div class="course">
-              <span class="who" style="background: var(--coral)">Language တစ်ခု သိသူ</span>
-              <span class="count">20 lessons</span>
-              <div class="name">Rust From Zero</div>
-              <div class="what">Ownership ကို အခြေခံကနေ</div>
-            </div>
-
-            <div class="course">
-              <span class="who" style="background: var(--purple-lt)">Developer တွေအတွက်</span>
-              <span class="count">56 lessons</span>
-              <div class="name">Architect Path</div>
-              <div class="what">Developer ကနေ architect အထိ</div>
-            </div>
-
-            <div class="course new">
-              <span class="who" style="background: var(--teal)">Claude သုံးမယ့်သူ</span>
-              <span class="count">56 lessons</span>
-              <div class="name">Claude FDE<span class="badge">NEW</span></div>
-              <div class="what">Claude ကို အလုပ်ထဲ တပ်ဆင်နည်း</div>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <div class="card link">
-        <span class="tab">all courses</span>
-        <span
-          ><span class="host">nexteditor.dev</span
-          ><span class="path">/learn/@channyeintun</span></span
-        >
-        <span class="go">→</span>
-      </div>
-
-      <div class="footer">
-        <div class="brand">
-          <svg viewBox="0 0 1024 1024" aria-hidden="true">
-            <defs>
-              <linearGradient
-                id="g2c"
-                x1="300"
-                y1="312"
-                x2="724"
-                y2="712"
-                gradientUnits="userSpaceOnUse"
-              >
-                <stop stop-color="#4DE5D6" />
-                <stop offset="0.5" stop-color="#FFD255" />
-                <stop offset="1" stop-color="#6D57FF" />
-              </linearGradient>
-            </defs>
-            <rect x="72" y="72" width="880" height="880" rx="200" fill="#0B0E14" />
-            <polygon
-              points="300,712 300,312 420,312 604,548 604,312 724,312 724,712 604,712 420,476 420,712"
-              fill="url(#g2c)"
-            />
-          </svg>
-          Next Editor
+          </section>
         </div>
-        <div class="oss">github.com/channyeintun/next-editor</div>
+      </main>
+
+      <!-- Full-width foundation spotlight: Life & Career Mastery -->
+      <section class="foundation">
+        <div class="foundation-head">
+          <div class="foundation-left">
+            <span class="section-tag tag-gold">Foundation</span>
+            <span class="foundation-title">Life &amp; Career Mastery</span>
+            <span class="new-badge">NEW</span>
+          </div>
+          <div class="foundation-right">
+            <span class="who who-gold">လူတိုင်းအတွက် · Code မလို</span>
+            <span class="lessons">19 lessons</span>
+          </div>
+        </div>
+        <div class="foundation-desc">ဆရာ၊ မိတ်ဆွေနဲ့ လက်တွေ့အတွေ့အကြုံတွေကနေ စုစည်းထားတဲ့ ဘဝနဲ့ Career လမ်းညွှန်</div>
+        <div class="pillars">
+          <div class="pillar"><b>01</b> သင်ယူခြင်း</div>
+          <div class="pillar"><b>02</b> စိတ်တည်ငြိမ်မှု</div>
+          <div class="pillar"><b>03</b> တွေးခေါ်မှု &amp; EQ</div>
+          <div class="pillar"><b>04</b> ဆက်ဆံရေး</div>
+          <div class="pillar"><b>05</b> Career &amp; ဗျူဟာ</div>
+        </div>
+      </section>
+
+      <!-- Bottom CTA + Footer -->
+      <div class="bottom">
+        <div class="cta-bar">
+          <div class="cta-left">
+            <span class="cta-tag">All 14 courses</span>
+            <span class="cta-url">
+              <span class="host">nexteditor.dev</span><span class="path">/learn/@channyeintun</span>
+            </span>
+          </div>
+          <span class="cta-arrow">→</span>
+        </div>
+
+        <footer class="footer">
+          <div class="brand">
+            <svg viewBox="0 0 1024 1024" aria-hidden="true">
+              <defs>
+                <linearGradient
+                  id="g2c"
+                  x1="300"
+                  y1="312"
+                  x2="724"
+                  y2="712"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop stop-color="#4DE5D6" />
+                  <stop offset="0.5" stop-color="#FFD255" />
+                  <stop offset="1" stop-color="#6D57FF" />
+                </linearGradient>
+              </defs>
+              <rect
+                x="72"
+                y="72"
+                width="880"
+                height="880"
+                rx="200"
+                fill="#151C2B"
+                stroke="#2A354D"
+                stroke-width="28"
+              />
+              <polygon
+                points="300,712 300,312 420,312 604,548 604,312 724,312 724,712 604,712 420,476 420,712"
+                fill="url(#g2c)"
+              />
+            </svg>
+            Next Editor
+          </div>
+          <div class="oss">github.com/channyeintun/next-editor</div>
+        </footer>
       </div>
     </div>
 
