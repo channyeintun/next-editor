@@ -64,7 +64,7 @@ lesson:
         - **Steve Jobs (2005 Stanford)**: အစက်အပြောက်များကို ရှေ့ကြိုမမြင်နိုင်သော်လည်း နောက်ပြန်ကြည့်ချိန်တွင် ချိတ်ဆက်သွားသည်။
         - **Comb-Shaped Curiosity**: အဓိက ကျွမ်းကျင်မှု ၁ ခု + ဆက်စပ်နယ်ပယ် ၂ ခု + ကျယ်ပြန့်သော စူးစမ်းလိုစိတ်။
         - **Commonplace Book / Zettelkasten**: ဖတ်မိသမျှကို ကိုယ့်စကားဖြင့် ပြန်ရေးပြီး ရှိပြီးသား မှတ်စု ၂ ခုနှင့် ချိတ်ဆက်သိမ်းဆည်းခြင်း။
-        - **Module 3 OS**: L10 (Strategic Reading) + L11 (Biases & First Principles) + L12 (EQ & Regulation) + L13 (Open-Mindedness & Dots)။
+        - **Module 3 OS**: L10 (Balanced Reading) + L11 (System 1/2 & Cognitive Biases) + L12 (EQ & Regulation) + L13 (Open-Mindedness & Dots)။
 
         ## 4. ၁၅ မိနစ် လက်တွေ့ လေ့ကျင့်ခန်း (Information Diet & Dot-Connection Audit)
         - နေ့စဉ် ဖတ်ရှုနေသော News Feed နှင့် Channel များထဲမှ Noise ဖြစ်နေသော အရင်းအမြစ် ၃ ခုကို ရှာပြီး Unfollow လုပ်ပါ။
@@ -233,7 +233,7 @@ lesson:
             @media (prefers-reduced-motion:reduce){*{animation:none!important}}
           </style>
           <rect width="1600" height="900" class="bg"/>
-          <text x="100" y="90" class="tag" fill="#38bdf8">ORIGIN 1 · ALFRED KORZYBSKI (1931) · SCIENCE AND SANITY</text>
+          <text x="100" y="90" class="tag" fill="#38bdf8">ORIGIN 1 · ALFRED KORZYBSKI (1931 / 1933) · SCIENCE AND SANITY</text>
           <text x="100" y="154" class="title">“The Map is Not the Territory” — မြေပုံသည် မြေပြင်အစစ် မဟုတ်</text>
           <rect x="100" y="230" width="580" height="450" rx="24" fill="#111c34" stroke="#f59e0b" stroke-width="2.5"/>
           <text x="145" y="295" class="tag" fill="#fbbf24">THE MAP (ကိုယ့်ခေါင်းထဲက မြေပုံ)</text>
@@ -328,7 +328,7 @@ lesson:
           <text x="145" y="395" class="body">• အသံကျယ်ပြီး ယုံကြည်မှု လွန်ကဲ (TV မှာ နာမည်ကြီး)</text>
           <text x="145" y="445" class="body">• ကိုယ့်အမြင်နဲ့ မကိုက်တဲ့ Data တွေကို ပယ်ချ</text>
           <text x="145" y="495" class="body">• Tetlock ၏ နှစ် ၂၀ သုတေသန (ခန့်မှန်းချက် ၂၈,၀၀၀):</text>
-          <text x="145" y="545" class="body" fill="#f87171">  ကျွမ်းကျင် Hedgehog တွေက မျောက်တစ်ကောင် မဲနှိုက်သလောက်ပဲ မှန်</text>
+          <text x="145" y="545" class="body" style="font-size:19px" fill="#f87171">  ကျွမ်းကျင် Hedgehog တွေက မျောက်တစ်ကောင် မဲနှိုက်သလောက်ပဲ မှန်</text>
           <rect x="830" y="215" width="670" height="390" rx="22" fill="#0d281f" stroke="#22c55e" stroke-width="3"/>
           <text x="875" y="275" class="tag" fill="#4ade80">THE FOX (အမြင်မျိုးစုံ ပေါင်းစပ်သူ)</text>
           <text x="875" y="330" class="h2" fill="#86efac">“အထောက်အထားသစ် ဝင်တိုင်း မြေပုံပြင်မယ်”</text>
@@ -401,7 +401,7 @@ lesson:
           </style>
           <rect width="1600" height="900" class="bg"/>
           <text x="100" y="92" class="tag" fill="#38bdf8">OPERATING PRINCIPLE · PAUL SAFFO &amp; JEFF BEZOS</text>
-          <text x="100" y="156" class="title">“Strong Opinions, Loosely Held” — ပြတ်သားစွာ ရပ်တည်၊ လွယ်ကူစွာ ပြင်ဆင်</text>
+          <text x="100" y="156" class="title" style="font-size:36px">“Strong Opinions, Loosely Held” — ပြတ်သားစွာ ရပ်တည်၊ လွယ်ကူစွာ ပြင်ဆင်</text>
           <g class="s1">
             <rect x="90" y="235" width="430" height="430" rx="22" fill="#111c34" stroke="#38bdf8" stroke-width="2.5"/>
             <text x="130" y="298" class="tag" fill="#38bdf8">STAGE 1 · STRONG OPINION</text>
@@ -515,10 +515,10 @@ lesson:
           <text x="920" y="422" class="h2" fill="#38bdf8">၁။ Capture (ဖမ်းယူ)</text>
           <text x="920" y="462" class="body">စာအုပ်၊ ဆွေးနွေးပွဲက အတွေးကောင်းကို ချက်ချင်း မှတ်</text>
           <rect x="885" y="515" width="570" height="112" rx="14" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
-          <text x="920" y="562" class="h2" fill="#fbbf24">၂။ Own Words (ကိုယ့်စကားနဲ့ ပြန်ရေး)</text>
+          <text x="920" y="562" class="h2" style="font-size:24px" fill="#fbbf24">၂။ Own Words (ကိုယ့်စကားနဲ့ ပြန်ရေး)</text>
           <text x="920" y="602" class="body">Copy-Paste မလုပ်ဘဲ ကိုယ်နားလည်သလို ၃ ကြောင်း ရေး</text>
           <rect x="885" y="655" width="570" height="112" rx="14" fill="#0d281f" stroke="#22c55e" stroke-width="2.5"/>
-          <text x="920" y="702" class="h2" fill="#4ade80">၃။ Link 2 Notes (မှတ်စုဟောင်း ၂ ခုနဲ့ ချိတ်)</text>
+          <text x="920" y="702" class="h2" style="font-size:24px" fill="#4ade80">၃။ Link 2 Notes (မှတ်စုဟောင်း ၂ ခုနဲ့ ချိတ်)</text>
           <text x="920" y="742" class="body" fill="#bbf7d0">“ဒါက အရင်က ဘယ်အယူအဆနဲ့ ဆက်စပ်နေလဲ” ချိတ်ပေး</text>
         </svg>
 
@@ -549,8 +549,8 @@ lesson:
             <text x="130" y="492" class="body">ပဲ ထပ်ပြပေးနေတာကို</text>
             <text x="130" y="532" class="body">“အများစုက ဒီလိုမြင်တယ်” ထင်မိ</text>
             <rect x="125" y="615" width="370" height="130" rx="14" fill="#0d281f" stroke="#22c55e" stroke-width="2"/>
-            <text x="150" y="662" class="body" fill="#86efac">ဖြေဆေး: ကိုယ်နဲ့ အမြင်မတူတဲ့</text>
-            <text x="150" y="702" class="body" fill="#86efac">အရည်အသွေးမြင့် စာရေးသူ ၃ ဦး Follow</text>
+            <text x="150" y="662" class="body" style="font-size:19px" fill="#86efac">ဖြေဆေး: ကိုယ်နဲ့ အမြင်မတူတဲ့</text>
+            <text x="150" y="702" class="body" style="font-size:19px" fill="#86efac">အရည်အသွေးမြင့် စာရေးသူ ၃ ဦး Follow</text>
           </g>
           <g class="c2">
             <rect x="580" y="230" width="440" height="560" rx="22" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2.5"/>
@@ -561,8 +561,8 @@ lesson:
             <text x="620" y="492" class="body">အပြင်ပန်းမှာ ဉာဏ်ကောင်းသလို</text>
             <text x="620" y="532" class="body">ထင်ရပေမဲ့ ဘာမှ မတည်ဆောက်နိုင်</text>
             <rect x="615" y="615" width="370" height="130" rx="14" fill="#0d281f" stroke="#22c55e" stroke-width="2"/>
-            <text x="640" y="662" class="body" fill="#86efac">ဖြေဆေး: “ဘာလို့ မဖြစ်နိုင်လဲ” အစား</text>
-            <text x="640" y="702" class="body" fill="#86efac">“ဘယ်အခြေအနေမှာ ဖြစ်နိုင်မလဲ” မေး</text>
+            <text x="640" y="662" class="body" style="font-size:19px" fill="#86efac">ဖြေဆေး: “ဘာလို့ မဖြစ်နိုင်လဲ” အစား</text>
+            <text x="640" y="702" class="body" style="font-size:19px" fill="#86efac">“ဘယ်အခြေအနေမှာ ဖြစ်နိုင်မလဲ” မေး</text>
           </g>
           <g class="c3">
             <rect x="1070" y="230" width="440" height="560" rx="22" fill="#171936" stroke="#a78bfa" stroke-width="2.5"/>
@@ -573,8 +573,8 @@ lesson:
             <text x="1110" y="492" class="body">ပေမဲ့ ကိုယ့်စကားနဲ့ ပြန်မရေး၊</text>
             <text x="1110" y="532" class="body">လက်တွေ့ မသုံးရင် Dot မချိတ်</text>
             <rect x="1105" y="615" width="370" height="130" rx="14" fill="#0d281f" stroke="#22c55e" stroke-width="2"/>
-            <text x="1130" y="662" class="body" fill="#86efac">ဖြေဆေး: တစ်ပတ် ၁ ကြိမ် မှတ်စု</text>
-            <text x="1130" y="702" class="body" fill="#86efac">ပြန်စစ်ပြီး ၁ ချက် လက်တွေ့ စမ်းသပ်</text>
+            <text x="1130" y="662" class="body" style="font-size:19px" fill="#86efac">ဖြေဆေး: တစ်ပတ် ၁ ကြိမ် မှတ်စု</text>
+            <text x="1130" y="702" class="body" style="font-size:19px" fill="#86efac">ပြန်စစ်ပြီး ၁ ချက် လက်တွေ့ စမ်းသပ်</text>
           </g>
         </svg>
 
@@ -598,16 +598,16 @@ lesson:
           <text x="100" y="148" class="title">Module 3 ရဲ့ စဉ်းစားတွေးခေါ်မှု စနစ် ၄ ခု ပေါင်းစည်းပုံ</text>
           <rect x="90" y="215" width="325" height="330" rx="20" fill="#111c34" stroke="#38bdf8" stroke-width="2.5"/>
           <text x="120" y="270" class="tag" fill="#38bdf8">LESSON 10</text>
-          <text x="120" y="320" class="h2" fill="#bae6fd">Strategic Reading</text>
-          <text x="120" y="382" class="body">အရည်အသွေးမြင့် စာအုပ်</text>
-          <text x="120" y="420" class="body">နဲ့ Signal ကောင်းတွေ</text>
-          <text x="120" y="458" class="body">ရွေးချယ် စုဆောင်းခြင်း</text>
+          <text x="120" y="320" class="h2" fill="#bae6fd">Balanced Reading</text>
+          <text x="120" y="382" class="body">သုတနဲ့ ရသ မျှတစွာ</text>
+          <text x="120" y="420" class="body">စာဖတ်ပြီး တွေးခေါ်မှုနဲ့</text>
+          <text x="120" y="458" class="body">စာနာစိတ် တည်ဆောက်ခြင်း</text>
           <rect x="445" y="215" width="325" height="330" rx="20" fill="#171936" stroke="#a78bfa" stroke-width="2.5"/>
           <text x="475" y="270" class="tag" fill="#c084fc">LESSON 11</text>
-          <text x="475" y="320" class="h2" fill="#e9d5ff">Biases &amp; Logic</text>
+          <text x="475" y="320" class="h2" fill="#e9d5ff">System 1/2 &amp; Biases</text>
           <text x="475" y="382" class="body">ဦးနှောက်ရဲ့ ဘက်လိုက်မှု</text>
           <text x="475" y="420" class="body">Bug တွေကို စစ်ဆေးပြီး</text>
-          <text x="475" y="458" class="body">အခြေခံကနေ တွေးခြင်း</text>
+          <text x="475" y="458" class="body">Debiasing စနစ် သုံးခြင်း</text>
           <rect x="800" y="215" width="325" height="330" rx="20" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2.5"/>
           <text x="830" y="270" class="tag" fill="#fbbf24">LESSON 12</text>
           <text x="830" y="320" class="h2" fill="#fde68a">EQ &amp; Regulation</text>
@@ -623,7 +623,7 @@ lesson:
           <g class="next">
             <rect x="90" y="610" width="1420" height="215" rx="24" fill="#0f2942" stroke="#38bdf8" stroke-width="3"/>
             <text x="145" y="672" class="tag" fill="#38bdf8">UP NEXT · MODULE 4 · LESSON 14</text>
-            <text x="145" y="730" class="title" fill="#f8fafc">People Skills, The Ultimate Multiplier &amp; Luck Surface Area</text>
+            <text x="145" y="730" class="title" style="font-size:34px" fill="#f8fafc">People Skills &amp; Luck Surface Area</text>
             <text x="145" y="786" class="body" fill="#bae6fd">ကိုယ်တွင်း စဉ်းစားမှုစနစ် ခိုင်မာသွားပြီ — အခု လူသားဆက်ဆံရေးနဲ့ ကံကောင်းမှု မျက်နှာပြင် ချဲ့ထွင်ကြမယ်!</text>
           </g>
         </svg>
@@ -659,7 +659,7 @@ lesson:
         y: 262,
         width: 210,
         height: 68,
-        text: "Raw Info\n(News / Rumors)",
+        text: "Raw Info\n(News/Rumors)",
         fontSize: 28,
         strokeColor: "#e03131",
       }
@@ -702,7 +702,7 @@ lesson:
         y: 284,
         width: 488,
         height: 118,
-        text: "1. Incentives & Believability\n2. Primary Evidence & Base Rate\n3. Falsifiability (Can it fail?)",
+        text: "1. Incentives & Believability\n2. Evidence & Base Rate\n3. Falsifiability (Can it fail?)",
         fontSize: 28,
         strokeColor: "#1e1e1e",
       }
@@ -768,7 +768,7 @@ lesson:
         y: 502,
         width: 210,
         height: 76,
-        text: "Connect Dots\n(Cross-Domain)",
+        text: "Connect Dots\n(Multi-Field)",
         fontSize: 28,
         strokeColor: "#6741d9",
       }
@@ -888,7 +888,8 @@ scenes:
   - id: hook
     chapter: အစွန်း နှစ်ဖက် — ခေါင်းမာခြင်းနှင့် မျက်စိမှိတ်ယုံခြင်း
     narration: >-
-      [[mark:h-open]] မင်္ဂလာပါ ခင်ဗျာ။ ဒီနေ့က ကျွန်တော်တို့ Module 3 ရဲ့ နောက်ဆုံးသင်ခန်းစာ ဖြစ်တဲ့
+      [[mark:h-open]] မင်္ဂလာပါ ခင်ဗျာ။ ပြီးခဲ့တဲ့ သင်ခန်းစာ ၁၂ မှာ စိတ်ခံစားမှုလှိုင်းကို ထိန်းကျောင်းတတ်လာပြီဆိုတော့၊
+      ဒီနေ့က ကျွန်တော်တို့ Module ၃ ရဲ့ နောက်ဆုံးသင်ခန်းစာ ဖြစ်တဲ့
       Open-mindedness၊ Signal စစ်ထုတ်ခြင်းနဲ့ Dots ချိတ်ဆက်ခြင်း အကြောင်း ဖြစ်ပါတယ်။ အဓိပ္ပာယ်တွေ စမပြောခင်
       ရန်ကုန်လုပ်ငန်းခွင်ထဲမှာ နေ့စဉ် တွေ့နေရတဲ့ လူနှစ်ယောက်ကို အရင် ကြည့်ကြည့်ရအောင်ပါ။
       [[mark:h-trap-a]] ပထမ တစ်ယောက်က အတွေ့အကြုံ ၁၀ နှစ်ရှိတဲ့ Senior မန်နေဂျာ တစ်ဦးပါ။ လူငယ်တွေက
@@ -901,7 +902,7 @@ scenes:
       အကြီးအကျယ် မှားနေတာပါ။ ပထမလူက ခေတ်နောက်ကျပြီး အခွင့်အလမ်း အကုန်လွဲသလို၊ ဒုတိယလူကတော့ လိမ်လည်မှုနဲ့
       အမှိုက်အချက်အလက်တွေရဲ့ သားကောင် ဖြစ်သွားပါတယ်။
       [[mark:h-matrix]] ဒါကြောင့် တကယ့် ပညာဉာဏ်ကို နားလည်ဖို့ စိတ်တံခါးဖွင့်မှု Openness နဲ့ စစ်ထုတ်မှု
-      Skepticism ဆိုတဲ့ ၂x၂ ဇယားလေးကို ကြည့်ပါ။ Openness နိမ့်ပြီး Filter လည်း မရှိရင် အစဉ်အလာကို
+      Skepticism ဆိုတဲ့ လေးကွက် ဇယားလေးကို ကြည့်ပါ။ Openness နိမ့်ပြီး Filter လည်း မရှိရင် အစဉ်အလာကို
       မျက်စိမှိတ် ဖက်တွယ်သူ ဖြစ်သွားပါတယ်။
       [[mark:h-quad]] Openness မြင့်ပေမဲ့ Filter မရှိရင် ယုံလွယ်သူ ဖြစ်သွားပြီး၊ Openness နိမ့်ပြီး Filter ပဲ
       မြင့်နေရင်တော့ အကုန်လုံးကို အဆိုးမြင် ငြင်းပယ်တဲ့ Cynic ဖြစ်သွားပါတယ်။
@@ -926,11 +927,12 @@ scenes:
     chapter: မြေပုံသည် မြေပြင်မဟုတ် — Korzybski၊ Dalio နှင့် Tetlock
     narration: >-
       [[mark:o-korz]] ဒီစွမ်းရည်ရဲ့ သိပ္ပံနဲ့ ဒဿန အခြေခံ သုံးခုကို အစကနေ စနစ်တကျ လေ့လာရအောင်ပါ။ ပထမ
-      အခြေခံက ၁၉၃၁ ခုနှစ်မှာ ပိုလန်-အမေရိကန် ပညာရှင် Alfred Korzybski ရေးခဲ့တဲ့ Science and Sanity စာအုပ်ထဲက
-      နာမည်ကျော် စကားပါ — The Map isn't the Territory၊ မြေပုံသည် မြေပြင်အစစ် မဟုတ်ပါ။
+      အခြေခံက ၁၉၃၁ ခုနှစ် စာတမ်းနဲ့ ၁၉၃၃ ခုနှစ် Science and Sanity စာအုပ်မှာ ပိုလန်-အမေရိကန် ပညာရှင် Alfred Korzybski ရေးခဲ့တဲ့
+      နာမည်ကျော် စကားပါ — The Map is Not the Territory၊ မြေပုံသည် မြေပြင်အစစ် မဟုတ်ပါ။
       [[mark:o-map]] ကျွန်တော်တို့ ဦးနှောက်က လူတွေနဲ့ လောကကြီးကို နားလည်ဖို့ အတိုချုံး မြေပုံတွေ၊
-      တံဆိပ်တွေ ကပ်ထားရပါတယ်။ ဥပမာ သူက ပျင်းတယ်၊ ဒီဈေးကွက်က သေပြီ ဆိုတာမျိုးပါ။ ဒါပေမဲ့ အဲဒီ တံဆိပ်တွေက
-      မြေပုံပဲ ရှိသေးပြီး လက်တွေ့မြေပြင် အစစ် မဟုတ်ပါဘူး။
+      တံဆိပ်တွေ ကပ်ထားရပါတယ်။ ဥပမာ သူက ပျင်းတယ်၊ ဒီဈေးကွက်က သေပြီ ဆိုတာမျိုးပါ။ စိတ်ပညာရှင် Lee Ross
+      ခေါ်တဲ့ Fundamental Attribution Error လိုပဲ တစ်ဖက်လူရဲ့ အခြေအနေ ဖိအားကို မကြည့်ဘဲ စရိုက်တစ်ခုတည်း
+      တံဆိပ်ကပ်မိတတ်ကြပါတယ်။ ဒါပေမဲ့ အဲဒီ တံဆိပ်တွေက မြေပုံပဲ ရှိသေးပြီး လက်တွေ့မြေပြင် အစစ် မဟုတ်ပါဘူး။
       [[mark:o-terr]] ၂၀၁၉ ခုနှစ်က ရန်ကုန်မြေပုံကို ကိုင်ပြီး ၂၀၂၆ မှာ ကားမောင်းရင် လမ်းပျောက်မှာပါ။
       မြေပုံနဲ့ မြေပြင် ကွဲလွဲလာတဲ့အခါ လက်တွေ့မြေပြင်ကို အပြစ်တင်မယ့်အစား ကိုယ့်ခေါင်းထဲက မြေပုံကိုသာ
       ပြင်ဆင်ရမှာ ဖြစ်ပါတယ်။
@@ -938,7 +940,7 @@ scenes:
       တည်ထောင်ခဲ့သူ Ray Dalio ရဲ့ Principles စာအုပ်ပါ။ လူတွေ ဘာကြောင့် ကိုယ့်မြေပုံကို မပြင်နိုင်ကြတာလဲ
       ဆိုတော့ အတားအဆီး နှစ်ခုကြောင့် ဖြစ်ပါတယ်။
       [[mark:o-barriers]] ပထမ အတားအဆီးက Ego Barrier ခေါ်တဲ့ မာနပါ။ ကိုယ့်အယူအဆကို ဝေဖန်ခံရရင် ဦးနှောက်က
-      ကိုယ်ခန္ဓာ တိုက်ခိုက်ခံရသလို တုံ့ပြန်ပြီး မှန်ချင်စိတ်က အမှန်ကို သိချင်စိတ်ကို ဖုံးသွားပါတယ်။ ဒုတိယက
+      ကိုယ်ခန္ဓာ တိုက်ခိုက်ခံရသလို တုံ့ပြန်ပြီး မှန်ချင်စိတ်က အမှန်ကို သိချင်စိတ်ကို ဖုံးသွားပါတယ်။ [[mark:o-blind]] ဒုတိယက
       Blind Spot Barrier ပါ။ လူတိုင်းမှာ ကိုယ်မမြင်နိုင်တဲ့ တွေးခေါ်မှု ကွက်လပ်တွေ ရှိနေပြီး တခြားသူရဲ့
       မျက်လုံးနဲ့ မကြည့်ရင် ဘယ်တော့မှ မမြင်နိုင်ပါဘူး။
       [[mark:o-merit]] Dalio ရဲ့ ဖြေရှင်းနည်းက Idea Meritocracy နဲ့ Believability-Weighted Decision Making
@@ -949,7 +951,7 @@ scenes:
       စိတ်ပညာရှင် Philip Tetlock ရဲ့ နှစ် ၂၀ ကြာ သုတေသန ဖြစ်ပါတယ်။ Tetlock က ကျွမ်းကျင်သူတွေရဲ့ ခန့်မှန်းချက်
       ၂၈,၀၀၀ ကျော်ကို စစ်ဆေးတဲ့အခါ တွေးခေါ်သူ နှစ်မျိုး တွေ့ခဲ့ပါတယ်။
       [[mark:o-fox]] ပထမ အမျိုးအစားဖြစ်တဲ့ Hedgehog တွေက သီအိုရီကြီး တစ်ခုတည်းကို ဖက်တွယ်ပြီး TV မှာ
-      အသံကျယ်ကျယ် ဟောပြောပေမဲ့ တကယ်တမ်း မှန်ကန်မှုက မျောက်တစ်ကောင် မဲနှိုက်သလောက်ပဲ ရှိပါတယ်။ ဒုတိယ
+      အသံကျယ်ကျယ် ဟောပြောပေမဲ့ တကယ်တမ်း မှန်ကန်မှုက မျောက်တစ်ကောင် မဲနှိုက်သလောက်ပဲ ရှိပါတယ်။ [[mark:o-fox2]] ဒုတိယ
       အမျိုးအစားဖြစ်တဲ့ Fox တွေကတော့ နယ်ပယ်မျိုးစုံက Signal တွေကို စုပေါင်းပြီး Data အသစ် ဝင်လာတိုင်း
       Bayesian နည်းနဲ့ ကိုယ့်မြေပုံကို ချိန်ညှိတတ်လို့ ကမ္ဘာ့အတိကျဆုံး Superforecaster တွေ ဖြစ်လာကြပါတယ်။
     sources:
@@ -970,10 +972,17 @@ scenes:
       - { id: pt-s2a-m, type: slide.point, at: { mark: o-map }, target: { x: 0.24, y: 0.50 } }
       - { id: pt-s2a-t, type: slide.point, at: { mark: o-terr }, target: { x: 0.76, y: 0.50 } }
       - { id: show-s2b, type: slide.show, at: { mark: o-dalio }, slideId: s2-origin-2 }
-      - { id: pt-s2b-b, type: slide.point, at: { mark: o-barriers }, target: { x: 0.50, y: 0.40 } }
+      - {
+          id: pt-s2b-ego,
+          type: slide.point,
+          at: { mark: o-barriers },
+          target: { x: 0.27, y: 0.40 },
+        }
+      - { id: pt-s2b-blind, type: slide.point, at: { mark: o-blind }, target: { x: 0.73, y: 0.40 } }
       - { id: pt-s2b-m, type: slide.point, at: { mark: o-merit }, target: { x: 0.50, y: 0.76 } }
       - { id: show-s3a, type: slide.show, at: { mark: o-tetlock }, slideId: s3-science-1 }
-      - { id: pt-s3a-f, type: slide.point, at: { mark: o-fox }, target: { x: 0.72, y: 0.48 } }
+      - { id: pt-s3a-h, type: slide.point, at: { mark: o-fox }, target: { x: 0.27, y: 0.48 } }
+      - { id: pt-s3a-f, type: slide.point, at: { mark: o-fox2 }, target: { x: 0.73, y: 0.48 } }
 
   - id: signal-filter-wb
     chapter: Signal စစ်ထုတ်စနစ်နှင့် မြေပုံပြင်ဆင်မှု စက်ဝိုင်း
@@ -983,11 +992,11 @@ scenes:
       [[mark:wb1-raw]] ပထမအဆင့်က ဘယ်ဘက်အပေါ်က Raw Information ပါ။ နေ့စဉ် Facebook News Feed၊ ရုံးတွင်း
       စကားဝိုင်း၊ YouTube ဗီဒီယိုနဲ့ စာအုပ်တွေကနေ အချက်အလက်အကြမ်းတွေ အဆက်မပြတ် ဝင်လာပါတယ်။ ဒီထဲမှာ
       ၉၀ ရာခိုင်နှုန်းကျော်က Noise တွေ ဖြစ်နေတတ်ပါတယ်။
-      [[mark:wb1-gate]] ဒုတိယအဆင့်က အရေးအကြီးဆုံး ဖြစ်တဲ့ 3-Gate Critical Filter ပါ။ ဘယ်အချက်အလက်ကိုမဆို
-      ကိုယ့်ယုံကြည်မှုထဲ မထည့်ခင် တံခါး ၃ ပေါက်နဲ့ အရင် စစ်ရပါမယ်။ Gate 1 က Incentives and Believability ပါ
+      [[mark:wb1-gate]] ဒုတိယအဆင့်က အရေးအကြီးဆုံး ဖြစ်တဲ့ Three-Gate Critical Filter ပါ။ ဘယ်အချက်အလက်ကိုမဆို
+      ကိုယ့်ယုံကြည်မှုထဲ မထည့်ခင် တံခါး ၃ ပေါက်နဲ့ အရင် စစ်ရပါမယ်။ Gate ၁ က Incentives and Believability ပါ
       — ဒီစကား ပြောတဲ့သူက ဘယ်က အကျိုးအမြတ် ရနေသလဲ၊ သူကိုယ်တိုင် ဒီနယ်ပယ်မှာ အောင်မြင်ခဲ့ဖူးသလား။
-      [[mark:wb1-gate2]] Gate 2 က Primary Evidence and Base Rate ပါ — တစ်ဆင့်ကြား စကားမဟုတ်ဘဲ မူရင်း
-      အထောက်အထား ကိန်းဂဏန်း ရှိရဲ့လား၊ လောကဓမ္မတာ ပျမ်းမျှနှုန်းနဲ့ ကိုက်ညီရဲ့လား။ Gate 3 က Falsifiability ပါ —
+      [[mark:wb1-gate2]] Gate ၂ က Primary Evidence and Base Rate ပါ — တစ်ဆင့်ကြား စကားမဟုတ်ဘဲ မူရင်း
+      အထောက်အထား ကိန်းဂဏန်း ရှိရဲ့လား၊ လောကဓမ္မတာ ပျမ်းမျှနှုန်းနဲ့ ကိုက်ညီရဲ့လား။ Gate ၃ က Falsifiability ပါ —
       ဒီအယူအဆ ဘယ်အခြေအနေမှာ မှားသွားနိုင်သလဲ ဆိုတာကို ရှင်းရှင်းလင်းလင်း ဖြေနိုင်ရဲ့လား။
       [[mark:wb1-map]] တံခါး ၃ ပေါက်လုံး အောင်မြင်တဲ့ Signal အစစ် ဝင်လာတဲ့အခါ တတိယအဆင့်ဖြစ်တဲ့ Update Mental
       Map ကို သွားပါတယ်။ ကိုယ့်ရဲ့ မူလမြေပုံကို Ego မထားဘဲ Bayesian နည်းနဲ့ အေးအေးဆေးဆေး ပြင်ဆင်လိုက်တာပါ။
@@ -1047,20 +1056,20 @@ scenes:
   - id: worked-example
     chapter: လက်တွေ့ ဥပမာ — ဆိုရှယ်မီဒီယာ ကြော်ငြာတစ်ခုကို စစ်ထုတ်ကြည့်ခြင်း
     narration: >-
-      [[mark:w-open]] အခု ကျွန်တော်တို့ ဆွဲခဲ့တဲ့ 3-Gate Filter ကို ရန်ကုန်မှာ လူတွေ နေ့တိုင်း မြင်နေရတဲ့
+      [[mark:w-open]] အခု ကျွန်တော်တို့ ဆွဲခဲ့တဲ့ Three-Gate Filter ကို ရန်ကုန်မှာ လူတွေ နေ့တိုင်း မြင်နေရတဲ့
       လက်တွေ့ ဥပမာတစ်ခုနဲ့ စမ်းသပ်ကြည့်ရအောင်ပါ။ Facebook ပေါ်မှာ Viral ဖြစ်နေတဲ့ ကြော်ငြာတစ်ခု တက်လာတယ်
       ဆိုပါစို့ — AI Auto-Trading Bot၊ တစ်လ ၃၀ ရာခိုင်နှုန်း အမြတ်သေချာ၊ ၂၄ နာရီအတွင်း ဝင်မှ ရမယ်။
       [[mark:w-noise]] အရင်ဆုံး ဘယ်ဘက်က Noise နဲ့ Red Flag တွေကို ကြည့်ပါ။ ၂၄ နာရီအတွင်း ဆိုတဲ့ အချိန်ကန့်သတ်မှုက
       ကိုယ့်ဦးနှောက်ရဲ့ ကျိုးကြောင်းဆင်ခြင်မှုကို ပိတ်ပြီး FOMO စိတ်ကို ဆွပေးတာပါ။ အမြတ်ပြ Screenshot တွေနဲ့
       Like တစ်သောင်းကျော်ကလည်း အမှန်တရားရဲ့ သက်သေ မဟုတ်ပါဘူး။
-      [[mark:w-gate1]] အခု ညာဘက်က 3-Gate Filter နဲ့ စစ်ကြည့်မယ်။ Gate 1 — Follow the Incentives နဲ့ Skin in
+      [[mark:w-gate1]] အခု ညာဘက်က Three-Gate Filter နဲ့ စစ်ကြည့်မယ်။ Gate ၁ — Follow the Incentives နဲ့ Skin in
       the Game ပါ။ ဒီ Bot က တစ်လ ၃၀ ရာခိုင်နှုန်း တကယ် မြတ်နေရင် ဘာကြောင့် သူများကို Facebook ပေါ်မှာ
       အသဲအသန် လိုက်ရောင်းနေရတာလဲ။ သူ့ဝင်ငွေက Trading ကနေ မဟုတ်ဘဲ လူသစ်ခေါ်တဲ့ Referral ကော်မရှင်ကနေ
       ရနေတာ ဖြစ်နိုင်ပါတယ်။
-      [[mark:w-gate2]] Gate 2 — Base Rate စစ်ဆေးချက်ပါ။ ကမ္ဘာ့အတော်ဆုံး တရားဝင် Hedge Fund ကြီးတွေတောင်
+      [[mark:w-gate2]] Gate ၂ — Base Rate စစ်ဆေးချက်ပါ။ ကမ္ဘာ့အတော်ဆုံး တရားဝင် Hedge Fund ကြီးတွေတောင်
       တစ်နှစ်လုံးမှ ပျမ်းမျှ ၁၅ ကနေ ၂၀ ရာခိုင်နှုန်းပဲ မြတ်ကြတာပါ။ တစ်လ ၃၀ ရာခိုင်နှုန်းဆို တစ်နှစ်
       Compound လုပ်ရင် ၂,၂၀၀ ရာခိုင်နှုန်းကျော် ဖြစ်သွားလို့ သင်္ချာနဲ့ စီးပွားရေး Base Rate အရ လုံးဝ မဖြစ်နိုင်ပါဘူး။
-      [[mark:w-gate3]] Gate 3 — Falsifiability ပါ။ ဒီ Bot က ဘယ်လို ဈေးကွက်အခြေအနေမှာ ရှုံးနိုင်သလဲ လို့
+      [[mark:w-gate3]] Gate ၃ — Falsifiability ပါ။ ဒီ Bot က ဘယ်လို ဈေးကွက်အခြေအနေမှာ ရှုံးနိုင်သလဲ လို့
       မေးကြည့်ရင် ဘယ်တော့မှ မရှုံးဘူး လို့ပဲ ဖြေနေရင် အဲဒါ ၉၉ ရာခိုင်နှုန်း လိမ်လည်မှု Ponzi Risk ပါပဲ။
       စက္ကန့် ၆၀ အတွင်း Noise ကို ရှင်းရှင်းလင်းလင်း စစ်ထုတ်နိုင်သွားပါပြီ။
       [[mark:w-solh]] တစ်ဖက်မှာတော့ အမှန်တကယ် ခိုင်လုံတဲ့ အထောက်အထားသစ် ဝင်လာတဲ့အခါ ကျွန်တော်တို့ သုံးရမယ့်
@@ -1091,10 +1100,10 @@ scenes:
       [[mark:d-jobs]] စိတ်တံခါးဖွင့်ပြီး Signal ကောင်းတွေ စစ်ထုတ်စုဆောင်းတတ်ပြီ ဆိုရင် ဘဝနဲ့ Career မှာ
       အံ့ဩစရာ ကောင်းတဲ့ အဆင့်ကို ရောက်လာပါတယ်။ ၂၀၀၅ ခုနှစ် စတန်းဖို့ဒ်တက္ကသိုလ် ဘွဲ့နှင်းသဘင် မိန့်ခွန်းမှာ
       Steve Jobs ပြောခဲ့တဲ့ Connecting the Dots ပါ။
-      [[mark:d-reed]] ၁၉၇၂ ခုနှစ်မှာ Jobs က Reed College ကနေ ကျောင်းထွက်ပြီး လက်တွေ့ဘဝမှာ ဘာမှ
+      [[mark:d-reed]] ၁၉၇၂–၇၃ ခုနှစ်ဝန်းကျင်မှာ Jobs က Reed College ကနေ ကျောင်းထွက်ပြီး လက်တွေ့ဘဝမှာ ဘာမှ
       အသုံးဝင်မယ် မထင်ရတဲ့ လက်ရေးလှပညာ Calligraphy အတန်းကို စိတ်ဝင်စားလို့ ဝင်နားထောင်ခဲ့ပါတယ်။ အဲဒီအချိန်တုန်းက
       ဘာအတွက် သုံးရမယ်မှန်း လုံးဝ မသိခဲ့ပါဘူး။
-      [[mark:d-mac]] ဒါပေမဲ့ ၁၀ နှစ်အကြာ ၁၉၈၄ မှာ ပထမဆုံး Macintosh ကွန်ပျူတာကို ဒီဇိုင်းဆွဲချိန်ကျတော့
+      [[mark:d-mac]] ဒါပေမဲ့ ၁၀ နှစ်ကျော်အကြာ ၁၉၈၄ မှာ ပထမဆုံး Macintosh ကွန်ပျူတာကို ဒီဇိုင်းဆွဲချိန်ကျတော့
       အဲဒီ လက်ရေးလှပညာက ပြန်ချိတ်ဆက်သွားပြီး ကမ္ဘာ့ပထမဆုံး လှပတဲ့ Typography Font တွေပါတဲ့ ကွန်ပျူတာ ဖြစ်လာခဲ့ပါတယ်။
       ရှေ့ကြိုကြည့်ရင် အစက်အပြောက်တွေ ဘယ်လိုချိတ်မလဲ မမြင်နိုင်ပေမဲ့ နောက်ပြန်ကြည့်ချိန်မှာ အကုန် ချိတ်ဆက်နေတာပါ။
       [[mark:d-mm]] ကျွန်တော်တို့ မြန်မာနိုင်ငံက Career တွေမှာလည်း ဒီနိယာမက အတူတူပါပဲ။ ဥပမာ Coding
@@ -1217,23 +1226,23 @@ scenes:
   - id: synthesis-practice
     chapter: Module 3 အနှစ်ချုပ်၊ ၁၅ မိနစ် လေ့ကျင့်ခန်းနှင့် Module 4 အကူးအပြောင်း
     narration: >-
-      [[mark:syn-open]] ဂုဏ်ယူပါတယ် ခင်ဗျာ။ ဒီသင်ခန်းစာနဲ့အတူ ကျွန်တော်တို့ရဲ့ Module 3 — Thinking,
+      [[mark:syn-open]] ဂုဏ်ယူပါတယ် ခင်ဗျာ။ ဒီသင်ခန်းစာနဲ့အတူ ကျွန်တော်တို့ရဲ့ Module ၃ — Thinking,
       Psychology and Reading အပိုင်းကြီး အောင်မြင်စွာ ပြီးဆုံးသွားပါပြီ။ သင်ခန်းစာ ၄ ခု ဘယ်လို ချိတ်ဆက်နေလဲ
       ပြန်ကြည့်ကြရအောင်ပါ။
-      [[mark:syn-l1011]] Lesson 10 က Strategic Reading ဟာ ဦးနှောက်ထဲကို အရည်အသွေးမြင့် စာအုပ်တွေနဲ့
-      Signal ကောင်းတွေ ထည့်ပေးပါတယ်။ Lesson 11 က Cognitive Biases နဲ့ First Principles ကတော့ ဦးနှောက်ရဲ့
-      တွေးခေါ်မှု Bug တွေကို စစ်ဆေးပြုပြင်ပေးပါတယ်။
-      [[mark:syn-l1213]] Lesson 12 က Emotional Intelligence ဟာ ဒေါသနဲ့ စိတ်လှုပ်ရှားမှုတွေကို ထိန်းကျောင်းပြီး
-      တည်ငြိမ်တဲ့ Operating System ဖြစ်စေပါတယ်။ ဒီနေ့ Lesson 13 ကတော့ Ego ကို ချပြီး Signal စစ်ထုတ်ကာ
+      [[mark:syn-l1011]] သင်ခန်းစာ ၁၀ က Balanced Reading ဟာ သုတနဲ့ ရသ မျှတစွာ စာဖတ်ပြီး ဦးနှောက်ထဲကို
+      အရည်အသွေးမြင့် အသိပညာနဲ့ စာနာစိတ် ထည့်ပေးပါတယ်။ [[mark:syn-l11]] သင်ခန်းစာ ၁၁ က System 1 နဲ့ System 2 ပြီးတော့
+      Cognitive Biases ကတော့ ဦးနှောက်ရဲ့ တွေးခေါ်မှု Bug တွေကို စစ်ဆေးပြီး Debiasing စနစ်နဲ့ ပြုပြင်ပေးပါတယ်။
+      [[mark:syn-l1213]] သင်ခန်းစာ ၁၂ က Emotional Intelligence ဟာ ဒေါသနဲ့ စိတ်လှုပ်ရှားမှုတွေကို ထိန်းကျောင်းပြီး
+      တည်ငြိမ်တဲ့ Operating System ဖြစ်စေပါတယ်။ [[mark:syn-l13]] ဒီနေ့ သင်ခန်းစာ ၁၃ ကတော့ Ego ကို ချပြီး Signal စစ်ထုတ်ကာ
       နယ်ပယ်မျိုးစုံက Dots တွေကို ချိတ်ဆက်ဖန်တီးနိုင်အောင် အဆုံးသတ် ပေါင်းစည်းပေးလိုက်တာပါ။
       [[mark:ex-open]] အခု ဒီနေ့ရဲ့ ၁၅ မိနစ် လက်တွေ့ လေ့ကျင့်ခန်းကို မှတ်စုထဲမှာ အတူ ဖြည့်ကြည့်ရအောင်ပါ။
       ပထမဆုံး ကိုယ့် News Feed ထဲက Noise ဖြစ်နေတဲ့ အရင်းအမြစ် ၃ ခုကို ရှာပြီး ဒီနေ့ပဲ Unfollow လုပ်ပါ။
       [[mark:ex-type]] ပြီးရင် မကြာသေးခင်က ကိုယ်အလွယ်တကူ တံဆိပ်ကပ်လိုက်မိတဲ့ လူ ဒါမှမဟုတ် အယူအဆ
       တစ်ခုအတွက် Curiosity Question ၂ ခုနဲ့ ကိုယ့်အလုပ်နဲ့ ချိတ်ဆက်နိုင်မယ့် ဘေးနယ်ပယ် ၁ ခုကို
       မှတ်စုထဲမှာ အခုပဲ ချရေးထားလိုက်ပါ။
-      [[mark:syn-end]] ပြန်ချုပ်ရရင် — စိတ်တံခါးကို ကျယ်ကျယ်ဖွင့်၊ 3-Gate Filter နဲ့ စနစ်တကျ စစ်ထုတ်ပြီး
+      [[mark:syn-end]] ပြန်ချုပ်ရရင် — စိတ်တံခါးကို ကျယ်ကျယ်ဖွင့်၊ Three-Gate Filter နဲ့ စနစ်တကျ စစ်ထုတ်ပြီး
       အတွေ့အကြုံကောင်းတွေကို မှတ်စုတင် ချိတ်ဆက်ထားသူတိုင်းဟာ တခြားသူတွေ မမြင်နိုင်တဲ့ အနာဂတ်လမ်းသစ်တွေကို
-      ဖန်တီးနိုင်မှာပါ။ နောက် Module 4 Lesson 14 မှာတော့ ဘဝအောင်မြင်မှုရဲ့ အကြီးမားဆုံး မြှောက်ကိန်းဖြစ်တဲ့
+      ဖန်တီးနိုင်မှာပါ။ နောက် Module ၄ သင်ခန်းစာ ၁၄ မှာတော့ ဘဝအောင်မြင်မှုရဲ့ အကြီးမားဆုံး မြှောက်ကိန်းဖြစ်တဲ့
       People Skills နဲ့ Luck Surface Area အကြောင်း ဆက်လက် လေ့လာသွားကြပါမယ်။ ကျေးဇူးတင်ပါတယ် ခင်ဗျာ။
     sources:
       - {
@@ -1243,8 +1252,10 @@ scenes:
     actions:
       - { id: wb2-close, type: whiteboard.apply, at: { mark: syn-open }, open: false }
       - { id: show-s8, type: slide.show, at: { mark: syn-open }, slideId: s8-synthesis-1 }
-      - { id: pt-s8-12, type: slide.point, at: { mark: syn-l1011 }, target: { x: 0.30, y: 0.42 } }
-      - { id: pt-s8-34, type: slide.point, at: { mark: syn-l1213 }, target: { x: 0.72, y: 0.42 } }
+      - { id: pt-s8-10, type: slide.point, at: { mark: syn-l1011 }, target: { x: 0.16, y: 0.42 } }
+      - { id: pt-s8-11, type: slide.point, at: { mark: syn-l11 }, target: { x: 0.38, y: 0.42 } }
+      - { id: pt-s8-12, type: slide.point, at: { mark: syn-l1213 }, target: { x: 0.60, y: 0.42 } }
+      - { id: pt-s8-13, type: slide.point, at: { mark: syn-l13 }, target: { x: 0.83, y: 0.42 } }
       - { id: close-s8, type: slide.close, at: { mark: ex-open } }
       - { id: open-notes, type: workspace.openFile, at: { mark: ex-open }, path: notes.md }
       - id: sel-ex

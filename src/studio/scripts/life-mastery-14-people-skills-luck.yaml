@@ -27,7 +27,7 @@ schemaVersion: 1
 
 lesson:
   slug: life-mastery-14-people-skills-luck
-  title: "Life Mastery 14: People Skills — The Ultimate Multiplier & Luck Surface Area"
+  title: "Life Mastery 14: People Skills — ဘဝ၏ အရေးကြီးဆုံး စွမ်းရည်နှင့် Luck Surface Area"
   locale: my-MM
   workspace:
     lessonType: javascript
@@ -38,7 +38,7 @@ lesson:
       notes.md: |
         # Lesson 14: People Skills — The Ultimate Multiplier & Luck Surface Area
 
-        ## 1. ကံတရား ၇၀% နှင့် ထိန်းချုပ်နိုင်သော ၃၀%
+        ## 1. ကံတရား ၇၀% နှင့် ထိန်းချုပ်နိုင်သော ၃၀% (Founder Heuristic / လက်တွေ့ လမ်းညွှန်စံနှုန်း)
         - ၇၀% ကံတရားနှင့် အချိန်အခါ — မွေးရာပါ အခြေအနေ၊ ခေတ်ရေစီးကြောင်း၊ မထိန်းချုပ်နိုင်သော အချက်များ (နှိမ့်ချတတ်ရန် ဝန်ခံထားပါ)
         - ၃၀% ကိုယ်ထိန်းချုပ်နိုင်သော အပိုင်း — Talent (ပါရမီ/ကျွမ်းကျင်မှု) + Effort (ကြိုးစားမှု) + People Skills (လူမှုဆက်ဆံရေး)
         - အပေါင်းပုံစံ မဟုတ်ဘဲ အမြှောက်ပုံစံ — (Talent + Effort) × People Skills
@@ -126,8 +126,8 @@ lesson:
           <g class="c1">
             <rect x="100" y="235" width="580" height="500" rx="24" fill="#111c34" stroke="#38bdf8" stroke-width="3"/>
             <text x="390" y="300" text-anchor="middle" class="tag" fill="#38bdf8">YEAR 1 · STARTING LINE</text>
-            <circle cx="390" cy="400" r="56" fill="#1e3a5f" stroke="#38bdf8" stroke-width="3"/>
-            <text x="390" y="412" text-anchor="middle" class="h2" fill="#e0f2fe">ကိုအောင်</text>
+            <circle cx="390" cy="400" r="66" fill="#1e3a5f" stroke="#38bdf8" stroke-width="3"/>
+            <text x="390" y="410" text-anchor="middle" class="h2" style="font-size:26px" fill="#e0f2fe">ကိုအောင်</text>
             <text x="390" y="510" text-anchor="middle" class="body">• တက္ကသိုလ်နဲ့ အမှတ် အတူတူ</text>
             <text x="390" y="560" text-anchor="middle" class="body">• Coding နဲ့ ကျွမ်းကျင်မှု အတူတူ</text>
             <text x="390" y="610" text-anchor="middle" class="body">• တစ်နေ့ ၁၀ နာရီ ကြိုးစားတာချင်း အတူတူ</text>
@@ -140,8 +140,8 @@ lesson:
           <g class="c2">
             <rect x="920" y="235" width="580" height="500" rx="24" fill="#171936" stroke="#a78bfa" stroke-width="3"/>
             <text x="1210" y="300" text-anchor="middle" class="tag" fill="#c084fc">YEAR 1 · STARTING LINE</text>
-            <circle cx="1210" cy="400" r="56" fill="#312e81" stroke="#c084fc" stroke-width="3"/>
-            <text x="1210" y="412" text-anchor="middle" class="h2" fill="#ede9fe">ကိုမင်း</text>
+            <circle cx="1210" cy="400" r="66" fill="#312e81" stroke="#c084fc" stroke-width="3"/>
+            <text x="1210" y="410" text-anchor="middle" class="h2" style="font-size:26px" fill="#ede9fe">ကိုမင်း</text>
             <text x="1210" y="510" text-anchor="middle" class="body">• တက္ကသိုလ်နဲ့ အမှတ် အတူတူ</text>
             <text x="1210" y="560" text-anchor="middle" class="body">• Coding နဲ့ ကျွမ်းကျင်မှု အတူတူ</text>
             <text x="1210" y="610" text-anchor="middle" class="body">• တစ်နေ့ ၁၀ နာရီ ကြိုးစားတာချင်း အတူတူ</text>
@@ -170,7 +170,7 @@ lesson:
           </style>
           <rect width="1600" height="900" class="bg"/>
           <text x="100" y="92" class="tag" fill="#f59e0b">YEAR 5 · THE INVISIBLE GAP</text>
-          <text x="100" y="156" class="title">၅ နှစ်ကြာတော့ ဘာကြောင့် တစ်ယောက်ကပဲ အခွင့်အလမ်းတွေ ဆက်တိုက်ရတာလဲ</text>
+          <text x="100" y="156" class="title" style="font-size:38px">၅ နှစ်ကြာတော့ ဘာကြောင့် တစ်ယောက်ကပဲ အခွင့်အလမ်းတွေ ဆက်တိုက်ရတာလဲ</text>
           <rect x="100" y="225" width="660" height="445" rx="24" fill="#1e1b24" stroke="#64748b" stroke-width="2.5"/>
           <text x="145" y="290" class="tag" fill="#94a3b8">ကိုအောင် · FLAT CEILING</text>
           <path d="M150 450 L690 420" fill="none" stroke="#94a3b8" stroke-width="6" stroke-linecap="round" class="lineA"/>
@@ -201,9 +201,7 @@ lesson:
           <style>
             .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
             .h2{font:700 29px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
-            .big{font:800 58px "Noto Sans Myanmar",system-ui,sans-serif}
+            .body{font:500 19px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
             @keyframes drawArc{from{stroke-dashoffset:1256}to{stroke-dashoffset:879}}
             @keyframes fadeIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
             .arc30{stroke-dasharray:1256;animation:drawArc 1.5s ease-out both}
@@ -217,7 +215,7 @@ lesson:
           <circle cx="400" cy="515" r="200" fill="none" stroke="#f59e0b" stroke-width="64" transform="rotate(-90 400 515)" class="arc30"/>
           <text x="400" y="498" text-anchor="middle" class="big" fill="#fbbf24">၃၀%</text>
           <text x="400" y="544" text-anchor="middle" class="h2" fill="#f8fafc">ကိုယ်ထိန်းချုပ်နိုင်</text>
-          <text x="400" y="584" text-anchor="middle" class="body" fill="#94a3b8">ကျန် ၇၀% = ကံတရားနဲ့ အချိန်အခါ</text>
+          <text x="400" y="584" text-anchor="middle" class="body" style="font-size:17px" fill="#94a3b8">ကျန် ၇၀% = ကံတရားနဲ့ အချိန်အခါ</text>
           <g class="b1">
             <rect x="720" y="235" width="780" height="240" rx="22" fill="#131c31" stroke="#64748b" stroke-width="2.5"/>
             <text x="760" y="295" class="h2" fill="#cbd5e1">၇၀% မထိန်းချုပ်နိုင်သော ကံတရား (Luck &amp; Timing)</text>
@@ -343,7 +341,7 @@ lesson:
           <style>
             .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
             .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .body{font:500 19px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
             .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
             @keyframes expandArea{from{transform:scale(.2);opacity:.2}to{transform:scale(1);opacity:1}}
             .lsa{transform-origin:220px 720px;animation:expandArea 1.4s ease-out both}
@@ -370,15 +368,15 @@ lesson:
           <rect x="224" y="644" width="590" height="72" fill="#ef4444" fill-opacity=".35" stroke="#ef4444" stroke-width="2.5"/>
           <!-- Right side Legend Cards -->
           <rect x="945" y="240" width="555" height="165" rx="18" fill="#0f213a" stroke="#38bdf8" stroke-width="2.5"/>
-          <text x="980" y="292" class="h2" fill="#38bdf8">၁။ Doing များ၊ Telling ၀ (တိတ်တိတ်တော်)</text>
+          <text x="980" y="292" class="h2" style="font-size:22px" fill="#38bdf8">၁။ Doing များ၊ Telling ၀ (တိတ်တိတ်တော်)</text>
           <text x="980" y="336" class="body">အမြင့်ရှိပေမဲ့ အကျယ်မရှိလို့ ဧရိယာ သေးငယ်</text>
           <text x="980" y="376" class="body" fill="#94a3b8">ဘယ်သူမှ မသိတဲ့ ပညာရှင်က အခွင့်အလမ်း လွတ်တယ်</text>
           <rect x="945" y="432" width="555" height="165" rx="18" fill="#2a1215" stroke="#ef4444" stroke-width="2.5"/>
-          <text x="980" y="484" class="h2" fill="#f87171">၂။ Doing ၀၊ Telling များ (အပြောသက်သက်)</text>
+          <text x="980" y="484" class="h2" style="font-size:22px" fill="#f87171">၂။ Doing ၀၊ Telling များ (အပြောသက်သက်)</text>
           <text x="980" y="528" class="body">အလုပ်မရှိဘဲ ကြွားနေရင် ယုံကြည်မှု ချက်ချင်း ပြိုကျ</text>
           <text x="980" y="568" class="body" fill="#fca5a5">အမြှောက်ပုံစံမှာ Doing = ၀ ဆိုရင် ရလဒ်လည်း ၀ ပဲ!</text>
           <rect x="945" y="624" width="555" height="165" rx="18" fill="#0d281f" stroke="#22c55e" stroke-width="3"/>
-          <text x="980" y="676" class="h2" fill="#4ade80">၃။ Doing × Warm Telling (အောင်နိုင်သူ)</text>
+          <text x="980" y="676" class="h2" style="font-size:22px" fill="#4ade80">၃။ Doing × Warm Telling (အောင်နိုင်သူ)</text>
           <text x="980" y="720" class="body">ကိုယ်တည်ဆောက်ထားတာကို ရိုးသားစွာ မျှဝေပြောပြ</text>
           <text x="980" y="760" class="body" fill="#86efac">အခွင့်အလမ်းတွေက ကိုယ့်ဆီ အလိုလို လာရှာတယ်</text>
         </svg>
@@ -406,11 +404,11 @@ lesson:
           <text x="400" y="278" text-anchor="middle" class="tag" fill="#94a3b8">THE EXPERIMENT · COUNT THE PHOTOS</text>
           <line x1="140" y1="302" x2="660" y2="302" stroke="#475569" stroke-width="2"/>
           <rect x="145" y="330" width="510" height="230" rx="16" fill="#3b1d0b" class="ad"/>
-          <text x="400" y="395" text-anchor="middle" class="h2" fill="#fde68a">စာမျက်နှာ ၂ — စာလုံးအကြီးကြီး:</text>
-          <text x="400" y="452" text-anchor="middle" class="h2" fill="#fbbf24">“ဆက်မရေတော့နဲ့ — ဒီစာမြင်ရင်</text>
-          <text x="400" y="498" text-anchor="middle" class="h2" fill="#fbbf24">ပေါင် ၂၅၀ ချက်ချင်း ယူပါ!”</text>
-          <text x="400" y="630" text-anchor="middle" class="body" fill="#fca5a5">“ငါကံဆိုးတယ်” ဆိုသူများ: စိုးရိမ်စိတ်နဲ့ ပုံပဲ ငုံ့ရေ → မမြင်!</text>
-          <text x="400" y="685" text-anchor="middle" class="body" fill="#86efac">“ငါကံကောင်းတယ်” ဆိုသူများ: ပေါ့ပါးပွင့်လင်း → စက္ကန့်ပိုင်းနဲ့ မြင်!</text>
+          <text x="400" y="388" text-anchor="middle" class="h2" style="font-size:23px" fill="#fde68a">စာမျက်နှာ ၂ — စာလုံးအကြီးကြီး:</text>
+          <text x="400" y="440" text-anchor="middle" class="h2" style="font-size:22px" fill="#fbbf24">“ဆက်မရေတော့နဲ့ — ဓာတ်ပုံ ၄၃ ပုံ ရှိတယ်”</text>
+          <text x="400" y="498" text-anchor="middle" class="body" style="font-size:19px" fill="#fde68a">စာမျက်နှာအလယ်: “မြင်ကြောင်းပြောရင် ပေါင် ၁၅၀ ယူပါ!”</text>
+          <text x="400" y="630" text-anchor="middle" class="body" style="font-size:19px" fill="#fca5a5">“ငါကံဆိုးတယ်” ဆိုသူများ: စိုးရိမ်စိတ်နဲ့ ပုံပဲ ငုံ့ရေ → မမြင်!</text>
+          <text x="400" y="685" text-anchor="middle" class="body" style="font-size:19px" fill="#86efac">“ငါကံကောင်းတယ်” ဆိုသူများ: ပေါ့ပါးပွင့်လင်း → စက္ကန့်ပိုင်းနဲ့ မြင်!</text>
           <text x="400" y="750" text-anchor="middle" class="body" fill="#94a3b8">ကံက မှော်အတတ် မဟုတ် — စိတ်အခြေအနေနဲ့ ပွင့်လင်းမှုပါ</text>
           <!-- 3 Behaviors of Lucky People -->
           <rect x="760" y="220" width="740" height="175" rx="20" fill="#0f213a" stroke="#38bdf8" stroke-width="2.5"/>
@@ -519,32 +517,269 @@ lesson:
 
   whiteboardAssets:
     # Board 1 (Scene 3): Additive vs Multiplicative Formula + Ko Aung vs Ko Min
-    - { id: b1-title, kind: text, x: 265, y: 160, width: 820, height: 46, text: "People Skills = အမြှောက်ကိန်း", fontSize: 36 }
-    - { id: b1-add, kind: rectangle, x: 270, y: 225, width: 380, height: 110, rounded: true, strokeColor: "#e03131" }
-    - { id: b1-add-t, kind: text, align: center, x: 275, y: 238, width: 370, height: 36, text: "အပေါင်းပုံစံ (မှား)", fontSize: 28, strokeColor: "#e03131" }
-    - { id: b1-add-s, kind: text, align: center, x: 275, y: 284, width: 370, height: 34, text: "Skill + Effort + People", fontSize: 28 }
-    - { id: b1-arrow, kind: freedraw, stroke: arrow-right, x: 656, y: 260, width: 40, height: 38, strokeColor: "#f08c00" }
-    - { id: b1-mul, kind: rectangle, x: 702, y: 225, width: 385, height: 110, rounded: true, strokeColor: "#2f9e44", backgroundColor: "#d3f9d8", fillStyle: hachure }
-    - { id: b1-mul-t, kind: text, align: center, x: 707, y: 238, width: 375, height: 36, text: "အမြှောက်ပုံစံ (မှန်)", fontSize: 28, strokeColor: "#2f9e44" }
-    - { id: b1-mul-s, kind: text, align: center, x: 707, y: 284, width: 375, height: 34, text: "(Skill+Effort) x People", fontSize: 28 }
-    - { id: b1-aung, kind: rectangle, x: 270, y: 375, width: 385, height: 120, rounded: true, strokeColor: "#6741d9" }
-    - { id: b1-aung-t, kind: text, align: center, x: 275, y: 390, width: 375, height: 36, text: "ကိုအောင် (9 x 0.2)", fontSize: 28, strokeColor: "#6741d9" }
-    - { id: b1-aung-s, kind: text, align: center, x: 275, y: 440, width: 375, height: 36, text: "ရလဒ် = 1.8 (ပိတ်မိ)", fontSize: 28 }
-    - { id: b1-min, kind: rectangle, x: 702, y: 375, width: 385, height: 120, rounded: true, strokeColor: "#1971c2", backgroundColor: "#d0ebff", fillStyle: hachure }
-    - { id: b1-min-t, kind: text, align: center, x: 707, y: 390, width: 375, height: 36, text: "ကိုမင်း (7 x 1.5)", fontSize: 28, strokeColor: "#1971c2" }
-    - { id: b1-min-s, kind: text, align: center, x: 707, y: 440, width: 375, height: 36, text: "ရလဒ် = 10.5 (အဆ ၆ ဆ)", fontSize: 28 }
-    - { id: b1-foot, kind: text, x: 270, y: 540, width: 815, height: 42, text: "အခွင့်အလမ်းတိုင်းကို လူတွေက ကိုင်ထားတယ်", fontSize: 28, strokeColor: "#1971c2" }
+    - {
+        id: b1-title,
+        kind: text,
+        x: 265,
+        y: 160,
+        width: 820,
+        height: 46,
+        text: "People Skills = အမြှောက်ကိန်း",
+        fontSize: 36,
+      }
+    - {
+        id: b1-add,
+        kind: rectangle,
+        x: 270,
+        y: 225,
+        width: 380,
+        height: 110,
+        rounded: true,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: b1-add-t,
+        kind: text,
+        align: center,
+        x: 275,
+        y: 238,
+        width: 370,
+        height: 36,
+        text: "အပေါင်းပုံစံ (မှား)",
+        fontSize: 28,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: b1-add-s,
+        kind: text,
+        align: center,
+        x: 275,
+        y: 284,
+        width: 370,
+        height: 34,
+        text: "Skill + Effort + People",
+        fontSize: 28,
+      }
+    - {
+        id: b1-arrow,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 656,
+        y: 260,
+        width: 40,
+        height: 38,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: b1-mul,
+        kind: rectangle,
+        x: 702,
+        y: 225,
+        width: 385,
+        height: 110,
+        rounded: true,
+        strokeColor: "#2f9e44",
+        backgroundColor: "#d3f9d8",
+        fillStyle: hachure,
+      }
+    - {
+        id: b1-mul-t,
+        kind: text,
+        align: center,
+        x: 707,
+        y: 238,
+        width: 375,
+        height: 36,
+        text: "အမြှောက်ပုံစံ (မှန်)",
+        fontSize: 28,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: b1-mul-s,
+        kind: text,
+        align: center,
+        x: 707,
+        y: 284,
+        width: 375,
+        height: 34,
+        text: "(Skill+Effort) x People",
+        fontSize: 28,
+      }
+    - {
+        id: b1-aung,
+        kind: rectangle,
+        x: 270,
+        y: 375,
+        width: 385,
+        height: 120,
+        rounded: true,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: b1-aung-t,
+        kind: text,
+        align: center,
+        x: 275,
+        y: 390,
+        width: 375,
+        height: 36,
+        text: "ကိုအောင် (9 x 0.2)",
+        fontSize: 28,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: b1-aung-s,
+        kind: text,
+        align: center,
+        x: 275,
+        y: 440,
+        width: 375,
+        height: 36,
+        text: "ရလဒ် = 1.8 (ပိတ်မိ)",
+        fontSize: 28,
+      }
+    - {
+        id: b1-min,
+        kind: rectangle,
+        x: 702,
+        y: 375,
+        width: 385,
+        height: 120,
+        rounded: true,
+        strokeColor: "#1971c2",
+        backgroundColor: "#d0ebff",
+        fillStyle: hachure,
+      }
+    - {
+        id: b1-min-t,
+        kind: text,
+        align: center,
+        x: 707,
+        y: 390,
+        width: 375,
+        height: 36,
+        text: "ကိုမင်း (7 x 1.5)",
+        fontSize: 28,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: b1-min-s,
+        kind: text,
+        align: center,
+        x: 707,
+        y: 440,
+        width: 375,
+        height: 36,
+        text: "ရလဒ် = 10.5 (အဆ ၆ ဆ)",
+        fontSize: 28,
+      }
+    - {
+        id: b1-foot,
+        kind: text,
+        x: 270,
+        y: 540,
+        width: 815,
+        height: 42,
+        text: "အခွင့်အလမ်းတိုင်းကို လူတွေက ကိုင်ထားတယ်",
+        fontSize: 28,
+        strokeColor: "#1971c2",
+      }
 
     # Board 2 (Scene 7): Worked 3-Option Quiz
-    - { id: q-title, kind: text, x: 265, y: 160, width: 825, height: 46, text: "Quiz: Project ပြီးသွားရင် ဘာလုပ်မလဲ?", fontSize: 36 }
-    - { id: q-a, kind: rectangle, x: 270, y: 235, width: 810, height: 74, rounded: true, strokeColor: "#e03131" }
-    - { id: q-a-t, kind: text, x: 288, y: 253, width: 775, height: 36, text: "က) ဘယ်သူ့မှ မပြဘဲ သိမ်းထားမယ် (0 Telling)", fontSize: 28 }
-    - { id: q-b, kind: rectangle, x: 270, y: 328, width: 810, height: 74, rounded: true, strokeColor: "#f08c00" }
-    - { id: q-b-t, kind: text, x: 288, y: 346, width: 775, height: 36, text: "ခ) နေ့တိုင်း ကိုယ့်ကိုယ်ကိုယ် ကြွားမယ် (Hype)", fontSize: 28 }
-    - { id: q-c, kind: rectangle, x: 270, y: 422, width: 810, height: 86, rounded: true, strokeColor: "#2f9e44", backgroundColor: "#d3f9d8", fillStyle: hachure }
-    - { id: q-c-t, kind: text, x: 288, y: 446, width: 730, height: 36, text: "ဂ) သင်ခန်းစာတို မျှဝေပြီး တန်ဖိုးပေးမယ်", fontSize: 28, strokeColor: "#2f9e44" }
-    - { id: q-ok, kind: freedraw, stroke: check, x: 1022, y: 442, width: 44, height: 44, strokeColor: "#2f9e44" }
-    - { id: q-why, kind: text, x: 270, y: 540, width: 815, height: 42, text: "Doing x Helpful Telling = Weak Ties & ယုံကြည်မှု", fontSize: 28, strokeColor: "#1971c2" }
+    - {
+        id: q-title,
+        kind: text,
+        x: 265,
+        y: 160,
+        width: 825,
+        height: 46,
+        text: "Quiz: Project ပြီးသွားရင် ဘာလုပ်မလဲ?",
+        fontSize: 36,
+      }
+    - {
+        id: q-a,
+        kind: rectangle,
+        x: 270,
+        y: 235,
+        width: 810,
+        height: 74,
+        rounded: true,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: q-a-t,
+        kind: text,
+        x: 288,
+        y: 253,
+        width: 775,
+        height: 36,
+        text: "က) ဘယ်သူ့မှ မပြဘဲ သိမ်းထားမယ် (0 Telling)",
+        fontSize: 28,
+      }
+    - {
+        id: q-b,
+        kind: rectangle,
+        x: 270,
+        y: 328,
+        width: 810,
+        height: 74,
+        rounded: true,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: q-b-t,
+        kind: text,
+        x: 288,
+        y: 346,
+        width: 775,
+        height: 36,
+        text: "ခ) နေ့တိုင်း ကိုယ့်ကိုယ်ကိုယ် ကြွားမယ် (Hype)",
+        fontSize: 28,
+      }
+    - {
+        id: q-c,
+        kind: rectangle,
+        x: 270,
+        y: 422,
+        width: 810,
+        height: 86,
+        rounded: true,
+        strokeColor: "#2f9e44",
+        backgroundColor: "#d3f9d8",
+        fillStyle: hachure,
+      }
+    - {
+        id: q-c-t,
+        kind: text,
+        x: 288,
+        y: 446,
+        width: 730,
+        height: 36,
+        text: "ဂ) သင်ခန်းစာတို မျှဝေပြီး တန်ဖိုးပေးမယ်",
+        fontSize: 28,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: q-ok,
+        kind: freedraw,
+        stroke: check,
+        x: 1022,
+        y: 442,
+        width: 44,
+        height: 44,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: q-why,
+        kind: text,
+        x: 270,
+        y: 540,
+        width: 815,
+        height: 42,
+        text: "Doing x Helpful Telling = Weak Ties & ယုံကြည်မှု",
+        fontSize: 28,
+        strokeColor: "#1971c2",
+      }
 
 build:
   voiceProfile: pocket-alba-v1
@@ -562,8 +797,8 @@ scenes:
   - id: hook-two-graduates
     chapter: ကိုအောင် နဲ့ ကိုမင်း — ၅ နှစ်အကြာ ကွာဟချက်
     narration: >-
-      [[mark:h-open]] မင်္ဂလာပါ ခင်ဗျာ။ Module 3 မှာ ကိုယ့်စိတ်ရဲ့ ဘက်လိုက်မှုတွေကို ထိန်းပြီး စိတ်ခံစားမှု
-      EQ ကို တည်ငြိမ်အောင် လေ့ကျင့်ခဲ့ကြပြီးပြီ ဖြစ်ပါတယ်။ အခု Module 4 ကနေ စပြီး အခြားလူသားတွေနဲ့
+      [[mark:h-open]] မင်္ဂလာပါ ခင်ဗျာ။ Module ၃ မှာ ကိုယ့်စိတ်ရဲ့ ဘက်လိုက်မှုတွေကို ထိန်းပြီး စိတ်ခံစားမှု
+      EQ ကို တည်ငြိမ်အောင် လေ့ကျင့်ခဲ့ကြပြီးပြီ ဖြစ်ပါတယ်။ အခု Module ၄ ကနေ စပြီး အခြားလူသားတွေနဲ့
       ယုံကြည်မှု၊ ဆက်ဆံရေးနဲ့ အခွင့်အလမ်း ကွန်ရက်တွေကို ဘယ်လို တည်ဆောက်မလဲ ဆိုတာကို လေ့လာကြမှာပါ။
       [[mark:h-start]] ဒီနေ့ သင်ခန်းစာ ၁၄ ကို လက်တွေ့ဘဝထဲက ဇာတ်လမ်းတစ်ခုနဲ့ စကြည့်ရအောင်ပါ။ ရန်ကုန်က
       တက္ကသိုလ် တစ်ခုတည်းကနေ တစ်နှစ်တည်း ဘွဲ့ရလာတဲ့ ကိုအောင် နဲ့ ကိုမင်း ဆိုတဲ့ လူငယ် နှစ်ယောက် ရှိတယ်
@@ -580,8 +815,14 @@ scenes:
       အခွင့်အလမ်းတွေ လာရိုက်ခတ်မယ့် မျက်နှာစာကို စနစ်တကျ ချဲ့ထွင်နိုင်ခဲ့တာပါ။ အဲဒီ ယန္တရား ဘယ်လို
       အလုပ်လုပ်သလဲ ဆိုတာကို ဒီနေ့ အခြေခံကနေ အသေးစိတ် ခွဲခြမ်းစိတ်ဖြာကြပါမယ်။
     sources:
-      - { title: "Success and Luck: Good Fortune and the Myth of Meritocracy (Robert H. Frank)", url: "https://press.princeton.edu/books/hardcover/9780691167404/success-and-luck" }
-      - { title: "The Luck Factor (Richard Wiseman)", url: "https://richardwiseman.wordpress.com/books/the-luck-factor/" }
+      - {
+          title: "Success and Luck: Good Fortune and the Myth of Meritocracy (Robert H. Frank)",
+          url: "https://press.princeton.edu/books/hardcover/9780691167404/success-and-luck",
+        }
+      - {
+          title: "The Luck Factor (Richard Wiseman)",
+          url: "https://richardwiseman.wordpress.com/books/the-luck-factor/",
+        }
     actions:
       - { id: show-s1a, type: slide.show, at: { mark: h-open, offsetMs: -400 }, slideId: s1-hook-1 }
       - { id: pt-s1a-aung, type: slide.point, at: { mark: h-start }, target: { x: 0.25, y: 0.56 } }
@@ -616,14 +857,30 @@ scenes:
       အဲဒါကြောင့် ထိန်းချုပ်နိုင်တဲ့ ၃၀ ရာခိုင်နှုန်းထဲမှာ People Skills က ဘာလို့ အရေးကြီးဆုံး ဖြစ်နေသလဲ
       Whiteboard ပေါ်မှာ သင်္ချာနဲ့ တွက်ပြပါမယ်။
     sources:
-      - { title: "Success and Luck (Robert H. Frank, Princeton University Press)", url: "https://press.princeton.edu/books/hardcover/9780691167404/success-and-luck" }
-      - { title: "The Success Equation: Untangling Skill and Luck (Michael J. Mauboussin)", url: "https://hbr.org/2012/11/untangling-skill-and-luck" }
+      - {
+          title: "Success and Luck (Robert H. Frank, Princeton University Press)",
+          url: "https://press.princeton.edu/books/hardcover/9780691167404/success-and-luck",
+        }
+      - {
+          title: "The Success Equation: Untangling Skill and Luck (Michael J. Mauboussin)",
+          url: "https://hbr.org/2012/10/the-true-measures-of-success",
+        }
     actions:
       - { id: show-s2, type: slide.show, at: { mark: l-open }, slideId: s2-pie-70-30 }
       - { id: pt-s2-70, type: slide.point, at: { mark: l-70 }, target: { x: 0.70, y: 0.38 } }
-      - { id: pt-s2-humble, type: slide.point, at: { mark: l-humble }, target: { x: 0.70, y: 0.49 } }
+      - {
+          id: pt-s2-humble,
+          type: slide.point,
+          at: { mark: l-humble },
+          target: { x: 0.70, y: 0.49 },
+        }
       - { id: pt-s2-30, type: slide.point, at: { mark: l-30 }, target: { x: 0.70, y: 0.72 } }
-      - { id: pt-s2-paradox, type: slide.point, at: { mark: l-paradox }, target: { x: 0.70, y: 0.84 } }
+      - {
+          id: pt-s2-paradox,
+          type: slide.point,
+          at: { mark: l-paradox },
+          target: { x: 0.70, y: 0.84 },
+        }
 
   - id: multiplier-math-board
     chapter: အပေါင်းကိန်း မဟုတ်ဘဲ အမြှောက်ကိန်း ဖြစ်နေတဲ့ သင်္ချာ
@@ -651,15 +908,55 @@ scenes:
       ယုံကြည်ပြီး အတူအလုပ်လုပ်ချင်စိတ် မရှိရင် သင့်ရဲ့ ၉ မှတ်တန် စွမ်းရည်က အခန်းထဲမှာပဲ ပိတ်မိနေမှာ
       ဖြစ်ပါတယ်။
     sources:
-      - { title: "Success and Luck — Social Amplification of Talent (Robert H. Frank)", url: "https://press.princeton.edu/books/hardcover/9780691167404/success-and-luck" }
+      - {
+          title: "Success and Luck — Social Amplification of Talent (Robert H. Frank)",
+          url: "https://press.princeton.edu/books/hardcover/9780691167404/success-and-luck",
+        }
     actions:
       - { id: close-s2, type: slide.close, at: { mark: m-open } }
-      - { id: wb1-open, type: whiteboard.apply, at: { mark: m-open }, open: true, upsertIds: [b1-title], drawMs: 800 }
-      - { id: wb1-add, type: whiteboard.apply, at: { mark: m-add }, upsertIds: [b1-add, b1-add-t, b1-add-s], drawMs: 1200 }
-      - { id: wb1-mul, type: whiteboard.apply, at: { mark: m-mul }, upsertIds: [b1-arrow, b1-mul, b1-mul-t, b1-mul-s], drawMs: 1400 }
-      - { id: wb1-aung, type: whiteboard.apply, at: { mark: m-aung }, upsertIds: [b1-aung, b1-aung-t, b1-aung-s], drawMs: 1200 }
-      - { id: wb1-min, type: whiteboard.apply, at: { mark: m-min }, upsertIds: [b1-min, b1-min-t, b1-min-s], drawMs: 1200 }
-      - { id: wb1-foot, type: whiteboard.apply, at: { mark: m-why }, upsertIds: [b1-foot], drawMs: 900 }
+      - {
+          id: wb1-open,
+          type: whiteboard.apply,
+          at: { mark: m-open },
+          open: true,
+          upsertIds: [b1-title],
+          drawMs: 800,
+        }
+      - {
+          id: wb1-add,
+          type: whiteboard.apply,
+          at: { mark: m-add },
+          upsertIds: [b1-add, b1-add-t, b1-add-s],
+          drawMs: 1200,
+        }
+      - {
+          id: wb1-mul,
+          type: whiteboard.apply,
+          at: { mark: m-mul },
+          upsertIds: [b1-arrow, b1-mul, b1-mul-t, b1-mul-s],
+          drawMs: 1400,
+        }
+      - {
+          id: wb1-aung,
+          type: whiteboard.apply,
+          at: { mark: m-aung },
+          upsertIds: [b1-aung, b1-aung-t, b1-aung-s],
+          drawMs: 1200,
+        }
+      - {
+          id: wb1-min,
+          type: whiteboard.apply,
+          at: { mark: m-min },
+          upsertIds: [b1-min, b1-min-t, b1-min-s],
+          drawMs: 1200,
+        }
+      - {
+          id: wb1-foot,
+          type: whiteboard.apply,
+          at: { mark: m-why },
+          upsertIds: [b1-foot],
+          drawMs: 900,
+        }
 
   - id: weak-ties-origin
     chapter: Mark Granovetter နှင့် အသိအကျွမ်း တံတားများ၏ စွမ်းအား
@@ -692,17 +989,28 @@ scenes:
       ကိုယ့်ရဲ့ သတင်းအချက်အလက် ပူဖောင်းအပြင်ဘက်က ကမ္ဘာသစ်တွေဆီ တံတားထိုးပေးတာ ဖြစ်ပါတယ်။ နှစ်ခုလုံး
       အရေးကြီးပါတယ်။
     sources:
-      - { title: "The Strength of Weak Ties (Mark S. Granovetter, American Journal of Sociology, 1973)", url: "https://www.jstor.org/stable/2776392" }
-      - { title: "A Causal Test of the Strength of Weak Ties (Rajkumar et al., Science, 2022)", url: "https://www.science.org/doi/10.1126/science.abl4476" }
+      - {
+          title: "The Strength of Weak Ties (Mark S. Granovetter, American Journal of Sociology, 1973)",
+          url: "https://www.jstor.org/stable/2776392",
+        }
+      - {
+          title: "A Causal Test of the Strength of Weak Ties (Rajkumar et al., Science, 2022)",
+          url: "https://www.science.org/doi/10.1126/science.abl4476",
+        }
     actions:
       - { id: wb1-close, type: whiteboard.apply, at: { mark: wt-open }, open: false }
       - { id: show-s4a, type: slide.show, at: { mark: wt-open }, slideId: s4-weak-ties-1 }
-      - { id: pt-s4a-strong, type: slide.point, at: { mark: wt-strong }, target: { x: 0.27, y: 0.68 } }
+      - {
+          id: pt-s4a-strong,
+          type: slide.point,
+          at: { mark: wt-strong },
+          target: { x: 0.27, y: 0.68 },
+        }
       - { id: pt-s4a-weak, type: slide.point, at: { mark: wt-weak }, target: { x: 0.73, y: 0.68 } }
       - { id: show-s4b, type: slide.show, at: { mark: wt-graph }, slideId: s4-weak-ties-2 }
       - { id: pt-s4b-a, type: slide.point, at: { mark: wt-graph }, target: { x: 0.25, y: 0.55 } }
       - { id: pt-s4b-br, type: slide.point, at: { mark: wt-bridge }, target: { x: 0.50, y: 0.52 } }
-      - { id: pt-s4b-b, type: slide.point, at: { mark: wt-note }, target: { x: 0.76, y: 0.55 } }
+      - { id: pt-s4b-b, type: slide.point, at: { mark: wt-bridge2 }, target: { x: 0.76, y: 0.55 } }
 
   - id: luck-surface-area-wiseman
     chapter: Luck Surface Area နှင့် ကံကောင်းသူများရဲ့ စိတ်နေစိတ်ထား
@@ -725,23 +1033,34 @@ scenes:
       [[mark:w-open]] နောက်ထပ် စိတ်ဝင်စားစရာ သုတေသနတစ်ခုက စိတ်ပညာရှင် Richard Wiseman ရဲ့ ၁၀ နှစ်ကြာ
       လေ့လာမှု ဖြစ်ပါတယ်။ သူက ကိုယ့်ကိုယ်ကိုယ် ကံအရမ်းကောင်းတယ်လို့ ခံစားရသူတွေနဲ့ ကံအရမ်းဆိုးတယ်လို့
       ခံစားရသူတွေကို ခေါ်ပြီး သတင်းစာတစ်စောင် ပေးကာ အထဲမှာ ဓာတ်ပုံ ဘယ်နှပုံ ပါသလဲ ရေခိုင်းခဲ့ပါတယ်။
-      [[mark:w-exp]] သတင်းစာ စာမျက်နှာ ၂ မှာ စာမျက်နှာ တစ်ဝက်လောက် ကြီးတဲ့ စာလုံးကြီးတွေနဲ့
-      ဆက်မရေတော့နဲ့၊ ဒီစာကို မြင်ကြောင်း ပြောပြရင် ပေါင် ၂၅၀ ချက်ချင်း ရမယ် လို့ ရေးထားပါတယ်။
-      အံ့ဩစရာက ငါကံဆိုးတယ်လို့ ပြောသူ အများစုက စိုးရိမ်စိတ် တင်းကျပ်စွာနဲ့ ဓာတ်ပုံတွေကိုပဲ ငုံ့ရေနေပြီး
-      အဲဒီ ဧရာမ စာကြောင်းကြီးကို မမြင်ဘဲ ကျော်သွားကြပါတယ်။
+      [[mark:w-exp]] သတင်းစာ စာမျက်နှာ ၂ မှာ စာလုံးအကြီးကြီးနဲ့ ဆက်မရေတော့နဲ့၊ ဓာတ်ပုံ ၄၃ ပုံ ရှိတယ် လို့
+      ရေးထားသလို၊ စာမျက်နှာ အလယ်မှာလည်း မြင်ကြောင်း ပြောပြရင် ပေါင် ၁၅၀ ရမယ် လို့ ထည့်ရေးထားပါတယ်။
+      ငါကံဆိုးတယ် ဆိုသူ အများစုက စိုးရိမ်စိတ်နဲ့ ပုံပဲ ငုံ့ရေနေလို့ အဲဒီ ဧရာမ စာကြောင်းတွေကို မမြင်ဘဲ
+      ကျော်သွားကြပါတယ်။
       [[mark:w-three]] ငါကံကောင်းတယ်လို့ ပြောသူတွေကတော့ စိတ်ပေါ့ပါး ပွင့်လင်းနေလို့ စက္ကန့်ပိုင်းအတွင်း
       အဲဒီ ကြော်ငြာကို မြင်သွားကြပါတယ်။ Wiseman က ကံကောင်းသူတွေမှာ တူညီတဲ့ အလေ့အကျင့် သုံးခု ရှိတယ်လို့
       ကောက်ချက်ချခဲ့ပါတယ်။ ပွင့်လင်းတဲ့ အာရုံနဲ့ ပတ်ဝန်းကျင်ကို မြင်အောင် ကြည့်တတ်ခြင်း၊ လူသစ်တွေနဲ့
       နွေးထွေးစွာ ဆက်ဆံပြီး ကွန်ရက်ချဲ့ခြင်းနဲ့၊ မအောင်မြင်တဲ့အခါ အရှုံးကို သင်ခန်းစာအဖြစ် ပြောင်းပြီး
       ထပ်စမ်းရဲခြင်းတို့ ဖြစ်ပါတယ်။
     sources:
-      - { title: "How to Increase Your Luck Surface Area (Jason Roberts, Codus Operandi)", url: "https://www.codusoperandi.com/posts/increasing-your-luck-surface-area" }
-      - { title: "The Luck Factor — Newspaper Experiment (Richard Wiseman)", url: "https://www.richardwiseman.com/resources/The_Luck_Factor.pdf" }
+      - {
+          title: "How to Increase Your Luck Surface Area (Jason Roberts, Codus Operandi)",
+          url: "https://www.codusoperandi.com/posts/increasing-your-luck-surface-area",
+        }
+      - {
+          title: "The Luck Factor — Newspaper Experiment (Richard Wiseman)",
+          url: "https://www.richardwiseman.com/resources/The_Luck_Factor.pdf",
+        }
     actions:
       - { id: show-s5a, type: slide.show, at: { mark: ls-open }, slideId: s5-lsa-grid }
       - { id: pt-s5a-axes, type: slide.point, at: { mark: ls-do }, target: { x: 0.34, y: 0.56 } }
-      - { id: pt-s5a-sliver, type: slide.point, at: { mark: ls-sliver }, target: { x: 0.72, y: 0.36 } }
-      - { id: pt-s5a-flat, type: slide.point, at: { mark: ls-flat }, target: { x: 0.72, y: 0.58 } }
+      - {
+          id: pt-s5a-sliver,
+          type: slide.point,
+          at: { mark: ls-sliver },
+          target: { x: 0.16, y: 0.55 },
+        }
+      - { id: pt-s5a-flat, type: slide.point, at: { mark: ls-flat }, target: { x: 0.33, y: 0.75 } }
       - { id: show-s5b, type: slide.show, at: { mark: w-open }, slideId: s5-wiseman }
       - { id: pt-s5b-ad, type: slide.point, at: { mark: w-exp }, target: { x: 0.25, y: 0.50 } }
       - { id: pt-s5b-3, type: slide.point, at: { mark: w-three }, target: { x: 0.70, y: 0.56 } }
@@ -769,7 +1088,10 @@ scenes:
       ဒီလူနဲ့ အတူအလုပ်လုပ်ရတာ စိတ်ချရတယ်၊ စိတ်ချမ်းသာတယ် ဆိုတဲ့ ခံစားချက်ကို ကိုယ်နဲ့ ဆုံဖူးသူတိုင်းရဲ့
       စိတ်ထဲမှာ ချန်ထားနိုင်ခြင်းပဲ ဖြစ်ပါတယ်။
     sources:
-      - { title: "Give and Take — Authenticity vs Self-Promotion (Adam Grant)", url: "https://adamgrant.net/book/give-and-take/" }
+      - {
+          title: "Give and Take — Authenticity vs Self-Promotion (Adam Grant)",
+          url: "https://adamgrant.net/book/give-and-take/",
+        }
     actions:
       - { id: show-s6, type: slide.show, at: { mark: bt-open }, slideId: s6-traps }
       - { id: pt-s6-t1, type: slide.point, at: { mark: bt-1 }, target: { x: 0.20, y: 0.50 } }
@@ -797,14 +1119,43 @@ scenes:
       တခြား ကုမ္ပဏီက Senior တွေ၊ Founder တွေက သင့်ကို သတိထားမိသွားပြီး အရည်အသွေးမြင့် Weak Ties
       တံတားတွေ အလိုလို တည်ဆောက်မိသွားတာ ဖြစ်ပါတယ်။
     sources:
-      - { title: "Show Your Work! (Austin Kleon) & Luck Surface Area (Jason Roberts)", url: "https://www.codusoperandi.com/posts/increasing-your-luck-surface-area" }
+      - {
+          title: "Show Your Work! (Austin Kleon) & Luck Surface Area (Jason Roberts)",
+          url: "https://www.codusoperandi.com/posts/increasing-your-luck-surface-area",
+        }
     actions:
       - { id: close-s6, type: slide.close, at: { mark: q-open } }
-      - { id: wb2-open, type: whiteboard.apply, at: { mark: q-open }, open: true, clear: true, upsertIds: [q-title], drawMs: 800 }
-      - { id: wb2-ab, type: whiteboard.apply, at: { mark: q-ab }, upsertIds: [q-a, q-a-t, q-b, q-b-t], drawMs: 1400 }
-      - { id: wb2-c, type: whiteboard.apply, at: { mark: q-c }, upsertIds: [q-c, q-c-t], drawMs: 1000 }
+      - {
+          id: wb2-open,
+          type: whiteboard.apply,
+          at: { mark: q-open },
+          open: true,
+          clear: true,
+          upsertIds: [q-title],
+          drawMs: 800,
+        }
+      - {
+          id: wb2-ab,
+          type: whiteboard.apply,
+          at: { mark: q-ab },
+          upsertIds: [q-a, q-a-t, q-b, q-b-t],
+          drawMs: 1400,
+        }
+      - {
+          id: wb2-c,
+          type: whiteboard.apply,
+          at: { mark: q-c },
+          upsertIds: [q-c, q-c-t],
+          drawMs: 1000,
+        }
       - { id: wb2-ans, type: whiteboard.apply, at: { mark: q-ans }, upsertIds: [q-ok], drawMs: 600 }
-      - { id: wb2-why, type: whiteboard.apply, at: { mark: q-why }, upsertIds: [q-why], drawMs: 900 }
+      - {
+          id: wb2-why,
+          type: whiteboard.apply,
+          at: { mark: q-why },
+          upsertIds: [q-why],
+          drawMs: 900,
+        }
 
   - id: actionable-exercise
     chapter: အနှစ်ချုပ်၊ ၁၅ မိနစ် လေ့ကျင့်ခန်းနှင့် နောက်သင်ခန်းစာ
@@ -813,7 +1164,8 @@ scenes:
       ပထမ — ဘဝရဲ့ ၇၀ ရာခိုင်နှုန်း ကံတရားကို နှိမ့်ချစွာ လက်ခံထားပြီး၊ ကိုယ့်လက်ထဲက ၃၀ ရာခိုင်နှုန်းကို
       အပြည့်အဝ အားစိုက်ပါ။
       [[mark:sum-23]] ဒုတိယ — People Skills ဟာ အပေါင်းကိန်း မဟုတ်ဘဲ Talent နဲ့ Effort ကို အဆပေါင်းများစွာ
-      မြှင့်ပေးမယ့် အမြှောက်ကိန်း Multiplier ဖြစ်ပါတယ်။ တတိယ — တကယ် လုပ်ပြနိုင်မှု Doing နဲ့ တန်ဖိုးရှိရှိ
+      မြှင့်ပေးမယ့် အမြှောက်ကိန်း Multiplier ဖြစ်ပါတယ်။
+      [[mark:sum-3]] တတိယ — တကယ် လုပ်ပြနိုင်မှု Doing နဲ့ တန်ဖိုးရှိရှိ
       မျှဝေမှု Telling ကို တွဲဖက်ပြီး နွေးထွေးတဲ့ Weak Ties တံတားတွေကို စိတ်ရှည်လက်ရှည် တည်ဆောက်ပါ။
       [[mark:sum-next]] ဒီနေရာမှာ သဘာဝကျကျ မေးခွန်းတစ်ခု ပေါ်လာပါလိမ့်မယ်။ ဟန်မဆောင်ဘဲ၊ မဖားဘဲ
       စစ်မှန်တဲ့ People Skills နဲ့ ယုံကြည်မှုကို နေ့စဉ် စကားပြောဆိုရာမှာ တကယ် ဘယ်လို တည်ဆောက်မလဲ
@@ -831,12 +1183,16 @@ scenes:
       ချိတ်ဆက်ခြင်းဖြင့် ကိုယ့်ရဲ့ Luck Surface Area ကို ဒီနေ့ကစပြီး ချဲ့ထွင်လိုက်ပါ။ သင်ခန်းစာ ၁၅ မှာ
       ပြန်ဆုံကြပါမယ် ခင်ဗျာ။
     sources:
-      - { title: "Life, Learning & Career Mastery — Module 4.1 Actionable Practice", url: "https://nexteditor.dev" }
+      - {
+          title: "Life, Learning & Career Mastery — Module 4.1 Actionable Practice",
+          url: "https://nexteditor.dev",
+        }
     actions:
       - { id: wb2-close, type: whiteboard.apply, at: { mark: sum-open }, open: false }
       - { id: show-s8, type: slide.show, at: { mark: sum-open }, slideId: s8-summary }
       - { id: pt-s8-1, type: slide.point, at: { mark: sum-open }, target: { x: 0.45, y: 0.34 } }
-      - { id: pt-s8-23, type: slide.point, at: { mark: sum-23 }, target: { x: 0.45, y: 0.65 } }
+      - { id: pt-s8-2, type: slide.point, at: { mark: sum-23 }, target: { x: 0.45, y: 0.52 } }
+      - { id: pt-s8-3, type: slide.point, at: { mark: sum-3 }, target: { x: 0.45, y: 0.71 } }
       - { id: pt-s8-next, type: slide.point, at: { mark: sum-next }, target: { x: 0.50, y: 0.89 } }
       - { id: close-s8, type: slide.close, at: { mark: ex-open } }
       - { id: open-notes, type: workspace.openFile, at: { mark: ex-open }, path: notes.md }

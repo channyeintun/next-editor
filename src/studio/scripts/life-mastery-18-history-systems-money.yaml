@@ -149,7 +149,7 @@ lesson:
             <text x="430" y="585" text-anchor="middle" class="body">စာမေးပွဲတိုင်း ဂုဏ်ထူးနဲ့ အောင်မြင်ခဲ့တယ်</text>
             <rect x="145" y="630" width="570" height="100" rx="14" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
             <text x="430" y="672" text-anchor="middle" class="body" fill="#fde68a">ဒါပေမဲ့ အလုပ်ခွင်ထဲ ရောက်တော့ —</text>
-            <text x="430" y="708" text-anchor="middle" class="body" fill="#fca5a5">“Syllabus မရှိဘဲ တန်ဖိုး ဖန်တီးပါ” ဆိုရင် ဘာလို့ ပျောက်သွားတာလဲ?</text>
+            <text x="430" y="708" text-anchor="middle" class="body" style="font-size:19px" fill="#fca5a5">“Syllabus မရှိဘဲ တန်ဖိုး ဖန်တီးပါ” ဆိုရင် ဘာလို့ လမ်းပျောက်လဲ?</text>
           </g>
           <g class="c2">
             <rect x="840" y="220" width="660" height="550" rx="24" fill="#171936" stroke="#a78bfa" stroke-width="2.5"/>
@@ -174,7 +174,7 @@ lesson:
           <style>
             .bg{fill:#0b1120}.title{font:700 46px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
             .h2{font:700 30px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
             .num{font:800 42px "Noto Sans Myanmar",system-ui,sans-serif}
             .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
             @keyframes shrink{0%,100%{opacity:.85}50%{opacity:1}}
@@ -195,7 +195,7 @@ lesson:
           <text x="800" y="285" text-anchor="middle" class="tag" fill="#fbbf24">YEAR 5 · ငွေသားအတိုင်း ၅ နှစ်</text>
           <rect x="660" y="395" width="280" height="100" rx="14" fill="#78350f" stroke="#fbbf24" stroke-width="2.5" class="bar"/>
           <text x="800" y="455" text-anchor="middle" class="num" fill="#fde68a">~သိန်း ၅၀</text>
-          <text x="800" y="365" text-anchor="middle" class="body" fill="#fca5a5">စာရွက်အရ ၁၀၀ ပဲ · တကယ်တန်ဖိုး တစ်ဝက်ကျ</text>
+          <text x="800" y="365" text-anchor="middle" class="body" style="font-size:18px" fill="#fca5a5">စာရွက် ၁၀၀ ပဲ · တကယ်တန်ဖိုး တစ်ဝက်ကျ</text>
           <text x="800" y="560" text-anchor="middle" class="body">ဘယ်သူမှ ခိုးမသွားပေမဲ့</text>
           <text x="800" y="600" text-anchor="middle" class="body" fill="#fde68a">ဝယ်နိုင်အား တစ်ဝက် ပျောက်သွား</text>
           <rect x="1070" y="225" width="430" height="425" rx="22" fill="#2a1215" stroke="#ef4444" stroke-width="3"/>
@@ -442,7 +442,7 @@ lesson:
           <style>
             .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
             .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .body{font:500 18px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
             .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
             @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
             .c1{animation:fadeUp .55s ease-out both}.c2{animation:fadeUp .55s .25s ease-out both}
@@ -450,7 +450,7 @@ lesson:
           </style>
           <rect width="1600" height="900" class="bg"/>
           <text x="100" y="90" class="tag" fill="#22c55e">WORKED EXAMPLE 2 · DEPLOYING 100 LAKHS WISELY</text>
-          <text x="100" y="152" class="title">ငွေသားချည်း စုသူ vs. စနစ်တကျ ခွဲဝေ ရင်းနှီးမြှုပ်နှံသူ (၅ နှစ် နှိုင်းယှဉ်ချက်)</text>
+          <text x="100" y="152" class="title">သိန်း ၁၀၀ စနစ်တကျ ခွဲဝေပုံနဲ့ Assets vs. Liabilities</text>
           <g class="c1">
             <rect x="100" y="220" width="665" height="450" rx="22" fill="#0d281f" stroke="#22c55e" stroke-width="3"/>
             <text x="145" y="280" class="tag" fill="#4ade80">SMART 100-LAKH ALLOCATION</text>
@@ -471,7 +471,7 @@ lesson:
             <text x="910" y="462" class="body">ဝင်ငွေရှာနိုင်တဲ့ Skill၊ ငှားရမ်းခရ ပိုင်ဆိုင်မှု၊ စီးပွားရေး</text>
             <rect x="880" y="515" width="575" height="120" rx="14" fill="#2a1215" stroke="#ef4444" stroke-width="2"/>
             <text x="910" y="563" class="h2" fill="#f87171">Liability (အိတ်ထဲက ငွေထုတ်သွား)</text>
-            <text x="910" y="607" class="body">ဂုဏ်ပြဖို့ ဝယ်တဲ့ ဖုန်းအသစ်၊ အကြွေးဝယ် ကား၊ ဝင်ငွေမထွက်ပစ္စည်း</text>
+            <text x="910" y="607" class="body">ဂုဏ်ပြဖို့ ဝယ်တဲ့ ဖုန်းသစ်၊ အကြွေးဝယ် ကား၊ ဝင်ငွေမထွက်ပစ္စည်း</text>
           </g>
           <rect x="100" y="715" width="1400" height="110" rx="18" fill="#1e293b" stroke="#22c55e" stroke-width="2"/>
           <text x="800" y="766" text-anchor="middle" class="h2" fill="#4ade80">လူငယ်တစ်ယောက်အတွက် အမြင့်ဆုံး Return ပေးတဲ့ Asset က ကိုယ့်ဦးနှောက်ထဲက ကျွမ်းကျင်မှုပါ</text>
@@ -790,7 +790,7 @@ lesson:
         y: 539,
         width: 795,
         height: 38,
-        text: "ငွေပမာဏ များလာ → ငွေသားတန်ဖိုးကျ → Skills & Assets ပိုင်ထား!",
+        text: "ငွေပွား → ငွေသားတန်ဖိုးကျ → Skills & Assets ပိုင်!",
         fontSize: 28,
         strokeColor: "#e03131",
       }
@@ -865,7 +865,7 @@ lesson:
         y: 450,
         width: 710,
         height: 36,
-        text: "ဂ) အရေးပေါ်ရန်ပုံငွေ ချန် + High-ROI Skill + Assets ခွဲရင်းနှီး",
+        text: "ဂ) ၆ လစာ Buffer + High-ROI Skill + Assets ခွဲရင်းနှီး",
         fontSize: 28,
         strokeColor: "#2f9e44",
       }
@@ -886,7 +886,7 @@ lesson:
         y: 542,
         width: 810,
         height: 42,
-        text: "လုံခြုံမှု + ဝင်ငွေတိုးစွမ်းရည် + Inflation ကာကွယ်မှု ၃ ခုလုံး တွဲထားတာ!",
+        text: "လုံခြုံမှု + ဝင်ငွေတိုး + Inflation ကာကွယ် ၃ ခုတွဲ!",
         fontSize: 28,
         strokeColor: "#1971c2",
       }
@@ -997,14 +997,14 @@ scenes:
       [[mark:mn-grb]] ဒါပေမဲ့ မနုဿဗေဒပညာရှင် David Graeber ရဲ့ နာမည်ကျော် Debt: The First 5,000 Years စာအုပ်မှာ
       သမိုင်းအထောက်အထားတွေနဲ့ ပြန်သက်သေပြထားတာက၊ လူသားတွေဟာ ပစ္စည်းချင်း တိုက်ရိုက်လဲတာထက် ရွာထဲမှာ တစ်ယောက်နဲ့
       တစ်ယောက် အကြွေးစာရင်း IOU မှတ်ထားတဲ့ Credit Ledger စနစ်က အရင် ပေါ်ခဲ့တာပါ။ ဘီစီ ၃၀၀၀ လောက်က
-      Mesopotamia ရွှံ့ပြားစာရင်းတွေက ဒင်္ဂါးတွေထက် နှစ်နှစ်ထောင်ကျော် ပိုစောပါတယ်။
+      Mesopotamia ရွှံ့ပြားစာရင်းတွေက ဒင်္ဂါးတွေထက် နှစ် ၂,၀၀၀ ကျော် ပိုစောပါတယ်။
       [[mark:mn-gold]] နောက်ပိုင်း ဘီစီ ၆၀၀ မှာ Lydian သတ္တုဒင်္ဂါးတွေ ပေါ်လာပြီး၊ ၁၄၀၀ ကျော် အီတလီ Medici
       ဘဏ်တွေနဲ့ ၁၆၀၀ ကျော် ဥရောပ ပန်းထိမ်ဆရာတွေခေတ် ရောက်လာပါတယ်။ သမိုင်းပညာရှင် Niall Ferguson ရဲ့ The Ascent
       of Money မှာ ဖော်ပြထားသလိုပဲ၊ လူတွေက ရွှေတွေကို ပန်းထိမ်ဆရာ မီးခံသေတ္တာထဲ အပ်ထားပြီး ရွှေအပ်လက်မှတ်
       စက္ကူလေးတွေကို ဈေးထဲမှာ ငွေအဖြစ် လှည့်ပတ် သုံးလာကြပါတယ်။
-      [[mark:mn-bw]] အဲဒီကနေ တဖြည်းဖြည်း နိုင်ငံတော် ဗဟိုဘဏ်တွေ ပေါ်လာပြီး ၁၉၄၄ ဒုတိယကမ္ဘာစစ်အပြီး Bretton Woods
-      သဘောတူညီချက်မှာ ကမ္ဘာ့ငွေကြေးအားလုံးကို အမေရိကန်ဒေါ်လာနဲ့ ချိတ်၊ ဒေါ်လာကိုတော့ ရွှေ တစ်အောင်စ ၃၅ ဒေါ်လာနှုန်းနဲ့
-      ချိတ်ဆက် ထိန်းချုပ်ခဲ့ကြပါတယ်။
+      [[mark:mn-bw]] အဲဒီကနေ တဖြည်းဖြည်း နိုင်ငံတော် ဗဟိုဘဏ်တွေ ပေါ်လာပြီး ဒုတိယကမ္ဘာစစ်အလွန် ကမ္ဘာ့စီးပွားရေးအတွက်
+      ၁၉၄၄ ခုနှစ်မှာ ချုပ်ဆိုခဲ့တဲ့ Bretton Woods သဘောတူညီချက်မှာ ကမ္ဘာ့ငွေကြေးအားလုံးကို အမေရိကန်ဒေါ်လာနဲ့ ချိတ်၊
+      ဒေါ်လာကိုတော့ ရွှေ တစ်အောင်စ ၃၅ ဒေါ်လာနှုန်းနဲ့ ချိတ်ဆက် ထိန်းချုပ်ခဲ့ကြပါတယ်။
       [[mark:mn-1971]] ဒါပေမဲ့ ၁၉၇၁ ခုနှစ် သြဂုတ်လ ၁၅ ရက်နေ့မှာ သမိုင်းတစ်လျှောက် အကြီးမားဆုံး ငွေကြေးအပြောင်းအလဲ
       ဖြစ်ခဲ့ပါတယ်။ အမေရိကန်သမ္မတ Nixon က ဒေါ်လာကို ရွှေနဲ့ လဲလှယ်ခွင့် အပြီးအပြတ် ဖြုတ်ချလိုက်တဲ့ Nixon Shock
       ဖြစ်ပါတယ်။ အဲဒီနေ့ကစပြီး ကမ္ဘာတစ်ခုလုံးဟာ ရွှေအထောက်အပံ့ မပါဘဲ အစိုးရနဲ့ ဗဟိုဘဏ် ယုံကြည်မှုအပေါ်မှာသာ
@@ -1049,7 +1049,7 @@ scenes:
       [[mark:wb1-cycle]] ဒီမှာ မပြီးသေးပါဘူး။ မသီတာက အဲဒီ သိန်း ၉၀ နဲ့ စက်ပစ္စည်း ဝယ်လိုက်တော့ ဆိုင်ရှင်က အဲဒီ
       သိန်း ၉၀ ကို ဘဏ် B ထဲ ပြန်အပ်ပါတယ်။ ဘဏ် B ကလည်း ၁၀ ရာခိုင်နှုန်း ဖြစ်တဲ့ ၉ သိန်းပဲ ချန်ပြီး ၈၁ သိန်းကို
       နောက်တစ်ယောက်ဆီ ထပ်ထုတ်ချေးပါတယ်။ ဒီလို အဆင့်ဆင့် လည်ပတ်သွားတဲ့အခါ မူလ သိန်း ၁၀၀ ကနေ စီးပွားရေးတစ်ခုလုံးမှာ
-      ချေးငွေနဲ့ အပ်ငွေ စုစုပေါင်း သိန်း ၁,၀၀၀ အထိ ၁၀ ဆ ပွားထွက်သွားနိုင်ပါတယ်။
+      စုစုပေါင်း ဘဏ်အပ်ငွေပမာဏ Money Supply သိန်း ၁,၀၀၀ အထိ ၁၀ ဆ ပွားထွက်သွားနိုင်ပါတယ်။
       [[mark:wb1-why]] ဒီ Fractional Reserve Banking စနစ်ကြောင့် လုပ်ငန်းတွေ အရင်းအနှီး ရပြီး စီးပွားရေး
       မြန်မြန် တိုးတက်နိုင်တာ မှန်ပါတယ်။ ဒါပေမဲ့ တစ်ဖက်မှာ စီးပွားရေးထဲက ငွေပမာဏ Money Supply ဟာ နှစ်စဉ်
       ဆက်တိုက် တိုးပွားနေဖို့ စနစ်ကိုယ်တိုင်က ဒီဇိုင်းဆွဲထားပြီးသား ဖြစ်နေပါတယ်။
@@ -1176,9 +1176,11 @@ scenes:
       [[mark:pb-open]] ဒါကြောင့် Passive Consumer နဲ့ အမိန့်စောင့် ဝန်ထမ်းအဆင့်ကနေ Self-Directed Learner နဲ့
       Value Producer အဆင့်ကို တက်လှမ်းနိုင်မယ့် Operating Playbook ၄ ဆင့်ကို အကျဉ်းချုပ် မှတ်ထားပါ။
       [[mark:pb-12]] အဆင့် ၁ — ဈေးကွက် လိုအပ်တဲ့ High-ROI Skill ကို ကိုယ်တိုင် သင်ယူပြီး ဝင်ငွေရှာနိုင်စွမ်းကို
-      အမြင့်ဆုံး မြှင့်ပါ။ အဆင့် ၂ — ဘယ်ရင်းနှီးမြှုပ်နှံမှုမှ မစခင် ၆ လစာ အရေးပေါ်ရန်ပုံငွေကို အရင် တည်ဆောက်ပါ။
+      အမြင့်ဆုံး မြှင့်ပါ။
+      [[mark:pb-2]] အဆင့် ၂ — ဘယ်ရင်းနှီးမြှုပ်နှံမှုမှ မစခင် ၆ လစာ အရေးပေါ်ရန်ပုံငွေကို အရင် တည်ဆောက်ပါ။
       [[mark:pb-34]] အဆင့် ၃ — ကြွားဝါစရာ Liabilities တွေကို လျှော့ပြီး ဝင်ငွေထွက်မယ့် Productive Assets တွေနဲ့
-      လုပ်ငန်းကိရိယာတွေမှာ စနစ်တကျ ရင်းနှီးပါ။ အဆင့် ၄ — တစ်နေရာတည်း ပုံမအပ်ဘဲ ခွဲဝေ ထိန်းသိမ်းကာ ၅ နှစ်ကနေ
+      လုပ်ငန်းကိရိယာတွေမှာ စနစ်တကျ ရင်းနှီးပါ။
+      [[mark:pb-4]] အဆင့် ၄ — တစ်နေရာတည်း ပုံမအပ်ဘဲ ခွဲဝေ ထိန်းသိမ်းကာ ၅ နှစ်ကနေ
       ၁၀ နှစ် ရေရှည် Compounding အားကို စိတ်ရှည်ရှည်နဲ့ စောင့်ယူပါ။
     sources:
       - {
@@ -1191,8 +1193,10 @@ scenes:
       - { id: pt-s6a-2, type: slide.point, at: { mark: tp-2 }, target: { x: 0.50, y: 0.55 } }
       - { id: pt-s6a-3, type: slide.point, at: { mark: tp-3 }, target: { x: 0.80, y: 0.55 } }
       - { id: show-s6b, type: slide.show, at: { mark: pb-open }, slideId: s6-playbook }
-      - { id: pt-s6b-12, type: slide.point, at: { mark: pb-12 }, target: { x: 0.50, y: 0.38 } }
-      - { id: pt-s6b-34, type: slide.point, at: { mark: pb-34 }, target: { x: 0.50, y: 0.72 } }
+      - { id: pt-s6b-1, type: slide.point, at: { mark: pb-12 }, target: { x: 0.27, y: 0.39 } }
+      - { id: pt-s6b-2, type: slide.point, at: { mark: pb-2 }, target: { x: 0.73, y: 0.39 } }
+      - { id: pt-s6b-3, type: slide.point, at: { mark: pb-34 }, target: { x: 0.27, y: 0.72 } }
+      - { id: pt-s6b-4, type: slide.point, at: { mark: pb-4 }, target: { x: 0.73, y: 0.72 } }
 
   - id: worked-quiz
     chapter: လက်တွေ့ ဆုံးဖြတ်ချက် Quiz — သိန်း ၁၀၀ ဘယ်လို စီမံမလဲ
@@ -1255,7 +1259,8 @@ scenes:
     narration: >-
       [[mark:rc-open]] နောက်ဆုံးအနေနဲ့ ကျောင်း၊ ဘဏ်၊ ကုမ္ပဏီ၊ ဥပဒေ ဘယ်စနစ်ကြီးကိုမဆို ကြုံလာတိုင်း ကိုယ့်ကိုယ်ကိုယ်
       မေးကြည့်ရမယ့် စနစ်စစ်ဆေးမေးခွန်း ၃ ခုကို မှတ်ထားပါ။
-      [[mark:rc-q12]] ပထမ — ဒီစနစ်ကို ဘယ်ရာစုမှာ ဘယ်သူတွေက တည်ထောင်ခဲ့တာလဲ။ ဒုတိယ — အဲဒီခေတ်က ဘယ်ပြဿနာကို
+      [[mark:rc-q12]] ပထမ — ဒီစနစ်ကို ဘယ်ရာစုမှာ ဘယ်သူတွေက တည်ထောင်ခဲ့တာလဲ။
+      [[mark:rc-q2]] ဒုတိယ — အဲဒီခေတ်က ဘယ်ပြဿနာကို
       ဖြေရှင်းဖို့ ဒီဇိုင်းဆွဲခဲ့တာလဲ။ ဒီမေးခွန်း နှစ်ခုကို မေးလိုက်တာနဲ့ စနစ်တွေဟာ သဘာဝနိယာမတွေ မဟုတ်ဘဲ
       လူသားတွေ ဖန်တီးခဲ့တဲ့ စည်းကမ်းတွေပဲ ဆိုတာ ရှင်းရှင်းလင်းလင်း မြင်လာပါလိမ့်မယ်။
       [[mark:rc-q3]] တတိယ — ဒီနေ့ခေတ်အထိ အသုံးဝင်နေသေးတဲ့ အပိုင်းကို ယူသုံးပြီး ခေတ်နောက်ကျနေတဲ့ Script တွေကို
@@ -1263,7 +1268,7 @@ scenes:
       တွဲသုံးနိုင်ရင် ကိုယ်က စနစ်ရဲ့ နောက်လိုက် မဟုတ်တော့ဘဲ စနစ်ကို ကျွမ်းကျင်စွာ မောင်းနှင်သူ ဖြစ်လာပါမယ်။
       [[mark:ex-open]] အခု မှတ်စုဖိုင်ထဲက ၁၅ မိနစ် လက်တွေ့ လေ့ကျင့်ခန်းကို ဖွင့်ကြည့်ကြရအောင်ပါ။ ကိုယ်အမွေရထားတဲ့
       ပညာရေးနဲ့ ငွေကြေးဆိုင်ရာ Default Script တွေကို စစ်ဆေးဖို့ လက်တွေ့ Template လေး ထည့်ပေးလိုက်ပါမယ်။
-      [[mark:ex-type]] ဒီနေရာမှာ ခဏ Pause လုပ်ပြီး ကိုယ့်ရဲ့ ၆ လစာ အရေးပေါ်ရန်ပုံငွေ ပမာဏ၊ နောက် ၆ လအတွင်း
+      [[mark:ex-type]] ဒီနေရာမှာ ခဏ ရပ်နားပြီး ကိုယ့်ရဲ့ ၆ လစာ အရေးပေါ်ရန်ပုံငွေ ပမာဏ၊ နောက် ၆ လအတွင်း
       တည်ဆောက်မယ့် High-ROI Skill ၁ ခုနဲ့ ငွေသားချည်း မထားဘဲ ပြောင်းလဲမယ့် အစီအစဉ် ၁ ခုကို ကိုယ်တိုင်
       ချရေးကြည့်ပါ။
       [[mark:rc-end]] ပြန်ချုပ်ရရင် — စနစ်တွေရဲ့ သမိုင်းကို နားလည်သူဟာ ခေတ်နောက်ကျတဲ့ စည်းကမ်းတွေအောက်မှာ
@@ -1278,7 +1283,8 @@ scenes:
     actions:
       - { id: wb2-close, type: whiteboard.apply, at: { mark: rc-open }, open: false }
       - { id: show-s8, type: slide.show, at: { mark: rc-open }, slideId: s8-recap }
-      - { id: pt-s8-q12, type: slide.point, at: { mark: rc-q12 }, target: { x: 0.50, y: 0.42 } }
+      - { id: pt-s8-q1, type: slide.point, at: { mark: rc-q12 }, target: { x: 0.50, y: 0.32 } }
+      - { id: pt-s8-q2, type: slide.point, at: { mark: rc-q2 }, target: { x: 0.50, y: 0.52 } }
       - { id: pt-s8-q3, type: slide.point, at: { mark: rc-q3 }, target: { x: 0.50, y: 0.72 } }
       - { id: close-s8, type: slide.close, at: { mark: ex-open } }
       - { id: open-notes, type: workspace.openFile, at: { mark: ex-open }, path: notes.md }

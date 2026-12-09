@@ -190,7 +190,7 @@ lesson:
           <text x="100" y="156" class="title">နားနေရင်း ဘာကြောင့် ပိုပင်ပန်းသွားတာလဲ</text>
           <rect x="100" y="230" width="660" height="440" rx="24" fill="#2a1215" stroke="#ef4444" stroke-width="2.5"/>
           <text x="145" y="295" class="tag" fill="#f87171">PASSIVE INFINITE SCROLL</text>
-          <text x="145" y="348" class="h2" fill="#fca5a5">အနားယူတာ မဟုတ် — အာရုံကြော အလုပ်ပိုခိုင်းတာ</text>
+          <text x="145" y="348" class="h2" style="font-size:25px" fill="#fca5a5">အနားယူတာ မဟုတ် — အာရုံကြော အလုပ်ပိုခိုင်းတာ</text>
           <rect x="145" y="395" width="520" height="48" rx="12" fill="#1e293b" stroke="#475569" stroke-width="2"/>
           <rect x="151" y="401" width="160" height="36" rx="8" fill="#ef4444" class="bar-dn"/>
           <text x="145" y="498" class="body">၁၅ စက္ကန့်တစ်ခါ စိတ်ခံစားချက် ပြောင်းနေရတယ်</text>
@@ -242,10 +242,10 @@ lesson:
             <rect x="435" y="438" width="110" height="84" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
             <text x="490" y="490" text-anchor="middle" class="h2" fill="#38bdf8">Msg?</text>
           </g>
-          <text x="145" y="612" class="body">ခလုတ်နှိပ်တိုင်း အမြဲ အစာကျရင် ဗိုက်ပြည့်တာနဲ့ ရပ်တယ်</text>
-          <text x="145" y="654" class="body" fill="#fde68a">တစ်ခါတလေ ကျ၊ တစ်ခါတလေ မကျရင်တော့</text>
-          <text x="145" y="696" class="body" fill="#fde68a">မရပ်မနား ဆက်တိုက် နှိပ်နေတော့တယ်</text>
-          <text x="145" y="756" class="body" fill="#c084fc">Tristan Harris &amp; Johann Hari (Stolen Focus)</text>
+          <text x="145" y="612" class="body" style="font-size:18px">ခလုတ်နှိပ်တိုင်း အမြဲ အစာကျရင် ဗိုက်ပြည့်တာနဲ့ ရပ်တယ်</text>
+          <text x="145" y="654" class="body" style="font-size:18px" fill="#fde68a">တစ်ခါတလေ ကျ၊ တစ်ခါတလေ မကျရင်တော့</text>
+          <text x="145" y="696" class="body" style="font-size:18px" fill="#fde68a">မရပ်မနား ဆက်တိုက် နှိပ်နေတော့တယ်</text>
+          <text x="145" y="756" class="body" style="font-size:18px" fill="#c084fc">Tristan Harris &amp; Johann Hari (Stolen Focus)</text>
           <rect x="670" y="220" width="830" height="170" rx="20" fill="#111c34" stroke="#38bdf8" stroke-width="2.5"/>
           <text x="710" y="275" class="h2" fill="#38bdf8">၁။ စီးပွားရေး မော်ဒယ် (Business Model)</text>
           <text x="710" y="322" class="body">အလကားသုံးရတဲ့ app တွေမှာ ကိုယ်က customer မဟုတ်ပါဘူး</text>
@@ -341,7 +341,7 @@ lesson:
           <text x="705" y="600" text-anchor="middle" class="h2" fill="#fbbf24">BOREDOM</text>
           <text x="705" y="638" text-anchor="middle" class="body" fill="#fde68a">လွယ်လွန်း</text>
           <text x="705" y="672" text-anchor="middle" class="body" fill="#fde68a">(ပျင်းရိငြီးငွေ့)</text>
-          <text x="520" y="468" text-anchor="middle" class="h2" fill="#86efac" transform="rotate(-34 520 468)">FLOW CHANNEL</text>
+          <text x="545" y="498" text-anchor="middle" class="h2" fill="#86efac" transform="rotate(-34 545 498)">FLOW CHANNEL</text>
           <circle cx="290" cy="625" r="14" fill="#4ade80" stroke="#ffffff" stroke-width="3" class="dot"/>
           <!-- Right Explanation Panel -->
           <rect x="950" y="210" width="550" height="540" rx="22" fill="#0d281f" stroke="#22c55e" stroke-width="2.5"/>
@@ -658,7 +658,7 @@ lesson:
             <text x="1210" y="545" class="body" fill="#86efac">ရင်းနှီးမြှုပ်နှံပါ</text>
           </g>
           <rect x="95" y="715" width="1405" height="105" rx="20" fill="#111c34" stroke="#38bdf8" stroke-width="2.5"/>
-          <text x="800" y="762" text-anchor="middle" class="h2" fill="#38bdf8">“မင်းရဲ့ အာရုံစိုက်ချိန်ကို ဘယ်နေရာမှာ ပေးသလဲ ဆိုတာကပဲ မင်းရဲ့ ဘဝ ဖြစ်လာတယ်”</text>
+          <text x="800" y="762" text-anchor="middle" class="h2" fill="#38bdf8">“သင့်ရဲ့ အာရုံစိုက်ချိန်ကို ဘယ်နေရာမှာ ပေးသလဲ ဆိုတာကပဲ သင့်ရဲ့ ဘဝ ဖြစ်လာတယ်”</text>
           <text x="800" y="800" text-anchor="middle" class="body">နောက်သင်ခန်းစာ (Lesson 09): ကိုယ့်အာရုံကို ပေးအပ်သင့်တဲ့ ဆရာနဲ့ ပတ်ဝန်းကျင် ရွေးချယ်ခြင်း</text>
         </svg>
 
@@ -707,7 +707,7 @@ lesson:
         y: 292,
         width: 360,
         height: 36,
-        text: "Spike -> Crash -> Craving",
+        text: "Spike → Crash",
         fontSize: 28,
         strokeColor: "#1e1e1e",
       }
@@ -719,7 +719,7 @@ lesson:
         y: 342,
         width: 360,
         height: 36,
-        text: "Baseline အောက်ကျ (Tolerance)",
+        text: "Baseline ကျ (Tolerance)",
         fontSize: 28,
         strokeColor: "#e03131",
       }
@@ -753,7 +753,7 @@ lesson:
         y: 242,
         width: 360,
         height: 36,
-        text: "Deep Fulfillment (အားထုတ်)",
+        text: "Deep Fulfillment",
         fontSize: 28,
         strokeColor: "#2f9e44",
       }
@@ -765,7 +765,7 @@ lesson:
         y: 292,
         width: 360,
         height: 36,
-        text: "Friction -> Flow -> Peace",
+        text: "Friction → Flow",
         fontSize: 28,
         strokeColor: "#1e1e1e",
       }
@@ -777,7 +777,7 @@ lesson:
         y: 342,
         width: 360,
         height: 36,
-        text: "Baseline မြင့်တက် (Self-Respect)",
+        text: "Baseline တက် (ကျေနပ်မှု)",
         fontSize: 28,
         strokeColor: "#2f9e44",
       }
@@ -799,7 +799,7 @@ lesson:
         y: 448,
         width: 360,
         height: 38,
-        text: "Anna Lembke (Dopamine Nation)",
+        text: "Anna Lembke (Dopamine)",
         fontSize: 28,
         strokeColor: "#6741d9",
       }
@@ -811,7 +811,7 @@ lesson:
         y: 506,
         width: 360,
         height: 64,
-        text: "Pleasure ဖိရင် Pain ဘက် ပြန်ထောင်",
+        text: "Pleasure ဖိ → Pain ပြန်ထောင်",
         fontSize: 28,
         strokeColor: "#1e1e1e",
       }
@@ -833,7 +833,7 @@ lesson:
         y: 448,
         width: 360,
         height: 38,
-        text: "Pain-First = Sustainable Joy",
+        text: "Pain-First = Real Joy",
         fontSize: 28,
         strokeColor: "#1971c2",
       }
@@ -923,7 +923,7 @@ lesson:
         y: 452,
         width: 710,
         height: 36,
-        text: "ဂ) ဖုန်းကို ဧည့်ခန်းမှာ အားသွင်း + ၂၀ မိနစ် Active Rest ထားမယ်",
+        text: "ဂ) ဧည့်ခန်းအားသွင်း + ၂၀ မိနစ် Active Rest",
         fontSize: 28,
         strokeColor: "#2f9e44",
       }
@@ -944,7 +944,7 @@ lesson:
         y: 545,
         width: 810,
         height: 40,
-        text: "Friction Flip + High-Quality Leisure = စိတ်အားမကုန်ဘဲ နိုင်!",
+        text: "Friction Flip + Active Rest = စိတ်အားမကုန်!",
         fontSize: 28,
         strokeColor: "#1971c2",
       }
@@ -982,7 +982,7 @@ scenes:
       [[mark:h-rest]] အဖြေက ရှင်းပါတယ်။ Passive Infinite Scroll ဆိုတာ အနားယူတာ မဟုတ်ပါဘူး။ ဆယ့်ငါးစက္ကန့်တစ်ခါ
       ရယ်စရာ၊ ဒေါသထွက်စရာ၊ မနာလိုစရာ၊ ဝမ်းနည်းစရာ ဗီဒီယိုတွေ ဆက်တိုက် ပြောင်းကြည့်နေရတဲ့အခါ ခန္ဓာကိုယ်က
       လဲလျောင်းနေပေမဲ့ ဦးနှောက်နဲ့ အာရုံကြောစနစ်က မာရသွန် ပြေးနေရသလို အလုပ်ပိုလုပ်နေရတာပါ။
-      [[mark:h-promise]] အရေးအကြီးဆုံး အချက်က ဒါဟာ ခင်ဗျား စိတ်ဓာတ်ပျော့ညံ့လို့ မဟုတ်ပါဘူး။
+      [[mark:h-promise]] အရေးအကြီးဆုံး အချက်က ဒါဟာ သင် စိတ်ဓာတ်ပျော့ညံ့လို့ မဟုတ်ပါဘူး။
       ကမ္ဘာ့အတော်ဆုံး စိတ်ပညာရှင်တွေနဲ့ အင်ဂျင်နီယာတွေ စုပေါင်းတည်ဆောက်ထားတဲ့ စနစ်ကြီးကို ကျွန်တော်တို့
       အကာအကွယ်မဲ့ ရင်ဆိုင်နေရလို့ပါ။ ဒီနေ့ အဲဒီစနစ်ရဲ့ အတွင်းပိုင်း လျှို့ဝှက်ချက်ကို ဖော်ထုတ်ပြီး
       ကိုယ့်အာရုံနဲ့ စစ်မှန်တဲ့ ပျော်ရွှင်မှုကို ပြန်သိမ်းပိုက်နည်း အဆင့်ဆင့် သင်ယူသွားကြပါမယ်။
@@ -1009,14 +1009,15 @@ scenes:
     chapter: Attention Economy နှင့် အိတ်ကပ်ထဲက စလော့စက်
     narration: >-
       [[mark:ae-open]] အခု Attention Economy ဆိုတဲ့ စီးပွားရေးစနစ်ရဲ့ သိပ္ပံနောက်ခံကို ကြည့်ကြရအောင်ပါ။
-      Google ရဲ့ ကျင့်ဝတ်ဒီဇိုင်နာဟောင်း Tristan Harris နဲ့ Stolen Focus စာအုပ်ရေးသူ Johann Hari တို့
-      ထောက်ပြထားတဲ့ အခြေခံအမှန်တရား တစ်ခု ရှိပါတယ်။
+      ၁၉၇၁ ခုနှစ်ကတည်းက နိုဘယ်ဆုရှင် Herbert Simon က သတင်းအချက်အလက် ပေါများလာလေ လူသားရဲ့ အာရုံစိုက်မှု
+      ရှားပါးလာလေ ဖြစ်မယ်လို့ သတိပေးခဲ့ပါတယ်။ Google ရဲ့ ကျင့်ဝတ်ဒီဇိုင်နာဟောင်း Tristan Harris နဲ့ Stolen Focus
+      စာအုပ်ရေးသူ Johann Hari တို့ ထောက်ပြထားတဲ့ အခြေခံအမှန်တရား တစ်ခု ရှိပါတယ်။
       [[mark:ae-business]] အလကားသုံးခွင့် ရနေတဲ့ ဆိုရှယ်မီဒီယာ app တွေမှာ ကျွန်တော်တို့ဟာ ဖောက်သည် မဟုတ်ပါဘူး။
       ကျွန်တော်တို့ရဲ့ အာရုံစိုက်ချိန်ကို ကြော်ငြာရှင်တွေဆီ ရောင်းစားနေတဲ့ ရောင်းကုန်ပစ္စည်း ဖြစ်နေတာပါ။
-      ခင်ဗျား ဖုန်းမျက်နှာပြင်ပေါ်မှာ တစ်မိနစ် ပိုကြာလေ၊ သူတို့ ဝင်ငွေ ပိုတက်လေ ဖြစ်တဲ့အတွက် ခင်ဗျား
+      သင် ဖုန်းမျက်နှာပြင်ပေါ်မှာ တစ်မိနစ် ပိုကြာလေ၊ သူတို့ ဝင်ငွေ ပိုတက်လေ ဖြစ်တဲ့အတွက် သင်
       ဖုန်းချလို့ မရအောင် ဒီဇိုင်းဆွဲထားကြပါတယ်။
       [[mark:ae-skinner]] အဲဒီအတွက် သူတို့ သုံးတဲ့ အဓိက စိတ်ပညာ လက်နက်က ၁၉၅၀ ပြည့်နှစ်တွေတုန်းက
-      ဟားဗတ် စိတ်ပညာရှင် B.F. Skinner ရှာဖွေတွေ့ရှိခဲ့တဲ့ Variable Ratio Reinforcement ပါ။ စမ်းသပ်ခန်းထဲမှာ
+      ဟားဗတ် စိတ်ပညာရှင် B F Skinner ရှာဖွေတွေ့ရှိခဲ့တဲ့ Variable Ratio Reinforcement ပါ။ စမ်းသပ်ခန်းထဲမှာ
       ခိုတစ်ကောင်ကို ခလုတ်နှိပ်တိုင်း အစာ အမြဲကျအောင် လုပ်ထားရင် ဗိုက်ပြည့်တာနဲ့ ရပ်သွားပါတယ်။ ဒါပေမဲ့
       တစ်ခါတလေ အစာကျ၊ တစ်ခါတလေ မကျအောင် မခန့်မှန်းနိုင်တဲ့ စနစ် ပြောင်းလိုက်တဲ့အခါ အဲဒီခိုဟာ မရပ်မနား
       စွဲစွဲလမ်းလမ်း ဆက်တိုက် နှိပ်နေတော့တာကို Skinner တွေ့ခဲ့ပါတယ်။
@@ -1056,7 +1057,7 @@ scenes:
           at: { mark: ae-skinner },
           target: { x: 0.23, y: 0.54 },
         }
-      - { id: pt-s2a-feed, type: slide.point, at: { mark: ae-feed }, target: { x: 0.68, y: 0.68 } }
+      - { id: pt-s2a-feed, type: slide.point, at: { mark: ae-feed }, target: { x: 0.68, y: 0.56 } }
       - { id: show-s2b, type: slide.show, at: { mark: ae-cost }, slideId: s2-stolen-focus }
       - { id: pt-s2b-cost, type: slide.point, at: { mark: ae-cost }, target: { x: 0.27, y: 0.50 } }
       - {
@@ -1134,7 +1135,7 @@ scenes:
           type: whiteboard.apply,
           at: { mark: dp-deep },
           upsertIds: [b1-arr, b1-deep, b1-deep-h, b1-deep-1, b1-deep-2],
-          drawMs: 1400,
+          drawMs: 1800,
         }
       - {
           id: wb1-bot2,
@@ -1165,15 +1166,17 @@ scenes:
       စိုးရိမ်ပူပန်မှု ဇုန်ထဲ ရောက်သွားပါတယ်။ ပြောင်းပြန်အနေနဲ့ ကိုယ့်ကျွမ်းကျင်မှုထက် အလုပ်က အရမ်း
       လွယ်နေရင် ညာဘက်အောက်က Boredom — ပျင်းရိငြီးငွေ့မှု ဇုန်ထဲ ရောက်သွားပါတယ်။
       [[mark:fl-channel]] ဒါပေမဲ့ ကိုယ့်ကျွမ်းကျင်မှုနဲ့ ကိုက်ညီပြီး နည်းနည်းလေး ပိုခက်တဲ့ အလယ်က
-      အစိမ်းရောင် လမ်းကြောင်းထဲ ရောက်သွားတဲ့အခါ Flow State ဝင်လာပါတယ်။ ရှင်းလင်းတဲ့ ပန်းတိုင်ရှိမယ်၊
+      အစိမ်းရောင် လမ်းကြောင်းထဲ ရောက်သွားတဲ့အခါ Flow State ဝင်လာပါတယ်။ [[mark:fl-keys]] ရှင်းလင်းတဲ့ ပန်းတိုင်ရှိမယ်၊
       ချက်ချင်း တုံ့ပြန်ချက် ရမယ်၊ အာရုံအပြည့် နစ်မြုပ်သွားတဲ့အခါ အချိန်ကုန်မှန်းမသိ၊ စိုးရိမ်စိတ်တွေ
       ပျောက်ပြီး ပြီးသွားချိန်မှာ စိတ်ခွန်အား ပိုပြည့်ဝလာပါတယ်။
       [[mark:fl-hedonia]] ဒါကို ရှေးဂရိအတွေးအခေါ်ပညာရှင် Aristotle က လွန်ခဲ့တဲ့ နှစ်ပေါင်း နှစ်ထောင်ကျော်ကတည်းက
       နှစ်မျိုး ခွဲပြခဲ့ပါတယ်။ ပထမက Hedonia ပါ — ခဏတာ ခံစားမှုနဲ့ စိတ်ဖိစီးမှုကို ထုံဆေးထိုးသလို ခဏဖုံးထားတဲ့
       ပျော်ရွှင်မှုမျိုးပါ။ အချိုရည် သောက်သလိုပဲ ခဏချိုပေမဲ့ ရေပိုငတ်စေပါတယ်။
       [[mark:fl-eudaimonia]] ဒုတိယကတော့ Eudaimonia ပါ — ကိုယ့်စွမ်းရည် ကြီးထွားခြင်း၊ အဓိပ္ပာယ်ရှိစွာ
-      ဖန်တီးခြင်းနဲ့ လူသားချင်း စစ်မှန်စွာ အကျိုးပြုခြင်းကနေ ရလာတဲ့ ပြည့်ဝကျေနပ်မှုပါ။ အာဟာရရှိတဲ့
-      အစားအစာလိုပဲ ရေရှည်မှာ ကိုယ့်ကိုယ်ကိုယ် လေးစားမှုနဲ့ ငြိမ်းချမ်းမှုကို တည်ဆောက်ပေးပါတယ်။
+      ဖန်တီးခြင်းနဲ့ လူသားချင်း စစ်မှန်စွာ အကျိုးပြုခြင်းကနေ ရလာတဲ့ ပြည့်ဝကျေနပ်မှုပါ။ [[mark:fl-val]] ဒီနေရာမှာ
+      Like နဲ့ ချီးမွမ်းမှုတွေနောက် လိုက်တဲ့ External Validation ကိုလည်း သတိထားရပါမယ် — Ryan Holiday နဲ့
+      Viktor Frankl ထောက်ပြသလို ပြင်ပအသိအမှတ်ပြုမှုက စိတ်မလုံခြုံမှုကို ခဏပဲ ဖုံးပေးနိုင်ပြီး၊ အတွင်းက
+      အဓိပ္ပာယ်ရှိတဲ့ ကြီးထွားမှုကသာ ရေရှည် ငြိမ်းချမ်းမှုကို ပေးနိုင်တာပါ။
     sources:
       - {
           title: "Mihaly Csikszentmihalyi — Flow: The Psychology of Optimal Experience",
@@ -1197,8 +1200,9 @@ scenes:
           id: pt-s4a-chan,
           type: slide.point,
           at: { mark: fl-channel },
-          target: { x: 0.76, y: 0.52 },
+          target: { x: 0.33, y: 0.52 },
         }
+      - { id: pt-s4a-keys, type: slide.point, at: { mark: fl-keys }, target: { x: 0.76, y: 0.52 } }
       - { id: show-s4b, type: slide.show, at: { mark: fl-hedonia }, slideId: s4-hedonia-eudaimonia }
       - {
           id: pt-s4b-hed,
@@ -1227,7 +1231,7 @@ scenes:
       ၁,၂၇၇ နာရီခွဲ ရှိပါတယ်။ တစ်နေ့ ၂၄ နာရီနဲ့ စားလိုက်ရင် ၂၄ နာရီအပြည့် ၅၃ ရက်ကျော် — ဒါမှမဟုတ်
       တစ်နေ့ ၈ နာရီ ရုံးတက်ရက် ၁၆၀ ရက်နဲ့ ညီမျှပါတယ်။ တစ်နှစ်မှာ နှစ်လနီးပါးဟာ မနေ့က ဘာကြည့်ခဲ့မှန်းတောင်
       မမှတ်မိတဲ့ feed တွေထဲမှာ အငွေ့ပျံ ပျောက်ဆုံးနေတာပါ။
-      [[mark:au-shift]] ဒီနေရာမှာ သတင်းကောင်းတစ်ခု ရှိပါတယ်။ ခင်ဗျား ဖုန်းကို လုံးဝ ဖြတ်ပစ်စရာ
+      [[mark:au-shift]] ဒီနေရာမှာ သတင်းကောင်းတစ်ခု ရှိပါတယ်။ သင် ဖုန်းကို လုံးဝ ဖြတ်ပစ်စရာ
       မလိုပါဘူး။ အဲဒီ ၃ နာရီခွဲထဲကနေ တစ်နေ့ မိနစ် ၉၀ — တစ်နာရီခွဲလောက်ကိုပဲ ပြန်သိမ်းပိုက်ပြီး
       အရည်အသွေးမြင့် လှုပ်ရှားမှု သုံးခုထဲ ပြန်ခွဲဝေကြည့်ပါ။ တစ်နှစ်မှာ ၅၄၇ နာရီ ပြန်ရလာပါမယ်။
       [[mark:au-three]] ပထမ မိနစ် ၃၀ ကို ကိုယ့် Career နဲ့ Deep Craft ထဲ ထည့်ပါ — တစ်နှစ်မှာ ၁၈၂ နာရီ
@@ -1270,12 +1274,12 @@ scenes:
       ဘာလုပ်ရမှန်း မသိဘဲ ဟာလာဟင်းလင်း ဖြစ်နေတဲ့အခါ ဦးနှောက်က ပျင်းရိမှုကို မခံနိုင်ဘဲ ဆယ်မိနစ်အတွင်း
       ဖုန်းဆီပဲ အလိုလို ပြန်ရောက်သွားပါတယ်။
       [[mark:dm-declutter]] ဒီထောင်ချောက် သုံးခုလုံးကို ကျော်လွှားဖို့ ဂျော့ခ်ျတောင်း တက္ကသိုလ် ပါမောက္ခ
-      Cal Newport ရဲ့ Digital Minimalism လက်တွေ့ စနစ် ၄ ချက်ကို သုံးပါမယ်။ ပထမ — 30-Day Digital Declutter ပါ။
+      Cal Newport ရဲ့ Digital Minimalism လက်တွေ့ စနစ် ၄ ချက်ကို သုံးပါမယ်။ ပထမ — ရက် ၃၀ Digital Declutter ပါ။
       အလုပ်အတွက် မရှိမဖြစ် မဟုတ်တဲ့ app တွေကို ရက် ၃၀ ခဏ ရပ်ထားပြီး၊ ကိုယ့်တန်ဖိုးနဲ့ တကယ် ကိုက်ညီတဲ့
       app တွေကိုပဲ ဘယ်အချိန်၊ ဘယ်လို သုံးမယ် ဆိုတဲ့ စည်းကမ်းနဲ့ ပြန်ထည့်ပါ။
       [[mark:dm-notif-room]] ဒုတိယ — Notification Architecture ပါ။ လူသားမဟုတ်တဲ့ app တွေရဲ့ Like၊
       Promo၊ သတင်းနဲ့ ဗီဒီယို alert အားလုံးကို ပိတ်ပစ်ပါ။ ဖုန်းက ကိုယ့်ကို ခေါ်နေတာ မဟုတ်ဘဲ ကိုယ်သတ်မှတ်ထားတဲ့
-      အချိန်မှ စုစစ်ပါ။ တတိယ — Phone-Out-of-Bedroom နဲ့ Friction Flip ပါ။ ငါးထောင်တန် နှိုးစက်တစ်လုံး ဝယ်ပြီး
+      အချိန်မှ စုစစ်ပါ။ [[mark:dm-room]] တတိယ — Phone-Out-of-Bedroom နဲ့ Friction Flip ပါ။ ငါးထောင်တန် နှိုးစက်တစ်လုံး ဝယ်ပြီး
       ဖုန်းကို အိပ်ခန်းထဲ မယူဘဲ ဧည့်ခန်းမှာ အားသွင်းထားပါ။ Feed တွေကို Log out လုပ်ပြီး စာအုပ်ကို
       ခေါင်းအုံးဘေးမှာ တင်ထားပါ။
       [[mark:dm-leisure]] စတုတ္ထနဲ့ အရေးအကြီးဆုံးကတော့ High-Quality Leisure First ပါ။ ဖုန်းမဖြတ်ခင်
@@ -1300,11 +1304,12 @@ scenes:
           target: { x: 0.27, y: 0.39 },
         }
       - {
-          id: pt-s6b-r23,
+          id: pt-s6b-r2,
           type: slide.point,
           at: { mark: dm-notif-room },
-          target: { x: 0.27, y: 0.74 },
+          target: { x: 0.73, y: 0.39 },
         }
+      - { id: pt-s6b-r3, type: slide.point, at: { mark: dm-room }, target: { x: 0.27, y: 0.74 } }
       - { id: pt-s6b-r4, type: slide.point, at: { mark: dm-leisure }, target: { x: 0.73, y: 0.74 } }
 
   - id: worked-quiz
@@ -1371,17 +1376,17 @@ scenes:
       ပထမ — အိတ်ကပ်ထဲက စလော့စက်ကို မြင်အောင် ကြည့်ပါ။ Infinite Scroll ဟာ အနားယူစရာ မဟုတ်ဘဲ
       ကိုယ့်အာရုံကို ဝယ်ယူနေတဲ့ စီးပွားရေးစနစ် ဖြစ်ပါတယ်။
       [[mark:rc-pillars]] ဒုတိယ — Cheap Dopamine ကို လျှော့ပြီး ဦးနှောက်ရဲ့ Pleasure-Pain ချိန်ခွင်လျှာ
-      Baseline ပြန်တက်လာအောင် အချိန်ပေး ပြန်ညှိပါ။ တတိယ — Notification ပိတ်ပြီး အိပ်ခန်းထဲ ဖုန်းမယူတဲ့
-      Friction Flip နဲ့ ပတ်ဝန်းကျင်ကို ပြင်ပါ။ စတုတ္ထ — ပြန်ရလာတဲ့ တစ်နေ့ မိနစ် ၉၀ ကို Flow နဲ့
+      Baseline ပြန်တက်လာအောင် အချိန်ပေး ပြန်ညှိပါ။ [[mark:rc-p3]] တတိယ — Notification ပိတ်ပြီး အိပ်ခန်းထဲ ဖုန်းမယူတဲ့
+      Friction Flip နဲ့ ပတ်ဝန်းကျင်ကို ပြင်ပါ။ [[mark:rc-p4]] စတုတ္ထ — ပြန်ရလာတဲ့ တစ်နေ့ မိနစ် ၉၀ ကို Flow နဲ့
       Eudaimonia ဖြစ်စေမယ့် ကျွမ်းကျင်မှု၊ ကျန်းမာရေးနဲ့ စစ်မှန်တဲ့ ဆက်ဆံရေးထဲ ရင်းနှီးမြှုပ်နှံပါ။
       [[mark:ex-open]] အခု မှတ်စုဖိုင်ထဲက ၁၅ မိနစ် လက်တွေ့ လေ့ကျင့်ခန်းကို ဖွင့်ကြည့်ပါ။ ဒီနေရာမှာ
-      ခဏ pause လုပ်ပြီး ကိုယ့်ဖုန်း Screen Time ကို တကယ် ဖွင့်စစ်ကြည့်ပါ။ တစ်နေ့ ပျမ်းမျှ နာရီကို
+      ခဏ ရပ်ပြီး ကိုယ့်ဖုန်း Screen Time ကို တကယ် ဖွင့်စစ်ကြည့်ပါ။ တစ်နေ့ ပျမ်းမျှ နာရီကို
       ၃၆၅ နဲ့ မြှောက်ပြီး ၁ နှစ်မှာ ဘယ်နှစ်ရက် ပျောက်နေလဲ ကိုယ်တိုင် တွက်ကြည့်ပါ။
       [[mark:ex-type]] ကျွန်တော် အခု မှတ်စုထဲမှာ ကိုယ်ပိုင် Attention Redesign အစီအစဉ် ပုံစံလေး
       ရိုက်ထည့်ပေးလိုက်ပါမယ်။ လူသားမဟုတ်တဲ့ app သုံးခုရဲ့ notification ကို အခုချက်ချင်း ပိတ်ပါ။
       ဖုန်းအားသွင်းမယ့် နေရာအသစ်နဲ့ ဒီတစ်ပတ် လုပ်မယ့် High-Quality Leisure နှစ်ခုကို တိတိကျကျ ဖြည့်ချပါ။
-      [[mark:rc-takeaway]] နောက်ဆုံး မှတ်သွားရမယ့် စကားတစ်ခွန်းက — မင်းရဲ့ အာရုံစိုက်ချိန်ကို
-      ဘယ်နေရာမှာ ပေးအပ်သလဲ ဆိုတာကပဲ နောက်ဆုံးမှာ မင်းရဲ့ ဘဝ ဖြစ်လာတာပါ။
+      [[mark:rc-takeaway]] နောက်ဆုံး မှတ်သွားရမယ့် စကားတစ်ခွန်းက — သင့်ရဲ့ အာရုံစိုက်ချိန်ကို
+      ဘယ်နေရာမှာ ပေးအပ်သလဲ ဆိုတာကပဲ နောက်ဆုံးမှာ သင့်ရဲ့ ဘဝ ဖြစ်လာတာပါ။
       [[mark:rc-bridge]] အခု ကိုယ့်အာရုံကို ကိုယ်ပြန်ပိုင်ဆိုင်ဖို့ နည်းလမ်းတွေ သိပြီဆိုတော့၊
       နောက်သင်ခန်းစာ ၉ မှာ အဲဒီ အဖိုးတန်လှတဲ့ ကိုယ့်အာရုံနဲ့ အချိန်ကို ဘယ်လို ဆရာသမားတွေနဲ့
       ဘယ်လို ပတ်ဝန်းကျင်ထဲမှာ ရင်းနှီးမြှုပ်နှံ ရွေးချယ်သင့်သလဲ ဆိုတာ ဆက်လေ့လာသွားကြပါမယ်။
@@ -1394,8 +1399,10 @@ scenes:
     actions:
       - { id: wb2-close, type: whiteboard.apply, at: { mark: rc-open }, open: false }
       - { id: show-s8, type: slide.show, at: { mark: rc-open }, slideId: s8-recap }
-      - { id: pt-s8-12, type: slide.point, at: { mark: rc-open }, target: { x: 0.25, y: 0.50 } }
-      - { id: pt-s8-34, type: slide.point, at: { mark: rc-pillars }, target: { x: 0.75, y: 0.50 } }
+      - { id: pt-s8-1, type: slide.point, at: { mark: rc-open }, target: { x: 0.16, y: 0.50 } }
+      - { id: pt-s8-2, type: slide.point, at: { mark: rc-pillars }, target: { x: 0.39, y: 0.50 } }
+      - { id: pt-s8-3, type: slide.point, at: { mark: rc-p3 }, target: { x: 0.61, y: 0.50 } }
+      - { id: pt-s8-4, type: slide.point, at: { mark: rc-p4 }, target: { x: 0.84, y: 0.50 } }
       - { id: close-s8, type: slide.close, at: { mark: ex-open } }
       - { id: open-notes, type: workspace.openFile, at: { mark: ex-open }, path: notes.md }
       - id: sel-ex

@@ -189,7 +189,7 @@ lesson:
           <line x1="170" y1="740" x2="1480" y2="740" stroke="#475569" stroke-width="3.5"/>
           <line x1="170" y1="740" x2="170" y2="230" stroke="#475569" stroke-width="3.5"/>
           <text x="1475" y="790" text-anchor="end" class="h2" fill="#94a3b8">တကယ့် ကျွမ်းကျင်မှု (Real Competence) →</text>
-          <text x="152" y="252" text-anchor="end" class="h2" fill="#94a3b8">Confidence</text>
+          <text x="170" y="212" text-anchor="middle" class="h2" fill="#94a3b8">Confidence</text>
           <path d="M180 725 C 250 670, 295 280, 395 280 C 495 280, 565 655, 730 655 C 930 655, 1140 430, 1430 355" fill="none" stroke="#38bdf8" stroke-width="7" stroke-linecap="round" class="curve" pathLength="1"/>
           <circle cx="395" cy="280" r="18" fill="#ef4444" class="dot"/>
           <rect x="435" y="220" width="445" height="118" rx="18" fill="#2a1215" stroke="#ef4444" stroke-width="2.5"/>
@@ -206,7 +206,7 @@ lesson:
           <circle cx="1415" cy="358" r="16" fill="#22c55e"/>
           <rect x="1020" y="215" width="465" height="118" rx="18" fill="#0d281f" stroke="#22c55e" stroke-width="2.5"/>
           <text x="1048" y="259" class="h2" fill="#4ade80">4. Plateau of Sustainability</text>
-          <text x="1048" y="297" class="body">တကယ့် စွမ်းရည်နဲ့ ကိုက်ညီတဲ့ တည်ငြိမ် ယုံကြည်မှု</text>
+          <text x="1048" y="297" class="body" style="font-size:19px">တကယ့် စွမ်းရည်နဲ့ ကိုက်ညီတဲ့ တည်ငြိမ် ယုံကြည်မှု</text>
         </svg>
 
     # Slide 2A: 1999 Cornell Experiment (Kruger & Dunning)
@@ -228,7 +228,7 @@ lesson:
           <text x="100" y="88" class="tag" fill="#38bdf8">ORIGIN &amp; SCIENCE · CORNELL UNIVERSITY (1999)</text>
           <text x="100" y="148" class="title">Kruger &amp; Dunning စမ်းသပ်ချက် — ဘာကြောင့် အမှန်ကို မမြင်တာလဲ</text>
           <rect x="100" y="210" width="760" height="470" rx="22" fill="#111c34" stroke="#38bdf8" stroke-width="2.5"/>
-          <text x="140" y="264" class="h2" fill="#38bdf8">အောက်ဆုံး ၂၅% အဖွဲ့၏ ရလဒ် (Logic, Grammar, Humor)</text>
+          <text x="140" y="264" class="h2" style="font-size:25px" fill="#38bdf8">အောက်ဆုံး ၂၅% အဖွဲ့၏ ရလဒ် (Logic, Grammar, Humor)</text>
           <line x1="170" y1="590" x2="790" y2="590" stroke="#475569" stroke-width="3"/>
           <rect x="240" y="518" width="160" height="72" rx="10" fill="#ef4444" class="bar"/>
           <text x="320" y="500" text-anchor="middle" class="num" fill="#f87171">12th</text>
@@ -403,9 +403,9 @@ lesson:
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
           <style>
             .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
             .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
-            .big{font:800 36px "Noto Sans Myanmar",system-ui,sans-serif}
+            .big{font:800 26px "Noto Sans Myanmar",system-ui,sans-serif}
             @keyframes fadeIn{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:translateX(0)}}
             .a{animation:fadeIn .55s ease-out both}.b{animation:fadeIn .55s .25s ease-out both}
             @media (prefers-reduced-motion:reduce){*{animation:none!important}}
@@ -438,7 +438,7 @@ lesson:
             <text x="900" y="648" class="body" fill="#7dd3fc">“Slow is smooth, and smooth is fast”</text>
           </g>
           <rect x="100" y="745" width="1400" height="90" rx="18" fill="#111c34" stroke="#38bdf8" stroke-width="2"/>
-          <text x="800" y="800" text-anchor="middle" class="h2" fill="#7dd3fc">ဖြတ်လမ်းက ပထမ ၂ ပတ်မှာ မြန်သလို ထင်ရပေမဲ့ ၃ လကြာရင် အဆင့်ဆင့် သင်သူက အပြတ်အသတ် ကျော်တက်သွားတယ်</text>
+          <text x="800" y="800" text-anchor="middle" class="h2" style="font-size:24px" fill="#7dd3fc">ဖြတ်လမ်းက ပထမ ၂ ပတ်မှာ မြန်သလို ထင်ရပေမဲ့ ၃ လကြာရင် အဆင့်ဆင့် သင်သူက အပြတ်အသတ် ကျော်တက်သွားတယ်</text>
         </svg>
 
     # Slide 5A: Navigating the Valley of Despair
@@ -460,7 +460,7 @@ lesson:
           <text x="100" y="148" class="title">ကိုယ့်ကိုယ်ကိုယ် “ငါ တော်တော် ညံ့ပါလား” ခံစားရခြင်းက တိုးတက်မှု အစစ်ပါ</text>
           <rect x="100" y="215" width="1400" height="175" rx="22" fill="#2b1b0e" stroke="#f59e0b" stroke-width="3" class="g"/>
           <text x="145" y="272" class="h2" fill="#fbbf24">ဘာကြောင့် Valley of Despair က ကောင်းတဲ့ လက္ခဏာလဲ?</text>
-          <text x="145" y="320" class="body" fill="#f8fafc">မင်းရဲ့ အရည်အချင်း ကျသွားတာ မဟုတ်ဘူး — မင်းရဲ့ “အရည်အသွေး တိုင်းတာတဲ့ မျက်လုံး (Taste &amp; Radar)” အဆင့်မြင့်သွားတာ!</text>
+          <text x="145" y="320" class="body" fill="#f8fafc">သင့်ရဲ့ အရည်အချင်း ကျသွားတာ မဟုတ်ဘူး — သင့်ရဲ့ “အရည်အသွေး တိုင်းတာတဲ့ မျက်လုံး (Taste &amp; Radar)” အဆင့်မြင့်သွားတာ!</text>
           <text x="145" y="362" class="body" fill="#fde68a">အရင်က မမြင်ခဲ့တဲ့ ကိုယ့်ဟာကွက်တွေကို အခု မြင်လာနိုင်ပြီဆိုတာ Stage 1 ကနေ Stage 2 ကို Level Up ဖြစ်သွားတာပါ</text>
           <rect x="100" y="435" width="440" height="365" rx="22" fill="#111c34" stroke="#38bdf8" stroke-width="2.5"/>
           <text x="135" y="492" class="tag" fill="#38bdf8">SURVIVAL RULE 1</text>
@@ -658,16 +658,16 @@ lesson:
         y: 158,
         width: 830,
         height: 46,
-        text: "Blindspot Discovery Loop (မျက်ကွယ် ရှာဖွေစက်ဝိုင်း)",
+        text: "Blindspot Discovery Loop",
         fontSize: 36,
         strokeColor: "#1e1e1e",
       }
     - {
         id: b1-uu,
         kind: rectangle,
-        x: 265,
+        x: 260,
         y: 235,
-        width: 235,
+        width: 245,
         height: 125,
         rounded: true,
         strokeColor: "#e03131",
@@ -678,11 +678,11 @@ lesson:
         id: b1-uu-t,
         kind: text,
         align: center,
-        x: 270,
+        x: 263,
         y: 252,
-        width: 225,
+        width: 239,
         height: 36,
-        text: "Unknown Unknowns",
+        text: "Blind Unknowns",
         fontSize: 28,
         strokeColor: "#e03131",
       }
@@ -956,7 +956,7 @@ lesson:
         y: 452,
         width: 705,
         height: 36,
-        text: "ဂ) Roadmap စစ်ပြီး SQL နဲ့ Stats အခြေခံ A/B ပြန်ဖြည့်မယ်",
+        text: "ဂ) Roadmap စစ်ပြီး SQL/Stats အခြေခံ ပြန်ဖြည့်မယ်",
         fontSize: 28,
         strokeColor: "#2f9e44",
       }
@@ -998,12 +998,12 @@ scenes:
   - id: hook
     chapter: ၂ နာရီ Crash Course ထောင်ချောက်နဲ့ Dunning-Kruger
     narration: >-
-      [[mark:h-open]] မင်္ဂလာပါ ခင်ဗျာ။ ပြီးခဲ့တဲ့ Lesson 1 မှာ Feynman Technique နဲ့ ကိုယ်သိထားတဲ့
-      အကြောင်းအရာထဲက ဟာကွက်တွေကို ဘယ်လို ရှာမလဲ လေ့လာခဲ့ကြပါတယ်။ ဒီနေ့ Lesson 2 မှာတော့ အဲဒီထက်
+      [[mark:h-open]] မင်္ဂလာပါ ခင်ဗျာ။ ပြီးခဲ့တဲ့ သင်ခန်းစာ ၁ မှာ Feynman Technique နဲ့ ကိုယ်သိထားတဲ့
+      အကြောင်းအရာထဲက ဟာကွက်တွေကို ဘယ်လို ရှာမလဲ လေ့လာခဲ့ကြပါတယ်။ ဒီနေ့ သင်ခန်းစာ ၂ မှာတော့ အဲဒီထက်
       ပိုနက်ရှိုင်းပြီး လူတိုင်းလိုလို ကြုံဖူးတဲ့ ထောင်ချောက်တစ်ခု အကြောင်း ပြောကြရအောင်ပါ။
       [[mark:h-sun]] ရန်ကုန်က လူငယ် developer ကိုမင်းသူ အကြောင်း စဉ်းစားကြည့်ပါ။ တနင်္ဂနွေ ညမှာ
       သူက YouTube ပေါ်က ၂ နာရီစာ React နဲ့ AI Agent Crash Course ဗီဒီယိုတစ်ခုကို ကြည့်ပြီး
-      အတိုင်းအတာ လိုက်ရိုက်ကြည့်လိုက်တယ်။ ခဏလေးအတွင်း သူ့စက်ထဲမှာ Chat UI လှလှလေး အလုပ်လုပ်လာတော့
+      ဗီဒီယိုအတိုင်း တစ်လုံးမကျန် လိုက်ရိုက်ကြည့်လိုက်တယ်။ ခဏလေးအတွင်း သူ့စက်ထဲမှာ Chat UI လှလှလေး အလုပ်လုပ်လာတော့
       သူ့ယုံကြည်မှုက ၉၅ ရာခိုင်နှုန်းအထိ ထိုးတက်သွားတယ်။
       [[mark:h-mon]] ဒါပေမဲ့ တနင်္လာနေ့ မနက် တကယ့် Client project ကို ကိုင်လိုက်တဲ့အခါ အားလုံး
       ပြောင်းပြန် ဖြစ်ကုန်ပါတယ်။ User ၅၀ ပြိုင်သုံးတော့ API Rate Limit နဲ့ Timeout တွေ တက်လာတယ်၊
@@ -1043,8 +1043,8 @@ scenes:
       Cornell တက္ကသိုလ်က စိတ်ပညာရှင် David Dunning နဲ့ Justin Kruger တို့က ကျောင်းသားတွေကို ယုတ္တိဗေဒ
       Logic၊ အင်္ဂလိပ်သဒ္ဒါ Grammar နဲ့ ဟာသဉာဏ် စမ်းသပ်ချက်တွေ ဖြေခိုင်းပြီး သိပ္ပံနည်းကျ တွေ့ရှိခဲ့တာပါ။
       [[mark:sc-bar]] ရလဒ်က အရမ်း အံ့သြစရာ ကောင်းပါတယ်။ စာမေးပွဲမှာ အောက်ဆုံး ၂၅ ရာခိုင်နှုန်းထဲ ကျပြီး
-      ပျမ်းမျှ ၁၂ ရာခိုင်နှုန်း အဆင့်ပဲ ရခဲ့တဲ့ ကျောင်းသားတွေက သူတို့ကိုယ်သူတို့ ၆၂ ရာခိုင်နှုန်း
-      အထက်လောက် တော်မယ်လို့ ခန့်မှန်းခဲ့ကြပါတယ်။
+      လူ ၁၀၀ မှာ ၁၂ ယောက်ထက်ပဲ သာတဲ့ 12th percentile အဆင့် ရခဲ့တဲ့ ကျောင်းသားတွေက သူတို့ကိုယ်သူတို့
+      လူ ၆၂ ယောက်ထက် ပိုတော်တဲ့ 62nd percentile လောက် တော်မယ်လို့ ခန့်မှန်းခဲ့ကြပါတယ်။
       [[mark:sc-dual]] ဘာကြောင့် ဒီလောက်အထိ ကွာဟသွားတာလဲ။ Kruger နဲ့ Dunning က Dual Burden of
       Incompetence ခေါ်တဲ့ နှစ်ထပ် ဝန်ထုပ်ဝန်ပိုးလို့ ရှင်းပြပါတယ်။ အလုပ်တစ်ခုကို မှန်အောင် လုပ်ဖို့
       လိုအပ်တဲ့ ကျွမ်းကျင်မှုနဲ့၊ ကိုယ်မှားနေမှန်း သိမြင်နိုင်ဖို့ လိုအပ်တဲ့ ကျွမ်းကျင်မှုက အတူတူပဲ
@@ -1058,11 +1058,11 @@ scenes:
       ဆိုတာပဲလို့ ပြောခဲ့သလို၊ နောက်ပိုင်း Johari Window နဲ့ Donald Rumsfeld တို့က ဒီဇယားကို
       လူသိများအောင် ချပြခဲ့ကြပါတယ်။
       [[mark:q4-top]] ပထမ အကွက်က Known Knowns ပါ။ ကိုယ်တတ်နေမှန်း ကိုယ်တိုင်သိပြီး နေ့စဉ် ကျွမ်းကျင်စွာ
-      သုံးနေတဲ့ Excel၊ HTML အခြေခံလို စွမ်းရည်တွေပါ။ ဒုတိယ အကွက်က Known Unknowns ပါ။ ငါ SQL Indexing
+      သုံးနေတဲ့ Excel၊ HTML အခြေခံလို စွမ်းရည်တွေပါ။ [[mark:q4-q2]] ဒုတိယ အကွက်က Known Unknowns ပါ။ ငါ SQL Indexing
       မတတ်သေးဘူး၊ System Design မတတ်သေးဘူးလို့ ကိုယ်မသိမှန်း သိနေတဲ့ အရာတွေပါ။ ဒါတွေက စာရင်းလုပ်ပြီး
       စနစ်တကျ သင်ယူလို့ ရပါတယ်။
       [[mark:q4-bot]] တတိယ အကွက်က Unknown Knowns ပါ။ အတွေ့အကြုံအရ အလိုလို တတ်နေပြီး သတိမထားမိတဲ့
-      Tacit Skills တွေ ဖြစ်ပြီး တခြားသူကို ပြန်သင်ပေးမှ ပေါ်လာတတ်ပါတယ်။ စတုတ္ထ အကွက်ဖြစ်တဲ့ Unknown
+      Tacit Skills တွေ ဖြစ်ပြီး တခြားသူကို ပြန်သင်ပေးမှ ပေါ်လာတတ်ပါတယ်။ [[mark:q4-q4]] စတုတ္ထ အကွက်ဖြစ်တဲ့ Unknown
       Unknowns ကတော့ အရေးအကြီးဆုံးပါ။ ကိုယ်မသိသေးမှန်းတောင် လုံးဝ မရိပ်မိတဲ့ မျက်ကွယ်နေရာတွေ
       ဖြစ်ပြီး အန္တရာယ်အကြီးဆုံး ဖြစ်သလို ရှာတွေ့လိုက်ရင် အခွင့်အလမ်းလည်း အကြီးဆုံး ဖြစ်ပါတယ်။
       [[mark:st-open]] ဒီအကွက် ၄ ကွက်ကို အချိန်နဲ့ တွဲကြည့်လိုက်ရင် Noel Burch နဲ့ Gordon Training
@@ -1089,8 +1089,10 @@ scenes:
       - { id: pt-s2a-dual, type: slide.point, at: { mark: sc-dual }, target: { x: 0.75, y: 0.36 } }
       - { id: pt-s2a-top, type: slide.point, at: { mark: sc-top }, target: { x: 0.75, y: 0.64 } }
       - { id: show-s2b, type: slide.show, at: { mark: q4-open }, slideId: s2-quadrants }
-      - { id: pt-s2b-top, type: slide.point, at: { mark: q4-top }, target: { x: 0.72, y: 0.38 } }
-      - { id: pt-s2b-bot, type: slide.point, at: { mark: q4-bot }, target: { x: 0.72, y: 0.76 } }
+      - { id: pt-s2b-q1, type: slide.point, at: { mark: q4-top }, target: { x: 0.27, y: 0.38 } }
+      - { id: pt-s2b-q2, type: slide.point, at: { mark: q4-q2 }, target: { x: 0.72, y: 0.38 } }
+      - { id: pt-s2b-q3, type: slide.point, at: { mark: q4-bot }, target: { x: 0.27, y: 0.76 } }
+      - { id: pt-s2b-q4, type: slide.point, at: { mark: q4-q4 }, target: { x: 0.72, y: 0.76 } }
       - { id: show-s2c, type: slide.show, at: { mark: st-open }, slideId: s2-competence }
       - { id: pt-s2c-2, type: slide.point, at: { mark: st-234 }, target: { x: 0.39, y: 0.52 } }
 
@@ -1113,18 +1115,18 @@ scenes:
       သုံးခုကို သုံးပါ။ ပထမ — နယ်ပယ်တစ်ခုရဲ့ Roadmap ဒါမှမဟုတ် တက္ကသိုလ် Syllabus အပြည့်အစုံကို
       အပေါ်စီးက ဖတ်ပါ။ ဒုတိယ — ကိုယ့်ထက် အတွေ့အကြုံရှိတဲ့ Mentor ဒါမှမဟုတ် Senior ကို ကျွန်တော်
       ဘာတွေ လွတ်နေလဲလို့ မေးပါ။ တတိယ — Tutorial ကြည့်နေရုံနဲ့ မရပ်ဘဲ လက်တွေ့ Project အသေးတစ်ခု
-      ကိုယ်တိုင် ဆောက်စမ်းပါ။ လက်တွေ့က မင်းရဲ့ မျက်ကွယ်ကို ချက်ချင်း ဖော်ထုတ်ပေးပါလိမ့်မယ်။
+      ကိုယ်တိုင် ဆောက်စမ်းပါ။ လက်တွေ့က သင့်ရဲ့ မျက်ကွယ်ကို ချက်ချင်း ဖော်ထုတ်ပေးပါလိမ့်မယ်။
       [[mark:wb1-m2]] နောက်တစ်ဆင့် အဝါကနေ အစိမ်းကို ကူးဖို့ကတော့ ညာဘက်အောက်က Sequence A to B to C
       နည်းလမ်းပါ။ ပေါ်လာတဲ့ Known Unknowns တွေကို တွေ့ကရာ မသင်ဘဲ အခြေခံ A၊ အလယ်အလတ် B၊ အဆင့်မြင့် C
       အစဉ်လိုက် စီပါ။ C မှာ ထစ်နေရင် B နဲ့ A ကို ပြန်စစ်ပါ။
-      [[mark:wb1-feyn]] ပြီးရင် Lesson 1 မှာ သင်ခဲ့တဲ့ Feynman Technique နဲ့ ကိုယ်တတ်ပြီ ထင်တဲ့အရာကို
+      [[mark:wb1-feyn]] ပြီးရင် သင်ခန်းစာ ၁ မှာ သင်ခဲ့တဲ့ Feynman Technique နဲ့ ကိုယ်တတ်ပြီ ထင်တဲ့အရာကို
       စကားလုံး ရိုးရိုးလေးနဲ့ ပြန်ရှင်းကြည့်ပါ။ ရှင်းမပြနိုင်တဲ့ နေရာတိုင်းက နောက်ထပ် ဖြည့်ရမယ့်
       အခြေခံ ဟာကွက်တွေ ဖြစ်ပါတယ်။ ဒီစက်ဝိုင်းအတိုင်း ပတ်နေသရွေ့ ဘယ်နယ်ပယ်ကိုမဆို ကျွမ်းကျင်အောင်
       တည်ဆောက်နိုင်ပါတယ်။
     sources:
       - {
-          title: "Anders Ericsson & Robert Pool — Peak: Secrets from the New Science of Expertise",
-          url: "https://www.harpercollins.com/products/peak-anders-ericssonrobert-pool",
+          title: "Luft & Ingham (1955) — The Johari Window & Epistemic Blindspots",
+          url: "https://en.wikipedia.org/wiki/Johari_window",
         }
     actions:
       - { id: close-s2c, type: slide.close, at: { mark: wb1-open } }
@@ -1197,19 +1199,19 @@ scenes:
       [[mark:cmp-open]] ဒီအချက်ကို ပိုမြင်သာအောင် လူနှစ်ယောက်ရဲ့ တူညီတဲ့ ၁၂ ပတ် ခရီးကို ကိန်းဂဏန်းနဲ့
       နှိုင်းယှဉ်ကြည့်ရအောင်ပါ။ နှစ်ယောက်လုံးရဲ့ ပန်းတိုင်က AI Agent ပါတဲ့ Web App တစ်ခုကို
       Production အထိ တည်ဆောက်နိုင်ဖို့ ဖြစ်ပါတယ်။
-      [[mark:cmp-a]] ဘယ်ဘက်က Learner A က Week 1 ကတည်းက AI Agent Tutorial ၅ ခုကို တန်း Copy-Paste
-      လုပ်ပြီး ခုန်တက်လိုက်တယ်။ ပထမ ၂ ပတ်မှာ သူ အရမ်းမြန်နေသလို ခံစားရတယ်။ ဒါပေမဲ့ Week 3 ကနေ
-      Week 12 အထိ အခြေခံ Async နဲ့ HTTP နားမလည်လို့ Error တိုင်းကို AI မှာ ရမ်းကူးဖြေရင်း
+      [[mark:cmp-a]] ဘယ်ဘက်က Learner A က အပတ် ၁ ကတည်းက AI Agent Tutorial ၅ ခုကို တန်း Copy-Paste
+      လုပ်ပြီး ခုန်တက်လိုက်တယ်။ ပထမ ၂ ပတ်မှာ သူ အရမ်းမြန်နေသလို ခံစားရတယ်။ ဒါပေမဲ့ အပတ် ၃ ကနေ
+      အပတ် ၁၂ အထိ အခြေခံ Async နဲ့ HTTP နားမလည်လို့ Error တိုင်းကို AI မှာ ရမ်းကူးဖြေရင်း
       အချိန် ၈၀ ရာခိုင်နှုန်း ကုန်သွားပြီး ၁၂ ပတ်ပြည့်တော့ Live App တစ်ခုမှ မထွက်လာပါဘူး။
       [[mark:cmp-b]] ညာဘက်က Learner B ကတော့ ပထမ ၄ ပတ်ကို Level A ဖြစ်တဲ့ JS Core၊ HTTP နဲ့ Async ကို
-      အပိုင် ကျက်မှတ်လေ့ကျင့်တယ်။ Week 5 ကနေ 8 အထိ Level B ဖြစ်တဲ့ REST API၊ Auth နဲ့ Error
+      အပိုင် နားလည်အောင် လေ့ကျင့်တည်ဆောက်တယ်။ အပတ် ၅ ကနေ ၈ အထိ Level B ဖြစ်တဲ့ REST API၊ Auth နဲ့ Error
       Handling ကို တည်ဆောက်တယ်။ နောက်ဆုံး ၄ ပတ်ရောက်မှ Level C AI Agents ကို ကိုင်လိုက်တော့
       Debug လုပ်နှုန်း ၄ ဆ ပိုမြန်ပြီး ၁၂ ပတ်အတွင်း တကယ် အလုပ်လုပ်တဲ့ Live Production App ၂ ခု
       ထွက်လာပါတယ်။ နှေးနှေးနဲ့ မှန်မှန် သွားခြင်းက တကယ်တော့ အမြန်ဆုံး လမ်းကြောင်းပါ။
     sources:
       - {
-          title: "Anders Ericsson & Robert Pool — Peak (Houghton Mifflin Harcourt)",
-          url: "https://www.harpercollins.com/products/peak-anders-ericssonrobert-pool",
+          title: "Benjamin Bloom — Mastery Learning & Lev Vygotsky — Zone of Proximal Development",
+          url: "https://en.wikipedia.org/wiki/Mastery_learning",
         }
     actions:
       - { id: wb1-close, type: whiteboard.apply, at: { mark: seq-open }, open: false }
@@ -1233,7 +1235,7 @@ scenes:
       Unknown Unknowns တွေကို မြင်လာပြီး Valley of Despair ထဲ ရောက်တဲ့အခါ လူတိုင်းလိုလို ငါ
       တော်တော် ညံ့ပါလား၊ ငါ ဒါနဲ့ မကိုက်ဘူး ထင်တယ်လို့ ခံစားရတတ်ပါတယ်။
       [[mark:val-why]] ဒီနေရာမှာ အရေးကြီးတဲ့ အမှန်တရားတစ်ခုကို သတိရပါ။ ကိုယ့်ကိုယ်ကိုယ် ညံ့နေမှန်း
-      ခံစားလာရတာက မင်းရဲ့ အရည်အချင်း ကျဆင်းသွားလို့ မဟုတ်ပါဘူး။ မင်းရဲ့ အရည်အသွေး တိုင်းတာနိုင်တဲ့
+      ခံစားလာရတာက သင့်ရဲ့ အရည်အချင်း ကျဆင်းသွားလို့ မဟုတ်ပါဘူး။ သင့်ရဲ့ အရည်အသွေး တိုင်းတာနိုင်တဲ့
       မျက်လုံးနဲ့ Radar အဆင့်မြင့်သွားလို့ပါ။ အရင်က မမြင်ခဲ့တဲ့ ဟာကွက်တွေကို အခု မြင်လာနိုင်ပြီ
       ဆိုတာ Stage 1 ကနေ Stage 2 ကို တကယ် Level Up ဖြစ်သွားတဲ့ သက်သေပါ။
       [[mark:val-rules]] ဒီ Valley ကို မထွက်ပြေးဘဲ ဖြတ်ကျော်ဖို့ နည်းလမ်း ၃ ခု ရှိပါတယ်။ ပထမ —
@@ -1263,7 +1265,7 @@ scenes:
     actions:
       - { id: show-s5a, type: slide.show, at: { mark: val-open }, slideId: s5-valley }
       - { id: pt-s5a-why, type: slide.point, at: { mark: val-why }, target: { x: 0.50, y: 0.34 } }
-      - { id: pt-s5a-r12, type: slide.point, at: { mark: val-rules }, target: { x: 0.35, y: 0.68 } }
+      - { id: pt-s5a-r12, type: slide.point, at: { mark: val-rules }, target: { x: 0.20, y: 0.68 } }
       - { id: pt-s5a-r3, type: slide.point, at: { mark: val-log }, target: { x: 0.80, y: 0.68 } }
       - { id: show-s5b, type: slide.show, at: { mark: ag-open }, slideId: s5-modes }
       - {
@@ -1372,7 +1374,7 @@ scenes:
       [[mark:rc-34]] တတိယ — Sequential Mastery အတိုင်း Level A၊ B၊ C အစဉ်လိုက် တည်ဆောက်ပြီး C မှာ
       ထစ်တိုင်း A နဲ့ B ကို ပြန်ဖြည့်ပါ။ စတုတ္ထ — Valley of Despair ထဲ ရောက်ချိန်မှာ မထွက်ပြေးဘဲ
       Scientist Mode နဲ့ Confident Humility ကို မွေးမြူပါ။
-      [[mark:ex-open]] အခု ကျွန်တော်တို့ရဲ့ မှတ်စု notes.md ကို ဖွင့်ပြီး ဒီနေ့ရဲ့ ၁၅ မိနစ် လက်တွေ့
+      [[mark:ex-open]] အခု ကျွန်တော်တို့ရဲ့ မှတ်စုဖိုင်ကို ဖွင့်ပြီး ဒီနေ့ရဲ့ ၁၅ မိနစ် လက်တွေ့
       လေ့ကျင့်ခန်းဖြစ်တဲ့ Prerequisite and Blindspot Audit ကို ကြည့်ကြည့်ပါ။
       [[mark:ex-type]] မှတ်စုအောက်ဆုံးမှာ ကိုယ်တိုင် ဖြည့်စွက်နိုင်မယ့် Template လေးကို ကျွန်တော်
       အခု ရိုက်ထည့်ပေးလိုက်ပါပြီ။ ဗီဒီယိုကို ခဏ Pause လုပ်ပြီး ကိုယ်လက်ရှိ သင်ချင်နေတဲ့ အဆင့်မြင့်
@@ -1382,7 +1384,7 @@ scenes:
       [[mark:rc-end]] တစ်ကြောင်းတည်း မှတ်ထားရမယ့် စကားကတော့ — အသိပညာရဲ့ အကြီးဆုံး ရန်သူက မသိခြင်း
       မဟုတ်ဘဲ၊ သိပြီလို့ ထင်ယောင်ထင်မှား ဖြစ်ခြင်းပါ။ မသိသေးတာကို ရဲရဲဝံ့ဝံ့ မြင်အောင် ကြည့်နိုင်ခြင်းက
       စစ်မှန်တဲ့ ဉာဏ်ပညာရဲ့ အစဖြစ်ပါတယ်။
-      [[mark:rc-next]] နောက် Lesson 3 မှာတော့ အခု ရှာတွေ့ထားတဲ့ အဆင့်ဆင့် လမ်းကြောင်းပေါ်မှာ
+      [[mark:rc-next]] နောက် သင်ခန်းစာ ၃ မှာတော့ အခု ရှာတွေ့ထားတဲ့ အဆင့်ဆင့် လမ်းကြောင်းပေါ်မှာ
       နာရီ ၁၀,၀၀၀ စည်းမျဉ်း၊ Deliberate Practice နဲ့ နေ့စဉ် အလေ့အကျင့်တွေကို ဘယ်လို စနစ်တကျ
       တည်ဆောက်မလဲ ဆက်လက် လေ့လာသွားကြပါမယ်။ ကျေးဇူးအများကြီး တင်ပါတယ် ခင်ဗျာ။
     sources:
@@ -1393,7 +1395,7 @@ scenes:
     actions:
       - { id: wb2-close, type: whiteboard.apply, at: { mark: rc-open }, open: false }
       - { id: show-s8, type: slide.show, at: { mark: rc-open }, slideId: s8-recap }
-      - { id: pt-s8-34, type: slide.point, at: { mark: rc-34 }, target: { x: 0.72, y: 0.42 } }
+      - { id: pt-s8-34, type: slide.point, at: { mark: rc-34 }, target: { x: 0.61, y: 0.42 } }
       - { id: close-s8, type: slide.close, at: { mark: ex-open } }
       - { id: open-notes, type: workspace.openFile, at: { mark: ex-open }, path: notes.md }
       - id: sel-ex

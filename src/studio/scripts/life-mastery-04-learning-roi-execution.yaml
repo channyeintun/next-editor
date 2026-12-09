@@ -129,7 +129,7 @@ lesson:
             .bg{fill:#0b1120}.title{font:700 46px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
             .h2{font:700 30px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
             .body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .num{font:800 42px "Noto Sans Myanmar",system-ui,sans-serif}
+            .num{font:800 29px "Noto Sans Myanmar",system-ui,sans-serif}
             .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
             @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
             @keyframes pulse{0%,100%{opacity:.85}50%{opacity:1}}
@@ -202,7 +202,7 @@ lesson:
             <text x="1170" y="632" text-anchor="middle" class="body" fill="#86efac">၁၀ ကြိမ် လက်တွေ့ Ship လုပ်သူက အဆပေါင်းများစွာ သာသွား</text>
           </g>
           <rect x="100" y="735" width="1400" height="105" rx="18" fill="#111c34" stroke="#38bdf8" stroke-width="2"/>
-          <text x="800" y="798" text-anchor="middle" class="h2" fill="#bae6fd">လက်တွေ့ အသုံးမချတဲ့ အသိပညာဟာ ရင်းနှီးမြှုပ်နှံမှု မဟုတ်ဘူး — ဖျော်ဖြေရေး (Entertainment) ပဲ ဖြစ်တယ်</text>
+          <text x="800" y="798" text-anchor="middle" class="h2" style="font-size:26px" fill="#bae6fd">လက်တွေ့ အသုံးမချတဲ့ အသိပညာဟာ ရင်းနှီးမြှုပ်နှံမှု မဟုတ်ဘူး — ဖျော်ဖြေရေး (Entertainment) ပဲ ဖြစ်တယ်</text>
         </svg>
 
     # Slide 2A: Origin & Science — Lindy Effect & Knowledge Half-Life
@@ -228,12 +228,12 @@ lesson:
           <line x1="160" y1="740" x2="160" y2="235" stroke="#475569" stroke-width="3.5"/>
           <text x="1450" y="790" text-anchor="end" class="body" fill="#94a3b8">အချိန် (Years Ahead: 1 → 5 → 10 → 20 နှစ်) →</text>
           <text x="145" y="255" text-anchor="end" class="body" fill="#94a3b8">တန်ဖိုး</text>
-          <path d="M180 390 C 480 375, 920 330, 1430 265" fill="none" stroke="#22c55e" stroke-width="7" stroke-linecap="round" class="dl" pathLength="1"/>
+          <path d="M180 430 C 480 415, 920 392, 1430 375" fill="none" stroke="#22c55e" stroke-width="7" stroke-linecap="round" class="dl" pathLength="1"/>
           <path d="M180 330 C 320 370, 460 615, 720 695 C 980 725, 1220 730, 1430 732" fill="none" stroke="#ef4444" stroke-width="6" stroke-dasharray="14 10" class="dl2" pathLength="1"/>
-          <rect x="760" y="210" width="700" height="148" rx="18" fill="#0d281f" stroke="#22c55e" stroke-width="2.5"/>
-          <text x="795" y="258" class="h2" fill="#4ade80">Lindy / Durable Skills (သက်တမ်းရှည် အခြေခံ)</text>
-          <text x="795" y="302" class="body">Logic · စာရေးသားမှု · သင်္ချာ · စီးပွားရေး · စိတ်ပညာ · Systems</text>
-          <text x="795" y="338" class="body" fill="#86efac">နှစ် ၁၀၀ ကြာ ရှင်သန်လာတဲ့ ပညာက နောက် နှစ် ၁၀၀ လည်း ရှင်သန်မယ်</text>
+          <rect x="760" y="195" width="700" height="145" rx="18" fill="#0d281f" stroke="#22c55e" stroke-width="2.5"/>
+          <text x="795" y="242" class="h2" fill="#4ade80">Lindy / Durable Skills (သက်တမ်းရှည် အခြေခံ)</text>
+          <text x="795" y="284" class="body">Logic · စာရေးသားမှု · သင်္ချာ · စီးပွားရေး · စိတ်ပညာ · Systems</text>
+          <text x="795" y="320" class="body" fill="#86efac">နှစ် ၁၀၀ ကြာ ရှင်သန်လာတဲ့ ပညာက နောက် နှစ် ၁၀၀ လည်း ရှင်သန်မယ်</text>
           <rect x="730" y="510" width="730" height="158" rx="18" fill="#2a1215" stroke="#ef4444" stroke-width="2.5"/>
           <text x="765" y="558" class="h2" fill="#f87171">Perishable Skills (သက်တမ်းတို Hype &amp; Tools)</text>
           <text x="765" y="602" class="body">၁၈ လ – ၂ နှစ်တစ်ခါ ပြောင်းတဲ့ JS Framework၊ AI Prompt Trick များ</text>
@@ -337,7 +337,7 @@ lesson:
           <rect x="870" y="495" width="406" height="32" rx="8" fill="#22c55e" class="bar"/>
           <rect x="870" y="568" width="590" height="130" rx="14" fill="#1e293b" stroke="#22c55e" stroke-width="1.5"/>
           <text x="900" y="614" class="num" fill="#4ade80">6 လအကြာ ရလဒ်: 3 Live Assets</text>
-          <text x="900" y="658" class="body" fill="#86efac">တကယ့် User Feedback · Public Case Study · Interview ခေါ်မှု</text>
+          <text x="900" y="658" class="body" fill="#86efac">User Feedback · Case Study · Interview ခေါ်မှု</text>
           <rect x="100" y="768" width="1400" height="82" rx="16" fill="#111c34" stroke="#38bdf8" stroke-width="2"/>
           <text x="800" y="818" text-anchor="middle" class="h2" fill="#bae6fd">Rule of Thumb: ၁ နာရီ သင်တိုင်း အနည်းဆုံး ၂ နာရီ ကိုယ်တိုင် ဖန်တီးထုတ်လုပ်ပါ (1:2 Ratio)</text>
         </svg>
@@ -370,7 +370,7 @@ lesson:
           <text x="512" y="635" text-anchor="middle" class="h2" fill="#4ade80">မြန်မာ ဈေးကွက်</text>
           <text x="512" y="670" text-anchor="middle" class="body" fill="#86efac">Top 25%</text>
           <circle cx="512" cy="485" r="48" fill="#f59e0b" fill-opacity=".9"/>
-          <text x="512" y="494" text-anchor="middle" class="h2" fill="#0b1120">1.5%</text>
+          <text x="512" y="494" text-anchor="middle" class="h2" fill="#0b1120">~1.6%</text>
           <rect x="830" y="235" width="670" height="220" rx="20" fill="#2a1215" stroke="#ef4444" stroke-width="2.5"/>
           <text x="870" y="290" class="tag" fill="#f87171">HARD PATH · SINGLE SKILL TOP 1%</text>
           <text x="870" y="340" class="h2" fill="#fca5a5">နယ်ပယ် ၁ ခုတည်း ကမ္ဘာ့အတော်ဆုံးဖြစ်ဖို့</text>
@@ -378,7 +378,7 @@ lesson:
           <text x="870" y="428" class="body" fill="#fca5a5">လူ ၁၀၀ မှာ ၉၉ ယောက် မအောင်မြင်နိုင်ဘူး။</text>
           <rect x="830" y="490" width="670" height="285" rx="20" fill="#0d281f" stroke="#22c55e" stroke-width="3"/>
           <text x="870" y="545" class="tag" fill="#4ade80">SMART PATH · SKILL STACKING</text>
-          <text x="870" y="595" class="h2" fill="#86efac">Top 25% × Top 25% × Top 25% = Top 1.5%</text>
+          <text x="870" y="595" class="h2" fill="#86efac">Top 25% × Top 25% × Top 25% ≈ Top 1.6%</text>
           <text x="870" y="648" class="body">ဥပမာ: Data ခွဲခြမ်းတတ် + စီးပွားရေး စာရေးကောင်း +</text>
           <text x="870" y="688" class="body">ပြည်တွင်း လုပ်ငန်းသဘာဝ နားလည်သူ</text>
           <text x="870" y="738" class="body" fill="#fde68a">ပြိုင်ဘက် မရှိသလောက် ရှားပါးတဲ့ Career Capital ဖြစ်လာ!</text>
@@ -476,7 +476,7 @@ lesson:
           <rect x="130" y="545" width="540" height="190" rx="20" fill="#2b1b0e" stroke="#f59e0b" stroke-width="3"/>
           <text x="170" y="600" class="tag" fill="#fbbf24">STEP 4 · REAL FEEDBACK &amp; COMPOUND</text>
           <text x="170" y="650" class="h2">တကယ့် ဝေဖန်ချက်နဲ့ အဆင့်မြှင့်</text>
-          <text x="170" y="697" class="body">တစ်ပတ်လည်တိုင်း ကျွမ်းကျင်မှု + ဂုဏ်သတင်း နှစ်ဆတက်</text>
+          <text x="170" y="697" class="body" style="font-size:19px">တစ်ပတ်လည်တိုင်း ကျွမ်းကျင်မှု + ဂုဏ်သတင်း နှစ်ဆတက်</text>
           <line x1="680" y1="325" x2="920" y2="325" stroke="#38bdf8" stroke-width="6" class="flow"/>
           <line x1="1200" y1="430" x2="1200" y2="535" stroke="#22c55e" stroke-width="6" class="flow"/>
           <line x1="920" y1="640" x2="680" y2="640" stroke="#a78bfa" stroke-width="6" class="flow"/>
@@ -548,20 +548,20 @@ lesson:
           <g class="m1">
             <rect x="90" y="215" width="330" height="445" rx="20" fill="#0f213a" stroke="#38bdf8" stroke-width="2.5"/>
             <text x="255" y="272" text-anchor="middle" class="tag" fill="#38bdf8">LESSON 01</text>
-            <text x="255" y="324" text-anchor="middle" class="h2">Feynman &amp; Depth</text>
+            <text x="255" y="324" text-anchor="middle" class="h2">Feynman &amp; Recall</text>
             <text x="255" y="395" text-anchor="middle" class="body">ရိုးရှင်းစွာ ပြန်ရှင်းပြ</text>
-            <text x="255" y="438" text-anchor="middle" class="body">First Principles</text>
+            <text x="255" y="438" text-anchor="middle" class="body">Active Recall + AI</text>
             <text x="255" y="535" text-anchor="middle" class="body" fill="#7dd3fc">အပေါ်ယံ မဟုတ်ဘဲ</text>
             <text x="255" y="572" text-anchor="middle" class="body" fill="#7dd3fc">တကယ် နားလည်စေ</text>
           </g>
           <g class="m2">
             <rect x="453" y="215" width="330" height="445" rx="20" fill="#1e1b4b" stroke="#a78bfa" stroke-width="2.5"/>
             <text x="618" y="272" text-anchor="middle" class="tag" fill="#c084fc">LESSON 02</text>
-            <text x="618" y="324" text-anchor="middle" class="h2">Brain &amp; Memory</text>
-            <text x="618" y="395" text-anchor="middle" class="body">Active Recall</text>
-            <text x="618" y="438" text-anchor="middle" class="body">Spaced Repetition</text>
-            <text x="618" y="535" text-anchor="middle" class="body" fill="#ddd6fe">ဦးနှောက်ထဲမှာ</text>
-            <text x="618" y="572" text-anchor="middle" class="body" fill="#ddd6fe">ရေရှည် စွဲမြဲစေ</text>
+            <text x="618" y="324" text-anchor="middle" class="h2">Knowns &amp; Sequence</text>
+            <text x="618" y="395" text-anchor="middle" class="body">Unknown Unknowns</text>
+            <text x="618" y="438" text-anchor="middle" class="body">A → B → C Mastery</text>
+            <text x="618" y="535" text-anchor="middle" class="body" fill="#ddd6fe">မျက်ကွယ် ရှာဖွေပြီး</text>
+            <text x="618" y="572" text-anchor="middle" class="body" fill="#ddd6fe">အဆင့်ဆင့် တည်ဆောက်</text>
           </g>
           <g class="m3">
             <rect x="816" y="215" width="330" height="445" rx="20" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2.5"/>
@@ -756,7 +756,7 @@ lesson:
         y: 452,
         width: 710,
         height: 36,
-        text: "ဂ) Lindy အခြေခံ ၁ ခု + Project ၁ ခုကို ရက် ၃၀ အတွင်း Ship မယ်",
+        text: "ဂ) Lindy ၁ ခု + Project ၁ ခု ရက် ၃၀ အတွင်း Ship မယ်",
         fontSize: 28,
         strokeColor: "#2f9e44",
       }
@@ -777,7 +777,7 @@ lesson:
         y: 542,
         width: 810,
         height: 40,
-        text: "Lindy + Just-in-Time Shipping + Proof-of-Work = အမြင့်ဆုံး ROI!",
+        text: "Lindy + Just-in-Time + Proof = အမြင့်ဆုံး ROI!",
         fontSize: 28,
         strokeColor: "#1971c2",
       }
@@ -798,9 +798,9 @@ scenes:
   - id: hook
     chapter: Certificate စုသူ vs Project တည်ဆောက်သူ
     narration: >-
-      [[mark:h-open]] မင်္ဂလာပါ ခင်ဗျာ။ ဒီနေ့က ကျွန်တော်တို့ Module 1 ရဲ့ နောက်ဆုံးနဲ့ အရေးအကြီးဆုံး သင်ခန်းစာ
+      [[mark:h-open]] မင်္ဂလာပါ ခင်ဗျာ။ ဒီနေ့က ကျွန်တော်တို့ Module ၁ ရဲ့ နောက်ဆုံးနဲ့ အရေးအကြီးဆုံး သင်ခန်းစာ
       ဖြစ်တဲ့ Learning ROI နှင့် လက်တွေ့အသုံးချခြင်း အကြောင်း ဖြစ်ပါတယ်။ ပြီးခဲ့တဲ့ သင်ခန်းစာတွေမှာ နက်နက်နဲနဲ
-      နားလည်နည်း၊ မှတ်ဉာဏ် ထိန်းနည်းနဲ့ နေ့စဉ် အလေ့အကျင့် တည်ဆောက်နည်းတွေကို သင်ခဲ့ပြီးပါပြီ။
+      နားလည်နည်း၊ မသိသေးတာတွေကို ရှာဖွေပြီး အဆင့်ဆင့် သင်ယူနည်းနဲ့ နေ့စဉ် အလေ့အကျင့် တည်ဆောက်နည်းတွေကို သင်ခဲ့ပြီးပါပြီ။
       [[mark:h-aung]] ဒါပေမဲ့ အရေးကြီးဆုံး မေးခွန်းတစ်ခု ကျန်နေပါသေးတယ်။ ရန်ကုန်က လူငယ် နှစ်ယောက်ရဲ့
       ၁၈ လတာ ခရီးကို ယှဉ်ကြည့်ရအောင်ပါ။ ပထမ တစ်ယောက်ဖြစ်တဲ့ ကိုအောင်က သင်ယူချင်စိတ် အရမ်းပြင်းထန်ပါတယ်။
       ခေတ်စားသမျှ Framework အသစ်၊ AI tool အသစ်၊ Online course အသစ် ထွက်တိုင်း ဝယ်ကြည့်ပြီး ၁၈ လအတွင်း
@@ -841,7 +841,7 @@ scenes:
       [[mark:os-open]] ဒီတော့ ပထမဆုံး မေးခွန်းဖြစ်တဲ့ ဘာကို ရွေးသင်ရင် အချိန်ရဲ့ အကျိုးအမြတ် ROI
       အမြင့်ဆုံး ဖြစ်မလဲ ဆိုတာကို သိပ္ပံနဲ့ ဘောဂဗေဒ အမြင် သုံးခုနဲ့ အခြေခံကနေ ကြည့်ကြရအောင်ပါ။
       [[mark:os-lindy]] ပထမ အမြင်က စာရေးဆရာနဲ့ Risk ပညာရှင် Nassim Nicholas Taleb ရဲ့ Antifragile စာအုပ်ထဲက
-      Lindy Effect ဖြစ်ပါတယ်။ Lindy Effect အရ ပျက်စီးလွယ်တဲ့ သက်ရှိမဟုတ်တဲ့ အတွေးအခေါ်နဲ့ အသိပညာတွေမှာ
+      Lindy Effect ဖြစ်ပါတယ်။ Lindy Effect အရ သက်ရှိမဟုတ်ဘဲ အိုမင်းပျက်စီးမှု မရှိတဲ့ Non-perishable အတွေးအခေါ်နဲ့ အသိပညာတွေမှာ
       နှစ်ပေါင်းများစွာ တည်တံ့လာခဲ့တဲ့ အရာတစ်ခုဟာ နောက်နှစ်ပေါင်းများစွာလည်း ဆက်တည်တံ့နေဦးမှာ ဖြစ်ပါတယ်။
       [[mark:os-durable]] ဥပမာ — Logic ခေါ် ယုတ္တိဗေဒ၊ ရှင်းလင်းစွာ စာရေးသားမှု၊ သင်္ချာ၊ စီးပွားရေး အခြေခံ၊
       လူ့စိတ်ပညာနဲ့ Systems Thinking တွေဟာ နှစ်ရာပေါင်းများစွာ ရှင်သန်လာတဲ့ Durable Skills တွေပါ။ ဒီနေ့
@@ -851,9 +851,9 @@ scenes:
       ဗားရှင်းအသစ် ထွက်ပြီး ဟောင်းသွားတတ်ပါတယ်။ သက်တမ်းတို ပညာကို ကြိုစုထားတာဟာ ရေခဲတုံးကို
       နေပူထဲ ဝယ်စုထားသလိုပဲ ဖြစ်ပါတယ်။
       [[mark:os-naval]] ဒုတိယ အမြင်က နာမည်ကျော် ရင်းနှီးမြှုပ်နှံသူ Naval Ravikant ရဲ့ Leverage လေးမျိုးနဲ့
-      Specific Knowledge ဖြစ်ပါတယ်။ ကိုယ့်ကြိုးစားမှု တစ်နာရီကို အဆရာထောင်ချီ ပွားပေးနိုင်တဲ့ မောင်းတံ
-      Leverage လေးမျိုး ရှိပါတယ်။ အရင်ခေတ်က Labor ခေါ် လူအင်အားနဲ့ Capital ခေါ် အရင်းအနှီးက သူများ
-      ခွင့်ပြုချက် လိုတဲ့ Permissioned Leverage တွေပါ။
+      Specific Knowledge ဖြစ်ပါတယ်။ Specific Knowledge ဆိုတာ သင်တန်းတက်ရုံနဲ့ အစားထိုးလို့ မရဘဲ ကိုယ့်သဘာဝ
+      စိတ်ဝင်စားမှုနဲ့ လက်တွေ့အတွေ့အကြုံ ပေါင်းစပ်ရာက ရလာတဲ့ ပညာပါ။ အဲဒီပညာကို အဆရာထောင်ချီ ပွားပေးနိုင်တဲ့
+      Leverage လေးမျိုး ရှိပြီး Labor နဲ့ Capital က သူများ ခွင့်ပြုချက် လိုတဲ့ Permissioned Leverage တွေပါ။
       [[mark:os-perm]] ဒီနေ့ခေတ်ရဲ့ အကြီးမားဆုံး အခွင့်အရေးကတော့ Code နဲ့ Media ဖြစ်ပါတယ်။ Software
       တစ်ခု ရေးထားတာ၊ ဒါမှမဟုတ် တန်ဖိုးရှိတဲ့ ဆောင်းပါးနဲ့ ဗီဒီယို တစ်ခု ဖန်တီးထားတာဟာ ဘယ်သူ့
       ခွင့်ပြုချက်မှ မလိုတဲ့ Permissionless Leverage တွေပါ။ ကိုယ်အိပ်နေချိန်မှာတောင် လူသိန်းချီအတွက်
@@ -868,8 +868,16 @@ scenes:
           url: "https://www.penguinrandomhouse.com/books/176227/antifragile-by-nassim-nicholas-taleb/",
         }
       - {
+          title: "Samuel Arbesman — The Half-Life of Facts",
+          url: "https://en.wikipedia.org/wiki/Half-life_of_knowledge",
+        }
+      - {
           title: "Eric Jorgenson — The Almanack of Naval Ravikant",
           url: "https://www.navalmanack.com/",
+        }
+      - {
+          title: "Cal Newport — So Good They Can't Ignore You (Career Capital)",
+          url: "https://calnewport.com/books/so-good/",
         }
     actions:
       - { id: show-s2a, type: slide.show, at: { mark: os-open }, slideId: s2-lindy }
@@ -881,7 +889,8 @@ scenes:
         }
       - { id: pt-s2a-per, type: slide.point, at: { mark: os-perish }, target: { x: 0.68, y: 0.65 } }
       - { id: show-s2b, type: slide.show, at: { mark: os-naval }, slideId: s2-naval-newport }
-      - { id: pt-s2b-perm, type: slide.point, at: { mark: os-perm }, target: { x: 0.30, y: 0.50 } }
+      - { id: pt-s2b-spec, type: slide.point, at: { mark: os-naval }, target: { x: 0.75, y: 0.39 } }
+      - { id: pt-s2b-perm, type: slide.point, at: { mark: os-perm }, target: { x: 0.19, y: 0.50 } }
       - { id: pt-s2b-cap, type: slide.point, at: { mark: os-cap }, target: { x: 0.75, y: 0.74 } }
 
   - id: roi-framework-wb
@@ -892,7 +901,7 @@ scenes:
       [[mark:wb-formula]] ပထမဆုံး Learning ROI ဖော်မြူလာကို ကြည့်ပါ။ အပေါ်ဘက်မှာ သုံးခု မြှောက်ထားပါတယ် —
       Lindy တန်ဖိုး အမြှောက် Execution အမြှောက် Leverage ဖြစ်ပြီး၊ အောက်ဘက်မှာ ကိုယ်ရင်းလိုက်တဲ့
       အချိန်နဲ့ စားထားပါတယ်။ ဒီသုံးခုထဲက တစ်ခုခု သုည ဖြစ်သွားတာနဲ့ တစ်ခုလုံး သုည ဖြစ်သွားပါတယ်။
-      [[mark:wb-70]] ဒါကြောင့် ကိုယ့်သင်ယူချိန် ၁၀၀ ရာခိုင်နှုန်းကို 70 20 10 စည်းကမ်းနဲ့ ခွဲဝေရင်းနှီးပါ။
+      [[mark:wb-70]] ဒါကြောင့် ကိုယ့်သင်ယူချိန် ၁၀၀ ရာခိုင်နှုန်းကို ၇၀၊ ၂၀၊ ၁၀ စည်းကမ်းနဲ့ ခွဲဝေရင်းနှီးပါ။
       ပထမ ၇၀ ရာခိုင်နှုန်းကို Lindy အခြေခံတရားတွေမှာ ရင်းပါ။ စနစ်တကျ တွေးခေါ်မှု၊ ရှင်းလင်းစွာ စာရေးသားမှု၊
       ပြဿနာ ဖြေရှင်းမှု၊ စီးပွားရေးနဲ့ လူမှုဆက်ဆံရေး အခြေခံတွေ ဖြစ်ပါတယ်။ ဒါတွေက ဘယ် AI ထွက်ထွက်
       တန်ဖိုး မကျဘဲ ပိုတောင် တန်ဖိုးတက်လာမယ့် အလွှာပါ။
@@ -904,7 +913,7 @@ scenes:
       framework အသစ်တွေအတွက် သီးသန့် ချန်ထားပါ။ လူအများစုက ပြောင်းပြန် လုပ်နေကြတာပါ — ၇၀ ရာခိုင်နှုန်းကို
       trend အသစ်တွေ လိုက်ကြည့်ရင်း ကုန်ဆုံးပြီး၊ အခြေခံမှာ ၁၀ ရာခိုင်နှုန်းတောင် မပေးကြလို့ နှစ်တိုင်း
       အစကနေ ပြန်စနေရတာ ဖြစ်ပါတယ်။
-      [[mark:wb-sum]] 70 20 10 ခွဲဝေမှုက ကိုယ့်ကို ခေတ်နောက်လည်း မကျစေဘဲ၊ တစ်ချိန်တည်းမှာ ဆယ်စုနှစ်နဲ့ချီ
+      [[mark:wb-sum]] ၇၀၊ ၂၀၊ ၁၀ ခွဲဝေမှုက ကိုယ့်ကို ခေတ်နောက်လည်း မကျစေဘဲ၊ တစ်ချိန်တည်းမှာ ဆယ်စုနှစ်နဲ့ချီ
       တည်ငြိမ်တိုးပွားမယ့် အခြေခံအုတ်မြစ်ကို တည်ဆောက်ပေးပါတယ်။
     sources:
       - {
@@ -974,13 +983,13 @@ scenes:
       နာရီ ၃၀၀ ပဲ သုံးခဲ့ပေမဲ့၊ အသုံးဝင်တဲ့ Live Project ၃ ခု၊ Public Case Study ၃ ခုနဲ့ အင်တာဗျူး
       ခေါ်ယူမှုတွေ လက်ထဲ ရောက်လာပါတယ်။
       [[mark:we-ratio]] ဒါကြောင့် Rule of Thumb တစ်ခု မှတ်ထားပါ။ ၁ နာရီ သင်ယူတိုင်း အနည်းဆုံး ၂ နာရီ
-      ကိုယ်တိုင် ဖန်တီးထုတ်လုပ်ပါ။ 1 to 2 Ratio ကို ထိန်းနိုင်ရင် သင်ယူမှုက ဘယ်တော့မှ အလဟဿ မဖြစ်ပါဘူး။
+      ကိုယ်တိုင် ဖန်တီးထုတ်လုပ်ပါ။ ၁ အချိုး ၂ Ratio ကို ထိန်းနိုင်ရင် သင်ယူမှုက ဘယ်တော့မှ အလဟဿ မဖြစ်ပါဘူး။
       [[mark:we-stack]] နောက်ထပ် ROI ကို အဆပွားပေးတဲ့ လျှို့ဝှက်နည်းလမ်းကတော့ Scott Adams နဲ့ Naval
-      Ravikant တို့ ပြောတဲ့ Skill Stacking ပါ။ နယ်ပယ် တစ်ခုတည်းမှာ ကမ္ဘာ့ Top 1 ရာခိုင်နှုန်း ဖြစ်ဖို့က
+      Ravikant တို့ ပြောတဲ့ Skill Stacking ပါ။ နယ်ပယ် တစ်ခုတည်းမှာ ကမ္ဘာ့ Top ၁ ရာခိုင်နှုန်း ဖြစ်ဖို့က
       နှစ်ပေါင်း ၁၅ နှစ်ကျော် အပြင်းအထန် ပြိုင်ရပြီး အရမ်းခက်ခဲပါတယ်။
-      [[mark:we-math]] ဒါပေမဲ့ တစ်ခုနဲ့တစ်ခု အားဖြည့်ပေးတဲ့ ကျွမ်းကျင်မှု ၃ ခုမှာ တစ်ခုချင်းစီ Top 25
+      [[mark:we-math]] ဒါပေမဲ့ တစ်ခုနဲ့တစ်ခု အားဖြည့်ပေးတဲ့ ကျွမ်းကျင်မှု ၃ ခုမှာ တစ်ခုချင်းစီ Top ၂၅
       ရာခိုင်နှုန်းလောက် တော်အောင် လုပ်ဖို့ကတော့ ၁ နှစ်၊ ၂ နှစ်အတွင်း ဖြစ်နိုင်ပါတယ်။ သင်္ချာအရ ၂၅
-      ရာခိုင်နှုန်း သုံးခု မြှောက်လိုက်ရင် ၁ ဒသမ ၅ ရာခိုင်နှုန်း ဖြစ်သွားပါတယ်။ ဥပမာ — Data နဲ့ Code
+      ရာခိုင်နှုန်း သုံးခု မြှောက်လိုက်ရင် ၁ ဒသမ ၆ ရာခိုင်နှုန်း ဝန်းကျင် ဖြစ်သွားပါတယ်။ ဥပမာ — Data နဲ့ Code
       အခြေခံတတ်တယ်၊ စီးပွားရေး စာရေးရှင်းပြ ကောင်းတယ်၊ မြန်မာ့ဈေးကွက် သဘာဝကို နားလည်တယ် ဆိုရင်
       အဲဒီ ၃ ခု ဆုံချက်မှာ ပြိုင်ဘက် မရှိသလောက် ရှားပါးတဲ့ Career Capital ဖြစ်သွားပါတယ်။
     sources:
@@ -1019,7 +1028,7 @@ scenes:
       လုံးဝ မဖွင့်ပါနဲ့။
       [[mark:em-t2]] ဒုတိယ ထောင်ချောက်က Perfectionism နဲ့ Analysis Paralysis ပါ။ ပြီးပြည့်စုံမှ
       အများကို ပြမယ် ဆိုတဲ့ အတွေးက တကယ်တော့ အရည်အသွေး ဂရုစိုက်တာ မဟုတ်ဘဲ၊ ဝေဖန်ခံရမှာ ကြောက်တဲ့စိတ်ကို
-      ဖုံးကွယ်ထားတာပါ။ ဖြေဆေးက Version 1.0 ကို ရုပ်ဆိုးပေမဲ့ အလုပ်လုပ်တဲ့ MVP အဖြစ် ၁၄ ရက်အတွင်း
+      ဖုံးကွယ်ထားတာပါ။ ဖြေဆေးက ဗားရှင်း ၁ ကို ရုပ်ဆိုးပေမဲ့ အလုပ်လုပ်တဲ့ MVP အဖြစ် ၁၄ ရက်အတွင်း
       အရင် Ship လုပ်ပစ်ဖို့ ဖြစ်ပါတယ်။
       [[mark:em-t3]] တတိယ ထောင်ချောက်ကတော့ Shiny Object Syndrome ခေါ် FOMO ပါ။ အပတ်တိုင်း ထွက်နေတဲ့
       AI tool အသစ်တွေ၊ framework အသစ်တွေနောက် ပြေးလိုက်နေရင် ဘယ်တစ်ခုမှ နက်နက်နဲနဲ မရောက်တော့ပါဘူး။
@@ -1046,17 +1055,17 @@ scenes:
       - { id: pt-s5a-t3, type: slide.point, at: { mark: em-t3 }, target: { x: 0.80, y: 0.62 } }
       - { id: show-s5b, type: slide.show, at: { mark: em-loop }, slideId: s5-feedback-loop }
       - { id: pt-s5b-ship, type: slide.point, at: { mark: em-ship }, target: { x: 0.75, y: 0.56 } }
-      - { id: pt-s5b-fb, type: slide.point, at: { mark: em-fb }, target: { x: 0.50, y: 0.90 } }
+      - { id: pt-s5b-fb, type: slide.point, at: { mark: em-fb }, target: { x: 0.25, y: 0.71 } }
 
   - id: playbook
     chapter: အကျိုးအမြတ် အမြင့်ဆုံး Learning ROI Playbook
     narration: >-
       [[mark:pb-open]] ကဲ၊ အခု လက်တွေ့ဘဝနဲ့ လုပ်ငန်းခွင်မှာ မနက်ဖြန်ကစပြီး ချက်ချင်း ကျင့်သုံးနိုင်မယ့်
       Learning ROI Playbook စည်းကမ်း ၄ ချက်ကို စုစည်းပေးပါမယ်။
-      [[mark:pb-1]] ပထမ စည်းကမ်းက 30-Day Project Filter ပါ။ Course အသစ်တစ်ခု မဝယ်ခင်၊ စာအုပ်အသစ်တစ်အုပ်
+      [[mark:pb-1]] ပထမ စည်းကမ်းက ရက် ၃၀ Project Filter ပါ။ Course အသစ်တစ်ခု မဝယ်ခင်၊ စာအုပ်အသစ်တစ်အုပ်
       မစခင် မေးခွန်း နှစ်ခု စစ်ပါ။ ဒီပညာက နောက် ၁၀ နှစ်မှာ အသုံးဝင်နေဦးမလား။ နောက် ရက် ၃၀ အတွင်း
       တကယ့် Project မှာ ချက်ချင်း ထည့်သုံးမှာလား။ နှစ်ခုလုံး မဟုတ်ဘူးဆိုရင် ဝယ်မနေဘဲ ကျော်လိုက်ပါ။
-      [[mark:pb-2]] ဒုတိယ စည်းကမ်းက 30 70 Learn-to-Build စည်းကမ်းပါ။ တစ်ပတ်မှာ ကိုယ်ပိုင် တိုးတက်ရေးအတွက်
+      [[mark:pb-2]] ဒုတိယ စည်းကမ်းက ၃၀၊ ၇၀ Learn-to-Build စည်းကမ်းပါ။ တစ်ပတ်မှာ ကိုယ်ပိုင် တိုးတက်ရေးအတွက်
       ၁၀ နာရီ ပေးနိုင်ရင် ၃ နာရီပဲ စာဖတ်၊ ဗီဒီယိုကြည့်ပြီး ကျန် ၇ နာရီကို လက်တွေ့ ရေးသား၊ တည်ဆောက်မှုအတွက်
       တင်းတင်းကျပ်ကျပ် သတ်မှတ်ထားပါ။
       [[mark:pb-3]] တတိယ စည်းကမ်းက Code နဲ့ Media Leverage တွဲသုံးဖို့ပါ။ ကိုယ်သင်ထား၊ ဖြေရှင်းထားတဲ့
@@ -1138,29 +1147,29 @@ scenes:
   - id: synthesis-practice
     chapter: Module 1 အနှစ်ချုပ်၊ ၁၅ မိနစ် ROI Audit နှင့် Module 2 အကူးအပြောင်း
     narration: >-
-      [[mark:sy-open]] အခု Module 1 တစ်ခုလုံးကို ပြန်လှည့်ကြည့်လိုက်ရင် သင်ခန်းစာ ၄ ခုဟာ သီးခြားစီ
+      [[mark:sy-open]] အခု Module ၁ တစ်ခုလုံးကို ပြန်လှည့်ကြည့်လိုက်ရင် သင်ခန်းစာ ၄ ခုဟာ သီးခြားစီ
       မဟုတ်ဘဲ ပြီးပြည့်စုံတဲ့ သင်ယူမှု စနစ်တစ်ခုအဖြစ် ချိတ်ဆက်နေတာကို မြင်ရပါလိမ့်မယ်။
-      [[mark:sy-12]] Lesson 01 မှာ Feynman Technique နဲ့ First Principles ကို သုံးပြီး အပေါ်ယံ မဟုတ်ဘဲ
-      တကယ် နားလည်အောင် လေ့လာခဲ့ပါတယ်။ Lesson 02 မှာ ဦးနှောက်ရဲ့ Active Recall နဲ့ Spaced Repetition
-      ကို သုံးပြီး မှတ်ဉာဏ်ထဲ ရေရှည် စွဲမြဲအောင် တည်ဆောက်ခဲ့ပါတယ်။
-      [[mark:sy-34]] Lesson 03 မှာ နာရီ ၂၀ စည်းကမ်း၊ Deliberate Practice နဲ့ နေ့စဉ် အလေ့အကျင့်တွေနဲ့
-      ကျွမ်းကျင်မှုကို မြှင့်တင်ခဲ့ပါတယ်။ ဒီနေ့ Lesson 04 မှာတော့ အဲဒီ စွမ်းရည်တွေကို Lindy 70 20 10
+      [[mark:sy-12]] သင်ခန်းစာ ၁ မှာ Feynman Technique နဲ့ Active Recall ကို သုံးပြီး အပေါ်ယံ မဟုတ်ဘဲ
+      တကယ် နားလည်အောင် လေ့လာခဲ့ပါတယ်။ [[mark:sy-2]] သင်ခန်းစာ ၂ မှာတော့ Unknown Unknowns မျက်ကွယ်တွေကို
+      ရှာဖွေပြီး Level A၊ B၊ C အဆင့်ဆင့် ခိုင်မာအောင် တည်ဆောက်ခဲ့ပါတယ်။
+      [[mark:sy-34]] သင်ခန်းစာ ၃ မှာ နာရီ ၂၀ စည်းကမ်း၊ Deliberate Practice နဲ့ နေ့စဉ် အလေ့အကျင့်တွေနဲ့
+      ကျွမ်းကျင်မှုကို မြှင့်တင်ခဲ့ပါတယ်။ [[mark:sy-4]] ဒီနေ့ သင်ခန်းစာ ၄ မှာတော့ အဲဒီ စွမ်းရည်တွေကို Lindy ၇၀၊ ၂၀၊ ၁၀
       ခွဲဝေမှု၊ Just-in-Time Shipping နဲ့ Leverage တွေ သုံးပြီး လက်တွေ့ ဘဝရလဒ်အဖြစ် ပြောင်းလဲပေးလိုက်တာပါ။
       [[mark:sy-m2]] ဒါပေမဲ့ အရေးကြီးတဲ့ အချက်တစ်ခု ရှိပါသေးတယ်။ ပညာ ဘယ်လောက်တော်တော်၊ Execution
       ဘယ်လောက်မြန်မြန် — ကိုယ်ကျင့်တရား၊ ကျင့်ဝတ်နဲ့ မိမိကိုယ်ကို စည်းကမ်းထိန်းသိမ်းမှု မရှိရင်
       ရေရှည် ယုံကြည်မှုနဲ့ အောင်မြင်မှုကို ဘယ်လိုမှ ထိန်းသိမ်းမထားနိုင်ပါဘူး။ ဒါကြောင့် လာမယ့်
-      Module 2 Lesson 05 မှာ ကိုယ်ကျင့်တရား၊ ကျင့်ဝတ်နဲ့ မိမိကိုယ်ကို စည်းကမ်းထိန်းသိမ်းခြင်းအကြောင်း
+      Module ၂ သင်ခန်းစာ ၅ မှာ ကိုယ်ကျင့်တရား၊ ကျင့်ဝတ်နဲ့ မိမိကိုယ်ကို စည်းကမ်းထိန်းသိမ်းခြင်းအကြောင်း
       ဆက်လက် လေ့လာသွားကြမှာ ဖြစ်ပါတယ်။
-      [[mark:ex-open]] မသွားခင် ဒီနေ့ရဲ့ ၁၅ မိနစ် လက်တွေ့ လေ့ကျင့်ခန်းကို မှတ်စု notes.md ထဲမှာ
+      [[mark:ex-open]] မသွားခင် ဒီနေ့ရဲ့ ၁၅ မိနစ် လက်တွေ့ လေ့ကျင့်ခန်းကို မှတ်စုဖိုင်ထဲမှာ
       အခုပဲ ဖြည့်ကြည့်ရအောင်ပါ။ ပြီးခဲ့တဲ့ ၃ လအတွင်း ကိုယ်သင်ခဲ့သမျှကို Lindy လား၊ Hype လား ခွဲကြည့်ပြီး
       အကျိုးမရှိတဲ့ course ၂ ခုကို ရပ်ပစ်ဖို့ ရွေးချယ်ပါ။
       [[mark:ex-type]] အခု မှတ်စုထဲမှာ ရက် ၃၀ Execution Plan ပုံစံလေးကို ထည့်ပေးလိုက်ပါမယ်။ ဒီနေရာမှာ
-      ခဏ Pause လုပ်ပြီး ကိုယ်ဖြတ်ပစ်မယ့် Low-ROI အရာ၊ နက်နက်နဲနဲ သင်မယ့် Lindy အခြေခံ ၁ ခု၊ နောက်
+      ခဏ ရပ်ပြီး ကိုယ်ဖြတ်ပစ်မယ့် Low-ROI အရာ၊ နက်နက်နဲနဲ သင်မယ့် Lindy အခြေခံ ၁ ခု၊ နောက်
       ရက် ၃၀ အတွင်း အပြီး Ship လုပ်မယ့် Project ၁ ခုနဲ့ ဘယ်နေရာမှာ Public တင်မလဲ ဆိုတာကို လက်တွေ့
       ဖြည့်ရေးကြည့်ပါ။
       [[mark:ex-end]] ပြန်ချုပ်ရရင် — သက်တမ်းရှည် အခြေခံကို ရွေးသင်ပြီး၊ ရက် ၃၀ အတွင်း လက်တွေ့ Ship
       လုပ်ကာ အများမြင်အောင် မျှဝေနိုင်သူတိုင်းဟာ သင်ယူမှုကို တကယ့် ဘဝအောင်မြင်မှုအဖြစ် ပြောင်းလဲနိုင်မှာပါ။
-      Module 1 ပြီးဆုံးသွားတဲ့အတွက် ဂုဏ်ယူပါတယ်၊ Module 2 မှာ ပြန်တွေ့ကြပါမယ် ခင်ဗျာ။
+      Module ၁ ပြီးဆုံးသွားတဲ့အတွက် ဂုဏ်ယူပါတယ်၊ Module ၂ မှာ ပြန်တွေ့ကြပါမယ် ခင်ဗျာ။
     sources:
       - {
           title: "Life, Learning & Career Mastery — Module 1 Synthesis",
@@ -1169,8 +1178,10 @@ scenes:
     actions:
       - { id: wb2-close, type: whiteboard.apply, at: { mark: sy-open }, open: false }
       - { id: show-s8, type: slide.show, at: { mark: sy-open }, slideId: s8-module1-synthesis }
-      - { id: pt-s8-12, type: slide.point, at: { mark: sy-12 }, target: { x: 0.27, y: 0.48 } }
-      - { id: pt-s8-34, type: slide.point, at: { mark: sy-34 }, target: { x: 0.73, y: 0.48 } }
+      - { id: pt-s8-1, type: slide.point, at: { mark: sy-12 }, target: { x: 0.16, y: 0.48 } }
+      - { id: pt-s8-2, type: slide.point, at: { mark: sy-2 }, target: { x: 0.39, y: 0.48 } }
+      - { id: pt-s8-3, type: slide.point, at: { mark: sy-34 }, target: { x: 0.61, y: 0.48 } }
+      - { id: pt-s8-4, type: slide.point, at: { mark: sy-4 }, target: { x: 0.84, y: 0.48 } }
       - { id: pt-s8-m2, type: slide.point, at: { mark: sy-m2 }, target: { x: 0.50, y: 0.85 } }
       - { id: close-s8, type: slide.close, at: { mark: ex-open } }
       - { id: open-notes, type: workspace.openFile, at: { mark: ex-open }, path: notes.md }

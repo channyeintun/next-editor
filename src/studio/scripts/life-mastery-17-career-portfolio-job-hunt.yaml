@@ -32,7 +32,7 @@ schemaVersion: 1
 
 lesson:
   slug: life-mastery-17-career-portfolio-job-hunt
-  title: "Life Mastery 17: Career Portfolio & Strategic Job Hunting"
+  title: "Life Mastery 17: Career Portfolio နှင့် မဟာဗျူဟာကျသော အလုပ်ရှာဖွေခြင်း"
   locale: my-MM
   workspace:
     lessonType: javascript
@@ -134,11 +134,11 @@ lesson:
           <g class="c1">
             <rect x="100" y="250" width="380" height="470" rx="22" fill="#13203b" stroke="#38bdf8" stroke-width="2.5"/>
             <text x="290" y="315" text-anchor="middle" class="tag" fill="#38bdf8">GENERIC CV.PDF</text>
-            <rect x="155" y="345" width="270" height="230" rx="14" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
-            <text x="290" y="395" text-anchor="middle" class="h2" fill="#e2e8f0">ဘွဲ့ရ လူငယ် CV</text>
-            <text x="180" y="445" class="body" fill="#94a3b8">• Hardworking team player</text>
-            <text x="180" y="485" class="body" fill="#94a3b8">• Fast learner, passionate</text>
-            <text x="180" y="525" class="body" fill="#94a3b8">• Microsoft Office, Canva</text>
+            <rect x="125" y="345" width="330" height="230" rx="14" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+            <text x="290" y="395" text-anchor="middle" class="h2" style="font-size:26px" fill="#e2e8f0">ဘွဲ့ရ လူငယ် CV</text>
+            <text x="145" y="445" class="body" style="font-size:20px" fill="#94a3b8">• Hardworking team player</text>
+            <text x="145" y="485" class="body" style="font-size:20px" fill="#94a3b8">• Fast learner, passionate</text>
+            <text x="145" y="525" class="body" style="font-size:20px" fill="#94a3b8">• Microsoft Office, Canva</text>
             <text x="290" y="640" text-anchor="middle" class="h2" fill="#fbbf24">ကုမ္ပဏီ ၁၀၀ ဆီ</text>
             <text x="290" y="682" text-anchor="middle" class="body">ဘယ်သူ ဘာလုပ်မှန်း မကြည့်ဘဲ ပို့</text>
           </g>
@@ -159,7 +159,7 @@ lesson:
             <rect x="700" y="580" width="800" height="145" rx="18" fill="#2a1215" stroke="#ef4444" stroke-width="3"/>
             <text x="750" y="645" class="num" fill="#f87171">၁ ခု</text>
             <text x="945" y="635" class="h2" fill="#fca5a5">အရင်ဆုံး ခေါ်တဲ့ ကုမ္ပဏီမှာ ဝင်လုပ်လိုက်</text>
-            <text x="945" y="682" class="body" fill="#fecaca">“အလုပ်ရရင် ပြီးတာပဲ” ဆိုတဲ့ စိတ်က တကယ့် ထောင်ချောက် အစ</text>
+            <text x="945" y="682" class="body" style="font-size:19px" fill="#fecaca">“အလုပ်ရရင် ပြီးတာပဲ” ဆိုတဲ့ စိတ်က တကယ့် ထောင်ချောက် အစ</text>
           </g>
           <rect x="100" y="768" width="1400" height="82" rx="16" fill="#111c34" stroke="#38bdf8" stroke-width="2"/>
           <text x="800" y="819" text-anchor="middle" class="h2" fill="#7dd3fc">အလုပ်မရတာထက် ပိုဆိုးတာက မှားတဲ့ အလုပ်ထဲမှာ နှစ်တွေ ကုန်သွားတာပါ</text>
@@ -174,7 +174,7 @@ lesson:
           <style>
             .bg{fill:#0b1120}.title{font:700 46px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
             .h2{font:700 30px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
             .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
             .big{font:800 54px "Noto Sans Myanmar",system-ui,sans-serif}
             @keyframes pulseWarn{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
@@ -268,7 +268,7 @@ lesson:
           <style>
             .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
             .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .body{font:500 18px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
             .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
             @keyframes flow{to{stroke-dashoffset:-36}}
             .dash{stroke-dasharray:10 6;animation:flow 1.4s linear infinite}
@@ -293,14 +293,14 @@ lesson:
           <text x="885" y="275" class="tag" fill="#4ade80">MASTERY · THE CRAFTSMAN MINDSET</text>
           <text x="885" y="325" class="h2" fill="#86efac">“ငါက ကမ္ဘာကြီးကို ဘာတန်ဖိုး ပေးနိုင်မလဲ?”</text>
           <rect x="900" y="365" width="540" height="72" rx="12" fill="#102a22" stroke="#22c55e" stroke-width="2"/>
-          <text x="1170" y="410" text-anchor="middle" class="body" fill="#bbf7d0">၁။ ရှားပါးပြီး တန်ဖိုးရှိတဲ့ ကျွမ်းကျင်မှု အရင် စုဆောင်း</text>
+          <text x="1170" y="410" text-anchor="middle" class="body" fill="#bbf7d0">၁။ ရှားပါးတန်ဖိုးရှိတဲ့ ကျွမ်းကျင်မှု အရင် စုဆောင်း</text>
           <path d="M1170 437 L1170 475" stroke="#4ade80" stroke-width="4" class="dash"/>
           <rect x="900" y="478" width="540" height="72" rx="12" fill="#102a22" stroke="#22c55e" stroke-width="2"/>
-          <text x="1170" y="523" text-anchor="middle" class="body" fill="#bbf7d0">၂။ အဲဒီ Career Capital နဲ့ လွတ်လပ်ခွင့်နဲ့ အခွင့်အရေး လဲ</text>
+          <text x="1170" y="523" text-anchor="middle" class="body" fill="#bbf7d0">၂။ Career Capital နဲ့ လွတ်လပ်ခွင့်နဲ့ အခွင့်အရေး လဲ</text>
           <path d="M1170 550 L1170 588" stroke="#4ade80" stroke-width="4" class="dash"/>
           <rect x="900" y="591" width="540" height="72" rx="12" fill="#102a22" stroke="#22c55e" stroke-width="2"/>
-          <text x="1170" y="636" text-anchor="middle" class="body" fill="#bbf7d0">၃။ ကိုယ်တိုင် ကျွမ်းကျင်ပြီး အကျိုးပြုနိုင်လာမှ ဝါသနာ ပေါက်ဖွား</text>
-          <text x="1170" y="730" text-anchor="middle" class="h2" fill="#4ade80">ဝါသနာဟာ အစ မဟုတ် — ကျွမ်းကျင်မှုရဲ့ အသီးအပွင့်ပါ</text>
+          <text x="1170" y="636" text-anchor="middle" class="body" fill="#bbf7d0">၃။ ကျွမ်းကျင်ပြီး အကျိုးပြုနိုင်လာမှ ဝါသနာ ပေါက်ဖွား</text>
+          <text x="1170" y="730" text-anchor="middle" class="h2" style="font-size:24px" fill="#4ade80">ဝါသနာဟာ အစ မဟုတ် — ကျွမ်းကျင်မှုရဲ့ အသီးအပွင့်ပါ</text>
           <rect x="100" y="805" width="1400" height="60" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
           <text x="800" y="844" text-anchor="middle" class="body" fill="#bae6fd">Specific Knowledge: ၂ ပတ် သင်တန်းနဲ့ မရဘဲ လက်တွေ့ ပြဿနာ ဖြေရှင်းရင်းသာ ရနိုင်တဲ့ ကျွမ်းကျင်မှု</text>
         </svg>
@@ -313,8 +313,8 @@ lesson:
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
           <style>
             .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .h2{font:700 25px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 19px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
             .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
             @keyframes glow{0%,100%{stroke-opacity:.7}50%{stroke-opacity:1}}
             .hi{animation:glow 2.2s ease-in-out infinite}
@@ -435,7 +435,7 @@ lesson:
           <circle cx="900" cy="478" r="10" fill="#ef4444"/>
           <text x="310" y="482" text-anchor="middle" class="val" fill="#fca5a5">၁၂</text>
           <text x="600" y="472" text-anchor="middle" class="val" fill="#fca5a5">၁၃</text>
-          <text x="938" y="486" class="val" fill="#f87171">၁၄ သိန်း</text>
+          <text x="900" y="522" text-anchor="middle" class="val" fill="#f87171">၁၄ သိန်း</text>
           <path d="M310 545 C440 520, 520 475, 600 450 C710 410, 810 345, 900 305" fill="none" stroke="#4ade80" stroke-width="7" stroke-linecap="round" class="lineB"/>
           <circle cx="310" cy="545" r="11" fill="#4ade80"/>
           <circle cx="600" cy="450" r="11" fill="#4ade80"/>
@@ -445,7 +445,7 @@ lesson:
           <text x="895" y="278" text-anchor="middle" class="val" fill="#4ade80">၂၇+ သိန်း ★</text>
           <rect x="1100" y="210" width="400" height="530" rx="22" fill="#0d281f" stroke="#22c55e" stroke-width="2.5"/>
           <text x="1140" y="275" class="tag" fill="#4ade80">YEAR 3 SCOREBOARD</text>
-          <text x="1140" y="340" class="val" fill="#4ade80">၃x Career Capital</text>
+          <text x="1140" y="340" class="val" style="font-size:28px" fill="#4ade80">၃x Career Capital</text>
           <text x="1140" y="410" class="body" fill="#bbf7d0">• ၃ နှစ်ပေါင်း ဝင်ငွေမှာလည်း</text>
           <text x="1140" y="448" class="body" fill="#bbf7d0">  Offer B က ၁၅၆ သိန်း ကျော်သာ</text>
           <text x="1140" y="512" class="body" fill="#cbd5e1">• Global Remote / Senior Lead</text>
@@ -453,7 +453,7 @@ lesson:
           <text x="1140" y="614" class="body" fill="#fde68a">• Trust Trail: Senior တွေက</text>
           <text x="1140" y="652" class="body" fill="#fde68a">  ကိုယ်တိုင် Recommend ပေး</text>
           <rect x="100" y="775" width="1400" height="82" rx="16" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
-          <text x="800" y="826" text-anchor="middle" class="h2" fill="#bae6fd">အစောပိုင်း နှစ်တွေမှာ +၃ သိန်း လစာထက် “တစ်နှစ် ဘယ်လောက် မြန်မြန် တတ်မလဲ” က အဆုံးအဖြတ်ပါ</text>
+          <text x="800" y="826" text-anchor="middle" class="h2" style="font-size:25px" fill="#bae6fd">အစောပိုင်း နှစ်တွေမှာ +၃ သိန်း လစာထက် “တစ်နှစ် ဘယ်လောက် မြန်မြန် တတ်မလဲ” က အဆုံးအဖြတ်ပါ</text>
         </svg>
 
     # Slide 6A: Strategic Job-Hunting Playbook + 3-Sentence Pitch
@@ -464,8 +464,8 @@ lesson:
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
           <style>
             .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .h2{font:700 24px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 18px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
             .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
             @keyframes fadeSlide{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:translateX(0)}}
             .s1{animation:fadeSlide .5s ease-out both}.s2{animation:fadeSlide .5s .15s ease-out both}
@@ -478,7 +478,7 @@ lesson:
           <g class="s1">
             <rect x="100" y="210" width="660" height="130" rx="16" fill="#0f213a" stroke="#38bdf8" stroke-width="2.5"/>
             <text x="135" y="258" class="h2" fill="#38bdf8">၁။ Product &amp; User ကိုယ်တိုင် စမ်းသုံး</text>
-            <text x="135" y="305" class="body">သူတို့ App/Website/Service ကို ဖောက်သည်လို သုံးပြီး အားနည်းချက် ရှာ</text>
+            <text x="135" y="305" class="body">သူတို့ App/Website ကို ဖောက်သည်လို သုံးပြီး အားနည်းချက် ရှာ</text>
           </g>
           <g class="s2">
             <rect x="100" y="362" width="660" height="130" rx="16" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2.5"/>
@@ -488,12 +488,12 @@ lesson:
           <g class="s3">
             <rect x="100" y="514" width="660" height="130" rx="16" fill="#1e1b4b" stroke="#a78bfa" stroke-width="2.5"/>
             <text x="135" y="562" class="h2" fill="#c084fc">၃။ ခေါင်းဆောင်မှုနဲ့ Team ယဉ်ကျေးမှု စစ်</text>
-            <text x="135" y="609" class="body">လက်ရှိ/အရင် ဝန်ထမ်းတွေရဲ့ အလုပ်သက်တမ်း၊ LinkedIn နဲ့ အင်တာဗျူး ကြည့်</text>
+            <text x="135" y="609" class="body">ဝန်ထမ်းတွေရဲ့ အလုပ်သက်တမ်း၊ LinkedIn နဲ့ အင်တာဗျူး ကြည့်</text>
           </g>
           <g class="s4">
             <rect x="100" y="666" width="660" height="130" rx="16" fill="#0d281f" stroke="#22c55e" stroke-width="2.5"/>
             <text x="135" y="714" class="h2" fill="#4ade80">၄။ ပြဿနာ ဖြေရှင်းပေးမယ့် ၃ ကြောင်း Pitch ပို့</text>
-            <text x="135" y="761" class="body">အလုပ်တောင်းတဲ့ လေသံ မဟုတ်ဘဲ တန်ဖိုး ပူးပေါင်းဖန်တီးသူ လေသံနဲ့ ဆက်သွယ်</text>
+            <text x="135" y="761" class="body">အလုပ်တောင်းတဲ့ လေသံ မဟုတ်ဘဲ တန်ဖိုး ဖန်တီးသူ လေသံနဲ့ ဆက်သွယ်</text>
           </g>
           <rect x="810" y="210" width="690" height="586" rx="22" fill="#111c34" stroke="#22c55e" stroke-width="3"/>
           <text x="850" y="272" class="tag" fill="#4ade80">EXAMPLE · 3-SENTENCE PROBLEM-SOLVING PITCH</text>
@@ -519,8 +519,8 @@ lesson:
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
           <style>
             .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .h2{font:700 25px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 18px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
             .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
             @keyframes glowBox{0%,100%{stroke-opacity:.65}50%{stroke-opacity:1}}
             .gl{animation:glowBox 2.5s ease-in-out infinite}
@@ -539,7 +539,7 @@ lesson:
           <text x="175" y="550" class="body">အခွင့်အရေးအသစ် ပေါ်လာရင် ကိုယ့်ကျွမ်းကျင်မှုနဲ့ ကူးမယ့်လမ်း</text>
           <rect x="140" y="614" width="600" height="135" rx="14" fill="#1e1b4b" stroke="#a78bfa" stroke-width="2.5"/>
           <text x="175" y="662" class="h2" fill="#c084fc">Plan Z (အရေးပေါ် ခံစစ်ကြိုး)</text>
-          <text x="175" y="708" class="body">၆ လစာ စုငွေ၊ အခြေခံ အလုပ် — ဘာဖြစ်ဖြစ် မပြိုလဲမယ့် ကြမ်းခင်း</text>
+          <text x="175" y="708" class="body">၆ လစာ စုငွေ၊ အခြေခံ အလုပ် — မပြိုလဲမယ့် ကြမ်းခင်း</text>
           <rect x="820" y="210" width="680" height="565" rx="22" fill="#111c34" stroke="#4ade80" stroke-width="2.5"/>
           <text x="860" y="268" class="tag" fill="#4ade80">PART 2 · ALL 3 PATHS CAN BE HIGH-AGENCY</text>
           <rect x="860" y="298" width="600" height="135" rx="14" fill="#172554" stroke="#38bdf8" stroke-width="2" class="gl"/>
@@ -552,7 +552,7 @@ lesson:
           <text x="895" y="662" class="h2" fill="#86efac">၃။ Founder / လုပ်ငန်းရှင်</text>
           <text x="895" y="708" class="body">စွန့်စားမှု ယူပြီး Leverage နဲ့ Ownership အမြင့်ဆုံး တည်ဆောက်</text>
           <rect x="100" y="800" width="1400" height="62" rx="14" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
-          <text x="800" y="840" text-anchor="middle" class="h2" fill="#fde68a">ဘယ်လမ်းက မြတ်တယ် မရှိဘူး — ကြောက်လို့ မဟုတ်ဘဲ ရည်ရွယ်ချက်ရှိရှိ ရွေးမှ High-Agency ဖြစ်တာပါ</text>
+          <text x="800" y="840" text-anchor="middle" class="h2" style="font-size:24px" fill="#fde68a">ဘယ်လမ်းက မြတ်တယ် မရှိဘူး — ကြောက်လို့ မဟုတ်ဘဲ ရည်ရွယ်ချက်ရှိရှိ ရွေးမှ High-Agency ဖြစ်တာပါ</text>
         </svg>
 
     # Slide 8: Summary Takeaways & Bridge to Lesson 18
@@ -891,7 +891,7 @@ scenes:
       [[mark:h-cv]] မြန်မာနိုင်ငံမှာ ဘွဲ့ရပြီးစ လူငယ်အများစု လုပ်လေ့ရှိတဲ့ မြင်ကွင်းတစ်ခုကို
       ကြည့်ကြည့်ရအောင်ပါ။ ကိုမင်း ဆိုတဲ့ လူငယ်တစ်ယောက် ကျောင်းပြီးတာနဲ့ အွန်လိုင်းက CV Template
       တစ်ခု ဆွဲယူပြီး Hardworking team player၊ Fast learner ဆိုတဲ့ စာကြောင်းတွေ ထည့်ရေးလိုက်တယ်။
-      ပြီးတော့ အဲဒီ တူညီတဲ့ PDF ဖိုင် တစ်စောင်တည်းကိုပဲ ဂျော့ဘ်ပို့စ်တွေ့သမျှ ကုမ္ပဏီ ၁၀၀ ဆီ
+      ပြီးတော့ အဲဒီ တူညီတဲ့ PDF ဖိုင် တစ်စောင်တည်းကိုပဲ အလုပ်ခေါ်စာ တွေ့သမျှ ကုမ္ပဏီ ၁၀၀ ဆီ
       တစ်ပတ်အတွင်း ဆက်တိုက် ပို့ပစ်လိုက်ပါတယ်။
       [[mark:h-ghost]] ရလဒ်က ဘာဖြစ်လာလဲ။ ကုမ္ပဏီ ၉၄ ခုက အကြောင်းပြန်စာ လုံးဝ မလာပါဘူး။ HR တွေအတွက်
       အခြား CV ရာချီနဲ့ ဘာမှ ခွဲခြားမရလို့ပါ။ ၅ ခုက အင်တာဗျူး ခေါ်ပေမဲ့ သူတို့ ကုမ္ပဏီ ဘာ Product
@@ -948,7 +948,7 @@ scenes:
       ကမ္ဘာလုံးဆိုင်ရာ ပြိုင်ဆိုင်မှု၊ Startup တွေနဲ့ AI နည်းပညာတွေကြောင့် လုပ်ငန်းပုံစံတွေဟာ
       ၅ နှစ်တစ်ခါလောက် အမြစ်ကနေ ပြောင်းလဲနေပါတယ်။ ကမ္ဘာ့အကြီးဆုံး ကုမ္ပဏီကြီးတွေတောင် ဝန်ထမ်းကို
       တစ်သက်တာ အလုပ်အာမခံ မပေးနိုင်တော့ပါဘူး။ စီနီယာသက်တမ်း ကြာရုံနဲ့ လုံခြုံတဲ့ခေတ် ကုန်သွားပါပြီ။
-      [[mark:pb-beta]] အဲဒီနေရာမှာ အစားထိုး ဝင်လာတဲ့ အမှန်တရားက Permanent Beta ဆိုတဲ့ အယူအဆပါ။
+      [[mark:pb-beta]] အဲဒီနေရာမှာ အစားထိုး ဝင်လာတာက LinkedIn တည်ထောင်သူ Reid Hoffman ရဲ့ Permanent Beta အယူအဆပါ။
       Software လောကမှာ Beta ဆိုတာ အပြီးသတ် မဟုတ်သေးဘဲ သုံးစွဲသူ တုံ့ပြန်ချက်ကြည့်ပြီး အမြဲ
       Upgrade လုပ်နေတဲ့ အဆင့်ကို ခေါ်ပါတယ်။ ကိုယ့်ရဲ့ အသက်မွေးဝမ်းကျောင်းကိုလည်း ဘွဲ့ရတာနဲ့
       ပြီးသွားတဲ့ စာအုပ်လို မမြင်ဘဲ၊ တစ်သက်လုံး Version အသစ် ထုတ်နေရမယ့် Startup တစ်ခုလို
@@ -991,7 +991,7 @@ scenes:
       မြန်မာနိုင်ငံရဲ့ လုပ်ငန်းနယ်ပယ်လို လူချင်း ဆက်စပ်မှု နီးကပ်တဲ့ အသိုင်းအဝိုင်းမှာရော၊
       နိုင်ငံတကာ Remote လောကမှာပါ အလုပ်ရှင်အသစ်တွေက CV ထက် အရင် လုပ်ဖော်ကိုင်ဖက်တွေဆီ
       တိတ်တဆိတ် မေးမြန်းတဲ့ Back-channel Reference ကို ပိုယုံကြပါတယ်။ တာဝန်ကျေမှုနဲ့ ရိုးသားမှုဟာ
-      ဆယ်စုနှစ် နှစ်ခုလုံး ကိုယ့်နောက်က လိုက်နေမယ့် ပိုင်ဆိုင်မှုပါ။
+      ဆယ်စုနှစ်နဲ့ချီ ကိုယ့်နောက်က လိုက်နေမယ့် ပိုင်ဆိုင်မှုပါ။
       [[mark:a4-4]] စတုတ္ထ ပိုင်ဆိုင်မှုက Environment and Mentors ပါ။ ကိုယ့်ဘေးမှာ ဘယ်လို လူတွေ
       ထိုင်နေသလဲ၊ ကိုယ့်အလုပ်ကို ဘယ်လို Senior တွေက ဝေဖန်ထောက်ပြပေးနေသလဲ ဆိုတာက ကိုယ့်ရဲ့
       စံနှုန်းနဲ့ တွေးခေါ်ပုံကို အကြီးအကျယ် ပုံသွင်းပေးပါတယ်။
@@ -1064,17 +1064,16 @@ scenes:
       စိတ်ရှုပ်ကြတယ်။ အလုပ်တစ်ခု ဝင်ပြီး ၆ လလောက်နဲ့ ခက်ခဲငြီးငွေ့လာတာနဲ့ ဒါ ငါ့ဝါသနာ မဟုတ်ဘူး
       ဆိုပြီး ထွက်ပြေးကြတယ်။ နှစ်တွေကြာတော့ ဘာကျွမ်းကျင်မှုမှ နက်နက်ရှိုင်းရှိုင်း မစုမိတော့ဘဲ
       ပိုပြီး စိတ်ဓာတ်ကျသွားတတ်ပါတယ်။
-      [[mark:cp-craft]] အဲဒါနဲ့ ပြောင်းပြန် ဖြစ်တဲ့ Craftsman Mindset ကတော့ ငါက ကမ္ဘာကြီးကို
-      ဘယ်လို တန်ဖိုး ပြန်ပေးနိုင်မလဲ လို့ မေးပါတယ်။ အရင်ဆုံး တစ်ပတ် နှစ်ပတ် သင်တန်းတက်ရုံနဲ့
-      မရနိုင်ဘဲ၊ လက်တွေ့ ပြဿနာ ရှုပ်ရှုပ်ထွေးထွေးတွေကို ဖြေရှင်းရင်းသာ ရနိုင်တဲ့ Specific Knowledge
-      ခေါ်တဲ့ Career Capital ကို စုဆောင်းပါတယ်။ ကိုယ် ကျွမ်းကျင်လာလို့ လုပ်ပိုင်ခွင့်နဲ့
-      အကျိုးသက်ရောက်မှု ကြီးလာတဲ့အခါကျမှ တကယ့် ဝါသနာက အလိုလို ပေါက်ဖွားလာတာ ဖြစ်ပါတယ်။
+      [[mark:cp-craft]] အဲဒါနဲ့ ပြောင်းပြန် Cal Newport ပြောတဲ့ Craftsman Mindset ကတော့ ငါက ကမ္ဘာကြီးကို
+      ဘယ်လို တန်ဖိုး ပေးနိုင်မလဲ မေးပါတယ်။ ၂ ပတ်သင်တန်းနဲ့ မရနိုင်ဘဲ လက်တွေ့ ပြဿနာ ဖြေရှင်းရင်းသာ ရတဲ့
+      Naval Ravikant ရဲ့ Specific Knowledge ခေါ် Career Capital ကို အရင် စုဆောင်းပါတယ်။ ကျွမ်းကျင်ပြီး
+      အကျိုးပြုနိုင်လာမှ ဝါသနာက အလိုလို ပေါက်ဖွားလာတာပါ။
       [[mark:cp-proof]] အဲဒီ Career Capital ကို အခြားသူတွေ မြင်အောင် ပြတဲ့ နည်းလမ်းကတော့
       Proof of Work ပါ။ ဘယ်ဘက်က သာမန် CV စာကြောင်းကို ကြည့်ပါ။ Backend API တွေ ရေးခဲ့ပြီး
       အသင်းကို ကူညီပေးခဲ့ပါတယ် ဆိုတဲ့ စာကြောင်းမျိုးကို HR တိုင်း နေ့တိုင်း အကြိမ် ၅၀ လောက်
       ဖတ်နေရပါတယ်။ ကိုယ် ဘယ်လောက် ခက်ခဲတဲ့ ပြဿနာကို ဖြေရှင်းခဲ့မှန်း ဘာမှ မသိရပါဘူး။
       [[mark:cp-tech]] ညာဘက်က Proof of Work ပုံစံကို ကြည့်ပါ။ Checkout Query ကို ပြန်ပြင်လိုက်လို့
-      တုံ့ပြန်ချိန် ၁.၈ စက္ကန့်ကနေ ၂၄၀ မီလီစက္ကန့်အထိ ကျသွားပြီး တစ်နေ့ အော်ဒါ ၁၂,၀၀၀ ကို
+      တုံ့ပြန်ချိန် ၁ ဒသမ ၈ စက္ကန့်ကနေ ၂၄၀ မီလီစက္ကန့်အထိ ကျသွားပြီး တစ်နေ့ အော်ဒါ ၁၂,၀၀၀ ကို
       မထစ်ဘဲ ခံနိုင်သွားတယ်၊ ပြီးတော့ ဘယ်လို ဖြေရှင်းခဲ့လဲ ဆိုတဲ့ Case Study Link ပါ တွဲပေးထားတယ်။
       ဒါမျိုး မြင်လိုက်ရင် ဘယ် Engineering Lead မဆို ချက်ချင်း အင်တာဗျူး ခေါ်ချင်သွားမှာပါ။
       [[mark:cp-nontech]] ဒါက Tech သမားတွေအတွက်ပဲ မဟုတ်ပါဘူး။ Marketing၊ Operations၊ Design
@@ -1170,7 +1169,8 @@ scenes:
       ၅ ခုကနေ ၁၀ ခုကို ရွေးပြီး အဆင့် ၄ ဆင့်နဲ့ ချဉ်းကပ်ကြည့်ပါ။
       [[mark:sj-12]] ပထမ အဆင့် — သူတို့ရဲ့ App၊ Website ဒါမှမဟုတ် ဝန်ဆောင်မှုကို ဖောက်သည်တစ်ယောက်လို
       ကိုယ်တိုင် စမ်းသုံးကြည့်ပါ။ ဘယ်နေရာမှာ ထစ်နေလဲ၊ ဘယ်နေရာ ပိုကောင်းအောင် လုပ်လို့ရမလဲ
-      မှတ်ထားပါ။ ဒုတိယ အဆင့် — Business Model ကို စစ်ပါ။ သူတို့ ဘယ်ကနေ ငွေဝင်နေလဲ၊ ဘာကြောင့်
+      မှတ်ထားပါ။
+      [[mark:sj-2]] ဒုတိယ အဆင့် — Business Model ကို စစ်ပါ။ သူတို့ ဘယ်ကနေ ငွေဝင်နေလဲ၊ ဘာကြောင့်
       လူအသစ် ခေါ်နေတာလဲ၊ စီးပွားရေး အခြေအနေ ခိုင်မာရဲ့လား သုတေသန လုပ်ပါ။
       [[mark:sj-3]] တတိယ အဆင့် — ခေါင်းဆောင်မှုနဲ့ အသင်းယဉ်ကျေးမှုကို စစ်ပါ။ LinkedIn မှာ
       အဲဒီကုမ္ပဏီက ဝန်ထမ်းတွေ ပျမ်းမျှ ဘယ်နှစ်နှစ် နေကြလဲ ကြည့်ပါ။ လူတိုင်း ၆ လနဲ့ ထွက်နေရင်
@@ -1184,12 +1184,14 @@ scenes:
       [[mark:sj-abz]] အလုပ်လမ်းကြောင်း ရေးဆွဲရာမှာလည်း တစ်လမ်းတည်း ပုံသေ မဆွဲဘဲ ABZ Planning
       ကို သုံးပါ။ Plan A က လက်ရှိ ကိုယ် အားအကုန်ထည့်ပြီး Career Capital စုနေတဲ့ ပင်မလမ်းပါ။
       Plan B က ဈေးကွက်ပြောင်းသွားရင် ဒါမှမဟုတ် အခွင့်အရေးအသစ် ပေါ်လာရင် ကိုယ့်ကျွမ်းကျင်မှုနဲ့
-      ကပ်လျက် ကူးပြောင်းနိုင်မယ့် လမ်းပါ။ Plan Z ကတော့ ၆ လစာ စုငွေ ဒါမှမဟုတ် ချက်ချင်း
+      ကပ်လျက် ကူးပြောင်းနိုင်မယ့် လမ်းပါ။
+      [[mark:sj-z]] Plan Z ကတော့ ၆ လစာ စုငွေ ဒါမှမဟုတ် ချက်ချင်း
       ဝင်ငွေရနိုင်မယ့် အခြေခံ အလုပ်လို အရေးပေါ် ခံစစ်ပါ။ Plan Z ခိုင်မာနေမှ Plan A မှာ
       မကြောက်မရွံ့ စမတ်ကျကျ စွန့်စားရဲမှာ ဖြစ်ပါတယ်။
       [[mark:sj-paths]] နောက်ဆုံး အရေးကြီးတဲ့ အမြင်ရှင်းလင်းမှု တစ်ခုပါ။ ဆိုရှယ်မီဒီယာမှာ
       ဝန်ထမ်းလုပ်တာ ရှုံးနိမ့်သူ၊ လုပ်ငန်းရှင် ဖြစ်မှ အောင်မြင်သူ ဆိုတဲ့ အစွန်းရောက် စကားတွေ
-      ရှိတတ်ပါတယ်။ တကယ်တော့ ဝန်ထမ်းအဖြစ် အသင်းကြီးရဲ့ အရင်းအနှီးနဲ့ ကြီးမားတဲ့ ပြဿနာတွေကို
+      ရှိတတ်ပါတယ်။
+      [[mark:sj-paths2]] တကယ်တော့ ဝန်ထမ်းအဖြစ် အသင်းကြီးရဲ့ အရင်းအနှီးနဲ့ ကြီးမားတဲ့ ပြဿနာတွေကို
       ဖြေရှင်းတာ၊ Freelancer အဖြစ် ဈေးကွက်နဲ့ တိုက်ရိုက် ချိတ်ဆက်တာ၊ Founder အဖြစ် ကိုယ်ပိုင်
       လုပ်ငန်း ထူထောင်တာ — လမ်းကြောင်း ၃ ခုလုံးဟာ ကြောက်လို့ မဟုတ်ဘဲ ကိုယ့် Portfolio နဲ့
       စရိုက်နဲ့ ကိုက်ညီအောင် ရည်ရွယ်ချက်ရှိရှိ ရွေးချယ်တဲ့အခါ အားလုံး High-Agency ဖြစ်ပါတယ်။
@@ -1204,15 +1206,17 @@ scenes:
         }
     actions:
       - { id: show-s6a, type: slide.show, at: { mark: sj-open }, slideId: s6-research-playbook }
-      - { id: pt-s6a-12, type: slide.point, at: { mark: sj-12 }, target: { x: 0.27, y: 0.38 } }
+      - { id: pt-s6a-1, type: slide.point, at: { mark: sj-12 }, target: { x: 0.27, y: 0.31 } }
+      - { id: pt-s6a-2, type: slide.point, at: { mark: sj-2 }, target: { x: 0.27, y: 0.47 } }
       - { id: pt-s6a-3, type: slide.point, at: { mark: sj-3 }, target: { x: 0.27, y: 0.64 } }
       - { id: pt-s6a-4, type: slide.point, at: { mark: sj-4 }, target: { x: 0.72, y: 0.56 } }
       - { id: show-s6b, type: slide.show, at: { mark: sj-abz }, slideId: s6-abz-and-paths }
-      - { id: pt-s6b-abz, type: slide.point, at: { mark: sj-abz }, target: { x: 0.27, y: 0.56 } }
+      - { id: pt-s6b-abz, type: slide.point, at: { mark: sj-abz }, target: { x: 0.27, y: 0.46 } }
+      - { id: pt-s6b-z, type: slide.point, at: { mark: sj-z }, target: { x: 0.27, y: 0.75 } }
       - {
           id: pt-s6b-paths,
           type: slide.point,
-          at: { mark: sj-paths },
+          at: { mark: sj-paths2 },
           target: { x: 0.72, y: 0.56 },
         }
 
@@ -1282,7 +1286,7 @@ scenes:
       Trust Trail နဲ့ Mentors ၄ ခု စုဆောင်းမယ့် Portfolio အခန်းတစ်ခန်းလို သဘောထားပါ။
       [[mark:pb-sum2]] ဒုတိယ — ကိုယ့် Survival Floor လုံခြုံပြီးသားဆိုရင် အစောပိုင်း နှစ်တွေမှာ
       လစာ နည်းနည်း ပိုများတာထက် Learning Velocity နဲ့ ရိုးသားတဲ့ အသင်းကို ဦးစားပေး ရွေးချယ်ပါ။
-      တတိယ — CV ၁၀၀ မပို့ဘဲ Research၊ ၃ ကြောင်း Pitch နဲ့ ABZ Plan သုံးပြီး ဝန်ထမ်း၊ Freelancer၊
+      [[mark:pb-sum3]] တတိယ — CV ၁၀၀ မပို့ဘဲ Research၊ ၃ ကြောင်း Pitch နဲ့ ABZ Plan သုံးပြီး ဝန်ထမ်း၊ Freelancer၊
       Founder ဘယ်လမ်းမဆို ရည်ရွယ်ချက်ရှိရှိ ရွေးချယ်ပါ။
       [[mark:ex-open]] အခု မှတ်စုထဲက ၃၀ မိနစ် လက်တွေ့ လေ့ကျင့်ခန်းကို ကြည့်ပါ။ ကိုယ် တကယ်
       လေးစားတဲ့ ကုမ္ပဏီ ဒါမှမဟုတ် အသင်း ၃ ခုကို ရွေးချယ်ပါ။ တစ်ခုချင်းစီရဲ့ Product၊ သုံးစွဲသူနဲ့
@@ -1291,7 +1295,7 @@ scenes:
       [[mark:ex-type]] ဒီပုံစံအတိုင်း ကုမ္ပဏီတစ်ခုချင်းစီအတွက် ကိုယ်တွေ့ရှိတဲ့ ပြဿနာ၊ ကိုယ့်ရဲ့
       Proof of Work Link နဲ့ တိကျတဲ့ တန်ဖိုး ကမ်းလှမ်းချက်ကို ရေးထားလိုက်တာနဲ့ သာမန်
       အလုပ်လျှောက်သူ ၉၅ ရာခိုင်နှုန်းထက် ရှေ့ရောက်သွားမှာ သေချာပါတယ်။
-      [[mark:pb-next]] နောက်သင်ခန်းစာ Lesson 18 မှာတော့ ကိုယ့် Career ကို ဝန်းရံထားတဲ့
+      [[mark:pb-next]] နောက်သင်ခန်းစာ ၁၈ မှာတော့ ကိုယ့် Career ကို ဝန်းရံထားတဲ့
       ပိုကြီးမားတဲ့ ကမ္ဘာ့စနစ်ကြီး နှစ်ခု — ကျောင်းပညာရေးစနစ် နဲ့ ငွေကြေးဘဏ်စနစ် ဘယ်သမိုင်းကနေ
       ဘာရည်ရွယ်ချက်နဲ့ ပေါ်ပေါက်လာသလဲ ဆိုတာကို အခြေခံကနေ ဖွင့်ကြည့်ကြမှာ ဖြစ်ပါတယ်။
       နောက်သင်ခန်းစာမှာ ပြန်တွေ့ကြမယ် ခင်ဗျာ။
@@ -1304,7 +1308,8 @@ scenes:
       - { id: wb2-close, type: whiteboard.apply, at: { mark: pb-sum }, open: false }
       - { id: show-s8, type: slide.show, at: { mark: pb-sum }, slideId: s8-summary }
       - { id: pt-s8-k1, type: slide.point, at: { mark: pb-sum }, target: { x: 0.45, y: 0.31 } }
-      - { id: pt-s8-k23, type: slide.point, at: { mark: pb-sum2 }, target: { x: 0.45, y: 0.56 } }
+      - { id: pt-s8-k2, type: slide.point, at: { mark: pb-sum2 }, target: { x: 0.45, y: 0.48 } }
+      - { id: pt-s8-k3, type: slide.point, at: { mark: pb-sum3 }, target: { x: 0.45, y: 0.66 } }
       - { id: close-s8, type: slide.close, at: { mark: ex-open } }
       - { id: open-notes, type: workspace.openFile, at: { mark: ex-open }, path: notes.md }
       - id: sel-ex

@@ -23,7 +23,7 @@ schemaVersion: 1
 
 lesson:
   slug: life-mastery-06-mental-hindrances-clarity
-  title: "Life Mastery 06: Mental Hindrances & Mind Clarity"
+  title: "Life Mastery 06: နီဝရဏတရား ၅ ပါးနှင့် စိတ်ကြည်လင်မှု"
   locale: my-MM
   workspace:
     lessonType: javascript
@@ -130,7 +130,7 @@ lesson:
           <text x="150" y="345" class="h2" fill="#94a3b8">// feature.ts — ၂:၀၀ PM မှ ၅:၀၀ PM</text>
           <rect x="150" y="385" width="14" height="34" fill="#38bdf8" class="cur"/>
           <rect x="150" y="455" width="820" height="108" rx="14" fill="#2a1215" stroke="#ef4444" stroke-width="2" class="notif"/>
-          <text x="185" y="498" class="h2" fill="#fca5a5">Teammate Comment: “ဒီ logic က အဆင်မပြေဘူး ပြန်ရေးပါ”</text>
+          <text x="185" y="498" class="h2" style="font-size:24px" fill="#fca5a5">Teammate Comment: “ဒီ logic က အဆင်မပြေဘူး ပြန်ရေးပါ”</text>
           <text x="185" y="540" class="body" fill="#fecaca">စိတ်ထဲ ပူလောင် → ခဏ နားမယ်ဆိုပြီး Telegram / Facebook ပွတ် → ၃ နာရီ ကုန်</text>
           <rect x="150" y="610" width="820" height="82" rx="14" fill="#0f172a" stroke="#334155" stroke-width="2"/>
           <text x="185" y="660" class="h2" fill="#f87171">ညနေ ၅:၀၀ ရလဒ်: Code ၀ ကြောင်း · စွမ်းအင် ၁၀၀% ကုန်</text>
@@ -217,7 +217,7 @@ lesson:
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
           <style>
             .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 18px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
             .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
             @keyframes swirl{0%{transform:translate(0,0) scale(.9);opacity:.7}50%{transform:translate(26px,14px) scale(1.15);opacity:1}100%{transform:translate(0,0) scale(.9);opacity:.7}}
             @keyframes drip{0%{transform:translateY(-24px);opacity:0}50%{opacity:1}100%{transform:translateY(34px);opacity:0}}
@@ -246,7 +246,7 @@ lesson:
           <text x="800" y="573" class="tag" fill="#4ade80">TARGETED RESET PROTOCOL</text>
           <text x="800" y="630" class="body">၁။ ဖုန်းကို တခြားအခန်း ထား — အာရုံသစ် ဝင်ပေါက်ကို ရုပ်ပိုင်းဆိုင်ရာ ပိတ်ပါ</text>
           <text x="800" y="680" class="body">၂။ “နောက် ၂၅ မိနစ် ပြီးမှ ကြည့်မယ်” လို့ ဆုကို နောက်ဆုတ် (Delay, Don't Fight)</text>
-          <text x="800" y="730" class="body" fill="#86efac">၃။ အလုပ်စတင်ချိန် ပထမ ၁၀ မိနစ်ရဲ့ ပျင်းရိမှုကို ဖြတ်ကျော်နိုင်ရင် စိတ်ဝင်စားမှု ပြန်ဝင်</text>
+          <text x="800" y="730" class="body" fill="#86efac">၃။ အလုပ်စတင်ချိန် ပထမ ၁၀ မိနစ် ပျင်းရိမှုကို ကျော်နိုင်ရင် စိတ်ဝင်စားမှု ပြန်ဝင်</text>
         </svg>
 
     # Slide 4B: Bowl 2 — Ill-will & Anger (Boiling Water)
@@ -257,7 +257,7 @@ lesson:
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
           <style>
             .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 18px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
             .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
             @keyframes rise{0%{transform:translateY(28px) scale(.7);opacity:.2}60%{opacity:1}100%{transform:translateY(-45px) scale(1.2);opacity:0}}
             .b1{animation:rise 1.6s ease-out infinite}.b2{animation:rise 2s .5s ease-out infinite}.b3{animation:rise 1.8s 1s ease-out infinite}
@@ -294,7 +294,7 @@ lesson:
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
           <style>
             .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 18px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
             .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
             @keyframes creep{0%,100%{transform:scaleX(1)}50%{transform:scaleX(1.06)}}
             .moss{transform-origin:400px 450px;animation:creep 3.4s ease-in-out infinite}
@@ -320,7 +320,7 @@ lesson:
           <rect x="760" y="515" width="740" height="275" rx="20" fill="#0f213a" stroke="#38bdf8" stroke-width="2.5"/>
           <text x="800" y="573" class="tag" fill="#38bdf8">TARGETED RESET PROTOCOL</text>
           <text x="800" y="630" class="body">၁။ ထိုင်မနေနဲ့ — ၅ မိနစ် အပြင်ထွက် လမ်းလျှောက်၊ နေရောင်ခံ၊ ရေအေးသောက်</text>
-          <text x="800" y="680" class="body">၂။ တကယ် အိပ်ရေးပျက်နေရင် ၂၀ မိနစ် Power Nap ယူ (၂ နာရီ ငိုက်နေတာထက် သာ)</text>
+          <text x="800" y="680" class="body">၂။ အိပ်ရေးပျက်နေရင် ၂၀ မိနစ် Power Nap ယူ (၂ နာရီ ငိုက်နေတာထက် သာ)</text>
           <text x="800" y="730" class="body" fill="#7dd3fc">၃။ ည ၇ နာရီခွဲ – ၈ နာရီ အိပ်ချိန်ကို အလုပ်စွမ်းရည်ရဲ့ အခြေခံအဖြစ် ကာကွယ်ပါ</text>
         </svg>
 
@@ -332,7 +332,7 @@ lesson:
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
           <style>
             .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 18px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
             .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
             @keyframes wave{0%,100%{transform:translateX(-14px)}50%{transform:translateX(14px)}}
             @keyframes wind{0%{stroke-dashoffset:80}100%{stroke-dashoffset:0}}
@@ -359,9 +359,9 @@ lesson:
           <text x="800" y="425" class="body" fill="#7dd3fc">• AI ခေတ် ငါ ကျန်ခဲ့မလား ဆိုတဲ့ FOMO က စိတ်ကို အဆက်မပြတ် လှိုင်းထစေ</text>
           <rect x="760" y="515" width="740" height="275" rx="20" fill="#0d281f" stroke="#22c55e" stroke-width="2.5"/>
           <text x="800" y="573" class="tag" fill="#4ade80">TARGETED RESET PROTOCOL</text>
-          <text x="800" y="630" class="body">၁။ ၂ မိနစ် Paper Brain-Dump: ခေါင်းထဲက စိုးရိမ်မှုအကုန် စက္ကူပေါ် ချရေးထုတ်ပါ</text>
-          <text x="800" y="680" class="body">၂။ အသက် ရှည်ရှည် ရှူထုတ် (၄ စက္ကန့် ရှူသွင်း၊ ၆ စက္ကန့် ဖြည်းဖြည်း ရှူထုတ်) ၅ ကြိမ်</text>
-          <text x="800" y="730" class="body" fill="#86efac">၃။ ဒီ ၁ နာရီအတွက် အလုပ် ၁ ခုတည်းကိုပဲ စက္ကူပေါ် ဝိုင်းပြပြီး ကျန်တာ ခဏ ပိတ်ထား</text>
+          <text x="800" y="630" class="body">၁။ ၂ မိနစ် Paper Brain-Dump: စိုးရိမ်မှုအကုန် စက္ကူပေါ် ချရေးထုတ်ပါ</text>
+          <text x="800" y="680" class="body">၂။ အသက် ရှည်ရှည် ရှူထုတ် (၄ စက္ကန့် ရှူသွင်း၊ ၆ စက္ကန့် ရှူထုတ်) ၅ ကြိမ်</text>
+          <text x="800" y="730" class="body" fill="#86efac">၃။ ဒီ ၁ နာရီအတွက် အလုပ် ၁ ခုတည်း စက္ကူပေါ် ဝိုင်းပြပြီး ကျန်တာ ခဏ ပိတ်ထား</text>
         </svg>
 
     # Slide 6A: Bowl 5 — Cynical Doubt (Muddy Dark Water)
@@ -372,7 +372,7 @@ lesson:
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
           <style>
             .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 18px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
             .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
             @keyframes fog{0%,100%{opacity:.55;transform:translateX(-10px)}50%{opacity:.95;transform:translateX(10px)}}
             .m{animation:fog 3s ease-in-out infinite}
@@ -397,7 +397,7 @@ lesson:
           <text x="800" y="425" class="body" fill="#fde68a">• ဝေဖန်ပိုင်းခြားတဲ့ သိချင်စိတ် မဟုတ်ဘဲ၊ အလုပ်မစအောင် ဆွဲထားတဲ့ သံသယ</text>
           <rect x="760" y="515" width="740" height="275" rx="20" fill="#0d281f" stroke="#22c55e" stroke-width="2.5"/>
           <text x="800" y="573" class="tag" fill="#4ade80">TARGETED RESET PROTOCOL</text>
-          <text x="800" y="630" class="body">၁။ ကြီးကြီးမားမား ဆုံးဖြတ်မနေနဲ့ — ၁၀ မိနစ်စာ စမ်းသပ်မှု (Tiny Experiment) စပါ</text>
+          <text x="800" y="630" class="body">၁။ ကြီးကြီးမားမား မဆုံးဖြတ်ဘဲ ၁၀ မိနစ်စာ Tiny Experiment စလုပ်ပါ</text>
           <text x="800" y="680" class="body">၂။ “ပြီးပြည့်စုံမှ စမယ်” အစား “ပထမ ကြမ်းကြမ်း ဗားရှင်း ၁ ခု ထွက်အောင် ရေးမယ်”</text>
           <text x="800" y="730" class="body" fill="#86efac">၃။ လက်တွေ့ စလုပ်လိုက်မှ ရွှံ့တွေ အောက်ကျပြီး အမြင် ပြန်ကြည်လာတယ်</text>
         </svg>
@@ -472,7 +472,7 @@ lesson:
     # Slide 8: Takeaways & Bridge to Lesson 2.3
     - id: s8-takeaways
       contentType: html
-      name: "အနှစ်ချုပ် ၃ ချက်နှင့် Lesson 2.3 သို့ ချိတ်ဆက်မှု"
+      name: "အနှစ်ချုပ် ၃ ချက်နှင့် သင်ခန်းစာ ၇ သို့ ချိတ်ဆက်မှု"
       content: |
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
           <style>
@@ -496,8 +496,8 @@ lesson:
           <text x="145" y="625" class="h2" fill="#fbbf24">၃။ Apply the Targeted 3-Minute Reset</text>
           <text x="145" y="675" class="body">အတင်း အံကြိတ်မနေဘဲ နီဝရဏအလိုက် ရုပ်ပိုင်းနဲ့ စိတ်ပိုင်း Reset ကို ၃ မိနစ် လုပ်ပြီး Deep Work ပြန်စပါ။</text>
           <rect x="100" y="745" width="1400" height="95" rx="16" fill="#1e1b4b" stroke="#a78bfa" stroke-width="3" class="nxt"/>
-          <text x="800" y="786" text-anchor="middle" class="tag" fill="#c084fc">NEXT UP · LESSON 2.3 (07)</text>
-          <text x="800" y="822" text-anchor="middle" class="h2" fill="#f8fafc">နေ့စဉ် အာရုံ ကြည်လာပြီ — တကယ့် အကျပ်အတည်းနဲ့ ဆုံးရှုံးမှုကြီးတွေ လာတဲ့အခါ စိတ်မပြိုလဲအောင် ဘယ်လို ခံနိုင်ရည် တည်ဆောက်မလဲ?</text>
+          <text x="800" y="786" text-anchor="middle" class="tag" fill="#c084fc">NEXT UP · LESSON 07</text>
+          <text x="800" y="822" text-anchor="middle" class="h2" style="font-size:21px" fill="#f8fafc">နေ့စဉ် အာရုံ ကြည်လာပြီ — အကျပ်အတည်းနဲ့ ဆုံးရှုံးမှုကြီးတွေ ကြုံရင် စိတ်မပြိုလဲအောင် ဘယ်လို ခံနိုင်ရည် တည်ဆောက်မလဲ?</text>
         </svg>
 
   whiteboardAssets:
@@ -562,7 +562,7 @@ lesson:
         y: 268,
         width: 210,
         height: 36,
-        text: "30s Telegram",
+        text: "30s Chat",
         fontSize: 28,
         strokeColor: "#f08c00",
       }
@@ -764,7 +764,7 @@ scenes:
       Developer တစ်ယောက်က အရေးကြီးတဲ့ Feature တစ်ခု ရေးဖို့ စားပွဲမှာ ထိုင်လိုက်တယ်။ အခန်းထဲမှာ
       ဘယ်သူမှ မနှောင့်ယှက်ဘူး၊ အင်တာနက် ကောင်းတယ်၊ ကော်ဖီတစ်ခွက်လည်း ရှိတယ်။
       [[mark:h-chaos]] ဒါပေမဲ့ သူ့ Browser မှာ Tab ၁၈ ခု ဖွင့်ထားတယ်။ အလုပ်စခါနီးမှာ အသင်းဖော်တစ်ယောက်ရဲ့
-      PR Comment တစ်ခု ဖတ်မိလိုက်တယ်။ ဒီ logic က အဆင်မပြေဘူး ပြန်ရေးပါ တဲ့။ စိတ်ထဲ နည်းနည်း
+      Code Review Comment တစ်ခု ဖတ်မိလိုက်တယ်။ ဒီ logic က အဆင်မပြေဘူး ပြန်ရေးပါ တဲ့။ စိတ်ထဲ နည်းနည်း
       ပူသွားတယ်။ အဲဒီပူလောင်မှုကို ရှောင်ချင်လို့ ခဏပဲ ကြည့်မယ်ဆိုပြီး Telegram ဖွင့်တယ်၊ ပြီးတော့
       Facebook ခဏ ပွတ်တယ်၊ YouTube ဗီဒီယိုတစ်ပုဒ် ကလစ်မိတယ်။
       [[mark:h-zero]] ညနေ ၅ နာရီ ထိုးသွားတော့ စားပွဲမှာ ၃ နာရီလုံး ထိုင်နေပေမဲ့ Code တစ်ကြောင်းမှ
@@ -1001,7 +1001,7 @@ scenes:
       [[mark:mat-all]] အခု ၅ မျိုးလုံးကို တစ်စုတည်း ဇယားထဲမှာ ပြန်ကြည့်ကြည့်ပါ။ ကာမစ္ဆန္ဒအတွက် ဖုန်းဖယ်ပြီး
       ဆုနောက်ဆုတ်မယ်။ ဗျာပါဒအတွက် ၃ မိနစ် ထလျှောက်ပြီး အေးစေမယ်။ ထိနမိဒ္ဓအတွက် လှုပ်ရှားမှု ဒါမှမဟုတ်
       Power Nap ယူမယ်။
-      [[mark:mat-45]] ဥဒ္ဓစ္စကုက္ကုစ္စအတွက် Paper Brain-Dump နဲ့ အသက် ရှည်ရှည် ရှူထုတ်မယ်။ ဝိစိကိစ္ဆာအတွက်
+      [[mark:mat-45]] ဥဒ္ဓစ္စကုက္ကုစ္စအတွက် Paper Brain-Dump နဲ့ အသက် ရှည်ရှည် ရှူထုတ်မယ်။ [[mark:mat-5]] ဝိစိကိစ္ဆာအတွက်
       ၁၀ မိနစ် Tiny Experiment စလုပ်မယ်။ ရောဂါနဲ့ ဆေး တည့်အောင် ပေးတတ်သွားရင် နေ့တိုင်း အကြည်ဓာတ်ကို
       ကိုယ်တိုင် ပြန်တည်ဆောက်နိုင်ပါပြီ။
     sources:
@@ -1020,7 +1020,8 @@ scenes:
         }
       - { id: show-s6b, type: slide.show, at: { mark: mat-all }, slideId: s6-reset-protocols }
       - { id: pt-s6b-13, type: slide.point, at: { mark: mat-all }, target: { x: 0.50, y: 0.42 } }
-      - { id: pt-s6b-45, type: slide.point, at: { mark: mat-45 }, target: { x: 0.50, y: 0.78 } }
+      - { id: pt-s6b-4, type: slide.point, at: { mark: mat-45 }, target: { x: 0.50, y: 0.71 } }
+      - { id: pt-s6b-5, type: slide.point, at: { mark: mat-5 }, target: { x: 0.50, y: 0.85 } }
 
   - id: name-it-and-quiz-board
     chapter: နာမည်တပ် ထိန်းချုပ်ခြင်းနှင့် လက်တွေ့ Quiz
@@ -1033,12 +1034,12 @@ scenes:
       ရေညှိဖုံးနေတာကို ကော်ဖီ ၃ ခွက် ဆင့်သောက်လိုက်ရင် ရေညှိကနေ ဥဒ္ဓစ္စ လှိုင်းထတဲ့ ရေခွက်ထဲ
       တိုက်ရိုက် ရောက်သွားတတ်လို့ပါ။
       [[mark:q-open]] အခု လက်တွေ့ Quiz တစ်ခုနဲ့ စမ်းကြည့်ရအောင်ပါ။ ကိုယ်က ခက်ခဲတဲ့ Design Spec
-      ရေးဖို့ ထိုင်လိုက်ချိန်မှာ အသင်းဖော်ရဲ့ ကြမ်းတမ်းတဲ့ PR Comment တစ်ခု ဖတ်မိပြီး စိတ်ထဲ ပူလောင်လာတယ်။
+      ရေးဖို့ ထိုင်လိုက်ချိန်မှာ အသင်းဖော်ရဲ့ ကြမ်းတမ်းတဲ့ Code Review Comment တစ်ခု ဖတ်မိပြီး စိတ်ထဲ ပူလောင်လာတယ်။
       လက်က Telegram ဖွင့်ချင်နေပြီ။ ဘာလုပ်သင့်လဲ။
       [[mark:q-ab]] ရွေးချယ်စရာ သုံးခုပါ။ က — စိတ်တိုနေပေမဲ့ အံကြိတ်ပြီး Spec ကို ဆက်ရိုက်နေမယ်။
       ခ — စိတ်ပြေအောင် Telegram နဲ့ Facebook ကို ၂၀ မိနစ်လောက် ခဏ ပွတ်လိုက်မယ်။
       [[mark:q-c]] ဂ — အခု ဝင်နေတာ ဗျာပါဒ ဆူပွက်ရေပဲလို့ နာမည်တပ်မယ်၊ ၃ မိနစ် ထလျှောက် ရေသောက်မယ်၊
-      PR Comment အတွက် အချက်အလက် ၂ ကြောင်း မှတ်ထားပြီး Tab တွေအကုန်ပိတ်ကာ ၁၅ မိနစ် Timer နဲ့
+      Code Review Comment အတွက် အချက်အလက် ၂ ကြောင်း မှတ်ထားပြီး Tab တွေအကုန်ပိတ်ကာ ၁၅ မိနစ် Timer နဲ့
       Spec ပြန်စမယ်။ ဘယ်အဖြေက အမှန်ဆုံးလဲ။
       [[mark:q-ans]] အဖြေမှန်က ဂ ပါ။ က ကို ရွေးရင် ပွက်နေတဲ့ ရေနဲ့ အလုပ်လုပ်မိလို့ တွေးခေါ်မှု
       မကြည်လင်ဘဲ ခုခံကာကွယ်တဲ့ စာတွေပဲ ထွက်လာပါမယ်။ ခ ကို ရွေးရင် ဆူပွက်ရေထဲကို ဆေးဆိုးရေနဲ့
@@ -1091,7 +1092,7 @@ scenes:
       [[mark:tk-open]] ဒီသင်ခန်းစာကနေ ယူသွားရမယ့် အနှစ်ချုပ် ၃ ချက်ပါ။ ပထမ — Attention Residue ကြောင့်
       ၃၀ စက္ကန့် Chat စစ်ရုံနဲ့ မိနစ် ၂၀ အာရုံပျက်တတ်လို့ Deep Work ချိန်မှာ Tab ၁ ခုတည်း ကာကွယ်ပါ။
       [[mark:tk-23]] ဒုတိယ — ဆေးဆိုး၊ ဆူပွက်၊ ရေညှိ၊ လှိုင်းထ၊ ရွှံ့နောက် ဆိုတဲ့ နီဝရဏ ၅ ပါးထဲက
-      ဘယ်တစ်ခု ဝင်နေလဲ တိတိကျကျ နာမည်တပ်ပါ။ တတိယ — ကိုယ့်ကိုယ်ကိုယ် မဆဲဘဲ သက်ဆိုင်ရာ ၃ မိနစ်
+      ဘယ်တစ်ခု ဝင်နေလဲ တိတိကျကျ နာမည်တပ်ပါ။ [[mark:tk-3]] တတိယ — ကိုယ့်ကိုယ်ကိုယ် မဆဲဘဲ သက်ဆိုင်ရာ ၃ မိနစ်
       Reset Protocol ကို ချက်ချင်း အသုံးချပါ။
       [[mark:ex-open]] အခု ၁၅ မိနစ် လက်တွေ့ လေ့ကျင့်ခန်းအတွက် မှတ်စုဖိုင်ကို ကြည့်ကြမယ်။ ဒီနေ့ကစပြီး
       ၃ ရက်တိတိ ကိုယ် အာရုံလွင့်တိုင်း၊ အလုပ် ရွှေ့ဆိုင်းတိုင်း Mental Noise Diagnostic မှတ်တမ်းလေး
@@ -1102,7 +1103,7 @@ scenes:
       ရေခွက်ကို ရှင်းရှင်းလင်းလင်း မြင်သွားပါလိမ့်မယ်။
       [[mark:tk-bridge]] ကဲ၊ နေ့စဉ် အာရုံ ကြည်လင်အောင် ထိန်းတတ်သွားပြီ ဆိုပါစို့။ ဒါပေမဲ့ တကယ့်ဘဝမှာ
       အလုပ်ပြုတ်တာ၊ ဖောက်သည်ကြီး ဆုံးရှုံးတာ၊ ကျန်းမာရေး ထိခိုက်တာလို ကြီးမားတဲ့ လှိုင်းလုံးကြီးတွေ
-      ရိုက်ခတ်လာတဲ့အခါ စိတ်မပြိုလဲအောင် ဘယ်လို ခံနိုင်ရည် တည်ဆောက်မလဲ။ နောက်သင်ခန်းစာ Lesson 2.3 မှာ
+      ရိုက်ခတ်လာတဲ့အခါ စိတ်မပြိုလဲအောင် ဘယ်လို ခံနိုင်ရည် တည်ဆောက်မလဲ။ နောက်သင်ခန်းစာ ၇ မှာ
       မမြဲခြင်းတရား၊ လောကဓံ ၈ ပါးနဲ့ Stoic ခံနိုင်ရည် ပညာကို ဆက်လေ့လာကြပါမယ်။ ကျေးဇူးတင်ပါတယ် ခင်ဗျာ။
     sources:
       - {
@@ -1113,7 +1114,8 @@ scenes:
       - { id: wb2-close, type: whiteboard.apply, at: { mark: tk-open }, open: false }
       - { id: show-s8, type: slide.show, at: { mark: tk-open }, slideId: s8-takeaways }
       - { id: pt-s8-1, type: slide.point, at: { mark: tk-open }, target: { x: 0.35, y: 0.32 } }
-      - { id: pt-s8-23, type: slide.point, at: { mark: tk-23 }, target: { x: 0.35, y: 0.70 } }
+      - { id: pt-s8-2, type: slide.point, at: { mark: tk-23 }, target: { x: 0.35, y: 0.51 } }
+      - { id: pt-s8-3, type: slide.point, at: { mark: tk-3 }, target: { x: 0.35, y: 0.71 } }
       - { id: close-s8, type: slide.close, at: { mark: ex-open } }
       - { id: open-notes, type: workspace.openFile, at: { mark: ex-open }, path: notes.md }
       - id: sel-ex

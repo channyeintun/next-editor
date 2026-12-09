@@ -139,7 +139,7 @@ lesson:
           <g class="c2">
             <rect x="840" y="225" width="660" height="555" rx="24" fill="#2a1215" stroke="#ef4444" stroke-width="3" class="warn"/>
             <text x="885" y="285" class="tag" fill="#f87171">NEXT MORNING · INTERVIEW ROOM</text>
-            <text x="885" y="340" class="h2" fill="#fca5a5">မနက် အင်တာဗျူး Whiteboard ရှေ့ ရောက်တော့…</text>
+            <text x="885" y="340" class="h2" style="font-size:25px" fill="#fca5a5">မနက် အင်တာဗျူး Whiteboard ရှေ့ ရောက်တော့…</text>
             <rect x="895" y="385" width="550" height="250" rx="16" fill="#0f172a" stroke="#475569" stroke-width="2.5" stroke-dasharray="10 8"/>
             <text x="1170" y="465" text-anchor="middle" class="body" fill="#94a3b8">“Web Caching ဘယ်လို အလုပ်လုပ်လဲ</text>
             <text x="1170" y="505" text-anchor="middle" class="body" fill="#94a3b8">အစကနေ ရိုးရိုးလေး ရှင်းပြပါဦး”</text>
@@ -157,7 +157,7 @@ lesson:
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
           <style>
             .bg{fill:#0b1120}.title{font:700 46px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .h2{font:700 30px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .h2{font:700 30px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 18.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
             .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
             @keyframes growR{from{width:0}to{width:420px}}
             @keyframes growG{from{width:0}to{width:560px}}
@@ -210,7 +210,7 @@ lesson:
           <g class="book">
             <rect x="100" y="215" width="520" height="590" rx="22" fill="#172038" stroke="#f59e0b" stroke-width="3"/>
             <rect x="100" y="215" width="46" height="590" rx="10" fill="#b45309"/>
-            <text x="380" y="300" text-anchor="middle" class="tag" fill="#fbbf24">MIT STUDENT NOTEBOOK</text>
+            <text x="380" y="300" text-anchor="middle" class="tag" fill="#fbbf24">PRINCETON PH.D. PREP NOTEBOOK</text>
             <rect x="180" y="340" width="400" height="165" rx="14" fill="#0f172a" stroke="#fbbf24" stroke-width="2" stroke-dasharray="8 5"/>
             <text x="380" y="405" text-anchor="middle" class="h2" fill="#fde68a">Notebook of Things</text>
             <text x="380" y="455" text-anchor="middle" class="h2" fill="#fde68a">I Don't Know About</text>
@@ -336,7 +336,7 @@ lesson:
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
           <style>
             .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .h2{font:700 30px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .h2{font:700 30px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 18.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
             .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
             @keyframes pulseDot{0%,100%{r:8;opacity:.65}50%{r:11;opacity:1}}
             @keyframes wander{0%{stroke-dashoffset:240}100%{stroke-dashoffset:0}}
@@ -370,7 +370,7 @@ lesson:
             <circle cx="275" cy="130" r="9" fill="#c084fc"/>
             <path d="M55 45 Q170 10 285 50 T170 135 Q100 110 65 135" fill="none" stroke="#4ade80" stroke-width="4" class="w"/>
           </g>
-          <text x="880" y="610" class="body">• လမ်းလျှောက်ချိန်၊ ရေချိုးချိန်၊ အိပ်ချိန်မှာ ဦးနှောက်က နောက်ကွယ် ချိတ်ပေး</text>
+          <text x="880" y="610" class="body">• လမ်းလျှောက်၊ ရေချိုး၊ အိပ်ချိန်မှာ ဦးနှောက်က နောက်ကွယ် ချိတ်ပေး</text>
           <text x="880" y="655" class="body">• ပြဿနာ အသစ်တွေအတွက် “အဟာ!” ဆိုတဲ့ အဖြေ ဒီမှာ ပေါ်တတ်တယ်</text>
           <text x="880" y="700" class="body" fill="#ddd6fe">• အရင် Focused နဲ့ ကြိုးစားထားမှသာ Diffuse က ချိတ်ဆက်ပေးနိုင်မယ်</text>
           <rect x="100" y="762" width="1400" height="78" rx="14" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
@@ -399,19 +399,19 @@ lesson:
           <rect x="100" y="215" width="1400" height="450" rx="22" fill="#111c34" stroke="#334155" stroke-width="2"/>
           <text x="145" y="295" class="h2" fill="#fca5a5">ပြန်ဖတ် + Highlight</text>
           <text x="145" y="330" class="body" fill="#94a3b8">(Passive Re-reading)</text>
-          <rect x="460" y="268" width="760" height="66" rx="12" fill="#1e293b"/>
+          <rect x="460" y="268" width="920" height="66" rx="12" fill="#1e293b"/>
           <rect x="460" y="268" width="305" height="66" rx="12" fill="#ef4444" class="b1"/>
           <text x="795" y="313" class="num" fill="#fca5a5">~၄၀% ကျန်</text>
           <text x="145" y="435" class="h2" fill="#fde68a">စာပိတ် ပြန်ဖြေ</text>
           <text x="145" y="470" class="body" fill="#94a3b8">(Active Recall)</text>
-          <rect x="460" y="408" width="760" height="66" rx="12" fill="#1e293b"/>
+          <rect x="460" y="408" width="920" height="66" rx="12" fill="#1e293b"/>
           <rect x="460" y="408" width="520" height="66" rx="12" fill="#f59e0b" class="b2"/>
           <text x="1010" y="453" class="num" fill="#fde68a">~၆၁% ကျန်</text>
           <text x="145" y="575" class="h2" fill="#86efac">Recall + Feynman ရှင်းပြ</text>
           <text x="145" y="610" class="body" fill="#94a3b8">(Spaced Retrieval + Teach)</text>
-          <rect x="460" y="548" width="760" height="66" rx="12" fill="#1e293b"/>
-          <rect x="460" y="548" width="680" height="66" rx="12" fill="#22c55e" class="b3"/>
-          <text x="1165" y="593" class="num" fill="#86efac">အမြင့်ဆုံး ခိုင်မာ</text>
+          <rect x="460" y="548" width="920" height="66" rx="12" fill="#1e293b"/>
+          <rect x="460" y="548" width="590" height="66" rx="12" fill="#22c55e" class="b3"/>
+          <text x="1075" y="593" class="num" style="font-size:32px" fill="#86efac">အမြင့်ဆုံး ခိုင်မာ</text>
           <rect x="100" y="705" width="1400" height="125" rx="18" fill="#1e293b" stroke="#4ade80" stroke-width="2"/>
           <text x="800" y="756" text-anchor="middle" class="h2" fill="#fde68a">Desirable Difficulty: ပြန်စဉ်းစားရတာ ခက်ခဲနေတဲ့ အခိုက်အတန့်ကပဲ ဦးနှောက် ကြီးထွားနေတာပါ</text>
           <text x="800" y="800" text-anchor="middle" class="body">အလွယ်တကူ ပြန်ဖတ်ရတာ သက်တောင့်သက်သာ ရှိပေမဲ့ ၁ ပတ်အတွင်း တစ်ဝက်ကျော် မေ့သွားတတ်ပါတယ်</text>
@@ -527,10 +527,10 @@ lesson:
           </g>
         </svg>
 
-    # Slide 8: 3 Key Takeaways & Bridge to Lesson 1.2
+    # Slide 8: 3 Key Takeaways & Bridge to Lesson 02
     - id: s8-summary
       contentType: html
-      name: "အနှစ်ချုပ် ၃ ချက်နှင့် Lesson 1.2 သို့ ချိတ်ဆက်မှု"
+      name: "အနှစ်ချုပ် ၃ ချက်နှင့် သင်ခန်းစာ ၂ သို့ ချိတ်ဆက်မှု"
       content: |
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
           <style>
@@ -560,7 +560,7 @@ lesson:
             <text x="145" y="675" class="body">Books &amp; Docs နဲ့ အခြေခံတည်ဆောက်၊ ကိုယ်တိုင် ရှင်းပြ၊ AI နဲ့ အားနည်းချက် ထောက်ခိုင်းပါ</text>
           </g>
           <rect x="100" y="748" width="1400" height="92" rx="16" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2.5"/>
-          <text x="800" y="805" text-anchor="middle" class="h2" fill="#fde68a">NEXT → LESSON 1.2: ကွက်လပ်တွေ ပေါ်လာပြီဆိုရင် Known / Unknown မြေပုံဆွဲပြီး A → B → C ဘယ်လို တည်ဆောက်မလဲ</text>
+          <text x="800" y="805" text-anchor="middle" class="h2" style="font-size:23px" fill="#fde68a">NEXT → LESSON 02: ကွက်လပ်တွေ တွေ့ပြီးရင် Known / Unknown မြေပုံဆွဲပြီး A → B → C ဘယ်လို တည်ဆောက်မလဲ</text>
         </svg>
 
   whiteboardAssets:
@@ -917,7 +917,7 @@ scenes:
       သုတေသနနဲ့ ရူပဗေဒ နိုဘယ်ဆု ရရှိခဲ့သူပါ။ သူ့ကို လူတွေက သင်္ချာတော်လွန်းလို့ချည်း မဟုတ်ဘဲ
       အရှုပ်ထွေးဆုံး ရူပဗေဒကို လူတိုင်း နားလည်အောင် ရှင်းပြနိုင်လို့ “The Great Explainer” လို့
       တင်စားခေါ်ဝေါ်ကြပါတယ်။
-      [[mark:fo-book]] MIT မှာ ကျောင်းတက်နေစဉ်ကတည်းက Feynman မှာ ထူးခြားတဲ့ အလေ့အကျင့်တစ်ခု
+      [[mark:fo-book]] Princeton မှာ Ph.D. စာမေးပွဲအတွက် ပြင်ဆင်နေစဉ်ကတည်းက Feynman မှာ ထူးခြားတဲ့ အလေ့အကျင့်တစ်ခု
       ရှိခဲ့ပါတယ်။ သူက စာအုပ်အလွတ်တစ်အုပ် ဝယ်ပြီး အဖုံးပေါ်မှာ “Notebook of Things I Don't Know
       About” — ငါ မသိသေးတဲ့ အရာများ မှတ်စုစာအုပ် လို့ ရေးထိုးထားခဲ့ပါတယ်။ လူအများစုက ကိုယ်
       မသိတာကို ရှက်ပြီး ဖုံးကွယ်တတ်ချိန်မှာ Feynman ကတော့ ကိုယ် နားမလည်သေးတဲ့ အပိုင်းတွေကို
@@ -1036,8 +1036,8 @@ scenes:
       [[mark:ex-open]] သဘောတရားချည်း ပြောနေရင် အပေါ်ယံ ဖြစ်နေပါလိမ့်မယ်။ ခုနက အင်တာဗျူးမှာ
       မေးခဲ့တဲ့ Web HTTP Caching ဆိုတဲ့ တကယ့် ခေါင်းစဉ်တစ်ခုကို Feynman ၄ ဆင့်အတိုင်း လက်တွေ့
       စမ်းလုပ်ကြည့်ကြရအောင်ပါ။
-      [[mark:ex-bad]] ပထမ မူကြမ်းကို ကြည့်ပါ။ Tutorial ကြည့်ပြီးခါစ လူတစ်ယောက်က “HTTP Caching
-      leverages Cache-Control headers and TTL invalidation to optimize client-side latency” လို့
+      [[mark:ex-bad]] ပထမ မူကြမ်းကို ကြည့်ပါ။ Tutorial ကြည့်ပြီးခါစ လူတစ်ယောက်က HTTP Caching ဆိုတာ
+      Cache-Control headers နဲ့ TTL invalidation ကို သုံးပြီး client-side latency ကို လျှော့ချပေးတယ် လို့
       ရေးချလိုက်တယ်။ အင်္ဂလိပ် ဗန်းစကားတွေ စုံနေလို့ ပညာရှင် ဆန်သလို ရှိပေမဲ့ Feynman စစ်ဆေးချက်နဲ့
       တစ်လုံးချင်း ဖိမေးကြည့်လိုက်ရင် ချက်ချင်း ပြိုကျပါတယ်။
       [[mark:ex-gaps]] မေးခွန်း ၁ — Cache-Control ဆိုတာ ဘယ်သူက ဘယ်သူ့ကို ဘယ်အချိန်မှာ ပို့တဲ့
@@ -1171,8 +1171,8 @@ scenes:
         }
     actions:
       - { id: show-s6a, type: slide.show, at: { mark: eco-open }, slideId: s6-ecosystem }
-      - { id: pt-s6a-12, type: slide.point, at: { mark: eco-12 }, target: { x: 0.23, y: 0.56 } }
-      - { id: pt-s6a-34, type: slide.point, at: { mark: eco-34 }, target: { x: 0.60, y: 0.56 } }
+      - { id: pt-s6a-12, type: slide.point, at: { mark: eco-12 }, target: { x: 0.14, y: 0.56 } }
+      - { id: pt-s6a-34, type: slide.point, at: { mark: eco-34 }, target: { x: 0.50, y: 0.56 } }
       - { id: pt-s6a-ai, type: slide.point, at: { mark: eco-ai }, target: { x: 0.87, y: 0.56 } }
       - { id: show-s6b, type: slide.show, at: { mark: ai-wrong }, slideId: s6-ai-workflow }
       - {
@@ -1250,17 +1250,17 @@ scenes:
         }
 
   - id: exercise-bridge
-    chapter: အနှစ်ချုပ်၊ ၁၅ မိနစ် လေ့ကျင့်ခန်းနဲ့ Lesson 1.2 ချိတ်ဆက်မှု
+    chapter: အနှစ်ချုပ်၊ ၁၅ မိနစ် လေ့ကျင့်ခန်းနဲ့ သင်ခန်းစာ ၂ ချိတ်ဆက်မှု
     narration: >-
       [[mark:sum-open]] ဒီနေ့ သင်ခန်းစာရဲ့ အနှစ်ချုပ် ၃ ချက်ကို ပြန်စုစည်းကြည့်ရအောင်ပါ။
       [[mark:sum-12]] ပထမ — ဗန်းစကားမပါဘဲ စာရွက်လွတ်ပေါ် ရိုးရိုး ရှင်းမပြနိုင်သေးရင် တကယ်
-      နားမလည်သေးပါဘူး။ ဒုတိယ — ပြန်ဖတ် Highlight ဆွဲမယ့်အစား စာပိတ် ပြန်ထုတ်တဲ့ Active Recall
+      နားမလည်သေးပါဘူး။ [[mark:sum-2]] ဒုတိယ — ပြန်ဖတ် Highlight ဆွဲမယ့်အစား စာပိတ် ပြန်ထုတ်တဲ့ Active Recall
       ကို Focused နဲ့ Diffuse နားချိန်တွေနဲ့ အလှည့်ကျ တွဲသုံးပါ။
       [[mark:sum-3]] တတိယ — AI ကို အစားတွေးခိုင်းသူ မလုပ်ဘဲ ကိုယ့်ကွက်လပ်ကို ထောက်ပြပေးမယ့်
       Socratic Sparring Partner အဖြစ် သုံးပါ။
       [[mark:sum-bridge]] အခု စာရွက်လွတ်ပေါ် ရှင်းပြလိုက်တဲ့အခါ ကိုယ့်အသိပညာထဲက ကွက်လပ်တွေ
       ပေါ်ထွက်လာပါလိမ့်မယ်။ အဲဒီ မသိသေးတဲ့ အရာတွေကို ဘယ်လို စနစ်တကျ မြေပုံဆွဲပြီး အခြေခံ A ကနေ
-      B၊ B ကနေ C အထိ ဖြတ်လမ်းမလိုက်ဘဲ တည်ဆောက်မလဲ ဆိုတာကို နောက်သင်ခန်းစာ Lesson 1.2 မှာ
+      B၊ B ကနေ C အထိ ဖြတ်လမ်းမလိုက်ဘဲ တည်ဆောက်မလဲ ဆိုတာကို နောက်သင်ခန်းစာ ၂ မှာ
       ဆက်လက် လေ့လာသွားမှာ ဖြစ်ပါတယ်။
       [[mark:prac-open]] ဒီသင်ခန်းစာ ပြီးတာနဲ့ ချက်ချင်း လုပ်ကြည့်ရမယ့် ၁၅ မိနစ် လက်တွေ့
       လေ့ကျင့်ခန်းကို မှတ်စုထဲမှာ ကြည့်ပါ။ ကိုယ် နားလည်ပြီးသားလို့ ထင်နေတဲ့ ခေါင်းစဉ်တစ်ခု —
@@ -1269,7 +1269,7 @@ scenes:
       စာမျက်နှာ တစ်မျက်နှာ ရေးချကြည့်ပါ။ ဘယ်နေရာမှာ ထစ်သွားလဲ အနီနဲ့ ဝိုင်းပြီး မူရင်း
       အရင်းအမြစ် ပြန်ဖတ်ကာ ဥပမာတစ်ခုနဲ့ ပြန်ပြင်ရေးပါ။
       [[mark:prac-end]] မှတ်ထားပါ — စာရွက်လွတ်ပေါ်မှာ ထစ်သွားတာဟာ ရှက်စရာ မဟုတ်ပါဘူး။
-      အဲဒါဟာ တကယ့် သင်ယူမှု စတင်ပြီဆိုတဲ့ အကောင်းဆုံး လက္ခဏာပါ။ Lesson 1.2 မှာ ပြန်တွေ့ကြမယ် ခင်ဗျာ။
+      အဲဒါဟာ တကယ့် သင်ယူမှု စတင်ပြီဆိုတဲ့ အကောင်းဆုံး လက္ခဏာပါ။ သင်ခန်းစာ ၂ မှာ ပြန်တွေ့ကြမယ် ခင်ဗျာ။
     sources:
       - {
           title: "Life, Learning & Career Mastery — Lesson 1.1 Practice",
@@ -1278,7 +1278,8 @@ scenes:
     actions:
       - { id: wb2-close, type: whiteboard.apply, at: { mark: sum-open }, open: false }
       - { id: show-s8, type: slide.show, at: { mark: sum-open }, slideId: s8-summary }
-      - { id: pt-s8-12, type: slide.point, at: { mark: sum-12 }, target: { x: 0.48, y: 0.42 } }
+      - { id: pt-s8-12, type: slide.point, at: { mark: sum-12 }, target: { x: 0.48, y: 0.32 } }
+      - { id: pt-s8-2, type: slide.point, at: { mark: sum-2 }, target: { x: 0.48, y: 0.51 } }
       - { id: pt-s8-3, type: slide.point, at: { mark: sum-3 }, target: { x: 0.48, y: 0.72 } }
       - {
           id: pt-s8-bridge,

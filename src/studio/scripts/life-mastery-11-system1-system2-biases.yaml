@@ -199,7 +199,7 @@ lesson:
           <g class="k3">
             <rect x="1060" y="230" width="445" height="420" rx="22" fill="#171936" stroke="#a78bfa" stroke-width="2.5"/>
             <text x="1100" y="292" class="tag" fill="#c084fc">ARGUMENT TRAP</text>
-            <text x="1100" y="346" class="h2" fill="#f8fafc">Facebook ငြင်းခုံမှုနဲ့ Echo Chamber</text>
+            <text x="1100" y="346" class="h2" style="font-size:23px" fill="#f8fafc">Facebook ငြင်းခုံမှုနဲ့ Echo Chamber</text>
             <text x="1100" y="415" class="body">ကိုယ်ကြိုက်တဲ့ အမြင်ကိုပဲ Like ပေး၊</text>
             <text x="1100" y="455" class="body">မတူတဲ့ အချက်အလက် တွေ့ရင်</text>
             <text x="1100" y="495" class="body">ချက်ချင်း ဒေါသထွက် ပယ်ချခြင်း</text>
@@ -226,7 +226,7 @@ lesson:
           </style>
           <rect width="1600" height="900" class="bg"/>
           <text x="100" y="92" class="tag" fill="#38bdf8">PART 1 · ORIGIN &amp; EVOLUTIONARY NEUROSCIENCE</text>
-          <text x="100" y="156" class="title">ဘာကြောင့် ဦးနှောက်က ဖြတ်လမ်း (Heuristics) တွေ သုံးဖို့ ဖန်တီးခံထားရသလဲ</text>
+          <text x="100" y="156" class="title" style="font-size:38px">ဘာကြောင့် ဦးနှောက်က ဖြတ်လမ်း (Heuristics) တွေ သုံးဖို့ ဖန်တီးခံထားရသလဲ</text>
           <rect x="95" y="225" width="680" height="585" rx="24" fill="#111c34" stroke="#38bdf8" stroke-width="2.5"/>
           <text x="140" y="288" class="tag" fill="#38bdf8">NOBEL PRIZE 2002 · BEHAVIORAL ECONOMICS</text>
           <text x="140" y="344" class="h2" fill="#f8fafc">Daniel Kahneman &amp; Amos Tversky</text>
@@ -237,7 +237,7 @@ lesson:
           <text x="170" y="582" class="body">လူတွေရဲ့ အမှားတွေဟာ ကျပန်း မဟုတ်ဘဲ</text>
           <text x="140" y="665" class="body" fill="#fde68a">ကြိုတင် ခန့်မှန်းလို့ရတဲ့ စနစ်တကျ ဘက်လိုက်မှု</text>
           <text x="140" y="708" class="body" fill="#fde68a">(Predictable Cognitive Biases) တွေ ဖြစ်ကြောင်း</text>
-          <text x="140" y="752" class="body" fill="#38bdf8">သက်သေပြပြီး ၂၀၀၂ မှာ နိုဘယ်ဆု ရရှိခဲ့ပါတယ်</text>
+          <text x="140" y="752" class="body" style="font-size:19px" fill="#38bdf8">သက်သေပြခဲ့ပြီး Kahneman ဟာ ၂၀၀၂ မှာ နိုဘယ်ဆု ရရှိခဲ့တယ်</text>
 
           <rect x="825" y="225" width="680" height="585" rx="24" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2.5"/>
           <text x="870" y="288" class="tag" fill="#fbbf24">EVOLUTIONARY ENERGY BUDGET</text>
@@ -248,10 +248,10 @@ lesson:
           <rect x="1185" y="395" width="275" height="170" rx="18" fill="#451a03" stroke="#f59e0b" stroke-width="3" class="bar"/>
           <text x="1322" y="472" text-anchor="middle" class="num" fill="#fbbf24">20%</text>
           <text x="1322" y="525" text-anchor="middle" class="body" fill="#fde68a">စွမ်းအင် သုံးစွဲမှု</text>
-          <text x="870" y="635" class="body">ရှေးခေတ် တောထဲမှာ ခြုံပုတ် လှုပ်တာမြင်ရင် ကျားလား၊</text>
-          <text x="870" y="678" class="body">လေတိုက်တာလား တွက်နေရင် အသက်ဆုံးမယ် — ချက်ချင်းပြေးမှ ရှင်မယ်</text>
-          <text x="870" y="742" class="h2" fill="#fbbf24">တောထဲမှာ အသက်ကယ်ခဲ့တဲ့ ဖြတ်လမ်းတွေက</text>
-          <text x="870" y="782" class="body" fill="#fde68a">ခေတ်သစ် ငွေကြေးနဲ့ အလုပ်ခွင်မှာ Bias ထောင်ချောက် ဖြစ်လာတယ်</text>
+          <text x="870" y="635" class="body" style="font-size:19px">ရှေးခေတ် တောထဲမှာ ခြုံပုတ် လှုပ်တာမြင်ရင် ကျားလား၊</text>
+          <text x="870" y="678" class="body" style="font-size:19px">လေတိုက်တာလား တွက်နေရင် အသက်ဆုံးမယ် — ချက်ချင်းပြေးမှ ရှင်မယ်</text>
+          <text x="870" y="742" class="h2" style="font-size:24px" fill="#fbbf24">တောထဲမှာ အသက်ကယ်ခဲ့တဲ့ ဖြတ်လမ်းတွေက</text>
+          <text x="870" y="782" class="body" style="font-size:19px" fill="#fde68a">ခေတ်သစ် ငွေကြေးနဲ့ အလုပ်ခွင်မှာ Bias ထောင်ချောက် ဖြစ်လာတယ်</text>
         </svg>
 
     # Slide 2B: Charlie Munger — 25 Misjudgments & Lollapalooza Effect
@@ -270,22 +270,22 @@ lesson:
           </style>
           <rect width="1600" height="900" class="bg"/>
           <text x="100" y="92" class="tag" fill="#a78bfa">POOR CHARLIE'S ALMANACK · CHARLIE MUNGER</text>
-          <text x="100" y="156" class="title">Bias တွေ တစ်ခုတည်း မလာဘူး — ပေါင်းမိရင် Lollapalooza Effect ဖြစ်တယ်</text>
+          <text x="100" y="156" class="title" style="font-size:38px">Bias တွေ တစ်ခုတည်း မလာဘူး — ပေါင်းမိရင် Lollapalooza Effect ဖြစ်တယ်</text>
           <rect x="95" y="235" width="440" height="125" rx="18" fill="#111c34" stroke="#38bdf8" stroke-width="2.5"/>
           <text x="130" y="285" class="h2" fill="#38bdf8">1. Social Proof</text>
-          <text x="130" y="330" class="body">“လူတိုင်း ဝယ်နေကြပြီ၊ ငါလည်း ဝယ်မယ်”</text>
+          <text x="130" y="330" class="body" style="font-size:19px">“လူတိုင်း ဝယ်နေကြပြီ၊ ငါလည်း ဝယ်မယ်”</text>
 
           <rect x="95" y="395" width="440" height="125" rx="18" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2.5"/>
           <text x="130" y="445" class="h2" fill="#fbbf24">2. Scarcity &amp; Urgency</text>
-          <text x="130" y="490" class="body">“ဒီနေ့ နောက်ဆုံး ၃ နေရာပဲ ကျန်တော့တယ်!”</text>
+          <text x="130" y="490" class="body" style="font-size:19px">“ဒီနေ့ နောက်ဆုံး ၃ နေရာပဲ ကျန်တော့တယ်!”</text>
 
           <rect x="95" y="555" width="440" height="125" rx="18" fill="#171936" stroke="#a78bfa" stroke-width="2.5"/>
           <text x="130" y="605" class="h2" fill="#c084fc">3. Authority &amp; Consistency</text>
-          <text x="130" y="650" class="body">“နာမည်ကြီး ပုဂ္ဂိုလ်က ထောက်ခံထားတာ”</text>
+          <text x="130" y="650" class="body" style="font-size:19px">“နာမည်ကြီး ပုဂ္ဂိုလ်က ထောက်ခံထားတာ”</text>
 
           <rect x="95" y="715" width="440" height="125" rx="18" fill="#0d281f" stroke="#22c55e" stroke-width="2.5"/>
           <text x="130" y="765" class="h2" fill="#4ade80">4. Incentive-Caused Bias</text>
-          <text x="130" y="810" class="body">“ကော်မရှင် ရမယ့်သူက အရမ်း ချီးကျူးပြော”</text>
+          <text x="130" y="810" class="body" style="font-size:19px">“ကော်မရှင် ရမယ့်သူက အရမ်း ချီးကျူးပြော”</text>
 
           <path d="M555 298 L720 480 M555 458 L720 515 M555 618 L720 555 M555 778 L720 595" fill="none" stroke="#ef4444" stroke-width="4" stroke-dasharray="10 6"/>
 
@@ -309,7 +309,7 @@ lesson:
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
           <style>
             .bg{fill:#0b1120}.title{font:700 45px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .h2{font:700 30px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .h2{font:700 30px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 19px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
             .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
             @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
             .a{animation:fadeUp .5s ease-out both}.b{animation:fadeUp .5s .25s ease-out both}
@@ -329,7 +329,7 @@ lesson:
             <text x="170" y="582" class="h2" fill="#bae6fd">လက်တွေ့ ဥပမာ</text>
             <text x="170" y="625" class="body">စီးပွားရေးတစ်ခု စချင်ရင် “အောင်မြင်သူတွေ” အကြောင်းပဲ</text>
             <text x="170" y="660" class="body">YouTube မှာ ရှာကြည့်ပြီး ကျရှုံးသူတွေရဲ့ စာရင်းကို မဖတ်ခြင်း</text>
-            <text x="140" y="750" class="h2" fill="#4ade80">ဖြေဆေး: “ငါ မှားနေကြောင်း ဘာက သက်သေပြမလဲ” အရင်ရှာပါ</text>
+            <text x="140" y="750" class="h2" style="font-size:20px" fill="#4ade80">ဖြေဆေး: “ငါ မှားနေကြောင်း ဘာက သက်သေပြမလဲ” အရင်ရှာပါ</text>
           </g>
           <g class="b">
             <rect x="825" y="225" width="680" height="590" rx="24" fill="#2a1215" stroke="#ef4444" stroke-width="3"/>
@@ -342,7 +342,7 @@ lesson:
             <text x="900" y="582" class="h2" fill="#fca5a5">လက်တွေ့ ဥပမာ</text>
             <text x="900" y="625" class="body">“သိန်း ၅၀ ရင်းထားပြီးပြီ၊ ၃ နှစ် လုပ်ထားပြီးပြီမို့ မထွက်နိုင်ဘူး”</text>
             <text x="900" y="660" class="body">ဆိုပြီး ရှုံးနေတဲ့ လမ်းထဲမှာ နောက်ထပ် ငွေနဲ့ အချိန် ထပ်ထည့်ခြင်း</text>
-            <text x="870" y="750" class="h2" fill="#fde68a">ဖြေဆေး: “ဒီနေ့ အစကနေ စရမယ်ဆိုရင် ဒါကို ရွေးဦးမလား”</text>
+            <text x="870" y="750" class="h2" style="font-size:20px" fill="#fde68a">ဖြေဆေး: “ဒီနေ့ အစက စရရင် ဒါကို ရွေးဦးမလား” မေးပါ</text>
           </g>
         </svg>
 
@@ -354,7 +354,7 @@ lesson:
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
           <style>
             .bg{fill:#0b1120}.title{font:700 45px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .h2{font:700 29px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .h2{font:700 29px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 18px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
             .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
             @keyframes drawCurve{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}
             .curve{stroke-dasharray:600;animation:drawCurve 1.6s ease-out both}
@@ -376,20 +376,20 @@ lesson:
           <text x="580" y="405" class="body" fill="#86efac">+1x ပျော်ရွှင်မှု</text>
           <text x="180" y="645" class="body" fill="#fca5a5">-2x နာကျင်မှု!</text>
           <text x="140" y="732" class="body">၁ သိန်း ဆုံးရှုံးရတဲ့ နာကျင်မှုက ၁ သိန်း ရတဲ့ ပျော်ရွှင်မှုထက်</text>
-          <text x="140" y="772" class="h2" fill="#fde68a">၂ ဆ ပိုပြင်းလို့ လူတွေ မစွန့်စားရဲဘဲ ငြိမ်နေတတ်တယ်</text>
+          <text x="140" y="772" class="h2" style="font-size:20px" fill="#fde68a">၂ ဆ ပိုပြင်းလို့ လူတွေ မစွန့်စားရဲဘဲ ငြိမ်နေတတ်တယ်</text>
 
           <rect x="825" y="225" width="680" height="590" rx="24" fill="#2b1b0e" stroke="#f59e0b" stroke-width="3"/>
           <text x="870" y="285" class="tag" fill="#fbbf24">BIAS 4 · FIRST NUMBER HIJACK</text>
           <text x="870" y="338" class="h2" fill="#f8fafc">Anchoring Effect (ပထမကိန်းဂဏန်း စွဲကပ်မှု)</text>
           <text x="870" y="400" class="body">ပထမဆုံး မြင်လိုက်၊ ကြားလိုက်ရတဲ့ ကိန်းဂဏန်းက</text>
-          <text x="870" y="440" class="body">ကျောက်ဆူးလို စွဲသွားပြီး နောက်ဆက်တွဲ ဆုံးဖြတ်ချက်ကို ဆွဲချခြင်း</text>
+          <text x="870" y="440" class="body">ကျောက်ဆူးလို စွဲသွားပြီး နောက်ဆုံးဖြတ်ချက်ကို ဆွဲချခြင်း</text>
           <rect x="870" y="485" width="590" height="105" rx="16" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
           <text x="900" y="530" class="h2" fill="#fde68a">ဈေးဝယ် ဥပမာ</text>
           <text x="900" y="570" class="body">မူလ ၂ သိန်းကို ခြစ်ပြီး ၁ သိန်းခွဲ ရေးထားရင် ဈေးပေါတယ် ထင်မိ</text>
           <rect x="870" y="615" width="590" height="105" rx="16" fill="#0d281f" stroke="#22c55e" stroke-width="2"/>
           <text x="900" y="660" class="h2" fill="#86efac">လစာ ညှိနှိုင်းမှု ဥပမာ</text>
-          <text x="900" y="700" class="body">အလုပ်ရှင်က လစာနည်းနည်း အရင်ပြောလိုက်ရင် ကိုယ့်တောင်းဆိုမှု နိမ့်သွား</text>
-          <text x="870" y="772" class="h2" fill="#38bdf8">ဖြေဆေး: ဈေးကွက်ပေါက်ဈေးကို အရင် စုဆောင်းပြီး Anchor ချပါ</text>
+          <text x="900" y="700" class="body">အလုပ်ရှင်က လစာနည်းနည်း အရင်ပြောရင် ကိုယ့်တောင်းဆိုမှု နိမ့်သွား</text>
+          <text x="870" y="772" class="h2" style="font-size:20px" fill="#38bdf8">ဖြေဆေး: ဈေးကွက်ပေါက်ဈေး အရင်စစ်ပြီး ကိုယ်တိုင် Anchor ချပါ</text>
         </svg>
 
     # Slide 4C: Biases 5 & 6 — Availability Heuristic & Survivorship Bias (WWII Bomber)
@@ -400,7 +400,7 @@ lesson:
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
           <style>
             .bg{fill:#0b1120}.title{font:700 45px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .h2{font:700 29px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .h2{font:700 29px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 18px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
             .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
             @keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
             .hit{animation:blink 1.8s ease-in-out infinite}
@@ -420,22 +420,23 @@ lesson:
           <text x="170" y="578" class="h2" fill="#bae6fd">Facebook Feed ထောင်ချောက်</text>
           <text x="170" y="622" class="body">လေယာဉ်ပျက်ကျသတင်း ၁ ခု မြင်ပြီး လေယာဉ်ကြောက်ပေမဲ့</text>
           <text x="170" y="658" class="body">နေ့စဉ် ယာဉ်တိုက်မှု အန္တရာယ်ကိုတော့ ပေါ့ဆနေတတ်တယ်</text>
-          <text x="140" y="750" class="h2" fill="#4ade80">ဖြေဆေး: ခံစားချက်အစား တကယ့် စာရင်းဇယားကို ကြည့်ပါ</text>
+          <text x="140" y="750" class="h2" style="font-size:19px" fill="#4ade80">ဖြေဆေး: ခံစားချက်အစား တကယ့် စာရင်းဇယားကို ကြည့်ပါ</text>
 
           <rect x="785" y="225" width="720" height="590" rx="24" fill="#0d281f" stroke="#22c55e" stroke-width="3"/>
           <text x="830" y="285" class="tag" fill="#4ade80">BIAS 6 · ABRAHAM WALD'S WWII BOMBER</text>
           <text x="830" y="338" class="h2" fill="#f8fafc">Survivorship Bias (ရှင်သန်သူကိုပဲ မြင်ခြင်း)</text>
-          <g transform="translate(960,365)">
+          <g transform="translate(860,365)">
             <path d="M180 15 L205 95 L345 140 L345 170 L205 155 L200 225 L255 255 L255 275 L180 260 L105 275 L105 255 L160 225 L155 155 L15 170 L15 140 L155 95 Z" fill="#1e293b" stroke="#94a3b8" stroke-width="3"/>
             <circle cx="80" cy="150" r="7" fill="#ef4444" class="hit"/><circle cx="115" cy="145" r="7" fill="#ef4444" class="hit"/>
             <circle cx="250" cy="148" r="7" fill="#ef4444" class="hit"/><circle cx="290" cy="155" r="7" fill="#ef4444" class="hit"/>
             <circle cx="180" cy="200" r="7" fill="#ef4444" class="hit"/><circle cx="140" cy="255" r="7" fill="#ef4444" class="hit"/>
             <circle cx="180" cy="85" r="22" fill="none" stroke="#22c55e" stroke-width="3.5" stroke-dasharray="6 4"/>
-            <text x="220" y="92" class="body" fill="#4ade80">အင်ဂျင်/ကော့ပစ် (ဒီမှာ သံချပ်ကာတပ်!)</text>
+            <text x="220" y="82" class="body" fill="#4ade80">အင်ဂျင် / ကော့ပစ်</text>
+            <text x="220" y="110" class="body" fill="#86efac">(ဒီမှာ သံချပ်ကာတပ်!)</text>
           </g>
           <text x="830" y="695" class="body">ပြန်ရောက်လာတဲ့ လေယာဉ်က အနီစက်တွေက မသေနိုင်တဲ့ နေရာတွေပါ။</text>
           <text x="830" y="735" class="body" fill="#86efac">အင်ဂျင်ထိတဲ့ လေယာဉ်တွေက ပျက်ကျသွားလို့ ပြန်မရောက်လာတာ!</text>
-          <text x="830" y="782" class="h2" fill="#fde68a">အောင်မြင်သူ ၁ ယောက်တည်း မကြည့်နဲ့ — ကျရှုံးသူ ၉၉ ယောက်ကိုပါ စစ်ပါ</text>
+          <text x="830" y="782" class="h2" style="font-size:20px" fill="#fde68a">အောင်မြင်သူ ၁ ဦးတည်း မကြည့် — ကျရှုံးသူ ၉၉ ဦးပါ စစ်ပါ</text>
         </svg>
 
     # Slide 5: Failure Modes — Why Knowing Bias Names Doesn't Cure Them
@@ -471,7 +472,7 @@ lesson:
           <g class="f2">
             <rect x="577" y="235" width="445" height="445" rx="22" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2.5"/>
             <text x="617" y="295" class="tag" fill="#fbbf24">TRAP 2 · LAWYER MODE</text>
-            <text x="617" y="348" class="h2" fill="#fde68a">ဉာဏ်ကောင်းလေ ဆင်ခြေကောင်းလေ</text>
+            <text x="617" y="348" class="h2" style="font-size:23px" fill="#fde68a">ဉာဏ်ကောင်းလေ ဆင်ခြေကောင်းလေ</text>
             <text x="617" y="418" class="body">System 1 က အရင် ဆုံးဖြတ်ပြီး</text>
             <text x="617" y="458" class="body">System 2 ကို သိပ္ပံပညာရှင်လို</text>
             <text x="617" y="498" class="body">အမှန်ရှာမခိုင်းဘဲ၊ ရှေ့နေလို</text>
@@ -489,7 +490,7 @@ lesson:
             <text x="1100" y="498" class="body">ဖြစ်နေချိန် System 2 စွမ်းအင်ကုန်ပြီး</text>
             <text x="1100" y="538" class="body">System 1 က လုံးဝ အာဏာသိမ်းတယ်</text>
             <text x="1100" y="625" class="body" fill="#c084fc">ညသန်းခေါင် စိတ်ညစ်ချိန် ချတဲ့</text>
-            <text x="1100" y="658" class="body" fill="#c084fc">ဆုံးဖြတ်ချက် ၉၀% က နောင်တရစေ</text>
+            <text x="1100" y="658" class="body" fill="#c084fc">ဆုံးဖြတ်ချက် အများစုက နောင်တရစေ</text>
           </g>
 
           <rect x="95" y="720" width="1410" height="105" rx="18" fill="#0d281f" stroke="#22c55e" stroke-width="2.5"/>
@@ -513,7 +514,7 @@ lesson:
           </style>
           <rect width="1600" height="900" class="bg"/>
           <text x="100" y="92" class="tag" fill="#22c55e">DEBIASING PLAYBOOK · PART 1 · GARY KLEIN &amp; CHARLIE MUNGER</text>
-          <text x="100" y="156" class="title">Pre-mortem &amp; Inversion — မစခင်ကတည်းက ကျရှုံးမှုကို ကြိုမြင်အောင် ကြည့်ပါ</text>
+          <text x="100" y="156" class="title" style="font-size:36px">Pre-mortem &amp; Inversion — မစခင်ကတည်းက ကျရှုံးမှုကို ကြိုမြင်အောင် ကြည့်ပါ</text>
 
           <rect x="95" y="245" width="530" height="535" rx="24" fill="#111c34" stroke="#38bdf8" stroke-width="2.5"/>
           <text x="140" y="308" class="tag" fill="#38bdf8">NORMAL PLANNING (OPTIMISM BIAS)</text>
@@ -522,7 +523,7 @@ lesson:
           <text x="140" y="485" class="body">• သတိပေးချင်သူက အဖွဲ့ဖျက်သူ ထင်ခံရမှာ စိုး</text>
           <text x="140" y="535" class="body">• အန္တရာယ်တွေ ဖုံးကွယ်ပြီး ကျရှုံးမှ Post-mortem</text>
           <text x="140" y="585" class="body">  (သေဆုံးပြီးမှ စစ်ဆေးမှု) လုပ်ရတယ်</text>
-          <text x="140" y="685" class="h2" fill="#f87171">အချိန်နဲ့ ငွေ ဆုံးရှုံးပြီးမှ သိရတယ်</text>
+          <text x="140" y="685" class="h2" style="font-size:23px" fill="#f87171">အချိန်နဲ့ ငွေ ဆုံးရှုံးပြီးမှ သိရတယ်</text>
 
           <circle cx="800" cy="512" r="95" fill="#1e293b" stroke="#f59e0b" stroke-width="4" stroke-dasharray="14 10" class="ring"/>
           <text x="800" y="505" text-anchor="middle" class="h2" fill="#fbbf24">INVERT</text>
@@ -537,7 +538,7 @@ lesson:
           <text x="1020" y="575" class="body">   အကြောင်းရင်း ၅ ချက် ရေးချပါ</text>
           <text x="1020" y="635" class="body">၃။ အကြီးဆုံး အန္တရာယ် ၂ ခုကို ဒီနေ့ကတည်းက</text>
           <text x="1020" y="675" class="body">   ကာကွယ်မယ့် အစီအမံ ထည့်သွင်းပါ</text>
-          <text x="1020" y="742" class="h2" fill="#4ade80">သေစေမယ့် အမှားကြီးတွေ ကြိုရှောင်နိုင်!</text>
+          <text x="1020" y="742" class="h2" style="font-size:23px" fill="#4ade80">သေစေမယ့် အမှားကြီးတွေ ကြိုရှောင်နိုင်!</text>
         </svg>
 
     # Slide 6B: Debiasing Playbook Part 2 — Outside View, Steelmanning & Cooling-Off
@@ -548,7 +549,7 @@ lesson:
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
           <style>
             .bg{fill:#0b1120}.title{font:700 45px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 19px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
             .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
             @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
             .p1{animation:fadeUp .45s ease-out both}.p2{animation:fadeUp .45s .15s ease-out both}.p3{animation:fadeUp .45s .3s ease-out both}.p4{animation:fadeUp .45s .45s ease-out both}
@@ -611,7 +612,7 @@ lesson:
           </style>
           <rect width="1600" height="900" class="bg"/>
           <text x="100" y="92" class="tag" fill="#38bdf8">LESSON 11 RECAP · CLEAR THINKING OS</text>
-          <text x="100" y="156" class="title">ဘက်လိုက်မှု ကင်းတဲ့ ဆုံးဖြတ်ချက် ချမှတ်သူ ဖြစ်ဖို့ အချက် ၄ ချက်</text>
+          <text x="100" y="156" class="title">ဘက်လိုက်မှု ကင်းတဲ့ ဆုံးဖြတ်ချက် ချမှတ်သူ ဖြစ်ဖို့ အချက် ၃ ချက်</text>
 
           <rect x="95" y="225" width="330" height="360" rx="22" fill="#111c34" stroke="#38bdf8" stroke-width="2.5"/>
           <text x="128" y="285" class="tag" fill="#38bdf8">01 · DUAL ENGINE</text>
@@ -626,7 +627,7 @@ lesson:
           <text x="488" y="340" class="h2" fill="#f8fafc">ထောင်ချောက် ၆ ခု</text>
           <text x="488" y="405" class="body">Confirmation · Sunk Cost</text>
           <text x="488" y="445" class="body">Loss Aversion · Anchor</text>
-          <text x="488" y="485" class="body">Availability · Survivorship</text>
+          <text x="488" y="485" class="body" style="font-size:19px">Availability · Survivorship</text>
           <text x="488" y="525" class="body" fill="#fca5a5">ပေါင်းမိရင် Lollapalooza!</text>
 
           <rect x="815" y="225" width="330" height="360" rx="22" fill="#0d281f" stroke="#22c55e" stroke-width="2.5"/>
@@ -639,7 +640,7 @@ lesson:
 
           <rect x="1175" y="225" width="330" height="360" rx="22" fill="#171936" stroke="#a78bfa" stroke-width="3" class="next"/>
           <text x="1208" y="285" class="tag" fill="#c084fc">NEXT · LESSON 12</text>
-          <text x="1208" y="340" class="h2" fill="#ddd6fe">Emotional Intelligence</text>
+          <text x="1208" y="340" class="h2" style="font-size:23px" fill="#ddd6fe">Emotional Intelligence</text>
           <text x="1208" y="405" class="body">System 1 ကို နောက်ကွယ်က</text>
           <text x="1208" y="445" class="body">မောင်းနှင်နေတဲ့ ဒေါသ၊</text>
           <text x="1208" y="485" class="body">ကြောက်စိတ်နဲ့ စိတ်ခံစားချက်</text>
@@ -812,7 +813,7 @@ lesson:
         y: 450,
         width: 720,
         height: 36,
-        text: "ဂ) သိန်း ၈၀ ကို မေ့ပြီး ရှေ့ဆက်ရင်းမလား Base-Rate နဲ့ စစ်မယ်",
+        text: "ဂ) သိန်း ၈၀ ကို မေ့ပြီး Base-Rate နဲ့ ပြန်စစ်မယ်",
         fontSize: 28,
         strokeColor: "#2f9e44",
       }
@@ -854,7 +855,7 @@ scenes:
   - id: hook
     chapter: ဖုန်းနဲ့ ကာဗာ ပဟေဠိနဲ့ Autopilot အမှားများ
     narration: >-
-      [[mark:h-open]] မင်္ဂလာပါ ခင်ဗျာ။ ပြီးခဲ့တဲ့ သင်ခန်းစာ ၁၀ မှာ စာဖတ်ခြင်းနဲ့ တစ်သက်တာ သင်ယူမှုကို
+      [[mark:h-open]] မင်္ဂလာပါ ခင်ဗျာ။ ပြီးခဲ့တဲ့ သင်ခန်းစာ ၁၀ မှာ သုတနဲ့ ရသ မျှတစွာ စာဖတ်ခြင်းကို
       လေ့လာခဲ့ပြီးပြီဆိုတော့ ဒီနေ့ သင်ခန်းစာ ၁၁ မှာတော့ ကျွန်တော်တို့ ဦးနှောက်ကိုယ်တိုင် ဘယ်လို
       အလုပ်လုပ်သလဲနဲ့ ဘာကြောင့် ဆုံးဖြတ်ချက်တွေ မှားတတ်သလဲ ဆိုတာကို နက်နက်ရှိုင်းရှိုင်း သင်ယူကြပါမယ်။
       [[mark:h-puzzle]] သီအိုရီ မစခင် ၃ စက္ကန့်အတွင်း ဖြေရမယ့် ပဟေဠိလေး တစ်ခု စမ်းကြည့်ရအောင်ပါ။
@@ -902,7 +903,8 @@ scenes:
       [[mark:sc-kt]] အဲဒီ အယူအဆကို လုံးဝ ပြောင်းပြန်လှန်ပစ်လိုက်သူတွေကတော့ စိတ်ပညာရှင် Daniel Kahneman နဲ့
       Amos Tversky တို့ပါ။ ၁၉၇၉ မှာ သူတို့ ထုတ်ဝေခဲ့တဲ့ Prospect Theory သုတေသနက လူသားတွေရဲ့
       ဆုံးဖြတ်ချက် အမှားတွေဟာ ကျပန်း မဟုတ်ဘဲ ကြိုတင် ခန့်မှန်းလို့ရတဲ့ စနစ်တကျ ဘက်လိုက်မှု
-      Cognitive Biases တွေ ဖြစ်ကြောင်း သက်သေပြခဲ့ပြီး ၂၀၀၂ ခုနှစ်မှာ စီးပွားရေး နိုဘယ်ဆု ရရှိခဲ့ပါတယ်။
+      Cognitive Biases တွေ ဖြစ်ကြောင်း သက်သေပြခဲ့ပြီး၊ Amos Tversky ၁၉၉၆ မှာ ကွယ်လွန်သွားပေမဲ့
+      သူတို့ နှစ်ဦးရဲ့ ပူးတွဲသုတေသနအတွက် Daniel Kahneman ဟာ ၂၀၀၂ ခုနှစ်မှာ စီးပွားရေး နိုဘယ်ဆု ရရှိခဲ့ပါတယ်။
       [[mark:sc-evo]] ဒါဆို ဘာကြောင့် ကျွန်တော်တို့ ဦးနှောက်မှာ ဒီလို ဘက်လိုက်မှုတွေ ပါလာတာလဲ။
       ဆင့်ကဲဖြစ်စဉ် သိပ္ပံအရ ကြည့်ရင် အရမ်း ရှင်းပါတယ်။ လူ့ဦးနှောက်က ခန္ဓာကိုယ် အလေးချိန်ရဲ့
       ၂ ရာခိုင်နှုန်းပဲ ရှိပေမဲ့၊ နေ့စဉ် သုံးစွဲတဲ့ စွမ်းအင် ကယ်လိုရီအားလုံးရဲ့ ၂၀ ရာခိုင်နှုန်းလောက်ကို
@@ -1024,7 +1026,7 @@ scenes:
   - id: six-biases
     chapter: မြန်မာ့ဘဝနဲ့ အလုပ်ခွင်ထဲက ထိခိုက်မှုအကြီးဆုံး Bias ၆ မျိုး
     narration: >-
-      [[mark:b-open]] အခု မြန်မာ့နေ့စဉ်ဘဝ၊ အလုပ်ခွင်နဲ့ ငွေကြေး ဆုံးဖြတ်ချက်တွေမှာ အကြီးမားဆုံး
+      [[mark:b-open]] သင်ခန်းစာ ၂ မှာ လေ့လာခဲ့တဲ့ Dunning-Kruger Effect အပြင်၊ အခု မြန်မာ့နေ့စဉ်ဘဝ၊ အလုပ်ခွင်နဲ့ ငွေကြေး ဆုံးဖြတ်ချက်တွေမှာ အကြီးမားဆုံး
       ထိခိုက်စေတတ်တဲ့ Cognitive Bias ၆ မျိုးကို လက်တွေ့ ဥပမာတွေနဲ့ တစ်ခုချင်း ခွဲခြမ်းစိတ်ဖြာကြည့်ရအောင်ပါ။
       [[mark:b-1]] ပထမတစ်ခုက Confirmation Bias ပါ။ ကိုယ်ကြိုတင် ယုံကြည်ထားတာ မှန်ကြောင်း သက်သေပြတဲ့
       သတင်း၊ ပို့စ်နဲ့ အချက်အလက်တွေကိုပဲ ရွေးရှာဖတ်ပြီး ဆန့်ကျင်ဘက် သက်သေကို မျက်ကွယ်ပြုတာပါ။
@@ -1224,14 +1226,14 @@ scenes:
   - id: recap-practice
     chapter: အနှစ်ချုပ်၊ ၁၅ မိနစ် Pre-mortem လေ့ကျင့်ခန်းနဲ့ Lesson 12 ချိတ်ဆက်မှု
     narration: >-
-      [[mark:rc-open]] ဒီနေ့ သင်ခန်းစာ ၁၁ ကို အချက် ၄ ချက်နဲ့ ပြန်ချုပ်ကြည့်ရအောင်ပါ။ ပထမ —
+      [[mark:rc-open]] ဒီနေ့ သင်ခန်းစာ ၁၁ ကို အချက် ၃ ချက်နဲ့ ပြန်ချုပ်ကြည့်ရအောင်ပါ။ ပထမ —
       ကျွန်တော်တို့ ဦးနှောက်မှာ မြန်တဲ့ System 1 Autopilot နဲ့ နှေးတဲ့ System 2 Analyst နှစ်လုံး ရှိပြီး၊
       အရေးကြီး ကိစ္စတွေမှာ System 2 ကို တမင် နှိုးဆွသုံးရပါမယ်။
       [[mark:rc-23]] ဒုတိယ — Confirmation Bias၊ Sunk Cost၊ Loss Aversion၊ Anchoring၊ Availability နဲ့
       Survivorship Bias ၆ မျိုးဟာ နေ့စဉ် ဆုံးဖြတ်ချက်တွေကို တိတ်တဆိတ် လမ်းလွှဲနေပြီး၊ ပေါင်းမိရင်
-      Lollapalooza Effect ဖြစ်တတ်ပါတယ်။ တတိယ — နာမည်သိရုံနဲ့ မလုံလောက်ဘဲ Pre-mortem၊ Outside View၊
+      Lollapalooza Effect ဖြစ်တတ်ပါတယ်။ [[mark:rc-3]] တတိယ — နာမည်သိရုံနဲ့ မလုံလောက်ဘဲ Pre-mortem၊ Outside View၊
       Steelmanning နဲ့ ၂၄ နာရီ Cooling-Off စနစ်တွေနဲ့ ကာကွယ်ရပါမယ်။
-      [[mark:ex-open]] အခု မှတ်စု notes.md ထဲက ၁၅ မိနစ် လက်တွေ့ လေ့ကျင့်ခန်းကို ဖွင့်ကြည့်ပါ။ လက်ရှိ
+      [[mark:ex-open]] အခု မှတ်စုဖိုင်ထဲက ၁၅ မိနစ် လက်တွေ့ လေ့ကျင့်ခန်းကို ဖွင့်ကြည့်ပါ။ လက်ရှိ
       ကိုယ်ချရမယ့် အရေးကြီး အလုပ်၊ ငွေကြေး ဒါမှမဟုတ် ဘဝဆုံးဖြတ်ချက် တစ်ခုကို ရွေးလိုက်ပါ။
       [[mark:ex-type]] ကျွန်တော် အခု ရိုက်ထည့်ပေးတဲ့ Personal Pre-mortem နဲ့ Bias Audit ပုံစံထဲမှာ
       နောင် ၁ နှစ်မှာ ဒီဆုံးဖြတ်ချက် ဘာကြောင့် ကျရှုံးနိုင်သလဲ၊ အပြင်စာရင်း Outside View က ဘာပြောနေသလဲ၊
@@ -1251,7 +1253,8 @@ scenes:
       - { id: wb2-close, type: whiteboard.apply, at: { mark: rc-open }, open: false }
       - { id: show-s8, type: slide.show, at: { mark: rc-open }, slideId: s8-summary }
       - { id: pt-s8-1, type: slide.point, at: { mark: rc-open }, target: { x: 0.16, y: 0.45 } }
-      - { id: pt-s8-23, type: slide.point, at: { mark: rc-23 }, target: { x: 0.50, y: 0.45 } }
+      - { id: pt-s8-2, type: slide.point, at: { mark: rc-23 }, target: { x: 0.39, y: 0.45 } }
+      - { id: pt-s8-3, type: slide.point, at: { mark: rc-3 }, target: { x: 0.61, y: 0.45 } }
       - { id: close-s8, type: slide.close, at: { mark: ex-open } }
       - { id: open-notes, type: workspace.openFile, at: { mark: ex-open }, path: notes.md }
       - id: sel-ex
