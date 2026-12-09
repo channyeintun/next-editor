@@ -15,3 +15,8 @@ export function lessonHref(lessonSlug: string, listSlug?: string): string {
 export function playlistHref(playlistSlug: string): string {
   return `/learn/playlist/${playlistSlug}`;
 }
+
+/** Owner-only video export page for one of the signed-in user's lessons. */
+export function lessonExportHref(lessonId: string): string {
+  return `/export/${encodeURIComponent(lessonId)}`;
+}

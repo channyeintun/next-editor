@@ -610,3 +610,74 @@ describe("lessonsRoute route order", () => {
     expect(response.status).toBe(401);
   });
 });
+
+describe("lessonsRoute GET /mine/:id", () => {
+  it("requires a signed-in user", async () => {
+    vi.mocked(getCurrentUser).mockResolvedValueOnce(null);
+
+    const response = await lessonsRoute.request(
+      `https://nexteditor.dev/mine/${LESSON_ID}`,
+      undefined,
+      env,
+    );
+
+    expect(response.status).toBe(401);
+    expect(getOwnedLessonById).not.toHaveBeenCalled();
+  });
+
+  it("returns the owner's draft lesson", async () => {
+    vi.mocked(getOwnedLessonById).mockResolvedValueOnce({
+      ...lessonRow(LESSON_ID),
+      status: "draft",
+      published_at: null,
+    });
+
+    const response = await lessonsRoute.request(
+      `https://nexteditor.dev/mine/${LESSON_ID}`,
+      undefined,
+      env,
+    );
+
+    expect(response.status).toBe(200);
+    expect(getOwnedLessonById).toHaveBeenCalledWith(expect.anything(), LESSON_ID, "user-1");
+    expect(await response.json()).toMatchObject({
+      id: LESSON_ID,
+      status: "draft",
+      ne: `media/lessons/${LESSON_ID}/${LESSON_ID}.ne`,
+    });
+  });
+
+  it("returns the owner's published lesson", async () => {
+    vi.mocked(getOwnedLessonById).mockResolvedValueOnce({
+      ...lessonRow(LESSON_ID),
+      status: "published",
+      published_at: 123456,
+    });
+
+    const response = await lessonsRoute.request(
+      `https://nexteditor.dev/mine/${LESSON_ID}`,
+      undefined,
+      env,
+    );
+
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({
+      id: LESSON_ID,
+      status: "published",
+      publishedAt: 123456,
+    });
+  });
+
+  it("answers 404 when the lesson belongs to someone else or does not exist", async () => {
+    vi.mocked(getOwnedLessonById).mockResolvedValueOnce(null);
+
+    const response = await lessonsRoute.request(
+      `https://nexteditor.dev/mine/${VICTIM_ID}`,
+      undefined,
+      env,
+    );
+
+    expect(response.status).toBe(404);
+    expect(getOwnedLessonById).toHaveBeenCalledWith(expect.anything(), VICTIM_ID, "user-1");
+  });
+});

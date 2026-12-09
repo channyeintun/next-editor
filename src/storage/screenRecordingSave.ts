@@ -45,6 +45,51 @@ export function screenRecordingFilename(
 }
 
 /**
+ * Generate a local export filename for an existing owned lesson.
+ * Format: `<slug>-YYYYMMDD-HHmmss[-silent].<ext>`
+ */
+export function lessonVideoFilename(
+  slug: string,
+  mimeType: string,
+  now: Date = new Date(),
+  hasAudio = true,
+): string {
+  const safeSlug =
+    slug
+      .toLowerCase()
+      .replace(/[^a-z0-9-]+/g, "-")
+      .replace(/^-+|-+$/g, "") || "lesson";
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  const hours = String(now.getHours()).padStart(2, "0");
+  const minutes = String(now.getMinutes()).padStart(2, "0");
+  const seconds = String(now.getSeconds()).padStart(2, "0");
+
+  const ext = cameraExtensionFromMime(mimeType);
+  const suffix = hasAudio ? "" : "-silent";
+  return `${safeSlug}-${year}${month}${day}-${hours}${minutes}${seconds}${suffix}.${ext}`;
+}
+
+/**
+ * Save an exported lesson video blob locally as a browser download.
+ * Never uploaded or stored — same local-only contract as `saveScreenRecordingLocally`.
+ */
+export function saveLessonVideoLocally({
+  blob,
+  mimeType,
+  slug,
+  hasAudio = true,
+}: {
+  blob: Blob;
+  mimeType: string;
+  slug: string;
+  hasAudio?: boolean;
+}): void {
+  downloadBlob(blob, lessonVideoFilename(slug, mimeType, new Date(), hasAudio));
+}
+
+/**
  * Save a screen-recording video blob locally as a browser download.
  * The blob is not kept in storage or in any recording metadata; its object URL is
  * released a few seconds after the download starts.

@@ -1,5 +1,5 @@
 import { Suspense, useState } from "react";
-import type { ReactNode } from "react";
+import type { ReactNode, RefObject } from "react";
 import { useSearchParams } from "react-router";
 import type { Recording } from "../core/src";
 import {
@@ -126,6 +126,16 @@ export interface EditorProps {
    * its workspace is a lesson's, not the viewer's. Read once, at mount.
    */
   persistWorkspace?: boolean;
+  /** Optional ref to the editor layout root element (used by video export Region Capture). */
+  surfaceRef?: RefObject<HTMLDivElement | null>;
+  /** Hide the playback bar and start indicator overlay (used for clean video exports). */
+  hideControls?: boolean;
+  /** Suppress persisted autoplay and autoplayOverride on load (used when an export controller drives playback). */
+  disableAutoplay?: boolean;
+  /** Suppress pushing persisted speed/volume onto the machine (so export keeps 1× speed without altering user settings). */
+  disablePersistedPlaybackSettings?: boolean;
+  /** Block pointer interactions inside the editor while an automated video export is running. */
+  interactionDisabled?: boolean;
 }
 
 function EditorLayout({
@@ -139,6 +149,11 @@ function EditorLayout({
   playlistMode = false,
   autoplayOverride = false,
   recordingDrafts = true,
+  surfaceRef,
+  hideControls = false,
+  disableAutoplay = false,
+  disablePersistedPlaybackSettings = false,
+  interactionDisabled = false,
 }: EditorProps = {}) {
   const { editorActor, playbackSpeed, volume } = useNextEditorPlayback();
   // One loader for the `?url=` lesson and for drops, so whichever load is newest wins and its
@@ -185,7 +200,7 @@ function EditorLayout({
   useOnPlaybackEnded(hasEnded, onEnded);
   usePauseSessionReplayWhileRecording(isRecording);
   useApplyPersistedPlaybackSettings({
-    currentRecording,
+    currentRecording: disablePersistedPlaybackSettings ? null : currentRecording,
     playbackSpeed,
     volume,
     persistedSpeed,
@@ -201,8 +216,8 @@ function EditorLayout({
     recordingLoading,
     loadError,
     currentRecording,
-    autoplay,
-    autoplayOverride,
+    autoplay: !disableAutoplay && autoplay,
+    autoplayOverride: !disableAutoplay && autoplayOverride,
     isPlaying,
     recordingUrl,
     editorActor,
@@ -212,7 +227,8 @@ function EditorLayout({
 
   return (
     <div
-      className={`${POSTHOG_SENSITIVE_ROOT_CLASS} ${fill ? "h-full" : "h-dvh"} flex flex-col text-white overflow-hidden`}
+      ref={surfaceRef}
+      className={`${POSTHOG_SENSITIVE_ROOT_CLASS} ${fill ? "h-full flex-1 min-h-0" : "h-dvh"} relative flex flex-col text-white overflow-hidden`}
       data-cursor-replay-target="app"
     >
       <div className="flex-1 relative overflow-hidden" data-cursor-replay-target="editor-surface">
@@ -293,26 +309,38 @@ function EditorLayout({
       {/* MediaControls renders nothing until a recording exists, so a surface
           that is fetching one (the /learn detail view) would otherwise grow a
           player bar mid-load and shove the code surface upward. */}
-      {recordingUrl && !currentRecording && !loadError && !loadErrorDismissed ? (
+      {!hideControls && recordingUrl && !currentRecording && !loadError && !loadErrorDismissed ? (
         <EditorPlayerBarSkeleton />
       ) : null}
 
-      <MediaControls
-        recordMode={!readOnly}
-        large={largeControls}
-        positioning="relative"
-        playlistMode={playlistMode}
-        // An edited take is offered for upload like one that just finished.
-        onRecordingEdited={offerPostRecordingTarget}
-      />
+      {!hideControls ? (
+        <MediaControls
+          recordMode={!readOnly}
+          large={largeControls}
+          positioning="relative"
+          playlistMode={playlistMode}
+          // An edited take is offered for upload like one that just finished.
+          onRecordingEdited={offerPostRecordingTarget}
+        />
+      ) : null}
 
       <DragDropOverlay isDragging={isDragging} />
 
-      <LessonStartIndicator
-        lessonLoading={recordingLoading}
-        loadFailed={Boolean(loadError)}
-        autoplayWanted={readOnly && (autoplay || autoplayOverride)}
-      />
+      {!hideControls ? (
+        <LessonStartIndicator
+          lessonLoading={recordingLoading}
+          loadFailed={Boolean(loadError)}
+          autoplayWanted={readOnly && !disableAutoplay && (autoplay || autoplayOverride)}
+        />
+      ) : null}
+
+      {interactionDisabled ? (
+        <div
+          aria-hidden="true"
+          data-testid="export-interaction-shield"
+          className="absolute inset-0 z-200 cursor-default"
+        />
+      ) : null}
 
       {postRecordingTarget && !collaboration?.provider && renderPostRecordingModal
         ? renderPostRecordingModal({

@@ -1,12 +1,37 @@
-import { apiClient } from "../apiClient";
+import { apiClient, isNotFoundError, isUnauthorizedError } from "../apiClient";
 import { uploadFile } from "../upload/uploadFile";
 import type { OwnedLesson } from "../../db/types";
 import { DEFAULT_THUMBNAIL_PATH } from "../../lessons/defaultThumbnail";
 import { thumbnailExtension, thumbnailFilename } from "../../lessons/thumbnailFiles";
 
+export type MyLessonResult =
+  | { status: "ok"; lesson: OwnedLesson }
+  | { status: "unauthenticated" }
+  | { status: "not-found" };
+
 export async function fetchMyLessons(): Promise<OwnedLesson[]> {
   const res = await apiClient.get<{ lessons: OwnedLesson[] }>("/lessons/mine");
   return res.data.lessons;
+}
+
+/**
+ * Fetch one lesson verified by the server to belong to the signed-in user
+ * (draft or published). 401 and 404 resolve as typed statuses instead of
+ * throwing so callers can distinguish sign-in from non-ownership without retries.
+ */
+export async function fetchMyLesson(lessonId: string): Promise<MyLessonResult> {
+  try {
+    const res = await apiClient.get<OwnedLesson>(`/lessons/mine/${encodeURIComponent(lessonId)}`);
+    return { status: "ok", lesson: res.data };
+  } catch (error) {
+    if (isUnauthorizedError(error)) {
+      return { status: "unauthenticated" };
+    }
+    if (isNotFoundError(error)) {
+      return { status: "not-found" };
+    }
+    throw error;
+  }
 }
 
 export async function publishLesson(lessonId: string): Promise<void> {

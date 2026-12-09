@@ -2,17 +2,35 @@ import { useMutation, useQuery, useQueryClient, type QueryClient } from "@tansta
 import { authorKeys, lessonKeys, playlistKeys, searchKeys } from "../../lessons/queryKeys";
 import {
   deleteLesson,
+  fetchMyLesson,
   fetchMyLessons,
   publishLesson,
   unpublishLesson,
   updateLessonName,
   updateLessonThumbnail,
+  type MyLessonResult,
 } from "./myLessonsApi";
+
+export type { MyLessonResult };
 
 export function useMyLessons() {
   return useQuery({
     queryKey: lessonKeys.mine,
     queryFn: fetchMyLessons,
+  });
+}
+
+/**
+ * Fetches one lesson verified server-side to belong to the signed-in user
+ * (draft or published). Always revalidates on mount (`staleTime: 0`) so
+ * ownership checks are never served solely from an old client cache.
+ */
+export function useMyLesson(lessonId: string | undefined) {
+  return useQuery({
+    queryKey: lessonKeys.ownedDetail(lessonId),
+    queryFn: () => fetchMyLesson(lessonId!),
+    enabled: Boolean(lessonId),
+    staleTime: 0,
   });
 }
 

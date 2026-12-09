@@ -9,3 +9,7 @@ export const apiClient = axios.create({ baseURL: "/api" });
 export function isNotFoundError(err: unknown): boolean {
   return axios.isAxiosError(err) && err.response?.status === 404;
 }
+
+export function isUnauthorizedError(err: unknown): boolean {
+  return axios.isAxiosError(err) && err.response?.status === 401;
+}
