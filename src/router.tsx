@@ -206,6 +206,17 @@ export const router = createBrowserRouter([
     HydrateFallback: RouteHydrateFallback,
     ErrorBoundary: RouteErrorBoundary,
   },
+  // Owner-only local video export for an existing lesson in My Library.
+  // Lives outside /learn so framing.ts applies frame-ancestors 'self'.
+  {
+    path: "/export/:lessonId",
+    lazy: lazyRoute(
+      withCodeEditorPrefetch(() => import("./export/LessonVideoExportRoute")),
+      "/export/:lessonId",
+    ),
+    HydrateFallback: EditorRouteHydrateFallback,
+    ErrorBoundary: RouteErrorBoundary,
+  },
   // The gallery routes import their own page modules, not the tube package's
   // barrel: that re-exports the lesson route too, and with it the lesson player
   // (Editor, collaboration, the recording codec), which the gallery's

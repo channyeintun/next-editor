@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
-import { MemoryRouter } from "react-router";
+import { MemoryRouter, Route, Routes } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import type { OwnedLesson } from "@next-editor/infra";
 
@@ -259,4 +259,21 @@ describe("MyLessonCard", () => {
     const visible = screen.getAllByText("Updating lesson name…").find((el) => el !== status);
     expect(visible).toHaveAttribute("aria-hidden", "true");
   });
+
+  it.each(["published", "draft"] as const)(
+    "offers Export as video for a %s lesson and navigates to its export route",
+    (status) => {
+      render(
+        <MemoryRouter initialEntries={["/learn/@chan"]}>
+          <Routes>
+            <Route path="/learn/@chan" element={<MyLessonCard lesson={{ ...lesson, status }} />} />
+            <Route path="/export/:lessonId" element={<div data-testid="export-destination" />} />
+          </Routes>
+        </MemoryRouter>,
+      );
+
+      openMenuItem("Export as video");
+      expect(screen.getByTestId("export-destination")).toBeInTheDocument();
+    },
+  );
 });

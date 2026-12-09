@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { screenRecordingFilename } from "./screenRecordingSave";
+import { lessonVideoFilename, screenRecordingFilename } from "./screenRecordingSave";
 
 describe("screenRecordingFilename", () => {
   it("formats date/time with zero-padded components", () => {
@@ -50,5 +50,22 @@ describe("screenRecordingFilename", () => {
     expect(screenRecordingFilename("video/webm", testDate, true)).toBe(
       "screen-recording-20260712-090503.webm",
     );
+  });
+});
+
+describe("lessonVideoFilename", () => {
+  it("uses the sanitized lesson slug with timestamp and extension", () => {
+    const testDate = new Date(2026, 6, 12, 9, 5, 3);
+    expect(lessonVideoFilename("Rust Ownership!", "video/webm", testDate)).toBe(
+      "rust-ownership-20260712-090503.webm",
+    );
+    expect(lessonVideoFilename("intro-101", "video/mp4;codecs=avc1", testDate, false)).toBe(
+      "intro-101-20260712-090503-silent.mp4",
+    );
+  });
+
+  it("falls back to 'lesson' when the slug has no ASCII alphanumeric characters", () => {
+    const testDate = new Date(2026, 6, 12, 9, 5, 3);
+    expect(lessonVideoFilename("!!!", "video/webm", testDate)).toBe("lesson-20260712-090503.webm");
   });
 });

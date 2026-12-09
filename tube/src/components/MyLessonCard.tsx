@@ -1,9 +1,10 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import {
   Check,
   Eye,
   EyeOff,
+  Film,
   ImagePlus,
   ListMusic,
   MoreVertical,
@@ -26,7 +27,7 @@ import {
 import LangText from "@app/components/LangText";
 import PopoverMenu from "@app/components/PopoverMenu";
 import HoverRing from "@app/components/hoverRing/HoverRing";
-import { resolveThumb } from "../lib/links";
+import { lessonExportHref, resolveThumb } from "../lib/links";
 import AddToPlaylistPopover from "./AddToPlaylistPopover";
 import ThumbnailTile from "./ThumbnailTile";
 
@@ -38,6 +39,7 @@ const confirmButton =
   "rounded-full border border-white/10 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white transition-all hover:bg-white hover:text-slate-950";
 
 export default function MyLessonCard({ lesson }: { lesson: OwnedLesson }) {
+  const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
   const [addingToPlaylist, setAddingToPlaylist] = useState(false);
   const [confirming, setConfirming] = useState<Confirming>(null);
@@ -324,6 +326,18 @@ export default function MyLessonCard({ lesson }: { lesson: OwnedLesson }) {
                   Add to playlist
                 </button>
               )}
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  setMenuOpen(false);
+                  void navigate(lessonExportHref(lesson.id));
+                }}
+                className="flex w-full items-center gap-2.5 px-4 py-3 text-sm text-white transition-colors hover:bg-white/10"
+              >
+                <Film className="size-4 text-slate-400" />
+                Export as video
+              </button>
               <button
                 type="button"
                 role="menuitem"

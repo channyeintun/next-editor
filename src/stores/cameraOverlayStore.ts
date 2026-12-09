@@ -33,6 +33,8 @@ export function createCameraOverlayStore() {
     context: readInitialContext(),
     on: {
       toggleVisible: (context) => ({ ...context, visible: !context.visible }),
+      setVisible: (context, event: { visible: boolean }) =>
+        event.visible === context.visible ? context : { ...context, visible: event.visible },
       setMinimized: (context, event: { minimized: boolean }) =>
         event.minimized === context.minimized
           ? context

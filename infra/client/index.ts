@@ -9,6 +9,7 @@ export type { UploadLessonModalProps } from "./upload/UploadLessonModal";
 export { loadResumeIntent, clearResumeIntent } from "./upload/resumeIntent";
 export type { ResumeIntent } from "./upload/resumeIntent";
 export {
+  useMyLesson,
   useMyLessons,
   usePublishFromLibrary,
   useUnpublishLesson,
@@ -16,6 +17,7 @@ export {
   useUpdateThumbnail,
   useUpdateLessonName,
 } from "./library/useMyLessons";
+export type { MyLessonResult } from "./library/useMyLessons";
 export type { OwnedLesson } from "../db/types";
 export { useAuthorProfile } from "./authors/useAuthorProfile";
 export type { AuthorProfile } from "./authors/authorsApi";

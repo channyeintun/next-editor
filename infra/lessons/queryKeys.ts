@@ -19,6 +19,9 @@ export const lessonKeys = {
   infinite: ["lessons", "infinite"] as const,
   /** The signed-in owner's lessons, drafts included (My Library). */
   mine: ["lessons", "mine"] as const,
+  /** One of the signed-in owner's lessons by id (draft or published). Sits
+   *  under `mine` so sign-out / account switch drops it with the rest. */
+  ownedDetail: (lessonId: string | undefined) => ["lessons", "mine", lessonId] as const,
   /** One lesson by slug. The edge render pre-fills it, so it lives with that
    *  contract in src/shared/serverQueryState.ts. */
   detail: lessonDetailQueryKey,

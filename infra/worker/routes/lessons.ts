@@ -375,6 +375,19 @@ lessonsRoute.get("/mine", requireUser, async (c) => {
   return c.json({ lessons: rows.map(lessonRowToOwnedLesson) });
 });
 
+// Single owned lesson (draft or published) by id — backs owner-only flows
+// such as video export. Returns 404 for unknown ids and for lessons owned by
+// someone else so non-owners cannot probe or access another user's lesson.
+lessonsRoute.get(`/mine/:id{${LESSON_ID_PATTERN}}`, requireUser, async (c) => {
+  const user = c.get("user");
+
+  const row = await getOwnedLessonById(c.env.DB, c.req.param("id"), user.id);
+  if (!row) {
+    return c.json({ error: "not found" }, 404);
+  }
+  return c.json(lessonRowToOwnedLesson(row));
+});
+
 // Registered last: Hono dispatches in registration order, so a "/:slug" GET
 // above "/mine" would answer /api/lessons/mine itself. (db/slug.ts never gives
 // a row the slug "mine" for the same reason.)
