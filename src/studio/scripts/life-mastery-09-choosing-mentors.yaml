@@ -345,7 +345,7 @@ lesson:
           </g>
           <g class="c2">
             <rect x="945" y="520" width="555" height="230" rx="22" fill="#2a1215" stroke="#ef4444" stroke-width="2.5"/>
-            <text x="985" y="580" class="h2" fill="#f87171">✗ Filter Out: မာနနှင့် အကျင့်ဆိုး ချန်ထား</text>
+            <text x="985" y="580" class="h2" style="font-size:25px" fill="#f87171">✗ Filter Out: မာနနှင့် အကျင့်ဆိုး ချန်ထား</text>
             <text x="985" y="635" class="body">• ဒေါသ၊ မနာလိုမှု၊ သူများကို နှိမ့်ချတတ်မှု</text>
             <text x="985" y="678" class="body">• ဖြတ်လမ်းလိုက်မှု၊ မရိုးသားတဲ့ အကျင့်များ</text>
             <text x="985" y="721" class="body" fill="#fca5a5">• “ငါ့ဆရာလုပ်လို့ ငါလည်းလုပ်မယ်” စိတ်</text>
@@ -381,7 +381,7 @@ lesson:
             <text x="140" y="584" class="body">• တပည့်ကို သူ့အပေါ် အမြဲ မှီခိုနေအောင် ဆွဲထားတယ်</text>
             <text x="140" y="657" class="body">• ဝင်ငွေအဓိကက သင်တန်းရောင်းတာပဲ (No Skin)</text>
             <rect x="140" y="705" width="585" height="72" rx="14" fill="#450a0a" stroke="#ef4444" stroke-width="2"/>
-            <text x="432" y="750" text-anchor="middle" class="h2" fill="#f87171">လက်တွေ့ ရလဒ်ထက် Hype နဲ့ စိတ်လှုပ်ရှားမှု ရောင်း</text>
+            <text x="432" y="750" text-anchor="middle" class="h2" style="font-size:24px" fill="#f87171">လက်တွေ့ ရလဒ်ထက် Hype နဲ့ စိတ်လှုပ်ရှားမှု ရောင်း</text>
           </g>
           <g class="k2">
             <rect x="835" y="215" width="665" height="600" rx="24" fill="#0d281f" stroke="#22c55e" stroke-width="3"/>
@@ -438,8 +438,8 @@ lesson:
           <text x="130" y="750" class="body" fill="#94a3b8">အားသာချက်: နေ့စဉ် စံနှုန်းနဲ့ ဇွဲကို မြှင့်တင်ပေး</text>
           <rect x="1010" y="610" width="495" height="200" rx="20" fill="#1e1b4b" stroke="#a78bfa" stroke-width="2.5"/>
           <text x="1045" y="661" class="h2" fill="#c084fc">၄။ Remote Mentors (စာအုပ်ဆရာ)</text>
-          <text x="1045" y="710" class="body">Feynman, Marcus Aurelius, Munger, ဆရာဇော်ဂျီ</text>
-          <text x="1045" y="750" class="body" fill="#ddd6fe">အားသာချက်: ၂၄ နာရီ အခမဲ့ ကမ္ဘာ့အတော်ဆုံး ဦးနှောက်</text>
+          <text x="1045" y="710" class="body" style="font-size:18px">Feynman, Marcus Aurelius, Munger, ဆရာဇော်ဂျီ</text>
+          <text x="1045" y="750" class="body" style="font-size:18px" fill="#ddd6fe">အားသာချက်: ၂၄ နာရီ အခမဲ့ ကမ္ဘာ့အတော်ဆုံး ဦးနှောက်</text>
         </svg>
 
     # Slide 5B: Environment Contagion — Christakis & Fowler 3 Degrees of Separation
@@ -461,12 +461,14 @@ lesson:
           <text x="100" y="90" class="tag" fill="#38bdf8">SOCIAL NETWORK SCIENCE · CHRISTAKIS &amp; FOWLER (FRAMINGHAM STUDY)</text>
           <text x="100" y="150" class="title">ပတ်ဝန်းကျင် ကူးစက်မှု — ကိုယ်နေတဲ့ အခန်းရဲ့ စံနှုန်းက ကိုယ့်စံနှုန်း</text>
           <circle cx="440" cy="515" r="285" fill="#1e1b4b" fill-opacity=".42" stroke="#a78bfa" stroke-width="3.5" class="r3"/>
-          <circle cx="440" cy="515" r="195" fill="#2b1b0e" fill-opacity=".5" stroke="#f59e0b" stroke-width="3.5" class="r2"/>
-          <circle cx="440" cy="515" r="105" fill="#0f213a" stroke="#38bdf8" stroke-width="4" class="r1"/>
+          <circle cx="440" cy="515" r="210" fill="#2b1b0e" fill-opacity=".5" stroke="#f59e0b" stroke-width="3.5" class="r2"/>
+          <circle cx="440" cy="515" r="138" fill="#0d281f" fill-opacity=".6" stroke="#22c55e" stroke-width="3.5" class="r1"/>
+          <circle cx="440" cy="515" r="68" fill="#0f213a" stroke="#38bdf8" stroke-width="4"/>
           <text x="440" y="510" text-anchor="middle" class="h2" fill="#38bdf8">YOU</text>
-          <text x="440" y="544" text-anchor="middle" class="body" fill="#bae6fd">ကိုယ်တိုင်</text>
-          <text x="440" y="360" text-anchor="middle" class="body" fill="#fde68a">1st · မိတ်ဆွေ</text>
-          <text x="440" y="270" text-anchor="middle" class="body" fill="#ddd6fe">3rd · မိတ်ဆွေရဲ့ မိတ်ဆွေရဲ့ မိတ်ဆွေ</text>
+          <text x="440" y="542" text-anchor="middle" class="body" style="font-size:18px" fill="#bae6fd">ကိုယ်တိုင်</text>
+          <text x="440" y="418" text-anchor="middle" class="body" style="font-size:19px" fill="#86efac">1st · မိတ်ဆွေ</text>
+          <text x="440" y="347" text-anchor="middle" class="body" style="font-size:19px" fill="#fde68a">2nd · ၂ ဆင့်ကွာ</text>
+          <text x="440" y="274" text-anchor="middle" class="body" style="font-size:19px" fill="#ddd6fe">3rd · ၃ ဆင့်ကွာ</text>
           <rect x="805" y="220" width="695" height="145" rx="18" fill="#0f213a" stroke="#38bdf8" stroke-width="2.5"/>
           <text x="840" y="272" class="h2" fill="#38bdf8">၁ ဆင့်ကွာ (ကိုယ့်မိတ်ဆွေ): +၄၅% သက်ရောက်</text>
           <text x="840" y="320" class="body">နေ့စဉ် အတူနေသူတွေရဲ့ စာဖတ်နှုန်း၊ ကျန်းမာရေး၊ ရည်မှန်းချက်</text>
@@ -522,7 +524,7 @@ lesson:
           </g>
           <g class="b4">
             <rect x="825" y="478" width="675" height="230" rx="20" fill="#0d281f" stroke="#22c55e" stroke-width="3"/>
-            <text x="865" y="535" class="h2" fill="#4ade80">၄။ Send Execution Reports (ရလဒ် ပြန်တင်ပြ) ★</text>
+            <text x="865" y="535" class="h2" style="font-size:25px" fill="#4ade80">၄။ Send Execution Reports (ရလဒ် ပြန်တင်ပြ) ★</text>
             <text x="865" y="591" class="body">သူပေးတဲ့ အကြံကို ၂ ပတ်အတွင်း လက်တွေ့လုပ်ပြီး</text>
             <text x="865" y="631" class="body">“ဆရာ့အကြံအတိုင်း လုပ်ကြည့်တော့ ဒီရလဒ် ရပါပြီ” ပြန်ပို့ပါ။</text>
             <text x="865" y="671" class="body" fill="#86efac">လူ ၉၅% က ပြန်မပို့ကြဘူး — ပြန်ပို့သူကို ဆရာတိုင်း ချစ်တယ်!</text>
@@ -615,20 +617,20 @@ lesson:
           <g class="m2">
             <rect x="376" y="220" width="265" height="445" rx="18" fill="#1e1b4b" stroke="#a78bfa" stroke-width="2.5"/>
             <text x="508" y="274" text-anchor="middle" class="tag" fill="#c084fc">LESSON 06</text>
-            <text x="508" y="324" text-anchor="middle" class="h2">Mindset</text>
-            <text x="508" y="395" text-anchor="middle" class="body">Stoicism &amp; သတိ</text>
-            <text x="508" y="438" text-anchor="middle" class="body">ထိန်းချုပ်နိုင်ရာ</text>
-            <text x="508" y="545" text-anchor="middle" class="body" fill="#ddd6fe">မုန်တိုင်းကြားက</text>
-            <text x="508" y="582" text-anchor="middle" class="body" fill="#ddd6fe">အတွင်းစိတ် တည်ငြိမ်မှု</text>
+            <text x="508" y="324" text-anchor="middle" class="h2">Mind Clarity</text>
+            <text x="508" y="395" text-anchor="middle" class="body">နီဝရဏ ၅ ပါး</text>
+            <text x="508" y="438" text-anchor="middle" class="body">Attention Residue</text>
+            <text x="508" y="545" text-anchor="middle" class="body" fill="#ddd6fe">စိတ်မြူခိုး ရှင်းပြီး</text>
+            <text x="508" y="582" text-anchor="middle" class="body" fill="#ddd6fe">အကြည်ဓာတ် တည်ဆောက်</text>
           </g>
           <g class="m3">
             <rect x="667" y="220" width="265" height="445" rx="18" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2.5"/>
             <text x="799" y="274" text-anchor="middle" class="tag" fill="#fbbf24">LESSON 07</text>
-            <text x="799" y="324" text-anchor="middle" class="h2">Deep Work</text>
-            <text x="799" y="395" text-anchor="middle" class="body">အာရုံစူးစိုက်မှု</text>
-            <text x="799" y="438" text-anchor="middle" class="body">Flow State</text>
-            <text x="799" y="545" text-anchor="middle" class="body" fill="#fde68a">အဆင့်မြင့် တန်ဖိုး</text>
-            <text x="799" y="582" text-anchor="middle" class="body" fill="#fde68a">ဖန်တီးနိုင်စွမ်း</text>
+            <text x="799" y="324" text-anchor="middle" class="h2">Resilience</text>
+            <text x="799" y="395" text-anchor="middle" class="body">အနိစ္စနှင့် လောကဓံ</text>
+            <text x="799" y="438" text-anchor="middle" class="body">Stoic Control</text>
+            <text x="799" y="545" text-anchor="middle" class="body" fill="#fde68a">မုန်တိုင်းကြားက</text>
+            <text x="799" y="582" text-anchor="middle" class="body" fill="#fde68a">အတွင်းစိတ် ကြံ့ခိုင်မှု</text>
           </g>
           <g class="m4">
             <rect x="958" y="220" width="265" height="445" rx="18" fill="#2a1224" stroke="#f472b6" stroke-width="2.5"/>
@@ -649,7 +651,7 @@ lesson:
             <text x="1382" y="582" text-anchor="middle" class="body" fill="#86efac">ရွေးချယ်တတ်မှု</text>
           </g>
           <rect x="85" y="715" width="1430" height="115" rx="18" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
-          <text x="800" y="764" text-anchor="middle" class="h2" fill="#38bdf8">NEXT · MODULE 3: CRITICAL THINKING &amp; EMOTIONAL INTELLIGENCE</text>
+          <text x="800" y="764" text-anchor="middle" class="h2" fill="#38bdf8">NEXT · MODULE 3: THINKING, PSYCHOLOGY &amp; READING</text>
           <text x="800" y="806" text-anchor="middle" class="body" fill="#f8fafc">Lesson 10: သုတနှင့် ရသ မျှတစွာ စာဖတ်ခြင်း (Balanced Reading — စာအုပ်ထဲက ဆရာတွေကို အကောင်းဆုံး ပေါင်းသင်းနည်း)</text>
         </svg>
 
@@ -662,7 +664,7 @@ lesson:
         y: 158,
         width: 820,
         height: 46,
-        text: "ဆရာစစ် စစ်ထုတ်နည်း ၄ ချက် (4-Filter Matrix)",
+        text: "ဆရာစစ် ၄ ချက် (4-Filter Matrix)",
         fontSize: 36,
         strokeColor: "#1e1e1e",
       }
@@ -696,7 +698,7 @@ lesson:
         y: 286,
         width: 370,
         height: 36,
-        text: "လက်တွေ့ ရလဒ်မှတ်တမ်း ရှိလား?",
+        text: "လက်တွေ့ ရလဒ် ရှိလား?",
         fontSize: 28,
       }
     - {
@@ -717,7 +719,7 @@ lesson:
         y: 240,
         width: 370,
         height: 36,
-        text: "၂။ Character & Incentives",
+        text: "၂။ Character & Goals",
         fontSize: 28,
         strokeColor: "#2f9e44",
       }
@@ -729,7 +731,7 @@ lesson:
         y: 286,
         width: 370,
         height: 36,
-        text: "စရိုက်ကောင်းပြီး အကျိုးစီးပွား ရှင်းလား?",
+        text: "စရိုက်နဲ့ ရည်ရွယ်ချက် ရှင်းလား?",
         fontSize: 28,
       }
     - {
@@ -762,7 +764,7 @@ lesson:
         y: 426,
         width: 370,
         height: 36,
-        text: "မှီခိုမှု မဟုတ် — တွေးနည်း သင်လား?",
+        text: "တွေးခေါ်နည်း သင်ပေးလား?",
         fontSize: 28,
       }
     - {
@@ -795,7 +797,7 @@ lesson:
         y: 426,
         width: 370,
         height: 36,
-        text: "မေးခွန်းထုတ်တာကို ကြိုဆိုလား?",
+        text: "မေးခွန်းထုတ်ခွင့် ပေးလား?",
         fontSize: 28,
       }
     - {
@@ -949,7 +951,7 @@ scenes:
     chapter: လမ်းနှစ်သွယ် — ဆရာအတုနှင့် လက်တွေ့ပညာရှင်
     narration: >-
       [[mark:h-open]] မင်္ဂလာပါ ခင်ဗျာ။ ပြီးခဲ့တဲ့ သင်ခန်းစာ ၈ မှာ ကိုယ့်ရဲ့ အာရုံစူးစိုက်မှုကို
-      Attention Economy လက်ထဲကနေ ဘယ်လို ကာကွယ်မလဲ လေ့လာခဲ့ကြပါပြီ။ ဒီနေ့ Module 2 ရဲ့ နောက်ဆုံး
+      Attention Economy လက်ထဲကနေ ဘယ်လို ကာကွယ်မလဲ လေ့လာခဲ့ကြပါပြီ။ ဒီနေ့ Module ၂ ရဲ့ နောက်ဆုံး
       သင်ခန်းစာ ၉ မှာတော့ အဲဒီ တန်ဖိုးရှိတဲ့ ကိုယ့်အာရုံနဲ့ အချိန်ကို ဘယ်လို ဆရာ၊ ဘယ်လို
       ပတ်ဝန်းကျင်မှာ အပ်နှံသင့်သလဲ ဆိုတာ အခြေခံကနေ နက်နက်ရှိုင်းရှိုင်း ဆွေးနွေးသွားကြပါမယ်။
       [[mark:h-guru]] ရန်ကုန်က လူငယ် နှစ်ယောက်ရဲ့ ဖြစ်ရပ်နဲ့ စကြည့်ရအောင်ပါ။ ပထမ တစ်ယောက်က ကိုဇေယျာပါ။
@@ -1045,7 +1047,7 @@ scenes:
     chapter: ဆရာစစ် စစ်ထုတ်နည်း ၄ ချက် (4-Filter Matrix)
     narration: >-
       [[mark:v-open]] ကဲ၊ အခု လက်တွေ့ဘဝမှာ ဆရာတစ်ယောက်၊ သင်တန်းတစ်ခု၊ ဒါမှမဟုတ် အကြံပေးတစ်ယောက်ကို
-      တွေ့တဲ့အခါ မျက်စိမှိတ် မယုံမိအောင် Whiteboard ပေါ်မှာ 4-Filter Mentor Vetting Matrix ကို
+      တွေ့တဲ့အခါ မျက်စိမှိတ် မယုံမိအောင် Whiteboard ပေါ်မှာ Four-Filter Mentor Vetting Matrix ကို
       တစ်ဆင့်ချင်း ဆွဲကြည့်ကြရအောင်ပါ။
       [[mark:v-f1]] ပထမ စစ်ထုတ်ချက်က Skin in the Game ပါ။ Nassim Taleb ပြောတဲ့ စကားလုံး ဖြစ်ပြီး
       သူဟာ ကိုယ်ပြောနေတဲ့ နယ်ပယ်မှာ တကယ် လက်တွေ့ လုပ်ကိုင်ပြီး အရှုံးအမြတ် ခံစားဖူးတဲ့ ရလဒ်မှတ်တမ်း
@@ -1229,7 +1231,7 @@ scenes:
       အမြဲ ညည်းညူ၊ အတင်းပြော၊ ဖြတ်လမ်းလိုက်နေတဲ့ မိတ်ဆွေအုပ်စု ရှိနေရင် မာနကြီးသူလို့ အထင်မခံရဘဲ
       ဘယ်လို ငြိမ်းချမ်းစွာ ခွာမလဲ။
       [[mark:eb-noego]] Compassionate Boundaries စည်းမျဉ်း ၃ ချက် ရှိပါတယ်။ ပထမ — မာနမကြီးနဲ့၊
-      တရားမဟောနဲ့။ မင်းတို့က အချိန်ဖြုန်းနေတာ လို့ ဝေဖန်ရန်ဖြစ်စရာ မလိုပါဘူး။ ဒုတိယ —
+      တရားမဟောနဲ့။ မင်းတို့က အချိန်ဖြုန်းနေတာ လို့ ဝေဖန်ရန်ဖြစ်စရာ မလိုပါဘူး။ [[mark:eb-shift]] ဒုတိယ —
       လူတွေကို Block လုပ်စရာ မလိုဘဲ အချိန်ခွဲဝေမှုကို ဖြည်းဖြည်းချင်း ပြောင်းပါ။ နေ့စဉ် ၂ နာရီ
       အတင်းအဖျင်း ဝိုင်းထိုင်နေရာကနေ တစ်လ တစ်ကြိမ် ခင်မင်စွာ နှုတ်ဆက်ရုံအဆင့် ပြောင်းလိုက်ပါ။
       [[mark:eb-replace]] တတိယ — အခန်းအဟောင်းကနေ မထွက်ခင် အခန်းအသစ်ကို အရင် ဝင်ထားပါ။
@@ -1246,7 +1248,8 @@ scenes:
       - { id: pt-s6a-hw, type: slide.point, at: { mark: eb-hw }, target: { x: 0.28, y: 0.36 } }
       - { id: pt-s6a-ex, type: slide.point, at: { mark: eb-exec }, target: { x: 0.72, y: 0.65 } }
       - { id: show-s6b, type: slide.show, at: { mark: eb-toxic }, slideId: s6-boundaries }
-      - { id: pt-s6b-r12, type: slide.point, at: { mark: eb-noego }, target: { x: 0.50, y: 0.52 } }
+      - { id: pt-s6b-r1, type: slide.point, at: { mark: eb-noego }, target: { x: 0.20, y: 0.52 } }
+      - { id: pt-s6b-r2, type: slide.point, at: { mark: eb-shift }, target: { x: 0.50, y: 0.52 } }
       - { id: pt-s6b-r3, type: slide.point, at: { mark: eb-replace }, target: { x: 0.80, y: 0.52 } }
 
   - id: worked-quiz
@@ -1263,7 +1266,7 @@ scenes:
       ကြိုးစားမယ်။
       [[mark:q-c]] ဂ — လက်တွေ့ အောင်မြင်နေတဲ့ Senior ဆီမှာ နှိမ့်ချစွာ ပညာသင်ပြီး၊ တစ်ဖက်မှာ
       ကမ္ဘာ့ထိပ်တန်း စာအုပ်ဆရာတွေကိုပါ တွဲဖတ်လေ့လာမယ်။
-      [[mark:q-think]] ခဏ စဉ်းစားကြည့်ပါ။ 4-Filter Matrix နဲ့ ကာလာမသုတ်အရ ဘယ်အဖြေက အမှန်ကန်ဆုံးလဲ။
+      [[mark:q-think]] ခဏ စဉ်းစားကြည့်ပါ။ Four-Filter Matrix နဲ့ ကာလာမသုတ်အရ ဘယ်အဖြေက အမှန်ကန်ဆုံးလဲ။
       [[mark:q-ans]] အဖြေမှန်က ဂ ပါ။ က ကို ရွေးရင် ၆ လနဲ့ လစာ ၃ ဆ ဆိုတဲ့ ဖြတ်လမ်းကတိ၊
       မေးခွန်းမမေးနဲ့ ဆိုတဲ့ Open Inquiry ပိတ်ပင်မှုနဲ့ အကျိုးစီးပွား မရှင်းလင်းမှုဆိုတဲ့ Fake Guru
       အနီရောင်အလံ အကုန် မိသွားပါမယ်။ ခ ကို ရွေးရင်တော့ မင်္ဂလသုတ်ရဲ့ ပညာရှိ ပေါင်းသင်းခြင်းကို
@@ -1323,26 +1326,26 @@ scenes:
   - id: module2-synthesis-practice
     chapter: Module 2 ပေါင်းစည်းမှု၊ ၁၅ မိနစ် Audit နှင့် Module 3 အကူးအပြောင်း
     narration: >-
-      [[mark:m2-open]] ဂုဏ်ယူပါတယ် ခင်ဗျာ။ ဒီသင်ခန်းစာနဲ့အတူ Module 2 — Ethics, Mindset and Inner
-      Peace တစ်ခုလုံးကို အောင်မြင်စွာ ပြီးဆုံးသွားပါပြီ။ Module 2 သင်ခန်းစာ ၅ ခုလုံး ဘယ်လို
+      [[mark:m2-open]] ဂုဏ်ယူပါတယ် ခင်ဗျာ။ ဒီသင်ခန်းစာနဲ့အတူ Module ၂ — Ethics, Mindset and Inner
+      Peace တစ်ခုလုံးကို အောင်မြင်စွာ ပြီးဆုံးသွားပါပြီ။ Module ၂ သင်ခန်းစာ ၅ ခုလုံး ဘယ်လို
       ချိတ်ဆက်နေလဲ ပြန်ကြည့်ရအောင်ပါ။
-      [[mark:m2-l56]] Lesson 5 မှာ ကိုယ်ကျင့်တရား သီလနဲ့ ရေရှည် ယုံကြည်မှု အုတ်မြစ်ချခဲ့ပါတယ်။
-      Lesson 6 မှာ Stoicism နဲ့ သတိပဋ္ဌာန်ကို သုံးပြီး မုန်တိုင်းကြားက အတွင်းစိတ် တည်ငြိမ်မှုကို
-      တည်ဆောက်ခဲ့ပါတယ်။
-      [[mark:m2-l78]] Lesson 7 မှာ အဆင့်မြင့် တန်ဖိုး ဖန်တီးနိုင်မယ့် Deep Work နဲ့ Flow State ကို
-      လေ့လာခဲ့ပြီး၊ Lesson 8 မှာတော့ Dopamine ထောင်ချောက်ကနေ ကိုယ့်အာရုံကို ကာကွယ်ကာ စစ်မှန်တဲ့
-      အတွင်းစိတ် ပြည့်ဝမှုကို ရှာဖွေခဲ့ကြပါတယ်။
-      [[mark:m2-l9]] ဒီနေ့ Lesson 9 မှာတော့ အဲဒီ အတွင်းစိတ် ကျောက်ဆူးကို ပိုခိုင်မာစေဖို့
+      [[mark:m2-l56]] သင်ခန်းစာ ၅ မှာ ကိုယ်ကျင့်တရား သီလနဲ့ Bright-Line စည်းကမ်းတွေနဲ့ ရေရှည် ယုံကြည်မှု
+      အုတ်မြစ်ချခဲ့ပါတယ်။ [[mark:m2-l6]] သင်ခန်းစာ ၆ မှာ နီဝရဏတရား ၅ ပါးနဲ့ Attention Residue ကို
+      ရှင်းထုတ်ပြီး စိတ်အကြည်ဓာတ် တည်ဆောက်ခဲ့ပါတယ်။
+      [[mark:m2-l78]] သင်ခန်းစာ ၇ မှာ အနိစ္စ၊ လောကဓံ ၈ ပါးနဲ့ Stoic Control ကို သုံးပြီး မုန်တိုင်းကြားက
+      အတွင်းစိတ် ကြံ့ခိုင်မှုကို လေ့လာခဲ့ပြီး၊ [[mark:m2-l8]] သင်ခန်းစာ ၈ မှာတော့ Dopamine ထောင်ချောက်ကနေ
+      ကိုယ့်အာရုံကို ကာကွယ်ကာ စစ်မှန်တဲ့ အတွင်းစိတ် ပြည့်ဝမှုကို ရှာဖွေခဲ့ကြပါတယ်။
+      [[mark:m2-l9]] ဒီနေ့ သင်ခန်းစာ ၉ မှာတော့ အဲဒီ အတွင်းစိတ် ကျောက်ဆူးကို ပိုခိုင်မာစေဖို့
       ဆရာစစ်နဲ့ ပတ်ဝန်းကျင်ကောင်း ရွေးချယ်နည်း၊ Personal Board of Directors တည်ဆောက်နည်းနဲ့
       အဆိပ်အခန်းတွေကနေ ငြိမ်းချမ်းစွာ ထွက်ခွာနည်းကို အပြီးသတ် ဖြည့်ဆည်းလိုက်ပါပြီ။
-      [[mark:ex-open]] အခု notes.md ထဲက ၁၅ မိနစ် လက်တွေ့ လေ့ကျင့်ခန်းကို ဖွင့်ကြည့်ပါ။ ဒီနေရာမှာ
+      [[mark:ex-open]] အခု မှတ်စုဖိုင်ထဲက ၁၅ မိနစ် လက်တွေ့ လေ့ကျင့်ခန်းကို ဖွင့်ကြည့်ပါ။ ဒီနေရာမှာ
       ခဏ ရပ်ပြီး ကိုယ့်ဘဝအတွက် Mentor and Environment Audit ကို တကယ် ချရေးကြည့်စေချင်ပါတယ်။
       [[mark:ex-type]] Personal Board နေရာ ၄ ခုအတွက် နာမည်နဲ့ စာအုပ်တွေကို ဖြည့်ပါ။ ဒီအပတ်အတွင်း
       အချိန်လျှော့မယ့် အဆိပ်အတောက် အခန်း ၁ ခုနဲ့ တန်ဖိုးယူသွားပြီး Execution Report ပို့မယ့်
       ဆရာကောင်း ၁ ဦးကို တိတိကျကျ ရေးချလိုက်ပါ။
       [[mark:m2-end]] ပြန်ချုပ်ရရင် — ဆရာတိုင်းကို လေးစားပါ၊ ကာလာမသုတ်နဲ့ စိစစ်ပါ၊ ကိုယ် ဖြစ်ချင်တဲ့
       စံနှုန်း ပုံမှန်ဖြစ်နေတဲ့ အခန်းထဲမှာ နေထိုင်ပါ။ အခု အတွင်းစိတ် ကျောက်ဆူး ခိုင်မာသွားပြီမို့
-      နောက်တစ်ခန်း Module 3 Lesson 10 မှာ ဦးနှောက်နဲ့ တွေးခေါ်မှုကို အဆင့်မြှင့်ပေးမယ့် သုတနှင့်
+      နောက်တစ်ခန်း Module ၃ သင်ခန်းစာ ၁၀ မှာ ဦးနှောက်နဲ့ တွေးခေါ်မှုကို အဆင့်မြှင့်ပေးမယ့် သုတနှင့်
       ရသ မျှတစွာ စာဖတ်ခြင်း — စာအုပ်ထဲက ဆရာတွေကို အကောင်းဆုံး ပေါင်းသင်းနည်းကို ဆက်လက်
       လေ့လာသွားကြပါမယ် ခင်ဗျာ။
     sources:
@@ -1353,8 +1356,10 @@ scenes:
     actions:
       - { id: wb2-close, type: whiteboard.apply, at: { mark: m2-open }, open: false }
       - { id: show-s8, type: slide.show, at: { mark: m2-open }, slideId: s8-mod2-capstone }
-      - { id: pt-s8-56, type: slide.point, at: { mark: m2-l56 }, target: { x: 0.25, y: 0.50 } }
-      - { id: pt-s8-78, type: slide.point, at: { mark: m2-l78 }, target: { x: 0.60, y: 0.50 } }
+      - { id: pt-s8-5, type: slide.point, at: { mark: m2-l56 }, target: { x: 0.14, y: 0.50 } }
+      - { id: pt-s8-6, type: slide.point, at: { mark: m2-l6 }, target: { x: 0.32, y: 0.50 } }
+      - { id: pt-s8-7, type: slide.point, at: { mark: m2-l78 }, target: { x: 0.50, y: 0.50 } }
+      - { id: pt-s8-8, type: slide.point, at: { mark: m2-l8 }, target: { x: 0.68, y: 0.50 } }
       - { id: pt-s8-9, type: slide.point, at: { mark: m2-l9 }, target: { x: 0.86, y: 0.50 } }
       - { id: close-s8, type: slide.close, at: { mark: ex-open } }
       - { id: open-notes, type: workspace.openFile, at: { mark: ex-open }, path: notes.md }
@@ -1372,7 +1377,7 @@ scenes:
           file: notes.md
           after: "- ဒီအပတ်အတွင်း စွန့်ခွာမယ့် အဆိပ်အတောက် ၁ ခုနဲ့ တန်ဖိုးယူသွားမယ့် ဆရာကောင်း ၁ ဦးကို ရွေးချယ်ပါ။\n"
           occurrence: 1
-        text: "\n### My Personal Board & Environment Audit\n- 1. Craft Mentor (Direct / Practitioner): \n- 2. Character Mentor (Integrity Anchor): \n- 3. Peer Builders (2-3 Co-learners): \n- 4. Remote Mentors (3 Books / Masters to study this quarter): \n- 5. One draining room / feed I will gently reduce time in: \n- 6. One value-first step + Execution Report I will send this week: \n"
+        text: "\n### ကိုယ်ပိုင် Personal Board & Environment Audit\n- ၁။ Craft Mentor (လက်တွေ့ တိုက်ရိုက်ဆရာ): \n- ၂။ Character Mentor (ကိုယ်ကျင့်တရား စံပြ): \n- ၃။ Peer Builders (အတူတိုးတက်ဖော် ၂–၃ ဦး): \n- ၄။ Remote Mentors (ဒီ ၃ လ ဖတ်မယ့် စာအုပ်ဆရာ ၃ အုပ်): \n- ၅။ ဒီအပတ် အချိန်လျှော့မယ့် အဆိပ်အတောက် အခန်း / Feed ၁ ခု: \n- ၆။ တန်ဖိုးယူသွားပြီး Execution Report ပို့မယ့် ဆရာကောင်း ၁ ဦး: \n"
         cadence: line-by-line
 
 checks:

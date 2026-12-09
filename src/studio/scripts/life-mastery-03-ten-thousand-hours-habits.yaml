@@ -196,10 +196,10 @@ lesson:
           <circle cx="410" cy="535" r="12" fill="#fbbf24"/>
           <circle cx="960" cy="330" r="12" fill="#4ade80"/>
           <circle cx="1420" cy="225" r="14" fill="#22c55e"/>
-          <rect x="650" y="215" width="640" height="120" rx="18" fill="#0d281f" stroke="#22c55e" stroke-width="2.5"/>
-          <text x="685" y="262" class="h2" fill="#4ade80">Deliberate Practice + Feedback</text>
-          <text x="685" y="305" class="body">OK Plateau ကို တမင် ဖောက်ထွက်ပြီး</text>
-          <text x="685" y="330" class="body" fill="#86efac">နှစ်တိုင်း စွမ်းရည် အဆင့်အသစ်ကို ဆက်တက်</text>
+          <rect x="210" y="210" width="590" height="120" rx="18" fill="#0d281f" stroke="#22c55e" stroke-width="2.5"/>
+          <text x="245" y="257" class="h2" fill="#4ade80">Deliberate Practice + Feedback</text>
+          <text x="245" y="300" class="body">OK Plateau ကို တမင် ဖောက်ထွက်ပြီး</text>
+          <text x="245" y="325" class="body" fill="#86efac">နှစ်တိုင်း စွမ်းရည် အဆင့်အသစ်ကို ဆက်တက်</text>
         </svg>
 
     # Slide 2A: Origin & Science — Ericsson 1993 Berlin Violinists Study vs Gladwell Myth
@@ -264,20 +264,20 @@ lesson:
           <line x1="160" y1="740" x2="160" y2="230" stroke="#475569" stroke-width="3.5"/>
           <rect x="165" y="420" width="285" height="316" fill="#2a1215" fill-opacity=".45"/>
           <text x="307" y="690" text-anchor="middle" class="body" fill="#fca5a5">Frustration Barrier</text>
-          <text x="307" y="720" text-anchor="middle" class="body" fill="#f87171">(လူ ၉၀% လက်လျှော့ရာ)</text>
-          <path d="M170 725 C 225 700, 290 435, 450 395 C 720 345, 1060 295, 1410 255" fill="none" stroke="#38bdf8" stroke-width="7" stroke-linecap="round" pathLength="1" class="dr"/>
+          <text x="307" y="720" text-anchor="middle" class="body" fill="#f87171">(လူအများစု လက်လျှော့ရာ)</text>
+          <path d="M170 725 C 225 700, 290 435, 450 395 C 720 365, 1060 315, 1410 255" fill="none" stroke="#38bdf8" stroke-width="7" stroke-linecap="round" pathLength="1" class="dr"/>
           <line x1="450" y1="395" x2="450" y2="740" stroke="#fbbf24" stroke-width="3" stroke-dasharray="10 8"/>
           <circle cx="450" cy="395" r="16" fill="#fbbf24" class="p1"/>
           <circle cx="1410" cy="255" r="16" fill="#c084fc" class="p2"/>
-          <rect x="200" y="210" width="585" height="155" rx="20" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2.5"/>
-          <text x="235" y="258" class="h2" fill="#fbbf24">First 20 Hours (Josh Kaufman)</text>
-          <text x="235" y="302" class="body">တစ်နေ့ ၄၅ မိနစ် × ၁ လ = လက်တွေ့ သုံးတတ်ပြီ</text>
-          <text x="235" y="340" class="body" fill="#fde68a">အစိတ်အပိုင်း ခွဲ → အရေးကြီးဆုံး ၂၀% ကျင့် → အနှောင့်အယှက် ဖယ်</text>
+          <rect x="190" y="195" width="585" height="150" rx="20" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2.5"/>
+          <text x="225" y="242" class="h2" fill="#fbbf24">First 20 Hours (Josh Kaufman)</text>
+          <text x="225" y="286" class="body" style="font-size:19px">တစ်နေ့ ၄၅ မိနစ် × ၁ လ = လက်တွေ့ သုံးတတ်ပြီ</text>
+          <text x="225" y="324" class="body" style="font-size:18px" fill="#fde68a">အစိတ်အပိုင်းခွဲ → အရေးကြီး ၂၀% ကျင့် → အနှောင့်အယှက်ဖယ်</text>
           <rect x="855" y="420" width="605" height="225" rx="20" fill="#171936" stroke="#a78bfa" stroke-width="2.5"/>
           <text x="890" y="472" class="h2" fill="#c084fc">10,000 Hours (World-Class Mastery)</text>
-          <text x="890" y="520" class="body">ကမ္ဘာ့ထိပ်တန်း ၁% ပြိုင်ဆိုင်မှု အတွက် လိုအပ်ချိန်</text>
-          <text x="890" y="562" class="body">ကိုယ်ပိုင် အသက်မွေးဝမ်းကျောင်း Core Skill ၁-၂ ခုမှာ ရင်းနှီးပါ</text>
-          <text x="890" y="608" class="body" fill="#7dd3fc">ကျန်တဲ့ အထောက်အကူ Skill တွေကို နာရီ ၂၀ နဲ့ မြန်မြန် တတ်အောင်သင်</text>
+          <text x="890" y="520" class="body" style="font-size:19px">ကမ္ဘာ့ထိပ်တန်း ၁% ပြိုင်ဆိုင်မှု အတွက် လိုအပ်ချိန်</text>
+          <text x="890" y="562" class="body" style="font-size:19px">ကိုယ်ပိုင် Core Skill ၁-၂ ခုမှာ နှစ်ရှည် ရင်းနှီးပါ</text>
+          <text x="890" y="608" class="body" style="font-size:19px" fill="#7dd3fc">ကျန် အထောက်အကူ Skill တွေကို နာရီ ၂၀ နဲ့ မြန်မြန်သင်</text>
         </svg>
 
     # Slide 4A: Chase & Simon (1973) Chess Masters Chunking Experiment
@@ -346,8 +346,8 @@ lesson:
           <text x="100" y="84" class="tag" fill="#a78bfa">WORKED EXAMPLE · HOW EXPERTS SEE CODE, ENGLISH &amp; BUSINESS</text>
           <text x="100" y="142" class="title">လက်တွေ့ အလုပ်ခွင်မှာ Novice နဲ့ Expert ဘယ်လို မြင်ကွင်း ကွာသလဲ</text>
           <rect x="100" y="210" width="635" height="535" rx="22" fill="#2a1215" stroke="#ef4444" stroke-width="2.5"/>
-          <text x="140" y="268" class="tag" fill="#f87171">NOVICE VIEW · 12 ISOLATED PIECES</text>
-          <text x="140" y="320" class="h2" fill="#fca5a5">အစိတ်အပိုင်း ၁၂ ခုလုံး တစ်ခုချင်း ကြည့်</text>
+          <text x="140" y="268" class="tag" fill="#f87171">NOVICE VIEW · 9 ISOLATED PIECES</text>
+          <text x="140" y="320" class="h2" fill="#fca5a5">အစိတ်အပိုင်း ၉ ခုလုံး တစ်ခုချင်း ကြည့်</text>
           <g fill="#1e293b" stroke="#64748b" stroke-width="1.5">
             <rect x="140" y="355" width="170" height="56" rx="10"/><rect x="330" y="355" width="170" height="56" rx="10"/><rect x="520" y="355" width="175" height="56" rx="10"/>
             <rect x="140" y="428" width="170" height="56" rx="10"/><rect x="330" y="428" width="170" height="56" rx="10"/><rect x="520" y="428" width="175" height="56" rx="10"/>
@@ -380,7 +380,7 @@ lesson:
           </g>
           <g class="k3">
             <rect x="830" y="581" width="630" height="92" rx="14" fill="#102a22" stroke="#22c55e" stroke-width="2"/>
-            <text x="860" y="621" class="h2" fill="#4ade80">Chunk 3: Objection Handling (Sales / Business)</text>
+            <text x="860" y="621" class="h2" style="font-size:24px" fill="#4ade80">Chunk 3: Objection Handling (Sales / Business)</text>
             <text x="860" y="656" class="body">“ဈေးကြီးတယ်” ကြားတာနဲ့ Value-vs-Cost Pattern ချက်ချင်း ဖြေ</text>
           </g>
           <text x="830" y="718" class="h2" fill="#86efac">ဦးနှောက် နေရာလွတ် ကျန်ပြီး မြန်မြန် မှန်မှန် ဆုံးဖြတ်နိုင်</text>
@@ -408,13 +408,13 @@ lesson:
           <circle cx="420" cy="525" r="195" fill="none" stroke="#334155" stroke-width="5" stroke-dasharray="12 8"/>
           <circle r="11" fill="#4ade80" class="dot"/>
           <rect x="295" y="280" width="250" height="76" rx="16" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2.5"/>
-          <text x="420" y="328" text-anchor="middle" class="h2" fill="#fbbf24">1. Cue (အချက်ပြ)</text>
+          <text x="420" y="326" text-anchor="middle" class="h2" style="font-size:22px" fill="#fbbf24">1. Cue (အချက်ပြ)</text>
           <rect x="520" y="487" width="250" height="76" rx="16" fill="#0f213a" stroke="#38bdf8" stroke-width="2.5"/>
-          <text x="645" y="535" text-anchor="middle" class="h2" fill="#38bdf8">2. Craving (ဆန္ဒ)</text>
+          <text x="645" y="533" text-anchor="middle" class="h2" style="font-size:22px" fill="#38bdf8">2. Craving (ဆန္ဒ)</text>
           <rect x="295" y="690" width="250" height="76" rx="16" fill="#0d281f" stroke="#22c55e" stroke-width="2.5"/>
-          <text x="420" y="738" text-anchor="middle" class="h2" fill="#4ade80">3. Response (လုပ်ရပ်)</text>
+          <text x="420" y="736" text-anchor="middle" class="h2" style="font-size:22px" fill="#4ade80">3. Response (လုပ်ရပ်)</text>
           <rect x="70" y="487" width="250" height="76" rx="16" fill="#1e1b4b" stroke="#a78bfa" stroke-width="2.5"/>
-          <text x="195" y="535" text-anchor="middle" class="h2" fill="#c084fc">4. Reward (ဆုလာဘ်)</text>
+          <text x="195" y="533" text-anchor="middle" class="h2" style="font-size:22px" fill="#c084fc">4. Reward (ဆုလာဘ်)</text>
           <text x="420" y="518" text-anchor="middle" class="h2" fill="#f8fafc">Habit Loop</text>
           <text x="420" y="554" text-anchor="middle" class="body" fill="#94a3b8">အလိုအလျောက် စနစ်</text>
           <rect x="830" y="215" width="675" height="135" rx="18" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2"/>
@@ -456,7 +456,7 @@ lesson:
           <text x="140" y="268" class="tag" fill="#38bdf8">1% DAILY COMPOUNDING (365 DAYS)</text>
           <rect x="140" y="305" width="585" height="135" rx="16" fill="#0d281f" stroke="#22c55e" stroke-width="2.5"/>
           <text x="175" y="362" class="mono" fill="#4ade80">1.01 ^ 365 = 37.78x</text>
-          <text x="175" y="410" class="body" fill="#bbf7d0">တစ်နေ့ ၁% ပိုကောင်းအောင် လုပ်ရင် ၁ နှစ်မှာ ၃၇ ဆကျော် တက်</text>
+          <text x="175" y="410" class="body" style="font-size:19px" fill="#bbf7d0">တစ်နေ့ ၁% ပိုကောင်းအောင် လုပ်ရင် ၁ နှစ်မှာ ၃၇ ဆကျော် တက်</text>
           <rect x="140" y="468" width="585" height="135" rx="16" fill="#2a1215" stroke="#ef4444" stroke-width="2.5"/>
           <text x="175" y="525" class="mono" fill="#f87171">0.99 ^ 365 = 0.03x</text>
           <text x="175" y="573" class="body" fill="#fecaca">တစ်နေ့ ၁% လျော့ကျနေရင် ၁ နှစ်မှာ သုညနီးပါး ပျောက်ကွယ်</text>
@@ -616,7 +616,7 @@ lesson:
             <rect x="1060" y="220" width="450" height="450" rx="22" fill="#0d281f" stroke="#22c55e" stroke-width="3"/>
             <text x="1100" y="282" class="tag" fill="#4ade80">PILLAR 3 · STAY CONSISTENT</text>
             <text x="1100" y="340" class="h2" fill="#86efac">Atomic Habits &amp; Identity</text>
-            <text x="1100" y="410" class="body">• Obvious, Attractive, Easy, Satisfying</text>
+            <text x="1100" y="410" class="body" style="font-size:19px">• Obvious, Attractive, Easy, Satisfying</text>
             <text x="1100" y="458" class="body">• တစ်နေ့ ၁% = ၁ နှစ် ၃၇.၇၈ ဆ</text>
             <text x="1100" y="506" class="body">• 32°F ရောက်တဲ့အထိ ဆက်တိုက်သွား</text>
             <text x="1100" y="585" class="body" fill="#4ade80">Identity ကို နေ့တိုင်း မဲပေးပါ</text>
@@ -722,7 +722,7 @@ lesson:
         y: 391,
         width: 365,
         height: 36,
-        text: "3. Fast Feedback (ချက်ချင်းစစ်)",
+        text: "3. Fast Feedback",
         fontSize: 28,
         strokeColor: "#2f9e44",
       }
@@ -790,7 +790,7 @@ lesson:
         y: 158,
         width: 820,
         height: 46,
-        text: "Quiz: English Speaking ကျွမ်းချင်ရင် ဘယ်နည်း အကောင်းဆုံးလဲ?",
+        text: "Quiz: English Speaking အကောင်းဆုံးနည်း?",
         fontSize: 36,
       }
     - {
@@ -894,8 +894,8 @@ scenes:
   - id: hook
     chapter: ၁၀ နှစ် အတွေ့အကြုံလား၊ ၁ နှစ်စာကို ၁၀ ခါ ထပ်လုပ်တာလား
     narration: >-
-      [[mark:h-open]] မင်္ဂလာပါ ခင်ဗျာ။ အရင် Lesson 02 မှာ ကျွန်တော်တို့ Knowns နဲ့ Unknowns ကို ခွဲပြီး
-      အဆင့်လိုက် သင်ယူနည်းကို လေ့လာခဲ့ကြပါတယ်။ ဒီနေ့ Lesson 03 မှာတော့ လက်တွေ့ဘဝရဲ့ အကြီးမားဆုံး ပဟေဠိတစ်ခု
+      [[mark:h-open]] မင်္ဂလာပါ ခင်ဗျာ။ အရင် သင်ခန်းစာ ၂ မှာ ကျွန်တော်တို့ Knowns နဲ့ Unknowns ကို ခွဲပြီး
+      အဆင့်လိုက် သင်ယူနည်းကို လေ့လာခဲ့ကြပါတယ်။ ဒီနေ့ သင်ခန်းစာ ၃ မှာတော့ လက်တွေ့ဘဝရဲ့ အကြီးမားဆုံး ပဟေဠိတစ်ခု
       ဖြစ်တဲ့ နာရီ ၁၀,၀၀၀၊ Deliberate Practice၊ Pattern များနဲ့ အလေ့အကျင့် စနစ်အကြောင်းကို အခြေခံကနေ
       နက်နက်ရှိုင်းရှိုင်း သင်ယူသွားကြမှာပါ။
       [[mark:h-min]] ရန်ကုန်က ကုမ္ပဏီတစ်ခုမှာ တစ်နေ့တည်း အလုပ်ဝင်ခဲ့တဲ့ ကိုမင်း နဲ့ ကိုဇော် ဆိုတဲ့
@@ -925,7 +925,7 @@ scenes:
       - { id: pt-s1a-zaw, type: slide.point, at: { mark: h-zaw }, target: { x: 0.73, y: 0.54 } }
       - { id: show-s1b, type: slide.show, at: { mark: h-curve }, slideId: s1-hook-2 }
       - { id: pt-s1b-naive, type: slide.point, at: { mark: h-naive }, target: { x: 0.68, y: 0.70 } }
-      - { id: pt-s1b-delib, type: slide.point, at: { mark: h-delib }, target: { x: 0.61, y: 0.31 } }
+      - { id: pt-s1b-delib, type: slide.point, at: { mark: h-delib }, target: { x: 0.32, y: 0.31 } }
 
   - id: origin-science
     chapter: နာရီ ၁၀,၀၀၀ သိပ္ပံနဲ့ ပထမ နာရီ ၂၀
@@ -949,7 +949,7 @@ scenes:
       အချိန်ပါ။ စွမ်းရည်အသစ်တစ်ခုကို မတတ်ရာကနေ လက်တွေ့ အသုံးချတတ်တဲ့ အဆင့်ရောက်ဖို့ကတော့ ပထမ နာရီ ၂၀ နဲ့တင်
       လုံလောက်ပါတယ်။ တစ်နေ့ကို ၄၅ မိနစ်စီ တစ်လတိတိ အာရုံစိုက် လေ့ကျင့်ရုံနဲ့ နာရီ ၂၀ ပြည့်ပါတယ်။
       [[mark:o-frust]] အစပိုင်း ၅ နာရီကနေ ၁၀ နာရီကြားဟာ ကိုယ့်ကိုယ်ကိုယ် တုံးလှချည်လားလို့ ခံစားရတဲ့
-      Frustration Barrier ဖြစ်လို့ လူ ၉၀ ရာခိုင်နှုန်းက အဲဒီမှာတင် လက်လျှော့သွားကြပါတယ်။ စွမ်းရည်ကို
+      Frustration Barrier ဖြစ်လို့ လူအများစုက အဲဒီမှာတင် လက်လျှော့သွားကြပါတယ်။ စွမ်းရည်ကို
       အစိတ်အပိုင်းငယ်လေးတွေ ခွဲပြီး အရေးကြီးဆုံး ၂၀ ရာခိုင်နှုန်းကို အရင်ကျင့်ရင် အဲဒီ အတားအဆီးကို
       မြန်မြန် ကျော်ဖြတ်နိုင်ပါတယ်။
       [[mark:o-two]] ဒါကြောင့် ဗျူဟာက ရှင်းပါတယ်။ ကိုယ့်အသက်မွေးဝမ်းကျောင်းရဲ့ အဓိက Core Skill တစ်ခု
@@ -1075,12 +1075,12 @@ scenes:
       ခံစစ်ပုံစံ ဆိုတဲ့ အဓိပ္ပာယ်ရှိတဲ့ Pattern အစုအဝေး Chunks တွေအဖြစ် မြင်နိုင်သွားတာ ဖြစ်ပါတယ်။
       [[mark:pc-mm]] ဒါက စစ်တုရင်မှာတင် မဟုတ်ဘဲ ကျွန်တော်တို့ နေ့စဉ် အလုပ်ခွင်တိုင်းမှာ ဖြစ်နေတာပါ။
       လက်တွေ့ မြန်မာ အလုပ်ခွင် ဥပမာနဲ့ နှိုင်းယှဉ်ကြည့်ရအောင်ပါ။
-      [[mark:pc-novice]] ဘယ်ဘက်က Novice တစ်ယောက်ရဲ့ မြင်ကွင်းကို ကြည့်ပါ။ Code တစ်ပုဒ် ဒါမှမဟုတ် English
-      ဝါကျတစ်ကြောင်းကို ကြည့်တဲ့အခါ if else တွေ၊ token တွေ၊ header တွေ၊ 401 error တွေကို သီးခြား
-      အစိတ်အပိုင်း ၁၂ ခုအဖြစ် တစ်ခုချင်း မြင်နေရပါတယ်။ လူ့ဦးနှောက်ရဲ့ Working Memory က တစ်ပြိုင်တည်း
+      [[mark:pc-novice]] ဘယ်ဘက်က Novice တစ်ယောက်ရဲ့ မြင်ကွင်းကို ကြည့်ပါ။ Code တစ်ပုဒ်ကို ကြည့်တဲ့အခါ
+      if else တွေ၊ token တွေ၊ header တွေ၊ 401 error တွေကို သီးခြား
+      အစိတ်အပိုင်း ၉ ခုအဖြစ် တစ်ခုချင်း မြင်နေရပါတယ်။ လူ့ဦးနှောက်ရဲ့ Working Memory က တစ်ပြိုင်တည်း
       ၄ ခုလောက်ပဲ ကိုင်နိုင်လို့ ခေါင်းရှုပ်ပြီး အချိန်ကြာသွားတာပါ။
-      [[mark:pc-expert]] ညာဘက်က Expert ကတော့ အဲဒီ ၁၂ ခုကို အဓိပ္ပာယ်ရှိတဲ့ Chunk ၃ ခုအဖြစ် တစ်ချက်တည်း
-      မြင်လိုက်ပါတယ်။ Coding မှာ Auth Middleware Pattern၊ English မှာ တစ်လုံးချင်း ဘာသာမပြန်ဘဲ သုံးတဲ့
+      [[mark:pc-expert]] ညာဘက်က Expert ကတော့ အဲဒီ အစိတ်အပိုင်းတွေကို အဓိပ္ပာယ်ရှိတဲ့ Chunk တွေအဖြစ် တစ်ချက်တည်း
+      စုမြင်လိုက်ပါတယ်။ နယ်ပယ်သုံးခု ဥပမာကို ကြည့်ပါ — Coding မှာ Auth Middleware Pattern၊ English မှာ တစ်လုံးချင်း ဘာသာမပြန်ဘဲ သုံးတဲ့
       Spoken Phrase Chunk၊ Sales မှာ ဈေးကြီးတယ် ကြားတာနဲ့ Value ကို ပြန်ပြတဲ့ Objection Pattern တွေပါ။
       Deliberate Practice ရဲ့ တကယ့် ရည်မှန်းချက်ဟာ အဲဒီလို အရည်အသွေးမြင့် Chunks တွေကို ဦးနှောက်ထဲ
       စုဆောင်းတည်ဆောက်ခြင်း ဖြစ်ပါတယ်။
@@ -1112,7 +1112,7 @@ scenes:
       Response၊ သိလိုက်ရလို့ စိတ်ကျေနပ်တာက Reward ဖြစ်ပါတယ်။
       [[mark:ah-laws]] ကောင်းတဲ့ လေ့ကျင့်မှု အကျင့်တစ်ခု တည်ဆောက်ချင်ရင် စည်းမျဉ်း ၄ ချက်ကို သုံးပါ။
       တစ် — Make it Obvious၊ စာအုပ်နဲ့ Laptop ကို မျက်စိရှေ့မှာ အသင့်တင်ထားပါ။ နှစ် — Make it Attractive၊
-      မနက် ကော်ဖီသောက်ရင်း လေ့လာတာလို ကိုယ်ကြိုက်တာနဲ့ တွဲချိတ်ပါ။ သုံး — စတင်ရ လွယ်ကူအောင် ပွတ်တိုက်အား
+      မနက် ကော်ဖီသောက်ရင်း လေ့လာတာလို ကိုယ်ကြိုက်တာနဲ့ တွဲချိတ်ပါ။ သုံး — Make it Easy၊ စတင်ရ လွယ်ကူအောင် ပွတ်တိုက်အား
       လျှော့ချပြီး ၂ မိနစ်တည်းနဲ့ စနိုင်အောင် ဖန်တီးပါ။ လေး — Make it Satisfying၊ ပြက္ခဒိန်မှာ နေ့တိုင်း
       အမှန်ခြစ် ခြစ်ပြီး တိုးတက်မှုကို မြင်သာအောင် ထားပါ။
       [[mark:ah-break]] မကောင်းတဲ့ အကျင့်ကို ဖျက်ချင်ရင်တော့ အဲဒီ ၄ ချက်ကို ပြောင်းပြန် လုပ်လိုက်ရုံပါပဲ။
@@ -1159,14 +1159,14 @@ scenes:
       [[mark:id-open]] အလေ့အကျင့်တွေကို တစ်သက်လုံး မြဲအောင် ဘယ်လို ထိန်းမလဲ။ James Clear က အပြောင်းအလဲ
       အလွှာ ၃ ထပ်ကို ပြထားပါတယ်။ အပြင်ဆုံးက Outcomes ခေါ်တဲ့ ရလဒ်၊ အလယ်က Processes ခေါ်တဲ့ စနစ်နဲ့
       အတွင်းဆုံး အနှစ်သာရကတော့ Identity ခေါ်တဲ့ ငါ ဘယ်လိုလူလဲ ဆိုတဲ့ ကိုယ်ပိုင် အမှတ်လက္ခဏာပါ။
-      [[mark:id-rings]] လူအများစုက ဒီနှစ် စာအုပ် ၂၀ ဖတ်မယ်၊ IELTS 7.5 ရအောင် လုပ်မယ် ဆိုတဲ့ Outcome
+      [[mark:id-rings]] လူအများစုက ဒီနှစ် စာအုပ် ၂၀ ဖတ်မယ်၊ IELTS ၇ ဒသမ ၅ ရအောင် လုပ်မယ် ဆိုတဲ့ Outcome
       ကနေ စကြပါတယ်။ အဲဒီအခါ စာမေးပွဲ ပြီးတာနဲ့ အကျင့်က ရပ်သွားတတ်သလို၊ မရောက်ခင် စိတ်ပျက်ပြီး
       ပြတ်သွားတတ်ပါတယ်။
       [[mark:id-vote]] ရေရှည် တည်မြဲသူတွေကတော့ အတွင်းဆုံး Identity ကနေ စပါတယ်။ စာအုပ် ၂၀ ဖတ်မယ်အစား
       ငါဟာ နေ့တိုင်း စာဖတ်သူ ဖြစ်တယ်၊ ငါဟာ နေ့တိုင်း Code ရေးပြီး တည်ဆောက်သူ ဖြစ်တယ် လို့ ခံယူပါတယ်။
       ကိုယ် နေ့တိုင်း လုပ်လိုက်တဲ့ သေးငယ်တဲ့ လုပ်ရပ်တိုင်းဟာ ကိုယ်ဖြစ်ချင်တဲ့ လူအတွက် မဲတစ်မဲ ပေးနေတာနဲ့
       အတူတူပါပဲ။
-      [[mark:id-env]] ဒီနေရာမှာ 2-Minute Rule နဲ့ Environment Design ကို တွဲသုံးပါ။ အကျင့်အသစ် စတဲ့အခါ
+      [[mark:id-env]] ဒီနေရာမှာ ၂ မိနစ် စည်းမျဉ်း Two-Minute Rule နဲ့ Environment Design ကို တွဲသုံးပါ။ အကျင့်အသစ် စတဲ့အခါ
       တစ်နာရီ ကျင့်မယ်လို့ မသတ်မှတ်ဘဲ ၂ မိနစ်တည်း စနိုင်အောင် ချုံ့ပါ — စာမျက်နှာ ၁ မျက်နှာ ဖတ်မယ်၊
       Code ၁ ကြောင်း ရေးမယ် ဆိုတာမျိုးပါ။ စတင်လိုက်နိုင်တာနဲ့ ဆက်လုပ်ဖို့ လွယ်သွားပါတယ်။ စိတ်ဓာတ်ခွန်အား
       Willpower ကို မမှီခိုဘဲ ကိုယ့်စားပွဲနဲ့ အခန်းကို အဆင်သင့် ပြင်ထားပါ။
@@ -1193,7 +1193,7 @@ scenes:
           id: pt-s6a-rings,
           type: slide.point,
           at: { mark: id-rings },
-          target: { x: 0.27, y: 0.58 },
+          target: { x: 0.72, y: 0.35 },
         }
       - { id: pt-s6a-vote, type: slide.point, at: { mark: id-vote }, target: { x: 0.72, y: 0.58 } }
       - { id: pt-s6a-env, type: slide.point, at: { mark: id-env }, target: { x: 0.72, y: 0.82 } }
@@ -1270,13 +1270,13 @@ scenes:
       တစ်နေ့ ၁ ရာခိုင်နှုန်း တိုးတက်မှုကို ၃၂ ဒီဂရီ Breakthrough ရောက်တဲ့အထိ ဆက်တိုက် တည်ဆောက်ပါ။
       James Clear ပြောသလိုပဲ ကျွန်တော်တို့ဟာ ကိုယ့်ရည်မှန်းချက် အဆင့်အထိ တက်မသွားဘဲ၊ ကိုယ်တည်ဆောက်ထားတဲ့
       စနစ်ရဲ့ အဆင့်အထိပဲ ကျရောက်သွားတတ်ပါတယ်။
-      [[mark:ex-open]] အခု မှတ်စု notes.md ထဲမှာ ဒီနေ့ရဲ့ ၁၅ မိနစ် လက်တွေ့ လေ့ကျင့်ခန်းကို ဖွင့်ကြည့်ပါ။
+      [[mark:ex-open]] အခု မှတ်စုဖိုင်ထဲမှာ ဒီနေ့ရဲ့ ၁၅ မိနစ် လက်တွေ့ လေ့ကျင့်ခန်းကို ဖွင့်ကြည့်ပါ။
       ကိုယ် နောက် ၃၀ ရက်အတွင်း တကယ် အသုံးချတတ်ချင်တဲ့ စွမ်းရည် ၁ ခုကို ရွေးပြီး၊ အရေးကြီးဆုံး Sub-skills
       ၃ ခုနဲ့ Feedback ယူမယ့် နည်းလမ်းကို သတ်မှတ်ဖို့ အဆင်သင့် Template လေး ထည့်ပေးလိုက်ပါမယ်။
       [[mark:ex-type]] ဒီနေရာမှာ ခဏ ရပ်ပြီး ကိုယ့်ရဲ့ ၂ မိနစ် စတင်မယ့် Cue၊ နေ့စဉ် အချိန်နဲ့ နေရာ၊
       ပြီးတော့ ငါဟာ ဘယ်လိုလူ ဖြစ်တယ် ဆိုတဲ့ Identity ဝါကျကို လက်တွေ့ ဖြည့်ကြည့်ပါ။
       [[mark:rc-end]] တစ်ကြောင်းတည်း မှတ်ထားရမယ့် အနှစ်ချုပ်က — နာရီအရေအတွက်က ကျွမ်းကျင်သူ မဖြစ်စေပါဘူး၊
-      နေ့စဉ် Feedback ပါတဲ့ စနစ်ကသာ ကျွမ်းကျင်သူ ဖြစ်စေတာပါ။ နောက် Lesson 04 မှာတော့ အချိန်အကန့်အသတ်ရှိတဲ့
+      နေ့စဉ် Feedback ပါတဲ့ စနစ်ကသာ ကျွမ်းကျင်သူ ဖြစ်စေတာပါ။ နောက် သင်ခန်းစာ ၄ မှာတော့ အချိန်အကန့်အသတ်ရှိတဲ့
       ဘဝမှာ ဘယ်စွမ်းရည်ကို ရွေးသင်ရင် အကျိုးအမြတ် ROI အမြင့်ဆုံး ဖြစ်မလဲ ဆိုတဲ့ Learning ROI and Execution
       အကြောင်းကို ဆက်လက် လေ့လာသွားကြပါမယ် ခင်ဗျာ။
     sources:
@@ -1287,7 +1287,7 @@ scenes:
     actions:
       - { id: wb2-close, type: whiteboard.apply, at: { mark: rc-open }, open: false }
       - { id: show-s8, type: slide.show, at: { mark: rc-open }, slideId: s8-recap }
-      - { id: pt-s8-p12, type: slide.point, at: { mark: rc-p12 }, target: { x: 0.45, y: 0.50 } }
+      - { id: pt-s8-p12, type: slide.point, at: { mark: rc-p12 }, target: { x: 0.20, y: 0.50 } }
       - { id: pt-s8-p3, type: slide.point, at: { mark: rc-p3 }, target: { x: 0.80, y: 0.50 } }
       - { id: close-s8, type: slide.close, at: { mark: ex-open } }
       - { id: open-notes, type: workspace.openFile, at: { mark: ex-open }, path: notes.md }

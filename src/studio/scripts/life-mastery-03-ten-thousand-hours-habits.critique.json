@@ -1,4 +1,11 @@
 {
   "version": 3,
-  "notes": []
+  "notes": [
+    {
+      "id": "phrase.easy",
+      "severity": "note",
+      "sceneId": "atomic-habits-engine",
+      "message": "Banned phrase \"easy\" in scene \"atomic-habits-engine\" (persona guide v2)"
+    }
+  ]
 }

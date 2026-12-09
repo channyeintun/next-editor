@@ -37,7 +37,7 @@ schemaVersion: 1
 
 lesson:
   slug: life-mastery-16-soft-skills-networking
-  title: "Life Mastery 16: Soft Skills၊ Presentation၊ Interview နဲ့ Giver Networking"
+  title: "Life Mastery 16: Soft Skills၊ Presentation၊ Interview နှင့် Giver Networking"
   locale: my-MM
   workspace:
     lessonType: javascript
@@ -65,7 +65,7 @@ lesson:
         - **5-Minute Favors & Batching** — ကိုယ့်အတွက် ၅ မိနစ်ပဲ ကြာပေမဲ့ တစ်ဖက်လူအတွက် တန်ဖိုးကြီးတဲ့ အကူအညီတွေကို အချိန်သတ်မှတ်ပြီး ပေးပါ။
 
         ## 4. ၁၅ မိနစ် လက်တွေ့ လေ့ကျင့်ခန်း (STAR Story & Giver Outreach Plan)
-        - ကိုယ် အဂုဏ်ယူဆုံး Project သို့မဟုတ် ပြဿနာဖြေရှင်းမှု ၁ ခုကို STAR ပုံစံနဲ့ ချရေးပြီး ၂ မိနစ် အသံထွက် လေ့ကျင့်ပါ။
+        - ကိုယ် ဂုဏ်အယူဆုံး Project သို့မဟုတ် ပြဿနာဖြေရှင်းမှု ၁ ခုကို STAR ပုံစံနဲ့ ချရေးပြီး ၂ မိနစ် အသံထွက် လေ့ကျင့်ပါ။
         - ဒီအပတ်အတွင်း တန်ဖိုးအရင်ပေးပြီး ဆက်သွယ်မယ့် Weak Tie မိတ်ဆွေ ၂ ဦးအတွက် Outreach စာတို ရေးဆွဲပါ။
       index.html: |
         <!doctype html>
@@ -183,7 +183,7 @@ lesson:
             @media (prefers-reduced-motion:reduce){*{animation:none!important}}
           </style>
           <rect width="1600" height="900" class="bg"/>
-          <text x="100" y="88" class="tag" fill="#f59e0b">THE CAREER MULTIPLIER · PAUL WHITMORE (1968)</text>
+          <text x="100" y="88" class="tag" fill="#f59e0b">THE CAREER MULTIPLIER · PAUL WHITMORE (1968–1972)</text>
           <text x="100" y="150" class="title">Hard Skills က အင်ဂျင် — Soft Skills က မီးမောင်းနဲ့ ဂီယာဘောက်စ်</text>
           <rect x="100" y="215" width="420" height="390" rx="22" fill="#111c34" stroke="#38bdf8" stroke-width="2.5"/>
           <text x="310" y="278" text-anchor="middle" class="tag" fill="#38bdf8">HARD SKILLS (ENGINE)</text>
@@ -210,7 +210,7 @@ lesson:
           <text x="1340" y="518" text-anchor="middle" class="body" fill="#fca5a5">Hard Skill 100 လည်း</text>
           <text x="1340" y="560" text-anchor="middle" class="body" fill="#fca5a5">မြူထဲမှာ ပျောက်နေမယ်</text>
           <rect x="100" y="665" width="1400" height="150" rx="20" fill="#1e293b" stroke="#475569" stroke-width="2"/>
-          <text x="800" y="722" text-anchor="middle" class="h2" fill="#fbbf24">၁၉၆၈ မှာ Paul Whitmore က “Soft Skills” ကို စတင်သုံးစွဲခဲ့တာ — လွယ်လို့ မဟုတ်ဘူး!</text>
+          <text x="800" y="722" text-anchor="middle" class="h2" fill="#fbbf24">၁၉၆၈–၁၉၇၂ မှာ Paul Whitmore က “Soft Skills” ကို စတင်သုံးစွဲခဲ့တာ — လွယ်လို့ မဟုတ်ဘူး!</text>
           <text x="800" y="772" text-anchor="middle" class="body">စက်ပစ္စည်းနဲ့ မဆိုင်ဘဲ လူနဲ့ ဆိုင်တဲ့ စွမ်းရည်တွေက လေ့ကျင့်ရ အခက်ဆုံးနဲ့ အကျိုးအမြတ် အကြီးဆုံး ဖြစ်နေလို့ပါ</text>
         </svg>
 
@@ -230,7 +230,7 @@ lesson:
           </style>
           <rect width="1600" height="900" class="bg"/>
           <text x="100" y="88" class="tag" fill="#a78bfa">SCIENCE 1 · ADAM GRANT — GIVE AND TAKE (WHARTON)</text>
-          <text x="100" y="148" class="title">အောင်မြင်မှုရဲ့ အောက်ဆုံးမှာရော အမြင့်ဆုံးမှာပါ Givers တွေ ရှိနေတာ ဘာလို့လဲ?</text>
+          <text x="100" y="148" class="title" style="font-size:38px">အောင်မြင်မှုရဲ့ အောက်ဆုံးမှာရော အမြင့်ဆုံးမှာပါ Givers တွေ ရှိနေတာ ဘာလို့လဲ?</text>
           <rect x="100" y="210" width="440" height="585" rx="22" fill="#111c34" stroke="#38bdf8" stroke-width="2.5"/>
           <text x="140" y="270" class="tag" fill="#38bdf8">3 RECIPROCITY STYLES</text>
           <rect x="140" y="305" width="360" height="125" rx="14" fill="#2a1215" stroke="#ef4444" stroke-width="2"/>
@@ -247,7 +247,7 @@ lesson:
           <text x="635" y="270" class="tag" fill="#c084fc">THE GIVER PARADOX · SUCCESS LADDER</text>
           <rect x="640" y="305" width="810" height="140" rx="16" fill="#052e16" stroke="#22c55e" stroke-width="3"/>
           <text x="675" y="352" class="h2" fill="#4ade80">★ TOP OF THE LADDER: Strategic “Otherish” Givers</text>
-          <text x="675" y="396" class="body" fill="#dcfce7">သူများကိုလည်း စေတနာနဲ့ ကူညီတယ် + ကိုယ့်အချိန်နဲ့ ပန်းတိုင်ကိုလည်း နယ်နိမိတ်နဲ့ ကာကွယ်တယ်</text>
+          <text x="675" y="396" class="body" style="font-size:18px" fill="#dcfce7">သူများကို စေတနာနဲ့ ကူညီသလို ကိုယ့်အချိန်နဲ့ ပန်းတိုင်ကိုလည်း နယ်နိမိတ်နဲ့ ကာကွယ်တယ်</text>
           <text x="675" y="428" class="body" fill="#86efac">ရလဒ်: ယုံကြည်မှု အမြင့်ဆုံး၊ အဖွဲ့လိုက် ထောက်ခံမှုနဲ့ ရေရှည် အောင်မြင်မှု</text>
           <rect x="640" y="468" width="810" height="118" rx="16" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
           <text x="675" y="516" class="h2" fill="#cbd5e1">MIDDLE: Matchers &amp; Takers</text>
@@ -274,7 +274,7 @@ lesson:
           </style>
           <rect width="1600" height="900" class="bg"/>
           <text x="100" y="88" class="tag" fill="#38bdf8">SCIENCE 2 · GRANOVETTER (1973) &amp; KEITH FERRAZZI</text>
-          <text x="100" y="148" class="title">ဘာကြောင့် အသိအကျွမ်း (Weak Ties) တွေက အခွင့်အလမ်းသစ် ပိုဖွင့်ပေးတာလဲ?</text>
+          <text x="100" y="148" class="title" style="font-size:38px">ဘာကြောင့် အသိအကျွမ်း (Weak Ties) တွေက အခွင့်အလမ်းသစ် ပိုဖွင့်ပေးတာလဲ?</text>
           <rect x="100" y="210" width="840" height="445" rx="24" fill="#111c34" stroke="#38bdf8" stroke-width="2.5"/>
           <text x="140" y="265" class="tag" fill="#38bdf8">THE STRENGTH OF WEAK TIES (1973)</text>
           <circle cx="290" cy="450" r="125" fill="#1e293b" stroke="#64748b" stroke-width="2.5"/>
@@ -474,7 +474,7 @@ lesson:
           <text x="145" y="580" class="tag" fill="#fbbf24">3 HIGH-SIGNAL REVERSE QUESTIONS TO ASK THE INTERVIEWER</text>
           <text x="145" y="640" class="h2" fill="#f8fafc">၁။ “ဒီရာထူး ဝင်ပြီး ပထမ ရက် ၉၀ အတွင်း ဘယ်ရလဒ် ဖြစ်လာရင် အောင်မြင်တယ်လို့ သတ်မှတ်မလဲ?”</text>
           <text x="145" y="705" class="h2" fill="#f8fafc">၂။ “လက်ရှိ အဖွဲ့ထဲမှာ အကြီးမားဆုံး နည်းပညာ ဒါမှမဟုတ် လုပ်ငန်း အခက်အခဲက ဘာဖြစ်နေလဲ?”</text>
-          <text x="145" y="770" class="h2" fill="#f8fafc">၃။ “ဒီအဖွဲ့မှာ အအောင်မြင်ဆုံး လူတွေနဲ့ သာမန်လူတွေကြား အဓိက ကွာခြားချက်က ဘာလဲ?”</text>
+          <text x="145" y="770" class="h2" fill="#f8fafc">၃။ “ဒီအဖွဲ့မှာ အောင်မြင်မှု အရှိဆုံး လူတွေနဲ့ သာမန်လူတွေကြား အဓိက ကွာခြားချက်က ဘာလဲ?”</text>
         </svg>
 
     # Slide 6A: Deep Mechanics — Introvert-Friendly Networking & 48-Hour Follow-Up
@@ -518,13 +518,14 @@ lesson:
             <text x="1095" y="322" class="h2" fill="#f8fafc">စူးစမ်းမေးခွန်းနဲ့ နားထောင်</text>
             <text x="1095" y="382" class="body">“ဘာအလုပ်လုပ်လဲ” အစား</text>
             <text x="1095" y="422" class="body">“လတ်တလော ဘယ် project ကို</text>
-            <text x="1095" y="462" class="body">အစိတ်ဝင်စားဆုံး ဖြစ်နေလဲ” မေးပြီး</text>
+            <text x="1095" y="462" class="body">စိတ်အဝင်စားဆုံး ဖြစ်နေလဲ” မေးပြီး</text>
             <text x="1095" y="502" class="body" fill="#86efac">သေချာ နားထောင်ပေးပါ</text>
           </g>
           <rect x="100" y="605" width="1400" height="215" rx="22" fill="#2b1b0e" stroke="#f59e0b" stroke-width="3"/>
           <text x="145" y="662" class="tag" fill="#fbbf24">THE 48-HOUR VALUE FOLLOW-UP FORMULA (WITHOUT BEING PUSHY)</text>
-          <text x="145" y="718" class="h2" fill="#fde68a">၁။ တိကျတဲ့ အမှတ်တရ (Specific Memory) + ၂။ တန်ဖိုး ၁ ခု (Link / Note) + ၃။ ဖိအားမပေးဘဲ ပိတ် (No Ask)</text>
-          <text x="145" y="772" class="body" fill="#fef3c7">ဥပမာ: “မနေ့က API caching အကြောင်း ဆွေးနွေးပေးတာ ကျေးဇူးပါ။ ဆရာပြောတဲ့ benchmark ဆောင်းပါးလေး တွေ့လို့ ပို့လိုက်ပါတယ်။ Reply မလိုပါဘူးခင်ဗျာ။”</text>
+          <text x="145" y="712" class="h2" style="font-size:25px" fill="#fde68a">၁။ တိကျတဲ့ အမှတ်တရ (Specific Memory) + ၂။ တန်ဖိုး ၁ ခု (Link / Note) + ၃။ ဖိအားမပေးဘဲ ပိတ် (No Ask)</text>
+          <text x="145" y="758" class="body" style="font-size:19px" fill="#fef3c7">ဥပမာ: “မနေ့က API caching အကြောင်း ဆွေးနွေးပေးတာ ကျေးဇူးပါ။ ဆရာပြောတဲ့ benchmark ဆောင်းပါးလေး</text>
+          <text x="145" y="790" class="body" style="font-size:19px" fill="#fef3c7">တွေ့လို့ ပို့လိုက်ပါတယ်။ Reply မလိုပါဘူး ခင်ဗျာ။”</text>
         </svg>
 
     # Slide 6B: Protecting Boundaries as a Strategic "Otherish" Giver
@@ -589,11 +590,11 @@ lesson:
           <text x="100" y="148" class="title">Module 4 သင်ခန်းစာ ၃ ခု ပေါင်းစည်းမှုနဲ့ Module 5 သို့ ခရီးဆက်</text>
           <rect x="100" y="215" width="430" height="350" rx="22" fill="#111c34" stroke="#38bdf8" stroke-width="2.5"/>
           <text x="135" y="272" class="tag" fill="#38bdf8">LESSON 14</text>
-          <text x="135" y="325" class="h2" fill="#f8fafc">People Skills &amp; Trust</text>
-          <text x="135" y="390" class="body">• လူသားသဘာဝနဲ့</text>
-          <text x="135" y="430" class="body">  စစ်မှန်တဲ့ ယုံကြည်မှု</text>
-          <text x="135" y="470" class="body">• Ego ချပြီး တစ်ဖက်လူရဲ့</text>
-          <text x="135" y="510" class="body">  အမြင်ကို နားလည်ပေးခြင်း</text>
+          <text x="135" y="325" class="h2" fill="#f8fafc">People Skills &amp; Luck</text>
+          <text x="135" y="390" class="body">• (Skill+Effort) × People Skills</text>
+          <text x="135" y="430" class="body">  အမြှောက်ကိန်း စွမ်းအား</text>
+          <text x="135" y="470" class="body">• Luck Surface Area =</text>
+          <text x="135" y="510" class="body">  Doing × Telling &amp; Weak Ties</text>
           <rect x="585" y="215" width="430" height="350" rx="22" fill="#171936" stroke="#a78bfa" stroke-width="2.5"/>
           <text x="620" y="272" class="tag" fill="#c084fc">LESSON 15</text>
           <text x="620" y="325" class="h2" fill="#f8fafc">Depth, Warmth &amp; Listening</text>
@@ -758,7 +759,7 @@ lesson:
         y: 548,
         width: 790,
         height: 40,
-        text: "Compounding Engine: Dig your well before you are thirsty!",
+        text: "Compounding Trust: Give Value First!",
         fontSize: 28,
         strokeColor: "#2f9e44",
       }
@@ -857,7 +858,7 @@ lesson:
         y: 544,
         width: 815,
         height: 42,
-        text: "Value-First Giver Outreach က ယုံကြည်မှုနဲ့ Warm Referral ဖန်တီးတယ်!",
+        text: "Value-First Outreach = ယုံကြည်မှုနဲ့ Warm Referral!",
         fontSize: 28,
         strokeColor: "#1971c2",
       }
@@ -878,7 +879,7 @@ scenes:
   - id: hook
     chapter: ရန်ကုန် Tech Meetup နဲ့ Senior Interview ပဟေဠိ
     narration: >-
-      [[mark:h-open]] မင်္ဂလာပါ ခင်ဗျာ။ ဒီနေ့က ကျွန်တော်တို့ Module 4 ရဲ့ နောက်ဆုံး အပိတ်သင်ခန်းစာ ဖြစ်တဲ့
+      [[mark:h-open]] မင်္ဂလာပါ ခင်ဗျာ။ ဒီနေ့က ကျွန်တော်တို့ Module ၄ ရဲ့ နောက်ဆုံး အပိတ်သင်ခန်းစာ ဖြစ်တဲ့
       Soft Skills၊ Presentation၊ Interview နဲ့ Giver Networking အကြောင်း ဖြစ်ပါတယ်။ အဓိပ္ပာယ်တွေ
       မပြောခင် ရန်ကုန်မှာ တကယ် ဖြစ်လေ့ရှိတဲ့ ဇာတ်လမ်းတစ်ပုဒ်နဲ့ စကြည့်ရအောင်ပါ။
       [[mark:h-ko-zaw]] တက္ကသိုလ်တစ်ခုတည်းကနေ ကျွမ်းကျင်မှု အတူတူနဲ့ ဘွဲ့ရလာတဲ့ ကိုဇော် နဲ့ မသဉ္ဇာ ဆိုတဲ့
@@ -893,8 +894,8 @@ scenes:
       အင်တာဗျူးမှာလည်း ၃ မိနစ်တည်းနဲ့ ရှင်းလင်းတဲ့ ဇာတ်လမ်းတစ်ပုဒ် ပြောပြပြီး ကုမ္ပဏီပြဿနာအတွက်
       စူးစမ်းမေးခွန်းကောင်း ၃ ခု ပြန်မေးခဲ့လို့ Warm Referral ၃ ခုနဲ့ အလုပ်ကမ်းလှမ်းမှု ချက်ချင်း ရသွားပါတယ်။
       [[mark:h-mult]] ဘာကြောင့် နည်းပညာ အတူတူ ရှိနေပါလျက်နဲ့ ရလဒ်က ဒီလောက် ကွာခြားသွားရတာလဲ။
-      ၁၉၆၈ ခုနှစ်မှာ Paul Whitmore က Hard Skills နဲ့ Soft Skills ဆိုတဲ့ ဝေါဟာရကို စတင်သုံးစွဲခဲ့တာဟာ
-      Soft Skills တွေက လွယ်လို့ မဟုတ်ပါဘူး။
+      ၁၉၆၈ ကနေ ၁၉၇၂ ခုနှစ်ကြား အမေရိကန် စစ်တပ် CONARC သင်တန်းသုတေသနမှာ Paul Whitmore က Hard Skills နဲ့
+      Soft Skills ဆိုတဲ့ ဝေါဟာရကို စတင်သုံးစွဲခဲ့တာဟာ Soft Skills တွေက လွယ်လို့ မဟုတ်ပါဘူး။
       [[mark:h-engine]] Hard Skills ဖြစ်တဲ့ Coding၊ Finance၊ Design တွေက ကားတစ်စီးရဲ့ အင်ဂျင်နဲ့ တူပြီး
       ၃ နှစ်ကနေ ၅ နှစ်တိုင်း နည်းပညာ ပြောင်းလဲနေတတ်ပါတယ်။ Soft Skills ဖြစ်တဲ့ ရှင်းလင်းစွာ တင်ပြနိုင်မှု၊
       နားထောင်နိုင်မှုနဲ့ ယုံကြည်မှု တည်ဆောက်နိုင်မှုကတော့ အင်ဂျင်အားကို လမ်းပေါ် ပို့ပေးတဲ့ ဂီယာဘောက်စ်နဲ့
@@ -905,12 +906,8 @@ scenes:
       သိပ္ပံနည်းကျ အသေးစိတ် တည်ဆောက်သွားကြပါမယ်။
     sources:
       - {
-          title: "Paul Whitmore (1968) — Origin of Soft Skills in CONARC Training",
+          title: "Paul Whitmore (1968–1972) — Origin of Soft Skills in CONARC Training",
           url: "https://en.wikipedia.org/wiki/Soft_skills",
-        }
-      - {
-          title: "Talk Like TED — Carmine Gallo",
-          url: "https://us.macmillan.com/books/9781250041128/talkliketed",
         }
     actions:
       - { id: show-s1a, type: slide.show, at: { mark: h-open, offsetMs: -300 }, slideId: s1-hook-1 }
@@ -938,15 +935,15 @@ scenes:
       အောက်ဆုံးရောက်သွားတာက ဘယ်သူ ဘာခိုင်းခိုင်း မငြင်းဘဲ ကိုယ့်အလုပ် ပျက်တဲ့အထိ လိုက်လုပ်ပေးတဲ့
       Burnout Selfless Givers တွေပါ။ ထိပ်ဆုံးရောက်တာကတော့ သူများကိုလည်း စေတနာနဲ့ ကူညီသလို၊ ကိုယ့်အချိန်နဲ့
       ပန်းတိုင်ကိုလည်း နယ်နိမိတ်နဲ့ ကာကွယ်တတ်တဲ့ Strategic Otherish Givers တွေ ဖြစ်ပါတယ်။
-      [[mark:sc-ties]] ဒုတိယ သုတေသနက ၁၉၇၃ ခုနှစ်မှာ Stanford လူမှုဗေဒ ပညာရှင် Mark Granovetter
-      ရေးသားခဲ့တဲ့ The Strength of Weak Ties ဆိုတဲ့ သမိုင်းဝင် စာတမ်းပါ။ သူက အလုပ်သစ် ရသွားသူတွေကို
-      ဘယ်သူ့ဆီကနေ အလုပ်သတင်း ရခဲ့လဲလို့ မေးမြန်းသုတေသန လုပ်ခဲ့ပါတယ်။
+      [[mark:sc-ties]] ဒုတိယ သုတေသနက သင်ခန်းစာ ၁၄ မှာ လေ့လာခဲ့တဲ့ ၁၉၇၃ ခုနှစ် လူမှုဗေဒ ပညာရှင် Mark Granovetter
+      ရေးသားခဲ့တဲ့ The Strength of Weak Ties သမိုင်းဝင် စာတမ်းကို Networking ရှုထောင့်ကနေ ပြန်ချိတ်ဆက်ကြည့်တာပါ။
+      သူက အလုပ်သစ် ရသွားသူတွေကို ဘယ်သူ့ဆီကနေ အလုပ်သတင်း ရခဲ့လဲလို့ မေးမြန်းသုတေသန လုပ်ခဲ့ပါတယ်။
       [[mark:sc-83]] အံ့ဩစရာကောင်းတာက ၈၃ ရာခိုင်နှုန်းကျော်ဟာ အရင်းနှီးဆုံး သူငယ်ချင်း မိသားစု Strong Ties
       တွေဆီက မဟုတ်ဘဲ၊ တစ်ခါတစ်ရံမှ တွေ့ဖြစ်တဲ့ အသိအကျွမ်း Weak Ties တွေဆီကနေ အလုပ်အခွင့်အလမ်းသစ်
       ရခဲ့ကြတာပါ။ ဘာလို့လဲဆိုတော့ ကိုယ်နဲ့ အမြဲတွဲနေတဲ့ သူငယ်ချင်းတွေက ကိုယ်သိပြီးသား အသိုင်းအဝိုင်းနဲ့
       သတင်းတွေပဲ သိကြပေမဲ့၊ Weak Ties တွေက ကိုယ်မရောက်ဖူးတဲ့ နယ်ပယ်အသစ်တွေဆီ တံတားထိုးပေးနိုင်လို့ပါ။
-      [[mark:sc-ferrazzi]] တတိယ အခြေခံမူကတော့ Keith Ferrazzi ရဲ့ Never Eat Alone ထဲက အလွန်လှပတဲ့
-      စကားတစ်ခွန်းပါ — ရေမဆာခင်ကတည်းက ရေတွင်း တူးထားပါ တဲ့။ အလုပ်ပြုတ်မှ၊ အကူအညီ အရေးတကြီး လိုမှ
+      [[mark:sc-ferrazzi]] တတိယ အခြေခံမူကတော့ Keith Ferrazzi ရဲ့ Never Eat Alone စာအုပ်မှာ အလေးထား ညွှန်းဆိုထားတဲ့
+      ရှေးစကားပုံလေး တစ်ခုပါ — ရေမဆာခင်ကတည်းက ရေတွင်း တူးထားပါ တဲ့။ အလုပ်ပြုတ်မှ၊ အကူအညီ အရေးတကြီး လိုမှ
       လူတွေဆီ စဆက်သွယ်တာက ရေဆာမှ ရေတွင်းတူးသလို နောက်ကျသွားပါပြီ။ ပုံမှန်အချိန်တွေမှာကတည်းက
       စေတနာနဲ့ တန်ဖိုးပေးထားမှ တကယ်လိုအပ်တဲ့အချိန်မှာ ယုံကြည်မှုကွန်ရက်က အသင့် ရှိနေမှာ ဖြစ်ပါတယ်။
     sources:
@@ -1095,7 +1092,7 @@ scenes:
       [[mark:pr-after]] အခု Pyramid နဲ့ Sparkline ပေါင်းပြီး ၅ မိနစ် Pitch ပြောင်းကြည့်ပါ။ ပထမ ၃၀ စက္ကန့်မှာ
       Answer First တန်းပြောပါ — Checkout အဆင့် ၃ ဆင့် လျှော့လိုက်ရင် တစ်လ ရောင်းအား သိန်း ၁၈၀ တိုးလာပါမယ်။
       ပြီးမှ What Is နဲ့ What Could Be ကို ယှဉ်ပြပါ — လက်ရှိမှာ ဖောက်သည် ၃၈ ရာခိုင်နှုန်းက ငွေရှင်းခါနီး
-      ထွက်သွားနေပေမဲ့၊ KBZPay 1-tap နဲ့ Guest checkout ထည့်လိုက်ရင် ၁၄ ရာခိုင်နှုန်းအထိ လျှော့ချနိုင်ပါမယ်။
+      ထွက်သွားနေပေမဲ့၊ KBZPay One-tap နဲ့ Guest checkout ထည့်လိုက်ရင် ၁၄ ရာခိုင်နှုန်းအထိ လျှော့ချနိုင်ပါမယ်။
       [[mark:pr-win]] နောက်ဆုံးမှာ ၂ ပတ် Pilot test စမ်းသပ်ခွင့် တောင်းပြီး ပိတ်လိုက်ပါ။ ဒီလို ရှင်းလင်းပြီး
       ကိန်းဂဏန်းတိကျတဲ့ ၅ မိနစ် တင်ပြချက်က Slide ၃၀ ထက် အဆပေါင်းများစွာ ပိုပြီး ချက်ချင်း Approved
       ဖြစ်စေပါတယ်။
@@ -1134,7 +1131,8 @@ scenes:
       ရာခိုင်နှုန်းပဲ တိုတိုပြောပါ။
       [[mark:iv-act]] အရေးအကြီးဆုံးက A Action ကို ၆၀ ရာခိုင်နှုန်း အချိန်ပေးဖို့ပါ။ ဒီနေရာမှာ ငါတို့
       အဖွဲ့လိုက် လုပ်ခဲ့တယ်လို့ချည်း မပြောဘဲ ကျွန်တော် ကိုယ်တိုင် ဘယ်လို ခွဲခြမ်းစိတ်ဖြာခဲ့လဲ၊
-      ဘယ်ဆုံးဖြတ်ချက် ချခဲ့လဲ၊ ဘာတည်ဆောက်ခဲ့လဲ တိတိကျကျ ပြောပါ။ နောက်ဆုံး R Result ကို ၂၀ ရာခိုင်နှုန်း
+      ဘယ်ဆုံးဖြတ်ချက် ချခဲ့လဲ၊ ဘာတည်ဆောက်ခဲ့လဲ တိတိကျကျ ပြောပါ။
+      [[mark:iv-res]] နောက်ဆုံး R Result ကို ၂၀ ရာခိုင်နှုန်း
       ထားပြီး တိုင်းတာလို့ရတဲ့ ကိန်းဂဏန်း ရလဒ်နဲ့ ပိတ်ပါ။
       [[mark:iv-ba]] လက်တွေ့ အဖြေ နှစ်ခု ယှဉ်ကြည့်ပါ။ အခက်ဆုံး ပြဿနာ ဖြေရှင်းခဲ့ပုံ ပြောပြပါလို့ မေးတဲ့အခါ
       သာမန်အဖြေက ကျွန်တော်တို့ App နှေးနေလို့ အဖွဲ့လိုက် Database ပြင်လိုက်တာ အဆင်ပြေသွားပါတယ် ဆိုပြီး
@@ -1145,7 +1143,7 @@ scenes:
       ticket ၄၅ ရာခိုင်နှုန်း ကျသွားပါတယ်။ ဒီအဖြေမျိုးက ၉၀ စက္ကန့်အတွင်း ယုံကြည်မှု အပြည့် ပေးနိုင်ပါတယ်။
       [[mark:iv-rev]] နောက်ဆုံးမှာ မေးစရာ ရှိသေးလားလို့ Interviewer က မေးရင် မရှိပါဘူးလို့ ဘယ်တော့မှ
       မဖြေပါနဲ့။ ပထမ ရက် ၉၀ အတွင်း ဘယ်ရလဒ် ဖြစ်လာရင် အောင်မြင်တယ် သတ်မှတ်မလဲ၊ လက်ရှိ အဖွဲ့ရဲ့
-      အကြီးမားဆုံး အခက်အခဲက ဘာလဲ၊ ဒီအဖွဲ့မှာ အအောင်မြင်ဆုံး လူတွေရဲ့ ထူးခြားချက်က ဘာလဲ ဆိုတဲ့
+      အကြီးမားဆုံး အခက်အခဲက ဘာလဲ၊ ဒီအဖွဲ့မှာ အောင်မြင်မှု အရှိဆုံး လူတွေရဲ့ ထူးခြားချက်က ဘာလဲ ဆိုတဲ့
       မေးခွန်း ၃ ခုက သင့်ကို သာမန် လျှောက်ထားသူကနေ တကယ့် ပညာရှင်အဆင့် ချက်ချင်း ခွဲထုတ်ပေးပါလိမ့်မယ်။
     sources:
       - {
@@ -1155,8 +1153,9 @@ scenes:
     actions:
       - { id: show-s5a, type: slide.show, at: { mark: iv-open }, slideId: s5-star }
       - { id: pt-s5a-diag, type: slide.point, at: { mark: iv-diag }, target: { x: 0.50, y: 0.81 } }
-      - { id: pt-s5a-st, type: slide.point, at: { mark: iv-star }, target: { x: 0.25, y: 0.42 } }
-      - { id: pt-s5a-act, type: slide.point, at: { mark: iv-act }, target: { x: 0.60, y: 0.42 } }
+      - { id: pt-s5a-st, type: slide.point, at: { mark: iv-star }, target: { x: 0.15, y: 0.42 } }
+      - { id: pt-s5a-act, type: slide.point, at: { mark: iv-act }, target: { x: 0.59, y: 0.42 } }
+      - { id: pt-s5a-res, type: slide.point, at: { mark: iv-res }, target: { x: 0.84, y: 0.42 } }
       - { id: show-s5b, type: slide.show, at: { mark: iv-ba }, slideId: s5-interview-ba }
       - { id: pt-s5b-bef, type: slide.point, at: { mark: iv-ba }, target: { x: 0.27, y: 0.38 } }
       - { id: pt-s5b-aft, type: slide.point, at: { mark: iv-good }, target: { x: 0.73, y: 0.38 } }
@@ -1169,23 +1168,24 @@ scenes:
       စကားနည်းတဲ့ Introvert တစ်ယောက်ပါ၊ လူအများကြီးကြားထဲ သွားပြီး စကားပြောရတာ ပင်ပန်းတယ်၊ ဘယ်လို
       Networking လုပ်မလဲ ဆိုတဲ့ မေးခွန်းပါ။ သတင်းကောင်းကတော့ Introvert တွေက အကောင်းဆုံး Networker တွေ
       ဖြစ်နိုင်ပါတယ်။
-      [[mark:dm-1on1]] ပထမ နည်းလမ်းက 1-on-1 Depth ပါ။ ပွဲကြီးတစ်ခုမှာ လူ ၅၀ နဲ့ အပေါ်ယံ မိတ်ဆက်နေမယ့်အစား
+      [[mark:dm-1on1]] ပထမ နည်းလမ်းက One-on-One Depth ပါ။ ပွဲကြီးတစ်ခုမှာ လူ ၅၀ နဲ့ အပေါ်ယံ မိတ်ဆက်နေမယ့်အစား
       တစ်ပတ်ကို ကိုယ်လေးစားတဲ့ လူ ၁ ဦးနဲ့ မိနစ် ၂၀ ကော်ဖီသောက်ရင်း ဒါမှမဟုတ် Zoom ခေါ်ရင်း
       နက်နက်ရှိုင်းရှိုင်း ဆွေးနွေးပါ။ ဒါက Introvert တွေရဲ့ သဘာဝ အားသာချက်ပါ။
       [[mark:dm-notes]] ဒုတိယ နည်းလမ်းက Public Learning Notes မျှဝေခြင်းပါ။ ကိုယ်ဖတ်ထားတဲ့ စာအုပ်အနှစ်ချုပ်၊
       Meetup မှတ်စု၊ ဒါမှမဟုတ် ပြဿနာတစ်ခု ဖြေရှင်းခဲ့ပုံကို LinkedIn ဒါမှမဟုတ် Blog မှာ ပုံမှန် မျှဝေပေးပါ။
       ကိုယ်က လိုက်ရှာစရာ မလိုဘဲ စိတ်တူကိုယ်တူ လူကောင်းတွေက ကိုယ့်ဆီ အလိုလို လာဆက်သွယ်ပါလိမ့်မယ်။
       [[mark:dm-cur]] တတိယ နည်းလမ်းက Curiosity Questions ပါ။ ဘာအလုပ်လုပ်လဲလို့ ပျင်းစရာ မေးမယ့်အစား
-      လတ်တလော ဘယ် Project ကို အစိတ်ဝင်စားဆုံး ဖြစ်နေလဲလို့ မေးပြီး ဂရုတစိုက် နားထောင်ပေးပါ။ လူတိုင်းက
+      လတ်တလော ဘယ် Project ကို စိတ်အဝင်စားဆုံး ဖြစ်နေလဲလို့ မေးပြီး ဂရုတစိုက် နားထောင်ပေးပါ။ လူတိုင်းက
       ကိုယ့်စကားကို တကယ် နားထောင်ပေးသူကို အမြဲ မှတ်မိနေတတ်ပါတယ်။
-      [[mark:dm-48h]] တွေ့ဆုံပြီးရင် အရေးအကြီးဆုံးက 48-Hour Value Follow-Up ပါ။ ၄၈ နာရီအတွင်း ဖိအားမပေးဘဲ
+      [[mark:dm-48h]] တွေ့ဆုံပြီးရင် အရေးအကြီးဆုံးက ၄၈ နာရီ Value Follow-Up ပါ။ ၄၈ နာရီအတွင်း ဖိအားမပေးဘဲ
       တိကျတဲ့ အမှတ်တရတစ်ခုနဲ့ အသုံးဝင်မယ့် Link ဒါမှမဟုတ် မှတ်စုတစ်ခု ပို့ပေးပါ။ အဆုံးမှာ Reply မလိုပါဘူး
       ခင်ဗျာလို့ ထည့်ပေးလိုက်ရင် တစ်ဖက်လူ စိတ်ပေါ့ပါးသွားပြီး Transactional Taker ခံစားချက် လုံးဝ မဖြစ်တော့ပါဘူး။
       [[mark:dm-bound]] နောက်ဆုံး အရေးကြီးဆုံးက Strategic Otherish Giver အဖြစ် ကိုယ့်နယ်နိမိတ်ကို
-      ကာကွယ်ဖို့ပါ။ ပထမ စည်းကမ်း — 5-Minute Favors။ ကိုယ့်အတွက် ၅ မိနစ်ပဲ ကြာပေမဲ့ တစ်ဖက်လူအတွက်
+      ကာကွယ်ဖို့ပါ။ ပထမ စည်းကမ်း — ၅ မိနစ် အကူအညီ Favors ပါ။ ကိုယ့်အတွက် ၅ မိနစ်ပဲ ကြာပေမဲ့ တစ်ဖက်လူအတွက်
       တန်ဖိုးကြီးတဲ့ မိတ်ဆက်ပေးခြင်း၊ Resource မျှဝေခြင်းတွေကို ဦးစားပေးပါ။
       [[mark:dm-batch]] ဒုတိယ စည်းကမ်း — Chunking နဲ့ Batching ပါ။ တစ်နေ့လုံး အနှောင့်အယှက်ခံပြီး
-      ကူညီနေမယ့်အစား တစ်ပတ်မှာ သောကြာနေ့ နေ့လယ် ၂ နာရီလို အချိန်သတ်မှတ်ပြီး စုပြုံကူညီပါ။ တတိယ စည်းကမ်း —
+      ကူညီနေမယ့်အစား တစ်ပတ်မှာ သောကြာနေ့ နေ့လယ် ၂ နာရီလို အချိန်သတ်မှတ်ပြီး စုပြုံကူညီပါ။
+      [[mark:dm-taker]] တတိယ စည်းကမ်း —
       ထပ်ခါထပ်ခါ အမြတ်ထုတ်တဲ့ Taker တွေ့ရင်တော့ Matcher အဖြစ် ပြောင်းပြီး ဒီလ အချိန်မရလို့ပါ ဆိုပြီး
       ယဉ်ကျေးစွာ ငြင်းတတ်ပါစေ။ အဲဒီလို ရက်ရောမှုနဲ့ နယ်နိမိတ် တွဲထားမှ ရေရှည် တည်မြဲမှာ ဖြစ်ပါတယ်။
     sources:
@@ -1214,7 +1214,13 @@ scenes:
           id: pt-s6b-batch,
           type: slide.point,
           at: { mark: dm-batch },
-          target: { x: 0.65, y: 0.48 },
+          target: { x: 0.50, y: 0.48 },
+        }
+      - {
+          id: pt-s6b-taker,
+          type: slide.point,
+          at: { mark: dm-taker },
+          target: { x: 0.80, y: 0.48 },
         }
 
   - id: worked-quiz-wb
@@ -1283,21 +1289,22 @@ scenes:
   - id: module4-capstone
     chapter: Module 4 အနှစ်ချုပ်၊ ၁၅ မိနစ် လေ့ကျင့်ခန်းနဲ့ Module 5 အကူးအပြောင်း
     narration: >-
-      [[mark:m4-open]] ဂုဏ်ယူပါတယ် ခင်ဗျာ။ ဒီနေ့နဲ့အတူ ကျွန်တော်တို့ Module 4 — Communication, People Skills
+      [[mark:m4-open]] ဂုဏ်ယူပါတယ် ခင်ဗျာ။ ဒီနေ့နဲ့အတူ ကျွန်တော်တို့ Module ၄ — Communication, People Skills
       and Networking တစ်ခုလုံးကို အောင်မြင်စွာ ပြီးဆုံးသွားပါပြီ။ သင်ခန်းစာ ၃ ခု ဘယ်လို ချိတ်ဆက်နေလဲ
       ပြန်ကြည့်ကြရအောင်ပါ။
-      [[mark:m4-1415]] Lesson 14 မှာ လူသားသဘာဝကို နားလည်ပြီး Ego ချကာ စစ်မှန်တဲ့ ယုံကြည်မှု တည်ဆောက်နည်းကို
-      သင်ယူခဲ့ပါတယ်။ Lesson 15 မှာတော့ အရင် နားထောင်တတ်ခြင်း၊ နွေးထွေးမှုနဲ့ ခက်ခဲတဲ့ စကားဝိုင်းတွေကို
+      [[mark:m4-1415]] သင်ခန်းစာ ၁၄ မှာ People Skills ဟာ အမြှောက်ကိန်း Multiplier ဖြစ်ကြောင်းနဲ့ Doing × Telling
+      Luck Surface Area၊ Weak Ties တံတားတွေ တည်ဆောက်နည်းကို သင်ယူခဲ့ပါတယ်။
+      [[mark:m4-15]] သင်ခန်းစာ ၁၅ မှာတော့ အရင် နားထောင်တတ်ခြင်း၊ နွေးထွေးမှုနဲ့ ခက်ခဲတဲ့ စကားဝိုင်းတွေကို
       ရှင်းလင်းစွာ ညှိနှိုင်းပြောဆိုနည်းကို လေ့လာခဲ့ပါတယ်။
-      [[mark:m4-16]] ဒီနေ့ Lesson 16 မှာတော့ အဲဒီ အခြေခံအုတ်မြစ်ပေါ်မှာ Sparkline နဲ့ Pyramid Presentation၊
+      [[mark:m4-16]] ဒီနေ့ သင်ခန်းစာ ၁၆ မှာတော့ အဲဒီ အခြေခံအုတ်မြစ်ပေါ်မှာ Sparkline နဲ့ Pyramid Presentation၊
       STAR Two-Way Interview နဲ့ Strategic Otherish Giver Networking တွေကို ထပ်ဆင့် တည်ဆောက်လိုက်တာ ဖြစ်ပါတယ်။
       [[mark:m4-ex]] အခု မှတ်စုထဲမှာ ဒီနေ့ရဲ့ ၁၅ မိနစ် လက်တွေ့ လေ့ကျင့်ခန်းကို ဖွင့်ကြည့်ကြရအောင်ပါ။
-      ကိုယ် အဂုဏ်ယူဆုံး Project တစ်ခုကို STAR ပုံစံနဲ့ ချရေးပြီး ဖုန်းကင်မရာရှေ့မှာ ၂ မိနစ် စမ်းပြောကြည့်ပါ။
+      ကိုယ် ဂုဏ်အယူဆုံး Project တစ်ခုကို STAR ပုံစံနဲ့ ချရေးပြီး ဖုန်းကင်မရာရှေ့မှာ ၂ မိနစ် စမ်းပြောကြည့်ပါ။
       [[mark:m4-type]] ပြီးရင် ဒီအပတ်အတွင်း ကိုယ် တန်ဖိုးအရင်ပေးပြီး ဆက်သွယ်မယ့် Weak Tie မိတ်ဆွေ ၂ ဦးအတွက်
       Outreach စာတိုလေးတွေကိုပါ အခု ထည့်ပေးလိုက်တဲ့ Template ထဲမှာ ချရေးကြည့်ပါ။
       [[mark:m4-end]] တစ်ကြောင်းတည်း မှတ်ထားရမယ့် အနှစ်ချုပ်ကတော့ — Hard Skills က သင့်ကို စားပွဲဝိုင်းထဲ
       ဝင်ခွင့်ပေးပေမဲ့၊ ရှင်းလင်းတဲ့ တင်ပြမှုနဲ့ နယ်နိမိတ်ရှိတဲ့ Giver စေတနာကသာ တစ်သက်တာ အခွင့်အလမ်း
-      တံခါးတွေကို ဖွင့်ပေးနိုင်တာ ဖြစ်ပါတယ်။ နောက်လာမယ့် Module 5 Lesson 17 မှာတော့ ဒီကွန်ရက်နဲ့
+      တံခါးတွေကို ဖွင့်ပေးနိုင်တာ ဖြစ်ပါတယ်။ နောက်လာမယ့် Module ၅ သင်ခန်းစာ ၁၇ မှာတော့ ဒီကွန်ရက်နဲ့
       စွမ်းရည်တွေကို အသုံးချပြီး Career Portfolio နဲ့ Strategic Job Hunting ကို ဘယ်လို တည်ဆောက်မလဲ
       ဆက်လက် လေ့လာသွားကြပါမယ်။ ကျေးဇူးတင်ပါတယ် ခင်ဗျာ။
     sources:
@@ -1308,7 +1315,8 @@ scenes:
     actions:
       - { id: wb2-close, type: whiteboard.apply, at: { mark: m4-open }, open: false }
       - { id: show-s8, type: slide.show, at: { mark: m4-open }, slideId: s8-m4-synthesis }
-      - { id: pt-s8-1415, type: slide.point, at: { mark: m4-1415 }, target: { x: 0.34, y: 0.44 } }
+      - { id: pt-s8-14, type: slide.point, at: { mark: m4-1415 }, target: { x: 0.20, y: 0.44 } }
+      - { id: pt-s8-15, type: slide.point, at: { mark: m4-15 }, target: { x: 0.50, y: 0.44 } }
       - { id: pt-s8-16, type: slide.point, at: { mark: m4-16 }, target: { x: 0.80, y: 0.44 } }
       - { id: close-s8, type: slide.close, at: { mark: m4-ex } }
       - { id: open-notes, type: workspace.openFile, at: { mark: m4-ex }, path: notes.md }

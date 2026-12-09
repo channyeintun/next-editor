@@ -1,4 +1,11 @@
 {
   "version": 3,
-  "notes": []
+  "notes": [
+    {
+      "id": "register.read-aloud",
+      "severity": "note",
+      "sceneId": "origin-science",
+      "message": "Scene \"origin-science\" reads instead of talks — contract: \"is not\" → \"isn't\" (persona guide v2)"
+    }
+  ]
 }

@@ -21,7 +21,7 @@ schemaVersion: 1
 
 lesson:
   slug: life-mastery-19-reality-game-theory
-  title: "Life Mastery 19: Reality vs. Perspective & Game Theory"
+  title: "Life Mastery 19: Reality vs. Perspective နှင့် Game Theory"
   locale: my-MM
   workspace:
     lessonType: javascript
@@ -108,7 +108,7 @@ lesson:
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
           <style>
             .bg{fill:#0b1120}.title{font:700 48px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .sub{font:500 24px "Noto Sans Myanmar",system-ui,sans-serif;fill:#94a3b8}
+            .sub{font:500 21px "Noto Sans Myanmar",system-ui,sans-serif;fill:#94a3b8}
             .h2{font:700 32px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
             .body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
             .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
@@ -127,9 +127,9 @@ lesson:
             <rect x="100" y="230" width="660" height="540" rx="24" fill="#111c34" stroke="#38bdf8" stroke-width="2.5"/>
             <text x="150" y="295" class="tag" fill="#38bdf8">PUZZLE 1 · OBJECT VS. BELIEF</text>
             <g class="rock">
-              <circle cx="430" cy="430" r="54" fill="#334155" stroke="#94a3b8" stroke-width="3"/>
-              <text x="430" y="438" text-anchor="middle" class="h2" fill="#e2e8f0">ကျောက်တုံး</text>
-              <path d="M430 495 L430 555 M412 538 L430 558 L448 538" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="430" cy="430" r="68" fill="#334155" stroke="#94a3b8" stroke-width="3"/>
+              <text x="430" y="438" text-anchor="middle" class="h2" style="font-size:24px" fill="#e2e8f0">ကျောက်တုံး</text>
+              <path d="M430 505 L430 560 M412 544 L430 562 L448 544" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
             </g>
             <text x="430" y="625" text-anchor="middle" class="h2">ကမ္ဘာ့ဆွဲအား (Gravity)</text>
             <text x="430" y="675" text-anchor="middle" class="body">လူ ၈ ဘီလီယံလုံး မယုံလည်း အောက်ကို ပြုတ်ကျမှာပဲ</text>
@@ -413,12 +413,12 @@ lesson:
           <text x="1190" y="445" text-anchor="middle" class="body" fill="#94a3b8">A ထိန်းထားရင် ဖောက်သည် ပြတ်ပြီး ၀ ဖြစ်မယ်</text>
           <rect x="970" y="545" width="440" height="215" rx="18" fill="#2a1215" stroke="#fbbf24" stroke-width="4.5"/>
           <text x="1190" y="645" text-anchor="middle" class="pay"><tspan fill="#fbbf24">A: ၁ ★</tspan><tspan fill="#475569"> , B: ၁</tspan></text>
-          <text x="1190" y="710" text-anchor="middle" class="h2" fill="#fde68a">A လိုက်ချရင် ၁ သိန်း ကျန်မယ် (၁ &gt; ၀)</text>
+          <text x="1190" y="710" text-anchor="middle" class="h2" style="font-size:25px" fill="#fde68a">A လိုက်ချရင် ၁ သိန်း ကျန်မယ် (၁ &gt; ၀)</text>
           <g class="arr">
             <path d="M1190 495 L1190 540 M1172 522 L1190 542 L1208 522" fill="none" stroke="#fbbf24" stroke-width="6" stroke-linecap="round"/>
           </g>
           <rect x="100" y="795" width="1400" height="72" rx="14" fill="#3b1d0b" stroke="#f59e0b" stroke-width="2.5"/>
-          <text x="800" y="841" text-anchor="middle" class="h2" fill="#fde68a">Dominant Strategy: B ဘာပဲ ရွေးရွေး (၅&gt;၃ နှင့် ၁&gt;၀) → A အတွက် ဈေးချတာ အမြဲ သာနေတယ်!</text>
+          <text x="800" y="841" text-anchor="middle" class="h2" style="font-size:24px" fill="#fde68a">Dominant Strategy: B ဘာပဲ ရွေးရွေး (၅&gt;၃ နှင့် ၁&gt;၀) → A အတွက် ဈေးချတာ အမြဲ သာနေတယ်!</text>
         </svg>
 
     # Slide 5C: Proof Step 3 — Nash Equilibrium Trap (1,1) vs Pareto Optimum (3,3)
@@ -451,7 +451,7 @@ lesson:
           <text x="1170" y="445" text-anchor="middle" class="h2" fill="#f8fafc">ဘယ်သူမှ တစ်ယောက်တည်း မထွက်ရဲ</text>
           <text x="1170" y="510" text-anchor="middle" class="body">A တစ်ယောက်တည်း ဈေးပြန်တင်ရင် → ၁ ကနေ ၀ ကျမယ်</text>
           <text x="1170" y="555" text-anchor="middle" class="body">B တစ်ယောက်တည်း ဈေးပြန်တင်ရင် → ၁ ကနေ ၀ ကျမယ်</text>
-          <text x="1170" y="615" text-anchor="middle" class="h2" fill="#fbbf24">တစ်ဦးချင်း ရွေးချယ်မှု ပြောင်းလို့ မသာတော့ = Nash မျှခြေ</text>
+          <text x="1170" y="615" text-anchor="middle" class="h2" style="font-size:23px" fill="#fbbf24">တစ်ဦးချင်း ရွေးချယ်မှု ပြောင်းလို့ မသာတော့ = Nash မျှခြေ</text>
           <rect x="100" y="730" width="1400" height="115" rx="18" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
           <text x="800" y="778" text-anchor="middle" class="h2" fill="#38bdf8">အဓိက သင်ခန်းစာ: တစ်ဦးချင်း ဉာဏ်ရှိမှုက အုပ်စုလိုက် ဆုံးရှုံးမှု ဖြစ်စေနိုင်တယ်</text>
           <text x="800" y="820" text-anchor="middle" class="body">ဈေးချစစ်ပွဲ၊ ယာဉ်ကြောဖြတ်မောင်းတာ၊ ရုံးတွင်း Credit လုတာ အားလုံး ဒီ incentive စနစ်ကြောင့်ပဲ</text>
@@ -528,28 +528,28 @@ lesson:
           <text x="100" y="82" class="tag" fill="#38bdf8">PART 4 · ITERATED PRISONER'S DILEMMA (AXELROD 1980)</text>
           <text x="100" y="138" class="title">၅ ချီ ဆက်တိုက် ကစားရင် ဘယ် Strategy က နိုင်သလဲ</text>
           <text x="120" y="215" class="h2" fill="#94a3b8">Strategy တွဲဖက်</text>
-          <text x="530" y="215" class="h2" fill="#94a3b8">Round 1 · 2 · 3 · 4 · 5</text>
-          <text x="1100" y="215" class="h2" fill="#94a3b8">၅ ချီ စုစုပေါင်း ရမှတ်</text>
+          <text x="560" y="215" class="h2" fill="#94a3b8">Round 1 · 2 · 3 · 4 · 5</text>
+          <text x="1080" y="215" class="h2" fill="#94a3b8">၅ ချီ စုစုပေါင်း ရမှတ်</text>
           <rect x="100" y="245" width="1400" height="145" rx="16" fill="#2a1215" stroke="#ef4444" stroke-width="2"/>
           <text x="130" y="305" class="h2" fill="#fca5a5">Always Cooperate</text>
-          <text x="130" y="345" class="body">vs Always Defect (အမြဲ ယုံကြည်)</text>
-          <text x="530" y="325" class="score" fill="#f87171">၀  +  ၀  +  ၀  +  ၀  +  ၀</text>
-          <rect x="1100" y="295" width="40" height="44" rx="8" fill="#ef4444" class="bar1"/>
-          <text x="1158" y="328" class="score" fill="#fca5a5">၀ မှတ် (အနိုင်ကျင့်ခံရ)</text>
+          <text x="130" y="345" class="body" style="font-size:19px">vs Always Defect (အမြဲ ယုံကြည်)</text>
+          <text x="560" y="325" class="score" fill="#f87171">၀  +  ၀  +  ၀  +  ၀  +  ၀</text>
+          <rect x="1080" y="295" width="40" height="44" rx="8" fill="#ef4444" class="bar1"/>
+          <text x="1136" y="328" class="score" style="font-size:24px" fill="#fca5a5">၀ မှတ် (အနိုင်ကျင့်ခံ)</text>
           <rect x="100" y="415" width="1400" height="145" rx="16" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2"/>
           <text x="130" y="475" class="h2" fill="#fde68a">Always Defect</text>
-          <text x="130" y="515" class="body">vs Tit-for-Tat (ပထမချီပဲ အမြတ်ရ)</text>
-          <text x="530" y="495" class="score" fill="#fbbf24">၅  +  ၁  +  ၁  +  ၁  +  ၁</text>
-          <rect x="1100" y="465" width="170" height="44" rx="8" fill="#f59e0b" class="bar2"/>
-          <text x="1286" y="498" class="score" fill="#fde68a">၉ မှတ်</text>
+          <text x="130" y="515" class="body" style="font-size:19px">vs Tit-for-Tat (ပထမချီပဲ အမြတ်ရ)</text>
+          <text x="560" y="495" class="score" fill="#fbbf24">၅  +  ၁  +  ၁  +  ၁  +  ၁</text>
+          <rect x="1080" y="465" width="140" height="44" rx="8" fill="#f59e0b" class="bar2"/>
+          <text x="1236" y="498" class="score" style="font-size:26px" fill="#fde68a">၉ မှတ်</text>
           <rect x="100" y="585" width="1400" height="155" rx="16" fill="#0d281f" stroke="#22c55e" stroke-width="3"/>
           <text x="130" y="645" class="h2" fill="#86efac">Tit-for-Tat</text>
-          <text x="130" y="685" class="body">vs Cooperators (ကောင်းမွန်စွာ စ၊ တုံ့ပြန်)</text>
-          <text x="530" y="670" class="score" fill="#4ade80">၃  +  ၃  +  ၃  +  ၃  +  ၃</text>
-          <rect x="1100" y="638" width="280" height="44" rx="8" fill="#22c55e" class="bar3"/>
-          <text x="1396" y="671" class="score" fill="#86efac">၁၅ မှတ် ★</text>
+          <text x="130" y="685" class="body" style="font-size:19px">vs Cooperators (ပူးပေါင်းသူ)</text>
+          <text x="560" y="670" class="score" fill="#4ade80">၃  +  ၃  +  ၃  +  ၃  +  ၃</text>
+          <rect x="1080" y="638" width="210" height="44" rx="8" fill="#22c55e" class="bar3"/>
+          <text x="1306" y="671" class="score" style="font-size:26px" fill="#86efac">၁၅ မှတ် ★</text>
           <rect x="100" y="772" width="1400" height="86" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
-          <text x="800" y="826" text-anchor="middle" class="h2" fill="#38bdf8">အချီ ၂၀၀ ကြာရင်: Always Defect ၂၀၄ မှတ်ပဲ ရချိန် Tit-for-Tat က ၆၀၀ မှတ်နဲ့ ချန်ပီယံ ဖြစ်တယ်!</text>
+          <text x="800" y="826" text-anchor="middle" class="h2" style="font-size:23px" fill="#38bdf8">အချီ ၂၀၀ ကြာရင်: Always Defect ၂၀၄ မှတ်ပဲ ရချိန် Tit-for-Tat က ၆၀၀ မှတ်နဲ့ ချန်ပီယံ ဖြစ်တယ်!</text>
         </svg>
 
     # Slide 7B: 4 Winning Properties of Tit-for-Tat + Generous TFT
@@ -607,7 +607,7 @@ lesson:
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
           <style>
             .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif}.body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
             .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
             @keyframes pulse{0%,100%{opacity:.75}50%{opacity:1}}
             .p{animation:pulse 2.4s ease-in-out infinite}
@@ -615,7 +615,7 @@ lesson:
           </style>
           <rect width="1600" height="900" class="bg"/>
           <text x="100" y="84" class="tag" fill="#f59e0b">PART 5 · CHANGING THE GAME · MECHANISM DESIGN</text>
-          <text x="100" y="142" class="title">“ကောင်းကောင်း နေကြပါ” လို့ မတောင်းဆိုနဲ့ — ဂိမ်းစည်းကမ်းကို ပြောင်းပါ</text>
+          <text x="100" y="142" class="title" style="font-size:39px">“ကောင်းကောင်း နေကြပါ” လို့ မတောင်းဆိုနဲ့ — ဂိမ်းစည်းကမ်းကို ပြောင်းပါ</text>
           <rect x="100" y="215" width="670" height="250" rx="20" fill="#0f213a" stroke="#38bdf8" stroke-width="2.5"/>
           <text x="140" y="275" class="h2" fill="#38bdf8">၁။ ထပ်ခါထပ်ခါ တွေ့မှုနဲ့ ဂုဏ်သတင်း ထည့်ပါ</text>
           <text x="140" y="330" class="body">One-Shot ဂိမ်းကို Iterated ဂိမ်း ပြောင်းပါ။</text>
@@ -783,7 +783,7 @@ lesson:
         y: 294,
         width: 410,
         height: 34,
-        text: "ငါ့ရလဒ်က သူ့ရွေးချယ်မှုပေါ် မူတည်",
+        text: "ငါ့ရလဒ် = သူ့ရွေးချယ်မှုပေါ် မူတည်",
         fontSize: 28,
       }
     - {
@@ -814,7 +814,7 @@ lesson:
         y: 414,
         width: 370,
         height: 36,
-        text: "1. Players (ကစားသမားများ)",
+        text: "1. Players (ကစားသမား)",
         fontSize: 28,
       }
     - {
@@ -909,7 +909,7 @@ lesson:
         y: 258,
         width: 750,
         height: 36,
-        text: "က) အကုန် ယုံပြီး အရင် လုပ်ပေးမယ် (Always Cooperate)",
+        text: "က) ယုံပြီး အရင် လုပ်ပေးမယ် (Always Cooperate)",
         fontSize: 28,
       }
     - {
@@ -929,7 +929,7 @@ lesson:
         y: 352,
         width: 750,
         height: 36,
-        text: "ခ) ဘယ်သူ့ကိုမှ မယုံဘဲ ငြင်းလိုက်မယ် (Always Defect)",
+        text: "ခ) မယုံဘဲ ငြင်းလိုက်မယ် (Always Defect)",
         fontSize: 28,
       }
     - {
@@ -972,7 +972,7 @@ lesson:
         y: 545,
         width: 810,
         height: 40,
-        text: "One-Shot ဂိမ်းကို ၃ ချီ Iterated Positive-Sum ပြောင်းလိုက်တာ!",
+        text: "One-Shot မှ ၃ ချီ Iterated Positive-Sum ပြောင်းလိုက်တာ!",
         fontSize: 28,
         strokeColor: "#1971c2",
       }
@@ -993,7 +993,8 @@ scenes:
   - id: hook
     chapter: လက်တွေ့ပြဿနာ နှစ်ခု
     narration: >-
-      [[mark:h-open]] မင်္ဂလာပါ ခင်ဗျာ။ ဒီနေ့က ကျွန်တော်တို့ course ရဲ့ နောက်ဆုံးနဲ့ အနက်ရှိုင်းဆုံး သင်ခန်းစာ
+      [[mark:h-open]] မင်္ဂလာပါ ခင်ဗျာ။ ပြီးခဲ့တဲ့ သင်ခန်းစာ ၁၈ မှာ ကျောင်းနဲ့ ငွေကြေးစနစ်တွေရဲ့ သမိုင်းကို
+      လေ့လာခဲ့ကြပြီးပါပြီ။ ဒီနေ့က ကျွန်တော်တို့ Course ရဲ့ နောက်ဆုံးနဲ့ အနက်ရှိုင်းဆုံး သင်ခန်းစာ
       ဖြစ်တဲ့ Reality vs. Perspective နဲ့ Game Theory အကြောင်း ဖြစ်ပါတယ်။ အဓိပ္ပာယ်တွေ စမပြောခင် လက်တွေ့ဘဝထဲက
       ထူးဆန်းတဲ့ ပဟေဠိ နှစ်ခုကို အရင် ကြည့်ကြည့်ရအောင်ပါ။
       [[mark:h-rock]] ပထမ ပဟေဠိပါ။ တိုက်ခေါင်မိုးပေါ်ကနေ ကျောက်တုံးတစ်တုံးကို လွှတ်ချလိုက်ရင် ဘာဖြစ်မလဲ။
@@ -1034,8 +1035,8 @@ scenes:
   - id: three-realities
     chapter: အရှိတရား အလွှာ သုံးထပ်
     narration: >-
-      [[mark:r-open]] အရင်ဆုံး ပထမ ပဟေဠိကို ဖြေရအောင်ပါ။ လူသားတွေ နေထိုင်နေတဲ့ ကမ္ဘာကြီးမှာ အရှိတရားက
-      တစ်လွှာတည်း မဟုတ်ဘဲ အလွှာ သုံးထပ် ရှိနေပါတယ်။
+      [[mark:r-open]] အရင်ဆုံး ပထမ ပဟေဠိကို ဖြေရအောင်ပါ။ သမိုင်းပညာရှင် Yuval Noah Harari ရဲ့ Sapiens စာအုပ်မှာ
+      ခွဲခြားပြထားသလိုပဲ လူသားတွေ နေထိုင်နေတဲ့ ကမ္ဘာကြီးမှာ အရှိတရားက တစ်လွှာတည်း မဟုတ်ဘဲ အလွှာ သုံးထပ် ရှိနေပါတယ်။
       [[mark:r-obj]] အတွင်းဆုံး အလွှာက Objective Reality ခေါ်တဲ့ ဓမ္မဓိဋ္ဌာန် အရှိတရားပါ။ ကမ္ဘာ့ဆွဲအား၊
       ရောဂါပိုး၊ တစ်နေ့တာရဲ့ ၂၄ နာရီ၊ ကိုယ် တကယ် တတ်မြောက်ထားတဲ့ ကျွမ်းကျင်မှုတွေ ဖြစ်ပါတယ်။ လူတွေ
       ယုံသည်ဖြစ်စေ၊ မယုံသည်ဖြစ်စေ သူ့ဘာသာ ရှိနေတဲ့ အမှန်တရားပါ။
@@ -1154,16 +1155,10 @@ scenes:
           target: { assetId: b1-game },
         }
       - {
-          id: wb1-pt-p3,
-          type: whiteboard.point,
-          at: { mark: gt-edvac },
-          target: { assetId: b1-p3 },
-        }
-      - {
-          id: wb1-pt-rules,
+          id: wb1-pt-nash,
           type: whiteboard.point,
           at: { mark: gt-nash },
-          target: { assetId: b1-p4 },
+          target: { assetId: b1-game },
         }
 
   - id: prisoners-dilemma-setup
@@ -1220,9 +1215,9 @@ scenes:
       [[mark:pr-nash]] ရလဒ်ကတော့ နှစ်ဆိုင်လုံး ဈေးချပြီး ၁ နဲ့ ၁ အကွက်မှာ လာဆုံကြပါတယ်။ အခု Nash
       Equilibrium စမ်းသပ်ချက်ကို မေးကြည့်ပါ။ ၁ နဲ့ ၁ အခြေအနေ ရောက်နေပြီဆိုရင် ဆိုင် A တစ်ယောက်တည်း
       ဈေးပြန်တင်လိုက်ရင် ပိုကောင်းသွားမလား။ မကောင်းပါဘူး — ၁ သိန်းကနေ ၀ ကို ပြုတ်ကျသွားမှာပါ။ B
-      တစ်ယောက်တည်း ဈေးပြန်တင်ရင်လည်း ၁ ကနေ ၀ ကျသွားမှာပါ။
-      [[mark:pr-pareto]] ဘယ်သူမှ ကိုယ့်ရွေးချယ်မှု တစ်ခုတည်းကို ပြောင်းလိုက်လို့ ပိုမသာနိုင်တော့တဲ့
-      တည်ငြိမ်အခြေအနေကို Nash Equilibrium လို့ ခေါ်ပါတယ်။ ၃ နဲ့ ၃ အကွက်က နှစ်ဖက်လုံးအတွက် ပိုကောင်းတဲ့
+      တစ်ယောက်တည်း ဈေးပြန်တင်ရင်လည်း ၁ ကနေ ၀ ကျသွားမှာပါ။ ဘယ်သူမှ ကိုယ့်ရွေးချယ်မှု တစ်ခုတည်းကို ပြောင်းလိုက်လို့
+      ပိုမသာနိုင်တော့တဲ့ တည်ငြိမ်အခြေအနေကို Nash Equilibrium လို့ ခေါ်ပါတယ်။
+      [[mark:pr-pareto]] ၃ နဲ့ ၃ အကွက်က နှစ်ဖက်လုံးအတွက် ပိုကောင်းတဲ့
       Pareto Optimum ဖြစ်ပေမဲ့၊ တစ်ခါတည်း ဂိမ်းမှာ ဘယ်သူမဆို ၃ ကနေ ၅ ခုန်တက်ချင်တဲ့ ဆွဲအား ရှိနေလို့
       မတည်ငြိမ်ပါဘူး။
       [[mark:pr-lesson]] ဒါကြောင့် ဈေးချစစ်ပွဲတွေ၊ ယာဉ်ကြောဖြတ်မောင်းတာတွေ၊ ရုံးတွင်း Credit လုတာတွေ
@@ -1249,7 +1244,7 @@ scenes:
         }
 
   - id: zero-sum-vs-positive-sum
-    chapter: Zero-Sum နဲ့ Positive-Sum ဂိမ်း နှစ်မျိုး
+    chapter: Negative-Sum၊ Zero-Sum နဲ့ Positive-Sum ဂိမ်း ၃ မျိုး
     narration: >-
       [[mark:zs-open]] ဒီနေရာမှာ ဂိမ်းတွေရဲ့ အကျိုးအမြတ် ဖွဲ့စည်းပုံ ၃ မျိုးကို ရှင်းရှင်းလင်းလင်း
       ခွဲခြားနိုင်ဖို့ လိုပါတယ်။ ကိုယ် ကစားနေတဲ့ ဂိမ်းက ဘယ်အမျိုးအစားလဲ မသိရင် ဗျူဟာ အကုန် မှားသွားတတ်လို့ပါ။
@@ -1304,11 +1299,13 @@ scenes:
       စမယ်၊ နောက်အချီတိုင်းမှာ တစ်ဖက်လူ ပြီးခဲ့တဲ့အချီက လုပ်ခဲ့တာကို အတိအကျ ပြန်လုပ်မယ်။ ပူးပေါင်းသူတွေနဲ့
       တွေ့တဲ့အခါ ၃ မှတ်စီ ဆက်တိုက် စုပုံလာပြီး ၅ ချီမှာ ၁၅ မှတ်၊ အချီ ၂၀၀ မှာ ၆၀၀ မှတ်နဲ့ ရှုပ်ထွေးလှတဲ့
       လှည့်ကွက် Algorithm အကုန်လုံးကို အနိုင်ယူသွားခဲ့ပါတယ်။
-      [[mark:ax-4]] Axelrod က Tit-for-Tat အနိုင်ရရတဲ့ လျှို့ဝှက်ချက် ၄ ချက်ကို ဖော်ထုတ်ခဲ့ပါတယ်။
-      ပထမ — Nice၊ ကိုယ်က စပြီး ဘယ်တော့မှ သစ္စာမဖောက်ဘူး။ ဒုတိယ — Provocable၊ တစ်ဖက်က ချိုးဖောက်ရင်
+      [[mark:ax-4]] Axelrod က Tit-for-Tat အနိုင်ရစေတဲ့ လျှို့ဝှက်ချက် ၄ ချက်ကို ဖော်ထုတ်ခဲ့ပါတယ်။
+      ပထမ — Nice၊ ကိုယ်က စပြီး ဘယ်တော့မှ သစ္စာမဖောက်ဘူး။
+      [[mark:ax-prov]] ဒုတိယ — Provocable၊ တစ်ဖက်က ချိုးဖောက်ရင်
       ငြိမ်ခံမနေဘဲ ချက်ချင်း နယ်နိမိတ် ပြန်ပြတယ်။
       [[mark:ax-4b]] တတိယ — Forgiving၊ တစ်ဖက်က အမှားပြင်ပြီး ပြန်ပူးပေါင်းလာရင် အငြိုးမထားဘဲ ချက်ချင်း
-      ပြန်လက်ခံတယ်။ စတုတ္ထ — Clear၊ ကိုယ့်စည်းကမ်းက ရှင်းလင်းလို့ တစ်ဖက်လူက ကိုယ်နဲ့ ပူးပေါင်းရင်
+      ပြန်လက်ခံတယ်။
+      [[mark:ax-clear]] စတုတ္ထ — Clear၊ ကိုယ့်စည်းကမ်းက ရှင်းလင်းလို့ တစ်ဖက်လူက ကိုယ်နဲ့ ပူးပေါင်းရင်
       အကျိုးရှိမယ်မှန်း ချက်ချင်း သဘောပေါက်တယ်။
       [[mark:ax-noise]] လက်တွေ့ဘဝအတွက် အရေးကြီးတဲ့ အပိုချက် တစ်ခုပါ။ တကယ့်လောကမှာ မက်ဆေ့ချ် လွဲတာ၊
       အထင်လွဲတာလို Noise တွေ ရှိတတ်ပါတယ်။ Tit-for-Tat အတိအကျဆိုရင် မတော်တဆ အမှားတစ်ခုကြောင့်
@@ -1326,8 +1323,10 @@ scenes:
       - { id: pt-s7a-ad, type: slide.point, at: { mark: ax-ad }, target: { x: 0.72, y: 0.54 } }
       - { id: pt-s7a-tft, type: slide.point, at: { mark: ax-tft }, target: { x: 0.72, y: 0.73 } }
       - { id: show-s7b, type: slide.show, at: { mark: ax-4 }, slideId: s7-axelrod-2 }
-      - { id: pt-s7b-nf, type: slide.point, at: { mark: ax-4 }, target: { x: 0.30, y: 0.36 } }
-      - { id: pt-s7b-fc, type: slide.point, at: { mark: ax-4b }, target: { x: 0.72, y: 0.65 } }
+      - { id: pt-s7b-nice, type: slide.point, at: { mark: ax-4 }, target: { x: 0.27, y: 0.36 } }
+      - { id: pt-s7b-prov, type: slide.point, at: { mark: ax-prov }, target: { x: 0.73, y: 0.36 } }
+      - { id: pt-s7b-forg, type: slide.point, at: { mark: ax-4b }, target: { x: 0.27, y: 0.65 } }
+      - { id: pt-s7b-clr, type: slide.point, at: { mark: ax-clear }, target: { x: 0.73, y: 0.65 } }
       - {
           id: pt-s7b-noise,
           type: slide.point,
@@ -1343,11 +1342,14 @@ scenes:
       လူတွေရဲ့ သဘာဝကို အပြစ်မတင်ဘဲ ဂိမ်းရဲ့ စည်းကမ်းနဲ့ အကျိုးအမြတ် ဇယားကို ပြောင်းပစ်ပါတယ်။
       [[mark:cg-12]] ပထမ နည်းက One-Shot ဂိမ်းကို Iterated ဂိမ်း ပြောင်းတာပါ။ Public review တွေ၊ Portfolio တွေ၊
       ရေရှည် လုပ်ငန်းကွန်ရက်တွေ ရှိလာရင် တစ်ခါ လိမ်လိုက်တာနဲ့ နောက်အချီ တစ်ရာလုံး ဆုံးရှုံးမှာမို့ လူတွေ
-      မလိမ်ရဲတော့ပါဘူး။ ဒုတိယ နည်းက ခိုင်မာတဲ့ စာချုပ်နဲ့ Milestone ခံတာပါ။ Co-founder Vesting cliff လို
+      မလိမ်ရဲတော့ပါဘူး။
+      [[mark:cg-2]] ဒုတိယ နည်းက ခိုင်မာတဲ့ စာချုပ်နဲ့ Milestone ခံတာပါ။ Co-founder Vesting cliff လို
       စည်းကမ်းတွေက နှစ်ဖက်လုံး သစ္စာဖောက်ချင်စိတ်ကို စနစ်နဲ့ ပိတ်ပေးပါတယ်။
       [[mark:cg-34]] တတိယ နည်းက တူညီတဲ့ ကုန်ပစ္စည်းချင်း ဈေးချမပြိုင်ဘဲ Specific Knowledge နဲ့ တန်ဖိုး
-      ခွဲထွက်ပြီး မုန့်ကို ချဲ့တာပါ။ စတုတ္ထ နည်းကတော့ တစ်ခါနိုင်ဖို့ အကုန်ဖျက်တဲ့ Finite Game တွေကို
-      ရှောင်ပြီး၊ ဆယ်စုနှစ်နဲ့ချီ ယုံကြည်မှုနဲ့ ဆက်ကစားနိုင်မယ့် Infinite Game ကို ရွေးချယ်တာ ဖြစ်ပါတယ်။
+      ခွဲထွက်ပြီး မုန့်ကို ချဲ့တာပါ။
+      [[mark:cg-4]] စတုတ္ထ နည်းကတော့ ဒဿနပညာရှင် James Carse ခွဲခြားပြခဲ့တဲ့ တစ်ခါနိုင်ဖို့ အကုန်ဖျက်တဲ့
+      Finite Game တွေကို ရှောင်ပြီး၊ ဆယ်စုနှစ်နဲ့ချီ ယုံကြည်မှုနဲ့ ဆက်ကစားနိုင်မယ့် Infinite Game ကို
+      ရွေးချယ်တာ ဖြစ်ပါတယ်။
       [[mark:q-open]] အခု လက်တွေ့ Quiz တစ်ခုနဲ့ ကိုယ့်နားလည်မှုကို စမ်းကြည့်ရအောင်ပါ။ Freelance developer
       တစ်ယောက်ကို Client အသစ်တစ်ယောက်က website အရင် အပြီးလုပ်ပေးပါ၊ ပြီးမှ ငွေအကုန် ပေးမယ် လို့ ပြောလာတယ်။
       [[mark:q-ab]] ရွေးချယ်စရာ သုံးခု ရှိပါတယ်။ က — မျက်စိမှိတ် ယုံပြီး အကုန် အရင် လုပ်ပေးလိုက်မယ်။
@@ -1371,8 +1373,10 @@ scenes:
         }
     actions:
       - { id: show-s8, type: slide.show, at: { mark: cg-open }, slideId: s8-redesign }
-      - { id: pt-s8-12, type: slide.point, at: { mark: cg-12 }, target: { x: 0.72, y: 0.36 } }
-      - { id: pt-s8-34, type: slide.point, at: { mark: cg-34 }, target: { x: 0.72, y: 0.72 } }
+      - { id: pt-s8-1, type: slide.point, at: { mark: cg-12 }, target: { x: 0.27, y: 0.36 } }
+      - { id: pt-s8-2, type: slide.point, at: { mark: cg-2 }, target: { x: 0.73, y: 0.36 } }
+      - { id: pt-s8-3, type: slide.point, at: { mark: cg-34 }, target: { x: 0.27, y: 0.70 } }
+      - { id: pt-s8-4, type: slide.point, at: { mark: cg-4 }, target: { x: 0.73, y: 0.70 } }
       - { id: close-s8, type: slide.close, at: { mark: q-open } }
       - {
           id: wb2-open,
@@ -1411,13 +1415,15 @@ scenes:
       [[mark:cap-open]] အခု ပြန်လှည့်ကြည့်လိုက်ရင် ကျွန်တော်တို့ သင်ယူခဲ့တဲ့ Module ၅ ခုလုံးက သီးခြားစီ
       မဟုတ်ဘဲ ဘဝရဲ့ Iterated Positive-Sum Game မှာ အနိုင်ရဖို့ အတူတူ ချိတ်ဆက်ထားတဲ့ Operating System
       တစ်ခုတည်း ဖြစ်နေတာကို မြင်ရပါလိမ့်မယ်။
-      [[mark:cap-m12]] Module 1 က သင်ယူမှု စွမ်းရည်တွေဟာ စားပွဲပေါ် ကိုယ်ယူလာနိုင်တဲ့ တန်ဖိုး မုန့်အရွယ်အစားကို
-      ကြီးစေပါတယ်။ Module 2 က ကိုယ်ကျင့်တရားနဲ့ စိတ်တည်ငြိမ်မှုကတော့ တစ်ခါတည်း အမြတ်လေးအတွက် ဘယ်တော့မှ
+      [[mark:cap-m12]] Module ၁ က သင်ယူမှု စွမ်းရည်တွေဟာ စားပွဲပေါ် ကိုယ်ယူလာနိုင်တဲ့ တန်ဖိုး မုန့်အရွယ်အစားကို
+      ကြီးစေပါတယ်။
+      [[mark:cap-m2]] Module ၂ က ကိုယ်ကျင့်တရားနဲ့ စိတ်တည်ငြိမ်မှုကတော့ တစ်ခါတည်း အမြတ်လေးအတွက် ဘယ်တော့မှ
       သစ္စာမဖောက်တဲ့၊ ဆယ်စုနှစ်နဲ့ချီ ယုံကြည်ရတဲ့ Nice ကစားသမား ဖြစ်စေပါတယ်။
-      [[mark:cap-m34]] Module 3 က ဘက်လိုက်မှု ထိန်းခြင်းနဲ့ EQ က မတော်တဆ အထင်လွဲမှု Noise တွေကို
-      သစ္စာဖောက်မှုလို့ မှားမမြင်မိအောင် ကာကွယ်ပေးပါတယ်။ Module 4 က People Skills နဲ့ Giver Networking ကတော့
+      [[mark:cap-m34]] Module ၃ က ဘက်လိုက်မှု ထိန်းခြင်းနဲ့ EQ က မတော်တဆ အထင်လွဲမှု Noise တွေကို
+      သစ္စာဖောက်မှုလို့ မှားမမြင်မိအောင် ကာကွယ်ပေးပါတယ်။
+      [[mark:cap-m4]] Module ၄ က People Skills နဲ့ Giver Networking ကတော့
       ကိုယ် ဖိတ်ခေါ်ခံရမယ့် Positive-Sum ဂိမ်း အရေအတွက်ကို အဆပေါင်းများစွာ များပြားစေပါတယ်။
-      [[mark:cap-m5]] နောက်ဆုံး Module 5 က Career Portfolio၊ ကမ္ဘာ့စနစ်များနဲ့ Game Theory က ဂိမ်းကွင်း
+      [[mark:cap-m5]] နောက်ဆုံး Module ၅ က Career Portfolio၊ ကမ္ဘာ့စနစ်များနဲ့ Game Theory က ဂိမ်းကွင်း
       တစ်ခုလုံးကို အပေါ်စီးက မြင်ပြီး မှန်ကန်တဲ့ ဂိမ်းကို ရွေးကစားနိုင်အောင် လမ်းပြပေးပါတယ်။
       [[mark:ex-open]] ဒီနေ့ရဲ့ ၁၅ မိနစ် လက်တွေ့ လေ့ကျင့်ခန်းကို မှတ်စုထဲမှာ ကြည့်ကြည့်ပါ။ လက်ရှိ
       ကိုယ့်ဘဝ ဒါမှမဟုတ် အလုပ်ခွင်ထဲက ညှိနှိုင်းမှု၊ ပြိုင်ဆိုင်မှု တစ်ခုကို ရွေးပါ။ Payoff ဇယားလေး
@@ -1437,8 +1443,10 @@ scenes:
     actions:
       - { id: wb2-close, type: whiteboard.apply, at: { mark: cap-open }, open: false }
       - { id: show-s9, type: slide.show, at: { mark: cap-open }, slideId: s9-capstone }
-      - { id: pt-s9-12, type: slide.point, at: { mark: cap-m12 }, target: { x: 0.31, y: 0.56 } }
-      - { id: pt-s9-34, type: slide.point, at: { mark: cap-m34 }, target: { x: 0.68, y: 0.56 } }
+      - { id: pt-s9-1, type: slide.point, at: { mark: cap-m12 }, target: { x: 0.13, y: 0.56 } }
+      - { id: pt-s9-2, type: slide.point, at: { mark: cap-m2 }, target: { x: 0.31, y: 0.56 } }
+      - { id: pt-s9-3, type: slide.point, at: { mark: cap-m34 }, target: { x: 0.50, y: 0.56 } }
+      - { id: pt-s9-4, type: slide.point, at: { mark: cap-m4 }, target: { x: 0.68, y: 0.56 } }
       - { id: pt-s9-5, type: slide.point, at: { mark: cap-m5 }, target: { x: 0.87, y: 0.56 } }
       - { id: close-s9, type: slide.close, at: { mark: ex-open } }
       - { id: open-notes, type: workspace.openFile, at: { mark: ex-open }, path: notes.md }
