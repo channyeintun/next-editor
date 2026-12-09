@@ -11,9 +11,18 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400..700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=block"
     />
     <!--
-      Life & Career Mastery course (Burmese) lesson thumbnail, 1280×720 (16:9).
-      Click a stop on the route under the frame, or press ← / →, to load another lesson
+      Life & Career Mastery course (Burmese) lesson thumbnail, 1280×720 (16:9, the lesson card
+      ratio). Click a stop on the route under the frame, or press ← / →, to load another lesson
       from LESSONS, or render the whole set with `bun docs/life-mastery-thumbnails/render.ts`.
+
+      Drawn in the Next Editor dark-figure house style (matching the lessons' own dark slides):
+      - Dark ink ground with a dot grid and a corner glow in the module's tone.
+      - The five modules band the gallery: Learning Mastery (gold), Inner Foundation (teal),
+        Mindset & Thinking (violet), People & Communication (blue), Career, Systems & Strategy (green).
+      - The right board holds a bespoke SVG diagram for each of the 19 lessons, plus one real
+        line from the lesson's YAML at the bottom.
+      - Nothing on the board is invented: every title, real line, and diagram label is checked
+        against the lesson's YAML by `bun docs/life-mastery-thumbnails/render.ts --check`.
     -->
     <style>
       :root {
@@ -25,8 +34,8 @@
         --gold: #f6c453;
         --teal: #4fd1c5;
         --violet: #b794f6;
-        --blue: #60a5fa;
-        --emerald: #34d399;
+        --blue: #6cb2f5;
+        --green: #68d391;
         --gray: #9aa5b8;
         --accent: var(--gold);
         --sans:
@@ -79,593 +88,1521 @@
         );
       }
 
-      .content {
-        position: relative;
-        z-index: 1;
-        height: 100%;
-        padding: 52px 64px 48px;
-        display: grid;
-        grid-template-rows: auto 1fr auto;
-        gap: 28px;
+      .mm {
+        font-family: var(--mm);
+        letter-spacing: 0;
       }
 
-      .top-bar {
+      .series {
+        position: absolute;
+        left: 64px;
+        top: 44px;
         display: flex;
         align-items: center;
+        gap: 14px;
+        font: 700 21px/1 var(--sans);
+        letter-spacing: 0.14em;
+      }
+
+      .series svg {
+        width: 36px;
+        height: 36px;
+      }
+
+      .lang {
+        position: absolute;
+        right: 64px;
+        top: 36px;
+        padding: 7px 24px 10px;
+        border: 2px solid var(--gray);
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--gray) 15%, transparent);
+        font: 600 23px/1.4 var(--mm);
+      }
+
+      .left {
+        position: absolute;
+        left: 64px;
+        top: 132px;
+        width: 548px;
+        height: 448px;
+        display: flex;
+        flex-direction: column;
         justify-content: space-between;
       }
 
-      .kicker {
-        display: inline-flex;
-        align-items: center;
-        gap: 12px;
-        font-family: var(--mono);
-        font-size: 15px;
-        font-weight: 600;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
+      .num-label {
+        font: 700 18px/1 var(--sans);
+        letter-spacing: 0.22em;
+        color: var(--muted);
+      }
+
+      .num {
+        margin: 14px 0 0 -6px;
+        font: 800 168px/0.8 var(--sans);
+        letter-spacing: -0.045em;
         color: var(--accent);
       }
 
-      .kicker-dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: var(--accent);
-        box-shadow: 0 0 12px var(--accent);
-      }
-
-      .part-badge {
-        font-family: var(--mono);
-        font-size: 13px;
-        font-weight: 600;
-        letter-spacing: 0.08em;
+      .part {
+        width: max-content;
+        font: 700 18px/1.4 var(--sans);
+        letter-spacing: 0.11em;
         text-transform: uppercase;
-        color: var(--muted);
-        padding: 6px 14px;
-        border-radius: 999px;
-        border: 1px solid var(--rule);
-        background: color-mix(in srgb, var(--card) 85%, transparent);
-      }
-
-      .main-grid {
-        display: grid;
-        grid-template-columns: 1.15fr 0.85fr;
-        gap: 44px;
-        align-items: center;
-      }
-
-      .left-col {
-        display: flex;
-        flex-direction: column;
-        gap: 20px;
-      }
-
-      .lesson-num {
-        font-family: var(--mono);
-        font-size: 84px;
-        font-weight: 800;
-        line-height: 0.95;
-        letter-spacing: -0.04em;
+        white-space: nowrap;
         color: var(--accent);
       }
 
       .title {
-        font-family: var(--mm);
-        font-size: 40px;
+        margin-top: 8px;
         font-weight: 700;
-        line-height: 1.42;
-        color: var(--ink);
-        margin: 0;
+        font-family: var(--sans);
+        line-height: 1.44;
+        letter-spacing: -0.015em;
       }
 
-      .subtitle {
-        font-family: var(--sans);
-        font-size: 19px;
-        font-weight: 500;
-        line-height: 1.5;
-        color: var(--muted);
-        margin: 0;
+      .title .line {
+        display: block;
+        width: max-content;
+        white-space: nowrap;
       }
 
       .board {
-        background: color-mix(in srgb, var(--card) 92%, transparent);
-        border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--rule));
-        border-radius: 20px;
-        padding: 28px;
-        display: flex;
-        flex-direction: column;
-        gap: 20px;
-        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+        position: absolute;
+        left: 648px;
+        top: 132px;
+        width: 568px;
+        height: 448px;
+        border: 2px solid var(--rule);
+        border-radius: 24px;
+        background: rgb(14 19 29 / 0.8);
       }
 
-      .diagram {
+      .board svg {
+        position: absolute;
+        inset: -2px;
+        width: 568px;
+        height: 448px;
+        font-family: var(--sans);
+      }
+
+      .board svg .mono {
+        font-family: var(--mono);
+      }
+
+      .board svg .mm {
+        font-family: var(--mm);
+      }
+
+      .real {
+        position: absolute;
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        height: 50px;
         display: flex;
-        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        padding: 0 18px;
+        border-radius: 12px;
+        background: color-mix(in srgb, var(--accent) 15%, transparent);
+        font-family: var(--mono);
+        font-weight: 600;
+      }
+
+      .real i {
+        flex: none;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+
+      .real span {
+        flex: 1;
+        min-width: 0;
+        white-space: pre;
+      }
+
+      .principles {
+        position: absolute;
+        left: 64px;
+        top: 630px;
+        display: flex;
         gap: 12px;
       }
 
-      .node {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 13px 16px;
-        border-radius: 12px;
-        background: rgba(255, 255, 255, 0.03);
-        border: 1px solid var(--rule);
-        font-size: 16px;
-        font-weight: 600;
-        color: var(--ink);
+      .principles span {
+        padding: 0 16px;
+        border: 2px solid var(--tone);
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--tone) 15%, transparent);
+        color: var(--tone);
+        font: 700 15px/32px var(--sans);
+        letter-spacing: 0.06em;
+        white-space: nowrap;
       }
 
-      .node.highlight {
-        border-color: color-mix(in srgb, var(--accent) 60%, transparent);
-        background: color-mix(in srgb, var(--accent) 10%, transparent);
+      .route {
+        width: 640px;
+        height: 44px;
       }
 
-      .node-tag {
-        font-family: var(--mono);
-        font-size: 12px;
-        font-weight: 600;
-        color: var(--accent);
-        letter-spacing: 0.04em;
-      }
-
-      .arrow {
-        text-align: center;
-        font-family: var(--mono);
-        font-size: 14px;
-        color: var(--muted);
-        line-height: 1;
-      }
-
-      .real-line {
-        padding-top: 14px;
-        border-top: 1px dashed var(--rule);
-        font-family: var(--mono);
-        font-size: 14px;
-        line-height: 1.5;
-        color: var(--accent);
-      }
-
-      .footer {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        border-top: 1px solid var(--rule);
-        padding-top: 18px;
-      }
-
-      .chips {
-        display: flex;
-        gap: 10px;
-      }
-
-      .chip {
-        font-family: var(--mono);
-        font-size: 13px;
-        font-weight: 500;
-        color: var(--gray);
-        padding: 5px 12px;
-        border-radius: 8px;
-        background: rgba(255, 255, 255, 0.04);
-        border: 1px solid var(--rule);
-      }
-
-      .brand {
-        font-family: var(--mono);
-        font-size: 14px;
-        font-weight: 600;
-        color: var(--muted);
-        letter-spacing: 0.04em;
-      }
-
-      /* Navigation bar below the 1280x720 frame (not captured in screenshot) */
-      #nav {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        max-width: 1280px;
-        justify-content: center;
-      }
-
-      #nav button {
-        font-family: var(--mono);
-        font-size: 12px;
-        padding: 6px 10px;
-        border-radius: 6px;
-        border: 1px solid #444;
-        background: #1b1e26;
-        color: #ccc;
+      .route circle {
         cursor: pointer;
       }
 
-      #nav button.active {
-        background: var(--gold);
-        color: #0b0e14;
-        border-color: var(--gold);
-        font-weight: 700;
+      .brand {
+        position: absolute;
+        right: 64px;
+        top: 624px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font: 700 27px/1 var(--sans);
+        letter-spacing: -0.01em;
+      }
+
+      .brand svg {
+        width: 46px;
+        height: 46px;
+      }
+
+      .hint {
+        color: #b9b9bd;
+        font: 400 14px/1.4 var(--sans);
       }
     </style>
   </head>
   <body>
-    <div id="thumb" data-part="1">
-      <div class="content">
-        <div class="top-bar">
-          <div class="kicker">
-            <span class="kicker-dot"></span>
-            <span>LIFE &amp; CAREER MASTERY</span>
-          </div>
-          <div class="part-badge" id="part-badge">PART 1 · LEARNING MASTERY</div>
-        </div>
+    <div id="thumb">
+      <div class="series">
+        <!-- The course's mark: a North Star / Compass inside a rounded square. -->
+        <svg viewBox="0 0 36 36" aria-hidden="true">
+          <rect
+            x="2"
+            y="2"
+            width="32"
+            height="32"
+            rx="9"
+            fill="#121824"
+            stroke="var(--accent)"
+            stroke-width="2.5"
+          />
+          <polygon
+            points="18,7 21,15 29,18 21,21 18,29 15,21 7,18 15,15"
+            fill="none"
+            stroke="var(--accent)"
+            stroke-width="2.2"
+            stroke-linejoin="round"
+          />
+          <circle cx="18" cy="18" r="2.2" fill="var(--accent)" />
+        </svg>
+        LIFE &amp; CAREER MASTERY
+      </div>
+      <div class="lang">မြန်မာလို</div>
 
-        <div class="main-grid">
-          <div class="left-col">
-            <div class="lesson-num" id="lesson-num">01</div>
-            <h1 class="title" id="lesson-title"></h1>
-            <p class="subtitle" id="lesson-sub"></p>
-          </div>
-
-          <div class="board">
-            <div class="diagram" id="diagram"></div>
-            <div class="real-line" id="real-line"></div>
-          </div>
+      <div class="left">
+        <div>
+          <div class="num-label">LESSON</div>
+          <div class="num" id="num">01</div>
         </div>
-
-        <div class="footer">
-          <div class="chips" id="chips"></div>
-          <div class="brand">BURMESE EDITION · 19 LESSONS</div>
+        <div>
+          <div class="part" id="part"></div>
+          <div class="title" id="title"></div>
         </div>
+      </div>
+
+      <div class="board">
+        <svg id="glyph" viewBox="0 0 568 448" aria-hidden="true"></svg>
+        <div class="real"><i></i><span id="real"></span></div>
+      </div>
+
+      <div class="principles" aria-label="Course pillars">
+        <span style="--tone: var(--gold)">LEARN DEEPLY</span>
+        <span style="--tone: var(--teal)">THINK CLEARLY</span>
+        <span style="--tone: var(--violet)">PLAY LONG GAMES</span>
+      </div>
+
+      <div class="brand">
+        <svg viewBox="0 0 1024 1024" aria-hidden="true">
+          <defs>
+            <linearGradient
+              id="g2c"
+              x1="300"
+              y1="312"
+              x2="724"
+              y2="712"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop stop-color="#4DE5D6" />
+              <stop offset="0.5" stop-color="#FFD255" />
+              <stop offset="1" stop-color="#6D57FF" />
+            </linearGradient>
+          </defs>
+          <rect
+            x="72"
+            y="72"
+            width="880"
+            height="880"
+            rx="200"
+            fill="#0B0E14"
+            stroke="#2a3345"
+            stroke-width="36"
+          />
+          <polygon
+            points="300,712 300,312 420,312 604,548 604,312 724,312 724,712 604,712 420,476 420,712"
+            fill="url(#g2c)"
+          />
+        </svg>
+        Next Editor
       </div>
     </div>
 
-    <div id="nav"></div>
+    <svg class="route" id="route" viewBox="0 0 640 44" aria-label="Lesson in the course"></svg>
+    <div class="hint">Click a stop on the route, or press ← / →, to load another lesson.</div>
 
     <script>
-      const PARTS = {
-        1: { name: "PART 1 · LEARNING MASTERY", color: "var(--gold)" },
-        2: { name: "PART 2 · INNER FOUNDATION", color: "var(--teal)" },
-        3: { name: "PART 3 · MINDSET & THINKING", color: "var(--violet)" },
-        4: { name: "PART 4 · PEOPLE & CAREER", color: "var(--blue)" },
-        5: { name: "PART 5 · SYSTEMS & STRATEGY", color: "var(--emerald)" },
+      // Five modules of the course, matching each lesson YAML's module assignment.
+      const PARTS = [
+        { name: "Learning Mastery", tone: "gold" },
+        { name: "Inner Foundation", tone: "teal" },
+        { name: "Mindset & Thinking", tone: "violet" },
+        { name: "People & Communication", tone: "blue" },
+        { name: "Career, Systems & Strategy", tone: "green" },
+      ];
+      window.PARTS = PARTS;
+
+      // One entry per lesson: [number, slug, module, title lines, real line].
+      // The title lines joined by a space match the lesson's YAML title after "Life Mastery NN: ".
+      const LESSONS = [
+        [
+          1,
+          "life-mastery-01-feynman-technique",
+          1,
+          ["သင်ယူခြင်းအတတ်ပညာနှင့်", "Feynman Technique"],
+          "Notebook of Things I Don't Know About",
+        ],
+        [
+          2,
+          "life-mastery-02-knowns-unknowns",
+          1,
+          ["မသိသေးသောအရာများကို", "သိမြင်ခြင်းနှင့်", "အဆင့်ဆင့်သင်ယူမှု"],
+          "Dual Burden of Incompetence",
+        ],
+        [
+          3,
+          "life-mastery-03-ten-thousand-hours-habits",
+          1,
+          ["နာရီ ၁၀,၀၀၀၊", "Deliberate Practice၊", "Pattern များနှင့် အလေ့အကျင့်"],
+          "1.01 ^ 365 = 37.78x  vs.  0.99 ^ 365 = 0.03x",
+        ],
+        [
+          4,
+          "life-mastery-04-learning-roi-execution",
+          1,
+          ["သင်ယူမှု၏ အကျိုးအမြတ်", "(Learning ROI) နှင့်", "လက်တွေ့အသုံးချခြင်း"],
+          "Real Value = Knowledge × Execution",
+        ],
+        [
+          5,
+          "life-mastery-05-morals-ethics-discipline",
+          2,
+          ["ကိုယ်ကျင့်တရား၊ ကျင့်ဝတ်နှင့်", "ကိုယ်ပိုင်စည်းကမ်း"],
+          "10 × 0 = 0   ·   10 × 10 = 100",
+        ],
+        [
+          6,
+          "life-mastery-06-mental-hindrances-clarity",
+          2,
+          ["နီဝရဏတရား ၅ ပါးနှင့်", "စိတ်ကြည်လင်မှု"],
+          "Name It to Tame It  ·  5 Water Bowls",
+        ],
+        [
+          7,
+          "life-mastery-07-impermanence-resilience",
+          2,
+          ["မမြဲခြင်းတရား (အနိစ္စ)၊", "လောကဓံနှင့် စိတ်ခံနိုင်ရည်"],
+          "Suffering = Pain × Resistance",
+        ],
+        [
+          8,
+          "life-mastery-08-fulfillment-attention-economy",
+          2,
+          ["စစ်မှန်သော ပျော်ရွှင်မှုနှင့်", "Attention Economy"],
+          "Spike → Crash   ·   Friction → Flow",
+        ],
+        [
+          9,
+          "life-mastery-09-choosing-mentors",
+          2,
+          ["ဆရာနှင့် ပတ်ဝန်းကျင်", "ရွေးချယ်တတ်မှု"],
+          "Critical Prism  ·  Skin in the Game",
+        ],
+        [
+          10,
+          "life-mastery-10-balanced-reading",
+          3,
+          ["သုတနှင့် ရသ", "မျှတစွာ စာဖတ်ခြင်း"],
+          "1-for-1 Balanced Reading Diet",
+        ],
+        [
+          11,
+          "life-mastery-11-system1-system2-biases",
+          3,
+          ["System 1 vs. System 2 နှင့်", "Cognitive Biases များ"],
+          "HIGH IQ ≠ IMMUNITY TO COGNITIVE BIASES",
+        ],
+        [
+          12,
+          "life-mastery-12-emotional-intelligence",
+          3,
+          ["Emotional Intelligence (EQ)", "နှင့် စိတ်ခံစားမှု", "ထိန်းကျောင်းခြင်း"],
+          "Low Road (~12ms)  vs.  90-Second Chemical Rule",
+        ],
+        [
+          13,
+          "life-mastery-13-open-mindedness-dots",
+          3,
+          ["Open-mindedness၊", "Signal စစ်ထုတ်ခြင်းနှင့်", "Dots ချိတ်ဆက်ခြင်း"],
+          "The Map is Not the Territory",
+        ],
+        [
+          14,
+          "life-mastery-14-people-skills-luck",
+          4,
+          ["People Skills —", "ဘဝ၏ အရေးကြီးဆုံး စွမ်းရည်နှင့်", "Luck Surface Area"],
+          "Luck Surface Area = Doing × Telling",
+        ],
+        [
+          15,
+          "life-mastery-15-effective-communication",
+          4,
+          ["ထိရောက်သော ပြောဆိုဆက်ဆံရေး", "— Depth, Warmth &", "Listening First"],
+          "Warmth × Competence  ·  Depth Before Polish",
+        ],
+        [
+          16,
+          "life-mastery-16-soft-skills-networking",
+          4,
+          ["Soft Skills၊ Presentation၊", "Interview နှင့်", "Giver Networking"],
+          "Dig your well before you're thirsty",
+        ],
+        [
+          17,
+          "life-mastery-17-career-portfolio-job-hunt",
+          5,
+          ["Career Portfolio နှင့်", "မဟာဗျူဟာကျသော", "အလုပ်ရှာဖွေခြင်း"],
+          "Permanent Beta  ·  3x Career Capital",
+        ],
+        [
+          18,
+          "life-mastery-18-history-systems-money",
+          5,
+          ["ကျောင်းပညာရေးစနစ်နှင့်", "ငွေကြေးဘဏ်စနစ်၏", "သမိုင်းကို နားလည်ခြင်း"],
+          "PASSIVE CONSUMER → VALUE PRODUCER",
+        ],
+        [
+          19,
+          "life-mastery-19-reality-game-theory",
+          5,
+          ["Reality vs. Perspective", "နှင့် Game Theory"],
+          "Nash Equilibrium (၁, ၁) vs Pareto Optimum (၃, ၃)",
+        ],
+      ].map(([number, slug, part, lines, real]) => ({ number, slug, part, lines, real }));
+      window.LESSONS = LESSONS;
+
+      /* ---------- Drawing DSL ---------- */
+
+      const TONE = {
+        gold: "#f6c453",
+        teal: "#4fd1c5",
+        violet: "#b794f6",
+        blue: "#6cb2f5",
+        red: "#fc8181",
+        green: "#68d391",
+        orange: "#f6ad55",
+        pink: "#f472b6",
+        gray: "#9aa5b8",
+        ink: "#e9edf5",
+      };
+      const BG = "#0b0e14";
+      const CARD = "#121824";
+      const RULE = "#2a3345";
+      const MUTED = "#8a94a8";
+      const INK = "#e9edf5";
+
+      const ICONS = {
+        book: '<path d="M8 9h12a4 4 0 0 1 4 4v26a4 4 0 0 0-4-4H8z"/><path d="M40 9H28a4 4 0 0 0-4 4v26a4 4 0 0 1 4-4h12z"/>',
+        pen: '<path d="M8 40l4-12L32 8l8 8-20 20z"/><path d="M27 13l8 8"/>',
+        bulb: '<path d="M18 34h12M19 40h10M16 28c-3-3-5-6.5-5-11a13 13 0 1 1 26 0c0 4.5-2 8-5 11l-2 4H18z"/>',
+        eye: '<path d="M4 24c5-9 12-13 20-13s15 4 20 13c-5 9-12 13-20 13S9 33 4 24z"/><circle cx="24" cy="24" r="6"/>',
+        shield:
+          '<path d="M24 4l16 6v12c0 10-7 17-16 22C15 39 8 32 8 22V10z"/><path d="M17 23l5 5 9-10"/>',
+        zap: '<path d="M27 5L11 27h12l-2 16 16-22H25z"/>',
+        gear: '<circle cx="24" cy="24" r="6"/><circle cx="24" cy="24" r="13"/><path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.6 10.6l4.2 4.2M33.2 33.2l4.2 4.2M10.6 37.4l4.2-4.2M33.2 14.8l4.2-4.2"/>',
+        heart:
+          '<path d="M24 40S7 29.5 7 17.5A9.5 9.5 0 0 1 24 11.5a9.5 9.5 0 0 1 17 6C41 29.5 24 40 24 40z"/>',
+        check: '<path d="M9 25l10 10 20-22"/>',
+        cross: '<path d="M11 11l26 26M37 11 11 37"/>',
+        warn: '<path d="M24 5l20 36H4z"/><path d="M24 19v10M24 35v.5"/>',
+        retry: '<path d="M39 14A17 17 0 1 0 41 24"/><path d="M40 5v10H30"/>',
+        compass: '<circle cx="24" cy="24" r="18"/><polygon points="29,19 21,21 19,29 27,27"/>',
+        target:
+          '<circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="11"/><circle cx="24" cy="24" r="4"/>',
+        bank: '<path d="M5 18 24 6l19 12z"/><path d="M11 22v13M20 22v13M28 22v13M37 22v13M6 40h36"/>',
+        coin: '<circle cx="24" cy="24" r="18"/><path d="M29.5 18c-1-2.2-3-3.5-5.5-3.5-3.3 0-6 1.8-6 4.6 0 6.3 12 3.3 12 9.6 0 2.9-2.7 4.8-6 4.8-2.8 0-5-1.3-6-3.5M24 10v4.5M24 33.5V38"/>',
+        doc: '<path d="M12 5h17l8 8v30H12z"/><path d="M29 5v8h8M18 24h12M18 32h12"/>',
       };
 
-      window.LESSONS = [
-        {
-          number: 1,
-          slug: "life-mastery-01-feynman-technique",
-          part: 1,
-          title: "သင်ယူခြင်းအတတ်ပညာနှင့် Feynman Technique",
-          sub: "Master any concept by explaining it simply without jargon.",
-          nodes: [
-            { label: "1. Choose a Concept", tag: "STUDY" },
-            { label: "2. Teach It to a Child", tag: "SIMPLIFY", highlight: true },
-            { label: "3. Identify Knowledge Gaps", tag: "REVIEW" },
-          ],
-          real: "\"If you can't explain it simply, you don't understand it well enough.\"",
-          chips: ["Active Recall", "Mental Models", "Clarity"],
-        },
-        {
-          number: 2,
-          slug: "life-mastery-02-knowns-unknowns",
-          part: 1,
-          title: "မသိသေးသောအရာများကို သိမြင်ခြင်းနှင့် အဆင့်ဆင့်သင်ယူမှု",
-          sub: "Navigate from unconscious incompetence to true mastery.",
-          nodes: [
-            { label: "Unknown Unknowns", tag: "BLIND SPOT" },
-            { label: "Known Unknowns", tag: "AWARENESS", highlight: true },
-            { label: "Structured Step-by-Step Learning", tag: "GROWTH" },
-          ],
-          real: '"Knowing what you don\'t know is the beginning of wisdom."',
-          chips: ["Self-Awareness", "Roadmaps", "Deliberate Learning"],
-        },
-        {
-          number: 3,
-          slug: "life-mastery-03-ten-thousand-hours-habits",
-          part: 1,
-          title: "နာရီ ၁၀,၀၀၀ စည်းမျဉ်း၊ Pattern များနှင့် အလေ့အကျင့်",
-          sub: "Build compounding habits and recognize deep domain patterns.",
-          nodes: [
-            { label: "Daily Atomic Habits", tag: "CONSISTENCY" },
-            { label: "Pattern Recognition", tag: "10,000 HRS", highlight: true },
-            { label: "Compounding Mastery", tag: "EXPERTISE" },
-          ],
-          real: '"We are what we repeatedly do. Excellence is a habit."',
-          chips: ["Deliberate Practice", "Patterns", "Compounding"],
-        },
-        {
-          number: 4,
-          slug: "life-mastery-04-learning-roi-execution",
-          part: 1,
-          title: "သင်ယူမှု၏ အကျိုးအမြတ် (ROI) နှင့် လက်တွေ့အသုံးချခြင်း",
-          sub: "Turn passive knowledge into measurable real-world results.",
-          nodes: [
-            { label: "High-Leverage Skills", tag: "INPUT" },
-            { label: "Real-World Execution", tag: "ACTION", highlight: true },
-            { label: "Measurable Career ROI", tag: "OUTCOME" },
-          ],
-          real: '"Knowledge without execution is just entertainment."',
-          chips: ["Learning ROI", "Execution", "Leverage"],
-        },
-        {
-          number: 5,
-          slug: "life-mastery-05-morals-ethics-discipline",
-          part: 2,
-          title: "ကိုယ်ကျင့်တရားနှင့် စည်းကမ်း",
-          sub: "Character, integrity, and self-discipline as long-term foundations.",
-          nodes: [
-            { label: "Personal Ethics & Integrity", tag: "CHARACTER" },
-            { label: "Self-Discipline", tag: "DAILY", highlight: true },
-            { label: "Unshakeable Trust", tag: "REPUTATION" },
-          ],
-          real: '"Discipline is choosing between what you want now and what you want most."',
-          chips: ["Ethics", "Integrity", "Self-Discipline"],
-        },
-        {
-          number: 6,
-          slug: "life-mastery-06-mental-hindrances-clarity",
-          part: 2,
-          title: "နီဝရဏတရားများနှင့် စိတ်ကြည်လင်မှု",
-          sub: "Overcome mental hindrances to achieve deep focus and clarity.",
-          nodes: [
-            { label: "5 Mental Hindrances", tag: "NOISE" },
-            { label: "Mindful Observation", tag: "AWARENESS", highlight: true },
-            { label: "Clear, Focused Mind", tag: "CLARITY" },
-          ],
-          real: '"A calm mind sees the path that an anxious mind misses."',
-          chips: ["Mindfulness", "Mental Clarity", "Focus"],
-        },
-        {
-          number: 7,
-          slug: "life-mastery-07-impermanence-resilience",
-          part: 2,
-          title: "မမြဲခြင်းတရားနှင့် စိတ်ဖိစီးမှုကို ကျော်လွှားခြင်း",
-          sub: "Embrace impermanence to build emotional resilience under stress.",
-          nodes: [
-            { label: "Change & Uncertainty", tag: "REALITY" },
-            { label: "Acceptance & Detachment", tag: "RESILIENCE", highlight: true },
-            { label: "Calm Under Pressure", tag: "STRENGTH" },
-          ],
-          real: '"This too shall pass — adapt, endure, and keep moving."',
-          chips: ["Impermanence", "Resilience", "Stress Mastery"],
-        },
-        {
-          number: 8,
-          slug: "life-mastery-08-fulfillment-attention-economy",
-          part: 2,
-          title: "စစ်မှန်သော ပျော်ရွှင်မှုနှင့် Attention Economy မှ လွတ်မြောက်ခြင်း",
-          sub: "Reclaim your attention from algorithms and find true fulfillment.",
-          nodes: [
-            { label: "Algorithmic Distraction", tag: "TRAP" },
-            { label: "Reclaim Your Attention", tag: "FREEDOM", highlight: true },
-            { label: "Deep Fulfillment", tag: "PURPOSE" },
-          ],
-          real: '"Where your attention goes, your life energy flows."',
-          chips: ["Attention", "Digital Minimalism", "Fulfillment"],
-        },
-        {
-          number: 9,
-          slug: "life-mastery-09-choosing-mentors",
-          part: 3,
-          title: "သင်ယူရာတွင် ဆရာနှင့် ပတ်ဝန်းကျင် ရွေးချယ်တတ်မှု",
-          sub: "Accelerate growth by choosing the right mentors and environment.",
-          nodes: [
-            { label: "Curate Your Environment", tag: "CONTEXT" },
-            { label: "Learn from Proven Mentors", tag: "GUIDANCE", highlight: true },
-            { label: "Exponential Growth", tag: "VELOCITY" },
-          ],
-          real: '"You become the average of the five people you spend the most time with."',
-          chips: ["Mentorship", "Environment", "Peer Group"],
-        },
-        {
-          number: 10,
-          slug: "life-mastery-10-balanced-reading",
-          part: 3,
-          title: "သုတနှင့် ရသ မျှတစွာ စာဖတ်ခြင်း",
-          sub: "Balance analytical non-fiction with empathetic literature.",
-          nodes: [
-            { label: "သုတ (Non-Fiction & Logic)", tag: "KNOWLEDGE" },
-            { label: "ရသ (Literature & Empathy)", tag: "WISDOM", highlight: true },
-            { label: "Well-Rounded Perspective", tag: "SYNTHESIS" },
-          ],
-          real: '"Reading sharpens the mind; stories humanize the heart."',
-          chips: ["Balanced Reading", "Critical Thinking", "Empathy"],
-        },
-        {
-          number: 11,
-          slug: "life-mastery-11-system1-system2-biases",
-          part: 3,
-          title: "System 1 vs. System 2 နှင့် Cognitive Biases များ",
-          sub: "Recognize fast vs. slow thinking and avoid cognitive traps.",
-          nodes: [
-            { label: "System 1: Fast & Intuitive", tag: "AUTO" },
-            { label: "System 2: Slow & Analytical", tag: "DELIBERATE", highlight: true },
-            { label: "Debiased Decisions", tag: "JUDGMENT" },
-          ],
-          real: '"Slow down System 1 when the stakes are high."',
-          chips: ["System 1 & 2", "Cognitive Biases", "Decision Making"],
-        },
-        {
-          number: 12,
-          slug: "life-mastery-12-emotional-intelligence",
-          part: 3,
-          title: "Emotional Intelligence (EQ) နှင့် စိတ်ခံစားမှု ထိန်းချုပ်ခြင်း",
-          sub: "Master self-awareness, self-regulation, and empathy.",
-          nodes: [
-            { label: "Self-Awareness", tag: "RECOGNIZE" },
-            { label: "Emotional Regulation", tag: "PAUSE", highlight: true },
-            { label: "Empathetic Leadership", tag: "EQ" },
-          ],
-          real: '"Between stimulus and response there is a space — choose your response."',
-          chips: ["EQ", "Self-Regulation", "Empathy"],
-        },
-        {
-          number: 13,
-          slug: "life-mastery-13-open-mindedness-dots",
-          part: 4,
-          title: "Open-mindedness၊ Signal စစ်ထုတ်ခြင်းနှင့် Dots ချိတ်ဆက်ခြင်း",
-          sub: "Filter signal from noise and connect ideas across domains.",
-          nodes: [
-            { label: "Filter Signal from Noise", tag: "DISCERN" },
-            { label: "Stay Open-Minded", tag: "CURIOSITY", highlight: true },
-            { label: "Connect the Dots", tag: "INSIGHT" },
-          ],
-          real: '"Creativity is just connecting things across unexpected domains."',
-          chips: ["Open-Mindedness", "Signal vs Noise", "Synthesis"],
-        },
-        {
-          number: 14,
-          slug: "life-mastery-14-people-skills-luck",
-          part: 4,
-          title: "People Skills — ဘဝ၏ အရေးကြီးဆုံး စွမ်းရည်နှင့် Luck Surface Area",
-          sub: "Expand your luck surface area through genuine human connection.",
-          nodes: [
-            { label: "Do Meaningful Work", tag: "CRAFT" },
-            { label: "Share & Connect Authentically", tag: "PEOPLE", highlight: true },
-            { label: "Expanded Luck Surface Area", tag: "OPPORTUNITY" },
-          ],
-          real: '"Luck = Doing things × Telling people about them."',
-          chips: ["People Skills", "Luck Surface Area", "Trust"],
-        },
-        {
-          number: 15,
-          slug: "life-mastery-15-effective-communication",
-          part: 4,
-          title: "ထိရောက်သော ပြောဆိုဆက်ဆံရေးနှင့် နားထောင်တတ်မှု စွမ်းအား",
-          sub: "Communicate with clarity and listen to truly understand.",
-          nodes: [
-            { label: "Active Deep Listening", tag: "LISTEN" },
-            { label: "Clear, Structured Expression", tag: "SPEAK", highlight: true },
-            { label: "Alignment & Influence", tag: "IMPACT" },
-          ],
-          real: '"Most people listen to reply; great communicators listen to understand."',
-          chips: ["Communication", "Active Listening", "Clarity"],
-        },
-        {
-          number: 16,
-          slug: "life-mastery-16-soft-skills-networking",
-          part: 4,
-          title: "Soft Skills၊ Presentation၊ Interview နှင့် Networking",
-          sub: "Present with confidence, ace interviews, and build lasting networks.",
-          nodes: [
-            { label: "Storytelling & Presentation", tag: "STAGE" },
-            { label: "Interview Mastery", tag: "CAREER", highlight: true },
-            { label: "Authentic Networking", tag: "COMMUNITY" },
-          ],
-          real: '"Your network is built on how much value you give before you ask."',
-          chips: ["Presentation", "Interviews", "Networking"],
-        },
-        {
-          number: 17,
-          slug: "life-mastery-17-career-portfolio-job-hunt",
-          part: 5,
-          title: "Career Portfolio နှင့် မဟာဗျူဟာကျသော အလုပ်ရှာဖွေခြင်း",
-          sub: "Design a resilient career portfolio and strategic job-hunting engine.",
-          nodes: [
-            { label: "Proof of Work & Portfolio", tag: "EVIDENCE" },
-            { label: "Strategic Positioning", tag: "STRATEGY", highlight: true },
-            { label: "High-Fit Opportunities", tag: "CAREER" },
-          ],
-          real: '"Don\'t just apply — show undeniable proof of what you can build."',
-          chips: ["Career Portfolio", "Job Strategy", "Positioning"],
-        },
-        {
-          number: 18,
-          slug: "life-mastery-18-history-systems-money",
-          part: 5,
-          title: "ကျောင်းပညာရေးစနစ်နှင့် ငွေကြေးဘဏ်စနစ်၏ သမိုင်းကို နားလည်ခြင်း",
-          sub: "Understand how education and monetary systems were designed and how they shape us.",
-          nodes: [
-            { label: "Industrial Schooling Model", tag: "EDUCATION" },
-            { label: "History of Money & Banking", tag: "FINANCE", highlight: true },
-            { label: "Sovereign Financial Thinking", tag: "FREEDOM" },
-          ],
-          real: '"To play the game well, first understand who wrote the rules."',
-          chips: ["Systems Thinking", "Money History", "Education"],
-        },
-        {
-          number: 19,
-          slug: "life-mastery-19-reality-game-theory",
-          part: 5,
-          title: "Reality vs. Perspective၊ Game Theory နှင့် Personal Operating System",
-          sub: "Separate objective reality from perspective and build your Personal OS.",
-          nodes: [
-            { label: "Reality vs. Perspective", tag: "TRUTH" },
-            { label: "Game Theory & Incentives", tag: "INCENTIVES", highlight: true },
-            { label: "Personal Operating System", tag: "OS" },
-          ],
-          real: '"Show me the incentive and I will show you the outcome."',
-          chips: ["Game Theory", "Perspective", "Personal OS"],
-        },
-      ];
+      const esc = (text) =>
+        String(text).replace(
+          /[&<>"]/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+        );
+      const n1 = (value) => Math.round(value * 10) / 10;
 
-      function renderLesson(index) {
-        const lesson = window.LESSONS[index];
-        const part = PARTS[lesson.part];
-        const thumb = document.getElementById("thumb");
-        thumb.style.setProperty("--accent", part.color);
-
-        document.getElementById("part-badge").textContent = part.name;
-        document.getElementById("lesson-num").textContent = String(lesson.number).padStart(2, "0");
-        document.getElementById("lesson-title").textContent = lesson.title;
-        document.getElementById("lesson-sub").textContent = lesson.sub;
-        document.getElementById("real-line").textContent = lesson.real;
-
-        const diagram = document.getElementById("diagram");
-        diagram.innerHTML = "";
-        lesson.nodes.forEach((n, i) => {
-          const nodeEl = document.createElement("div");
-          nodeEl.className = "node" + (n.highlight ? " highlight" : "");
-          nodeEl.innerHTML = `<span>${n.label}</span><span class="node-tag">${n.tag}</span>`;
-          diagram.appendChild(nodeEl);
-          if (i < lesson.nodes.length - 1) {
-            const arrow = document.createElement("div");
-            arrow.className = "arrow";
-            arrow.textContent = "↓";
-            diagram.appendChild(arrow);
-          }
-        });
-
-        const chips = document.getElementById("chips");
-        chips.innerHTML = "";
-        lesson.chips.forEach((c) => {
-          const el = document.createElement("span");
-          el.className = "chip";
-          el.textContent = c;
-          chips.appendChild(el);
-        });
-
-        document.querySelectorAll("#nav button").forEach((btn, i) => {
-          btn.classList.toggle("active", i === index);
-        });
+      function em(text, mono, bold) {
+        if (mono) return String(text).length * 0.61;
+        let n = 0;
+        for (const ch of String(text)) {
+          if (ch === " ") n += 0.3;
+          else if ("iljtfr.,:;|!'`()[]".includes(ch)) n += 0.34;
+          else if ("mwMW@%".includes(ch)) n += 0.88;
+          else if (/[A-Z]/.test(ch)) n += 0.7;
+          else if (/[0-9]/.test(ch)) n += 0.6;
+          else if (/[\u1000-\u109F]/.test(ch)) n += 0.68;
+          else n += 0.56;
+        }
+        return n * (bold ? 1.06 : 1);
       }
 
-      window.showLesson = (num) => {
-        const idx = window.LESSONS.findIndex((l) => l.number === num);
-        if (idx >= 0) renderLesson(idx);
+      const TS = 1.08;
+
+      function txt(x, y, s, o = {}) {
+        const fill = o.tone ? TONE[o.tone] : o.muted ? MUTED : o.dark ? BG : INK;
+        const hasMm = /[\u1000-\u109F]/.test(String(s));
+        const cls = o.mono ? ' class="mono"' : o.mm || hasMm ? ' class="mm"' : "";
+        return (
+          `<text x="${n1(x)}" y="${n1(y)}" text-anchor="${o.a || "middle"}" dominant-baseline="central"` +
+          ` font-size="${n1((o.fs || 15) * TS)}" font-weight="${o.fw || 600}" fill="${fill}" style="white-space:pre"` +
+          cls +
+          (o.ls ? ` letter-spacing="${o.ls}"` : "") +
+          (o.maxw ? ` data-maxw="${Math.round(o.maxw)}"` : "") +
+          (o.free ? ' data-free="1"' : "") +
+          `>${esc(s)}</text>`
+        );
+      }
+
+      function icon(name, cx, cy, size, tn = "gray", sw) {
+        const k = size / 48;
+        return (
+          `<g transform="translate(${n1(cx - size / 2)} ${n1(cy - size / 2)}) scale(${k.toFixed(3)})"` +
+          ` fill="none" stroke="${TONE[tn]}" stroke-width="${n1(sw ?? Math.max(3, 2.3 / k))}"` +
+          ` stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</g>`
+        );
+      }
+
+      function card(x, y, w, h, o = {}) {
+        const c = TONE[o.tone || "gray"];
+        const rx = o.rx ?? 14;
+        const out = [
+          `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${CARD}" stroke="${c}"` +
+            ` stroke-width="${o.sw ?? 2.4}"${o.dash ? ' stroke-dasharray="8 7"' : ""}/>`,
+        ];
+        if (o.tint)
+          out.push(
+            `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" opacity="${typeof o.tint === "number" && o.tint < 1 ? o.tint : 0.14}"/>`,
+          );
+        const lines = o.label ? String(o.label).split("\n") : [];
+        const subs = o.sub ? String(o.sub).split("\n") : [];
+        const fs = o.fs ?? 15;
+        const sfs = o.sfs ?? 12.5;
+        const lh = fs * TS * 1.3;
+        const slh = sfs * TS * 1.4;
+        const size = o.icon ? (o.is ?? Math.min(28, h - 24)) : 0;
+        const side = o.icon && (o.side ?? h < 82);
+        const textH = lines.length * lh + (subs.length ? 4 + subs.length * slh : 0);
+        const gap = textH ? 8 : 0;
+        let cy = y + (h - (o.icon && !side ? size + gap : 0) - textH) / 2;
+        const pad = 12;
+        const left = side ? x + pad + size + 10 : x + pad;
+        const room = x + w - pad - left;
+        const cx = left + room / 2;
+        if (o.icon && side) out.push(icon(o.icon, x + pad + size / 2, y + h / 2, size, o.tone));
+        if (o.icon && !side) {
+          out.push(icon(o.icon, x + w / 2, cy + size / 2, size, o.tone));
+          cy += size + gap;
+        }
+        for (const text of lines) {
+          out.push(
+            txt(cx, cy + lh / 2, text, {
+              fs,
+              fw: o.fw ?? 700,
+              mono: o.mono,
+              tone: o.lt,
+              ls: o.ls,
+              maxw: room,
+              free: o.free,
+            }),
+          );
+          cy += lh;
+        }
+        if (subs.length) cy += 4;
+        for (const text of subs) {
+          out.push(
+            txt(cx, cy + slh / 2, text, {
+              fs: sfs,
+              fw: 500,
+              mono: o.smono,
+              tone: o.st,
+              muted: !o.st,
+              maxw: room,
+              free: o.free,
+            }),
+          );
+          cy += slh;
+        }
+        return out.join("");
+      }
+
+      function chip(x, y, s, o = {}) {
+        const fs = o.fs ?? 13.5;
+        const mono = o.mono ?? false;
+        const c = TONE[o.tone || "gray"];
+        const w = o.w ?? Math.ceil(em(s, mono, true) * fs * TS + 26);
+        const h = o.h ?? Math.round(fs * TS + 15);
+        const left = o.a === "middle" ? x - w / 2 : o.a === "end" ? x - w : x;
+        const rect = `x="${n1(left)}" y="${y}" width="${w}" height="${h}" rx="${h / 2}"`;
+        return (
+          `<rect ${rect} fill="${o.solid ? c : CARD}"/>` +
+          (o.solid
+            ? ""
+            : `<rect ${rect} fill="${c}" opacity="0.16"/><rect ${rect} fill="none" stroke="${c}" stroke-width="2"/>`) +
+          txt(left + w / 2, y + h / 2 + 0.5, s, {
+            fs,
+            fw: 700,
+            mono,
+            tone: o.solid ? undefined : o.tone || "gray",
+            dark: o.solid,
+            maxw: w - 10,
+            free: o.free,
+          })
+        );
+      }
+
+      const stroke = (o = {}, width = 2.8) =>
+        `fill="none" stroke="${TONE[o.tone || "gray"]}" stroke-width="${o.w ?? width}" stroke-linecap="round" stroke-linejoin="round"` +
+        (o.dash ? ` stroke-dasharray="${o.dash === 1 ? "7 6" : o.dash}"` : "") +
+        (o.op ? ` opacity="${o.op}"` : "");
+
+      const path = (d, o = {}) =>
+        `<path d="${d}" ${stroke(o)}${o.arrow ? ` marker-end="url(#ah-${o.tone || "gray"})"` : ""}/>`;
+
+      const dot = (cx, cy, r, tn = "gray", op = 1) =>
+        `<circle cx="${n1(cx)}" cy="${n1(cy)}" r="${r}" fill="${TONE[tn]}"${op < 1 ? ` opacity="${op}"` : ""}/>`;
+
+      function arrow(x1, y1, x2, y2, o = {}) {
+        const tn = o.tone || "gray";
+        let d = `M${n1(x1)} ${n1(y1)}L${n1(x2)} ${n1(y2)}`;
+        let mid = [(x1 + x2) / 2, (y1 + y2) / 2];
+        if (o.curve) {
+          const len = Math.hypot(x2 - x1, y2 - y1) || 1;
+          const ux = (x2 - x1) / len;
+          const uy = (y2 - y1) / len;
+          d = `M${n1(x1)} ${n1(y1)}Q${n1((x1 + x2) / 2 - uy * o.curve)} ${n1((y1 + y2) / 2 + ux * o.curve)} ${n1(x2)} ${n1(y2)}`;
+          mid = [(x1 + x2) / 2 - (uy * o.curve) / 2, (y1 + y2) / 2 + (ux * o.curve) / 2];
+        }
+        const out = [
+          `<path d="${d}" ${stroke({ tone: tn, w: o.w, dash: o.dash, op: o.op })}` +
+            ` marker-end="url(#ah-${tn})"` +
+            (o.both ? ` marker-start="url(#ah-${tn})"` : "") +
+            "/>",
+        ];
+        if (o.label)
+          out.push(
+            txt(mid[0] + (o.ldx ?? 0), mid[1] + (o.ldy ?? -13), o.label, {
+              fs: o.fs ?? 13,
+              fw: 600,
+              mono: o.mono,
+              tone: o.lt || tn,
+              free: o.free,
+            }),
+          );
+        return out.join("");
+      }
+
+      function mark(cx, cy, kind = "check", r = 13) {
+        const [name, tn] = {
+          check: ["check", "green"],
+          cross: ["cross", "red"],
+          warn: ["warn", "orange"],
+        }[kind];
+        return (
+          `<circle cx="${n1(cx)}" cy="${n1(cy)}" r="${r}" fill="${BG}" stroke="${TONE[tn]}" stroke-width="2.4"/>` +
+          icon(name, cx, cy, r * 1.15, tn, 5.5)
+        );
+      }
+
+      function ring(x, y, w, h, tn = "gold", pad = 6) {
+        const rect = `x="${x - pad}" y="${y - pad}" width="${w + 2 * pad}" height="${h + 2 * pad}" rx="18" fill="none" stroke="${TONE[tn]}"`;
+        return `<rect ${rect} stroke-width="7" opacity="0.18"/><rect ${rect} stroke-width="2.2"/>`;
+      }
+
+      /* ---------- 19 Bespoke Lesson Diagrams ---------- */
+
+      const GLYPHS = {
+        // 01: Feynman 4-Step Diagnostic Loop + Focused/Diffuse
+        1: () => [
+          card(36, 36, 216, 108, {
+            tone: "gold",
+            tint: 1,
+            icon: "pen",
+            label: "Blank-Page",
+            sub: "Active Recall",
+            fs: 16,
+            sfs: 12.5,
+          }),
+          arrow(260, 90, 308, 90, { tone: "gold" }),
+          card(316, 36, 216, 108, {
+            tone: "red",
+            tint: 1,
+            icon: "warn",
+            label: "Gap #1",
+            sub: "Illusion of Competence",
+            fs: 16,
+            sfs: 12,
+          }),
+          arrow(424, 152, 424, 198, { tone: "red" }),
+          card(316, 206, 216, 108, {
+            tone: "teal",
+            tint: 1,
+            icon: "book",
+            label: "Analogy",
+            sub: "Diffuse Mode",
+            fs: 16,
+            sfs: 12.5,
+          }),
+          arrow(308, 260, 260, 260, { tone: "teal" }),
+          card(36, 206, 216, 108, {
+            tone: "green",
+            tint: 1,
+            icon: "check",
+            label: "Recall",
+            sub: "Focused Mode",
+            fs: 16,
+            sfs: 12.5,
+          }),
+          arrow(144, 198, 144, 152, { tone: "green" }),
+        ],
+
+        // 02: Dunning-Kruger Curve (Peak of Mount Stupid -> Valley of Despair -> Mastery)
+        2: () => [
+          // Axes
+          `<line x1="62" y1="296" x2="520" y2="296" stroke="${RULE}" stroke-width="2.5"/>`,
+          `<line x1="62" y1="42" x2="62" y2="296" stroke="${RULE}" stroke-width="2.5"/>`,
+          txt(62, 26, "Confidence", { a: "start", fs: 13, tone: "gray" }),
+          txt(518, 318, "Real Competence", { a: "end", fs: 13, tone: "gray" }),
+          // Area under curve
+          `<path d="M62 280 C102 270 124 88 164 88 C206 88 220 264 274 264 C338 264 398 148 506 116 L506 296 L62 296 Z" fill="${TONE.gold}" opacity="0.09"/>`,
+          // Curve
+          `<path d="M62 280 C102 270 124 88 164 88 C206 88 220 264 274 264 C338 264 398 148 506 116" fill="none" stroke="${TONE.gold}" stroke-width="4" stroke-linecap="round"/>`,
+          // Points & callouts
+          dot(164, 88, 7.5, "red"),
+          chip(214, 34, "Mount Stupid · 95%", { a: "middle", tone: "red", fs: 12, free: 1 }),
+          txt(164, 152, "Unknown Unknowns", { fs: 11.5, tone: "red" }),
+          dot(274, 264, 8, "gold"),
+          `<circle cx="274" cy="264" r="15" fill="none" stroke="${TONE.gold}" stroke-width="2" opacity="0.5"/>`,
+          chip(274, 204, "Valley of Despair", { a: "middle", tone: "gold", fs: 12 }),
+          txt(274, 282, "10%", { fs: 12, mono: 1, tone: "gold" }),
+          dot(506, 116, 7.5, "green"),
+          chip(446, 66, "Sequential Mastery", { a: "middle", tone: "green", fs: 12 }),
+          txt(438, 198, "Known Unknowns", { fs: 12, tone: "teal" }),
+        ],
+
+        // 03: Naive Plateau vs Deliberate Practice + 1% Compounding
+        3: () => [
+          `<line x1="56" y1="286" x2="516" y2="286" stroke="${RULE}" stroke-width="2.5"/>`,
+          `<line x1="56" y1="48" x2="56" y2="286" stroke="${RULE}" stroke-width="2.5"/>`,
+          // Naive Practice flatline
+          `<path d="M56 268 Q110 198 176 196 L508 196" fill="none" stroke="${TONE.gray}" stroke-width="3" stroke-dasharray="9 7"/>`,
+          txt(386, 218, "Naive Practice", { fs: 13.5, tone: "gray" }),
+          txt(386, 240, "OK Plateau", { fs: 12, muted: 1 }),
+          // Deliberate Practice exponential curve
+          `<path d="M56 268 C160 264 252 246 332 164 C396 98 446 66 508 50 L508 286 L56 286 Z" fill="${TONE.gold}" opacity="0.11"/>`,
+          `<path d="M56 268 C160 264 252 246 332 164 C396 98 446 66 508 50" fill="none" stroke="${TONE.gold}" stroke-width="4.2" stroke-linecap="round"/>`,
+          dot(508, 50, 7.5, "green"),
+          chip(172, 46, "Deliberate Practice", { a: "middle", tone: "gold", fs: 13 }),
+          chip(428, 86, "37.78x", { a: "middle", tone: "green", mono: 1, fs: 15 }),
+          chip(456, 246, "0.03x", { a: "middle", tone: "red", mono: 1, fs: 13 }),
+          // Habit loop strip at bottom
+          txt(286, 316, "Cue → Craving → Response → Reward", {
+            fs: 12.5,
+            mono: 1,
+            tone: "teal",
+            free: 1,
+          }),
+        ],
+
+        // 04: Learning ROI 70/20/10 Portfolio Bar + Knowledge × Execution
+        4: () => [
+          txt(42, 48, "Learning ROI Portfolio", { a: "start", fs: 14, tone: "gold" }),
+          // 70 / 20 / 10 stacked bar (total width 484)
+          `<rect x="42" y="72" width="332" height="72" rx="12" fill="${TONE.gold}" fill-opacity="0.16" stroke="${TONE.gold}" stroke-width="2.4"/>`,
+          txt(208, 97, "70%", { fs: 22, fw: 800, mono: 1, tone: "gold" }),
+          txt(208, 124, "Lindy Fundamentals", { fs: 13, tone: "ink", maxw: 310 }),
+
+          `<rect x="382" y="72" width="96" height="72" rx="12" fill="${TONE.teal}" fill-opacity="0.16" stroke="${TONE.teal}" stroke-width="2.4"/>`,
+          txt(430, 97, "20%", { fs: 18, fw: 800, mono: 1, tone: "teal" }),
+          txt(430, 124, "Core", { fs: 12, tone: "ink", maxw: 84 }),
+
+          `<rect x="486" y="72" width="46" height="72" rx="12" fill="${TONE.violet}" fill-opacity="0.18" stroke="${TONE.violet}" stroke-width="2.4"/>`,
+          txt(509, 108, "10%", { fs: 12.5, fw: 800, mono: 1, tone: "violet", maxw: 40 }),
+
+          // Comparison cards below: 100 x 0 = 0 vs Proof-of-Work
+          card(42, 186, 224, 124, {
+            tone: "red",
+            tint: 1,
+            label: "100 × 0 = 0",
+            sub: "Zero Execution",
+            mono: 1,
+            fs: 21,
+            sfs: 13,
+            lt: "red",
+          }),
+          arrow(274, 248, 300, 248, { tone: "gold" }),
+          ring(308, 186, 224, 124, "gold", 6),
+          card(308, 186, 224, 124, {
+            tone: "gold",
+            tint: 1,
+            icon: "target",
+            side: 0,
+            is: 28,
+            label: "Career Capital",
+            sub: "Proof-of-Work",
+            fs: 15.5,
+            sfs: 12.5,
+            lt: "gold",
+          }),
+        ],
+
+        // 05: Skill × Character Scoreboard + Law / Ethics / Morals
+        5: () => [
+          // Three multiplier cards
+          card(32, 46, 158, 166, {
+            tone: "red",
+            tint: 1,
+            label: "10 × 0 = 0",
+            sub: "Low Character",
+            mono: 1,
+            fs: 15,
+            sfs: 12.5,
+            lt: "red",
+          }),
+          card(205, 46, 158, 166, {
+            tone: "gray",
+            label: "2 × 10 = 20",
+            sub: "Low Skill",
+            mono: 1,
+            fs: 15,
+            sfs: 12.5,
+            lt: "gray",
+          }),
+          ring(378, 46, 158, 166, "teal", 6),
+          card(378, 46, 158, 166, {
+            tone: "teal",
+            tint: 1,
+            icon: "shield",
+            side: 0,
+            is: 30,
+            label: "10 × 10 = 100",
+            sub: "Trust",
+            mono: 1,
+            fs: 14,
+            sfs: 13,
+            lt: "teal",
+            st: "green",
+          }),
+          // Floor -> Standard -> Inner Compass progression
+          chip(106, 254, "Law", { a: "middle", tone: "gray", fs: 14, w: 112 }),
+          arrow(170, 272, 214, 272, { tone: "teal" }),
+          chip(284, 254, "Ethics", { a: "middle", tone: "blue", fs: 14, w: 124 }),
+          arrow(354, 272, 398, 272, { tone: "teal" }),
+          chip(464, 254, "Morals", { a: "middle", tone: "teal", fs: 14, w: 124, solid: 1 }),
+        ],
+
+        // 06: The 5 Water Bowls (နီဝရဏတရား ၅ ပါး) -> Clear Mind
+        6: () => {
+          const bowl = (cx, cy, tn, fill, title, detail) => [
+            // Bowl silhouette
+            `<path d="M${cx - 42} ${cy - 8} Q${cx} ${cy + 22} ${cx + 42} ${cy - 8} L${cx + 34} ${cy + 26} Q${cx} ${cy + 44} ${cx - 34} ${cy + 26} Z" fill="${TONE[fill]}" fill-opacity="0.28" stroke="${TONE[tn]}" stroke-width="2.4"/>`,
+            `<ellipse cx="${cx}" cy="${cy - 8}" rx="42" ry="10" fill="${TONE[fill]}" fill-opacity="0.45" stroke="${TONE[tn]}" stroke-width="2.2"/>`,
+            detail,
+            txt(cx, cy + 56, title, { fs: 12.5, fw: 700, tone: tn }),
+          ];
+          return [
+            // Row 1: 3 bowls
+            ...bowl(
+              116,
+              74,
+              "pink",
+              "pink",
+              "CRAVING",
+              `<circle cx="104" cy="70" r="4" fill="${TONE.gold}"/><circle cx="126" cy="74" r="3.5" fill="${TONE.pink}"/>`,
+            ),
+            ...bowl(
+              284,
+              74,
+              "red",
+              "red",
+              "ILL-WILL",
+              `<circle cx="274" cy="52" r="3.5" fill="none" stroke="${TONE.red}" stroke-width="2"/><circle cx="294" cy="46" r="4.5" fill="none" stroke="${TONE.orange}" stroke-width="2"/>`,
+            ),
+            ...bowl(
+              452,
+              74,
+              "green",
+              "green",
+              "SLOTH",
+              `<path d="M424 66 Q438 60 452 66 Q466 72 480 66" fill="none" stroke="${TONE.green}" stroke-width="2.4"/>`,
+            ),
+            // Row 2: 2 bowls + Clear Mind target
+            ...bowl(
+              164,
+              214,
+              "blue",
+              "blue",
+              "RESTLESS",
+              `<path d="M134 206 Q148 198 164 206 Q180 214 194 206" fill="none" stroke="${TONE.blue}" stroke-width="2.4"/>`,
+            ),
+            ...bowl(
+              322,
+              214,
+              "orange",
+              "orange",
+              "DOUBT",
+              `<line x1="294" y1="208" x2="350" y2="208" stroke="${TONE.orange}" stroke-width="2" stroke-dasharray="5 4"/>`,
+            ),
+            // Clear Mind glow card
+            arrow(378, 224, 412, 224, { tone: "teal" }),
+            card(420, 176, 118, 96, {
+              tone: "teal",
+              tint: 1,
+              icon: "eye",
+              side: 0,
+              is: 26,
+              label: "Mental\nClarity",
+              fs: 13.5,
+              lt: "teal",
+            }),
+          ];
+        },
+
+        // 07: Lokadhamma Wave (Gain/Loss, Praise/Blame) across Calm Equanimity Baseline
+        7: () => [
+          // Equanimity horizontal baseline
+          `<line x1="42" y1="184" x2="526" y2="184" stroke="${TONE.teal}" stroke-width="3"/>`,
+          // Sine wave oscillating above & below
+          `<path d="M48 184 Q108 56 168 184 T288 184 T408 184 T524 184" fill="none" stroke="${TONE.gold}" stroke-width="3.6" stroke-linecap="round"/>`,
+          // Peak & trough labels
+          dot(108, 120, 6.5, "green"),
+          chip(108, 66, "Gain", { a: "middle", tone: "green", fs: 13 }),
+          dot(228, 248, 6.5, "red"),
+          chip(228, 268, "Loss", { a: "middle", tone: "red", fs: 13 }),
+          dot(348, 120, 6.5, "green"),
+          chip(348, 66, "Praise", { a: "middle", tone: "green", fs: 13 }),
+          dot(468, 248, 6.5, "red"),
+          chip(468, 268, "Blame", { a: "middle", tone: "red", fs: 13 }),
+          // Center Equanimity badge
+          chip(284, 166, "Equanimity", { a: "middle", tone: "teal", fs: 14, solid: 1 }),
+          // Top right Anicca tag
+          txt(486, 36, "Anicca", { a: "end", fs: 13.5, tone: "teal" }),
+          txt(60, 36, "First Arrow", { a: "start", fs: 13, tone: "gray" }),
+        ],
+
+        // 08: Flow Channel (Skill vs Challenge)
+        8: () => [
+          // Axes
+          `<line x1="76" y1="292" x2="508" y2="292" stroke="${RULE}" stroke-width="2.5"/>`,
+          `<line x1="76" y1="42" x2="76" y2="292" stroke="${RULE}" stroke-width="2.5"/>`,
+          txt(78, 28, "Challenge", { a: "start", fs: 13.5, tone: "gray" }),
+          txt(508, 314, "Skill", { a: "end", fs: 13.5, tone: "gray" }),
+          // Flow corridor polygon
+          `<polygon points="76,246 418,46 508,46 508,112 166,292 76,292" fill="${TONE.teal}" opacity="0.18"/>`,
+          `<line x1="76" y1="246" x2="418" y2="46" stroke="${TONE.teal}" stroke-width="2.5" stroke-dasharray="7 6"/>`,
+          `<line x1="166" y1="292" x2="508" y2="112" stroke="${TONE.teal}" stroke-width="2.5" stroke-dasharray="7 6"/>`,
+          // Diagonal Flow arrow
+          arrow(114, 268, 466, 78, { tone: "teal", w: 3.6 }),
+          // Zone badges
+          chip(168, 92, "Anxiety", { a: "middle", tone: "red", fs: 14 }),
+          chip(292, 158, "Flow", { a: "middle", tone: "teal", fs: 16, solid: 1, w: 96 }),
+          chip(422, 234, "Boredom", { a: "middle", tone: "gray", fs: 14 }),
+          // Contrast strip
+          txt(486, 32, "Eudaimonia", { a: "end", fs: 13, tone: "green" }),
+        ],
+
+        // 09: The Critical Prism (Mentor -> Prism -> Adopt vs Filter Out)
+        9: () => [
+          card(34, 130, 146, 104, {
+            tone: "gray",
+            icon: "compass",
+            side: 0,
+            is: 26,
+            label: "True Mentor",
+            sub: "Apprenticeship",
+            fs: 14,
+            sfs: 11.5,
+          }),
+          // Incoming beam
+          arrow(186, 182, 240, 182, { tone: "ink", w: 3.2 }),
+          // Geometric Prism triangle
+          `<polygon points="292,98 352,248 232,248" fill="${TONE.teal}" fill-opacity="0.14" stroke="${TONE.teal}" stroke-width="3" stroke-linejoin="round"/>`,
+          txt(292, 184, "Critical", { fs: 13, fw: 700, tone: "teal" }),
+          txt(292, 206, "Prism", { fs: 13, fw: 700, tone: "teal" }),
+          // Split beams
+          arrow(334, 152, 390, 108, { tone: "green", w: 3.2 }),
+          arrow(338, 218, 390, 256, { tone: "red", w: 2.8, dash: 1 }),
+          // Output cards
+          card(398, 56, 138, 96, {
+            tone: "green",
+            tint: 1,
+            icon: "check",
+            side: 0,
+            is: 24,
+            label: "Adopt",
+            sub: "First Principles",
+            fs: 15,
+            sfs: 11.5,
+            lt: "green",
+          }),
+          card(398, 210, 138, 96, {
+            tone: "red",
+            tint: 1,
+            icon: "cross",
+            side: 0,
+            is: 24,
+            label: "Filter Out",
+            sub: "False Guru",
+            fs: 15,
+            sfs: 11.5,
+            lt: "red",
+          }),
+        ],
+
+        // 10: Balanced Reading Scale (သုတ Non-Fiction <-> ရသ Fiction)
+        10: () => [
+          // Fulcrum triangle & horizontal balance beam
+          `<polygon points="284,218 262,258 306,258" fill="${TONE.violet}" fill-opacity="0.22" stroke="${TONE.violet}" stroke-width="2.5" stroke-linejoin="round"/>`,
+          `<line x1="126" y1="214" x2="442" y2="214" stroke="${TONE.violet}" stroke-width="3.5" stroke-linecap="round"/>`,
+          dot(284, 214, 6.5, "gold"),
+          // Two balanced cards resting on the beam
+          card(46, 56, 208, 138, {
+            tone: "blue",
+            tint: 1,
+            icon: "book",
+            side: 0,
+            is: 28,
+            label: "သုတ",
+            sub: "Mental Models",
+            fs: 22,
+            sfs: 13,
+            lt: "blue",
+          }),
+          card(314, 56, 208, 138, {
+            tone: "violet",
+            tint: 1,
+            icon: "heart",
+            side: 0,
+            is: 28,
+            label: "ရသ",
+            sub: "Social Flight Simulator",
+            fs: 22,
+            sfs: 12,
+            lt: "violet",
+          }),
+          // Support struts
+          `<line x1="150" y1="194" x2="150" y2="214" stroke="${TONE.blue}" stroke-width="2.5"/>`,
+          `<line x1="418" y1="194" x2="418" y2="214" stroke="${TONE.violet}" stroke-width="2.5"/>`,
+          // 4 Reading Levels strip below
+          chip(92, 280, "Elementary", { a: "middle", tone: "gray", fs: 11.5 }),
+          chip(222, 280, "Inspectional", { a: "middle", tone: "blue", fs: 11.5 }),
+          chip(350, 280, "Analytical", { a: "middle", tone: "violet", fs: 11.5 }),
+          chip(474, 280, "Syntopical", { a: "middle", tone: "gold", fs: 11.5 }),
+        ],
+
+        // 11: Dual-Process Brain (System 1 Fast Autopilot vs System 2 Slow Analyst)
+        11: () => [
+          card(38, 42, 218, 166, {
+            tone: "orange",
+            tint: 1,
+            icon: "zap",
+            side: 0,
+            is: 32,
+            label: "System 1",
+            sub: "Fast Autopilot\nHeuristics",
+            fs: 20,
+            sfs: 13,
+            lt: "orange",
+          }),
+          arrow(264, 124, 304, 124, { tone: "red", both: 1 }),
+          ring(312, 42, 218, 166, "violet", 6),
+          card(312, 42, 218, 166, {
+            tone: "violet",
+            tint: 1,
+            icon: "gear",
+            side: 0,
+            is: 32,
+            label: "System 2",
+            sub: "Slow Analyst\nPre-mortem",
+            fs: 20,
+            sfs: 13,
+            lt: "violet",
+          }),
+          // Top cognitive bias chips underneath
+          chip(118, 254, "Confirmation Bias", { a: "middle", tone: "red", fs: 12 }),
+          chip(292, 254, "Sunk Cost", { a: "middle", tone: "orange", fs: 12 }),
+          chip(446, 254, "Loss Aversion", { a: "middle", tone: "violet", fs: 12 }),
+        ],
+
+        // 12: 90-Second Chemical Wave & Dual Pathway (12ms vs 24ms)
+        12: () => [
+          // Top pathway pills
+          chip(162, 34, "Low Road · 12ms", { a: "middle", tone: "red", mono: 1, fs: 12, free: 1 }),
+          chip(398, 34, "High Road · 24ms", {
+            a: "middle",
+            tone: "violet",
+            mono: 1,
+            fs: 12,
+            free: 1,
+          }),
+          // Axis
+          `<line x1="56" y1="248" x2="516" y2="248" stroke="${RULE}" stroke-width="2.5"/>`,
+          // 90s hormone surge & decay wave
+          `<path d="M56 248 C108 246 138 106 188 106 C246 106 286 226 426 244 L512 246 L512 248 Z" fill="${TONE.red}" opacity="0.14"/>`,
+          `<path d="M56 248 C108 246 138 106 188 106 C246 106 286 226 426 244 L512 246" fill="none" stroke="${TONE.red}" stroke-width="3.6" stroke-linecap="round"/>`,
+          dot(56, 248, 6, "orange"),
+          dot(188, 106, 7.5, "red"),
+          dot(426, 244, 7.5, "green"),
+          txt(188, 84, "Adrenaline Peak", { fs: 12.5, tone: "red" }),
+          txt(56, 268, "0s", { fs: 13, mono: 1, tone: "gray" }),
+          txt(426, 268, "90s", { fs: 13, mono: 1, tone: "green" }),
+          // Regulation pills
+          chip(158, 294, "Amygdala", { a: "middle", tone: "orange", fs: 12 }),
+          arrow(218, 310, 260, 310, { tone: "violet" }),
+          chip(356, 294, "Prefrontal Cortex", { a: "middle", tone: "violet", fs: 12 }),
+        ],
+
+        // 13: 2x2 Epistemic Matrix + Connecting the Dots
+        13: () => [
+          // Axis labels
+          txt(48, 174, "Openness", { a: "middle", fs: 12.5, tone: "violet" }),
+          txt(302, 316, "Skepticism", { a: "middle", fs: 12.5, tone: "teal" }),
+          // 2x2 Quadrants
+          card(116, 44, 180, 114, {
+            tone: "orange",
+            tint: 0.1,
+            label: "Gullibility",
+            sub: "Noise",
+            fs: 15,
+            sfs: 12.5,
+            lt: "orange",
+          }),
+          ring(310, 44, 198, 114, "violet", 5),
+          card(310, 44, 198, 114, {
+            tone: "violet",
+            tint: 1,
+            label: "Open-Minded\nSkepticism",
+            sub: "Signal",
+            fs: 14,
+            sfs: 12,
+            lt: "violet",
+            st: "green",
+          }),
+          card(116, 172, 180, 114, {
+            tone: "gray",
+            label: "Blind Spot",
+            sub: "Ego Barrier",
+            fs: 14.5,
+            sfs: 12,
+            lt: "gray",
+          }),
+          card(310, 172, 198, 114, {
+            tone: "red",
+            tint: 0.1,
+            label: "Dogmatism",
+            sub: "Hedgehog",
+            fs: 15,
+            sfs: 12.5,
+            lt: "red",
+          }),
+        ],
+
+        // 14: Geometric Luck Surface Area (Doing × Telling)
+        14: () => [
+          // Axes
+          `<line x1="78" y1="292" x2="508" y2="292" stroke="${RULE}" stroke-width="2.5"/>`,
+          `<line x1="78" y1="42" x2="78" y2="292" stroke="${RULE}" stroke-width="2.5"/>`,
+          txt(78, 28, "Telling", { a: "middle", fs: 14, tone: "blue" }),
+          txt(508, 314, "Doing", { a: "end", fs: 14, tone: "blue" }),
+          // Large Luck Surface Area rectangle
+          `<rect x="78" y="62" width="388" height="230" rx="8" fill="${TONE.blue}" fill-opacity="0.14" stroke="${TONE.blue}" stroke-width="2.6"/>`,
+          txt(296, 134, "Luck Surface Area", { fs: 20, fw: 800, tone: "blue" }),
+          txt(296, 166, "7 × 1.5 = 10.5", { fs: 16, fw: 700, mono: 1, tone: "green" }),
+          // Small inner rectangle (Doing high, Telling low)
+          `<rect x="78" y="216" width="230" height="76" rx="6" fill="${CARD}" stroke="${TONE.gray}" stroke-width="2" stroke-dasharray="6 5"/>`,
+          txt(193, 254, "9 × 0.2 = 1.8", { fs: 14, mono: 1, tone: "gray" }),
+          // Weak ties pill
+          chip(418, 240, "Weak Ties", { a: "middle", tone: "teal", fs: 12.5 }),
+        ],
+
+        // 15: The Communication Iceberg (10% Tricks above, 90% Foundation below)
+        15: () => [
+          // Waterline
+          `<line x1="36" y1="138" x2="532" y2="138" stroke="${TONE.blue}" stroke-width="2.5" stroke-dasharray="9 6"/>`,
+          // Deep water background tint below line
+          `<rect x="36" y="138" width="496" height="176" rx="12" fill="${TONE.blue}" opacity="0.06"/>`,
+          // Above-water small tip (10%)
+          `<polygon points="284,42 222,138 346,138" fill="${TONE.orange}" fill-opacity="0.22" stroke="${TONE.orange}" stroke-width="2.6" stroke-linejoin="round"/>`,
+          chip(438, 66, "10% Tricks", { a: "middle", tone: "orange", fs: 13 }),
+          arrow(376, 84, 326, 98, { tone: "orange" }),
+          // Below-water massive iceberg (90%)
+          `<polygon points="222,138 346,138 438,236 336,306 206,294 134,218" fill="${TONE.blue}" fill-opacity="0.22" stroke="${TONE.blue}" stroke-width="2.8" stroke-linejoin="round"/>`,
+          txt(284, 192, "90% Foundation", { fs: 19, fw: 800, tone: "blue" }),
+          txt(284, 224, "Reading · Clear Thinking", { fs: 12.5, tone: "ink" }),
+          txt(284, 248, "Listening · Sincerity", { fs: 12.5, tone: "teal" }),
+          // Left badge
+          chip(106, 74, "Warmth", { a: "middle", tone: "teal", fs: 12.5 }),
+        ],
+
+        // 16: Pyramid Principle + STAR 10/10/60/20 Proportional Bar
+        16: () => [
+          // 3-Tier Pyramid
+          `<polygon points="284,32 204,92 364,92" fill="${TONE.blue}" fill-opacity="0.28" stroke="${TONE.blue}" stroke-width="2.4" stroke-linejoin="round"/>`,
+          txt(284, 70, "Answer First", { fs: 12.5, fw: 700, tone: "ink" }),
+          `<polygon points="196,98 372,98 424,148 144,148" fill="${TONE.teal}" fill-opacity="0.16" stroke="${TONE.teal}" stroke-width="2.2" stroke-linejoin="round"/>`,
+          txt(284, 123, "Pyramid Principle", { fs: 13.5, fw: 700, tone: "teal" }),
+          // STAR 10 / 10 / 60 / 20 proportional bar (total width 480, x=44..524)
+          txt(44, 196, "STAR", { a: "start", fs: 14, fw: 800, mono: 1, tone: "blue" }),
+          txt(524, 196, "Weak Ties", { a: "end", fs: 13, tone: "teal" }),
+          // S 10% (48px)
+          `<rect x="44" y="216" width="52" height="66" rx="10" fill="${CARD}" stroke="${TONE.gray}" stroke-width="2"/>`,
+          txt(70, 240, "S", { fs: 15, fw: 800, tone: "gray", free: 1 }),
+          txt(70, 263, "10%", { fs: 11.5, mono: 1, muted: 1 }),
+          // T 10% (48px)
+          `<rect x="104" y="216" width="52" height="66" rx="10" fill="${CARD}" stroke="${TONE.gray}" stroke-width="2"/>`,
+          txt(130, 240, "T", { fs: 15, fw: 800, tone: "gray", free: 1 }),
+          txt(130, 263, "10%", { fs: 11.5, mono: 1, muted: 1 }),
+          // A 60% (262px)
+          `<rect x="164" y="216" width="256" height="66" rx="10" fill="${TONE.blue}" fill-opacity="0.18" stroke="${TONE.blue}" stroke-width="2.6"/>`,
+          txt(292, 239, "Action", { fs: 17, fw: 800, tone: "blue" }),
+          txt(292, 263, "60%", { fs: 13, fw: 700, mono: 1, tone: "ink" }),
+          // R 20% (96px)
+          `<rect x="428" y="216" width="96" height="66" rx="10" fill="${TONE.green}" fill-opacity="0.15" stroke="${TONE.green}" stroke-width="2.2"/>`,
+          txt(476, 239, "Result", { fs: 14.5, fw: 700, tone: "green" }),
+          txt(476, 263, "20%", { fs: 12.5, mono: 1, tone: "ink" }),
+          // Givers chip
+          chip(284, 296, "Givers", { a: "middle", tone: "green", fs: 12 }),
+        ],
+
+        // 17: 3-Year Career Compounding Chart (Offer A vs Offer B = 3x Career Capital) + ABZ
+        17: () => [
+          `<line x1="66" y1="258" x2="508" y2="258" stroke="${RULE}" stroke-width="2.5"/>`,
+          `<line x1="66" y1="42" x2="66" y2="258" stroke="${RULE}" stroke-width="2.5"/>`,
+          // X labels
+          txt(116, 276, "နှစ် ၁", { fs: 12.5, tone: "gray" }),
+          txt(288, 276, "နှစ် ၂", { fs: 12.5, tone: "gray" }),
+          txt(462, 276, "နှစ် ၃", { fs: 12.5, tone: "gray" }),
+          // Offer A flat line: 12 -> 13 -> 14
+          `<polyline points="116,178 288,170 462,162" fill="none" stroke="${TONE.gray}" stroke-width="3" stroke-dasharray="8 6"/>`,
+          dot(116, 178, 5.5, "gray"),
+          dot(288, 170, 5.5, "gray"),
+          dot(462, 162, 5.5, "gray"),
+          txt(462, 186, "Offer A", { fs: 12.5, tone: "gray" }),
+          // Offer B compounding curve: 9 -> 16 -> 27+
+          `<path d="M116 202 Q210 176 288 140 T462 62 L462 258 L116 258 Z" fill="${TONE.green}" opacity="0.12"/>`,
+          `<path d="M116 202 Q210 176 288 140 T462 62" fill="none" stroke="${TONE.green}" stroke-width="4" stroke-linecap="round"/>`,
+          dot(116, 202, 6, "green"),
+          dot(288, 140, 6, "green"),
+          dot(462, 62, 8, "green"),
+          chip(362, 34, "Offer B · 3x", { a: "middle", tone: "green", fs: 13.5, free: 1 }),
+          txt(188, 86, "Career Capital", { fs: 15, fw: 700, tone: "green" }),
+          txt(188, 110, "Proof of Work", { fs: 12.5, tone: "teal" }),
+          // ABZ plan chips at bottom
+          chip(132, 296, "Plan A", { a: "middle", tone: "green", fs: 12 }),
+          chip(284, 296, "Plan B", { a: "middle", tone: "blue", fs: 12 }),
+          chip(436, 296, "Plan Z", { a: "middle", tone: "orange", fs: 12 }),
+        ],
+
+        // 18: 5,000-Year Money Timeline + Melting Purchasing Power Bars
+        18: () => [
+          // Top 4-stop timeline
+          `<line x1="88" y1="88" x2="480" y2="88" stroke="${TONE.green}" stroke-width="3" opacity="0.5"/>`,
+          dot(88, 88, 8, "gold"),
+          txt(88, 56, "3000 BCE", { fs: 11.5, mono: 1, tone: "gold" }),
+          txt(88, 114, "Ledgers", { fs: 12, tone: "ink" }),
+
+          dot(218, 88, 8, "gold"),
+          txt(218, 56, "600 BCE", { fs: 11.5, mono: 1, tone: "gold", free: 1 }),
+          txt(218, 114, "Coins", { fs: 12, tone: "ink" }),
+
+          dot(348, 88, 8, "orange"),
+          txt(348, 56, "10%", { fs: 12.5, mono: 1, tone: "orange" }),
+          txt(348, 114, "Fractional Reserve", { fs: 11, tone: "orange" }),
+
+          dot(480, 88, 9, "red"),
+          txt(480, 56, "1971", { fs: 13, fw: 800, mono: 1, tone: "red" }),
+          txt(480, 114, "Pure Fiat", { fs: 12, fw: 700, tone: "red" }),
+
+          // Bottom melting purchasing power bars (Year 0 -> Year 5 -> Year 10)
+          `<rect x="64" y="154" width="440" height="162" rx="16" fill="${CARD}" stroke="${RULE}" stroke-width="2"/>`,
+          txt(90, 180, "Inflation", { a: "start", fs: 13.5, fw: 700, tone: "red" }),
+          txt(478, 180, "Prussian Model", { a: "end", fs: 12, muted: 1 }),
+          // Bars
+          `<rect x="116" y="206" width="84" height="74" rx="8" fill="${TONE.green}" opacity="0.8"/>`,
+          txt(158, 298, "Year 0", { fs: 12, mono: 1, tone: "green" }),
+          `<rect x="242" y="228" width="84" height="52" rx="8" fill="${TONE.orange}" opacity="0.8"/>`,
+          txt(284, 298, "Year 5", { fs: 12, mono: 1, tone: "orange" }),
+          `<rect x="368" y="250" width="84" height="30" rx="8" fill="${TONE.red}" opacity="0.85"/>`,
+          txt(410, 298, "Year 10", { fs: 12, mono: 1, tone: "red" }),
+        ],
+
+        // 19: Prisoner's Dilemma 2x2 Payoff Matrix + 3 Layers of Reality
+        19: () => [
+          // Column headers
+          txt(244, 44, "Cooperate", { fs: 14, fw: 700, tone: "green" }),
+          txt(424, 44, "Defect", { fs: 14, fw: 700, tone: "red" }),
+          // Row headers
+          txt(88, 114, "Cooperate", { fs: 13.5, fw: 700, tone: "green" }),
+          txt(88, 224, "Defect", { fs: 13.5, fw: 700, tone: "red" }),
+          // 2x2 cells
+          ring(162, 66, 164, 96, "green", 4),
+          card(162, 66, 164, 96, {
+            tone: "green",
+            tint: 1,
+            label: "(၃, ၃)",
+            sub: "Pareto Optimum",
+            fs: 22,
+            sfs: 12,
+            lt: "green",
+          }),
+          card(342, 66, 164, 96, {
+            tone: "gray",
+            label: "0 · 5",
+            sub: "Defect",
+            mono: 1,
+            fs: 18,
+            sfs: 11.5,
+            lt: "gray",
+            free: 1,
+          }),
+          card(162, 176, 164, 96, {
+            tone: "gray",
+            label: "5 · 0",
+            sub: "Defect",
+            mono: 1,
+            fs: 18,
+            sfs: 11.5,
+            lt: "gray",
+            free: 1,
+          }),
+          card(342, 176, 164, 96, {
+            tone: "red",
+            tint: 1,
+            label: "(၁, ၁)",
+            sub: "Nash Equilibrium",
+            fs: 22,
+            sfs: 12,
+            lt: "red",
+          }),
+          // Bottom 3 Layers of Reality pills
+          chip(118, 294, "Objective", { a: "middle", tone: "blue", fs: 11.5 }),
+          chip(268, 294, "Subjective", { a: "middle", tone: "gold", fs: 11.5 }),
+          chip(438, 294, "Intersubjective", { a: "middle", tone: "violet", fs: 11.5 }),
+        ],
+      };
+      window.GLYPHS = GLYPHS;
+
+      const defs = Object.entries(TONE)
+        .map(
+          ([key, colour]) =>
+            `<marker id="ah-${key}" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="4.6" markerHeight="4.6"` +
+            ` orient="auto-start-reverse"><path d="M1 1.5 10.5 6 1 10.5z" fill="${colour}" stroke="${colour}" stroke-width="1.5" stroke-linejoin="round"/></marker>`,
+        )
+        .join("");
+
+      /* ---------- The frame ---------- */
+
+      const $ = (id) => document.getElementById(id);
+      const MYANMAR = /[က-႟ꧠ-꧿ꩠ-ꩿ]+/g;
+      const withMyanmar = (text) =>
+        esc(text).replace(MYANMAR, (run) => `<span class="mm">${run}</span>`);
+      const accentOf = (lesson) => TONE[PARTS[lesson.part - 1].tone];
+
+      // 19 stops in 5 module groups.
+      const STOP_STEP = 26;
+      const PART_GAP = 22;
+      const stopX = LESSONS.map((lesson, i) => 42 + i * STOP_STEP + (lesson.part - 1) * PART_GAP);
+
+      function renderRoute(current) {
+        const accent = accentOf(current);
+        const inPart = LESSONS.filter((lesson) => lesson.part === current.part);
+        const from = stopX[inPart[0].number - 1];
+        const to = stopX[inPart[inPart.length - 1].number - 1];
+        const out = [
+          `<line x1="${stopX[0]}" y1="22" x2="${n1(stopX[stopX.length - 1])}" y2="22" stroke="#5a6478" stroke-width="2.5" stroke-linecap="round"/>`,
+          `<line x1="${n1(from)}" y1="22" x2="${n1(to)}" y2="22" stroke="${accent}" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>`,
+        ];
+        LESSONS.forEach((lesson, i) => {
+          const x = n1(stopX[i]);
+          if (lesson.number === current.number)
+            out.push(
+              `<circle cx="${x}" cy="22" r="14" fill="none" stroke="${accent}" stroke-width="2.5" opacity="0.5"/>`,
+              `<circle cx="${x}" cy="22" r="8.5" fill="${accent}" data-lesson="${lesson.number}"/>`,
+            );
+          else
+            out.push(
+              `<circle cx="${x}" cy="22" r="5" fill="${lesson.number < current.number ? INK : "#5a6478"}" data-lesson="${lesson.number}"/>`,
+            );
+        });
+        $("route").innerHTML = out.join("");
+      }
+
+      const TITLE_MIN = 30;
+      const REAL_MIN = 14;
+
+      function fitTitle() {
+        const title = $("title");
+        const room = 448 - $("num").parentElement.offsetHeight - $("part").offsetHeight - 24;
+        let size = 62;
+        const tooBig = () =>
+          title.offsetHeight > room ||
+          [...title.children].some((lineElement) => lineElement.offsetWidth > 548);
+        title.style.fontSize = `${size}px`;
+        while (size > TITLE_MIN && tooBig()) {
+          size -= 2;
+          title.style.fontSize = `${size}px`;
+        }
+      }
+
+      function fitReal() {
+        const real = $("real");
+        let size = 19;
+        real.style.fontSize = `${size}px`;
+        while (size > REAL_MIN && real.scrollWidth > real.clientWidth) {
+          size -= 0.5;
+          real.style.fontSize = `${size}px`;
+        }
+      }
+
+      function centerArt() {
+        const art = $("art");
+        const box = art.getBBox();
+        const dx = Math.round(284 - (box.x + box.width / 2));
+        const dy = Math.round(188 - (box.y + box.height / 2));
+        art.setAttribute("transform", `translate(${dx} ${dy})`);
+      }
+
+      let shown = 1;
+      window.setThumb = ({ lesson }) => {
+        const current = LESSONS.find((entry) => entry.number === lesson);
+        if (!current) throw new Error(`no lesson ${lesson}`);
+        shown = lesson;
+        $("thumb").style.setProperty("--accent", accentOf(current));
+        $("num").textContent = String(current.number).padStart(2, "0");
+        $("part").textContent = `Module ${current.part} · ${PARTS[current.part - 1].name}`;
+        $("title").innerHTML = current.lines
+          .map((text) => `<span class="line">${withMyanmar(text)}</span>`)
+          .join("");
+        $("real").innerHTML = withMyanmar(current.real);
+        $("glyph").innerHTML =
+          `<defs>${defs}</defs><g id="art">${[GLYPHS[current.number]()].flat(Infinity).join("")}</g>`;
+        centerArt();
+        renderRoute(current);
+        fitTitle();
+        fitReal();
       };
 
-      const nav = document.getElementById("nav");
-      window.LESSONS.forEach((l, i) => {
-        const btn = document.createElement("button");
-        btn.textContent = String(l.number).padStart(2, "0");
-        btn.onclick = () => renderLesson(i);
-        nav.appendChild(btn);
-      });
+      // Backward-compatible alias
+      window.showLesson = (num) => window.setThumb({ lesson: num });
 
-      let current = 0;
-      window.addEventListener("keydown", (e) => {
-        if (e.key === "ArrowRight") {
-          current = (current + 1) % window.LESSONS.length;
-          renderLesson(current);
-        } else if (e.key === "ArrowLeft") {
-          current = (current - 1 + window.LESSONS.length) % window.LESSONS.length;
-          renderLesson(current);
+      window.cardProblems = () => {
+        const svg = $("glyph");
+        const frame = svg.getBoundingClientRect();
+        const problems = [];
+        const texts = [];
+        for (const node of svg.querySelectorAll(
+          "rect, circle, ellipse, path, line, polyline, polygon, text",
+        )) {
+          if (node.closest("defs")) continue;
+          const b = node.getBoundingClientRect();
+          const x = b.left - frame.left;
+          const y = b.top - frame.top;
+          const name = node.tagName === "text" ? `"${node.textContent}"` : node.tagName;
+          if (x < 14 || y < 14 || x + b.width > 554 || y + b.height > 366)
+            problems.push(
+              `${name} leaves the safe area (${Math.round(x)},${Math.round(y)} ${Math.round(b.width)}×${Math.round(b.height)})`,
+            );
+          if (node.tagName !== "text") continue;
+          const maxw = Number(node.getAttribute("data-maxw"));
+          if (maxw && b.width > maxw)
+            problems.push(`${name} is ${Math.round(b.width)} wide in a ${maxw} space`);
+          const inset = b.height * 0.18;
+          texts.push({ name, l: x, r: x + b.width, t: y + inset, b: y + b.height - inset });
         }
+        texts.forEach((a, i) =>
+          texts.slice(i + 1).forEach((b) => {
+            const w = Math.min(a.r, b.r) - Math.max(a.l, b.l);
+            const h = Math.min(a.b, b.b) - Math.max(a.t, b.t);
+            if (w > 2 && h > 2) problems.push(`${a.name} overlaps ${b.name}`);
+          }),
+        );
+
+        const title = $("title");
+        if (parseFloat(title.style.fontSize) <= TITLE_MIN)
+          problems.push("the title is at its smallest size");
+        for (const lineElement of title.children)
+          if (lineElement.offsetWidth > 548)
+            problems.push(`the title line "${lineElement.textContent}" is wider than the column`);
+        if ($("part").offsetWidth > 548) problems.push("the part line is wider than the column");
+        if ($("part").getBoundingClientRect().top < $("num").getBoundingClientRect().bottom + 12)
+          problems.push("the part and title run into the number");
+        const real = $("real");
+        if (real.scrollWidth > real.clientWidth)
+          problems.push(`the real line "${real.textContent}" does not fit its strip`);
+        return problems;
+      };
+
+      window.cardLabels = () =>
+        [...$("glyph").querySelectorAll("text:not([data-free])")]
+          .map((node) => node.textContent)
+          .filter((text) => /[\p{L}\p{N}]/u.test(text));
+
+      $("route").addEventListener("click", (event) => {
+        const lesson = Number(event.target.getAttribute("data-lesson"));
+        if (lesson) window.setThumb({ lesson });
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowRight" && shown < LESSONS.length)
+          window.setThumb({ lesson: shown + 1 });
+        if (event.key === "ArrowLeft" && shown > 1) window.setThumb({ lesson: shown - 1 });
       });
 
-      renderLesson(0);
-      window.thumbReady = document.fonts.ready;
+      window.setThumb({ lesson: 1 });
+      window.thumbReady = Promise.all(
+        [
+          "800 36px Inter",
+          "700 36px Inter",
+          "600 36px Inter",
+          "500 36px Inter",
+          '700 36px "JetBrains Mono"',
+          '600 36px "JetBrains Mono"',
+          '500 36px "JetBrains Mono"',
+          '700 36px "Noto Sans Myanmar"',
+          '600 36px "Noto Sans Myanmar"',
+        ].map((face) => document.fonts.load(face, "Aa မြန်မာ").catch(() => [])),
+      )
+        .then(() => document.fonts.ready)
+        .then(() => window.setThumb({ lesson: shown }));
     </script>
   </body>
 </html>
