@@ -489,7 +489,7 @@ export async function resolveDependencies(options: ResolveOptions): Promise<Reso
         underOptional,
       });
     }
-    const companion = companionOf(manifest.name);
+    const companion = companionOf(manifest.name, manifest.version);
     if (companion && !edges.has(companion.name)) {
       edges.set(companion.name, {
         name: companion.name,
