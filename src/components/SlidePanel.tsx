@@ -1,7 +1,11 @@
 import { useSlidesContext } from "../contexts/SlidesContext";
 import SlidePreview from "./SlidePreview";
 
-export default function SlidePanel() {
+export default function SlidePanel({
+  positioning = "fixed",
+}: {
+  positioning?: "fixed" | "absolute";
+}) {
   const {
     slides,
     previewState,
@@ -22,7 +26,7 @@ export default function SlidePanel() {
         onClose={closePresentation}
         isOpen={isPresentationVisible}
         verticalIndex={previewState.indexv}
-        positioning="fixed"
+        positioning={positioning}
       />
     </>
   );

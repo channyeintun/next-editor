@@ -103,7 +103,11 @@ function toExcalidrawView(view: WhiteboardView) {
   };
 }
 
-export default function WhiteboardPanel() {
+export default function WhiteboardPanel({
+  positioning = "fixed",
+}: {
+  positioning?: "fixed" | "absolute";
+}) {
   const {
     scene,
     sceneUpdateSource,
@@ -281,13 +285,13 @@ export default function WhiteboardPanel() {
   return (
     <>
       <div
-        className="fixed inset-0 z-90 bg-[#0b0d12]/90 opacity-0 animate-[fade-in_0.2s_ease-out_forwards] motion-reduce:animate-none motion-reduce:opacity-100"
+        className={`${positioning} inset-0 z-90 bg-[#0b0d12]/90 opacity-0 animate-[fade-in_0.2s_ease-out_forwards] motion-reduce:animate-none motion-reduce:opacity-100`}
         onClick={close}
       />
       <div
         role="dialog"
         aria-labelledby="whiteboard-title"
-        className={`fixed z-100 flex flex-col overflow-hidden bg-slate-900 shadow-2xl transition-[inset,border-radius] motion-reduce:transition-none ${
+        className={`${positioning} z-100 flex flex-col overflow-hidden bg-slate-900 shadow-2xl transition-[inset,border-radius] motion-reduce:transition-none ${
           scene.isMaximized
             ? "inset-0 rounded-none"
             : "top-[5%] left-[5%] right-[5%] bottom-[5%] rounded-2xl"
