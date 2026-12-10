@@ -499,8 +499,8 @@
           18,
           "life-mastery-18-history-systems-money",
           5,
-          ["ကျောင်းပညာရေးစနစ်နှင့်", "ငွေကြေးဘဏ်စနစ်၏", "သမိုင်းကို နားလည်ခြင်း"],
-          "PASSIVE CONSUMER → VALUE PRODUCER",
+          ["သမိုင်း၊ အာဏာယန္တရားနှင့်", "ကျောင်း-ငွေကြေးစနစ်၏", "နောက်ကွယ်"],
+          "Power is Alchemy  ·  Transnational Capital  ·  Eudaimonia",
         ],
         [
           19,
@@ -1333,37 +1333,52 @@
           chip(436, 296, "Plan Z", { a: "middle", tone: "orange", fs: 12 }),
         ],
 
-        // 18: 5,000-Year Money Timeline + Melting Purchasing Power Bars
+        // 18: Transnational Capital Timeline + Bank Money Creation ($5M -> $9.5M) + War Societies + 3 Constructs
         18: () => [
-          // Top 4-stop timeline
-          `<line x1="88" y1="88" x2="480" y2="88" stroke="${TONE.green}" stroke-width="3" opacity="0.5"/>`,
-          dot(88, 88, 8, "gold"),
-          txt(88, 56, "3000 BCE", { fs: 11.5, mono: 1, tone: "gold" }),
-          txt(88, 114, "Ledgers", { fs: 12, tone: "ink" }),
+          // Top 4-stop Transnational Capital timeline
+          `<line x1="82" y1="74" x2="486" y2="74" stroke="${TONE.gold}" stroke-width="3" opacity="0.5"/>`,
+          dot(82, 74, 8, "gold"),
+          txt(82, 46, "Venice", { fs: 12, fw: 700, tone: "gold" }),
+          txt(82, 100, "Banking", { fs: 11, muted: 1 }),
 
-          dot(218, 88, 8, "gold"),
-          txt(218, 56, "600 BCE", { fs: 11.5, mono: 1, tone: "gold", free: 1 }),
-          txt(218, 114, "Coins", { fs: 12, tone: "ink" }),
+          dot(216, 74, 8, "blue"),
+          txt(216, 46, "Dutch", { fs: 12, fw: 700, tone: "blue" }),
+          txt(216, 100, "VOC", { fs: 11, mono: 1, tone: "blue" }),
 
-          dot(348, 88, 8, "orange"),
-          txt(348, 56, "10%", { fs: 12.5, mono: 1, tone: "orange" }),
-          txt(348, 114, "Fractional Reserve", { fs: 11, tone: "orange" }),
+          dot(352, 74, 8, "violet"),
+          txt(352, 46, "1694", { fs: 12.5, fw: 800, mono: 1, tone: "violet" }),
+          txt(352, 100, "Bank of England", { fs: 10.5, tone: "violet" }),
 
-          dot(480, 88, 9, "red"),
-          txt(480, 56, "1971", { fs: 13, fw: 800, mono: 1, tone: "red" }),
-          txt(480, 114, "Pure Fiat", { fs: 12, fw: 700, tone: "red" }),
+          dot(486, 74, 9, "red"),
+          txt(486, 46, "1971", { fs: 12.5, fw: 800, mono: 1, tone: "red" }),
+          txt(486, 100, "Petrodollar", { fs: 11, fw: 700, tone: "red" }),
 
-          // Bottom melting purchasing power bars (Year 0 -> Year 5 -> Year 10)
-          `<rect x="64" y="154" width="440" height="162" rx="16" fill="${CARD}" stroke="${RULE}" stroke-width="2"/>`,
-          txt(90, 180, "Inflation", { a: "start", fs: 13.5, fw: 700, tone: "red" }),
-          txt(478, 180, "Prussian Model", { a: "end", fs: 12, muted: 1 }),
-          // Bars
-          `<rect x="116" y="206" width="84" height="74" rx="8" fill="${TONE.green}" opacity="0.8"/>`,
-          txt(158, 298, "Year 0", { fs: 12, mono: 1, tone: "green" }),
-          `<rect x="242" y="228" width="84" height="52" rx="8" fill="${TONE.orange}" opacity="0.8"/>`,
-          txt(284, 298, "Year 5", { fs: 12, mono: 1, tone: "orange" }),
-          `<rect x="368" y="250" width="84" height="30" rx="8" fill="${TONE.red}" opacity="0.85"/>`,
-          txt(410, 298, "Year 10", { fs: 12, mono: 1, tone: "red" }),
+          // Middle-left panel: Bank Money Creation ($5M -> $9.5M)
+          `<rect x="56" y="132" width="218" height="134" rx="16" fill="${CARD}" stroke="${RULE}" stroke-width="2"/>`,
+          txt(165, 156, "Fractional Reserve", { fs: 11.5, fw: 700, tone: "gold" }),
+          card(72, 178, 76, 46, { tone: "blue", label: "$5M", mono: 1, fs: 13.5, lt: "blue" }),
+          arrow(152, 201, 178, 201, { tone: "gold" }),
+          card(182, 178, 76, 46, {
+            tone: "gold",
+            tint: 1,
+            label: "$9.5M",
+            mono: 1,
+            fs: 13.5,
+            lt: "gold",
+          }),
+          txt(165, 246, "Central Banking", { fs: 11, muted: 1 }),
+
+          // Middle-right panel: Compulsory Schooling War Societies
+          `<rect x="294" y="132" width="218" height="134" rx="16" fill="${CARD}" stroke="${RULE}" stroke-width="2"/>`,
+          txt(403, 156, "War Societies", { fs: 11.5, fw: 700, tone: "red" }),
+          chip(348, 176, "Sparta", { a: "middle", tone: "orange", fs: 11 }),
+          chip(456, 176, "Aztecs", { a: "middle", tone: "violet", fs: 11 }),
+          chip(403, 218, "Prussia", { a: "middle", tone: "blue", fs: 11 }),
+
+          // Bottom 3 Invisible Constructs pills
+          chip(112, 290, "Money", { a: "middle", tone: "gold", fs: 12 }),
+          chip(268, 290, "The Individual", { a: "middle", tone: "violet", fs: 12 }),
+          chip(438, 290, "Nation-State", { a: "middle", tone: "blue", fs: 12 }),
         ],
 
         // 19: Prisoner's Dilemma 2x2 Payoff Matrix + 3 Layers of Reality
