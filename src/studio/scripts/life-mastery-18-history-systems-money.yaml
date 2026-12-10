@@ -1,30 +1,35 @@
 # Life, Learning & Career Mastery — Lesson 5.2 (18):
-# Understanding History & Systems — School System & Money/Banking System (Masterclass Edition)
+# How Power Works: Secret History of Schooling, Money, Capital & The World's Bank
+# (Synthesized from Professor Jiang's lectures: Secret History #1 "How Power Works",
+#  Secret History #15 "Capital & the Bronze Age Collapse", Secret History #25
+#  "Capital of Evil", and Game Theory #6 "The World's Bank")
 #
 # Deep concept lesson teaching:
-#   1) Two relatable Myanmar everyday puzzles: (a) Why a straight-A student who obeyed
-#      every school bell for 16 years feels lost without a syllabus, and (b) Why 100 lakhs
-#      sitting "safely" in idle cash for 5–10 years silently loses half or more of its real
-#      purchasing power.
-#   2) Origin & History of the Modern School System: 1763 Prussian Education Model
-#      (Frederick the Great -> 1840s Horace Mann), industrial factory-era design (bells,
-#      age-batching, obedience, standardized exams; John Taylor Gatto & Sir Ken Robinson),
-#      plus crucial nuance (schooling built mass literacy & discipline, NOT evil — the trap
-#      is mistaking schooling for education and waiting for permission forever).
-#   3) Origin & History of Money & Banking: David Graeber's *Debt: The First 5,000 Years*
-#      (credit & ledgers preceded coins, not just simple barter) + Niall Ferguson's
-#      *The Ascent of Money* (commodity coins -> goldsmith receipts & Medici banks ->
-#      1944 Bretton Woods -> 1971 Nixon Shock / Pure Fiat & Central Banks).
-#   4) Whiteboard 1: Fractional Reserve Banking & Credit Creation step-by-step
-#      (Deposit 100 -> Reserve 10 -> Lend 90 -> Money supply expands -> Inflation erodes cash).
-#   5) Concrete Myanmar Purchasing Power & Wealth Math: 100 Lakhs held in idle cash vs.
-#      deployed into Emergency Buffer + High-ROI Skills + Productive Assets over 5–10 years,
-#      plus Assets vs. Liabilities.
-#   6) 3 Failure Modes (Anti-School Cynicism, Cash-Only Fear, Get-Rich-Quick Speculation)
-#      and the Systems-Literate Operating Playbook.
-#   7) Whiteboard 2: Worked 3-Option Burmese Financial & Self-Education Quiz.
-#   8) 3 System Audit Questions, 15-Minute Systems & Personal Finance Audit in `notes.md`,
-#      and smooth bridge to Lesson 19 (Reality vs. Perspective & Game Theory — Finale).
+#   1) Epistemology & Power as Alchemy (Kant: Noumena vs. Phenomena; Past–Present–Future
+#      model testing; Power = turning nothing into everything via 3 invisible constructs:
+#      Money, The Individual, and The Nation-State) + the Global Game Puzzle.
+#   2) Secret History of Compulsory Schooling: Apprenticeship vs. War-Society Schooling
+#      (Sparta, Aztecs, Prussia), psychological separation from parents, Nation-State
+#      imprinting, Colonial Soft Power, and Milgram (Authority) + Asch (Conformity).
+#   3) Whiteboard 1 — How Banks Create Money Out of Nothing ($5M deposit -> 10% reserve
+#      -> $4.5M loan -> $9.5M real total!), Graeber's unpayable debts, merchant gold
+#      receipts, Bank Run & King Default risks, and Central Banking.
+#   4) What Capital Really Is (Universality, Store of Value, Mobility: Grain/Cattle ->
+#      Bronze -> Gold -> USD), Money as Infinite In-Game Credits vs. Real Value (Human
+#      Work & Attention), and the 3 Energy-Extraction Mechanisms (Illusion of Freedom &
+#      Equity, Abstraction of Capital, Engineered Anxiety via Debt, Inequality & Crises).
+#   5) Dual Human Nature (Altruistic vs. Utilitarian), the Capital Curve (Growth ->
+#      Tipping Point -> Empathy Erosion & Quiet Quitting / Collapse), and the 1177 BCE
+#      Bronze Age Collapse & Rebirth (Palace Bureaucracy -> Greek Polis, Alphabet, Homer).
+#   6) Transnational Capital & "The World's Bank": 4 Merchant Oligarchies (Venice ->
+#      Dutch Republic/Calvinism/VOC -> England/1688 Glorious Revolution/1694 Bank of
+#      England -> US/1913 Fed/1944 Bretton Woods/1971 Nixon Shock & Petrodollar),
+#      Contract Law & Offshore Financial Centers co-opting local elites, Empire Curse
+#      (Spain's wealth hubris vs. Over-Financialization), and Olympic Doping Game Reset.
+#   7) Hyper-Individualism vs. Collective Flourishing (Eudaimonia), 3 Traps, and
+#      Whiteboard 2: Worked 3-Option Liberation Quiz.
+#   8) 4 Liberation Principles, 15-Minute Invisible Game & Power Audit in `notes.md`,
+#      and direct bridge to Lesson 19 (Reality vs. Perspective & Game Theory — Finale).
 #
 # Validate with:
 #   bun scripts/studio-director.ts src/studio/scripts/life-mastery-18-history-systems-money.yaml
@@ -33,7 +38,7 @@ schemaVersion: 1
 
 lesson:
   slug: life-mastery-18-history-systems-money
-  title: "Life Mastery 18: ကျောင်းပညာရေးစနစ်နှင့် ငွေကြေးဘဏ်စနစ်၏ သမိုင်းကို နားလည်ခြင်း"
+  title: "Life Mastery 18: သမိုင်း၊ အာဏာယန္တရားနှင့် ကျောင်း-ငွေကြေးစနစ်၏ နောက်ကွယ်"
   locale: my-MM
   workspace:
     lessonType: javascript
@@ -42,41 +47,46 @@ lesson:
     sidebarStartsCollapsed: true
     files:
       notes.md: |
-        # Lesson 18: ကျောင်းပညာရေးစနစ်နှင့် ငွေကြေးဘဏ်စနစ်၏ သမိုင်း
+        # Lesson 18: သမိုင်း၊ အာဏာယန္တရားနှင့် ကျောင်း-ငွေကြေးစနစ်၏ နောက်ကွယ်
 
-        ## 1. ကျောင်းပညာရေးစနစ်၏ မူလသမိုင်း (Prussian Model → Modern Schooling)
-        - ၁၇၆၃ Prussia (Frederick the Great) နှင့် ၁၈၄၀ ကျော် US (Horace Mann) မှ စတင်ခဲ့သော စက်မှုခေတ် ဒီဇိုင်း။
-        - ခေါင်းလောင်းသံ၊ အသက်တူအုပ်စုခွဲခြင်း၊ စည်းကမ်းလိုက်နာမှုနှင့် စံနှုန်းတူ စာမေးပွဲများသည် လူတိုင်း စာတတ်မြောက်ရေး (Mass Literacy) အတွက် အလွန်အောင်မြင်ခဲ့သည်။
-        - အဓိက သတိပြုရန် — ကျောင်းသည် ရန်သူ မဟုတ်ပါ။ သို့သော် Schooling (ကျောင်းတက်ခြင်း) ကို Education (တစ်သက်တာ ပညာရှာခြင်း) ဟု ထင်မှားပြီး Syllabus နှင့် ခွင့်ပြုချက်ကို တစ်သက်လုံး စောင့်နေခြင်းသည် ထောင်ချောက် ဖြစ်သည်။
+        ## 1. အာဏာဆိုတာ Alchemy (ဘာမှမရှိရာက အရာအားလုံး ဖန်တီးခြင်း)
+        - Kant (Noumena vs. Phenomena) — လူသားတွေဟာ ပကတိအရှိတရားကို တိုက်ရိုက် မမြင်နိုင်ဘဲ စိတ်ပုံစံ (Mental Model) နဲ့သာ မြင်ကြတယ်။
+        - Past + Present + Future — ပစ္စုပ္ပန်ကို လေ့လာ၊ အနာဂတ်ကို ခန့်မှန်းစမ်းသပ်၊ ပြီးမှ သမိုင်းနောက်ကွယ်က အမှန်တရားကို ပြန်ဖော်ထုတ်ပါ။
+        - အာဏာက လူတွေ ယုံကြည်အောင် ထည့်သွင်းထားတဲ့ မမြင်ရတဲ့ အယူအဆ ၃ ခု — Money (ငွေကြေး)၊ The Individual (တစ်ဦးချင်းဝါဒ)၊ The Nation-State (နိုင်ငံတော်)။
 
-        ## 2. ငွေကြေးနှင့် ဘဏ်စနစ် နှစ် ၅,၀၀၀ သမိုင်း (Graeber & Ferguson)
-        - Credit & Ledgers (3000 BCE) — ပစ္စည်းချင်း လဲလှယ်ခြင်းထက် အကြွေးစာရင်း IOU များက အရင် ပေါ်ခဲ့သည်။
-        - Coins & Goldsmith Receipts — Lydian ဒင်္ဂါးများမှ ပန်းထိမ်ဘဏ် လက်မှတ်များနှင့် Medici ဘဏ်စနစ်သို့ ပြောင်းလဲခဲ့သည်။
-        - Fractional Reserve Banking — အပ်ငွေ၏ တစ်စိတ်တစ်ပိုင်း (ဥပမာ ၁၀%) ကိုသာ ချန်ထားပြီး ကျန် ၉၀% ကို ပြန်ထုတ်ချေးခြင်းဖြင့် ငွေကြေးပမာဏ (Money Supply) ချဲ့ထွင်သည်။
-        - 1971 Nixon Shock (Pure Fiat Era) — ရွှေစံနှုန်းနှင့် ဖြုတ်ချပြီးနောက် ငွေသားချည်း စုထားပါက ငွေဖောင်းပွမှု (Inflation) ကြောင့် ဝယ်နိုင်အား တိတ်တဆိတ် ကျဆင်းသည်။
+        ## 2. ကျောင်းပညာရေးစနစ်၏ လျှို့ဝှက်သမိုင်း (War Societies & Soft Power)
+        - သမိုင်းတစ်လျှောက် တကယ့်ပညာကို Apprenticeship & Mentorship (လက်တွေ့ လုပ်ရင်း ဆရာနဲ့ သင်ခြင်း) ဖြင့်သာ တတ်မြောက်ခဲ့ကြတယ်။
+        - မဖြစ်မနေ အခမဲ့ ကျောင်းစနစ်ကို စတင်ခဲ့တဲ့ လူ့အဖွဲ့အစည်း ၃ ခု — Sparta, Aztecs, Prussia (အားလုံး စစ်ရေးအခြေပြု War Societies များ)။
+        - Milgram (Authority) နှင့် Asch (Conformity) — အာဏာပိုင်နဲ့ အုပ်စုဖိအားအောက်မှာ လူတွေဟာ ကိုယ်ပိုင်စဉ်းစားဉာဏ်ကို စွန့်လွှတ်တတ်ကြတယ်။
+        - ကိုလိုနီခေတ် Soft Power ပညာရေးစနစ်ဟာ ဒေသခံ ဉာဏ်ထက်မြက်သူတွေကို ဗဟိုအင်ပါယာရဲ့ ဂိမ်းထဲ ဆွဲသွင်းပေးခဲ့တယ်။
 
-        ## 3. စနစ်ကျွမ်းကျင်သူ၏ လက်တွေ့ မဟာဗျူဟာ (4-Step Ladder)
-        1. Earn & Upskill — ဝင်ငွေတိုးစေမည့် High-ROI Skills များကို ကိုယ်တိုင် သင်ယူပါ။
-        2. Emergency Buffer — ရင်းနှီးမြှုပ်နှံမှု မစမီ ၆ လစာ အရေးပေါ်ရန်ပုံငွေ အရင် စုပါ။
-        3. Productive Assets — ငွေပြန်ထုတ်ပေးသော Assets များနှင့် ကိုယ်ပိုင်စွမ်းရည်တွင် စနစ်တကျ ရင်းနှီးမြှုပ်နှံပါ။
-        4. Avoid Traps — ငွေသားချည်း ကြောက်စုခြင်းနှင့် ၁ လ ၂၀% မြတ်မည်ဆိုသော အမြန်ချမ်းသာနည်း Scheme နှစ်ခုလုံးကို ရှောင်ပါ။
+        ## 3. ငွေကြေး၊ ဘဏ်စနစ်နှင့် Capital ၏ စွမ်းအင်ထုတ်ယူပုံ ယန္တရား ၃ ခု
+        - ဘဏ်တွေဟာ အပ်ငွေကို ထုတ်ချေးရုံ မဟုတ် — ချေးငွေစာရင်းကနေ ငွေကို ဘာမှမရှိရာက ဖန်တီးနိုင်တယ် ($5M အပ်ငွေ + $4.5M ချေးငွေ = $9.5M)။
+        - Capital ၏ ဂုဏ်သတ္တိ ၃ ခု — Universality, Store of Value, Mobility (Grain/Cattle → Bronze → Gold → USD)။
+        - ငွေသည် အကန့်အသတ်မရှိ — တကယ့်တန်ဖိုးမှာ လူသားတို့၏ လုပ်အား၊ အာရုံစိုက်မှု (Attention & Focus) ဖြစ်သည်။
+        - လူ့စွမ်းအင် ထုတ်ယူနည်း ၃ ခု — (1) Illusion of Freedom & Equity (2) Abstraction of Capital (3) Engineered Anxiety (Debt, Poverty, Boom-Bust Crises)။
 
-        ## 4. ၁၅ မိနစ် လက်တွေ့ လေ့ကျင့်ခန်း (Systems & Personal Finance Audit)
-        - ကိုယ်အမွေရထားသော ပညာရေးနှင့် ငွေကြေးဆိုင်ရာ Default Script များကို စစ်ဆေးပါ။
-        - လက်ရှိ ဝင်ငွေ၊ အရေးပေါ်ရန်ပုံငွေ၊ Skills နှင့် Assets အချိုးအစားကို ပြန်သုံးသပ်ပါ။
+        ## 4. Dual Nature၊ Bronze Age Collapse နှင့် Transnational Capital
+        - Altruistic Nature (မေတ္တာ/အသိုင်းအဝိုင်း) vs. Utilitarian Nature (အကျိုးအမြတ်/ပြိုင်ဆိုင်မှု) — Capital ဝင်လာရင် တိုးတက်မြန်ပေမဲ့ အစွန်းရောက်ရင် Empathy ပျောက်ပြီး ပြိုလဲတတ်တယ် (1177 BCE Bronze Age Collapse → Greek Polis & Alphabet ပြန်မွေးဖွား)။
+        - Transnational Capital ခေတ် ၄ ခု — Venice → Dutch Republic (Calvinism/VOC) → England (1694 Bank of England + Contract Law + Offshore Financial Centers) → United States (1913 Fed → 1971 Nixon Shock & Petrodollar)။
+        - Over-Financialization ကျိန်စာ — ငွေအလွယ်ရလွန်းရင် အင်ပါယာတွေဟာ Lazy, Insular, Arrogant ဖြစ်ပြီး ကိုယ့်ကိုယ်ကိုယ် ပြန်ဖျက်ဆီးတတ်တယ်။
+
+        ## 5. ၁၅ မိနစ် လက်တွေ့ လေ့ကျင့်ခန်း (Invisible Game & Power Audit)
+        - ကိုယ် အလိုအလျောက် ကစားနေမိတဲ့ Invisible Game တွေနဲ့ အာရုံစိုက်မှု စုပ်ယူနေတဲ့ Anxiety တွေကို စစ်ဆေးပါ။
+        - ငွေကို ဘုရားလို မကိုးကွယ်ဘဲ ကိရိယာအဖြစ် သုံးကာ Eudaimonia (လူသားဘဝ ပြည့်စုံဖွံ့ဖြိုးမှု) ဆီ ဦးတည်ပါ။
       index.html: |
         <!doctype html>
         <html lang="my">
           <head>
             <meta charset="UTF-8" />
             <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-            <title>Life Mastery 18: History & Systems — School & Money</title>
+            <title>Life Mastery 18: How Power Works — Schooling, Money &amp; Capital</title>
             <link rel="stylesheet" href="style.css" />
           </head>
           <body>
             <main class="card">
               <p class="course">Life, Learning &amp; Career Mastery · Lesson 18</p>
-              <h1>ကျောင်းပညာရေးစနစ်နှင့် ငွေကြေးဘဏ်စနစ်၏ သမိုင်း</h1>
+              <h1>သမိုင်း၊ အာဏာယန္တရားနှင့် ကျောင်း-ငွေကြေးစနစ်၏ နောက်ကွယ်</h1>
             </main>
           </body>
         </html>
@@ -116,505 +126,620 @@ lesson:
         }
 
   slides:
-    # Slide 1A: Hook 1 — Straight-A Student Without a Syllabus
-    - id: s1-hook-1
+    # Slide 1A: Kant (Noumena vs. Phenomena), Model Testing & Power as Alchemy
+    - id: s1-kant-alchemy
       contentType: html
-      name: "Hook 1: ၁၆ နှစ်လုံး ဂုဏ်ထူးရ ကျောင်းသားရဲ့ ပဟေဠိ"
-      content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <style>
-            .bg{fill:#0b1120}.title{font:700 46px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .sub{font:500 23px "Noto Sans Myanmar",system-ui,sans-serif;fill:#94a3b8}
-            .h2{font:700 30px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
-            @keyframes ring{0%,100%{transform:rotate(0deg)}20%{transform:rotate(10deg)}40%{transform:rotate(-10deg)}60%{transform:rotate(6deg)}80%{transform:rotate(-6deg)}}
-            @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-            .bell{transform-origin:430px 380px;animation:ring 2.6s ease-in-out infinite}
-            .c1{animation:fadeUp .6s ease-out both}.c2{animation:fadeUp .6s .25s ease-out both}
-            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
-          </style>
-          <rect width="1600" height="900" class="bg"/>
-          <text x="100" y="92" class="tag" fill="#38bdf8">LESSON 18 · HISTORY &amp; SYSTEMS · SCHOOL &amp; MONEY</text>
-          <text x="100" y="156" class="title">နေ့စဉ်ဘဝရဲ့ မမြင်ရတဲ့ ပဟေဠိ နှစ်ခု</text>
-          <g class="c1">
-            <rect x="100" y="220" width="660" height="550" rx="24" fill="#111c34" stroke="#38bdf8" stroke-width="2.5"/>
-            <text x="145" y="282" class="tag" fill="#38bdf8">PUZZLE 1 · THE STRAIGHT-A PARADOX</text>
-            <g class="bell">
-              <circle cx="430" cy="385" r="56" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/>
-              <text x="430" y="396" text-anchor="middle" class="h2" fill="#fde68a">A+ ၁၆ နှစ်</text>
-            </g>
-            <text x="430" y="495" text-anchor="middle" class="h2">ကျောင်းမှာ အမြဲ ထိပ်ဆုံး</text>
-            <text x="430" y="545" text-anchor="middle" class="body">ခေါင်းလောင်းသံတိုင်း လိုက်နာ၊ Syllabus အတိုင်း ကျက်</text>
-            <text x="430" y="585" text-anchor="middle" class="body">စာမေးပွဲတိုင်း ဂုဏ်ထူးနဲ့ အောင်မြင်ခဲ့တယ်</text>
-            <rect x="145" y="630" width="570" height="100" rx="14" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
-            <text x="430" y="672" text-anchor="middle" class="body" fill="#fde68a">ဒါပေမဲ့ အလုပ်ခွင်ထဲ ရောက်တော့ —</text>
-            <text x="430" y="708" text-anchor="middle" class="body" style="font-size:19px" fill="#fca5a5">“Syllabus မရှိဘဲ တန်ဖိုး ဖန်တီးပါ” ဆိုရင် ဘာလို့ လမ်းပျောက်လဲ?</text>
-          </g>
-          <g class="c2">
-            <rect x="840" y="220" width="660" height="550" rx="24" fill="#171936" stroke="#a78bfa" stroke-width="2.5"/>
-            <text x="885" y="282" class="tag" fill="#c084fc">INVISIBLE OPERATING SYSTEMS</text>
-            <rect x="895" y="335" width="550" height="115" rx="16" fill="#1e1b4b" stroke="#38bdf8" stroke-width="2"/>
-            <text x="1170" y="384" text-anchor="middle" class="h2" fill="#7dd3fc">OS 1: ကျောင်းပညာရေးစနစ်</text>
-            <text x="1170" y="424" text-anchor="middle" class="sub">ဘယ်လို သင်ယူရမယ်၊ ဘယ်လို အောင်မြင်ရမယ်</text>
-            <rect x="895" y="485" width="550" height="115" rx="16" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2"/>
-            <text x="1170" y="534" text-anchor="middle" class="h2" fill="#fbbf24">OS 2: ငွေကြေးနှင့် ဘဏ်စနစ်</text>
-            <text x="1170" y="574" text-anchor="middle" class="sub">ငွေကို ဘယ်လို ဖန်တီး၊ စုဆောင်း၊ ဝယ်နိုင်အား ပြောင်း</text>
-            <text x="1170" y="670" text-anchor="middle" class="h2" fill="#e2e8f0">နောက်ကွယ်က စည်းကမ်းကို မသိရင်</text>
-            <text x="1170" y="715" text-anchor="middle" class="body" fill="#c084fc">ဘယ်လောက် ကြိုးစားကြိုးစား စနစ်ရဲ့ နောက်မှာပဲ ကျန်နေမယ်</text>
-          </g>
-        </svg>
-
-    # Slide 1B: Hook 2 — 100 Lakhs Silently Shrinking in Idle Cash
-    - id: s1-hook-2
-      contentType: html
-      name: "Hook 2: ငွေသိန်း ၁၀၀ ရဲ့ တိတ်တဆိတ် ပျောက်ဆုံးမှု"
-      content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <style>
-            .bg{fill:#0b1120}.title{font:700 46px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .h2{font:700 30px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .num{font:800 42px "Noto Sans Myanmar",system-ui,sans-serif}
-            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
-            @keyframes shrink{0%,100%{opacity:.85}50%{opacity:1}}
-            .bar{animation:shrink 2.4s ease-in-out infinite}
-            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
-          </style>
-          <rect width="1600" height="900" class="bg"/>
-          <text x="100" y="92" class="tag" fill="#f59e0b">PUZZLE 2 · THE SILENT MELTING ICE CUBE</text>
-          <text x="100" y="156" class="title">“လုံခြုံအောင်” ငွေသားချည်း စုထားတဲ့ သိန်း ၁၀၀ ဘာဖြစ်သွားသလဲ</text>
-          <rect x="100" y="225" width="430" height="425" rx="22" fill="#0d281f" stroke="#22c55e" stroke-width="2.5"/>
-          <text x="315" y="285" text-anchor="middle" class="tag" fill="#4ade80">YEAR 0 · စတင်စုဆောင်းချိန်</text>
-          <rect x="175" y="325" width="280" height="170" rx="14" fill="#14532d" stroke="#4ade80" stroke-width="2.5"/>
-          <text x="315" y="405" text-anchor="middle" class="num" fill="#86efac">သိန်း ၁၀၀</text>
-          <text x="315" y="455" text-anchor="middle" class="body" fill="#dcfce7">ဝယ်နိုင်အား ၁၀၀%</text>
-          <text x="315" y="560" text-anchor="middle" class="body">ဆိုင်ကယ် ၅ စီး သို့မဟုတ်</text>
-          <text x="315" y="600" text-anchor="middle" class="body">မိသားစု ၂ နှစ်စာ စရိတ်</text>
-          <rect x="585" y="225" width="430" height="425" rx="22" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2.5"/>
-          <text x="800" y="285" text-anchor="middle" class="tag" fill="#fbbf24">YEAR 5 · ငွေသားအတိုင်း ၅ နှစ်</text>
-          <rect x="660" y="395" width="280" height="100" rx="14" fill="#78350f" stroke="#fbbf24" stroke-width="2.5" class="bar"/>
-          <text x="800" y="455" text-anchor="middle" class="num" fill="#fde68a">~သိန်း ၅၀</text>
-          <text x="800" y="365" text-anchor="middle" class="body" style="font-size:18px" fill="#fca5a5">စာရွက် ၁၀၀ ပဲ · တကယ်တန်ဖိုး တစ်ဝက်ကျ</text>
-          <text x="800" y="560" text-anchor="middle" class="body">ဘယ်သူမှ ခိုးမသွားပေမဲ့</text>
-          <text x="800" y="600" text-anchor="middle" class="body" fill="#fde68a">ဝယ်နိုင်အား တစ်ဝက် ပျောက်သွား</text>
-          <rect x="1070" y="225" width="430" height="425" rx="22" fill="#2a1215" stroke="#ef4444" stroke-width="3"/>
-          <text x="1285" y="285" text-anchor="middle" class="tag" fill="#f87171">YEAR 10 · ငွေသားအတိုင်း ၁၀ နှစ်</text>
-          <rect x="1145" y="435" width="280" height="60" rx="12" fill="#7f1d1d" stroke="#f87171" stroke-width="2.5" class="bar"/>
-          <text x="1285" y="476" text-anchor="middle" class="h2" fill="#fecaca">~သိန်း ၂၅ တန်ဖိုး</text>
-          <text x="1285" y="385" text-anchor="middle" class="body" fill="#fca5a5">ငွေဖောင်းပွမှု ၁၅% နှုန်းဆိုရင်</text>
-          <text x="1285" y="560" text-anchor="middle" class="body">ဝယ်နိုင်အား ၇၅% နီးပါး</text>
-          <text x="1285" y="600" text-anchor="middle" class="body" fill="#fca5a5">တိတ်တဆိတ် အရည်ပျော်သွားတယ်</text>
-          <rect x="100" y="700" width="1400" height="125" rx="20" fill="#1e293b" stroke="#475569" stroke-width="2"/>
-          <text x="800" y="752" text-anchor="middle" class="h2" fill="#fbbf24">ငွေစက္ကူအရေအတွက် မလျော့ဘဲ ဘာကြောင့် တန်ဖိုး တစ်ဝက်ကျော် ပျောက်သွားတာလဲ?</text>
-          <text x="800" y="796" text-anchor="middle" class="body">ဒီနေ့ ကျောင်းစနစ်နဲ့ ငွေကြေးဘဏ်စနစ် နှစ်ခုလုံးရဲ့ သမိုင်းနဲ့ ယန္တရားကို အခြေခံကနေ ဖွင့်ကြည့်ကြမယ်</text>
-        </svg>
-
-    # Slide 2A: Origin of the Modern School System (Prussia -> Factory Era)
-    - id: s2-school-origin
-      contentType: html
-      name: "ကျောင်းပညာရေးစနစ်၏ မူလသမိုင်း (Prussian Model)"
-      content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <style>
-            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
-            @keyframes draw{from{stroke-dashoffset:1300}to{stroke-dashoffset:0}}
-            @keyframes pop{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-            .line{stroke-dasharray:1300;animation:draw 1.4s ease-out both}
-            .p1{animation:pop .5s .2s ease-out both}.p2{animation:pop .5s .45s ease-out both}.p3{animation:pop .5s .7s ease-out both}
-            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
-          </style>
-          <rect width="1600" height="900" class="bg"/>
-          <text x="100" y="90" class="tag" fill="#f59e0b">PART 1 · HISTORY OF MODERN SCHOOLING</text>
-          <text x="100" y="152" class="title">ခေါင်းလောင်းသံ၊ အတန်းလိုက်စားပွဲနဲ့ အသက်တူအုပ်စု ဘယ်ကစလဲ</text>
-          <line x1="150" y1="290" x2="1450" y2="290" stroke="#38bdf8" stroke-width="5" class="line"/>
-          <g class="p1">
-            <circle cx="280" cy="290" r="20" fill="#f59e0b"/>
-            <text x="280" y="248" text-anchor="middle" class="tag" fill="#fbbf24">1763 PRUSSIA</text>
-            <rect x="100" y="340" width="420" height="230" rx="18" fill="#111c34" stroke="#f59e0b" stroke-width="2.5"/>
-            <text x="135" y="392" class="h2" fill="#fbbf24">Frederick the Great</text>
-            <text x="135" y="440" class="body">မဖြစ်မနေ ကျောင်းတက်စနစ် စတင်</text>
-            <text x="135" y="480" class="body">ရည်ရွယ်ချက်: စည်းကမ်းရှိ စစ်သားနဲ့</text>
-            <text x="135" y="520" class="body">အမိန့်နာခံတတ်တဲ့ ဝန်ထမ်း မွေးဖို့</text>
-          </g>
-          <g class="p2">
-            <circle cx="800" cy="290" r="20" fill="#38bdf8"/>
-            <text x="800" y="248" text-anchor="middle" class="tag" fill="#38bdf8">1840s US &amp; INDUSTRIAL ERA</text>
-            <rect x="590" y="340" width="420" height="230" rx="18" fill="#111c34" stroke="#38bdf8" stroke-width="2.5"/>
-            <text x="625" y="392" class="h2" fill="#7dd3fc">Horace Mann &amp; Factories</text>
-            <text x="625" y="440" class="body">Prussian ပုံစံကို အမေရိကန် ယူသွင်း</text>
-            <text x="625" y="480" class="body">စက်ရုံခေတ်အတွက် အချိန်တိကျမှု၊</text>
-            <text x="625" y="520" class="body">တူညီတဲ့ စံနှုန်းနဲ့ လူအများကြီး သင်</text>
-          </g>
-          <g class="p3">
-            <circle cx="1320" cy="290" r="20" fill="#a78bfa"/>
-            <text x="1320" y="248" text-anchor="middle" class="tag" fill="#c084fc">FACTORY DESIGN FEATURES</text>
-            <rect x="1080" y="340" width="420" height="230" rx="18" fill="#171936" stroke="#a78bfa" stroke-width="2.5"/>
-            <text x="1115" y="392" class="h2" fill="#c084fc">စက်ရုံပုံစံ ၄ ချက်</text>
-            <text x="1115" y="440" class="body">• ခေါင်းလောင်းသံ (Bells = Shift)</text>
-            <text x="1115" y="480" class="body">• အသက်တူအုပ်စု (Age-Batching)</text>
-            <text x="1115" y="520" class="body">• တစ်ဖြေတည်း စာမေးပွဲ + ခွင့်ပြုချက်</text>
-          </g>
-          <rect x="100" y="630" width="1400" height="175" rx="20" fill="#1e293b" stroke="#475569" stroke-width="2"/>
-          <text x="150" y="688" class="tag" fill="#38bdf8">JOHN TAYLOR GATTO · SIR KEN ROBINSON</text>
-          <text x="150" y="738" class="h2" fill="#f8fafc">“ကျောင်းတွေကို စက်မှုခေတ် စက်ရုံပုံစံအတိုင်း ဒီဇိုင်းဆွဲခဲ့တာ —”</text>
-          <text x="150" y="780" class="body" fill="#cbd5e1">ဒါပေမဲ့ ဒီနေ့ ၂၁ ရာစု AI ခေတ်မှာ အဖြေမသိသေးတဲ့ ပြဿနာတွေကို ကိုယ်တိုင် ဖြေရှင်းနိုင်သူတွေပဲ လိုအပ်နေပြီ</text>
-        </svg>
-
-    # Slide 2B: Schooling vs. Education — Crucial Nuance
-    - id: s2-school-nuance
-      contentType: html
-      name: "Schooling vs. Education — မျှတတဲ့ အမြင်"
+      name: "Kant ၏ အမြင်နှင့် အာဏာဆိုသော Alchemy"
       content: |
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
           <style>
             .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
             .h2{font:700 29px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
-            @keyframes glow{0%,100%{filter:drop-shadow(0 0 0 #22c55e)}50%{filter:drop-shadow(0 0 12px rgba(34,197,94,.4))}}
-            .win{animation:glow 2.6s ease-in-out infinite}
+            .body{font:500 21px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 19px system-ui,sans-serif;letter-spacing:1.4px}
+            @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+            @keyframes glow{0%,100%{stroke-opacity:.75}50%{stroke-opacity:1}}
+            .c1{animation:fadeUp .55s ease-out both}.c2{animation:fadeUp .55s .25s ease-out both}
+            .hi{animation:glow 2.5s ease-in-out infinite}
             @media (prefers-reduced-motion:reduce){*{animation:none!important}}
           </style>
           <rect width="1600" height="900" class="bg"/>
-          <text x="100" y="90" class="tag" fill="#22c55e">NUANCE · SCHOOL IS NOT EVIL — IT IS JUST INCOMPLETE</text>
-          <text x="100" y="152" class="title">ကျောင်းတက်ခြင်း (Schooling) နဲ့ ပညာရှာခြင်း (Education) ကွာခြားချက်</text>
-          <rect x="90" y="225" width="450" height="565" rx="22" fill="#0d281f" stroke="#22c55e" stroke-width="2.5"/>
-          <text x="130" y="286" class="tag" fill="#4ade80">WHAT SCHOOL BUILT WELL</text>
-          <text x="130" y="340" class="h2" fill="#86efac">ကျောင်းရဲ့ တန်ဖိုးအစစ်</text>
-          <text x="130" y="410" class="body">• လူတိုင်း စာရေးစာဖတ် တတ်မြောက်</text>
-          <text x="130" y="450" class="body">  (Mass Literacy ၁၀% မှ ၈၅%+)</text>
-          <text x="130" y="520" class="body">• အခြေခံ သင်္ချာ၊ သိပ္ပံနဲ့ ဘာသာစကား</text>
-          <text x="130" y="590" class="body">• လူမှုပေါင်းသင်းဆက်ဆံရေးနဲ့</text>
-          <text x="130" y="630" class="body">  အခြေခံ စည်းကမ်းလိုက်နာမှု</text>
-          <text x="130" y="720" class="body" fill="#4ade80">ကျောင်းကို မုန်းစရာ မလိုပါ</text>
-          <rect x="575" y="225" width="450" height="565" rx="22" fill="#2a1215" stroke="#ef4444" stroke-width="2.5"/>
-          <text x="615" y="286" class="tag" fill="#f87171">THE PERMISSION TRAP</text>
-          <text x="615" y="340" class="h2" fill="#fca5a5">ကျောင်းစနစ်ရဲ့ မျက်ကွယ်</text>
-          <text x="615" y="410" class="body">• Syllabus မရှိရင် ဘာသင်ရမှန်းမသိ</text>
-          <text x="615" y="480" class="body">• အမှားကို ကြောက်ပြီး စွန့်စားမှု မလုပ်</text>
-          <text x="615" y="550" class="body">• ငွေကြေးပညာ၊ ညှိနှိုင်းရေးနဲ့</text>
-          <text x="615" y="590" class="body">  ကိုယ်တိုင် တန်ဖိုးဖန်တီးမှု မပါ</text>
-          <text x="615" y="680" class="body" fill="#fca5a5">ဘွဲ့ရရင် ပညာပြီးပြီ ထင်တာက</text>
-          <text x="615" y="720" class="body" fill="#fca5a5">အကြီးမားဆုံး ထောင်ချောက်ပါ</text>
-          <g class="win">
-            <rect x="1060" y="225" width="450" height="565" rx="22" fill="#111c34" stroke="#38bdf8" stroke-width="3"/>
-            <text x="1100" y="286" class="tag" fill="#38bdf8">SELF-DIRECTED UPGRADE</text>
-            <text x="1100" y="340" class="h2" fill="#7dd3fc">ကျွမ်းကျင်သူရဲ့ နည်းလမ်း</text>
-            <text x="1100" y="410" class="body">၁။ ကျောင်းပညာနဲ့ ဘွဲ့ကို</text>
-            <text x="1100" y="450" class="body">   အခြေခံ Foundation အဖြစ် ယူပါ</text>
-            <text x="1100" y="525" class="body">၂။ ကိုယ်ပိုင် Syllabus ဆွဲပြီး</text>
-            <text x="1100" y="565" class="body">   တစ်သက်တာ ကိုယ်တိုင် သင်ယူပါ</text>
-            <text x="1100" y="640" class="body">၃။ ခွင့်ပြုချက် မစောင့်ဘဲ</text>
-            <text x="1100" y="680" class="body" fill="#7dd3fc">   လက်တွေ့ ပြဿနာ ဖြေရှင်းပါ</text>
+          <text x="100" y="90" class="tag" fill="#38bdf8">LESSON 18 · SECRET HISTORY &amp; HOW POWER WORKS</text>
+          <text x="100" y="152" class="title">ဘာတွေးရမလဲ မဟုတ် — ဘယ်လို တွေးရမလဲ နဲ့ အာဏာ၏ Alchemy</text>
+          <g class="c1">
+            <rect x="100" y="215" width="665" height="445" rx="22" fill="#111c34" stroke="#38bdf8" stroke-width="2.5"/>
+            <text x="145" y="274" class="tag" fill="#38bdf8">IMMANUEL KANT · HOW WE SEE REALITY</text>
+            <rect x="145" y="310" width="575" height="105" rx="14" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+            <text x="175" y="354" class="h2" fill="#94a3b8">Noumena (ပကတိ အရှိတရား)</text>
+            <text x="175" y="394" class="body">အာရုံခံအင်္ဂါတွေ မပါဘဲ တိုက်ရိုက် မသိနိုင်တဲ့ အရာ</text>
+            <rect x="145" y="440" width="575" height="105" rx="14" fill="#172554" stroke="#38bdf8" stroke-width="2"/>
+            <text x="175" y="484" class="h2" fill="#7dd3fc">Phenomena (စိတ်က ပုံဖော်မြင်ရတဲ့ ကမ္ဘာ)</text>
+            <text x="175" y="524" class="body">ကျွန်တော်တို့ရဲ့ Mental Model နဲ့ စိတ်ကူးပုံဖော်မှု</text>
+            <text x="145" y="608" class="body" fill="#fde68a">Present ကို လေ့လာ → Future ကို ခန့်မှန်းစမ်းသပ် → Past ကို ဖော်ထုတ်</text>
+          </g>
+          <g class="c2">
+            <rect x="835" y="215" width="665" height="445" rx="22" fill="#2b1b0e" stroke="#f59e0b" stroke-width="3" class="hi"/>
+            <text x="880" y="274" class="tag" fill="#fbbf24">CORE DEFINITION · POWER IS ALCHEMY</text>
+            <text x="880" y="336" class="h2" fill="#fde68a">အာဏာဆိုတာ ခဲကို ရွှေပြောင်းတဲ့ Alchemy</text>
+            <text x="880" y="395" class="body">• ဘာမှမရှိတဲ့ အရာ (Nothing) ကို</text>
+            <text x="880" y="435" class="body" fill="#fbbf24">  အရာအားလုံး (Everything) ဖြစ်အောင် ယုံကြည်စေခြင်း</text>
+            <text x="880" y="505" class="body">• သမိုင်းစာအုပ်ထဲ သင်ခဲ့ရတဲ့ ဇာတ်လမ်းအများစုဟာ</text>
+            <text x="880" y="545" class="body">  အာဏာရှိသူတွေ တည်ဆောက်ထားတဲ့ ပုံပြင်တွေ ဖြစ်နေတတ်</text>
+            <text x="880" y="615" class="body" fill="#4ade80">ဒီယန္တရားကို မြင်လာမှ ကိုယ်ပိုင်လွတ်လပ်မှု စတင်ပါတယ်</text>
+          </g>
+          <rect x="100" y="705" width="1400" height="115" rx="18" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+          <text x="800" y="754" text-anchor="middle" class="h2" fill="#38bdf8">AI Model ကို လက်တွေ့နဲ့ စမ်းသပ်သလို ကိုယ့်ကမ္ဘာ့အမြင်ကိုလည်း သမိုင်းနဲ့ စမ်းသပ်ပါ</text>
+          <text x="800" y="796" text-anchor="middle" class="body">ဒီသင်ခန်းစာက ဘာတွေးရမလဲ မသင်ပါဘူး — စနစ်တွေကို ဘယ်လို ခွဲခြမ်းစိတ်ဖြာရမလဲ သင်ပေးမှာပါ</text>
+        </svg>
+
+    # Slide 1B: The 3 Invisible Constructs & The Global Game Puzzle
+    - id: s1-three-constructs
+      contentType: html
+      name: "မမြင်ရတဲ့ အယူအဆ ၃ ခုနှင့် ကမ္ဘာ့ဂိမ်း ပဟေဠိ"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 29px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 21px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 19px system-ui,sans-serif;letter-spacing:1.4px}
+            @keyframes pop{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+            .p1{animation:pop .5s ease-out both}.p2{animation:pop .5s .2s ease-out both}.p3{animation:pop .5s .4s ease-out both}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="90" class="tag" fill="#a78bfa">3 INVISIBLE CONSTRUCTS · BEYOND RAW HUMAN EXPERIENCE</text>
+          <text x="100" y="152" class="title">လူသားတွေ နေ့စဉ် မလွတ်နိုင်ဘဲ ယုံကြည်နေတဲ့ အယူအဆ ၃ ခု</text>
+          <g class="p1">
+            <rect x="90" y="215" width="445" height="360" rx="22" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2.5"/>
+            <text x="130" y="274" class="tag" fill="#fbbf24">CONSTRUCT 1 · MONEY</text>
+            <text x="130" y="330" class="h2" fill="#fde68a">ငွေကြေး (Money)</text>
+            <text x="130" y="395" class="body">ဘဏ်တွေ အကန့်အသတ်မရှိ</text>
+            <text x="130" y="435" class="body">ဖန်တီးနိုင်တဲ့ ကိန်းဂဏန်းကို</text>
+            <text x="130" y="475" class="body" fill="#fbbf24">ရှားပါးအဖိုးတန်တယ်လို့ ယုံပြီး</text>
+            <text x="130" y="515" class="body">တစ်သက်လုံး အလုပ်ကြိုးစား</text>
+          </g>
+          <g class="p2">
+            <rect x="577" y="215" width="445" height="360" rx="22" fill="#171936" stroke="#a78bfa" stroke-width="2.5"/>
+            <text x="617" y="274" class="tag" fill="#c084fc">CONSTRUCT 2 · THE INDIVIDUAL</text>
+            <text x="617" y="330" class="h2" fill="#ddd6fe">တစ်ဦးချင်းဝါဒ (Individual)</text>
+            <text x="617" y="395" class="body">မိသားစုနဲ့ အသိုင်းအဝိုင်းကနေ</text>
+            <text x="617" y="435" class="body">ခွဲထုတ်ပြီး ပြဿနာအားလုံးဟာ</text>
+            <text x="617" y="475" class="body" fill="#c084fc">ကိုယ့်တစ်ဦးတည်း တာဝန်လို့</text>
+            <text x="617" y="515" class="body">မြင်စေတဲ့ ခေတ်သစ်အတွေး</text>
+          </g>
+          <g class="p3">
+            <rect x="1065" y="215" width="445" height="360" rx="22" fill="#111c34" stroke="#38bdf8" stroke-width="2.5"/>
+            <text x="1105" y="274" class="tag" fill="#38bdf8">CONSTRUCT 3 · NATION-STATE</text>
+            <text x="1105" y="330" class="h2" fill="#7dd3fc">နိုင်ငံတော် (Nation-State)</text>
+            <text x="1105" y="395" class="body">တစ်ခါမှ မမြင်ဖူးတဲ့ သန်းချီလူကို</text>
+            <text x="1105" y="435" class="body">တစ်သွေးတည်းလို့ ယုံစေပြီး</text>
+            <text x="1105" y="475" class="body" fill="#7dd3fc">အမိန့်နာခံ စွန့်လွှတ်စေတဲ့</text>
+            <text x="1105" y="515" class="body">ကျောင်းသမိုင်း မှတ်ဉာဏ်</text>
+          </g>
+          <rect x="90" y="620" width="1420" height="205" rx="22" fill="#1e293b" stroke="#ef4444" stroke-width="2.5"/>
+          <text x="140" y="678" class="tag" fill="#f87171">THE GLOBAL GAME PUZZLE · WHO DESIGNED THE RULES?</text>
+          <text x="140" y="730" class="h2" fill="#f8fafc">ဖွံ့ဖြိုးဆဲနိုင်ငံက အတော်ဆုံး လူငယ်တွေ ဘာကြောင့် သူများဂိမ်းထဲပဲ ပြေးဝင်နေကြတာလဲ?</text>
+          <text x="140" y="782" class="body">အင်္ဂလိပ်စာ + အမေရိကန်ဒေါ်လာ + အနောက်နိုင်ငံ ပြောင်းရွှေ့ရေး — ဒီကစားပွဲကြီးကို ဘယ်သူက ဘယ်သမိုင်းမှာ ဆောက်ခဲ့တာလဲ</text>
+        </svg>
+
+    # Slide 2A: Apprenticeship vs. War-Society Compulsory Schooling
+    - id: s2-war-schools
+      contentType: html
+      name: "ကျောင်းပညာရေးစနစ်၏ မူလသမိုင်း — War Societies ၃ ခု"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 19px system-ui,sans-serif;letter-spacing:1.4px}
+            @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+            .a1{animation:fadeUp .5s ease-out both}.a2{animation:fadeUp .5s .25s ease-out both}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="90" class="tag" fill="#f59e0b">PART 1 · SECRET HISTORY OF COMPULSORY SCHOOLING</text>
+          <text x="100" y="152" class="title">သမိုင်းတစ်လျှောက် ပညာသင်နည်း vs. မဖြစ်မနေ ကျောင်းစနစ်</text>
+          <g class="a1">
+            <rect x="90" y="215" width="560" height="445" rx="22" fill="#0d281f" stroke="#22c55e" stroke-width="2.5"/>
+            <text x="130" y="274" class="tag" fill="#4ade80">HOW HUMANS ACTUALLY LEARNED</text>
+            <text x="130" y="330" class="h2" fill="#86efac">Apprenticeship &amp; Mentorship</text>
+            <text x="130" y="395" class="body">• ဆေးရုံမှာ ဆရာနဲ့ ၁၀ နှစ် လက်တွေ့လုပ်သူ vs.</text>
+            <text x="130" y="432" class="body">  စာသင်ခန်းထဲ စာမေးပွဲဖြေသူ — ဘယ်သူ ပိုကျွမ်းလဲ?</text>
+            <text x="130" y="500" class="body">• လူသားတိုင်းဟာ ဆရာကောင်းနဲ့ စိတ်အားထက်သန်မှု</text>
+            <text x="130" y="537" class="body">  ရှိရင် ဘယ်ပညာမဆို တတ်မြောက်နိုင်စွမ်း ရှိတယ်</text>
+            <text x="130" y="610" class="body" fill="#4ade80">ကျောင်းစနစ်ကမှ “တော်သူ vs ညံ့သူ” တံဆိပ်ကပ်ခွဲတာ</text>
+          </g>
+          <g class="a2">
+            <rect x="690" y="215" width="820" height="445" rx="22" fill="#2a1215" stroke="#ef4444" stroke-width="2.5"/>
+            <text x="730" y="274" class="tag" fill="#f87171">3 SOCIETIES THAT INVENTED FREE COMPULSORY SCHOOLING</text>
+            <text x="730" y="330" class="h2" fill="#fca5a5">သုံးခုလုံး၏ တူညီချက် = စစ်ရေးလူ့အဖွဲ့အစည်း (WAR)</text>
+            <rect x="730" y="365" width="235" height="175" rx="14" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+            <text x="847" y="408" text-anchor="middle" class="h2" fill="#fbbf24">၁။ Sparta</text>
+            <text x="847" y="452" text-anchor="middle" class="body">အသက် ၅-၆ နှစ်</text>
+            <text x="847" y="486" text-anchor="middle" class="body">မိဘနဲ့ ခွဲထုတ်ပြီး</text>
+            <text x="847" y="520" text-anchor="middle" class="body">စစ်သား မွေးထုတ်</text>
+            <rect x="983" y="365" width="235" height="175" rx="14" fill="#1e293b" stroke="#a78bfa" stroke-width="2"/>
+            <text x="1100" y="408" text-anchor="middle" class="h2" fill="#c084fc">၂။ Aztecs</text>
+            <text x="1100" y="452" text-anchor="middle" class="body">ဗဟိုအမေရိက</text>
+            <text x="1100" y="486" text-anchor="middle" class="body">စစ်အင်ပါယာကြီး</text>
+            <text x="1100" y="520" text-anchor="middle" class="body">အခမဲ့ မဖြစ်မနေသင်</text>
+            <rect x="1236" y="365" width="235" height="175" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+            <text x="1353" y="408" text-anchor="middle" class="h2" fill="#7dd3fc">၃။ Prussia</text>
+            <text x="1353" y="452" text-anchor="middle" class="body">ဥရောပ စစ်အင်အား</text>
+            <text x="1353" y="486" text-anchor="middle" class="body">ဒီနေ့ တစ်ကမ္ဘာလုံး</text>
+            <text x="1353" y="520" text-anchor="middle" class="body">ကူးယူသုံးတဲ့ ပုံစံ</text>
+            <text x="730" y="612" class="body" fill="#fde68a">မိဘရင်ခွင်က ခွဲထုတ် → မလုံခြုံမှု → ဆရာနဲ့ နိုင်ငံတော်ကို အမိန့်နာခံ</text>
+          </g>
+          <rect x="90" y="700" width="1420" height="120" rx="18" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+          <text x="800" y="752" text-anchor="middle" class="h2" fill="#fbbf24">မိဘအနားမှာ လုံခြုံနေတဲ့ ကလေးဟာ မေးခွန်းထုတ်ရဲတယ် — ခွဲထုတ်လိုက်မှ အာဏာကို မှီခိုလာတယ်</text>
+          <text x="800" y="794" text-anchor="middle" class="body">ဘာသာစကား၊ သမိုင်းနဲ့ ပထဝီဝင်ကတစ်ဆင့် နိုင်ငံတော် (Nation-State) အပေါ် နာခံမှုကို တည်ဆောက်ပေးတယ်</text>
+        </svg>
+
+    # Slide 2B: Soft Power Schooling + Milgram & Asch Obedience Psychology
+    - id: s2-soft-power-conformity
+      contentType: html
+      name: "Soft Power ပညာရေးနှင့် Milgram-Asch နာခံမှု စိတ်ပညာ"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 19px system-ui,sans-serif;letter-spacing:1.4px}
+            @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+            .c1{animation:fadeUp .5s ease-out both}.c2{animation:fadeUp .5s .2s ease-out both}.c3{animation:fadeUp .5s .4s ease-out both}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="90" class="tag" fill="#38bdf8">WHY SMART PEOPLE OBEY SYSTEMS WITHOUT QUESTIONING</text>
+          <text x="100" y="152" class="title">ကိုလိုနီ Soft Power ပညာရေးနှင့် လူ့စိတ်ပညာ စမ်းသပ်ချက် ၂ ခု</text>
+          <g class="c1">
+            <rect x="90" y="215" width="445" height="470" rx="22" fill="#111c34" stroke="#38bdf8" stroke-width="2.5"/>
+            <text x="130" y="274" class="tag" fill="#38bdf8">SOFT POWER &amp; MOBILITY</text>
+            <text x="130" y="330" class="h2" fill="#7dd3fc">ဗြိတိသျှ Soft Power ကျောင်းများ</text>
+            <text x="130" y="395" class="body">• ကိုလိုနီကျောင်းတွေမှာ အင်္ဂလိပ်စာ၊</text>
+            <text x="130" y="432" class="body">  စာပေနဲ့ သမိုင်း သင်ပေးရင်း</text>
+            <text x="130" y="469" class="body">  အင်ပါယာယဉ်ကျေးမှု သာလွန်တယ်</text>
+            <text x="130" y="506" class="body">  ဆိုတဲ့ အမြင်ကို ထည့်သွင်းခဲ့</text>
+            <text x="130" y="575" class="body" fill="#fde68a">• Oxford/Cambridge ပညာသင်ဆုနဲ့</text>
+            <text x="130" y="612" class="body" fill="#fde68a">  ဒေသခံ ဉာဏ်ထက်သူတွေကို</text>
+            <text x="130" y="649" class="body" fill="#fde68a">  ဗဟိုစနစ်ထဲ ဆွဲသွင်းနိုင်ခဲ့တယ်</text>
+          </g>
+          <g class="c2">
+            <rect x="577" y="215" width="445" height="470" rx="22" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2.5"/>
+            <text x="617" y="274" class="tag" fill="#fbbf24">STANLEY MILGRAM · AUTHORITY</text>
+            <text x="617" y="330" class="h2" fill="#fde68a">အာဏာပိုင် နာခံမှု စမ်းသပ်ချက်</text>
+            <text x="617" y="395" class="body">• Yale တက္ကသိုလ်မှာ Lab Coat ဝတ်</text>
+            <text x="617" y="432" class="body">  အာဏာပိုင်က ညွှန်ကြားလိုက်ရင်</text>
+            <text x="617" y="469" class="body">  သာမန်လူတွေက တစ်ဖက်လူကို</text>
+            <text x="617" y="506" class="body">  လျှပ်စစ်ရှော့ခ် တိုက်ရဲသွားကြတယ်</text>
+            <text x="617" y="575" class="body" fill="#fca5a5">• အကြောင်းရင်း: “ငါ လုပ်တာ မဟုတ်၊</text>
+            <text x="617" y="612" class="body" fill="#fca5a5">  အထက်အမိန့်/စနစ်အရ လုပ်တာ”</text>
+            <text x="617" y="649" class="body" fill="#fca5a5">  လို့ ကိုယ်ပိုင်တာဝန် လွှဲချလိုက်လို့</text>
+          </g>
+          <g class="c3">
+            <rect x="1065" y="215" width="445" height="470" rx="22" fill="#171936" stroke="#a78bfa" stroke-width="2.5"/>
+            <text x="1105" y="274" class="tag" fill="#c084fc">SOLOMON ASCH · CONFORMITY</text>
+            <text x="1105" y="330" class="h2" fill="#ddd6fe">အုပ်စုနောက်လိုက်မှု စမ်းသပ်ချက်</text>
+            <text x="1105" y="395" class="body">• အခန်းထဲက ၁၀ ယောက်လုံးက</text>
+            <text x="1105" y="432" class="body">  မျဉ်းဖြောင့်တစ်ကြောင်းကို “စက်ဝိုင်း”</text>
+            <text x="1105" y="469" class="body">  လို့ ဝိုင်းဖြေတဲ့အခါ ၁၁ ယောက်မြောက်</text>
+            <text x="1105" y="506" class="body">  လူလည်း ကိုယ့်မျက်စိကို မယုံတော့ဘူး</text>
+            <text x="1105" y="575" class="body" fill="#c084fc">• Authority + Group Conformity</text>
+            <text x="1105" y="612" class="body" fill="#c084fc">  နှစ်ခုပေါင်းလိုက်ရင် လူတွေဟာ</text>
+            <text x="1105" y="649" class="body" fill="#c084fc">  မေးခွန်းမထုတ်ဘဲ စနစ်နောက်လိုက်</text>
+          </g>
+          <rect x="90" y="720" width="1420" height="100" rx="18" fill="#0d281f" stroke="#22c55e" stroke-width="2"/>
+          <text x="800" y="780" text-anchor="middle" class="h2" fill="#4ade80">တကယ့် ပညာရေး vs. Brainwashing — မေးခွန်းထုတ်ခွင့်နဲ့ ငြင်းပယ်ခွင့် ရှိမရှိက အဆုံးအဖြတ်ပါ</text>
+        </svg>
+
+    # Slide 4A: What Capital Really Is (3 Properties) + Money vs. Real Value
+    - id: s4-what-is-capital
+      contentType: html
+      name: "Capital ၏ ဂုဏ်သတ္တိ ၃ ခုနှင့် ငွေ vs. တကယ့်တန်ဖိုး"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 19px system-ui,sans-serif;letter-spacing:1.4px}
+            @keyframes flow{0%{offset-distance:0%;opacity:0}10%{opacity:1}90%{opacity:1}100%{offset-distance:100%;opacity:0}}
+            .dot{opacity:0;offset-path:path('M 140 500 L 1460 500');animation:flow 4s linear infinite}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="90" class="tag" fill="#f59e0b">PART 3 · WHAT IS CAPITAL REALLY?</text>
+          <text x="100" y="152" class="title">Capital ဖြစ်လာဖို့ လိုအပ်တဲ့ ဂုဏ်သတ္တိ ၃ ခုနဲ့ တကယ့်တန်ဖိုး</text>
+          <rect x="90" y="210" width="445" height="230" rx="20" fill="#111c34" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="130" y="264" class="tag" fill="#38bdf8">1 · UNIVERSALITY</text>
+          <text x="130" y="314" class="h2" fill="#7dd3fc">လူတိုင်း လက်ခံလိုချင်မှု</text>
+          <text x="130" y="366" class="body">ကမ္ဘာအနှံ့က လူတိုင်း တန်ဖိုးရှိတယ်</text>
+          <text x="130" y="404" class="body">လို့ ယုံကြည်လက်ခံနိုင်ရမယ်</text>
+          <rect x="577" y="210" width="445" height="230" rx="20" fill="#171936" stroke="#a78bfa" stroke-width="2.5"/>
+          <text x="617" y="264" class="tag" fill="#c084fc">2 · STORE OF VALUE</text>
+          <text x="617" y="314" class="h2" fill="#ddd6fe">တန်ဖိုး သိုလှောင်နိုင်မှု</text>
+          <text x="617" y="366" class="body">ဆန်စပါးလို ပုပ်သိုးမသွားဘဲ</text>
+          <text x="617" y="404" class="body">အချိန်ကြာ တန်ဖိုးထိန်းနိုင်ရမယ်</text>
+          <rect x="1065" y="210" width="445" height="230" rx="20" fill="#0d281f" stroke="#22c55e" stroke-width="2.5"/>
+          <text x="1105" y="264" class="tag" fill="#4ade80">3 · MOBILITY</text>
+          <text x="1105" y="314" class="h2" fill="#86efac">ရွှေ့ပြောင်းရ လွယ်ကူမှု</text>
+          <text x="1105" y="366" class="body">နွားနဲ့ စပါးလို သယ်ရမခက်ဘဲ</text>
+          <text x="1105" y="404" class="body">နေရာတိုင်း စရိတ်နည်းနည်းနဲ့ ရွှေ့နိုင်</text>
+          <line x1="140" y1="500" x2="1460" y2="500" stroke="#38bdf8" stroke-width="4" stroke-dasharray="10 8"/>
+          <circle r="10" fill="#fbbf24" class="dot"/>
+          <rect x="100" y="530" width="300" height="105" rx="14" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+          <text x="250" y="574" text-anchor="middle" class="h2" fill="#94a3b8">Grain &amp; Cattle</text>
+          <text x="250" y="612" text-anchor="middle" class="body">သိမ်းရ/သယ်ရ ခက်</text>
+          <rect x="460" y="530" width="300" height="105" rx="14" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2.5"/>
+          <text x="610" y="574" text-anchor="middle" class="h2" fill="#fbbf24">Bronze (ကြေးညို)</text>
+          <text x="610" y="612" text-anchor="middle" class="body">ပထမဆုံး ကမ္ဘာ့ Capital</text>
+          <rect x="820" y="530" width="300" height="105" rx="14" fill="#2b1b0e" stroke="#eab308" stroke-width="2.5"/>
+          <text x="970" y="574" text-anchor="middle" class="h2" fill="#fde047">Gold (ရွှေ)</text>
+          <text x="970" y="612" text-anchor="middle" class="body">ရှားပါး + တာရှည်ခံ</text>
+          <rect x="1180" y="530" width="320" height="105" rx="14" fill="#111c34" stroke="#38bdf8" stroke-width="3"/>
+          <text x="1340" y="574" text-anchor="middle" class="h2" fill="#38bdf8">US Dollar (USD)</text>
+          <text x="1340" y="612" text-anchor="middle" class="body">ခေတ်သစ် Global Capital</text>
+          <rect x="90" y="675" width="1420" height="150" rx="20" fill="#2a1215" stroke="#ef4444" stroke-width="2.5"/>
+          <text x="140" y="730" class="tag" fill="#f87171">THE DEEP INSIGHT · LIKE IN-GAME CREDITS IN WORLD OF WARCRAFT</text>
+          <text x="140" y="778" class="h2" fill="#fde68a">ငွေက အကန့်အသတ်မရှိ — တကယ့်တန်ဖိုးက ကျွန်တော်တို့ရဲ့ လုပ်အား၊ အာရုံစိုက်မှုနဲ့ စွမ်းအင်ပါ</text>
+          <text x="140" y="810" class="body" fill="#cbd5e1">Capital ဆိုတာ ငွေစုဖို့ သက်သက်မဟုတ်ဘဲ လူသားတွေရဲ့ Attention နဲ့ Energy ကို စုစည်းထုတ်ယူတဲ့ ယန္တရားပါ</text>
+        </svg>
+
+    # Slide 4B: 3 Energy-Extraction Mechanisms of Capital
+    - id: s4-three-extraction
+      contentType: html
+      name: "Capital ၏ လူ့စွမ်းအင် ထုတ်ယူပုံ ယန္တရား ၃ ခု"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 19px system-ui,sans-serif;letter-spacing:1.4px}
+            @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+            .m1{animation:fadeUp .5s ease-out both}.m2{animation:fadeUp .5s .2s ease-out both}.m3{animation:fadeUp .5s .4s ease-out both}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="90" class="tag" fill="#ef4444">HOW CAPITAL EXTRACTS MAXIMUM HUMAN ATTENTION &amp; ENERGY</text>
+          <text x="100" y="152" class="title">လူသားတွေ အစွမ်းကုန် အလုပ်လုပ်နေအောင် ဖန်တီးထားတဲ့ ယန္တရား ၃ ခု</text>
+          <g class="m1">
+            <rect x="90" y="215" width="445" height="585" rx="22" fill="#111c34" stroke="#38bdf8" stroke-width="2.5"/>
+            <text x="130" y="274" class="tag" fill="#38bdf8">MECHANISM 1</text>
+            <text x="130" y="330" class="h2" fill="#7dd3fc">လွတ်လပ်မှုနဲ့ Equity ပုံရိပ်</text>
+            <text x="130" y="395" class="body">• ကျွန်စနစ်ထဲမှာ လူတွေက</text>
+            <text x="130" y="432" class="body">  မတတ်သာလို့ပဲ လုပ်ကြတယ်</text>
+            <text x="130" y="495" class="body">• “ကိုယ့်ဘဝ ကိုယ်ပိုင်တယ်”</text>
+            <text x="130" y="532" class="body">  “ရှယ်ယာ/ရွေးချယ်ခွင့် ရှိတယ်”</text>
+            <text x="130" y="569" class="body">  ဆိုတဲ့ ခံစားချက် ပေးလိုက်ရင်</text>
+            <rect x="130" y="625" width="365" height="130" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+            <text x="155" y="672" class="body" fill="#7dd3fc">ကိုယ့်ဘာသာ အာရုံစူးစိုက်ပြီး</text>
+            <text x="155" y="712" class="body" fill="#7dd3fc">အဆများစွာ ပိုအလုပ်ကြိုးစား</text>
+          </g>
+          <g class="m2">
+            <rect x="577" y="215" width="445" height="585" rx="22" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2.5"/>
+            <text x="617" y="274" class="tag" fill="#fbbf24">MECHANISM 2</text>
+            <text x="617" y="330" class="h2" fill="#fde68a">Capital ကို ပိုမို Abstract ပြုခြင်း</text>
+            <text x="617" y="395" class="body">• ဆန်စပါး (Grain) ဆိုရင်</text>
+            <text x="617" y="432" class="body">  မိသားစု စားလောက်ရင် ရပ်ပြီ</text>
+            <text x="617" y="495" class="body">• ရွှေ (Gold) ဆို အကန့်အသတ်ရှိ</text>
+            <text x="617" y="532" class="body">• Abstract Money ကျတော့</text>
+            <text x="617" y="569" class="body">  ဘယ်တော့မှ ပြည့်ဝတယ် မရှိ</text>
+            <rect x="617" y="625" width="365" height="130" rx="14" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+            <text x="642" y="672" class="body" fill="#fde68a">သုံးမကုန်အောင် ချမ်းသာတဲ့</text>
+            <text x="642" y="712" class="body" fill="#fde68a">ဘီလီယံနာတောင် မရပ်နိုင်ဘူး</text>
+          </g>
+          <g class="m3">
+            <rect x="1065" y="215" width="445" height="585" rx="22" fill="#2a1215" stroke="#ef4444" stroke-width="3"/>
+            <text x="1105" y="274" class="tag" fill="#f87171">MECHANISM 3</text>
+            <text x="1105" y="330" class="h2" fill="#fca5a5">စိုးရိမ်စိတ် (Anxiety) ဖန်တီးခြင်း</text>
+            <text x="1105" y="395" class="body">၁။ Debt + Interest — အနာဂတ်က</text>
+            <text x="1105" y="432" class="body">   ငွေကြိုသုံးပြီး တစ်သက်လုံး ဆပ်ရ</text>
+            <text x="1105" y="492" class="body">၂။ Poverty &amp; Inequality — ဆင်းရဲမှာ</text>
+            <text x="1105" y="529" class="body">   ကြောက်စိတ်က လူလတ်တန်းစားကို မောင်း</text>
+            <text x="1105" y="589" class="body">၃။ Wealth Destruction — စစ်ပွဲနဲ့</text>
+            <text x="1105" y="626" class="body">   Boom-Bust ကျဆင်းမှုက စုငွေဖျက်</text>
+            <rect x="1105" y="665" width="365" height="95" rx="14" fill="#1e293b" stroke="#ef4444" stroke-width="2"/>
+            <text x="1130" y="706" class="body" fill="#fca5a5">အချမ်းသာဆုံး ခေတ်ဖြစ်ပေမဲ့</text>
+            <text x="1130" y="742" class="body" fill="#fca5a5">စိတ်ဖိစီးမှုနဲ့ အကြွေး အများဆုံး!</text>
           </g>
         </svg>
 
-    # Slide 3A: 5,000 Years of Money & Banking (Graeber & Ferguson)
-    - id: s3-money-timeline
+    # Slide 5A: Dual Human Nature (Altruistic vs. Utilitarian) & Capital Curve
+    - id: s5-dual-nature
       contentType: html
-      name: "ငွေကြေးနှင့် ဘဏ်စနစ် နှစ် ၅,၀၀၀ သမိုင်း"
+      name: "လူသားသဘာဝ နှစ်မျိုးနှင့် Capital သံသရာ"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 19px system-ui,sans-serif;letter-spacing:1.4px}
+            @keyframes draw{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
+            .curve{stroke-dasharray:1000;animation:draw 1.8s ease-out both}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="90" class="tag" fill="#22c55e">PART 4 · DUAL HUMAN NATURE &amp; THE CAPITAL CYCLE</text>
+          <text x="100" y="152" class="title">Altruistic vs. Utilitarian သဘာဝနဲ့ Capital ၏ အတက်အကျ</text>
+          <rect x="90" y="210" width="680" height="270" rx="20" fill="#0d281f" stroke="#22c55e" stroke-width="2.5"/>
+          <text x="130" y="264" class="tag" fill="#4ade80">ALTRUISTIC NATURE (မေတ္တာနဲ့ အသိုင်းအဝိုင်း)</text>
+          <text x="130" y="316" class="h2" fill="#86efac">အမေ ချက်ကျွေးတဲ့ ထမင်းဝိုင်း</text>
+          <text x="130" y="368" class="body">• ဆက်ဆံရေး၊ စာနာမှု (Empathy)၊ တီထွင်ဖန်တီးမှု</text>
+          <text x="130" y="406" class="body">• “ကျေးဇူးတင်ပါတယ် အမေ” ပဲ ပြောရတယ် —</text>
+          <text x="130" y="444" class="body" fill="#fde68a">  ငွေပေးလိုက်ရင် မိသားစုဆက်ဆံရေး ပျက်စီးသွားမယ်!</text>
+          <rect x="830" y="210" width="680" height="270" rx="20" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2.5"/>
+          <text x="870" y="264" class="tag" fill="#fbbf24">UTILITARIAN NATURE (အကျိုးအမြတ်နဲ့ ရည်မှန်းချက်)</text>
+          <text x="870" y="316" class="h2" fill="#fde68a">စားသောက်ဆိုင်က ထမင်းဝိုင်း</text>
+          <text x="870" y="368" class="body">• အကျိုးအမြတ်၊ ယုတ္တိဗေဒ၊ အလုပ်ကြိုးစားမှု</text>
+          <text x="870" y="406" class="body">• ငွေရှင်းပြီး Tip ပေးရတယ် —</text>
+          <text x="870" y="444" class="body" fill="#fca5a5">  “ကျေးဇူးတင်ပါတယ်” ပြောပြီး ထွက်ပြေးလို့ မရဘူး!</text>
+          <rect x="90" y="515" width="1420" height="315" rx="22" fill="#111c34" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="135" y="568" class="tag" fill="#38bdf8">WHAT CAPITAL DOES TO A SOCIETY (GROWTH → TIPPING POINT → COLLAPSE)</text>
+          <path d="M 150 765 Q 520 750 790 610 T 1430 785" fill="none" stroke="#f59e0b" stroke-width="6" class="curve"/>
+          <circle cx="240" cy="752" r="12" fill="#22c55e"/>
+          <text x="150" y="635" class="h2" fill="#4ade80">၁။ အစပိုင်း တိုးတက်မှု</text>
+          <text x="150" y="674" class="body">ငြိမ်သက်နေတဲ့ ရွာကနေ</text>
+          <text x="150" y="708" class="body">Capital ဝင် → တီထွင်/တိုးချဲ့</text>
+          <circle cx="790" cy="610" r="14" fill="#fbbf24"/>
+          <text x="650" y="666" class="h2" fill="#fbbf24">၂။ Tipping Point (အစွန်းရောက်)</text>
+          <text x="650" y="705" class="body">ခေါင်းဆောင်တွေ လူကို Commodity မြင်</text>
+          <text x="650" y="739" class="body">အာဏာ/ငွေများလွန်း → Empathy ပျောက်</text>
+          <circle cx="1360" cy="762" r="12" fill="#ef4444"/>
+          <text x="1115" y="635" class="h2" fill="#f87171">၃။ ပြိုလဲမှု (Collapse)</text>
+          <text x="1115" y="674" class="body">မညီမျှမှု + Quiet Quitting / Tangping</text>
+          <text x="1115" y="708" class="body">စနစ်တစ်ခုလုံး ယုံကြည်မှု ပျက်သုဉ်း</text>
+        </svg>
+
+    # Slide 5B: 1177 BCE Bronze Age Collapse & Rebirth
+    - id: s5-bronze-collapse
+      contentType: html
+      name: "1177 BCE Bronze Age Collapse နှင့် ပြန်လည်မွေးဖွားခြင်း"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 19px system-ui,sans-serif;letter-spacing:1.4px}
+            @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+            .s1{animation:fadeUp .5s ease-out both}.s2{animation:fadeUp .5s .25s ease-out both}.s3{animation:fadeUp .5s .5s ease-out both}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="90" class="tag" fill="#f59e0b">HISTORICAL CASE STUDY · ERIC CLINE'S 1177 B.C. · PROTO-CAPITALISM</text>
+          <text x="100" y="152" class="title">ကြေးညိုခေတ် ကမ္ဘာလုံးဆိုင်ရာ ပြိုလဲမှုနဲ့ ဂရိယဉ်ကျေးမှု မွေးဖွားပုံ</text>
+          <g class="s1">
+            <rect x="90" y="215" width="445" height="475" rx="22" fill="#111c34" stroke="#38bdf8" stroke-width="2.5"/>
+            <text x="130" y="274" class="tag" fill="#38bdf8">1 · HYPER-GLOBALIZED BOOM</text>
+            <text x="130" y="330" class="h2" fill="#7dd3fc">Tin + Copper = Bronze</text>
+            <text x="130" y="395" class="body">• အီဂျစ်၊ Mesopotamia၊ Indus Valley၊</text>
+            <text x="130" y="432" class="body">  တရုတ် Shang မင်းဆက်တို့ ချိတ်ဆက်</text>
+            <text x="130" y="495" class="body">• Tin သတ္တုက ကမ္ဘာအနှံ့ ပြန့်နေလို့</text>
+            <text x="130" y="532" class="body">  ဗြိတိန်နဲ့ Scandinavia အထိ ကုန်သွယ်</text>
+            <text x="130" y="595" class="body" fill="#fde68a">• အင်ပါယာဆိုတာ ကုန်သွယ်လမ်းကြောင်း</text>
+            <text x="130" y="632" class="body" fill="#fde68a">  ထိန်းချုပ်မှု (ဥပမာ — Troy မြို့)</text>
+          </g>
+          <g class="s2">
+            <rect x="577" y="215" width="445" height="475" rx="22" fill="#2a1215" stroke="#ef4444" stroke-width="2.5"/>
+            <text x="617" y="274" class="tag" fill="#f87171">2 · THE 50-YEAR COLLAPSE</text>
+            <text x="617" y="330" class="h2" fill="#fca5a5">Perfect Storm (1200–1150 BCE)</text>
+            <text x="617" y="395" class="body">• ရာသီဥတု မိုးခေါင် → အငတ်ဘေး</text>
+            <text x="617" y="432" class="body">  → ငလျင်နဲ့ Sea Peoples ရွှေ့ပြောင်းမှု</text>
+            <text x="617" y="495" class="body">• အလွန်အကျွံ ချိတ်ဆက်ထားတဲ့</text>
+            <text x="617" y="532" class="body">  Proto-Capitalist ကွန်ရက် ပြိုလဲ</text>
+            <text x="617" y="595" class="body" fill="#fca5a5">• Hittite၊ Mycenaean ဂရိ ပြိုပျက်၊</text>
+            <text x="617" y="632" class="body" fill="#fca5a5">  အီဂျစ် အင်အားကုန်ခန်း (WWI နဲ့ တူ)</text>
+          </g>
+          <g class="s3">
+            <rect x="1065" y="215" width="445" height="475" rx="22" fill="#0d281f" stroke="#22c55e" stroke-width="3"/>
+            <text x="1105" y="274" class="tag" fill="#4ade80">3 · COLLAPSE OPENS REBIRTH</text>
+            <text x="1105" y="330" class="h2" fill="#86efac">အဟောင်းပြိုမှ အသစ်မွေးဖွား</text>
+            <text x="1105" y="395" class="body">၁။ Palace Economy ပြိုလဲပြီး</text>
+            <text x="1105" y="432" class="body">   လွတ်လပ်တဲ့ Greek Polis ပေါ်လာ</text>
+            <text x="1105" y="495" class="body">၂။ Linear B စာရင်းစာကနေ</text>
+            <text x="1105" y="532" class="body">   လူတိုင်းသုံးနိုင်တဲ့ Alphabet ပေါ်လာ</text>
+            <text x="1105" y="595" class="body" fill="#86efac">၃။ ဗျူရိုကရေစီ ဆင်ဆာပျောက်ပြီး</text>
+            <text x="1105" y="632" class="body" fill="#86efac">   Homer နဲ့ ဂရိဒဿန ပွင့်လန်းခဲ့</text>
+          </g>
+          <rect x="90" y="725" width="1420" height="95" rx="18" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+          <text x="800" y="783" text-anchor="middle" class="h2" fill="#fde68a">ဘယ်စနစ်ကြီးမှ ထာဝရ မတည်မြဲဘူး — ပြောင်းလဲမှုနဲ့ သံသရာဟာ သမိုင်းရဲ့ နိယာမပါ</text>
+        </svg>
+
+    # Slide 6A: Transnational Capital — 4 Merchant Oligarchies
+    - id: s6-four-hubs
+      contentType: html
+      name: "Transnational Capital ၏ ဗဟိုချက် ၄ ခု"
       content: |
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
           <style>
             .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
             .h2{font:700 26px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 19px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.3px}
+            @keyframes flow{0%{offset-distance:0%;opacity:0}10%{opacity:1}90%{opacity:1}100%{offset-distance:100%;opacity:0}}
+            .dot{opacity:0;offset-path:path('M 140 470 L 1460 470');animation:flow 4.2s linear infinite}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="90" class="tag" fill="#38bdf8">PART 5 · TRANSNATIONAL CAPITAL HAS NO LOYALTY TO ONE PLACE</text>
+          <text x="100" y="152" class="title">နယ်စပ်မရှိ ရွှေ့ပြောင်းနေတဲ့ Transnational Capital ၏ ခေတ် ၄ ခု</text>
+          <line x1="140" y1="470" x2="1460" y2="470" stroke="#38bdf8" stroke-width="5" stroke-dasharray="12 8"/>
+          <circle r="11" fill="#fbbf24" class="dot"/>
+          <rect x="85" y="210" width="335" height="225" rx="18" fill="#111c34" stroke="#f59e0b" stroke-width="2.5"/>
+          <text x="112" y="256" class="tag" fill="#fbbf24">STAGE 1 · VENICE</text>
+          <text x="112" y="298" class="h2">ဗင်းနစ် ကုန်သည်မြို့</text>
+          <text x="112" y="340" class="body">သယံဇာတ မရှိ → ပင်လယ်ကုန်သွယ်၊</text>
+          <text x="112" y="372" class="body">ဟင်းခတ်အမွှေးအကြိုင်၊ ဘဏ်နဲ့</text>
+          <text x="112" y="404" class="body" fill="#fde68a">သံတမန်ကွန်ရက် (Marco Polo)</text>
+          <rect x="445" y="510" width="340" height="235" rx="18" fill="#111c34" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="472" y="556" class="tag" fill="#38bdf8">STAGE 2 · DUTCH REPUBLIC</text>
+          <text x="472" y="598" class="h2">ဒတ်ချ် သမ္မတနိုင်ငံ</text>
+          <text x="472" y="640" class="body">Calvinist အလုပ်ကြိုးစား + မဖြုန်းတီး</text>
+          <text x="472" y="672" class="body">ဘဏ်ထဲ ပြန်ရင်းနှီး → VOC ကုမ္ပဏီ</text>
+          <text x="472" y="704" class="body" fill="#7dd3fc">ကိုယ်ပိုင်စစ်တပ်နဲ့ ငွေကြေး ရှိခဲ့</text>
+          <rect x="815" y="210" width="345" height="225" rx="18" fill="#171936" stroke="#a78bfa" stroke-width="2.5"/>
+          <text x="842" y="256" class="tag" fill="#c084fc">STAGE 3 · ENGLAND (1688–1694)</text>
+          <text x="842" y="298" class="h2">Bank of England &amp; Navy</text>
+          <text x="842" y="340" class="body">1688 Glorious Revolution + 1694</text>
+          <text x="842" y="372" class="body">လွှတ်တော် အာမခံ ပုဂ္ဂလိကဗဟိုဘဏ်</text>
+          <text x="842" y="404" class="body" fill="#ddd6fe">အနာဂတ်က ငွေချေး → နပိုလီယံကို အနိုင်</text>
+          <rect x="1180" y="510" width="335" height="235" rx="18" fill="#2a1215" stroke="#ef4444" stroke-width="3"/>
+          <text x="1207" y="556" class="tag" fill="#f87171">STAGE 4 · UNITED STATES</text>
+          <text x="1207" y="598" class="h2">Fed → Bretton Woods → 1971</text>
+          <text x="1207" y="640" class="body">1913 Federal Reserve → 1944 ရွှေချိတ်</text>
+          <text x="1207" y="672" class="body">1971 Nixon Shock (ရွှေစံနှုန်း ဖြုတ်)</text>
+          <text x="1207" y="704" class="body" fill="#fca5a5">Petrodollar နဲ့ ကမ္ဘာ့ငွေကြေး စိုးမိုး</text>
+          <rect x="85" y="775" width="1430" height="75" rx="14" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+          <text x="800" y="822" text-anchor="middle" class="h2" fill="#fbbf24">ကုန်သည်အင်ပါယာ တိုင်ကြီး ၃ တိုင်: ၁။ Banking (အချိန်-နေရာဖြတ် ငွေချေး) · ၂။ Navy · ၃။ Diplomacy</text>
+        </svg>
+
+    # Slide 6B: The World's Bank Architecture & The Empire Curse
+    - id: s6-worlds-bank-cycle
+      contentType: html
+      name: "The World's Bank ယန္တရားနှင့် Over-Financialization ကျိန်စာ"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
             .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
             .tag{font:700 19px system-ui,sans-serif;letter-spacing:1.4px}
-            @keyframes flow{0%{offset-distance:0%;opacity:0}10%{opacity:1}90%{opacity:1}100%{offset-distance:100%;opacity:0}}
-            .dot{opacity:0;offset-path:path('M 140 490 L 1460 490');animation:flow 4.2s linear infinite}
-            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
-          </style>
-          <rect width="1600" height="900" class="bg"/>
-          <text x="100" y="90" class="tag" fill="#38bdf8">PART 2 · DAVID GRAEBER (DEBT) · NIALL FERGUSON (THE ASCENT OF MONEY)</text>
-          <text x="100" y="152" class="title">ငွေကြေးနဲ့ ဘဏ်စနစ် နှစ် ၅,၀၀၀ ဆင့်ကဲဖြစ်စဉ်</text>
-          <line x1="140" y1="490" x2="1460" y2="490" stroke="#38bdf8" stroke-width="5" stroke-dasharray="12 8"/>
-          <circle r="11" fill="#fbbf24" class="dot"/>
-          <rect x="90" y="220" width="335" height="220" rx="18" fill="#111c34" stroke="#f59e0b" stroke-width="2.5"/>
-          <text x="118" y="268" class="tag" fill="#fbbf24">3000 BCE · GRAEBER</text>
-          <text x="118" y="310" class="h2">Credit &amp; Ledgers</text>
-          <text x="118" y="355" class="body">ပစ္စည်းချင်း လဲတာထက်</text>
-          <text x="118" y="388" class="body">အကြွေးစာရင်း IOU တွေက</text>
-          <text x="118" y="421" class="body" fill="#fde68a">ဒင်္ဂါးထက် နှစ်ထောင်ချီ စော</text>
-          <rect x="445" y="535" width="340" height="225" rx="18" fill="#111c34" stroke="#38bdf8" stroke-width="2.5"/>
-          <text x="473" y="583" class="tag" fill="#38bdf8">600 BCE → 1600s</text>
-          <text x="473" y="625" class="h2">Coins &amp; Goldsmiths</text>
-          <text x="473" y="670" class="body">Lydian ဒင်္ဂါးမှ Medici ဘဏ်နဲ့</text>
-          <text x="473" y="703" class="body">ပန်းထိမ်ဆရာ ရွှေအပ်လက်မှတ်</text>
-          <text x="473" y="736" class="body" fill="#7dd3fc">စက္ကူငွေနဲ့ ချေးငွေ စတင်</text>
-          <rect x="815" y="220" width="335" height="220" rx="18" fill="#171936" stroke="#a78bfa" stroke-width="2.5"/>
-          <text x="843" y="268" class="tag" fill="#c084fc">1944 BRETTON WOODS</text>
-          <text x="843" y="310" class="h2">Gold-Backed USD</text>
-          <text x="843" y="355" class="body">ကမ္ဘာ့ငွေကြေးတွေကို USD နဲ့</text>
-          <text x="843" y="388" class="body">USD ကို ရွှေ ၁ အောင်စ ၃၅ ဒေါ်လာ</text>
-          <text x="843" y="421" class="body" fill="#ddd6fe">ချိတ်ဆက် ထိန်းချုပ်ခဲ့</text>
-          <rect x="1170" y="535" width="340" height="225" rx="18" fill="#2a1215" stroke="#ef4444" stroke-width="3"/>
-          <text x="1198" y="583" class="tag" fill="#f87171">1971 NIXON SHOCK</text>
-          <text x="1198" y="625" class="h2">Pure Fiat Money</text>
-          <text x="1198" y="670" class="body">ရွှေစံနှုန်းနဲ့ အပြီး ဖြုတ်ချလိုက်</text>
-          <text x="1198" y="703" class="body">ဗဟိုဘဏ် ယုံကြည်မှုအပေါ်သာ</text>
-          <text x="1198" y="736" class="body" fill="#fca5a5">အခြေခံတဲ့ ငွေဖောင်းပွမှုခေတ်</text>
-        </svg>
-
-    # Slide 3B: Post-1971 Fiat Era & Central Banks
-    - id: s3-fiat-inflation
-      contentType: html
-      name: "၁၉၇၁ နောက်ပိုင်း Fiat ငွေကြေးနဲ့ ငွေဖောင်းပွမှု"
-      content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <style>
-            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .h2{font:700 30px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
-            @keyframes pulse{0%,100%{opacity:.8}50%{opacity:1}}
-            .hi{animation:pulse 2.2s ease-in-out infinite}
-            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
-          </style>
-          <rect width="1600" height="900" class="bg"/>
-          <text x="100" y="90" class="tag" fill="#ef4444">THE RULES OF POST-1971 FIAT MONEY</text>
-          <text x="100" y="152" class="title">ငွေပမာဏ များလာချိန် ဘာကြောင့် ကုန်ဈေးနှုန်း တက်လာတာလဲ</text>
-          <rect x="100" y="230" width="660" height="440" rx="22" fill="#111c34" stroke="#38bdf8" stroke-width="2.5"/>
-          <text x="145" y="292" class="tag" fill="#38bdf8">SIMPLE VILLAGE EXAMPLE</text>
-          <text x="145" y="346" class="h2">ရွာလေးတစ်ရွာမှာ ဆန်အိတ် ၁၀ အိတ်ပဲရှိ</text>
-          <text x="145" y="415" class="body">• အစမှာ ငွေစက္ကူ စုစုပေါင်း ၁၀ သိန်းပဲ ရှိရင်</text>
-          <text x="145" y="455" class="body" fill="#7dd3fc">  → ဆန် ၁ အိတ် = ၁ သိန်းကျပ်</text>
-          <text x="145" y="530" class="body">• ဆန်မတိုးဘဲ ငွေစက္ကူ ၂၀ သိန်း ရိုက်ထုတ်လိုက်ရင်</text>
-          <text x="145" y="570" class="body" fill="#fca5a5">  → ဆန် ၁ အိတ် = ၂ သိန်းကျပ် ဖြစ်သွား</text>
-          <text x="145" y="635" class="body" fill="#fde68a">ဆန်တန်ဖိုး မပြောင်း — ငွေတစ်ကျပ်ရဲ့ တန်ဖိုး ကျသွားတာ!</text>
-          <rect x="840" y="230" width="660" height="440" rx="22" fill="#2a1215" stroke="#ef4444" stroke-width="2.5" class="hi"/>
-          <text x="885" y="292" class="tag" fill="#f87171">REAL-WORLD CONSEQUENCE</text>
-          <text x="885" y="346" class="h2" fill="#fca5a5">Inflation = မမြင်ရတဲ့ အခွန်</text>
-          <text x="885" y="415" class="body">• အစိုးရနဲ့ ဗဟိုဘဏ်တွေဟာ စီးပွားရေး ကျချိန်တိုင်း</text>
-          <text x="885" y="455" class="body">  ငွေပမာဏနဲ့ ချေးငွေကို ချဲ့ထွင်လေ့ ရှိတယ်</text>
-          <text x="885" y="530" class="body">• ဒါကြောင့် ရေရှည်မှာ ငွေသားချည်း ကိုင်ထားသူတွေ</text>
-          <text x="885" y="570" class="body" fill="#fca5a5">  တိတ်တဆိတ် ဝယ်နိုင်အား ဆုံးရှုံးနေရတယ်</text>
-          <text x="885" y="635" class="body" fill="#4ade80">ကုန်ထုတ်လုပ်နိုင်တဲ့ Assets &amp; Skills ပိုင်သူတွေသာ ကာကွယ်နိုင်</text>
-          <rect x="100" y="715" width="1400" height="105" rx="18" fill="#1e293b" stroke="#475569" stroke-width="2"/>
-          <text x="800" y="778" text-anchor="middle" class="h2" fill="#fbbf24">ဒါပေမဲ့ ဗဟိုဘဏ် တစ်ခုတည်း မဟုတ်ဘူး — သာမန်ဘဏ်တွေကပါ ငွေအသစ် ဘယ်လို ဖန်တီးသလဲ?</text>
-        </svg>
-
-    # Slide 5A: Myanmar Wealth Math Part 1 — Idle Cash Erosion (100 Lakhs)
-    - id: s5-wealth-math-1
-      contentType: html
-      name: "လက်တွေ့ တွက်ချက်မှု ၁: ငွေသား သိန်း ၁၀၀ ရဲ့ ဝယ်နိုင်အား"
-      content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <style>
-            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .num{font:800 34px "Noto Sans Myanmar",system-ui,sans-serif}
-            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
-            @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-            .bar{transform-origin:420px center;animation:grow 1.1s ease-out both}
-            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
-          </style>
-          <rect width="1600" height="900" class="bg"/>
-          <text x="100" y="90" class="tag" fill="#f59e0b">WORKED EXAMPLE 1 · PURCHASING POWER MATH (100 LAKHS)</text>
-          <text x="100" y="152" class="title">နှစ်စဉ် ငွေဖောင်းပွမှု ၁၅% အောက်မှာ ငွေသား သိန်း ၁၀၀ ရဲ့ တကယ့်တန်ဖိုး</text>
-          <rect x="100" y="220" width="1400" height="475" rx="22" fill="#111c34" stroke="#475569" stroke-width="2"/>
-          <text x="150" y="295" class="h2" fill="#94a3b8">အချိန်ကာလ</text>
-          <text x="420" y="295" class="h2" fill="#94a3b8">လက်ထဲက ငွေသား၏ တကယ့် ဝယ်နိုင်အား (Real Value)</text>
-          <text x="150" y="385" class="h2" fill="#4ade80">Year 0 (ယနေ့)</text>
-          <rect x="420" y="346" width="880" height="54" rx="10" fill="#16a34a" class="bar"/>
-          <text x="1325" y="385" class="num" fill="#86efac">၁၀၀ သိန်း</text>
-          <text x="150" y="485" class="h2" fill="#fbbf24">Year 5 (၅ နှစ်)</text>
-          <rect x="420" y="446" width="437" height="54" rx="10" fill="#d97706" class="bar"/>
-          <text x="885" y="485" class="num" fill="#fde68a">~၅၀ သိန်း (တစ်ဝက်ကျ)</text>
-          <text x="150" y="585" class="h2" fill="#f87171">Year 10 (၁၀ နှစ်)</text>
-          <rect x="420" y="546" width="217" height="54" rx="10" fill="#dc2626" class="bar"/>
-          <text x="665" y="585" class="num" fill="#fca5a5">~၂၅ သိန်း (၇၅% ဆုံးရှုံး)</text>
-          <text x="150" y="655" class="body" fill="#94a3b8">Rule of 72 တွက်နည်း: ၇၂ ÷ ၁၅% ≈ ၄.၈ နှစ်တိုင်း ငွေသားရဲ့ ဝယ်နိုင်အား တစ်ဝက် ကျဆင်းပါတယ်</text>
-          <rect x="100" y="730" width="1400" height="105" rx="18" fill="#2a1215" stroke="#ef4444" stroke-width="2.5"/>
-          <text x="800" y="792" text-anchor="middle" class="h2" fill="#fca5a5">“မစွန့်စားဘဲ ငွေသားချည်း စုထားတာ” ဟာ လုံခြုံတာ မဟုတ်ဘဲ သေချာပေါက် ဆုံးရှုံးနေတဲ့ ရွေးချယ်မှုပါ</text>
-        </svg>
-
-    # Slide 5B: Myanmar Wealth Math Part 2 — Cash vs. Skills + Productive Assets
-    - id: s5-wealth-math-2
-      contentType: html
-      name: "လက်တွေ့ တွက်ချက်မှု ၂: Assets vs. Liabilities နဲ့ သိန်း ၁၀၀ ခွဲဝေပုံ"
-      content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <style>
-            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .body{font:500 18px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
             @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-            .c1{animation:fadeUp .55s ease-out both}.c2{animation:fadeUp .55s .25s ease-out both}
+            .l{animation:fadeUp .5s ease-out both}.r{animation:fadeUp .5s .25s ease-out both}
             @media (prefers-reduced-motion:reduce){*{animation:none!important}}
           </style>
           <rect width="1600" height="900" class="bg"/>
-          <text x="100" y="90" class="tag" fill="#22c55e">WORKED EXAMPLE 2 · DEPLOYING 100 LAKHS WISELY</text>
-          <text x="100" y="152" class="title">သိန်း ၁၀၀ စနစ်တကျ ခွဲဝေပုံနဲ့ Assets vs. Liabilities</text>
+          <text x="100" y="90" class="tag" fill="#f59e0b">GAME THEORY OF EMPIRES · THE WORLD'S BANK &amp; OVER-FINANCIALIZATION</text>
+          <text x="100" y="152" class="title">ကမ္ဘာ့ဘဏ်စနစ် ဘယ်လို အလုပ်လုပ်ပြီး ဘာကြောင့် ပြန်လည် ပြိုလဲတတ်သလဲ</text>
+          <g class="l">
+            <rect x="90" y="215" width="680" height="465" rx="22" fill="#111c34" stroke="#38bdf8" stroke-width="2.5"/>
+            <text x="130" y="274" class="tag" fill="#38bdf8">THE WORLD'S BANK (3 MECHANISMS)</text>
+            <text x="130" y="328" class="h2" fill="#7dd3fc">ဒေသခံ Elite တွေကို ဘယ်လို ဆွဲသွင်းခဲ့လဲ</text>
+            <text x="130" y="392" class="body">၁။ Contract Law &amp; Offshore Centers (OFCs)</text>
+            <text x="130" y="428" class="body" fill="#94a3b8">   John Locke ဥပဒေ — ငွေဘယ်ကလာလာ ကာကွယ်ပေး၊</text>
+            <text x="130" y="464" class="body" fill="#94a3b8">   ဒေသခံ အထက်တန်းလွှာ ငွေနဲ့ သားသမီးကို ပြည်ပပို့နိုင်</text>
+            <text x="130" y="524" class="body">၂။ Schooling &amp; Soft Power — ဘာသာစကားနဲ့ ပညာသင်ဆု</text>
+            <text x="130" y="584" class="body">၃။ Hard Power &amp; Trade — ကုန်ကြမ်းထုတ် ကိုလိုနီ ဖြစ်စေ</text>
+            <text x="130" y="646" class="body" fill="#fde68a">စစ်တပ်နဲ့ အုပ်ချုပ်ရာကနေ ဘဏ္ဍာရေး-ဥပဒေနဲ့ ထိန်းချုပ်မှုသို့</text>
+          </g>
+          <g class="r">
+            <rect x="830" y="215" width="680" height="465" rx="22" fill="#2a1215" stroke="#ef4444" stroke-width="2.5"/>
+            <text x="870" y="274" class="tag" fill="#f87171">THE EMPIRE CURSE · OVER-FINANCIALIZATION</text>
+            <text x="870" y="328" class="h2" fill="#fca5a5">အောင်မြင်မှုရဲ့ သားကောင် ဖြစ်သွားပုံ</text>
+            <rect x="870" y="362" width="600" height="120" rx="14" fill="#0d281f" stroke="#22c55e" stroke-width="2"/>
+            <text x="900" y="408" class="h2" fill="#4ade80">တက်လာချိန် (ဒတ်ချ်/ဗြိတိန် အစောပိုင်း)</text>
+            <text x="900" y="452" class="body">Energetic (တက်ကြွ) · Open (ပွင့်လင်း) · Cohesive (စည်းလုံး)</text>
+            <rect x="870" y="504" width="600" height="135" rx="14" fill="#1e293b" stroke="#ef4444" stroke-width="2"/>
+            <text x="900" y="550" class="h2" fill="#f87171">ငွေအလွယ်ရလွန်းချိန် (စပိန် / ခေတ်သစ် အနောက်)</text>
+            <text x="900" y="592" class="body">Lazy (ပျင်းရိ) · Insular (အမြင်ကျဉ်း) · Hubris (မာန်တက်)</text>
+            <text x="900" y="624" class="body" fill="#fca5a5">ကုန်ထုတ်လုပ်မှု ပျောက်ပြီး မညီမျှမှုနဲ့ ပြိုလဲ</text>
+          </g>
+          <rect x="90" y="715" width="1420" height="110" rx="18" fill="#1e293b" stroke="#a78bfa" stroke-width="2.5"/>
+          <text x="800" y="764" text-anchor="middle" class="h2" fill="#c084fc">အိုလံပစ် Doping ပြိုင်ပွဲလိုပဲ — ရေတိုအနိုင်ရပေမဲ့ ရေရှည် ကိုယ့်ကိုယ်ကိုယ် ဖျက်ဆီးတဲ့ ဂိမ်း!</text>
+          <text x="800" y="804" text-anchor="middle" class="body">ဒီလို Zero-Sum ထောင်ချောက်ထဲက ဘယ်လို ထွက်မလဲ — Lesson 19 Game Theory နဲ့ တိုက်ရိုက် ချိတ်ဆက်ထားပါတယ်</text>
+        </svg>
+
+    # Slide 7A: Hyper-Individualism Trap vs. Eudaimonia & 3 Personal Traps
+    - id: s7-eudaimonia-trap
+      contentType: html
+      name: "တစ်ဦးချင်းဝါဒ ထောင်ချောက်၊ Eudaimonia နှင့် ရှောင်ရမည့် ၃ ချက်"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 19px system-ui,sans-serif;letter-spacing:1.4px}
+            @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+            .c1{animation:fadeUp .5s ease-out both}.c2{animation:fadeUp .5s .25s ease-out both}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="100" y="90" class="tag" fill="#a78bfa">PART 6 · INDIVIDUALISM VS. EUDAIMONIA (HUMAN FLOURISHING)</text>
+          <text x="100" y="152" class="title">တကယ့် ပျော်ရွှင်မှုက ဘာလဲ — ရှေးခေတ် စုပေါင်းအမြင် vs. ခေတ်သစ် အထီးကျန်မှု</text>
           <g class="c1">
-            <rect x="100" y="220" width="665" height="450" rx="22" fill="#0d281f" stroke="#22c55e" stroke-width="3"/>
-            <text x="145" y="280" class="tag" fill="#4ade80">SMART 100-LAKH ALLOCATION</text>
-            <text x="145" y="332" class="h2" fill="#86efac">သိန်း ၁၀၀ ကို ၃ ပိုင်း ခွဲသုံးခြင်း</text>
-            <text x="145" y="400" class="body">၁။ ၃၀ သိန်း → ၆ လစာ အရေးပေါ်ရန်ပုံငွေ</text>
-            <text x="145" y="438" class="body" fill="#94a3b8">   (အရေးပေါ် အလုပ်ပြုတ်/ကျန်းမာရေး ကာကွယ်)</text>
-            <text x="145" y="505" class="body">၂။ ၁၅ သိန်း → High-ROI Skill (Coding/AI/English)</text>
-            <text x="145" y="543" class="body" fill="#86efac">   (လစာ ၅ သိန်းမှ ၁၅ သိန်းတက် → ၁ နှစ် သိန်း ၁၂၀ ပိုရ)</text>
-            <text x="145" y="610" class="body">၃။ ၅၅ သိန်း → Productive Assets &amp; Inflation Hedge</text>
-            <text x="145" y="648" class="body" fill="#86efac">   (ရေရှည်တန်ဖိုးထိန်း ပိုင်ဆိုင်မှု + လုပ်ငန်းကိရိယာ)</text>
+            <rect x="90" y="210" width="680" height="310" rx="20" fill="#171936" stroke="#a78bfa" stroke-width="2.5"/>
+            <text x="130" y="264" class="tag" fill="#c084fc">MODERN HYPER-INDIVIDUALISM TRAP</text>
+            <text x="130" y="314" class="h2" fill="#ddd6fe">Pleasure &amp; Isolation (အထီးကျန် နှစ်သိမ့်မှု)</text>
+            <text x="130" y="368" class="body">• ပြဿနာအားလုံး ကိုယ့်တစ်ဦးတည်း အပြစ်လို့ ထင်စေ</text>
+            <text x="130" y="406" class="body">• အများနဲ့ စုပေါင်းလုပ်ဆောင်နိုင်စွမ်း ပျောက်ပြီး</text>
+            <text x="130" y="444" class="body">  ဂိမ်း၊ ဖျော်ဖြေရေးနဲ့ ငွေရှာမှုထဲပဲ နစ်မြုပ်သွား</text>
+            <text x="130" y="490" class="body" fill="#fca5a5">“မဝမ်းနည်းရင် ပြီးရော” ဆိုတဲ့ Pleasure ပဲ လိုက်ရှာ</text>
           </g>
           <g class="c2">
-            <rect x="835" y="220" width="665" height="450" rx="22" fill="#111c34" stroke="#38bdf8" stroke-width="2.5"/>
-            <text x="880" y="280" class="tag" fill="#38bdf8">ASSETS VS. LIABILITIES</text>
-            <text x="880" y="332" class="h2" fill="#7dd3fc">ပိုင်ဆိုင်မှု (Assets) နဲ့ ဝန်ထုပ် (Liabilities)</text>
-            <rect x="880" y="370" width="575" height="120" rx="14" fill="#0d281f" stroke="#22c55e" stroke-width="2"/>
-            <text x="910" y="418" class="h2" fill="#4ade80">Asset (အိတ်ထဲ ငွေထည့်ပေး)</text>
-            <text x="910" y="462" class="body">ဝင်ငွေရှာနိုင်တဲ့ Skill၊ ငှားရမ်းခရ ပိုင်ဆိုင်မှု၊ စီးပွားရေး</text>
-            <rect x="880" y="515" width="575" height="120" rx="14" fill="#2a1215" stroke="#ef4444" stroke-width="2"/>
-            <text x="910" y="563" class="h2" fill="#f87171">Liability (အိတ်ထဲက ငွေထုတ်သွား)</text>
-            <text x="910" y="607" class="body">ဂုဏ်ပြဖို့ ဝယ်တဲ့ ဖုန်းသစ်၊ အကြွေးဝယ် ကား၊ ဝင်ငွေမထွက်ပစ္စည်း</text>
+            <rect x="830" y="210" width="680" height="310" rx="20" fill="#0d281f" stroke="#22c55e" stroke-width="3"/>
+            <text x="870" y="264" class="tag" fill="#4ade80">ANCIENT WISDOM · EUDAIMONIA</text>
+            <text x="870" y="314" class="h2" fill="#86efac">Eudaimonia (ဘဝ ပြည့်စုံဖွံ့ဖြိုးမှု)</text>
+            <text x="870" y="368" class="body">• ရှေးခေတ်မှာ အကြီးဆုံး ပြစ်ဒဏ်က Exile (နှင်ထုတ်ခံရမှု)</text>
+            <text x="870" y="406" class="body">• ချမ်းသာလာရင် ရွာလုံးကျွတ် ကျွေးမွေးမျှဝေ (Generosity)</text>
+            <text x="870" y="444" class="body">• မိသားစု၊ အသိုင်းအဝိုင်း၊ အဓိပ္ပာယ်နဲ့ ကိုယ်စွမ်းရှိသမျှ</text>
+            <text x="870" y="490" class="body" fill="#4ade80">အကောင်းဆုံး ရှင်သန်ဖန်တီးခြင်းကသာ ပျော်ရွှင်မှုအစစ်!</text>
           </g>
-          <rect x="100" y="715" width="1400" height="110" rx="18" fill="#1e293b" stroke="#22c55e" stroke-width="2"/>
-          <text x="800" y="766" text-anchor="middle" class="h2" fill="#4ade80">လူငယ်တစ်ယောက်အတွက် အမြင့်ဆုံး Return ပေးတဲ့ Asset က ကိုယ့်ဦးနှောက်ထဲက ကျွမ်းကျင်မှုပါ</text>
-          <text x="800" y="805" text-anchor="middle" class="body">ဘယ်ငွေဖောင်းပွမှုမှ ကိုယ်တတ်ထားတဲ့ High-ROI Skill ကို ခိုးယူလို့ မရပါဘူး</text>
+          <rect x="90" y="555" width="445" height="265" rx="18" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2.5"/>
+          <text x="125" y="608" class="tag" fill="#fbbf24">TRAP 1 · BLIND OBEDIENCE</text>
+          <text x="125" y="655" class="h2">မျက်စိမှိတ် နောက်လိုက်ခြင်း</text>
+          <text x="125" y="708" class="body">သူများဆွဲထားတဲ့ Status နဲ့ အကြွေး</text>
+          <text x="125" y="746" class="body">ဂိမ်းထဲ မေးခွန်းမထုတ်ဘဲ ပြေးဝင်</text>
+          <rect x="577" y="555" width="445" height="265" rx="18" fill="#111c34" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="612" y="608" class="tag" fill="#38bdf8">TRAP 2 · CYNICAL NIHILISM</text>
+          <text x="612" y="655" class="h2">စိတ်ပျက် လက်လျှော့ခြင်း</text>
+          <text x="612" y="708" class="body">“စနစ်ကြီးက မတရားဘူး” ဆိုပြီး</text>
+          <text x="612" y="746" class="body">ဘာမှ မကြိုးစားဘဲ Lying Flat နေ</text>
+          <rect x="1065" y="555" width="445" height="265" rx="18" fill="#2a1215" stroke="#ef4444" stroke-width="2.5"/>
+          <text x="1100" y="608" class="tag" fill="#f87171">TRAP 3 · PURE UTILITARIAN</text>
+          <text x="1100" y="655" class="h2">ငွေတစ်ခုတည်း အစွန်းရောက်</text>
+          <text x="1100" y="708" class="body">ငွေနဲ့ အာဏာအတွက် ကိုယ်ကျင့်တရား၊</text>
+          <text x="1100" y="746" class="body">မိသားစုနဲ့ စာနာမှုကို စတေးပစ်</text>
         </svg>
 
-    # Slide 6A: 3 Common Failure Modes
-    - id: s6-traps
+    # Slide 8: 4 Liberation Principles & Bridge to Lesson 19
+    - id: s8-liberation-toolkit
       contentType: html
-      name: "လူအများစု ကျတတ်တဲ့ ထောင်ချောက် ၃ ခု"
+      name: "စနစ်ကြီးများအတွင်း လွတ်လပ်စွာ ရှင်သန်နည်း ၄ ချက်"
       content: |
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
           <style>
             .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
             .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .body{font:500 21px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
             .tag{font:700 19px system-ui,sans-serif;letter-spacing:1.4px}
-            @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-            .t1{animation:fadeUp .5s ease-out both}.t2{animation:fadeUp .5s .2s ease-out both}.t3{animation:fadeUp .5s .4s ease-out both}
-            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
-          </style>
-          <rect width="1600" height="900" class="bg"/>
-          <text x="100" y="90" class="tag" fill="#ef4444">FAILURE MODES · 3 TRAPS SMART PEOPLE FALL INTO</text>
-          <text x="100" y="152" class="title">စနစ်အကြောင်း သိလာချိန် ရှောင်ရမယ့် ထောင်ချောက် ၃ ခု</text>
-          <g class="t1">
-            <rect x="90" y="225" width="445" height="575" rx="22" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2.5"/>
-            <text x="130" y="286" class="tag" fill="#fbbf24">TRAP 1 · ANTI-SCHOOL CYNICISM</text>
-            <text x="130" y="340" class="h2" fill="#fde68a">ကျောင်းကို လုံးဝ ပယ်ချခြင်း</text>
-            <text x="130" y="410" class="body">“ကျောင်းက စက်ရုံစနစ်ပဲ၊ ဘာမှ</text>
-            <text x="130" y="448" class="body">အသုံးမဝင်ဘူး” ဆိုပြီး အခြေခံ</text>
-            <text x="130" y="486" class="body">သင်္ချာ၊ စာဖတ်၊ စည်းကမ်းပါ ပစ်ချ</text>
-            <rect x="130" y="555" width="365" height="190" rx="14" fill="#1e293b" stroke="#22c55e" stroke-width="2"/>
-            <text x="155" y="602" class="tag" fill="#4ade80">ANTIDOTE</text>
-            <text x="155" y="646" class="body">အခြေခံပညာနဲ့ လက်မှတ်ကို</text>
-            <text x="155" y="684" class="body">လက်နက်အဖြစ် သုံးပြီး အပြင်ကနေ</text>
-            <text x="155" y="722" class="body" fill="#86efac">ကိုယ်တိုင် သင်ယူမှုနဲ့ ပေါင်းပါ</text>
-          </g>
-          <g class="t2">
-            <rect x="577" y="225" width="445" height="575" rx="22" fill="#111c34" stroke="#38bdf8" stroke-width="2.5"/>
-            <text x="617" y="286" class="tag" fill="#38bdf8">TRAP 2 · CASH-ONLY FEAR</text>
-            <text x="617" y="340" class="h2" fill="#7dd3fc">ငွေသားချည်း ကြောက်စုခြင်း</text>
-            <text x="617" y="410" class="body">ရင်းနှီးမြှုပ်နှံရမှာ ကြောက်လို့</text>
-            <text x="617" y="448" class="body">နှစ်ပေါင်းများစွာ ငွေသားချည်း</text>
-            <text x="617" y="486" class="body">ကိုင်ထားပြီး Inflation စားခံရခြင်း</text>
-            <rect x="617" y="555" width="365" height="190" rx="14" fill="#1e293b" stroke="#22c55e" stroke-width="2"/>
-            <text x="642" y="602" class="tag" fill="#4ade80">ANTIDOTE</text>
-            <text x="642" y="646" class="body">၆ လစာ အရေးပေါ်ရန်ပုံငွေပဲ</text>
-            <text x="642" y="684" class="body">ငွေသားထား — ပိုတာကို Skills နဲ့</text>
-            <text x="642" y="722" class="body" fill="#86efac">Assets ထဲ စနစ်တကျ ပြောင်းပါ</text>
-          </g>
-          <g class="t3">
-            <rect x="1065" y="225" width="445" height="575" rx="22" fill="#2a1215" stroke="#ef4444" stroke-width="3"/>
-            <text x="1105" y="286" class="tag" fill="#f87171">TRAP 3 · GET-RICH-QUICK HYPE</text>
-            <text x="1105" y="340" class="h2" fill="#fca5a5">အမြန်ချမ်းသာနည်း လောဘ</text>
-            <text x="1105" y="410" class="body">“ငွေသား တန်ဖိုးကျတယ်” ဆိုပြီး</text>
-            <text x="1105" y="448" class="body">နားမလည်တဲ့ Crypto၊ Leverage၊</text>
-            <text x="1105" y="486" class="body">၁ လ ၂၀% Scheme ထဲ အကုန်ပုံအပ်</text>
-            <rect x="1105" y="555" width="365" height="190" rx="14" fill="#1e293b" stroke="#22c55e" stroke-width="2"/>
-            <text x="1130" y="602" class="tag" fill="#4ade80">ANTIDOTE</text>
-            <text x="1130" y="646" class="body">ကိုယ် နားမလည်တဲ့ အရာထဲ</text>
-            <text x="1130" y="684" class="body">ဘယ်တော့မှ ငွေမထည့်ပါနဲ့ —</text>
-            <text x="1130" y="722" class="body" fill="#86efac">ရေရှည် Compounding ကိုပဲ ရွေးပါ</text>
-          </g>
-        </svg>
-
-    # Slide 6B: Systems-Literate Operating Playbook
-    - id: s6-playbook
-      contentType: html
-      name: "စနစ်ကျွမ်းကျင်သူ၏ လက်တွေ့ Operating Playbook"
-      content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <style>
-            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
             @keyframes pulse{0%,100%{stroke-opacity:.7}50%{stroke-opacity:1}}
-            .step{animation:pulse 2.5s ease-in-out infinite}
+            .card{animation:pulse 2.6s ease-in-out infinite}
             @media (prefers-reduced-motion:reduce){*{animation:none!important}}
           </style>
           <rect width="1600" height="900" class="bg"/>
-          <text x="100" y="90" class="tag" fill="#38bdf8">OPERATING PLAYBOOK · PASSIVE CONSUMER → VALUE PRODUCER</text>
-          <text x="100" y="152" class="title">စနစ်နှစ်ခုလုံးကို ပညာသတိနဲ့ အသုံးချမယ့် အဆင့် ၄ ဆင့်</text>
-          <rect x="100" y="220" width="670" height="260" rx="20" fill="#111c34" stroke="#38bdf8" stroke-width="2.5" class="step"/>
-          <text x="140" y="275" class="tag" fill="#38bdf8">STEP 1 · EARN &amp; SELF-EDUCATE</text>
-          <text x="140" y="328" class="h2">ကိုယ်တိုင် သင်ယူပြီး ဝင်ငွေစွမ်းအား မြှင့်ပါ</text>
-          <text x="140" y="382" class="body">• အလုပ်ရှင်/ဈေးကွက် လိုအပ်တဲ့ High-ROI Skill ယူပါ</text>
-          <text x="140" y="424" class="body">• ခွင့်ပြုချက် မစောင့်ဘဲ Portfolio နဲ့ တန်ဖိုး ပြသပါ</text>
-          <rect x="830" y="220" width="670" height="260" rx="20" fill="#171936" stroke="#a78bfa" stroke-width="2.5" class="step"/>
-          <text x="870" y="275" class="tag" fill="#c084fc">STEP 2 · 6-MONTH EMERGENCY BUFFER</text>
-          <text x="870" y="328" class="h2">အရေးပေါ်ရန်ပုံငွေ ၆ လစာ အရင် စုပါ</text>
-          <text x="870" y="382" class="body">• ရင်းနှီးမြှုပ်နှံမှု မစမီ စိတ်အေးချမ်းမှု အရင် ဝယ်ပါ</text>
-          <text x="870" y="424" class="body">• အရေးပေါ်ဖြစ်ရင် ပိုင်ဆိုင်မှု အရှုံးခံ မရောင်းရအောင်</text>
-          <rect x="100" y="520" width="670" height="260" rx="20" fill="#0d281f" stroke="#22c55e" stroke-width="2.5" class="step"/>
-          <text x="140" y="575" class="tag" fill="#4ade80">STEP 3 · INVEST IN SKILLS &amp; ASSETS</text>
-          <text x="140" y="628" class="h2">ထုတ်လုပ်နိုင်စွမ်းရှိ Assets ထဲ ရင်းနှီးပါ</text>
-          <text x="140" y="682" class="body">• ဝင်ငွေပြန်ထုတ်ပေးမယ့် ကိရိယာ၊ လုပ်ငန်း၊ ပိုင်ဆိုင်မှု</text>
-          <text x="140" y="724" class="body">• ကြွားဝါစရာ Liabilities ထက် Assets ကို ဦးစားပေးပါ</text>
-          <rect x="830" y="520" width="670" height="260" rx="20" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2.5" class="step"/>
-          <text x="870" y="575" class="tag" fill="#fbbf24">STEP 4 · HEDGE INFLATION &amp; COMPOUND</text>
-          <text x="870" y="628" class="h2">ငွေဖောင်းပွမှု ကာကွယ်ပြီး ရေရှည် စုပေါင်းပါ</text>
-          <text x="870" y="682" class="body">• တစ်နေရာတည်း ပုံမအပ်ဘဲ ခွဲဝေ ထိန်းသိမ်းပါ</text>
-          <text x="870" y="724" class="body">• နှစ် ၅–၁၀ နှစ် ရေရှည် Compounding ကို စောင့်ပါ</text>
-        </svg>
-
-    # Slide 8: Recap & 3 System Audit Questions
-    - id: s8-recap
-      contentType: html
-      name: "မည်သည့်စနစ်ကိုမဆို စစ်ဆေးမေးခွန်း ၃ ခု"
-      content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <style>
-            .bg{fill:#0b1120}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .h2{font:700 30px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .body{font:500 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .tag{font:700 20px system-ui,sans-serif;letter-spacing:1.5px}
-            @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-            .q1{animation:fadeUp .5s ease-out both}.q2{animation:fadeUp .5s .2s ease-out both}.q3{animation:fadeUp .5s .4s ease-out both}
-            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
-          </style>
-          <rect width="1600" height="900" class="bg"/>
-          <text x="100" y="90" class="tag" fill="#38bdf8">SYSTEMS THINKING TOOLKIT · LESSON 18 SUMMARY</text>
-          <text x="100" y="152" class="title">ဘယ်စနစ်ကိုမဆို စစ်ဆေးမေးရမယ့် မေးခွန်း ၃ ခု</text>
-          <g class="q1">
-            <rect x="100" y="220" width="1400" height="145" rx="20" fill="#111c34" stroke="#38bdf8" stroke-width="2.5"/>
-            <text x="150" y="280" class="h2" fill="#38bdf8">၁။ ဒီစနစ်ကို ဘယ်ရာစုမှာ ဘယ်သူတွေက တည်ထောင်ခဲ့တာလဲ?</text>
-            <text x="150" y="330" class="body">သဘာဝနိယာမ မဟုတ်ဘူး — သမိုင်းခေတ်တစ်ခုမှာ လူသားတွေ ဒီဇိုင်းဆွဲခဲ့တဲ့ စည်းကမ်းတွေပါ</text>
-          </g>
-          <g class="q2">
-            <rect x="100" y="395" width="1400" height="145" rx="20" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2.5"/>
-            <text x="150" y="455" class="h2" fill="#fbbf24">၂။ အဲဒီခေတ်က ဘယ်ပြဿနာကို ဖြေရှင်းဖို့ ဖန်တီးခဲ့တာလဲ?</text>
-            <text x="150" y="505" class="body">ကျောင်း = စက်မှုခေတ် စာတတ်မြောက်မှု · ဘဏ် = အရင်းအနှီး လည်ပတ်မှုနဲ့ ချေးငွေ ဖန်တီးမှု</text>
-          </g>
-          <g class="q3">
-            <rect x="100" y="570" width="1400" height="145" rx="20" fill="#0d281f" stroke="#22c55e" stroke-width="3"/>
-            <text x="150" y="630" class="h2" fill="#4ade80">၃။ ကောင်းတဲ့အပိုင်းကို ယူသုံးပြီး ခေတ်နောက်ကျတဲ့ Script ကို ဘယ်လို Upgrade လုပ်မလဲ?</text>
-            <text x="150" y="680" class="body">ကျောင်း + ကိုယ်တိုင်သင်ယူမှု · ဘဏ် + ငွေကြေးပညာနဲ့ Assets = လွတ်လပ်တဲ့ ဘဝ မဟာဗျူဟာ</text>
-          </g>
-          <text x="800" y="790" text-anchor="middle" class="h2" fill="#c084fc">နောက်ဆုံး သင်ခန်းစာ ၁၉: Reality vs. Perspective &amp; Game Theory (Course Finale)</text>
+          <text x="100" y="90" class="tag" fill="#22c55e">LIBERATION TOOLKIT · LESSON 18 SUMMARY</text>
+          <text x="100" y="152" class="title">စနစ်တွေရဲ့ သမိုင်းကို နားလည်ပြီးနောက် လက်တွေ့ကျင့်သုံးရမည့် ၄ ချက်</text>
+          <rect x="95" y="215" width="675" height="240" rx="20" fill="#111c34" stroke="#38bdf8" stroke-width="2.5" class="card"/>
+          <text x="135" y="270" class="tag" fill="#38bdf8">1 · QUESTION THE MODEL (KANT'S LENS)</text>
+          <text x="135" y="322" class="h2">မမြင်ရတဲ့ ပုံပြင်တွေကို မေးခွန်းထုတ်ပါ</text>
+          <text x="135" y="374" class="body">• ပကတိအရှိတရားနဲ့ လူလုပ်စနစ်ကို ခွဲမြင်ပါ</text>
+          <text x="135" y="414" class="body">• ကိုယ့်အမြင်ကို သမိုင်းနဲ့ လက်တွေ့ရလဒ်နဲ့ စမ်းသပ်ပါ</text>
+          <rect x="830" y="215" width="675" height="240" rx="20" fill="#2b1b0e" stroke="#f59e0b" stroke-width="2.5" class="card"/>
+          <text x="870" y="270" class="tag" fill="#fbbf24">2 · PROTECT YOUR ATTENTION &amp; ENERGY</text>
+          <text x="870" y="322" class="h2">ကိုယ့်အာရုံစိုက်မှုနဲ့ စွမ်းအင်ကို ကာကွယ်ပါ</text>
+          <text x="870" y="374" class="body">• မလိုအပ်တဲ့ အကြွေးနဲ့ Status ဂိမ်းထဲ ဝင်မပါပါနဲ့</text>
+          <text x="870" y="414" class="body">• ငွေကို ဘုရားမလုပ်ဘဲ လွတ်လပ်မှုအတွက် ကိရိယာလုပ်ပါ</text>
+          <rect x="95" y="490" width="675" height="240" rx="20" fill="#171936" stroke="#a78bfa" stroke-width="2.5" class="card"/>
+          <text x="135" y="545" class="tag" fill="#c084fc">3 · LEARN LIKE AN APPRENTICE</text>
+          <text x="135" y="597" class="h2">ကျောင်းကို သုံး — လက်တွေ့နဲ့ Mentor ရှာပါ</text>
+          <text x="135" y="649" class="body">• အမှတ်နဲ့ ဘွဲ့က ကိုယ့်တန်ဖိုးကို မသတ်မှတ်စေနဲ့</text>
+          <text x="135" y="689" class="body">• ကိုယ်တိုင် မေးခွန်းထုတ်၊ လက်တွေ့လုပ်ရင်း ပညာရှာပါ</text>
+          <rect x="830" y="490" width="675" height="240" rx="20" fill="#0d281f" stroke="#22c55e" stroke-width="2.5" class="card"/>
+          <text x="870" y="545" class="tag" fill="#4ade80">4 · CHOOSE EUDAIMONIA &amp; COHESION</text>
+          <text x="870" y="597" class="h2">Altruism နဲ့ စွမ်းရည်ကို မျှတအောင် တည်ဆောက်ပါ</text>
+          <text x="870" y="649" class="body">• Energetic · Open · Cohesive စိတ်ထား ထိန်းသိမ်းပါ</text>
+          <text x="870" y="689" class="body">• မိသားစု၊ အသိုင်းအဝိုင်းနဲ့ အဓိပ္ပာယ်ရှိ ဘဝ တည်ဆောက်ပါ</text>
+          <text x="800" y="805" text-anchor="middle" class="h2" fill="#c084fc">နောက်ဆုံး သင်ခန်းစာ ၁၉: Reality vs. Perspective &amp; Game Theory (Course Finale)</text>
         </svg>
 
   whiteboardAssets:
-    # Board 1 (Scene 4): Fractional Reserve Banking & Credit Creation
+    # Board 1 (Scene 3): How Banks Create Money Out of Nothing ($5M -> $9.5M)
     - {
         id: b1-title,
         kind: text,
@@ -622,7 +747,7 @@ lesson:
         y: 162,
         width: 820,
         height: 46,
-        text: "Fractional Reserve Banking ငွေပွားပုံ",
+        text: "ဘဏ်တွေ ငွေကို ဘာမှမရှိရာက ဖန်တီးပုံ",
         fontSize: 36,
       }
     - {
@@ -631,7 +756,7 @@ lesson:
         x: 265,
         y: 235,
         width: 235,
-        height: 110,
+        height: 112,
         rounded: true,
         strokeColor: "#1971c2",
       }
@@ -643,7 +768,7 @@ lesson:
         y: 250,
         width: 225,
         height: 36,
-        text: "အပ်ငွေ ၁၀၀",
+        text: "အပ်ငွေ $5M",
         fontSize: 28,
         strokeColor: "#1971c2",
       }
@@ -655,7 +780,7 @@ lesson:
         y: 296,
         width: 225,
         height: 34,
-        text: "ဘဏ်ထဲ စအပ်",
+        text: "အတိုး ၁% ပေး",
         fontSize: 28,
       }
     - {
@@ -663,7 +788,7 @@ lesson:
         kind: freedraw,
         stroke: arrow-right,
         x: 505,
-        y: 270,
+        y: 272,
         width: 40,
         height: 38,
         strokeColor: "#f08c00",
@@ -674,7 +799,7 @@ lesson:
         x: 550,
         y: 235,
         width: 225,
-        height: 110,
+        height: 112,
         rounded: true,
         strokeColor: "#6741d9",
       }
@@ -698,7 +823,7 @@ lesson:
         y: 296,
         width: 215,
         height: 34,
-        text: "၁၀ သိန်း ချန်",
+        text: "$0.5M ချန်",
         fontSize: 28,
       }
     - {
@@ -706,7 +831,7 @@ lesson:
         kind: freedraw,
         stroke: arrow-right,
         x: 780,
-        y: 270,
+        y: 272,
         width: 40,
         height: 38,
         strokeColor: "#f08c00",
@@ -717,7 +842,7 @@ lesson:
         x: 825,
         y: 235,
         width: 255,
-        height: 110,
+        height: 112,
         rounded: true,
         strokeColor: "#2f9e44",
         backgroundColor: "#d3f9d8",
@@ -731,7 +856,7 @@ lesson:
         y: 250,
         width: 245,
         height: 36,
-        text: "ချေးငွေ ၉၀%",
+        text: "ချေးငွေ $4.5M",
         fontSize: 28,
         strokeColor: "#2f9e44",
       }
@@ -743,59 +868,59 @@ lesson:
         y: 296,
         width: 245,
         height: 34,
-        text: "၉၀ သိန်း ထုတ်ချေး",
+        text: "အတိုး ၁၀% ချေး",
         fontSize: 28,
       }
     - {
-        id: b1-cycle,
+        id: b1-real,
         kind: rectangle,
         x: 265,
-        y: 385,
+        y: 382,
         width: 815,
-        height: 92,
+        height: 94,
         rounded: true,
         strokeColor: "#f08c00",
         backgroundColor: "#fff3bf",
         fillStyle: hachure,
       }
     - {
-        id: b1-cycle-t,
+        id: b1-real-t,
         kind: text,
         align: center,
         x: 275,
-        y: 412,
+        y: 410,
         width: 795,
         height: 38,
-        text: "၉၀ ပြန်အပ် → ၈၁ ထပ်ချေး → စုစုပေါင်း ၁,၀၀၀ သိန်းအထိ ပွား!",
+        text: "စာအုပ်: $0.5M · လက်တွေ့: $5M + $4.5M = $9.5M!",
         fontSize: 28,
         strokeColor: "#f08c00",
       }
     - {
-        id: b1-take,
+        id: b1-bank,
         kind: rectangle,
         x: 265,
-        y: 512,
+        y: 508,
         width: 815,
-        height: 92,
+        height: 94,
         rounded: true,
         strokeColor: "#e03131",
         backgroundColor: "#ffe3e3",
         fillStyle: hachure,
       }
     - {
-        id: b1-take-t,
+        id: b1-bank-t,
         kind: text,
         align: center,
         x: 275,
-        y: 539,
+        y: 536,
         width: 795,
         height: 38,
-        text: "ငွေပွား → ငွေသားတန်ဖိုးကျ → Skills & Assets ပိုင်!",
+        text: "Bank Run + ဘုရင်မဆပ် → ဗဟိုဘဏ် (1694) ပေါ်!",
         fontSize: 28,
         strokeColor: "#e03131",
       }
 
-    # Board 2 (Scene 7): Worked 3-Option Financial & Self-Education Quiz
+    # Board 2 (Scene 7): Worked 3-Option Liberation Quiz
     - {
         id: q-title,
         kind: text,
@@ -803,14 +928,14 @@ lesson:
         y: 162,
         width: 820,
         height: 46,
-        text: "Quiz: အသက် ၂၆၊ စုငွေ သိန်း ၁၀၀ ရရင် ဘာလုပ်မလဲ?",
+        text: "Quiz: စနစ်ကို မြင်လာရင် ဘယ်လမ်း ရွေးမလဲ?",
         fontSize: 36,
       }
     - {
         id: q-a,
         kind: rectangle,
         x: 270,
-        y: 238,
+        y: 236,
         width: 790,
         height: 74,
         rounded: true,
@@ -820,17 +945,17 @@ lesson:
         id: q-a-t,
         kind: text,
         x: 290,
-        y: 256,
+        y: 254,
         width: 750,
         height: 36,
-        text: "က) ဘဏ်/အိမ်မှာ ငွေသားချည်း ၅ နှစ် စုထားမယ်",
+        text: "က) အကြွေးနဲ့ Status ဂိမ်းထဲ မျက်စိမှိတ်လိုက်",
         fontSize: 28,
       }
     - {
         id: q-b,
         kind: rectangle,
         x: 270,
-        y: 332,
+        y: 330,
         width: 790,
         height: 74,
         rounded: true,
@@ -840,17 +965,17 @@ lesson:
         id: q-b-t,
         kind: text,
         x: 290,
-        y: 350,
+        y: 348,
         width: 750,
         height: 36,
-        text: "ခ) ၁ လ ၂၀% မြတ်မယ်ဆိုတဲ့ Scheme ထဲ အကုန်ထည့်မယ်",
+        text: "ခ) မတရားဘူးဆိုပြီး ဘာမှမလုပ်ဘဲ လက်လျှော့",
         fontSize: 28,
       }
     - {
         id: q-c,
         kind: rectangle,
         x: 270,
-        y: 426,
+        y: 424,
         width: 790,
         height: 86,
         rounded: true,
@@ -862,10 +987,10 @@ lesson:
         id: q-c-t,
         kind: text,
         x: 290,
-        y: 450,
-        width: 710,
+        y: 448,
+        width: 705,
         height: 36,
-        text: "ဂ) ၆ လစာ Buffer + High-ROI Skill + Assets ခွဲရင်းနှီး",
+        text: "ဂ) အာရုံထိန်း + စွမ်းရည် + Eudaimonia ဘဝ",
         fontSize: 28,
         strokeColor: "#2f9e44",
       }
@@ -874,7 +999,7 @@ lesson:
         kind: freedraw,
         stroke: check,
         x: 1004,
-        y: 446,
+        y: 444,
         width: 44,
         height: 44,
         strokeColor: "#2f9e44",
@@ -883,10 +1008,10 @@ lesson:
         id: q-why,
         kind: text,
         x: 270,
-        y: 542,
+        y: 540,
         width: 810,
         height: 42,
-        text: "လုံခြုံမှု + ဝင်ငွေတိုး + Inflation ကာကွယ် ၃ ခုတွဲ!",
+        text: "ငွေက ကိရိယာ — စွမ်းအင်နဲ့ အသိုင်းအဝိုင်းကသာ တန်ဖိုး!",
         fontSize: 28,
         strokeColor: "#1971c2",
       }
@@ -904,165 +1029,136 @@ runtime:
   environment: {}
 
 scenes:
-  - id: hook
-    chapter: နေ့စဉ်ဘဝရဲ့ မမြင်ရတဲ့ ပဟေဠိ နှစ်ခု
+  - id: hook-power-alchemy
+    chapter: အာဏာဆိုတာ Alchemy — Kant နှင့် မမြင်ရတဲ့ အယူအဆ ၃ ခု
     narration: >-
-      [[mark:h-open]] မင်္ဂလာပါ ခင်ဗျာ။ ပြီးခဲ့တဲ့ သင်ခန်းစာ ၁၇ မှာ ကိုယ်ပိုင် Career Portfolio တည်ဆောက်နည်းနဲ့
-      အလုပ်ရှာဖွေရေး မဟာဗျူဟာကို လေ့လာခဲ့ကြပြီးပါပြီ။ ဒီနေ့ သင်ခန်းစာ ၁၈ မှာတော့ ကျွန်တော်တို့ ဘဝတစ်ခုလုံးကို
-      နောက်ကွယ်ကနေ တိတ်တဆိတ် ထိန်းချုပ်နေတဲ့ စနစ်ကြီး နှစ်ခုအကြောင်း ဖွင့်ကြည့်ကြမှာ ဖြစ်ပါတယ်။
-      [[mark:h-p1]] ပထမ ပဟေဠိကို ကြည့်ပါ။ မူလတန်းကနေ တက္ကသိုလ် ဘွဲ့ရတဲ့အထိ ၁၆ နှစ်လုံး ခေါင်းလောင်းသံတိုင်း
-      အချိန်မှန် လိုက်နာပြီး စာမေးပွဲတိုင်း ဂုဏ်ထူးရခဲ့တဲ့ ကျောင်းသားတစ်ယောက် ရှိတယ် ဆိုပါစို့။ ဒါပေမဲ့
-      အလုပ်ခွင်ထဲ ရောက်လို့ Syllabus လည်း မရှိ၊ အဖြေမှန်စာအုပ်လည်း မရှိတဲ့ ပြဿနာတစ်ခုကို ကိုယ်တိုင် ဖန်တီး
-      ဖြေရှင်းပါ ဆိုတဲ့အခါ ဘာကြောင့် လမ်းပျောက်သွားတတ်တာလဲ။
-      [[mark:h-os]] အကြောင်းရင်းက ရိုးရှင်းပါတယ်။ ကျွန်တော်တို့ ဘဝရဲ့ နောက်ကွယ်မှာ မမြင်ရတဲ့ Operating System
-      နှစ်ခု အမြဲ Run နေလို့ပါ။ ပထမ တစ်ခုက ကျောင်းပညာရေးစနစ် ဖြစ်ပြီး၊ ဒုတိယ တစ်ခုကတော့ ငွေကြေးနဲ့
-      ဘဏ်စနစ် ဖြစ်ပါတယ်။
-      [[mark:h-p2]] အခု ဒုတိယ ပဟေဠိကို ကြည့်ကြည့်ပါ။ ရန်ကုန်က လူငယ်တစ်ယောက်က ချွေတာစုဆောင်းလို့ ငွေသိန်း
-      ၁၀၀ ရလာတယ် ဆိုပါစို့။ မစွန့်စားရဲလို့ လုံခြုံအောင် ဆိုပြီး အဲဒီ သိန်း ၁၀၀ ကို ငွေသားအတိုင်းပဲ
-      သေတ္တာထဲမှာ ၅ နှစ်ကနေ ၁၀ နှစ်အထိ သိမ်းထားလိုက်ပါတယ်။
-      [[mark:h-y5]] ၅ နှစ် ကြာတဲ့အခါ ငွေစက္ကူအရေအတွက်က သိန်း ၁၀၀ အပြည့် ရှိနေတုန်းပါပဲ။ ဘယ်သူမှ ခိုးမသွားပါဘူး။
-      ဒါပေမဲ့ မြန်မာပြည်လို ငွေဖောင်းပွမှု နှစ်စဉ် ၁၅ ရာခိုင်နှုန်း ဝန်းကျင် ရှိတဲ့ ပတ်ဝန်းကျင်မှာ အဲဒီ သိန်း ၁၀၀
-      ရဲ့ တကယ့် ဝယ်နိုင်အားက တစ်ဝက်နီးပါး ကျဆင်းသွားပါပြီ။
-      [[mark:h-y10]] ၁၀ နှစ် ပြည့်တဲ့အခါကျတော့ အရင် သိန်း ၁၀၀ နဲ့ ဝယ်လို့ရခဲ့တဲ့ ပစ္စည်းတွေရဲ့ လေးပုံတစ်ပုံ
-      လောက်ပဲ ဝယ်နိုင်တော့ပြီး တန်ဖိုး ၇၅ ရာခိုင်နှုန်းနီးပါး တိတ်တဆိတ် အရည်ပျော်သွားပါတယ်။ ဘာကြောင့် ဒီလို
-      ဖြစ်နေတာလဲ။ ဒီစနစ် နှစ်ခုလုံးရဲ့ သမိုင်းနဲ့ အတွင်းယန္တရားကို ဒီနေ့ အခြေခံကနေ ရှင်းလင်းသွားပါမယ်။
+      [[mark:h-open]] မင်္ဂလာပါ ခင်ဗျာ။ ပြီးခဲ့တဲ့ သင်ခန်းစာ ၁၇ မှာ ကိုယ်ပိုင် Career Portfolio တည်ဆောက်နည်းကို
+      လေ့လာခဲ့ကြပြီးပါပြီ။ ဒီနေ့ သင်ခန်းစာ ၁၈ မှာတော့ ကျွန်တော်တို့ ဘဝနဲ့ Career တစ်ခုလုံးကို ဝန်းရံထားတဲ့
+      ပိုကြီးမားတဲ့ မေးခွန်းတစ်ခုကို ဖွင့်ကြည့်ကြမှာ ဖြစ်ပါတယ်။ အဲဒါကတော့ ကမ္ဘာပေါ်မှာ အာဏာဆိုတာ တကယ်
+      ဘယ်လို အလုပ်လုပ်သလဲ ဆိုတဲ့ မေးခွန်းပါ။
+      [[mark:h-kant]] အနောက်တိုင်း ဒဿနပညာရှင်ကြီး Immanuel Kant က အလွန်နက်နဲတဲ့ အချက်တစ်ခုကို ထောက်ပြခဲ့ပါတယ်။
+      လူသားတွေဟာ ပကတိ အရှိတရား ဖြစ်တဲ့ Noumena ကို ဘယ်တော့မှ တိုက်ရိုက် မသိနိုင်ပါဘူး။ ကျွန်တော်တို့ရဲ့
+      အာရုံခံအင်္ဂါနဲ့ ဦးနှောက်က ပြန်ပုံဖော်ပေးတဲ့ Phenomena ဆိုတဲ့ ကမ္ဘာကိုပဲ မြင်ရတာပါ။
+      [[mark:h-model]] ဒါကြောင့် ပစ္စုပ္ပန်မှာ ဖြစ်နေတဲ့ ကမ္ဘာ့အရေးအခင်းတွေကို လေ့လာပြီး ကိုယ်ပိုင် ခွဲခြမ်းစိတ်ဖြာမှု
+      Model တစ်ခု ဆောက်ပါ။ AI Model ကို လက်တွေ့နဲ့ စမ်းသပ်သလို အဲဒီ Model နဲ့ အနာဂတ်ကို ခန့်မှန်းစမ်းသပ်ကြည့်ပါ။
+      ပြီးမှ အဲဒီအမြင်နဲ့ အတိတ်သမိုင်းကို ပြန်ဖတ်တဲ့အခါ ကျောင်းမှာ သင်ခဲ့ရတဲ့ သမိုင်းနောက်ကွယ်က လျှို့ဝှက်သမိုင်းကို
+      မြင်လာပါလိမ့်မယ်။
+      [[mark:h-alch]] အဲဒီ လျှို့ဝှက်သမိုင်းရဲ့ အနှစ်ချုပ်က တစ်ကြောင်းတည်းပါ။ အာဏာဆိုတာ ရှေးခေတ်က ခဲကို ရွှေဖြစ်အောင်
+      ပြောင်းချင်ခဲ့တဲ့ Alchemy ပါပဲ။ ဘာမှမရှိတဲ့ အရာ Nothing တစ်ခုကို လူသန်းပေါင်းများစွာက အရာအားလုံး
+      Everything အဖြစ် ယုံကြည်ပြီး ဘဝတစ်ခုလုံး ပုံအပ်အောင် ဖန်တီးနိုင်စွမ်းကို အာဏာလို့ ခေါ်ပါတယ်။
+      [[mark:h-3c]] အဲဒီ အာဏာက ကျွန်တော်တို့ နေ့စဉ်ဘဝထဲ ထည့်သွင်းထားတဲ့ မမြင်ရတဲ့ အယူအဆကြီး သုံးခု ရှိပါတယ်။
+      ပထမက ငွေကြေး Money၊ ဒုတိယက တစ်ဦးချင်းဝါဒ The Individual၊ တတိယကတော့ နိုင်ငံတော် The Nation-State
+      ဖြစ်ပါတယ်။ လွန်ခဲ့တဲ့ နှစ်တစ်ထောင်က လူတစ်ယောက်ကို ဒီသုံးခု ရှင်းပြရင် သူ အံ့သြသွားမှာပါ။
+      [[mark:h-game]] နောက်ထပ် ပဟေဠိတစ်ခု တွေးကြည့်ပါ။ ဖွံ့ဖြိုးဆဲနိုင်ငံတွေက အတော်ဆုံး လူငယ်တွေဟာ ဘာကြောင့်
+      ကိုယ့်မိခင်ဘာသာထက် အင်္ဂလိပ်စာကို အချိန်ပိုပေးပြီး၊ အမေရိကန်ဒေါ်လာနောက် လိုက်ကာ၊ အနောက်နိုင်ငံတွေဆီ
+      ပြောင်းရွှေ့ဖို့ အိပ်မက်မက်နေကြတာလဲ။ ဒီကမ္ဘာ့ဂိမ်းကြီးကို ဘယ်သူက ဘယ်သမိုင်းမှာ ဒီဇိုင်းဆွဲခဲ့သလဲ ဆိုတာ
+      ဒီနေ့ အခြေခံကနေ ဖွင့်ကြည့်ကြပါမယ်။
     sources:
       - {
-          title: "John Taylor Gatto — Weapons of Mass Instruction",
-          url: "https://www.newsociety.com/Books/W/Weapons-of-Mass-Instruction",
+          title: "Immanuel Kant — Critique of Pure Reason (Stanford Encyclopedia of Philosophy)",
+          url: "https://plato.stanford.edu/entries/kant/",
         }
       - {
-          title: "Niall Ferguson — The Ascent of Money",
-          url: "https://www.niallferguson.com/books/the-ascent-of-money",
+          title: "Predictive History / Prof. Jiang — Secret History #1: How Power Works & Game Theory #6: The World's Bank",
+          url: "https://nexteditor.dev",
         }
     actions:
-      - { id: show-s1a, type: slide.show, at: { mark: h-open, offsetMs: -400 }, slideId: s1-hook-1 }
-      - { id: pt-s1a-p1, type: slide.point, at: { mark: h-p1 }, target: { x: 0.27, y: 0.65 } }
-      - { id: pt-s1a-os, type: slide.point, at: { mark: h-os }, target: { x: 0.73, y: 0.52 } }
-      - { id: show-s1b, type: slide.show, at: { mark: h-p2 }, slideId: s1-hook-2 }
-      - { id: pt-s1b-y5, type: slide.point, at: { mark: h-y5 }, target: { x: 0.50, y: 0.50 } }
-      - { id: pt-s1b-y10, type: slide.point, at: { mark: h-y10 }, target: { x: 0.80, y: 0.50 } }
+      - {
+          id: show-s1a,
+          type: slide.show,
+          at: { mark: h-open, offsetMs: -400 },
+          slideId: s1-kant-alchemy,
+        }
+      - { id: pt-s1a-kant, type: slide.point, at: { mark: h-kant }, target: { x: 0.27, y: 0.48 } }
+      - { id: pt-s1a-mod, type: slide.point, at: { mark: h-model }, target: { x: 0.27, y: 0.67 } }
+      - { id: pt-s1a-alch, type: slide.point, at: { mark: h-alch }, target: { x: 0.73, y: 0.48 } }
+      - { id: show-s1b, type: slide.show, at: { mark: h-3c }, slideId: s1-three-constructs }
+      - { id: pt-s1b-3c, type: slide.point, at: { mark: h-3c }, target: { x: 0.50, y: 0.44 } }
+      - { id: pt-s1b-game, type: slide.point, at: { mark: h-game }, target: { x: 0.50, y: 0.80 } }
 
-  - id: school-system-origin
-    chapter: ကျောင်းပညာရေးစနစ်၏ သမိုင်းနှင့် အစွန်းနှစ်ဖက်
+  - id: schooling-obedience
+    chapter: ကျောင်းပညာရေးစနစ်၏ လျှို့ဝှက်သမိုင်း — War Societies နှင့် Soft Power
     narration: >-
-      [[mark:sc-open]] အရင်ဆုံး ပထမ ပဟေဠိဖြစ်တဲ့ ကျောင်းပညာရေးစနစ်ရဲ့ မူလသမိုင်းကို ပြန်ကြည့်ကြရအောင်ပါ။
-      ကမ္ဘာပေါ်က နိုင်ငံတိုင်းမှာ ဘာကြောင့် ကလေးတွေကို အသက်တူအုပ်စု ခွဲပြီး၊ အတန်းလိုက် စားပွဲတွေမှာ ထိုင်ခိုင်းကာ
-      ၄၅ မိနစ်တစ်ခါ ခေါင်းလောင်းတီးပြီး ဘာသာရပ် ပြောင်းသင်နေကြတာလဲ။
-      [[mark:sc-pru]] ဒါက သဘာဝတရားအတိုင်း ရှိခဲ့တာ မဟုတ်ပါဘူး။ ၁၇၆၃ ခုနှစ် ဥရောပက Prussia နိုင်ငံမှာ ဘုရင်
-      Frederick the Great က နိုင်ငံသားတိုင်း မဖြစ်မနေ ကျောင်းတက်ရမယ့် Prussian Education Model ကို စတင်
-      တည်ထောင်ခဲ့တာ ဖြစ်ပါတယ်။ အဓိက ရည်ရွယ်ချက်က စည်းကမ်းရှိတဲ့ စစ်သားတွေနဲ့ အမိန့်နာခံတတ်တဲ့ အစိုးရဝန်ထမ်းတွေ
-      မွေးထုတ်ဖို့ပါ။
-      [[mark:sc-mann]] နောက်ပိုင်း ၁၈၄၀ ကျော်မှာ အမေရိကန် ပညာရေးပြုပြင်ပြောင်းလဲရေးသမား Horace Mann က Prussia
-      ကို ကိုယ်တိုင် သွားလေ့လာပြီး ဒီစနစ်ကို အမေရိကန်နဲ့ ကမ္ဘာတစ်ဝန်း ဖြန့်ဝေခဲ့ပါတယ်။ အဲဒီအချိန်က စက်မှုတော်လှန်ရေး
-      ခေတ်ဖြစ်လို့ စက်ရုံကြီးတွေမှာ အချိန်တိကျပြီး ညွှန်ကြားချက်အတိုင်း တစ်သမတ်တည်း လုပ်နိုင်မယ့် လုပ်သားတွေ
-      အများကြီး လိုအပ်နေချိန် ဖြစ်ပါတယ်။
-      [[mark:sc-feat]] ပညာရေးဝေဖန်ရေးသမား John Taylor Gatto ရဲ့ Weapons of Mass Instruction နဲ့ Sir Ken Robinson
-      ရဲ့ Creative Schools စာအုပ်တွေမှာ ထောက်ပြထားသလိုပဲ၊ ကျောင်းခေါင်းလောင်းသံက စက်ရုံအချိန်ဆိုင်း ပြောင်းသံနဲ့
-      တူပြီး၊ အသက်တူအုပ်စု ခွဲတာက စက်ရုံက ထုတ်လုပ်တဲ့ နေ့စွဲအလိုက် Batch ခွဲတာနဲ့ တစ်ထပ်တည်း ဖြစ်နေပါတယ်။
-      [[mark:sc-good]] ဒါပေမဲ့ ဒီနေရာမှာ အရမ်းအရေးကြီးတဲ့ မျှတတဲ့ အမြင်တစ်ခု ရှိပါတယ်။ ကျောင်းစနစ်ဟာ ရန်သူ
-      မဟုတ်သလို မကောင်းဆိုးဝါးလည်း မဟုတ်ပါဘူး။ နှစ် ၂၀၀ အတွင်း ကမ္ဘာ့လူဦးရေရဲ့ စာတတ်မြောက်မှုနှုန်းကို
-      ၁၀ ရာခိုင်နှုန်းလောက်ကနေ ၈၅ ရာခိုင်နှုန်းကျော်အထိ မြှင့်တင်ပေးနိုင်ခဲ့တာ ဒီစနစ်ရဲ့ ကြီးမားတဲ့
-      အောင်မြင်မှုပါ။ အခြေခံ သင်္ချာ၊ ဘာသာစကားနဲ့ လူမှုဆက်ဆံရေး စည်းကမ်းတွေကိုလည်း ကျောင်းက ပေးခဲ့ပါတယ်။
-      [[mark:sc-trap]] ပြဿနာက ကျောင်းရှိနေတာ မဟုတ်ဘဲ၊ ကျောင်းတက်ခြင်း Schooling ကို တစ်သက်တာ ပညာရှာခြင်း
-      Education လို့ ထင်မှားမိတာပါ။ ကျောင်းစနစ်က ကိုယ်တိုင် သင်ယူတတ်မှု၊ ငွေကြေးပညာ၊ အဖြေမသိသေးတဲ့ ပြဿနာ
-      ဖြေရှင်းမှုတွေကို သင်ဖို့ မူလကတည်းက ဒီဇိုင်းဆွဲမထားခဲ့ပါဘူး။
-      [[mark:sc-up]] ဒါကြောင့် ကျွမ်းကျင်သူရဲ့ နည်းလမ်းက ရှင်းပါတယ်။ ကျောင်းပညာနဲ့ ဘွဲ့လက်မှတ်ကို အခြေခံ
-      Foundation အဖြစ် ယူသုံးပါ။ ပြီးရင်တော့ ဆရာပေးမယ့် Syllabus နဲ့ ခွင့်ပြုချက်ကို တစ်သက်လုံး စောင့်မနေဘဲ
-      ကိုယ့်ရဲ့ ပညာရေးကို ကိုယ်တိုင် တာဝန်ယူပြီး တစ်သက်တာ သင်ယူသွားရမှာ ဖြစ်ပါတယ်။
+      [[mark:sc-open]] ပထမဆုံး ကျောင်းပညာရေးစနစ်ရဲ့ လျှို့ဝှက်သမိုင်းကို ကြည့်ကြရအောင်ပါ။ လူသားသမိုင်း တစ်လျှောက်
+      နှစ်ထောင်ပေါင်းများစွာမှာ တကယ့်ပညာကို ဘယ်လို သင်ခဲ့ကြသလဲ။ ဆရာဝန် ဖြစ်ချင်ရင် အသက် ၁၂ နှစ်ကတည်းက
+      ဆေးရုံမှာ ဆရာကောင်းတစ်ယောက်ရဲ့ လက်ထောက်အဖြစ် ၁၀ နှစ် လက်တွေ့ လုပ်ရင်း သင်တဲ့ Apprenticeship စနစ်နဲ့ပါ။
+      [[mark:sc-app]] စဉ်းစားကြည့်ပါ။ ဆေးရုံမှာ ဆရာနဲ့ ၁၀ နှစ် လက်တွေ့ကုသခဲ့သူနဲ့၊ စာသင်ခန်းထဲ ထိုင်ပြီး စာမေးပွဲပဲ
+      ဖြေခဲ့သူ — အသက် ၃၀ မှာ ဘယ်သူ ပိုကျွမ်းမလဲ။ လူသားတိုင်းဟာ ဆရာကောင်းနဲ့ စိတ်အားထက်သန်မှု ရှိရင်
+      ဘယ်ပညာမဆို တတ်မြောက်နိုင်ပါတယ်။ လူတွေကို တော်သူနဲ့ ညံ့သူလို့ တံဆိပ်ခွဲလိုက်တာက ခေတ်သစ် ကျောင်းစနစ်ပါ။
+      [[mark:sc-war]] ဒါဆို မဖြစ်မနေ အခမဲ့ တက်ရတဲ့ Public Schooling စနစ်ကို သမိုင်းမှာ ဘယ်လူ့အဖွဲ့အစည်း သုံးခုက
+      ပထမဆုံး တီထွင်ခဲ့သလဲ။ ပထမက ရှေးဂရိက Sparta၊ ဒုတိယက ဗဟိုအမေရိကက Aztecs၊ တတိယကတော့ ၁၈ ရာစု ဥရောပက
+      Prussia ဖြစ်ပါတယ်။ ဒီသုံးခုလုံးရဲ့ တူညီချက် တစ်ခုတည်းက ဘာလဲ။ သုံးခုလုံးဟာ စစ်ရေးအခြေပြု War Societies
+      တွေ ဖြစ်ကြတာပါ။
+      [[mark:sc-sep]] ဘာကြောင့် စစ်နိုင်ငံတွေက အသက် ၅ နှစ် ၆ နှစ် ကလေးတွေကို မိဘရင်ခွင်ကနေ ခွဲထုတ်ပြီး ကျောင်းထဲ
+      ထည့်ခဲ့ကြတာလဲ။ ကလေးတစ်ယောက်က မိဘအနားမှာ ရှိနေရင် လုံခြုံတယ်လို့ ခံစားရပြီး ဆရာပြောတာကို မေးခွန်းထုတ်ရဲပါတယ်။
+      မိဘနဲ့ ခွဲထုတ်လိုက်မှ မလုံခြုံတဲ့ စိတ် ဖြစ်လာပြီး ဆရာနဲ့ နိုင်ငံတော် အာဏာပိုင်ကို လုံးဝ မှီခိုနာခံလာတာပါ။
+      [[mark:sc-soft]] နောက်ပိုင်း ဗြိတိသျှ အင်ပါယာခေတ်မှာ ကျောင်းစနစ်ဟာ Soft Power လက်နက် ဖြစ်လာပါတယ်။ ကိုလိုနီနိုင်ငံတွေမှာ
+      အင်္ဂလိပ်စာ၊ ဗြိတိသျှစာပေနဲ့ သမိုင်းကို သင်ပေးရင်း ဗဟိုအင်ပါယာ ယဉ်ကျေးမှုက ပိုသာတယ်လို့ ထင်စေခဲ့ပါတယ်။
+      တစ်ဖက်မှာလည်း Oxford နဲ့ Cambridge လို ပညာသင်ဆု လမ်းကြောင်းဖွင့်ပြီး ဒေသခံ ဉာဏ်ထက်မြက်သူတွေကို အင်ပါယာစနစ်ထဲ
+      ဆွဲသွင်းနိုင်ခဲ့ပါတယ်။
+      [[mark:sc-mil]] ဒီနေရာမှာ ဉာဏ်ထက်မြက်တဲ့ လူတွေတောင် ဘာကြောင့် စနစ်ကြီးတွေနောက် မေးခွန်းမထုတ်ဘဲ လိုက်သွားကြသလဲ
+      နားလည်ဖို့ စိတ်ပညာ စမ်းသပ်ချက် နှစ်ခု ရှိပါတယ်။ ပထမက Yale တက္ကသိုလ်က Stanley Milgram စမ်းသပ်ချက်ပါ။
+      အာဏာပိုင်က ညွှန်ကြားလိုက်ရင် သာမန်လူတွေဟာ ငါ လုပ်တာ မဟုတ်ဘူး၊ စနစ်က ခိုင်းလို့ လုပ်တာ ဆိုပြီး ကိုယ်ပိုင်
+      တာဝန်ကို လွှဲချလိုက်ကြပါတယ်။
+      [[mark:sc-asch]] ဒုတိယက Solomon Asch စမ်းသပ်ချက်ပါ။ အခန်းထဲက လူ ၁၀ ယောက်လုံးက မျဉ်းဖြောင့်တစ်ကြောင်းကို
+      စက်ဝိုင်းလို့ ဝိုင်းဖြေတဲ့အခါ ၁၁ ယောက်မြောက် လူက ကိုယ့်မျက်စိနဲ့ မြင်နေတာကိုတောင် မယုံတော့ဘဲ အုပ်စုနောက်
+      လိုက်ဖြေမိပါတယ်။ ဒါကြောင့် တကယ့် ပညာရေးနဲ့ Brainwashing ရဲ့ ကွာခြားချက်က ရှင်းပါတယ်။ မေးခွန်းထုတ်ခွင့်နဲ့
+      ကိုယ်တိုင် စဉ်းစားငြင်းပယ်ခွင့် ရှိမှ တကယ့် ပညာရေး ဖြစ်ပါတယ်။
     sources:
       - {
-          title: "Sir Ken Robinson — Creative Schools (Penguin Random House)",
-          url: "https://www.penguinrandomhouse.com/books/317014/creative-schools-by-ken-robinson-phd-and-lou-aronica/",
+          title: "Stanley Milgram — Behavioral Study of Obedience (1963)",
+          url: "https://psycnet.apa.org/record/1964-03472-001",
         }
       - {
-          title: "John Taylor Gatto — Weapons of Mass Instruction",
-          url: "https://www.newsociety.com/Books/W/Weapons-of-Mass-Instruction",
+          title: "Solomon Asch — Studies of Independence and Conformity (1956)",
+          url: "https://psycnet.apa.org/record/1957-01025-001",
         }
     actions:
-      - { id: show-s2a, type: slide.show, at: { mark: sc-open }, slideId: s2-school-origin }
-      - { id: pt-s2a-pru, type: slide.point, at: { mark: sc-pru }, target: { x: 0.19, y: 0.49 } }
-      - { id: pt-s2a-mann, type: slide.point, at: { mark: sc-mann }, target: { x: 0.50, y: 0.49 } }
-      - { id: pt-s2a-feat, type: slide.point, at: { mark: sc-feat }, target: { x: 0.81, y: 0.49 } }
-      - { id: show-s2b, type: slide.show, at: { mark: sc-good }, slideId: s2-school-nuance }
-      - { id: pt-s2b-trap, type: slide.point, at: { mark: sc-trap }, target: { x: 0.50, y: 0.52 } }
-      - { id: pt-s2b-up, type: slide.point, at: { mark: sc-up }, target: { x: 0.81, y: 0.52 } }
+      - { id: show-s2a, type: slide.show, at: { mark: sc-open }, slideId: s2-war-schools }
+      - { id: pt-s2a-app, type: slide.point, at: { mark: sc-app }, target: { x: 0.23, y: 0.50 } }
+      - { id: pt-s2a-war, type: slide.point, at: { mark: sc-war }, target: { x: 0.69, y: 0.50 } }
+      - { id: pt-s2a-sep, type: slide.point, at: { mark: sc-sep }, target: { x: 0.50, y: 0.84 } }
+      - { id: show-s2b, type: slide.show, at: { mark: sc-soft }, slideId: s2-soft-power-conformity }
+      - { id: pt-s2b-soft, type: slide.point, at: { mark: sc-soft }, target: { x: 0.20, y: 0.50 } }
+      - { id: pt-s2b-mil, type: slide.point, at: { mark: sc-mil }, target: { x: 0.50, y: 0.50 } }
+      - { id: pt-s2b-asch, type: slide.point, at: { mark: sc-asch }, target: { x: 0.80, y: 0.50 } }
 
-  - id: money-banking-history
-    chapter: ငွေကြေးနှင့် ဘဏ်စနစ် နှစ် ၅,၀၀၀ သမိုင်း
+  - id: money-banking-wb
+    chapter: ဘဏ်တွေ ငွေကို ဘာမှမရှိရာက ဘယ်လို ဖန်တီးသလဲ (Whiteboard)
     narration: >-
-      [[mark:mn-open]] အခု ဒုတိယ ပဟေဠိ ဖြစ်တဲ့ ငွေကြေးနဲ့ ဘဏ်စနစ်ရဲ့ နှစ် ၅,၀၀၀ သမိုင်းကို ကြည့်ကြရအောင်ပါ။
-      ငွေကြေးဘယ်က စလဲလို့ မေးရင် လူအများစုက ဟိုးအရင်တုန်းက ကြက်တစ်ကောင်နဲ့ ဆန်တစ်အိတ် လဲတဲ့ Barter စနစ်ကနေ
-      စတယ်လို့ ကျောင်းစာအုပ်တွေထဲမှာ ဖတ်ဖူးကြမှာပါ။
-      [[mark:mn-grb]] ဒါပေမဲ့ မနုဿဗေဒပညာရှင် David Graeber ရဲ့ နာမည်ကျော် Debt: The First 5,000 Years စာအုပ်မှာ
-      သမိုင်းအထောက်အထားတွေနဲ့ ပြန်သက်သေပြထားတာက၊ လူသားတွေဟာ ပစ္စည်းချင်း တိုက်ရိုက်လဲတာထက် ရွာထဲမှာ တစ်ယောက်နဲ့
-      တစ်ယောက် အကြွေးစာရင်း IOU မှတ်ထားတဲ့ Credit Ledger စနစ်က အရင် ပေါ်ခဲ့တာပါ။ ဘီစီ ၃၀၀၀ လောက်က
-      Mesopotamia ရွှံ့ပြားစာရင်းတွေက ဒင်္ဂါးတွေထက် နှစ် ၂,၀၀၀ ကျော် ပိုစောပါတယ်။
-      [[mark:mn-gold]] နောက်ပိုင်း ဘီစီ ၆၀၀ မှာ Lydian သတ္တုဒင်္ဂါးတွေ ပေါ်လာပြီး၊ ၁၄၀၀ ကျော် အီတလီ Medici
-      ဘဏ်တွေနဲ့ ၁၆၀၀ ကျော် ဥရောပ ပန်းထိမ်ဆရာတွေခေတ် ရောက်လာပါတယ်။ သမိုင်းပညာရှင် Niall Ferguson ရဲ့ The Ascent
-      of Money မှာ ဖော်ပြထားသလိုပဲ၊ လူတွေက ရွှေတွေကို ပန်းထိမ်ဆရာ မီးခံသေတ္တာထဲ အပ်ထားပြီး ရွှေအပ်လက်မှတ်
-      စက္ကူလေးတွေကို ဈေးထဲမှာ ငွေအဖြစ် လှည့်ပတ် သုံးလာကြပါတယ်။
-      [[mark:mn-bw]] အဲဒီကနေ တဖြည်းဖြည်း နိုင်ငံတော် ဗဟိုဘဏ်တွေ ပေါ်လာပြီး ဒုတိယကမ္ဘာစစ်အလွန် ကမ္ဘာ့စီးပွားရေးအတွက်
-      ၁၉၄၄ ခုနှစ်မှာ ချုပ်ဆိုခဲ့တဲ့ Bretton Woods သဘောတူညီချက်မှာ ကမ္ဘာ့ငွေကြေးအားလုံးကို အမေရိကန်ဒေါ်လာနဲ့ ချိတ်၊
-      ဒေါ်လာကိုတော့ ရွှေ တစ်အောင်စ ၃၅ ဒေါ်လာနှုန်းနဲ့ ချိတ်ဆက် ထိန်းချုပ်ခဲ့ကြပါတယ်။
-      [[mark:mn-1971]] ဒါပေမဲ့ ၁၉၇၁ ခုနှစ် သြဂုတ်လ ၁၅ ရက်နေ့မှာ သမိုင်းတစ်လျှောက် အကြီးမားဆုံး ငွေကြေးအပြောင်းအလဲ
-      ဖြစ်ခဲ့ပါတယ်။ အမေရိကန်သမ္မတ Nixon က ဒေါ်လာကို ရွှေနဲ့ လဲလှယ်ခွင့် အပြီးအပြတ် ဖြုတ်ချလိုက်တဲ့ Nixon Shock
-      ဖြစ်ပါတယ်။ အဲဒီနေ့ကစပြီး ကမ္ဘာတစ်ခုလုံးဟာ ရွှေအထောက်အပံ့ မပါဘဲ အစိုးရနဲ့ ဗဟိုဘဏ် ယုံကြည်မှုအပေါ်မှာသာ
-      အခြေခံတဲ့ Pure Fiat Money ခေတ်ထဲ ရောက်ရှိသွားပါတယ်။
-      [[mark:mn-vil]] Fiat ခေတ်မှာ ငွေဖောင်းပွမှု ဘယ်လို ဖြစ်သလဲ ရိုးရိုးလေး တွက်ကြည့်ပါ။ ရွာလေးတစ်ရွာမှာ
-      ဆန်အိတ် ၁၀ အိတ်ပဲ ရှိပြီး ငွေစက္ကူ စုစုပေါင်း ၁၀ သိန်း ရှိနေရင် ဆန်တစ်အိတ် ၁ သိန်း ကျပါတယ်။ ဆန်အိတ်
-      တစ်အိတ်မှ မတိုးဘဲ ငွေစက္ကူ ၂၀ သိန်းအထိ ရိုက်ထုတ်လိုက်ရင် ဆန်တစ်အိတ် ၂ သိန်း ဖြစ်သွားပါတယ်။
-      [[mark:mn-tax]] သေချာကြည့်ပါ။ ဆန်ရဲ့ အရသာရော အာဟာရရော ဘာမှ မပြောင်းပါဘူး။ ငွေတစ်ကျပ်ရဲ့ ဝယ်နိုင်အားက
-      တစ်ဝက် ကျသွားတာပါ။ ဒါကြောင့် ငွေဖောင်းပွမှု Inflation ဟာ ငွေသားချည်း ကိုင်ထားသူတွေအပေါ် တိတ်တဆိတ်
-      ကောက်ခံနေတဲ့ မမြင်ရတဲ့ အခွန်တစ်ခု ဖြစ်နေတာပါ။
-    sources:
-      - {
-          title: "David Graeber — Debt: The First 5,000 Years (Melville House)",
-          url: "https://www.mhpbooks.com/books/debt/",
-        }
-      - {
-          title: "Niall Ferguson — The Ascent of Money (Penguin)",
-          url: "https://www.niallferguson.com/books/the-ascent-of-money",
-        }
-    actions:
-      - { id: show-s3a, type: slide.show, at: { mark: mn-open }, slideId: s3-money-timeline }
-      - { id: pt-s3a-grb, type: slide.point, at: { mark: mn-grb }, target: { x: 0.16, y: 0.36 } }
-      - { id: pt-s3a-gold, type: slide.point, at: { mark: mn-gold }, target: { x: 0.38, y: 0.72 } }
-      - { id: pt-s3a-bw, type: slide.point, at: { mark: mn-bw }, target: { x: 0.61, y: 0.36 } }
-      - { id: pt-s3a-71, type: slide.point, at: { mark: mn-1971 }, target: { x: 0.84, y: 0.72 } }
-      - { id: show-s3b, type: slide.show, at: { mark: mn-vil }, slideId: s3-fiat-inflation }
-      - { id: pt-s3b-tax, type: slide.point, at: { mark: mn-tax }, target: { x: 0.73, y: 0.50 } }
-
-  - id: fractional-reserve-wb
-    chapter: Fractional Reserve Banking နဲ့ ငွေဖန်တီးမှု ယန္တရား
-    narration: >-
-      [[mark:wb1-open]] လူအများစုက ငွေအသစ်ကို ဗဟိုဘဏ်က စက္ကူရိုက်စက်နဲ့ပဲ ဖန်တီးတယ်လို့ ထင်တတ်ကြပါတယ်။ တကယ်တော့
-      ခေတ်သစ် စီးပွားရေးမှာ ငွေပမာဏအများစုကို သာမန် စီးပွားရေးဘဏ်တွေက ချေးငွေစာရင်းကနေ ဖန်တီးနေတာပါ။ ဒီယန္တရားကို
-      Whiteboard ပေါ်မှာ တစ်ဆင့်ချင်း ဆွဲကြည့်ကြရအောင်ပါ။
-      [[mark:wb1-dep]] ပထမအဆင့်ပါ။ ကိုအောင်က ဘဏ် A ထဲကို ငွေသား သိန်း ၁၀၀ လာအပ်လိုက်တယ် ဆိုပါစို့။ ကိုအောင့်
-      ဘဏ်စာအုပ်ထဲမှာ သိန်း ၁၀၀ ပေါ်နေပါပြီ။
-      [[mark:wb1-res]] ဒါပေမဲ့ ဘဏ်က အဲဒီ သိန်း ၁၀၀ လုံးကို မီးခံသေတ္တာထဲ ထိုင်စောင့်ထားတာ မဟုတ်ပါဘူး။ ဗဟိုဘဏ်
-      သတ်မှတ်ထားတဲ့ Reserve Ratio — ဥပမာ ၁၀ ရာခိုင်နှုန်း ဖြစ်တဲ့ ၁၀ သိန်းကိုပဲ အရန်ငွေအဖြစ် ချန်ထားပါတယ်။
-      [[mark:wb1-lend]] ကျန်တဲ့ ၉၀ ရာခိုင်နှုန်း ဖြစ်တဲ့ သိန်း ၉၀ ကိုတော့ စီးပွားရေးလုပ်ငန်းရှင် မသီတာကို
-      ချေးငွေအဖြစ် ထုတ်ချေးလိုက်ပါတယ်။ ဒီနေရာမှာ သေချာ ကြည့်ပါ။ ကိုအောင့် စာအုပ်ထဲမှာလည်း သိန်း ၁၀၀ ရှိနေတုန်းပဲ၊
-      မသီတာ့ လက်ထဲမှာလည်း သိန်း ၉၀ ရောက်သွားပြီ။ စုစုပေါင်း စီးပွားရေးထဲမှာ သုံးလို့ရတဲ့ ငွေက သိန်း ၁၉၀ ဖြစ်သွားပါပြီ။
-      [[mark:wb1-cycle]] ဒီမှာ မပြီးသေးပါဘူး။ မသီတာက အဲဒီ သိန်း ၉၀ နဲ့ စက်ပစ္စည်း ဝယ်လိုက်တော့ ဆိုင်ရှင်က အဲဒီ
-      သိန်း ၉၀ ကို ဘဏ် B ထဲ ပြန်အပ်ပါတယ်။ ဘဏ် B ကလည်း ၁၀ ရာခိုင်နှုန်း ဖြစ်တဲ့ ၉ သိန်းပဲ ချန်ပြီး ၈၁ သိန်းကို
-      နောက်တစ်ယောက်ဆီ ထပ်ထုတ်ချေးပါတယ်။ ဒီလို အဆင့်ဆင့် လည်ပတ်သွားတဲ့အခါ မူလ သိန်း ၁၀၀ ကနေ စီးပွားရေးတစ်ခုလုံးမှာ
-      စုစုပေါင်း ဘဏ်အပ်ငွေပမာဏ Money Supply သိန်း ၁,၀၀၀ အထိ ၁၀ ဆ ပွားထွက်သွားနိုင်ပါတယ်။
-      [[mark:wb1-why]] ဒီ Fractional Reserve Banking စနစ်ကြောင့် လုပ်ငန်းတွေ အရင်းအနှီး ရပြီး စီးပွားရေး
-      မြန်မြန် တိုးတက်နိုင်တာ မှန်ပါတယ်။ ဒါပေမဲ့ တစ်ဖက်မှာ စီးပွားရေးထဲက ငွေပမာဏ Money Supply ဟာ နှစ်စဉ်
-      ဆက်တိုက် တိုးပွားနေဖို့ စနစ်ကိုယ်တိုင်က ဒီဇိုင်းဆွဲထားပြီးသား ဖြစ်နေပါတယ်။
-      [[mark:wb1-take]] ဒါကြောင့် ကျွန်တော်တို့ ယူရမယ့် သင်ခန်းစာက ရှင်းပါတယ်။ ငွေပမာဏ အမြဲ တိုးနေတဲ့ စနစ်ထဲမှာ
-      ငွေသားချည်း ကိုင်ထားသူက တဖြည်းဖြည်း နောက်ကျကျန်ခဲ့ပြီး၊ ကုန်စည်နဲ့ ဝန်ဆောင်မှု ထုတ်လုပ်နိုင်တဲ့
-      Skills နဲ့ Productive Assets ပိုင်ဆိုင်သူတွေသာ ကြွယ်ဝမှုကို ထိန်းသိမ်း တိုးပွားနိုင်မှာ ဖြစ်ပါတယ်။
+      [[mark:wb1-open]] အခု ဒုတိယ အကြီးမားဆုံး ယန္တရား ဖြစ်တဲ့ ငွေကြေးနဲ့ ဘဏ်စနစ်ကို Whiteboard ပေါ်မှာ အတွေးစမ်းသပ်ချက်
+      တစ်ခုနဲ့ ဖွင့်ကြည့်ကြရအောင်ပါ။ ကျွန်တော် ဘဏ်တစ်ခု ဖွင့်လိုက်တယ် ဆိုပါစို့။
+      [[mark:wb1-dep]] လူတွေက ကျွန်တော့်ဘဏ်ထဲကို စုစုပေါင်း အမေရိကန်ဒေါ်လာ ၅ သန်း လာအပ်ကြပါတယ်။ ဘာလို့ အပ်ကြသလဲ။
+      ကျွန်တော်က တစ်နှစ် အတိုး ၁ ရာခိုင်နှုန်း ပေးမယ်လို့ ကတိပေးထားလို့ပါ။
+      [[mark:wb1-res]] ဒါပေမဲ့ ဘဏ်ဥပဒေအရ Fractional Reserve စနစ်မှာ အပ်ငွေအားလုံးကို ထုတ်ချေးလို့ မရပါဘူး။ ဥပမာ
+      ၁၀ ရာခိုင်နှုန်း ဖြစ်တဲ့ ဒေါ်လာ သုည ဒသမ ၅ သန်းကို ဘဏ်ထဲမှာ အရန်ငွေ Reserve အဖြစ် ချန်ထားရပါတယ်။
+      [[mark:wb1-lend]] ကျန်တဲ့ ဒေါ်လာ ၄ ဒသမ ၅ သန်းကိုတော့ စားသောက်ဆိုင် ဖွင့်မယ့် သူငယ်ချင်းတစ်ယောက်ကို
+      အတိုး ၁၀ ရာခိုင်နှုန်းနဲ့ ထုတ်ချေးလိုက်ပါတယ်။ အခု မေးခွန်းတစ်ခု မေးပါမယ်။ ဘဏ်ထဲမှာ အခု ငွေ ဘယ်လောက်
+      ရှိနေသလဲ။
+      [[mark:wb1-real]] စီးပွားရေး စာအုပ်ထဲက ယုတ္တိအရဆိုရင် သုည ဒသမ ၅ သန်းပဲ ကျန်တယ်လို့ ဖြေကြမှာပါ။ ဒါပေမဲ့
+      လက်တွေ့ကမ္ဘာမှာ တကယ် ဖြစ်နေတာက အပ်ငွေထည့်သူတွေ စာအုပ်ထဲမှာ ၅ သန်း ရှိနေတုန်းပဲ၊ ချေးယူသူ လက်ထဲမှာလည်း
+      ၄ ဒသမ ၅ သန်း ရောက်သွားပြီ။ စုစုပေါင်း ငွေပမာဏ ၉ ဒသမ ၅ သန်း ဖြစ်သွားပါပြီ။
+      [[mark:wb1-cn]] လွန်ခဲ့တဲ့ နှစ် ၂၀ အတွင်း တရုတ်ဘဏ်ကြီးတွေ ကမ္ဘာ့အကြီးဆုံး ဖြစ်လာတာလည်း အပ်ငွေစောင့်နေလို့
+      မဟုတ်ဘဲ လမ်းတံတားနဲ့ မြို့ကြီးတွေ ဆောက်ဖို့ ချေးငွေစာရင်းကနေ ငွေကို ဘာမှမရှိရာက ဖန်တီးထုတ်ချေးလိုက်လို့ပါ။
+      [[mark:wb1-hist]] ဒီစနစ် ဘယ်က စလဲ ကြည့်ပါ။ မနုဿဗေဒပညာရှင် David Graeber ရှင်းပြခဲ့သလို ရှေးခေတ် ရွာသားတွေဟာ
+      နေ့စဉ်ဘဝမှာ ငွေမသုံးကြပါဘူး။ ငွေဆိုတာ လူသတ်မှု လျော်ကြေး၊ လက်ထပ်ထိမ်းမြားမှုနဲ့ ကျေးဇူးရှင် ဂုဏ်ပြုမှုလို
+      ဘယ်တော့မှ အပြည့်ပြန်မဆပ်နိုင်တဲ့ အကြွေးတွေကို သင်္ကေတပြုဖို့ပဲ သုံးခဲ့တာပါ။ နောက်ပိုင်း ကုန်သည်တွေ ရွှေအပ်ပြီး
+      စက္ကူလက်မှတ် Receipt သုံးလာရာက ဘဏ်တွေက ရှိတဲ့ရွှေထက် လက်မှတ်ပိုထုတ်ချေးရင်း ငွေအသစ် ဖန်တီးတတ်လာကြပါတယ်။
+      [[mark:wb1-bank]] ဒါပေမဲ့ အဲဒီစနစ်မှာ အန္တရာယ် နှစ်ခု ရှိခဲ့ပါတယ်။ ပထမက ရွှေအပ်သူတွေ တစ်ပြိုင်နက် လာထုတ်ရင်
+      ဘဏ်ပြိုလဲတဲ့ Bank Run ဖြစ်ပြီး၊ ဒုတိယက စစ်တိုက်ဖို့ ချေးသွားတဲ့ ဘုရင်က စစ်ရှုံးသေဆုံးသွားတာ ဒါမှမဟုတ်
+      ငါ ဘုရင်ပဲ မဆပ်ဘူးလို့ ငြင်းလိုက်တာပါ။ ဒီအန္တရာယ် နှစ်ခုကို ဖြေရှင်းဖို့ ဘဏ်တွေ ညွန့်ပေါင်းဖွဲ့ရာကနေ
+      ၁၆၉၄ မှာ လွှတ်တော်နဲ့ နိုင်ငံသားအခွန်ငွေက အာမခံပေးတဲ့ ဗဟိုဘဏ်စနစ် ပေါ်ပေါက်လာခဲ့တာ ဖြစ်ပါတယ်။
     sources:
       - {
           title: "Bank of England — Money Creation in the Modern Economy",
           url: "https://www.bankofengland.co.uk/quarterly-bulletin/2014/q1/money-creation-in-the-modern-economy",
         }
+      - {
+          title: "David Graeber — Debt: The First 5,000 Years",
+          url: "https://www.mhpbooks.com/books/debt/",
+        }
     actions:
-      - { id: close-s3b, type: slide.close, at: { mark: wb1-open } }
+      - { id: close-s2b, type: slide.close, at: { mark: wb1-open } }
       - {
           id: wb1-a1,
           type: whiteboard.apply,
@@ -1095,133 +1191,210 @@ scenes:
       - {
           id: wb1-a5,
           type: whiteboard.apply,
-          at: { mark: wb1-cycle },
-          upsertIds: [b1-cycle, b1-cycle-t],
+          at: { mark: wb1-real },
+          upsertIds: [b1-real, b1-real-t],
           drawMs: 1300,
         }
       - {
-          id: wb1-pt-cy,
+          id: wb1-pt-cn,
           type: whiteboard.point,
-          at: { mark: wb1-why },
-          target: { assetId: b1-cycle },
+          at: { mark: wb1-cn },
+          target: { assetId: b1-lend },
+        }
+      - {
+          id: wb1-pt-real,
+          type: whiteboard.point,
+          at: { mark: wb1-hist },
+          target: { assetId: b1-real },
         }
       - {
           id: wb1-a6,
           type: whiteboard.apply,
-          at: { mark: wb1-take },
-          upsertIds: [b1-take, b1-take-t],
+          at: { mark: wb1-bank },
+          upsertIds: [b1-bank, b1-bank-t],
           drawMs: 1200,
         }
 
-  - id: myanmar-wealth-math
-    chapter: သိန်း ၁၀၀ လက်တွေ့ တွက်ချက်မှု — ငွေသား vs စွမ်းရည်နှင့် ပိုင်ဆိုင်မှု
+  - id: capital-energy-extraction
+    chapter: Capital ဆိုတာ ဘာလဲနှင့် လူ့စွမ်းအင် ထုတ်ယူပုံ ယန္တရား ၃ ခု
     narration: >-
-      [[mark:wm-open]] အခု ဒီသီအိုရီကို မြန်မာပြည်က လက်တွေ့ ကိန်းဂဏန်းနဲ့ တွက်ကြည့်ကြရအောင်ပါ။ ကိုယ့်လက်ထဲမှာ
-      စုငွေ သိန်း ၁၀၀ ရှိနေပြီး နှစ်စဉ် ငွေဖောင်းပွမှုက ပျမ်းမျှ ၁၅ ရာခိုင်နှုန်း ရှိနေတယ် ဆိုပါစို့။
-      [[mark:wm-y5]] ငွေကြေးပညာမှာ Rule of 72 ဆိုတဲ့ အလွယ်တွက်နည်း ရှိပါတယ်။ ၇၂ ကို ငွေဖောင်းပွမှုနှုန်း ၁၅ နဲ့
-      စားလိုက်ရင် ၄ ဒသမ ၈ နှစ် ရပါတယ်။ ဆိုလိုတာက ငွေသားအတိုင်း ဘာမှ မလုပ်ဘဲ ထားရင် ၅ နှစ်မပြည့်ခင်မှာပဲ
-      ကိုယ့် သိန်း ၁၀၀ ရဲ့ တကယ့် ဝယ်နိုင်အားက သိန်း ၅၀ လောက်ပဲ ကျန်တော့မှာ ဖြစ်ပါတယ်။
-      [[mark:wm-y10]] ၁၀ နှစ် ကြာတဲ့အခါကျတော့ နောက်တစ်ခါ ထပ်ဝက် ကျသွားပြီး သိန်း ၂၅ တန်ဖိုးပဲ ကျန်ပါတော့တယ်။
-      ဒါကြောင့် မစွန့်စားဘဲ ငွေသားချည်း စုထားတာဟာ လုံခြုံတာ မဟုတ်ဘဲ၊ နှစ်တိုင်း သေချာပေါက် ဝယ်နိုင်အား
-      ဆုံးရှုံးနေတဲ့ ရွေးချယ်မှု ဖြစ်နေပါတယ်။
-      [[mark:wm-alloc]] ဒါဆိုရင် အဲဒီ သိန်း ၁၀၀ ကို စနစ်နားလည်သူ တစ်ယောက်က ဘယ်လို ၃ ပိုင်း ခွဲပြီး စီမံမလဲ
-      ကြည့်ပါ။ ပထမဆုံး ရင်းနှီးမြှုပ်နှံမှုတွေ မစခင် သိန်း ၃၀ လောက်ကို ၆ လစာ အရေးပေါ်ရန်ပုံငွေ Emergency Fund
-      အဖြစ် သီးသန့် ချန်ထားပါတယ်။ ကျန်းမာရေး ဒါမှမဟုတ် အလုပ်ပြုတ်တာ ကြုံရင် ပိုင်ဆိုင်မှုတွေကို အရှုံးခံပြီး
-      မရောင်းရအောင် ကာကွယ်ပေးတဲ့ ဒိုင်းပါ။
-      [[mark:wm-skill]] ဒုတိယအနေနဲ့ သိန်း ၁၅ လောက်ကို ဈေးကွက် လိုအပ်ချက်မြင့်တဲ့ High-ROI Skill တစ်ခု — ဥပမာ
-      Software Development၊ AI Workflow၊ Data Analytics၊ ဒါမှမဟုတ် လုပ်ငန်းသုံး English နဲ့ Sales စွမ်းရည်တွေမှာ
-      ရင်းနှီးမြှုပ်နှံပါတယ်။ အဲဒီစွမ်းရည်ကြောင့် လစာ ၅ သိန်းကနေ ၁၅ သိန်း တက်သွားရင် တစ်နှစ်တည်းမှာတင် ဝင်ငွေ
-      သိန်း ၁၂၀ ပိုရလာပါပြီ။
-      [[mark:wm-assets]] တတိယအနေနဲ့ ကျန်တဲ့ သိန်း ၅၅ ကိုတော့ ကိုယ်တကယ် နားလည်တဲ့ ထုတ်လုပ်နိုင်စွမ်းရှိ
-      Productive Assets တွေနဲ့ ရေရှည် ငွေဖောင်းပွမှု ကာကွယ်နိုင်မယ့် ပိုင်ဆိုင်မှုတွေထဲ ခွဲဝေ ရင်းနှီးပါတယ်။
-      [[mark:wm-al]] ဒီနေရာမှာ Assets နဲ့ Liabilities ကို ရှင်းရှင်းလင်းလင်း ခွဲထားပါ။ Asset ဆိုတာ ကိုယ့်အိတ်ထဲ
-      ငွေပြန်ထည့်ပေးတဲ့ ကျွမ်းကျင်မှု၊ လုပ်ငန်းကိရိယာနဲ့ ဝင်ငွေထွက် ပိုင်ဆိုင်မှုတွေ ဖြစ်ပြီး၊ Liability ဆိုတာကတော့
-      ဂုဏ်ပြဖို့ အကြွေးနဲ့ ဝယ်လိုက်တဲ့ ဖုန်းအသစ်၊ ဝင်ငွေမထွက်တဲ့ ဇိမ်ခံပစ္စည်းတွေပါ။ လူငယ်တစ်ယောက်အတွက်
-      ဘယ်ငွေဖောင်းပွမှုမှ ခိုးမသွားနိုင်တဲ့ အကောင်းဆုံး Asset က ကိုယ့်ဦးနှောက်ထဲက ကျွမ်းကျင်မှု ဖြစ်ပါတယ်။
+      [[mark:cp-open]] အခု မေးခွန်းတစ်ခု ပေါ်လာပါပြီ။ ဘဏ်တွေက ငွေကို ဘာမှမရှိရာက အကန့်အသတ်မရှိ ဖန်တီးနိုင်တယ် ဆိုရင်
+      ကမ္ဘာပေါ်မှာ ဘာကြောင့် ဆင်းရဲသားတွေ ရှိနေသေးတာလဲ။ ဘာကြောင့် လူတိုင်းကို ငွေဝေမပေးလိုက်တာလဲ။ ဒါကို နားလည်ဖို့
+      Capital ဆိုတာ တကယ် ဘာလဲ ကြည့်ကြရအောင်ပါ။
+      [[mark:cp-prop]] အရာဝတ္ထုတစ်ခု Capital ဖြစ်လာဖို့ ဂုဏ်သတ္တိ သုံးခု လိုပါတယ်။ ပထမက လူတိုင်း တန်ဖိုးရှိတယ်လို့
+      လက်ခံတဲ့ Universality၊ ဒုတိယက အချိန်ကြာ တန်ဖိုးထိန်းနိုင်တဲ့ Store of Value၊ တတိယက နေရာတိုင်း ရွှေ့ပြောင်းရ
+      လွယ်ကူတဲ့ Mobility ပါ။ ဆန်စပါးက ပုပ်သိုးလွယ်ပြီး နွားနဲ့ ကျွဲကျတော့ သယ်ရခက်လို့ ကမ္ဘာ့ Capital မဖြစ်နိုင်ခဲ့ပါဘူး။
+      [[mark:cp-evo]] ဒါကြောင့် သမိုင်းမှာ ကြေးညို Bronze က ပထမဆုံး ကမ္ဘာ့ Capital ဖြစ်လာခဲ့ပြီး၊ နောက်ပိုင်း ရွှေ Gold
+      ကနေ ဒီနေ့ခေတ် အမေရိကန်ဒေါ်လာ USD ဆီ ရောက်လာတာ ဖြစ်ပါတယ်။ ဒါပေမဲ့ အရေးကြီးဆုံး အမှန်တရားက World of Warcraft
+      လို ဗီဒီယိုဂိမ်းထဲက ရွှေဒင်္ဂါးတွေလိုပါပဲ။
+      [[mark:cp-val]] ဂိမ်းထဲမှာ ဒင်္ဂါးတွေ ကောင်းကင်က အလကား ကျနေရင် ဘယ်သူမှ မဆော့တော့သလို၊ ငွေက အလကား ဝေပေးရင်
+      ဘယ်သူမှ အလုပ်မလုပ်တော့ပါဘူး။ ငွေကိုယ်တိုင်က အကန့်အသတ်မရှိတဲ့ ကိန်းဂဏန်းပါ။ တကယ့်တန်ဖိုးက ငွေ မဟုတ်ဘဲ
+      လူသားတွေရဲ့ လုပ်အား၊ အာရုံစိုက်မှု Attention နဲ့ စွမ်းအင် Energy ဖြစ်ပါတယ်။ Capital ဆိုတာ အဲဒီ လူ့စွမ်းအင်ကို
+      စုစည်းထုတ်ယူတဲ့ ယန္တရားပါ။
+      [[mark:cp-m1]] ရာစုနှစ်တွေနဲ့ချီပြီး လူသားတွေဆီက စွမ်းအင် အများဆုံး ထုတ်ယူနိုင်မယ့် နည်းလမ်း သုံးခုကို စနစ်က
+      ရှာတွေ့ခဲ့ပါတယ်။ ပထမက ကျွန်စနစ်ကနေ လွတ်လပ်မှုနဲ့ Equity ပုံရိပ်ဆီ ပြောင်းလိုက်တာပါ။ လူတွေကို အတင်းခိုင်းတာထက်
+      ကိုယ့်ဘဝ ကိုယ်ပိုင်တယ်၊ ရှယ်ယာရှိတယ်လို့ ခံစားရစေရင် ကိုယ့်ဘာသာ အဆများစွာ ပိုအလုပ်ကြိုးစားကြပါတယ်။
+      [[mark:cp-m2]] ဒုတိယက Capital ကို ပိုမို Abstract ဖြစ်အောင် ပြောင်းလိုက်တာပါ။ ဆန်စပါးဆို မိသားစု စားလောက်ရင်
+      လယ်သမားက နားလိုက်ပါပြီ။ ရွှေဆိုလည်း ရှားပါးလို့ လူနည်းစုပဲ လိုက်ရှာကြပါတယ်။ ဒါပေမဲ့ ခေတ်သစ် Abstract Money
+      ကျတော့ အကန့်အသတ် မရှိတော့တဲ့အတွက် သုံးမကုန်အောင် ချမ်းသာတဲ့ ဘီလီယံနာတွေတောင် ပိုလိုချင်ပြီး မရပ်နိုင်တော့ပါဘူး။
+      [[mark:cp-m3]] တတိယကတော့ စိုးရိမ်စိတ် Anxiety ဖန်တီးခြင်းပါ။ အတိုးနဲ့ ချေးငွေ Debt ကြောင့် အနာဂတ်က ငွေကို
+      ကြိုသုံးပြီး တစ်သက်လုံး ပြန်ဆပ်နေရတယ်။ မြင်သာတဲ့ ဆင်းရဲမွဲတေမှုက လူလတ်တန်းစားကို ကြောက်စိတ်နဲ့ မောင်းနှင်တယ်။
+      စစ်ပွဲနဲ့ စီးပွားရေး Boom-Bust ကျဆင်းမှုတွေက စုထားတဲ့ ကြွယ်ဝမှုကို ဖျက်ဆီးပြီး ပြန်အလုပ်လုပ်စေပါတယ်။ ဒါကြောင့်
+      သမိုင်းမှာ အချမ်းသာဆုံး ခေတ်ဖြစ်နေပေမဲ့ စိတ်ဖိစီးမှုနဲ့ အကြွေး အများဆုံး ခေတ် ဖြစ်နေတာပါ။
     sources:
       - {
-          title: "Morgan Housel — The Psychology of Money",
-          url: "https://www.harriman-house.com/psychologyofmoney",
-        }
-      - {
-          title: "Ray Dalio — Principles for Dealing with the Changing World Order",
-          url: "https://www.principles.com/the-changing-world-order/",
+          title: "Predictive History / Prof. Jiang — Secret History #15 & #25: Nature of Capital",
+          url: "https://nexteditor.dev",
         }
     actions:
-      - { id: wb1-close, type: whiteboard.apply, at: { mark: wm-open }, open: false }
-      - { id: show-s5a, type: slide.show, at: { mark: wm-open }, slideId: s5-wealth-math-1 }
-      - { id: pt-s5a-y5, type: slide.point, at: { mark: wm-y5 }, target: { x: 0.55, y: 0.53 } }
-      - { id: pt-s5a-y10, type: slide.point, at: { mark: wm-y10 }, target: { x: 0.45, y: 0.65 } }
-      - { id: show-s5b, type: slide.show, at: { mark: wm-alloc }, slideId: s5-wealth-math-2 }
-      - { id: pt-s5b-sk, type: slide.point, at: { mark: wm-skill }, target: { x: 0.28, y: 0.57 } }
-      - { id: pt-s5b-as, type: slide.point, at: { mark: wm-assets }, target: { x: 0.28, y: 0.69 } }
-      - { id: pt-s5b-al, type: slide.point, at: { mark: wm-al }, target: { x: 0.73, y: 0.52 } }
+      - { id: wb1-close, type: whiteboard.apply, at: { mark: cp-open }, open: false }
+      - { id: show-s4a, type: slide.show, at: { mark: cp-open }, slideId: s4-what-is-capital }
+      - { id: pt-s4a-prop, type: slide.point, at: { mark: cp-prop }, target: { x: 0.50, y: 0.36 } }
+      - { id: pt-s4a-evo, type: slide.point, at: { mark: cp-evo }, target: { x: 0.60, y: 0.64 } }
+      - { id: pt-s4a-val, type: slide.point, at: { mark: cp-val }, target: { x: 0.50, y: 0.84 } }
+      - { id: show-s4b, type: slide.show, at: { mark: cp-m1 }, slideId: s4-three-extraction }
+      - { id: pt-s4b-m1, type: slide.point, at: { mark: cp-m1 }, target: { x: 0.20, y: 0.54 } }
+      - { id: pt-s4b-m2, type: slide.point, at: { mark: cp-m2 }, target: { x: 0.50, y: 0.54 } }
+      - { id: pt-s4b-m3, type: slide.point, at: { mark: cp-m3 }, target: { x: 0.80, y: 0.54 } }
 
-  - id: traps-and-playbook
-    chapter: ကျရှုံးတတ်တဲ့ ထောင်ချောက် ၃ ခုနှင့် စနစ်ကျွမ်းကျင်သူ၏ မဟာဗျူဟာ
+  - id: altruism-bronze-collapse
+    chapter: လူသားသဘာဝ နှစ်မျိုး၊ Capital သံသရာနှင့် Bronze Age Collapse
     narration: >-
-      [[mark:tp-open]] ကျောင်းစနစ်နဲ့ ငွေကြေးစနစ်ရဲ့ သမိုင်းကို စသိလာတဲ့အခါ ဉာဏ်ထက်မြက်တဲ့ လူငယ်တွေတောင်
-      ကျသွားတတ်တဲ့ ထောင်ချောက် ၃ ခု ရှိပါတယ်။ ဒီ ၃ ခုကို ကြိုမြင်ထားမှ ဘေးကင်းမှာပါ။
-      [[mark:tp-1]] ပထမ ထောင်ချောက်က ကျောင်းကို လုံးဝ ပယ်ချလိုက်တဲ့ Anti-School Cynicism ပါ။ ကျောင်းက
-      စက်ရုံစနစ်ကြီးပဲ ဆိုပြီး အခြေခံ သင်္ချာ၊ ဘာသာစကား၊ စာဖတ်ခြင်းနဲ့ စည်းကမ်းတွေကိုပါ ပစ်ချလိုက်ရင် ကိုယ်ပဲ
-      နစ်နာပါတယ်။ မှန်ကန်တဲ့ နည်းလမ်းက အခြေခံပညာနဲ့ ဘွဲ့လက်မှတ်ကို လက်နက်အဖြစ် ယူသုံးပြီး အပြင်ကနေ ကိုယ်တိုင်
-      သင်ယူမှုနဲ့ ပေါင်းစပ်တာပါ။
-      [[mark:tp-2]] ဒုတိယ ထောင်ချောက်ကတော့ ရင်းနှီးမြှုပ်နှံရမှာ ကြောက်လို့ ငွေသားချည်း နှစ်ရှည် စုထားမိတဲ့
-      Cash-Only Fear ပါ။ ခုနက တွက်ပြခဲ့သလို ၆ လစာ အရေးပေါ်ရန်ပုံငွေပဲ ငွေသားထားပြီး ကျန်တာကိုတော့ စနစ်တကျ
-      Skills နဲ့ Assets ထဲ ပြောင်းပေးရပါမယ်။
-      [[mark:tp-3]] တတိယ ထောင်ချောက်ကတော့ မြန်မာပြည်မှာ လူအများကြီး ဘဝပျက်နေရတဲ့ Get-Rich-Quick Hype ပါ။
-      ငွေသား တန်ဖိုးကျတယ် ဆိုတာ ကြားတာနဲ့ ကိုယ် ဘာမှ နားမလည်တဲ့ Crypto အတုတွေ၊ Leverage Trading တွေ၊ တစ်လ
-      ၂၀ ရာခိုင်နှုန်း မြတ်မယ်ဆိုတဲ့ Ponzi Scheme တွေထဲ ငွေအကုန် ပုံအပ်လိုက်တာပါ။ ငွေဖောင်းပွမှုက ၅ နှစ်မှ
-      တစ်ဝက် ကျပေမဲ့၊ လောဘနဲ့ လိမ်လည်မှုက တစ်ညတည်းနဲ့ သုည ဖြစ်သွားစေပါတယ်။
-      [[mark:pb-open]] ဒါကြောင့် Passive Consumer နဲ့ အမိန့်စောင့် ဝန်ထမ်းအဆင့်ကနေ Self-Directed Learner နဲ့
-      Value Producer အဆင့်ကို တက်လှမ်းနိုင်မယ့် Operating Playbook ၄ ဆင့်ကို အကျဉ်းချုပ် မှတ်ထားပါ။
-      [[mark:pb-12]] အဆင့် ၁ — ဈေးကွက် လိုအပ်တဲ့ High-ROI Skill ကို ကိုယ်တိုင် သင်ယူပြီး ဝင်ငွေရှာနိုင်စွမ်းကို
-      အမြင့်ဆုံး မြှင့်ပါ။
-      [[mark:pb-2]] အဆင့် ၂ — ဘယ်ရင်းနှီးမြှုပ်နှံမှုမှ မစခင် ၆ လစာ အရေးပေါ်ရန်ပုံငွေကို အရင် တည်ဆောက်ပါ။
-      [[mark:pb-34]] အဆင့် ၃ — ကြွားဝါစရာ Liabilities တွေကို လျှော့ပြီး ဝင်ငွေထွက်မယ့် Productive Assets တွေနဲ့
-      လုပ်ငန်းကိရိယာတွေမှာ စနစ်တကျ ရင်းနှီးပါ။
-      [[mark:pb-4]] အဆင့် ၄ — တစ်နေရာတည်း ပုံမအပ်ဘဲ ခွဲဝေ ထိန်းသိမ်းကာ ၅ နှစ်ကနေ
-      ၁၀ နှစ် ရေရှည် Compounding အားကို စိတ်ရှည်ရှည်နဲ့ စောင့်ယူပါ။
+      [[mark:al-open]] Capital စနစ်ကြီးဟာ တိုးတက်မှုကို အရမ်းမြန်စေပေမဲ့ ဘာကြောင့် သမိုင်းမှာ ခဏခဏ ရုတ်တရက်
+      ပြိုလဲသွားတတ်သလဲ။ ဒါကို နားလည်ဖို့ လူသားတိုင်းမှာ ရှိတဲ့ သဘာဝ နှစ်မျိုးကို ကြည့်ပါ။ ပထမက မေတ္တာနဲ့
+      ဆက်ဆံရေးကို တန်ဖိုးထားတဲ့ Altruistic Nature ဖြစ်ပြီး၊ ဒုတိယက အကျိုးအမြတ်နဲ့ ရည်မှန်းချက်ကို ဦးစားပေးတဲ့
+      Utilitarian Nature ဖြစ်ပါတယ်။
+      [[mark:al-meal]] ရိုးရှင်းတဲ့ ဥပမာတစ်ခု ကြည့်ပါ။ အိမ်မှာ အမေက ကိုယ့်အတွက် ထမင်းဟင်း ကောင်းကောင်း ချက်ကျွေးရင်
+      ကျေးဇူးတင်ပါတယ် အမေ လို့ပဲ ပြောရပါတယ်။ အမေ့လက်ထဲ ဒေါ်လာ ၁,၀၀၀ ထည့်ပေးလိုက်ရင် မိသားစုဆက်ဆံရေး ပျက်သွားပါမယ်။
+      ပြောင်းပြန်အနေနဲ့ စားသောက်ဆိုင်မှာ စားပြီး ကျေးဇူးတင်ပါတယ် ပြောကာ ငွေမရှင်းဘဲ ထွက်သွားလို့ မရပါဘူး။
+      [[mark:al-curve]] Altruism သက်သက်ပဲ ရှိတဲ့ ရွာတွေက ငြိမ်းချမ်းပေမဲ့ အပြောင်းအလဲ မရှိဘဲ ငြိမ်သက်နေတတ်ပါတယ်။
+      Capital ဝင်လာတဲ့အခါ လူတွေကို Utilitarian ဘက် တွန်းပေးလို့ တီထွင်မှုနဲ့ တိုးတက်မှု မြန်ဆန်လာပါတယ်။ ဒါပေမဲ့
+      Tipping Point ကို ကျော်သွားရင်တော့ ခေါင်းဆောင်တွေဟာ ပြည်သူကို လူသားလို မမြင်တော့ဘဲ ကုန်စည် Commodity လို
+      မြင်လာပါတယ်။ ဦးနှောက်သုတေသနတွေမှာလည်း အာဏာနဲ့ ငွေ အလွန်အကျွံ ရှိလာရင် စာနာစိတ် Empathy ကျဆင်းတတ်တာ
+      တွေ့ရပါတယ်။
+      [[mark:al-flat]] နောက်ဆုံး ငွေအားလုံး လူနည်းစုလက်ထဲ စုပြုံသွားတဲ့အခါ အောက်ခြေလူအများစုက ဘယ်လောက် ကြိုးစားကြိုးစား
+      မထူးတော့ဘူးဆိုပြီး စိတ်ကုန်ကာ Tangping လို့ ခေါ်တဲ့ Lying Flat နဲ့ Quiet Quitting လမ်းကို ရွေးလာကြပြီး
+      စနစ်တစ်ခုလုံး ပြိုလဲသွားတတ်ပါတယ်။
+      [[mark:al-brz]] သမိုင်းမှာ အထင်ရှားဆုံး သက်သေက ဘီစီ ၁၁၇၇ ဝန်းကျင် ဖြစ်ခဲ့တဲ့ Bronze Age Collapse ပါ။
+      အဲဒီခေတ်မှာ အီဂျစ်၊ Mesopotamia၊ Indus Valley နဲ့ တရုတ် Shang မင်းဆက်တို့ဟာ ကြေးညိုလုပ်ဖို့ လိုအပ်တဲ့ Tin
+      သတ္တုကို ကမ္ဘာအနှံ့ ရှာဖွေရင်း ဗြိတိန်နဲ့ Scandinavia အထိ ကုန်သွယ်ကွန်ရက်ကြီး တည်ဆောက်ခဲ့ကြပါတယ်။
+      အဲဒီခေတ်က အင်ပါယာဆိုတာ Troy မြို့လို ကုန်သွယ်လမ်းကြောင်း ဗဟိုချက်ကို ထိန်းချုပ်တာပါ။
+      [[mark:al-storm]] ဒါပေမဲ့ မနုဿဗေဒပညာရှင် Eric Cline ရဲ့ 1177 B.C. စာအုပ်မှာ ဖော်ပြထားသလိုပဲ၊ ရာသီဥတု
+      မိုးခေါင်မှု၊ အငတ်ဘေး၊ ငလျင်နဲ့ Sea Peoples ရွှေ့ပြောင်းတိုက်ခိုက်မှုတွေ ဆုံမိတဲ့အခါ အလွန်အကျွံ ချိတ်ဆက်ထားတဲ့
+      Proto-Capitalist ကမ္ဘာကြီးဟာ နှစ် ၅၀ အတွင်း ပြိုလဲသွားခဲ့ပါတယ်။ ပထမကမ္ဘာစစ်မတိုင်မီ ချမ်းသာတဲ့ ကမ္ဘာကြီး
+      ပြိုလဲခဲ့ပုံနဲ့ တစ်ထပ်တည်းပါ။
+      [[mark:al-reb]] ဒါပေမဲ့ ပြိုလဲမှုတိုင်းမှာ မျှော်လင့်ချက် ပါလာတတ်ပါတယ်။ ဗဟိုချုပ်ကိုင်တဲ့ Mycenaean နန်းတော်
+      စီးပွားရေး ပြိုလဲသွားတဲ့အခါ အဲဒီပြာပုံထဲကနေ လွတ်လပ်တဲ့ ဂရိမြို့ပြနိုင်ငံ Polis တွေ၊ လူတိုင်း ရေးတတ်တဲ့
+      Alphabet အက္ခရာနဲ့ ကဗျာဆရာ Homer တို့ မွေးဖွားလာခဲ့ပါတယ်။ အဟောင်းပြိုမှ လူသားယဉ်ကျေးမှု အသစ် ပွင့်လန်းလာတာပါ။
     sources:
       - {
-          title: "Naval Ravikant — The Almanack of Naval Ravikant (Building Wealth)",
-          url: "https://www.navalmanack.com/",
+          title: "Eric H. Cline — 1177 B.C.: The Year Civilization Collapsed (Princeton University Press)",
+          url: "https://press.princeton.edu/books/paperback/9780691208015/1177-bc",
+        }
+      - {
+          title: "The Atlantic — Power Causes Brain Damage (Dacher Keltner research)",
+          url: "https://www.theatlantic.com/magazine/archive/2017/07/power-causes-brain-damage/528711/",
         }
     actions:
-      - { id: show-s6a, type: slide.show, at: { mark: tp-open }, slideId: s6-traps }
-      - { id: pt-s6a-1, type: slide.point, at: { mark: tp-1 }, target: { x: 0.20, y: 0.55 } }
-      - { id: pt-s6a-2, type: slide.point, at: { mark: tp-2 }, target: { x: 0.50, y: 0.55 } }
-      - { id: pt-s6a-3, type: slide.point, at: { mark: tp-3 }, target: { x: 0.80, y: 0.55 } }
-      - { id: show-s6b, type: slide.show, at: { mark: pb-open }, slideId: s6-playbook }
-      - { id: pt-s6b-1, type: slide.point, at: { mark: pb-12 }, target: { x: 0.27, y: 0.39 } }
-      - { id: pt-s6b-2, type: slide.point, at: { mark: pb-2 }, target: { x: 0.73, y: 0.39 } }
-      - { id: pt-s6b-3, type: slide.point, at: { mark: pb-34 }, target: { x: 0.27, y: 0.72 } }
-      - { id: pt-s6b-4, type: slide.point, at: { mark: pb-4 }, target: { x: 0.73, y: 0.72 } }
+      - { id: show-s5a, type: slide.show, at: { mark: al-open }, slideId: s5-dual-nature }
+      - { id: pt-s5a-meal, type: slide.point, at: { mark: al-meal }, target: { x: 0.27, y: 0.38 } }
+      - { id: pt-s5a-cur, type: slide.point, at: { mark: al-curve }, target: { x: 0.50, y: 0.72 } }
+      - { id: pt-s5a-flt, type: slide.point, at: { mark: al-flat }, target: { x: 0.80, y: 0.76 } }
+      - { id: show-s5b, type: slide.show, at: { mark: al-brz }, slideId: s5-bronze-collapse }
+      - { id: pt-s5b-brz, type: slide.point, at: { mark: al-brz }, target: { x: 0.20, y: 0.52 } }
+      - { id: pt-s5b-stm, type: slide.point, at: { mark: al-storm }, target: { x: 0.50, y: 0.52 } }
+      - { id: pt-s5b-reb, type: slide.point, at: { mark: al-reb }, target: { x: 0.80, y: 0.52 } }
 
-  - id: worked-quiz
-    chapter: လက်တွေ့ ဆုံးဖြတ်ချက် Quiz — သိန်း ၁၀၀ ဘယ်လို စီမံမလဲ
+  - id: transnational-worlds-bank
+    chapter: Transnational Capital နှင့် The World's Bank ၏ အင်ပါယာသံသရာ
     narration: >-
-      [[mark:q-open]] ကဲ၊ အခု လက်တွေ့ Quiz တစ်ခုနဲ့ ကိုယ့်ရဲ့ စနစ်နားလည်မှုကို စမ်းသပ်ကြည့်ရအောင်ပါ။ အသက် ၂၆
-      နှစ်အရွယ် လူငယ်တစ်ယောက်မှာ စုငွေ သိန်း ၁၀၀ ရလာပြီး လက်ရှိ လစာက ၆ သိန်း ဖြစ်နေတယ် ဆိုပါစို့။ သူ့ရှေ့မှာ
-      ရွေးချယ်စရာ သုံးခု ရှိပါတယ်။
-      [[mark:q-ab]] က — ဘာမှ မစွန့်စားဘဲ ဘဏ် ဒါမှမဟုတ် အိမ်မှာ ငွေသားအတိုင်း ၅ နှစ်လုံး စုသိမ်းထားမယ်။
-      ခ — သူငယ်ချင်းတစ်ယောက် ညွှန်းတဲ့ တစ်လ ၂၀ ရာခိုင်နှုန်း အမြတ်ပေးမယ် ဆိုတဲ့ Online Investment Scheme ထဲ
-      သိန်း ၁၀၀ လုံး ပုံအပ်လိုက်မယ်။
-      [[mark:q-c]] ဂ — ၆ လစာ အရေးပေါ်ရန်ပုံငွေ အရင် ချန်ထားမယ်၊ တစ်စိတ်တစ်ပိုင်းကို လစာ ၂ ဆ ၃ ဆ တက်စေမယ့်
-      High-ROI Skill သင်ယူမှုမှာ သုံးမယ်၊ ကျန်တာကို ကိုယ်နားလည်တဲ့ Productive Assets တွေထဲ ခွဲဝေ ရင်းနှီးမယ်။
-      ခဏ စဉ်းစားကြည့်ပါ။ ဘယ်အဖြေက အမှန်ကန်ဆုံးလဲ။
-      [[mark:q-ans]] အဖြေမှန်က ဂ ပါ။ က ကို ရွေးရင် ငွေဖောင်းပွမှုကြောင့် ၅ နှစ်အတွင်း ဝယ်နိုင်အား တစ်ဝက်
-      ဆုံးရှုံးမယ့် Cash-Only ထောင်ချောက် ဖြစ်ပါတယ်။ ခ ကို ရွေးရင် တစ်လ ၂၀ ရာခိုင်နှုန်း ဆိုတာ တစ်နှစ်ကို
-      အဆပေါင်းများစွာ ဖြစ်နေလို့ Ponzi လိမ်လည်မှု ဖြစ်နိုင်ခြေ ၉၉ ရာခိုင်နှုန်း ရှိပြီး အရင်းပါ ပြုတ်သွားနိုင်ပါတယ်။
-      [[mark:q-why]] ဂ ကတော့ အရေးပေါ် လုံခြုံမှု၊ ဝင်ငွေတိုးစေမယ့် ကိုယ်ပိုင်စွမ်းရည်နဲ့ Inflation ကာကွယ်ပေးမယ့်
-      Assets ဆိုတဲ့ အခြေခံ သုံးချက်လုံးကို စနစ်တကျ တွဲထားတဲ့ ရေရှည် အောင်မြင်ရေး နည်းလမ်း ဖြစ်ပါတယ်။
+      [[mark:tr-open]] ဒီနေ့ ခေတ်သစ်ကမ္ဘာကို အမှန်တကယ် မောင်းနှင်နေတဲ့ အင်အားစုကို Transnational Capital လို့ ခေါ်ပါတယ်။
+      နိုင်ငံနယ်နိမိတ်မရှိတဲ့ အရင်းအနှီးဟာ ဘယ်နိုင်ငံ ဘယ်လူမျိုးအပေါ်မှ ထာဝရ သစ္စာမရှိပါဘူး။ တစ်နေရာမှာ စီးပွားရေး
+      ပဋိပက္ခ ဖြစ်လာရင် ပိုလုံခြုံပြီး အခွန်သက်သာတဲ့ နောက်တစ်နေရာကို ချက်ချင်း ရွှေ့ပြောင်းသွားတတ်ပါတယ်။
+      [[mark:tr-ven]] သမိုင်းမှာ ဒီကုန်သည်အင်ပါယာ ဗဟိုချက်ကြီး လေးခု ဆင့်ကဲ ပြောင်းလဲခဲ့ပါတယ်။ ပထမက သယံဇာတ မရှိလို့
+      ပင်လယ်ကုန်သွယ်မှု၊ ဟင်းခတ်အမွှေးအကြိုင်နဲ့ Marco Polo လို သံတမန်ကွန်ရက် တည်ဆောက်ခဲ့တဲ့ အီတလီက Venice ပါ။
+      [[mark:tr-dut]] ဒုတိယက ၁၇ ရာစု ဒတ်ချ် သမ္မတနိုင်ငံ ဖြစ်ပါတယ်။ Calvinist ဘာသာရေး ယုံကြည်ချက်အရ အလုပ်အပြင်းအထန်
+      ကြိုးစားပြီး မဖြုန်းတီးဘဲ ဘဏ်ထဲ ပြန်ရင်းနှီးခဲ့ကြလို့ ကိုယ်ပိုင်စစ်တပ်နဲ့ ငွေကြေးပါ ရှိတဲ့ VOC ကုမ္ပဏီကြီး
+      ပေါ်ထွက်လာခဲ့ပါတယ်။
+      [[mark:tr-eng]] ဒါပေမဲ့ ဒတ်ချ်က ဥရောပကုန်းမြေပေါ်မှာ ရှိလို့ ကျူးကျော်ခံရလွယ်ပါတယ်။ ဒါကြောင့် ၁၆၈၈ Glorious
+      Revolution မှာ ဒတ်ချ်အရင်းအနှီးတွေ ပင်လယ်ဝိုင်းထားတဲ့ အင်္ဂလန်ကျွန်းဆီ ရွှေ့သွားပြီး ၁၆၉၄ မှာ Bank of England
+      တည်ထောင်လိုက်ပါတယ်။ ဘုရင်ကို ချေးတာ မဟုတ်ဘဲ လွှတ်တော်နဲ့ ပြည်သူ့အခွန်က အာမခံပေးလိုက်လို့ အင်္ဂလန်ဟာ အနာဂတ်က
+      ငွေကို ကြိုချေးပြီး နပိုလီယံနဲ့ စစ် ၇ ပွဲ ဆက်တိုက် တိုက်ကာ အနိုင်ယူနိုင်ခဲ့ပါတယ်။
+      [[mark:tr-us]] စတုတ္ထအဆင့်ကတော့ အမေရိကန် ပြည်ထောင်စုပါ။ ၁၉၁၃ မှာ Federal Reserve တည်ထောင်ပြီး၊ ၁၉၄၄ Bretton
+      Woods နဲ့ ဒေါ်လာကို ရွှေချိတ် ကမ္ဘာ့အရန်ငွေ ဖြစ်စေခဲ့ပါတယ်။ ၁၉၇၁ Nixon Shock မှာ ရွှေစံနှုန်းကို ဖြုတ်ချလိုက်ပြီး
+      ရေနံကို ဒေါ်လာနဲ့ပဲ ရောင်းဝယ်ရတဲ့ Petrodollar စနစ်နဲ့ ကမ္ဘာ့စီးပွားရေးကို ဆက်လက် စိုးမိုးခဲ့ပါတယ်။
+      [[mark:tr-ofc]] ဒီဗြိတိသျှစနစ်က တည်ဆောက်ခဲ့တဲ့ The World's Bank ယန္တရားကို သေချာ ကြည့်ပါ။ John Locke ရဲ့
+      ပုဂ္ဂလိကပိုင်ဆိုင်မှု ကာကွယ်ရေး ဥပဒေကနေ Offshore Financial Centers တွေ ပေါ်လာပါတယ်။ ငွေဘယ်ကလာလာ မမေးဘဲ
+      ဥပဒေနဲ့ ကာကွယ်ပေးလိုက်တဲ့အခါ ဖွံ့ဖြိုးဆဲနိုင်ငံက ဒေသခံ Elite တွေဟာ ကိုယ့်ပြည်သူနဲ့ ကံကြမ္မာ တစ်ခုတည်း
+      မနေတော့ဘဲ ငွေနဲ့ သားသမီးတွေကို ပြည်ပဘဏ်တွေဆီ ပို့ဖို့ အကျိုးစီးပွား တူသွားကြပါတယ်။
+      [[mark:tr-curse]] ဒါပေမဲ့ ဒီဂိမ်းမှာ ကြောက်စရာ ကျိန်စာတစ်ခု ရှိပါတယ်။ တစ်ချိန်က တောင်အမေရိက ငွေသတ္တုတွေကြောင့်
+      နေ့ချင်းညချင်း ချမ်းသာခဲ့တဲ့ စပိန်အင်ပါယာကို ကြည့်ပါ။ ငွေအလွယ်ရလွန်းတော့ လူတွေ ပျင်းရိ၊ အမြင်ကျဉ်းပြီး
+      မာန်တက် Hubris ဖြစ်ကာ ဒေဝါလီ ခံသွားရပါတယ်။ ဒီနေ့ Over-Financialization ဖြစ်နေတဲ့ အနောက်နိုင်ငံတွေလည်း
+      ကုန်ထုတ်လုပ်မှု လျော့နည်းပြီး မညီမျှမှုတွေနဲ့ ကိုယ့်အောင်မြင်မှုရဲ့ သားကောင် ပြန်ဖြစ်နေကြပါပြီ။
+      [[mark:tr-dope]] ဒါဆို ရေရှည်မှာ ကိုယ့်ကိုယ်ကိုယ် ပျက်စီးမှန်း သိရက်နဲ့ ဘာကြောင့် နိုင်ငံတွေ ဒီဂိမ်းကို
+      ဆက်ကစားနေကြသလဲ။ အိုလံပစ် မီတာ ၁၀၀ အပြေးပြိုင်ပွဲမှာ တားမြစ်ဆေး သုံးသလိုပါပဲ။ ရေရှည်မှာ နှလုံးရောဂါ
+      ရမယ်မှန်း သိပေမဲ့ တစ်ယောက်က သုံးပြီး ရေတိုအနိုင်ရသွားရင် ကျန်တဲ့လူတွေပါ လိုက်သုံးရတဲ့ Zero-Sum ဂိမ်းထဲ
+      ပိတ်မိနေလို့ပါ။ ဒါကပဲ နောက်သင်ခန်းစာ ၁၉ Game Theory ဆီ တိုက်ရိုက် ခေါ်သွားမယ့် အချက် ဖြစ်ပါတယ်။
     sources:
       - {
-          title: "SEC Investor.gov — Recognizing Ponzi Schemes & Red Flags",
-          url: "https://www.investor.gov/protect-your-investments/fraud/types-fraud/ponzi-schemes",
+          title: "Bank of England — History of the Bank (Founded 1694)",
+          url: "https://www.bankofengland.co.uk/about/history",
+        }
+      - {
+          title: "John Locke — Two Treatises of Government (Stanford Encyclopedia of Philosophy)",
+          url: "https://plato.stanford.edu/entries/locke-political/",
         }
     actions:
-      - { id: close-s6b, type: slide.close, at: { mark: q-open } }
+      - { id: show-s6a, type: slide.show, at: { mark: tr-open }, slideId: s6-four-hubs }
+      - { id: pt-s6a-ven, type: slide.point, at: { mark: tr-ven }, target: { x: 0.16, y: 0.36 } }
+      - { id: pt-s6a-dut, type: slide.point, at: { mark: tr-dut }, target: { x: 0.38, y: 0.69 } }
+      - { id: pt-s6a-eng, type: slide.point, at: { mark: tr-eng }, target: { x: 0.62, y: 0.36 } }
+      - { id: pt-s6a-us, type: slide.point, at: { mark: tr-us }, target: { x: 0.84, y: 0.69 } }
+      - { id: show-s6b, type: slide.show, at: { mark: tr-ofc }, slideId: s6-worlds-bank-cycle }
+      - { id: pt-s6b-ofc, type: slide.point, at: { mark: tr-ofc }, target: { x: 0.27, y: 0.48 } }
+      - { id: pt-s6b-cur, type: slide.point, at: { mark: tr-curse }, target: { x: 0.73, y: 0.56 } }
+      - { id: pt-s6b-dop, type: slide.point, at: { mark: tr-dope }, target: { x: 0.50, y: 0.85 } }
+
+  - id: individual-eudaimonia-quiz
+    chapter: တစ်ဦးချင်းဝါဒ ထောင်ချောက်၊ Eudaimonia နှင့် လက်တွေ့ Quiz
+    narration: >-
+      [[mark:eu-open]] ကဲ၊ အခု နောက်ဆုံး မမြင်ရတဲ့ အယူအဆ ဖြစ်တဲ့ တစ်ဦးချင်းဝါဒ Individualism နဲ့ တကယ့် ပျော်ရွှင်မှု
+      ဘယ်လို ဆက်စပ်နေသလဲ ကြည့်ကြရအောင်ပါ။ ရှေးခေတ် လူသားတွေအတွက် အကြီးမားဆုံး ပြစ်ဒဏ်က သေဒဏ်တောင် မဟုတ်ဘဲ
+      အသိုင်းအဝိုင်းက နှင်ထုတ်ခံရတဲ့ Exile ဖြစ်ပါတယ်။ ချမ်းသာလာရင်လည်း ဘဏ်ထဲ ဖွက်မထားဘဲ ရွာလုံးကျွတ် ကျွေးမွေးပြီး
+      စုပေါင်းပျော်ရွှင်မှုကို တည်ဆောက်ခဲ့ကြပါတယ်။
+      [[mark:eu-trap]] ခေတ်သစ် အစွန်းရောက် တစ်ဦးချင်းဝါဒကတော့ မင်းရဲ့ ပြဿနာအားလုံးဟာ မင်းတစ်ယောက်တည်း ဦးနှောက်ထဲမှာပဲ
+      ရှိတယ်လို့ သင်ပေးပါတယ်။ ဒီအတွေးက လူတွေကို အများနဲ့ စုပေါင်းအဖြေရှာနိုင်စွမ်း ပျောက်စေပြီး၊ ရှေးဂရိတွေ တန်ဖိုးထားခဲ့တဲ့
+      Eudaimonia ဆိုတဲ့ ဘဝ ပြည့်စုံဖွံ့ဖြိုးမှုအစား ခဏတာ မဝမ်းနည်းရင် ပြီးရော ဆိုတဲ့ Pleasure နဲ့ ဖျော်ဖြေရေးထဲပဲ
+      နစ်မြုပ်သွားစေပါတယ်။
+      [[mark:eu-3t]] ဒီစနစ်ကြီးတွေရဲ့ အတွင်းသဘောကို သိလာတဲ့အခါ လူငယ်တွေ ကျသွားတတ်တဲ့ ထောင်ချောက် သုံးခု ရှိပါတယ်။
+      ပထမက ဘာမှ မစဉ်းစားဘဲ မျက်စိမှိတ် နောက်လိုက်ခြင်း၊ ဒုတိယက စနစ်ကြီး မတရားဘူးဆိုပြီး ဘာမှ မလုပ်ဘဲ လက်လျှော့လိုက်တဲ့
+      Cynical Nihilism၊ တတိယကတော့ ငွေတစ်ခုတည်းအတွက် ကိုယ်ကျင့်တရားနဲ့ မိသားစုကို စတေးပစ်တဲ့ အစွန်းရောက်
+      Utilitarianism ဖြစ်ပါတယ်။
+      [[mark:q-open]] အခု Whiteboard ပေါ်မှာ လက်တွေ့ Quiz တစ်ခု ဖြေကြည့်ကြရအောင်ပါ။ အသက် ၂၅ နှစ်အရွယ် ဘွဲ့ရ
+      လူငယ်တစ်ယောက်က ဒီနေ့ သင်ခန်းစာလိုပဲ ကျောင်းစနစ်နဲ့ ငွေကြေးစနစ်တွေရဲ့ နောက်ကွယ်ကို သဘောပေါက်သွားတယ် ဆိုပါစို့။
+      သူ့ရှေ့မှာ ရွေးချယ်စရာ သုံးခု ရှိပါတယ်။
+      [[mark:q-ab]] က — စနစ်ကြီးကို ပြောင်းလို့မရဘူး ဆိုပြီး အကြွေးယူကာ သူများဆွဲထားတဲ့ ဂုဏ်ပကာသန Status ဂိမ်းထဲ
+      မျက်စိမှိတ် လိုက်ပြေးမယ်။ ခ — စနစ်ကြီးက မတရားဘူး ဆိုပြီး စိတ်ပျက်ကာ ဘယ်အလုပ်မှ မကြိုးစားဘဲ အိမ်မှာ
+      လက်လျှော့ထိုင်နေမယ်။
+      [[mark:q-c]] ဂ — စနစ်ရဲ့ စည်းကမ်းကို ရှင်းရှင်းလင်းလင်း မြင်အောင်ကြည့်မယ်၊ ကိုယ့်အာရုံစိုက်မှုနဲ့ စွမ်းအင်ကို
+      ထိန်းသိမ်းမယ်၊ တကယ့် ကျွမ်းကျင်မှုနဲ့ မိသားစု အသိုင်းအဝိုင်း တန်ဖိုးကို ပေါင်းစပ်ပြီး Eudaimonia ဘဝကို
+      တည်ဆောက်မယ်။ ဘယ်အဖြေက အမှန်ကန်ဆုံးလဲ စဉ်းစားကြည့်ပါ။
+      [[mark:q-ans]] အဖြေမှန်က ဂ ပါ။ က ကို ရွေးရင် ကိုယ့်တစ်သက်လုံး စွမ်းအင်ကို သူများဖန်တီးထားတဲ့ Anxiety ဂိမ်းထဲ
+      အလကား ပေးလိုက်ရသလို ဖြစ်ပါတယ်။ ခ ကို ရွေးရင်လည်း စနစ်ကို မြင်ရက်နဲ့ ကိုယ့်ဘဝကိုယ် ပြန်ဖျက်ဆီးမိတဲ့
+      အရှုံးသမား ထောင်ချောက် ဖြစ်ပါတယ်။
+      [[mark:q-why]] ဂ ကသာ ငွေကို ဘုရားလို မကိုးကွယ်ဘဲ ကိရိယာအဖြစ် ကျွမ်းကျင်စွာ သုံးကာ၊ လူသားရဲ့ တကယ့်တန်ဖိုး
+      ဖြစ်တဲ့ ကိုယ်ပိုင်စွမ်းအင်၊ မေတ္တာတရားနဲ့ အသိုင်းအဝိုင်းကို တည်ဆောက်နိုင်တဲ့ လွတ်မြောက်မှု လမ်းကြောင်း ဖြစ်ပါတယ်။
+    sources:
+      - {
+          title: "Aristotle's Ethics — Eudaimonia (Stanford Encyclopedia of Philosophy)",
+          url: "https://plato.stanford.edu/entries/aristotle-ethics/",
+        }
+    actions:
+      - { id: show-s7a, type: slide.show, at: { mark: eu-open }, slideId: s7-eudaimonia-trap }
+      - { id: pt-s7a-eu, type: slide.point, at: { mark: eu-open }, target: { x: 0.73, y: 0.40 } }
+      - { id: pt-s7a-tr, type: slide.point, at: { mark: eu-trap }, target: { x: 0.27, y: 0.40 } }
+      - { id: pt-s7a-3t, type: slide.point, at: { mark: eu-3t }, target: { x: 0.50, y: 0.76 } }
+      - { id: close-s7a, type: slide.close, at: { mark: q-open } }
       - {
           id: wb2-open,
           type: whiteboard.apply,
@@ -1254,27 +1427,28 @@ scenes:
           drawMs: 1000,
         }
 
-  - id: recap-and-audit
-    chapter: စနစ်စစ်ဆေးမေးခွန်း ၃ ခု၊ ၁၅ မိနစ် လေ့ကျင့်ခန်းနှင့် နောက်သင်ခန်းစာ
+  - id: recap-audit-bridge
+    chapter: လွတ်မြောက်မှု မူဝါဒ ၄ ချက်၊ ၁၅ မိနစ် Audit နှင့် Lesson 19
     narration: >-
-      [[mark:rc-open]] နောက်ဆုံးအနေနဲ့ ကျောင်း၊ ဘဏ်၊ ကုမ္ပဏီ၊ ဥပဒေ ဘယ်စနစ်ကြီးကိုမဆို ကြုံလာတိုင်း ကိုယ့်ကိုယ်ကိုယ်
-      မေးကြည့်ရမယ့် စနစ်စစ်ဆေးမေးခွန်း ၃ ခုကို မှတ်ထားပါ။
-      [[mark:rc-q12]] ပထမ — ဒီစနစ်ကို ဘယ်ရာစုမှာ ဘယ်သူတွေက တည်ထောင်ခဲ့တာလဲ။
-      [[mark:rc-q2]] ဒုတိယ — အဲဒီခေတ်က ဘယ်ပြဿနာကို
-      ဖြေရှင်းဖို့ ဒီဇိုင်းဆွဲခဲ့တာလဲ။ ဒီမေးခွန်း နှစ်ခုကို မေးလိုက်တာနဲ့ စနစ်တွေဟာ သဘာဝနိယာမတွေ မဟုတ်ဘဲ
-      လူသားတွေ ဖန်တီးခဲ့တဲ့ စည်းကမ်းတွေပဲ ဆိုတာ ရှင်းရှင်းလင်းလင်း မြင်လာပါလိမ့်မယ်။
-      [[mark:rc-q3]] တတိယ — ဒီနေ့ခေတ်အထိ အသုံးဝင်နေသေးတဲ့ အပိုင်းကို ယူသုံးပြီး ခေတ်နောက်ကျနေတဲ့ Script တွေကို
-      ကိုယ်တိုင် ဘယ်လို Upgrade လုပ်မလဲ။ ကျောင်းပညာကို ကိုယ်တိုင်သင်ယူမှုနဲ့ တွဲပြီး၊ ဘဏ်စနစ်ကို ငွေကြေးပညာနဲ့
-      တွဲသုံးနိုင်ရင် ကိုယ်က စနစ်ရဲ့ နောက်လိုက် မဟုတ်တော့ဘဲ စနစ်ကို ကျွမ်းကျင်စွာ မောင်းနှင်သူ ဖြစ်လာပါမယ်။
-      [[mark:ex-open]] အခု မှတ်စုဖိုင်ထဲက ၁၅ မိနစ် လက်တွေ့ လေ့ကျင့်ခန်းကို ဖွင့်ကြည့်ကြရအောင်ပါ။ ကိုယ်အမွေရထားတဲ့
-      ပညာရေးနဲ့ ငွေကြေးဆိုင်ရာ Default Script တွေကို စစ်ဆေးဖို့ လက်တွေ့ Template လေး ထည့်ပေးလိုက်ပါမယ်။
-      [[mark:ex-type]] ဒီနေရာမှာ ခဏ ရပ်နားပြီး ကိုယ့်ရဲ့ ၆ လစာ အရေးပေါ်ရန်ပုံငွေ ပမာဏ၊ နောက် ၆ လအတွင်း
-      တည်ဆောက်မယ့် High-ROI Skill ၁ ခုနဲ့ ငွေသားချည်း မထားဘဲ ပြောင်းလဲမယ့် အစီအစဉ် ၁ ခုကို ကိုယ်တိုင်
-      ချရေးကြည့်ပါ။
-      [[mark:rc-end]] ပြန်ချုပ်ရရင် — စနစ်တွေရဲ့ သမိုင်းကို နားလည်သူဟာ ခေတ်နောက်ကျတဲ့ စည်းကမ်းတွေအောက်မှာ
-      မျက်စိမှိတ် မနစ်နာဘဲ၊ ကိုယ့်ပညာရေးနဲ့ ငွေကြေးအနာဂတ်ကို ကိုယ်တိုင် ပုံဖော်နိုင်ပါတယ်။ နောက်ဆုံး သင်ခန်းစာ ၁၉
-      Course Finale မှာတော့ Reality vs. Perspective နဲ့ Game Theory ကို သင်ယူပြီး Module ၅ ခုလုံး ပေါင်းစည်းမယ့်
-      Personal Operating System ကို အတူတည်ဆောက်ကြပါမယ်။ ကျေးဇူးတင်ပါတယ် ခင်ဗျာ။
+      [[mark:rc-open]] နောက်ဆုံးအနေနဲ့ စနစ်ကြီးတွေရဲ့ သမိုင်းနဲ့ အာဏာယန္တရားကို နားလည်ပြီးနောက် နေ့စဉ်ဘဝမှာ
+      လွတ်လပ်စွာ ရှင်သန်နိုင်မယ့် လက်တွေ့ မူဝါဒ လေးချက်ကို ပြန်ချုပ်ကြည့်ရအောင်ပါ။
+      [[mark:rc-12]] ပထမ — Kant ရဲ့ မှန်ဘီလူးနဲ့ မမြင်ရတဲ့ ပုံပြင်တွေကို မေးခွန်းထုတ်ပါ။ ပကတိအရှိတရားနဲ့ လူလုပ်စနစ်ကို
+      ခွဲမြင်ပြီး ကိုယ့်ကမ္ဘာ့အမြင်ကို သမိုင်းနဲ့ စမ်းသပ်ပါ။
+      [[mark:rc-2]] ဒုတိယ — ကိုယ့်ရဲ့ အာရုံစိုက်မှုနဲ့ စွမ်းအင်ကို ကာကွယ်ပါ။ မလိုအပ်တဲ့ အကြွေးနဲ့ Status Anxiety ဂိမ်းထဲ
+      ဝင်မပါဘဲ ငွေကို လွတ်လပ်မှုအတွက် ကိရိယာအဖြစ်သာ အသုံးချပါ။
+      [[mark:rc-34]] တတိယ — ကျောင်းနဲ့ ဘွဲ့ကို လိုအပ်သလောက်ပဲ အသုံးချပြီး တကယ့်ပညာကို Apprenticeship လို
+      ဆရာကောင်းနဲ့ လက်တွေ့ ပြဿနာတွေကနေ ရှာဖွေပါ။
+      [[mark:rc-4]] စတုတ္ထ — အစွန်းရောက် Utilitarianism ထဲ မနစ်မြုပ်ဘဲ Energetic၊ Open၊ Cohesive ဖြစ်တဲ့ စိတ်ထားနဲ့
+      မိသားစု၊ အသိုင်းအဝိုင်းနဲ့ Eudaimonia ဘဝကို မျှတအောင် တည်ဆောက်ပါ။
+      [[mark:ex-open]] အခု မှတ်စုဖိုင်ထဲက ၁၅ မိနစ် လက်တွေ့ လေ့ကျင့်ခန်း ဖြစ်တဲ့ Invisible Game & Power Audit ကို
+      ဖွင့်ကြည့်ကြရအောင်ပါ။ ကိုယ် အလိုအလျောက် ကစားနေမိတဲ့ ဂိမ်းတွေကို စစ်ဆေးဖို့ Template လေး ထည့်ပေးလိုက်ပါမယ်။
+      [[mark:ex-type]] ဒီနေရာမှာ ခဏ ရပ်နားပြီး ကိုယ့်အာရုံစိုက်မှုကို စုပ်ယူနေတဲ့ Anxiety အရင်းအမြစ် တစ်ခု၊
+      ကိုယ်တိုင် Mentor နဲ့ လက်တွေ့ သင်မယ့် ပညာ တစ်ခုနဲ့ ဒီတစ်ပတ် မိသားစု အသိုင်းအဝိုင်းအတွက် လုပ်ပေးမယ့်
+      Altruistic ခြေလှမ်း တစ်ခုကို ကိုယ်တိုင် ချရေးကြည့်ပါ။
+      [[mark:rc-end]] ပြန်ချုပ်ရရင် — အာဏာနဲ့ စနစ်တွေဟာ လူသားတွေရဲ့ စိတ်ကူးပုံဖော်မှုကနေ ဖြစ်လာတာမို့
+      ကိုယ့်စိတ်ကူးနဲ့ အသိဉာဏ်ကို ပြန်ထိန်းချုပ်နိုင်သူသာ အမှန်တကယ် လွတ်လပ်ပါတယ်။ နောက်ဆုံး သင်ခန်းစာ ၁၉
+      Course Finale မှာတော့ Reality vs. Perspective နဲ့ Game Theory ကို သင်ယူပြီး Zero-Sum ထောင်ချောက်တွေကနေ
+      Positive-Sum ဂိမ်းတွေအဖြစ် ဘယ်လို ပြန်ဒီဇိုင်းဆွဲမလဲ အတူလေ့လာကြပါမယ်။ ကျေးဇူးတင်ပါတယ် ခင်ဗျာ။
     sources:
       - {
           title: "Life, Learning & Career Mastery — Lesson 18 Reference",
@@ -1282,10 +1456,11 @@ scenes:
         }
     actions:
       - { id: wb2-close, type: whiteboard.apply, at: { mark: rc-open }, open: false }
-      - { id: show-s8, type: slide.show, at: { mark: rc-open }, slideId: s8-recap }
-      - { id: pt-s8-q1, type: slide.point, at: { mark: rc-q12 }, target: { x: 0.50, y: 0.32 } }
-      - { id: pt-s8-q2, type: slide.point, at: { mark: rc-q2 }, target: { x: 0.50, y: 0.52 } }
-      - { id: pt-s8-q3, type: slide.point, at: { mark: rc-q3 }, target: { x: 0.50, y: 0.72 } }
+      - { id: show-s8, type: slide.show, at: { mark: rc-open }, slideId: s8-liberation-toolkit }
+      - { id: pt-s8-1, type: slide.point, at: { mark: rc-12 }, target: { x: 0.27, y: 0.37 } }
+      - { id: pt-s8-2, type: slide.point, at: { mark: rc-2 }, target: { x: 0.73, y: 0.37 } }
+      - { id: pt-s8-3, type: slide.point, at: { mark: rc-34 }, target: { x: 0.27, y: 0.68 } }
+      - { id: pt-s8-4, type: slide.point, at: { mark: rc-4 }, target: { x: 0.73, y: 0.68 } }
       - { id: close-s8, type: slide.close, at: { mark: ex-open } }
       - { id: open-notes, type: workspace.openFile, at: { mark: ex-open }, path: notes.md }
       - id: sel-ex
@@ -1293,16 +1468,16 @@ scenes:
         at: { mark: ex-open }
         target:
           file: notes.md
-          text: "## 4. ၁၅ မိနစ် လက်တွေ့ လေ့ကျင့်ခန်း (Systems & Personal Finance Audit)"
+          text: "## 5. ၁၅ မိနစ် လက်တွေ့ လေ့ကျင့်ခန်း (Invisible Game & Power Audit)"
           occurrence: 1
       - id: type-audit
         type: editor.type
         at: { mark: ex-type }
         target:
           file: notes.md
-          after: "- လက်ရှိ ဝင်ငွေ၊ အရေးပေါ်ရန်ပုံငွေ၊ Skills နှင့် Assets အချိုးအစားကို ပြန်သုံးသပ်ပါ။\n"
+          after: "- ငွေကို ဘုရားလို မကိုးကွယ်ဘဲ ကိရိယာအဖြစ် သုံးကာ Eudaimonia (လူသားဘဝ ပြည့်စုံဖွံ့ဖြိုးမှု) ဆီ ဦးတည်ပါ။\n"
           occurrence: 1
-        text: "\n### ကိုယ်ပိုင် Systems & Finance Audit (Pause & Fill In)\n- ပညာရေး Default Script (ပြောင်းလဲမည့်အချက်): ဘွဲ့ပြီးလည်း ကိုယ်ပိုင် Syllabus ဖြင့် အပတ်စဉ် သင်ယူမည်\n- ငွေကြေး Default Script (ပြောင်းလဲမည့်အချက်): ငွေသားချည်း မစုဘဲ ၆ လစာ Buffer ပြီးလျှင် Skills & Assets ထဲ ပြောင်းမည်\n- ကျွန်ုပ်၏ ၆ လစာ အရေးပေါ်ရန်ပုံငွေ ပစ်မှတ်: \n- နောက် ၆ လအတွင်း တည်ဆောက်မည့် High-ROI Skill ၁ ခု: \n- ရှောင်ကြဉ်မည့် Liability သို့မဟုတ် Get-Rich-Quick ထောင်ချောက်: \n"
+        text: "\n### ကိုယ်ပိုင် Invisible Game & Power Audit (Pause & Fill In)\n- ငါ အလိုအလျောက် ကစားနေမိတဲ့ Invisible Game ၁ ခု (Money / Status / Obedience): \n- ငါ့ရဲ့ Attention နဲ့ Energy ကို စုပ်ယူနေတဲ့ Anxiety အရင်းအမြစ်: \n- ကျောင်း/ဘွဲ့ကနေ ယူသုံးမယ့် အရာ vs ကိုယ်တိုင် Mentor/Apprenticeship နဲ့ သင်မယ့် ပညာ: \n- Utilitarian (ဝင်ငွေ/စွမ်းရည်) နဲ့ Altruistic (မိသားစု/အသိုင်းအဝိုင်း/Eudaimonia) မျှတအောင် ဒီတစ်ပတ် လုပ်မယ့် ခြေလှမ်း ၁ ခု: \n"
         cadence: line-by-line
 
 checks:
