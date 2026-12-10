@@ -22,12 +22,9 @@ import {
   type CachedDialogWav,
   type OnDialogCacheUnavailable,
 } from "./tts/dialogCache";
-import { pocketSynthProvider } from "./tts/pocketSynth";
+import { createDialogSynthProvider } from "./tts/createProvider";
 import { requireVoiceProfile, ttsRequestHash, type VoiceProfile } from "./tts/profiles";
 import { levelNarrationDialogs, NARRATION_LEVELING } from "./tts/loudness";
-import { howardSynthProvider } from "./tts/howardSynth";
-import { voxCpm2SynthProvider } from "./tts/modalVoxCpm2Synth";
-import { athanLabSynthProvider } from "./tts/athanlabSynth";
 import type { DialogSynthProvider } from "./tts/synthProvider";
 import { stitchPcmSegments, validateDialogWav } from "./tts/wav";
 
@@ -78,22 +75,7 @@ export interface InPageDirectorOptions {
 }
 
 /** The selected voice's provider; each adapter owns its seed and preload policy. */
-function providerFor(
-  profile: VoiceProfile,
-  buildSeed: number,
-  onPhase?: (phase: string) => void,
-): DialogSynthProvider {
-  switch (profile.providerId) {
-    case "pocket-tts-web":
-      return pocketSynthProvider(profile, buildSeed, onPhase);
-    case "voxcpm2-modal":
-      return voxCpm2SynthProvider(profile, buildSeed);
-    case "athanlab":
-      return athanLabSynthProvider(profile);
-    case "howard-local":
-      return howardSynthProvider(profile, buildSeed);
-  }
-}
+const providerFor = createDialogSynthProvider;
 
 const LABEL_PREVIEW_TOKENS = 6;
 

@@ -20,3 +20,8 @@ export function playlistHref(playlistSlug: string): string {
 export function lessonExportHref(lessonId: string): string {
   return `/export/${encodeURIComponent(lessonId)}`;
 }
+
+/** Owner-only narration & subtitle editor page for one of the signed-in user's lessons. */
+export function lessonEditHref(lessonId: string): string {
+  return `/edit/${encodeURIComponent(lessonId)}`;
+}

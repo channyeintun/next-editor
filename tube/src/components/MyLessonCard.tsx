@@ -7,6 +7,7 @@ import {
   Film,
   ImagePlus,
   ListMusic,
+  Mic,
   MoreVertical,
   Pencil,
   Play,
@@ -27,7 +28,7 @@ import {
 import LangText from "@app/components/LangText";
 import PopoverMenu from "@app/components/PopoverMenu";
 import HoverRing from "@app/components/hoverRing/HoverRing";
-import { lessonExportHref, resolveThumb } from "../lib/links";
+import { lessonEditHref, lessonExportHref, resolveThumb } from "../lib/links";
 import AddToPlaylistPopover from "./AddToPlaylistPopover";
 import ThumbnailTile from "./ThumbnailTile";
 
@@ -326,6 +327,18 @@ export default function MyLessonCard({ lesson }: { lesson: OwnedLesson }) {
                   Add to playlist
                 </button>
               )}
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  setMenuOpen(false);
+                  void navigate(lessonEditHref(lesson.id));
+                }}
+                className="flex w-full items-center gap-2.5 px-4 py-3 text-sm text-white transition-colors hover:bg-white/10"
+              >
+                <Mic className="size-4 text-slate-400" />
+                Edit narration
+              </button>
               <button
                 type="button"
                 role="menuitem"

@@ -261,6 +261,23 @@ describe("MyLessonCard", () => {
   });
 
   it.each(["published", "draft"] as const)(
+    "offers Edit narration for a %s lesson and navigates to its narration edit route",
+    (status) => {
+      render(
+        <MemoryRouter initialEntries={["/learn/@chan"]}>
+          <Routes>
+            <Route path="/learn/@chan" element={<MyLessonCard lesson={{ ...lesson, status }} />} />
+            <Route path="/edit/:lessonId" element={<div data-testid="edit-destination" />} />
+          </Routes>
+        </MemoryRouter>,
+      );
+
+      openMenuItem("Edit narration");
+      expect(screen.getByTestId("edit-destination")).toBeInTheDocument();
+    },
+  );
+
+  it.each(["published", "draft"] as const)(
     "offers Export as video for a %s lesson and navigates to its export route",
     (status) => {
       render(
