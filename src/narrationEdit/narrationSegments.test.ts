@@ -5,11 +5,12 @@ import {
   buildUpdatedCaptionTrack,
   createManualSegment,
   mergeUpdatedCaptionTracks,
+  projectSegmentSpan,
   segmentBoundsLimits,
-  segmentClipFit,
   segmentHasChanges,
   segmentNeedsResynth,
   segmentsFromTrack,
+  spanEditsFromSegments,
   type ReplacementAudio,
 } from "./narrationSegments";
 
@@ -46,7 +47,15 @@ describe("narrationSegments", () => {
           { start: 1900, end: 3000, text: "world" },
         ],
       },
-      { start: 4000, end: 6000, text: "Second line" },
+      {
+        start: 4000,
+        end: 6000,
+        text: "Second line",
+        words: [
+          { start: 4000, end: 5000, text: "Second" },
+          { start: 5100, end: 6000, text: "line" },
+        ],
+      },
     ],
   };
 
@@ -84,42 +93,65 @@ describe("narrationSegments", () => {
     expect(segmentHasChanges(valid.segment)).toBe(true);
   });
 
-  it("checks exact slot fit and flags when script changes after TTS synthesis", () => {
+  it("projects segment spans and shifts later cues and words when audio length changes", () => {
     const segments = segmentsFromTrack(sampleTrack);
-    const seg = {
+    segments[0] = {
       ...segments[0],
-      text: "Hello updated world",
-      replacement: makeReplacement(1800, "tts", "Hello world"),
+      text: "Hello longer updated world",
+      replacement: makeReplacement(2800, "tts", "Hello longer updated world"),
     };
 
-    expect(segmentClipFit(seg)?.fits).toBe(true);
-    expect(segmentNeedsResynth(seg)).toBe(true);
+    const edits = spanEditsFromSegments(segments);
+    expect(edits).toEqual([{ oldStart: 1000, oldEnd: 3000, newDurationMs: 2800 }]);
 
-    const tooLong = {
+    expect(projectSegmentSpan(segments[0], edits)).toEqual({
+      start: 1000,
+      end: 3800,
+      durationMs: 2800,
+      deltaMs: 800,
+    });
+    expect(projectSegmentSpan(segments[1], edits)).toEqual({
+      start: 4800,
+      end: 6800,
+      durationMs: 2000,
+      deltaMs: 0,
+    });
+
+    const updated = buildUpdatedCaptionTrack(sampleTrack, segments, "en", edits);
+    expect(updated.cues[0]).toEqual({
+      start: 1000,
+      end: 3800,
+      text: "Hello longer updated world",
+    });
+    // Untouched later cue keeps its words, shifted by +800ms.
+    expect(updated.cues[1]).toEqual({
+      start: 4800,
+      end: 6800,
+      text: "Second line",
+      words: [
+        { start: 4800, end: 5800, text: "Second" },
+        { start: 5900, end: 6800, text: "line" },
+      ],
+    });
+  });
+
+  it("flags when script text changes after TTS synthesis", () => {
+    const segments = segmentsFromTrack(sampleTrack);
+    const edited = {
+      ...segments[0],
+      text: "Hello updated world",
+      replacement: makeReplacement(2500, "tts", "Hello world"),
+    };
+    expect(segmentNeedsResynth(edited)).toBe(true);
+
+    const mic = {
       ...segments[0],
       replacement: makeReplacement(2500, "mic"),
     };
-    expect(segmentClipFit(tooLong)?.fits).toBe(false);
-    expect(segmentNeedsResynth(tooLong)).toBe(false);
+    expect(segmentNeedsResynth(mic)).toBe(false);
   });
 
-  it("preserves word timings on untouched cues and clears stale words on edited cues", () => {
-    const segments = segmentsFromTrack(sampleTrack);
-    segments[0] = { ...segments[0], text: "Hello updated world" };
-
-    const updated = buildUpdatedCaptionTrack(sampleTrack, segments, "en");
-    expect(updated.id).toBe("en-main");
-    expect(updated.cues).toHaveLength(2);
-    expect(updated.cues[0].text).toBe("Hello updated world");
-    expect(updated.cues[0].words).toBeUndefined();
-    expect(updated.cues[1].text).toBe("Second line");
-
-    const merged = mergeUpdatedCaptionTracks([sampleTrack], updated);
-    expect(merged).toHaveLength(1);
-    expect(merged[0].cues[0].text).toBe("Hello updated world");
-  });
-
-  it("creates a new default caption track for lessons without existing captions", () => {
+  it("creates a new default caption track for lessons without existing captions and merges tracks", () => {
     const manual = createManualSegment(500, 2500, [], 10_000);
     expect(manual.ok).toBe(true);
     if (!manual.ok) return;
@@ -132,5 +164,8 @@ describe("narrationSegments", () => {
     expect(updated.language).toBe("my");
     expect(updated.default).toBe(true);
     expect(updated.cues).toEqual([{ start: 500, end: 2500, text: "First manual cue" }]);
+
+    const merged = mergeUpdatedCaptionTracks([sampleTrack], updated);
+    expect(merged).toHaveLength(2);
   });
 });

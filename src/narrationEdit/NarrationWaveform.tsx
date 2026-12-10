@@ -6,7 +6,12 @@ import { NextEditorActorContext } from "../contexts/NextEditorActorContext";
 import { selectLiveTime } from "../core/src/useNextEditor";
 import { useLiveTime, useNextEditorActions } from "../hooks/useNextEditorContext";
 import { formatPlaybackTime } from "../utils/formatPlaybackTime";
-import { MIN_SEGMENT_DURATION_MS, segmentClipFit, type EditableSegment } from "./narrationSegments";
+import {
+  MIN_SEGMENT_DURATION_MS,
+  projectSegmentSpan,
+  type EditableSegment,
+} from "./narrationSegments";
+import type { TimelineSpanEdit } from "./retimeRecording";
 
 /** Drag shorter than this is treated as a click (select segment or seek). */
 const CLICK_SLOP_PX = 4;
@@ -58,19 +63,22 @@ function WaveformPlayhead({ durationMs }: { durationMs: number }) {
 export interface NarrationWaveformProps {
   peaks: AudioPeaks | null;
   narrationState: "loading" | "ready" | "none" | "failed";
+  /** Effective lesson duration on the current (retimed) clock. */
   durationMs: number;
   audioOffsetMs: number;
   segments: readonly EditableSegment[];
+  spanEdits: readonly TimelineSpanEdit[];
   selectedSegmentId: string | null;
   disabled?: boolean;
   onSelectSegment: (segmentId: string) => void;
+  /** Start/end are on the current (retimed) waveform timeline. */
   onAddSegmentRange: (start: number, end: number) => void;
 }
 
 /**
- * Interactive lesson narration waveform: shows cue/segment bands, live playhead,
- * click-to-seek/select, and drag or playhead range selection for adding manual
- * segments (supporting lessons both with and without existing captions).
+ * Interactive lesson narration waveform: shows cue/segment bands on the current
+ * (retimed) timeline, live playhead, click-to-seek/select, and drag or playhead
+ * range selection for adding manual segments.
  */
 export default function NarrationWaveform({
   peaks,
@@ -78,6 +86,7 @@ export default function NarrationWaveform({
   durationMs,
   audioOffsetMs,
   segments,
+  spanEdits,
   selectedSegmentId,
   disabled = false,
   onSelectSegment,
@@ -127,7 +136,10 @@ export default function NarrationWaveform({
     if (Math.abs(event.clientX - drag.startX) < CLICK_SLOP_PX) {
       setSelection(null);
       const clickedTime = drag.startTime;
-      const hit = segments.find((seg) => clickedTime >= seg.start && clickedTime <= seg.end);
+      const hit = segments.find((seg) => {
+        const span = projectSegmentSpan(seg, spanEdits);
+        return clickedTime >= span.start && clickedTime <= span.end;
+      });
       if (hit) {
         onSelectSegment(hit.id);
       }
@@ -170,25 +182,22 @@ export default function NarrationWaveform({
         <canvas ref={canvasRef} className="absolute inset-0 size-full" />
 
         {segments.map((segment) => {
+          const span = projectSegmentSpan(segment, spanEdits);
           const isSelected = segment.id === selectedSegmentId;
-          const fit = segmentClipFit(segment);
-          const bg =
-            fit && !fit.fits
-              ? "bg-rose-500/30 border-rose-400/70"
-              : segment.replacement
-                ? isSelected
-                  ? "bg-emerald-500/35 border-emerald-300"
-                  : "bg-emerald-500/20 border-emerald-400/50"
-                : isSelected
-                  ? "bg-pinata-purple/35 border-pinata-purple"
-                  : "bg-white/8 border-white/15";
+          const bg = segment.replacement
+            ? isSelected
+              ? "bg-emerald-500/35 border-emerald-300"
+              : "bg-emerald-500/20 border-emerald-400/50"
+            : isSelected
+              ? "bg-pinata-purple/35 border-pinata-purple"
+              : "bg-white/8 border-white/15";
           return (
             <div
               key={segment.id}
               className={`pointer-events-none absolute inset-y-0 border-x ${bg}`}
               style={{
-                left: percent(segment.start),
-                width: percent(segment.end - segment.start),
+                left: percent(span.start),
+                width: percent(span.end - span.start),
               }}
             />
           );

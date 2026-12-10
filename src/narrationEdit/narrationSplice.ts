@@ -10,15 +10,14 @@ import {
 import { trimSilence } from "../studio/tts/wav";
 
 /**
- * Exact-length narration audio splicing.
+ * Variable-length narration audio splicing.
  *
  * Speech is edited at 24 kHz mono (matching core's audioEdit.ts and Opus
- * super-wideband coding). Each segment replacement must fit within its
- * `[startMs, endMs]` slot: shorter takes are loudness-matched to the lesson's
- * narration, crossfaded at the edges, and padded with trailing silence so the
- * lesson's total duration and every timeline event stay locked in place.
- * Takes longer than the slot are rejected so no speech is clipped and no
- * downstream track drifts.
+ * super-wideband coding). Each segment replacement is spliced in at its exact
+ * natural length — shorter or longer than the original slot — loudness-matched
+ * to the surrounding lesson narration and crossfaded at splice boundaries so
+ * edits never click. The caller retimes the recording's visual and caption
+ * tracks to match the resulting span durations (retimeRecording.ts).
  */
 
 export const NARRATION_EDIT_SAMPLE_RATE = 24_000;
@@ -27,41 +26,17 @@ export const NARRATION_EDIT_SAMPLE_RATE = 24_000;
 const SPLICE_FADE_MS = 8;
 
 export interface AudioSpanReplacement {
-  /** Segment start on the recording timeline (ms). */
+  /** Segment start on the original recording timeline (ms). */
   startMs: number;
-  /** Segment end on the recording timeline (ms). */
+  /** Segment end on the original recording timeline (ms). */
   endMs: number;
   /** Replacement mono samples at the working sample rate. */
   samples: Float32Array;
 }
 
-export type ClipFitResult =
-  | {
-      fits: true;
-      clipDurationMs: number;
-      slotDurationMs: number;
-      padMs: number;
-    }
-  | {
-      fits: false;
-      clipDurationMs: number;
-      slotDurationMs: number;
-      overflowMs: number;
-    };
-
-export class SegmentOverflowError extends Error {
-  readonly clipDurationMs: number;
-  readonly slotDurationMs: number;
-
-  constructor(clipDurationMs: number, slotDurationMs: number) {
-    const overSec = ((clipDurationMs - slotDurationMs) / 1000).toFixed(2);
-    super(
-      `Replacement audio (${(clipDurationMs / 1000).toFixed(2)}s) is ${overSec}s longer than the ${(slotDurationMs / 1000).toFixed(2)}s slot`,
-    );
-    this.name = "SegmentOverflowError";
-    this.clipDurationMs = clipDurationMs;
-    this.slotDurationMs = slotDurationMs;
-  }
+export interface SplicedAudioResult {
+  samples: Float32Array<ArrayBuffer>;
+  durationMs: number;
 }
 
 export function msToFrame(ms: number, sampleRate: number): number {
@@ -70,30 +45,6 @@ export function msToFrame(ms: number, sampleRate: number): number {
 
 export function framesToMs(frames: number, sampleRate: number): number {
   return (frames / sampleRate) * 1000;
-}
-
-/** Check whether a replacement clip fits inside a segment's exact slot duration. */
-export function checkClipFit(
-  clipSampleCount: number,
-  slotDurationMs: number,
-  sampleRate: number = NARRATION_EDIT_SAMPLE_RATE,
-): ClipFitResult {
-  const slotFrames = Math.max(1, msToFrame(slotDurationMs, sampleRate));
-  const clipDurationMs = framesToMs(clipSampleCount, sampleRate);
-  if (clipSampleCount <= slotFrames) {
-    return {
-      fits: true,
-      clipDurationMs,
-      slotDurationMs,
-      padMs: Math.max(0, slotDurationMs - clipDurationMs),
-    };
-  }
-  return {
-    fits: false,
-    clipDurationMs,
-    slotDurationMs,
-    overflowMs: Math.max(1, clipDurationMs - slotDurationMs),
-  };
 }
 
 function fadeOut(samples: Float32Array, end: number, length: number): void {
@@ -154,63 +105,103 @@ export function matchClipLoudness(
 }
 
 /**
- * Pure exact-length audio splice: replaces each segment's `[startMs, endMs]`
- * window in `baseSamples` without changing the total sample count.
- * Throws `SegmentOverflowError` if any replacement exceeds its slot length.
+ * Pure variable-length audio splice: replaces each segment's `[startMs, endMs]`
+ * slice in `baseSamples` with its replacement clip at the replacement's natural
+ * length, updating total length accordingly.
  */
 export function spliceReplacementsIntoSamples(
   baseSamples: Float32Array<ArrayBuffer>,
   sampleRate: number,
   replacements: readonly AudioSpanReplacement[],
   audioStartOffsetMs = 0,
-): Float32Array<ArrayBuffer> {
+): SplicedAudioResult {
   if (replacements.length === 0) {
-    return baseSamples.slice();
+    return {
+      samples: baseSamples.slice(),
+      durationMs: framesToMs(baseSamples.length, sampleRate),
+    };
   }
 
-  const working = baseSamples.slice();
   const baseLufs = measureIntegratedLoudness(baseSamples, sampleRate);
   const fadeFrames = Math.max(1, msToFrame(SPLICE_FADE_MS, sampleRate));
-
   const sorted = [...replacements].sort((a, b) => a.startMs - b.startMs);
-  for (const item of sorted) {
+
+  const normalized = sorted.map((item) => {
     const startFrame = Math.min(
-      working.length,
+      baseSamples.length,
       msToFrame(item.startMs - audioStartOffsetMs, sampleRate),
     );
-    const endFrame = Math.min(
-      working.length,
-      msToFrame(item.endMs - audioStartOffsetMs, sampleRate),
+    const endFrame = Math.max(
+      startFrame,
+      Math.min(baseSamples.length, msToFrame(item.endMs - audioStartOffsetMs, sampleRate)),
     );
-    const slotFrames = endFrame - startFrame;
-    if (slotFrames <= 0) {
-      throw new Error("Replacement segment falls outside the lesson audio.");
-    }
-    if (item.samples.length > slotFrames) {
-      throw new SegmentOverflowError(
-        framesToMs(item.samples.length, sampleRate),
-        framesToMs(slotFrames, sampleRate),
-      );
-    }
+    return {
+      startFrame,
+      endFrame,
+      leveled: matchClipLoudness(item.samples, baseLufs, sampleRate),
+    };
+  });
 
-    const leveled = matchClipLoudness(item.samples, baseLufs, sampleRate);
-    // Smoothly transition out of the original narration right before the slot
-    // and back in right after it so splice edges never click.
-    fadeOut(working, startFrame, Math.min(fadeFrames, startFrame));
-    working.fill(0, startFrame, endFrame);
-    fadeIn(working, endFrame, Math.min(fadeFrames, working.length - endFrame));
+  // Compute exact total output frame count.
+  let totalFrames = 0;
+  let cursor = 0;
+  for (const item of normalized) {
+    const start = Math.max(cursor, item.startFrame);
+    const end = Math.max(start, item.endFrame);
+    totalFrames += start - cursor + item.leveled.length;
+    cursor = end;
+  }
+  totalFrames += baseSamples.length - cursor;
 
-    if (leveled.length > 0) {
-      const clipFade = Math.min(fadeFrames, Math.floor(leveled.length / 2));
-      if (clipFade > 0) {
-        fadeIn(leveled, 0, clipFade);
-        fadeOut(leveled, leveled.length, clipFade);
+  const output = new Float32Array(Math.max(1, totalFrames));
+  let readCursor = 0;
+  let writeCursor = 0;
+  let justSpliced = false;
+
+  for (const item of normalized) {
+    const start = Math.max(readCursor, item.startFrame);
+    const end = Math.max(start, item.endFrame);
+
+    // Copy untouched original audio before this replacement.
+    const untouchedLen = start - readCursor;
+    if (untouchedLen > 0) {
+      output.set(baseSamples.subarray(readCursor, start), writeCursor);
+      if (justSpliced) {
+        fadeIn(output, writeCursor, Math.min(fadeFrames, untouchedLen));
       }
-      working.set(leveled, startFrame);
+      writeCursor += untouchedLen;
+      fadeOut(output, writeCursor, Math.min(fadeFrames, untouchedLen));
+    }
+
+    // Copy loudness-matched replacement clip at its exact natural length.
+    const clip = item.leveled;
+    if (clip.length > 0) {
+      const clipFade = Math.min(fadeFrames, Math.floor(clip.length / 2));
+      if (clipFade > 0) {
+        fadeIn(clip, 0, clipFade);
+        fadeOut(clip, clip.length, clipFade);
+      }
+      output.set(clip, writeCursor);
+      writeCursor += clip.length;
+    }
+
+    readCursor = end;
+    justSpliced = true;
+  }
+
+  // Copy remaining original audio tail after the last replacement.
+  const tailLen = baseSamples.length - readCursor;
+  if (tailLen > 0) {
+    output.set(baseSamples.subarray(readCursor), writeCursor);
+    if (justSpliced) {
+      fadeIn(output, writeCursor, Math.min(fadeFrames, tailLen));
     }
   }
 
-  return working;
+  return {
+    samples: output,
+    durationMs: framesToMs(output.length, sampleRate),
+  };
 }
 
 /** Decode any browser-playable audio Blob into mono Float32 samples at `sampleRate`. */
@@ -242,7 +233,7 @@ export function createSilentSamples(
 
 /**
  * Trim accidental leading/trailing silence from a manual mic take so pressing
- * Start/Stop a fraction of a second early/late doesn't needlessly overflow a slot.
+ * Start/Stop a fraction of a second early/late does not add dead air.
  */
 export function trimMicClipSilence(
   samples: Float32Array,

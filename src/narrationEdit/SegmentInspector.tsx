@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import {
-  AlertTriangle,
   CheckCircle2,
   Dices,
   Loader2,
@@ -14,9 +13,9 @@ import {
 import { formatPlaybackTime } from "../utils/formatPlaybackTime";
 import {
   MIN_SEGMENT_DURATION_MS,
-  segmentClipFit,
   segmentNeedsResynth,
   type EditableSegment,
+  type ProjectedSegmentSpan,
 } from "./narrationSegments";
 import { isProviderSeedable, type ResolvedVoiceSetup } from "./segmentTts";
 import type { StudioNarrationProvider } from "../studio/narrationLanguage";
@@ -27,8 +26,16 @@ function formatSeconds(ms: number): string {
   return `${(ms / 1000).toFixed(2)}s`;
 }
 
+function formatDeltaSeconds(deltaMs: number): string {
+  const sign = deltaMs >= 0 ? "+" : "−";
+  return `${sign}${(Math.abs(deltaMs) / 1000).toFixed(2)}s`;
+}
+
 export interface SegmentInspectorProps {
   segment: EditableSegment;
+  /** Segment span projected onto the current (retimed) lesson timeline. */
+  projected: ProjectedSegmentSpan;
+  /** Allowed baseline `[minStart, maxEnd]` range between neighboring cues. */
   bounds: { minStart: number; maxEnd: number };
   provider: StudioNarrationProvider;
   voiceSetup: ResolvedVoiceSetup;
@@ -56,10 +63,12 @@ export interface SegmentInspectorProps {
 /**
  * Focused editor for one narration segment: edit script (updates both subtitle
  * and TTS input), adjust range bounds, regenerate audio via Studio TTS or
- * record manually with the mic, preview the take, and enforce exact slot length.
+ * record manually with the mic, and preview the take. Any replacement audio
+ * updates the segment and lesson timeline to match the new audio's length.
  */
 export default function SegmentInspector({
   segment,
+  projected,
   bounds,
   provider,
   voiceSetup,
@@ -87,8 +96,7 @@ export default function SegmentInspector({
   const takeAudioRef = useRef<HTMLAudioElement | null>(null);
   const takeUrlRef = useRef<string | null>(null);
 
-  const slotMs = Math.max(0, segment.end - segment.start);
-  const fit = segmentClipFit(segment);
+  const originalDurationMs = Math.max(0, segment.end - segment.start);
   const needsResynth = segmentNeedsResynth(segment);
   const seedable = isProviderSeedable(provider);
   const busy = disabled || synthesizing || recordingMic;
@@ -149,20 +157,22 @@ export default function SegmentInspector({
     }
   };
 
-  const micOverSlot = recordingMic && micElapsedMs > slotMs;
-  const micProgressPct = slotMs > 0 ? Math.min(100, (micElapsedMs / slotMs) * 100) : 0;
-
   return (
     <div className="space-y-3 rounded-xl border border-white/10 bg-[#151924] p-3">
-      {/* Segment header: timestamps, slot duration, quick play & delete */}
+      {/* Segment header: projected timestamps, duration, quick play & delete */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2 text-xs">
           <span className="font-mono font-semibold text-white">
-            {formatPlaybackTime(segment.start)} – {formatPlaybackTime(segment.end)}
+            {formatPlaybackTime(projected.start)} – {formatPlaybackTime(projected.end)}
           </span>
           <span className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[11px] text-slate-300">
-            {formatSeconds(slotMs)} max
+            {formatSeconds(projected.durationMs)}
           </span>
+          {segment.replacement && Math.abs(projected.deltaMs) >= 10 ? (
+            <span className="rounded bg-emerald-500/20 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-200">
+              {formatDeltaSeconds(projected.deltaMs)}
+            </span>
+          ) : null}
         </div>
 
         <div className="flex items-center gap-1.5">
@@ -174,7 +184,7 @@ export default function SegmentInspector({
             title="Play this segment in the lesson player"
           >
             <Play className="size-3" aria-hidden="true" />
-            Play slot
+            Play part
           </button>
           {segment.isNew && onDeleteSegment ? (
             <button
@@ -190,7 +200,7 @@ export default function SegmentInspector({
         </div>
       </div>
 
-      {/* Fine-tune slot bounds (clamped between neighbor cues) */}
+      {/* Fine-tune baseline slice bounds (clamped between neighbor cues) */}
       <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-400">
         <span className="inline-flex items-center gap-1">
           Start
@@ -356,15 +366,11 @@ export default function SegmentInspector({
           <p className="text-[11px] text-amber-300">TTS unavailable: {voiceSetup.reason}</p>
         ) : null}
 
-        {/* Live microphone recording meter & slot limit timer */}
+        {/* Live microphone recording timer & level meter */}
         {recordingMic ? (
           <div
             role="status"
-            className={`space-y-1.5 rounded-lg border px-2.5 py-2 text-xs ${
-              micOverSlot
-                ? "border-rose-500/50 bg-rose-500/15 text-rose-200"
-                : "border-sky-500/40 bg-sky-500/10 text-sky-100"
-            }`}
+            className="space-y-1.5 rounded-lg border border-sky-500/40 bg-sky-500/10 px-2.5 py-2 text-xs text-sky-100"
           >
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-1.5 font-medium">
@@ -375,63 +381,41 @@ export default function SegmentInspector({
                 Recording…
               </span>
               <span className="font-mono tabular-nums">
-                {formatSeconds(micElapsedMs)} / {formatSeconds(slotMs)}
+                {formatSeconds(micElapsedMs)}{" "}
+                <span className="text-slate-400">(was {formatSeconds(originalDurationMs)})</span>
               </span>
-            </div>
-            <div className="h-1.5 w-full overflow-hidden rounded-full bg-black/40">
-              <div
-                className={`h-full transition-all duration-75 ${
-                  micOverSlot ? "bg-rose-400" : "bg-sky-400"
-                }`}
-                style={{ width: `${micProgressPct}%` }}
-              />
             </div>
             <div className="flex items-center gap-2 text-[11px]">
               <span className="text-slate-300">Level</span>
-              <div className="h-1 flex-1 overflow-hidden rounded-full bg-black/40">
+              <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-black/40">
                 <div
                   className="h-full bg-emerald-400 transition-all duration-75"
                   style={{ width: `${Math.round(micLevel * 100)}%` }}
                 />
               </div>
-              {micOverSlot ? <span className="font-semibold text-rose-300">Over limit</span> : null}
             </div>
           </div>
         ) : null}
 
-        {/* Replacement audio take preview & strict exact-length status */}
-        {segment.replacement && fit ? (
-          <div
-            className={`space-y-2 rounded-lg border p-2.5 text-xs ${
-              fit.fits
-                ? "border-emerald-500/35 bg-emerald-500/10 text-emerald-100"
-                : "border-rose-500/45 bg-rose-500/12 text-rose-100"
-            }`}
-          >
+        {/* Replacement audio take preview & timeline update summary */}
+        {segment.replacement ? (
+          <div className="space-y-2 rounded-lg border border-emerald-500/35 bg-emerald-500/10 p-2.5 text-xs text-emerald-100">
             <div className="flex items-start gap-2">
-              {fit.fits ? (
-                <CheckCircle2
-                  className="mt-0.5 size-4 shrink-0 text-emerald-400"
-                  aria-hidden="true"
-                />
-              ) : (
-                <AlertTriangle
-                  className="mt-0.5 size-4 shrink-0 text-rose-400"
-                  aria-hidden="true"
-                />
-              )}
+              <CheckCircle2
+                className="mt-0.5 size-4 shrink-0 text-emerald-400"
+                aria-hidden="true"
+              />
               <div className="min-w-0 flex-1 space-y-0.5">
                 <p className="font-medium">
-                  {fit.fits
-                    ? `Fits slot (${formatSeconds(fit.clipDurationMs)} / ${formatSeconds(fit.slotDurationMs)})`
-                    : `Too long by ${formatSeconds(fit.overflowMs)} (${formatSeconds(fit.clipDurationMs)} / ${formatSeconds(fit.slotDurationMs)})`}
+                  New audio ready ({formatSeconds(segment.replacement.durationMs)}
+                  {Math.abs(projected.deltaMs) >= 10
+                    ? `, ${formatDeltaSeconds(projected.deltaMs)} vs original ${formatSeconds(originalDurationMs)}`
+                    : ""}
+                  )
                 </p>
                 <p className="text-[11px] opacity-85">
-                  {fit.fits
-                    ? fit.padMs >= 10
-                      ? `Padded with ${formatSeconds(fit.padMs)} trailing silence to keep exact lesson length.`
-                      : "Exact match — applied to live preview."
-                    : "Blocked: shorten the script, try another take, re-record faster, or expand the slot bounds into open silence."}
+                  Lesson timeline and subtitles automatically adjust to match this clip&apos;s
+                  length.
                 </p>
                 {segment.replacement.providerLabel ? (
                   <p className="text-[10px] opacity-70">
