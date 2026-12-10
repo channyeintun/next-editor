@@ -371,4 +371,20 @@ describe("SlidePreview slide counter", () => {
     expect(counter).toHaveAttribute("aria-live", "off");
     expect(spokenText(counter)).toBe("Slide 2 of 2");
   });
+
+  it("stays contained inside its parent surface when positioning is absolute", () => {
+    const { container } = render(
+      <SlidePreview slides={slides} currentSlideIndex={0} isOpen positioning="absolute" />,
+    );
+
+    const backdrop = container.firstElementChild as HTMLElement;
+    const wrapper = backdrop.nextElementSibling as HTMLElement;
+    const region = screen.getByRole("region", { name: "Presentation slides" });
+
+    expect(backdrop).toHaveClass("absolute", "inset-0");
+    expect(backdrop).not.toHaveClass("fixed");
+    expect(wrapper).toHaveClass("absolute", "inset-0");
+    expect(wrapper).not.toHaveClass("fixed");
+    expect(region).toHaveClass("max-h-full");
+  });
 });

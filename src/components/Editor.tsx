@@ -256,10 +256,10 @@ function EditorLayout({
         <CursorComponent />
         <CameraOverlay />
         <CaptionsOverlay />
-        <SlidePanel />
+        <SlidePanel positioning={fill ? "absolute" : "fixed"} />
         {isWhiteboardOpen ? (
           <Suspense fallback={null}>
-            <WhiteboardPanel />
+            <WhiteboardPanel positioning={fill ? "absolute" : "fixed"} />
           </Suspense>
         ) : null}
         <CollaborationFollowOverlay />

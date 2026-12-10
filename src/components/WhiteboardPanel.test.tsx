@@ -838,4 +838,16 @@ describe("WhiteboardPanel element links", () => {
     }
     expect(open).not.toHaveBeenCalled();
   });
+
+  it("stays contained inside its parent surface when positioning is absolute", () => {
+    const { container } = render(<WhiteboardPanel positioning="absolute" />);
+
+    const backdrop = container.firstElementChild as HTMLElement;
+    const dialog = screen.getByRole("dialog", { name: "Whiteboard" });
+
+    expect(backdrop).toHaveClass("absolute", "inset-0");
+    expect(backdrop).not.toHaveClass("fixed");
+    expect(dialog).toHaveClass("absolute");
+    expect(dialog).not.toHaveClass("fixed");
+  });
 });

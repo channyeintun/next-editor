@@ -215,33 +215,35 @@ function SlidePreview({
     const loading = Boolean(collaboration?.provider && collaboration.isTeachingLoading);
     return (
       <>
-        <div className="fixed inset-0 z-90 bg-[#0b0d12]/90" onClick={handleClose} />
-        <div
-          ref={overlayRef}
-          role="region"
-          aria-label="Presentation slides"
-          className="fixed inset-1/2 z-100 flex aspect-video w-full max-w-7xl -translate-1/2 items-center justify-center rounded-2xl bg-slate-900 text-slate-300 shadow-2xl"
-        >
-          <div className="flex flex-col items-center gap-3 text-sm" role="status">
-            <p>{loading ? "Loading shared slide…" : "Shared slide unavailable"}</p>
-            <div className="flex items-center gap-2">
-              {!loading && collaboration?.provider && collaboration.canRetryAssets ? (
+        <div className={`${positioning} inset-0 z-90 bg-[#0b0d12]/90`} onClick={handleClose} />
+        <div className={`${positioning} pointer-events-none inset-0 z-100 @container-size`}>
+          <div
+            ref={overlayRef}
+            role="region"
+            aria-label="Presentation slides"
+            className="pointer-events-auto absolute inset-1/2 flex aspect-video max-h-full w-[min(100%,80rem,calc(100cqh*16/9))] -translate-1/2 items-center justify-center rounded-2xl bg-slate-900 text-slate-300 shadow-2xl"
+          >
+            <div className="flex flex-col items-center gap-3 text-sm" role="status">
+              <p>{loading ? "Loading shared slide…" : "Shared slide unavailable"}</p>
+              <div className="flex items-center gap-2">
+                {!loading && collaboration?.provider && collaboration.canRetryAssets ? (
+                  <button
+                    type="button"
+                    onClick={() => collaboration.retryAssets()}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 px-3 py-1.5 text-xs hover:bg-white/15"
+                  >
+                    <RefreshCw size={14} className="text-slate-400" /> Retry
+                  </button>
+                ) : null}
                 <button
                   type="button"
-                  onClick={() => collaboration.retryAssets()}
+                  onClick={handleClose}
+                  data-slides-initial-focus
                   className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 px-3 py-1.5 text-xs hover:bg-white/15"
                 >
-                  <RefreshCw size={14} className="text-slate-400" /> Retry
+                  <X size={14} className="text-slate-400" /> Close
                 </button>
-              ) : null}
-              <button
-                type="button"
-                onClick={handleClose}
-                data-slides-initial-focus
-                className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 px-3 py-1.5 text-xs hover:bg-white/15"
-              >
-                <X size={14} className="text-slate-400" /> Close
-              </button>
+              </div>
             </div>
           </div>
         </div>
@@ -254,96 +256,101 @@ function SlidePreview({
   return (
     <>
       <div
-        className="fixed inset-0 z-90 bg-[#0b0d12]/90 opacity-0 animate-[fade-in_0.2s_ease-out_forwards] motion-reduce:animate-none motion-reduce:opacity-100"
+        className={`${positioning} inset-0 z-90 bg-[#0b0d12]/90 opacity-0 animate-[fade-in_0.2s_ease-out_forwards] motion-reduce:animate-none motion-reduce:opacity-100`}
         onClick={handleClose}
       />
 
       {/* A labelled, non-modal region: the media controls and captions stacked above
-          it stay operable, and [role=dialog] would switch off the player's keys. */}
-      <div
-        ref={overlayRef}
-        role="region"
-        aria-label="Presentation slides"
-        className={`${positioning} inset-1/2 -translate-1/2 z-100 bg-slate-900 rounded-2xl overflow-hidden flex flex-col shadow-2xl transition-shadow w-full max-w-7xl aspect-video`}
-        data-cursor-replay-target="slide-preview"
-        data-cursor-replay-scale="content"
-        onClick={(e) => {
-          e.stopPropagation();
-        }}
-      >
-        {/* Slide content area */}
+          it stay operable, and [role=dialog] would switch off the player's keys.
+          Sized against the overlay wrapper's height (`cqh`) as well as width so a
+          shorter fill container (such as the video export viewport below its header bar)
+          scales the 16:9 frame down instead of clipping its top and bottom. */}
+      <div className={`${positioning} pointer-events-none inset-0 z-100 @container-size`}>
         <div
-          ref={slideContentRef}
-          className="relative w-full flex-1 bg-black"
-          data-cursor-replay-target="slide-content"
+          ref={overlayRef}
+          role="region"
+          aria-label="Presentation slides"
+          className="pointer-events-auto absolute inset-1/2 -translate-1/2 bg-slate-900 rounded-2xl overflow-hidden flex flex-col shadow-2xl transition-shadow aspect-video max-h-full w-[min(100%,80rem,calc(100cqh*16/9))]"
+          data-cursor-replay-target="slide-preview"
           data-cursor-replay-scale="content"
-          onClick={(e) => e.stopPropagation()}
+          onClick={(e) => {
+            e.stopPropagation();
+          }}
         >
-          <CustomSlideRenderer
-            slides={slides}
-            currentSlideIndex={currentSlideIndex}
-            currentVerticalIndex={verticalIndex}
-          />
-
-          <div className="absolute right-4 top-4 z-10 flex items-center gap-2">
-            <button
-              type="button"
-              onClick={handleMinimize}
-              aria-label="Minimize slides"
-              className="flex size-9 items-center justify-center rounded-full bg-black/70 text-white transition-colors hover:bg-black/80"
-            >
-              <Minimize2 className="size-4.5" />
-              <HoverRing />
-            </button>
-            <button
-              type="button"
-              onClick={handleClose}
-              aria-label="Close slides"
-              data-slides-initial-focus
-              className="flex size-9 items-center justify-center rounded-full bg-black/70 text-white transition-colors hover:bg-black/80"
-            >
-              <X className="size-4.5" />
-              <HoverRing />
-            </button>
-          </div>
-
-          {isNavigationEnabled && (slides.length > 1 || stepCountOf(currentSlide) > 0) && (
-            <>
-              <button
-                type="button"
-                onClick={goToPrevSlide}
-                disabled={isFirst}
-                aria-label="Previous slide"
-                className="absolute left-4 top-1/2 -translate-y-1/2 flex size-10 items-center justify-center rounded-full bg-black/70 text-white transition-colors hover:bg-black/80 disabled:cursor-not-allowed disabled:opacity-30"
-              >
-                <ChevronLeft className="size-5" />
-                <HoverRing />
-              </button>
-              <button
-                type="button"
-                onClick={goToNextSlide}
-                disabled={isLast}
-                aria-label="Next slide"
-                className="absolute right-4 top-1/2 -translate-y-1/2 flex size-10 items-center justify-center rounded-full bg-black/70 text-white transition-colors hover:bg-black/80 disabled:cursor-not-allowed disabled:opacity-30"
-              >
-                <ChevronRight className="size-5" />
-                <HoverRing />
-              </button>
-            </>
-          )}
-
-          {/* Slide counter. Reads "Slide 3 of 10" when the user moves; silent during
-              playback so it never talks over the narration. */}
+          {/* Slide content area */}
           <div
-            aria-live={isPlaying ? "off" : "polite"}
-            aria-atomic="true"
-            className="absolute bottom-4 right-4 rounded-full bg-black/70 px-3 py-1 text-xs font-medium text-white"
+            ref={slideContentRef}
+            className="relative w-full flex-1 bg-black"
+            data-cursor-replay-target="slide-content"
+            data-cursor-replay-scale="content"
+            onClick={(e) => e.stopPropagation()}
           >
-            <span className="sr-only">Slide </span>
-            {currentSlideIndex + 1}
-            <span aria-hidden="true"> / </span>
-            <span className="sr-only"> of </span>
-            {slides.length}
+            <CustomSlideRenderer
+              slides={slides}
+              currentSlideIndex={currentSlideIndex}
+              currentVerticalIndex={verticalIndex}
+            />
+
+            <div className="absolute right-4 top-4 z-10 flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handleMinimize}
+                aria-label="Minimize slides"
+                className="flex size-9 items-center justify-center rounded-full bg-black/70 text-white transition-colors hover:bg-black/80"
+              >
+                <Minimize2 className="size-4.5" />
+                <HoverRing />
+              </button>
+              <button
+                type="button"
+                onClick={handleClose}
+                aria-label="Close slides"
+                data-slides-initial-focus
+                className="flex size-9 items-center justify-center rounded-full bg-black/70 text-white transition-colors hover:bg-black/80"
+              >
+                <X className="size-4.5" />
+                <HoverRing />
+              </button>
+            </div>
+
+            {isNavigationEnabled && (slides.length > 1 || stepCountOf(currentSlide) > 0) && (
+              <>
+                <button
+                  type="button"
+                  onClick={goToPrevSlide}
+                  disabled={isFirst}
+                  aria-label="Previous slide"
+                  className="absolute left-4 top-1/2 -translate-y-1/2 flex size-10 items-center justify-center rounded-full bg-black/70 text-white transition-colors hover:bg-black/80 disabled:cursor-not-allowed disabled:opacity-30"
+                >
+                  <ChevronLeft className="size-5" />
+                  <HoverRing />
+                </button>
+                <button
+                  type="button"
+                  onClick={goToNextSlide}
+                  disabled={isLast}
+                  aria-label="Next slide"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 flex size-10 items-center justify-center rounded-full bg-black/70 text-white transition-colors hover:bg-black/80 disabled:cursor-not-allowed disabled:opacity-30"
+                >
+                  <ChevronRight className="size-5" />
+                  <HoverRing />
+                </button>
+              </>
+            )}
+
+            {/* Slide counter. Reads "Slide 3 of 10" when the user moves; silent during
+              playback so it never talks over the narration. */}
+            <div
+              aria-live={isPlaying ? "off" : "polite"}
+              aria-atomic="true"
+              className="absolute bottom-4 right-4 rounded-full bg-black/70 px-3 py-1 text-xs font-medium text-white"
+            >
+              <span className="sr-only">Slide </span>
+              {currentSlideIndex + 1}
+              <span aria-hidden="true"> / </span>
+              <span className="sr-only"> of </span>
+              {slides.length}
+            </div>
           </div>
         </div>
       </div>
