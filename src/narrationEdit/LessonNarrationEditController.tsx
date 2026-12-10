@@ -53,10 +53,11 @@ import {
   createManualSegment,
   findSegmentAtTime,
   mergeUpdatedCaptionTracks,
+  projectSegmentSpan,
   segmentBoundsLimits,
-  segmentClipFit,
   segmentHasChanges,
   segmentsFromTrack,
+  spanEditsFromSegments,
   type EditableSegment,
   type ReplacementAudio,
 } from "./narrationSegments";
@@ -70,6 +71,12 @@ import {
   spliceReplacementsIntoSamples,
   type AudioSpanReplacement,
 } from "./narrationSplice";
+import {
+  mapTimeThroughSpanEdits,
+  retimeRecordingForSpanEdits,
+  unmapTimeFromSpanEdits,
+  type TimelineSpanEdit,
+} from "./retimeRecording";
 import { startSegmentMicRecording, type ActiveMicRecording } from "./segmentRecorder";
 import {
   ATHANLAB_SETUP_INITIAL,
@@ -98,7 +105,7 @@ export interface LessonNarrationEditControllerProps {
 
 /**
  * Keeps segment playback automatically paused when the playhead crosses the
- * end of the active "Play slot" preview, without causing the whole controller
+ * end of the active "Play part" preview, without causing the whole controller
  * to re-render at 60 fps.
  */
 function SegmentPlaybackStopper({
@@ -127,25 +134,26 @@ function SegmentPlaybackStopper({
 /** Highlights whichever segment contains the current playhead without re-rendering the controller. */
 function SegmentList({
   segments,
+  spanEdits,
   selectedSegmentId,
   onSelect,
 }: {
   segments: readonly EditableSegment[];
+  spanEdits: readonly TimelineSpanEdit[];
   selectedSegmentId: string | null;
   onSelect: (segment: EditableSegment) => void;
 }) {
   const currentTime = useLiveTime();
-  const activePlaying = findSegmentAtTime(segments, currentTime);
+  const activePlaying = findSegmentAtTime(segments, currentTime, spanEdits);
 
   return (
     <ul className="space-y-1.5" role="listbox" aria-label="Narration segments">
       {segments.map((segment, index) => {
+        const span = projectSegmentSpan(segment, spanEdits);
         const selected = segment.id === selectedSegmentId;
         const playingHere = activePlaying?.id === segment.id;
-        const fit = segmentClipFit(segment);
         const textChanged = segment.text !== segment.originalText || segment.isNew;
         const hasAudio = segment.replacement !== null;
-        const overflow = fit !== null && !fit.fits;
 
         return (
           <li key={segment.id} role="option" aria-selected={selected}>
@@ -163,19 +171,15 @@ function SegmentList({
               <div className="flex items-center gap-1.5 text-[11px]">
                 <span className="font-mono text-slate-400">#{index + 1}</span>
                 <span className="font-mono text-slate-300">
-                  {formatPlaybackTime(segment.start)}–{formatPlaybackTime(segment.end)}
+                  {formatPlaybackTime(span.start)}–{formatPlaybackTime(span.end)}
                 </span>
                 <span className="ml-auto flex items-center gap-1">
-                  {overflow ? (
-                    <span className="rounded bg-rose-500/25 px-1.5 py-0.5 text-[10px] font-semibold text-rose-200">
-                      Too long
-                    </span>
-                  ) : hasAudio ? (
+                  {hasAudio ? (
                     <span className="rounded bg-emerald-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-200">
                       Audio replaced
                     </span>
                   ) : null}
-                  {textChanged && !overflow ? (
+                  {textChanged ? (
                     <span className="rounded bg-sky-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-sky-200">
                       {segment.isNew ? "Added" : "Edited"}
                     </span>
@@ -221,7 +225,7 @@ async function buildSplicedNarrationBlob(params: {
 }): Promise<{ samples: Float32Array<ArrayBuffer>; blob: Blob; peaks: AudioPeaks }> {
   const base =
     params.baseSamples ?? createSilentSamples(params.durationMs, NARRATION_EDIT_SAMPLE_RATE);
-  const spliced = spliceReplacementsIntoSamples(
+  const { samples: spliced } = spliceReplacementsIntoSamples(
     base,
     NARRATION_EDIT_SAMPLE_RATE,
     params.replacements,
@@ -316,7 +320,7 @@ export default function LessonNarrationEditController({
 
   const { currentRecording } = useNextEditorMetadata();
   const { durationMs, editorActor } = useNextEditorPlayback();
-  const { play, pause, seekTo, extendRecording, addCaptionTrack } = useNextEditorActions();
+  const { play, pause, seekTo, loadRecording, addCaptionTrack } = useNextEditorActions();
   const captionTrigger = useCaptionStoreTrigger();
 
   const recordingId = currentRecording?.id ?? null;
@@ -337,6 +341,7 @@ export default function LessonNarrationEditController({
   // Loaded narration baseline + waveform state.
   const [narrationState, setNarrationState] = useState<NarrationLoadState>("loading");
   const [peaks, setPeaks] = useState<AudioPeaks | null>(null);
+  const originalRecordingRef = useRef<Recording | null>(null);
   const baseSamplesRef = useRef<Float32Array<ArrayBuffer> | null>(null);
   const originalAudioBlobRef = useRef<Blob | null>(null);
   const originalAudioFileRef = useRef<string | null>(null);
@@ -362,12 +367,12 @@ export default function LessonNarrationEditController({
   const micRecorderRef = useRef<ActiveMicRecording | null>(null);
   const micTargetSegmentIdRef = useRef<string | null>(null);
 
-  // "Play slot" stop boundary & original-slice A/B audio preview.
+  // "Play part" stop boundary & original-slice A/B audio preview.
   const [playSlotEndMs, setPlaySlotEndMs] = useState<number | null>(null);
   const originalPreviewRef = useRef<{ audio: HTMLAudioElement; url: string } | null>(null);
 
-  // Tracks whether the author has edited segments so late-arriving sibling VTTs
-  // never overwrite edits, while still auto-populating when loaded cleanly.
+  // Tracks whether segments have been initialized from captions, and tracks
+  // audio rebuild generations so rapid edits never race.
   const hasInitializedSegmentsRef = useRef(false);
   const lastAudioBuildKeyRef = useRef<string>("");
   const audioBuildGenRef = useRef(0);
@@ -443,6 +448,7 @@ export default function LessonNarrationEditController({
     if (loadedNarrationForIdRef.current === recordingId) return;
 
     loadedNarrationForIdRef.current = recordingId;
+    originalRecordingRef.current = currentRecording;
     originalAudioFileRef.current = currentRecording.audioFile ?? null;
     let cancelled = false;
     setNarrationState("loading");
@@ -478,7 +484,6 @@ export default function LessonNarrationEditController({
   useEffect(() => {
     if (!isStreamReady || captionTrackCount === 0) return;
 
-    // Pick the default track on first caption load, or Adopt a newly generated Whisper track.
     const existingSelected = activeTrackId
       ? captionTracks.find((track) => track.id === activeTrackId)
       : undefined;
@@ -495,6 +500,13 @@ export default function LessonNarrationEditController({
 
     hasInitializedSegmentsRef.current = true;
     originalBaseTrackRef.current = picked;
+    // Also record late-arriving sibling captions onto the baseline recording snapshot.
+    if (originalRecordingRef.current && !originalRecordingRef.current.captions?.length) {
+      originalRecordingRef.current = {
+        ...originalRecordingRef.current,
+        captions: captionTracks,
+      };
+    }
     setActiveTrackId(picked.id);
     const nextSegments = segmentsFromTrack(picked);
     setSegments(nextSegments);
@@ -527,17 +539,17 @@ export default function LessonNarrationEditController({
     };
   }, []);
 
-  // Derive pending change metrics and strict exact-length overflow blockers.
+  // Derive pending change metrics and variable-length timeline edits.
+  const baseDurationMs = originalRecordingRef.current?.duration ?? durationMs;
+  const spanEdits = spanEditsFromSegments(segments);
+  const effectiveDurationMs =
+    spanEdits.length > 0
+      ? Math.max(1, mapTimeThroughSpanEdits(baseDurationMs, spanEdits))
+      : baseDurationMs;
+  const durationDeltaMs = effectiveDurationMs - baseDurationMs;
+
   const changedSegments = segments.filter(segmentHasChanges);
-  const audioReplacedSegments = segments.filter((seg) => seg.replacement !== null);
-  const overflowSegments = audioReplacedSegments.filter((seg) => {
-    const fit = segmentClipFit(seg);
-    return fit !== null && !fit.fits;
-  });
-  const fittingReplacements = audioReplacedSegments.filter((seg) => {
-    const fit = segmentClipFit(seg);
-    return fit !== null && fit.fits;
-  });
+  const replacedSegments = segments.filter((seg) => seg.replacement !== null);
   const hasPendingChanges = changedSegments.length > 0;
 
   // Warn before leaving if unsaved narration edits exist.
@@ -550,8 +562,8 @@ export default function LessonNarrationEditController({
     return () => window.removeEventListener("beforeunload", handleBeforeUnload);
   }, [hasPendingChanges]);
 
-  // Keep the live Editor audio hot-swapped with all fitting audio replacements.
-  const audioBuildSignature = fittingReplacements
+  // Rebuild spliced narration + retimed recording whenever audio replacements change.
+  const audioBuildSignature = replacedSegments
     .map(
       (seg) =>
         `${seg.id}:${seg.start}:${seg.end}:${seg.replacement?.samples.length ?? 0}:${seg.replacement?.previewBlob.size ?? 0}`,
@@ -565,25 +577,41 @@ export default function LessonNarrationEditController({
 
     lastAudioBuildKeyRef.current = audioBuildSignature;
     const generation = ++audioBuildGenRef.current;
+    const baselineRecording =
+      originalRecordingRef.current ?? editorActor.getSnapshot().context.recording;
+    if (!baselineRecording) return;
 
-    if (fittingReplacements.length === 0) {
-      // Restored all audio to original — swap original Blob back directly (zero re-encode).
+    const baseTrack =
+      baselineRecording.captions?.find((track) => track.id === activeTrackId) ??
+      originalBaseTrackRef.current;
+    const updatedTrack = buildUpdatedCaptionTrack(
+      baseTrack,
+      segments,
+      narrationLanguageOf(provider),
+      spanEdits,
+    );
+    const mergedCaptions = mergeUpdatedCaptionTracks(
+      baselineRecording.captions,
+      updatedTrack,
+      spanEdits,
+    );
+
+    if (replacedSegments.length === 0) {
+      // All audio replacements reverted — restore baseline recording & original audio Blob.
       currentSplicedSamplesRef.current = baseSamplesRef.current;
       currentAudioBlobRef.current = originalAudioBlobRef.current;
       setPeaks(originalPeaksRef.current);
       setRebuildingAudio(false);
-      const latest = editorActor.getSnapshot().context.recording;
-      if (latest && latest.id === recordingId && originalAudioBlobRef.current) {
-        extendRecording({
-          ...latest,
-          audioBlob: originalAudioBlobRef.current,
-          audioUrl: undefined,
-        });
-      }
+      loadRecording({
+        ...baselineRecording,
+        audioBlob: originalAudioBlobRef.current ?? baselineRecording.audioBlob,
+        audioUrl: originalAudioBlobRef.current ? undefined : baselineRecording.audioUrl,
+        captions: mergedCaptions,
+      });
       return;
     }
 
-    const replacements: AudioSpanReplacement[] = fittingReplacements.map((seg) => ({
+    const replacements: AudioSpanReplacement[] = replacedSegments.map((seg) => ({
       startMs: seg.start,
       endMs: seg.end,
       samples: seg.replacement!.samples,
@@ -592,7 +620,7 @@ export default function LessonNarrationEditController({
     setRebuildingAudio(true);
     void buildSplicedNarrationBlob({
       baseSamples: baseSamplesRef.current,
-      durationMs,
+      durationMs: baseDurationMs,
       audioOffsetMs,
       replacements,
     }).then(
@@ -602,14 +630,11 @@ export default function LessonNarrationEditController({
         currentAudioBlobRef.current = blob;
         setPeaks(updatedPeaks);
         setRebuildingAudio(false);
-        const latest = editorActor.getSnapshot().context.recording;
-        if (latest && latest.id === recordingId) {
-          extendRecording({
-            ...latest,
-            audioBlob: blob,
-            audioUrl: undefined,
-          });
-        }
+        const retimed = retimeRecordingForSpanEdits(baselineRecording, spanEdits, {
+          audioBlob: blob,
+          captions: mergedCaptions,
+        });
+        loadRecording(retimed);
       },
       (error: unknown) => {
         if (generation !== audioBuildGenRef.current) return;
@@ -620,23 +645,35 @@ export default function LessonNarrationEditController({
       },
     );
   }, [
+    activeTrackId,
     audioBuildSignature,
     audioOffsetMs,
-    durationMs,
+    baseDurationMs,
     editorActor,
-    extendRecording,
-    fittingReplacements,
     isStreamReady,
+    loadRecording,
     narrationState,
+    provider,
     recordingId,
+    replacedSegments,
+    segments,
+    spanEdits,
   ]);
 
   const pushLiveCaptionUpdate = (nextSegments: readonly EditableSegment[]) => {
     if (!recordingId) return;
+    const nextEdits = spanEditsFromSegments(nextSegments);
     const baseTrack =
-      captionTracks.find((track) => track.id === activeTrackId) ?? originalBaseTrackRef.current;
+      originalRecordingRef.current?.captions?.find((track) => track.id === activeTrackId) ??
+      captionTracks.find((track) => track.id === activeTrackId) ??
+      originalBaseTrackRef.current;
     const fallbackLanguage = narrationLanguageOf(provider);
-    const updatedTrack = buildUpdatedCaptionTrack(baseTrack, nextSegments, fallbackLanguage);
+    const updatedTrack = buildUpdatedCaptionTrack(
+      baseTrack,
+      nextSegments,
+      fallbackLanguage,
+      nextEdits,
+    );
     if (!activeTrackId) {
       setActiveTrackId(updatedTrack.id);
       originalBaseTrackRef.current = updatedTrack;
@@ -656,7 +693,8 @@ export default function LessonNarrationEditController({
   };
 
   const handleSwitchTrack = (nextTrackId: string) => {
-    const picked = captionTracks.find((track) => track.id === nextTrackId);
+    const baselineTracks = originalRecordingRef.current?.captions ?? captionTracks;
+    const picked = baselineTracks.find((track) => track.id === nextTrackId);
     if (!picked) return;
     if (
       hasPendingChanges &&
@@ -678,13 +716,16 @@ export default function LessonNarrationEditController({
     const found = segments.find((seg) => seg.id === segmentId);
     if (found) {
       setPlaySlotEndMs(null);
-      seekTo(found.start);
+      const projected = projectSegmentSpan(found, spanEdits);
+      seekTo(projected.start);
     }
   };
 
-  const handleAddSegmentRange = (start: number, end: number) => {
+  const handleAddSegmentRange = (retimedStart: number, retimedEnd: number) => {
     setActionError(null);
-    const created = createManualSegment(start, end, segments, durationMs);
+    const baseStart = unmapTimeFromSpanEdits(retimedStart, spanEdits);
+    const baseEnd = unmapTimeFromSpanEdits(retimedEnd, spanEdits);
+    const created = createManualSegment(baseStart, baseEnd, segments, baseDurationMs);
     if (!created.ok) {
       setActionError(created.error);
       return;
@@ -692,13 +733,14 @@ export default function LessonNarrationEditController({
     hasInitializedSegmentsRef.current = true;
     updateSegments((current) => [...current, created.segment].sort((a, b) => a.start - b.start));
     setSelectedSegmentId(created.segment.id);
-    seekTo(created.segment.start);
+    seekTo(retimedStart);
   };
 
   const handlePlayInContext = (segment: EditableSegment) => {
     setActionError(null);
-    seekTo(segment.start);
-    setPlaySlotEndMs(segment.end);
+    const projected = projectSegmentSpan(segment, spanEdits);
+    seekTo(projected.start);
+    setPlaySlotEndMs(projected.end);
     play();
   };
 
@@ -829,7 +871,7 @@ export default function LessonNarrationEditController({
   };
 
   const handleSaveChanges = async () => {
-    if (!currentRecording || !recordingId || !hasPendingChanges || overflowSegments.length > 0) {
+    if (!currentRecording || !recordingId || !hasPendingChanges) {
       return;
     }
     const audioBlob = currentAudioBlobRef.current;
@@ -846,30 +888,35 @@ export default function LessonNarrationEditController({
     pause();
     setSavePhase({ kind: "saving", progress: 0 });
 
-    const latest = editorActor.getSnapshot().context.recording ?? currentRecording;
+    const baselineRecording =
+      originalRecordingRef.current ??
+      editorActor.getSnapshot().context.recording ??
+      currentRecording;
     const baseTrack =
-      captionTracks.find((track) => track.id === activeTrackId) ?? originalBaseTrackRef.current;
+      baselineRecording.captions?.find((track) => track.id === activeTrackId) ??
+      originalBaseTrackRef.current;
     const updatedTrack = buildUpdatedCaptionTrack(
       baseTrack,
       segments,
       narrationLanguageOf(provider),
+      spanEdits,
     );
-    const finalCaptions = mergeUpdatedCaptionTracks(latest.captions, updatedTrack);
+    const finalCaptions = mergeUpdatedCaptionTracks(
+      baselineRecording.captions,
+      updatedTrack,
+      spanEdits,
+    );
 
     const audioChanged = audioBlob !== originalAudioBlobRef.current;
-    const recordingToSave: Recording = {
-      ...latest,
+    const retimed = retimeRecordingForSpanEdits(baselineRecording, spanEdits, {
       audioBlob,
-      audioUrl: undefined,
+      captions: finalCaptions,
+      clearCaptionFiles: true,
+    });
+    const recordingToSave: Recording = {
+      ...retimed,
       // Keep any hosted cameraFile reference untouched; never re-upload cameraBlob.
       cameraBlob: undefined,
-      // Embed the authoritative edited captions directly in the .ne and clear
-      // sibling .vtt references so stale external VTT files aren't loaded alongside.
-      captions: finalCaptions,
-      captionFiles: undefined,
-      tracks: latest.tracks?.map((track) =>
-        track.kind === "audio" && audioChanged ? { ...track, mimeType: audioBlob.type } : track,
-      ),
     };
 
     const outcome = await saveEditedLesson({
@@ -886,6 +933,7 @@ export default function LessonNarrationEditController({
 
     // Advance the in-memory baseline to the newly saved state so subsequent
     // edits in the same session diff cleanly against what's now persisted.
+    originalRecordingRef.current = recordingToSave;
     originalAudioFileRef.current = outcome.audioFile;
     originalAudioBlobRef.current = audioBlob;
     baseSamplesRef.current = currentSplicedSamplesRef.current;
@@ -899,8 +947,11 @@ export default function LessonNarrationEditController({
       if (!current) return committedSegments[0]?.id ?? null;
       const previous = segments.find((seg) => seg.id === current);
       if (!previous) return committedSegments[0]?.id ?? null;
+      const prevProjected = projectSegmentSpan(previous, spanEdits);
       const matched = committedSegments.find(
-        (seg) => Math.abs(seg.start - previous.start) < 2 && Math.abs(seg.end - previous.end) < 2,
+        (seg) =>
+          Math.abs(seg.start - prevProjected.start) < 2 &&
+          Math.abs(seg.end - prevProjected.end) < 2,
       );
       return matched?.id ?? committedSegments[0]?.id ?? null;
     });
@@ -910,18 +961,14 @@ export default function LessonNarrationEditController({
   };
 
   const selectedSegment = segments.find((seg) => seg.id === selectedSegmentId) ?? null;
+  const selectedProjected = selectedSegment ? projectSegmentSpan(selectedSegment, spanEdits) : null;
   const selectedBounds = selectedSegment
-    ? segmentBoundsLimits(segments, selectedSegment.id, durationMs)
-    : { minStart: 0, maxEnd: durationMs };
+    ? segmentBoundsLimits(segments, selectedSegment.id, baseDurationMs)
+    : { minStart: 0, maxEnd: baseDurationMs };
 
   const isSaving = savePhase.kind === "saving";
   const isBusy = isSaving || synthesizing || recordingMic || rebuildingAudio;
-  const canSave =
-    isStreamReady &&
-    hasPendingChanges &&
-    overflowSegments.length === 0 &&
-    !isBusy &&
-    narrationState !== "loading";
+  const canSave = isStreamReady && hasPendingChanges && !isBusy && narrationState !== "loading";
 
   const captionGenRunning = captionGeneration.state.status === "running";
   const captionGenProgressText =
@@ -965,17 +1012,12 @@ export default function LessonNarrationEditController({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            {overflowSegments.length > 0 ? (
-              <span className="inline-flex items-center gap-1 rounded-md border border-rose-500/40 bg-rose-500/15 px-2.5 py-1 text-xs font-medium text-rose-200">
-                <AlertTriangle className="size-3.5" aria-hidden="true" />
-                {overflowSegments.length} audio take{overflowSegments.length === 1 ? "" : "s"} too
-                long
-              </span>
-            ) : hasPendingChanges ? (
+            {hasPendingChanges ? (
               <span className="text-xs text-slate-300">
                 {changedSegments.length} change{changedSegments.length === 1 ? "" : "s"}
-                {fittingReplacements.length > 0
-                  ? ` · ${fittingReplacements.length} audio replaced`
+                {replacedSegments.length > 0 ? ` · ${replacedSegments.length} audio replaced` : ""}
+                {Math.abs(durationDeltaMs) >= 100
+                  ? ` · ${formatPlaybackTime(effectiveDurationMs)} total`
                   : ""}
               </span>
             ) : (
@@ -1063,9 +1105,10 @@ export default function LessonNarrationEditController({
           <NarrationWaveform
             peaks={peaks}
             narrationState={narrationState}
-            durationMs={durationMs}
+            durationMs={effectiveDurationMs}
             audioOffsetMs={audioOffsetMs}
             segments={segments}
+            spanEdits={spanEdits}
             selectedSegmentId={selectedSegmentId}
             disabled={!isStreamReady || recordingMic || isSaving}
             onSelectSegment={handleSelectSegment}
@@ -1107,9 +1150,10 @@ export default function LessonNarrationEditController({
           ) : null}
 
           {/* Selected segment editor */}
-          {selectedSegment ? (
+          {selectedSegment && selectedProjected ? (
             <SegmentInspector
               segment={selectedSegment}
+              projected={selectedProjected}
               bounds={selectedBounds}
               provider={provider}
               voiceSetup={resolvedVoice}
@@ -1248,6 +1292,7 @@ export default function LessonNarrationEditController({
             ) : (
               <SegmentList
                 segments={segments}
+                spanEdits={spanEdits}
                 selectedSegmentId={selectedSegmentId}
                 onSelect={(seg) => handleSelectSegment(seg.id)}
               />

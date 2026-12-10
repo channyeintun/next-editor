@@ -1,6 +1,10 @@
 import type { CaptionCue, CaptionTrack, CaptionWord } from "../core/src";
 import { createCaptionTrack } from "../captions/captionTracks";
-import { checkClipFit, type ClipFitResult } from "./narrationSplice";
+import {
+  mapTimeThroughSpanEdits,
+  retimeCaptionTracks,
+  type TimelineSpanEdit,
+} from "./retimeRecording";
 
 /** Minimum selectable segment duration (ms) so a segment is usable for audio/subtitles. */
 export const MIN_SEGMENT_DURATION_MS = 200;
@@ -21,7 +25,9 @@ export interface ReplacementAudio {
 
 export interface EditableSegment {
   id: string;
+  /** Segment start on the baseline (pre-audio-splice) recording timeline (ms). */
   start: number;
+  /** Segment end on the baseline (pre-audio-splice) recording timeline (ms). */
   end: number;
   text: string;
   originalStart: number;
@@ -31,8 +37,15 @@ export interface EditableSegment {
   words?: CaptionWord[];
   /** True for segments added by the author (e.g. on a lesson without existing captions). */
   isNew?: boolean;
-  /** Pending replacement audio clip for this segment. */
+  /** Pending replacement audio clip for this segment (applied at its natural length). */
   replacement: ReplacementAudio | null;
+}
+
+export interface ProjectedSegmentSpan {
+  start: number;
+  end: number;
+  durationMs: number;
+  deltaMs: number;
 }
 
 /** Build the editable segment list from an existing caption track. */
@@ -53,9 +66,38 @@ export function segmentsFromTrack(track: CaptionTrack | undefined): EditableSegm
     }));
 }
 
+/** Collect variable-length timeline edits for all segments that have replacement audio. */
+export function spanEditsFromSegments(segments: readonly EditableSegment[]): TimelineSpanEdit[] {
+  return segments
+    .filter((segment) => segment.replacement !== null && segment.end > segment.start)
+    .map((segment) => ({
+      oldStart: segment.start,
+      oldEnd: segment.end,
+      newDurationMs: Math.max(1, segment.replacement!.durationMs),
+    }))
+    .sort((a, b) => a.oldStart - b.oldStart);
+}
+
+/** Compute where a segment sits on the current (retimed) lesson timeline. */
+export function projectSegmentSpan(
+  segment: EditableSegment,
+  spanEdits: readonly TimelineSpanEdit[],
+): ProjectedSegmentSpan {
+  const start = mapTimeThroughSpanEdits(segment.start, spanEdits);
+  const end = mapTimeThroughSpanEdits(segment.end, spanEdits);
+  const oldDurationMs = Math.max(0, segment.end - segment.start);
+  const durationMs = Math.max(0, end - start);
+  return {
+    start,
+    end,
+    durationMs,
+    deltaMs: durationMs - oldDurationMs,
+  };
+}
+
 /**
- * Allowed `[minStart, maxEnd]` range for adjusting a segment without overlapping
- * neighboring segments or exceeding `[0, durationMs]`.
+ * Allowed `[minStart, maxEnd]` range on the baseline timeline for adjusting a
+ * segment without overlapping neighboring segments or exceeding `[0, durationMs]`.
  */
 export function segmentBoundsLimits(
   segments: readonly EditableSegment[],
@@ -76,8 +118,8 @@ export function segmentBoundsLimits(
 }
 
 /**
- * Create a new non-overlapping manual segment inside `[0, durationMs]` (used
- * for lessons without captions or to add a narration part in a gap).
+ * Create a new non-overlapping manual segment inside `[0, durationMs]` on the
+ * baseline timeline (used for lessons without captions or to add a part in a gap).
  */
 export function createManualSegment(
   rawStart: number,
@@ -116,16 +158,6 @@ export function createManualSegment(
   };
 }
 
-/** Check whether a segment's staged replacement audio fits its exact `[start, end]` slot. */
-export function segmentClipFit(segment: EditableSegment): ClipFitResult | null {
-  if (!segment.replacement) return null;
-  return checkClipFit(
-    segment.replacement.samples.length,
-    segment.end - segment.start,
-    segment.replacement.sampleRate,
-  );
-}
-
 /** Whether the segment has any script, timing, or audio edit compared to the loaded lesson. */
 export function segmentHasChanges(segment: EditableSegment): boolean {
   if (segment.isNew) return true;
@@ -142,24 +174,31 @@ export function segmentNeedsResynth(segment: EditableSegment): boolean {
   return segment.text.trim() !== segment.replacement.synthesizedText.trim();
 }
 
-/** Find the segment active at playback `timeMs`, or null if in a gap. */
+/** Find the segment active at playback `timeMs` on the retimed timeline, or null if in a gap. */
 export function findSegmentAtTime(
   segments: readonly EditableSegment[],
   timeMs: number,
+  spanEdits: readonly TimelineSpanEdit[] = [],
 ): EditableSegment | null {
   for (const segment of segments) {
-    if (timeMs >= segment.start && timeMs <= segment.end) {
+    const projected = projectSegmentSpan(segment, spanEdits);
+    if (timeMs >= projected.start && timeMs <= projected.end) {
       return segment;
     }
   }
   return null;
 }
 
-/** Convert edited segments into a CaptionTrack, dropping stale word timings on changed cues. */
+/**
+ * Convert edited segments into a CaptionTrack on the retimed clock, shifting
+ * untouched word timings alongside any variable-length audio replacements and
+ * dropping stale word timings on edited or replaced cues.
+ */
 export function buildUpdatedCaptionTrack(
   baseTrack: CaptionTrack | undefined,
   segments: readonly EditableSegment[],
   fallbackLanguage: string,
+  spanEdits: readonly TimelineSpanEdit[] = [],
 ): CaptionTrack {
   const cues: CaptionCue[] = [...segments]
     .sort((a, b) => a.start - b.start)
@@ -171,11 +210,21 @@ export function buildUpdatedCaptionTrack(
         segment.text === segment.originalText &&
         segment.start === segment.originalStart &&
         segment.end === segment.originalEnd;
+      const start = mapTimeThroughSpanEdits(segment.start, spanEdits);
+      const end = mapTimeThroughSpanEdits(segment.end, spanEdits);
+      const words =
+        unchanged && segment.words
+          ? segment.words.map((word) => ({
+              ...word,
+              start: mapTimeThroughSpanEdits(word.start, spanEdits),
+              end: mapTimeThroughSpanEdits(word.end, spanEdits),
+            }))
+          : undefined;
       return {
-        start: segment.start,
-        end: segment.end,
+        start,
+        end,
         text: segment.text.trim(),
-        ...(unchanged && segment.words ? { words: segment.words } : {}),
+        ...(words ? { words } : {}),
       };
     });
 
@@ -194,15 +243,20 @@ export function buildUpdatedCaptionTrack(
   });
 }
 
-/** Replace the edited track inside `existingTracks` in-place, or append if newly created. */
+/**
+ * Replace the edited track inside `existingTracks` in-place (retiming any other
+ * tracks through `spanEdits` so multi-language subtitles stay in sync), or
+ * append if newly created.
+ */
 export function mergeUpdatedCaptionTracks(
   existingTracks: readonly CaptionTrack[] | undefined,
   updatedTrack: CaptionTrack,
+  spanEdits: readonly TimelineSpanEdit[] = [],
 ): CaptionTrack[] {
-  const tracks = existingTracks ?? [];
-  const index = tracks.findIndex((track) => track.id === updatedTrack.id);
+  const retimedOthers = retimeCaptionTracks(existingTracks, spanEdits) ?? [];
+  const index = retimedOthers.findIndex((track) => track.id === updatedTrack.id);
   if (index === -1) {
-    return [...tracks, updatedTrack];
+    return [...retimedOthers, updatedTrack];
   }
-  return tracks.map((track, at) => (at === index ? updatedTrack : track));
+  return retimedOthers.map((track, at) => (at === index ? updatedTrack : track));
 }

@@ -1,11 +1,9 @@
 // @vitest-environment node
 import { describe, expect, it } from "vite-plus/test";
 import {
-  checkClipFit,
   createSilentSamples,
   matchClipLoudness,
   NARRATION_EDIT_SAMPLE_RATE,
-  SegmentOverflowError,
   spliceReplacementsIntoSamples,
 } from "./narrationSplice";
 import { measureIntegratedLoudness } from "../studio/tts/loudness";
@@ -25,75 +23,62 @@ function makeSine(
 }
 
 describe("narrationSplice", () => {
-  it("reports fits with silence padding when clip is shorter than or equal to slot", () => {
-    const exact = checkClipFit(24_000, 1000, 24_000);
-    expect(exact).toEqual({
-      fits: true,
-      clipDurationMs: 1000,
-      slotDurationMs: 1000,
-      padMs: 0,
-    });
-
-    const shorter = checkClipFit(18_000, 1000, 24_000);
-    expect(shorter).toEqual({
-      fits: true,
-      clipDurationMs: 750,
-      slotDurationMs: 1000,
-      padMs: 250,
-    });
-  });
-
-  it("reports overflow when clip is longer than slot", () => {
-    const longer = checkClipFit(28_800, 1000, 24_000);
-    expect(longer).toEqual({
-      fits: false,
-      clipDurationMs: 1200,
-      slotDurationMs: 1000,
-      overflowMs: 200,
-    });
-  });
-
-  it("splices a shorter clip into its slot while keeping exact total length and padding tail silence", () => {
+  it("splices a shorter clip at its natural length and shrinks total audio duration", () => {
     const sr = NARRATION_EDIT_SAMPLE_RATE;
     const base = makeSine(4000, sr, 0.2, 220);
-    const clip = makeSine(600, sr, 0.2, 660);
+    const shorter = makeSine(600, sr, 0.2, 660);
 
-    const spliced = spliceReplacementsIntoSamples(base, sr, [
-      { startMs: 1000, endMs: 2000, samples: clip },
+    const { samples: spliced, durationMs } = spliceReplacementsIntoSamples(base, sr, [
+      { startMs: 1000, endMs: 2000, samples: shorter },
     ]);
 
-    // Total length is strictly identical to original.
-    expect(spliced.length).toBe(base.length);
+    // 4000ms - 1000ms + 600ms = 3600ms.
+    expect(durationMs).toBeCloseTo(3600, 1);
+    expect(spliced.length).toBe(Math.round(3.6 * sr));
 
-    // Region before the splice (well before the 8 ms fade) is untouched.
+    // Prefix well before splice is untouched.
     expect(spliced[1000]).toBeCloseTo(base[1000], 6);
+    // Tail after splice moved earlier by 400ms (2.6s in spliced == 3.0s in base).
+    expect(spliced[Math.round(2.6 * sr)]).toBeCloseTo(base[Math.round(3.0 * sr)], 6);
+  });
 
-    // Region after the splice (well past the 8 ms fade) is untouched.
-    expect(spliced[sr * 3]).toBeCloseTo(base[sr * 3], 6);
+  it("splices a longer clip at its natural length and expands total audio duration", () => {
+    const sr = NARRATION_EDIT_SAMPLE_RATE;
+    const base = makeSine(4000, sr, 0.2, 220);
+    const longer = makeSine(1600, sr, 0.2, 660);
 
-    // Middle of the replacement clip has audible energy.
+    const { samples: spliced, durationMs } = spliceReplacementsIntoSamples(base, sr, [
+      { startMs: 1000, endMs: 2000, samples: longer },
+    ]);
+
+    // 4000ms - 1000ms + 1600ms = 4600ms.
+    expect(durationMs).toBeCloseTo(4600, 1);
+    expect(spliced.length).toBe(Math.round(4.6 * sr));
+
+    // Middle of the longer replacement clip has audible energy.
     let clipPeak = 0;
-    for (let i = Math.round(sr * 1.1); i < Math.round(sr * 1.5); i++) {
+    for (let i = Math.round(1.2 * sr); i < Math.round(2.4 * sr); i++) {
       clipPeak = Math.max(clipPeak, Math.abs(spliced[i]));
     }
     expect(clipPeak).toBeGreaterThan(0.05);
 
-    // Trailing padded region inside [1600ms, 2000ms) is pure silence.
-    let padPeak = 0;
-    for (let i = Math.round(sr * 1.65); i < Math.round(sr * 1.98); i++) {
-      padPeak = Math.max(padPeak, Math.abs(spliced[i]));
-    }
-    expect(padPeak).toBe(0);
+    // Tail after splice moved later by 600ms (3.6s in spliced == 3.0s in base).
+    expect(spliced[Math.round(3.6 * sr)]).toBeCloseTo(base[Math.round(3.0 * sr)], 6);
   });
 
-  it("rejects clips longer than their slot with SegmentOverflowError", () => {
+  it("splices multiple variable-length clips in one pass", () => {
     const sr = NARRATION_EDIT_SAMPLE_RATE;
-    const base = makeSine(4000, sr, 0.2, 220);
-    const tooLong = makeSine(1200, sr, 0.2, 660);
+    const base = makeSine(5000, sr, 0.2, 220);
+    const clipA = makeSine(1500, sr, 0.2, 500); // +500ms on [500, 1500]
+    const clipB = makeSine(400, sr, 0.2, 700); // -600ms on [3000, 4000]
 
-    expect(() =>
-      spliceReplacementsIntoSamples(base, sr, [{ startMs: 1000, endMs: 2000, samples: tooLong }]),
-    ).toThrow(SegmentOverflowError);
+    const { durationMs } = spliceReplacementsIntoSamples(base, sr, [
+      { startMs: 3000, endMs: 4000, samples: clipB },
+      { startMs: 500, endMs: 1500, samples: clipA },
+    ]);
+
+    // 5000 + 500 - 600 = 4900ms.
+    expect(durationMs).toBeCloseTo(4900, 1);
   });
 
   it("matches clip loudness toward the surrounding narration without clipping", () => {

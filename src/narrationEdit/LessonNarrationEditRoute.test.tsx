@@ -45,7 +45,7 @@ const state = vi.hoisted(() => ({
     play: vi.fn<() => void>(),
     pause: vi.fn<() => void>(),
     seekTo: vi.fn<(time: number) => void>(),
-    extendRecording: vi.fn<(recording: Recording) => void>(),
+    loadRecording: vi.fn<(recording: Recording) => void>(),
     addCaptionTrack: vi.fn<(recordingId: string, track: CaptionTrack) => void>(),
   },
   captionTrigger: {
@@ -261,7 +261,7 @@ beforeEach(() => {
   state.actions.play.mockReset();
   state.actions.pause.mockReset();
   state.actions.seekTo.mockReset();
-  state.actions.extendRecording.mockReset();
+  state.actions.loadRecording.mockReset();
   state.actions.addCaptionTrack.mockReset();
   state.captionTrigger.setEnabled.mockReset();
   state.captionTrigger.selectTrack.mockReset();
@@ -273,7 +273,7 @@ beforeEach(() => {
     outcome: "replaced",
     audioFile: "lesson-1-bbbb2222.ogg",
     previousAudioFile: "lesson-1-aaaa1111.ogg",
-    duration: "0:10",
+    duration: "0:11",
   });
   notifyMetadata();
 });
@@ -291,16 +291,17 @@ describe("LessonNarrationEditRoute", () => {
     expect(screen.getByText(/Cannot edit this lesson/i)).toBeInTheDocument();
   });
 
-  it("edits subtitle text, regenerates fitting TTS audio, and saves in place", async () => {
+  it("updates lesson duration and retimes cues when regenerated audio is longer than the original slot", async () => {
+    // 2.6s replacement on a 2.0s slot (+0.6s) should succeed and ripple the timeline!
     state.synthesizeTake.mockResolvedValue({
-      samples: new Float32Array(24_000 * 1.5), // 1.5s fits 2.0s slot
+      samples: new Float32Array(24_000 * 2.6),
       sampleRate: 24_000,
-      durationMs: 1500,
+      durationMs: 2600,
       previewBlob: new Blob(["wav"], { type: "audio/wav" }),
       source: "tts",
       seed: 42,
       providerLabel: "Pocket-TTS · Alba (built-in)",
-      synthesizedText: "Corrected narration line",
+      synthesizedText: "Corrected longer narration line",
     });
 
     renderRoute();
@@ -308,13 +309,17 @@ describe("LessonNarrationEditRoute", () => {
     const textarea = await screen.findByLabelText(/Narration script & subtitle/i);
     expect(textarea).toHaveValue("Original line one");
 
-    fireEvent.change(textarea, { target: { value: "Corrected narration line" } });
+    fireEvent.change(textarea, { target: { value: "Corrected longer narration line" } });
     expect(state.actions.addCaptionTrack).toHaveBeenCalled();
 
     fireEvent.click(screen.getByRole("button", { name: /Regenerate TTS/i }));
 
     await waitFor(() => {
-      expect(screen.getByText(/Fits slot/i)).toBeInTheDocument();
+      expect(screen.getByText(/New audio ready/i)).toBeInTheDocument();
+    });
+
+    await waitFor(() => {
+      expect(state.actions.loadRecording).toHaveBeenCalled();
     });
 
     const saveButton = screen.getByRole("button", { name: /Save changes/i });
@@ -330,32 +335,14 @@ describe("LessonNarrationEditRoute", () => {
     expect(savedArg.lessonId).toBe("lesson-1");
     expect(savedArg.recording.captionFiles).toBeUndefined();
     expect(savedArg.recording.cameraBlob).toBeUndefined();
-    expect(savedArg.recording.captions?.[0].cues[0].text).toBe("Corrected narration line");
+    // Lesson duration increased from 10_000ms to 10_600ms (+600ms).
+    expect(savedArg.recording.duration).toBe(10_600);
+    // Cue 1 grew to [1000, 3600] and Cue 2 shifted by +600ms to [4600, 6600].
+    expect(savedArg.recording.captions?.[0].cues).toEqual([
+      { start: 1000, end: 3600, text: "Corrected longer narration line" },
+      { start: 4600, end: 6600, text: "Original line two" },
+    ]);
     expect(screen.getByText(/Lesson updated/i)).toBeInTheDocument();
-  });
-
-  it("blocks saving when regenerated audio exceeds the exact segment slot length", async () => {
-    state.synthesizeTake.mockResolvedValue({
-      samples: new Float32Array(24_000 * 2.6), // 2.6s overflows 2.0s slot
-      sampleRate: 24_000,
-      durationMs: 2600,
-      previewBlob: new Blob(["wav"], { type: "audio/wav" }),
-      source: "tts",
-      seed: 42,
-      providerLabel: "Pocket-TTS · Alba (built-in)",
-      synthesizedText: "Original line one",
-    });
-
-    renderRoute();
-
-    await screen.findByLabelText(/Narration script & subtitle/i);
-    fireEvent.click(screen.getByRole("button", { name: /Regenerate TTS/i }));
-
-    await waitFor(() => {
-      expect(screen.getByText(/Too long by 0\.60s/i)).toBeInTheDocument();
-    });
-
-    expect(screen.getByRole("button", { name: /Save changes/i })).toBeDisabled();
   });
 
   it("offers Auto-generate captions for lessons without existing captions", async () => {
