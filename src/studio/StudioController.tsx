@@ -28,6 +28,7 @@ import HoverRing from "../components/hoverRing/HoverRing";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useRecordingSettings } from "../hooks/useRecordingSettings";
 import { recordingSettingsStore } from "../stores/recordingSettingsStore";
+import { readStoredNarrationProvider, storeNarrationProvider } from "./tts/providerPreference";
 import { readStoredPreference, writeStoredPreference } from "../stores/preferenceStorage";
 import { acquireDisplayStream, isScreenCaptureSupported } from "../utils/displayCapture";
 import { downloadBlob } from "../utils/downloadBlob";
@@ -126,17 +127,7 @@ import { workflowProgressOf } from "./workflow/workflowQueue";
 // Imported-at-runtime scripts (YAML text by slug), surviving reloads within
 // the browsing session so an import → render → reload → re-render loop works.
 const IMPORTED_SCRIPTS_KEY = "next-editor:studio:imported-scripts";
-const NARRATION_PROVIDER_KEY = "next-editor:studio:narration-provider";
 const FULL_SPEED_KEY = "next-editor:studio:full-speed";
-
-function readStoredNarrationProvider(): StudioNarrationProvider {
-  const stored = readStoredPreference(NARRATION_PROVIDER_KEY);
-  return isStudioNarrationProvider(stored) ? stored : "pocket";
-}
-
-function storeNarrationProvider(provider: StudioNarrationProvider): void {
-  writeStoredPreference(NARRATION_PROVIDER_KEY, provider);
-}
 
 /** No voice task running in <NarratorVoicePanel>. */
 const NO_VOICE_TASK: NarratorVoiceTask = { busy: null, recording: false };

@@ -206,6 +206,17 @@ export const router = createBrowserRouter([
     HydrateFallback: RouteHydrateFallback,
     ErrorBoundary: RouteErrorBoundary,
   },
+  // Owner-only narration & subtitle editor for an existing lesson in My Library.
+  // Lives outside /learn so framing.ts applies frame-ancestors 'self'.
+  {
+    path: "/edit/:lessonId",
+    lazy: lazyRoute(
+      withCodeEditorPrefetch(() => import("./narrationEdit/LessonNarrationEditRoute")),
+      "/edit/:lessonId",
+    ),
+    HydrateFallback: EditorRouteHydrateFallback,
+    ErrorBoundary: RouteErrorBoundary,
+  },
   // Owner-only local video export for an existing lesson in My Library.
   // Lives outside /learn so framing.ts applies frame-ancestors 'self'.
   {
