@@ -905,7 +905,7 @@ scenes:
       က len ထက် တစ် လျော့ပါတယ်။ [[mark:recap-panic]] နောက်ဆုံး နေရာကို ကျော်ပြီး ဖတ်ရင် compile error
       မဟုတ်ဘဲ run နေတုန်း panic ဖြစ်ပါတယ်။ [[mark:recap-append]] append က ပိုရှည်တဲ့ slice ကို ပြန်ပေးလို့
       ပြန်ထည့်ပေးရပါတယ်။ နောက် lesson မှာတော့ slice တစ်ခုရဲ့ နောက်ကွယ်မှာ တကယ် ဘာရှိလဲ၊ append က
-      ဘာကြောင့် တခါတလေ အံ့သြစရာ ဖြစ်စေလဲ ဆိုတာကို လေ့လာသွားပါမယ်။
+      ဘာကြောင့် တခါတလေ အံ့ဩစရာ ဖြစ်စေလဲ ဆိုတာကို လေ့လာသွားပါမယ်။
     sources:
       - { title: "A Tour of Go — Slices", url: "https://go.dev/tour/moretypes/7" }
       - {
