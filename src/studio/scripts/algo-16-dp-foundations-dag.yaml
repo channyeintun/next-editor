@@ -1,0 +1,1192 @@
+# Algorithm Analysis & Design (Burmese) — Lesson 16:
+# Dynamic Programming Foundations — Subproblem DAGs, Erickson's 2-Step Recipe, Weighted Intervals & Rod Cutting
+#
+# Primary Book Sources:
+#   - Cormen, Leiserson, Rivest & Stein (CLRS 4e), Ch. 14 (§14.1 Rod Cutting, §14.3 Elements of Dynamic Programming — Optimal Substructure vs Longest Simple Path)
+#   - Jon Kleinberg & Éva Tardos, Algorithm Design (2005), Ch. 6.1–6.2 (Weighted Interval Scheduling — Memoization & Iteration)
+#   - Sanjoy Dasgupta, Christos Papadimitriou & Umesh Vazirani (DPV), Algorithms (2008), Ch. 6.1–6.2 (Shortest Paths in DAGs)
+#   - Jeff Erickson, Algorithms (2019), Ch. 3 (Dynamic Programming — 2-Step Specification & DAG Evaluation)
+#
+# Validate with:
+#   bun scripts/studio-director.ts src/studio/scripts/algo-16-dp-foundations-dag.yaml
+#   bun scripts/studio-compile-check.ts src/studio/scripts/algo-16-dp-foundations-dag.yaml
+#   bun scripts/studio-verify-lesson.ts src/studio/scripts/algo-16-dp-foundations-dag.yaml
+schemaVersion: 1
+
+lesson:
+  slug: algo-16-dp-foundations-dag
+  title: "Algorithm Design 16: Dynamic Programming အခြေခံ — Subproblem DAG၊ Memoization နဲ့ Tabulation"
+  locale: my-MM
+  workspace:
+    lessonType: javascript
+    name: Algorithm Design 16 — DP Foundations & Subproblem DAG
+    entryFilePath: algorithm.js
+    files:
+      package.json: |
+        {
+          "name": "algo-16-dp-foundations-dag",
+          "private": true,
+          "version": "1.0.0",
+          "type": "module",
+          "scripts": {
+            "dev": "vite --host 0.0.0.0 --port 5173 --strictPort"
+          },
+          "devDependencies": {
+            "vite": "5.4.21"
+          }
+        }
+      index.html: |
+        <!doctype html>
+        <html lang="my">
+          <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>Lesson 16: Subproblem DAG & Weighted Interval DP Lab</title>
+            <link rel="stylesheet" href="/style.css" />
+          </head>
+          <body>
+            <main class="canvas-shell">
+              <header class="masthead">
+                <span class="kicker">CLRS Ch. 14 · Kleinberg &amp; Tardos §6.1–6.2 · DPV §6.1 · Erickson Ch. 3</span>
+                <h1 data-testid="lab-title">Subproblem DAG &amp; Weighted Interval DP Lab</h1>
+              </header>
+
+              <section class="plate" data-testid="dag-panel">
+                <div class="plate-bar">
+                  <span class="plate-title">1. F(6) Recursion Tree vs Collapsed DAG</span>
+                  <span class="pill-tag" data-testid="dag-meta">TREE · 25 CALLS</span>
+                </div>
+                <svg class="dag-svg" viewBox="0 0 380 180" data-testid="dag-svg"></svg>
+                <div class="toolbar">
+                  <span class="readout" data-testid="dag-status">F(3) recomputed 3×, F(2) recomputed 5×!</span>
+                  <div class="actions">
+                    <button type="button" class="act primary" data-testid="dag-btn">Collapse to DAG</button>
+                    <button type="button" class="act quiet" data-testid="tree-btn">Show Tree</button>
+                  </div>
+                </div>
+              </section>
+
+              <section class="plate" data-testid="wis-panel">
+                <div class="plate-bar">
+                  <span class="plate-title">2. Weighted Intervals (n = 14): Greedy vs Rec vs DP</span>
+                  <button type="button" class="act primary" data-testid="run-wis-btn">Run Solver</button>
+                </div>
+                <svg class="wis-svg" viewBox="0 0 380 104" data-testid="wis-svg"></svg>
+                <div class="duel-stats">
+                  <span>Greedy: <strong class="coral" data-testid="wis-greedy">—</strong></span>
+                  <span>Rec: <strong class="gold" data-testid="wis-rec">—</strong></span>
+                  <span>DP: <strong class="sage" data-testid="wis-dp">—</strong></span>
+                </div>
+                <p class="caption" data-testid="wis-note">Implement tabulated solveWeightedDP() in algorithm.js to crush 1,153 recursive calls.</p>
+              </section>
+            </main>
+            <script type="module" src="/main.js"></script>
+          </body>
+        </html>
+      style.css: |
+        * { box-sizing: border-box; }
+        body {
+          margin: 0;
+          background: radial-gradient(circle at 18% 0%, #172033 0%, #0b0f17 68%);
+          color: #f2ede4;
+          font-family: "Noto Sans Myanmar", system-ui, -apple-system, sans-serif;
+          line-height: 1.4;
+        }
+        .canvas-shell {
+          max-width: 500px;
+          margin: 0 auto;
+          padding: 12px 14px 16px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+        .kicker {
+          display: block;
+          font-size: 10px;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          color: #e4b363;
+          font-weight: 700;
+        }
+        h1 { margin: 2px 0 0; font-size: 16.5px; color: #f6f1e7; }
+        .plate {
+          background: rgba(18, 24, 37, 0.88);
+          border: 1px solid rgba(242, 237, 228, 0.11);
+          border-radius: 14px;
+          padding: 10px 12px;
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+        }
+        .plate-bar {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 8px;
+        }
+        .plate-title {
+          font-size: 11.5px;
+          font-weight: 700;
+          color: #cbd5e1;
+          letter-spacing: 0.02em;
+        }
+        .pill-tag {
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 10px;
+          font-weight: 700;
+          color: #e4b363;
+          background: rgba(228, 179, 99, 0.12);
+          border: 1px solid rgba(228, 179, 99, 0.32);
+          padding: 2px 8px;
+          border-radius: 999px;
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+        .dag-svg, .wis-svg {
+          width: 100%;
+          display: block;
+          background: #0d1320;
+          border: 1px solid rgba(242, 237, 228, 0.08);
+          border-radius: 10px;
+        }
+        .toolbar {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 6px;
+        }
+        .readout {
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 10px;
+          color: #94a3b8;
+        }
+        .actions { display: flex; gap: 6px; flex-shrink: 0; }
+        .act {
+          border-radius: 8px;
+          font-size: 10.5px;
+          font-weight: 700;
+          padding: 5px 9px;
+          cursor: pointer;
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+        .act.primary {
+          background: #e4b363;
+          color: #0b0f17;
+          border: 1px solid #f0c980;
+        }
+        .act.quiet {
+          background: transparent;
+          color: #cbd5e1;
+          border: 1px solid rgba(242, 237, 228, 0.22);
+        }
+        .duel-stats {
+          display: flex;
+          justify-content: space-between;
+          gap: 6px;
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 9.8px;
+          color: #94a3b8;
+          white-space: nowrap;
+        }
+        .coral { color: #e87a6a; }
+        .gold { color: #e4b363; }
+        .sage { color: #5fd3a7; }
+        .caption { margin: 0; font-size: 11px; color: #94a3b8; }
+      algorithm.js: |
+        // Lesson 16: Dynamic Programming Foundations (KT §6.1–6.2 · CLRS §14.1 · Erickson Ch. 3)
+        // Weighted Interval Scheduling sorted by finish time f
+        export const WEIGHTED_JOBS = [
+          { id: "J1", s: 0, f: 3, v: 2 },
+          { id: "J2", s: 1, f: 5, v: 9 },
+          { id: "J3", s: 3, f: 6, v: 2 },
+          { id: "J4", s: 4, f: 8, v: 11 },
+          { id: "J5", s: 6, f: 9, v: 2 },
+          { id: "J6", s: 7, f: 11, v: 12 },
+          { id: "J7", s: 9, f: 12, v: 2 },
+          { id: "J8", s: 10, f: 14, v: 10 },
+          { id: "J9", s: 12, f: 15, v: 2 },
+          { id: "J10", s: 13, f: 17, v: 13 },
+          { id: "J11", s: 15, f: 18, v: 2 },
+          { id: "J12", s: 16, f: 20, v: 11 },
+          { id: "J13", s: 18, f: 21, v: 2 },
+          { id: "J14", s: 19, f: 23, v: 14 },
+        ];
+
+        // Precompute p[j] = rightmost compatible job index before j (1-indexed, 0 if none)
+        export function computePredecessors(jobs = WEIGHTED_JOBS) {
+          const p = [0];
+          for (let j = 1; j <= jobs.length; j += 1) {
+            let prev = 0;
+            for (let i = j - 1; i >= 1; i -= 1) {
+              if (jobs[i - 1].f <= jobs[j - 1].s) {
+                prev = i;
+                break;
+              }
+            }
+            p.push(prev);
+          }
+          return p;
+        }
+
+        // Earliest-Finish Greedy (from Lesson 13 — fails when jobs have weights!)
+        export function solveWeightedGreedy(jobs = WEIGHTED_JOBS) {
+          let total = 0;
+          let lastF = -Infinity;
+          for (const job of jobs) {
+            if (job.s >= lastF) {
+              total += job.v;
+              lastF = job.f;
+            }
+          }
+          return { value: total, steps: jobs.length };
+        }
+
+        // Naive Exponential Recursion without memoization — O(phi^n) calls!
+        export function solveWeightedRecursive(jobs = WEIGHTED_JOBS) {
+          const p = computePredecessors(jobs);
+          let calls = 0;
+          function opt(j) {
+            calls += 1;
+            if (j === 0) return 0;
+            return Math.max(jobs[j - 1].v + opt(p[j]), opt(j - 1));
+          }
+          return { value: opt(jobs.length), steps: calls };
+        }
+
+        // Bottom-Up Tabulated DP in DAG Topological Order (upgrade live!)
+        export function solveWeightedDP(jobs = WEIGHTED_JOBS) {
+          return solveWeightedRecursive(jobs);
+        }
+      main.js: |
+        import {
+          WEIGHTED_JOBS,
+          solveWeightedGreedy,
+          solveWeightedRecursive,
+          solveWeightedDP,
+        } from "./algorithm.js";
+
+        const dagSvg = document.querySelector('[data-testid="dag-svg"]');
+        const dagMeta = document.querySelector('[data-testid="dag-meta"]');
+        const dagStatus = document.querySelector('[data-testid="dag-status"]');
+        const dagBtn = document.querySelector('[data-testid="dag-btn"]');
+        const treeBtn = document.querySelector('[data-testid="tree-btn"]');
+
+        const wisSvg = document.querySelector('[data-testid="wis-svg"]');
+        const wisGreedy = document.querySelector('[data-testid="wis-greedy"]');
+        const wisRec = document.querySelector('[data-testid="wis-rec"]');
+        const wisDp = document.querySelector('[data-testid="wis-dp"]');
+        const wisNote = document.querySelector('[data-testid="wis-note"]');
+        const runWisBtn = document.querySelector('[data-testid="run-wis-btn"]');
+
+        let mode = "tree";
+
+        function renderDagPanel() {
+          let svg = '<defs><pattern id="dg16" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(242,237,228,0.04)" stroke-width="0.7"/></pattern>';
+          svg += '<marker id="ar-dp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#5fd3a7"/></marker></defs>';
+          svg += '<rect width="380" height="180" fill="url(#dg16)"/>';
+
+          if (mode === "tree") {
+            svg += '<text x="14" y="16" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="9" font-weight="700">EXPONENTIAL RECURSION TREE · F(6) = 25 CALLS (RED = DUPLICATES)</text>';
+            // Draw top 4 levels cleanly showing overlapping F(4), F(3), F(2) explosions!
+            const nodes = [
+              { id: 0, l: "6", x: 190, y: 36, dup: false },
+              { id: 1, l: "5", x: 112, y: 70, dup: false },
+              { id: 2, l: "4", x: 268, y: 70, dup: true },
+              { id: 3, l: "4", x: 64, y: 108, dup: true },
+              { id: 4, l: "3", x: 158, y: 108, dup: true },
+              { id: 5, l: "3", x: 224, y: 108, dup: true },
+              { id: 6, l: "2", x: 314, y: 108, dup: true },
+              { id: 7, l: "3", x: 38, y: 148, dup: true },
+              { id: 8, l: "2", x: 88, y: 148, dup: true },
+              { id: 9, l: "2", x: 136, y: 148, dup: true },
+              { id: 10, l: "1", x: 178, y: 148, dup: false },
+              { id: 11, l: "2", x: 208, y: 148, dup: true },
+              { id: 12, l: "1", x: 248, y: 148, dup: false },
+              { id: 13, l: "1", x: 292, y: 148, dup: false },
+              { id: 14, l: "0", x: 336, y: 148, dup: false },
+            ];
+            const edges = [[0,1],[0,2],[1,3],[1,4],[2,5],[2,6],[3,7],[3,8],[4,9],[4,10],[5,11],[5,12],[6,13],[6,14]];
+            for (const [u, v] of edges) {
+              const a = nodes[u], b = nodes[v];
+              svg += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="rgba(232,122,106,0.45)" stroke-width="1.3"/>`;
+            }
+            for (const n of nodes) {
+              const fill = n.dup ? "rgba(232,122,106,0.22)" : "#151d2e";
+              const stroke = n.dup ? "#e87a6a" : "#6eb5ff";
+              svg += `<circle cx="${n.x}" cy="${n.y}" r="11" fill="${fill}" stroke="${stroke}" stroke-width="1.6"/>`;
+              svg += `<text x="${n.x}" y="${n.y + 3.5}" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">${n.l}</text>`;
+            }
+            svg += '<text x="190" y="173" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="8.5">…plus 10 more lower leaves = 25 total calls (O(φⁿ))</text>';
+            dagMeta.textContent = "TREE · 25 CALLS";
+            dagStatus.textContent = "F(3) called 3×, F(2) called 5× — exponential!";
+          } else {
+            svg += '<text x="14" y="16" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="9" font-weight="700">COLLAPSED SUBPROBLEM DAG · 7 UNIQUE STATES · O(n) TOPOLOGICAL ORDER</text>';
+            const xs = [36, 87, 138, 189, 240, 291, 342];
+            const cy = 112;
+            const fibVals = [0, 1, 1, 2, 3, 5, 8];
+            // i-1 -> i horizontal edges
+            for (let i = 0; i < 6; i += 1) {
+              svg += `<line x1="${xs[i] + 14}" y1="${cy}" x2="${xs[i + 1] - 16}" y2="${cy}" stroke="#5fd3a7" stroke-width="1.8" marker-end="url(#ar-dp)"/>`;
+            }
+            // i-2 -> i curved upper arcs
+            for (let i = 0; i < 5; i += 1) {
+              const x1 = xs[i] + 5;
+              const x2 = xs[i + 2] - 8;
+              const mx = (x1 + x2) / 2;
+              svg += `<path d="M ${x1} ${cy - 13} Q ${mx} ${cy - 54} ${x2} ${cy - 15}" fill="none" stroke="#e4b363" stroke-width="1.5" stroke-dasharray="3 2" marker-end="url(#ar-dp)"/>`;
+            }
+            xs.forEach((x, idx) => {
+              const isEnd = idx === 6;
+              svg += `<circle cx="${x}" cy="${cy}" r="14" fill="${isEnd ? "#231d12" : "#142925"}" stroke="${isEnd ? "#e4b363" : "#5fd3a7"}" stroke-width="${isEnd ? 2.4 : 1.7}"/>`;
+              svg += `<text x="${x}" y="${cy + 3.5}" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="10" font-weight="700">F(${idx})</text>`;
+              svg += `<text x="${x}" y="${cy + 27}" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="9">=${fibVals[idx]}</text>`;
+            });
+            svg += '<text x="190" y="166" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="9">Evaluate left → right once per unique state (25 → 7 calls!)</text>';
+            dagMeta.textContent = "DAG · 7 STATES";
+            dagStatus.textContent = "Every subproblem solved ONCE — O(n) time!";
+          }
+          dagSvg.innerHTML = svg;
+        }
+
+        function renderWis() {
+          const gr = solveWeightedGreedy(WEIGHTED_JOBS);
+          const rec = solveWeightedRecursive(WEIGHTED_JOBS);
+          const dp = solveWeightedDP(WEIGHTED_JOBS);
+          const maxSteps = Math.max(rec.steps, dp.steps, gr.steps, 1);
+          const trackW = 246;
+          const wGr = Math.max(12, (gr.steps / maxSteps) * trackW);
+          const wRec = Math.max(12, (rec.steps / maxSteps) * trackW);
+          const wDp = Math.max(12, (dp.steps / maxSteps) * trackW);
+          const improved = dp.steps < rec.steps;
+          const speedup = (rec.steps / Math.max(1, dp.steps)).toFixed(1);
+
+          let svg = '<defs><pattern id="wg16" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(242,237,228,0.04)" stroke-width="0.7"/></pattern></defs>';
+          svg += '<rect width="380" height="104" fill="url(#wg16)"/>';
+          svg += '<line x1="94" y1="10" x2="94" y2="94" stroke="rgba(242,237,228,0.22)" stroke-width="1"/>';
+
+          svg += '<text x="86" y="28" text-anchor="end" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">EFT Greedy</text>';
+          svg += `<rect x="96" y="17" width="${wGr.toFixed(1)}" height="15" rx="4" fill="#e87a6a" fill-opacity="0.88"/>`;
+          svg += `<text x="${(96 + wGr + 8).toFixed(1)}" y="28" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="9" font-weight="700">$${gr.value} WRONG! (${gr.steps} steps)</text>`;
+
+          svg += '<text x="86" y="56" text-anchor="end" fill="#e4b363" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">Naive Rec</text>';
+          svg += `<rect x="96" y="45" width="${wRec.toFixed(1)}" height="15" rx="4" fill="#e4b363" fill-opacity="0.88"/>`;
+          svg += `<text x="104" y="56" fill="#0b0f17" font-family="ui-monospace,monospace" font-size="9" font-weight="700">$${rec.value} OPT · ${rec.steps} recursive calls!</text>`;
+
+          svg += '<text x="86" y="84" text-anchor="end" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">Tabulated DP</text>';
+          svg += `<rect x="96" y="73" width="${wDp.toFixed(1)}" height="15" rx="4" fill="${improved ? "#5fd3a7" : "#6eb5ff"}" fill-opacity="0.9"/>`;
+          if (improved) {
+            svg += `<text x="${(96 + wDp + 8).toFixed(1)}" y="84" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="9" font-weight="700">$${dp.value} OPT · ${dp.steps} steps (${speedup}x faster!)</text>`;
+          } else {
+            svg += `<text x="104" y="84" fill="#0b0f17" font-family="ui-monospace,monospace" font-size="9" font-weight="700">$${dp.value} · ${dp.steps} calls (stubbed)</text>`;
+          }
+
+          wisSvg.innerHTML = svg;
+          wisGreedy.textContent = `$${gr.value} (${gr.steps}s)`;
+          wisRec.textContent = `$${rec.value} (${rec.steps}c)`;
+          wisDp.textContent = `$${dp.value} (${dp.steps}s)`;
+          wisNote.textContent = improved
+            ? `Tabulated DP gets exact $${dp.value} OPT in just ${dp.steps} steps (${speedup}x fewer ops than recursion, 3.4x Greedy)!`
+            : `Naive recursion needed ${rec.steps} calls! Fill M[1..n] bottom-up in algorithm.js.`;
+        }
+
+        dagBtn.addEventListener("click", () => {
+          mode = "dag";
+          renderDagPanel();
+        });
+        treeBtn.addEventListener("click", () => {
+          mode = "tree";
+          renderDagPanel();
+        });
+        runWisBtn.addEventListener("click", () => {
+          renderWis();
+        });
+
+        renderDagPanel();
+        renderWis();
+      study-notes.md: |
+        # Lesson 16 · Dynamic Programming Foundations — Subproblem DAGs, Memoization & Tabulation
+
+        ## ကိုးကားစာအုပ်များ (Canonical Books)
+        1. **CLRS (4th ed.)**, Ch. 14 (§14.1 Rod Cutting, §14.3 Elements of DP — Optimal Substructure vs Longest Simple Path)
+        2. **Jon Kleinberg & Éva Tardos**, *Algorithm Design* (2005), Ch. 6.1–6.2 (*Weighted Interval Scheduling*)
+        3. **Dasgupta, Papadimitriou & Vazirani (DPV)**, *Algorithms* (2008), Ch. 6.1 (*Shortest Paths in DAGs*)
+        4. **Jeff Erickson**, *Algorithms* (2019), Ch. 3 (*Dynamic Programming — 2-Step Recipe*)
+
+        ## ၁။ DP ဆိုတာ ဘာလဲ — Subproblem DAG
+        - Dynamic Programming = **Recursion + Memoization** (သို့) **Reverse Topological Order ဖြင့် Subproblem DAG ကို တွက်ခြင်း**။
+        - Naive Fibonacci တွင် $T(n) = \Theta(\phi^n)$ ($\phi = \frac{1+\sqrt{5}}{2} \approx 1.618$) ဖြစ်၍ $F(6)$ ၌ `25` calls ဖြစ်သော်လည်း Unique subproblems မှာ `7` ခုတည်းသာ ရှိသည်။
+
+        ## ၂။ Jeff Erickson's 2-Step DP Recipe
+        1. **Formulate & Prove Recurrence:** Subproblem အဓိပ္ပာယ်ကို တိကျစွာ သတ်မှတ်ပြီး Recurrence + Base Cases ကို Induction ဖြင့် သက်သေပြပါ။
+        2. **Identify DAG & Evaluate:** Subproblem DAG တွင် Cycle မရှိကြောင်း စစ်ပြီး Memoize (Top-Down) သို့မဟုတ် Tabulate (Bottom-Up) လုပ်ပါ။
+
+        ## ၃။ Weighted Interval Scheduling (KT §6.1–6.2)
+        - Recurrence: $\text{OPT}(j) = \max\bigl(v_j + \text{OPT}(p(j)),\; \text{OPT}(j - 1)\bigr)$, $\text{OPT}(0) = 0$.
+        - `n = 14` benchmark: EFT Greedy = `$14` (မှား!), Naive Recursion = `$48` (`1,153` calls), Tabulated DP = **`$48` (`14` steps — 82.4× faster!)**။
+
+        ## ၄။ DP ဘယ်အချိန် ကျရှုံးသလဲ (CLRS §14.3)
+        - **Longest Simple Path** on general graphs တွင် Subproblems များသည် ဘုံ vertex မထပ်ရဟူသော ကန့်သတ်ချက်ကြောင့် **Independent မဟုတ်** သဖြင့် Optimal Substructure ပျက်စီး၍ DP မရပါ (NP-hard!)။
+
+  slides:
+    - id: s1-dp-dag-paradigm
+      contentType: html
+      name: "Exponential Recursion Trees vs Collapsed Subproblem DAGs"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg16a" cx="22%" cy="14%" r="85%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="62%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid16a" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+            <marker id="ar16" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#5fd3a7"/>
+            </marker>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg16a)"/>
+          <rect width="1600" height="900" fill="url(#grid16a)"/>
+
+          <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">MODULE 5 · LESSON 16 · DYNAMIC PROGRAMMING FOUNDATIONS</text>
+          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">Dynamic Programming = Evaluating a Subproblem DAG Without Cycles</text>
+          <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
+
+          <!-- Left: Exponential Tree -->
+          <text x="84" y="232" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="19" font-weight="700">I. NAIVE RECURSION · EXPONENTIAL TREE O(φⁿ)</text>
+          <text x="84" y="264" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="20">F(n) = F(n−1) + F(n−2) solves identical subproblems over and over:</text>
+
+          <line x1="390" y1="330" x2="235" y2="410" stroke="#e87a6a" stroke-width="2.2"/>
+          <line x1="390" y1="330" x2="545" y2="410" stroke="#e87a6a" stroke-width="2.2"/>
+          <line x1="235" y1="410" x2="155" y2="500" stroke="#e87a6a" stroke-width="2"/>
+          <line x1="235" y1="410" x2="315" y2="500" stroke="#e87a6a" stroke-width="2"/>
+          <line x1="545" y1="410" x2="465" y2="500" stroke="#e87a6a" stroke-width="2"/>
+          <line x1="545" y1="410" x2="625" y2="500" stroke="#e87a6a" stroke-width="2"/>
+          <line x1="155" y1="500" x2="112" y2="590" stroke="#e87a6a" stroke-width="1.8"/>
+          <line x1="155" y1="500" x2="198" y2="590" stroke="#e87a6a" stroke-width="1.8"/>
+          <line x1="315" y1="500" x2="274" y2="590" stroke="#e87a6a" stroke-width="1.8"/>
+          <line x1="315" y1="500" x2="356" y2="590" stroke="#e87a6a" stroke-width="1.8"/>
+
+          <circle cx="390" cy="330" r="24" fill="#151d2e" stroke="#6eb5ff" stroke-width="2.4"/>
+          <text x="390" y="337" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">F(6)</text>
+          <circle cx="235" cy="410" r="22" fill="#151d2e" stroke="#6eb5ff" stroke-width="2"/>
+          <text x="235" y="417" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="17">F(5)</text>
+          <circle cx="545" cy="410" r="22" fill="rgba(232,122,106,0.25)" stroke="#e87a6a" stroke-width="2.4"/>
+          <text x="545" y="417" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">F(4)</text>
+
+          <circle cx="155" cy="500" r="22" fill="rgba(232,122,106,0.25)" stroke="#e87a6a" stroke-width="2.4"/>
+          <text x="155" y="507" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">F(4)</text>
+          <circle cx="315" cy="500" r="22" fill="rgba(228,179,99,0.25)" stroke="#e4b363" stroke-width="2.4"/>
+          <text x="315" y="507" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17" font-weight="700">F(3)</text>
+          <circle cx="465" cy="500" r="22" fill="rgba(228,179,99,0.25)" stroke="#e4b363" stroke-width="2.4"/>
+          <text x="465" y="507" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17" font-weight="700">F(3)</text>
+          <circle cx="625" cy="500" r="20" fill="#151d2e" stroke="#e87a6a" stroke-width="2"/>
+          <text x="625" y="507" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16">F(2)</text>
+
+          <circle cx="112" cy="590" r="20" fill="rgba(228,179,99,0.25)" stroke="#e4b363" stroke-width="2.2"/>
+          <text x="112" y="597" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16">F(3)</text>
+          <circle cx="198" cy="590" r="20" fill="#151d2e" stroke="#e87a6a" stroke-width="1.8"/>
+          <text x="198" y="597" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16">F(2)</text>
+          <circle cx="274" cy="590" r="20" fill="#151d2e" stroke="#e87a6a" stroke-width="1.8"/>
+          <text x="274" y="597" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16">F(2)</text>
+          <circle cx="356" cy="590" r="20" fill="#151d2e" stroke="#6eb5ff" stroke-width="1.8"/>
+          <text x="356" y="597" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16">F(1)</text>
+
+          <text x="84" y="676" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="21" font-weight="700">φ = (1 + √5)/2 ≈ 1.618  ⇒  F(50) ≈ 2.5 × 10¹⁰ calls!</text>
+          <text x="84" y="716" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">Overlapping subproblems blow polynomial state spaces into exponential trees.</text>
+
+          <line x1="766" y1="210" x2="766" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <!-- Right: Collapsed Subproblem DAG -->
+          <text x="820" y="232" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">II. COLLAPSED SUBPROBLEM DAG · LINEAR O(n)</text>
+          <text x="820" y="264" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="20">Merge duplicate calls into ONE node — evaluate in topological order:</text>
+
+          <!-- DAG nodes 0..6 -->
+          <line x1="878" y1="450" x2="942" y2="450" stroke="#5fd3a7" stroke-width="2.4" marker-end="url(#ar16)"/>
+          <line x1="988" y1="450" x2="1052" y2="450" stroke="#5fd3a7" stroke-width="2.4" marker-end="url(#ar16)"/>
+          <line x1="1098" y1="450" x2="1162" y2="450" stroke="#5fd3a7" stroke-width="2.4" marker-end="url(#ar16)"/>
+          <line x1="1208" y1="450" x2="1272" y2="450" stroke="#5fd3a7" stroke-width="2.4" marker-end="url(#ar16)"/>
+          <line x1="1318" y1="450" x2="1382" y2="450" stroke="#5fd3a7" stroke-width="2.4" marker-end="url(#ar16)"/>
+          <line x1="1428" y1="450" x2="1478" y2="450" stroke="#5fd3a7" stroke-width="2.4" marker-end="url(#ar16)"/>
+
+          <path d="M 862 426 Q 966 336 1068 424" fill="none" stroke="#e4b363" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ar16)"/>
+          <path d="M 972 426 Q 1076 336 1178 424" fill="none" stroke="#e4b363" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ar16)"/>
+          <path d="M 1082 426 Q 1186 336 1288 424" fill="none" stroke="#e4b363" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ar16)"/>
+          <path d="M 1192 426 Q 1296 336 1398 424" fill="none" stroke="#e4b363" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ar16)"/>
+          <path d="M 1302 426 Q 1400 336 1492 424" fill="none" stroke="#e4b363" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ar16)"/>
+
+          <circle cx="855" cy="450" r="24" fill="#142925" stroke="#5fd3a7" stroke-width="2.2"/>
+          <text x="855" y="457" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">0</text>
+          <circle cx="965" cy="450" r="24" fill="#142925" stroke="#5fd3a7" stroke-width="2.2"/>
+          <text x="965" y="457" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">1</text>
+          <circle cx="1075" cy="450" r="24" fill="#142925" stroke="#5fd3a7" stroke-width="2.2"/>
+          <text x="1075" y="457" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">2</text>
+          <circle cx="1185" cy="450" r="24" fill="#142925" stroke="#5fd3a7" stroke-width="2.2"/>
+          <text x="1185" y="457" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">3</text>
+          <circle cx="1295" cy="450" r="24" fill="#142925" stroke="#5fd3a7" stroke-width="2.2"/>
+          <text x="1295" y="457" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">4</text>
+          <circle cx="1405" cy="450" r="24" fill="#142925" stroke="#5fd3a7" stroke-width="2.2"/>
+          <text x="1405" y="457" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">5</text>
+          <circle cx="1502" cy="450" r="26" fill="#231d12" stroke="#e4b363" stroke-width="3"/>
+          <text x="1502" y="457" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19" font-weight="700">6</text>
+
+          <line x1="820" y1="538" x2="1516" y2="538" stroke="rgba(242,237,228,0.14)"/>
+          <text x="820" y="588" fill="#e4b363" font-family="ui-monospace,monospace" font-size="20" font-weight="700">DP COMPLEXITY FORMULA (DPV §6.1 · ERICKSON CH. 3):</text>
+          <text x="820" y="636" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="23" font-weight="700">Time  =  (# Unique Subproblems) × (Cost / Subproblem)</text>
+          <text x="820" y="688" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">• Top-Down Memoization: lazy DFS on DAG (only visits reachable states).</text>
+          <text x="820" y="726" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">• Bottom-Up Tabulation: iterative array loop (no recursion stack, cache-fast!).</text>
+
+          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: DPV §6.1 · Jeff Erickson, Algorithms Ch. 3 · CLRS 4e Ch. 14 · Kleinberg &amp; Tardos §6.1</text>
+        </svg>
+
+    - id: s2-weighted-intervals-and-rod
+      contentType: html
+      name: "Weighted Interval Scheduling (KT §6.1) & Rod Cutting (CLRS §14.1)"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg16b" cx="76%" cy="16%" r="85%">
+              <stop offset="0%" stop-color="#192136"/>
+              <stop offset="65%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid16b" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg16b)"/>
+          <rect width="1600" height="900" fill="url(#grid16b)"/>
+
+          <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">BINARY CHOICE VS MULTI-WAY CHOICE · CANONICAL DP RECURRENCES</text>
+          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">Weighted Interval Scheduling (KT §6.1) &amp; Rod Cutting (CLRS §14.1)</text>
+          <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
+
+          <!-- Left: Weighted Interval Scheduling -->
+          <text x="84" y="232" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">I. WEIGHTED INTERVALS — BINARY INCLUDE / EXCLUDE</text>
+          <text x="84" y="268" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="20">Sort jobs by finish time f₁ ≤ f₂ ≤ … ≤ fₙ. Define p(j) = rightmost compatible job:</text>
+
+          <rect x="88" y="308" width="160" height="36" rx="6" fill="rgba(95,211,167,0.22)" stroke="#5fd3a7" stroke-width="2"/>
+          <text x="168" y="332" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">p(j) [compatible]</text>
+          <rect x="278" y="356" width="220" height="36" rx="6" fill="rgba(232,122,106,0.18)" stroke="#e87a6a" stroke-dasharray="5 3" stroke-width="1.8"/>
+          <text x="388" y="380" text-anchor="middle" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="15">overlaps j (skipped if j picked)</text>
+          <rect x="424" y="406" width="248" height="42" rx="6" fill="rgba(228,179,99,0.24)" stroke="#e4b363" stroke-width="2.4"/>
+          <text x="548" y="433" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18" font-weight="700">Job j · value vⱼ</text>
+
+          <line x1="84" y1="490" x2="718" y2="490" stroke="rgba(242,237,228,0.14)"/>
+          <text x="84" y="536" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="22" font-weight="700">OPT(j) = max ( vⱼ + OPT(p(j)) ,  OPT(j − 1) )</text>
+          <text x="84" y="582" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="20">• Case 1 (Include j): earn vⱼ, jump back to p(j)</text>
+          <text x="84" y="618" fill="#6eb5ff" font-family="system-ui,sans-serif" font-size="20">• Case 2 (Exclude j): solve prefix 1..j − 1</text>
+          <text x="84" y="664" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="19">Sort + Binary Search p(j) + Loop ⇒ O(n log n)!</text>
+          <text x="84" y="706" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="19">• Reconstruct exact chosen jobs by backtracking M[j] in O(n).</text>
+
+          <line x1="766" y1="210" x2="766" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <!-- Right: Rod Cutting -->
+          <text x="820" y="232" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">II. CLRS §14.1 ROD CUTTING — MULTI-WAY FIRST CUT</text>
+          <text x="820" y="268" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="20">Given steel rod of length n &amp; price table p[1..n], maximize total revenue:</text>
+
+          <!-- Rod Schematic -->
+          <rect x="828" y="324" width="180" height="48" rx="6" fill="rgba(228,179,99,0.25)" stroke="#e4b363" stroke-width="2.4"/>
+          <text x="918" y="354" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18" font-weight="700">First piece i (pᵢ)</text>
+          <rect x="1020" y="324" width="460" height="48" rx="6" fill="rgba(110,181,255,0.16)" stroke="#6eb5ff" stroke-width="2.2" stroke-dasharray="6 4"/>
+          <text x="1250" y="354" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="18" font-weight="700">Remaining rod of length n − i  →  r[n − i]</text>
+
+          <line x1="820" y1="422" x2="1500" y2="422" stroke="rgba(242,237,228,0.14)"/>
+          <text x="820" y="476" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="22" font-weight="700">r[n]  =  max_(1 ≤ i ≤ n) ( p[i] + r[n − i] )</text>
+          <text x="820" y="528" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">• Naive recursion tries all 2ⁿ⁻¹ cut patterns (exponential!).</text>
+          <text x="820" y="566" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="20">• DP has only n unique lengths × O(n) choices = O(n²) time!</text>
+
+          <line x1="820" y1="612" x2="1500" y2="612" stroke="rgba(242,237,228,0.14)"/>
+          <text x="820" y="656" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19" font-weight="700">JEFF ERICKSON'S 2-STEP DP RECIPE (CH. 3):</text>
+          <text x="820" y="696" fill="#f6f1e7" font-family="system-ui,sans-serif" font-size="20">1. Define subproblem in English &amp; prove recurrence mathematically.</text>
+          <text x="820" y="734" fill="#f6f1e7" font-family="system-ui,sans-serif" font-size="20">2. Check DAG is acyclic, then fill table in reverse dependency order.</text>
+
+          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: Kleinberg &amp; Tardos §6.1–6.2 · CLRS 4e §14.1 · Jeff Erickson, Algorithms Ch. 3</text>
+        </svg>
+
+    - id: s3-dp-failure-engineering
+      contentType: html
+      name: "When DP Fails (Longest Simple Path) & Senior Engineering (Memo vs Table)"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg16c" cx="50%" cy="12%" r="88%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="65%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid16c" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg16c)"/>
+          <rect width="1600" height="900" fill="url(#grid16c)"/>
+
+          <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">THEORY BOUNDARY &amp; SENIOR ENGINEERING · CLRS §14.3</text>
+          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">Where Optimal Substructure Breaks &amp; Top-Down vs Bottom-Up</text>
+          <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
+
+          <!-- Left: CLRS §14.3 Longest Simple Path Failure -->
+          <text x="84" y="232" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="19" font-weight="700">I. CLRS §14.3 — WHY LONGEST SIMPLE PATH BREAKS DP</text>
+          <text x="84" y="268" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="20">4-node graph where Shortest Path HAS optimal substructure, Longest Simple Path DOES NOT:</text>
+
+          <!-- 4-node square with diagonals -->
+          <line x1="200" y1="340" x2="480" y2="340" stroke="#6eb5ff" stroke-width="2.4"/>
+          <line x1="200" y1="520" x2="480" y2="520" stroke="#6eb5ff" stroke-width="2.4"/>
+          <line x1="200" y1="340" x2="200" y2="520" stroke="#e87a6a" stroke-width="2.8"/>
+          <line x1="480" y1="340" x2="480" y2="520" stroke="#e87a6a" stroke-width="2.8"/>
+
+          <circle cx="200" cy="340" r="24" fill="#151d2e" stroke="#e4b363" stroke-width="2.6"/>
+          <text x="200" y="347" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">q</text>
+          <circle cx="480" cy="340" r="24" fill="#151d2e" stroke="#e4b363" stroke-width="2.6"/>
+          <text x="480" y="347" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">r</text>
+          <circle cx="200" cy="520" r="24" fill="#151d2e" stroke="#e87a6a" stroke-width="2.6"/>
+          <text x="200" y="527" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">s</text>
+          <circle cx="480" cy="520" r="24" fill="#151d2e" stroke="#e87a6a" stroke-width="2.6"/>
+          <text x="480" y="527" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">t</text>
+
+          <text x="84" y="606" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="19">• Longest simple path q → r  =  q → s → t → r</text>
+          <text x="84" y="644" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="19">• Longest simple path r → t  =  r → q → s → t</text>
+          <text x="84" y="688" fill="#e87a6a" font-family="system-ui,sans-serif" font-size="20">• Combining them repeats vertices q, s, r, t — NOT independent!</text>
+          <text x="84" y="726" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="19">→ Subproblems MUST NOT share restricted resources (unless encoded in state, L19!).</text>
+
+          <line x1="766" y1="210" x2="766" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <!-- Right: Senior Engineering Memoization vs Tabulation -->
+          <text x="820" y="232" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">II. SENIOR ENGINEERING · TOP-DOWN VS BOTTOM-UP</text>
+
+          <text x="820" y="294" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">TOP-DOWN MEMOIZATION</text>
+          <text x="820" y="334" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">• Natural direct translation of math recurrence.</text>
+          <text x="820" y="372" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">• Great when reachable DAG is SPARSE (skips dead states).</text>
+          <text x="820" y="410" fill="#e87a6a" font-family="system-ui,sans-serif" font-size="20">• Risk: call-stack overflow + hash-map lookup overhead.</text>
+
+          <line x1="820" y1="454" x2="1500" y2="454" stroke="rgba(242,237,228,0.14)"/>
+
+          <text x="820" y="504" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">BOTTOM-UP TABULATION</text>
+          <text x="820" y="544" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">• Flat contiguous arrays (Int32Array / Float64Array) → L1 cache!</text>
+          <text x="820" y="582" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">• Zero recursion depth risk — safe for n = 1,000,000+.</text>
+          <text x="820" y="620" fill="#e4b363" font-family="system-ui,sans-serif" font-size="20">• Unlocks Rolling-Array Space Compression (O(n) → O(1) or O(mn) → O(n)!).</text>
+          <text x="820" y="688" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="19">Pro tip: prototype Top-Down to prove correctness, ship Bottom-Up!</text>
+
+          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: CLRS 4e §14.3 (Elements of DP) · Kleinberg &amp; Tardos §6.2 · Jeff Erickson Ch. 3</text>
+        </svg>
+
+    - id: s4-recap
+      contentType: html
+      name: "Lesson 16 Recap & Canonical Book References"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg16d" cx="20%" cy="20%" r="80%">
+              <stop offset="0%" stop-color="#172033"/>
+              <stop offset="100%" stop-color="#0b0f17"/>
+            </radialGradient>
+            <pattern id="grid16d" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <style>
+            .title{font:700 42px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .h2{font:700 24px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f2ede4}
+            .body{font:500 19.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#c6cedb}
+            .tag{font:700 17px ui-monospace,monospace;letter-spacing:2px;fill:#5fd3a7}
+            .cite{font:600 16px ui-monospace,monospace;fill:#8c96a8}
+          </style>
+          <rect width="1600" height="900" fill="url(#bg16d)"/>
+          <rect width="1600" height="900" fill="url(#grid16d)"/>
+
+          <text x="90" y="76" class="tag">LESSON 16 RECAP · DYNAMIC PROGRAMMING FOUNDATIONS</text>
+          <text x="90" y="136" class="title">Dynamic Programming အခြေခံ အနှစ်ချုပ် ၄ ချက်</text>
+          <line x1="90" y1="162" x2="1510" y2="162" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <text x="90" y="232" class="h2" fill="#5fd3a7">၁။ Exponential Tree → Subproblem DAG</text>
+          <text x="90" y="270" class="body">ထပ်နေတဲ့ subproblem တွေကို တစ်ခါသာ တွက်၍ O(φⁿ) မှ O(n) သို့ ချုံ့</text>
+          <line x1="90" y1="302" x2="770" y2="302" stroke="rgba(242,237,228,0.1)"/>
+
+          <text x="90" y="358" class="h2" fill="#e4b363">၂။ Erickson's 2-Step Recipe</text>
+          <text x="90" y="396" class="body">Step 1: Recurrence + Base case သက်သေပြ · Step 2: DAG order ဖြင့် တွက်</text>
+          <line x1="90" y1="428" x2="770" y2="428" stroke="rgba(242,237,228,0.1)"/>
+
+          <text x="90" y="484" class="h2" fill="#6eb5ff">၃။ Weighted Intervals (KT §6.1) &amp; Rod Cutting</text>
+          <text x="90" y="522" class="body">OPT(j) = max(vⱼ + OPT(p(j)), OPT(j−1)) — 1,153 calls → 14 steps ($48 OPT!)</text>
+          <line x1="90" y1="554" x2="770" y2="554" stroke="rgba(242,237,228,0.1)"/>
+
+          <text x="90" y="610" class="h2" fill="#e87a6a">၄။ Subproblem Independence &amp; Tabulation</text>
+          <text x="90" y="648" class="body">Longest Simple Path တွင် Independence ပျက်၍ DP မရ · Production တွင် Bottom-Up</text>
+
+          <line x1="825" y1="196" x2="825" y2="755" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <text x="870" y="232" class="tag" fill="#e4b363">CANONICAL BOOK REFERENCES</text>
+          <text x="870" y="294" class="h2">• CLRS (4th ed.) — Ch. 14</text>
+          <text x="894" y="328" class="body">Rod Cutting (§14.1) &amp; Elements of DP (§14.3)</text>
+          <text x="870" y="394" class="h2">• Kleinberg &amp; Tardos — §6.1–6.2</text>
+          <text x="894" y="428" class="body">Weighted Interval Scheduling</text>
+          <text x="870" y="494" class="h2">• DPV §6.1 · Jeff Erickson Ch. 3</text>
+          <text x="894" y="528" class="body">DAGs &amp; 2-Step DP Formulation</text>
+          <line x1="870" y1="588" x2="1485" y2="588" stroke="rgba(242,237,228,0.14)"/>
+          <text x="870" y="650" class="h2" fill="#5fd3a7">Next Lesson 17 → Edit Distance, LCS &amp; Hirschberg</text>
+
+          <line x1="90" y1="802" x2="1510" y2="802" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
+          <text x="90" y="842" class="cite">Algorithm Analysis &amp; Design (Burmese) · Lesson 16 Complete — Add 4 more jobs in WEIGHTED_JOBS to see recursion explode!</text>
+        </svg>
+
+  whiteboardAssets:
+    # Erickson's 2-Step DP Recipe + Weighted Interval Recurrence (strictly inside 250..1100, 150..650)
+    - {
+        id: dp-title,
+        kind: text,
+        x: 265,
+        y: 162,
+        width: 820,
+        height: 46,
+        text: "Erickson Ch. 3: The 2-Step DP Recipe",
+        fontSize: 36,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: dp-b1,
+        kind: rectangle,
+        x: 265,
+        y: 232,
+        width: 390,
+        height: 146,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: dp-b1t,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 252,
+        width: 390,
+        height: 36,
+        text: "Step 1: Recurse + Prove",
+        fontSize: 28,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: dp-b1f,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 306,
+        width: 390,
+        height: 36,
+        text: "Define state & base",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: dp-arr,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 660,
+        y: 288,
+        width: 42,
+        height: 32,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: dp-b2,
+        kind: rectangle,
+        x: 708,
+        y: 232,
+        width: 380,
+        height: 146,
+        rounded: true,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: dp-b2t,
+        kind: text,
+        align: center,
+        x: 708,
+        y: 252,
+        width: 380,
+        height: 36,
+        text: "Step 2: DAG Order",
+        fontSize: 28,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: dp-b2f,
+        kind: text,
+        align: center,
+        x: 708,
+        y: 306,
+        width: 380,
+        height: 36,
+        text: "No cycles => Fill table",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: dp-bot,
+        kind: rectangle,
+        x: 265,
+        y: 416,
+        width: 823,
+        height: 160,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: dp-bot1,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 438,
+        width: 823,
+        height: 38,
+        text: "OPT(j) = max( v_j + OPT(p(j)), OPT(j - 1) )",
+        fontSize: 28,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: dp-bot2,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 500,
+        width: 823,
+        height: 38,
+        text: "n states x O(1) work => O(n) DP vs O(phi^n) rec!",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: dp-chk,
+        kind: freedraw,
+        stroke: check,
+        x: 1034,
+        y: 438,
+        width: 42,
+        height: 42,
+        strokeColor: "#2f9e44",
+      }
+
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 9616
+
+runtime:
+  kind: webcontainer
+  adapterVersion: 1
+  defaultMode: live
+  initCommand: pnpm install
+  runCommand: pnpm dev
+  expectedPort: 5173
+  environment: {}
+
+scenes:
+  - id: subproblem-dag-paradigm
+    chapter: "Dynamic Programming ဆိုတာ ဘာလဲ — Exponential Tree မှ Subproblem DAG သို့"
+    narration: >-
+      [[mark:s1-start]] မင်္ဂလာပါ ခင်ဗျာ။ Algorithm Analysis and Design Module 5 — Dynamic Programming
+      ရဲ့ ပထမဆုံးသင်ခန်းစာ ၁၆ ကနေ ကြိုဆိုပါတယ်။ Module 4 အဆုံးမှာ Weighted Intervals နဲ့ 0/1 Knapsack
+      မှာ Greedy ကျရှုံးသွားတာကို တွေ့ခဲ့ပြီးပြီ — ဒီနေ့မှာတော့ အဲဒီပြဿနာတွေကို ဖြေရှင်းမယ့် DP ရဲ့
+      သင်္ချာအနှစ်သာရကို အခြေခံကနေ တည်ဆောက်ကြမယ်။
+      [[mark:s1-books]] ဒီသင်ခန်းစာကို CLRS စတုတ္ထအကြိမ်ထုတ် အခန်း ၁၄၊ Kleinberg နဲ့ Tardos
+      အခန်း ၆ အပိုင်း ၁ နဲ့ ၂၊ DPV အခန်း ၆ ဒသမ ၁ နဲ့ Jeff Erickson ရဲ့ Algorithms အခန်း ၃
+      တို့အပေါ် အခြေခံထားပါတယ်။
+      [[mark:s1-tree]] ဘယ်ဘက်က Naive Fibonacci သစ်ပင်ကို ကြည့်ပါ။ F of 6 ကို တွက်ဖို့ F of 4 ကို
+      ၂ ခါ၊ F of 3 ကို ၃ ခါ၊ F of 2 ကို ၅ ခါ ထပ်တလဲလဲ ပြန်တွက်နေလို့ အချိန်ကုန်ကျမှုဟာ
+      Golden Ratio phi power n အထိ exponential ပေါက်ကွဲသွားပါတယ်။
+      [[mark:s1-dag]] ညာဘက်မှာတော့ ထပ်နေတဲ့ subproblem တွေအားလုံးကို node တစ်ခုတည်းအဖြစ်
+      ပေါင်းချလိုက်တဲ့အခါ cycle မရှိတဲ့ Directed Acyclic Graph — Subproblem DAG ဖြစ်သွားပါပြီ။
+      DP ရဲ့ အချိန်ကုန်ကျမှုဟာ Unique Subproblem အရေအတွက် အမြှောက် တစ်ခုချင်းစီရဲ့ တွက်ချိန်
+      ဖြစ်လို့ F of 6 ကို ၂၅ ခါအစား ၇ ခါတည်းနဲ့ O of n ဖြေရှင်းနိုင်သွားပါတယ်။
+    sources:
+      - {
+          title: "Dasgupta, Papadimitriou & Vazirani (DPV) — §6.1 (Shortest Paths in DAGs & DP)",
+          url: "https://people.eecs.berkeley.edu/~vazirani/algorithms.html",
+        }
+      - {
+          title: "Jeff Erickson — Algorithms, Ch. 3 (Dynamic Programming)",
+          url: "https://jeffe.cs.illinois.edu/teaching/algorithms/",
+        }
+    actions:
+      - {
+          id: show-s1,
+          type: slide.show,
+          at: { mark: s1-start, offsetMs: -400 },
+          slideId: s1-dp-dag-paradigm,
+        }
+      - id: start-runtime
+        type: runtime.start
+        at: { mark: s1-books }
+        timeoutMs: 45000
+        retry: { maxAttempts: 2, delayMs: 500 }
+      - { id: pt-s1-tr, type: slide.point, at: { mark: s1-tree }, target: { x: 0.25, y: 0.48 } }
+      - { id: pt-s1-dg, type: slide.point, at: { mark: s1-dag }, target: { x: 0.74, y: 0.48 } }
+
+  - id: erickson-recipe-and-weighted-intervals
+    chapter: "Erickson's 2-Step Recipe — Weighted Interval Scheduling နဲ့ Rod Cutting"
+    narration: >-
+      [[mark:wb-open]] Jeff Erickson ရဲ့ Algorithms အခန်း ၃ ထဲက DP ရေးနည်း အဆင့် ၂ ဆင့်ကို
+      Whiteboard ပေါ်မှာ အရင် မှတ်သားကြမယ်။
+      [[mark:wb-s1]] ပထမအဆင့် — Subproblem ကို စကားလုံးနဲ့ တိတိကျကျ အဓိပ္ပာယ်ဖွင့်ပြီး
+      Recurrence နဲ့ Base Case ကို သက်သေပြပါ။ ဒီအဆင့်ဟာ ၉၀ ရာခိုင်နှုန်း အရေးကြီးဆုံးပါ။
+      [[mark:wb-s2]] ဒုတိယအဆင့် — Subproblem DAG မှာ Cycle မရှိကြောင်း စစ်ပြီး Dependency ပြောင်းပြန်
+      Topological Order အတိုင်း Array table ထဲ ဖြည့်သွားပါ။
+      [[mark:wb-bot]] Weighted Interval Scheduling မှာ Job j ကို ယူရင် v sub j အပေါင်း OPT of p of j၊
+      မယူရင် OPT of j minus 1 ဆိုတဲ့ Binary Choice နှစ်ခုထဲက အကြီးဆုံးကို ရွေးလိုက်ရုံနဲ့ n state
+      တည်းမို့ O of n ဖြစ်သွားပါပြီ။
+      [[mark:s2-open]] ဒီ Binary Choice နဲ့ CLRS အခန်း ၁၄ ဒသမ ၁ က Multi-way Rod Cutting ကို Slide မှာ
+      ယှဉ်ကြည့်ကြမယ်။
+      [[mark:s2-wis]] ဘယ်ဘက် Weighted Intervals မှာ finish time အလိုက် စီထားပြီး Job j မတိုင်ခင်
+      မထပ်တဲ့ အနီးဆုံးအလုပ် p of j ကို Binary Search နဲ့ ရှာထားရင် Tabulation loop က O of n ပဲ
+      ကြာလို့ စုစုပေါင်း O of n log n နဲ့ အမြတ်အများဆုံး ရပါတယ်။
+      [[mark:s2-rod]] ညာဘက် CLRS Rod Cutting မှာတော့ အရှည် n ရှိ သံချောင်းကို ပထမဆုံး အပိုင်း i
+      ဖြတ်လိုက်ပြီး ကျန်တဲ့ n minus i ကို r of n minus i နဲ့ ပေါင်းတဲ့ Multi-way choice ဖြစ်လို့
+      2 power n minus 1 ကနေ O of n squared အထိ ကျဆင်းသွားပါတယ်။
+      [[mark:open-lab]] ကဲ၊ အခု ညာဘက် Live Interactive Lab ကို ဖွင့်ပြီး F of 6 Recursion Tree ကို
+      DAG အဖြစ် ချုံ့ပြကာ algorithm.js ထဲမှာ Weighted Interval Tabulated DP ကို တိုက်ရိုက် ရေးထည့်ပြီး
+      ၁,၁၅၃ calls ကနေ ၁၄ steps အထိ ပြုတ်ကျသွားပုံကို စမ်းသပ်ကြည့်ကြရအောင်ပါ။
+    sources:
+      - {
+          title: "Kleinberg & Tardos — Algorithm Design, §6.1–6.2 (Weighted Interval Scheduling)",
+          url: "https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259",
+        }
+      - {
+          title: "CLRS 4th ed. — §14.1 (Rod Cutting)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: close-s1, type: slide.close, at: { mark: wb-open } }
+      - {
+          id: wb-open,
+          type: whiteboard.apply,
+          at: { mark: wb-open },
+          open: true,
+          upsertIds: [dp-title],
+          drawMs: 700,
+        }
+      - {
+          id: wb-s1,
+          type: whiteboard.apply,
+          at: { mark: wb-s1 },
+          upsertIds: [dp-b1, dp-b1t, dp-b1f],
+          drawMs: 1100,
+        }
+      - {
+          id: wb-s2,
+          type: whiteboard.apply,
+          at: { mark: wb-s2 },
+          upsertIds: [dp-arr, dp-b2, dp-b2t, dp-b2f],
+          drawMs: 1300,
+        }
+      - {
+          id: wb-bot,
+          type: whiteboard.apply,
+          at: { mark: wb-bot },
+          upsertIds: [dp-bot, dp-bot1, dp-bot2, dp-chk],
+          drawMs: 1300,
+        }
+      - { id: wb-close, type: whiteboard.apply, at: { mark: s2-open }, open: false }
+      - {
+          id: show-s2,
+          type: slide.show,
+          at: { mark: s2-open },
+          slideId: s2-weighted-intervals-and-rod,
+        }
+      - { id: pt-s2-w, type: slide.point, at: { mark: s2-wis }, target: { x: 0.25, y: 0.50 } }
+      - { id: pt-s2-r, type: slide.point, at: { mark: s2-rod }, target: { x: 0.74, y: 0.48 } }
+      - { id: close-s2, type: slide.close, at: { mark: open-lab } }
+      - id: wait-ready
+        type: runtime.waitForReady
+        at: { mark: open-lab }
+        timeoutMs: 30000
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: open-preview
+        type: preview.open
+        at: { afterAction: wait-ready }
+        timeoutMs: 10000
+        mode: docked
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: expect-lab-title
+        type: expect.preview
+        at: { afterAction: open-preview }
+        timeoutMs: 5000
+        target: { by: testId, value: lab-title }
+        textContains: "Subproblem DAG"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: collapse-dock
+        type: runtime.collapseDock
+        at: { afterAction: expect-lab-title }
+
+  - id: live-dag-collapse-and-wis-code
+    chapter: "လက်တွေ့ Lab — DAG Collapse နဲ့ Weighted Interval 1,153 → 14 Steps ကုဒ်"
+    narration: >-
+      [[mark:l1-open]] ညာဘက် Live Lab အပေါ်ပိုင်းမှာ F of 6 ရဲ့ Recursion Tree ကို ကြည့်ပါ။
+      အနီရောင် node တွေအားလုံး ထပ်တလဲလဲ ပြန်ခေါ်နေလို့ 25 CALLS ဖြစ်နေပါတယ်။
+      [[mark:l1-dag]] Collapse to DAG ခလုတ်ကို နှိပ်လိုက်မယ်။ ကြည့်လိုက်ပါ — F of 0 ကနေ F of 6 အထိ
+      Unique state ၇ ခုတည်း ဖြစ်သွားပြီး ဘယ်ကနေ ညာ တစ်ခါတည်း တွက်သွားနိုင်ပါပြီ။
+      [[mark:l1-w1]] အောက်ဘက်က Weighted Intervals n equals 14 မှာ Run Solver နှိပ်ကြည့်မယ်။
+      EFT Greedy က ၁၄ ဒေါ်လာပဲ ရပြီး အကြီးအကျယ် မှားသွားပါတယ်။ Naive Recursion က အကောင်းဆုံး
+      ၄၈ ဒေါ်လာ ရပေမဲ့ recursive calls ၁,၁၅၃ ကြိမ် ကုန်နေပါတယ်။
+      [[mark:l1-sel]] အခု ဘယ်ဘက် algorithm.js ထဲက solveWeightedDP ဖန်ရှင်ကို ကြည့်ပါ။
+      [[mark:l1-type]] Kleinberg and Tardos Section 6.2 အတိုင်း Array M ကို ၁ ကနေ n အထိ
+      Bottom-Up loop ပတ်ပြီး max of v plus M of p of j comma M of j minus 1 ကို အခုပဲ ရေးထည့်လိုက်မယ်။
+      [[mark:l1-w2]] ကဲ၊ Run Solver ပြန်နှိပ်ကြည့်မယ်။ [[mark:l1-res]] ကြည့်လိုက်ပါ။
+      Tabulated DP ဟာ တူညီတဲ့ အကောင်းဆုံး ၄၈ ဒေါ်လာကို ၁,၁၅၃ calls အစား ၁၄ steps တည်းနဲ့ —
+      ၈၂ ဆကျော် ပိုမြန်ပြီး Greedy ထက် ၃ ဆခွဲနီးပါး ပိုမြတ်အောင် ဖြေရှင်းသွားကြောင်း
+      မျက်မြင် အတည်ပြုလိုက်ပါပြီ။
+    sources:
+      - {
+          title: "Kleinberg & Tardos — Algorithm Design, §6.2 (Iterative Bottom-Up Weighted Intervals)",
+          url: "https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259",
+        }
+    actions:
+      - { id: open-algo, type: workspace.openFile, at: { mark: l1-open }, path: algorithm.js }
+      - {
+          id: pt-dag,
+          type: preview.point,
+          at: { mark: l1-open },
+          target: { by: testId, value: dag-panel },
+        }
+      - id: click-dag
+        type: preview.click
+        at: { mark: l1-dag }
+        timeoutMs: 5000
+        target: { by: testId, value: dag-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-dag
+        type: expect.preview
+        at: { afterAction: click-dag }
+        timeoutMs: 5000
+        target: { by: testId, value: dag-meta }
+        textContains: "7 STATES"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-w1
+        type: preview.click
+        at: { mark: l1-w1 }
+        timeoutMs: 5000
+        target: { by: testId, value: run-wis-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-rec
+        type: expect.preview
+        at: { afterAction: click-w1 }
+        timeoutMs: 5000
+        target: { by: testId, value: wis-rec }
+        textContains: "1153c"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: sel-dp
+        type: editor.select
+        at: { mark: l1-sel }
+        target:
+          file: algorithm.js
+          text: "export function solveWeightedDP(jobs = WEIGHTED_JOBS) {"
+          occurrence: 1
+      - id: type-dp
+        type: editor.type
+        at: { mark: l1-type }
+        cadence: block
+        target:
+          file: algorithm.js
+          after: "export function solveWeightedDP(jobs = WEIGHTED_JOBS) {\n"
+          occurrence: 1
+        text: |
+          const p = computePredecessors(jobs);
+          const M = new Array(jobs.length + 1).fill(0);
+          for (let j = 1; j <= jobs.length; j += 1) {
+            M[j] = Math.max(jobs[j - 1].v + M[p[j]], M[j - 1]);
+          }
+          return { value: M[jobs.length], steps: jobs.length };
+      - id: expect-reload
+        type: expect.preview
+        at: { afterAction: type-dp }
+        timeoutMs: 8000
+        target: { by: testId, value: lab-title }
+        textContains: "Subproblem DAG"
+        retry: { maxAttempts: 3, delayMs: 500 }
+      - id: click-w2
+        type: preview.click
+        at: { mark: l1-w2 }
+        timeoutMs: 5000
+        target: { by: testId, value: run-wis-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-dp14
+        type: expect.preview
+        at: { afterAction: click-w2 }
+        timeoutMs: 5000
+        target: { by: testId, value: wis-dp }
+        textContains: "$48 (14s)"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - {
+          id: pt-wis,
+          type: preview.point,
+          at: { mark: l1-res },
+          target: { by: testId, value: wis-panel },
+        }
+
+  - id: dp-failure-and-engineering
+    chapter: "CLRS §14.3 — Longest Simple Path ဘာလို့ DP မရလဲနဲ့ Memo vs Tabulation"
+    narration: >-
+      [[mark:s3-open]] Dynamic Programming ဟာ အရာရာတိုင်းမှာ မအောင်မြင်ပါဘူး။ CLRS အခန်း ၁၄ ဒသမ ၃
+      ထဲက အလွန်အရေးကြီးတဲ့ ကန့်သတ်ချက်နဲ့ Senior Engineering ရွေးချယ်မှုကို ကြည့်ကြမယ်။
+      [[mark:s3-lsp]] ဘယ်ဘက်က 4-node graph ကို ကြည့်ပါ။ q ကနေ r အရှည်ဆုံး simple path ဟာ q-s-t-r
+      ဖြစ်ပြီး r ကနေ t အရှည်ဆုံး simple path ဟာ r-q-s-t ဖြစ်ပါတယ်။ အဲဒီနှစ်ခုကို ပေါင်းလိုက်ရင်
+      vertex တွေ ထပ်ကုန်လို့ simple path မဟုတ်တော့ပါဘူး။ Subproblem နှစ်ခုက ဘုံ vertex မထပ်ရဆိုတဲ့
+      အရင်းအမြစ်ကို လုနေရလို့ Subproblem Independence ပျက်စီးကာ Longest Simple Path ဟာ DP မရဘဲ
+      NP-hard ဖြစ်သွားတာပါ။
+      [[mark:s3-eng]] ညာဘက်မှာတော့ Top-Down Memoization နဲ့ Bottom-Up Tabulation ယှဉ်ထားပါတယ်။
+      Prototype ရေးချိန်မှာ Top-Down က သင်္ချာနဲ့ တိုက်ရိုက်တူပြီး Sparse DAG မှာ မြန်ပါတယ်။
+      Production မှာတော့ Bottom-Up flat array က Call-stack overflow မဖြစ်ဘဲ L1 cache မြန်တဲ့အပြင်
+      Rolling Array Space Optimization ကိုပါ ဖွင့်ပေးနိုင်ပါတယ်။
+    sources:
+      - {
+          title: "CLRS 4th ed. — §14.3 (Elements of Dynamic Programming — Longest Simple Path)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: show-s3, type: slide.show, at: { mark: s3-open }, slideId: s3-dp-failure-engineering }
+      - { id: pt-s3-l, type: slide.point, at: { mark: s3-lsp }, target: { x: 0.25, y: 0.50 } }
+      - { id: pt-s3-e, type: slide.point, at: { mark: s3-eng }, target: { x: 0.75, y: 0.50 } }
+
+  - id: recap-and-handover
+    chapter: "အနှစ်ချုပ်နဲ့ ကိုယ်တိုင် စမ်းသပ်ရမယ့် လေ့ကျင့်ခန်း"
+    narration: >-
+      [[mark:s4-open]] သင်ခန်းစာ ၁၆ ရဲ့ အနှစ်ချုပ် ၄ ချက်ကို ပြန်စုစည်းကြည့်မယ်။
+      [[mark:s4-12]] ပထမ — DP ဆိုတာ ထပ်နေတဲ့ recursion tree ကို cycle မရှိတဲ့ Subproblem DAG အဖြစ်
+      ချုံ့ပြီး node တိုင်းကို တစ်ခါသာ တွက်ခြင်း ဖြစ်ပါတယ်။ ဒုတိယ — Jeff Erickson ရဲ့ 2-step recipe
+      အတိုင်း Recurrence သက်သေပြပြီးမှ DAG order နဲ့ ဖြည့်ရပါတယ်။
+      [[mark:s4-34]] တတိယ — Weighted Interval Scheduling မှာ Greedy ကျရှုံးပေမဲ့ DP က ၁,၁၅၃ calls
+      ကနေ ၁၄ steps တည်းနဲ့ ၄၈ ဒေါ်လာ အမြတ်အများဆုံး ရခဲ့ပါတယ်။ စတုတ္ထ — Longest Simple Path လို
+      Subproblem Independence ပျက်ရင် DP မရပါဘူး။
+      [[mark:s4-try]] အခု Pause လုပ်ပြီး algorithm.js ထဲက WEIGHTED_JOBS မှာ အလုပ် ၄ ခု ထပ်ပေါင်းကာ
+      Run Solver နှိပ်ပြီး Naive Recursion ဘယ်လောက် ပေါက်ကွဲသွားမလဲ ကိုယ်တိုင် စမ်းကြည့်ပါ။
+      [[mark:s4-next]] နောက်သင်ခန်းစာ ၁၇ မှာ 2D Sequence DP ဖြစ်တဲ့ Edit Distance၊ LCS နဲ့
+      Hirschberg ရဲ့ Linear-Space နည်းပညာကို ဆက်လက် လေ့လာကြမယ် ခင်ဗျာ။
+    sources:
+      - {
+          title: "CLRS 4e Ch. 14 · Kleinberg & Tardos §6.1–6.2 · DPV §6.1 · Erickson Ch. 3",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: show-s4, type: slide.show, at: { mark: s4-open }, slideId: s4-recap }
+      - { id: pt-s4-12, type: slide.point, at: { mark: s4-12 }, target: { x: 0.27, y: 0.40 } }
+      - { id: pt-s4-34, type: slide.point, at: { mark: s4-34 }, target: { x: 0.27, y: 0.68 } }
+      - { id: close-s4, type: slide.close, at: { mark: s4-try } }
+      - id: sel-try
+        type: editor.select
+        at: { mark: s4-try }
+        target:
+          file: algorithm.js
+          text: "export const WEIGHTED_JOBS = ["
+          occurrence: 1
+      - id: expect-file-wis
+        type: expect.file
+        at: { afterAction: sel-try }
+        path: algorithm.js
+        contains: "M[j] = Math.max(jobs[j - 1].v + M[p[j]], M[j - 1]);"
+
+checks:
+  - { type: timing.p95Ms, max: 300 }

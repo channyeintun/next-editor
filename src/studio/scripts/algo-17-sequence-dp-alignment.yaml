@@ -1,0 +1,1168 @@
+# Algorithm Analysis & Design (Burmese) — Lesson 17:
+# Sequence DP — Edit Distance (Levenshtein), LCS, LIS O(n log n) & Hirschberg's O(m+n) Linear-Space Divide-and-Conquer
+#
+# Primary Book Sources:
+#   - Jon Kleinberg & Éva Tardos, Algorithm Design (2005), §6.6 (Sequence Alignment) & §6.7 (Linear Space via Divide and Conquer — Hirschberg)
+#   - Sanjoy Dasgupta, Christos Papadimitriou & Umesh Vazirani (DPV), Algorithms (2008), §6.2 (LIS) & §6.3 (Edit Distance — SNOWY/SUNNY & EXPONENTIAL/POLYNOMIAL)
+#   - Cormen, Leiserson, Rivest & Stein (CLRS 4e), §14.4 (Longest Common Subsequence)
+#   - Jeff Erickson, Algorithms (2019), Ch. 3 (Edit Distance & LIS)
+#   - Daniel S. Hirschberg (1975), CACM 18(6) & Eugene W. Myers (1986), Algorithmica (Git diff O(ND))
+#
+# Validate with:
+#   bun scripts/studio-director.ts src/studio/scripts/algo-17-sequence-dp-alignment.yaml
+#   bun scripts/studio-compile-check.ts src/studio/scripts/algo-17-sequence-dp-alignment.yaml
+#   bun scripts/studio-verify-lesson.ts src/studio/scripts/algo-17-sequence-dp-alignment.yaml
+schemaVersion: 1
+
+lesson:
+  slug: algo-17-sequence-dp-alignment
+  title: "Algorithm Design 17: Sequence DP — Edit Distance၊ LCS နဲ့ Hirschberg ရဲ့ O(n) Space နည်းပညာ"
+  locale: my-MM
+  workspace:
+    lessonType: javascript
+    name: Algorithm Design 17 — Edit Distance & Hirschberg
+    entryFilePath: algorithm.js
+    files:
+      package.json: |
+        {
+          "name": "algo-17-sequence-dp-alignment",
+          "private": true,
+          "version": "1.0.0",
+          "type": "module",
+          "scripts": {
+            "dev": "vite --host 0.0.0.0 --port 5173 --strictPort"
+          },
+          "devDependencies": {
+            "vite": "5.4.21"
+          }
+        }
+      index.html: |
+        <!doctype html>
+        <html lang="my">
+          <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>Lesson 17: Edit Distance DAG & Hirschberg Linear Space Lab</title>
+            <link rel="stylesheet" href="/style.css" />
+          </head>
+          <body>
+            <main class="canvas-shell">
+              <header class="masthead">
+                <span class="kicker">Kleinberg &amp; Tardos §6.6–6.7 · DPV §6.3 · CLRS §14.4 · Hirschberg (1975)</span>
+                <h1 data-testid="lab-title">Edit Distance Grid &amp; Linear-Space DP Lab</h1>
+              </header>
+
+              <section class="plate" data-testid="grid-panel">
+                <div class="plate-bar">
+                  <span class="plate-title">1. DPV §6.3 Grid: SNOWY → SUNNY</span>
+                  <span class="pill-tag" data-testid="grid-meta">BASE ONLY · DIST ?</span>
+                </div>
+                <svg class="grid-svg" viewBox="0 0 380 185" data-testid="grid-svg"></svg>
+                <div class="toolbar">
+                  <span class="readout" data-testid="grid-status">Fill interior DAG cells, then backtrack!</span>
+                  <div class="actions">
+                    <button type="button" class="act primary" data-testid="fill-btn">Fill Grid</button>
+                    <button type="button" class="act quiet" data-testid="trace-btn">Backtrack</button>
+                  </div>
+                </div>
+              </section>
+
+              <section class="plate" data-testid="space-panel">
+                <div class="plate-bar">
+                  <span class="plate-title">2. EXPONENTIAL → POLYNOMIAL (RAM Duel)</span>
+                  <button type="button" class="act primary" data-testid="run-ed-btn">Align Strings</button>
+                </div>
+                <svg class="space-svg" viewBox="0 0 380 100" data-testid="space-svg"></svg>
+                <div class="duel-stats">
+                  <span>Full 2D: <strong class="coral" data-testid="ed-full">—</strong></span>
+                  <span>2-Row: <strong class="sage" data-testid="ed-rolling">—</strong></span>
+                </div>
+                <p class="caption" data-testid="ed-note">Implement editDistanceRolling() in algorithm.js to cut RAM 6.0×.</p>
+              </section>
+            </main>
+            <script type="module" src="/main.js"></script>
+          </body>
+        </html>
+      style.css: |
+        * { box-sizing: border-box; }
+        body {
+          margin: 0;
+          background: radial-gradient(circle at 18% 0%, #172033 0%, #0b0f17 68%);
+          color: #f2ede4;
+          font-family: "Noto Sans Myanmar", system-ui, -apple-system, sans-serif;
+          line-height: 1.4;
+        }
+        .canvas-shell {
+          max-width: 500px;
+          margin: 0 auto;
+          padding: 12px 14px 16px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+        .kicker {
+          display: block;
+          font-size: 10px;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          color: #e4b363;
+          font-weight: 700;
+        }
+        h1 { margin: 2px 0 0; font-size: 16.5px; color: #f6f1e7; }
+        .plate {
+          background: rgba(18, 24, 37, 0.88);
+          border: 1px solid rgba(242, 237, 228, 0.11);
+          border-radius: 14px;
+          padding: 10px 12px;
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+        }
+        .plate-bar {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 8px;
+        }
+        .plate-title {
+          font-size: 11.5px;
+          font-weight: 700;
+          color: #cbd5e1;
+          letter-spacing: 0.02em;
+        }
+        .pill-tag {
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 10px;
+          font-weight: 700;
+          color: #e4b363;
+          background: rgba(228, 179, 99, 0.12);
+          border: 1px solid rgba(228, 179, 99, 0.32);
+          padding: 2px 8px;
+          border-radius: 999px;
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+        .grid-svg, .space-svg {
+          width: 100%;
+          display: block;
+          background: #0d1320;
+          border: 1px solid rgba(242, 237, 228, 0.08);
+          border-radius: 10px;
+        }
+        .toolbar {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 6px;
+        }
+        .readout {
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 10px;
+          color: #94a3b8;
+        }
+        .actions { display: flex; gap: 6px; flex-shrink: 0; }
+        .act {
+          border-radius: 8px;
+          font-size: 10.5px;
+          font-weight: 700;
+          padding: 5px 9px;
+          cursor: pointer;
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+        .act.primary {
+          background: #e4b363;
+          color: #0b0f17;
+          border: 1px solid #f0c980;
+        }
+        .act.quiet {
+          background: transparent;
+          color: #cbd5e1;
+          border: 1px solid rgba(242, 237, 228, 0.22);
+        }
+        .duel-stats {
+          display: flex;
+          justify-content: space-between;
+          gap: 8px;
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 10px;
+          color: #94a3b8;
+          white-space: nowrap;
+        }
+        .coral { color: #e87a6a; }
+        .sage { color: #5fd3a7; }
+        .caption { margin: 0; font-size: 11px; color: #94a3b8; }
+      algorithm.js: |
+        // Lesson 17: Edit Distance & Linear-Space Rolling DP (DPV §6.3 · KT §6.6–6.7 · CLRS §14.4)
+        export const PAIR_A = "EXPONENTIAL";
+        export const PAIR_B = "POLYNOMIAL";
+
+        // Full 2D DP table for visual grid & backtracking — O(mn) time, O(mn) RAM
+        export function editDistanceFull(a, b) {
+          const m = a.length;
+          const n = b.length;
+          const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+          for (let i = 0; i <= m; i += 1) dp[i][0] = i;
+          for (let j = 0; j <= n; j += 1) dp[0][j] = j;
+          for (let i = 1; i <= m; i += 1) {
+            for (let j = 1; j <= n; j += 1) {
+              const sub = dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1);
+              dp[i][j] = Math.min(sub, dp[i - 1][j] + 1, dp[i][j - 1] + 1);
+            }
+          }
+          // Backtrack one optimal path from (m, n) to (0, 0)
+          const path = [];
+          let i = m;
+          let j = n;
+          while (i > 0 || j > 0) {
+            path.push([i, j]);
+            if (i > 0 && j > 0 && dp[i][j] === dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)) {
+              i -= 1;
+              j -= 1;
+            } else if (i > 0 && dp[i][j] === dp[i - 1][j] + 1) {
+              i -= 1;
+            } else {
+              j -= 1;
+            }
+          }
+          path.push([0, 0]);
+          path.reverse();
+          return { distance: dp[m][n], dp, path, cellsUsed: (m + 1) * (n + 1) };
+        }
+
+        // Linear-Space 2-Row Rolling DP — O(mn) time, only O(n) RAM (upgrade live!)
+        export function editDistanceRolling(a = PAIR_A, b = PAIR_B) {
+          const full = editDistanceFull(a, b);
+          return { distance: full.distance, cellsUsed: full.cellsUsed };
+        }
+      main.js: |
+        import {
+          PAIR_A,
+          PAIR_B,
+          editDistanceFull,
+          editDistanceRolling,
+        } from "./algorithm.js";
+
+        const gridSvg = document.querySelector('[data-testid="grid-svg"]');
+        const gridMeta = document.querySelector('[data-testid="grid-meta"]');
+        const gridStatus = document.querySelector('[data-testid="grid-status"]');
+        const fillBtn = document.querySelector('[data-testid="fill-btn"]');
+        const traceBtn = document.querySelector('[data-testid="trace-btn"]');
+
+        const spaceSvg = document.querySelector('[data-testid="space-svg"]');
+        const edFull = document.querySelector('[data-testid="ed-full"]');
+        const edRolling = document.querySelector('[data-testid="ed-rolling"]');
+        const edNote = document.querySelector('[data-testid="ed-note"]');
+        const runEdBtn = document.querySelector('[data-testid="run-ed-btn"]');
+
+        const S1 = "SNOWY";
+        const S2 = "SUNNY";
+        const solved = editDistanceFull(S1, S2);
+        let stage = 0; // 0 = base only, 1 = filled, 2 = backtracked
+
+        function renderGrid() {
+          const cols = ["ε", ...S2.split("")];
+          const rows = ["ε", ...S1.split("")];
+          const pathSet = new Set(solved.path.map(([r, c]) => `${r},${c}`));
+          const cellW = 34;
+          const cellH = 23;
+          const x0 = 56;
+          const y0 = 36;
+
+          let svg = '<defs><pattern id="eg17" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(242,237,228,0.04)" stroke-width="0.7"/></pattern></defs>';
+          svg += '<rect width="380" height="185" fill="url(#eg17)"/>';
+
+          const headerTxt =
+            stage === 0
+              ? "2D EDIT-DISTANCE DAG · BASE ROW & COL INITIALIZED"
+              : stage === 1
+                ? "ALL 36 DAG CELLS COMPUTED · DIST(SNOWY, SUNNY) = 3"
+                : "SHORTEST PATH BACKTRACKED · (0,0) → (5,5) COST = 3";
+          const headerCol = stage === 2 ? "#5fd3a7" : "#e4b363";
+          svg += `<text x="14" y="15" fill="${headerCol}" font-family="ui-monospace,monospace" font-size="9" font-weight="700">${headerTxt}</text>`;
+
+          // Column headers
+          cols.forEach((ch, j) => {
+            svg += `<text x="${x0 + j * cellW + cellW / 2}" y="${y0 - 6}" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700">${ch}</text>`;
+          });
+          // Row headers
+          rows.forEach((ch, i) => {
+            svg += `<text x="${x0 - 12}" y="${y0 + i * cellH + 15}" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700">${ch}</text>`;
+          });
+
+          // Cells
+          for (let i = 0; i <= S1.length; i += 1) {
+            for (let j = 0; j <= S2.length; j += 1) {
+              const x = x0 + j * cellW;
+              const y = y0 + i * cellH;
+              const isBase = i === 0 || j === 0;
+              const visible = stage >= 1 || isBase;
+              const onPath = stage === 2 && pathSet.has(`${i},${j}`);
+              const isGoal = i === S1.length && j === S2.length && stage >= 1;
+              const fill = onPath
+                ? "rgba(95,211,167,0.26)"
+                : isGoal
+                  ? "rgba(228,179,99,0.22)"
+                  : isBase
+                    ? "rgba(110,181,255,0.10)"
+                    : "#121a2a";
+              const stroke = onPath ? "#5fd3a7" : isGoal ? "#e4b363" : "rgba(242,237,228,0.14)";
+              svg += `<rect x="${x}" y="${y}" width="${cellW - 2}" height="${cellH - 2}" rx="3" fill="${fill}" stroke="${stroke}" stroke-width="${onPath ? 1.6 : 0.9}"/>`;
+              if (visible) {
+                svg += `<text x="${x + (cellW - 2) / 2}" y="${y + 14.5}" text-anchor="middle" fill="${onPath ? "#5fd3a7" : isGoal ? "#e4b363" : "#f6f1e7"}" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700">${solved.dp[i][j]}</text>`;
+              }
+            }
+          }
+
+          // Right side legend & alignment readout
+          svg += '<text x="276" y="54" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="9" font-weight="700">DAG MOVES:</text>';
+          svg += '<text x="276" y="72" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="8.5">↘ Match (+0)</text>';
+          svg += '<text x="276" y="88" fill="#e4b363" font-family="ui-monospace,monospace" font-size="8.5">↘ Sub   (+1)</text>';
+          svg += '<text x="276" y="104" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="8.5">→ Ins   (+1)</text>';
+          svg += '<text x="276" y="120" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="8.5">↓ Del   (+1)</text>';
+          if (stage === 2) {
+            svg += '<text x="276" y="146" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="9" font-weight="700">ALIGNED:</text>';
+            svg += '<text x="276" y="161" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="9">S - N O W Y</text>';
+            svg += '<text x="276" y="174" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="9">S U N N - Y</text>';
+          }
+
+          // Backtrack polyline overlay
+          if (stage === 2) {
+            const pts = solved.path
+              .map(([r, c]) => `${(x0 + c * cellW + (cellW - 2) / 2).toFixed(1)},${(y0 + r * cellH + (cellH - 2) / 2).toFixed(1)}`)
+              .join(" ");
+            svg += `<polyline points="${pts}" fill="none" stroke="#e4b363" stroke-width="1.8" stroke-opacity="0.7" stroke-dasharray="3 2"/>`;
+          }
+
+          gridSvg.innerHTML = svg;
+          if (stage === 0) {
+            gridMeta.textContent = "BASE ONLY · DIST ?";
+            gridStatus.textContent = "Fill interior DAG cells, then backtrack!";
+          } else if (stage === 1) {
+            gridMeta.textContent = "FILLED · DIST = 3";
+            gridStatus.textContent = "dp[5][5] = 3 — click Backtrack for alignment!";
+          } else {
+            gridMeta.textContent = "ALIGNED · DIST = 3";
+            gridStatus.textContent = "S-NOWY vs SUNN-Y (1 ins, 1 sub, 1 del = 3)";
+          }
+        }
+
+        function renderSpaceDuel() {
+          const full = editDistanceFull(PAIR_A, PAIR_B);
+          const roll = editDistanceRolling(PAIR_A, PAIR_B);
+          const maxC = Math.max(full.cellsUsed, roll.cellsUsed, 1);
+          const trackW = 246;
+          const wFull = (full.cellsUsed / maxC) * trackW;
+          const wRoll = Math.max(14, (roll.cellsUsed / maxC) * trackW);
+          const improved = roll.cellsUsed < full.cellsUsed;
+          const factor = (full.cellsUsed / Math.max(1, roll.cellsUsed)).toFixed(1);
+
+          let svg = '<defs><pattern id="sg17" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(242,237,228,0.04)" stroke-width="0.7"/></pattern></defs>';
+          svg += '<rect width="380" height="100" fill="url(#sg17)"/>';
+          svg += '<line x1="94" y1="12" x2="94" y2="86" stroke="rgba(242,237,228,0.22)" stroke-width="1"/>';
+
+          svg += '<text x="86" y="34" text-anchor="end" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">Full 2D O(mn)</text>';
+          svg += `<rect x="96" y="22" width="${wFull.toFixed(1)}" height="16" rx="4" fill="#e87a6a" fill-opacity="0.88"/>`;
+          svg += `<text x="104" y="33.5" fill="#0b0f17" font-family="ui-monospace,monospace" font-size="9" font-weight="700">${full.cellsUsed} cells · dist = ${full.distance}</text>`;
+
+          svg += '<text x="86" y="66" text-anchor="end" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">2-Row O(n)</text>';
+          svg += `<rect x="96" y="54" width="${wRoll.toFixed(1)}" height="16" rx="4" fill="${improved ? "#5fd3a7" : "#e4b363"}" fill-opacity="0.9"/>`;
+          if (improved) {
+            svg += `<text x="${(96 + wRoll + 8).toFixed(1)}" y="65.5" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="9" font-weight="700">${roll.cellsUsed} cells · dist = ${roll.distance} (${factor}x less RAM!)</text>`;
+          } else {
+            svg += `<text x="104" y="65.5" fill="#0b0f17" font-family="ui-monospace,monospace" font-size="9" font-weight="700">${roll.cellsUsed} cells (full 2D stub)</text>`;
+          }
+
+          spaceSvg.innerHTML = svg;
+          edFull.textContent = `dist=${full.distance} (${full.cellsUsed} cells)`;
+          edRolling.textContent = `dist=${roll.distance} (${roll.cellsUsed} cells)`;
+          edNote.textContent = improved
+            ? `2-Row Rolling DP found exact dist=${roll.distance} in ${roll.cellsUsed} cells (${factor}x less RAM — Hirschberg building block)!`
+            : `Both allocate ${full.cellsUsed} cells. Keep only prev & curr rows in algorithm.js!`;
+        }
+
+        fillBtn.addEventListener("click", () => {
+          stage = 1;
+          renderGrid();
+        });
+        traceBtn.addEventListener("click", () => {
+          stage = 2;
+          renderGrid();
+        });
+        runEdBtn.addEventListener("click", () => {
+          renderSpaceDuel();
+        });
+
+        renderGrid();
+        renderSpaceDuel();
+      study-notes.md: |
+        # Lesson 17 · Sequence DP — Edit Distance, LCS, LIS & Hirschberg's O(n) Space Algorithm
+
+        ## ကိုးကားစာအုပ်များ (Canonical Books)
+        1. **Jon Kleinberg & Éva Tardos**, *Algorithm Design* (2005), §6.6 (*Sequence Alignment*) & §6.7 (*Linear Space via Divide & Conquer — Hirschberg*)
+        2. **Dasgupta, Papadimitriou & Vazirani (DPV)**, *Algorithms* (2008), §6.2 (*LIS*) & §6.3 (*Edit Distance — SNOWY/SUNNY & EXPONENTIAL/POLYNOMIAL*)
+        3. **CLRS (4th ed.)**, §14.4 (*Longest Common Subsequence*)
+        4. **Daniel S. Hirschberg** (1975), *CACM* 18(6) & **Eugene W. Myers** (1986), *Algorithmica* (`git diff`)
+
+        ## ၁။ 2D Grid Shortest-Path Geometry (DPV §6.3)
+        - String $A[1..m]$ နှင့် $B[1..n]$ ၏ Edit Distance သည် $(m+1) \times (n+1)$ Grid DAG ပေါ်တွင် $(0,0) \to (m,n)$ အတိုဆုံးလမ်းကြောင်း ရှာခြင်း ဖြစ်သည်:
+          $$E(i,j) = \min\bigl(E(i-1,j)+1,\; E(i,j-1)+1,\; E(i-1,j-1)+\mathbf{1}[A_i \ne B_j]\bigr)$$
+        - `SNOWY → SUNNY` = `3`; `EXPONENTIAL → POLYNOMIAL` = `6`.
+
+        ## ၂။ Hirschberg's Linear-Space Alignment (KT §6.7)
+        - Distance တန်ဖိုးတစ်ခုတည်းအတွက် 2 rows (`prev`, `curr`) သာ လို၍ $O(n)$ RAM သာ ကုန်သည် (`132 → 22` cells)။
+        - Full alignment path ကိုပါ $O(m+n)$ RAM ဖြင့် ပြန်ထုတ်ရန် **Hirschberg's Divide & Conquer** သည် အလယ်ကော်လံ $n/2$ တွင် Forward DP + Backward DP ပေါင်း၍ အနည်းဆုံးဖြတ်မှတ် $q^*$ ကို ရှာပြီး ဘယ်အပေါ်နှင့် ညာအောက် Quadrant နှစ်ခုသို့ Recursive ခွဲဝင်သည်။
+        - စုစုပေါင်းအချိန် = $mn(1 + \frac{1}{2} + \frac{1}{4} + \dots) = 2mn = O(mn)$!
+
+        ## ၃။ Real-World Engineering
+        - **LIS:** $O(n^2)$ DP မှ Patience Sorting binary-search `tails[]` ဖြင့် $O(n \log n)$။
+        - **Git Diff:** Eugene Myers' $O(ND)$ edit-graph diagonal algorithm.
+        - **Bioinformatics:** Needleman–Wunsch / Smith–Waterman DNA alignment (Hirschberg မပါလျှင် 100k bp = 40GB RAM!).
+
+  slides:
+    - id: s1-grid-dag
+      contentType: html
+      name: "Edit Distance 2D Grid as a Weighted Shortest-Path DAG & LCS Duality"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg17a" cx="22%" cy="14%" r="85%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="62%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid17a" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+            <marker id="ar17" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#e4b363"/>
+            </marker>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg17a)"/>
+          <rect width="1600" height="900" fill="url(#grid17a)"/>
+
+          <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">MODULE 5 · LESSON 17 · 2D SEQUENCE DYNAMIC PROGRAMMING</text>
+          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">Edit Distance Is Shortest Path on a 2D Grid DAG (DPV §6.3)</text>
+          <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
+
+          <!-- Left: 3 Incoming DAG Edges into (i, j) -->
+          <text x="84" y="232" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">I. THE THREE INCOMING DAG EDGES INTO CELL (i, j)</text>
+
+          <!-- 2x2 Cell Zoom Diagram -->
+          <rect x="140" y="286" width="164" height="104" rx="10" fill="#151d2e" stroke="#6eb5ff" stroke-width="2"/>
+          <text x="222" y="330" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">(i−1, j−1)</text>
+          <text x="222" y="362" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15">Match +0 / Sub +1</text>
+
+          <rect x="440" y="286" width="164" height="104" rx="10" fill="#151d2e" stroke="#e87a6a" stroke-width="2"/>
+          <text x="522" y="330" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">(i−1, j)</text>
+          <text x="522" y="362" text-anchor="middle" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="15">Delete A[i] (+1)</text>
+
+          <rect x="140" y="486" width="164" height="104" rx="10" fill="#151d2e" stroke="#6eb5ff" stroke-width="2"/>
+          <text x="222" y="530" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">(i, j−1)</text>
+          <text x="222" y="562" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="15">Insert B[j] (+1)</text>
+
+          <rect x="440" y="486" width="164" height="104" rx="10" fill="#231d12" stroke="#e4b363" stroke-width="3"/>
+          <text x="522" y="532" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="22" font-weight="700">E(i, j)</text>
+          <text x="522" y="564" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15">min of 3 edges</text>
+
+          <!-- Arrows -->
+          <line x1="304" y1="390" x2="436" y2="484" stroke="#5fd3a7" stroke-width="3" marker-end="url(#ar17)"/>
+          <line x1="522" y1="390" x2="522" y2="480" stroke="#e87a6a" stroke-width="3" marker-end="url(#ar17)"/>
+          <line x1="304" y1="538" x2="434" y2="538" stroke="#6eb5ff" stroke-width="3" marker-end="url(#ar17)"/>
+
+          <text x="84" y="656" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20">E(i, j) = min( E(i−1,j)+1, E(i,j−1)+1, E(i−1,j−1)+diff )</text>
+          <text x="84" y="700" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="20">• Base cases: E(i, 0) = i (delete prefix), E(0, j) = j (insert prefix).</text>
+          <text x="84" y="736" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="20">• (m+1)(n+1) states × O(1) work per cell = O(mn) time!</text>
+
+          <line x1="766" y1="210" x2="766" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <!-- Right: Canonical Alignments + LCS Duality -->
+          <text x="820" y="232" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">II. ALIGNMENT VISUALIZATION (DPV §6.3)</text>
+
+          <text x="820" y="286" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18" font-weight="700">1. SNOWY → SUNNY  (Edit Distance = 3):</text>
+          <text x="848" y="336" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="28" letter-spacing="8">S  -  N  O  W  Y</text>
+          <text x="848" y="376" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="28" letter-spacing="8">S  U  N  N  -  Y</text>
+          <text x="848" y="410" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16">0  +1  0  +1 +1  0   ⇒   Total cost = 3</text>
+
+          <line x1="820" y1="448" x2="1500" y2="448" stroke="rgba(242,237,228,0.12)"/>
+
+          <text x="820" y="496" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="18" font-weight="700">2. EXPONENTIAL → POLYNOMIAL  (Edit Distance = 6):</text>
+          <text x="848" y="542" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="22" letter-spacing="4">E X P O N E N - T I A L</text>
+          <text x="848" y="576" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="22" letter-spacing="4">- - P O L Y N O M I A L</text>
+
+          <line x1="820" y1="616" x2="1500" y2="616" stroke="rgba(242,237,228,0.12)"/>
+
+          <text x="820" y="662" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">3. CLRS §14.4 LCS DUALITY:</text>
+          <text x="820" y="702" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">• Forbid substitutions (only Ins + Del): EditDist = m + n − 2 · LCS!</text>
+          <text x="820" y="740" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">• Exact same 2D Grid DAG solves Spell Check, Diff, and DNA Alignment.</text>
+
+          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: DPV §6.3 (Edit Distance) · CLRS 4e §14.4 (LCS) · Kleinberg &amp; Tardos §6.6</text>
+        </svg>
+
+    - id: s2-hirschberg-space
+      contentType: html
+      name: "Hirschberg's Algorithm — Full Optimal Alignment in O(mn) Time & O(m+n) Space"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg17b" cx="76%" cy="16%" r="85%">
+              <stop offset="0%" stop-color="#192136"/>
+              <stop offset="65%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid17b" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg17b)"/>
+          <rect width="1600" height="900" fill="url(#grid17b)"/>
+
+          <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">SPACE OPTIMIZATION · HIRSCHBERG'S ALGORITHM (1975 · KT §6.7)</text>
+          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">Recovering the Full Alignment Path in Linear O(m + n) RAM!</text>
+          <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
+
+          <!-- Left: Bisected Grid Geometry -->
+          <text x="84" y="232" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">I. DIVIDE-AND-CONQUER ON THE EDIT GRAPH (MIDPOINT n/2)</text>
+
+          <!-- Outer m x n grid -->
+          <rect x="118" y="280" width="560" height="390" fill="rgba(18,24,37,0.7)" stroke="rgba(242,237,228,0.3)" stroke-width="2"/>
+          <!-- Active recursive quadrants -->
+          <rect x="118" y="280" width="280" height="170" fill="rgba(95,211,167,0.14)" stroke="#5fd3a7" stroke-width="2"/>
+          <rect x="398" y="450" width="280" height="220" fill="rgba(95,211,167,0.14)" stroke="#5fd3a7" stroke-width="2"/>
+          <!-- Pruned dead quadrants -->
+          <text x="258" y="568" text-anchor="middle" fill="#64748b" font-family="ui-monospace,monospace" font-size="16">PRUNED (NEVER VISITED!)</text>
+          <text x="538" y="370" text-anchor="middle" fill="#64748b" font-family="ui-monospace,monospace" font-size="16">PRUNED (NEVER VISITED!)</text>
+
+          <!-- Midpoint vertical divider n/2 -->
+          <line x1="398" y1="262" x2="398" y2="690" stroke="#e4b363" stroke-width="3" stroke-dasharray="7 5"/>
+          <text x="398" y="252" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17" font-weight="700">Midpoint col j = n/2</text>
+
+          <!-- Optimal path passing through (q*, n/2) -->
+          <path d="M 118 280 Q 250 385 398 450 T 678 670" fill="none" stroke="#e4b363" stroke-width="3.6"/>
+          <circle cx="118" cy="280" r="7" fill="#6eb5ff"/>
+          <circle cx="398" cy="450" r="10" fill="#e4b363" stroke="#f6f1e7" stroke-width="2.2"/>
+          <circle cx="678" cy="670" r="7" fill="#5fd3a7"/>
+
+          <text x="414" y="444" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17" font-weight="700">(q*, n/2)</text>
+          <text x="258" y="346" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700">Forward f(q) →</text>
+          <text x="538" y="596" text-anchor="middle" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">← Backward g(q)</text>
+
+          <text x="84" y="732" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="18">Total subproblem area = q(n/2) + (m−q)(n/2) = mn / 2  (EXACTLY HALF!)</text>
+
+          <line x1="766" y1="210" x2="766" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <!-- Right: Step-by-Step Analysis -->
+          <text x="820" y="232" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19" font-weight="700">II. WHY HIRSCHBERG TAKES ONLY 2× TIME FOR 100,000× LESS RAM</text>
+
+          <text x="820" y="288" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">1. Why 2-Row Rolling DP alone isn't enough:</text>
+          <text x="820" y="324" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">Keeping only 2 rows gives the NUMBER E(m,n) in O(n) RAM, but</text>
+          <text x="820" y="356" fill="#e87a6a" font-family="system-ui,sans-serif" font-size="20">erases earlier rows so you CANNOT backtrack the alignment path!</text>
+
+          <line x1="820" y1="394" x2="1500" y2="394" stroke="rgba(242,237,228,0.12)"/>
+
+          <text x="820" y="440" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">2. Hirschberg's Midpoint Trick (KT §6.7):</text>
+          <text x="820" y="478" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">• Run 2-row Forward DP on left half → get vector f(0..m) at col n/2.</text>
+          <text x="820" y="514" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">• Run 2-row Backward DP on right half → get vector g(0..m) at col n/2.</text>
+          <text x="820" y="554" fill="#e4b363" font-family="ui-monospace,monospace" font-size="20" font-weight="700">q* = argmin_q ( f(q) + g(q) )  ∈ optimal path!</text>
+
+          <line x1="820" y1="590" x2="1500" y2="590" stroke="rgba(242,237,228,0.12)"/>
+
+          <text x="820" y="636" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">3. Total Time via Lesson 3 Geometric Series:</text>
+          <text x="820" y="680" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="21">Work = mn (1 + 1/2 + 1/4 + 1/8 + …) = 2mn = O(mn)!</text>
+          <text x="820" y="726" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="20">• Aligning two 100,000-bp DNA strands: 40 GB RAM → 1.6 MB RAM!</text>
+
+          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: Kleinberg &amp; Tardos §6.7 (Theorem 6.13) · Daniel Hirschberg (1975) CACM 18(6)</text>
+        </svg>
+
+    - id: s3-lis-and-bioinformatics
+      contentType: html
+      name: "LIS O(n log n) Patience Tails, Git Diff (Myers) & Bioinformatics Engineering"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg17c" cx="50%" cy="12%" r="88%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="65%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid17c" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg17c)"/>
+          <rect width="1600" height="900" fill="url(#grid17c)"/>
+
+          <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">SENIOR SEQUENCE ENGINEERING · LIS, GIT DIFF &amp; GENOMICS</text>
+          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">Patience Sorting LIS, Myers Git Diff &amp; DNA Alignment at Scale</text>
+          <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
+
+          <text x="84" y="232" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">01 · LIS: O(n²) DP → O(n log n)</text>
+          <text x="84" y="274" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Standard DAG DP (DPV §6.2):</text>
+          <text x="102" y="310" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17">L[j] = 1 + max(L[i] : a[i]&lt;a[j])</text>
+          <text x="84" y="354" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Binary-Search Tails Upgrade:</text>
+          <text x="102" y="388" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">Keep tails[len] = smallest possible</text>
+          <text x="102" y="422" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">ending value of an increasing</text>
+          <text x="102" y="456" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">subsequence of length len!</text>
+          <text x="84" y="506" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="19">• tails[] is ALWAYS sorted →</text>
+          <text x="102" y="540" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="19">Binary Search each element in O(log n)!</text>
+
+          <line x1="542" y1="210" x2="542" y2="740" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <text x="582" y="232" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">02 · GIT DIFF — MYERS O(ND)</text>
+          <text x="582" y="274" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Full LCS on two 50,000-line files</text>
+          <text x="600" y="308" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">would take 2.5 billion cells!</text>
+          <text x="582" y="356" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Eugene Myers (1986) runs BFS over</text>
+          <text x="600" y="390" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">edit distance D, sliding greedily down</text>
+          <text x="600" y="424" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">zero-cost matching diagonals ("snakes").</text>
+          <text x="582" y="476" fill="#e4b363" font-family="system-ui,sans-serif" font-size="19">• When only D = 10 lines changed,</text>
+          <text x="600" y="510" fill="#e4b363" font-family="system-ui,sans-serif" font-size="19">git diff finishes in milliseconds!</text>
+          <text x="582" y="560" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="19">• Plus Hirschberg midpoint recursion!</text>
+
+          <line x1="1044" y1="210" x2="1044" y2="740" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <text x="1084" y="232" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">03 · BIOINFORMATICS &amp; SIMD</text>
+          <text x="1084" y="274" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Needleman–Wunsch (1970): global</text>
+          <text x="1102" y="308" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">DNA/protein alignment with gap penalties.</text>
+          <text x="1084" y="356" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Smith–Waterman (1981): local match</text>
+          <text x="1102" y="390" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">clamping negative scores to 0.</text>
+          <text x="1084" y="438" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Anti-diagonal wavefronts (i + j = c)</text>
+          <text x="1102" y="472" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">are 100% data-independent →</text>
+          <text x="1102" y="506" fill="#b89cf7" font-family="system-ui,sans-serif" font-size="19">vectorized across AVX-512 &amp; GPUs!</text>
+
+          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: DPV §6.2–6.3 · Myers (1986) Algorithmica · Needleman &amp; Wunsch (1970) · KT §6.6–6.7</text>
+        </svg>
+
+    - id: s4-recap
+      contentType: html
+      name: "Lesson 17 Recap & Canonical Book References"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg17d" cx="20%" cy="20%" r="80%">
+              <stop offset="0%" stop-color="#172033"/>
+              <stop offset="100%" stop-color="#0b0f17"/>
+            </radialGradient>
+            <pattern id="grid17d" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <style>
+            .title{font:700 42px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .h2{font:700 24px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f2ede4}
+            .body{font:500 19.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#c6cedb}
+            .tag{font:700 17px ui-monospace,monospace;letter-spacing:2px;fill:#5fd3a7}
+            .cite{font:600 16px ui-monospace,monospace;fill:#8c96a8}
+          </style>
+          <rect width="1600" height="900" fill="url(#bg17d)"/>
+          <rect width="1600" height="900" fill="url(#grid17d)"/>
+
+          <text x="90" y="76" class="tag">LESSON 17 RECAP · 2D SEQUENCE DP &amp; LINEAR SPACE</text>
+          <text x="90" y="136" class="title">Sequence DP နဲ့ Hirschberg အနှစ်ချုပ် ၄ ချက်</text>
+          <line x1="90" y1="162" x2="1510" y2="162" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <text x="90" y="232" class="h2" fill="#6eb5ff">၁။ Edit Distance = 2D Grid DAG Shortest Path</text>
+          <text x="90" y="270" class="body">Match (+0), Sub/Ins/Del (+1) ဖြင့် SNOWY→SUNNY (3) နှင့် EXPONENTIAL→POLYNOMIAL (6)</text>
+          <line x1="90" y1="302" x2="770" y2="302" stroke="rgba(242,237,228,0.1)"/>
+
+          <text x="90" y="358" class="h2" fill="#5fd3a7">၂။ 2-Row Rolling Space Optimization</text>
+          <text x="90" y="396" class="body">prev နှင့် curr ၂ တန်းသာ သိမ်း၍ RAM ကို O(mn) မှ O(n) သို့ (132 → 22 cells) လျှော့</text>
+          <line x1="90" y1="428" x2="770" y2="428" stroke="rgba(242,237,228,0.1)"/>
+
+          <text x="90" y="484" class="h2" fill="#e4b363">၃။ Hirschberg's O(m+n) Full Alignment (KT §6.7)</text>
+          <text x="90" y="522" class="body">Forward + Backward 2-row DP ဖြင့် Midpoint q* ရှာကာ 2mn = O(mn) time, O(m+n) RAM</text>
+          <line x1="90" y1="554" x2="770" y2="554" stroke="rgba(242,237,228,0.1)"/>
+
+          <text x="90" y="610" class="h2" fill="#b89cf7">၄။ LIS O(n log n), Git Diff &amp; Genomics</text>
+          <text x="90" y="648" class="body">Patience Tails binary search · Myers O(ND) git diff · Anti-diagonal GPU DNA alignment</text>
+
+          <line x1="825" y1="196" x2="825" y2="755" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <text x="870" y="232" class="tag" fill="#e4b363">CANONICAL BOOK REFERENCES</text>
+          <text x="870" y="294" class="h2">• Kleinberg &amp; Tardos — §6.6–6.7</text>
+          <text x="894" y="328" class="body">Sequence Alignment &amp; Hirschberg Linear Space</text>
+          <text x="870" y="394" class="h2">• DPV — §6.2–6.3 · CLRS §14.4</text>
+          <text x="894" y="428" class="body">LIS, Edit Distance &amp; LCS</text>
+          <text x="870" y="494" class="h2">• Hirschberg (1975) · Myers (1986)</text>
+          <text x="894" y="528" class="body">Linear-Space LCS &amp; Git Diff O(ND)</text>
+          <line x1="870" y1="588" x2="1485" y2="588" stroke="rgba(242,237,228,0.14)"/>
+          <text x="870" y="650" class="h2" fill="#5fd3a7">Next Lesson 18 → Knapsack Trap &amp; Interval DP</text>
+
+          <line x1="90" y1="802" x2="1510" y2="802" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
+          <text x="90" y="842" class="cite">Algorithm Analysis &amp; Design (Burmese) · Lesson 17 Complete — Edit PAIR_A and PAIR_B in algorithm.js to align DNA!</text>
+        </svg>
+
+  whiteboardAssets:
+    # Hirschberg Geometric Series Time Proof (strictly inside 250..1100, 150..650)
+    - {
+        id: hb-title,
+        kind: text,
+        x: 265,
+        y: 162,
+        width: 820,
+        height: 46,
+        text: "Hirschberg (1975): O(mn) Time & O(n) RAM",
+        fontSize: 36,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: hb-b1,
+        kind: rectangle,
+        x: 265,
+        y: 232,
+        width: 390,
+        height: 136,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: hb-b1t,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 250,
+        width: 390,
+        height: 36,
+        text: "Midpoint Split n/2",
+        fontSize: 28,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: hb-b1f,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 300,
+        width: 390,
+        height: 36,
+        text: "Area: q(n/2)+(m-q)(n/2)",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: hb-arr,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 660,
+        y: 284,
+        width: 42,
+        height: 32,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: hb-b2,
+        kind: rectangle,
+        x: 708,
+        y: 232,
+        width: 380,
+        height: 136,
+        rounded: true,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: hb-b2t,
+        kind: text,
+        align: center,
+        x: 708,
+        y: 250,
+        width: 380,
+        height: 36,
+        text: "Exact Half Each Level",
+        fontSize: 28,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: hb-b2f,
+        kind: text,
+        align: center,
+        x: 708,
+        y: 300,
+        width: 380,
+        height: 36,
+        text: "Sub-area = mn / 2!",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: hb-bot,
+        kind: rectangle,
+        x: 265,
+        y: 406,
+        width: 823,
+        height: 166,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: hb-bot1,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 430,
+        width: 823,
+        height: 38,
+        text: "Total = mn (1 + 1/2 + 1/4 + ...) = 2mn = O(mn)!",
+        fontSize: 28,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: hb-bot2,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 494,
+        width: 823,
+        height: 38,
+        text: "Only 2 rolling rows alive => O(m + n) Space! QED",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: hb-chk,
+        kind: freedraw,
+        stroke: check,
+        x: 1034,
+        y: 428,
+        width: 42,
+        height: 42,
+        strokeColor: "#2f9e44",
+      }
+
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 9617
+
+runtime:
+  kind: webcontainer
+  adapterVersion: 1
+  defaultMode: live
+  initCommand: pnpm install
+  runCommand: pnpm dev
+  expectedPort: 5173
+  environment: {}
+
+scenes:
+  - id: edit-distance-grid-dag
+    chapter: "Edit Distance — 2D Grid Shortest-Path DAG နဲ့ LCS Duality"
+    narration: >-
+      [[mark:s1-start]] မင်္ဂလာပါ ခင်ဗျာ။ Algorithm Analysis and Design Module 5 ရဲ့
+      သင်ခန်းစာ ၁၇ — Sequence Dynamic Programming၊ Edit Distance နဲ့ Hirschberg Linear-Space
+      နည်းပညာကနေ ကြိုဆိုပါတယ်။
+      [[mark:s1-books]] ဒီသင်ခန်းစာကို Kleinberg နဲ့ Tardos အခန်း ၆ ဒသမ ၆ နဲ့ ၆ ဒသမ ၇၊
+      DPV အခန်း ၆ ဒသမ ၂ နဲ့ ၆ ဒသမ ၃၊ CLRS အခန်း ၁၄ ဒသမ ၄ နဲ့ ၁၉၇၅ Daniel Hirschberg ရဲ့
+      သုတေသနတို့အပေါ် အခြေခံထားပါတယ်။
+      [[mark:s1-cell]] ဘယ်ဘက်က 2D Grid DAG ကို ကြည့်ပါ။ စာလုံး A ကို B ဖြစ်အောင် ပြောင်းတဲ့
+      Levenshtein Edit Distance ဟာ ဇယားကွက်ထဲမှာ ဘယ်အပေါ်ထောင့်ကနေ ညာအောက်ထောင့်အထိ
+      အတိုဆုံးလမ်း ရှာတာနဲ့ အတူတူပါပဲ။ ထောင့်ဖြတ်လာရင် Match သုည သို့မဟုတ် Substitute တစ်၊
+      အပေါ်ကဆင်းရင် Delete တစ်၊ ဘယ်ကလာရင် Insert တစ် — အဲဒီသုံးခုထဲက အငယ်ဆုံးကို ယူလိုက်ရုံပါပဲ။
+      [[mark:s1-ex]] ညာဘက်မှာတော့ DPV စာအုပ်ထဲက ကျော်ကြားတဲ့ ဥပမာနှစ်ခုကို ကြည့်ပါ။ SNOWY ကနေ
+      SUNNY ကို ပြောင်းရင် Edit Distance ၃ ဖြစ်ပြီး၊ EXPONENTIAL ကနေ POLYNOMIAL ကို ပြောင်းရင်
+      Distance ၆ ဖြစ်ပါတယ်။ Substitute မသုံးဘဲ Insert နဲ့ Delete ပဲ သုံးရင် CLRS Section 14.4 က
+      Longest Common Subsequence နဲ့ တိုက်ရိုက် ညီမျှသွားပါတယ်။
+    sources:
+      - {
+          title: "Dasgupta, Papadimitriou & Vazirani (DPV) — §6.3 (Edit Distance)",
+          url: "https://people.eecs.berkeley.edu/~vazirani/algorithms.html",
+        }
+      - {
+          title: "CLRS 4th ed. — §14.4 (Longest Common Subsequence)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - {
+          id: show-s1,
+          type: slide.show,
+          at: { mark: s1-start, offsetMs: -400 },
+          slideId: s1-grid-dag,
+        }
+      - id: start-runtime
+        type: runtime.start
+        at: { mark: s1-books }
+        timeoutMs: 45000
+        retry: { maxAttempts: 2, delayMs: 500 }
+      - { id: pt-s1-c, type: slide.point, at: { mark: s1-cell }, target: { x: 0.25, y: 0.50 } }
+      - { id: pt-s1-e, type: slide.point, at: { mark: s1-ex }, target: { x: 0.74, y: 0.48 } }
+
+  - id: hirschberg-linear-space-proof
+    chapter: "Math from Scratch: Hirschberg's O(m+n) Space Divide-and-Conquer Proof"
+    narration: >-
+      [[mark:s2-open]] Edit Distance ဇယားတစ်ခုလုံး သိမ်းရင် RAM က O of m times n ကုန်ပါတယ်။
+      DNA စာတန်း ၁၀၀,၀၀၀ စီ ယှဉ်ရင် 40 GB RAM လိုပြီး ကွန်ပျူတာ ပျက်ကျသွားမှာပါ။
+      [[mark:s2-mid]] 2-Row Rolling DP နဲ့ နောက်ဆုံး ၂ တန်းပဲ သိမ်းရင် Distance ဂဏန်းကို O of n RAM နဲ့
+      ရပေမဲ့ အစောပိုင်းတန်းတွေ ဖျက်လိုက်လို့ Alignment path ကို Backtrack ပြန်လုပ်လို့ မရတော့ပါဘူး။
+      ၁၉၇၅ ခုနှစ်မှာ Daniel Hirschberg က ဒီပြဿနာကို Divide and Conquer နဲ့ ဖြေရှင်းခဲ့ပါတယ်။
+      အလယ်ကော်လံ n over 2 မှာ ဘယ်ခြမ်းကို Forward 2-row DP၊ ညာခြမ်းကို Backward 2-row DP တွက်ပြီး
+      ပေါင်းလဒ် f of q plus g of q အငယ်ဆုံး ဖြစ်တဲ့ ဖြတ်မှတ် q star ကို ရှာလိုက်ပါတယ်။
+      [[mark:s2-quad]] အဲဒီဖြတ်မှတ်ကို တွေ့တာနဲ့ ဘယ်အောက်နဲ့ ညာအပေါ် ထောင့်ကြီးနှစ်ခုကို
+      လုံးဝ စွန့်ပစ်လိုက်ပြီး ဘယ်အပေါ်နဲ့ ညာအောက် Quadrant နှစ်ခုတည်းကိုပဲ Recursive ဆက်ခွဲသွားတာပါ။
+      [[mark:wb-open]] ဒီလို Recursive ခွဲဝင်ရင် အချိန် နှေးမသွားဘူးလားဆိုတာ Whiteboard မှာ
+      Geometric Series နဲ့ သက်သေပြကြမယ်။
+      [[mark:wb-s1]] အပေါ်ဘယ် Quadrant ရဲ့ ဧရိယာက q times n over 2၊ အောက်ညာ Quadrant ရဲ့ ဧရိယာက
+      m minus q times n over 2 ဖြစ်ပါတယ်။
+      [[mark:wb-s2]] အဲဒီနှစ်ခု ပေါင်းလိုက်တဲ့အခါ q ချင်း ကျေသွားပြီး mn over 2 — မူလဇယားရဲ့
+      တစ်ဝက်အတိအကျပဲ ကျန်ပါတယ်။
+      [[mark:wb-bot]] သင်ခန်းစာ ၃ က Geometric Series အတိုင်း mn times 1 plus 1 over 2 plus 1 over 4
+      ပေါင်းလဒ်ဟာ 2 times mn — O of mn အချိန်တည်းနဲ့ RAM ကို O of m plus n အထိ ချုံ့ပေးနိုင်ကြောင်း
+      Q.E.D. သက်သေပြပြီး ဖြစ်သွားပါပြီ။
+      [[mark:open-lab]] ကဲ၊ ညာဘက် Live Interactive Lab ကို ဖွင့်ပြီး SNOWY ကနေ SUNNY 2D Grid ကို
+      ကိုယ်တိုင် ဖြည့်ကာ Backtrack ဆွဲကြည့်ပြီး algorithm.js ထဲမှာ 2-Row Rolling DP ကို တိုက်ရိုက်
+      ရေးထည့်ကာ RAM ၆ ဆ လျော့ကျသွားပုံကို စမ်းသပ်ကြည့်ကြရအောင်ပါ။
+    sources:
+      - {
+          title: "Kleinberg & Tardos — Algorithm Design, §6.7 (Theorem 6.13 Linear-Space Alignment)",
+          url: "https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259",
+        }
+      - {
+          title: "Daniel S. Hirschberg (1975) — CACM 18(6): A Linear Space Algorithm for Computing Maximal Common Subsequences",
+          url: "https://dl.acm.org/doi/10.1145/360825.360861",
+        }
+    actions:
+      - { id: show-s2, type: slide.show, at: { mark: s2-open }, slideId: s2-hirschberg-space }
+      - { id: pt-s2-m, type: slide.point, at: { mark: s2-mid }, target: { x: 0.28, y: 0.50 } }
+      - { id: pt-s2-q, type: slide.point, at: { mark: s2-quad }, target: { x: 0.72, y: 0.56 } }
+      - { id: close-s2, type: slide.close, at: { mark: wb-open } }
+      - {
+          id: wb-open,
+          type: whiteboard.apply,
+          at: { mark: wb-open },
+          open: true,
+          upsertIds: [hb-title],
+          drawMs: 700,
+        }
+      - {
+          id: wb-s1,
+          type: whiteboard.apply,
+          at: { mark: wb-s1 },
+          upsertIds: [hb-b1, hb-b1t, hb-b1f],
+          drawMs: 1100,
+        }
+      - {
+          id: wb-s2,
+          type: whiteboard.apply,
+          at: { mark: wb-s2 },
+          upsertIds: [hb-arr, hb-b2, hb-b2t, hb-b2f],
+          drawMs: 1300,
+        }
+      - {
+          id: wb-bot,
+          type: whiteboard.apply,
+          at: { mark: wb-bot },
+          upsertIds: [hb-bot, hb-bot1, hb-bot2, hb-chk],
+          drawMs: 1300,
+        }
+      - { id: wb-close, type: whiteboard.apply, at: { mark: open-lab }, open: false }
+      - id: wait-ready
+        type: runtime.waitForReady
+        at: { mark: open-lab }
+        timeoutMs: 30000
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: open-preview
+        type: preview.open
+        at: { afterAction: wait-ready }
+        timeoutMs: 10000
+        mode: docked
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: expect-lab-title
+        type: expect.preview
+        at: { afterAction: open-preview }
+        timeoutMs: 5000
+        target: { by: testId, value: lab-title }
+        textContains: "Edit Distance Grid"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: collapse-dock
+        type: runtime.collapseDock
+        at: { afterAction: expect-lab-title }
+
+  - id: live-edit-grid-and-rolling-code
+    chapter: "လက်တွေ့ Lab — SNOWY→SUNNY Backtrack နဲ့ 2-Row Rolling Space ကုဒ်"
+    narration: >-
+      [[mark:l1-open]] ညာဘက် Live Lab အပေါ်ပိုင်း 6 by 6 Grid မှာ SNOWY နဲ့ SUNNY ရဲ့
+      Base row နဲ့ Base column တွေ အဆင်သင့် ဖြည့်ထားတာ တွေ့ရပါမယ်။
+      [[mark:l1-fill]] Fill Grid ခလုတ်ကို နှိပ်လိုက်မယ် — DAG အကွက် ၃၆ ခုလုံး ပြည့်သွားပြီး
+      ညာအောက်ထောင့် dp 5 comma 5 မှာ အဖြေ ၃ ထွက်လာပါပြီ။
+      [[mark:l1-trace]] Backtrack ခလုတ်ကို နှိပ်လိုက်မယ်။ ရွှေရောင်လမ်းကြောင်းက 0 comma 0 ကနေ
+      5 comma 5 အထိ အတိုဆုံး Alignment — S-NOWY နဲ့ SUNN-Y ကို တိုက်ရိုက် ဆွဲပြသွားပါပြီ။
+      [[mark:l1-d1]] အောက်ဘက်က EXPONENTIAL နဲ့ POLYNOMIAL မှာ Align Strings နှိပ်ကြည့်မယ်။
+      Full 2D မှာ cells ၁၃၂ ခု သုံးပြီး dist ၆ ရနေပါတယ်။
+      [[mark:l1-sel]] အခု ဘယ်ဘက် algorithm.js ထဲက editDistanceRolling ဖန်ရှင်ကို ကြည့်ပါ။
+      [[mark:l1-type]] အတန်းဟောင်း prev နဲ့ အတန်းသစ် curr ၂ တန်းတည်းပဲ လှည့်သုံးတဲ့
+      Linear-Space Rolling DP ကို အခုပဲ တိုက်ရိုက် ထည့်ရေးလိုက်မယ်။
+      [[mark:l1-d2]] ကဲ၊ Align Strings ပြန်နှိပ်ကြည့်မယ်။ [[mark:l1-res]] ကြည့်လိုက်ပါ။
+      2-Row Rolling DP ဟာ တူညီတဲ့ အဖြေ dist ၆ ကို ၁၃၂ cells အစား ၂၂ cells တည်းနဲ့ —
+      RAM ၆ ဆ သက်သာစွာ တွက်ပေးနိုင်ကြောင်း တိုက်ရိုက် အတည်ပြုလိုက်ပါပြီ။
+    sources:
+      - {
+          title: "DPV §6.3 (Edit Distance) · Kleinberg & Tardos §6.7 (2-Row Linear Space)",
+          url: "https://people.eecs.berkeley.edu/~vazirani/algorithms.html",
+        }
+    actions:
+      - { id: open-algo, type: workspace.openFile, at: { mark: l1-open }, path: algorithm.js }
+      - {
+          id: pt-grid,
+          type: preview.point,
+          at: { mark: l1-open },
+          target: { by: testId, value: grid-panel },
+        }
+      - id: click-fill
+        type: preview.click
+        at: { mark: l1-fill }
+        timeoutMs: 5000
+        target: { by: testId, value: fill-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-fill
+        type: expect.preview
+        at: { afterAction: click-fill }
+        timeoutMs: 5000
+        target: { by: testId, value: grid-meta }
+        textContains: "FILLED · DIST = 3"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-trace
+        type: preview.click
+        at: { mark: l1-trace }
+        timeoutMs: 5000
+        target: { by: testId, value: trace-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-trace
+        type: expect.preview
+        at: { afterAction: click-trace }
+        timeoutMs: 5000
+        target: { by: testId, value: grid-meta }
+        textContains: "ALIGNED · DIST = 3"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-ed1
+        type: preview.click
+        at: { mark: l1-d1 }
+        timeoutMs: 5000
+        target: { by: testId, value: run-ed-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-132
+        type: expect.preview
+        at: { afterAction: click-ed1 }
+        timeoutMs: 5000
+        target: { by: testId, value: ed-full }
+        textContains: "132 cells"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: sel-roll
+        type: editor.select
+        at: { mark: l1-sel }
+        target:
+          file: algorithm.js
+          text: "export function editDistanceRolling(a = PAIR_A, b = PAIR_B) {"
+          occurrence: 1
+      - id: type-roll
+        type: editor.type
+        at: { mark: l1-type }
+        cadence: block
+        target:
+          file: algorithm.js
+          after: "export function editDistanceRolling(a = PAIR_A, b = PAIR_B) {\n"
+          occurrence: 1
+        text: |
+          const n = b.length;
+          let prev = Array.from({ length: n + 1 }, (_, j) => j);
+          let curr = new Array(n + 1).fill(0);
+          for (let i = 1; i <= a.length; i += 1) {
+            curr[0] = i;
+            for (let j = 1; j <= n; j += 1) {
+              const sub = prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1);
+              curr[j] = Math.min(sub, prev[j] + 1, curr[j - 1] + 1);
+            }
+            [prev, curr] = [curr, prev];
+          }
+          return { distance: prev[n], cellsUsed: 2 * (n + 1) };
+      - id: expect-reload
+        type: expect.preview
+        at: { afterAction: type-roll }
+        timeoutMs: 8000
+        target: { by: testId, value: lab-title }
+        textContains: "Edit Distance Grid"
+        retry: { maxAttempts: 3, delayMs: 500 }
+      - id: click-ed2
+        type: preview.click
+        at: { mark: l1-d2 }
+        timeoutMs: 5000
+        target: { by: testId, value: run-ed-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-22
+        type: expect.preview
+        at: { afterAction: click-ed2 }
+        timeoutMs: 5000
+        target: { by: testId, value: ed-rolling }
+        textContains: "22 cells"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - {
+          id: pt-space,
+          type: preview.point,
+          at: { mark: l1-res },
+          target: { by: testId, value: space-panel },
+        }
+
+  - id: senior-sequence-engineering
+    chapter: "Senior Engineering — LIS O(n log n)၊ Git Diff (Myers) နဲ့ DNA Alignment"
+    narration: >-
+      [[mark:s3-open]] Sequence DP ဟာ Software Engineering နဲ့ Bioinformatics မှာ နေ့စဉ်
+      အသက်ဝင်နေပုံ သုံးချက်ကို ကြည့်ကြမယ်။
+      [[mark:s3-lis]] ပထမ — Longest Increasing Subsequence ပါ။ ရိုးရိုး DAG DP က O of n squared
+      ဖြစ်ပေမဲ့ အရှည် len ရှိ အငယ်ဆုံး အဆုံးသတ်ဂဏန်းတွေကို tails array ထဲ သိမ်းထားရင် အမြဲ
+      sorted ဖြစ်နေလို့ Binary Search နဲ့ O of n log n အထိ မြှင့်နိုင်ပါတယ်။
+      [[mark:s3-git]] ဒုတိယ — Git Diff ပါ။ စာကြောင်း ၅၀,၀၀၀ စီ ရှိတဲ့ ဖိုင်နှစ်ခုကို Full LCS
+      တွက်ရင် အကွက် ၂ ဒသမ ၅ ဘီလီယံ ကုန်မှာပါ။ Eugene Myers ရဲ့ ၁၉၈၆ Algorithm က edit distance D
+      အလိုက် BFS ဆင်းပြီး တူတဲ့ ထောင့်ဖြတ်လမ်းကြောင်းတွေကို ခုန်ဆင်းသွားလို့ ပြောင်းလဲချက်
+      နည်းတဲ့အခါ မီလီစက္ကန့်ပိုင်းနဲ့ ပြီးသွားပါတယ်။
+      [[mark:s3-bio]] တတိယ — Bioinformatics မှာ Needleman-Wunsch နဲ့ Smith-Waterman ကို
+      anti-diagonal wavefront အလိုက် data dependency မရှိတာမို့ AVX-512 SIMD နဲ့ GPU တွေပေါ်မှာ
+      ပြိုင်တူ တွက်ချက်ကြပါတယ်။
+    sources:
+      - {
+          title: "Eugene W. Myers (1986) — Algorithmica 1(2): An O(ND) Difference Algorithm (Git Diff)",
+          url: "https://link.springer.com/article/10.1007/BF01840446",
+        }
+    actions:
+      - { id: show-s3, type: slide.show, at: { mark: s3-open }, slideId: s3-lis-and-bioinformatics }
+      - { id: pt-s3-1, type: slide.point, at: { mark: s3-lis }, target: { x: 0.19, y: 0.44 } }
+      - { id: pt-s3-2, type: slide.point, at: { mark: s3-git }, target: { x: 0.50, y: 0.44 } }
+      - { id: pt-s3-3, type: slide.point, at: { mark: s3-bio }, target: { x: 0.81, y: 0.44 } }
+
+  - id: recap-and-handover
+    chapter: "အနှစ်ချုပ်နဲ့ ကိုယ်တိုင် စမ်းသပ်ရမယ့် လေ့ကျင့်ခန်း"
+    narration: >-
+      [[mark:s4-open]] သင်ခန်းစာ ၁၇ ရဲ့ အနှစ်ချုပ် ၄ ချက်ကို ပြန်စုစည်းကြည့်မယ်။
+      [[mark:s4-12]] ပထမ — Edit Distance ဟာ 2D Grid DAG ပေါ်က အတိုဆုံးလမ်း ဖြစ်ပြီး SNOWY မှ SUNNY ၃၊
+      EXPONENTIAL မှ POLYNOMIAL ၆ ရရှိခဲ့ပါတယ်။ ဒုတိယ — 2-Row Rolling DP က RAM ကို O of mn မှ O of n
+      သို့ ၆ ဆ လျှော့ချပေးခဲ့ပါတယ်။
+      [[mark:s4-34]] တတိယ — Hirschberg Divide and Conquer ဟာ Forward plus Backward 2-row DP နဲ့
+      O of mn အချိန်အတွင်း Alignment path အပြည့်ကို Linear RAM နဲ့ ပြန်ထုတ်ပေးနိုင်ပါတယ်။
+      စတုတ္ထ — LIS O of n log n၊ Myers Git Diff နဲ့ GPU DNA alignment တွေဟာ ဒီအခြေခံပေါ်က
+      တည်ဆောက်ထားတာပါ။
+      [[mark:s4-try]] အခု Pause လုပ်ပြီး algorithm.js ထိပ်က PAIR_A နဲ့ PAIR_B ကို DNA စာတန်း
+      အရှည်ကြီးတွေ ပြောင်းကာ Align Strings နှိပ်ပြီး RAM ကွာခြားချက်ကို ကိုယ်တိုင် စမ်းကြည့်ပါ။
+      [[mark:s4-next]] နောက်သင်ခန်းစာ ၁၈ မှာ Knapsack ရဲ့ Pseudo-Polynomial ထောင်ချောက်နဲ့
+      Matrix-Chain Diagonal Interval DP ကို ဆက်လက် လေ့လာကြမယ် ခင်ဗျာ။
+    sources:
+      - {
+          title: "Kleinberg & Tardos §6.6–6.7 · DPV §6.2–6.3 · CLRS §14.4 · Hirschberg (1975)",
+          url: "https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259",
+        }
+    actions:
+      - { id: show-s4, type: slide.show, at: { mark: s4-open }, slideId: s4-recap }
+      - { id: pt-s4-12, type: slide.point, at: { mark: s4-12 }, target: { x: 0.27, y: 0.40 } }
+      - { id: pt-s4-34, type: slide.point, at: { mark: s4-34 }, target: { x: 0.27, y: 0.68 } }
+      - { id: close-s4, type: slide.close, at: { mark: s4-try } }
+      - id: sel-try
+        type: editor.select
+        at: { mark: s4-try }
+        target:
+          file: algorithm.js
+          text: 'export const PAIR_A = "EXPONENTIAL";'
+          occurrence: 1
+      - id: expect-file-ed
+        type: expect.file
+        at: { afterAction: sel-try }
+        path: algorithm.js
+        contains: "[prev, curr] = [curr, prev];"
+
+checks:
+  - { type: timing.p95Ms, max: 300 }

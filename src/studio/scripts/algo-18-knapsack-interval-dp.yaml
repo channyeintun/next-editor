@@ -1,0 +1,1172 @@
+# Algorithm Analysis & Design (Burmese) — Lesson 18:
+# Knapsack (Pseudo-Polynomial Trap & Reverse-Loop 1D DP) & Interval DP (Matrix-Chain Multiplication & RNA Folding)
+#
+# Primary Book Sources:
+#   - Cormen, Leiserson, Rivest & Stein (CLRS 4e), §14.2 (Matrix-Chain Multiplication) & §15.2 (0/1 vs Fractional Knapsack)
+#   - Jon Kleinberg & Éva Tardos, Algorithm Design (2005), §6.4 (Subset Sums & Knapsacks — Pseudo-Polynomial Time) & §6.5 (RNA Secondary Structure)
+#   - Sanjoy Dasgupta, Christos Papadimitriou & Umesh Vazirani (DPV), Algorithms (2008), §6.4 (Knapsack) & §6.5 (Chain Matrix Multiplication)
+#
+# Validate with:
+#   bun scripts/studio-director.ts src/studio/scripts/algo-18-knapsack-interval-dp.yaml
+#   bun scripts/studio-compile-check.ts src/studio/scripts/algo-18-knapsack-interval-dp.yaml
+#   bun scripts/studio-verify-lesson.ts src/studio/scripts/algo-18-knapsack-interval-dp.yaml
+schemaVersion: 1
+
+lesson:
+  slug: algo-18-knapsack-interval-dp
+  title: "Algorithm Design 18: Knapsack (Pseudo-Polynomial Trap) နဲ့ Interval DP (Matrix Chain & RNA)"
+  locale: my-MM
+  workspace:
+    lessonType: javascript
+    name: Algorithm Design 18 — Knapsack & Interval DP
+    entryFilePath: algorithm.js
+    files:
+      package.json: |
+        {
+          "name": "algo-18-knapsack-interval-dp",
+          "private": true,
+          "version": "1.0.0",
+          "type": "module",
+          "scripts": {
+            "dev": "vite --host 0.0.0.0 --port 5173 --strictPort"
+          },
+          "devDependencies": {
+            "vite": "5.4.21"
+          }
+        }
+      index.html: |
+        <!doctype html>
+        <html lang="my">
+          <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>Lesson 18: Interval DP Matrix Chain & 0/1 Knapsack Lab</title>
+            <link rel="stylesheet" href="/style.css" />
+          </head>
+          <body>
+            <main class="canvas-shell">
+              <header class="masthead">
+                <span class="kicker">CLRS §14.2 &amp; §15.2 · Kleinberg &amp; Tardos §6.4–6.5 · DPV §6.4–6.5</span>
+                <h1 data-testid="lab-title">Diagonal Interval DP &amp; 0/1 Knapsack Lab</h1>
+              </header>
+
+              <section class="plate" data-testid="chain-panel">
+                <div class="plate-bar">
+                  <span class="plate-title">1. Matrix-Chain Diagonal Fill (10×30×5×60×10)</span>
+                  <span class="pill-tag" data-testid="chain-meta">LEN 1 · BASE</span>
+                </div>
+                <svg class="chain-svg" viewBox="0 0 380 180" data-testid="chain-svg"></svg>
+                <div class="toolbar">
+                  <span class="readout" data-testid="chain-status">Fill by chain length L = 2 → 3 → 4</span>
+                  <div class="actions">
+                    <button type="button" class="act primary" data-testid="diag-btn">Next Diagonal</button>
+                    <button type="button" class="act quiet" data-testid="reset-btn">Reset</button>
+                  </div>
+                </div>
+              </section>
+
+              <section class="plate" data-testid="knap-panel">
+                <div class="plate-bar">
+                  <span class="plate-title">2. CLRS §15.2 Knapsack Trap (W = 50)</span>
+                  <button type="button" class="act primary" data-testid="run-knap-btn">Pack Knapsack</button>
+                </div>
+                <svg class="knap-svg" viewBox="0 0 380 104" data-testid="knap-svg"></svg>
+                <div class="duel-stats">
+                  <span>0/1 Greedy: <strong class="coral" data-testid="knap-gr">—</strong></span>
+                  <span>0/1 DP: <strong class="sage" data-testid="knap-dp">—</strong></span>
+                  <span>Frac: <strong class="lav" data-testid="knap-fr">—</strong></span>
+                </div>
+                <p class="caption" data-testid="knap-note">Implement reverse-loop knapsack01DP() in algorithm.js to beat $160 Greedy.</p>
+              </section>
+            </main>
+            <script type="module" src="/main.js"></script>
+          </body>
+        </html>
+      style.css: |
+        * { box-sizing: border-box; }
+        body {
+          margin: 0;
+          background: radial-gradient(circle at 18% 0%, #172033 0%, #0b0f17 68%);
+          color: #f2ede4;
+          font-family: "Noto Sans Myanmar", system-ui, -apple-system, sans-serif;
+          line-height: 1.4;
+        }
+        .canvas-shell {
+          max-width: 500px;
+          margin: 0 auto;
+          padding: 12px 14px 16px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+        .kicker {
+          display: block;
+          font-size: 10px;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          color: #e4b363;
+          font-weight: 700;
+        }
+        h1 { margin: 2px 0 0; font-size: 16.5px; color: #f6f1e7; }
+        .plate {
+          background: rgba(18, 24, 37, 0.88);
+          border: 1px solid rgba(242, 237, 228, 0.11);
+          border-radius: 14px;
+          padding: 10px 12px;
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+        }
+        .plate-bar {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 8px;
+        }
+        .plate-title {
+          font-size: 11.5px;
+          font-weight: 700;
+          color: #cbd5e1;
+          letter-spacing: 0.02em;
+        }
+        .pill-tag {
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 10px;
+          font-weight: 700;
+          color: #e4b363;
+          background: rgba(228, 179, 99, 0.12);
+          border: 1px solid rgba(228, 179, 99, 0.32);
+          padding: 2px 8px;
+          border-radius: 999px;
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+        .chain-svg, .knap-svg {
+          width: 100%;
+          display: block;
+          background: #0d1320;
+          border: 1px solid rgba(242, 237, 228, 0.08);
+          border-radius: 10px;
+        }
+        .toolbar {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 6px;
+        }
+        .readout {
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 10px;
+          color: #94a3b8;
+        }
+        .actions { display: flex; gap: 6px; flex-shrink: 0; }
+        .act {
+          border-radius: 8px;
+          font-size: 10.5px;
+          font-weight: 700;
+          padding: 5px 9px;
+          cursor: pointer;
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+        .act.primary {
+          background: #e4b363;
+          color: #0b0f17;
+          border: 1px solid #f0c980;
+        }
+        .act.quiet {
+          background: transparent;
+          color: #cbd5e1;
+          border: 1px solid rgba(242, 237, 228, 0.22);
+        }
+        .duel-stats {
+          display: flex;
+          justify-content: space-between;
+          gap: 6px;
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 9.8px;
+          color: #94a3b8;
+          white-space: nowrap;
+        }
+        .coral { color: #e87a6a; }
+        .sage { color: #5fd3a7; }
+        .lav { color: #b89cf7; }
+        .caption { margin: 0; font-size: 11px; color: #94a3b8; }
+      algorithm.js: |
+        // Lesson 18: Knapsack & Diagonal Interval DP (CLRS §14.2 & §15.2 · KT §6.4–6.5)
+        export const MATRIX_DIMS = [10, 30, 5, 60, 10];
+        export const KNAPSACK_W = 50;
+        export const KNAPSACK_ITEMS = [
+          { name: "Gold", w: 10, v: 60 },   // $6.0 / kg
+          { name: "Silver", w: 20, v: 100 }, // $5.0 / kg
+          { name: "Bronze", w: 30, v: 120 }, // $4.0 / kg
+        ];
+
+        // Full Matrix-Chain Multiplication DP table m[i][j] (CLRS §14.2)
+        export function solveMatrixChain(p = MATRIX_DIMS) {
+          const n = p.length - 1;
+          const m = Array.from({ length: n }, () => new Array(n).fill(0));
+          for (let len = 2; len <= n; len += 1) {
+            for (let i = 0; i <= n - len; i += 1) {
+              const j = i + len - 1;
+              m[i][j] = Infinity;
+              for (let k = i; k < j; k += 1) {
+                const cost = m[i][k] + m[k + 1][j] + p[i] * p[k + 1] * p[j + 1];
+                if (cost < m[i][j]) m[i][j] = cost;
+              }
+            }
+          }
+          const naiveLR = p[0] * p[1] * p[2] + p[0] * p[2] * p[3] + p[0] * p[3] * p[4];
+          return { table: m, optimal: m[0][n - 1], naiveLR };
+        }
+
+        // Value/Weight Greedy fails on 0/1 Knapsack (picks Gold+Silver = $160, wastes 20kg!)
+        export function knapsack01Greedy(items = KNAPSACK_ITEMS, W = KNAPSACK_W) {
+          const sorted = [...items].sort((a, b) => b.v / b.w - a.v / a.w);
+          let weight = 0;
+          let value = 0;
+          for (const it of sorted) {
+            if (weight + it.w <= W) {
+              weight += it.w;
+              value += it.v;
+            }
+          }
+          return value;
+        }
+
+        // Fractional Knapsack upper bound (allows cutting Bronze -> $240)
+        export function knapsackFractional(items = KNAPSACK_ITEMS, W = KNAPSACK_W) {
+          const sorted = [...items].sort((a, b) => b.v / b.w - a.v / a.w);
+          let rem = W;
+          let value = 0;
+          for (const it of sorted) {
+            const take = Math.min(rem, it.w);
+            value += (take / it.w) * it.v;
+            rem -= take;
+          }
+          return value;
+        }
+
+        // 0/1 Knapsack 1D Reverse-Loop DP — O(nW) time, O(W) space (upgrade live!)
+        export function knapsack01DP(items = KNAPSACK_ITEMS, W = KNAPSACK_W) {
+          return knapsack01Greedy(items, W);
+        }
+      main.js: |
+        import {
+          MATRIX_DIMS,
+          KNAPSACK_W,
+          KNAPSACK_ITEMS,
+          solveMatrixChain,
+          knapsack01Greedy,
+          knapsackFractional,
+          knapsack01DP,
+        } from "./algorithm.js";
+
+        const chainSvg = document.querySelector('[data-testid="chain-svg"]');
+        const chainMeta = document.querySelector('[data-testid="chain-meta"]');
+        const chainStatus = document.querySelector('[data-testid="chain-status"]');
+        const diagBtn = document.querySelector('[data-testid="diag-btn"]');
+        const resetBtn = document.querySelector('[data-testid="reset-btn"]');
+
+        const knapSvg = document.querySelector('[data-testid="knap-svg"]');
+        const knapGr = document.querySelector('[data-testid="knap-gr"]');
+        const knapDp = document.querySelector('[data-testid="knap-dp"]');
+        const knapFr = document.querySelector('[data-testid="knap-fr"]');
+        const knapNote = document.querySelector('[data-testid="knap-note"]');
+        const runKnapBtn = document.querySelector('[data-testid="run-knap-btn"]');
+
+        const solved = solveMatrixChain(MATRIX_DIMS);
+        let curLen = 1; // 1 = diagonal base only, 2, 3, 4 = top-right corner OPT
+
+        function renderChain() {
+          const n = 4;
+          const cellW = 52;
+          const cellH = 30;
+          const x0 = 46;
+          const y0 = 42;
+
+          let svg = '<defs><pattern id="cg18" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(242,237,228,0.04)" stroke-width="0.7"/></pattern></defs>';
+          svg += '<rect width="380" height="180" fill="url(#cg18)"/>';
+
+          const hdr =
+            curLen === 4
+              ? "OPTIMAL m[1,4] = 5,000 MULTS · (NAIVE L→R = 10,500!)"
+              : `DIAGONAL FILL ORDER · CURRENT SUBCHAIN LENGTH L = ${curLen}`;
+          svg += `<text x="14" y="16" fill="${curLen === 4 ? "#5fd3a7" : "#e4b363"}" font-family="ui-monospace,monospace" font-size="9" font-weight="700">${hdr}</text>`;
+
+          // Headers A1..A4
+          for (let j = 0; j < n; j += 1) {
+            svg += `<text x="${x0 + j * cellW + cellW / 2}" y="${y0 - 7}" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="10" font-weight="700">A${j + 1}</text>`;
+            svg += `<text x="${x0 - 12}" y="${y0 + j * cellH + 19}" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="10" font-weight="700">A${j + 1}</text>`;
+          }
+
+          for (let i = 0; i < n; i += 1) {
+            for (let j = 0; j < n; j += 1) {
+              const x = x0 + j * cellW;
+              const y = y0 + i * cellH;
+              if (j < i) {
+                svg += `<rect x="${x}" y="${y}" width="${cellW - 3}" height="${cellH - 3}" rx="4" fill="rgba(148,163,184,0.04)" stroke="rgba(242,237,228,0.05)"/>`;
+                continue;
+              }
+              const len = j - i + 1;
+              const revealed = len <= curLen;
+              const isActiveDiag = len === curLen;
+              const isOptCorner = i === 0 && j === n - 1 && revealed;
+              const fill = isOptCorner
+                ? "rgba(95,211,167,0.28)"
+                : isActiveDiag
+                  ? "rgba(228,179,99,0.22)"
+                  : revealed
+                    ? "rgba(110,181,255,0.12)"
+                    : "#121a2a";
+              const stroke = isOptCorner
+                ? "#5fd3a7"
+                : isActiveDiag
+                  ? "#e4b363"
+                  : "rgba(242,237,228,0.16)";
+              svg += `<rect x="${x}" y="${y}" width="${cellW - 3}" height="${cellH - 3}" rx="4" fill="${fill}" stroke="${stroke}" stroke-width="${isActiveDiag ? 1.8 : 1}"/>`;
+              if (revealed) {
+                svg += `<text x="${x + (cellW - 3) / 2}" y="${y + 18}" text-anchor="middle" fill="${isOptCorner ? "#5fd3a7" : isActiveDiag ? "#e4b363" : "#f6f1e7"}" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700">${solved.table[i][j]}</text>`;
+              }
+            }
+          }
+
+          // Right side info panel
+          svg += '<text x="266" y="54" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="9" font-weight="700">MATRICES:</text>';
+          svg += '<text x="266" y="72" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="8.5">A1: 10 × 30</text>';
+          svg += '<text x="266" y="88" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="8.5">A2: 30 × 5</text>';
+          svg += '<text x="266" y="104" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="8.5">A3: 5 × 60</text>';
+          svg += '<text x="266" y="120" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="8.5">A4: 60 × 10</text>';
+          if (curLen === 4) {
+            svg += '<text x="266" y="146" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="8.5" font-weight="700">((A1·A2)·(A3·A4))</text>';
+            svg += '<text x="266" y="162" fill="#e4b363" font-family="ui-monospace,monospace" font-size="8.5">5,000 vs 10,500!</text>';
+          }
+
+          chainSvg.innerHTML = svg;
+          chainMeta.textContent = curLen === 4 ? "LEN 4 · OPT 5000" : `LEN ${curLen} / 4`;
+          chainStatus.textContent =
+            curLen === 1
+              ? "Base diagonal m[i,i] = 0 · Click Next Diagonal"
+              : curLen === 2
+                ? "L=2 pairs filled: 1500, 9000, 3000"
+                : curLen === 3
+                  ? "L=3 triples filled: 4500, 4500"
+                  : "L=4 done! OPT = 5,000 mults (2.1× less than naive)";
+        }
+
+        function renderKnap() {
+          const gr = knapsack01Greedy(KNAPSACK_ITEMS, KNAPSACK_W);
+          const dp = knapsack01DP(KNAPSACK_ITEMS, KNAPSACK_W);
+          const fr = knapsackFractional(KNAPSACK_ITEMS, KNAPSACK_W);
+          const maxV = Math.max(gr, dp, fr, 1);
+          const trackW = 246;
+          const wGr = (gr / maxV) * trackW;
+          const wDp = (dp / maxV) * trackW;
+          const wFr = (fr / maxV) * trackW;
+          const improved = dp > gr;
+
+          let svg = '<defs><pattern id="kg18" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(242,237,228,0.04)" stroke-width="0.7"/></pattern></defs>';
+          svg += '<rect width="380" height="104" fill="url(#kg18)"/>';
+          svg += '<line x1="94" y1="10" x2="94" y2="94" stroke="rgba(242,237,228,0.22)" stroke-width="1"/>';
+
+          svg += '<text x="86" y="28" text-anchor="end" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">0/1 Greedy</text>';
+          svg += `<rect x="96" y="17" width="${wGr.toFixed(1)}" height="15" rx="4" fill="#e87a6a" fill-opacity="0.88"/>`;
+          svg += `<text x="104" y="28" fill="#0b0f17" font-family="ui-monospace,monospace" font-size="9" font-weight="700">$${gr} (trapped!)</text>`;
+
+          svg += '<text x="86" y="56" text-anchor="end" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">0/1 DP</text>';
+          svg += `<rect x="96" y="45" width="${wDp.toFixed(1)}" height="15" rx="4" fill="${improved ? "#5fd3a7" : "#e4b363"}" fill-opacity="0.9"/>`;
+          svg += `<text x="104" y="56" fill="#0b0f17" font-family="ui-monospace,monospace" font-size="9" font-weight="700">$${dp}${improved ? " (Silver+Bronze OPT!)" : " (greedy stub)"}</text>`;
+
+          svg += '<text x="86" y="84" text-anchor="end" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">Fractional</text>';
+          svg += `<rect x="96" y="73" width="${wFr.toFixed(1)}" height="15" rx="4" fill="rgba(184,156,247,0.28)" stroke="#b89cf7" stroke-width="1.3" stroke-dasharray="4 2"/>`;
+          svg += `<text x="104" y="84" fill="#e9ddff" font-family="ui-monospace,monospace" font-size="9" font-weight="700">$${fr} (LP upper bound)</text>`;
+
+          knapSvg.innerHTML = svg;
+          knapGr.textContent = `$${gr}`;
+          knapDp.textContent = `$${dp}`;
+          knapFr.textContent = `$${fr}`;
+          knapNote.textContent = improved
+            ? `0/1 Reverse-Loop DP unlocks $${dp} (Silver 20kg + Bronze 30kg) — beating $${gr} Greedy by +$${dp - gr}!`
+            : `Both score $${gr}. Implement the reverse-loop 0/1 Knapsack DP in algorithm.js!`;
+        }
+
+        diagBtn.addEventListener("click", () => {
+          if (curLen < 4) curLen += 1;
+          renderChain();
+        });
+        resetBtn.addEventListener("click", () => {
+          curLen = 1;
+          renderChain();
+        });
+        runKnapBtn.addEventListener("click", () => {
+          renderKnap();
+        });
+
+        renderChain();
+        renderKnap();
+      study-notes.md: |
+        # Lesson 18 · Knapsack (Pseudo-Polynomial Trap) & Interval DP (Matrix Chain & RNA)
+
+        ## ကိုးကားစာအုပ်များ (Canonical Books)
+        1. **CLRS (4th ed.)**, §14.2 (*Matrix-Chain Multiplication*) & §15.2 (*0/1 vs Fractional Knapsack*)
+        2. **Jon Kleinberg & Éva Tardos**, *Algorithm Design* (2005), §6.4 (*Subset Sums & Knapsacks — Pseudo-Polynomial Complexity*) & §6.5 (*RNA Secondary Structure*)
+        3. **Dasgupta, Papadimitriou & Vazirani (DPV)**, *Algorithms* (2008), §6.4–6.5
+
+        ## ၁။ 0/1 Knapsack & The Pseudo-Polynomial Trap (KT §6.4)
+        - CLRS §15.2 (`W = 50`): Gold `(10kg, $60)`, Silver `(20kg, $100)`, Bronze `(30kg, $120)`.
+          - Fractional Greedy = `$240`; 0/1 Greedy = `$160` (မှား!); **0/1 DP = `$220` (Silver + Bronze)**!
+        - **1D Loop Direction Magic:**
+          - `for (let w = W; w >= it.w; w--)` (**Reverse**) $\implies$ ပစ္စည်းတစ်ခု **၁ ခါသာ** သုံးခွင့် (**0/1 Knapsack**).
+          - `for (let w = it.w; w <= W; w++)` (**Forward**) $\implies$ အကြိမ်အကန့်အသတ်မရှိ (**Unbounded Knapsack**).
+        - **Pseudo-Polynomial Trap:** Capacity $W$ ကို Binary ဖြင့် ရေးရန် bit $b = \lceil \log_2(W+1) \rceil$ သာ လို၍ $O(nW) = O(n \cdot 2^b)$ သည် Input Bit-Length အပေါ် **Exponential** ဖြစ်သည်။
+
+        ## ₂။ Diagonal Interval DP — Matrix Chain (CLRS §14.2) & RNA (KT §6.5)
+        - Matrix $n$ ခု ကွင်းခတ်နည်းအရေအတွက် = Catalan Number $C_{n-1} = \Omega(4^n / n^{3/2})$.
+        - Diagonal Fill Order (`len = 2..n`):
+          $$m[i, j] = \min_{i \le k < j} \bigl(m[i, k] + m[k+1, j] + p_{i-1} p_k p_j\bigr)$$
+          $\implies O(n^3)$ time! RNA Secondary Structure folding (non-crossing base pairs) သည်လည်း တူညီသော Diagonal Interval DP ဖြစ်သည်။
+
+  slides:
+    - id: s1-knapsack-pseudopoly
+      contentType: html
+      name: "0/1 vs Fractional Knapsack & The Pseudo-Polynomial Bit-Length Trap"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg18a" cx="22%" cy="14%" r="85%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="62%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid18a" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg18a)"/>
+          <rect width="1600" height="900" fill="url(#grid18a)"/>
+
+          <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">MODULE 5 · LESSON 18 · KNAPSACK &amp; COMPLEXITY SUBTLETIES</text>
+          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">0/1 Knapsack &amp; Why O(nW) Is Exponential in Input Bit-Length!</text>
+          <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
+
+          <!-- Left: CLRS §15.2 Knapsack Comparison -->
+          <text x="84" y="232" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">I. CLRS §15.2 TRAP (CAPACITY W = 50 KG)</text>
+          <text x="84" y="268" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="18">Gold: 10kg/$60 ($6/kg) · Silver: 20kg/$100 ($5/kg) · Bronze: 30kg/$120 ($4/kg)</text>
+
+          <!-- Visual Bars (50kg scale) -->
+          <text x="84" y="324" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="17" font-weight="700">0/1 GREEDY (value/weight) → $160  (20 kg WASTED!)</text>
+          <rect x="84" y="340" width="120" height="40" rx="5" fill="rgba(228,179,99,0.3)" stroke="#e4b363" stroke-width="1.8"/>
+          <text x="144" y="366" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="15">Gold 10</text>
+          <rect x="208" y="340" width="240" height="40" rx="5" fill="rgba(110,181,255,0.25)" stroke="#6eb5ff" stroke-width="1.8"/>
+          <text x="328" y="366" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="15">Silver 20</text>
+          <rect x="452" y="340" width="240" height="40" rx="5" fill="none" stroke="#e87a6a" stroke-width="1.8" stroke-dasharray="6 4"/>
+          <text x="572" y="366" text-anchor="middle" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="15">20 kg EMPTY!</text>
+
+          <text x="84" y="438" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">0/1 DYNAMIC PROGRAMMING → $220  (50 / 50 kg OPTIMAL!)</text>
+          <rect x="84" y="454" width="240" height="40" rx="5" fill="rgba(95,211,167,0.26)" stroke="#5fd3a7" stroke-width="2"/>
+          <text x="204" y="480" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="15" font-weight="700">Silver 20 ($100)</text>
+          <rect x="328" y="454" width="364" height="40" rx="5" fill="rgba(95,211,167,0.26)" stroke="#5fd3a7" stroke-width="2"/>
+          <text x="510" y="480" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="15" font-weight="700">Bronze 30 ($120)</text>
+
+          <text x="84" y="552" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">FRACTIONAL GREEDY (SPLITTING ALLOWED) → $240</text>
+          <rect x="84" y="568" width="120" height="38" rx="5" fill="rgba(184,156,247,0.2)" stroke="#b89cf7"/>
+          <text x="144" y="592" text-anchor="middle" fill="#e9ddff" font-family="ui-monospace,monospace" font-size="14">Gold</text>
+          <rect x="208" y="568" width="240" height="38" rx="5" fill="rgba(184,156,247,0.2)" stroke="#b89cf7"/>
+          <text x="328" y="592" text-anchor="middle" fill="#e9ddff" font-family="ui-monospace,monospace" font-size="14">Silver</text>
+          <rect x="452" y="568" width="240" height="38" rx="5" fill="rgba(184,156,247,0.2)" stroke="#b89cf7" stroke-dasharray="5 3"/>
+          <text x="572" y="592" text-anchor="middle" fill="#e9ddff" font-family="ui-monospace,monospace" font-size="14">2/3 Bronze ($80)</text>
+
+          <text x="84" y="666" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19">OPT(i, w) = max( OPT(i−1, w),  vᵢ + OPT(i−1, w − wᵢ) )</text>
+          <text x="84" y="710" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">Table size: (n + 1) × (W + 1) ⇒ O(nW) operations.</text>
+
+          <line x1="766" y1="210" x2="766" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <!-- Right: Pseudo-Polynomial Bit-Length Trap -->
+          <text x="820" y="232" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="19" font-weight="700">II. THE PSEUDO-POLYNOMIAL TRAP (KT §6.4 · MATH FROM SCRATCH)</text>
+          <text x="820" y="274" fill="#f6f1e7" font-family="system-ui,sans-serif" font-size="21">Wait — if O(nW) solves 0/1 Knapsack, didn't we just prove P = NP?!</text>
+          <text x="820" y="316" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="24" font-weight="700">NO! Complexity is measured in INPUT BITS b, not value W!</text>
+
+          <line x1="820" y1="354" x2="1500" y2="354" stroke="rgba(242,237,228,0.14)"/>
+
+          <text x="820" y="404" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="20" font-weight="700">Binary encoding length of integer W:</text>
+          <text x="848" y="448" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="24">b  =  ⌈ log₂(W + 1) ⌉   ⇒   W  ≈  2ᵇ</text>
+          <text x="848" y="498" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="24" font-weight="700">O(n · W)  =  O(n · 2ᵇ)   (EXPONENTIAL IN b!)</text>
+
+          <line x1="820" y1="538" x2="1500" y2="538" stroke="rgba(242,237,228,0.14)"/>
+
+          <text x="820" y="588" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19" font-weight="700">CONCRETE EXAMPLE:</text>
+          <text x="820" y="628" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">• W = 1,000,000,000,000 (1 trillion) takes only b = 40 bits to write!</text>
+          <text x="820" y="668" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">• Adding just 10 bits to W multiplies DP time &amp; RAM by 1,024×!</text>
+          <text x="820" y="712" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="20">• Polynomial in W's VALUE, exponential in W's BIT LENGTH = Pseudo-Polynomial!</text>
+
+          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: CLRS 4e §15.2 · Kleinberg &amp; Tardos §6.4 (Pseudo-Polynomial Time) · DPV §6.4</text>
+        </svg>
+
+    - id: s2-interval-dp-matrix-rna
+      contentType: html
+      name: "Diagonal Interval DP — Matrix-Chain Multiplication (CLRS §14.2) & RNA Folding (KT §6.5)"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg18b" cx="76%" cy="16%" r="85%">
+              <stop offset="0%" stop-color="#192136"/>
+              <stop offset="65%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid18b" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg18b)"/>
+          <rect width="1600" height="900" fill="url(#grid18b)"/>
+
+          <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">INTERVAL DYNAMIC PROGRAMMING · DIAGONAL TOPOLOGICAL ORDER</text>
+          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">Matrix-Chain Multiplication (CLRS §14.2) &amp; RNA Folding (KT §6.5)</text>
+          <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
+
+          <!-- Left: Matrix Chain & Catalan -->
+          <text x="84" y="232" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">I. MATRIX-CHAIN MULTIPLICATION · O(n³) VS CATALAN Ω(4ⁿ/n^1.5)</text>
+          <text x="84" y="268" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="20">Matrix multiplication is associative, NOT equal-cost! Compare A₁(10×30) · A₂(30×5) · A₃(5×60):</text>
+
+          <text x="84" y="324" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">• (A₁ · A₂) · A₃  =  10·30·5 + 10·5·60  =  4,500 mults</text>
+          <text x="84" y="366" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="20" font-weight="700">• A₁ · (A₂ · A₃)  =  30·5·60 + 10·30·60 = 27,000 mults (6× WORSE!)</text>
+
+          <line x1="84" y1="406" x2="718" y2="406" stroke="rgba(242,237,228,0.14)"/>
+          <text x="84" y="454" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19" font-weight="700">INTERVAL SPLIT RECURRENCE (FILL BY LENGTH L = j − i + 1):</text>
+          <text x="84" y="498" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20">m[i, j] = min_(i ≤ k &lt; j) ( m[i, k] + m[k+1, j] + pᵢ₋₁·pₖ·pⱼ )</text>
+
+          <!-- Sub-interval bar schematic -->
+          <rect x="84" y="538" width="270" height="44" rx="6" fill="rgba(110,181,255,0.2)" stroke="#6eb5ff" stroke-width="2"/>
+          <text x="219" y="566" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="17" font-weight="700">Left subchain m[i, k]</text>
+          <rect x="372" y="538" width="270" height="44" rx="6" fill="rgba(95,211,167,0.2)" stroke="#5fd3a7" stroke-width="2"/>
+          <text x="507" y="566" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">Right subchain m[k+1, j]</text>
+          <text x="363" y="614" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17" font-weight="700">↑ Last multiplication split point k (cost pᵢ₋₁·pₖ·pⱼ)</text>
+
+          <text x="84" y="676" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">• O(n²) intervals [i, j] × O(n) split points k = O(n³) time!</text>
+          <text x="84" y="716" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="19">• Brute force tries Catalan Cₙ₋₁ = Ω(4ⁿ/n^1.5) trees — infeasible by n=25!</text>
+
+          <line x1="766" y1="210" x2="766" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <!-- Right: RNA Secondary Structure Folding (KT §6.5) -->
+          <text x="820" y="232" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">II. RNA SECONDARY STRUCTURE FOLDING (KT §6.5)</text>
+          <text x="820" y="268" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="20">Maximize non-crossing Watson–Crick base pairs (A–U, C–G) with sharp-turn gap ≥ 4:</text>
+
+          <!-- Non-crossing RNA Arc Diagram -->
+          <line x1="846" y1="472" x2="1484" y2="472" stroke="rgba(242,237,228,0.28)" stroke-width="2"/>
+          <path d="M 900 472 C 900 320, 1430 320, 1430 472" fill="none" stroke="#e4b363" stroke-width="2.8"/>
+          <path d="M 964 472 C 964 368, 1200 368, 1200 472" fill="none" stroke="#5fd3a7" stroke-width="2.4"/>
+          <path d="M 1244 472 C 1244 388, 1378 388, 1378 472" fill="none" stroke="#b89cf7" stroke-width="2.4"/>
+          <circle cx="900" cy="472" r="14" fill="#231d12" stroke="#e4b363" stroke-width="2"/>
+          <text x="900" y="477" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="14" font-weight="700">t</text>
+          <circle cx="1430" cy="472" r="14" fill="#231d12" stroke="#e4b363" stroke-width="2"/>
+          <text x="1430" y="477" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="14" font-weight="700">j</text>
+          <text x="850" y="508" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">i</text>
+          <text x="900" y="508" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="15">pair(t, j)</text>
+          <text x="1160" y="508" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15">independent sub-interval [t+1, j−1]</text>
+
+          <line x1="820" y1="546" x2="1500" y2="546" stroke="rgba(242,237,228,0.14)"/>
+          <text x="820" y="592" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19">OPT(i, j) = max( OPT(i, j−1),</text>
+          <text x="860" y="628" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19">max_t [ 1 + OPT(i, t−1) + OPT(t+1, j−1) ] )</text>
+          <text x="820" y="678" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">• Because arcs CANNOT cross, pairing (t, j) splits the chain into two</text>
+          <text x="840" y="714" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">100% independent sub-intervals — EXACT same O(n³) Diagonal DP!</text>
+
+          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: CLRS 4e §14.2 (Matrix-Chain &amp; Catalan) · Kleinberg &amp; Tardos §6.5 (RNA Folding) · DPV §6.5</text>
+        </svg>
+
+    - id: s3-knapsack-engineering
+      contentType: html
+      name: "Senior Engineering — Reverse vs Forward Loop, SQL Join Order & Meet-in-the-Middle"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg18c" cx="50%" cy="12%" r="88%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="65%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid18c" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg18c)"/>
+          <rect width="1600" height="900" fill="url(#grid18c)"/>
+
+          <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">SENIOR ENGINEERING · LOOP DIRECTION, DATABASES &amp; HUGE CAPACITY</text>
+          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">1-Line Loop Tricks, SQL Query Planners &amp; Breaking Large W</text>
+          <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
+
+          <text x="84" y="232" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">01 · ONE LINE: 0/1 VS UNBOUNDED</text>
+          <text x="84" y="274" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">Single 1D array dp[0..W] replaces O(nW) RAM:</text>
+          <text x="84" y="324" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">// 0/1 Knapsack (each item ONCE):</text>
+          <text x="84" y="356" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="17">for (w = W; w &gt;= it.w; w--)</text>
+          <text x="102" y="384" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="17">dp[w] = max(dp[w], dp[w-it.w]+it.v)</text>
+          <text x="84" y="440" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17" font-weight="700">// Unbounded (unlimited copies):</text>
+          <text x="84" y="472" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="17">for (w = it.w; w &lt;= W; w++)</text>
+          <text x="102" y="500" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="17">dp[w] = max(dp[w], dp[w-it.w]+it.v)</text>
+          <text x="84" y="560" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="18.5">Reverse reads previous row; forward reuses updated row!</text>
+
+          <line x1="542" y1="210" x2="542" y2="740" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <text x="582" y="232" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">02 · SQL JOIN-ORDER PLANNER</text>
+          <text x="582" y="274" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Joining 6 SQL tables (A ⋈ B ⋈ C ⋈ D ⋈ E ⋈ F)</text>
+          <text x="600" y="308" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">is Matrix-Chain Multiplication in production!</text>
+          <text x="582" y="356" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Bad join order materializes 10⁹ intermediate</text>
+          <text x="600" y="390" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">rows; optimal join plan finishes in 5 ms!</text>
+          <text x="582" y="438" fill="#6eb5ff" font-family="system-ui,sans-serif" font-size="19">• IBM System R (Selinger 1979) &amp; PostgreSQL</text>
+          <text x="600" y="472" fill="#6eb5ff" font-family="system-ui,sans-serif" font-size="19">use bottom-up DP (switching to genetic search</text>
+          <text x="600" y="506" fill="#6eb5ff" font-family="system-ui,sans-serif" font-size="19">above 12 tables via geqo_threshold!).</text>
+
+          <line x1="1044" y1="210" x2="1044" y2="740" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <text x="1084" y="232" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">03 · ESCAPING LARGE CAPACITY W</text>
+          <text x="1084" y="274" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">What if W = 10⁹ so O(nW) explodes?</text>
+          <text x="1084" y="320" fill="#e4b363" font-family="system-ui,sans-serif" font-size="19">• Flip DP axes (by Value V): O(n · Σvᵢ)</text>
+          <text x="1102" y="354" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">when values are small integers!</text>
+          <text x="1084" y="402" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="19">• Meet-in-the-Middle (n ≤ 40):</text>
+          <text x="1102" y="436" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">split into 2 halves → O(2^(n/2)) independent of W!</text>
+          <text x="1084" y="484" fill="#b89cf7" font-family="system-ui,sans-serif" font-size="19">• FPTAS Rounding (Module 8!):</text>
+          <text x="1102" y="518" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">(1 − ε)-optimal in O(n³ / ε) truly poly time!</text>
+
+          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: Selinger et al. (1979) System R · CLRS §14.2 · Kleinberg &amp; Tardos §6.4 &amp; §11.8</text>
+        </svg>
+
+    - id: s4-recap
+      contentType: html
+      name: "Lesson 18 Recap & Canonical Book References"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg18d" cx="20%" cy="20%" r="80%">
+              <stop offset="0%" stop-color="#172033"/>
+              <stop offset="100%" stop-color="#0b0f17"/>
+            </radialGradient>
+            <pattern id="grid18d" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <style>
+            .title{font:700 42px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .h2{font:700 24px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f2ede4}
+            .body{font:500 19.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#c6cedb}
+            .tag{font:700 17px ui-monospace,monospace;letter-spacing:2px;fill:#5fd3a7}
+            .cite{font:600 16px ui-monospace,monospace;fill:#8c96a8}
+          </style>
+          <rect width="1600" height="900" fill="url(#bg18d)"/>
+          <rect width="1600" height="900" fill="url(#grid18d)"/>
+
+          <text x="90" y="76" class="tag">LESSON 18 RECAP · KNAPSACK &amp; INTERVAL DP</text>
+          <text x="90" y="136" class="title">Knapsack နဲ့ Interval DP အနှစ်ချုပ် ၄ ချက်</text>
+          <line x1="90" y1="162" x2="1510" y2="162" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <text x="90" y="232" class="h2" fill="#5fd3a7">၁။ 0/1 Knapsack Reverse-Loop DP</text>
+          <text x="90" y="270" class="body">CLRS W=50 တွင် 0/1 Greedy $160 ကို 1D Reverse Loop DP က $220 ဖြင့် အနိုင်ယူ</text>
+          <line x1="90" y1="302" x2="770" y2="302" stroke="rgba(242,237,228,0.1)"/>
+
+          <text x="90" y="358" class="h2" fill="#e87a6a">၂။ Pseudo-Polynomial Trap: O(nW) = O(n · 2ᵇ)</text>
+          <text x="90" y="396" class="body">W ၏ Binary Bit-Length b = log₂ W အပေါ် Exponential ဖြစ်၍ Weakly NP-complete</text>
+          <line x1="90" y1="428" x2="770" y2="428" stroke="rgba(242,237,228,0.1)"/>
+
+          <text x="90" y="484" class="h2" fill="#6eb5ff">၃။ Diagonal Interval DP (Matrix Chain &amp; RNA)</text>
+          <text x="90" y="522" class="body">Catalan Ω(4ⁿ/n^1.5) မှ O(n³) သို့ — 10,500 mults မှ 5,000 mults လျှော့ချ</text>
+          <line x1="90" y1="554" x2="770" y2="554" stroke="rgba(242,237,228,0.1)"/>
+
+          <text x="90" y="610" class="h2" fill="#e4b363">၄။ Production SQL Join Plans &amp; Large W</text>
+          <text x="90" y="648" class="body">PostgreSQL System R join order · Meet-in-the-Middle &amp; FPTAS (Module 8!)</text>
+
+          <line x1="825" y1="196" x2="825" y2="755" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <text x="870" y="232" class="tag" fill="#e4b363">CANONICAL BOOK REFERENCES</text>
+          <text x="870" y="294" class="h2">• CLRS (4th ed.) — §14.2 &amp; §15.2</text>
+          <text x="894" y="328" class="body">Matrix-Chain Multiplication &amp; Knapsack</text>
+          <text x="870" y="394" class="h2">• Kleinberg &amp; Tardos — §6.4–6.5</text>
+          <text x="894" y="428" class="body">Pseudo-Polynomial Knapsack &amp; RNA Folding</text>
+          <text x="870" y="494" class="h2">• DPV — §6.4–6.5</text>
+          <text x="894" y="528" class="body">Knapsack &amp; Chain Matrix Multiplication</text>
+          <line x1="870" y1="588" x2="1485" y2="588" stroke="rgba(242,237,228,0.14)"/>
+          <text x="870" y="650" class="h2" fill="#5fd3a7">Next Lesson 19 → Tree DP &amp; Bitmask TSP</text>
+
+          <line x1="90" y1="802" x2="1510" y2="802" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
+          <text x="90" y="842" class="cite">Algorithm Analysis &amp; Design (Burmese) · Lesson 18 Complete — Try flipping the w loop forward for Unbounded Knapsack!</text>
+        </svg>
+
+  whiteboardAssets:
+    # Pseudo-Polynomial Proof: Input Bits b = log2(W) => O(nW) = O(n * 2^b) (strictly inside 250..1100, 150..650)
+    - {
+        id: kp-title,
+        kind: text,
+        x: 265,
+        y: 162,
+        width: 820,
+        height: 46,
+        text: "Why O(nW) Is NOT Polynomial (KT §6.4)",
+        fontSize: 36,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: kp-b1,
+        kind: rectangle,
+        x: 265,
+        y: 232,
+        width: 390,
+        height: 140,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: kp-b1t,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 252,
+        width: 390,
+        height: 36,
+        text: "Input Size (Bits)",
+        fontSize: 28,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: kp-b1f,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 304,
+        width: 390,
+        height: 36,
+        text: "b = ceil(log2 W)",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: kp-arr,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 660,
+        y: 286,
+        width: 42,
+        height: 32,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: kp-b2,
+        kind: rectangle,
+        x: 708,
+        y: 232,
+        width: 380,
+        height: 140,
+        rounded: true,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: kp-b2t,
+        kind: text,
+        align: center,
+        x: 708,
+        y: 252,
+        width: 380,
+        height: 36,
+        text: "Numeric Value W",
+        fontSize: 28,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: kp-b2f,
+        kind: text,
+        align: center,
+        x: 708,
+        y: 304,
+        width: 380,
+        height: 36,
+        text: "W = 2^b (Huge!)",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: kp-bot,
+        kind: rectangle,
+        x: 265,
+        y: 410,
+        width: 823,
+        height: 164,
+        rounded: true,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: kp-bot1,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 434,
+        width: 823,
+        height: 38,
+        text: "O(n * W)  =  O(n * 2^b)  ==>  EXPONENTIAL in b!",
+        fontSize: 28,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: kp-bot2,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 498,
+        width: 823,
+        height: 38,
+        text: "Reverse loop w = W..it.w => 0/1 | Forward => Unbounded",
+        fontSize: 28,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: kp-chk,
+        kind: freedraw,
+        stroke: check,
+        x: 1034,
+        y: 432,
+        width: 42,
+        height: 42,
+        strokeColor: "#2f9e44",
+      }
+
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 9618
+
+runtime:
+  kind: webcontainer
+  adapterVersion: 1
+  defaultMode: live
+  initCommand: pnpm install
+  runCommand: pnpm dev
+  expectedPort: 5173
+  environment: {}
+
+scenes:
+  - id: knapsack-and-pseudopolynomial
+    chapter: "0/1 Knapsack နဲ့ O(nW) Pseudo-Polynomial ထောင်ချောက်"
+    narration: >-
+      [[mark:s1-start]] မင်္ဂလာပါ ခင်ဗျာ။ Algorithm Analysis and Design Module 5 ရဲ့
+      သင်ခန်းစာ ၁၈ — Knapsack Pseudo-Polynomial Trap နဲ့ Diagonal Interval DP ကနေ ကြိုဆိုပါတယ်။
+      [[mark:s1-books]] ဒီသင်ခန်းစာကို CLRS အခန်း ၁၄ ဒသမ ၂ နဲ့ ၁၅ ဒသမ ၂၊ Kleinberg နဲ့ Tardos
+      အခန်း ၆ ဒသမ ၄ နဲ့ ၆ ဒသမ ၅၊ DPV အခန်း ၆ ဒသမ ၄ နဲ့ ၆ ဒသမ ၅ တို့အပေါ် အခြေခံထားပါတယ်။
+      [[mark:s1-trap]] ဘယ်ဘက်က CLRS Section 15.2 ရဲ့ 50 kg Knapsack ဥပမာကို ကြည့်ပါ။ Gold က
+      10 kg ၆၀ ဒေါ်လာ၊ Silver က 20 kg ၁၀၀ ဒေါ်လာ၊ Bronze က 30 kg ၁၂၀ ဒေါ်လာ ဖြစ်ပါတယ်။
+      တစ်ကီလိုတန်ဖိုး အများဆုံး ရွေးတဲ့ 0/1 Greedy က Gold နဲ့ Silver ပဲ ယူမိပြီး 20 kg အလွတ်ကျန်ကာ
+      ၁၆၀ ဒေါ်လာပဲ ရပါတယ်။ 0/1 DP ကတော့ Silver နဲ့ Bronze ယူပြီး 50 kg အပြည့် ၂၂၀ ဒေါ်လာ ရရှိပါတယ်။
+      [[mark:s1-pseudo]] ညာဘက်မှာတော့ သီအိုရီအရ အလွန်အရေးကြီးတဲ့ မေးခွန်း ရှိပါတယ်။ 0/1 Knapsack ကို
+      O of n times W နဲ့ တွက်နိုင်ရင် NP-complete ပြဿနာကို Polynomial နဲ့ ဖြေရှင်းလိုက်တာ မဟုတ်ဘူးလား။
+      မဟုတ်ပါဘူး။ ကွန်ပျူတာသိပ္ပံမှာ complexity ကို W ရဲ့ တန်ဖိုးနဲ့ မတိုင်းဘဲ W ကို Binary ရေးဖို့
+      လိုတဲ့ Bit အရေအတွက် b equals log base 2 of W နဲ့ တိုင်းတာမို့ O of n W ဟာ O of n times 2 power b —
+      Input bit-length အပေါ် Exponential ဖြစ်တဲ့ Pseudo-Polynomial ပါ။
+    sources:
+      - {
+          title: "CLRS 4th ed. — §15.2 (0/1 vs Fractional Knapsack)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+      - {
+          title: "Kleinberg & Tardos — Algorithm Design, §6.4 (Subset Sums & Knapsacks)",
+          url: "https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259",
+        }
+    actions:
+      - {
+          id: show-s1,
+          type: slide.show,
+          at: { mark: s1-start, offsetMs: -400 },
+          slideId: s1-knapsack-pseudopoly,
+        }
+      - id: start-runtime
+        type: runtime.start
+        at: { mark: s1-books }
+        timeoutMs: 45000
+        retry: { maxAttempts: 2, delayMs: 500 }
+      - { id: pt-s1-t, type: slide.point, at: { mark: s1-trap }, target: { x: 0.25, y: 0.50 } }
+      - { id: pt-s1-p, type: slide.point, at: { mark: s1-pseudo }, target: { x: 0.74, y: 0.50 } }
+
+  - id: interval-dp-matrix-and-rna
+    chapter: "Diagonal Interval DP — Matrix-Chain (Catalan → O(n³)) နဲ့ RNA Folding"
+    narration: >-
+      [[mark:wb-open]] Pseudo-Polynomial ထောင်ချောက်ကို Whiteboard ပေါ်မှာ အနှစ်ချုပ်
+      မှတ်သားပြီးတာနဲ့ Diagonal Interval DP ကို ဆက်ကြည့်ကြမယ်။
+      [[mark:wb-b1]] Capacity W ကို Binary ရေးရင် b equals ceil log base 2 of W bits ပဲ လိုပါတယ်။
+      [[mark:wb-b2]] ဒါကြောင့် W တန်ဖိုးဟာ 2 power b ဖြစ်နေပါတယ်။
+      [[mark:wb-bot]] O of n W ဟာ O of n times 2 power b — Bit အရေအတွက်အပေါ် Exponential ဖြစ်ပါတယ်။
+      1D Array မှာ w ကို နောက်ပြန် loop ပတ်ရင် 0/1 Knapsack ဖြစ်ပြီး ရှေ့တည့်တည့် ပတ်ရင် Unbounded ဖြစ်ပါတယ်။
+      [[mark:s2-open]] အခု DP ရဲ့ အလှဆုံး ပုံစံတစ်ခုဖြစ်တဲ့ Diagonal Interval DP ကို Slide မှာ ကြည့်ပါ။
+      [[mark:s2-mc]] ဘယ်ဘက် CLRS Section 14.2 Matrix-Chain Multiplication မှာ A1၊ A2၊ A3 မြှောက်တဲ့အခါ
+      ကွင်းခတ်ပုံ မှားလိုက်ရုံနဲ့ မြှောက်အကြိမ်ရေ ၄,၅၀၀ ကနေ ၂၇,၀၀၀ — ၆ ဆ ကွာသွားပါတယ်။
+      ကွင်းခတ်နည်း စုစုပေါင်းက Catalan number Omega of 4 power n over n power 1.5 ရှိပေမဲ့
+      အပိုင်းငယ် len equals 2 ကနေ n အထိ Diagonal အလိုက် ဖြည့်သွားတဲ့ Interval DP က O of n cubed
+      တည်းနဲ့ အကောင်းဆုံး ကွင်းခတ်နည်းကို ရှာပေးပါတယ်။
+      [[mark:s2-rna]] ညာဘက် Kleinberg and Tardos Section 6.5 ရဲ့ RNA Secondary Structure Folding မှာလည်း
+      A-U နဲ့ C-G အတွဲမျဉ်းတွေ တစ်ခုနဲ့တစ်ခု မဖြတ်ရဆိုတဲ့ စည်းမျဉ်းကြောင့် base t နဲ့ j တွဲလိုက်တာနဲ့
+      အတွင်းပိုင်းနဲ့ အပြင်ပိုင်း Sub-interval နှစ်ခု ၁၀၀ ရာခိုင်နှုန်း သီးခြားဖြစ်သွားကာ တူညီတဲ့
+      O of n cubed Diagonal Interval DP နဲ့ ဖြေရှင်းနိုင်တာပါ။
+      [[mark:open-lab]] ကဲ၊ ညာဘက် Live Interactive Lab ကို ဖွင့်ပြီး Matrix-Chain ဇယားကို
+      Diagonal အလိုက် ဖြည့်ကြည့်ကာ algorithm.js ထဲမှာ Reverse-Loop 0/1 Knapsack DP ကို
+      တိုက်ရိုက် ရေးထည့်ပြီး ၁၆၀ ဒေါ်လာ Greedy ကို ၂၂၀ ဒေါ်လာနဲ့ အနိုင်ယူပြကြရအောင်ပါ။
+    sources:
+      - {
+          title: "CLRS 4th ed. — §14.2 (Matrix-Chain Multiplication & Catalan Numbers)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+      - {
+          title: "Kleinberg & Tardos — Algorithm Design, §6.5 (RNA Secondary Structure)",
+          url: "https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259",
+        }
+    actions:
+      - { id: close-s1, type: slide.close, at: { mark: wb-open } }
+      - {
+          id: wb-open,
+          type: whiteboard.apply,
+          at: { mark: wb-open },
+          open: true,
+          upsertIds: [kp-title],
+          drawMs: 700,
+        }
+      - {
+          id: wb-b1,
+          type: whiteboard.apply,
+          at: { mark: wb-b1 },
+          upsertIds: [kp-b1, kp-b1t, kp-b1f],
+          drawMs: 1100,
+        }
+      - {
+          id: wb-b2,
+          type: whiteboard.apply,
+          at: { mark: wb-b2 },
+          upsertIds: [kp-arr, kp-b2, kp-b2t, kp-b2f],
+          drawMs: 1300,
+        }
+      - {
+          id: wb-bot,
+          type: whiteboard.apply,
+          at: { mark: wb-bot },
+          upsertIds: [kp-bot, kp-bot1, kp-bot2, kp-chk],
+          drawMs: 1300,
+        }
+      - { id: wb-close, type: whiteboard.apply, at: { mark: s2-open }, open: false }
+      - { id: show-s2, type: slide.show, at: { mark: s2-open }, slideId: s2-interval-dp-matrix-rna }
+      - { id: pt-s2-mc, type: slide.point, at: { mark: s2-mc }, target: { x: 0.25, y: 0.50 } }
+      - { id: pt-s2-rna, type: slide.point, at: { mark: s2-rna }, target: { x: 0.74, y: 0.48 } }
+      - { id: close-s2, type: slide.close, at: { mark: open-lab } }
+      - id: wait-ready
+        type: runtime.waitForReady
+        at: { mark: open-lab }
+        timeoutMs: 30000
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: open-preview
+        type: preview.open
+        at: { afterAction: wait-ready }
+        timeoutMs: 10000
+        mode: docked
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: expect-lab-title
+        type: expect.preview
+        at: { afterAction: open-preview }
+        timeoutMs: 5000
+        target: { by: testId, value: lab-title }
+        textContains: "Diagonal Interval DP"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: collapse-dock
+        type: runtime.collapseDock
+        at: { afterAction: expect-lab-title }
+
+  - id: live-diagonal-and-knapsack-code
+    chapter: "လက်တွေ့ Lab — Matrix-Chain Diagonal Fill နဲ့ Reverse-Loop 0/1 Knapsack ကုဒ်"
+    narration: >-
+      [[mark:l1-open]] ညာဘက် Live Lab အပေါ်ပိုင်း Upper-Triangular ဇယားမှာ Matrix ၄ ခုရဲ့
+      အခြေခံထောင့်ဖြတ် m i comma i equals 0 တွေ ဖြည့်ထားတာ တွေ့ရပါမယ်။
+      [[mark:l1-d1]] Next Diagonal ပထမတစ်ချက် နှိပ်လိုက်မယ် — အရှည် L equals 2 အတွဲတွေဖြစ်တဲ့
+      ၁,၅၀၀၊ ၉,၀၀၀၊ ၃,၀၀၀ ကို ထောင့်ဖြတ်အတိုင်း ဖြည့်သွားပါပြီ။
+      [[mark:l1-d2]] ဒုတိယတစ်ချက် နှိပ်လိုက်မယ် — အရှည် L equals 3 သုံးတွဲ ၄,၅၀၀ စီ ဖြည့်သွားပါပြီ။
+      [[mark:l1-d3]] တတိယတစ်ချက်မှာ ညာအပေါ်ထောင့် m 1 comma 4 ဟာ ၅,၀၀၀ mults ထွက်လာပြီး
+      ဘယ်ကနေ ညာ ရိုးရိုးမြှောက်တဲ့ ၁၀,၅၀၀ ထက် ထက်ဝက်ကျော် လျော့ကျသွားတာ တွေ့ရပါပြီ။
+      [[mark:l1-k1]] အောက်ဘက်က CLRS Knapsack မှာ Pack Knapsack နှိပ်ကြည့်မယ်။ 0/1 Greedy က
+      ၁၆၀ ဒေါ်လာပဲ ရနေပါတယ်။
+      [[mark:l1-sel]] အခု ဘယ်ဘက် algorithm.js ထဲက knapsack01DP ဖန်ရှင်ကို ကြည့်ပါ။
+      [[mark:l1-type]] 1D Array dp မှာ w ကို W ကနေ item weight အထိ နောက်ပြန် loop ပတ်တဲ့
+      0/1 Knapsack DP ကို အခုပဲ တိုက်ရိုက် ထည့်ရေးလိုက်မယ်။
+      [[mark:l1-k2]] ကဲ၊ Pack Knapsack ပြန်နှိပ်ကြည့်မယ်။ [[mark:l1-res]] ကြည့်လိုက်ပါ။
+      0/1 DP ဟာ Silver နဲ့ Bronze ကို ရွေးပြီး ၂၂၀ ဒေါ်လာ အပြည့် ရရှိကာ ၁၆၀ ဒေါ်လာ Greedy ကို
+      ၆၀ ဒေါ်လာအသာနဲ့ အနိုင်ယူသွားကြောင်း တိုက်ရိုက် အတည်ပြုလိုက်ပါပြီ။
+    sources:
+      - {
+          title: "CLRS 4th ed. — §14.2 (Matrix-Chain) & §15.2 (0/1 Knapsack)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: open-algo, type: workspace.openFile, at: { mark: l1-open }, path: algorithm.js }
+      - {
+          id: pt-ch,
+          type: preview.point,
+          at: { mark: l1-open },
+          target: { by: testId, value: chain-panel },
+        }
+      - id: click-d1
+        type: preview.click
+        at: { mark: l1-d1 }
+        timeoutMs: 5000
+        target: { by: testId, value: diag-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-d1
+        type: expect.preview
+        at: { afterAction: click-d1 }
+        timeoutMs: 5000
+        target: { by: testId, value: chain-meta }
+        textContains: "LEN 2"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-d2
+        type: preview.click
+        at: { mark: l1-d2 }
+        timeoutMs: 5000
+        target: { by: testId, value: diag-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-d2
+        type: expect.preview
+        at: { afterAction: click-d2 }
+        timeoutMs: 5000
+        target: { by: testId, value: chain-meta }
+        textContains: "LEN 3"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-d3
+        type: preview.click
+        at: { mark: l1-d3 }
+        timeoutMs: 5000
+        target: { by: testId, value: diag-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-d3
+        type: expect.preview
+        at: { afterAction: click-d3 }
+        timeoutMs: 5000
+        target: { by: testId, value: chain-meta }
+        textContains: "OPT 5000"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-k1
+        type: preview.click
+        at: { mark: l1-k1 }
+        timeoutMs: 5000
+        target: { by: testId, value: run-knap-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-160
+        type: expect.preview
+        at: { afterAction: click-k1 }
+        timeoutMs: 5000
+        target: { by: testId, value: knap-gr }
+        textContains: "$160"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: sel-kp
+        type: editor.select
+        at: { mark: l1-sel }
+        target:
+          file: algorithm.js
+          text: "export function knapsack01DP(items = KNAPSACK_ITEMS, W = KNAPSACK_W) {"
+          occurrence: 1
+      - id: type-kp
+        type: editor.type
+        at: { mark: l1-type }
+        cadence: block
+        target:
+          file: algorithm.js
+          after: "export function knapsack01DP(items = KNAPSACK_ITEMS, W = KNAPSACK_W) {\n"
+          occurrence: 1
+        text: |
+          const dp = new Array(W + 1).fill(0);
+          for (const it of items) {
+            for (let w = W; w >= it.w; w -= 1) {
+              dp[w] = Math.max(dp[w], dp[w - it.w] + it.v);
+            }
+          }
+          return dp[W];
+      - id: expect-reload
+        type: expect.preview
+        at: { afterAction: type-kp }
+        timeoutMs: 8000
+        target: { by: testId, value: lab-title }
+        textContains: "Diagonal Interval DP"
+        retry: { maxAttempts: 3, delayMs: 500 }
+      - id: click-k2
+        type: preview.click
+        at: { mark: l1-k2 }
+        timeoutMs: 5000
+        target: { by: testId, value: run-knap-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-220
+        type: expect.preview
+        at: { afterAction: click-k2 }
+        timeoutMs: 5000
+        target: { by: testId, value: knap-dp }
+        textContains: "$220"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - {
+          id: pt-knap,
+          type: preview.point,
+          at: { mark: l1-res },
+          target: { by: testId, value: knap-panel },
+        }
+
+  - id: senior-knapsack-engineering
+    chapter: "Senior Engineering — Loop Direction၊ SQL Join Order နဲ့ Large W Solutions"
+    narration: >-
+      [[mark:s3-open]] Senior Engineer တွေ production စနစ်တွေမှာ Knapsack နဲ့ Interval DP ကို
+      ဘယ်လို လက်တွေ့အသုံးချကြသလဲ သုံးချက် ကြည့်ကြမယ်။
+      [[mark:s3-loop]] ပထမ — 1D array ထဲက loop direction တစ်ကြောင်းတည်းရဲ့ တန်ခိုးပါ။
+      w ကို W ကနေ နောက်ပြန်ဆင်းရင် အရင်အတန်းက တန်ဖိုးဟောင်းကိုပဲ ဖတ်လို့ 0/1 Knapsack ဖြစ်ပြီး၊
+      ရှေ့တည့်တည့် တက်ရင် လက်ရှိပစ္စည်းကို ထပ်ခါတလဲလဲ သုံးနိုင်တဲ့ Unbounded Knapsack ဖြစ်သွားပါတယ်။
+      [[mark:s3-sql]] ဒုတိယ — PostgreSQL နဲ့ IBM System R ရဲ့ SQL Query Optimizer ပါ။
+      Table ၆ ခု JOIN ချိတ်တဲ့အခါ ဘယ်အတွဲကို အရင် JOIN မလဲ ရွေးတာဟာ Matrix-Chain Multiplication
+      အတိအကျ ဖြစ်ပြီး မှားရွေးရင် ဘီလီယံနဲ့ချီတဲ့ ကြားခံ row တွေ ထွက်လာနိုင်ပါတယ်။
+      [[mark:s3-bigw]] တတိယ — Capacity W ဟာ ၁ ဘီလီယံ ဖြစ်နေလို့ O of n W မနိုင်တော့ရင်
+      Value အပေါ် ပြောင်းတည်ဆောက်တာ၊ Meet-in-the-Middle O of 2 power n over 2 သုံးတာ ဒါမှမဟုတ်
+      Module 8 မှာ သင်မယ့် FPTAS approximation နဲ့ ဖြေရှင်းကြပါတယ်။
+    sources:
+      - {
+          title: "Selinger et al. (1979) IBM System R Query Optimization · Kleinberg & Tardos §6.4 & §11.8",
+          url: "https://dl.acm.org/doi/10.1145/582095.582099",
+        }
+    actions:
+      - { id: show-s3, type: slide.show, at: { mark: s3-open }, slideId: s3-knapsack-engineering }
+      - { id: pt-s3-1, type: slide.point, at: { mark: s3-loop }, target: { x: 0.19, y: 0.44 } }
+      - { id: pt-s3-2, type: slide.point, at: { mark: s3-sql }, target: { x: 0.50, y: 0.44 } }
+      - { id: pt-s3-3, type: slide.point, at: { mark: s3-bigw }, target: { x: 0.81, y: 0.44 } }
+
+  - id: recap-and-handover
+    chapter: "အနှစ်ချုပ်နဲ့ ကိုယ်တိုင် စမ်းသပ်ရမယ့် လေ့ကျင့်ခန်း"
+    narration: >-
+      [[mark:s4-open]] သင်ခန်းစာ ၁၈ ရဲ့ အနှစ်ချုပ် ၄ ချက်ကို ပြန်စုစည်းကြည့်မယ်။
+      [[mark:s4-12]] ပထမ — 0/1 Knapsack မှာ Greedy ၁၆၀ ဒေါ်လာ ကျရှုံးပေမဲ့ 1D Reverse-Loop DP က
+      ၂၂၀ ဒေါ်လာ အကောင်းဆုံး ရခဲ့ပါတယ်။ ဒုတိယ — O of n W ဟာ Input bit-length b အပေါ်
+      Exponential ဖြစ်လို့ Pseudo-Polynomial ဖြစ်ပါတယ်။
+      [[mark:s4-34]] တတိယ — Matrix-Chain နဲ့ RNA Folding ကို Diagonal Interval DP ဖြင့် Catalan
+      Exponential မှ O of n cubed သို့ ချုံ့နိုင်ခဲ့ပါတယ်။ စတုတ္ထ — SQL Join Optimizer နဲ့
+      Large-W Meet-in-the-Middle တွေဟာ ဒီအခြေခံပေါ်က တည်ဆောက်ထားတာပါ။
+      [[mark:s4-try]] အခု Pause လုပ်ပြီး algorithm.js ထဲက knapsack01DP loop ကို နောက်ပြန်အစား
+      ရှေ့တည့်တည့် ပြောင်းကြည့်ပါ — Gold 10kg ကို ၅ ခု ထပ်ယူပြီး ၃၀၀ ဒေါ်လာ Unbounded ဖြစ်သွားပုံကို
+      ကိုယ်တိုင် စမ်းကြည့်ပါ။
+      [[mark:s4-next]] နောက်သင်ခန်းစာ ၁၉ — Module 5 ရဲ့ နောက်ဆုံးသင်ခန်းစာမှာ Tree DP နဲ့
+      Held-Karp Bitmask TSP ကို ဆက်လက် လေ့လာကြမယ် ခင်ဗျာ။
+    sources:
+      - {
+          title: "CLRS 4e §14.2 & §15.2 · Kleinberg & Tardos §6.4–6.5 · DPV §6.4–6.5",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: show-s4, type: slide.show, at: { mark: s4-open }, slideId: s4-recap }
+      - { id: pt-s4-12, type: slide.point, at: { mark: s4-12 }, target: { x: 0.27, y: 0.40 } }
+      - { id: pt-s4-34, type: slide.point, at: { mark: s4-34 }, target: { x: 0.27, y: 0.68 } }
+      - { id: close-s4, type: slide.close, at: { mark: s4-try } }
+      - id: sel-try
+        type: editor.select
+        at: { mark: s4-try }
+        target:
+          file: algorithm.js
+          text: "for (let w = W; w >= it.w; w -= 1) {"
+          occurrence: 1
+      - id: expect-file-kp
+        type: expect.file
+        at: { afterAction: sel-try }
+        path: algorithm.js
+        contains: "dp[w] = Math.max(dp[w], dp[w - it.w] + it.v);"
+
+checks:
+  - { type: timing.p95Ms, max: 300 }

@@ -1,0 +1,1211 @@
+# Algorithm Analysis & Design (Burmese) — Lesson 19:
+# Tree DP (Linear-Time Maximum Independent Set) & Bitmask Subset DP (Held-Karp TSP: O(n^2 2^n) vs O(n!))
+#
+# Primary Book Sources:
+#   - Sanjoy Dasgupta, Christos Papadimitriou & Umesh Vazirani (DPV), Algorithms (2008), §6.6 (TSP) & §6.7 (Independent Sets in Trees)
+#   - Jon Kleinberg & Éva Tardos, Algorithm Design (2005), §10.2 (Independent Set on Trees)
+#   - Tim Roughgarden, Algorithms Illuminated, Part 4, Ch. 21 (Dynamic Programming for TSP — Held-Karp)
+#   - Michael Held & Richard M. Karp (1962), J. SIAM 10(1) (A Dynamic Programming Approach to Sequencing Problems)
+#
+# Validate with:
+#   bun scripts/studio-director.ts src/studio/scripts/algo-19-tree-bitmask-dp.yaml
+#   bun scripts/studio-compile-check.ts src/studio/scripts/algo-19-tree-bitmask-dp.yaml
+#   bun scripts/studio-verify-lesson.ts src/studio/scripts/algo-19-tree-bitmask-dp.yaml
+schemaVersion: 1
+
+lesson:
+  slug: algo-19-tree-bitmask-dp
+  title: "Algorithm Design 19: Tree DP & Bitmask Subset DP — Held-Karp TSP (O(n²2ⁿ) vs O(n!))"
+  locale: my-MM
+  workspace:
+    lessonType: javascript
+    name: Algorithm Design 19 — Tree DP & Held-Karp TSP
+    entryFilePath: algorithm.js
+    files:
+      package.json: |
+        {
+          "name": "algo-19-tree-bitmask-dp",
+          "private": true,
+          "version": "1.0.0",
+          "type": "module",
+          "scripts": {
+            "dev": "vite --host 0.0.0.0 --port 5173 --strictPort"
+          },
+          "devDependencies": {
+            "vite": "5.4.21"
+          }
+        }
+      index.html: |
+        <!doctype html>
+        <html lang="my">
+          <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>Lesson 19: Tree Post-Order DP & Held-Karp Bitmask TSP Lab</title>
+            <link rel="stylesheet" href="/style.css" />
+          </head>
+          <body>
+            <main class="canvas-shell">
+              <header class="masthead">
+                <span class="kicker">DPV §6.6–6.7 · Kleinberg &amp; Tardos §10.2 · Roughgarden Pt. 4 Ch. 21 · Held–Karp (1962)</span>
+                <h1 data-testid="lab-title">Tree Post-Order DP &amp; Bitmask TSP Lab</h1>
+              </header>
+
+              <section class="plate" data-testid="tree-panel">
+                <div class="plate-bar">
+                  <span class="plate-title">1. Tree Max Independent Set — Post-Order O(V)</span>
+                  <span class="pill-tag" data-testid="tree-meta">STAGE 0 / 3</span>
+                </div>
+                <svg class="tree-svg" viewBox="0 0 380 185" data-testid="tree-svg"></svg>
+                <div class="toolbar">
+                  <span class="readout" data-testid="tree-status">Propagate (in, out) bottom-up from leaves</span>
+                  <div class="actions">
+                    <button type="button" class="act primary" data-testid="tree-step-btn">Step Bottom-Up</button>
+                    <button type="button" class="act quiet" data-testid="reset-btn">Reset</button>
+                  </div>
+                </div>
+              </section>
+
+              <section class="plate" data-testid="tsp-panel">
+                <div class="plate-bar">
+                  <span class="plate-title">2. 8-City TSP: NN Greedy vs 7! vs Held-Karp</span>
+                  <button type="button" class="act primary" data-testid="run-tsp-btn">Solve TSP</button>
+                </div>
+                <svg class="tsp-svg" viewBox="0 0 380 104" data-testid="tsp-svg"></svg>
+                <div class="duel-stats">
+                  <span>NN: <strong class="coral" data-testid="tsp-nn">—</strong></span>
+                  <span>7!: <strong class="gold" data-testid="tsp-bf">—</strong></span>
+                  <span>Held-Karp: <strong class="sage" data-testid="tsp-hk">—</strong></span>
+                </div>
+                <p class="caption" data-testid="tsp-note">Implement Held-Karp bitmask DP in algorithm.js to beat NN cost 74 &amp; 5,040 tours.</p>
+              </section>
+            </main>
+            <script type="module" src="/main.js"></script>
+          </body>
+        </html>
+      style.css: |
+        * { box-sizing: border-box; }
+        body {
+          margin: 0;
+          background: radial-gradient(circle at 18% 0%, #172033 0%, #0b0f17 68%);
+          color: #f2ede4;
+          font-family: "Noto Sans Myanmar", system-ui, -apple-system, sans-serif;
+          line-height: 1.4;
+        }
+        .canvas-shell {
+          max-width: 500px;
+          margin: 0 auto;
+          padding: 12px 14px 16px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+        .kicker {
+          display: block;
+          font-size: 10px;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          color: #e4b363;
+          font-weight: 700;
+        }
+        h1 { margin: 2px 0 0; font-size: 16.5px; color: #f6f1e7; }
+        .plate {
+          background: rgba(18, 24, 37, 0.88);
+          border: 1px solid rgba(242, 237, 228, 0.11);
+          border-radius: 14px;
+          padding: 10px 12px;
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+        }
+        .plate-bar {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 8px;
+        }
+        .plate-title {
+          font-size: 11.5px;
+          font-weight: 700;
+          color: #cbd5e1;
+          letter-spacing: 0.02em;
+        }
+        .pill-tag {
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 10px;
+          font-weight: 700;
+          color: #e4b363;
+          background: rgba(228, 179, 99, 0.12);
+          border: 1px solid rgba(228, 179, 99, 0.32);
+          padding: 2px 8px;
+          border-radius: 999px;
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+        .tree-svg, .tsp-svg {
+          width: 100%;
+          display: block;
+          background: #0d1320;
+          border: 1px solid rgba(242, 237, 228, 0.08);
+          border-radius: 10px;
+        }
+        .toolbar {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 6px;
+        }
+        .readout {
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 10px;
+          color: #94a3b8;
+        }
+        .actions { display: flex; gap: 6px; flex-shrink: 0; }
+        .act {
+          border-radius: 8px;
+          font-size: 10.5px;
+          font-weight: 700;
+          padding: 5px 9px;
+          cursor: pointer;
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+        .act.primary {
+          background: #e4b363;
+          color: #0b0f17;
+          border: 1px solid #f0c980;
+        }
+        .act.quiet {
+          background: transparent;
+          color: #cbd5e1;
+          border: 1px solid rgba(242, 237, 228, 0.22);
+        }
+        .duel-stats {
+          display: flex;
+          justify-content: space-between;
+          gap: 6px;
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 9.8px;
+          color: #94a3b8;
+          white-space: nowrap;
+        }
+        .coral { color: #e87a6a; }
+        .gold { color: #e4b363; }
+        .sage { color: #5fd3a7; }
+        .caption { margin: 0; font-size: 11px; color: #94a3b8; }
+      algorithm.js: |
+        // Lesson 19: Tree Post-Order DP & Held-Karp Bitmask TSP (DPV §6.6–6.7 · Held–Karp 1962)
+
+        // 1. 7-Node Weighted Tree for Max Weight Independent Set (O(V))
+        export const TREE_WEIGHTS = [10, 9, 4, 7, 6, 8, 5];
+        export const TREE_CHILDREN = [[1, 2], [3, 4], [5, 6], [], [], [], []];
+
+        export function solveTreeMIS(w = TREE_WEIGHTS, children = TREE_CHILDREN) {
+          const n = w.length;
+          const inc = new Array(n).fill(0);
+          const exc = new Array(n).fill(0);
+          function dfs(u) {
+            inc[u] = w[u];
+            exc[u] = 0;
+            for (const c of children[u]) {
+              dfs(c);
+              inc[u] += exc[c];
+              exc[u] += Math.max(inc[c], exc[c]);
+            }
+          }
+          dfs(0);
+          return { inc, exc, opt: Math.max(inc[0], exc[0]) };
+        }
+
+        // 2. 8-City Symmetric TSP Distance Matrix
+        export const TSP_DIST = [
+          [0, 5, 3, 20, 25, 22, 18, 12],
+          [5, 0, 6, 35, 22, 24, 20, 16],
+          [3, 6, 0, 7, 14, 19, 21, 18],
+          [20, 35, 7, 0, 8, 12, 17, 24],
+          [25, 22, 14, 8, 0, 6, 11, 19],
+          [22, 24, 19, 12, 6, 0, 7, 13],
+          [18, 20, 21, 17, 11, 7, 0, 8],
+          [12, 16, 18, 24, 19, 13, 8, 0],
+        ];
+
+        export function solveTSPNearestNeighbor(dist = TSP_DIST) {
+          const n = dist.length;
+          const vis = new Set([0]);
+          let cur = 0;
+          let cost = 0;
+          while (vis.size < n) {
+            let nxt = -1;
+            let best = Infinity;
+            for (let v = 0; v < n; v += 1) {
+              if (!vis.has(v) && dist[cur][v] < best) {
+                best = dist[cur][v];
+                nxt = v;
+              }
+            }
+            cost += best;
+            vis.add(nxt);
+            cur = nxt;
+          }
+          cost += dist[cur][0];
+          return { cost, ops: n * n };
+        }
+
+        // Exact Held-Karp Bitmask Subset DP — O(n^2 * 2^n) (upgrade live!)
+        export function solveTSPHeldKarp(dist = TSP_DIST) {
+          return { cost: solveTSPNearestNeighbor(dist).cost, ops: 5040 };
+        }
+      main.js: |
+        import {
+          TREE_WEIGHTS,
+          TREE_CHILDREN,
+          TSP_DIST,
+          solveTreeMIS,
+          solveTSPNearestNeighbor,
+          solveTSPHeldKarp,
+        } from "./algorithm.js";
+
+        const treeSvg = document.querySelector('[data-testid="tree-svg"]');
+        const treeMeta = document.querySelector('[data-testid="tree-meta"]');
+        const treeStatus = document.querySelector('[data-testid="tree-status"]');
+        const stepBtn = document.querySelector('[data-testid="tree-step-btn"]');
+        const resetBtn = document.querySelector('[data-testid="reset-btn"]');
+
+        const tspSvg = document.querySelector('[data-testid="tsp-svg"]');
+        const tspNn = document.querySelector('[data-testid="tsp-nn"]');
+        const tspBf = document.querySelector('[data-testid="tsp-bf"]');
+        const tspHk = document.querySelector('[data-testid="tsp-hk"]');
+        const tspNote = document.querySelector('[data-testid="tsp-note"]');
+        const runTspBtn = document.querySelector('[data-testid="run-tsp-btn"]');
+
+        const mis = solveTreeMIS(TREE_WEIGHTS, TREE_CHILDREN);
+        let stage = 0; // 0 = unsolved, 1 = leaves, 2 = mid, 3 = root OPT=36
+
+        const POS = [
+          { x: 190, y: 42, lvl: 3 },
+          { x: 105, y: 94, lvl: 2 },
+          { x: 275, y: 94, lvl: 2 },
+          { x: 58, y: 146, lvl: 1 },
+          { x: 152, y: 146, lvl: 1 },
+          { x: 228, y: 146, lvl: 1 },
+          { x: 322, y: 146, lvl: 1 },
+        ];
+        const CHOSEN = new Set([0, 3, 4, 5, 6]); // OPT = 10+7+6+8+5 = 36
+
+        function renderTree() {
+          let svg = '<defs><pattern id="tg19" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(242,237,228,0.04)" stroke-width="0.7"/></pattern></defs>';
+          svg += '<rect width="380" height="185" fill="url(#tg19)"/>';
+
+          const hdr =
+            stage === 3
+              ? "OPT = 36 · PICK {0, 3, 4, 5, 6} (NO ADJACENT NODES!)"
+              : `POST-ORDER TREE DP · PROPAGATE (IN, OUT) BOTTOM-UP`;
+          svg += `<text x="14" y="15" fill="${stage === 3 ? "#5fd3a7" : "#e4b363"}" font-family="ui-monospace,monospace" font-size="9" font-weight="700">${hdr}</text>`;
+
+          // Edges
+          TREE_CHILDREN.forEach((kids, u) => {
+            kids.forEach((v) => {
+              svg += `<line x1="${POS[u].x}" y1="${POS[u].y}" x2="${POS[v].x}" y2="${POS[v].y}" stroke="rgba(148,163,184,0.45)" stroke-width="1.6"/>`;
+            });
+          });
+
+          // Nodes
+          POS.forEach((p, u) => {
+            const solvedNode = stage >= p.lvl;
+            const isPicked = stage === 3 && CHOSEN.has(u);
+            const fill = isPicked ? "#142925" : solvedNode ? "#231d12" : "#151d2e";
+            const stroke = isPicked ? "#5fd3a7" : solvedNode ? "#e4b363" : "#6eb5ff";
+            svg += `<circle cx="${p.x}" cy="${p.y}" r="14" fill="${fill}" stroke="${stroke}" stroke-width="${isPicked ? 2.4 : 1.6}"/>`;
+            svg += `<text x="${p.x}" y="${p.y + 4}" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700">${TREE_WEIGHTS[u]}</text>`;
+            if (solvedNode) {
+              const ly = u === 0 ? p.y - 18 : p.lvl === 1 ? p.y + 26 : p.y + 24;
+              const lx = p.lvl === 2 ? (u === 1 ? p.x - 42 : p.x + 42) : p.x;
+              const finalY = p.lvl === 2 ? p.y + 4 : ly;
+              svg += `<text x="${lx}" y="${finalY}" text-anchor="middle" fill="${isPicked ? "#5fd3a7" : "#e4b363"}" font-family="ui-monospace,monospace" font-size="8.5" font-weight="700">(${mis.inc[u]},${mis.exc[u]})</text>`;
+            }
+          });
+
+          treeSvg.innerHTML = svg;
+          treeMeta.textContent = stage === 3 ? `OPT = ${mis.opt} · O(V)` : `STAGE ${stage} / 3`;
+          treeStatus.textContent =
+            stage === 0
+              ? "Click Step Bottom-Up to solve leaves first"
+              : stage === 1
+                ? "Leaves solved: in=w[u], out=0"
+                : stage === 2
+                  ? "Mid solved: skip 9 & 4 → out=13 each!"
+                  : "Root: in=10+13+13=36 > out=26 → OPT=36!";
+        }
+
+        function renderTsp() {
+          const nn = solveTSPNearestNeighbor(TSP_DIST);
+          const hk = solveTSPHeldKarp(TSP_DIST);
+          const bruteTours = 5040; // 7!
+          const maxOps = Math.max(bruteTours, hk.ops, 1);
+          const trackW = 246;
+          const wNn = 175;
+          const wBf = (bruteTours / maxOps) * trackW;
+          const wHk = Math.max(24, (hk.ops / maxOps) * trackW);
+          const improved = hk.cost < nn.cost;
+
+          let svg = '<defs><pattern id="sp19" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(242,237,228,0.04)" stroke-width="0.7"/></pattern></defs>';
+          svg += '<rect width="380" height="104" fill="url(#sp19)"/>';
+          svg += '<line x1="94" y1="10" x2="94" y2="94" stroke="rgba(242,237,228,0.22)" stroke-width="1"/>';
+
+          svg += '<text x="86" y="28" text-anchor="end" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">NN Greedy</text>';
+          svg += `<rect x="96" y="17" width="${wNn}" height="15" rx="4" fill="#e87a6a" fill-opacity="0.88"/>`;
+          svg += `<text x="104" y="28" fill="#0b0f17" font-family="ui-monospace,monospace" font-size="9" font-weight="700">cost ${nn.cost} (SUB-OPTIMAL!)</text>`;
+
+          svg += '<text x="86" y="56" text-anchor="end" fill="#e4b363" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">Brute 7!</text>';
+          svg += `<rect x="96" y="45" width="${wBf.toFixed(1)}" height="15" rx="4" fill="#e4b363" fill-opacity="0.88"/>`;
+          svg += `<text x="104" y="56" fill="#0b0f17" font-family="ui-monospace,monospace" font-size="9" font-weight="700">5,040 tours · cost 59</text>`;
+
+          svg += '<text x="86" y="84" text-anchor="end" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">Held-Karp</text>';
+          svg += `<rect x="96" y="73" width="${wHk.toFixed(1)}" height="15" rx="4" fill="${improved ? "#5fd3a7" : "#6eb5ff"}" fill-opacity="0.9"/>`;
+          if (improved) {
+            svg += `<text x="${(96 + wHk + 8).toFixed(1)}" y="84" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="9" font-weight="700">cost ${hk.cost} OPT · ${hk.ops} ops (3.7x less!)</text>`;
+          } else {
+            svg += `<text x="104" y="84" fill="#0b0f17" font-family="ui-monospace,monospace" font-size="9" font-weight="700">cost ${hk.cost} (stubbed NN)</text>`;
+          }
+
+          tspSvg.innerHTML = svg;
+          tspNn.textContent = `cost ${nn.cost}`;
+          tspBf.textContent = `5,040 tours`;
+          tspHk.textContent = `cost ${hk.cost} (${hk.ops})`;
+          tspNote.textContent = improved
+            ? `Held-Karp bitmask DP found exact OPT=${hk.cost} in ${hk.ops} transitions (vs 5,040 tours & NN ${nn.cost})!`
+            : `Currently stubbed at NN cost ${hk.cost}. Implement bitmask DP transitions in algorithm.js!`;
+        }
+
+        stepBtn.addEventListener("click", () => {
+          if (stage < 3) stage += 1;
+          renderTree();
+        });
+        resetBtn.addEventListener("click", () => {
+          stage = 0;
+          renderTree();
+        });
+        runTspBtn.addEventListener("click", () => {
+          renderTsp();
+        });
+
+        renderTree();
+        renderTsp();
+      study-notes.md: |
+        # Lesson 19 · Tree DP & Bitmask Subset DP — Held-Karp TSP (O(n²2ⁿ) vs O(n!))
+
+        ## ကိုးကားစာအုပ်များ (Canonical Books)
+        1. **Dasgupta, Papadimitriou & Vazirani (DPV)**, *Algorithms* (2008), §6.6 (*TSP*) & §6.7 (*Independent Sets in Trees*)
+        2. **Jon Kleinberg & Éva Tardos**, *Algorithm Design* (2005), §10.2 (*Independent Set on Trees*)
+        3. **Tim Roughgarden**, *Algorithms Illuminated*, Part 4, Ch. 21 (*Held-Karp TSP*)
+        4. **Michael Held & Richard M. Karp** (1962), *J. SIAM* 10(1)
+
+        ## ၁။ Tree DP — Maximum Weight Independent Set in O(V) (DPV §6.7 · KT §10.2)
+        - General Graph တွင် NP-hard ဖြစ်သော်လည်း Tree တွင် Root $u$ ကို ဖြုတ်လိုက်လျှင် Subtrees များ ၁၀၀% သီးခြားဖြစ်သွား၍ Linear $O(V)$ Post-Order DP ဖြင့် ဖြေရှင်းနိုင်သည်:
+          - `inc[u] = w[u] + sum(exc[c])` ($u$ ကို ယူလျှင် သားများကို မယူရ)
+          - `exc[u] = sum(max(inc[c], exc[c]))` ($u$ ကို မယူလျှင် သားတိုင်းအတွက် အကောင်းဆုံး ယူ)
+
+        ## ၂။ Bitwise Subset Encoding & Held-Karp TSP (1962)
+        - Subset $S \subseteq \{0,\dots,n-1\}$ ကို $n$-bit integer `mask` ဖြင့် ကိုယ်စားပြု:
+          - Membership: `(mask & (1 << v)) !== 0`, Add: `mask | (1 << v)`, Full set: `(1 << n) - 1`.
+        - Recurrence: $C(S, j) = \min_{i \in S \setminus \{j\}} \bigl[C(S \setminus \{j\}, i) + d(i, j)\bigr]$.
+        - Complexity: $O(n^2 2^n)$ vs Brute Force $O(n!)$ — $n = 20$ တွင် $19! \approx 1.2 \times 10^{17}$ (နှစ်ပေါင်း ၃,၈၀၀) မှ $4.2 \times 10^8$ (၀.၄ စက္ကန့်)!
+
+  slides:
+    - id: s1-tree-dp-mis
+      contentType: html
+      name: "Tree Post-Order DP — Why NP-Hard Independent Set Collapses to O(V) on Trees"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg19a" cx="22%" cy="14%" r="85%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="62%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid19a" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg19a)"/>
+          <rect width="1600" height="900" fill="url(#grid19a)"/>
+
+          <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">MODULE 5 · LESSON 19 · TREE DP &amp; BITMASK SUBSET DP</text>
+          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">Tree Post-Order DP: Turning NP-Hard Independent Set into O(V)</text>
+          <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
+
+          <!-- Left: 7-Node Weighted Tree Post-Order Propagation -->
+          <text x="84" y="232" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">I. POST-ORDER SUBTREE INDEPENDENCE (DPV §6.7 · KT §10.2)</text>
+
+          <line x1="400" y1="340" x2="230" y2="480" stroke="rgba(148,163,184,0.5)" stroke-width="2.6"/>
+          <line x1="400" y1="340" x2="570" y2="480" stroke="rgba(148,163,184,0.5)" stroke-width="2.6"/>
+          <line x1="230" y1="480" x2="145" y2="626" stroke="rgba(148,163,184,0.5)" stroke-width="2.4"/>
+          <line x1="230" y1="480" x2="315" y2="626" stroke="rgba(148,163,184,0.5)" stroke-width="2.4"/>
+          <line x1="570" y1="480" x2="485" y2="626" stroke="rgba(148,163,184,0.5)" stroke-width="2.4"/>
+          <line x1="570" y1="480" x2="655" y2="626" stroke="rgba(148,163,184,0.5)" stroke-width="2.4"/>
+
+          <!-- Root 0 (picked) -->
+          <circle cx="400" cy="340" r="32" fill="#142925" stroke="#5fd3a7" stroke-width="3.2"/>
+          <text x="400" y="348" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="22" font-weight="700">10</text>
+          <text x="400" y="294" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">in = 36, out = 26  ⇒ OPT = 36!</text>
+
+          <!-- Mid 1, 2 (excluded) -->
+          <circle cx="230" cy="480" r="28" fill="#151d2e" stroke="#e4b363" stroke-width="2.4"/>
+          <text x="230" y="488" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="20">9</text>
+          <text x="122" y="486" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17">(in=9, out=13)</text>
+
+          <circle cx="570" cy="480" r="28" fill="#151d2e" stroke="#e4b363" stroke-width="2.4"/>
+          <text x="570" y="488" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="20">4</text>
+          <text x="678" y="486" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17">(in=4, out=13)</text>
+
+          <!-- Leaves 3,4,5,6 (picked) -->
+          <circle cx="145" cy="626" r="26" fill="#142925" stroke="#5fd3a7" stroke-width="2.8"/>
+          <text x="145" y="633" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">7</text>
+          <text x="145" y="676" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16">(7, 0)</text>
+
+          <circle cx="315" cy="626" r="26" fill="#142925" stroke="#5fd3a7" stroke-width="2.8"/>
+          <text x="315" y="633" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">6</text>
+          <text x="315" y="676" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16">(6, 0)</text>
+
+          <circle cx="485" cy="626" r="26" fill="#142925" stroke="#5fd3a7" stroke-width="2.8"/>
+          <text x="485" y="633" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">8</text>
+          <text x="485" y="676" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16">(8, 0)</text>
+
+          <circle cx="655" cy="626" r="26" fill="#142925" stroke="#5fd3a7" stroke-width="2.8"/>
+          <text x="655" y="633" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">5</text>
+          <text x="655" y="676" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16">(5, 0)</text>
+
+          <text x="400" y="736" text-anchor="middle" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="20">Green nodes = Max Independent Set (10 + 7 + 6 + 8 + 5 = 36, zero shared edges!)</text>
+
+          <line x1="766" y1="210" x2="766" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <!-- Right: Tree DP Recurrence & General Graph Contrast -->
+          <text x="820" y="232" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19" font-weight="700">II. TWO-STATE TREE RECURRENCE (LINEAR O(V))</text>
+
+          <text x="820" y="294" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">1. Include node u (children MUST be excluded):</text>
+          <text x="848" y="338" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="23">in[u]  =  w[u]  +  Σ_(c ∈ ch(u)) out[c]</text>
+
+          <line x1="820" y1="378" x2="1500" y2="378" stroke="rgba(242,237,228,0.12)"/>
+
+          <text x="820" y="428" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="20" font-weight="700">2. Exclude node u (children free to choose best):</text>
+          <text x="848" y="472" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="23">out[u] =  Σ_(c ∈ ch(u)) max( in[c], out[c] )</text>
+
+          <line x1="820" y1="514" x2="1500" y2="514" stroke="rgba(242,237,228,0.12)"/>
+
+          <text x="820" y="564" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">WHY TREES SUCCEED WHERE GRAPHS FAIL:</text>
+          <text x="820" y="606" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">• General graphs have cycles → subtrees share cross-edges → NP-hard!</text>
+          <text x="820" y="644" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">• Trees are acyclic → removing u cleanly separates every child subtree!</text>
+          <text x="820" y="684" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="20">• Each edge visited once in post-order DFS ⇒ exact O(V) time!</text>
+
+          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: DPV §6.7 (Independent Sets in Trees) · Kleinberg &amp; Tardos §10.2 (Tree DP)</text>
+        </svg>
+
+    - id: s2-bitmask-held-karp
+      contentType: html
+      name: "Held-Karp Bitmask TSP (1962) — O(n²2ⁿ) vs O(n!) Factorial Barrier"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg19b" cx="76%" cy="16%" r="85%">
+              <stop offset="0%" stop-color="#192136"/>
+              <stop offset="65%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid19b" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg19b)"/>
+          <rect width="1600" height="900" fill="url(#grid19b)"/>
+
+          <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">BITMASK SUBSET DP · HELD &amp; KARP (1962) · DPV §6.6 · ROUGHGARDEN CH. 21</text>
+          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">Held-Karp TSP: Compressing (n − 1)! Tours into O(n² · 2ⁿ) States</text>
+          <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
+
+          <!-- Left: Why Order Inside S Doesn't Matter! -->
+          <text x="84" y="232" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">I. THE HELD-KARP STATE INSIGHT (DPV §6.6)</text>
+          <text x="84" y="272" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">To extend a partial tour from city 0, you do NOT need the full permutation</text>
+          <text x="84" y="306" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">of visited cities — ONLY (1) the SET S visited, and (2) the LAST city j!</text>
+
+          <!-- Bitmask Cell Visual -->
+          <text x="84" y="366" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17" font-weight="700">BITMASK REPRESENTATION OF SUBSET S = {0, 1, 3} → mask = 11 (0b01011):</text>
+          <rect x="84" y="384" width="90" height="52" fill="rgba(148,163,184,0.08)" stroke="rgba(242,237,228,0.2)"/>
+          <text x="129" y="416" text-anchor="middle" fill="#64748b" font-family="ui-monospace,monospace" font-size="20">0</text>
+          <text x="129" y="456" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="14">bit 4</text>
+
+          <rect x="180" y="384" width="90" height="52" fill="rgba(95,211,167,0.22)" stroke="#5fd3a7" stroke-width="2"/>
+          <text x="225" y="416" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">1</text>
+          <text x="225" y="456" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="14">bit 3 ✓</text>
+
+          <rect x="276" y="384" width="90" height="52" fill="rgba(148,163,184,0.08)" stroke="rgba(242,237,228,0.2)"/>
+          <text x="321" y="416" text-anchor="middle" fill="#64748b" font-family="ui-monospace,monospace" font-size="20">0</text>
+          <text x="321" y="456" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="14">bit 2</text>
+
+          <rect x="372" y="384" width="90" height="52" fill="rgba(95,211,167,0.22)" stroke="#5fd3a7" stroke-width="2"/>
+          <text x="417" y="416" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">1</text>
+          <text x="417" y="456" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="14">bit 1 ✓</text>
+
+          <rect x="468" y="384" width="90" height="52" fill="rgba(228,179,99,0.24)" stroke="#e4b363" stroke-width="2.2"/>
+          <text x="513" y="416" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="20" font-weight="700">1</text>
+          <text x="513" y="456" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="14">bit 0 ✓</text>
+
+          <line x1="84" y1="494" x2="718" y2="494" stroke="rgba(242,237,228,0.14)"/>
+          <text x="84" y="544" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">C(S, j) = min_(i ∈ S \ {j}) [ C(S \ {j}, i) + d(i, j) ]</text>
+          <text x="84" y="592" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19">• States: 2ⁿ subsets × n endpoints = O(n · 2ⁿ)</text>
+          <text x="84" y="630" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19">• Transition: O(n) next cities ⇒ Total O(n² · 2ⁿ)!</text>
+          <text x="84" y="674" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="19">• Still unbeaten for worst-case exact TSP since 1962 (60+ years!).</text>
+
+          <line x1="766" y1="210" x2="766" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <!-- Right: Growth Table (n-1)! vs n^2 2^n -->
+          <text x="820" y="232" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19" font-weight="700">II. WHY n² · 2ⁿ CRUSHES (n − 1)! FACTORIAL GROWTH</text>
+
+          <line x1="820" y1="274" x2="1508" y2="274" stroke="rgba(242,237,228,0.22)" stroke-width="1.5"/>
+          <text x="832" y="308" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16" font-weight="700">CITIES n</text>
+          <text x="990" y="308" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="16" font-weight="700">BRUTE (n − 1)!</text>
+          <text x="1250" y="308" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">HELD-KARP n²·2ⁿ</text>
+          <line x1="820" y1="322" x2="1508" y2="322" stroke="rgba(242,237,228,0.14)"/>
+
+          <text x="842" y="370" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20">n = 8</text>
+          <text x="990" y="370" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="20">5,040</text>
+          <text x="1250" y="370" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="20">1,351 transitions</text>
+
+          <line x1="820" y1="392" x2="1508" y2="392" stroke="rgba(242,237,228,0.08)"/>
+          <text x="842" y="440" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20">n = 12</text>
+          <text x="990" y="440" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="20">39,916,800</text>
+          <text x="1250" y="440" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="20">589,824 (68×!)</text>
+
+          <line x1="820" y1="462" x2="1508" y2="462" stroke="rgba(242,237,228,0.08)"/>
+          <text x="842" y="510" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20">n = 16</text>
+          <text x="990" y="510" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="20">1.31 × 10¹²</text>
+          <text x="1250" y="510" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="20">1.68 × 10⁷ (78,000×!)</text>
+
+          <line x1="820" y1="532" x2="1508" y2="532" stroke="rgba(242,237,228,0.08)"/>
+          <text x="842" y="582" fill="#e4b363" font-family="ui-monospace,monospace" font-size="21" font-weight="700">n = 20</text>
+          <text x="990" y="582" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="21" font-weight="700">1.21 × 10¹⁷</text>
+          <text x="1250" y="582" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="21" font-weight="700">4.19 × 10⁸ (2.9×10⁸×!)</text>
+          <line x1="820" y1="606" x2="1508" y2="606" stroke="rgba(242,237,228,0.22)" stroke-width="1.5"/>
+
+          <text x="820" y="660" fill="#e87a6a" font-family="system-ui,sans-serif" font-size="20">• At n = 20, Brute Force takes ~3,800 YEARS on a 1 GHz core!</text>
+          <text x="820" y="700" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="20">• Held-Karp Bitmask DP finishes in under 0.5 SECONDS!</text>
+
+          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: Held &amp; Karp (1962) J. SIAM · DPV §6.6 · Tim Roughgarden, Algorithms Illuminated Pt. 4 Ch. 21</text>
+        </svg>
+
+    - id: s3-subset-engineering
+      contentType: html
+      name: "Senior Engineering — Flat TypedArray Bitmasks, Submask O(3ⁿ) & Scaling Beyond n=25"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg19c" cx="50%" cy="12%" r="88%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="65%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid19c" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg19c)"/>
+          <rect width="1600" height="900" fill="url(#grid19c)"/>
+
+          <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">SENIOR BITMASK ENGINEERING · CACHE, MEMORY &amp; INDUSTRIAL TSP</text>
+          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">Flat Bitmask Arrays, O(3ⁿ) Submasks &amp; Industrial TSP Solvers</text>
+          <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
+
+          <text x="84" y="232" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">01 · FLAT INT32ARRAY LAYOUT</text>
+          <text x="84" y="274" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Never allocate 2²⁰ nested JS arrays!</text>
+          <text x="84" y="314" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Flatten (mask, u) into one buffer:</text>
+          <text x="96" y="354" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17">dp[mask * n + u]  (Int32Array)</text>
+          <text x="84" y="402" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• At n = 20: 2²⁰ × 20 × 4B = 80 MB</text>
+          <text x="102" y="436" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">contiguous RAM with zero GC pauses!</text>
+          <text x="84" y="484" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="19">• Bitwise popcount ordering lets you</text>
+          <text x="102" y="518" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="19">drop old layers (rolling bitmask RAM!).</text>
+
+          <line x1="542" y1="210" x2="542" y2="740" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <text x="582" y="232" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">02 · SUBMASK ENUMERATION O(3ⁿ)</text>
+          <text x="582" y="274" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">Need to split subset mask into sub + rest?</text>
+          <text x="582" y="324" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="17">for (s = mask; s &gt; 0; s = (s-1) &amp; mask)</text>
+          <text x="582" y="376" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• By the Binomial Theorem:</text>
+          <text x="596" y="416" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18">Σ C(n, k) · 2ᵏ = (1 + 2)ⁿ = 3ⁿ!</text>
+          <text x="582" y="466" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Powers PostgreSQL multi-way SQL</text>
+          <text x="600" y="500" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">bushy join trees &amp; Steiner Tree DP!</text>
+
+          <line x1="1044" y1="210" x2="1044" y2="740" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <text x="1084" y="232" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">03 · BEYOND n = 25 (REAL LOGISTICS)</text>
+          <text x="1084" y="274" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Held-Karp hits memory wall near n ≈ 25.</text>
+          <text x="1084" y="320" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="19">• Concorde TSP Solver: Branch-and-Cut</text>
+          <text x="1102" y="354" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">+ Linear Programming solved 85,900</text>
+          <text x="1102" y="388" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">chip-wiring cities to proven optimality!</text>
+          <text x="1084" y="438" fill="#e4b363" font-family="system-ui,sans-serif" font-size="19">• Fast Guarantees (Module 8!):</text>
+          <text x="1102" y="472" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">Christofides 1.5-approximation (MST +</text>
+          <text x="1102" y="506" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">Matching) &amp; Lin–Kernighan 2-opt/3-opt!</text>
+
+          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: Roughgarden Pt. 4 Ch. 21 · Applegate et al. (Concorde TSP) · DPV §6.6–6.7</text>
+        </svg>
+
+    - id: s4-recap
+      contentType: html
+      name: "Lesson 19 & Module 5 Capstone Recap — Next: Module 6 Graph Algorithms"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg19d" cx="20%" cy="20%" r="80%">
+              <stop offset="0%" stop-color="#172033"/>
+              <stop offset="100%" stop-color="#0b0f17"/>
+            </radialGradient>
+            <pattern id="grid19d" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <style>
+            .title{font:700 42px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .h2{font:700 24px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f2ede4}
+            .body{font:500 19.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#c6cedb}
+            .tag{font:700 17px ui-monospace,monospace;letter-spacing:2px;fill:#5fd3a7}
+            .cite{font:600 16px ui-monospace,monospace;fill:#8c96a8}
+          </style>
+          <rect width="1600" height="900" fill="url(#bg19d)"/>
+          <rect width="1600" height="900" fill="url(#grid19d)"/>
+
+          <text x="90" y="76" class="tag">LESSON 19 RECAP · MODULE 5 CAPSTONE COMPLETE</text>
+          <text x="90" y="136" class="title">Tree DP၊ Held-Karp TSP နဲ့ Module 5 စုစည်းချက်</text>
+          <line x1="90" y1="162" x2="1510" y2="162" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <text x="90" y="232" class="h2" fill="#5fd3a7">၁။ Post-Order Tree DP — O(V) Max Independent Set</text>
+          <text x="90" y="270" class="body">in[u] နှင့် out[u] ဖြင့် General Graph တွင် NP-hard ပြဿနာကို Tree ပေါ် O(V) ဖြေရှင်း</text>
+          <line x1="90" y1="302" x2="770" y2="302" stroke="rgba(242,237,228,0.1)"/>
+
+          <text x="90" y="358" class="h2" fill="#e4b363">၂။ Bitwise Subset Encoding (mask ∈ [0, 2ⁿ − 1])</text>
+          <text x="90" y="396" class="body">Integer တစ်လုံးတည်းဖြင့် Subset S ကို O(1) bit ops (&amp;, |, ^) ဖြင့် ကိုယ်စားပြု</text>
+          <line x1="90" y1="428" x2="770" y2="428" stroke="rgba(242,237,228,0.1)"/>
+
+          <text x="90" y="484" class="h2" fill="#6eb5ff">၃။ Held-Karp TSP: O(n²2ⁿ) vs O(n!)</text>
+          <text x="90" y="522" class="body">8-City တွင် NN cost 74 နှင့် 5,040 tours ကို 1,351 ops ဖြင့် OPT 59 အတိအကျ ရှာ</text>
+          <line x1="90" y1="554" x2="770" y2="554" stroke="rgba(242,237,228,0.1)"/>
+
+          <text x="90" y="610" class="h2" fill="#b89cf7">၄။ Flat TypedArrays, O(3ⁿ) Submasks &amp; Concorde</text>
+          <text x="90" y="648" class="body">dp[mask*n + u] cache speed · n &gt; 25 တွင် Branch-and-Cut နှင့် Christofides 1.5-approx</text>
+
+          <line x1="825" y1="196" x2="825" y2="755" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <text x="870" y="232" class="tag" fill="#e4b363">CANONICAL BOOK REFERENCES</text>
+          <text x="870" y="290" class="h2">• DPV — §6.6–6.7 · KT §10.2</text>
+          <text x="894" y="324" class="body">TSP Bitmask DP &amp; Tree Independent Set</text>
+          <text x="870" y="384" class="h2">• Tim Roughgarden — Pt. 4 Ch. 21</text>
+          <text x="894" y="418" class="body">Algorithms Illuminated: Held-Karp TSP</text>
+          <text x="870" y="478" class="h2">• Held &amp; Karp (1962) — J. SIAM</text>
+          <text x="894" y="512" class="body">Dynamic Programming for Sequencing</text>
+
+          <line x1="870" y1="558" x2="1485" y2="558" stroke="rgba(228,179,99,0.28)"/>
+          <text x="870" y="606" class="tag" fill="#e4b363">MODULE 5 COMPLETE (L16 → L19)</text>
+          <text x="870" y="642" class="body">DAGs · Hirschberg · Knapsack/Interval · Bitmask TSP</text>
+          <text x="870" y="698" class="h2" fill="#5fd3a7">Next · Module 6 (L20) → Graph Theory: BFS, DFS &amp; SCC</text>
+
+          <line x1="90" y1="802" x2="1510" y2="802" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
+          <text x="90" y="842" class="cite">Algorithm Analysis &amp; Design (Burmese) · Lesson 19 Complete — Edit TREE_WEIGHTS in algorithm.js to watch OPT shift!</text>
+        </svg>
+
+  whiteboardAssets:
+    # Bitwise Subset Encoding & Held-Karp State Space (strictly inside 250..1100, 150..650)
+    - {
+        id: hk-title,
+        kind: text,
+        x: 265,
+        y: 162,
+        width: 820,
+        height: 46,
+        text: "Bitmask Encoding: Subsets as Integers",
+        fontSize: 36,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: hk-b1,
+        kind: rectangle,
+        x: 265,
+        y: 232,
+        width: 390,
+        height: 146,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: hk-b1t,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 252,
+        width: 390,
+        height: 36,
+        text: "Test & Add Bit v",
+        fontSize: 28,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: hk-b1f,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 304,
+        width: 390,
+        height: 36,
+        text: "mask & (1<<v) | (1<<v)",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: hk-arr,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 660,
+        y: 288,
+        width: 42,
+        height: 32,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: hk-b2,
+        kind: rectangle,
+        x: 708,
+        y: 232,
+        width: 380,
+        height: 146,
+        rounded: true,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: hk-b2t,
+        kind: text,
+        align: center,
+        x: 708,
+        y: 252,
+        width: 380,
+        height: 36,
+        text: "Held-Karp State",
+        fontSize: 28,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: hk-b2f,
+        kind: text,
+        align: center,
+        x: 708,
+        y: 304,
+        width: 380,
+        height: 36,
+        text: "dp[mask][u] in O(n*2^n)",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: hk-bot,
+        kind: rectangle,
+        x: 265,
+        y: 416,
+        width: 823,
+        height: 160,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: hk-bot1,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 440,
+        width: 823,
+        height: 38,
+        text: "dp[mask|(1<<v)][v] = min(..., dp[mask][u] + d[u][v])",
+        fontSize: 28,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: hk-bot2,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 500,
+        width: 823,
+        height: 38,
+        text: "n=20: 19! (3800 yrs) -> 4.2e8 ops (0.4 sec)! QED",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: hk-chk,
+        kind: freedraw,
+        stroke: check,
+        x: 1034,
+        y: 438,
+        width: 42,
+        height: 42,
+        strokeColor: "#2f9e44",
+      }
+
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 9619
+
+runtime:
+  kind: webcontainer
+  adapterVersion: 1
+  defaultMode: live
+  initCommand: pnpm install
+  runCommand: pnpm dev
+  expectedPort: 5173
+  environment: {}
+
+scenes:
+  - id: tree-dp-independent-set
+    chapter: "Tree DP — NP-Hard Independent Set ကို Tree ပေါ်မှာ O(V) ဖြေရှင်းခြင်း"
+    narration: >-
+      [[mark:s1-start]] မင်္ဂလာပါ ခင်ဗျာ။ Algorithm Analysis and Design Module 5 ရဲ့
+      နောက်ဆုံးသင်ခန်းစာ ၁၉ — Tree DP နဲ့ Held-Karp Bitmask TSP ကနေ ကြိုဆိုပါတယ်။
+      [[mark:s1-books]] ဒီသင်ခန်းစာကို DPV အခန်း ၆ ဒသမ ၆ နဲ့ ၆ ဒသမ ၇၊ Kleinberg နဲ့ Tardos
+      အခန်း ၁၀ ဒသမ ၂၊ Tim Roughgarden ရဲ့ Algorithms Illuminated Part 4 အခန်း ၂၁ နဲ့
+      ၁၉၆၂ Michael Held နဲ့ Richard Karp တို့ရဲ့ သုတေသနအပေါ် အခြေခံထားပါတယ်။
+      [[mark:s1-tree]] ဘယ်ဘက်က 7-node weighted tree ကို ကြည့်ပါ။ ကပ်ရက် edge ချိတ်နေတဲ့ node နှစ်ခုကို
+      ပြိုင်တူ မရွေးဘဲ စုစုပေါင်းအလေးချိန် အများဆုံး ရွေးတဲ့ Maximum Independent Set ဟာ General Graph
+      မှာ NP-hard ဖြစ်ပေမဲ့ Tree မှာတော့ Root ကို ဖြုတ်လိုက်တာနဲ့ Subtree တွေ ၁၀၀ ရာခိုင်နှုန်း
+      သီးခြားဖြစ်သွားလို့ Linear O of V နဲ့ ဖြေရှင်းနိုင်ပါတယ်။
+      [[mark:s1-rec]] ညာဘက် ဖော်မြူလာနှစ်ကြောင်းကို ကြည့်ပါ။ Node u ကို ယူရင် သားတွေကို မယူရလို့
+      in of u ဟာ w of u plus sum of out of c ဖြစ်ပြီး၊ Node u ကို မယူရင် သားတိုင်းအတွက် in နဲ့ out
+      ထဲက အကြီးဆုံးကို ပေါင်းယူပါတယ်။ အောက်ဆုံးအရွက်ကနေ အပေါ် Root အထိ Post-order DFS တစ်ခေါက်တည်းနဲ့
+      OPT ၃၆ — Root ၁၀ နဲ့ အရွက် ၇၊ ၆၊ ၈၊ ၅ ကို ရရှိသွားပါတယ်။
+    sources:
+      - {
+          title: "Dasgupta, Papadimitriou & Vazirani (DPV) — §6.7 (Independent Sets in Trees)",
+          url: "https://people.eecs.berkeley.edu/~vazirani/algorithms.html",
+        }
+      - {
+          title: "Kleinberg & Tardos — Algorithm Design, §10.2 (Independent Set on Trees)",
+          url: "https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259",
+        }
+    actions:
+      - {
+          id: show-s1,
+          type: slide.show,
+          at: { mark: s1-start, offsetMs: -400 },
+          slideId: s1-tree-dp-mis,
+        }
+      - id: start-runtime
+        type: runtime.start
+        at: { mark: s1-books }
+        timeoutMs: 45000
+        retry: { maxAttempts: 2, delayMs: 500 }
+      - { id: pt-s1-t, type: slide.point, at: { mark: s1-tree }, target: { x: 0.25, y: 0.50 } }
+      - { id: pt-s1-r, type: slide.point, at: { mark: s1-rec }, target: { x: 0.74, y: 0.44 } }
+
+  - id: bitmask-tsp-held-karp
+    chapter: "Math from Scratch: Bitwise Subset Encoding နဲ့ Held-Karp TSP (O(n²2ⁿ) vs O(n!))"
+    narration: >-
+      [[mark:wb-open]] အခု Traveling Salesman Problem ကို Brute Force O of n factorial ကနေ
+      Held-Karp O of n squared 2 power n အထိ ဘယ်လို ချုံ့သလဲ Whiteboard မှာ Bitmask အခြေခံကနေ
+      ကြည့်ကြမယ်။
+      [[mark:wb-bits]] မြို့ n မြို့ထဲက သွားပြီးသား အစု Subset S ကို n-bit integer mask တစ်လုံးတည်းနဲ့
+      သိမ်းပါတယ်။ မြို့ v ပါမပါကို mask bitwise-and 1 shift-left v နဲ့ စစ်ပြီး၊ အသစ်ထည့်ချင်ရင်
+      mask bitwise-or 1 shift-left v နဲ့ O of 1 တည်း ထည့်လိုက်ပါတယ်။
+      [[mark:wb-st]] Held-Karp ရဲ့ မဟာအတွေးအခေါ်က မြို့ ၀ ကနေ ဆက်သွားဖို့ အရင်သွားခဲ့တဲ့
+      အစီအစဉ်တစ်ခုလုံးကို မသိဘဲ သွားပြီးသား အစု mask နဲ့ နောက်ဆုံးရောက်နေတဲ့ မြို့ u နှစ်ခုတည်းပဲ
+      သိရင် လုံလောက်တယ်ဆိုတာပါ။
+      [[mark:wb-bot]] State အရေအတွက် n times 2 power n မှာ နောက်မြို့ v တစ်ခုစီ ကူးတိုင်း
+      dp of mask or bit v at v ကို update လုပ်သွားလို့ မြို့ ၂၀ မှာ Brute Force နှစ်ပေါင်း ၃,၈၀၀ ကနေ
+      ၀ ဒသမ ၄ စက္ကန့်အထိ ပြုတ်ကျသွားပါတယ်။
+      [[mark:s2-open]] ဒီ n factorial နဲ့ n squared 2 power n ကွာခြားချက်ကို Slide မှာ ဂဏန်းအတိအကျနဲ့ ကြည့်ပါ။
+      [[mark:s2-mask]] ဘယ်ဘက်မှာ Subset 0 comma 1 comma 3 ကို Binary 01011 — integer ၁၁ အဖြစ်
+      ကိုယ်စားပြုထားပုံနဲ့ C of S comma j recurrence ကို တွေ့ရပါမယ်။ ၁၉၆၂ ကတည်းက ဒီနေ့အထိ နှစ်ပေါင်း
+      ၆၀ ကျော် ကြာပေမဲ့ worst-case exact TSP အတွက် Held-Karp ထက် ပိုမြန်တဲ့ general algorithm
+      မတွေ့သေးပါဘူး။
+      [[mark:s2-tab]] ညာဘက်ဇယားကို ကြည့်ပါ။ မြို့ ၈ မြို့မှာ ၅,၀၄၀ tours ကနေ ၁,၃၅၁ ops၊
+      မြို့ ၁၆ မြို့မှာ ၇၈,၀၀၀ ဆ၊ မြို့ ၂၀ မှာတော့ ၂၉၀ သန်းဆအထိ ပြတ်သားစွာ ကွာသွားပါတယ်။
+      [[mark:open-lab]] ကဲ၊ ညာဘက် Live Interactive Lab ကို ဖွင့်ပြီး 7-node Tree DP ကို
+      အောက်ကနေ အပေါ် အဆင့်ဆင့် တွက်ကြည့်ကာ algorithm.js ထဲမှာ Held-Karp Bitmask TSP ကို
+      တိုက်ရိုက် ရေးထည့်ပြီး 8-city optimal tour cost ၅၉ ကို ရှာကြည့်ကြရအောင်ပါ။
+    sources:
+      - {
+          title: "Dasgupta, Papadimitriou & Vazirani (DPV) — §6.6 (The Traveling Salesman Problem)",
+          url: "https://people.eecs.berkeley.edu/~vazirani/algorithms.html",
+        }
+      - {
+          title: "Tim Roughgarden — Algorithms Illuminated, Part 4, Ch. 21 (Held-Karp TSP)",
+          url: "https://www.algorithmsilluminated.org/",
+        }
+    actions:
+      - { id: close-s1, type: slide.close, at: { mark: wb-open } }
+      - {
+          id: wb-open,
+          type: whiteboard.apply,
+          at: { mark: wb-open },
+          open: true,
+          upsertIds: [hk-title],
+          drawMs: 700,
+        }
+      - {
+          id: wb-bits,
+          type: whiteboard.apply,
+          at: { mark: wb-bits },
+          upsertIds: [hk-b1, hk-b1t, hk-b1f],
+          drawMs: 1100,
+        }
+      - {
+          id: wb-st,
+          type: whiteboard.apply,
+          at: { mark: wb-st },
+          upsertIds: [hk-arr, hk-b2, hk-b2t, hk-b2f],
+          drawMs: 1300,
+        }
+      - {
+          id: wb-bot,
+          type: whiteboard.apply,
+          at: { mark: wb-bot },
+          upsertIds: [hk-bot, hk-bot1, hk-bot2, hk-chk],
+          drawMs: 1300,
+        }
+      - { id: wb-close, type: whiteboard.apply, at: { mark: s2-open }, open: false }
+      - { id: show-s2, type: slide.show, at: { mark: s2-open }, slideId: s2-bitmask-held-karp }
+      - { id: pt-s2-m, type: slide.point, at: { mark: s2-mask }, target: { x: 0.25, y: 0.48 } }
+      - { id: pt-s2-t, type: slide.point, at: { mark: s2-tab }, target: { x: 0.74, y: 0.50 } }
+      - { id: close-s2, type: slide.close, at: { mark: open-lab } }
+      - id: wait-ready
+        type: runtime.waitForReady
+        at: { mark: open-lab }
+        timeoutMs: 30000
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: open-preview
+        type: preview.open
+        at: { afterAction: wait-ready }
+        timeoutMs: 10000
+        mode: docked
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: expect-lab-title
+        type: expect.preview
+        at: { afterAction: open-preview }
+        timeoutMs: 5000
+        target: { by: testId, value: lab-title }
+        textContains: "Tree Post-Order DP"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: collapse-dock
+        type: runtime.collapseDock
+        at: { afterAction: expect-lab-title }
+
+  - id: live-tree-and-heldkarp-code
+    chapter: "လက်တွေ့ Lab — Post-Order Tree DP နဲ့ Held-Karp Bitmask TSP ကုဒ်"
+    narration: >-
+      [[mark:l1-open]] ညာဘက် Live Lab အပေါ်ပိုင်း 7-node Tree မှာ Post-Order Propagation ကို
+      အဆင့်ဆင့် စမ်းကြည့်ကြမယ်။
+      [[mark:l1-t1]] Step Bottom-Up ပထမတစ်ချက် နှိပ်လိုက်မယ် — အောက်ဆုံးအရွက် ၇၊ ၆၊ ၈၊ ၅ တွေရဲ့
+      in နဲ့ out တွေ ပြည့်သွားပါပြီ။
+      [[mark:l1-t2]] ဒုတိယတစ်ချက်မှာ အလယ်တန်း ၉ နဲ့ ၄ က သူတို့ကိုယ်တိုင် ယူတာထက် အရွက်တွေ
+      ပေါင်းယူတဲ့ out ၁၃ စီက ပိုကြီးနေတာ တွေ့ရပါပြီ။
+      [[mark:l1-t3]] တတိယတစ်ချက်မှာ Root ၁၀ ကို ယူပြီး အလယ်တန်းချန်ကာ အရွက် ၄ ခု ပေါင်းလိုက်တော့
+      OPT ၃၆ အစိမ်းရောင် အတိအကျ လင်းလာပါပြီ။
+      [[mark:l1-p1]] အောက်ဘက်က 8-City TSP မှာ Solve TSP နှိပ်ကြည့်မယ်။ Nearest-Neighbor Greedy က
+      cost ၇၄ နဲ့ ထောင်ချောက်မိနေပြီး Brute 7 factorial က tours ၅,၀၄၀ စစ်ရပါတယ်။
+      [[mark:l1-sel]] အခု ဘယ်ဘက် algorithm.js ထဲက solveTSPHeldKarp ဖန်ရှင်ကို ကြည့်ပါ။
+      [[mark:l1-type]] Bitmask 1 ကနေ full mask 2 power n minus 1 အထိ loop ပတ်ပြီး dp of mask or bit v
+      ကို update လုပ်တဲ့ Held-Karp Bitmask DP ကို အခုပဲ တိုက်ရိုက် ထည့်ရေးလိုက်မယ်။
+      [[mark:l1-p2]] ကဲ၊ Solve TSP ပြန်နှိပ်ကြည့်မယ်။ [[mark:l1-res]] ကြည့်လိုက်ပါ။
+      Held-Karp Bitmask DP ဟာ အကောင်းဆုံး tour cost ၅၉ ကို ၁,၃၅၁ transitions တည်းနဲ့ —
+      Greedy ၇၄ ကို အနိုင်ယူပြီး 7 factorial ၅,၀၄၀ tours ထက် ၃ ဒသမ ၇ ဆ သက်သာစွာ
+      ရှာပေးသွားကြောင်း မျက်မြင် အတည်ပြုလိုက်ပါပြီ။
+    sources:
+      - {
+          title: "Michael Held & Richard M. Karp (1962) · DPV §6.6–6.7",
+          url: "https://people.eecs.berkeley.edu/~vazirani/algorithms.html",
+        }
+    actions:
+      - { id: open-algo, type: workspace.openFile, at: { mark: l1-open }, path: algorithm.js }
+      - {
+          id: pt-tree,
+          type: preview.point,
+          at: { mark: l1-open },
+          target: { by: testId, value: tree-panel },
+        }
+      - id: click-t1
+        type: preview.click
+        at: { mark: l1-t1 }
+        timeoutMs: 5000
+        target: { by: testId, value: tree-step-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-t1
+        type: expect.preview
+        at: { afterAction: click-t1 }
+        timeoutMs: 5000
+        target: { by: testId, value: tree-meta }
+        textContains: "STAGE 1 / 3"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-t2
+        type: preview.click
+        at: { mark: l1-t2 }
+        timeoutMs: 5000
+        target: { by: testId, value: tree-step-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-t2
+        type: expect.preview
+        at: { afterAction: click-t2 }
+        timeoutMs: 5000
+        target: { by: testId, value: tree-meta }
+        textContains: "STAGE 2 / 3"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-t3
+        type: preview.click
+        at: { mark: l1-t3 }
+        timeoutMs: 5000
+        target: { by: testId, value: tree-step-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-t3
+        type: expect.preview
+        at: { afterAction: click-t3 }
+        timeoutMs: 5000
+        target: { by: testId, value: tree-meta }
+        textContains: "OPT = 36"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-p1
+        type: preview.click
+        at: { mark: l1-p1 }
+        timeoutMs: 5000
+        target: { by: testId, value: run-tsp-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-nn74
+        type: expect.preview
+        at: { afterAction: click-p1 }
+        timeoutMs: 5000
+        target: { by: testId, value: tsp-nn }
+        textContains: "cost 74"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: sel-hk
+        type: editor.select
+        at: { mark: l1-sel }
+        target:
+          file: algorithm.js
+          text: "export function solveTSPHeldKarp(dist = TSP_DIST) {"
+          occurrence: 1
+      - id: type-hk
+        type: editor.type
+        at: { mark: l1-type }
+        cadence: block
+        target:
+          file: algorithm.js
+          after: "export function solveTSPHeldKarp(dist = TSP_DIST) {\n"
+          occurrence: 1
+        text: |
+          const n = dist.length;
+          const FULL = 1 << n;
+          const dp = Array.from({ length: FULL }, () => new Array(n).fill(Infinity));
+          dp[1][0] = 0;
+          let ops = 0;
+          for (let mask = 1; mask < FULL; mask += 1) {
+            if (!(mask & 1)) continue;
+            for (let u = 0; u < n; u += 1) {
+              if (dp[mask][u] === Infinity) continue;
+              for (let v = 1; v < n; v += 1) {
+                if (mask & (1 << v)) continue;
+                ops += 1;
+                const nm = mask | (1 << v);
+                const c = dp[mask][u] + dist[u][v];
+                if (c < dp[nm][v]) dp[nm][v] = c;
+              }
+            }
+          }
+          let best = Infinity;
+          for (let u = 1; u < n; u += 1) best = Math.min(best, dp[FULL - 1][u] + dist[u][0]);
+          return { cost: best, ops };
+      - id: expect-reload
+        type: expect.preview
+        at: { afterAction: type-hk }
+        timeoutMs: 8000
+        target: { by: testId, value: lab-title }
+        textContains: "Tree Post-Order DP"
+        retry: { maxAttempts: 3, delayMs: 500 }
+      - id: click-p2
+        type: preview.click
+        at: { mark: l1-p2 }
+        timeoutMs: 5000
+        target: { by: testId, value: run-tsp-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-hk59
+        type: expect.preview
+        at: { afterAction: click-p2 }
+        timeoutMs: 5000
+        target: { by: testId, value: tsp-hk }
+        textContains: "cost 59"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - {
+          id: pt-tsp,
+          type: preview.point,
+          at: { mark: l1-res },
+          target: { by: testId, value: tsp-panel },
+        }
+
+  - id: senior-bitmask-engineering
+    chapter: "Senior Engineering — Flat TypedArrays၊ O(3ⁿ) Submasks နဲ့ Concorde TSP"
+    narration: >-
+      [[mark:s3-open]] Bitmask Subset DP ကို Production စနစ်တွေမှာ အမြန်ဆုံး run ဖို့နဲ့
+      n ၂၅ ထက် ကျော်သွားရင် ဘာလုပ်ရမလဲ သုံးချက် ကြည့်ကြမယ်။
+      [[mark:s3-flat]] ပထမ — Nested array ၂ ၂၀ ခု ဆောက်ရင် Garbage Collector ရပ်တန့်သွားပါမယ်။
+      dp of mask times n plus u ဆိုပြီး Int32Array တစ်ပြားတည်း flatten ထားရင် n ၂၀ မှာ 80 MB
+      contiguous RAM တည်းနဲ့ L2 cache အမြန်ဆုံး ပြေးနိုင်ပါတယ်။
+      [[mark:s3-sub]] ဒုတိယ — Submask iteration ပါ။ s equals s minus 1 bitwise-and mask ဆိုတဲ့
+      trick လေးနဲ့ subset တိုင်းရဲ့ submask အားလုံးကို ပတ်တဲ့အခါ Binomial Theorem အရ စုစုပေါင်း
+      O of 3 power n တည်း ကြာပြီး PostgreSQL bushy join plan နဲ့ Steiner Tree DP တွေမှာ သုံးပါတယ်။
+      [[mark:s3-con]] တတိယ — မြို့ ၂၅ ထက် ကျော်သွားရင် Held-Karp RAM ပြည့်သွားလို့
+      Concorde TSP Solver လို Branch-and-Cut plus LP Cutting Planes နဲ့ မြို့ ၈၅,၉၀၀ အထိ
+      ဖြေရှင်းကြသလို Module 8 မှာ သင်မယ့် Christofides 1.5-approximation ကိုလည်း သုံးကြပါတယ်။
+    sources:
+      - {
+          title: "Tim Roughgarden — Algorithms Illuminated Pt. 4 Ch. 21 · Applegate et al. (Concorde TSP)",
+          url: "https://www.algorithmsilluminated.org/",
+        }
+    actions:
+      - { id: show-s3, type: slide.show, at: { mark: s3-open }, slideId: s3-subset-engineering }
+      - { id: pt-s3-1, type: slide.point, at: { mark: s3-flat }, target: { x: 0.19, y: 0.44 } }
+      - { id: pt-s3-2, type: slide.point, at: { mark: s3-sub }, target: { x: 0.50, y: 0.44 } }
+      - { id: pt-s3-3, type: slide.point, at: { mark: s3-con }, target: { x: 0.81, y: 0.44 } }
+
+  - id: recap-and-module5-bridge
+    chapter: "အနှစ်ချုပ်၊ Module 5 စုစည်းချက်နဲ့ ကိုယ်တိုင် စမ်းသပ်ရမယ့် လေ့ကျင့်ခန်း"
+    narration: >-
+      [[mark:s4-open]] သင်ခန်းစာ ၁၉ ရဲ့ အနှစ်ချုပ် ၄ ချက်ကို ပြန်စုစည်းကြည့်မယ်။
+      [[mark:s4-12]] ပထမ — Post-Order Tree DP ဟာ General Graph မှာ NP-hard ဖြစ်တဲ့ Independent Set ကို
+      in နဲ့ out နှစ်ခုတည်းနဲ့ Tree ပေါ်မှာ O of V ဖြေရှင်းပေးခဲ့ပါတယ်။ ဒုတိယ — Bitwise mask ဖြင့်
+      Subset S ကို integer တစ်လုံးတည်း O of 1 စစ်နိုင် ပေါင်းနိုင်ခဲ့ပါတယ်။
+      [[mark:s4-34]] တတိယ — Held-Karp Bitmask TSP ဟာ 8-City မှာ NN ၇၄ ကို ၅၉ နဲ့ အနိုင်ယူပြီး
+      5,040 tours မှ 1,351 ops သို့ ချုံ့နိုင်ခဲ့ပါတယ်။ စတုတ္ထ — Production မှာ Flat Int32Array၊
+      O of 3 power n submask နဲ့ n ကြီးရင် Branch-and-Cut ကို သုံးကြပါတယ်။
+      [[mark:s4-try]] အခု Pause လုပ်ပြီး algorithm.js ထိပ်က TREE_WEIGHTS ထဲမှာ အလယ် node ၉ ကို
+      ၂၀ ပြောင်းကြည့်ပါ — Root ၁၀ နဲ့ အရွက်တွေအစား အလယ် node ကို ရွေးသွားပုံကို ကိုယ်တိုင် စမ်းကြည့်ပါ။
+      [[mark:s4-next]] ဒီနေ့နဲ့အတူ Module 5 — Dynamic Programming သင်ခန်းစာ ၄ ခုလုံး ပြီးဆုံးသွားပါပြီ။
+      ရှေ့ဆက်မယ့် Module 6 မှာတော့ Graph Theory — BFS၊ DFS၊ SCC၊ Minimum Spanning Trees နဲ့
+      Shortest Paths တွေကို ဆက်လက် လေ့လာကြမယ် ခင်ဗျာ။
+    sources:
+      - {
+          title: "DPV §6.6–6.7 · Kleinberg & Tardos §10.2 · Roughgarden Pt. 4 Ch. 21 · Held & Karp (1962)",
+          url: "https://people.eecs.berkeley.edu/~vazirani/algorithms.html",
+        }
+    actions:
+      - { id: show-s4, type: slide.show, at: { mark: s4-open }, slideId: s4-recap }
+      - { id: pt-s4-12, type: slide.point, at: { mark: s4-12 }, target: { x: 0.27, y: 0.40 } }
+      - { id: pt-s4-34, type: slide.point, at: { mark: s4-34 }, target: { x: 0.27, y: 0.68 } }
+      - { id: close-s4, type: slide.close, at: { mark: s4-try } }
+      - id: sel-try
+        type: editor.select
+        at: { mark: s4-try }
+        target:
+          file: algorithm.js
+          text: "export const TREE_WEIGHTS = [10, 9, 4, 7, 6, 8, 5];"
+          occurrence: 1
+      - id: expect-file-hk
+        type: expect.file
+        at: { afterAction: sel-try }
+        path: algorithm.js
+        contains: "const nm = mask | (1 << v);"
+
+checks:
+  - { type: timing.p95Ms, max: 300 }
