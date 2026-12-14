@@ -424,9 +424,14 @@ lesson:
 
         ## ၃။ Weighted Interval Scheduling (KT §6.1–6.2)
         - Recurrence: $\text{OPT}(j) = \max\bigl(v_j + \text{OPT}(p(j)),\; \text{OPT}(j - 1)\bigr)$, $\text{OPT}(0) = 0$.
-        - `n = 14` benchmark: EFT Greedy = `$14` (မှား!), Naive Recursion = `$48` (`1,153` calls), Tabulated DP = **`$48` (`14` steps — 82.4× faster!)**။
+        - First 6 jobs hand-trace (`J1..J6`): $p = [0,0,0,1,1,3,3]$, $M = [0,2,9,9,13,13,21]$ — DP picks `J2+J6 = $21` while EFT Greedy picks `J1+J3+J5 = $6`!
+        - `n = 14` benchmark: EFT Greedy = `$14` (မှား!), Naive Recursion = `$48` (`1,153` calls), Tabulated DP = **`$48` (`14` steps — 82.4× faster!)** — `FindSolution(14)` backtracks `{J14, J10, J6, J2} = $14+$13+$12+$9 = $48` in $O(n)$ time.
 
-        ## ၄။ DP ဘယ်အချိန် ကျရှုံးသလဲ (CLRS §14.3)
+        ## ၄။ CLRS §14.1 Rod Cutting Hand-Trace (`p = [1, 5, 8, 9, 10]`)
+        - $r[0..5] = [0, 1, 5, 8, 10, 13]$, first-cut table $s[1..5] = [1, 2, 3, 2, 2]$.
+        - $n = 4$ တွင် မဖြတ်ဘဲရောင်းလျှင် $p[4] = 9$ သာရသော်လည်း $2 + 2$ ဖြတ်လျှင် $r[4] = 10$ ရရှိသည်။
+
+        ## ၅။ DP ဘယ်အချိန် ကျရှုံးသလဲ (CLRS §14.3)
         - **Longest Simple Path** on general graphs တွင် Subproblems များသည် ဘုံ vertex မထပ်ရဟူသော ကန့်သတ်ချက်ကြောင့် **Independent မဟုတ်** သဖြင့် Optimal Substructure ပျက်စီး၍ DP မရပါ (NP-hard!)။
 
   slides:
@@ -543,6 +548,131 @@ lesson:
           <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: DPV §6.1 · Jeff Erickson, Algorithms Ch. 3 · CLRS 4e Ch. 14 · Kleinberg &amp; Tardos §6.1</text>
         </svg>
 
+    - id: s1b-wis-hand-trace
+      contentType: html
+      name: "Concrete Hand-Trace: Weighted Interval Scheduling M[0..6] vs EFT Greedy Trap"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg16e" cx="20%" cy="14%" r="86%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="62%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid16e" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg16e)"/>
+          <rect width="1600" height="900" fill="url(#grid16e)"/>
+
+          <text x="84" y="84" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">CONCRETE HAND-TRACE BEFORE ABSTRACT PROOF · EXACT LAB DATA (J1..J6)</text>
+          <text x="84" y="142" fill="#f6f1e7" font-family="Georgia,serif" font-size="44" font-weight="700">Filling M[0..6] by Hand — Why EFT Greedy Loses $21 vs $6!</text>
+          <line x1="84" y1="170" x2="1516" y2="170" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
+
+          <!-- Left: Exact Table for J1..J6 -->
+          <text x="84" y="218" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">I. STEP-BY-STEP TABLE ON FIRST 6 LAB JOBS (SORTED BY FINISH TIME)</text>
+
+          <rect x="84" y="236" width="820" height="40" rx="6" fill="rgba(18,24,37,0.92)" stroke="rgba(242,237,228,0.18)"/>
+          <text x="108" y="262" fill="#e4b363" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">JOB</text>
+          <text x="182" y="262" fill="#e4b363" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">[s, f]</text>
+          <text x="276" y="262" fill="#e4b363" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">vⱼ</text>
+          <text x="342" y="262" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">p(j)</text>
+          <text x="416" y="262" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">max( vⱼ + M[p(j)], M[j−1] )</text>
+          <text x="794" y="262" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">M[j]</text>
+
+          <!-- Row 0 -->
+          <rect x="84" y="282" width="820" height="44" rx="4" fill="rgba(148,163,184,0.06)"/>
+          <text x="108" y="310" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16">j = 0</text>
+          <text x="182" y="310" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16">—</text>
+          <text x="276" y="310" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16">—</text>
+          <text x="342" y="310" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16">—</text>
+          <text x="416" y="310" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16">Base case: empty prefix = 0</text>
+          <text x="794" y="310" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">$0</text>
+
+          <!-- Row 1 -->
+          <rect x="84" y="332" width="820" height="46" rx="4" fill="rgba(18,24,37,0.72)"/>
+          <text x="108" y="361" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">J1</text>
+          <text x="182" y="361" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">[0, 3]</text>
+          <text x="276" y="361" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">$2</text>
+          <text x="342" y="361" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16">0</text>
+          <text x="416" y="361" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">max( 2 + M[0]=2,  M[0]=0 ) → TAKE</text>
+          <text x="794" y="361" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">$2</text>
+
+          <!-- Row 2 -->
+          <rect x="84" y="384" width="820" height="46" rx="4" fill="rgba(95,211,167,0.12)" stroke="rgba(95,211,167,0.35)"/>
+          <text x="108" y="413" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">J2 ★</text>
+          <text x="182" y="413" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16">[1, 5]</text>
+          <text x="276" y="413" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700">$9</text>
+          <text x="342" y="413" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16">0</text>
+          <text x="416" y="413" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16">max( 9 + M[0]=9,  M[1]=2 ) → TAKE</text>
+          <text x="794" y="413" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">$9</text>
+
+          <!-- Row 3 -->
+          <rect x="84" y="436" width="820" height="46" rx="4" fill="rgba(18,24,37,0.72)"/>
+          <text x="108" y="465" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">J3</text>
+          <text x="182" y="465" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">[3, 6]</text>
+          <text x="276" y="465" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">$2</text>
+          <text x="342" y="465" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16">1</text>
+          <text x="416" y="465" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">max( 2 + M[1]=4,  M[2]=9 ) → SKIP</text>
+          <text x="794" y="465" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">$9</text>
+
+          <!-- Row 4 -->
+          <rect x="84" y="488" width="820" height="46" rx="4" fill="rgba(18,24,37,0.72)"/>
+          <text x="108" y="517" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">J4</text>
+          <text x="182" y="517" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">[4, 8]</text>
+          <text x="276" y="517" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16">$11</text>
+          <text x="342" y="517" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16">1</text>
+          <text x="416" y="517" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">max( 11 + M[1]=13, M[3]=9 ) → TAKE</text>
+          <text x="794" y="517" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17" font-weight="700">$13</text>
+
+          <!-- Row 5 -->
+          <rect x="84" y="540" width="820" height="46" rx="4" fill="rgba(18,24,37,0.72)"/>
+          <text x="108" y="569" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">J5</text>
+          <text x="182" y="569" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">[6, 9]</text>
+          <text x="276" y="569" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">$2</text>
+          <text x="342" y="569" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16">3</text>
+          <text x="416" y="569" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">max( 2 + M[3]=11, M[4]=13 ) → SKIP</text>
+          <text x="794" y="569" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">$13</text>
+
+          <!-- Row 6 -->
+          <rect x="84" y="592" width="820" height="50" rx="6" fill="rgba(95,211,167,0.18)" stroke="#5fd3a7" stroke-width="2"/>
+          <text x="108" y="623" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">J6 ★</text>
+          <text x="182" y="623" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16">[7, 11]</text>
+          <text x="276" y="623" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700">$12</text>
+          <text x="342" y="623" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700">3</text>
+          <text x="416" y="623" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">max( 12 + M[3]=21, M[5]=13 ) → TAKE</text>
+          <text x="794" y="623" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">$21</text>
+
+          <text x="84" y="688" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19.5">• Look at J6: p(6) = 3 because J3 ends at 6 ≤ 7, while M[3] already stores J2 ($9)!</text>
+          <text x="84" y="726" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="19.5">• DP never committed early — it jumps over J4 and composes J2 [1,5] + J6 [7,11] = $21!</text>
+
+          <line x1="934" y1="204" x2="934" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <!-- Right: Greedy Trap + Recursive Explosion -->
+          <text x="968" y="218" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="19" font-weight="700">II. GREEDY FAILURE VS RECURSION BLOWUP</text>
+
+          <rect x="968" y="242" width="548" height="156" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(232,122,106,0.45)" stroke-width="1.6"/>
+          <text x="992" y="276" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="17" font-weight="700">EFT GREEDY (LESSON 13) FAILS!</text>
+          <text x="992" y="312" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16.5">First 6 jobs: picks J1 + J3 + J5 = $6</text>
+          <text x="992" y="344" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16.5">All 14 jobs: picks 7 odd jobs = $14!</text>
+          <text x="992" y="378" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="17">Every $2 job blocks a $9..$14 neighbor!</text>
+
+          <rect x="968" y="422" width="548" height="168" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(228,179,99,0.45)" stroke-width="1.6"/>
+          <text x="992" y="456" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17" font-weight="700">WHY NAIVE RECURSION TAKES 1,153 CALLS</text>
+          <text x="992" y="492" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">opt(14) → opt(13) + opt(11)</text>
+          <text x="992" y="522" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">opt(13) → opt(12) + opt(11)  ← DUP!</text>
+          <text x="992" y="556" fill="#e4b363" font-family="system-ui,sans-serif" font-size="17.5">T(j) = T(j−1) + T(j−3) + 1 grows exponentially!</text>
+
+          <rect x="968" y="614" width="548" height="148" rx="10" fill="rgba(20,41,37,0.85)" stroke="#5fd3a7" stroke-width="2"/>
+          <text x="992" y="648" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">TABULATED DP ON ALL 14 LAB JOBS</text>
+          <text x="992" y="684" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">14 loop steps → M[14] = $48 OPT!</text>
+          <text x="992" y="720" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="17.5">82.4× fewer operations than recursion, 3.4× Greedy!</text>
+
+          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: Kleinberg &amp; Tardos §6.1–6.2 (Weighted Interval Scheduling) · Exact WEIGHTED_JOBS trace in algorithm.js</text>
+        </svg>
+
     - id: s2-weighted-intervals-and-rod
       contentType: html
       name: "Weighted Interval Scheduling (KT §6.1) & Rod Cutting (CLRS §14.1)"
@@ -607,6 +737,109 @@ lesson:
 
           <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
           <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: Kleinberg &amp; Tardos §6.1–6.2 · CLRS 4e §14.1 · Jeff Erickson, Algorithms Ch. 3</text>
+        </svg>
+
+    - id: s2b-rod-cutting-and-backtrack
+      contentType: html
+      name: "CLRS §14.1 Rod Cutting Table (n=1..5) & O(n) Solution Backtracking"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg16f" cx="78%" cy="14%" r="86%">
+              <stop offset="0%" stop-color="#192136"/>
+              <stop offset="62%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid16f" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg16f)"/>
+          <rect width="1600" height="900" fill="url(#grid16f)"/>
+
+          <text x="84" y="84" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">VALUE ALONE IS NOT ENOUGH · RECONSTRUCTING THE OPTIMAL DECISIONS</text>
+          <text x="84" y="142" fill="#f6f1e7" font-family="Georgia,serif" font-size="44" font-weight="700">CLRS §14.1 Rod Cutting Table &amp; O(n) Solution Backtracking</text>
+          <line x1="84" y1="170" x2="1516" y2="170" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
+
+          <!-- Left: CLRS §14.1 Concrete Rod Cutting Trace -->
+          <text x="84" y="218" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">I. CLRS §14.1 ROD CUTTING HAND-TRACE (p = [1, 5, 8, 9, 10])</text>
+
+          <rect x="84" y="238" width="676" height="38" rx="6" fill="rgba(18,24,37,0.92)" stroke="rgba(242,237,228,0.18)"/>
+          <text x="104" y="262" fill="#e4b363" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">n</text>
+          <text x="150" y="262" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">p[n]</text>
+          <text x="224" y="262" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">CANDIDATES p[i] + r[n − i]</text>
+          <text x="606" y="262" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">r[n]</text>
+          <text x="684" y="262" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">s[n]</text>
+
+          <rect x="84" y="284" width="676" height="46" rx="4" fill="rgba(18,24,37,0.72)"/>
+          <text x="104" y="313" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16">1</text>
+          <text x="150" y="313" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16">$1</text>
+          <text x="224" y="313" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15.5">i=1: 1+0 = 1</text>
+          <text x="606" y="313" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">$1</text>
+          <text x="684" y="313" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="16">1</text>
+
+          <rect x="84" y="336" width="676" height="46" rx="4" fill="rgba(18,24,37,0.72)"/>
+          <text x="104" y="365" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16">2</text>
+          <text x="150" y="365" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16">$5</text>
+          <text x="224" y="365" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15.5">i=1: 1+1=2 · i=2: 5+0=5</text>
+          <text x="606" y="365" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">$5</text>
+          <text x="684" y="365" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="16">2</text>
+
+          <rect x="84" y="388" width="676" height="46" rx="4" fill="rgba(18,24,37,0.72)"/>
+          <text x="104" y="417" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16">3</text>
+          <text x="150" y="417" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16">$8</text>
+          <text x="224" y="417" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15.5">1+5=6 · 5+1=6 · 8+0=8</text>
+          <text x="606" y="417" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">$8</text>
+          <text x="684" y="417" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="16">3</text>
+
+          <rect x="84" y="440" width="676" height="50" rx="6" fill="rgba(95,211,167,0.16)" stroke="#5fd3a7" stroke-width="2"/>
+          <text x="104" y="471" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">4</text>
+          <text x="150" y="471" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="16">$9</text>
+          <text x="224" y="471" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">1+8=9 · 5+5=10★ · 8+1=9 · 9+0=9</text>
+          <text x="606" y="471" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">$10</text>
+          <text x="684" y="471" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17" font-weight="700">2</text>
+
+          <rect x="84" y="496" width="676" height="46" rx="4" fill="rgba(18,24,37,0.72)"/>
+          <text x="104" y="525" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16">5</text>
+          <text x="150" y="525" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16">$10</text>
+          <text x="224" y="525" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15.5">1+10=11 · 5+8=13★ · 8+5=13</text>
+          <text x="606" y="525" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">$13</text>
+          <text x="684" y="525" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700">2</text>
+
+          <rect x="84" y="574" width="676" height="178" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(184,156,247,0.4)" stroke-width="1.6"/>
+          <text x="110" y="610" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">PRINT-CUT-ROD-SOLUTION(n) IN O(n):</text>
+          <text x="110" y="646" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="17">while (n &gt; 0) { print(s[n]);  n = n − s[n]; }</text>
+          <text x="110" y="688" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17">n = 4 → s[4]=2 → rem 2 → s[2]=2 → cuts [2, 2] = $10!</text>
+          <text x="110" y="724" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="17">n = 5 → s[5]=2 → rem 3 → s[3]=3 → cuts [2, 3] = $13!</text>
+
+          <line x1="796" y1="204" x2="796" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <!-- Right: FindSolution(14) Backtracking on Weighted Intervals -->
+          <text x="832" y="218" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">II. WEIGHTED INTERVAL BACKTRACKING (KT §6.2)</text>
+          <text x="832" y="256" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19.5">No extra parent array needed! Re-check the binary decision from j = n down to 0:</text>
+
+          <rect x="832" y="280" width="684" height="106" rx="10" fill="rgba(18,24,37,0.9)" stroke="rgba(228,179,99,0.45)" stroke-width="1.6"/>
+          <text x="858" y="316" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17" font-weight="700">if (vⱼ + M[p(j)] ≥ M[j − 1]):  PICK Job j, jump to p(j)</text>
+          <text x="858" y="354" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="17" font-weight="700">else:                          SKIP Job j, step to j − 1</text>
+
+          <text x="832" y="428" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18" font-weight="700">EXACT BACKTRACK ON OUR 14-JOB LAB (M[14] = $48):</text>
+
+          <rect x="832" y="448" width="684" height="54" rx="8" fill="rgba(95,211,167,0.14)" stroke="#5fd3a7"/>
+          <text x="856" y="481" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16.5" font-weight="700">j=14: 14 + M[11](34) = 48 ≥ M[13](36) → PICK J14 [19,23] → j=11</text>
+
+          <rect x="832" y="512" width="684" height="54" rx="8" fill="rgba(95,211,167,0.14)" stroke="#5fd3a7"/>
+          <text x="856" y="545" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16.5" font-weight="700">j=11 skip → j=10: 13 + M[7](21) = 34 → PICK J10 [13,17] → j=7</text>
+
+          <rect x="832" y="576" width="684" height="54" rx="8" fill="rgba(95,211,167,0.14)" stroke="#5fd3a7"/>
+          <text x="856" y="609" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16.5" font-weight="700">j=7 skip → j=6: 12 + M[3](9) = 21 → PICK J6 [7,11] → j=3</text>
+
+          <rect x="832" y="640" width="684" height="54" rx="8" fill="rgba(95,211,167,0.14)" stroke="#5fd3a7"/>
+          <text x="856" y="673" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16.5" font-weight="700">j=3 skip → j=2: 9 + M[0](0) = 9 → PICK J2 [1,5] → j=0 STOP!</text>
+
+          <text x="832" y="738" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">Chosen set = {J2, J6, J10, J14} = $9+$12+$13+$14 = $48 in O(n)!</text>
+
+          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: CLRS 4e §14.1 (EXTENDED-BOTTOM-UP-CUT-ROD) · Kleinberg &amp; Tardos §6.2 (Find-Solution)</text>
         </svg>
 
     - id: s3-dp-failure-engineering
@@ -927,29 +1160,63 @@ scenes:
       - { id: pt-s1-tr, type: slide.point, at: { mark: s1-tree }, target: { x: 0.25, y: 0.48 } }
       - { id: pt-s1-dg, type: slide.point, at: { mark: s1-dag }, target: { x: 0.74, y: 0.48 } }
 
+  - id: weighted-interval-hand-trace
+    chapter: "လက်တွေ့ ဂဏန်းတွက်ချက်မှု — M[0..6] ဇယားနဲ့ Greedy ကျရှုံးမှု"
+    narration: >-
+      [[mark:s1b-open]] သီအိုရီ ဖော်မြူလာထဲ မဝင်ခင် ကျွန်တော်တို့ Live Lab ထဲက ပထမအလုပ် ၆ ခု
+      J1 ကနေ J6 အထိကို ဘောပင်နဲ့ စာရွက်ယူပြီး တစ်တန်းချင်း လက်တွေ့ တွက်ကြည့်ကြရအောင်ပါ။
+      [[mark:s1b-p]] ပထမဆုံး Finish time အလိုက် စီထားတဲ့ အလုပ်တိုင်းအတွက် သူမတိုင်ခင် မထပ်တဲ့
+      အနီးဆုံးအလုပ် p of j ကို ရှာထားပါတယ်။ ဥပမာ J6 ဟာ အချိန် ၇ မှာ စလို့ အချိန် ၆ မှာ ပြီးတဲ့
+      J3 ဟာ p of 6 equals 3 ဖြစ်ပါတယ်။
+      [[mark:s1b-row2]] အခု ဇယားဖြည့်ကြည့်မယ်။ J1 ယူရင် ၂ ဒေါ်လာ။ J2 ရောက်တော့ J2 ကို ယူတဲ့
+      ၉ ဒေါ်လာက J1 ၂ ဒေါ်လာထက် များလို့ M of 2 ဟာ ၉ ဒေါ်လာ ဖြစ်သွားပါတယ်။
+      [[mark:s1b-row4]] J4 ဟာ ၁၁ ဒေါ်လာ တန်ပြီး သူနဲ့မထပ်တဲ့ p of 4 ဟာ J1 ဖြစ်လို့ ၁၁ အပေါင်း
+      M of 1 equals ၁၃ ဒေါ်လာ ရပါတယ်။ J5 ကျတော့ ၂ အပေါင်း M of 3 equals ၁၁ က M of 4 ၁၃ ထက်
+      နည်းလို့ မယူဘဲ ၁၃ ကို ဆက်သယ်သွားပါတယ်။
+      [[mark:s1b-row6]] J6 ကို ကြည့်ပါ — ဒါ DP ရဲ့ အံ့သြစရာ အနှစ်သာရပါပဲ။ J6 တန်ဖိုး ၁၂ အပေါင်း
+      M of p of 6 — M of 3 ၉ ဒေါ်လာ ပေါင်းလိုက်တော့ ၂၁ ဒေါ်လာ ရသွားပါတယ်။ M of 3 ထဲမှာ
+      J2 ၉ ဒေါ်လာ ပါနေပြီးသားမို့ DP က J4 ကို ကျော်ပြီး J2 နဲ့ J6 ကို အလိုအလျောက် တွဲပေးလိုက်တာပါ။
+      [[mark:s1b-greedy]] ညာဘက်မှာ ယှဉ်ကြည့်ပါ။ သင်ခန်းစာ ၁၃ က Earliest Finish Greedy ကတော့
+      ၂ ဒေါ်လာတန် အလုပ်တိုလေးတွေပဲ လိုက်ယူမိပြီး ပထမ ၆ ခုမှာ ၆ ဒေါ်လာ၊ အလုပ် ၁၄ ခုလုံးမှာ
+      ၁၄ ဒေါ်လာပဲ ရကာ အကြီးအကျယ် ကျရှုံးပါတယ်။
+      [[mark:s1b-rec]] တစ်ဖက်မှာ Naive Recursion ကျတော့ opt of 14 ကနေ opt of 11 ကို အကြိမ်ကြိမ်
+      ပြန်တွက်မိလို့ calls ၁,၁၅၃ ကြိမ် ကုန်သွားပေမဲ့ Tabulated DP ကတော့ ၁၄ ကြိမ်တည်းနဲ့
+      အကောင်းဆုံး ၄၈ ဒေါ်လာ ရရှိသွားပါတယ်။
+    sources:
+      - {
+          title: "Kleinberg & Tardos — Algorithm Design, §6.1–6.2 (Weighted Interval Scheduling)",
+          url: "https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259",
+        }
+    actions:
+      - { id: close-s1, type: slide.close, at: { mark: s1b-open } }
+      - { id: show-s1b, type: slide.show, at: { mark: s1b-open }, slideId: s1b-wis-hand-trace }
+      - { id: pt-s1b-p, type: slide.point, at: { mark: s1b-p }, target: { x: 0.22, y: 0.30 } }
+      - { id: pt-s1b-r4, type: slide.point, at: { mark: s1b-row4 }, target: { x: 0.32, y: 0.56 } }
+      - { id: pt-s1b-r6, type: slide.point, at: { mark: s1b-row6 }, target: { x: 0.35, y: 0.68 } }
+      - { id: pt-s1b-gr, type: slide.point, at: { mark: s1b-greedy }, target: { x: 0.77, y: 0.36 } }
+      - { id: pt-s1b-rc, type: slide.point, at: { mark: s1b-rec }, target: { x: 0.77, y: 0.60 } }
+
   - id: erickson-recipe-and-weighted-intervals
     chapter: "Erickson's 2-Step Recipe — Weighted Interval Scheduling နဲ့ Rod Cutting"
     narration: >-
-      [[mark:wb-open]] Jeff Erickson ရဲ့ Algorithms အခန်း ၃ ထဲက DP ရေးနည်း အဆင့် ၂ ဆင့်ကို
-      Whiteboard ပေါ်မှာ အရင် မှတ်သားကြမယ်။
+      [[mark:wb-open]] အခု ဂဏန်းတွေ မြင်ပြီးပြီမို့ Jeff Erickson ရဲ့ Algorithms အခန်း ၃ ထဲက
+      DP ရေးနည်း အဆင့် ၂ ဆင့်ကို Whiteboard ပေါ်မှာ စနစ်တကျ သတ်မှတ်ကြမယ်။
       [[mark:wb-s1]] ပထမအဆင့် — Subproblem ကို စကားလုံးနဲ့ တိတိကျကျ အဓိပ္ပာယ်ဖွင့်ပြီး
-      Recurrence နဲ့ Base Case ကို သက်သေပြပါ။ ဒီအဆင့်ဟာ ၉၀ ရာခိုင်နှုန်း အရေးကြီးဆုံးပါ။
+      Recurrence နဲ့ Base Case ကို Induction နဲ့ သက်သေပြပါ။ DP ပြဿနာတိုင်းမှာ ဒီအဆင့်က
+      ၉၀ ရာခိုင်နှုန်း အရေးကြီးဆုံး ဖြစ်ပါတယ်။
       [[mark:wb-s2]] ဒုတိယအဆင့် — Subproblem DAG မှာ Cycle မရှိကြောင်း စစ်ပြီး Dependency ပြောင်းပြန်
       Topological Order အတိုင်း Array table ထဲ ဖြည့်သွားပါ။
       [[mark:wb-bot]] Weighted Interval Scheduling မှာ Job j ကို ယူရင် v sub j အပေါင်း OPT of p of j၊
       မယူရင် OPT of j minus 1 ဆိုတဲ့ Binary Choice နှစ်ခုထဲက အကြီးဆုံးကို ရွေးလိုက်ရုံနဲ့ n state
-      တည်းမို့ O of n ဖြစ်သွားပါပြီ။
+      တည်းမို့ Tabulation loop ဟာ O of n ဖြစ်သွားပါပြီ။
       [[mark:s2-open]] ဒီ Binary Choice နဲ့ CLRS အခန်း ၁၄ ဒသမ ၁ က Multi-way Rod Cutting ကို Slide မှာ
       ယှဉ်ကြည့်ကြမယ်။
-      [[mark:s2-wis]] ဘယ်ဘက် Weighted Intervals မှာ finish time အလိုက် စီထားပြီး Job j မတိုင်ခင်
-      မထပ်တဲ့ အနီးဆုံးအလုပ် p of j ကို Binary Search နဲ့ ရှာထားရင် Tabulation loop က O of n ပဲ
-      ကြာလို့ စုစုပေါင်း O of n log n နဲ့ အမြတ်အများဆုံး ရပါတယ်။
+      [[mark:s2-wis]] ဘယ်ဘက် Weighted Intervals မှာ finish time အလိုက် စီထားပြီး p of j ကို
+      Binary Search နဲ့ ရှာထားရင် Sorting O of n log n အပေါင်း Tabulation O of n ဖြစ်လို့
+      စုစုပေါင်း O of n log n နဲ့ အမြတ်အများဆုံး ရပါတယ်။
       [[mark:s2-rod]] ညာဘက် CLRS Rod Cutting မှာတော့ အရှည် n ရှိ သံချောင်းကို ပထမဆုံး အပိုင်း i
       ဖြတ်လိုက်ပြီး ကျန်တဲ့ n minus i ကို r of n minus i နဲ့ ပေါင်းတဲ့ Multi-way choice ဖြစ်လို့
       2 power n minus 1 ကနေ O of n squared အထိ ကျဆင်းသွားပါတယ်။
-      [[mark:open-lab]] ကဲ၊ အခု ညာဘက် Live Interactive Lab ကို ဖွင့်ပြီး F of 6 Recursion Tree ကို
-      DAG အဖြစ် ချုံ့ပြကာ algorithm.js ထဲမှာ Weighted Interval Tabulated DP ကို တိုက်ရိုက် ရေးထည့်ပြီး
-      ၁,၁၅၃ calls ကနေ ၁၄ steps အထိ ပြုတ်ကျသွားပုံကို စမ်းသပ်ကြည့်ကြရအောင်ပါ။
     sources:
       - {
           title: "Kleinberg & Tardos — Algorithm Design, §6.1–6.2 (Weighted Interval Scheduling)",
@@ -960,7 +1227,7 @@ scenes:
           url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
         }
     actions:
-      - { id: close-s1, type: slide.close, at: { mark: wb-open } }
+      - { id: close-s1b, type: slide.close, at: { mark: wb-open } }
       - {
           id: wb-open,
           type: whiteboard.apply,
@@ -999,7 +1266,51 @@ scenes:
         }
       - { id: pt-s2-w, type: slide.point, at: { mark: s2-wis }, target: { x: 0.25, y: 0.50 } }
       - { id: pt-s2-r, type: slide.point, at: { mark: s2-rod }, target: { x: 0.74, y: 0.48 } }
-      - { id: close-s2, type: slide.close, at: { mark: open-lab } }
+
+  - id: rod-cutting-and-backtrack-trace
+    chapter: "Rod Cutting ဂဏန်းတွက်ချက်မှုနဲ့ O(n) Solution Backtracking"
+    narration: >-
+      [[mark:s2b-open]] Senior Engineer တစ်ယောက်အတွက် အမြတ် ၄၈ ဒေါ်လာ ဆိုတဲ့ ဂဏန်းတစ်လုံးတည်း
+      ရရုံနဲ့ မလုံလောက်ပါဘူး — တကယ် ဘယ်အလုပ်တွေ ရွေးရမလဲ၊ ဘယ်နေရာက ဖြတ်ရမလဲဆိုတဲ့
+      Solution Reconstruction ကိုပါ O of n နဲ့ ပြန်ထုတ်တတ်ရပါမယ်။
+      [[mark:s2b-rod]] ဘယ်ဘက်က CLRS Section 14.1 Rod Cutting ဇယားကို ကြည့်ပါ။ ဈေးနှုန်း
+      1 comma 5 comma 8 comma 9 comma 10 မှာ n equals 1 မှ 3 အထိ မဖြတ်ဘဲ ရောင်းတာ အမြတ်ဆုံးပါ။
+      [[mark:s2b-r4]] ဒါပေမဲ့ n equals 4 ရောက်တော့ မဖြတ်ဘဲ ရောင်းရင် ၉ ဒေါ်လာပဲ ရပေမဲ့
+      အပိုင်း ၂ နဲ့ ၂ ဖြတ်လိုက်ရင် ၅ အပေါင်း ၅ equals ၁၀ ဒေါ်လာ ရလို့ r of 4 ဟာ ၁၀၊ ပထမဖြတ်ချက်
+      s of 4 ဟာ ၂ ဖြစ်သွားပါတယ်။ n equals 5 မှာလည်း ၂ နဲ့ ၃ ဖြတ်ရင် ၁၃ ဒေါ်လာ ရပါတယ်။
+      [[mark:s2b-print]] အဲဒီ s array လေး သိမ်းထားရုံနဲ့ while n greater than 0 ဆိုပြီး s of n ကို
+      ထုတ်ကာ n ကို s of n နုတ်သွားရင် ဖြတ်ရမယ့် အပိုင်းအားလုံး O of n နဲ့ ထွက်လာပါတယ်။
+      [[mark:s2b-bt]] ညာဘက် Weighted Interval Scheduling မှာဆိုရင် Parent array အပိုတောင် မလိုပါဘူး။
+      n equals 14 ကနေ နောက်ပြန်ဆင်းပြီး v sub j အပေါင်း M of p of j က M of j minus 1 ထက်
+      ကြီးညီရင် Job j ကို ရွေးကာ p of j ကို ခုန်ဆင်း၊ ငယ်ရင် j minus 1 ကို ဆင်းရုံပါပဲ။
+      [[mark:s2b-jobs]] ကျွန်တော်တို့ 14-job Lab ကို နောက်ပြန်စစ်ကြည့်ရင် J14 ၁၄ ဒေါ်လာ၊ J10
+      ၁၃ ဒေါ်လာ၊ J6 ၁၂ ဒေါ်လာနဲ့ J2 ၉ ဒေါ်လာ — လေးခုပေါင်း ၄၈ ဒေါ်လာကို အချိန်လုံးဝမထပ်ဘဲ
+      O of n တည်းနဲ့ ပြန်ထုတ်နိုင်ပါတယ်။
+      [[mark:open-lab]] ကဲ၊ အခု ညာဘက် Live Interactive Lab ကို ဖွင့်ပြီး ပထမအပိုင်းမှာ F of 6
+      Recursion Tree ကို DAG အဖြစ် ချုံ့ပြကာ Naive Recursion calls ၁,၁၅၃ ကြိမ်နဲ့ Greedy
+      ၁၄ ဒေါ်လာ ကျရှုံးပုံကို တိုက်ရိုက် စမ်းသပ်ကြည့်ကြရအောင်ပါ။
+    sources:
+      - {
+          title: "CLRS 4th ed. — §14.1 (EXTENDED-BOTTOM-UP-CUT-ROD & PRINT-CUT-ROD-SOLUTION)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+      - {
+          title: "Kleinberg & Tardos — Algorithm Design, §6.2 (Find-Solution Backtracking)",
+          url: "https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259",
+        }
+    actions:
+      - { id: close-s2, type: slide.close, at: { mark: s2b-open } }
+      - {
+          id: show-s2b,
+          type: slide.show,
+          at: { mark: s2b-open },
+          slideId: s2b-rod-cutting-and-backtrack,
+        }
+      - { id: pt-s2b-r4, type: slide.point, at: { mark: s2b-r4 }, target: { x: 0.28, y: 0.52 } }
+      - { id: pt-s2b-pr, type: slide.point, at: { mark: s2b-print }, target: { x: 0.28, y: 0.74 } }
+      - { id: pt-s2b-bt, type: slide.point, at: { mark: s2b-bt }, target: { x: 0.74, y: 0.38 } }
+      - { id: pt-s2b-jb, type: slide.point, at: { mark: s2b-jobs }, target: { x: 0.74, y: 0.64 } }
+      - { id: close-s2b, type: slide.close, at: { mark: open-lab } }
       - id: wait-ready
         type: runtime.waitForReady
         at: { mark: open-lab }
@@ -1022,8 +1333,8 @@ scenes:
         type: runtime.collapseDock
         at: { afterAction: expect-lab-title }
 
-  - id: live-dag-collapse-and-wis-code
-    chapter: "လက်တွေ့ Lab — DAG Collapse နဲ့ Weighted Interval 1,153 → 14 Steps ကုဒ်"
+  - id: live-dag-collapse-exploration
+    chapter: "လက်တွေ့ Lab (၁) — F(6) DAG Collapse နဲ့ 1,153 Calls Baseline"
     narration: >-
       [[mark:l1-open]] ညာဘက် Live Lab အပေါ်ပိုင်းမှာ F of 6 ရဲ့ Recursion Tree ကို ကြည့်ပါ။
       အနီရောင် node တွေအားလုံး ထပ်တလဲလဲ ပြန်ခေါ်နေလို့ 25 CALLS ဖြစ်နေပါတယ်။
@@ -1031,18 +1342,12 @@ scenes:
       Unique state ၇ ခုတည်း ဖြစ်သွားပြီး ဘယ်ကနေ ညာ တစ်ခါတည်း တွက်သွားနိုင်ပါပြီ။
       [[mark:l1-w1]] အောက်ဘက်က Weighted Intervals n equals 14 မှာ Run Solver နှိပ်ကြည့်မယ်။
       EFT Greedy က ၁၄ ဒေါ်လာပဲ ရပြီး အကြီးအကျယ် မှားသွားပါတယ်။ Naive Recursion က အကောင်းဆုံး
-      ၄၈ ဒေါ်လာ ရပေမဲ့ recursive calls ၁,၁၅၃ ကြိမ် ကုန်နေပါတယ်။
-      [[mark:l1-sel]] အခု ဘယ်ဘက် algorithm.js ထဲက solveWeightedDP ဖန်ရှင်ကို ကြည့်ပါ။
-      [[mark:l1-type]] Kleinberg and Tardos Section 6.2 အတိုင်း Array M ကို ၁ ကနေ n အထိ
-      Bottom-Up loop ပတ်ပြီး max of v plus M of p of j comma M of j minus 1 ကို အခုပဲ ရေးထည့်လိုက်မယ်။
-      [[mark:l1-w2]] ကဲ၊ Run Solver ပြန်နှိပ်ကြည့်မယ်။ [[mark:l1-res]] ကြည့်လိုက်ပါ။
-      Tabulated DP ဟာ တူညီတဲ့ အကောင်းဆုံး ၄၈ ဒေါ်လာကို ၁,၁၅၃ calls အစား ၁၄ steps တည်းနဲ့ —
-      ၈၂ ဆကျော် ပိုမြန်ပြီး Greedy ထက် ၃ ဆခွဲနီးပါး ပိုမြတ်အောင် ဖြေရှင်းသွားကြောင်း
-      မျက်မြင် အတည်ပြုလိုက်ပါပြီ။
+      ၄၈ ဒေါ်လာ ရပေမဲ့ recursive calls ၁,၁၅၃ ကြိမ် ကုန်နေပြီး Tabulated DP နေရာက လောလောဆယ်
+      stub ဖြစ်နေတာ တွေ့ရပါမယ်။
     sources:
       - {
-          title: "Kleinberg & Tardos — Algorithm Design, §6.2 (Iterative Bottom-Up Weighted Intervals)",
-          url: "https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259",
+          title: "DPV §6.1 (Subproblem DAGs) · Kleinberg & Tardos §6.1",
+          url: "https://people.eecs.berkeley.edu/~vazirani/algorithms.html",
         }
     actions:
       - { id: open-algo, type: workspace.openFile, at: { mark: l1-open }, path: algorithm.js }
@@ -1078,6 +1383,25 @@ scenes:
         target: { by: testId, value: wis-rec }
         textContains: "1153c"
         retry: { maxAttempts: 3, delayMs: 250 }
+
+  - id: live-wis-tabulation-code
+    chapter: "လက်တွေ့ Lab (၂) — Bottom-Up Weighted Interval DP (1,153 → 14 Steps)"
+    narration: >-
+      [[mark:l1-sel]] အခု ဒုတိယအပိုင်းမှာ ဘယ်ဘက် algorithm.js ထဲက solveWeightedDP ဖန်ရှင်ကို
+      တိုက်ရိုက် အဆင့်မြှင့်ကြမယ်။
+      [[mark:l1-type]] Kleinberg and Tardos Section 6.2 အတိုင်း p of j ကို အရင်တွက်ပြီး Array M ကို
+      ၁ ကနေ n အထိ Bottom-Up loop ပတ်ကာ max of v plus M of p of j comma M of j minus 1 ကို
+      အခုပဲ ရေးထည့်လိုက်မယ်။
+      [[mark:l1-w2]] ကဲ၊ Run Solver ပြန်နှိပ်ကြည့်မယ်။
+      [[mark:l1-res]] ကြည့်လိုက်ပါ။ Tabulated DP ဟာ တူညီတဲ့ အကောင်းဆုံး ၄၈ ဒေါ်လာကို
+      ၁,၁၅၃ calls အစား ၁၄ steps တည်းနဲ့ — ၈၂ ဆကျော် ပိုမြန်ပြီး Greedy ၁၄ ဒေါ်လာထက်
+      ၃ ဆခွဲနီးပါး ပိုမြတ်အောင် ဖြေရှင်းသွားကြောင်း မျက်မြင် အတည်ပြုလိုက်ပါပြီ။
+    sources:
+      - {
+          title: "Kleinberg & Tardos — Algorithm Design, §6.2 (Iterative Bottom-Up Weighted Intervals)",
+          url: "https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259",
+        }
+    actions:
       - id: sel-dp
         type: editor.select
         at: { mark: l1-sel }

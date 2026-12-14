@@ -453,18 +453,15 @@ lesson:
         4. **Laszlo A. Belady** (1966), *IBM Systems Journal* 5(2) & **Belady–Nelson–Shedler** (1969) (*Belady's Anomaly*)
         5. **Daniel Sleator & Robert Tarjan** (1985), *CACM* 28(2) ($k$-Competitive Online LRU)
 
-        ## ၁။ Belady's Farthest-in-Future (KT Theorem 4.10)
+        ## ၁။ Belady's Farthest-in-Future & Stack Inclusion Property (KT Theorem 4.10)
         - Offline caching တွင် အနာဂတ် request sequence $d_1, \dots, d_m$ ကို ကြိုသိထားလျှင် cache ပြည့်ချိန်၌ **အဝေးဆုံးမှာမှ ပြန်သုံးမည့် (သို့) လုံးဝ မသုံးတော့မည့် page** ကို ထုတ်ပစ်ခြင်းသည် အနည်းဆုံး cache miss ကို ပေးသည်။
-        - **Reduced-Schedule Exchange Proof:** မည်သည့် optimal schedule $S^*$ ကိုမဆို အဆင့် $j$ တိုင်း FF နှင့် တူညီအောင် အစားထိုးနိုင်ပြီး miss အရေအတွက် မတိုးစေပါ။
-        - **Belady's Anomaly (1969):** Sequence `[1,2,3,4,1,2,5,1,2,3,4,5]` တွင် FIFO သည် cache 3 slots ၌ `9` misses ဖြစ်ပြီး 4 slots တိုးလိုက်မှ **`10` misses** ပိုဆိုးသွားသည်! LRU နှင့် Belady OPT သည် Stack Inclusion Property ရှိ၍ ဘယ်တော့မှ Anomaly မဖြစ်ပါ။
+        - Live Lab 15-request trace (`[A,B,C,D,A,B,E,A,B,C,D,E,A,B,C]`, `k=3`): LRU = `13` misses, FIFO = `12` misses, Belady OPT = **`9` misses**!
+        - **Stack Inclusion Property (`Cache(k) ⊆ Cache(k+1)`):** LRU နှင့် Belady OPT သည် Inclusion Property ရှိ၍ Belady's Anomaly (`[1,2,3,4,1,2,5,1,2,3,4,5]`: FIFO `k=3 → 9` vs `k=4 → 10`) လုံးဝ မဖြစ်ပါ။
 
-        ## ၂။ Matroid Theory & Rado–Edmonds Grand Unification
-        - Independence system $M = (S, \mathcal{I})$ သည် အောက်ပါ Axiom ၂ ခု ပြည့်စုံလျှင် **Matroid** ဖြစ်သည်:
-          1. **Hereditary:** $B \in \mathcal{I},\; A \subseteq B \implies A \in \mathcal{I}$.
-          2. **Exchange:** $A, B \in \mathcal{I},\; |A| < |B| \implies \exists x \in B \setminus A$ such that $A \cup \{x\} \in \mathcal{I}$.
-        - **Rado–Edmonds Theorem:** Positive weight function အားလုံးအတွက် Greedy Algorithm သည် Optimal ဖြစ်ခြင်း **if and only if** $(S, \mathcal{I})$ သည် Matroid ဖြစ်သည်။
-        - **Examples:** Graphic Matroid (Kruskal's MST), Linear Independence Matroid (Vector Bases), Unit-Time Job Scheduling Matroid.
-        - **Non-Matroids (Where Greedy Fails):** 0/1 Knapsack, Weighted Interval Scheduling $\implies$ **Module 5 Dynamic Programming!**
+        ## ၂။ Matroid Theory & Rado–Edmonds Proof (CLRS Matroids)
+        - Independence system $M = (S, \mathcal{I})$ သည် **Hereditary** ($B \in \mathcal{I}, A \subseteq B \implies A \in \mathcal{I}$) နှင့် **Exchange** ($|A| < |B| \implies \exists x \in B \setminus A: A \cup \{x\} \in \mathcal{I}$) ၂ ခု ပြည့်စုံလျှင် Matroid ဖြစ်သည်။
+        - **Rado–Edmonds Proof:** Greedy $A$ နှင့် OPT $B$ တွင် $w(b_j) > w(a_j)$ ဖြစ်သော ပထမဆုံး index $j$ ရှိလျှင် $A'=\{a_1,\dots,a_{j-1}\}$, $B'=\{b_1,\dots,b_j\}$ ပေါ် Exchange Axiom သုံးကာ Greedy က $a_j$ ထက် ပိုကြီးသော $x \in B' \setminus A'$ ကို အရင်ရွေးခဲ့ရမည်ဟု Contradiction ရသည်။
+        - **Graphic Matroid (Kruskal's MST):** Forest နှစ်ခု $|A| < |B|$ တွင် $A$ ၌ connected component ပိုများ၍ $B$ ထဲမှ edge $e$ တစ်ချောင်းသည် $A$ ၌ cycle မဖြစ်စေဘဲ ပေါင်းနိုင် → Matroid! 0/1 Knapsack (`W=10`: `{6}` vs `{5,5}`) သည် Exchange ကျိုးပေါက်၍ **Module 5 DP** လိုအပ်သည်။
 
   slides:
     - id: s1-caching-belady
@@ -564,6 +561,75 @@ lesson:
           <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: Kleinberg &amp; Tardos §4.3 (Thm 4.10) · Belady (1966, 1969) · Sleator &amp; Tarjan (1985) CACM</text>
         </svg>
 
+    - id: s1b-belady-15step-and-anomaly-trace
+      contentType: html
+      name: "Live Lab 15-Request Trace (LRU 13 vs Belady 9) & Stack Inclusion Property"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="a15-bg1" cx="18%" cy="6%" r="85%">
+              <stop offset="0%" stop-color="#172033"/>
+              <stop offset="68%" stop-color="#0b0f17"/>
+            </radialGradient>
+            <pattern id="a15-grid1" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.038)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <style>
+            .title{font:700 41px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .h2{font:700 23.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .body{font:500 19px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .math{font:700 19.5px ui-monospace,"SF Mono",Menlo,monospace;fill:#e4b363}
+            .tag{font:700 16px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:1.8px}
+            .cite{font:600 16px system-ui,sans-serif;fill:#94a3b8}
+          </style>
+          <rect width="1600" height="900" fill="url(#a15-bg1)"/>
+          <rect width="1600" height="900" fill="url(#a15-grid1)"/>
+          <text x="90" y="76" class="tag" fill="#e4b363">HAND TRACE &amp; INCLUSION PROPERTY · BELADY (1966) · MATTSON ET AL. (1970)</text>
+          <text x="90" y="134" class="title">Live Lab 15-Step Cache Trace (LRU 13 vs Belady 9) + Stack Inclusion Property</text>
+
+          <!-- Left Plate: Concrete 15-Request Lab Trace -->
+          <rect x="90" y="185" width="720" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(95,211,167,0.36)" stroke-width="1.8"/>
+          <text x="128" y="236" class="tag" fill="#5fd3a7">1. LIVE LAB TRACE: [A,B,C,D,A,B,E,A,B,C,D,E,A,B,C] (k=3)</text>
+
+          <rect x="126" y="264" width="648" height="360" rx="14" fill="#0d1320" stroke="rgba(242,237,228,0.1)"/>
+          <text x="150" y="302" class="math" fill="#94a3b8">Time  Req   Belady OPT Cache       LRU Online Cache</text>
+          <line x1="146" y1="316" x2="754" y2="316" stroke="rgba(242,237,228,0.15)"/>
+          <text x="150" y="352" class="math" fill="#cbd5e1">0..2  A,B,C [A, B, C] (3 misses)   [A, B, C] (3 misses)</text>
+          <text x="150" y="392" class="math" fill="#e4b363">t=3    D    evict C → [A,B,D] (4)  evict A → [B,C,D] (4)</text>
+          <text x="150" y="432" class="math" fill="#5fd3a7">t=4    A    HIT A! (still 4)       MISS! evict B → [C,D,A] (5)</text>
+          <text x="150" y="472" class="math" fill="#5fd3a7">t=5    B    HIT B! (still 4)       MISS! evict C → [D,A,B] (6)</text>
+          <text x="150" y="512" class="math" fill="#6eb5ff">t=6    E    evict D → [A,B,E] (5)  evict D → [A,B,E] (7)</text>
+          <text x="150" y="552" class="math" fill="#5fd3a7">t=7,8  A,B  HIT, HIT! (still 5)    HIT, HIT (still 7)</text>
+          <line x1="146" y1="572" x2="754" y2="572" stroke="rgba(242,237,228,0.15)"/>
+          <text x="150" y="604" class="math" fill="#5fd3a7">Full 15 steps: Belady = 9  vs  FIFO = 12  vs  LRU = 13!</text>
+
+          <rect x="126" y="642" width="648" height="104" rx="14" fill="rgba(232,122,106,0.08)" stroke="rgba(232,122,106,0.34)"/>
+          <text x="152" y="680" class="h2" fill="#e87a6a">Why LRU Cascaded at t=3..5:</text>
+          <text x="152" y="718" class="body">A ဟာ အစောဆုံးသုံးထားလို့ LRU ထုတ်လိုက်မှ နောက် ၁ ချက်အကြာ A ပြန်လာ!</text>
+
+          <!-- Right Plate: Stack Inclusion Property -->
+          <rect x="835" y="185" width="675" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(110,181,255,0.36)" stroke-width="1.8"/>
+          <text x="873" y="236" class="tag" fill="#6eb5ff">2. STACK INCLUSION PROPERTY — WHY LRU NEVER HAS ANOMALY</text>
+
+          <rect x="873" y="264" width="600" height="218" rx="14" fill="#0d1320" stroke="rgba(95,211,167,0.35)"/>
+          <text x="901" y="304" class="h2" fill="#5fd3a7">Inclusion Theorem (Mattson et al., 1970):</text>
+          <text x="901" y="348" class="math" fill="#e4b363">Cache(k) ⊆ Cache(k + 1)  at EVERY time step t!</text>
+          <text x="901" y="392" class="body">• LRU ဟာ မကြာသေးခင်က သုံးထားတဲ့ k ခုကို သိမ်းလို့ k+1 ခုထဲ</text>
+          <text x="901" y="428" class="body">  အမြဲ ပါဝင်နေ ⇒ RAM တိုးလေ Miss လျော့လေ (100% Monotone!)</text>
+          <text x="901" y="464" class="body" fill="#5fd3a7">• Belady OPT လည်း Inclusion Property ရှိ!</text>
+
+          <rect x="873" y="504" width="600" height="242" rx="14" fill="rgba(232,122,106,0.08)" stroke="rgba(232,122,106,0.36)"/>
+          <text x="901" y="544" class="h2" fill="#e87a6a">Where FIFO Breaks Inclusion ([1,2,3,4,1,2,5,…]):</text>
+          <text x="901" y="586" class="math" fill="#cbd5e1">At t=6 (req 5):  FIFO(k=3) = {1, 2, 5}   (1 is IN!)</text>
+          <text x="901" y="626" class="math" fill="#e87a6a">                 FIFO(k=4) = {2, 3, 4, 5} (1 EVICTED!)</text>
+          <text x="901" y="670" class="body">k=3 မှာ ရှိတဲ့ page 1 ဟာ ပိုကြီးတဲ့ k=4 ထဲမှာ မရှိတော့ဘဲ</text>
+          <text x="901" y="708" class="body" fill="#e87a6a">Inclusion ကျိုးပေါက်ကာ k=4 က 9 → 10 misses ပိုဆိုးသွား!</text>
+
+          <rect x="90" y="808" width="1420" height="54" rx="12" fill="rgba(18,24,37,0.75)" stroke="rgba(242,237,228,0.08)"/>
+          <text x="116" y="842" class="cite">Books: Kleinberg &amp; Tardos §4.3 · Belady–Nelson–Shedler (1969) · Mattson et al. (1970) Stack Algorithms</text>
+        </svg>
+
     - id: s2-matroid-unification
       contentType: html
       name: "Matroid Theory & The Rado-Edmonds Grand Unification Theorem"
@@ -620,6 +686,75 @@ lesson:
 
           <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
           <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: CLRS Matroids Chapter (Rado–Edmonds Thm) · Hassler Whitney (1935) · Jeff Erickson Ch. 4</text>
+        </svg>
+
+    - id: s2b-rado-edmonds-proof-and-matroid-test
+      contentType: html
+      name: "Rado–Edmonds Matroid Exchange Proof & Graphic Matroid vs 0/1 Knapsack Test"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="a15-bg2" cx="18%" cy="6%" r="85%">
+              <stop offset="0%" stop-color="#172033"/>
+              <stop offset="68%" stop-color="#0b0f17"/>
+            </radialGradient>
+            <pattern id="a15-grid2" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.038)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <style>
+            .title{font:700 41px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .h2{font:700 23.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .body{font:500 19px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .math{font:700 19.5px ui-monospace,"SF Mono",Menlo,monospace;fill:#e4b363}
+            .tag{font:700 16px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:1.8px}
+            .cite{font:600 16px system-ui,sans-serif;fill:#94a3b8}
+          </style>
+          <rect width="1600" height="900" fill="url(#a15-bg2)"/>
+          <rect width="1600" height="900" fill="url(#a15-grid2)"/>
+          <text x="90" y="76" class="tag" fill="#e4b363">PROOF FROM SCRATCH · RADO–EDMONDS THEOREM · CLRS MATROIDS</text>
+          <text x="90" y="134" class="title">Rado–Edmonds Matroid သက်သေပြချက် + Graphic Matroid (MST) ကို Axiom ၂ ခု စစ်ဆေးခြင်း</text>
+
+          <!-- Left Plate: Rado-Edmonds Exchange Proof -->
+          <rect x="90" y="185" width="715" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(228,179,99,0.36)" stroke-width="1.8"/>
+          <text x="128" y="236" class="tag" fill="#e4b363">1. PROOF: MATROID ⇒ GREEDY IS OPTIMAL FOR ALL w &gt; 0</text>
+
+          <rect x="126" y="264" width="643" height="482" rx="14" fill="#0d1320" stroke="rgba(242,237,228,0.1)"/>
+          <text x="152" y="304" class="body">Greedy A = {a₁, …, aₖ} (descending w) နှင့် OPT B = {b₁, …, bₖ}:</text>
+          <text x="152" y="346" class="math" fill="#6eb5ff">① Claim: w(aᵢ) ≥ w(bᵢ) for every i = 1..k (Stays Ahead!)</text>
+          <line x1="148" y1="366" x2="748" y2="366" stroke="rgba(242,237,228,0.12)"/>
+
+          <text x="152" y="404" class="body">② Suppose for contradiction ∃ first index j with <tspan fill="#e87a6a" font-weight="700">w(bⱼ) &gt; w(aⱼ)</tspan>:</text>
+          <text x="152" y="446" class="math" fill="#f6f1e7">   Let A' = {a₁, …, aⱼ₋₁}  and  B' = {b₁, …, bⱼ}</text>
+          <text x="152" y="484" class="body">   Hereditary ⇒ A', B' ∈ ℐ, with |A'| = j−1 &lt; |B'| = j!</text>
+          <line x1="148" y1="504" x2="748" y2="504" stroke="rgba(242,237,228,0.12)"/>
+
+          <text x="152" y="544" class="math" fill="#5fd3a7">③ By Exchange Axiom: ∃ x ∈ B' \ A' such that A' ∪ {x} ∈ ℐ!</text>
+          <text x="152" y="586" class="body">   Since x ∈ B' = {b₁..bⱼ}:  <tspan fill="#e4b363" font-weight="700">w(x) ≥ w(bⱼ) &gt; w(aⱼ)!</tspan></text>
+          <text x="152" y="628" class="body">   ⇒ Greedy ဟာ aⱼ မတိုင်ခင် x ကို အရင်စစ်ခဲ့ပြီး A' ထဲ ထည့်လို့ ရခဲ့မယ်!</text>
+          <text x="152" y="676" class="math" fill="#e87a6a">④ CONTRADICTION!  ∴ w(A) ≥ w(B) ⇒ Greedy = OPT! Q.E.D.</text>
+          <text x="152" y="720" class="body" fill="#94a3b8">(Module 00a Proof by Contradiction + Exchange Axiom!)</text>
+
+          <!-- Right Plate: Graphic Matroid Verification vs Knapsack -->
+          <rect x="835" y="185" width="675" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(95,211,167,0.36)" stroke-width="1.8"/>
+          <text x="873" y="236" class="tag" fill="#5fd3a7">2. VERIFYING GRAPHIC MATROID (KRUSKAL MST · MODULE 6)</text>
+
+          <rect x="873" y="264" width="600" height="270" rx="14" fill="rgba(95,211,167,0.08)" stroke="rgba(95,211,167,0.35)"/>
+          <text x="901" y="304" class="h2" fill="#5fd3a7">S = Graph Edges E · ℐ = Acyclic Forests:</text>
+          <text x="901" y="346" class="body">① <tspan fill="#6eb5ff" font-weight="700">Hereditary ✓:</tspan> Forest ထဲက edge ဖျက်ရင် cycle မဖြစ်နိုင်!</text>
+          <text x="901" y="390" class="body">② <tspan fill="#e4b363" font-weight="700">Exchange ✓:</tspan> Forest A (|A| &lt; |B|) မှာ connected components:</text>
+          <text x="901" y="432" class="math" fill="#f6f1e7">   comp(A) = |V| − |A|  &gt;  |V| − |B| = comp(B)</text>
+          <text x="901" y="474" class="body">   ⇒ B ထဲက edge e တစ်ချောင်းဟာ A ရဲ့ မတူတဲ့ component ၂ ခု ဆက်!</text>
+          <text x="901" y="514" class="math" fill="#5fd3a7">   ⇒ A ∪ {e} has NO cycle ∈ ℐ! (Kruskal = Instant Corollary!)</text>
+
+          <rect x="873" y="556" width="600" height="190" rx="14" fill="rgba(232,122,106,0.08)" stroke="rgba(232,122,106,0.36)"/>
+          <text x="901" y="596" class="h2" fill="#e87a6a">Contrast — Non-Matroids Fail Exchange:</text>
+          <text x="901" y="638" class="body">• 0/1 Knapsack: W=10, A={6}, B={5,5} → 6+5=11 &gt; 10 ✗</text>
+          <text x="901" y="676" class="body">• Weighted Intervals: A={[2,7]}, B={[0,4],[5,9]} → overlap ✗</text>
+          <text x="901" y="718" class="math" fill="#b89cf7">⇒ Next Module 5: Dynamic Programming solves BOTH!</text>
+
+          <rect x="90" y="808" width="1420" height="54" rx="12" fill="rgba(18,24,37,0.75)" stroke="rgba(242,237,228,0.08)"/>
+          <text x="116" y="842" class="cite">Books: CLRS Matroids Chapter (Theorem 16.11 Rado–Edmonds) · Jeff Erickson Ch. 4 · Whitney (1935)</text>
         </svg>
 
     - id: s3-online-systems
@@ -935,6 +1070,35 @@ scenes:
       - { id: pt-s1-ff, type: slide.point, at: { mark: s1-ff }, target: { x: 0.25, y: 0.48 } }
       - { id: pt-s1-an, type: slide.point, at: { mark: s1-anom }, target: { x: 0.74, y: 0.48 } }
 
+  - id: belady-trace-and-inclusion-property
+    chapter: "Live Lab 15-Request Cache Trace (LRU 13 vs Belady 9) နဲ့ Stack Inclusion Property"
+    narration: >-
+      [[mark:s1b-open]] Belady OPT က LRU ကို ဘယ်လို အနိုင်ယူပြီး FIFO မှာ ဘာလို့ Belady Anomaly
+      ဖြစ်ရသလဲ လက်တွက် trace နဲ့ ကြည့်ကြမယ်။
+      [[mark:s1b-tr]] ဘယ်ဘက်မှာ Live Lab ထဲက 15-request trace ကို ကြည့်ပါ။ t equals 3 မှာ D ဝင်လာချိန်
+      Belady က C ကို ထုတ်လိုက်လို့ t equals 4 နဲ့ 5 မှာ A နဲ့ B နှစ်ခုလုံး HIT ဖြစ်ပြီး 4 misses
+      အတိုင်း ကျန်နေပါတယ်။ LRU ကျတော့ အစောဆုံးသုံးထားတဲ့ A ကို ထုတ်မိလိုက်လို့ နောက် ၁ ချက်အကြာ
+      A ပြန်ဝင်လာချိန် B ထုတ်မိ၊ B ပြန်ဝင်လာချိန် C ထုတ်မိပြီး ၁၅ ချက်မှာ ၁၃ misses အထိ တက်သွားပါတယ်။
+      [[mark:s1b-inc]] ညာဘက်မှာတော့ ၁၉၇၀ Mattson တို့ရဲ့ Stack Inclusion Property ကို ကြည့်ပါ။
+      Cache size k ထဲက page အားလုံးဟာ Cache size k plus 1 ထဲမှာ အမြဲ ပါဝင်နေရင် RAM တိုးလေ
+      Miss လျော့လေ ဖြစ်ပါတယ်။ LRU ဟာ မကြာသေးခင်က သုံးထားတဲ့ k ခုကို သိမ်းလို့ အမြဲ Inclusion
+      မှန်ပေမဲ့ FIFO မှာတော့ k equals 3 မှာ ရှိတဲ့ page 1 ဟာ k equals 4 မှာ အထုတ်ခံလိုက်ရပြီး
+      Anomaly ဖြစ်သွားတာပါ။
+    sources:
+      - {
+          title: "Belady, Nelson & Shedler (1969) & Mattson et al. (1970) Stack Inclusion Property",
+          url: "https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259",
+        }
+    actions:
+      - {
+          id: show-s1b,
+          type: slide.show,
+          at: { mark: s1b-open },
+          slideId: s1b-belady-15step-and-anomaly-trace,
+        }
+      - { id: pt-s1b-tr, type: slide.point, at: { mark: s1b-tr }, target: { x: 0.28, y: 0.50 } }
+      - { id: pt-s1b-in, type: slide.point, at: { mark: s1b-inc }, target: { x: 0.72, y: 0.52 } }
+
   - id: matroid-theory-unification
     chapter: "Math from Scratch: Matroid Axioms နဲ့ Rado-Edmonds Grand Unification"
     narration: >-
@@ -956,16 +1120,13 @@ scenes:
       A က ၆ ကီလို ၁ ခု၊ B က ၅ ကီလို ၂ ခု ရှိနေရင် B ထဲက ဘယ်တစ်ခုကိုမှ A ထဲ ထည့်လို့ ၁၁ ဖြစ်ပြီး
       ကျော်သွားတာမို့ Exchange Axiom ကျိုးပေါက်သွားပါတယ်။ ဒါကြောင့် Knapsack အတွက် Module 5
       Dynamic Programming လိုအပ်လာတာ ဖြစ်ပါတယ်။
-      [[mark:open-lab]] ကဲ၊ အခု ညာဘက် Live Interactive Lab ကို ဖွင့်ပြီး Belady ရဲ့ Future Lookahead
-      Arc တွေနဲ့ Eviction အဆင့်ဆင့်ကို ကိုယ်တိုင် နှိပ်စမ်းကာ algorithm.js ထဲမှာ Farthest-in-Future
-      ကို ရေးထည့်ပြီး LRU နဲ့ FIFO နှစ်ခုလုံးကို အနိုင်ယူပြကြရအောင်ပါ။
     sources:
       - {
           title: "CLRS Matroids & Greedy Methods (Rado–Edmonds Theorem) · Jeff Erickson Ch. 4",
           url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
         }
     actions:
-      - { id: close-s1, type: slide.close, at: { mark: wb-open } }
+      - { id: close-s1b, type: slide.close, at: { mark: wb-open } }
       - {
           id: wb-open,
           type: whiteboard.apply,
@@ -999,7 +1160,41 @@ scenes:
       - { id: show-s2, type: slide.show, at: { mark: s2-open }, slideId: s2-matroid-unification }
       - { id: pt-s2-3, type: slide.point, at: { mark: s2-three }, target: { x: 0.50, y: 0.34 } }
       - { id: pt-s2-k, type: slide.point, at: { mark: s2-knap }, target: { x: 0.50, y: 0.78 } }
-      - { id: close-s2, type: slide.close, at: { mark: open-lab } }
+
+  - id: rado-edmonds-proof-and-graphic-matroid
+    chapter: "Rado–Edmonds Matroid သက်သေပြချက် နဲ့ Graphic Matroid (Kruskal MST) စစ်ဆေးခြင်း"
+    narration: >-
+      [[mark:s2b-open]] Matroid ဖြစ်တာနဲ့ Greedy ဘာလို့ Weight function တိုင်းမှာ Optimal ဖြစ်သွားတာလဲ
+      Rado-Edmonds သီအိုရီကို Module 0 သင်ခန်းစာ 00a က Proof by Contradiction နဲ့ ၄ ဆင့်တည်း
+      သက်သေပြကြည့်မယ်။
+      [[mark:s2b-pr]] Greedy ရွေးတဲ့ A နဲ့ OPT B ကို weight အကြီးကနေ အငယ် စီလိုက်ပါ။ w of b sub j ဟာ
+      w of a sub j ထက် ကြီးတဲ့ ပထမဆုံး index j ရှိတယ်လို့ ဆန့်ကျင်ဘက် ယူဆလိုက်ပါ။ A prime —
+      ပထမ j minus 1 လုံးနဲ့ B prime — ပထမ j လုံးပေါ်မှာ Exchange Axiom သုံးလိုက်တာနဲ့ A prime ထဲ
+      ထည့်လို့ရတဲ့ B prime ထဲက x တစ်ခု ရှိနေရပါမယ်။ [[mark:s2b-pr2]] w of x ဟာ w of b sub j ထက်
+      ကြီးပြီး w of a sub j ထက် ကြီးတာမို့ Greedy ဟာ a sub j မတိုင်ခင် x ကို အရင် ရွေးခဲ့ရမှာ —
+      Contradiction ဖြစ်ပြီး Q.E.D. ရသွားပါပြီ။
+      [[mark:s2b-gr]] ညာဘက်မှာ Module 6 က Kruskal MST — Graphic Matroid ကို Axiom ၂ ခု စစ်ကြည့်ပါ။
+      Forest ထဲက edge ဖျက်ရင် cycle မဖြစ်လို့ Hereditary မှန်ပါတယ်။ Forest A က B ထက် edge နည်းရင်
+      A မှာ connected component ပိုများလို့ B ထဲက edge တစ်ချောင်းဟာ A ရဲ့ မတူတဲ့ component ၂ ခုကို
+      cycle မဖြစ်ဘဲ ဆက်ပေးနိုင်တာမို့ Exchange မှန်ပါတယ်။
+      [[mark:open-lab]] ကဲ၊ အခု ညာဘက် Live Interactive Lab ကို ဖွင့်ပြီး Belady ရဲ့ Future Lookahead
+      Arc တွေနဲ့ Eviction အဆင့်ဆင့်ကို ကိုယ်တိုင် နှိပ်စမ်းကာ algorithm.js ထဲမှာ Farthest-in-Future
+      ကို ရေးထည့်ပြီး LRU ၁၃ misses နဲ့ FIFO ၁၂ misses ကို ၉ misses နဲ့ အနိုင်ယူပြကြရအောင်ပါ။
+    sources:
+      - {
+          title: "CLRS Matroids Chapter (Theorem 16.11 Rado–Edmonds Proof & Graphic Matroids)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - {
+          id: show-s2b,
+          type: slide.show,
+          at: { mark: s2b-open },
+          slideId: s2b-rado-edmonds-proof-and-matroid-test,
+        }
+      - { id: pt-s2b-pr, type: slide.point, at: { mark: s2b-pr }, target: { x: 0.28, y: 0.56 } }
+      - { id: pt-s2b-gr, type: slide.point, at: { mark: s2b-gr }, target: { x: 0.72, y: 0.48 } }
+      - { id: close-s2b, type: slide.close, at: { mark: open-lab } }
       - id: wait-ready
         type: runtime.waitForReady
         at: { mark: open-lab }
@@ -1022,8 +1217,8 @@ scenes:
         type: runtime.collapseDock
         at: { afterAction: expect-lab-title }
 
-  - id: live-belady-eviction-and-code
-    chapter: "လက်တွေ့ Lab — Future Lookahead Eviction နဲ့ 13 → 9 Misses ကုဒ်"
+  - id: live-belady-lookahead-trace
+    chapter: "လက်တွေ့ Lab အပိုင်း ၁ — Belady Future Lookahead Eviction Trace ကြည့်မယ်"
     narration: >-
       [[mark:l1-open]] ညာဘက် Live Lab အပေါ်ပိုင်း Cache မှာ slot ၃ ခု A၊ B၊ C ပြည့်နေပြီး t equals 3 မှာ
       D ဝင်လာချိန် အနီရောင်မျဉ်းကွေးက C ကို t equals 9 အထိ မသုံးသေးလို့ VICTIM အဖြစ် ညွှန်ပြနေပါတယ်။
@@ -1032,17 +1227,12 @@ scenes:
       [[mark:l1-s2]] ဒုတိယတစ်ချက် နှိပ်လိုက်မယ် — t equals 4 မှာ A ဝင်လာတော့ cache ထဲ ရှိနေပြီးသားမို့
       HIT A — miss လုံးဝ မတိုးပါဘူး။
       [[mark:l1-s3]] တတိယတစ်ချက် နှိပ်လိုက်မယ် — t equals 5 မှာ B လည်း HIT B ထပ်ဖြစ်သွားပါပြီ။
-      [[mark:l1-d1]] အခု အောက်က 15-request Policy Duel မှာ Run Policies နှိပ်ကြည့်မယ်။ LRU က ၁၃ misses၊
-      FIFO က ၁၂ misses ဖြစ်နေပြီး Belady ကတော့ stubbed ဖြစ်နေလို့ ၁၂ misses ပဲ ပြနေသေးပါတယ်။
-      [[mark:l1-sel]] ဘယ်ဘက် algorithm.js ထဲက selectFarthestVictim ဖန်ရှင်ကို ကြည့်ပါ။
-      [[mark:l1-type]] Kleinberg and Tardos Section 4.3 အတိုင်း cache slot တိုင်းရဲ့ nextUse ကို ရှာပြီး
-      အဝေးဆုံး ဒါမှမဟုတ် Infinity ဖြစ်တဲ့ victimSlot ကို ပြန်ပေးမယ့် Belady loop ကို အခုပဲ ထည့်ရေးလိုက်မယ်။
-      [[mark:l1-d2]] ကဲ၊ Run Policies ပြန်နှိပ်ကြည့်မယ်။ [[mark:l1-res]] ကြည့်လိုက်ပါ။
-      Belady OPT ဟာ ၁၂ misses ကနေ ၉ misses အထိ ကျဆင်းသွားပြီး LRU ၁၃ misses နဲ့ FIFO ၁၂ misses
-      နှစ်ခုလုံးကို ပြတ်ပြတ်သားသား အနိုင်ယူသွားကြောင်း တိုက်ရိုက် အတည်ပြုလိုက်ပါပြီ။
+      [[mark:l1-d1]] အခု အောက်က 15-request Policy Duel မှာ Run Policies နှိပ်ကြည့်မယ်။ ခုနက လက်တွက်ပြတဲ့
+      အတိုင်း LRU က ၁၃ misses၊ FIFO က ၁၂ misses ဖြစ်နေပြီး Belady ကတော့ slot 0 stub ဖြစ်နေလို့
+      ၁၂ misses ပဲ ပြနေသေးပါတယ်။
     sources:
       - {
-          title: "Kleinberg & Tardos — Algorithm Design, §4.3 (Farthest-in-Future Algorithm)",
+          title: "Kleinberg & Tardos — Algorithm Design, §4.3 (Interactive Belady Lookahead)",
           url: "https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259",
         }
     actions:
@@ -1105,16 +1295,35 @@ scenes:
         target: { by: testId, value: miss-lru }
         textContains: "13 misses"
         retry: { maxAttempts: 3, delayMs: 250 }
+
+  - id: live-belady-farthest-code
+    chapter: "လက်တွေ့ Lab အပိုင်း ၂ — Belady Farthest-in-Future ကုဒ်ဖြည့်ပြီး 13 → 9 Misses"
+    narration: >-
+      [[mark:l2-sel]] အခု ဘယ်ဘက် algorithm.js ထဲက selectFarthestVictim ဖန်ရှင်ကို ကြည့်ပါ။
+      လက်ရှိ အမြဲ slot 0 ကိုပဲ ထုတ်နေလို့ Belady က ၁၂ misses ဖြစ်နေတာပါ။
+      [[mark:l2-type]] Kleinberg and Tardos Section 4.3 အတိုင်း cache slot တိုင်းရဲ့ nextUse ကို
+      trace dot indexOf နဲ့ ရှာပြီး နောက်ထပ် မသုံးတော့ရင် Infinity ထားကာ အဝေးဆုံး victimSlot ကို
+      ပြန်ပေးမယ့် Belady loop ကို အခုပဲ တိုက်ရိုက် ထည့်ရေးလိုက်မယ်။
+      [[mark:l2-d2]] ကဲ၊ Vite reload ဖြစ်သွားပြီဆိုတော့ Run Policies ပြန်နှိပ်ကြည့်မယ်။
+      [[mark:l2-res]] ကြည့်လိုက်ပါ။ Belady OPT ဟာ ၁၂ misses ကနေ ၉ misses အထိ ကျဆင်းသွားပြီး
+      LRU ၁၃ misses နဲ့ FIFO ၁၂ misses နှစ်ခုလုံးကို ပြတ်ပြတ်သားသား အနိုင်ယူသွားကြောင်း
+      တိုက်ရိုက် အတည်ပြုလိုက်ပါပြီ။
+    sources:
+      - {
+          title: "Kleinberg & Tardos — Algorithm Design, §4.3 (Farthest-in-Future Implementation)",
+          url: "https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259",
+        }
+    actions:
       - id: sel-bel
         type: editor.select
-        at: { mark: l1-sel }
+        at: { mark: l2-sel }
         target:
           file: algorithm.js
           text: "export function selectFarthestVictim(cache, trace, nextIdx) {"
           occurrence: 1
       - id: type-bel
         type: editor.type
-        at: { mark: l1-type }
+        at: { mark: l2-type }
         cadence: block
         target:
           file: algorithm.js
@@ -1138,7 +1347,7 @@ scenes:
         retry: { maxAttempts: 3, delayMs: 500 }
       - id: click-d2
         type: preview.click
-        at: { mark: l1-d2 }
+        at: { mark: l2-d2 }
         timeoutMs: 5000
         target: { by: testId, value: run-duel-btn }
         retry: { maxAttempts: 1, delayMs: 0 }
@@ -1152,7 +1361,7 @@ scenes:
       - {
           id: pt-duel,
           type: preview.point,
-          at: { mark: l1-res },
+          at: { mark: l2-res },
           target: { by: testId, value: duel-panel },
         }
 

@@ -416,13 +416,15 @@ lesson:
         ## ၁။ 0/1 Knapsack & The Pseudo-Polynomial Trap (KT §6.4)
         - CLRS §15.2 (`W = 50`): Gold `(10kg, $60)`, Silver `(20kg, $100)`, Bronze `(30kg, $120)`.
           - Fractional Greedy = `$240`; 0/1 Greedy = `$160` (မှား!); **0/1 DP = `$220` (Silver + Bronze)**!
+          - Reverse 1D row trace (`w = 0,10,20,30,40,50`): After Gold `[0,60,60,60,60,60]` $\to$ After Silver `[0,60,100,160,160,160]` $\to$ After Bronze `[0,60,100,160,180,220]`!
         - **1D Loop Direction Magic:**
-          - `for (let w = W; w >= it.w; w--)` (**Reverse**) $\implies$ ပစ္စည်းတစ်ခု **၁ ခါသာ** သုံးခွင့် (**0/1 Knapsack**).
-          - `for (let w = it.w; w <= W; w++)` (**Forward**) $\implies$ အကြိမ်အကန့်အသတ်မရှိ (**Unbounded Knapsack**).
+          - `for (let w = W; w >= it.w; w--)` (**Reverse**) $\implies$ ပစ္စည်းတစ်ခု **၁ ခါသာ** သုံးခွင့် (**0/1 Knapsack** $\to \$220$).
+          - `for (let w = it.w; w <= W; w++)` (**Forward**) $\implies$ အကြိမ်အကန့်အသတ်မရှိ (**Unbounded Knapsack** — Gold 5 ခု $= \$300$!).
         - **Pseudo-Polynomial Trap:** Capacity $W$ ကို Binary ဖြင့် ရေးရန် bit $b = \lceil \log_2(W+1) \rceil$ သာ လို၍ $O(nW) = O(n \cdot 2^b)$ သည် Input Bit-Length အပေါ် **Exponential** ဖြစ်သည်။
 
         ## ₂။ Diagonal Interval DP — Matrix Chain (CLRS §14.2) & RNA (KT §6.5)
-        - Matrix $n$ ခု ကွင်းခတ်နည်းအရေအတွက် = Catalan Number $C_{n-1} = \Omega(4^n / n^{3/2})$.
+        - Matrix $n$ ခု ကွင်းခတ်နည်းအရေအတွက် = Catalan Number $C_{n-1} = \Omega(4^n / n^{3/2})$ ($C_3 = 5, C_9 = 4{,}862, C_{19} \approx 1.77 \times 10^9$).
+        - Lab `p = [10, 30, 5, 60, 10]` diagonal trace: `L=2` (`1500, 9000, 3000`) $\to$ `L=3` (`4500, 4500`) $\to$ `L=4`: $k=1 \implies 7{,}500$, **$k=2 \implies 5{,}000$** `((A1·A2)·(A3·A4))`, $k=3 \implies 10{,}500$ (Naive L→R).
         - Diagonal Fill Order (`len = 2..n`):
           $$m[i, j] = \min_{i \le k < j} \bigl(m[i, k] + m[k+1, j] + p_{i-1} p_k p_j\bigr)$$
           $\implies O(n^3)$ time! RNA Secondary Structure folding (non-crossing base pairs) သည်လည်း တူညီသော Diagonal Interval DP ဖြစ်သည်။
@@ -504,6 +506,112 @@ lesson:
           <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: CLRS 4e §15.2 · Kleinberg &amp; Tardos §6.4 (Pseudo-Polynomial Time) · DPV §6.4</text>
         </svg>
 
+    - id: s1b-knapsack-loop-trace
+      contentType: html
+      name: "Concrete 1D Knapsack Trace: Reverse Loop (0/1 = $220) vs Forward Loop (Unbounded = $300)"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg18e" cx="22%" cy="14%" r="86%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="62%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid18e" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg18e)"/>
+          <rect width="1600" height="900" fill="url(#grid18e)"/>
+
+          <text x="84" y="84" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">CONCRETE 1D ARRAY TRACE · WHY REVERSE LOOP ENFORCES 0/1</text>
+          <text x="84" y="142" fill="#f6f1e7" font-family="Georgia,serif" font-size="44" font-weight="700">Tracing dp[0..50] by Hand: Reverse ($220) vs Forward ($300)</text>
+          <line x1="84" y1="170" x2="1516" y2="170" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
+
+          <!-- Left: Exact 1D Reverse Loop Table -->
+          <text x="84" y="218" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">I. REVERSE LOOP (w = 50 DOWN TO it.w) → 0/1 KNAPSACK</text>
+
+          <rect x="84" y="240" width="760" height="40" rx="6" fill="rgba(18,24,37,0.92)" stroke="rgba(242,237,228,0.18)"/>
+          <text x="104" y="266" fill="#e4b363" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">AFTER ITEM</text>
+          <text x="316" y="266" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">w=0</text>
+          <text x="406" y="266" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">w=10</text>
+          <text x="496" y="266" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">w=20</text>
+          <text x="586" y="266" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">w=30</text>
+          <text x="676" y="266" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">w=40</text>
+          <text x="776" y="266" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">w=50</text>
+
+          <!-- Row 0 -->
+          <rect x="84" y="288" width="760" height="50" rx="4" fill="rgba(148,163,184,0.06)"/>
+          <text x="104" y="319" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16">Init (0 items)</text>
+          <text x="316" y="319" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="17">0</text>
+          <text x="406" y="319" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="17">0</text>
+          <text x="496" y="319" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="17">0</text>
+          <text x="586" y="319" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="17">0</text>
+          <text x="676" y="319" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="17">0</text>
+          <text x="776" y="319" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="17">0</text>
+
+          <!-- Row 1: Gold -->
+          <rect x="84" y="346" width="760" height="54" rx="5" fill="rgba(18,24,37,0.78)" stroke="rgba(228,179,99,0.3)"/>
+          <text x="104" y="379" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700">+ Gold (10, $60)</text>
+          <text x="316" y="379" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="17">0</text>
+          <text x="406" y="379" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17" font-weight="700">60</text>
+          <text x="496" y="379" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17">60</text>
+          <text x="586" y="379" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17">60</text>
+          <text x="676" y="379" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17">60</text>
+          <text x="776" y="379" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17">60</text>
+
+          <!-- Row 2: Silver -->
+          <rect x="84" y="408" width="760" height="54" rx="5" fill="rgba(18,24,37,0.78)" stroke="rgba(110,181,255,0.3)"/>
+          <text x="104" y="441" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700">+ Silver (20,$100)</text>
+          <text x="316" y="441" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="17">0</text>
+          <text x="406" y="441" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="17">60</text>
+          <text x="496" y="441" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="17" font-weight="700">100</text>
+          <text x="586" y="441" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="17" font-weight="700">160</text>
+          <text x="676" y="441" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="17">160</text>
+          <text x="776" y="441" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="17">160</text>
+
+          <!-- Row 3: Bronze -->
+          <rect x="84" y="470" width="760" height="58" rx="6" fill="rgba(95,211,167,0.18)" stroke="#5fd3a7" stroke-width="2.2"/>
+          <text x="104" y="505" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">+ Bronze (30,$120)</text>
+          <text x="316" y="505" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="17">0</text>
+          <text x="406" y="505" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="17">60</text>
+          <text x="496" y="505" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="17">100</text>
+          <text x="586" y="505" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="17">160</text>
+          <text x="676" y="505" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17" font-weight="700">180</text>
+          <text x="776" y="505" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="21" font-weight="700">$220 ★</text>
+
+          <rect x="84" y="556" width="760" height="202" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(95,211,167,0.35)" stroke-width="1.5"/>
+          <text x="110" y="592" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">HOW BRONZE UNLOCKS $220 AT w = 50:</text>
+          <text x="110" y="632" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="17">dp[50] = max( dp[50]=160,  dp[50 − 30] + 120 )</text>
+          <text x="110" y="668" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17">       = max( 160,  dp[20] + 120 ) = max(160, 100+120) = $220!</text>
+          <text x="110" y="712" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="18.5">Going RIGHT → LEFT guarantees dp[w − it.w] still holds the</text>
+          <text x="110" y="742" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="18.5">PREVIOUS item row — so Bronze can NEVER be added twice!</text>
+
+          <line x1="876" y1="204" x2="876" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <!-- Right: Forward Loop Bug (Unbounded) + Bit-Length Scaling -->
+          <text x="912" y="218" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="19" font-weight="700">II. WHAT IF YOU LOOP FORWARD? (UNBOUNDED!)</text>
+
+          <rect x="912" y="242" width="604" height="248" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(232,122,106,0.48)" stroke-width="1.8"/>
+          <text x="938" y="278" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="16.5" font-weight="700">FORWARD LOOP: for (w = 10; w &lt;= 50; w++) ON GOLD:</text>
+          <text x="938" y="318" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">• w=10: dp[10] = dp[0] + 60 = 60   (1st Gold)</text>
+          <text x="938" y="352" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">• w=20: dp[20] = dp[10] + 60 = 120 (2nd Gold!)</text>
+          <text x="938" y="386" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">• w=30: dp[30] = dp[20] + 60 = 180 (3rd Gold!)</text>
+          <text x="938" y="420" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="16" font-weight="700">• w=50: dp[50] = $300  (5 COPIES OF GOLD!)</text>
+          <text x="938" y="460" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="17.5">Forward loop solves Unbounded Knapsack (Coin Change!).</text>
+
+          <rect x="912" y="514" width="604" height="244" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(184,156,247,0.45)" stroke-width="1.6"/>
+          <text x="938" y="550" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">BIT-LENGTH EXPLOSION CHECK (KT §6.4):</text>
+          <text x="938" y="592" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16.5">• W = 50        → b = 6 bits   → 51 cells</text>
+          <text x="938" y="628" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16.5">• W = 1,000,000 → b = 20 bits  → 10⁶ cells</text>
+          <text x="938" y="664" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="16.5" font-weight="700">• W = 10¹²      → b = 40 bits  → 4 TB RAM!</text>
+          <text x="938" y="710" fill="#e4b363" font-family="system-ui,sans-serif" font-size="18">Doubling input bits (20 → 40) squares work from 10⁶ to 10¹²!</text>
+          <text x="938" y="740" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="17.5">That is the exact definition of Pseudo-Polynomial time.</text>
+
+          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: CLRS 4e §15.2 · Kleinberg &amp; Tardos §6.4 · DPV §6.4 (0/1 vs Unbounded Knapsack)</text>
+        </svg>
+
     - id: s2-interval-dp-matrix-rna
       contentType: html
       name: "Diagonal Interval DP — Matrix-Chain Multiplication (CLRS §14.2) & RNA Folding (KT §6.5)"
@@ -574,6 +682,112 @@ lesson:
 
           <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
           <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: CLRS 4e §14.2 (Matrix-Chain &amp; Catalan) · Kleinberg &amp; Tardos §6.5 (RNA Folding) · DPV §6.5</text>
+        </svg>
+
+    - id: s2b-matrix-chain-trace
+      contentType: html
+      name: "Concrete Diagonal Trace: MATRIX_DIMS = [10, 30, 5, 60, 10] & Catalan Explosion"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg18f" cx="76%" cy="14%" r="86%">
+              <stop offset="0%" stop-color="#192136"/>
+              <stop offset="62%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid18f" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg18f)"/>
+          <rect width="1600" height="900" fill="url(#grid18f)"/>
+
+          <text x="84" y="84" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">EXACT LAB MATRIX-CHAIN TRACE · p = [10, 30, 5, 60, 10]</text>
+          <text x="84" y="142" fill="#f6f1e7" font-family="Georgia,serif" font-size="44" font-weight="700">Filling Diagonals L=1..4 by Hand &amp; Why Catalan Explodes</text>
+          <line x1="84" y1="170" x2="1516" y2="170" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
+
+          <!-- Left: Exact 4x4 Upper-Triangular Table -->
+          <text x="84" y="218" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">I. UPPER-TRIANGULAR TABLE m[i, j] (A1:10×30, A2:30×5, A3:5×60, A4:60×10)</text>
+
+          <text x="234" y="264" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="18" font-weight="700">A1</text>
+          <text x="364" y="264" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="18" font-weight="700">A2</text>
+          <text x="494" y="264" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="18" font-weight="700">A3</text>
+          <text x="624" y="264" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="18" font-weight="700">A4</text>
+
+          <text x="132" y="324" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18" font-weight="700">A1</text>
+          <text x="132" y="404" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18" font-weight="700">A2</text>
+          <text x="132" y="484" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18" font-weight="700">A3</text>
+          <text x="132" y="564" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18" font-weight="700">A4</text>
+
+          <!-- Row 1 -->
+          <rect x="174" y="284" width="120" height="70" rx="6" fill="rgba(148,163,184,0.10)" stroke="rgba(242,237,228,0.18)"/>
+          <text x="234" y="327" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="20">0</text>
+          <rect x="304" y="284" width="120" height="70" rx="6" fill="rgba(110,181,255,0.16)" stroke="#6eb5ff"/>
+          <text x="364" y="321" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">1,500</text>
+          <text x="364" y="344" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="12">L=2</text>
+          <rect x="434" y="284" width="120" height="70" rx="6" fill="rgba(228,179,99,0.16)" stroke="#e4b363"/>
+          <text x="494" y="321" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19" font-weight="700">4,500</text>
+          <text x="494" y="344" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="12">L=3 (k=2)</text>
+          <rect x="564" y="284" width="120" height="70" rx="6" fill="rgba(95,211,167,0.28)" stroke="#5fd3a7" stroke-width="2.6"/>
+          <text x="624" y="321" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="21" font-weight="700">5,000</text>
+          <text x="624" y="344" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="12" font-weight="700">OPT k=2 ★</text>
+
+          <!-- Row 2 -->
+          <rect x="174" y="364" width="120" height="70" rx="6" fill="rgba(148,163,184,0.03)" stroke="rgba(242,237,228,0.06)"/>
+          <rect x="304" y="364" width="120" height="70" rx="6" fill="rgba(148,163,184,0.10)" stroke="rgba(242,237,228,0.18)"/>
+          <text x="364" y="407" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="20">0</text>
+          <rect x="434" y="364" width="120" height="70" rx="6" fill="rgba(110,181,255,0.16)" stroke="#6eb5ff"/>
+          <text x="494" y="401" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">9,000</text>
+          <text x="494" y="424" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="12">L=2</text>
+          <rect x="564" y="364" width="120" height="70" rx="6" fill="rgba(228,179,99,0.16)" stroke="#e4b363"/>
+          <text x="624" y="401" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19" font-weight="700">4,500</text>
+          <text x="624" y="424" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="12">L=3 (k=2)</text>
+
+          <!-- Row 3 -->
+          <rect x="174" y="444" width="120" height="70" rx="6" fill="rgba(148,163,184,0.03)" stroke="rgba(242,237,228,0.06)"/>
+          <rect x="304" y="444" width="120" height="70" rx="6" fill="rgba(148,163,184,0.03)" stroke="rgba(242,237,228,0.06)"/>
+          <rect x="434" y="444" width="120" height="70" rx="6" fill="rgba(148,163,184,0.10)" stroke="rgba(242,237,228,0.18)"/>
+          <text x="494" y="487" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="20">0</text>
+          <rect x="564" y="444" width="120" height="70" rx="6" fill="rgba(110,181,255,0.16)" stroke="#6eb5ff"/>
+          <text x="624" y="481" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">3,000</text>
+          <text x="624" y="504" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="12">L=2</text>
+
+          <!-- Row 4 -->
+          <rect x="174" y="524" width="120" height="70" rx="6" fill="rgba(148,163,184,0.03)" stroke="rgba(242,237,228,0.06)"/>
+          <rect x="304" y="524" width="120" height="70" rx="6" fill="rgba(148,163,184,0.03)" stroke="rgba(242,237,228,0.06)"/>
+          <rect x="434" y="524" width="120" height="70" rx="6" fill="rgba(148,163,184,0.03)" stroke="rgba(242,237,228,0.06)"/>
+          <rect x="564" y="524" width="120" height="70" rx="6" fill="rgba(148,163,184,0.10)" stroke="rgba(242,237,228,0.18)"/>
+          <text x="624" y="567" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="20">0</text>
+
+          <rect x="84" y="622" width="668" height="148" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(95,211,167,0.4)" stroke-width="1.6"/>
+          <text x="110" y="656" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16.5" font-weight="700">COMPUTING TOP-RIGHT CORNER m[1, 4] (ALL 3 SPLITS k):</text>
+          <text x="110" y="690" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15.5">• k=1: 0 + 4,500 + (10·30·10) = 7,500   A1·(A2·(A3·A4))</text>
+          <text x="110" y="722" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">• k=2: 1,500 + 3,000 + (10·5·10) = 5,000 ★ ((A1·A2)·(A3·A4))</text>
+          <text x="110" y="754" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="15.5">• k=3: 4,500 + 0 + (10·60·10) = 10,500  (NAIVE L→R = 2.1×!)</text>
+
+          <line x1="788" y1="204" x2="788" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <!-- Right: Why Diagonal Order Works + Catalan Table -->
+          <text x="826" y="218" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19" font-weight="700">II. WHY DIAGONAL ORDER &amp; CATALAN EXPLOSION</text>
+
+          <rect x="826" y="244" width="690" height="172" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(228,179,99,0.45)" stroke-width="1.6"/>
+          <text x="852" y="280" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17" font-weight="700">WHY ROW-BY-ROW TOP-DOWN FAILS HERE!</text>
+          <text x="852" y="318" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• m[1, 4] needs m[3, 4] (BELOW it) and m[1, 2] (LEFT of it)!</text>
+          <text x="852" y="354" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Standard top-to-bottom loop hasn't filled m[3, 4] yet!</text>
+          <text x="852" y="392" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="19">• Outer loop by length L = 2..n guarantees shorter chains exist!</text>
+
+          <rect x="826" y="442" width="690" height="328" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(184,156,247,0.45)" stroke-width="1.6"/>
+          <text x="852" y="478" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">CATALAN NUMBER C_(n−1) VS O(n³) INTERVAL DP:</text>
+          <text x="852" y="518" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15.5">MATRICES n     BRUTE CATALAN C_(n−1)     INTERVAL DP n³</text>
+          <line x1="852" y1="534" x2="1488" y2="534" stroke="rgba(242,237,228,0.16)"/>
+          <text x="862" y="572" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="17">n = 4          5 parenthesizations       64 ops</text>
+          <text x="862" y="612" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="17">n = 10         4,862 trees               1,000 ops</text>
+          <text x="862" y="652" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17">n = 15         2,674,440 trees           3,375 ops</text>
+          <text x="862" y="694" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="18" font-weight="700">n = 20         1,767,263,190 trees!      8,000 ops (220,000×!)</text>
+          <text x="852" y="742" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="18">C_(n−1) = (1/n)·C(2n−2, n−1) ≈ 4ⁿ / (n^1.5 √π) — crushed to n³!</text>
+
+          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: CLRS 4e §14.2 (MATRIX-CHAIN-ORDER &amp; Catalan) · Exact MATRIX_DIMS = [10, 30, 5, 60, 10] Lab trace</text>
         </svg>
 
     - id: s3-knapsack-engineering
@@ -883,6 +1097,40 @@ scenes:
       - { id: pt-s1-t, type: slide.point, at: { mark: s1-trap }, target: { x: 0.25, y: 0.50 } }
       - { id: pt-s1-p, type: slide.point, at: { mark: s1-pseudo }, target: { x: 0.74, y: 0.50 } }
 
+  - id: knapsack-reverse-loop-trace
+    chapter: "1D Knapsack ဂဏန်းတွက်ချက်မှု — Reverse ($220) vs Forward ($300) နဲ့ Bit-Length"
+    narration: >-
+      [[mark:s1b-open]] အခု CLRS Section 15.2 က 50 kg Knapsack ကို 1D Array dp 0..50 ပေါ်မှာ
+      ပစ္စည်းတစ်ခုချင်း ထည့်ပြီး Reverse loop နဲ့ Forward loop ဘယ်လို ကွာခြားသွားသလဲ
+      လက်တွေ့ ဂဏန်းတွက်ကြည့်ကြမယ်။
+      [[mark:s1b-gold]] ပထမဆုံး Gold 10 kg ၆၀ ဒေါ်လာကို w ၅၀ ကနေ ၁၀ အထိ နောက်ပြန် loop ပတ်ကြည့်ပါ။
+      w ၅၀ မှာ အရင်အတန်း dp 40 ဟာ ၀ ဖြစ်နေလို့ ၀ အပေါင်း ၆၀ equals ၆၀ ရပြီး တစ်တန်းလုံး
+      ၀၊ ၆၀၊ ၆၀၊ ၆၀၊ ၆၀၊ ၆၀ ဖြစ်သွားပါတယ်။
+      [[mark:s1b-sil]] ဒုတိယ Silver 20 kg ၁၀၀ ဒေါ်လာ ထည့်တဲ့အခါ w ၃၀ ကနေ ၅၀ အထိ dp 10 ၆၀ နဲ့
+      ပေါင်းလို့ ၁၆၀ ဖြစ်သွားပြီး w ၂၀ မှာတော့ dp 0 အပေါင်း ၁၀၀ equals ၁၀၀ ဖြစ်နေပါတယ်။
+      [[mark:s1b-brz]] တတိယ Bronze 30 kg ၁၂၀ ဒေါ်လာ ရောက်တော့ w ၅၀ ကို ကြည့်ပါ — dp 50 minus 30
+      ဆိုတဲ့ dp 20 ၁၀၀ ဒေါ်လာနဲ့ Bronze ၁၂၀ ပေါင်းလိုက်တော့ ၂၂၀ ဒေါ်လာ ထွက်လာပါပြီ။
+      ညာကနေ ဘယ် နောက်ပြန်ဆင်းလို့သာ dp 20 ဟာ အရင်ပစ္စည်းအတန်းက တန်ဖိုးစစ်စစ် ဖြစ်နေပြီး
+      Bronze ကို နှစ်ခါ ပြန်မထည့်မိတာပါ။
+      [[mark:s1b-fwd]] ညာအပေါ်မှာ ယှဉ်ကြည့်ပါ။ အကယ်၍ ရှေ့တည့်တည့် w equals 10 to 50 ပတ်မိရင်
+      w ၂၀ က ခုနကမှ ပြင်လိုက်တဲ့ dp 10 ၆၀ ကို ထပ်ဖတ်မိပြီး Gold ၅ ခု ထပ်ယူကာ ၃၀၀ ဒေါ်လာ —
+      Unbounded Knapsack ဖြစ်သွားပါတယ်။
+      [[mark:s1b-bits]] အောက်ညာမှာတော့ Bit-length explosion ကို ကြည့်ပါ။ W ၅၀ က 6 bits၊
+      W ၁ သန်းက 20 bits၊ W ၁ ထရီလီယံက 40 bits ပဲ ရှိပေမဲ့ RAM က 4 TB အထိ ပေါက်ကွဲသွားလို့
+      Input bit အရေအတွက် ၂ ဆ တိုးရုံနဲ့ အလုပ်ချိန် နှစ်ထပ်ကိန်း ခုန်တက်တာဟာ Pseudo-Polynomial ပါပဲ။
+    sources:
+      - {
+          title: "CLRS 4th ed. — §15.2 (0/1 Knapsack) · DPV §6.4 (Unbounded vs 0/1 Knapsack)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: close-s1, type: slide.close, at: { mark: s1b-open } }
+      - { id: show-s1b, type: slide.show, at: { mark: s1b-open }, slideId: s1b-knapsack-loop-trace }
+      - { id: pt-s1b-g, type: slide.point, at: { mark: s1b-gold }, target: { x: 0.30, y: 0.42 } }
+      - { id: pt-s1b-b, type: slide.point, at: { mark: s1b-brz }, target: { x: 0.46, y: 0.56 } }
+      - { id: pt-s1b-f, type: slide.point, at: { mark: s1b-fwd }, target: { x: 0.74, y: 0.40 } }
+      - { id: pt-s1b-bt, type: slide.point, at: { mark: s1b-bits }, target: { x: 0.74, y: 0.70 } }
+
   - id: interval-dp-matrix-and-rna
     chapter: "Diagonal Interval DP — Matrix-Chain (Catalan → O(n³)) နဲ့ RNA Folding"
     narration: >-
@@ -902,9 +1150,6 @@ scenes:
       A-U နဲ့ C-G အတွဲမျဉ်းတွေ တစ်ခုနဲ့တစ်ခု မဖြတ်ရဆိုတဲ့ စည်းမျဉ်းကြောင့် base t နဲ့ j တွဲလိုက်တာနဲ့
       အတွင်းပိုင်းနဲ့ အပြင်ပိုင်း Sub-interval နှစ်ခု ၁၀၀ ရာခိုင်နှုန်း သီးခြားဖြစ်သွားကာ တူညီတဲ့
       O of n cubed Diagonal Interval DP နဲ့ ဖြေရှင်းနိုင်တာပါ။
-      [[mark:open-lab]] ကဲ၊ ညာဘက် Live Interactive Lab ကို ဖွင့်ပြီး Matrix-Chain ဇယားကို
-      Diagonal အလိုက် ဖြည့်ကြည့်ကာ algorithm.js ထဲမှာ Reverse-Loop 0/1 Knapsack DP ကို
-      တိုက်ရိုက် ရေးထည့်ပြီး ၁၆၀ ဒေါ်လာ Greedy ကို ၂၂၀ ဒေါ်လာနဲ့ အနိုင်ယူပြကြရအောင်ပါ။
     sources:
       - {
           title: "CLRS 4th ed. — §14.2 (Matrix-Chain Multiplication & Catalan Numbers)",
@@ -915,7 +1160,7 @@ scenes:
           url: "https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259",
         }
     actions:
-      - { id: close-s1, type: slide.close, at: { mark: wb-open } }
+      - { id: close-s1b, type: slide.close, at: { mark: wb-open } }
       - {
           id: wb-open,
           type: whiteboard.apply,
@@ -949,7 +1194,41 @@ scenes:
       - { id: show-s2, type: slide.show, at: { mark: s2-open }, slideId: s2-interval-dp-matrix-rna }
       - { id: pt-s2-mc, type: slide.point, at: { mark: s2-mc }, target: { x: 0.25, y: 0.50 } }
       - { id: pt-s2-rna, type: slide.point, at: { mark: s2-rna }, target: { x: 0.74, y: 0.48 } }
-      - { id: close-s2, type: slide.close, at: { mark: open-lab } }
+
+  - id: matrix-chain-diagonal-trace
+    chapter: "Matrix-Chain Diagonal ဂဏန်းတွက်ချက်မှုနဲ့ Catalan ပေါက်ကွဲမှု"
+    narration: >-
+      [[mark:s2b-open]] အခု ကျွန်တော်တို့ Live Lab ထဲက Matrix ၄ ခု — 10 by 30၊ 30 by 5၊ 5 by 60 နဲ့
+      60 by 10 ကို ထောင့်ဖြတ် L equals 1 ကနေ 4 အထိ ဂဏန်းအတိအကျ တွက်ကြည့်ကြမယ်။
+      [[mark:s2b-l2]] ပထမထောင့်ဖြတ် L equals 2 မှာ ကပ်ရက်အတွဲ ၃ ခု မြှောက်ရင် ၁,၅၀၀၊ ၉,၀၀၀ နဲ့
+      ၃,၀၀၀ ရပါတယ်။ ဒုတိယထောင့်ဖြတ် L equals 3 မှာတော့ m 1 comma 3 နဲ့ m 2 comma 4 နှစ်ခုစလုံး
+      split k equals 2 မှာ ၄,၅၀၀ စီ အနည်းဆုံး ဖြစ်နေပါတယ်။
+      [[mark:s2b-l4]] အခု ညာအပေါ်ထောင့် m 1 comma 4 အတွက် ဖြတ်မှတ် ၃ ခုလုံး ယှဉ်ကြည့်ပါ။
+      k equals 1 မှာ ၇,၅၀၀၊ k equals 3 ဘယ်ကနေ ညာ ရိုးရိုးမြှောက်ရင် ၁၀,၅၀၀ ကုန်ပေမဲ့
+      k equals 2 မှာတော့ ၁,၅၀၀ အပေါင်း ၃,၀၀၀ အပေါင်း 10 times 5 times 10 equals ၅,၀၀၀ —
+      ထက်ဝက်ကျော် သက်သာတဲ့ အကောင်းဆုံး ကွင်းခတ်နည်း ထွက်လာပါပြီ။
+      [[mark:s2b-why]] ညာအပေါ်မှာ ဘာလို့ ရိုးရိုး အပေါ်ကနေ အောက် Row-by-Row ပတ်လို့ မရသလဲ ကြည့်ပါ။
+      m 1 comma 4 ကို တွက်ဖို့ သူ့အောက်က m 3 comma 4 လိုနေတာမို့ အရှည် L ငယ်ရာမှ ကြီးရာ
+      Diagonal order အတိုင်း ပတ်မှသာ Subproblem DAG Topological order မှန်ကန်မှာပါ။
+      [[mark:s2b-cat]] အောက်ညာမှာ Catalan ဇယားကို ကြည့်ပါ။ Matrix ၂၀ ခုမှာ ကွင်းခတ်နည်းပေါင်း
+      ၁ ဒသမ ၇၇ ဘီလီယံ ရှိပေမဲ့ Diagonal Interval DP က အဆင့် ၈,၀၀၀ တည်း — အဆပေါင်း ၂၂၀,၀၀၀
+      ပိုမြန်စွာ ဖြေရှင်းနိုင်ပါတယ်။
+      [[mark:open-lab]] ကဲ၊ အခု ညာဘက် Live Interactive Lab ကို ဖွင့်ပြီး ပထမအပိုင်းမှာ Matrix-Chain
+      4 by 4 ဇယားကို ထောင့်ဖြတ်တစ်ကြောင်းချင်း ကိုယ်တိုင် နှိပ်ဖြည့်ကြည့်ကာ CLRS Knapsack မှာ
+      0/1 Greedy ၁၆၀ ဒေါ်လာ ထောင်ချောက်မိပုံကို မျက်မြင် စမ်းသပ်ကြည့်ကြရအောင်ပါ။
+    sources:
+      - {
+          title: "CLRS 4th ed. — §14.2 (MATRIX-CHAIN-ORDER & Catalan Number Analysis)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: close-s2, type: slide.close, at: { mark: s2b-open } }
+      - { id: show-s2b, type: slide.show, at: { mark: s2b-open }, slideId: s2b-matrix-chain-trace }
+      - { id: pt-s2b-l2, type: slide.point, at: { mark: s2b-l2 }, target: { x: 0.30, y: 0.40 } }
+      - { id: pt-s2b-l4, type: slide.point, at: { mark: s2b-l4 }, target: { x: 0.38, y: 0.78 } }
+      - { id: pt-s2b-wy, type: slide.point, at: { mark: s2b-why }, target: { x: 0.72, y: 0.36 } }
+      - { id: pt-s2b-ct, type: slide.point, at: { mark: s2b-cat }, target: { x: 0.72, y: 0.74 } }
+      - { id: close-s2b, type: slide.close, at: { mark: open-lab } }
       - id: wait-ready
         type: runtime.waitForReady
         at: { mark: open-lab }
@@ -972,8 +1251,8 @@ scenes:
         type: runtime.collapseDock
         at: { afterAction: expect-lab-title }
 
-  - id: live-diagonal-and-knapsack-code
-    chapter: "လက်တွေ့ Lab — Matrix-Chain Diagonal Fill နဲ့ Reverse-Loop 0/1 Knapsack ကုဒ်"
+  - id: live-diagonal-chain-exploration
+    chapter: "လက်တွေ့ Lab (၁) — Matrix-Chain Diagonal Fill နဲ့ Greedy $160 Trap"
     narration: >-
       [[mark:l1-open]] ညာဘက် Live Lab အပေါ်ပိုင်း Upper-Triangular ဇယားမှာ Matrix ၄ ခုရဲ့
       အခြေခံထောင့်ဖြတ် m i comma i equals 0 တွေ ဖြည့်ထားတာ တွေ့ရပါမယ်။
@@ -983,16 +1262,10 @@ scenes:
       [[mark:l1-d3]] တတိယတစ်ချက်မှာ ညာအပေါ်ထောင့် m 1 comma 4 ဟာ ၅,၀၀၀ mults ထွက်လာပြီး
       ဘယ်ကနေ ညာ ရိုးရိုးမြှောက်တဲ့ ၁၀,၅၀၀ ထက် ထက်ဝက်ကျော် လျော့ကျသွားတာ တွေ့ရပါပြီ။
       [[mark:l1-k1]] အောက်ဘက်က CLRS Knapsack မှာ Pack Knapsack နှိပ်ကြည့်မယ်။ 0/1 Greedy က
-      ၁၆၀ ဒေါ်လာပဲ ရနေပါတယ်။
-      [[mark:l1-sel]] အခု ဘယ်ဘက် algorithm.js ထဲက knapsack01DP ဖန်ရှင်ကို ကြည့်ပါ။
-      [[mark:l1-type]] 1D Array dp မှာ w ကို W ကနေ item weight အထိ နောက်ပြန် loop ပတ်တဲ့
-      0/1 Knapsack DP ကို အခုပဲ တိုက်ရိုက် ထည့်ရေးလိုက်မယ်။
-      [[mark:l1-k2]] ကဲ၊ Pack Knapsack ပြန်နှိပ်ကြည့်မယ်။ [[mark:l1-res]] ကြည့်လိုက်ပါ။
-      0/1 DP ဟာ Silver နဲ့ Bronze ကို ရွေးပြီး ၂၂၀ ဒေါ်လာ အပြည့် ရရှိကာ ၁၆၀ ဒေါ်လာ Greedy ကို
-      ၆၀ ဒေါ်လာအသာနဲ့ အနိုင်ယူသွားကြောင်း တိုက်ရိုက် အတည်ပြုလိုက်ပါပြီ။
+      Gold နဲ့ Silver ယူပြီး ၁၆၀ ဒေါ်လာပဲ ရကာ 20 kg အလွတ်ကျန်နေတာ တွေ့ရပါမယ်။
     sources:
       - {
-          title: "CLRS 4th ed. — §14.2 (Matrix-Chain) & §15.2 (0/1 Knapsack)",
+          title: "CLRS 4th ed. — §14.2 (Matrix-Chain Diagonal Order)",
           url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
         }
     actions:
@@ -1055,6 +1328,24 @@ scenes:
         target: { by: testId, value: knap-gr }
         textContains: "$160"
         retry: { maxAttempts: 3, delayMs: 250 }
+
+  - id: live-knapsack-reverse-code
+    chapter: "လက်တွေ့ Lab (၂) — 1D Reverse-Loop 0/1 Knapsack ($160 → $220)"
+    narration: >-
+      [[mark:l1-sel]] အခု ဒုတိယအပိုင်းမှာ ဘယ်ဘက် algorithm.js ထဲက knapsack01DP ဖန်ရှင်ကို
+      တိုက်ရိုက် ရေးသား အဆင့်မြှင့်ကြမယ်။
+      [[mark:l1-type]] ခုနက လက်တွေ့တွက်ပြခဲ့တဲ့အတိုင်း 1D Array dp မှာ w ကို W ကနေ item weight
+      အထိ နောက်ပြန် loop ပတ်တဲ့ 0/1 Knapsack DP ကို အခုပဲ တိုက်ရိုက် ထည့်ရေးလိုက်မယ်။
+      [[mark:l1-k2]] ကဲ၊ Pack Knapsack ပြန်နှိပ်ကြည့်မယ်။
+      [[mark:l1-res]] ကြည့်လိုက်ပါ။ 0/1 DP ဟာ Silver 20 kg နဲ့ Bronze 30 kg ကို ရွေးပြီး
+      ၂၂၀ ဒေါ်လာ အပြည့် ရရှိကာ ၁၆၀ ဒေါ်လာ Greedy ကို ၆၀ ဒေါ်လာအသာနဲ့ အနိုင်ယူသွားကြောင်း
+      တိုက်ရိုက် အတည်ပြုလိုက်ပါပြီ။
+    sources:
+      - {
+          title: "CLRS 4th ed. — §15.2 (0/1 Knapsack) · KT §6.4",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
       - id: sel-kp
         type: editor.select
         at: { mark: l1-sel }

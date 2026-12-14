@@ -430,13 +430,14 @@ lesson:
         - **Kraft–McMillan Inequality:** Prefix-free binary code ရှိနိုင်ရန် $\sum 2^{-\ell_i} \le 1$ ဖြစ်ရမည်။
 
         ## ၂။ CLRS Lemma 15.2 (Greedy-Choice Exchange Proof) & Lemma 15.3 (Optimal Substructure)
+        - **Full Binary Tree Lemma:** Optimal tree တွင် child ၁ ခုတည်းရှိ internal node မရှိနိုင်၍ အနက်ဆုံး leaf တိုင်း ညီအစ်ကို leaf ရှိသည်။
         - အနည်းဆုံး frequency နှစ်ခု $x, y$ နှင့် Optimal Tree $T$ ထဲက အနက်ဆုံး ညီအစ်ကို leaf $a, b$ ကို လဲလှယ်လျှင်:
           $$B(T) - B(T') = (f_a - f_x)(d_a - d_x) \ge 0$$
-        - $x, y$ ကို Meta-symbol $z$ ($f_z = f_x + f_y$) အဖြစ် ပေါင်းလိုက်လျှင် $B(T) = B(T') + f_x + f_y$.
+        - **Double-Counting Identity:** $B(T) = \sum_{\text{internal } u} f_u$ (`14 + 25 + 30 + 55 + 100 = 224 bits`!).
         - CLRS 6-symbol table (`f:5, e:9, c:12, b:13, d:16, a:45`): Fixed = `300 bits`, Huffman = **`224 bits`** (`-25.3%`), Shannon Entropy $H = -\sum p_i \log_2 p_i = 2.220$ (`222.0 bits` limit!).
 
         ## ၃။ Senior Compression Engineering
-        - **Canonical Huffman Codes (DEFLATE/gzip/PNG/JPEG):** Tree structure ကို မသိမ်းဘဲ symbol တစ်ခုချင်းစီ၏ bit length သာ header ထဲ ပို့သည်။
+        - **Canonical Huffman Codes (DEFLATE/gzip/PNG/JPEG):** Bit-length စာရင်း (`[a:1, b:3, c:3, d:3, e:4, f:4]`) မှ `(length, symbol)` စီကာ `a→0, b→100, c→101, d→110, e→1110, f→1111` ကို deterministically ပြန်ဆောက်သည်။
         - **Beyond Huffman:** $p = 0.99$ ကဲ့သို့ အလွန်စောင်းသော probability တွင် Huffman သည် အနည်းဆုံး 1 bit သုံးရ၍ Arithmetic Coding / rANS (`zstd`, `Brotli`) ဖြင့် fractional bits ယူကြသည်။
 
   slides:
@@ -588,6 +589,75 @@ lesson:
           <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: CLRS 4e §15.3 · Kleinberg &amp; Tardos §4.8 · DPV §5.2 · David Huffman (1952)</text>
         </svg>
 
+    - id: s1b-huffman-5step-trace
+      contentType: html
+      name: "CLRS 6-Symbol Min-Heap 5-Step Merge Trace & Why B(T) = Σ Internal Sums = 224"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="a14-bg1" cx="18%" cy="6%" r="85%">
+              <stop offset="0%" stop-color="#172033"/>
+              <stop offset="68%" stop-color="#0b0f17"/>
+            </radialGradient>
+            <pattern id="a14-grid1" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.038)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <style>
+            .title{font:700 41px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .h2{font:700 23.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .body{font:500 19px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .math{font:700 20px ui-monospace,"SF Mono",Menlo,monospace;fill:#e4b363}
+            .tag{font:700 16px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:1.8px}
+            .cite{font:600 16px system-ui,sans-serif;fill:#94a3b8}
+          </style>
+          <rect width="1600" height="900" fill="url(#a14-bg1)"/>
+          <rect width="1600" height="900" fill="url(#a14-grid1)"/>
+          <text x="90" y="76" class="tag" fill="#e4b363">CONCRETE MIN-HEAP TRACE &amp; DOUBLE COUNTING · CLRS §15.3 FIG. 15.5</text>
+          <text x="90" y="134" class="title">CLRS 6-Symbol Min-Heap 5-Step Merge Trace — နဲ့ B(T) = Σ Internal Sums = 224 Bits</text>
+
+          <!-- Left Plate: 5-Step Priority Queue Trace -->
+          <rect x="90" y="185" width="730" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(95,211,167,0.36)" stroke-width="1.8"/>
+          <text x="128" y="236" class="tag" fill="#5fd3a7">1. STEP-BY-STEP MIN-HEAP EXECUTION (n − 1 = 5 MERGES)</text>
+
+          <rect x="126" y="264" width="658" height="350" rx="14" fill="#0d1320" stroke="rgba(242,237,228,0.1)"/>
+          <text x="150" y="302" class="math" fill="#94a3b8">Step   Pop 2 Mins        Sum    Min-Heap After Push</text>
+          <line x1="146" y1="316" x2="764" y2="316" stroke="rgba(242,237,228,0.15)"/>
+          <text x="150" y="352" class="math" fill="#cbd5e1">Init   —                  —     [f:5, e:9, c:12, b:13, d:16, a:45]</text>
+          <text x="150" y="392" class="math" fill="#6eb5ff">  1    f(5) + e(9)       14     [c:12, b:13, (14), d:16, a:45]</text>
+          <text x="150" y="432" class="math" fill="#6eb5ff">  2    c(12) + b(13)     25     [(14), d:16, (25), a:45]</text>
+          <text x="150" y="472" class="math" fill="#e4b363">  3    (14) + d(16)      30     [(25), (30), a:45]</text>
+          <text x="150" y="512" class="math" fill="#e4b363">  4    (25) + (30)       55     [a:45, (55)]</text>
+          <text x="150" y="552" class="math" fill="#5fd3a7">  5    a(45) + (55)     100     [(100) — COMPLETE TREE!]</text>
+          <line x1="146" y1="572" x2="764" y2="572" stroke="rgba(242,237,228,0.15)"/>
+          <text x="150" y="600" class="math" fill="#5fd3a7">Sum of Internal Merges = 14 + 25 + 30 + 55 + 100 = 224 bits!</text>
+
+          <rect x="126" y="632" width="658" height="114" rx="14" fill="rgba(95,211,167,0.08)" stroke="rgba(95,211,167,0.34)"/>
+          <text x="152" y="670" class="h2" fill="#5fd3a7">Verify Leaf Depth Formula B(T) = Σ freq · depth:</text>
+          <text x="152" y="712" class="math" fill="#f6f1e7">45·1 + 13·3 + 12·3 + 16·3 + 9·4 + 5·4 = 224 bits!</text>
+
+          <!-- Right Plate: Double-Counting Identity & Full Binary Tree Lemma -->
+          <rect x="845" y="185" width="665" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(228,179,99,0.36)" stroke-width="1.8"/>
+          <text x="883" y="236" class="tag" fill="#e4b363">2. WHY Σ INTERNAL SUMS == Σ LEAF·DEPTH (DOUBLE COUNTING)</text>
+
+          <rect x="883" y="264" width="590" height="224" rx="14" fill="#0d1320" stroke="rgba(110,181,255,0.35)"/>
+          <text x="911" y="304" class="h2" fill="#6eb5ff">Every Merge Pushes Subtree Leaves +1 Bit Deeper:</text>
+          <text x="911" y="348" class="body">• Leaf f (freq 5) ဟာ merge 14, 30, 55, 100 — 4 ခါ ပါဝင်</text>
+          <text x="911" y="388" class="body">  ⇒ သူ့ weight 5 ကို စုစုပေါင်း 4 ခါ (= depth 4!) ထည့်ပေါင်း!</text>
+          <text x="911" y="428" class="body">• Leaf a (freq 45) ဟာ merge 100 မှာ 1 ခါသာ ပါ (= depth 1!)</text>
+          <text x="911" y="466" class="math" fill="#5fd3a7">⇒ Code ထဲ tree မဆောက်ဘဲ totalBits += sum ဖြင့် တိတိကျကျ ရ!</text>
+
+          <rect x="883" y="510" width="590" height="236" rx="14" fill="rgba(184,156,247,0.08)" stroke="rgba(184,156,247,0.35)"/>
+          <text x="911" y="550" class="h2" fill="#b89cf7">Full Binary Tree Lemma (Needed Before Lemma 15.2!):</text>
+          <text x="911" y="594" class="body">Optimal prefix-free tree မှာ child ၁ ခုတည်း ရှိတဲ့ internal node</text>
+          <text x="911" y="632" class="body">လုံးဝ မရှိနိုင် (ရှိရင် ဖယ်ချလိုက်တာနဲ့ အောက်က leaf အားလုံး −1 bit!)</text>
+          <text x="911" y="676" class="math" fill="#e4b363">⇒ Every deepest leaf MUST have a sibling at depth d_max!</text>
+          <text x="911" y="718" class="body" fill="#cbd5e1">အဲဒီ ညီအစ်ကို (a, b) ကို အနည်းဆုံး (x, y) နဲ့ လဲပြတာ Lemma 15.2 ပါ!</text>
+
+          <rect x="90" y="808" width="1420" height="54" rx="12" fill="rgba(18,24,37,0.75)" stroke="rgba(242,237,228,0.08)"/>
+          <text x="116" y="842" class="cite">Books: CLRS 4e §15.3 (Figure 15.5 Execution Trace &amp; Full Tree Lemma) · Kleinberg &amp; Tardos §4.8</text>
+        </svg>
+
     - id: s2-substructure-entropy
       contentType: html
       name: "Optimal Substructure (CLRS Lemma 15.3) & Shannon Entropy Lower Bound"
@@ -663,6 +733,75 @@ lesson:
 
           <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
           <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: CLRS 4e §15.3 (Lemma 15.3) · DPV §5.2 (Entropy) · Claude Shannon (1948)</text>
+        </svg>
+
+    - id: s2b-shannon-calculation-and-kraft
+      contentType: html
+      name: "Shannon Entropy 222.0 Bits လက်တွက် တွက်ချက်မှု + Kraft Proof & Canonical Huffman"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="a14-bg2" cx="18%" cy="6%" r="85%">
+              <stop offset="0%" stop-color="#172033"/>
+              <stop offset="68%" stop-color="#0b0f17"/>
+            </radialGradient>
+            <pattern id="a14-grid2" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.038)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <style>
+            .title{font:700 41px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .h2{font:700 23.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .body{font:500 19px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .math{font:700 19.5px ui-monospace,"SF Mono",Menlo,monospace;fill:#e4b363}
+            .tag{font:700 16px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:1.8px}
+            .cite{font:600 16px system-ui,sans-serif;fill:#94a3b8}
+          </style>
+          <rect width="1600" height="900" fill="url(#a14-bg2)"/>
+          <rect width="1600" height="900" fill="url(#a14-grid2)"/>
+          <text x="90" y="76" class="tag" fill="#e4b363">EXACT ENTROPY CALCULATION &amp; CANONICAL CODES · SHANNON (1948) · RFC 1951</text>
+          <text x="90" y="134" class="title">Shannon 222.0 Bits လက်တွက် တွက်ချက်မှု + Kraft Interval Proof &amp; Canonical Huffman</text>
+
+          <!-- Left Plate: Concrete Shannon Entropy Calculation -->
+          <rect x="90" y="185" width="715" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(184,156,247,0.36)" stroke-width="1.8"/>
+          <text x="128" y="236" class="tag" fill="#b89cf7">1. HAND-CALCULATING SHANNON LIMIT ON CLRS 6 SYMBOLS</text>
+
+          <rect x="126" y="264" width="643" height="360" rx="14" fill="#0d1320" stroke="rgba(242,237,228,0.1)"/>
+          <text x="150" y="302" class="math" fill="#94a3b8">Sym   pᵢ    Ideal −log₂(pᵢ)   Huff ℓᵢ   Freq × Ideal</text>
+          <line x1="146" y1="316" x2="748" y2="316" stroke="rgba(242,237,228,0.15)"/>
+          <text x="150" y="352" class="math" fill="#5fd3a7"> a   0.45      1.152 bits       1       51.84 bits</text>
+          <text x="150" y="390" class="math" fill="#cbd5e1"> d   0.16      2.644 bits       3       42.30 bits</text>
+          <text x="150" y="428" class="math" fill="#cbd5e1"> b   0.13      2.943 bits       3       38.26 bits</text>
+          <text x="150" y="466" class="math" fill="#cbd5e1"> c   0.12      3.059 bits       3       36.71 bits</text>
+          <text x="150" y="504" class="math" fill="#6eb5ff"> e   0.09      3.474 bits       4       31.27 bits</text>
+          <text x="150" y="542" class="math" fill="#6eb5ff"> f   0.05      4.322 bits       4       21.61 bits</text>
+          <line x1="146" y1="564" x2="748" y2="564" stroke="rgba(242,237,228,0.15)"/>
+          <text x="150" y="598" class="math" fill="#b89cf7">TOTAL SHANNON LIMIT = 222.0 bits (2.220/sym) vs Huff 224!</text>
+
+          <rect x="126" y="642" width="643" height="104" rx="14" fill="rgba(184,156,247,0.09)" stroke="rgba(184,156,247,0.34)"/>
+          <text x="152" y="680" class="h2" fill="#e4b363">Gap = 224 − 222.0 = 2.0 bits (0.9% overhead ONLY!)</text>
+          <text x="152" y="718" class="body">Ideal bits တွေက ဒသမကိန်းဖြစ်ပြီး Huffman က integer bit သာ ပေးရလို့ပါ!</text>
+
+          <!-- Right Plate: Kraft Interval Proof + Canonical Reconstruction -->
+          <rect x="835" y="185" width="675" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(110,181,255,0.36)" stroke-width="1.8"/>
+          <text x="873" y="236" class="tag" fill="#6eb5ff">2. KRAFT PROOF &amp; CANONICAL HUFFMAN RECONSTRUCTION</text>
+
+          <rect x="873" y="264" width="600" height="196" rx="14" fill="#0d1320" stroke="rgba(95,211,167,0.34)"/>
+          <text x="901" y="304" class="h2" fill="#5fd3a7">Why Kraft–McMillan Σ 2⁻ˡ ≤ 1 Always Holds:</text>
+          <text x="901" y="346" class="body">• Root ကို unit interval [0, 1) (အကျယ် 1) လို့ သတ်မှတ်ပါ</text>
+          <text x="901" y="384" class="body">• Depth ℓ ရှိ Leaf တိုင်းက အကျယ် 2⁻ˡ ရှိတဲ့ မထပ်တဲ့ အပိုင်း ယူ!</text>
+          <text x="901" y="424" class="math" fill="#e4b363">Disjoint intervals inside [0, 1) ⇒ Σ 2⁻ˡ ≤ 1! Q.E.D.</text>
+
+          <rect x="873" y="482" width="600" height="264" rx="14" fill="rgba(228,179,99,0.08)" stroke="rgba(228,179,99,0.34)"/>
+          <text x="901" y="522" class="h2" fill="#e4b363">Canonical Huffman (Send ONLY 6 Lengths!):</text>
+          <text x="901" y="564" class="math" fill="#f6f1e7">Lengths: [a:1, b:3, c:3, d:3, e:4, f:4]</text>
+          <text x="901" y="606" class="math" fill="#5fd3a7">a (len 1): code = 0</text>
+          <text x="901" y="644" class="math" fill="#6eb5ff">b,c,d (3): (0+1)&lt;&lt;2 = 100, 101, 110</text>
+          <text x="901" y="682" class="math" fill="#b89cf7">e,f (4):   (110+1)&lt;&lt;1 = 1110, 1111</text>
+          <text x="901" y="722" class="body" fill="#cbd5e1">Header မှာ Tree မပို့ဘဲ 6 bytes တည်းနဲ့ gzip/PNG ပြန်ဆောက်!</text>
+
+          <rect x="90" y="808" width="1420" height="54" rx="12" fill="rgba(18,24,37,0.75)" stroke="rgba(242,237,228,0.08)"/>
+          <text x="116" y="842" class="cite">Books: DPV §5.2 (Entropy &amp; Kraft) · Claude Shannon (1948) · RFC 1951 (Canonical DEFLATE Huffman)</text>
         </svg>
 
     - id: s3-compression-engineering
@@ -959,8 +1098,8 @@ scenes:
       [[mark:s1-tree]] ညာဘက်က Prefix-Free Binary Tree ကို ကြည့်ပါ။ Bit တွေ ဆက်တိုက် ပို့တဲ့အခါ
       code တစ်ခုက တခြား code ရဲ့ ရှေ့ဆက် မဖြစ်ဖို့ Symbol အားလုံးကို Leaf မှာပဲ ထားရပါတယ်။
       အောက်က Kraft-McMillan ဘားမှာ 1 over 2 အပေါင်း 1 over 8 သုံးခု အပေါင်း 1 over 16 နှစ်ခု
-      ပေါင်းလဒ်ဟာ တစ် အတိအကျ ပြည့်နေတာ တွေ့ရပါမယ်။ ဘယ်အပင်က အတိုဆုံး ဖြစ်မလဲ — Lesson 13 က
-      Exchange Argument နဲ့ အခုပဲ သက်သေပြကြည့်ကြမယ်။
+      ပေါင်းလဒ်ဟာ တစ် အတိအကျ ပြည့်နေတာ တွေ့ရပါမယ်။ ဘယ်အပင်က အတိုဆုံး ဖြစ်မလဲ — အရင်ဆုံး
+      Min-Heap ၅ ဆင့် လက်တွက် trace လိုက်ကြည့်ကြမယ်။
     sources:
       - {
           title: "CLRS 4th ed. — §15.3 (Huffman Codes & Prefix-Free Trees)",
@@ -984,6 +1123,31 @@ scenes:
         retry: { maxAttempts: 2, delayMs: 500 }
       - { id: pt-s1-tab, type: slide.point, at: { mark: s1-table }, target: { x: 0.25, y: 0.48 } }
       - { id: pt-s1-tr, type: slide.point, at: { mark: s1-tree }, target: { x: 0.74, y: 0.56 } }
+
+  - id: huffman-five-step-hand-trace
+    chapter: "CLRS 6-Symbol Min-Heap 5-Step Merge Trace နဲ့ Double-Counting Identity (224 Bits)"
+    narration: >-
+      [[mark:s1b-open]] သက်သေပြချက် မစခင် CLRS Figure 15.5 ထဲက Symbol ၆ လုံးပေါ် Huffman Min-Heap
+      ၅ ဆင့် ဘယ်လို အလုပ်လုပ်သလဲ လက်တွက် trace လိုက်ကြည့်မယ်။
+      [[mark:s1b-pq]] အဆင့် ၁ မှာ အငယ်ဆုံး f ၅ နဲ့ e ၉ ပေါင်းပြီး ၁၄၊ အဆင့် ၂ မှာ c ၁၂ နဲ့ b ၁၃
+      ပေါင်းပြီး ၂၅၊ အဆင့် ၃ မှာ ၁၄ နဲ့ d ၁၆ ပေါင်းပြီး ၃၀၊ အဆင့် ၄ မှာ ၂၅ နဲ့ ၃၀ ပေါင်းပြီး
+      ၅၅၊ အဆင့် ၅ မှာ a ၄၅ နဲ့ ၅၅ ပေါင်းပြီး Root ၁၀၀ ရပါတယ်။
+      [[mark:s1b-dc]] ဒီမှာ အရမ်းလှတဲ့ Double-Counting Identity ကို ကြည့်ပါ။ Internal node ၅ ခုရဲ့
+      ပေါင်းလဒ် ၁၄ ပေါင်း ၂၅ ပေါင်း ၃၀ ပေါင်း ၅၅ ပေါင်း ၁၀၀ ဟာ ၂၂၄ bits တိတိ ထွက်ပြီး၊
+      Leaf တိုင်းရဲ့ frequency times depth ပေါင်းလဒ် ၂၂၄ bits နဲ့ တစ်ထပ်တည်း ညီနေပါတယ်။
+      ဘာလို့လဲဆိုတော့ merge တစ်ခါလုပ်တိုင်း အောက်က leaf အားလုံး depth ၁ ဆင့် နက်သွားလို့ပါ။
+      [[mark:s1b-full]] ညာဘက်အောက်က Full Binary Tree Lemma ကိုလည်း မှတ်ထားပါ။ Optimal tree မှာ
+      child ၁ ခုတည်း ရှိတဲ့ node မရှိနိုင်လို့ အနက်ဆုံး leaf တိုင်း ညီအစ်ကို leaf အမြဲ ရှိပါတယ်။
+    sources:
+      - {
+          title: "CLRS 4th ed. — §15.3 (Figure 15.5 Trace & Full Binary Tree Property)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: show-s1b, type: slide.show, at: { mark: s1b-open }, slideId: s1b-huffman-5step-trace }
+      - { id: pt-s1b-pq, type: slide.point, at: { mark: s1b-pq }, target: { x: 0.28, y: 0.46 } }
+      - { id: pt-s1b-dc, type: slide.point, at: { mark: s1b-dc }, target: { x: 0.72, y: 0.40 } }
+      - { id: pt-s1b-fl, type: slide.point, at: { mark: s1b-full }, target: { x: 0.72, y: 0.70 } }
 
   - id: exchange-proof-and-entropy
     chapter: "Math from Scratch: CLRS Lemma 15.2 Exchange Proof၊ Lemma 15.3 နဲ့ Shannon Entropy"
@@ -1009,9 +1173,6 @@ scenes:
       ပျမ်းမျှ Entropy H of X ဟာ minus sum of p sub i log base 2 of p sub i ဖြစ်ပါတယ်။ ဘယ် lossless
       compression မှ H of X အောက် ဘယ်တော့မှ မလျှော့နိုင်ဘဲ Huffman ကတော့ H နဲ့ H plus 1 ကြားမှာ
       အမြဲ ရှိနေပါတယ်။
-      [[mark:open-lab]] ကဲ၊ ညာဘက် Live Interactive Lab ကို ဖွင့်ပြီး CLRS ရဲ့ Symbol ၆ လုံးကို
-      Min-Heap အဆင့် ၅ ဆင့်လုံး ကိုယ်တိုင် ပေါင်းကြည့်ကာ algorithm.js ထဲမှာ Huffman encoder ကို
-      တိုက်ရိုက် ရေးပြီး ၃၀၀ bits ကနေ ၂၂၄ bits ကျဆင်းသွားပုံကို စမ်းကြည့်ကြရအောင်ပါ။
     sources:
       - {
           title: "CLRS 4th ed. — §15.3 (Lemma 15.2 Greedy-Choice & Lemma 15.3 Optimal Substructure)",
@@ -1022,7 +1183,7 @@ scenes:
           url: "https://people.eecs.berkeley.edu/~vazirani/algorithms.html",
         }
     actions:
-      - { id: close-s1, type: slide.close, at: { mark: wb-open } }
+      - { id: close-s1b, type: slide.close, at: { mark: wb-open } }
       - {
           id: wb-open,
           type: whiteboard.apply,
@@ -1056,7 +1217,38 @@ scenes:
       - { id: show-s2, type: slide.show, at: { mark: s2-open }, slideId: s2-substructure-entropy }
       - { id: pt-s2-sub, type: slide.point, at: { mark: s2-sub }, target: { x: 0.25, y: 0.50 } }
       - { id: pt-s2-ent, type: slide.point, at: { mark: s2-ent }, target: { x: 0.74, y: 0.46 } }
-      - { id: close-s2, type: slide.close, at: { mark: open-lab } }
+
+  - id: shannon-calc-and-canonical-codes
+    chapter: "Shannon 222.0 Bits လက်တွက် တွက်ချက်မှု + Kraft Interval Proof & Canonical Huffman"
+    narration: >-
+      [[mark:s2b-open]] Shannon Entropy ၂၂၂ ဒသမ ၀ bits ဘယ်က ထွက်လာသလဲ Symbol ၆ လုံးချင်းစီ
+      လက်တွက် စစ်ကြည့်မယ်။
+      [[mark:s2b-ent]] a ရဲ့ probability ၀ ဒသမ ၄၅ အတွက် minus log base 2 ဟာ ၁ ဒသမ ၁၅၂ bits —
+      ၄၅ နဲ့ မြှောက်တော့ ၅၁ ဒသမ ၈၄ bits ပါ။ d၊ b၊ c၊ e၊ f ခြောက်လုံးလုံး ပေါင်းချလိုက်တော့
+      ၂၂၂ ဒသမ ၀ bits တိတိ ထွက်ပါတယ်။ Huffman က integer bit သာ ပေးရလို့ ၂၂၄ bits ဖြစ်ပြီး
+      Shannon limit နဲ့ ၀ ဒသမ ၉ ရာခိုင်နှုန်းပဲ ကွာပါတယ်။
+      [[mark:s2b-kr]] ညာဘက်မှာ Kraft-McMillan inequality ဘာလို့ ၁ ထက် မကျော်လဲ ကြည့်ပါ။ Root ကို
+      အကျယ် ၁ ရှိတဲ့ 0 to 1 interval ထားရင် Depth l ရှိ Leaf တိုင်းဟာ မထပ်တဲ့ အကျယ် 2 power minus l
+      အပိုင်းတွေ ယူတာမို့ စုစုပေါင်း ၁ ထက် မကျော်နိုင်ပါဘူး။ အောက်မှာတော့ gzip နဲ့ PNG တွေမှာ
+      bit-length ၆ ခုတည်းကနေ Canonical Huffman code တွေ ဘယ်လို ပြန်ဆောက်ယူသလဲ တွေ့နိုင်ပါတယ်။
+      [[mark:open-lab]] ကဲ၊ အခု ညာဘက် Live Interactive Lab ကို ဖွင့်ပြီး CLRS ရဲ့ Symbol ၆ လုံးကို
+      Min-Heap အဆင့် ၅ ဆင့်လုံး ကိုယ်တိုင် နှိပ်ပေါင်းကြည့်ကာ algorithm.js ထဲမှာ Huffman encoder ကို
+      တိုက်ရိုက် ရေးပြီး ၃၀၀ bits မှ ၂၂၄ bits ကျဆင်းသွားပုံကို စမ်းကြည့်ကြရအောင်ပါ။
+    sources:
+      - {
+          title: "Dasgupta, Papadimitriou & Vazirani (DPV) — §5.2 & RFC 1951 Canonical Huffman",
+          url: "https://datatracker.ietf.org/doc/html/rfc1951",
+        }
+    actions:
+      - {
+          id: show-s2b,
+          type: slide.show,
+          at: { mark: s2b-open },
+          slideId: s2b-shannon-calculation-and-kraft,
+        }
+      - { id: pt-s2b-en, type: slide.point, at: { mark: s2b-ent }, target: { x: 0.28, y: 0.50 } }
+      - { id: pt-s2b-kr, type: slide.point, at: { mark: s2b-kr }, target: { x: 0.72, y: 0.56 } }
+      - { id: close-s2b, type: slide.close, at: { mark: open-lab } }
       - id: wait-ready
         type: runtime.waitForReady
         at: { mark: open-lab }
@@ -1079,8 +1271,8 @@ scenes:
         type: runtime.collapseDock
         at: { afterAction: expect-lab-title }
 
-  - id: live-huffman-merge-and-code
-    chapter: "လက်တွေ့ Lab — Huffman Tree တည်ဆောက်ခြင်းနဲ့ 300 → 224 Bits ကုဒ်"
+  - id: live-huffman-tree-steps
+    chapter: "လက်တွေ့ Lab အပိုင်း ၁ — Min-Heap 5-Step Huffman Tree တည်ဆောက်ကြည့်မယ်"
     narration: >-
       [[mark:l1-open]] ညာဘက် Live Lab အပေါ်ပိုင်း Forest မှာ CLRS ရဲ့ Symbol ၆ လုံး — f ၅၊ e ၉၊
       c ၁၂၊ b ၁၃၊ d ၁၆ နဲ့ a ၄၅ ကို အစဉ်လိုက် တွေ့ရပါမယ်။
@@ -1090,18 +1282,11 @@ scenes:
       [[mark:l1-m3]] တတိယတစ်ချက် နှိပ်လိုက်မယ် — ၁၄ နဲ့ d ၁၆ ပေါင်းပြီး ၃၀ ဖြစ်သွားပါပြီ။
       [[mark:l1-m4]] စတုတ္ထတစ်ချက်မှာ ၂၅ နဲ့ ၃၀ ပေါင်းပြီး ၅၅ ဖြစ်သွားပါပြီ။
       [[mark:l1-m5]] နောက်ဆုံး ပဉ္စမတစ်ချက် နှိပ်လိုက်တဲ့အခါ a ၄၅ နဲ့ ၅၅ ပေါင်းပြီး Root ၁၀၀
-      ရှိတဲ့ CLRS Optimal Huffman Tree အပြည့်အစုံ ပေါ်လာပါပြီ။
-      [[mark:l1-sel]] အခု အောက်က Compression Meter မှာ Huffman ဟာ ၃၀၀ bits ပဲ ပြနေသေးပါတယ်။
-      ဘယ်ဘက် algorithm.js ထဲက buildHuffmanTotalBits ဖန်ရှင်ကို ကြည့်ပါ။
-      [[mark:l1-type]] Min-Heap loop ထဲမှာ အငယ်ဆုံးနှစ်ခု ပေါင်းတိုင်း သူတို့ပေါင်းလဒ်ကို စုပေါင်းသွားတဲ့
-      CLRS Lemma 15.3 ဖော်မြူလာ — B of T equals sum of internal node frequencies ကို အခုပဲ ရေးထည့်လိုက်မယ်။
-      [[mark:l1-enc]] ကဲ၊ Encode 100 Syms နှိပ်ကြည့်မယ်။ [[mark:l1-res]] ကြည့်လိုက်ပါ။
-      Fixed 3-bit ၃၀၀ bits ကနေ Huffman ၂၂၄ bits — ၂၅ ဒသမ ၃ ရာခိုင်နှုန်း လျော့သွားပြီး
-      Shannon Entropy ကန့်သတ်ချက် ၂၂၂ ဒသမ ၀ bits ရဲ့ ၀ ဒသမ ၉ ရာခိုင်နှုန်းအတွင်း အတိအကျ
-      ကပ်သွားကြောင်း မျက်မြင် အတည်ပြုလိုက်ပါပြီ။
+      ရှိတဲ့ CLRS Optimal Huffman Tree အပြည့်အစုံ ပေါ်လာပါပြီ။ a ဟာ 1 bit 0၊ f နဲ့ e ဟာ 4 bits
+      ဖြစ်နေတာ တိုက်ရိုက် တွေ့ရပါပြီ။
     sources:
       - {
-          title: "CLRS 4th ed. — §15.3 (HUFFMAN Algorithm & Lemma 15.3)",
+          title: "CLRS 4th ed. — §15.3 (Interactive Huffman Forest Merge)",
           url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
         }
     actions:
@@ -1177,16 +1362,35 @@ scenes:
         target: { by: testId, value: tree-meta }
         textContains: "STEP 5 / 5"
         retry: { maxAttempts: 3, delayMs: 250 }
+
+  - id: live-huffman-bits-code
+    chapter: "လက်တွေ့ Lab အပိုင်း ၂ — Huffman Bit-Length ကုဒ်ဖြည့်ပြီး 300 → 224 Bits စစ်မယ်"
+    narration: >-
+      [[mark:l2-sel]] အခု အောက်က Compression Meter မှာ Huffman ဟာ Fixed 3-bit ၃၀၀ bits ပဲ
+      ပြနေသေးပါတယ်။ ဘယ်ဘက် algorithm.js ထဲက buildHuffmanTotalBits ဖန်ရှင်ကို ကြည့်ပါ။
+      [[mark:l2-type]] ခုနက Double-Counting Identity နဲ့ CLRS Lemma 15.3 အတိုင်း အငယ်ဆုံးနှစ်ခု
+      ပေါင်းတိုင်း sum ကို totalBits ထဲ စုပေါင်းသွားတဲ့ ၈ ကြောင်းတည်း Huffman loop ကို အခုပဲ
+      တိုက်ရိုက် ရေးထည့်လိုက်မယ်။
+      [[mark:l2-enc]] ကဲ၊ Vite reload ဖြစ်သွားပြီဆိုတော့ Encode 100 Syms နှိပ်ကြည့်မယ်။
+      [[mark:l2-res]] ကြည့်လိုက်ပါ။ Fixed 3-bit ၃၀၀ bits ကနေ Huffman ၂၂၄ bits — ၂၅ ဒသမ ၃
+      ရာခိုင်နှုန်း လျော့သွားပြီး Shannon Entropy ကန့်သတ်ချက် ၂၂၂ ဒသမ ၀ bits ရဲ့ ၀ ဒသမ ၉
+      ရာခိုင်နှုန်းအတွင်း အတိအကျ ကပ်သွားကြောင်း မျက်မြင် အတည်ပြုလိုက်ပါပြီ။
+    sources:
+      - {
+          title: "CLRS 4th ed. — §15.3 (HUFFMAN Algorithm & Lemma 15.3 Implementation)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
       - id: sel-huff
         type: editor.select
-        at: { mark: l1-sel }
+        at: { mark: l2-sel }
         target:
           file: algorithm.js
           text: "export function buildHuffmanTotalBits(symbols = CLRS_SYMBOLS) {"
           occurrence: 1
       - id: type-huff
         type: editor.type
-        at: { mark: l1-type }
+        at: { mark: l2-type }
         cadence: block
         target:
           file: algorithm.js
@@ -1211,7 +1415,7 @@ scenes:
         retry: { maxAttempts: 3, delayMs: 500 }
       - id: click-enc
         type: preview.click
-        at: { mark: l1-enc }
+        at: { mark: l2-enc }
         timeoutMs: 5000
         target: { by: testId, value: run-huff-btn }
         retry: { maxAttempts: 1, delayMs: 0 }
@@ -1225,7 +1429,7 @@ scenes:
       - {
           id: pt-meter,
           type: preview.point,
-          at: { mark: l1-res },
+          at: { mark: l2-res },
           target: { by: testId, value: meter-panel },
         }
 

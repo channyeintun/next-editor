@@ -408,9 +408,9 @@ lesson:
         3. **Jeff Erickson**, *Algorithms* (2019), Ch. 4 (*Greedy Algorithms — Counterexamples & Exchange Proofs*)
 
         ## ၁။ Counterexamples First — ဘာလို့ Greedy တိုင်း မမှန်တာလဲ
-        - Interval Scheduling တွင် **Earliest Start** (အစောဆုံးစတဲ့ အလုပ် — ဥပမာ `[0, 12]`) သည် အားလုံးကို ပိတ်ဆို့၍ ၁ ခုတည်းသာ ရသည်။
-        - **Shortest Duration** (အတိုဆုံးအလုပ် — `[3,5], [7,9]`) သည် အလယ်ခွထားလျှင် ၂ ခုသာ ရပြီး အကောင်းဆုံး ၃ ခု (`[0,4], [4,8], [8,12]`) ကို လွဲချော်သည်။
+        - Interval Scheduling တွင် **Earliest Start** (`[0, 12]`) သည် ၁ ခုတည်းသာ ရပြီး၊ **Shortest Duration** (`[3,5], [7,9]`) သည် ၂ ခုသာ ရကာ၊ **Fewest Conflicts** ပင်လျှင် 11-interval counterexample တွင် ကျရှုံးသည် (KT §4.1)။
         - **Earliest Finish Time (EFT)** တစ်ခုတည်းသာ ကျန်ရှိသော အချိန်အများဆုံး ချန်ထားပေးနိုင်၍ Optimal ဖြစ်သည်။
+        - **Interval Partitioning (Min Rooms):** အလုပ်အားလုံး စီရန် Earliest Start + Min-Heap by finish time သည် max overlap depth `d` အခန်းတိတိ သုံး၍ Optimal ဖြစ်သည်။
 
         ## ၂။ Proof Template 1 — "Greedy Stays Ahead" (KT Theorem 4.1–4.2)
         - Greedy ရွေးချယ်မှု $i_1, i_2, \dots, i_k$ နှင့် မည်သည့် Optimal $j_1, j_2, \dots, j_m$ မဆိုအတွက်:
@@ -419,10 +419,10 @@ lesson:
           - **Step ($r-1 \to r$):** $f(i_{r-1}) \le f(j_{r-1}) \le s(j_r)$ ဖြစ်၍ $j_r$ သည် Greedy အတွက် compatible candidate ဖြစ်ကာ $f(i_r) \le f(j_r)$.
           - **Contradiction:** $m > k$ ဖြစ်လျှင် $f(i_k) \le f(j_k) \le s(j_{k+1})$ ဖြစ်၍ Greedy သည် $j_{k+1}$ ကို ဆက်ရွေးရမည် — ရပ်တန့်ထားခြင်းနှင့် ဆန့်ကျင်! ထို့ကြောင့် $k = m$.
 
-        ## ₃။ Proof Template 2 — Exchange Argument (EDD, KT Theorem 4.4–4.5)
-        - Inversion ဆိုသည်မှာ $d_i > d_j$ ဖြစ်လျက် $i$ ကို $j$ ရှေ့ထားခြင်း ဖြစ်သည်။
+        ## ၃။ Proof Template 2 — Exchange Argument (EDD, KT Theorem 4.4–4.5)
+        - **Adjacent Inversion Lemma:** Inversion `≥ 1` ရှိလျှင် ကပ်ရက် inversion `(i, i+1)` (`d_i > d_{i+1}`) အမြဲ ရှိသည်။
         - Adjacent inversion $(i, j)$ ကို $(j, i)$ သို့ လဲလှယ်လိုက်လျှင် $j$ သည် ပိုစောပြီး၍ $L'_j < L_j$ ဖြစ်ကာ $i$ ၏ ပြီးချိန်အသစ်သည် မူလ $f_j$ ဖြစ်၍ $L'_i = f_j - d_i < f_j - d_j = L_j$.
-        - ထို့ကြောင့် Swap တိုင်းသည် Max Lateness မတိုးဘဲ Inversion ၁ ခု လျော့စေ၍ Inversion 0 ရှိသော **EDD** သည် Optimal ဖြစ်သည်။
+        - Live Lab (`LATENESS_JOBS`): SPT `[J3, J5, J1, J4, J2]` တွင် **8 inversions, `L_max = 8`** vs EDD `[J2, J4, J3, J1, J5]` တွင် **0 inversions, `L_max = 0`**!
 
         ## ၄။ Greedy ကန့်သတ်ချက် — Weighted Interval Scheduling
         - အလုပ်တစ်ခုချင်းစီတွင် Weight (တန်ဖိုး) ပါလာလျှင် EFT Greedy ကျရှုံးသွားပြီး **Module 5 Dynamic Programming** လိုအပ်လာသည်။
@@ -499,6 +499,84 @@ lesson:
 
           <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
           <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: Kleinberg &amp; Tardos, Algorithm Design §4.1 · CLRS 4e §15.1 · Jeff Erickson, Algorithms Ch. 4</text>
+        </svg>
+
+    - id: s1b-counterexample-and-stays-ahead-trace
+      contentType: html
+      name: "Fewest-Conflicts Counterexample + Interval Partitioning & 5-Job Lateness Hand-Trace"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="a13-bg1" cx="18%" cy="6%" r="85%">
+              <stop offset="0%" stop-color="#172033"/>
+              <stop offset="68%" stop-color="#0b0f17"/>
+            </radialGradient>
+            <pattern id="a13-grid1" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.038)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <style>
+            .title{font:700 41px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .h2{font:700 23.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .body{font:500 19px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .math{font:700 19.5px ui-monospace,"SF Mono",Menlo,monospace;fill:#e4b363}
+            .tag{font:700 16px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:1.8px}
+            .cite{font:600 16px system-ui,sans-serif;fill:#94a3b8}
+          </style>
+          <rect width="1600" height="900" fill="url(#a13-bg1)"/>
+          <rect width="1600" height="900" fill="url(#a13-grid1)"/>
+          <text x="90" y="76" class="tag" fill="#e4b363">COUNTEREXAMPLES &amp; HAND TRACE · KLEINBERG &amp; TARDOS §4.1–4.2</text>
+          <text x="90" y="134" class="title">Trap 03 Fewest Conflicts + Min-Rooms Partitioning &amp; SPT vs EDD 5-Job လက်တွက် ဇယား</text>
+
+          <!-- Left Plate: Fewest Conflicts & Interval Partitioning -->
+          <rect x="90" y="185" width="700" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(232,122,106,0.36)" stroke-width="1.8"/>
+          <text x="128" y="236" class="tag" fill="#e87a6a">1. TRAP 03: FEWEST CONFLICTS FAILS ON 11 INTERVALS (KT §4.1)</text>
+
+          <rect x="128" y="264" width="624" height="222" rx="14" fill="#0d1320" stroke="rgba(242,237,228,0.1)"/>
+          <!-- 4 top optimal intervals -->
+          <rect x="148" y="284" width="132" height="24" rx="5" fill="rgba(95,211,167,0.28)" stroke="#5fd3a7"/>
+          <rect x="294" y="284" width="132" height="24" rx="5" fill="rgba(95,211,167,0.28)" stroke="#5fd3a7"/>
+          <rect x="440" y="284" width="132" height="24" rx="5" fill="rgba(95,211,167,0.28)" stroke="#5fd3a7"/>
+          <rect x="586" y="284" width="132" height="24" rx="5" fill="rgba(95,211,167,0.28)" stroke="#5fd3a7"/>
+          <!-- Middle 2-conflict trap bridging 2nd & 3rd -->
+          <rect x="366" y="324" width="144" height="26" rx="5" fill="#e87a6a"/>
+          <text x="438" y="342" text-anchor="middle" fill="#0b0f17" font-family="ui-monospace,monospace" font-size="13" font-weight="700">2 conflicts (TRAP!)</text>
+          <!-- 3 extra blockers under 1st/2nd and 3rd/4th so top middle two have 3+ conflicts -->
+          <rect x="220" y="364" width="120" height="16" rx="4" fill="rgba(148,163,184,0.22)"/>
+          <rect x="220" y="386" width="120" height="16" rx="4" fill="rgba(148,163,184,0.22)"/>
+          <rect x="220" y="408" width="120" height="16" rx="4" fill="rgba(148,163,184,0.22)"/>
+          <rect x="520" y="364" width="120" height="16" rx="4" fill="rgba(148,163,184,0.22)"/>
+          <rect x="520" y="386" width="120" height="16" rx="4" fill="rgba(148,163,184,0.22)"/>
+          <rect x="520" y="408" width="120" height="16" rx="4" fill="rgba(148,163,184,0.22)"/>
+          <text x="152" y="464" class="body" fill="#e87a6a">Fewest-Conflicts picks red (only 2 conflicts) → max 3 jobs vs OPT 4!</text>
+
+          <rect x="128" y="506" width="624" height="240" rx="14" fill="rgba(110,181,255,0.08)" stroke="rgba(110,181,255,0.35)"/>
+          <text x="156" y="546" class="h2" fill="#6eb5ff">Dual Problem: Interval Partitioning (Min Lecture Halls):</text>
+          <text x="156" y="588" class="body">အလုပ် အားလုံး ကို အခန်းအနည်းဆုံး ခွဲထည့်ချင်ရင် Earliest Finish မဟုတ်ဘဲ:</text>
+          <text x="156" y="630" class="math" fill="#5fd3a7">Sort by Earliest Start + Min-Heap of Room Finish Times!</text>
+          <text x="156" y="674" class="body">Proof: အခန်းအသစ် k ဖွင့်တိုင်း အချိန်တစ်ခုတည်းမှာ အလုပ် k ခု ထပ်နေလို့</text>
+          <text x="156" y="712" class="math" fill="#e4b363">Rooms Used = Depth d (Lower Bound) ⇒ 100% Optimal!</text>
+
+          <!-- Right Plate: Exact Live Lab 5-Job SPT vs EDD Trace -->
+          <rect x="820" y="185" width="690" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(95,211,167,0.36)" stroke-width="1.8"/>
+          <text x="858" y="236" class="tag" fill="#5fd3a7">2. EXACT LIVE LAB TRACE: SPT (L_max=8) VS EDD (L_max=0)</text>
+
+          <rect x="858" y="264" width="614" height="224" rx="14" fill="rgba(232,122,106,0.08)" stroke="rgba(232,122,106,0.36)"/>
+          <text x="884" y="302" class="h2" fill="#e87a6a">SPT Heuristic (Shortest Time t first → 8 Inversions!):</text>
+          <text x="884" y="340" class="math" fill="#cbd5e1">J3(t=2,d=9) → f=2, L=0  ·  J5(t=2,d=15) → f=4, L=0</text>
+          <text x="884" y="376" class="math" fill="#cbd5e1">J1(t=3,d=14) → f=7, L=0 ·  J4(t=3,d=8)  → f=10, L=2</text>
+          <text x="884" y="412" class="math" fill="#e87a6a">J2(t=4,d=6)  → f=14, L = 14 − 6 = 8!! (Disaster!)</text>
+          <text x="884" y="458" class="body" fill="#cbd5e1">Urgent deadline d=6 ကို အရှည်ဆုံးမို့ နောက်ဆုံး ချန်ထားမိ!</text>
+
+          <rect x="858" y="510" width="614" height="236" rx="14" fill="rgba(95,211,167,0.08)" stroke="rgba(95,211,167,0.36)"/>
+          <text x="884" y="548" class="h2" fill="#5fd3a7">EDD Optimal (Sort by Deadline d asc → 0 Inversions!):</text>
+          <text x="884" y="586" class="math" fill="#f6f1e7">J2(t=4,d=6)  → f=4 ≤ 6  (L=0) · J4(t=3,d=8)  → f=7 ≤ 8</text>
+          <text x="884" y="622" class="math" fill="#f6f1e7">J3(t=2,d=9)  → f=9 ≤ 9  (L=0) · J1(t=3,d=14) → f=12 ≤ 14</text>
+          <text x="884" y="658" class="math" fill="#5fd3a7">J5(t=2,d=15) → f=14 ≤ 15 (L=0) ⇒ L_max = 0 (ALL ON TIME!)</text>
+          <text x="884" y="708" class="body" fill="#e4b363">Notice: Job duration t ကို လုံးဝ မကြည့်ဘဲ Deadline d တစ်ခုတည်း စီ!</text>
+
+          <rect x="90" y="808" width="1420" height="54" rx="12" fill="rgba(18,24,37,0.75)" stroke="rgba(242,237,228,0.08)"/>
+          <text x="116" y="842" class="cite">Books: Kleinberg &amp; Tardos §4.1 (Interval Partitioning, 11-Job Counterexample) &amp; §4.2 (EDD Scheduling)</text>
         </svg>
 
     - id: s2-exchange-lateness
@@ -584,6 +662,77 @@ lesson:
 
           <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
           <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: Kleinberg &amp; Tardos §4.2 (Theorem 4.4–4.5) · Jeff Erickson Ch. 4 (Exchange Arguments)</text>
+        </svg>
+
+    - id: s2b-exchange-step-trace-and-idle
+      contentType: html
+      name: "Adjacent Inversion Existence Lemma + 4-Variant Greedy vs DP Diagnostic Matrix"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="a13-bg2" cx="18%" cy="6%" r="85%">
+              <stop offset="0%" stop-color="#172033"/>
+              <stop offset="68%" stop-color="#0b0f17"/>
+            </radialGradient>
+            <pattern id="a13-grid2" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.038)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <style>
+            .title{font:700 41px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .h2{font:700 23.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .body{font:500 19px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .math{font:700 20px ui-monospace,"SF Mono",Menlo,monospace;fill:#e4b363}
+            .tag{font:700 16px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:1.8px}
+            .cite{font:600 16px system-ui,sans-serif;fill:#94a3b8}
+          </style>
+          <rect width="1600" height="900" fill="url(#a13-bg2)"/>
+          <rect width="1600" height="900" fill="url(#a13-grid2)"/>
+          <text x="90" y="76" class="tag" fill="#e4b363">RIGOROUS PROOF DETAILS · KLEINBERG &amp; TARDOS LEMMA 4.3–4.4 · ERICKSON CH. 4</text>
+          <text x="90" y="134" class="title">Adjacent Inversion Existence Lemma (KT §4.2) + Scheduling ၄ မျိုး ခွဲခြားဇယား</text>
+
+          <!-- Left Plate: Idle Gap + Adjacent Inversion Lemma -->
+          <rect x="90" y="185" width="705" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(228,179,99,0.36)" stroke-width="1.8"/>
+          <text x="128" y="236" class="tag" fill="#e4b363">1. TWO HIDDEN LEMMAS THAT MAKE EXCHANGE RIGOROUS</text>
+
+          <rect x="128" y="264" width="629" height="170" rx="14" fill="#0d1320" stroke="rgba(110,181,255,0.35)"/>
+          <text x="156" y="304" class="h2" fill="#6eb5ff">Lemma A (No Idle Time): Gaps Can Always Be Closed</text>
+          <text x="156" y="346" class="body">OPT schedule ထဲမှာ CPU အားနေတဲ့ gap ရှိရင် နောက်အလုပ်တွေ</text>
+          <text x="156" y="384" class="body">ရှေ့ဆွဲကပ်လိုက်တာနဲ့ ပြီးချိန် f_k တိုင်း လျော့ပြီး L_max ဘယ်တော့မှ မတိုး!</text>
+          <text x="156" y="420" class="math" fill="#5fd3a7">⇒ Only need to compare tight, zero-idle permutations!</text>
+
+          <rect x="128" y="454" width="629" height="292" rx="14" fill="rgba(184,156,247,0.08)" stroke="rgba(184,156,247,0.35)"/>
+          <text x="156" y="494" class="h2" fill="#b89cf7">Lemma B (Why an ADJACENT Inversion Must Exist):</text>
+          <text x="156" y="536" class="body">Schedule O မှာ inversion ၁ ခုခု ရှိရင် ကပ်ရက် (i, i+1) inversion အမြဲ ရှိ:</text>
+          <text x="156" y="576" class="math" fill="#f6f1e7">Contrapositive (00a): If d₁ ≤ d₂ ≤ … ≤ dₙ for all adjacent</text>
+          <text x="156" y="614" class="math" fill="#5fd3a7">pairs ⇒ by transitivity d_a ≤ d_b for ALL a &lt; b (0 inv!)</text>
+          <text x="156" y="662" class="body" fill="#e4b363">Live Lab Concrete Swap: (J1 d=14, J4 d=8) at t=4..10:</text>
+          <text x="156" y="700" class="math" fill="#5fd3a7">Before: L(J4)=10−8=2 → Swap → After: L(J4)=0, L(J1)=0!</text>
+          <text x="156" y="732" class="body" fill="#94a3b8">Bubble-sort style adjacent swaps strictly decrease #inversions to 0!</text>
+
+          <!-- Right Plate: 4-Variant Diagnostic Matrix -->
+          <rect x="825" y="185" width="685" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(95,211,167,0.36)" stroke-width="1.8"/>
+          <text x="863" y="236" class="tag" fill="#5fd3a7">2. SCHEDULING DIAGNOSTIC — CHOOSE THE RIGHT ENGINE!</text>
+
+          <rect x="863" y="264" width="609" height="106" rx="12" fill="#0d1320" stroke="rgba(95,211,167,0.34)"/>
+          <text x="891" y="300" class="h2" fill="#5fd3a7">1. Max Count of Disjoint Intervals (1 Room)</text>
+          <text x="891" y="340" class="math" fill="#f6f1e7">EFT Greedy · O(n log n) · Proof: Stays Ahead</text>
+
+          <rect x="863" y="384" width="609" height="106" rx="12" fill="#0d1320" stroke="rgba(110,181,255,0.34)"/>
+          <text x="891" y="420" class="h2" fill="#6eb5ff">2. Schedule ALL Intervals in Min Rooms</text>
+          <text x="891" y="460" class="math" fill="#f6f1e7">Earliest Start + Min-Heap · O(n log n) · Depth d</text>
+
+          <rect x="863" y="504" width="609" height="106" rx="12" fill="#0d1320" stroke="rgba(228,179,99,0.36)"/>
+          <text x="891" y="540" class="h2" fill="#e4b363">3. Minimize Max Lateness (1 Machine, All Jobs)</text>
+          <text x="891" y="580" class="math" fill="#f6f1e7">EDD Greedy · O(n log n) · Proof: Exchange (Inv→0)</text>
+
+          <rect x="863" y="624" width="609" height="122" rx="12" fill="rgba(232,122,106,0.1)" stroke="rgba(232,122,106,0.4)"/>
+          <text x="891" y="662" class="h2" fill="#e87a6a">4. Weighted Interval Max Profit (Weights wᵢ)</text>
+          <text x="891" y="702" class="math" fill="#e87a6a">GREEDY FAILS! → Module 5 DP: O(n log n)!</text>
+          <text x="891" y="734" class="body">OPT(j) = max(wⱼ + OPT(p(j)), OPT(j − 1)) — Lesson 16!</text>
+
+          <rect x="90" y="808" width="1420" height="54" rx="12" fill="rgba(18,24,37,0.75)" stroke="rgba(242,237,228,0.08)"/>
+          <text x="116" y="842" class="cite">Books: Kleinberg &amp; Tardos §4.1–4.2 (Lemmas 4.3–4.4) &amp; §6.1 · CLRS 4e §15.1–15.2</text>
         </svg>
 
     - id: s3-engineering-limits
@@ -910,6 +1059,37 @@ scenes:
       - { id: pt-s1-t2, type: slide.point, at: { mark: s1-short }, target: { x: 0.50, y: 0.44 } }
       - { id: pt-s1-eft, type: slide.point, at: { mark: s1-eft }, target: { x: 0.81, y: 0.44 } }
 
+  - id: fewest-conflicts-and-lateness-trace
+    chapter: "Fewest-Conflicts Counterexample၊ Min-Rooms Partitioning နဲ့ 5-Job Lateness Trace"
+    narration: >-
+      [[mark:s1b-open]] အင်တာဗျူးတွေမှာ လူအများစု စဉ်းစားမိတတ်တဲ့ တတိယထောင်ချောက် — တခြားအလုပ်တွေနဲ့
+      အထပ်အနည်းဆုံး Fewest Conflicts ကို ရွေးရင်ကော မှန်သလား။
+      [[mark:s1b-fc]] ဘယ်ဘက်အပေါ်ပုံ — Kleinberg and Tardos အခန်း ၄ ဒသမ ၁ ရဲ့ ၁၁ ခုပါ counterexample
+      ကို ကြည့်ပါ။ အလယ်က အနီရောင်အလုပ်ဟာ conflict ၂ ခုတည်း ရှိပေမဲ့ သူ့ကို အရင်ရွေးမိလိုက်တာနဲ့
+      အပေါ်က အစိမ်းရောင် ၄ ခုအစား ၃ ခုပဲ ရတော့လို့ Fewest Conflicts လည်း ကျရှုံးပါတယ်။
+      [[mark:s1b-part]] အောက်မှာတော့ ဆင်တူတဲ့ Interval Partitioning — အလုပ်အားလုံးကို အခန်းအနည်းဆုံး
+      ခွဲထည့်ချင်ရင် Earliest Start နဲ့ စီပြီး သင်ခန်းစာ ၇ က Min-Heap နဲ့ ပြီးချိန် အစောဆုံးအခန်းကို
+      ပြန်သုံးလိုက်တာနဲ့ အထပ်အများဆုံး Depth d အခန်းတိတိ သုံးပြီး Optimal ဖြစ်ပါတယ်။
+      [[mark:s1b-late]] ညာဘက်မှာ Live Lab ထဲက အလုပ် ၅ ခု Lateness ကို လက်တွက် ယှဉ်ကြည့်ပါ။
+      အလုပ်တိုတာ အရင်လုပ်တဲ့ SPT မှာ deadline ၆ ဖြစ်တဲ့ J2 ကို နောက်ဆုံး ချန်ထားမိလို့ ပြီးချိန် ၁၄ —
+      L_max ၈ အထိ နောက်ကျသွားပါတယ်။ Deadline အငယ်ဆုံးက စီတဲ့ EDD မှာတော့ ၅ ခုလုံး အချိန်မီပြီး
+      L_max သုည ဖြစ်သွားပါတယ်။
+    sources:
+      - {
+          title: "Kleinberg & Tardos — Algorithm Design, §4.1 (Interval Partitioning) & §4.2 (EDD)",
+          url: "https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259",
+        }
+    actions:
+      - {
+          id: show-s1b,
+          type: slide.show,
+          at: { mark: s1b-open },
+          slideId: s1b-counterexample-and-stays-ahead-trace,
+        }
+      - { id: pt-s1b-fc, type: slide.point, at: { mark: s1b-fc }, target: { x: 0.27, y: 0.40 } }
+      - { id: pt-s1b-pt, type: slide.point, at: { mark: s1b-part }, target: { x: 0.27, y: 0.72 } }
+      - { id: pt-s1b-lt, type: slide.point, at: { mark: s1b-late }, target: { x: 0.72, y: 0.56 } }
+
   - id: stays-ahead-and-exchange-proofs
     chapter: "Math from Scratch: Greedy Stays Ahead Induction နဲ့ Exchange Argument (EDD)"
     narration: >-
@@ -939,9 +1119,6 @@ scenes:
       Job i ရဲ့ lateness အသစ်ဟာ မူလ Job j ရဲ့ lateness ထက် အမြဲ နည်းနေပါတယ်။ ဒါကြောင့် Swap တိုင်းဟာ
       Max Lateness မတိုးဘဲ Inversion ၁ ခု လျော့သွားကာ Inversion သုည ဖြစ်တဲ့ Earliest Deadline First —
       EDD ဟာ Optimal ဖြစ်ကြောင်း Q.E.D. သက်သေပြပြီး ဖြစ်သွားပါပြီ။
-      [[mark:open-lab]] ကဲ၊ အခု ညာဘက် Live Interactive Lab ကို ဖွင့်ပြီး Counterexample တွေကို
-      မျက်မြင် နှိပ်စမ်းကာ algorithm.js ထဲမှာ Earliest Deadline First ကို တိုက်ရိုက် ရေးထည့်ပြီး
-      Inversion တွေ ပျောက်သွားပုံကို စမ်းသပ်ကြည့်ကြရအောင်ပါ။
     sources:
       - {
           title: "Kleinberg & Tardos — Algorithm Design, §4.1 Theorem 4.1–4.2 & §4.2 Theorem 4.4–4.5",
@@ -952,7 +1129,7 @@ scenes:
           url: "https://jeffe.cs.illinois.edu/teaching/algorithms/",
         }
     actions:
-      - { id: close-s1, type: slide.close, at: { mark: wb-open } }
+      - { id: close-s1b, type: slide.close, at: { mark: wb-open } }
       - {
           id: wb-open,
           type: whiteboard.apply,
@@ -986,7 +1163,39 @@ scenes:
       - { id: show-s2, type: slide.show, at: { mark: s2-open }, slideId: s2-exchange-lateness }
       - { id: pt-s2-sw, type: slide.point, at: { mark: s2-swap }, target: { x: 0.28, y: 0.50 } }
       - { id: pt-s2-al, type: slide.point, at: { mark: s2-alg }, target: { x: 0.72, y: 0.56 } }
-      - { id: close-s2, type: slide.close, at: { mark: open-lab } }
+
+  - id: adjacent-inversion-and-diagnostic
+    chapter: "Adjacent Inversion Existence Lemma နဲ့ Scheduling ၄ မျိုး ခွဲခြားဇယား"
+    narration: >-
+      [[mark:s2b-open]] Exchange Argument ကို အပေါ်ယံ မဟုတ်ဘဲ CS Honors အဆင့် တိကျအောင်
+      လိုအပ်တဲ့ လျှို့ဝှက် Lemma ၂ ခုကို ထပ်စစ်ကြည့်မယ်။
+      [[mark:s2b-lem]] ပထမ — No-Idle-Time Lemma ပါ။ OPT schedule ထဲ CPU အားနေတဲ့ ကြားကွက်ရှိရင်
+      ရှေ့ဆွဲကပ်လိုက်တာနဲ့ ပြီးချိန်တိုင်း လျော့ပြီး L_max ဘယ်တော့မှ မတိုးပါဘူး။ ဒုတိယ —
+      Inversion ရှိရင် ကပ်ရက် Adjacent Inversion ဘာလို့ မဖြစ်မနေ ရှိရတာလဲ။ Module 0 သင်ခန်းစာ 00a က
+      Contrapositive သုံးလိုက်ပါ — ကပ်ရက်တိုင်း d sub i less than or equal d sub i plus 1 ဖြစ်နေရင်
+      အားလုံး စီပြီးသားဖြစ်ပြီး Inversion သုည ဖြစ်သွားမှာပါ။
+      [[mark:s2b-mat]] ညာဘက်ဇယားမှာ Scheduling ပြဿနာ ၄ မျိုးကို ယှဉ်ကြည့်ပါ။ အခန်း ၁ ခန်း
+      အများဆုံးအလုပ်က EFT Greedy၊ အလုပ်အားလုံး အခန်းအနည်းဆုံးက Earliest Start plus Min-Heap၊
+      Max Lateness အနည်းဆုံးက EDD Greedy — ဒါပေမဲ့ Weight ပါလာတာနဲ့ Greedy ကျရှုံးပြီး Module 5
+      Dynamic Programming သို့ ကူးရပါတယ်။
+      [[mark:open-lab]] ကဲ၊ အခု ညာဘက် Live Interactive Lab ကို ဖွင့်ပြီး Earliest Start နဲ့
+      Shortest Duration ထောင်ချောက်တွေကို ကိုယ်တိုင် နှိပ်စမ်းကာ algorithm.js ထဲမှာ Earliest
+      Deadline First ကို တိုက်ရိုက် ရေးထည့်ပြီး Inversion ၈ ခုလုံး ပျောက်သွားပုံကို စမ်းကြည့်ကြမယ်။
+    sources:
+      - {
+          title: "Kleinberg & Tardos — Algorithm Design, §4.2 (Lemmas 4.3–4.4) & §6.1",
+          url: "https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259",
+        }
+    actions:
+      - {
+          id: show-s2b,
+          type: slide.show,
+          at: { mark: s2b-open },
+          slideId: s2b-exchange-step-trace-and-idle,
+        }
+      - { id: pt-s2b-lm, type: slide.point, at: { mark: s2b-lem }, target: { x: 0.28, y: 0.56 } }
+      - { id: pt-s2b-mt, type: slide.point, at: { mark: s2b-mat }, target: { x: 0.72, y: 0.56 } }
+      - { id: close-s2b, type: slide.close, at: { mark: open-lab } }
       - id: wait-ready
         type: runtime.waitForReady
         at: { mark: open-lab }
@@ -1009,8 +1218,8 @@ scenes:
         type: runtime.collapseDock
         at: { afterAction: expect-lab-title }
 
-  - id: live-greedy-timeline-and-edd
-    chapter: "လက်တွေ့ Lab — Interval Counterexamples နဲ့ EDD Inversion Elimination ကုဒ်"
+  - id: live-interval-counterexamples
+    chapter: "လက်တွေ့ Lab အပိုင်း ၁ — Interval Counterexamples နဲ့ SPT Lateness ကြည့်မယ်"
     narration: >-
       [[mark:l1-open]] ညာဘက် Live Lab အပေါ်ပိုင်း Timeline မှာ အလုပ် ၆ ခု — A ကနေ F ကို ကြည့်ပါ။
       လက်ရှိ Earliest Start နည်းက A တစ်ခုတည်းကိုပဲ ရွေးမိပြီး ကျန် ၅ ခုလုံး ပိတ်ဆို့နေပါတယ်။
@@ -1019,16 +1228,11 @@ scenes:
       [[mark:l1-eft]] အခု Earliest Finish ခလုတ်ကို နှိပ်လိုက်မယ်။ ကြည့်လိုက်ပါ — B၊ D၊ F ၃ ခုလုံး
       ရွေးသွားပြီး ရွှေရောင် frontier မျဉ်းတွေနဲ့ Greedy Stays Ahead ဖြစ်နေတာကို တိုက်ရိုက် တွေ့ရပါပြီ။
       [[mark:l1-l1]] အောက်ဘက်က Minimize Max Lateness မှာ Evaluate နှိပ်ကြည့်မယ်။ အလုပ်တိုတာ
-      အရင်လုပ်တဲ့ SPT နည်းဟာ deadline inversion ၈ ခု ဖြစ်ပြီး Max Lateness ၈ အထိ နောက်ကျနေပါတယ်။
-      [[mark:l1-sel]] အခု ဘယ်ဘက် algorithm.js ထဲက scheduleByEDD ဖန်ရှင်ကို ကြည့်ပါ။
-      [[mark:l1-type]] Kleinberg and Tardos Section 4.2 Exchange Proof အတိုင်း deadline d အလိုက်
-      အငယ်ဆုံးကနေ အကြီးဆုံး စီပေးမယ့် EDD sorting ကို အခုပဲ တိုက်ရိုက် ထည့်ရေးလိုက်မယ်။
-      [[mark:l1-l2]] ကဲ၊ Evaluate ပြန်နှိပ်ကြည့်မယ်။ [[mark:l1-res]] ကြည့်လိုက်ပါ။
-      Deadline inversion ၈ ခုလုံး သုည ဖြစ်သွားပြီး Max Lateness ဟာ ၈ ကနေ ၀ အထိ ကျဆင်းသွားကာ
-      အလုပ် ၅ ခုလုံး အချိန်မီ ပြီးသွားကြောင်း မျက်မြင် အတည်ပြုလိုက်ပါပြီ။
+      အရင်လုပ်တဲ့ SPT နည်းဟာ ခုနက လက်တွက်ပြတဲ့အတိုင်း deadline inversion ၈ ခု ဖြစ်ပြီး Max Lateness ၈
+      အထိ နောက်ကျနေပါတယ်။
     sources:
       - {
-          title: "Kleinberg & Tardos — Algorithm Design, §4.1–4.2 (EFT & EDD)",
+          title: "Kleinberg & Tardos — Algorithm Design, §4.1 (Interval Scheduling Interactive Lab)",
           url: "https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259",
         }
     actions:
@@ -1078,16 +1282,34 @@ scenes:
         target: { by: testId, value: late-spt }
         textContains: "L_max=8"
         retry: { maxAttempts: 3, delayMs: 250 }
+
+  - id: live-edd-exchange-code
+    chapter: "လက်တွေ့ Lab အပိုင်း ၂ — EDD ကုဒ် ဖြည့်ရေးပြီး Inversion 8 → 0 ချေဖျက်မယ်"
+    narration: >-
+      [[mark:l2-sel]] အခု ဘယ်ဘက် algorithm.js ထဲက scheduleByEDD ဖန်ရှင်ကို ကြည့်ပါ။ လက်ရှိ
+      scheduleBySPT ကိုပဲ ပြန်ခေါ်ထားလို့ deadline inversion ၈ ခု ဖြစ်နေတာပါ။
+      [[mark:l2-type]] Kleinberg and Tardos Section 4.2 Exchange Proof အတိုင်း job duration t ကို
+      လုံးဝ မကြည့်ဘဲ deadline d အလိုက် အငယ်ဆုံးကနေ အကြီးဆုံး စီပေးမယ့် EDD sorting ကို အခုပဲ
+      တိုက်ရိုက် ထည့်ရေးလိုက်မယ်။
+      [[mark:l2-l2]] ကဲ၊ Vite reload ဖြစ်သွားပြီဆိုတော့ Evaluate ပြန်နှိပ်ကြည့်မယ်။
+      [[mark:l2-res]] ကြည့်လိုက်ပါ။ Deadline inversion ၈ ခုလုံး သုည ဖြစ်သွားပြီး Max Lateness ဟာ
+      ၈ ကနေ ၀ အထိ ကျဆင်းသွားကာ အလုပ် ၅ ခုလုံး အချိန်မီ ပြီးသွားကြောင်း မျက်မြင် အတည်ပြုလိုက်ပါပြီ။
+    sources:
+      - {
+          title: "Kleinberg & Tardos — Algorithm Design, §4.2 (EDD Implementation)",
+          url: "https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259",
+        }
+    actions:
       - id: sel-edd
         type: editor.select
-        at: { mark: l1-sel }
+        at: { mark: l2-sel }
         target:
           file: algorithm.js
           text: "export function scheduleByEDD(jobs = LATENESS_JOBS) {"
           occurrence: 1
       - id: type-edd
         type: editor.type
-        at: { mark: l1-type }
+        at: { mark: l2-type }
         cadence: block
         target:
           file: algorithm.js
@@ -1105,7 +1327,7 @@ scenes:
         retry: { maxAttempts: 3, delayMs: 500 }
       - id: click-l2
         type: preview.click
-        at: { mark: l1-l2 }
+        at: { mark: l2-l2 }
         timeoutMs: 5000
         target: { by: testId, value: run-late-btn }
         retry: { maxAttempts: 1, delayMs: 0 }
@@ -1119,7 +1341,7 @@ scenes:
       - {
           id: pt-late,
           type: preview.point,
-          at: { mark: l1-res },
+          at: { mark: l2-res },
           target: { by: testId, value: lateness-panel },
         }
 

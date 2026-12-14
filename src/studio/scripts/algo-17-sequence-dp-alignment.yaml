@@ -408,15 +408,17 @@ lesson:
         ## ၁။ 2D Grid Shortest-Path Geometry (DPV §6.3)
         - String $A[1..m]$ နှင့် $B[1..n]$ ၏ Edit Distance သည် $(m+1) \times (n+1)$ Grid DAG ပေါ်တွင် $(0,0) \to (m,n)$ အတိုဆုံးလမ်းကြောင်း ရှာခြင်း ဖြစ်သည်:
           $$E(i,j) = \min\bigl(E(i-1,j)+1,\; E(i,j-1)+1,\; E(i-1,j-1)+\mathbf{1}[A_i \ne B_j]\bigr)$$
-        - `SNOWY → SUNNY` = `3`; `EXPONENTIAL → POLYNOMIAL` = `6`.
+        - `SNOWY → SUNNY` = `3` (tied optimal alignments: `S-NOWY / SUNN-Y` and `SNOWY / SUNNY`); `LCS("SNOWY","SUNNY") = "SNY"` (len 3) $\implies$ Ins/Del-only distance = $5+5-2(3)=4$.
+        - `EXPONENTIAL → POLYNOMIAL` = `6`.
 
         ## ၂။ Hirschberg's Linear-Space Alignment (KT §6.7)
         - Distance တန်ဖိုးတစ်ခုတည်းအတွက် 2 rows (`prev`, `curr`) သာ လို၍ $O(n)$ RAM သာ ကုန်သည် (`132 → 22` cells)။
         - Full alignment path ကိုပါ $O(m+n)$ RAM ဖြင့် ပြန်ထုတ်ရန် **Hirschberg's Divide & Conquer** သည် အလယ်ကော်လံ $n/2$ တွင် Forward DP + Backward DP ပေါင်း၍ အနည်းဆုံးဖြတ်မှတ် $q^*$ ကို ရှာပြီး ဘယ်အပေါ်နှင့် ညာအောက် Quadrant နှစ်ခုသို့ Recursive ခွဲဝင်သည်။
+        - `SNOWY`/`SUNNY` midpoint `j=2` (`SU | NNY`): $f = [2,1,1,2,3,4]$, $g = [3,2,2,2,2,3]$ $\implies f(q)+g(q)$ reaches minimum `3` at $q^* \in \{1, 2\}$!
         - စုစုပေါင်းအချိန် = $mn(1 + \frac{1}{2} + \frac{1}{4} + \dots) = 2mn = O(mn)$!
 
         ## ၃။ Real-World Engineering
-        - **LIS:** $O(n^2)$ DP မှ Patience Sorting binary-search `tails[]` ဖြင့် $O(n \log n)$။
+        - **LIS:** $O(n^2)$ DP မှ Patience Sorting binary-search `tails[]` ဖြင့် $O(n \log n)$ — `[10, 9, 2, 5, 3, 7, 101, 18]` $\implies$ `tails = [2, 3, 7, 18]` (`len = 4`).
         - **Git Diff:** Eugene Myers' $O(ND)$ edit-graph diagonal algorithm.
         - **Bioinformatics:** Needleman–Wunsch / Smith–Waterman DNA alignment (Hirschberg မပါလျှင် 100k bp = 40GB RAM!).
 
@@ -501,6 +503,158 @@ lesson:
           <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: DPV §6.3 (Edit Distance) · CLRS 4e §14.4 (LCS) · Kleinberg &amp; Tardos §6.6</text>
         </svg>
 
+    - id: s1b-snowy-sunny-cell-trace
+      contentType: html
+      name: "Concrete 6×6 Table Hand-Trace: SNOWY → SUNNY & LCS Duality"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg17e" cx="22%" cy="14%" r="86%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="62%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid17e" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg17e)"/>
+          <rect width="1600" height="900" fill="url(#grid17e)"/>
+
+          <text x="84" y="84" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">CONCRETE CELL-BY-CELL TRACE · DPV §6.3 (SNOWY → SUNNY)</text>
+          <text x="84" y="142" fill="#f6f1e7" font-family="Georgia,serif" font-size="44" font-weight="700">Filling the 6×6 Edit Distance Table &amp; Checking LCS Duality</text>
+          <line x1="84" y1="170" x2="1516" y2="170" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
+
+          <!-- Left: Complete 6x6 Matrix -->
+          <text x="84" y="218" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">I. EXACT 6×6 DP MATRIX (GREEN = TIED OPTIMAL PATHS COST 3)</text>
+
+          <!-- Col headers -->
+          <text x="205" y="264" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="20" font-weight="700">ε</text>
+          <text x="295" y="264" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="20" font-weight="700">S</text>
+          <text x="385" y="264" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="20" font-weight="700">U</text>
+          <text x="475" y="264" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="20" font-weight="700">N</text>
+          <text x="565" y="264" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="20" font-weight="700">N</text>
+          <text x="655" y="264" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="20" font-weight="700">Y</text>
+
+          <!-- Row headers -->
+          <text x="122" y="322" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="20" font-weight="700">ε</text>
+          <text x="122" y="392" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="20" font-weight="700">S</text>
+          <text x="122" y="462" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="20" font-weight="700">N</text>
+          <text x="122" y="532" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="20" font-weight="700">O</text>
+          <text x="122" y="602" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="20" font-weight="700">W</text>
+          <text x="122" y="672" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="20" font-weight="700">Y</text>
+
+          <!-- Row 0 -->
+          <rect x="164" y="282" width="82" height="62" rx="6" fill="rgba(95,211,167,0.22)" stroke="#5fd3a7" stroke-width="2"/>
+          <text x="205" y="321" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="22" font-weight="700">0</text>
+          <rect x="254" y="282" width="82" height="62" rx="6" fill="rgba(110,181,255,0.10)" stroke="rgba(242,237,228,0.16)"/>
+          <text x="295" y="321" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="21">1</text>
+          <rect x="344" y="282" width="82" height="62" rx="6" fill="rgba(110,181,255,0.10)" stroke="rgba(242,237,228,0.16)"/>
+          <text x="385" y="321" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="21">2</text>
+          <rect x="434" y="282" width="82" height="62" rx="6" fill="rgba(110,181,255,0.10)" stroke="rgba(242,237,228,0.16)"/>
+          <text x="475" y="321" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="21">3</text>
+          <rect x="524" y="282" width="82" height="62" rx="6" fill="rgba(110,181,255,0.10)" stroke="rgba(242,237,228,0.16)"/>
+          <text x="565" y="321" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="21">4</text>
+          <rect x="614" y="282" width="82" height="62" rx="6" fill="rgba(110,181,255,0.10)" stroke="rgba(242,237,228,0.16)"/>
+          <text x="655" y="321" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="21">5</text>
+
+          <!-- Row 1 (S) -->
+          <rect x="164" y="352" width="82" height="62" rx="6" fill="rgba(110,181,255,0.10)" stroke="rgba(242,237,228,0.16)"/>
+          <text x="205" y="391" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="21">1</text>
+          <rect x="254" y="352" width="82" height="62" rx="6" fill="rgba(95,211,167,0.22)" stroke="#5fd3a7" stroke-width="2"/>
+          <text x="295" y="391" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="22" font-weight="700">0</text>
+          <rect x="344" y="352" width="82" height="62" rx="6" fill="rgba(228,179,99,0.18)" stroke="#e4b363" stroke-width="1.8"/>
+          <text x="385" y="391" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="22" font-weight="700">1</text>
+          <rect x="434" y="352" width="82" height="62" rx="6" fill="#121a2a" stroke="rgba(242,237,228,0.14)"/>
+          <text x="475" y="391" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="21">2</text>
+          <rect x="524" y="352" width="82" height="62" rx="6" fill="#121a2a" stroke="rgba(242,237,228,0.14)"/>
+          <text x="565" y="391" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="21">3</text>
+          <rect x="614" y="352" width="82" height="62" rx="6" fill="#121a2a" stroke="rgba(242,237,228,0.14)"/>
+          <text x="655" y="391" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="21">4</text>
+
+          <!-- Row 2 (N) -->
+          <rect x="164" y="422" width="82" height="62" rx="6" fill="rgba(110,181,255,0.10)" stroke="rgba(242,237,228,0.16)"/>
+          <text x="205" y="461" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="21">2</text>
+          <rect x="254" y="422" width="82" height="62" rx="6" fill="#121a2a" stroke="rgba(242,237,228,0.14)"/>
+          <text x="295" y="461" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="21">1</text>
+          <rect x="344" y="422" width="82" height="62" rx="6" fill="rgba(95,211,167,0.22)" stroke="#5fd3a7" stroke-width="2"/>
+          <text x="385" y="461" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="22" font-weight="700">1</text>
+          <rect x="434" y="422" width="82" height="62" rx="6" fill="rgba(228,179,99,0.18)" stroke="#e4b363" stroke-width="1.8"/>
+          <text x="475" y="461" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="22" font-weight="700">1</text>
+          <rect x="524" y="422" width="82" height="62" rx="6" fill="#121a2a" stroke="rgba(242,237,228,0.14)"/>
+          <text x="565" y="461" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="21">2</text>
+          <rect x="614" y="422" width="82" height="62" rx="6" fill="#121a2a" stroke="rgba(242,237,228,0.14)"/>
+          <text x="655" y="461" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="21">3</text>
+
+          <!-- Row 3 (O) -->
+          <rect x="164" y="492" width="82" height="62" rx="6" fill="rgba(110,181,255,0.10)" stroke="rgba(242,237,228,0.16)"/>
+          <text x="205" y="531" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="21">3</text>
+          <rect x="254" y="492" width="82" height="62" rx="6" fill="#121a2a" stroke="rgba(242,237,228,0.14)"/>
+          <text x="295" y="531" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="21">2</text>
+          <rect x="344" y="492" width="82" height="62" rx="6" fill="#121a2a" stroke="rgba(242,237,228,0.14)"/>
+          <text x="385" y="531" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="21">2</text>
+          <rect x="434" y="492" width="82" height="62" rx="6" fill="rgba(95,211,167,0.22)" stroke="#5fd3a7" stroke-width="2"/>
+          <text x="475" y="531" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="22" font-weight="700">2</text>
+          <rect x="524" y="492" width="82" height="62" rx="6" fill="rgba(228,179,99,0.18)" stroke="#e4b363" stroke-width="1.8"/>
+          <text x="565" y="531" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="22" font-weight="700">2</text>
+          <rect x="614" y="492" width="82" height="62" rx="6" fill="#121a2a" stroke="rgba(242,237,228,0.14)"/>
+          <text x="655" y="531" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="21">3</text>
+
+          <!-- Row 4 (W) -->
+          <rect x="164" y="562" width="82" height="62" rx="6" fill="rgba(110,181,255,0.10)" stroke="rgba(242,237,228,0.16)"/>
+          <text x="205" y="601" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="21">4</text>
+          <rect x="254" y="562" width="82" height="62" rx="6" fill="#121a2a" stroke="rgba(242,237,228,0.14)"/>
+          <text x="295" y="601" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="21">3</text>
+          <rect x="344" y="562" width="82" height="62" rx="6" fill="#121a2a" stroke="rgba(242,237,228,0.14)"/>
+          <text x="385" y="601" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="21">3</text>
+          <rect x="434" y="562" width="82" height="62" rx="6" fill="#121a2a" stroke="rgba(242,237,228,0.14)"/>
+          <text x="475" y="601" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="21">3</text>
+          <rect x="524" y="562" width="82" height="62" rx="6" fill="rgba(95,211,167,0.22)" stroke="#5fd3a7" stroke-width="2"/>
+          <text x="565" y="601" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="22" font-weight="700">3</text>
+          <rect x="614" y="562" width="82" height="62" rx="6" fill="#121a2a" stroke="rgba(242,237,228,0.14)"/>
+          <text x="655" y="601" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="21">3</text>
+
+          <!-- Row 5 (Y) -->
+          <rect x="164" y="632" width="82" height="62" rx="6" fill="rgba(110,181,255,0.10)" stroke="rgba(242,237,228,0.16)"/>
+          <text x="205" y="671" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="21">5</text>
+          <rect x="254" y="632" width="82" height="62" rx="6" fill="#121a2a" stroke="rgba(242,237,228,0.14)"/>
+          <text x="295" y="671" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="21">4</text>
+          <rect x="344" y="632" width="82" height="62" rx="6" fill="#121a2a" stroke="rgba(242,237,228,0.14)"/>
+          <text x="385" y="671" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="21">4</text>
+          <rect x="434" y="632" width="82" height="62" rx="6" fill="#121a2a" stroke="rgba(242,237,228,0.14)"/>
+          <text x="475" y="671" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="21">4</text>
+          <rect x="524" y="632" width="82" height="62" rx="6" fill="#121a2a" stroke="rgba(242,237,228,0.14)"/>
+          <text x="565" y="671" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="21">4</text>
+          <rect x="614" y="632" width="82" height="62" rx="6" fill="rgba(95,211,167,0.32)" stroke="#5fd3a7" stroke-width="3"/>
+          <text x="655" y="671" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="24" font-weight="700">3</text>
+
+          <text x="84" y="736" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16.5">Green diag: SNOWY / SUNNY (3 subs)</text>
+          <text x="84" y="768" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16.5">Gold detour: S-NOWY / SUNN-Y (1 ins, 1 sub, 1 del)</text>
+
+          <line x1="760" y1="204" x2="760" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <!-- Right: Key Cell Computations + LCS Duality -->
+          <text x="798" y="218" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19" font-weight="700">II. KEY CELL CHECKS &amp; CLRS §14.4 LCS DUALITY</text>
+
+          <rect x="798" y="244" width="718" height="238" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(110,181,255,0.4)" stroke-width="1.6"/>
+          <text x="824" y="280" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="17" font-weight="700">WATCH THREE CRITICAL CELLS BY HAND:</text>
+          <text x="824" y="320" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16.5">• (1,1) S==S: min( 0+0, 1+1, 1+1 ) = 0  (free match!)</text>
+          <text x="824" y="360" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16.5">• (2,3) N==N: min( (1,2)+0=1, (1,3)+1=3, (2,2)+1=2 ) = 1</text>
+          <text x="824" y="400" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16.5">• (4,4) W≠N:  min( (3,3)+1=3, (3,4)+1=3, (4,3)+1=4 ) = 3</text>
+          <text x="824" y="440" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16.5">• (5,5) Y==Y: min( (4,4)+0=3, (4,5)+1=4, (5,4)+1=5 ) = 3!</text>
+
+          <rect x="798" y="508" width="718" height="252" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(184,156,247,0.45)" stroke-width="1.6"/>
+          <text x="824" y="544" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">LCS DUALITY CHECK ON SNOWY VS SUNNY (CLRS §14.4):</text>
+          <text x="824" y="584" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">Longest Common Subsequence = "S N Y"  (len = 3)</text>
+          <text x="824" y="626" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="17">Ins/Del ONLY (git diff):  m + n − 2·LCS = 5+5−6 = 4</text>
+          <text x="824" y="662" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="18.5">(delete O, W and insert U, N — 4 edits total)</text>
+          <text x="824" y="704" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">Allowing Substitution (+1):  O→N merges 2 edits into 1 → 3!</text>
+          <text x="824" y="740" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="18">Notice: multiple tied shortest paths exist in the same DAG!</text>
+
+          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: DPV §6.3 (SNOWY → SUNNY) · CLRS 4e §14.4 (LCS) · Exact 6×6 table rendered in Live Lab</text>
+        </svg>
+
     - id: s2-hirschberg-space
       contentType: html
       name: "Hirschberg's Algorithm — Full Optimal Alignment in O(mn) Time & O(m+n) Space"
@@ -575,6 +729,109 @@ lesson:
 
           <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
           <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: Kleinberg &amp; Tardos §6.7 (Theorem 6.13) · Daniel Hirschberg (1975) CACM 18(6)</text>
+        </svg>
+
+    - id: s2b-midpoint-and-lis-trace
+      contentType: html
+      name: "Concrete Hirschberg Midpoint Trace (SNOWY/SUNNY) & O(n log n) LIS Tails Trace"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg17f" cx="76%" cy="14%" r="86%">
+              <stop offset="0%" stop-color="#192136"/>
+              <stop offset="62%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid17f" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg17f)"/>
+          <rect width="1600" height="900" fill="url(#grid17f)"/>
+
+          <text x="84" y="84" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">CONCRETE NUMBERS FOR HIRSCHBERG MIDPOINT &amp; PATIENCE LIS</text>
+          <text x="84" y="142" fill="#f6f1e7" font-family="Georgia,serif" font-size="44" font-weight="700">Finding Midpoint q* on SNOWY/SUNNY &amp; Tracing LIS tails[]</text>
+          <line x1="84" y1="170" x2="1516" y2="170" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
+
+          <!-- Left: Hirschberg Midpoint Concrete Table -->
+          <text x="84" y="218" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">I. HIRSCHBERG AT MIDPOINT COL j = 2 (SPLIT "SU" | "NNY")</text>
+
+          <rect x="84" y="238" width="690" height="38" rx="6" fill="rgba(18,24,37,0.92)" stroke="rgba(242,237,228,0.18)"/>
+          <text x="104" y="262" fill="#e4b363" font-family="ui-monospace,monospace" font-size="15" font-weight="700">ROW q</text>
+          <text x="190" y="262" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="15" font-weight="700">f(q)→"SU"</text>
+          <text x="332" y="262" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="15" font-weight="700">g(q)←"NNY"</text>
+          <text x="488" y="262" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15" font-weight="700">f(q)+g(q)</text>
+          <text x="614" y="262" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15" font-weight="700">VERDICT</text>
+
+          <rect x="84" y="284" width="690" height="44" rx="4" fill="rgba(18,24,37,0.72)"/>
+          <text x="104" y="311" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">q=0 (ε | SNOWY)</text>
+          <text x="234" y="311" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16">2</text>
+          <text x="376" y="311" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="16">3</text>
+          <text x="524" y="311" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="17">5</text>
+          <text x="614" y="311" fill="#64748b" font-family="ui-monospace,monospace" font-size="15">too high</text>
+
+          <rect x="84" y="334" width="690" height="48" rx="6" fill="rgba(95,211,167,0.18)" stroke="#5fd3a7" stroke-width="2"/>
+          <text x="104" y="363" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">q=1 (S | NOWY)</text>
+          <text x="234" y="363" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="17" font-weight="700">1</text>
+          <text x="376" y="363" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">2</text>
+          <text x="524" y="363" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">3 ★</text>
+          <text x="614" y="363" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15" font-weight="700">OPT q*=1!</text>
+
+          <rect x="84" y="388" width="690" height="48" rx="6" fill="rgba(228,179,99,0.16)" stroke="#e4b363" stroke-width="1.8"/>
+          <text x="104" y="417" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700">q=2 (SN | OWY)</text>
+          <text x="234" y="417" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="17" font-weight="700">1</text>
+          <text x="376" y="417" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">2</text>
+          <text x="524" y="417" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19" font-weight="700">3 ★</text>
+          <text x="614" y="417" fill="#e4b363" font-family="ui-monospace,monospace" font-size="15" font-weight="700">TIED q*=2!</text>
+
+          <rect x="84" y="442" width="690" height="44" rx="4" fill="rgba(18,24,37,0.72)"/>
+          <text x="104" y="469" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">q=3 (SNO | WY)</text>
+          <text x="234" y="469" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16">2</text>
+          <text x="376" y="469" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="16">2</text>
+          <text x="524" y="469" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="17">4</text>
+          <text x="614" y="469" fill="#64748b" font-family="ui-monospace,monospace" font-size="15">sub-opt</text>
+
+          <rect x="84" y="492" width="690" height="44" rx="4" fill="rgba(18,24,37,0.72)"/>
+          <text x="104" y="519" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">q=4 (SNOW | Y)</text>
+          <text x="234" y="519" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16">3</text>
+          <text x="376" y="519" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="16">2</text>
+          <text x="524" y="519" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="17">5</text>
+          <text x="614" y="519" fill="#64748b" font-family="ui-monospace,monospace" font-size="15">sub-opt</text>
+
+          <rect x="84" y="542" width="690" height="44" rx="4" fill="rgba(18,24,37,0.72)"/>
+          <text x="104" y="569" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">q=5 (SNOWY | ε)</text>
+          <text x="234" y="569" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16">4</text>
+          <text x="376" y="569" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="16">3</text>
+          <text x="524" y="569" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="17">7</text>
+          <text x="614" y="569" fill="#64748b" font-family="ui-monospace,monospace" font-size="15">sub-opt</text>
+
+          <rect x="84" y="610" width="690" height="152" rx="10" fill="rgba(20,41,37,0.78)" stroke="#5fd3a7" stroke-width="1.8"/>
+          <text x="110" y="646" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">2-ROW ROLLING BUILDING BLOCK (EXPONENTIAL → POLYNOMIAL):</text>
+          <text x="110" y="684" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="17">Full 2D table: 12 × 11 = 132 cells  →  2 rows: 2 × 11 = 22 cells!</text>
+          <text x="110" y="724" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="18.5">Swap [prev, curr] = [curr, prev] each row — zero extra allocations!</text>
+
+          <line x1="808" y1="204" x2="808" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <!-- Right: Concrete Patience LIS tails[] Trace -->
+          <text x="844" y="218" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">II. O(n log n) LIS PATIENCE TAILS TRACE</text>
+          <text x="844" y="256" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="17">Input: A = [10, 9, 2, 5, 3, 7, 101, 18]</text>
+
+          <rect x="844" y="278" width="672" height="360" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(110,181,255,0.4)" stroke-width="1.6"/>
+          <text x="870" y="316" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16">x = 10  →  tails = [ 10 ]             (append)</text>
+          <text x="870" y="356" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">x = 9   →  tails = [ 9 ]              (replace 10)</text>
+          <text x="870" y="396" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">x = 2   →  tails = [ 2 ]              (replace 9)</text>
+          <text x="870" y="436" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16">x = 5   →  tails = [ 2, 5 ]           (append!)</text>
+          <text x="870" y="476" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16">x = 3   →  tails = [ 2, 3 ]           (replace 5!)</text>
+          <text x="870" y="516" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16">x = 7   →  tails = [ 2, 3, 7 ]        (append!)</text>
+          <text x="870" y="556" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16">x = 101 →  tails = [ 2, 3, 7, 101 ]   (append!)</text>
+          <text x="870" y="596" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700">x = 18  →  tails = [ 2, 3, 7, 18 ]    ⇒ LIS = 4!</text>
+
+          <rect x="844" y="660" width="672" height="102" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(232,122,106,0.45)" stroke-width="1.5"/>
+          <text x="870" y="696" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="16.5" font-weight="700">SUBTLE WARNING: tails[] IS NOT ALWAYS AN ACTUAL LIS!</text>
+          <text x="870" y="734" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="18">e.g. [2, 5, 1] → tails = [1, 5], so store prev[] pointers to reconstruct!</text>
+
+          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: Kleinberg &amp; Tardos §6.7 (Hirschberg Midpoint) · DPV §6.2 · Patience Sorting (Aldous–Diaconis)</text>
         </svg>
 
     - id: s3-lis-and-bioinformatics
@@ -886,6 +1143,47 @@ scenes:
       - { id: pt-s1-c, type: slide.point, at: { mark: s1-cell }, target: { x: 0.25, y: 0.50 } }
       - { id: pt-s1-e, type: slide.point, at: { mark: s1-ex }, target: { x: 0.74, y: 0.48 } }
 
+  - id: snowy-sunny-cell-trace
+    chapter: "လက်တွေ့ 6×6 ဇယားတွက်ချက်မှု — SNOWY → SUNNY နဲ့ LCS Duality"
+    narration: >-
+      [[mark:s1b-open]] အခု DPV စာအုပ်ထဲက SNOWY ကနေ SUNNY ပြောင်းတဲ့ 6 by 6 ဇယားကွက်
+      ၃၆ ကွက်လုံးကို လက်တွေ့ တစ်ကွက်ချင်း တွက်ကြည့်ပြီး tied shortest paths တွေနဲ့
+      LCS Duality ကို မျက်မြင် စစ်ဆေးကြမယ်။
+      [[mark:s1b-base]] ထိပ်ဆုံးတန်းနဲ့ ဘယ်ဆုံးကော်လံက ၀ ကနေ ၅ အထိ Base case တွေ ဖြစ်ပါတယ်။
+      စာတန်းအလွတ်ကနေ စာလုံး j လုံး ထည့်ရင် j ကြိမ် ကုန်လို့ပါ။
+      [[mark:s1b-cells]] အရေးကြီးတဲ့ အကွက် ၄ ခုကို ညာဘက်မှာ ကြည့်ပါ။ အကွက် 1 comma 1 မှာ S နဲ့ S
+      တူလို့ ထောင့်ဖြတ်က ၀ အပေါင်း ၀ equals ၀ ရပါတယ်။ အကွက် 2 comma 3 မှာ N နဲ့ N တူလို့
+      1 comma 2 တန်ဖိုး ၁ ကို အခမဲ့ ဆင်းယူနိုင်ပါတယ်။
+      [[mark:s1b-ties]] အကွက် 4 comma 4 မှာ W နဲ့ N မတူပေမဲ့ ထောင့်ဖြတ် 3 comma 3 ကလာတဲ့
+      ၂ အပေါင်း ၁ equals ၃ နဲ့ အပေါ် 3 comma 4 ကဆင်းတဲ့ ၂ အပေါင်း ၁ equals ၃ နှစ်ခုစလုံး
+      သရေကျနေပါတယ်။ ဒါကြောင့် အစိမ်းရောင် ထောင့်ဖြတ်လမ်းကြောင်း SNOWY မှ SUNNY နဲ့ ရွှေရောင်
+      S-NOWY မှ SUNN-Y လမ်းကြောင်း နှစ်ခုစလုံးဟာ အတိုဆုံး distance ၃ ချင်း အတူတူ ဖြစ်နေတာပါ။
+      [[mark:s1b-lcs]] အောက်ညာဘက်မှာ CLRS Section 14.4 LCS Duality ကို စစ်ကြည့်ပါ။ SNOWY နဲ့ SUNNY ရဲ့
+      Longest Common Subsequence ဟာ S-N-Y အရှည် ၃ ဖြစ်ပါတယ်။ git diff လို Insert နဲ့ Delete ပဲ
+      သုံးခွင့်ရှိရင် m plus n minus 2 times LCS equals ၅ အပေါင်း ၅ အနုတ် ၆ equals ၄ ကြိမ် ကုန်ပေမဲ့
+      Substitution တစ်ချက် ခွင့်ပြုလိုက်တာနဲ့ edit ၂ ချက်ကို ၁ ချက်အဖြစ် ပေါင်းနိုင်လို့ ၃ ကြိမ်အထိ
+      လျော့ကျသွားတာကို တိတိကျကျ မြင်နိုင်ပါပြီ။
+    sources:
+      - {
+          title: "Dasgupta, Papadimitriou & Vazirani (DPV) — §6.3 (SNOWY → SUNNY Edit Distance)",
+          url: "https://people.eecs.berkeley.edu/~vazirani/algorithms.html",
+        }
+      - {
+          title: "CLRS 4th ed. — §14.4 (Longest Common Subsequence)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: close-s1, type: slide.close, at: { mark: s1b-open } }
+      - {
+          id: show-s1b,
+          type: slide.show,
+          at: { mark: s1b-open },
+          slideId: s1b-snowy-sunny-cell-trace,
+        }
+      - { id: pt-s1b-c, type: slide.point, at: { mark: s1b-cells }, target: { x: 0.72, y: 0.38 } }
+      - { id: pt-s1b-t, type: slide.point, at: { mark: s1b-ties }, target: { x: 0.34, y: 0.62 } }
+      - { id: pt-s1b-l, type: slide.point, at: { mark: s1b-lcs }, target: { x: 0.72, y: 0.70 } }
+
   - id: hirschberg-linear-space-proof
     chapter: "Math from Scratch: Hirschberg's O(m+n) Space Divide-and-Conquer Proof"
     narration: >-
@@ -893,7 +1191,7 @@ scenes:
       DNA စာတန်း ၁၀၀,၀၀၀ စီ ယှဉ်ရင် 40 GB RAM လိုပြီး ကွန်ပျူတာ ပျက်ကျသွားမှာပါ။
       [[mark:s2-mid]] 2-Row Rolling DP နဲ့ နောက်ဆုံး ၂ တန်းပဲ သိမ်းရင် Distance ဂဏန်းကို O of n RAM နဲ့
       ရပေမဲ့ အစောပိုင်းတန်းတွေ ဖျက်လိုက်လို့ Alignment path ကို Backtrack ပြန်လုပ်လို့ မရတော့ပါဘူး။
-      ၁၉၇၅ ခုနှစ်မှာ Daniel Hirschberg က ဒီပြဿနာကို Divide and Conquer နဲ့ ဖြေရှင်းခဲ့ပါတယ်။
+      [[mark:s2-hir]] ၁၉၇၅ ခုနှစ်မှာ Daniel Hirschberg က ဒီပြဿနာကို Divide and Conquer နဲ့ ဖြေရှင်းခဲ့ပါတယ်။
       အလယ်ကော်လံ n over 2 မှာ ဘယ်ခြမ်းကို Forward 2-row DP၊ ညာခြမ်းကို Backward 2-row DP တွက်ပြီး
       ပေါင်းလဒ် f of q plus g of q အငယ်ဆုံး ဖြစ်တဲ့ ဖြတ်မှတ် q star ကို ရှာလိုက်ပါတယ်။
       [[mark:s2-quad]] အဲဒီဖြတ်မှတ်ကို တွေ့တာနဲ့ ဘယ်အောက်နဲ့ ညာအပေါ် ထောင့်ကြီးနှစ်ခုကို
@@ -907,9 +1205,6 @@ scenes:
       [[mark:wb-bot]] သင်ခန်းစာ ၃ က Geometric Series အတိုင်း mn times 1 plus 1 over 2 plus 1 over 4
       ပေါင်းလဒ်ဟာ 2 times mn — O of mn အချိန်တည်းနဲ့ RAM ကို O of m plus n အထိ ချုံ့ပေးနိုင်ကြောင်း
       Q.E.D. သက်သေပြပြီး ဖြစ်သွားပါပြီ။
-      [[mark:open-lab]] ကဲ၊ ညာဘက် Live Interactive Lab ကို ဖွင့်ပြီး SNOWY ကနေ SUNNY 2D Grid ကို
-      ကိုယ်တိုင် ဖြည့်ကာ Backtrack ဆွဲကြည့်ပြီး algorithm.js ထဲမှာ 2-Row Rolling DP ကို တိုက်ရိုက်
-      ရေးထည့်ကာ RAM ၆ ဆ လျော့ကျသွားပုံကို စမ်းသပ်ကြည့်ကြရအောင်ပါ။
     sources:
       - {
           title: "Kleinberg & Tardos — Algorithm Design, §6.7 (Theorem 6.13 Linear-Space Alignment)",
@@ -920,6 +1215,7 @@ scenes:
           url: "https://dl.acm.org/doi/10.1145/360825.360861",
         }
     actions:
+      - { id: close-s1b, type: slide.close, at: { mark: s2-open } }
       - { id: show-s2, type: slide.show, at: { mark: s2-open }, slideId: s2-hirschberg-space }
       - { id: pt-s2-m, type: slide.point, at: { mark: s2-mid }, target: { x: 0.28, y: 0.50 } }
       - { id: pt-s2-q, type: slide.point, at: { mark: s2-quad }, target: { x: 0.72, y: 0.56 } }
@@ -953,7 +1249,50 @@ scenes:
           upsertIds: [hb-bot, hb-bot1, hb-bot2, hb-chk],
           drawMs: 1300,
         }
-      - { id: wb-close, type: whiteboard.apply, at: { mark: open-lab }, open: false }
+
+  - id: hirschberg-midpoint-and-lis-trace
+    chapter: "Hirschberg Midpoint ဂဏန်းတွက်ချက်မှုနဲ့ O(n log n) LIS Tails Trace"
+    narration: >-
+      [[mark:s2b-open]] Hirschberg ရဲ့ Forward plus Backward midpoint ရှာပုံကို ကျွန်တော်တို့ SNOWY နဲ့
+      SUNNY ပေါ်မှာ ဂဏန်းအတိအကျနဲ့ စမ်းတွက်ကြည့်ကြမယ်။
+      [[mark:s2b-mid]] SUNNY ကို အလယ်ကော်လံ j equals 2 မှာ ဘယ်ဘက် SU နဲ့ ညာဘက် NNY ဆိုပြီး
+      နှစ်ပိုင်းဖြတ်လိုက်ပါတယ်။ Forward 2-row DP က f of 0..5 equals 2, 1, 1, 2, 3, 4 ရပြီး၊
+      Backward 2-row DP က g of 0..5 equals 3, 2, 2, 2, 2, 3 ရပါတယ်။
+      [[mark:s2b-q]] အဲဒီနှစ်တန်း ပေါင်းကြည့်လိုက်ပါ။ q equals 1 မှာ 1 plus 2 equals 3 နဲ့
+      q equals 2 မှာ 1 plus 2 equals 3 ဆိုပြီး ခုနက 6 by 6 ဇယားမှာ တွေ့ခဲ့တဲ့ tied optimal
+      လမ်းကြောင်း နှစ်ခုလုံးရဲ့ အလယ်ဖြတ်မှတ်တွေကို Full table မသိမ်းဘဲ အတိအကျ ပြန်ရှာနိုင်သွားပါပြီ။
+      [[mark:s2b-roll]] အောက်ဘယ်မှာတော့ ကျွန်တော်တို့ Live Lab မှာ ရေးမယ့် EXPONENTIAL နဲ့ POLYNOMIAL
+      2-row rolling swap ကို ကြည့်ပါ — ၁၃၂ cells ကနေ ၂၂ cells အထိ RAM ၆ ဆ ကျသွားပါတယ်။
+      [[mark:s2b-lis]] ညာဘက်မှာတော့ Patience Sorting နဲ့ O of n log n LIS တွက်ပုံကို ဂဏန်း ၈ လုံးပေါ်မှာ
+      တစ်လုံးချင်း ကြည့်ပါ။ ၁၀၊ ၉၊ ၂ ရောက်တော့ tails ဟာ ၂ ဖြစ်သွားပြီး ၅ ကို နောက်ကဆက်တယ်။
+      [[mark:s2b-warn]] ၃ ရောက်တော့ ၅ နေရာမှာ Binary Search နဲ့ ၃ ကို အစားထိုးလိုက်လို့ အနာဂတ်အတွက်
+      နေရာပိုကျယ်သွားပြီး နောက်ဆုံး ၂၊ ၃၊ ၇၊ ၁၈ — LIS အရှည် ၄ ရပါတယ်။ သတိထားရမှာက tails array
+      ကိုယ်တိုင်က အမြဲတမ်း တကယ့် subsequence မဟုတ်လို့ ပြန်ထုတ်ချင်ရင် prev pointer သိမ်းရပါမယ်။
+      [[mark:open-lab]] ကဲ၊ အခု ညာဘက် Live Interactive Lab ကို ဖွင့်ပြီး ပထမအပိုင်းမှာ SNOWY ကနေ
+      SUNNY 2D Grid ၃၆ ကွက်လုံးကို ကိုယ်တိုင် ဖြည့်ကာ Backtrack ဆွဲကြည့်ပြီး Full 2D RAM ၁၃၂ cells
+      ကုန်ကျပုံကို မျက်မြင် စမ်းသပ်ကြည့်ကြရအောင်ပါ။
+    sources:
+      - {
+          title: "Kleinberg & Tardos — Algorithm Design, §6.7 (Hirschberg Midpoint Calculation)",
+          url: "https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259",
+        }
+      - {
+          title: "DPV — §6.2 (Longest Increasing Subsequence) · Patience Sorting",
+          url: "https://people.eecs.berkeley.edu/~vazirani/algorithms.html",
+        }
+    actions:
+      - { id: wb-close, type: whiteboard.apply, at: { mark: s2b-open }, open: false }
+      - {
+          id: show-s2b,
+          type: slide.show,
+          at: { mark: s2b-open },
+          slideId: s2b-midpoint-and-lis-trace,
+        }
+      - { id: pt-s2b-q, type: slide.point, at: { mark: s2b-q }, target: { x: 0.28, y: 0.43 } }
+      - { id: pt-s2b-rl, type: slide.point, at: { mark: s2b-roll }, target: { x: 0.28, y: 0.76 } }
+      - { id: pt-s2b-ls, type: slide.point, at: { mark: s2b-lis }, target: { x: 0.74, y: 0.50 } }
+      - { id: pt-s2b-wn, type: slide.point, at: { mark: s2b-warn }, target: { x: 0.74, y: 0.79 } }
+      - { id: close-s2b, type: slide.close, at: { mark: open-lab } }
       - id: wait-ready
         type: runtime.waitForReady
         at: { mark: open-lab }
@@ -976,26 +1315,21 @@ scenes:
         type: runtime.collapseDock
         at: { afterAction: expect-lab-title }
 
-  - id: live-edit-grid-and-rolling-code
-    chapter: "လက်တွေ့ Lab — SNOWY→SUNNY Backtrack နဲ့ 2-Row Rolling Space ကုဒ်"
+  - id: live-edit-grid-trace
+    chapter: "လက်တွေ့ Lab (၁) — SNOWY→SUNNY 6×6 Grid Fill နဲ့ Backtrack"
     narration: >-
       [[mark:l1-open]] ညာဘက် Live Lab အပေါ်ပိုင်း 6 by 6 Grid မှာ SNOWY နဲ့ SUNNY ရဲ့
       Base row နဲ့ Base column တွေ အဆင်သင့် ဖြည့်ထားတာ တွေ့ရပါမယ်။
       [[mark:l1-fill]] Fill Grid ခလုတ်ကို နှိပ်လိုက်မယ် — DAG အကွက် ၃၆ ခုလုံး ပြည့်သွားပြီး
       ညာအောက်ထောင့် dp 5 comma 5 မှာ အဖြေ ၃ ထွက်လာပါပြီ။
       [[mark:l1-trace]] Backtrack ခလုတ်ကို နှိပ်လိုက်မယ်။ ရွှေရောင်လမ်းကြောင်းက 0 comma 0 ကနေ
-      5 comma 5 အထိ အတိုဆုံး Alignment — S-NOWY နဲ့ SUNN-Y ကို တိုက်ရိုက် ဆွဲပြသွားပါပြီ။
+      5 comma 5 အထိ အတိုဆုံး Alignment ကို တိုက်ရိုက် ဆွဲပြသွားပါပြီ။
       [[mark:l1-d1]] အောက်ဘက်က EXPONENTIAL နဲ့ POLYNOMIAL မှာ Align Strings နှိပ်ကြည့်မယ်။
-      Full 2D မှာ cells ၁၃၂ ခု သုံးပြီး dist ၆ ရနေပါတယ်။
-      [[mark:l1-sel]] အခု ဘယ်ဘက် algorithm.js ထဲက editDistanceRolling ဖန်ရှင်ကို ကြည့်ပါ။
-      [[mark:l1-type]] အတန်းဟောင်း prev နဲ့ အတန်းသစ် curr ၂ တန်းတည်းပဲ လှည့်သုံးတဲ့
-      Linear-Space Rolling DP ကို အခုပဲ တိုက်ရိုက် ထည့်ရေးလိုက်မယ်။
-      [[mark:l1-d2]] ကဲ၊ Align Strings ပြန်နှိပ်ကြည့်မယ်။ [[mark:l1-res]] ကြည့်လိုက်ပါ။
-      2-Row Rolling DP ဟာ တူညီတဲ့ အဖြေ dist ၆ ကို ၁၃၂ cells အစား ၂၂ cells တည်းနဲ့ —
-      RAM ၆ ဆ သက်သာစွာ တွက်ပေးနိုင်ကြောင်း တိုက်ရိုက် အတည်ပြုလိုက်ပါပြီ။
+      Full 2D မှာ cells ၁၃၂ ခု သုံးပြီး dist ၆ ရနေကာ 2-Row နေရာမှာလည်း stub ကြောင့် ၁၃၂ cells
+      ကုန်နေတာ တွေ့ရပါမယ်။
     sources:
       - {
-          title: "DPV §6.3 (Edit Distance) · Kleinberg & Tardos §6.7 (2-Row Linear Space)",
+          title: "DPV §6.3 (Edit Distance Grid & Backtracking)",
           url: "https://people.eecs.berkeley.edu/~vazirani/algorithms.html",
         }
     actions:
@@ -1045,6 +1379,23 @@ scenes:
         target: { by: testId, value: ed-full }
         textContains: "132 cells"
         retry: { maxAttempts: 3, delayMs: 250 }
+
+  - id: live-rolling-space-code
+    chapter: "လက်တွေ့ Lab (၂) — 2-Row Rolling DP (132 → 22 Cells) ကုဒ်"
+    narration: >-
+      [[mark:l1-sel]] အခု ဒုတိယအပိုင်းမှာ ဘယ်ဘက် algorithm.js ထဲက editDistanceRolling ဖန်ရှင်ကို
+      Hirschberg ရဲ့ အခြေခံအုတ်မြစ်ဖြစ်တဲ့ Linear-Space 2-Row DP အဖြစ် ပြောင်းရေးကြမယ်။
+      [[mark:l1-type]] အတန်းဟောင်း prev နဲ့ အတန်းသစ် curr ၂ တန်းတည်းသာ ဖန်တီးပြီး တစ်တန်းပြီးတိုင်း
+      pointer swap လုပ်တဲ့ Rolling DP ကို အခုပဲ တိုက်ရိုက် ထည့်ရေးလိုက်မယ်။
+      [[mark:l1-d2]] ကဲ၊ Align Strings ပြန်နှိပ်ကြည့်မယ်။
+      [[mark:l1-res]] ကြည့်လိုက်ပါ။ 2-Row Rolling DP ဟာ တူညီတဲ့ အဖြေ dist ၆ ကို ၁၃၂ cells အစား
+      ၂၂ cells တည်းနဲ့ — RAM ၆ ဆ သက်သာစွာ တွက်ပေးနိုင်ကြောင်း တိုက်ရိုက် အတည်ပြုလိုက်ပါပြီ။
+    sources:
+      - {
+          title: "Kleinberg & Tardos §6.7 (2-Row Linear Space Building Block)",
+          url: "https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259",
+        }
+    actions:
       - id: sel-roll
         type: editor.select
         at: { mark: l1-sel }

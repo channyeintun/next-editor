@@ -405,10 +405,14 @@ lesson:
         - General Graph တွင် NP-hard ဖြစ်သော်လည်း Tree တွင် Root $u$ ကို ဖြုတ်လိုက်လျှင် Subtrees များ ၁၀၀% သီးခြားဖြစ်သွား၍ Linear $O(V)$ Post-Order DP ဖြင့် ဖြေရှင်းနိုင်သည်:
           - `inc[u] = w[u] + sum(exc[c])` ($u$ ကို ယူလျှင် သားများကို မယူရ)
           - `exc[u] = sum(max(inc[c], exc[c]))` ($u$ ကို မယူလျှင် သားတိုင်းအတွက် အကောင်းဆုံး ယူ)
+        - **Why Simple 2-Coloring Fails:** 4-node path `5 — 1 — 1 — 5` တွင် alternating levels ယူလျှင် `5+1 = 6` သာရသော်လည်း Tree DP က အစွန်းနှစ်ဖက် `5+5 = 10` ကို ရွေးပေးနိုင်သည်။
+        - Lab 7-node trace (`[10,9,4,7,6,8,5]`): Leaves `(7,0),(6,0),(8,0),(5,0)` $\to$ Mid `(9,13),(4,13)` $\to$ Root `(36,26)` $\implies$ `OPT = 36` (`{0,3,4,5,6}`).
 
         ## ၂။ Bitwise Subset Encoding & Held-Karp TSP (1962)
         - Subset $S \subseteq \{0,\dots,n-1\}$ ကို $n$-bit integer `mask` ဖြင့် ကိုယ်စားပြု:
           - Membership: `(mask & (1 << v)) !== 0`, Add: `mask | (1 << v)`, Full set: `(1 << n) - 1`.
+          - Integer loop `mask = 1..(1<<n)-1` သည် `mask | (1<<v) > mask` အမြဲကြီး၍ Valid DAG Topological Order ဖြစ်သည်။
+        - 4-city sub-matrix hand-trace (`{0,1,2,3}` of `TSP_DIST`): Nearest Neighbor `0→2→1→3→0 = 64` (trapped by `d(1,3)=35`!) vs Held-Karp `dp[1111][3]=18 + d(3,0)=20` = **`OPT = 38`** (`0→1→2→3→0`)!
         - Recurrence: $C(S, j) = \min_{i \in S \setminus \{j\}} \bigl[C(S \setminus \{j\}, i) + d(i, j)\bigr]$.
         - Complexity: $O(n^2 2^n)$ vs Brute Force $O(n!)$ — $n = 20$ တွင် $19! \approx 1.2 \times 10^{17}$ (နှစ်ပေါင်း ၃,၈၀၀) မှ $4.2 \times 10^8$ (၀.၄ စက္ကန့်)!
 
@@ -502,6 +506,103 @@ lesson:
           <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: DPV §6.7 (Independent Sets in Trees) · Kleinberg &amp; Tardos §10.2 (Tree DP)</text>
         </svg>
 
+    - id: s1b-tree-trace-and-trap
+      contentType: html
+      name: "Concrete Tree DP Trace (7-Node Lab) & Why 2-Coloring Fails on 5—1—1—5"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg19e" cx="22%" cy="14%" r="86%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="62%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid19e" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg19e)"/>
+          <rect width="1600" height="900" fill="url(#grid19e)"/>
+
+          <text x="84" y="84" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">CONCRETE POST-ORDER TRACE &amp; KILLING THE 2-COLORING MYTH</text>
+          <text x="84" y="142" fill="#f6f1e7" font-family="Georgia,serif" font-size="44" font-weight="700">Bottom-Up Table on Our 7-Node Tree &amp; Why Level-Parity Fails!</text>
+          <line x1="84" y1="170" x2="1516" y2="170" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
+
+          <!-- Left: Exact 3-Stage Bottom-Up Table -->
+          <text x="84" y="218" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">I. EXACT LAB TRACE: TREE_WEIGHTS = [10, 9, 4, 7, 6, 8, 5]</text>
+
+          <rect x="84" y="240" width="760" height="40" rx="6" fill="rgba(18,24,37,0.92)" stroke="rgba(242,237,228,0.18)"/>
+          <text x="104" y="266" fill="#e4b363" font-family="ui-monospace,monospace" font-size="15" font-weight="700">STAGE / NODE</text>
+          <text x="314" y="266" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15" font-weight="700">in[u] = w[u] + Σout[c]</text>
+          <text x="580" y="266" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="15" font-weight="700">out[u] = Σmax(in,out)</text>
+
+          <rect x="84" y="288" width="760" height="58" rx="5" fill="rgba(18,24,37,0.75)" stroke="rgba(110,181,255,0.28)"/>
+          <text x="104" y="314" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">1. Leaves (3,4,5,6)</text>
+          <text x="104" y="336" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="14">weights: 7, 6, 8, 5</text>
+          <text x="314" y="324" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">in = 7, 6, 8, 5</text>
+          <text x="580" y="324" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">out = 0, 0, 0, 0</text>
+
+          <rect x="84" y="356" width="760" height="68" rx="5" fill="rgba(18,24,37,0.78)" stroke="rgba(228,179,99,0.35)"/>
+          <text x="104" y="384" fill="#e4b363" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">2a. Node 1 (w = 9)</text>
+          <text x="104" y="408" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="14">children: 3(7), 4(6)</text>
+          <text x="314" y="396" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">9 + 0 + 0 = 9</text>
+          <text x="580" y="396" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700">max(7,0)+max(6,0) = 13</text>
+
+          <rect x="84" y="434" width="760" height="68" rx="5" fill="rgba(18,24,37,0.78)" stroke="rgba(228,179,99,0.35)"/>
+          <text x="104" y="462" fill="#e4b363" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">2b. Node 2 (w = 4)</text>
+          <text x="104" y="486" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="14">children: 5(8), 6(5)</text>
+          <text x="314" y="474" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">4 + 0 + 0 = 4</text>
+          <text x="580" y="474" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700">max(8,0)+max(5,0) = 13</text>
+
+          <rect x="84" y="514" width="760" height="78" rx="6" fill="rgba(95,211,167,0.18)" stroke="#5fd3a7" stroke-width="2.2"/>
+          <text x="104" y="546" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16.5" font-weight="700">3. Root 0 (w = 10)</text>
+          <text x="104" y="572" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="14">children: 1(9,13), 2(4,13)</text>
+          <text x="314" y="558" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">10 + 13 + 13 = 36 ★</text>
+          <text x="580" y="558" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16.5">13 + 13 = 26</text>
+
+          <rect x="84" y="618" width="760" height="142" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(184,156,247,0.4)" stroke-width="1.5"/>
+          <text x="110" y="654" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">WHY BOTH STATES (in[u], out[u]) ARE REQUIRED:</text>
+          <text x="110" y="694" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• If we only stored ONE best number best[u] per node, Root 0</text>
+          <text x="110" y="728" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">wouldn't know if child c was picked — edge conflict!</text>
+
+          <line x1="876" y1="204" x2="876" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <!-- Right: Killing the 2-Coloring (Alternating Levels) Misconception -->
+          <text x="912" y="218" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="19" font-weight="700">II. COUNTEREXAMPLE: WHY 2-COLORING FAILS!</text>
+          <text x="912" y="256" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19.5">Every tree is bipartite — why not just pick max(Even levels, Odd levels)?</text>
+
+          <!-- 4-node path diagram: 5 - 1 - 1 - 5 -->
+          <rect x="912" y="280" width="604" height="184" rx="10" fill="rgba(18,24,37,0.9)" stroke="rgba(232,122,106,0.45)" stroke-width="1.8"/>
+          <line x1="1004" y1="364" x2="1424" y2="364" stroke="rgba(242,237,228,0.4)" stroke-width="3"/>
+          <circle cx="1004" cy="364" r="30" fill="#142925" stroke="#5fd3a7" stroke-width="3"/>
+          <text x="1004" y="372" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="22" font-weight="700">5</text>
+          <text x="1004" y="420" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="14">EVEN</text>
+
+          <circle cx="1144" cy="364" r="28" fill="#151d2e" stroke="#e87a6a" stroke-width="2.2"/>
+          <text x="1144" y="372" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="20">1</text>
+          <text x="1144" y="420" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="14">ODD</text>
+
+          <circle cx="1284" cy="364" r="28" fill="#151d2e" stroke="#e87a6a" stroke-width="2.2"/>
+          <text x="1284" y="372" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="20">1</text>
+          <text x="1284" y="420" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="14">EVEN</text>
+
+          <circle cx="1424" cy="364" r="30" fill="#142925" stroke="#5fd3a7" stroke-width="3"/>
+          <text x="1424" y="372" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="22" font-weight="700">5</text>
+          <text x="1424" y="420" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="14">ODD</text>
+
+          <rect x="912" y="490" width="604" height="270" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(95,211,167,0.4)" stroke-width="1.6"/>
+          <text x="938" y="528" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="17" font-weight="700">• Even-level color:  5 + 1 = 6   (WRONG!)</text>
+          <text x="938" y="566" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="17" font-weight="700">• Odd-level color:   1 + 5 = 6   (WRONG!)</text>
+          <line x1="938" y1="592" x2="1488" y2="592" stroke="rgba(242,237,228,0.14)"/>
+          <text x="938" y="632" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">• Tree DP skips BOTH middle 1s → 5 + 5 = 10 OPT!</text>
+          <text x="938" y="676" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="18.5">An optimal independent set can skip TWO consecutive</text>
+          <text x="938" y="708" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="18.5">levels — only two-state (in, out) Tree DP captures this!</text>
+          <text x="938" y="742" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16">Same pattern solves Tree Vertex Cover &amp; Tree Diameter!</text>
+
+          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: DPV §6.7 (Independent Sets in Trees) · Kleinberg &amp; Tardos §10.2 · Exact Lab 7-node trace</text>
+        </svg>
+
     - id: s2-bitmask-held-karp
       contentType: html
       name: "Held-Karp Bitmask TSP (1962) — O(n²2ⁿ) vs O(n!) Factorial Barrier"
@@ -593,6 +694,93 @@ lesson:
 
           <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
           <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: Held &amp; Karp (1962) J. SIAM · DPV §6.6 · Tim Roughgarden, Algorithms Illuminated Pt. 4 Ch. 21</text>
+        </svg>
+
+    - id: s2b-held-karp-4city-trace
+      contentType: html
+      name: "Concrete 4-City Held-Karp Bitmask Trace & Integer-Order Topological Proof"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg19f" cx="76%" cy="14%" r="86%">
+              <stop offset="0%" stop-color="#192136"/>
+              <stop offset="62%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid19f" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg19f)"/>
+          <rect width="1600" height="900" fill="url(#grid19f)"/>
+
+          <text x="84" y="84" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">CONCRETE BITMASK HAND-TRACE · FIRST 4 CITIES {0, 1, 2, 3} OF LAB MATRIX</text>
+          <text x="84" y="142" fill="#f6f1e7" font-family="Georgia,serif" font-size="44" font-weight="700">Walking dp[mask][u] Bit-by-Bit: Held-Karp (38) vs NN Greedy (64)</text>
+          <line x1="84" y1="170" x2="1516" y2="170" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
+
+          <!-- Left: Bitmask Transition Table -->
+          <text x="84" y="218" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">I. BITMASK DP TABLE ON CITIES {0,1,2,3} (d₀₁=5, d₀₂=3, d₀₃=20, d₁₂=6, d₁₃=35, d₂₃=7)</text>
+
+          <rect x="84" y="240" width="840" height="38" rx="6" fill="rgba(18,24,37,0.92)" stroke="rgba(242,237,228,0.18)"/>
+          <text x="104" y="264" fill="#e4b363" font-family="ui-monospace,monospace" font-size="15" font-weight="700">MASK (BIN)</text>
+          <text x="256" y="264" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="15" font-weight="700">SUBSET S</text>
+          <text x="394" y="264" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15" font-weight="700">BEST PATH COST dp[mask][u]</text>
+
+          <rect x="84" y="286" width="840" height="44" rx="4" fill="rgba(148,163,184,0.06)"/>
+          <text x="104" y="313" fill="#e4b363" font-family="ui-monospace,monospace" font-size="15.5">1 (0001)</text>
+          <text x="256" y="313" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15.5">{0}</text>
+          <text x="394" y="313" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="15.5">dp[0001][0] = 0   (start at city 0)</text>
+
+          <rect x="84" y="336" width="840" height="58" rx="4" fill="rgba(18,24,37,0.72)"/>
+          <text x="104" y="362" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="15">3, 5, 9</text>
+          <text x="104" y="384" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="13.5">(size 2)</text>
+          <text x="256" y="372" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15">{0,1},{0,2},{0,3}</text>
+          <text x="394" y="372" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15.5">dp[0011][1]=5 · dp[0101][2]=3 · dp[1001][3]=20</text>
+
+          <rect x="84" y="402" width="840" height="54" rx="4" fill="rgba(18,24,37,0.78)" stroke="rgba(110,181,255,0.28)"/>
+          <text x="104" y="434" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="15.5">7 (0111)</text>
+          <text x="256" y="434" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15.5">{0, 1, 2}</text>
+          <text x="394" y="434" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="15.5">end 1: 3+6=9 (0→2→1) · end 2: 5+6=11 (0→1→2)</text>
+
+          <rect x="84" y="464" width="840" height="54" rx="4" fill="rgba(18,24,37,0.78)" stroke="rgba(110,181,255,0.28)"/>
+          <text x="104" y="496" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="15.5">11, 13</text>
+          <text x="256" y="496" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15.5">{0,1,3},{0,2,3}</text>
+          <text x="394" y="496" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="15.5">dp[1011][3]=40 · dp[1101][2]=27 · dp[1101][3]=10</text>
+
+          <rect x="84" y="526" width="840" height="72" rx="6" fill="rgba(95,211,167,0.18)" stroke="#5fd3a7" stroke-width="2.2"/>
+          <text x="104" y="558" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">15 (1111)</text>
+          <text x="104" y="582" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="13.5">FULL SET</text>
+          <text x="256" y="568" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">{0,1,2,3}</text>
+          <text x="394" y="556" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15.5">dp[1111][1] = min(27+6, 10+35) = 33</text>
+          <text x="394" y="582" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">dp[1111][3] = min(9+35=44, 11+7=18) = 18 ★</text>
+
+          <rect x="84" y="620" width="840" height="142" rx="10" fill="rgba(20,41,37,0.78)" stroke="#5fd3a7" stroke-width="1.8"/>
+          <text x="110" y="656" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">CLOSE TOUR BACK TO CITY 0: min_u ( dp[1111][u] + d[u][0] )</text>
+          <text x="110" y="694" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="17">u=3: 18 + d(3,0)=20 → 38  (Tour 0 → 1 → 2 → 3 → 0 = 5+6+7+20)</text>
+          <text x="110" y="732" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="17" font-weight="700">NN Greedy: 0→2(+3)→1(+6)→3(+35!)→0(+20) = 64 (TRAPPED!)</text>
+
+          <line x1="956" y1="204" x2="956" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <!-- Right: Why Integer Loop 1..FULL-1 Is Automatically Topological Order! -->
+          <text x="990" y="218" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">II. WHY mask = 1 .. 2ⁿ−1 IS VALID DAG ORDER!</text>
+
+          <rect x="990" y="246" width="526" height="236" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(184,156,247,0.45)" stroke-width="1.6"/>
+          <text x="1016" y="284" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">MONOTONIC BIT ADDITION LEMMA:</text>
+          <text x="1016" y="324" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">When adding an unvisited city v to mask:</text>
+          <text x="1016" y="366" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">nm = mask | (1 &lt;&lt; v)  =  mask + 2ᵛ &gt; mask</text>
+          <text x="1016" y="410" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="18.5">Every transition STRICTLY increases the integer</text>
+          <text x="1016" y="442" fill="#e4b363" font-family="system-ui,sans-serif" font-size="18.5">value — so a plain for-loop IS a valid DAG order!</text>
+
+          <rect x="990" y="508" width="526" height="254" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(228,179,99,0.45)" stroke-width="1.6"/>
+          <text x="1016" y="546" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17" font-weight="700">EXACT CODE PATTERN IN LIVE LAB:</text>
+          <text x="1016" y="584" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="15">if (!(mask &amp; 1)) continue; // must include city 0</text>
+          <text x="1016" y="618" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="15">if (mask &amp; (1 &lt;&lt; v)) continue; // already visited</text>
+          <text x="1016" y="652" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15" font-weight="700">const nm = mask | (1 &lt;&lt; v);</text>
+          <text x="1016" y="686" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="15">dp[nm][v] = min(dp[nm][v], dp[mask][u] + d[u][v])</text>
+          <text x="1016" y="732" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="18">Scales cleanly to 8 cities: OPT=59 in 1,351 ops!</text>
+
+          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: Held &amp; Karp (1962) · DPV §6.6 · Exact 4-city submatrix of TSP_DIST in algorithm.js</text>
         </svg>
 
     - id: s3-subset-engineering
@@ -903,6 +1091,38 @@ scenes:
       - { id: pt-s1-t, type: slide.point, at: { mark: s1-tree }, target: { x: 0.25, y: 0.50 } }
       - { id: pt-s1-r, type: slide.point, at: { mark: s1-rec }, target: { x: 0.74, y: 0.44 } }
 
+  - id: tree-dp-trace-and-2color-trap
+    chapter: "Tree DP ဂဏန်းတွက်ချက်မှုနဲ့ 2-Coloring ကျရှုံးတဲ့ Counterexample"
+    narration: >-
+      [[mark:s1b-open]] Bitmask TSP ထဲ မဝင်ခင် ကျွန်တော်တို့ 7-node Tree DP ကို အောက်ကနေ အပေါ်
+      တစ်ဆင့်ချင်း တွက်ကြည့်ပြီး လူတိုင်း အမှားများတဲ့ 2-Coloring ထောင်ချောက်ကို ဖော်ထုတ်ကြမယ်။
+      [[mark:s1b-leaves]] အဆင့် ၁ — အောက်ဆုံးအရွက် ၄ ခု ၇၊ ၆၊ ၈၊ ၅ မှာ သားမရှိလို့ in ဟာ
+      သူတို့အလေးချိန်အတိုင်း ၇၊ ၆၊ ၈၊ ၅ ဖြစ်ပြီး out ဟာ သုညစီ ဖြစ်ပါတယ်။
+      [[mark:s1b-mid]] အဆင့် ၂ — အလယ် Node 1 အလေးချိန် ၉ ကို ကြည့်ပါ။ Node 1 ကို ယူရင် in equals 9
+      ပဲ ရပေမဲ့ မယူဘဲ သားနှစ်ခု ၇ နဲ့ ၆ ပေါင်းယူတဲ့ out က ၁၃ ရပါတယ်။ Node 2 အလေးချိန် ၄ မှာလည်း
+      out က ၈ အပေါင်း ၅ equals ၁၃ ဖြစ်သွားပါတယ်။
+      [[mark:s1b-root]] အဆင့် ၃ — Root 0 အလေးချိန် ၁၀ ရောက်တော့ Root ကို ယူပြီး သားတွေရဲ့ out ၁၃ စီ
+      ပေါင်းလိုက်တာနဲ့ in equals 10 plus 13 plus 13 equals ၃၆ ထွက်လာပါတယ်။ Node တိုင်းအတွက်
+      in နဲ့ out နှစ်ခုလုံး သိမ်းထားလို့သာ Root က သားတွေ မယူထားတဲ့ တန်ဖိုးစစ်စစ်ကို သိနိုင်တာပါ။
+      [[mark:s1b-trap]] ညာဘက်က မေးခွန်းကို ကြည့်ပါ။ Tree တိုင်းဟာ Bipartite ဖြစ်လို့ စုံတန်းနဲ့
+      မတန်း နှစ်ရောင်ခြယ်ပြီး များတဲ့အရောင် ယူလိုက်ရင် မပြီးဘူးလား။
+      [[mark:s1b-path]] မပြီးပါဘူး။ Node ၄ ခုတန်း 5 minus 1 minus 1 minus 5 ကို ကြည့်ပါ။
+      စုံတန်းယူရင် ၅ အပေါင်း ၁ equals ၆၊ မတန်းယူရင် ၁ အပေါင်း ၅ equals ၆ ပဲ ရပေမဲ့
+      Tree DP ကတော့ အလယ် ၁ နှစ်ခုလုံးကို ချန်ပြီး အစွန်းနှစ်ဖက် ၅ အပေါင်း ၅ equals ၁၀ ကို
+      အတိအကျ ရွေးပေးနိုင်ပါတယ်။
+    sources:
+      - {
+          title: "DPV §6.7 (Independent Sets in Trees) · Kleinberg & Tardos §10.2",
+          url: "https://people.eecs.berkeley.edu/~vazirani/algorithms.html",
+        }
+    actions:
+      - { id: close-s1, type: slide.close, at: { mark: s1b-open } }
+      - { id: show-s1b, type: slide.show, at: { mark: s1b-open }, slideId: s1b-tree-trace-and-trap }
+      - { id: pt-s1b-m, type: slide.point, at: { mark: s1b-mid }, target: { x: 0.30, y: 0.48 } }
+      - { id: pt-s1b-r, type: slide.point, at: { mark: s1b-root }, target: { x: 0.30, y: 0.62 } }
+      - { id: pt-s1b-t, type: slide.point, at: { mark: s1b-trap }, target: { x: 0.74, y: 0.42 } }
+      - { id: pt-s1b-p, type: slide.point, at: { mark: s1b-path }, target: { x: 0.74, y: 0.70 } }
+
   - id: bitmask-tsp-held-karp
     chapter: "Math from Scratch: Bitwise Subset Encoding နဲ့ Held-Karp TSP (O(n²2ⁿ) vs O(n!))"
     narration: >-
@@ -925,9 +1145,6 @@ scenes:
       မတွေ့သေးပါဘူး။
       [[mark:s2-tab]] ညာဘက်ဇယားကို ကြည့်ပါ။ မြို့ ၈ မြို့မှာ ၅,၀၄၀ tours ကနေ ၁,၃၅၁ ops၊
       မြို့ ၁၆ မြို့မှာ ၇၈,၀၀၀ ဆ၊ မြို့ ၂၀ မှာတော့ ၂၉၀ သန်းဆအထိ ပြတ်သားစွာ ကွာသွားပါတယ်။
-      [[mark:open-lab]] ကဲ၊ ညာဘက် Live Interactive Lab ကို ဖွင့်ပြီး 7-node Tree DP ကို
-      အောက်ကနေ အပေါ် အဆင့်ဆင့် တွက်ကြည့်ကာ algorithm.js ထဲမှာ Held-Karp Bitmask TSP ကို
-      တိုက်ရိုက် ရေးထည့်ပြီး 8-city optimal tour cost ၅၉ ကို ရှာကြည့်ကြရအောင်ပါ။
     sources:
       - {
           title: "Dasgupta, Papadimitriou & Vazirani (DPV) — §6.6 (The Traveling Salesman Problem)",
@@ -938,7 +1155,7 @@ scenes:
           url: "https://www.algorithmsilluminated.org/",
         }
     actions:
-      - { id: close-s1, type: slide.close, at: { mark: wb-open } }
+      - { id: close-s1b, type: slide.close, at: { mark: wb-open } }
       - {
           id: wb-open,
           type: whiteboard.apply,
@@ -972,7 +1189,47 @@ scenes:
       - { id: show-s2, type: slide.show, at: { mark: s2-open }, slideId: s2-bitmask-held-karp }
       - { id: pt-s2-m, type: slide.point, at: { mark: s2-mask }, target: { x: 0.25, y: 0.48 } }
       - { id: pt-s2-t, type: slide.point, at: { mark: s2-tab }, target: { x: 0.74, y: 0.50 } }
-      - { id: close-s2, type: slide.close, at: { mark: open-lab } }
+
+  - id: held-karp-4city-bitmask-trace
+    chapter: "Held-Karp 4-City Bitmask ဂဏန်းတွက်ချက်မှုနဲ့ Integer DAG Order Proof"
+    narration: >-
+      [[mark:s2b-open]] Held-Karp ရဲ့ Bitmask transition ကို ကျွန်တော်တို့ Live Lab Matrix ထဲက
+      ပထမမြို့ ၄ မြို့ 0, 1, 2, 3 ပေါ်မှာ ဘစ်တစ်လုံးချင်း တွက်ပြပြီး Nearest-Neighbor Greedy
+      ဘယ်လို ထောင်ချောက်မိသလဲ ကြည့်ကြမယ်။
+      [[mark:s2b-s2]] မြို့ ၀ ကနေ စတော့ mask 0001 မှာ dp 0001 0 equals 0 ဖြစ်ပြီး မြို့ ၁၊ ၂၊ ၃ ကို
+      ကူးရင် ၅၊ ၃၊ ၂၀ ရပါတယ်။ mask 0111 မှာ မြို့ ၁ ဆုံးရင် 0-2-1 equals ၉၊ မြို့ ၂ ဆုံးရင်
+      0-1-2 equals ၁၁ ရပါတယ်။
+      [[mark:s2b-full]] အခု Full mask 1111 — integer ၁၅ ရောက်တော့ မြို့ ၃ မှာ ဆုံးတဲ့ အကောင်းဆုံးလမ်းကို
+      ကြည့်ပါ။ မြို့ ၁ ကနေ ၃ ကူးရင် ၉ အပေါင်း ၃၅ equals ၄၄ ဖြစ်ပေမဲ့ မြို့ ၂ ကနေ ၃ ကူးရင်
+      ၁၁ အပေါင်း ၇ equals ၁၈ ပဲ ကုန်ပါတယ်။
+      [[mark:s2b-close]] အဲဒီ ၁၈ ကို မြို့ ၀ ပြန်ကူးတဲ့ d of 3 comma 0 equals ၂၀ ပေါင်းလိုက်တော့
+      Held-Karp အကောင်းဆုံး tour 0-1-2-3-0 ဟာ ၃၈ ရပါတယ်။ Nearest-Neighbor Greedy ကတော့ 0-2-1 ကို
+      လောဘကြီးသွားမိပြီး 1-3 အကွာအဝေး ၃၅ ကြီးထဲ ကျသွားလို့ ၆၄ အထိ ကုန်သွားတာပါ။
+      [[mark:s2b-topo]] ညာဘက်မှာ အလွန်လှတဲ့ DAG order proof ကို ကြည့်ပါ။ မသွားရသေးတဲ့ မြို့ v ကို
+      bit ဖွင့်လိုက်တိုင်း nm equals mask plus 2 power v ဖြစ်လို့ integer တန်ဖိုး အမြဲ ကြီးသွားပါတယ်။
+      ဒါကြောင့် ရိုးရိုး for mask equals 1 to FULL minus 1 loop ပတ်ရုံနဲ့ Valid Topological Order
+      အလိုအလျောက် ဖြစ်သွားတာပါ။
+      [[mark:open-lab]] ကဲ၊ အခု ညာဘက် Live Interactive Lab ကို ဖွင့်ပြီး ပထမအပိုင်းမှာ 7-node Tree DP ကို
+      အောက်ကနေ အပေါ် အဆင့် ၃ ဆင့် နှိပ်တွက်ကြည့်ကာ 8-city TSP မှာ Nearest-Neighbor cost ၇၄
+      ထောင်ချောက်မိနေပုံကို မျက်မြင် စမ်းသပ်ကြည့်ကြရအောင်ပါ။
+    sources:
+      - {
+          title: "Held & Karp (1962) · DPV §6.6 (Subset Bitmask Topological Order)",
+          url: "https://people.eecs.berkeley.edu/~vazirani/algorithms.html",
+        }
+    actions:
+      - { id: close-s2, type: slide.close, at: { mark: s2b-open } }
+      - {
+          id: show-s2b,
+          type: slide.show,
+          at: { mark: s2b-open },
+          slideId: s2b-held-karp-4city-trace,
+        }
+      - { id: pt-s2b-s2, type: slide.point, at: { mark: s2b-s2 }, target: { x: 0.34, y: 0.46 } }
+      - { id: pt-s2b-fl, type: slide.point, at: { mark: s2b-full }, target: { x: 0.34, y: 0.62 } }
+      - { id: pt-s2b-cl, type: slide.point, at: { mark: s2b-close }, target: { x: 0.34, y: 0.78 } }
+      - { id: pt-s2b-tp, type: slide.point, at: { mark: s2b-topo }, target: { x: 0.76, y: 0.42 } }
+      - { id: close-s2b, type: slide.close, at: { mark: open-lab } }
       - id: wait-ready
         type: runtime.waitForReady
         at: { mark: open-lab }
@@ -995,8 +1252,8 @@ scenes:
         type: runtime.collapseDock
         at: { afterAction: expect-lab-title }
 
-  - id: live-tree-and-heldkarp-code
-    chapter: "လက်တွေ့ Lab — Post-Order Tree DP နဲ့ Held-Karp Bitmask TSP ကုဒ်"
+  - id: live-tree-postorder-exploration
+    chapter: "လက်တွေ့ Lab (၁) — 7-Node Post-Order Tree DP နဲ့ NN TSP Cost 74 Trap"
     narration: >-
       [[mark:l1-open]] ညာဘက် Live Lab အပေါ်ပိုင်း 7-node Tree မှာ Post-Order Propagation ကို
       အဆင့်ဆင့် စမ်းကြည့်ကြမယ်။
@@ -1007,17 +1264,10 @@ scenes:
       [[mark:l1-t3]] တတိယတစ်ချက်မှာ Root ၁၀ ကို ယူပြီး အလယ်တန်းချန်ကာ အရွက် ၄ ခု ပေါင်းလိုက်တော့
       OPT ၃၆ အစိမ်းရောင် အတိအကျ လင်းလာပါပြီ။
       [[mark:l1-p1]] အောက်ဘက်က 8-City TSP မှာ Solve TSP နှိပ်ကြည့်မယ်။ Nearest-Neighbor Greedy က
-      cost ၇၄ နဲ့ ထောင်ချောက်မိနေပြီး Brute 7 factorial က tours ၅,၀၄၀ စစ်ရပါတယ်။
-      [[mark:l1-sel]] အခု ဘယ်ဘက် algorithm.js ထဲက solveTSPHeldKarp ဖန်ရှင်ကို ကြည့်ပါ။
-      [[mark:l1-type]] Bitmask 1 ကနေ full mask 2 power n minus 1 အထိ loop ပတ်ပြီး dp of mask or bit v
-      ကို update လုပ်တဲ့ Held-Karp Bitmask DP ကို အခုပဲ တိုက်ရိုက် ထည့်ရေးလိုက်မယ်။
-      [[mark:l1-p2]] ကဲ၊ Solve TSP ပြန်နှိပ်ကြည့်မယ်။ [[mark:l1-res]] ကြည့်လိုက်ပါ။
-      Held-Karp Bitmask DP ဟာ အကောင်းဆုံး tour cost ၅၉ ကို ၁,၃၅၁ transitions တည်းနဲ့ —
-      Greedy ၇၄ ကို အနိုင်ယူပြီး 7 factorial ၅,၀၄၀ tours ထက် ၃ ဒသမ ၇ ဆ သက်သာစွာ
-      ရှာပေးသွားကြောင်း မျက်မြင် အတည်ပြုလိုက်ပါပြီ။
+      cost ၇၄ နဲ့ ထောင်ချောက်မိနေပြီး Brute 7 factorial က tours ၅,၀၄၀ စစ်ရတာ တွေ့ရပါမယ်။
     sources:
       - {
-          title: "Michael Held & Richard M. Karp (1962) · DPV §6.6–6.7",
+          title: "DPV §6.7 (Post-Order Tree DP) · Kleinberg & Tardos §10.2",
           url: "https://people.eecs.berkeley.edu/~vazirani/algorithms.html",
         }
     actions:
@@ -1080,6 +1330,25 @@ scenes:
         target: { by: testId, value: tsp-nn }
         textContains: "cost 74"
         retry: { maxAttempts: 3, delayMs: 250 }
+
+  - id: live-heldkarp-bitmask-code
+    chapter: "လက်တွေ့ Lab (၂) — Held-Karp Bitmask TSP (Cost 74 → OPT 59)"
+    narration: >-
+      [[mark:l1-sel]] အခု ဒုတိယအပိုင်းမှာ ဘယ်ဘက် algorithm.js ထဲက solveTSPHeldKarp ဖန်ရှင်ကို
+      တိုက်ရိုက် ရေးသား အဆင့်မြှင့်ကြမယ်။
+      [[mark:l1-type]] Bitmask 1 ကနေ full mask 2 power n minus 1 အထိ integer topological order နဲ့
+      loop ပတ်ပြီး dp of mask or bit v at v ကို update လုပ်တဲ့ Held-Karp Bitmask DP ကို အခုပဲ
+      တိုက်ရိုက် ထည့်ရေးလိုက်မယ်။
+      [[mark:l1-p2]] ကဲ၊ Solve TSP ပြန်နှိပ်ကြည့်မယ်။
+      [[mark:l1-res]] ကြည့်လိုက်ပါ။ Held-Karp Bitmask DP ဟာ အကောင်းဆုံး tour cost ၅၉ ကို
+      ၁,၃၅၁ transitions တည်းနဲ့ — Greedy ၇၄ ကို အနိုင်ယူပြီး 7 factorial ၅,၀၄၀ tours ထက်
+      ၃ ဒသမ ၇ ဆ သက်သာစွာ ရှာပေးသွားကြောင်း မျက်မြင် အတည်ပြုလိုက်ပါပြီ။
+    sources:
+      - {
+          title: "Michael Held & Richard M. Karp (1962) · DPV §6.6",
+          url: "https://people.eecs.berkeley.edu/~vazirani/algorithms.html",
+        }
+    actions:
       - id: sel-hk
         type: editor.select
         at: { mark: l1-sel }
