@@ -1,0 +1,1423 @@
+# Algorithm Analysis & Design (Burmese) — Lesson 12:
+# Disjoint-Set Union (Union-Find) — Binomial Rank Induction, Path Compression, log* n & Inverse Ackermann α(n)
+#
+# Primary Book Sources:
+#   - Cormen, Leiserson, Rivest & Stein (CLRS 4e), Ch. 19 (Data Structures for Disjoint Sets — Lemma 19.4, §19.3–19.4, Theorem 19.14)
+#   - Robert Endre Tarjan, Data Structures and Network Algorithms (SIAM, 1983), Ch. 2 & JACM 1975
+#   - Robert Tarjan & Jan van Leeuwen (1984), JACM 31(2) (Path Halving & Splitting)
+#   - John E. Hopcroft & Jeffrey D. Ullman (1973), SIAM J. Comput. (Iterated Logarithm log* n bound)
+#   - Robert Sedgewick & Kevin Wayne, Algorithms (4th ed.), §1.5 (Case Study: Union-Find)
+#
+# Validate with:
+#   bun scripts/studio-director.ts src/studio/scripts/algo-12-union-find-ackermann.yaml
+#   bun scripts/studio-compile-check.ts src/studio/scripts/algo-12-union-find-ackermann.yaml
+#   bun scripts/studio-verify-lesson.ts src/studio/scripts/algo-12-union-find-ackermann.yaml
+schemaVersion: 1
+
+lesson:
+  slug: algo-12-union-find-ackermann
+  title: "Algorithm Design 12: Disjoint-Set Union — Path Compression၊ log* n နဲ့ Inverse Ackermann α(n)"
+  locale: my-MM
+  workspace:
+    lessonType: javascript
+    name: Algorithm Design 12 — Union-Find & Ackermann
+    entryFilePath: algorithm.js
+    files:
+      package.json: |
+        {
+          "name": "algo-12-union-find-ackermann",
+          "private": true,
+          "version": "1.0.0",
+          "type": "module",
+          "scripts": {
+            "dev": "vite --host 0.0.0.0 --port 5173 --strictPort"
+          },
+          "devDependencies": {
+            "vite": "5.4.21"
+          }
+        }
+      index.html: |
+        <!doctype html>
+        <html lang="my">
+          <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>Lesson 12: Disjoint-Set Forest & Path Compression Lab</title>
+            <link rel="stylesheet" href="/style.css" />
+          </head>
+          <body>
+            <main class="canvas-shell">
+              <header class="masthead">
+                <span class="kicker">CLRS Ch. 19 · Tarjan Ch. 2 (1975) · Sedgewick &amp; Wayne §1.5</span>
+                <h1 data-testid="lab-title">Disjoint-Set Forest &amp; Path Compression Lab</h1>
+              </header>
+
+              <section class="plate" data-testid="forest-panel">
+                <div class="plate-bar">
+                  <span class="plate-title">1. Directed Forest (8 nodes) — Path Compression</span>
+                  <span class="pill-tag" data-testid="forest-meta">DEPTH 7 · 0 HOPS</span>
+                </div>
+                <svg class="forest-svg" viewBox="0 0 380 185" data-testid="forest-svg"></svg>
+                <div class="toolbar">
+                  <span class="readout" data-testid="forest-status">Skewed chain 7→6→…→0 · Ready</span>
+                  <div class="actions">
+                    <button type="button" class="act primary" data-testid="compress-btn">Find(7) + Compress</button>
+                    <button type="button" class="act quiet" data-testid="reset-btn">Reset</button>
+                  </div>
+                </div>
+              </section>
+
+              <section class="plate" data-testid="bench-panel">
+                <div class="plate-bar">
+                  <span class="plate-title">2. Skewed Workload (n = 128, 64 Finds)</span>
+                  <button type="button" class="act primary" data-testid="run-bench-btn">Run Benchmark</button>
+                </div>
+                <svg class="bench-svg" viewBox="0 0 380 96" data-testid="bench-svg"></svg>
+                <div class="duel-stats">
+                  <span>Naive: <strong class="coral" data-testid="bench-naive">—</strong></span>
+                  <span>Rank+PC: <strong class="sage" data-testid="bench-opt">—</strong></span>
+                </div>
+                <p class="caption" data-testid="bench-note">Upgrade benchmarkRankCompressed() in algorithm.js to unlock O(α(n)).</p>
+              </section>
+            </main>
+            <script type="module" src="/main.js"></script>
+          </body>
+        </html>
+      style.css: |
+        * { box-sizing: border-box; }
+        body {
+          margin: 0;
+          background: radial-gradient(circle at 18% 0%, #172033 0%, #0b0f17 68%);
+          color: #f2ede4;
+          font-family: "Noto Sans Myanmar", system-ui, -apple-system, sans-serif;
+          line-height: 1.4;
+        }
+        .canvas-shell {
+          max-width: 500px;
+          margin: 0 auto;
+          padding: 12px 14px 16px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+        .kicker {
+          display: block;
+          font-size: 10px;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          color: #e4b363;
+          font-weight: 700;
+        }
+        h1 { margin: 2px 0 0; font-size: 16.5px; color: #f6f1e7; }
+        .plate {
+          background: rgba(18, 24, 37, 0.88);
+          border: 1px solid rgba(242, 237, 228, 0.11);
+          border-radius: 14px;
+          padding: 10px 12px;
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+        }
+        .plate-bar {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 8px;
+        }
+        .plate-title {
+          font-size: 11.5px;
+          font-weight: 700;
+          color: #cbd5e1;
+          letter-spacing: 0.02em;
+        }
+        .pill-tag {
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 10px;
+          font-weight: 700;
+          color: #e4b363;
+          background: rgba(228, 179, 99, 0.12);
+          border: 1px solid rgba(228, 179, 99, 0.32);
+          padding: 2px 8px;
+          border-radius: 999px;
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+        .forest-svg, .bench-svg {
+          width: 100%;
+          display: block;
+          background: #0d1320;
+          border: 1px solid rgba(242, 237, 228, 0.08);
+          border-radius: 10px;
+        }
+        .toolbar {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 8px;
+        }
+        .readout {
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 10.5px;
+          color: #94a3b8;
+        }
+        .actions { display: flex; gap: 6px; flex-shrink: 0; }
+        .act {
+          border-radius: 8px;
+          font-size: 11px;
+          font-weight: 700;
+          padding: 5px 10px;
+          cursor: pointer;
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+        .act.primary {
+          background: #e4b363;
+          color: #0b0f17;
+          border: 1px solid #f0c980;
+        }
+        .act.quiet {
+          background: transparent;
+          color: #cbd5e1;
+          border: 1px solid rgba(242, 237, 228, 0.22);
+        }
+        .duel-stats {
+          display: flex;
+          justify-content: space-between;
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 11px;
+          color: #94a3b8;
+        }
+        .coral { color: #e87a6a; }
+        .sage { color: #5fd3a7; }
+        .caption {
+          margin: 0;
+          font-size: 11px;
+          color: #94a3b8;
+        }
+      algorithm.js: |
+        // Lesson 12: Disjoint-Set Union (CLRS 4e Ch. 19 · Tarjan Ch. 2 · Sedgewick & Wayne §1.5)
+        export const WORKLOAD_N = 128;
+
+        // 1. Interactive 8-node skewed chain: 7 -> 6 -> 5 -> 4 -> 3 -> 2 -> 1 -> 0
+        export function createSkewedChain() {
+          return [0, 0, 1, 2, 3, 4, 5, 6];
+        }
+
+        // Two-pass Path Compression on the interactive forest
+        export function findWithPathCompression(parent, x) {
+          let hops = 0;
+          const visited = [];
+          let cur = x;
+          while (parent[cur] !== cur) {
+            visited.push(cur);
+            cur = parent[cur];
+            hops += 1;
+          }
+          const root = cur;
+          for (const node of visited) {
+            parent[node] = root;
+          }
+          return { root, hops, rewired: visited.length };
+        }
+
+        export function maxTreeDepth(parent) {
+          let worst = 0;
+          for (let i = 0; i < parent.length; i += 1) {
+            let d = 0;
+            let cur = i;
+            while (parent[cur] !== cur) {
+              cur = parent[cur];
+              d += 1;
+            }
+            if (d > worst) worst = d;
+          }
+          return worst;
+        }
+
+        // 2. Naive Union-Find benchmark on n skewed merges + 64 queries
+        export function benchmarkNaive(n = WORKLOAD_N) {
+          const parent = Array.from({ length: n }, (_, i) => i);
+          let hops = 0;
+          function find(x) {
+            while (parent[x] !== x) {
+              x = parent[x];
+              hops += 1;
+            }
+            return x;
+          }
+          for (let i = 0; i < n - 1; i += 1) {
+            const ra = find(i);
+            const rb = find(i + 1);
+            if (ra !== rb) parent[ra] = rb;
+          }
+          for (let q = 0; q < 64; q += 1) {
+            find(0);
+          }
+          return { hops, maxDepth: maxTreeDepth(parent) };
+        }
+
+        // 3. Optimized Union by Rank + Path Compression (CLRS 4e §19.3)
+        export function benchmarkRankCompressed(n = WORKLOAD_N) {
+          return benchmarkNaive(n);
+        }
+      main.js: |
+        import {
+          WORKLOAD_N,
+          createSkewedChain,
+          findWithPathCompression,
+          maxTreeDepth,
+          benchmarkNaive,
+          benchmarkRankCompressed,
+        } from "./algorithm.js";
+
+        const forestSvg = document.querySelector('[data-testid="forest-svg"]');
+        const forestMeta = document.querySelector('[data-testid="forest-meta"]');
+        const forestStatus = document.querySelector('[data-testid="forest-status"]');
+        const compressBtn = document.querySelector('[data-testid="compress-btn"]');
+        const resetBtn = document.querySelector('[data-testid="reset-btn"]');
+
+        const benchSvg = document.querySelector('[data-testid="bench-svg"]');
+        const benchNaive = document.querySelector('[data-testid="bench-naive"]');
+        const benchOpt = document.querySelector('[data-testid="bench-opt"]');
+        const benchNote = document.querySelector('[data-testid="bench-note"]');
+        const runBenchBtn = document.querySelector('[data-testid="run-bench-btn"]');
+
+        let parent = createSkewedChain();
+        let lastHops = 0;
+
+        function computeDepth(p, i) {
+          let d = 0;
+          let cur = i;
+          while (p[cur] !== cur) {
+            cur = p[cur];
+            d += 1;
+          }
+          return d;
+        }
+
+        function renderForest() {
+          const depth = maxTreeDepth(parent);
+          const isFlat = depth <= 1;
+          const pos = [];
+
+          if (!isFlat) {
+            for (let i = 0; i < parent.length; i += 1) {
+              const d = computeDepth(parent, i);
+              pos[i] = { x: 46 + d * 41, y: 48 + d * 15 };
+            }
+          } else {
+            pos[0] = { x: 190, y: 52 };
+            for (let i = 1; i < parent.length; i += 1) {
+              const offset = i - 4;
+              const x = 46 + (i - 1) * 48;
+              const y = 136 + Math.abs(offset) * 5;
+              pos[i] = { x, y };
+            }
+          }
+
+          let svg = '<defs><pattern id="fg" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="0.7"/></pattern>';
+          svg += '<marker id="arr-coral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#e87a6a"/></marker>';
+          svg += '<marker id="arr-sage" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#5fd3a7"/></marker></defs>';
+          svg += '<rect width="380" height="185" fill="url(#fg)"/>';
+
+          svg += isFlat
+            ? '<text x="14" y="18" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">COMPRESSED STAR · ALL PATHS DIRECT TO ROOT 0</text>'
+            : '<text x="14" y="18" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">SKEWED CHAIN · O(n) POINTER CHASE</text>';
+
+          for (let i = 1; i < parent.length; i += 1) {
+            const p = parent[i];
+            const a = pos[i];
+            const b = pos[p];
+            const dx = b.x - a.x;
+            const dy = b.y - a.y;
+            const len = Math.hypot(dx, dy) || 1;
+            const r = 13;
+            const x1 = a.x + (dx / len) * r;
+            const y1 = a.y + (dy / len) * r;
+            const x2 = b.x - (dx / len) * (r + 3);
+            const y2 = b.y - (dy / len) * (r + 3);
+            const stroke = isFlat ? "#5fd3a7" : "#e87a6a";
+            const marker = isFlat ? "url(#arr-sage)" : "url(#arr-coral)";
+            const opacity = isFlat && i === 7 ? "1" : isFlat ? "0.78" : "0.9";
+            const width = isFlat && i === 7 ? "2.4" : "1.7";
+            svg += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${stroke}" stroke-width="${width}" stroke-opacity="${opacity}" marker-end="${marker}"/>`;
+          }
+
+          for (let i = 0; i < parent.length; i += 1) {
+            const { x, y } = pos[i];
+            const isRoot = i === 0;
+            const isQuery = i === 7;
+            const fill = isRoot ? "#231d12" : isQuery ? "#261822" : "#151d2e";
+            const stroke = isRoot ? "#e4b363" : isQuery ? (isFlat ? "#5fd3a7" : "#e87a6a") : "#6eb5ff";
+            const sw = isRoot || isQuery ? 2.2 : 1.5;
+            if (isRoot) {
+              svg += `<circle cx="${x}" cy="${y}" r="17" fill="none" stroke="rgba(228,179,99,0.28)" stroke-width="1.2" stroke-dasharray="3 2"/>`;
+            }
+            svg += `<circle cx="${x}" cy="${y}" r="12.5" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+            svg += `<text x="${x}" y="${y + 4}" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="11" font-weight="700">${i}</text>`;
+          }
+
+          svg += `<text x="${pos[0].x}" y="${isFlat ? pos[0].y - 21 : pos[0].y + 26}" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="8.5" font-weight="700">ROOT</text>`;
+          svg += `<text x="${pos[7].x}" y="${isFlat ? pos[7].y + 23 : pos[7].y - 20}" text-anchor="middle" fill="${isFlat ? "#5fd3a7" : "#e87a6a"}" font-family="ui-monospace,monospace" font-size="8.5" font-weight="700">FIND(7)</text>`;
+
+          forestSvg.innerHTML = svg;
+          forestMeta.textContent = `DEPTH ${depth} · ${lastHops} ${lastHops === 1 ? "HOP" : "HOPS"}`;
+        }
+
+        function renderBenchmark() {
+          const naive = benchmarkNaive(WORKLOAD_N);
+          const opt = benchmarkRankCompressed(WORKLOAD_N);
+          const maxHops = Math.max(naive.hops, opt.hops, 1);
+          const trackW = 248;
+          const wNaive = Math.max(8, (naive.hops / maxHops) * trackW);
+          const wOpt = Math.max(8, (opt.hops / maxHops) * trackW);
+          const speedup = (naive.hops / Math.max(1, opt.hops)).toFixed(1);
+          const improved = opt.hops < naive.hops;
+
+          let svg = '<defs><pattern id="bg" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(242,237,228,0.04)" stroke-width="0.7"/></pattern></defs>';
+          svg += '<rect width="380" height="96" fill="url(#bg)"/>';
+          svg += '<line x1="94" y1="14" x2="94" y2="82" stroke="rgba(242,237,228,0.22)" stroke-width="1"/>';
+          svg += '<line x1="94" y1="82" x2="362" y2="82" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>';
+
+          svg += '<text x="86" y="34" text-anchor="end" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="10" font-weight="700">Naive DSU</text>';
+          svg += `<rect x="96" y="23" width="${wNaive.toFixed(1)}" height="16" rx="4" fill="#e87a6a" fill-opacity="0.88"/>`;
+          svg += `<text x="104" y="34.5" fill="#0b0f17" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">${naive.hops} hops (d=${naive.maxDepth})</text>`;
+
+          svg += '<text x="86" y="64" text-anchor="end" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="10" font-weight="700">Rank + PC</text>';
+          svg += `<rect x="96" y="53" width="${wOpt.toFixed(1)}" height="16" rx="4" fill="${improved ? "#5fd3a7" : "#e4b363"}" fill-opacity="0.9"/>`;
+          if (improved) {
+            svg += `<text x="${(96 + wOpt + 8).toFixed(1)}" y="64.5" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">${opt.hops} hops · d=${opt.maxDepth} (${speedup}x faster)</text>`;
+          } else {
+            svg += `<text x="104" y="64.5" fill="#0b0f17" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">${opt.hops} hops (stubbed naive)</text>`;
+          }
+
+          benchSvg.innerHTML = svg;
+          benchNaive.textContent = `${naive.hops} hops (d=${naive.maxDepth})`;
+          benchOpt.textContent = `${opt.hops} hops (d=${opt.maxDepth})`;
+          benchNote.textContent = improved
+            ? `Union by Rank + Path Compression cuts n=${WORKLOAD_N} from ${naive.hops} to ${opt.hops} hops (${speedup}x faster)!`
+            : `Both still take ${naive.hops} hops (depth ${naive.maxDepth}). Implement Rank + Path Compression in algorithm.js.`;
+        }
+
+        compressBtn.addEventListener("click", () => {
+          const res = findWithPathCompression(parent, 7);
+          lastHops = res.hops;
+          forestStatus.textContent = res.hops > 1
+            ? `Compressed ${res.rewired} nodes to root 0 (${res.hops} hops)`
+            : `Direct lookup: 7 → 0 (${res.hops} hop!)`;
+          renderForest();
+        });
+
+        resetBtn.addEventListener("click", () => {
+          parent = createSkewedChain();
+          lastHops = 0;
+          forestStatus.textContent = "Skewed chain 7→6→…→0 · Ready";
+          renderForest();
+        });
+
+        runBenchBtn.addEventListener("click", () => {
+          renderBenchmark();
+        });
+
+        renderForest();
+        renderBenchmark();
+      study-notes.md: |
+        # Lesson 12 · Disjoint-Set Union (Union-Find), log* n & Inverse Ackermann α(n)
+
+        ## ကိုးကားစာအုပ်များ (Canonical Books)
+        1. **CLRS (4th ed.)**, Chapter 19 (*Data Structures for Disjoint Sets* — §19.3, Lemma 19.4, §19.4 Theorem 19.14)
+        2. **Robert Endre Tarjan**, *Data Structures and Network Algorithms* (SIAM, 1983), Ch. 2 & *JACM* 1975
+        3. **Robert Tarjan & Jan van Leeuwen** (1984), *JACM* 31(2) — Path Halving (`p[x] = p[p[x]]`)
+        4. **John E. Hopcroft & Jeffrey D. Ullman** (1973), *SIAM J. Comput.* ($O(m \log^* n)$)
+        5. **Robert Sedgewick & Kevin Wayne**, *Algorithms* (4th ed.), §1.5 (*Case Study: Union-Find*)
+
+        ## ၁။ Binomial Rank Tree Induction (CLRS Lemma 19.4)
+        - Base case ($r = 0$): node တစ်ခုတည်း $\implies \text{size} = 1 = 2^0$.
+        - Inductive step: root ရဲ့ rank သည် rank တူ ($r - 1$) သစ်ပင်နှစ်ပင် ပေါင်းမှသာ $r$ ဖြစ်လာသဖြင့် $\text{size}(r) \ge 2^{r-1} + 2^{r-1} = 2^r$.
+        - ထို့ကြောင့် $2^r \le n \implies r \le \lfloor \log_2 n \rfloor$. Path Compression သုံးချိန်တွင် `rank` သည် height ရဲ့ upper bound ဖြစ်သည်။
+
+        ## ၂။ Iterated Logarithm $\log^* n$ နှင့် Inverse Ackermann $\alpha(n)$
+        - $\log^*(2) = 1,\; \log^*(4) = 2,\; \log^*(16) = 3,\; \log^*(65{,}536) = 4,\; \log^*(2^{65{,}536}) = 5$.
+        - စကြဝဠာထဲရှိ အက်တမ်အရေအတွက် $\approx 10^{80} \ll 2^{65{,}536}$ ဖြစ်၍ လက်တွေ့တွင် $\log^* n \le 5$ နှင့် $\alpha(n) \le 4$.
+        - Tarjan's Potential Bank (CLRS §19.4): $\Phi(x) = (\alpha(n) - \text{level}(x)) \cdot \text{rank}(x) - \text{iter}(x)$.
+
+        ## ၃။ Senior Engineering Notes
+        - **Path Halving (`parent[x] = parent[parent[x]]`):** Single-pass loop, zero recursion stack overflow, identical $O(m\,\alpha(n))$ bound.
+        - **Single `Int32Array` Encoding:** Roots store `-size`, non-roots store parent index — 4 bytes/node, 16 nodes per 64-byte L1 cache line.
+        - **Pause & Try:** `algorithm.js` ထိပ်က `WORKLOAD_N = 128` ကို `512` ပြောင်းပြီး Run Benchmark နှိပ်ကြည့်ပါ!
+
+  slides:
+    - id: s1-dsu-landscape
+      contentType: html
+      name: "Dynamic Connectivity & Disjoint-Set Forests — Skewed O(n) Chain vs O(α(n)) Star"
+      content: |
+        <style>
+          @keyframes bridgePulse {
+            0%, 100% { stroke-opacity: 0.45; stroke-width: 2.2; }
+            50% { stroke-opacity: 1; stroke-width: 3.4; }
+          }
+          .pulse-edge { animation: bridgePulse 2.4s ease-in-out infinite; }
+        </style>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg12a" cx="22%" cy="14%" r="85%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="62%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid12a" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+            <marker id="ar-coral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#e87a6a"/>
+            </marker>
+            <marker id="ar-sage" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#5fd3a7"/>
+            </marker>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg12a)"/>
+          <rect width="1600" height="900" fill="url(#grid12a)"/>
+
+          <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">LESSON 12 · DISJOINT-SET FORESTS &amp; DYNAMIC CONNECTIVITY</text>
+          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">From Skewed O(n) Chains to Nearly-Constant O(α(n)) Stars</text>
+          <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
+
+          <text x="84" y="226" fill="#6eb5ff" font-family="ui-monospace,Menlo,monospace" font-size="19" font-weight="700" letter-spacing="1.5">I. DYNAMIC CONNECTIVITY PROBLEM</text>
+          <text x="84" y="256" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="21">Maintain equivalence classes under MakeSet, Find(x), and Union(x, y).</text>
+
+          <ellipse cx="265" cy="430" rx="148" ry="118" fill="rgba(110,181,255,0.06)" stroke="rgba(110,181,255,0.34)" stroke-width="1.5" stroke-dasharray="6 5"/>
+          <text x="155" y="346" fill="#6eb5ff" font-family="ui-monospace,Menlo,monospace" font-size="16" font-weight="700">SET A (rep = 0)</text>
+          <line x1="205" y1="408" x2="310" y2="386" stroke="#6eb5ff" stroke-width="2.5"/>
+          <line x1="205" y1="408" x2="255" y2="490" stroke="#6eb5ff" stroke-width="2.5"/>
+          <line x1="310" y1="386" x2="345" y2="472" stroke="#6eb5ff" stroke-width="2.5"/>
+          <circle cx="205" cy="408" r="22" fill="#111a2b" stroke="#e4b363" stroke-width="3"/>
+          <text x="205" y="415" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">0</text>
+          <circle cx="310" cy="386" r="20" fill="#111a2b" stroke="#6eb5ff" stroke-width="2.2"/>
+          <text x="310" y="393" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">1</text>
+          <circle cx="255" cy="490" r="20" fill="#111a2b" stroke="#6eb5ff" stroke-width="2.2"/>
+          <text x="255" y="497" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">2</text>
+          <circle cx="345" cy="472" r="20" fill="#111a2b" stroke="#6eb5ff" stroke-width="2.2"/>
+          <text x="345" y="479" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">3</text>
+
+          <ellipse cx="565" cy="545" rx="126" ry="96" fill="rgba(95,211,167,0.06)" stroke="rgba(95,211,167,0.34)" stroke-width="1.5" stroke-dasharray="6 5"/>
+          <text x="485" y="476" fill="#5fd3a7" font-family="ui-monospace,Menlo,monospace" font-size="16" font-weight="700">SET B (rep = 4)</text>
+          <line x1="510" y1="538" x2="618" y2="520" stroke="#5fd3a7" stroke-width="2.5"/>
+          <line x1="510" y1="538" x2="585" y2="602" stroke="#5fd3a7" stroke-width="2.5"/>
+          <circle cx="510" cy="538" r="22" fill="#111a2b" stroke="#e4b363" stroke-width="3"/>
+          <text x="510" y="545" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">4</text>
+          <circle cx="618" cy="520" r="20" fill="#111a2b" stroke="#5fd3a7" stroke-width="2.2"/>
+          <text x="618" y="527" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">5</text>
+          <circle cx="585" cy="602" r="20" fill="#111a2b" stroke="#5fd3a7" stroke-width="2.2"/>
+          <text x="585" y="609" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">6</text>
+
+          <line class="pulse-edge" x1="365" y1="482" x2="488" y2="532" stroke="#e4b363" stroke-dasharray="8 6"/>
+          <text x="438" y="486" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700">Union(3, 4)</text>
+
+          <line x1="84" y1="686" x2="700" y2="686" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="84" y="722" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17" font-weight="700">WHERE DSU POWERS REAL SYSTEMS</text>
+          <text x="84" y="756" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">• Kruskal's Minimum Spanning Tree — O(1) amortized cycle check</text>
+          <text x="84" y="788" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">• Network Percolation · Image Connected Components · Compiler SSA</text>
+
+          <line x1="768" y1="210" x2="768" y2="800" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <text x="822" y="226" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="19" font-weight="700" letter-spacing="1.5">II. FOREST TOPOLOGY — WHY NAIVE FAILS</text>
+
+          <text x="822" y="274" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="18" font-weight="700">NAIVE LINKING · HEIGHT = n − 1 · O(n) PER FIND</text>
+          <line x1="946" y1="336" x2="884" y2="336" stroke="#e87a6a" stroke-width="2.6" marker-end="url(#ar-coral)"/>
+          <line x1="1036" y1="336" x2="974" y2="336" stroke="#e87a6a" stroke-width="2.6" marker-end="url(#ar-coral)"/>
+          <line x1="1126" y1="336" x2="1064" y2="336" stroke="#e87a6a" stroke-width="2.6" marker-end="url(#ar-coral)"/>
+          <line x1="1216" y1="336" x2="1154" y2="336" stroke="#e87a6a" stroke-width="2.6" marker-end="url(#ar-coral)"/>
+          <line x1="1306" y1="336" x2="1244" y2="336" stroke="#e87a6a" stroke-width="2.6" marker-end="url(#ar-coral)"/>
+          <line x1="1396" y1="336" x2="1334" y2="336" stroke="#e87a6a" stroke-width="2.6" marker-end="url(#ar-coral)"/>
+          <line x1="1486" y1="336" x2="1424" y2="336" stroke="#e87a6a" stroke-width="2.6" marker-end="url(#ar-coral)"/>
+          <circle cx="858" cy="336" r="23" fill="#231d12" stroke="#e4b363" stroke-width="3"/>
+          <text x="858" y="343" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">0</text>
+          <circle cx="948" cy="336" r="20" fill="#151d2e" stroke="#e87a6a" stroke-width="2"/>
+          <text x="948" y="343" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">1</text>
+          <circle cx="1038" cy="336" r="20" fill="#151d2e" stroke="#e87a6a" stroke-width="2"/>
+          <text x="1038" y="343" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">2</text>
+          <circle cx="1128" cy="336" r="20" fill="#151d2e" stroke="#e87a6a" stroke-width="2"/>
+          <text x="1128" y="343" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">3</text>
+          <circle cx="1218" cy="336" r="20" fill="#151d2e" stroke="#e87a6a" stroke-width="2"/>
+          <text x="1218" y="343" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">4</text>
+          <circle cx="1308" cy="336" r="20" fill="#151d2e" stroke="#e87a6a" stroke-width="2"/>
+          <text x="1308" y="343" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">5</text>
+          <circle cx="1398" cy="336" r="20" fill="#151d2e" stroke="#e87a6a" stroke-width="2"/>
+          <text x="1398" y="343" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">6</text>
+          <circle cx="1488" cy="336" r="22" fill="#261822" stroke="#e87a6a" stroke-width="3"/>
+          <text x="1488" y="343" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">7</text>
+          <text x="858" y="384" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="14">ROOT</text>
+          <text x="1488" y="384" text-anchor="middle" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="14">7 HOPS!</text>
+
+          <line x1="822" y1="432" x2="1516" y2="432" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
+
+          <text x="822" y="482" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">UNION BY RANK + PATH COMPRESSION · O(α(n)) AMORTIZED</text>
+          <line x1="875" y1="686" x2="1152" y2="564" stroke="#5fd3a7" stroke-width="2.2" marker-end="url(#ar-sage)"/>
+          <line x1="972" y1="704" x2="1156" y2="572" stroke="#5fd3a7" stroke-width="2.2" marker-end="url(#ar-sage)"/>
+          <line x1="1070" y1="714" x2="1164" y2="578" stroke="#5fd3a7" stroke-width="2.2" marker-end="url(#ar-sage)"/>
+          <line x1="1170" y1="718" x2="1170" y2="582" stroke="#5fd3a7" stroke-width="2.2" marker-end="url(#ar-sage)"/>
+          <line x1="1270" y1="714" x2="1176" y2="578" stroke="#5fd3a7" stroke-width="2.2" marker-end="url(#ar-sage)"/>
+          <line x1="1368" y1="704" x2="1184" y2="572" stroke="#5fd3a7" stroke-width="2.2" marker-end="url(#ar-sage)"/>
+          <line x1="1465" y1="686" x2="1188" y2="564" stroke="#5fd3a7" stroke-width="2.6" marker-end="url(#ar-sage)"/>
+
+          <circle cx="1170" cy="552" r="34" fill="none" stroke="rgba(228,179,99,0.34)" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <circle cx="1170" cy="552" r="25" fill="#231d12" stroke="#e4b363" stroke-width="3.2"/>
+          <text x="1170" y="559" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="21" font-weight="700">0</text>
+          <circle cx="875" cy="686" r="20" fill="#151d2e" stroke="#5fd3a7" stroke-width="2.2"/>
+          <text x="875" y="693" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">1</text>
+          <circle cx="972" cy="704" r="20" fill="#151d2e" stroke="#5fd3a7" stroke-width="2.2"/>
+          <text x="972" y="711" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">2</text>
+          <circle cx="1070" cy="714" r="20" fill="#151d2e" stroke="#5fd3a7" stroke-width="2.2"/>
+          <text x="1070" y="721" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">3</text>
+          <circle cx="1170" cy="718" r="20" fill="#151d2e" stroke="#5fd3a7" stroke-width="2.2"/>
+          <text x="1170" y="725" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">4</text>
+          <circle cx="1270" cy="714" r="20" fill="#151d2e" stroke="#5fd3a7" stroke-width="2.2"/>
+          <text x="1270" y="721" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">5</text>
+          <circle cx="1368" cy="704" r="20" fill="#151d2e" stroke="#5fd3a7" stroke-width="2.2"/>
+          <text x="1368" y="711" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">6</text>
+          <circle cx="1465" cy="686" r="22" fill="#142925" stroke="#5fd3a7" stroke-width="3"/>
+          <text x="1465" y="693" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">7</text>
+          <text x="1170" y="776" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="17">Every Find(x) flattens the visited path directly onto the root</text>
+
+          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: CLRS 4e Ch. 19 · Robert Tarjan, Data Structures &amp; Network Algorithms Ch. 2 · Sedgewick &amp; Wayne §1.5</text>
+        </svg>
+
+    - id: s2-ackermann-tower
+      contentType: html
+      name: "Math from Scratch — Iterated Logarithm log* n & Tarjan's Inverse Ackermann α(n)"
+      content: |
+        <style>
+          @keyframes glowRing {
+            0%, 100% { opacity: 0.45; }
+            50% { opacity: 1; }
+          }
+          .horizon-glow { animation: glowRing 2.6s ease-in-out infinite; }
+        </style>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg12b" cx="76%" cy="18%" r="85%">
+              <stop offset="0%" stop-color="#192136"/>
+              <stop offset="65%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid12b" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg12b)"/>
+          <rect width="1600" height="900" fill="url(#grid12b)"/>
+
+          <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">MATH FROM SCRATCH · ULTRA-SLOW INVERSE FUNCTIONS</text>
+          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">The log* n Tower &amp; Tarjan's Inverse Ackermann α(n)</text>
+          <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
+
+          <text x="84" y="226" fill="#6eb5ff" font-family="ui-monospace,Menlo,monospace" font-size="19" font-weight="700" letter-spacing="1.5">I. ITERATED LOGARITHM · log* n (HOPCROFT–ULLMAN 1973)</text>
+          <text x="84" y="258" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="21">How many times must you apply log₂ before n drops to ≤ 1?</text>
+
+          <line x1="168" y1="306" x2="168" y2="758" stroke="rgba(242,237,228,0.32)" stroke-width="2"/>
+          <line x1="168" y1="758" x2="700" y2="758" stroke="rgba(242,237,228,0.32)" stroke-width="2"/>
+
+          <line x1="168" y1="704" x2="238" y2="704" stroke="#6eb5ff" stroke-width="3"/>
+          <circle cx="238" cy="704" r="6" fill="#6eb5ff"/>
+          <text x="150" y="710" text-anchor="end" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="17">log* = 1</text>
+          <text x="256" y="710" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">n = 2</text>
+
+          <line x1="168" y1="628" x2="308" y2="628" stroke="#6eb5ff" stroke-width="3"/>
+          <circle cx="308" cy="628" r="6" fill="#6eb5ff"/>
+          <text x="150" y="634" text-anchor="end" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="17">log* = 2</text>
+          <text x="326" y="634" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">n = 2² = 4</text>
+
+          <line x1="168" y1="548" x2="388" y2="548" stroke="#5fd3a7" stroke-width="3"/>
+          <circle cx="388" cy="548" r="6.5" fill="#5fd3a7"/>
+          <text x="150" y="554" text-anchor="end" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="17">log* = 3</text>
+          <text x="406" y="554" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">n = 2⁴ = 16</text>
+
+          <line x1="168" y1="458" x2="482" y2="458" stroke="#e4b363" stroke-width="3.2"/>
+          <circle cx="482" cy="458" r="7" fill="#e4b363"/>
+          <text x="150" y="464" text-anchor="end" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17" font-weight="700">log* = 4</text>
+          <text x="500" y="464" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18" font-weight="700">n = 2¹⁶ = 65,536</text>
+
+          <line x1="168" y1="398" x2="700" y2="398" stroke="#e87a6a" stroke-width="1.5" stroke-dasharray="7 5"/>
+          <text x="698" y="388" text-anchor="end" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="15" font-weight="700">Atoms in observable universe ≈ 10⁸⁰</text>
+
+          <line x1="168" y1="330" x2="640" y2="330" stroke="#b89cf7" stroke-width="3.6"/>
+          <circle class="horizon-glow" cx="640" cy="330" r="14" fill="none" stroke="#b89cf7" stroke-width="2"/>
+          <circle cx="640" cy="330" r="7.5" fill="#b89cf7"/>
+          <text x="150" y="336" text-anchor="end" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">log* = 5</text>
+          <text x="200" y="316" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">n = 2⁶⁵⁵³⁶ ≈ 10¹⁹⁷²⁸  (≫ universe!)</text>
+
+          <path d="M 238 704 Q 280 676 308 628 T 388 548 T 482 458 T 640 330" fill="none" stroke="rgba(228,179,99,0.45)" stroke-width="2" stroke-dasharray="4 4"/>
+          <text x="434" y="794" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16">For every physical input n: log* n ≤ 5</text>
+
+          <line x1="766" y1="210" x2="766" y2="800" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <text x="820" y="226" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="19" font-weight="700" letter-spacing="1.5">II. ACKERMANN LADDER &amp; TARJAN'S α(n) (1975)</text>
+          <text x="820" y="258" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="21">Each level iterates the previous operator j + 1 times: Aₖ(j) = Aₖ₋₁⁽ʲ⁺¹⁾(j).</text>
+
+          <line x1="820" y1="292" x2="1516" y2="292" stroke="rgba(242,237,228,0.22)" stroke-width="1.5"/>
+          <text x="824" y="322" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16" font-weight="700">LEVEL</text>
+          <text x="944" y="322" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16" font-weight="700">GROWTH OPERATOR</text>
+          <text x="1282" y="322" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16" font-weight="700">VALUE AT Aₖ(1)</text>
+          <line x1="820" y1="336" x2="1516" y2="336" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <text x="824" y="376" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="20" font-weight="700">k = 0</text>
+          <text x="944" y="376" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19">A₀(j) = j + 1  (successor)</text>
+          <text x="1282" y="376" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="19">2</text>
+
+          <line x1="820" y1="396" x2="1516" y2="396" stroke="rgba(242,237,228,0.08)" stroke-width="1"/>
+          <text x="824" y="436" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="20" font-weight="700">k = 1</text>
+          <text x="944" y="436" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19">A₁(j) = 2j + 1  (doubling)</text>
+          <text x="1282" y="436" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="19">3</text>
+
+          <line x1="820" y1="456" x2="1516" y2="456" stroke="rgba(242,237,228,0.08)" stroke-width="1"/>
+          <text x="824" y="496" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">k = 2</text>
+          <text x="944" y="496" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19">A₂(j) = 2ʲ⁺¹(j+1)−1  (exp)</text>
+          <text x="1282" y="496" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19">7</text>
+
+          <line x1="820" y1="516" x2="1516" y2="516" stroke="rgba(242,237,228,0.08)" stroke-width="1"/>
+          <text x="824" y="556" fill="#e4b363" font-family="ui-monospace,monospace" font-size="20" font-weight="700">k = 3</text>
+          <text x="944" y="556" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19">A₃(j)  (power tower of 2s)</text>
+          <text x="1282" y="556" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19">2,047</text>
+
+          <line x1="820" y1="576" x2="1516" y2="576" stroke="rgba(242,237,228,0.08)" stroke-width="1"/>
+          <text x="824" y="616" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">k = 4</text>
+          <text x="944" y="616" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19">A₄(1)  (tower of 2,048 twos!)</text>
+          <text x="1282" y="616" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">&gt; 10⁸⁰⁰⁰⁰</text>
+          <line x1="820" y1="636" x2="1516" y2="636" stroke="rgba(242,237,228,0.22)" stroke-width="1.5"/>
+
+          <text x="820" y="682" fill="#e4b363" font-family="ui-monospace,monospace" font-size="21" font-weight="700">α(n) = min { k : Aₖ(1) ≥ n }  ⇒  α(n) ≤ 4 in our universe</text>
+          <text x="820" y="726" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">CLRS §19.4 Tarjan Potential Bank:</text>
+          <text x="820" y="758" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20">Φ(x) = ( α(n) − level(x) ) · rank(x) − iter(x)</text>
+          <text x="820" y="792" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="19">Every path-compression hop either shrinks Φ(x) or climbs level(x) ≤ α(n) times.</text>
+
+          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: Robert Tarjan (1975) JACM · CLRS 4e §19.4 (Theorem 19.14) · Hopcroft &amp; Ullman (1973)</text>
+        </svg>
+
+    - id: s3-dsu-engineering
+      contentType: html
+      name: "Senior Engineering — Path Halving, Single Int32Array Packing & Deletion Limits"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg12c" cx="50%" cy="10%" r="88%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="65%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid12c" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+            <marker id="ar-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#e4b363"/>
+            </marker>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg12c)"/>
+          <rect width="1600" height="900" fill="url(#grid12c)"/>
+
+          <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">SENIOR ENGINEERING PLAYBOOK · PRODUCTION UNION-FIND</text>
+          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">Path Halving, Cache-Line Packing &amp; Deletion Limits</text>
+          <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
+
+          <text x="84" y="232" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">01 · PATH HALVING (SINGLE PASS)</text>
+          <text x="84" y="266" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="19">Tarjan &amp; van Leeuwen (1984) JACM</text>
+
+          <circle cx="132" cy="356" r="18" fill="#151d2e" stroke="#6eb5ff" stroke-width="2"/>
+          <text x="132" y="362" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16">x</text>
+          <circle cx="242" cy="356" r="18" fill="#151d2e" stroke="#94a3b8" stroke-width="1.6"/>
+          <text x="242" y="362" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15">p</text>
+          <circle cx="352" cy="356" r="18" fill="#231d12" stroke="#e4b363" stroke-width="2.4"/>
+          <text x="352" y="362" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="15">gp</text>
+          <line x1="150" y1="356" x2="218" y2="356" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <line x1="260" y1="356" x2="328" y2="356" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <path d="M 142 338 Q 242 284 342 336" fill="none" stroke="#e4b363" stroke-width="2.8" marker-end="url(#ar-gold)"/>
+          <text x="242" y="302" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="15" font-weight="700">p[x] = p[p[x]]</text>
+
+          <text x="84" y="428" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">while (p[x] !== x) {</text>
+          <text x="108" y="458" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="18">p[x] = p[p[x]];</text>
+          <text x="108" y="488" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">x = p[x];</text>
+          <text x="84" y="518" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">}</text>
+
+          <text x="84" y="576" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Zero recursion stack overflow risk</text>
+          <text x="84" y="610" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Half the pointer writes of 2-pass</text>
+          <text x="84" y="644" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Proven identical O(m · α(n)) bound</text>
+
+          <line x1="542" y1="212" x2="542" y2="750" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <text x="582" y="232" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">02 · NEGATIVE-SIZE INT32ARRAY</text>
+          <text x="582" y="266" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="19">Cache-Optimal Single-Array Encoding</text>
+
+          <text x="582" y="318" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">idx:    0      1      2      3      4      5</text>
+          <rect x="582" y="332" width="70" height="48" fill="rgba(228,179,99,0.14)" stroke="#e4b363" stroke-width="1.8"/>
+          <text x="617" y="362" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18" font-weight="700">-4</text>
+          <rect x="652" y="332" width="70" height="48" fill="rgba(110,181,255,0.08)" stroke="rgba(242,237,228,0.22)" stroke-width="1.2"/>
+          <text x="687" y="362" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">0</text>
+          <rect x="722" y="332" width="70" height="48" fill="rgba(110,181,255,0.08)" stroke="rgba(242,237,228,0.22)" stroke-width="1.2"/>
+          <text x="757" y="362" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">0</text>
+          <rect x="792" y="332" width="70" height="48" fill="rgba(110,181,255,0.08)" stroke="rgba(242,237,228,0.22)" stroke-width="1.2"/>
+          <text x="827" y="362" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">0</text>
+          <rect x="862" y="332" width="70" height="48" fill="rgba(95,211,167,0.14)" stroke="#5fd3a7" stroke-width="1.8"/>
+          <text x="897" y="362" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">-2</text>
+          <rect x="932" y="332" width="70" height="48" fill="rgba(95,211,167,0.08)" stroke="rgba(242,237,228,0.22)" stroke-width="1.2"/>
+          <text x="967" y="362" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">4</text>
+
+          <text x="582" y="422" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17">d[i] &lt; 0  ⇒  Root with size = −d[i]</text>
+          <text x="582" y="454" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="17">d[i] ≥ 0  ⇒  Parent index = d[i]</text>
+
+          <text x="582" y="518" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Only 4 bytes per node (no rank[] array)</text>
+          <text x="582" y="552" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• 16 nodes per 64-byte L1 cache line</text>
+          <text x="582" y="586" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Cuts L1/L2 cache misses nearly in half</text>
+          <text x="582" y="620" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Standard in Rust petgraph &amp; C++ Boost</text>
+
+          <line x1="1044" y1="212" x2="1044" y2="750" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <text x="1084" y="232" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">03 · LIMITS &amp; WHEN TO SWITCH</text>
+          <text x="1084" y="266" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="19">Engineering Trade-offs &amp; Edge Deletion</text>
+
+          <text x="1084" y="324" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="18" font-weight="700">WHAT DSU CANNOT DO</text>
+          <text x="1084" y="360" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Path compression erases edge history</text>
+          <text x="1084" y="394" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Arbitrary Delete(u, v) is NOT supported</text>
+
+          <line x1="1084" y1="430" x2="1516" y2="430" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
+          <text x="1084" y="472" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">SENIOR SOLUTIONS FOR DELETION</text>
+          <text x="1084" y="508" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Rollback DSU (Rank only + undo stack)</text>
+          <text x="1084" y="542" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Reverse-time offline (delete → union)</text>
+          <text x="1084" y="576" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Sleator–Tarjan Link-Cut Trees O(log n)</text>
+          <text x="1084" y="610" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Module 6 preview: Kruskal's MST!</text>
+
+          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: Tarjan &amp; van Leeuwen (1984) JACM · Sedgewick &amp; Wayne §1.5 · CLRS 4e Ch. 19</text>
+        </svg>
+
+    - id: s4-recap
+      contentType: html
+      name: "Lesson 12 & Module 3 Recap — Book References & Module 4 Bridge"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg12d" cx="20%" cy="20%" r="80%">
+              <stop offset="0%" stop-color="#172033"/>
+              <stop offset="100%" stop-color="#0b0f17"/>
+            </radialGradient>
+            <pattern id="grid12d" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <style>
+            .title{font:700 42px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .h2{font:700 24px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f2ede4}
+            .body{font:500 19.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#c6cedb}
+            .tag{font:700 17px ui-monospace,monospace;letter-spacing:2px;fill:#5fd3a7}
+            .cite{font:600 16px ui-monospace,monospace;fill:#8c96a8}
+          </style>
+          <rect width="1600" height="900" fill="url(#bg12d)"/>
+          <rect width="1600" height="900" fill="url(#grid12d)"/>
+
+          <text x="90" y="76" class="tag">LESSON 12 RECAP · MODULE 3 CAPSTONE COMPLETE</text>
+          <text x="90" y="136" class="title">Disjoint-Set Union အနှစ်ချုပ် ၄ ချက်နဲ့ Module 3 စုစည်းချက်</text>
+          <line x1="90" y1="162" x2="1510" y2="162" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <text x="90" y="232" class="h2" fill="#6eb5ff">၁။ CLRS Lemma 19.4 — Binomial Rank Induction</text>
+          <text x="90" y="270" class="body">Rank တူ သစ်ပင်နှစ်ပင် ပေါင်းမှ Rank တက်၍ size(r) ≥ 2ʳ ⇒ rank ≤ ⌊log₂ n⌋</text>
+          <line x1="90" y1="302" x2="770" y2="302" stroke="rgba(242,237,228,0.1)"/>
+
+          <text x="90" y="358" class="h2" fill="#5fd3a7">၂။ Path Compression Star Flattening</text>
+          <text x="90" y="396" class="body">Find လမ်းပေါ်က node အားလုံး Root ဆီ တိုက်ရိုက်ချိတ်လို့ 8,128 → 189 hops (43×)</text>
+          <line x1="90" y1="428" x2="770" y2="428" stroke="rgba(242,237,228,0.1)"/>
+
+          <text x="90" y="484" class="h2" fill="#e4b363">၃။ log* n ≤ 5 နှင့် Tarjan's α(n) ≤ 4</text>
+          <text x="90" y="522" class="body">CLRS §19.4 Potential Bank ဖြင့် O(m · α(n)) — စကြဝဠာအတွင်း Constant နီးပါး</text>
+          <line x1="90" y1="554" x2="770" y2="554" stroke="rgba(242,237,228,0.1)"/>
+
+          <text x="90" y="610" class="h2" fill="#b89cf7">၄။ Production Craft — Path Halving + Single Int32Array</text>
+          <text x="90" y="648" class="body">p[x] = p[p[x]] + negative size array (16 nodes/cache line); delete → Link-Cut Tree</text>
+
+          <line x1="825" y1="196" x2="825" y2="755" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <text x="870" y="232" class="tag" fill="#e4b363">CANONICAL BOOK REFERENCES</text>
+          <text x="870" y="290" class="h2">• CLRS (4th ed.) — Ch. 19</text>
+          <text x="894" y="324" class="body">Disjoint-Set Forests, Lemma 19.4 &amp; §19.4</text>
+          <text x="870" y="384" class="h2">• Robert E. Tarjan (1975, 1983, 1984)</text>
+          <text x="894" y="418" class="body">Data Structures &amp; Network Algorithms Ch. 2</text>
+          <text x="870" y="478" class="h2">• Sedgewick &amp; Wayne (4th ed.) — §1.5</text>
+          <text x="894" y="512" class="body">Case Study: Union-Find &amp; Percolation</text>
+
+          <line x1="870" y1="558" x2="1485" y2="558" stroke="rgba(228,179,99,0.28)"/>
+          <text x="870" y="606" class="tag" fill="#e4b363">MODULE 3 COMPLETE (L09 → L12)</text>
+          <text x="870" y="642" class="body">Amortized Φ · Red-Black · B-Trees · Union-Find</text>
+          <text x="870" y="698" class="h2" fill="#5fd3a7">Next · Module 4 (L13) → Greedy Proofs</text>
+
+          <line x1="90" y1="802" x2="1510" y2="802" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
+          <text x="90" y="842" class="cite">Algorithm Analysis &amp; Design (Burmese) · Lesson 12 Complete — Try WORKLOAD_N = 512 in algorithm.js!</text>
+        </svg>
+
+  whiteboardAssets:
+    # CLRS Lemma 19.4 Binomial Rank Induction (strictly inside 250..1100, 150..650)
+    - {
+        id: uf-title,
+        kind: text,
+        x: 265,
+        y: 162,
+        width: 820,
+        height: 46,
+        text: "CLRS Lemma 19.4: size(r) >= 2^r",
+        fontSize: 36,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: uf-base,
+        kind: text,
+        x: 265,
+        y: 222,
+        width: 820,
+        height: 38,
+        text: "Base r = 0: single node -> size = 1 = 2^0",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: uf-box1,
+        kind: rectangle,
+        x: 265,
+        y: 278,
+        width: 240,
+        height: 112,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: uf-b1t,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 295,
+        width: 240,
+        height: 36,
+        text: "Tree A",
+        fontSize: 28,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: uf-b1f,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 338,
+        width: 240,
+        height: 36,
+        text: ">= 2^(r-1)",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: uf-plus,
+        kind: text,
+        align: center,
+        x: 512,
+        y: 314,
+        width: 36,
+        height: 40,
+        text: "+",
+        fontSize: 34,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: uf-box2,
+        kind: rectangle,
+        x: 554,
+        y: 278,
+        width: 240,
+        height: 112,
+        rounded: true,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: uf-b2t,
+        kind: text,
+        align: center,
+        x: 554,
+        y: 295,
+        width: 240,
+        height: 36,
+        text: "Tree B",
+        fontSize: 28,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: uf-b2f,
+        kind: text,
+        align: center,
+        x: 554,
+        y: 338,
+        width: 240,
+        height: 36,
+        text: ">= 2^(r-1)",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: uf-arr,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 800,
+        y: 318,
+        width: 42,
+        height: 32,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: uf-box3,
+        kind: rectangle,
+        x: 848,
+        y: 278,
+        width: 240,
+        height: 112,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: uf-b3t,
+        kind: text,
+        align: center,
+        x: 848,
+        y: 295,
+        width: 240,
+        height: 36,
+        text: "Rank r",
+        fontSize: 28,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: uf-b3f,
+        kind: text,
+        align: center,
+        x: 848,
+        y: 338,
+        width: 240,
+        height: 36,
+        text: ">= 2^r nodes",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: uf-bot,
+        kind: rectangle,
+        x: 265,
+        y: 428,
+        width: 823,
+        height: 146,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: uf-bot1,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 448,
+        width: 823,
+        height: 38,
+        text: "2^r <= n  ==>  rank <= floor(log2 n)",
+        fontSize: 28,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: uf-bot2,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 504,
+        width: 823,
+        height: 38,
+        text: "Rank stays an upper bound under Path Compression!",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: uf-chk,
+        kind: freedraw,
+        stroke: check,
+        x: 1030,
+        y: 444,
+        width: 42,
+        height: 42,
+        strokeColor: "#2f9e44",
+      }
+
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 9612
+
+runtime:
+  kind: webcontainer
+  adapterVersion: 1
+  defaultMode: live
+  initCommand: pnpm install
+  runCommand: pnpm dev
+  expectedPort: 5173
+  environment: {}
+
+scenes:
+  - id: dynamic-connectivity-and-forests
+    chapter: "Dynamic Connectivity နဲ့ Disjoint-Set Forests — Skewed O(n) vs Star O(α(n))"
+    narration: >-
+      [[mark:s1-start]] မင်္ဂလာပါ ခင်ဗျာ။ Algorithm Analysis and Design Module 3 ရဲ့
+      နောက်ဆုံးသင်ခန်းစာ ၁၂ ကနေ ကြိုဆိုပါတယ်။ ဒီနေ့မှာ ကွန်ပျူတာသိပ္ပံ သမိုင်းတစ်လျှောက်
+      အံ့ဩစရာအကောင်းဆုံး Data Structure ဖြစ်တဲ့ Disjoint-Set Union — Union-Find ကို
+      သင်္ချာသက်သေအပြည့်နဲ့ လေ့လာကြမယ်။
+      [[mark:s1-books]] ဒီသင်ခန်းစာကို CLRS စတုတ္ထအကြိမ်ထုတ် အခန်း ၁၉၊ Robert Tarjan ရဲ့
+      Data Structures and Network Algorithms အခန်း ၂ နဲ့ Sedgewick နဲ့ Wayne ရဲ့
+      Algorithms အခန်း ၁ ဒသမ ၅ တို့အပေါ် အခြေခံထားပါတယ်။
+      [[mark:s1-graph]] ဘယ်ဘက်ပုံက Dynamic Connectivity ပြဿနာကို ကြည့်ပါ။ ကွန်ရက်ထဲက
+      node နှစ်ခု တူညီတဲ့အုပ်စုထဲမှာ ရှိမရှိ စစ်တဲ့ find နဲ့ အုပ်စုနှစ်ခု ပေါင်းစပ်တဲ့ union
+      နှစ်ခုကို အလွန်မြန်အောင် လုပ်ချင်တာပါ။ ဒါဟာ Module 6 က Kruskal Minimum Spanning Tree၊
+      Network Percolation နဲ့ Image Connected Components တွေရဲ့ ကျောရိုး ဖြစ်ပါတယ်။
+      [[mark:s1-chain]] ညာဘက်အပေါ်ပုံကို ကြည့်ပါ။ ရိုးရိုး parent pointer သစ်ပင်နဲ့သာ ချိတ်ရင်
+      ၇ ကနေ ၀ အထိ ရှည်လျားတဲ့ သံကြိုးကြီး ဖြစ်သွားပြီး find တစ်ခါလုပ်တိုင်း Big-O n
+      အထိ နှေးသွားပါတယ်။
+      [[mark:s1-star]] အောက်ပုံမှာတော့ Union by Rank နဲ့ Path Compression နှစ်ခု ပေါင်းလိုက်တာနဲ့
+      ကြယ်ပုံစံ Star ဖြစ်သွားပြီး အချိန်ကုန်ကျမှုဟာ Constant နီးပါး ဖြစ်တဲ့ Big-O alpha of n
+      အထိ ပြုတ်ကျသွားပါတယ်။
+    sources:
+      - {
+          title: "CLRS 4th ed. — Ch. 19 (Data Structures for Disjoint Sets, §19.1–19.3)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+      - {
+          title: "Robert E. Tarjan — Data Structures and Network Algorithms (SIAM 1983), Ch. 2",
+          url: "https://epubs.siam.org/doi/book/10.1137/1.9781611970265",
+        }
+      - {
+          title: "Robert Sedgewick & Kevin Wayne — Algorithms (4th ed.), §1.5 (Union-Find)",
+          url: "https://algs4.cs.princeton.edu/15uf/",
+        }
+    actions:
+      - {
+          id: show-s1,
+          type: slide.show,
+          at: { mark: s1-start, offsetMs: -400 },
+          slideId: s1-dsu-landscape,
+        }
+      - id: start-runtime
+        type: runtime.start
+        at: { mark: s1-books }
+        timeoutMs: 45000
+        retry: { maxAttempts: 2, delayMs: 500 }
+      - { id: pt-s1-graph, type: slide.point, at: { mark: s1-graph }, target: { x: 0.28, y: 0.52 } }
+      - { id: pt-s1-chain, type: slide.point, at: { mark: s1-chain }, target: { x: 0.72, y: 0.37 } }
+      - { id: pt-s1-star, type: slide.point, at: { mark: s1-star }, target: { x: 0.73, y: 0.68 } }
+
+  - id: rank-induction-and-ackermann
+    chapter: "Math from Scratch: Binomial Rank Induction၊ log* n နဲ့ Inverse Ackermann α(n)"
+    narration: >-
+      [[mark:wb-open]] ပထမဆုံး Union by Rank တစ်ခုတည်းနဲ့ သစ်ပင်အမြင့်ကို log n အောက် ဘယ်လို
+      ထိန်းနိုင်သလဲ CLRS Lemma 19.4 ကို Whiteboard ပေါ်မှာ Induction နဲ့ သက်သေပြကြမယ်။
+      အခြေခံအဆင့် rank သုညမှာ node တစ်ခုတည်း ရှိလို့ အရေအတွက်ဟာ 2 power 0 — တစ် နဲ့ ညီပါတယ်။
+      [[mark:wb-ab]] အခု အဓိကသော့ချက်ကို ကြည့်ပါ။ rank မတူတဲ့ သစ်ပင်နှစ်ပင် ပေါင်းရင် ပိုနိမ့်တဲ့အပင်က
+      ပိုမြင့်တဲ့အပင်အောက် ဝင်သွားလို့ root ရဲ့ rank မတိုးပါဘူး။ Tree A နဲ့ Tree B လိုမျိုး
+      rank r minus 1 ချင်း တူညီတဲ့ သစ်ပင်နှစ်ပင် တိုက်မိမှသာ rank တစ်ဆင့် တိုးပါတယ်။
+      [[mark:wb-res]] Inductive hypothesis အရ တစ်ပင်ချင်းစီမှာ အနည်းဆုံး 2 power r minus 1 လုံး
+      ရှိတာမို့ ပေါင်းလိုက်တဲ့အခါ Rank r သစ်ပင်မှာ အနည်းဆုံး 2 power r လုံး ရှိသွားပါပြီ။
+      [[mark:wb-bot]] စုစုပေါင်း node n လုံးသာ ရှိလို့ 2 power r less than or equal n ဖြစ်ကာ
+      rank ဟာ အများဆုံး floor log base 2 of n ဖြစ်ကြောင်း သက်သေပြပြီး ဖြစ်သွားပါပြီ။ Path Compression
+      တွဲသုံးချိန်မှာ rank ကို မပြောင်းဘဲ ထားလို့ rank ဆိုတာ height ရဲ့ upper bound ဖြစ်ပါတယ်။
+      [[mark:s2-open]] ဒါပေမဲ့ Union by Rank နဲ့ Path Compression နှစ်ခုပေါင်းလိုက်တဲ့အခါ log n
+      တောင် မဟုတ်တော့ဘဲ log star n နဲ့ Inverse Ackermann alpha of n အထိ ဘာလို့ ကျဆင်းသွားသလဲ
+      Slide မှာ အခြေခံကနေ ကြည့်ကြမယ်။
+      [[mark:s2-logstar]] ဘယ်ဘက်က Hopcroft နဲ့ Ullman ရဲ့ ၁၉၇၃ log star n မျှော်စင်ကို ကြည့်ပါ။
+      log star n ဆိုတာ n ကို တစ် အောက် ရောက်အောင် log base 2 ဘယ်နှစ်ကြိမ် ဆက်တိုက် ယူရမလဲဆိုတဲ့
+      အရေအတွက်ပါ။ ၂ အတွက် ၁ ကြိမ်၊ ၄ အတွက် ၂ ကြိမ်၊ ၁၆ အတွက် ၃ ကြိမ်၊ ၆၅,၅၃၆ အတွက် ၄ ကြိမ်ပဲ
+      လိုပါတယ်။ ၅ ကြိမ်မြောက် ရောက်ဖို့ 2 power 65,536 — စကြဝဠာထဲက အက်တမ် 10 power 80 ထက်
+      အဆမတန် ကြီးတဲ့ ဂဏန်း လိုတာမို့ လက်တွေ့မှာ log star n ဟာ ၅ ထက် ဘယ်တော့မှ မကျော်ပါဘူး။
+      [[mark:s2-ack]] ညာဘက်မှာတော့ ၁၉၇၅ ခုနှစ်မှာ Robert Tarjan သက်သေပြခဲ့တဲ့ Ackermann
+      ဖန်ရှင် လှေကားကို ကြည့်ပါ။ A sub 0 က တစ်ပေါင်း၊ A sub 1 က နှစ်ဆတိုး၊ A sub 2 က ထပ်ကိန်း၊
+      A sub 3 က ထပ်ကိန်းမျှော်စင် ဖြစ်ပြီး A sub 4 of 1 ဆိုရင် နှစ်ဂဏန်း ၂,၀၄၈ လုံး ထပ်ဆင့်တင်ထားတဲ့
+      မဟာကိန်းကြီးပါ။ သူ့ပြောင်းပြန် alpha of n ဟာ လက်တွေ့စကြဝဠာထဲမှာ ၄ ထက် မကျော်ပါဘူး။
+      [[mark:s2-phi]] CLRS Section 19.4 မှာ Tarjan ဟာ Lesson 9 က Potential Method ကို သုံးပြီး
+      node တစ်ခုစီရဲ့ Potential Phi ကို alpha of n minus level times rank minus iter လို့ သတ်မှတ်ကာ
+      Path Compression လုပ်တိုင်း Potential ကျပြီး ကုန်ကျစရိတ် ပေးချေသွားလို့ O of m alpha of n
+      ဖြစ်ကြောင်း မဟာသက်သေ ပြခဲ့တာပါ။
+      [[mark:open-lab]] ကဲ၊ အခု ညာဘက် Live Interactive Lab ကို ဖွင့်ပြီး ရှည်လျားတဲ့ သံကြိုးကြီး
+      မျက်စိရှေ့မှာ ကြယ်ပုံစံ ဘယ်လို ပြားချပ်သွားလဲ ကိုယ်တိုင် နှိပ်စမ်းပြီး algorithm.js ထဲမှာ
+      Union by Rank နဲ့ Path Compression ကို တိုက်ရိုက် အဆင့်မြှင့်တင်ကြည့်ကြရအောင်ပါ။
+    sources:
+      - {
+          title: "CLRS 4th ed. — Lemma 19.4 & §19.4 Theorem 19.14 (Potential Analysis)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+      - {
+          title: "Robert E. Tarjan (1975) — JACM 22(2): Efficiency of a Good But Not Linear Set Union Algorithm",
+          url: "https://dl.acm.org/doi/10.1145/321879.321884",
+        }
+      - {
+          title: "John E. Hopcroft & Jeffrey D. Ullman (1973) — SIAM J. Comput. 2(4) (log* n bound)",
+          url: "https://epubs.siam.org/doi/10.1137/0202024",
+        }
+    actions:
+      - { id: close-s1, type: slide.close, at: { mark: wb-open } }
+      - {
+          id: wb-open,
+          type: whiteboard.apply,
+          at: { mark: wb-open },
+          open: true,
+          upsertIds: [uf-title, uf-base],
+          drawMs: 900,
+        }
+      - {
+          id: wb-ab,
+          type: whiteboard.apply,
+          at: { mark: wb-ab },
+          upsertIds: [uf-box1, uf-b1t, uf-b1f, uf-plus, uf-box2, uf-b2t, uf-b2f],
+          drawMs: 2200,
+        }
+      - {
+          id: wb-res,
+          type: whiteboard.apply,
+          at: { mark: wb-res },
+          upsertIds: [uf-arr, uf-box3, uf-b3t, uf-b3f],
+          drawMs: 1300,
+        }
+      - {
+          id: wb-bot,
+          type: whiteboard.apply,
+          at: { mark: wb-bot },
+          upsertIds: [uf-bot, uf-bot1, uf-bot2, uf-chk],
+          drawMs: 1300,
+        }
+      - { id: wb-close, type: whiteboard.apply, at: { mark: s2-open }, open: false }
+      - { id: show-s2, type: slide.show, at: { mark: s2-open }, slideId: s2-ackermann-tower }
+      - { id: pt-s2-ls, type: slide.point, at: { mark: s2-logstar }, target: { x: 0.28, y: 0.56 } }
+      - { id: pt-s2-ack, type: slide.point, at: { mark: s2-ack }, target: { x: 0.72, y: 0.52 } }
+      - { id: pt-s2-phi, type: slide.point, at: { mark: s2-phi }, target: { x: 0.72, y: 0.80 } }
+      - { id: close-s2, type: slide.close, at: { mark: open-lab } }
+      - id: wait-ready
+        type: runtime.waitForReady
+        at: { mark: open-lab }
+        timeoutMs: 30000
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: open-preview
+        type: preview.open
+        at: { afterAction: wait-ready }
+        timeoutMs: 10000
+        mode: docked
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: expect-lab-title
+        type: expect.preview
+        at: { afterAction: open-preview }
+        timeoutMs: 5000
+        target: { by: testId, value: lab-title }
+        textContains: "Disjoint-Set Forest"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: collapse-dock
+        type: runtime.collapseDock
+        at: { afterAction: expect-lab-title }
+
+  - id: live-path-compression-and-code
+    chapter: "လက်တွေ့ Lab — Interactive Path Compression နဲ့ 8,128 → 189 Hops ကုဒ် အဆင့်မြှင့်မယ်"
+    narration: >-
+      [[mark:l1-open]] ညာဘက် Live Lab အပေါ်က Directed Forest ကို ကြည့်ပါ။ node ၇ ကနေ ၆၊ ၅၊ ၄၊ ၃၊
+      ၂၊ ၁ ကနေ root ၀ အထိ စောင်းဆင်းသွားတဲ့ DEPTH 7 သံကြိုးကြီး ဖြစ်နေပါတယ်။
+      [[mark:l1-c1]] Find 7 plus Compress ခလုတ်ကို ပထမဆုံးအကြိမ် နှိပ်ကြည့်မယ်။
+      ကြည့်လိုက်ပါဦး။ ပထမတစ်ခေါက်မှာ pointer ၇ ကြိမ် ခုန်ပြီး root ၀ ကို ရှာခဲ့ရပေမဲ့ လမ်းပေါ်က
+      node ၁ ကနေ ၇ အထိ အားလုံး root ၀ အောက်ကို ကြယ်ပုံစံ တိုက်ရိုက် လာချိတ်သွားလို့ DEPTH 7 ကနေ
+      DEPTH 1 အထိ ချက်ချင်း ပြားချပ်သွားပါပြီ။
+      [[mark:l1-c2]] နောက်တစ်ခေါက် ထပ်နှိပ်ကြည့်မယ်။ 1 HOP တည်းနဲ့ root ၀ ဆီ တန်းရောက်သွားပါပြီ။
+      ဒါဟာ Amortized Analysis ရဲ့ အနှစ်သာရ ဖြစ်ပါတယ်။
+      [[mark:l1-b1]] အောက်ဘက်က n equals 128 workload မှာတော့ လက်ရှိ နှစ်ဖက်လုံး ၈,၁၂၈ hops
+      စီ တူနေသေးတာ တွေ့ရပါမယ်။
+      [[mark:l1-sel]] အခု ဘယ်ဘက် algorithm.js ထဲက benchmarkRankCompressed ဖန်ရှင်ကို ကြည့်ပါ။
+      [[mark:l1-type]] CLRS Section 19.3 အတိုင်း recursive Path Compression နဲ့ Union by Rank ကို
+      အခုပဲ တိုက်ရိုက် ထည့်ရေးလိုက်မယ်။
+      [[mark:l1-b2]] ကဲ၊ Run Benchmark ပြန်နှိပ်ကြည့်မယ်။ [[mark:l1-res]] ကြည့်လိုက်ပါ။
+      Naive မှာ pointer ၈,၁၂၈ ကြိမ် ခုန်ပြီး depth ၁၂၇ ဖြစ်သွားတဲ့ တူညီတဲ့ workload ကို Union by Rank
+      နဲ့ Path Compression က ၁၈၉ hops တည်းနဲ့ depth ၁ ပဲ ရှိအောင် — ၄၃ ဆ ပိုမြန်အောင်
+      ချုံ့ပစ်လိုက်ကြောင်း မျက်မြင် အတည်ပြုလိုက်ပါပြီ။
+    sources:
+      - {
+          title: "CLRS 4th ed. — §19.3 (Disjoint-Set Forests: Union by Rank & Path Compression)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: open-algo, type: workspace.openFile, at: { mark: l1-open }, path: algorithm.js }
+      - {
+          id: pt-forest,
+          type: preview.point,
+          at: { mark: l1-open },
+          target: { by: testId, value: forest-panel },
+        }
+      - id: click-c1
+        type: preview.click
+        at: { mark: l1-c1 }
+        timeoutMs: 5000
+        target: { by: testId, value: compress-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-d1-7h
+        type: expect.preview
+        at: { afterAction: click-c1 }
+        timeoutMs: 5000
+        target: { by: testId, value: forest-meta }
+        textContains: "DEPTH 1 · 7 HOPS"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-c2
+        type: preview.click
+        at: { mark: l1-c2 }
+        timeoutMs: 5000
+        target: { by: testId, value: compress-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-1hop
+        type: expect.preview
+        at: { afterAction: click-c2 }
+        timeoutMs: 5000
+        target: { by: testId, value: forest-meta }
+        textContains: "DEPTH 1 · 1 HOP"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-b1
+        type: preview.click
+        at: { mark: l1-b1 }
+        timeoutMs: 5000
+        target: { by: testId, value: run-bench-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-naive-8128
+        type: expect.preview
+        at: { afterAction: click-b1 }
+        timeoutMs: 5000
+        target: { by: testId, value: bench-naive }
+        textContains: "8128 hops"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: sel-rank
+        type: editor.select
+        at: { mark: l1-sel }
+        target:
+          file: algorithm.js
+          text: "export function benchmarkRankCompressed(n = WORKLOAD_N) {"
+          occurrence: 1
+      - id: type-rank
+        type: editor.type
+        at: { mark: l1-type }
+        cadence: block
+        target:
+          file: algorithm.js
+          after: "export function benchmarkRankCompressed(n = WORKLOAD_N) {\n"
+          occurrence: 1
+        text: |
+          const parent = Array.from({ length: n }, (_, i) => i);
+          const rank = new Array(n).fill(0);
+          let hops = 0;
+          function find(x) {
+            if (parent[x] === x) return x;
+            hops += 1;
+            parent[x] = find(parent[x]);
+            return parent[x];
+          }
+          for (let i = 0; i < n - 1; i += 1) {
+            const ra = find(i);
+            const rb = find(i + 1);
+            if (ra !== rb) {
+              if (rank[ra] < rank[rb]) parent[ra] = rb;
+              else if (rank[ra] > rank[rb]) parent[rb] = ra;
+              else { parent[ra] = rb; rank[rb] += 1; }
+            }
+          }
+          for (let q = 0; q < 64; q += 1) find(0);
+          return { hops, maxDepth: maxTreeDepth(parent) };
+      - id: expect-reload
+        type: expect.preview
+        at: { afterAction: type-rank }
+        timeoutMs: 8000
+        target: { by: testId, value: lab-title }
+        textContains: "Disjoint-Set Forest"
+        retry: { maxAttempts: 3, delayMs: 500 }
+      - id: click-b2
+        type: preview.click
+        at: { mark: l1-b2 }
+        timeoutMs: 5000
+        target: { by: testId, value: run-bench-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-opt-189
+        type: expect.preview
+        at: { afterAction: click-b2 }
+        timeoutMs: 5000
+        target: { by: testId, value: bench-opt }
+        textContains: "189 hops"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - {
+          id: pt-bench,
+          type: preview.point,
+          at: { mark: l1-res },
+          target: { by: testId, value: bench-panel },
+        }
+
+  - id: senior-dsu-engineering
+    chapter: "Senior Engineer အမြင် — Path Halving၊ Single Int32Array နဲ့ Deletion Limits"
+    narration: >-
+      [[mark:s3-open]] Production စနစ်တွေမှာ Senior Engineer တွေ သုံးတဲ့ Union-Find
+      လက်တွေ့ပညာ သုံးချက်ကို ကြည့်ကြမယ်။
+      [[mark:s3-halve]] ပထမ — ၁၉၈၄ ခုနှစ် Tarjan နဲ့ van Leeuwen တို့ သက်သေပြခဲ့တဲ့ Path Halving ပါ။
+      Recursion မသုံးဘဲ while loop တစ်ပတ်တည်းနဲ့ parent of x ကို အဖိုးဖြစ်တဲ့ parent of parent of x
+      ဆီ ကျော်ချိတ်လိုက်ရုံနဲ့ stack overflow မဖြစ်ဘဲ တူညီတဲ့ O of m alpha of n ကို ရရှိစေပါတယ်။
+      [[mark:s3-arr]] ဒုတိယ — Memory Cache Optimization ပါ။ parent နဲ့ rank array နှစ်ခု ခွဲမထားဘဲ
+      Int32Array တစ်ခုတည်းထဲမှာ root ဆိုရင် အနုတ်လက္ခဏာနဲ့ minus size ကို သိမ်းပြီး non-root ဆိုရင်
+      parent index ကို သိမ်းထားရင် node တစ်ခု ၄ byte ပဲ ကုန်ပြီး 64-byte L1 cache line တစ်ကြောင်းထဲမှာ
+      node ၁၆ ခု တစ်ပြိုင်နက် ဆံ့သွားပါတယ်။ ဒါကို Rust petgraph နဲ့ C++ Boost မှာ စံအဖြစ် သုံးပါတယ်။
+      [[mark:s3-lim]] တတိယ — ကန့်သတ်ချက်ပါ။ Path Compression ဟာ မူလ edge သမိုင်းကို ဖျက်ပစ်လို့
+      ရိုးရိုး Union-Find မှာ edge ပြန်ဖြတ်တဲ့ delete ကို တိုက်ရိုက် မလုပ်နိုင်ပါဘူး။ delete လိုအပ်ရင်
+      Rollback DSU၊ အချိန်ပြောင်းပြန် Offline Query ဒါမှမဟုတ် Sleator နဲ့ Tarjan ရဲ့
+      Link-Cut Tree ကို ပြောင်းသုံးရပါတယ်။
+    sources:
+      - {
+          title: "Robert Tarjan & Jan van Leeuwen (1984) — JACM 31(2): Worst-Case Analysis of Set Union Algorithms",
+          url: "https://dl.acm.org/doi/10.1145/62.2160",
+        }
+      - {
+          title: "Robert Sedgewick & Kevin Wayne — Algorithms (4th ed.), §1.5",
+          url: "https://algs4.cs.princeton.edu/15uf/",
+        }
+    actions:
+      - { id: show-s3, type: slide.show, at: { mark: s3-open }, slideId: s3-dsu-engineering }
+      - { id: pt-s3-halve, type: slide.point, at: { mark: s3-halve }, target: { x: 0.19, y: 0.48 } }
+      - { id: pt-s3-arr, type: slide.point, at: { mark: s3-arr }, target: { x: 0.50, y: 0.48 } }
+      - { id: pt-s3-lim, type: slide.point, at: { mark: s3-lim }, target: { x: 0.81, y: 0.48 } }
+
+  - id: recap-and-module3-bridge
+    chapter: "အနှစ်ချုပ်၊ Module 3 စုစည်းချက်နဲ့ ကိုယ်တိုင် စမ်းသပ်ရမယ့် လေ့ကျင့်ခန်း"
+    narration: >-
+      [[mark:s4-open]] သင်ခန်းစာ ၁၂ ရဲ့ အနှစ်ချုပ် ၄ ချက်ကို ပြန်စုစည်းကြည့်မယ်။
+      [[mark:s4-12]] ပထမ — CLRS Lemma 19.4 အရ Rank တူ သစ်ပင်နှစ်ပင် ပေါင်းမှ Rank တက်လို့
+      rank ဟာ အများဆုံး floor log base 2 of n ဖြစ်ပါတယ်။ ဒုတိယ — Path Compression က လမ်းပေါ်က
+      node အားလုံး Root ဆီ တိုက်ရိုက် ချိတ်ပေးလို့ ၈,၁၂၈ hops ကနေ ၁၈၉ hops အထိ ကျသွားပါတယ်။
+      [[mark:s4-34]] တတိယ — စကြဝဠာအတွင်း log star n ဟာ ၅ အောက်၊ Tarjan ရဲ့ alpha of n ဟာ
+      ၄ အောက် ဖြစ်လို့ O of m alpha of n ဟာ Constant နီးပါး ဖြစ်ပါတယ်။ စတုတ္ထ — Production မှာ
+      Path Halving နဲ့ Single Int32Array ကို တွဲသုံးကြပါတယ်။
+      [[mark:s4-try]] အခု ဒီနေရာမှာ Pause လုပ်ပြီး algorithm.js ထိပ်က WORKLOAD_N ကို ၁၂၈ ကနေ
+      ၅၁၂ ပြောင်းပြီး Run Benchmark နှိပ်ကြည့်ပါ — Naive ဟာ ၃၂,၀၀၀ ကျော်အထိ ပေါက်ကွဲသွားချိန်မှာ
+      Rank plus Path Compression ဘယ်လောက် သေးနေသေးလဲ ကိုယ်တိုင် ကြည့်လိုက်ပါ။
+      [[mark:s4-next]] ဒီနေ့နဲ့အတူ Module 3 ဖြစ်တဲ့ Amortized Analysis၊ Red-Black Trees၊ B-Trees နဲ့
+      Union-Find လေးခုလုံး ပြီးဆုံးသွားပါပြီ။ ရှေ့ဆက်မယ့် Module 4 မှာတော့ Greedy Algorithms နဲ့
+      Greedy Stays Ahead၊ Exchange Argument သက်သေပြနည်းတွေကို ဆက်လက် လေ့လာကြမယ် ခင်ဗျာ။
+    sources:
+      - {
+          title: "CLRS 4e Ch. 19 · Tarjan (1975, 1983, 1984) · Sedgewick & Wayne §1.5",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: show-s4, type: slide.show, at: { mark: s4-open }, slideId: s4-recap }
+      - { id: pt-s4-12, type: slide.point, at: { mark: s4-12 }, target: { x: 0.27, y: 0.40 } }
+      - { id: pt-s4-34, type: slide.point, at: { mark: s4-34 }, target: { x: 0.27, y: 0.68 } }
+      - { id: close-s4, type: slide.close, at: { mark: s4-try } }
+      - id: sel-try
+        type: editor.select
+        at: { mark: s4-try }
+        target:
+          file: algorithm.js
+          text: "export const WORKLOAD_N = 128;"
+          occurrence: 1
+      - id: expect-file-pc
+        type: expect.file
+        at: { afterAction: sel-try }
+        path: algorithm.js
+        contains: "parent[x] = find(parent[x]);"
+
+checks:
+  - { type: timing.p95Ms, max: 300 }
