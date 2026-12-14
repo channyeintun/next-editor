@@ -1,0 +1,1389 @@
+# Algorithm Analysis & Design (Burmese) — Lesson 02:
+# Asymptotic Analysis — Logarithms from Scratch, O / Ω / Θ Witness Proofs & Bentley's O(n³) -> O(n) Revolution
+#
+# Primary Book Sources:
+#   - Donald E. Knuth, "Big Omicron and Big Omega and Big Theta" (ACM SIGACT News, 1976)
+#     & The Art of Computer Programming, Vol. 1, §1.2.11 (Asymptotic Representations)
+#   - Cormen, Leiserson, Rivest & Stein (CLRS), Introduction to Algorithms, 4th ed.,
+#     Ch. 1.2 & Ch. 3.1–3.3 (Characterizing Running Times)
+#   - Graham, Knuth & Patashnik (GKP), Concrete Mathematics, 2nd ed., Ch. 9 (Asymptotics)
+#   - Jon Kleinberg & Éva Tardos (KT), Algorithm Design, Ch. 2.1–2.2 (Tractability & Growth)
+#   - Jon Bentley, Programming Pearls, 2nd ed., Column 8 (Algorithm Design Techniques)
+#   - Steven S. Skiena, The Algorithm Design Manual, 3rd ed., Ch. 2
+#
+# Validate with:
+#   bun scripts/studio-director.ts src/studio/scripts/algo-02-asymptotic-analysis.yaml
+#   bun scripts/studio-compile-check.ts src/studio/scripts/algo-02-asymptotic-analysis.yaml
+#   bun scripts/studio-verify-lesson.ts src/studio/scripts/algo-02-asymptotic-analysis.yaml
+schemaVersion: 1
+
+lesson:
+  slug: algo-02-asymptotic-analysis
+  title: "Algorithm Design 02: Asymptotic Analysis — Logarithm အခြေခံ၊ O, Ω, Θ နဲ့ Bentley တော်လှန်ရေး"
+  locale: my-MM
+  workspace:
+    lessonType: javascript
+    name: Algorithm Design 02 — Asymptotic Analysis
+    entryFilePath: algorithm.js
+    files:
+      package.json: |
+        {
+          "name": "algo-02-asymptotic-analysis",
+          "private": true,
+          "version": "1.0.0",
+          "type": "module",
+          "scripts": {
+            "dev": "vite --host 0.0.0.0 --port 5173 --strictPort"
+          },
+          "devDependencies": {
+            "vite": "5.4.21"
+          }
+        }
+      index.html: |
+        <!doctype html>
+        <html lang="my">
+          <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>Lesson 02: Asymptotic Analysis & Bentley Race Lab</title>
+            <link rel="stylesheet" href="/style.css" />
+          </head>
+          <body>
+            <main class="lab">
+              <header class="lab-head">
+                <p class="eyebrow">Knuth 1976 · CLRS Ch. 3 · Bentley Col. 8</p>
+                <h1 data-testid="lab-title">Asymptotic Sandwich &amp; Bentley Race Lab</h1>
+              </header>
+
+              <section class="card" data-testid="sandwich-panel">
+                <div class="card-head">
+                  <h2>1. Θ(n²) Witness Sandwich: f(n) = 3n² + 10n + 20</h2>
+                  <span class="badge" data-testid="sandwich-status">HOLDS</span>
+                </div>
+                <p class="sub">Witnesses: c₁ = 3, c₂ = 5, threshold n₀ = 10</p>
+                <div class="btn-row">
+                  <button type="button" class="pill" data-testid="n-2-btn">n = 2</button>
+                  <button type="button" class="pill active" data-testid="n-10-btn">n = 10 (n₀)</button>
+                  <button type="button" class="pill" data-testid="n-500-btn">n = 500</button>
+                </div>
+                <div class="tri-grid">
+                  <div class="box"><small>Lower 3n²</small><strong data-testid="val-lower">300</strong></div>
+                  <div class="box mid"><small>f(n)</small><strong data-testid="val-fn">420</strong></div>
+                  <div class="box"><small>Upper 5n²</small><strong data-testid="val-upper">500</strong></div>
+                </div>
+                <div class="crossover-bar" data-testid="crossover-panel">
+                  <div class="co-row">
+                    <span>100·n·log₂(n) vs 2n² at n = <b data-testid="co-n">10</b></span>
+                    <strong data-testid="co-winner">2n² WINS</strong>
+                  </div>
+                  <div class="bars-pair">
+                    <div class="bar-line"><label>100n log₂n</label><div class="track"><div class="fill cyan" data-testid="bar-nlogn"></div></div><span data-testid="num-nlogn">3,322</span></div>
+                    <div class="bar-line"><label>2n²</label><div class="track"><div class="fill red" data-testid="bar-n2"></div></div><span data-testid="num-n2">200</span></div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="card" data-testid="bentley-panel">
+                <div class="card-head">
+                  <h2>2. Bentley Col. 8: Max Subarray Race (n = <span data-testid="bentley-n">40</span>)</h2>
+                  <button type="button" class="btn primary" data-testid="run-bentley-btn">Run 3-Way Race</button>
+                </div>
+                <table class="race-table">
+                  <thead>
+                    <tr><th>Algorithm</th><th>Class</th><th>Max Sum</th><th>Ops</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>1. Brute Force</td>
+                      <td class="mono red-t">O(n³)</td>
+                      <td data-testid="sum-cubic">—</td>
+                      <td class="mono" data-testid="ops-cubic">—</td>
+                    </tr>
+                    <tr>
+                      <td>2. Prefix / Running</td>
+                      <td class="mono amber-t">O(n²)</td>
+                      <td data-testid="sum-quad">—</td>
+                      <td class="mono" data-testid="ops-quad">—</td>
+                    </tr>
+                    <tr>
+                      <td>3. Kadane Scan</td>
+                      <td class="mono green-t">O(n)</td>
+                      <td data-testid="sum-kadane">—</td>
+                      <td class="mono" data-testid="ops-kadane">—</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <p class="race-note" data-testid="race-note">Press Run 3-Way Race to measure exact operation counts.</p>
+              </section>
+            </main>
+            <script type="module" src="/main.js"></script>
+          </body>
+        </html>
+      style.css: |
+        * { box-sizing: border-box; }
+        body {
+          margin: 0;
+          background: #0b1120;
+          color: #e2e8f0;
+          font-family: "Noto Sans Myanmar", system-ui, -apple-system, sans-serif;
+          line-height: 1.4;
+        }
+        .lab {
+          max-width: 520px;
+          margin: 0 auto;
+          padding: 12px 14px 16px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+        .eyebrow {
+          margin: 0 0 2px;
+          font-size: 11px;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+          color: #38bdf8;
+          font-weight: 700;
+        }
+        h1 { margin: 0; font-size: 17px; color: #f8fafc; }
+        .card {
+          background: #131c31;
+          border: 1px solid #1e293b;
+          border-radius: 12px;
+          padding: 10px 12px;
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+        }
+        .card-head {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 8px;
+        }
+        .card-head h2 { margin: 0; font-size: 13px; color: #f8fafc; }
+        .sub { margin: 0; font-size: 11px; color: #94a3b8; }
+        .badge {
+          font-size: 11px;
+          font-weight: 800;
+          padding: 2px 8px;
+          border-radius: 999px;
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+        .badge.pass { background: #14532d; color: #86efac; }
+        .badge.fail { background: #7f1d1d; color: #fca5a5; }
+        .btn-row { display: flex; gap: 6px; }
+        .pill, .btn {
+          border: 1px solid #334155;
+          border-radius: 8px;
+          padding: 5px 10px;
+          font-size: 12px;
+          font-weight: 600;
+          cursor: pointer;
+          color: #e2e8f0;
+          background: #0f172a;
+        }
+        .pill.active { border-color: #38bdf8; background: #0c2b4a; color: #7dd3fc; }
+        .btn.primary { background: #1d4ed8; border-color: #3b82f6; color: #fff; }
+        .tri-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 6px;
+        }
+        .box {
+          background: #0f172a;
+          border: 1px solid #1e293b;
+          border-radius: 8px;
+          padding: 6px;
+          text-align: center;
+        }
+        .box.mid { border-color: #38bdf8; }
+        .box small { display: block; font-size: 10px; color: #94a3b8; }
+        .box strong { font-size: 15px; font-family: ui-monospace, monospace; color: #f8fafc; }
+        .crossover-bar {
+          background: #0f172a;
+          border-radius: 8px;
+          padding: 8px;
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+        }
+        .co-row {
+          display: flex;
+          justify-content: space-between;
+          font-size: 11px;
+          color: #cbd5e1;
+        }
+        .co-row strong { color: #fbbf24; }
+        .bars-pair { display: flex; flex-direction: column; gap: 5px; }
+        .bar-line {
+          display: grid;
+          grid-template-columns: 74px 1fr 64px;
+          align-items: center;
+          gap: 6px;
+          font-size: 11px;
+        }
+        .track { height: 10px; background: #1e293b; border-radius: 6px; overflow: hidden; }
+        .fill { height: 100%; border-radius: 6px; transition: width 0.25s ease; }
+        .fill.cyan { background: #38bdf8; }
+        .fill.red { background: #f87171; }
+        .race-table {
+          width: 100%;
+          border-collapse: collapse;
+          font-size: 12px;
+        }
+        .race-table th, .race-table td {
+          text-align: left;
+          padding: 5px 6px;
+          border-bottom: 1px solid #1e293b;
+        }
+        .race-table th { color: #94a3b8; font-size: 11px; }
+        .mono { font-family: ui-monospace, monospace; font-weight: 700; }
+        .red-t { color: #f87171; }
+        .amber-t { color: #fbbf24; }
+        .green-t { color: #4ade80; }
+        .race-note { margin: 0; font-size: 11px; color: #94a3b8; }
+      algorithm.js: |
+        // CLRS 4th ed., Ch. 3 & Jon Bentley, Programming Pearls, Column 8
+        // Deterministic benchmark dataset for Maximum Subarray (size n = 40)
+
+        export const BENTLEY_N = 40;
+
+        export function makeSeries(n) {
+          const arr = [];
+          for (let i = 0; i < n; i += 1) {
+            arr.push(((i * 37 + 13) % 41) - 20);
+          }
+          return arr;
+        }
+
+        // Formal witness evaluator for f(n) = 3n^2 + 10n + 20 in Theta(n^2)
+        export function checkThetaSandwich(n, c1 = 3, c2 = 5) {
+          const lower = c1 * n * n;
+          const fn = 3 * n * n + 10 * n + 20;
+          const upper = c2 * n * n;
+          return { lower, fn, upper, holds: lower <= fn && fn <= upper };
+        }
+
+        // Bentley Algorithm 1: O(n^3) — inspects every (i, j) range and re-sums k = i..j
+        export function maxSubarrayCubic(arr) {
+          let best = 0;
+          let ops = 0;
+          for (let i = 0; i < arr.length; i += 1) {
+            for (let j = i; j < arr.length; j += 1) {
+              let sum = 0;
+              for (let k = i; k <= j; k += 1) {
+                sum += arr[k];
+                ops += 1;
+              }
+              if (sum > best) best = sum;
+            }
+          }
+          return { best, ops };
+        }
+
+        // Bentley Algorithm 2: O(n^2) — reuses running sum instead of inner k loop
+        export function maxSubarrayQuadratic(arr) {
+          let best = 0;
+          let ops = 0;
+          for (let i = 0; i < arr.length; i += 1) {
+            let sum = 0;
+            for (let j = i; j < arr.length; j += 1) {
+              sum += arr[j];
+              ops += 1;
+              if (sum > best) best = sum;
+            }
+          }
+          return { best, ops };
+        }
+
+        // Bentley Algorithm 4 (Kadane): O(n) — single scan maintaining best ending at i
+        export function maxSubarrayKadane(arr) {
+          return { best: "PENDING", ops: 0 };
+        }
+      main.js: |
+        import {
+          BENTLEY_N,
+          checkThetaSandwich,
+          makeSeries,
+          maxSubarrayCubic,
+          maxSubarrayKadane,
+          maxSubarrayQuadratic,
+        } from "./algorithm.js";
+
+        const statusEl = document.querySelector('[data-testid="sandwich-status"]');
+        const lowerEl = document.querySelector('[data-testid="val-lower"]');
+        const fnEl = document.querySelector('[data-testid="val-fn"]');
+        const upperEl = document.querySelector('[data-testid="val-upper"]');
+        const coNEl = document.querySelector('[data-testid="co-n"]');
+        const coWinnerEl = document.querySelector('[data-testid="co-winner"]');
+        const barNlognEl = document.querySelector('[data-testid="bar-nlogn"]');
+        const barN2El = document.querySelector('[data-testid="bar-n2"]');
+        const numNlognEl = document.querySelector('[data-testid="num-nlogn"]');
+        const numN2El = document.querySelector('[data-testid="num-n2"]');
+
+        const bentleyNEl = document.querySelector('[data-testid="bentley-n"]');
+        const sumCubicEl = document.querySelector('[data-testid="sum-cubic"]');
+        const opsCubicEl = document.querySelector('[data-testid="ops-cubic"]');
+        const sumQuadEl = document.querySelector('[data-testid="sum-quad"]');
+        const opsQuadEl = document.querySelector('[data-testid="ops-quad"]');
+        const sumKadaneEl = document.querySelector('[data-testid="sum-kadane"]');
+        const opsKadaneEl = document.querySelector('[data-testid="ops-kadane"]');
+        const raceNoteEl = document.querySelector('[data-testid="race-note"]');
+
+        const nButtons = {
+          2: document.querySelector('[data-testid="n-2-btn"]'),
+          10: document.querySelector('[data-testid="n-10-btn"]'),
+          500: document.querySelector('[data-testid="n-500-btn"]'),
+        };
+
+        let currentN = 10;
+
+        function renderSandwich(n) {
+          currentN = n;
+          const res = checkThetaSandwich(n, 3, 5);
+          lowerEl.textContent = res.lower.toLocaleString("en-US");
+          fnEl.textContent = res.fn.toLocaleString("en-US");
+          upperEl.textContent = res.upper.toLocaleString("en-US");
+          statusEl.textContent = res.holds ? "SANDWICH HOLDS" : "OUTSIDE (n < n0)";
+          statusEl.className = `badge ${res.holds ? "pass" : "fail"}`;
+
+          const nlogn = Math.round(100 * n * Math.log2(n));
+          const n2 = 2 * n * n;
+          const maxV = Math.max(nlogn, n2, 1);
+          coNEl.textContent = String(n);
+          numNlognEl.textContent = nlogn.toLocaleString("en-US");
+          numN2El.textContent = n2.toLocaleString("en-US");
+          barNlognEl.style.width = `${Math.max(4, Math.round((nlogn / maxV) * 100))}%`;
+          barN2El.style.width = `${Math.max(4, Math.round((n2 / maxV) * 100))}%`;
+          coWinnerEl.textContent = nlogn < n2 ? "100n log n WINS" : "2n² WINS";
+
+          Object.entries(nButtons).forEach(([k, btn]) => {
+            btn.classList.toggle("active", Number(k) === currentN);
+          });
+        }
+
+        function runRace() {
+          const arr = makeSeries(BENTLEY_N);
+          bentleyNEl.textContent = String(BENTLEY_N);
+          const r3 = maxSubarrayCubic(arr);
+          const r2 = maxSubarrayQuadratic(arr);
+          const r1 = maxSubarrayKadane(arr);
+
+          sumCubicEl.textContent = String(r3.best);
+          opsCubicEl.textContent = r3.ops.toLocaleString("en-US");
+          sumQuadEl.textContent = String(r2.best);
+          opsQuadEl.textContent = r2.ops.toLocaleString("en-US");
+          sumKadaneEl.textContent = String(r1.best);
+          opsKadaneEl.textContent = r1.ops === 0 ? "PENDING" : r1.ops.toLocaleString("en-US");
+
+          if (r1.ops > 0) {
+            const ratio = Math.round(r3.ops / r1.ops);
+            raceNoteEl.textContent = `Kadane O(n) matched max sum ${r1.best} using ${ratio}x fewer ops than O(n³)!`;
+          } else {
+            raceNoteEl.textContent = `O(n²) cut ops from ${r3.ops.toLocaleString("en-US")} to ${r2.ops}. Now implement Kadane O(n)!`;
+          }
+        }
+
+        nButtons[2].addEventListener("click", () => renderSandwich(2));
+        nButtons[10].addEventListener("click", () => renderSandwich(10));
+        nButtons[500].addEventListener("click", () => renderSandwich(500));
+        document.querySelector('[data-testid="run-bentley-btn"]').addEventListener("click", runRace);
+
+        bentleyNEl.textContent = String(BENTLEY_N);
+        renderSandwich(10);
+      study-notes.md: |
+        # Lesson 02: Asymptotic Analysis — Logarithm အခြေခံ၊ O, Ω, Θ နဲ့ Bentley တော်လှန်ရေး
+
+        ## ကိုးကားစာအုပ်များ (Canonical Books)
+        1. **Donald E. Knuth** — "Big Omicron and Big Omega and Big Theta" (*ACM SIGACT News*, 1976) & *TAOCP* Vol. 1, §1.2.11
+        2. **CLRS (4th ed.)** — *Introduction to Algorithms*, Ch. 1.2 & Ch. 3.1–3.3
+        3. **Graham, Knuth & Patashnik (GKP)** — *Concrete Mathematics*, 2nd ed., Ch. 9
+        4. **Jon Kleinberg & Éva Tardos (KT)** — *Algorithm Design*, Ch. 2.1–2.2
+        5. **Jon Bentley** — *Programming Pearls*, 2nd ed., Column 8 (Algorithm Design Techniques)
+
+        ## ၁။ Logarithm အခြေခံ (From Scratch)
+        - `log₂(n)` = `n` ကို `1` ရောက်တဲ့အထိ ဘယ်နှစ်ကြိမ် တစ်ဝက်ခွဲ (÷ 2) ရမလဲဆိုတဲ့ အကြိမ်ရေ။
+        - `log₂(1,000,000,000) ≈ 30` — သန်း ၁,၀၀၀ ကို အဆင့် ၃၀ တည်းနဲ့ ၁ အထိ လျှော့ချနိုင်။
+        - Base ပြောင်းလဲခြင်း: `log_a(n) = log_b(n) / log_b(a)` → Constant factor သာ ကွာသဖြင့် `Θ(log n)` မှာ base ဖယ်ထားနိုင်။
+
+        ## ၂။ Knuth ရဲ့ Formal Definitions (CLRS Ch. 3.1)
+        - `f(n) = O(g(n))` ⇔ `∃ c > 0, n₀ > 0` such that `0 ≤ f(n) ≤ c·g(n)` for all `n ≥ n₀` (Upper bound `≤`)
+        - `f(n) = Ω(g(n))` ⇔ `∃ c > 0, n₀ > 0` such that `0 ≤ c·g(n) ≤ f(n)` for all `n ≥ n₀` (Lower bound `≥`)
+        - `f(n) = Θ(g(n))` ⇔ `f(n) = O(g(n))` AND `f(n) = Ω(g(n))` (Tight sandwich `=`)
+
+        ## ၃။ ကိုယ်တိုင် စမ်းသပ်ရန် (Pause & Try)
+        - `algorithm.js` ထဲက `BENTLEY_N = 40` ကို `120` ပြောင်းပြီး **Run 3-Way Race** နှိပ်ကြည့်ပါ။
+        - `O(n³)` က `295,240` ops အထိ ပေါက်ကွဲသွားချိန်မှာ `Kadane O(n)` က `120` ops သာ ရှိနေတာကို ကြည့်ပါ။
+
+  slides:
+    - id: s1-supercomputer-race
+      contentType: html
+      name: "CLRS Ch. 1.2 — Supercomputer vs ပိုကောင်းတဲ့ Algorithm"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 21px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .big{font:800 54px ui-monospace,monospace}
+            .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
+            .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
+            @keyframes growSlow{from{width:0}to{width:560px}}
+            @keyframes growFast{from{width:0}to{width:34px}}
+            .b-slow{animation:growSlow 1.5s .2s ease-out both}
+            .b-fast{animation:growFast 1.2s .4s ease-out both}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="90" y="78" class="tag" fill="#38bdf8">MODULE 1 · LESSON 02 · CLRS CH. 1.2 &amp; BENTLEY COLUMN 8</text>
+          <text x="90" y="138" class="title">အဆ ၁,၀၀၀ ပိုမြန်တဲ့ Supercomputer ကို စက်အနှေးကြီးက ဘာလို့ အနိုင်ရသွားတာလဲ?</text>
+
+          <rect x="90" y="200" width="680" height="570" rx="24" fill="#241218" stroke="#f87171" stroke-width="2.5"/>
+          <text x="130" y="255" class="tag" fill="#f87171">COMPUTER A · SUPERCOMPUTER (10¹⁰ OPS/SEC)</text>
+          <text x="130" y="310" class="h2" fill="#fca5a5">Insertion Sort: 2n² instructions</text>
+          <text x="130" y="365" class="body">• C++ hand-tuned assembly · 10 Billion ops/sec</text>
+          <text x="130" y="405" class="body">• Input size n = 10,000,000 (၁၀ သန်း)</text>
+          <text x="130" y="455" class="body" fill="#fca5a5">• Total steps = 2 × (10⁷)² = 2 × 10¹⁴ instructions</text>
+          <rect x="130" y="505" width="580" height="36" rx="10" fill="#1e293b"/>
+          <rect x="130" y="505" width="560" height="36" rx="10" fill="#ef4444" class="b-slow"/>
+          <text x="130" y="618" class="big" fill="#f87171">5.5 HOURS</text>
+          <text x="130" y="670" class="body">n = 10⁸ ဖြစ်သွားရင် ၂၃ ရက်ကျော် ကြာသွားမယ်!</text>
+          <text x="130" y="725" class="body" fill="#fca5a5">Hardware ဘယ်လောက်ကောင်းကောင်း n² တံတိုင်းကို မကျော်နိုင်</text>
+
+          <rect x="830" y="200" width="680" height="570" rx="24" fill="#0d2620" stroke="#4ade80" stroke-width="3"/>
+          <text x="870" y="255" class="tag" fill="#4ade80">COMPUTER B · 1,000× SLOWER (10⁷ OPS/SEC)</text>
+          <text x="870" y="310" class="h2" fill="#86efac">Merge Sort: 50·n·log₂(n) instructions</text>
+          <text x="870" y="365" class="body">• Slow interpreter · 10 Million ops/sec (1,000× slower!)</text>
+          <text x="870" y="405" class="body">• တူညီတဲ့ Input size n = 10,000,000 (၁၀ သန်း)</text>
+          <text x="870" y="455" class="body" fill="#86efac">• Total steps ≈ 50 × 10⁷ × 23.25 ≈ 1.16 × 10¹⁰</text>
+          <rect x="870" y="505" width="580" height="36" rx="10" fill="#1e293b"/>
+          <rect x="870" y="505" width="34" height="36" rx="10" fill="#22c55e" class="b-fast"/>
+          <text x="870" y="618" class="big" fill="#4ade80">19 MIN</text>
+          <text x="870" y="670" class="body">အဆ ၁,၀၀၀ နှေးတဲ့ စက်က ၁၇ ဆ ပိုမြန်ပြီး အနိုင်ရ!</text>
+          <text x="870" y="725" class="body" fill="#86efac">“Algorithms are a technology, just like fast hardware.” — CLRS</text>
+
+          <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
+          <text x="116" y="844" class="cite">Books: CLRS 4th ed., Ch. 1.2 (Algorithms as a Technology) · Jon Bentley, Programming Pearls 2e Col. 8</text>
+        </svg>
+
+    - id: s2-log-from-scratch
+      contentType: html
+      name: "သင်္ချာအခြေခံ — Logarithm ဆိုတာ တစ်ဝက်ခွဲရတဲ့ အကြိမ်ရေ"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 21px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .math{font:800 30px ui-monospace,monospace;fill:#fde047}
+            .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
+            .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
+            @keyframes stepIn{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:translateX(0)}}
+            .st1{animation:stepIn .5s .05s ease-out both}.st2{animation:stepIn .5s .2s ease-out both}
+            .st3{animation:stepIn .5s .35s ease-out both}.st4{animation:stepIn .5s .5s ease-out both}
+            .st5{animation:stepIn .5s .65s ease-out both}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="90" y="78" class="tag" fill="#fbbf24">MATH FROM SCRATCH · CLRS CH. 3.3 &amp; CONCRETE MATHEMATICS CH. 9</text>
+          <text x="90" y="138" class="title">Logarithm (log₂ n) ဆိုတာ ကြောက်စရာ မဟုတ် — “ဘယ်နှစ်ခါ တစ်ဝက်ခွဲရလဲ”</text>
+
+          <rect x="90" y="195" width="740" height="580" rx="24" fill="#111d35" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="130" y="248" class="tag" fill="#38bdf8">1. VISUAL HALVING: log₂(16) = 4</text>
+          <g class="st1">
+            <rect x="130" y="280" width="640" height="54" rx="10" fill="#1d4ed8"/>
+            <text x="450" y="315" text-anchor="middle" class="h2">16 elements (Start)</text>
+          </g>
+          <g class="st2">
+            <rect x="130" y="352" width="320" height="54" rx="10" fill="#0284c7"/>
+            <text x="290" y="387" text-anchor="middle" class="h2">8</text>
+            <text x="475" y="387" class="body" fill="#7dd3fc">← Cut 1 (÷ 2)</text>
+          </g>
+          <g class="st3">
+            <rect x="130" y="424" width="160" height="54" rx="10" fill="#0d9488"/>
+            <text x="210" y="459" text-anchor="middle" class="h2">4</text>
+            <text x="315" y="459" class="body" fill="#5eead4">← Cut 2 (÷ 2)</text>
+          </g>
+          <g class="st4">
+            <rect x="130" y="496" width="80" height="54" rx="10" fill="#16a34a"/>
+            <text x="170" y="531" text-anchor="middle" class="h2">2</text>
+            <text x="235" y="531" class="body" fill="#86efac">← Cut 3 (÷ 2)</text>
+          </g>
+          <g class="st5">
+            <rect x="130" y="568" width="44" height="54" rx="10" fill="#f59e0b"/>
+            <text x="152" y="603" text-anchor="middle" class="h2" fill="#090f1d">1</text>
+            <text x="198" y="603" class="body" fill="#fde047">← Cut 4 (÷ 2) · DONE! 2⁴ = 16 ⇔ log₂(16) = 4</text>
+          </g>
+          <rect x="130" y="648" width="660" height="98" rx="14" fill="#0d1729" stroke="#4ade80" stroke-width="2"/>
+          <text x="160" y="692" class="h2" fill="#4ade80">n = 1,000,000,000 (၁ ဘီလီယံ) ဆိုရင်တောင်…</text>
+          <text x="160" y="730" class="body">2³⁰ ≈ 1.07 × 10⁹ → အဆင့် ၃၀ တည်းနဲ့ ၁ ခုတည်း ရောက်သွား!</text>
+
+          <rect x="870" y="195" width="640" height="580" rx="24" fill="#111d35" stroke="#a78bfa" stroke-width="2.5"/>
+          <text x="910" y="248" class="tag" fill="#c4b5fd">2. WHY WE DROP THE BASE IN Θ(log n)</text>
+          <text x="910" y="305" class="body">Change-of-Base သင်္ချာသက်သေပြချက်:</text>
+          <rect x="910" y="335" width="560" height="195" rx="16" fill="#0d1729" stroke="#a78bfa" stroke-width="2"/>
+          <text x="940" y="388" class="math" style="font-size:24px" fill="#cbd5e1">Let x = log_a(n)  ⇒  a^x = n</text>
+          <text x="940" y="438" class="math" style="font-size:24px" fill="#7dd3fc">Take log_b:  x · log_b(a) = log_b(n)</text>
+          <text x="940" y="496" class="math" style="font-size:27px" fill="#fde047">log_a(n) = (1 / log_b(a)) · log_b(n)</text>
+
+          <text x="910" y="585" class="h2" fill="#4ade80">Constant Factor တစ်ခုပဲ ကွာတယ်!</text>
+          <text x="910" y="635" class="body">• log₂(n) = 3.322 × log₁₀(n)</text>
+          <text x="910" y="677" class="body">• log₂(n) = 1.443 × ln(n)</text>
+          <text x="910" y="725" class="body" fill="#fde047">→ ဒါကြောင့် Θ(log₂ n) = Θ(ln n) = Θ(log₁₀ n) = Θ(log n)</text>
+
+          <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
+          <text x="116" y="844" class="cite">Books: CLRS 4th ed., Ch. 3.3 (Logarithms) · Graham, Knuth &amp; Patashnik, Concrete Mathematics Ch. 9</text>
+        </svg>
+
+    - id: s3-o-omega-theta
+      contentType: html
+      name: "Knuth 1976 & CLRS Ch. 3.1 — O, Ω, Θ တရားဝင် သင်္ချာအဓိပ္ပာယ်"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 26px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 19px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .math{font:700 21px ui-monospace,monospace;fill:#fde047}
+            .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
+            .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
+            @keyframes drawPath{from{stroke-dashoffset:520}to{stroke-dashoffset:0}}
+            .curve{stroke-dasharray:520;animation:drawPath 1.8s ease-out both}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="90" y="78" class="tag" fill="#38bdf8">DONALD KNUTH (1976) · CLRS 4TH ED. CHAPTER 3.1 (FIGURE 3.1)</text>
+          <text x="90" y="138" class="title">Big-O (≤)၊ Big-Omega (≥) နဲ့ Big-Theta (=) — တရားဝင် Witness သင်္ချာ</text>
+
+          <!-- Card 1: Big-O -->
+          <rect x="90" y="190" width="450" height="430" rx="22" fill="#111d35" stroke="#f87171" stroke-width="2.5"/>
+          <text x="122" y="240" class="tag" fill="#f87171">BIG-O · UPPER BOUND (≤)</text>
+          <svg x="122" y="255" width="386" height="175" viewBox="0 0 386 175">
+            <line x1="25" y1="155" x2="365" y2="155" stroke="#475569" stroke-width="2"/>
+            <line x1="25" y1="15" x2="25" y2="155" stroke="#475569" stroke-width="2"/>
+            <line x1="145" y1="20" x2="145" y2="155" stroke="#fbbf24" stroke-width="2" stroke-dasharray="6 5"/>
+            <text x="145" y="172" text-anchor="middle" fill="#fbbf24" font-size="16" font-weight="700">n₀</text>
+            <path d="M25,135 Q160,110 355,28" fill="none" stroke="#f87171" stroke-width="4" class="curve"/>
+            <path d="M25,95 Q110,120 145,105 T355,68" fill="none" stroke="#38bdf8" stroke-width="4" class="curve"/>
+            <text x="278" y="34" fill="#f87171" font-size="16" font-weight="700">c·g(n)</text>
+            <text x="305" y="88" fill="#38bdf8" font-size="16" font-weight="700">f(n)</text>
+          </svg>
+          <text x="122" y="472" class="math">∃ c &gt; 0, n₀ &gt; 0 : ∀ n ≥ n₀</text>
+          <text x="122" y="508" class="math" fill="#fca5a5">0 ≤ f(n) ≤ c · g(n)</text>
+          <text x="122" y="555" class="body">n₀ နောက်ပိုင်းမှာ f(n) က c·g(n)</text>
+          <text x="122" y="586" class="body">အပေါ်မျက်နှာကြက်ကို ဘယ်တော့မှ မကျော်</text>
+
+          <!-- Card 2: Big-Omega -->
+          <rect x="575" y="190" width="450" height="430" rx="22" fill="#111d35" stroke="#a78bfa" stroke-width="2.5"/>
+          <text x="607" y="240" class="tag" fill="#c4b5fd">BIG-OMEGA (Ω) · LOWER BOUND (≥)</text>
+          <svg x="607" y="255" width="386" height="175" viewBox="0 0 386 175">
+            <line x1="25" y1="155" x2="365" y2="155" stroke="#475569" stroke-width="2"/>
+            <line x1="25" y1="15" x2="25" y2="155" stroke="#475569" stroke-width="2"/>
+            <line x1="145" y1="20" x2="145" y2="155" stroke="#fbbf24" stroke-width="2" stroke-dasharray="6 5"/>
+            <text x="145" y="172" text-anchor="middle" fill="#fbbf24" font-size="16" font-weight="700">n₀</text>
+            <path d="M25,120 Q110,95 145,100 T355,34" fill="none" stroke="#38bdf8" stroke-width="4" class="curve"/>
+            <path d="M25,140 Q180,122 355,82" fill="none" stroke="#a78bfa" stroke-width="4" class="curve"/>
+            <text x="298" y="34" fill="#38bdf8" font-size="16" font-weight="700">f(n)</text>
+            <text x="272" y="102" fill="#c4b5fd" font-size="16" font-weight="700">c·g(n)</text>
+          </svg>
+          <text x="607" y="472" class="math">∃ c &gt; 0, n₀ &gt; 0 : ∀ n ≥ n₀</text>
+          <text x="607" y="508" class="math" fill="#c4b5fd">0 ≤ c · g(n) ≤ f(n)</text>
+          <text x="607" y="555" class="body">n₀ နောက်ပိုင်းမှာ f(n) က c·g(n)</text>
+          <text x="607" y="586" class="body">အောက်ကြမ်းပြင်အောက် မဆင်း</text>
+
+          <!-- Card 3: Big-Theta -->
+          <rect x="1060" y="190" width="450" height="430" rx="22" fill="#111d35" stroke="#4ade80" stroke-width="3"/>
+          <text x="1092" y="240" class="tag" fill="#4ade80">BIG-THETA (Θ) · TIGHT SANDWICH (=)</text>
+          <svg x="1092" y="255" width="386" height="175" viewBox="0 0 386 175">
+            <line x1="25" y1="155" x2="365" y2="155" stroke="#475569" stroke-width="2"/>
+            <line x1="25" y1="15" x2="25" y2="155" stroke="#475569" stroke-width="2"/>
+            <line x1="145" y1="20" x2="145" y2="155" stroke="#fbbf24" stroke-width="2" stroke-dasharray="6 5"/>
+            <text x="145" y="172" text-anchor="middle" fill="#fbbf24" font-size="16" font-weight="700">n₀</text>
+            <path d="M25,135 Q160,104 355,22" fill="none" stroke="#4ade80" stroke-width="3.5" class="curve"/>
+            <path d="M25,105 Q110,122 145,105 T355,58" fill="none" stroke="#38bdf8" stroke-width="4" class="curve"/>
+            <path d="M25,145 Q170,130 355,95" fill="none" stroke="#4ade80" stroke-width="3.5" class="curve"/>
+            <text x="275" y="24" fill="#86efac" font-size="15" font-weight="700">c₂·g(n)</text>
+            <text x="308" y="64" fill="#38bdf8" font-size="15" font-weight="700">f(n)</text>
+            <text x="275" y="114" fill="#86efac" font-size="15" font-weight="700">c₁·g(n)</text>
+          </svg>
+          <text x="1092" y="472" class="math">∃ c₁, c₂, n₀ &gt; 0 : ∀ n ≥ n₀</text>
+          <text x="1092" y="508" class="math" fill="#86efac">c₁·g(n) ≤ f(n) ≤ c₂·g(n)</text>
+          <text x="1092" y="555" class="body">အပေါ်နဲ့ အောက် နှစ်ဖက်ညှပ်ပြီး</text>
+          <text x="1092" y="586" class="body">တိကျတဲ့ တိုးနှုန်း (O ∩ Ω) ကို ပြ</text>
+
+          <rect x="90" y="645" width="1420" height="135" rx="20" fill="#261717" stroke="#f59e0b" stroke-width="2.5"/>
+          <text x="130" y="692" class="h2" fill="#fde047">အများဆုံး မှားတတ်တဲ့ အယူအဆ (CLRS Ch. 3.1 Warning):</text>
+          <text x="130" y="738" class="body">Big-O ဟာ “Worst-Case” မဟုတ်ပါ!  Best Case ကိုလည်း O, Ω, Θ နဲ့ ပြောနိုင်သလို Worst Case ကိုလည်း O, Ω, Θ နဲ့ ပြောနိုင်တယ်။</text>
+          <text x="130" y="766" class="body" fill="#94a3b8">ဥပမာ: Insertion Sort ရဲ့ Worst Case က Θ(n²) ဖြစ်ပြီး Best Case က Θ(n) ဖြစ်တယ် — Input တိုင်းက O(n²) ထဲ ဝင်တယ်။</text>
+
+          <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
+          <text x="116" y="844" class="cite">Books: Donald E. Knuth, "Big Omicron and Big Omega and Big Theta" (1976) · CLRS 4th ed., Ch. 3.1–3.2</text>
+        </svg>
+
+    - id: s4-growth-hierarchy
+      contentType: html
+      name: "Kleinberg & Tardos Ch. 2 — Growth Hierarchy နဲ့ Exponential တံတိုင်း"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 26px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .mono{font:700 22px ui-monospace,monospace}
+            .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
+            .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="90" y="78" class="tag" fill="#a78bfa">KLEINBERG &amp; TARDOS CH. 2.1–2.2 · POLYNOMIAL VS. EXPONENTIAL WALL</text>
+          <text x="90" y="138" class="title">Growth Rate အဆင့်ဆင့် — ဘာလို့ 2ⁿ နဲ့ n! ကို “Intractable” လို့ ခေါ်တာလဲ</text>
+
+          <rect x="90" y="195" width="1420" height="580" rx="24" fill="#111d35" stroke="#334155" stroke-width="2"/>
+
+          <text x="135" y="252" class="tag" fill="#94a3b8">CLASS</text>
+          <text x="360" y="252" class="tag" fill="#94a3b8">NAME</text>
+          <text x="690" y="252" class="tag" fill="#94a3b8">OPS AT n = 100</text>
+          <text x="1030" y="252" class="tag" fill="#94a3b8">AT 10⁹ OPS / SEC</text>
+          <line x1="125" y1="270" x2="1475" y2="270" stroke="#334155" stroke-width="2"/>
+
+          <text x="135" y="320" class="mono" fill="#4ade80">O(1)</text>
+          <text x="360" y="320" class="body">Constant (Array index)</text>
+          <text x="690" y="320" class="mono" fill="#e2e8f0">1</text>
+          <text x="1030" y="320" class="body" fill="#86efac">1 nanosecond</text>
+
+          <text x="135" y="378" class="mono" fill="#4ade80">O(log n)</text>
+          <text x="360" y="378" class="body">Logarithmic (Binary Search)</text>
+          <text x="690" y="378" class="mono" fill="#e2e8f0">7</text>
+          <text x="1030" y="378" class="body" fill="#86efac">7 nanoseconds</text>
+
+          <text x="135" y="436" class="mono" fill="#38bdf8">O(n)</text>
+          <text x="360" y="436" class="body">Linear (Kadane Scan)</text>
+          <text x="690" y="436" class="mono" fill="#e2e8f0">100</text>
+          <text x="1030" y="436" class="body" fill="#7dd3fc">0.1 microsecond</text>
+
+          <text x="135" y="494" class="mono" fill="#38bdf8">O(n log n)</text>
+          <text x="360" y="494" class="body">Linearithmic (Merge Sort)</text>
+          <text x="690" y="494" class="mono" fill="#e2e8f0">664</text>
+          <text x="1030" y="494" class="body" fill="#7dd3fc">0.7 microsecond</text>
+
+          <text x="135" y="552" class="mono" fill="#fbbf24">O(n²)</text>
+          <text x="360" y="552" class="body">Quadratic (Insertion Sort)</text>
+          <text x="690" y="552" class="mono" fill="#e2e8f0">10,000</text>
+          <text x="1030" y="552" class="body" fill="#fde047">10 microseconds</text>
+
+          <text x="135" y="610" class="mono" fill="#fb923c">O(n³)</text>
+          <text x="360" y="610" class="body">Cubic (Naive Max Subarray)</text>
+          <text x="690" y="610" class="mono" fill="#e2e8f0">1,000,000</text>
+          <text x="1030" y="610" class="body" fill="#fdba74">1 millisecond</text>
+
+          <line x1="125" y1="636" x2="1475" y2="636" stroke="#ef4444" stroke-width="3" stroke-dasharray="10 6"/>
+          <text x="135" y="684" class="mono" fill="#f87171">O(2ⁿ)</text>
+          <text x="360" y="684" class="body" fill="#fca5a5">Exponential (All Subsets)</text>
+          <text x="690" y="684" class="mono" fill="#f87171">1.26 × 10³⁰</text>
+          <text x="1030" y="684" class="body" fill="#f87171">4 × 10¹³ YEARS (စကြဝဠာထက် ၃,၀၀၀ ဆ!)</text>
+
+          <text x="135" y="742" class="mono" fill="#f43f5e">O(n!)</text>
+          <text x="360" y="742" class="body" fill="#fda4af">Factorial (Brute-Force TSP)</text>
+          <text x="690" y="742" class="mono" fill="#f43f5e">9.33 × 10¹⁵⁷</text>
+          <text x="1030" y="742" class="body" fill="#fda4af">စကြဝဠာ အက်တမ်အရေအတွက်ထက် ၁၀⁷⁷ ဆ!</text>
+
+          <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
+          <text x="116" y="844" class="cite">Books: Kleinberg &amp; Tardos, Algorithm Design Ch. 2.1–2.2 · CLRS 4th ed., Ch. 3.3 (Standard Notations)</text>
+        </svg>
+
+    - id: s5-pitfalls
+      contentType: html
+      name: "Senior Engineer သတိထားရမယ့် Asymptotic ထောင်ချောက် ၃ ခု"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 21px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
+            .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="90" y="78" class="tag" fill="#f87171">SENIOR ENGINEER REALITY · CLRS CH. 3 · BENTLEY · SKIENA CH. 2</text>
+          <text x="90" y="138" class="title">Asymptotic Analysis မှာ Senior Engineer တွေ သတိထားရမယ့် ထောင်ချောက် ၃ ခု</text>
+
+          <rect x="90" y="205" width="445" height="560" rx="24" fill="#111d35" stroke="#fbbf24" stroke-width="2.5"/>
+          <text x="125" y="260" class="tag" fill="#fbbf24">TRAP 01 · CONSTANT FACTORS</text>
+          <text x="125" y="315" class="h2" fill="#fde047">Galactic Algorithms</text>
+          <text x="125" y="375" class="body">Big-O က constant c ကို ဖျောက်ထား</text>
+          <text x="125" y="415" class="body">ပေမဲ့ n₀ ထက် ငယ်တဲ့ real input မှာ</text>
+          <text x="125" y="455" class="body">c ကြီးလွန်းရင် လက်တွေ့မှာ ပိုနှေးတယ်။</text>
+          <text x="125" y="530" class="body" fill="#fde047">ဥပမာ: 100·n·log₂n vs 2n²</text>
+          <text x="125" y="575" class="body">n ≤ 430 အတွင်းမှာ 2n² က ပိုမြန်ပြီး</text>
+          <text x="125" y="615" class="body">n &gt; 431 ကျော်မှ n·log₂n က</text>
+          <text x="125" y="655" class="body">တကယ် အနိုင်ရသွားတာပါ။</text>
+
+          <rect x="577" y="205" width="445" height="560" rx="24" fill="#111d35" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="612" y="260" class="tag" fill="#38bdf8">TRAP 02 · MULTI-VARIABLE</text>
+          <text x="612" y="315" class="h2" fill="#7dd3fc">Variable ၂ ခုကို မရောပါနဲ့</text>
+          <text x="612" y="375" class="body">Graph algorithms မှာ O(V + E)</text>
+          <text x="612" y="415" class="body">ကို O(E) လို့ အလွယ် မဖြတ်ရပါ။</text>
+          <text x="612" y="455" class="body">Edge မရှိတဲ့ graph မှာ V က ပိုကြီး။</text>
+          <text x="612" y="530" class="body" fill="#7dd3fc">String Matching: O(n + m)</text>
+          <text x="612" y="575" class="body">Text length n နဲ့ Pattern length m</text>
+          <text x="612" y="615" class="body">က သီးခြား variable ၂ ခုဖြစ်လို့</text>
+          <text x="612" y="655" class="body">နှစ်ခုလုံးကို တိတိကျကျ ရေးရမယ်။</text>
+
+          <rect x="1064" y="205" width="445" height="560" rx="24" fill="#111d35" stroke="#a78bfa" stroke-width="2.5"/>
+          <text x="1099" y="260" class="tag" fill="#c4b5fd">TRAP 03 · BIT LENGTH</text>
+          <text x="1099" y="315" class="h2" fill="#c4b5fd">Numeric Value vs Input Size</text>
+          <text x="1099" y="375" class="body">ကိန်းတစ်လုံး W ကို memory ထဲမှာ</text>
+          <text x="1099" y="415" class="body">သိမ်းဖို့ bit b = log₂(W) ပဲ လိုတယ်။</text>
+          <text x="1099" y="455" class="body">ဒါကြောင့် W = 2ᵇ ဖြစ်နေပါတယ်။</text>
+          <text x="1099" y="530" class="body" fill="#c4b5fd">Knapsack O(n · W) ထောင်ချောက်</text>
+          <text x="1099" y="575" class="body">W ပေါ်မူတည်ရင် input bit size b</text>
+          <text x="1099" y="615" class="body">အရ O(n · 2ᵇ) — Exponential ဖြစ်</text>
+          <text x="1099" y="655" class="body">(Pseudo-Polynomial · Lesson 18)</text>
+
+          <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
+          <text x="116" y="844" class="cite">Books: CLRS 4th ed., Ch. 3 · Skiena, Algorithm Design Manual Ch. 2 · DPV Ch. 6.4 (Pseudo-Polynomial)</text>
+        </svg>
+
+    - id: s6-recap
+      contentType: html
+      name: "Lesson 02 အနှစ်ချုပ်နဲ့ စာအုပ်ကိုးကားစာရင်း"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 26px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
+            .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="90" y="78" class="tag" fill="#38bdf8">LESSON 02 RECAP · ASYMPTOTIC ANALYSIS MASTERED</text>
+          <text x="90" y="138" class="title">ဒီသင်ခန်းစာက ယူသွားရမယ့် အနှစ်ချုပ် ၄ ချက်</text>
+
+          <rect x="90" y="195" width="690" height="135" rx="18" fill="#111d35" stroke="#fbbf24" stroke-width="2.5"/>
+          <text x="125" y="245" class="h2" fill="#fde047">၁။ Logarithm = တစ်ဝက်ခွဲရတဲ့ အကြိမ်ရေ</text>
+          <text x="125" y="290" class="body">Base ပြောင်းလဲခြင်းက constant သာ ကွာလို့ Θ(log n) မှာ base ဖယ်</text>
+
+          <rect x="90" y="355" width="690" height="135" rx="18" fill="#111d35" stroke="#4ade80" stroke-width="2.5"/>
+          <text x="125" y="405" class="h2" fill="#86efac">၂။ Knuth ရဲ့ O (≤)၊ Ω (≥)၊ Θ (=)</text>
+          <text x="125" y="450" class="body">Witness (c₁, c₂, n₀) ရှာပြနိုင်မှ တကယ့် သင်္ချာသက်သေပြချက် ဖြစ်</text>
+
+          <rect x="90" y="515" width="690" height="135" rx="18" fill="#111d35" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="125" y="565" class="h2" fill="#7dd3fc">၃။ Bentley တော်လှန်ရေး: O(n³) → O(n²) → O(n)</text>
+          <text x="125" y="610" class="body">Algorithm ဒီဇိုင်း ပြောင်းလိုက်တာက Supercomputer ထက် ပိုအားကောင်း</text>
+
+          <rect x="90" y="675" width="690" height="105" rx="18" fill="#111d35" stroke="#f87171" stroke-width="2.5"/>
+          <text x="125" y="720" class="h2" fill="#fca5a5">၄။ Senior Engineer မျက်လုံး</text>
+          <text x="125" y="758" class="body">Crossover n₀၊ Multi-variable နဲ့ Bit-Length ထောင်ချောက်တွေကို စစ်</text>
+
+          <rect x="820" y="195" width="690" height="585" rx="24" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+          <text x="860" y="250" class="tag" fill="#fbbf24">LESSON 02 CANONICAL BOOK REFERENCES</text>
+          <text x="860" y="315" class="h2" fill="#f8fafc">• Donald E. Knuth</text>
+          <text x="884" y="350" class="body">"Big Omicron, Big Omega, Big Theta" (1976) &amp; TAOCP §1.2.11</text>
+          <text x="860" y="410" class="h2" fill="#f8fafc">• CLRS (4th ed.)</text>
+          <text x="884" y="445" class="body">Introduction to Algorithms, Ch. 1.2 &amp; Ch. 3.1–3.3</text>
+          <text x="860" y="505" class="h2" fill="#f8fafc">• Jon Bentley</text>
+          <text x="884" y="540" class="body">Programming Pearls (2e), Column 8 (Algorithm Design)</text>
+          <text x="860" y="600" class="h2" fill="#f8fafc">• Kleinberg–Tardos &amp; GKP</text>
+          <text x="884" y="635" class="body">Algorithm Design Ch. 2 · Concrete Mathematics Ch. 9</text>
+          <rect x="860" y="680" width="610" height="72" rx="14" fill="#17253f" stroke="#38bdf8" stroke-width="2"/>
+          <text x="890" y="725" class="body" fill="#7dd3fc">Next Lesson 03 → Divide &amp; Conquer, Geometric Series &amp; Master Theorem</text>
+
+          <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
+          <text x="116" y="844" class="cite">Algorithm Analysis &amp; Design (Burmese) · Lesson 02 Complete — Experiment with BENTLEY_N in algorithm.js!</text>
+        </svg>
+
+  whiteboardAssets:
+    # Board 1 — Algebraic Proof of 3n^2 + 10n + 20 = Theta(n^2) (strictly inside 250..1100, 150..650)
+    - {
+        id: w1-title,
+        kind: text,
+        x: 265,
+        y: 162,
+        width: 815,
+        height: 46,
+        text: "Proof: f(n) = 3n^2 + 10n + 20 = Theta(n^2)",
+        fontSize: 36,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: w1-low-box,
+        kind: rectangle,
+        x: 265,
+        y: 230,
+        width: 390,
+        height: 155,
+        rounded: true,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: w1-low-t,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 248,
+        width: 390,
+        height: 36,
+        text: "Lower Bound (Omega)",
+        fontSize: 28,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: w1-low-f,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 310,
+        width: 390,
+        height: 36,
+        text: "3n^2 <= f(n)  (c1=3)",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: w1-up-box,
+        kind: rectangle,
+        x: 685,
+        y: 230,
+        width: 400,
+        height: 155,
+        rounded: true,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: w1-up-t,
+        kind: text,
+        align: center,
+        x: 685,
+        y: 248,
+        width: 400,
+        height: 36,
+        text: "Upper Bound (Big-O)",
+        fontSize: 28,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: w1-up-f,
+        kind: text,
+        align: center,
+        x: 685,
+        y: 310,
+        width: 400,
+        height: 36,
+        text: "n>=10: 10n+20 <= 2n^2",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: w1-arr1,
+        kind: freedraw,
+        stroke: arrow-down-right,
+        x: 470,
+        y: 395,
+        width: 80,
+        height: 55,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: w1-arr2,
+        kind: freedraw,
+        stroke: arrow-down-left,
+        x: 800,
+        y: 395,
+        width: 80,
+        height: 55,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: w1-qed-box,
+        kind: rectangle,
+        x: 285,
+        y: 462,
+        width: 785,
+        height: 120,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: w1-qed-t,
+        kind: text,
+        align: center,
+        x: 285,
+        y: 498,
+        width: 785,
+        height: 42,
+        text: "3n^2 <= f(n) <= 5n^2  for all n >= 10",
+        fontSize: 30,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: w1-chk,
+        kind: freedraw,
+        stroke: check,
+        x: 1010,
+        y: 492,
+        width: 44,
+        height: 44,
+        strokeColor: "#2f9e44",
+      }
+
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 9602
+
+runtime:
+  kind: webcontainer
+  adapterVersion: 1
+  defaultMode: live
+  initCommand: pnpm install
+  runCommand: pnpm dev
+  expectedPort: 5173
+  environment: {}
+
+scenes:
+  - id: why-asymptotics-bentley
+    chapter: Supercomputer ထက် Algorithm က ဘာလို့ ပိုအရေးကြီးလဲ — CLRS နဲ့ Bentley
+    narration: >-
+      [[mark:s1-start]] မင်္ဂလာပါ ခင်ဗျာ။ Algorithm Analysis and Design သင်ခန်းစာ ၂ ကနေ
+      ကြိုဆိုပါတယ်။ သင်ခန်းစာ ၁ မှာ Insertion Sort ရဲ့ အဆိုးဆုံးအချိန်က n နှစ်ထပ် ပုံစံ
+      ဖြစ်ကြောင်း သက်သေပြခဲ့ပါတယ်။ [[mark:s1-q]] ဒီနေ့မှာ မေးခွန်းကြီး တစ်ခုနဲ့ စကြမယ်။
+      Supercomputer ကြီး တစ်လုံးနဲ့ စက်အနှေးကြီး တစ်လုံး ယှဉ်ပြိုင်ရင် ဘယ်သူ အနိုင်ရမလဲ။
+      [[mark:s1-compA]] CLRS စတုတ္ထအကြိမ်ထုတ် အခန်း ၁ ဒသမ ၂ ထဲက နာမည်ကျော် တွက်ချက်မှုကို ကြည့်ပါ။
+      Computer A ဟာ တစ်စက္ကန့်ကို အဆင့် ၁၀ ဘီလီယံ တွက်နိုင်တဲ့ Supercomputer ဖြစ်ပြီး၊
+      C++ hand-tuned Insertion Sort — 2 n squared instructions နဲ့ ဂဏန်း ၁၀ သန်းကို စီပါတယ်။
+      စုစုပေါင်း ၅ နာရီခွဲကျော် ကြာသွားပါတယ်။
+      [[mark:s1-compB]] Computer B ကတော့ တစ်စက္ကန့်ကို အဆင့် ၁၀ မီလီယံ — အဆ ၁,၀၀၀ တိတိ ပိုနှေးတဲ့
+      စက်ပါ။ ဒါပေမဲ့ သူက Merge Sort — 50 n log base 2 n ကို သုံးလိုက်တဲ့အခါ ၁၉ မိနစ်တည်းနဲ့
+      ပြီးသွားပြီး Supercomputer ကို ၁၇ ဆ ပြတ်သားစွာ အနိုင်ရသွားပါတယ်။ ဒါကြောင့် CLRS မှာ
+      Algorithm ဟာ မြန်ဆန်တဲ့ Hardware လိုပဲ နည်းပညာတစ်ခု ဖြစ်တယ်လို့ အလေးအနက် ရေးသားထားတာပါ။
+    sources:
+      - {
+          title: "CLRS 4th ed. — Ch. 1.2 (Algorithms as a Technology)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+      - {
+          title: "Jon Bentley — Programming Pearls, 2nd ed., Column 8 (Algorithm Design Techniques)",
+          url: "https://dl.acm.org/doi/book/10.5555/320496",
+        }
+    actions:
+      - {
+          id: show-s1,
+          type: slide.show,
+          at: { mark: s1-start, offsetMs: -400 },
+          slideId: s1-supercomputer-race,
+        }
+      - id: start-runtime
+        type: runtime.start
+        at: { mark: s1-q }
+        timeoutMs: 45000
+        retry: { maxAttempts: 2, delayMs: 500 }
+      - { id: pt-s1-a, type: slide.point, at: { mark: s1-compA }, target: { x: 0.27, y: 0.68 } }
+      - { id: pt-s1-b, type: slide.point, at: { mark: s1-compB }, target: { x: 0.73, y: 0.68 } }
+
+  - id: math-from-scratch-logarithms
+    chapter: သင်္ချာအခြေခံ — Logarithm ဆိုတာ ဘာလဲ၊ Base ကို ဘာလို့ ဖယ်ထားလို့ ရတာလဲ
+    narration: >-
+      [[mark:s2-open]] ခုနက Merge Sort မှာ ပါလာတဲ့ log base 2 of n ဆိုတာ ဘာလဲ — သင်္ချာအခြေခံ
+      သုညကနေ ရှင်းရှင်းလင်းလင်း တည်ဆောက်ကြမယ်။ [[mark:s2-cut]] CLRS အခန်း ၃ ဒသမ ၃ နဲ့
+      Graham၊ Knuth၊ Patashnik တို့ရဲ့ Concrete Mathematics အခန်း ၉ မှာ သုံးတဲ့ Logarithm ကို
+      အရိုးရှင်းဆုံး မှတ်ထားပါ။ log base 2 of n ဆိုတာ n ကို ၁ ရောက်တဲ့အထိ ဘယ်နှစ်ကြိမ်
+      တစ်ဝက်ခွဲရမလဲဆိုတဲ့ အကြိမ်ရေပါပဲ။ ၁၆ ကို တစ်ဝက်ခွဲရင် ၈၊ ထပ်ခွဲရင် ၄၊ ထပ်ခွဲရင် ၂၊
+      နောက်ဆုံး ၁ — စုစုပေါင်း ၄ ကြိမ် ခွဲရလို့ log base 2 of 16 ဟာ ၄ ဖြစ်ပါတယ်။
+      [[mark:s2-billion]] ဒီ Logarithm ရဲ့ စွမ်းအား ဘယ်လောက်ကြီးလဲ ကြည့်ပါ။ Input ၁ ဘီလီယံ —
+      သန်း ၁,၀၀၀ ကြီးကိုတောင် တစ်ဝက်ချင်း ခွဲချလိုက်ရင် အဆင့် ၃၀ တည်းနဲ့ ၁ ခုတည်းအထိ
+      ရောက်သွားပါတယ်။
+      [[mark:s2-base]] နောက်မေးခွန်း — စာအုပ်တွေမှာ Theta of log n လို့ ရေးတဲ့အခါ ဘာလို့ base 2
+      လား base 10 လား မရေးဘဲ ဖယ်ထားတာလဲ။ ညာဘက်က Change-of-Base သက်သေပြချက်ကို ကြည့်ပါ။
+      x ဟာ log base a of n ဖြစ်ရင် a power x က n နဲ့ ညီပါတယ်။ [[mark:s2-base-eq]] နှစ်ဖက်လုံးကို log base b
+      ယူလိုက်တဲ့အခါ log base a of n ဟာ log base b of n ကို constant ကိန်းသေ 1 over log base b
+      of a နဲ့ မြှောက်ထားတာပဲ ဖြစ်ပါတယ်။ base 2 နဲ့ base 10 ဟာ ၃ ဒသမ ၃၂၂ ဆဆိုတဲ့ constant
+      တစ်ခုပဲ ကွာလို့ Asymptotic notation မှာ base ကို စိတ်ချလက်ချ ဖယ်ထားနိုင်တာ ဖြစ်ပါတယ်။
+    sources:
+      - {
+          title: "CLRS 4th ed. — Ch. 3.3 (Standard Notations and Common Functions — Logarithms)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+      - {
+          title: "Graham, Knuth & Patashnik — Concrete Mathematics, 2nd ed., Ch. 9 (Asymptotics)",
+          url: "https://www-cs-faculty.stanford.edu/~knuth/gkp.html",
+        }
+    actions:
+      - { id: show-s2, type: slide.show, at: { mark: s2-open }, slideId: s2-log-from-scratch }
+      - { id: pt-s2-cut, type: slide.point, at: { mark: s2-cut }, target: { x: 0.28, y: 0.56 } }
+      - {
+          id: pt-s2-billion,
+          type: slide.point,
+          at: { mark: s2-billion },
+          target: { x: 0.28, y: 0.78 },
+        }
+      - { id: pt-s2-base, type: slide.point, at: { mark: s2-base }, target: { x: 0.74, y: 0.54 } }
+
+  - id: knuth-big-o-omega-theta
+    chapter: Knuth ရဲ့ ၁၉၇၆ တော်လှန်ရေး — O, Ω, Θ တရားဝင် သင်္ချာအဓိပ္ပာယ်
+    narration: >-
+      [[mark:s3-open]] အခု Asymptotic Notation ရဲ့ နှလုံးသားဖြစ်တဲ့ Big-O၊ Big-Omega နဲ့
+      Big-Theta တို့ကို Donald Knuth ရဲ့ ၁၉၇၆ ခုနှစ် သမိုင်းဝင် စာတမ်း Big Omicron and Big Omega
+      and Big Theta နဲ့ CLRS အခန်း ၃ ဒသမ ၁ အတိုင်း တိတိကျကျ လေ့လာကြမယ်။
+      [[mark:s3-bigo]] ပထမ — Big-O ဟာ အပေါ်မျက်နှာကြက် Upper Bound ဖြစ်ပြီး သင်္ချာမှာ
+      less than or equal နဲ့ တူပါတယ်။ အပေါင်းကိန်းသေ c နဲ့ အစမှတ် n0 ရှာတွေ့ပြီး၊ n0 နဲ့အထက်
+      n အားလုံးအတွက် f of n ဟာ c အမြှောက် g of n ထက် ငယ်ရင် သို့မဟုတ် ညီရင် f of n ဟာ
+      Big-O of g of n ဖြစ်ပါတယ်။
+      [[mark:s3-omega]] ဒုတိယ — Big-Omega ဟာ အောက်ကြမ်းပြင် Lower Bound ဖြစ်ပြီး greater than
+      or equal နဲ့ တူပါတယ်။ ၁၉၇၆ မတိုင်ခင်က လူတွေဟာ အနည်းဆုံး ကြာမယ့်အချိန်ကိုတောင် Big-O
+      လို့ မှားသုံးနေကြလို့ Knuth က Omega နဲ့ Theta ကို စနစ်တကျ သတ်မှတ်ပေးခဲ့တာပါ။
+      [[mark:s3-theta]] တတိယ — Big-Theta ကတော့ အပေါ်က c2 အမြှောက် g of n နဲ့ အောက်က c1
+      အမြှောက် g of n နှစ်ဖက်လုံးကြားမှာ ညှပ်ထားနိုင်တဲ့ Tight Sandwich Bound ဖြစ်ပါတယ်။
+      f of n ဟာ Big-O ရော Big-Omega ရော နှစ်ခုလုံး ဖြစ်မှသာ Big-Theta ဖြစ်ပါတယ်။
+      [[mark:s3-myth]] အောက်က အဝါရောင် သတိပေးချက်ကို စိတ်ထဲ စွဲနေအောင် မှတ်ပါ။ CLRS အခန်း ၃
+      ဒသမ ၁ မှာ အတိအလင်း သတိပေးထားသလို Big-O ဟာ Worst-Case မဟုတ်ပါဘူး။ Worst Case၊ Best Case
+      ဆိုတာ Input အခြေအနေ ဖြစ်ပြီး၊ O၊ Omega၊ Theta ဆိုတာ ဖန်ရှင်တစ်ခုရဲ့ အပေါ်အောက်
+      ကန့်သတ်ချက်သာ ဖြစ်ပါတယ်။
+    sources:
+      - {
+          title: "Donald E. Knuth — Big Omicron and Big Omega and Big Theta (ACM SIGACT News, 1976) & TAOCP Vol. 1 §1.2.11",
+          url: "https://www-cs-faculty.stanford.edu/~knuth/taocp.html",
+        }
+      - {
+          title: "CLRS 4th ed. — Ch. 3.1–3.2 (Asymptotic Notation, Figure 3.1)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: show-s3, type: slide.show, at: { mark: s3-open }, slideId: s3-o-omega-theta }
+      - { id: pt-s3-o, type: slide.point, at: { mark: s3-bigo }, target: { x: 0.20, y: 0.56 } }
+      - { id: pt-s3-om, type: slide.point, at: { mark: s3-omega }, target: { x: 0.50, y: 0.56 } }
+      - { id: pt-s3-th, type: slide.point, at: { mark: s3-theta }, target: { x: 0.80, y: 0.56 } }
+      - { id: pt-s3-myth, type: slide.point, at: { mark: s3-myth }, target: { x: 0.50, y: 0.80 } }
+
+  - id: whiteboard-witness-proof
+    chapter: Whiteboard သက်သေပြချက် — Witness (c₁, c₂, n₀) ရှာနည်းနဲ့ Growth Hierarchy
+    narration: >-
+      [[mark:wb1-open]] အပေါ်ယံ နားလည်ရုံနဲ့ မရပ်ဘဲ တကယ့် သင်္ချာသက်သေပြချက် တစ်ပုဒ်ကို
+      Whiteboard ပေါ်မှာ အစအဆုံး တွက်ပြမယ်။ f of n ဟာ 3 n squared ပေါင်း 10 n ပေါင်း 20
+      ဖြစ်တယ်ဆိုရင် Theta of n squared ဖြစ်ကြောင်း c1၊ c2 နဲ့ n0 ကို အတိအကျ ရှာပြရပါမယ်။
+      [[mark:wb1-low]] ပထမ — Lower Bound ဖြစ်တဲ့ Omega ကို ရှာမယ်။ n ဟာ ၁ နဲ့အထက် အပေါင်းကိန်း
+      ဖြစ်နေသရွေ့ 10 n ပေါင်း 20 ဟာ အပေါင်းဖြစ်လို့၊ 3 n squared ဟာ f of n ထက် အမြဲ ငယ်ပါတယ်။
+      ဒါကြောင့် c1 ကို ၃ လို့ ရွေးလိုက်တာနဲ့ အောက်ကြမ်းပြင် မှန်သွားပါပြီ။
+      [[mark:wb1-up]] ဒုတိယ — Upper Bound ဖြစ်တဲ့ Big-O ကို ရှာမယ်။ n ဟာ ၁၀ နဲ့အထက် ဖြစ်လာရင်
+      10 n ဟာ n squared ထက် ငယ်သွားသလို၊ 20 ဟာလည်း n squared ထက် အများကြီး ငယ်သွားပါတယ်။
+      ဒါကြောင့် 10 n ပေါင်း 20 ဟာ 2 n squared ထက် ငယ်ပြီး၊ f of n တစ်ခုလုံးဟာ 3 n squared
+      ပေါင်း 2 n squared — စုစုပေါင်း 5 n squared ထက် ငယ်သွားပါတယ်။
+      [[mark:wb1-qed]] နှစ်ခုကို ပေါင်းလိုက်တဲ့အခါ n ၁၀ နဲ့အထက် အားလုံးအတွက် 3 n squared နဲ့
+      5 n squared ကြားမှာ f of n ညှပ်နေကြောင်း သက်သေပြပြီး ဖြစ်သွားပါပြီ။ c1 ၃၊ c2 ၅၊ n0 ၁၀
+      ဆိုတဲ့ witness သုံးလုံးကြောင့် Theta of n squared ဖြစ်ကြောင်း Q.E.D. သေချာသွားပါတယ်။
+      [[mark:s4-open]] အခု Kleinberg and Tardos ရဲ့ Algorithm Design အခန်း ၂ ဒသမ ၁ နဲ့ ၂ ဒသမ ၂ က
+      Growth Rate အဆင့်ဆင့် ဇယားကို ကြည့်ကြမယ်။ [[mark:s4-poly]] O of 1 ကနေ O of log n၊ O of n၊
+      O of n log n၊ O of n squared နဲ့ O of n cubed အထိဟာ Polynomial time — လက်တွေ့
+      တွက်နိုင်တဲ့ အုပ်စုပါ။ n ၁၀၀ မှာ O of n cubed တောင် ၁ မီလီစက္ကန့်ပဲ ကြာပါတယ်။
+      [[mark:s4-wall]] ဒါပေမဲ့ အနီရောင်မျဉ်းအောက်က Exponential 2 power n နဲ့ Factorial n factorial
+      ကို ကြည့်လိုက်ပါ။ n ၁၀၀ တည်းမှာတောင် 2 power 100 ဟာ ၁ စက္ကန့်ကို ၁ ဘီလီယံ တွက်တဲ့
+      စက်နဲ့ တွက်ရင် စကြဝဠာ သက်တမ်းထက် အဆ ၃,၀၀၀ ပိုကြာသွားပါတယ်။ ဒါကို Polynomial vs Exponential
+      တံတိုင်းလို့ ခေါ်ပါတယ်။
+      [[mark:open-lab]] ကဲ၊ ခုနက ကျွန်တော်တို့ သက်သေပြခဲ့တဲ့ Witness Sandwich 3 n squared နဲ့
+      5 n squared ကြား ညှပ်ပုံ၊ 100 n log n နဲ့ 2 n squared တို့ ဘယ် n မှာ ကျော်တက်သွားသလဲ၊
+      ပြီးတော့ Jon Bentley ရဲ့ O of n cubed ကနေ O of n ပြိုင်ပွဲကို တိုက်ရိုက် Live Visualizer
+      ထဲမှာ ဖွင့်ပြီး စမ်းသပ်ကြည့်ကြရအောင်ပါ။
+    sources:
+      - {
+          title: "CLRS 4th ed. — Ch. 3.1–3.3 (Proving Theta Bounds with Witnesses)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+      - {
+          title: "Jon Kleinberg & Éva Tardos — Algorithm Design, Ch. 2.1–2.2 (Computational Tractability & Growth)",
+          url: "https://www.cs.cornell.edu/home/kleinber/alg-book.html",
+        }
+    actions:
+      - { id: close-s3, type: slide.close, at: { mark: wb1-open } }
+      - {
+          id: wb1-open,
+          type: whiteboard.apply,
+          at: { mark: wb1-open },
+          open: true,
+          upsertIds: [w1-title],
+          drawMs: 700,
+        }
+      - {
+          id: wb1-low,
+          type: whiteboard.apply,
+          at: { mark: wb1-low },
+          upsertIds: [w1-low-box, w1-low-t, w1-low-f],
+          drawMs: 1200,
+        }
+      - {
+          id: wb1-up,
+          type: whiteboard.apply,
+          at: { mark: wb1-up },
+          upsertIds: [w1-up-box, w1-up-t, w1-up-f],
+          drawMs: 1200,
+        }
+      - {
+          id: wb1-qed,
+          type: whiteboard.apply,
+          at: { mark: wb1-qed },
+          upsertIds: [w1-arr1, w1-arr2, w1-qed-box, w1-qed-t, w1-chk],
+          drawMs: 1700,
+        }
+      - { id: wb1-close, type: whiteboard.apply, at: { mark: s4-open }, open: false }
+      - { id: show-s4, type: slide.show, at: { mark: s4-open }, slideId: s4-growth-hierarchy }
+      - { id: pt-s4-poly, type: slide.point, at: { mark: s4-poly }, target: { x: 0.45, y: 0.56 } }
+      - { id: pt-s4-wall, type: slide.point, at: { mark: s4-wall }, target: { x: 0.55, y: 0.78 } }
+      - { id: close-s4, type: slide.close, at: { mark: open-lab } }
+      - id: wait-ready
+        type: runtime.waitForReady
+        at: { mark: open-lab }
+        timeoutMs: 30000
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: open-preview
+        type: preview.open
+        at: { afterAction: wait-ready }
+        timeoutMs: 10000
+        mode: docked
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: expect-lab-title
+        type: expect.preview
+        at: { afterAction: open-preview }
+        timeoutMs: 5000
+        target: { by: testId, value: lab-title }
+        textContains: "Asymptotic Sandwich"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: collapse-dock
+        type: runtime.collapseDock
+        at: { afterAction: expect-lab-title }
+
+  - id: live-crossover-sandwich-lab
+    chapter: လက်တွေ့ Lab ၁ — Witness Sandwich နဲ့ Crossover Point ကို မျက်မြင်စစ်မယ်
+    narration: >-
+      [[mark:lab1-open]] ညာဘက်က Live Lab မှာ ခုနက Whiteboard ပေါ် တွက်ခဲ့တဲ့ 3 n squared ပေါင်း
+      10 n ပေါင်း 20 ကို တိုက်ရိုက် စမ်းကြည့်ကြမယ်။ [[mark:lab1-n10]] အခု n ၁၀ — ကျွန်တော်တို့
+      ရွေးခဲ့တဲ့ threshold n0 မှာ 3 n squared က ၃၀၀၊ f of 10 က ၄၂၀၊ 5 n squared က ၅၀၀ ဖြစ်လို့
+      SANDWICH HOLDS — အပေါ်အောက် ညှပ်မိနေပါပြီ။
+      [[mark:lab1-n2]] ဒါဆို n0 အောက်က n ၂ ကို နှိပ်ကြည့်ရင် ဘာဖြစ်မလဲ။ ကြည့်ပါ — f of 2 က ၅၂
+      ဖြစ်ပြီး 5 n squared က ၂၀ ပဲ ရှိလို့ OUTSIDE ဖြစ်သွားပါတယ်။ ဒါကြောင့် Knuth ရဲ့ definition
+      မှာ n greater than or equal n0 ဆိုတဲ့ threshold ပါနေရတာပါ။
+      [[mark:lab1-co]] အောက်က Crossover Bar ကိုလည်း ကြည့်ပါ။ n ၂ နဲ့ n ၁၀ မှာ 2 n squared က
+      100 n log base 2 n ထက် အများကြီး ပိုမြန်နေပါသေးတယ်။ [[mark:lab1-n500]] အခု n ၅၀၀ ကို
+      နှိပ်လိုက်မယ်။ ချက်ချင်း ပြောင်းပြန် ဖြစ်သွားပါပြီ။ 100 n log base 2 n က ၄၄၈,၂၈၉ ပဲ
+      ရှိချိန်မှာ 2 n squared က ၅၀၀,၀၀၀ ကျော်သွားပြီး 100 n log n က အနိုင်ရသွားပါပြီ။
+      Sandwich လည်း ၇၅၀,၀၀၀ နဲ့ ၁,၂၅၀,၀၀၀ ကြားမှာ အခိုင်အမာ ညှပ်မိနေပါတယ်။
+    sources:
+      - {
+          title: "CLRS 4th ed. — Ch. 3.1 (Asymptotic Crossover & Witness Threshold n0)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: open-algo, type: workspace.openFile, at: { mark: lab1-open }, path: algorithm.js }
+      - {
+          id: pt-sandwich,
+          type: preview.point,
+          at: { mark: lab1-n10 },
+          target: { by: testId, value: sandwich-panel },
+        }
+      - id: click-n2
+        type: preview.click
+        at: { mark: lab1-n2 }
+        timeoutMs: 5000
+        target: { by: testId, value: n-2-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-n2-outside
+        type: expect.preview
+        at: { afterAction: click-n2 }
+        timeoutMs: 5000
+        target: { by: testId, value: sandwich-status }
+        textContains: "OUTSIDE"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - {
+          id: pt-co,
+          type: preview.point,
+          at: { mark: lab1-co },
+          target: { by: testId, value: crossover-panel },
+        }
+      - id: click-n500
+        type: preview.click
+        at: { mark: lab1-n500 }
+        timeoutMs: 5000
+        target: { by: testId, value: n-500-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-n500-win
+        type: expect.preview
+        at: { afterAction: click-n500 }
+        timeoutMs: 5000
+        target: { by: testId, value: co-winner }
+        textContains: "100n log n WINS"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - {
+          id: pt-co-win,
+          type: preview.point,
+          at: { afterAction: expect-n500-win },
+          target: { by: testId, value: co-winner },
+        }
+
+  - id: bentley-max-subarray-code
+    chapter: "လက်တွေ့ Lab ၂ — Bentley ရဲ့ Programming Pearls Column 8: O(n³) မှ O(n) Kadane သို့"
+    narration: >-
+      အခု Jon Bentley ရဲ့ Programming Pearls အခန်း ၈ ထဲက သမိုင်းဝင် Maximum Subarray ပြဿနာကို
+      လက်တွေ့ ပြိုင်ကြည့်ကြမယ်။ ကိန်းပေါင်း ကိန်းနှုတ် ရောနေတဲ့ array ထဲက ဆက်တိုက်အစုအဝေး
+      ပေါင်းလဒ် အများဆုံးကို ရှာတဲ့ ပြဿနာပါ။ [[mark:b-cubic]] ဘယ်ဘက် algorithm.js ထဲက
+      Algorithm 1 — maxSubarrayCubic ကို ကြည့်ပါ။ loop သုံးထပ် i၊ j၊ k ပတ်ထားလို့ O of n cubed
+      ဖြစ်ပါတယ်။ [[mark:b-quad]] Algorithm 2 — maxSubarrayQuadratic ကတော့ အတွင်းက k loop ကို
+      ဖျောက်ပြီး running sum ကို ဆက်ပေါင်းသွားလို့ O of n squared ဖြစ်သွားပါတယ်။
+      [[mark:b-run1]] အခု ညာဘက်က Run 3-Way Race ခလုတ်ကို နှိပ်ပြီး n ၄၀ ပေါ်မှာ အမှန်တကယ်
+      operation အကြိမ်ရေ ဘယ်လောက် ကွာလဲ တိုင်းကြည့်မယ်။ ကြည့်လိုက်ပါ — n ၄၀ လေးတည်းမှာတောင်
+      Cubic က ၁၁,၄၈၀ ကြိမ် လုပ်ရချိန်မှာ Quadratic က ၈၂၀ ကြိမ်ပဲ လုပ်ရပါတယ်။
+      [[mark:b-kadane-sel]] အခု Algorithm 4 — Jay Kadane ရဲ့ O of n Linear algorithm ကို
+      algorithm.js ထဲမှာ တိုက်ရိုက် ရေးထည့်ကြမယ်။ [[mark:b-kadane-type]] ဒီ algorithm ရဲ့
+      လျှို့ဝှက်ချက်က အရမ်းလှတဲ့ Loop Invariant တစ်ခုပါပဲ။ index i မှာ အဆုံးသတ်တဲ့ အများဆုံး
+      ပေါင်းလဒ် endingHere ဟာ ရှေ့က endingHere ထဲကို arr of i ပေါင်းတာနဲ့ ၀ နှစ်ခုထဲက
+      ကြီးရာကို ယူပြီး၊ best ကို တစ်ခါတည်း update လုပ်သွားတာပါ။ array တစ်လျှောက် တစ်ခေါက်တည်း
+      ဖြတ်သွားရုံနဲ့ ပြီးပါတယ်။
+      [[mark:b-run2]] အခု Run 3-Way Race ကို ပြန်နှိပ်ကြည့်မယ်။ [[mark:b-result]] ကြည့်လိုက်ပါ။
+      Kadane O of n ဟာ တူညီတဲ့ အများဆုံး ပေါင်းလဒ်ကို operation ၄၀ ကြိမ်တည်းနဲ့ — Cubic ထက်
+      အဆ ၂၈၇ ဆ ပိုသက်သာပြီး တိတိကျကျ ရှာပေးလိုက်ပါပြီ။ n ၁ သန်း ဆိုရင် Cubic က နှစ်ထောင်ချီ
+      ကြာမယ့်အလုပ်ကို Kadane က မီလီစက္ကန့်ပိုင်းနဲ့ ပြီးစေမှာ ဖြစ်ပါတယ်။
+    sources:
+      - {
+          title: "Jon Bentley — Programming Pearls, 2nd ed., Column 8 (Algorithm Design Techniques: O(n^3) to O(n))",
+          url: "https://dl.acm.org/doi/book/10.5555/320496",
+        }
+    actions:
+      - id: sel-cubic
+        type: editor.select
+        at: { mark: b-cubic }
+        target:
+          file: algorithm.js
+          text: "for (let i = 0; i < arr.length; i += 1) {\n    for (let j = i; j < arr.length; j += 1) {\n      let sum = 0;\n      for (let k = i; k <= j; k += 1) {"
+          occurrence: 1
+      - id: sel-quad
+        type: editor.select
+        at: { mark: b-quad }
+        target:
+          file: algorithm.js
+          text: "export function maxSubarrayQuadratic(arr) {"
+          occurrence: 1
+      - id: click-race-1
+        type: preview.click
+        at: { mark: b-run1 }
+        timeoutMs: 5000
+        target: { by: testId, value: run-bentley-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-cubic-ops
+        type: expect.preview
+        at: { afterAction: click-race-1 }
+        timeoutMs: 5000
+        target: { by: testId, value: ops-cubic }
+        textContains: "11,480"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: sel-kadane
+        type: editor.select
+        at: { mark: b-kadane-sel }
+        target:
+          file: algorithm.js
+          text: "export function maxSubarrayKadane(arr) {"
+          occurrence: 1
+      - id: type-kadane
+        type: editor.type
+        at: { mark: b-kadane-type }
+        cadence: block
+        target:
+          file: algorithm.js
+          after: "export function maxSubarrayKadane(arr) {\n"
+          occurrence: 1
+        text: "  let best = 0;\n  let endingHere = 0;\n  let ops = 0;\n  for (let i = 0; i < arr.length; i += 1) {\n    endingHere = Math.max(0, endingHere + arr[i]);\n    best = Math.max(best, endingHere);\n    ops += 1;\n  }\n  return { best, ops };\n"
+      - id: expect-reload-ready
+        type: expect.preview
+        at: { afterAction: type-kadane }
+        timeoutMs: 8000
+        target: { by: testId, value: lab-title }
+        textContains: "Asymptotic Sandwich"
+        retry: { maxAttempts: 3, delayMs: 500 }
+      - id: click-race-2
+        type: preview.click
+        at: { mark: b-run2 }
+        timeoutMs: 5000
+        target: { by: testId, value: run-bentley-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-kadane-40
+        type: expect.preview
+        at: { afterAction: click-race-2 }
+        timeoutMs: 5000
+        target: { by: testId, value: ops-kadane }
+        textContains: "40"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - {
+          id: pt-race-result,
+          type: preview.point,
+          at: { mark: b-result },
+          target: { by: testId, value: bentley-panel },
+        }
+
+  - id: senior-pitfalls-constants
+    chapter: Senior Engineer သတိထားရမယ့် Asymptotic ထောင်ချောက် ၃ ခု
+    narration: >-
+      [[mark:s5-open]] Senior Software Engineer တစ်ယောက်အနေနဲ့ Asymptotic Analysis ကို သုံးတဲ့အခါ
+      CLRS အခန်း ၃ နဲ့ Steven Skiena ရဲ့ The Algorithm Design Manual အခန်း ၂ မှာ ထောက်ပြထားတဲ့
+      ထောင်ချောက် ၃ ခုကို အမြဲ သတိထားရပါမယ်။
+      [[mark:s5-t1]] ထောင်ချောက် ၁ — Constant Factors နဲ့ Galactic Algorithms ပါ။ Big-O ဟာ
+      constant c ကို ဖျောက်ထားပေမဲ့ ခုနက ကျွန်တော်တို့ စမ်းပြခဲ့သလို n ၄၃၀ အောက်မှာ 2 n squared
+      က 100 n log base 2 n ထက် ပိုမြန်နေပါတယ်။ တချို့ matrix multiplication algorithm တွေဟာ
+      n0 က စကြဝဠာထဲက အက်တမ်အရေအတွက်ထက် ကြီးနေလို့ လက်တွေ့မှာ ဘယ်တော့မှ မသုံးကြပါဘူး။
+      [[mark:s5-t2]] ထောင်ချောက် ၂ — Multi-variable တွေကို မရောပါနဲ့။ Graph algorithm မှာ
+      O of V plus E ကို O of E လို့ ဖြတ်မချရပါဘူး။ Vertex အများကြီး ရှိပြီး Edge မရှိတဲ့
+      graph မှာ V က ပိုကြီးနေပါတယ်။ String matching မှာလည်း text length n နဲ့ pattern length m
+      နှစ်ခုလုံးကို သီးခြား ရေးရပါတယ်။
+      [[mark:s5-t3]] ထောင်ချောက် ၃ — ကိန်းဂဏန်း တန်ဖိုး W နဲ့ Input Bit Size log base 2 W ကို
+      ရောထွေးခြင်းပါ။ DPV အခန်း ၆ ဒသမ ၄ မှာ ရှင်းပြထားတဲ့ Knapsack O of n times W ဟာ
+      bit အရေအတွက် b အရကြည့်ရင် O of n times 2 power b — Exponential ဖြစ်နေတဲ့
+      Pseudo-Polynomial ထောင်ချောက် ဖြစ်ပါတယ်။ ဒါကို သင်ခန်းစာ ၁၈ မှာ အသေးစိတ် ဆက်လေ့လာပါမယ်။
+    sources:
+      - {
+          title: "Steven S. Skiena — The Algorithm Design Manual, 3rd ed., Ch. 2 (Algorithm Analysis)",
+          url: "https://www.algorist.com/",
+        }
+      - {
+          title: "Dasgupta, Papadimitriou & Vazirani (DPV) — Algorithms, Ch. 6.4 (Knapsack & Pseudo-Polynomial Time)",
+          url: "https://algorithmsbook.com/",
+        }
+    actions:
+      - { id: show-s5, type: slide.show, at: { mark: s5-open }, slideId: s5-pitfalls }
+      - { id: pt-s5-1, type: slide.point, at: { mark: s5-t1 }, target: { x: 0.20, y: 0.56 } }
+      - { id: pt-s5-2, type: slide.point, at: { mark: s5-t2 }, target: { x: 0.50, y: 0.56 } }
+      - { id: pt-s5-3, type: slide.point, at: { mark: s5-t3 }, target: { x: 0.80, y: 0.56 } }
+
+  - id: recap-and-handover
+    chapter: အနှစ်ချုပ်နဲ့ ကိုယ်တိုင် စမ်းသပ်ရမယ့် လေ့ကျင့်ခန်း
+    narration: >-
+      [[mark:s6-open]] သင်ခန်းစာ ၂ ရဲ့ အနှစ်ချုပ် ၄ ချက်ကို ပြန်စုစည်းကြည့်မယ်။
+      [[mark:s6-12]] ပထမ — Logarithm ဆိုတာ ၁ ရောက်တဲ့အထိ တစ်ဝက်ခွဲရတဲ့ အကြိမ်ရေဖြစ်ပြီး
+      base ပြောင်းလဲမှုက constant တစ်ခုပဲ ကွာပါတယ်။ ဒုတိယ — Knuth ရဲ့ O၊ Omega၊ Theta တွေကို
+      witness c1၊ c2၊ n0 အတိအကျ ရှာပြနိုင်မှ တကယ့် သင်္ချာသက်သေပြချက် မြောက်ပါတယ်။
+      [[mark:s6-34]] တတိယ — Jon Bentley ရဲ့ O of n cubed ကနေ O of n Kadane တော်လှန်ရေးက
+      Algorithm ဒီဇိုင်းရဲ့ စွမ်းအားကို သက်သေပြခဲ့ပါတယ်။ စတုတ္ထ — Crossover n0၊ Multi-variable
+      နဲ့ Bit-length ထောင်ချောက်တွေကို Senior Engineer မျက်လုံးနဲ့ စစ်တတ်ရပါမယ်။
+      [[mark:s6-try]] အခု ဒီနေရာမှာ Pause လုပ်ပြီး ကိုယ်တိုင် စမ်းကြည့်ပါ။ algorithm.js ထိပ်က
+      BENTLEY_N ကို ၄၀ ကနေ ၁၂၀ ပြောင်းပြီး Run 3-Way Race ပြန်နှိပ်ကြည့်လိုက်ပါ။ O of n cubed က
+      ၂၉၅,၂၄၀ ကြိမ်အထိ ပေါက်ကွဲသွားချိန်မှာ Kadane က ၁၂၀ ကြိမ်တည်း ဖြစ်နေတာကို ကိုယ်တိုင်
+      မြင်ရပါလိမ့်မယ်။ [[mark:s6-next]] နောက်သင်ခန်းစာ ၃ မှာတော့ Geometric Series ကို သုညကနေ
+      သက်သေပြပြီး Divide and Conquer၊ Merge Sort၊ Karatsuba နဲ့ Master Theorem ကို လေ့လာကြမယ် ခင်ဗျာ။
+    sources:
+      - {
+          title: "Knuth (1976) · CLRS 4e Ch. 3 · GKP Ch. 9 · Kleinberg & Tardos Ch. 2 · Bentley Col. 8",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: show-s6, type: slide.show, at: { mark: s6-open }, slideId: s6-recap }
+      - { id: pt-s6-12, type: slide.point, at: { mark: s6-12 }, target: { x: 0.27, y: 0.44 } }
+      - { id: pt-s6-34, type: slide.point, at: { mark: s6-34 }, target: { x: 0.27, y: 0.72 } }
+      - { id: close-s6, type: slide.close, at: { mark: s6-try } }
+      - id: sel-try
+        type: editor.select
+        at: { mark: s6-try }
+        target:
+          file: algorithm.js
+          text: "export const BENTLEY_N = 40;"
+          occurrence: 1
+      - id: expect-file-kadane
+        type: expect.file
+        at: { afterAction: sel-try }
+        path: algorithm.js
+        contains: "endingHere = Math.max(0, endingHere + arr[i]);"
+
+checks:
+  - { type: timing.p95Ms, max: 300 }

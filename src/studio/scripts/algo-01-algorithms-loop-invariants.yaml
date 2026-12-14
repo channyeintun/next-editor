@@ -1,0 +1,1847 @@
+# Algorithm Analysis & Design (Burmese) — Lesson 01:
+# What Is an Algorithm? RAM Model, Insertion Sort, Summation Math & Loop Invariants
+#
+# Primary Book Sources:
+#   - Donald E. Knuth, The Art of Computer Programming, Vol. 1, §1.1 (Algorithms)
+#   - Cormen, Leiserson, Rivest & Stein (CLRS), Introduction to Algorithms, 4th ed.,
+#     Ch. 1, Ch. 2.1–2.2, Appendix A
+#   - Graham, Knuth & Patashnik (GKP), Concrete Mathematics, 2nd ed., Ch. 2 (Sums)
+#   - Jon Bentley, Programming Pearls, 2nd ed., Column 4 (Writing Correct Programs)
+#   - Jon Kleinberg & Éva Tardos (KT), Algorithm Design, Ch. 1 (Stable Matching / Problem Spec)
+#   - Steven S. Skiena, The Algorithm Design Manual, 3rd ed., Ch. 1 & Ch. 4
+#
+# Validate with:
+#   bun scripts/studio-director.ts src/studio/scripts/algo-01-algorithms-loop-invariants.yaml
+#   bun scripts/studio-compile-check.ts src/studio/scripts/algo-01-algorithms-loop-invariants.yaml
+#   bun scripts/studio-verify-lesson.ts src/studio/scripts/algo-01-algorithms-loop-invariants.yaml
+schemaVersion: 1
+
+lesson:
+  slug: algo-01-algorithms-loop-invariants
+  title: "Algorithm Design 01: Algorithm ဆိုတာ ဘာလဲ — RAM Model၊ Insertion Sort နဲ့ Loop Invariant"
+  locale: my-MM
+  workspace:
+    lessonType: javascript
+    name: Algorithm Design 01 — Loop Invariants
+    entryFilePath: algorithm.js
+    files:
+      package.json: |
+        {
+          "name": "algo-01-loop-invariants",
+          "private": true,
+          "version": "1.0.0",
+          "type": "module",
+          "scripts": {
+            "dev": "vite --host 0.0.0.0 --port 5173 --strictPort"
+          },
+          "devDependencies": {
+            "vite": "5.4.21"
+          }
+        }
+      index.html: |
+        <!doctype html>
+        <html lang="my">
+          <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>Lesson 01: Insertion Sort & Loop Invariant Lab</title>
+            <link rel="stylesheet" href="/style.css" />
+          </head>
+          <body>
+            <main class="lab">
+              <header class="lab-head">
+                <p class="eyebrow">CLRS Ch. 2.1 · Knuth TAOCP §1.1 · Bentley Col. 4</p>
+                <h1 data-testid="lab-title">Insertion Sort &amp; Loop Invariant Lab</h1>
+              </header>
+
+              <section class="controls" aria-label="Input presets and controls">
+                <div class="preset-row">
+                  <button type="button" class="pill active" data-testid="preset-clrs">CLRS [5,2,4,6,1,3]</button>
+                  <button type="button" class="pill" data-testid="preset-best">Best [1..6]</button>
+                  <button type="button" class="pill" data-testid="preset-worst">Worst [6..1]</button>
+                </div>
+                <div class="action-row">
+                  <button type="button" class="btn primary" data-testid="step-btn">Next Pass (j → j+1)</button>
+                  <button type="button" class="btn accent" data-testid="run-all-btn">Run Full Sort</button>
+                  <button type="button" class="btn ghost" data-testid="reset-btn">Reset</button>
+                </div>
+              </section>
+
+              <section class="stage-card" data-testid="bars-stage">
+                <div class="stage-legend">
+                  <span class="leg"><i class="dot sorted"></i>Sorted Prefix A[0..j-1]</span>
+                  <span class="leg"><i class="dot key"></i>Active Key A[j]</span>
+                  <span class="leg"><i class="dot rest"></i>Unsorted Suffix</span>
+                </div>
+                <div class="bars" data-testid="bars-container"></div>
+                <p class="step-caption" data-testid="step-caption"></p>
+              </section>
+
+              <section class="invariant-card" data-testid="invariant-panel">
+                <div class="card-head">
+                  <h2>Loop Invariant Verifier</h2>
+                  <span class="badge pass" data-testid="invariant-status">PASS</span>
+                </div>
+                <ul class="inv-list">
+                  <li>
+                    <span class="inv-name">1. Order (A[0..j-1] sorted)</span>
+                    <strong data-testid="inv-order">PASS</strong>
+                  </li>
+                  <li>
+                    <span class="inv-name">2. Multiset (same elements)</span>
+                    <strong data-testid="inv-multiset">READY</strong>
+                  </li>
+                  <li>
+                    <span class="inv-name">3. Phase</span>
+                    <strong data-testid="inv-phase">Initialization (j = 1)</strong>
+                  </li>
+                </ul>
+              </section>
+
+              <section class="ops-card" data-testid="ops-panel">
+                <div class="metric">
+                  <span class="m-label">Comparisons</span>
+                  <strong data-testid="metric-comps">0</strong>
+                </div>
+                <div class="metric">
+                  <span class="m-label">Shifts</span>
+                  <strong data-testid="metric-shifts">0</strong>
+                </div>
+                <div class="metric">
+                  <span class="m-label">Gauss Bound n(n-1)/2</span>
+                  <strong data-testid="metric-gauss">15</strong>
+                </div>
+              </section>
+            </main>
+            <script type="module" src="/main.js"></script>
+          </body>
+        </html>
+      style.css: |
+        * { box-sizing: border-box; }
+        body {
+          margin: 0;
+          background: #0b1120;
+          color: #e2e8f0;
+          font-family: "Noto Sans Myanmar", system-ui, -apple-system, sans-serif;
+          line-height: 1.45;
+        }
+        .lab {
+          max-width: 520px;
+          margin: 0 auto;
+          padding: 12px 14px 18px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+        .eyebrow {
+          margin: 0 0 2px;
+          font-size: 11px;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+          color: #38bdf8;
+          font-weight: 700;
+        }
+        h1 {
+          margin: 0;
+          font-size: 18px;
+          color: #f8fafc;
+        }
+        .controls {
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+        }
+        .preset-row, .action-row {
+          display: flex;
+          gap: 6px;
+          flex-wrap: wrap;
+        }
+        .pill, .btn {
+          border: 1px solid #334155;
+          border-radius: 8px;
+          padding: 6px 10px;
+          font-size: 12px;
+          font-weight: 600;
+          cursor: pointer;
+          color: #e2e8f0;
+          background: #131c31;
+          transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+        }
+        .pill.active {
+          border-color: #38bdf8;
+          background: #0c2b4a;
+          color: #7dd3fc;
+        }
+        .btn.primary {
+          background: #1d4ed8;
+          border-color: #3b82f6;
+          color: #ffffff;
+        }
+        .btn.accent {
+          background: #0f766e;
+          border-color: #14b8a6;
+          color: #ffffff;
+        }
+        .btn.ghost {
+          background: #1e293b;
+        }
+        .stage-card, .invariant-card, .ops-card {
+          background: #131c31;
+          border: 1px solid #1e293b;
+          border-radius: 12px;
+          padding: 10px 12px;
+        }
+        .stage-legend {
+          display: flex;
+          gap: 10px;
+          flex-wrap: wrap;
+          font-size: 11px;
+          color: #94a3b8;
+          margin-bottom: 8px;
+        }
+        .leg { display: inline-flex; align-items: center; gap: 5px; }
+        .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+        .dot.sorted { background: #22c55e; }
+        .dot.key { background: #fbbf24; }
+        .dot.rest { background: #475569; }
+        .bars {
+          height: 172px;
+          display: flex;
+          align-items: flex-end;
+          justify-content: center;
+          gap: 10px;
+          padding: 20px 4px 4px;
+          border-bottom: 1px solid #1e293b;
+        }
+        .bar-col {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 4px;
+          width: 44px;
+        }
+        .bar {
+          width: 38px;
+          border-radius: 8px 8px 3px 3px;
+          display: flex;
+          align-items: flex-start;
+          justify-content: center;
+          padding-top: 6px;
+          font-weight: 800;
+          font-size: 14px;
+          color: #0b1120;
+          transition: height 0.25s ease, background 0.25s ease, transform 0.25s ease;
+        }
+        .bar.sorted { background: linear-gradient(180deg, #4ade80, #22c55e); }
+        .bar.key {
+          background: linear-gradient(180deg, #fde047, #f59e0b);
+          transform: translateY(-8px);
+          box-shadow: 0 6px 16px rgba(251, 191, 36, 0.35);
+        }
+        .bar.rest { background: #475569; color: #e2e8f0; }
+        .idx { font-size: 11px; color: #94a3b8; font-family: ui-monospace, monospace; }
+        .step-caption {
+          margin: 8px 0 0;
+          font-size: 12px;
+          color: #cbd5e1;
+          min-height: 18px;
+        }
+        .card-head {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          margin-bottom: 6px;
+        }
+        .card-head h2 { margin: 0; font-size: 13px; color: #f8fafc; }
+        .badge {
+          font-size: 11px;
+          font-weight: 800;
+          padding: 2px 8px;
+          border-radius: 999px;
+        }
+        .badge.pass { background: #14532d; color: #86efac; }
+        .badge.fail { background: #7f1d1d; color: #fca5a5; }
+        .inv-list {
+          list-style: none;
+          margin: 0;
+          padding: 0;
+          display: flex;
+          flex-direction: column;
+          gap: 4px;
+          font-size: 12px;
+        }
+        .inv-list li {
+          display: flex;
+          justify-content: space-between;
+          color: #cbd5e1;
+        }
+        .inv-list strong { color: #4ade80; font-family: ui-monospace, monospace; }
+        .inv-list strong.fail { color: #f87171; }
+        .ops-card {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 8px;
+          text-align: center;
+        }
+        .m-label { display: block; font-size: 10px; color: #94a3b8; }
+        .metric strong { font-size: 18px; color: #38bdf8; font-family: ui-monospace, monospace; }
+      algorithm.js: |
+        // CLRS 4th ed., Chapter 2.1 — INSERTION-SORT(A, n)
+        // Loop Invariant: At the start of each iteration j (1 <= j <= n),
+        // the subarray A[0 .. j-1] consists of the elements originally in
+        // A[0 .. j-1], but in sorted order.
+
+        export const PRESETS = {
+          clrs: [5, 2, 4, 6, 1, 3],
+          best: [1, 2, 3, 4, 5, 6],
+          worst: [6, 5, 4, 3, 2, 1],
+        };
+
+        export function isSortedPrefix(arr, length) {
+          for (let k = 1; k < length; k += 1) {
+            if (arr[k - 1] > arr[k]) return false;
+          }
+          return true;
+        }
+
+        export function checkMultisetPreserved(original, current, length) {
+          return "PENDING";
+        }
+
+        // Executes one outer pass for index j and records RAM operations.
+        export function insertionPass(state) {
+          const arr = [...state.arr];
+          const j = state.j;
+          if (j >= arr.length) return state;
+
+          const key = arr[j];
+          let i = j - 1;
+          let comparisons = state.comparisons;
+          let shifts = state.shifts;
+
+          while (i >= 0) {
+            comparisons += 1;
+            if (arr[i] > key) {
+              arr[i + 1] = arr[i];
+              shifts += 1;
+              i -= 1;
+            } else {
+              break;
+            }
+          }
+          arr[i + 1] = key;
+
+          const nextJ = j + 1;
+          return {
+            original: state.original,
+            arr,
+            j: nextJ,
+            lastKey: key,
+            insertedAt: i + 1,
+            comparisons,
+            shifts,
+          };
+        }
+
+        export function runInsertionSort(input) {
+          let state = {
+            original: [...input],
+            arr: [...input],
+            j: 1,
+            lastKey: null,
+            insertedAt: null,
+            comparisons: 0,
+            shifts: 0,
+          };
+          while (state.j < state.arr.length) {
+            state = insertionPass(state);
+          }
+          return state;
+        }
+      main.js: |
+        import {
+          PRESETS,
+          checkMultisetPreserved,
+          insertionPass,
+          isSortedPrefix,
+          runInsertionSort,
+        } from "./algorithm.js";
+
+        const barsEl = document.querySelector('[data-testid="bars-container"]');
+        const captionEl = document.querySelector('[data-testid="step-caption"]');
+        const statusEl = document.querySelector('[data-testid="invariant-status"]');
+        const orderEl = document.querySelector('[data-testid="inv-order"]');
+        const multisetEl = document.querySelector('[data-testid="inv-multiset"]');
+        const phaseEl = document.querySelector('[data-testid="inv-phase"]');
+        const compsEl = document.querySelector('[data-testid="metric-comps"]');
+        const shiftsEl = document.querySelector('[data-testid="metric-shifts"]');
+        const gaussEl = document.querySelector('[data-testid="metric-gauss"]');
+
+        const presetButtons = {
+          clrs: document.querySelector('[data-testid="preset-clrs"]'),
+          best: document.querySelector('[data-testid="preset-best"]'),
+          worst: document.querySelector('[data-testid="preset-worst"]'),
+        };
+
+        let activePreset = "clrs";
+        let state = makeInitial(PRESETS.clrs);
+
+        function makeInitial(arr) {
+          return {
+            original: [...arr],
+            arr: [...arr],
+            j: 1,
+            lastKey: null,
+            insertedAt: null,
+            comparisons: 0,
+            shifts: 0,
+          };
+        }
+
+        function render() {
+          const maxVal = Math.max(...state.arr, 1);
+          barsEl.innerHTML = "";
+          state.arr.forEach((value, idx) => {
+            const col = document.createElement("div");
+            col.className = "bar-col";
+            const bar = document.createElement("div");
+            let role = "rest";
+            if (idx < state.j) role = "sorted";
+            else if (idx === state.j) role = "key";
+            bar.className = `bar ${role}`;
+            bar.style.height = `${Math.round((value / maxVal) * 104) + 24}px`;
+            bar.textContent = String(value);
+            const label = document.createElement("span");
+            label.className = "idx";
+            label.textContent = `A[${idx}]`;
+            col.append(bar, label);
+            barsEl.append(col);
+          });
+
+          const n = state.arr.length;
+          const orderOk = isSortedPrefix(state.arr, state.j);
+          const multisetResult = checkMultisetPreserved(state.original, state.arr, state.j);
+          const multisetOk = multisetResult === "PASS" || multisetResult === "PENDING";
+
+          orderEl.textContent = orderOk ? "PASS" : "FAIL";
+          orderEl.className = orderOk ? "" : "fail";
+          multisetEl.textContent = multisetResult;
+          multisetEl.className = multisetOk ? "" : "fail";
+
+          const overall = orderOk && multisetOk;
+          statusEl.textContent = overall ? "INVARIANT PASS" : "INVARIANT FAIL";
+          statusEl.className = `badge ${overall ? "pass" : "fail"}`;
+
+          if (state.j === 1 && state.lastKey === null) {
+            phaseEl.textContent = "Initialization (j = 1)";
+            captionEl.textContent = `Ready: sorted prefix A[0..0] = [${state.arr[0]}], next key A[1] = ${state.arr[1]}`;
+          } else if (state.j < n) {
+            phaseEl.textContent = `Maintenance (j = ${state.j})`;
+            captionEl.textContent = `Inserted key ${state.lastKey} at A[${state.insertedAt}]. Sorted prefix length: ${state.j}`;
+          } else {
+            phaseEl.textContent = `Termination (j = ${n})`;
+            captionEl.textContent = `Done! Entire array [${state.arr.join(", ")}] is sorted.`;
+          }
+
+          compsEl.textContent = String(state.comparisons);
+          shiftsEl.textContent = String(state.shifts);
+          gaussEl.textContent = String((n * (n - 1)) / 2);
+
+          Object.entries(presetButtons).forEach(([key, btn]) => {
+            btn.classList.toggle("active", key === activePreset);
+          });
+        }
+
+        function setPreset(name) {
+          activePreset = name;
+          state = makeInitial(PRESETS[name]);
+          render();
+        }
+
+        presetButtons.clrs.addEventListener("click", () => setPreset("clrs"));
+        presetButtons.best.addEventListener("click", () => setPreset("best"));
+        presetButtons.worst.addEventListener("click", () => setPreset("worst"));
+
+        document.querySelector('[data-testid="step-btn"]').addEventListener("click", () => {
+          state = insertionPass(state);
+          render();
+        });
+
+        document.querySelector('[data-testid="run-all-btn"]').addEventListener("click", () => {
+          state = runInsertionSort(PRESETS[activePreset]);
+          render();
+        });
+
+        document.querySelector('[data-testid="reset-btn"]').addEventListener("click", () => {
+          state = makeInitial(PRESETS[activePreset]);
+          render();
+        });
+
+        render();
+      study-notes.md: |
+        # Lesson 01: Algorithm ဆိုတာ ဘာလဲ — RAM Model၊ Insertion Sort နဲ့ Loop Invariant
+
+        ## ကိုးကားစာအုပ်များ (Canonical Books)
+        1. **Donald E. Knuth** — *The Art of Computer Programming (TAOCP)*, Vol. 1, §1.1 (Algorithms)
+        2. **Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest & Clifford Stein (CLRS)** — *Introduction to Algorithms*, 4th ed., Ch. 1, Ch. 2.1–2.2, Appendix A
+        3. **Ronald L. Graham, Donald E. Knuth & Oren Patashnik (GKP)** — *Concrete Mathematics*, 2nd ed., Ch. 2 (Sums)
+        4. **Jon Bentley** — *Programming Pearls*, 2nd ed., Column 4 (Writing Correct Programs)
+        5. **Jon Kleinberg & Éva Tardos (KT)** — *Algorithm Design*, Ch. 1
+
+        ## ၁။ Knuth ရဲ့ Algorithm ဂုဏ်သတ္တိ ၅ ချက် (TAOCP Vol. 1, §1.1)
+        - **Finiteness** — အဆင့်အရေအတွက် အကန့်အသတ်အတွင်း ပြီးဆုံးရမည်
+        - **Definiteness** — အဆင့်တိုင်း မရေမရာ မရှိဘဲ တိကျရမည်
+        - **Input** — သွင်းအားစု ၀ ခု သို့မဟုတ် အထက် ရှိရမည်
+        - **Output** — သွင်းအားစုနှင့် ဆက်စပ်သော ရလဒ် အနည်းဆုံး ၁ ခု ထွက်ရမည်
+        - **Effectiveness** — အခြေခံ လုပ်ဆောင်ချက်များဖြင့် အချိန်ကန့်သတ်အတွင်း လက်တွေ့ လုပ်နိုင်ရမည်
+
+        ## ၂။ သင်္ချာအခြေခံ — Gauss ရဲ့ Summation Proof (GKP Ch. 2, CLRS App. A)
+        - `1 + 2 + ... + (n - 1) = n(n - 1) / 2`
+        - အရှေ့မှ အနောက်နှင့် အနောက်မှ အရှေ့ ပေါင်းလိုက်လျှင် အတွဲ `(n - 1)` တွဲတိုင်းက `n` ဖြစ်သောကြောင့် နှစ်ဆပေါင်းလဒ်သည် `n(n - 1)` ဖြစ်ပြီး တစ်ဝက်ခွဲသော် `n(n - 1) / 2` ရသည်။
+
+        ## ၃။ Loop Invariant သက်သေပြချက် (CLRS Ch. 2.1)
+        - **Initialization** — Loop မစခင် (`j = 1`) တွင် `A[0..0]` သည် တစ်လုံးတည်းဖြစ်၍ စီပြီးသားဖြစ်သည်။
+        - **Maintenance** — `j` မတိုင်ခင် `A[0..j-1]` မှန်လျှင် `key = A[j]` ကို နေရာမှန် ထည့်ပြီးနောက် `A[0..j]` လည်း ဆက်မှန်သည်။
+        - **Termination** — `j = n` တွင် loop ရပ်ပြီး `A[0..n-1]` တစ်ခုလုံး စီပြီးသားဖြစ်ကြောင်း သေချာသည်။
+
+        ## ၄။ ကိုယ်တိုင် စမ်းသပ်ရန် လေ့ကျင့်ခန်း (Pause & Try)
+        - `algorithm.js` ထဲက `while (i >= 0)` ကို `while (i > 0)` လို့ မှားပြင်ပြီး Run ကြည့်ပါ — Loop Invariant Verifier က ဘယ်အဆင့်မှာ `FAIL` ဖမ်းပြသလဲ ကြည့်ပါ။
+        - ထို့နောက် `arr[i] > key` ကို `arr[i] < key` ပြောင်းပြီး ကြီးစဉ်ငယ်လိုက် (Descending) အတွက် Invariant ကို ဘယ်လို ပြန်ရေးရမလဲ စဉ်းစားပါ။
+
+  slides:
+    - id: s1-knuth-five
+      contentType: html
+      name: "Knuth ရဲ့ Algorithm ဂုဏ်သတ္တိ ၅ ချက်"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 26px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
+            .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
+            @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+            @keyframes glow{0%,100%{stroke-opacity:.55}50%{stroke-opacity:1}}
+            .p1{animation:fadeUp .55s .05s ease-out both}.p2{animation:fadeUp .55s .18s ease-out both}
+            .p3{animation:fadeUp .55s .31s ease-out both}.p4{animation:fadeUp .55s .44s ease-out both}
+            .p5{animation:fadeUp .55s .57s ease-out both}.prob{animation:fadeUp .65s .72s ease-out both}
+            .ring{animation:glow 2.4s ease-in-out infinite}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="90" y="78" class="tag" fill="#38bdf8">MODULE 1 · LESSON 01 · FOUNDATIONS OF ALGORITHMS</text>
+          <text x="90" y="138" class="title">Algorithm ဆိုတာ Code အတိုလေး မဟုတ် — Knuth ရဲ့ ဂုဏ်သတ္တိ ၅ ချက်</text>
+
+          <g class="p1">
+            <rect x="90" y="195" width="268" height="270" rx="20" fill="#111d35" stroke="#38bdf8" stroke-width="2.5"/>
+            <text x="120" y="248" class="tag" fill="#38bdf8">01 · FINITENESS</text>
+            <text x="120" y="300" class="h2">အဆုံးသတ်ရှိခြင်း</text>
+            <text x="120" y="352" class="body">အဆင့်အကန့်အသတ်</text>
+            <text x="120" y="388" class="body">အတွင်း မဖြစ်မနေ</text>
+            <text x="120" y="424" class="body">ရပ်တန့်ပြီးဆုံးရမည်</text>
+          </g>
+          <g class="p2">
+            <rect x="378" y="195" width="268" height="270" rx="20" fill="#111d35" stroke="#a78bfa" stroke-width="2.5"/>
+            <text x="408" y="248" class="tag" fill="#a78bfa">02 · DEFINITENESS</text>
+            <text x="408" y="300" class="h2">တိကျပြတ်သားခြင်း</text>
+            <text x="408" y="352" class="body">အဆင့်တိုင်းမှာ</text>
+            <text x="408" y="388" class="body">မရေမရာ မရှိဘဲ</text>
+            <text x="408" y="424" class="body">အဓိပ္ပာယ်တစ်မျိုးတည်း</text>
+          </g>
+          <g class="p3">
+            <rect x="666" y="195" width="268" height="270" rx="20" fill="#111d35" stroke="#fbbf24" stroke-width="2.5"/>
+            <text x="696" y="248" class="tag" fill="#fbbf24">03 · INPUT</text>
+            <text x="696" y="300" class="h2">သွင်းအားစု</text>
+            <text x="696" y="352" class="body">သတ်မှတ်ထားတဲ့</text>
+            <text x="696" y="388" class="body">နယ်ပယ်ထဲကနေ</text>
+            <text x="696" y="424" class="body">Input ၀ ခုနှင့်အထက်</text>
+          </g>
+          <g class="p4">
+            <rect x="954" y="195" width="268" height="270" rx="20" fill="#111d35" stroke="#4ade80" stroke-width="2.5"/>
+            <text x="984" y="248" class="tag" fill="#4ade80">04 · OUTPUT</text>
+            <text x="984" y="300" class="h2">ထွက်ရှိလဒ်</text>
+            <text x="984" y="352" class="body">Input နဲ့ တိကျစွာ</text>
+            <text x="984" y="388" class="body">ဆက်စပ်နေတဲ့ ရလဒ်</text>
+            <text x="984" y="424" class="body">အနည်းဆုံး ၁ ခု</text>
+          </g>
+          <g class="p5">
+            <rect x="1242" y="195" width="268" height="270" rx="20" fill="#111d35" stroke="#f87171" stroke-width="2.5"/>
+            <text x="1272" y="248" class="tag" fill="#f87171">05 · EFFECTIVENESS</text>
+            <text x="1272" y="300" class="h2">လက်တွေ့တွက်နိုင်ခြင်း</text>
+            <text x="1272" y="352" class="body">အခြေခံအဆင့်တွေနဲ့</text>
+            <text x="1272" y="388" class="body">စက္ကူနဲ့ ခဲတံဖြင့်ပင်</text>
+            <text x="1272" y="424" class="body">တိကျစွာ လုပ်နိုင်ခြင်း</text>
+          </g>
+
+          <g class="prob">
+            <rect x="90" y="520" width="1420" height="250" rx="24" fill="#0f1d32" stroke="#38bdf8" stroke-width="2.5" class="ring"/>
+            <text x="135" y="575" class="tag" fill="#7dd3fc">PROBLEM SPECIFICATION VS. ALGORITHM (CLRS CH. 1 · KLEINBERG &amp; TARDOS CH. 1)</text>
+            <rect x="135" y="605" width="380" height="125" rx="16" fill="#17253f" stroke="#fbbf24" stroke-width="2"/>
+            <text x="325" y="655" text-anchor="middle" class="h2" fill="#fde047">Input Instance</text>
+            <text x="325" y="698" text-anchor="middle" class="body">⟨a₁, a₂, …, aₙ⟩ (Sorting)</text>
+            <path d="M535 668 L625 668" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+            <polygon points="625,656 648,668 625,680" fill="#38bdf8"/>
+            <rect x="665" y="605" width="310" height="125" rx="16" fill="#102a43" stroke="#38bdf8" stroke-width="3"/>
+            <text x="820" y="655" text-anchor="middle" class="h2" fill="#7dd3fc">Algorithm</text>
+            <text x="820" y="698" text-anchor="middle" class="body">မှန်ကန်ပြီး ရပ်တန့်သော နည်း</text>
+            <path d="M995 668 L1085 668" stroke="#4ade80" stroke-width="4" stroke-linecap="round"/>
+            <polygon points="1085,656 1108,668 1085,680" fill="#4ade80"/>
+            <rect x="1125" y="605" width="340" height="125" rx="16" fill="#0d281f" stroke="#4ade80" stroke-width="2"/>
+            <text x="1295" y="655" text-anchor="middle" class="h2" fill="#86efac">Correct Output</text>
+            <text x="1295" y="698" text-anchor="middle" class="body">a'₁ ≤ a'₂ ≤ … ≤ a'ₙ</text>
+          </g>
+
+          <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
+          <text x="116" y="844" class="cite">Books: D. E. Knuth, TAOCP Vol. 1 §1.1 · Cormen, Leiserson, Rivest &amp; Stein (CLRS 4e) Ch. 1.1 · Kleinberg &amp; Tardos, Algorithm Design Ch. 1</text>
+        </svg>
+
+    - id: s2-ram-model
+      contentType: html
+      name: "RAM Model — စက်မရွေး ခွဲခြမ်းစိတ်ဖြာနိုင်တဲ့ သင်္ချာမော်ဒယ်"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 21px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .mono{font:700 22px ui-monospace,monospace;fill:#7dd3fc}
+            .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
+            .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
+            @keyframes pulseCell{0%,100%{fill:#17253f}50%{fill:#1e3a5f}}
+            @keyframes flowDot{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
+            .cell-hi{animation:pulseCell 1.8s ease-in-out infinite}
+            .bus{stroke-dasharray:12 8;animation:flowDot 1.4s linear infinite}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="90" y="78" class="tag" fill="#a78bfa">MODEL OF COMPUTATION · CLRS 4TH ED. CHAPTER 2.2</text>
+          <text x="90" y="138" class="title">Laptop အမြန်နှုန်းနဲ့ မတိုင်းဘဲ RAM Model နဲ့ ဘာလို့ တွက်ကြတာလဲ?</text>
+
+          <rect x="90" y="200" width="660" height="575" rx="24" fill="#111d35" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="130" y="255" class="tag" fill="#38bdf8">RANDOM-ACCESS MACHINE (RAM)</text>
+          <rect x="145" y="290" width="230" height="170" rx="18" fill="#17253f" stroke="#fbbf24" stroke-width="2.5"/>
+          <text x="260" y="348" text-anchor="middle" class="h2" fill="#fde047">1 CPU</text>
+          <text x="260" y="392" text-anchor="middle" class="body">တစ်ကြောင်းချင်း</text>
+          <text x="260" y="426" text-anchor="middle" class="body">အစဉ်လိုက် လုပ်</text>
+
+          <line x1="375" y1="375" x2="465" y2="375" stroke="#38bdf8" stroke-width="5" class="bus"/>
+
+          <g>
+            <rect x="470" y="285" width="235" height="44" rx="8" fill="#17253f" stroke="#475569" stroke-width="1.5"/>
+            <text x="588" y="314" text-anchor="middle" class="mono">Mem[0] = 5</text>
+            <rect x="470" y="337" width="235" height="44" rx="8" class="cell-hi" stroke="#38bdf8" stroke-width="2"/>
+            <text x="588" y="366" text-anchor="middle" class="mono">Mem[1] = 2 ← O(1)</text>
+            <rect x="470" y="389" width="235" height="44" rx="8" fill="#17253f" stroke="#475569" stroke-width="1.5"/>
+            <text x="588" y="418" text-anchor="middle" class="mono">Mem[2] = 4</text>
+            <rect x="470" y="441" width="235" height="44" rx="8" fill="#17253f" stroke="#475569" stroke-width="1.5"/>
+            <text x="588" y="470" text-anchor="middle" class="mono">Mem[i] = …</text>
+          </g>
+
+          <rect x="130" y="520" width="580" height="220" rx="18" fill="#0d1729" stroke="#334155" stroke-width="1.5"/>
+          <text x="160" y="566" class="h2" fill="#4ade80">Constant-Time O(1) အခြေခံ အဆင့်များ</text>
+          <text x="160" y="616" class="body">• သင်္ချာတွက်ချက်မှု (+, −, ×, ÷, နှိုင်းယှဉ်ခြင်း)</text>
+          <text x="160" y="658" class="body">• Memory cell တစ်ခုကို တိုက်ရိုက် ဖတ်ခြင်း / ရေးခြင်း</text>
+          <text x="160" y="700" class="body">• Branch, Loop Control နဲ့ Function Call</text>
+
+          <rect x="800" y="200" width="710" height="575" rx="24" fill="#1a1628" stroke="#a78bfa" stroke-width="2.5"/>
+          <text x="840" y="255" class="tag" fill="#c4b5fd">WHY THIS MATTERS FOR RIGOR &amp; ENGINEERING</text>
+          <text x="840" y="320" class="h2" fill="#fde047">၁။ Hardware နဲ့ Language မရွေး တိုင်းတာနိုင်</text>
+          <text x="840" y="365" class="body">M4 Mac မှာ 1ms ကြာတာနဲ့ ဖုန်းဟောင်းမှာ 20ms ကြာတာကို</text>
+          <text x="840" y="401" class="body">မယှဉ်ဘဲ Input အရွယ် n ပေါ်မူတည်တဲ့ အဆင့်အရေအတွက် T(n) ကို တွက်</text>
+
+          <text x="840" y="478" class="h2" fill="#4ade80">၂။ Input Size (n) နဲ့ Running Time T(n)</text>
+          <text x="840" y="523" class="body">Sorting မှာ n ဆိုတာ array ထဲက element အရေအတွက် ဖြစ်ပြီး</text>
+          <text x="840" y="559" class="body">T(n) ဆိုတာ RAM အခြေခံအဆင့် စုစုပေါင်း အရေအတွက် ဖြစ်တယ်</text>
+
+          <text x="840" y="636" class="h2" fill="#f87171">၃။ Senior Engineer သတိပြုရမယ့် ကန့်သတ်ချက်</text>
+          <text x="840" y="681" class="body">RAM model က Memory တိုင်း ၁ ဆင့်လို့ ယူဆပေမဲ့ တကယ့် CPU မှာ</text>
+          <text x="840" y="717" class="body">L1 Cache (~1 ns) နဲ့ RAM (~100 ns) က အဆ ၁၀၀ ကွာခြားတယ်</text>
+
+          <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
+          <text x="116" y="844" class="cite">Books: CLRS 4th ed., Ch. 2.2 (Analyzing Algorithms — RAM Model) · Skiena, The Algorithm Design Manual Ch. 2.1</text>
+        </svg>
+
+    - id: s3-cards-insertion
+      contentType: html
+      name: "Insertion Sort — CLRS Figure 2.2 ဖဲချပ်စီနည်း"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 21px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .num{font:800 44px ui-monospace,monospace;fill:#090f1d}
+            .idx{font:700 20px ui-monospace,monospace;fill:#94a3b8}
+            .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
+            .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
+            @keyframes liftKey{0%,100%{transform:translateY(0)}45%,65%{transform:translateY(-36px)}}
+            @keyframes shiftRight{0%,20%,100%{transform:translateX(0)}55%,75%{transform:translateX(18px)}}
+            .keycard{animation:liftKey 3.2s ease-in-out infinite}
+            .shiftcard{animation:shiftRight 3.2s ease-in-out infinite}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="90" y="78" class="tag" fill="#fbbf24">CLRS 4TH ED. CHAPTER 2.1 · FIGURE 2.2 WORKED TRACE</text>
+          <text x="90" y="138" class="title">Insertion Sort: ဘယ်ဘက်လက်ထဲက စီပြီးသား ဖဲချပ်တွေထဲ ထိုးထည့်ခြင်း</text>
+
+          <rect x="90" y="205" width="1420" height="340" rx="24" fill="#111d35" stroke="#334155" stroke-width="2"/>
+          <text x="140" y="255" class="tag" fill="#4ade80">SORTED PREFIX A[0..j-1] (INVARIANT ZONE)</text>
+          <text x="680" y="255" class="tag" fill="#fbbf24">KEY = A[j] (j = 2)</text>
+          <text x="960" y="255" class="tag" fill="#94a3b8">UNSORTED SUFFIX</text>
+
+          <rect x="130" y="280" width="465" height="215" rx="18" fill="#0d281f" stroke="#22c55e" stroke-width="2.5" stroke-dasharray="10 6"/>
+
+          <g>
+            <rect x="160" y="315" width="150" height="145" rx="16" fill="#4ade80"/>
+            <text x="235" y="405" text-anchor="middle" class="num">2</text>
+            <text x="235" y="520" text-anchor="middle" class="idx">A[0]</text>
+          </g>
+          <g class="shiftcard">
+            <rect x="360" y="315" width="150" height="145" rx="16" fill="#4ade80" stroke="#38bdf8" stroke-width="4"/>
+            <text x="435" y="405" text-anchor="middle" class="num">5</text>
+            <text x="435" y="445" text-anchor="middle" font-size="18" font-weight="700" fill="#0b1120">5 &gt; 4 → Shift</text>
+            <text x="435" y="520" text-anchor="middle" class="idx">A[1] (i)</text>
+          </g>
+          <g class="keycard">
+            <rect x="650" y="315" width="150" height="145" rx="16" fill="#fbbf24"/>
+            <text x="725" y="405" text-anchor="middle" class="num">4</text>
+            <text x="725" y="445" text-anchor="middle" font-size="18" font-weight="800" fill="#0b1120">key</text>
+          </g>
+          <text x="725" y="520" text-anchor="middle" class="idx">A[2] (j)</text>
+
+          <g>
+            <rect x="920" y="315" width="150" height="145" rx="16" fill="#475569"/>
+            <text x="995" y="405" text-anchor="middle" class="num" fill="#f8fafc">6</text>
+            <text x="995" y="520" text-anchor="middle" class="idx">A[3]</text>
+          </g>
+          <g>
+            <rect x="1115" y="315" width="150" height="145" rx="16" fill="#475569"/>
+            <text x="1190" y="405" text-anchor="middle" class="num" fill="#f8fafc">1</text>
+            <text x="1190" y="520" text-anchor="middle" class="idx">A[4]</text>
+          </g>
+          <g>
+            <rect x="1310" y="315" width="150" height="145" rx="16" fill="#475569"/>
+            <text x="1385" y="405" text-anchor="middle" class="num" fill="#f8fafc">3</text>
+            <text x="1385" y="520" text-anchor="middle" class="idx">A[5]</text>
+          </g>
+
+          <rect x="90" y="580" width="690" height="195" rx="20" fill="#131f38" stroke="#38bdf8" stroke-width="2"/>
+          <text x="128" y="632" class="h2" fill="#7dd3fc">ဘာလို့ Swap မလုပ်ဘဲ Shift လုပ်တာလဲ?</text>
+          <text x="128" y="682" class="body">• Swap တစ်ကြိမ် = Memory write ၃ ကြိမ် (temp သုံးရ)</text>
+          <text x="128" y="724" class="body">• Key ကို ကိုင်ထားပြီး ညာဘက်ရွှေ့ = Write ၁ ကြိမ်တည်း (3× သက်သာ)</text>
+
+          <rect x="820" y="580" width="690" height="195" rx="20" fill="#131f38" stroke="#4ade80" stroke-width="2"/>
+          <text x="858" y="632" class="h2" fill="#86efac">In-Place &amp; Stable ဂုဏ်သတ္တိ ၂ ခု</text>
+          <text x="858" y="682" class="body">• In-Place: အပို array မလိုဘဲ O(1) memory နဲ့ စီနိုင်တယ်</text>
+          <text x="858" y="724" class="body">• Stable: တန်ဖိုးတူ (A[i] &gt; key စစ်) မူလ အစဉ်အတိုင်း မပျက်ဘူး</text>
+
+          <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
+          <text x="116" y="844" class="cite">Books: CLRS 4th ed., Ch. 2.1 (Insertion Sort, Fig. 2.2) · Sedgewick &amp; Wayne, Algorithms 4e Ch. 2.1</text>
+        </svg>
+
+    - id: s4-sigma-gauss
+      contentType: html
+      name: "သင်္ချာအခြေခံ — Sigma ပေါင်းလဒ်နဲ့ Gauss ရဲ့ n(n-1)/2 သက်သေပြချက်"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 21px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .math{font:800 32px ui-monospace,monospace;fill:#fde047}
+            .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
+            .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
+            @keyframes popIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+            .g1{animation:popIn .6s .1s ease-out both}.g2{animation:popIn .6s .45s ease-out both}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="90" y="78" class="tag" fill="#fbbf24">MATH FROM SCRATCH · GRAHAM, KNUTH &amp; PATASHNIK (CONCRETE MATHEMATICS CH. 2)</text>
+          <text x="90" y="138" class="title">Σ (Sigma) သင်္ကေတနဲ့ 1 + 2 + … + (n−1) ကို အလွတ်မကျက်ဘဲ သက်သေပြမယ်</text>
+
+          <rect x="90" y="195" width="660" height="585" rx="24" fill="#111d35" stroke="#38bdf8" stroke-width="2.5" class="g1"/>
+          <text x="130" y="248" class="tag" fill="#38bdf8">1. READING SIGMA NOTATION FROM ZERO</text>
+          <rect x="130" y="280" width="580" height="115" rx="16" fill="#0d1729" stroke="#38bdf8" stroke-width="2"/>
+          <text x="420" y="352" text-anchor="middle" class="math">Σ (j = 1 to n−1) j  =  1 + 2 + 3 + … + (n−1)</text>
+          <text x="130" y="445" class="body">• Σ ဆိုတာ programming ထဲက for loop နဲ့ အတူတူပါပဲ</text>
+          <text x="130" y="490" class="body">• j = 1 က စပြီး n − 1 အထိ တစ်လုံးချင်း လှည့်ပေါင်းတာ</text>
+          <text x="130" y="555" class="h2" fill="#fde047">Gauss ရဲ့ အတွဲဖွဲ့ သက်သေပြချက် (n = 6 ဥပမာ)</text>
+          <text x="130" y="610" class="math" fill="#7dd3fc" style="font-size:26px">  S =  1 +  2 +  3 +  4 +  5</text>
+          <text x="130" y="654" class="math" fill="#f472b6" style="font-size:26px">+ S =  5 +  4 +  3 +  2 +  1</text>
+          <line x1="130" y1="674" x2="660" y2="674" stroke="#94a3b8" stroke-width="2"/>
+          <text x="130" y="716" class="math" fill="#4ade80" style="font-size:26px"> 2S =  6 +  6 +  6 +  6 +  6 = 5 × 6 = 30</text>
+          <text x="130" y="758" class="body" fill="#86efac">→ S = 30 ÷ 2 = 15  (ယေဘုယျ: S = n(n − 1) / 2)</text>
+
+          <rect x="790" y="195" width="720" height="585" rx="24" fill="#111d35" stroke="#4ade80" stroke-width="2.5" class="g2"/>
+          <text x="830" y="248" class="tag" fill="#4ade80">2. GEOMETRIC AREA PROOF (2 TRIANGLES = 1 RECTANGLE)</text>
+          <text x="830" y="298" class="body">အပြာတြိဂံ (S) နဲ့ ပန်းရောင်တြိဂံ (S) ပေါင်းရင် (n−1) × n ထောင့်မှန်စတုဂံ ဖြစ်</text>
+
+          <!-- 5 columns x 6 rows grid (n=6): blue bottom-left stair (1,2,3,4,5), pink top-right stair (5,4,3,2,1) -->
+          <g transform="translate(885, 345)">
+            <!-- Col 1: 1 blue, 5 pink -->
+            <rect x="0" y="0" width="90" height="44" rx="6" fill="#ec4899" fill-opacity=".85" stroke="#0b1120" stroke-width="3"/>
+            <rect x="0" y="48" width="90" height="44" rx="6" fill="#ec4899" fill-opacity=".85" stroke="#0b1120" stroke-width="3"/>
+            <rect x="0" y="96" width="90" height="44" rx="6" fill="#ec4899" fill-opacity=".85" stroke="#0b1120" stroke-width="3"/>
+            <rect x="0" y="144" width="90" height="44" rx="6" fill="#ec4899" fill-opacity=".85" stroke="#0b1120" stroke-width="3"/>
+            <rect x="0" y="192" width="90" height="44" rx="6" fill="#ec4899" fill-opacity=".85" stroke="#0b1120" stroke-width="3"/>
+            <rect x="0" y="240" width="90" height="44" rx="6" fill="#38bdf8" stroke="#0b1120" stroke-width="3"/>
+            <!-- Col 2: 2 blue, 4 pink -->
+            <rect x="98" y="0" width="90" height="44" rx="6" fill="#ec4899" fill-opacity=".85" stroke="#0b1120" stroke-width="3"/>
+            <rect x="98" y="48" width="90" height="44" rx="6" fill="#ec4899" fill-opacity=".85" stroke="#0b1120" stroke-width="3"/>
+            <rect x="98" y="96" width="90" height="44" rx="6" fill="#ec4899" fill-opacity=".85" stroke="#0b1120" stroke-width="3"/>
+            <rect x="98" y="144" width="90" height="44" rx="6" fill="#ec4899" fill-opacity=".85" stroke="#0b1120" stroke-width="3"/>
+            <rect x="98" y="192" width="90" height="44" rx="6" fill="#38bdf8" stroke="#0b1120" stroke-width="3"/>
+            <rect x="98" y="240" width="90" height="44" rx="6" fill="#38bdf8" stroke="#0b1120" stroke-width="3"/>
+            <!-- Col 3: 3 blue, 3 pink -->
+            <rect x="196" y="0" width="90" height="44" rx="6" fill="#ec4899" fill-opacity=".85" stroke="#0b1120" stroke-width="3"/>
+            <rect x="196" y="48" width="90" height="44" rx="6" fill="#ec4899" fill-opacity=".85" stroke="#0b1120" stroke-width="3"/>
+            <rect x="196" y="96" width="90" height="44" rx="6" fill="#ec4899" fill-opacity=".85" stroke="#0b1120" stroke-width="3"/>
+            <rect x="196" y="144" width="90" height="44" rx="6" fill="#38bdf8" stroke="#0b1120" stroke-width="3"/>
+            <rect x="196" y="192" width="90" height="44" rx="6" fill="#38bdf8" stroke="#0b1120" stroke-width="3"/>
+            <rect x="196" y="240" width="90" height="44" rx="6" fill="#38bdf8" stroke="#0b1120" stroke-width="3"/>
+            <!-- Col 4: 4 blue, 2 pink -->
+            <rect x="294" y="0" width="90" height="44" rx="6" fill="#ec4899" fill-opacity=".85" stroke="#0b1120" stroke-width="3"/>
+            <rect x="294" y="48" width="90" height="44" rx="6" fill="#ec4899" fill-opacity=".85" stroke="#0b1120" stroke-width="3"/>
+            <rect x="294" y="96" width="90" height="44" rx="6" fill="#38bdf8" stroke="#0b1120" stroke-width="3"/>
+            <rect x="294" y="144" width="90" height="44" rx="6" fill="#38bdf8" stroke="#0b1120" stroke-width="3"/>
+            <rect x="294" y="192" width="90" height="44" rx="6" fill="#38bdf8" stroke="#0b1120" stroke-width="3"/>
+            <rect x="294" y="240" width="90" height="44" rx="6" fill="#38bdf8" stroke="#0b1120" stroke-width="3"/>
+            <!-- Col 5: 5 blue, 1 pink -->
+            <rect x="392" y="0" width="90" height="44" rx="6" fill="#ec4899" fill-opacity=".85" stroke="#0b1120" stroke-width="3"/>
+            <rect x="392" y="48" width="90" height="44" rx="6" fill="#38bdf8" stroke="#0b1120" stroke-width="3"/>
+            <rect x="392" y="96" width="90" height="44" rx="6" fill="#38bdf8" stroke="#0b1120" stroke-width="3"/>
+            <rect x="392" y="144" width="90" height="44" rx="6" fill="#38bdf8" stroke="#0b1120" stroke-width="3"/>
+            <rect x="392" y="192" width="90" height="44" rx="6" fill="#38bdf8" stroke="#0b1120" stroke-width="3"/>
+            <rect x="392" y="240" width="90" height="44" rx="6" fill="#38bdf8" stroke="#0b1120" stroke-width="3"/>
+
+            <text x="240" y="330" text-anchor="middle" class="h2" fill="#7dd3fc">Width = n − 1 = 5</text>
+            <text x="545" y="150" class="h2" fill="#f472b6">Height</text>
+            <text x="545" y="186" class="h2" fill="#f472b6">= n = 6</text>
+          </g>
+
+          <text x="1150" y="742" text-anchor="middle" class="math" fill="#4ade80">Area of Blue Stair = n(n − 1) / 2 = ½ n² − ½ n</text>
+
+          <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
+          <text x="116" y="844" class="cite">Books: Graham, Knuth &amp; Patashnik, Concrete Mathematics Ch. 2 (Sums) · CLRS 4th ed., Appendix A.1</text>
+        </svg>
+
+    - id: s5-domino-induction
+      contentType: html
+      name: "Mathematical Induction မှ Loop Invariant သက်သေပြချက်သို့"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 21px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
+            .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
+            @keyframes fall1{0%,15%{transform:rotate(0deg)}45%,100%{transform:rotate(24deg)}}
+            @keyframes fall2{0%,32%{transform:rotate(0deg)}62%,100%{transform:rotate(24deg)}}
+            @keyframes fall3{0%,49%{transform:rotate(0deg)}79%,100%{transform:rotate(24deg)}}
+            @keyframes fall4{0%,66%{transform:rotate(0deg)}92%,100%{transform:rotate(24deg)}}
+            .d1{transform-origin:195px 385px;animation:fall1 3.6s ease-in-out infinite}
+            .d2{transform-origin:275px 385px;animation:fall2 3.6s ease-in-out infinite}
+            .d3{transform-origin:355px 385px;animation:fall3 3.6s ease-in-out infinite}
+            .d4{transform-origin:435px 385px;animation:fall4 3.6s ease-in-out infinite}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="90" y="78" class="tag" fill="#4ade80">PROOF FROM SCRATCH · CLRS CH. 2.1 &amp; BENTLEY PROGRAMMING PEARLS COL. 4</text>
+          <text x="90" y="138" class="title">Mathematical Induction (ဒိုမီနို သက်သေပြနည်း) မှ Loop Invariant သို့</text>
+
+          <rect x="90" y="195" width="530" height="580" rx="24" fill="#111d35" stroke="#fbbf24" stroke-width="2.5"/>
+          <text x="130" y="248" class="tag" fill="#fbbf24">DOMINO INDUCTION</text>
+          <g class="d1"><rect x="175" y="275" width="40" height="110" rx="8" fill="#38bdf8"/></g>
+          <g class="d2"><rect x="255" y="275" width="40" height="110" rx="8" fill="#a78bfa"/></g>
+          <g class="d3"><rect x="335" y="275" width="40" height="110" rx="8" fill="#4ade80"/></g>
+          <g class="d4"><rect x="415" y="275" width="40" height="110" rx="8" fill="#fbbf24"/></g>
+          <line x1="130" y1="388" x2="560" y2="388" stroke="#475569" stroke-width="4"/>
+
+          <text x="130" y="455" class="h2" fill="#38bdf8">၁။ Base Case (အစ အခြေအနေ)</text>
+          <text x="130" y="496" class="body">ပထမဆုံး ဒိုမီနို #1 လဲကျကြောင်း ပြပါ</text>
+          <text x="130" y="566" class="h2" fill="#a78bfa">၂။ Inductive Step (ဆင့်ပွား အဆင့်)</text>
+          <text x="130" y="607" class="body">#k လဲရင် #k+1 ပါ မဖြစ်မနေ လဲကြောင်း ပြပါ</text>
+          <text x="130" y="677" class="h2" fill="#4ade80">၃။ နိဂုံး (All n)</text>
+          <text x="130" y="718" class="body">ဘယ်လောက်များများ အကုန် လဲကျကြောင်း သေချာ</text>
+
+          <rect x="665" y="195" width="845" height="580" rx="24" fill="#111d35" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="705" y="248" class="tag" fill="#38bdf8">CLRS 3-STEP LOOP INVARIANT PROOF</text>
+
+          <rect x="705" y="280" width="765" height="140" rx="16" fill="#0d2238" stroke="#38bdf8" stroke-width="2"/>
+          <text x="735" y="328" class="h2" fill="#7dd3fc">1. Initialization (Base Case)</text>
+          <text x="735" y="370" class="body">j = 1 မှာ A[0..0] က element ၁ လုံးတည်း → အလိုလို စီပြီးသား (True)</text>
+          <text x="735" y="402" class="body" fill="#94a3b8">မူလ A[0..0] က element အတိအကျပဲ ပါဝင်</text>
+
+          <rect x="705" y="445" width="765" height="145" rx="16" fill="#1b1736" stroke="#a78bfa" stroke-width="2"/>
+          <text x="735" y="493" class="h2" fill="#c4b5fd">2. Maintenance (Inductive Step)</text>
+          <text x="735" y="535" class="body">A[0..j−1] စီပြီးသား မှန်နေရင် key ထက်ကြီးတာတွေကို ညာရွှေ့ပြီး</text>
+          <text x="735" y="571" class="body">နေရာမှန် ထည့်လိုက်တော့ A[0..j] လည်း စီပြီးသား ဆက်မှန်</text>
+
+          <rect x="705" y="615" width="765" height="135" rx="16" fill="#0d281f" stroke="#4ade80" stroke-width="2"/>
+          <text x="735" y="663" class="h2" fill="#86efac">3. Termination (Final Guarantee)</text>
+          <text x="735" y="705" class="body">Loop က j = n မှာ ရပ် → A[0..n−1] တစ်ခုလုံး စီပြီးသား + မူလ element အကုန်ပါ</text>
+
+          <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
+          <text x="116" y="844" class="cite">Books: CLRS 4th ed., Ch. 2.1 (Loop Invariants) · Jon Bentley, Programming Pearls 2e Col. 4 · Erickson, Algorithms Ch. 0</text>
+        </svg>
+
+    - id: s6-senior-cache
+      contentType: html
+      name: "Senior Engineer အမြင် — O(n²) Insertion Sort ကို Timsort နဲ့ Introsort မှာ ဘာလို့ သုံးသလဲ"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 21px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
+            .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
+            @keyframes scan{0%{transform:translateX(0)}100%{transform:translateX(260px)}}
+            .scanner{animation:scan 2.2s ease-in-out infinite alternate}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="90" y="78" class="tag" fill="#f87171">SENIOR ENGINEER REALITY · CLRS PROBLEM 2-1 · BENTLEY · SKIENA</text>
+          <text x="90" y="138" class="title">O(n²) ဖြစ်ပေမဲ့ Python Timsort နဲ့ C++ std::sort မှာ ဘာလို့ Insertion Sort ပါနေတာလဲ?</text>
+
+          <rect x="90" y="205" width="700" height="565" rx="24" fill="#111d35" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="130" y="258" class="tag" fill="#38bdf8">1. CPU L1 CACHE LOCALITY (64-BYTE CACHE LINE)</text>
+          <rect x="130" y="295" width="620" height="105" rx="14" fill="#0d1729" stroke="#334155" stroke-width="2"/>
+          <rect x="155" y="320" width="90" height="55" rx="8" fill="#1e3a5f" stroke="#38bdf8"/>
+          <rect x="255" y="320" width="90" height="55" rx="8" fill="#1e3a5f" stroke="#38bdf8"/>
+          <rect x="355" y="320" width="90" height="55" rx="8" fill="#1e3a5f" stroke="#38bdf8"/>
+          <rect x="455" y="320" width="90" height="55" rx="8" fill="#1e3a5f" stroke="#38bdf8"/>
+          <rect x="555" y="320" width="90" height="55" rx="8" fill="#1e3a5f" stroke="#38bdf8"/>
+          <rect x="155" y="314" width="105" height="67" rx="10" fill="none" stroke="#4ade80" stroke-width="4" class="scanner"/>
+          <text x="130" y="455" class="h2" fill="#4ade80">Contiguous Array = L1 Cache Hit (~1 ns)</text>
+          <text x="130" y="503" class="body">• Insertion Sort က ကပ်လျက် memory တွေကိုပဲ ဆက်တိုက်ဖတ်</text>
+          <text x="130" y="545" class="body">• Recursion stack frame overhead မရှိ၊ heap allocation မရှိ</text>
+          <text x="130" y="587" class="body">• Constant factor c က အရမ်းသေးလို့ n ≤ 32 မှာ Merge Sort ထက် ပိုမြန်</text>
+          <text x="130" y="645" class="h2" fill="#fde047">2. Nearly-Sorted Input မှာ O(n) ဖြစ်!</text>
+          <text x="130" y="693" class="body">• Inversion I ခုသာ ရှိရင် running time က Θ(n + I) သာ ကြာတယ်</text>
+          <text x="130" y="735" class="body">• Real-world log နဲ့ timestamp data အများစုက စီလုနီးပါး ဖြစ်နေတတ်</text>
+
+          <rect x="830" y="205" width="680" height="565" rx="24" fill="#111d35" stroke="#4ade80" stroke-width="2.5"/>
+          <text x="870" y="258" class="tag" fill="#4ade80">PRODUCTION HYBRID SORTING ARCHITECTURES</text>
+
+          <rect x="870" y="295" width="600" height="130" rx="16" fill="#0d281f" stroke="#22c55e" stroke-width="2"/>
+          <text x="900" y="343" class="h2" fill="#86efac">Python &amp; Java — Timsort</text>
+          <text x="900" y="388" class="body">Subarray သေး (minrun 32–64) တွေကို Binary Insertion Sort</text>
+          <text x="900" y="416" class="body" fill="#94a3b8">နဲ့ အရင်စီပြီးမှ Merge Sort နဲ့ ပေါင်းစပ်တယ်</text>
+
+          <rect x="870" y="448" width="600" height="130" rx="16" fill="#17253f" stroke="#38bdf8" stroke-width="2"/>
+          <text x="900" y="496" class="h2" fill="#7dd3fc">C++ std::sort — Introsort</text>
+          <text x="900" y="541" class="body">QuickSort + HeapSort fallback + အရွယ် ≤ 16 ရောက်တာနဲ့</text>
+          <text x="900" y="569" class="body" fill="#94a3b8">Insertion Sort ဆီ ကူးပြောင်းပိတ်သိမ်းတယ်</text>
+
+          <rect x="870" y="601" width="600" height="135" rx="16" fill="#271b10" stroke="#f59e0b" stroke-width="2"/>
+          <text x="900" y="649" class="h2" fill="#fde047">CLRS Problem 2-1 Hybrid Bound</text>
+          <text x="900" y="694" class="body">Coarsening leaves of Merge Sort with Insertion Sort (size k):</text>
+          <text x="900" y="724" class="body" fill="#fcd34d">Θ(nk + n log(n / k)) — k = Θ(log n) ထိ asymptotic မပျက်!</text>
+
+          <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
+          <text x="116" y="844" class="cite">Books: CLRS 4th ed., Problem 2-1 · Bentley, Programming Pearls Col. 11 · Skiena, Algorithm Design Manual Ch. 4</text>
+        </svg>
+
+    - id: s7-recap
+      contentType: html
+      name: "Lesson 01 အနှစ်ချုပ်နဲ့ စာအုပ်ကိုးကားစာရင်း"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 26px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
+            .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="90" y="78" class="tag" fill="#38bdf8">LESSON 01 RECAP · FROM ZERO MATH TO FORMAL PROOF</text>
+          <text x="90" y="138" class="title">ဒီသင်ခန်းစာက ယူသွားရမယ့် အခြေခံမူကြီး ၄ ချက်</text>
+
+          <rect x="90" y="195" width="690" height="135" rx="18" fill="#111d35" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="125" y="245" class="h2" fill="#7dd3fc">၁။ Knuth ဂုဏ်သတ္တိ ၅ ချက် + RAM Model</text>
+          <text x="125" y="290" class="body">Hardware မရွေး Input size n အလိုက် အခြေခံအဆင့် T(n) ကို တွက်ချက်</text>
+
+          <rect x="90" y="355" width="690" height="135" rx="18" fill="#111d35" stroke="#fbbf24" stroke-width="2.5"/>
+          <text x="125" y="405" class="h2" fill="#fde047">၂။ Gauss Summation Proof: n(n − 1) / 2</text>
+          <text x="125" y="450" class="body">Best case = Linear O(n) · Worst case = Quadratic Θ(n²)</text>
+
+          <rect x="90" y="515" width="690" height="135" rx="18" fill="#111d35" stroke="#4ade80" stroke-width="2.5"/>
+          <text x="125" y="565" class="h2" fill="#86efac">၃။ 3-Step Loop Invariant (Induction)</text>
+          <text x="125" y="610" class="body">Initialization + Maintenance + Termination (Order + Multiset)</text>
+
+          <rect x="90" y="675" width="690" height="105" rx="18" fill="#111d35" stroke="#a78bfa" stroke-width="2.5"/>
+          <text x="125" y="720" class="h2" fill="#c4b5fd">၄။ Senior Engineer Trade-off</text>
+          <text x="125" y="758" class="body">L1 Cache Locality ကြောင့် Timsort/Introsort မှာ Small-n အတွက် သုံး</text>
+
+          <rect x="820" y="195" width="690" height="585" rx="24" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+          <text x="860" y="250" class="tag" fill="#fbbf24">LESSON 01 CANONICAL BOOK REFERENCES</text>
+          <text x="860" y="315" class="h2" fill="#f8fafc">• Donald E. Knuth</text>
+          <text x="884" y="350" class="body">The Art of Computer Programming, Vol. 1, §1.1</text>
+          <text x="860" y="410" class="h2" fill="#f8fafc">• Cormen, Leiserson, Rivest &amp; Stein</text>
+          <text x="884" y="445" class="body">Introduction to Algorithms (CLRS 4e), Ch. 1, 2.1–2.2, App. A</text>
+          <text x="860" y="505" class="h2" fill="#f8fafc">• Graham, Knuth &amp; Patashnik</text>
+          <text x="884" y="540" class="body">Concrete Mathematics (2e), Ch. 2 (Sums)</text>
+          <text x="860" y="600" class="h2" fill="#f8fafc">• Jon Bentley &amp; Kleinberg–Tardos</text>
+          <text x="884" y="635" class="body">Programming Pearls Col. 4 · Algorithm Design Ch. 1</text>
+          <rect x="860" y="680" width="610" height="72" rx="14" fill="#17253f" stroke="#38bdf8" stroke-width="2"/>
+          <text x="890" y="725" class="body" fill="#7dd3fc">Next Lesson 02 → Asymptotic Analysis (O, Ω, Θ) &amp; Bentley Race</text>
+
+          <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
+          <text x="116" y="844" class="cite">Algorithm Analysis &amp; Design (Burmese) · Lesson 01 Complete — Now open algorithm.js to experiment!</text>
+        </svg>
+
+  whiteboardAssets:
+    # Board 1 — Best Case vs Worst Case RAM Cost of Insertion Sort (strictly inside 250..1100, 150..650)
+    - {
+        id: b1-title,
+        kind: text,
+        x: 270,
+        y: 165,
+        width: 780,
+        height: 46,
+        text: "Insertion Sort: Best vs Worst Case",
+        fontSize: 36,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: b1-best-box,
+        kind: rectangle,
+        x: 270,
+        y: 235,
+        width: 370,
+        height: 155,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: b1-best-t,
+        kind: text,
+        align: center,
+        x: 270,
+        y: 252,
+        width: 370,
+        height: 36,
+        text: "Best Case [1,2,3,4,5,6]",
+        fontSize: 28,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: b1-best-f,
+        kind: text,
+        align: center,
+        x: 270,
+        y: 318,
+        width: 370,
+        height: 36,
+        text: "T(n) = a*n + b (Linear)",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: b1-worst-box,
+        kind: rectangle,
+        x: 680,
+        y: 235,
+        width: 400,
+        height: 155,
+        rounded: true,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: b1-worst-t,
+        kind: text,
+        align: center,
+        x: 680,
+        y: 252,
+        width: 400,
+        height: 36,
+        text: "Worst Case [6,5,4,3,2,1]",
+        fontSize: 28,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: b1-worst-f,
+        kind: text,
+        align: center,
+        x: 680,
+        y: 318,
+        width: 400,
+        height: 36,
+        text: "1+2+...+(n-1) = n(n-1)/2",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: b1-arr,
+        kind: freedraw,
+        stroke: arrow-down,
+        x: 860,
+        y: 398,
+        width: 40,
+        height: 50,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: b1-quad-box,
+        kind: rectangle,
+        x: 340,
+        y: 460,
+        width: 690,
+        height: 110,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: b1-quad-t,
+        kind: text,
+        align: center,
+        x: 340,
+        y: 495,
+        width: 690,
+        height: 40,
+        text: "T_worst(n) = (a/2)n^2 + bn + c",
+        fontSize: 30,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: b1-under,
+        kind: freedraw,
+        stroke: underline,
+        x: 520,
+        y: 540,
+        width: 150,
+        height: 22,
+        strokeColor: "#f08c00",
+      }
+
+    # Board 2 — Loop Invariant 3-Step Flow (strictly inside 250..1100, 150..650)
+    - {
+        id: b2-title,
+        kind: text,
+        x: 270,
+        y: 165,
+        width: 790,
+        height: 46,
+        text: "CLRS Loop Invariant: A[0..j-1] Sorted",
+        fontSize: 36,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: b2-s1,
+        kind: rectangle,
+        x: 270,
+        y: 245,
+        width: 240,
+        height: 135,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: b2-s1-t,
+        kind: text,
+        align: center,
+        x: 270,
+        y: 270,
+        width: 240,
+        height: 36,
+        text: "1. Init",
+        fontSize: 30,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: b2-s1-s,
+        kind: text,
+        align: center,
+        x: 270,
+        y: 325,
+        width: 240,
+        height: 35,
+        text: "j=1: A[0..0]",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: b2-a12,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 516,
+        y: 295,
+        width: 46,
+        height: 36,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: b2-s2,
+        kind: rectangle,
+        x: 568,
+        y: 245,
+        width: 240,
+        height: 135,
+        rounded: true,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: b2-s2-t,
+        kind: text,
+        align: center,
+        x: 568,
+        y: 270,
+        width: 240,
+        height: 36,
+        text: "2. Maintain",
+        fontSize: 30,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: b2-s2-s,
+        kind: text,
+        align: center,
+        x: 568,
+        y: 325,
+        width: 240,
+        height: 35,
+        text: "j -> j+1",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: b2-a23,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 814,
+        y: 295,
+        width: 46,
+        height: 36,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: b2-s3,
+        kind: rectangle,
+        x: 866,
+        y: 245,
+        width: 224,
+        height: 135,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: b2-s3-t,
+        kind: text,
+        align: center,
+        x: 866,
+        y: 270,
+        width: 224,
+        height: 36,
+        text: "3. Terminate",
+        fontSize: 28,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: b2-s3-s,
+        kind: text,
+        align: center,
+        x: 866,
+        y: 325,
+        width: 224,
+        height: 35,
+        text: "j=n: All!",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: b2-note,
+        kind: rectangle,
+        x: 300,
+        y: 440,
+        width: 760,
+        height: 115,
+        rounded: true,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: b2-note-t,
+        kind: text,
+        align: center,
+        x: 300,
+        y: 478,
+        width: 760,
+        height: 40,
+        text: "Order + Exact Same Elements (Multiset)",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: b2-chk,
+        kind: freedraw,
+        stroke: check,
+        x: 1000,
+        y: 465,
+        width: 48,
+        height: 48,
+        strokeColor: "#2f9e44",
+      }
+
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 9601
+
+runtime:
+  kind: webcontainer
+  adapterVersion: 1
+  defaultMode: live
+  initCommand: pnpm install
+  runCommand: pnpm dev
+  expectedPort: 5173
+  environment: {}
+
+scenes:
+  - id: opening-what-is-algorithm
+    chapter: Algorithm ဆိုတာ ဘာလဲ — Knuth ရဲ့ ဂုဏ်သတ္တိ ၅ ချက်နဲ့ RAM Model
+    narration: >-
+      [[mark:s1-start]] မင်္ဂလာပါ ခင်ဗျာ။ Algorithm Analysis and Design မြန်မာသင်ခန်းစာစဉ်ရဲ့
+      ပထမဆုံး သင်ခန်းစာကနေ ကြိုဆိုပါတယ်။ ဒီသင်ခန်းစာစဉ်ဟာ ကုဒ်အတိုလေးတွေ အလွတ်ကျက်တဲ့
+      အပေါ်ယံသင်တန်း မဟုတ်ပါဘူး။ [[mark:s1-books]] Donald Knuth၊ Cormen၊ Leiserson၊ Rivest၊ Stein၊
+      Kleinberg၊ Tardos နဲ့ Jon Bentley တို့လို ကမ္ဘာကျော် ပညာရှင်ကြီးတွေရဲ့ မူရင်းစာအုပ်ကြီးတွေအပေါ်
+      တိုက်ရိုက်အခြေခံပြီး၊ သင်္ချာအခြေခံ သုညကနေ သီအိုရီ သက်သေပြချက်နဲ့ Senior Engineer အဆင့်အထိ
+      အဆင့်ဆင့် တည်ဆောက်သွားမှာ ဖြစ်ပါတယ်။
+      [[mark:s1-knuth]] ပထမဆုံး မေးခွန်း — Algorithm ဆိုတာ တကယ် ဘာလဲ။ Donald Knuth ရဲ့
+      The Art of Computer Programming အတွဲ ၁ အခန်း ၁ ဒသမ ၁ မှာ Algorithm တစ်ခုမှာ မဖြစ်မနေ ရှိရမယ့်
+      ဂုဏ်သတ္တိ ၅ ချက်ကို တိတိကျကျ သတ်မှတ်ထားပါတယ်။ [[mark:s1-p12]] Finiteness — အဆင့်အကန့်အသတ်အတွင်း
+      မဖြစ်မနေ ရပ်တန့်ရမယ်။ Definiteness — အဆင့်တိုင်းမှာ မရေမရာ မရှိဘဲ အဓိပ္ပာယ် တစ်မျိုးတည်း
+      တိကျရမယ်။ [[mark:s1-p345]] Input ၀ ခုနဲ့အထက် ရှိပြီး၊ Output အနည်းဆုံး ၁ ခု ထွက်ရမယ်။
+      နောက်ဆုံး Effectiveness — အဆင့်တိုင်းကို အခြေခံတွက်ချက်မှုတွေနဲ့ လက်တွေ့ လုပ်ဆောင်နိုင်ရပါမယ်။
+      [[mark:s1-prob]] CLRS စတုတ္ထအကြိမ်ထုတ် အခန်း ၁ နဲ့ Kleinberg and Tardos ရဲ့ Algorithm Design
+      အခန်း ၁ မှာလည်း Computational Problem နဲ့ Algorithm ကို ခွဲပြထားပါတယ်။ Problem ဆိုတာ ဘာ Input
+      ဝင်ရင် ဘာ Output လိုချင်လဲဆိုတဲ့ သတ်မှတ်ချက်ဖြစ်ပြီး၊ Algorithm ဆိုတာ ဘယ် Input ဝင်ဝင်
+      မှန်ကန်တဲ့ Output ကို ရပ်တန့်ပြီး ထုတ်ပေးနိုင်တဲ့ နည်းလမ်း ဖြစ်ပါတယ်။
+      [[mark:s2-ram]] ကဲ၊ Algorithm နှစ်ခုထဲက ဘယ်တစ်ခု ပိုမြန်လဲ ဘယ်လို တိုင်းမလဲ။ Laptop တစ်လုံးမှာ
+      စက္ကန့်ပိုင်း တိုင်းရုံနဲ့ မလုံလောက်ပါဘူး။ [[mark:s2-cpu]] CLRS အခန်း ၂ ဒသမ ၂ မှာ
+      Random-Access Machine — RAM Model ကို မိတ်ဆက်ထားပါတယ်။ Processor တစ်လုံးတည်းက အဆင့်တွေကို
+      တစ်ကြောင်းချင်း အစဉ်လိုက် လုပ်တယ်လို့ ယူဆပြီး၊ ပေါင်းနှုတ်မြှောက်စား၊ နှိုင်းယှဉ်တာနဲ့
+      Memory cell တစ်ခုကို ဖတ်တာ ရေးတာတိုင်းကို အချိန် ၁ ယူနစ် Constant Time လို့ သတ်မှတ်ပါတယ်။
+      [[mark:s2-why]] ဒီမော်ဒယ်ကြောင့် စက်အမျိုးအစားနဲ့ Programming language မရွေးဘဲ Input
+      အရွယ်အစား n အလိုက် အခြေခံအဆင့် ဘယ်နှစ်ဆင့် ကြာမလဲဆိုတဲ့ T of n ကို သင်္ချာနည်းနဲ့
+      တိတိကျကျ တွက်ချက်နိုင်တာ ဖြစ်ပါတယ်။
+    sources:
+      - {
+          title: "Donald E. Knuth — The Art of Computer Programming, Vol. 1, §1.1 (Algorithms)",
+          url: "https://www-cs-faculty.stanford.edu/~knuth/taocp.html",
+        }
+      - {
+          title: "Cormen, Leiserson, Rivest & Stein (CLRS 4e) — Introduction to Algorithms, Ch. 1 & Ch. 2.2 (RAM Model)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+      - {
+          title: "Jon Kleinberg & Éva Tardos — Algorithm Design, Ch. 1",
+          url: "https://www.cs.cornell.edu/home/kleinber/alg-book.html",
+        }
+    actions:
+      - {
+          id: show-s1,
+          type: slide.show,
+          at: { mark: s1-start, offsetMs: -400 },
+          slideId: s1-knuth-five,
+        }
+      - id: start-runtime
+        type: runtime.start
+        at: { mark: s1-books }
+        timeoutMs: 45000
+        retry: { maxAttempts: 2, delayMs: 500 }
+      - { id: pt-s1-p12, type: slide.point, at: { mark: s1-p12 }, target: { x: 0.25, y: 0.44 } }
+      - { id: pt-s1-p345, type: slide.point, at: { mark: s1-p345 }, target: { x: 0.72, y: 0.44 } }
+      - { id: pt-s1-prob, type: slide.point, at: { mark: s1-prob }, target: { x: 0.51, y: 0.76 } }
+      - { id: show-s2, type: slide.show, at: { mark: s2-ram }, slideId: s2-ram-model }
+      - { id: pt-s2-cpu, type: slide.point, at: { mark: s2-cpu }, target: { x: 0.28, y: 0.52 } }
+      - { id: pt-s2-why, type: slide.point, at: { mark: s2-why }, target: { x: 0.72, y: 0.46 } }
+
+  - id: insertion-sort-mechanics
+    chapter: Insertion Sort — ဖဲချပ်စီနည်းနဲ့ အဆင့်ဆင့် လုပ်ဆောင်ပုံ
+    narration: >-
+      [[mark:s3-open]] အခု CLRS အခန်း ၂ ဒသမ ၁ ရဲ့ ဂန္ထဝင် ပထမဆုံး Algorithm ဖြစ်တဲ့ Insertion Sort ကို
+      လေ့လာကြည့်ရအောင်ပါ။ ဖဲကစားတဲ့အခါ ဘယ်ဘက်လက်ထဲမှာ စီပြီးသား ဖဲချပ်တွေ ကိုင်ထားပြီး၊
+      စားပွဲပေါ်က ဖဲချပ်အသစ် တစ်ချပ်ချင်းကို ယူကာ နေရာမှန် ထိုးထည့်သလိုမျိုး အလုပ်လုပ်ပါတယ်။
+      [[mark:s3-trace]] ပုံထဲက CLRS Figure 2.2 ရဲ့ နာမည်ကျော် array ၅၊ ၂၊ ၄၊ ၆၊ ၁၊ ၃ ကို ကြည့်ပါ။
+      အခု index j ၂ နေရာမှာ ဘယ်ဘက်က အစိမ်းရောင် ၂ နဲ့ ၅ ဟာ စီပြီးသား Prefix ဖြစ်နေပါပြီ။
+      အဝါရောင် key ဖြစ်တဲ့ ၄ ကို ကောက်ယူလိုက်ပြီး ဘယ်ဘက်ကို ပြန်စစ်ပါတယ်။ ၅ က ၄ ထက် ကြီးနေလို့
+      ၅ ကို ညာဘက် တစ်ကွက် ရွှေ့ပေးလိုက်ပြီး၊ ၂ နဲ့ တွေ့တဲ့အခါ ရပ်ကာ ၄ ကို နေရာမှန် ထည့်လိုက်ပါတယ်။
+      [[mark:s3-shift]] ဒီနေရာမှာ အသေးစိတ် တစ်ခု သတိထားပါ။ Sedgewick and Wayne ရဲ့ Algorithms စာအုပ်
+      အခန်း ၂ ဒသမ ၁ မှာ ထောက်ပြထားသလို၊ Swap အပြည့် မလုပ်ဘဲ key ကို ကိုင်ထားပြီး ညာဘက်ကိုပဲ
+      Shift ရွှေ့တဲ့အခါ Memory ရေးရတဲ့ အကြိမ်ရေ သုံးပုံတစ်ပုံအထိ လျော့သွားပါတယ်။
+      [[mark:s3-prop]] နောက်ပြီး အပို array မလိုဘဲ O of 1 memory နဲ့ စီနိုင်လို့ In-Place ဖြစ်သလို၊
+      တန်ဖိုးတူတဲ့ element တွေရဲ့ မူလအစဉ် မပျက်လို့ Stable sorting algorithm လည်း ဖြစ်ပါတယ်။
+    sources:
+      - {
+          title: "CLRS 4th ed. — Ch. 2.1 (Insertion Sort, Figure 2.2)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+      - {
+          title: "Robert Sedgewick & Kevin Wayne — Algorithms, 4th ed., Ch. 2.1 (Elementary Sorts)",
+          url: "https://algs4.cs.princeton.edu/21elementary/",
+        }
+    actions:
+      - { id: show-s3, type: slide.show, at: { mark: s3-open }, slideId: s3-cards-insertion }
+      - { id: pt-s3-trace, type: slide.point, at: { mark: s3-trace }, target: { x: 0.45, y: 0.56 } }
+      - { id: pt-s3-shift, type: slide.point, at: { mark: s3-shift }, target: { x: 0.27, y: 0.78 } }
+      - { id: pt-s3-prop, type: slide.point, at: { mark: s3-prop }, target: { x: 0.72, y: 0.78 } }
+
+  - id: math-from-scratch-summation
+    chapter: သင်္ချာအခြေခံ — Sigma ပေါင်းလဒ်နဲ့ Gauss ရဲ့ n(n-1)/2 သက်သေပြချက်
+    narration: >-
+      [[mark:s4-open]] Insertion Sort ရဲ့ အဆိုးဆုံးအချိန်ကို တွက်ဖို့ သင်္ချာအခြေခံ တစ်ခုကို
+      သုညကနေ တည်ဆောက်ကြရအောင်ပါ။ စာအုပ်တွေမှာ ဂရိအက္ခရာ Sigma ကြီး မြင်တာနဲ့ လန့်သွားစရာ
+      လုံးဝ မလိုပါဘူး။ [[mark:s4-sigma]] Graham၊ Knuth နဲ့ Patashnik တို့ရဲ့ Concrete Mathematics
+      အခန်း ၂ နဲ့ CLRS Appendix A မှာ ရှင်းပြထားသလို၊ Sigma ဆိုတာ programming ထဲက for loop
+      တစ်ခုကို သင်္ချာလို တိုတို ရေးထားတာပါပဲ။ j ၁ ကနေ n အနုတ် ၁ အထိ j ကို ပေါင်းတယ်ဆိုတာ
+      ၁ ပေါင်း ၂ ပေါင်း ၃ ကနေ n အနုတ် ၁ အထိ ပေါင်းတာ ဖြစ်ပါတယ်။
+      [[mark:s4-gauss]] အခု ဒီပေါင်းလဒ်ကို အလွတ်မကျက်ဘဲ Gauss ရဲ့ နည်းနဲ့ မျက်စိရှေ့မှာ သက်သေပြမယ်။
+      n ၆ ဖြစ်တဲ့ ၁ ပေါင်း ၂ ပေါင်း ၃ ပေါင်း ၄ ပေါင်း ၅ ကို S လို့ ခေါ်လိုက်ပါ။ အောက်တစ်ကြောင်းမှာ
+      အဲဒီ S ကိုပဲ ပြောင်းပြန် ၅ ပေါင်း ၄ ပေါင်း ၃ ပေါင်း ၂ ပေါင်း ၁ လို့ ရေးပြီး ဒေါင်လိုက် ပေါင်းချလိုက်ပါ။
+      [[mark:s4-rect]] အံ့ဩစရာ ကောင်းတာက တိုင်တိုင်း တိုင်တိုင်းမှာ ၁ နဲ့ ၅ ပေါင်း ၆၊ ၂ နဲ့ ၄ ပေါင်း ၆ —
+      တိုင် ၅ တိုင်လုံးက ၆ ချည်းပဲ ထွက်လာပါတယ်။ ညာဘက်က ရောင်စုံပုံကို ကြည့်ပါ။ [[mark:s4-rect-area]] အပြာလှေကား S နဲ့
+      ပန်းရောင်လှေကား S နှစ်ခုကို ပေါင်းလိုက်ရင် အနံ n အနုတ် ၁ နဲ့ အမြင့် n ရှိတဲ့ ထောင့်မှန်စတုဂံကြီး
+      ဖြစ်သွားပါတယ်။ ဒါကြောင့် ၂ ဆဖြစ်တဲ့ 2S က n အမြှောက် n အနုတ် ၁ ဖြစ်ပြီး၊ တစ်ဝက် ခွဲလိုက်တော့
+      S ဟာ n အမြှောက် n အနုတ် ၁ အစား ၂ — တစ်နည်း ၀ ဒသမ ၅ n နှစ်ထပ် အနုတ် ၀ ဒသမ ၅ n လို့ တိတိကျကျ ရပါတယ်။
+      [[mark:wb1-open]] ကဲ၊ ဒီသင်္ချာရလဒ်ကို Insertion Sort ပေါ် Whiteboard မှာ တိုက်ရိုက် ချတွက်ကြည့်ကြမယ်။
+      [[mark:wb1-best]] Best Case — array က ၁၊ ၂၊ ၃၊ ၄၊ ၅၊ ၆ လို အစကတည်းက စီပြီးသား ဖြစ်နေရင်
+      အတွင်းက while loop က တစ်ခါမှ Shift မလုပ်ရဘဲ တစ်ကြိမ်စီပဲ နှိုင်းယှဉ်ပြီး ချက်ချင်း ထွက်သွားပါတယ်။
+      ဒါကြောင့် စုစုပေါင်းအချိန်က a အမြှောက် n ပေါင်း b — Linear မျဉ်းဖြောင့် ပုံစံပဲ ကြာပါတယ်။
+      [[mark:wb1-worst]] ဒါပေမဲ့ Worst Case — array က ၆၊ ၅၊ ၄၊ ၃၊ ၂၊ ၁ လို ပြောင်းပြန်ကြီး ဖြစ်နေရင်
+      ဒုတိယ element က ၁ ခါ၊ တတိယက ၂ ခါ၊ နောက်ဆုံး element က n အနုတ် ၁ ခါအထိ နှိုင်းယှဉ်ပြီး
+      ရွှေ့ရပါတယ်။ စုစုပေါင်း ၁ ပေါင်း ၂ ကနေ n အနုတ် ၁ အထိ — ခုနက Gauss သက်သေပြချက်အရ
+      n အမြှောက် n အနုတ် ၁ အစား ၂ ကြိမ် ဖြစ်သွားပါတယ်။
+      [[mark:wb1-quad]] ဒါကြောင့် Worst-case running time ဟာ n နှစ်ထပ် ပါဝင်တဲ့ Quadratic ဖန်ရှင်
+      ဖြစ်သွားပါတယ်။ Input အရွယ် ၁၀ ဆ တိုးလိုက်တာနဲ့ အလုပ်က အဆ ၁၀၀ တက်သွားမှာ ဖြစ်ပါတယ်။
+    sources:
+      - {
+          title: "Ronald L. Graham, Donald E. Knuth & Oren Patashnik — Concrete Mathematics, 2nd ed., Ch. 2 (Sums)",
+          url: "https://www-cs-faculty.stanford.edu/~knuth/gkp.html",
+        }
+      - {
+          title: "CLRS 4th ed. — Ch. 2.2 (Analyzing Insertion Sort) & Appendix A.1 (Summation Formulas)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: show-s4, type: slide.show, at: { mark: s4-open }, slideId: s4-sigma-gauss }
+      - { id: pt-s4-sigma, type: slide.point, at: { mark: s4-sigma }, target: { x: 0.26, y: 0.45 } }
+      - { id: pt-s4-gauss, type: slide.point, at: { mark: s4-gauss }, target: { x: 0.26, y: 0.74 } }
+      - { id: pt-s4-rect, type: slide.point, at: { mark: s4-rect }, target: { x: 0.72, y: 0.77 } }
+      - { id: close-s4, type: slide.close, at: { mark: wb1-open } }
+      - {
+          id: wb1-open,
+          type: whiteboard.apply,
+          at: { mark: wb1-open },
+          open: true,
+          upsertIds: [b1-title],
+          drawMs: 700,
+        }
+      - {
+          id: wb1-best,
+          type: whiteboard.apply,
+          at: { mark: wb1-best },
+          upsertIds: [b1-best-box, b1-best-t, b1-best-f],
+          drawMs: 1200,
+        }
+      - {
+          id: wb1-worst,
+          type: whiteboard.apply,
+          at: { mark: wb1-worst },
+          upsertIds: [b1-worst-box, b1-worst-t, b1-worst-f],
+          drawMs: 1200,
+        }
+      - {
+          id: wb1-quad,
+          type: whiteboard.apply,
+          at: { mark: wb1-quad },
+          upsertIds: [b1-arr, b1-quad-box, b1-quad-t, b1-under],
+          drawMs: 1500,
+        }
+
+  - id: loop-invariant-proof
+    chapter: Loop Invariant — Mathematical Induction နဲ့ မှန်ကန်ကြောင်း သက်သေပြချက်
+    narration: >-
+      [[mark:s5-open]] အချိန် ဘယ်လောက်ကြာလဲ တွက်တတ်ပြီ။ ဒါပေမဲ့ ပိုအရေးကြီးတဲ့ မေးခွန်း ရှိပါတယ်။
+      Insertion Sort က ဘယ်လို array မျိုး ပေးပေး တကယ် မှန်ကန်စွာ စီပေးမယ်လို့ ဘယ်လို အာမခံမလဲ။
+      Test case ၁၀ ခု စမ်းကြည့်ရုံနဲ့ အဆုံးမရှိတဲ့ Input အားလုံး မှန်တယ်လို့ သက်သေ မပြနိုင်ပါဘူး။
+      [[mark:s5-domino]] Jon Bentley ရဲ့ Programming Pearls အခန်း ၄ နဲ့ CLRS အခန်း ၂ ဒသမ ၁ မှာ
+      Mathematical Induction — ဒိုမီနို သက်သေပြနည်းကို သုံးပြီး သက်သေပြပါတယ်။ ဒိုမီနို အချပ် ၁ သန်း
+      တန်းစီထားတယ် ဆိုပါစို့။ ပထမဆုံး အချပ် ၁ လဲကျကြောင်း Base Case ပြနိုင်ပြီး၊ ဘယ်အချပ် k မဆို
+      လဲကျရင် နောက်က k ပေါင်း ၁ အချပ်ပါ မဖြစ်မနေ လဲကျမယ်ဆိုတဲ့ Inductive Step ပြနိုင်ရင်
+      အချပ် ၁ သန်းလုံး လဲကျမှာ သင်္ချာနည်းအရ ရာနှုန်းပြည့် သေချာသွားပါတယ်။
+      [[mark:s5-clrs]] Algorithm loop တစ်ခုအတွက် အဲဒီ Induction ကိုပဲ Loop Invariant လို့ ခေါ်ပါတယ်။
+      CLRS အခန်း ၂ ဒသမ ၁ အရ Insertion Sort ရဲ့ Loop Invariant ကတော့ — outer loop ရဲ့ အဆင့် j
+      တိုင်း အစမှာ subarray A of 0 to j minus 1 ဟာ မူလ အဲဒီနေရာတွေမှာ ရှိခဲ့တဲ့ element တွေအတိအကျ
+      ပါဝင်ပြီး၊ စီပြီးသား အစဉ်အတိုင်း ရှိနေရမယ် ဆိုတာပါပဲ။
+      [[mark:wb2-open]] ဒီအချက် ၃ ဆင့်ကို Whiteboard မှာ အသေအချာ ဆွဲပြီး စစ်ဆေးကြည့်ကြမယ်။
+      [[mark:wb2-init]] ပထမ Initialization — Base Case ပါ။ loop စတဲ့ j ၁ မှာ subarray က A of 0
+      တစ်လုံးတည်းပဲ ရှိပါတယ်။ element တစ်လုံးတည်း ပါတဲ့ စာရင်းဟာ အလိုလို စီပြီးသား ဖြစ်နေလို့
+      Initialization မှန်ပါတယ်။
+      [[mark:wb2-maint]] ဒုတိယ Maintenance — Inductive Step ပါ။ အဆင့် j မတိုင်ခင် A of 0 to j minus 1
+      စီပြီးသား မှန်နေတယ်လို့ ယူဆပါ။ အတွင်း loop က key ထက်ကြီးတဲ့ element တွေကို တစ်ကွက်စီ ညာရွှေ့ပြီး
+      နေရာလွတ်မှာ key ကို ထည့်လိုက်တဲ့အခါ၊ A of 0 to j ဟာလည်း စီပြီးသား ဖြစ်ပြီး မူလ element တွေ
+      မပျောက်ဘဲ ဆက်မှန်နေပါတယ်။
+      [[mark:wb2-term]] တတိယ Termination ပါ။ outer loop ဟာ j က n နဲ့ ညီသွားတဲ့အခါ ရပ်ပါတယ်။
+      အဲဒီအချိန်မှာ Invariant ကို ပြန်ဖတ်ကြည့်ရင် A of 0 to n minus 1 — ဆိုလိုတာက array တစ်ခုလုံးဟာ
+      မူလ element တွေအကုန် ပါဝင်ပြီး စီပြီးသား ဖြစ်နေပြီဆိုတာ သင်္ချာနည်းအရ သက်သေပြပြီး ဖြစ်သွားပါတယ်။
+      [[mark:wb2-multiset]] ဒီနေရာမှာ လူအများစု မေ့တတ်တဲ့ အရေးကြီး အချက်တစ်ခု ရှိပါတယ်။
+      စီပြီးသား ဖြစ်ရုံနဲ့ မပြီးဘဲ မူလ element တွေ အတိအကျ ကျန်နေရမယ်ဆိုတဲ့ Multiset ဂုဏ်သတ္တိပါ။
+      element အားလုံးကို သုညတွေချည်း ရေးထည့်လိုက်ရင်လည်း စီပြီးသားလို ထင်ရပေမဲ့ အဖြေ မှားနေမှာပါ။
+      [[mark:open-lab]] အခု ဒီ Loop Invariant နဲ့ RAM Operation Count တွေကို ကျွန်တော်တို့ရဲ့
+      တိုက်ရိုက် Interactive Visualizer ထဲမှာ မျက်စိနဲ့ မြင်သာအောင် ဖွင့်ကြည့်ကြရအောင်ပါ။
+      ညာဘက်က Live Preview ပွင့်လာတဲ့အခါ ခုနက CLRS Figure 2.2 ရဲ့ array ၅၊ ၂၊ ၄၊ ၆၊ ၁၊ ၃ ကို
+      အဆင့်တစ်ဆင့်ချင်း စမ်းသပ်ပြီး Invariant စစ်ဆေးစက် ဘယ်လို အလုပ်လုပ်လဲ တိုက်ရိုက် မြင်ရမှာ ဖြစ်ပါတယ်။
+    sources:
+      - {
+          title: "CLRS 4th ed. — Ch. 2.1 (Loop Invariants and the Correctness of Insertion Sort)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+      - {
+          title: "Jon Bentley — Programming Pearls, 2nd ed., Column 4 (Writing Correct Programs)",
+          url: "https://dl.acm.org/doi/book/10.5555/320496",
+        }
+      - {
+          title: "Jeff Erickson — Algorithms, Ch. 0 (Induction & Correctness)",
+          url: "https://jeffe.cs.illinois.edu/teaching/algorithms/",
+        }
+    actions:
+      - { id: wb1-close, type: whiteboard.apply, at: { mark: s5-open }, open: false }
+      - { id: show-s5, type: slide.show, at: { mark: s5-open }, slideId: s5-domino-induction }
+      - {
+          id: pt-s5-domino,
+          type: slide.point,
+          at: { mark: s5-domino },
+          target: { x: 0.22, y: 0.48 },
+        }
+      - { id: pt-s5-clrs, type: slide.point, at: { mark: s5-clrs }, target: { x: 0.68, y: 0.45 } }
+      - { id: close-s5, type: slide.close, at: { mark: wb2-open } }
+      - {
+          id: wb2-open,
+          type: whiteboard.apply,
+          at: { mark: wb2-open },
+          open: true,
+          clear: true,
+          upsertIds: [b2-title],
+          drawMs: 700,
+        }
+      - {
+          id: wb2-init,
+          type: whiteboard.apply,
+          at: { mark: wb2-init },
+          upsertIds: [b2-s1, b2-s1-t, b2-s1-s],
+          drawMs: 1100,
+        }
+      - {
+          id: wb2-maint,
+          type: whiteboard.apply,
+          at: { mark: wb2-maint },
+          upsertIds: [b2-a12, b2-s2, b2-s2-t, b2-s2-s],
+          drawMs: 1300,
+        }
+      - {
+          id: wb2-term,
+          type: whiteboard.apply,
+          at: { mark: wb2-term },
+          upsertIds: [b2-a23, b2-s3, b2-s3-t, b2-s3-s],
+          drawMs: 1300,
+        }
+      - {
+          id: wb2-multiset,
+          type: whiteboard.apply,
+          at: { mark: wb2-multiset },
+          upsertIds: [b2-note, b2-note-t, b2-chk],
+          drawMs: 1100,
+        }
+      - { id: wb2-close, type: whiteboard.apply, at: { mark: open-lab }, open: false }
+      - id: wait-ready
+        type: runtime.waitForReady
+        at: { mark: open-lab }
+        timeoutMs: 30000
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: open-preview
+        type: preview.open
+        at: { afterAction: wait-ready }
+        timeoutMs: 10000
+        mode: docked
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: expect-lab-title
+        type: expect.preview
+        at: { afterAction: open-preview }
+        timeoutMs: 5000
+        target: { by: testId, value: lab-title }
+        textContains: "Insertion Sort"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: collapse-dock
+        type: runtime.collapseDock
+        at: { afterAction: expect-lab-title }
+
+  - id: live-visualizer-trace
+    chapter: လက်တွေ့ Visualizer — Invariant နဲ့ RAM Step Count ကို တိုက်ရိုက်စစ်ဆေးမယ်
+    narration: >-
+      [[mark:vis-intro]] ဘယ်ဘက်မှာ algorithm.js ဖိုင်ရှိပြီး၊ ညာဘက်မှာ Insertion Sort ရဲ့ တိုက်ရိုက်
+      Interactive Visualizer ရှိနေပါပြီ။ [[mark:vis-bars]] အပေါ်က ဘားတိုင်တွေကို ကြည့်ပါ။
+      အစိမ်းရောင် ၅ ဟာ Initialization အဆင့်က စီပြီးသား Prefix ဖြစ်ပြီး၊ အဝါရောင် ၂ ဟာ
+      အခု ထိုးထည့်မယ့် key ဖြစ်ပါတယ်။ [[mark:vis-inv]] အလယ်က Loop Invariant Verifier မှာ
+      Order check က PASS ဖြစ်နေပြီး၊ Phase က Initialization j ၁ လို့ ပြနေပါတယ်။
+      [[mark:vis-step1]] ကဲ၊ Next Pass ခလုတ်ကို နှိပ်ပြီး ပထမဆုံး j ၁ အဆင့်ကို တိုက်ရိုက် run ကြည့်မယ်။
+      ၅ က ၂ ထက် ကြီးလို့ ညာဘက် ရွှေ့သွားပြီး ၂ က index ၀ နေရာ ရောက်သွားပါပြီ။ အစိမ်းရောင်
+      Prefix က ၂ နဲ့ ၅ ဖြစ်သွားပြီး Maintenance PASS ဖြစ်နေတာ တွေ့ရပါတယ်။
+      [[mark:vis-step2]] နောက်တစ်ဆင့် ထပ်နှိပ်ကြည့်မယ်။ အခု key ၄ ကို ၂ နဲ့ ၅ ကြားထဲ ထိုးထည့်လိုက်ပြီး
+      ၂၊ ၄၊ ၅ အစဉ်လိုက် ဖြစ်သွားပါပြီ။
+      [[mark:vis-best]] အခု ကျွန်တော်တို့ သင်္ချာနဲ့ တွက်ထားတဲ့ Best Case နဲ့ Worst Case ကို
+      လက်တွေ့ စမ်းသပ် အတည်ပြုကြည့်မယ်။ Best preset ဖြစ်တဲ့ ၁ ကနေ ၆ အထိ စီပြီးသား array ကို ရွေးလိုက်ပါမယ်။
+      [[mark:vis-run-best]] ပြီးရင် Run Full Sort ခလုတ်ကို နှိပ်လိုက်ပါမယ်။ [[mark:vis-best-ops]] အောက်က RAM Operation Counter ကို ကြည့်ပါ။
+      Comparisons ၅ ကြိမ်တည်း — n အနုတ် ၁ အတိအကျ ဖြစ်ပြီး၊ Shifts က သုညပါပဲ။ Linear O of n အတိအကျ ဖြစ်နေပါတယ်။
+      [[mark:vis-worst]] အခု Worst preset — ၆ ကနေ ၁ အထိ ပြောင်းပြန် array ကို ရွေးလိုက်ပါမယ်။
+      [[mark:vis-run-worst]] ပြီးရင် Run Full Sort ကို ထပ်နှိပ်ကြည့်မယ်။ [[mark:vis-worst-ops]] ကြည့်လိုက်ပါ။ Comparisons ၁၅ ကြိမ်၊ Shifts ၁၅ ကြိမ် —
+      ခုနက Gauss သက်သေပြချက်က ထွက်တဲ့ n အမြှောက် n အနုတ် ၁ အစား ၂ — ၆ အမြှောက် ၅ အစား ၂ — ၁၅ နဲ့
+      တစ်ချက်မလွဲ ထပ်တူကျနေတာကို မျက်မြင် တွေ့ရပါပြီ။
+    sources:
+      - {
+          title: "CLRS 4th ed. — Ch. 2.1–2.2 (Insertion Sort Trace & Best/Worst Case Analysis)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: open-algo, type: workspace.openFile, at: { mark: vis-intro }, path: algorithm.js }
+      - {
+          id: pt-bars,
+          type: preview.point,
+          at: { mark: vis-bars },
+          target: { by: testId, value: bars-stage },
+        }
+      - {
+          id: pt-inv,
+          type: preview.point,
+          at: { mark: vis-inv },
+          target: { by: testId, value: invariant-panel },
+        }
+      - id: click-step-1
+        type: preview.click
+        at: { mark: vis-step1 }
+        timeoutMs: 5000
+        target: { by: testId, value: step-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-step-1
+        type: expect.preview
+        at: { afterAction: click-step-1 }
+        timeoutMs: 5000
+        target: { by: testId, value: inv-phase }
+        textContains: "Maintenance (j = 2)"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-step-2
+        type: preview.click
+        at: { mark: vis-step2 }
+        timeoutMs: 5000
+        target: { by: testId, value: step-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-step-2
+        type: expect.preview
+        at: { afterAction: click-step-2 }
+        timeoutMs: 5000
+        target: { by: testId, value: inv-phase }
+        textContains: "Maintenance (j = 3)"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-best
+        type: preview.click
+        at: { mark: vis-best }
+        timeoutMs: 5000
+        target: { by: testId, value: preset-best }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: click-run-best
+        type: preview.click
+        at: { mark: vis-run-best }
+        timeoutMs: 5000
+        target: { by: testId, value: run-all-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-best-comps
+        type: expect.preview
+        at: { afterAction: click-run-best }
+        timeoutMs: 5000
+        target: { by: testId, value: metric-comps }
+        textContains: "5"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - {
+          id: pt-best-ops,
+          type: preview.point,
+          at: { mark: vis-best-ops },
+          target: { by: testId, value: ops-panel },
+        }
+      - id: click-worst
+        type: preview.click
+        at: { mark: vis-worst }
+        timeoutMs: 5000
+        target: { by: testId, value: preset-worst }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: click-run-worst
+        type: preview.click
+        at: { mark: vis-run-worst }
+        timeoutMs: 5000
+        target: { by: testId, value: run-all-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-worst-comps
+        type: expect.preview
+        at: { afterAction: click-run-worst }
+        timeoutMs: 5000
+        target: { by: testId, value: metric-comps }
+        textContains: "15"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - {
+          id: pt-worst-ops,
+          type: preview.point,
+          at: { mark: vis-worst-ops },
+          target: { by: testId, value: ops-panel },
+        }
+
+  - id: live-code-edit-invariant
+    chapter: Code ထဲမှာ Multiset Invariant စစ်ဆေးစက်ကို ကိုယ်တိုင် ဖြည့်ရေးမယ်
+    narration: >-
+      အခု algorithm.js ကုဒ်ထဲကို ပြန်ကြည့်ကြမယ်။ [[mark:edit-loop]] ဒီ while loop
+      လေးကြောင်းဟာ CLRS အခန်း ၂ ဒသမ ၁ က INSERTION-SORT pseudocode နဲ့ တစ်ကြောင်းချင်း တိုက်ရိုက်
+      တူညီနေပါတယ်။ key ထက်ကြီးတဲ့ element တွေကို ညာဘက် ရွှေ့ပြီး ရပ်တဲ့နေရာမှာ key ကို ထည့်ပါတယ်။
+      [[mark:edit-multiset]] ဒါပေမဲ့ အပေါ်က checkMultisetPreserved ဖန်ရှင်ကို ကြည့်ပါ။ အခု PENDING
+      လို့ပဲ ပြန်ထားသေးလို့ Visualizer ထဲမှာ Multiset စစ်ဆေးချက်က မအလုပ်လုပ်သေးပါဘူး။
+      [[mark:edit-type]] CLRS Loop Invariant ရဲ့ ဒုတိယ အပိုင်းဖြစ်တဲ့ မူလ element တွေ အတိအကျ
+      မပျောက်ဘဲ ကျန်နေကြောင်း စစ်တဲ့ ကုဒ်ကို အခုပဲ တိုက်ရိုက် ထည့်ရေးလိုက်မယ်။ မူလ prefix နဲ့
+      လက်ရှိ prefix နှစ်ခုလုံးကို ကိန်းဂဏန်းအလိုက် ယှဉ်ကြည့်ပြီး တူရင် PASS၊ မတူရင် FAIL
+      ပြန်ပေးတဲ့ စစ်ဆေးချက် ဖြစ်ပါတယ်။
+      [[mark:edit-verify]] ညာဘက် Visualizer ပြန်တက်လာတာနဲ့ Multiset Check မှာ PASS ဖြစ်သွားတာကို
+      မြင်ရပါပြီ။ အခု Next Pass ကို တစ်ချက် နှိပ်စမ်းကြည့်ရင် Order ရော Multiset ရော နှစ်ခုလုံး
+      PASS ဖြစ်ပြီး CLRS Loop Invariant တစ်ခုလုံး တိုက်ရိုက် အတည်ပြုပေးနေတာ တွေ့ရပါပြီ။
+    sources:
+      - {
+          title: "CLRS 4th ed. — Ch. 2.1 (Insertion Sort Correctness: Permutation & Sortedness)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - id: sel-while
+        type: editor.select
+        at: { mark: edit-loop }
+        target:
+          file: algorithm.js
+          text: "while (i >= 0) {\n    comparisons += 1;\n    if (arr[i] > key) {"
+          occurrence: 1
+      - id: sel-multiset
+        type: editor.select
+        at: { mark: edit-multiset }
+        target:
+          file: algorithm.js
+          text: "export function checkMultisetPreserved(original, current, length) {"
+          occurrence: 1
+      - id: type-multiset
+        type: editor.type
+        at: { mark: edit-type }
+        cadence: block
+        target:
+          file: algorithm.js
+          after: "export function checkMultisetPreserved(original, current, length) {\n"
+          occurrence: 1
+        text: "  const a = original.slice(0, length).sort((x, y) => x - y).join(\",\");\n  const b = current.slice(0, length).sort((x, y) => x - y).join(\",\");\n  if (a === b) return \"PASS\";\n  return \"FAIL\";\n"
+      - id: expect-multiset-pass
+        type: expect.preview
+        at: { afterAction: type-multiset }
+        timeoutMs: 8000
+        target: { by: testId, value: inv-multiset }
+        textContains: "PASS"
+        retry: { maxAttempts: 3, delayMs: 500 }
+      - id: click-step-after-edit
+        type: preview.click
+        at: { mark: edit-verify }
+        timeoutMs: 5000
+        target: { by: testId, value: step-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-status-pass
+        type: expect.preview
+        at: { afterAction: click-step-after-edit }
+        timeoutMs: 5000
+        target: { by: testId, value: invariant-status }
+        textContains: "INVARIANT PASS"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - {
+          id: pt-inv-after,
+          type: preview.point,
+          at: { afterAction: expect-status-pass },
+          target: { by: testId, value: invariant-panel },
+        }
+
+  - id: senior-engineering-reality
+    chapter: Senior Engineer အမြင် — O(n²) ဖြစ်ပေမဲ့ Timsort နဲ့ Introsort မှာ ဘာလို့ သုံးနေသေးလဲ
+    narration: >-
+      [[mark:s6-open]] အခု သီအိုရီကနေ Senior Software Engineer ရဲ့ လက်တွေ့ လောကကို ကူးကြည့်ရအောင်ပါ။
+      Insertion Sort က Worst case မှာ n နှစ်ထပ် ဖြစ်လို့ အသုံးမဝင်တော့ဘူးလို့ အပေါ်ယံ ထင်တတ်ကြပါတယ်။
+      ဒါဟာ လုံးဝ မှားပါတယ်။ [[mark:s6-cache]] တကယ့် CPU hardware မှာ Memory ဟာ RAM Model လို အကုန်
+      အမြန်နှုန်း မတူပါဘူး။ L1 Cache က ၁ နာနိုစက္ကန့်ပဲ ကြာချိန်မှာ Main RAM က ၁၀၀ နာနိုစက္ကန့်
+      ဝန်းကျင် ကြာပါတယ်။ Insertion Sort ဟာ ကပ်လျက် Array memory တွေကိုပဲ ဆက်တိုက် ဖတ်သွားလို့
+      L1 Cache hit နှုန်း အလွန်မြင့်ပြီး၊ Recursion overhead နဲ့ အပို memory allocation လည်း လုံးဝ
+      မရှိပါဘူး။ [[mark:s6-nearly]] နောက်ပြီး Input ထဲမှာ အစဉ်လွဲနေတဲ့ Inversion အရေအတွက် I ခုပဲ ရှိရင်
+      Insertion Sort ဟာ n ပေါင်း I အချိန်ပဲ ကြာလို့ စီလုနီးပါး data တွေမှာ အလွန်မြန်ပါတယ်။
+      [[mark:s6-prod]] ဒါကြောင့် Python နဲ့ Java ရဲ့ Timsort ဟာ subarray သေးသေးတွေကို Binary Insertion
+      Sort နဲ့ အရင်စီပြီးမှ Merge လုပ်သလို၊ C++ ရဲ့ std sort ဖြစ်တဲ့ Introsort လည်း subarray အရွယ်
+      ၁၆ အောက် ရောက်တာနဲ့ Insertion Sort ဆီ ကူးပြောင်းပိတ်သိမ်းပါတယ်။ CLRS အခန်း ၂ Problem 2-1
+      နဲ့ Jon Bentley ရဲ့ Programming Pearls အခန်း ၁၁ မှာ ဒီ Hybrid ဒီဇိုင်းရဲ့ သင်္ချာအချိန်ကိုပါ
+      သက်သေပြထားပါတယ်။
+    sources:
+      - {
+          title: "CLRS 4th ed. — Problem 2-1 (Insertion Sort on Small Arrays in Merge Sort)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+      - {
+          title: "Jon Bentley — Programming Pearls, 2nd ed., Column 11 (Sorting)",
+          url: "https://dl.acm.org/doi/book/10.5555/320496",
+        }
+      - {
+          title: "Steven S. Skiena — The Algorithm Design Manual, 3rd ed., Ch. 4 (Sorting)",
+          url: "https://www.algorist.com/",
+        }
+    actions:
+      - { id: show-s6, type: slide.show, at: { mark: s6-open }, slideId: s6-senior-cache }
+      - { id: pt-s6-cache, type: slide.point, at: { mark: s6-cache }, target: { x: 0.27, y: 0.56 } }
+      - {
+          id: pt-s6-nearly,
+          type: slide.point,
+          at: { mark: s6-nearly },
+          target: { x: 0.27, y: 0.78 },
+        }
+      - { id: pt-s6-prod, type: slide.point, at: { mark: s6-prod }, target: { x: 0.73, y: 0.56 } }
+
+  - id: recap-and-handover
+    chapter: အနှစ်ချုပ်နဲ့ ကိုယ်တိုင် စမ်းသပ်ရမယ့် လေ့ကျင့်ခန်း
+    narration: >-
+      [[mark:s7-open]] ဒီနေ့ သင်ခန်းစာ ၁ ရဲ့ အနှစ်ချုပ် ၄ ချက်ကို ပြန်စုစည်းကြည့်မယ်။
+      [[mark:s7-12]] ပထမ — Knuth ရဲ့ ဂုဏ်သတ္တိ ၅ ချက်နဲ့ RAM Model က hardware မရွေး Algorithm ကို
+      သင်္ချာနည်းနဲ့ တိုင်းတာခွင့် ပေးပါတယ်။ ဒုတိယ — Sigma နဲ့ Gauss ရဲ့ ထောင့်မှန်စတုဂံ သက်သေပြချက်က
+      Insertion Sort ရဲ့ Best case linear နဲ့ Worst case n နှစ်ထပ် ဖြစ်ပုံကို ရှင်းရှင်းလင်းလင်း ပြပေးပါတယ်။
+      [[mark:s7-34]] တတိယ — Initialization၊ Maintenance နဲ့ Termination ပါတဲ့ 3-step Loop Invariant က
+      Algorithm တစ်ခု မှန်ကန်ကြောင်း သင်္ချာနည်းနဲ့ အာမခံပေးပါတယ်။ စတုတ္ထ — L1 Cache locality ကြောင့်
+      Timsort နဲ့ Introsort လို production system တွေမှာ Insertion Sort ကို အခုထိ ဆက်သုံးနေကြပါတယ်။
+      [[mark:s7-try]] အခု ဒီနေရာမှာ ခဏ Pause လုပ်ပြီး ကိုယ်တိုင် စမ်းကြည့်ပါ။ algorithm.js ထဲက
+      i greater than or equal 0 ကို i greater than 0 လို့ တမင် off-by-one အမှား လုပ်ကြည့်လိုက်ပါ။
+      ညာဘက်က Loop Invariant Verifier မှာ Maintenance ဘယ်အဆင့်မှာ ချက်ချင်း FAIL ဖြစ်သွားလဲ
+      ကိုယ်တိုင် မျက်မြင် တွေ့ရပါလိမ့်မယ်။ [[mark:s7-next]] နောက်သင်ခန်းစာ ၂ မှာတော့ Logarithm အခြေခံကနေ စပြီး
+      Big-O၊ Big-Omega၊ Big-Theta သင်္ချာသက်သေပြချက်တွေနဲ့ Jon Bentley ရဲ့ O of n cubed ကနေ O of n
+      တော်လှန်ရေးအကြောင်း ဆက်လက် လေ့လာသွားကြမယ် ခင်ဗျာ။
+    sources:
+      - {
+          title: "CLRS 4th ed., Ch. 1–2 · Knuth TAOCP Vol. 1 §1.1 · GKP Concrete Mathematics Ch. 2 · Bentley Col. 4",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: show-s7, type: slide.show, at: { mark: s7-open }, slideId: s7-recap }
+      - { id: pt-s7-12, type: slide.point, at: { mark: s7-12 }, target: { x: 0.27, y: 0.44 } }
+      - { id: pt-s7-34, type: slide.point, at: { mark: s7-34 }, target: { x: 0.27, y: 0.72 } }
+      - { id: close-s7, type: slide.close, at: { mark: s7-try } }
+      - id: sel-try
+        type: editor.select
+        at: { mark: s7-try }
+        target:
+          file: algorithm.js
+          text: "while (i >= 0)"
+          occurrence: 1
+      - id: expect-file-multiset
+        type: expect.file
+        at: { afterAction: sel-try }
+        path: algorithm.js
+        contains: 'if (a === b) return "PASS";'
+
+checks:
+  - { type: timing.p95Ms, max: 300 }

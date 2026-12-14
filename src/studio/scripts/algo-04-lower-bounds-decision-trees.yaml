@@ -1,0 +1,1534 @@
+# Algorithm Analysis & Design (Burmese) — Lesson 04:
+# Lower Bounds & Adversaries — Binary Search Invariant, Decision-Tree Ω(n log n) Theorem & Counting Sort
+#
+# Primary Book Sources:
+#   - Jon Bentley, Programming Pearls, 2nd ed., Column 4 (Writing Correct Programs — Binary Search)
+#   - Cormen, Leiserson, Rivest & Stein (CLRS 4e), Ch. 8.1 (Lower Bounds for Sorting, Theorem 8.1),
+#     Ch. 8.2 (Counting Sort), Ch. 8.3 (Radix Sort), Ch. 9.1 (Simultaneous Min & Max)
+#   - Donald E. Knuth, The Art of Computer Programming, Vol. 3, §5.3.1 (Minimum-Comparison Sorting)
+#   - Jeff Erickson, Algorithms, Ch. 1 & Adversary Arguments
+#
+# Validate with:
+#   bun scripts/studio-director.ts src/studio/scripts/algo-04-lower-bounds-decision-trees.yaml
+#   bun scripts/studio-compile-check.ts src/studio/scripts/algo-04-lower-bounds-decision-trees.yaml
+#   bun scripts/studio-verify-lesson.ts src/studio/scripts/algo-04-lower-bounds-decision-trees.yaml
+schemaVersion: 1
+
+lesson:
+  slug: algo-04-lower-bounds-decision-trees
+  title: "Algorithm Design 04: Lower Bounds — Binary Search Invariant နဲ့ Ω(n log n) Decision-Tree Theorem"
+  locale: my-MM
+  workspace:
+    lessonType: javascript
+    name: Algorithm Design 04 — Lower Bounds
+    entryFilePath: algorithm.js
+    files:
+      package.json: |
+        {
+          "name": "algo-04-lower-bounds",
+          "private": true,
+          "version": "1.0.0",
+          "type": "module",
+          "scripts": {
+            "dev": "vite --host 0.0.0.0 --port 5173 --strictPort"
+          },
+          "devDependencies": {
+            "vite": "5.4.21"
+          }
+        }
+      index.html: |
+        <!doctype html>
+        <html lang="my">
+          <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>Lesson 04: Binary Search Invariant & Decision-Tree Lab</title>
+            <link rel="stylesheet" href="/style.css" />
+          </head>
+          <body>
+            <main class="lab">
+              <header class="lab-head">
+                <p class="eyebrow">Bentley Col. 4 · CLRS Ch. 8.1–8.2 · Knuth TAOCP §5.3.1</p>
+                <h1 data-testid="lab-title">Binary Search &amp; Decision-Tree Lower Bound Lab</h1>
+              </header>
+
+              <section class="card" data-testid="bs-panel">
+                <div class="card-head">
+                  <h2>1. Bentley Binary Search (target = 53)</h2>
+                  <span class="badge pass" data-testid="bs-inv">INVARIANT PASS</span>
+                </div>
+                <div class="cells" data-testid="bs-cells"></div>
+                <div class="row-between">
+                  <span class="mono-s" data-testid="bs-status">lo=0, mid=4, hi=9 · A[4]=32</span>
+                  <div class="btn-row">
+                    <button type="button" class="btn primary" data-testid="bs-step-btn">Step</button>
+                    <button type="button" class="btn ghost" data-testid="bs-reset-btn">Reset</button>
+                  </div>
+                </div>
+              </section>
+
+              <section class="card" data-testid="dt-panel">
+                <div class="card-head">
+                  <h2>2. 3! = 6 Decision-Tree Adversary (⌈log₂ 6⌉ = 3)</h2>
+                  <span class="badge info" data-testid="dt-remaining">6 alive</span>
+                </div>
+                <p class="dt-q" data-testid="dt-question">Q1: Is a &lt; b?</p>
+                <div class="perm-list" data-testid="dt-perms"></div>
+                <div class="btn-row">
+                  <button type="button" class="btn accent" data-testid="dt-yes-btn">Answer YES</button>
+                  <button type="button" class="btn warn" data-testid="dt-no-btn">Answer NO</button>
+                  <button type="button" class="btn ghost" data-testid="dt-reset-btn">Restart</button>
+                </div>
+              </section>
+
+              <section class="card" data-testid="escape-panel">
+                <div class="card-head">
+                  <h2>3. Escaping Ω(n log n): Counting Sort (n=64, k=20)</h2>
+                  <button type="button" class="btn primary" data-testid="run-escape-btn">Run Compare</button>
+                </div>
+                <div class="two-col">
+                  <div class="metric-box">
+                    <small>Merge Sort (Comparison)</small>
+                    <strong class="amber-t" data-testid="merge-comps">—</strong>
+                  </div>
+                  <div class="metric-box">
+                    <small>Counting Sort (Non-Comp)</small>
+                    <strong class="green-t" data-testid="count-comps">—</strong>
+                  </div>
+                </div>
+                <p class="sub" data-testid="escape-note">Press Run Compare to contrast comparison vs index-based sorting.</p>
+              </section>
+            </main>
+            <script type="module" src="/main.js"></script>
+          </body>
+        </html>
+      style.css: |
+        * { box-sizing: border-box; }
+        body {
+          margin: 0;
+          background: #0b1120;
+          color: #e2e8f0;
+          font-family: "Noto Sans Myanmar", system-ui, -apple-system, sans-serif;
+          line-height: 1.38;
+        }
+        .lab {
+          max-width: 520px;
+          margin: 0 auto;
+          padding: 10px 12px 14px;
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+        }
+        .eyebrow {
+          margin: 0 0 2px;
+          font-size: 10.5px;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+          color: #38bdf8;
+          font-weight: 700;
+        }
+        h1 { margin: 0; font-size: 16px; color: #f8fafc; }
+        .card {
+          background: #131c31;
+          border: 1px solid #1e293b;
+          border-radius: 12px;
+          padding: 9px 11px;
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+        }
+        .card-head {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 6px;
+        }
+        .card-head h2 { margin: 0; font-size: 12.5px; color: #f8fafc; }
+        .badge {
+          font-size: 10px;
+          font-weight: 800;
+          padding: 2px 7px;
+          border-radius: 999px;
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+        .badge.pass { background: #14532d; color: #86efac; }
+        .badge.info { background: #0c2b4a; color: #7dd3fc; }
+        .cells {
+          display: grid;
+          grid-template-columns: repeat(10, 1fr);
+          gap: 3px;
+        }
+        .cell {
+          border-radius: 6px;
+          padding: 5px 2px;
+          text-align: center;
+          font-family: ui-monospace, monospace;
+          font-size: 11px;
+          font-weight: 700;
+          border: 1px solid #334155;
+          background: #1e293b;
+          color: #cbd5e1;
+          transition: all 0.2s ease;
+        }
+        .cell.out { opacity: 0.28; }
+        .cell.active { background: #102a43; border-color: #38bdf8; color: #7dd3fc; }
+        .cell.mid { background: #f59e0b; border-color: #fde047; color: #090f1d; transform: translateY(-3px); }
+        .cell.found { background: #22c55e; border-color: #86efac; color: #090f1d; transform: translateY(-3px); }
+        .row-between {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 6px;
+        }
+        .mono-s { font-family: ui-monospace, monospace; font-size: 11px; color: #94a3b8; }
+        .btn-row { display: flex; gap: 5px; }
+        .btn {
+          border: 1px solid #334155;
+          border-radius: 7px;
+          padding: 4px 9px;
+          font-size: 11px;
+          font-weight: 600;
+          cursor: pointer;
+          color: #e2e8f0;
+          background: #0f172a;
+        }
+        .btn.primary { background: #1d4ed8; border-color: #3b82f6; color: #fff; }
+        .btn.accent { background: #0f766e; border-color: #14b8a6; color: #fff; }
+        .btn.warn { background: #9a3412; border-color: #f97316; color: #fff; }
+        .btn.ghost { background: #1e293b; }
+        .dt-q { margin: 0; font-size: 12px; font-weight: 700; color: #fde047; }
+        .perm-list { display: flex; gap: 4px; flex-wrap: wrap; }
+        .perm-chip {
+          font-family: ui-monospace, monospace;
+          font-size: 11px;
+          padding: 2px 7px;
+          border-radius: 6px;
+          background: #0f172a;
+          border: 1px solid #38bdf8;
+          color: #7dd3fc;
+        }
+        .perm-chip.leaf { background: #14532d; border-color: #4ade80; color: #86efac; font-weight: 800; }
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+        .metric-box {
+          background: #0f172a;
+          border: 1px solid #1e293b;
+          border-radius: 8px;
+          padding: 6px 8px;
+        }
+        .metric-box small { display: block; font-size: 10px; color: #94a3b8; }
+        .metric-box strong { font-size: 13px; font-family: ui-monospace, monospace; }
+        .amber-t { color: #fbbf24; }
+        .green-t { color: #4ade80; }
+        .sub { margin: 0; font-size: 11px; color: #94a3b8; }
+      algorithm.js: |
+        // Jon Bentley, Programming Pearls Col. 4 — Binary Search with Loop Invariant
+        // CLRS 4th ed., Ch. 8.1–8.2 — Comparison Lower Bounds & Stable Counting Sort
+
+        export const BS_ARRAY = [4, 11, 18, 25, 32, 47, 53, 68, 79, 91];
+        export const BS_TARGET = 53;
+
+        // Loop Invariant: If target exists in arr, it MUST lie in arr[lo .. hi].
+        // Overflow-safe midpoint (Bloch / Bentley): lo + Math.floor((hi - lo) / 2)
+        export function binarySearchStep(state) {
+          if (state.done) return state;
+          const { arr, target, lo, hi, steps } = state;
+          if (lo > hi) {
+            return { ...state, done: true, foundIndex: -1 };
+          }
+          const mid = lo + Math.floor((hi - lo) / 2);
+          const nextSteps = steps + 1;
+          if (arr[mid] === target) {
+            return { ...state, mid, steps: nextSteps, done: true, foundIndex: mid };
+          }
+          if (arr[mid] < target) {
+            const nextLo = mid + 1;
+            const nextMid = nextLo + Math.floor((hi - nextLo) / 2);
+            return { ...state, lo: nextLo, mid: nextMid, steps: nextSteps };
+          }
+          const nextHi = mid - 1;
+          const nextMid = lo + Math.floor((nextHi - lo) / 2);
+          return { ...state, hi: nextHi, mid: nextMid, steps: nextSteps };
+        }
+
+        // Comparison-based Merge Sort baseline for escape benchmark
+        export function mergeSortCount(arr) {
+          let comps = 0;
+          function sort(list) {
+            if (list.length <= 1) return list;
+            const mid = Math.floor(list.length / 2);
+            const left = sort(list.slice(0, mid));
+            const right = sort(list.slice(mid));
+            const out = [];
+            let i = 0;
+            let j = 0;
+            while (i < left.length && j < right.length) {
+              comps += 1;
+              if (left[i] <= right[j]) out.push(left[i++]);
+              else out.push(right[j++]);
+            }
+            while (i < left.length) out.push(left[i++]);
+            while (j < right.length) out.push(right[j++]);
+            return out;
+          }
+          const sorted = sort(arr);
+          return { sorted, comps };
+        }
+
+        // CLRS Ch. 8.2 — Stable Counting Sort in Θ(n + k) with ZERO element comparisons
+        export function countingSort(arr, k) {
+          return { sorted: null, comps: 0, linearOps: 0 };
+        }
+      main.js: |
+        import {
+          BS_ARRAY,
+          BS_TARGET,
+          binarySearchStep,
+          countingSort,
+          mergeSortCount,
+        } from "./algorithm.js";
+
+        // --- 1. Binary Search Invariant Visualizer ---
+        const cellsEl = document.querySelector('[data-testid="bs-cells"]');
+        const bsStatusEl = document.querySelector('[data-testid="bs-status"]');
+        const bsInvEl = document.querySelector('[data-testid="bs-inv"]');
+
+        function initialBs() {
+          const lo = 0;
+          const hi = BS_ARRAY.length - 1;
+          return {
+            arr: BS_ARRAY,
+            target: BS_TARGET,
+            lo,
+            hi,
+            mid: lo + Math.floor((hi - lo) / 2),
+            steps: 0,
+            done: false,
+            foundIndex: -1,
+          };
+        }
+
+        let bs = initialBs();
+
+        function renderBs() {
+          cellsEl.innerHTML = "";
+          bs.arr.forEach((val, idx) => {
+            const div = document.createElement("div");
+            let cls = "cell out";
+            if (bs.done && idx === bs.foundIndex) cls = "cell found";
+            else if (idx === bs.mid && idx >= bs.lo && idx <= bs.hi) cls = "cell mid";
+            else if (idx >= bs.lo && idx <= bs.hi) cls = "cell active";
+            div.className = cls;
+            div.textContent = String(val);
+            cellsEl.append(div);
+          });
+
+          const targetIdx = bs.arr.indexOf(bs.target);
+          const invHolds = targetIdx === -1 || (targetIdx >= bs.lo && targetIdx <= bs.hi);
+          bsInvEl.textContent = invHolds ? "INVARIANT PASS" : "INVARIANT FAIL";
+
+          if (bs.done && bs.foundIndex >= 0) {
+            bsStatusEl.textContent = `FOUND at index ${bs.foundIndex} (${bs.steps} steps)`;
+          } else if (bs.done) {
+            bsStatusEl.textContent = `NOT FOUND after ${bs.steps} steps`;
+          } else {
+            bsStatusEl.textContent = `lo=${bs.lo}, mid=${bs.mid}, hi=${bs.hi} · A[${bs.mid}]=${bs.arr[bs.mid]}`;
+          }
+        }
+
+        document.querySelector('[data-testid="bs-step-btn"]').addEventListener("click", () => {
+          bs = binarySearchStep(bs);
+          renderBs();
+        });
+        document.querySelector('[data-testid="bs-reset-btn"]').addEventListener("click", () => {
+          bs = initialBs();
+          renderBs();
+        });
+
+        // --- 2. Interactive 3! = 6 Decision-Tree Adversary Explorer ---
+        const dtRemEl = document.querySelector('[data-testid="dt-remaining"]');
+        const dtQEl = document.querySelector('[data-testid="dt-question"]');
+        const dtPermsEl = document.querySelector('[data-testid="dt-perms"]');
+
+        const ALL_PERMS = [
+          { label: "a<b<c", order: ["a", "b", "c"] },
+          { label: "a<c<b", order: ["a", "c", "b"] },
+          { label: "c<a<b", order: ["c", "a", "b"] },
+          { label: "b<a<c", order: ["b", "a", "c"] },
+          { label: "b<c<a", order: ["b", "c", "a"] },
+          { label: "c<b<a", order: ["c", "b", "a"] },
+        ];
+
+        const QUERIES = [
+          { left: "a", right: "b", text: "Q1: Is a < b?" },
+          { left: "b", right: "c", text: "Q2: Is b < c?" },
+          { left: "a", right: "c", text: "Q3: Is a < c?" },
+        ];
+
+        let dt = { perms: ALL_PERMS, depth: 0 };
+
+        function pickNextQuery(perms) {
+          for (const q of QUERIES) {
+            const yes = perms.filter((p) => p.order.indexOf(q.left) < p.order.indexOf(q.right));
+            if (yes.length > 0 && yes.length < perms.length) return q;
+          }
+          return null;
+        }
+
+        function renderDt() {
+          dtRemEl.textContent = `${dt.perms.length} alive (depth ${dt.depth})`;
+          dtPermsEl.innerHTML = "";
+          dt.perms.forEach((p) => {
+            const chip = document.createElement("span");
+            chip.className = dt.perms.length === 1 ? "perm-chip leaf" : "perm-chip";
+            chip.textContent = p.label;
+            dtPermsEl.append(chip);
+          });
+          if (dt.perms.length === 1) {
+            dtQEl.textContent = `LEAF: ${dt.perms[0].label} in ${dt.depth} comparisons (= ⌈log₂ 6⌉)!`;
+          } else {
+            const q = pickNextQuery(dt.perms);
+            dtQEl.textContent = q ? q.text : "Done";
+          }
+        }
+
+        function answerDt(isYes) {
+          if (dt.perms.length <= 1) return;
+          const q = pickNextQuery(dt.perms);
+          if (!q) return;
+          const filtered = dt.perms.filter((p) => {
+            const cond = p.order.indexOf(q.left) < p.order.indexOf(q.right);
+            return isYes ? cond : !cond;
+          });
+          dt = { perms: filtered, depth: dt.depth + 1 };
+          renderDt();
+        }
+
+        document.querySelector('[data-testid="dt-yes-btn"]').addEventListener("click", () => answerDt(true));
+        document.querySelector('[data-testid="dt-no-btn"]').addEventListener("click", () => answerDt(false));
+        document.querySelector('[data-testid="dt-reset-btn"]').addEventListener("click", () => {
+          dt = { perms: ALL_PERMS, depth: 0 };
+          renderDt();
+        });
+
+        // --- 3. Escaping Ω(n log n) with Counting Sort ---
+        const mergeCompsEl = document.querySelector('[data-testid="merge-comps"]');
+        const countCompsEl = document.querySelector('[data-testid="count-comps"]');
+        const escapeNoteEl = document.querySelector('[data-testid="escape-note"]');
+
+        document.querySelector('[data-testid="run-escape-btn"]').addEventListener("click", () => {
+          const data = Array.from({ length: 64 }, (_, i) => (i * 7 + 3) % 20);
+          const mRes = mergeSortCount(data);
+          const cRes = countingSort(data, 20);
+          mergeCompsEl.textContent = `${mRes.comps} comps`;
+          if (cRes.sorted === null) {
+            countCompsEl.textContent = "PENDING";
+            escapeNoteEl.textContent = `Merge Sort needed ${mRes.comps} comparisons. Now implement Counting Sort!`;
+          } else {
+            const match = cRes.sorted.join(",") === mRes.sorted.join(",") ? "EXACT" : "MISMATCH";
+            countCompsEl.textContent = `0 comps (${cRes.linearOps} ops)`;
+            escapeNoteEl.textContent = `Counting Sort ${match}: 0 element comparisons — Θ(n + k) breaks the comparison barrier!`;
+          }
+        });
+
+        renderBs();
+        renderDt();
+      study-notes.md: |
+        # Lesson 04: Lower Bounds — Binary Search Invariant နဲ့ Ω(n log n) Decision-Tree Theorem
+
+        ## ကိုးကားစာအုပ်များ (Canonical Books)
+        1. **Jon Bentley** — *Programming Pearls*, 2nd ed., Column 4 (Writing Correct Programs — Binary Search)
+        2. **CLRS (4th ed.)** — *Introduction to Algorithms*, Ch. 8.1 (Lower Bounds for Sorting, Theorem 8.1), Ch. 8.2 (Counting Sort), Ch. 8.3 (Radix Sort), Ch. 9.1 (Simultaneous Min & Max)
+        3. **Donald E. Knuth** — *The Art of Computer Programming*, Vol. 3, §5.3.1 (Minimum-Comparison Sorting)
+        4. **Jeff Erickson** — *Algorithms*, Ch. 1 & Adversary Arguments
+
+        ## ၁။ Bentley ရဲ့ Binary Search Loop Invariant (Col. 4)
+        - **Invariant:** `target` သည် `arr` ထဲတွင် ရှိပါက `arr[lo .. hi]` အတွင်း၌သာ မဖြစ်မနေ ရှိရမည်။
+        - **Overflow-Safe Midpoint:** `mid = lo + Math.floor((hi - lo) / 2)` (Java `Arrays.binarySearch` ၉ နှစ်ကြာ overflow bug ကို ကာကွယ်)။
+        - **Strict Progress:** `lo = mid + 1` သို့မဟုတ် `hi = mid - 1` ကြောင့် အကျယ် `hi - lo` အမြဲ ကျုံ့ပြီး `O(log n)` တွင် ရပ်သည်။
+
+        ## ၂။ Comparison Sorting Lower Bound Ω(n log n) သက်သေပြချက် (CLRS Theorem 8.1)
+        - မတူညီသော အစဉ်ပေါင်း `n!` ခုကို ခွဲခြားနိုင်ရန် Decision Tree တွင် အရွက် `L ≥ n!` ရှိရမည်။
+        - အမြင့် `h` ရှိသော Binary Tree တွင် အရွက် အများဆုံး `2^h` သာ ရှိနိုင် (`L ≤ 2^h`)။
+        - ထို့ကြောင့် `2^h ≥ n!` ⇒ `h ≥ log₂(n!)`။
+        - အခြေခံသင်္ချာဖြင့် `n! ≥ (n/2)^(n/2)` ⇒ `log₂(n!) ≥ (n/2) log₂(n/2) = Ω(n log n)` Q.E.D.
+
+        ## ၃။ ကိုယ်တိုင် စမ်းသပ်ရန် (Pause & Try)
+        - `algorithm.js` ထဲက `BS_TARGET` ကို array ထဲမှာ မရှိတဲ့ `50` ပြောင်းကြည့်ပါ — `lo > hi` ဖြစ်ပြီး မှန်ကန်စွာ `NOT FOUND` ပြန်တာကို စစ်ဆေးပါ။
+        - `countingSort` ရဲ့ နောက်ဆုံး loop ကို ပြောင်းပြန် `i = arr.length - 1` မှ `0` အစား အရှေ့မှ အနောက် `0` မှ `n - 1` လှည့်ရင် Stability ဘာလို့ ပျက်သွားမလဲ စဉ်းစားပါ။
+
+  slides:
+    - id: s1-bentley-bs
+      contentType: html
+      name: "Jon Bentley Column 4 — ပရိုဂရမ်မာ ၉၀% မှားရေးခဲ့တဲ့ Binary Search"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 26px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .mono{font:700 22px ui-monospace,monospace}
+            .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
+            .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="90" y="78" class="tag" fill="#f87171">MODULE 1 · LESSON 04 · JON BENTLEY PROGRAMMING PEARLS COLUMN 4</text>
+          <text x="90" y="138" class="title">ပရိုဂရမ်မာ ၉၀% မှားရေးခဲ့တဲ့ Binary Search — Invariant ဖြင့် အပြစ်ကင်းအောင် သက်သေပြမယ်</text>
+
+          <!-- Left: 3 Classic Bugs -->
+          <rect x="90" y="195" width="690" height="580" rx="24" fill="#231216" stroke="#f87171" stroke-width="2.5"/>
+          <text x="130" y="248" class="tag" fill="#f87171">THE 3 FAMOUS BINARY SEARCH BUGS</text>
+
+          <rect x="130" y="280" width="610" height="140" rx="16" fill="#171015" stroke="#ef4444" stroke-width="2"/>
+          <text x="160" y="328" class="h2" fill="#fca5a5">Bug 1: Infinite Loop (lo = mid မှားရေး)</text>
+          <text x="160" y="368" class="body">lo = 5, hi = 6 ဖြစ်ချိန် mid = 5 ပြန်ထွက်ပြီး lo = mid ထပ်ထားရင်</text>
+          <text x="160" y="400" class="body" fill="#f87171">Search interval မကျုံ့တော့ဘဲ ထာဝရ loop ပတ်သွား!</text>
+
+          <rect x="130" y="442" width="610" height="140" rx="16" fill="#171015" stroke="#f59e0b" stroke-width="2"/>
+          <text x="160" y="490" class="h2" fill="#fde047">Bug 2: Off-by-One (while lo &lt; hi မှား)</text>
+          <text x="160" y="530" class="body">lo == hi ဖြစ်တဲ့ နောက်ဆုံး ၁ လုံးကို မစစ်ဘဲ ထွက်သွားလို့</text>
+          <text x="160" y="562" class="body" fill="#fcd34d">Array ထဲ တကယ်ရှိနေတဲ့ target ကို “မတွေ့” ပြန်မိ!</text>
+
+          <rect x="130" y="604" width="610" height="145" rx="16" fill="#171015" stroke="#a78bfa" stroke-width="2"/>
+          <text x="160" y="652" class="h2" fill="#c4b5fd">Bug 3: 9-Year Java JDK Overflow Bug (2006)</text>
+          <text x="160" y="692" class="mono" fill="#f87171">BAD:  mid = (lo + hi) / 2   // overflows 2³¹−1!</text>
+          <text x="160" y="728" class="mono" fill="#4ade80">SAFE: mid = lo + Math.floor((hi − lo) / 2)</text>
+
+          <!-- Right: Bentley's Airtight Invariant -->
+          <rect x="820" y="195" width="690" height="580" rx="24" fill="#0d241e" stroke="#4ade80" stroke-width="3"/>
+          <text x="860" y="248" class="tag" fill="#4ade80">BENTLEY'S AIRTIGHT LOOP INVARIANT PROOF</text>
+
+          <rect x="860" y="285" width="610" height="115" rx="16" fill="#102a24" stroke="#4ade80" stroke-width="2"/>
+          <text x="890" y="332" class="h2" fill="#86efac">Loop Invariant (Inclusive [lo .. hi]):</text>
+          <text x="890" y="376" class="body">target သည် array ထဲ ရှိလျှင် arr[lo .. hi] အတွင်းသာ မဖြစ်မနေ ရှိရမည်</text>
+
+          <text x="860" y="452" class="h2" fill="#7dd3fc">1. Initialization: lo = 0, hi = n − 1</text>
+          <text x="860" y="492" class="body">Array တစ်ခုလုံး ပါဝင်လို့ Invariant အလိုလို မှန်</text>
+
+          <text x="860" y="555" class="h2" fill="#c4b5fd">2. Maintenance + Strict Progress:</text>
+          <text x="860" y="595" class="body">• arr[mid] &lt; target → ဘယ်ခြမ်းအကုန် ငယ် → lo = mid + 1</text>
+          <text x="860" y="633" class="body">• arr[mid] &gt; target → ညာခြမ်းအကုန် ကြီး → hi = mid − 1</text>
+
+          <text x="860" y="696" class="h2" fill="#fde047">3. Termination: lo &gt; hi (interval ဗလာ)</text>
+          <text x="860" y="736" class="body">အဆင့်တိုင်း အကျယ် တစ်ဝက်ကျုံ့ → ⌈log₂(n+1)⌉ အတွင်း ရပ်!</text>
+
+          <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
+          <text x="116" y="844" class="cite">Books: Jon Bentley, Programming Pearls 2nd ed., Column 4 · Joshua Bloch, "Nearly All Binary Searches Are Broken" (2006)</text>
+        </svg>
+
+    - id: s2-factorial-tree-math
+      contentType: html
+      name: "သင်္ချာအခြေခံ — n!၊ Binary Tree Leaves နဲ့ log₂(n!) = Θ(n log n)"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 26px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .math{font:700 24px ui-monospace,monospace;fill:#fde047}
+            .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
+            .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="90" y="78" class="tag" fill="#fbbf24">MATH FROM SCRATCH · CLRS CH. 3.3 &amp; 8.1 · KNUTH TAOCP VOL. 3 §5.3.1</text>
+          <text x="90" y="138" class="title">Lower Bound သက်သေပြဖို့ သင်္ချာအုတ်မြစ် ၃ ခု (Stirling အလွတ်မကျက်ဘဲ သက်သေပြမယ်)</text>
+
+          <!-- Box 1: Factorials -->
+          <rect x="90" y="195" width="445" height="580" rx="22" fill="#111d35" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="122" y="246" class="tag" fill="#38bdf8">1. FACTORIALS (n! PERMUTATIONS)</text>
+          <text x="122" y="302" class="h2" fill="#7dd3fc">မတူတဲ့ ပစ္စည်း n ခုကို စီနိုင်တဲ့ နည်း</text>
+          <text x="122" y="356" class="body">• ပထမနေရာ: n မျိုး ရွေးနိုင်</text>
+          <text x="122" y="396" class="body">• ဒုတိယနေရာ: n − 1 မျိုး ရွေးနိုင်</text>
+          <text x="122" y="436" class="body">• နောက်ဆုံးနေရာ: 1 မျိုးသာ ကျန်</text>
+          <rect x="122" y="476" width="380" height="100" rx="14" fill="#0d1729" stroke="#38bdf8" stroke-width="2"/>
+          <text x="312" y="520" text-anchor="middle" class="math">n! = n × (n−1) × … × 2 × 1</text>
+          <text x="312" y="558" text-anchor="middle" class="body" fill="#7dd3fc">3! = 6  ·  5! = 120  ·  10! = 3,628,800</text>
+          <text x="122" y="636" class="body">Sorting algorithm ဟာ ဒီ n! မျိုးထဲက</text>
+          <text x="122" y="676" class="body">ဘယ်တစ်ခု ဝင်လာလဲ အတိအကျ</text>
+          <text x="122" y="716" class="body" fill="#fde047">ခွဲခြားနိုင်ရမယ်!</text>
+
+          <!-- Box 2: Binary Tree Leaves -->
+          <rect x="577" y="195" width="445" height="580" rx="22" fill="#111d35" stroke="#a78bfa" stroke-width="2.5"/>
+          <text x="609" y="246" class="tag" fill="#c4b5fd">2. BINARY TREE LEAVES ≤ 2ʰ</text>
+          <text x="609" y="302" class="h2" fill="#c4b5fd">မေးခွန်း ၁ ခု = ၂ ခြမ်း (YES / NO)</text>
+          <text x="609" y="356" class="body">• Depth 0 (မေးခွန်း 0): 1 = 2⁰</text>
+          <text x="609" y="396" class="body">• Depth 1 (မေးခွန်း 1): 2 = 2¹</text>
+          <text x="609" y="436" class="body">• Depth 2 (မေးခွန်း 2): 4 = 2²</text>
+          <text x="609" y="476" class="body">• Depth h (မေးခွန်း h): အများဆုံး 2ʰ</text>
+          <rect x="609" y="514" width="380" height="115" rx="14" fill="#0d1729" stroke="#a78bfa" stroke-width="2"/>
+          <text x="799" y="560" text-anchor="middle" class="math">L ≤ 2ʰ   ⇒   h ≥ ⌈log₂ L⌉</text>
+          <text x="799" y="604" text-anchor="middle" class="body" fill="#c4b5fd">အရွက် L ခုရှိရင် အမြင့် ≥ log₂ L</text>
+          <text x="609" y="685" class="body">ဥပမာ L = 6 ဖြစ်ရင် 2² = 4 မလောက်လို့</text>
+          <text x="609" y="725" class="body" fill="#fde047">အနည်းဆုံး h ≥ ⌈log₂ 6⌉ = 3 မေးရမယ်!</text>
+
+          <!-- Box 3: log(n!) elementary proof -->
+          <rect x="1064" y="195" width="445" height="580" rx="22" fill="#111d35" stroke="#4ade80" stroke-width="3"/>
+          <text x="1096" y="246" class="tag" fill="#4ade80">3. ELEMENTARY PROOF: log₂(n!) = Θ(n log n)</text>
+          <text x="1096" y="302" class="h2" fill="#86efac">အပေါ်ကန့် (Upper O):</text>
+          <text x="1096" y="344" class="math" style="font-size:20px" fill="#e2e8f0">n! = 1·2···n ≤ n·n···n = nⁿ</text>
+          <text x="1096" y="382" class="math" style="font-size:20px" fill="#7dd3fc">⇒ log₂(n!) ≤ n · log₂(n)</text>
+
+          <text x="1096" y="452" class="h2" fill="#fde047">အောက်ကန့် (Lower Ω — ထိပ်တစ်ဝက်ယူ!):</text>
+          <text x="1096" y="494" class="body">အကြီးဆုံး n/2 လုံးက တစ်လုံးချင်း ≥ n/2:</text>
+          <text x="1096" y="536" class="math" style="font-size:20px" fill="#e2e8f0">n! ≥ (n/2) · (n/2) ··· (n/2) = (n/2)^(n/2)</text>
+          <text x="1096" y="578" class="math" style="font-size:20px" fill="#4ade80">⇒ log₂(n!) ≥ (n/2)·log₂(n/2)</text>
+          <text x="1096" y="618" class="math" style="font-size:20px" fill="#4ade80">           = ½ n log₂ n − ½ n = Ω(n log n)</text>
+
+          <rect x="1096" y="656" width="380" height="90" rx="14" fill="#0d281f" stroke="#4ade80" stroke-width="2"/>
+          <text x="1286" y="698" text-anchor="middle" class="math" fill="#86efac">log₂(n!) = Θ(n log n)  Q.E.D.</text>
+          <text x="1286" y="732" text-anchor="middle" class="body" style="font-size:17px">(Stirling: ≈ n log₂ n − 1.44 n)</text>
+
+          <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
+          <text x="116" y="844" class="cite">Books: CLRS 4th ed., Ch. 3.3 &amp; Ch. 8.1 · Donald E. Knuth, TAOCP Vol. 3 §5.3.1 (Minimum-Comparison Sorting)</text>
+        </svg>
+
+    - id: s3-decision-tree
+      contentType: html
+      name: "CLRS Figure 8.1 — 3-Element Comparison Decision Tree (3! = 6 Leaves)"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 24px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .node{font:700 22px ui-monospace,monospace;fill:#f8fafc}
+            .leaf{font:800 20px ui-monospace,monospace;fill:#090f1d}
+            .edge{font:700 17px system-ui,sans-serif}
+            .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
+            .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="90" y="78" class="tag" fill="#38bdf8">CLRS 4TH ED. THEOREM 8.1 (FIGURE 8.1) · KNUTH TAOCP VOL. 3 §5.3.1</text>
+          <text x="90" y="138" class="title">Comparison Decision Tree: ဘယ် Comparison Sort မဆို Ω(n log n) ထက် ပိုမမြန်နိုင်!</text>
+
+          <rect x="90" y="185" width="1420" height="590" rx="24" fill="#111d35" stroke="#334155" stroke-width="2"/>
+
+          <!-- Edges -->
+          <line x1="800" y1="265" x2="460" y2="385" stroke="#4ade80" stroke-width="3"/>
+          <line x1="800" y1="265" x2="1140" y2="385" stroke="#f87171" stroke-width="3"/>
+          <text x="595" y="315" class="edge" fill="#4ade80">YES (a ≤ b)</text>
+          <text x="935" y="315" class="edge" fill="#f87171">NO (a &gt; b)</text>
+
+          <!-- Left subtree edges -->
+          <line x1="460" y1="425" x2="260" y2="555" stroke="#4ade80" stroke-width="3"/>
+          <line x1="460" y1="425" x2="620" y2="555" stroke="#f87171" stroke-width="3"/>
+          <text x="315" y="485" class="edge" fill="#4ade80">YES</text>
+          <text x="555" y="485" class="edge" fill="#f87171">NO</text>
+
+          <!-- Left-Right level 3 edges -->
+          <line x1="620" y1="595" x2="480" y2="695" stroke="#4ade80" stroke-width="3"/>
+          <line x1="620" y1="595" x2="730" y2="695" stroke="#f87171" stroke-width="3"/>
+
+          <!-- Right subtree edges -->
+          <line x1="1140" y1="425" x2="980" y2="555" stroke="#4ade80" stroke-width="3"/>
+          <line x1="1140" y1="425" x2="1340" y2="555" stroke="#f87171" stroke-width="3"/>
+          <text x="1020" y="485" class="edge" fill="#4ade80">YES</text>
+          <text x="1255" y="485" class="edge" fill="#f87171">NO</text>
+
+          <!-- Right-Left level 3 edges -->
+          <line x1="980" y1="595" x2="870" y2="695" stroke="#4ade80" stroke-width="3"/>
+          <line x1="980" y1="595" x2="1120" y2="695" stroke="#f87171" stroke-width="3"/>
+
+          <!-- Root node -->
+          <ellipse cx="800" cy="248" rx="110" ry="34" fill="#17253f" stroke="#38bdf8" stroke-width="3"/>
+          <text x="800" y="256" text-anchor="middle" class="node">a ≤ b ?</text>
+
+          <!-- Depth 1 nodes -->
+          <ellipse cx="460" cy="405" rx="105" ry="32" fill="#17253f" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="460" y="413" text-anchor="middle" class="node">b ≤ c ?</text>
+
+          <ellipse cx="1140" cy="405" rx="105" ry="32" fill="#17253f" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="1140" y="413" text-anchor="middle" class="node">a ≤ c ?</text>
+
+          <!-- Depth 2 leaves & internal nodes -->
+          <rect x="175" y="545" width="170" height="54" rx="12" fill="#4ade80"/>
+          <text x="260" y="580" text-anchor="middle" class="leaf">⟨a, b, c⟩</text>
+
+          <ellipse cx="620" cy="575" rx="105" ry="32" fill="#1b1736" stroke="#fbbf24" stroke-width="2.5"/>
+          <text x="620" y="583" text-anchor="middle" class="node">a ≤ c ?</text>
+
+          <ellipse cx="980" cy="575" rx="105" ry="32" fill="#1b1736" stroke="#fbbf24" stroke-width="2.5"/>
+          <text x="980" y="583" text-anchor="middle" class="node">b ≤ c ?</text>
+
+          <rect x="1255" y="545" width="170" height="54" rx="12" fill="#4ade80"/>
+          <text x="1340" y="580" text-anchor="middle" class="leaf">⟨c, b, a⟩</text>
+
+          <!-- Depth 3 leaves -->
+          <rect x="395" y="688" width="170" height="54" rx="12" fill="#4ade80"/>
+          <text x="480" y="723" text-anchor="middle" class="leaf">⟨a, c, b⟩</text>
+
+          <rect x="645" y="688" width="170" height="54" rx="12" fill="#4ade80"/>
+          <text x="730" y="723" text-anchor="middle" class="leaf">⟨c, a, b⟩</text>
+
+          <rect x="835" y="688" width="170" height="54" rx="12" fill="#4ade80"/>
+          <text x="920" y="723" text-anchor="middle" class="leaf">⟨b, a, c⟩</text>
+
+          <rect x="1035" y="688" width="170" height="54" rx="12" fill="#4ade80"/>
+          <text x="1120" y="723" text-anchor="middle" class="leaf">⟨b, c, a⟩</text>
+
+          <text x="130" y="255" class="h2" fill="#fde047">All 3! = 6 Leaves</text>
+          <text x="130" y="292" class="body">Worst path height h = 3</text>
+          <text x="130" y="326" class="body" fill="#86efac">= ⌈log₂(3!)⌉ = ⌈2.58⌉</text>
+
+          <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
+          <text x="116" y="844" class="cite">Books: CLRS 4th ed., Ch. 8.1 (Theorem 8.1 &amp; Fig. 8.1) · Knuth TAOCP Vol. 3 §5.3.1 · Erickson, Algorithms</text>
+        </svg>
+
+    - id: s4-breaking-barrier
+      contentType: html
+      name: "CLRS Ch. 8.3 Radix Sort & Ch. 9.1 Simultaneous Min-Max (3n/2)"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 26px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .math{font:700 24px ui-monospace,monospace;fill:#fde047}
+            .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
+            .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="90" y="78" class="tag" fill="#4ade80">CLRS CH. 8.2–8.3 (COUNTING &amp; RADIX SORT) · CLRS CH. 9.1 (SIMULTANEOUS MIN-MAX)</text>
+          <text x="90" y="138" class="title">Comparison Model ကို စွန့်ခွာခြင်း (Radix Sort) နဲ့ 3n/2 Min-Max Adversary</text>
+
+          <!-- Left: Radix Sort -->
+          <rect x="90" y="195" width="700" height="580" rx="24" fill="#111d35" stroke="#4ade80" stroke-width="2.5"/>
+          <text x="130" y="248" class="tag" fill="#4ade80">1. RADIX SORT — Θ(d·(n + k)) LINEAR TIME</text>
+          <text x="130" y="302" class="h2" fill="#86efac">ဘာလို့ Ω(n log n) ကို ဖောက်ထွက်နိုင်တာလဲ?</text>
+          <text x="130" y="346" class="body">Theorem 8.1 က element ချင်း နှိုင်းယှဉ်တဲ့ Model မှာပဲ အကျုံးဝင်!</text>
+          <text x="130" y="384" class="body">Counting / Radix Sort က ကိန်းဂဏန်း digit ကို တိုက်ရိုက် array index သုံး</text>
+
+          <rect x="130" y="420" width="620" height="175" rx="16" fill="#0d1729" stroke="#38bdf8" stroke-width="2"/>
+          <text x="160" y="466" class="h2" fill="#7dd3fc">LSD → MSD Stable Pass (CLRS Fig. 8.3):</text>
+          <text x="160" y="510" class="math" style="font-size:21px" fill="#e2e8f0">329, 457, 657, 839  →  (1s) 457, 657, 329, 839</text>
+          <text x="160" y="548" class="math" style="font-size:21px" fill="#7dd3fc">→ (10s) 329, 839, 457, 657  → (100s) 329, 457, 657, 839</text>
+          <text x="160" y="582" class="body" fill="#fde047">Loop Invariant: Pass i ပြီးတိုင်း အောက် digit i လုံး စီပြီးသား (Stability မဖြစ်မနေ လို!)</text>
+
+          <text x="130" y="655" class="body">• 64-bit integer ကို 16-bit base (k = 65536) နဲ့ d = 4 pass သာ!</text>
+          <text x="130" y="698" class="body" fill="#86efac">• Large integer datasets မှာ Radix Sort က QuickSort ထက် 3–5× မြန်နိုင်</text>
+
+          <!-- Right: Simultaneous Min-Max -->
+          <rect x="820" y="195" width="690" height="580" rx="24" fill="#111d35" stroke="#a78bfa" stroke-width="2.5"/>
+          <text x="860" y="248" class="tag" fill="#c4b5fd">2. SIMULTANEOUS MIN &amp; MAX (CLRS CH. 9.1 · ERICKSON)</text>
+          <text x="860" y="302" class="h2" fill="#c4b5fd">Min ရော Max ရော ရှာရင် ဘယ်နှစ်ကြိမ် နှိုင်းယှဉ်ရမလဲ?</text>
+          <text x="860" y="352" class="body">• Naive ၂ ခေါက်ရှာ: (n − 1) + (n − 1) = 2n − 2 comparisons</text>
+
+          <rect x="860" y="388" width="610" height="190" rx="16" fill="#0d1729" stroke="#a78bfa" stroke-width="2"/>
+          <text x="890" y="434" class="h2" fill="#fde047">Pairing Algorithm — 3 Comparisons per 2 Elements!</text>
+          <text x="890" y="478" class="body">1. Element ၂ လုံးတွဲ (x, y) ကို အရင် နှိုင်းယှဉ် (1 comp)</text>
+          <text x="890" y="516" class="body">2. ငယ်သူကိုသာ current min နဲ့ ယှဉ် (1 comp)</text>
+          <text x="890" y="554" class="body">3. ကြီးသူကိုသာ current max နဲ့ ယှဉ် (1 comp) → Total ≤ ⌊3n/2⌋!</text>
+
+          <text x="860" y="635" class="h2" fill="#4ade80">Adversary Lower Bound Proof:</text>
+          <text x="860" y="680" class="body">Min မဟုတ်ကြောင်း (n−1) ယောက်ရှုံး + Max မဟုတ်ကြောင်း (n−1) ယောက်နိုင်</text>
+          <text x="860" y="722" class="body" fill="#fde047">Adversary က ⌈3n/2⌉ − 2 ထက် ဘယ် Algorithm မှ မလျော့နိုင်ကြောင်း သက်သေပြ!</text>
+
+          <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
+          <text x="116" y="844" class="cite">Books: CLRS 4th ed., Ch. 8.2–8.3 &amp; Ch. 9.1 · Jeff Erickson, Algorithms (Adversary Lower Bounds)</text>
+        </svg>
+
+    - id: s5-senior-lb
+      contentType: html
+      name: "Senior Engineer အမြင် — Lower Bound က Model ပြောင်းရမယ့်အချိန်ကို ညွှန်ပြတယ်"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 21px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
+            .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="90" y="78" class="tag" fill="#38bdf8">SENIOR ENGINEER REALITY · BENTLEY · CLRS · SKIENA</text>
+          <text x="90" y="138" class="title">Lower Bound သီအိုရီက Senior Engineer တစ်ယောက်ကို ဘယ်လို ကူညီသလဲ</text>
+
+          <rect x="90" y="205" width="445" height="560" rx="24" fill="#111d35" stroke="#fbbf24" stroke-width="2.5"/>
+          <text x="125" y="260" class="tag" fill="#fbbf24">01 · CHANGE THE MODEL</text>
+          <text x="125" y="315" class="h2" fill="#fde047">မဖြစ်နိုင်တာကို အချိန်မဖြုန်းနဲ့</text>
+          <text x="125" y="375" class="body">General comparison sort ကို O(n)</text>
+          <text x="125" y="415" class="body">ရအောင် ကြိုးစားတာက သင်္ချာနည်းအရ</text>
+          <text x="125" y="455" class="body">လုံးဝ မဖြစ်နိုင် (Theorem 8.1)။</text>
+          <text x="125" y="530" class="body" fill="#fde047">Senior Move:</text>
+          <text x="125" y="575" class="body">Key က integer/IP/timestamp လား?</text>
+          <text x="125" y="615" class="body">Model ပြောင်းပြီး Radix Sort ဒါမှမဟုတ်</text>
+          <text x="125" y="655" class="body">Bitset / Hash Table ဆီ ကူးပါ!</text>
+
+          <rect x="577" y="205" width="445" height="560" rx="24" fill="#111d35" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="612" y="260" class="tag" fill="#38bdf8">02 · BINARY SEARCH AT SCALE</text>
+          <text x="612" y="315" class="h2" fill="#7dd3fc">Branch Misprediction &amp; Cache</text>
+          <text x="612" y="375" class="body">Binary search မှာ random jump</text>
+          <text x="612" y="415" class="body">တွေကြောင့် CPU branch predictor</text>
+          <text x="612" y="455" class="body">မှားတိုင်း ~15 cycles ဆုံးရှုံးတယ်။</text>
+          <text x="612" y="530" class="body" fill="#7dd3fc">Production Techniques:</text>
+          <text x="612" y="575" class="body">Branchless binary search (CMOV)</text>
+          <text x="612" y="615" class="body">နဲ့ Eytzinger cache-aligned layout</text>
+          <text x="612" y="655" class="body">တွေက database engine တွေမှာ အသက်!</text>
+
+          <rect x="1064" y="205" width="445" height="560" rx="24" fill="#111d35" stroke="#4ade80" stroke-width="2.5"/>
+          <text x="1099" y="260" class="tag" fill="#4ade80">03 · MODULE 2 PREVIEW</text>
+          <text x="1099" y="315" class="h2" fill="#86efac">Deterministic မှ Randomized သို့</text>
+          <text x="1099" y="375" class="body">Adversary က Deterministic algorithm</text>
+          <text x="1099" y="415" class="body">တစ်ခုရဲ့ အားနည်းချက် input ကို</text>
+          <text x="1099" y="455" class="body">တမင် ဖန်တီးတိုက်ခိုက်နိုင်တယ်။</text>
+          <text x="1099" y="530" class="body" fill="#86efac">Next Module (Lessons 05–08):</text>
+          <text x="1099" y="575" class="body">Probability သုညကနေ စပြီး Randomized</text>
+          <text x="1099" y="615" class="body">QuickSort၊ Median-of-Medians၊</text>
+          <text x="1099" y="655" class="body">Binary Heaps နဲ့ Universal Hashing!</text>
+
+          <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
+          <text x="116" y="844" class="cite">Books: CLRS 4e Ch. 8 · Bentley Programming Pearls Col. 4 &amp; 1 · Skiena, Algorithm Design Manual Ch. 4</text>
+        </svg>
+
+    - id: s6-recap
+      contentType: html
+      name: "Lesson 04 & Module 1 အနှစ်ချုပ်နဲ့ စာအုပ်ကိုးကားစာရင်း"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 26px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
+            .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="90" y="78" class="tag" fill="#4ade80">LESSON 04 &amp; MODULE 1 COMPLETE · FOUNDATIONS MASTERED</text>
+          <text x="90" y="138" class="title">Module 1 (သင်ခန်းစာ ၁–၄) ပြီးဆုံးချိန် သင် ပိုင်ဆိုင်သွားပြီ ဖြစ်တဲ့ လက်နက် ၄ ခု</text>
+
+          <rect x="90" y="195" width="690" height="135" rx="18" fill="#111d35" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="125" y="245" class="h2" fill="#7dd3fc">၁။ Bentley Binary Search Invariant</text>
+          <text x="125" y="290" class="body">target ∈ [lo..hi] · Overflow-safe midpoint · Strict shrinking O(log n)</text>
+
+          <rect x="90" y="355" width="690" height="135" rx="18" fill="#111d35" stroke="#fbbf24" stroke-width="2.5"/>
+          <text x="125" y="405" class="h2" fill="#fde047">၂။ Elementary log₂(n!) = Θ(n log n) Proof</text>
+          <text x="125" y="450" class="body">(n/2)^(n/2) ≤ n! ≤ nⁿ ဖြင့် Stirling မလိုဘဲ တိုက်ရိုက် သက်သေပြ</text>
+
+          <rect x="90" y="515" width="690" height="135" rx="18" fill="#111d35" stroke="#f87171" stroke-width="2.5"/>
+          <text x="125" y="565" class="h2" fill="#fca5a5">၃။ Decision-Tree Ω(n log n) Lower Bound</text>
+          <text x="125" y="610" class="body">2ʰ ≥ n! ⇒ ဘယ် Comparison Sort မဆို Ω(n log n) ထက် ပိုမမြန်နိုင်</text>
+
+          <rect x="90" y="675" width="690" height="105" rx="18" fill="#111d35" stroke="#4ade80" stroke-width="2.5"/>
+          <text x="125" y="720" class="h2" fill="#86efac">၄။ Escaping via Model Change</text>
+          <text x="125" y="758" class="body">Stable Counting Sort &amp; Radix Sort: 0 comparisons, Θ(n + k) linear time!</text>
+
+          <rect x="820" y="195" width="690" height="585" rx="24" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+          <text x="860" y="250" class="tag" fill="#fbbf24">LESSON 04 CANONICAL BOOK REFERENCES</text>
+          <text x="860" y="315" class="h2" fill="#f8fafc">• Jon Bentley</text>
+          <text x="884" y="350" class="body">Programming Pearls (2e), Column 4 (Binary Search Proof)</text>
+          <text x="860" y="410" class="h2" fill="#f8fafc">• CLRS (4th ed.)</text>
+          <text x="884" y="445" class="body">Ch. 8.1 (Theorem 8.1), Ch. 8.2–8.3 (Counting/Radix), Ch. 9.1</text>
+          <text x="860" y="505" class="h2" fill="#f8fafc">• Donald E. Knuth</text>
+          <text x="884" y="540" class="body">TAOCP Vol. 3, §5.3.1 (Minimum-Comparison Sorting)</text>
+          <text x="860" y="600" class="h2" fill="#f8fafc">• Jeff Erickson</text>
+          <text x="884" y="635" class="body">Algorithms, Ch. 1 &amp; Adversary Lower-Bound Arguments</text>
+          <rect x="860" y="680" width="610" height="72" rx="14" fill="#0d281f" stroke="#4ade80" stroke-width="2"/>
+          <text x="890" y="725" class="body" fill="#86efac">Module 2 Next → Lesson 05: Probability &amp; Randomized QuickSort!</text>
+
+          <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
+          <text x="116" y="844" class="cite">Algorithm Analysis &amp; Design (Burmese) · Module 1 Complete — Test BS_TARGET = 50 in algorithm.js!</text>
+        </svg>
+
+  whiteboardAssets:
+    # Board 1 — CLRS Theorem 8.1 & Adversary Proof Chain (strictly inside 250..1100, 150..650)
+    - {
+        id: lb-title,
+        kind: text,
+        x: 265,
+        y: 162,
+        width: 820,
+        height: 46,
+        text: "Theorem 8.1: Comparison Sort = Omega(n log n)",
+        fontSize: 36,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: lb-b1,
+        kind: rectangle,
+        x: 265,
+        y: 235,
+        width: 250,
+        height: 125,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: lb-b1-t,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 258,
+        width: 250,
+        height: 36,
+        text: "Leaves Needed",
+        fontSize: 28,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: lb-b1-f,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 310,
+        width: 250,
+        height: 36,
+        text: "L >= n!",
+        fontSize: 30,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: lb-a1,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 522,
+        y: 280,
+        width: 42,
+        height: 34,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: lb-b2,
+        kind: rectangle,
+        x: 570,
+        y: 235,
+        width: 250,
+        height: 125,
+        rounded: true,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: lb-b2-t,
+        kind: text,
+        align: center,
+        x: 570,
+        y: 258,
+        width: 250,
+        height: 36,
+        text: "Binary Tree",
+        fontSize: 28,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: lb-b2-f,
+        kind: text,
+        align: center,
+        x: 570,
+        y: 310,
+        width: 250,
+        height: 36,
+        text: "L <= 2^h",
+        fontSize: 30,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: lb-a2,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 826,
+        y: 280,
+        width: 42,
+        height: 34,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: lb-b3,
+        kind: rectangle,
+        x: 874,
+        y: 235,
+        width: 215,
+        height: 125,
+        rounded: true,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: lb-b3-t,
+        kind: text,
+        align: center,
+        x: 874,
+        y: 258,
+        width: 215,
+        height: 36,
+        text: "Combine",
+        fontSize: 28,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: lb-b3-f,
+        kind: text,
+        align: center,
+        x: 874,
+        y: 310,
+        width: 215,
+        height: 36,
+        text: "2^h >= n!",
+        fontSize: 30,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: lb-qed,
+        kind: rectangle,
+        x: 265,
+        y: 418,
+        width: 824,
+        height: 175,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: lb-qed-1,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 444,
+        width: 824,
+        height: 38,
+        text: "h >= log2(n!) >= (n/2) log2(n/2) = Omega(n log n)",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: lb-qed-2,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 518,
+        width: 824,
+        height: 36,
+        text: "Adversary: always picks the larger half!",
+        fontSize: 28,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: lb-chk,
+        kind: freedraw,
+        stroke: check,
+        x: 1025,
+        y: 514,
+        width: 44,
+        height: 44,
+        strokeColor: "#2f9e44",
+      }
+
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 9604
+
+runtime:
+  kind: webcontainer
+  adapterVersion: 1
+  defaultMode: live
+  initCommand: pnpm install
+  runCommand: pnpm dev
+  expectedPort: 5173
+  environment: {}
+
+scenes:
+  - id: bentley-binary-search-bug
+    chapter: Bentley Column 4 — ပရိုဂရမ်မာ ၉၀% မှားရေးခဲ့တဲ့ Binary Search နဲ့ Invariant
+    narration: >-
+      [[mark:s1-start]] မင်္ဂလာပါ ခင်ဗျာ။ Algorithm Analysis and Design သင်ခန်းစာ ၄ —
+      Module 1 ရဲ့ အထွတ်အထိပ် သင်ခန်းစာကနေ ကြိုဆိုပါတယ်။ သင်ခန်းစာ ၃ မှာ Merge Sort ဟာ
+      Theta of n log n နဲ့ အလုပ်လုပ်ကြောင်း သက်သေပြခဲ့ပါတယ်။ [[mark:s1-q]] ဒီနေ့မှာ
+      ပိုနက်နဲတဲ့ မေးခွန်းကြီး တစ်ခုကို ဖြေမယ်။ ပိုမြန်တဲ့ O of n comparison sort တစ်ခု
+      ရှာတွေ့နိုင်မလား၊ ဒါမှမဟုတ် သဘာဝတရားအရ လုံးဝ မဖြစ်နိုင်ဘူးလား။
+      [[mark:s1-bugs]] အဲဒီမတိုင်ခင် Jon Bentley ရဲ့ Programming Pearls အခန်း ၄ က သမိုင်းဝင်
+      စမ်းသပ်ချက်တစ်ခုနဲ့ စကြမယ်။ Bentley က Bell Labs နဲ့ IBM က အတွေ့အကြုံရင့် ပရိုဂရမ်မာ
+      ရာချီကို Binary Search ရေးခိုင်းတဲ့အခါ ၉၀ ရာခိုင်နှုန်းကျော်မှာ bug ပါနေခဲ့ပါတယ်။
+      lo equals mid လို့ မှားရေးလို့ Infinite loop ပတ်တာ၊ while lo less than hi လို့ မှားရေးလို့
+      နောက်ဆုံး element လွတ်သွားတာ၊ [[mark:s1-ovf]] နောက်ဆုံး ၂၀၀၆ ခုနှစ်မှာ Joshua Bloch
+      ရှာတွေ့ခဲ့တဲ့ Java JDK ရဲ့ ၉ နှစ်ကြာ integer overflow bug — lo plus hi divided by 2 ဟာ
+      32-bit integer ကျော်ပြီး အနှုတ်ဖြစ်သွားတဲ့ အမှားအထိ ရှိခဲ့ပါတယ်။
+      [[mark:s1-inv]] Bentley ရဲ့ အဖြေက ရိုးရှင်းပြီး သံမဏိလို ခိုင်မာတဲ့ Loop Invariant ပါပဲ။
+      target ဟာ array ထဲမှာ ရှိရင် inclusive interval lo to hi ထဲမှာ မဖြစ်မနေ ရှိနေရမယ်။
+      mid ကို lo plus hi minus lo over 2 နဲ့ တွက်ပြီး၊ mid ကို ကျော်ကာ lo equals mid plus 1
+      ဒါမှမဟုတ် hi equals mid minus 1 ချုံ့ပေးလိုက်တိုင်း အကျယ်က တစ်ဝက်စီ တိတိကျကျ ကျုံ့သွားလို့
+      log base 2 of n အတွင်း အပြစ်ကင်းစွာ ပြီးဆုံးသွားပါတယ်။
+    sources:
+      - {
+          title: "Jon Bentley — Programming Pearls, 2nd ed., Column 4 (Writing Correct Programs — Binary Search)",
+          url: "https://dl.acm.org/doi/book/10.5555/320496",
+        }
+      - {
+          title: "Joshua Bloch — Extra, Extra — Read All About It: Nearly All Binary Searches and Mergesorts Are Broken (2006)",
+          url: "https://research.google/blog/extra-extra-read-all-about-it-nearly-all-binary-searches-and-mergesorts-are-broken/",
+        }
+    actions:
+      - {
+          id: show-s1,
+          type: slide.show,
+          at: { mark: s1-start, offsetMs: -400 },
+          slideId: s1-bentley-bs,
+        }
+      - id: start-runtime
+        type: runtime.start
+        at: { mark: s1-q }
+        timeoutMs: 45000
+        retry: { maxAttempts: 2, delayMs: 500 }
+      - { id: pt-s1-bugs, type: slide.point, at: { mark: s1-bugs }, target: { x: 0.27, y: 0.44 } }
+      - { id: pt-s1-ovf, type: slide.point, at: { mark: s1-ovf }, target: { x: 0.27, y: 0.78 } }
+      - { id: pt-s1-inv, type: slide.point, at: { mark: s1-inv }, target: { x: 0.73, y: 0.56 } }
+
+  - id: math-from-scratch-factorials-trees
+    chapter: သင်္ချာအခြေခံ — n!၊ Binary Tree Leaves နဲ့ log₂(n!) = Θ(n log n) သက်သေပြချက်
+    narration: >-
+      [[mark:s2-open]] အခု Comparison Sorting တိုင်း ဘာကြောင့် Omega of n log n ထက် ပိုမမြန်နိုင်လဲ
+      သက်သေပြဖို့ သင်္ချာအုတ်မြစ် ၃ ခုကို သုညကနေ တည်ဆောက်ကြမယ်။ Stirling ဖော်မြူလာကြီးကို
+      အလွတ်ကျက်စရာ လုံးဝ မလိုပါဘူး။
+      [[mark:s2-fact]] အုတ်မြစ် ၁ — Factorial n! ပါ။ မတူညီတဲ့ ဂဏန်း n လုံးကို အစဉ်အတိုင်း
+      စီနိုင်တဲ့ နည်းပေါင်း ဘယ်နှစ်မျိုး ရှိလဲ။ ပထမနေရာအတွက် n မျိုး၊ ဒုတိယအတွက် n minus 1
+      မျိုး ရွေးနိုင်လို့ စုစုပေါင်း n factorial မျိုး ရှိပါတယ်။ ၃ လုံးဆို ၆ မျိုး၊ ၁၀ လုံးဆို
+      ၃ ဒသမ ၆ သန်းကျော် ရှိပါတယ်။ Sorting algorithm ဟာ အဲဒီ n factorial မျိုးလုံးကို
+      တစ်ခုချင်း ခွဲခြားနိုင်ရပါမယ်။
+      [[mark:s2-tree]] အုတ်မြစ် ၂ — Binary Tree အမြင့်နဲ့ အရွက် ဆက်သွယ်ချက်ပါ။ YES ဒါမှမဟုတ်
+      NO ဖြေရတဲ့ မေးခွန်းတစ်ခု မေးတိုင်း လမ်းကြောင်း ၂ ခွဲသွားလို့၊ အမြင့် h ရှိတဲ့ Binary
+      Tree မှာ အရွက် L ဟာ အများဆုံး 2 power h ပဲ ရှိနိုင်ပါတယ်။ နှစ်ဖက်လုံး log base 2 ယူရင်
+      အမြင့် h ဟာ ceiling of log base 2 of L ထက် မဖြစ်မနေ ကြီးရမယ် သို့မဟုတ် ညီရပါမယ်။
+      [[mark:s2-logf]] အုတ်မြစ် ၃ — log base 2 of n factorial ဟာ Theta of n log n ဖြစ်ကြောင်း
+      အခြေခံသင်္ချာနဲ့ တိုက်ရိုက် သက်သေပြချက်ပါ။ အပေါ်ကန့်အတွက် n factorial ထဲက ကိန်းတိုင်းဟာ
+      n ထက် ငယ်လို့ n power n ထက် ငယ်ပြီး၊ log ယူရင် n log base 2 n ထက် ငယ်ပါတယ်။
+      [[mark:s2-lower]] အောက်ကန့်အတွက် အရမ်းလှတဲ့ လှည့်ကွက် ကြည့်ပါ။ ၁ ကနေ n အထိ မြှောက်ရာမှာ
+      အောက်တစ်ဝက်ကို ဖြုတ်ချလိုက်ပြီး အပေါ်တစ်ဝက်ဖြစ်တဲ့ အကြီးဆုံး n over 2 လုံးကိုပဲ ယူပါ။
+      အဲဒီတစ်လုံးချင်းစီက n over 2 ထက် ကြီးလို့ n factorial ဟာ n over 2 raised to n over 2
+      ထက် ကြီးပါတယ်။ log ယူလိုက်တော့ တစ်ဝက် n log base 2 of n over 2 — Omega of n log n
+      ဖြစ်ကြောင်း Stirling မပါဘဲ ရာနှုန်းပြည့် သက်သေပြပြီး ဖြစ်သွားပါပြီ။
+    sources:
+      - {
+          title: "CLRS 4th ed. — Ch. 3.3 (Factorials) & Ch. 8.1 (Lower Bounds for Sorting)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+      - {
+          title: "Donald E. Knuth — The Art of Computer Programming, Vol. 3, §5.3.1 (Minimum-Comparison Sorting)",
+          url: "https://www-cs-faculty.stanford.edu/~knuth/taocp.html",
+        }
+    actions:
+      - { id: show-s2, type: slide.show, at: { mark: s2-open }, slideId: s2-factorial-tree-math }
+      - { id: pt-s2-fact, type: slide.point, at: { mark: s2-fact }, target: { x: 0.20, y: 0.58 } }
+      - { id: pt-s2-tree, type: slide.point, at: { mark: s2-tree }, target: { x: 0.50, y: 0.62 } }
+      - { id: pt-s2-logf, type: slide.point, at: { mark: s2-logf }, target: { x: 0.80, y: 0.42 } }
+      - { id: pt-s2-lower, type: slide.point, at: { mark: s2-lower }, target: { x: 0.80, y: 0.72 } }
+
+  - id: decision-tree-lower-bound
+    chapter: CLRS Theorem 8.1 & Knuth §5.3.1 — ဘယ် Comparison Sort မှ Ω(n log n) ထက် ပိုမမြန်နိုင်
+    narration: >-
+      [[mark:s3-open]] အခု CLRS အခန်း ၈ ဒသမ ၁ Figure 8.1 ထဲက ဂန္ထဝင် Decision Tree ကို
+      ကြည့်ကြမယ်။ a၊ b၊ c သုံးလုံးကို နှိုင်းယှဉ်စီတဲ့ ဘယ် algorithm ကိုမဆို Decision Tree
+      တစ်ပင်အဖြစ် ပုံဖော်နိုင်ပါတယ်။ [[mark:s3-nodes]] အဝိုင်း node တိုင်းက a less than or equal b
+      လားဆိုတဲ့ နှိုင်းယှဉ်မေးခွန်း ၁ ခုဖြစ်ပြီး၊ YES ဆို ဘယ်ဘက်၊ NO ဆို ညာဘက် ဆင်းသွားပါတယ်။
+      [[mark:s3-leaves]] အောက်ဆုံးက အစိမ်းရောင် အရွက် ၆ ရွက်ကို ကြည့်ပါ — 3 factorial ညီမျှခြင်း
+      ၆ မျိုးလုံး ပါဝင်နေပြီး၊ အရှည်ဆုံး လမ်းကြောင်းအမြင့် h ဟာ ၃ ဖြစ်နေပါတယ်။
+      [[mark:wb1-open]] အခု CLRS Theorem 8.1 ရဲ့ ၃ ကြောင်းတည်းနဲ့ လူ့သမိုင်းမှာ ပေါ်ပေါက်လာမယ့်
+      Comparison Sort အားလုံးကို ချုပ်ကိုင်လိုက်တဲ့ သက်သေပြချက်ကို Whiteboard မှာ ဆွဲပြမယ်။
+      [[mark:wb1-step1]] ပထမ — မှန်ကန်တဲ့ Comparison Sort တိုင်းဟာ Input အစဉ် n factorial မျိုးလုံးကို
+      ခွဲခြားနိုင်ရမှာမို့ Decision Tree မှာ အနည်းဆုံး အရွက် L greater than or equal n factorial
+      ရှိရပါမယ်။ [[mark:wb1-step2]] ဒုတိယ — Binary Tree ဖြစ်လို့ အမြင့် h မှာ အများဆုံး အရွက်
+      L less than or equal 2 power h ပဲ ရှိနိုင်ပါတယ်။
+      [[mark:wb1-step3]] နှစ်ခုကို ပေါင်းလိုက်တော့ 2 power h greater than or equal n factorial
+      ဖြစ်သွားပါတယ်။ [[mark:wb1-qed]] နှစ်ဖက်လုံး log base 2 ယူလိုက်တဲ့အခါ အဆိုးဆုံး နှိုင်းယှဉ်အကြိမ်ရေ
+      h ဟာ log base 2 of n factorial — ခုနက ကျွန်တော်တို့ သက်သေပြခဲ့တဲ့ Omega of n log n ထက်
+      ဘယ်တော့မှ မလျော့နိုင်ကြောင်း သက်သေပြပြီး ဖြစ်သွားပါပြီ။ Jeff Erickson ရဲ့ Adversary
+      အမြင်နဲ့ ပြောရင်လည်း ပြိုင်ဘက် Adversary က ကျန်နေတဲ့ permutation တွေ ပိုများတဲ့ ဘက်ခြမ်းကို
+      အမြဲ ဖြေပေးနေရင် အနည်းဆုံး log base 2 of n factorial မေးခွန်း မေးရမှာ သေချာပါတယ်။
+      [[mark:open-lab]] ကဲ၊ အခု Jon Bentley ရဲ့ Binary Search Loop Invariant Tracer၊
+      3 factorial ၆ မျိုး Decision-Tree Adversary Explorer နဲ့ Counting Sort ဘယ်လို
+      တံတိုင်း ဖောက်ထွက်မလဲဆိုတာကို ညာဘက် Live Interactive Lab မှာ ဖွင့်ကြည့်ကြရအောင်ပါ။
+      ခဏနေ Preview ပွင့်လာတဲ့အခါ မေးခွန်းတစ်ခုချင်း မေးပြီး permutation တွေ ၆ ခုကနေ ၃ ခု၊
+      ၂ ခု၊ ၁ ခုအထိ ကျုံ့သွားပုံကို တိုက်ရိုက် ကစားကြည့်ကြမှာ ဖြစ်ပါတယ်။
+    sources:
+      - {
+          title: "CLRS 4th ed. — Ch. 8.1 (Theorem 8.1: Lower Bounds for Sorting, Figure 8.1)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+      - {
+          title: "Donald E. Knuth — TAOCP Vol. 3, §5.3.1 (Information-Theoretic Lower Bound)",
+          url: "https://www-cs-faculty.stanford.edu/~knuth/taocp.html",
+        }
+      - {
+          title: "Jeff Erickson — Algorithms, Adversary Arguments",
+          url: "https://jeffe.cs.illinois.edu/teaching/algorithms/",
+        }
+    actions:
+      - { id: show-s3, type: slide.show, at: { mark: s3-open }, slideId: s3-decision-tree }
+      - { id: pt-s3-nodes, type: slide.point, at: { mark: s3-nodes }, target: { x: 0.50, y: 0.34 } }
+      - {
+          id: pt-s3-leaves,
+          type: slide.point,
+          at: { mark: s3-leaves },
+          target: { x: 0.50, y: 0.82 },
+        }
+      - { id: close-s3, type: slide.close, at: { mark: wb1-open } }
+      - {
+          id: wb1-open,
+          type: whiteboard.apply,
+          at: { mark: wb1-open },
+          open: true,
+          upsertIds: [lb-title],
+          drawMs: 700,
+        }
+      - {
+          id: wb1-step1,
+          type: whiteboard.apply,
+          at: { mark: wb1-step1 },
+          upsertIds: [lb-b1, lb-b1-t, lb-b1-f],
+          drawMs: 1100,
+        }
+      - {
+          id: wb1-step2,
+          type: whiteboard.apply,
+          at: { mark: wb1-step2 },
+          upsertIds: [lb-a1, lb-b2, lb-b2-t, lb-b2-f],
+          drawMs: 1300,
+        }
+      - {
+          id: wb1-step3,
+          type: whiteboard.apply,
+          at: { mark: wb1-step3 },
+          upsertIds: [lb-a2, lb-b3, lb-b3-t, lb-b3-f],
+          drawMs: 1300,
+        }
+      - {
+          id: wb1-qed,
+          type: whiteboard.apply,
+          at: { mark: wb1-qed },
+          upsertIds: [lb-qed, lb-qed-1, lb-qed-2, lb-chk],
+          drawMs: 1500,
+        }
+      - { id: wb1-close, type: whiteboard.apply, at: { mark: open-lab }, open: false }
+      - id: wait-ready
+        type: runtime.waitForReady
+        at: { mark: open-lab }
+        timeoutMs: 30000
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: open-preview
+        type: preview.open
+        at: { afterAction: wait-ready }
+        timeoutMs: 10000
+        mode: docked
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: expect-lab-title
+        type: expect.preview
+        at: { afterAction: open-preview }
+        timeoutMs: 5000
+        target: { by: testId, value: lab-title }
+        textContains: "Binary Search"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: collapse-dock
+        type: runtime.collapseDock
+        at: { afterAction: expect-lab-title }
+
+  - id: live-binary-search-decision-lab
+    chapter: လက်တွေ့ Lab ၁ — Binary Search Invariant နဲ့ Interactive 3! Decision Tree Explorer
+    narration: >-
+      [[mark:l1-open]] ညာဘက် Live Lab ရဲ့ အပေါ်ဆုံးအကွက်မှာ Jon Bentley ရဲ့ Binary Search ကို
+      တစ်ဆင့်ချင်း စမ်းကြည့်မယ်။ ဂဏန်း ၁၀ လုံးထဲက target ၅၃ ကို ရှာနေပြီး၊ အစမှာ lo ၀၊ hi ၉၊
+      အဝါရောင် mid ၄ မှာ ၃၂ ဖြစ်နေပါတယ်။ Invariant badge က PASS ပါ။
+      [[mark:l1-bs1]] Step ခလုတ်ကို ပထမတစ်ချက် နှိပ်လိုက်မယ်။ ၃၂ က ၅၃ ထက် ငယ်လို့ ဘယ်ဘက်တစ်ခြမ်းလုံး
+      မှိန်သွားပြီး lo ၅ ကနေ hi ၉ ဖြစ်သွားပါပြီ။ အခု mid ၇ မှာ ၆၈ ဖြစ်နေပါတယ်။
+      [[mark:l1-bs2]] ဒုတိယအချက် ထပ်နှိပ်မယ်။ ၆၈ က ၅၃ ထက် ကြီးလို့ hi ၆ ဖြစ်သွားပြီး
+      အကွက် ၂ ကွက်ပဲ ကျန်ပါတော့တယ်။ [[mark:l1-bs3]] တတိယအချက် နှိပ်လိုက်တော့ A of 5 — ၄၇ က
+      ၅၃ ထက် ငယ်လို့ lo ၆၊ hi ၆ တစ်ကွက်တည်း ကျန်ပါတော့တယ်။ [[mark:l1-bs4]] စတုတ္ထအချက် နှိပ်လိုက်တာနဲ့
+      index ၆ မှာ ၅၃ ကို အစိမ်းရောင် FOUND ဖြစ်ပြီး ၄ ဆင့် — ceiling of log base 2 of 10 အတိအကျနဲ့
+      ရှာတွေ့သွားပါပြီ။
+      [[mark:l1-dt-intro]] အခု အလယ်က 3 factorial Decision-Tree Adversary Explorer ကို ကြည့်ပါ။
+      အစမှာ permutation ၆ မျိုးလုံး အသက်ဝင်နေပြီး၊ မေးခွန်း ၁ — a less than b လား မေးနေပါတယ်။
+      [[mark:l1-dt1]] Answer YES နှိပ်လိုက်မယ်။ ၆ မျိုးကနေ ၃ မျိုးပဲ ကျန်ပါတော့တယ်။
+      [[mark:l1-dt2]] မေးခွန်း ၂ — b less than c လား။ Adversary က ပိုကျန်များတဲ့ဘက် ဖြစ်တဲ့
+      Answer NO ဖြေလိုက်မယ်။ ၂ မျိုး ကျန်နေပါသေးတယ်။
+      [[mark:l1-dt3]] မေးခွန်း ၃ — a less than c လား။ Answer YES နှိပ်လိုက်မှ a less than c
+      less than b ဆိုတဲ့ တစ်ခုတည်းသော အရွက် LEAF ကို အတိအကျ ရောက်ပြီး နှိုင်းယှဉ်မှု ၃ ကြိမ် —
+      ceiling of log base 2 of 6 နဲ့ အတိအကျ ညီနေတာ တွေ့ရပါပြီ။
+    sources:
+      - {
+          title: "Jon Bentley — Programming Pearls Col. 4 & CLRS 4e Ch. 8.1 (Decision Tree Trace)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: open-algo, type: workspace.openFile, at: { mark: l1-open }, path: algorithm.js }
+      - {
+          id: pt-bs,
+          type: preview.point,
+          at: { mark: l1-open },
+          target: { by: testId, value: bs-panel },
+        }
+      - id: click-bs-1
+        type: preview.click
+        at: { mark: l1-bs1 }
+        timeoutMs: 5000
+        target: { by: testId, value: bs-step-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-bs-1
+        type: expect.preview
+        at: { afterAction: click-bs-1 }
+        timeoutMs: 5000
+        target: { by: testId, value: bs-status }
+        textContains: "lo=5"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-bs-2
+        type: preview.click
+        at: { mark: l1-bs2 }
+        timeoutMs: 5000
+        target: { by: testId, value: bs-step-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-bs-2
+        type: expect.preview
+        at: { afterAction: click-bs-2 }
+        timeoutMs: 5000
+        target: { by: testId, value: bs-status }
+        textContains: "hi=6"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-bs-3
+        type: preview.click
+        at: { mark: l1-bs3 }
+        timeoutMs: 5000
+        target: { by: testId, value: bs-step-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-bs-3
+        type: expect.preview
+        at: { afterAction: click-bs-3 }
+        timeoutMs: 5000
+        target: { by: testId, value: bs-status }
+        textContains: "lo=6, mid=6, hi=6"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-bs-4
+        type: preview.click
+        at: { mark: l1-bs4 }
+        timeoutMs: 5000
+        target: { by: testId, value: bs-step-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-bs-found
+        type: expect.preview
+        at: { afterAction: click-bs-4 }
+        timeoutMs: 5000
+        target: { by: testId, value: bs-status }
+        textContains: "FOUND at index 6"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - {
+          id: pt-dt,
+          type: preview.point,
+          at: { mark: l1-dt-intro },
+          target: { by: testId, value: dt-panel },
+        }
+      - id: click-dt-1
+        type: preview.click
+        at: { mark: l1-dt1 }
+        timeoutMs: 5000
+        target: { by: testId, value: dt-yes-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-dt-3
+        type: expect.preview
+        at: { afterAction: click-dt-1 }
+        timeoutMs: 5000
+        target: { by: testId, value: dt-remaining }
+        textContains: "3 alive"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-dt-2
+        type: preview.click
+        at: { mark: l1-dt2 }
+        timeoutMs: 5000
+        target: { by: testId, value: dt-no-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-dt-2
+        type: expect.preview
+        at: { afterAction: click-dt-2 }
+        timeoutMs: 5000
+        target: { by: testId, value: dt-remaining }
+        textContains: "2 alive"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-dt-3
+        type: preview.click
+        at: { mark: l1-dt3 }
+        timeoutMs: 5000
+        target: { by: testId, value: dt-yes-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-dt-leaf
+        type: expect.preview
+        at: { afterAction: click-dt-3 }
+        timeoutMs: 5000
+        target: { by: testId, value: dt-question }
+        textContains: "LEAF: a<c<b"
+        retry: { maxAttempts: 3, delayMs: 250 }
+
+  - id: live-counting-sort-escape
+    chapter: လက်တွေ့ Lab ၂ — Counting Sort (CLRS Ch. 8.2) ဖြင့် Ω(n log n) တံတိုင်းကို ဖောက်ထွက်မယ်
+    narration: >-
+      အခု အရေးကြီးတဲ့ လှည့်ကွက် တစ်ခုကို လက်တွေ့ ကုဒ်ရေးပြီး သက်သေပြမယ်။ Ω of n log n တံတိုင်းကို
+      ဖောက်ထွက်လို့ ရသလား။ ရပါတယ် — element ချင်း လုံးဝ မနှိုင်းယှဉ်ဘဲ Computational Model ကို
+      ပြောင်းလိုက်ရင် ရပါတယ်။ [[mark:cs-run1]] အရင်ဆုံး အောက်ဆုံးအကွက်က Run Compare ခလုတ်ကို
+      နှိပ်ကြည့်မယ်။ ၀ ကနေ ၁၉ ကြား ကိန်း ၆၄ လုံးကို Merge Sort က နှိုင်းယှဉ်မှု ၃၀၀ ဝန်းကျင်
+      လုပ်ပြီး စီပေးပါတယ်။
+      [[mark:cs-sel]] အခု ဘယ်ဘက် algorithm.js ထဲက countingSort ဖန်ရှင်ကို ကြည့်ပါ။
+      [[mark:cs-type]] CLRS အခန်း ၈ ဒသမ ၂ အတိုင်း Stable Counting Sort ကို တိုက်ရိုက် ထည့်ရေးလိုက်မယ်။
+      အဆင့် ၁ — ကိန်းတန်ဖိုးတိုင်း ဘယ်နှစ်ခါ ပါလဲ count array ထဲ ရေတွက်ပါ။ အဆင့် ၂ — prefix sum
+      ပေါင်းပြီး နောက်ဆုံး နေရာ index တွက်ပါ။ အဆင့် ၃ — stability မပျက်အောင် array ကို
+      အနောက်ကနေ အရှေ့ ပြောင်းပြန် လှည့်ပြီး output ထဲ တိုက်ရိုက် ချထည့်ပါ။ element ၂ လုံးကို
+      တစ်ကြိမ်မှ မနှိုင်းယှဉ်ပါဘူး။
+      [[mark:cs-run2]] အခု Run Compare ကို ပြန်နှိပ်ကြည့်မယ်။ [[mark:cs-res]] ကြည့်လိုက်ပါ။
+      Counting Sort ဟာ Merge Sort နဲ့ တစ်ထပ်တည်း EXACT မှန်ကန်တဲ့ စီပြီးသား array ကို
+      element comparison သုည — 0 comps နဲ့ linear operation ၁၄၇ ကြိမ်တည်းနဲ့ Theta of n plus k
+      အချိန်အတွင်း စီပေးလိုက်ပါပြီ။
+    sources:
+      - {
+          title: "CLRS 4th ed. — Ch. 8.2 (Counting Sort — Linear Time & Stability)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - id: click-esc-1
+        type: preview.click
+        at: { mark: cs-run1 }
+        timeoutMs: 5000
+        target: { by: testId, value: run-escape-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-esc-pending
+        type: expect.preview
+        at: { afterAction: click-esc-1 }
+        timeoutMs: 5000
+        target: { by: testId, value: count-comps }
+        textContains: "PENDING"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: sel-cs
+        type: editor.select
+        at: { mark: cs-sel }
+        target:
+          file: algorithm.js
+          text: "export function countingSort(arr, k) {"
+          occurrence: 1
+      - id: type-cs
+        type: editor.type
+        at: { mark: cs-type }
+        cadence: block
+        target:
+          file: algorithm.js
+          after: "export function countingSort(arr, k) {\n"
+          occurrence: 1
+        text: "  const count = new Array(k).fill(0);\n  let linearOps = 0;\n  for (let i = 0; i < arr.length; i += 1) {\n    count[arr[i]] += 1;\n    linearOps += 1;\n  }\n  for (let v = 1; v < k; v += 1) {\n    count[v] += count[v - 1];\n    linearOps += 1;\n  }\n  const out = new Array(arr.length);\n  for (let i = arr.length - 1; i >= 0; i -= 1) {\n    const val = arr[i];\n    count[val] -= 1;\n    out[count[val]] = val;\n    linearOps += 1;\n  }\n  return { sorted: out, comps: 0, linearOps };\n"
+      - id: expect-reload-ready
+        type: expect.preview
+        at: { afterAction: type-cs }
+        timeoutMs: 8000
+        target: { by: testId, value: lab-title }
+        textContains: "Binary Search"
+        retry: { maxAttempts: 3, delayMs: 500 }
+      - id: click-esc-2
+        type: preview.click
+        at: { mark: cs-run2 }
+        timeoutMs: 5000
+        target: { by: testId, value: run-escape-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-cs-zero
+        type: expect.preview
+        at: { afterAction: click-esc-2 }
+        timeoutMs: 5000
+        target: { by: testId, value: count-comps }
+        textContains: "0 comps (147 ops)"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - {
+          id: pt-esc-res,
+          type: preview.point,
+          at: { mark: cs-res },
+          target: { by: testId, value: escape-panel },
+        }
+
+  - id: breaking-barriers-radix-adversary
+    chapter: Radix Sort (CLRS Ch. 8.3) နဲ့ Simultaneous Min-Max (3n/2) Adversary
+    narration: >-
+      [[mark:s4-open]] Counting Sort ကို ပိုကြီးတဲ့ 64-bit integer တွေအထိ ချဲ့ထွင်လိုက်တာက
+      CLRS အခန်း ၈ ဒသမ ၃ ရဲ့ Radix Sort ပါ။ [[mark:s4-radix]] ဂဏန်း d လုံးရှိတဲ့ ကိန်းတွေကို
+      အနိမ့်ဆုံး digit ဖြစ်တဲ့ ခုဂဏန်း LSD ကနေ အမြင့်ဆုံး MSD အထိ Stable Counting Sort ကို
+      တစ်လုံးချင်း run သွားတာ ဖြစ်ပါတယ်။ pass i ပြီးတိုင်း အောက် digit i လုံးဟာ စီပြီးသား
+      ဖြစ်နေမယ်ဆိုတဲ့ Loop Invariant မှန်ဖို့ Stability ဟာ မဖြစ်မနေ လိုအပ်ပါတယ်။ 64-bit
+      integer တွေကို 16-bit base နဲ့ ၄ pass တည်း စီနိုင်လို့ dataset ကြီးကြီးတွေမှာ QuickSort
+      ထက်တောင် ၃ ဆကနေ ၅ ဆ ပိုမြန်နိုင်ပါတယ်။
+      [[mark:s4-minmax]] ညာဘက်မှာတော့ CLRS အခန်း ၉ ဒသမ ၁ နဲ့ Erickson ရဲ့ နာမည်ကျော်
+      Simultaneous Min and Max ပြဿနာကို ကြည့်ပါ။ array တစ်ခုထဲက အနည်းဆုံး Min ရော အများဆုံး
+      Max ရော နှစ်ခုလုံး ရှာရင် ပုံမှန် 2n minus 2 ကြိမ် နှိုင်းယှဉ်ရပါတယ်။
+      [[mark:s4-pair]] ဒါပေမဲ့ element ၂ လုံးတွဲကို အရင်နှိုင်းယှဉ်ပြီး၊ ငယ်သူကိုသာ current min နဲ့
+      ယှဉ်၊ ကြီးသူကိုသာ current max နဲ့ ယှဉ်လိုက်တဲ့အခါ element ၂ လုံးတိုင်းအတွက် နှိုင်းယှဉ်မှု
+      ၃ ကြိမ်တည်း — စုစုပေါင်း 3n over 2 အထိ လျော့ကျသွားပြီး၊ Adversary proof အရ ceiling 3n over 2
+      minus 2 ထက် ဘယ် algorithm မှ မလျော့နိုင်ကြောင်း သက်သေပြထားပါတယ်။
+    sources:
+      - {
+          title: "CLRS 4th ed. — Ch. 8.3 (Radix Sort) & Ch. 9.1 (Minimum and Maximum)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+      - {
+          title: "Jeff Erickson — Algorithms (Adversary Lower Bound for Min & Max)",
+          url: "https://jeffe.cs.illinois.edu/teaching/algorithms/",
+        }
+    actions:
+      - { id: show-s4, type: slide.show, at: { mark: s4-open }, slideId: s4-breaking-barrier }
+      - { id: pt-s4-rad, type: slide.point, at: { mark: s4-radix }, target: { x: 0.27, y: 0.56 } }
+      - { id: pt-s4-mm, type: slide.point, at: { mark: s4-minmax }, target: { x: 0.73, y: 0.48 } }
+      - { id: pt-s4-pair, type: slide.point, at: { mark: s4-pair }, target: { x: 0.73, y: 0.72 } }
+
+  - id: senior-lower-bounds-engineering
+    chapter: Senior Engineer အမြင် — Lower Bound သိရင် Model ပြောင်းရမယ့်အချိန်ကို မြင်တယ်
+    narration: >-
+      [[mark:s5-open]] Lower Bound သီအိုရီဟာ စာမေးပွဲဖြေဖို့ သက်သက် မဟုတ်ပါဘူး။ Senior
+      Engineer တစ်ယောက်အတွက် လက်တွေ့မှာ ဘယ်လို အသုံးဝင်လဲ ၃ ချက် ကြည့်ကြမယ်။
+      [[mark:s5-model]] ပထမ — မဖြစ်နိုင်တာကို အချိန်မဖြုန်းမိဖို့ပါ။ General comparison sort
+      ကို O of n ရအောင် ၃ ပတ်လောက် ထိုင်ပြင်နေမယ့်အစား၊ Theorem 8.1 ကို သိထားတဲ့ အင်ဂျင်နီယာက
+      key တွေက integer ဒါမှမဟုတ် timestamp ဖြစ်နေရင် Computational Model ကို ပြောင်းပြီး
+      Radix Sort၊ Bitset ဒါမှမဟုတ် Hash Table ကို ချက်ချင်း ရွေးချယ်လိုက်ပါတယ်။
+      [[mark:s5-cache]] ဒုတိယ — Scale ကြီးတဲ့ database တွေမှာ Binary Search ရဲ့ random memory
+      jump ကြောင့် CPU branch misprediction ဖြစ်တတ်လို့ Branchless Binary Search နဲ့
+      Eytzinger cache-aligned layout တွေကို အသုံးချကြပါတယ်။
+      [[mark:s5-mod2]] တတိယ — ကျွန်တော်တို့ တွေ့ခဲ့တဲ့ Adversary ဟာ Deterministic algorithm
+      တစ်ခုရဲ့ အားနည်းချက် Input ကို တမင် ဖန်တီးတိုက်ခိုက်နိုင်ပါတယ်။ အဲဒီ Adversary ကို
+      အနိုင်ယူဖို့ ကျွန်တော်တို့ရဲ့ Module 2 သင်ခန်းစာ ၅ ကနေ ၈ မှာ Probability သင်္ချာကို
+      သုညကနေ စပြီး Randomized QuickSort၊ Median-of-Medians၊ Binary Heaps နဲ့ Universal
+      Hashing တွေကို ဆက်လက် တည်ဆောက်သွားကြမှာ ဖြစ်ပါတယ်။
+    sources:
+      - {
+          title: "Steven S. Skiena — The Algorithm Design Manual, 3rd ed., Ch. 4 (Sorting & Searching)",
+          url: "https://www.algorist.com/",
+        }
+      - {
+          title: "Jon Bentley — Programming Pearls, 2nd ed., Column 1 (Bit Vectors) & Column 4",
+          url: "https://dl.acm.org/doi/book/10.5555/320496",
+        }
+    actions:
+      - { id: show-s5, type: slide.show, at: { mark: s5-open }, slideId: s5-senior-lb }
+      - { id: pt-s5-1, type: slide.point, at: { mark: s5-model }, target: { x: 0.20, y: 0.56 } }
+      - { id: pt-s5-2, type: slide.point, at: { mark: s5-cache }, target: { x: 0.50, y: 0.56 } }
+      - { id: pt-s5-3, type: slide.point, at: { mark: s5-mod2 }, target: { x: 0.80, y: 0.56 } }
+
+  - id: recap-and-handover
+    chapter: Module 1 အနှစ်ချုပ်နဲ့ ကိုယ်တိုင် စမ်းသပ်ရမယ့် လေ့ကျင့်ခန်း
+    narration: >-
+      [[mark:s6-open]] ဂုဏ်ယူပါတယ် ခင်ဗျာ။ သင်ခန်းစာ ၄ ပြီးဆုံးသွားတာနဲ့ Module 1 တစ်ခုလုံးကို
+      အခြေခံသင်္ချာကနေ တရားဝင် သက်သေပြချက်အထိ ပြီးမြောက်အောင်မြင်သွားပါပြီ။
+      [[mark:s6-12]] ဒီနေ့ ယူသွားရမယ့် ၄ ချက် — ပထမ Bentley ရဲ့ Binary Search Loop Invariant နဲ့
+      overflow-safe midpoint ပါ။ ဒုတိယ Stirling မလိုဘဲ အခြေခံသင်္ချာနဲ့ သက်သေပြခဲ့တဲ့
+      log base 2 of n factorial equals Theta of n log n ပါ။
+      [[mark:s6-34]] တတိယ CLRS Theorem 8.1 နဲ့ Knuth ရဲ့ Decision-Tree Omega of n log n
+      Lower Bound ပါ။ စတုတ္ထ Stable Counting Sort နဲ့ Radix Sort တို့က နှိုင်းယှဉ်မှု သုညနဲ့
+      Model ပြောင်းပြီး Linear time ဖောက်ထွက်သွားပုံ ဖြစ်ပါတယ်။
+      [[mark:s6-try]] အခု ဒီနေရာမှာ ခဏ Pause လုပ်ပြီး algorithm.js ထဲက BS_TARGET ကို array ထဲမှာ
+      မရှိတဲ့ ၅၀ ပြောင်းစမ်းကြည့်ပါ။ Step နှိပ်သွားရင်း lo greater than hi ဖြစ်ပြီး မှန်ကန်စွာ
+      NOT FOUND ပြန်ပုံနဲ့ Invariant အမြဲ PASS ဖြစ်နေပုံကို ကိုယ်တိုင် စစ်ဆေးကြည့်ပါ။
+      [[mark:s6-next]] Module 2 သင်ခန်းစာ ၅ — Probability အခြေခံနဲ့ Randomized QuickSort
+      သက်သေပြချက်မှာ ပြန်တွေ့ကြမယ် ခင်ဗျာ။
+    sources:
+      - {
+          title: "Bentley Col. 4 · CLRS 4e Ch. 8.1–8.3 & 9.1 · Knuth TAOCP Vol. 3 §5.3.1 · Erickson Ch. 1",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: show-s6, type: slide.show, at: { mark: s6-open }, slideId: s6-recap }
+      - { id: pt-s6-12, type: slide.point, at: { mark: s6-12 }, target: { x: 0.27, y: 0.44 } }
+      - { id: pt-s6-34, type: slide.point, at: { mark: s6-34 }, target: { x: 0.27, y: 0.72 } }
+      - { id: close-s6, type: slide.close, at: { mark: s6-try } }
+      - id: sel-try
+        type: editor.select
+        at: { mark: s6-try }
+        target:
+          file: algorithm.js
+          text: "export const BS_TARGET = 53;"
+          occurrence: 1
+      - id: expect-file-cs
+        type: expect.file
+        at: { afterAction: sel-try }
+        path: algorithm.js
+        contains: "out[count[val]] = val;"
+
+checks:
+  - { type: timing.p95Ms, max: 300 }
