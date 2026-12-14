@@ -1,0 +1,1078 @@
+# Algorithm Analysis & Design (Burmese) — Lesson 07:
+# Binary Heaps — Complete Binary Tree Indexing, Differentiated Geometric Series & Floyd's O(n) Build-Heap
+#
+# Primary Book Sources:
+#   - Cormen, Leiserson, Rivest & Stein (CLRS 4e), Ch. 6.1–6.5 (Heapsort & Priority Queues)
+#   - Donald E. Knuth, The Art of Computer Programming, Vol. 3, §5.2.3 (Sorting by Selection — Floyd's Build-Heap)
+#   - Robert Sedgewick & Kevin Wayne, Algorithms, 4th ed., Ch. 2.4 (Priority Queues)
+#   - Steven S. Skiena, The Algorithm Design Manual, 3rd ed., Ch. 4.3 (Heapsort / Priority Queues)
+#
+# Validate with:
+#   bun scripts/studio-director.ts src/studio/scripts/algo-07-heaps-priority-queues.yaml
+#   bun scripts/studio-compile-check.ts src/studio/scripts/algo-07-heaps-priority-queues.yaml
+#   bun scripts/studio-verify-lesson.ts src/studio/scripts/algo-07-heaps-priority-queues.yaml
+schemaVersion: 1
+
+lesson:
+  slug: algo-07-heaps-priority-queues
+  title: "Algorithm Design 07: Binary Heaps — Floyd ရဲ့ O(n) Build-Heap Proof နဲ့ Priority Queues"
+  locale: my-MM
+  workspace:
+    lessonType: javascript
+    name: Algorithm Design 07 — Binary Heaps
+    entryFilePath: algorithm.js
+    files:
+      package.json: |
+        {
+          "name": "algo-07-binary-heaps",
+          "private": true,
+          "version": "1.0.0",
+          "type": "module",
+          "scripts": {
+            "dev": "vite --host 0.0.0.0 --port 5173 --strictPort"
+          },
+          "devDependencies": {
+            "vite": "5.4.21"
+          }
+        }
+      index.html: |
+        <!doctype html>
+        <html lang="my">
+          <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>Lesson 07: Binary Heap Tree + Array & Floyd O(n) Lab</title>
+            <link rel="stylesheet" href="/style.css" />
+          </head>
+          <body>
+            <main class="lab">
+              <header class="lab-head">
+                <p class="eyebrow">CLRS Ch. 6 · Knuth TAOCP Vol. 3 §5.2.3 · Sedgewick Ch. 2.4</p>
+                <h1 data-testid="lab-title">Binary Heap &amp; Floyd O(n) Build Lab</h1>
+              </header>
+
+              <section class="card" data-testid="tree-panel">
+                <div class="card-head">
+                  <h2>1. Synchronized Tree + Array (CLRS Build-Max-Heap)</h2>
+                  <span class="badge fail" data-testid="heap-inv">NOT A HEAP</span>
+                </div>
+                <svg class="tree-svg" viewBox="0 0 380 155" data-testid="heap-svg"></svg>
+                <div class="arr-row" data-testid="heap-arr"></div>
+                <div class="row-between">
+                  <span class="mono-s" data-testid="heap-status">Next siftDown: i = 2</span>
+                  <div class="btn-row">
+                    <button type="button" class="btn primary" data-testid="heap-step-btn">Step SiftDown</button>
+                    <button type="button" class="btn ghost" data-testid="heap-reset-btn">Reset</button>
+                  </div>
+                </div>
+              </section>
+
+              <section class="card" data-testid="bench-panel">
+                <div class="card-head">
+                  <h2>2. Build-Heap Race on [1..127] (n = 127)</h2>
+                  <button type="button" class="btn primary" data-testid="run-heap-btn">Run Build Race</button>
+                </div>
+                <div class="two-col">
+                  <div class="metric-box">
+                    <small>Top-Down Insert O(n log n)</small>
+                    <strong class="red-t" data-testid="td-swaps">—</strong>
+                  </div>
+                  <div class="metric-box">
+                    <small>Floyd Bottom-Up Θ(n)</small>
+                    <strong class="green-t" data-testid="floyd-swaps">—</strong>
+                  </div>
+                </div>
+                <p class="sub" data-testid="heap-note">Press Run Build Race to compare Top-Down vs Floyd Bottom-Up swaps.</p>
+              </section>
+            </main>
+            <script type="module" src="/main.js"></script>
+          </body>
+        </html>
+      style.css: |
+        * { box-sizing: border-box; }
+        body {
+          margin: 0;
+          background: #0b1120;
+          color: #e2e8f0;
+          font-family: "Noto Sans Myanmar", system-ui, -apple-system, sans-serif;
+          line-height: 1.4;
+        }
+        .lab {
+          max-width: 520px;
+          margin: 0 auto;
+          padding: 12px 14px 16px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+        .eyebrow {
+          margin: 0 0 2px;
+          font-size: 10.5px;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+          color: #38bdf8;
+          font-weight: 700;
+        }
+        h1 { margin: 0; font-size: 16.5px; color: #f8fafc; }
+        .card {
+          background: #131c31;
+          border: 1px solid #1e293b;
+          border-radius: 12px;
+          padding: 10px 12px;
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+        }
+        .card-head {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 8px;
+        }
+        .card-head h2 { margin: 0; font-size: 12.5px; color: #f8fafc; }
+        .badge {
+          font-size: 10px;
+          font-weight: 800;
+          padding: 2px 8px;
+          border-radius: 999px;
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+        .badge.pass { background: #14532d; color: #86efac; }
+        .badge.fail { background: #7f1d1d; color: #fca5a5; }
+        .tree-svg {
+          width: 100%;
+          height: 150px;
+          background: #0f172a;
+          border-radius: 10px;
+          border: 1px solid #1e293b;
+        }
+        .arr-row {
+          display: grid;
+          grid-template-columns: repeat(7, 1fr);
+          gap: 4px;
+        }
+        .acell {
+          background: #0f172a;
+          border: 1px solid #334155;
+          border-radius: 7px;
+          padding: 4px 2px;
+          text-align: center;
+          font-family: ui-monospace, monospace;
+        }
+        .acell.ok { border-color: #22c55e; background: #0d281f; }
+        .acell.cur { border-color: #fbbf24; background: #451a03; }
+        .acell b { display: block; font-size: 13px; color: #f8fafc; }
+        .acell small { font-size: 9px; color: #94a3b8; }
+        .row-between { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+        .mono-s { font-family: ui-monospace, monospace; font-size: 11px; color: #94a3b8; }
+        .btn-row { display: flex; gap: 5px; }
+        .btn {
+          border: 1px solid #334155;
+          border-radius: 7px;
+          padding: 5px 9px;
+          font-size: 11px;
+          font-weight: 600;
+          cursor: pointer;
+          color: #e2e8f0;
+          background: #0f172a;
+        }
+        .btn.primary { background: #1d4ed8; border-color: #3b82f6; color: #fff; }
+        .btn.ghost { background: #1e293b; }
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .metric-box {
+          background: #0f172a;
+          border: 1px solid #1e293b;
+          border-radius: 8px;
+          padding: 8px 10px;
+        }
+        .metric-box small { display: block; font-size: 10px; color: #94a3b8; }
+        .metric-box strong { font-size: 16px; font-family: ui-monospace, monospace; }
+        .red-t { color: #f87171; }
+        .green-t { color: #4ade80; }
+        .sub { margin: 0; font-size: 11px; color: #94a3b8; }
+      algorithm.js: |
+        // CLRS 4th ed., Ch. 6.1–6.3 · Knuth TAOCP Vol. 3 §5.2.3
+        // Array-backed Complete Binary Tree: left(i) = 2i+1, right(i) = 2i+2
+
+        export const DEMO_TREE = [1, 2, 3, 4, 5, 6, 7];
+        export const BENCH_N = 127;
+
+        export function isMaxHeap(arr) {
+          for (let i = 0; i < arr.length; i += 1) {
+            const l = 2 * i + 1;
+            const r = 2 * i + 2;
+            if (l < arr.length && arr[i] < arr[l]) return false;
+            if (r < arr.length && arr[i] < arr[r]) return false;
+          }
+          return true;
+        }
+
+        // CLRS Ch. 6.2 — MAX-HEAPIFY (siftDown) in O(height(i))
+        export function siftDown(arr, startIdx, size) {
+          let i = startIdx;
+          let swaps = 0;
+          while (true) {
+            let largest = i;
+            const left = 2 * i + 1;
+            const right = 2 * i + 2;
+            if (left < size && arr[left] > arr[largest]) largest = left;
+            if (right < size && arr[right] > arr[largest]) largest = right;
+            if (largest === i) break;
+            [arr[i], arr[largest]] = [arr[largest], arr[i]];
+            swaps += 1;
+            i = largest;
+          }
+          return swaps;
+        }
+
+        // Naive Top-Down Build via repeated insert + siftUp: Θ(n log n)
+        export function topDownBuildMaxHeap(input) {
+          const heap = [];
+          let swaps = 0;
+          for (const val of input) {
+            heap.push(val);
+            let i = heap.length - 1;
+            while (i > 0) {
+              const parent = Math.floor((i - 1) / 2);
+              if (heap[parent] < heap[i]) {
+                [heap[parent], heap[i]] = [heap[i], heap[parent]];
+                swaps += 1;
+                i = parent;
+              } else {
+                break;
+              }
+            }
+          }
+          return { heap, swaps };
+        }
+
+        // CLRS Ch. 6.3 & Floyd (1964) — Bottom-Up BUILD-MAX-HEAP in Θ(n)!
+        export function floydBuildMaxHeap(input) {
+          return { heap: null, swaps: 0 };
+        }
+      main.js: |
+        import {
+          BENCH_N,
+          DEMO_TREE,
+          floydBuildMaxHeap,
+          isMaxHeap,
+          siftDown,
+          topDownBuildMaxHeap,
+        } from "./algorithm.js";
+
+        const svgEl = document.querySelector('[data-testid="heap-svg"]');
+        const arrEl = document.querySelector('[data-testid="heap-arr"]');
+        const invEl = document.querySelector('[data-testid="heap-inv"]');
+        const statusEl = document.querySelector('[data-testid="heap-status"]');
+        const tdEl = document.querySelector('[data-testid="td-swaps"]');
+        const floydEl = document.querySelector('[data-testid="floyd-swaps"]');
+        const noteEl = document.querySelector('[data-testid="heap-note"]');
+
+        const POS = [
+          { x: 190, y: 28 },
+          { x: 100, y: 78 },
+          { x: 280, y: 78 },
+          { x: 55, y: 128 },
+          { x: 145, y: 128 },
+          { x: 235, y: 128 },
+          { x: 325, y: 128 },
+        ];
+
+        function initTree() {
+          return { arr: [...DEMO_TREE], nextI: 2, totalSwaps: 0 };
+        }
+
+        let tState = initTree();
+
+        function renderTree() {
+          const ok = isMaxHeap(tState.arr);
+          invEl.textContent = ok ? "MAX-HEAP PASS" : "NOT A HEAP";
+          invEl.className = `badge ${ok ? "pass" : "fail"}`;
+
+          const edges = [
+            [0, 1], [0, 2], [1, 3], [1, 4], [2, 5], [2, 6],
+          ];
+          let html = "";
+          for (const [p, c] of edges) {
+            html += `<line x1="${POS[p].x}" y1="${POS[p].y}" x2="${POS[c].x}" y2="${POS[c].y}" stroke="#475569" stroke-width="2.5"/>`;
+          }
+          tState.arr.forEach((val, idx) => {
+            const p = POS[idx];
+            const isCur = idx === tState.nextI;
+            const fill = ok ? "#16a34a" : isCur ? "#f59e0b" : idx > tState.nextI ? "#0f766e" : "#1e293b";
+            const stroke = ok ? "#86efac" : isCur ? "#fde047" : "#38bdf8";
+            const txt = isCur ? "#090f1d" : "#f8fafc";
+            html += `<circle cx="${p.x}" cy="${p.y}" r="18" fill="${fill}" stroke="${stroke}" stroke-width="2.5"/>`;
+            html += `<text x="${p.x}" y="${p.y + 5}" text-anchor="middle" font-size="14" font-weight="800" fill="${txt}">${val}</text>`;
+          });
+          svgEl.innerHTML = html;
+
+          arrEl.innerHTML = "";
+          tState.arr.forEach((val, idx) => {
+            const cell = document.createElement("div");
+            cell.className = `acell${ok ? " ok" : idx === tState.nextI ? " cur" : ""}`;
+            cell.innerHTML = `<b>${val}</b><small>i=${idx}</small>`;
+            arrEl.append(cell);
+          });
+
+          if (tState.nextI < 0) {
+            statusEl.textContent = `DONE: Valid Max-Heap in ${tState.totalSwaps} swaps!`;
+          } else {
+            statusEl.textContent = `Next siftDown: i=${tState.nextI} (val=${tState.arr[tState.nextI]})`;
+          }
+        }
+
+        document.querySelector('[data-testid="heap-step-btn"]').addEventListener("click", () => {
+          if (tState.nextI < 0) return;
+          const nextArr = [...tState.arr];
+          const swaps = siftDown(nextArr, tState.nextI, nextArr.length);
+          tState = { arr: nextArr, nextI: tState.nextI - 1, totalSwaps: tState.totalSwaps + swaps };
+          renderTree();
+        });
+
+        document.querySelector('[data-testid="heap-reset-btn"]').addEventListener("click", () => {
+          tState = initTree();
+          renderTree();
+        });
+
+        document.querySelector('[data-testid="run-heap-btn"]').addEventListener("click", () => {
+          const asc = Array.from({ length: BENCH_N }, (_, i) => i + 1);
+          const td = topDownBuildMaxHeap(asc);
+          const fl = floydBuildMaxHeap(asc);
+          tdEl.textContent = `${td.swaps} swaps`;
+          if (fl.heap === null) {
+            floydEl.textContent = "PENDING";
+            noteEl.textContent = `Top-Down insert needed ${td.swaps} swaps on n=${BENCH_N}. Now implement Floyd O(n)!`;
+          } else {
+            const valid = isMaxHeap(fl.heap) ? "VALID" : "INVALID";
+            floydEl.textContent = `${fl.swaps} swaps`;
+            noteEl.textContent = `Floyd ${valid}: ${fl.swaps} swaps (< n=${BENCH_N}!) vs ${td.swaps} Top-Down!`;
+          }
+        });
+
+        renderTree();
+      study-notes.md: |
+        # Lesson 07: Binary Heaps — Floyd ရဲ့ O(n) Build-Heap Proof နဲ့ Priority Queues
+
+        ## ကိုးကားစာအုပ်များ (Canonical Books)
+        1. **CLRS (4th ed.)** — *Introduction to Algorithms*, Ch. 6.1–6.5 (Heapsort & Priority Queues)
+        2. **Donald E. Knuth** — *The Art of Computer Programming*, Vol. 3, §5.2.3 (Floyd's Build-Heap)
+        3. **Robert Sedgewick & Kevin Wayne** — *Algorithms*, 4th ed., Ch. 2.4 (Priority Queues)
+        4. **Steven S. Skiena** — *The Algorithm Design Manual*, 3rd ed., Ch. 4.3
+
+        ## ၁။ Array-Backed Complete Binary Tree (Pointer မလို!)
+        - 0-indexed array တွင်: `parent(i) = ⌊(i − 1) / 2⌋`, `left(i) = 2i + 1`, `right(i) = 2i + 2`
+        - **Max-Heap Invariant:** `A[parent(i)] ≥ A[i]`
+
+        ## ၂။ သင်္ချာအခြေခံ — Σ (h / 2^h) = 2 (Calculus မပါဘဲ သက်သေပြချက်!)
+        - `S = 1/2 + 2/4 + 3/8 + 4/16 + …`
+        - `(1/2)S = 1/4 + 2/8 + 3/16 + …`
+        - နုတ်ချလျှင်: `(1/2)S = 1/2 + 1/4 + 1/8 + … = 1` ⇒ **`S = 2`**!
+
+        ## ၃။ Floyd's BUILD-MAX-HEAP Θ(n) သက်သေပြချက် (CLRS Ch. 6.3)
+        - အမြင့် `h` ရှိ node အရေအတွက် `≤ ⌈n / 2^(h+1)⌉` (တစ်ဝက်က Leaves ဖြစ်၍ 0 work!)
+        - စုစုပေါင်းအလုပ် `≤ Σ (n / 2^(h+1)) · O(h) = (n/2) · Σ (h / 2^h) = (n/2) · 2 = O(n)`!
+        - Knuth Vol. 3 §5.2.3 အတိအကျ: `n = 127` တွင် swaps = `127 − popcount(127) = 127 − 7 = 120`!
+
+        ## ၄။ ကိုယ်တိုင် စမ်းသပ်ရန် (Pause & Try)
+        - `algorithm.js` ထဲက `BENCH_N = 127` ကို `1023` (`2¹⁰ − 1`) ပြောင်းပြီး Run Build Race နှိပ်ကြည့်ပါ — Floyd swaps ဟာ `1023 − 10 = 1013` တိတိ ဖြစ်နေတာ စစ်ဆေးပါ!
+
+  slides:
+    - id: s1-complete-tree-array
+      contentType: html
+      name: "Binary Heap — Pointer မလိုဘဲ Flat Array နဲ့ Complete Binary Tree တည်ဆောက်ခြင်း"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 26px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .math{font:700 25px ui-monospace,monospace;fill:#fde047}
+            .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
+            .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="90" y="78" class="tag" fill="#38bdf8">MODULE 2 · LESSON 07 · CLRS CH. 6.1–6.2 · SEDGEWICK &amp; WAYNE CH. 2.4</text>
+          <text x="90" y="138" class="title">Binary Heap: Pointer ၁ ခုမှ မသုံးဘဲ Flat Array ထဲမှာ Tree ကို သိမ်းဆည်းခြင်း</text>
+
+          <!-- Left: Tree diagram -->
+          <rect x="90" y="195" width="700" height="580" rx="24" fill="#111d35" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="130" y="246" class="tag" fill="#38bdf8">COMPLETE BINARY TREE (MAX-HEAP INVARIANT)</text>
+
+          <line x1="440" y1="320" x2="290" y2="425" stroke="#38bdf8" stroke-width="3.5"/>
+          <line x1="440" y1="320" x2="590" y2="425" stroke="#38bdf8" stroke-width="3.5"/>
+          <line x1="290" y1="425" x2="210" y2="530" stroke="#4ade80" stroke-width="3"/>
+          <line x1="290" y1="425" x2="370" y2="530" stroke="#4ade80" stroke-width="3"/>
+          <line x1="590" y1="425" x2="510" y2="530" stroke="#4ade80" stroke-width="3"/>
+          <line x1="590" y1="425" x2="670" y2="530" stroke="#4ade80" stroke-width="3"/>
+
+          <circle cx="440" cy="320" r="34" fill="#16a34a" stroke="#86efac" stroke-width="3"/>
+          <text x="440" y="330" text-anchor="middle" font-size="28" font-weight="800" fill="#fff">16</text>
+          <text x="492" y="315" font-size="18" font-weight="700" fill="#fde047">i=0</text>
+
+          <circle cx="290" cy="425" r="32" fill="#0d9488" stroke="#5eead4" stroke-width="2.5"/>
+          <text x="290" y="435" text-anchor="middle" font-size="26" font-weight="800" fill="#fff">14</text>
+          <text x="228" y="420" font-size="18" font-weight="700" fill="#fde047">i=1</text>
+
+          <circle cx="590" cy="425" r="32" fill="#0d9488" stroke="#5eead4" stroke-width="2.5"/>
+          <text x="590" y="435" text-anchor="middle" font-size="26" font-weight="800" fill="#fff">10</text>
+          <text x="640" y="420" font-size="18" font-weight="700" fill="#fde047">i=2</text>
+
+          <circle cx="210" cy="530" r="30" fill="#1d4ed8" stroke="#7dd3fc" stroke-width="2"/>
+          <text x="210" y="540" text-anchor="middle" font-size="24" font-weight="800" fill="#fff">8</text>
+          <circle cx="370" cy="530" r="30" fill="#1d4ed8" stroke="#7dd3fc" stroke-width="2"/>
+          <text x="370" y="540" text-anchor="middle" font-size="24" font-weight="800" fill="#fff">7</text>
+          <circle cx="510" cy="530" r="30" fill="#1d4ed8" stroke="#7dd3fc" stroke-width="2"/>
+          <text x="510" y="540" text-anchor="middle" font-size="24" font-weight="800" fill="#fff">9</text>
+          <circle cx="670" cy="530" r="30" fill="#1d4ed8" stroke="#7dd3fc" stroke-width="2"/>
+          <text x="670" y="540" text-anchor="middle" font-size="24" font-weight="800" fill="#fff">3</text>
+
+          <!-- Flat array bar -->
+          <rect x="145" y="615" width="84" height="58" rx="8" fill="#16a34a"/><text x="187" y="654" text-anchor="middle" class="math" fill="#fff">16</text>
+          <rect x="234" y="615" width="84" height="58" rx="8" fill="#0d9488"/><text x="276" y="654" text-anchor="middle" class="math" fill="#fff">14</text>
+          <rect x="323" y="615" width="84" height="58" rx="8" fill="#0d9488"/><text x="365" y="654" text-anchor="middle" class="math" fill="#fff">10</text>
+          <rect x="412" y="615" width="84" height="58" rx="8" fill="#1d4ed8"/><text x="454" y="654" text-anchor="middle" class="math" fill="#fff">8</text>
+          <rect x="501" y="615" width="84" height="58" rx="8" fill="#1d4ed8"/><text x="543" y="654" text-anchor="middle" class="math" fill="#fff">7</text>
+          <rect x="590" y="615" width="84" height="58" rx="8" fill="#1d4ed8"/><text x="632" y="654" text-anchor="middle" class="math" fill="#fff">9</text>
+          <rect x="679" y="615" width="84" height="58" rx="8" fill="#1d4ed8"/><text x="721" y="654" text-anchor="middle" class="math" fill="#fff">3</text>
+          <text x="440" y="720" text-anchor="middle" class="body" fill="#7dd3fc">Index:  [0]     [1]     [2]     [3]     [4]     [5]     [6]</text>
+
+          <!-- Right: Formulas & Operations -->
+          <rect x="820" y="195" width="690" height="580" rx="24" fill="#111d35" stroke="#4ade80" stroke-width="2.5"/>
+          <text x="860" y="246" class="tag" fill="#4ade80">0-INDEXED ARITHMETIC &amp; CORE OPERATIONS</text>
+          <rect x="860" y="280" width="610" height="175" rx="16" fill="#0d1729" stroke="#38bdf8" stroke-width="2"/>
+          <text x="890" y="330" class="math">parent(i) = ⌊(i − 1) / 2⌋</text>
+          <text x="890" y="378" class="math" fill="#7dd3fc">left(i)   = 2·i + 1</text>
+          <text x="890" y="426" class="math" fill="#4ade80">right(i)  = 2·i + 2</text>
+
+          <text x="860" y="510" class="h2" fill="#fde047">Max-Heap Property (Invariant):</text>
+          <text x="860" y="552" class="body">Parent တိုင်းသည် သားသမီး ၂ ယောက်ထက် ကြီး သို့မဟုတ် ညီ (A[parent] ≥ A[i])</text>
+          <text x="860" y="592" class="body" fill="#86efac">→ အကြီးဆုံး Element သည် A[0] (Root) မှာ အမြဲ O(1) ဖြင့် ရှိ!</text>
+
+          <text x="860" y="655" class="h2" fill="#7dd3fc">Core Operations Cost (Height = ⌊log₂ n⌋):</text>
+          <text x="860" y="698" class="body">• peekMax: O(1) · insert (siftUp): O(log n) · extractMax (siftDown): O(log n)</text>
+          <text x="860" y="738" class="body" fill="#fde047">• ဒါဆို n လုံးလုံး Heap ဆောက်ရင် O(n log n) လား O(n) လား?</text>
+
+          <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
+          <text x="116" y="844" class="cite">Books: CLRS 4th ed., Ch. 6.1–6.2 (Heaps &amp; MAX-HEAPIFY) · Sedgewick &amp; Wayne, Algorithms 4e Ch. 2.4</text>
+        </svg>
+
+    - id: s2-floyd-series-proof
+      contentType: html
+      name: "သင်္ချာအခြေခံ — Σ (h / 2^h) = 2 နဲ့ Robert Floyd ရဲ့ O(n) Build-Heap Proof"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 25px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .math{font:700 23px ui-monospace,monospace;fill:#fde047}
+            .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
+            .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="90" y="78" class="tag" fill="#fbbf24">MATH FROM SCRATCH · CLRS CH. 6.3 · KNUTH TAOCP VOL. 3 §5.2.3</text>
+          <text x="90" y="138" class="title">BUILD-MAX-HEAP ဘာလို့ O(n log n) မဟုတ်ဘဲ Θ(n) ဖြစ်တာလဲ — Calculus မပါဘဲ သက်သေပြမယ်</text>
+
+          <!-- Left: Elementary shift proof of sum h / 2^h = 2 -->
+          <rect x="90" y="195" width="700" height="580" rx="24" fill="#111d35" stroke="#a78bfa" stroke-width="2.5"/>
+          <text x="130" y="246" class="tag" fill="#c4b5fd">1. ELEMENTARY PROOF OF Σ (h / 2ʰ) = 2 (NO CALCULUS!)</text>
+          <rect x="130" y="280" width="620" height="235" rx="16" fill="#0d1729" stroke="#a78bfa" stroke-width="2"/>
+          <text x="158" y="330" class="math" fill="#e2e8f0">    S = 1/2 + 2/4 + 3/8 + 4/16 + …</text>
+          <text x="158" y="378" class="math" fill="#f472b6"> (½)S =       1/4 + 2/8 + 3/16 + …</text>
+          <line x1="158" y1="398" x2="720" y2="398" stroke="#64748b" stroke-width="2"/>
+          <text x="158" y="440" class="math" fill="#7dd3fc"> (½)S = 1/2 + 1/4 + 1/8 + 1/16 + … = 1</text>
+          <text x="158" y="492" class="math" fill="#4ade80">  ⇒  S = 2   Q.E.D.!</text>
+
+          <text x="130" y="572" class="h2" fill="#fde047">ဘာလို့ အလုပ်အများစုက အပေါ်မှာ မဟုတ်ဘဲ အောက်မှာ ရှိတာလဲ?</text>
+          <text x="130" y="618" class="body">• Node တစ်ဝက် (n/2) က Leaves (height 0) → 0 steps!</text>
+          <text x="130" y="658" class="body">• Node n/4 က height 1 → အများဆုံး 1 step!</text>
+          <text x="130" y="698" class="body">• Node n/8 က height 2 → အများဆုံး 2 steps!</text>
+          <text x="130" y="738" class="body" fill="#86efac">• Root ၁ လုံးတည်းသာ log₂ n steps ဆင်းရတာပါ!</text>
+
+          <!-- Right: Floyd vs Top-Down contrast -->
+          <rect x="820" y="195" width="690" height="580" rx="24" fill="#111d35" stroke="#4ade80" stroke-width="3"/>
+          <text x="860" y="246" class="tag" fill="#4ade80">2. FLOYD BOTTOM-UP (Θ(n)) VS TOP-DOWN (Θ(n log n))</text>
+          <rect x="860" y="280" width="610" height="190" rx="16" fill="#0d281f" stroke="#4ade80" stroke-width="2"/>
+          <text x="890" y="330" class="math" fill="#e2e8f0">Work ≤ Σ_(h=0..log n) ⌈n / 2^(h+1)⌉ · O(h)</text>
+          <text x="890" y="382" class="math" fill="#7dd3fc">     ≤ (n / 2) · Σ_(h=0..∞) (h / 2ʰ)</text>
+          <text x="890" y="438" class="math" fill="#4ade80">     = (n / 2) · 2 = n  ⇒  Θ(n) LINEAR!</text>
+
+          <rect x="860" y="498" width="610" height="245" rx="16" fill="#241218" stroke="#f87171" stroke-width="2"/>
+          <text x="890" y="546" class="h2" fill="#fca5a5">Top-Down Repeated Insert က ဘာလို့ Θ(n log n) ဖြစ်တာလဲ?</text>
+          <text x="890" y="596" class="body">Top-down မှာ အောက်ဆုံး Leaves တစ်ဝက်လုံး (n/2 nodes) ဟာ</text>
+          <text x="890" y="636" class="body">အပေါ်ဆုံး Root အထိ log₂(n) အဆင့်လုံး တက်ရနိုင်လို့:</text>
+          <text x="890" y="684" class="math" fill="#f87171">(n / 2) · log₂(n) = Θ(n log n)!</text>
+          <text x="890" y="726" class="body" fill="#fde047">Knuth Vol. 3 §5.2.3: n=127 မှာ Floyd 120 swaps vs Top-Down 642!</text>
+
+          <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
+          <text x="116" y="844" class="cite">Books: CLRS 4th ed., Ch. 6.3 (Building a Heap) · Donald E. Knuth, TAOCP Vol. 3 §5.2.3 (Floyd 1964)</text>
+        </svg>
+
+    - id: s3-heapsort-and-pq
+      contentType: html
+      name: "Senior Engineer အမြင် — HeapSort Cache Trade-off၊ Top-K Streams နဲ့ d-ary Heaps"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 26px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
+            .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="90" y="78" class="tag" fill="#38bdf8">SENIOR ENGINEER REALITY · CLRS CH. 6.4–6.5 &amp; PROBLEM 6-2 · SKIENA CH. 4.3</text>
+          <text x="90" y="138" class="title">HeapSort ဘာလို့ QuickSort ထက် နှေးတတ်လဲ — Priority Queue &amp; d-ary Heap Engineering</text>
+
+          <rect x="90" y="205" width="445" height="560" rx="24" fill="#111d35" stroke="#f87171" stroke-width="2.5"/>
+          <text x="125" y="260" class="tag" fill="#f87171">01 · HEAPSORT CACHE REALITY</text>
+          <text x="125" y="315" class="h2" fill="#fca5a5">O(n log n) + O(1) Space</text>
+          <text x="125" y="375" class="body">Worst-case O(n log n) အာမခံပြီး</text>
+          <text x="125" y="415" class="body">In-Place O(1) memory ဖြစ်ပေမဲ့</text>
+          <text x="125" y="455" class="body">QuickSort ထက် 2× နှေးတတ်တယ်။</text>
+          <text x="125" y="530" class="body" fill="#fca5a5">အကြောင်းရင်း:</text>
+          <text x="125" y="575" class="body">i → 2i+1 → 4i+3 ခုန်သွားလို့</text>
+          <text x="125" y="615" class="body">L1 Cache miss များပြီး Unstable ဖြစ်!</text>
+          <text x="125" y="655" class="body">(Introsort မှာ Fallback အဖြစ်သုံး)</text>
+
+          <rect x="577" y="205" width="445" height="560" rx="24" fill="#111d35" stroke="#4ade80" stroke-width="2.5"/>
+          <text x="612" y="260" class="tag" fill="#4ade80">02 · PRIORITY QUEUE SUPERPOWER</text>
+          <text x="612" y="315" class="h2" fill="#86efac">Top-K, Timers &amp; Dijkstra</text>
+          <text x="612" y="375" class="body">• Event Loop Timer Queues (Node/Go)</text>
+          <text x="612" y="415" class="body">• OS CPU Task Schedulers</text>
+          <text x="612" y="455" class="body">• Dijkstra &amp; Prim Graph Algos</text>
+          <text x="612" y="530" class="body" fill="#86efac">Streaming Top-K (Skiena):</text>
+          <text x="612" y="575" class="body">Element ၁ ဘီလီယံထဲက Top-100 ကို</text>
+          <text x="612" y="615" class="body">Size-100 Min-Heap နဲ့ O(n log k)</text>
+          <text x="612" y="655" class="body">time, O(k) RAM တည်းနဲ့ ရှာနိုင်!</text>
+
+          <rect x="1064" y="205" width="445" height="560" rx="24" fill="#111d35" stroke="#fbbf24" stroke-width="2.5"/>
+          <text x="1099" y="260" class="tag" fill="#fbbf24">03 · D-ARY HEAPS (CLRS PROB. 6-2)</text>
+          <text x="1099" y="315" class="h2" fill="#fde047">4-ary &amp; 8-ary Cache Tuning</text>
+          <text x="1099" y="375" class="body">2-ary အစား သားသမီး d = 4 သို့ 8</text>
+          <text x="1099" y="415" class="body">ထားလိုက်ရင် သားသမီးအားလုံးက</text>
+          <text x="1099" y="455" class="body">64-byte CPU Cache line ၁ ခုတည်းထဲ ဝင်!</text>
+          <text x="1099" y="530" class="body" fill="#fde047">Trade-off:</text>
+          <text x="1099" y="575" class="body">• Tree အမြင့် log_d(n) ၂–၃ ဆ လျော့</text>
+          <text x="1099" y="615" class="body">• siftUp (insert/decreaseKey) ၂× ပိုမြန်</text>
+          <text x="1099" y="655" class="body">• Real Dijkstra engines မှာ 4-ary သုံး!</text>
+
+          <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
+          <text x="116" y="844" class="cite">Books: CLRS 4e Ch. 6.4–6.5 &amp; Problem 6-2 (d-ary Heaps) · Skiena, Algorithm Design Manual Ch. 4.3</text>
+        </svg>
+
+    - id: s4-recap
+      contentType: html
+      name: "Lesson 07 အနှစ်ချုပ်နဲ့ စာအုပ်ကိုးကားစာရင်း"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 26px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
+            .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="90" y="78" class="tag" fill="#38bdf8">LESSON 07 RECAP · BINARY HEAPS &amp; FLOYD Θ(n) MASTERED</text>
+          <text x="90" y="138" class="title">ဒီသင်ခန်းစာက ယူသွားရမယ့် အနှစ်ချုပ် ၄ ချက်</text>
+
+          <rect x="90" y="195" width="690" height="135" rx="18" fill="#111d35" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="125" y="245" class="h2" fill="#7dd3fc">၁။ Pointer-Free Complete Binary Tree</text>
+          <text x="125" y="290" class="body">left = 2i + 1, right = 2i + 2, parent = ⌊(i−1)/2⌋ in flat array</text>
+
+          <rect x="90" y="355" width="690" height="135" rx="18" fill="#111d35" stroke="#a78bfa" stroke-width="2.5"/>
+          <text x="125" y="405" class="h2" fill="#c4b5fd">၂။ Elementary Proof: Σ (h / 2ʰ) = 2</text>
+          <text x="125" y="450" class="body">S − (½)S = ½ + ¼ + ⅛ + … = 1 ဖြင့် Calculus မလိုဘဲ သက်သေပြ</text>
+
+          <rect x="90" y="515" width="690" height="135" rx="18" fill="#111d35" stroke="#4ade80" stroke-width="2.5"/>
+          <text x="125" y="565" class="h2" fill="#86efac">၃။ Floyd Bottom-Up Build-Heap = Θ(n)</text>
+          <text x="125" y="610" class="body">n = 127 မှာ Floyd 120 swaps vs Top-Down Insert 642 swaps</text>
+
+          <rect x="90" y="675" width="690" height="105" rx="18" fill="#111d35" stroke="#fbbf24" stroke-width="2.5"/>
+          <text x="125" y="720" class="h2" fill="#fde047">၄။ Priority Queue &amp; 4-ary Cache Tuning</text>
+          <text x="125" y="758" class="body">Top-K streams O(n log k), OS timers, Dijkstra 4-ary heap</text>
+
+          <rect x="820" y="195" width="690" height="585" rx="24" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+          <text x="860" y="250" class="tag" fill="#fbbf24">LESSON 07 CANONICAL BOOK REFERENCES</text>
+          <text x="860" y="315" class="h2" fill="#f8fafc">• CLRS (4th ed.)</text>
+          <text x="884" y="350" class="body">Ch. 6.1–6.5 (Heapsort &amp; Priority Queues) &amp; Problem 6-2</text>
+          <text x="860" y="410" class="h2" fill="#f8fafc">• Donald E. Knuth</text>
+          <text x="884" y="445" class="body">TAOCP Vol. 3, §5.2.3 (Floyd's Build-Heap Exact Swaps)</text>
+          <text x="860" y="505" class="h2" fill="#f8fafc">• Robert Sedgewick &amp; Kevin Wayne</text>
+          <text x="884" y="540" class="body">Algorithms (4e), Ch. 2.4 (Priority Queues)</text>
+          <text x="860" y="600" class="h2" fill="#f8fafc">• Steven S. Skiena</text>
+          <text x="884" y="635" class="body">The Algorithm Design Manual (3e), Ch. 4.3</text>
+          <rect x="860" y="680" width="610" height="72" rx="14" fill="#17253f" stroke="#38bdf8" stroke-width="2"/>
+          <text x="890" y="725" class="body" fill="#7dd3fc">Next Lesson 08 → Universal Hashing, FKS Perfect Hashing &amp; HashDoS</text>
+
+          <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
+          <text x="116" y="844" class="cite">Algorithm Analysis &amp; Design (Burmese) · Lesson 07 Complete — Test BENCH_N = 1023 in algorithm.js!</text>
+        </svg>
+
+  whiteboardAssets:
+    # Board 1 — Floyd Bottom-Up Height Distribution (strictly inside 250..1100, 150..650)
+    - {
+        id: h-title,
+        kind: text,
+        x: 265,
+        y: 162,
+        width: 820,
+        height: 46,
+        text: "Why Floyd Build-Heap is Linear O(n)",
+        fontSize: 36,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: h-r0,
+        kind: rectangle,
+        x: 265,
+        y: 235,
+        width: 820,
+        height: 66,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: h-r0-t,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 251,
+        width: 820,
+        height: 36,
+        text: "Height 0 (Leaves): n/2 nodes * 0 steps = 0",
+        fontSize: 28,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: h-r1,
+        kind: rectangle,
+        x: 265,
+        y: 320,
+        width: 820,
+        height: 66,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: h-r1-t,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 336,
+        width: 820,
+        height: 36,
+        text: "Height 1: n/4 nodes * 1 step = n/4",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: h-r2,
+        kind: rectangle,
+        x: 265,
+        y: 405,
+        width: 820,
+        height: 66,
+        rounded: true,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: h-r2-t,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 421,
+        width: 820,
+        height: 36,
+        text: "Height 2: n/8 nodes * 2 steps = 2n/8",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: h-sum,
+        kind: rectangle,
+        x: 265,
+        y: 498,
+        width: 820,
+        height: 110,
+        rounded: true,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: h-sum-t,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 534,
+        width: 820,
+        height: 38,
+        text: "Total <= (n/2) * (1/2 + 2/4 + 3/8 + ...) = n!",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: h-chk,
+        kind: freedraw,
+        stroke: check,
+        x: 1020,
+        y: 530,
+        width: 44,
+        height: 44,
+        strokeColor: "#2f9e44",
+      }
+
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 9607
+
+runtime:
+  kind: webcontainer
+  adapterVersion: 1
+  defaultMode: live
+  initCommand: pnpm install
+  runCommand: pnpm dev
+  expectedPort: 5173
+  environment: {}
+
+scenes:
+  - id: binary-heap-and-array-math
+    chapter: Binary Heap — Pointer မလိုဘဲ Flat Array နဲ့ Complete Binary Tree တည်ဆောက်ခြင်း
+    narration: >-
+      [[mark:s1-start]] မင်္ဂလာပါ ခင်ဗျာ။ Algorithm Analysis and Design သင်ခန်းစာ ၇ ကနေ
+      ကြိုဆိုပါတယ်။ ဒီနေ့မှာတော့ CLRS အခန်း ၆၊ Donald Knuth ရဲ့ The Art of Computer Programming
+      အတွဲ ၃ အခန်း ၅ ဒသမ ၂ ဒသမ ၃၊ Sedgewick and Wayne အခန်း ၂ ဒသမ ၄ နဲ့ Steven Skiena
+      အခန်း ၄ ဒသမ ၃ တို့အပေါ် အခြေခံပြီး Binary Heaps နဲ့ Priority Queue ဒီဇိုင်းကို
+      အခြေခံသင်္ချာကနေ သက်သေပြ လေ့လာကြမယ်။
+      [[mark:s1-tree]] Binary Heap ဆိုတာ Complete Binary Tree တစ်ပင်ကို pointer တွေ object တွေ
+      တစ်ခုမှ မသုံးဘဲ ရိုးရိုး Flat Array တစ်ခုတည်းထဲမှာ တိုက်ရိုက် သိမ်းဆည်းထားတဲ့
+      data structure ပါ။ [[mark:s1-idx]] 0-indexed array မှာ index i ရဲ့ ဘယ်သားဟာ 2i plus 1၊
+      ညာသားဟာ 2i plus 2၊ ပြီးတော့ မိဘ parent ဟာ floor of i minus 1 over 2 ဖြစ်ပါတယ်။
+      [[mark:s1-inv]] Max-Heap Invariant ကတော့ မိဘတိုင်းဟာ သားသမီး ၂ ယောက်ထက် ကြီး သို့မဟုတ်
+      ညီရမယ်ဆိုတာပါပဲ။ ဒါကြောင့် အကြီးဆုံး element ဟာ Root index ၀ မှာ O of 1 နဲ့ အမြဲ
+      အသင့် ရှိနေပြီး၊ insert နဲ့ extractMax နှစ်ခုလုံးက အမြင့် log base 2 of n ပဲ ကြာပါတယ်။
+    sources:
+      - {
+          title: "CLRS 4th ed. — Ch. 6.1–6.2 (Heaps & Maintaining the Heap Property)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+      - {
+          title: "Robert Sedgewick & Kevin Wayne — Algorithms, 4th ed., Ch. 2.4 (Priority Queues)",
+          url: "https://algs4.cs.princeton.edu/24pq/",
+        }
+    actions:
+      - {
+          id: show-s1,
+          type: slide.show,
+          at: { mark: s1-start, offsetMs: -400 },
+          slideId: s1-complete-tree-array,
+        }
+      - id: start-runtime
+        type: runtime.start
+        at: { mark: s1-tree }
+        timeoutMs: 45000
+        retry: { maxAttempts: 2, delayMs: 500 }
+      - { id: pt-s1-tree, type: slide.point, at: { mark: s1-tree }, target: { x: 0.27, y: 0.56 } }
+      - { id: pt-s1-idx, type: slide.point, at: { mark: s1-idx }, target: { x: 0.72, y: 0.44 } }
+      - { id: pt-s1-inv, type: slide.point, at: { mark: s1-inv }, target: { x: 0.72, y: 0.68 } }
+
+  - id: floyd-linear-build-proof
+    chapter: သင်္ချာအခြေခံ — Σ(h/2^h) = 2 နဲ့ Robert Floyd ရဲ့ O(n) Build-Heap သက်သေပြချက်
+    narration: >-
+      [[mark:s2-open]] အခု အင်တာဗျူးတွေမှာ လူ ၉၅ ရာခိုင်နှုန်း မှားဖြေတတ်တဲ့ မေးခွန်းတစ်ခု
+      မေးမယ်။ မစီရသေးတဲ့ array တစ်ခုကို Max-Heap ပြောင်းရင် O of n log n ကြာသလား၊ O of n ကြာသလား။
+      CLRS အခန်း ၆ ဒသမ ၃ နဲ့ Knuth အတွဲ ၃ အခန်း ၅ ဒသမ ၂ ဒသမ ၃ မှာ ၁၉၆၄ ခုနှစ် Robert Floyd ရဲ့
+      Bottom-Up BUILD-MAX-HEAP ဟာ တိတိကျကျ Linear Time Theta of n ပဲ ကြာကြောင်း သက်သေပြထားပါတယ်။
+      [[mark:s2-series]] အဲဒါကို သက်သေပြဖို့ Differentiated Geometric Series 1 over 2 plus 2 over 4
+      plus 3 over 8 plus 4 over 16 ကို Calculus မသုံးဘဲ သုညကနေ တွက်ပြမယ်။ အဲဒီပေါင်းလဒ်ကို S လို့
+      ခေါ်ပြီး၊ အောက်မှာ တစ်ဝက်ဖြစ်တဲ့ half S ကို တစ်ကွက်ညာရွှေ့ ရေးချလိုက်ပါ။ နှစ်ကြောင်း
+      နှုတ်ချလိုက်တော့ half S ဟာ 1 over 2 plus 1 over 4 plus 1 over 8 — ရိုးရိုး Geometric Series
+      ၁ နဲ့ ညီသွားလို့ S ဟာ ၂ တိတိ ဖြစ်ကြောင်း Q.E.D. ရသွားပါပြီ။
+      [[mark:s2-floyd]] ဘာလို့ ဒီပေါင်းလဒ် ပေါ်လာတာလဲ။ Binary Tree တစ်ပင်မှာ Node တစ်ဝက်တိတိဟာ
+      အောက်ဆုံး အရွက် Leaves တွေ ဖြစ်လို့ siftDown လုံးဝ လုပ်စရာ မလိုပါဘူး။ Node လေးပုံတစ်ပုံက
+      အများဆုံး ၁ ဆင့်၊ ရှစ်ပုံတစ်ပုံက ၂ ဆင့်ပဲ ဆင်းရပြီး၊ Root တစ်လုံးတည်းသာ log base 2 of n
+      ဆင်းရတာပါ။ [[mark:s2-td]] ပြောင်းပြန်အနေနဲ့ Top-Down insert ကို n ခါ ခေါ်ရင်တော့
+      အောက်ဆုံး Leaves တစ်ဝက်လုံး အပေါ်ဆုံးအထိ တက်ရနိုင်လို့ Theta of n log n ဖြစ်သွားပါတယ်။
+      [[mark:wb1-open]] ဒီအလွှာလိုက် အလုပ်ခွဲဝေမှုကို Whiteboard ပေါ်မှာ အသေအချာ ဆွဲပြမယ်။
+      [[mark:wb1-r0]] အမြင့် ၀ — Leaves n over 2 လုံးအတွက် အလုပ် သုညပါ။ [[mark:wb1-r1]] အမြင့် ၁ —
+      n over 4 လုံးက ၁ ဆင့်စီမို့ n over 4 ပါ။ [[mark:wb1-r2]] အမြင့် ၂ — n over 8 လုံးက
+      ၂ ဆင့်စီမို့ 2n over 8 ပါ။ [[mark:wb1-sum]] အားလုံးပေါင်းလိုက်တော့ half n times 2 —
+      စုစုပေါင်း n ထက် မကျော်တဲ့ Linear Theta of n ဖြစ်သွားပါတယ်။
+      [[mark:open-lab]] ကဲ၊ ညာဘက် Live Interactive Lab မှာ ၇ လုံးပါ Synchronized Tree နဲ့ Flat Array
+      ကို Bottom-Up တစ်ဆင့်ချင်း siftDown ဆင်းကြည့်ပြီး၊ n ၁၂၇ ပေါ်မှာ Top-Down ၆၄၂ swaps နဲ့
+      Floyd ၁၂၀ swaps ကို ကိုယ်တိုင် ကုဒ်ရေး တိုက်ရိုက် ယှဉ်ပြိုင်ကြည့်ကြရအောင်ပါ။
+    sources:
+      - {
+          title: "CLRS 4th ed. — Ch. 6.3 (Building a Heap — Linear Time Proof)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+      - {
+          title: "Donald E. Knuth — TAOCP Vol. 3, §5.2.3 (Floyd's Build-Heap Exact Swap Formula)",
+          url: "https://www-cs-faculty.stanford.edu/~knuth/taocp.html",
+        }
+    actions:
+      - { id: show-s2, type: slide.show, at: { mark: s2-open }, slideId: s2-floyd-series-proof }
+      - { id: pt-s2-ser, type: slide.point, at: { mark: s2-series }, target: { x: 0.27, y: 0.50 } }
+      - { id: pt-s2-fl, type: slide.point, at: { mark: s2-floyd }, target: { x: 0.72, y: 0.44 } }
+      - { id: pt-s2-td, type: slide.point, at: { mark: s2-td }, target: { x: 0.72, y: 0.74 } }
+      - { id: close-s2, type: slide.close, at: { mark: wb1-open } }
+      - {
+          id: wb1-open,
+          type: whiteboard.apply,
+          at: { mark: wb1-open },
+          open: true,
+          upsertIds: [h-title],
+          drawMs: 700,
+        }
+      - {
+          id: wb1-r0,
+          type: whiteboard.apply,
+          at: { mark: wb1-r0 },
+          upsertIds: [h-r0, h-r0-t],
+          drawMs: 800,
+        }
+      - {
+          id: wb1-r1,
+          type: whiteboard.apply,
+          at: { mark: wb1-r1 },
+          upsertIds: [h-r1, h-r1-t],
+          drawMs: 800,
+        }
+      - {
+          id: wb1-r2,
+          type: whiteboard.apply,
+          at: { mark: wb1-r2 },
+          upsertIds: [h-r2, h-r2-t],
+          drawMs: 800,
+        }
+      - {
+          id: wb1-sum,
+          type: whiteboard.apply,
+          at: { mark: wb1-sum },
+          upsertIds: [h-sum, h-sum-t, h-chk],
+          drawMs: 1100,
+        }
+      - { id: wb1-close, type: whiteboard.apply, at: { mark: open-lab }, open: false }
+      - id: wait-ready
+        type: runtime.waitForReady
+        at: { mark: open-lab }
+        timeoutMs: 30000
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: open-preview
+        type: preview.open
+        at: { afterAction: wait-ready }
+        timeoutMs: 10000
+        mode: docked
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: expect-lab-title
+        type: expect.preview
+        at: { afterAction: open-preview }
+        timeoutMs: 5000
+        target: { by: testId, value: lab-title }
+        textContains: "Binary Heap"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: collapse-dock
+        type: runtime.collapseDock
+        at: { afterAction: expect-lab-title }
+
+  - id: live-heap-tree-and-floyd-code
+    chapter: လက်တွေ့ Lab — Synchronized Tree + Array Trace နဲ့ Floyd O(n) ကုဒ် ဖြည့်ရေးမယ်
+    narration: >-
+      [[mark:l1-open]] ညာဘက် Live Lab အပေါ်အကွက်မှာ ၁ ကနေ ၇ အထိ Tree နဲ့ Array ကို ကြည့်ပါ။
+      အောက်ဆုံး Leaves index ၃ ကနေ ၆ အထိကို လုံးဝ မထိဘဲ နောက်ဆုံး internal node i ၂ —
+      အဝါရောင် ၃ ကနေ စပါတယ်။ [[mark:l1-s1]] Step SiftDown ပထမတစ်ချက် နှိပ်လိုက်မယ်။ ၃ နဲ့ ၇
+      လဲသွားပြီး ညာဘက် subtree က Max-Heap ဖြစ်သွားပါပြီ။
+      [[mark:l1-s2]] ဒုတိယအချက် နှိပ်လိုက်မယ် — index ၁ က ၂ နဲ့ ၅ လဲသွားပြီး ဘယ်ဘက် subtree
+      လည်း Max-Heap ဖြစ်သွားပါပြီ။ [[mark:l1-s3]] တတိယအချက် — Root index ၀ က ၁ ကို siftDown
+      ချလိုက်တာနဲ့ ၇ က Root ရောက်ပြီး Tree တစ်ပင်လုံး အစိမ်းရောင် MAX-HEAP PASS ဖြစ်သွားပါပြီ။
+      [[mark:l1-run1]] အခု အောက်အကွက်မှာ n ၁၂၇ ပေါ် Run Build Race နှိပ်ကြည့်မယ်။ Top-Down
+      repeated insert ဟာ swaps ၆၄၂ ကြိမ် လုပ်ရပါတယ်။
+      [[mark:l1-sel]] အခု ဘယ်ဘက် algorithm.js ထဲက floydBuildMaxHeap ဖန်ရှင်ကို ကြည့်ပါ။
+      [[mark:l1-type]] CLRS အခန်း ၆ ဒသမ ၃ အတိုင်း floor of n over 2 minus 1 ကနေ ၀ အထိ
+      ပြောင်းပြန် loop ပတ်ပြီး siftDown ခေါ်လိုက်တဲ့ ၅ ကြောင်းတည်း Floyd algorithm ကို
+      အခုပဲ တိုက်ရိုက် ထည့်ရေးလိုက်မယ်။
+      [[mark:l1-run2]] အခု Run Build Race ကို ပြန်နှိပ်ကြည့်မယ်။ [[mark:l1-res]] ကြည့်လိုက်ပါ။
+      Floyd Bottom-Up ဟာ Valid Max-Heap ကို swaps ၁၂၀ ကြိမ်တည်းနဲ့ — Top-Down ရဲ့ ၆၄၂ ကြိမ်ထက်
+      ၅ ဆကျော် သက်သာပြီး n ၁၂၇ ထက်တောင် နည်းတဲ့ Linear Time နဲ့ တည်ဆောက်ပေးလိုက်ပါပြီ။
+      Knuth ရဲ့ ဖော်မြူလာ ၁၂၇ အနုတ် popcount ၇ — ၁၂၀ နဲ့ တစ်ချက်မလွဲ ထပ်တူကျနေပါတယ်။
+    sources:
+      - {
+          title: "CLRS 4th ed. — Ch. 6.3 (BUILD-MAX-HEAP Pseudocode) & Knuth TAOCP Vol. 3 §5.2.3",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: open-algo, type: workspace.openFile, at: { mark: l1-open }, path: algorithm.js }
+      - {
+          id: pt-tree,
+          type: preview.point,
+          at: { mark: l1-open },
+          target: { by: testId, value: tree-panel },
+        }
+      - id: click-h1
+        type: preview.click
+        at: { mark: l1-s1 }
+        timeoutMs: 5000
+        target: { by: testId, value: heap-step-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-h1
+        type: expect.preview
+        at: { afterAction: click-h1 }
+        timeoutMs: 5000
+        target: { by: testId, value: heap-status }
+        textContains: "i=1"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-h2
+        type: preview.click
+        at: { mark: l1-s2 }
+        timeoutMs: 5000
+        target: { by: testId, value: heap-step-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-h2
+        type: expect.preview
+        at: { afterAction: click-h2 }
+        timeoutMs: 5000
+        target: { by: testId, value: heap-status }
+        textContains: "i=0"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-h3
+        type: preview.click
+        at: { mark: l1-s3 }
+        timeoutMs: 5000
+        target: { by: testId, value: heap-step-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-h3
+        type: expect.preview
+        at: { afterAction: click-h3 }
+        timeoutMs: 5000
+        target: { by: testId, value: heap-inv }
+        textContains: "MAX-HEAP PASS"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-race1
+        type: preview.click
+        at: { mark: l1-run1 }
+        timeoutMs: 5000
+        target: { by: testId, value: run-heap-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-td-642
+        type: expect.preview
+        at: { afterAction: click-race1 }
+        timeoutMs: 5000
+        target: { by: testId, value: td-swaps }
+        textContains: "642 swaps"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: sel-floyd
+        type: editor.select
+        at: { mark: l1-sel }
+        target:
+          file: algorithm.js
+          text: "export function floydBuildMaxHeap(input) {"
+          occurrence: 1
+      - id: type-floyd
+        type: editor.type
+        at: { mark: l1-type }
+        cadence: block
+        target:
+          file: algorithm.js
+          after: "export function floydBuildMaxHeap(input) {\n"
+          occurrence: 1
+        text: "  const heap = [...input];\n  let swaps = 0;\n  for (let i = Math.floor(heap.length / 2) - 1; i >= 0; i -= 1) {\n    swaps += siftDown(heap, i, heap.length);\n  }\n  return { heap, swaps };\n"
+      - id: expect-reload
+        type: expect.preview
+        at: { afterAction: type-floyd }
+        timeoutMs: 8000
+        target: { by: testId, value: lab-title }
+        textContains: "Binary Heap"
+        retry: { maxAttempts: 3, delayMs: 500 }
+      - id: click-race2
+        type: preview.click
+        at: { mark: l1-run2 }
+        timeoutMs: 5000
+        target: { by: testId, value: run-heap-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-floyd-120
+        type: expect.preview
+        at: { afterAction: click-race2 }
+        timeoutMs: 5000
+        target: { by: testId, value: floyd-swaps }
+        textContains: "120 swaps"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - {
+          id: pt-res,
+          type: preview.point,
+          at: { mark: l1-res },
+          target: { by: testId, value: bench-panel },
+        }
+
+  - id: senior-heaps-and-pq
+    chapter: Senior Engineer အမြင် — HeapSort Cache Trade-off၊ Top-K နဲ့ d-ary Heaps
+    narration: >-
+      [[mark:s3-open]] Senior Engineer တစ်ယောက်အနေနဲ့ Heaps ကို production မှာ ဘယ်လို
+      သုံးသလဲ ၃ ချက် ကြည့်ကြမယ်။
+      [[mark:s3-hs]] ပထမ — HeapSort ဟာ Worst-case O of n log n နဲ့ In-Place O of 1 memory
+      အာမခံပေးပေမဲ့ index တွေ ခုန်ဖတ်ရလို့ L1 Cache miss များကာ QuickSort ထက် ၂ ဆလောက်
+      နှေးတတ်ပါတယ်။ ဒါကြောင့် C++ Introsort မှာ Fallback အဖြစ်သာ သုံးကြပါတယ်။
+      [[mark:s3-pq]] ဒုတိယ — Binary Heap ရဲ့ တကယ့် စူပါပါဝါက Priority Queue ပါ။ Node နဲ့ Go
+      ရဲ့ Event Loop timer queues၊ OS scheduler၊ Dijkstra graph algorithm နဲ့ Steven Skiena
+      အခန်း ၄ ဒသမ ၃ ထဲက Streaming Top-K — ၁ ဘီလီယံထဲက Top-100 ကို size 100 Min-Heap နဲ့
+      O of k memory တည်းနဲ့ ရှာတဲ့နေရာတွေမှာ မရှိမဖြစ် သုံးကြပါတယ်။
+      [[mark:s3-dary]] တတိယ — CLRS Problem 6-2 ရဲ့ d-ary Heap ပါ။ သားသမီး ၂ ယောက်အစား
+      ၄ ယောက် သို့မဟုတ် ၈ ယောက် ထားလိုက်ရင် သားသမီးအားလုံး CPU 64-byte Cache line တစ်ခုတည်းထဲ
+      ဝင်သွားပြီး Tree အမြင့် ၂ ဆ ၃ ဆ ကျုံ့သွားလို့ Real-world Dijkstra engine တွေမှာ 4-ary
+      heap ကို အသုံးများကြပါတယ်။
+    sources:
+      - {
+          title: "CLRS 4th ed. — Ch. 6.4–6.5 (Heapsort & Priority Queues) & Problem 6-2 (d-ary Heaps)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+      - {
+          title: "Steven S. Skiena — The Algorithm Design Manual, 3rd ed., Ch. 4.3 (Heapsort / Priority Queues)",
+          url: "https://www.algorist.com/",
+        }
+    actions:
+      - { id: show-s3, type: slide.show, at: { mark: s3-open }, slideId: s3-heapsort-and-pq }
+      - { id: pt-s3-1, type: slide.point, at: { mark: s3-hs }, target: { x: 0.20, y: 0.56 } }
+      - { id: pt-s3-2, type: slide.point, at: { mark: s3-pq }, target: { x: 0.50, y: 0.56 } }
+      - { id: pt-s3-3, type: slide.point, at: { mark: s3-dary }, target: { x: 0.80, y: 0.56 } }
+
+  - id: recap-and-handover
+    chapter: အနှစ်ချုပ်နဲ့ ကိုယ်တိုင် စမ်းသပ်ရမယ့် လေ့ကျင့်ခန်း
+    narration: >-
+      [[mark:s4-open]] သင်ခန်းစာ ၇ ရဲ့ အနှစ်ချုပ် ၄ ချက်ကို ပြန်စုစည်းကြည့်မယ်။
+      [[mark:s4-12]] ပထမ — Flat Array 2i plus 1 နဲ့ 2i plus 2 ဟာ pointer မလိုဘဲ Complete Binary
+      Tree ကို တည်ဆောက်ပေးပါတယ်။ ဒုတိယ — S minus half S နဲ့ Calculus မပါဘဲ Σ h over 2 power h
+      equals 2 ကို သက်သေပြခဲ့ပါတယ်။
+      [[mark:s4-34]] တတိယ — Robert Floyd ရဲ့ Bottom-Up Build-Heap ဟာ n ၁၂၇ မှာ swaps ၁၂၀ တည်းနဲ့
+      Theta of n ဖြစ်ပါတယ်။ စတုတ္ထ — Priority Queue၊ Streaming Top-K နဲ့ 4-ary Cache-friendly
+      heap တွေဟာ production အတွက် အဓိက လက်နက်တွေပါ။
+      [[mark:s4-try]] အခု ဒီနေရာမှာ Pause လုပ်ပြီး algorithm.js ထိပ်က BENCH_N ကို ၁၂၇ ကနေ
+      ၁,၀၂၃ ပြောင်းပြီး Run Build Race ပြန်နှိပ်ကြည့်ပါ။ Floyd swaps ဟာ Knuth ဖော်မြူလာ
+      ၁,၀၂၃ အနုတ် ၁၀ — ၁,၀၁၃ တိတိ ထွက်လာတာကို ကိုယ်တိုင် မြင်ရပါလိမ့်မယ်။
+      [[mark:s4-next]] နောက်သင်ခန်းစာ ၈ — Module 2 ရဲ့ နောက်ဆုံးသင်ခန်းစာမှာ Hashing Theory၊
+      HashDoS တိုက်ခိုက်မှု၊ Carter-Wegman Universal Hashing နဲ့ FKS Perfect Hashing ကို လေ့လာကြမယ် ခင်ဗျာ။
+    sources:
+      - {
+          title: "CLRS 4e Ch. 6 · Knuth TAOCP Vol. 3 §5.2.3 · Sedgewick & Wayne Ch. 2.4 · Skiena Ch. 4.3",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: show-s4, type: slide.show, at: { mark: s4-open }, slideId: s4-recap }
+      - { id: pt-s4-12, type: slide.point, at: { mark: s4-12 }, target: { x: 0.27, y: 0.44 } }
+      - { id: pt-s4-34, type: slide.point, at: { mark: s4-34 }, target: { x: 0.27, y: 0.72 } }
+      - { id: close-s4, type: slide.close, at: { mark: s4-try } }
+      - id: sel-try
+        type: editor.select
+        at: { mark: s4-try }
+        target:
+          file: algorithm.js
+          text: "export const BENCH_N = 127;"
+          occurrence: 1
+      - id: expect-file-floyd
+        type: expect.file
+        at: { afterAction: sel-try }
+        path: algorithm.js
+        contains: "swaps += siftDown(heap, i, heap.length);"
+
+checks:
+  - { type: timing.p95Ms, max: 300 }

@@ -1,0 +1,1169 @@
+# Algorithm Analysis & Design (Burmese) — Lesson 05:
+# Probability from Scratch (Expectation, Indicators, Harmonic H_n) & Randomized QuickSort O(n log n) Proof
+#
+# Primary Book Sources:
+#   - Cormen, Leiserson, Rivest & Stein (CLRS 4e), Ch. 5 (Probabilistic Analysis & Indicator Random Variables)
+#     & Ch. 7 (Quicksort — Lomuto/Hoare Partition, Randomized Quicksort Analysis, Tail Recursion)
+#   - Rajeev Motwani & Prabhakar Raghavan, Randomized Algorithms, Ch. 1 (Las Vegas vs Monte Carlo & QuickSort)
+#   - Michael Mitzenmacher & Eli Upfal, Probability and Computing, 2nd ed., Ch. 1–2 (Linearity of Expectation)
+#   - Tim Roughgarden, Algorithms Illuminated, Part 1, Ch. 5 (QuickSort & Decomposition Principle)
+#   - Robert Sedgewick & Kevin Wayne, Algorithms, 4th ed., Ch. 2.3 (3-Way Dutch National Flag Quicksort)
+#
+# Validate with:
+#   bun scripts/studio-director.ts src/studio/scripts/algo-05-probability-randomized-quicksort.yaml
+#   bun scripts/studio-compile-check.ts src/studio/scripts/algo-05-probability-randomized-quicksort.yaml
+#   bun scripts/studio-verify-lesson.ts src/studio/scripts/algo-05-probability-randomized-quicksort.yaml
+schemaVersion: 1
+
+lesson:
+  slug: algo-05-probability-randomized-quicksort
+  title: "Algorithm Design 05: Probability အခြေခံနဲ့ Randomized QuickSort O(n log n) သက်သေပြချက်"
+  locale: my-MM
+  workspace:
+    lessonType: javascript
+    name: Algorithm Design 05 — Randomized QuickSort
+    entryFilePath: algorithm.js
+    files:
+      package.json: |
+        {
+          "name": "algo-05-randomized-quicksort",
+          "private": true,
+          "version": "1.0.0",
+          "type": "module",
+          "scripts": {
+            "dev": "vite --host 0.0.0.0 --port 5173 --strictPort"
+          },
+          "devDependencies": {
+            "vite": "5.4.21"
+          }
+        }
+      index.html: |
+        <!doctype html>
+        <html lang="my">
+          <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>Lesson 05: QuickSort Partition & Adversary Lab</title>
+            <link rel="stylesheet" href="/style.css" />
+          </head>
+          <body>
+            <main class="lab">
+              <header class="lab-head">
+                <p class="eyebrow">CLRS Ch. 5 &amp; 7 · Motwani–Raghavan Ch. 1 · Sedgewick Ch. 2.3</p>
+                <h1 data-testid="lab-title">Lomuto Partition &amp; Randomized QuickSort Lab</h1>
+              </header>
+
+              <section class="card" data-testid="part-panel">
+                <div class="card-head">
+                  <h2>1. CLRS Fig. 7.1 Lomuto Partition (pivot = 4)</h2>
+                  <span class="badge pass" data-testid="part-inv">INVARIANT PASS</span>
+                </div>
+                <div class="legend">
+                  <span><i class="dot g"></i>≤ pivot (A[0..i])</span>
+                  <span><i class="dot r"></i>&gt; pivot (A[i+1..j-1])</span>
+                  <span><i class="dot y"></i>Pivot</span>
+                </div>
+                <div class="cells" data-testid="part-cells"></div>
+                <div class="row-between">
+                  <span class="mono-s" data-testid="part-status">i=-1, j=0 · Ready</span>
+                  <div class="btn-row">
+                    <button type="button" class="btn primary" data-testid="part-step-btn">Step j</button>
+                    <button type="button" class="btn accent" data-testid="part-finish-btn">Finish</button>
+                    <button type="button" class="btn ghost" data-testid="part-reset-btn">Reset</button>
+                  </div>
+                </div>
+              </section>
+
+              <section class="card" data-testid="race-panel">
+                <div class="card-head">
+                  <h2>2. Sorted-Input Adversary Race (n = 64: [1..64])</h2>
+                  <button type="button" class="btn primary" data-testid="run-qs-btn">Run Race</button>
+                </div>
+                <div class="two-col">
+                  <div class="metric-box">
+                    <small>Deterministic Last-Pivot (O(n²))</small>
+                    <strong class="red-t" data-testid="qs-det-comps">—</strong>
+                    <span class="sub-m" data-testid="qs-det-depth">Depth: —</span>
+                  </div>
+                  <div class="metric-box">
+                    <small>Randomized Pivot (E ≤ 2n ln n)</small>
+                    <strong class="green-t" data-testid="qs-rand-comps">—</strong>
+                    <span class="sub-m" data-testid="qs-rand-depth">Depth: —</span>
+                  </div>
+                </div>
+                <p class="sub" data-testid="qs-note">Press Run Race to see how sorted input attacks deterministic QuickSort.</p>
+              </section>
+            </main>
+            <script type="module" src="/main.js"></script>
+          </body>
+        </html>
+      style.css: |
+        * { box-sizing: border-box; }
+        body {
+          margin: 0;
+          background: #0b1120;
+          color: #e2e8f0;
+          font-family: "Noto Sans Myanmar", system-ui, -apple-system, sans-serif;
+          line-height: 1.4;
+        }
+        .lab {
+          max-width: 520px;
+          margin: 0 auto;
+          padding: 12px 14px 16px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+        .eyebrow {
+          margin: 0 0 2px;
+          font-size: 10.5px;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+          color: #38bdf8;
+          font-weight: 700;
+        }
+        h1 { margin: 0; font-size: 16.5px; color: #f8fafc; }
+        .card {
+          background: #131c31;
+          border: 1px solid #1e293b;
+          border-radius: 12px;
+          padding: 10px 12px;
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+        }
+        .card-head {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 8px;
+        }
+        .card-head h2 { margin: 0; font-size: 13px; color: #f8fafc; }
+        .badge {
+          font-size: 10px;
+          font-weight: 800;
+          padding: 2px 8px;
+          border-radius: 999px;
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+        .badge.pass { background: #14532d; color: #86efac; }
+        .legend { display: flex; gap: 10px; font-size: 11px; color: #94a3b8; flex-wrap: wrap; }
+        .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 4px; }
+        .dot.g { background: #22c55e; }
+        .dot.r { background: #ef4444; }
+        .dot.y { background: #fbbf24; }
+        .cells {
+          display: grid;
+          grid-template-columns: repeat(8, 1fr);
+          gap: 5px;
+        }
+        .cell {
+          border-radius: 8px;
+          padding: 10px 2px;
+          text-align: center;
+          font-family: ui-monospace, monospace;
+          font-size: 14px;
+          font-weight: 800;
+          border: 1.5px solid #334155;
+          background: #1e293b;
+          color: #cbd5e1;
+          transition: all 0.2s ease;
+        }
+        .cell.le { background: #14532d; border-color: #4ade80; color: #dcfce7; }
+        .cell.gt { background: #450a0a; border-color: #f87171; color: #fee2e2; }
+        .cell.piv { background: #f59e0b; border-color: #fde047; color: #090f1d; transform: translateY(-3px); }
+        .cell.cur { box-shadow: 0 0 0 2px #38bdf8; }
+        .row-between {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 6px;
+        }
+        .mono-s { font-family: ui-monospace, monospace; font-size: 11px; color: #94a3b8; }
+        .btn-row { display: flex; gap: 5px; }
+        .btn {
+          border: 1px solid #334155;
+          border-radius: 7px;
+          padding: 5px 9px;
+          font-size: 11px;
+          font-weight: 600;
+          cursor: pointer;
+          color: #e2e8f0;
+          background: #0f172a;
+        }
+        .btn.primary { background: #1d4ed8; border-color: #3b82f6; color: #fff; }
+        .btn.accent { background: #0f766e; border-color: #14b8a6; color: #fff; }
+        .btn.ghost { background: #1e293b; }
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .metric-box {
+          background: #0f172a;
+          border: 1px solid #1e293b;
+          border-radius: 8px;
+          padding: 8px 10px;
+          display: flex;
+          flex-direction: column;
+          gap: 3px;
+        }
+        .metric-box small { font-size: 10px; color: #94a3b8; }
+        .metric-box strong { font-size: 16px; font-family: ui-monospace, monospace; }
+        .sub-m { font-size: 11px; color: #94a3b8; font-family: ui-monospace, monospace; }
+        .red-t { color: #f87171; }
+        .green-t { color: #4ade80; }
+        .sub { margin: 0; font-size: 11px; color: #94a3b8; }
+      algorithm.js: |
+        // CLRS 4th ed., Ch. 7.1–7.3 — Lomuto Partition & Randomized QuickSort
+        // CLRS Fig. 7.1 classic trace array: [2, 8, 7, 1, 3, 5, 6, 4]
+
+        export const CLRS_PART_ARRAY = [2, 8, 7, 1, 3, 5, 6, 4];
+
+        // One step of CLRS Lomuto Partition loop invariant:
+        // A[0..i] <= pivot, A[i+1..j-1] > pivot, A[r] = pivot
+        export function lomutoStep(state) {
+          if (state.done) return state;
+          const arr = [...state.arr];
+          const r = arr.length - 1;
+          const pivot = arr[r];
+          let { i, j } = state;
+
+          if (j < r) {
+            if (arr[j] <= pivot) {
+              i += 1;
+              [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return { arr, i, j: j + 1, pivotIdx: r, done: false };
+          }
+          [arr[i + 1], arr[r]] = [arr[r], arr[i + 1]];
+          return { arr, i: i + 1, j: r, pivotIdx: i + 1, done: true };
+        }
+
+        // Deterministic Last-Pivot QuickSort — vulnerable to O(n^2) on sorted input!
+        export function quickSortLastPivot(input) {
+          const a = [...input];
+          let comps = 0;
+          let maxDepth = 0;
+          function sort(lo, hi, depth) {
+            if (lo >= hi) return;
+            if (depth > maxDepth) maxDepth = depth;
+            const pivot = a[hi];
+            let i = lo - 1;
+            for (let j = lo; j < hi; j += 1) {
+              comps += 1;
+              if (a[j] <= pivot) {
+                i += 1;
+                [a[i], a[j]] = [a[j], a[i]];
+              }
+            }
+            [a[i + 1], a[hi]] = [a[hi], a[i + 1]];
+            const q = i + 1;
+            sort(lo, q - 1, depth + 1);
+            sort(q + 1, hi, depth + 1);
+          }
+          sort(0, a.length - 1, 1);
+          return { sorted: a, comps, maxDepth };
+        }
+
+        // Deterministic seeded LCG so learners & tests reproduce the exact random pivot trace
+        export function makeRng(seed = 42) {
+          let s = seed >>> 0;
+          return () => {
+            s = (s * 1664525 + 1013904223) >>> 0;
+            return s / 4294967296;
+          };
+        }
+
+        // CLRS Ch. 7.3 — RANDOMIZED-QUICKSORT: uniform random pivot defeats any adversary!
+        export function quickSortRandomized(input) {
+          return { sorted: null, comps: 0, maxDepth: 0 };
+        }
+      main.js: |
+        import {
+          CLRS_PART_ARRAY,
+          lomutoStep,
+          quickSortLastPivot,
+          quickSortRandomized,
+        } from "./algorithm.js";
+
+        const cellsEl = document.querySelector('[data-testid="part-cells"]');
+        const statusEl = document.querySelector('[data-testid="part-status"]');
+        const invEl = document.querySelector('[data-testid="part-inv"]');
+        const detCompsEl = document.querySelector('[data-testid="qs-det-comps"]');
+        const detDepthEl = document.querySelector('[data-testid="qs-det-depth"]');
+        const randCompsEl = document.querySelector('[data-testid="qs-rand-comps"]');
+        const randDepthEl = document.querySelector('[data-testid="qs-rand-depth"]');
+        const noteEl = document.querySelector('[data-testid="qs-note"]');
+
+        function initPart() {
+          return {
+            arr: [...CLRS_PART_ARRAY],
+            i: -1,
+            j: 0,
+            pivotIdx: CLRS_PART_ARRAY.length - 1,
+            done: false,
+          };
+        }
+
+        let pState = initPart();
+
+        function renderPart() {
+          cellsEl.innerHTML = "";
+          const pivotVal = pState.arr[pState.pivotIdx];
+          let invOk = true;
+          pState.arr.forEach((val, idx) => {
+            const div = document.createElement("div");
+            let cls = "cell";
+            if (idx === pState.pivotIdx) {
+              cls += " piv";
+            } else if (pState.done) {
+              cls += idx < pState.pivotIdx ? " le" : " gt";
+              if (idx < pState.pivotIdx && val > pivotVal) invOk = false;
+              if (idx > pState.pivotIdx && val <= pivotVal) invOk = false;
+            } else if (idx <= pState.i) {
+              cls += " le";
+              if (val > pivotVal) invOk = false;
+            } else if (idx < pState.j) {
+              cls += " gt";
+              if (val <= pivotVal) invOk = false;
+            }
+            if (!pState.done && idx === pState.j) cls += " cur";
+            div.className = cls;
+            div.textContent = String(val);
+            cellsEl.append(div);
+          });
+          invEl.textContent = invOk ? "INVARIANT PASS" : "INVARIANT FAIL";
+          if (pState.done) {
+            statusEl.textContent = `DONE: pivot 4 locked at index ${pState.pivotIdx}`;
+          } else {
+            statusEl.textContent = `i=${pState.i}, j=${pState.j} · scanning A[${pState.j}]=${pState.arr[pState.j]}`;
+          }
+        }
+
+        document.querySelector('[data-testid="part-step-btn"]').addEventListener("click", () => {
+          pState = lomutoStep(pState);
+          renderPart();
+        });
+        document.querySelector('[data-testid="part-finish-btn"]').addEventListener("click", () => {
+          while (!pState.done) pState = lomutoStep(pState);
+          renderPart();
+        });
+        document.querySelector('[data-testid="part-reset-btn"]').addEventListener("click", () => {
+          pState = initPart();
+          renderPart();
+        });
+
+        document.querySelector('[data-testid="run-qs-btn"]').addEventListener("click", () => {
+          const sorted64 = Array.from({ length: 64 }, (_, i) => i + 1);
+          const det = quickSortLastPivot(sorted64);
+          const rnd = quickSortRandomized(sorted64);
+
+          detCompsEl.textContent = `${det.comps.toLocaleString("en-US")} comps`;
+          detDepthEl.textContent = `Depth: ${det.maxDepth} (O(n) stack!)`;
+
+          if (rnd.sorted === null) {
+            randCompsEl.textContent = "PENDING";
+            randDepthEl.textContent = "Depth: —";
+            noteEl.textContent = `Last-pivot hit worst-case ${det.comps.toLocaleString("en-US")} comps! Implement Randomized Pivot!`;
+          } else {
+            randCompsEl.textContent = `${rnd.comps} comps`;
+            randDepthEl.textContent = `Depth: ${rnd.maxDepth} (O(log n))`;
+            noteEl.textContent = `Randomized Pivot crushed sorted adversary: ${rnd.comps} comps vs ${det.comps.toLocaleString("en-US")}!`;
+          }
+        });
+
+        renderPart();
+      study-notes.md: |
+        # Lesson 05: Probability အခြေခံနဲ့ Randomized QuickSort O(n log n) သက်သေပြချက်
+
+        ## ကိုးကားစာအုပ်များ (Canonical Books)
+        1. **CLRS (4th ed.)** — *Introduction to Algorithms*, Ch. 5 (Probabilistic Analysis & Indicator Random Variables) & Ch. 7 (Quicksort)
+        2. **Rajeev Motwani & Prabhakar Raghavan** — *Randomized Algorithms*, Ch. 1 (Las Vegas vs Monte Carlo & QuickSort)
+        3. **Michael Mitzenmacher & Eli Upfal** — *Probability and Computing*, 2nd ed., Ch. 1–2 (Linearity of Expectation)
+        4. **Tim Roughgarden** — *Algorithms Illuminated*, Part 1, Ch. 5 (QuickSort & Decomposition Principle)
+        5. **Robert Sedgewick & Kevin Wayne** — *Algorithms*, 4th ed., Ch. 2.3 (3-Way Dutch National Flag Partition)
+
+        ## ၁။ Probability အခြေခံ သုညမှ (From Scratch)
+        - **Expectation:** `E[X] = Σ x · Pr[X = x]`
+        - **Linearity of Expectation:** `E[X₁ + X₂ + … + X_m] = E[X₁] + E[X₂] + … + E[X_m]` (**Dependent ဖြစ်နေလည်း အမြဲ မှန်!**)
+        - **Indicator Random Variable:** `I_A = 1` (A ဖြစ်လျှင်) သို့မဟုတ် `0` (မဖြစ်လျှင်) ⇒ `E[I_A] = Pr[A]`
+        - **Harmonic Number:** `H_n = 1 + 1/2 + 1/3 + … + 1/n ≤ ln(n) + 1`
+
+        ## ၂။ Randomized QuickSort E[X] ≤ 2n ln n သက်သေပြချက် (CLRS Ch. 7.4.2)
+        - စီပြီးသား တန်ဖိုး `z₁ < z₂ < … < z_n` တွင် `z_i` နှင့် `z_j` ကို နှိုင်းယှဉ်မိဖို့ `Z_ij = {z_i, …, z_j}` အစုထဲက ပထမဆုံး ရွေးမိတဲ့ pivot သည် `z_i` သို့မဟုတ် `z_j` ဖြစ်ရမည်။
+        - `Pr[X_ij = 1] = 2 / (j - i + 1)`
+        - `E[X] = Σ_{i=1}^{n-1} Σ_{j=i+1}^{n} 2 / (j - i + 1) ≤ 2n · H_n = O(n log n)` Q.E.D.
+
+        ## ၃။ ကိုယ်တိုင် စမ်းသပ်ရန် (Pause & Try)
+        - `algorithm.js` ထဲက `makeRng(42)` ရဲ့ seed ကို `7` ဒါမှမဟုတ် `123` ပြောင်းကြည့်ပါ — ဘယ် seed ပြောင်းပြောင်း Randomized QuickSort ဟာ `300–450` comps ဝန်းကျင်ပဲ ကြာပြီး `2,016` ကို အမြဲ အနိုင်ရနေတာ စစ်ဆေးပါ။
+
+  slides:
+    - id: s1-las-vegas-vs-adversary
+      contentType: html
+      name: "Adversary ကို Randomization ဖြင့် အနိုင်ယူခြင်း (Motwani–Raghavan Ch. 1)"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 26px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
+            .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="90" y="78" class="tag" fill="#38bdf8">MODULE 2 · LESSON 05 · CLRS CH. 5 &amp; 7 · MOTWANI &amp; RAGHAVAN CH. 1</text>
+          <text x="90" y="138" class="title">Deterministic QuickSort ကို Sorted Array က ဘာလို့ O(n²) ဖြစ်အောင် ဖြိုခွဲနိုင်တာလဲ</text>
+
+          <rect x="90" y="195" width="690" height="580" rx="24" fill="#241218" stroke="#f87171" stroke-width="2.5"/>
+          <text x="130" y="248" class="tag" fill="#f87171">DETERMINISTIC QUICKSORT (LAST ELEMENT PIVOT)</text>
+          <text x="130" y="302" class="h2" fill="#fca5a5">Sorted Input [1, 2, 3, …, n] ဝင်လာရင်…</text>
+          <text x="130" y="354" class="body">• Pivot = n → ဘယ်ဘက် (n−1) လုံး၊ ညာဘက် 0 လုံး (လုံးဝ မညီ!)</text>
+          <text x="130" y="396" class="body">• Recurrence: T(n) = T(n−1) + Θ(n)</text>
+          <text x="130" y="438" class="body" fill="#fca5a5">• Gauss ပေါင်းလဒ်အရ (n−1)+(n−2)+…+1 = Θ(n²)!</text>
+          <rect x="130" y="485" width="610" height="245" rx="16" fill="#171015" stroke="#ef4444" stroke-width="2"/>
+          <text x="160" y="534" class="h2" fill="#fde047">Average-Case vs Randomized ကွာခြားချက်:</text>
+          <text x="160" y="582" class="body">• Average-case ဟာ “Input က Random ဖြစ်မယ်” လို့ မျှော်လင့်</text>
+          <text x="160" y="622" class="body">• Production မှာ Input တွေက စီပြီးသား ဒါမှမဟုတ် တိုက်ခိုက်သူ</text>
+          <text x="160" y="660" class="body">  တမင်ဖန်တီးထားတဲ့ Adversarial input ဖြစ်နေတတ်!</text>
+          <text x="160" y="704" class="body" fill="#fca5a5">→ Worst-case O(n²) + Stack Overflow ပါ ဖြစ်နိုင်!</text>
+
+          <rect x="820" y="195" width="690" height="580" rx="24" fill="#0d2620" stroke="#4ade80" stroke-width="3"/>
+          <text x="860" y="248" class="tag" fill="#4ade80">RANDOMIZED ALGORITHMS (MOTWANI &amp; RAGHAVAN CH. 1)</text>
+          <text x="860" y="302" class="h2" fill="#86efac">Algorithm ကိုယ်တိုင်က အကြွေစေ့ပစ် (Coin Flip)!</text>
+          <text x="860" y="354" class="body">Input ဘယ်လိုပဲ စီထားထား — Pivot ကို ကျပန်း ရွေးလိုက်တာနဲ့</text>
+          <text x="860" y="396" class="body">Adversary ဟာ ဘယ် Input မှ ကြိုတင် တိုက်ခိုက်လို့ မရတော့ဘူး!</text>
+
+          <rect x="860" y="445" width="610" height="135" rx="16" fill="#102a24" stroke="#4ade80" stroke-width="2"/>
+          <text x="890" y="492" class="h2" fill="#86efac">1. Las Vegas Algorithm (Randomized QuickSort)</text>
+          <text x="890" y="536" class="body">အဖြေက ၁၀၀% အမြဲ မှန် · Running time ကသာ Random (Expected O(n log n))</text>
+
+          <rect x="860" y="600" width="610" height="135" rx="16" fill="#17253f" stroke="#38bdf8" stroke-width="2"/>
+          <text x="890" y="647" class="h2" fill="#7dd3fc">2. Monte Carlo Algorithm (Karger Min-Cut / Miller-Rabin)</text>
+          <text x="890" y="691" class="body">Running time အမြဲ မြန် · အဖြေမှားနိုင်ခြေ ε &lt; 2⁻¹⁰⁰ ထိ ချုံ့နိုင်</text>
+
+          <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
+          <text x="116" y="844" class="cite">Books: CLRS 4e Ch. 5 &amp; 7.2–7.3 · Motwani &amp; Raghavan, Randomized Algorithms Ch. 1 · Roughgarden Pt. 1 Ch. 5</text>
+        </svg>
+
+    - id: s2-prob-from-scratch
+      contentType: html
+      name: "သင်္ချာအခြေခံ — Expectation၊ Linearity of Expectation၊ Indicators နဲ့ Harmonic H_n"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 25px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 19.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .math{font:700 23px ui-monospace,monospace;fill:#fde047}
+            .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
+            .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="90" y="78" class="tag" fill="#fbbf24">PROBABILITY FROM SCRATCH · CLRS CH. 5.2 · MITZENMACHER &amp; UPFAL CH. 2</text>
+          <text x="90" y="138" class="title">Randomized Analysis အတွက် Probability သင်္ချာ လက်နက် ၃ ခုကို သုညကနေ တည်ဆောက်မယ်</text>
+
+          <!-- Tool 1: Indicator Random Variable -->
+          <rect x="90" y="195" width="445" height="580" rx="22" fill="#111d35" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="122" y="246" class="tag" fill="#38bdf8">1. INDICATOR RANDOM VARIABLE</text>
+          <text x="122" y="300" class="h2" fill="#7dd3fc">ဖြစ်ရပ် A ကို 0 / 1 ခလုတ် ပြောင်း</text>
+          <rect x="122" y="335" width="380" height="120" rx="14" fill="#0d1729" stroke="#38bdf8" stroke-width="2"/>
+          <text x="148" y="382" class="math">I_A = 1  if event A happens</text>
+          <text x="148" y="424" class="math" fill="#94a3b8">I_A = 0  otherwise</text>
+          <text x="122" y="505" class="h2" fill="#fde047">CLRS Lemma 5.1 (အသက်သွေးကြော):</text>
+          <text x="122" y="550" class="math" fill="#4ade80">E[I_A] = 1·Pr[A] + 0·Pr[¬A]</text>
+          <text x="122" y="592" class="math" fill="#4ade80">       = Pr[A] !</text>
+          <text x="122" y="655" class="body">Expectation တွက်ရခက်တဲ့ Count ကို</text>
+          <text x="122" y="695" class="body">0/1 ခလုတ်လေးတွေ ပေါင်းပြီး ရိုးရိုး</text>
+          <text x="122" y="735" class="body" fill="#7dd3fc">Probability ပေါင်းလဒ် ပြောင်းပစ်နိုင်!</text>
+
+          <!-- Tool 2: Linearity of Expectation -->
+          <rect x="577" y="195" width="445" height="580" rx="22" fill="#111d35" stroke="#a78bfa" stroke-width="3"/>
+          <text x="609" y="246" class="tag" fill="#c4b5fd">2. LINEARITY OF EXPECTATION</text>
+          <text x="609" y="300" class="h2" fill="#c4b5fd">CS ရဲ့ အစွမ်းထက်ဆုံး မှော်ပညာ!</text>
+          <rect x="609" y="335" width="380" height="110" rx="14" fill="#0d1729" stroke="#a78bfa" stroke-width="2"/>
+          <text x="799" y="382" text-anchor="middle" class="math">E[Σ X_k] = Σ E[X_k]</text>
+          <text x="799" y="422" text-anchor="middle" class="body" fill="#c4b5fd">EVEN WHEN DEPENDENT!</text>
+          <text x="609" y="495" class="h2" fill="#fde047">Hat-Check ဥပမာ (CLRS Problem 5-2):</text>
+          <text x="609" y="542" class="body">လူ n ယောက် ဦးထုပ် ကျပန်း ပြန်ယူရင်</text>
+          <text x="609" y="580" class="body">ကိုယ့်ဦးထုပ် ပြန်ရမယ့် ပျမ်းမျှ လူအရေအတွက်:</text>
+          <text x="609" y="630" class="math" fill="#4ade80">Pr[I_k = 1] = 1 / n</text>
+          <text x="609" y="672" class="math" fill="#4ade80">E[Σ I_k] = n · (1/n) = 1 !</text>
+          <text x="609" y="726" class="body">တစ်ယောက်နဲ့တစ်ယောက် မှီခိုနေလည်း မှန်!</text>
+
+          <!-- Tool 3: Harmonic Number -->
+          <rect x="1064" y="195" width="445" height="580" rx="22" fill="#111d35" stroke="#4ade80" stroke-width="2.5"/>
+          <text x="1096" y="246" class="tag" fill="#4ade80">3. HARMONIC NUMBER H_n</text>
+          <text x="1096" y="300" class="h2" fill="#86efac">1 + ½ + ⅓ + … + 1/n ဘယ်လောက်လဲ?</text>
+          <rect x="1096" y="335" width="380" height="100" rx="14" fill="#0d1729" stroke="#4ade80" stroke-width="2"/>
+          <text x="1286" y="380" text-anchor="middle" class="math">H_n = Σ (k=1..n) 1/k</text>
+          <text x="1286" y="418" text-anchor="middle" class="math" fill="#4ade80">≤ ln(n) + 1 = Θ(log n)</text>
+          <text x="1096" y="488" class="h2" fill="#fde047">အုပ်စုဖွဲ့ သက်သေပြချက် (Calculus မလို!):</text>
+          <text x="1096" y="536" class="body">• (1) + (½ + ⅓) + (¼ + ⅕ + ⅙ + ⅐) + …</text>
+          <text x="1096" y="578" class="body">• အုပ်စုတစ်စုချင်းစီက ≤ 1 ဖြစ်နေတယ်!</text>
+          <text x="1096" y="620" class="body">• 2^k အုပ်စုပေါင်း ⌊log₂ n⌋ + 1 စုသာ ရှိ</text>
+          <text x="1096" y="672" class="math" fill="#7dd3fc">⇒ H_n ≤ log₂(n) + 1  Q.E.D.!</text>
+          <text x="1096" y="726" class="body" fill="#86efac">(Exact: H_n ≈ ln n + 0.577)</text>
+
+          <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
+          <text x="116" y="844" class="cite">Books: CLRS 4e Ch. 5.2 (Indicator Random Variables) &amp; App. A · Mitzenmacher &amp; Upfal Ch. 2 · GKP Ch. 6.3</text>
+        </svg>
+
+    - id: s3-quicksort-proof-visual
+      contentType: html
+      name: "CLRS Ch. 7.4.2 — Randomized QuickSort 2/(j−i+1) Pair-Comparison Proof"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 26px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .math{font:700 24px ui-monospace,monospace;fill:#fde047}
+            .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
+            .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="90" y="78" class="tag" fill="#4ade80">CLRS CH. 7.4.2 · ROUGHGARDEN PT. 1 CH. 5 · MOTWANI &amp; RAGHAVAN THM. 1.1</text>
+          <text x="90" y="138" class="title">QuickSort ဘာလို့ Expected O(n log n) ဖြစ်လဲ — 2/(j−i+1) ဂန္ထဝင် သက်သေပြချက်</text>
+
+          <!-- Sorted Z_ij visual strip -->
+          <rect x="90" y="188" width="1420" height="190" rx="22" fill="#111d35" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="130" y="236" class="tag" fill="#38bdf8">THE SUBSET Z_ij = { z_i, z_(i+1), …, z_j }  (SIZE = j − i + 1)</text>
+
+          <rect x="135" y="268" width="120" height="72" rx="12" fill="#1e293b" stroke="#475569"/>
+          <text x="195" y="313" text-anchor="middle" class="math" fill="#94a3b8">z₁</text>
+          <text x="295" y="313" text-anchor="middle" class="math" fill="#94a3b8">…</text>
+
+          <rect x="345" y="256" width="880" height="96" rx="16" fill="#0d2238" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="8 5"/>
+          <rect x="370" y="268" width="135" height="72" rx="12" fill="#22c55e"/>
+          <text x="438" y="313" text-anchor="middle" class="math" fill="#090f1d">z_i ✓</text>
+
+          <rect x="530" y="268" width="145" height="72" rx="12" fill="#7f1d1d" stroke="#f87171"/>
+          <text x="602" y="313" text-anchor="middle" class="math" fill="#fca5a5">z_(i+1) ✗</text>
+
+          <text x="785" y="313" text-anchor="middle" class="math" fill="#fca5a5">… (middle) ✗ …</text>
+
+          <rect x="915" y="268" width="145" height="72" rx="12" fill="#7f1d1d" stroke="#f87171"/>
+          <text x="988" y="313" text-anchor="middle" class="math" fill="#fca5a5">z_(j-1) ✗</text>
+
+          <rect x="1075" y="268" width="130" height="72" rx="12" fill="#22c55e"/>
+          <text x="1140" y="313" text-anchor="middle" class="math" fill="#090f1d">z_j ✓</text>
+
+          <text x="1280" y="313" text-anchor="middle" class="math" fill="#94a3b8">…</text>
+          <rect x="1335" y="268" width="130" height="72" rx="12" fill="#1e293b" stroke="#475569"/>
+          <text x="1400" y="313" text-anchor="middle" class="math" fill="#94a3b8">z_n</text>
+
+          <!-- Key Insight Left -->
+          <rect x="90" y="405" width="690" height="370" rx="22" fill="#111d35" stroke="#4ade80" stroke-width="2.5"/>
+          <text x="130" y="458" class="tag" fill="#4ade80">KEY INSIGHT: WHO GETS PICKED FIRST FROM Z_ij?</text>
+          <text x="130" y="514" class="body">• Element ၂ လုံး z_i နဲ့ z_j ကို အများဆုံး ၁ ကြိမ်ပဲ နှိုင်းယှဉ်နိုင်</text>
+          <text x="130" y="562" class="body" fill="#86efac">• Z_ij ထဲက ပထမဆုံး Pivot ဖြစ်သူက z_i ဒါမှမဟုတ် z_j ဆိုရင်:</text>
+          <text x="155" y="600" class="body">တူညီတဲ့ partition ထဲ ရှိနေလို့ မဖြစ်မနေ နှိုင်းယှဉ်မိ (X_ij = 1)</text>
+          <text x="130" y="655" class="body" fill="#fca5a5">• အလယ်က တစ်လုံးလုံး ပထမဆုံး Pivot ဖြစ်သွားရင်:</text>
+          <text x="155" y="693" class="body">z_i က ဘယ်ခြမ်း၊ z_j က ညာခြမ်း ကွဲသွားပြီး ဘယ်တော့မှ မတွေ့ (X_ij = 0)!</text>
+          <text x="130" y="748" class="math" fill="#4ade80">⇒ Pr[X_ij = 1] = 2 / (j − i + 1)</text>
+
+          <!-- Summation Right -->
+          <rect x="820" y="405" width="690" height="370" rx="22" fill="#111d35" stroke="#fbbf24" stroke-width="2.5"/>
+          <text x="860" y="458" class="tag" fill="#fbbf24">LINEARITY OF EXPECTATION FINISHES IN 3 LINES</text>
+          <rect x="860" y="490" width="610" height="250" rx="16" fill="#0d1729" stroke="#fbbf24" stroke-width="2"/>
+          <text x="888" y="540" class="math" style="font-size:21px" fill="#e2e8f0">E[X] = Σ_(i=1..n-1) Σ_(j=i+1..n) Pr[X_ij = 1]</text>
+          <text x="888" y="586" class="math" style="font-size:21px" fill="#7dd3fc">     = Σ_(i=1..n-1) Σ_(k=1..n-i) 2 / (k + 1)</text>
+          <text x="888" y="632" class="math" style="font-size:21px" fill="#7dd3fc">     &lt; Σ_(i=1..n-1) 2 · H_n</text>
+          <text x="888" y="684" class="math" style="font-size:24px" fill="#4ade80">     ≤ 2 n ln(n) = O(n log n)  Q.E.D.!</text>
+          <text x="888" y="724" class="body" style="font-size:17px" fill="#94a3b8">(Only ~1.39 n log₂ n comparisons — beating worst-case Merge Sort constants!)</text>
+
+          <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
+          <text x="116" y="844" class="cite">Books: CLRS 4th ed., Ch. 7.4.2 (Expected Running Time) · Roughgarden Pt. 1 Ch. 5 · Motwani &amp; Raghavan Ch. 1</text>
+        </svg>
+
+    - id: s4-senior-quicksort
+      contentType: html
+      name: "Senior Engineer အမြင် — 3-Way Dutch National Flag Partition နဲ့ O(log n) Stack Guard"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 26px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
+            .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="90" y="78" class="tag" fill="#f87171">SENIOR ENGINEER PRODUCTION · SEDGEWICK &amp; WAYNE CH. 2.3 · CLRS PROBLEM 7-4</text>
+          <text x="90" y="138" class="title">Production QuickSort မှာ မဖြစ်မနေ သိရမယ့် အင်ဂျင်နီယာ နည်းပညာ ၃ ခု</text>
+
+          <rect x="90" y="205" width="445" height="560" rx="24" fill="#111d35" stroke="#fbbf24" stroke-width="2.5"/>
+          <text x="125" y="260" class="tag" fill="#fbbf24">01 · 3-WAY PARTITION (DIJKSTRA)</text>
+          <text x="125" y="315" class="h2" fill="#fde047">Duplicate Keys ထောင်ချောက်</text>
+          <text x="125" y="375" class="body">Array ထဲမှာ [7, 7, 7, …, 7] တန်ဖိုးတူ</text>
+          <text x="125" y="415" class="body">တွေချည်း ဖြစ်နေရင် Randomized</text>
+          <text x="125" y="455" class="body">Lomuto တောင် O(n²) ပြန်ကျသွား!</text>
+          <text x="125" y="530" class="body" fill="#fde047">Sedgewick &amp; Wayne Ch. 2.3:</text>
+          <text x="125" y="575" class="body">[&lt; pivot | == pivot | &gt; pivot]</text>
+          <text x="125" y="615" class="body">၃ ပိုင်းခွဲပြီး အလယ် == pivot အုပ်စုကို</text>
+          <text x="125" y="655" class="body">ပြန်မခေါ်တော့ → O(n) Linear ဖြစ်!</text>
+
+          <rect x="577" y="205" width="445" height="560" rx="24" fill="#111d35" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="612" y="260" class="tag" fill="#38bdf8">02 · SMALLER-SIDE RECURSION</text>
+          <text x="612" y="315" class="h2" fill="#7dd3fc">O(log n) Stack Guarantee</text>
+          <text x="612" y="375" class="body">Naive QuickSort က အဆိုးဆုံးမှာ</text>
+          <text x="612" y="415" class="body">Call stack depth O(n) ဖြစ်ပြီး</text>
+          <text x="612" y="455" class="body">Stack Overflow crash ဖြစ်နိုင်တယ်။</text>
+          <text x="612" y="530" class="body" fill="#7dd3fc">CLRS Problem 7-4:</text>
+          <text x="612" y="575" class="body">ပိုသေးတဲ့ အခြမ်းကိုပဲ Recurse ခေါ်၊</text>
+          <text x="612" y="615" class="body">ပိုကြီးတဲ့ အခြမ်းကို while loop ပြောင်း!</text>
+          <text x="612" y="655" class="body">Worst-case stack depth ≤ log₂(n)!</text>
+
+          <rect x="1064" y="205" width="445" height="560" rx="24" fill="#111d35" stroke="#4ade80" stroke-width="2.5"/>
+          <text x="1099" y="260" class="tag" fill="#4ade80">03 · WHY QUICKSORT BEATS MERGE</text>
+          <text x="1099" y="315" class="h2" fill="#86efac">Cache + In-Place + Introsort</text>
+          <text x="1099" y="375" class="body">• O(1) extra array memory (In-Place)</text>
+          <text x="1099" y="415" class="body">• Sequential cache scans → L1 hits</text>
+          <text x="1099" y="455" class="body">• Hoare partition: 3× fewer swaps</text>
+          <text x="1099" y="530" class="body" fill="#86efac">Introsort (C++ std::sort):</text>
+          <text x="1099" y="575" class="body">Depth 2·log₂(n) ကျော်ရင် HeapSort</text>
+          <text x="1099" y="615" class="body">ပြောင်း + n ≤ 16 မှာ Insertion Sort!</text>
+          <text x="1099" y="655" class="body">(Worst-case O(n log n) + Fast!)</text>
+
+          <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
+          <text x="116" y="844" class="cite">Books: Sedgewick &amp; Wayne Ch. 2.3 · CLRS 4e Problem 7-4 (Stack Depth) &amp; Problem 7-1 (Hoare Partition)</text>
+        </svg>
+
+    - id: s5-recap
+      contentType: html
+      name: "Lesson 05 အနှစ်ချုပ်နဲ့ စာအုပ်ကိုးကားစာရင်း"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 26px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
+            .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="90" y="78" class="tag" fill="#38bdf8">LESSON 05 RECAP · PROBABILITY &amp; RANDOMIZED QUICKSORT</text>
+          <text x="90" y="138" class="title">ဒီသင်ခန်းစာက ယူသွားရမယ့် အနှစ်ချုပ် ၄ ချက်</text>
+
+          <rect x="90" y="195" width="690" height="135" rx="18" fill="#111d35" stroke="#fbbf24" stroke-width="2.5"/>
+          <text x="125" y="245" class="h2" fill="#fde047">၁။ Linearity of Expectation + Indicators</text>
+          <text x="125" y="290" class="body">Dependent ဖြစ်နေလည်း E[Σ I_k] = Σ Pr[A_k] အမြဲ မှန်!</text>
+
+          <rect x="90" y="355" width="690" height="135" rx="18" fill="#111d35" stroke="#4ade80" stroke-width="2.5"/>
+          <text x="125" y="405" class="h2" fill="#86efac">၂။ Pr[X_ij = 1] = 2 / (j − i + 1)</text>
+          <text x="125" y="450" class="body">Harmonic H_n ≤ ln n + 1 ဖြင့် E[X] ≤ 2n ln n = O(n log n)</text>
+
+          <rect x="90" y="515" width="690" height="135" rx="18" fill="#111d35" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="125" y="565" class="h2" fill="#7dd3fc">၃။ Las Vegas Randomization Defeats Adversaries</text>
+          <text x="125" y="610" class="body">Sorted [1..64] မှာ 2,016 comps မှ 356 comps အထိ ကျဆင်း</text>
+
+          <rect x="90" y="675" width="690" height="105" rx="18" fill="#111d35" stroke="#a78bfa" stroke-width="2.5"/>
+          <text x="125" y="720" class="h2" fill="#c4b5fd">၄။ Production Guards</text>
+          <text x="125" y="758" class="body">3-Way Partition (duplicates) + Smaller-Side Recursion O(log n) stack</text>
+
+          <rect x="820" y="195" width="690" height="585" rx="24" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+          <text x="860" y="250" class="tag" fill="#fbbf24">LESSON 05 CANONICAL BOOK REFERENCES</text>
+          <text x="860" y="315" class="h2" fill="#f8fafc">• CLRS (4th ed.)</text>
+          <text x="884" y="350" class="body">Ch. 5 (Probabilistic Analysis) &amp; Ch. 7 (Quicksort)</text>
+          <text x="860" y="410" class="h2" fill="#f8fafc">• Motwani &amp; Raghavan / Mitzenmacher &amp; Upfal</text>
+          <text x="884" y="445" class="body">Randomized Algorithms Ch. 1 · Probability &amp; Computing Ch. 2</text>
+          <text x="860" y="505" class="h2" fill="#f8fafc">• Tim Roughgarden</text>
+          <text x="884" y="540" class="body">Algorithms Illuminated, Part 1, Ch. 5</text>
+          <text x="860" y="600" class="h2" fill="#f8fafc">• Robert Sedgewick &amp; Kevin Wayne</text>
+          <text x="884" y="635" class="body">Algorithms (4e), Ch. 2.3 (3-Way Quicksort)</text>
+          <rect x="860" y="680" width="610" height="72" rx="14" fill="#17253f" stroke="#38bdf8" stroke-width="2"/>
+          <text x="890" y="725" class="body" fill="#7dd3fc">Next Lesson 06 → QuickSelect O(n) &amp; Median-of-Medians (BFPRT)</text>
+
+          <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
+          <text x="116" y="844" class="cite">Algorithm Analysis &amp; Design (Burmese) · Lesson 05 Complete — Change the RNG seed in algorithm.js!</text>
+        </svg>
+
+  whiteboardAssets:
+    # Board 1 — Lomuto Partition 4-Region Loop Invariant (strictly inside 250..1100, 150..650)
+    - {
+        id: q-title,
+        kind: text,
+        x: 265,
+        y: 162,
+        width: 820,
+        height: 46,
+        text: "CLRS Ch. 7.1 Lomuto Partition Invariant",
+        fontSize: 36,
+        strokeColor: "#1e1e1e",
+      }
+    - { id: q-r1, kind: rectangle, x: 265, y: 245, width: 220, height: 120, strokeColor: "#2f9e44" }
+    - {
+        id: q-r1-t,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 282,
+        width: 220,
+        height: 38,
+        text: "<= pivot",
+        fontSize: 28,
+        strokeColor: "#2f9e44",
+      }
+    - { id: q-r2, kind: rectangle, x: 485, y: 245, width: 220, height: 120, strokeColor: "#e03131" }
+    - {
+        id: q-r2-t,
+        kind: text,
+        align: center,
+        x: 485,
+        y: 282,
+        width: 220,
+        height: 38,
+        text: "> pivot",
+        fontSize: 28,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: q-r3,
+        kind: rectangle,
+        x: 705,
+        y: 245,
+        width: 235,
+        height: 120,
+        strokeStyle: dashed,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: q-r3-t,
+        kind: text,
+        align: center,
+        x: 705,
+        y: 282,
+        width: 235,
+        height: 38,
+        text: "unseen",
+        fontSize: 28,
+        strokeColor: "#1971c2",
+      }
+    - { id: q-r4, kind: rectangle, x: 940, y: 245, width: 145, height: 120, strokeColor: "#f08c00" }
+    - {
+        id: q-r4-t,
+        kind: text,
+        align: center,
+        x: 940,
+        y: 282,
+        width: 145,
+        height: 38,
+        text: "pivot",
+        fontSize: 28,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: q-idx,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 385,
+        width: 820,
+        height: 36,
+        text: "[lo .. i]      [i+1 .. j-1]      [j .. hi-1]   [hi]",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: q-end,
+        kind: rectangle,
+        x: 300,
+        y: 465,
+        width: 750,
+        height: 115,
+        rounded: true,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: q-end-t,
+        kind: text,
+        align: center,
+        x: 300,
+        y: 500,
+        width: 750,
+        height: 40,
+        text: "End: swap A[i+1] & A[hi] -> pivot at final spot!",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 9605
+
+runtime:
+  kind: webcontainer
+  adapterVersion: 1
+  defaultMode: live
+  initCommand: pnpm install
+  runCommand: pnpm dev
+  expectedPort: 5173
+  environment: {}
+
+scenes:
+  - id: adversary-and-las-vegas
+    chapter: Adversary ကို Randomization ဖြင့် အနိုင်ယူခြင်း (CLRS Ch. 7 & Motwani–Raghavan)
+    narration: >-
+      [[mark:s1-start]] မင်္ဂလာပါ ခင်ဗျာ။ Algorithm Analysis and Design Module 2 — သင်ခန်းစာ ၅
+      ကနေ ကြိုဆိုပါတယ်။ Module 1 မှာ Deterministic algorithm တွေရဲ့ စွမ်းအားနဲ့ Lower Bound
+      တံတိုင်းတွေကို သက်သေပြခဲ့ပါတယ်။ [[mark:s1-adv]] ဒီနေ့မှာတော့ CLRS အခန်း ၅ နဲ့ ၇၊
+      Motwani and Raghavan ရဲ့ Randomized Algorithms အခန်း ၁၊ Mitzenmacher and Upfal ရဲ့
+      Probability and Computing အခန်း ၂ နဲ့ Sedgewick and Wayne အခန်း ၂ ဒသမ ၃ တို့အပေါ်
+      အခြေခံပြီး Randomization နဲ့ QuickSort ကို အတွင်းကျကျ လေ့လာကြမယ်။
+      [[mark:s1-det]] Tony Hoare တီထွင်ခဲ့တဲ့ QuickSort ဟာ လက်တွေ့မှာ အမြန်ဆုံး sorting
+      algorithm တစ်ခုပါ။ ဒါပေမဲ့ နောက်ဆုံး element ကို အမြဲ pivot ရွေးတဲ့ Deterministic
+      QuickSort ထဲကို ၁၊ ၂၊ ၃ ကနေ n အထိ စီပြီးသား array ဝင်လာရင် ဘာဖြစ်မလဲ။ ဘယ်ဘက်မှာ
+      n minus 1 လုံး၊ ညာဘက်မှာ သုညလုံး ကွဲပြီး Gauss ပေါင်းလဒ်အရ Theta of n squared
+      ဖြစ်သွားသလို Call stack လည်း O of n ဖြစ်ပြီး crash ဖြစ်နိုင်ပါတယ်။
+      [[mark:s1-rand]] အဲဒီ ပြဿနာကို ဖြေရှင်းတဲ့ အကြံဉာဏ်က တကယ် ရဲရင့်ပါတယ်။ Input က
+      random ဖြစ်ဖို့ မျှော်လင့်မနေဘဲ Algorithm ကိုယ်တိုင်က ကျပန်း pivot ရွေးချယ်လိုက်တာပါ။
+      Motwani and Raghavan အခန်း ၁ မှာ Randomized algorithm ၂ မျိုး ခွဲပြထားပါတယ်။
+      Randomized QuickSort ဟာ Las Vegas algorithm — အဖြေက ရာနှုန်းပြည့် အမြဲ မှန်ပြီး
+      Running time ကသာ random ဖြစ်တာပါ။ Monte Carlo ကတော့ အမြဲ မြန်ပြီး အဖြေမှားနိုင်ခြေကို
+      အလွန်သေးငယ်အောင် ချုံ့ထားတဲ့ အမျိုးအစား ဖြစ်ပါတယ်။
+    sources:
+      - {
+          title: "CLRS 4th ed. — Ch. 5 (Probabilistic Analysis) & Ch. 7 (Quicksort)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+      - {
+          title: "Rajeev Motwani & Prabhakar Raghavan — Randomized Algorithms, Ch. 1",
+          url: "https://www.cambridge.org/core/books/randomized-algorithms/585A69492363B167617E90F68421B79A",
+        }
+    actions:
+      - {
+          id: show-s1,
+          type: slide.show,
+          at: { mark: s1-start, offsetMs: -400 },
+          slideId: s1-las-vegas-vs-adversary,
+        }
+      - id: start-runtime
+        type: runtime.start
+        at: { mark: s1-adv }
+        timeoutMs: 45000
+        retry: { maxAttempts: 2, delayMs: 500 }
+      - { id: pt-s1-det, type: slide.point, at: { mark: s1-det }, target: { x: 0.27, y: 0.56 } }
+      - { id: pt-s1-rand, type: slide.point, at: { mark: s1-rand }, target: { x: 0.73, y: 0.56 } }
+
+  - id: probability-from-scratch
+    chapter: သင်္ချာအခြေခံ — Indicator Variables၊ Linearity of Expectation နဲ့ Harmonic H_n
+    narration: >-
+      [[mark:s2-open]] Randomized QuickSort ရဲ့ ပျမ်းမျှ နှိုင်းယှဉ်အကြိမ်ရေကို သက်သေပြဖို့
+      Probability သင်္ချာ လက်နက် ၃ ခုကို သုညကနေ တည်ဆောက်ကြမယ်။
+      [[mark:s2-ind]] လက်နက် ၁ — Indicator Random Variable ပါ။ CLRS အခန်း ၅ ဒသမ ၂ Lemma 5.1
+      အရ ဖြစ်ရပ် A ဖြစ်ရင် ၁၊ မဖြစ်ရင် ၀ ပေးတဲ့ ခလုတ်လေး I sub A ကို သတ်မှတ်လိုက်ရင်၊
+      သူ့ရဲ့ ပျမ်းမျှတန်ဖိုး Expectation E of I sub A ဟာ ဖြစ်ရပ် A ဖြစ်နိုင်ခြေ Pr of A နဲ့
+      အတိအကျ ညီပါတယ်။
+      [[mark:s2-lin]] လက်နက် ၂ — Computer Science ရဲ့ အစွမ်းထက်ဆုံး သီအိုရီဖြစ်တဲ့
+      Linearity of Expectation ပါ။ Mitzenmacher and Upfal အခန်း ၂ မှာ သက်သေပြထားသလို
+      X1 ပေါင်း X2 ကနေ Xm အထိ ပေါင်းလဒ်ရဲ့ Expectation ဟာ တစ်ခုချင်းစီရဲ့ Expectation တွေ
+      ပေါင်းလဒ်နဲ့ အမြဲ ညီပါတယ်။ [[mark:s2-lin-hat]] အံ့ဩစရာအကောင်းဆုံးက X တွေ တစ်ခုနဲ့တစ်ခု Independent
+      ဖြစ်စရာ မလိုဘဲ Dependent ဖြစ်နေလည်း ရာနှုန်းပြည့် မှန်နေတာပါပဲ။ လူ n ယောက် ဦးထုပ်
+      ကျပန်း ပြန်ယူတဲ့ Hat-Check ပြဿနာမှာ တစ်ယောက်ချင်း ကိုယ့်ဦးထုပ် ပြန်ရနိုင်ခြေ 1 over n
+      ဖြစ်လို့၊ စုစုပေါင်း ပျမ်းမျှ ပြန်ရသူ အရေအတွက်က n times 1 over n — ၁ ယောက်တိတိ ဖြစ်ပါတယ်။
+      [[mark:s2-harm]] လက်နက် ၃ — Harmonic Number H sub n ပါ။ ၁ ပေါင်း တစ်ဝက် ပေါင်း သုံးပုံတစ်ပုံ
+      ကနေ 1 over n အထိ ပေါင်းလဒ်ဟာ ဘယ်လောက် ကြီးလာမလဲ။ Calculus မသုံးဘဲ 2 power k အုပ်စုလေးတွေ
+      ဖွဲ့ကြည့်ပါ။ တစ်ဝက်နဲ့ သုံးပုံတစ်ပုံ ပေါင်းရင် ၁ ထက် ငယ်၊ လေးပုံတစ်ပုံကနေ ခုနစ်ပုံတစ်ပုံ
+      ၄ လုံးပေါင်းရင်လည်း ၁ ထက် ငယ်ပါတယ်။ အုပ်စုပေါင်း log base 2 of n ပေါင်း ၁ စုသာ ရှိလို့
+      H sub n ဟာ log base 2 of n plus 1 ထက် ငယ်ပြီး Theta of log n ဖြစ်ကြောင်း သက်သေပြပြီး
+      ဖြစ်သွားပါပြီ။
+    sources:
+      - {
+          title: "CLRS 4th ed. — Ch. 5.2 (Indicator Random Variables, Lemma 5.1)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+      - {
+          title: "Michael Mitzenmacher & Eli Upfal — Probability and Computing, 2nd ed., Ch. 2 (Linearity of Expectation)",
+          url: "https://www.cambridge.org/core/books/probability-and-computing/149C9E549093C6198A690E7478F4258B",
+        }
+    actions:
+      - { id: show-s2, type: slide.show, at: { mark: s2-open }, slideId: s2-prob-from-scratch }
+      - { id: pt-s2-ind, type: slide.point, at: { mark: s2-ind }, target: { x: 0.20, y: 0.58 } }
+      - { id: pt-s2-lin, type: slide.point, at: { mark: s2-lin }, target: { x: 0.50, y: 0.56 } }
+      - { id: pt-s2-harm, type: slide.point, at: { mark: s2-harm }, target: { x: 0.80, y: 0.62 } }
+
+  - id: quicksort-proof-and-partition
+    chapter: CLRS Ch. 7.4.2 2/(j−i+1) သက်သေပြချက်နဲ့ Lomuto Partition Invariant
+    narration: >-
+      [[mark:s3-open]] အခု ခုနက လက်နက် ၃ ခုနဲ့ CLRS အခန်း ၇ ဒသမ ၄ ဒသမ ၂ နဲ့ Tim Roughgarden
+      အခန်း ၅ ထဲက ကွန်ပျူတာသိပ္ပံရဲ့ အလှဆုံး သက်သေပြချက် တစ်ပုဒ်ကို ကြည့်ကြမယ်။
+      [[mark:s3-zij]] စီပြီးသား အစဉ်အတိုင်း z1 ကနေ zn အထိ နာမည်ပေးလိုက်ပါ။ z sub i နဲ့
+      z sub j နှစ်လုံးဟာ QuickSort run နေချိန်မှာ နှိုင်းယှဉ်မိနိုင်ခြေ ဘယ်လောက် ရှိလဲ။
+      သူတို့ကြားထဲက အစု Z sub ij — အရွယ် j minus i plus 1 လုံးကို စောင့်ကြည့်ပါ။
+      [[mark:s3-prob]] အဲဒီအစုထဲက ပထမဆုံး Pivot အဖြစ် အရွေးခံရသူဟာ z sub i ဒါမှမဟုတ် z sub j
+      ဖြစ်ရင် သူတို့ ၂ လုံး မဖြစ်မနေ နှိုင်းယှဉ်မိပါတယ်။ ဒါပေမဲ့ အလယ်က အနီရောင် တစ်လုံးလုံး
+      ပထမဆုံး Pivot ဖြစ်သွားရင်တော့ z sub i က ဘယ်ခြမ်း၊ z sub j က ညာခြမ်း ကွဲသွားပြီး
+      ဘယ်တော့မှ မနှိုင်းယှဉ်မိတော့ပါဘူး။ အားလုံး အရွေးခံရနိုင်ခြေ တူညီလို့ နှိုင်းယှဉ်မိနိုင်ခြေ
+      Pr of X sub ij equals 1 ဟာ 2 divided by j minus i plus 1 ဖြစ်ပါတယ်။
+      [[mark:s3-sum]] အခု Linearity of Expectation နဲ့ အတွဲအားလုံး ပေါင်းချလိုက်ပါ။
+      k ၁ ကနေ n minus i အထိ 2 over k plus 1 ပေါင်းလဒ်ဟာ 2 times Harmonic H sub n ထက် ငယ်ပြီး၊
+      i ၁ ကနေ n minus 1 အထိ ထပ်ပေါင်းလိုက်တော့ စုစုပေါင်း ပျမ်းမျှ နှိုင်းယှဉ်မှုဟာ
+      2 n ln n — O of n log n ဖြစ်ကြောင်း ၃ ကြောင်းတည်းနဲ့ သက်သေပြပြီး ဖြစ်သွားပါပြီ။
+      [[mark:wb1-open]] အခု QuickSort ရဲ့ အသည်းနှလုံးဖြစ်တဲ့ CLRS အခန်း ၇ ဒသမ ၁ Lomuto Partition
+      ရဲ့ 4-Region Loop Invariant ကို Whiteboard ပေါ်မှာ ဆွဲကြည့်ကြမယ်။
+      [[mark:wb1-reg]] Partition loop လည်နေချိန်မှာ array ကို အပိုင်း ၄ ပိုင်း ခွဲထိန်းထားပါတယ်။
+      အစိမ်းရောင် lo to i ဟာ pivot ထက် ငယ် သို့မဟုတ် ညီတဲ့ အပိုင်း၊ အနီရောင် i plus 1 to j minus 1
+      ဟာ pivot ထက် ကြီးတဲ့ အပိုင်း၊ အပြာရောင် j to hi minus 1 ဟာ မစစ်ရသေးတဲ့ အပိုင်း၊ နောက်ဆုံး
+      အဝါရောင် hi က pivot ကိုယ်တိုင်ပါ။
+      [[mark:wb1-end]] loop ပြီးသွားတဲ့အခါ A of i plus 1 နဲ့ pivot A of hi ကို တစ်ချက် လဲလိုက်တာနဲ့
+      pivot ဟာ သူ့ရဲ့ နောက်ဆုံး စီပြီးသား နေရာအတိအကျမှာ အမြဲ ရောက်သွားပါတယ်။
+      [[mark:open-lab]] ကဲ၊ CLRS Figure 7.1 ရဲ့ Lomuto Partition Trace နဲ့ Sorted ၁ ကနေ ၆၄
+      Adversary Race ကို ညာဘက် Live Interactive Lab မှာ ဖွင့်ပြီး တိုက်ရိုက် စမ်းသပ်ကြည့်ကြမယ်။
+      Preview ပွင့်လာတဲ့အခါ အပိုင်း ၄ ပိုင်း ဘယ်လို ကျယ်လာလဲ အဆင့်ချင်း ကြည့်ပြီး၊
+      Deterministic QuickSort ဘယ်လို n squared ပေါက်ကွဲသွားလဲ မျက်မြင် တွေ့ရမှာ ဖြစ်ပါတယ်။
+    sources:
+      - {
+          title: "CLRS 4th ed. — Ch. 7.1 (Lomuto Partition Invariant) & Ch. 7.4.2 (Expected Running Time)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+      - {
+          title: "Tim Roughgarden — Algorithms Illuminated, Part 1, Ch. 5 (QuickSort Analysis)",
+          url: "https://www.algorithmsilluminated.org/",
+        }
+    actions:
+      - { id: show-s3, type: slide.show, at: { mark: s3-open }, slideId: s3-quicksort-proof-visual }
+      - { id: pt-s3-zij, type: slide.point, at: { mark: s3-zij }, target: { x: 0.50, y: 0.34 } }
+      - { id: pt-s3-prob, type: slide.point, at: { mark: s3-prob }, target: { x: 0.27, y: 0.72 } }
+      - { id: pt-s3-sum, type: slide.point, at: { mark: s3-sum }, target: { x: 0.73, y: 0.68 } }
+      - { id: close-s3, type: slide.close, at: { mark: wb1-open } }
+      - {
+          id: wb1-open,
+          type: whiteboard.apply,
+          at: { mark: wb1-open },
+          open: true,
+          upsertIds: [q-title],
+          drawMs: 700,
+        }
+      - {
+          id: wb1-reg,
+          type: whiteboard.apply,
+          at: { mark: wb1-reg },
+          upsertIds: [q-r1, q-r1-t, q-r2, q-r2-t, q-r3, q-r3-t, q-r4, q-r4-t, q-idx],
+          drawMs: 3000,
+        }
+      - {
+          id: wb1-end,
+          type: whiteboard.apply,
+          at: { mark: wb1-end },
+          upsertIds: [q-end, q-end-t],
+          drawMs: 900,
+        }
+      - { id: wb1-close, type: whiteboard.apply, at: { mark: open-lab }, open: false }
+      - id: wait-ready
+        type: runtime.waitForReady
+        at: { mark: open-lab }
+        timeoutMs: 30000
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: open-preview
+        type: preview.open
+        at: { afterAction: wait-ready }
+        timeoutMs: 10000
+        mode: docked
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: expect-lab-title
+        type: expect.preview
+        at: { afterAction: open-preview }
+        timeoutMs: 5000
+        target: { by: testId, value: lab-title }
+        textContains: "Lomuto Partition"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: collapse-dock
+        type: runtime.collapseDock
+        at: { afterAction: expect-lab-title }
+
+  - id: live-partition-and-adversary-race
+    chapter: လက်တွေ့ Lab — Lomuto Partition Trace နဲ့ Randomized Pivot Code ထည့်ရေးမယ်
+    narration: >-
+      [[mark:l1-open]] ညာဘက် Live Lab အပေါ်အကွက်မှာ CLRS Figure 7.1 ရဲ့ array ၂၊ ၈၊ ၇၊ ၁၊ ၃၊ ၅၊
+      ၆၊ ၄ — pivot ၄ ကို တစ်ဆင့်ချင်း စမ်းကြည့်မယ်။ [[mark:l1-s1]] Step j ကို ပထမတစ်ချက်
+      နှိပ်လိုက်ပါ။ ၂ က ၄ ထက် ငယ်လို့ အစိမ်းရောင် zone ထဲ ဝင်သွားပြီး i ၀ ဖြစ်သွားပါပြီ။
+      [[mark:l1-s2]] နောက်တစ်ချက် ထပ်နှိပ်မယ် — ၈ က ၄ ထက် ကြီးလို့ အနီရောင် zone ထဲ ရောက်သွားပါတယ်။
+      [[mark:l1-fin]] Finish နှိပ်ပြီး Partition တစ်ခုလုံး ပြီးအောင် run ကြည့်လိုက်မယ်။ ကြည့်ပါ —
+      pivot ၄ ဟာ index ၃ နေရာမှာ သော့ခတ်သွားပြီး၊ ဘယ်ဘက် ၂၊ ၁၊ ၃ အားလုံး ၄ ထက် ငယ်ကာ ညာဘက်
+      ၇၊ ၅၊ ၆၊ ၈ အားလုံး ၄ ထက် ကြီးနေလို့ Invariant PASS ဖြစ်နေပါပြီ။
+      [[mark:l1-race1]] အခု အောက်အကွက်မှာ Sorted Input ၁ ကနေ ၆၄ အထိပေါ် Run Race နှိပ်ကြည့်မယ်။
+      ကြည့်လိုက်ပါ — Deterministic Last-Pivot ဟာ Comparisons ၂,၀၁၆ ကြိမ်နဲ့ Recursion Depth
+      ၆၃ ထပ်အထိ ပေါက်ကွဲသွားပါပြီ။
+      [[mark:l1-sel]] အခု ဘယ်ဘက် algorithm.js ထဲက quickSortRandomized ဖန်ရှင်ကို ကြည့်ပါ။
+      [[mark:l1-type]] CLRS အခန်း ၇ ဒသမ ၃ အတိုင်း lo နဲ့ hi ကြားထဲက ကျပန်း index p ကို ရွေးပြီး
+      A of hi နဲ့ လဲလိုက်တဲ့ Randomized Pivot QuickSort ကို အခုပဲ တိုက်ရိုက် ရေးထည့်လိုက်မယ်။
+      [[mark:l1-race2]] အခု Run Race ကို ပြန်နှိပ်ကြည့်မယ်။ [[mark:l1-res]] ကြည့်လိုက်ပါ။
+      တူညီတဲ့ Sorted Input ၁ ကနေ ၆၄ ပေါ်မှာတောင် Randomized Pivot ဟာ ၂,၀၁၆ ကြိမ်ကနေ
+      ၃၅၆ ကြိမ်တည်းနဲ့ — Recursion Depth ၆၃ ထပ်ကနေ ၁၁ ထပ်တည်းအထိ ချက်ချင်း ထိုးကျသွားပါပြီ။
+      Randomization တစ်ကြောင်းတည်းက Sorted Adversary ကို လုံးဝ အနိုင်ယူလိုက်တာ ဖြစ်ပါတယ်။
+    sources:
+      - {
+          title: "CLRS 4th ed. — Ch. 7.1 (Fig. 7.1) & Ch. 7.3 (Randomized Version of Quicksort)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: open-algo, type: workspace.openFile, at: { mark: l1-open }, path: algorithm.js }
+      - {
+          id: pt-part,
+          type: preview.point,
+          at: { mark: l1-open },
+          target: { by: testId, value: part-panel },
+        }
+      - id: click-p1
+        type: preview.click
+        at: { mark: l1-s1 }
+        timeoutMs: 5000
+        target: { by: testId, value: part-step-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-p1
+        type: expect.preview
+        at: { afterAction: click-p1 }
+        timeoutMs: 5000
+        target: { by: testId, value: part-status }
+        textContains: "i=0, j=1"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-p2
+        type: preview.click
+        at: { mark: l1-s2 }
+        timeoutMs: 5000
+        target: { by: testId, value: part-step-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-p2
+        type: expect.preview
+        at: { afterAction: click-p2 }
+        timeoutMs: 5000
+        target: { by: testId, value: part-status }
+        textContains: "i=0, j=2"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-pfin
+        type: preview.click
+        at: { mark: l1-fin }
+        timeoutMs: 5000
+        target: { by: testId, value: part-finish-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-pfin
+        type: expect.preview
+        at: { afterAction: click-pfin }
+        timeoutMs: 5000
+        target: { by: testId, value: part-status }
+        textContains: "index 3"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-qs1
+        type: preview.click
+        at: { mark: l1-race1 }
+        timeoutMs: 5000
+        target: { by: testId, value: run-qs-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-qs-det
+        type: expect.preview
+        at: { afterAction: click-qs1 }
+        timeoutMs: 5000
+        target: { by: testId, value: qs-det-comps }
+        textContains: "2,016 comps"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: sel-rnd
+        type: editor.select
+        at: { mark: l1-sel }
+        target:
+          file: algorithm.js
+          text: "export function quickSortRandomized(input) {"
+          occurrence: 1
+      - id: type-rnd
+        type: editor.type
+        at: { mark: l1-type }
+        cadence: block
+        target:
+          file: algorithm.js
+          after: "export function quickSortRandomized(input) {\n"
+          occurrence: 1
+        text: "  const a = [...input];\n  const rand = makeRng(42);\n  let comps = 0;\n  let maxDepth = 0;\n  function sort(lo, hi, depth) {\n    if (lo >= hi) return;\n    if (depth > maxDepth) maxDepth = depth;\n    const p = lo + Math.floor(rand() * (hi - lo + 1));\n    [a[p], a[hi]] = [a[hi], a[p]];\n    const pivot = a[hi];\n    let i = lo - 1;\n    for (let j = lo; j < hi; j += 1) {\n      comps += 1;\n      if (a[j] <= pivot) {\n        i += 1;\n        [a[i], a[j]] = [a[j], a[i]];\n      }\n    }\n    [a[i + 1], a[hi]] = [a[hi], a[i + 1]];\n    const q = i + 1;\n    sort(lo, q - 1, depth + 1);\n    sort(q + 1, hi, depth + 1);\n  }\n  sort(0, a.length - 1, 1);\n  return { sorted: a, comps, maxDepth };\n"
+      - id: expect-reload
+        type: expect.preview
+        at: { afterAction: type-rnd }
+        timeoutMs: 8000
+        target: { by: testId, value: lab-title }
+        textContains: "Lomuto Partition"
+        retry: { maxAttempts: 3, delayMs: 500 }
+      - id: click-qs2
+        type: preview.click
+        at: { mark: l1-race2 }
+        timeoutMs: 5000
+        target: { by: testId, value: run-qs-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-qs-rand
+        type: expect.preview
+        at: { afterAction: click-qs2 }
+        timeoutMs: 5000
+        target: { by: testId, value: qs-rand-comps }
+        textContains: "356 comps"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - {
+          id: pt-qs-res,
+          type: preview.point,
+          at: { mark: l1-res },
+          target: { by: testId, value: race-panel },
+        }
+
+  - id: senior-quicksort-production
+    chapter: Senior Engineer အမြင် — 3-Way Partition နဲ့ O(log n) Stack Guard
+    narration: >-
+      [[mark:s4-open]] Production စနစ်မှာ QuickSort ကို တကယ် ရေးတဲ့အခါ Senior Engineer တွေ
+      မဖြစ်မနေ ထည့်ရမယ့် အကာအကွယ် ၃ ခုကို Sedgewick and Wayne အခန်း ၂ ဒသမ ၃ နဲ့ CLRS Problem
+      7-4 တို့ကနေ ကြည့်ကြမယ်။
+      [[mark:s4-3way]] ပထမ — Duplicate Keys ထောင်ချောက်ပါ။ Array ထဲမှာ ၇ တွေချည်း ၁ သန်း
+      ပါနေရင် Randomized Lomuto တောင် pivot တိုင်း ၇ ဖြစ်ပြီး O of n squared ပြန်ကျသွားပါတယ်။
+      Dijkstra ရဲ့ 3-Way Dutch National Flag Partition ကို သုံးပြီး pivot ထက် ငယ်တာ၊ ညီတာ၊
+      ကြီးတာ ၃ ပိုင်း ခွဲကာ အလယ် ညီတဲ့အုပ်စုကို ထပ်မခေါ်တော့ရင် O of n Linear ဖြစ်သွားပါတယ်။
+      [[mark:s4-stack]] ဒုတိယ — Stack Overflow ကာကွယ်ခြင်းပါ။ CLRS Problem 7-4 အတိုင်း
+      ပိုသေးတဲ့ အခြမ်းကိုပဲ Recursive call ခေါ်ပြီး ပိုကြီးတဲ့ အခြမ်းကို while loop ပြောင်းလိုက်ရင်
+      အဆိုးဆုံးအခြေအနေမှာတောင် Call stack depth ဟာ log base 2 of n ထက် ဘယ်တော့မှ မကျော်တော့ပါဘူး။
+      [[mark:s4-cache]] တတိယ — QuickSort ဟာ In-Place ဖြစ်ပြီး Sequential L1 cache hit နှုန်း
+      မြင့်လို့ လက်တွေ့မှာ Merge Sort ထက် ပိုမြန်လေ့ရှိကာ၊ C++ std sort မှာ HeapSort fallback နဲ့
+      Insertion Sort ပေါင်းထားတဲ့ Introsort အဖြစ် အသုံးချထားပါတယ်။
+    sources:
+      - {
+          title: "Robert Sedgewick & Kevin Wayne — Algorithms, 4th ed., Ch. 2.3 (3-Way Quicksort)",
+          url: "https://algs4.cs.princeton.edu/23quicksort/",
+        }
+      - {
+          title: "CLRS 4th ed. — Problem 7-4 (Stack Depth for Quicksort) & Problem 7-1 (Hoare Partition)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: show-s4, type: slide.show, at: { mark: s4-open }, slideId: s4-senior-quicksort }
+      - { id: pt-s4-1, type: slide.point, at: { mark: s4-3way }, target: { x: 0.20, y: 0.56 } }
+      - { id: pt-s4-2, type: slide.point, at: { mark: s4-stack }, target: { x: 0.50, y: 0.56 } }
+      - { id: pt-s4-3, type: slide.point, at: { mark: s4-cache }, target: { x: 0.80, y: 0.56 } }
+
+  - id: recap-and-handover
+    chapter: အနှစ်ချုပ်နဲ့ ကိုယ်တိုင် စမ်းသပ်ရမယ့် လေ့ကျင့်ခန်း
+    narration: >-
+      [[mark:s5-open]] သင်ခန်းစာ ၅ ရဲ့ အနှစ်ချုပ် ၄ ချက်ကို ပြန်စုစည်းကြည့်မယ်။
+      [[mark:s5-12]] ပထမ — Indicator Random Variables နဲ့ Linearity of Expectation ဟာ Dependent
+      ဖြစ်နေလည်း အမြဲ မှန်ပါတယ်။ ဒုတိယ — 2 over j minus i plus 1 နဲ့ Harmonic H sub n တို့က
+      Randomized QuickSort ရဲ့ 2 n ln n ကို ၃ ကြောင်းတည်းနဲ့ သက်သေပြပေးပါတယ်။
+      [[mark:s5-34]] တတိယ — Las Vegas Randomization က Sorted input adversary ကို ၂,၀၁၆ ကြိမ်ကနေ
+      ၃၅၆ ကြိမ်အထိ ဖြိုခွဲနိုင်ခဲ့ပါတယ်။ စတုတ္ထ — Production မှာ 3-Way Partition နဲ့
+      Smaller-Side Recursion ကို မဖြစ်မနေ တွဲသုံးရပါမယ်။
+      [[mark:s5-try]] အခု ဒီနေရာမှာ Pause လုပ်ပြီး algorithm.js ထဲက makeRng 42 ရဲ့ seed ကို ၇
+      ဒါမှမဟုတ် ၁၂၃ ပြောင်းပြီး Run Race နှိပ်စမ်းကြည့်ပါ။ [[mark:s5-next]] နောက်သင်ခန်းစာ ၆
+      မှာတော့ Sorting မလုပ်ဘဲ Median နဲ့ p95 ကို Linear Time O of n နဲ့ ရှာပေးတဲ့ QuickSelect နဲ့
+      Median-of-Medians BFPRT သက်သေပြချက်ကို လေ့လာကြမယ် ခင်ဗျာ။
+    sources:
+      - {
+          title: "CLRS 4e Ch. 5 & 7 · Motwani & Raghavan Ch. 1 · Mitzenmacher & Upfal Ch. 2 · Sedgewick & Wayne Ch. 2.3",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: show-s5, type: slide.show, at: { mark: s5-open }, slideId: s5-recap }
+      - { id: pt-s5-12, type: slide.point, at: { mark: s5-12 }, target: { x: 0.27, y: 0.44 } }
+      - { id: pt-s5-34, type: slide.point, at: { mark: s5-34 }, target: { x: 0.27, y: 0.72 } }
+      - { id: close-s5, type: slide.close, at: { mark: s5-try } }
+      - id: sel-try
+        type: editor.select
+        at: { mark: s5-try }
+        target:
+          file: algorithm.js
+          text: "const rand = makeRng(42);"
+          occurrence: 1
+      - id: expect-file-rnd
+        type: expect.file
+        at: { afterAction: sel-try }
+        path: algorithm.js
+        contains: "const p = lo + Math.floor(rand() * (hi - lo + 1));"
+
+checks:
+  - { type: timing.p95Ms, max: 300 }

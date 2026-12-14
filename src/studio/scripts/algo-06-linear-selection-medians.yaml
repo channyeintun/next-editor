@@ -1,0 +1,1042 @@
+# Algorithm Analysis & Design (Burmese) — Lesson 06:
+# Order Statistics — Fractional Geometric Pruning, Randomized QuickSelect O(n) & BFPRT Median-of-Medians
+#
+# Primary Book Sources:
+#   - Cormen, Leiserson, Rivest & Stein (CLRS 4e), Ch. 9.2 (Selection in Expected Linear Time)
+#     & Ch. 9.3 (Selection in Worst-Case Linear Time — BFPRT 1973)
+#   - Jeff Erickson, Algorithms, Ch. 1.8 (Selection — QuickSelect & MomSelect)
+#   - Dasgupta, Papadimitriou & Vazirani (DPV), Algorithms, Ch. 2.4 (Medians)
+#   - Tim Roughgarden, Algorithms Illuminated, Part 1, Ch. 6 (Linear-Time Selection)
+#
+# Validate with:
+#   bun scripts/studio-director.ts src/studio/scripts/algo-06-linear-selection-medians.yaml
+#   bun scripts/studio-compile-check.ts src/studio/scripts/algo-06-linear-selection-medians.yaml
+#   bun scripts/studio-verify-lesson.ts src/studio/scripts/algo-06-linear-selection-medians.yaml
+schemaVersion: 1
+
+lesson:
+  slug: algo-06-linear-selection-medians
+  title: "Algorithm Design 06: Order Statistics — QuickSelect O(n) နဲ့ Median-of-Medians (BFPRT)"
+  locale: my-MM
+  workspace:
+    lessonType: javascript
+    name: Algorithm Design 06 — Linear Selection
+    entryFilePath: algorithm.js
+    files:
+      package.json: |
+        {
+          "name": "algo-06-linear-selection",
+          "private": true,
+          "version": "1.0.0",
+          "type": "module",
+          "scripts": {
+            "dev": "vite --host 0.0.0.0 --port 5173 --strictPort"
+          },
+          "devDependencies": {
+            "vite": "5.4.21"
+          }
+        }
+      index.html: |
+        <!doctype html>
+        <html lang="my">
+          <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>Lesson 06: QuickSelect & BFPRT 5-Group Grid Lab</title>
+            <link rel="stylesheet" href="/style.css" />
+          </head>
+          <body>
+            <main class="lab">
+              <header class="lab-head">
+                <p class="eyebrow">CLRS Ch. 9.2–9.3 · Erickson Ch. 1.8 · DPV Ch. 2.4</p>
+                <h1 data-testid="lab-title">QuickSelect &amp; BFPRT 5-Group Grid Lab</h1>
+              </header>
+
+              <section class="card" data-testid="bfprt-panel">
+                <div class="card-head">
+                  <h2>1. BFPRT 5-Element Columns Grid (n = 25)</h2>
+                  <span class="badge info" data-testid="bfprt-badge">5 GROUPS OF 5</span>
+                </div>
+                <div class="grid5" data-testid="bfprt-grid"></div>
+                <div class="btn-row">
+                  <button type="button" class="pill active" data-testid="bfprt-raw-btn">Sorted Columns</button>
+                  <button type="button" class="pill" data-testid="bfprt-med-btn">Mark Medians (M)</button>
+                  <button type="button" class="pill" data-testid="bfprt-cut-btn">Show 30% Cut</button>
+                </div>
+                <p class="sub" data-testid="bfprt-note">Each column of 5 is sorted top-to-bottom and ordered left-to-right by its median.</p>
+              </section>
+
+              <section class="card" data-testid="sel-panel">
+                <div class="card-head">
+                  <h2>2. Find Median (k = 64th of n = 128) Without Sorting</h2>
+                  <button type="button" class="btn primary" data-testid="run-sel-btn">Run Selection</button>
+                </div>
+                <div class="two-col">
+                  <div class="metric-box">
+                    <small>Sort + Index O(n log n)</small>
+                    <strong class="amber-t" data-testid="sel-ms-comps">—</strong>
+                    <span class="sub-m" data-testid="sel-ms-val">Median: —</span>
+                  </div>
+                  <div class="metric-box">
+                    <small>QuickSelect O(n) Expected</small>
+                    <strong class="green-t" data-testid="sel-qs-comps">—</strong>
+                    <span class="sub-m" data-testid="sel-qs-val">Median: —</span>
+                  </div>
+                </div>
+                <p class="sub" data-testid="sel-note">Press Run Selection to compare Full Merge Sort vs QuickSelect.</p>
+              </section>
+            </main>
+            <script type="module" src="/main.js"></script>
+          </body>
+        </html>
+      style.css: |
+        * { box-sizing: border-box; }
+        body {
+          margin: 0;
+          background: #0b1120;
+          color: #e2e8f0;
+          font-family: "Noto Sans Myanmar", system-ui, -apple-system, sans-serif;
+          line-height: 1.4;
+        }
+        .lab {
+          max-width: 520px;
+          margin: 0 auto;
+          padding: 12px 14px 16px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+        .eyebrow {
+          margin: 0 0 2px;
+          font-size: 10.5px;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+          color: #38bdf8;
+          font-weight: 700;
+        }
+        h1 { margin: 0; font-size: 16.5px; color: #f8fafc; }
+        .card {
+          background: #131c31;
+          border: 1px solid #1e293b;
+          border-radius: 12px;
+          padding: 10px 12px;
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+        }
+        .card-head {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 8px;
+        }
+        .card-head h2 { margin: 0; font-size: 13px; color: #f8fafc; }
+        .badge {
+          font-size: 10px;
+          font-weight: 800;
+          padding: 2px 8px;
+          border-radius: 999px;
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+        .badge.info { background: #0c2b4a; color: #7dd3fc; }
+        .badge.pass { background: #14532d; color: #86efac; }
+        .grid5 {
+          display: grid;
+          grid-template-columns: repeat(5, 1fr);
+          gap: 5px;
+        }
+        .gcell {
+          border-radius: 7px;
+          padding: 6px 2px;
+          text-align: center;
+          font-family: ui-monospace, monospace;
+          font-size: 12px;
+          font-weight: 700;
+          border: 1px solid #334155;
+          background: #0f172a;
+          color: #cbd5e1;
+          transition: all 0.2s ease;
+        }
+        .gcell.med { background: #2e1065; border-color: #a78bfa; color: #ddd6fe; }
+        .gcell.mom { background: #f59e0b; border-color: #fde047; color: #090f1d; font-weight: 900; }
+        .gcell.le { background: #14532d; border-color: #4ade80; color: #dcfce7; }
+        .gcell.ge { background: #450a0a; border-color: #f87171; color: #fee2e2; }
+        .btn-row { display: flex; gap: 6px; flex-wrap: wrap; }
+        .pill, .btn {
+          border: 1px solid #334155;
+          border-radius: 8px;
+          padding: 5px 9px;
+          font-size: 11px;
+          font-weight: 600;
+          cursor: pointer;
+          color: #e2e8f0;
+          background: #0f172a;
+        }
+        .pill.active { border-color: #38bdf8; background: #0c2b4a; color: #7dd3fc; }
+        .btn.primary { background: #1d4ed8; border-color: #3b82f6; color: #fff; }
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .metric-box {
+          background: #0f172a;
+          border: 1px solid #1e293b;
+          border-radius: 8px;
+          padding: 8px 10px;
+          display: flex;
+          flex-direction: column;
+          gap: 3px;
+        }
+        .metric-box small { font-size: 10px; color: #94a3b8; }
+        .metric-box strong { font-size: 16px; font-family: ui-monospace, monospace; }
+        .sub-m { font-size: 11px; color: #94a3b8; font-family: ui-monospace, monospace; }
+        .amber-t { color: #fbbf24; }
+        .green-t { color: #4ade80; }
+        .sub { margin: 0; font-size: 11px; color: #94a3b8; }
+      algorithm.js: |
+        // CLRS 4th ed., Ch. 9.2–9.3 · Erickson Ch. 1.8 · DPV Ch. 2.4
+        // 5 columns of 5 sorted vertically, ordered by column medians [6, 9, 13, 17, 21]
+
+        export const BFPRT_GRID = [
+          [1, 3, 5, 11, 14],
+          [2, 4, 8, 12, 16],
+          [6, 9, 13, 17, 21],
+          [7, 10, 15, 19, 23],
+          [18, 20, 22, 24, 25],
+        ];
+
+        export const TARGET_K = 63;
+
+        export const DATASET_128 = Array.from(
+          { length: 128 },
+          (_, i) => ((i * 53 + 17) % 128) + 1,
+        );
+
+        export function makeRng(seed = 99) {
+          let s = seed >>> 0;
+          return () => {
+            s = (s * 1664525 + 1013904223) >>> 0;
+            return s / 4294967296;
+          };
+        }
+
+        export function mergeSortSelect(input, kIndex) {
+          let comps = 0;
+          function sort(list) {
+            if (list.length <= 1) return list;
+            const mid = Math.floor(list.length / 2);
+            const left = sort(list.slice(0, mid));
+            const right = sort(list.slice(mid));
+            const out = [];
+            let i = 0;
+            let j = 0;
+            while (i < left.length && j < right.length) {
+              comps += 1;
+              if (left[i] <= right[j]) out.push(left[i++]);
+              else out.push(right[j++]);
+            }
+            while (i < left.length) out.push(left[i++]);
+            while (j < right.length) out.push(right[j++]);
+            return out;
+          }
+          const sorted = sort(input);
+          return { val: sorted[kIndex], comps };
+        }
+
+        // CLRS Ch. 9.2 — RANDOMIZED-SELECT: recurses on ONLY ONE side => Expected O(n)!
+        export function quickSelect(input, kIndex) {
+          return { val: null, comps: 0 };
+        }
+      main.js: |
+        import {
+          BFPRT_GRID,
+          DATASET_128,
+          TARGET_K,
+          mergeSortSelect,
+          quickSelect,
+        } from "./algorithm.js";
+
+        const gridEl = document.querySelector('[data-testid="bfprt-grid"]');
+        const badgeEl = document.querySelector('[data-testid="bfprt-badge"]');
+        const bfprtNoteEl = document.querySelector('[data-testid="bfprt-note"]');
+        const msCompsEl = document.querySelector('[data-testid="sel-ms-comps"]');
+        const msValEl = document.querySelector('[data-testid="sel-ms-val"]');
+        const qsCompsEl = document.querySelector('[data-testid="sel-qs-comps"]');
+        const qsValEl = document.querySelector('[data-testid="sel-qs-val"]');
+        const selNoteEl = document.querySelector('[data-testid="sel-note"]');
+
+        const modeButtons = {
+          raw: document.querySelector('[data-testid="bfprt-raw-btn"]'),
+          med: document.querySelector('[data-testid="bfprt-med-btn"]'),
+          cut: document.querySelector('[data-testid="bfprt-cut-btn"]'),
+        };
+
+        let mode = "raw";
+
+        function renderGrid(nextMode) {
+          mode = nextMode;
+          gridEl.innerHTML = "";
+          for (let r = 0; r < 5; r += 1) {
+            for (let c = 0; c < 5; c += 1) {
+              const cell = document.createElement("div");
+              let cls = "gcell";
+              if (mode === "med") {
+                if (r === 2 && c === 2) cls += " mom";
+                else if (r === 2) cls += " med";
+              } else if (mode === "cut") {
+                if (r === 2 && c === 2) cls += " mom";
+                else if (r <= 2 && c <= 2) cls += " le";
+                else if (r >= 2 && c >= 2) cls += " ge";
+              }
+              cell.className = cls;
+              cell.textContent = String(BFPRT_GRID[r][c]);
+              gridEl.append(cell);
+            }
+          }
+
+          if (mode === "raw") {
+            badgeEl.textContent = "5 GROUPS OF 5";
+            badgeEl.className = "badge info";
+            bfprtNoteEl.textContent = "Each column of 5 is sorted top-to-bottom and ordered left-to-right by its median.";
+          } else if (mode === "med") {
+            badgeEl.textContent = "M = 13 (MoM)";
+            badgeEl.className = "badge info";
+            bfprtNoteEl.textContent = "Middle row = 5 column medians [6, 9, 13, 17, 21]. Median-of-Medians M = 13!";
+          } else {
+            badgeEl.textContent = "≥ 30% CUT GUARANTEED";
+            badgeEl.className = "badge pass";
+            bfprtNoteEl.textContent = "Green top-left (9 ≤ 13) & red bottom-right (9 ≥ 13): at least 30% pruned in worst case!";
+          }
+
+          Object.entries(modeButtons).forEach(([k, btn]) => {
+            btn.classList.toggle("active", k === mode);
+          });
+        }
+
+        modeButtons.raw.addEventListener("click", () => renderGrid("raw"));
+        modeButtons.med.addEventListener("click", () => renderGrid("med"));
+        modeButtons.cut.addEventListener("click", () => renderGrid("cut"));
+
+        document.querySelector('[data-testid="run-sel-btn"]').addEventListener("click", () => {
+          const ms = mergeSortSelect(DATASET_128, TARGET_K);
+          const qs = quickSelect(DATASET_128, TARGET_K);
+          msCompsEl.textContent = `${ms.comps} comps`;
+          msValEl.textContent = `Median: ${ms.val}`;
+          if (qs.val === null) {
+            qsCompsEl.textContent = "PENDING";
+            qsValEl.textContent = "Median: —";
+            selNoteEl.textContent = `Full Merge Sort took ${ms.comps} comps just to read index 63. Implement QuickSelect!`;
+          } else {
+            qsCompsEl.textContent = `${qs.comps} comps`;
+            qsValEl.textContent = `Median: ${qs.val} (EXACT)`;
+            selNoteEl.textContent = `QuickSelect found median ${qs.val} in ${qs.comps} comps vs ${ms.comps} (Merge Sort)!`;
+          }
+        });
+
+        renderGrid("raw");
+      study-notes.md: |
+        # Lesson 06: Order Statistics — QuickSelect O(n) နဲ့ Median-of-Medians (BFPRT)
+
+        ## ကိုးကားစာအုပ်များ (Canonical Books)
+        1. **CLRS (4th ed.)** — *Introduction to Algorithms*, Ch. 9.2 (Randomized-Select) & Ch. 9.3 (Worst-Case Linear Selection)
+        2. **Jeff Erickson** — *Algorithms*, Ch. 1.8 (Selection — QuickSelect & MomSelect)
+        3. **Dasgupta, Papadimitriou & Vazirani (DPV)** — *Algorithms*, Ch. 2.4 (Medians)
+        4. **Tim Roughgarden** — *Algorithms Illuminated*, Part 1, Ch. 6 (Linear-Time Selection)
+
+        ## ၁။ QuickSelect ဘာလို့ O(n log n) မဟုတ်ဘဲ O(n) ဖြစ်တာလဲ?
+        - QuickSort က Partition ပြီး ၂ ခြမ်းလုံး Recurse ခေါ် (`2T(n/2) + n = O(n log n)`)။
+        - QuickSelect က `k` ရှိတဲ့ **၁ ခြမ်းတည်း** ကိုသာ Recurse ခေါ် (`T(n) = T(3n/4) + n`)!
+        - Geometric Series (`r = 3/4 < 1`): `n + (3/4)n + (3/4)²n + … ≤ 4n = O(n)`!
+
+        ## ၂။ BFPRT Median-of-Medians (1973) — Worst-Case O(n)
+        - ၅ လုံးတစ်စု (`⌈n/5⌉` စု) ခွဲ၊ စုတိုင်းရဲ့ Median ရှာပြီး Median-of-Medians `M` ကို pivot ရွေး။
+        - အနည်းဆုံး `3n/10 − 6` လုံး ဖယ်ထုတ်နိုင် → ကျန်အများဆုံး `7n/10 + 6`။
+        - `T(n) ≤ T(n/5) + T(7n/10) + c·n` → `1/5 + 7/10 = 9/10 < 1` ဖြစ်လို့ **O(n) Worst-Case**!
+        - ၃ လုံးတစ်စု ခွဲရင် `1/3 + 2/3 = 1` ဖြစ်ပြီး `O(n log n)` ပြန်ဖြစ်သွား (CLRS Exercise 9.3-1)!
+
+        ## ၃။ ကိုယ်တိုင် စမ်းသပ်ရန် (Pause & Try)
+        - `main.js` ထဲက `63` (p50 median) ကို `121` (p95 latency!) ပြောင်းပြီး Run Selection နှိပ်ကြည့်ပါ — QuickSelect က p95 ကိုလည်း O(n) အတွင်း တိုက်ရိုက် ရှာပေးတာကို စစ်ဆေးပါ။
+
+  slides:
+    - id: s1-selection-motivation
+      contentType: html
+      name: "Order Statistics — Sorting မလုပ်ဘဲ Median နဲ့ p95 ကို O(n) နဲ့ ရှာမယ်"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 26px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .math{font:700 26px ui-monospace,monospace;fill:#fde047}
+            .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
+            .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="90" y="78" class="tag" fill="#38bdf8">MODULE 2 · LESSON 06 · CLRS CH. 9 · DPV CH. 2.4 · ROUGHGARDEN PT. 1 CH. 6</text>
+          <text x="90" y="138" class="title">k-th Smallest (Median, p95) ကို ရှာဖို့ Array တစ်ခုလုံး Sort လုပ်စရာ မလိုပါ!</text>
+
+          <rect x="90" y="195" width="690" height="580" rx="24" fill="#241218" stroke="#f87171" stroke-width="2.5"/>
+          <text x="130" y="248" class="tag" fill="#f87171">NAIVE APPROACH · SORT EVERYTHING FIRST</text>
+          <text x="130" y="305" class="h2" fill="#fca5a5">Merge Sort / QuickSort + A[k]</text>
+          <text x="130" y="362" class="body">• k ခုမြောက် အငယ်ဆုံး တစ်လုံးတည်း လိုချင်တာကို</text>
+          <text x="130" y="402" class="body">  element n လုံးလုံး အစဉ်လိုက် စီပစ်လိုက်ရ</text>
+          <text x="130" y="458" class="math" fill="#f87171">T(n) = 2·T(n/2) + Θ(n) = Θ(n log n)</text>
+          <rect x="130" y="505" width="610" height="225" rx="16" fill="#171015" stroke="#ef4444" stroke-width="2"/>
+          <text x="160" y="555" class="h2" fill="#fde047">Information-Theoretic Question:</text>
+          <text x="160" y="605" class="body">• Sorting မှာ n! အစဉ် ခွဲရလို့ Ω(n log n) လိုခဲ့</text>
+          <text x="160" y="645" class="body">• Selection မှာ အဖြေက ၁ ခုတည်း — ဖြစ်နိုင်ခြေ n ခုသာ!</text>
+          <text x="160" y="692" class="body" fill="#86efac">→ Lower bound က Ω(n) ပဲ ရှိ — O(n) နဲ့ ရှာနိုင်မလား?</text>
+
+          <rect x="820" y="195" width="690" height="580" rx="24" fill="#0d2620" stroke="#4ade80" stroke-width="3"/>
+          <text x="860" y="248" class="tag" fill="#4ade80">QUICKSELECT (HOARE 1961 · CLRS CH. 9.2)</text>
+          <text x="860" y="305" class="h2" fill="#86efac">Partition ပြီး ၁ ခြမ်းတည်းသာ ဆက်ရှာ (Prune the Other Half!)</text>
+          <text x="860" y="362" class="body">• Pivot index q ရောက်တဲ့အခါ ၃ မျိုးပဲ ဖြစ်နိုင်:</text>
+          <text x="860" y="408" class="body" fill="#86efac">  1. k == q → ချက်ချင်း တွေ့ပြီ! Return A[q]</text>
+          <text x="860" y="448" class="body" fill="#7dd3fc">  2. k &lt; q → ညာခြမ်းတစ်ခုလုံး လွှင့်ပစ်၊ ဘယ်ခြမ်းပဲ ရှာ!</text>
+          <text x="860" y="488" class="body" fill="#fde047">  3. k &gt; q → ဘယ်ခြမ်းတစ်ခုလုံး လွှင့်ပစ်၊ ညာခြမ်းပဲ ရှာ!</text>
+
+          <rect x="860" y="535" width="610" height="195" rx="16" fill="#102a24" stroke="#4ade80" stroke-width="2"/>
+          <text x="890" y="585" class="math" fill="#4ade80">Good Split (middle 50%): Size ≤ (3/4) n</text>
+          <text x="890" y="635" class="math" fill="#7dd3fc">Work = n + (3/4)n + (3/4)²n + …</text>
+          <text x="890" y="685" class="math" fill="#fde047">     = n / (1 − 3/4) = 4n = O(n) !</text>
+          <text x="890" y="718" class="body" style="font-size:17px">(Pr[Good Pivot] = 1/2 ⇒ Expected 2 trials per phase ⇒ E[T(n)] ≤ 8n)</text>
+
+          <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
+          <text x="116" y="844" class="cite">Books: CLRS 4th ed., Ch. 9.2 (Randomized-Select) · DPV Ch. 2.4 (Medians) · Roughgarden Pt. 1 Ch. 6</text>
+        </svg>
+
+    - id: s2-bfprt-grid-proof
+      contentType: html
+      name: "BFPRT (1973) Median-of-Medians — 30% အာမခံ ဖယ်ထုတ်ခြင်းနဲ့ 1/5 + 7/10 < 1"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 25px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .math{font:700 23px ui-monospace,monospace;fill:#fde047}
+            .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
+            .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="90" y="78" class="tag" fill="#fbbf24">BLUM–FLOYD–PRATT–RIVEST–TARJAN (1973) · CLRS CH. 9.3 · ERICKSON CH. 1.8</text>
+          <text x="90" y="138" class="title">Randomization မသုံးဘဲ Worst-Case O(n) ဘယ်လို အာမခံမလဲ — BFPRT 5-Group Magic</text>
+
+          <!-- Left: Visual 5x5 grid diagram -->
+          <rect x="90" y="195" width="660" height="580" rx="24" fill="#111d35" stroke="#a78bfa" stroke-width="2.5"/>
+          <text x="130" y="246" class="tag" fill="#c4b5fd">1. THE 5-ELEMENT COLUMNS DIAGRAM (CLRS FIG. 9.1)</text>
+
+          <!-- 5x5 circles: top-left 3x3 green (<= M), center M gold, bottom-right 3x3 red (>= M) -->
+          <g transform="translate(185, 290)">
+            <!-- Green quadrant box -->
+            <rect x="-18" y="-18" width="276" height="222" rx="16" fill="#0d281f" stroke="#4ade80" stroke-width="2.5" stroke-dasharray="8 5"/>
+            <!-- Red quadrant box -->
+            <rect x="202" y="142" width="276" height="222" rx="16" fill="#2a1216" stroke="#f87171" stroke-width="2.5" stroke-dasharray="8 5"/>
+
+            <!-- Row 0 -->
+            <circle cx="20" cy="20" r="20" fill="#22c55e"/><circle cx="120" cy="20" r="20" fill="#22c55e"/><circle cx="220" cy="20" r="20" fill="#22c55e"/>
+            <circle cx="320" cy="20" r="20" fill="#475569"/><circle cx="420" cy="20" r="20" fill="#475569"/>
+            <!-- Row 1 -->
+            <circle cx="20" cy="95" r="20" fill="#22c55e"/><circle cx="120" cy="95" r="20" fill="#22c55e"/><circle cx="220" cy="95" r="20" fill="#22c55e"/>
+            <circle cx="320" cy="95" r="20" fill="#475569"/><circle cx="420" cy="95" r="20" fill="#475569"/>
+            <!-- Row 2 (Medians) -->
+            <circle cx="20" cy="170" r="20" fill="#22c55e"/><circle cx="120" cy="170" r="20" fill="#22c55e"/>
+            <circle cx="220" cy="170" r="24" fill="#fbbf24" stroke="#ffffff" stroke-width="3"/>
+            <text x="220" y="178" text-anchor="middle" font-size="22" font-weight="900" fill="#090f1d">M</text>
+            <circle cx="320" cy="170" r="20" fill="#ef4444"/><circle cx="420" cy="170" r="20" fill="#ef4444"/>
+            <!-- Row 3 -->
+            <circle cx="20" cy="245" r="20" fill="#475569"/><circle cx="120" cy="245" r="20" fill="#475569"/>
+            <circle cx="220" cy="245" r="20" fill="#ef4444"/><circle cx="320" cy="245" r="20" fill="#ef4444"/><circle cx="420" cy="245" r="20" fill="#ef4444"/>
+            <!-- Row 4 -->
+            <circle cx="20" cy="320" r="20" fill="#475569"/><circle cx="120" cy="320" r="20" fill="#475569"/>
+            <circle cx="220" cy="320" r="20" fill="#ef4444"/><circle cx="320" cy="320" r="20" fill="#ef4444"/><circle cx="420" cy="320" r="20" fill="#ef4444"/>
+          </g>
+
+          <text x="130" y="706" class="body" fill="#86efac">• အစိမ်း ≥ 3 × (n/10) = 30% သည် M ထက် သေချာပေါက် ငယ်</text>
+          <text x="130" y="746" class="body" fill="#fca5a5">• အနီ ≥ 3 × (n/10) = 30% သည် M ထက် သေချာပေါက် ကြီး</text>
+
+          <!-- Right: Substitution Proof & Why 3 fails -->
+          <rect x="790" y="195" width="720" height="580" rx="24" fill="#111d35" stroke="#4ade80" stroke-width="2.5"/>
+          <text x="830" y="246" class="tag" fill="#4ade80">2. TWO-TERM RECURRENCE PROOF (1/5 + 7/10 = 9/10 &lt; 1!)</text>
+          <rect x="830" y="280" width="640" height="225" rx="16" fill="#0d1729" stroke="#4ade80" stroke-width="2"/>
+          <text x="860" y="328" class="math" fill="#e2e8f0">T(n) ≤ T(⌈n/5⌉) + T(7n/10 + 6) + a·n</text>
+          <text x="860" y="376" class="math" fill="#7dd3fc">Guess T(n) ≤ c·n:  (Substitution Induction)</text>
+          <text x="860" y="422" class="math" fill="#7dd3fc">T(n) ≤ c(n/5) + c(7n/10) + a·n = (9/10)c·n + a·n</text>
+          <text x="860" y="476" class="math" fill="#4ade80">     = c·n − (c/10 − a)·n ≤ c·n  (for c ≥ 10a) Q.E.D.!</text>
+
+          <rect x="830" y="535" width="640" height="210" rx="16" fill="#2a1419" stroke="#f87171" stroke-width="2"/>
+          <text x="860" y="582" class="h2" fill="#fca5a5">ဘာလို့ ၅ လုံးစု ရွေးပြီး ၃ လုံးစု မရွေးတာလဲ? (CLRS Ex. 9.3-1)</text>
+          <text x="860" y="630" class="body">• ၃ လုံးစု ခွဲရင် ၂/၆ = ၁/၃ ပဲ ဖယ်နိုင် → ကျန် 2n/3</text>
+          <text x="860" y="672" class="math" fill="#fca5a5">T(n) = T(n/3) + T(2n/3) + a·n   (1/3 + 2/3 = 1!)</text>
+          <text x="860" y="716" class="body" fill="#fde047">→ အလွှာတိုင်း အလုပ် n ပြန်ဖြစ်ပြီး Θ(n log n) ပြန်ကျသွားတယ်!</text>
+
+          <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
+          <text x="116" y="844" class="cite">Books: CLRS 4th ed., Ch. 9.3 (Fig. 9.1 &amp; Exercise 9.3-1) · Jeff Erickson, Algorithms Ch. 1.8</text>
+        </svg>
+
+    - id: s3-senior-selection
+      contentType: html
+      name: "Senior Engineer အမြင် — C++ std::nth_element (Introselect) နဲ့ Streaming p95"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 26px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
+            .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="90" y="78" class="tag" fill="#38bdf8">SENIOR ENGINEER REALITY · CLRS CH. 9 · SKIENA · ROUGHGARDEN</text>
+          <text x="90" y="138" class="title">လက်တွေ့ Production စနစ်တွေမှာ QuickSelect နဲ့ BFPRT ကို ဘယ်လို ပေါင်းသုံးသလဲ</text>
+
+          <rect x="90" y="205" width="445" height="560" rx="24" fill="#111d35" stroke="#fbbf24" stroke-width="2.5"/>
+          <text x="125" y="260" class="tag" fill="#fbbf24">01 · INTROSELECT (C++ STD)</text>
+          <text x="125" y="315" class="h2" fill="#fde047">QuickSelect + BFPRT Fallback</text>
+          <text x="125" y="375" class="body">BFPRT က constant c ကြီးလို့ ပုံမှန်</text>
+          <text x="125" y="415" class="body">အချိန်မှာ QuickSelect က 4× ပိုမြန်။</text>
+          <text x="125" y="455" class="body">ဒါပေမဲ့ Worst-case O(n²) မဖြစ်အောင်:</text>
+          <text x="125" y="530" class="body" fill="#fde047">Musser's Introselect:</text>
+          <text x="125" y="575" class="body">QuickSelect နဲ့ စပြီး နှေးလာတာနဲ့</text>
+          <text x="125" y="615" class="body">BFPRT Median-of-Medians ပြောင်း!</text>
+          <text x="125" y="655" class="body">Fast in practice + O(n) worst-case!</text>
+
+          <rect x="577" y="205" width="445" height="560" rx="24" fill="#111d35" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="612" y="260" class="tag" fill="#38bdf8">02 · OBSERVABILITY P95 / P99</text>
+          <text x="612" y="315" class="h2" fill="#7dd3fc">Latency Percentiles at Scale</text>
+          <text x="612" y="375" class="body">API request ၁၀ သန်းရဲ့ p95 နဲ့ p99</text>
+          <text x="612" y="415" class="body">latency ကို တွက်ဖို့ အကုန် sort</text>
+          <text x="612" y="455" class="body">လုပ်စရာ မလို — nth_element O(n)!</text>
+          <text x="612" y="530" class="body" fill="#7dd3fc">Streaming Data:</text>
+          <text x="612" y="575" class="body">RAM ထဲ မဆံ့တဲ့ stream တွေမှာ</text>
+          <text x="612" y="615" class="body">t-digest / DDSketch quantiles သုံး</text>
+          <text x="612" y="655" class="body">(O(1) memory approximation)!</text>
+
+          <rect x="1064" y="205" width="445" height="560" rx="24" fill="#111d35" stroke="#4ade80" stroke-width="2.5"/>
+          <text x="1099" y="260" class="tag" fill="#4ade80">03 · WORST-CASE O(n log n) QS</text>
+          <text x="1099" y="315" class="h2" fill="#86efac">BFPRT ကို QuickSort Pivot သုံး!</text>
+          <text x="1099" y="375" class="body">BFPRT နဲ့ exact median ကို O(n)</text>
+          <text x="1099" y="415" class="body">အတွင်း ရှာပြီး QuickSort pivot ထားရင်:</text>
+          <text x="1099" y="455" class="body">T(n) = 2·T(n/2) + Θ(n) ဖြစ်သွား!</text>
+          <text x="1099" y="530" class="body" fill="#86efac">Theoretical Milestone (CLRS 9.3):</text>
+          <text x="1099" y="575" class="body">Deterministic QuickSort ကိုတောင်</text>
+          <text x="1099" y="615" class="body">Guaranteed Worst-Case O(n log n)</text>
+          <text x="1099" y="655" class="body">ဖြစ်အောင် သက်သေပြနိုင်ခဲ့တယ်!</text>
+
+          <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
+          <text x="116" y="844" class="cite">Books: CLRS 4e Ch. 9.3 · David Musser (Introselect) · Tim Roughgarden, Algorithms Illuminated Pt. 1 Ch. 6</text>
+        </svg>
+
+    - id: s4-recap
+      contentType: html
+      name: "Lesson 06 အနှစ်ချုပ်နဲ့ စာအုပ်ကိုးကားစာရင်း"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <style>
+            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 26px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
+            .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
+          </style>
+          <rect width="1600" height="900" class="bg"/>
+          <text x="90" y="78" class="tag" fill="#38bdf8">LESSON 06 RECAP · LINEAR-TIME SELECTION MASTERED</text>
+          <text x="90" y="138" class="title">ဒီသင်ခန်းစာက ယူသွားရမယ့် အနှစ်ချုပ် ၄ ချက်</text>
+
+          <rect x="90" y="195" width="690" height="135" rx="18" fill="#111d35" stroke="#4ade80" stroke-width="2.5"/>
+          <text x="125" y="245" class="h2" fill="#86efac">၁။ ၁ ခြမ်းတည်း Recurse ⇒ O(n)</text>
+          <text x="125" y="290" class="body">n + (3/4)n + (3/4)²n + … ≤ 4n — Geometric Pruning!</text>
+
+          <rect x="90" y="355" width="690" height="135" rx="18" fill="#111d35" stroke="#a78bfa" stroke-width="2.5"/>
+          <text x="125" y="405" class="h2" fill="#c4b5fd">၂။ BFPRT 5-Group Grid ≥ 30% Cut</text>
+          <text x="125" y="450" class="body">1/5 + 7/10 = 9/10 &lt; 1 ကြောင့် Worst-Case O(n) အာမခံ</text>
+
+          <rect x="90" y="515" width="690" height="135" rx="18" fill="#111d35" stroke="#f87171" stroke-width="2.5"/>
+          <text x="125" y="565" class="h2" fill="#fca5a5">၃။ ၃ လုံးစု ဘာလို့ မအောင်မြင်လဲ</text>
+          <text x="125" y="610" class="body">1/3 + 2/3 = 1 ဖြစ်သွားပြီး Θ(n log n) ပြန်ကျသွား</text>
+
+          <rect x="90" y="675" width="690" height="105" rx="18" fill="#111d35" stroke="#fbbf24" stroke-width="2.5"/>
+          <text x="125" y="720" class="h2" fill="#fde047">၄။ Production Introselect</text>
+          <text x="125" y="758" class="body">C++ std::nth_element = QuickSelect speed + BFPRT worst-case safety</text>
+
+          <rect x="820" y="195" width="690" height="585" rx="24" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+          <text x="860" y="250" class="tag" fill="#fbbf24">LESSON 06 CANONICAL BOOK REFERENCES</text>
+          <text x="860" y="315" class="h2" fill="#f8fafc">• CLRS (4th ed.)</text>
+          <text x="884" y="350" class="body">Ch. 9.2 (Randomized-Select) &amp; Ch. 9.3 (Worst-Case O(n))</text>
+          <text x="860" y="410" class="h2" fill="#f8fafc">• Jeff Erickson</text>
+          <text x="884" y="445" class="body">Algorithms, Ch. 1.8 (Selection &amp; MomSelect)</text>
+          <text x="860" y="505" class="h2" fill="#f8fafc">• Dasgupta, Papadimitriou &amp; Vazirani</text>
+          <text x="884" y="540" class="body">Algorithms, Ch. 2.4 (Medians)</text>
+          <text x="860" y="600" class="h2" fill="#f8fafc">• Tim Roughgarden</text>
+          <text x="884" y="635" class="body">Algorithms Illuminated, Part 1, Ch. 6</text>
+          <rect x="860" y="680" width="610" height="72" rx="14" fill="#17253f" stroke="#38bdf8" stroke-width="2"/>
+          <text x="890" y="725" class="body" fill="#7dd3fc">Next Lesson 07 → Binary Heaps &amp; Floyd's O(n) Build-Heap Proof</text>
+
+          <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
+          <text x="116" y="844" class="cite">Algorithm Analysis &amp; Design (Burmese) · Lesson 06 Complete — Try p95 (index 121) in main.js!</text>
+        </svg>
+
+  whiteboardAssets:
+    # Board 1 — Why 1/5 + 7/10 = 9/10 < 1 gives O(n) Geometric Collapse (strictly inside 250..1100, 150..650)
+    - {
+        id: m-title,
+        kind: text,
+        x: 265,
+        y: 162,
+        width: 820,
+        height: 46,
+        text: "BFPRT Tree: 1/5 + 7/10 = 9/10 < 1",
+        fontSize: 36,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: m-l0,
+        kind: rectangle,
+        x: 270,
+        y: 235,
+        width: 790,
+        height: 68,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: m-l0-t,
+        kind: text,
+        align: center,
+        x: 270,
+        y: 252,
+        width: 790,
+        height: 36,
+        text: "Level 0: 1.00 * n",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: m-l1,
+        kind: rectangle,
+        x: 270,
+        y: 325,
+        width: 710,
+        height: 68,
+        rounded: true,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: m-l1-t,
+        kind: text,
+        align: center,
+        x: 270,
+        y: 342,
+        width: 710,
+        height: 36,
+        text: "Level 1: (1/5 + 7/10)n = 0.90 * n",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: m-l2,
+        kind: rectangle,
+        x: 270,
+        y: 415,
+        width: 640,
+        height: 68,
+        rounded: true,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: m-l2-t,
+        kind: text,
+        align: center,
+        x: 270,
+        y: 432,
+        width: 640,
+        height: 36,
+        text: "Level 2: (0.9)^2 * n = 0.81 * n",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: m-sum,
+        kind: rectangle,
+        x: 270,
+        y: 510,
+        width: 815,
+        height: 105,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: m-sum-t,
+        kind: text,
+        align: center,
+        x: 270,
+        y: 544,
+        width: 815,
+        height: 38,
+        text: "Total <= n / (1 - 0.9) = 10*n = O(n)!",
+        fontSize: 30,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: m-chk,
+        kind: freedraw,
+        stroke: check,
+        x: 1020,
+        y: 538,
+        width: 44,
+        height: 44,
+        strokeColor: "#2f9e44",
+      }
+
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 9606
+
+runtime:
+  kind: webcontainer
+  adapterVersion: 1
+  defaultMode: live
+  initCommand: pnpm install
+  runCommand: pnpm dev
+  expectedPort: 5173
+  environment: {}
+
+scenes:
+  - id: selection-without-sorting
+    chapter: Order Statistics — Sorting မလုပ်ဘဲ QuickSelect O(n) ဖြင့် ရှာခြင်း
+    narration: >-
+      [[mark:s1-start]] မင်္ဂလာပါ ခင်ဗျာ။ Algorithm Analysis and Design သင်ခန်းစာ ၆ ကနေ
+      ကြိုဆိုပါတယ်။ သင်ခန်းစာ ၅ မှာ Randomized QuickSort ဟာ Expected O of n log n ဖြစ်ကြောင်း
+      သက်သေပြခဲ့ပါတယ်။ [[mark:s1-q]] ဒီနေ့မှာ မေးခွန်းအသစ် တစ်ခု မေးမယ်။ မစီရသေးတဲ့ array
+      တစ်ခုထဲက အလယ်ကိန်း Median ဒါမှမဟုတ် p95 latency ကို ရှာချင်ရင် array တစ်ခုလုံးကို
+      O of n log n နဲ့ Sort လုပ်စရာ တကယ် လိုသလား။
+      [[mark:s1-naive]] CLRS အခန်း ၉၊ Dasgupta၊ Papadimitriou၊ Vazirani အခန်း ၂ ဒသမ ၄ နဲ့
+      Tim Roughgarden အခန်း ၆ တို့မှာ အဖြေက မလိုပါဘူးလို့ သက်သေပြထားပါတယ်။ Sorting မှာ
+      n factorial အစဉ်လုံးကို ခွဲရလို့ Omega of n log n လိုခဲ့ပေမဲ့၊ k ခုမြောက် အငယ်ဆုံး
+      တစ်လုံးတည်း ရှာရာမှာတော့ Omega of n ပဲ လိုပါတယ်။
+      [[mark:s1-qs]] Tony Hoare ရဲ့ QuickSelect အကြံဉာဏ်က အရမ်းလှပါတယ်။ QuickSort လိုပဲ
+      ကျပန်း pivot နဲ့ Partition လုပ်ပါ။ ဒါပေမဲ့ ၂ ခြမ်းလုံး Recurse မခေါ်ဘဲ၊ k ရှိနေတဲ့
+      ၁ ခြမ်းတည်းကိုသာ ဆက်ရှာပြီး ကျန်တစ်ခြမ်းလုံးကို လွှင့်ပစ်လိုက်ပါတယ်။
+      [[mark:s1-geom]] Pivot ဟာ အလယ် ၅၀ ရာခိုင်နှုန်းထဲ ကျနိုင်ခြေ တစ်ဝက် ရှိပါတယ်။ အဲဒီလို
+      ကောင်းတဲ့ Pivot ရတိုင်း array အရွယ်က အနည်းဆုံး ၃ ပုံ ၄ ပုံ — 3 over 4 of n အထိ ကျုံ့သွားလို့၊
+      သင်ခန်းစာ ၃ က Geometric Series အရ n plus 3 over 4 n plus 3 over 4 squared n ဟာ 4 n ထက်
+      မကျော်ဘဲ Expected Linear Time O of n ဖြစ်သွားပါတယ်။
+    sources:
+      - {
+          title: "CLRS 4th ed. — Ch. 9.2 (Selection in Expected Linear Time — Randomized-Select)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+      - {
+          title: "Dasgupta, Papadimitriou & Vazirani (DPV) — Algorithms, Ch. 2.4 (Medians)",
+          url: "https://algorithmsbook.com/",
+        }
+      - {
+          title: "Tim Roughgarden — Algorithms Illuminated, Part 1, Ch. 6 (Linear-Time Selection)",
+          url: "https://www.algorithmsilluminated.org/",
+        }
+    actions:
+      - {
+          id: show-s1,
+          type: slide.show,
+          at: { mark: s1-start, offsetMs: -400 },
+          slideId: s1-selection-motivation,
+        }
+      - id: start-runtime
+        type: runtime.start
+        at: { mark: s1-q }
+        timeoutMs: 45000
+        retry: { maxAttempts: 2, delayMs: 500 }
+      - { id: pt-s1-naive, type: slide.point, at: { mark: s1-naive }, target: { x: 0.27, y: 0.62 } }
+      - { id: pt-s1-qs, type: slide.point, at: { mark: s1-qs }, target: { x: 0.73, y: 0.48 } }
+      - { id: pt-s1-geom, type: slide.point, at: { mark: s1-geom }, target: { x: 0.73, y: 0.72 } }
+
+  - id: bfprt-worst-case-linear
+    chapter: BFPRT (1973) Median-of-Medians — Worst-Case O(n) သက်သေပြချက် (CLRS Ch. 9.3)
+    narration: >-
+      [[mark:s2-open]] QuickSelect ဟာ Expected O of n ဖြစ်ပေမဲ့ ကံဆိုးရင် Worst-case O of n squared
+      ဖြစ်နိုင်သေးတယ်။ Randomization လုံးဝ မသုံးဘဲ Deterministic Worst-Case O of n ဖြစ်အောင်
+      လုပ်နိုင်မလား။ ၁၉၇၃ ခုနှစ်မှာ Turing Award ဆုရှင် ၄ ဦး ပါဝင်တဲ့ Blum၊ Floyd၊ Pratt၊
+      Rivest နဲ့ Tarjan — BFPRT ၅ ဦးက ဖြစ်နိုင်ကြောင်း သက်သေပြခဲ့ပါတယ်။ CLRS အခန်း ၉ ဒသမ ၃ နဲ့
+      Jeff Erickson အခန်း ၁ ဒသမ ၈ မှာ အသေးစိတ် ဖော်ပြထားပါတယ်။
+      [[mark:s2-grid]] ဘယ်ဘက်က ၅ လုံးတစ်စု ဇယားကို ကြည့်ပါ။ array ကို ၅ လုံးစီ တိုင်တွေ ခွဲပြီး
+      တိုင်တိုင်းကို အပေါ်မှအောက် စီလိုက်ပါ။ ပြီးရင် တိုင်တိုင်းရဲ့ အလယ်ကိန်း Median တွေကို
+      စုပြီး၊ အဲဒီ Median n over 5 လုံးရဲ့ Median ဖြစ်တဲ့ Median-of-Medians M ကို Recursive ရှာကာ
+      Pivot အဖြစ် သုံးပါတယ်။
+      [[mark:s2-cut]] ဘယ်ဘက်အပေါ် အစိမ်းရောင် ထောင့်ကို ကြည့်ပါ။ M ထက် ငယ်တဲ့ တိုင်တစ်ဝက်မှာ
+      တိုင်တိုင်းရဲ့ အပေါ် ၃ လုံးစီဟာ M ထက် သေချာပေါက် ငယ်လို့ အနည်းဆုံး ၃၀ ရာခိုင်နှုန်း —
+      3n over 10 လုံး ရှိပါတယ်။ အလားတူ ညာဘက်အောက် အနီရောင် ထောင့်မှာလည်း M ထက် ကြီးတဲ့
+      element အနည်းဆုံး ၃၀ ရာခိုင်နှုန်း ရှိပါတယ်။ ဒါကြောင့် ဘယ်ဘက်ခြမ်း လွှင့်ပစ်ပစ်
+      အများဆုံး 7n over 10 ပဲ ကျန်ပါတော့တယ်။
+      [[mark:s2-proof]] ဒါကြောင့် Recurrence က T of n less than or equal T of n over 5 plus
+      T of 7n over 10 plus a times n ဖြစ်လာပြီး၊ 1 over 5 plus 7 over 10 ဟာ 9 over 10 —
+      ၁ အောက် ငယ်နေလို့ Substitution Induction အရ Worst-case O of n ဖြစ်သွားပါတယ်။
+      [[mark:s2-why5]] CLRS Exercise 9.3-1 က နာမည်ကျော် မေးခွန်း — ၅ လုံးစုအစား ၃ လုံးစု ခွဲရင်
+      ဘာဖြစ်မလဲ။ 1 over 3 plus 2 over 3 ဟာ ၁ နဲ့ တိတိကျကျ ညီသွားလို့ အလွှာတိုင်း အလုပ် n
+      ပြန်ဖြစ်ပြီး Theta of n log n ပြန်ကျသွားပါတယ်။ ၅ ဟာ O of n ရစေတဲ့ အငယ်ဆုံး မဂဏန်း ဖြစ်ပါတယ်။
+      [[mark:wb1-open]] ဒီ 9 over 10 Geometric Collapse ကို Whiteboard မှာ မျက်စိနဲ့ မြင်သာအောင်
+      တစ်လွှာချင်း ဆွဲကြည့်ကြမယ်။ [[mark:wb1-l0]] Level 0 မှာ အလုပ် 1 times n ရှိပါတယ်။
+      [[mark:wb1-l1]] Level 1 မှာ Subproblem ၂ ခုပေါင်း 1 over 5 plus 7 over 10 — စုစုပေါင်း
+      ၀ ဒသမ ၉၀ times n ပဲ ကျန်ပါတယ်။ [[mark:wb1-l2]] Level 2 မှာ ၀ ဒသမ ၉ နှစ်ထပ် —
+      ၀ ဒသမ ၈၁ times n အထိ ထပ်ကျုံ့သွားပါတယ်။ [[mark:wb1-sum]] အလွှာအားလုံး ပေါင်းလိုက်တော့
+      n divided by 1 minus 0.9 — 10 n ထက် ဘယ်တော့မှ မကျော်ဘဲ Worst-case Linear O of n ဖြစ်သွားပါတယ်။
+      [[mark:open-lab]] အခု ညာဘက် Live Interactive Lab မှာ BFPRT ၅ လုံးတစ်စု ၂၅ လုံး ဇယားထဲက
+      အစိမ်းနဲ့ အနီ ၃၀ ရာခိုင်နှုန်း Cut Zone ကို ကိုယ်တိုင် နှိပ်ကြည့်ပြီး၊ QuickSelect ကို
+      algorithm.js ထဲ ရေးထည့်ကာ Merge Sort နဲ့ တိုက်ရိုက် ယှဉ်ပြိုင်ကြည့်ကြရအောင်ပါ။
+    sources:
+      - {
+          title: "CLRS 4th ed. — Ch. 9.3 (Selection in Worst-Case Linear Time, Fig. 9.1 & Exercise 9.3-1)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+      - {
+          title: "Jeff Erickson — Algorithms, Ch. 1.8 (Selection — MomSelect)",
+          url: "https://jeffe.cs.illinois.edu/teaching/algorithms/",
+        }
+    actions:
+      - { id: show-s2, type: slide.show, at: { mark: s2-open }, slideId: s2-bfprt-grid-proof }
+      - { id: pt-s2-grid, type: slide.point, at: { mark: s2-grid }, target: { x: 0.25, y: 0.52 } }
+      - { id: pt-s2-cut, type: slide.point, at: { mark: s2-cut }, target: { x: 0.25, y: 0.78 } }
+      - { id: pt-s2-proof, type: slide.point, at: { mark: s2-proof }, target: { x: 0.72, y: 0.48 } }
+      - { id: pt-s2-why5, type: slide.point, at: { mark: s2-why5 }, target: { x: 0.72, y: 0.76 } }
+      - { id: close-s2, type: slide.close, at: { mark: wb1-open } }
+      - {
+          id: wb1-open,
+          type: whiteboard.apply,
+          at: { mark: wb1-open },
+          open: true,
+          upsertIds: [m-title],
+          drawMs: 700,
+        }
+      - {
+          id: wb1-l0,
+          type: whiteboard.apply,
+          at: { mark: wb1-l0 },
+          upsertIds: [m-l0, m-l0-t],
+          drawMs: 800,
+        }
+      - {
+          id: wb1-l1,
+          type: whiteboard.apply,
+          at: { mark: wb1-l1 },
+          upsertIds: [m-l1, m-l1-t],
+          drawMs: 800,
+        }
+      - {
+          id: wb1-l2,
+          type: whiteboard.apply,
+          at: { mark: wb1-l2 },
+          upsertIds: [m-l2, m-l2-t],
+          drawMs: 800,
+        }
+      - {
+          id: wb1-sum,
+          type: whiteboard.apply,
+          at: { mark: wb1-sum },
+          upsertIds: [m-sum, m-sum-t, m-chk],
+          drawMs: 1100,
+        }
+      - { id: wb1-close, type: whiteboard.apply, at: { mark: open-lab }, open: false }
+      - id: wait-ready
+        type: runtime.waitForReady
+        at: { mark: open-lab }
+        timeoutMs: 30000
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: open-preview
+        type: preview.open
+        at: { afterAction: wait-ready }
+        timeoutMs: 10000
+        mode: docked
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: expect-lab-title
+        type: expect.preview
+        at: { afterAction: open-preview }
+        timeoutMs: 5000
+        target: { by: testId, value: lab-title }
+        textContains: "QuickSelect"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: collapse-dock
+        type: runtime.collapseDock
+        at: { afterAction: expect-lab-title }
+
+  - id: live-bfprt-and-quickselect-lab
+    chapter: လက်တွေ့ Lab — BFPRT 5-Group Grid နဲ့ QuickSelect O(n) ကုဒ် ဖြည့်ရေးမယ်
+    narration: >-
+      [[mark:l1-open]] ညာဘက် Live Lab အပေါ်အကွက်မှာ BFPRT ၅ လုံးတစ်စု ၂၅ လုံး ဇယားကို
+      ကြည့်ပါ။ တိုင်တိုင်း အပေါ်မှအောက် စီထားပြီး Median အလိုက် ဘယ်မှညာ စီထားပါတယ်။
+      [[mark:l1-med]] Mark Medians ခလုတ်ကို နှိပ်လိုက်မယ်။ အလယ်တန်း ၆၊ ၉၊ ၁၃၊ ၁၇၊ ၂၁
+      ခရမ်းရောင် ပေါ်လာပြီး သူတို့ရဲ့ အလယ်ကိန်း Median-of-Medians M ၁၃ က အဝါရောင် တောက်လာပါပြီ။
+      [[mark:l1-cut]] အခု Show 30% Cut ခလုတ်ကို နှိပ်ကြည့်ပါ။ ဘယ်ဘက်အပေါ် အစိမ်း ၉ လုံးဟာ
+      ၁၃ ထက် သေချာပေါက် ငယ်ပြီး၊ ညာဘက်အောက် အနီ ၉ လုံးဟာ ၁၃ ထက် သေချာပေါက် ကြီးနေတာကို
+      မျက်မြင် တွေ့ရပါပြီ။
+      [[mark:l1-run1]] အခု အောက်အကွက်မှာ ဂဏန်း ၁၂၈ လုံးထဲက Median ၆၄ ခုမြောက်ကို ရှာဖို့
+      Run Selection နှိပ်ကြည့်မယ်။ Merge Sort က အကုန်စီရလို့ နှိုင်းယှဉ်မှု ၇၆၁ ကြိမ်
+      လုပ်ရပြီး Median ၆၄ ကို ရပါတယ်။
+      [[mark:l1-sel]] အခု ဘယ်ဘက် algorithm.js ထဲက quickSelect ဖန်ရှင်ကို ကြည့်ပါ။
+      [[mark:l1-type]] CLRS အခန်း ၉ ဒသမ ၂ အတိုင်း ကျပန်း Pivot နဲ့ Partition လုပ်ပြီး
+      kIndex ရှိတဲ့ ၁ ခြမ်းတည်းကိုပဲ while loop နဲ့ ချုံ့ရှာသွားမယ့် QuickSelect ကို
+      အခုပဲ တိုက်ရိုက် ထည့်ရေးလိုက်မယ်။
+      [[mark:l1-run2]] အခု Run Selection ကို ပြန်နှိပ်ကြည့်မယ်။ [[mark:l1-res]] ကြည့်လိုက်ပါ။
+      QuickSelect ဟာ တစ်ထပ်တည်း EXACT မှန်ကန်တဲ့ Median ၆၄ ကို Merge Sort ရဲ့ ၇၆၁ ကြိမ်အစား
+      နှိုင်းယှဉ်မှု ၃၄၄ ကြိမ်တည်းနဲ့ ရှာပေးလိုက်ပါပြီ။
+    sources:
+      - {
+          title: "CLRS 4th ed. — Ch. 9.2–9.3 (Randomized-Select & BFPRT 5-Group Grid)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: open-algo, type: workspace.openFile, at: { mark: l1-open }, path: algorithm.js }
+      - {
+          id: pt-grid,
+          type: preview.point,
+          at: { mark: l1-open },
+          target: { by: testId, value: bfprt-panel },
+        }
+      - id: click-med
+        type: preview.click
+        at: { mark: l1-med }
+        timeoutMs: 5000
+        target: { by: testId, value: bfprt-med-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-med
+        type: expect.preview
+        at: { afterAction: click-med }
+        timeoutMs: 5000
+        target: { by: testId, value: bfprt-badge }
+        textContains: "M = 13"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-cut
+        type: preview.click
+        at: { mark: l1-cut }
+        timeoutMs: 5000
+        target: { by: testId, value: bfprt-cut-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-cut
+        type: expect.preview
+        at: { afterAction: click-cut }
+        timeoutMs: 5000
+        target: { by: testId, value: bfprt-badge }
+        textContains: "30% CUT"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-sel1
+        type: preview.click
+        at: { mark: l1-run1 }
+        timeoutMs: 5000
+        target: { by: testId, value: run-sel-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-ms-761
+        type: expect.preview
+        at: { afterAction: click-sel1 }
+        timeoutMs: 5000
+        target: { by: testId, value: sel-ms-comps }
+        textContains: "761 comps"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: sel-qs
+        type: editor.select
+        at: { mark: l1-sel }
+        target:
+          file: algorithm.js
+          text: "export function quickSelect(input, kIndex) {"
+          occurrence: 1
+      - id: type-qs
+        type: editor.type
+        at: { mark: l1-type }
+        cadence: block
+        target:
+          file: algorithm.js
+          after: "export function quickSelect(input, kIndex) {\n"
+          occurrence: 1
+        text: "  const a = [...input];\n  const rand = makeRng(99);\n  let comps = 0;\n  let lo = 0;\n  let hi = a.length - 1;\n  while (lo < hi) {\n    const p = lo + Math.floor(rand() * (hi - lo + 1));\n    [a[p], a[hi]] = [a[hi], a[p]];\n    const pivot = a[hi];\n    let i = lo - 1;\n    for (let j = lo; j < hi; j += 1) {\n      comps += 1;\n      if (a[j] <= pivot) {\n        i += 1;\n        [a[i], a[j]] = [a[j], a[i]];\n      }\n    }\n    [a[i + 1], a[hi]] = [a[hi], a[i + 1]];\n    const q = i + 1;\n    if (q === kIndex) return { val: a[q], comps };\n    if (kIndex < q) hi = q - 1;\n    else lo = q + 1;\n  }\n  return { val: a[lo], comps };\n"
+      - id: expect-reload
+        type: expect.preview
+        at: { afterAction: type-qs }
+        timeoutMs: 8000
+        target: { by: testId, value: lab-title }
+        textContains: "QuickSelect"
+        retry: { maxAttempts: 3, delayMs: 500 }
+      - id: click-sel2
+        type: preview.click
+        at: { mark: l1-run2 }
+        timeoutMs: 5000
+        target: { by: testId, value: run-sel-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-qs-344
+        type: expect.preview
+        at: { afterAction: click-sel2 }
+        timeoutMs: 5000
+        target: { by: testId, value: sel-qs-comps }
+        textContains: "344 comps"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - {
+          id: pt-sel-res,
+          type: preview.point,
+          at: { mark: l1-res },
+          target: { by: testId, value: sel-panel },
+        }
+
+  - id: senior-selection-reality
+    chapter: Senior Engineer အမြင် — Introselect (C++ std::nth_element) နဲ့ p95 Latency
+    narration: >-
+      [[mark:s3-open]] Senior Engineer တစ်ယောက်အနေနဲ့ QuickSelect နဲ့ BFPRT ကို production မှာ
+      ဘယ်လို ပေါင်းစပ်သုံးသလဲ ၃ ချက် ကြည့်ကြမယ်။
+      [[mark:s3-intro]] ပထမ — David Musser ရဲ့ Introselect — C++ std nth_element ရဲ့ အတွင်းပိုင်းပါ။
+      BFPRT ဟာ constant factor ကြီးလို့ ပုံမှန်မှာ QuickSelect က ၄ ဆ ပိုမြန်ပါတယ်။ ဒါကြောင့်
+      QuickSelect နဲ့ စ run ပြီး၊ နှေးလာတဲ့ worst-case အရိပ်အယောင် မြင်တာနဲ့ BFPRT ဆီ
+      အလိုအလျောက် ပြောင်းပေးလိုက်တော့ မြန်နှုန်းရော Worst-case O of n အာမခံချက်ပါ နှစ်ခုလုံး ရပါတယ်။
+      [[mark:s3-p95]] ဒုတိယ — Observability စနစ်တွေမှာ API request ၁၀ သန်းရဲ့ p95 နဲ့ p99
+      latency တွက်ရာမှာ အကုန် sort မလုပ်ဘဲ nth_element O of n သုံးသလို၊ RAM ထဲ မဆံ့တဲ့
+      streaming data အတွက် t-digest နဲ့ DDSketch တို့ကို သုံးကြပါတယ်။
+      [[mark:s3-qs]] တတိယ — CLRS အခန်း ၉ ဒသမ ၃ ရဲ့ သီအိုရီ မှတ်တိုင်အနေနဲ့ BFPRT ကို
+      QuickSort ရဲ့ Pivot ရွေးစက်အဖြစ် ထည့်သုံးလိုက်ရင် Deterministic QuickSort ကိုတောင်
+      Guaranteed Worst-Case O of n log n ဖြစ်အောင် သက်သေပြနိုင်ခဲ့ပါတယ်။
+    sources:
+      - {
+          title: "CLRS 4th ed. — Ch. 9.3 (Worst-Case O(n log n) Quicksort via BFPRT Pivot)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+      - {
+          title: "Tim Roughgarden — Algorithms Illuminated, Part 1, Ch. 6 (DSelect vs RSelect)",
+          url: "https://www.algorithmsilluminated.org/",
+        }
+    actions:
+      - { id: show-s3, type: slide.show, at: { mark: s3-open }, slideId: s3-senior-selection }
+      - { id: pt-s3-1, type: slide.point, at: { mark: s3-intro }, target: { x: 0.20, y: 0.56 } }
+      - { id: pt-s3-2, type: slide.point, at: { mark: s3-p95 }, target: { x: 0.50, y: 0.56 } }
+      - { id: pt-s3-3, type: slide.point, at: { mark: s3-qs }, target: { x: 0.80, y: 0.56 } }
+
+  - id: recap-and-handover
+    chapter: အနှစ်ချုပ်နဲ့ ကိုယ်တိုင် စမ်းသပ်ရမယ့် လေ့ကျင့်ခန်း
+    narration: >-
+      [[mark:s4-open]] သင်ခန်းစာ ၆ ရဲ့ အနှစ်ချုပ် ၄ ချက်ကို ပြန်စုစည်းကြည့်မယ်။
+      [[mark:s4-12]] ပထမ — QuickSelect ဟာ Partition ပြီး ၁ ခြမ်းတည်းသာ Recurse ခေါ်လို့
+      Geometric Series အရ Expected O of n ဖြစ်ပါတယ်။ ဒုတိယ — BFPRT ၅ လုံးတစ်စု Grid ဟာ
+      အနည်းဆုံး ၃၀ ရာခိုင်နှုန်း ဖယ်ထုတ်နိုင်ပြီး 1 over 5 plus 7 over 10 equals 9 over 10
+      ဖြစ်လို့ Worst-case O of n အာမခံပေးပါတယ်။
+      [[mark:s4-34]] တတိယ — ၃ လုံးစု ခွဲရင် 1 over 3 plus 2 over 3 equals 1 ဖြစ်ပြီး
+      Theta of n log n ပြန်ကျသွားပါတယ်။ စတုတ္ထ — Production Introselect ဟာ QuickSelect
+      အမြန်နှုန်းနဲ့ BFPRT လုံခြုံမှုကို ပေါင်းစပ်ထားပါတယ်။
+      [[mark:s4-try]] အခု ဒီနေရာမှာ Pause လုပ်ပြီး algorithm.js ထဲက TARGET_K ၆၃ ကို ၁၂၁ — p95 index ပြောင်းပြီး
+      Run Selection နှိပ်စမ်းကြည့်ပါ။ [[mark:s4-next]] နောက်သင်ခန်းစာ ၇ မှာတော့ Binary Heaps၊
+      Differentiated Geometric Series သုညမှ သက်သေပြချက်နဲ့ Robert Floyd ရဲ့ O of n Build-Heap
+      သီအိုရီကို ဆက်လက် လေ့လာကြမယ် ခင်ဗျာ။
+    sources:
+      - {
+          title: "CLRS 4e Ch. 9.2–9.3 · Erickson Ch. 1.8 · DPV Ch. 2.4 · Roughgarden Pt. 1 Ch. 6",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: show-s4, type: slide.show, at: { mark: s4-open }, slideId: s4-recap }
+      - { id: pt-s4-12, type: slide.point, at: { mark: s4-12 }, target: { x: 0.27, y: 0.44 } }
+      - { id: pt-s4-34, type: slide.point, at: { mark: s4-34 }, target: { x: 0.27, y: 0.72 } }
+      - { id: close-s4, type: slide.close, at: { mark: s4-try } }
+      - id: sel-try
+        type: editor.select
+        at: { mark: s4-try }
+        target:
+          file: algorithm.js
+          text: "export const TARGET_K = 63;"
+          occurrence: 1
+      - id: expect-file-qs
+        type: expect.file
+        at: { afterAction: sel-try }
+        path: algorithm.js
+        contains: "if (q === kIndex) return { val: a[q], comps };"
+
+checks:
+  - { type: timing.p95Ms, max: 300 }
