@@ -1,0 +1,1188 @@
+# Algorithm Analysis & Design (Burmese) — Lesson 24:
+# Network Flows — Residual Graphs, Max-Flow Min-Cut Theorem & Real-World Reductions
+#
+# Primary Book Sources:
+#   - Jon Kleinberg & Éva Tardos, Algorithm Design (2005), Ch. 7 (§7.1–7.5 Max-Flow & Matchings, §7.10–7.12 Image Segmentation & Baseball Elimination)
+#   - Cormen, Leiserson, Rivest & Stein (CLRS 4e), Ch. 24 (§24.1 Flow Networks, §24.2 Ford-Fulkerson & Edmonds-Karp, §24.3 Maximum Bipartite Matching)
+#   - Sanjoy Dasgupta, Christos Papadimitriou & Umesh Vazirani (DPV), Algorithms (2008), §7.2 (Max-Flow Min-Cut & Duality)
+#   - Jeff Erickson, Algorithms (2019), Ch. 10–11 (Maximum Flows, Minimum Cuts & Applications)
+#
+# Validate with:
+#   bun scripts/studio-director.ts src/studio/scripts/algo-24-max-flow-min-cut.yaml
+#   bun scripts/studio-compile-check.ts src/studio/scripts/algo-24-max-flow-min-cut.yaml
+#   bun scripts/studio-verify-lesson.ts src/studio/scripts/algo-24-max-flow-min-cut.yaml
+schemaVersion: 1
+
+lesson:
+  slug: algo-24-max-flow-min-cut
+  title: "Algorithm Design 24: Network Flows — Residual Graphs၊ Max-Flow Min-Cut Theorem နဲ့ Real-World Reductions"
+  locale: my-MM
+  workspace:
+    lessonType: javascript
+    name: Algorithm Design 24 — Max-Flow Min-Cut & Residual Graphs
+    entryFilePath: algorithm.js
+    files:
+      package.json: |
+        {
+          "name": "algo-24-max-flow-min-cut",
+          "private": true,
+          "version": "1.0.0",
+          "type": "module",
+          "scripts": {
+            "dev": "vite --host 0.0.0.0 --port 5173 --strictPort"
+          },
+          "devDependencies": {
+            "vite": "5.4.21"
+          }
+        }
+      index.html: |
+        <!doctype html>
+        <html lang="my">
+          <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>Lesson 24: Residual Graph &amp; Max-Flow Min-Cut Lab</title>
+            <link rel="stylesheet" href="/style.css" />
+          </head>
+          <body>
+            <main class="canvas-shell">
+              <header class="masthead">
+                <span class="kicker">Kleinberg &amp; Tardos Ch. 7 · CLRS Ch. 24 · DPV §7.2 · Erickson Ch. 10–11</span>
+                <h1 data-testid="lab-title">Residual Graph &amp; Max-Flow Min-Cut Lab</h1>
+              </header>
+
+              <section class="plate" data-testid="flow-panel">
+                <div class="plate-bar">
+                  <span class="plate-title">1. Residual Backward-Edge Rescue (S → T)</span>
+                  <span class="pill-tag" data-testid="flow-meta">FLOW 0 / 20</span>
+                </div>
+                <svg class="flow-svg" viewBox="0 0 380 185" data-testid="flow-svg"></svg>
+                <div class="toolbar">
+                  <span class="readout" data-testid="flow-status">Step 1: Greedy zig-zag trap · Step 2: Backward undo</span>
+                  <div class="actions">
+                    <button type="button" class="act quiet" data-testid="trap-btn">1. Greedy Trap</button>
+                    <button type="button" class="act primary" data-testid="rescue-btn">2. Backward Undo</button>
+                  </div>
+                </div>
+              </section>
+
+              <section class="plate" data-testid="clrs-panel">
+                <div class="plate-bar">
+                  <span class="plate-title">2. CLRS Fig. 24.1 · 6-Node Edmonds-Karp O(VE²)</span>
+                  <button type="button" class="act primary" data-testid="run-ek-btn">Run Max-Flow</button>
+                </div>
+                <svg class="clrs-svg" viewBox="0 0 380 104" data-testid="clrs-svg"></svg>
+                <div class="duel-stats">
+                  <span>Max-Flow |f*|: <strong class="sage" data-testid="flow-val">—</strong></span>
+                  <span>Min-Cut c(A,B): <strong class="gold" data-testid="cut-val">—</strong></span>
+                </div>
+                <p class="caption" data-testid="clrs-note">Implement BFS Edmonds-Karp in algorithm.js to match |f*| = c(A,B) = 23.</p>
+              </section>
+            </main>
+            <script type="module" src="/main.js"></script>
+          </body>
+        </html>
+      style.css: |
+        * { box-sizing: border-box; }
+        body {
+          margin: 0;
+          background: radial-gradient(circle at 18% 0%, #172033 0%, #0b0f17 68%);
+          color: #f2ede4;
+          font-family: "Noto Sans Myanmar", system-ui, -apple-system, sans-serif;
+          line-height: 1.4;
+        }
+        .canvas-shell {
+          max-width: 500px;
+          margin: 0 auto;
+          padding: 12px 14px 16px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+        .kicker {
+          display: block;
+          font-size: 10px;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          color: #e4b363;
+          font-weight: 700;
+        }
+        h1 { margin: 2px 0 0; font-size: 16.5px; color: #f6f1e7; }
+        .plate {
+          background: rgba(18, 24, 37, 0.88);
+          border: 1px solid rgba(242, 237, 228, 0.11);
+          border-radius: 14px;
+          padding: 10px 12px;
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+        }
+        .plate-bar {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 8px;
+        }
+        .plate-title {
+          font-size: 11.5px;
+          font-weight: 700;
+          color: #cbd5e1;
+          letter-spacing: 0.02em;
+        }
+        .pill-tag {
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 10px;
+          font-weight: 700;
+          color: #e4b363;
+          background: rgba(228, 179, 99, 0.12);
+          border: 1px solid rgba(228, 179, 99, 0.32);
+          padding: 2px 8px;
+          border-radius: 999px;
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+        .flow-svg, .clrs-svg {
+          width: 100%;
+          display: block;
+          background: #0d1320;
+          border: 1px solid rgba(242, 237, 228, 0.08);
+          border-radius: 10px;
+        }
+        .toolbar {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 6px;
+        }
+        .readout {
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 10px;
+          color: #94a3b8;
+        }
+        .actions { display: flex; gap: 6px; flex-shrink: 0; }
+        .act {
+          border-radius: 8px;
+          font-size: 10.5px;
+          font-weight: 700;
+          padding: 5px 9px;
+          cursor: pointer;
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+        .act.primary {
+          background: #e4b363;
+          color: #0b0f17;
+          border: 1px solid #f0c980;
+        }
+        .act.quiet {
+          background: transparent;
+          color: #cbd5e1;
+          border: 1px solid rgba(242, 237, 228, 0.22);
+        }
+        .duel-stats {
+          display: flex;
+          justify-content: space-between;
+          gap: 8px;
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 10.5px;
+          color: #94a3b8;
+          white-space: nowrap;
+        }
+        .gold { color: #e4b363; }
+        .sage { color: #5fd3a7; }
+        .caption { margin: 0; font-size: 11px; color: #94a3b8; }
+      algorithm.js: |
+        // Lesson 24: Network Flows — Edmonds-Karp O(VE^2) & Min-Cut (CLRS Fig. 24.1 · KT Ch. 7)
+        // Nodes: 0=S, 1=A, 2=B, 3=C, 4=D, 5=T
+        export const NODE_NAMES = ["S", "A", "B", "C", "D", "T"];
+
+        // Exact CLRS Fig. 24.1 capacity matrix (Max-Flow = Min-Cut = 23)
+        export const CLRS_CAP = [
+          [0, 16, 13, 0, 0, 0], // S -> A(16), B(13)
+          [0, 0, 0, 12, 0, 0],  // A -> C(12)
+          [0, 4, 0, 0, 14, 0],  // B -> A(4), D(14)
+          [0, 0, 9, 0, 0, 20],  // C -> B(9), T(20)
+          [0, 0, 0, 7, 0, 4],   // D -> C(7), T(4)
+          [0, 0, 0, 0, 0, 0],   // T
+        ];
+
+        // Edmonds-Karp BFS Shortest Augmenting Paths O(V E^2) (upgrade live!)
+        export function edmondsKarp(capInit = CLRS_CAP, s = 0, t = 5) {
+          return { maxFlow: 0, augs: 0, cutCap: 29, reachA: [s] };
+        }
+      main.js: |
+        import { NODE_NAMES, CLRS_CAP, edmondsKarp } from "./algorithm.js";
+
+        const flowSvg = document.querySelector('[data-testid="flow-svg"]');
+        const flowMeta = document.querySelector('[data-testid="flow-meta"]');
+        const flowStatus = document.querySelector('[data-testid="flow-status"]');
+        const trapBtn = document.querySelector('[data-testid="trap-btn"]');
+        const rescueBtn = document.querySelector('[data-testid="rescue-btn"]');
+
+        const clrsSvg = document.querySelector('[data-testid="clrs-svg"]');
+        const flowVal = document.querySelector('[data-testid="flow-val"]');
+        const cutVal = document.querySelector('[data-testid="cut-val"]');
+        const clrsNote = document.querySelector('[data-testid="clrs-note"]');
+        const runEkBtn = document.querySelector('[data-testid="run-ek-btn"]');
+
+        let stage = "ready"; // "ready" | "trap" | "rescue"
+
+        const NODES = [
+          { id: "S", x: 52, y: 100 },
+          { id: "A", x: 190, y: 46 },
+          { id: "B", x: 190, y: 154 },
+          { id: "T", x: 328, y: 100 },
+        ];
+
+        const EDGES = [
+          { u: 0, v: 1, cap: 10, lx: 112, ly: 66 },
+          { u: 0, v: 2, cap: 10, lx: 112, ly: 134 },
+          { u: 1, v: 2, cap: 10, lx: 162, ly: 100 },
+          { u: 1, v: 3, cap: 10, lx: 268, ly: 66 },
+          { u: 2, v: 3, cap: 10, lx: 268, ly: 134 },
+        ];
+
+        function renderDiamond() {
+          const flows =
+            stage === "trap"
+              ? [10, 0, 10, 0, 10]
+              : stage === "rescue"
+                ? [10, 10, 0, 10, 10]
+                : [0, 0, 0, 0, 0];
+
+          let svg = '<defs><pattern id="fg24" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(242,237,228,0.04)" stroke-width="0.7"/></pattern>';
+          svg += '<marker id="af-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/></marker>';
+          svg += '<marker id="af-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#e87a6a"/></marker>';
+          svg += '<marker id="af-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#5fd3a7"/></marker>';
+          svg += '<marker id="af-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#6eb5ff"/></marker></defs>';
+          svg += '<rect width="380" height="185" fill="url(#fg24)"/>';
+
+          const hdr =
+            stage === "trap"
+              ? "GREEDY TRAP S→A→B→T (FLOW=10) · BACKWARD EDGE B→A UNLOCKS!"
+              : stage === "rescue"
+                ? "BACKWARD UNDO S→B→A→T · FLOW=20 = MIN-CUT CAPACITY 20!"
+                : "4-NODE DIAMOND NETWORK · EVERY PIPE HAS CAPACITY 10";
+          svg += `<text x="14" y="15" fill="${stage === "rescue" ? "#5fd3a7" : stage === "trap" ? "#e87a6a" : "#e4b363"}" font-family="ui-monospace,monospace" font-size="8.6" font-weight="700">${hdr}</text>`;
+
+          // Min-Cut dashed slice when optimal flow=20 is reached
+          if (stage === "rescue") {
+            svg += '<line x1="118" y1="24" x2="118" y2="176" stroke="#e4b363" stroke-width="1.6" stroke-dasharray="5 4"/>';
+            svg += '<text x="118" y="182" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="8" font-weight="700">MIN-CUT A={S} · c(A,B)=20</text>';
+          }
+
+          // Forward edges
+          EDGES.forEach((e, idx) => {
+            const a = NODES[e.u];
+            const b = NODES[e.v];
+            const f = flows[idx];
+            const dx = b.x - a.x;
+            const dy = b.y - a.y;
+            const len = Math.hypot(dx, dy) || 1;
+            const x1 = a.x + (dx / len) * 15;
+            const y1 = a.y + (dy / len) * 15;
+            const x2 = b.x - (dx / len) * 17;
+            const y2 = b.y - (dy / len) * 17;
+
+            let stroke = "rgba(148,163,184,0.45)";
+            let marker = "url(#af-g)";
+            let sw = 1.6;
+            if (stage === "trap" && f === 10) {
+              stroke = "#e87a6a";
+              marker = "url(#af-c)";
+              sw = 2.6;
+            } else if (stage === "rescue" && f === 10) {
+              stroke = "#5fd3a7";
+              marker = "url(#af-s)";
+              sw = 2.6;
+            }
+
+            svg += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${stroke}" stroke-width="${sw}" marker-end="${marker}"/>`;
+            svg += `<rect x="${e.lx - 17}" y="${e.ly - 8}" width="34" height="16" rx="4" fill="#0d1320" stroke="${f === 10 ? stroke : "rgba(242,237,228,0.16)"}" stroke-width="0.9"/>`;
+            svg += `<text x="${e.lx}" y="${e.ly + 3}" text-anchor="middle" fill="${f === 10 ? stroke : "#94a3b8"}" font-family="ui-monospace,monospace" font-size="8.5" font-weight="700">${f}/${e.cap}</text>`;
+          });
+
+          // Residual backward edge B -> A visible in trap mode!
+          if (stage === "trap") {
+            svg += '<path d="M 202 142 Q 232 100 202 58" fill="none" stroke="#6eb5ff" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#af-b)"/>';
+            svg += '<rect x="220" y="92" width="46" height="16" rx="4" fill="#0d1320" stroke="#6eb5ff" stroke-width="1"/>';
+            svg += '<text x="243" y="103" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="8" font-weight="700">B→A +10</text>';
+          }
+
+          // Nodes
+          NODES.forEach((n, i) => {
+            const col = i === 0 ? "#e4b363" : i === 3 ? "#5fd3a7" : "#6eb5ff";
+            svg += `<circle cx="${n.x}" cy="${n.y}" r="14" fill="#151d2e" stroke="${col}" stroke-width="2.2"/>`;
+            svg += `<text x="${n.x}" y="${n.y + 4}" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="11.5" font-weight="700">${n.id}</text>`;
+          });
+
+          flowSvg.innerHTML = svg;
+          if (stage === "trap") {
+            flowMeta.textContent = "FLOW 10 · TRAPPED!";
+            flowStatus.textContent = "Greedy S→A→B→T blocked forward paths — click Backward Undo!";
+          } else if (stage === "rescue") {
+            flowMeta.textContent = "MAX FLOW 20 = CUT";
+            flowStatus.textContent = "Residual B→A canceled A→B (10→0) → exact Max-Flow 20!";
+          } else {
+            flowMeta.textContent = "FLOW 0 / 20";
+            flowStatus.textContent = "Step 1: Greedy zig-zag trap · Step 2: Backward undo";
+          }
+        }
+
+        function renderClrs(res) {
+          const solved = res && res.maxFlow === 23;
+          let svg = '<defs><pattern id="cg24" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(242,237,228,0.035)" stroke-width="0.7"/></pattern></defs>';
+          svg += '<rect width="380" height="104" fill="url(#cg24)"/>';
+
+          if (!res) {
+            svg += '<text x="190" y="56" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="10">Click Run Max-Flow to run Edmonds-Karp on CLRS Fig. 24.1</text>';
+            clrsSvg.innerHTML = svg;
+            return;
+          }
+
+          const maxBar = 210;
+          const fW = Math.max(8, Math.round((res.maxFlow / 29) * maxBar));
+          const cW = Math.max(8, Math.round((res.cutCap / 29) * maxBar));
+
+          svg += '<line x1="94" y1="16" x2="94" y2="88" stroke="rgba(242,237,228,0.16)" stroke-width="1"/>';
+          svg += '<text x="86" y="39" text-anchor="end" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">Max-Flow |f|</text>';
+          svg += `<rect x="98" y="25" width="${fW}" height="20" rx="4" fill="${solved ? "#5fd3a7" : "#e87a6a"}"/>`;
+          svg += `<text x="${98 + fW + 8}" y="39" fill="${solved ? "#5fd3a7" : "#e87a6a"}" font-family="ui-monospace,monospace" font-size="9" font-weight="700">${res.maxFlow} (${res.augs} BFS paths)</text>`;
+
+          svg += '<text x="86" y="72" text-anchor="end" fill="#e4b363" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">Min-Cut c(A,B)</text>';
+          svg += `<rect x="98" y="58" width="${cW}" height="20" rx="4" fill="#e4b363"/>`;
+          const setStr = res.reachA.map((i) => NODE_NAMES[i]).join(",");
+          svg += `<text x="${98 + cW + 8}" y="72" fill="#e4b363" font-family="ui-monospace,monospace" font-size="9" font-weight="700">${res.cutCap} · A={${setStr}}</text>`;
+
+          clrsSvg.innerHTML = svg;
+          flowVal.textContent = solved ? `${res.maxFlow} (OPT)` : `${res.maxFlow} (STUB)`;
+          cutVal.textContent = `${res.cutCap} ({${setStr}})`;
+          clrsNote.textContent = solved
+            ? "Strong Duality verified: |f*| = 23 = 12 + 7 + 4 = c(A,B) in 3 BFS rounds!"
+            : "Stub returns flow 0 while trivial cut c({S}, V\\{S}) = 16 + 13 = 29.";
+        }
+
+        trapBtn.addEventListener("click", () => {
+          stage = "trap";
+          renderDiamond();
+        });
+        rescueBtn.addEventListener("click", () => {
+          stage = "rescue";
+          renderDiamond();
+        });
+        runEkBtn.addEventListener("click", () => {
+          renderClrs(edmondsKarp(CLRS_CAP, 0, 5));
+        });
+
+        renderDiamond();
+        renderClrs(null);
+      study-notes.md: |
+        # Lesson 24 Study Notes — Network Flows, Residual Graphs & Max-Flow Min-Cut
+
+        ## Canonical Textbook References
+        - **Kleinberg & Tardos**, *Algorithm Design*, Ch. 7 (§7.1–7.5 Max-Flow & Matchings, §7.10–7.12 Segmentation & Baseball Elimination)
+        - **CLRS 4th ed.**, Ch. 24 (§24.1 Flow Networks, §24.2 Ford-Fulkerson & Edmonds-Karp, §24.3 Bipartite Matching)
+        - **Dasgupta, Papadimitriou & Vazirani (DPV)**, *Algorithms*, §7.2 (Max-Flow Min-Cut Theorem)
+        - **Jeff Erickson**, *Algorithms*, Ch. 10–11 (Maximum Flows, Minimum Cuts & Applications)
+
+        ## 1. Flow Feasibility & Conservation
+        For directed network $G = (V, E)$ with source $s$, sink $t$, and capacities $c(e) \ge 0$:
+        - **Capacity constraint:** $0 \le f(e) \le c(e)$ for every edge $e \in E$.
+        - **Flow conservation:** $\sum_{e \text{ into } v} f(e) = \sum_{e \text{ out of } v} f(e)$ for all $v \in V \setminus \{s, t\}$.
+        - **Flow value:** $|f| = \sum_{e \text{ out of } s} f(e) - \sum_{e \text{ into } s} f(e)$.
+
+        ## 2. Residual Graph $G_f$ & Backward Edges
+        - Forward residual edge $(u, v)$ has capacity $c_f(u, v) = c(u, v) - f(u, v)$ (how much more we can push).
+        - **Backward residual edge** $(v, u)$ has capacity $c_f(v, u) = f(u, v)$ (how much previous flow we can **undo / redirect**).
+        - Without backward edges, greedy augmenting paths get trapped at suboptimal flow (e.g., $10$ instead of $20$ in the 4-node diamond).
+
+        ## 3. Max-Flow Min-Cut Theorem (Weak & Strong Duality)
+        For any $s$-$t$ cut $(A, B)$ with $s \in A, t \in B$, cut capacity counts ONLY edges from $A$ to $B$:
+        $$c(A, B) = \sum_{u \in A,\, v \in B} c(u, v)$$
+        1. **Weak Duality:** For every flow $f$ and every cut $(A, B)$, $|f| = f^{\text{out}}(A) - f^{\text{in}}(A) \le c(A, B)$.
+        2. **Strong Duality (3-Way Equivalence):** When $G_f$ has no $s$-$t$ path, let $A = \{v : v \text{ reachable from } s \text{ in } G_f\}$. Every $A \to B$ edge is saturated ($f=c$) and every $B \to A$ edge has $f=0$, forcing $|f| = c(A, B)$ — simultaneously proving $f$ is maximum and $(A, B)$ is minimum!
+
+        ## 4. Polynomial Bounds & Reductions
+        - **Ford-Fulkerson:** $O(E \cdot |f^*|)$ — pseudo-polynomial! Can take $2 \times 10^9$ steps on adversarial capacities.
+        - **Edmonds-Karp (BFS shortest augmenting path):** Distance $\delta_f(s, v)$ never decreases; each edge is critical at most $V/2$ times $\implies O(VE^2)$ strongly polynomial.
+        - **Dinic's Algorithm (Level Graph + Blocking Flows):** $O(V^2 E)$ general, $O(E\sqrt{V})$ on unit/bipartite matching networks.
+        - **Real-World Reductions:** Maximum Bipartite Matching, Image Segmentation (Min-Cut), Baseball Elimination, Edge-Disjoint Paths (Menger's Theorem).
+
+  slides:
+    - id: s1-flow-and-residual
+      contentType: html
+      name: "Flow Conservation, Residual Backward Edges & Weak Duality"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg24a" cx="20%" cy="10%" r="92%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="56%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid24a" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+            <marker id="ar24-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+            </marker>
+            <marker id="ar24-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#e87a6a"/>
+            </marker>
+            <marker id="ar24-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#6eb5ff"/>
+            </marker>
+            <marker id="ar24-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#5fd3a7"/>
+            </marker>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg24a)"/>
+          <rect width="1600" height="900" fill="url(#grid24a)"/>
+
+          <text x="80" y="74" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="3">MODULE 7 · LESSON 24 · NETWORK FLOWS &amp; DUALITY</text>
+          <text x="80" y="132" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="40" font-weight="700">Residual Graph နဲ့ Backward Edge — မှားပို့မိတဲ့ Flow ကို ပြန်ဖျက်နိုင်စွမ်း</text>
+          <line x1="80" y1="158" x2="1520" y2="158" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Left column: Flow Conservation & Weak Duality -->
+          <text x="80" y="206" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">01 · FLOW AXIOMS &amp; WEAK DUALITY</text>
+          <text x="80" y="250" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="22" font-weight="700">0 ≤ f(e) ≤ c(e)   ·   ∑ f_in(v) = ∑ f_out(v)</text>
+          <text x="80" y="286" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="21">Source s နဲ့ Sink t မှလွဲပြီး ကြား Node တိုင်းမှာ ဝင်လာတဲ့ Flow နဲ့ ထွက်သွားတဲ့ Flow တူရမယ်</text>
+
+          <line x1="80" y1="322" x2="720" y2="322" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+
+          <text x="80" y="366" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">02 · RESIDUAL GRAPH G_f (TWO EDGE TYPES)</text>
+          <g transform="translate(80, 396)">
+            <circle cx="34" cy="40" r="24" fill="#151d2e" stroke="#6eb5ff" stroke-width="2.5"/>
+            <text x="34" y="47" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">u</text>
+            <circle cx="290" cy="40" r="24" fill="#151d2e" stroke="#5fd3a7" stroke-width="2.5"/>
+            <text x="290" y="47" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">v</text>
+            <!-- Forward residual -->
+            <path d="M 60 28 Q 162 -4 262 28" fill="none" stroke="#5fd3a7" stroke-width="2.6" marker-end="url(#ar24-s)"/>
+            <text x="162" y="10" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">Forward: c(u,v) − f(u,v)</text>
+            <!-- Backward residual -->
+            <path d="M 262 54 Q 162 86 60 54" fill="none" stroke="#6eb5ff" stroke-width="2.6" stroke-dasharray="7 4" marker-end="url(#ar24-b)"/>
+            <text x="162" y="96" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700">Backward (Undo!): f(u,v)</text>
+            <text x="348" y="32" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19" font-weight="700">Forward = ကျန်နေသေးတဲ့ နေရာ</text>
+            <text x="348" y="64" fill="#6eb5ff" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19" font-weight="700">Backward = ပို့ပြီးသားကို ပြန်ဖျက်</text>
+          </g>
+
+          <line x1="80" y1="534" x2="720" y2="534" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+
+          <text x="80" y="580" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">03 · WHY PURE GREEDY FAILS (KT §7.1)</text>
+          <text x="80" y="622" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="21">• Backward edge မထားဘဲ Forward ပဲ ပို့ရင် S→A→B→T မှာ ၁၀ နဲ့ ပိတ်မိသွားမယ်</text>
+          <text x="80" y="662" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="21">• B→A backward edge က မှားပို့ခဲ့တဲ့ A→B flow ကို ၀ ပြန်ချပြီး ၂၀ အပြည့် ရစေတယ်</text>
+          <text x="80" y="704" fill="#e4b363" font-family="ui-monospace,monospace" font-size="20" font-weight="700">Weak Duality:  |f| = f_out(A) − f_in(A) ≤ c(A, B)</text>
+          <text x="80" y="742" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">မည်သည့် Flow မဆို မည်သည့် s-t Cut ရဲ့ Capacity ထက် ဘယ်တော့မှ မကျော်နိုင်ပါ</text>
+
+          <!-- Vertical editorial divider -->
+          <line x1="770" y1="196" x2="770" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Right column: Visual Before/After Diamond Diagram -->
+          <text x="820" y="206" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">DIAMOND RESCUE — BACKWARD EDGE IN ACTION</text>
+
+          <!-- Top diagram: Greedy Trap -->
+          <text x="820" y="246" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="16" font-weight="700">1) GREEDY TRAP: S→A→B→T (FLOW = 10, STUCK!)</text>
+          <g transform="translate(830, 268)">
+            <line x1="72" y1="90" x2="294" y2="30" stroke="#e87a6a" stroke-width="3.2" marker-end="url(#ar24-c)"/>
+            <line x1="72" y1="108" x2="294" y2="168" stroke="rgba(148,163,184,0.45)" stroke-width="2" marker-end="url(#ar24-g)"/>
+            <line x1="320" y1="50" x2="320" y2="146" stroke="#e87a6a" stroke-width="3.2" marker-end="url(#ar24-c)"/>
+            <line x1="346" y1="30" x2="566" y2="90" stroke="rgba(148,163,184,0.45)" stroke-width="2" marker-end="url(#ar24-g)"/>
+            <line x1="346" y1="168" x2="566" y2="108" stroke="#e87a6a" stroke-width="3.2" marker-end="url(#ar24-c)"/>
+            <!-- Backward residual curve B->A -->
+            <path d="M 344 156 Q 408 100 344 44" fill="none" stroke="#6eb5ff" stroke-width="3" stroke-dasharray="7 4" marker-end="url(#ar24-b)"/>
+            <text x="434" y="106" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700">B→A (undo +10)</text>
+
+            <text x="172" y="44" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="15" font-weight="700">10/10</text>
+            <text x="172" y="162" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">0/10</text>
+            <text x="274" y="104" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="15" font-weight="700">10/10</text>
+            <text x="458" y="44" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">0/10</text>
+            <text x="458" y="162" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="15" font-weight="700">10/10</text>
+
+            <circle cx="50" cy="99" r="24" fill="#151d2e" stroke="#e4b363" stroke-width="2.5"/>
+            <text x="50" y="106" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">S</text>
+            <circle cx="320" cy="26" r="24" fill="#151d2e" stroke="#6eb5ff" stroke-width="2.5"/>
+            <text x="320" y="33" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">A</text>
+            <circle cx="320" cy="172" r="24" fill="#151d2e" stroke="#6eb5ff" stroke-width="2.5"/>
+            <text x="320" y="179" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">B</text>
+            <circle cx="590" cy="99" r="24" fill="#151d2e" stroke="#5fd3a7" stroke-width="2.5"/>
+            <text x="590" y="106" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">T</text>
+          </g>
+
+          <!-- Bottom diagram: Optimal Rescue + Min-Cut -->
+          <text x="820" y="514" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">2) AUGMENT S→B→A→T → MAX-FLOW = MIN-CUT = 20</text>
+          <g transform="translate(830, 536)">
+            <line x1="176" y1="2" x2="176" y2="198" stroke="#e4b363" stroke-width="2.2" stroke-dasharray="8 5"/>
+            <text x="176" y="218" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="15" font-weight="700">MIN-CUT (A={S}, B={A,B,T}) · c(A,B) = 20</text>
+
+            <line x1="72" y1="90" x2="294" y2="30" stroke="#5fd3a7" stroke-width="3.2" marker-end="url(#ar24-s)"/>
+            <line x1="72" y1="108" x2="294" y2="168" stroke="#5fd3a7" stroke-width="3.2" marker-end="url(#ar24-s)"/>
+            <line x1="320" y1="50" x2="320" y2="146" stroke="rgba(148,163,184,0.35)" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#ar24-g)"/>
+            <line x1="346" y1="30" x2="566" y2="90" stroke="#5fd3a7" stroke-width="3.2" marker-end="url(#ar24-s)"/>
+            <line x1="346" y1="168" x2="566" y2="108" stroke="#5fd3a7" stroke-width="3.2" marker-end="url(#ar24-s)"/>
+
+            <text x="142" y="44" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15" font-weight="700">10/10</text>
+            <text x="142" y="162" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15" font-weight="700">10/10</text>
+            <text x="342" y="104" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">0/10 (undone)</text>
+            <text x="458" y="44" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15" font-weight="700">10/10</text>
+            <text x="458" y="162" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15" font-weight="700">10/10</text>
+
+            <circle cx="50" cy="99" r="24" fill="#151d2e" stroke="#e4b363" stroke-width="2.5"/>
+            <text x="50" y="106" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">S</text>
+            <circle cx="320" cy="26" r="24" fill="#151d2e" stroke="#6eb5ff" stroke-width="2.5"/>
+            <text x="320" y="33" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">A</text>
+            <circle cx="320" cy="172" r="24" fill="#151d2e" stroke="#6eb5ff" stroke-width="2.5"/>
+            <text x="320" y="179" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">B</text>
+            <circle cx="590" cy="99" r="24" fill="#151d2e" stroke="#5fd3a7" stroke-width="2.5"/>
+            <text x="590" y="106" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">T</text>
+          </g>
+
+          <line x1="80" y1="826" x2="1520" y2="826" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="80" y="860" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">SOURCES: Kleinberg &amp; Tardos §7.1–7.2 · CLRS 4e §24.1–24.2 · DPV §7.2 · Erickson Ch. 10</text>
+        </svg>
+
+    - id: s2-reductions-and-dinic
+      contentType: html
+      name: "Edmonds-Karp, Dinic & Real-World Max-Flow Reductions"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg24b" cx="18%" cy="10%" r="92%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="56%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid24b" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg24b)"/>
+          <rect width="1600" height="900" fill="url(#grid24b)"/>
+
+          <text x="80" y="74" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="3">SENIOR ENGINEERING · POLYNOMIAL FLOWS &amp; REDUCTIONS</text>
+          <text x="80" y="132" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="40" font-weight="700">Edmonds-Karp / Dinic နဲ့ Real-World Max-Flow Reduction များ</text>
+          <line x1="80" y1="158" x2="1520" y2="158" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- 3 clean editorial columns -->
+          <text x="80" y="214" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">01 · RUNTIME EVOLUTION</text>
+          <text x="80" y="264" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="22" font-weight="700">Ford-Fulkerson: O(E·|f*|)</text>
+          <text x="80" y="298" fill="#e87a6a" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">Capacity 10^9 ဆိုရင် 2×10^9 ကြိမ် ပတ်မိနိုင်!</text>
+
+          <line x1="80" y1="330" x2="500" y2="330" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+
+          <text x="80" y="370" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="22" font-weight="700">Edmonds-Karp: O(V·E²)</text>
+          <text x="80" y="404" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">BFS အတိုဆုံး Augmenting Path ရွေးလို့</text>
+          <text x="80" y="434" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">Strongly Polynomial အမြဲ အာမခံ</text>
+
+          <line x1="80" y1="466" x2="500" y2="466" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+
+          <text x="80" y="506" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="22" font-weight="700">Dinic's Algorithm: O(V²·E)</text>
+          <text x="80" y="540" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">BFS Level Graph + DFS Blocking Flow</text>
+          <text x="80" y="572" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">Unit / Bipartite → O(E · √V)!</text>
+          <text x="80" y="616" fill="#94a3b8" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18">Production Flow Solver တွေရဲ့ စံနှုန်း</text>
+
+          <line x1="540" y1="196" x2="540" y2="780" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Col 2: Bipartite Matching Reduction -->
+          <text x="580" y="214" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">02 · BIPARTITE MATCHING (KT §7.5)</text>
+          <text x="580" y="254" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">Driver ↔ Rider · Server ↔ Job ချိတ်ဆက်မှု</text>
+
+          <!-- Clean SVG Bipartite reduction diagram -->
+          <g transform="translate(580, 286)">
+            <circle cx="34" cy="120" r="20" fill="#151d2e" stroke="#e4b363" stroke-width="2.2"/>
+            <text x="34" y="126" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17" font-weight="700">S</text>
+
+            <!-- Left set L -->
+            <circle cx="152" cy="44" r="16" fill="#151d2e" stroke="#6eb5ff" stroke-width="2"/>
+            <circle cx="152" cy="120" r="16" fill="#151d2e" stroke="#6eb5ff" stroke-width="2"/>
+            <circle cx="152" cy="196" r="16" fill="#151d2e" stroke="#6eb5ff" stroke-width="2"/>
+            <text x="152" y="14" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="14" font-weight="700">L (Jobs)</text>
+
+            <!-- Right set R -->
+            <circle cx="300" cy="44" r="16" fill="#151d2e" stroke="#b89cf7" stroke-width="2"/>
+            <circle cx="300" cy="120" r="16" fill="#151d2e" stroke="#b89cf7" stroke-width="2"/>
+            <circle cx="300" cy="196" r="16" fill="#151d2e" stroke="#b89cf7" stroke-width="2"/>
+            <text x="300" y="14" text-anchor="middle" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="14" font-weight="700">R (Workers)</text>
+
+            <circle cx="416" cy="120" r="20" fill="#151d2e" stroke="#5fd3a7" stroke-width="2.2"/>
+            <text x="416" y="126" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">T</text>
+
+            <!-- S->L unit edges -->
+            <line x1="52" y1="110" x2="136" y2="50" stroke="#e4b363" stroke-width="1.8"/>
+            <line x1="54" y1="120" x2="136" y2="120" stroke="#e4b363" stroke-width="1.8"/>
+            <line x1="52" y1="130" x2="136" y2="190" stroke="#e4b363" stroke-width="1.8"/>
+            <!-- L->R edges -->
+            <line x1="168" y1="44" x2="284" y2="44" stroke="#5fd3a7" stroke-width="2.8"/>
+            <line x1="168" y1="50" x2="284" y2="114" stroke="rgba(148,163,184,0.4)" stroke-width="1.5"/>
+            <line x1="168" y1="120" x2="284" y2="120" stroke="#5fd3a7" stroke-width="2.8"/>
+            <line x1="168" y1="196" x2="284" y2="196" stroke="#5fd3a7" stroke-width="2.8"/>
+            <!-- R->T unit edges -->
+            <line x1="316" y1="50" x2="398" y2="110" stroke="#5fd3a7" stroke-width="1.8"/>
+            <line x1="316" y1="120" x2="396" y2="120" stroke="#5fd3a7" stroke-width="1.8"/>
+            <line x1="316" y1="190" x2="398" y2="130" stroke="#5fd3a7" stroke-width="1.8"/>
+
+            <text x="90" y="238" fill="#e4b363" font-family="ui-monospace,monospace" font-size="14" font-weight="700">cap = 1</text>
+            <text x="226" y="238" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="14" font-weight="700">Integrality Theorem!</text>
+            <text x="364" y="238" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="14" font-weight="700">cap = 1</text>
+          </g>
+
+          <text x="580" y="576" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• Capacity အားလုံး ၁ ထားရင် Integrality</text>
+          <text x="580" y="608" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">  Theorem အရ Flow တိုင်း 0 သို့မဟုတ် 1 ဖြစ်</text>
+          <text x="580" y="644" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• Max-Flow တန်ဖိုး = Maximum Matching!</text>
+
+          <line x1="1060" y1="196" x2="1060" y2="780" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Col 3: Image Segmentation & Baseball Elimination -->
+          <text x="1100" y="214" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">03 · MIN-CUT APPLICATIONS</text>
+
+          <text x="1100" y="264" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="22" font-weight="700">1. Image Segmentation (KT §7.10)</text>
+          <text x="1100" y="300" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">Source = Foreground · Sink = Background</text>
+          <text x="1100" y="332" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">Pixel ချင်း Separation Penalty ကို Edge ထား</text>
+          <text x="1100" y="366" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">Min-Cut = Optimal Object Mask (GrabCut)</text>
+
+          <line x1="1100" y1="402" x2="1520" y2="402" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+
+          <text x="1100" y="446" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="22" font-weight="700">2. Baseball Elimination (KT §7.12)</text>
+          <text x="1100" y="482" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">ကျန်ပွဲတွေကို Flow အဖြစ် ခွဲဝေပေးပြီး</text>
+          <text x="1100" y="514" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">အသင်းတစ်သင်း ချန်ပီယံဖြစ်နိုင်မဖြစ် သက်သေပြ</text>
+
+          <line x1="1100" y1="550" x2="1520" y2="550" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+
+          <text x="1100" y="594" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="22" font-weight="700">3. Menger's Theorem (Routing)</text>
+          <text x="1100" y="630" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">Edge-disjoint Backup လမ်းကြောင်း အများဆုံး</text>
+          <text x="1100" y="662" fill="#e4b363" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">= Network ပြတ်ဖို့ ဖြတ်ရမယ့် အနည်းဆုံး Link</text>
+
+          <line x1="80" y1="826" x2="1520" y2="826" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="80" y="860" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">SOURCES: Kleinberg &amp; Tardos §7.5–7.12 · CLRS 4e §24.2–24.3 · Erickson Ch. 11 · Dinic (1970)</text>
+        </svg>
+
+    - id: s3-recap
+      contentType: html
+      name: "Lesson 24 Summary & Bridge to String Algorithms"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg24c" cx="20%" cy="10%" r="92%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="56%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid24c" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg24c)"/>
+          <rect width="1600" height="900" fill="url(#grid24c)"/>
+
+          <text x="80" y="74" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="3">LESSON 24 RECAP · NETWORK FLOWS &amp; DUALITY</text>
+          <text x="80" y="132" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="40" font-weight="700">သင်ခန်းစာ ၂၄ အနှစ်ချုပ် — Residual Undo မှ Min-Cut Reduction အထိ</text>
+          <line x1="80" y1="158" x2="1520" y2="158" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <text x="80" y="232" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="18" font-weight="700">01 · BACKWARD RESIDUAL EDGES</text>
+          <text x="80" y="272" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="22">Residual edge B→A က မှားပို့မိတဲ့ flow ကို ပြန်ဖျက်ပေးလို့ ၁၀ ကနေ ၂၀ အထိ တိုးနိုင်</text>
+
+          <line x1="80" y1="306" x2="1520" y2="306" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+
+          <text x="80" y="366" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18" font-weight="700">02 · MAX-FLOW MIN-CUT STRONG DUALITY</text>
+          <text x="80" y="406" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="22">G_f မှာ Augmenting Path မရှိတော့တာနဲ့ |f*| = c(A, B) = 23 (CLRS Fig. 24.1) အတိအကျ ညီ</text>
+
+          <line x1="80" y1="440" x2="1520" y2="440" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+
+          <text x="80" y="500" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">03 · STRONGLY POLYNOMIAL SOLVERS</text>
+          <text x="80" y="540" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="22">BFS Edmonds-Karp O(VE²) နဲ့ Dinic O(V²E) တို့က Capacity-Trap ကို အမြစ်ပြတ် ဖယ်ရှား</text>
+
+          <line x1="80" y1="574" x2="1520" y2="574" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+
+          <text x="80" y="634" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">04 · UNIVERSAL REDUCTION ENGINE</text>
+          <text x="80" y="674" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="22">Bipartite Matching၊ Image Segmentation နဲ့ Disjoint Routing အားလုံး Max-Flow ပြောင်းဖြေရှင်း</text>
+
+          <line x1="80" y1="734" x2="1520" y2="734" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="80" y="778" fill="#e4b363" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="21" font-weight="700">NEXT · LESSON 25 → String Algorithms: Rabin-Karp Rolling Hash၊ KMP Prefix Automaton Θ(n+m) နဲ့ Tries</text>
+          <text x="80" y="860" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">SOURCES: Kleinberg &amp; Tardos Ch. 7 · CLRS 4e Ch. 24 · DPV §7.2 · Erickson Ch. 10–11</text>
+        </svg>
+
+  whiteboardAssets:
+    - {
+        id: mf-title,
+        kind: text,
+        x: 265,
+        y: 162,
+        width: 820,
+        height: 46,
+        text: "Max-Flow Min-Cut Proof (KT §7.2 · CLRS §24.2)",
+        fontSize: 36,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: mf-b1,
+        kind: rectangle,
+        x: 265,
+        y: 232,
+        width: 390,
+        height: 146,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: mf-b1t,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 252,
+        width: 390,
+        height: 36,
+        text: "1. Weak Duality",
+        fontSize: 28,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: mf-b1f,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 304,
+        width: 390,
+        height: 36,
+        text: "|f| = f_out - f_in <= c(A,B)",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: mf-arr,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 660,
+        y: 288,
+        width: 42,
+        height: 32,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: mf-b2,
+        kind: rectangle,
+        x: 708,
+        y: 232,
+        width: 380,
+        height: 146,
+        rounded: true,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: mf-b2t,
+        kind: text,
+        align: center,
+        x: 708,
+        y: 252,
+        width: 380,
+        height: 36,
+        text: "2. Stop in G_f",
+        fontSize: 28,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: mf-b2f,
+        kind: text,
+        align: center,
+        x: 708,
+        y: 304,
+        width: 380,
+        height: 36,
+        text: "A = reach(s), t not in A",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: mf-bot,
+        kind: rectangle,
+        x: 265,
+        y: 416,
+        width: 823,
+        height: 184,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: mf-bot1,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 438,
+        width: 823,
+        height: 36,
+        text: "A->B saturated (f=c)  &  B->A empty (f=0)",
+        fontSize: 28,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: mf-bot2,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 492,
+        width: 823,
+        height: 36,
+        text: "=> |f*| = f_out(A) - 0 = c(A, B)!",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: mf-bot3,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 546,
+        width: 823,
+        height: 36,
+        text: "Strong Duality: Max-Flow == Min-Cut! QED",
+        fontSize: 28,
+        strokeColor: "#e03131",
+      }
+
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 9624
+
+runtime:
+  kind: webcontainer
+  adapterVersion: 1
+  defaultMode: live
+  initCommand: pnpm install
+  runCommand: pnpm dev
+  expectedPort: 5173
+  environment: {}
+
+scenes:
+  - id: flow-axioms-and-residual
+    chapter: "Flow Conservation၊ Residual Graph နဲ့ Backward Edge ရဲ့ အနှစ်သာရ"
+    narration: >-
+      [[mark:s1-open]] မင်္ဂလာပါ။ Module 7 ရဲ့ ပထမဆုံး သင်ခန်းစာ ၂၄ မှာ Kleinberg and Tardos Chapter 7၊
+      CLRS Chapter 24 နဲ့ DPV Section 7.2 တို့ရဲ့ အသက်သွေးကြောဖြစ်တဲ့ Network Flows နဲ့ Max-Flow Min-Cut Theorem
+      ကို အခြေခံကနေ သက်သေပြချက်အဆုံး လေ့လာကြမယ်။
+      [[mark:s1-ax]] Flow Network ဆိုတာ Source s ကနေ Sink t ဆီ Capacity ကန့်သတ်ချက်ရှိတဲ့ ပိုက်လိုင်းတွေကတစ်ဆင့်
+      ဒေတာ သို့မဟုတ် ရေ အများဆုံး ဘယ်လောက် ပို့နိုင်မလဲ တွက်တာ ဖြစ်ပြီး ကြား Node တိုင်းမှာ ဝင်လာတဲ့ Flow နဲ့
+      ထွက်သွားတဲ့ Flow တိတိကျကျ တူညီရမယ့် Flow Conservation စည်းမျဉ်းကို လိုက်နာရပါတယ်။
+      [[mark:s1-res]] ဒီနေရာမှာ လူအများစု မှားတတ်တာက Forward လမ်းကြောင်းပဲ လိုက်ပို့ရင် ရပြီလို့ ထင်တာပါ။
+      Residual Graph G sub f မှာ ကျန်နေတဲ့ Capacity ပြတဲ့ Forward edge အပြင် ပို့ပြီးသား Flow ကို ပြန်ဖျက်နိုင်တဲ့
+      Backward edge ပါ မဖြစ်မနေ ထည့်ပေးရပါတယ်။
+      [[mark:s1-trap]] ညာဘက် Diamond ပုံကို ကြည့်ပါ — ပိုက်အားလုံး Capacity ၁၀ စီ ရှိပေမယ့် Greedy အနေနဲ့
+      S to A to B to T ကို ၁၀ ပို့လိုက်ရင် Forward လမ်းအားလုံး ပိတ်သွားပြီး Flow ၁၀ တည်းနဲ့ ပိတ်မိသွားပါတယ်။
+      [[mark:s1-undo]] ဒါပေမယ့် Backward edge B to A ကို သုံးပြီး S to B to A to T လမ်းအတိုင်း ၁၀ ထပ်ပို့လိုက်ရင်
+      မှားပို့မိတဲ့ A to B flow ဟာ ၀ ပြန်ဖြစ်သွားပြီး အမှန်ကန်ဆုံး Max-Flow ၂၀ ကို ချက်ချင်း ရရှိသွားပါတယ်။
+    sources:
+      - {
+          title: "Kleinberg & Tardos — Algorithm Design, §7.1–7.2 (Max-Flow & Residual Graphs)",
+          url: "https://www.cs.princeton.edu/~wayne/kleinberg-tardos/",
+        }
+      - {
+          title: "CLRS 4th ed. — Ch. 24 (§24.1–24.2 Flow Networks & Ford-Fulkerson)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - id: start-runtime
+        type: runtime.start
+        at: { mark: s1-open }
+        timeoutMs: 45000
+        retry: { maxAttempts: 2, delayMs: 500 }
+      - { id: show-s1, type: slide.show, at: { mark: s1-open }, slideId: s1-flow-and-residual }
+      - { id: pt-ax, type: slide.point, at: { mark: s1-ax }, target: { x: 0.25, y: 0.28 } }
+      - { id: pt-res, type: slide.point, at: { mark: s1-res }, target: { x: 0.26, y: 0.49 } }
+      - { id: pt-trap, type: slide.point, at: { mark: s1-trap }, target: { x: 0.74, y: 0.42 } }
+      - { id: pt-undo, type: slide.point, at: { mark: s1-undo }, target: { x: 0.74, y: 0.72 } }
+
+  - id: duality-proof-and-lab-open
+    chapter: "Whiteboard သက်သေပြချက် — Max-Flow Min-Cut Strong Duality Theorem"
+    narration: >-
+      [[mark:wb-open]] အခု Max-Flow ဟာ ဘာကြောင့် Min-Cut Capacity နဲ့ အမြဲ တိတိကျကျ ညီနေရသလဲ —
+      Whiteboard ပေါ်မှာ Weak Duality ကနေ Strong Duality အထိ အဆင့်ဆင့် သက်သေပြကြမယ်။
+      [[mark:wb-b1]] ပထမအဆင့် Weak Duality — s ပါတဲ့ အုပ်စု A နဲ့ t ပါတဲ့ အုပ်စု B ခွဲလိုက်တဲ့
+      မည်သည့် s-t Cut မဆို Flow တန်ဖိုးဟာ A ကနေ ထွက်တဲ့ Flow ထဲက ပြန်ဝင်လာတဲ့ Flow ကို နုတ်တာနဲ့ ညီလို့
+      Cut Capacity c of A comma B ထက် ဘယ်တော့မှ မကျော်နိုင်ပါဘူး။
+      [[mark:wb-b2]] ဒုတိယအဆင့် — Residual Graph G sub f ထဲမှာ s ကနေ t ဆီ Augmenting Path တစ်ခုမှ
+      မရှိတော့တဲ့အချိန် ရပ်လိုက်ပြီး s ကနေ G sub f ထဲမှာ သွားလို့ရသမျှ Node တွေကို အုပ်စု A လို့ သတ်မှတ်လိုက်မယ်။
+      [[mark:wb-bot]] အဲဒီအခါ A ကနေ B ဘက် သွားတဲ့ Edge တိုင်းဟာ အပြည့် Saturated ဖြစ်နေရမှာဖြစ်သလို — မဟုတ်ရင်
+      Forward residual ကျန်နေဦးမယ် — B ကနေ A ဘက် ပြန်လာတဲ့ Edge တိုင်းကလည်း Flow ၀ ဖြစ်နေရမှာပါ — မဟုတ်ရင်
+      Backward residual ကျန်နေဦးမယ်။ ဒါကြောင့် Flow ဟာ c of A comma B နဲ့ တိတိကျကျ ညီသွားပြီး Strong Duality ပြီးပြည့်စုံပါပြီ။
+      [[mark:open-lab]] အခု Interactive Residual Graph နဲ့ CLRS Figure 24.1 Edmonds-Karp Lab ကို ဖွင့်ပြီး
+      Backward edge က မှားပို့တဲ့ Flow ကို ဘယ်လို ပြန်ဖျက်သလဲနဲ့ 6-node Network မှာ Max-Flow ၂၃ ဟာ Min-Cut ၂၃ နဲ့
+      တိတိကျကျ တူညီကြောင်း ကိုယ်တိုင် ကုဒ်ရေးပြီး စမ်းသပ်ကြမယ်။
+    sources:
+      - {
+          title: "DPV — Algorithms, §7.2 (Max-Flow Min-Cut Theorem)",
+          url: "https://people.eecs.berkeley.edu/~vazirani/algorithms/chap7.pdf",
+        }
+      - {
+          title: "CLRS 4th ed. — Theorem 24.6 (Max-Flow Min-Cut Theorem)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: close-s1, type: slide.close, at: { mark: wb-open } }
+      - {
+          id: wb-title,
+          type: whiteboard.apply,
+          at: { mark: wb-open },
+          open: true,
+          upsertIds: [mf-title],
+          drawMs: 700,
+        }
+      - {
+          id: wb-b1,
+          type: whiteboard.apply,
+          at: { mark: wb-b1 },
+          upsertIds: [mf-b1, mf-b1t, mf-b1f],
+          drawMs: 1100,
+        }
+      - {
+          id: wb-b2,
+          type: whiteboard.apply,
+          at: { mark: wb-b2 },
+          upsertIds: [mf-arr, mf-b2, mf-b2t, mf-b2f],
+          drawMs: 1300,
+        }
+      - {
+          id: wb-bot,
+          type: whiteboard.apply,
+          at: { mark: wb-bot },
+          upsertIds: [mf-bot, mf-bot1, mf-bot2, mf-bot3],
+          drawMs: 1300,
+        }
+      - { id: wb-close, type: whiteboard.apply, at: { mark: open-lab }, open: false }
+      - id: wait-ready
+        type: runtime.waitForReady
+        at: { mark: open-lab }
+        timeoutMs: 30000
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: open-preview
+        type: preview.open
+        at: { afterAction: wait-ready }
+        timeoutMs: 10000
+        mode: docked
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: expect-lab-title
+        type: expect.preview
+        at: { afterAction: open-preview }
+        timeoutMs: 5000
+        target: { by: testId, value: lab-title }
+        textContains: "Residual Graph"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: collapse-dock
+        type: runtime.collapseDock
+        at: { afterAction: expect-lab-title }
+
+  - id: live-residual-and-edmonds-karp
+    chapter: "လက်တွေ့ Lab — Backward Undo နဲ့ CLRS Fig. 24.1 Edmonds-Karp O(VE²) ကုဒ်"
+    narration: >-
+      [[mark:l1-open]] ညာဘက် Live Lab အပေါ်ပိုင်း Diamond Network မှာ ပိုက်တိုင်း Capacity ၁၀ စီ ရှိနေပါတယ်။
+      [[mark:l1-trap]] 1. Greedy Trap ခလုတ်ကို နှိပ်လိုက်မယ် — S to A to B to T လမ်းကြောင်းက ၁၀ ပို့လိုက်တာနဲ့
+      Forward လမ်းပိတ်သွားပေမယ့် အပြာရောင် Backward edge B to A plus 10 ပေါ်လာတာ တွေ့ရပါမယ်။
+      [[mark:l1-resc]] အခု 2. Backward Undo ခလုတ်ကို နှိပ်လိုက်မယ် — B to A ကို ဖြတ်ပြီး A to B flow ကို ၀ ပြန်ချလိုက်တာနဲ့
+      အစိမ်းရောင် Max-Flow ၂၀ ဟာ ရွှေရောင် Min-Cut ၂၀ နဲ့ တိတိကျကျ ညီသွားပါပြီ။
+      [[mark:l1-e1]] အောက်ဘက်က CLRS Figure 24.1 6-node Network မှာ Run Max-Flow နှိပ်ကြည့်မယ်။
+      Stub ကုဒ်ဖြစ်နေသေးလို့ Flow ၀ နဲ့ Trivial Cut ၂၉ ပဲ ထွက်နေပါတယ်။
+      [[mark:l1-sel]] အခု ဘယ်ဘက် algorithm.js ထဲက edmondsKarp ဖန်ရှင်ကို ကြည့်ပါ။
+      [[mark:l1-type]] BFS နဲ့ အတိုဆုံး Augmenting Path ရှာ၊ Bottleneck တွက်၊ Forward နုတ်ပြီး Backward ပေါင်းထည့်ကာ
+      နောက်ဆုံး Residual Reachability ကနေ Min-Cut A ကို ထုတ်ပေးတဲ့ Edmonds-Karp အပြည့်အစုံကို ရေးထည့်လိုက်မယ်။
+      [[mark:l1-e2]] ကဲ၊ Run Max-Flow ပြန်နှိပ်ကြည့်မယ်။ [[mark:l1-res]] ကြည့်လိုက်ပါ။
+      BFS Augmenting Path ၃ ကြိမ်တည်းနဲ့ Max-Flow ၂၃ ရပြီး Min-Cut အုပ်စု S, A, B, D ရဲ့ Capacity ဟာလည်း
+      ၁၂ အပေါင်း ၇ အပေါင်း ၄ ညီမျှခြင်း ၂၃ ဖြစ်ကြောင်း Strong Duality ကို မျက်မြင် သက်သေပြလိုက်ပါပြီ။
+    sources:
+      - {
+          title: "CLRS 4th ed. — Fig. 24.1 & §24.2 (Edmonds-Karp Algorithm)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: open-algo, type: workspace.openFile, at: { mark: l1-open }, path: algorithm.js }
+      - {
+          id: pt-flow,
+          type: preview.point,
+          at: { mark: l1-open },
+          target: { by: testId, value: flow-panel },
+        }
+      - id: click-trap
+        type: preview.click
+        at: { mark: l1-trap }
+        timeoutMs: 5000
+        target: { by: testId, value: trap-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-trap
+        type: expect.preview
+        at: { afterAction: click-trap }
+        timeoutMs: 5000
+        target: { by: testId, value: flow-meta }
+        textContains: "FLOW 10"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-resc
+        type: preview.click
+        at: { mark: l1-resc }
+        timeoutMs: 5000
+        target: { by: testId, value: rescue-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-resc
+        type: expect.preview
+        at: { afterAction: click-resc }
+        timeoutMs: 5000
+        target: { by: testId, value: flow-meta }
+        textContains: "MAX FLOW 20"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-e1
+        type: preview.click
+        at: { mark: l1-e1 }
+        timeoutMs: 5000
+        target: { by: testId, value: run-ek-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-stub
+        type: expect.preview
+        at: { afterAction: click-e1 }
+        timeoutMs: 5000
+        target: { by: testId, value: flow-val }
+        textContains: "0 (STUB)"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: sel-ek
+        type: editor.select
+        at: { mark: l1-sel }
+        target:
+          file: algorithm.js
+          text: "export function edmondsKarp(capInit = CLRS_CAP, s = 0, t = 5) {"
+          occurrence: 1
+      - id: type-ek
+        type: editor.type
+        at: { mark: l1-type }
+        cadence: block
+        target:
+          file: algorithm.js
+          after: "export function edmondsKarp(capInit = CLRS_CAP, s = 0, t = 5) {\n"
+          occurrence: 1
+        text: |
+          const n = capInit.length;
+          const cap = capInit.map((r) => [...r]);
+          let maxFlow = 0;
+          let augs = 0;
+          while (true) {
+            const parent = new Array(n).fill(-1);
+            parent[s] = s;
+            const q = [s];
+            for (let qi = 0; qi < q.length && parent[t] === -1; qi += 1) {
+              const u = q[qi];
+              for (let v = 0; v < n; v += 1) {
+                if (parent[v] === -1 && cap[u][v] > 0) {
+                  parent[v] = u;
+                  q.push(v);
+                }
+              }
+            }
+            if (parent[t] === -1) break;
+            let bottle = Infinity;
+            for (let v = t; v !== s; v = parent[v]) bottle = Math.min(bottle, cap[parent[v]][v]);
+            for (let v = t; v !== s; v = parent[v]) {
+              cap[parent[v]][v] -= bottle;
+              cap[v][parent[v]] += bottle;
+            }
+            maxFlow += bottle;
+            augs += 1;
+          }
+          const vis = new Array(n).fill(false);
+          const q2 = [s];
+          vis[s] = true;
+          for (let qi = 0; qi < q2.length; qi += 1) {
+            const u = q2[qi];
+            for (let v = 0; v < n; v += 1) if (!vis[v] && cap[u][v] > 0) { vis[v] = true; q2.push(v); }
+          }
+          let cutCap = 0;
+          const reachA = [];
+          for (let u = 0; u < n; u += 1) {
+            if (vis[u]) reachA.push(u);
+            for (let v = 0; v < n; v += 1) if (vis[u] && !vis[v]) cutCap += capInit[u][v];
+          }
+          return { maxFlow, augs, cutCap, reachA };
+      - id: expect-reload
+        type: expect.preview
+        at: { afterAction: type-ek }
+        timeoutMs: 8000
+        target: { by: testId, value: lab-title }
+        textContains: "Residual Graph"
+        retry: { maxAttempts: 3, delayMs: 500 }
+      - id: click-e2
+        type: preview.click
+        at: { mark: l1-e2 }
+        timeoutMs: 5000
+        target: { by: testId, value: run-ek-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-23
+        type: expect.preview
+        at: { afterAction: click-e2 }
+        timeoutMs: 5000
+        target: { by: testId, value: flow-val }
+        textContains: "23 (OPT)"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - {
+          id: pt-clrs,
+          type: preview.point,
+          at: { mark: l1-res },
+          target: { by: testId, value: clrs-panel },
+        }
+
+  - id: senior-reductions-and-dinic
+    chapter: "Senior Engineering — Dinic's Algorithm နဲ့ Real-World Max-Flow Reduction များ"
+    narration: >-
+      [[mark:s2-open]] Max-Flow ဟာ ရေပိုက်လိုင်း တွက်ဖို့သက်သက် မဟုတ်ပါဘူး — Senior Engineer တွေအတွက်
+      ပြဿနာပေါင်းများစွာကို တစ်ချက်တည်း ဖြေရှင်းနိုင်တဲ့ Universal Reduction Engine ကြီး ဖြစ်ပါတယ်။
+      [[mark:s2-rt]] ပထမ — ရိုးရိုး Ford-Fulkerson ဟာ Capacity 10 to the 9 ရှိတဲ့ ဂရပ်မှာ ၂ ဘီလီယံကြိမ် ပတ်မိနိုင်လို့
+      BFS သုံးတဲ့ Edmonds-Karp O of V E squared သို့မဟုတ် Level Graph နဲ့ Blocking Flow သုံးတဲ့ Dinic's Algorithm
+      O of V squared E ကို Production မှာ သုံးကြပါတယ်။
+      [[mark:s2-bip]] ဒုတိယ — Ride-hailing Driver နဲ့ Rider တွဲပေးတဲ့ Maximum Bipartite Matching မှာ Source နဲ့ Sink
+      ထပ်ပေါင်းပြီး Capacity ၁ စီ ထားလိုက်တာနဲ့ Integrality Theorem အရ Max-Flow တန်ဖိုးဟာ အကောင်းဆုံး Matching ဖြစ်သွားပြီး
+      Dinic နဲ့ O of E root V မြန်နှုန်းနဲ့ ရပါတယ်။
+      [[mark:s2-app]] တတိယ — Computer Vision Image Segmentation မှာ Foreground ကို Source၊ Background ကို Sink ထားပြီး
+      Min-Cut ရှာခြင်းအပြင် Baseball Elimination နဲ့ Network Redundant Routing တွေအားလုံးကို Max-Flow နဲ့ ဖြေရှင်းကြပါတယ်။
+    sources:
+      - {
+          title: "Kleinberg & Tardos — §7.5 (Bipartite Matching), §7.10 (Image Segmentation), §7.12 (Baseball Elimination)",
+          url: "https://www.cs.princeton.edu/~wayne/kleinberg-tardos/",
+        }
+      - {
+          title: "Jeff Erickson — Algorithms, Ch. 11 (Applications of Maximum Flow)",
+          url: "https://jeffe.cs.illinois.edu/teaching/algorithms/",
+        }
+    actions:
+      - { id: show-s2, type: slide.show, at: { mark: s2-open }, slideId: s2-reductions-and-dinic }
+      - { id: pt-s2-1, type: slide.point, at: { mark: s2-rt }, target: { x: 0.19, y: 0.44 } }
+      - { id: pt-s2-2, type: slide.point, at: { mark: s2-bip }, target: { x: 0.50, y: 0.44 } }
+      - { id: pt-s2-3, type: slide.point, at: { mark: s2-app }, target: { x: 0.81, y: 0.44 } }
+
+  - id: recap-and-handover
+    chapter: "အနှစ်ချုပ်၊ ကိုယ်တိုင် စမ်းသပ်ရမယ့် လေ့ကျင့်ခန်းနဲ့ String Algorithms ဆီသို့"
+    narration: >-
+      [[mark:s3-open]] သင်ခန်းစာ ၂၄ ရဲ့ အနှစ်ချုပ် ၄ ချက်ကို ပြန်စုစည်းကြည့်မယ်။
+      [[mark:s3-12]] ပထမ — Residual Backward edge ဟာ မှားပို့မိတဲ့ Flow ကို ပြန်ဖျက်နိုင်လို့ Diamond Network မှာ
+      ၁၀ ကနေ ၂၀ အထိ ရစေခဲ့ပါတယ်။ ဒုတိယ — Augmenting Path မရှိတော့တာနဲ့ Max-Flow ၂၃ ဟာ Min-Cut ၂၃ နဲ့
+      တိတိကျကျ ညီကြောင်း Strong Duality ကို သက်သေပြခဲ့ပါတယ်။
+      [[mark:s3-34]] တတိယ — Edmonds-Karp နဲ့ Dinic's Algorithm တို့က Capacity Trap ကို ကျော်လွှားပေးပြီး၊
+      စတုတ္ထ — Bipartite Matching နဲ့ Image Segmentation တို့ကို Max-Flow အဖြစ် ပြောင်းဖြေရှင်းနိုင်ပါတယ်။
+      [[mark:s3-try]] အခု Pause လုပ်ပြီး algorithm.js ထဲက CLRS_CAP မှာ D to T capacity ကို ၄ ကနေ ၁၀ ပြောင်းကာ
+      Run Max-Flow နှိပ်ပြီး Max-Flow နဲ့ Min-Cut ဘယ်လို ပြောင်းသွားသလဲ ကိုယ်တိုင် စမ်းကြည့်ပါ။
+      [[mark:s3-next]] နောက်သင်ခန်းစာ ၂၅ မှာတော့ String Algorithms — Rabin-Karp Rolling Hash၊
+      KMP Prefix Automaton linear time သက်သေပြချက်နဲ့ Tries တို့ကို ဆက်လက် လေ့လာကြမယ် ခင်ဗျာ။
+    sources:
+      - {
+          title: "Kleinberg & Tardos Ch. 7 · CLRS 4e Ch. 24 · DPV §7.2 · Erickson Ch. 10–11",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: show-s3, type: slide.show, at: { mark: s3-open }, slideId: s3-recap }
+      - { id: pt-s3-12, type: slide.point, at: { mark: s3-12 }, target: { x: 0.28, y: 0.40 } }
+      - { id: pt-s3-34, type: slide.point, at: { mark: s3-34 }, target: { x: 0.28, y: 0.68 } }
+      - { id: close-s3, type: slide.close, at: { mark: s3-try } }
+      - id: sel-try
+        type: editor.select
+        at: { mark: s3-try }
+        target:
+          file: algorithm.js
+          text: "export const CLRS_CAP = ["
+          occurrence: 1
+      - id: expect-file-ek
+        type: expect.file
+        at: { afterAction: sel-try }
+        path: algorithm.js
+        contains: "cap[v][parent[v]] += bottle;"
+
+checks:
+  - { type: timing.p95Ms, max: 300 }

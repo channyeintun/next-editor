@@ -1,0 +1,1154 @@
+# Algorithm Analysis & Design (Burmese) — Lesson 25:
+# String Algorithms — Rabin-Karp Rolling Hash, KMP Prefix Automaton Θ(n+m) & Tries
+#
+# Primary Book Sources:
+#   - Cormen, Leiserson, Rivest & Stein (CLRS 4e), Ch. 32 (§32.1 Naive, §32.2 Rabin-Karp, §32.4 Knuth-Morris-Pratt)
+#   - Robert Sedgewick & Kevin Wayne, Algorithms (4th ed.), Ch. 5 (§5.2 Tries, §5.3 Substring Search)
+#   - Donald E. Knuth, James H. Morris & Vaughan R. Pratt (1977), SIAM J. Comput. 6(2)
+#   - Steven S. Skiena, The Algorithm Design Manual (3rd ed.), Ch. 21 (String Matching & Suffix Structures)
+#
+# Validate with:
+#   bun scripts/studio-director.ts src/studio/scripts/algo-25-string-matching-kmp-tries.yaml
+#   bun scripts/studio-compile-check.ts src/studio/scripts/algo-25-string-matching-kmp-tries.yaml
+#   bun scripts/studio-verify-lesson.ts src/studio/scripts/algo-25-string-matching-kmp-tries.yaml
+schemaVersion: 1
+
+lesson:
+  slug: algo-25-string-matching-kmp-tries
+  title: "Algorithm Design 25: String Algorithms — Rabin-Karp၊ KMP Prefix Automaton (Θ(n+m)) နဲ့ Tries"
+  locale: my-MM
+  workspace:
+    lessonType: javascript
+    name: Algorithm Design 25 — Rabin-Karp, KMP & Tries
+    entryFilePath: algorithm.js
+    files:
+      package.json: |
+        {
+          "name": "algo-25-string-matching-kmp-tries",
+          "private": true,
+          "version": "1.0.0",
+          "type": "module",
+          "scripts": {
+            "dev": "vite --host 0.0.0.0 --port 5173 --strictPort"
+          },
+          "devDependencies": {
+            "vite": "5.4.21"
+          }
+        }
+      index.html: |
+        <!doctype html>
+        <html lang="my">
+          <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>Lesson 25: KMP Failure-Jump &amp; Prefix-Border Lab</title>
+            <link rel="stylesheet" href="/style.css" />
+          </head>
+          <body>
+            <main class="canvas-shell">
+              <header class="masthead">
+                <span class="kicker">CLRS Ch. 32 · Sedgewick Ch. 5 · Knuth–Morris–Pratt (1977) · Skiena Ch. 21</span>
+                <h1 data-testid="lab-title">KMP Prefix Automaton &amp; String Match Lab</h1>
+              </header>
+
+              <section class="plate" data-testid="align-panel">
+                <div class="plate-bar">
+                  <span class="plate-title">1. CLRS §32.4 Border Alignment (P = ABABACA)</span>
+                  <span class="pill-tag" data-testid="align-meta">READY · π TABLE</span>
+                </div>
+                <svg class="align-svg" viewBox="0 0 380 185" data-testid="align-svg"></svg>
+                <div class="toolbar">
+                  <span class="readout" data-testid="align-status">Compare Naive backtrack vs KMP failure jump</span>
+                  <div class="actions">
+                    <button type="button" class="act quiet" data-testid="naive-btn">Naive Shift</button>
+                    <button type="button" class="act primary" data-testid="kmp-btn">KMP Jump (π)</button>
+                  </div>
+                </div>
+              </section>
+
+              <section class="plate" data-testid="bench-panel">
+                <div class="plate-bar">
+                  <span class="plate-title">2. Adversarial Duel: A⁴⁸B vs A¹²B</span>
+                  <button type="button" class="act primary" data-testid="run-kmp-btn">Run Match Duel</button>
+                </div>
+                <svg class="bench-svg" viewBox="0 0 380 104" data-testid="bench-svg"></svg>
+                <div class="duel-stats">
+                  <span>Naive O(nm): <strong class="coral" data-testid="naive-val">—</strong></span>
+                  <span>KMP Θ(n+m): <strong class="sage" data-testid="kmp-val">—</strong></span>
+                </div>
+                <p class="caption" data-testid="bench-note">Implement KMP π-table + linear scan in algorithm.js to cut 481 → 108 ops.</p>
+              </section>
+            </main>
+            <script type="module" src="/main.js"></script>
+          </body>
+        </html>
+      style.css: |
+        * { box-sizing: border-box; }
+        body {
+          margin: 0;
+          background: radial-gradient(circle at 18% 0%, #172033 0%, #0b0f17 68%);
+          color: #f2ede4;
+          font-family: "Noto Sans Myanmar", system-ui, -apple-system, sans-serif;
+          line-height: 1.4;
+        }
+        .canvas-shell {
+          max-width: 500px;
+          margin: 0 auto;
+          padding: 12px 14px 16px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+        .kicker {
+          display: block;
+          font-size: 10px;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          color: #e4b363;
+          font-weight: 700;
+        }
+        h1 { margin: 2px 0 0; font-size: 16.5px; color: #f6f1e7; }
+        .plate {
+          background: rgba(18, 24, 37, 0.88);
+          border: 1px solid rgba(242, 237, 228, 0.11);
+          border-radius: 14px;
+          padding: 10px 12px;
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+        }
+        .plate-bar {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 8px;
+        }
+        .plate-title {
+          font-size: 11.5px;
+          font-weight: 700;
+          color: #cbd5e1;
+          letter-spacing: 0.02em;
+        }
+        .pill-tag {
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 10px;
+          font-weight: 700;
+          color: #e4b363;
+          background: rgba(228, 179, 99, 0.12);
+          border: 1px solid rgba(228, 179, 99, 0.32);
+          padding: 2px 8px;
+          border-radius: 999px;
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+        .align-svg, .bench-svg {
+          width: 100%;
+          display: block;
+          background: #0d1320;
+          border: 1px solid rgba(242, 237, 228, 0.08);
+          border-radius: 10px;
+        }
+        .toolbar {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 6px;
+        }
+        .readout {
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 10px;
+          color: #94a3b8;
+        }
+        .actions { display: flex; gap: 6px; flex-shrink: 0; }
+        .act {
+          border-radius: 8px;
+          font-size: 10.5px;
+          font-weight: 700;
+          padding: 5px 9px;
+          cursor: pointer;
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+        .act.primary {
+          background: #e4b363;
+          color: #0b0f17;
+          border: 1px solid #f0c980;
+        }
+        .act.quiet {
+          background: transparent;
+          color: #cbd5e1;
+          border: 1px solid rgba(242, 237, 228, 0.22);
+        }
+        .duel-stats {
+          display: flex;
+          justify-content: space-between;
+          gap: 8px;
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 10.5px;
+          color: #94a3b8;
+          white-space: nowrap;
+        }
+        .coral { color: #e87a6a; }
+        .sage { color: #5fd3a7; }
+        .caption { margin: 0; font-size: 11px; color: #94a3b8; }
+      algorithm.js: |
+        // Lesson 25: String Matching — Naive O(nm) vs KMP Θ(n + m) (CLRS Ch. 32 · Sedgewick Ch. 5)
+        export const DEMO_TEXT = "ABABABABACABA";
+        export const DEMO_PAT = "ABABACA";
+        export const DEMO_PI = [0, 0, 1, 2, 3, 0, 1];
+
+        // Adversarial repetitive string ("A^48 B" vs "A^12 B") exposing O(nm) backtracking
+        export const ADV_TEXT = "A".repeat(48) + "B";
+        export const ADV_PAT = "A".repeat(12) + "B";
+
+        // Naive sliding window O(n * m)
+        export function naiveSearch(text = ADV_TEXT, pat = ADV_PAT) {
+          let comps = 0;
+          const hits = [];
+          for (let i = 0; i <= text.length - pat.length; i += 1) {
+            let j = 0;
+            while (j < pat.length) {
+              comps += 1;
+              if (text[i + j] !== pat[j]) break;
+              j += 1;
+            }
+            if (j === pat.length) hits.push(i);
+          }
+          return { comps, hits };
+        }
+
+        // Knuth-Morris-Pratt Θ(n + m) with π prefix table (upgrade live!)
+        export function kmpSearch(text = ADV_TEXT, pat = ADV_PAT) {
+          return naiveSearch(text, pat);
+        }
+      main.js: |
+        import { DEMO_TEXT, DEMO_PAT, DEMO_PI, ADV_TEXT, ADV_PAT, naiveSearch, kmpSearch } from "./algorithm.js";
+
+        const alignSvg = document.querySelector('[data-testid="align-svg"]');
+        const alignMeta = document.querySelector('[data-testid="align-meta"]');
+        const alignStatus = document.querySelector('[data-testid="align-status"]');
+        const naiveBtn = document.querySelector('[data-testid="naive-btn"]');
+        const kmpBtn = document.querySelector('[data-testid="kmp-btn"]');
+
+        const benchSvg = document.querySelector('[data-testid="bench-svg"]');
+        const naiveVal = document.querySelector('[data-testid="naive-val"]');
+        const kmpVal = document.querySelector('[data-testid="kmp-val"]');
+        const benchNote = document.querySelector('[data-testid="bench-note"]');
+        const runKmpBtn = document.querySelector('[data-testid="run-kmp-btn"]');
+
+        let mode = "ready"; // "ready" | "naive" | "kmp"
+
+        function renderAlign() {
+          let svg = '<defs><pattern id="ag25" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(242,237,228,0.04)" stroke-width="0.7"/></pattern>';
+          svg += '<marker id="ak-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#6eb5ff"/></marker>';
+          svg += '<marker id="ak-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#e87a6a"/></marker></defs>';
+          svg += '<rect width="380" height="185" fill="url(#ag25)"/>';
+
+          const hdr =
+            mode === "naive"
+              ? "NAIVE BACKTRACK: RE-SCANS MATCHED PREFIXES ON EVERY SHIFT"
+              : mode === "kmp"
+                ? "KMP ZERO-BACKTRACK: q=5 → π[4]=3 REUSES 'ABA' · MATCH @ IDX 4!"
+                : "CLRS §32.4 TEXT T (13) & PATTERN P = ABABACA WITH π BORDER TABLE";
+          svg += `<text x="14" y="15" fill="${mode === "kmp" ? "#5fd3a7" : mode === "naive" ? "#e87a6a" : "#e4b363"}" font-family="ui-monospace,monospace" font-size="8.6" font-weight="700">${hdr}</text>`;
+
+          // Text strip T (13 chars, starting x=28, cell w=25)
+          const tx0 = 28;
+          const cw = 25;
+          svg += '<text x="14" y="47" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="9" font-weight="700">T</text>';
+          for (let i = 0; i < DEMO_TEXT.length; i += 1) {
+            const x = tx0 + i * cw;
+            const inMatch = mode === "kmp" && i >= 4 && i <= 10;
+            const isMis = mode === "naive" && i === 5;
+            const fill = inMatch
+              ? "rgba(95,211,167,0.18)"
+              : isMis
+                ? "rgba(232,122,106,0.22)"
+                : "#151d2e";
+            const stroke = inMatch ? "#5fd3a7" : isMis ? "#e87a6a" : "rgba(242,237,228,0.14)";
+            svg += `<rect x="${x}" y="30" width="22" height="24" rx="4" fill="${fill}" stroke="${stroke}" stroke-width="${inMatch || isMis ? 1.5 : 0.9}"/>`;
+            svg += `<text x="${x + 11}" y="46" text-anchor="middle" fill="${inMatch ? "#5fd3a7" : isMis ? "#e87a6a" : "#f6f1e7"}" font-family="ui-monospace,monospace" font-size="11" font-weight="700">${DEMO_TEXT[i]}</text>`;
+            svg += `<text x="${x + 11}" y="26" text-anchor="middle" fill="#64748b" font-family="ui-monospace,monospace" font-size="7.5">${i}</text>`;
+          }
+
+          // Pattern strip P aligned at shift 0 (ready/naive) or shift 4 (kmp)
+          const shift = mode === "kmp" ? 4 : 0;
+          svg += '<text x="14" y="88" fill="#e4b363" font-family="ui-monospace,monospace" font-size="9" font-weight="700">P</text>';
+          for (let q = 0; q < DEMO_PAT.length; q += 1) {
+            const x = tx0 + (shift + q) * cw;
+            const isBorder = mode === "kmp" && q < 3;
+            const isMis = mode === "naive" && q === 5;
+            const fill =
+              mode === "kmp"
+                ? isBorder
+                  ? "rgba(110,181,255,0.22)"
+                  : "rgba(95,211,167,0.18)"
+                : isMis
+                  ? "rgba(232,122,106,0.24)"
+                  : "#151d2e";
+            const stroke =
+              mode === "kmp"
+                ? isBorder
+                  ? "#6eb5ff"
+                  : "#5fd3a7"
+                : isMis
+                  ? "#e87a6a"
+                  : "#e4b363";
+            svg += `<rect x="${x}" y="71" width="22" height="24" rx="4" fill="${fill}" stroke="${stroke}" stroke-width="1.3"/>`;
+            svg += `<text x="${x + 11}" y="87" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="11" font-weight="700">${DEMO_PAT[q]}</text>`;
+          }
+
+          // Mode-specific visual arc (Backtrack arrow vs KMP border jump)
+          if (mode === "naive") {
+            const mx = tx0 + 5 * cw + 11;
+            const bx = tx0 + 1 * cw + 11;
+            svg += `<path d="M ${mx} 99 Q ${(mx + bx) / 2} 122 ${bx} 99" fill="none" stroke="#e87a6a" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#ak-c)"/>`;
+            svg += '<text x="190" y="124" text-anchor="middle" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="8.5" font-weight="700">MISMATCH i=5 (B≠C) → BACKTRACK i=5 → 1 (WASTED!)</text>';
+          } else if (mode === "kmp") {
+            const q5x = tx0 + (4 + 5) * cw + 11;
+            const q3x = tx0 + (4 + 2) * cw + 11;
+            svg += `<path d="M ${q5x} 99 Q ${(q5x + q3x) / 2} 121 ${q3x} 99" fill="none" stroke="#6eb5ff" stroke-width="2" marker-end="url(#ak-b)"/>`;
+            svg += '<text x="190" y="124" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="8.5" font-weight="700">FAILURE JUMP q=5 → π[4]=3 (REUSE "ABA") · i NEVER BACKTRACKS!</text>';
+          } else {
+            svg += '<text x="190" y="118" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="8.5">Border π[4] = 3 because "ABA" is both prefix &amp; suffix of "ABABA"</text>';
+          }
+
+          // Prefix table π[0..6] footer strip
+          svg += '<text x="28" y="156" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="9" font-weight="700">π[q]:</text>';
+          for (let q = 0; q < DEMO_PI.length; q += 1) {
+            const x = 74 + q * 40;
+            const hi = q === 4;
+            svg += `<rect x="${x}" y="138" width="32" height="32" rx="5" fill="${hi ? "rgba(110,181,255,0.18)" : "#151d2e"}" stroke="${hi ? "#6eb5ff" : "rgba(242,237,228,0.16)"}" stroke-width="${hi ? 1.5 : 0.9}"/>`;
+            svg += `<text x="${x + 16}" y="151" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="8">${DEMO_PAT[q]}[${q}]</text>`;
+            svg += `<text x="${x + 16}" y="165" text-anchor="middle" fill="${hi ? "#6eb5ff" : "#e4b363"}" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700">${DEMO_PI[q]}</text>`;
+          }
+
+          alignSvg.innerHTML = svg;
+          if (mode === "naive") {
+            alignMeta.textContent = "NAIVE · BACKTRACK";
+            alignStatus.textContent = "Mismatch at T[5] throws away 5 matched chars & rewinds i";
+          } else if (mode === "kmp") {
+            alignMeta.textContent = "KMP · MATCH @ 4";
+            alignStatus.textContent = "π[4]=3 skips directly to aligned 'ABA' border → match at index 4!";
+          } else {
+            alignMeta.textContent = "READY · π TABLE";
+            alignStatus.textContent = "Compare Naive backtrack vs KMP failure jump";
+          }
+        }
+
+        function renderBench(nv, km) {
+          const fast = km && km.comps < nv.comps;
+          let svg = '<defs><pattern id="bg25" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(242,237,228,0.035)" stroke-width="0.7"/></pattern></defs>';
+          svg += '<rect width="380" height="104" fill="url(#bg25)"/>';
+
+          if (!nv || !km) {
+            svg += '<text x="190" y="56" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="10">Click Run Match Duel to race Naive O(nm) vs KMP Θ(n+m)</text>';
+            benchSvg.innerHTML = svg;
+            return;
+          }
+
+          const maxBar = 235;
+          const nW = Math.round((nv.comps / 481) * maxBar);
+          const kW = Math.max(14, Math.round((km.comps / 481) * maxBar));
+
+          svg += '<line x1="88" y1="16" x2="88" y2="88" stroke="rgba(242,237,228,0.16)" stroke-width="1"/>';
+          svg += '<text x="80" y="39" text-anchor="end" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">Naive O(nm)</text>';
+          svg += `<rect x="92" y="25" width="${nW}" height="20" rx="4" fill="#e87a6a"/>`;
+          svg += `<text x="100" y="39" fill="#0b0f17" font-family="ui-monospace,monospace" font-size="9" font-weight="700">${nv.comps} char comps (hit @ ${nv.hits[0]})</text>`;
+
+          svg += '<text x="80" y="72" text-anchor="end" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">KMP Θ(n+m)</text>';
+          svg += `<rect x="92" y="58" width="${kW}" height="20" rx="4" fill="${fast ? "#5fd3a7" : "#e87a6a"}"/>`;
+          if (fast) {
+            svg += `<text x="${92 + kW + 8}" y="72" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="9" font-weight="700">${km.comps} comps (-78% · 4.5× faster!)</text>`;
+          } else {
+            svg += `<text x="100" y="72" fill="#0b0f17" font-family="ui-monospace,monospace" font-size="9" font-weight="700">${km.comps} comps (still Naive stub)</text>`;
+          }
+
+          benchSvg.innerHTML = svg;
+          naiveVal.textContent = `${nv.comps} comps`;
+          kmpVal.textContent = fast ? `${km.comps} comps (-78%)` : `${km.comps} comps`;
+          benchNote.textContent = fast
+            ? `KMP found match @ ${km.hits[0]} in ${km.comps} linear ops (≤ 2n+2m) vs Naive ${nv.comps}!`
+            : `Stub delegates to Naive (${km.comps} comps) — upgrade kmpSearch in algorithm.js!`;
+        }
+
+        naiveBtn.addEventListener("click", () => {
+          mode = "naive";
+          renderAlign();
+        });
+        kmpBtn.addEventListener("click", () => {
+          mode = "kmp";
+          renderAlign();
+        });
+        runKmpBtn.addEventListener("click", () => {
+          renderBench(naiveSearch(ADV_TEXT, ADV_PAT), kmpSearch(ADV_TEXT, ADV_PAT));
+        });
+
+        renderAlign();
+        renderBench(null, null);
+      study-notes.md: |
+        # Lesson 25 Study Notes — Rabin-Karp, KMP Prefix Automaton & Tries
+
+        ## Canonical Textbook References
+        - **CLRS 4th ed.**, Ch. 32 (§32.1 Naive, §32.2 Rabin-Karp Rolling Hash, §32.4 Knuth-Morris-Pratt)
+        - **Sedgewick & Wayne**, *Algorithms* (4th ed.), Ch. 5 (§5.2 Tries, §5.3 Substring Search)
+        - **Knuth, Morris & Pratt (1977)**, *Fast Pattern Matching in Strings*, SIAM J. Comput. 6(2)
+        - **Steven S. Skiena**, *The Algorithm Design Manual*, Ch. 21 (String Matching & Suffix Structures)
+
+        ## 1. Why Naive Search Hits $\Theta(nm)$
+        On repetitive inputs such as $T = \text{A}^{48}\text{B}$ and $P = \text{A}^{12}\text{B}$, Naive matches 12 `A`'s, fails on `B`, rewinds $i$ back by 11 characters, and repeats — taking $481$ comparisons instead of $O(n+m)$.
+
+        ## 2. Rabin-Karp Modular Rolling Hash (CLRS §32.2)
+        Treat a length-$m$ window as a base-$d$ polynomial modulo prime $q$ via Horner's rule:
+        $$H_{s+1} = \Big(d \cdot (H_s - T[s] \cdot d^{m-1}) + T[s+m]\Big) \bmod q$$
+        - Slide window in $O(1)$ arithmetic!
+        - Verify exact characters only when hashes match (eliminates spurious hash collisions → expected $O(n+m)$).
+        - Shines for **2D image patch matching** and **plagiarism / multi-pattern detection**.
+
+        ## 3. KMP Prefix Function $\pi[q]$ & Potential-Function Proof (CLRS §32.4)
+        $$\pi[q] = \max\{k < q : P[0..k-1] \text{ is a suffix of } P[0..q]\}$$
+        - For `P = "ABABACA"`, $\pi = [0, 0, 1, 2, 3, 0, 1]$.
+        - **Amortized Potential Proof ($\Phi = q \ge 0$):**
+          - Text index $i$ increments strictly from $0$ to $n-1$ (never backtracks).
+          - Outer loop increases $q$ by at most $+1$ per step (total increases $\le n$).
+          - Every `while (q > 0 && P[q] !== T[i]) q = pi[q-1]` strictly decreases $q$ by $\ge 1$.
+          - Since $q \ge 0$, total `while` iterations $\le n \implies$ exact worst-case $\Theta(n+m)$!
+
+        ## 4. Production String Engines
+        - **Tries & Radix Trees:** $O(L)$ prefix search independent of dictionary size $N$ (autocomplete, IP Longest Prefix Match).
+        - **Aho-Corasick Automaton:** KMP failure links layered onto a Trie — matches $k$ patterns simultaneously in $O(n + \sum |P_i| + z)$ (WAF, DLP, antivirus).
+        - **Suffix Arrays + LCP / FM-Index (BWT):** Billions of DNA bases searched in $O(m)$ (`BWA`, `Bowtie2`).
+        - **Boyer-Moore / Two-Way (`glibc memmem`) / SIMD (`ripgrep`):** Sublinear average scans skipping $m$ bytes per mismatch.
+
+  slides:
+    - id: s1-rabin-karp-and-kmp
+      contentType: html
+      name: "Naive Backtracking, Rabin-Karp Rolling Hash & KMP Prefix Borders"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg25a" cx="20%" cy="10%" r="92%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="56%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid25a" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+            <marker id="ar25-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#6eb5ff"/>
+            </marker>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg25a)"/>
+          <rect width="1600" height="900" fill="url(#grid25a)"/>
+
+          <text x="80" y="74" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="3">MODULE 7 · LESSON 25 · EXACT STRING MATCHING</text>
+          <text x="80" y="132" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="40" font-weight="700">Rabin-Karp Rolling Hash နဲ့ KMP Prefix Border — နောက်ပြန်မဆုတ်သော Search</text>
+          <line x1="80" y1="158" x2="1520" y2="158" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Left column: Naive & Rabin-Karp -->
+          <text x="80" y="208" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">01 · NAIVE BACKTRACKING TRAP — O(n·m)</text>
+          <text x="80" y="250" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="21" font-weight="700">T = "AAAA...AAAB" (49)   ·   P = "AAAAAAAAAAAAB" (13)</text>
+          <text x="80" y="286" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">A ၁၂ လုံး တူပြီးမှ B မှာ လွဲတိုင်း i ကို နောက်ပြန်ဆုတ်နေရလို့ ၄၈၁ ကြိမ် နှိုင်းယှဉ်ရ</text>
+
+          <line x1="80" y1="326" x2="730" y2="326" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+
+          <text x="80" y="372" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">02 · RABIN-KARP ROLLING HASH (CLRS §32.2)</text>
+          <text x="80" y="420" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="22" font-weight="700">H(s+1) = ( d·(H(s) − T[s]·d^(m−1)) + T[s+m] ) mod q</text>
+          <text x="80" y="460" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">• Window တစ်ကွက် ရွှေ့တိုင်း ဘယ်ဆုံးစာလုံး နုတ်၊ ညာဆုံးစာလုံး ပေါင်း → O(1) Update!</text>
+          <text x="80" y="498" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">• Prime q သုံးပြီး Hash တူမှ တကယ် စစ်ဆေး (Las Vegas check) → Expected O(n+m)</text>
+          <text x="80" y="536" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">• Plagiarism detection နဲ့ 2D Image Patch ရှာဖွေမှုတွေမှာ အထူး အားကောင်း</text>
+
+          <line x1="80" y1="576" x2="730" y2="576" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+
+          <text x="80" y="622" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">03 · KMP INSIGHT — REMEMBER MATCHED PREFIXES</text>
+          <text x="80" y="666" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="21" font-weight="700">π[q] = max { k &lt; q : P[0..k−1] suffix of P[0..q] }</text>
+          <text x="80" y="706" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">Prefix လည်းဖြစ် Suffix လည်းဖြစ်တဲ့ အရှည်ဆုံး Border ကို ကြိုတွက်ထားတာမို့</text>
+          <text x="80" y="742" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">Mismatch ဖြစ်တိုင်း Text Pointer i ဘယ်တော့မှ နောက်ပြန်မဆုတ် — Worst-case Θ(n+m)!</text>
+
+          <!-- Vertical editorial divider -->
+          <line x1="775" y1="196" x2="775" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Right column: KMP Border Diagram for P = ABABACA -->
+          <text x="820" y="208" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">KMP BORDER AUTOMATON — P = "ABABACA" (CLRS FIG. 32.11)</text>
+
+          <!-- Pattern cells -->
+          <g transform="translate(830, 248)">
+            <text x="0" y="24" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16" font-weight="700">index q:</text>
+            <text x="0" y="74" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700">P[q]:</text>
+            <text x="0" y="132" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700">π[q]:</text>
+
+            <!-- 7 columns (x = 110 + q*82) -->
+            <g font-family="ui-monospace,monospace" text-anchor="middle">
+              <!-- q=0 A -->
+              <text x="142" y="24" fill="#94a3b8" font-size="16">0</text>
+              <rect x="110" y="42" width="64" height="46" rx="8" fill="rgba(110,181,255,0.16)" stroke="#6eb5ff" stroke-width="2"/>
+              <text x="142" y="73" fill="#f6f1e7" font-size="24" font-weight="700">A</text>
+              <rect x="110" y="102" width="64" height="42" rx="8" fill="#151d2e" stroke="rgba(242,237,228,0.18)" stroke-width="1.2"/>
+              <text x="142" y="130" fill="#e4b363" font-size="22" font-weight="700">0</text>
+
+              <!-- q=1 B -->
+              <text x="224" y="24" fill="#94a3b8" font-size="16">1</text>
+              <rect x="192" y="42" width="64" height="46" rx="8" fill="rgba(110,181,255,0.16)" stroke="#6eb5ff" stroke-width="2"/>
+              <text x="224" y="73" fill="#f6f1e7" font-size="24" font-weight="700">B</text>
+              <rect x="192" y="102" width="64" height="42" rx="8" fill="#151d2e" stroke="rgba(242,237,228,0.18)" stroke-width="1.2"/>
+              <text x="224" y="130" fill="#e4b363" font-size="22" font-weight="700">0</text>
+
+              <!-- q=2 A -->
+              <text x="306" y="24" fill="#94a3b8" font-size="16">2</text>
+              <rect x="274" y="42" width="64" height="46" rx="8" fill="rgba(110,181,255,0.22)" stroke="#6eb5ff" stroke-width="2.2"/>
+              <text x="306" y="73" fill="#f6f1e7" font-size="24" font-weight="700">A</text>
+              <rect x="274" y="102" width="64" height="42" rx="8" fill="#151d2e" stroke="rgba(242,237,228,0.18)" stroke-width="1.2"/>
+              <text x="306" y="130" fill="#e4b363" font-size="22" font-weight="700">1</text>
+
+              <!-- q=3 B -->
+              <text x="388" y="24" fill="#94a3b8" font-size="16">3</text>
+              <rect x="356" y="42" width="64" height="46" rx="8" fill="rgba(95,211,167,0.16)" stroke="#5fd3a7" stroke-width="2"/>
+              <text x="388" y="73" fill="#f6f1e7" font-size="24" font-weight="700">B</text>
+              <rect x="356" y="102" width="64" height="42" rx="8" fill="#151d2e" stroke="rgba(242,237,228,0.18)" stroke-width="1.2"/>
+              <text x="388" y="130" fill="#e4b363" font-size="22" font-weight="700">2</text>
+
+              <!-- q=4 A -->
+              <text x="470" y="24" fill="#5fd3a7" font-size="16" font-weight="700">4</text>
+              <rect x="438" y="42" width="64" height="46" rx="8" fill="rgba(95,211,167,0.22)" stroke="#5fd3a7" stroke-width="2.4"/>
+              <text x="470" y="73" fill="#f6f1e7" font-size="24" font-weight="700">A</text>
+              <rect x="438" y="102" width="64" height="42" rx="8" fill="rgba(110,181,255,0.20)" stroke="#6eb5ff" stroke-width="2.4"/>
+              <text x="470" y="130" fill="#6eb5ff" font-size="22" font-weight="700">3</text>
+
+              <!-- q=5 C (mismatch!) -->
+              <text x="552" y="24" fill="#e87a6a" font-size="16" font-weight="700">5</text>
+              <rect x="520" y="42" width="64" height="46" rx="8" fill="rgba(232,122,106,0.20)" stroke="#e87a6a" stroke-width="2.4"/>
+              <text x="552" y="73" fill="#e87a6a" font-size="24" font-weight="700">C</text>
+              <rect x="520" y="102" width="64" height="42" rx="8" fill="#151d2e" stroke="rgba(242,237,228,0.18)" stroke-width="1.2"/>
+              <text x="552" y="130" fill="#e4b363" font-size="22" font-weight="700">0</text>
+
+              <!-- q=6 A -->
+              <text x="634" y="24" fill="#94a3b8" font-size="16">6</text>
+              <rect x="602" y="42" width="64" height="46" rx="8" fill="#151d2e" stroke="rgba(242,237,228,0.22)" stroke-width="1.6"/>
+              <text x="634" y="73" fill="#f6f1e7" font-size="24" font-weight="700">A</text>
+              <rect x="602" y="102" width="64" height="42" rx="8" fill="#151d2e" stroke="rgba(242,237,228,0.18)" stroke-width="1.2"/>
+              <text x="634" y="130" fill="#e4b363" font-size="22" font-weight="700">1</text>
+            </g>
+
+            <!-- Failure jump arc from q=5 to q=3 -->
+            <path d="M 552 152 Q 470 218 388 152" fill="none" stroke="#6eb5ff" stroke-width="3.2" marker-end="url(#ar25-b)"/>
+            <text x="470" y="222" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="17" font-weight="700">MISMATCH @ q=5 → JUMP q = π[4] = 3</text>
+          </g>
+
+          <!-- Visual border reuse explanation -->
+          <g transform="translate(830, 520)">
+            <text x="0" y="20" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="1.5">WHY JUMP TO q = 3 IS SAFE &amp; OPTIMAL:</text>
+            <text x="0" y="64" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="22" font-weight="700">Matched prefix:   [A B A] B A  ← ends with "ABA"</text>
+            <text x="0" y="106" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="22" font-weight="700">Shifted pattern:       [A B A] B A C A</text>
+            <text x="0" y="154" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">• "ABA" ၃ လုံးက တိုက်ပြီးသားမို့ ပြန်မစစ်ဘဲ P[3] = 'B' ကို တိုက်ရိုက် ဆက်တိုက်</text>
+            <text x="0" y="192" fill="#e4b363" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">• Shift 1 (index 1) ဟာ Border မဟုတ်လို့ ကျော်ပစ်လိုက်တာ ဘယ်အဖြေမှ မလွတ်နိုင်!</text>
+          </g>
+
+          <line x1="80" y1="826" x2="1520" y2="826" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="80" y="860" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">SOURCES: CLRS 4e §32.1–32.4 · Knuth–Morris–Pratt (1977) · Sedgewick &amp; Wayne §5.3</text>
+        </svg>
+
+    - id: s2-tries-aho-suffix
+      contentType: html
+      name: "Production String Engines — Tries, Aho-Corasick & Suffix Arrays"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg25b" cx="18%" cy="10%" r="92%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="56%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid25b" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+            <marker id="ar25-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#b89cf7"/>
+            </marker>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg25b)"/>
+          <rect width="1600" height="900" fill="url(#grid25b)"/>
+
+          <text x="80" y="74" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="3">SENIOR ENGINEERING · MULTI-PATTERN &amp; GENOMIC INDEXING</text>
+          <text x="80" y="132" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="40" font-weight="700">Tries၊ Aho-Corasick Automaton နဲ့ Suffix Array Production Architecture</text>
+          <line x1="80" y1="158" x2="1520" y2="158" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Col 1: Tries & Radix Trees -->
+          <text x="80" y="214" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">01 · TRIES &amp; RADIX TREES (SW §5.2)</text>
+          <!-- Mini Trie SVG -->
+          <g transform="translate(105, 244)">
+            <line x1="160" y1="24" x2="80" y2="96" stroke="rgba(242,237,228,0.35)" stroke-width="2"/>
+            <line x1="160" y1="24" x2="240" y2="96" stroke="rgba(242,237,228,0.35)" stroke-width="2"/>
+            <line x1="80" y1="96" x2="40" y2="176" stroke="#5fd3a7" stroke-width="2.4"/>
+            <line x1="80" y1="96" x2="128" y2="176" stroke="#6eb5ff" stroke-width="2.4"/>
+            <line x1="240" y1="96" x2="240" y2="176" stroke="#e4b363" stroke-width="2.4"/>
+            <!-- Failure link dashed -->
+            <path d="M 134 166 Q 190 130 228 104" fill="none" stroke="#b89cf7" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#ar25-p)"/>
+
+            <circle cx="160" cy="24" r="18" fill="#151d2e" stroke="#e4b363" stroke-width="2.2"/>
+            <text x="160" y="30" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="14" font-weight="700">ε</text>
+            <circle cx="80" cy="96" r="18" fill="#151d2e" stroke="#6eb5ff" stroke-width="2"/>
+            <text x="80" y="102" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">h</text>
+            <circle cx="240" cy="96" r="18" fill="#151d2e" stroke="#e4b363" stroke-width="2"/>
+            <text x="240" y="102" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">s</text>
+
+            <circle cx="40" cy="176" r="18" fill="rgba(95,211,167,0.2)" stroke="#5fd3a7" stroke-width="2.2"/>
+            <text x="40" y="182" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="14" font-weight="700">he</text>
+            <circle cx="128" cy="176" r="18" fill="rgba(110,181,255,0.2)" stroke="#6eb5ff" stroke-width="2.2"/>
+            <text x="128" y="182" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="13" font-weight="700">his</text>
+            <circle cx="240" cy="176" r="18" fill="rgba(228,179,99,0.2)" stroke="#e4b363" stroke-width="2.2"/>
+            <text x="240" y="182" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="13" font-weight="700">she</text>
+          </g>
+          <text x="80" y="486" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">Lookup: O(L) — Independent of N!</text>
+          <text x="80" y="526" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• စကားလုံး သန်းချီ ရှိလည်း Prefix ရှာဖို့</text>
+          <text x="80" y="558" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">  Key အရှည် L ခြေလှမ်းတည်းပဲ ကြာ</text>
+          <text x="80" y="596" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• Autocomplete · IP Longest Prefix Match</text>
+          <text x="80" y="630" fill="#94a3b8" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18">• Compressed Radix / PATRICIA Tree = RAM ချွေတာ</text>
+
+          <line x1="540" y1="196" x2="540" y2="780" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Col 2: Aho-Corasick -->
+          <text x="580" y="214" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">02 · AHO-CORASICK (TRIE + KMP)</text>
+          <text x="580" y="264" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="22" font-weight="700">O(n + ∑|P_i| + matches)</text>
+          <text x="580" y="308" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">Pattern တစ်ခုတည်း မဟုတ်ဘဲ Pattern ပေါင်း</text>
+          <text x="580" y="340" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">သောင်းချီကို Text တစ်ခေါက်တည်း ဖတ်ပြီး</text>
+          <text x="580" y="372" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">တစ်ပြိုင်နက်တည်း ရှာဖွေပေးတဲ့ Automaton!</text>
+
+          <line x1="580" y1="414" x2="1010" y2="414" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+
+          <text x="580" y="458" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">HOW IT WORKS (1975):</text>
+          <text x="580" y="498" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">1. Pattern အားလုံးကို Trie တစ်ခုတည်း ထည့်</text>
+          <text x="580" y="534" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">2. BFS နဲ့ Node တိုင်းမှာ KMP Failure Link တပ်</text>
+          <text x="580" y="570" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">3. WAF / Antivirus / Network IDS (Snort)</text>
+          <text x="580" y="606" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">   Packet stream ကို Zero-Backtrack စစ်ဆေး</text>
+
+          <line x1="1060" y1="196" x2="1060" y2="780" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Col 3: Suffix Arrays & SIMD -->
+          <text x="1100" y="214" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">03 · SUFFIX ARRAYS &amp; SIMD</text>
+
+          <text x="1100" y="264" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="22" font-weight="700">1. Suffix Array + LCP (Skiena §21.3)</text>
+          <text x="1100" y="302" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">Text ကြီးကို ကြို Index လုပ်ထားရင်</text>
+          <text x="1100" y="334" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">Query: O(m log n) → O(m + log n)</text>
+          <text x="1100" y="370" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">FM-Index (BWT) က DNA ဘီလီယံ ၃ ကို</text>
+          <text x="1100" y="402" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">RAM 3 GB ထဲမှာ မီလီစက္ကန့်ပိုင်း ရှာပေး</text>
+
+          <line x1="1100" y1="444" x2="1520" y2="444" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+
+          <text x="1100" y="488" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="22" font-weight="700">2. Boyer-Moore / Two-Way / SIMD</text>
+          <text x="1100" y="526" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• Boyer-Moore: ညာမှ ဘယ် စစ် → O(n/m) avg</text>
+          <text x="1100" y="562" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• glibc memmem: Two-Way O(n) + O(1) space</text>
+          <text x="1100" y="598" fill="#e4b363" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• ripgrep: AVX2 SIMD 32-byte parallel scan</text>
+
+          <line x1="80" y1="826" x2="1520" y2="826" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="80" y="860" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">SOURCES: Sedgewick &amp; Wayne §5.2–5.3 · Aho &amp; Corasick (1975) · Skiena Ch. 21 · Manber &amp; Myers (1993)</text>
+        </svg>
+
+    - id: s3-recap
+      contentType: html
+      name: "Lesson 25 Summary & Bridge to Number Theory and FFT"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg25c" cx="20%" cy="10%" r="92%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="56%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid25c" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg25c)"/>
+          <rect width="1600" height="900" fill="url(#grid25c)"/>
+
+          <text x="80" y="74" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="3">LESSON 25 RECAP · STRING MATCHING &amp; AUTOMATA</text>
+          <text x="80" y="132" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="40" font-weight="700">သင်ခန်းစာ ၂၅ အနှစ်ချုပ် — Rolling Hash မှ KMP Θ(n+m) နဲ့ Tries အထိ</text>
+          <line x1="80" y1="158" x2="1520" y2="158" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <text x="80" y="232" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18" font-weight="700">01 · RABIN-KARP MODULAR ROLLING HASH</text>
+          <text x="80" y="272" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="22">Horner polynomial sliding hash ကို O(1) update လုပ်ပြီး Hash တူမှ စစ် → Expected O(n+m)</text>
+
+          <line x1="80" y1="306" x2="1520" y2="306" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+
+          <text x="80" y="366" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="18" font-weight="700">02 · KMP PREFIX BORDER TABLE π[q]</text>
+          <text x="80" y="406" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="22">Border ပြန်သုံးပြီး q = π[q−1] ခုန်ကူးလို့ Text pointer i နောက်ပြန်မဆုတ် — 481 → 108 ops (-78%)</text>
+
+          <line x1="80" y1="440" x2="1520" y2="440" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+
+          <text x="80" y="500" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">03 · AMORTIZED POTENTIAL PROOF Φ = q</text>
+          <text x="80" y="540" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="22">q ဟာ တစ်ကြိမ်အများဆုံး +1 တက်ပြီး failure jump တိုင်း ≥ 1 ကျလို့ စုစုပေါင်း Θ(n+m) အာမခံ</text>
+
+          <line x1="80" y1="574" x2="1520" y2="574" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+
+          <text x="80" y="634" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">04 · TRIES, AHO-CORASICK &amp; SUFFIX ARRAYS</text>
+          <text x="80" y="674" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="22">Prefix routing (Tries)၊ Multi-pattern WAF (Aho-Corasick) နဲ့ DNA Search (Suffix/FM-Index)</text>
+
+          <line x1="80" y1="734" x2="1520" y2="734" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="80" y="778" fill="#e4b363" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="21" font-weight="700">NEXT · LESSON 26 → Number Theory, RSA Cryptography &amp; Fast Fourier Transform (FFT) O(n log n)</text>
+          <text x="80" y="860" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">SOURCES: CLRS 4e Ch. 32 · Sedgewick &amp; Wayne Ch. 5 · Knuth–Morris–Pratt (1977) · Skiena Ch. 21</text>
+        </svg>
+
+  whiteboardAssets:
+    - {
+        id: km-title,
+        kind: text,
+        x: 265,
+        y: 162,
+        width: 820,
+        height: 46,
+        text: "KMP Amortized Proof: Potential Phi = q (CLRS §32.4)",
+        fontSize: 36,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: km-b1,
+        kind: rectangle,
+        x: 265,
+        y: 232,
+        width: 390,
+        height: 146,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: km-b1t,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 252,
+        width: 390,
+        height: 36,
+        text: "1. Credits Earned",
+        fontSize: 28,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: km-b1f,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 304,
+        width: 390,
+        height: 36,
+        text: "Phi = q >= 0, <= +1 / step",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: km-arr,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 660,
+        y: 288,
+        width: 42,
+        height: 32,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: km-b2,
+        kind: rectangle,
+        x: 708,
+        y: 232,
+        width: 380,
+        height: 146,
+        rounded: true,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: km-b2t,
+        kind: text,
+        align: center,
+        x: 708,
+        y: 252,
+        width: 380,
+        height: 36,
+        text: "2. Failure Jumps",
+        fontSize: 28,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: km-b2f,
+        kind: text,
+        align: center,
+        x: 708,
+        y: 304,
+        width: 380,
+        height: 36,
+        text: "q = pi[q-1] drops >= 1",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: km-bot,
+        kind: rectangle,
+        x: 265,
+        y: 416,
+        width: 823,
+        height: 184,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: km-bot1,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 438,
+        width: 823,
+        height: 36,
+        text: "Total +1 increases <= n  &  q never < 0",
+        fontSize: 28,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: km-bot2,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 492,
+        width: 823,
+        height: 36,
+        text: "Total while jumps <= n  (pi build: <= m)",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: km-bot3,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 546,
+        width: 823,
+        height: 36,
+        text: "=> Exact Worst-Case Theta(n + m)! QED",
+        fontSize: 28,
+        strokeColor: "#e03131",
+      }
+
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 9625
+
+runtime:
+  kind: webcontainer
+  adapterVersion: 1
+  defaultMode: live
+  initCommand: pnpm install
+  runCommand: pnpm dev
+  expectedPort: 5173
+  environment: {}
+
+scenes:
+  - id: rabin-karp-and-kmp-borders
+    chapter: "Naive Backtracking ထောင်ချောက်၊ Rabin-Karp Rolling Hash နဲ့ KMP Prefix Borders"
+    narration: >-
+      [[mark:s1-open]] မင်္ဂလာပါ။ သင်ခန်းစာ ၂၅ မှာ CLRS Chapter 32၊ Sedgewick and Wayne Chapter 5 နဲ့
+      Knuth-Morris-Pratt 1977 စာတမ်းတို့ရဲ့ အနှစ်သာရဖြစ်တဲ့ Exact String Matching၊ Rabin-Karp Rolling Hash၊
+      KMP Prefix Automaton နဲ့ Tries တို့ကို အတွင်းကျကျ လေ့လာကြမယ်။
+      [[mark:s1-nv]] Naive String Search ဟာ ဘာကြောင့် O of n m အထိ နှေးသွားသလဲ — A ၄၈ လုံးနောက်မှာ B ပါတဲ့
+      စာကြောင်းထဲ A ၁၂ လုံးနဲ့ B ကို ရှာတဲ့အခါ ၁၂ လုံး တူပြီးမှ B မှာ လွဲတိုင်း Text pointer i ကို
+      နောက်ပြန်ဆုတ်ပြီး အစက ပြန်စစ်နေရလို့ ၄၈၁ ကြိမ်တောင် နှိုင်းယှဉ်ရပါတယ်။
+      [[mark:s1-rk]] ပထမဖြေရှင်းနည်း Rabin-Karp ဟာ စာလုံးအစုကို Base-d Polynomial Hash အဖြစ် Prime q နဲ့
+      Modulo တွက်ပြီး Window တစ်ကွက် ရွှေ့တိုင်း ဘယ်ဆုံးစာလုံး နုတ်၊ ညာဆုံးစာလုံး ပေါင်းကာ O of 1 နဲ့ Rolling Hash
+      Update လုပ်ပေးလို့ Expected O of n plus m ရပါတယ်။
+      [[mark:s1-pi]] ဒုတိယနဲ့ Worst-case အာမခံတဲ့ Knuth-Morris-Pratt KMP မှာတော့ Pattern ထဲက Prefix လည်းဖြစ်
+      Suffix လည်းဖြစ်တဲ့ အရှည်ဆုံး Border ကို π table ထဲ ကြိုတွက်ထားပါတယ်။
+      [[mark:s1-jump]] ညာဘက် CLRS Figure 32.11 ဥပမာ ABABACA ကို ကြည့်ပါ — ABABA ၅ လုံး တူပြီးမှ C မှာ လွဲသွားရင်
+      ABABA ရဲ့ အရှည်ဆုံး Border ဟာ ABA ဖြစ်လို့ π of 4 ညီမျှခြင်း ၃ ဆီ တန်းခုန်ကူးကာ Text pointer i ကို
+      လုံးဝ နောက်ပြန်မဆုတ်ဘဲ ဆက်တိုက်သွားနိုင်ပါတယ်။
+    sources:
+      - {
+          title: "CLRS 4th ed. — Ch. 32 (§32.2 Rabin-Karp & §32.4 Knuth-Morris-Pratt)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+      - {
+          title: "Knuth, Morris & Pratt (1977) — Fast Pattern Matching in Strings, SIAM J. Comput.",
+          url: "https://epubs.siam.org/doi/10.1137/0206024",
+        }
+    actions:
+      - id: start-runtime
+        type: runtime.start
+        at: { mark: s1-open }
+        timeoutMs: 45000
+        retry: { maxAttempts: 2, delayMs: 500 }
+      - { id: show-s1, type: slide.show, at: { mark: s1-open }, slideId: s1-rabin-karp-and-kmp }
+      - { id: pt-nv, type: slide.point, at: { mark: s1-nv }, target: { x: 0.25, y: 0.27 } }
+      - { id: pt-rk, type: slide.point, at: { mark: s1-rk }, target: { x: 0.26, y: 0.48 } }
+      - { id: pt-pi, type: slide.point, at: { mark: s1-pi }, target: { x: 0.26, y: 0.72 } }
+      - { id: pt-jump, type: slide.point, at: { mark: s1-jump }, target: { x: 0.74, y: 0.44 } }
+
+  - id: kmp-potential-proof-and-lab
+    chapter: "Whiteboard သက်သေပြချက် — KMP ဘာကြောင့် While Loop ပါလျက်နဲ့ Θ(n+m) ဖြစ်သလဲ"
+    narration: >-
+      [[mark:wb-open]] လူအများစု မေးတတ်တဲ့ မေးခွန်းရှိပါတယ် — KMP ထဲမှာ for loop အတွင်း while loop ထပ်ထည့်ထားတာ
+      ဘာကြောင့် O of n m မဖြစ်ဘဲ တိတိကျကျ Theta of n plus m ဖြစ်နေရသလဲ — Module 3 မှာ သင်ခဲ့တဲ့ Potential Method နဲ့
+      Whiteboard ပေါ်မှာ သက်သေပြကြမယ်။
+      [[mark:wb-b1]] Potential ဖန်ရှင် Phi ကို လက်ရှိ တူနေတဲ့ Prefix အရှည် q လို့ သတ်မှတ်လိုက်မယ်။ q ဟာ ၀ ထက်
+      ဘယ်တော့မှ မငယ်သလို Outer loop တစ်ကြိမ်ပတ်တိုင်း q ဟာ အများဆုံး အပေါင်း ၁ တည်းပဲ တိုးနိုင်ပါတယ်။
+      [[mark:wb-b2]] အတွင်း while loop ထဲက Failure jump q equals pi of q minus 1 တစ်ကြိမ် ခုန်တိုင်း π တန်ဖိုးဟာ
+      q ထက် တကယ်ငယ်တာမို့ q ဟာ အနည်းဆုံး ၁ လျော့ကျသွားပါတယ်။
+      [[mark:wb-bot]] Text အရှည် n တစ်လျှောက် q ဟာ စုစုပေါင်း n ကြိမ်ထက် ပိုမတက်နိုင်သလို ၀ အောက်လည်း
+      မဆင်းနိုင်တာကြောင့် တစ်လျှောက်လုံး ခုန်ရမယ့် while loop စုစုပေါင်းဟာလည်း n ထက် ဘယ်တော့မှ မကျော်ပါဘူး။
+      π table တွက်တာကလည်း အလားတူ m ထက် မကျော်လို့ စုစုပေါင်း Worst-case Theta of n plus m ဖြစ်ကြောင်း သက်သေပြပြီးပါပြီ။
+      [[mark:open-lab]] အခု Interactive KMP Prefix Border နဲ့ Adversarial Benchmark Lab ကို ဖွင့်ပြီး
+      ABABACA ပေါ်က Failure Jump ကို မျက်မြင် စစ်ဆေးကာ A ၄၈ လုံး B စမ်းသပ်ချက်မှာ Naive ၄၈၁ ကြိမ်ကို
+      KMP ၁၀၈ ကြိမ်အထိ လျှော့ချပြမယ့် ကုဒ်ကို ကိုယ်တိုင် ရေးကြမယ်။
+    sources:
+      - {
+          title: "CLRS 4th ed. — §32.4 (Amortized Potential Analysis of KMP)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: close-s1, type: slide.close, at: { mark: wb-open } }
+      - {
+          id: wb-title,
+          type: whiteboard.apply,
+          at: { mark: wb-open },
+          open: true,
+          upsertIds: [km-title],
+          drawMs: 700,
+        }
+      - {
+          id: wb-b1,
+          type: whiteboard.apply,
+          at: { mark: wb-b1 },
+          upsertIds: [km-b1, km-b1t, km-b1f],
+          drawMs: 1100,
+        }
+      - {
+          id: wb-b2,
+          type: whiteboard.apply,
+          at: { mark: wb-b2 },
+          upsertIds: [km-arr, km-b2, km-b2t, km-b2f],
+          drawMs: 1300,
+        }
+      - {
+          id: wb-bot,
+          type: whiteboard.apply,
+          at: { mark: wb-bot },
+          upsertIds: [km-bot, km-bot1, km-bot2, km-bot3],
+          drawMs: 1300,
+        }
+      - { id: wb-close, type: whiteboard.apply, at: { mark: open-lab }, open: false }
+      - id: wait-ready
+        type: runtime.waitForReady
+        at: { mark: open-lab }
+        timeoutMs: 30000
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: open-preview
+        type: preview.open
+        at: { afterAction: wait-ready }
+        timeoutMs: 10000
+        mode: docked
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: expect-lab-title
+        type: expect.preview
+        at: { afterAction: open-preview }
+        timeoutMs: 5000
+        target: { by: testId, value: lab-title }
+        textContains: "KMP Prefix Automaton"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: collapse-dock
+        type: runtime.collapseDock
+        at: { afterAction: expect-lab-title }
+
+  - id: live-kmp-alignment-and-code
+    chapter: "လက်တွေ့ Lab — KMP Failure Jump နဲ့ Naive 481 vs KMP 108 Comparisons ကုဒ်"
+    narration: >-
+      [[mark:l1-open]] ညာဘက် Live Lab အပေါ်ပိုင်းမှာ CLRS Figure 32.11 ရဲ့ Text T နဲ့ Pattern ABABACA အပြင်
+      အောက်ခြေမှာ π table 0, 0, 1, 2, 3, 0, 1 ကို တွေ့ရပါမယ်။
+      [[mark:l1-nv]] Naive Shift ခလုတ်ကို နှိပ်လိုက်မယ် — T index 5 မှာ B နဲ့ C လွဲသွားတာနဲ့
+      အနီရောင် မြားအတိုင်း i ကို index 1 ဆီ နောက်ပြန်ဆုတ်ပြီး တိုက်ပြီးသား စာလုံးတွေ ပြန်စစ်ရပါတယ်။
+      [[mark:l1-km]] အခု KMP Jump ခလုတ်ကို နှိပ်လိုက်မယ် — π of 4 ညီမျှခြင်း ၃ ကို သုံးပြီး
+      ABA border ကို ပြန်သုံးကာ Text pointer ဘယ်တော့မှ နောက်ပြန်မဆုတ်ဘဲ index 4 မှာ တိတိကျကျ ရှာတွေ့သွားပါပြီ။
+      [[mark:l1-b1]] အောက်ဘက်က Adversarial Duel မှာ Run Match Duel နှိပ်ကြည့်မယ်။
+      လက်ရှိ kmpSearch ဟာ Naive stub ကို ခေါ်ထားလို့ နှစ်ခုလုံး ၄၈၁ ကြိမ် ဖြစ်နေပါတယ်။
+      [[mark:l1-sel]] အခု ဘယ်ဘက် algorithm.js ထဲက kmpSearch ဖန်ရှင်ကို ကြည့်ပါ။
+      [[mark:l1-type]] π prefix table တွက်တဲ့ loop နဲ့ Zero-Backtrack KMP scan loop အပြည့်အစုံကို အခုပဲ
+      တိုက်ရိုက် ထည့်ရေးလိုက်မယ်။
+      [[mark:l1-b2]] ကဲ၊ Run Match Duel ပြန်နှိပ်ကြည့်မယ်။ [[mark:l1-res]] ကြည့်လိုက်ပါ။
+      တူညီတဲ့ အဖြေ index 36 ကို Naive က ၄၈၁ ကြိမ် နှိုင်းယှဉ်ရချိန်မှာ KMP က ၁၀၈ ကြိမ်တည်း —
+      ၇၈ ရာခိုင်နှုန်း သက်သာပြီး ၄ ဒသမ ၅ ဆ ပိုမြန်ကြောင်း မျက်မြင် အတည်ပြုလိုက်ပါပြီ။
+    sources:
+      - {
+          title: "CLRS 4th ed. — §32.4 (COMPUTE-PREFIX-FUNCTION & KMP-MATCHER)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: open-algo, type: workspace.openFile, at: { mark: l1-open }, path: algorithm.js }
+      - {
+          id: pt-align,
+          type: preview.point,
+          at: { mark: l1-open },
+          target: { by: testId, value: align-panel },
+        }
+      - id: click-nv
+        type: preview.click
+        at: { mark: l1-nv }
+        timeoutMs: 5000
+        target: { by: testId, value: naive-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-nv
+        type: expect.preview
+        at: { afterAction: click-nv }
+        timeoutMs: 5000
+        target: { by: testId, value: align-meta }
+        textContains: "BACKTRACK"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-km
+        type: preview.click
+        at: { mark: l1-km }
+        timeoutMs: 5000
+        target: { by: testId, value: kmp-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-km
+        type: expect.preview
+        at: { afterAction: click-km }
+        timeoutMs: 5000
+        target: { by: testId, value: align-meta }
+        textContains: "MATCH @ 4"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-b1
+        type: preview.click
+        at: { mark: l1-b1 }
+        timeoutMs: 5000
+        target: { by: testId, value: run-kmp-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-481
+        type: expect.preview
+        at: { afterAction: click-b1 }
+        timeoutMs: 5000
+        target: { by: testId, value: kmp-val }
+        textContains: "481 comps"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: sel-kmp
+        type: editor.select
+        at: { mark: l1-sel }
+        target:
+          file: algorithm.js
+          text: "export function kmpSearch(text = ADV_TEXT, pat = ADV_PAT) {"
+          occurrence: 1
+      - id: type-kmp
+        type: editor.type
+        at: { mark: l1-type }
+        cadence: block
+        target:
+          file: algorithm.js
+          after: "export function kmpSearch(text = ADV_TEXT, pat = ADV_PAT) {\n"
+          occurrence: 1
+        text: |
+          const m = pat.length;
+          const pi = new Array(m).fill(0);
+          let k = 0;
+          let comps = 0;
+          for (let q = 1; q < m; q += 1) {
+            while (k > 0 && pat[k] !== pat[q]) { comps += 1; k = pi[k - 1]; }
+            comps += 1;
+            if (pat[k] === pat[q]) k += 1;
+            pi[q] = k;
+          }
+          const hits = [];
+          let q = 0;
+          for (let i = 0; i < text.length; i += 1) {
+            while (q > 0 && pat[q] !== text[i]) { comps += 1; q = pi[q - 1]; }
+            comps += 1;
+            if (pat[q] === text[i]) q += 1;
+            if (q === m) { hits.push(i - m + 1); q = pi[q - 1]; }
+          }
+          return { comps, hits };
+      - id: expect-reload
+        type: expect.preview
+        at: { afterAction: type-kmp }
+        timeoutMs: 8000
+        target: { by: testId, value: lab-title }
+        textContains: "KMP Prefix Automaton"
+        retry: { maxAttempts: 3, delayMs: 500 }
+      - id: click-b2
+        type: preview.click
+        at: { mark: l1-b2 }
+        timeoutMs: 5000
+        target: { by: testId, value: run-kmp-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-108
+        type: expect.preview
+        at: { afterAction: click-b2 }
+        timeoutMs: 5000
+        target: { by: testId, value: kmp-val }
+        textContains: "108 comps"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - {
+          id: pt-bench,
+          type: preview.point,
+          at: { mark: l1-res },
+          target: { by: testId, value: bench-panel },
+        }
+
+  - id: senior-tries-aho-and-suffix
+    chapter: "Senior Engineering — Tries၊ Aho-Corasick Multi-Pattern နဲ့ Suffix Array Engines"
+    narration: >-
+      [[mark:s2-open]] တကယ့် Production System တွေမှာ String Search ကို KMP တစ်ခုတည်း မဟုတ်ဘဲ
+      Tries၊ Aho-Corasick နဲ့ Suffix Arrays တွေနဲ့ ဘယ်လို ချဲ့ထွင်သုံးကြသလဲ ကြည့်ကြမယ်။
+      [[mark:s2-trie]] ပထမ — Sedgewick Chapter 5.2 ရဲ့ Trie နဲ့ Compressed Radix Tree တွေဟာ
+      စကားလုံး သန်းချီ ရှိလည်း Key အရှည် L ခြေလှမ်းတည်း O of L နဲ့ Prefix ရှာနိုင်လို့ Search Autocomplete နဲ့
+      Router IP Longest Prefix Match တွေမှာ သုံးကြပါတယ်။
+      [[mark:s2-aho]] ဒုတိယ — Aho-Corasick ဟာ Trie ပေါ်မှာ KMP Failure Link တွေ ထပ်တပ်ထားတာဖြစ်ပြီး
+      Antivirus နဲ့ Web Application Firewall တွေမှာ Signature ပေါင်း သောင်းချီကို Network Packet တစ်ခေါက်တည်း
+      ဖြတ်ဖတ်ရင်း Zero-Backtrack ရှာဖွေပေးပါတယ်။
+      [[mark:s2-suf]] တတိယ — ဘီလီယံချီတဲ့ DNA Sequence တွေကို ရှာဖို့ Suffix Array နဲ့ FM-Index ကို သုံးကြပြီး၊
+      CLI grep နဲ့ ripgrep တွေမှာတော့ Boyer-Moore skip table နဲ့ AVX2 SIMD instruction တွေနဲ့
+      တစ်စက္ကန့်ကို Gigabyte ပေါင်းများစွာ ရှာဖွေနိုင်ကြပါတယ်။
+    sources:
+      - {
+          title: "Sedgewick & Wayne — Algorithms 4th ed., §5.2–5.3 (Tries & Substring Search)",
+          url: "https://algs4.cs.princeton.edu/50strings/",
+        }
+      - {
+          title: "Steven S. Skiena — The Algorithm Design Manual, Ch. 21 (Suffix Trees & Arrays)",
+          url: "https://www.algorist.com/",
+        }
+    actions:
+      - { id: show-s2, type: slide.show, at: { mark: s2-open }, slideId: s2-tries-aho-suffix }
+      - { id: pt-s2-1, type: slide.point, at: { mark: s2-trie }, target: { x: 0.19, y: 0.44 } }
+      - { id: pt-s2-2, type: slide.point, at: { mark: s2-aho }, target: { x: 0.50, y: 0.44 } }
+      - { id: pt-s2-3, type: slide.point, at: { mark: s2-suf }, target: { x: 0.81, y: 0.44 } }
+
+  - id: recap-and-handover
+    chapter: "အနှစ်ချုပ်၊ ကိုယ်တိုင် စမ်းသပ်ရမယ့် လေ့ကျင့်ခန်းနဲ့ Number Theory / FFT ဆီသို့"
+    narration: >-
+      [[mark:s3-open]] သင်ခန်းစာ ၂၅ ရဲ့ အနှစ်ချုပ် ၄ ချက်ကို ပြန်စုစည်းကြည့်မယ်။
+      [[mark:s3-12]] ပထမ — Rabin-Karp ဟာ O of 1 Modular Rolling Hash နဲ့ Expected O of n plus m ရစေပါတယ်။
+      ဒုတိယ — KMP ဟာ Prefix Border π table ကို သုံးပြီး Zero-Backtrack ရှာဖွေတာကြောင့် Adversarial စမ်းသပ်ချက်မှာ
+      ၄၈၁ ကြိမ်မှ ၁၀၈ ကြိမ်အထိ ၇၈ ရာခိုင်နှုန်း သက်သာစေခဲ့ပါတယ်။
+      [[mark:s3-34]] တတိယ — Potential ဖန်ရှင် Phi equals q နဲ့ KMP ရဲ့ တိကျတဲ့ Theta of n plus m Worst-case ကို
+      သက်သေပြခဲ့ပြီး၊ စတုတ္ထ — Tries၊ Aho-Corasick နဲ့ Suffix Array တွေရဲ့ Production အသုံးချပုံကို လေ့လာခဲ့ပါတယ်။
+      [[mark:s3-try]] အခု Pause လုပ်ပြီး algorithm.js ထဲက ADV_TEXT ကို A ၁၀၀ လုံးနဲ့ B၊ ADV_PAT ကို A ၂၅ လုံးနဲ့ B
+      ပြောင်းကာ Run Match Duel နှိပ်ပြီး Naive နဲ့ KMP ကွာဟချက် ဘယ်လောက် ကြီးမားသွားသလဲ ကိုယ်တိုင် စမ်းကြည့်ပါ။
+      [[mark:s3-next]] နောက်သင်ခန်းစာ ၂၆ — Module 7 ရဲ့ နောက်ဆုံးသင်ခန်းစာမှာတော့ Number Theory၊ RSA Cryptography နဲ့
+      O of n log n Fast Fourier Transform FFT ကို ဆက်လက် လေ့လာကြမယ် ခင်ဗျာ။
+    sources:
+      - {
+          title: "CLRS 4e Ch. 32 · Sedgewick & Wayne Ch. 5 · Knuth–Morris–Pratt (1977) · Skiena Ch. 21",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: show-s3, type: slide.show, at: { mark: s3-open }, slideId: s3-recap }
+      - { id: pt-s3-12, type: slide.point, at: { mark: s3-12 }, target: { x: 0.28, y: 0.40 } }
+      - { id: pt-s3-34, type: slide.point, at: { mark: s3-34 }, target: { x: 0.28, y: 0.68 } }
+      - { id: close-s3, type: slide.close, at: { mark: s3-try } }
+      - id: sel-try
+        type: editor.select
+        at: { mark: s3-try }
+        target:
+          file: algorithm.js
+          text: 'export const ADV_TEXT = "A".repeat(48) + "B";'
+          occurrence: 1
+      - id: expect-file-kmp
+        type: expect.file
+        at: { afterAction: sel-try }
+        path: algorithm.js
+        contains: "while (q > 0 && pat[q] !== text[i])"
+
+checks:
+  - { type: timing.p95Ms, max: 300 }

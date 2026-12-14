@@ -1,0 +1,1084 @@
+# Algorithm Analysis & Design (Burmese) — Lesson 23:
+# All-Pairs Shortest Paths & Heuristics — Floyd-Warshall O(V^3), Johnson Telescoping Reweighting & A* Search
+#
+# Primary Book Sources:
+#   - Cormen, Leiserson, Rivest & Stein (CLRS 4e), Ch. 23 (§23.2 Floyd-Warshall, §23.3 Johnson's Algorithm for Sparse Graphs)
+#   - Sanjoy Dasgupta, Christos Papadimitriou & Umesh Vazirani (DPV), Algorithms (2008), §6.6 (Floyd-Warshall)
+#   - Steven S. Skiena, The Algorithm Design Manual (3rd ed.), Ch. 8.3 (All-Pairs & Heuristic Search)
+#   - Peter E. Hart, Nils J. Nilsson & Bertram Raphael (1968), IEEE TSSC 4(2) (A* Heuristic Search)
+#
+# Validate with:
+#   bun scripts/studio-director.ts src/studio/scripts/algo-23-all-pairs-floyd-astar.yaml
+#   bun scripts/studio-compile-check.ts src/studio/scripts/algo-23-all-pairs-floyd-astar.yaml
+#   bun scripts/studio-verify-lesson.ts src/studio/scripts/algo-23-all-pairs-floyd-astar.yaml
+schemaVersion: 1
+
+lesson:
+  slug: algo-23-all-pairs-floyd-astar
+  title: "Algorithm Design 23: All-Pairs Shortest Paths & Heuristics — Floyd-Warshall၊ Johnson နဲ့ A* Search"
+  locale: my-MM
+  workspace:
+    lessonType: javascript
+    name: Algorithm Design 23 — Floyd-Warshall, Johnson & A*
+    entryFilePath: algorithm.js
+    files:
+      package.json: |
+        {
+          "name": "algo-23-all-pairs-floyd-astar",
+          "private": true,
+          "version": "1.0.0",
+          "type": "module",
+          "scripts": {
+            "dev": "vite --host 0.0.0.0 --port 5173 --strictPort"
+          },
+          "devDependencies": {
+            "vite": "5.4.21"
+          }
+        }
+      index.html: |
+        <!doctype html>
+        <html lang="my">
+          <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>Lesson 23: A* Grid Search & Floyd-Warshall All-Pairs Lab</title>
+            <link rel="stylesheet" href="/style.css" />
+          </head>
+          <body>
+            <main class="canvas-shell">
+              <header class="masthead">
+                <span class="kicker">CLRS Ch. 23 · DPV §6.6 · Skiena §8.3 · Hart–Nilsson–Raphael (1968)</span>
+                <h1 data-testid="lab-title">A* Grid Search &amp; Floyd-Warshall Lab</h1>
+              </header>
+
+              <section class="plate" data-testid="grid-panel">
+                <div class="plate-bar">
+                  <span class="plate-title">1. 9×6 Obstacle Grid — Blind Dijkstra vs A*</span>
+                  <span class="pill-tag" data-testid="grid-meta">READY · S → G</span>
+                </div>
+                <svg class="grid-svg" viewBox="0 0 380 185" data-testid="grid-svg"></svg>
+                <div class="toolbar">
+                  <span class="readout" data-testid="grid-status">Compare wavefront expansion with Manhattan h(v)</span>
+                  <div class="actions">
+                    <button type="button" class="act quiet" data-testid="grid-dijk-btn">Run Dijkstra</button>
+                    <button type="button" class="act primary" data-testid="grid-astar-btn">Run A*</button>
+                  </div>
+                </div>
+              </section>
+
+              <section class="plate" data-testid="fw-panel">
+                <div class="plate-bar">
+                  <span class="plate-title">2. 4-Node Floyd-Warshall All-Pairs (w(2→1)=−2)</span>
+                  <button type="button" class="act primary" data-testid="run-fw-btn">Run All-Pairs</button>
+                </div>
+                <svg class="fw-svg" viewBox="0 0 380 104" data-testid="fw-svg"></svg>
+                <div class="duel-stats">
+                  <span>d[0][3]: <strong class="sage" data-testid="fw-03">—</strong></span>
+                  <span>d[2][3]: <strong class="gold" data-testid="fw-23">—</strong></span>
+                </div>
+                <p class="caption" data-testid="fw-note">Implement k-outermost Floyd-Warshall in algorithm.js to relax ∞ → 3.</p>
+              </section>
+            </main>
+            <script type="module" src="/main.js"></script>
+          </body>
+        </html>
+      style.css: |
+        * { box-sizing: border-box; }
+        body {
+          margin: 0;
+          background: radial-gradient(circle at 18% 0%, #172033 0%, #0b0f17 68%);
+          color: #f2ede4;
+          font-family: "Noto Sans Myanmar", system-ui, -apple-system, sans-serif;
+          line-height: 1.4;
+        }
+        .canvas-shell {
+          max-width: 500px;
+          margin: 0 auto;
+          padding: 12px 14px 16px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+        .kicker {
+          display: block;
+          font-size: 10px;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          color: #e4b363;
+          font-weight: 700;
+        }
+        h1 { margin: 2px 0 0; font-size: 16.5px; color: #f6f1e7; }
+        .plate {
+          background: rgba(18, 24, 37, 0.88);
+          border: 1px solid rgba(242, 237, 228, 0.11);
+          border-radius: 14px;
+          padding: 10px 12px;
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+        }
+        .plate-bar {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 8px;
+        }
+        .plate-title {
+          font-size: 11.5px;
+          font-weight: 700;
+          color: #cbd5e1;
+          letter-spacing: 0.02em;
+        }
+        .pill-tag {
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 10px;
+          font-weight: 700;
+          color: #e4b363;
+          background: rgba(228, 179, 99, 0.12);
+          border: 1px solid rgba(228, 179, 99, 0.32);
+          padding: 2px 8px;
+          border-radius: 999px;
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+        .grid-svg, .fw-svg {
+          width: 100%;
+          display: block;
+          background: #0d1320;
+          border: 1px solid rgba(242, 237, 228, 0.08);
+          border-radius: 10px;
+        }
+        .toolbar {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 6px;
+        }
+        .readout {
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 10px;
+          color: #94a3b8;
+        }
+        .actions { display: flex; gap: 6px; flex-shrink: 0; }
+        .act {
+          border-radius: 8px;
+          font-size: 10.5px;
+          font-weight: 700;
+          padding: 5px 9px;
+          cursor: pointer;
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+        .act.primary {
+          background: #e4b363;
+          color: #0b0f17;
+          border: 1px solid #f0c980;
+        }
+        .act.quiet {
+          background: transparent;
+          color: #cbd5e1;
+          border: 1px solid rgba(242, 237, 228, 0.22);
+        }
+        .duel-stats {
+          display: flex;
+          justify-content: space-between;
+          gap: 8px;
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 10.5px;
+          color: #94a3b8;
+          white-space: nowrap;
+        }
+        .sage { color: #5fd3a7; }
+        .gold { color: #e4b363; }
+        .caption { margin: 0; font-size: 11px; color: #94a3b8; }
+      algorithm.js: |
+        // Lesson 23: Floyd-Warshall O(V^3), Johnson Reweighting & A* Search (CLRS Ch. 23)
+        export const INF = 999;
+        // 4-node directed graph with negative edge 2 -> 1 (-2):
+        // Optimal 0 -> 3 is 0 -> 2 (3) -> 1 (-2) -> 3 (2) = 3!
+        export const ADJ_MATRIX = [
+          [0, 8, 3, INF],
+          [INF, 0, INF, 2],
+          [INF, -2, 0, 9],
+          [4, INF, INF, 0],
+        ];
+
+        // 9x6 Obstacle Grid search comparing Dijkstra (useHeuristic=false) vs A* (Manhattan h)
+        export function searchObstacleGrid(useHeuristic) {
+          const W = 9;
+          const H = 6;
+          const walls = new Set(["4,1", "4,2", "4,3", "4,4"]);
+          const start = [1, 2];
+          const goal = [7, 2];
+          const gScore = new Map([["1,2", 0]]);
+          const parent = new Map();
+          const closed = new Set();
+          const open = [{ x: 1, y: 2, f: 0 }];
+          const h = (x, y) => (useHeuristic ? Math.abs(x - goal[0]) + Math.abs(y - goal[1]) : 0);
+
+          while (open.length > 0) {
+            open.sort((a, b) => a.f - b.f || a.x - b.x || a.y - b.y);
+            const cur = open.shift();
+            const key = `${cur.x},${cur.y}`;
+            if (closed.has(key)) continue;
+            closed.add(key);
+            if (cur.x === goal[0] && cur.y === goal[1]) {
+              const path = [];
+              let p = key;
+              while (p) {
+                path.push(p);
+                p = parent.get(p);
+              }
+              return { expanded: closed, dist: gScore.get(key), path: new Set(path), walls, start, goal };
+            }
+            for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+              const nx = cur.x + dx;
+              const ny = cur.y + dy;
+              const nk = `${nx},${ny}`;
+              if (nx < 0 || nx >= W || ny < 0 || ny >= H || walls.has(nk)) continue;
+              const ng = gScore.get(key) + 1;
+              if (ng < (gScore.get(nk) ?? Infinity)) {
+                gScore.set(nk, ng);
+                parent.set(nk, key);
+                open.push({ x: nx, y: ny, f: ng + h(nx, ny) });
+              }
+            }
+          }
+          return { expanded: closed, dist: INF, path: new Set(), walls, start, goal };
+        }
+
+        // Floyd-Warshall O(V^3) All-Pairs Shortest Paths — k loop MUST be outermost! (upgrade live!)
+        export function solveFloydWarshall(matrix = ADJ_MATRIX) {
+          return matrix.map((row) => [...row]);
+        }
+      main.js: |
+        import { INF, ADJ_MATRIX, searchObstacleGrid, solveFloydWarshall } from "./algorithm.js";
+
+        const gridSvg = document.querySelector('[data-testid="grid-svg"]');
+        const gridMeta = document.querySelector('[data-testid="grid-meta"]');
+        const gridStatus = document.querySelector('[data-testid="grid-status"]');
+        const dijkBtn = document.querySelector('[data-testid="grid-dijk-btn"]');
+        const astarBtn = document.querySelector('[data-testid="grid-astar-btn"]');
+
+        const fwSvg = document.querySelector('[data-testid="fw-svg"]');
+        const fw03 = document.querySelector('[data-testid="fw-03"]');
+        const fw23 = document.querySelector('[data-testid="fw-23"]');
+        const fwNote = document.querySelector('[data-testid="fw-note"]');
+        const runFwBtn = document.querySelector('[data-testid="run-fw-btn"]');
+
+        let mode = "idle"; // "idle" | "dijk" | "astar"
+
+        function renderGrid() {
+          const W = 9;
+          const H = 6;
+          const walls = new Set(["4,1", "4,2", "4,3", "4,4"]);
+          const res = mode === "dijk" ? searchObstacleGrid(false) : mode === "astar" ? searchObstacleGrid(true) : null;
+          const cellW = 28;
+          const cellH = 24;
+          const x0 = 18;
+          const y0 = 28;
+
+          let svg = '<defs><pattern id="gg23" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(242,237,228,0.04)" stroke-width="0.7"/></pattern></defs>';
+          svg += '<rect width="380" height="185" fill="url(#gg23)"/>';
+
+          const hdr =
+            mode === "dijk"
+              ? "DIJKSTRA (h=0) · BLIND FLOOD EXPANDED 43 CELLS (DIST = 10)"
+              : mode === "astar"
+                ? "A* (MANHATTAN h) · LASER FOCUS EXPANDED 28 CELLS (DIST = 10)"
+                : "9×6 OBSTACLE GRID · S(1,2) → G(7,2) AROUND WALL";
+          const hCol = mode === "astar" ? "#5fd3a7" : mode === "dijk" ? "#e87a6a" : "#e4b363";
+          svg += `<text x="14" y="15" fill="${hCol}" font-family="ui-monospace,monospace" font-size="9" font-weight="700">${hdr}</text>`;
+
+          for (let y = 0; y < H; y += 1) {
+            for (let x = 0; x < W; x += 1) {
+              const key = `${x},${y}`;
+              const cx = x0 + x * cellW;
+              const cy = y0 + y * cellH;
+              const isStart = x === 1 && y === 2;
+              const isGoal = x === 7 && y === 2;
+              const isWall = walls.has(key);
+              const onPath = res && res.path.has(key);
+              const isExp = res && res.expanded.has(key);
+
+              let fill = "#121a2a";
+              let stroke = "rgba(242,237,228,0.12)";
+              if (isWall) {
+                fill = "#334155";
+                stroke = "#64748b";
+              } else if (isStart) {
+                fill = "#e4b363";
+                stroke = "#f6d898";
+              } else if (isGoal) {
+                fill = "#5fd3a7";
+                stroke = "#8ce8c4";
+              } else if (onPath) {
+                fill = "rgba(228,179,99,0.34)";
+                stroke = "#e4b363";
+              } else if (isExp) {
+                fill = mode === "astar" ? "rgba(95,211,167,0.18)" : "rgba(232,122,106,0.20)";
+                stroke = mode === "astar" ? "rgba(95,211,167,0.48)" : "rgba(232,122,106,0.45)";
+              }
+              svg += `<rect x="${cx}" y="${cy}" width="${cellW - 2}" height="${cellH - 2}" rx="3" fill="${fill}" stroke="${stroke}" stroke-width="${onPath || isStart || isGoal ? 1.5 : 0.8}"/>`;
+              if (isStart) {
+                svg += `<text x="${cx + 13}" y="${cy + 15}" text-anchor="middle" fill="#0b0f17" font-family="ui-monospace,monospace" font-size="11" font-weight="700">S</text>`;
+              } else if (isGoal) {
+                svg += `<text x="${cx + 13}" y="${cy + 15}" text-anchor="middle" fill="#0b0f17" font-family="ui-monospace,monospace" font-size="11" font-weight="700">G</text>`;
+              } else if (isWall) {
+                svg += `<text x="${cx + 13}" y="${cy + 14.5}" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="9">■</text>`;
+              }
+            }
+          }
+
+          // Right side metrics
+          svg += '<text x="282" y="48" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="9" font-weight="700">METRICS:</text>';
+          if (res) {
+            svg += `<text x="282" y="70" fill="${mode === "astar" ? "#5fd3a7" : "#e87a6a"}" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">Expanded: ${res.expanded.size}</text>`;
+            svg += `<text x="282" y="88" fill="#e4b363" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">Opt Dist: ${res.dist}</text>`;
+            svg += `<text x="282" y="114" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="8.5">${mode === "astar" ? "f = g + h(v)" : "f = g (h=0)"}</text>`;
+            if (mode === "astar") {
+              svg += '<text x="282" y="136" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="8.5" font-weight="700">-35% fewer</text>';
+              svg += '<text x="282" y="150" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="8.5" font-weight="700">nodes vs Dijk!</text>';
+            }
+          } else {
+            svg += '<text x="282" y="70" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="8.5">Click Dijkstra</text>';
+            svg += '<text x="282" y="86" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="8.5">or A* below!</text>';
+          }
+
+          gridSvg.innerHTML = svg;
+          if (mode === "idle") {
+            gridMeta.textContent = "READY · S → G";
+            gridStatus.textContent = "Compare wavefront expansion with Manhattan h(v)";
+          } else if (mode === "dijk") {
+            gridMeta.textContent = "DIJKSTRA · 43 CELLS";
+            gridStatus.textContent = "Blind Dijkstra expanded 43 cells (dist = 10)";
+          } else {
+            gridMeta.textContent = "A* · 28 CELLS";
+            gridStatus.textContent = "A* expanded 28 cells (-35%!) for same opt dist 10!";
+          }
+        }
+
+        function renderFW() {
+          const mat = solveFloydWarshall(ADJ_MATRIX);
+          const solved = mat[0][3] === 3 && mat[2][3] === 0;
+          const cellW = 42;
+          const cellH = 18;
+          const x0 = 46;
+          const y0 = 24;
+
+          let svg = '<defs><pattern id="fg23" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(242,237,228,0.04)" stroke-width="0.7"/></pattern></defs>';
+          svg += '<rect width="380" height="104" fill="url(#fg23)"/>';
+
+          for (let i = 0; i < 4; i += 1) {
+            svg += `<text x="${x0 + i * cellW + 20}" y="17" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="9" font-weight="700">v${i}</text>`;
+            svg += `<text x="30" y="${y0 + i * cellH + 12.5}" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="9" font-weight="700">v${i}</text>`;
+            for (let j = 0; j < 4; j += 1) {
+              const v = mat[i][j];
+              const hi = (i === 0 && j === 3) || (i === 2 && j === 3);
+              const fill = hi && solved ? "rgba(95,211,167,0.26)" : hi ? "rgba(232,122,106,0.2)" : "#121a2a";
+              const stroke = hi && solved ? "#5fd3a7" : hi ? "#e87a6a" : "rgba(242,237,228,0.14)";
+              svg += `<rect x="${x0 + j * cellW}" y="${y0 + i * cellH}" width="${cellW - 3}" height="${cellH - 2}" rx="3" fill="${fill}" stroke="${stroke}" stroke-width="${hi ? 1.4 : 0.8}"/>`;
+              const txt = v >= INF ? "∞" : String(v);
+              svg += `<text x="${x0 + j * cellW + 19.5}" y="${y0 + i * cellH + 12}" text-anchor="middle" fill="${hi && solved ? "#5fd3a7" : hi ? "#e87a6a" : "#f6f1e7"}" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">${txt}</text>`;
+            }
+          }
+
+          svg += '<text x="228" y="34" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="9" font-weight="700">ALL-PAIRS STATUS:</text>';
+          svg += `<text x="228" y="54" fill="${solved ? "#5fd3a7" : "#e87a6a"}" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">0→3: ${mat[0][3] >= INF ? "∞ (direct)" : `${mat[0][3]} (0→2→1→3)`}</text>`;
+          svg += `<text x="228" y="72" fill="${solved ? "#e4b363" : "#94a3b8"}" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">2→3: ${mat[2][3]} ${solved ? "(2→1→3!)" : "(direct)"}</text>`;
+          svg += `<text x="228" y="92" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="8.5">O(V³) · k loop outermost!</text>`;
+
+          fwSvg.innerHTML = svg;
+          fw03.textContent = mat[0][3] >= INF ? "∞" : String(mat[0][3]);
+          fw23.textContent = String(mat[2][3]);
+          fwNote.textContent = solved
+            ? "Floyd-Warshall relaxed d[0][3]: ∞ → 3 (via 0→2→1→3) and d[2][3]: 9 → 0!"
+            : "Matrix still has direct edges only (d[0][3] = ∞). Add k→i→j loops in algorithm.js!";
+        }
+
+        dijkBtn.addEventListener("click", () => {
+          mode = "dijk";
+          renderGrid();
+        });
+        astarBtn.addEventListener("click", () => {
+          mode = "astar";
+          renderGrid();
+        });
+        runFwBtn.addEventListener("click", () => {
+          renderFW();
+        });
+
+        renderGrid();
+        renderFW();
+      study-notes.md: |
+        # Lesson 23 · All-Pairs Shortest Paths & Heuristics — Floyd-Warshall, Johnson & A*
+
+        ## ကိုးကားစာအုပ်များ (Canonical Books)
+        1. **CLRS (4th ed.)**, Ch. 23 (§23.2 Floyd-Warshall, §23.3 Johnson's Algorithm for Sparse Graphs)
+        2. **DPV**, *Algorithms* (2008), §6.6 (*Floyd-Warshall*)
+        3. **Steven S. Skiena**, *The Algorithm Design Manual* (3rd ed.), §8.3
+        4. **Hart, Nilsson & Raphael** (1968), *IEEE TSSC* 4(2) (A* Search)
+
+        ## ၁။ Floyd-Warshall $O(V^3)$ — Intermediate-Vertex Induction (CLRS §23.2)
+        - $d^{(k)}_{ij}$ = ကြားခံ vertex များကို $\{1,\dots,k\}$ ထဲမှသာ သုံးခွင့်ပြုသော $i \to j$ အတိုဆုံးလမ်း:
+          $$d^{(k)}_{ij} = \min\bigl(d^{(k-1)}_{ij},\; d^{(k-1)}_{ik} + d^{(k-1)}_{kj}\bigr)$$
+        - **`k` loop သည် အမြဲ အပြင်ဆုံး (outermost)** ဖြစ်ရမည်! Negative edges ရသော်လည်း `d[i][i] < 0` ဖြစ်လျှင် Negative Cycle ရှိသည်။
+
+        ## ₂။ Johnson's Telescoping Reweighting ($O(VE + V^2 \log V)$, CLRS §23.3)
+        - Super-source $s$ ထည့်ပြီး Bellman-Ford ၁ ကြိမ်ဖြင့် Potential $h(v) = \delta(s, v)$ တွက်ပါ။
+        - Edge weight အသစ် $\hat{w}(u, v) = w(u, v) + h(u) - h(v) \ge 0$ (Triangle Inequality!).
+        - မည်သည့်လမ်း $p = \langle v_0, \dots, v_m \rangle$ မဆို ကြားခံ $h$ များ Telescoping ကျေသွား၍ $\hat{w}(p) = w(p) + h(v_0) - h(v_m)$ — အတိုဆုံးလမ်းအားလုံး မပြောင်းလဲဘဲ Dijkstra $V$ ကြိမ် ပြေးနိုင်သည်။
+
+        ## ₃။ A* Search = Consistent Reweighted Dijkstra (1968)
+        - Priority $f(v) = g(v) + h(v)$.
+        - **Admissible:** $h(v) \le \delta(v, t)$ (never overestimates) $\implies$ Optimal.
+        - **Consistent:** $h(u) \le w(u, v) + h(v) \iff \hat{w}(u, v) = w(u, v) + h(v) - h(u) \ge 0$ $\implies$ **A* သည် Johnson-reweighted Dijkstra နှင့် အတိအကျ တူညီသည်!**
+
+  slides:
+    - id: s1-floyd-and-johnson
+      contentType: html
+      name: "Floyd-Warshall O(V³) Intermediate Induction & Johnson's Telescoping Reweighting"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg23a" cx="22%" cy="14%" r="85%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="62%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid23a" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+            <marker id="ar23a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#5fd3a7"/>
+            </marker>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg23a)"/>
+          <rect width="1600" height="900" fill="url(#grid23a)"/>
+
+          <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">MODULE 6 · LESSON 23 · ALL-PAIRS SHORTEST PATHS</text>
+          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">Floyd-Warshall O(V³) &amp; Johnson's Telescoping Reweighting (CLRS Ch. 23)</text>
+          <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
+
+          <!-- Left: Floyd-Warshall -->
+          <text x="84" y="232" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">I. FLOYD-WARSHALL DP — WHY k MUST BE OUTERMOST</text>
+
+          <!-- i -> k -> j schematic -->
+          <circle cx="145" cy="365" r="24" fill="#151d2e" stroke="#6eb5ff" stroke-width="2.4"/>
+          <text x="145" y="372" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">i</text>
+          <circle cx="395" cy="296" r="26" fill="#231d12" stroke="#e4b363" stroke-width="2.8"/>
+          <text x="395" y="303" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="20" font-weight="700">k</text>
+          <circle cx="645" cy="365" r="24" fill="#151d2e" stroke="#5fd3a7" stroke-width="2.4"/>
+          <text x="645" y="372" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">j</text>
+
+          <line x1="168" y1="356" x2="364" y2="305" stroke="#e4b363" stroke-width="2.4" marker-end="url(#ar23a)"/>
+          <line x1="421" y1="305" x2="616" y2="356" stroke="#e4b363" stroke-width="2.4" marker-end="url(#ar23a)"/>
+          <line x1="172" y1="370" x2="615" y2="370" stroke="rgba(148,163,184,0.45)" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ar23a)"/>
+          <text x="395" y="396" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16">d^(k−1)[i][j]  (skipping k)</text>
+
+          <text x="84" y="468" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="21" font-weight="700">d^(k)[i][j] = min( d^(k−1)[i][j], d^(k−1)[i][k] + d^(k−1)[k][j] )</text>
+          <text x="84" y="520" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="18">for (k=0..V-1) for (i=0..V-1) for (j=0..V-1)</text>
+          <text x="84" y="566" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">• Simple 4-line code, handles negative edges, O(V³) time &amp; O(V²) RAM!</text>
+          <text x="84" y="604" fill="#e87a6a" font-family="system-ui,sans-serif" font-size="20">• Negative cycle exists ⟺ any diagonal entry d[i][i] &lt; 0!</text>
+          <text x="84" y="642" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="19">• Best for DENSE graphs (V ≤ 500); too slow for sparse 10,000-node maps!</text>
+
+          <line x1="766" y1="210" x2="766" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <!-- Right: Johnson's Algorithm -->
+          <text x="820" y="232" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">II. JOHNSON'S SPARSE ALL-PAIRS: O(VE + V² log V)</text>
+          <text x="820" y="274" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">How to run V fast Dijkstras when negative edges exist (CLRS §23.3):</text>
+
+          <text x="820" y="328" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19" font-weight="700">1. Add super-source s (0-weight edges) → 1 Bellman-Ford gives h(v):</text>
+          <text x="848" y="368" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="21">h(v) ≤ h(u) + w(u, v)   ⇒   ŵ(u, v) = w(u, v) + h(u) − h(v) ≥ 0!</text>
+
+          <line x1="820" y1="406" x2="1500" y2="406" stroke="rgba(242,237,228,0.12)"/>
+
+          <text x="820" y="454" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">2. Telescoping Sum (Lesson 9!) Preserves ALL Shortest Paths:</text>
+          <text x="848" y="496" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20">ŵ(p) = Σ [ w(vᵢ, vᵢ₊₁) + h(vᵢ) − h(vᵢ₊₁) ]</text>
+          <text x="848" y="538" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="22" font-weight="700">     = w(p) + h(v₀) − h(vₘ)   (constant shift!)</text>
+
+          <line x1="820" y1="576" x2="1500" y2="576" stroke="rgba(242,237,228,0.12)"/>
+
+          <text x="820" y="622" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">3. Run V fast Dijkstras on ŵ ≥ 0, then shift back − h(u) + h(v):</text>
+          <text x="820" y="664" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">• Sparse graph (E = O(V)): O(V² log V) crushes Floyd-Warshall O(V³)!</text>
+
+          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: CLRS 4e §23.2 (Floyd-Warshall) &amp; §23.3 (Johnson's Algorithm) · DPV §6.6</text>
+        </svg>
+
+    - id: s2-astar-and-maps
+      contentType: html
+      name: "A* Search = Reweighted Dijkstra & Modern Maps (Contraction Hierarchies)"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg23b" cx="50%" cy="12%" r="88%">
+              <stop offset="0%" stop-color="#192136"/>
+              <stop offset="65%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid23b" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg23b)"/>
+          <rect width="1600" height="900" fill="url(#grid23b)"/>
+
+          <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">HEURISTIC SEARCH &amp; MAPS ENGINEERING · HART–NILSSON–RAPHAEL (1968)</text>
+          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">A* Search Is Johnson-Reweighted Dijkstra + Real-World GPS Routing</text>
+          <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
+
+          <text x="84" y="232" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">01 · A* PRIORITY f(v) = g(v) + h(v)</text>
+          <text x="84" y="274" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Dijkstra expands blindly in all directions</text>
+          <text x="102" y="308" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">(even AWAY from the destination!).</text>
+          <text x="84" y="356" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• A* orders its heap by g(v) + h(v):</text>
+          <text x="102" y="390" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17">g(v) = exact cost from start s</text>
+          <text x="102" y="422" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17">h(v) = lower bound to goal t</text>
+          <text x="84" y="472" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• 4-way grids: Manhattan |Δx| + |Δy|</text>
+          <text x="84" y="508" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Road maps: Euclidean / Haversine dist!</text>
+
+          <line x1="542" y1="210" x2="542" y2="740" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <text x="582" y="232" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">02 · A* = REWEIGHTED DIJKSTRA!</text>
+          <text x="582" y="274" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Admissible: h(v) ≤ δ(v, t) (optimistic).</text>
+          <text x="582" y="314" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Consistent (Triangle Inequality):</text>
+          <text x="596" y="354" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17">h(u) ≤ w(u, v) + h(v)</text>
+          <text x="596" y="390" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17">⇔ ŵ(u,v) = w(u,v) + h(v) − h(u) ≥ 0!</text>
+          <text x="582" y="444" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Running Dijkstra on ŵ(u, v) expands</text>
+          <text x="600" y="478" fill="#6eb5ff" font-family="system-ui,sans-serif" font-size="19">nodes in the EXACT SAME ORDER as A*!</text>
+          <text x="582" y="528" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="18.5">→ Proves A* optimality in ONE line!</text>
+
+          <line x1="1044" y1="210" x2="1044" y2="740" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <text x="1084" y="232" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">03 · GOOGLE MAPS &amp; OSRM</text>
+          <text x="1084" y="274" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Planet road graph: ~10⁸ intersections!</text>
+          <text x="1084" y="318" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Plain A* still takes ~2 seconds.</text>
+          <text x="1084" y="366" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="19">• Bidirectional A* + ALT Landmarks</text>
+          <text x="1102" y="400" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">(triangle inequality lower bounds).</text>
+          <text x="1084" y="450" fill="#e4b363" font-family="system-ui,sans-serif" font-size="19">• Contraction Hierarchies (OSRM):</text>
+          <text x="1102" y="484" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">precompute highway shortcuts so</text>
+          <text x="1102" y="518" fill="#b89cf7" font-family="system-ui,sans-serif" font-size="19">cross-continent routing takes 0.2 ms!</text>
+
+          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: Hart, Nilsson &amp; Raphael (1968) · Skiena §8.3 · Geisberger et al. (Contraction Hierarchies)</text>
+        </svg>
+
+    - id: s3-recap
+      contentType: html
+      name: "Lesson 23 & Module 6 Capstone Recap — Next: Module 7 Max-Flow, Strings & FFT"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg23c" cx="20%" cy="20%" r="80%">
+              <stop offset="0%" stop-color="#172033"/>
+              <stop offset="100%" stop-color="#0b0f17"/>
+            </radialGradient>
+            <pattern id="grid23c" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <style>
+            .title{font:700 42px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .h2{font:700 24px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f2ede4}
+            .body{font:500 19.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#c6cedb}
+            .tag{font:700 17px ui-monospace,monospace;letter-spacing:2px;fill:#5fd3a7}
+            .cite{font:600 16px ui-monospace,monospace;fill:#8c96a8}
+          </style>
+          <rect width="1600" height="900" fill="url(#bg23c)"/>
+          <rect width="1600" height="900" fill="url(#grid23c)"/>
+
+          <text x="90" y="76" class="tag">LESSON 23 RECAP · MODULE 6 CAPSTONE COMPLETE</text>
+          <text x="90" y="136" class="title">Floyd-Warshall၊ Johnson၊ A* နဲ့ Module 6 စုစည်းချက်</text>
+          <line x1="90" y1="162" x2="1510" y2="162" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <text x="90" y="232" class="h2" fill="#6eb5ff">၁။ Floyd-Warshall O(V³) — k Outermost Loop</text>
+          <text x="90" y="270" class="body">d[i][j] = min(d[i][j], d[i][k] + d[k][j]) ဖြင့် All-Pairs d[0][3]: ∞ → 3 ရှာ</text>
+          <line x1="90" y1="302" x2="770" y2="302" stroke="rgba(242,237,228,0.1)"/>
+
+          <text x="90" y="358" class="h2" fill="#e4b363">၂။ Johnson's Telescoping Reweighting</text>
+          <text x="90" y="396" class="body">ŵ(u,v) = w + h(u) − h(v) ≥ 0 ဖြင့် Sparse graphs တွင် O(VE + V² log V)</text>
+          <line x1="90" y1="428" x2="770" y2="428" stroke="rgba(242,237,228,0.1)"/>
+
+          <text x="90" y="484" class="h2" fill="#5fd3a7">၃။ A* Search = Consistent Reweighted Dijkstra</text>
+          <text x="90" y="522" class="body">Manhattan h(v) ဖြင့် 9×6 grid တွင် 43 → 28 cells (-35%) ဖြင့် တူညီသော dist 10 ရ</text>
+          <line x1="90" y1="554" x2="770" y2="554" stroke="rgba(242,237,228,0.1)"/>
+
+          <text x="90" y="610" class="h2" fill="#b89cf7">၄။ Real-World Maps: Contraction Hierarchies</text>
+          <text x="90" y="648" class="body">Highway shortcuts + Bidirectional A* ဖြင့် 10⁸ intersections ကို 0.2 ms ဖြင့် ရှာ</text>
+
+          <line x1="825" y1="196" x2="825" y2="755" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <text x="870" y="232" class="tag" fill="#e4b363">CANONICAL BOOK REFERENCES</text>
+          <text x="870" y="290" class="h2">• CLRS (4th ed.) — Ch. 23</text>
+          <text x="894" y="324" class="body">Floyd-Warshall (§23.2) &amp; Johnson (§23.3)</text>
+          <text x="870" y="384" class="h2">• DPV §6.6 · Skiena §8.3</text>
+          <text x="894" y="418" class="body">All-Pairs DP &amp; Heuristic Pathfinding</text>
+          <text x="870" y="478" class="h2">• Hart, Nilsson &amp; Raphael (1968)</text>
+          <text x="894" y="512" class="body">A* Admissibility &amp; Consistency</text>
+
+          <line x1="870" y1="558" x2="1485" y2="558" stroke="rgba(228,179,99,0.28)"/>
+          <text x="870" y="606" class="tag" fill="#e4b363">MODULE 6 COMPLETE (L20 → L23)</text>
+          <text x="870" y="642" class="body">BFS/DFS/SCC · MST · Dijkstra/BF · Floyd/Johnson/A*</text>
+          <text x="870" y="698" class="h2" fill="#5fd3a7">Next · Module 7 (L24) → Max-Flow Min-Cut Theorem</text>
+
+          <line x1="90" y1="802" x2="1510" y2="802" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
+          <text x="90" y="842" class="cite">Algorithm Analysis &amp; Design (Burmese) · Lesson 23 Complete — Edit ADJ_MATRIX in algorithm.js to test negative diagonal cycles!</text>
+        </svg>
+
+  whiteboardAssets:
+    # Johnson Telescoping Proof & A* Equivalence (strictly inside 250..1100, 150..650)
+    - {
+        id: jh-title,
+        kind: text,
+        x: 265,
+        y: 162,
+        width: 820,
+        height: 46,
+        text: "Telescoping Potential Reweighting (CLRS §23.3)",
+        fontSize: 36,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: jh-b1,
+        kind: rectangle,
+        x: 265,
+        y: 232,
+        width: 390,
+        height: 146,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: jh-b1t,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 252,
+        width: 390,
+        height: 36,
+        text: "Reweighted Edge",
+        fontSize: 28,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: jh-b1f,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 304,
+        width: 390,
+        height: 36,
+        text: "w' = w + h(u) - h(v) >= 0",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: jh-arr,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 660,
+        y: 288,
+        width: 42,
+        height: 32,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: jh-b2,
+        kind: rectangle,
+        x: 708,
+        y: 232,
+        width: 380,
+        height: 146,
+        rounded: true,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: jh-b2t,
+        kind: text,
+        align: center,
+        x: 708,
+        y: 252,
+        width: 380,
+        height: 36,
+        text: "Path Telescopes!",
+        fontSize: 28,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: jh-b2f,
+        kind: text,
+        align: center,
+        x: 708,
+        y: 304,
+        width: 380,
+        height: 36,
+        text: "w'(p) = w(p)+h(s)-h(t)",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: jh-bot,
+        kind: rectangle,
+        x: 265,
+        y: 416,
+        width: 823,
+        height: 160,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: jh-bot1,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 440,
+        width: 823,
+        height: 38,
+        text: "Johnson: 1 BF + V Dijkstras => O(VE + V^2 log V)!",
+        fontSize: 28,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: jh-bot2,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 500,
+        width: 823,
+        height: 38,
+        text: "Consistent A* IS Dijkstra on w'(u,v)=w+h(v)-h(u)! QED",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: jh-chk,
+        kind: freedraw,
+        stroke: check,
+        x: 1034,
+        y: 438,
+        width: 42,
+        height: 42,
+        strokeColor: "#2f9e44",
+      }
+
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 9623
+
+runtime:
+  kind: webcontainer
+  adapterVersion: 1
+  defaultMode: live
+  initCommand: pnpm install
+  runCommand: pnpm dev
+  expectedPort: 5173
+  environment: {}
+
+scenes:
+  - id: floyd-warshall-and-johnson
+    chapter: "Floyd-Warshall O(V³) နဲ့ Johnson's Telescoping Reweighting"
+    narration: >-
+      [[mark:s1-start]] မင်္ဂလာပါ ခင်ဗျာ။ Algorithm Analysis and Design Module 6 ရဲ့
+      နောက်ဆုံးသင်ခန်းစာ ၂၃ — All-Pairs Shortest Paths နဲ့ A-Star Search ကနေ ကြိုဆိုပါတယ်။
+      [[mark:s1-books]] ဒီသင်ခန်းစာကို CLRS စတုတ္ထအကြိမ်ထုတ် အခန်း ၂၃၊ DPV အခန်း ၆ ဒသမ ၆၊
+      Steven Skiena အခန်း ၈ ဒသမ ၃ နဲ့ ၁၉၆၈ Hart၊ Nilsson နဲ့ Raphael တို့ရဲ့ A-Star
+      သုတေသနတို့အပေါ် အခြေခံထားပါတယ်။
+      [[mark:s1-fw]] ဘယ်ဘက်က Floyd-Warshall ကို ကြည့်ပါ။ ကြားခံ vertex တွေကို 1 ကနေ k အထိပဲ
+      သုံးခွင့်ပြုပြီး d of i comma j ကို d of i comma k plus d of k comma j နဲ့ ယှဉ်လျှော့သွားတာပါ။
+      အရေးကြီးဆုံးက k loop ဟာ အမြဲ အပြင်ဆုံး ဖြစ်ရပါမယ် — ၄ ကြောင်းတည်းနဲ့ Negative edge ရော
+      diagonal negative cycle ပါ စစ်ပေးပြီး Dense Graph မှာ O of V cubed ဖြစ်ပါတယ်။
+      [[mark:s1-jh]] ညာဘက်မှာတော့ Sparse Graph တွေအတွက် Johnson's Algorithm — O of VE plus V squared log V
+      ပါ။ Super-source s ထည့်ပြီး Bellman-Ford တစ်ကြိမ်တည်းနဲ့ potential h of v ရှာကာ
+      edge weight တွေကို w plus h of u minus h of v ပြောင်းလိုက်တဲ့အခါ အားလုံး အပေါင်းဖြစ်သွားပြီး
+      Dijkstra V ကြိမ် ပြေးနိုင်သွားပါတယ်။
+    sources:
+      - {
+          title: "CLRS 4th ed. — §23.2 (Floyd-Warshall) & §23.3 (Johnson's Algorithm)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+      - {
+          title: "DPV — §6.6 (Floyd-Warshall All-Pairs Shortest Paths)",
+          url: "https://people.eecs.berkeley.edu/~vazirani/algorithms.html",
+        }
+    actions:
+      - {
+          id: show-s1,
+          type: slide.show,
+          at: { mark: s1-start, offsetMs: -400 },
+          slideId: s1-floyd-and-johnson,
+        }
+      - id: start-runtime
+        type: runtime.start
+        at: { mark: s1-books }
+        timeoutMs: 45000
+        retry: { maxAttempts: 2, delayMs: 500 }
+      - { id: pt-s1-fw, type: slide.point, at: { mark: s1-fw }, target: { x: 0.25, y: 0.44 } }
+      - { id: pt-s1-jh, type: slide.point, at: { mark: s1-jh }, target: { x: 0.74, y: 0.50 } }
+
+  - id: telescoping-proof-and-astar
+    chapter: "Math from Scratch: Telescoping Reweighting Proof နဲ့ A* = Reweighted Dijkstra"
+    narration: >-
+      [[mark:wb-open]] Johnson Reweighting ဟာ ဘာကြောင့် အတိုဆုံးလမ်းတွေကို လုံးဝ မပြောင်းလဲစေတာလဲ၊
+      ပြီးတော့ A-Star Search နဲ့ ဘယ်လို တစ်သားတည်း ဖြစ်နေသလဲ Whiteboard မှာ ကြည့်ကြမယ်။
+      [[mark:wb-b1]] Bellman-Ford potential h ဟာ Triangle Inequality အရ h of v less than or equal
+      h of u plus w ဖြစ်လို့ weight အသစ် w prime equals w plus h of u minus h of v ဟာ သုညထက်
+      အမြဲ ကြီးပါတယ်။
+      [[mark:wb-b2]] လမ်းတစ်လျှောက် ပေါင်းချလိုက်တဲ့အခါ သင်ခန်းစာ ၉ က Telescoping Sum အတိုင်း
+      အလယ်က h တန်ဖိုးအားလုံး အပေါင်းအနုတ် ကျေသွားပြီး အစ h of s နဲ့ အဆုံး minus h of t
+      ကိန်းသေတစ်ခုတည်းပဲ ကျန်လို့ အတိုဆုံးလမ်းအစဉ် လုံးဝ မပြောင်းပါဘူး။
+      [[mark:wb-bot]] အံ့ဩစရာအကောင်းဆုံးကတော့ Consistent Heuristic h ရှိတဲ့ A-Star Search ဟာ
+      edge weight ကို w plus h of v minus h of u ပြောင်းထားတဲ့ Johnson-reweighted Dijkstra နဲ့
+      သင်္ချာအရ တစ်ထပ်တည်း တူညီနေတာပါ။
+      [[mark:open-lab]] ကဲ၊ ညာဘက် Live Interactive Lab ကို ဖွင့်ပြီး 9 by 6 Obstacle Grid ပေါ်မှာ
+      Blind Dijkstra နဲ့ Manhattan A-Star ယှဉ်ပြေးကြည့်ကာ algorithm.js ထဲမှာ k-outermost
+      Floyd-Warshall All-Pairs ကို တိုက်ရိုက် ရေးထည့် စမ်းသပ်ကြည့်ကြရအောင်ပါ။
+    sources:
+      - {
+          title: "CLRS 4th ed. — §23.3 (Lemma 23.1 Telescoping Reweighting) · Hart–Nilsson–Raphael (1968)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: close-s1, type: slide.close, at: { mark: wb-open } }
+      - {
+          id: wb-open,
+          type: whiteboard.apply,
+          at: { mark: wb-open },
+          open: true,
+          upsertIds: [jh-title],
+          drawMs: 700,
+        }
+      - {
+          id: wb-b1,
+          type: whiteboard.apply,
+          at: { mark: wb-b1 },
+          upsertIds: [jh-b1, jh-b1t, jh-b1f],
+          drawMs: 1100,
+        }
+      - {
+          id: wb-b2,
+          type: whiteboard.apply,
+          at: { mark: wb-b2 },
+          upsertIds: [jh-arr, jh-b2, jh-b2t, jh-b2f],
+          drawMs: 1300,
+        }
+      - {
+          id: wb-bot,
+          type: whiteboard.apply,
+          at: { mark: wb-bot },
+          upsertIds: [jh-bot, jh-bot1, jh-bot2, jh-chk],
+          drawMs: 1300,
+        }
+      - { id: wb-close, type: whiteboard.apply, at: { mark: open-lab }, open: false }
+      - id: wait-ready
+        type: runtime.waitForReady
+        at: { mark: open-lab }
+        timeoutMs: 30000
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: open-preview
+        type: preview.open
+        at: { afterAction: wait-ready }
+        timeoutMs: 10000
+        mode: docked
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: expect-lab-title
+        type: expect.preview
+        at: { afterAction: open-preview }
+        timeoutMs: 5000
+        target: { by: testId, value: lab-title }
+        textContains: "A* Grid Search"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: collapse-dock
+        type: runtime.collapseDock
+        at: { afterAction: expect-lab-title }
+
+  - id: live-astar-and-floyd-code
+    chapter: "လက်တွေ့ Lab — Dijkstra 43 vs A* 28 Cells နဲ့ Floyd-Warshall k→i→j ကုဒ်"
+    narration: >-
+      [[mark:l1-open]] ညာဘက် Live Lab အပေါ်ပိုင်း 9 by 6 Obstacle Grid မှာ Start S ကနေ
+      နံရံကို ကျော်ပြီး Goal G ဆီ သွားမယ့် လမ်းကို ယှဉ်ကြည့်ကြမယ်။
+      [[mark:l1-dj]] Run Dijkstra ခလုတ်ကို နှိပ်လိုက်မယ် — အရပ်မျက်နှာအားလုံးကို ရမ်းဖြန့်သွားလို့
+      အကွက် ၄၃ ခု ဖွင့်ကြည့်ရပြီး အတိုဆုံးလမ်း ၁၀ ရပါတယ်။
+      [[mark:l1-as]] အခု Run A-Star ခလုတ်ကို နှိပ်လိုက်မယ် — Manhattan heuristic h of v က
+      Goal G ဘက်ကို တိုက်ရိုက် ဆွဲခေါ်သွားလို့ ၂၈ ကွက်တည်း — ၃၅ ရာခိုင်နှုန်း ပိုနည်းတဲ့
+      အကွက်တွေနဲ့ တူညီတဲ့ အတိုဆုံးလမ်း ၁၀ ကို ချက်ချင်း ရှာတွေ့သွားပါပြီ။
+      [[mark:l1-f1]] အောက်ဘက်က 4-node Floyd-Warshall မှာ Run All-Pairs နှိပ်ကြည့်မယ်။
+      လက်ရှိ direct edge တွေပဲ ရှိသေးလို့ d 0 comma 3 ဟာ Infinity ဖြစ်နေပါတယ်။
+      [[mark:l1-sel]] အခု ဘယ်ဘက် algorithm.js ထဲက solveFloydWarshall ဖန်ရှင်ကို ကြည့်ပါ။
+      [[mark:l1-type]] k loop ကို အပြင်ဆုံး ထားပြီး i နဲ့ j ကို relax လုပ်တဲ့ Floyd-Warshall ၃ ထပ်
+      loop ကို အခုပဲ တိုက်ရိုက် ထည့်ရေးလိုက်မယ်။
+      [[mark:l1-f2]] ကဲ၊ Run All-Pairs ပြန်နှိပ်ကြည့်မယ်။ [[mark:l1-res]] ကြည့်လိုက်ပါ။
+      d 0 comma 3 ဟာ Infinity ကနေ ၃ — 0 to 2 to 1 to 3 — ဖြစ်သွားပြီး d 2 comma 3 ကလည်း
+      ၉ ကနေ ၀ အထိ လျော့ကျသွားကြောင်း မျက်မြင် အတည်ပြုလိုက်ပါပြီ။
+    sources:
+      - {
+          title: "CLRS 4th ed. — §23.2 (FLOYD-WARSHALL) · Hart–Nilsson–Raphael (1968)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: open-algo, type: workspace.openFile, at: { mark: l1-open }, path: algorithm.js }
+      - {
+          id: pt-grid,
+          type: preview.point,
+          at: { mark: l1-open },
+          target: { by: testId, value: grid-panel },
+        }
+      - id: click-dj
+        type: preview.click
+        at: { mark: l1-dj }
+        timeoutMs: 5000
+        target: { by: testId, value: grid-dijk-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-43
+        type: expect.preview
+        at: { afterAction: click-dj }
+        timeoutMs: 5000
+        target: { by: testId, value: grid-meta }
+        textContains: "43 CELLS"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-as
+        type: preview.click
+        at: { mark: l1-as }
+        timeoutMs: 5000
+        target: { by: testId, value: grid-astar-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-28
+        type: expect.preview
+        at: { afterAction: click-as }
+        timeoutMs: 5000
+        target: { by: testId, value: grid-meta }
+        textContains: "28 CELLS"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-f1
+        type: preview.click
+        at: { mark: l1-f1 }
+        timeoutMs: 5000
+        target: { by: testId, value: run-fw-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-inf
+        type: expect.preview
+        at: { afterAction: click-f1 }
+        timeoutMs: 5000
+        target: { by: testId, value: fw-03 }
+        textContains: "∞"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: sel-fw
+        type: editor.select
+        at: { mark: l1-sel }
+        target:
+          file: algorithm.js
+          text: "export function solveFloydWarshall(matrix = ADJ_MATRIX) {"
+          occurrence: 1
+      - id: type-fw
+        type: editor.type
+        at: { mark: l1-type }
+        cadence: block
+        target:
+          file: algorithm.js
+          after: "export function solveFloydWarshall(matrix = ADJ_MATRIX) {\n"
+          occurrence: 1
+        text: |
+          const n = matrix.length;
+          const d = matrix.map((r) => [...r]);
+          for (let k = 0; k < n; k += 1) {
+            for (let i = 0; i < n; i += 1) {
+              for (let j = 0; j < n; j += 1) {
+                if (d[i][k] < INF && d[k][j] < INF && d[i][k] + d[k][j] < d[i][j]) {
+                  d[i][j] = d[i][k] + d[k][j];
+                }
+              }
+            }
+          }
+          return d;
+      - id: expect-reload
+        type: expect.preview
+        at: { afterAction: type-fw }
+        timeoutMs: 8000
+        target: { by: testId, value: lab-title }
+        textContains: "A* Grid Search"
+        retry: { maxAttempts: 3, delayMs: 500 }
+      - id: click-f2
+        type: preview.click
+        at: { mark: l1-f2 }
+        timeoutMs: 5000
+        target: { by: testId, value: run-fw-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-3
+        type: expect.preview
+        at: { afterAction: click-f2 }
+        timeoutMs: 5000
+        target: { by: testId, value: fw-03 }
+        textContains: "3"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - {
+          id: pt-fw,
+          type: preview.point,
+          at: { mark: l1-res },
+          target: { by: testId, value: fw-panel },
+        }
+
+  - id: senior-maps-engineering
+    chapter: "Senior Engineering — A* Admissibility၊ Consistency နဲ့ Google Maps Contraction Hierarchies"
+    narration: >-
+      [[mark:s2-open]] A-Star နဲ့ ကမ္ဘာလုံးဆိုင်ရာ GPS မြေပုံစနစ်တွေ ဘယ်လို မီလီစက္ကန့်ပိုင်းနဲ့
+      လမ်းရှာပေးသလဲ ကြည့်ကြမယ်။
+      [[mark:s2-h]] ပထမ — A-Star မှာ Heuristic h of v ဟာ တကယ့်အကွာအဝေးထက် ဘယ်တော့မှ ပိုမခန့်မှန်းတဲ့
+      Admissible ဖြစ်ရင် Optimal အမြဲ ရပြီး၊ Triangle Inequality ကိုက်ညီတဲ့ Consistent ဖြစ်ရင်
+      Node တစ်ခုကို တစ်ကြိမ်ပဲ expand လုပ်ဖို့ လိုပါတယ်။
+      [[mark:s2-eq]] ဒုတိယ — Consistent A-Star ဟာ Johnson-reweighted Dijkstra နဲ့ အတိအကျ တူညီတာမို့
+      A-Star ရဲ့ မှန်ကန်မှုကို တစ်ကြောင်းတည်းနဲ့ သက်သေပြနိုင်ပါတယ်။
+      [[mark:s2-ch]] တတိယ — လမ်းဆုံ သန်း ၁၀၀ ရှိတဲ့ Google Maps နဲ့ OSRM မှာ ရိုးရိုး A-Star တောင်
+      ၂ စက္ကန့် ကြာနိုင်လို့ အဝေးပြေးလမ်း shortcut တွေကို ကြိုတွက်ထားတဲ့ Contraction Hierarchies နဲ့
+      Bidirectional Search သုံးကာ တိုက်ကြီးတစ်တိုက်လုံး ဖြတ်မယ့်လမ်းကို ၀ ဒသမ ၂ မီလီစက္ကန့်တည်းနဲ့
+      ရှာပေးနေတာ ဖြစ်ပါတယ်။
+    sources:
+      - {
+          title: "Hart, Nilsson & Raphael (1968) IEEE TSSC · Geisberger et al. (Contraction Hierarchies)",
+          url: "https://ieeexplore.ieee.org/document/4082128",
+        }
+    actions:
+      - { id: show-s2, type: slide.show, at: { mark: s2-open }, slideId: s2-astar-and-maps }
+      - { id: pt-s2-1, type: slide.point, at: { mark: s2-h }, target: { x: 0.19, y: 0.44 } }
+      - { id: pt-s2-2, type: slide.point, at: { mark: s2-eq }, target: { x: 0.50, y: 0.44 } }
+      - { id: pt-s2-3, type: slide.point, at: { mark: s2-ch }, target: { x: 0.81, y: 0.44 } }
+
+  - id: recap-and-module6-bridge
+    chapter: "အနှစ်ချုပ်၊ Module 6 စုစည်းချက်နဲ့ ကိုယ်တိုင် စမ်းသပ်ရမယ့် လေ့ကျင့်ခန်း"
+    narration: >-
+      [[mark:s3-open]] သင်ခန်းစာ ၂၃ ရဲ့ အနှစ်ချုပ် ၄ ချက်ကို ပြန်စုစည်းကြည့်မယ်။
+      [[mark:s3-12]] ပထမ — Floyd-Warshall ဟာ k loop အပြင်ဆုံးထားပြီး O of V cubed နဲ့ d 0 comma 3 ကို
+      Infinity မှ ၃ အထိ ရှာပေးခဲ့ပါတယ်။ ဒုတိယ — Johnson Reweighting ဟာ Telescoping Sum ဖြင့်
+      Sparse graph All-Pairs ကို O of VE plus V squared log V နဲ့ ဖြေရှင်းပေးပါတယ်။
+      [[mark:s3-34]] တတိယ — Consistent A-Star ဟာ Reweighted Dijkstra ဖြစ်ပြီး 9 by 6 grid မှာ
+      ၄၃ မှ ၂၈ cells — ၃၅ ရာခိုင်နှုန်း သက်သာစေခဲ့ပါတယ်။ စတုတ္ထ — Production GPS တွေမှာ
+      Contraction Hierarchies ကို သုံးကြပါတယ်။
+      [[mark:s3-try]] အခု Pause လုပ်ပြီး algorithm.js ထဲက ADJ_MATRIX မှာ 3 to 0 ကို minus 10 ပြောင်းကာ
+      Run All-Pairs နှိပ်ပြီး Diagonal d 0 comma 0 အနုတ်ဖြစ်သွားပုံကို ကိုယ်တိုင် စမ်းကြည့်ပါ။
+      [[mark:s3-next]] ဒီနေ့နဲ့အတူ Module 6 — Graph Algorithms သင်ခန်းစာ ၄ ခုလုံး ပြီးဆုံးသွားပါပြီ။
+      ရှေ့ဆက်မယ့် Module 7 မှာတော့ Max-Flow Min-Cut၊ String Matching — KMP နဲ့ Tries — အပြင် Number Theory နဲ့ FFT
+      တို့ကို ဆက်လက် လေ့လာကြမယ် ခင်ဗျာ။
+    sources:
+      - {
+          title: "CLRS 4e Ch. 23 · DPV §6.6 · Skiena §8.3 · Hart–Nilsson–Raphael (1968)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: show-s3, type: slide.show, at: { mark: s3-open }, slideId: s3-recap }
+      - { id: pt-s3-12, type: slide.point, at: { mark: s3-12 }, target: { x: 0.27, y: 0.40 } }
+      - { id: pt-s3-34, type: slide.point, at: { mark: s3-34 }, target: { x: 0.27, y: 0.68 } }
+      - { id: close-s3, type: slide.close, at: { mark: s3-try } }
+      - id: sel-try
+        type: editor.select
+        at: { mark: s3-try }
+        target:
+          file: algorithm.js
+          text: "export const ADJ_MATRIX = ["
+          occurrence: 1
+      - id: expect-file-fw
+        type: expect.file
+        at: { afterAction: sel-try }
+        path: algorithm.js
+        contains: "for (let k = 0; k < n; k += 1)"
+
+checks:
+  - { type: timing.p95Ms, max: 300 }

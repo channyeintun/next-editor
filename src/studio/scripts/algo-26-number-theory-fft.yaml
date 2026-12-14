@@ -1,0 +1,1138 @@
+# Algorithm Analysis & Design (Burmese) — Lesson 26:
+# Number Theory, Modular Arithmetic, RSA Cryptography & Fast Fourier Transform (FFT) in O(n log n)
+#
+# Primary Book Sources:
+#   - Sanjoy Dasgupta, Christos Papadimitriou & Umesh Vazirani (DPV), Algorithms (2008), Ch. 1 (§1.2–1.4 Euclid & RSA) & §2.6 (FFT)
+#   - Cormen, Leiserson, Rivest & Stein (CLRS 4e), Ch. 30 (Polynomials & FFT) & Ch. 31 (Number-Theoretic Algorithms)
+#   - Donald E. Knuth, The Art of Computer Programming (TAOCP), Vol. 2 (Seminumerical Algorithms)
+#
+# Validate with:
+#   bun scripts/studio-director.ts src/studio/scripts/algo-26-number-theory-fft.yaml
+#   bun scripts/studio-compile-check.ts src/studio/scripts/algo-26-number-theory-fft.yaml
+#   bun scripts/studio-verify-lesson.ts src/studio/scripts/algo-26-number-theory-fft.yaml
+schemaVersion: 1
+
+lesson:
+  slug: algo-26-number-theory-fft
+  title: "Algorithm Design 26: Number Theory, RSA & Fast Fourier Transform (FFT) in O(n log n)"
+  locale: my-MM
+  workspace:
+    lessonType: javascript
+    name: Algorithm Design 26 — Number Theory, RSA & FFT
+    entryFilePath: algorithm.js
+    files:
+      package.json: |
+        {
+          "name": "algo-26-number-theory-fft",
+          "private": true,
+          "version": "1.0.0",
+          "type": "module",
+          "scripts": {
+            "dev": "vite --host 0.0.0.0 --port 5173 --strictPort"
+          },
+          "devDependencies": {
+            "vite": "5.4.21"
+          }
+        }
+      index.html: |
+        <!doctype html>
+        <html lang="my">
+          <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>Lesson 26: Unit-Circle Roots of Unity, RSA &amp; FFT Lab</title>
+            <link rel="stylesheet" href="/style.css" />
+          </head>
+          <body>
+            <main class="canvas-shell">
+              <header class="masthead">
+                <span class="kicker">DPV Ch. 1 &amp; §2.6 · CLRS Ch. 30–31 · Knuth TAOCP Vol. 2</span>
+                <h1 data-testid="lab-title">Roots of Unity, RSA &amp; Butterfly FFT Lab</h1>
+              </header>
+
+              <section class="plate" data-testid="circle-panel">
+                <div class="plate-bar">
+                  <span class="plate-title">1. Unit Circle ω₈ᵏ = e^(2πik/8) &amp; Halving Lemma</span>
+                  <span class="pill-tag" data-testid="circle-meta">READY · 8 ROOTS</span>
+                </div>
+                <svg class="circle-svg" viewBox="0 0 380 185" data-testid="circle-svg"></svg>
+                <div class="toolbar">
+                  <span class="readout" data-testid="circle-status">Inspect ± opposite pairs or square to halve</span>
+                  <div class="actions">
+                    <button type="button" class="act quiet" data-testid="roots-btn">± Pairs ω₈ᵏ</button>
+                    <button type="button" class="act primary" data-testid="square-btn">Square → ω₄ᵏ</button>
+                  </div>
+                </div>
+              </section>
+
+              <section class="plate" data-testid="fft-panel">
+                <div class="plate-bar">
+                  <span class="plate-title">2. RSA Round-Trip &amp; FFT Polynomial Multiply</span>
+                  <button type="button" class="act primary" data-testid="run-fft-btn">Run RSA + FFT</button>
+                </div>
+                <svg class="fft-svg" viewBox="0 0 380 104" data-testid="fft-svg"></svg>
+                <div class="duel-stats">
+                  <span>RSA (N=3233): <strong class="gold" data-testid="rsa-val">—</strong></span>
+                  <span>FFT c[3]: <strong class="sage" data-testid="fft-val">—</strong></span>
+                </div>
+                <p class="caption" data-testid="fft-note">Implement Cooley-Tukey recursive fft() in algorithm.js for exact [2,5,8,12,6,3,4].</p>
+              </section>
+            </main>
+            <script type="module" src="/main.js"></script>
+          </body>
+        </html>
+      style.css: |
+        * { box-sizing: border-box; }
+        body {
+          margin: 0;
+          background: radial-gradient(circle at 18% 0%, #172033 0%, #0b0f17 68%);
+          color: #f2ede4;
+          font-family: "Noto Sans Myanmar", system-ui, -apple-system, sans-serif;
+          line-height: 1.4;
+        }
+        .canvas-shell {
+          max-width: 500px;
+          margin: 0 auto;
+          padding: 12px 14px 16px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+        .kicker {
+          display: block;
+          font-size: 10px;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          color: #e4b363;
+          font-weight: 700;
+        }
+        h1 { margin: 2px 0 0; font-size: 16.5px; color: #f6f1e7; }
+        .plate {
+          background: rgba(18, 24, 37, 0.88);
+          border: 1px solid rgba(242, 237, 228, 0.11);
+          border-radius: 14px;
+          padding: 10px 12px;
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+        }
+        .plate-bar {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 8px;
+        }
+        .plate-title {
+          font-size: 11.5px;
+          font-weight: 700;
+          color: #cbd5e1;
+          letter-spacing: 0.02em;
+        }
+        .pill-tag {
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 10px;
+          font-weight: 700;
+          color: #e4b363;
+          background: rgba(228, 179, 99, 0.12);
+          border: 1px solid rgba(228, 179, 99, 0.32);
+          padding: 2px 8px;
+          border-radius: 999px;
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+        .circle-svg, .fft-svg {
+          width: 100%;
+          display: block;
+          background: #0d1320;
+          border: 1px solid rgba(242, 237, 228, 0.08);
+          border-radius: 10px;
+        }
+        .toolbar {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 6px;
+        }
+        .readout {
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 10px;
+          color: #94a3b8;
+        }
+        .actions { display: flex; gap: 6px; flex-shrink: 0; }
+        .act {
+          border-radius: 8px;
+          font-size: 10.5px;
+          font-weight: 700;
+          padding: 5px 9px;
+          cursor: pointer;
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+        .act.primary {
+          background: #e4b363;
+          color: #0b0f17;
+          border: 1px solid #f0c980;
+        }
+        .act.quiet {
+          background: transparent;
+          color: #cbd5e1;
+          border: 1px solid rgba(242, 237, 228, 0.22);
+        }
+        .duel-stats {
+          display: flex;
+          justify-content: space-between;
+          gap: 8px;
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 10.5px;
+          color: #94a3b8;
+          white-space: nowrap;
+        }
+        .gold { color: #e4b363; }
+        .sage { color: #5fd3a7; }
+        .caption { margin: 0; font-size: 11px; color: #94a3b8; }
+      algorithm.js: |
+        // Lesson 26: Number Theory (Extended Euclid + RSA) & Cooley-Tukey FFT (DPV Ch. 1, §2.6 · CLRS Ch. 30–31)
+        export const POLY_A = [1, 2, 3, 4]; // 1 + 2x + 3x^2 + 4x^3
+        export const POLY_B = [2, 1, 0, 1]; // 2 + x + x^3
+
+        // Extended Euclid: returns { g, x, y } such that a*x + b*y = gcd(a, b)
+        export function extGcd(a, b) {
+          if (b === 0) return { g: a, x: 1, y: 0 };
+          const r = extGcd(b, a % b);
+          return { g: r.g, x: r.y, y: r.x - Math.floor(a / b) * r.y };
+        }
+
+        // Binary Exponentiation (Repeated Squaring) O(log exp)
+        export function modPow(base, exp, mod) {
+          let res = 1n;
+          let b = BigInt(base) % BigInt(mod);
+          let e = BigInt(exp);
+          const m = BigInt(mod);
+          while (e > 0n) {
+            if (e & 1n) res = (res * b) % m;
+            b = (b * b) % m;
+            e >>= 1n;
+          }
+          return Number(res);
+        }
+
+        // Textbook RSA round-trip: p=61, q=53 -> N=3233, phi=3120, e=17, d=2753
+        export function rsaRoundTrip(msg = 42) {
+          const p = 61;
+          const q = 53;
+          const N = p * q;
+          const phi = (p - 1) * (q - 1);
+          const e = 17;
+          const { x } = extGcd(e, phi);
+          const d = ((x % phi) + phi) % phi;
+          const cipher = modPow(msg, e, N);
+          const plain = modPow(cipher, d, N);
+          return { N, phi, e, d, msg, cipher, plain };
+        }
+
+        // Cooley-Tukey Recursive FFT O(n log n) on complex pairs [re, im] (upgrade live!)
+        export function fft(a, invert = false) {
+          return a.map((v) => [v[0], v[1]]);
+        }
+
+        export function polyMulFFT(p1 = POLY_A, p2 = POLY_B) {
+          let n = 1;
+          while (n < p1.length + p2.length - 1) n <<= 1;
+          const fa = Array.from({ length: n }, (_, i) => [p1[i] || 0, 0]);
+          const fb = Array.from({ length: n }, (_, i) => [p2[i] || 0, 0]);
+          const ya = fft(fa, false);
+          const yb = fft(fb, false);
+          const yc = ya.map((v, i) => [
+            v[0] * yb[i][0] - v[1] * yb[i][1],
+            v[0] * yb[i][1] + v[1] * yb[i][0],
+          ]);
+          return fft(yc, true)
+            .slice(0, p1.length + p2.length - 1)
+            .map((v) => Math.round(v[0]));
+        }
+      main.js: |
+        import { POLY_A, POLY_B, rsaRoundTrip, polyMulFFT } from "./algorithm.js";
+
+        const circleSvg = document.querySelector('[data-testid="circle-svg"]');
+        const circleMeta = document.querySelector('[data-testid="circle-meta"]');
+        const circleStatus = document.querySelector('[data-testid="circle-status"]');
+        const rootsBtn = document.querySelector('[data-testid="roots-btn"]');
+        const squareBtn = document.querySelector('[data-testid="square-btn"]');
+
+        const fftSvg = document.querySelector('[data-testid="fft-svg"]');
+        const rsaVal = document.querySelector('[data-testid="rsa-val"]');
+        const fftVal = document.querySelector('[data-testid="fft-val"]');
+        const fftNote = document.querySelector('[data-testid="fft-note"]');
+        const runFftBtn = document.querySelector('[data-testid="run-fft-btn"]');
+
+        let mode = "ready"; // "ready" | "pairs" | "square"
+
+        function renderCircle() {
+          const cx = 104;
+          const cy = 104;
+          const r = 54;
+
+          let svg = '<defs><pattern id="cg26" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(242,237,228,0.04)" stroke-width="0.7"/></pattern></defs>';
+          svg += '<rect width="380" height="185" fill="url(#cg26)"/>';
+
+          const hdr =
+            mode === "pairs"
+              ? "NEGATION SYMMETRY: ω₈^(k+4) = −ω₈^k (OPPOSITE CHORDS!)"
+              : mode === "square"
+                ? "HALVING LEMMA: (ω₈^k)² = ω₄^(k mod 4) → 8 COLLAPSES TO 4!"
+                : "8TH COMPLEX ROOTS OF UNITY ON THE UNIT CIRCLE |z| = 1";
+          svg += `<text x="14" y="15" fill="${mode === "square" ? "#5fd3a7" : mode === "pairs" ? "#6eb5ff" : "#e4b363"}" font-family="ui-monospace,monospace" font-size="8.6" font-weight="700">${hdr}</text>`;
+
+          // Axes & unit circle
+          svg += `<line x1="${cx - r - 18}" y1="${cy}" x2="${cx + r + 22}" y2="${cy}" stroke="rgba(242,237,228,0.16)" stroke-width="1"/>`;
+          svg += `<line x1="${cx}" y1="${cy - r - 20}" x2="${cx}" y2="${cy + r + 18}" stroke="rgba(242,237,228,0.16)" stroke-width="1"/>`;
+          svg += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(242,237,228,0.28)" stroke-width="1.3" stroke-dasharray="4 3"/>`;
+          svg += `<text x="${cx + r + 10}" y="${cy - 10}" fill="#64748b" font-family="ui-monospace,monospace" font-size="7.5" font-weight="700">Re</text>`;
+          svg += `<text x="${cx + 16}" y="${cy - r - 12}" fill="#64748b" font-family="ui-monospace,monospace" font-size="7.5" font-weight="700">Im</text>`;
+
+          const pts = [];
+          for (let k = 0; k < 8; k += 1) {
+            const ang = (-2 * Math.PI * k) / 8; // standard counterclockwise math angle
+            pts.push({
+              k,
+              x: cx + r * Math.cos(ang),
+              y: cy + r * Math.sin(ang),
+              lx: cx + (r + 14) * Math.cos(ang),
+              ly: cy + (r + 14) * Math.sin(ang),
+            });
+          }
+
+          if (mode === "pairs") {
+            const cols = ["#e4b363", "#6eb5ff", "#5fd3a7", "#b89cf7"];
+            for (let k = 0; k < 4; k += 1) {
+              const a = pts[k];
+              const b = pts[k + 4];
+              svg += `<line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" stroke="${cols[k]}" stroke-width="1.6" stroke-dasharray="4 3" opacity="0.85"/>`;
+            }
+          } else if (mode === "square") {
+            // Connect the 4 surviving ω₄ points as a crisp diamond
+            const q = [pts[0], pts[2], pts[4], pts[6]];
+            svg += `<polygon points="${q.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ")}" fill="rgba(95,211,167,0.10)" stroke="#5fd3a7" stroke-width="1.8"/>`;
+          }
+
+          pts.forEach((p) => {
+            const isEven = p.k % 2 === 0;
+            const active = mode !== "square" || isEven;
+            const fill = mode === "square" && isEven ? "#5fd3a7" : mode === "pairs" ? "#6eb5ff" : "#e4b363";
+            svg += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${active ? 5.2 : 3.5}" fill="${active ? fill : "#334155"}" stroke="#0d1320" stroke-width="1.2"/>`;
+            svg += `<text x="${p.lx.toFixed(1)}" y="${(p.ly + 3).toFixed(1)}" text-anchor="middle" fill="${active ? "#f6f1e7" : "#475569"}" font-family="ui-monospace,monospace" font-size="8" font-weight="700">ω${p.k}</text>`;
+          });
+
+          // Right-hand math formula readout column (x=196..372)
+          svg += '<line x1="194" y1="30" x2="194" y2="174" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>';
+          if (mode === "pairs") {
+            svg += '<text x="206" y="46" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="9" font-weight="700">BUTTERFLY REUSE:</text>';
+            svg += '<text x="206" y="68" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="8.5">y[k]     = E[k] + ωᵏ·O[k]</text>';
+            svg += '<text x="206" y="88" fill="#e4b363" font-family="ui-monospace,monospace" font-size="8.5">y[k+n/2] = E[k] − ωᵏ·O[k]</text>';
+            svg += '<text x="206" y="116" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="8.2">Same product ωᵏ·O[k]</text>';
+            svg += '<text x="206" y="132" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="8.2">computes TWO outputs</text>';
+            svg += '<text x="206" y="156" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="8.5" font-weight="700">Work: O(n) per level!</text>';
+          } else if (mode === "square") {
+            svg += '<text x="206" y="46" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="9" font-weight="700">HALVING COLLAPSE:</text>';
+            svg += '<text x="206" y="68" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="8.5">(ω₀)² = (ω₄)² = +1</text>';
+            svg += '<text x="206" y="86" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="8.5">(ω₁)² = (ω₅)² = +i</text>';
+            svg += '<text x="206" y="104" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="8.5">(ω₂)² = (ω₆)² = −1</text>';
+            svg += '<text x="206" y="122" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="8.5">(ω₃)² = (ω₇)² = −i</text>';
+            svg += '<text x="206" y="150" fill="#e4b363" font-family="ui-monospace,monospace" font-size="8.5" font-weight="700">T(n)=2T(n/2)+O(n)</text>';
+            svg += '<text x="206" y="168" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="9" font-weight="700">=> O(n log n) FFT!</text>';
+          } else {
+            svg += '<text x="206" y="46" fill="#e4b363" font-family="ui-monospace,monospace" font-size="9" font-weight="700">WHY ROOTS OF UNITY?</text>';
+            svg += '<text x="206" y="70" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="8.4">1) Negation: ω^(k+4)=−ω^k</text>';
+            svg += '<text x="206" y="92" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="8.4">2) Squaring halves count:</text>';
+            svg += '<text x="206" y="108" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="8.4">   8 points → 4 points!</text>';
+            svg += '<text x="206" y="136" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="8.2">Naive PolyMul: O(n²)</text>';
+            svg += '<text x="206" y="156" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="8.5" font-weight="700">FFT PolyMul: O(n log n)</text>';
+          }
+
+          circleSvg.innerHTML = svg;
+          if (mode === "pairs") {
+            circleMeta.textContent = "8 ROOTS · ±PAIRS";
+            circleStatus.textContent = "Opposite chords ω^(k+4) = −ω^k power the FFT butterfly";
+          } else if (mode === "square") {
+            circleMeta.textContent = "HALVED → 4 ROOTS";
+            circleStatus.textContent = "Squaring collapses 8 points to {1, i, −1, −i} → T(n)=2T(n/2)+n";
+          } else {
+            circleMeta.textContent = "READY · 8 ROOTS";
+            circleStatus.textContent = "Inspect ± opposite pairs or square to halve";
+          }
+        }
+
+        function renderFft(rsa, conv) {
+          const exact = conv && conv[3] === 12 && conv[6] === 4;
+          let svg = '<defs><pattern id="fg26" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(242,237,228,0.035)" stroke-width="0.7"/></pattern></defs>';
+          svg += '<rect width="380" height="104" fill="url(#fg26)"/>';
+
+          if (!rsa || !conv) {
+            svg += '<text x="190" y="56" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="10">Click Run RSA + FFT to verify Extended Euclid &amp; Convolution</text>';
+            fftSvg.innerHTML = svg;
+            return;
+          }
+
+          // Row 1: RSA Round-Trip Plate
+          svg += '<text x="14" y="26" fill="#e4b363" font-family="ui-monospace,monospace" font-size="9" font-weight="700">RSA KEYGEN (p=61, q=53, e=17, d=2753):</text>';
+          svg += `<rect x="14" y="34" width="352" height="22" rx="5" fill="rgba(228,179,99,0.12)" stroke="rgba(228,179,99,0.38)" stroke-width="1"/>`;
+          svg += `<text x="190" y="49" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">m=${rsa.msg}  →  c=m^e mod 3233 = ${rsa.cipher}  →  c^d mod 3233 = ${rsa.plain} ✓</text>`;
+
+          // Row 2: FFT Polynomial Convolution
+          svg += '<text x="14" y="72" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="9" font-weight="700">FFT A(x)·B(x)  [1,2,3,4] × [2,1,0,1]:</text>';
+          svg += `<rect x="14" y="79" width="352" height="20" rx="5" fill="${exact ? "rgba(95,211,167,0.14)" : "rgba(232,122,106,0.16)"}" stroke="${exact ? "#5fd3a7" : "#e87a6a"}" stroke-width="1"/>`;
+          svg += `<text x="190" y="93" text-anchor="middle" fill="${exact ? "#5fd3a7" : "#e87a6a"}" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">[${conv.join(", ")}]  ${exact ? "EXACT O(n log n) ✓" : "(STUB — MISSING FFT!)"}</text>`;
+
+          fftSvg.innerHTML = svg;
+          rsaVal.textContent = `${rsa.msg}→${rsa.cipher}→${rsa.plain}`;
+          fftVal.textContent = exact ? `${conv[3]} (EXACT)` : `${conv[3]} (STUB)`;
+          fftNote.textContent = exact
+            ? "Cooley-Tukey FFT recovered exact product [2, 5, 8, 12, 6, 3, 4] in O(n log n)!"
+            : "Stub fft() returns raw coefficients — upgrade to Cooley-Tukey butterfly in algorithm.js!";
+        }
+
+        rootsBtn.addEventListener("click", () => {
+          mode = "pairs";
+          renderCircle();
+        });
+        squareBtn.addEventListener("click", () => {
+          mode = "square";
+          renderCircle();
+        });
+        runFftBtn.addEventListener("click", () => {
+          renderFft(rsaRoundTrip(42), polyMulFFT(POLY_A, POLY_B));
+        });
+
+        renderCircle();
+        renderFft(null, null);
+      study-notes.md: |
+        # Lesson 26 Study Notes — Number Theory, RSA Cryptography & Fast Fourier Transform (FFT)
+
+        ## Canonical Textbook References
+        - **Dasgupta, Papadimitriou & Vazirani (DPV)**, *Algorithms*, Ch. 1 (§1.2–1.4 Euclid, Modular Arithmetic & RSA) & §2.6 (FFT)
+        - **CLRS 4th ed.**, Ch. 30 (Polynomials & FFT) & Ch. 31 (Number-Theoretic Algorithms)
+        - **Donald E. Knuth**, *TAOCP* Vol. 2 (Seminumerical Algorithms)
+
+        ## 1. Euclid's GCD, Lamé's Bound & Extended Euclid
+        - $\gcd(a, b) = \gcd(b, a \bmod b)$, with $a \bmod b < a / 2$ whenever $a \ge b$: every 2 iterations halve the input $\implies O(\log b)$ steps (worst case = consecutive Fibonacci numbers, Lamé 1844!).
+        - **Bézout's Identity (Extended Euclid):** Finds integers $x, y$ such that $ax + by = \gcd(a, b)$.
+        - Modular inverse $a^{-1} \bmod N$ exists **if and only if** $\gcd(a, N) = 1$.
+
+        ## 2. Repeated Squaring, Fermat/Euler & RSA (DPV §1.4 · CLRS §31.7)
+        - Compute $a^b \bmod N$ in $O(\log b)$ modular multiplications by scanning binary bits of $b$.
+        - **Fermat's Little Theorem:** For prime $p$ and $p \nmid a$, $a^{p-1} \equiv 1 \pmod p$.
+        - **Euler's Generalization:** For $N = pq$, $\phi(N) = (p-1)(q-1)$ and $a^{\phi(N)} \equiv 1 \pmod N$.
+        - **RSA:** Choose $e$ coprime to $\phi(N)$, solve $ed \equiv 1 \pmod{\phi(N)}$ via Extended Euclid.
+          - Example: $p=61, q=53 \implies N=3233, \phi=3120, e=17 \implies d=2753$.
+          - Encrypt $m=42 \mapsto 42^{17} \bmod 3233 = 2557$; Decrypt $2557^{2753} \bmod 3233 = 42$!
+
+        ## 3. Fast Fourier Transform (FFT) in $O(n \log n)$ (DPV §2.6 · CLRS Ch. 30)
+        - Multiplying two degree-$n$ polynomials takes $O(n^2)$ in coefficient form, but only **$O(n)$** in point-value form!
+        - Evaluate at complex $n$-th roots of unity $\omega_n^k = e^{2\pi i k/n}$:
+          1. **Even/Odd Split:** $A(x) = A_{\text{even}}(x^2) + x \cdot A_{\text{odd}}(x^2)$.
+          2. **Halving Lemma:** Squaring $\omega_n^0 \dots \omega_n^{n-1}$ collapses $n$ points into $n/2$ roots $\omega_{n/2}^0 \dots \omega_{n/2}^{n/2-1}$.
+          3. **Negation Butterfly:** $\omega_n^{k + n/2} = -\omega_n^k \implies y_k = E_k + \omega_n^k O_k,\; y_{k+n/2} = E_k - \omega_n^k O_k$.
+          4. **Recurrence:** $T(n) = 2T(n/2) + O(n) = O(n \log n)$!
+        - **Inverse FFT:** Identical algorithm replacing $\omega_n$ with $\omega_n^{-1}$ and dividing by $n$!
+
+        ## 4. Production Engineering
+        - **NTT (Number Theoretic Transform):** Exact FFT in $\mathbb{Z}_p$ using primitive roots modulo NTT-friendly primes ($p = 998244353$) — zero floating-point error, powering Big-Int multiplication & Post-Quantum Kyber/ML-KEM!
+        - **Constant-Time Crypto:** Always use OAEP padding & Montgomery Ladder to prevent timing side-channel attacks.
+
+  slides:
+    - id: s1-euclid-rsa-roots
+      contentType: html
+      name: "Euclid's GCD, RSA Cryptography & Complex Roots of Unity"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg26a" cx="20%" cy="10%" r="92%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="56%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid26a" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+            <marker id="ar26-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#e4b363"/>
+            </marker>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg26a)"/>
+          <rect width="1600" height="900" fill="url(#grid26a)"/>
+
+          <text x="80" y="74" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="3">MODULE 7 · LESSON 26 · NUMBER THEORY, RSA &amp; ALGEBRAIC FFT</text>
+          <text x="80" y="132" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="40" font-weight="700">Modular Arithmetic၊ RSA Cryptography နဲ့ Roots of Unity FFT ၏ သင်္ချာအခြေခံ</text>
+          <line x1="80" y1="158" x2="1520" y2="158" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Left column: Number Theory & RSA -->
+          <text x="80" y="208" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">01 · EUCLID'S GCD &amp; EXTENDED EUCLID (DPV §1.2)</text>
+          <text x="80" y="250" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="22" font-weight="700">gcd(a, b) = gcd(b, a mod b)   ·   ax + by = gcd(a, b)</text>
+          <text x="80" y="286" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">• ခြေလှမ်း ၂ ခုတိုင်း တန်ဖိုး ထက်ဝက်ကျ (Lamé Fibonacci Bound) → O(log b)!</text>
+          <text x="80" y="322" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">• Extended Euclid က Modular Inverse e⁻¹ mod φ(N) ကို ချက်ချင်း ရှာပေး</text>
+
+          <line x1="80" y1="358" x2="730" y2="358" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+
+          <text x="80" y="402" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">02 · REPEATED SQUARING &amp; RSA (DPV §1.4 · CLRS §31.7)</text>
+          <text x="80" y="446" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="21" font-weight="700">N = p·q  ·  φ(N) = (p−1)(q−1)  ·  e·d ≡ 1 (mod φ(N))</text>
+          <text x="80" y="486" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="22" font-weight="700">(m^e)^d = m^(1 + k·φ(N)) ≡ m (mod N)</text>
+          <text x="80" y="526" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">• Binary Exponentiation က 2048-bit power ကို O(log e) အဆင့်နဲ့ တွက်ပေး</text>
+          <text x="80" y="562" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19" font-weight="700">Example: p=61, q=53 → N=3233, e=17, d=2753</text>
+          <text x="80" y="596" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19">m = 42  →  c = 42^17 mod 3233 = 2557  →  c^d = 42!</text>
+
+          <line x1="80" y1="636" x2="730" y2="636" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+
+          <text x="80" y="680" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">03 · WHY COMPLEX ROOTS OF UNITY UNLOCK FFT</text>
+          <text x="80" y="724" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">Polynomial မြှောက်ဖို့ Coefficient ပုံစံက O(n²) ကြာပေမယ့် Point-Value ပုံစံက O(n)!</text>
+          <text x="80" y="762" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">Complex Roots ω_n^k မှာ တွက်ရင် Evaluate + Multiply + Interpolate = O(n log n)!</text>
+
+          <!-- Vertical editorial divider -->
+          <line x1="775" y1="196" x2="775" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Right column: Unit Circle + 3-Step FFT Pipeline -->
+          <text x="820" y="208" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">COMPLEX UNIT CIRCLE ω₈ᵏ = e^(2πik/8) &amp; FFT PIPELINE</text>
+
+          <!-- Unit Circle Diagram -->
+          <g transform="translate(1055, 398)">
+            <line x1="-155" y1="0" x2="155" y2="0" stroke="rgba(242,237,228,0.18)" stroke-width="1.4"/>
+            <line x1="0" y1="-155" x2="0" y2="155" stroke="rgba(242,237,228,0.18)" stroke-width="1.4"/>
+            <circle cx="0" cy="0" r="118" fill="none" stroke="rgba(242,237,228,0.34)" stroke-width="2" stroke-dasharray="6 4"/>
+            <!-- Opposite chords -->
+            <line x1="118" y1="0" x2="-118" y2="0" stroke="#e4b363" stroke-width="1.8" stroke-dasharray="5 4"/>
+            <line x1="83.4" y1="-83.4" x2="-83.4" y2="83.4" stroke="#6eb5ff" stroke-width="2" stroke-dasharray="5 4"/>
+            <line x1="0" y1="-118" x2="0" y2="118" stroke="#5fd3a7" stroke-width="1.8" stroke-dasharray="5 4"/>
+            <line x1="-83.4" y1="-83.4" x2="83.4" y2="83.4" stroke="#b89cf7" stroke-width="1.8" stroke-dasharray="5 4"/>
+
+            <!-- 8 root dots + labels -->
+            <circle cx="118" cy="0" r="9" fill="#e4b363"/><text x="148" y="6" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">ω⁰ = 1</text>
+            <circle cx="83.4" cy="-83.4" r="9" fill="#6eb5ff"/><text x="102" y="-92" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="17" font-weight="700">ω¹</text>
+            <circle cx="0" cy="-118" r="9" fill="#5fd3a7"/><text x="16" y="-128" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">ω² = i</text>
+            <circle cx="-83.4" cy="-83.4" r="9" fill="#b89cf7"/><text x="-126" y="-92" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">ω³</text>
+            <circle cx="-118" cy="0" r="9" fill="#e4b363"/><text x="-192" y="6" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">ω⁴ = −1</text>
+            <circle cx="-83.4" cy="83.4" r="9" fill="#6eb5ff"/><text x="-166" y="106" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="17" font-weight="700">ω⁵ = −ω¹</text>
+            <circle cx="0" cy="118" r="9" fill="#5fd3a7"/><text x="14" y="136" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">ω⁶ = −i</text>
+            <circle cx="83.4" cy="83.4" r="9" fill="#b89cf7"/><text x="98" y="104" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">ω⁷ = −ω³</text>
+          </g>
+
+          <!-- 3-Step FFT Pipeline below circle -->
+          <g transform="translate(820, 610)" font-family="ui-monospace,monospace">
+            <rect x="0" y="0" width="206" height="92" rx="10" fill="rgba(110,181,255,0.12)" stroke="#6eb5ff" stroke-width="1.8"/>
+            <text x="103" y="34" text-anchor="middle" fill="#6eb5ff" font-size="16" font-weight="700">1. EVALUATE (FFT)</text>
+            <text x="103" y="62" text-anchor="middle" fill="#f6f1e7" font-size="16">A, B → Point-Val</text>
+            <text x="103" y="82" text-anchor="middle" fill="#94a3b8" font-size="14">O(n log n)</text>
+
+            <line x1="210" y1="46" x2="246" y2="46" stroke="#e4b363" stroke-width="2.4" marker-end="url(#ar26-g)"/>
+
+            <rect x="252" y="0" width="196" height="92" rx="10" fill="rgba(228,179,99,0.12)" stroke="#e4b363" stroke-width="1.8"/>
+            <text x="350" y="34" text-anchor="middle" fill="#e4b363" font-size="16" font-weight="700">2. POINTWISE ×</text>
+            <text x="350" y="62" text-anchor="middle" fill="#f6f1e7" font-size="16">C(ωᵏ)=A(ωᵏ)·B(ωᵏ)</text>
+            <text x="350" y="82" text-anchor="middle" fill="#5fd3a7" font-size="14">ONLY O(n)!</text>
+
+            <line x1="452" y1="46" x2="488" y2="46" stroke="#e4b363" stroke-width="2.4" marker-end="url(#ar26-g)"/>
+
+            <rect x="494" y="0" width="206" height="92" rx="10" fill="rgba(95,211,167,0.12)" stroke="#5fd3a7" stroke-width="1.8"/>
+            <text x="597" y="34" text-anchor="middle" fill="#5fd3a7" font-size="16" font-weight="700">3. INV-FFT (ω⁻¹)</text>
+            <text x="597" y="62" text-anchor="middle" fill="#f6f1e7" font-size="16">Points → Coeffs</text>
+            <text x="597" y="82" text-anchor="middle" fill="#94a3b8" font-size="14">O(n log n)</text>
+          </g>
+          <text x="820" y="756" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">Total Convolution Speedup (n=64): Naive 4,096 ops → FFT 384 ops (10.7×!)</text>
+
+          <line x1="80" y1="826" x2="1520" y2="826" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="80" y="860" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">SOURCES: DPV Ch. 1 (§1.2–1.4) &amp; §2.6 · CLRS 4e Ch. 30–31 · Cooley &amp; Tukey (1965)</text>
+        </svg>
+
+    - id: s2-ntt-crypto-dsp
+      contentType: html
+      name: "Production Algebra — Constant-Time Crypto, NTT & Iterative FFT"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg26b" cx="18%" cy="10%" r="92%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="56%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid26b" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg26b)"/>
+          <rect width="1600" height="900" fill="url(#grid26b)"/>
+
+          <text x="80" y="74" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="3">SENIOR ENGINEERING · CRYPTOGRAPHY, NTT &amp; SIGNAL PROCESSING</text>
+          <text x="80" y="132" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="40" font-weight="700">Production Crypto Safety၊ Exact Integer NTT နဲ့ Hardware FFT Engines</text>
+          <line x1="80" y1="158" x2="1520" y2="158" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Col 1: Crypto Engineering -->
+          <text x="80" y="214" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">01 · PRODUCTION CRYPTOGRAPHY</text>
+          <text x="80" y="264" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="22" font-weight="700">Textbook RSA ကို Raw မသုံးရ!</text>
+          <text x="80" y="302" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• Deterministic ဖြစ်နေလို့ OAEP Random</text>
+          <text x="80" y="334" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">  Padding မပါရင် Chosen-Ciphertext ပေါက်</text>
+
+          <line x1="80" y1="374" x2="500" y2="374" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+
+          <text x="80" y="418" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19" font-weight="700">Constant-Time Side-Channel Guard</text>
+          <text x="80" y="456" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• if (bit === 1) branch က Power / Timing</text>
+          <text x="80" y="488" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">  အချိန်ကွာဟချက်နဲ့ Private Key d ပေါက်ကြား</text>
+          <text x="80" y="524" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• Fix: Montgomery Ladder &amp; Ed25519 ECC!</text>
+          <text x="80" y="568" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16">TLS 1.3 · OpenSSL · BoringSSL</text>
+
+          <line x1="540" y1="196" x2="540" y2="780" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Col 2: NTT & Post-Quantum Crypto -->
+          <text x="580" y="214" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">02 · NUMBER THEORETIC TRANSFORM (NTT)</text>
+          <text x="580" y="264" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="21" font-weight="700">FFT inside Finite Field Z_p!</text>
+          <text x="580" y="306" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">Complex Float 64-bit မှာ Rounding Error ရှိလို့</text>
+          <text x="580" y="338" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">Prime Field Z_p ထဲက Primitive Root g ကို</text>
+          <text x="580" y="370" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">ω အစားထိုးလိုက်ရင် Rounding Error လုံးဝ ၀!</text>
+
+          <line x1="580" y1="414" x2="1010" y2="414" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+
+          <text x="580" y="458" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="18" font-weight="700">p = 998,244,353 = 119 · 2²³ + 1</text>
+          <text x="580" y="498" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• Schönhage–Strassen / GMP Big-Int Multiply</text>
+          <text x="580" y="534" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• Post-Quantum NIST Standard ML-KEM (Kyber)</text>
+          <text x="580" y="568" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">  Ring-LWE Polynomial တွေကို NTT နဲ့ မြှောက်!</text>
+
+          <line x1="1060" y1="196" x2="1060" y2="780" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Col 3: Iterative FFT & Signal Processing -->
+          <text x="1100" y="214" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">03 · ITERATIVE BIT-REVERSAL &amp; DSP</text>
+
+          <text x="1100" y="264" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="22" font-weight="700">1. In-Place Iterative FFT (CLRS §30.3)</text>
+          <text x="1100" y="302" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">Recursive Array ခွဲနေတာကို Bit-Reversal</text>
+          <text x="1100" y="334" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">Permutation လုပ်ပြီး In-Place Loop ပြောင်း</text>
+          <text x="1100" y="368" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">Zero Heap Alloc · L1 Cache Friendly!</text>
+
+          <line x1="1100" y1="408" x2="1520" y2="408" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+
+          <text x="1100" y="452" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="22" font-weight="700">2. Where FFT Runs Billions of Times/s</text>
+          <text x="1100" y="490" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• 5G / Wi-Fi 6 OFDM Wireless Modulation</text>
+          <text x="1100" y="526" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• Audio MP3/AAC · MRI Medical Imaging</text>
+          <text x="1100" y="562" fill="#e4b363" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• FFTW / cuFFT / Large-Kernel ConvNets</text>
+
+          <line x1="80" y1="826" x2="1520" y2="826" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="80" y="860" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">SOURCES: CLRS 4e §30.3 &amp; §31.7 · DPV §1.4 &amp; §2.6 · Knuth TAOCP Vol. 2 · NIST FIPS 203 (ML-KEM)</text>
+        </svg>
+
+    - id: s3-recap
+      contentType: html
+      name: "Lesson 26 & Module 7 Summary + Bridge to Module 8"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg26c" cx="20%" cy="10%" r="92%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="56%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid26c" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg26c)"/>
+          <rect width="1600" height="900" fill="url(#grid26c)"/>
+
+          <text x="80" y="74" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="3">LESSON 26 &amp; MODULE 7 COMPLETE · ALGEBRA &amp; FFT</text>
+          <text x="80" y="132" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="40" font-weight="700">သင်ခန်းစာ ၂၆ အနှစ်ချုပ် — Euclid &amp; RSA မှ O(n log n) Butterfly FFT အထိ</text>
+          <line x1="80" y1="158" x2="1520" y2="158" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <text x="80" y="232" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="18" font-weight="700">01 · EUCLID GCD &amp; EXTENDED EUCLID</text>
+          <text x="80" y="272" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="22">Lamé Bound အရ O(log b) နဲ့ GCD ရှာပြီး Bézout Identity ဖြင့် Modular Inverse d = 2753 ထုတ်ယူ</text>
+
+          <line x1="80" y1="306" x2="1520" y2="306" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+
+          <text x="80" y="366" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18" font-weight="700">02 · BINARY EXPONENTIATION &amp; RSA ROUND-TRIP</text>
+          <text x="80" y="406" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="22">Euler's Theorem (m^e)^d ≡ m (mod N) ဖြင့် m=42 → c=2557 → 42 ကို O(log e) နဲ့ သက်သေပြ</text>
+
+          <line x1="80" y1="440" x2="1520" y2="440" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+
+          <text x="80" y="500" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">03 · ROOTS OF UNITY &amp; COOLEY-TUKEY FFT O(n log n)</text>
+          <text x="80" y="540" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="22">Halving + Negation Symmetry ဖြင့် [1,2,3,4]×[2,1,0,1] = [2,5,8,12,6,3,4] ကို O(n log n) တွက်</text>
+
+          <line x1="80" y1="574" x2="1520" y2="574" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+
+          <text x="80" y="634" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">04 · PRODUCTION NTT, CONSTANT-TIME CRYPTO &amp; DSP</text>
+          <text x="80" y="674" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="22">OAEP / Montgomery Ladder၊ Exact Integer NTT (Kyber Post-Quantum) နဲ့ In-Place Bit-Reversal FFT</text>
+
+          <line x1="80" y1="734" x2="1520" y2="734" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="80" y="778" fill="#e4b363" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="21" font-weight="700">NEXT · MODULE 8 (LESSONS 27–28) → P, NP, NP-Completeness Reductions, LP Duality &amp; Approximation!</text>
+          <text x="80" y="860" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">SOURCES: DPV Ch. 1 &amp; §2.6 · CLRS 4e Ch. 30–31 · Knuth TAOCP Vol. 2</text>
+        </svg>
+
+  whiteboardAssets:
+    - {
+        id: ft-title,
+        kind: text,
+        x: 265,
+        y: 162,
+        width: 820,
+        height: 46,
+        text: "Cooley-Tukey FFT Proof (DPV §2.6 · CLRS §30.2)",
+        fontSize: 36,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: ft-b1,
+        kind: rectangle,
+        x: 265,
+        y: 232,
+        width: 390,
+        height: 146,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: ft-b1t,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 252,
+        width: 390,
+        height: 36,
+        text: "1. Even/Odd Split",
+        fontSize: 28,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: ft-b1f,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 304,
+        width: 390,
+        height: 36,
+        text: "A(x) = E(x^2) + x O(x^2)",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: ft-arr,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 660,
+        y: 288,
+        width: 42,
+        height: 32,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: ft-b2,
+        kind: rectangle,
+        x: 708,
+        y: 232,
+        width: 380,
+        height: 146,
+        rounded: true,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: ft-b2t,
+        kind: text,
+        align: center,
+        x: 708,
+        y: 252,
+        width: 380,
+        height: 36,
+        text: "2. Negation Pair",
+        fontSize: 28,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: ft-b2f,
+        kind: text,
+        align: center,
+        x: 708,
+        y: 304,
+        width: 380,
+        height: 36,
+        text: "w^(k+n/2) = -w^k",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: ft-bot,
+        kind: rectangle,
+        x: 265,
+        y: 416,
+        width: 823,
+        height: 184,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: ft-bot1,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 438,
+        width: 823,
+        height: 36,
+        text: "y[k] = E[k] + t   &   y[k+n/2] = E[k] - t",
+        fontSize: 28,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: ft-bot2,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 492,
+        width: 823,
+        height: 36,
+        text: "Recurrence: T(n) = 2 T(n/2) + O(n)",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: ft-bot3,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 546,
+        width: 823,
+        height: 36,
+        text: "=> Master Thm: O(n log n)  (Inv: w^-1) QED",
+        fontSize: 28,
+        strokeColor: "#e03131",
+      }
+
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 9626
+
+runtime:
+  kind: webcontainer
+  adapterVersion: 1
+  defaultMode: live
+  initCommand: pnpm install
+  runCommand: pnpm dev
+  expectedPort: 5173
+  environment: {}
+
+scenes:
+  - id: euclid-rsa-and-roots
+    chapter: "Euclid's GCD၊ Modular Inverse၊ RSA နဲ့ Complex Roots of Unity"
+    narration: >-
+      [[mark:s1-open]] မင်္ဂလာပါ။ Module 7 ရဲ့ နောက်ဆုံး သင်ခန်းစာ ၂၆ မှာ DPV Chapter 1 နဲ့ Section 2.6၊
+      CLRS Chapter 30 နဲ့ 31 တို့ထဲက Number Theory၊ RSA Cryptography နဲ့ O of n log n Fast Fourier Transform FFT
+      တို့ကို သင်္ချာအခြေခံကနေ တိုက်ရိုက် ချိတ်ဆက် လေ့လာကြမယ်။
+      [[mark:s1-gcd]] ပထမ — Euclid's Algorithm ဟာ gcd of a comma b ညီမျှခြင်း gcd of b comma a mod b ကို သုံးပြီး
+      ခြေလှမ်း ၂ ခုတိုင်း တန်ဖိုး ထက်ဝက်ကျသွားလို့ O of log b နဲ့ ပြီးပါတယ်။ Extended Euclid ကတော့ Bézout Identity
+      a x plus b y equals gcd ကနေ Modular Inverse ကို ချက်ချင်း ရှာပေးပါတယ်။
+      [[mark:s1-rsa]] ဒုတိယ — အဲဒီ Modular Inverse နဲ့ Binary Exponentiation ပေါင်းလိုက်ရင် အင်တာနက်လုံခြုံရေးရဲ့
+      အုတ်မြစ် RSA ဖြစ်လာပါတယ်။ Prime p equals 61 နဲ့ q equals 53 မြှောက်လို့ N equals 3233 ရပြီး e equals 17 ရဲ့
+      Inverse d equals 2753 နဲ့ m equals 42 ကို 2557 အဖြစ် ဝှက်ကာ ၄၂ ပြန်ဖော်ယူနိုင်ပါတယ်။
+      [[mark:s1-roots]] တတိယ — Polynomial ၂ ခု မြှောက်ဖို့ Coefficient ပုံစံက O of n squared ကြာပေမယ့်
+      ညာဘက် Unit Circle ပေါ်က Complex Roots of Unity ω sub n to the k တွေမှာ Point-Value ပြောင်းမြှောက်လိုက်ရင်
+      O of n log n တည်းနဲ့ ပြီးမြောက်သွားပါတယ်။
+      [[mark:s1-pipe]] Evaluate FFT၊ Pointwise Multiply O of n နဲ့ Inverse FFT အဆင့် ၃ ဆင့်ကြောင့် n equals 64
+      မှာ ၄၀၉၆ ကြိမ်မှ ၃၈၄ ကြိမ်အထိ ၁၀ ဒသမ ၇ ဆ မြန်သွားပါတယ်။
+    sources:
+      - {
+          title: "DPV — Algorithms, Ch. 1 (§1.2–1.4 Euclid & RSA) & §2.6 (FFT)",
+          url: "https://people.eecs.berkeley.edu/~vazirani/algorithms/chap1.pdf",
+        }
+      - {
+          title: "CLRS 4th ed. — Ch. 30 (Polynomials & FFT) & Ch. 31 (Number-Theoretic Algorithms)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - id: start-runtime
+        type: runtime.start
+        at: { mark: s1-open }
+        timeoutMs: 45000
+        retry: { maxAttempts: 2, delayMs: 500 }
+      - { id: show-s1, type: slide.show, at: { mark: s1-open }, slideId: s1-euclid-rsa-roots }
+      - { id: pt-gcd, type: slide.point, at: { mark: s1-gcd }, target: { x: 0.25, y: 0.28 } }
+      - { id: pt-rsa, type: slide.point, at: { mark: s1-rsa }, target: { x: 0.25, y: 0.54 } }
+      - { id: pt-roots, type: slide.point, at: { mark: s1-roots }, target: { x: 0.67, y: 0.44 } }
+      - { id: pt-pipe, type: slide.point, at: { mark: s1-pipe }, target: { x: 0.72, y: 0.74 } }
+
+  - id: cooley-tukey-proof-and-lab
+    chapter: "Whiteboard သက်သေပြချက် — Cooley-Tukey Even/Odd Split နဲ့ Butterfly Recurrence"
+    narration: >-
+      [[mark:wb-open]] Complex Roots of Unity တွေက ဘာကြောင့် Divide-and-Conquer FFT ကို O of n log n
+      ဖြစ်စေသလဲ — Whiteboard ပေါ်မှာ Cooley-Tukey Butterfly သက်သေပြချက်ကို ရေးကြမယ်။
+      [[mark:wb-b1]] ပထမအဆင့် — Polynomial A of x ကို စုံဂဏန်းကိန်း E of x squared နဲ့ မဂဏန်းကိန်း
+      x times O of x squared ဆိုပြီး ၂ ပိုင်း ခွဲလိုက်မယ်။ Roots of Unity n ခုကို နှစ်ထပ်တင်လိုက်ရင်
+      Halving Lemma အရ ထက်ဝက်တိတိ n over 2 မှတ်တည်း ဖြစ်သွားပါတယ်။
+      [[mark:wb-b2]] ဒုတိယအဆင့် — စက်ဝိုင်းတစ်ဖက်ခြမ်းက ဆန့်ကျင်ဘက်အမှတ် ω to the k plus n over 2 ဟာ
+      minus ω to the k နဲ့ ညီလို့ မြှောက်လဒ် t equals ω to the k times O of k တစ်ခုတည်းကို
+      ၂ ခါ ပြန်သုံးနိုင်ပါတယ်။
+      [[mark:wb-bot]] အဲဒါကြောင့် y of k ဟာ E plus t ဖြစ်ပြီး y of k plus n over 2 ဟာ E minus t ဖြစ်တဲ့
+      Butterfly Combine က O of n တည်း ကြာပြီး Master Theorem အရ T of n equals 2 T of n over 2 plus O of n
+      ညီမျှခြင်း O of n log n ရရှိပါတယ်။ Inverse FFT မှာတော့ ω inverse သုံးပြီး n နဲ့ ပြန်စားရုံပါပဲ။
+      [[mark:open-lab]] အခု Interactive Unit-Circle Roots of Unity၊ RSA Round-Trip နဲ့ Butterfly FFT Lab ကို ဖွင့်ပြီး
+      ω ၈ ခု နှစ်ထပ်တင်ရင် ၄ ခု ဖြစ်သွားပုံကို ကြည့်ကာ Cooley-Tukey FFT ကုဒ်ကို ကိုယ်တိုင် ရေးသား စမ်းသပ်ကြမယ်။
+    sources:
+      - {
+          title: "DPV — Algorithms, §2.6 (The Fast Fourier Transform)",
+          url: "https://people.eecs.berkeley.edu/~vazirani/algorithms/chap2.pdf",
+        }
+      - {
+          title: "CLRS 4th ed. — §30.2 (The DFT and FFT)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: close-s1, type: slide.close, at: { mark: wb-open } }
+      - {
+          id: wb-title,
+          type: whiteboard.apply,
+          at: { mark: wb-open },
+          open: true,
+          upsertIds: [ft-title],
+          drawMs: 700,
+        }
+      - {
+          id: wb-b1,
+          type: whiteboard.apply,
+          at: { mark: wb-b1 },
+          upsertIds: [ft-b1, ft-b1t, ft-b1f],
+          drawMs: 1100,
+        }
+      - {
+          id: wb-b2,
+          type: whiteboard.apply,
+          at: { mark: wb-b2 },
+          upsertIds: [ft-arr, ft-b2, ft-b2t, ft-b2f],
+          drawMs: 1300,
+        }
+      - {
+          id: wb-bot,
+          type: whiteboard.apply,
+          at: { mark: wb-bot },
+          upsertIds: [ft-bot, ft-bot1, ft-bot2, ft-bot3],
+          drawMs: 1300,
+        }
+      - { id: wb-close, type: whiteboard.apply, at: { mark: open-lab }, open: false }
+      - id: wait-ready
+        type: runtime.waitForReady
+        at: { mark: open-lab }
+        timeoutMs: 30000
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: open-preview
+        type: preview.open
+        at: { afterAction: wait-ready }
+        timeoutMs: 10000
+        mode: docked
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: expect-lab-title
+        type: expect.preview
+        at: { afterAction: open-preview }
+        timeoutMs: 5000
+        target: { by: testId, value: lab-title }
+        textContains: "Roots of Unity"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: collapse-dock
+        type: runtime.collapseDock
+        at: { afterAction: expect-lab-title }
+
+  - id: live-roots-rsa-and-fft-code
+    chapter: "လက်တွေ့ Lab — Unit Circle Halving၊ RSA 42→2557→42 နဲ့ Cooley-Tukey FFT ကုဒ်"
+    narration: >-
+      [[mark:l1-open]] ညာဘက် Live Lab အပေါ်ပိုင်း Unit Circle မှာ 8th Roots of Unity ω 0 ကနေ ω 7 အထိ ၈ မှတ်ကို
+      မြင်နေရပါပြီ။
+      [[mark:l1-pair]] Pairs ခလုတ်ကို နှိပ်လိုက်မယ် — စက်ဝိုင်းဗဟိုကို ဖြတ်သွားတဲ့ မျဉ်းပြတ် ၄ ကြောင်းက
+      ဆန့်ကျင်ဘက် အပေါင်းအနုတ် အတွဲတွေကို ပြသပြီး Butterfly Reuse အတွက် O of n တည်း ကြာစေပါတယ်။
+      [[mark:l1-sq]] အခု Square ခလုတ်ကို နှိပ်လိုက်မယ် — ၈ မှတ်လုံးကို နှစ်ထပ်တင်လိုက်တာနဲ့ Halving Lemma အရ
+      plus 1, plus i, minus 1, minus i ဆိုတဲ့ ၄ မှတ်တည်းဆီ ချုံ့ဝင်သွားတာကို မျက်မြင် တွေ့ရပါမယ်။
+      [[mark:l1-f1]] အောက်ဘက်က RSA plus FFT panel မှာ Run RSA plus FFT နှိပ်ကြည့်မယ်။
+      RSA က m equals 42 ကနေ c equals 2557 ဖြစ်ပြီး ၄၂ ပြန်ထွက်လာပေမယ့် fft ဟာ Stub ဖြစ်နေသေးလို့
+      Convolution အဖြေ မှားနေပါတယ်။
+      [[mark:l1-sel]] အခု ဘယ်ဘက် algorithm.js ထဲက fft ဖန်ရှင်ကို ကြည့်ပါ။
+      [[mark:l1-type]] Even နဲ့ Odd ခွဲ၊ Recursive FFT ခေါ်ပြီး Complex Twiddle Factor cos နဲ့ sin ဖြင့်
+      Butterfly Combine လုပ်ပေးတဲ့ Cooley-Tukey FFT အပြည့်အစုံကို အခုပဲ ရေးထည့်လိုက်မယ်။
+      [[mark:l1-f2]] ကဲ၊ Run RSA plus FFT ပြန်နှိပ်ကြည့်မယ်။ [[mark:l1-res]] ကြည့်လိုက်ပါ။
+      1 plus 2x plus 3x squared plus 4x cubed နဲ့ 2 plus x plus x cubed မြှောက်လဒ်ဟာ တိကျတဲ့
+      2, 5, 8, 12, 6, 3, 4 — c3 equals 12 — ဖြစ်သွားကြောင်း မျက်မြင် အတည်ပြုလိုက်ပါပြီ။
+    sources:
+      - {
+          title: "CLRS 4th ed. — §30.2 (RECURSIVE-FFT) & §31.7 (The RSA Public-Key Cryptosystem)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: open-algo, type: workspace.openFile, at: { mark: l1-open }, path: algorithm.js }
+      - {
+          id: pt-circle,
+          type: preview.point,
+          at: { mark: l1-open },
+          target: { by: testId, value: circle-panel },
+        }
+      - id: click-pair
+        type: preview.click
+        at: { mark: l1-pair }
+        timeoutMs: 5000
+        target: { by: testId, value: roots-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-pair
+        type: expect.preview
+        at: { afterAction: click-pair }
+        timeoutMs: 5000
+        target: { by: testId, value: circle-meta }
+        textContains: "±PAIRS"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-sq
+        type: preview.click
+        at: { mark: l1-sq }
+        timeoutMs: 5000
+        target: { by: testId, value: square-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-sq
+        type: expect.preview
+        at: { afterAction: click-sq }
+        timeoutMs: 5000
+        target: { by: testId, value: circle-meta }
+        textContains: "4 ROOTS"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-f1
+        type: preview.click
+        at: { mark: l1-f1 }
+        timeoutMs: 5000
+        target: { by: testId, value: run-fft-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-rsa
+        type: expect.preview
+        at: { afterAction: click-f1 }
+        timeoutMs: 5000
+        target: { by: testId, value: rsa-val }
+        textContains: "42→2557→42"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: expect-stub
+        type: expect.preview
+        at: { afterAction: expect-rsa }
+        timeoutMs: 5000
+        target: { by: testId, value: fft-val }
+        textContains: "4 (STUB)"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: sel-fft
+        type: editor.select
+        at: { mark: l1-sel }
+        target:
+          file: algorithm.js
+          text: "export function fft(a, invert = false) {"
+          occurrence: 1
+      - id: type-fft
+        type: editor.type
+        at: { mark: l1-type }
+        cadence: block
+        target:
+          file: algorithm.js
+          after: "export function fft(a, invert = false) {\n"
+          occurrence: 1
+        text: |
+          const n = a.length;
+          if (n === 1) return [[a[0][0], a[0][1]]];
+          const even = fft(a.filter((_, i) => i % 2 === 0), invert);
+          const odd = fft(a.filter((_, i) => i % 2 === 1), invert);
+          const ang = ((2 * Math.PI) / n) * (invert ? -1 : 1);
+          const out = new Array(n);
+          for (let k = 0; k < n / 2; k += 1) {
+            const wr = Math.cos(ang * k);
+            const wi = Math.sin(ang * k);
+            const tr = wr * odd[k][0] - wi * odd[k][1];
+            const ti = wr * odd[k][1] + wi * odd[k][0];
+            out[k] = [even[k][0] + tr, even[k][1] + ti];
+            out[k + n / 2] = [even[k][0] - tr, even[k][1] - ti];
+            if (invert) {
+              out[k][0] /= 2;
+              out[k][1] /= 2;
+              out[k + n / 2][0] /= 2;
+              out[k + n / 2][1] /= 2;
+            }
+          }
+          return out;
+      - id: expect-reload
+        type: expect.preview
+        at: { afterAction: type-fft }
+        timeoutMs: 8000
+        target: { by: testId, value: lab-title }
+        textContains: "Roots of Unity"
+        retry: { maxAttempts: 3, delayMs: 500 }
+      - id: click-f2
+        type: preview.click
+        at: { mark: l1-f2 }
+        timeoutMs: 5000
+        target: { by: testId, value: run-fft-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-12
+        type: expect.preview
+        at: { afterAction: click-f2 }
+        timeoutMs: 5000
+        target: { by: testId, value: fft-val }
+        textContains: "12 (EXACT)"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - {
+          id: pt-fft,
+          type: preview.point,
+          at: { mark: l1-res },
+          target: { by: testId, value: fft-panel },
+        }
+
+  - id: senior-crypto-ntt-dsp
+    chapter: "Senior Engineering — Constant-Time Crypto၊ Exact Integer NTT နဲ့ Hardware FFT"
+    narration: >-
+      [[mark:s2-open]] စာအုပ်ထဲက RSA နဲ့ Recursive FFT ကို တကယ့် Production System တွေမှာ ဘယ်လို
+      လုံခြုံမြန်ဆန်အောင် အဆင့်မြှင့်သုံးကြသလဲ ကြည့်ကြမယ်။
+      [[mark:s2-cry]] ပထမ — Textbook RSA ကို Raw အတိုင်း သုံးရင် OAEP Random Padding မပါလို့ တိုက်ခိုက်ခံရနိုင်သလို
+      Bit branch ကြောင့် Timing Side-Channel ကနေ Private key ပေါက်ကြားနိုင်ပါတယ်။ ဒါကြောင့် Constant-Time
+      Montgomery Ladder နဲ့ Ed25519 Elliptic Curve တွေကို သုံးကြပါတယ်။
+      [[mark:s2-ntt]] ဒုတိယ — Complex floating-point rounding error ကို လုံးဝ ဖယ်ရှားဖို့ Prime Field Z sub p ထဲက
+      Primitive root သုံးတဲ့ Number Theoretic Transform NTT ဟာ Exact Integer FFT ဖြစ်ပြီး Post-Quantum
+      NIST ML-KEM Kyber Lattice Encryption ရဲ့ အသက် ဖြစ်ပါတယ်။
+      [[mark:s2-dsp]] တတိယ — Audio MP3၊ MRI ဆေးပညာပုံရိပ်နဲ့ 5G Wi-Fi OFDM တွေမှာတော့ Recursion အစား
+      Bit-Reversal Permutation သုံးတဲ့ In-Place Iterative FFT ဖြင့် L1 Cache အပြည့် မြန်နှုန်းမြှင့် သုံးကြပါတယ်။
+    sources:
+      - {
+          title: "CLRS 4th ed. — §30.3 (Efficient Iterative FFT) & Knuth TAOCP Vol. 2",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+      - {
+          title: "NIST FIPS 203 — Module-Lattice-Based Key-Encapsulation Mechanism (ML-KEM / NTT)",
+          url: "https://csrc.nist.gov/pubs/fips/203/final",
+        }
+    actions:
+      - { id: show-s2, type: slide.show, at: { mark: s2-open }, slideId: s2-ntt-crypto-dsp }
+      - { id: pt-s2-1, type: slide.point, at: { mark: s2-cry }, target: { x: 0.19, y: 0.44 } }
+      - { id: pt-s2-2, type: slide.point, at: { mark: s2-ntt }, target: { x: 0.50, y: 0.44 } }
+      - { id: pt-s2-3, type: slide.point, at: { mark: s2-dsp }, target: { x: 0.81, y: 0.44 } }
+
+  - id: recap-and-module7-bridge
+    chapter: "အနှစ်ချုပ်၊ Module 7 စုစည်းချက်နဲ့ ကိုယ်တိုင် စမ်းသပ်ရမယ့် လေ့ကျင့်ခန်း"
+    narration: >-
+      [[mark:s3-open]] သင်ခန်းစာ ၂၆ ရဲ့ အနှစ်ချုပ် ၄ ချက်ကို ပြန်စုစည်းကြည့်မယ်။
+      [[mark:s3-12]] ပထမ — Euclid's GCD နဲ့ Extended Euclid တို့က O of log b နဲ့ Modular Inverse d equals 2753 ကို
+      ရှာပေးခဲ့ပါတယ်။ ဒုတိယ — Repeated Squaring နဲ့ Euler's Theorem ဖြင့် RSA 42 to 2557 to 42 ကို သက်သေပြခဲ့ပါတယ်။
+      [[mark:s3-34]] တတိယ — Complex Roots of Unity ရဲ့ Halving နဲ့ Negation Symmetry ကြောင့် Cooley-Tukey FFT ဟာ
+      O of n log n နဲ့ Exact Polynomial Convolution ကို တွက်ပေးခဲ့ပါတယ်။ စတုတ္ထ — Production မှာ Constant-Time Crypto၊
+      Exact Integer NTT နဲ့ Bit-Reversal Iterative FFT တွေကို သုံးကြပါတယ်။
+      [[mark:s3-try]] အခု Pause လုပ်ပြီး algorithm.js ထဲက POLY_A နဲ့ POLY_B ကို ကိုယ်ကြိုက်တဲ့ ကိန်းတွေ ပြောင်းကာ
+      Run RSA plus FFT နှိပ်ပြီး O of n log n Convolution ရလဒ်ကို ကိုယ်တိုင် စမ်းကြည့်ပါ။
+      [[mark:s3-next]] ဒီနေ့နဲ့အတူ Module 7 — Network Flows၊ String Matching နဲ့ Number Theory / FFT ပြီးဆုံးသွားပါပြီ။
+      နောက်ဆုံး Module 8 မှာတော့ P versus NP၊ NP-Completeness Reductions၊ LP Duality နဲ့ Approximation Algorithms
+      တို့ကို ဆက်လက် လေ့လာကြမယ် ခင်ဗျာ။
+    sources:
+      - {
+          title: "DPV Ch. 1 & §2.6 · CLRS 4e Ch. 30–31 · Knuth TAOCP Vol. 2",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: show-s3, type: slide.show, at: { mark: s3-open }, slideId: s3-recap }
+      - { id: pt-s3-12, type: slide.point, at: { mark: s3-12 }, target: { x: 0.28, y: 0.40 } }
+      - { id: pt-s3-34, type: slide.point, at: { mark: s3-34 }, target: { x: 0.28, y: 0.68 } }
+      - { id: close-s3, type: slide.close, at: { mark: s3-try } }
+      - id: sel-try
+        type: editor.select
+        at: { mark: s3-try }
+        target:
+          file: algorithm.js
+          text: "export const POLY_A = [1, 2, 3, 4]; // 1 + 2x + 3x^2 + 4x^3"
+          occurrence: 1
+      - id: expect-file-fft
+        type: expect.file
+        at: { afterAction: sel-try }
+        path: algorithm.js
+        contains: "const odd = fft(a.filter((_, i) => i % 2 === 1), invert);"
+
+checks:
+  - { type: timing.p95Ms, max: 300 }

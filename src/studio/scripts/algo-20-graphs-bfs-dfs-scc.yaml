@@ -1,0 +1,1175 @@
+# Algorithm Analysis & Design (Burmese) — Lesson 20:
+# Graph Theory Foundations — Handshaking Lemma, BFS Layers, DFS Timestamps, Topological Sort & SCC Metagraph
+#
+# Primary Book Sources:
+#   - Cormen, Leiserson, Rivest & Stein (CLRS 4e), Ch. 20 (Elementary Graph Algorithms — BFS, DFS Parenthesis Theorem, TopoSort, SCC)
+#   - Sanjoy Dasgupta, Christos Papadimitriou & Umesh Vazirani (DPV), Algorithms (2008), Ch. 3 (Decompositions of Graphs — Pre/Post & SCC DAG)
+#   - Jon Kleinberg & Éva Tardos, Algorithm Design (2005), Ch. 3 (Graphs — BFS Layers, Bipartiteness & DAG Ordering)
+#   - Robert Endre Tarjan (1972), SIAM J. Comput. 1(2) (Depth-First Search and Linear Graph Algorithms)
+#
+# Validate with:
+#   bun scripts/studio-director.ts src/studio/scripts/algo-20-graphs-bfs-dfs-scc.yaml
+#   bun scripts/studio-compile-check.ts src/studio/scripts/algo-20-graphs-bfs-dfs-scc.yaml
+#   bun scripts/studio-verify-lesson.ts src/studio/scripts/algo-20-graphs-bfs-dfs-scc.yaml
+schemaVersion: 1
+
+lesson:
+  slug: algo-20-graphs-bfs-dfs-scc
+  title: "Algorithm Design 20: Graph Theory အခြေခံ — BFS Layers၊ DFS Timestamps၊ TopoSort နဲ့ SCC Metagraph"
+  locale: my-MM
+  workspace:
+    lessonType: javascript
+    name: Algorithm Design 20 — Graphs, BFS, DFS & SCC
+    entryFilePath: algorithm.js
+    files:
+      package.json: |
+        {
+          "name": "algo-20-graphs-bfs-dfs-scc",
+          "private": true,
+          "version": "1.0.0",
+          "type": "module",
+          "scripts": {
+            "dev": "vite --host 0.0.0.0 --port 5173 --strictPort"
+          },
+          "devDependencies": {
+            "vite": "5.4.21"
+          }
+        }
+      index.html: |
+        <!doctype html>
+        <html lang="my">
+          <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>Lesson 20: BFS Wavefronts, DFS & SCC Metagraph Lab</title>
+            <link rel="stylesheet" href="/style.css" />
+          </head>
+          <body>
+            <main class="canvas-shell">
+              <header class="masthead">
+                <span class="kicker">CLRS Ch. 20 · DPV Ch. 3 · Kleinberg &amp; Tardos Ch. 3 · Tarjan (1972)</span>
+                <h1 data-testid="lab-title">BFS Layers, DFS &amp; SCC Metagraph Lab</h1>
+              </header>
+
+              <section class="plate" data-testid="graph-panel">
+                <div class="plate-bar">
+                  <span class="plate-title">1. 7-Node Directed Graph — BFS vs SCC Collapse</span>
+                  <span class="pill-tag" data-testid="graph-meta">RAW GRAPH · 7 NODES</span>
+                </div>
+                <svg class="graph-svg" viewBox="0 0 380 185" data-testid="graph-svg"></svg>
+                <div class="toolbar">
+                  <span class="readout" data-testid="graph-status">Inspect BFS hop layers or condense into SCC DAG</span>
+                  <div class="actions">
+                    <button type="button" class="act quiet" data-testid="bfs-btn">BFS Layers</button>
+                    <button type="button" class="act primary" data-testid="scc-btn">Show 3 SCCs</button>
+                  </div>
+                </div>
+              </section>
+
+              <section class="plate" data-testid="kos-panel">
+                <div class="plate-bar">
+                  <span class="plate-title">2. Kosaraju O(V + E) SCC Condensation</span>
+                  <button type="button" class="act primary" data-testid="run-scc-btn">Find SCCs</button>
+                </div>
+                <svg class="kos-svg" viewBox="0 0 380 96" data-testid="kos-svg"></svg>
+                <div class="duel-stats">
+                  <span>Nodes: <strong class="gold" data-testid="scc-nodes">7</strong></span>
+                  <span>Found SCCs: <strong class="sage" data-testid="scc-count">—</strong></span>
+                </div>
+                <p class="caption" data-testid="scc-note">Implement Kosaraju reverse-graph DFS in algorithm.js to condense 7 nodes → 3 SCCs.</p>
+              </section>
+            </main>
+            <script type="module" src="/main.js"></script>
+          </body>
+        </html>
+      style.css: |
+        * { box-sizing: border-box; }
+        body {
+          margin: 0;
+          background: radial-gradient(circle at 18% 0%, #172033 0%, #0b0f17 68%);
+          color: #f2ede4;
+          font-family: "Noto Sans Myanmar", system-ui, -apple-system, sans-serif;
+          line-height: 1.4;
+        }
+        .canvas-shell {
+          max-width: 500px;
+          margin: 0 auto;
+          padding: 12px 14px 16px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+        .kicker {
+          display: block;
+          font-size: 10px;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          color: #e4b363;
+          font-weight: 700;
+        }
+        h1 { margin: 2px 0 0; font-size: 16.5px; color: #f6f1e7; }
+        .plate {
+          background: rgba(18, 24, 37, 0.88);
+          border: 1px solid rgba(242, 237, 228, 0.11);
+          border-radius: 14px;
+          padding: 10px 12px;
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+        }
+        .plate-bar {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 8px;
+        }
+        .plate-title {
+          font-size: 11.5px;
+          font-weight: 700;
+          color: #cbd5e1;
+          letter-spacing: 0.02em;
+        }
+        .pill-tag {
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 10px;
+          font-weight: 700;
+          color: #e4b363;
+          background: rgba(228, 179, 99, 0.12);
+          border: 1px solid rgba(228, 179, 99, 0.32);
+          padding: 2px 8px;
+          border-radius: 999px;
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+        .graph-svg, .kos-svg {
+          width: 100%;
+          display: block;
+          background: #0d1320;
+          border: 1px solid rgba(242, 237, 228, 0.08);
+          border-radius: 10px;
+        }
+        .toolbar {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 6px;
+        }
+        .readout {
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 10px;
+          color: #94a3b8;
+        }
+        .actions { display: flex; gap: 6px; flex-shrink: 0; }
+        .act {
+          border-radius: 8px;
+          font-size: 10.5px;
+          font-weight: 700;
+          padding: 5px 9px;
+          cursor: pointer;
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+        .act.primary {
+          background: #e4b363;
+          color: #0b0f17;
+          border: 1px solid #f0c980;
+        }
+        .act.quiet {
+          background: transparent;
+          color: #cbd5e1;
+          border: 1px solid rgba(242, 237, 228, 0.22);
+        }
+        .duel-stats {
+          display: flex;
+          justify-content: space-between;
+          gap: 8px;
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 10.5px;
+          color: #94a3b8;
+          white-space: nowrap;
+        }
+        .gold { color: #e4b363; }
+        .sage { color: #5fd3a7; }
+        .caption { margin: 0; font-size: 11px; color: #94a3b8; }
+      algorithm.js: |
+        // Lesson 20: Directed Graphs, BFS Layers & Kosaraju SCC (CLRS Ch. 20 · DPV Ch. 3)
+        // Nodes: 0(A), 1(B), 2(C), 3(D), 4(E), 5(F), 6(G)
+        // 3 cyclic SCCs: {A,B,C} -> {D,E} -> {F,G} (plus shortcut B -> F)
+        export const LABELS = ["A", "B", "C", "D", "E", "F", "G"];
+        export const ADJ_LIST = [
+          [1],       // A -> B
+          [2, 5],    // B -> C, F
+          [0, 3],    // C -> A, D
+          [4],       // D -> E
+          [3, 5],    // E -> D, F
+          [6],       // F -> G
+          [5],       // G -> F
+        ];
+
+        // BFS shortest-hop distances from source s = 0 in O(V + E)
+        export function bfsLayers(adj = ADJ_LIST, start = 0) {
+          const dist = new Array(adj.length).fill(-1);
+          dist[start] = 0;
+          const queue = [start];
+          while (queue.length > 0) {
+            const u = queue.shift();
+            for (const v of adj[u]) {
+              if (dist[v] === -1) {
+                dist[v] = dist[u] + 1;
+                queue.push(v);
+              }
+            }
+          }
+          return dist;
+        }
+
+        // Kosaraju O(V + E) Strongly Connected Components (upgrade live!)
+        export function findKosarajuSCCs(adj = ADJ_LIST) {
+          return adj.map((_, i) => [i]);
+        }
+      main.js: |
+        import { LABELS, ADJ_LIST, bfsLayers, findKosarajuSCCs } from "./algorithm.js";
+
+        const graphSvg = document.querySelector('[data-testid="graph-svg"]');
+        const graphMeta = document.querySelector('[data-testid="graph-meta"]');
+        const graphStatus = document.querySelector('[data-testid="graph-status"]');
+        const bfsBtn = document.querySelector('[data-testid="bfs-btn"]');
+        const sccBtn = document.querySelector('[data-testid="scc-btn"]');
+
+        const kosSvg = document.querySelector('[data-testid="kos-svg"]');
+        const sccCount = document.querySelector('[data-testid="scc-count"]');
+        const sccNote = document.querySelector('[data-testid="scc-note"]');
+        const runSccBtn = document.querySelector('[data-testid="run-scc-btn"]');
+
+        let mode = "raw"; // "raw" | "bfs" | "scc"
+
+        const POS = [
+          { x: 54, y: 62 },  // 0 A
+          { x: 118, y: 116 }, // 1 B
+          { x: 118, y: 48 }, // 2 C
+          { x: 204, y: 48 }, // 3 D
+          { x: 204, y: 116 }, // 4 E
+          { x: 306, y: 116 }, // 5 F
+          { x: 306, y: 48 }, // 6 G
+        ];
+        const LAYER_COLS = ["#e4b363", "#5fd3a7", "#6eb5ff", "#b89cf7", "#e87a6a"];
+
+        function renderGraph() {
+          const dist = bfsLayers(ADJ_LIST, 0);
+
+          let svg = '<defs><pattern id="gg20" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(242,237,228,0.04)" stroke-width="0.7"/></pattern>';
+          svg += '<marker id="ar-g20" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/></marker>';
+          svg += '<marker id="ar-gold20" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#e4b363"/></marker></defs>';
+          svg += '<rect width="380" height="185" fill="url(#gg20)"/>';
+
+          const hdr =
+            mode === "bfs"
+              ? "BFS WAVEFRONT LAYERS FROM A · SHORTEST HOP DISTANCES"
+              : mode === "scc"
+                ? "SCC CONDENSATION · 3 STRONGLY CONNECTED CYCLES → DAG!"
+                : "DIRECTED GRAPH G(V=7, E=10) · ADJACENCY LIST O(V + E)";
+          svg += `<text x="14" y="15" fill="${mode === "scc" ? "#5fd3a7" : "#e4b363"}" font-family="ui-monospace,monospace" font-size="9" font-weight="700">${hdr}</text>`;
+
+          // SCC component halos in scc mode
+          if (mode === "scc") {
+            svg += '<ellipse cx="94" cy="82" rx="56" ry="52" fill="rgba(110,181,255,0.08)" stroke="#6eb5ff" stroke-width="1.4" stroke-dasharray="5 3"/>';
+            svg += '<text x="94" y="172" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="8.5" font-weight="700">SCC 1 {A,B,C}</text>';
+            svg += '<ellipse cx="204" cy="82" rx="34" ry="52" fill="rgba(228,179,99,0.08)" stroke="#e4b363" stroke-width="1.4" stroke-dasharray="5 3"/>';
+            svg += '<text x="204" y="172" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="8.5" font-weight="700">SCC 2 {D,E}</text>';
+            svg += '<ellipse cx="306" cy="82" rx="34" ry="52" fill="rgba(95,211,167,0.08)" stroke="#5fd3a7" stroke-width="1.4" stroke-dasharray="5 3"/>';
+            svg += '<text x="306" y="172" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="8.5" font-weight="700">SCC 3 {F,G}</text>';
+          }
+
+          // Directed edges (curve reciprocal pairs 3<->4, 5<->6 and bypass shortcut 1->5 below node 4)
+          ADJ_LIST.forEach((nbrs, u) => {
+            nbrs.forEach((v) => {
+              const a = POS[u];
+              const b = POS[v];
+              const isBridge = (u === 2 && v === 3) || (u === 4 && v === 5) || (u === 1 && v === 5);
+              const isPair = (u === 3 && v === 4) || (u === 4 && v === 3) || (u === 5 && v === 6) || (u === 6 && v === 5);
+              const stroke = mode === "scc" && isBridge ? "#e4b363" : "rgba(148,163,184,0.68)";
+              const marker = mode === "scc" && isBridge ? "url(#ar-gold20)" : "url(#ar-g20)";
+              if (u === 1 && v === 5) {
+                svg += `<path d="M ${a.x + 10} ${a.y + 10} Q 212 164 ${b.x - 11} ${b.y + 11}" fill="none" stroke="${stroke}" stroke-width="${mode === "scc" ? 2 : 1.5}" marker-end="${marker}"/>`;
+              } else if (isPair) {
+                const goingDown = a.y < b.y;
+                const offset = goingDown ? 15 : -15;
+                const mx = (a.x + b.x) / 2 + offset;
+                const my = (a.y + b.y) / 2;
+                const sy = goingDown ? a.y + 13 : a.y - 13;
+                const ey = goingDown ? b.y - 15 : b.y + 15;
+                svg += `<path d="M ${a.x} ${sy} Q ${mx} ${my} ${b.x} ${ey}" fill="none" stroke="${stroke}" stroke-width="1.5" marker-end="${marker}"/>`;
+              } else {
+                const dx = b.x - a.x;
+                const dy = b.y - a.y;
+                const len = Math.hypot(dx, dy) || 1;
+                const x1 = a.x + (dx / len) * 14;
+                const y1 = a.y + (dy / len) * 14;
+                const x2 = b.x - (dx / len) * 16;
+                const y2 = b.y - (dy / len) * 16;
+                svg += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${stroke}" stroke-width="${mode === "scc" && isBridge ? 2 : 1.5}" marker-end="${marker}"/>`;
+              }
+            });
+          });
+
+          // Nodes
+          POS.forEach((p, u) => {
+            const d = dist[u];
+            const sccCol = u <= 2 ? "#6eb5ff" : u <= 4 ? "#e4b363" : "#5fd3a7";
+            const stroke = mode === "bfs" ? LAYER_COLS[d] : mode === "scc" ? sccCol : "#6eb5ff";
+            const fill = mode === "bfs" && d === 0 ? "#231d12" : "#151d2e";
+            svg += `<circle cx="${p.x}" cy="${p.y}" r="13" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`;
+            svg += `<text x="${p.x}" y="${p.y + 4}" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="11" font-weight="700">${LABELS[u]}</text>`;
+            if (mode === "bfs") {
+              const ly = u === 0 || u === 2 || u === 3 || u === 6 ? p.y - 18 : p.y + 24;
+              svg += `<text x="${p.x}" y="${ly}" text-anchor="middle" fill="${LAYER_COLS[d]}" font-family="ui-monospace,monospace" font-size="8.5" font-weight="700">L${d}</text>`;
+            }
+          });
+
+          graphSvg.innerHTML = svg;
+          if (mode === "raw") {
+            graphMeta.textContent = "RAW · 7 NODES";
+            graphStatus.textContent = "Inspect BFS hop layers or condense into SCC DAG";
+          } else if (mode === "bfs") {
+            graphMeta.textContent = "BFS · MAX HOP 4";
+            graphStatus.textContent = "BFS distances from A: L0..L4 (E at 4 hops)";
+          } else {
+            graphMeta.textContent = "SCC DAG · 3 COMPS";
+            graphStatus.textContent = "3 cyclic SCCs condense into a cycle-free Metagraph DAG!";
+          }
+        }
+
+        function renderKosaraju() {
+          const comps = findKosarajuSCCs(ADJ_LIST);
+          const condensed = comps.length === 3;
+          let svg = '<defs><pattern id="kg20" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(242,237,228,0.04)" stroke-width="0.7"/></pattern>';
+          svg += '<marker id="ar-k20" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#e4b363"/></marker></defs>';
+          svg += '<rect width="380" height="96" fill="url(#kg20)"/>';
+
+          if (condensed) {
+            svg += '<text x="14" y="16" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="9" font-weight="700">KOSARAJU METAGRAPH DAG · 3 STRONGLY CONNECTED COMPONENTS</text>';
+            const cols = ["#6eb5ff", "#e4b363", "#5fd3a7"];
+            const xs = [26, 146, 266];
+            comps.forEach((c, idx) => {
+              const names = [...c].sort((a, b) => a - b).map((i) => LABELS[i]).join(",");
+              svg += `<rect x="${xs[idx]}" y="32" width="88" height="36" rx="8" fill="rgba(21,29,46,0.9)" stroke="${cols[idx]}" stroke-width="2"/>`;
+              svg += `<text x="${xs[idx] + 44}" y="54" text-anchor="middle" fill="${cols[idx]}" font-family="ui-monospace,monospace" font-size="11" font-weight="700">{${names}}</text>`;
+              if (idx < 2) {
+                svg += `<line x1="${xs[idx] + 88}" y1="50" x2="${xs[idx + 1] - 3}" y2="50" stroke="#e4b363" stroke-width="2" marker-end="url(#ar-k20)"/>`;
+              }
+            });
+            svg += '<text x="190" y="86" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="8.5">Reverse-postorder DFS on G^T runs in exact O(V + E) linear time!</text>';
+          } else {
+            svg += '<text x="14" y="16" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="9" font-weight="700">STUBBED: 7 UNMERGED SINGLETONS (IMPLEMENT KOSARAJU IN algorithm.js)</text>';
+            for (let i = 0; i < 7; i += 1) {
+              const x = 20 + i * 50;
+              svg += `<rect x="${x}" y="34" width="38" height="30" rx="6" fill="#151d2e" stroke="#e87a6a" stroke-width="1.4"/>`;
+              svg += `<text x="${x + 19}" y="53" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="10.5">${LABELS[i]}</text>`;
+            }
+          }
+
+          kosSvg.innerHTML = svg;
+          sccCount.textContent = `${comps.length} SCCs`;
+          sccNote.textContent = condensed
+            ? "Kosaraju's 2-pass DFS condensed 7 vertices into 3 SCCs in O(V + E)!"
+            : `Currently ${comps.length} singleton groups. Implement Kosaraju's 2-pass DFS in algorithm.js!`;
+        }
+
+        bfsBtn.addEventListener("click", () => {
+          mode = "bfs";
+          renderGraph();
+        });
+        sccBtn.addEventListener("click", () => {
+          mode = "scc";
+          renderGraph();
+        });
+        runSccBtn.addEventListener("click", () => {
+          renderKosaraju();
+        });
+
+        renderGraph();
+        renderKosaraju();
+      study-notes.md: |
+        # Lesson 20 · Graph Theory Foundations — BFS, DFS Timestamps, TopoSort & SCC
+
+        ## ကိုးကားစာအုပ်များ (Canonical Books)
+        1. **CLRS (4th ed.)**, Ch. 20 (*Elementary Graph Algorithms* — §20.1–20.5)
+        2. **Dasgupta, Papadimitriou & Vazirani (DPV)**, *Algorithms* (2008), Ch. 3 (*Decompositions of Graphs*)
+        3. **Jon Kleinberg & Éva Tardos**, *Algorithm Design* (2005), Ch. 3 (*Graphs*)
+        4. **Robert E. Tarjan** (1972), *SIAM J. Comput.* 1(2) (Single-pass SCC)
+
+        ## ၁။ Handshaking Lemma & O(V + E) Proof
+        - Undirected graph တွင် $\sum_{v \in V} \deg(v) = 2|E|$ (Directed တွင် $\sum \text{outdeg}(v) = |E|$).
+        - ထို့ကြောင့် Adjacency List ဖြင့် BFS/DFS သည် Nested loop ရှိသော်လည်း $O(V \cdot E)$ မဟုတ်ဘဲ **$O(V + E)$ Linear Time** ဖြစ်သည်။
+
+        ## ၂။ DFS Parenthesis Theorem, Edge Types & Topological Sort (DPV §3.3)
+        - DFS `[pre(u), post(u)]` intervals များသည် Disjoint သို့မဟုတ် Nested သာ ဖြစ်သည်။
+        - Directed Graph တွင် Cycle ရှိခြင်း **iff** DFS ၌ **Back Edge** ($u \to v$ where `pre(v) < pre(u) < post(u) < post(v)`) တွေ့သည်။
+        - DAG တွင် Edge $u \to v$ တိုင်းအတွက် `post(u) > post(v)` ဖြစ်၍ **Reverse Post-Order** သည် Valid Topological Sort ဖြစ်သည်။
+
+        ## ₃။ Strongly Connected Components (Kosaraju / Tarjan)
+        - Directed Graph တိုင်း၏ SCC များကို Node တစ်ခုချင်းစီအဖြစ် ချုံ့လိုက်လျှင် **Metagraph DAG** အမြဲ ဖြစ်သည်။
+        - **Kosaraju 2-Pass:** (1) $G$ ပေါ် DFS ပြေး၍ Finish order သိမ်း → (2) $G^T$ (Transpose) ပေါ်တွင် Finish order ပြောင်းပြန်အတိုင်း DFS ပြေးလျှင် SCC တိုင်းကို $O(V + E)$ ဖြင့် ရရှိသည်။
+
+  slides:
+    - id: s1-graph-representations-bfs
+      contentType: html
+      name: "Handshaking Lemma O(V+E) & BFS Shortest-Hop Wavefronts"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg20a" cx="22%" cy="14%" r="85%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="62%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid20a" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg20a)"/>
+          <rect width="1600" height="900" fill="url(#grid20a)"/>
+
+          <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">MODULE 6 · LESSON 20 · GRAPH THEORY FOUNDATIONS</text>
+          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">Handshaking Lemma O(V + E) &amp; BFS Shortest-Hop Layers</text>
+          <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
+
+          <!-- Left: Representations & Handshaking Lemma -->
+          <text x="84" y="232" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">I. ADJACENCY LIST VS MATRIX (CLRS §20.1)</text>
+          <line x1="84" y1="264" x2="718" y2="264" stroke="rgba(242,237,228,0.22)" stroke-width="1.5"/>
+          <text x="94" y="296" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16" font-weight="700">STRUCTURE</text>
+          <text x="340" y="296" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16" font-weight="700">SPACE</text>
+          <text x="515" y="296" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16" font-weight="700">EDGE CHECK</text>
+          <line x1="84" y1="310" x2="718" y2="310" stroke="rgba(242,237,228,0.14)"/>
+
+          <text x="94" y="352" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">Adjacency List</text>
+          <text x="340" y="352" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19">O(V + E)</text>
+          <text x="515" y="352" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="19">O(deg(u))</text>
+          <line x1="84" y1="374" x2="718" y2="374" stroke="rgba(242,237,228,0.08)"/>
+
+          <text x="94" y="416" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="19" font-weight="700">Adjacency Matrix</text>
+          <text x="340" y="416" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="19">O(V²)</text>
+          <text x="515" y="416" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19">O(1)</text>
+          <line x1="84" y1="440" x2="718" y2="440" stroke="rgba(242,237,228,0.22)"/>
+
+          <text x="84" y="498" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19" font-weight="700">HANDSHAKING LEMMA (WHY BFS/DFS IS NOT O(V·E)):</text>
+          <text x="84" y="544" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="24" font-weight="700">Σ_(v ∈ V) deg(v)  =  2 · |E|   (undirected)</text>
+          <text x="84" y="592" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">• Each edge has exactly 2 endpoints → scanning all neighbor lists</text>
+          <text x="102" y="626" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">across the entire graph touches 2|E| entries total, NOT |V|·|E|!</text>
+          <text x="84" y="672" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="20">• Real graphs (Road nets, Web, Social) are SPARSE (|E| ≈ 4|V|):</text>
+          <text x="102" y="706" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="19">For 10⁶ nodes, Matrix = 1 TB RAM vs Adjacency List = 64 MB!</text>
+
+          <line x1="766" y1="210" x2="766" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <!-- Right: BFS Wavefront Concentric Layers -->
+          <text x="820" y="232" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">II. BFS WAVEFRONT LAYERS (FIFO QUEUE · KT §3.2)</text>
+
+          <!-- Concentric Layer Arcs -->
+          <circle cx="940" cy="480" r="240" fill="none" stroke="rgba(184,156,247,0.3)" stroke-width="1.8" stroke-dasharray="6 4"/>
+          <circle cx="940" cy="480" r="160" fill="none" stroke="rgba(110,181,255,0.4)" stroke-width="1.8" stroke-dasharray="6 4"/>
+          <circle cx="940" cy="480" r="85" fill="none" stroke="rgba(95,211,167,0.5)" stroke-width="1.8" stroke-dasharray="6 4"/>
+
+          <line x1="940" y1="480" x2="1018" y2="444" stroke="#5fd3a7" stroke-width="2.4"/>
+          <line x1="940" y1="480" x2="1012" y2="526" stroke="#5fd3a7" stroke-width="2.4"/>
+          <line x1="1018" y1="444" x2="1090" y2="416" stroke="#6eb5ff" stroke-width="2.2"/>
+          <line x1="1012" y1="526" x2="1090" y2="544" stroke="#6eb5ff" stroke-width="2.2"/>
+          <line x1="1090" y1="416" x2="1174" y2="466" stroke="#b89cf7" stroke-width="2.2"/>
+
+          <circle cx="940" cy="480" r="24" fill="#231d12" stroke="#e4b363" stroke-width="3"/>
+          <text x="940" y="487" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19" font-weight="700">s</text>
+          <circle cx="1018" cy="444" r="18" fill="#142925" stroke="#5fd3a7" stroke-width="2.2"/>
+          <circle cx="1012" cy="526" r="18" fill="#142925" stroke="#5fd3a7" stroke-width="2.2"/>
+          <circle cx="1090" cy="416" r="18" fill="#151d2e" stroke="#6eb5ff" stroke-width="2.2"/>
+          <circle cx="1090" cy="544" r="18" fill="#151d2e" stroke="#6eb5ff" stroke-width="2.2"/>
+          <circle cx="1174" cy="466" r="18" fill="#1e1730" stroke="#b89cf7" stroke-width="2.2"/>
+
+          <text x="1260" y="340" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18" font-weight="700">L₀ = { s }  (0 hops)</text>
+          <text x="1260" y="388" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">L₁ = 1-hop neighbors</text>
+          <text x="1260" y="436" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="18" font-weight="700">L₂ = 2-hop frontier</text>
+          <text x="1260" y="484" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">L₃ = 3-hop frontier</text>
+
+          <text x="820" y="656" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">SHORTEST-HOP INDUCTION THEOREM:</text>
+          <text x="820" y="694" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">• Every node in layer L_k has exact unweighted shortest distance k from s!</text>
+          <text x="820" y="732" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">• Also tests Bipartiteness (2-coloring): odd cycle ⇔ edge inside same L_k!</text>
+
+          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: CLRS 4e §20.1–20.2 · Kleinberg &amp; Tardos §3.2–3.4 · DPV §3.1</text>
+        </svg>
+
+    - id: s2-dfs-toposort-scc
+      contentType: html
+      name: "DFS Parenthesis Theorem, Topological Sort & SCC Condensation DAG"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg20b" cx="76%" cy="16%" r="85%">
+              <stop offset="0%" stop-color="#192136"/>
+              <stop offset="65%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid20b" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+            <marker id="ar20b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#e4b363"/>
+            </marker>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg20b)"/>
+          <rect width="1600" height="900" fill="url(#grid20b)"/>
+
+          <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">DFS STRUCTURAL THEOREMS · CLRS §20.3–20.5 · DPV §3.3–3.4</text>
+          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">DFS Pre/Post Intervals, DAG Topological Sort &amp; SCC Metagraph</text>
+          <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
+
+          <!-- Left: DFS Parenthesis & Edge Classification -->
+          <text x="84" y="232" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">I. DFS PARENTHESIS THEOREM &amp; 4 EDGE TYPES</text>
+          <text x="84" y="268" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="20">Every vertex gets discovery [pre(u)] and finish [post(u)] timestamps:</text>
+
+          <!-- Nested Interval Brackets Visual -->
+          <rect x="84" y="302" width="600" height="44" rx="6" fill="rgba(110,181,255,0.12)" stroke="#6eb5ff" stroke-width="2"/>
+          <text x="104" y="330" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="17" font-weight="700">[pre(u) = 1                 u (ancestor)                 post(u) = 10]</text>
+          <rect x="148" y="362" width="380" height="42" rx="6" fill="rgba(95,211,167,0.14)" stroke="#5fd3a7" stroke-width="2"/>
+          <text x="168" y="389" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">[pre(v) = 2    v (descendant)    post(v) = 7]</text>
+
+          <text x="84" y="454" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="19" font-weight="700">• BACK EDGE (v → ancestor u):  [v] nested inside [u]</text>
+          <text x="108" y="488" fill="#f6f1e7" font-family="system-ui,sans-serif" font-size="19.5">Theorem: Directed graph G has a cycle  ⟺  DFS finds a Back Edge!</text>
+
+          <text x="84" y="544" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">• DAG TOPOLOGICAL SORT (REVERSE POST-ORDER):</text>
+          <text x="108" y="582" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19.5">If G has NO back edges, then every edge u → v satisfies:</text>
+          <text x="108" y="620" fill="#e4b363" font-family="ui-monospace,monospace" font-size="22" font-weight="700">post(u)  &gt;  post(v)   ⇒   Sort by decreasing post!</text>
+          <text x="84" y="676" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="19">• Powers build systems (Make/Bazel), npm/Cargo deps, &amp; DP DAG order!</text>
+
+          <line x1="766" y1="210" x2="766" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <!-- Right: Kosaraju SCC Condensation -->
+          <text x="820" y="232" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">II. EVERY DIRECTED GRAPH IS A DAG OF SCCS (DPV §3.4)</text>
+          <text x="820" y="268" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="20">Contract each mutually-reachable Strongly Connected Component into 1 node:</text>
+
+          <!-- Metagraph DAG Diagram -->
+          <rect x="836" y="318" width="176" height="72" rx="12" fill="rgba(110,181,255,0.14)" stroke="#6eb5ff" stroke-width="2.4"/>
+          <text x="924" y="352" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">SCC 1</text>
+          <text x="924" y="378" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16">{A, B, C}</text>
+
+          <line x1="1012" y1="354" x2="1082" y2="354" stroke="#e4b363" stroke-width="2.8" marker-end="url(#ar20b)"/>
+
+          <rect x="1088" y="318" width="166" height="72" rx="12" fill="rgba(228,179,99,0.14)" stroke="#e4b363" stroke-width="2.4"/>
+          <text x="1171" y="352" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19" font-weight="700">SCC 2</text>
+          <text x="1171" y="378" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16">{D, E}</text>
+
+          <line x1="1254" y1="354" x2="1324" y2="354" stroke="#e4b363" stroke-width="2.8" marker-end="url(#ar20b)"/>
+
+          <rect x="1330" y="318" width="166" height="72" rx="12" fill="rgba(95,211,167,0.14)" stroke="#5fd3a7" stroke-width="2.4"/>
+          <text x="1413" y="352" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">SCC 3 (Sink)</text>
+          <text x="1413" y="378" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16">{F, G}</text>
+
+          <line x1="820" y1="436" x2="1500" y2="436" stroke="rgba(242,237,228,0.14)"/>
+          <text x="820" y="484" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19" font-weight="700">KOSARAJU'S 2-PASS LINEAR ALGORITHM O(V + E):</text>
+          <text x="820" y="528" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">• Pass 1: Run DFS on G → highest post(u) MUST sit in a SOURCE SCC!</text>
+          <text x="820" y="568" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">• Transpose G → Gᵀ flips every arrow: SOURCE SCC becomes a SINK SCC!</text>
+          <text x="820" y="608" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="20">• Pass 2: Run DFS on Gᵀ in decreasing post order — each DFS traps</text>
+          <text x="840" y="644" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="20">exactly ONE SCC without leaking into other components! Q.E.D.</text>
+
+          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: CLRS 4e §20.3–20.5 · DPV §3.3–3.4 (Property 3.4) · Tarjan (1972) SIAM J. Comput.</text>
+        </svg>
+
+    - id: s3-graph-engineering
+      contentType: html
+      name: "Senior Graph Engineering — CSR Memory Layout, Tarjan 1-Pass SCC & 2-SAT"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg20c" cx="50%" cy="12%" r="88%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="65%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid20c" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg20c)"/>
+          <rect width="1600" height="900" fill="url(#grid20c)"/>
+
+          <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">SENIOR GRAPH ENGINEERING · CACHE LAYOUT &amp; APPLICATIONS</text>
+          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">CSR Flat Arrays, Tarjan 1-Pass SCC &amp; Linear-Time 2-SAT</text>
+          <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
+
+          <text x="84" y="232" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">01 · COMPRESSED SPARSE ROW (CSR)</text>
+          <text x="84" y="274" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Array of JS/C++ vectors wastes pointers</text>
+          <text x="102" y="308" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">and triggers L1 cache misses on every node!</text>
+          <text x="84" y="356" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17">offsets[0..V] + edges[0..E]</text>
+          <text x="84" y="402" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Neighbors of u live contiguously in</text>
+          <text x="102" y="436" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">edges[offsets[u] .. offsets[u+1]].</text>
+          <text x="84" y="486" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="19">• 4–10× faster BFS/PageRank in Neo4j,</text>
+          <text x="102" y="520" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="19">OSRM road routers &amp; PyTorch Geometric!</text>
+
+          <line x1="542" y1="210" x2="542" y2="740" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <text x="582" y="232" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">02 · TARJAN 1-PASS &amp; ITERATIVE DFS</text>
+          <text x="582" y="274" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Tarjan (1972) finds all SCCs in ONE DFS</text>
+          <text x="600" y="308" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">pass using lowlink[u] + an explicit stack</text>
+          <text x="600" y="342" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">(zero transpose graph Gᵀ allocated!).</text>
+          <text x="582" y="394" fill="#e87a6a" font-family="system-ui,sans-serif" font-size="19">• Production alert: Recursive DFS crashes</text>
+          <text x="600" y="428" fill="#e87a6a" font-family="system-ui,sans-serif" font-size="19">with StackOverflow on chains of 10⁵ nodes!</text>
+          <text x="582" y="476" fill="#6eb5ff" font-family="system-ui,sans-serif" font-size="19">• Always use an explicit heap stack in</text>
+          <text x="600" y="510" fill="#6eb5ff" font-family="system-ui,sans-serif" font-size="19">compilers, dependency resolvers &amp; GC!</text>
+
+          <line x1="1044" y1="210" x2="1044" y2="740" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <text x="1084" y="232" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">03 · SCC SOLVES 2-SAT IN O(V + E)</text>
+          <text x="1084" y="274" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Every 2-CNF clause (a ∨ b) becomes two</text>
+          <text x="1102" y="308" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">implication edges: (¬a → b) and (¬b → a).</text>
+          <text x="1084" y="356" fill="#e4b363" font-family="system-ui,sans-serif" font-size="19">• Satisfiable ⟺ no variable x shares an</text>
+          <text x="1102" y="390" fill="#e4b363" font-family="system-ui,sans-serif" font-size="19">SCC with its own negation ¬x!</text>
+          <text x="1084" y="442" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="19">• Also detects cyclic imports in TypeScript,</text>
+          <text x="1102" y="476" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="19">Rust Cargo crates, &amp; database deadlocks!</text>
+
+          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: Tarjan (1972) SIAM J. Comput. · DPV §3.4 · CLRS 4e §20.5</text>
+        </svg>
+
+    - id: s4-recap
+      contentType: html
+      name: "Lesson 20 Recap & Canonical Book References"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg20d" cx="20%" cy="20%" r="80%">
+              <stop offset="0%" stop-color="#172033"/>
+              <stop offset="100%" stop-color="#0b0f17"/>
+            </radialGradient>
+            <pattern id="grid20d" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <style>
+            .title{font:700 42px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .h2{font:700 24px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f2ede4}
+            .body{font:500 19.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#c6cedb}
+            .tag{font:700 17px ui-monospace,monospace;letter-spacing:2px;fill:#5fd3a7}
+            .cite{font:600 16px ui-monospace,monospace;fill:#8c96a8}
+          </style>
+          <rect width="1600" height="900" fill="url(#bg20d)"/>
+          <rect width="1600" height="900" fill="url(#grid20d)"/>
+
+          <text x="90" y="76" class="tag">LESSON 20 RECAP · GRAPH THEORY FOUNDATIONS</text>
+          <text x="90" y="136" class="title">BFS၊ DFS၊ TopoSort နဲ့ SCC အနှစ်ချုပ် ၄ ချက်</text>
+          <line x1="90" y1="162" x2="1510" y2="162" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <text x="90" y="232" class="h2" fill="#e4b363">၁။ Handshaking Lemma → O(V + E) Linear Time</text>
+          <text x="90" y="270" class="body">Σ deg(v) = 2|E| ဖြစ်၍ Adjacency List ဖြင့် BFS/DFS သည် O(V + E) တိတိ ဖြစ်</text>
+          <line x1="90" y1="302" x2="770" y2="302" stroke="rgba(242,237,228,0.1)"/>
+
+          <text x="90" y="358" class="h2" fill="#5fd3a7">၂။ BFS Layers — Shortest Hops &amp; Bipartiteness</text>
+          <text x="90" y="396" class="body">FIFO Queue ဖြင့် Layer L₀..Lₖ ခွဲကာ Unweighted shortest hops နှင့် 2-coloring စစ်</text>
+          <line x1="90" y1="428" x2="770" y2="428" stroke="rgba(242,237,228,0.1)"/>
+
+          <text x="90" y="484" class="h2" fill="#6eb5ff">၃။ DFS Back Edge Theorem &amp; Reverse Post-Order</text>
+          <text x="90" y="522" class="body">Cycle ⇔ Back Edge · DAG တွင် Reverse Post-Order သည် Valid Topological Sort ဖြစ်</text>
+          <line x1="90" y1="554" x2="770" y2="554" stroke="rgba(242,237,228,0.1)"/>
+
+          <text x="90" y="610" class="h2" fill="#b89cf7">၄။ Kosaraju / Tarjan SCC Metagraph DAG</text>
+          <text x="90" y="648" class="body">2-pass DFS O(V+E) ဖြင့် 7 nodes → 3 SCCs ချုံ့ · CSR layout နှင့် 2-SAT ဖြေရှင်း</text>
+
+          <line x1="825" y1="196" x2="825" y2="755" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <text x="870" y="232" class="tag" fill="#e4b363">CANONICAL BOOK REFERENCES</text>
+          <text x="870" y="294" class="h2">• CLRS (4th ed.) — Ch. 20</text>
+          <text x="894" y="328" class="body">BFS, DFS Parenthesis Thm, TopoSort &amp; SCC</text>
+          <text x="870" y="394" class="h2">• DPV — Ch. 3 · KT Ch. 3</text>
+          <text x="894" y="428" class="body">Graph Decompositions &amp; SCC Metagraph</text>
+          <text x="870" y="494" class="h2">• Robert E. Tarjan (1972)</text>
+          <text x="894" y="528" class="body">SIAM J. Comput. — Linear-Time SCC</text>
+          <line x1="870" y1="588" x2="1485" y2="588" stroke="rgba(242,237,228,0.14)"/>
+          <text x="870" y="650" class="h2" fill="#5fd3a7">Next Lesson 21 → MST Cut Property, Kruskal &amp; Prim</text>
+
+          <line x1="90" y1="802" x2="1510" y2="802" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
+          <text x="90" y="842" class="cite">Algorithm Analysis &amp; Design (Burmese) · Lesson 20 Complete — Add edge G→A in ADJ_LIST to watch all 3 SCCs collapse into 1!</text>
+        </svg>
+
+  whiteboardAssets:
+    # Kosaraju 2-Pass SCC Correctness Intuition (strictly inside 250..1100, 150..650)
+    - {
+        id: sc-title,
+        kind: text,
+        x: 265,
+        y: 162,
+        width: 820,
+        height: 46,
+        text: "Kosaraju's O(V+E) 2-Pass SCC Proof",
+        fontSize: 36,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: sc-b1,
+        kind: rectangle,
+        x: 265,
+        y: 232,
+        width: 390,
+        height: 146,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: sc-b1t,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 252,
+        width: 390,
+        height: 36,
+        text: "Pass 1: DFS on G",
+        fontSize: 28,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: sc-b1f,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 304,
+        width: 390,
+        height: 36,
+        text: "Max post => SOURCE SCC",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: sc-arr,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 660,
+        y: 288,
+        width: 42,
+        height: 32,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: sc-b2,
+        kind: rectangle,
+        x: 708,
+        y: 232,
+        width: 380,
+        height: 146,
+        rounded: true,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: sc-b2t,
+        kind: text,
+        align: center,
+        x: 708,
+        y: 252,
+        width: 380,
+        height: 36,
+        text: "Transpose G -> G^T",
+        fontSize: 28,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: sc-b2f,
+        kind: text,
+        align: center,
+        x: 708,
+        y: 304,
+        width: 380,
+        height: 36,
+        text: "SOURCE becomes SINK!",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: sc-bot,
+        kind: rectangle,
+        x: 265,
+        y: 416,
+        width: 823,
+        height: 160,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: sc-bot1,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 440,
+        width: 823,
+        height: 38,
+        text: "Pass 2: DFS on G^T by decreasing post(u)",
+        fontSize: 28,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: sc-bot2,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 500,
+        width: 823,
+        height: 38,
+        text: "Traps each Sink SCC cleanly => Exact O(V + E)! QED",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: sc-chk,
+        kind: freedraw,
+        stroke: check,
+        x: 1034,
+        y: 438,
+        width: 42,
+        height: 42,
+        strokeColor: "#2f9e44",
+      }
+
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 9620
+
+runtime:
+  kind: webcontainer
+  adapterVersion: 1
+  defaultMode: live
+  initCommand: pnpm install
+  runCommand: pnpm dev
+  expectedPort: 5173
+  environment: {}
+
+scenes:
+  - id: handshaking-and-bfs
+    chapter: "Handshaking Lemma O(V + E) နဲ့ BFS Shortest-Hop Layers"
+    narration: >-
+      [[mark:s1-start]] မင်္ဂလာပါ ခင်ဗျာ။ Algorithm Analysis and Design Module 6 — Graph Theory
+      ရဲ့ ပထမဆုံးသင်ခန်းစာ ၂၀ ကနေ ကြိုဆိုပါတယ်။
+      [[mark:s1-books]] ဒီသင်ခန်းစာကို CLRS စတုတ္ထအကြိမ်ထုတ် အခန်း ၂၀၊ DPV အခန်း ၃၊
+      Kleinberg နဲ့ Tardos အခန်း ၃ နဲ့ ၁၉၇၂ Robert Tarjan ရဲ့ Linear Graph Algorithms
+      သုတေသနတို့အပေါ် အခြေခံထားပါတယ်။
+      [[mark:s1-hand]] ဘယ်ဘက်က Adjacency List နဲ့ Matrix ဇယားကို ကြည့်ပါ။ လမ်းကွန်ရက်နဲ့
+      Social Graph တွေဟာ Sparse ဖြစ်လို့ Matrix O of V squared က 1 TB RAM ကုန်ချိန်မှာ Adjacency List က
+      O of V plus E နဲ့ 64 MB ပဲ ကုန်ပါတယ်။ အဓိကသင်္ချာက Handshaking Lemma — sum of degree equals 2 times E
+      ဖြစ်တာမို့ Graph တစ်ခုလုံးရဲ့ neighbor list တွေ ပတ်ကြည့်တာဟာ O of V times E မဟုတ်ဘဲ O of V plus E
+      တိတိ ဖြစ်ပါတယ်။
+      [[mark:s1-bfs]] ညာဘက်က BFS Wavefront ပုံကို ကြည့်ပါ။ FIFO Queue နဲ့ s ကနေ အလွှာလိုက်
+      L0၊ L1၊ L2၊ L3 ဖြန့်ထွက်သွားတဲ့အခါ Layer k ထဲက node တိုင်းဟာ Unweighted shortest hop k အတိအကျ
+      ဖြစ်ကြောင်း Induction နဲ့ သက်သေပြနိုင်သလို အလွှာတူထဲ edge ရှိမရှိ စစ်ရုံနဲ့ Bipartiteness ကိုပါ
+      O of V plus E နဲ့ စစ်နိုင်ပါတယ်။
+    sources:
+      - {
+          title: "CLRS 4th ed. — §20.1–20.2 (Graph Representations & BFS)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+      - {
+          title: "Kleinberg & Tardos — Algorithm Design, §3.2–3.4 (BFS Layers & Bipartiteness)",
+          url: "https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259",
+        }
+    actions:
+      - {
+          id: show-s1,
+          type: slide.show,
+          at: { mark: s1-start, offsetMs: -400 },
+          slideId: s1-graph-representations-bfs,
+        }
+      - id: start-runtime
+        type: runtime.start
+        at: { mark: s1-books }
+        timeoutMs: 45000
+        retry: { maxAttempts: 2, delayMs: 500 }
+      - { id: pt-s1-h, type: slide.point, at: { mark: s1-hand }, target: { x: 0.25, y: 0.56 } }
+      - { id: pt-s1-b, type: slide.point, at: { mark: s1-bfs }, target: { x: 0.74, y: 0.50 } }
+
+  - id: dfs-toposort-and-kosaraju
+    chapter: "DFS Parenthesis Theorem၊ Topological Sort နဲ့ Kosaraju SCC Proof"
+    narration: >-
+      [[mark:s2-open]] အခု DFS ရဲ့ pre နဲ့ post timestamp တွေကနေ Directed Graph တွေရဲ့
+      အတွင်းပိုင်း ဖွဲ့စည်းပုံကို ဘယ်လို ဖော်ထုတ်သလဲ ကြည့်ကြမယ်။
+      [[mark:s2-dfs]] ဘယ်ဘက်ပုံကို ကြည့်ပါ။ DFS ဝင်ချိန် pre နဲ့ ထွက်ချိန် post အချိန်ကွင်းတွေဟာ
+      Parenthesis Theorem အရ အတွင်းထပ်နေတာ ဒါမှမဟုတ် လုံးဝ ခွဲထွက်နေတာ နှစ်မျိုးပဲ ဖြစ်နိုင်ပါတယ်။
+      Descendant v ကနေ Ancestor u ဆီ ပြန်ညွှန်တဲ့ Back Edge တွေ့ရင် Cycle ရှိပြီး၊ Back Edge မရှိတဲ့
+      DAG မှာတော့ Edge u to v တိုင်းအတွက် post of u greater than post of v ဖြစ်လို့ post အကြီးဆုံးကနေ
+      အငယ်ဆုံး စီလိုက်ရင် Valid Topological Sort ရရှိပါတယ်။
+      [[mark:s2-scc]] ညာဘက်ပုံကို ကြည့်ပါ။ Cycle တွေ ပါနေတဲ့ ဘယ် Directed Graph မဆို အပြန်အလှန်
+      သွားလာနိုင်တဲ့ Strongly Connected Component တစ်ခုချင်းစီကို Node တစ်ခုအဖြစ် ချုံ့လိုက်ရင်
+      Cycle မရှိတဲ့ Metagraph DAG အမြဲ ဖြစ်သွားပါတယ်။
+      [[mark:wb-open]] အဲဒီ SCC တွေကို O of V plus E နဲ့ ရှာပေးတဲ့ Kosaraju 2-Pass နည်းကို
+      Whiteboard ပေါ်မှာ အဆင့်ဆင့် ကြည့်ကြမယ်။
+      [[mark:wb-p1]] Pass 1 — မူလ Graph G ပေါ် DFS ပြေးတဲ့အခါ finish time post အကြီးဆုံး node ဟာ
+      Source SCC ထဲမှာ အမြဲ ရှိနေရပါမယ်။
+      [[mark:wb-tr]] မြှားအားလုံးကို ပြောင်းပြန်လှန်လိုက်တဲ့ Transpose G^T မှာ အဲဒီ Source SCC ဟာ
+      ဘယ်မှ ထွက်လမ်းမရှိတဲ့ Sink SCC ဖြစ်သွားပါတယ်။
+      [[mark:wb-bot]] Pass 2 — G^T ပေါ်မှာ post အကြီးဆုံးကနေ ပြောင်းပြန်အစဉ်အတိုင်း DFS ပြေးလိုက်တာနဲ့
+      Sink SCC တစ်ခုချင်းစီဟာ တခြားအုပ်စုထဲ မယိုဖိတ်ဘဲ သန့်သန့်လေး ထွက်လာကာ စုစုပေါင်း
+      O of V plus E တိတိနဲ့ ပြီးဆုံးသွားပါတယ်။
+      [[mark:open-lab]] ကဲ၊ ညာဘက် Live Interactive Lab ကို ဖွင့်ပြီး 7-node Directed Graph မှာ
+      BFS Wavefront နဲ့ SCC ၃ ခု ချုံ့ပြတာကို နှိပ်ကြည့်ကာ algorithm.js ထဲမှာ Kosaraju 2-Pass DFS ကို
+      တိုက်ရိုက် ရေးထည့် စမ်းသပ်ကြည့်ကြရအောင်ပါ။
+    sources:
+      - {
+          title: "CLRS 4th ed. — §20.3–20.5 (DFS, Topological Sort & Strongly Connected Components)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+      - {
+          title: "Dasgupta, Papadimitriou & Vazirani (DPV) — §3.3–3.4 (DAGs & SCC Metagraph)",
+          url: "https://people.eecs.berkeley.edu/~vazirani/algorithms.html",
+        }
+    actions:
+      - { id: show-s2, type: slide.show, at: { mark: s2-open }, slideId: s2-dfs-toposort-scc }
+      - { id: pt-s2-d, type: slide.point, at: { mark: s2-dfs }, target: { x: 0.25, y: 0.48 } }
+      - { id: pt-s2-s, type: slide.point, at: { mark: s2-scc }, target: { x: 0.74, y: 0.42 } }
+      - { id: close-s2, type: slide.close, at: { mark: wb-open } }
+      - {
+          id: wb-open,
+          type: whiteboard.apply,
+          at: { mark: wb-open },
+          open: true,
+          upsertIds: [sc-title],
+          drawMs: 700,
+        }
+      - {
+          id: wb-p1,
+          type: whiteboard.apply,
+          at: { mark: wb-p1 },
+          upsertIds: [sc-b1, sc-b1t, sc-b1f],
+          drawMs: 1100,
+        }
+      - {
+          id: wb-tr,
+          type: whiteboard.apply,
+          at: { mark: wb-tr },
+          upsertIds: [sc-arr, sc-b2, sc-b2t, sc-b2f],
+          drawMs: 1300,
+        }
+      - {
+          id: wb-bot,
+          type: whiteboard.apply,
+          at: { mark: wb-bot },
+          upsertIds: [sc-bot, sc-bot1, sc-bot2, sc-chk],
+          drawMs: 1300,
+        }
+      - { id: wb-close, type: whiteboard.apply, at: { mark: open-lab }, open: false }
+      - id: wait-ready
+        type: runtime.waitForReady
+        at: { mark: open-lab }
+        timeoutMs: 30000
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: open-preview
+        type: preview.open
+        at: { afterAction: wait-ready }
+        timeoutMs: 10000
+        mode: docked
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: expect-lab-title
+        type: expect.preview
+        at: { afterAction: open-preview }
+        timeoutMs: 5000
+        target: { by: testId, value: lab-title }
+        textContains: "BFS Layers"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: collapse-dock
+        type: runtime.collapseDock
+        at: { afterAction: expect-lab-title }
+
+  - id: live-bfs-scc-and-kosaraju-code
+    chapter: "လက်တွေ့ Lab — BFS Wavefront၊ SCC Condensation နဲ့ Kosaraju ကုဒ်"
+    narration: >-
+      [[mark:l1-open]] ညာဘက် Live Lab အပေါ်ပိုင်း Directed Graph မှာ Node A ကနေ G အထိ
+      ၇ ခုကို ကြည့်ပါ။
+      [[mark:l1-bfs]] BFS Layers ခလုတ်ကို နှိပ်လိုက်မယ် — A ကနေ စပြီး Layer 0 ကနေ Layer 4 အထိ
+      အနီးဆုံး hop အကွာအဝေးတွေ အရောင်အလိုက် ပေါ်လာပါပြီ။
+      [[mark:l1-scc]] Show 3 SCCs ခလုတ်ကို နှိပ်လိုက်မယ် — A-B-C၊ D-E နဲ့ F-G စက်ဝိုင်းသုံးခုကို
+      SCC အုပ်စု ၃ ခုအဖြစ် ချုံ့ပြီး ရွှေရောင်မြှားတွေနဲ့ DAG ဖြစ်သွားပုံကို တိုက်ရိုက် တွေ့ရပါပြီ။
+      [[mark:l1-k1]] အောက်ဘက်က Kosaraju Solver မှာ Find SCCs နှိပ်ကြည့်မယ်။ လက်ရှိ stubbed ဖြစ်နေလို့
+      7 SCCs ပဲ ပြနေသေးပါတယ်။
+      [[mark:l1-sel]] အခု ဘယ်ဘက် algorithm.js ထဲက findKosarajuSCCs ဖန်ရှင်ကို ကြည့်ပါ။
+      [[mark:l1-type]] Pass 1 DFS finish order စုပြီး Transpose graph G^T ပေါ် ပြောင်းပြန်အစဉ်နဲ့
+      Pass 2 DFS ပြေးတဲ့ Kosaraju O of V plus E ကို အခုပဲ တိုက်ရိုက် ထည့်ရေးလိုက်မယ်။
+      [[mark:l1-k2]] ကဲ၊ Find SCCs ပြန်နှိပ်ကြည့်မယ်။ [[mark:l1-res]] ကြည့်လိုက်ပါ။
+      Kosaraju 2-Pass DFS ဟာ Node ၇ ခုကို SCC ၃ ခု — A-B-C၊ D-E၊ F-G Metagraph DAG အဖြစ်
+      O of V plus E အတိအကျ ချုံ့ပေးသွားကြောင်း မျက်မြင် အတည်ပြုလိုက်ပါပြီ။
+    sources:
+      - {
+          title: "CLRS 4th ed. — §20.5 (STRONGLY-CONNECTED-COMPONENTS)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: open-algo, type: workspace.openFile, at: { mark: l1-open }, path: algorithm.js }
+      - {
+          id: pt-gr,
+          type: preview.point,
+          at: { mark: l1-open },
+          target: { by: testId, value: graph-panel },
+        }
+      - id: click-bfs
+        type: preview.click
+        at: { mark: l1-bfs }
+        timeoutMs: 5000
+        target: { by: testId, value: bfs-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-bfs
+        type: expect.preview
+        at: { afterAction: click-bfs }
+        timeoutMs: 5000
+        target: { by: testId, value: graph-meta }
+        textContains: "MAX HOP 4"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-scc
+        type: preview.click
+        at: { mark: l1-scc }
+        timeoutMs: 5000
+        target: { by: testId, value: scc-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-scc
+        type: expect.preview
+        at: { afterAction: click-scc }
+        timeoutMs: 5000
+        target: { by: testId, value: graph-meta }
+        textContains: "3 COMPS"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-k1
+        type: preview.click
+        at: { mark: l1-k1 }
+        timeoutMs: 5000
+        target: { by: testId, value: run-scc-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-7scc
+        type: expect.preview
+        at: { afterAction: click-k1 }
+        timeoutMs: 5000
+        target: { by: testId, value: scc-count }
+        textContains: "7 SCCs"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: sel-kos
+        type: editor.select
+        at: { mark: l1-sel }
+        target:
+          file: algorithm.js
+          text: "export function findKosarajuSCCs(adj = ADJ_LIST) {"
+          occurrence: 1
+      - id: type-kos
+        type: editor.type
+        at: { mark: l1-type }
+        cadence: block
+        target:
+          file: algorithm.js
+          after: "export function findKosarajuSCCs(adj = ADJ_LIST) {\n"
+          occurrence: 1
+        text: |
+          const n = adj.length;
+          const vis1 = new Array(n).fill(false);
+          const order = [];
+          function dfs1(u) {
+            vis1[u] = true;
+            for (const v of adj[u]) if (!vis1[v]) dfs1(v);
+            order.push(u);
+          }
+          for (let i = 0; i < n; i += 1) if (!vis1[i]) dfs1(i);
+          const rev = Array.from({ length: n }, () => []);
+          for (let u = 0; u < n; u += 1) for (const v of adj[u]) rev[v].push(u);
+          const vis2 = new Array(n).fill(false);
+          const sccs = [];
+          function dfs2(u, comp) {
+            vis2[u] = true;
+            comp.push(u);
+            for (const v of rev[u]) if (!vis2[v]) dfs2(v, comp);
+          }
+          for (let i = order.length - 1; i >= 0; i -= 1) {
+            if (!vis2[order[i]]) {
+              const comp = [];
+              dfs2(order[i], comp);
+              sccs.push(comp);
+            }
+          }
+          return sccs;
+      - id: expect-reload
+        type: expect.preview
+        at: { afterAction: type-kos }
+        timeoutMs: 8000
+        target: { by: testId, value: lab-title }
+        textContains: "BFS Layers"
+        retry: { maxAttempts: 3, delayMs: 500 }
+      - id: click-k2
+        type: preview.click
+        at: { mark: l1-k2 }
+        timeoutMs: 5000
+        target: { by: testId, value: run-scc-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-3scc
+        type: expect.preview
+        at: { afterAction: click-k2 }
+        timeoutMs: 5000
+        target: { by: testId, value: scc-count }
+        textContains: "3 SCCs"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - {
+          id: pt-kos,
+          type: preview.point,
+          at: { mark: l1-res },
+          target: { by: testId, value: kos-panel },
+        }
+
+  - id: senior-graph-engineering
+    chapter: "Senior Engineering — CSR Memory Layout၊ Tarjan 1-Pass SCC နဲ့ 2-SAT"
+    narration: >-
+      [[mark:s3-open]] Graph database၊ compiler နဲ့ routing engine တွေမှာ Senior Engineer တွေ
+      သုံးတဲ့ Graph အင်ဂျင်နီယာပညာ သုံးချက်ကို ကြည့်ကြမယ်။
+      [[mark:s3-csr]] ပထမ — Compressed Sparse Row — CSR memory layout ပါ။ Node တစ်ခုချင်းစီအတွက်
+      သီးခြား array ဆောက်မယ့်အစား offsets နဲ့ edges array နှစ်ခုတည်း flatten ထားရင် L1 cache miss
+      အကြီးအကျယ် လျော့ပြီး Neo4j နဲ့ OSRM မှာ ၄ ဆကနေ ၁၀ ဆ ပိုမြန်ပါတယ်။
+      [[mark:s3-tar]] ဒုတိယ — Robert Tarjan ရဲ့ ၁၉၇၂ 1-Pass SCC ဟာ Transpose graph မဆောက်ဘဲ
+      lowlink နဲ့ explicit stack သုံးကာ တစ်ကြိမ်တည်း ရှာပေးသလို၊ Node တစ်သိန်းကျော် chain တွေမှာ
+      StackOverflow မဖြစ်အောင် Iterative explicit stack သုံးရပါတယ်။
+      [[mark:s3-2sat]] တတိယ — SCC ဟာ 2-SAT Boolean satisfiability ကို O of V plus E နဲ့ ဖြေရှင်းပေးသလို
+      TypeScript၊ Rust Cargo circular dependency နဲ့ database deadlock ရှာရာမှာပါ နေ့စဉ် သုံးနေကြပါတယ်။
+    sources:
+      - {
+          title: "Robert E. Tarjan (1972) SIAM J. Comput. · DPV §3.4",
+          url: "https://epubs.siam.org/doi/10.1137/0201010",
+        }
+    actions:
+      - { id: show-s3, type: slide.show, at: { mark: s3-open }, slideId: s3-graph-engineering }
+      - { id: pt-s3-1, type: slide.point, at: { mark: s3-csr }, target: { x: 0.19, y: 0.44 } }
+      - { id: pt-s3-2, type: slide.point, at: { mark: s3-tar }, target: { x: 0.50, y: 0.44 } }
+      - { id: pt-s3-3, type: slide.point, at: { mark: s3-2sat }, target: { x: 0.81, y: 0.44 } }
+
+  - id: recap-and-handover
+    chapter: "အနှစ်ချုပ်နဲ့ ကိုယ်တိုင် စမ်းသပ်ရမယ့် လေ့ကျင့်ခန်း"
+    narration: >-
+      [[mark:s4-open]] သင်ခန်းစာ ၂၀ ရဲ့ အနှစ်ချုပ် ၄ ချက်ကို ပြန်စုစည်းကြည့်မယ်။
+      [[mark:s4-12]] ပထမ — Handshaking Lemma ကြောင့် Adjacency List BFS နဲ့ DFS ဟာ O of V plus E
+      Linear Time ဖြစ်ပါတယ်။ ဒုတိယ — BFS ဟာ FIFO queue ဖြင့် Unweighted shortest hops နဲ့
+      Bipartiteness ကို စစ်ပေးပါတယ်။
+      [[mark:s4-34]] တတိယ — DFS Back Edge က Cycle ကို ဖော်ထုတ်ပြီး DAG Reverse Post-Order က
+      Topological Sort ပေးပါတယ်။ စတုတ္ထ — Kosaraju 2-Pass DFS ဖြင့် Node ၇ ခုကို SCC ၃ ခု
+      Metagraph DAG အဖြစ် ချုံ့ခဲ့ပါတယ်။
+      [[mark:s4-try]] အခု Pause လုပ်ပြီး algorithm.js ထဲက ADJ_LIST မှာ G ကနေ A ဆီ edge 0 တစ်ခု
+      ထပ်ပေါင်းကာ Find SCCs နှိပ်ကြည့်ပါ — SCC ၃ ခုလုံး စက်ဝိုင်းကြီး ၁ ခုတည်း ပေါင်းသွားပုံကို
+      ကိုယ်တိုင် စမ်းကြည့်ပါ။
+      [[mark:s4-next]] နောက်သင်ခန်းစာ ၂၁ မှာ Minimum Spanning Trees — Cut Property၊ Cycle Property၊
+      Kruskal နဲ့ Prim တို့ကို သက်သေအပြည့်နဲ့ ဆက်လက် လေ့လာကြမယ် ခင်ဗျာ။
+    sources:
+      - {
+          title: "CLRS 4e Ch. 20 · DPV Ch. 3 · Kleinberg & Tardos Ch. 3 · Tarjan (1972)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: show-s4, type: slide.show, at: { mark: s4-open }, slideId: s4-recap }
+      - { id: pt-s4-12, type: slide.point, at: { mark: s4-12 }, target: { x: 0.27, y: 0.40 } }
+      - { id: pt-s4-34, type: slide.point, at: { mark: s4-34 }, target: { x: 0.27, y: 0.68 } }
+      - { id: close-s4, type: slide.close, at: { mark: s4-try } }
+      - id: sel-try
+        type: editor.select
+        at: { mark: s4-try }
+        target:
+          file: algorithm.js
+          text: "export const ADJ_LIST = ["
+          occurrence: 1
+      - id: expect-file-kos
+        type: expect.file
+        at: { afterAction: sel-try }
+        path: algorithm.js
+        contains: "for (const v of rev[u])"
+
+checks:
+  - { type: timing.p95Ms, max: 300 }

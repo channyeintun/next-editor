@@ -1,0 +1,1198 @@
+# Algorithm Analysis & Design (Burmese) — Lesson 21:
+# Minimum Spanning Trees — Tree Characterizations, Cut & Cycle Properties (Exchange Proof), Kruskal (Union-Find), Prim & Clustering
+#
+# Primary Book Sources:
+#   - Jon Kleinberg & Éva Tardos, Algorithm Design (2005), §4.5–4.7 (Cut & Cycle Property, Kruskal + Union-Find, Maximum-Spacing k-Clustering)
+#   - Cormen, Leiserson, Rivest & Stein (CLRS 4e), Ch. 21 (Theorem 21.1 Safe Light Edge, Kruskal & Prim)
+#   - Sanjoy Dasgupta, Christos Papadimitriou & Umesh Vazirani (DPV), Algorithms (2008), §5.1 (Minimum Spanning Trees)
+#   - Robert Sedgewick & Kevin Wayne, Algorithms (4th ed.), §4.3 (Minimum Spanning Trees)
+#
+# Validate with:
+#   bun scripts/studio-director.ts src/studio/scripts/algo-21-mst-cut-cycle-property.yaml
+#   bun scripts/studio-compile-check.ts src/studio/scripts/algo-21-mst-cut-cycle-property.yaml
+#   bun scripts/studio-verify-lesson.ts src/studio/scripts/algo-21-mst-cut-cycle-property.yaml
+schemaVersion: 1
+
+lesson:
+  slug: algo-21-mst-cut-cycle-property
+  title: "Algorithm Design 21: Minimum Spanning Trees — Cut Property၊ Cycle Property၊ Kruskal နဲ့ Prim"
+  locale: my-MM
+  workspace:
+    lessonType: javascript
+    name: Algorithm Design 21 — Minimum Spanning Trees
+    entryFilePath: algorithm.js
+    files:
+      package.json: |
+        {
+          "name": "algo-21-mst-cut-cycle-property",
+          "private": true,
+          "version": "1.0.0",
+          "type": "module",
+          "scripts": {
+            "dev": "vite --host 0.0.0.0 --port 5173 --strictPort"
+          },
+          "devDependencies": {
+            "vite": "5.4.21"
+          }
+        }
+      index.html: |
+        <!doctype html>
+        <html lang="my">
+          <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>Lesson 21: MST Cut & Cycle Property — Kruskal Lab</title>
+            <link rel="stylesheet" href="/style.css" />
+          </head>
+          <body>
+            <main class="canvas-shell">
+              <header class="masthead">
+                <span class="kicker">Kleinberg &amp; Tardos §4.5–4.7 · CLRS Ch. 21 · DPV §5.1 · Sedgewick §4.3</span>
+                <h1 data-testid="lab-title">MST Cut Property &amp; Kruskal Union-Find Lab</h1>
+              </header>
+
+              <section class="plate" data-testid="mst-panel">
+                <div class="plate-bar">
+                  <span class="plate-title">1. 6-Node Fiber Network — Kruskal Step-by-Step</span>
+                  <span class="pill-tag" data-testid="mst-meta">0 / 5 EDGES · W = 0</span>
+                </div>
+                <svg class="mst-svg" viewBox="0 0 380 185" data-testid="mst-svg"></svg>
+                <div class="toolbar">
+                  <span class="readout" data-testid="mst-status">Sorted lightest edge: 0–1 (w=2) · Ready</span>
+                  <div class="actions">
+                    <button type="button" class="act primary" data-testid="step-edge-btn">Step Edge</button>
+                    <button type="button" class="act quiet" data-testid="reset-btn">Reset</button>
+                  </div>
+                </div>
+              </section>
+
+              <section class="plate" data-testid="duel-panel">
+                <div class="plate-bar">
+                  <span class="plate-title">2. Full Mesh (9 Edges) vs Kruskal MST (5 Edges)</span>
+                  <button type="button" class="act primary" data-testid="run-mst-btn">Build MST</button>
+                </div>
+                <svg class="duel-svg" viewBox="0 0 380 96" data-testid="duel-svg"></svg>
+                <div class="duel-stats">
+                  <span>All Edges: <strong class="coral" data-testid="cost-all">—</strong></span>
+                  <span>Kruskal MST: <strong class="sage" data-testid="cost-mst">—</strong></span>
+                </div>
+                <p class="caption" data-testid="mst-note">Implement Kruskal Union-Find cycle guard in algorithm.js to cut cost 45 → 18.</p>
+              </section>
+            </main>
+            <script type="module" src="/main.js"></script>
+          </body>
+        </html>
+      style.css: |
+        * { box-sizing: border-box; }
+        body {
+          margin: 0;
+          background: radial-gradient(circle at 18% 0%, #172033 0%, #0b0f17 68%);
+          color: #f2ede4;
+          font-family: "Noto Sans Myanmar", system-ui, -apple-system, sans-serif;
+          line-height: 1.4;
+        }
+        .canvas-shell {
+          max-width: 500px;
+          margin: 0 auto;
+          padding: 12px 14px 16px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+        .kicker {
+          display: block;
+          font-size: 10px;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          color: #e4b363;
+          font-weight: 700;
+        }
+        h1 { margin: 2px 0 0; font-size: 16.5px; color: #f6f1e7; }
+        .plate {
+          background: rgba(18, 24, 37, 0.88);
+          border: 1px solid rgba(242, 237, 228, 0.11);
+          border-radius: 14px;
+          padding: 10px 12px;
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+        }
+        .plate-bar {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 8px;
+        }
+        .plate-title {
+          font-size: 11.5px;
+          font-weight: 700;
+          color: #cbd5e1;
+          letter-spacing: 0.02em;
+        }
+        .pill-tag {
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 10px;
+          font-weight: 700;
+          color: #e4b363;
+          background: rgba(228, 179, 99, 0.12);
+          border: 1px solid rgba(228, 179, 99, 0.32);
+          padding: 2px 8px;
+          border-radius: 999px;
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+        .mst-svg, .duel-svg {
+          width: 100%;
+          display: block;
+          background: #0d1320;
+          border: 1px solid rgba(242, 237, 228, 0.08);
+          border-radius: 10px;
+        }
+        .toolbar {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 6px;
+        }
+        .readout {
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 10px;
+          color: #94a3b8;
+        }
+        .actions { display: flex; gap: 6px; flex-shrink: 0; }
+        .act {
+          border-radius: 8px;
+          font-size: 10.5px;
+          font-weight: 700;
+          padding: 5px 9px;
+          cursor: pointer;
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+        .act.primary {
+          background: #e4b363;
+          color: #0b0f17;
+          border: 1px solid #f0c980;
+        }
+        .act.quiet {
+          background: transparent;
+          color: #cbd5e1;
+          border: 1px solid rgba(242, 237, 228, 0.22);
+        }
+        .duel-stats {
+          display: flex;
+          justify-content: space-between;
+          gap: 8px;
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 10px;
+          color: #94a3b8;
+          white-space: nowrap;
+        }
+        .coral { color: #e87a6a; }
+        .sage { color: #5fd3a7; }
+        .caption { margin: 0; font-size: 11px; color: #94a3b8; }
+      algorithm.js: |
+        // Lesson 21: Minimum Spanning Trees — Kruskal + Union-Find (CLRS Ch. 21 · KT §4.5–4.7)
+        export const NODE_COUNT = 6;
+        export const GRAPH_EDGES = [
+          { u: 0, v: 1, w: 2 },
+          { u: 1, v: 2, w: 3 },
+          { u: 0, v: 3, w: 4 },
+          { u: 2, v: 4, w: 4 },
+          { u: 1, v: 3, w: 5 }, // forms cycle 0-1-3 -> REJECTED!
+          { u: 4, v: 5, w: 5 },
+          { u: 3, v: 4, w: 6 },
+          { u: 3, v: 5, w: 7 },
+          { u: 2, v: 5, w: 9 },
+        ];
+
+        // Lesson 12 Union-Find with Path Compression helper
+        export function createUnionFind(n) {
+          const parent = Array.from({ length: n }, (_, i) => i);
+          function find(x) {
+            if (parent[x] === x) return x;
+            parent[x] = find(parent[x]);
+            return parent[x];
+          }
+          function union(a, b) {
+            const ra = find(a);
+            const rb = find(b);
+            if (ra === rb) return false;
+            parent[ra] = rb;
+            return true;
+          }
+          return { find, union };
+        }
+
+        export function totalMeshWeight(edges = GRAPH_EDGES) {
+          return { weight: edges.reduce((s, e) => s + e.w, 0), count: edges.length };
+        }
+
+        // Kruskal's MST O(E log V) with Union-Find cycle guard (upgrade live!)
+        export function solveKruskalMST(n = NODE_COUNT, edges = GRAPH_EDGES) {
+          return totalMeshWeight(edges);
+        }
+      main.js: |
+        import {
+          NODE_COUNT,
+          GRAPH_EDGES,
+          createUnionFind,
+          totalMeshWeight,
+          solveKruskalMST,
+        } from "./algorithm.js";
+
+        const mstSvg = document.querySelector('[data-testid="mst-svg"]');
+        const mstMeta = document.querySelector('[data-testid="mst-meta"]');
+        const mstStatus = document.querySelector('[data-testid="mst-status"]');
+        const stepBtn = document.querySelector('[data-testid="step-edge-btn"]');
+        const resetBtn = document.querySelector('[data-testid="reset-btn"]');
+
+        const duelSvg = document.querySelector('[data-testid="duel-svg"]');
+        const costAll = document.querySelector('[data-testid="cost-all"]');
+        const costMst = document.querySelector('[data-testid="cost-mst"]');
+        const mstNote = document.querySelector('[data-testid="mst-note"]');
+        const runMstBtn = document.querySelector('[data-testid="run-mst-btn"]');
+
+        const POS = [
+          { x: 64, y: 50 },  // 0
+          { x: 190, y: 40 }, // 1
+          { x: 316, y: 50 }, // 2
+          { x: 64, y: 134 }, // 3
+          { x: 190, y: 126 }, // 4
+          { x: 316, y: 134 }, // 5
+        ];
+
+        const SORTED = [...GRAPH_EDGES].sort((a, b) => a.w - b.w || a.u - b.u);
+        let stepIdx = 0;
+        let uf = createUnionFind(NODE_COUNT);
+        let accepted = new Set();
+        let rejected = new Set();
+        let curWeight = 0;
+        let lastMsg = "Next lightest edge: 0–1 (w=2)";
+
+        function renderGraph() {
+          const done = accepted.size === NODE_COUNT - 1;
+
+          let svg = '<defs><pattern id="mg21" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(242,237,228,0.04)" stroke-width="0.7"/></pattern></defs>';
+          svg += '<rect width="380" height="185" fill="url(#mg21)"/>';
+
+          const hdr = done
+            ? "KRUSKAL MST COMPLETE · 5 SAFE CUT EDGES · WEIGHT = 18!"
+            : "CUT PROPERTY (GREEN = SAFE) · CYCLE PROPERTY (RED = REJECT)";
+          svg += `<text x="14" y="15" fill="${done ? "#5fd3a7" : "#e4b363"}" font-family="ui-monospace,monospace" font-size="9" font-weight="700">${hdr}</text>`;
+
+          // Draw edges (curve 3-5 below node 4 so all 9 weight pills stay unobstructed)
+          SORTED.forEach((e, idx) => {
+            const a = POS[e.u];
+            const b = POS[e.v];
+            const isAcc = accepted.has(idx);
+            const isRej = rejected.has(idx);
+            const isNext = !done && idx === stepIdx;
+            const stroke = isAcc
+              ? "#5fd3a7"
+              : isRej
+                ? "#e87a6a"
+                : isNext
+                  ? "#e4b363"
+                  : "rgba(148,163,184,0.28)";
+            const sw = isAcc ? 3 : isRej ? 2 : isNext ? 2.2 : 1.3;
+            const dash = isRej ? ' stroke-dasharray="5 3"' : isNext ? ' stroke-dasharray="3 2"' : "";
+            let mx = (a.x + b.x) / 2;
+            let my = (a.y + b.y) / 2;
+            if (e.u === 3 && e.v === 5) {
+              svg += `<path d="M ${a.x} ${a.y} Q 190 192 ${b.x} ${b.y}" fill="none" stroke="${stroke}" stroke-width="${sw}"${dash}/>`;
+              my = 163;
+            } else {
+              svg += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${stroke}" stroke-width="${sw}"${dash}/>`;
+              if (e.u === 1 && e.v === 3) { mx -= 12; my -= 6; }
+              if (e.u === 2 && e.v === 4) { mx += 12; my -= 6; }
+            }
+            svg += `<rect x="${(mx - 8).toFixed(1)}" y="${(my - 7).toFixed(1)}" width="16" height="14" rx="4" fill="#0d1320" stroke="${isAcc ? "#5fd3a7" : isRej ? "#e87a6a" : "rgba(242,237,228,0.16)"}" stroke-width="0.9"/>`;
+            svg += `<text x="${mx.toFixed(1)}" y="${(my + 3).toFixed(1)}" text-anchor="middle" fill="${isAcc ? "#5fd3a7" : isRej ? "#e87a6a" : isNext ? "#e4b363" : "#94a3b8"}" font-family="ui-monospace,monospace" font-size="8.5" font-weight="700">${e.w}</text>`;
+          });
+
+          // Draw nodes
+          POS.forEach((p, u) => {
+            svg += `<circle cx="${p.x}" cy="${p.y}" r="13" fill="#151d2e" stroke="${done ? "#5fd3a7" : "#6eb5ff"}" stroke-width="2"/>`;
+            svg += `<text x="${p.x}" y="${p.y + 4}" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="11" font-weight="700">${u}</text>`;
+          });
+
+          mstSvg.innerHTML = svg;
+          mstMeta.textContent = `${accepted.size} / 5 EDGES · W = ${curWeight}`;
+          mstStatus.textContent = lastMsg;
+        }
+
+        function renderDuel() {
+          const all = totalMeshWeight(GRAPH_EDGES);
+          const mst = solveKruskalMST(NODE_COUNT, GRAPH_EDGES);
+          const maxW = Math.max(all.weight, mst.weight, 1);
+          const trackW = 246;
+          const wAll = (all.weight / maxW) * trackW;
+          const wMst = (mst.weight / maxW) * trackW;
+          const improved = mst.weight < all.weight;
+          const savePct = Math.round(((all.weight - mst.weight) / all.weight) * 100);
+
+          let svg = '<defs><pattern id="dg21" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(242,237,228,0.04)" stroke-width="0.7"/></pattern></defs>';
+          svg += '<rect width="380" height="96" fill="url(#dg21)"/>';
+          svg += '<line x1="94" y1="12" x2="94" y2="82" stroke="rgba(242,237,228,0.22)" stroke-width="1"/>';
+
+          svg += '<text x="86" y="34" text-anchor="end" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">Full Mesh</text>';
+          svg += `<rect x="96" y="22" width="${wAll.toFixed(1)}" height="16" rx="4" fill="#e87a6a" fill-opacity="0.88"/>`;
+          svg += `<text x="104" y="33.5" fill="#0b0f17" font-family="ui-monospace,monospace" font-size="9" font-weight="700">weight ${all.weight} (${all.count} edges, cycles!)</text>`;
+
+          svg += '<text x="86" y="66" text-anchor="end" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">Kruskal MST</text>';
+          svg += `<rect x="96" y="54" width="${wMst.toFixed(1)}" height="16" rx="4" fill="${improved ? "#5fd3a7" : "#e4b363"}" fill-opacity="0.9"/>`;
+          if (improved) {
+            svg += `<text x="${(96 + wMst + 8).toFixed(1)}" y="65.5" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="9" font-weight="700">weight ${mst.weight} (${mst.count} edges, -${savePct}%!)</text>`;
+          } else {
+            svg += `<text x="104" y="65.5" fill="#0b0f17" font-family="ui-monospace,monospace" font-size="9" font-weight="700">weight ${mst.weight} (mesh stub)</text>`;
+          }
+
+          duelSvg.innerHTML = svg;
+          costAll.textContent = `W=${all.weight} (${all.count}e)`;
+          costMst.textContent = `W=${mst.weight} (${mst.count}e)`;
+          mstNote.textContent = improved
+            ? `Kruskal + Union-Find pruned 4 cycle edges — cutting cost from ${all.weight} to ${mst.weight} (-${savePct}%)!`
+            : `Both return weight ${all.weight}. Sort edges & guard cycles with Union-Find in algorithm.js!`;
+        }
+
+        stepBtn.addEventListener("click", () => {
+          if (accepted.size >= NODE_COUNT - 1 || stepIdx >= SORTED.length) return;
+          const e = SORTED[stepIdx];
+          if (uf.union(e.u, e.v)) {
+            accepted.add(stepIdx);
+            curWeight += e.w;
+            lastMsg = accepted.size === NODE_COUNT - 1
+              ? `ACCEPT ${e.u}–${e.v} (w=${e.w}) → MST DONE (W=${curWeight})!`
+              : `ACCEPT ${e.u}–${e.v} (w=${e.w}) — safe Cut edge!`;
+          } else {
+            rejected.add(stepIdx);
+            lastMsg = `REJECT ${e.u}–${e.v} (w=${e.w}) — Cycle Property!`;
+          }
+          stepIdx += 1;
+          renderGraph();
+        });
+
+        resetBtn.addEventListener("click", () => {
+          stepIdx = 0;
+          uf = createUnionFind(NODE_COUNT);
+          accepted = new Set();
+          rejected = new Set();
+          curWeight = 0;
+          lastMsg = "Next lightest edge: 0–1 (w=2)";
+          renderGraph();
+        });
+
+        runMstBtn.addEventListener("click", () => {
+          renderDuel();
+        });
+
+        renderGraph();
+        renderDuel();
+      study-notes.md: |
+        # Lesson 21 · Minimum Spanning Trees — Cut Property, Cycle Property, Kruskal & Prim
+
+        ## ကိုးကားစာအုပ်များ (Canonical Books)
+        1. **Jon Kleinberg & Éva Tardos**, *Algorithm Design* (2005), §4.5–4.7 (*Cut & Cycle Property, Kruskal + Union-Find, Clustering*)
+        2. **CLRS (4th ed.)**, Ch. 21 (*Minimum Spanning Trees — Theorem 21.1*)
+        3. **DPV**, *Algorithms* (2008), §5.1 (*Minimum Spanning Trees*)
+        4. **Robert Sedgewick & Kevin Wayne**, *Algorithms* (4th ed.), §4.3
+
+        ## ၁။ Tree Characterizations (Math from Scratch)
+        - Node $n$ ခုရှိ Graph တစ်ခုအတွက် အောက်ပါ ၃ ချက်မှ **မည်သည့် ၂ ချက်** ပြည့်စုံသည်ဖြစ်စေ ကျန် ၁ ချက် အလိုအလျောက် မှန်သည်:
+          1. Connected (ချိတ်ဆက်နေသည်) · 2. Acyclic (Cycle မရှိ) · 3. $|E| = n - 1$.
+
+        ## ₂။ Cut Property & Cycle Property (Cut-and-Paste Exchange Proof)
+        - **Cut Property (CLRS Thm. 21.1 / KT Thm. 4.17):** မည်သည့် Cut $(S, V \setminus S)$ ကိုမဆို ဖြတ်ကူးသည့် အပေါ့ဆုံး Edge $e$ သည် MST ထဲ အမြဲ ပါဝင်သည်။ (သက်သေ: $T$ ထဲ $e$ မပါလျှင် $T \cup \{e\}$ တွင် Cycle ဖြစ်ကာ အခြား Cut edge $e'$ ($w(e') > w(e)$) ကို ဖြုတ်လဲလိုက်လျှင် $T'$ သည် ပိုပေါ့သွား — Contradiction!)
+        - **Cycle Property:** မည်သည့် Cycle ပေါ်ကမဆို အလေးဆုံး Edge သည် MST ထဲ ဘယ်တော့မှ မပါဝင်ပါ။
+
+        ## ₃။ Kruskal vs Prim & Single-Link Clustering
+        - **Kruskal ($O(E \log V)$):** Edge များ စီပြီး **Lesson 12 Union-Find** ဖြင့် Cycle စစ်ကာ Forest ကြီးထွားစေသည်။
+        - **Prim ($O(E \log V)$):** **Lesson 07 Binary Min-Heap** ဖြင့် Single Tree တစ်ပင်တည်း Cut ချဲ့သွားသည်။
+        - **Single-Link $k$-Clustering (KT §4.7):** Kruskal ကို နောက်ဆုံး $k - 1$ edges မထည့်ဘဲ ရပ်လိုက်လျှင် Cluster များကြား အကွာအဝေး အများဆုံး ဖြစ်သည်။
+
+  slides:
+    - id: s1-cut-cycle-properties
+      contentType: html
+      name: "Tree Characterizations, Cut Property & Cycle Property Exchange Proofs"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg21a" cx="22%" cy="14%" r="85%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="62%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid21a" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg21a)"/>
+          <rect width="1600" height="900" fill="url(#grid21a)"/>
+
+          <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">MODULE 6 · LESSON 21 · MINIMUM SPANNING TREES</text>
+          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">The Universal Cut Property &amp; Cycle Property (CLRS Thm. 21.1)</text>
+          <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
+
+          <!-- Left: Cut Property Visual -->
+          <text x="84" y="232" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">I. THE CUT PROPERTY (LIGHTEST BRIDGE IS ALWAYS SAFE!)</text>
+
+          <!-- Partition S and V \ S -->
+          <ellipse cx="225" cy="450" rx="135" ry="150" fill="rgba(110,181,255,0.07)" stroke="#6eb5ff" stroke-width="1.8" stroke-dasharray="6 4"/>
+          <text x="225" y="330" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="18" font-weight="700">Subset S</text>
+
+          <ellipse cx="575" cy="450" rx="135" ry="150" fill="rgba(184,156,247,0.07)" stroke="#b89cf7" stroke-width="1.8" stroke-dasharray="6 4"/>
+          <text x="575" y="330" text-anchor="middle" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">V \ S</text>
+
+          <!-- Vertical Cut Line -->
+          <line x1="400" y1="274" x2="400" y2="626" stroke="#e4b363" stroke-width="2" stroke-dasharray="8 5"/>
+          <text x="400" y="264" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="15" font-weight="700">CUT (S, V \ S)</text>
+
+          <!-- Crossing edges: e* (lightest) vs e' (heavier in hypothetical MST) -->
+          <line x1="265" y1="396" x2="535" y2="396" stroke="#5fd3a7" stroke-width="4"/>
+          <rect x="348" y="376" width="104" height="30" rx="6" fill="#142925" stroke="#5fd3a7" stroke-width="1.8"/>
+          <text x="400" y="397" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">e* (min)</text>
+
+          <line x1="255" y1="510" x2="545" y2="510" stroke="#e87a6a" stroke-width="2.6" stroke-dasharray="6 4"/>
+          <rect x="342" y="492" width="116" height="30" rx="6" fill="#261822" stroke="#e87a6a" stroke-width="1.6"/>
+          <text x="400" y="513" text-anchor="middle" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="15">e' (heavier)</text>
+
+          <!-- Tree path inside S and V\S -->
+          <line x1="265" y1="396" x2="180" y2="455" stroke="#6eb5ff" stroke-width="2.4"/>
+          <line x1="180" y1="455" x2="255" y2="510" stroke="#6eb5ff" stroke-width="2.4"/>
+          <line x1="535" y1="396" x2="620" y2="455" stroke="#b89cf7" stroke-width="2.4"/>
+          <line x1="620" y1="455" x2="545" y2="510" stroke="#b89cf7" stroke-width="2.4"/>
+
+          <circle cx="265" cy="396" r="16" fill="#151d2e" stroke="#6eb5ff" stroke-width="2.2"/>
+          <circle cx="180" cy="455" r="15" fill="#151d2e" stroke="#6eb5ff" stroke-width="2"/>
+          <circle cx="255" cy="510" r="16" fill="#151d2e" stroke="#6eb5ff" stroke-width="2.2"/>
+          <circle cx="535" cy="396" r="16" fill="#151d2e" stroke="#b89cf7" stroke-width="2.2"/>
+          <circle cx="620" cy="455" r="15" fill="#151d2e" stroke="#b89cf7" stroke-width="2"/>
+          <circle cx="545" cy="510" r="16" fill="#151d2e" stroke="#b89cf7" stroke-width="2.2"/>
+
+          <text x="84" y="676" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">CUT-AND-PASTE EXCHANGE: T' = (T ∪ {e*}) \ {e'}</text>
+          <text x="84" y="716" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">Still connected, still |V|−1 edges, STRICTLY CHEAPER if w(e*) &lt; w(e')!</text>
+
+          <line x1="766" y1="210" x2="766" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <!-- Right: Tree Characterizations & Cycle Property -->
+          <text x="820" y="232" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19" font-weight="700">II. TREE CHARACTERIZATIONS (MATH FROM SCRATCH)</text>
+          <text x="820" y="274" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">For any n-vertex undirected graph, ANY TWO imply the third:</text>
+          <text x="848" y="318" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="20">1. G is Connected</text>
+          <text x="848" y="356" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="20">2. G is Acyclic (no cycles)</text>
+          <text x="848" y="394" fill="#e4b363" font-family="ui-monospace,monospace" font-size="20">3. G has exactly |E| = n − 1 edges</text>
+
+          <line x1="820" y1="436" x2="1500" y2="436" stroke="rgba(242,237,228,0.14)"/>
+
+          <text x="820" y="486" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="19" font-weight="700">III. THE CYCLE PROPERTY (DUAL THEOREM — KT §4.5)</text>
+          <text x="820" y="530" fill="#f6f1e7" font-family="system-ui,sans-serif" font-size="21">The strictly HEAVIEST edge on ANY cycle C NEVER belongs to the MST!</text>
+          <text x="820" y="574" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">• Proof: Deleting heaviest edge f from MST T splits T into two halves;</text>
+          <text x="840" y="610" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">cycle C must cross that cut via some lighter edge e (w(e) &lt; w(f))!</text>
+          <text x="820" y="662" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="19">Notice: Graphic Matroid (Lesson 15!) guarantees BOTH properties!</text>
+
+          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: CLRS 4e Ch. 21 (Theorem 21.1) · Kleinberg &amp; Tardos §4.5 (Theorems 4.17 &amp; 4.20) · DPV §5.1</text>
+        </svg>
+
+    - id: s2-kruskal-prim-clustering
+      contentType: html
+      name: "Kruskal (Union-Find) vs Prim (Min-Heap) & Single-Link k-Clustering"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg21b" cx="50%" cy="12%" r="88%">
+              <stop offset="0%" stop-color="#192136"/>
+              <stop offset="65%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid21b" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg21b)"/>
+          <rect width="1600" height="900" fill="url(#grid21b)"/>
+
+          <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">TWO CLASSIC IMPLEMENTATIONS + DATA SCIENCE CLUSTERING</text>
+          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">Kruskal (Lesson 12 DSU) vs Prim (Lesson 07 Heap) &amp; k-Clustering</text>
+          <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
+
+          <text x="84" y="232" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">01 · KRUSKAL'S ALGORITHM (1956)</text>
+          <text x="84" y="274" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Sort all E edges ascending: O(E log E)</text>
+          <text x="84" y="312" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Scan edges: if find(u) ≠ find(v),</text>
+          <text x="102" y="346" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">union(u, v) and add edge to MST!</text>
+          <text x="84" y="394" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18">Time: O(E log V) + O(E · α(V))</text>
+          <text x="84" y="444" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="19">• Best for SPARSE graphs &amp; pre-sorted</text>
+          <text x="102" y="478" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="19">edge lists — grows multiple trees</text>
+          <text x="102" y="512" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="19">merging via Cut Property!</text>
+
+          <line x1="542" y1="210" x2="542" y2="740" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <text x="582" y="232" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">02 · PRIM'S ALGORITHM (1957)</text>
+          <text x="582" y="274" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Grow ONE tree S from arbitrary root s.</text>
+          <text x="582" y="312" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Binary Min-Heap extracts cheapest</text>
+          <text x="600" y="346" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">edge crossing cut (S, V \ S) each step!</text>
+          <text x="582" y="394" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18">Binary Heap: O(E log V)</text>
+          <text x="582" y="428" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="18">Dense Matrix (no heap): O(V²)!</text>
+          <text x="582" y="478" fill="#6eb5ff" font-family="system-ui,sans-serif" font-size="19">• Beats Kruskal on DENSE graphs</text>
+          <text x="600" y="512" fill="#6eb5ff" font-family="system-ui,sans-serif" font-size="19">(|E| ≈ V²) where O(V²) &lt; O(V² log V)!</text>
+
+          <line x1="1044" y1="210" x2="1044" y2="740" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <text x="1084" y="232" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">03 · MAX-SPACING k-CLUSTERING</text>
+          <text x="1084" y="274" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">Kleinberg &amp; Tardos §4.7 Theorem 4.26:</text>
+          <text x="1084" y="318" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Run Kruskal on point distances, but</text>
+          <text x="1102" y="352" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">STOP early when k components remain</text>
+          <text x="1102" y="386" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">(equivalently: delete k−1 heaviest MST</text>
+          <text x="1102" y="420" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">edges!).</text>
+          <text x="1084" y="470" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="19">• Provably MAXIMIZES the minimum</text>
+          <text x="1102" y="504" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="19">spacing between distinct clusters!</text>
+          <text x="1084" y="556" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="18.5">• Used in biology phylogenetics &amp; ML!</text>
+
+          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: Kleinberg &amp; Tardos §4.6–4.7 · CLRS 4e §21.2 · Sedgewick &amp; Wayne §4.3</text>
+        </svg>
+
+    - id: s3-mst-engineering
+      contentType: html
+      name: "Senior Engineering — Borůvka Parallel MST, Karger-Klein-Tarjan O(E) & Bottleneck Paths"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg21c" cx="50%" cy="12%" r="88%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="65%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid21c" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg21c)"/>
+          <rect width="1600" height="900" fill="url(#grid21c)"/>
+
+          <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">SENIOR NETWORK ENGINEERING · PARALLEL &amp; LINEAR-TIME MST</text>
+          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">Borůvka's Parallel Rounds, Randomized O(E) MST &amp; Bottleneck Paths</text>
+          <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
+
+          <text x="84" y="232" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">01 · BORŮVKA'S ALGORITHM (1926)</text>
+          <text x="84" y="274" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• The OLDEST MST algorithm (1926, Czech</text>
+          <text x="102" y="308" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">electrical power grid design)!</text>
+          <text x="84" y="356" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Each round, EVERY component picks its</text>
+          <text x="102" y="390" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">lightest outgoing edge SIMULTANEOUSLY!</text>
+          <text x="84" y="438" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18">Components halve each round ⇒ log₂ V rounds!</text>
+          <text x="84" y="488" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="19">• Naturally parallel on GPUs &amp; Spark!</text>
+
+          <line x1="542" y1="210" x2="542" y2="740" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <text x="582" y="232" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">02 · KARGER–KLEIN–TARJAN O(E)</text>
+          <text x="582" y="274" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Can MST beat O(E log V) sorting?</text>
+          <text x="582" y="318" fill="#6eb5ff" font-family="system-ui,sans-serif" font-size="19">• Karger, Klein &amp; Tarjan (1995) combined</text>
+          <text x="600" y="352" fill="#6eb5ff" font-family="system-ui,sans-serif" font-size="19">2 Borůvka rounds + random edge sampling</text>
+          <text x="600" y="386" fill="#6eb5ff" font-family="system-ui,sans-serif" font-size="19">+ Cycle-Property filtering to achieve</text>
+          <text x="600" y="424" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19" font-weight="700">O(V + E) EXPECTED LINEAR TIME!</text>
+          <text x="582" y="476" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="18.5">• Deterministic O(E) MST remains one of</text>
+          <text x="600" y="510" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="18.5">CS's famous open problems!</text>
+
+          <line x1="1044" y1="210" x2="1044" y2="740" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <text x="1084" y="232" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">03 · MINIMAX BOTTLENECK PATHS</text>
+          <text x="1084" y="274" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Every MST is ALSO a Minimum Bottleneck</text>
+          <text x="1102" y="308" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">Spanning Tree (minimizes max edge on any</text>
+          <text x="1102" y="342" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">u → v path — e.g. max bridge height or</text>
+          <text x="1102" y="376" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">max bandwidth network routing!).</text>
+          <text x="1084" y="432" fill="#e87a6a" font-family="system-ui,sans-serif" font-size="19">• Caution: MST does NOT give shortest</text>
+          <text x="1102" y="466" fill="#e87a6a" font-family="system-ui,sans-serif" font-size="19">root-to-node paths — that's Lesson 22</text>
+          <text x="1102" y="500" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18" font-weight="700">(Dijkstra &amp; Bellman-Ford)!</text>
+
+          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: Borůvka (1926) · Karger–Klein–Tarjan (1995) JACM · CLRS 4e Ch. 21</text>
+        </svg>
+
+    - id: s4-recap
+      contentType: html
+      name: "Lesson 21 Recap & Canonical Book References"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg21d" cx="20%" cy="20%" r="80%">
+              <stop offset="0%" stop-color="#172033"/>
+              <stop offset="100%" stop-color="#0b0f17"/>
+            </radialGradient>
+            <pattern id="grid21d" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <style>
+            .title{font:700 42px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .h2{font:700 24px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f2ede4}
+            .body{font:500 19.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#c6cedb}
+            .tag{font:700 17px ui-monospace,monospace;letter-spacing:2px;fill:#5fd3a7}
+            .cite{font:600 16px ui-monospace,monospace;fill:#8c96a8}
+          </style>
+          <rect width="1600" height="900" fill="url(#bg21d)"/>
+          <rect width="1600" height="900" fill="url(#grid21d)"/>
+
+          <text x="90" y="76" class="tag">LESSON 21 RECAP · MINIMUM SPANNING TREES</text>
+          <text x="90" y="136" class="title">Minimum Spanning Trees အနှစ်ချုပ် ၄ ချက်</text>
+          <line x1="90" y1="162" x2="1510" y2="162" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <text x="90" y="232" class="h2" fill="#5fd3a7">၁။ Universal Cut Property &amp; Cycle Property</text>
+          <text x="90" y="270" class="body">Cut ပေါ်က အပေါ့ဆုံး Edge အမြဲ Safe · Cycle ပေါ်က အလေးဆုံး Edge ဘယ်တော့မှ မပါ</text>
+          <line x1="90" y1="302" x2="770" y2="302" stroke="rgba(242,237,228,0.1)"/>
+
+          <text x="90" y="358" class="h2" fill="#e4b363">၂။ Kruskal + Union-Find (O(E log V))</text>
+          <text x="90" y="396" class="body">Full Mesh 9 edges (W=45) မှ Cycle 4 ခု ပယ်ပြီး MST 5 edges (W=18, -60%!) ရ</text>
+          <line x1="90" y1="428" x2="770" y2="428" stroke="rgba(242,237,228,0.1)"/>
+
+          <text x="90" y="484" class="h2" fill="#6eb5ff">၃။ Prim (Binary Heap / Dense O(V²)) &amp; k-Clustering</text>
+          <text x="90" y="522" class="body">Dense graph တွင် Prim O(V²) · Kruskal စောရပ်လျှင် Max-Spacing k-Clustering ရ</text>
+          <line x1="90" y1="554" x2="770" y2="554" stroke="rgba(242,237,228,0.1)"/>
+
+          <text x="90" y="610" class="h2" fill="#b89cf7">၄။ Borůvka Parallel &amp; Karger–Klein–Tarjan O(E)</text>
+          <text x="90" y="648" class="body">Parallel MST log₂ V rounds · MST ≠ Shortest-Path Tree (Next Lesson 22!)</text>
+
+          <line x1="825" y1="196" x2="825" y2="755" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <text x="870" y="232" class="tag" fill="#e4b363">CANONICAL BOOK REFERENCES</text>
+          <text x="870" y="294" class="h2">• Kleinberg &amp; Tardos — §4.5–4.7</text>
+          <text x="894" y="328" class="body">Cut/Cycle Property, Kruskal &amp; Clustering</text>
+          <text x="870" y="394" class="h2">• CLRS (4th ed.) — Ch. 21</text>
+          <text x="894" y="428" class="body">Theorem 21.1, Kruskal &amp; Prim</text>
+          <text x="870" y="494" class="h2">• DPV §5.1 · Sedgewick §4.3</text>
+          <text x="894" y="528" class="body">Minimum Spanning Trees &amp; Cut Proof</text>
+          <line x1="870" y1="588" x2="1485" y2="588" stroke="rgba(242,237,228,0.14)"/>
+          <text x="870" y="650" class="h2" fill="#5fd3a7">Next Lesson 22 → Dijkstra, DAG-SP &amp; Bellman-Ford</text>
+
+          <line x1="90" y1="802" x2="1510" y2="802" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
+          <text x="90" y="842" class="cite">Algorithm Analysis &amp; Design (Burmese) · Lesson 21 Complete — Edit edge weights in GRAPH_EDGES to test Cut Property!</text>
+        </svg>
+
+  whiteboardAssets:
+    # Cut-and-Paste Exchange Proof for Cut Property (strictly inside 250..1100, 150..650)
+    - {
+        id: ms-title,
+        kind: text,
+        x: 265,
+        y: 162,
+        width: 820,
+        height: 46,
+        text: "CLRS Thm. 21.1: Cut-and-Paste MST Proof",
+        fontSize: 36,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: ms-b1,
+        kind: rectangle,
+        x: 265,
+        y: 232,
+        width: 390,
+        height: 146,
+        rounded: true,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: ms-b1t,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 252,
+        width: 390,
+        height: 36,
+        text: "Suppose MST T skips e*",
+        fontSize: 28,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: ms-b1f,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 304,
+        width: 390,
+        height: 36,
+        text: "T + {e*} forms a cycle",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: ms-arr,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 660,
+        y: 288,
+        width: 42,
+        height: 32,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: ms-b2,
+        kind: rectangle,
+        x: 708,
+        y: 232,
+        width: 380,
+        height: 146,
+        rounded: true,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: ms-b2t,
+        kind: text,
+        align: center,
+        x: 708,
+        y: 252,
+        width: 380,
+        height: 36,
+        text: "Cycle crosses cut again",
+        fontSize: 28,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: ms-b2f,
+        kind: text,
+        align: center,
+        x: 708,
+        y: 304,
+        width: 380,
+        height: 36,
+        text: "via e' with w(e') > w(e*)",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: ms-bot,
+        kind: rectangle,
+        x: 265,
+        y: 416,
+        width: 823,
+        height: 160,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: ms-bot1,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 440,
+        width: 823,
+        height: 38,
+        text: "Swap: T' = (T + {e*}) - {e'} => w(T') < w(T)!",
+        fontSize: 28,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: ms-bot2,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 500,
+        width: 823,
+        height: 38,
+        text: "Contradiction! Lightest cut edge e* MUST be in MST!",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: ms-chk,
+        kind: freedraw,
+        stroke: check,
+        x: 1034,
+        y: 438,
+        width: 42,
+        height: 42,
+        strokeColor: "#2f9e44",
+      }
+
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 9621
+
+runtime:
+  kind: webcontainer
+  adapterVersion: 1
+  defaultMode: live
+  initCommand: pnpm install
+  runCommand: pnpm dev
+  expectedPort: 5173
+  environment: {}
+
+scenes:
+  - id: cut-and-cycle-properties
+    chapter: "Tree Characterizations၊ Cut Property နဲ့ Cycle Property သက်သေပြချက်"
+    narration: >-
+      [[mark:s1-start]] မင်္ဂလာပါ ခင်ဗျာ။ Algorithm Analysis and Design Module 6 ရဲ့
+      သင်ခန်းစာ ၂၁ — Minimum Spanning Trees ကနေ ကြိုဆိုပါတယ်။
+      [[mark:s1-books]] ဒီသင်ခန်းစာကို Kleinberg နဲ့ Tardos အခန်း ၄ ဒသမ ၅ ကနေ ၄ ဒသမ ၇၊
+      CLRS အခန်း ၂၁၊ DPV အခန်း ၅ ဒသမ ၁ နဲ့ Sedgewick နဲ့ Wayne အခန်း ၄ ဒသမ ၃ တို့အပေါ်
+      အခြေခံထားပါတယ်။
+      [[mark:s1-cut]] ဘယ်ဘက်က Cut Property ပုံကို ကြည့်ပါ။ Vertex တွေကို ဘယ်လိုပဲ နှစ်ခြမ်း S နဲ့
+      V minus S ပိုင်းဖြတ်လိုက်ပါစေ အဲဒီ Cut ကို ဖြတ်ကူးနေတဲ့ Edge တွေထဲက အပေါ့ဆုံး Edge e star ဟာ
+      Minimum Spanning Tree ထဲမှာ အမြဲ ပါဝင်ရပါမယ်။
+      [[mark:s1-cyc]] ညာဘက်မှာတော့ Tree ဂုဏ်သတ္တိသုံးချက် — Connected၊ Acyclic နဲ့ n minus 1 edges
+      ထဲက နှစ်ချက်မှန်ရင် တတိယအချက် အလိုအလျောက် မှန်ကြောင်းနဲ့ Cycle Property — Cycle ပေါ်က
+      အလေးဆုံး Edge ဟာ MST ထဲ ဘယ်တော့မှ မပါနိုင်ကြောင်း တွေ့ရပါမယ်။ ဒီ Cut Property ကို Whiteboard မှာ
+      Cut-and-Paste Exchange Proof နဲ့ အခုပဲ သက်သေပြကြမယ်။
+    sources:
+      - {
+          title: "CLRS 4th ed. — Ch. 21 (Theorem 21.1 Safe Light Edge Crossing a Cut)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+      - {
+          title: "Kleinberg & Tardos — Algorithm Design, §4.5 (Cut & Cycle Property)",
+          url: "https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259",
+        }
+    actions:
+      - {
+          id: show-s1,
+          type: slide.show,
+          at: { mark: s1-start, offsetMs: -400 },
+          slideId: s1-cut-cycle-properties,
+        }
+      - id: start-runtime
+        type: runtime.start
+        at: { mark: s1-books }
+        timeoutMs: 45000
+        retry: { maxAttempts: 2, delayMs: 500 }
+      - { id: pt-s1-c, type: slide.point, at: { mark: s1-cut }, target: { x: 0.25, y: 0.50 } }
+      - { id: pt-s1-y, type: slide.point, at: { mark: s1-cyc }, target: { x: 0.74, y: 0.50 } }
+
+  - id: exchange-proof-kruskal-prim
+    chapter: "Cut-and-Paste Exchange Proof၊ Kruskal (Union-Find) နဲ့ Prim (Min-Heap)"
+    narration: >-
+      [[mark:wb-open]] CLRS Theorem 21.1 ကို Whiteboard ပေါ်မှာ Contradiction နဲ့
+      Cut-and-Paste Exchange သက်သေပြကြမယ်။
+      [[mark:wb-b1]] အကောင်းဆုံး MST T ထဲမှာ Cut ရဲ့ အပေါ့ဆုံး Edge e star မပါဘူးလို့ ဆန့်ကျင်ဘက်
+      ယူဆလိုက်ပါ။ T ထဲကို e star ထည့်လိုက်ရင် Cycle တစ်ခု ဖြစ်ပေါ်လာပါမယ်။
+      [[mark:wb-b2]] Cycle ဆိုတာ Cut ကို တစ်ခါဖြတ်သွားရင် ပြန်ကူးရမှာမို့ အဲဒီ Cycle ပေါ်မှာ e star ထက်
+      ပိုလေးတဲ့ နောက်ထပ် Cut Edge e prime တစ်ခု ရှိနေရပါမယ်။
+      [[mark:wb-bot]] အခု e prime ကို ဖြုတ်ပြီး e star နဲ့ လဲလှယ်ကာ T prime ဆောက်လိုက်ရင်
+      Spanning Tree ဖြစ်မြဲဖြစ်ပြီး အလေးချိန် ပိုပေါ့သွားလို့ T ဟာ MST ဖြစ်တယ်ဆိုတာနဲ့ ဆန့်ကျင်သွားပါပြီ။
+      ဒါကြောင့် အပေါ့ဆုံး Cut Edge e star ဟာ MST ထဲ အမြဲ ပါရပါမယ်။
+      [[mark:s2-open]] ဒီ Cut Property တစ်ခုတည်းကနေ Kruskal၊ Prim နဲ့ k-Clustering ဘယ်လို ထွက်လာသလဲ
+      Slide မှာ ကြည့်ကြမယ်။
+      [[mark:s2-kp]] ဘယ်ဘက် Kruskal က Edge တွေ စီပြီး သင်ခန်းစာ ၁၂ က Union-Find နဲ့ Cycle စစ်ကာ
+      O of E log V နဲ့ Forest ချဲ့သွားပါတယ်။ အလယ် Prim ကတော့ သင်ခန်းစာ ၇ က Binary Min-Heap နဲ့
+      သစ်ပင်တစ်ပင်တည်း Cut ချဲ့သွားပြီး Dense Graph မှာတော့ O of V squared နဲ့ Kruskal ထက် ပိုမြန်ပါတယ်။
+      [[mark:s2-cl]] ညာဘက် Kleinberg and Tardos Section 4.7 ရဲ့ Maximum-Spacing k-Clustering ကတော့
+      Kruskal ကို နောက်ဆုံး k minus 1 edges မထည့်ဘဲ ရပ်လိုက်ရုံနဲ့ Cluster တွေကြား အကွာအဝေး
+      အများဆုံး ဖြစ်အောင် ခွဲပေးနိုင်တာပါ။
+      [[mark:open-lab]] ကဲ၊ ညာဘက် Live Interactive Lab ကို ဖွင့်ပြီး 6-Node Fiber Network မှာ
+      Kruskal က Cut edge တွေ လက်ခံပြီး Cycle edge ကို ပယ်ချသွားပုံကို တိုက်ရိုက် နှိပ်ကြည့်ကာ
+      algorithm.js ထဲမှာ Kruskal Union-Find ကို ရေးထည့် စမ်းသပ်ကြည့်ကြရအောင်ပါ။
+    sources:
+      - {
+          title: "Kleinberg & Tardos — Algorithm Design, §4.6–4.7 (Kruskal, Union-Find & Clustering)",
+          url: "https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259",
+        }
+      - {
+          title: "CLRS 4th ed. — §21.2 (The Algorithms of Kruskal and Prim)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: close-s1, type: slide.close, at: { mark: wb-open } }
+      - {
+          id: wb-open,
+          type: whiteboard.apply,
+          at: { mark: wb-open },
+          open: true,
+          upsertIds: [ms-title],
+          drawMs: 700,
+        }
+      - {
+          id: wb-b1,
+          type: whiteboard.apply,
+          at: { mark: wb-b1 },
+          upsertIds: [ms-b1, ms-b1t, ms-b1f],
+          drawMs: 1100,
+        }
+      - {
+          id: wb-b2,
+          type: whiteboard.apply,
+          at: { mark: wb-b2 },
+          upsertIds: [ms-arr, ms-b2, ms-b2t, ms-b2f],
+          drawMs: 1300,
+        }
+      - {
+          id: wb-bot,
+          type: whiteboard.apply,
+          at: { mark: wb-bot },
+          upsertIds: [ms-bot, ms-bot1, ms-bot2, ms-chk],
+          drawMs: 1300,
+        }
+      - { id: wb-close, type: whiteboard.apply, at: { mark: s2-open }, open: false }
+      - {
+          id: show-s2,
+          type: slide.show,
+          at: { mark: s2-open },
+          slideId: s2-kruskal-prim-clustering,
+        }
+      - { id: pt-s2-kp, type: slide.point, at: { mark: s2-kp }, target: { x: 0.36, y: 0.44 } }
+      - { id: pt-s2-cl, type: slide.point, at: { mark: s2-cl }, target: { x: 0.81, y: 0.44 } }
+      - { id: close-s2, type: slide.close, at: { mark: open-lab } }
+      - id: wait-ready
+        type: runtime.waitForReady
+        at: { mark: open-lab }
+        timeoutMs: 30000
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: open-preview
+        type: preview.open
+        at: { afterAction: wait-ready }
+        timeoutMs: 10000
+        mode: docked
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: expect-lab-title
+        type: expect.preview
+        at: { afterAction: open-preview }
+        timeoutMs: 5000
+        target: { by: testId, value: lab-title }
+        textContains: "MST Cut Property"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: collapse-dock
+        type: runtime.collapseDock
+        at: { afterAction: expect-lab-title }
+
+  - id: live-kruskal-step-and-code
+    chapter: "လက်တွေ့ Lab — Cut vs Cycle Property Stepper နဲ့ Kruskal Union-Find ကုဒ်"
+    narration: >-
+      [[mark:l1-open]] ညာဘက် Live Lab အပေါ်ပိုင်း 6-node network မှာ Kruskal အဆင့်ဆင့်
+      edge ရွေးပုံကို နှိပ်ကြည့်မယ်။
+      [[mark:l1-e1]] ပထမ Step Edge — အပေါ့ဆုံး 0-1 weight 2 ကို Safe Cut edge အဖြစ် ယူလိုက်ပါပြီ။
+      [[mark:l1-e2]] ဒုတိယ — 1-2 weight 3 ကို ထပ်ယူလိုက်ပါပြီ။
+      [[mark:l1-e3]] တတိယ — 0-3 weight 4 ကို ထပ်ယူလိုက်ပါပြီ။
+      [[mark:l1-e4]] စတုတ္ထ — 2-4 weight 4 ကို ထပ်ယူလို့ Edge ၄ ခု ရှိသွားပါပြီ။
+      [[mark:l1-e5]] ပဉ္စမတစ်ချက်ကို သေချာကြည့်ပါ — 1-3 weight 5 ဟာ 0-1-3 Cycle ဖြစ်နေလို့
+      Cycle Property အရ အနီရောင်နဲ့ ချက်ချင်း REJECT ပစ်လိုက်ပါပြီ။
+      [[mark:l1-e6]] ဆဋ္ဌမတစ်ချက် — 4-5 weight 5 ကို ယူလိုက်တာနဲ့ Edge ၅ ခု ပြည့်ပြီး စုစုပေါင်း
+      Weight ၁၈ နဲ့ MST ပြီးဆုံးသွားပါပြီ။
+      [[mark:l1-m1]] အောက်ဘက်မှာ Build MST နှိပ်ကြည့်မယ်။ Full Mesh ၉ ကြောင်းက Weight ၄၅ ကုန်နေပါတယ်။
+      [[mark:l1-sel]] အခု ဘယ်ဘက် algorithm.js ထဲက solveKruskalMST ဖန်ရှင်ကို ကြည့်ပါ။
+      [[mark:l1-type]] Edge တွေကို weight အလိုက် စီပြီး createUnionFind နဲ့ Cycle စစ်ကာ
+      MST ၅ ကြောင်း စုပေးမယ့် Kruskal loop ကို အခုပဲ တိုက်ရိုက် ထည့်ရေးလိုက်မယ်။
+      [[mark:l1-m2]] ကဲ၊ Build MST ပြန်နှိပ်ကြည့်မယ်။ [[mark:l1-res]] ကြည့်လိုက်ပါ။
+      Kruskal plus Union-Find ဟာ Cycle edge ၄ ခုကို ဖြတ်ထုတ်ပြီး ကုန်ကျစရိတ် ၄၅ ကနေ ၁၈ —
+      ၆၀ ရာခိုင်နှုန်း သက်သာသွားကြောင်း တိုက်ရိုက် အတည်ပြုလိုက်ပါပြီ။
+    sources:
+      - {
+          title: "CLRS 4th ed. — §21.2 (MST-KRUSKAL with Disjoint-Set Union)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: open-algo, type: workspace.openFile, at: { mark: l1-open }, path: algorithm.js }
+      - {
+          id: pt-mst,
+          type: preview.point,
+          at: { mark: l1-open },
+          target: { by: testId, value: mst-panel },
+        }
+      - id: click-e1
+        type: preview.click
+        at: { mark: l1-e1 }
+        timeoutMs: 5000
+        target: { by: testId, value: step-edge-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-e1
+        type: expect.preview
+        at: { afterAction: click-e1 }
+        timeoutMs: 5000
+        target: { by: testId, value: mst-meta }
+        textContains: "1 / 5"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-e2
+        type: preview.click
+        at: { mark: l1-e2 }
+        timeoutMs: 5000
+        target: { by: testId, value: step-edge-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-e2
+        type: expect.preview
+        at: { afterAction: click-e2 }
+        timeoutMs: 5000
+        target: { by: testId, value: mst-meta }
+        textContains: "2 / 5"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-e3
+        type: preview.click
+        at: { mark: l1-e3 }
+        timeoutMs: 5000
+        target: { by: testId, value: step-edge-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-e3
+        type: expect.preview
+        at: { afterAction: click-e3 }
+        timeoutMs: 5000
+        target: { by: testId, value: mst-meta }
+        textContains: "3 / 5"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-e4
+        type: preview.click
+        at: { mark: l1-e4 }
+        timeoutMs: 5000
+        target: { by: testId, value: step-edge-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-e4
+        type: expect.preview
+        at: { afterAction: click-e4 }
+        timeoutMs: 5000
+        target: { by: testId, value: mst-meta }
+        textContains: "4 / 5"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-e5
+        type: preview.click
+        at: { mark: l1-e5 }
+        timeoutMs: 5000
+        target: { by: testId, value: step-edge-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-e5
+        type: expect.preview
+        at: { afterAction: click-e5 }
+        timeoutMs: 5000
+        target: { by: testId, value: mst-status }
+        textContains: "REJECT"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-e6
+        type: preview.click
+        at: { mark: l1-e6 }
+        timeoutMs: 5000
+        target: { by: testId, value: step-edge-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-e6
+        type: expect.preview
+        at: { afterAction: click-e6 }
+        timeoutMs: 5000
+        target: { by: testId, value: mst-meta }
+        textContains: "W = 18"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-m1
+        type: preview.click
+        at: { mark: l1-m1 }
+        timeoutMs: 5000
+        target: { by: testId, value: run-mst-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-45
+        type: expect.preview
+        at: { afterAction: click-m1 }
+        timeoutMs: 5000
+        target: { by: testId, value: cost-all }
+        textContains: "W=45"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: sel-kr
+        type: editor.select
+        at: { mark: l1-sel }
+        target:
+          file: algorithm.js
+          text: "export function solveKruskalMST(n = NODE_COUNT, edges = GRAPH_EDGES) {"
+          occurrence: 1
+      - id: type-kr
+        type: editor.type
+        at: { mark: l1-type }
+        cadence: block
+        target:
+          file: algorithm.js
+          after: "export function solveKruskalMST(n = NODE_COUNT, edges = GRAPH_EDGES) {\n"
+          occurrence: 1
+        text: |
+          const sorted = [...edges].sort((a, b) => a.w - b.w);
+          const dsu = createUnionFind(n);
+          let weight = 0;
+          let count = 0;
+          for (const e of sorted) {
+            if (dsu.union(e.u, e.v)) {
+              weight += e.w;
+              count += 1;
+              if (count === n - 1) break;
+            }
+          }
+          return { weight, count };
+      - id: expect-reload
+        type: expect.preview
+        at: { afterAction: type-kr }
+        timeoutMs: 8000
+        target: { by: testId, value: lab-title }
+        textContains: "MST Cut Property"
+        retry: { maxAttempts: 3, delayMs: 500 }
+      - id: click-m2
+        type: preview.click
+        at: { mark: l1-m2 }
+        timeoutMs: 5000
+        target: { by: testId, value: run-mst-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-18
+        type: expect.preview
+        at: { afterAction: click-m2 }
+        timeoutMs: 5000
+        target: { by: testId, value: cost-mst }
+        textContains: "W=18"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - {
+          id: pt-duel,
+          type: preview.point,
+          at: { mark: l1-res },
+          target: { by: testId, value: duel-panel },
+        }
+
+  - id: senior-mst-engineering
+    chapter: "Senior Engineering — Borůvka Parallel MST၊ Karger-Klein-Tarjan O(E) နဲ့ Bottleneck Paths"
+    narration: >-
+      [[mark:s3-open]] MST ဟာ Kruskal နဲ့ Prim တင် မကဘဲ Parallel Computing နဲ့ သီအိုရီနယ်ပယ်မှာ
+      ဘယ်လောက်အထိ တိုးတက်နေပြီလဲ သုံးချက် ကြည့်ကြမယ်။
+      [[mark:s3-bor]] ပထမ — ၁၉၂၆ ခုနှစ် ချက်လျှပ်စစ်ဓာတ်အားလိုင်း ဒီဇိုင်းအတွက် ထွင်ခဲ့တဲ့ Borůvka
+      Algorithm ပါ။ အကျော့တိုင်း Component တိုင်းက မိမိရဲ့ အပေါ့ဆုံး ထွက်ပေါက် edge ကို ပြိုင်တူ
+      ရွေးလိုက်လို့ အစုအရေအတွက် ထက်ဝက်ကျသွားကာ log base 2 of V rounds တည်းနဲ့ GPU နဲ့ Spark မှာ
+      Parallel ပြေးနိုင်ပါတယ်။
+      [[mark:s3-kkt]] ဒုတိယ — ၁၉၉၅ မှာ Karger၊ Klein နဲ့ Tarjan တို့က Borůvka ၂ ကျော့နဲ့ Random
+      Sampling ကို Cycle Property နဲ့ ပေါင်းစပ်ပြီး O of V plus E Expected Linear Time MST ကို
+      သက်သေပြခဲ့ပါတယ်။
+      [[mark:s3-bot]] တတိယ — MST ဟာ u ကနေ v သွားတဲ့ လမ်းပေါ်က အကြီးဆုံး bottleneck edge ကိုပါ
+      အနည်းဆုံး ဖြစ်စေပါတယ်။ ဒါပေမဲ့ သတိထားရမှာက MST ဟာ Root ကနေ Node တိုင်းဆီ အတိုဆုံးလမ်း
+      Shortest-Path Tree မဟုတ်ပါဘူး — အဲဒါကို သင်ခန်းစာ ၂၂ မှာ ချက်ချင်း ဆက်သင်ကြပါမယ်။
+    sources:
+      - {
+          title: "Karger, Klein & Tarjan (1995) — JACM 42(2): A Randomized Linear-Time Algorithm to Find Minimum Spanning Trees",
+          url: "https://dl.acm.org/doi/10.1145/201019.201022",
+        }
+    actions:
+      - { id: show-s3, type: slide.show, at: { mark: s3-open }, slideId: s3-mst-engineering }
+      - { id: pt-s3-1, type: slide.point, at: { mark: s3-bor }, target: { x: 0.19, y: 0.44 } }
+      - { id: pt-s3-2, type: slide.point, at: { mark: s3-kkt }, target: { x: 0.50, y: 0.44 } }
+      - { id: pt-s3-3, type: slide.point, at: { mark: s3-bot }, target: { x: 0.81, y: 0.44 } }
+
+  - id: recap-and-handover
+    chapter: "အနှစ်ချုပ်နဲ့ ကိုယ်တိုင် စမ်းသပ်ရမယ့် လေ့ကျင့်ခန်း"
+    narration: >-
+      [[mark:s4-open]] သင်ခန်းစာ ၂၁ ရဲ့ အနှစ်ချုပ် ၄ ချက်ကို ပြန်စုစည်းကြည့်မယ်။
+      [[mark:s4-12]] ပထမ — Cut Property နဲ့ Cycle Property နှစ်ခုကို Cut-and-Paste Exchange Proof နဲ့
+      သက်သေပြခဲ့ပါတယ်။ ဒုတိယ — Kruskal plus Union-Find ဖြင့် Mesh ၉ ကြောင်း ၄၅ မှ MST ၅ ကြောင်း
+      ၁၈ အထိ ၆၀ ရာခိုင်နှုန်း လျှော့ချနိုင်ခဲ့ပါတယ်။
+      [[mark:s4-34]] တတိယ — Dense graph မှာ Prim O of V squared ပိုမြန်ပြီး Kruskal စောရပ်ရင်
+      Max-Spacing k-Clustering ရပါတယ်။ စတုတ္ထ — Borůvka Parallel MST နဲ့ Karger-Klein-Tarjan O of E
+      အထိ တိုးတက်နေပါပြီ။
+      [[mark:s4-try]] အခု Pause လုပ်ပြီး algorithm.js ထဲက GRAPH_EDGES မှာ edge 1-3 ရဲ့ weight 5 ကို
+      1 ပြောင်းကာ Build MST နှိပ်ပြီး ဘယ် Cut edge ပြောင်းသွားမလဲ ကိုယ်တိုင် စမ်းကြည့်ပါ။
+      [[mark:s4-next]] နောက်သင်ခန်းစာ ၂၂ မှာ Shortest Paths — Relaxation၊ Dijkstra၊ DAG-SP နဲ့
+      Bellman-Ford FX Arbitrage တို့ကို ဆက်လက် လေ့လာကြမယ် ခင်ဗျာ။
+    sources:
+      - {
+          title: "Kleinberg & Tardos §4.5–4.7 · CLRS 4e Ch. 21 · DPV §5.1 · Sedgewick §4.3",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: show-s4, type: slide.show, at: { mark: s4-open }, slideId: s4-recap }
+      - { id: pt-s4-12, type: slide.point, at: { mark: s4-12 }, target: { x: 0.27, y: 0.40 } }
+      - { id: pt-s4-34, type: slide.point, at: { mark: s4-34 }, target: { x: 0.27, y: 0.68 } }
+      - { id: close-s4, type: slide.close, at: { mark: s4-try } }
+      - id: sel-try
+        type: editor.select
+        at: { mark: s4-try }
+        target:
+          file: algorithm.js
+          text: "export const GRAPH_EDGES = ["
+          occurrence: 1
+      - id: expect-file-kr
+        type: expect.file
+        at: { afterAction: sel-try }
+        path: algorithm.js
+        contains: "if (dsu.union(e.u, e.v))"
+
+checks:
+  - { type: timing.p95Ms, max: 300 }
