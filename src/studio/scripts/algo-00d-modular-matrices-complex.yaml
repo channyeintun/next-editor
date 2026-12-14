@@ -1,0 +1,1248 @@
+# Algorithm Analysis & Design (Burmese) — Lesson 00d (Module 0 Math Bridge):
+# Modular Arithmetic (Z_N), 2D Vectors & Half-Spaces (a^T x <= b) & Complex Plane Euler's Formula (e^(i*theta))
+#
+# Primary Book Sources:
+#   - Eric Lehman, F. Thomson Leighton & Albert R. Meyer, Mathematics for Computer Science (MIT 6.042J), Ch. 8–9 (Number Theory & Modular Arithmetic)
+#   - Sanjoy Dasgupta, Christos Papadimitriou & Umesh Vazirani (DPV), Algorithms (2008), Ch. 1 (Modular Arithmetic) & §2.6 (Complex Roots)
+#   - Gilbert Strang, Introduction to Linear Algebra (5th ed.), Ch. 1 (Vectors, Dot Products & Hyperplanes)
+#
+# Validate with:
+#   bun scripts/studio-director.ts src/studio/scripts/algo-00d-modular-matrices-complex.yaml
+#   bun scripts/studio-compile-check.ts src/studio/scripts/algo-00d-modular-matrices-complex.yaml
+#   bun scripts/studio-verify-lesson.ts src/studio/scripts/algo-00d-modular-matrices-complex.yaml
+schemaVersion: 1
+
+lesson:
+  slug: algo-00d-modular-matrices-complex
+  title: "Module 0 · Lesson 00d: Modular Arithmetic (ℤ_N)၊ Vectors/Half-Spaces နဲ့ Complex Plane (e^(iθ))"
+  locale: my-MM
+  workspace:
+    lessonType: javascript
+    name: Module 0 (00d) — Modular Arithmetic, Vectors & Complex Plane
+    entryFilePath: algorithm.js
+    files:
+      package.json: |
+        {
+          "name": "algo-00d-modular-matrices-complex",
+          "private": true,
+          "version": "1.0.0",
+          "type": "module",
+          "scripts": {
+            "dev": "vite --host 0.0.0.0 --port 5173 --strictPort"
+          },
+          "devDependencies": {
+            "vite": "5.4.21"
+          }
+        }
+      index.html: |
+        <!doctype html>
+        <html lang="my">
+          <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>Lesson 00d: Complex Rotation e^(iθ) &amp; Safe Modulo Lab</title>
+            <link rel="stylesheet" href="/style.css" />
+          </head>
+          <body>
+            <main class="canvas-shell">
+              <header class="masthead">
+                <span class="kicker">MIT 6.042J Ch. 8–9 · DPV Ch. 1 &amp; §2.6 · Strang Linear Algebra Ch. 1</span>
+                <h1 data-testid="lab-title">Complex Plane Rotation &amp; Safe Modulo Lab</h1>
+              </header>
+
+              <section class="plate" data-testid="rot-panel">
+                <div class="plate-bar">
+                  <span class="plate-title">1. Multiply by e^(iπ/3) = Rotate +60° → Euler e^(iπ) = −1</span>
+                  <span class="pill-tag" data-testid="rot-meta">θ = 0° · z = 1</span>
+                </div>
+                <svg class="rot-svg" viewBox="0 0 380 185" data-testid="rot-svg"></svg>
+                <div class="toolbar">
+                  <span class="readout" data-testid="rot-status">Click Rotate +60° three times to reach (−1, 0)</span>
+                  <div class="actions">
+                    <button type="button" class="act quiet" data-testid="reset-rot-btn">Reset 0°</button>
+                    <button type="button" class="act primary" data-testid="rot-btn">Rotate +60°</button>
+                  </div>
+                </div>
+              </section>
+
+              <section class="plate" data-testid="alg-panel">
+                <div class="plate-bar">
+                  <span class="plate-title">2. Fix JS Negative % Bug &amp; Complex Multiplier</span>
+                  <button type="button" class="act primary" data-testid="run-alg-btn">Run Math Check</button>
+                </div>
+                <svg class="alg-svg" viewBox="0 0 380 104" data-testid="alg-svg"></svg>
+                <div class="duel-stats">
+                  <span>(−3) mod 12: <strong class="gold" data-testid="mod-val">—</strong></span>
+                  <span>(e^(iπ/3))³: <strong class="sage" data-testid="cplx-val">—</strong></span>
+                </div>
+                <p class="caption" data-testid="alg-note">Implement safeMod() &amp; complexMul() in algorithm.js to fix −3 → 9 &amp; reach −1.</p>
+              </section>
+            </main>
+            <script type="module" src="/main.js"></script>
+          </body>
+        </html>
+      style.css: |
+        * { box-sizing: border-box; }
+        body {
+          margin: 0;
+          background: radial-gradient(circle at 18% 0%, #172033 0%, #0b0f17 68%);
+          color: #f2ede4;
+          font-family: "Noto Sans Myanmar", system-ui, -apple-system, sans-serif;
+          line-height: 1.4;
+        }
+        .canvas-shell {
+          max-width: 500px;
+          margin: 0 auto;
+          padding: 12px 14px 16px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+        .kicker {
+          display: block;
+          font-size: 10px;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          color: #e4b363;
+          font-weight: 700;
+        }
+        h1 { margin: 2px 0 0; font-size: 16.5px; color: #f6f1e7; }
+        .plate {
+          background: rgba(18, 24, 37, 0.88);
+          border: 1px solid rgba(242, 237, 228, 0.11);
+          border-radius: 14px;
+          padding: 10px 12px;
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+        }
+        .plate-bar {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 8px;
+        }
+        .plate-title {
+          font-size: 11.5px;
+          font-weight: 700;
+          color: #cbd5e1;
+          letter-spacing: 0.02em;
+        }
+        .pill-tag {
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 10px;
+          font-weight: 700;
+          color: #e4b363;
+          background: rgba(228, 179, 99, 0.12);
+          border: 1px solid rgba(228, 179, 99, 0.32);
+          padding: 2px 8px;
+          border-radius: 999px;
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+        .rot-svg, .alg-svg {
+          width: 100%;
+          display: block;
+          background: #0d1320;
+          border: 1px solid rgba(242, 237, 228, 0.08);
+          border-radius: 10px;
+        }
+        .toolbar {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 6px;
+        }
+        .readout {
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 10px;
+          color: #94a3b8;
+        }
+        .actions { display: flex; gap: 6px; flex-shrink: 0; }
+        .act {
+          border-radius: 8px;
+          font-size: 10.5px;
+          font-weight: 700;
+          padding: 5px 9px;
+          cursor: pointer;
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+        .act.primary {
+          background: #e4b363;
+          color: #0b0f17;
+          border: 1px solid #f0c980;
+        }
+        .act.quiet {
+          background: transparent;
+          color: #cbd5e1;
+          border: 1px solid rgba(242, 237, 228, 0.22);
+        }
+        .duel-stats {
+          display: flex;
+          justify-content: space-between;
+          gap: 8px;
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 10px;
+          color: #94a3b8;
+          white-space: nowrap;
+        }
+        .gold { color: #e4b363; }
+        .sage { color: #5fd3a7; }
+        .caption { margin: 0; font-size: 11px; color: #94a3b8; }
+      algorithm.js: |
+        // Lesson 00d: Safe Modular Arithmetic & Complex Multiplication (MIT 6.042J · DPV Ch. 1, §2.6)
+        export const STEP_DEG = 60; // e^(i * pi / 3): 3 steps -> 180 deg = -1!
+
+        // Mathematical modulo in [0..m-1] (JS raw % returns negative on negative inputs — fix live!)
+        export function safeMod(a, m) {
+          return a % m;
+        }
+
+        // Complex multiply [a, b] * [c, d] = [a*c - b*d, a*d + b*c] (upgrade live!)
+        export function complexMul(u, v) {
+          return [0, 0];
+        }
+
+        export function runChecks() {
+          const negMod = safeMod(-3, 12);
+          const powMod = safeMod(7 ** 5, 13);
+          const rad = (STEP_DEG * Math.PI) / 180;
+          const rot = [Math.cos(rad), Math.sin(rad)];
+          let z = [1, 0];
+          for (let k = 0; k < 3; k += 1) z = complexMul(z, rot);
+          return { negMod, powMod, z3: z };
+        }
+      main.js: |
+        import { runChecks } from "./algorithm.js";
+
+        const rotSvg = document.querySelector('[data-testid="rot-svg"]');
+        const rotMeta = document.querySelector('[data-testid="rot-meta"]');
+        const rotStatus = document.querySelector('[data-testid="rot-status"]');
+        const rotBtn = document.querySelector('[data-testid="rot-btn"]');
+        const resetRotBtn = document.querySelector('[data-testid="reset-rot-btn"]');
+
+        const algSvg = document.querySelector('[data-testid="alg-svg"]');
+        const modVal = document.querySelector('[data-testid="mod-val"]');
+        const cplxVal = document.querySelector('[data-testid="cplx-val"]');
+        const algNote = document.querySelector('[data-testid="alg-note"]');
+        const runAlgBtn = document.querySelector('[data-testid="run-alg-btn"]');
+
+        let step = 0; // 0 -> 0°, 1 -> 60°, 2 -> 120°, 3 -> 180° (-1, 0)
+
+        function renderRot() {
+          const cx = 104;
+          const cy = 104;
+          const r = 54;
+          const deg = (step * 60) % 360;
+          const rad = (deg * Math.PI) / 180;
+          const re = Math.cos(rad);
+          const im = Math.sin(rad);
+          const isEuler = deg === 180;
+
+          let svg = '<defs><pattern id="rg00d" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(242,237,228,0.04)" stroke-width="0.7"/></pattern></defs>';
+          svg += '<rect width="380" height="185" fill="url(#rg00d)"/>';
+
+          const hdr = isEuler
+            ? "EULER'S IDENTITY REACHED: (e^(iπ/3))³ = e^(iπ) = −1 + 0i!"
+            : "COMPLEX UNIT CIRCLE · MULTIPLYING BY e^(iθ) = ROTATE BY θ";
+          svg += `<text x="14" y="15" fill="${isEuler ? "#5fd3a7" : "#e4b363"}" font-family="ui-monospace,monospace" font-size="8.4" font-weight="700">${hdr}</text>`;
+
+          // Axes & unit circle (cleanly spaced Re / Im labels!)
+          svg += `<line x1="${cx - r - 18}" y1="${cy}" x2="${cx + r + 22}" y2="${cy}" stroke="rgba(242,237,228,0.18)" stroke-width="1"/>`;
+          svg += `<line x1="${cx}" y1="${cy - r - 20}" x2="${cx}" y2="${cy + r + 18}" stroke="rgba(242,237,228,0.18)" stroke-width="1"/>`;
+          svg += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(242,237,228,0.28)" stroke-width="1.3" stroke-dasharray="4 3"/>`;
+          svg += `<text x="${cx + r + 10}" y="${cy - 10}" fill="#64748b" font-family="ui-monospace,monospace" font-size="7.5" font-weight="700">Re</text>`;
+          svg += `<text x="${cx + 14}" y="${cy - r - 10}" fill="#64748b" font-family="ui-monospace,monospace" font-size="7.5" font-weight="700">Im</text>`;
+
+          // Trail dots for visited angles
+          for (let k = 0; k <= step; k += 1) {
+            const a = (k * 60 * Math.PI) / 180;
+            const px = cx + r * Math.cos(a);
+            const py = cy - r * Math.sin(a);
+            const active = k === step;
+            if (active) {
+              svg += `<line x1="${cx}" y1="${cy}" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" stroke="${isEuler ? "#5fd3a7" : "#e4b363"}" stroke-width="2.4"/>`;
+            }
+            svg += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${active ? 5.8 : 3.6}" fill="${active ? (isEuler ? "#5fd3a7" : "#e4b363") : "#6eb5ff"}" stroke="#0d1320" stroke-width="1.2"/>`;
+          }
+          svg += `<text x="${cx + r + 8}" y="${cy + 13}" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="7.8">+1</text>`;
+          svg += `<text x="${cx - r - 14}" y="${cy + 13}" fill="${isEuler ? "#5fd3a7" : "#94a3b8"}" font-family="ui-monospace,monospace" font-size="7.8" font-weight="700">−1</text>`;
+
+          // Right-hand polar readout
+          svg += '<line x1="196" y1="28" x2="196" y2="174" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>';
+          svg += `<text x="208" y="48" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="9" font-weight="700">STEP k = ${step}  (θ = ${deg}°)</text>`;
+          svg += `<text x="208" y="72" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="8.6">Re = cos(${deg}°) = ${re.toFixed(2)}</text>`;
+          svg += `<text x="208" y="92" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="8.6">Im = sin(${deg}°) = ${im.toFixed(2)}</text>`;
+          svg += `<text x="208" y="120" fill="${isEuler ? "#5fd3a7" : "#e4b363"}" font-family="ui-monospace,monospace" font-size="8.8" font-weight="700">z = ${re.toFixed(2)} ${im >= -0.005 ? "+" : "−"} ${Math.abs(im).toFixed(2)}i</text>`;
+          if (isEuler) {
+            svg += '<text x="208" y="148" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="8.6" font-weight="700">e^(iπ) + 1 = 0  ✓</text>';
+            svg += '<text x="208" y="166" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="8">Ready for Lesson 26 FFT!</text>';
+          } else {
+            svg += '<text x="208" y="148" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="8">Each multiply adds +60°</text>';
+            svg += '<text x="208" y="164" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="8">keeping radius |z| = 1!</text>';
+          }
+
+          rotSvg.innerHTML = svg;
+          rotMeta.textContent = isEuler ? "θ=180° · e^(iπ)=−1" : `θ = ${deg}° · k=${step}`;
+          rotStatus.textContent = isEuler
+            ? "3 rotations of +60° landed on (−1, 0) — Euler's Identity verified!"
+            : `Rotated ${step}× (+${deg}°) — click Rotate +60° toward 180°!`;
+        }
+
+        function renderAlg(res) {
+          const modOk = res && res.negMod === 9 && res.powMod === 11;
+          const cplxOk = res && Math.abs(res.z3[0] + 1) < 0.01 && Math.abs(res.z3[1]) < 0.01;
+          const ok = modOk && cplxOk;
+
+          let svg = '<defs><pattern id="ag00d" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(242,237,228,0.035)" stroke-width="0.7"/></pattern></defs>';
+          svg += '<rect width="380" height="104" fill="url(#ag00d)"/>';
+
+          if (!res) {
+            svg += '<text x="190" y="56" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="10">Click Run Math Check to test safeMod(-3,12) &amp; complexMul()</text>';
+            algSvg.innerHTML = svg;
+            return;
+          }
+
+          svg += '<text x="14" y="25" fill="#e4b363" font-family="ui-monospace,monospace" font-size="8.8" font-weight="700">MODULAR ARITHMETIC IN Z_12 &amp; Z_13:</text>';
+          svg += `<rect x="14" y="32" width="352" height="22" rx="5" fill="${modOk ? "rgba(228,179,99,0.12)" : "rgba(232,122,106,0.16)"}" stroke="${modOk ? "#e4b363" : "#e87a6a"}" stroke-width="1"/>`;
+          svg += `<text x="190" y="47" text-anchor="middle" fill="${modOk ? "#f6f1e7" : "#e87a6a"}" font-family="ui-monospace,monospace" font-size="9.2" font-weight="700">(−3) mod 12 = ${res.negMod} ${modOk ? "✓" : "(BUG: <0!)"}   ·   7⁵ mod 13 = ${res.powMod}</text>`;
+
+          svg += '<text x="14" y="72" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="8.8" font-weight="700">COMPLEX ROTATION (e^(iπ/3))³ = e^(iπ):</text>';
+          svg += `<rect x="14" y="79" width="352" height="20" rx="5" fill="${cplxOk ? "rgba(95,211,167,0.14)" : "rgba(232,122,106,0.16)"}" stroke="${cplxOk ? "#5fd3a7" : "#e87a6a"}" stroke-width="1"/>`;
+          svg += `<text x="190" y="93" text-anchor="middle" fill="${cplxOk ? "#5fd3a7" : "#e87a6a"}" font-family="ui-monospace,monospace" font-size="9.2" font-weight="700">[${res.z3[0].toFixed(2)}, ${res.z3[1].toFixed(2)}]  ${cplxOk ? "= −1 + 0i (EULER ✓)" : "(STUB — MISSING complexMul!)"}</text>`;
+
+          algSvg.innerHTML = svg;
+          modVal.textContent = modOk ? "9 (SAFE ✓)" : `${res.negMod} (JS BUG!)`;
+          cplxVal.textContent = cplxOk ? "(−1, 0) ✓" : "(0, 0) STUB";
+          algNote.textContent = ok
+            ? "Both safeMod(-3,12)=9 and complexMul() Euler identity (−1,0) verified!"
+            : "Raw JS % gave −3 (<0) and complexMul stub gave (0,0) — fix both in algorithm.js!";
+        }
+
+        rotBtn.addEventListener("click", () => {
+          step = (step + 1) % 6;
+          renderRot();
+        });
+        resetRotBtn.addEventListener("click", () => {
+          step = 0;
+          renderRot();
+        });
+        runAlgBtn.addEventListener("click", () => {
+          renderAlg(runChecks());
+        });
+
+        renderRot();
+        renderAlg(null);
+      study-notes.md: |
+        # Lesson 00d Study Notes — Modular Arithmetic, Half-Space Vectors & Complex Plane
+
+        ## Canonical Textbook References
+        - **Lehman, Leighton & Meyer**, *Mathematics for Computer Science* (MIT 6.042J), Ch. 8–9
+        - **Dasgupta, Papadimitriou & Vazirani (DPV)**, *Algorithms*, Ch. 1 (Modular Arithmetic) & §2.6 (Complex Roots)
+        - **Gilbert Strang**, *Introduction to Linear Algebra*, Ch. 1 (Vectors, Dot Products & Hyperplanes)
+
+        ## 1. Modular Arithmetic ($\mathbb{Z}_N$)
+        - $a \equiv b \pmod N$ iff $N \mid (a - b)$ (same clock position on an $N$-hour clock).
+        - Safe rules: $(a + b) \bmod N = ((a \bmod N) + (b \bmod N)) \bmod N$, and same for multiplication.
+        - **JS/C++ Negative Bug:** `(-3) % 12 === -3`! Always write `((a % m) + m) % m` (`9` on a 12-hour clock) for circular buffers, hashing, and rolling hashes.
+        - **No naive division:** Dividing mod $N$ requires multiplying by the **Modular Inverse** $a^{-1} \bmod N$, which exists iff $\gcd(a, N) = 1$ (powers RSA in Lesson 26!).
+
+        ## 2. Vectors, Dot Products & Half-Spaces ($a^T x \le b$)
+        - Dot product $a^T x = a_1 x_1 + a_2 x_2 = \|a\|\|x\|\cos\theta$.
+        - Equation $a^T x = b$ is a line (hyperplane) perpendicular to vector $a$; inequality $a^T x \le b$ selects one **half-space**.
+        - Intersecting multiple linear inequalities produces a **convex polytope** — the exact geometry of Linear Programming (Lesson 28)!
+
+        ## 3. Complex Numbers & Euler's Formula ($e^{i\theta}$)
+        - Treat $i$ geometrically as a **$90^\circ$ counterclockwise rotation** ($i^2 = -1 = 180^\circ$ flip).
+        - Polar form: $z = r(\cos\theta + i\sin\theta) = r e^{i\theta}$.
+        - Multiplication: $(a + bi)(c + di) = (ac - bd) + (ad + bc)i \equiv r_1 r_2 e^{i(\theta_1 + \theta_2)}$ (scales lengths, **adds angles** via high-school $\cos(\alpha+\beta), \sin(\alpha+\beta)$!).
+        - **Euler's Identity:** $(e^{i\pi/3})^3 = e^{i\pi} = -1 \implies e^{i\pi} + 1 = 0$ — the exact geometric engine of Cooley-Tukey FFT (Lesson 26)!
+
+  slides:
+    - id: s1-modular-clock
+      contentType: html
+      name: "Clock-Face Modular Arithmetic Z_N & JavaScript's Negative % Trap"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg00d1" cx="20%" cy="10%" r="92%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="56%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid00d1" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg00d1)"/>
+          <rect width="1600" height="900" fill="url(#grid00d1)"/>
+
+          <text x="80" y="74" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="3">MODULE 0 · LESSON 00D · MODULAR ARITHMETIC, VECTORS &amp; COMPLEX PLANE</text>
+          <text x="80" y="132" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="40" font-weight="700">နာရီဒိုင်ခွက် သင်္ချာ (Modular Arithmetic ℤ_N) နဲ့ Negative % Bug</text>
+          <line x1="80" y1="158" x2="1520" y2="158" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Left column: Congruence & Rules -->
+          <text x="80" y="208" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">01 · CONGRUENCE a ≡ b (mod N) — CLOCK ARITHMETIC</text>
+          <g transform="translate(80, 244)" font-family="ui-monospace,monospace">
+            <text x="0" y="26" fill="#f6f1e7" font-size="23" font-weight="700">a ≡ b (mod N)   ⇔   N divides (a − b)</text>
+            <text x="0" y="62" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">၁၂ နာရီ ဒိုင်ခွက်ပေါ်မှာ ၁၅ နာရီဟာ ၃ နာရီနဲ့ အတူတူပဲ (15 ≡ 3 mod 12)!</text>
+
+            <line x1="0" y1="98" x2="650" y2="98" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+
+            <text x="0" y="140" fill="#5fd3a7" font-size="18" font-weight="700">SAFE STEP-BY-STEP MODULO (ZERO OVERFLOW!):</text>
+            <text x="0" y="178" fill="#f6f1e7" font-size="20">(a + b) mod N  =  ((a mod N) + (b mod N)) mod N</text>
+            <text x="0" y="214" fill="#f6f1e7" font-size="20">(a · b) mod N  =  ((a mod N) · (b mod N)) mod N</text>
+            <text x="0" y="254" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• 7⁵ mod 13 တွက်ဖို့ 16,807 အထိ မတက်ဘဲ အဆင့်တိုင်း % 13 ချလို့ 11 ရ!</text>
+            <text x="0" y="290" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• Universal Hashing (L08) · Rabin-Karp (L25) · RSA (L26) အားလုံးရဲ့ အခြေခံ</text>
+
+            <line x1="0" y1="326" x2="650" y2="326" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+
+            <rect x="0" y="352" width="650" height="128" rx="10" fill="rgba(232,122,106,0.12)" stroke="#e87a6a" stroke-width="1.8"/>
+            <text x="22" y="388" fill="#e87a6a" font-size="18" font-weight="700">THE INFAMOUS JS / C++ / JAVA NEGATIVE % BUG:</text>
+            <text x="22" y="424" fill="#f6f1e7" font-size="19">(-3) % 12  ===  -3  (CRASHES Ring Buffer arr[-3]!)</text>
+            <text x="22" y="460" fill="#5fd3a7" font-size="19" font-weight="700">SAFE FIX:  ((a % m) + m) % m   →   9 ✓</text>
+          </g>
+
+          <!-- Vertical editorial divider -->
+          <line x1="775" y1="196" x2="775" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Right column: 12-Hour Clock Face Visual -->
+          <text x="820" y="208" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">Z_12 CLOCK VISUALIZATION — WALKING BACKWARD −3 FROM 0 → 9</text>
+
+          <g transform="translate(1150, 480)">
+            <circle cx="0" cy="0" r="185" fill="rgba(21,29,46,0.6)" stroke="rgba(242,237,228,0.28)" stroke-width="2"/>
+            <circle cx="0" cy="0" r="150" fill="none" stroke="rgba(242,237,228,0.08)" stroke-width="1" stroke-dasharray="4 4"/>
+            <!-- Backward arc from 0 (top) to 9 (left) -->
+            <path d="M 0 -150 A 150 150 0 0 0 -150 0" fill="none" stroke="#5fd3a7" stroke-width="4" stroke-dasharray="8 5"/>
+            <text x="-130" y="-116" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">−3 steps</text>
+
+            <!-- 12 clock ticks & key labels -->
+            <circle cx="0" cy="-185" r="18" fill="#151d2e" stroke="#e4b363" stroke-width="2.4"/>
+            <text x="0" y="-179" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18" font-weight="700">0</text>
+
+            <circle cx="92.5" cy="-160.2" r="12" fill="#151d2e" stroke="#64748b" stroke-width="1.5"/>
+            <text x="92.5" y="-155" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="14">1</text>
+            <circle cx="160.2" cy="-92.5" r="12" fill="#151d2e" stroke="#64748b" stroke-width="1.5"/>
+            <text x="160.2" y="-87" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="14">2</text>
+
+            <circle cx="185" cy="0" r="18" fill="#151d2e" stroke="#6eb5ff" stroke-width="2.2"/>
+            <text x="185" y="6" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="18" font-weight="700">3</text>
+            <text x="234" y="6" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="15">15≡3</text>
+
+            <circle cx="0" cy="185" r="16" fill="#151d2e" stroke="#64748b" stroke-width="1.8"/>
+            <text x="0" y="191" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">6</text>
+
+            <circle cx="-185" cy="0" r="22" fill="rgba(95,211,167,0.22)" stroke="#5fd3a7" stroke-width="2.8"/>
+            <text x="-185" y="6" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">9</text>
+            <text x="-276" y="6" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">−3 ≡ 9!</text>
+
+            <circle cx="-160.2" cy="-92.5" r="12" fill="#151d2e" stroke="#64748b" stroke-width="1.5"/>
+            <text x="-160.2" y="-87" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="14">10</text>
+            <circle cx="-92.5" cy="-160.2" r="12" fill="#151d2e" stroke="#64748b" stroke-width="1.5"/>
+            <text x="-92.5" y="-155" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="14">11</text>
+
+            <text x="0" y="-10" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">ℤ₁₂ = {0..11}</text>
+            <text x="0" y="22" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16">0 − 3 ≡ 9 (mod 12)</text>
+          </g>
+
+          <line x1="80" y1="826" x2="1520" y2="826" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="80" y="860" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">SOURCES: MIT 6.042J Ch. 8–9 (Modular Arithmetic) · DPV §1.2 (Addition &amp; Multiplication mod N)</text>
+        </svg>
+
+    - id: s2-vectors-halfspaces
+      contentType: html
+      name: "Vectors, Dot Products & Half-Space Geometry (Foundation for LP & Embeddings)"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg00d2" cx="20%" cy="10%" r="92%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="56%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid00d2" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+            <marker id="ar00d-v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#e4b363"/>
+            </marker>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg00d2)"/>
+          <rect width="1600" height="900" fill="url(#grid00d2)"/>
+
+          <text x="80" y="74" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="3">MATH FROM SCRATCH · VECTORS, DOT PRODUCTS &amp; CONVEX HALF-SPACES</text>
+          <text x="80" y="132" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="40" font-weight="700">Dot Product aᵀx ≤ b — မျဉ်းဖြောင့်မှ LP Convex Polytope နှင့် Vector Search သို့</text>
+          <line x1="80" y1="158" x2="1520" y2="158" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Left column: Dot Product & Half-Space Math -->
+          <text x="80" y="208" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">01 · VECTORS &amp; DOT PRODUCT GEOMETRY (STRANG CH. 1)</text>
+          <g transform="translate(80, 244)" font-family="ui-monospace,monospace">
+            <text x="0" y="26" fill="#f6f1e7" font-size="22" font-weight="700">a · x  =  aᵀx  =  a₁x₁ + a₂x₂  =  ‖a‖ ‖x‖ cos θ</text>
+            <text x="0" y="66" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">• aᵀx &gt; 0: ထောင့်ကျဉ်း (တူညီတဲ့ဘက်) · aᵀx = 0: ထောင့်မှန် 90° (Perpendicular!)</text>
+            <text x="0" y="102" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">• AI Vector Search (pgvector / embeddings) မှာ Cosine Similarity ဟာ ဒါပါပဲ!</text>
+
+            <line x1="0" y1="138" x2="650" y2="138" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+
+            <text x="0" y="182" fill="#e4b363" font-size="18" font-weight="700">02 · HALF-SPACE INEQUALITY  aᵀx ≤ b:</text>
+            <text x="0" y="222" fill="#f6f1e7" font-size="22" font-weight="700">3x₁ + 2x₂ ≤ 18   (normal vector a = (3, 2))</text>
+            <text x="0" y="262" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">• မျဉ်းဖြောင့် 3x₁ + 2x₂ = 18 ဟာ 2D ပြင်ကို ၂ ခြမ်း တိတိကျကျ ဖြတ်ပေးပြီး</text>
+            <text x="0" y="298" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">  ≤ 18 က ခွင့်ပြုဘက်ခြမ်း (Feasible Half-Space) ကို ရွေးပေးပါတယ်</text>
+            <text x="0" y="346" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">• Half-space ၃ ခု ၄ ခု ထပ်ဖြတ်လိုက်တာနဲ့ Lesson 28 LP Convex Polytope ဖြစ်လာ!</text>
+            <text x="0" y="394" fill="#b89cf7" font-size="18" font-weight="700">Convexity: u, v feasible ⇒ λu + (1−λ)v ALSO feasible!</text>
+            <text x="0" y="430" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">ဒါကြောင့် LP မှာ Local Maximum Trap လုံးဝ မရှိဘဲ Global Maximum အမြဲ ရတာပါ!</text>
+          </g>
+
+          <!-- Vertical editorial divider -->
+          <line x1="775" y1="196" x2="775" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Right column: Clean Half-Space & Normal Vector Diagram -->
+          <text x="820" y="208" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">GEOMETRY OF 3x₁ + 2x₂ ≤ 18 &amp; NORMAL VECTOR a = (3, 2)</text>
+
+          <g transform="translate(860, 260)">
+            <!-- Axes -->
+            <line x1="40" y1="440" x2="580" y2="440" stroke="rgba(242,237,228,0.35)" stroke-width="2"/>
+            <line x1="40" y1="30" x2="40" y2="440" stroke="rgba(242,237,228,0.35)" stroke-width="2"/>
+            <text x="588" y="446" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="18">x₁</text>
+            <text x="28" y="24" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="18">x₂</text>
+
+            <!-- Shaded feasible region (0,0)-(4,0)-(4,3)-(2,6)-(0,6) mapped: sx=70, sy=44 -->
+            <polygon points="40,440 320,440 320,308 180,176 40,176" fill="rgba(95,211,167,0.15)" stroke="#5fd3a7" stroke-width="2.4"/>
+            <!-- Boundary line 3x1 + 2x2 = 18 from (0,9)=(40,44) to (6,0)=(460,440) -->
+            <line x1="40" y1="44" x2="460" y2="440" stroke="#b89cf7" stroke-width="3"/>
+            <!-- Normal vector a=(3,2) starting at midpoint (250, 242) pointing perpendicular outward -->
+            <line x1="250" y1="242" x2="365" y2="165" stroke="#e4b363" stroke-width="3.2" marker-end="url(#ar00d-v)"/>
+            <text x="378" y="160" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18" font-weight="700">a = (3, 2) ⊥</text>
+            <text x="378" y="186" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="16">FORBIDDEN (&gt; 18)</text>
+
+            <text x="165" y="346" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">FEASIBLE POLYTOPE</text>
+            <text x="165" y="376" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">aᵀx ≤ b  (Convex!)</text>
+
+            <circle cx="180" cy="176" r="7" fill="#5fd3a7"/>
+            <text x="194" y="164" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">(2, 6) OPT</text>
+          </g>
+
+          <line x1="80" y1="826" x2="1520" y2="826" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="80" y="860" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">SOURCES: Gilbert Strang — Linear Algebra Ch. 1 · DPV Ch. 7 (Linear Programming Geometry)</text>
+        </svg>
+
+    - id: s3-complex-euler
+      contentType: html
+      name: "Complex Numbers Demystified — Multiply = Scale + Rotate & Euler's Identity"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg00d3" cx="20%" cy="10%" r="92%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="56%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid00d3" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+            <marker id="ar00d-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#5fd3a7"/>
+            </marker>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg00d3)"/>
+          <rect width="1600" height="900" fill="url(#grid00d3)"/>
+
+          <text x="80" y="74" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="3">GEOMETRIC INTUITION · COMPLEX NUMBERS &amp; EULER'S FORMULA</text>
+          <text x="80" y="132" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="40" font-weight="700">i ဆိုတာ "စိတ်ကူးယဉ်" မဟုတ် — 90° လှည့်ပေးတဲ့ Rotation Operator ပါ!</text>
+          <line x1="80" y1="158" x2="1520" y2="158" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Left column: Complex Numbers = 2D Rotation -->
+          <text x="80" y="208" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">01 · WHY i² = −1 MAKES TOTAL GEOMETRIC SENSE</text>
+          <g transform="translate(80, 244)" font-family="ui-monospace,monospace">
+            <text x="0" y="24" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">• (−1) နဲ့ မြှောက်တာဟာ 180° ပြောင်းပြန်လှည့်တာ (+1 → −1)</text>
+            <text x="0" y="60" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">• ဒါဆို 90° တစ်ဝက်ပဲ လှည့်ပေးတဲ့ Operator ကို i လို့ ခေါ်လိုက်ရင် —</text>
+            <text x="0" y="102" fill="#e4b363" font-size="22" font-weight="700">90° twice = 180°   ⇒   i · i = i² = −1 !</text>
+
+            <line x1="0" y1="138" x2="650" y2="138" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+
+            <text x="0" y="182" fill="#6eb5ff" font-size="18" font-weight="700">02 · EULER'S FORMULA (UNIT CIRCLE COORDS):</text>
+            <text x="0" y="226" fill="#f6f1e7" font-size="24" font-weight="700">e^(iθ)  =  cos(θ) + i · sin(θ)</text>
+            <text x="0" y="266" fill="#5fd3a7" font-size="21" font-weight="700">Multiply:  e^(iα) · e^(iβ)  =  e^(i(α + β))</text>
+            <text x="0" y="306" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">Complex ၂ ခု မြှောက်လိုက်တာဟာ ထောင့် α နဲ့ β ကို ပေါင်းလိုက်တာပဲ!</text>
+
+            <rect x="0" y="344" width="650" height="122" rx="10" fill="rgba(95,211,167,0.10)" stroke="#5fd3a7" stroke-width="1.8"/>
+            <text x="22" y="380" fill="#5fd3a7" font-size="19" font-weight="700">EULER'S IDENTITY (AT θ = π = 180°):</text>
+            <text x="22" y="416" fill="#f6f1e7" font-size="22" font-weight="700">e^(iπ) = cos(π) + i·sin(π) = −1 + 0i  ⇒  e^(iπ) + 1 = 0!</text>
+            <text x="22" y="450" fill="#e4b363" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18">Lesson 26 FFT ရဲ့ Roots of Unity ω_n^k = e^(2πik/n) ဟာ စက်ဝိုင်းပေါ် ညီညီ ခွဲထားတာ!</text>
+          </g>
+
+          <!-- Vertical editorial divider -->
+          <line x1="775" y1="196" x2="775" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Right column: 60 deg rotation steps to 180 deg -->
+          <text x="820" y="208" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">STEPPING +60° THREE TIMES: (e^(iπ/3))³ = e^(iπ) = −1</text>
+
+          <g transform="translate(1155, 480)">
+            <line x1="-220" y1="0" x2="220" y2="0" stroke="rgba(242,237,228,0.22)" stroke-width="1.6"/>
+            <line x1="0" y1="-220" x2="0" y2="220" stroke="rgba(242,237,228,0.22)" stroke-width="1.6"/>
+            <circle cx="0" cy="0" r="175" fill="none" stroke="rgba(242,237,228,0.34)" stroke-width="2" stroke-dasharray="6 4"/>
+
+            <!-- 3 arcs: 0->60, 60->120, 120->180 -->
+            <path d="M 175 0 A 175 175 0 0 0 87.5 -151.6" fill="none" stroke="#e4b363" stroke-width="3.2"/>
+            <path d="M 87.5 -151.6 A 175 175 0 0 0 -87.5 -151.6" fill="none" stroke="#6eb5ff" stroke-width="3.2"/>
+            <path d="M -87.5 -151.6 A 175 175 0 0 0 -175 0" fill="none" stroke="#5fd3a7" stroke-width="3.6" marker-end="url(#ar00d-r)"/>
+
+            <!-- Vectors -->
+            <line x1="0" y1="0" x2="87.5" y2="-151.6" stroke="rgba(228,179,99,0.5)" stroke-width="2" stroke-dasharray="4 3"/>
+            <line x1="0" y1="0" x2="-87.5" y2="-151.6" stroke="rgba(110,181,255,0.5)" stroke-width="2" stroke-dasharray="4 3"/>
+            <line x1="0" y1="0" x2="-175" y2="0" stroke="#5fd3a7" stroke-width="3.4"/>
+
+            <!-- Points & labels -->
+            <circle cx="175" cy="0" r="10" fill="#e4b363"/>
+            <text x="195" y="6" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18" font-weight="700">1 (0°)</text>
+
+            <circle cx="87.5" cy="-151.6" r="10" fill="#e4b363"/>
+            <text x="104" y="-162" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17" font-weight="700">k=1 (60°)</text>
+
+            <circle cx="-87.5" cy="-151.6" r="10" fill="#6eb5ff"/>
+            <text x="-195" y="-162" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="17" font-weight="700">k=2 (120°)</text>
+
+            <circle cx="-175" cy="0" r="12" fill="#5fd3a7"/>
+            <text x="-305" y="6" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">−1 (180°!)</text>
+
+            <text x="12" y="-196" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16">+i (90°)</text>
+            <text x="12" y="206" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16">−i (270°)</text>
+          </g>
+
+          <line x1="80" y1="826" x2="1520" y2="826" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="80" y="860" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">SOURCES: DPV §2.6 (Complex Roots of Unity) · CLRS Ch. 30 · Euler (1748)</text>
+        </svg>
+
+    - id: s4-algebra-bugs
+      contentType: html
+      name: "3 Classic Modular, Vector & Complex Bugs in Production Engineering"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg00d4" cx="18%" cy="10%" r="92%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="56%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid00d4" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg00d4)"/>
+          <rect width="1600" height="900" fill="url(#grid00d4)"/>
+
+          <text x="80" y="74" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="3">BUG &amp; SYSTEMS CLINIC · MODULAR DIVISION, RING BUFFERS &amp; FLOAT DRIFT</text>
+          <text x="80" y="132" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="40" font-weight="700">Modular Arithmetic နဲ့ Complex Math မှာ အဖြစ်များဆုံး Production Bugs ၃ ခု</text>
+          <line x1="80" y1="158" x2="1520" y2="158" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Col 1: Modular Division Trap -->
+          <text x="80" y="214" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">01 · NO NAIVE DIVISION IN Z_N!</text>
+          <text x="80" y="262" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">(6 / 2) mod 4  =  3</text>
+          <text x="80" y="298" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="20" font-weight="700">(6 mod 4) / (2 mod 4) = 2/2 = 1 ✗</text>
+          <line x1="80" y1="336" x2="500" y2="336" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+          <text x="80" y="380" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">Modulo ထဲမှာ တိုက်ရိုက် စားခွင့် လုံးဝ မရှိ!</text>
+          <text x="80" y="416" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">Modular Inverse a⁻¹ mod N နဲ့ပဲ မြှောက်ရ:</text>
+          <text x="80" y="458" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18" font-weight="700">Exists ⇔ gcd(a, N) = 1</text>
+          <text x="80" y="504" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18">(Extended Euclid in Lesson 26 RSA!)</text>
+
+          <line x1="540" y1="196" x2="540" y2="780" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Col 2: Negative % in Ring Buffers & Hashing -->
+          <text x="580" y="214" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">02 · NEGATIVE % RING-BUFFER CRASH</text>
+          <text x="580" y="262" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="18" font-weight="700">BUG:  buf[(head - 1) % cap]</text>
+          <text x="580" y="302" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">head = 0 ဖြစ်ချိန် (−1) % cap = −1 ထွက်ပြီး</text>
+          <text x="580" y="334" fill="#e87a6a" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">JS မှာ undefined၊ C/C++ မှာ Out-of-Bounds!</text>
+          <line x1="580" y1="374" x2="1010" y2="374" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+          <text x="580" y="418" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">FIX 1:  ((a % m) + m) % m</text>
+          <text x="580" y="456" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="18" font-weight="700">FIX 2:  (a &amp; (cap - 1))  [cap=2^k]</text>
+          <text x="580" y="502" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">Rabin-Karp Rolling Hash နုတ်တဲ့အခါလည်း</text>
+          <text x="580" y="534" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">((h - val) % q + q) % q အမြဲ သုံး!</text>
+
+          <line x1="1060" y1="196" x2="1060" y2="780" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Col 3: Float Complex Drift vs NTT -->
+          <text x="1100" y="214" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">03 · FLOAT DRIFT vs EXACT NTT</text>
+          <text x="1100" y="262" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">cos(π) = −1,  sin(π) = 1.2e−16!</text>
+          <text x="1100" y="302" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">Float 64-bit မှာ sin(π) ဟာ 0 အတိအကျ မဟုတ်ဘဲ</text>
+          <text x="1100" y="334" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">1.2 × 10⁻¹⁶ rounding residue ကျန်တတ်ပါတယ်</text>
+          <line x1="1100" y1="374" x2="1520" y2="374" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+          <text x="1100" y="418" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• Audio / 5G DSP: Float FFT + Math.round()</text>
+          <text x="1100" y="454" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• Crypto / BigInt: Exact Integer NTT in ℤ_p</text>
+          <text x="1100" y="494" fill="#b89cf7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• Vector DB: Normalize ‖v‖ = 1 first!</text>
+
+          <line x1="80" y1="826" x2="1520" y2="826" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="80" y="860" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">SOURCES: MIT 6.042J Ch. 8–9 · DPV Ch. 1 &amp; §2.6 · IEEE 754 Floating-Point Standard</text>
+        </svg>
+
+    - id: s5-recap
+      contentType: html
+      name: "Module 0 Complete Recap (00a–00d) & Bridge to Module 1 (Lesson 01)"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg00d5" cx="20%" cy="10%" r="92%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="56%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid00d5" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg00d5)"/>
+          <rect width="1600" height="900" fill="url(#grid00d5)"/>
+
+          <text x="80" y="74" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="3">MODULE 0 COMPLETE (00A–00D) · READY FOR ALGORITHMS MASTERY</text>
+          <text x="80" y="132" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="40" font-weight="700">Module 0 အပြီးသတ် အနှစ်ချုပ် — Algorithm Design 28 ခုလုံးအတွက် သင်္ချာအုတ်မြစ်</text>
+          <line x1="80" y1="158" x2="1520" y2="158" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <text x="80" y="232" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="18" font-weight="700">00a · LOGIC, CONTRAPOSITIVE &amp; STRONG INDUCTION</text>
+          <text x="80" y="272" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="22">P⇒Q ≡ ¬Q⇒¬P · Contradiction (√2) · Strong Induction = Recursive Correctness (4a+5b)</text>
+
+          <line x1="80" y1="306" x2="1520" y2="306" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+
+          <text x="80" y="366" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18" font-weight="700">00b · SUMMATIONS, GEOMETRIC/HARMONIC &amp; STIRLING</text>
+          <text x="80" y="406" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="22">Telescoping · Perturbation S−rS · Integral Sandwich H_n ≈ ln n · Stirling log₂(n!) = Θ(n log n)</text>
+
+          <line x1="80" y1="440" x2="1520" y2="440" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+
+          <text x="80" y="500" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">00c · COUNTING, BAYES &amp; LINEARITY OF EXPECTATION</text>
+          <text x="80" y="540" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="22">Pigeonhole · Bayes Base-Rate · Indicator RVs E[∑X_i] = ∑E[X_i] even when dependent · Tail Bounds</text>
+
+          <line x1="80" y1="574" x2="1520" y2="574" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+
+          <text x="80" y="634" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">00d · MODULAR Z_N, HALF-SPACES &amp; COMPLEX ROTATION</text>
+          <text x="80" y="674" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="22">SafeMod ((a%m)+m)%m · Convex aᵀx ≤ b · Complex multiply = Rotate (e^(iπ) = −1)</text>
+
+          <line x1="80" y1="734" x2="1520" y2="734" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="80" y="778" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="21" font-weight="700">NEXT · MODULE 1 · LESSON 01 → Algorithms, RAM Model, Insertion Sort &amp; Loop Invariant Proofs!</text>
+          <text x="80" y="860" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">SOURCES: MIT 6.042J · Rosen · Concrete Mathematics · DPV · Strang Linear Algebra</text>
+        </svg>
+
+  whiteboardAssets:
+    - {
+        id: eu-title,
+        kind: text,
+        x: 265,
+        y: 162,
+        width: 820,
+        height: 46,
+        text: "Why Complex Multiply Adds Angles (High-School Trig!)",
+        fontSize: 36,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: eu-b1,
+        kind: rectangle,
+        x: 265,
+        y: 232,
+        width: 390,
+        height: 146,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: eu-b1t,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 252,
+        width: 390,
+        height: 36,
+        text: "1. Two Unit Points",
+        fontSize: 28,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: eu-b1f,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 304,
+        width: 390,
+        height: 36,
+        text: "(cos a + i sin a)(cos b + i sin b)",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: eu-arr,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 660,
+        y: 288,
+        width: 42,
+        height: 32,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: eu-b2,
+        kind: rectangle,
+        x: 708,
+        y: 232,
+        width: 380,
+        height: 146,
+        rounded: true,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: eu-b2t,
+        kind: text,
+        align: center,
+        x: 708,
+        y: 252,
+        width: 380,
+        height: 36,
+        text: "2. Expand i^2 = -1",
+        fontSize: 28,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: eu-b2f,
+        kind: text,
+        align: center,
+        x: 708,
+        y: 304,
+        width: 380,
+        height: 36,
+        text: "(ca cb - sa sb) + i(sa cb + ca sb)",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: eu-bot,
+        kind: rectangle,
+        x: 265,
+        y: 416,
+        width: 823,
+        height: 184,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: eu-bot1,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 438,
+        width: 823,
+        height: 36,
+        text: "Trig Identities: = cos(a + b) + i * sin(a + b)!",
+        fontSize: 28,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: eu-bot2,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 492,
+        width: 823,
+        height: 36,
+        text: "=> e^(ia) * e^(ib) = e^(i(a+b))  [Pure Rotation!]",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: eu-bot3,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 546,
+        width: 823,
+        height: 36,
+        text: "At 3 * 60 deg = 180 deg => e^(i*pi) = -1! QED",
+        fontSize: 28,
+        strokeColor: "#e03131",
+      }
+
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 9600
+
+runtime:
+  kind: webcontainer
+  adapterVersion: 1
+  defaultMode: live
+  initCommand: pnpm install
+  runCommand: pnpm dev
+  expectedPort: 5173
+  environment: {}
+
+scenes:
+  - id: clock-modular-arithmetic
+    chapter: "နာရီဒိုင်ခွက် သင်္ချာ (Modular Arithmetic ℤ_N) နဲ့ Negative % Bug"
+    narration: >-
+      [[mark:s1-open]] မင်္ဂလာပါ။ Module 0 ရဲ့ နောက်ဆုံး သင်ခန်းစာ 00d မှာ Hashing၊ RSA Cryptography၊
+      Linear Programming နဲ့ Fast Fourier Transform တို့ကို လွယ်လွယ်ကူကူ နားလည်စေမယ့် သင်္ချာကိရိယာ ၃ ခု —
+      Modular Arithmetic၊ 2D Half-Space Vectors နဲ့ Complex Plane Rotation — တို့ကို ၁၀ တန်း သင်္ချာကနေ
+      တိုက်ရိုက် ချိတ်ဆက် လေ့လာကြမယ်။
+      [[mark:s1-mod]] ပထမ — Modular Arithmetic Z sub N ဟာ ၁၂ နာရီ ဒိုင်ခွက်သင်္ချာပါပဲ။ a congruent to b mod N
+      ဆိုတာ N နဲ့ စားရင် အကြွင်းတူတာ — ၁၅ နာရီဟာ ၃ နာရီနဲ့ တူပါတယ်။ ပေါင်းတာနဲ့ မြှောက်တာတွေမှာ
+      အဆင့်တိုင်း mod N ချတွက်ခွင့် ရှိလို့ 7 to the 5 mod 13 ကို 16,807 အထိ မတက်ဘဲ ၁၁ လို့ Overflow မဖြစ်ဘဲ တွက်နိုင်ပါတယ်။
+      [[mark:s1-bug]] ဒါပေမယ့် Software Engineer တွေ အမြဲ မှားတတ်တာက JavaScript နဲ့ C++ ရဲ့ Negative % Bug ပါ —
+      ညာဘက် ၁၂ နာရီ ဒိုင်ခွက်မှာ ၀ ကနေ ၃ နာရီ နောက်ပြန်သွားရင် ၉ နာရီ ရောက်ရမှာ ဖြစ်ပေမယ့်
+      JS မှာ minus 3 percent 12 က minus 3 ထွက်လာပါတယ်။ ဒါကြောင့် safeMod formula — a mod m plus m all mod m —
+      ကို အမြဲ သုံးရပါမယ်။
+    sources:
+      - {
+          title: "MIT 6.042J — Ch. 8–9 (Number Theory & Modular Arithmetic)",
+          url: "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
+        }
+      - {
+          title: "DPV — Algorithms, §1.2 (Modular Arithmetic)",
+          url: "https://people.eecs.berkeley.edu/~vazirani/algorithms/chap1.pdf",
+        }
+    actions:
+      - id: start-runtime
+        type: runtime.start
+        at: { mark: s1-open }
+        timeoutMs: 45000
+        retry: { maxAttempts: 2, delayMs: 500 }
+      - { id: show-s1, type: slide.show, at: { mark: s1-open }, slideId: s1-modular-clock }
+      - { id: pt-s1-m, type: slide.point, at: { mark: s1-mod }, target: { x: 0.25, y: 0.42 } }
+      - { id: pt-s1-b, type: slide.point, at: { mark: s1-bug }, target: { x: 0.72, y: 0.52 } }
+
+  - id: vectors-dot-halfspaces
+    chapter: "Dot Product aᵀx ≤ b — မျဉ်းဖြောင့်မှ LP Convex Polytope နှင့် Vector Search သို့"
+    narration: >-
+      [[mark:s2-open]] ဒုတိယကိရိယာကတော့ Linear Programming နဲ့ AI Vector Search တွေရဲ့ အခြေခံဖြစ်တဲ့
+      Dot Product နဲ့ Half-Space Geometry ပါ။
+      [[mark:s2-dot]] ဘယ်ဘက်ကို ကြည့်ပါ — Vector a နဲ့ x ရဲ့ Dot Product a transpose x ဟာ a1 x1 plus a2 x2
+      ဖြစ်ပြီး ဂျီဩမေတြီအရ အလျား ၂ ခုနဲ့ ကြားထောင့် cos theta မြှောက်လဒ် ဖြစ်ပါတယ်။ Dot product သုညဆိုရင်
+      Vector ၂ ခု ထောင့်မှန် 90 degrees ကျနေပြီး၊ အပေါင်းဆိုရင် ဦးတည်ချက်တူ — pgvector နဲ့ LLM embeddings
+      တွေမှာ Cosine Similarity တိုင်းတာ ဒါပါပဲ။
+      [[mark:s2-half]] ညာဘက်ပုံကို ကြည့်ပါ — 3 x1 plus 2 x2 equals 18 မျဉ်းဖြောင့်ဟာ Normal vector a equals
+      3 comma 2 နဲ့ ထောင့်မှန် ကျနေပြီး 2D ပြင်ကို ၂ ခြမ်း ဖြတ်ပေးပါတယ်။ less-than-or-equal 18 က ခွင့်ပြုဘက်ခြမ်း
+      Feasible Half-Space ကို ရွေးပေးပြီး၊ Half-Space ၃ ခု ၄ ခု ထပ်ဖြတ်လိုက်တာနဲ့ Convex Polytope ဖြစ်လာပါတယ်။
+      Convex ဖြစ်နေလို့ Local Maximum ထောင်ချောက် လုံးဝ မရှိဘဲ Lesson 28 Simplex က Global Maximum ကို
+      အမြဲ ရှာတွေ့နိုင်တာ ဖြစ်ပါတယ်။
+    sources:
+      - {
+          title: "Gilbert Strang — Introduction to Linear Algebra, Ch. 1 (Vectors & Dot Products)",
+          url: "https://math.mit.edu/~gs/linearalgebra/",
+        }
+    actions:
+      - { id: show-s2, type: slide.show, at: { mark: s2-open }, slideId: s2-vectors-halfspaces }
+      - { id: pt-s2-d, type: slide.point, at: { mark: s2-dot }, target: { x: 0.25, y: 0.40 } }
+      - { id: pt-s2-h, type: slide.point, at: { mark: s2-half }, target: { x: 0.74, y: 0.54 } }
+
+  - id: complex-plane-and-euler
+    chapter: "Complex Numbers ၏ ဂျီဩမေတြီ — i ဟာ 90° Rotation ဖြစ်ပြီး e^(iπ) = −1"
+    narration: >-
+      [[mark:s3-open]] တတိယကိရိယာကတော့ ကျောင်းသားတိုင်း ကြောက်တတ်ပေမယ့် တကယ်တမ်း အလှဆုံးဖြစ်တဲ့
+      Complex Number i နဲ့ Euler's Formula e to the i theta ပါ။
+      [[mark:s3-i]] i ကို စိတ်ကူးယဉ်ကိန်းလို့ လုံးဝ မတွေးပါနဲ့ — minus 1 နဲ့ မြှောက်တာဟာ 180 degrees
+      ပြောင်းပြန်လှည့်တာ ဖြစ်သလို၊ 90 degrees တစ်ဝက်ပဲ လှည့်ပေးတဲ့ Rotation operator ကို i လို့ နာမည်ပေးလိုက်တာပါ။
+      90 degrees ၂ ခါ လှည့်ရင် 180 degrees ပြောင်းပြန် ဖြစ်သွားလို့ i squared equals minus 1 ဖြစ်တာ လုံးဝ သဘာဝကျပါတယ်။
+      [[mark:s3-eu]] ညာဘက် Unit Circle ကို ကြည့်ပါ — Euler's Formula e to the i theta equals cos theta plus
+      i sin theta ဟာ အချင်းဝက် ၁ ရှိတဲ့ စက်ဝိုင်းပေါ်က ထောင့် theta နေရာကို ညွှန်ပြတာပါ။
+      60 degrees e to the i pi over 3 နဲ့ ၃ ခါ မြှောက်လိုက်ရင် 60, 120, 180 degrees ဆိုပြီး minus 1 နေရာ
+      တိတိကျကျ ရောက်သွားတာဟာ သင်္ချာရဲ့ အလှဆုံး Euler's Identity — e to the i pi plus 1 equals 0 — ဖြစ်ပြီး
+      Lesson 26 FFT ရဲ့ Roots of Unity မူလအစ ဖြစ်ပါတယ်။
+    sources:
+      - {
+          title: "DPV — Algorithms, §2.6 (Complex nth Roots of Unity)",
+          url: "https://people.eecs.berkeley.edu/~vazirani/algorithms/chap2.pdf",
+        }
+    actions:
+      - { id: show-s3, type: slide.show, at: { mark: s3-open }, slideId: s3-complex-euler }
+      - { id: pt-s3-i, type: slide.point, at: { mark: s3-i }, target: { x: 0.25, y: 0.36 } }
+      - { id: pt-s3-eu, type: slide.point, at: { mark: s3-eu }, target: { x: 0.74, y: 0.50 } }
+
+  - id: wb-complex-rotation-proof-and-lab
+    chapter: "Whiteboard သက်သေပြချက် — ၁၀ တန်း Trig နဲ့ Complex Multiply = Angle Addition"
+    narration: >-
+      [[mark:wb-open]] Complex number ၂ ခု မြှောက်ရင် ဘာကြောင့် ထောင့် ၂ ခု ပေါင်းသွားရသလဲ —
+      မြန်မာ ၁၀ တန်း သင်္ချာမှာ သင်ခဲ့ပြီးသား cos of a plus b နဲ့ sin of a plus b ညီမျှခြင်းနဲ့
+      Whiteboard ပေါ်မှာ ၃ ကြောင်းတည်း သက်သေပြကြမယ်။
+      [[mark:wb-b1]] Unit Circle ပေါ်က အမှတ် ၂ ခု — cos a plus i sin a နဲ့ cos b plus i sin b ကို
+      ရိုးရိုး Algebra လို ဖြန့်မြှောက်လိုက်ပါ။
+      [[mark:wb-b2]] i squared equals minus 1 ထည့်လိုက်တဲ့အခါ Real အပိုင်းက cos a cos b minus sin a sin b ဖြစ်ပြီး
+      Imaginary အပိုင်းက sin a cos b plus cos a sin b ဖြစ်သွားပါတယ်။
+      [[mark:wb-bot]] ၁၀ တန်း Trig identity အရ အဲဒါဟာ တိတိကျကျ cos of a plus b plus i sin of a plus b ဖြစ်နေလို့
+      Complex ၂ ခု မြှောက်ခြင်းဟာ ထောင့် ၂ ခု ပေါင်းလိုက်တဲ့ Pure Rotation ဖြစ်ကြောင်း သက်သေပြပြီးပါပြီ။
+      [[mark:open-lab]] အခု Interactive Complex Rotation နဲ့ Safe Modulo Lab ကို ဖွင့်ပြီး 60 degrees ၃ ကြိမ်
+      လှည့်ကာ Euler Identity minus 1 ဆီ ရောက်သွားပုံကို ကြည့်ပြီး JavaScript Negative % Bug နဲ့
+      complexMul ကုဒ်ကို ကိုယ်တိုင် ပြင်ရေးကြမယ်။
+    sources:
+      - {
+          title: "CLRS 4th ed. — §30.2 (Complex Roots of Unity & Polar Multiplication)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: close-s3, type: slide.close, at: { mark: wb-open } }
+      - {
+          id: wb-title,
+          type: whiteboard.apply,
+          at: { mark: wb-open },
+          open: true,
+          upsertIds: [eu-title],
+          drawMs: 700,
+        }
+      - {
+          id: wb-b1,
+          type: whiteboard.apply,
+          at: { mark: wb-b1 },
+          upsertIds: [eu-b1, eu-b1t, eu-b1f],
+          drawMs: 1100,
+        }
+      - {
+          id: wb-b2,
+          type: whiteboard.apply,
+          at: { mark: wb-b2 },
+          upsertIds: [eu-arr, eu-b2, eu-b2t, eu-b2f],
+          drawMs: 1300,
+        }
+      - {
+          id: wb-bot,
+          type: whiteboard.apply,
+          at: { mark: wb-bot },
+          upsertIds: [eu-bot, eu-bot1, eu-bot2, eu-bot3],
+          drawMs: 1300,
+        }
+      - { id: wb-close, type: whiteboard.apply, at: { mark: open-lab }, open: false }
+      - id: wait-ready
+        type: runtime.waitForReady
+        at: { mark: open-lab }
+        timeoutMs: 30000
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: open-preview
+        type: preview.open
+        at: { afterAction: wait-ready }
+        timeoutMs: 10000
+        mode: docked
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: expect-lab-title
+        type: expect.preview
+        at: { afterAction: open-preview }
+        timeoutMs: 5000
+        target: { by: testId, value: lab-title }
+        textContains: "Complex Plane Rotation"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: collapse-dock
+        type: runtime.collapseDock
+        at: { afterAction: expect-lab-title }
+
+  - id: live-complex-rotation-stepper
+    chapter: "လက်တွေ့ Lab (အပိုင်း ၁) — Unit Circle ပေါ်မှာ +60° သုံးကြိမ် လှည့်ပြီး Euler −1 သက်သေပြခြင်း"
+    narration: >-
+      [[mark:l1-open]] ညာဘက် Live Lab အပေါ်ပိုင်း Unit Circle မှာ အစမှတ် z equals 1 — ထောင့် 0 degrees မှာ
+      ရပ်နေပါတယ်။
+      [[mark:l1-r1]] Rotate plus 60 ခလုတ်ကို ပထမအကြိမ် နှိပ်လိုက်မယ် — 60 degrees ကို လှည့်သွားပြီး
+      0.50 plus 0.87 i ဖြစ်လာပါတယ်။
+      [[mark:l1-r2]] ဒုတိယအကြိမ် နှိပ်လိုက်မယ် — 120 degrees — minus 0.50 plus 0.87 i ကို ရောက်သွားပါတယ်။
+      [[mark:l1-r3]] တတိယအကြိမ် နှိပ်လိုက်မယ် — 180 degrees တိတိကျကျ minus 1 plus 0 i ဆီ ဆိုက်ရောက်သွားပြီး
+      Euler's Identity e to the i pi plus 1 equals 0 ကို မျက်မြင် သက်သေပြလိုက်ပါပြီ။
+    sources:
+      - {
+          title: "DPV — §2.6 (Unit Circle Rotations for FFT)",
+          url: "https://people.eecs.berkeley.edu/~vazirani/algorithms/chap2.pdf",
+        }
+    actions:
+      - { id: open-algo, type: workspace.openFile, at: { mark: l1-open }, path: algorithm.js }
+      - {
+          id: pt-rot,
+          type: preview.point,
+          at: { mark: l1-open },
+          target: { by: testId, value: rot-panel },
+        }
+      - id: click-r1
+        type: preview.click
+        at: { mark: l1-r1 }
+        timeoutMs: 5000
+        target: { by: testId, value: rot-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-60
+        type: expect.preview
+        at: { afterAction: click-r1 }
+        timeoutMs: 5000
+        target: { by: testId, value: rot-meta }
+        textContains: "60°"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-r2
+        type: preview.click
+        at: { mark: l1-r2 }
+        timeoutMs: 5000
+        target: { by: testId, value: rot-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-120
+        type: expect.preview
+        at: { afterAction: click-r2 }
+        timeoutMs: 5000
+        target: { by: testId, value: rot-meta }
+        textContains: "120°"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-r3
+        type: preview.click
+        at: { mark: l1-r3 }
+        timeoutMs: 5000
+        target: { by: testId, value: rot-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-180
+        type: expect.preview
+        at: { afterAction: click-r3 }
+        timeoutMs: 5000
+        target: { by: testId, value: rot-meta }
+        textContains: "180°"
+        retry: { maxAttempts: 3, delayMs: 250 }
+
+  - id: live-mod-and-complex-code
+    chapter: "လက်တွေ့ Lab (အပိုင်း ၂) — safeMod() နဲ့ complexMul() ကုဒ် ၂ ခု ပြင်ရေးခြင်း"
+    narration: >-
+      [[mark:l2-v1]] အခု အောက်ဘက်က Math Check မှာ Run Math Check နှိပ်ကြည့်မယ် —
+      JavaScript ရဲ့ ရိုးရိုး % operator ကြောင့် minus 3 mod 12 ဟာ အမှား minus 3 ထွက်နေပြီး
+      complexMul stub ကလည်း 0, 0 ဖြစ်နေပါတယ်။
+      [[mark:l2-sel1]] ဘယ်ဘက် algorithm.js ထဲက safeMod ဖန်ရှင်ကို ကြည့်ပါ။
+      [[mark:l2-type1]] အရင်ဆုံး safeMod မှာ a mod m plus m all mod m ကို ထည့်ပြီး complexMul မှာလည်း
+      ac minus bd နဲ့ ad plus bc ညီမျှခြင်းကို တိုက်ရိုက် ထည့်ရေးလိုက်မယ်။
+      [[mark:l2-v2]] ကဲ၊ Run Math Check ပြန်နှိပ်ကြည့်မယ်။ [[mark:l2-res]] ကြည့်လိုက်ပါ။
+      minus 3 mod 12 ဟာ ၉ ဖြစ်သွားပြီး 7 to the 5 mod 13 ဟာ ၁၁၊ ပြီးတော့ 60 degrees ၃ ခါ မြှောက်လဒ်ဟာ
+      တိတိကျကျ minus 1, 0 ဖြစ်သွားကြောင်း မျက်မြင် အတည်ပြုလိုက်ပါပြီ။
+    sources:
+      - {
+          title: "MIT 6.042J Ch. 8 · CLRS Ch. 30 (Complex Arithmetic)",
+          url: "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
+        }
+    actions:
+      - id: click-a1
+        type: preview.click
+        at: { mark: l2-v1 }
+        timeoutMs: 5000
+        target: { by: testId, value: run-alg-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-bug
+        type: expect.preview
+        at: { afterAction: click-a1 }
+        timeoutMs: 5000
+        target: { by: testId, value: mod-val }
+        textContains: "JS BUG"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: sel-mod
+        type: editor.select
+        at: { mark: l2-sel1 }
+        target:
+          file: algorithm.js
+          text: "export function safeMod(a, m) {"
+          occurrence: 1
+      - id: type-mod
+        type: editor.type
+        at: { mark: l2-type1 }
+        cadence: block
+        target:
+          file: algorithm.js
+          after: "export function safeMod(a, m) {\n"
+          occurrence: 1
+        text: |
+          return ((a % m) + m) % m;
+      - id: type-cplx
+        type: editor.type
+        at: { afterAction: type-mod }
+        cadence: block
+        target:
+          file: algorithm.js
+          after: "export function complexMul(u, v) {\n"
+          occurrence: 1
+        text: |
+          return [u[0] * v[0] - u[1] * v[1], u[0] * v[1] + u[1] * v[0]];
+      - id: expect-reload
+        type: expect.preview
+        at: { afterAction: type-cplx }
+        timeoutMs: 8000
+        target: { by: testId, value: lab-title }
+        textContains: "Complex Plane Rotation"
+        retry: { maxAttempts: 3, delayMs: 500 }
+      - id: click-a2
+        type: preview.click
+        at: { mark: l2-v2 }
+        timeoutMs: 5000
+        target: { by: testId, value: run-alg-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-safe
+        type: expect.preview
+        at: { afterAction: click-a2 }
+        timeoutMs: 5000
+        target: { by: testId, value: mod-val }
+        textContains: "9 (SAFE"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: expect-euler
+        type: expect.preview
+        at: { afterAction: expect-safe }
+        timeoutMs: 5000
+        target: { by: testId, value: cplx-val }
+        textContains: "−1, 0"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - {
+          id: pt-alg,
+          type: preview.point,
+          at: { mark: l2-res },
+          target: { by: testId, value: alg-panel },
+        }
+
+  - id: algebra-production-bugs-clinic
+    chapter: "Bug & Systems Clinic — Modular Division၊ Ring Buffer Crash နဲ့ Float Drift"
+    narration: >-
+      [[mark:s4-open]] Modular Arithmetic နဲ့ Complex Math ကို Production Code မှာ သုံးတဲ့အခါ အဖြစ်များဆုံး
+      Bug ၃ ခုကို ကြည့်ကြမယ်။
+      [[mark:s4-div]] ပထမ — Modulo Z sub N ထဲမှာ တိုက်ရိုက် စားလို့ လုံးဝ မရပါဘူး။ 6 divided by 2 mod 4 ဟာ
+      ၃ ဖြစ်ပေမယ့် 6 mod 4 over 2 mod 4 လုပ်မိရင် ၁ ထွက်သွားပါတယ်။ Modulo ထဲမှာ စားချင်ရင်
+      gcd of a comma N equals 1 ဖြစ်မှသာ ရှိတဲ့ Modular Inverse နဲ့ မြှောက်ရပါတယ်။
+      [[mark:s4-ring]] ဒုတိယ — Circular Queue နဲ့ Ring Buffer တွေမှာ head minus 1 mod cap ဟာ head equals 0
+      မှာ minus 1 ထွက်ပြီး JS မှာ undefined၊ C++ မှာ Out-of-Bounds ဖြစ်တတ်လို့ safeMod သို့မဟုတ်
+      Power-of-2 capacity ဆိုရင် Bitwise AND mask ကို အမြဲ သုံးပါ။
+      [[mark:s4-flt]] တတိယ — Float 64-bit မှာ sin of pi ဟာ ၀ အတိအကျ မဟုတ်ဘဲ 1.2 times 10 to the minus 16
+      rounding residue ကျန်တတ်ပါတယ်။ ဒါကြောင့် Audio DSP မှာ Float FFT သုံးပေမယ့် Cryptography နဲ့
+      Big-Integer တွေမှာတော့ Exact Integer NTT ကို သုံးကြတာ ဖြစ်ပါတယ်။
+    sources:
+      - {
+          title: "MIT 6.042J Ch. 8–9 · DPV Ch. 1 (Modular Inverses)",
+          url: "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
+        }
+    actions:
+      - { id: show-s4, type: slide.show, at: { mark: s4-open }, slideId: s4-algebra-bugs }
+      - { id: pt-s4-1, type: slide.point, at: { mark: s4-div }, target: { x: 0.19, y: 0.44 } }
+      - { id: pt-s4-2, type: slide.point, at: { mark: s4-ring }, target: { x: 0.50, y: 0.44 } }
+      - { id: pt-s4-3, type: slide.point, at: { mark: s4-flt }, target: { x: 0.81, y: 0.44 } }
+
+  - id: recap-and-bridge-module1
+    chapter: "Module 0 အပြီးသတ် အနှစ်ချုပ်နဲ့ Module 1 (Lesson 01) ဆီသို့"
+    narration: >-
+      [[mark:s5-open]] ဂုဏ်ယူပါတယ် — Module 0 Math for Algorithms from Scratch သင်ခန်းစာ ၄ ခုလုံး
+      အောင်မြင်စွာ ပြီးဆုံးသွားပါပြီ။
+      [[mark:s5-0ab]] 00a မှာ Logic၊ Contrapositive၊ Proof by Contradiction နဲ့ Strong Induction ကို
+      Recursion နဲ့ ချိတ်ဆက်ခဲ့ပြီး၊ 00b မှာ Sigma Summations၊ Telescoping၊ Geometric/Harmonic Series နဲ့
+      Stirling's Bound ကို ပိုင်နိုင်သွားပါပြီ။
+      [[mark:s5-0cd]] 00c မှာ Counting၊ Bayes နဲ့ Dependent Events ပေါ်မှာတောင် အလုပ်လုပ်တဲ့ Linearity of
+      Expectation ကို ကျွမ်းကျင်သွားပြီး၊ 00d မှာ Safe Modular Arithmetic၊ Convex Half-Spaces နဲ့
+      Complex Rotation e to the i pi equals minus 1 ကို မျက်မြင် သက်သေပြခဲ့ပါတယ်။
+      [[mark:s5-try]] အခု Pause လုပ်ပြီး algorithm.js ထဲက STEP_DEG ကို 60 ကနေ 45 ပြောင်းကာ Loop ကို 4 ကြိမ်
+      ပတ်ကြည့်ပါ — 45 times 4 equals 180 degrees minus 1 ရောက်သွားသလို 8 ကြိမ်ပတ်ရင် Lesson 26 FFT ရဲ့
+      8th Roots of Unity ၈ မှတ်လုံး ရရှိတာကို ကိုယ်တိုင် စမ်းကြည့်ပါ။
+      [[mark:s5-next]] အခု သင်္ချာအုတ်မြစ် ၁၀၀ ရာခိုင်နှုန်း ခိုင်မာသွားပြီမို့ Module 1 — Lesson 01 Algorithms၊
+      RAM Model၊ Insertion Sort နဲ့ Loop Invariants ဆီ ယုံကြည်မှုအပြည့်နဲ့ စတင်လိုက်ကြရအောင် ခင်ဗျာ။
+    sources:
+      - {
+          title: "MIT 6.042J · Concrete Mathematics · DPV · Strang Linear Algebra",
+          url: "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
+        }
+    actions:
+      - { id: show-s5, type: slide.show, at: { mark: s5-open }, slideId: s5-recap }
+      - { id: pt-s5-ab, type: slide.point, at: { mark: s5-0ab }, target: { x: 0.28, y: 0.36 } }
+      - { id: pt-s5-cd, type: slide.point, at: { mark: s5-0cd }, target: { x: 0.28, y: 0.64 } }
+      - { id: close-s5, type: slide.close, at: { mark: s5-try } }
+      - id: sel-try
+        type: editor.select
+        at: { mark: s5-try }
+        target:
+          file: algorithm.js
+          text: "export const STEP_DEG = 60; // e^(i * pi / 3): 3 steps -> 180 deg = -1!"
+          occurrence: 1
+      - id: expect-file-alg
+        type: expect.file
+        at: { afterAction: sel-try }
+        path: algorithm.js
+        contains: "return ((a % m) + m) % m;"
+
+checks:
+  - { type: timing.p95Ms, max: 300 }

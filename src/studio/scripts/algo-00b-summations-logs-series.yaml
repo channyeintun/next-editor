@@ -1,0 +1,1226 @@
+# Algorithm Analysis & Design (Burmese) — Lesson 00b (Module 0 Math Bridge):
+# Summations (Sigma), Telescoping, Geometric & Harmonic Series, Integral Bounds, Logarithms & Stirling's Bound
+#
+# Primary Book Sources:
+#   - Ronald L. Graham, Donald E. Knuth & Oren Patashnik, Concrete Mathematics (2nd ed.), Ch. 2 (Sums) & Ch. 9 (Asymptotics)
+#   - Cormen, Leiserson, Rivest & Stein (CLRS 4e), Appendix A (Summations)
+#   - Eric Lehman, F. Thomson Leighton & Albert R. Meyer, Mathematics for Computer Science (MIT 6.042J), Ch. 13 (Sums & Asymptotics)
+#
+# Validate with:
+#   bun scripts/studio-director.ts src/studio/scripts/algo-00b-summations-logs-series.yaml
+#   bun scripts/studio-compile-check.ts src/studio/scripts/algo-00b-summations-logs-series.yaml
+#   bun scripts/studio-verify-lesson.ts src/studio/scripts/algo-00b-summations-logs-series.yaml
+schemaVersion: 1
+
+lesson:
+  slug: algo-00b-summations-logs-series
+  title: "Module 0 · Lesson 00b: Summations (Σ)၊ Series၊ Logarithms နဲ့ Stirling Approximation"
+  locale: my-MM
+  workspace:
+    lessonType: javascript
+    name: Module 0 (00b) — Summations, Harmonic Series & Stirling
+    entryFilePath: algorithm.js
+    files:
+      package.json: |
+        {
+          "name": "algo-00b-summations-logs-series",
+          "private": true,
+          "version": "1.0.0",
+          "type": "module",
+          "scripts": {
+            "dev": "vite --host 0.0.0.0 --port 5173 --strictPort"
+          },
+          "devDependencies": {
+            "vite": "5.4.21"
+          }
+        }
+      index.html: |
+        <!doctype html>
+        <html lang="my">
+          <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>Lesson 00b: Geometric, Harmonic &amp; Stirling Series Lab</title>
+            <link rel="stylesheet" href="/style.css" />
+          </head>
+          <body>
+            <main class="canvas-shell">
+              <header class="masthead">
+                <span class="kicker">Concrete Mathematics Ch. 2 · CLRS Appendix A · MIT 6.042J Ch. 13</span>
+                <h1 data-testid="lab-title">Series Integral Sandwich &amp; Stirling Bound Lab</h1>
+              </header>
+
+              <section class="plate" data-testid="series-panel">
+                <div class="plate-bar">
+                  <span class="plate-title">1. Discrete Bars vs Area-Under-Curve Integral Bound</span>
+                  <span class="pill-tag" data-testid="series-meta">READY · H_n vs ln(n)</span>
+                </div>
+                <svg class="series-svg" viewBox="0 0 380 185" data-testid="series-svg"></svg>
+                <div class="toolbar">
+                  <span class="readout" data-testid="series-status">Toggle convergent Geometric vs divergent Harmonic</span>
+                  <div class="actions">
+                    <button type="button" class="act quiet" data-testid="geo-btn">Geometric → 2</button>
+                    <button type="button" class="act primary" data-testid="harm-btn">Harmonic ≈ ln n</button>
+                  </div>
+                </div>
+              </section>
+
+              <section class="plate" data-testid="stir-panel">
+                <div class="plate-bar">
+                  <span class="plate-title">2. O(1) Closed-Form Geometric &amp; Stirling log₂(16!)</span>
+                  <button type="button" class="act primary" data-testid="run-ser-btn">Evaluate O(1)</button>
+                </div>
+                <svg class="stir-svg" viewBox="0 0 380 104" data-testid="stir-svg"></svg>
+                <div class="duel-stats">
+                  <span>Geo(10): <strong class="gold" data-testid="geo-val">—</strong></span>
+                  <span>Stirling log₂(16!): <strong class="sage" data-testid="stir-val">—</strong></span>
+                </div>
+                <p class="caption" data-testid="stir-note">Implement O(1) geoSumClosed() &amp; stirlingLog2Fact() in algorithm.js.</p>
+              </section>
+            </main>
+            <script type="module" src="/main.js"></script>
+          </body>
+        </html>
+      style.css: |
+        * { box-sizing: border-box; }
+        body {
+          margin: 0;
+          background: radial-gradient(circle at 18% 0%, #172033 0%, #0b0f17 68%);
+          color: #f2ede4;
+          font-family: "Noto Sans Myanmar", system-ui, -apple-system, sans-serif;
+          line-height: 1.4;
+        }
+        .canvas-shell {
+          max-width: 500px;
+          margin: 0 auto;
+          padding: 12px 14px 16px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+        .kicker {
+          display: block;
+          font-size: 10px;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          color: #e4b363;
+          font-weight: 700;
+        }
+        h1 { margin: 2px 0 0; font-size: 16.5px; color: #f6f1e7; }
+        .plate {
+          background: rgba(18, 24, 37, 0.88);
+          border: 1px solid rgba(242, 237, 228, 0.11);
+          border-radius: 14px;
+          padding: 10px 12px;
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+        }
+        .plate-bar {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 8px;
+        }
+        .plate-title {
+          font-size: 11.5px;
+          font-weight: 700;
+          color: #cbd5e1;
+          letter-spacing: 0.02em;
+        }
+        .pill-tag {
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 10px;
+          font-weight: 700;
+          color: #e4b363;
+          background: rgba(228, 179, 99, 0.12);
+          border: 1px solid rgba(228, 179, 99, 0.32);
+          padding: 2px 8px;
+          border-radius: 999px;
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+        .series-svg, .stir-svg {
+          width: 100%;
+          display: block;
+          background: #0d1320;
+          border: 1px solid rgba(242, 237, 228, 0.08);
+          border-radius: 10px;
+        }
+        .toolbar {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 6px;
+        }
+        .readout {
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 10px;
+          color: #94a3b8;
+        }
+        .actions { display: flex; gap: 6px; flex-shrink: 0; }
+        .act {
+          border-radius: 8px;
+          font-size: 10.5px;
+          font-weight: 700;
+          padding: 5px 9px;
+          cursor: pointer;
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+        .act.primary {
+          background: #e4b363;
+          color: #0b0f17;
+          border: 1px solid #f0c980;
+        }
+        .act.quiet {
+          background: transparent;
+          color: #cbd5e1;
+          border: 1px solid rgba(242, 237, 228, 0.22);
+        }
+        .duel-stats {
+          display: flex;
+          justify-content: space-between;
+          gap: 8px;
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 10px;
+          color: #94a3b8;
+          white-space: nowrap;
+        }
+        .gold { color: #e4b363; }
+        .sage { color: #5fd3a7; }
+        .caption { margin: 0; font-size: 11px; color: #94a3b8; }
+      algorithm.js: |
+        // Lesson 00b: Summations, Geometric/Harmonic Series & Stirling's Bound (GKP Ch. 2 · CLRS App. A)
+        export const SAMPLE_N = 16;
+
+        // Exact log2(n!) computed safely in log-space without factorial overflow
+        export function exactLog2Fact(n = SAMPLE_N) {
+          let total = 0;
+          for (let k = 1; k <= n; k += 1) total += Math.log2(k);
+          return total;
+        }
+
+        // Exact Harmonic number H_n = 1 + 1/2 + ... + 1/n
+        export function harmonic(n = SAMPLE_N) {
+          let total = 0;
+          for (let k = 1; k <= n; k += 1) total += 1 / k;
+          return total;
+        }
+
+        // O(1) Closed-Form Geometric Sum (r=0.5, terms=10) & Stirling log2(n!) (upgrade live!)
+        export function closedFormAnalytics(n = SAMPLE_N, r = 0.5, terms = 10) {
+          return { geoSum: 0, stirlingBits: 0 };
+        }
+      main.js: |
+        import { SAMPLE_N, exactLog2Fact, harmonic, closedFormAnalytics } from "./algorithm.js";
+
+        const seriesSvg = document.querySelector('[data-testid="series-svg"]');
+        const seriesMeta = document.querySelector('[data-testid="series-meta"]');
+        const seriesStatus = document.querySelector('[data-testid="series-status"]');
+        const geoBtn = document.querySelector('[data-testid="geo-btn"]');
+        const harmBtn = document.querySelector('[data-testid="harm-btn"]');
+
+        const stirSvg = document.querySelector('[data-testid="stir-svg"]');
+        const geoVal = document.querySelector('[data-testid="geo-val"]');
+        const stirVal = document.querySelector('[data-testid="stir-val"]');
+        const stirNote = document.querySelector('[data-testid="stir-note"]');
+        const runSerBtn = document.querySelector('[data-testid="run-ser-btn"]');
+
+        let mode = "ready"; // "ready" | "geo" | "harm"
+
+        function renderSeries() {
+          let svg = '<defs><pattern id="sg00b" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(242,237,228,0.04)" stroke-width="0.7"/></pattern></defs>';
+          svg += '<rect width="380" height="185" fill="url(#sg00b)"/>';
+
+          const hdr =
+            mode === "geo"
+              ? "GEOMETRIC ∑ (1/2)^k: SHRINKS FAST → CONVERGES TO EXACT 2.0!"
+              : mode === "harm"
+                ? "HARMONIC H_n = ∑ 1/k: INTEGRAL SANDWICH ln(n+1) ≤ H_n ≤ 1+ln(n)"
+                : "DISCRETE SUM BARS vs CONTINUOUS INTEGRAL CURVE (CLRS APP. A)";
+          svg += `<text x="14" y="15" fill="${mode === "harm" ? "#5fd3a7" : mode === "geo" ? "#6eb5ff" : "#e4b363"}" font-family="ui-monospace,monospace" font-size="8.4" font-weight="700">${hdr}</text>`;
+
+          // Axes (origin x=34, y=156; 8 bars across x=34..234)
+          const ox = 34;
+          const oy = 156;
+          const bw = 24;
+          const maxH = 108;
+          svg += `<line x1="${ox}" y1="36" x2="${ox}" y2="${oy}" stroke="rgba(242,237,228,0.32)" stroke-width="1.2"/>`;
+          svg += `<line x1="${ox}" y1="${oy}" x2="236" y2="${oy}" stroke="rgba(242,237,228,0.32)" stroke-width="1.2"/>`;
+          svg += `<text x="26" y="52" text-anchor="end" fill="#64748b" font-family="ui-monospace,monospace" font-size="7.5">1.0</text>`;
+          svg += `<text x="26" y="106" text-anchor="end" fill="#64748b" font-family="ui-monospace,monospace" font-size="7.5">0.5</text>`;
+
+          // Draw 8 discrete bars
+          const isGeo = mode === "geo";
+          for (let k = 1; k <= 8; k += 1) {
+            const val = isGeo ? 1 / (2 ** (k - 1)) : 1 / k;
+            const h = Math.max(3, Math.round(val * maxH));
+            const x = ox + 4 + (k - 1) * bw;
+            const fill = isGeo ? "rgba(110,181,255,0.22)" : "rgba(95,211,167,0.18)";
+            const stroke = isGeo ? "#6eb5ff" : "#5fd3a7";
+            svg += `<rect x="${x}" y="${oy - h}" width="19" height="${h}" rx="3" fill="${fill}" stroke="${stroke}" stroke-width="1.2"/>`;
+            svg += `<text x="${x + 9.5}" y="${oy + 12}" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="7.8">${k}</text>`;
+          }
+
+          // Smooth continuous reference curve y = 1/x or y = 2^-(x-1)
+          let pathD = "";
+          for (let s = 0; s <= 40; s += 1) {
+            const xVal = 1 + (s / 40) * 7.5;
+            const yVal = isGeo ? 2 ** (-(xVal - 1)) : 1 / xVal;
+            const sx = ox + 4 + (xVal - 1) * bw;
+            const sy = oy - yVal * maxH;
+            pathD += `${s === 0 ? "M" : "L"} ${sx.toFixed(1)} ${sy.toFixed(1)} `;
+          }
+          svg += `<path d="${pathD}" fill="none" stroke="#e4b363" stroke-width="2" stroke-dasharray="4 3"/>`;
+
+          // Right-hand formula panel (x=244..372)
+          svg += '<line x1="242" y1="30" x2="242" y2="174" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>';
+          if (mode === "geo") {
+            svg += '<text x="252" y="48" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="8.6" font-weight="700">r = 1/2 (&lt; 1):</text>';
+            svg += '<text x="252" y="68" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="8.4">1 + 1/2 + 1/4 + ...</text>';
+            svg += '<text x="252" y="88" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="8.6" font-weight="700">= 1 / (1 − 1/2) = 2</text>';
+            svg += '<text x="252" y="116" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="8">First term dominates!</text>';
+            svg += '<text x="252" y="138" fill="#e4b363" font-family="ui-monospace,monospace" font-size="8.2" font-weight="700">Powers O(n) Heap</text>';
+            svg += '<text x="252" y="154" fill="#e4b363" font-family="ui-monospace,monospace" font-size="8.2" font-weight="700">&amp; QuickSelect!</text>';
+          } else if (mode === "harm") {
+            svg += '<text x="252" y="48" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="8.6" font-weight="700">HARMONIC H_n:</text>';
+            svg += '<text x="252" y="68" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="8.2">H₁₆ = 3.3807</text>';
+            svg += '<text x="252" y="86" fill="#e4b363" font-family="ui-monospace,monospace" font-size="8.2">ln(16)+γ = 3.3498</text>';
+            svg += '<text x="252" y="112" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="8">ln(17) ≤ H₁₆ ≤ 1+ln(16)</text>';
+            svg += '<text x="252" y="138" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="8">Diverges slowly as</text>';
+            svg += '<text x="252" y="154" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="8.4" font-weight="700">Θ(ln n) (QuickSort!)</text>';
+          } else {
+            svg += '<text x="252" y="48" fill="#e4b363" font-family="ui-monospace,monospace" font-size="8.6" font-weight="700">INTEGRAL TRICK:</text>';
+            svg += '<text x="252" y="70" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="8.2">Bars ≥ ∫(1/x) dx</text>';
+            svg += '<text x="252" y="88" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="8.2">Bars ≤ 1 + ∫(1/x) dx</text>';
+            svg += '<text x="252" y="118" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="8.2">Turns messy Σ sums</text>';
+            svg += '<text x="252" y="134" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="8.2">into 1-line calculus!</text>';
+          }
+
+          seriesSvg.innerHTML = svg;
+          if (mode === "geo") {
+            seriesMeta.textContent = "GEO r=1/2 → 2.0";
+            seriesStatus.textContent = "Each bar halves → total area never exceeds 2.0!";
+          } else if (mode === "harm") {
+            seriesMeta.textContent = "H_16 = 3.38 ≈ ln(16)+γ";
+            seriesStatus.textContent = "Bars sandwich y=1/x curve → H_n = Θ(ln n)!";
+          } else {
+            seriesMeta.textContent = "READY · H_n vs ln(n)";
+            seriesStatus.textContent = "Toggle convergent Geometric vs divergent Harmonic";
+          }
+        }
+
+        function renderStir(res) {
+          const exactBits = exactLog2Fact(SAMPLE_N);
+          const h16 = harmonic(SAMPLE_N);
+          const ok = res && Math.abs(res.geoSum - 1.998) < 0.01 && Math.abs(res.stirlingBits - exactBits) < 0.1;
+
+          let svg = '<defs><pattern id="bg00b" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(242,237,228,0.035)" stroke-width="0.7"/></pattern></defs>';
+          svg += '<rect width="380" height="104" fill="url(#bg00b)"/>';
+
+          if (!res) {
+            svg += '<text x="190" y="56" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="10">Click Evaluate O(1) to test Closed-Form Geo &amp; Stirling log₂(16!)</text>';
+            stirSvg.innerHTML = svg;
+            return;
+          }
+
+          svg += '<text x="14" y="25" fill="#e4b363" font-family="ui-monospace,monospace" font-size="8.8" font-weight="700">O(1) GEOMETRIC (r=0.5, 10 terms) &amp; HARMONIC H₁₆:</text>';
+          svg += `<rect x="14" y="32" width="352" height="22" rx="5" fill="${ok ? "rgba(228,179,99,0.12)" : "rgba(232,122,106,0.14)"}" stroke="${ok ? "#e4b363" : "#e87a6a"}" stroke-width="1"/>`;
+          svg += `<text x="190" y="47" text-anchor="middle" fill="${ok ? "#f6f1e7" : "#e87a6a"}" font-family="ui-monospace,monospace" font-size="9.2" font-weight="700">Geo(10) = ${res.geoSum.toFixed(4)} (&lt; 2)   ·   H₁₆ = ${h16.toFixed(4)} ≈ ln(16)+γ ✓</text>`;
+
+          svg += '<text x="14" y="72" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="8.8" font-weight="700">STIRLING BOUND vs EXACT log₂(16!) — 0.02% ERROR:</text>';
+          svg += `<rect x="14" y="79" width="352" height="20" rx="5" fill="${ok ? "rgba(95,211,167,0.14)" : "rgba(232,122,106,0.16)"}" stroke="${ok ? "#5fd3a7" : "#e87a6a"}" stroke-width="1"/>`;
+          svg += `<text x="190" y="93" text-anchor="middle" fill="${ok ? "#5fd3a7" : "#e87a6a"}" font-family="ui-monospace,monospace" font-size="9.2" font-weight="700">${ok ? `Exact: ${exactBits.toFixed(2)} bits   ≈   Stirling O(1): ${res.stirlingBits.toFixed(2)} bits ✓` : "Stub returns 0 — implement closed-form & Stirling in algorithm.js!"}</text>`;
+
+          stirSvg.innerHTML = svg;
+          geoVal.textContent = ok ? res.geoSum.toFixed(4) : "0 (STUB)";
+          stirVal.textContent = ok ? `${res.stirlingBits.toFixed(2)} bits` : "0 (STUB)";
+          stirNote.textContent = ok
+            ? `O(1) Stirling (${res.stirlingBits.toFixed(2)}) matches exact log₂(16!) = ${exactBits.toFixed(2)} without overflow!`
+            : "Stub returns 0 — upgrade closedFormAnalytics() in algorithm.js!";
+        }
+
+        geoBtn.addEventListener("click", () => {
+          mode = "geo";
+          renderSeries();
+        });
+        harmBtn.addEventListener("click", () => {
+          mode = "harm";
+          renderSeries();
+        });
+        runSerBtn.addEventListener("click", () => {
+          renderStir(closedFormAnalytics(SAMPLE_N, 0.5, 10));
+        });
+
+        renderSeries();
+        renderStir(null);
+      study-notes.md: |
+        # Lesson 00b Study Notes — Summations, Telescoping, Geometric/Harmonic Series & Stirling
+
+        ## Canonical Textbook References
+        - **Graham, Knuth & Patashnik**, *Concrete Mathematics* (2nd ed.), Ch. 2 (Sums) & Ch. 9 (Asymptotics)
+        - **CLRS 4th ed.**, Appendix A (Summations)
+        - **Lehman, Leighton & Meyer**, *Mathematics for Computer Science* (MIT 6.042J), Ch. 13
+
+        ## 1. Loops Are Summations
+        - `for (i = 1..n) for (j = 1..i)` $\implies \sum_{i=1}^n i = \frac{n(n+1)}{2} = \Theta(n^2)$.
+        - **Telescoping Sum:** $\sum_{k=1}^n (a_k - a_{k-1}) = a_n - a_0$ (all interior terms cancel! Used in Amortized Potential $\Phi$ and Johnson's Algorithm).
+
+        ## 2. Geometric Series via Perturbation ($S - rS$)
+        $$S = \sum_{k=0}^{n} r^k \implies (1 - r)S = 1 - r^{n+1} \implies S = \frac{1 - r^{n+1}}{1 - r}$$
+        - $r < 1$ (e.g. $r = 1/2$): Converges to constant $\frac{1}{1-r} = 2$ — **first term dominates** ($O(n)$ Build-Heap, QuickSelect).
+        - $r = 1$: Equal to $n + 1$ ($O(n \log n)$ Merge Sort levels).
+        - $r > 1$ (e.g. $r = 2$): $1 + 2 + 4 + \dots + 2^k = 2^{k+1} - 1$ — **last term dominates** ($O(1)$ amortized array doubling).
+
+        ## 3. Harmonic Numbers & Integral Sandwich
+        $$H_n = \sum_{k=1}^n \frac{1}{k}, \qquad \ln(n+1) \le H_n \le 1 + \ln n, \qquad H_n \approx \ln n + \gamma \; (\gamma \approx 0.5772)$$
+        - Appears in Randomized QuickSort ($2n H_n$), Coupon Collector ($n H_n$), and Greedy Set Cover ($\ln n$ approx).
+
+        ## 4. Logarithms & Stirling's Approximation
+        - **Change of Base:** $\log_a n = \frac{\log_b n}{\log_b a}$ (bases differ by a constant factor outside exponents — **never** drop bases inside $2^{\log_b n}$!).
+        - **Stirling's Formula:** $n! \approx \sqrt{2\pi n}\,(n/e)^n \implies \log_2(n!) \approx n \log_2(n/e) + \frac{1}{2}\log_2(2\pi n) = \Theta(n \log n)$.
+        - At $n = 16$: exact $\log_2(16!) = 44.25$, Stirling $= 44.24$ (0.02% error, zero overflow!).
+
+  slides:
+    - id: s1-loops-to-sigma
+      contentType: html
+      name: "From Nested Loops to Sigma Notation & Telescoping Sums"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg00b1" cx="20%" cy="10%" r="92%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="56%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid00b1" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg00b1)"/>
+          <rect width="1600" height="900" fill="url(#grid00b1)"/>
+
+          <text x="80" y="74" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="3">MODULE 0 · LESSON 00B · SUMMATIONS, SERIES &amp; LOGARITHMS</text>
+          <text x="80" y="132" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="40" font-weight="700">For-Loop မှ Sigma (Σ) သို့ — Telescoping Sum နဲ့ Nested Loop တွက်နည်း</text>
+          <line x1="80" y1="158" x2="1520" y2="158" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Left column: Code -> Sigma Dictionary -->
+          <text x="80" y="208" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">01 · CODE LOOP → SIGMA NOTATION DICTIONARY</text>
+
+          <g transform="translate(80, 240)" font-family="ui-monospace,monospace">
+            <rect x="0" y="0" width="655" height="122" rx="10" fill="rgba(110,181,255,0.08)" stroke="#6eb5ff" stroke-width="1.5"/>
+            <text x="22" y="34" fill="#e4b363" font-size="18" font-weight="700">for (let i = 1; i &lt;= n; i++)  work(1);</text>
+            <text x="22" y="70" fill="#f6f1e7" font-size="22" font-weight="700">⇒   ∑ (i=1..n) 1  =  n</text>
+            <text x="22" y="102" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18">Sigma Σ ဆိုတာ JavaScript for-loop ရဲ့ စုစုပေါင်းအတွက် အတိုကောက် သင်္ကေတပဲ!</text>
+
+            <rect x="0" y="142" width="655" height="140" rx="10" fill="rgba(95,211,167,0.08)" stroke="#5fd3a7" stroke-width="1.5"/>
+            <text x="22" y="176" fill="#e4b363" font-size="18" font-weight="700">for (i = 1..n)  for (j = 1..i)  work(1);</text>
+            <text x="22" y="214" fill="#f6f1e7" font-size="22" font-weight="700">⇒   ∑ (i=1..n) i  =  n(n + 1) / 2  =  Θ(n²)</text>
+            <text x="22" y="250" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18">Gauss Pairing: (1+n) + (2 + n−1) + ... တွဲပေါင်း → Insertion &amp; Selection Sort!</text>
+
+            <rect x="0" y="302" width="655" height="132" rx="10" fill="rgba(184,156,247,0.08)" stroke="#b89cf7" stroke-width="1.5"/>
+            <text x="22" y="336" fill="#e4b363" font-size="18" font-weight="700">for (let i = 1; i &lt; n; i *= 2)  work(1);</text>
+            <text x="22" y="374" fill="#f6f1e7" font-size="22" font-weight="700">⇒   2^k = n   ⇔   k = log₂(n) steps!</text>
+            <text x="22" y="410" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18">နှစ်ဆတက် / ထက်ဝက်ဖြတ် loop တိုင်းဟာ log₂(n) အဆင့်နဲ့ ပြီး (n=10⁹ → 30 steps!)</text>
+          </g>
+
+          <!-- Vertical editorial divider -->
+          <line x1="775" y1="196" x2="775" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Right column: Telescoping Sums & Linearity of Sigma -->
+          <text x="820" y="208" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">02 · TELESCOPING SUMS — EVERYTHING IN THE MIDDLE CANCELS!</text>
+
+          <g transform="translate(820, 246)" font-family="ui-monospace,monospace">
+            <text x="0" y="24" fill="#f6f1e7" font-size="23" font-weight="700">∑ (k=1..n) [ a_k − a_(k−1) ]  =  a_n − a_0</text>
+            <text x="0" y="68" fill="#cbd5e1" font-size="19">(a₁ − a₀) + (a₂ − a₁) + (a₃ − a₂) + ... + (a_n − a_(n−1))</text>
+            <text x="0" y="106" fill="#5fd3a7" font-size="19" font-weight="700">a₁ cancels −a₁, a₂ cancels −a₂ ... ONLY (a_n − a₀) survives!</text>
+
+            <line x1="0" y1="142" x2="680" y2="142" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
+
+            <text x="0" y="186" fill="#6eb5ff" font-size="18" font-weight="700">WORKED EXAMPLE (GKP Ch. 2):</text>
+            <text x="0" y="226" fill="#f6f1e7" font-size="22" font-weight="700">∑ (k=1..n) 1 / [k(k+1)]  =  ∑ [ 1/k − 1/(k+1) ]</text>
+            <text x="0" y="266" fill="#e4b363" font-size="22" font-weight="700">=  (1 − 1/2) + (1/2 − 1/3) + ... + (1/n − 1/(n+1))</text>
+            <text x="0" y="306" fill="#5fd3a7" font-size="23" font-weight="700">=  1 − 1/(n + 1)  &lt;  1  (EXACT!)</text>
+
+            <line x1="0" y1="346" x2="680" y2="346" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
+
+            <text x="0" y="390" fill="#b89cf7" font-size="17" font-weight="700">WHERE TELESCOPING POWERS THIS COURSE:</text>
+            <text x="0" y="428" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• Lesson 09 Amortized Potential: ∑ (Φ_i − Φ_(i−1)) = Φ_n − Φ_0 ≥ 0</text>
+            <text x="0" y="464" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• Lesson 23 Johnson Reweighting: ŵ(path) = w(path) + h(s) − h(t)</text>
+          </g>
+
+          <line x1="80" y1="826" x2="1520" y2="826" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="80" y="860" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">SOURCES: Graham, Knuth &amp; Patashnik (Concrete Mathematics) Ch. 2 · CLRS Appendix A.1</text>
+        </svg>
+
+    - id: s2-geometric-series
+      contentType: html
+      name: "The 3 Regimes of Geometric Series (r < 1, r = 1, r > 1)"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg00b2" cx="20%" cy="10%" r="92%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="56%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid00b2" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg00b2)"/>
+          <rect width="1600" height="900" fill="url(#grid00b2)"/>
+
+          <text x="80" y="74" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="3">MATH FROM SCRATCH · GEOMETRIC SERIES &amp; THE 3 GROWTH REGIMES</text>
+          <text x="80" y="132" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="40" font-weight="700">Geometric Series ၏ အဓိက ပုံစံ ၃ မျိုး — Master Theorem ရဲ့ အတွင်းအင်ဂျင်</text>
+          <line x1="80" y1="158" x2="1520" y2="158" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Formula banner -->
+          <text x="80" y="218" fill="#e4b363" font-family="ui-monospace,monospace" font-size="25" font-weight="700">∑ (k = 0..m) r^k   =   1 + r + r² + ... + r^m   =   (r^(m+1) − 1) / (r − 1)</text>
+          <text x="80" y="254" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">ဒီ ညီမျှခြင်းတစ်ကြောင်းတည်းက r တန်ဖိုးပေါ် မူတည်ပြီး Algorithm Complexity အားလုံးကို အုပ်စု ၃ စု ခွဲပေးလိုက်တယ် —</text>
+
+          <line x1="80" y1="286" x2="1520" y2="286" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
+
+          <!-- 3 columns for r < 1, r = 1, r > 1 -->
+          <!-- Col 1: r < 1 -->
+          <text x="80" y="338" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">CASE 1:  0 &lt; r &lt; 1  (SHRINKING)</text>
+          <text x="80" y="380" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="22" font-weight="700">1 + 1/2 + 1/4 + 1/8 + ... = 2</text>
+          <!-- Visual shrinking bars -->
+          <g transform="translate(80, 404)">
+            <rect x="0" y="0" width="210" height="24" rx="4" fill="#5fd3a7"/>
+            <rect x="214" y="0" width="105" height="24" rx="4" fill="rgba(95,211,167,0.72)"/>
+            <rect x="323" y="0" width="52" height="24" rx="4" fill="rgba(95,211,167,0.48)"/>
+            <rect x="379" y="0" width="26" height="24" rx="4" fill="rgba(95,211,167,0.32)"/>
+            <rect x="409" y="0" width="13" height="24" rx="4" fill="rgba(95,211,167,0.22)"/>
+            <text x="0" y="48" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">FIRST TERM DOMINATES → O(1) × first!</text>
+          </g>
+          <text x="80" y="502" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• n + n/2 + n/4 + ... ≤ 2n = O(n)!</text>
+          <text x="80" y="538" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• QuickSelect (r = 3/4) → 4n = O(n)</text>
+          <text x="80" y="574" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• Master Theorem Case 3 (Root-Heavy)</text>
+
+          <line x1="540" y1="306" x2="540" y2="780" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Col 2: r = 1 -->
+          <text x="580" y="338" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">CASE 2:  r = 1  (BALANCED)</text>
+          <text x="580" y="380" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="22" font-weight="700">n + n + n + ... (log n times)</text>
+          <g transform="translate(580, 404)">
+            <rect x="0" y="0" width="94" height="24" rx="4" fill="#6eb5ff"/>
+            <rect x="102" y="0" width="94" height="24" rx="4" fill="#6eb5ff"/>
+            <rect x="204" y="0" width="94" height="24" rx="4" fill="#6eb5ff"/>
+            <rect x="306" y="0" width="94" height="24" rx="4" fill="#6eb5ff"/>
+            <text x="0" y="48" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700">EVERY LEVEL EQUAL → O(n log n)!</text>
+          </g>
+          <text x="580" y="502" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• Merge Sort အဆင့်တိုင်း အလုပ် n တူညီ</text>
+          <text x="580" y="538" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• အဆင့်ပေါင်း log₂(n) ထပ် → n log n!</text>
+          <text x="580" y="574" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• Master Theorem Case 2 (Balanced)</text>
+
+          <line x1="1060" y1="306" x2="1060" y2="780" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Col 3: r > 1 -->
+          <text x="1100" y="338" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19" font-weight="700">CASE 3:  r &gt; 1  (EXPLODING)</text>
+          <text x="1100" y="380" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="22" font-weight="700">1 + 2 + 4 + ... + 2^k = 2^(k+1)−1</text>
+          <g transform="translate(1100, 404)">
+            <rect x="0" y="0" width="14" height="24" rx="3" fill="rgba(228,179,99,0.28)"/>
+            <rect x="18" y="0" width="28" height="24" rx="3" fill="rgba(228,179,99,0.42)"/>
+            <rect x="50" y="0" width="56" height="24" rx="3" fill="rgba(228,179,99,0.62)"/>
+            <rect x="110" y="0" width="112" height="24" rx="4" fill="rgba(228,179,99,0.82)"/>
+            <rect x="226" y="0" width="196" height="24" rx="4" fill="#e4b363"/>
+            <text x="0" y="48" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700">LAST TERM DOMINATES → O(last)!</text>
+          </g>
+          <text x="1100" y="502" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• Array Doubling: 1+2+4+...+n &lt; 2n!</text>
+          <text x="1100" y="538" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• Karatsuba Leaves: r = 3/2 → O(n^1.585)</text>
+          <text x="1100" y="574" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• Master Theorem Case 1 (Leaf-Heavy)</text>
+
+          <line x1="80" y1="826" x2="1520" y2="826" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="80" y="860" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">SOURCES: Concrete Mathematics §2.3 (Perturbation Method) · CLRS Appendix A.1 · Roughgarden Pt. 1</text>
+        </svg>
+
+    - id: s3-harmonic-stirling
+      contentType: html
+      name: "Harmonic Numbers, Integral Sandwich & Stirling's Log-Factorial Bound"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg00b3" cx="20%" cy="10%" r="92%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="56%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid00b3" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg00b3)"/>
+          <rect width="1600" height="900" fill="url(#grid00b3)"/>
+
+          <text x="80" y="74" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="3">WORKED DERIVATIONS · HARMONIC INTEGRAL SANDWICH &amp; STIRLING</text>
+          <text x="80" y="132" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="40" font-weight="700">Harmonic H_n ≈ ln(n) Integral Sandwich နဲ့ Stirling log₂(n!) = Θ(n log n)</text>
+          <line x1="80" y1="158" x2="1520" y2="158" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Left column: Harmonic Numbers & Integral Sandwich -->
+          <text x="80" y="208" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">01 · HARMONIC NUMBER H_n = 1 + 1/2 + 1/3 + ... + 1/n</text>
+          <text x="80" y="254" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="22" font-weight="700">∫(1..n+1) (1/x) dx  ≤  H_n  ≤  1 + ∫(1..n) (1/x) dx</text>
+          <text x="80" y="298" fill="#e4b363" font-family="ui-monospace,monospace" font-size="23" font-weight="700">ln(n + 1)  ≤  H_n  ≤  1 + ln(n)</text>
+
+          <g transform="translate(80, 336)">
+            <text x="0" y="24" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="18" font-weight="700">CONCRETE NUMERICAL CHECK AT n = 16:</text>
+            <text x="0" y="64" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20">ln(17) = 2.833   ≤   H₁₆ = 3.381   ≤   1 + ln(16) = 3.773</text>
+            <text x="0" y="102" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">Euler's Asymptotic:  H_n ≈ ln(n) + 0.5772  (3.350!)</text>
+            <text x="0" y="152" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">• Area-under-curve နဲ့ ညှပ်လိုက်တာနဲ့ Closed-form မရှိတဲ့ H_n ကို</text>
+            <text x="0" y="186" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">  တိတိကျကျ Θ(ln n) ဖြစ်ကြောင်း ၂ ကြောင်းတည်း သက်သေပြနိုင်!</text>
+            <text x="0" y="230" fill="#e4b363" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• QuickSort (2n H_n) · Coupon Collector (n H_n) · Set Cover (H_n)</text>
+          </g>
+
+          <!-- Vertical editorial divider -->
+          <line x1="775" y1="196" x2="775" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Right column: Logs & Stirling's Approximation -->
+          <text x="820" y="208" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">02 · LOG RULES &amp; STIRLING'S BOUND FOR log₂(n!)</text>
+
+          <g transform="translate(820, 242)" font-family="ui-monospace,monospace">
+            <text x="0" y="24" fill="#f6f1e7" font-size="21" font-weight="700">log(a · b) = log a + log b   ·   log_a(n) = log_b(n) / log_b(a)</text>
+            <text x="0" y="62" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">Log က မြှောက်လဒ်ကြီးတွေကို ပေါင်းလဒ်ပြောင်းပေးလို့ n! ကို ကိုင်တွယ်လို့ရသွားတယ် —</text>
+
+            <rect x="0" y="92" width="680" height="148" rx="10" fill="rgba(110,181,255,0.10)" stroke="#6eb5ff" stroke-width="1.6"/>
+            <text x="22" y="128" fill="#6eb5ff" font-size="18" font-weight="700">ELEMENTARY SANDWICH PROOF (ZERO CALCULUS!):</text>
+            <text x="22" y="164" fill="#f6f1e7" font-size="20">Upper:  n! ≤ n^n           ⇒  log₂(n!) ≤ n log₂(n)</text>
+            <text x="22" y="200" fill="#5fd3a7" font-size="20">Lower:  n! ≥ (n/2)^(n/2)   ⇒  log₂(n!) ≥ (n/2) log₂(n/2)</text>
+            <text x="22" y="230" fill="#e4b363" font-size="17" font-weight="700">⇒  log₂(n!) = Θ(n log n)  (Sorting Ω(n log n) Lower Bound!)</text>
+
+            <text x="0" y="286" fill="#e4b363" font-size="18" font-weight="700">EXACT STIRLING FORMULA (CLRS §3.3):</text>
+            <text x="0" y="328" fill="#f6f1e7" font-size="22" font-weight="700">n!  ≈  √(2πn) · (n / e)^n</text>
+            <text x="0" y="370" fill="#5fd3a7" font-size="20" font-weight="700">log₂(n!)  ≈  n·log₂(n/e) + 0.5·log₂(2πn)</text>
+
+            <text x="0" y="424" fill="#f6f1e7" font-size="19">Check n = 16:  Exact = 44.25 bits  vs  Stirling = 44.24 bits!</text>
+            <text x="0" y="460" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">16! = 20.9 Trillion ကို မမြှောက်ဘဲ 44.24 bits လို့ O(1) ချက်ချင်း သိနိုင်!</text>
+          </g>
+
+          <line x1="80" y1="826" x2="1520" y2="826" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="80" y="860" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">SOURCES: MIT 6.042J Ch. 13 (§13.4–13.6 Integral Method &amp; Stirling) · CLRS App. A.2 · GKP Ch. 9</text>
+        </svg>
+
+    - id: s4-sum-traps
+      contentType: html
+      name: "3 Classic Series & Log Traps in Proofs and Production Code"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg00b4" cx="18%" cy="10%" r="92%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="56%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid00b4" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg00b4)"/>
+          <rect width="1600" height="900" fill="url(#grid00b4)"/>
+
+          <text x="80" y="74" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="3">BUG &amp; ANALYSIS CLINIC · 3 DEADLY SERIES &amp; LOGARITHM TRAPS</text>
+          <text x="80" y="132" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="40" font-weight="700">Summations နဲ့ Logarithms မှာ Engineer တွေ အမှားများဆုံး ထောင်ချောက် ၃ ခု</text>
+          <line x1="80" y1="158" x2="1520" y2="158" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Col 1: Harmonic Divergence -->
+          <text x="80" y="214" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">01 · TERMS → 0 DOES NOT MEAN CONVERGE!</text>
+          <text x="80" y="260" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="21" font-weight="700">∑ (1/k) = ∞   vs   ∑ (1/k²) = π²/6</text>
+          <text x="80" y="302" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">1/k ဟာ သုညဘက် ငယ်သွားပေမယ့် Oresme</text>
+          <text x="80" y="334" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">အုပ်စုခွဲနည်းအရ 1/3+1/4 &gt; 1/2၊ 1/5..1/8 &gt; 1/2</text>
+          <text x="80" y="366" fill="#e87a6a" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">ဆိုပြီး 1/2 ပေါင်း ∞ ကြိမ် → အနန္တ ထွက်သွား!</text>
+          <line x1="80" y1="406" x2="500" y2="406" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+          <text x="80" y="452" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">p-Series Rule:  ∑ 1/k^p converges</text>
+          <text x="80" y="486" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">if and only if p &gt; 1!</text>
+          <text x="80" y="534" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18">ဒါကြောင့် QuickSort (∑ 1/k) က O(n log n) ဖြစ်!</text>
+
+          <line x1="540" y1="196" x2="540" y2="780" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Col 2: Log Base Inside Exponents -->
+          <text x="580" y="214" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">02 · NEVER DROP LOG BASE IN EXPONENTS!</text>
+          <text x="580" y="260" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">✓ SAFE:  log₂(n) = Θ(log₁₀(n))</text>
+          <text x="580" y="298" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">အပြင်မှာဆို log₂(10) ≈ 3.32 Constant မြှောက်ကိန်း</text>
+          <text x="580" y="330" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">တစ်ခုတည်း ကွာလို့ Big-O မှာ ဖြုတ်ပစ်လို့ရ!</text>
+
+          <line x1="580" y1="370" x2="1010" y2="370" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+
+          <text x="580" y="414" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="19" font-weight="700">✗ FATAL:  2^(log₂ n)  ≠  2^(log₁₀ n)</text>
+          <text x="580" y="454" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19">2^(log₂ n)  =  n^1.000</text>
+          <text x="580" y="490" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="19">2^(log₁₀ n) =  n^0.301   (NOT Θ(n)!)</text>
+          <text x="580" y="538" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">Master Theorem a^(log_b n) = n^(log_b a) မှာ</text>
+          <text x="580" y="570" fill="#e4b363" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">Base b ကို ဘယ်တော့မှ မဖြုတ်မိပါစေနဲ့!</text>
+
+          <line x1="1060" y1="196" x2="1060" y2="780" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Col 3: Numeric Overflow & Log-Space -->
+          <text x="1100" y="214" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">03 · PRODUCTION LOG-SPACE ARITHMETIC</text>
+          <text x="1100" y="260" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="19" font-weight="700">171!  ===  Infinity  (IEEE 754)</text>
+          <text x="1100" y="302" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">Probability ၁၀၀၀ ခု မြှောက်ရင် 0.0 Underflow!</text>
+          <text x="1100" y="334" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">Factorial 171! မြှောက်ရင် Infinity Overflow!</text>
+
+          <line x1="1100" y1="374" x2="1520" y2="374" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+
+          <text x="1100" y="418" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">FIX: COMPUTE IN LOG-SPACE!</text>
+          <text x="1100" y="458" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">log(∏ p_i) = ∑ log(p_i)</text>
+          <text x="1100" y="498" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• ML Cross-Entropy / Log-Likelihood</text>
+          <text x="1100" y="534" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• Lesson 22 FX Arbitrage: −log(rate)!</text>
+          <text x="1100" y="570" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• Stirling log₂(1000!) = 8529.3 bits (0 overflow!)</text>
+
+          <line x1="80" y1="826" x2="1520" y2="826" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="80" y="860" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">SOURCES: Concrete Mathematics Ch. 2 &amp; 9 · MIT 6.042J Ch. 13 · IEEE 754 Numerical Practice</text>
+        </svg>
+
+    - id: s5-recap
+      contentType: html
+      name: "Lesson 00b Recap & Bridge to Lesson 00c (Counting & Probability)"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg00b5" cx="20%" cy="10%" r="92%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="56%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid00b5" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg00b5)"/>
+          <rect width="1600" height="900" fill="url(#grid00b5)"/>
+
+          <text x="80" y="74" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="3">LESSON 00B RECAP · SUMMATIONS, SERIES &amp; LOGARITHMS</text>
+          <text x="80" y="132" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="40" font-weight="700">သင်ခန်းစာ 00b အနှစ်ချုပ် — Sigma၊ Geometric/Harmonic နဲ့ Stirling</text>
+          <line x1="80" y1="158" x2="1520" y2="158" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <text x="80" y="232" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="18" font-weight="700">01 · LOOPS = SIGMA &amp; TELESCOPING</text>
+          <text x="80" y="272" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="22">Nested loop → n(n+1)/2 · Telescoping ∑(a_k − a_(k−1)) = a_n − a_0 (Amortized &amp; Johnson)</text>
+
+          <line x1="80" y1="306" x2="1520" y2="306" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+
+          <text x="80" y="366" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18" font-weight="700">02 · GEOMETRIC 3 REGIMES (S − rS PERTURBATION)</text>
+          <text x="80" y="406" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="22">r&lt;1 ရှေ့ဆုံးကိန်းအနိုင် (O(n)) · r=1 အားလုံးညီ (n log n) · r&gt;1 နောက်ဆုံးကိန်းအနိုင် (Doubling)</text>
+
+          <line x1="80" y1="440" x2="1520" y2="440" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+
+          <text x="80" y="500" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">03 · HARMONIC INTEGRAL SANDWICH &amp; STIRLING</text>
+          <text x="80" y="540" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="22">ln(n+1) ≤ H_n ≤ 1+ln(n) (H₁₆ = 3.38) · log₂(16!) = 44.25 ≈ Stirling 44.24 (0.02% error!)</text>
+
+          <line x1="80" y1="574" x2="1520" y2="574" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+
+          <text x="80" y="634" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">04 · PRODUCTION LOG-SPACE DISCIPLINE</text>
+          <text x="80" y="674" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="22">Exponent ထဲ Log Base မဖြုတ်ရ · Factorial &amp; Product Overflow ကို Log-Space ပေါင်းခြင်းဖြင့် ရှောင်</text>
+
+          <line x1="80" y1="734" x2="1520" y2="734" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="80" y="778" fill="#e4b363" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="21" font-weight="700">NEXT · LESSON 00c → Counting, Probability, Indicator RVs &amp; Linearity of Expectation!</text>
+          <text x="80" y="860" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">SOURCES: Concrete Mathematics Ch. 2 &amp; 9 · CLRS App. A · MIT 6.042J Ch. 13</text>
+        </svg>
+
+  whiteboardAssets:
+    - {
+        id: gs-title,
+        kind: text,
+        x: 265,
+        y: 162,
+        width: 820,
+        height: 46,
+        text: "Perturbation Method: S - rS (GKP Ch. 2 · CLRS App. A)",
+        fontSize: 36,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: gs-b1,
+        kind: rectangle,
+        x: 265,
+        y: 232,
+        width: 390,
+        height: 146,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: gs-b1t,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 252,
+        width: 390,
+        height: 36,
+        text: "1. Shift by r",
+        fontSize: 28,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: gs-b1f,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 304,
+        width: 390,
+        height: 36,
+        text: "S = 1 + r + r^2 + ... + r^m",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: gs-arr,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 660,
+        y: 288,
+        width: 42,
+        height: 32,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: gs-b2,
+        kind: rectangle,
+        x: 708,
+        y: 232,
+        width: 380,
+        height: 146,
+        rounded: true,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: gs-b2t,
+        kind: text,
+        align: center,
+        x: 708,
+        y: 252,
+        width: 380,
+        height: 36,
+        text: "2. Subtract r*S",
+        fontSize: 28,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: gs-b2f,
+        kind: text,
+        align: center,
+        x: 708,
+        y: 304,
+        width: 380,
+        height: 36,
+        text: "(1 - r) S = 1 - r^(m+1)",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: gs-bot,
+        kind: rectangle,
+        x: 265,
+        y: 416,
+        width: 823,
+        height: 184,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: gs-bot1,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 438,
+        width: 823,
+        height: 36,
+        text: "For |r| < 1 as m->inf:  S = 1 / (1 - r)",
+        fontSize: 28,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: gs-bot2,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 492,
+        width: 823,
+        height: 36,
+        text: "Bonus (Heap O(n)):  sum(h / 2^h) = 2  (same trick!)",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: gs-bot3,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 546,
+        width: 823,
+        height: 36,
+        text: "Every term cancels except endpoints! QED",
+        fontSize: 28,
+        strokeColor: "#e03131",
+      }
+
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 9598
+
+runtime:
+  kind: webcontainer
+  adapterVersion: 1
+  defaultMode: live
+  initCommand: pnpm install
+  runCommand: pnpm dev
+  expectedPort: 5173
+  environment: {}
+
+scenes:
+  - id: loops-to-sigma
+    chapter: "For-Loop မှ Sigma (Σ) သို့ — Nested Loops နဲ့ Telescoping Sums"
+    narration: >-
+      [[mark:s1-open]] မင်္ဂလာပါ။ Module 0 သင်ခန်းစာ 00b မှာ Graham, Knuth and Patashnik ရဲ့ Concrete Mathematics
+      Chapter 2၊ CLRS Appendix A နဲ့ MIT 6.042J Chapter 13 တို့ရဲ့ အသက်ဖြစ်တဲ့ Summations၊ Geometric နဲ့
+      Harmonic Series၊ Logarithms နဲ့ Stirling's Bound တို့ကို ၁၀ တန်း သင်္ချာကနေ တိုက်ရိုက် ချိတ်ဆက် လေ့လာကြမယ်။
+      [[mark:s1-dict]] Algorithm စာအုပ်တွေမှာ တွေ့ရတဲ့ Sigma သင်္ကေတကြီးဟာ ကြောက်စရာ လုံးဝ မဟုတ်ပါဘူး —
+      JavaScript for-loop တစ်ခုရဲ့ စုစုပေါင်းအတွက် အတိုကောက် သင်္ကေတပါပဲ။ i equals 1 to n, j equals 1 to i
+      Nested loop ဆိုရင် 1 plus 2 plus dot dot dot n ဖြစ်ပြီး Gauss pairing အရ n times n plus 1 over 2 —
+      Theta of n squared ရပါတယ်။ i times equals 2 လို နှစ်ဆတက်သွားတဲ့ Loop ကတော့ 2 to the k equals n ဖြစ်လို့
+      k equals log base 2 of n အဆင့်တည်းနဲ့ ပြီးပါတယ်။
+      [[mark:s1-tele]] ညာဘက်မှာတော့ သင်တန်းတစ်လျှောက်လုံး အသုံးအဝင်ဆုံး Telescoping Sum ရှိပါတယ် —
+      a sub k minus a sub k minus 1 ကို ပေါင်းလိုက်ရင် အလယ်က a1, a2 အားလုံး အပေါင်းအနုတ် ကျေသွားပြီး
+      နောက်ဆုံး a sub n minus a sub 0 တစ်တွဲတည်းပဲ ကျန်ပါတယ်။
+      [[mark:s1-tele-b]] 1 over k times k plus 1 ကို 1 over k minus 1 over k plus 1 ခွဲရေးလိုက်တာနဲ့
+      စုစုပေါင်း 1 minus 1 over n plus 1 ဖြစ်ကြောင်း ချက်ချင်း ရသလို၊ Amortized Potential နဲ့
+      Johnson's Algorithm တွေရဲ့ သက်သေပြချက်ဟာလည်း ဒီ Telescoping trick ပါပဲ။
+    sources:
+      - {
+          title: "Graham, Knuth & Patashnik — Concrete Mathematics (2nd ed.), Ch. 2 (Sums)",
+          url: "https://www-cs-faculty.stanford.edu/~knuth/gkp.html",
+        }
+      - {
+          title: "CLRS 4th ed. — Appendix A (§A.1 Summation Formulas and Properties)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - id: start-runtime
+        type: runtime.start
+        at: { mark: s1-open }
+        timeoutMs: 45000
+        retry: { maxAttempts: 2, delayMs: 500 }
+      - { id: show-s1, type: slide.show, at: { mark: s1-open }, slideId: s1-loops-to-sigma }
+      - { id: pt-s1-d, type: slide.point, at: { mark: s1-dict }, target: { x: 0.26, y: 0.48 } }
+      - { id: pt-s1-t, type: slide.point, at: { mark: s1-tele }, target: { x: 0.74, y: 0.48 } }
+
+  - id: geometric-and-perturbation
+    chapter: "Geometric Series ၏ အဓိက ပုံစံ ၃ မျိုး — Master Theorem ရဲ့ အတွင်းအင်ဂျင်"
+    narration: >-
+      [[mark:s2-open]] Algorithm ခွဲခြမ်းစိတ်ဖြာမှုမှာ အရေးအကြီးဆုံး Series ဟာ Geometric Series —
+      1 plus r plus r squared up to r to the m ဖြစ်ပြီး Master Theorem တစ်ခုလုံးဟာ ဒီ ၃ မျိုးပေါ်မှာပဲ
+      အခြေခံထားတာပါ။
+      [[mark:s2-c1]] ဘယ်ဘက် Case 1 — r ဟာ ၁ ထက်ငယ်တဲ့ Shrinking ratio ဖြစ်ရင်၊ ဥပမာ r equals 1 half ဆိုရင်
+      1 plus 1 half plus 1 fourth plus 1 eighth ဟာ ဘယ်လောက်ပေါင်းပေါင်း ၂ ထက် မကျော်ပါဘူး။
+      ပထမဆုံး Term က အနိုင်ယူသွားလို့ QuickSelect နဲ့ Build-Heap တို့ O of n ဖြစ်နေတာပါ။
+      [[mark:s2-c2]] အလယ် Case 2 — r equals 1 Balanced ဖြစ်ရင် အဆင့်တိုင်း အလုပ် n တူညီပြီး log base 2 of n ထပ်
+      ရှိလို့ Merge Sort ဟာ တိတိကျကျ O of n log n ဖြစ်သွားပါတယ်။
+      [[mark:s2-c3]] ညာဘက် Case 3 — r ဟာ ၁ ထက်ကြီးတဲ့ Exploding ratio ဖြစ်ရင်၊ ဥပမာ r equals 2 ဆိုရင်
+      1 plus 2 plus 4 up to 2 to the k ဟာ 2 to the k plus 1 minus 1 ဖြစ်ပြီး နောက်ဆုံး Term တစ်ခုတည်းက
+      ရှေ့ကအားလုံးပေါင်းထက်တောင် ကြီးနေပါတယ်။ ဒါကြောင့် Dynamic Array ၂ ဆချဲ့တဲ့အခါ စုစုပေါင်း Copy ဟာ
+      2n အောက်မှာပဲ ရှိပြီး O of 1 amortized ဖြစ်နေတာ ဖြစ်ပါတယ်။
+    sources:
+      - {
+          title: "Concrete Mathematics — §2.3 (Perturbation Method & Geometric Sums)",
+          url: "https://www-cs-faculty.stanford.edu/~knuth/gkp.html",
+        }
+    actions:
+      - { id: show-s2, type: slide.show, at: { mark: s2-open }, slideId: s2-geometric-series }
+      - { id: pt-s2-1, type: slide.point, at: { mark: s2-c1 }, target: { x: 0.19, y: 0.50 } }
+      - { id: pt-s2-2, type: slide.point, at: { mark: s2-c2 }, target: { x: 0.50, y: 0.50 } }
+      - { id: pt-s2-3, type: slide.point, at: { mark: s2-c3 }, target: { x: 0.81, y: 0.50 } }
+
+  - id: harmonic-integral-and-stirling
+    chapter: "Harmonic H_n ≈ ln(n) Integral Sandwich နဲ့ Stirling log₂(n!) = Θ(n log n)"
+    narration: >-
+      [[mark:s3-open]] အခု Closed-form ညီမျှခြင်း အတိအကျ မရှိတဲ့ Harmonic Number H sub n နဲ့ n factorial ကို
+      ဘယ်လို တိတိကျကျ ခန့်မှန်းသလဲ ကြည့်ကြမယ်။
+      [[mark:s3-h]] ဘယ်ဘက်ကို ကြည့်ပါ — H sub n ဆိုတာ 1 plus 1 half plus 1 third up to 1 over n ဖြစ်ပါတယ်။
+      အကျယ် ၁ ရှိတဲ့ ထောင့်မှန်စတုဂံ တုံးလေးတွေကို y equals 1 over x မျဉ်းကွေးအောက်က ဧရိယာနဲ့ ညှပ်လိုက်ရင်
+      ln of n plus 1 less-than-or-equal H sub n less-than-or-equal 1 plus ln of n ရပါတယ်။
+      [[mark:s3-h-b]] n equals 16 မှာ စစ်ကြည့်ရင် ln of 17 equals 2.833 နဲ့ 1 plus ln of 16 equals 3.773 ကြားမှာ
+      H sub 16 equals 3.381 တိတိကျကျ ညပ်နေပြီး Euler constant 0.5772 ပေါင်းရင် 3.350 နဲ့ အရမ်းနီးပါတယ်။
+      [[mark:s3-log]] ညာဘက်မှာတော့ Logarithm နဲ့ n factorial ကို ကြည့်ပါ။ log of a times b equals log a plus log b
+      ဖြစ်လို့ မြှောက်လဒ်ကြီး n factorial ကို ပေါင်းလဒ်ပြောင်းလိုက်ရင် Calculus လုံးဝ မသုံးဘဲတောင်
+      n factorial less-than-or-equal n to the n နဲ့ greater-than-or-equal n over 2 to the n over 2 ကြား ညှပ်ကာ
+      log base 2 of n factorial equals Theta of n log n ဖြစ်ကြောင်း ၂ ကြောင်းတည်း သက်သေပြနိုင်ပါတယ်။
+      [[mark:s3-st]] ပိုတိကျချင်ရင် Stirling's Formula — n log base 2 of n over e plus 0.5 log base 2 of 2 pi n —
+      သုံးလိုက်ရင် 16 factorial ရဲ့ အဖြေအမှန် 44.25 bits ကို 44.24 bits လို့ O of 1 တည်းနဲ့ ရရှိပါတယ်။
+    sources:
+      - {
+          title: "MIT 6.042J — Ch. 13 (§13.4 Integral Method, §13.5 Harmonic Numbers, §13.6 Stirling)",
+          url: "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
+        }
+      - {
+          title: "CLRS 4th ed. — Appendix A.2 (Bounding Summations by Integrals)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: show-s3, type: slide.show, at: { mark: s3-open }, slideId: s3-harmonic-stirling }
+      - { id: pt-s3-h, type: slide.point, at: { mark: s3-h }, target: { x: 0.25, y: 0.42 } }
+      - { id: pt-s3-lg, type: slide.point, at: { mark: s3-log }, target: { x: 0.74, y: 0.42 } }
+      - { id: pt-s3-st, type: slide.point, at: { mark: s3-st }, target: { x: 0.74, y: 0.72 } }
+
+  - id: wb-perturbation-proof-and-lab
+    chapter: "Whiteboard သက်သေပြချက် — Knuth ၏ Perturbation Method (S − rS)"
+    narration: >-
+      [[mark:wb-open]] Geometric Series ညီမျှခြင်းကို အလွတ်ကျက်စရာ လုံးဝ မလိုအောင် Donald Knuth ရဲ့
+      Perturbation Method — S minus r S — ကို Whiteboard ပေါ်မှာ ၃ ကြောင်းတည်းနဲ့ သက်သေပြကြမယ်။
+      [[mark:wb-b1]] ပထမ — S ကို 1 plus r plus r squared up to r to the m လို့ ရေးလိုက်ပါ။
+      [[mark:wb-b2]] ဒုတိယ — နှစ်ဖက်လုံးကို r နဲ့ မြှောက်လိုက်ရင် r S ဟာ r plus r squared up to r to the m plus 1
+      ဖြစ်သွားပြီး S ထဲက r S ကို နုတ်လိုက်တာနဲ့ အလယ်က r, r squared, r cubed အားလုံး Telescoping လို
+      ကျေပျက်သွားကာ 1 minus r times S equals 1 minus r to the m plus 1 ပဲ ကျန်ပါတယ်။
+      [[mark:wb-bot]] 1 minus r နဲ့ ပြန်စားလိုက်တာနဲ့ Closed-form ညီမျှခြင်း ထွက်လာပြီး absolute r less than 1
+      အတွက် m infinity သွားရင် S equals 1 over 1 minus r ရပါတယ်။ အဲဒီ Shift-and-Subtract trick တစ်ခုတည်းနဲ့ပဲ
+      Lesson 07 Binary Heap ရဲ့ sum of h over 2 to the h equals 2 ကိုလည်း သက်သေပြနိုင်တာ ဖြစ်ပါတယ်။
+      [[mark:open-lab]] အခု Interactive Series Integral Sandwich နဲ့ Stirling Bound Lab ကို ဖွင့်ပြီး
+      Geometric မျဉ်းကွေး ၂ ဆီ ကပ်သွားပုံနဲ့ Harmonic တုံးတွေ 1 over x မျဉ်းကွေးကို ညှပ်ထားပုံကို ကြည့်ကာ
+      O of 1 Closed-Form နဲ့ Stirling ကုဒ်ကို ကိုယ်တိုင် ရေးသား စမ်းသပ်ကြမယ်။
+    sources:
+      - {
+          title: "Concrete Mathematics — §2.3 (The Perturbation Method)",
+          url: "https://www-cs-faculty.stanford.edu/~knuth/gkp.html",
+        }
+    actions:
+      - { id: close-s3, type: slide.close, at: { mark: wb-open } }
+      - {
+          id: wb-title,
+          type: whiteboard.apply,
+          at: { mark: wb-open },
+          open: true,
+          upsertIds: [gs-title],
+          drawMs: 700,
+        }
+      - {
+          id: wb-b1,
+          type: whiteboard.apply,
+          at: { mark: wb-b1 },
+          upsertIds: [gs-b1, gs-b1t, gs-b1f],
+          drawMs: 1100,
+        }
+      - {
+          id: wb-b2,
+          type: whiteboard.apply,
+          at: { mark: wb-b2 },
+          upsertIds: [gs-arr, gs-b2, gs-b2t, gs-b2f],
+          drawMs: 1300,
+        }
+      - {
+          id: wb-bot,
+          type: whiteboard.apply,
+          at: { mark: wb-bot },
+          upsertIds: [gs-bot, gs-bot1, gs-bot2, gs-bot3],
+          drawMs: 1300,
+        }
+      - { id: wb-close, type: whiteboard.apply, at: { mark: open-lab }, open: false }
+      - id: wait-ready
+        type: runtime.waitForReady
+        at: { mark: open-lab }
+        timeoutMs: 30000
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: open-preview
+        type: preview.open
+        at: { afterAction: wait-ready }
+        timeoutMs: 10000
+        mode: docked
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: expect-lab-title
+        type: expect.preview
+        at: { afterAction: open-preview }
+        timeoutMs: 5000
+        target: { by: testId, value: lab-title }
+        textContains: "Series Integral Sandwich"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: collapse-dock
+        type: runtime.collapseDock
+        at: { afterAction: expect-lab-title }
+
+  - id: live-series-curves
+    chapter: "လက်တွေ့ Lab (အပိုင်း ၁) — Geometric Converge vs Harmonic Integral Sandwich"
+    narration: >-
+      [[mark:l1-open]] ညာဘက် Live Lab အပေါ်ပိုင်းမှာ Discrete Sum တုံး ၈ တုံးနဲ့ အဝါရောင်မျဉ်းပြတ်
+      Continuous Curve ကို တွဲဖက် မြင်နေရပါပြီ။
+      [[mark:l1-geo]] အရင်ဆုံး Geometric ခလုတ်ကို နှိပ်ကြည့်မယ် — တုံးတစ်တုံးချင်းစီ ထက်ဝက်တိတိ
+      1, 0.5, 0.25, 0.125 ကျဆင်းသွားလို့ စုစုပေါင်း ဧရိယာဟာ ၂ ဆီ ကပ်သွားပြီး ဘယ်တော့မှ မကျော်ပါဘူး။
+      [[mark:l1-harm]] အခု Harmonic ခလုတ်ကို နှိပ်လိုက်မယ် — 1, 1/2, 1/3, 1/4 တုံးတွေက ပိုနှေးနှေး ကျဆင်းပြီး
+      y equals 1 over x မျဉ်းကွေးကို အပေါ်က ဖုံးထားတာမို့ Integral Sandwich ln of n plus 1 နဲ့ 1 plus ln of n
+      ကြားမှာ ညပ်နေကာ n equals 16 မှာ H16 equals 3.3807 ရတာကို မျက်မြင် တွေ့ရပါမယ်။
+    sources:
+      - {
+          title: "CLRS 4th ed. — Appendix A.2 (Approximation by Integrals)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: open-algo, type: workspace.openFile, at: { mark: l1-open }, path: algorithm.js }
+      - {
+          id: pt-ser,
+          type: preview.point,
+          at: { mark: l1-open },
+          target: { by: testId, value: series-panel },
+        }
+      - id: click-geo
+        type: preview.click
+        at: { mark: l1-geo }
+        timeoutMs: 5000
+        target: { by: testId, value: geo-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-geo
+        type: expect.preview
+        at: { afterAction: click-geo }
+        timeoutMs: 5000
+        target: { by: testId, value: series-meta }
+        textContains: "2.0"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-harm
+        type: preview.click
+        at: { mark: l1-harm }
+        timeoutMs: 5000
+        target: { by: testId, value: harm-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-harm
+        type: expect.preview
+        at: { afterAction: click-harm }
+        timeoutMs: 5000
+        target: { by: testId, value: series-meta }
+        textContains: "3.38"
+        retry: { maxAttempts: 3, delayMs: 250 }
+
+  - id: live-closed-form-and-stirling-code
+    chapter: "လက်တွေ့ Lab (အပိုင်း ၂) — O(1) Closed-Form Geometric နဲ့ Stirling log₂(16!) ကုဒ်"
+    narration: >-
+      [[mark:l2-v1]] အခု အောက်ဘက်က O of 1 Closed-Form & Stirling panel မှာ Evaluate O of 1 ခလုတ်ကို
+      နှိပ်ကြည့်မယ် — Stub ဖြစ်နေသေးလို့ ၀ ပဲ ထွက်နေပါတယ်။
+      [[mark:l2-sel]] ဘယ်ဘက် algorithm.js ထဲက closedFormAnalytics ဖန်ရှင်ကို ကြည့်ပါ။
+      [[mark:l2-type]] Loop တစ်ခုမှ မပတ်ဘဲ O of 1 တည်းနဲ့ Geometric Sum 1 minus r to the terms over 1 minus r နဲ့
+      Stirling log base 2 of n factorial ကို တွက်ပေးမယ့် ကုဒ်ကို အခုပဲ ရေးထည့်လိုက်မယ်။
+      [[mark:l2-v2]] ကဲ၊ Evaluate O of 1 ပြန်နှိပ်ကြည့်မယ်။ [[mark:l2-res]] ကြည့်လိုက်ပါ။
+      Geometric ၁၀ လုံးပေါင်းဟာ 1.9980 ရပြီး၊ 16 factorial ရဲ့ အဖြေအမှန် 44.25 bits ကို Stirling O of 1
+      ညီမျှခြင်းက 44.24 bits — error 0.02 percent တည်းနဲ့ Overflow မဖြစ်ဘဲ ချက်ချင်း တွက်ပေးလိုက်ပါပြီ။
+    sources:
+      - {
+          title: "MIT 6.042J — §13.6 (Stirling's Formula for Factorials)",
+          url: "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
+        }
+    actions:
+      - id: click-s1
+        type: preview.click
+        at: { mark: l2-v1 }
+        timeoutMs: 5000
+        target: { by: testId, value: run-ser-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-stub
+        type: expect.preview
+        at: { afterAction: click-s1 }
+        timeoutMs: 5000
+        target: { by: testId, value: stir-val }
+        textContains: "0 (STUB)"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: sel-ser
+        type: editor.select
+        at: { mark: l2-sel }
+        target:
+          file: algorithm.js
+          text: "export function closedFormAnalytics(n = SAMPLE_N, r = 0.5, terms = 10) {"
+          occurrence: 1
+      - id: type-ser
+        type: editor.type
+        at: { mark: l2-type }
+        cadence: block
+        target:
+          file: algorithm.js
+          after: "export function closedFormAnalytics(n = SAMPLE_N, r = 0.5, terms = 10) {\n"
+          occurrence: 1
+        text: |
+          const geoSum = (1 - r ** terms) / (1 - r);
+          const stirlingBits = n * Math.log2(n / Math.E) + 0.5 * Math.log2(2 * Math.PI * n);
+          return { geoSum, stirlingBits };
+      - id: expect-reload
+        type: expect.preview
+        at: { afterAction: type-ser }
+        timeoutMs: 8000
+        target: { by: testId, value: lab-title }
+        textContains: "Series Integral Sandwich"
+        retry: { maxAttempts: 3, delayMs: 500 }
+      - id: click-s2
+        type: preview.click
+        at: { mark: l2-v2 }
+        timeoutMs: 5000
+        target: { by: testId, value: run-ser-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-44
+        type: expect.preview
+        at: { afterAction: click-s2 }
+        timeoutMs: 5000
+        target: { by: testId, value: stir-val }
+        textContains: "44.24 bits"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - {
+          id: pt-stir,
+          type: preview.point,
+          at: { mark: l2-res },
+          target: { by: testId, value: stir-panel },
+        }
+
+  - id: sum-log-traps-clinic
+    chapter: "Bug & Analysis Clinic — Harmonic Divergence၊ Exponent Log Base နဲ့ Log-Space"
+    narration: >-
+      [[mark:s4-open]] Series နဲ့ Logarithm တွေကို အလုပ်ထဲမှာနဲ့ စာမေးပွဲတွေမှာ အမှားများဆုံး ထောင်ချောက် ၃ ခုကို
+      ကြိုရှောင်တတ်အောင် ကြည့်ကြမယ်။
+      [[mark:s4-div]] ပထမ — 1 over k ဟာ သုညဘက် ငယ်သွားလို့ Harmonic sum ဟာ ကိန်းသေတစ်ခုဆီ ကပ်မယ်လို့
+      လူအများစု ထင်တတ်ပါတယ်။ တကယ်တော့ 1/3 plus 1/4 greater than 1/2၊ 1/5 to 1/8 greater than 1/2 ဆိုပြီး
+      တစ်ဝက်တွေ အနန္တကြိမ် ပေါင်းမိလို့ အနန္တထွက်သွားပါတယ်။ 1 over k to the p ဟာ p greater than 1 မှသာ Converge ဖြစ်ပါတယ်။
+      [[mark:s4-base]] ဒုတိယ — Big-O အပြင်မှာ log base 2 of n နဲ့ log base 10 of n ဟာ Constant factor ပဲ ကွာလို့
+      Base ဖြုတ်လို့ ရပေမယ့်၊ Exponent အပေါ်ထပ်ထဲ ရောက်သွားရင်တော့ 2 to the log base 2 of n ဟာ n ဖြစ်ပြီး
+      2 to the log base 10 of n ဟာ n to the 0.301 ဖြစ်သွားလို့ Exponent ထဲက Log Base ကို ဘယ်တော့မှ မဖြုတ်ရပါဘူး။
+      [[mark:s4-ovf]] တတိယ — JavaScript နဲ့ C++ မှာ 171 factorial ဟာ IEEE 754 Infinity ဖြစ်သွားသလို Probability
+      အများကြီး မြှောက်ရင် 0 Underflow ဖြစ်တတ်ပါတယ်။ ဒါကြောင့် Production ML နဲ့ Lesson 22 FX Arbitrage တွေမှာ
+      မြှောက်လဒ်အစား Log-Space ပေါင်းလဒ် sum of log p_i ကို အမြဲ ပြောင်းတွက်ကြတာ ဖြစ်ပါတယ်။
+    sources:
+      - {
+          title: "Concrete Mathematics — Ch. 2 & Ch. 9 · MIT 6.042J Ch. 13",
+          url: "https://www-cs-faculty.stanford.edu/~knuth/gkp.html",
+        }
+    actions:
+      - { id: show-s4, type: slide.show, at: { mark: s4-open }, slideId: s4-sum-traps }
+      - { id: pt-s4-1, type: slide.point, at: { mark: s4-div }, target: { x: 0.19, y: 0.44 } }
+      - { id: pt-s4-2, type: slide.point, at: { mark: s4-base }, target: { x: 0.50, y: 0.44 } }
+      - { id: pt-s4-3, type: slide.point, at: { mark: s4-ovf }, target: { x: 0.81, y: 0.44 } }
+
+  - id: recap-and-bridge-00c
+    chapter: "အနှစ်ချုပ်၊ ကိုယ်တိုင် စမ်းသပ်ရမယ့် လေ့ကျင့်ခန်းနဲ့ Counting & Expectation ဆီသို့"
+    narration: >-
+      [[mark:s5-open]] Module 0 သင်ခန်းစာ 00b ရဲ့ အနှစ်ချုပ် ၄ ချက်ကို ပြန်စုစည်းကြည့်မယ်။
+      [[mark:s5-12]] ပထမ — Nested loop တွေကို Sigma notation ပြောင်းပြီး Telescoping sum နဲ့ အလယ်ကိန်းတွေ
+      ဖြုတ်ပစ်နိုင်ပါတယ်။ ဒုတိယ — Perturbation S minus r S က Geometric Series ရဲ့ အုပ်စု ၃ စုကို တစ်ချက်တည်း
+      ပေးစွမ်းပါတယ်။
+      [[mark:s5-34]] တတိယ — Integral Sandwich နဲ့ Harmonic H_n ဟာ Theta of ln n ဖြစ်ကြောင်းနဲ့ Stirling O of 1 က
+      log base 2 of 16 factorial ကို 44.24 bits အထိ တိကျကြောင်း သက်သေပြခဲ့ပါတယ်။ စတုတ္ထ — Exponent ထဲက
+      Log base မဖြုတ်ဖို့နဲ့ Production မှာ Log-space သုံးဖို့ မမေ့ပါနဲ့။
+      [[mark:s5-try]] အခု Pause လုပ်ပြီး algorithm.js ထဲက SAMPLE_N ကို 16 ကနေ 1000 ပြောင်းကာ Evaluate O of 1
+      နှိပ်ကြည့်ပါ — 1000 factorial ဟာ ဘယ် 64-bit number ထဲမှ မဆံ့ပေမယ့် Stirling နဲ့ Log-space က
+      8529.3 bits ကို မီလီစက္ကန့်ပိုင်းနဲ့ တိတိကျကျ တွက်ပေးတာ တွေ့ရပါမယ်။
+      [[mark:s5-next]] နောက်သင်ခန်းစာ 00c မှာတော့ Randomized Algorithms တွေရဲ့ အသက်ဖြစ်တဲ့ Counting၊
+      Conditional Probability၊ Indicator Random Variables နဲ့ Linearity of Expectation ကို ဆက်လက် လေ့လာကြမယ် ခင်ဗျာ။
+    sources:
+      - {
+          title: "Concrete Mathematics Ch. 2 · CLRS App. A · MIT 6.042J Ch. 13",
+          url: "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
+        }
+    actions:
+      - { id: show-s5, type: slide.show, at: { mark: s5-open }, slideId: s5-recap }
+      - { id: pt-s5-12, type: slide.point, at: { mark: s5-12 }, target: { x: 0.28, y: 0.40 } }
+      - { id: pt-s5-34, type: slide.point, at: { mark: s5-34 }, target: { x: 0.28, y: 0.68 } }
+      - { id: close-s5, type: slide.close, at: { mark: s5-try } }
+      - id: sel-try
+        type: editor.select
+        at: { mark: s5-try }
+        target:
+          file: algorithm.js
+          text: "export const SAMPLE_N = 16;"
+          occurrence: 1
+      - id: expect-file-ser
+        type: expect.file
+        at: { afterAction: sel-try }
+        path: algorithm.js
+        contains: "const geoSum = (1 - r ** terms) / (1 - r);"
+
+checks:
+  - { type: timing.p95Ms, max: 300 }

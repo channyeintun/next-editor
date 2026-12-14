@@ -1,0 +1,1234 @@
+# Algorithm Analysis & Design (Burmese) — Lesson 00c (Module 0 Math Bridge):
+# Counting, Combinatorics, Conditional Probability & Bayes, Indicator RVs & Linearity of Expectation
+#
+# Primary Book Sources:
+#   - Eric Lehman, F. Thomson Leighton & Albert R. Meyer, Mathematics for Computer Science (MIT 6.042J), Ch. 14–19
+#   - Cormen, Leiserson, Rivest & Stein (CLRS 4e), Appendix C (Counting & Probability) & §5.2 (Indicator Random Variables)
+#   - Michael Mitzenmacher & Eli Upfal, Probability and Computing (2nd ed.), Ch. 1–3 (Expectation, Coupon Collector & Markov/Chebyshev)
+#
+# Validate with:
+#   bun scripts/studio-director.ts src/studio/scripts/algo-00c-counting-probability-expectation.yaml
+#   bun scripts/studio-compile-check.ts src/studio/scripts/algo-00c-counting-probability-expectation.yaml
+#   bun scripts/studio-verify-lesson.ts src/studio/scripts/algo-00c-counting-probability-expectation.yaml
+schemaVersion: 1
+
+lesson:
+  slug: algo-00c-counting-probability-expectation
+  title: "Module 0 · Lesson 00c: Counting၊ Probability၊ Indicator RVs နဲ့ Linearity of Expectation"
+  locale: my-MM
+  workspace:
+    lessonType: javascript
+    name: Module 0 (00c) — Counting, Bayes & Linearity of Expectation
+    entryFilePath: algorithm.js
+    files:
+      package.json: |
+        {
+          "name": "algo-00c-counting-probability-expectation",
+          "private": true,
+          "version": "1.0.0",
+          "type": "module",
+          "scripts": {
+            "dev": "vite --host 0.0.0.0 --port 5173 --strictPort"
+          },
+          "devDependencies": {
+            "vite": "5.4.21"
+          }
+        }
+      index.html: |
+        <!doctype html>
+        <html lang="my">
+          <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>Lesson 00c: Linearity of Expectation &amp; Monte Carlo Lab</title>
+            <link rel="stylesheet" href="/style.css" />
+          </head>
+          <body>
+            <main class="canvas-shell">
+              <header class="masthead">
+                <span class="kicker">MIT 6.042J Ch. 14–19 · CLRS App. C &amp; §5.2 · Mitzenmacher &amp; Upfal Ch. 1–3</span>
+                <h1 data-testid="lab-title">Linearity of Expectation &amp; Monte Carlo Lab</h1>
+              </header>
+
+              <section class="plate" data-testid="mc-panel">
+                <div class="plate-bar">
+                  <span class="plate-title">1. Dependent Events — 2,000-Trial Monte Carlo vs Math</span>
+                  <span class="pill-tag" data-testid="mc-meta">READY · 2000 TRIALS</span>
+                </div>
+                <svg class="mc-svg" viewBox="0 0 380 185" data-testid="mc-svg"></svg>
+                <div class="toolbar">
+                  <span class="readout" data-testid="mc-status">Compare exact Linearity E[∑X_i] vs simulation</span>
+                  <div class="actions">
+                    <button type="button" class="act quiet" data-testid="hat-btn">Hat-Check (n=8)</button>
+                    <button type="button" class="act primary" data-testid="coup-btn">Coupon (n=6)</button>
+                  </div>
+                </div>
+              </section>
+
+              <section class="plate" data-testid="exp-panel">
+                <div class="plate-bar">
+                  <span class="plate-title">2. Exact Coupon Collector E[T] = n · H_n vs Sim</span>
+                  <button type="button" class="act primary" data-testid="run-exp-btn">Compute E[T]</button>
+                </div>
+                <svg class="exp-svg" viewBox="0 0 380 104" data-testid="exp-svg"></svg>
+                <div class="duel-stats">
+                  <span>Exact n·H_n: <strong class="sage" data-testid="exact-val">—</strong></span>
+                  <span>2,000-Trial Sim: <strong class="gold" data-testid="sim-val">—</strong></span>
+                </div>
+                <p class="caption" data-testid="exp-note">Implement expectedCouponDraws(n) = n * H_n in algorithm.js.</p>
+              </section>
+            </main>
+            <script type="module" src="/main.js"></script>
+          </body>
+        </html>
+      style.css: |
+        * { box-sizing: border-box; }
+        body {
+          margin: 0;
+          background: radial-gradient(circle at 18% 0%, #172033 0%, #0b0f17 68%);
+          color: #f2ede4;
+          font-family: "Noto Sans Myanmar", system-ui, -apple-system, sans-serif;
+          line-height: 1.4;
+        }
+        .canvas-shell {
+          max-width: 500px;
+          margin: 0 auto;
+          padding: 12px 14px 16px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+        .kicker {
+          display: block;
+          font-size: 10px;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          color: #e4b363;
+          font-weight: 700;
+        }
+        h1 { margin: 2px 0 0; font-size: 16.5px; color: #f6f1e7; }
+        .plate {
+          background: rgba(18, 24, 37, 0.88);
+          border: 1px solid rgba(242, 237, 228, 0.11);
+          border-radius: 14px;
+          padding: 10px 12px;
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+        }
+        .plate-bar {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 8px;
+        }
+        .plate-title {
+          font-size: 11.5px;
+          font-weight: 700;
+          color: #cbd5e1;
+          letter-spacing: 0.02em;
+        }
+        .pill-tag {
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 10px;
+          font-weight: 700;
+          color: #e4b363;
+          background: rgba(228, 179, 99, 0.12);
+          border: 1px solid rgba(228, 179, 99, 0.32);
+          padding: 2px 8px;
+          border-radius: 999px;
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+        .mc-svg, .exp-svg {
+          width: 100%;
+          display: block;
+          background: #0d1320;
+          border: 1px solid rgba(242, 237, 228, 0.08);
+          border-radius: 10px;
+        }
+        .toolbar {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 6px;
+        }
+        .readout {
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 10px;
+          color: #94a3b8;
+        }
+        .actions { display: flex; gap: 6px; flex-shrink: 0; }
+        .act {
+          border-radius: 8px;
+          font-size: 10.5px;
+          font-weight: 700;
+          padding: 5px 9px;
+          cursor: pointer;
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+        .act.primary {
+          background: #e4b363;
+          color: #0b0f17;
+          border: 1px solid #f0c980;
+        }
+        .act.quiet {
+          background: transparent;
+          color: #cbd5e1;
+          border: 1px solid rgba(242, 237, 228, 0.22);
+        }
+        .duel-stats {
+          display: flex;
+          justify-content: space-between;
+          gap: 8px;
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 10px;
+          color: #94a3b8;
+          white-space: nowrap;
+        }
+        .gold { color: #e4b363; }
+        .sage { color: #5fd3a7; }
+        .caption { margin: 0; font-size: 11px; color: #94a3b8; }
+      algorithm.js: |
+        // Lesson 00c: Linearity of Expectation — Hat-Check & Coupon Collector (MIT 6.042J · MU Ch. 2)
+        export const COUPON_N = 6;
+        export const TRIALS = 2000;
+
+        // Deterministic LCG Monte Carlo simulator (2,000 independent trials)
+        export function runMonteCarlo(trials = TRIALS, couponN = COUPON_N) {
+          let seed = 9598;
+          const rand = () => {
+            seed = (seed * 1664525 + 1013904223) >>> 0;
+            return seed / 4294967296;
+          };
+          let totalFixed = 0;
+          let totalDraws = 0;
+          const fullMask = (1 << couponN) - 1;
+          for (let t = 0; t < trials; t += 1) {
+            const hats = [0, 1, 2, 3, 4, 5, 6, 7];
+            for (let i = 7; i > 0; i -= 1) {
+              const j = Math.floor(rand() * (i + 1));
+              [hats[i], hats[j]] = [hats[j], hats[i]];
+            }
+            for (let i = 0; i < 8; i += 1) if (hats[i] === i) totalFixed += 1;
+            let mask = 0;
+            let draws = 0;
+            while (mask !== fullMask) {
+              mask |= 1 << Math.floor(rand() * couponN);
+              draws += 1;
+            }
+            totalDraws += draws;
+          }
+          return {
+            hatAvg: totalFixed / trials,
+            couponAvg: totalDraws / trials,
+          };
+        }
+
+        // Exact Coupon Collector Expectation E[T] = n * (1 + 1/2 + ... + 1/n) (upgrade live!)
+        export function expectedCouponDraws(n = COUPON_N) {
+          return 0;
+        }
+      main.js: |
+        import { COUPON_N, runMonteCarlo, expectedCouponDraws } from "./algorithm.js";
+
+        const mcSvg = document.querySelector('[data-testid="mc-svg"]');
+        const mcMeta = document.querySelector('[data-testid="mc-meta"]');
+        const mcStatus = document.querySelector('[data-testid="mc-status"]');
+        const hatBtn = document.querySelector('[data-testid="hat-btn"]');
+        const coupBtn = document.querySelector('[data-testid="coup-btn"]');
+
+        const expSvg = document.querySelector('[data-testid="exp-svg"]');
+        const exactVal = document.querySelector('[data-testid="exact-val"]');
+        const simVal = document.querySelector('[data-testid="sim-val"]');
+        const expNote = document.querySelector('[data-testid="exp-note"]');
+        const runExpBtn = document.querySelector('[data-testid="run-exp-btn"]');
+
+        const SIM = runMonteCarlo();
+        let mode = "ready"; // "ready" | "hat" | "coupon"
+
+        function renderMc() {
+          let svg = '<defs><pattern id="mg00c" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(242,237,228,0.04)" stroke-width="0.7"/></pattern></defs>';
+          svg += '<rect width="380" height="185" fill="url(#mg00c)"/>';
+
+          const hdr =
+            mode === "hat"
+              ? "HAT-CHECK (n=8, DEPENDENT!): E[∑I_i] = 8 × (1/8) = 1.00!"
+              : mode === "coupon"
+                ? "COUPON COLLECTOR (n=6): PHASE WAITS SUM TO 6·H₆ = 14.70!"
+                : "LINEARITY OF EXPECTATION WORKS EVEN ON DEPENDENT EVENTS!";
+          svg += `<text x="14" y="15" fill="${mode === "coupon" ? "#5fd3a7" : mode === "hat" ? "#6eb5ff" : "#e4b363"}" font-family="ui-monospace,monospace" font-size="8.4" font-weight="700">${hdr}</text>`;
+
+          if (mode === "hat") {
+            // 8 indicator tiles each contributing 1/8
+            svg += '<text x="18" y="42" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="8.6" font-weight="700">8 INDICATOR RVs (EACH E[I_k] = Pr[hat_k = k] = 1/8):</text>';
+            for (let i = 0; i < 8; i += 1) {
+              const x = 18 + i * 43;
+              svg += `<rect x="${x}" y="52" width="37" height="36" rx="5" fill="rgba(110,181,255,0.14)" stroke="#6eb5ff" stroke-width="1.2"/>`;
+              svg += `<text x="${x + 18.5}" y="66" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="7.8">I_${i + 1}</text>`;
+              svg += `<text x="${x + 18.5}" y="81" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="9" font-weight="700">1/8</text>`;
+            }
+            svg += '<rect x="18" y="106" width="344" height="62" rx="7" fill="rgba(95,211,167,0.08)" stroke="rgba(95,211,167,0.34)" stroke-width="1"/>';
+            svg += '<text x="190" y="128" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="9.6" font-weight="700">Theory: E[X] = 1/8 + 1/8 + ... + 1/8 = 1.00</text>';
+            svg += `<text x="190" y="152" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="9.6" font-weight="700">2,000-Trial Monte Carlo Average: ${SIM.hatAvg.toFixed(2)} ✓</text>`;
+          } else if (mode === "coupon") {
+            // 6 phase waiting-time bars: 6/6, 6/5, 6/4, 6/3, 6/2, 6/1
+            svg += '<text x="18" y="38" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="8.4" font-weight="700">EXPECTED DRAWS PER NEW COUPON PHASE (E[T_k] = 6 / rem):</text>';
+            const waits = [1.0, 1.2, 1.5, 2.0, 3.0, 6.0];
+            waits.forEach((w, idx) => {
+              const x = 22 + idx * 57;
+              const h = Math.round((w / 6.0) * 82);
+              const y = 136 - h;
+              svg += `<rect x="${x}" y="${y}" width="42" height="${h}" rx="4" fill="rgba(95,211,167,0.18)" stroke="#5fd3a7" stroke-width="1.2"/>`;
+              svg += `<text x="${x + 21}" y="${y - 4}" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="8.2" font-weight="700">${w.toFixed(1)}</text>`;
+              svg += `<text x="${x + 21}" y="150" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="7.8">Ph ${idx + 1}</text>`;
+            });
+            svg += `<text x="190" y="172" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="9" font-weight="700">Sum = 14.70 draws   ·   2,000-Trial Sim = ${SIM.couponAvg.toFixed(2)} draws ✓</text>`;
+          } else {
+            svg += '<text x="190" y="72" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="11" font-weight="700">E[X₁ + X₂ + ... + X_n]  =  E[X₁] + E[X₂] + ... + E[X_n]</text>';
+            svg += '<text x="190" y="98" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="9.5">NO INDEPENDENCE REQUIRED! (Powers QuickSort &amp; Hashing)</text>';
+            svg += '<text x="190" y="132" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="9">Click Hat-Check (n=8) or Coupon (n=6) to inspect 2,000 trials</text>';
+          }
+
+          mcSvg.innerHTML = svg;
+          if (mode === "hat") {
+            mcMeta.textContent = `HAT · SIM ${SIM.hatAvg.toFixed(2)} ≈ 1.00`;
+            mcStatus.textContent = "Even with dependent swaps, E[matches] = 1.00 for ALL n!";
+          } else if (mode === "coupon") {
+            mcMeta.textContent = `COUPON · SIM ${SIM.couponAvg.toFixed(2)}`;
+            mcStatus.textContent = "Last coupon alone waits 6.0 draws → total 6·H₆ = 14.70!";
+          } else {
+            mcMeta.textContent = "READY · 2000 TRIALS";
+            mcStatus.textContent = "Compare exact Linearity E[∑X_i] vs simulation";
+          }
+        }
+
+        function renderExp(exact) {
+          const ok = exact && Math.abs(exact - 14.7) < 0.05;
+          let svg = '<defs><pattern id="eg00c" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(242,237,228,0.035)" stroke-width="0.7"/></pattern></defs>';
+          svg += '<rect width="380" height="104" fill="url(#eg00c)"/>';
+
+          if (exact === null) {
+            svg += '<text x="190" y="56" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="10">Click Compute E[T] to verify Exact n·H_n vs 2,000-Trial Sim</text>';
+            expSvg.innerHTML = svg;
+            return;
+          }
+
+          const maxBar = 210;
+          const eW = Math.max(8, Math.round((Math.min(exact, 16) / 16) * maxBar));
+          const sW = Math.round((SIM.couponAvg / 16) * maxBar);
+
+          svg += '<line x1="94" y1="16" x2="94" y2="88" stroke="rgba(242,237,228,0.16)" stroke-width="1"/>';
+          svg += '<text x="86" y="39" text-anchor="end" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">Exact n·H_n</text>';
+          svg += `<rect x="98" y="25" width="${eW}" height="20" rx="4" fill="${ok ? "#5fd3a7" : "#e87a6a"}"/>`;
+          svg += `<text x="${98 + eW + 8}" y="39" fill="${ok ? "#5fd3a7" : "#e87a6a"}" font-family="ui-monospace,monospace" font-size="9" font-weight="700">${ok ? `${exact.toFixed(2)} draws ✓` : "0.00 (STUB)"}</text>`;
+
+          svg += '<text x="86" y="72" text-anchor="end" fill="#e4b363" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">Sim (2000)</text>';
+          svg += `<rect x="98" y="58" width="${sW}" height="20" rx="4" fill="#e4b363"/>`;
+          svg += `<text x="${98 + sW + 8}" y="72" fill="#e4b363" font-family="ui-monospace,monospace" font-size="9" font-weight="700">${SIM.couponAvg.toFixed(2)} draws</text>`;
+
+          expSvg.innerHTML = svg;
+          exactVal.textContent = ok ? `${exact.toFixed(2)} (OPT)` : "0 (STUB)";
+          simVal.textContent = `${SIM.couponAvg.toFixed(2)} draws`;
+          expNote.textContent = ok
+            ? `Linearity of Expectation (6·H₆ = ${exact.toFixed(2)}) matches 2,000 trials (${SIM.couponAvg.toFixed(2)}) within 1%!`
+            : "Stub returns 0 — implement n * H_n sum in algorithm.js!";
+        }
+
+        hatBtn.addEventListener("click", () => {
+          mode = "hat";
+          renderMc();
+        });
+        coupBtn.addEventListener("click", () => {
+          mode = "coupon";
+          renderMc();
+        });
+        runExpBtn.addEventListener("click", () => {
+          renderExp(expectedCouponDraws(COUPON_N));
+        });
+
+        renderMc();
+        renderExp(null);
+      study-notes.md: |
+        # Lesson 00c Study Notes — Counting, Probability, Indicator RVs & Linearity of Expectation
+
+        ## Canonical Textbook References
+        - **Lehman, Leighton & Meyer**, *Mathematics for Computer Science* (MIT 6.042J), Ch. 14–19
+        - **CLRS 4th ed.**, Appendix C (Counting & Probability) & §5.2 (Indicator Random Variables)
+        - **Mitzenmacher & Upfal**, *Probability and Computing* (2nd ed.), Ch. 1–3
+
+        ## 1. Combinatorics & Pigeonhole Principle
+        - **Product Rule:** $k$ independent choices of sizes $n_1 \dots n_k \implies \prod n_i$ outcomes.
+        - **Binomial Coefficient:** $\binom{n}{k} = \frac{n!}{k!(n-k)!}$ (choosing $k$ unordered items; e.g., $\binom{n}{2} = \frac{n(n-1)}{2}$ pairs).
+        - **Pigeonhole Principle:** $n + 1$ items placed in $n$ buckets guarantees $\ge 1$ bucket has $\ge 2$ items (proves Hash Collisions & impossibility of universal lossless compression).
+
+        ## 2. Conditional Probability & Bayes' Rule
+        $$\Pr[A \mid B] = \frac{\Pr[A \cap B]}{\Pr[B]} = \frac{\Pr[B \mid A]\Pr[A]}{\Pr[B]}$$
+        - **Production Alert Example:** 1% real outage rate, 99% true-positive alert, 5% false-positive alert $\implies \Pr[\text{Outage} \mid \text{Alert}] = \frac{0.99 \times 0.01}{0.99 \times 0.01 + 0.05 \times 0.99} \approx 16.7\%$!
+
+        ## 3. Indicator RVs & Linearity of Expectation (THE SUPERPOWER!)
+        - Indicator variable $I_A = 1$ if event $A$ happens, else $0 \implies \mathbb{E}[I_A] = \Pr[A]$.
+        - **Linearity of Expectation:** $\mathbb{E}\left[\sum_{i=1}^n X_i\right] = \sum_{i=1}^n \mathbb{E}[X_i]$ — holds **EVEN WHEN $X_i$ ARE DEPENDENT**!
+        - **Hat-Check Problem:** $n$ hats shuffled randomly; $\mathbb{E}[\text{fixed points}] = \sum_{i=1}^n \frac{1}{n} = 1.00$ for ALL $n$.
+        - **Coupon Collector:** Waiting for $k$-th distinct item has success prob $p_k = \frac{n - k + 1}{n}$ and expected wait $\frac{1}{p_k} = \frac{n}{n - k + 1} \implies \mathbb{E}[T] = n \cdot H_n = n \ln n + O(n)$ ($n=6 \implies 14.70$).
+
+        ## 4. Tail Bounds & Birthday Paradox
+        - **Markov's Inequality** (for $X \ge 0$): $\Pr[X \ge a] \le \frac{\mathbb{E}[X]}{a}$.
+        - **Chebyshev's Inequality:** $\Pr[|X - \mu| \ge t] \le \frac{\text{Var}(X)}{t^2}$.
+        - **Birthday Paradox:** Collisions appear after only $\approx \sqrt{2m \ln 2}$ random draws ($32$-bit hashes collide near $2^{16} = 65{,}536$ keys!).
+
+  slides:
+    - id: s1-counting-pigeonhole
+      contentType: html
+      name: "Combinatorics From Scratch — Product Rule, Binomials & Pigeonhole Principle"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg00c1" cx="20%" cy="10%" r="92%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="56%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid00c1" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg00c1)"/>
+          <rect width="1600" height="900" fill="url(#grid00c1)"/>
+
+          <text x="80" y="74" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="3">MODULE 0 · LESSON 00C · COMBINATORICS &amp; PROBABILITY</text>
+          <text x="80" y="132" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="40" font-weight="700">Counting အခြေခံ — Permutations၊ Combinations နဲ့ Pigeonhole Principle</text>
+          <line x1="80" y1="158" x2="1520" y2="158" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Left column: Counting Toolkit -->
+          <text x="80" y="208" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">01 · THE 3 COUNTING RULES EVERY CS PROOF USES</text>
+
+          <g transform="translate(80, 240)" font-family="ui-monospace,monospace">
+            <text x="0" y="24" fill="#e4b363" font-size="20" font-weight="700">1. Product Rule (Bitstrings &amp; Subsets):</text>
+            <text x="0" y="58" fill="#f6f1e7" font-size="21">n bits → 2 × 2 × ... × 2 = 2^n subsets!</text>
+            <text x="0" y="90" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">Bitmask DP (Lesson 19) နဲ့ Brute-Force 2^n အရေအတွက်ရဲ့ မူလအစ</text>
+
+            <line x1="0" y1="120" x2="650" y2="120" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+
+            <text x="0" y="160" fill="#6eb5ff" font-size="20" font-weight="700">2. Permutations (Order Matters):  n!</text>
+            <text x="0" y="194" fill="#f6f1e7" font-size="21">n distinct items → n · (n−1) · ... · 1 = n! orders</text>
+            <text x="0" y="226" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">Sorting Decision Tree မှာ Leaf ပေါင်း n! ခု ရှိလို့ Ω(n log n) ဖြစ်ရတာပါ!</text>
+
+            <line x1="0" y1="256" x2="650" y2="256" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+
+            <text x="0" y="296" fill="#5fd3a7" font-size="20" font-weight="700">3. Combinations (Order Ignored):  C(n, k)</text>
+            <text x="0" y="332" fill="#f6f1e7" font-size="22" font-weight="700">C(n, k) = n! / (k! (n − k)!)   ·   C(n, 2) = n(n − 1) / 2</text>
+            <text x="0" y="368" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• QuickSort နှိုင်းယှဉ်အတွဲ C(n, 2) · Graph Max Edges C(V, 2) = O(V²)</text>
+            <text x="0" y="402" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• ဥပမာ: Node 6 ခုကြား ဖြစ်နိုင်တဲ့ Edge အများဆုံး = 6×5/2 = 15 ကြိုး!</text>
+          </g>
+
+          <!-- Vertical editorial divider -->
+          <line x1="775" y1="196" x2="775" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Right column: Pigeonhole Principle Visual -->
+          <text x="820" y="208" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">02 · PIGEONHOLE PRINCIPLE (SIMPLE YET UNSTOPPABLE)</text>
+
+          <g transform="translate(830, 248)">
+            <text x="0" y="22" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="21" font-weight="700">n + 1 Keys  →  n Hash Buckets  ⇒  COLLISION GUARANTEED!</text>
+
+            <!-- 4 buckets with 5 keys -->
+            <g transform="translate(0, 56)" font-family="ui-monospace,monospace">
+              <rect x="0" y="0" width="136" height="96" rx="8" fill="#151d2e" stroke="#6eb5ff" stroke-width="1.6"/>
+              <text x="68" y="26" text-anchor="middle" fill="#94a3b8" font-size="14">Bucket 0</text>
+              <circle cx="68" cy="60" r="14" fill="#6eb5ff"/>
+              <text x="68" y="65" text-anchor="middle" fill="#0b0f17" font-size="13" font-weight="700">K1</text>
+
+              <rect x="166" y="0" width="136" height="96" rx="8" fill="rgba(232,122,106,0.16)" stroke="#e87a6a" stroke-width="2.2"/>
+              <text x="234" y="26" text-anchor="middle" fill="#e87a6a" font-size="14" font-weight="700">Bucket 1 !</text>
+              <circle cx="212" cy="60" r="14" fill="#e87a6a"/>
+              <text x="212" y="65" text-anchor="middle" fill="#0b0f17" font-size="13" font-weight="700">K2</text>
+              <circle cx="256" cy="60" r="14" fill="#e4b363"/>
+              <text x="256" y="65" text-anchor="middle" fill="#0b0f17" font-size="13" font-weight="700">K5</text>
+
+              <rect x="332" y="0" width="136" height="96" rx="8" fill="#151d2e" stroke="#6eb5ff" stroke-width="1.6"/>
+              <text x="400" y="26" text-anchor="middle" fill="#94a3b8" font-size="14">Bucket 2</text>
+              <circle cx="400" cy="60" r="14" fill="#5fd3a7"/>
+              <text x="400" y="65" text-anchor="middle" fill="#0b0f17" font-size="13" font-weight="700">K3</text>
+
+              <rect x="498" y="0" width="136" height="96" rx="8" fill="#151d2e" stroke="#6eb5ff" stroke-width="1.6"/>
+              <text x="566" y="26" text-anchor="middle" fill="#94a3b8" font-size="14">Bucket 3</text>
+              <circle cx="566" cy="60" r="14" fill="#b89cf7"/>
+              <text x="566" y="65" text-anchor="middle" fill="#0b0f17" font-size="13" font-weight="700">K4</text>
+            </g>
+
+            <text x="0" y="206" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18" font-weight="700">TWO PROFOUND ENGINEERING CONSEQUENCES:</text>
+            <text x="0" y="248" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">1. Zero-Collision Universal Hash (∀ inputs) ဆိုတာ လုံးဝ မဖြစ်နိုင်!</text>
+            <text x="0" y="282" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">   (Universe |U| ≫ m မို့ Fixed Hash တိုင်းမှာ Adversary ဖျက်နိုင်တဲ့ Bucket ရှိ!)</text>
+            <text x="0" y="330" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">2. ဖိုင်တိုင်းကို 1 bit သေးအောင် ချုံ့နိုင်တဲ့ Lossless Zipper လုံးဝ မရှိ!</text>
+            <text x="0" y="364" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">   (n-bit ဖိုင် 2^n ခုကို 2^n−1 အောက် ထည့်လို့မရ → Lesson 14 Huffman!)</text>
+          </g>
+
+          <line x1="80" y1="826" x2="1520" y2="826" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="80" y="860" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">SOURCES: MIT 6.042J Ch. 14 (Counting &amp; Pigeonhole) · CLRS Appendix C.1</text>
+        </svg>
+
+    - id: s2-prob-bayes
+      contentType: html
+      name: "Conditional Probability & Bayes' Rule — Production Outage Alert Math"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg00c2" cx="20%" cy="10%" r="92%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="56%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid00c2" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg00c2)"/>
+          <rect width="1600" height="900" fill="url(#grid00c2)"/>
+
+          <text x="80" y="74" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="3">MATH FROM SCRATCH · CONDITIONAL PROBABILITY &amp; BAYES' RULE</text>
+          <text x="80" y="132" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="40" font-weight="700">Conditional Probability နဲ့ Bayes' Rule — PagerDuty Alert ဘာကြောင့် 16.7% ပဲ စစ်သလဲ</text>
+          <line x1="80" y1="158" x2="1520" y2="158" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Left column: Axioms & Bayes Formula -->
+          <text x="80" y="208" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">01 · SAMPLE SPACE, CONDITIONAL &amp; BAYES' RULE</text>
+          <g transform="translate(80, 244)" font-family="ui-monospace,monospace">
+            <text x="0" y="24" fill="#f6f1e7" font-size="22" font-weight="700">Pr[A | B]  =  Pr[A ∩ B] / Pr[B]</text>
+            <text x="0" y="60" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">B ဖြစ်သွားပြီလို့ သိလိုက်တာနဲ့ Universe Ω ဟာ B ထဲ ချုံ့ဝင်သွားတယ်!</text>
+
+            <line x1="0" y1="96" x2="650" y2="96" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+
+            <text x="0" y="138" fill="#e4b363" font-size="22" font-weight="700">Bayes:  Pr[A | B] = Pr[B | A] · Pr[A] / Pr[B]</text>
+            <text x="0" y="176" fill="#5fd3a7" font-size="19">Independence:  Pr[A ∩ B] = Pr[A] · Pr[B]</text>
+            <text x="0" y="212" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• Independence ဆိုတာ B ဖြစ်လည်း A ဖြစ်နိုင်ခြေ လုံးဝ မပြောင်းတာ</text>
+            <text x="0" y="248" fill="#e87a6a" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• သတိ: A ∩ B = ∅ (Disjoint) ဟာ Independent မဟုတ်! (တစ်ခုဖြစ်ရင် နောက်တစ်ခု 0%!)</text>
+
+            <line x1="0" y1="286" x2="650" y2="286" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+
+            <text x="0" y="330" fill="#b89cf7" font-size="18" font-weight="700">RANDOM VARIABLE &amp; EXPECTATION:</text>
+            <text x="0" y="370" fill="#f6f1e7" font-size="22" font-weight="700">E[X]  =  ∑ x · Pr[X = x]</text>
+            <text x="0" y="408" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">Weighted Average: ဖြစ်နိုင်တဲ့ တန်ဖိုးတိုင်းကို သူ့ဖြစ်နိုင်ခြေနဲ့ မြှောက်ပေါင်း!</text>
+          </g>
+
+          <!-- Vertical editorial divider -->
+          <line x1="775" y1="196" x2="775" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Right column: Concrete 10,000-Minute Production Alert Tree -->
+          <text x="820" y="208" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">02 · CONCRETE 10,000-MINUTE SRE ALERT EXAMPLE (BASE RATE!)</text>
+
+          <g transform="translate(830, 246)" font-family="ui-monospace,monospace">
+            <text x="0" y="22" fill="#cbd5e1" font-size="18">Suppose 10,000 server checks · Real Outage rate = 1% (100)</text>
+            <text x="0" y="50" fill="#cbd5e1" font-size="18">Detector: 99% True Positive  ·  5% False Positive</text>
+
+            <!-- 2 clean branches -->
+            <rect x="0" y="80" width="310" height="122" rx="10" fill="rgba(95,211,167,0.12)" stroke="#5fd3a7" stroke-width="1.8"/>
+            <text x="20" y="112" fill="#5fd3a7" font-size="17" font-weight="700">REAL OUTAGE (1% = 100)</text>
+            <text x="20" y="144" fill="#f6f1e7" font-size="18">Alert fires (99%):   99 ✓</text>
+            <text x="20" y="176" fill="#94a3b8" font-size="16">Missed (1%):          1</text>
+
+            <rect x="340" y="80" width="320" height="122" rx="10" fill="rgba(232,122,106,0.12)" stroke="#e87a6a" stroke-width="1.8"/>
+            <text x="360" y="112" fill="#e87a6a" font-size="17" font-weight="700">HEALTHY SERVER (99% = 9,900)</text>
+            <text x="360" y="144" fill="#e87a6a" font-size="18" font-weight="700">False Alert (5%):  495 ✗</text>
+            <text x="360" y="176" fill="#94a3b8" font-size="16">Quiet (95%):      9,405</text>
+
+            <!-- Bayes Result Box -->
+            <rect x="0" y="230" width="660" height="156" rx="10" fill="rgba(228,179,99,0.12)" stroke="#e4b363" stroke-width="2"/>
+            <text x="24" y="266" fill="#e4b363" font-size="18" font-weight="700">WHEN YOUR PAGER RINGS AT 3 AM (99 + 495 = 594 ALERTS):</text>
+            <text x="24" y="308" fill="#f6f1e7" font-size="22" font-weight="700">Pr[Real Outage | Alert] = 99 / 594 = 16.7% !</text>
+            <text x="24" y="348" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">Detector က 99% တိကျပေမယ့် Outage ရှားလို့ Alert ၆ ခါမှာ ၅ ခါက False Alarm ဖြစ်နေတာ!</text>
+
+            <text x="0" y="438" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• ၁၀,၀၀၀ ပုံစံနဲ့ ချရေးလိုက်တာနဲ့ Bayes ညီမျှခြင်းက အလိုလို ရှင်းသွားပါတယ်!</text>
+          </g>
+
+          <line x1="80" y1="826" x2="1520" y2="826" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="80" y="860" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">SOURCES: MIT 6.042J Ch. 16–17 (Conditional Probability &amp; Bayes) · CLRS Appendix C.2</text>
+        </svg>
+
+    - id: s3-linearity-magic
+      contentType: html
+      name: "The CS Probability Superpower — Indicator RVs & Linearity of Expectation"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg00c3" cx="20%" cy="10%" r="92%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="56%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid00c3" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg00c3)"/>
+          <rect width="1600" height="900" fill="url(#grid00c3)"/>
+
+          <text x="80" y="74" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="3">THE SUPERPOWER · INDICATOR RANDOM VARIABLES &amp; LINEARITY</text>
+          <text x="80" y="132" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="40" font-weight="700">Dependent ဖြစ်နေလည်း အလုပ်လုပ်တဲ့ Linearity of Expectation မှော်အစွမ်း</text>
+          <line x1="80" y1="158" x2="1520" y2="158" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Left column: Indicator Trick & Theorem -->
+          <text x="80" y="208" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">01 · INDICATOR RANDOM VARIABLE (CLRS §5.2)</text>
+          <g transform="translate(80, 244)" font-family="ui-monospace,monospace">
+            <text x="0" y="26" fill="#f6f1e7" font-size="22" font-weight="700">I_A = 1 (if A happens),  0 (otherwise)</text>
+            <text x="0" y="68" fill="#5fd3a7" font-size="22" font-weight="700">⇒   E[I_A] = 1·Pr[A] + 0·Pr[¬A] = Pr[A] !</text>
+
+            <line x1="0" y1="106" x2="650" y2="106" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
+
+            <text x="0" y="148" fill="#e4b363" font-size="17" font-weight="700">LINEARITY OF EXPECTATION (ALWAYS TRUE!):</text>
+            <text x="0" y="192" fill="#f6f1e7" font-size="23" font-weight="700">E[ X₁ + X₂ + ... + X_n ]  =  E[X₁] + ... + E[X_n]</text>
+            <text x="0" y="232" fill="#e4b363" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20" font-weight="700">X_i တွေ အချင်းချင်း Dependent ဖြစ်နေလည်း ၁၀၀% မှန်!</text>
+
+            <text x="0" y="286" fill="#6eb5ff" font-size="17" font-weight="700">WHY? (2-LINE PROOF OVER SAMPLE SPACE Ω):</text>
+            <text x="0" y="324" fill="#cbd5e1" font-size="18">E[X + Y] = ∑_{ω∈Ω} (X(ω) + Y(ω)) · Pr[ω]</text>
+            <text x="0" y="358" fill="#5fd3a7" font-size="18">         = ∑ X(ω)Pr[ω] + ∑ Y(ω)Pr[ω] = E[X] + E[Y]!</text>
+            <text x="0" y="400" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">သက်သေပြချက်ထဲ Independence ကို တစ်ခါမှတောင် မသုံးခဲ့ရဘူး!</text>
+          </g>
+
+          <!-- Vertical editorial divider -->
+          <line x1="775" y1="196" x2="775" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Right column: Hat-Check Problem Comparison -->
+          <text x="820" y="208" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">02 · WORKED EXAMPLE: THE HAT-CHECK PROBLEM (n GUESTS)</text>
+
+          <g transform="translate(820, 244)" font-family="ui-monospace,monospace">
+            <text x="0" y="24" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">ဧည့်သည် n ယောက် ဦးထုပ်တွေ ရောနှောပြီး ကျပန်း ပြန်ယူ — ပျမ်းမျှ ဘယ်နှယောက် ကိုယ့်ဦးထုပ် ပြန်ရမလဲ?</text>
+
+            <rect x="0" y="54" width="680" height="106" rx="10" fill="rgba(232,122,106,0.12)" stroke="#e87a6a" stroke-width="1.6"/>
+            <text x="22" y="88" fill="#e87a6a" font-size="18" font-weight="700">✗ HARD WAY (Direct Pr[X = k]):</text>
+            <text x="22" y="120" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18">လူ ၁ ယောက် ကိုယ့်ဦးထုပ်ရရင် ကျန်လူတွေရဲ့ ဖြစ်နိုင်ခြေ ပြောင်းကုန် (Dependent!)</text>
+            <text x="22" y="148" fill="#94a3b8" font-size="15">Requires Inclusion-Exclusion derangements D_n — 2 pages of algebra!</text>
+
+            <rect x="0" y="180" width="680" height="196" rx="10" fill="rgba(95,211,167,0.12)" stroke="#5fd3a7" stroke-width="2"/>
+            <text x="22" y="216" fill="#5fd3a7" font-size="18" font-weight="700">✓ 3-LINE INDICATOR + LINEARITY WAY:</text>
+            <text x="22" y="254" fill="#f6f1e7" font-size="19">Let I_i = 1 if guest i gets own hat  (else 0).</text>
+            <text x="22" y="290" fill="#6eb5ff" font-size="19">By symmetry:  E[I_i] = Pr[guest i gets own hat] = 1 / n.</text>
+            <text x="22" y="330" fill="#5fd3a7" font-size="22" font-weight="700">E[Total] = E[∑ I_i] = ∑ (1/n) = n · (1/n) = 1.00 !</text>
+            <text x="22" y="362" fill="#e4b363" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18">n = 8 ဖြစ်ဖြစ် n = 1,000,000 ဖြစ်ဖြစ် ပျမ်းမျှ ၁ ယောက်တိတိ!</text>
+
+            <text x="0" y="424" fill="#b89cf7" font-size="17" font-weight="700">DIRECT BRIDGE TO MODULE 2:</text>
+            <text x="0" y="458" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• Lesson 05 QuickSort: I_ij = 1 iff z_i &amp; z_j compared → ∑ 2/(j−i+1) = 2n ln n!</text>
+            <text x="0" y="492" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• Lesson 08 Universal Hashing: E[collisions] = ∑ (1/m) = n/m = α!</text>
+          </g>
+
+          <line x1="80" y1="826" x2="1520" y2="826" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="80" y="860" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">SOURCES: CLRS 4e §5.2 (Indicator RVs) · MIT 6.042J §18.4 · Mitzenmacher &amp; Upfal §2.1–2.4</text>
+        </svg>
+
+    - id: s4-prob-traps
+      contentType: html
+      name: "Probability Traps, Birthday Paradox & Tail Bounds (Markov & Chebyshev)"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg00c4" cx="18%" cy="10%" r="92%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="56%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid00c4" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg00c4)"/>
+          <rect width="1600" height="900" fill="url(#grid00c4)"/>
+
+          <text x="80" y="74" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="3">BUG &amp; SYSTEMS CLINIC · DEPENDENT PRODUCTS, BIRTHDAY PARADOX &amp; TAIL LATENCY</text>
+          <text x="80" y="132" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="40" font-weight="700">Probability မှားကွက် ၃ ခု — Product Trap၊ Birthday Collision နဲ့ P99 Tail Bounds</text>
+          <line x1="80" y1="158" x2="1520" y2="158" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Col 1: E[XY] != E[X]E[Y] -->
+          <text x="80" y="214" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">01 · SUMS ALWAYS SPLIT; PRODUCTS DO NOT!</text>
+          <text x="80" y="262" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">✓ E[X + Y] = E[X] + E[Y]  (ALWAYS)</text>
+          <text x="80" y="302" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="20" font-weight="700">✗ E[X · Y] ≠ E[X] · E[Y]  (DEPENDENT!)</text>
+          <line x1="80" y1="336" x2="500" y2="336" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+          <text x="80" y="380" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">ဥပမာ: Coin flip X ∈ {0, 1}, E[X] = 0.5</text>
+          <text x="80" y="416" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19">E[X · X] = E[X²] = 0.5</text>
+          <text x="80" y="452" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="19">E[X] · E[X] = 0.5 × 0.5 = 0.25 !</text>
+          <text x="80" y="502" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">Product ခွဲချင်ရင် Independence သက်သေပြ</text>
+          <text x="80" y="534" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">ပြီးမှသာ ခွဲထုတ်ခွင့် ရှိပါတယ်!</text>
+
+          <line x1="540" y1="196" x2="540" y2="780" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Col 2: Birthday Paradox & Hash IDs -->
+          <text x="580" y="214" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">02 · BIRTHDAY PARADOX (√m COLLISION!)</text>
+          <text x="580" y="262" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">Collision @ k ≈ 1.18 · √m  (NOT m/2!)</text>
+          <text x="580" y="304" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">အတွဲပေါင်း C(k, 2) = k(k−1)/2 ရှိလို့</text>
+          <text x="580" y="336" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">Quadratic အရှိန်နဲ့ Collision ဖြစ်တာပါ!</text>
+          <line x1="580" y1="376" x2="1010" y2="376" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+          <text x="580" y="420" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="18" font-weight="700">• 365 days → 23 people = 50.7% clash!</text>
+          <text x="580" y="460" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="18" font-weight="700">• 32-bit ID (4B) → ~77,000 IDs clash!</text>
+          <text x="580" y="500" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">• 128-bit UUIDv4 → 2^61 IDs (Safe!)</text>
+          <text x="580" y="550" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18">Production မှာ 32-bit random ID ဘယ်တော့မှ မသုံး!</text>
+
+          <line x1="1060" y1="196" x2="1060" y2="780" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Col 3: Tail Bounds (Markov & Chebyshev) -->
+          <text x="1100" y="214" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">03 · AVERAGE vs TAIL BOUNDS (P99!)</text>
+          <text x="1100" y="262" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">Markov (X ≥ 0):  Pr[X ≥ a] ≤ E[X] / a</text>
+          <text x="1100" y="302" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">ပျမ်းမျှ 10ms ဆိုရင် 100ms ကျော်နိုင်ခြေ ≤ 10%</text>
+
+          <line x1="1100" y1="342" x2="1520" y2="342" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+
+          <text x="1100" y="386" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">Chebyshev:  Pr[|X−μ| ≥ t] ≤ Var(X)/t²</text>
+          <text x="1100" y="428" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">Variance σ² သေးရင် Mean အနား စုဝေး!</text>
+          <text x="1100" y="468" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">Chernoff (Indep Sums): Exponential tail!</text>
+          <text x="1100" y="514" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• Las Vegas QuickSort &amp; Load Balancing မှာ</text>
+          <text x="1100" y="546" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">  "With High Probability 1 − 1/n" အာမခံ!</text>
+
+          <line x1="80" y1="826" x2="1520" y2="826" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="80" y="860" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">SOURCES: Mitzenmacher &amp; Upfal Ch. 3 (Markov, Chebyshev &amp; Moments) · MIT 6.042J Ch. 19</text>
+        </svg>
+
+    - id: s5-recap
+      contentType: html
+      name: "Lesson 00c Recap & Bridge to Lesson 00d (Mod, Vectors & Complex Plane)"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg00c5" cx="20%" cy="10%" r="92%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="56%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid00c5" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg00c5)"/>
+          <rect width="1600" height="900" fill="url(#grid00c5)"/>
+
+          <text x="80" y="74" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="3">LESSON 00C RECAP · COUNTING, PROBABILITY &amp; EXPECTATION</text>
+          <text x="80" y="132" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="40" font-weight="700">သင်ခန်းစာ 00c အနှစ်ချုပ် — Pigeonhole၊ Bayes နဲ့ Linearity of Expectation</text>
+          <line x1="80" y1="158" x2="1520" y2="158" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <text x="80" y="232" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="18" font-weight="700">01 · COUNTING &amp; PIGEONHOLE PRINCIPLE</text>
+          <text x="80" y="272" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="22">2^n Subsets · n! Permutations · C(n,2) = n(n−1)/2 · Pigeonhole proves Hash Collisions</text>
+
+          <line x1="80" y1="306" x2="1520" y2="306" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+
+          <text x="80" y="366" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18" font-weight="700">02 · CONDITIONAL PROBABILITY &amp; BAYES' RULE</text>
+          <text x="80" y="406" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="22">Base Rate 1% Outage + 5% False Alert → PagerDuty 3 AM Alert ဟာ 16.7% ပဲ စစ်မှန်!</text>
+
+          <line x1="80" y1="440" x2="1520" y2="440" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+
+          <text x="80" y="500" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">03 · INDICATOR RVs &amp; LINEARITY OF EXPECTATION</text>
+          <text x="80" y="540" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="22">Dependent ဖြစ်လည်း E[∑X_i] = ∑E[X_i] — Hat-Check = 1.00 (Sim 1.01) · Coupon n=6 = 14.70 (Sim 14.56)</text>
+
+          <line x1="80" y1="574" x2="1520" y2="574" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+
+          <text x="80" y="634" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">04 · BIRTHDAY PARADOX &amp; TAIL BOUNDS</text>
+          <text x="80" y="674" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="22">√m Collision (32-bit ID fails @ ~77K) · Markov &amp; Chebyshev tail bounds</text>
+
+          <line x1="80" y1="734" x2="1520" y2="734" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="80" y="778" fill="#e4b363" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="21" font-weight="700">NEXT · LESSON 00d → Modular Arithmetic (Z_N), Half-Space Vectors &amp; Complex Plane e^(iθ)!</text>
+          <text x="80" y="860" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">SOURCES: MIT 6.042J Ch. 14–19 · CLRS App. C &amp; §5.2 · Mitzenmacher &amp; Upfal Ch. 1–3</text>
+        </svg>
+
+  whiteboardAssets:
+    - {
+        id: cc-title,
+        kind: text,
+        x: 265,
+        y: 162,
+        width: 820,
+        height: 46,
+        text: "Coupon Collector Proof: E[T] = n * H_n (MU §2.4)",
+        fontSize: 36,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: cc-b1,
+        kind: rectangle,
+        x: 265,
+        y: 232,
+        width: 390,
+        height: 146,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: cc-b1t,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 252,
+        width: 390,
+        height: 36,
+        text: "1. Split into n Phases",
+        fontSize: 28,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: cc-b1f,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 304,
+        width: 390,
+        height: 36,
+        text: "T = T_1 + T_2 + ... + T_n",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: cc-arr,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 660,
+        y: 288,
+        width: 42,
+        height: 32,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: cc-b2,
+        kind: rectangle,
+        x: 708,
+        y: 232,
+        width: 380,
+        height: 146,
+        rounded: true,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: cc-b2t,
+        kind: text,
+        align: center,
+        x: 708,
+        y: 252,
+        width: 380,
+        height: 36,
+        text: "2. Phase k Wait",
+        fontSize: 28,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: cc-b2f,
+        kind: text,
+        align: center,
+        x: 708,
+        y: 304,
+        width: 380,
+        height: 36,
+        text: "p_k=(n-k+1)/n => E=1/p_k",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: cc-bot,
+        kind: rectangle,
+        x: 265,
+        y: 416,
+        width: 823,
+        height: 184,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: cc-bot1,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 438,
+        width: 823,
+        height: 36,
+        text: "Linearity: E[T] = n/n + n/(n-1) + ... + n/1",
+        fontSize: 28,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: cc-bot2,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 492,
+        width: 823,
+        height: 36,
+        text: "= n * (1 + 1/2 + ... + 1/n) = n * H_n",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: cc-bot3,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 546,
+        width: 823,
+        height: 36,
+        text: "n=6 => 6 * 2.45 = 14.70 draws (~n ln n)! QED",
+        fontSize: 28,
+        strokeColor: "#e03131",
+      }
+
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 9599
+
+runtime:
+  kind: webcontainer
+  adapterVersion: 1
+  defaultMode: live
+  initCommand: pnpm install
+  runCommand: pnpm dev
+  expectedPort: 5173
+  environment: {}
+
+scenes:
+  - id: counting-and-pigeonhole
+    chapter: "Counting အခြေခံ — Permutations၊ Combinations နဲ့ Pigeonhole Principle"
+    narration: >-
+      [[mark:s1-open]] မင်္ဂလာပါ။ Module 0 သင်ခန်းစာ 00c မှာ Randomized QuickSort၊ Universal Hashing နဲ့
+      Load Balancing တွေကို နားလည်ဖို့ မရှိမဖြစ်ဖြစ်တဲ့ Counting၊ Conditional Probability၊ Indicator Random Variables နဲ့
+      Linearity of Expectation ကို MIT 6.042J၊ CLRS Appendix C နဲ့ Mitzenmacher and Upfal စာအုပ်တွေကနေ
+      အခြေခံကနေ လေ့လာကြမယ်။
+      [[mark:s1-cnt]] ဘယ်ဘက် Counting Rule ၃ ခုကို ကြည့်ပါ။ ပထမ — Bit n ခုမှာ 2 to the n subsets ရှိပါတယ်။
+      ဒုတိယ — အစီအစဉ် အရေးကြီးတဲ့ Permutations ဟာ n factorial ဖြစ်ပြီး Comparison Sorting ရဲ့ Omega of n log n
+      Lower Bound မူလအစ ဖြစ်ပါတယ်။ တတိယ — အစီအစဉ် မလိုတဲ့ Combinations C of n comma k မှာ
+      C of n comma 2 equals n times n minus 1 over 2 ဟာ Node n ခုကြား ဖြစ်နိုင်တဲ့ Edge အများဆုံး အရေအတွက်ပါ။
+      [[mark:s1-pig]] ညာဘက်မှာတော့ အရိုးရှင်းဆုံးဖြစ်ပေမယ့် အင်အားအကြီးဆုံး Pigeonhole Principle ရှိပါတယ် —
+      Hash Bucket ၄ ခုထဲ Key ၅ ခု ထည့်ရင် အနည်းဆုံး Bucket ၁ ခုမှာ Key ၂ ခု တိုက်မိကို တိုက်မိပါမယ်။
+      ဒါဟာ Zero-Collision Universal Hash လုံးဝ မဖြစ်နိုင်ကြောင်းနဲ့ ဖိုင်တိုင်းကို 1 bit သေးအောင် ချုံ့ပေးမယ့်
+      Lossless Zipper မရှိနိုင်ကြောင်း ၁ ကြောင်းတည်း သက်သေပြပေးပါတယ်။
+    sources:
+      - {
+          title: "MIT 6.042J — Ch. 14 (Counting, Permutations, Combinations & Pigeonhole Principle)",
+          url: "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
+        }
+      - {
+          title: "CLRS 4th ed. — Appendix C.1 (Counting)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - id: start-runtime
+        type: runtime.start
+        at: { mark: s1-open }
+        timeoutMs: 45000
+        retry: { maxAttempts: 2, delayMs: 500 }
+      - { id: show-s1, type: slide.show, at: { mark: s1-open }, slideId: s1-counting-pigeonhole }
+      - { id: pt-s1-c, type: slide.point, at: { mark: s1-cnt }, target: { x: 0.25, y: 0.46 } }
+      - { id: pt-s1-p, type: slide.point, at: { mark: s1-pig }, target: { x: 0.74, y: 0.48 } }
+
+  - id: probability-and-bayes
+    chapter: "Conditional Probability နဲ့ Bayes' Rule — 3 AM PagerDuty Alert ဘာလို့ 16.7% ပဲ စစ်သလဲ"
+    narration: >-
+      [[mark:s2-open]] အခု Conditional Probability နဲ့ Bayes' Rule ကို ညီမျှခြင်းအလွတ်မကျက်ဘဲ
+      Software Engineer တိုင်း ကြုံဖူးတဲ့ 3 AM PagerDuty Alert ဥပမာနဲ့ နားလည်ကြည့်ရအောင်။
+      [[mark:s2-ax]] ဘယ်ဘက်ကို ကြည့်ပါ — Pr of A given B ဆိုတာ B ဖြစ်သွားပြီလို့ သိလိုက်တာနဲ့ စုစုပေါင်း
+      Sample Space ဟာ B ထဲ ချုံ့ဝင်သွားတာပါ။ သတိထားရမှာက Disjoint ဖြစ်တာဟာ Independent ဖြစ်တာနဲ့ လုံးဝ မတူပါဘူး —
+      Disjoint ဆိုတာ တစ်ခုဖြစ်ရင် နောက်တစ်ခု 0 percent ဖြစ်လို့ အပြင်းထန်ဆုံး Dependent ဖြစ်နေတာပါ။
+      [[mark:s2-bay]] ညာဘက်က ၁၀,၀၀၀ မိနစ် Server စစ်ဆေးမှုကို ကြည့်ပါ။ တကယ့် Outage ဖြစ်နှုန်းက 1 percent —
+      ၁၀၀ ကြိမ်ပဲ ရှိမယ်။ Alert detector က 99 percent တိကျလို့ ၉၉ ကြိမ် မြည်မယ်။ ဒါပေမယ့် ကျန် ၉,၉၀၀
+      ပုံမှန်မိနစ်တွေမှာ False Positive 5 percent ရှိနေလို့ အမှားမြည်တာ ၄၉၅ ကြိမ် ဖြစ်သွားပါတယ်။
+      [[mark:s2-res]] ဒါကြောင့် မနက် ၃ နာရီ PagerDuty မြည်လာတဲ့ စုစုပေါင်း ၅၉၄ ကြိမ်ထဲမှာ တကယ့် Outage ဟာ
+      ၉၉ ကြိမ် — ၁၆ ဒသမ ၇ ရာခိုင်နှုန်းပဲ ရှိပါတယ်။ ဒီလို ၁၀,၀၀၀ ပုံစံနဲ့ ချတွက်လိုက်တာနဲ့ Bayes' Rule ကို
+      ဘယ်တော့မှ မမေ့တော့ပါဘူး။
+    sources:
+      - {
+          title: "MIT 6.042J — Ch. 16–17 (Conditional Probability, Independence & Bayes' Rule)",
+          url: "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
+        }
+    actions:
+      - { id: show-s2, type: slide.show, at: { mark: s2-open }, slideId: s2-prob-bayes }
+      - { id: pt-s2-ax, type: slide.point, at: { mark: s2-ax }, target: { x: 0.25, y: 0.42 } }
+      - { id: pt-s2-b, type: slide.point, at: { mark: s2-bay }, target: { x: 0.74, y: 0.40 } }
+      - { id: pt-s2-r, type: slide.point, at: { mark: s2-res }, target: { x: 0.74, y: 0.68 } }
+
+  - id: indicators-and-linearity
+    chapter: "CS Probability ၏ မှော်လက်နက် — Indicator RVs နဲ့ Linearity of Expectation"
+    narration: >-
+      [[mark:s3-open]] အခု Randomized Algorithms တွေအားလုံးရဲ့ အကြီးမားဆုံး သင်္ချာလက်နက် — Indicator Random Variable နဲ့
+      Linearity of Expectation ကို အသေးစိတ် ကြည့်ကြမယ်။
+      [[mark:s3-ind]] ဘယ်ဘက်ကို ကြည့်ပါ — Indicator variable I sub A ဟာ Event A ဖြစ်ရင် ၁၊ မဖြစ်ရင် ၀ ပေးတဲ့
+      Boolean flag လေးပါပဲ။ သူ့ရဲ့ Expectation E of I sub A ဟာ 1 times Pr of A plus 0 ဖြစ်လို့
+      Pr of A နဲ့ တိတိကျကျ ညီပါတယ်။
+      [[mark:s3-lin]] အံ့ဩစရာအကောင်းဆုံးက Linearity of Expectation ပါ — E of X1 plus X2 up to Xn ဟာ
+      E of X1 plus up to E of Xn နဲ့ ညီပြီး X တွေ အချင်းချင်း Dependent ဖြစ်နေလည်း ၁၀၀ ရာခိုင်နှုန်း မှန်ပါတယ်။
+      ဘာလို့လဲဆိုတော့ Sample space ပေါ်က ပေါင်းလဒ်ကို ခွဲထုတ်တဲ့ ၂ ကြောင်းသက်သေပြချက်မှာ Independence ကို
+      တစ်ခါမှတောင် မသုံးခဲ့ရလို့ပါပဲ။
+      [[mark:s3-hat]] ညာဘက် Hat-Check ပြဿနာကို ကြည့်ပါ — ဧည့်သည် n ယောက် ဦးထုပ်တွေ ကျပန်းပြန်ယူတဲ့အခါ
+      တစ်ယောက် ကိုယ့်ဦးထုပ်ရရင် ကျန်လူတွေရဲ့ ဖြစ်နိုင်ခြေ ပြောင်းကုန်လို့ ပြင်းပြင်းထန်ထန် Dependent ဖြစ်နေပါတယ်။
+      ဒါပေမယ့် Indicator I_i တစ်ခုစီရဲ့ Expectation ဟာ 1 over n ဖြစ်လို့ n ခု ပေါင်းလိုက်တာနဲ့
+      n equals 8 ဖြစ်ဖြစ် ၁ သန်းဖြစ်ဖြစ် ပျမ်းမျှ ၁ ယောက်တိတိ ရကြောင်း ၃ ကြောင်းတည်းနဲ့ ပြီးသွားပါတယ်။
+    sources:
+      - {
+          title: "CLRS 4th ed. — §5.2 (Indicator Random Variables)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+      - {
+          title: "Mitzenmacher & Upfal — Probability and Computing, §2.1–2.4",
+          url: "https://www.cambridge.org/core/books/probability-and-computing/149C9E549093C6198A690E7478F4258B",
+        }
+    actions:
+      - { id: show-s3, type: slide.show, at: { mark: s3-open }, slideId: s3-linearity-magic }
+      - { id: pt-s3-in, type: slide.point, at: { mark: s3-ind }, target: { x: 0.25, y: 0.34 } }
+      - { id: pt-s3-li, type: slide.point, at: { mark: s3-lin }, target: { x: 0.25, y: 0.62 } }
+      - { id: pt-s3-ht, type: slide.point, at: { mark: s3-hat }, target: { x: 0.74, y: 0.56 } }
+
+  - id: wb-coupon-collector-and-lab
+    chapter: "Whiteboard သက်သေပြချက် — Coupon Collector Problem E[T] = n · H_n"
+    narration: >-
+      [[mark:wb-open]] Linearity of Expectation နဲ့ သင်ခန်းစာ 00b က Harmonic H sub n နှစ်ခု ပေါင်းလိုက်တဲ့အခါ
+      Distributed Systems မှာ Cache Shard n ခုလုံး ပြည့်အောင် ကျပန်း Request ဘယ်နှခါ လိုမလဲ တွက်တဲ့
+      Coupon Collector Problem ကို Whiteboard ပေါ်မှာ ၄ ကြောင်းတည်းနဲ့ ဖြေရှင်းကြမယ်။
+      [[mark:wb-b1]] ပထမ — စုစုပေါင်း နှိုက်ရမယ့်အကြိမ် T ကို Coupon အသစ် ၁ ခုစီ စောင့်ရတဲ့ Phase n ခု —
+      T1 plus T2 up to Tn ဆိုပြီး ခွဲလိုက်ပါ။
+      [[mark:wb-b2]] ဒုတိယ — k minus 1 ခု ရပြီးသား Phase k မှာ အသစ်ရဖို့ ဖြစ်နိုင်ခြေ p sub k ဟာ
+      n minus k plus 1 over n ဖြစ်ပြီး Geometric wait ဖြစ်လို့ ပျမ်းမျှ စောင့်ရချိန်ဟာ 1 over p sub k —
+      n over n minus k plus 1 ဖြစ်ပါတယ်။
+      [[mark:wb-bot]] တတိယ — Linearity နဲ့ ပေါင်းလိုက်ရင် n over n plus n over n minus 1 up to n over 1
+      ညီမျှခြင်း n times H sub n ရပါတယ်။ n equals 6 ဆိုရင် 6 times 2.45 equals 14.70 ကြိမ် ဖြစ်ပါတယ်။
+      [[mark:open-lab]] အခု Interactive Linearity of Expectation နဲ့ 2,000-Trial Monte Carlo Lab ကို ဖွင့်ပြီး
+      Dependent Hat-Check နဲ့ Coupon Collector တို့ရဲ့ Simulation ရလဒ်တွေဟာ ကျွန်တော်တို့ တွက်ခဲ့တဲ့
+      သင်္ချာတန်ဖိုး 1.00 နဲ့ 14.70 နဲ့ ဘယ်လောက် တိကျစွာ တူညီနေသလဲ ကိုယ်တိုင် စမ်းသပ်ကြမယ်။
+    sources:
+      - {
+          title: "Mitzenmacher & Upfal — §2.4 (Application: The Coupon Collector's Problem)",
+          url: "https://www.cambridge.org/core/books/probability-and-computing/149C9E549093C6198A690E7478F4258B",
+        }
+    actions:
+      - { id: close-s3, type: slide.close, at: { mark: wb-open } }
+      - {
+          id: wb-title,
+          type: whiteboard.apply,
+          at: { mark: wb-open },
+          open: true,
+          upsertIds: [cc-title],
+          drawMs: 700,
+        }
+      - {
+          id: wb-b1,
+          type: whiteboard.apply,
+          at: { mark: wb-b1 },
+          upsertIds: [cc-b1, cc-b1t, cc-b1f],
+          drawMs: 1100,
+        }
+      - {
+          id: wb-b2,
+          type: whiteboard.apply,
+          at: { mark: wb-b2 },
+          upsertIds: [cc-arr, cc-b2, cc-b2t, cc-b2f],
+          drawMs: 1300,
+        }
+      - {
+          id: wb-bot,
+          type: whiteboard.apply,
+          at: { mark: wb-bot },
+          upsertIds: [cc-bot, cc-bot1, cc-bot2, cc-bot3],
+          drawMs: 1300,
+        }
+      - { id: wb-close, type: whiteboard.apply, at: { mark: open-lab }, open: false }
+      - id: wait-ready
+        type: runtime.waitForReady
+        at: { mark: open-lab }
+        timeoutMs: 30000
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: open-preview
+        type: preview.open
+        at: { afterAction: wait-ready }
+        timeoutMs: 10000
+        mode: docked
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: expect-lab-title
+        type: expect.preview
+        at: { afterAction: open-preview }
+        timeoutMs: 5000
+        target: { by: testId, value: lab-title }
+        textContains: "Linearity of Expectation"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: collapse-dock
+        type: runtime.collapseDock
+        at: { afterAction: expect-lab-title }
+
+  - id: live-monte-carlo-duel
+    chapter: "လက်တွေ့ Lab (အပိုင်း ၁) — 2,000-Trial Monte Carlo ဖြင့် Hat-Check & Coupon စစ်ဆေးခြင်း"
+    narration: >-
+      [[mark:l1-open]] ညာဘက် Live Lab အပေါ်ပိုင်းမှာ JavaScript က အကြိမ် ၂,၀၀၀ တိတိ ကျပန်း Shuffle လုပ်ထားတဲ့
+      Monte Carlo စမ်းသပ်ချက်ကို သင်္ချာတန်ဖိုးနဲ့ ယှဉ်ကြည့်ကြမယ်။
+      [[mark:l1-hat]] အရင်ဆုံး Hat-Check ခလုတ်ကို နှိပ်လိုက်မယ် — Indicator ၈ ခုတစ်ခုစီက 1 over 8 ပေးလို့
+      သင်္ချာအဖြေက 1.00 ဖြစ်ပြီး၊ အကြိမ် ၂,၀၀၀ တကယ် ကျပန်းကစားကြည့်တဲ့ ပျမ်းမျှက 1.01 ဖြစ်နေတာ တွေ့ရပါမယ်။
+      [[mark:l1-coup]] အခု Coupon ခလုတ်ကို နှိပ်လိုက်မယ် — ပထမ Coupon ဟာ 1.0 ကြိမ်နဲ့ တန်းရပေမယ့်
+      နောက်ဆုံး ၆ ခုမြောက် Coupon တစ်ခုတည်းအတွက် 6.0 ကြိမ် စောင့်ရပြီး စုစုပေါင်း သင်္ချာ 14.70 ဟာ
+      Simulation 14.56 နဲ့ အနီးကပ်ဆုံး ကိုက်ညီနေပါတယ်။
+    sources:
+      - {
+          title: "MIT 6.042J — §18.4–18.5 (Linearity of Expectation & Coupon Collector)",
+          url: "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
+        }
+    actions:
+      - { id: open-algo, type: workspace.openFile, at: { mark: l1-open }, path: algorithm.js }
+      - {
+          id: pt-mc,
+          type: preview.point,
+          at: { mark: l1-open },
+          target: { by: testId, value: mc-panel },
+        }
+      - id: click-hat
+        type: preview.click
+        at: { mark: l1-hat }
+        timeoutMs: 5000
+        target: { by: testId, value: hat-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-hat
+        type: expect.preview
+        at: { afterAction: click-hat }
+        timeoutMs: 5000
+        target: { by: testId, value: mc-meta }
+        textContains: "1.01"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-coup
+        type: preview.click
+        at: { mark: l1-coup }
+        timeoutMs: 5000
+        target: { by: testId, value: coup-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-coup
+        type: expect.preview
+        at: { afterAction: click-coup }
+        timeoutMs: 5000
+        target: { by: testId, value: mc-meta }
+        textContains: "14.56"
+        retry: { maxAttempts: 3, delayMs: 250 }
+
+  - id: live-indicator-expectation-code
+    chapter: "လက်တွေ့ Lab (အပိုင်း ၂) — n · H_n Coupon Collector ညီမျှခြင်း ကုဒ်ရေးခြင်း"
+    narration: >-
+      [[mark:l2-v1]] အခု အောက်ဘက်က Exact Coupon Collector panel မှာ Compute ခလုတ်ကို နှိပ်ကြည့်မယ် —
+      Stub ကုဒ်ဖြစ်နေသေးလို့ ၀ ပဲ ထွက်နေပါတယ်။
+      [[mark:l2-sel]] ဘယ်ဘက် algorithm.js ထဲက expectedCouponDraws ဖန်ရှင်ကို ကြည့်ပါ။
+      [[mark:l2-type]] Whiteboard ပေါ်မှာ သက်သေပြခဲ့တဲ့ Linearity sum — k equals 1 to n အထိ n over k ပေါင်းတဲ့
+      4 ကြောင်းတည်း ကုဒ်ကို အခုပဲ ရေးထည့်လိုက်မယ်။
+      [[mark:l2-v2]] ကဲ၊ Compute ခလုတ် ပြန်နှိပ်ကြည့်မယ်။ [[mark:l2-res]] ကြည့်လိုက်ပါ။
+      သင်္ချာအဖြေ 14.70 draws ဟာ Simulation ၂,၀၀၀ ကြိမ်ရဲ့ 14.56 draws နဲ့ ၁ ရာခိုင်နှုန်းအတွင်း
+      တိတိကျကျ ကိုက်ညီနေကြောင်း မျက်မြင် အတည်ပြုလိုက်ပါပြီ။
+    sources:
+      - {
+          title: "Mitzenmacher & Upfal — §2.4 (Coupon Collector Expected Value)",
+          url: "https://www.cambridge.org/core/books/probability-and-computing/149C9E549093C6198A690E7478F4258B",
+        }
+    actions:
+      - id: click-e1
+        type: preview.click
+        at: { mark: l2-v1 }
+        timeoutMs: 5000
+        target: { by: testId, value: run-exp-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-stub
+        type: expect.preview
+        at: { afterAction: click-e1 }
+        timeoutMs: 5000
+        target: { by: testId, value: exact-val }
+        textContains: "0 (STUB)"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: sel-exp
+        type: editor.select
+        at: { mark: l2-sel }
+        target:
+          file: algorithm.js
+          text: "export function expectedCouponDraws(n = COUPON_N) {"
+          occurrence: 1
+      - id: type-exp
+        type: editor.type
+        at: { mark: l2-type }
+        cadence: block
+        target:
+          file: algorithm.js
+          after: "export function expectedCouponDraws(n = COUPON_N) {\n"
+          occurrence: 1
+        text: |
+          let total = 0;
+          for (let k = 1; k <= n; k += 1) total += n / k;
+          return total;
+      - id: expect-reload
+        type: expect.preview
+        at: { afterAction: type-exp }
+        timeoutMs: 8000
+        target: { by: testId, value: lab-title }
+        textContains: "Linearity of Expectation"
+        retry: { maxAttempts: 3, delayMs: 500 }
+      - id: click-e2
+        type: preview.click
+        at: { mark: l2-v2 }
+        timeoutMs: 5000
+        target: { by: testId, value: run-exp-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-1470
+        type: expect.preview
+        at: { afterAction: click-e2 }
+        timeoutMs: 5000
+        target: { by: testId, value: exact-val }
+        textContains: "14.70"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - {
+          id: pt-exp,
+          type: preview.point,
+          at: { mark: l2-res },
+          target: { by: testId, value: exp-panel },
+        }
+
+  - id: prob-traps-and-tail-bounds
+    chapter: "Bug & Systems Clinic — Product Trap၊ Birthday Collision နဲ့ Markov/Chebyshev Tail Bounds"
+    narration: >-
+      [[mark:s4-open]] Production Systems နဲ့ Algorithm Proofs တွေမှာ Probability နဲ့ ပတ်သက်ပြီး
+      အမှားများဆုံး ထောင်ချောက် ၃ ခုကို ကြည့်ကြမယ်။
+      [[mark:s4-prod]] ပထမ — Linearity of Expectation ဟာ ပေါင်းလဒ် E of X plus Y အတွက်ပဲ အမြဲ မှန်တာပါ —
+      မြှောက်လဒ် E of X times Y အတွက်တော့ Dependent ဖြစ်နေရင် လုံးဝ မခွဲရပါဘူး။ Coin flip X မှာ
+      E of X squared ဟာ 0.5 ဖြစ်ပေမယ့် E of X times E of X က 0.25 ပဲ ဖြစ်သွားပါတယ်။
+      [[mark:s4-bday]] ဒုတိယ — Birthday Paradox ပါ။ 32-bit random ID ဟာ ၄ ဘီလီယံ ရှိပေမယ့် အတွဲပေါင်း
+      C of k comma 2 ကြောင့် 1.18 times root m — ID ၇၇,၀၀၀ လောက် ရောက်တာနဲ့ 50 percent Collision ဖြစ်သွားပါတယ်။
+      ဒါကြောင့် Production မှာ 128-bit UUIDv4 ကိုပဲ သုံးကြတာပါ။
+      [[mark:s4-tail]] တတိယ — Average latency တစ်ခုတည်းကို ဘယ်တော့မှ မယုံပါနဲ့။ Markov Inequality က
+      Pr of X greater-than-or-equal a less-than-or-equal E of X over a နဲ့ Upper Bound ပေးပြီး၊ Chebyshev နဲ့
+      Chernoff Bound တွေက P99 Tail Latency နဲ့ Randomized Algorithm တွေရဲ့ High-Probability အာမခံချက်ကို
+      ပေးစွမ်းပါတယ်။
+    sources:
+      - {
+          title: "Mitzenmacher & Upfal — Ch. 3 (Markov's & Chebyshev's Inequalities, Birthday Paradox)",
+          url: "https://www.cambridge.org/core/books/probability-and-computing/149C9E549093C6198A690E7478F4258B",
+        }
+    actions:
+      - { id: show-s4, type: slide.show, at: { mark: s4-open }, slideId: s4-prob-traps }
+      - { id: pt-s4-1, type: slide.point, at: { mark: s4-prod }, target: { x: 0.19, y: 0.44 } }
+      - { id: pt-s4-2, type: slide.point, at: { mark: s4-bday }, target: { x: 0.50, y: 0.44 } }
+      - { id: pt-s4-3, type: slide.point, at: { mark: s4-tail }, target: { x: 0.81, y: 0.44 } }
+
+  - id: recap-and-bridge-00d
+    chapter: "အနှစ်ချုပ်၊ ကိုယ်တိုင် စမ်းသပ်ရမယ့် လေ့ကျင့်ခန်းနဲ့ Modular / Complex Plane ဆီသို့"
+    narration: >-
+      [[mark:s5-open]] Module 0 သင်ခန်းစာ 00c ရဲ့ အနှစ်ချုပ် ၄ ချက်ကို ပြန်စုစည်းကြည့်မယ်။
+      [[mark:s5-12]] ပထမ — 2 to the n Subsets၊ n factorial Permutations၊ C of n comma 2 Pairs နဲ့
+      Pigeonhole Principle တို့ကို လေ့လာခဲ့ပါတယ်။ ဒုတိယ — ၁၀,၀၀၀ မိနစ် SRE ဥပမာနဲ့ Bayes' Rule
+      Base-Rate Fallacy ကို ရှင်းလင်းစွာ နားလည်ခဲ့ပါတယ်။
+      [[mark:s5-34]] တတိယ — Indicator RVs နဲ့ Linearity of Expectation ဟာ Dependent ဖြစ်နေလည်း အလုပ်လုပ်လို့
+      Hat-Check 1.00 နဲ့ Coupon Collector 14.70 ကို 2,000-trial simulation နဲ့ တိုက်ဆိုင် သက်သေပြခဲ့ပါတယ်။
+      စတုတ္ထ — Birthday Paradox root m Collision နဲ့ Markov/Chebyshev Tail Bounds တွေကို သတိပြုပါ။
+      [[mark:s5-try]] အခု Pause လုပ်ပြီး algorithm.js ထဲက COUPON_N ကို 6 ကနေ 10 ပြောင်းကာ Compute နှိပ်ကြည့်ပါ —
+      Exact 10 times H10 equals 29.29 ဟာ Monte Carlo Simulation ၂,၀၀၀ ကြိမ်နဲ့ ဘယ်လောက် နီးကပ်သလဲ ကိုယ်တိုင် စမ်းကြည့်ပါ။
+      [[mark:s5-next]] Module 0 ရဲ့ နောက်ဆုံး သင်ခန်းစာ 00d မှာတော့ Modular Arithmetic၊ 2D Half-Space Vectors နဲ့
+      Complex Plane Euler's Formula e to the i theta တို့ကို ဆက်လက် လေ့လာကြမယ် ခင်ဗျာ။
+    sources:
+      - {
+          title: "MIT 6.042J Ch. 14–19 · CLRS App. C & §5.2 · Mitzenmacher & Upfal Ch. 1–3",
+          url: "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
+        }
+    actions:
+      - { id: show-s5, type: slide.show, at: { mark: s5-open }, slideId: s5-recap }
+      - { id: pt-s5-12, type: slide.point, at: { mark: s5-12 }, target: { x: 0.28, y: 0.40 } }
+      - { id: pt-s5-34, type: slide.point, at: { mark: s5-34 }, target: { x: 0.28, y: 0.68 } }
+      - { id: close-s5, type: slide.close, at: { mark: s5-try } }
+      - id: sel-try
+        type: editor.select
+        at: { mark: s5-try }
+        target:
+          file: algorithm.js
+          text: "export const COUPON_N = 6;"
+          occurrence: 1
+      - id: expect-file-exp
+        type: expect.file
+        at: { afterAction: sel-try }
+        path: algorithm.js
+        contains: "for (let k = 1; k <= n; k += 1) total += n / k;"
+
+checks:
+  - { type: timing.p95Ms, max: 300 }
