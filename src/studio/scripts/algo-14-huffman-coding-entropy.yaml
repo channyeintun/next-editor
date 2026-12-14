@@ -1,0 +1,1300 @@
+# Algorithm Analysis & Design (Burmese) — Lesson 14:
+# Huffman Coding — Prefix-Free Binary Trees, Exchange Proof (CLRS Lemmas 15.2–15.3) & Shannon Entropy
+#
+# Primary Book Sources:
+#   - Cormen, Leiserson, Rivest & Stein (CLRS 4e), Ch. 15.3 (Huffman Codes — Lemmas 15.2–15.3, Theorem 15.4)
+#   - Jon Kleinberg & Éva Tardos, Algorithm Design (2005), Ch. 4.8 (Huffman Codes & Data Compression)
+#   - Sanjoy Dasgupta, Christos Papadimitriou & Umesh Vazirani (DPV), Algorithms (2008), Ch. 5.2 (Huffman Encoding & Entropy)
+#   - David A. Huffman (1952), Proc. IRE 40(9) & Claude E. Shannon (1948), Bell System Technical Journal
+#
+# Validate with:
+#   bun scripts/studio-director.ts src/studio/scripts/algo-14-huffman-coding-entropy.yaml
+#   bun scripts/studio-compile-check.ts src/studio/scripts/algo-14-huffman-coding-entropy.yaml
+#   bun scripts/studio-verify-lesson.ts src/studio/scripts/algo-14-huffman-coding-entropy.yaml
+schemaVersion: 1
+
+lesson:
+  slug: algo-14-huffman-coding-entropy
+  title: "Algorithm Design 14: Huffman Coding — Prefix-Free Binary Trees၊ Exchange Proof နဲ့ Entropy"
+  locale: my-MM
+  workspace:
+    lessonType: javascript
+    name: Algorithm Design 14 — Huffman Coding & Entropy
+    entryFilePath: algorithm.js
+    files:
+      package.json: |
+        {
+          "name": "algo-14-huffman-coding-entropy",
+          "private": true,
+          "version": "1.0.0",
+          "type": "module",
+          "scripts": {
+            "dev": "vite --host 0.0.0.0 --port 5173 --strictPort"
+          },
+          "devDependencies": {
+            "vite": "5.4.21"
+          }
+        }
+      index.html: |
+        <!doctype html>
+        <html lang="my">
+          <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>Lesson 14: Huffman Tree Builder & Shannon Entropy Lab</title>
+            <link rel="stylesheet" href="/style.css" />
+          </head>
+          <body>
+            <main class="canvas-shell">
+              <header class="masthead">
+                <span class="kicker">CLRS Ch. 15.3 · Kleinberg &amp; Tardos §4.8 · DPV §5.2 · Shannon (1948)</span>
+                <h1 data-testid="lab-title">Huffman Tree Builder &amp; Entropy Lab</h1>
+              </header>
+
+              <section class="plate" data-testid="tree-panel">
+                <div class="plate-bar">
+                  <span class="plate-title">1. CLRS 6-Symbol Forest — Bottom-Up Merge</span>
+                  <span class="pill-tag" data-testid="tree-meta">STEP 0 / 5 · 6 TREES</span>
+                </div>
+                <svg class="tree-svg" viewBox="0 0 380 185" data-testid="tree-svg"></svg>
+                <div class="toolbar">
+                  <span class="readout" data-testid="tree-status">Next min pair: f(5) + e(9) → 14</span>
+                  <div class="actions">
+                    <button type="button" class="act primary" data-testid="merge-btn">Step Merge</button>
+                    <button type="button" class="act quiet" data-testid="reset-btn">Reset</button>
+                  </div>
+                </div>
+              </section>
+
+              <section class="plate" data-testid="meter-panel">
+                <div class="plate-bar">
+                  <span class="plate-title">2. Bitstream Cost vs Shannon Entropy H(X)</span>
+                  <button type="button" class="act primary" data-testid="run-huff-btn">Encode 100 Syms</button>
+                </div>
+                <svg class="meter-svg" viewBox="0 0 380 104" data-testid="meter-svg"></svg>
+                <div class="duel-stats">
+                  <span>Fixed: <strong class="coral" data-testid="bits-fixed">—</strong></span>
+                  <span>Huffman: <strong class="sage" data-testid="bits-huff">—</strong></span>
+                  <span>H(X): <strong class="lav" data-testid="bits-ent">—</strong></span>
+                </div>
+                <p class="caption" data-testid="meter-note">Implement buildHuffmanTotalBits() in algorithm.js to beat 300 fixed bits.</p>
+              </section>
+            </main>
+            <script type="module" src="/main.js"></script>
+          </body>
+        </html>
+      style.css: |
+        * { box-sizing: border-box; }
+        body {
+          margin: 0;
+          background: radial-gradient(circle at 18% 0%, #172033 0%, #0b0f17 68%);
+          color: #f2ede4;
+          font-family: "Noto Sans Myanmar", system-ui, -apple-system, sans-serif;
+          line-height: 1.4;
+        }
+        .canvas-shell {
+          max-width: 500px;
+          margin: 0 auto;
+          padding: 12px 14px 16px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+        .kicker {
+          display: block;
+          font-size: 10px;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          color: #e4b363;
+          font-weight: 700;
+        }
+        h1 { margin: 2px 0 0; font-size: 16.5px; color: #f6f1e7; }
+        .plate {
+          background: rgba(18, 24, 37, 0.88);
+          border: 1px solid rgba(242, 237, 228, 0.11);
+          border-radius: 14px;
+          padding: 10px 12px;
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+        }
+        .plate-bar {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 8px;
+        }
+        .plate-title {
+          font-size: 11.5px;
+          font-weight: 700;
+          color: #cbd5e1;
+          letter-spacing: 0.02em;
+        }
+        .pill-tag {
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 10px;
+          font-weight: 700;
+          color: #e4b363;
+          background: rgba(228, 179, 99, 0.12);
+          border: 1px solid rgba(228, 179, 99, 0.32);
+          padding: 2px 8px;
+          border-radius: 999px;
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+        .tree-svg, .meter-svg {
+          width: 100%;
+          display: block;
+          background: #0d1320;
+          border: 1px solid rgba(242, 237, 228, 0.08);
+          border-radius: 10px;
+        }
+        .toolbar {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 6px;
+        }
+        .readout {
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 10px;
+          color: #94a3b8;
+        }
+        .actions { display: flex; gap: 6px; flex-shrink: 0; }
+        .act {
+          border-radius: 8px;
+          font-size: 10.5px;
+          font-weight: 700;
+          padding: 5px 9px;
+          cursor: pointer;
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+        .act.primary {
+          background: #e4b363;
+          color: #0b0f17;
+          border: 1px solid #f0c980;
+        }
+        .act.quiet {
+          background: transparent;
+          color: #cbd5e1;
+          border: 1px solid rgba(242, 237, 228, 0.22);
+        }
+        .duel-stats {
+          display: flex;
+          justify-content: space-between;
+          gap: 6px;
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 9.8px;
+          color: #94a3b8;
+          white-space: nowrap;
+        }
+        .coral { color: #e87a6a; }
+        .sage { color: #5fd3a7; }
+        .lav { color: #b89cf7; }
+        .caption { margin: 0; font-size: 11px; color: #94a3b8; }
+      algorithm.js: |
+        // Lesson 14: Huffman Coding & Shannon Entropy (CLRS 4e §15.3 · KT §4.8 · DPV §5.2)
+        // Canonical CLRS Ch. 15.3 frequency table (total = 100 symbols)
+        export const CLRS_SYMBOLS = [
+          { ch: "f", freq: 5 },
+          { ch: "e", freq: 9 },
+          { ch: "c", freq: 12 },
+          { ch: "b", freq: 13 },
+          { ch: "d", freq: 16 },
+          { ch: "a", freq: 45 },
+        ];
+
+        export function createInitialForest(symbols = CLRS_SYMBOLS) {
+          return symbols.map((s) => ({ ch: s.ch, freq: s.freq, left: null, right: null }));
+        }
+
+        // Performs one greedy merge of the two lowest-frequency trees
+        export function mergeOneStep(forest) {
+          if (forest.length <= 1) return { forest, merged: null };
+          const pq = [...forest].sort((a, b) => a.freq - b.freq);
+          const left = pq.shift();
+          const right = pq.shift();
+          const parent = {
+            ch: null,
+            freq: left.freq + right.freq,
+            left,
+            right,
+          };
+          pq.push(parent);
+          pq.sort((a, b) => a.freq - b.freq);
+          return { forest: pq, merged: { left, right, sum: parent.freq } };
+        }
+
+        // Shannon Entropy lower bound H(X) = -sum(p_i * log2(p_i)) * totalSymbols
+        export function shannonLowerBoundBits(symbols = CLRS_SYMBOLS) {
+          const total = symbols.reduce((s, x) => s + x.freq, 0);
+          let h = 0;
+          for (const x of symbols) {
+            const p = x.freq / total;
+            h -= p * Math.log2(p);
+          }
+          return { perSymbol: h, totalBits: h * total };
+        }
+
+        export function fixedLengthBits(symbols = CLRS_SYMBOLS) {
+          const total = symbols.reduce((s, x) => s + x.freq, 0);
+          const bitsPerSym = Math.ceil(Math.log2(symbols.length));
+          return total * bitsPerSym;
+        }
+
+        // Optimal Huffman weighted path length B(T) = sum(freq * depth) — upgrade live!
+        export function buildHuffmanTotalBits(symbols = CLRS_SYMBOLS) {
+          return fixedLengthBits(symbols);
+        }
+      main.js: |
+        import {
+          CLRS_SYMBOLS,
+          createInitialForest,
+          mergeOneStep,
+          shannonLowerBoundBits,
+          fixedLengthBits,
+          buildHuffmanTotalBits,
+        } from "./algorithm.js";
+
+        const treeSvg = document.querySelector('[data-testid="tree-svg"]');
+        const treeMeta = document.querySelector('[data-testid="tree-meta"]');
+        const treeStatus = document.querySelector('[data-testid="tree-status"]');
+        const mergeBtn = document.querySelector('[data-testid="merge-btn"]');
+        const resetBtn = document.querySelector('[data-testid="reset-btn"]');
+
+        const meterSvg = document.querySelector('[data-testid="meter-svg"]');
+        const bitsFixed = document.querySelector('[data-testid="bits-fixed"]');
+        const bitsHuff = document.querySelector('[data-testid="bits-huff"]');
+        const bitsEnt = document.querySelector('[data-testid="bits-ent"]');
+        const meterNote = document.querySelector('[data-testid="meter-note"]');
+        const runHuffBtn = document.querySelector('[data-testid="run-huff-btn"]');
+
+        let forest = createInitialForest(CLRS_SYMBOLS);
+        let stepCount = 0;
+        let lastMerged = null;
+
+        function countLeaves(node) {
+          if (!node.left && !node.right) return 1;
+          return countLeaves(node.left) + countLeaves(node.right);
+        }
+
+        function treeHeight(node) {
+          if (!node.left && !node.right) return 0;
+          return 1 + Math.max(treeHeight(node.left), treeHeight(node.right));
+        }
+
+        function renderForest() {
+          const maxH = Math.max(...forest.map(treeHeight), 0);
+          const totalLeaves = forest.reduce((s, t) => s + countLeaves(t), 0);
+          const padX = 24;
+          const usableW = 380 - padX * 2;
+          const topY = maxH === 0 ? 116 : 32;
+          const stepY = maxH === 0 ? 0 : Math.min(34, 128 / maxH);
+
+          let svg = '<defs><pattern id="hg" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(242,237,228,0.04)" stroke-width="0.7"/></pattern></defs>';
+          svg += '<rect width="380" height="185" fill="url(#hg)"/>';
+          svg += stepCount === 5
+            ? '<text x="14" y="16" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="9" font-weight="700">OPTIMAL HUFFMAN TREE · B(T) = 224 BITS (0=LEFT, 1=RIGHT)</text>'
+            : '<text x="14" y="16" fill="#e4b363" font-family="ui-monospace,monospace" font-size="9" font-weight="700">MIN-HEAP PRIORITY FOREST · GREEDY MERGE 2 SMALLEST</text>';
+
+          let edges = "";
+          let nodes = "";
+
+          function layoutTree(node, xLeft, xRight, depth, isNewRoot) {
+            const x = (xLeft + xRight) / 2;
+            const y = topY + depth * stepY;
+            const isLeaf = !node.left && !node.right;
+
+            if (!isLeaf) {
+              const lLeaves = countLeaves(node.left);
+              const rLeaves = countLeaves(node.right);
+              const splitX = xLeft + ((xRight - xLeft) * lLeaves) / (lLeaves + rLeaves);
+              const lc = layoutTree(node.left, xLeft, splitX, depth + 1, false);
+              const rc = layoutTree(node.right, splitX, xRight, depth + 1, false);
+              edges += `<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${lc.x.toFixed(1)}" y2="${lc.y.toFixed(1)}" stroke="#6eb5ff" stroke-width="1.6"/>`;
+              edges += `<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${rc.x.toFixed(1)}" y2="${rc.y.toFixed(1)}" stroke="#5fd3a7" stroke-width="1.6"/>`;
+              edges += `<text x="${((x + lc.x) / 2 - 5).toFixed(1)}" y="${((y + lc.y) / 2).toFixed(1)}" text-anchor="end" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="8.5" font-weight="700">0</text>`;
+              edges += `<text x="${((x + rc.x) / 2 + 5).toFixed(1)}" y="${((y + rc.y) / 2).toFixed(1)}" text-anchor="start" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="8.5" font-weight="700">1</text>`;
+            }
+
+            if (isLeaf) {
+              nodes += `<rect x="${(x - 16).toFixed(1)}" y="${(y - 11).toFixed(1)}" width="32" height="22" rx="5" fill="#151d2e" stroke="#6eb5ff" stroke-width="1.5"/>`;
+              nodes += `<text x="${x.toFixed(1)}" y="${(y + 3.5).toFixed(1)}" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">${node.ch}:${node.freq}</text>`;
+            } else {
+              const stroke = isNewRoot ? "#e4b363" : "#5fd3a7";
+              const fill = isNewRoot ? "#251e12" : "#122424";
+              nodes += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="11" fill="${fill}" stroke="${stroke}" stroke-width="${isNewRoot ? 2.2 : 1.6}"/>`;
+              nodes += `<text x="${x.toFixed(1)}" y="${(y + 3.5).toFixed(1)}" text-anchor="middle" fill="${isNewRoot ? "#e4b363" : "#f6f1e7"}" font-family="ui-monospace,monospace" font-size="9" font-weight="700">${node.freq}</text>`;
+            }
+            return { x, y };
+          }
+
+          let cursorX = padX;
+          for (const t of forest) {
+            const w = (countLeaves(t) / totalLeaves) * usableW;
+            const isNewest = lastMerged && t.freq === lastMerged.sum && !t.ch;
+            layoutTree(t, cursorX, cursorX + w, 0, isNewest);
+            cursorX += w;
+          }
+
+          treeSvg.innerHTML = svg + edges + nodes;
+          treeMeta.textContent = `STEP ${stepCount} / 5 · ${forest.length} ${forest.length === 1 ? "TREE" : "TREES"}`;
+
+          if (forest.length > 1) {
+            const a = forest[0];
+            const b = forest[1];
+            const la = a.ch ? `${a.ch}(${a.freq})` : `(${a.freq})`;
+            const lb = b.ch ? `${b.ch}(${b.freq})` : `(${b.freq})`;
+            treeStatus.textContent = `Next min pair: ${la} + ${lb} → ${a.freq + b.freq}`;
+          } else {
+            treeStatus.textContent = "Complete! a=0, d=111, c=100, b=101, f=1100, e=1101";
+          }
+        }
+
+        function renderMeter() {
+          const fixed = fixedLengthBits(CLRS_SYMBOLS);
+          const huff = buildHuffmanTotalBits(CLRS_SYMBOLS);
+          const ent = shannonLowerBoundBits(CLRS_SYMBOLS);
+          const maxB = Math.max(fixed, huff, ent.totalBits, 1);
+          const trackW = 248;
+          const wFixed = (fixed / maxB) * trackW;
+          const wHuff = (huff / maxB) * trackW;
+          const wEnt = (ent.totalBits / maxB) * trackW;
+          const improved = huff < fixed;
+          const savings = (((fixed - huff) / fixed) * 100).toFixed(1);
+
+          let svg = '<defs><pattern id="mg" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(242,237,228,0.04)" stroke-width="0.7"/></pattern></defs>';
+          svg += '<rect width="380" height="104" fill="url(#mg)"/>';
+          svg += '<line x1="94" y1="10" x2="94" y2="94" stroke="rgba(242,237,228,0.22)" stroke-width="1"/>';
+
+          // Fixed row
+          svg += '<text x="86" y="28" text-anchor="end" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">Fixed 3-bit</text>';
+          svg += `<rect x="96" y="17" width="${wFixed.toFixed(1)}" height="15" rx="4" fill="#e87a6a" fill-opacity="0.88"/>`;
+          svg += `<text x="104" y="28" fill="#0b0f17" font-family="ui-monospace,monospace" font-size="9" font-weight="700">${fixed} bits (3.00/sym)</text>`;
+
+          // Huffman row
+          svg += '<text x="86" y="56" text-anchor="end" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">Huffman</text>';
+          svg += `<rect x="96" y="45" width="${wHuff.toFixed(1)}" height="15" rx="4" fill="${improved ? "#5fd3a7" : "#e4b363"}" fill-opacity="0.9"/>`;
+          svg += `<text x="104" y="56" fill="#0b0f17" font-family="ui-monospace,monospace" font-size="9" font-weight="700">${huff} bits${improved ? ` (-${savings}%)` : " (fixed stub)"}</text>`;
+
+          // Shannon Entropy row
+          svg += '<text x="86" y="84" text-anchor="end" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">Shannon H</text>';
+          svg += `<rect x="96" y="73" width="${wEnt.toFixed(1)}" height="15" rx="4" fill="rgba(184,156,247,0.28)" stroke="#b89cf7" stroke-width="1.3" stroke-dasharray="4 2"/>`;
+          svg += `<text x="104" y="84" fill="#e9ddff" font-family="ui-monospace,monospace" font-size="9" font-weight="700">${ent.totalBits.toFixed(1)} bits (${ent.perSymbol.toFixed(2)}/sym limit)</text>`;
+
+          meterSvg.innerHTML = svg;
+          bitsFixed.textContent = `${fixed}b`;
+          bitsHuff.textContent = `${huff}b`;
+          bitsEnt.textContent = `${ent.totalBits.toFixed(1)}b`;
+          meterNote.textContent = improved
+            ? `Huffman achieves ${huff} bits (${(huff / 100).toFixed(2)}/sym, -${savings}%) — within 0.9% of Shannon limit ${ent.totalBits.toFixed(1)}!`
+            : `Currently ${huff} bits (fixed 3-bit stub). Implement the Huffman greedy merge loop in algorithm.js!`;
+        }
+
+        mergeBtn.addEventListener("click", () => {
+          const res = mergeOneStep(forest);
+          if (!res.merged) return;
+          forest = res.forest;
+          lastMerged = res.merged;
+          stepCount += 1;
+          renderForest();
+        });
+
+        resetBtn.addEventListener("click", () => {
+          forest = createInitialForest(CLRS_SYMBOLS);
+          stepCount = 0;
+          lastMerged = null;
+          renderForest();
+        });
+
+        runHuffBtn.addEventListener("click", () => {
+          renderMeter();
+        });
+
+        renderForest();
+        renderMeter();
+      study-notes.md: |
+        # Lesson 14 · Huffman Coding — Prefix-Free Binary Trees, Exchange Proof & Shannon Entropy
+
+        ## ကိုးကားစာအုပ်များ (Canonical Books)
+        1. **CLRS (4th ed.)**, Ch. 15.3 (*Huffman Codes* — Lemma 15.2, Lemma 15.3, Theorem 15.4)
+        2. **Jon Kleinberg & Éva Tardos**, *Algorithm Design* (2005), Ch. 4.8 (*Huffman Codes & Data Compression*)
+        3. **Dasgupta, Papadimitriou & Vazirani (DPV)**, *Algorithms* (2008), Ch. 5.2 (*Huffman Encoding*)
+        4. **David A. Huffman** (1952), *Proc. IRE* & **Claude E. Shannon** (1948), *Bell System Technical Journal*
+
+        ## ၁။ Prefix-Free Codes & Weighted Path Length
+        - မည်သည့် codeword မှ အခြား codeword တစ်ခု၏ ရှေ့ဆက် (prefix) မဖြစ်စေရန် Symbol အားလုံးကို Binary Tree ၏ **Leaves** များတွင်သာ ထားသည်။
+        - စုစုပေါင်း Bit ကုန်ကျမှု: $B(T) = \sum_{c \in C} c.\text{freq} \cdot d_T(c)$.
+        - **Kraft–McMillan Inequality:** Prefix-free binary code ရှိနိုင်ရန် $\sum 2^{-\ell_i} \le 1$ ဖြစ်ရမည်။
+
+        ## ၂။ CLRS Lemma 15.2 (Greedy-Choice Exchange Proof) & Lemma 15.3 (Optimal Substructure)
+        - အနည်းဆုံး frequency နှစ်ခု $x, y$ နှင့် Optimal Tree $T$ ထဲက အနက်ဆုံး ညီအစ်ကို leaf $a, b$ ကို လဲလှယ်လျှင်:
+          $$B(T) - B(T') = (f_a - f_x)(d_a - d_x) \ge 0$$
+        - $x, y$ ကို Meta-symbol $z$ ($f_z = f_x + f_y$) အဖြစ် ပေါင်းလိုက်လျှင် $B(T) = B(T') + f_x + f_y$.
+        - CLRS 6-symbol table (`f:5, e:9, c:12, b:13, d:16, a:45`): Fixed = `300 bits`, Huffman = **`224 bits`** (`-25.3%`), Shannon Entropy $H = -\sum p_i \log_2 p_i = 2.220$ (`222.0 bits` limit!).
+
+        ## ၃။ Senior Compression Engineering
+        - **Canonical Huffman Codes (DEFLATE/gzip/PNG/JPEG):** Tree structure ကို မသိမ်းဘဲ symbol တစ်ခုချင်းစီ၏ bit length သာ header ထဲ ပို့သည်။
+        - **Beyond Huffman:** $p = 0.99$ ကဲ့သို့ အလွန်စောင်းသော probability တွင် Huffman သည် အနည်းဆုံး 1 bit သုံးရ၍ Arithmetic Coding / rANS (`zstd`, `Brotli`) ဖြင့် fractional bits ယူကြသည်။
+
+  slides:
+    - id: s1-prefix-codes
+      contentType: html
+      name: "Fixed-Length vs Prefix-Free Binary Trees & Kraft-McMillan Budget"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg14a" cx="22%" cy="14%" r="85%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="62%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid14a" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg14a)"/>
+          <rect width="1600" height="900" fill="url(#grid14a)"/>
+
+          <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">MODULE 4 · LESSON 14 · HUFFMAN CODING &amp; INFORMATION THEORY</text>
+          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">Prefix-Free Binary Trees &amp; The Kraft–McMillan Bit Budget</text>
+          <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
+
+          <!-- Left: CLRS Table -->
+          <text x="84" y="228" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">I. CLRS CH. 15.3 CANONICAL BENCHMARK (100 SYMBOLS)</text>
+          <line x1="84" y1="254" x2="718" y2="254" stroke="rgba(242,237,228,0.22)" stroke-width="1.5"/>
+          <text x="96" y="284" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16" font-weight="700">SYM</text>
+          <text x="190" y="284" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16" font-weight="700">FREQ</text>
+          <text x="310" y="284" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="16" font-weight="700">FIXED (3b)</text>
+          <text x="488" y="284" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">HUFFMAN</text>
+          <text x="642" y="284" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700">2⁻ˡ</text>
+          <line x1="84" y1="298" x2="718" y2="298" stroke="rgba(242,237,228,0.14)"/>
+
+          <text x="108" y="336" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">a</text>
+          <text x="200" y="336" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20">45</text>
+          <text x="326" y="336" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="19">000</text>
+          <text x="506" y="336" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">0  (1 bit!)</text>
+          <text x="640" y="336" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19">1/2</text>
+
+          <line x1="84" y1="354" x2="718" y2="354" stroke="rgba(242,237,228,0.08)"/>
+          <text x="108" y="392" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">b</text>
+          <text x="200" y="392" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20">13</text>
+          <text x="326" y="392" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="19">001</text>
+          <text x="506" y="392" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="20">101</text>
+          <text x="640" y="392" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19">1/8</text>
+
+          <line x1="84" y1="410" x2="718" y2="410" stroke="rgba(242,237,228,0.08)"/>
+          <text x="108" y="448" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">c</text>
+          <text x="200" y="448" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20">12</text>
+          <text x="326" y="448" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="19">010</text>
+          <text x="506" y="448" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="20">100</text>
+          <text x="640" y="448" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19">1/8</text>
+
+          <line x1="84" y1="466" x2="718" y2="466" stroke="rgba(242,237,228,0.08)"/>
+          <text x="108" y="504" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">d</text>
+          <text x="200" y="504" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20">16</text>
+          <text x="326" y="504" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="19">011</text>
+          <text x="506" y="504" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="20">111</text>
+          <text x="640" y="504" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19">1/8</text>
+
+          <line x1="84" y1="522" x2="718" y2="522" stroke="rgba(242,237,228,0.08)"/>
+          <text x="108" y="560" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">e</text>
+          <text x="200" y="560" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20">9</text>
+          <text x="326" y="560" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="19">100</text>
+          <text x="506" y="560" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="20">1101</text>
+          <text x="640" y="560" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19">1/16</text>
+
+          <line x1="84" y1="578" x2="718" y2="578" stroke="rgba(242,237,228,0.08)"/>
+          <text x="108" y="616" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">f</text>
+          <text x="200" y="616" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20">5</text>
+          <text x="326" y="616" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="19">101</text>
+          <text x="506" y="616" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="20">1100</text>
+          <text x="640" y="616" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19">1/16</text>
+          <line x1="84" y1="636" x2="718" y2="636" stroke="rgba(242,237,228,0.22)" stroke-width="1.5"/>
+
+          <text x="96" y="676" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="20" font-weight="700">Fixed Total: 300 bits</text>
+          <text x="410" y="676" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">Huffman: 224 bits (-25.3%)</text>
+
+          <!-- Kraft-McMillan Unit Interval Bar -->
+          <text x="84" y="730" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700">KRAFT–MCMILLAN BUDGET: Σ 2⁻ˡ = 1/2 + 3(1/8) + 2(1/16) = 1.00</text>
+          <rect x="84" y="746" width="316" height="30" fill="rgba(95,211,167,0.28)" stroke="#5fd3a7" stroke-width="1.6"/>
+          <text x="242" y="766" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="15" font-weight="700">a: 1/2</text>
+          <rect x="400" y="746" width="79" height="30" fill="rgba(110,181,255,0.22)" stroke="#6eb5ff" stroke-width="1.4"/>
+          <text x="439" y="766" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="14">c</text>
+          <rect x="479" y="746" width="79" height="30" fill="rgba(110,181,255,0.22)" stroke="#6eb5ff" stroke-width="1.4"/>
+          <text x="518" y="766" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="14">b</text>
+          <rect x="558" y="746" width="79" height="30" fill="rgba(110,181,255,0.22)" stroke="#6eb5ff" stroke-width="1.4"/>
+          <text x="597" y="766" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="14">d</text>
+          <rect x="637" y="746" width="40" height="30" fill="rgba(228,179,99,0.28)" stroke="#e4b363" stroke-width="1.4"/>
+          <text x="657" y="766" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="13">f</text>
+          <rect x="677" y="746" width="40" height="30" fill="rgba(228,179,99,0.28)" stroke="#e4b363" stroke-width="1.4"/>
+          <text x="697" y="766" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="13">e</text>
+
+          <line x1="766" y1="210" x2="766" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <!-- Right: Optimal Prefix-Free Tree Drawing -->
+          <text x="820" y="228" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">II. PREFIX-FREE TREE (SYMBOLS ONLY AT LEAVES)</text>
+          <text x="820" y="258" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="20">No codeword is a prefix of another → instant, zero-separator decoding!</text>
+
+          <!-- Tree Edges -->
+          <line x1="1120" y1="322" x2="930" y2="426" stroke="#6eb5ff" stroke-width="2.6"/>
+          <line x1="1120" y1="322" x2="1280" y2="426" stroke="#5fd3a7" stroke-width="2.6"/>
+          <text x="1008" y="366" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="18" font-weight="700">0</text>
+          <text x="1214" y="366" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">1</text>
+
+          <line x1="1280" y1="426" x2="1130" y2="530" stroke="#6eb5ff" stroke-width="2.4"/>
+          <line x1="1280" y1="426" x2="1390" y2="530" stroke="#5fd3a7" stroke-width="2.4"/>
+          <text x="1192" y="472" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="17" font-weight="700">0</text>
+          <text x="1348" y="472" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">1</text>
+
+          <line x1="1130" y1="530" x2="1055" y2="634" stroke="#6eb5ff" stroke-width="2.2"/>
+          <line x1="1130" y1="530" x2="1195" y2="634" stroke="#5fd3a7" stroke-width="2.2"/>
+          <line x1="1390" y1="530" x2="1320" y2="634" stroke="#6eb5ff" stroke-width="2.2"/>
+          <line x1="1390" y1="530" x2="1465" y2="634" stroke="#5fd3a7" stroke-width="2.2"/>
+
+          <line x1="1320" y1="634" x2="1265" y2="736" stroke="#6eb5ff" stroke-width="2.2"/>
+          <line x1="1320" y1="634" x2="1375" y2="736" stroke="#5fd3a7" stroke-width="2.2"/>
+
+          <!-- Internal Nodes -->
+          <circle cx="1120" cy="322" r="28" fill="#231d12" stroke="#e4b363" stroke-width="3"/>
+          <text x="1120" y="329" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19" font-weight="700">100</text>
+          <circle cx="1280" cy="426" r="24" fill="#151d2e" stroke="#5fd3a7" stroke-width="2.2"/>
+          <text x="1280" y="433" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">55</text>
+          <circle cx="1130" cy="530" r="22" fill="#151d2e" stroke="#5fd3a7" stroke-width="2"/>
+          <text x="1130" y="537" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="17">25</text>
+          <circle cx="1390" cy="530" r="22" fill="#151d2e" stroke="#5fd3a7" stroke-width="2"/>
+          <text x="1390" y="537" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="17">30</text>
+          <circle cx="1320" cy="634" r="22" fill="#151d2e" stroke="#e4b363" stroke-width="2.2"/>
+          <text x="1320" y="641" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17">14</text>
+
+          <!-- Leaves -->
+          <rect x="884" y="404" width="92" height="44" rx="8" fill="#142925" stroke="#5fd3a7" stroke-width="2.6"/>
+          <text x="930" y="433" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">a : 45</text>
+          <rect x="1012" y="614" width="84" height="40" rx="7" fill="#151d2e" stroke="#6eb5ff" stroke-width="2"/>
+          <text x="1054" y="640" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">c:12</text>
+          <rect x="1153" y="614" width="84" height="40" rx="7" fill="#151d2e" stroke="#6eb5ff" stroke-width="2"/>
+          <text x="1195" y="640" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">b:13</text>
+          <rect x="1423" y="614" width="84" height="40" rx="7" fill="#151d2e" stroke="#6eb5ff" stroke-width="2"/>
+          <text x="1465" y="640" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">d:16</text>
+          <rect x="1225" y="716" width="80" height="40" rx="7" fill="#231d12" stroke="#e4b363" stroke-width="2.4"/>
+          <text x="1265" y="742" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18" font-weight="700">f:5</text>
+          <rect x="1335" y="716" width="80" height="40" rx="7" fill="#231d12" stroke="#e4b363" stroke-width="2.4"/>
+          <text x="1375" y="742" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18" font-weight="700">e:9</text>
+          <text x="1320" y="786" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700">Deepest siblings = 2 rarest symbols!</text>
+
+          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: CLRS 4e §15.3 · Kleinberg &amp; Tardos §4.8 · DPV §5.2 · David Huffman (1952)</text>
+        </svg>
+
+    - id: s2-substructure-entropy
+      contentType: html
+      name: "Optimal Substructure (CLRS Lemma 15.3) & Shannon Entropy Lower Bound"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg14b" cx="76%" cy="16%" r="85%">
+              <stop offset="0%" stop-color="#192136"/>
+              <stop offset="65%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid14b" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg14b)"/>
+          <rect width="1600" height="900" fill="url(#grid14b)"/>
+
+          <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">OPTIMAL SUBSTRUCTURE &amp; SHANNON'S FUNDAMENTAL LIMIT</text>
+          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">CLRS Lemma 15.3 &amp; Shannon Entropy H(X) = −Σ pᵢ log₂ pᵢ</text>
+          <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
+
+          <!-- Left: Optimal Substructure Tree Collapse -->
+          <text x="84" y="232" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">I. CLRS LEMMA 15.3 · META-SYMBOL CONTRACTION</text>
+          <text x="84" y="266" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="20">Merge deepest siblings (x, y) into a single leaf z with freq f_z = f_x + f_y:</text>
+
+          <!-- Tree T vs T' -->
+          <polygon points="220,310 120,455 320,455" fill="rgba(110,181,255,0.08)" stroke="#6eb5ff" stroke-width="1.8"/>
+          <circle cx="265" cy="455" r="18" fill="#231d12" stroke="#e4b363" stroke-width="2.4"/>
+          <text x="265" y="461" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="15">z</text>
+          <line x1="265" y1="473" x2="225" y2="530" stroke="#e4b363" stroke-width="2.2"/>
+          <line x1="265" y1="473" x2="305" y2="530" stroke="#e4b363" stroke-width="2.2"/>
+          <rect x="200" y="530" width="48" height="32" rx="6" fill="#151d2e" stroke="#5fd3a7" stroke-width="2"/>
+          <text x="224" y="552" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17">x</text>
+          <rect x="282" y="530" width="48" height="32" rx="6" fill="#151d2e" stroke="#5fd3a7" stroke-width="2"/>
+          <text x="306" y="552" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17">y</text>
+          <text x="220" y="596" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="17">Tree T (n symbols)</text>
+
+          <text x="394" y="455" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="28" font-weight="700">⇔</text>
+
+          <polygon points="560,310 460,455 660,455" fill="rgba(95,211,167,0.08)" stroke="#5fd3a7" stroke-width="1.8"/>
+          <rect x="572" y="440" width="66" height="34" rx="6" fill="#231d12" stroke="#e4b363" stroke-width="2.4"/>
+          <text x="605" y="463" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700">z</text>
+          <text x="560" y="596" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="17">Tree T' (n − 1 symbols)</text>
+
+          <line x1="84" y1="636" x2="718" y2="636" stroke="rgba(242,237,228,0.14)"/>
+          <text x="84" y="680" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="21">B(T) − B(T') = f_x(d_z+1) + f_y(d_z+1) − (f_x+f_y)d_z</text>
+          <text x="84" y="724" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="23" font-weight="700">⇒  B(T) = B(T') + f_x + f_y   (exact induction!)</text>
+          <text x="84" y="766" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="19">Min-Heap extracts 2 minimums n−1 times ⇒ Total runtime O(n log n)!</text>
+
+          <line x1="766" y1="210" x2="766" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <!-- Right: Shannon Entropy Curve & Bound -->
+          <text x="820" y="232" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">II. SHANNON ENTROPY H(X) · INFORMATION LIMIT (1948)</text>
+          <text x="820" y="266" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="20">Surprise of an event of probability p is log₂(1/p) = −log₂(p) bits:</text>
+
+          <!-- Binary Entropy Arch Plot -->
+          <line x1="880" y1="530" x2="1460" y2="530" stroke="rgba(242,237,228,0.3)" stroke-width="1.8"/>
+          <line x1="880" y1="312" x2="880" y2="530" stroke="rgba(242,237,228,0.3)" stroke-width="1.8"/>
+          <path d="M 880 530 C 940 360, 1080 330, 1170 330 C 1260 330, 1400 360, 1460 530" fill="rgba(184,156,247,0.14)" stroke="#b89cf7" stroke-width="3.2"/>
+          <line x1="1170" y1="330" x2="1170" y2="530" stroke="#e4b363" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <circle cx="1170" cy="330" r="6.5" fill="#e4b363"/>
+          <text x="1170" y="314" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700">Peak H = 1.0 bit at p = 0.5 (max uncertainty)</text>
+          <text x="880" y="558" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">p = 0</text>
+          <text x="1170" y="558" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="15">p = 0.5</text>
+          <text x="1460" y="558" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">p = 1</text>
+
+          <line x1="820" y1="598" x2="1500" y2="598" stroke="rgba(242,237,228,0.14)"/>
+          <text x="820" y="644" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="22" font-weight="700">Shannon's Theorem:  H(X) ≤ L_avg &lt; H(X) + 1</text>
+          <text x="820" y="692" fill="#f6f1e7" font-family="system-ui,sans-serif" font-size="20">• No lossless prefix-free code can ever beat H(X)!</text>
+          <text x="820" y="732" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="20">• On CLRS's 6 symbols: H = 2.220 bits/sym vs Huffman = 2.240 bits/sym!</text>
+          <text x="820" y="772" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="19">• Huffman is exact whenever every pᵢ is a power of 1/2.</text>
+
+          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: CLRS 4e §15.3 (Lemma 15.3) · DPV §5.2 (Entropy) · Claude Shannon (1948)</text>
+        </svg>
+
+    - id: s3-compression-engineering
+      contentType: html
+      name: "Senior Compression Engineering — Canonical Huffman, gzip/PNG & rANS"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg14c" cx="50%" cy="12%" r="88%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="65%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid14c" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg14c)"/>
+          <rect width="1600" height="900" fill="url(#grid14c)"/>
+
+          <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">SENIOR ENGINEERING · REAL-WORLD COMPRESSION CODECS</text>
+          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">From Canonical Huffman (gzip / PNG / JPEG) to zstd rANS</text>
+          <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
+
+          <text x="84" y="232" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">01 · CANONICAL HUFFMAN (RFC 1951)</text>
+          <text x="84" y="274" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Never serialize pointer trees into headers!</text>
+          <text x="84" y="314" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Transmit ONLY the bit-length per symbol:</text>
+          <text x="104" y="354" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18">[a:1, b:3, c:3, d:3, e:4, f:4]</text>
+          <text x="84" y="402" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Decoder reconstructs identical prefix codes</text>
+          <text x="104" y="436" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">deterministically by sorting (len, symbol).</text>
+          <text x="84" y="484" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="19">• Powers gzip, zlib, PNG, ZIP, HTTP/2 HPACK,</text>
+          <text x="104" y="518" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="19">JPEG &amp; MP3 bitstreams worldwide!</text>
+
+          <line x1="542" y1="210" x2="542" y2="750" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <text x="582" y="232" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="19" font-weight="700">02 · THE 1-BIT INTEGER BARRIER</text>
+          <text x="582" y="274" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Suppose p(A) = 0.99 and p(B) = 0.01.</text>
+          <text x="582" y="314" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="18">Shannon H = 0.081 bits / symbol!</text>
+          <text x="582" y="356" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="18">Huffman   = 1.000 bit  / symbol!</text>
+          <text x="582" y="406" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Huffman assigns integer bits per symbol,</text>
+          <text x="602" y="440" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">wasting up to 12× on skewed streams!</text>
+          <text x="582" y="488" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Also assumes i.i.d. symbol frequencies —</text>
+          <text x="602" y="522" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">LZ77 dictionary matching runs FIRST in gzip!</text>
+
+          <line x1="1044" y1="210" x2="1044" y2="750" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <text x="1084" y="232" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">03 · ARITHMETIC &amp; rANS CODING</text>
+          <text x="1084" y="274" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Encode the ENTIRE message as a single</text>
+          <text x="1104" y="308" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">sub-interval inside [0, 1) → fractional bits!</text>
+          <text x="1084" y="356" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Jarek Duda's Asymmetric Numeral Systems</text>
+          <text x="1104" y="390" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">(ANS / FSE) matches Arithmetic compression</text>
+          <text x="1104" y="424" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">at Huffman decoding speeds!</text>
+          <text x="1084" y="476" fill="#6eb5ff" font-family="system-ui,sans-serif" font-size="19">• Modern stack: Meta Zstandard (zstd),</text>
+          <text x="1104" y="510" fill="#6eb5ff" font-family="system-ui,sans-serif" font-size="19">Apple LZFSE, AV1 &amp; JPEG XL.</text>
+
+          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: CLRS 4e §15.3 · Kleinberg &amp; Tardos §4.8 · RFC 1951 (DEFLATE) · Duda (2014) ANS</text>
+        </svg>
+
+    - id: s4-recap
+      contentType: html
+      name: "Lesson 14 Recap & Canonical Book References"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg14d" cx="20%" cy="20%" r="80%">
+              <stop offset="0%" stop-color="#172033"/>
+              <stop offset="100%" stop-color="#0b0f17"/>
+            </radialGradient>
+            <pattern id="grid14d" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <style>
+            .title{font:700 42px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .h2{font:700 24px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f2ede4}
+            .body{font:500 19.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#c6cedb}
+            .tag{font:700 17px ui-monospace,monospace;letter-spacing:2px;fill:#5fd3a7}
+            .cite{font:600 16px ui-monospace,monospace;fill:#8c96a8}
+          </style>
+          <rect width="1600" height="900" fill="url(#bg14d)"/>
+          <rect width="1600" height="900" fill="url(#grid14d)"/>
+
+          <text x="90" y="76" class="tag">LESSON 14 RECAP · HUFFMAN CODING &amp; ENTROPY</text>
+          <text x="90" y="136" class="title">Huffman Coding အနှစ်ချုပ် ၄ ချက်</text>
+          <line x1="90" y1="162" x2="1510" y2="162" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <text x="90" y="232" class="h2" fill="#6eb5ff">၁။ Prefix-Free Binary Tree &amp; Kraft Budget</text>
+          <text x="90" y="270" class="body">Symbol တွေကို Leaf မှာသာ ထားလို့ Separator မလိုဘဲ decode လုပ်နိုင် (Σ 2⁻ˡ ≤ 1)</text>
+          <line x1="90" y1="302" x2="770" y2="302" stroke="rgba(242,237,228,0.1)"/>
+
+          <text x="90" y="358" class="h2" fill="#e4b363">၂။ CLRS Lemma 15.2 Exchange Proof</text>
+          <text x="90" y="396" class="body">အနည်းဆုံး freq (x, y) ကို အနက်ဆုံး leaf နှင့် လဲလျှင် ΔB = (fₐ−fₓ)(dₐ−dₓ) ≥ 0</text>
+          <line x1="90" y1="428" x2="770" y2="428" stroke="rgba(242,237,228,0.1)"/>
+
+          <text x="90" y="484" class="h2" fill="#5fd3a7">၃။ Optimal Substructure &amp; Shannon H(X)</text>
+          <text x="90" y="522" class="body">Min-Heap O(n log n) ဖြင့် 300 → 224 bits (Shannon limit 222.0 bits အနီးဆုံး!)</text>
+          <line x1="90" y1="554" x2="770" y2="554" stroke="rgba(242,237,228,0.1)"/>
+
+          <text x="90" y="610" class="h2" fill="#b89cf7">၄။ Canonical Huffman vs Arithmetic / rANS</text>
+          <text x="90" y="648" class="body">gzip/PNG/JPEG မှာ Canonical Huffman သုံးပြီး Skewed stream မှာ zstd rANS သုံး</text>
+
+          <line x1="825" y1="196" x2="825" y2="755" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <text x="870" y="232" class="tag" fill="#e4b363">CANONICAL BOOK REFERENCES</text>
+          <text x="870" y="294" class="h2">• CLRS (4th ed.) — Ch. 15.3</text>
+          <text x="894" y="328" class="body">Huffman Codes (Lemmas 15.2–15.3, Thm 15.4)</text>
+          <text x="870" y="394" class="h2">• Kleinberg &amp; Tardos — Ch. 4.8</text>
+          <text x="894" y="428" class="body">Huffman Codes &amp; Data Compression</text>
+          <text x="870" y="494" class="h2">• DPV — Ch. 5.2 · Shannon (1948)</text>
+          <text x="894" y="528" class="body">Huffman Encoding &amp; Information Entropy</text>
+          <line x1="870" y1="588" x2="1485" y2="588" stroke="rgba(242,237,228,0.14)"/>
+          <text x="870" y="650" class="h2" fill="#5fd3a7">Next Lesson 15 → Belady Caching &amp; Matroid Theory</text>
+
+          <line x1="90" y1="802" x2="1510" y2="802" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
+          <text x="90" y="842" class="cite">Algorithm Analysis &amp; Design (Burmese) · Lesson 14 Complete — Edit CLRS_SYMBOLS in algorithm.js to test skewed probabilities!</text>
+        </svg>
+
+  whiteboardAssets:
+    # CLRS Lemma 15.2 Greedy-Choice Exchange Proof (strictly inside 250..1100, 150..650)
+    - {
+        id: hf-title,
+        kind: text,
+        x: 265,
+        y: 162,
+        width: 820,
+        height: 46,
+        text: "CLRS Lemma 15.2: Huffman Exchange Proof",
+        fontSize: 36,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: hf-setup,
+        kind: text,
+        x: 265,
+        y: 222,
+        width: 820,
+        height: 38,
+        text: "x, y = 2 rarest; a, b = deepest siblings in OPT T",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: hf-b1,
+        kind: rectangle,
+        x: 265,
+        y: 278,
+        width: 390,
+        height: 112,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: hf-b1t,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 294,
+        width: 390,
+        height: 36,
+        text: "Frequency Order",
+        fontSize: 28,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: hf-b1f,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 338,
+        width: 390,
+        height: 36,
+        text: "f_a - f_x >= 0",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: hf-times,
+        kind: text,
+        align: center,
+        x: 660,
+        y: 316,
+        width: 42,
+        height: 40,
+        text: "*",
+        fontSize: 34,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: hf-b2,
+        kind: rectangle,
+        x: 708,
+        y: 278,
+        width: 380,
+        height: 112,
+        rounded: true,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: hf-b2t,
+        kind: text,
+        align: center,
+        x: 708,
+        y: 294,
+        width: 380,
+        height: 36,
+        text: "Depth Order",
+        fontSize: 28,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: hf-b2f,
+        kind: text,
+        align: center,
+        x: 708,
+        y: 338,
+        width: 380,
+        height: 36,
+        text: "d_a - d_x >= 0",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: hf-bot,
+        kind: rectangle,
+        x: 265,
+        y: 424,
+        width: 823,
+        height: 156,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: hf-bot1,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 446,
+        width: 823,
+        height: 38,
+        text: "Swap x <-> a: B(T)-B(T') = (f_a-f_x)(d_a-d_x) >= 0",
+        fontSize: 28,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: hf-bot2,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 504,
+        width: 823,
+        height: 38,
+        text: "Swap y <-> b too => x, y are deepest siblings! QED",
+        fontSize: 28,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: hf-chk,
+        kind: freedraw,
+        stroke: check,
+        x: 1034,
+        y: 444,
+        width: 42,
+        height: 42,
+        strokeColor: "#2f9e44",
+      }
+
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 9614
+
+runtime:
+  kind: webcontainer
+  adapterVersion: 1
+  defaultMode: live
+  initCommand: pnpm install
+  runCommand: pnpm dev
+  expectedPort: 5173
+  environment: {}
+
+scenes:
+  - id: prefix-free-and-kraft
+    chapter: "Prefix-Free Binary Trees နဲ့ Kraft-McMillan Bit Budget"
+    narration: >-
+      [[mark:s1-start]] မင်္ဂလာပါ ခင်ဗျာ။ Algorithm Analysis and Design Module 4 ရဲ့
+      သင်ခန်းစာ ၁၄ — Huffman Coding နဲ့ Shannon Entropy ကနေ ကြိုဆိုပါတယ်။
+      [[mark:s1-books]] ဒီသင်ခန်းစာကို CLRS စတုတ္ထအကြိမ်ထုတ် အခန်း ၁၅ ဒသမ ၃၊ Kleinberg နဲ့ Tardos
+      အခန်း ၄ ဒသမ ၈၊ DPV အခန်း ၅ ဒသမ ၂ နဲ့ ၁၉၄၈ Claude Shannon၊ ၁၉၅၂ David Huffman တို့ရဲ့
+      မူရင်းသုတေသနတွေအပေါ် အခြေခံပြီး သင်ကြားသွားမှာ ဖြစ်ပါတယ်။
+      [[mark:s1-table]] ဘယ်ဘက်က CLRS ရဲ့ ကျော်ကြားတဲ့ Symbol ၆ လုံး ဇယားကို ကြည့်ပါ။ a က ၄၅ ကြိမ်၊
+      b ၁၃ ကြိမ်၊ c ၁၂ ကြိမ်၊ d ၁၆ ကြိမ်၊ e ၉ ကြိမ်၊ f ၅ ကြိမ် — စုစုပေါင်း အလုံး ၁၀၀ ပါ။
+      ပုံသေ 3-bit code သုံးရင် အားလုံးအတွက် Bit ၃၀၀ ကုန်ပါတယ်။ ဒါပေမဲ့ အဖြစ်အများဆုံး a ကို 0 ဆိုပြီး
+      1 bit တည်း ပေးလိုက်ရင် Bit ၂၂၄ ပဲ ကုန်ပြီး ၂၅ ဒသမ ၃ ရာခိုင်နှုန်း ချုံ့နိုင်ပါတယ်။
+      [[mark:s1-tree]] ညာဘက်က Prefix-Free Binary Tree ကို ကြည့်ပါ။ Bit တွေ ဆက်တိုက် ပို့တဲ့အခါ
+      code တစ်ခုက တခြား code ရဲ့ ရှေ့ဆက် မဖြစ်ဖို့ Symbol အားလုံးကို Leaf မှာပဲ ထားရပါတယ်။
+      အောက်က Kraft-McMillan ဘားမှာ 1 over 2 အပေါင်း 1 over 8 သုံးခု အပေါင်း 1 over 16 နှစ်ခု
+      ပေါင်းလဒ်ဟာ တစ် အတိအကျ ပြည့်နေတာ တွေ့ရပါမယ်။ ဘယ်အပင်က အတိုဆုံး ဖြစ်မလဲ — Lesson 13 က
+      Exchange Argument နဲ့ အခုပဲ သက်သေပြကြည့်ကြမယ်။
+    sources:
+      - {
+          title: "CLRS 4th ed. — §15.3 (Huffman Codes & Prefix-Free Trees)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+      - {
+          title: "Kleinberg & Tardos — Algorithm Design, §4.8 (Huffman Codes & Data Compression)",
+          url: "https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259",
+        }
+    actions:
+      - {
+          id: show-s1,
+          type: slide.show,
+          at: { mark: s1-start, offsetMs: -400 },
+          slideId: s1-prefix-codes,
+        }
+      - id: start-runtime
+        type: runtime.start
+        at: { mark: s1-books }
+        timeoutMs: 45000
+        retry: { maxAttempts: 2, delayMs: 500 }
+      - { id: pt-s1-tab, type: slide.point, at: { mark: s1-table }, target: { x: 0.25, y: 0.48 } }
+      - { id: pt-s1-tr, type: slide.point, at: { mark: s1-tree }, target: { x: 0.74, y: 0.56 } }
+
+  - id: exchange-proof-and-entropy
+    chapter: "Math from Scratch: CLRS Lemma 15.2 Exchange Proof၊ Lemma 15.3 နဲ့ Shannon Entropy"
+    narration: >-
+      [[mark:wb-open]] CLRS Lemma 15.2 ကို Whiteboard ပေါ်မှာ Exchange Argument နဲ့ သက်သေပြကြမယ်။
+      Frequency အနည်းဆုံး Symbol နှစ်ခုကို x နဲ့ y လို့ ထားပြီး၊ မည်သည့် Optimal Tree T ထဲကမဆို
+      အနက်ဆုံး ညီအစ်ကို Leaf နှစ်ခုကို a နဲ့ b လို့ ခေါ်ပါမယ်။
+      [[mark:wb-freq]] x ဟာ အနည်းဆုံး frequency ဖြစ်လို့ f sub a အနှုတ် f sub x ဟာ သုညထက် အမြဲ ကြီးပါတယ်။
+      [[mark:wb-depth]] a ဟာ အနက်ဆုံး depth မှာ ရှိလို့ d sub a အနှုတ် d sub x ဟာလည်း သုညထက် အမြဲ ကြီးပါတယ်။
+      [[mark:wb-bot]] အခု x နဲ့ a ကို နေရာချင်း လဲလှယ်ပြီး Tree T prime ဆောက်လိုက်တဲ့အခါ ကုန်ကျမှုကွာခြားချက်
+      B of T minus B of T prime ဟာ f sub a minus f sub x အမြှောက် d sub a minus d sub x ဖြစ်ပါတယ်။
+      အပေါင်းဂဏန်းနှစ်ခု မြှောက်လဒ်ဟာ သုညထက် အမြဲ ကြီးတာမို့ T prime ဟာ Optimal အဖြစ် ကျန်နေပါပြီ။
+      y နဲ့ b ကိုလည်း အလားတူ လဲလိုက်ရင် x နဲ့ y ဟာ အနက်ဆုံး ညီအစ်ကို ဖြစ်နေတဲ့ Optimal Tree အမြဲ ရှိကြောင်း
+      Q.E.D. သက်သေပြပြီး ဖြစ်သွားပါပြီ။
+      [[mark:s2-open]] အခု CLRS Lemma 15.3 Optimal Substructure နဲ့ Claude Shannon ရဲ့ Information
+      Entropy ကို Slide မှာ ဆက်ကြည့်ကြမယ်။
+      [[mark:s2-sub]] ဘယ်ဘက်ပုံမှာ အနက်ဆုံး ညီအစ်ကို x နဲ့ y ကို frequency ပေါင်းလဒ် f sub x plus f sub y
+      ရှိတဲ့ Meta-symbol z တစ်ခုတည်းအဖြစ် ချုံ့လိုက်ရင် B of T ဟာ B of T prime အပေါင်း f sub x plus f sub y
+      နဲ့ အတိအကျ ညီပါတယ်။ ဒါကြောင့် Min-Heap နဲ့ အငယ်ဆုံးနှစ်ခုကို n minus 1 ကြိမ် ဆက်တိုက် ပေါင်းသွားတာဟာ
+      O of n log n နဲ့ Globally Optimal ဖြစ်ပါတယ်။
+      [[mark:s2-ent]] ညာဘက်မှာတော့ ၁၉၄၈ ခုနှစ် Claude Shannon ရဲ့ Entropy ဖော်မြူလာကို ကြည့်ပါ။
+      ဖြစ်နိုင်ခြေ p ရှိတဲ့ အဖြစ်အပျက်ရဲ့ သတင်းအချက်အလက် ပမာဏဟာ minus log base 2 of p ဖြစ်ပြီး၊
+      ပျမ်းမျှ Entropy H of X ဟာ minus sum of p sub i log base 2 of p sub i ဖြစ်ပါတယ်။ ဘယ် lossless
+      compression မှ H of X အောက် ဘယ်တော့မှ မလျှော့နိုင်ဘဲ Huffman ကတော့ H နဲ့ H plus 1 ကြားမှာ
+      အမြဲ ရှိနေပါတယ်။
+      [[mark:open-lab]] ကဲ၊ ညာဘက် Live Interactive Lab ကို ဖွင့်ပြီး CLRS ရဲ့ Symbol ၆ လုံးကို
+      Min-Heap အဆင့် ၅ ဆင့်လုံး ကိုယ်တိုင် ပေါင်းကြည့်ကာ algorithm.js ထဲမှာ Huffman encoder ကို
+      တိုက်ရိုက် ရေးပြီး ၃၀၀ bits ကနေ ၂၂၄ bits ကျဆင်းသွားပုံကို စမ်းကြည့်ကြရအောင်ပါ။
+    sources:
+      - {
+          title: "CLRS 4th ed. — §15.3 (Lemma 15.2 Greedy-Choice & Lemma 15.3 Optimal Substructure)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+      - {
+          title: "Dasgupta, Papadimitriou & Vazirani (DPV) — §5.2 (Huffman Encoding & Shannon Entropy)",
+          url: "https://people.eecs.berkeley.edu/~vazirani/algorithms.html",
+        }
+    actions:
+      - { id: close-s1, type: slide.close, at: { mark: wb-open } }
+      - {
+          id: wb-open,
+          type: whiteboard.apply,
+          at: { mark: wb-open },
+          open: true,
+          upsertIds: [hf-title, hf-setup],
+          drawMs: 900,
+        }
+      - {
+          id: wb-freq,
+          type: whiteboard.apply,
+          at: { mark: wb-freq },
+          upsertIds: [hf-b1, hf-b1t, hf-b1f],
+          drawMs: 1100,
+        }
+      - {
+          id: wb-depth,
+          type: whiteboard.apply,
+          at: { mark: wb-depth },
+          upsertIds: [hf-times, hf-b2, hf-b2t, hf-b2f],
+          drawMs: 1300,
+        }
+      - {
+          id: wb-bot,
+          type: whiteboard.apply,
+          at: { mark: wb-bot },
+          upsertIds: [hf-bot, hf-bot1, hf-bot2, hf-chk],
+          drawMs: 1300,
+        }
+      - { id: wb-close, type: whiteboard.apply, at: { mark: s2-open }, open: false }
+      - { id: show-s2, type: slide.show, at: { mark: s2-open }, slideId: s2-substructure-entropy }
+      - { id: pt-s2-sub, type: slide.point, at: { mark: s2-sub }, target: { x: 0.25, y: 0.50 } }
+      - { id: pt-s2-ent, type: slide.point, at: { mark: s2-ent }, target: { x: 0.74, y: 0.46 } }
+      - { id: close-s2, type: slide.close, at: { mark: open-lab } }
+      - id: wait-ready
+        type: runtime.waitForReady
+        at: { mark: open-lab }
+        timeoutMs: 30000
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: open-preview
+        type: preview.open
+        at: { afterAction: wait-ready }
+        timeoutMs: 10000
+        mode: docked
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: expect-lab-title
+        type: expect.preview
+        at: { afterAction: open-preview }
+        timeoutMs: 5000
+        target: { by: testId, value: lab-title }
+        textContains: "Huffman Tree Builder"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: collapse-dock
+        type: runtime.collapseDock
+        at: { afterAction: expect-lab-title }
+
+  - id: live-huffman-merge-and-code
+    chapter: "လက်တွေ့ Lab — Huffman Tree တည်ဆောက်ခြင်းနဲ့ 300 → 224 Bits ကုဒ်"
+    narration: >-
+      [[mark:l1-open]] ညာဘက် Live Lab အပေါ်ပိုင်း Forest မှာ CLRS ရဲ့ Symbol ၆ လုံး — f ၅၊ e ၉၊
+      c ၁၂၊ b ၁၃၊ d ၁၆ နဲ့ a ၄၅ ကို အစဉ်လိုက် တွေ့ရပါမယ်။
+      [[mark:l1-m1]] Step Merge ပထမတစ်ချက် နှိပ်လိုက်မယ် — အငယ်ဆုံး f ၅ နဲ့ e ၉ ပေါင်းပြီး
+      Internal node ၁၄ ဖြစ်သွားပါပြီ။
+      [[mark:l1-m2]] ဒုတိယတစ်ချက် နှိပ်လိုက်မယ် — c ၁၂ နဲ့ b ၁၃ ပေါင်းပြီး ၂၅ ဖြစ်သွားပါပြီ။
+      [[mark:l1-m3]] တတိယတစ်ချက် နှိပ်လိုက်မယ် — ၁၄ နဲ့ d ၁၆ ပေါင်းပြီး ၃၀ ဖြစ်သွားပါပြီ။
+      [[mark:l1-m4]] စတုတ္ထတစ်ချက်မှာ ၂၅ နဲ့ ၃၀ ပေါင်းပြီး ၅၅ ဖြစ်သွားပါပြီ။
+      [[mark:l1-m5]] နောက်ဆုံး ပဉ္စမတစ်ချက် နှိပ်လိုက်တဲ့အခါ a ၄၅ နဲ့ ၅၅ ပေါင်းပြီး Root ၁၀၀
+      ရှိတဲ့ CLRS Optimal Huffman Tree အပြည့်အစုံ ပေါ်လာပါပြီ။
+      [[mark:l1-sel]] အခု အောက်က Compression Meter မှာ Huffman ဟာ ၃၀၀ bits ပဲ ပြနေသေးပါတယ်။
+      ဘယ်ဘက် algorithm.js ထဲက buildHuffmanTotalBits ဖန်ရှင်ကို ကြည့်ပါ။
+      [[mark:l1-type]] Min-Heap loop ထဲမှာ အငယ်ဆုံးနှစ်ခု ပေါင်းတိုင်း သူတို့ပေါင်းလဒ်ကို စုပေါင်းသွားတဲ့
+      CLRS Lemma 15.3 ဖော်မြူလာ — B of T equals sum of internal node frequencies ကို အခုပဲ ရေးထည့်လိုက်မယ်။
+      [[mark:l1-enc]] ကဲ၊ Encode 100 Syms နှိပ်ကြည့်မယ်။ [[mark:l1-res]] ကြည့်လိုက်ပါ။
+      Fixed 3-bit ၃၀၀ bits ကနေ Huffman ၂၂၄ bits — ၂၅ ဒသမ ၃ ရာခိုင်နှုန်း လျော့သွားပြီး
+      Shannon Entropy ကန့်သတ်ချက် ၂၂၂ ဒသမ ၀ bits ရဲ့ ၀ ဒသမ ၉ ရာခိုင်နှုန်းအတွင်း အတိအကျ
+      ကပ်သွားကြောင်း မျက်မြင် အတည်ပြုလိုက်ပါပြီ။
+    sources:
+      - {
+          title: "CLRS 4th ed. — §15.3 (HUFFMAN Algorithm & Lemma 15.3)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: open-algo, type: workspace.openFile, at: { mark: l1-open }, path: algorithm.js }
+      - {
+          id: pt-tree,
+          type: preview.point,
+          at: { mark: l1-open },
+          target: { by: testId, value: tree-panel },
+        }
+      - id: click-m1
+        type: preview.click
+        at: { mark: l1-m1 }
+        timeoutMs: 5000
+        target: { by: testId, value: merge-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-m1
+        type: expect.preview
+        at: { afterAction: click-m1 }
+        timeoutMs: 5000
+        target: { by: testId, value: tree-meta }
+        textContains: "STEP 1 / 5"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-m2
+        type: preview.click
+        at: { mark: l1-m2 }
+        timeoutMs: 5000
+        target: { by: testId, value: merge-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-m2
+        type: expect.preview
+        at: { afterAction: click-m2 }
+        timeoutMs: 5000
+        target: { by: testId, value: tree-meta }
+        textContains: "STEP 2 / 5"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-m3
+        type: preview.click
+        at: { mark: l1-m3 }
+        timeoutMs: 5000
+        target: { by: testId, value: merge-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-m3
+        type: expect.preview
+        at: { afterAction: click-m3 }
+        timeoutMs: 5000
+        target: { by: testId, value: tree-meta }
+        textContains: "STEP 3 / 5"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-m4
+        type: preview.click
+        at: { mark: l1-m4 }
+        timeoutMs: 5000
+        target: { by: testId, value: merge-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-m4
+        type: expect.preview
+        at: { afterAction: click-m4 }
+        timeoutMs: 5000
+        target: { by: testId, value: tree-meta }
+        textContains: "STEP 4 / 5"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-m5
+        type: preview.click
+        at: { mark: l1-m5 }
+        timeoutMs: 5000
+        target: { by: testId, value: merge-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-m5
+        type: expect.preview
+        at: { afterAction: click-m5 }
+        timeoutMs: 5000
+        target: { by: testId, value: tree-meta }
+        textContains: "STEP 5 / 5"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: sel-huff
+        type: editor.select
+        at: { mark: l1-sel }
+        target:
+          file: algorithm.js
+          text: "export function buildHuffmanTotalBits(symbols = CLRS_SYMBOLS) {"
+          occurrence: 1
+      - id: type-huff
+        type: editor.type
+        at: { mark: l1-type }
+        cadence: block
+        target:
+          file: algorithm.js
+          after: "export function buildHuffmanTotalBits(symbols = CLRS_SYMBOLS) {\n"
+          occurrence: 1
+        text: |
+          const pq = symbols.map((s) => s.freq);
+          let totalBits = 0;
+          while (pq.length > 1) {
+            pq.sort((a, b) => a - b);
+            const sum = pq.shift() + pq.shift();
+            totalBits += sum;
+            pq.push(sum);
+          }
+          return totalBits;
+      - id: expect-reload
+        type: expect.preview
+        at: { afterAction: type-huff }
+        timeoutMs: 8000
+        target: { by: testId, value: lab-title }
+        textContains: "Huffman Tree Builder"
+        retry: { maxAttempts: 3, delayMs: 500 }
+      - id: click-enc
+        type: preview.click
+        at: { mark: l1-enc }
+        timeoutMs: 5000
+        target: { by: testId, value: run-huff-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-224
+        type: expect.preview
+        at: { afterAction: click-enc }
+        timeoutMs: 5000
+        target: { by: testId, value: bits-huff }
+        textContains: "224b"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - {
+          id: pt-meter,
+          type: preview.point,
+          at: { mark: l1-res },
+          target: { by: testId, value: meter-panel },
+        }
+
+  - id: compression-engineering
+    chapter: "Senior Engineer အမြင် — Canonical Huffman (gzip/PNG) နဲ့ zstd rANS"
+    narration: >-
+      [[mark:s3-open]] Real-world compression codec တွေမှာ Senior Engineer တွေ Huffman ကို
+      ဘယ်လို အသုံးချပြီး ဘယ်အချိန်မှာ ကျော်တက်သွားသလဲ ကြည့်ကြမယ်။
+      [[mark:s3-canon]] ပထမ — gzip၊ PNG၊ JPEG နဲ့ HTTP/2 HPACK တွေမှာ Huffman tree ကြီးတစ်ခုလုံးကို
+      header ထဲ မထည့်ပါဘူး။ Symbol တစ်ခုချင်းစီရဲ့ bit အရှည်စာရင်းလေးပဲ ပို့ပြီး Decoder က
+      Canonical Huffman စည်းမျဉ်းနဲ့ တူညီတဲ့ prefix table ကို ချက်ချင်း ပြန်ဆောက်ယူပါတယ်။
+      [[mark:s3-bar]] ဒုတိယ — 1-bit integer barrier ပါ။ Symbol A က ၉၉ ရာခိုင်နှုန်း ဖြစ်နေရင်
+      Shannon Entropy ဟာ ၀ ဒသမ ၀၈၁ bits ပဲ ရှိပေမဲ့ Huffman က အနည်းဆုံး 1 bit ပေးရလို့
+      ၁၂ ဆလောက် ဖြုန်းတီးမိပါတယ်။
+      [[mark:s3-ans]] တတိယ — အဲဒီ 1-bit အတားအဆီးကို ကျော်ဖို့ Arithmetic Coding နဲ့ Jarek Duda ရဲ့
+      Asymmetric Numeral Systems — rANS ကို တီထွင်ခဲ့ကြပြီး ဒီနေ့ခေတ် Meta ရဲ့ Zstandard၊ AV1 နဲ့
+      JPEG XL တွေမှာ fractional bits အထိ ချုံ့နေကြတာ ဖြစ်ပါတယ်။
+    sources:
+      - {
+          title: "RFC 1951 (DEFLATE Canonical Huffman) & Jarek Duda (2014) Asymmetric Numeral Systems",
+          url: "https://datatracker.ietf.org/doc/html/rfc1951",
+        }
+    actions:
+      - {
+          id: show-s3,
+          type: slide.show,
+          at: { mark: s3-open },
+          slideId: s3-compression-engineering,
+        }
+      - { id: pt-s3-c, type: slide.point, at: { mark: s3-canon }, target: { x: 0.19, y: 0.44 } }
+      - { id: pt-s3-b, type: slide.point, at: { mark: s3-bar }, target: { x: 0.50, y: 0.44 } }
+      - { id: pt-s3-a, type: slide.point, at: { mark: s3-ans }, target: { x: 0.81, y: 0.44 } }
+
+  - id: recap-and-handover
+    chapter: "အနှစ်ချုပ်နဲ့ ကိုယ်တိုင် စမ်းသပ်ရမယ့် လေ့ကျင့်ခန်း"
+    narration: >-
+      [[mark:s4-open]] သင်ခန်းစာ ၁၄ ရဲ့ အနှစ်ချုပ် ၄ ချက်ကို ပြန်စုစည်းကြည့်မယ်။
+      [[mark:s4-12]] ပထမ — Prefix-Free code တွေမှာ Symbol အားလုံး Leaf မှာပဲ ရှိလို့ Separator မလိုဘဲ
+      decode လုပ်နိုင်ပြီး Kraft-McMillan ဘတ်ဂျက် ၁ အတွင်း ရှိပါတယ်။ ဒုတိယ — CLRS Lemma 15.2 ကို
+      Exchange Argument နဲ့ သက်သေပြခဲ့ပါတယ်။
+      [[mark:s4-34]] တတိယ — Lemma 15.3 Optimal Substructure ကြောင့် Min-Heap O of n log n နဲ့
+      Bit ၃၀၀ မှ ၂၂၄ အထိ လျှော့နိုင်ပြီး Shannon Entropy ၂၂၂ အနီးဆုံး ရောက်ပါတယ်။ စတုတ္ထ —
+      Production မှာ Canonical Huffman နဲ့ Skewed stream တွေမှာ rANS ကို သုံးကြပါတယ်။
+      [[mark:s4-try]] အခု Pause လုပ်ပြီး algorithm.js ထဲက CLRS_SYMBOLS မှာ a ရဲ့ frequency ကို ၉၀
+      ပြောင်းကာ Encode နှိပ်ပြီး Huffman 1-bit barrier နဲ့ Shannon H ဘယ်လောက် ကွာသွားမလဲ စမ်းကြည့်ပါ။
+      [[mark:s4-next]] နောက်သင်ခန်းစာ ၁၅ — Module 4 ရဲ့ နောက်ဆုံးသင်ခန်းစာမှာ Belady ရဲ့ Optimal
+      Caching နဲ့ Greedy အားလုံးကို တစ်စုတည်း ပေါင်းစည်းပေးတဲ့ Matroid Theory ကို လေ့လာကြမယ် ခင်ဗျာ။
+    sources:
+      - {
+          title: "CLRS 4e §15.3 · Kleinberg & Tardos §4.8 · DPV §5.2 · Shannon (1948)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: show-s4, type: slide.show, at: { mark: s4-open }, slideId: s4-recap }
+      - { id: pt-s4-12, type: slide.point, at: { mark: s4-12 }, target: { x: 0.27, y: 0.40 } }
+      - { id: pt-s4-34, type: slide.point, at: { mark: s4-34 }, target: { x: 0.27, y: 0.68 } }
+      - { id: close-s4, type: slide.close, at: { mark: s4-try } }
+      - id: sel-try
+        type: editor.select
+        at: { mark: s4-try }
+        target:
+          file: algorithm.js
+          text: "export const CLRS_SYMBOLS = ["
+          occurrence: 1
+      - id: expect-file-hf
+        type: expect.file
+        at: { afterAction: sel-try }
+        path: algorithm.js
+        contains: "totalBits += sum;"
+
+checks:
+  - { type: timing.p95Ms, max: 300 }

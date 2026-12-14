@@ -1,0 +1,1223 @@
+# Algorithm Analysis & Design (Burmese) — Lesson 15:
+# Optimal Caching (Belady's Farthest-in-Future) & Matroid Theory — Why Greedy Works (Rado–Edmonds Theorem)
+#
+# Primary Book Sources:
+#   - Jon Kleinberg & Éva Tardos, Algorithm Design (2005), Ch. 4.3 (Optimal Caching: A More Complex Exchange Argument — Theorem 4.10)
+#   - Cormen, Leiserson, Rivest & Stein (CLRS 3e Ch. 16.4 / 4e Online Matroids Chapter — Rado–Edmonds Theorem)
+#   - Jeff Erickson, Algorithms (2019), Ch. 4 (Greedy Algorithms & Matroids)
+#   - Laszlo A. Belady (1966), IBM Systems Journal 5(2) & Belady–Nelson–Shedler (1969) CACM (Belady's Anomaly)
+#   - Daniel D. Sleator & Robert E. Tarjan (1985), CACM 28(2) (Amortized Efficiency of List Update & Paging — k-Competitive LRU)
+#
+# Validate with:
+#   bun scripts/studio-director.ts src/studio/scripts/algo-15-matroids-caching-belady.yaml
+#   bun scripts/studio-compile-check.ts src/studio/scripts/algo-15-matroids-caching-belady.yaml
+#   bun scripts/studio-verify-lesson.ts src/studio/scripts/algo-15-matroids-caching-belady.yaml
+schemaVersion: 1
+
+lesson:
+  slug: algo-15-matroids-caching-belady
+  title: "Algorithm Design 15: Optimal Caching (Belady) & Matroid Theory — Greedy ဘာလို့ အောင်မြင်လဲ"
+  locale: my-MM
+  workspace:
+    lessonType: javascript
+    name: Algorithm Design 15 — Belady Caching & Matroids
+    entryFilePath: algorithm.js
+    files:
+      package.json: |
+        {
+          "name": "algo-15-matroids-caching-belady",
+          "private": true,
+          "version": "1.0.0",
+          "type": "module",
+          "scripts": {
+            "dev": "vite --host 0.0.0.0 --port 5173 --strictPort"
+          },
+          "devDependencies": {
+            "vite": "5.4.21"
+          }
+        }
+      index.html: |
+        <!doctype html>
+        <html lang="my">
+          <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>Lesson 15: Belady Optimal Caching & Policy Duel Lab</title>
+            <link rel="stylesheet" href="/style.css" />
+          </head>
+          <body>
+            <main class="canvas-shell">
+              <header class="masthead">
+                <span class="kicker">Kleinberg &amp; Tardos §4.3 · Belady (1966) · Sleator–Tarjan (1985) · CLRS Matroids</span>
+                <h1 data-testid="lab-title">Belady Caching &amp; Lookahead Eviction Lab</h1>
+              </header>
+
+              <section class="plate" data-testid="cache-panel">
+                <div class="plate-bar">
+                  <span class="plate-title">1. 3-Slot Cache — Farthest-in-Future Lookahead</span>
+                  <span class="pill-tag" data-testid="cache-meta">t=3 · 3 MISSES</span>
+                </div>
+                <svg class="cache-svg" viewBox="0 0 380 185" data-testid="cache-svg"></svg>
+                <div class="toolbar">
+                  <span class="readout" data-testid="cache-status">Next req D: C is farthest (t=9) → evict C</span>
+                  <div class="actions">
+                    <button type="button" class="act primary" data-testid="step-btn">Step Request</button>
+                    <button type="button" class="act quiet" data-testid="reset-btn">Reset</button>
+                  </div>
+                </div>
+              </section>
+
+              <section class="plate" data-testid="duel-panel">
+                <div class="plate-bar">
+                  <span class="plate-title">2. 15-Request Trace (k = 3): LRU vs FIFO vs Belady</span>
+                  <button type="button" class="act primary" data-testid="run-duel-btn">Run Policies</button>
+                </div>
+                <svg class="duel-svg" viewBox="0 0 380 104" data-testid="duel-svg"></svg>
+                <div class="duel-stats">
+                  <span>LRU: <strong class="coral" data-testid="miss-lru">—</strong></span>
+                  <span>FIFO: <strong class="gold" data-testid="miss-fifo">—</strong></span>
+                  <span>Belady: <strong class="sage" data-testid="miss-opt">—</strong></span>
+                </div>
+                <p class="caption" data-testid="duel-note">Implement selectFarthestVictim() in algorithm.js to beat LRU &amp; FIFO.</p>
+              </section>
+            </main>
+            <script type="module" src="/main.js"></script>
+          </body>
+        </html>
+      style.css: |
+        * { box-sizing: border-box; }
+        body {
+          margin: 0;
+          background: radial-gradient(circle at 18% 0%, #172033 0%, #0b0f17 68%);
+          color: #f2ede4;
+          font-family: "Noto Sans Myanmar", system-ui, -apple-system, sans-serif;
+          line-height: 1.4;
+        }
+        .canvas-shell {
+          max-width: 500px;
+          margin: 0 auto;
+          padding: 12px 14px 16px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+        .kicker {
+          display: block;
+          font-size: 10px;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          color: #e4b363;
+          font-weight: 700;
+        }
+        h1 { margin: 2px 0 0; font-size: 16.5px; color: #f6f1e7; }
+        .plate {
+          background: rgba(18, 24, 37, 0.88);
+          border: 1px solid rgba(242, 237, 228, 0.11);
+          border-radius: 14px;
+          padding: 10px 12px;
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+        }
+        .plate-bar {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 8px;
+        }
+        .plate-title {
+          font-size: 11.5px;
+          font-weight: 700;
+          color: #cbd5e1;
+          letter-spacing: 0.02em;
+        }
+        .pill-tag {
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 10px;
+          font-weight: 700;
+          color: #e4b363;
+          background: rgba(228, 179, 99, 0.12);
+          border: 1px solid rgba(228, 179, 99, 0.32);
+          padding: 2px 8px;
+          border-radius: 999px;
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+        .cache-svg, .duel-svg {
+          width: 100%;
+          display: block;
+          background: #0d1320;
+          border: 1px solid rgba(242, 237, 228, 0.08);
+          border-radius: 10px;
+        }
+        .toolbar {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 6px;
+        }
+        .readout {
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 10px;
+          color: #94a3b8;
+        }
+        .actions { display: flex; gap: 6px; flex-shrink: 0; }
+        .act {
+          border-radius: 8px;
+          font-size: 10.5px;
+          font-weight: 700;
+          padding: 5px 9px;
+          cursor: pointer;
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+        .act.primary {
+          background: #e4b363;
+          color: #0b0f17;
+          border: 1px solid #f0c980;
+        }
+        .act.quiet {
+          background: transparent;
+          color: #cbd5e1;
+          border: 1px solid rgba(242, 237, 228, 0.22);
+        }
+        .duel-stats {
+          display: flex;
+          justify-content: space-between;
+          gap: 6px;
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 10px;
+          color: #94a3b8;
+          white-space: nowrap;
+        }
+        .coral { color: #e87a6a; }
+        .gold { color: #e4b363; }
+        .sage { color: #5fd3a7; }
+        .caption { margin: 0; font-size: 11px; color: #94a3b8; }
+      algorithm.js: |
+        // Lesson 15: Belady Optimal Caching (KT §4.3 · Belady 1966) & Matroid Theory
+        export const CACHE_SLOTS = 3;
+        export const PAGE_TRACE = [
+          "A", "B", "C", "D", "A", "B", "E", "A", "B", "C", "D", "E", "A", "B", "C",
+        ];
+
+        // Exact Farthest-in-Future helper used by Panel 1 lookahead visualizer
+        export function findFarthestSlot(cache, trace, fromIdx) {
+          let victimSlot = 0;
+          let farthestPos = -1;
+          for (let s = 0; s < cache.length; s += 1) {
+            const nextUse = trace.indexOf(cache[s], fromIdx);
+            const dist = nextUse === -1 ? Infinity : nextUse;
+            if (dist > farthestPos) {
+              farthestPos = dist;
+              victimSlot = s;
+            }
+          }
+          return { victimSlot, farthestPos };
+        }
+
+        export function simulateFIFO(trace = PAGE_TRACE, k = CACHE_SLOTS) {
+          const cache = [];
+          let misses = 0;
+          for (const page of trace) {
+            if (cache.includes(page)) continue;
+            misses += 1;
+            if (cache.length < k) cache.push(page);
+            else {
+              cache.shift();
+              cache.push(page);
+            }
+          }
+          return misses;
+        }
+
+        export function simulateLRU(trace = PAGE_TRACE, k = CACHE_SLOTS) {
+          const cache = [];
+          let misses = 0;
+          for (const page of trace) {
+            const idx = cache.indexOf(page);
+            if (idx !== -1) {
+              cache.splice(idx, 1);
+              cache.push(page);
+              continue;
+            }
+            misses += 1;
+            if (cache.length < k) cache.push(page);
+            else {
+              cache.shift();
+              cache.push(page);
+            }
+          }
+          return misses;
+        }
+
+        // Upgrade live: return cache slot index of page needed Farthest-in-Future!
+        export function selectFarthestVictim(cache, trace, nextIdx) {
+          return 0;
+        }
+
+        export function simulateBelady(trace = PAGE_TRACE, k = CACHE_SLOTS) {
+          const cache = [];
+          let misses = 0;
+          for (let i = 0; i < trace.length; i += 1) {
+            const page = trace[i];
+            if (cache.includes(page)) continue;
+            misses += 1;
+            if (cache.length < k) {
+              cache.push(page);
+            } else {
+              const victimIdx = selectFarthestVictim(cache, trace, i + 1);
+              cache[victimIdx] = page;
+            }
+          }
+          return misses;
+        }
+      main.js: |
+        import {
+          CACHE_SLOTS,
+          PAGE_TRACE,
+          findFarthestSlot,
+          simulateFIFO,
+          simulateLRU,
+          simulateBelady,
+        } from "./algorithm.js";
+
+        const cacheSvg = document.querySelector('[data-testid="cache-svg"]');
+        const cacheMeta = document.querySelector('[data-testid="cache-meta"]');
+        const cacheStatus = document.querySelector('[data-testid="cache-status"]');
+        const stepBtn = document.querySelector('[data-testid="step-btn"]');
+        const resetBtn = document.querySelector('[data-testid="reset-btn"]');
+
+        const duelSvg = document.querySelector('[data-testid="duel-svg"]');
+        const missLru = document.querySelector('[data-testid="miss-lru"]');
+        const missFifo = document.querySelector('[data-testid="miss-fifo"]');
+        const missOpt = document.querySelector('[data-testid="miss-opt"]');
+        const duelNote = document.querySelector('[data-testid="duel-note"]');
+        const runDuelBtn = document.querySelector('[data-testid="run-duel-btn"]');
+
+        // Start pre-warmed at t = 3 (cache [A, B, C] full, ready for first eviction on D!)
+        let curT = 3;
+        let cache = ["A", "B", "C"];
+        let misses = 3;
+        let lastEvent = "READY";
+
+        function renderCache() {
+          const done = curT >= PAGE_TRACE.length;
+          const incoming = done ? null : PAGE_TRACE[curT];
+          const isHit = incoming !== null && cache.includes(incoming);
+          const look = !done && !isHit ? findFarthestSlot(cache, PAGE_TRACE, curT + 1) : null;
+
+          let svg = '<defs><pattern id="cg" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(242,237,228,0.04)" stroke-width="0.7"/></pattern></defs>';
+          svg += '<rect width="380" height="185" fill="url(#cg)"/>';
+
+          const bannerColor = done ? "#5fd3a7" : isHit ? "#5fd3a7" : "#e4b363";
+          const bannerText = done
+            ? "TRACE COMPLETE · BELADY OPTIMAL EVICTIONS FINISHED"
+            : isHit
+              ? `INCOMING '${incoming}' AT t=${curT} · CACHE HIT (0 EVICTIONS)`
+              : `INCOMING '${incoming}' AT t=${curT} · EVICT FARTHEST-IN-FUTURE`;
+          svg += `<text x="14" y="16" fill="${bannerColor}" font-family="ui-monospace,monospace" font-size="9" font-weight="700">${bannerText}</text>`;
+
+          // 3 Cache Slots across top (y = 32..80)
+          const slotXs = [62, 162, 262];
+          cache.forEach((pg, s) => {
+            const x = slotXs[s];
+            const isVictim = look && look.victimSlot === s;
+            const isMatch = incoming === pg;
+            const stroke = isMatch ? "#5fd3a7" : isVictim ? "#e87a6a" : "#6eb5ff";
+            const fill = isMatch ? "rgba(95,211,167,0.18)" : isVictim ? "rgba(232,122,106,0.2)" : "#151d2e";
+            const nextUse = done ? -1 : PAGE_TRACE.indexOf(pg, curT + 1);
+            const nextLbl = nextUse === -1 ? "NEVER" : `t=${nextUse}`;
+            svg += `<rect x="${x}" y="30" width="68" height="44" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="${isVictim || isMatch ? 2.2 : 1.4}"/>`;
+            svg += `<text x="${x + 34}" y="53" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">${pg}</text>`;
+            svg += `<text x="${x + 34}" y="68" text-anchor="middle" fill="${isVictim ? "#e87a6a" : "#94a3b8"}" font-family="ui-monospace,monospace" font-size="8.5" font-weight="700">next ${nextLbl}</text>`;
+            if (isVictim) {
+              svg += `<text x="${x + 34}" y="87" text-anchor="middle" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="8.5" font-weight="700">VICTIM!</text>`;
+            }
+          });
+
+          // Request Tape (15 cells across bottom y = 132..162)
+          const cellW = 22.5;
+          const tapeX0 = 21;
+          svg += '<text x="21" y="122" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="8.5" font-weight="700">REQUEST TAPE (t = 0 .. 14):</text>';
+          PAGE_TRACE.forEach((pg, idx) => {
+            const cx = tapeX0 + idx * cellW;
+            const isCur = idx === curT;
+            const isPast = idx < curT;
+            const isNextVictimUse = look && look.farthestPos === idx;
+            const fill = isCur ? "#e4b363" : isNextVictimUse ? "rgba(232,122,106,0.28)" : isPast ? "rgba(148,163,184,0.08)" : "#151d2e";
+            const stroke = isCur ? "#f6d898" : isNextVictimUse ? "#e87a6a" : "rgba(242,237,228,0.16)";
+            const textCol = isCur ? "#0b0f17" : isPast ? "#64748b" : "#f6f1e7";
+            svg += `<rect x="${cx.toFixed(1)}" y="130" width="20" height="24" rx="4" fill="${fill}" stroke="${stroke}" stroke-width="${isCur || isNextVictimUse ? 1.8 : 1}"/>`;
+            svg += `<text x="${(cx + 10).toFixed(1)}" y="146" text-anchor="middle" fill="${textCol}" font-family="ui-monospace,monospace" font-size="10" font-weight="700">${pg}</text>`;
+            if (idx % 2 === 0 || isCur || isNextVictimUse) {
+              svg += `<text x="${(cx + 10).toFixed(1)}" y="167" text-anchor="middle" fill="${isCur ? "#e4b363" : isNextVictimUse ? "#e87a6a" : "#64748b"}" font-family="ui-monospace,monospace" font-size="8">${idx}</text>`;
+            }
+          });
+
+          // Lookahead arc from victim slot to its farthest next use
+          if (look && look.farthestPos < PAGE_TRACE.length) {
+            const sx = slotXs[look.victimSlot] + 34;
+            const tx = tapeX0 + look.farthestPos * cellW + 10;
+            const midY = 108;
+            svg += `<path d="M ${sx} 92 Q ${(sx + tx) / 2} ${midY} ${tx.toFixed(1)} 128" fill="none" stroke="#e87a6a" stroke-width="1.8" stroke-dasharray="4 3"/>`;
+          }
+
+          cacheSvg.innerHTML = svg;
+          cacheMeta.textContent = `t=${curT} · ${misses} MISSES${lastEvent !== "READY" ? ` · ${lastEvent}` : ""}`;
+          if (done) {
+            cacheStatus.textContent = `Done! Total Belady misses = ${misses}`;
+          } else if (isHit) {
+            cacheStatus.textContent = `Next req ${incoming}: already in cache (HIT!)`;
+          } else {
+            const vic = cache[look.victimSlot];
+            const dst = look.farthestPos === Infinity ? "never" : `t=${look.farthestPos}`;
+            cacheStatus.textContent = `Next req ${incoming}: ${vic} farthest (${dst}) → evict ${vic}`;
+          }
+        }
+
+        function renderDuel() {
+          const lru = simulateLRU(PAGE_TRACE, CACHE_SLOTS);
+          const fifo = simulateFIFO(PAGE_TRACE, CACHE_SLOTS);
+          const opt = simulateBelady(PAGE_TRACE, CACHE_SLOTS);
+          const maxM = Math.max(lru, fifo, opt, 1);
+          const trackW = 246;
+          const wLru = (lru / maxM) * trackW;
+          const wFifo = (fifo / maxM) * trackW;
+          const wOpt = (opt / maxM) * trackW;
+          const improved = opt < fifo;
+
+          let svg = '<defs><pattern id="dg" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(242,237,228,0.04)" stroke-width="0.7"/></pattern></defs>';
+          svg += '<rect width="380" height="104" fill="url(#dg)"/>';
+          svg += '<line x1="94" y1="10" x2="94" y2="94" stroke="rgba(242,237,228,0.22)" stroke-width="1"/>';
+
+          svg += '<text x="86" y="28" text-anchor="end" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">LRU Online</text>';
+          svg += `<rect x="96" y="17" width="${wLru.toFixed(1)}" height="15" rx="4" fill="#e87a6a" fill-opacity="0.88"/>`;
+          svg += `<text x="104" y="28" fill="#0b0f17" font-family="ui-monospace,monospace" font-size="9" font-weight="700">${lru} misses</text>`;
+
+          svg += '<text x="86" y="56" text-anchor="end" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">FIFO Online</text>';
+          svg += `<rect x="96" y="45" width="${wFifo.toFixed(1)}" height="15" rx="4" fill="#e4b363" fill-opacity="0.88"/>`;
+          svg += `<text x="104" y="56" fill="#0b0f17" font-family="ui-monospace,monospace" font-size="9" font-weight="700">${fifo} misses</text>`;
+
+          svg += '<text x="86" y="84" text-anchor="end" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">Belady OPT</text>';
+          svg += `<rect x="96" y="73" width="${wOpt.toFixed(1)}" height="15" rx="4" fill="${improved ? "#5fd3a7" : "#6eb5ff"}" fill-opacity="0.9"/>`;
+          svg += `<text x="104" y="84" fill="#0b0f17" font-family="ui-monospace,monospace" font-size="9" font-weight="700">${opt} misses${improved ? " (OPT!)" : " (slot-0 stub)"}</text>`;
+
+          duelSvg.innerHTML = svg;
+          missLru.textContent = `${lru} misses`;
+          missFifo.textContent = `${fifo} misses`;
+          missOpt.textContent = `${opt} misses`;
+          duelNote.textContent = improved
+            ? `Belady Farthest-in-Future cuts misses to ${opt} (beating FIFO ${fifo} and LRU ${lru})!`
+            : `Currently ${opt} misses (stubbed). Implement Farthest-in-Future in algorithm.js!`;
+        }
+
+        stepBtn.addEventListener("click", () => {
+          if (curT >= PAGE_TRACE.length) return;
+          const req = PAGE_TRACE[curT];
+          if (cache.includes(req)) {
+            lastEvent = `HIT ${req}`;
+          } else {
+            misses += 1;
+            const { victimSlot } = findFarthestSlot(cache, PAGE_TRACE, curT + 1);
+            const evicted = cache[victimSlot];
+            cache[victimSlot] = req;
+            lastEvent = `EVICT ${evicted}`;
+          }
+          curT += 1;
+          renderCache();
+        });
+
+        resetBtn.addEventListener("click", () => {
+          curT = 3;
+          cache = ["A", "B", "C"];
+          misses = 3;
+          lastEvent = "READY";
+          renderCache();
+        });
+
+        runDuelBtn.addEventListener("click", () => {
+          renderDuel();
+        });
+
+        renderCache();
+        renderDuel();
+      study-notes.md: |
+        # Lesson 15 · Optimal Caching (Belady) & Matroid Theory — Why Greedy Works
+
+        ## ကိုးကားစာအုပ်များ (Canonical Books)
+        1. **Jon Kleinberg & Éva Tardos**, *Algorithm Design* (2005), Ch. 4.3 (*Optimal Caching: A More Complex Exchange Argument* — Theorem 4.10)
+        2. **CLRS** (3e Ch. 16.4 / 4e Online *Matroids and Greedy Methods* — Rado–Edmonds Theorem)
+        3. **Jeff Erickson**, *Algorithms* (2019), Ch. 4 (*Greedy Algorithms & Matroids*)
+        4. **Laszlo A. Belady** (1966), *IBM Systems Journal* 5(2) & **Belady–Nelson–Shedler** (1969) (*Belady's Anomaly*)
+        5. **Daniel Sleator & Robert Tarjan** (1985), *CACM* 28(2) ($k$-Competitive Online LRU)
+
+        ## ၁။ Belady's Farthest-in-Future (KT Theorem 4.10)
+        - Offline caching တွင် အနာဂတ် request sequence $d_1, \dots, d_m$ ကို ကြိုသိထားလျှင် cache ပြည့်ချိန်၌ **အဝေးဆုံးမှာမှ ပြန်သုံးမည့် (သို့) လုံးဝ မသုံးတော့မည့် page** ကို ထုတ်ပစ်ခြင်းသည် အနည်းဆုံး cache miss ကို ပေးသည်။
+        - **Reduced-Schedule Exchange Proof:** မည်သည့် optimal schedule $S^*$ ကိုမဆို အဆင့် $j$ တိုင်း FF နှင့် တူညီအောင် အစားထိုးနိုင်ပြီး miss အရေအတွက် မတိုးစေပါ။
+        - **Belady's Anomaly (1969):** Sequence `[1,2,3,4,1,2,5,1,2,3,4,5]` တွင် FIFO သည် cache 3 slots ၌ `9` misses ဖြစ်ပြီး 4 slots တိုးလိုက်မှ **`10` misses** ပိုဆိုးသွားသည်! LRU နှင့် Belady OPT သည် Stack Inclusion Property ရှိ၍ ဘယ်တော့မှ Anomaly မဖြစ်ပါ။
+
+        ## ၂။ Matroid Theory & Rado–Edmonds Grand Unification
+        - Independence system $M = (S, \mathcal{I})$ သည် အောက်ပါ Axiom ၂ ခု ပြည့်စုံလျှင် **Matroid** ဖြစ်သည်:
+          1. **Hereditary:** $B \in \mathcal{I},\; A \subseteq B \implies A \in \mathcal{I}$.
+          2. **Exchange:** $A, B \in \mathcal{I},\; |A| < |B| \implies \exists x \in B \setminus A$ such that $A \cup \{x\} \in \mathcal{I}$.
+        - **Rado–Edmonds Theorem:** Positive weight function အားလုံးအတွက် Greedy Algorithm သည် Optimal ဖြစ်ခြင်း **if and only if** $(S, \mathcal{I})$ သည် Matroid ဖြစ်သည်။
+        - **Examples:** Graphic Matroid (Kruskal's MST), Linear Independence Matroid (Vector Bases), Unit-Time Job Scheduling Matroid.
+        - **Non-Matroids (Where Greedy Fails):** 0/1 Knapsack, Weighted Interval Scheduling $\implies$ **Module 5 Dynamic Programming!**
+
+  slides:
+    - id: s1-caching-belady
+      contentType: html
+      name: "Belady's Farthest-in-Future Exchange Proof & Belady's Anomaly"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg15a" cx="22%" cy="14%" r="85%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="62%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid15a" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg15a)"/>
+          <rect width="1600" height="900" fill="url(#grid15a)"/>
+
+          <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">MODULE 4 · LESSON 15 · OPTIMAL CACHING &amp; MATROID THEORY</text>
+          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">Belady's Farthest-in-Future &amp; Reduced-Schedule Exchange</text>
+          <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
+
+          <!-- Left Column: Lookahead Visual & KT Theorem 4.10 -->
+          <text x="84" y="232" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">I. CLAIRVOYANT EVICTION (BELADY 1966 · KT §4.3)</text>
+          <text x="84" y="266" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="20">Cache full [A, B, C] when page D arrives — look into the future tape:</text>
+
+          <!-- Slots -->
+          <rect x="118" y="302" width="110" height="66" rx="8" fill="#151d2e" stroke="#6eb5ff" stroke-width="2"/>
+          <text x="173" y="336" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="24" font-weight="700">A</text>
+          <text x="173" y="358" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="14">next t=4</text>
+
+          <rect x="292" y="302" width="110" height="66" rx="8" fill="#151d2e" stroke="#5fd3a7" stroke-width="2"/>
+          <text x="347" y="336" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="24" font-weight="700">B</text>
+          <text x="347" y="358" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="14">next t=5</text>
+
+          <rect x="466" y="302" width="110" height="66" rx="8" fill="rgba(232,122,106,0.2)" stroke="#e87a6a" stroke-width="2.6"/>
+          <text x="521" y="336" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="24" font-weight="700">C</text>
+          <text x="521" y="358" text-anchor="middle" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="14" font-weight="700">next t=9!</text>
+
+          <!-- Lookahead arcs down to future tape -->
+          <path d="M 173 368 Q 173 418 228 450" fill="none" stroke="#6eb5ff" stroke-width="2.2"/>
+          <path d="M 347 368 Q 332 418 308 450" fill="none" stroke="#5fd3a7" stroke-width="2.2"/>
+          <path d="M 521 368 Q 590 408 628 450" fill="none" stroke="#e87a6a" stroke-width="2.6" stroke-dasharray="6 4"/>
+
+          <!-- Tape strip -->
+          <rect x="108" y="454" width="68" height="44" rx="6" fill="#e4b363"/>
+          <text x="142" y="482" text-anchor="middle" fill="#0b0f17" font-family="ui-monospace,monospace" font-size="18" font-weight="700">D (t=3)</text>
+          <rect x="190" y="454" width="68" height="44" rx="6" fill="#151d2e" stroke="#6eb5ff" stroke-width="2"/>
+          <text x="224" y="482" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="18" font-weight="700">A (4)</text>
+          <rect x="272" y="454" width="68" height="44" rx="6" fill="#151d2e" stroke="#5fd3a7" stroke-width="2"/>
+          <text x="306" y="482" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">B (5)</text>
+          <rect x="354" y="454" width="68" height="44" rx="6" fill="#151d2e" stroke="rgba(242,237,228,0.2)"/>
+          <text x="388" y="482" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="17">E (6)</text>
+          <text x="488" y="482" text-anchor="middle" fill="#64748b" font-family="ui-monospace,monospace" font-size="22">· · ·</text>
+          <rect x="592" y="454" width="76" height="44" rx="6" fill="rgba(232,122,106,0.25)" stroke="#e87a6a" stroke-width="2.4"/>
+          <text x="630" y="482" text-anchor="middle" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="18" font-weight="700">C (9)</text>
+
+          <line x1="84" y1="538" x2="718" y2="538" stroke="rgba(242,237,228,0.14)"/>
+          <text x="84" y="582" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19" font-weight="700">KT THEOREM 4.10 — EXCHANGE PROOF SKETCH:</text>
+          <text x="84" y="622" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19.5">• Suppose OPT S agrees with FF for steps 1..j−1, then on miss dⱼ:</text>
+          <text x="104" y="658" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19.5">FF evicts e (farthest), while S evicts f (needed sooner than e).</text>
+          <text x="84" y="698" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="19.5">• Build S' by evicting e instead, keeping f until S next touches e:</text>
+          <text x="104" y="734" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="19.5">f hits for FREE before e is needed ⇒ misses(S') ≤ misses(S)! Q.E.D.</text>
+
+          <line x1="766" y1="210" x2="766" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <!-- Right Column: Belady's Anomaly & Competitive Online LRU -->
+          <text x="820" y="232" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="19" font-weight="700">II. BELADY'S ANOMALY (1969) — MORE RAM, MORE MISSES!</text>
+          <text x="820" y="268" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="18">Trace: [1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5]</text>
+
+          <line x1="820" y1="306" x2="1500" y2="306" stroke="rgba(242,237,228,0.2)"/>
+          <text x="824" y="340" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16" font-weight="700">POLICY</text>
+          <text x="1060" y="340" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16" font-weight="700">k = 3 SLOTS</text>
+          <text x="1285" y="340" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16" font-weight="700">k = 4 SLOTS</text>
+          <line x1="820" y1="354" x2="1500" y2="354" stroke="rgba(242,237,228,0.12)"/>
+
+          <text x="824" y="402" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="21" font-weight="700">FIFO</text>
+          <text x="1075" y="402" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="21">9 misses</text>
+          <text x="1285" y="402" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="21" font-weight="700">10 misses! ↑ WORSE</text>
+
+          <line x1="820" y1="426" x2="1500" y2="426" stroke="rgba(242,237,228,0.08)"/>
+          <text x="824" y="472" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="21" font-weight="700">Belady OPT</text>
+          <text x="1075" y="472" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="21">7 misses</text>
+          <text x="1285" y="472" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="21" font-weight="700">6 misses ↓ BETTER</text>
+          <line x1="820" y1="498" x2="1500" y2="498" stroke="rgba(242,237,228,0.2)"/>
+
+          <text x="820" y="556" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">III. ONLINE REALITY — SLEATOR &amp; TARJAN (1985)</text>
+          <text x="820" y="598" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">• Real CPUs &amp; OS kernels cannot see the future!</text>
+          <text x="820" y="636" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">• LRU uses the past as a mirror of the future (temporal locality).</text>
+          <text x="820" y="676" fill="#e4b363" font-family="ui-monospace,monospace" font-size="20" font-weight="700">Theorem: LRU ≤ k · OPT(k)  (k-competitive!)</text>
+          <text x="820" y="718" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="20">• LRU satisfies the Stack Inclusion Property → NO Belady Anomaly!</text>
+          <text x="820" y="756" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="19">• With 2× cache size (2k), LRU ≤ 2 · OPT(k) (resource augmentation!).</text>
+
+          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: Kleinberg &amp; Tardos §4.3 (Thm 4.10) · Belady (1966, 1969) · Sleator &amp; Tarjan (1985) CACM</text>
+        </svg>
+
+    - id: s2-matroid-unification
+      contentType: html
+      name: "Matroid Theory & The Rado-Edmonds Grand Unification Theorem"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg15b" cx="50%" cy="14%" r="88%">
+              <stop offset="0%" stop-color="#192136"/>
+              <stop offset="65%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid15b" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg15b)"/>
+          <rect width="1600" height="900" fill="url(#grid15b)"/>
+
+          <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">GRAND UNIFICATION · WHY GREEDY WORKS (CLRS MATROIDS · RADO–EDMONDS)</text>
+          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">Matroid Theory: One Algebraic Structure Behind Greedy Optimality</text>
+          <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
+
+          <!-- Top 3 Matroid Instances -->
+          <text x="84" y="232" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">01 · GRAPHIC MATROID (MST)</text>
+          <text x="84" y="268" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Ground set S = graph edges E</text>
+          <text x="84" y="304" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Independent ℐ = acyclic forests</text>
+          <text x="84" y="340" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="19">• Greedy ⇒ Kruskal's MST (Module 6!)</text>
+
+          <line x1="542" y1="210" x2="542" y2="415" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <text x="584" y="232" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">02 · LINEAR VECTOR MATROID</text>
+          <text x="584" y="268" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Ground set S = matrix columns</text>
+          <text x="584" y="304" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Independent ℐ = linearly independent</text>
+          <text x="584" y="340" fill="#6eb5ff" font-family="system-ui,sans-serif" font-size="19">• Steinitz Exchange = Matroid Axiom!</text>
+
+          <line x1="1044" y1="210" x2="1044" y2="415" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <text x="1086" y="232" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19" font-weight="700">03 · SCHEDULING MATROID</text>
+          <text x="1086" y="268" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Ground set S = unit-time tasks</text>
+          <text x="1086" y="304" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Independent ℐ = feasible w/o late</text>
+          <text x="1086" y="340" fill="#e4b363" font-family="system-ui,sans-serif" font-size="19">• Greedy by penalty ⇒ Min Penalty!</text>
+
+          <!-- Central Rado-Edmonds Theorem Rule -->
+          <line x1="84" y1="444" x2="1516" y2="444" stroke="rgba(228,179,99,0.35)" stroke-width="1.8"/>
+          <text x="800" y="498" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="24" font-weight="700">RADO–EDMONDS THEOREM (1957 / 1971 · CLRS MATROIDS)</text>
+          <text x="800" y="544" text-anchor="middle" fill="#f6f1e7" font-family="Georgia,serif" font-size="28">Sort S by weight w(x) descending &amp; pick x if A ∪ {x} ∈ ℐ is optimal</text>
+          <text x="800" y="586" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="24" font-weight="700">for EVERY positive weight function  ⟺  (S, ℐ) IS A MATROID!</text>
+          <line x1="84" y1="620" x2="1516" y2="620" stroke="rgba(228,179,99,0.35)" stroke-width="1.8"/>
+
+          <!-- Bottom Contrast: Why 0/1 Knapsack FAILS Exchange Axiom -->
+          <text x="84" y="676" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="19" font-weight="700">WHY 0/1 KNAPSACK &amp; WEIGHTED INTERVALS ARE NOT MATROIDS:</text>
+          <text x="84" y="716" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">• Capacity W = 10: A = {item of weight 6} ∈ ℐ, B = {w=5, w=5} ∈ ℐ with |A| = 1 &lt; |B| = 2.</text>
+          <text x="84" y="754" fill="#e87a6a" font-family="system-ui,sans-serif" font-size="20">• Adding ANY item from B to A gives 6 + 5 = 11 &gt; 10 ∉ ℐ ⇒ Exchange Axiom FAILS! (Needs Module 5 DP!)</text>
+
+          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: CLRS Matroids Chapter (Rado–Edmonds Thm) · Hassler Whitney (1935) · Jeff Erickson Ch. 4</text>
+        </svg>
+
+    - id: s3-online-systems
+      contentType: html
+      name: "Senior Systems — Production Caches (MGLRU, ARC, W-TinyLFU) & Greedy-to-DP Checklist"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg15c" cx="50%" cy="12%" r="88%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="65%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid15c" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg15c)"/>
+          <rect width="1600" height="900" fill="url(#grid15c)"/>
+
+          <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">SENIOR SYSTEMS ENGINEERING · PRODUCTION EVICTION &amp; ALGORITHM SELECTION</text>
+          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">How Production Caches Approximate Belady OPT Without a Crystal Ball</text>
+          <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
+
+          <text x="84" y="232" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="19" font-weight="700">01 · WHY PURE LRU FAILS ON SCANS</text>
+          <text x="84" y="274" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• A single sequential table scan (100GB)</text>
+          <text x="102" y="308" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">flushes every hot index page out of LRU!</text>
+          <text x="84" y="354" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Cyclic loop of k + 1 pages causes 100%</text>
+          <text x="102" y="388" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">miss rate in LRU (the exact k-competitive</text>
+          <text x="102" y="422" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">worst case in our Lesson 15 lab!).</text>
+          <text x="84" y="472" fill="#e4b363" font-family="system-ui,sans-serif" font-size="19">• Belady OPT acts as the gold-standard</text>
+          <text x="102" y="506" fill="#e4b363" font-family="system-ui,sans-serif" font-size="19">offline benchmark when tuning caches!</text>
+
+          <line x1="542" y1="210" x2="542" y2="740" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <text x="582" y="232" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">02 · MODERN PRODUCTION CACHES</text>
+          <text x="582" y="274" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Linux 6.1+ MGLRU (Multi-Gen LRU):</text>
+          <text x="600" y="308" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">tracks page age generations at O(1) cost.</text>
+          <text x="582" y="354" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• ZFS ARC &amp; PostgreSQL Clock-Sweep:</text>
+          <text x="600" y="388" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">dynamically balances Recency + Frequency.</text>
+          <text x="582" y="434" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• W-TinyLFU (Java Caffeine / CDN caches):</text>
+          <text x="600" y="468" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">Count-Min Sketch admission filter + SLRU</text>
+          <text x="600" y="502" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="19">gets within ~2% of Belady OPT on web traffic!</text>
+
+          <line x1="1044" y1="210" x2="1044" y2="740" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <text x="1084" y="232" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">03 · GREEDY VS DP CHECKLIST</text>
+          <text x="1084" y="274" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="19">Use GREEDY only when you can prove:</text>
+          <text x="1084" y="314" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">1. Stays-Ahead induction, OR</text>
+          <text x="1084" y="350" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">2. Exchange Argument, OR</text>
+          <text x="1084" y="386" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">3. Matroid Hereditary + Exchange!</text>
+          <line x1="1084" y1="422" x2="1505" y2="422" stroke="rgba(242,237,228,0.12)"/>
+          <text x="1084" y="464" fill="#b89cf7" font-family="system-ui,sans-serif" font-size="19">Otherwise (Knapsack, Edit Distance,</text>
+          <text x="1084" y="498" fill="#b89cf7" font-family="system-ui,sans-serif" font-size="19">Weighted Intervals, TSP):</text>
+          <text x="1084" y="542" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19" font-weight="700">→ MODULE 5: DYNAMIC PROGRAMMING!</text>
+
+          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: Sleator &amp; Tarjan (1985) · Einziger et al. (W-TinyLFU) · Kleinberg &amp; Tardos §4.3</text>
+        </svg>
+
+    - id: s4-recap
+      contentType: html
+      name: "Lesson 15 & Module 4 Capstone Recap — Next: Module 5 Dynamic Programming"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg15d" cx="20%" cy="20%" r="80%">
+              <stop offset="0%" stop-color="#172033"/>
+              <stop offset="100%" stop-color="#0b0f17"/>
+            </radialGradient>
+            <pattern id="grid15d" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <style>
+            .title{font:700 42px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .h2{font:700 24px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f2ede4}
+            .body{font:500 19.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#c6cedb}
+            .tag{font:700 17px ui-monospace,monospace;letter-spacing:2px;fill:#5fd3a7}
+            .cite{font:600 16px ui-monospace,monospace;fill:#8c96a8}
+          </style>
+          <rect width="1600" height="900" fill="url(#bg15d)"/>
+          <rect width="1600" height="900" fill="url(#grid15d)"/>
+
+          <text x="90" y="76" class="tag">LESSON 15 RECAP · MODULE 4 CAPSTONE COMPLETE</text>
+          <text x="90" y="136" class="title">Belady Caching၊ Matroids နဲ့ Module 4 စုစည်းချက်</text>
+          <line x1="90" y1="162" x2="1510" y2="162" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <text x="90" y="232" class="h2" fill="#5fd3a7">၁။ Belady's Farthest-in-Future (KT Thm 4.10)</text>
+          <text x="90" y="270" class="body">အဝေးဆုံးမှ ပြန်သုံးမည့် Page ထုတ်ခြင်းသည် Optimal — 13 (LRU) / 12 (FIFO) မှ 9 misses</text>
+          <line x1="90" y1="302" x2="770" y2="302" stroke="rgba(242,237,228,0.1)"/>
+
+          <text x="90" y="358" class="h2" fill="#e87a6a">၂။ Belady's Anomaly &amp; k-Competitive LRU</text>
+          <text x="90" y="396" class="body">FIFO တွင် Cache ချဲ့မှ miss တိုးနိုင် — LRU သည် Stack Property ရှိ၍ k-competitive</text>
+          <line x1="90" y1="428" x2="770" y2="428" stroke="rgba(242,237,228,0.1)"/>
+
+          <text x="90" y="484" class="h2" fill="#e4b363">၃။ Matroid Axioms &amp; Rado–Edmonds Theorem</text>
+          <text x="90" y="522" class="body">Hereditary + Exchange ပြည့်စုံမှသာ Greedy သည် Weight function တိုင်းအတွက် Optimal</text>
+          <line x1="90" y1="554" x2="770" y2="554" stroke="rgba(242,237,228,0.1)"/>
+
+          <text x="90" y="610" class="h2" fill="#b89cf7">၄။ Non-Matroid Boundary → Dynamic Programming</text>
+          <text x="90" y="648" class="body">0/1 Knapsack နှင့် Weighted Intervals သည် Exchange Axiom ကျိုးပေါက်၍ DP လို</text>
+
+          <line x1="825" y1="196" x2="825" y2="755" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <text x="870" y="232" class="tag" fill="#e4b363">CANONICAL BOOK REFERENCES</text>
+          <text x="870" y="290" class="h2">• Kleinberg &amp; Tardos — §4.3</text>
+          <text x="894" y="324" class="body">Optimal Caching (Theorem 4.10)</text>
+          <text x="870" y="384" class="h2">• CLRS Matroids · Erickson Ch. 4</text>
+          <text x="894" y="418" class="body">Rado–Edmonds Theorem &amp; Matroids</text>
+          <text x="870" y="478" class="h2">• Belady (1966) · Sleator–Tarjan (1985)</text>
+          <text x="894" y="512" class="body">Farthest-in-Future &amp; Online Competitive Ratio</text>
+
+          <line x1="870" y1="558" x2="1485" y2="558" stroke="rgba(228,179,99,0.28)"/>
+          <text x="870" y="606" class="tag" fill="#e4b363">MODULE 4 COMPLETE (L13 → L15)</text>
+          <text x="870" y="642" class="body">Stays-Ahead · Exchange · Huffman · Belady · Matroids</text>
+          <text x="870" y="698" class="h2" fill="#5fd3a7">Next · Module 5 (L16) → Dynamic Programming DAGs</text>
+
+          <line x1="90" y1="802" x2="1510" y2="802" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
+          <text x="90" y="842" class="cite">Algorithm Analysis &amp; Design (Burmese) · Lesson 15 Complete — Try CACHE_SLOTS = 4 with Belady's anomaly trace!</text>
+        </svg>
+
+  whiteboardAssets:
+    # Matroid Axioms & Rado-Edmonds Theorem (strictly inside 250..1100, 150..650)
+    - {
+        id: mt-title,
+        kind: text,
+        x: 265,
+        y: 162,
+        width: 820,
+        height: 46,
+        text: "Matroid M = (S, I): Why Greedy Works",
+        fontSize: 36,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: mt-b1,
+        kind: rectangle,
+        x: 265,
+        y: 232,
+        width: 390,
+        height: 148,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: mt-b1t,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 252,
+        width: 390,
+        height: 36,
+        text: "1. Hereditary Axiom",
+        fontSize: 28,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: mt-b1f,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 306,
+        width: 390,
+        height: 36,
+        text: "B in I, A <= B => A in I",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: mt-plus,
+        kind: text,
+        align: center,
+        x: 660,
+        y: 286,
+        width: 42,
+        height: 40,
+        text: "+",
+        fontSize: 36,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: mt-b2,
+        kind: rectangle,
+        x: 708,
+        y: 232,
+        width: 380,
+        height: 148,
+        rounded: true,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: mt-b2t,
+        kind: text,
+        align: center,
+        x: 708,
+        y: 252,
+        width: 380,
+        height: 36,
+        text: "2. Exchange Axiom",
+        fontSize: 28,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: mt-b2f,
+        kind: text,
+        align: center,
+        x: 708,
+        y: 306,
+        width: 380,
+        height: 36,
+        text: "|A|<|B| => exists x: A+x in I",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: mt-bot,
+        kind: rectangle,
+        x: 265,
+        y: 416,
+        width: 823,
+        height: 164,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: mt-bot1,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 438,
+        width: 823,
+        height: 38,
+        text: "Rado-Edmonds: Greedy optimal for all w > 0 <=> Matroid!",
+        fontSize: 28,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: mt-bot2,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 500,
+        width: 823,
+        height: 38,
+        text: "MST = Matroid (OK) | 0/1 Knapsack != Matroid (Use DP!)",
+        fontSize: 28,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: mt-chk,
+        kind: freedraw,
+        stroke: check,
+        x: 1034,
+        y: 436,
+        width: 42,
+        height: 42,
+        strokeColor: "#2f9e44",
+      }
+
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 9615
+
+runtime:
+  kind: webcontainer
+  adapterVersion: 1
+  defaultMode: live
+  initCommand: pnpm install
+  runCommand: pnpm dev
+  expectedPort: 5173
+  environment: {}
+
+scenes:
+  - id: belady-caching-and-anomaly
+    chapter: "Belady's Farthest-in-Future Exchange Proof နဲ့ Belady's Anomaly"
+    narration: >-
+      [[mark:s1-start]] မင်္ဂလာပါ ခင်ဗျာ။ Algorithm Analysis and Design Module 4 ရဲ့
+      နောက်ဆုံးသင်ခန်းစာ ၁၅ — Belady Optimal Caching နဲ့ Matroid Theory ကနေ ကြိုဆိုပါတယ်။
+      [[mark:s1-books]] ဒီသင်ခန်းစာကို Kleinberg နဲ့ Tardos ရဲ့ Algorithm Design အခန်း ၄ ဒသမ ၃၊
+      CLRS ရဲ့ Matroids အခန်း၊ ၁၉၆၆ Laszlo Belady နဲ့ ၁၉၈၅ Sleator နဲ့ Tarjan တို့ရဲ့
+      မူရင်းသုတေသနတွေအပေါ် အခြေခံပြီး သင်ကြားသွားမှာ ဖြစ်ပါတယ်။
+      [[mark:s1-ff]] ဘယ်ဘက်ပုံကို ကြည့်ပါ။ Cache slot ၃ ခုထဲမှာ A၊ B၊ C ပြည့်နေတုန်း D ဝင်လာတဲ့အခါ
+      အနာဂတ် request tape ကို ကြိုသိထားရင် ဘယ်တစ်ခုကို ထုတ်ပစ်သင့်သလဲ။ A ကို t equals 4၊ B ကို t equals 5
+      မှာ ပြန်သုံးမှာဖြစ်ပြီး C ကိုတော့ t equals 9 အထိ မသုံးသေးတာမို့ အဝေးဆုံးဖြစ်တဲ့ C ကို ထုတ်ပစ်တဲ့
+      Belady Farthest-in-Future နည်းဟာ Optimal ဖြစ်ကြောင်း Kleinberg and Tardos Theorem 4.10 မှာ
+      Reduced-Schedule Exchange Argument နဲ့ သက်သေပြထားပါတယ်။
+      [[mark:s1-anom]] ညာဘက်မှာတော့ ၁၉၆၉ Belady Anomaly ကို ကြည့်ပါ။ FIFO နည်းမှာ Cache slot ၃ ခုကနေ
+      ၄ ခု တိုးပေးလိုက်မှ miss က ၉ ကြိမ်ကနေ ၁၀ ကြိမ် ပိုဆိုးသွားနိုင်ပါတယ်။ ဒါပေမဲ့ Sleator နဲ့
+      Tarjan ရဲ့ ၁၉၈၅ သက်သေအရ Online LRU ကတော့ Stack Inclusion Property ရှိလို့ Anomaly လုံးဝ
+      မဖြစ်ဘဲ k-competitive ဖြစ်ပါတယ်။
+    sources:
+      - {
+          title: "Kleinberg & Tardos — Algorithm Design, §4.3 (Optimal Caching — Theorem 4.10)",
+          url: "https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259",
+        }
+      - {
+          title: "Laszlo A. Belady (1966) IBM Systems Journal & Sleator–Tarjan (1985) CACM",
+          url: "https://dl.acm.org/doi/10.1145/2786.2793",
+        }
+    actions:
+      - {
+          id: show-s1,
+          type: slide.show,
+          at: { mark: s1-start, offsetMs: -400 },
+          slideId: s1-caching-belady,
+        }
+      - id: start-runtime
+        type: runtime.start
+        at: { mark: s1-books }
+        timeoutMs: 45000
+        retry: { maxAttempts: 2, delayMs: 500 }
+      - { id: pt-s1-ff, type: slide.point, at: { mark: s1-ff }, target: { x: 0.25, y: 0.48 } }
+      - { id: pt-s1-an, type: slide.point, at: { mark: s1-anom }, target: { x: 0.74, y: 0.48 } }
+
+  - id: matroid-theory-unification
+    chapter: "Math from Scratch: Matroid Axioms နဲ့ Rado-Edmonds Grand Unification"
+    narration: >-
+      [[mark:wb-open]] အခု Module 4 တစ်ခုလုံးရဲ့ အမြင့်ဆုံး သင်္ချာမေးခွန်းကို ဖြေကြမယ်။
+      Greedy algorithm တွေဟာ ဘာကြောင့် တချို့ပြဿနာမှာ အောင်မြင်ပြီး တချို့ပြဿနာမှာ ကျရှုံးရတာလဲ။
+      ၁၉၃၅ မှာ Hassler Whitney မိတ်ဆက်ပြီး Rado နဲ့ Edmonds တို့ သက်သေပြခဲ့တဲ့ Matroid Theory ကို
+      Whiteboard ပေါ်မှာ အခြေခံကနေ ကြည့်ကြမယ်။
+      [[mark:wb-her]] Independence system M equals S comma I မှာ ပထမ Axiom က Hereditary Property ပါ။
+      အစု B ဟာ valid ဖြစ်ရင် သူ့ရဲ့ ဘယ် subset A မဆိုလည်း valid ဖြစ်နေရပါမယ်။
+      [[mark:wb-ex]] ဒုတိယ Axiom က Exchange Property ပါ။ Valid အစု A က B ထက် အရေအတွက် နည်းနေရင်
+      B ထဲက A မှာ မပါတဲ့ element x တစ်ခုကို A ထဲ ထည့်ပေါင်းလိုက်တဲ့အခါ valid အဖြစ် ကျန်နေရပါမယ်။
+      [[mark:wb-thm]] Rado-Edmonds Theorem က အံ့ဩစရာ တိကျပါတယ်။ Positive weight function တိုင်းအတွက်
+      Greedy algorithm ဟာ Optimal ဖြစ်ခြင်း if and only if အဲဒီစနစ်ဟာ Matroid ဖြစ်ရမယ်တဲ့။
+      [[mark:s2-open]] ဒီ Grand Unification က ဘယ်ပြဿနာတွေကို တစ်စုတည်း ပေါင်းစည်းပေးလဲ Slide မှာ ကြည့်ပါ။
+      [[mark:s2-three]] အပေါ်က သုံးခု — Module 6 မှာ သင်မယ့် Kruskal Minimum Spanning Tree ရဲ့ Graphic
+      Matroid၊ Linear Algebra ရဲ့ Vector Independence Matroid နဲ့ Unit-Time Deadline Scheduling Matroid
+      သုံးခုလုံးဟာ ဒီ Axiom နှစ်ခုတည်းရဲ့ ပုံစံကွဲတွေပါ။
+      [[mark:s2-knap]] အောက်ဆုံးမှာတော့ 0/1 Knapsack ဘာလို့ Matroid မဖြစ်လဲ ကြည့်ပါ။ Capacity ၁၀ မှာ
+      A က ၆ ကီလို ၁ ခု၊ B က ၅ ကီလို ၂ ခု ရှိနေရင် B ထဲက ဘယ်တစ်ခုကိုမှ A ထဲ ထည့်လို့ ၁၁ ဖြစ်ပြီး
+      ကျော်သွားတာမို့ Exchange Axiom ကျိုးပေါက်သွားပါတယ်။ ဒါကြောင့် Knapsack အတွက် Module 5
+      Dynamic Programming လိုအပ်လာတာ ဖြစ်ပါတယ်။
+      [[mark:open-lab]] ကဲ၊ အခု ညာဘက် Live Interactive Lab ကို ဖွင့်ပြီး Belady ရဲ့ Future Lookahead
+      Arc တွေနဲ့ Eviction အဆင့်ဆင့်ကို ကိုယ်တိုင် နှိပ်စမ်းကာ algorithm.js ထဲမှာ Farthest-in-Future
+      ကို ရေးထည့်ပြီး LRU နဲ့ FIFO နှစ်ခုလုံးကို အနိုင်ယူပြကြရအောင်ပါ။
+    sources:
+      - {
+          title: "CLRS Matroids & Greedy Methods (Rado–Edmonds Theorem) · Jeff Erickson Ch. 4",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: close-s1, type: slide.close, at: { mark: wb-open } }
+      - {
+          id: wb-open,
+          type: whiteboard.apply,
+          at: { mark: wb-open },
+          open: true,
+          upsertIds: [mt-title],
+          drawMs: 700,
+        }
+      - {
+          id: wb-her,
+          type: whiteboard.apply,
+          at: { mark: wb-her },
+          upsertIds: [mt-b1, mt-b1t, mt-b1f],
+          drawMs: 1100,
+        }
+      - {
+          id: wb-ex,
+          type: whiteboard.apply,
+          at: { mark: wb-ex },
+          upsertIds: [mt-plus, mt-b2, mt-b2t, mt-b2f],
+          drawMs: 1300,
+        }
+      - {
+          id: wb-thm,
+          type: whiteboard.apply,
+          at: { mark: wb-thm },
+          upsertIds: [mt-bot, mt-bot1, mt-bot2, mt-chk],
+          drawMs: 1300,
+        }
+      - { id: wb-close, type: whiteboard.apply, at: { mark: s2-open }, open: false }
+      - { id: show-s2, type: slide.show, at: { mark: s2-open }, slideId: s2-matroid-unification }
+      - { id: pt-s2-3, type: slide.point, at: { mark: s2-three }, target: { x: 0.50, y: 0.34 } }
+      - { id: pt-s2-k, type: slide.point, at: { mark: s2-knap }, target: { x: 0.50, y: 0.78 } }
+      - { id: close-s2, type: slide.close, at: { mark: open-lab } }
+      - id: wait-ready
+        type: runtime.waitForReady
+        at: { mark: open-lab }
+        timeoutMs: 30000
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: open-preview
+        type: preview.open
+        at: { afterAction: wait-ready }
+        timeoutMs: 10000
+        mode: docked
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: expect-lab-title
+        type: expect.preview
+        at: { afterAction: open-preview }
+        timeoutMs: 5000
+        target: { by: testId, value: lab-title }
+        textContains: "Belady Caching"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: collapse-dock
+        type: runtime.collapseDock
+        at: { afterAction: expect-lab-title }
+
+  - id: live-belady-eviction-and-code
+    chapter: "လက်တွေ့ Lab — Future Lookahead Eviction နဲ့ 13 → 9 Misses ကုဒ်"
+    narration: >-
+      [[mark:l1-open]] ညာဘက် Live Lab အပေါ်ပိုင်း Cache မှာ slot ၃ ခု A၊ B၊ C ပြည့်နေပြီး t equals 3 မှာ
+      D ဝင်လာချိန် အနီရောင်မျဉ်းကွေးက C ကို t equals 9 အထိ မသုံးသေးလို့ VICTIM အဖြစ် ညွှန်ပြနေပါတယ်။
+      [[mark:l1-s1]] Step Request ပထမတစ်ချက် နှိပ်လိုက်မယ် — C ကို ထုတ်ပြီး D ထည့်လိုက်လို့ cache ဟာ
+      A၊ B၊ D ဖြစ်သွားပြီး 4 MISSES ဖြစ်ပါတယ်။
+      [[mark:l1-s2]] ဒုတိယတစ်ချက် နှိပ်လိုက်မယ် — t equals 4 မှာ A ဝင်လာတော့ cache ထဲ ရှိနေပြီးသားမို့
+      HIT A — miss လုံးဝ မတိုးပါဘူး။
+      [[mark:l1-s3]] တတိယတစ်ချက် နှိပ်လိုက်မယ် — t equals 5 မှာ B လည်း HIT B ထပ်ဖြစ်သွားပါပြီ။
+      [[mark:l1-d1]] အခု အောက်က 15-request Policy Duel မှာ Run Policies နှိပ်ကြည့်မယ်။ LRU က ၁၃ misses၊
+      FIFO က ၁၂ misses ဖြစ်နေပြီး Belady ကတော့ stubbed ဖြစ်နေလို့ ၁၂ misses ပဲ ပြနေသေးပါတယ်။
+      [[mark:l1-sel]] ဘယ်ဘက် algorithm.js ထဲက selectFarthestVictim ဖန်ရှင်ကို ကြည့်ပါ။
+      [[mark:l1-type]] Kleinberg and Tardos Section 4.3 အတိုင်း cache slot တိုင်းရဲ့ nextUse ကို ရှာပြီး
+      အဝေးဆုံး ဒါမှမဟုတ် Infinity ဖြစ်တဲ့ victimSlot ကို ပြန်ပေးမယ့် Belady loop ကို အခုပဲ ထည့်ရေးလိုက်မယ်။
+      [[mark:l1-d2]] ကဲ၊ Run Policies ပြန်နှိပ်ကြည့်မယ်။ [[mark:l1-res]] ကြည့်လိုက်ပါ။
+      Belady OPT ဟာ ၁၂ misses ကနေ ၉ misses အထိ ကျဆင်းသွားပြီး LRU ၁၃ misses နဲ့ FIFO ၁၂ misses
+      နှစ်ခုလုံးကို ပြတ်ပြတ်သားသား အနိုင်ယူသွားကြောင်း တိုက်ရိုက် အတည်ပြုလိုက်ပါပြီ။
+    sources:
+      - {
+          title: "Kleinberg & Tardos — Algorithm Design, §4.3 (Farthest-in-Future Algorithm)",
+          url: "https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259",
+        }
+    actions:
+      - { id: open-algo, type: workspace.openFile, at: { mark: l1-open }, path: algorithm.js }
+      - {
+          id: pt-cache,
+          type: preview.point,
+          at: { mark: l1-open },
+          target: { by: testId, value: cache-panel },
+        }
+      - id: click-s1
+        type: preview.click
+        at: { mark: l1-s1 }
+        timeoutMs: 5000
+        target: { by: testId, value: step-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-s1
+        type: expect.preview
+        at: { afterAction: click-s1 }
+        timeoutMs: 5000
+        target: { by: testId, value: cache-meta }
+        textContains: "EVICT C"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-s2
+        type: preview.click
+        at: { mark: l1-s2 }
+        timeoutMs: 5000
+        target: { by: testId, value: step-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-s2
+        type: expect.preview
+        at: { afterAction: click-s2 }
+        timeoutMs: 5000
+        target: { by: testId, value: cache-meta }
+        textContains: "HIT A"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-s3
+        type: preview.click
+        at: { mark: l1-s3 }
+        timeoutMs: 5000
+        target: { by: testId, value: step-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-s3
+        type: expect.preview
+        at: { afterAction: click-s3 }
+        timeoutMs: 5000
+        target: { by: testId, value: cache-meta }
+        textContains: "HIT B"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-d1
+        type: preview.click
+        at: { mark: l1-d1 }
+        timeoutMs: 5000
+        target: { by: testId, value: run-duel-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-lru13
+        type: expect.preview
+        at: { afterAction: click-d1 }
+        timeoutMs: 5000
+        target: { by: testId, value: miss-lru }
+        textContains: "13 misses"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: sel-bel
+        type: editor.select
+        at: { mark: l1-sel }
+        target:
+          file: algorithm.js
+          text: "export function selectFarthestVictim(cache, trace, nextIdx) {"
+          occurrence: 1
+      - id: type-bel
+        type: editor.type
+        at: { mark: l1-type }
+        cadence: block
+        target:
+          file: algorithm.js
+          after: "export function selectFarthestVictim(cache, trace, nextIdx) {\n"
+          occurrence: 1
+        text: |
+          let victim = 0;
+          let farthest = -1;
+          for (let s = 0; s < cache.length; s += 1) {
+            const pos = trace.indexOf(cache[s], nextIdx);
+            const dist = pos === -1 ? Infinity : pos;
+            if (dist > farthest) { farthest = dist; victim = s; }
+          }
+          return victim;
+      - id: expect-reload
+        type: expect.preview
+        at: { afterAction: type-bel }
+        timeoutMs: 8000
+        target: { by: testId, value: lab-title }
+        textContains: "Belady Caching"
+        retry: { maxAttempts: 3, delayMs: 500 }
+      - id: click-d2
+        type: preview.click
+        at: { mark: l1-d2 }
+        timeoutMs: 5000
+        target: { by: testId, value: run-duel-btn }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-opt9
+        type: expect.preview
+        at: { afterAction: click-d2 }
+        timeoutMs: 5000
+        target: { by: testId, value: miss-opt }
+        textContains: "9 misses"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - {
+          id: pt-duel,
+          type: preview.point,
+          at: { mark: l1-res },
+          target: { by: testId, value: duel-panel },
+        }
+
+  - id: senior-caching-and-dp-bridge
+    chapter: "Senior Systems — Linux MGLRU၊ W-TinyLFU နဲ့ Greedy-to-DP Checklist"
+    narration: >-
+      [[mark:s3-open]] Production OS နဲ့ Database စနစ်တွေမှာ Senior Engineer တွေဟာ Belady OPT ကို
+      အနာဂတ် မမြင်ဘဲ ဘယ်လို အနီးစပ်ဆုံး ချဉ်းကပ်ကြသလဲ ကြည့်ကြမယ်။
+      [[mark:s3-scan]] ပထမ — Pure LRU ဟာ Database table scan တစ်ကြိမ်တည်းနဲ့ hot index page
+      အားလုံးကို ဖျက်ထုတ်ပစ်တတ်သလို k plus 1 cyclic loop မှာ ၁၀၀ ရာခိုင်နှုန်း miss ဖြစ်သွားပါတယ်။
+      [[mark:s3-mod]] ဒုတိယ — ဒီနေ့ခေတ် Linux 6.1 ရဲ့ MGLRU၊ ZFS ရဲ့ ARC၊ PostgreSQL Clock-Sweep နဲ့
+      Java Caffeine ရဲ့ W-TinyLFU တွေဟာ Recency နဲ့ Frequency နှစ်ခုလုံးကို Count-Min Sketch
+      admission filter နဲ့ ပေါင်းစပ်ပြီး web workload တွေမှာ Belady OPT ရဲ့ ၂ ရာခိုင်နှုန်းအတွင်း
+      အထိ ချဉ်းကပ်နိုင်ကြပါတယ်။
+      [[mark:s3-chk]] တတိယ — Algorithm ရွေးချယ်တဲ့ စည်းမျဉ်းပါ။ Stays-Ahead၊ Exchange Argument
+      ဒါမှမဟုတ် Matroid Axiom သုံးခုထဲက တစ်ခုခုနဲ့ သက်သေပြနိုင်မှသာ Greedy ကို သုံးပါ။
+      မဟုတ်ရင်တော့ Module 5 မှာ သင်မယ့် Dynamic Programming ကို ချက်ချင်း ပြောင်းသုံးရပါမယ်။
+    sources:
+      - {
+          title: "Sleator & Tarjan (1985) Competitive Analysis · Einziger et al. (W-TinyLFU)",
+          url: "https://dl.acm.org/doi/10.1145/2786.2793",
+        }
+    actions:
+      - { id: show-s3, type: slide.show, at: { mark: s3-open }, slideId: s3-online-systems }
+      - { id: pt-s3-1, type: slide.point, at: { mark: s3-scan }, target: { x: 0.19, y: 0.44 } }
+      - { id: pt-s3-2, type: slide.point, at: { mark: s3-mod }, target: { x: 0.50, y: 0.44 } }
+      - { id: pt-s3-3, type: slide.point, at: { mark: s3-chk }, target: { x: 0.81, y: 0.44 } }
+
+  - id: recap-and-module4-bridge
+    chapter: "အနှစ်ချုပ်၊ Module 4 စုစည်းချက်နဲ့ ကိုယ်တိုင် စမ်းသပ်ရမယ့် လေ့ကျင့်ခန်း"
+    narration: >-
+      [[mark:s4-open]] သင်ခန်းစာ ၁၅ ရဲ့ အနှစ်ချုပ် ၄ ချက်ကို ပြန်စုစည်းကြည့်မယ်။
+      [[mark:s4-12]] ပထမ — Belady ရဲ့ Farthest-in-Future ဟာ Offline Optimal ဖြစ်ပြီး ၁၃ နဲ့ ၁၂ misses
+      ကနေ ၉ misses အထိ လျှော့ပေးခဲ့ပါတယ်။ ဒုတိယ — FIFO မှာ Belady Anomaly ဖြစ်နိုင်ပေမဲ့ LRU ကတော့
+      Stack Property ရှိလို့ k-competitive ဖြစ်ပါတယ်။
+      [[mark:s4-34]] တတိယ — Rado-Edmonds Theorem အရ Hereditary နဲ့ Exchange Axiom နှစ်ခု ပြည့်စုံတဲ့
+      Matroid ဖြစ်မှသာ Greedy ဟာ Weight function တိုင်းအတွက် Optimal ဖြစ်ပါတယ်။ စတုတ္ထ — 0/1 Knapsack
+      နဲ့ Weighted Intervals ဟာ Matroid မဟုတ်လို့ DP လိုအပ်ပါတယ်။
+      [[mark:s4-try]] အခု Pause လုပ်ပြီး algorithm.js ထိပ်က CACHE_SLOTS ကို ၃ ကနေ ၄ ပြောင်းပြီး
+      PAGE_TRACE မှာ Belady Anomaly sequence ထည့်ကာ FIFO misses တက်သွားပုံကို ကိုယ်တိုင် စမ်းကြည့်ပါ။
+      [[mark:s4-next]] ဒီနေ့နဲ့အတူ Module 4 — Greedy Algorithms နဲ့ Formal Proofs သုံးခုလုံး ပြီးဆုံးသွားပါပြီ။
+      ရှေ့ဆက်မယ့် Module 5 မှာတော့ Dynamic Programming — Subproblem DAGs၊ Edit Distance၊ Knapsack နဲ့
+      Bitmask TSP တွေကို အခြေခံကနေ ဆက်လက် လေ့လာကြမယ် ခင်ဗျာ။
+    sources:
+      - {
+          title: "Kleinberg & Tardos §4.3 · CLRS Matroids · Belady (1966) · Sleator–Tarjan (1985)",
+          url: "https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259",
+        }
+    actions:
+      - { id: show-s4, type: slide.show, at: { mark: s4-open }, slideId: s4-recap }
+      - { id: pt-s4-12, type: slide.point, at: { mark: s4-12 }, target: { x: 0.27, y: 0.40 } }
+      - { id: pt-s4-34, type: slide.point, at: { mark: s4-34 }, target: { x: 0.27, y: 0.68 } }
+      - { id: close-s4, type: slide.close, at: { mark: s4-try } }
+      - id: sel-try
+        type: editor.select
+        at: { mark: s4-try }
+        target:
+          file: algorithm.js
+          text: "export const CACHE_SLOTS = 3;"
+          occurrence: 1
+      - id: expect-file-bel
+        type: expect.file
+        at: { afterAction: sel-try }
+        path: algorithm.js
+        contains: "const pos = trace.indexOf(cache[s], nextIdx);"
+
+checks:
+  - { type: timing.p95Ms, max: 300 }
