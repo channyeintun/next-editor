@@ -357,13 +357,14 @@ lesson:
         - L1 Cache: `~1 ns` · L2: `~4 ns` · L3: `~15 ns` · RAM: `~100 ns` · NVMe SSD: `~100,000 ns` (`100,000×` slower than L1!)
         - Disk သည် byte ၁ ခုချင်း မဖတ်ဘဲ **4 KB – 16 KB Page (Block)** တစ်ပြားလုံး တစ်ခါတည်း ဖတ်သည်။
 
-        ## ၂။ CLRS Theorem 18.1 — Base-t Logarithm Power
-        - Minimum degree `t` ရှိ B-Tree တွင် Node တိုင်း Key `t−1` မှ `2t−1` ခုအထိ သိမ်းသည်။
-        - အမြင့် `h ≤ log_t((n + 1) / 2)`
-        - `N = 1,000,000,000`, `t = 512` တွင် Binary Tree = `30` seeks vs B-Tree = **`4` pages** (Root ကို RAM cache ထားလျှင် Disk ၃ ချက်တည်း!)
+        ## ၂။ CLRS Theorem 18.1 — Byte-Budget Fanout & Base-t Logarithm Power
+        - 16 KB InnoDB/PostgreSQL Page (`16,256` usable bytes) ÷ `16` bytes (`8B key + 8B ptr`) ≈ `1,016` fanout (`t = 512`)!
+        - Minimum degree `t` ရှိ B-Tree တွင် Node တိုင်း Key `t−1` မှ `2t−1` ခုအထိ သိမ်းသည် (`2t−1` သည် မကိန်းဖြစ်၍ Median ၁ လုံး တင်လိုက်လျှင် ဘယ်ညာ `t−1` စီ အတိအကျ ကျန်!)။
+        - အမြင့် `h ≤ log_t((n + 1) / 2)` (`N = 10⁹, t = 512` တွင် Binary `30` seeks vs B-Tree **`4` pages**; Top 2 levels RAM Buffer Pool ထဲ cache ထားလျှင် SSD ၂ ချက်တည်း!)။
 
-        ## ၃။ B+-Tree (PostgreSQL, MySQL InnoDB, SQLite)
-        - Internal nodes တွင် Routing Keys သာ ထား၍ Fanout ပိုကျယ်စေပြီး၊ Data Payload အားလုံးကို Leaf pages များတွင် Doubly-Linked List ဖြင့် ချိတ်ထားသဖြင့် Range Scan (`BETWEEN`) အလွန်မြန်သည်။
+        ## ၃။ B+-Tree vs LSM-Tree & External Merge Sort
+        - B+-Tree (PostgreSQL, MySQL InnoDB, SQLite): Internal nodes တွင် Routing Keys သာ ထား၍ Fanout ပိုကျယ်ပြီး၊ Leaf pages များကို Doubly-Linked List ချိတ်ထားသဖြင့် Range Scan (`BETWEEN`) အလွန်မြန်။
+        - External Merge Sort: `O((N/B) log_{M/B}(N/B))` I/Os (Min-Heap `k`-way merge ဖြင့် 100GB ကို 1GB RAM ပေါ် 2 passes တည်း စီနိုင်!)။ LSM-Tree (RocksDB/Cassandra) သည် sequential append + merge compaction ဖြင့် write amplification ကို ချုံ့သည်။
 
         ## ၄။ ကိုယ်တိုင် စမ်းသပ်ရန် (Pause & Try)
         - `algorithm.js` ထဲက `PAGE_DEGREE_T = 512` ကို `1024` (16KB PostgreSQL/InnoDB page) ပြောင်းပြီး Compute I/O နှိပ်ကြည့်ပါ — ၁ ဘီလီယံ record ကို Page ဘယ်နှစ်ပြားတည်းနဲ့ ရှာနိုင်သလဲ စစ်ဆေးပါ!
@@ -442,6 +443,74 @@ lesson:
 
           <line x1="90" y1="802" x2="1510" y2="802" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
           <text x="90" y="842" class="cite">Books: CLRS 4th ed., Ch. 18.1 (Definition of B-Trees) · Knuth TAOCP Vol. 3 §6.2.4 · Skiena, Algorithm Design Manual</text>
+        </svg>
+
+    - id: s1b-page-fanout-math
+      contentType: html
+      name: "16 KB Page Byte-Budget တွက်ချက်မှု & CLRS B-Tree စည်းမျဉ်း ၆ ချက်"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="a11-bg1" cx="18%" cy="6%" r="85%">
+              <stop offset="0%" stop-color="#172033"/>
+              <stop offset="68%" stop-color="#0b0f17"/>
+            </radialGradient>
+            <pattern id="a11-grid1" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.038)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <style>
+            .title{font:700 41px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .h2{font:700 23.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .body{font:500 19px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .math{font:700 20px ui-monospace,"SF Mono",Menlo,monospace;fill:#e4b363}
+            .tag{font:700 16px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:1.8px}
+            .cite{font:600 16px system-ui,sans-serif;fill:#94a3b8}
+          </style>
+          <rect width="1600" height="900" fill="url(#a11-bg1)"/>
+          <rect width="1600" height="900" fill="url(#a11-grid1)"/>
+          <text x="90" y="76" class="tag" fill="#e4b363">PAGE BYTE-BUDGET &amp; INVARIANTS · CLRS CH. 18.1 · MODULE 00b CHANGE OF BASE</text>
+          <text x="90" y="134" class="title">16 KB Database Page တစ်ပြား Byte-Budget တွက်ချက်မှု + B-Tree စည်းမျဉ်း ၆ ချက်</text>
+
+          <!-- Left Plate: 16KB Page Byte-Budget & Log Base Table -->
+          <rect x="90" y="185" width="710" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(95,211,167,0.36)" stroke-width="1.8"/>
+          <text x="128" y="236" class="tag" fill="#5fd3a7">1. REAL 16 KB PAGE BYTE BUDGET (POSTGRESQL / INNODB)</text>
+
+          <rect x="128" y="264" width="634" height="196" rx="14" fill="#0d1320" stroke="rgba(242,237,228,0.1)"/>
+          <text x="156" y="304" class="math" fill="#f6f1e7">Page = 16,384 B − 128 B header = 16,256 B usable</text>
+          <text x="156" y="346" class="math" fill="#6eb5ff">Entry = 8 B BIGINT key + 8 B page ptr = 16 B</text>
+          <text x="156" y="388" class="math" fill="#5fd3a7">Fanout = ⌊16,256 / 16⌋ = 1,016  (t ≈ 512!)</text>
+          <text x="156" y="432" class="body">Root + Level 1 (~512 pages = 8 MB) ကို RAM Buffer Pool ထဲ cache!</text>
+
+          <rect x="128" y="482" width="634" height="264" rx="14" fill="rgba(228,179,99,0.08)" stroke="rgba(228,179,99,0.34)"/>
+          <text x="156" y="520" class="math" fill="#94a3b8">Dataset Rows N     Binary log₂N   B-Tree (t=512)   SSD I/Os*</text>
+          <line x1="152" y1="534" x2="740" y2="534" stroke="rgba(242,237,228,0.15)"/>
+          <text x="156" y="570" class="math" fill="#cbd5e1">1,000,000 (10⁶)      20 seeks       3 pages       1 read!</text>
+          <text x="156" y="610" class="math" fill="#5fd3a7">1,000,000,000 (10⁹)  30 seeks       4 pages       2 reads!</text>
+          <text x="156" y="650" class="math" fill="#e4b363">1,000,000,000,000    40 seeks       5 pages       3 reads!</text>
+          <text x="156" y="694" class="body" fill="#cbd5e1">Change of Base (00b): log₅₁₂(N) = log₂(N) / log₂(512) = log₂(N) / 9!</text>
+          <text x="156" y="728" class="body" fill="#94a3b8">*Assuming top 2 levels (~8 MB) reside hot in RAM Buffer Pool.</text>
+
+          <!-- Right Plate: Why 2t-1 (Odd) & The 6 Properties -->
+          <rect x="830" y="185" width="680" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(110,181,255,0.36)" stroke-width="1.8"/>
+          <text x="868" y="236" class="tag" fill="#6eb5ff">2. CLRS CH. 18.1 — B-TREE PROPERTIES &amp; WHY 2t − 1 IS ODD</text>
+
+          <rect x="868" y="264" width="604" height="270" rx="14" fill="#0d1320" stroke="rgba(242,237,228,0.1)"/>
+          <text x="896" y="306" class="body">① Non-root node တိုင်းမှာ keys: <tspan fill="#e4b363" font-weight="700">t − 1 ≤ k ≤ 2t − 1</tspan> (≥50% full!)</text>
+          <text x="896" y="348" class="body">② Root မှာ အနည်းဆုံး key 1 ခု (empty မဟုတ်လျှင်)</text>
+          <text x="896" y="390" class="body">③ Key k ခု ရှိ internal node တိုင်းမှာ sorted child <tspan fill="#6eb5ff" font-weight="700">k + 1</tspan> ခု ရှိ</text>
+          <text x="896" y="432" class="body">④ Node အတွင်း Keys အားလုံး ငယ်စဉ်ကြီးလိုက် စီထား (Binary Search!)</text>
+          <text x="896" y="474" class="body">⑤ <tspan fill="#5fd3a7" font-weight="700">Leaf အားလုံး အမြင့် h အတိအကျ တူညီရမယ်</tspan></text>
+          <text x="896" y="516" class="body">⑥ Split ဖြစ်မှ Root အပေါ်သို့ +1 အမြင့် တိုး (Bottom-Up Balance!)</text>
+
+          <rect x="868" y="556" width="604" height="190" rx="14" fill="rgba(184,156,247,0.09)" stroke="rgba(184,156,247,0.36)"/>
+          <text x="896" y="596" class="h2" fill="#b89cf7">ဘာလို့ Max Keys ကို 2t မထားဘဲ မကိန်း 2t − 1 ထားတာလဲ?</text>
+          <text x="896" y="640" class="math" fill="#e4b363">Full Node (2t − 1) = (t − 1) Left + 1 Median + (t − 1) Right!</text>
+          <text x="896" y="684" class="body">Median ၁ လုံးကို Parent ဆီ တွန်းတင်လိုက်ချိန်မှာ ဘယ်နဲ့ညာ Page</text>
+          <text x="896" y="722" class="body" fill="#5fd3a7">နှစ်ပြားလုံး အနည်းဆုံး t − 1 စည်းမျဉ်းနဲ့ တစ်လုံးမလွဲ ကိုက်ညီ!</text>
+
+          <rect x="90" y="808" width="1420" height="54" rx="12" fill="rgba(18,24,37,0.75)" stroke="rgba(242,237,228,0.08)"/>
+          <text x="116" y="842" class="cite">Books: CLRS 4e Ch. 18.1 (Definition of B-Trees &amp; Disk Access Model) · Knuth TAOCP Vol. 3 §6.2.4</text>
         </svg>
 
     - id: s2-btree-anatomy-split
@@ -529,6 +598,77 @@ lesson:
 
           <line x1="90" y1="802" x2="1510" y2="802" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
           <text x="90" y="842" class="cite">Books: CLRS 4th ed., Ch. 18.1–18.2 (Theorem 18.1 &amp; B-TREE-SPLIT-CHILD) · Knuth TAOCP Vol. 3 §6.2.4</text>
+        </svg>
+
+    - id: s2b-btree-split-trace-and-lsm
+      contentType: html
+      name: "Keys 40, 50, 60 Proactive Split လက်တွက် Trace + External Merge Sort & LSM-Tree"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="a11-bg2" cx="18%" cy="6%" r="85%">
+              <stop offset="0%" stop-color="#172033"/>
+              <stop offset="68%" stop-color="#0b0f17"/>
+            </radialGradient>
+            <pattern id="a11-grid2" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.038)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <style>
+            .title{font:700 41px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .h2{font:700 23.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .body{font:500 19px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .math{font:700 20px ui-monospace,"SF Mono",Menlo,monospace;fill:#e4b363}
+            .tag{font:700 16px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:1.8px}
+            .cite{font:600 16px system-ui,sans-serif;fill:#94a3b8}
+          </style>
+          <rect width="1600" height="900" fill="url(#a11-bg2)"/>
+          <rect width="1600" height="900" fill="url(#a11-grid2)"/>
+          <text x="90" y="76" class="tag" fill="#e4b363">HAND TRACE &amp; EXTERNAL SORTING · CLRS CH. 18.2 · KNUTH TAOCP VOL. 3 §5.4</text>
+          <text x="90" y="134" class="title">Proactive Split (+40, +50, +60) လက်တွက် Trace + External Merge Sort &amp; LSM-Tree</text>
+
+          <!-- Left Plate: Exact Lab Trace (+40, +50, +60) -->
+          <rect x="90" y="185" width="710" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(228,179,99,0.36)" stroke-width="1.8"/>
+          <text x="128" y="236" class="tag" fill="#e4b363">1. SINGLE-PASS PROACTIVE SPLIT TRACE (t = 2, MAX = 3 KEYS)</text>
+
+          <rect x="128" y="264" width="634" height="482" rx="14" fill="#0d1320" stroke="rgba(242,237,228,0.1)"/>
+          <text x="154" y="306" class="math" fill="#cbd5e1">Start:  Root = [10 | 20 | 30]    (FULL! h=1, splits=0)</text>
+          <line x1="150" y1="324" x2="742" y2="324" stroke="rgba(242,237,228,0.12)"/>
+
+          <text x="154" y="362" class="math" fill="#e87a6a">Step 1 (+40): Root is FULL → Split FIRST, then insert!</text>
+          <text x="154" y="398" class="body">  Promote median 20 → New Root [20], Leaves [10] &amp; [30, 40]</text>
+          <text x="154" y="432" class="math" fill="#5fd3a7">  State: h = 2, splits = 1  (Root grew UPWARD!)</text>
+          <line x1="150" y1="450" x2="742" y2="450" stroke="rgba(242,237,228,0.12)"/>
+
+          <text x="154" y="488" class="math" fill="#6eb5ff">Step 2 (+50): Root [20] &amp; right leaf [30,40] not full</text>
+          <text x="154" y="524" class="body">  Insert directly → Leaves [10] &amp; [30, 40, 50] (now FULL!)</text>
+          <line x1="150" y1="544" x2="742" y2="544" stroke="rgba(242,237,228,0.12)"/>
+
+          <text x="154" y="582" class="math" fill="#e4b363">Step 3 (+60): Going right sees FULL [30,40,50] → Split!</text>
+          <text x="154" y="618" class="body">  Promote 40 into Root [20 | 40] (Root has room — NO height gain!)</text>
+          <text x="154" y="654" class="math" fill="#5fd3a7">  Leaves: [10], [30], [50, 60]  ·  h = 2, splits = 2!</text>
+          <text x="154" y="704" class="body" fill="#94a3b8">Single-Pass Benefit: ပြန်တက်စရာ မလိုလို့ Concurrency Page Lock နည်း!</text>
+
+          <!-- Right Plate: External Merge Sort & Write Amplification -->
+          <rect x="830" y="185" width="680" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(184,156,247,0.36)" stroke-width="1.8"/>
+          <text x="868" y="236" class="tag" fill="#b89cf7">2. EXTERNAL MERGE SORT &amp; WRITE AMPLIFICATION</text>
+
+          <rect x="868" y="264" width="604" height="226" rx="14" fill="#0d1320" stroke="rgba(110,181,255,0.35)"/>
+          <text x="896" y="304" class="h2" fill="#6eb5ff">Sorting 100 GB Data on 1 GB RAM (Knuth §5.4):</text>
+          <text x="896" y="346" class="body">① Run Generation: 1 GB စီ RAM ထဲ စီပြီး Disk ပေါ် 100 runs ရေး</text>
+          <text x="896" y="384" class="body">② 100-Way Merge: Run တိုင်းမှ 10 MB buffer + Size-100 Min-Heap!</text>
+          <text x="896" y="426" class="math" fill="#5fd3a7">I/O Cost = O( (N/B) · log_(M/B)(N/B) ) → 2 Passes ONLY!</text>
+          <text x="896" y="466" class="body" fill="#94a3b8">(Lesson 07 Min-Heap + Sequential Disk Streaming!)</text>
+
+          <rect x="868" y="514" width="604" height="232" rx="14" fill="rgba(232,122,106,0.08)" stroke="rgba(232,122,106,0.36)"/>
+          <text x="896" y="554" class="h2" fill="#e87a6a">B+-Tree Write Amplification vs LSM-Tree:</text>
+          <text x="896" y="596" class="body">• B+-Tree Random Insert: 100-byte row ၁ ခုပြင်ဖို့ 16 KB Page</text>
+          <text x="896" y="632" class="body">  တစ်ပြားလုံး rewrite လုပ်ရ (160× Write Amplification!)</text>
+          <text x="896" y="674" class="body" fill="#b89cf7">• LSM-Tree (RocksDB / Cassandra): RAM MemTable + Append-Only</text>
+          <text x="896" y="712" class="body">  SSTables + Background External Merge Sort + Bloom Filter Reads!</text>
+
+          <rect x="90" y="808" width="1420" height="54" rx="12" fill="rgba(18,24,37,0.75)" stroke="rgba(242,237,228,0.08)"/>
+          <text x="116" y="842" class="cite">Books: CLRS 4e Ch. 18.2 (B-TREE-INSERT) · Knuth TAOCP Vol. 3 §5.4 (External Sorting) · Kleppmann DDIA Ch. 3</text>
         </svg>
 
     - id: s3-bplus-databases
@@ -859,6 +999,35 @@ scenes:
       - { id: pt-s1-st, type: slide.point, at: { mark: s1-strata }, target: { x: 0.28, y: 0.54 } }
       - { id: pt-s1-io, type: slide.point, at: { mark: s1-io }, target: { x: 0.76, y: 0.56 } }
 
+  - id: page-budget-and-six-properties
+    chapter: 16 KB Page Byte-Budget တွက်ချက်မှု နဲ့ CLRS B-Tree စည်းမျဉ်း ၆ ချက်
+    narration: >-
+      [[mark:s1b-open]] t equals 512 ဆိုတဲ့ ဂဏန်းက ဘယ်က ထွက်လာတာလဲ။ Database Senior Engineer
+      တစ်ယောက်လို 16 KB Page တစ်ပြားရဲ့ Byte-Budget ကို ကိုယ်တိုင် တွက်ကြည့်မယ်။
+      [[mark:s1b-byte]] MySQL InnoDB ရဲ့ 16 KB Page — ၁၆,၃၈၄ byte ထဲက header ၁၂၈ byte နှုတ်ရင်
+      ၁၆,၂၅၆ byte ကျန်ပါတယ်။ 8-byte BIGINT Key နဲ့ 8-byte Page Pointer — တစ်ခု ၁၆ byte နဲ့
+      စားချလိုက်တော့ Page တစ်ပြားမှာ child pointer ၁,၀၁၆ ခုအထိ ဆံ့ပါတယ်။
+      [[mark:s1b-base]] ဒါကြောင့် Module 0 သင်ခန်းစာ 00b ရဲ့ Change of Base အရ log base 512 of N
+      ဟာ log base 2 of N ကို ၉ နဲ့ စားချလိုက်သလို ၉ ဆ ကျုံ့သွားပါတယ်။ Root နဲ့ Level 1 — 8 MB
+      လောက်ကို RAM Buffer Pool ထဲ သိမ်းထားလိုက်ရင် ၁ ဘီလီယံ record ရှာဖို့ SSD ၂ ချက်တည်း ဖတ်ရုံပါပဲ။
+      [[mark:s1b-prop]] ညာဘက်မှာ CLRS အခန်း ၁၈ ဒသမ ၁ ရဲ့ B-Tree စည်းမျဉ်း ၆ ချက်ကို ကြည့်ပါ။
+      Root မဟုတ်တဲ့ Page တိုင်းမှာ Key အနည်းဆုံး t minus 1 ကနေ အများဆုံး 2t minus 1 အထိ
+      ရှိရလို့ SSD page တိုင်း အနည်းဆုံး ၅၀ ရာခိုင်နှုန်း ပြည့်နေပြီး နေရာအလေအလွင့် မရှိပါဘူး။
+      [[mark:s1b-odd]] ဘာလို့ အများဆုံးကို 2t မထားဘဲ မကိန်း 2t minus 1 ထားတာလဲ။ Full Page ကို
+      ခွဲချိန်မှာ အလယ် Median Key ၁ လုံးကို Parent ဆီ တင်လိုက်ရင် ဘယ်ဘက် t minus 1 နဲ့ ညာဘက်
+      t minus 1 အတိအကျ ကျန်ပြီး အနည်းဆုံး စည်းမျဉ်းနဲ့ တစ်လုံးမလွဲ ကိုက်ညီအောင်ပါ။
+    sources:
+      - {
+          title: "CLRS 4th ed. — Ch. 18.1 (Definition of B-Trees & Minimum Degree t)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: show-s1b, type: slide.show, at: { mark: s1b-open }, slideId: s1b-page-fanout-math }
+      - { id: pt-s1b-by, type: slide.point, at: { mark: s1b-byte }, target: { x: 0.28, y: 0.40 } }
+      - { id: pt-s1b-bs, type: slide.point, at: { mark: s1b-base }, target: { x: 0.28, y: 0.68 } }
+      - { id: pt-s1b-pr, type: slide.point, at: { mark: s1b-prop }, target: { x: 0.72, y: 0.44 } }
+      - { id: pt-s1b-od, type: slide.point, at: { mark: s1b-odd }, target: { x: 0.72, y: 0.74 } }
+
   - id: btree-split-and-theorem
     chapter: B-Tree Proactive Median Split နဲ့ CLRS Theorem 18.1 (h ≤ log_t((n+1)/2))
     narration: >-
@@ -878,9 +1047,6 @@ scenes:
       Disk Seek ၃၀ ကြိမ် လိုပါတယ်။ [[mark:wb1-wide]] B-Tree t equals 512 မှာတော့ log base 512 of
       10 power 9 ဟာ Page ၄ ပြားတည်းပဲ လိုပါတယ်။ [[mark:wb1-bot]] Page တစ်ပြား 4KB ထဲမှာ
       Key ၅၁၂ ခု ထည့်ထားလို့ Disk I/O ၇ ဆခွဲ သက်သာသွားတာ ဖြစ်ပါတယ်။
-      [[mark:open-lab]] ကဲ၊ ညာဘက် Live Interactive Lab မှာ Full Root Page ၁၀၊ ၂၀၊ ၃၀ ထဲကို
-      ၄၀၊ ၅၀၊ ၆၀ တစ်လုံးချင်း ထည့်ပြီး Median Key အပေါ် တက်သွားပုံကို တိုက်ရိုက် ကြည့်ကာ၊
-      CLRS Theorem 18.1 ဖော်မြူလာကို algorithm.js ထဲ ရေးထည့် စမ်းသပ်ကြည့်ကြရအောင်ပါ။
     sources:
       - {
           title: "CLRS 4th ed. — Ch. 18.1–18.2 (Theorem 18.1 Height Proof & B-TREE-SPLIT-CHILD)",
@@ -920,7 +1086,47 @@ scenes:
           upsertIds: [bt-bot, bt-bot-t, bt-chk],
           drawMs: 1100,
         }
-      - { id: wb1-close, type: whiteboard.apply, at: { mark: open-lab }, open: false }
+
+  - id: proactive-split-trace-and-external-sort
+    chapter: Proactive Split (+40, +50, +60) လက်တွက် Trace + External Merge Sort & LSM-Tree
+    narration: >-
+      [[mark:s2b-open]] CLRS အခန်း ၁၈ ဒသမ ၂ ရဲ့ Single-Pass Proactive Split ကို ၁၀၊ ၂၀၊ ၃၀
+      အပြည့် Page ပေါ်မှာ ၄၀၊ ၅၀၊ ၆၀ ထည့်ပြီး လက်တွက် trace လိုက်ကြည့်မယ်။
+      [[mark:s2b-tr]] ၄၀ ထည့်ဖို့ Root ၁၀၊ ၂၀၊ ၃၀ ကို ကြည့်တော့ ၃ လုံးပြည့်နေလို့ မဆင်းခင်
+      ကြိုခွဲပြီး Median ၂၀ ကို Root အသစ်တင်၊ ဘယ် ၁၀ နဲ့ ညာ ၃၀၊ ၄၀ ဖြစ်သွားပါတယ်။
+      ၅၀ ထည့်တော့ ညာ Page ၃၀၊ ၄၀၊ ၅၀ ပြည့်သွားပါတယ်။ ၆၀ ထည့်ဖို့ ဆင်းချိန် ညာ Page ပြည့်နေလို့
+      ကြိုခွဲကာ ၄၀ ကို Root ၂၀၊ ၄၀ ထဲ တင်လိုက်ပြီး Leaf ၃ ပြား ဖြစ်သွားပေမဲ့ Height ၂ အတိုင်းပါ။
+      ပြန်တက်စရာ မလိုလို့ Multi-thread Database မှာ Page Lock ကိုင်ရချိန် နည်းသွားပါတယ်။
+      [[mark:s2b-ext]] ညာဘက်အပေါ်မှာ Knuth အတွဲ ၃ အခန်း ၅ ဒသမ ၄ ရဲ့ External Merge Sort ကို
+      ကြည့်ပါ။ 1 GB RAM နဲ့ 100 GB ဖိုင်ကို စီချင်ရင် 1 GB စီ sorted run ၁၀၀ လုပ်ပြီး
+      သင်ခန်းစာ ၇ က Size-100 Min-Heap နဲ့ တစ်ခါတည်း ပေါင်းစီလိုက်တာနဲ့ Disk ၂ ပတ်တည်းနဲ့ ပြီးပါတယ်။
+      [[mark:s2b-lsm]] အောက်မှာတော့ B+-Tree မှာ 100-byte row ၁ ခုပြင်ဖို့ 16 KB Page တစ်ပြားလုံး
+      ပြန်ရေးရတဲ့ Write Amplification ပြဿနာကို RocksDB နဲ့ Cassandra တွေက LSM-Tree — Sequential
+      Append နဲ့ Background External Merge Sort သုံးပြီး ဘယ်လို ဖြေရှင်းသလဲ တွေ့နိုင်ပါတယ်။
+      [[mark:open-lab]] ကဲ၊ အခု ညာဘက် Live Interactive Lab ကို ဖွင့်ပြီး Full Root Page ၁၀၊ ၂၀၊ ၃၀
+      ထဲကို ခုနက လက်တွက်ပြခဲ့တဲ့ ၄၀၊ ၅၀၊ ၆၀ တစ်လုံးချင်း ထည့်ကာ Median Key အပေါ် တက်သွားပုံကို
+      မျက်မြင် ကြည့်ပြီး CLRS Theorem 18.1 ဖော်မြူလာကို algorithm.js ထဲ ရေးထည့် စမ်းသပ်ကြည့်ကြမယ်။
+    sources:
+      - {
+          title: "CLRS 4th ed. — Ch. 18.2 (Single-Pass B-TREE-INSERT & Proactive Split)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+      - {
+          title: "Donald E. Knuth — TAOCP Vol. 3, §5.4 (External Sorting)",
+          url: "https://www-cs-faculty.stanford.edu/~knuth/taocp.html",
+        }
+    actions:
+      - { id: wb1-close, type: whiteboard.apply, at: { mark: s2b-open }, open: false }
+      - {
+          id: show-s2b,
+          type: slide.show,
+          at: { mark: s2b-open },
+          slideId: s2b-btree-split-trace-and-lsm,
+        }
+      - { id: pt-s2b-tr, type: slide.point, at: { mark: s2b-tr }, target: { x: 0.28, y: 0.54 } }
+      - { id: pt-s2b-ex, type: slide.point, at: { mark: s2b-ext }, target: { x: 0.72, y: 0.42 } }
+      - { id: pt-s2b-ls, type: slide.point, at: { mark: s2b-lsm }, target: { x: 0.72, y: 0.72 } }
+      - { id: close-s2b, type: slide.close, at: { mark: open-lab } }
       - id: wait-ready
         type: runtime.waitForReady
         at: { mark: open-lab }
@@ -943,28 +1149,24 @@ scenes:
         type: runtime.collapseDock
         at: { afterAction: expect-lab-title }
 
-  - id: live-btree-split-and-io-code
-    chapter: လက်တွေ့ Lab — B-Tree Live Page Splitting နဲ့ Theorem 18.1 ကုဒ် ဖြည့်ရေးမယ်
+  - id: live-btree-split-exploration
+    chapter: လက်တွေ့ Lab အပိုင်း ၁ — B-Tree Live Page Splitting Trace (+40, +50, +60)
     narration: >-
       [[mark:l1-open]] ညာဘက် Live Lab အပေါ်က B-Tree SVG မှာ Full Page ၁၀၊ ၂၀၊ ၃၀ ကို ကြည့်ပါ။
-      Height ၁၊ Splits ၀ ဖြစ်နေပါတယ်။ [[mark:l1-i1]] Insert Next နှိပ်ပြီး ၄၀ ထည့်လိုက်မယ်။
-      ချက်ချင်း Median ၂၀ အပေါ် Root တက်သွားပြီး ဘယ်ဘက် ၁၀ နဲ့ ညာဘက် ၃၀၊ ၄၀ — Height ၂၊
-      Split ၁ ကြိမ် ဖြစ်သွားတာကို မျက်မြင် တွေ့ရပါပြီ။
-      [[mark:l1-i2]] နောက်တစ်ချက် နှိပ်ပြီး ၅၀ ထည့်လိုက်မယ် — ညာဘက် Page ၃၀၊ ၄၀၊ ၅၀ ပြည့်သွားပါပြီ။
-      [[mark:l1-i3]] တတိယအချက် ၆၀ ထည့်လိုက်တဲ့အခါ ညာဘက် Page ကို ခွဲပြီး Median ၄၀ ကို Root
+      Height ၁၊ Splits ၀ ဖြစ်နေပါတယ်။ t equals 2 ဖြစ်လို့ Page တစ်ပြား အများဆုံး Key ၃ လုံးပဲ ဆံ့ပါတယ်။
+      [[mark:l1-i1]] Insert Next နှိပ်ပြီး ၄၀ ထည့်လိုက်မယ်။ ချက်ချင်း Median ၂၀ အပေါ် Root
+      တက်သွားပြီး ဘယ်ဘက် ၁၀ နဲ့ ညာဘက် ၃၀၊ ၄၀ — Height ၂၊ Split ၁ ကြိမ် ဖြစ်သွားတာကို
+      မျက်မြင် တွေ့ရပါပြီ။
+      [[mark:l1-i2]] နောက်တစ်ချက် နှိပ်ပြီး ၅၀ ထည့်လိုက်မယ် — ညာဘက် Page ၃၀၊ ၄၀၊ ၅၀
+      ပြည့်သွားပြီး Split မလိုဘဲ Inserted 50 ဖြစ်သွားပါပြီ။
+      [[mark:l1-i3]] တတိယအချက် ၆၀ ထည့်လိုက်တဲ့အခါ ညာဘက် Page ကို ကြိုခွဲပြီး Median ၄၀ ကို Root
       ၂၀၊ ၄၀ ထဲ တွန်းတင်လိုက်လို့ Leaf Page ၃ ပြား ဖြစ်သွားပေမဲ့ Height က ၂ အတိုင်းပဲ
       ကျန်နေပါတယ်။
       [[mark:l1-io1]] အခု အောက်အကွက်မှာ Compute I/O နှိပ်ကြည့်မယ်။ ၁ ဘီလီယံ record မှာ
-      Binary Tree က Disk Seek ၃၀ ပြား လိုအပ်ပါတယ်။
-      [[mark:l1-sel]] အခု ဘယ်ဘက် algorithm.js ထဲက bTreeMaxPages ဖန်ရှင်ကို ကြည့်ပါ။
-      [[mark:l1-type]] CLRS Theorem 18.1 အတိုင်း 1 plus floor of log of n plus 1 over 2 divided by
-      log of t ကို အခုပဲ တိုက်ရိုက် ထည့်ရေးလိုက်မယ်။
-      [[mark:l1-io2]] အခု Compute I/O ပြန်နှိပ်ကြည့်မယ်။ [[mark:l1-res]] ကြည့်လိုက်ပါ။
-      B-Tree t equals 512 ဟာ ၁ ဘီလီယံ record ကို Binary Tree ရဲ့ ၃၀ ပြားအစား Disk Page
-      ၄ ပြားတည်းနဲ့ ရှာပေးနိုင်ကြောင်း တိုက်ရိုက် အတည်ပြုလိုက်ပါပြီ။
+      Binary Tree က Disk Seek ၃၀ ပြား လိုအပ်ပြီး B-Tree ကတော့ PENDING ဖြစ်နေပါသေးတယ်။
     sources:
       - {
-          title: "CLRS 4th ed. — Ch. 18.1–18.2 (B-TREE-SPLIT-CHILD & Theorem 18.1)",
+          title: "CLRS 4th ed. — Ch. 18.2 (Interactive B-TREE-SPLIT-CHILD Trace)",
           url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
         }
     actions:
@@ -1027,16 +1229,34 @@ scenes:
         target: { by: testId, value: io-bin }
         textContains: "30 pages"
         retry: { maxAttempts: 3, delayMs: 250 }
+
+  - id: live-theorem18-io-code
+    chapter: လက်တွေ့ Lab အပိုင်း ၂ — CLRS Theorem 18.1 ကုဒ် ဖြည့်ရေးပြီး 30 vs 4 Pages စစ်မယ်
+    narration: >-
+      [[mark:l2-sel]] အခု ဘယ်ဘက် algorithm.js ထဲက bTreeMaxPages ဖန်ရှင်ကို ကြည့်ပါ။ JavaScript မှာ
+      base t logarithm တိုက်ရိုက် မပါပေမဲ့ Change of Base သုံးပြီး Math dot log of n plus 1 over 2
+      ကို Math dot log of t နဲ့ စားကာ Root ၁ ပြား ပေါင်းပေးလိုက်ရုံပါပဲ။
+      [[mark:l2-type]] CLRS Theorem 18.1 အတိုင်း 1 plus floor of log of n plus 1 over 2 divided by
+      log of t ကို အခုပဲ တိုက်ရိုက် ထည့်ရေးလိုက်မယ်။
+      [[mark:l2-io2]] Vite ပြန်တက်လာပြီဆိုတော့ Compute I/O ပြန်နှိပ်ကြည့်မယ်။
+      [[mark:l2-res]] ကြည့်လိုက်ပါ။ B-Tree t equals 512 ဟာ ၁ ဘီလီယံ record ကို Binary Tree ရဲ့
+      ၃၀ ပြားအစား Disk Page ၄ ပြားတည်းနဲ့ ရှာပေးနိုင်ကြောင်း တိုက်ရိုက် အတည်ပြုလိုက်ပါပြီ။
+    sources:
+      - {
+          title: "CLRS 4th ed. — Ch. 18.1 (Theorem 18.1 Implementation)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
       - id: sel-io
         type: editor.select
-        at: { mark: l1-sel }
+        at: { mark: l2-sel }
         target:
           file: algorithm.js
           text: "export function bTreeMaxPages(n, t) {"
           occurrence: 1
       - id: type-io
         type: editor.type
-        at: { mark: l1-type }
+        at: { mark: l2-type }
         cadence: block
         target:
           file: algorithm.js
@@ -1052,7 +1272,7 @@ scenes:
         retry: { maxAttempts: 3, delayMs: 500 }
       - id: click-io2
         type: preview.click
-        at: { mark: l1-io2 }
+        at: { mark: l2-io2 }
         timeoutMs: 5000
         target: { by: testId, value: run-io-btn }
         retry: { maxAttempts: 1, delayMs: 0 }
@@ -1066,7 +1286,7 @@ scenes:
       - {
           id: pt-io,
           type: preview.point,
-          at: { mark: l1-res },
+          at: { mark: l2-res },
           target: { by: testId, value: io-panel },
         }
 

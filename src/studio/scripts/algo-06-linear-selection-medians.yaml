@@ -93,13 +93,13 @@ lesson:
         * { box-sizing: border-box; }
         body {
           margin: 0;
-          background: #0b1120;
-          color: #e2e8f0;
+          background: radial-gradient(circle at 18% 0%, #172033 0%, #0b0f17 68%);
+          color: #f2ede4;
           font-family: "Noto Sans Myanmar", system-ui, -apple-system, sans-serif;
           line-height: 1.4;
         }
         .lab {
-          max-width: 520px;
+          max-width: 500px;
           margin: 0 auto;
           padding: 12px 14px 16px;
           display: flex;
@@ -108,21 +108,22 @@ lesson:
         }
         .eyebrow {
           margin: 0 0 2px;
-          font-size: 10.5px;
-          letter-spacing: 0.06em;
+          font-size: 10px;
+          letter-spacing: 0.1em;
           text-transform: uppercase;
-          color: #38bdf8;
+          color: #e4b363;
           font-weight: 700;
         }
-        h1 { margin: 0; font-size: 16.5px; color: #f8fafc; }
+        h1 { margin: 0; font-size: 16.5px; color: #f6f1e7; }
         .card {
-          background: #131c31;
-          border: 1px solid #1e293b;
-          border-radius: 12px;
+          background: rgba(18, 24, 37, 0.88);
+          border: 1px solid rgba(242, 237, 228, 0.11);
+          border-radius: 14px;
           padding: 10px 12px;
           display: flex;
           flex-direction: column;
           gap: 8px;
+          box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
         }
         .card-head {
           display: flex;
@@ -130,66 +131,85 @@ lesson:
           justify-content: space-between;
           gap: 8px;
         }
-        .card-head h2 { margin: 0; font-size: 13px; color: #f8fafc; }
+        .card-head h2 { margin: 0; font-size: 11.8px; color: #cbd5e1; font-weight: 700; }
         .badge {
-          font-size: 10px;
-          font-weight: 800;
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 9.5px;
+          font-weight: 700;
           padding: 2px 8px;
           border-radius: 999px;
           white-space: nowrap;
           flex-shrink: 0;
         }
-        .badge.info { background: #0c2b4a; color: #7dd3fc; }
-        .badge.pass { background: #14532d; color: #86efac; }
+        .badge.info {
+          background: rgba(110, 181, 255, 0.12);
+          color: #6eb5ff;
+          border: 1px solid rgba(110, 181, 255, 0.34);
+        }
+        .badge.pass {
+          background: rgba(95, 211, 167, 0.12);
+          color: #5fd3a7;
+          border: 1px solid rgba(95, 211, 167, 0.34);
+        }
         .grid5 {
           display: grid;
           grid-template-columns: repeat(5, 1fr);
           gap: 5px;
+          background: #0d1320;
+          border: 1px solid rgba(242, 237, 228, 0.08);
+          border-radius: 10px;
+          padding: 8px;
         }
         .gcell {
-          border-radius: 7px;
-          padding: 6px 2px;
+          border-radius: 6px;
+          padding: 5px 2px;
           text-align: center;
-          font-family: ui-monospace, monospace;
-          font-size: 12px;
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 11.5px;
           font-weight: 700;
-          border: 1px solid #334155;
-          background: #0f172a;
+          border: 1px solid rgba(242, 237, 228, 0.12);
+          background: #151d2e;
           color: #cbd5e1;
           transition: all 0.2s ease;
         }
-        .gcell.med { background: #2e1065; border-color: #a78bfa; color: #ddd6fe; }
-        .gcell.mom { background: #f59e0b; border-color: #fde047; color: #090f1d; font-weight: 900; }
-        .gcell.le { background: #14532d; border-color: #4ade80; color: #dcfce7; }
-        .gcell.ge { background: #450a0a; border-color: #f87171; color: #fee2e2; }
+        .gcell.med { background: rgba(184, 156, 247, 0.16); border-color: #b89cf7; color: #b89cf7; }
+        .gcell.mom { background: #e4b363; border-color: #f0c980; color: #0b0f17; font-weight: 800; }
+        .gcell.le { background: rgba(95, 211, 167, 0.14); border-color: #5fd3a7; color: #5fd3a7; }
+        .gcell.ge { background: rgba(232, 122, 106, 0.14); border-color: #e87a6a; color: #e87a6a; }
         .btn-row { display: flex; gap: 6px; flex-wrap: wrap; }
         .pill, .btn {
-          border: 1px solid #334155;
+          border: 1px solid rgba(242, 237, 228, 0.22);
           border-radius: 8px;
           padding: 5px 9px;
-          font-size: 11px;
-          font-weight: 600;
+          font-size: 10.5px;
+          font-weight: 700;
           cursor: pointer;
-          color: #e2e8f0;
-          background: #0f172a;
+          color: #cbd5e1;
+          background: transparent;
+          white-space: nowrap;
+          flex-shrink: 0;
         }
-        .pill.active { border-color: #38bdf8; background: #0c2b4a; color: #7dd3fc; }
-        .btn.primary { background: #1d4ed8; border-color: #3b82f6; color: #fff; }
+        .pill.active {
+          border-color: rgba(110, 181, 255, 0.5);
+          background: rgba(110, 181, 255, 0.14);
+          color: #6eb5ff;
+        }
+        .btn.primary { background: #e4b363; border-color: #f0c980; color: #0b0f17; }
         .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
         .metric-box {
-          background: #0f172a;
-          border: 1px solid #1e293b;
-          border-radius: 8px;
-          padding: 8px 10px;
+          background: #0d1320;
+          border: 1px solid rgba(242, 237, 228, 0.1);
+          border-radius: 10px;
+          padding: 9px 10px;
           display: flex;
           flex-direction: column;
           gap: 3px;
         }
-        .metric-box small { font-size: 10px; color: #94a3b8; }
-        .metric-box strong { font-size: 16px; font-family: ui-monospace, monospace; }
-        .sub-m { font-size: 11px; color: #94a3b8; font-family: ui-monospace, monospace; }
-        .amber-t { color: #fbbf24; }
-        .green-t { color: #4ade80; }
+        .metric-box small { font-size: 9.8px; color: #94a3b8; }
+        .metric-box strong { font-size: 15px; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+        .sub-m { font-size: 10.5px; color: #94a3b8; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+        .amber-t { color: #e4b363; }
+        .green-t { color: #5fd3a7; }
         .sub { margin: 0; font-size: 11px; color: #94a3b8; }
       algorithm.js: |
         // CLRS 4th ed., Ch. 9.2–9.3 · Erickson Ch. 1.8 · DPV Ch. 2.4
@@ -574,6 +594,150 @@ lesson:
           <text x="116" y="844" class="cite">Algorithm Analysis &amp; Design (Burmese) · Lesson 06 Complete — Try p95 (index 121) in main.js!</text>
         </svg>
 
+    - id: s1b-phase-decay
+      contentType: html
+      name: "Math from Scratch — QuickSelect Phase-Decay Proof (E[Trials] = 2 & Sum = 8n)"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg06p1" cx="20%" cy="10%" r="92%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="56%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid06p1" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg06p1)"/>
+          <rect width="1600" height="900" fill="url(#grid06p1)"/>
+
+          <text x="80" y="74" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="3">MATH FROM SCRATCH · DPV §2.4 PHASE-DECAY PROOF OF QUICKSELECT O(n)</text>
+          <text x="80" y="132" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="40" font-weight="700">QuickSelect ဘာကြောင့် 8n = O(n) ဖြစ်သလဲ — Good Pivot Phase-Decay သက်သေပြချက်</text>
+          <line x1="80" y1="158" x2="1520" y2="158" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Left column: Good Pivot Zone & Expected Trials -->
+          <text x="80" y="208" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">01 · WHAT IS A "GOOD" PIVOT? (MIDDLE 50% ZONE)</text>
+
+          <!-- Sorted range bar divided into 25% | 50% | 25% -->
+          <g transform="translate(80, 240)" font-family="ui-monospace,monospace">
+            <rect x="0" y="0" width="160" height="58" rx="8" fill="rgba(232,122,106,0.14)" stroke="#e87a6a" stroke-width="1.6"/>
+            <text x="80" y="35" text-anchor="middle" fill="#e87a6a" font-size="17" font-weight="700">0–25% BAD</text>
+
+            <rect x="166" y="0" width="320" height="58" rx="8" fill="rgba(95,211,167,0.18)" stroke="#5fd3a7" stroke-width="2.2"/>
+            <text x="326" y="35" text-anchor="middle" fill="#5fd3a7" font-size="19" font-weight="700">25%–75% GOOD PIVOT (Pr = 1/2)</text>
+
+            <rect x="492" y="0" width="160" height="58" rx="8" fill="rgba(232,122,106,0.14)" stroke="#e87a6a" stroke-width="1.6"/>
+            <text x="572" y="35" text-anchor="middle" fill="#e87a6a" font-size="17" font-weight="700">75–100% BAD</text>
+          </g>
+
+          <g transform="translate(80, 336)" font-family="ui-monospace,monospace">
+            <text x="0" y="22" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">• Good Pivot တစ်ခု ရတာနဲ့ ဘယ်ခြမ်း/ညာခြမ်း ဘယ်ဘက်လိုက်လိုက် အရွယ် ≤ (3/4)·n!</text>
+            <text x="0" y="64" fill="#e4b363" font-size="20" font-weight="700">Wait Time for 1 Good Pivot (Coin Flip p = 1/2):</text>
+            <text x="0" y="104" fill="#5fd3a7" font-size="23" font-weight="700">E[Partitions per Phase] = 1 / (1/2) = 2.0 !</text>
+            <text x="0" y="144" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">အကြွေစေ့ပစ်ရင် ခေါင်းတစ်ခါကျဖို့ ပျမ်းမျှ ၂ ခါပဲ ပစ်ရသလို —</text>
+            <text x="0" y="178" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">Phase တစ်ခုမှာ အရွယ် (3/4) ကျုံ့ဖို့ ပျမ်းမျှ Partition ၂ ကြိမ်ပဲ ကြာပါတယ်!</text>
+
+            <line x1="0" y1="218" x2="650" y2="218" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
+            <text x="0" y="262" fill="#6eb5ff" font-size="18" font-weight="700">WHY QUICKSORT IS O(n log n) YET QUICKSELECT IS O(n):</text>
+            <text x="0" y="302" fill="#e87a6a" font-size="19">QuickSort:   T(n) = 2·T(n/2) + n  →  r = 1  →  n log n</text>
+            <text x="0" y="340" fill="#5fd3a7" font-size="19" font-weight="700">QuickSelect: T(n) = 1·T(3n/4) + n →  r = 3/4 →  O(n)!</text>
+          </g>
+
+          <!-- Vertical editorial divider -->
+          <line x1="775" y1="196" x2="775" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Right column: Linearity + Geometric Sum = 8n -->
+          <text x="820" y="208" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">02 · SUMMING ALL PHASES (LINEARITY + GEOMETRIC r = 3/4)</text>
+
+          <g transform="translate(820, 246)" font-family="ui-monospace,monospace">
+            <text x="0" y="22" fill="#cbd5e1" font-size="18">Phase 0 (size ≤ n):         E[work] ≤ 2 · n</text>
+            <rect x="0" y="38" width="520" height="24" rx="4" fill="#6eb5ff"/>
+
+            <text x="0" y="96" fill="#cbd5e1" font-size="18">Phase 1 (size ≤ (3/4)n):    E[work] ≤ 2 · (3/4)n</text>
+            <rect x="0" y="112" width="390" height="24" rx="4" fill="rgba(110,181,255,0.78)"/>
+
+            <text x="0" y="170" fill="#cbd5e1" font-size="18">Phase 2 (size ≤ (3/4)²n):   E[work] ≤ 2 · (9/16)n</text>
+            <rect x="0" y="186" width="292" height="24" rx="4" fill="rgba(110,181,255,0.58)"/>
+
+            <text x="0" y="244" fill="#cbd5e1" font-size="18">Phase 3 (size ≤ (3/4)³n):   E[work] ≤ 2 · (27/64)n</text>
+            <rect x="0" y="260" width="219" height="24" rx="4" fill="rgba(110,181,255,0.40)"/>
+
+            <rect x="0" y="320" width="680" height="162" rx="10" fill="rgba(95,211,167,0.12)" stroke="#5fd3a7" stroke-width="2"/>
+            <text x="24" y="358" fill="#5fd3a7" font-size="19" font-weight="700">BY LINEARITY OF EXPECTATION + MODULE 0 GEOMETRIC SUM:</text>
+            <text x="24" y="400" fill="#f6f1e7" font-size="21" font-weight="700">E[Total] ≤ 2n · (1 + 3/4 + (3/4)² + ...)</text>
+            <text x="24" y="442" fill="#e4b363" font-size="23" font-weight="700">= 2n · [ 1 / (1 − 3/4) ] = 2n · 4 = 8n = O(n)!</text>
+          </g>
+
+          <line x1="80" y1="826" x2="1520" y2="826" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="80" y="860" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">SOURCES: DPV §2.4 (Expected Linear Selection) · Tim Roughgarden Pt. 1 §6.2 · CLRS §9.2</text>
+        </svg>
+
+    - id: s2b-group-size-duel
+      contentType: html
+      name: "Concrete Group-Size Duel — Why Groups of 3 Fail (O(n log n)) While Groups of 5 Succeed (O(n))"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg06p2" cx="20%" cy="10%" r="92%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="56%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid06p2" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg06p2)"/>
+          <rect width="1600" height="900" fill="url(#grid06p2)"/>
+
+          <text x="80" y="74" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="3">CLRS EXERCISE 9.3-1 · GROUP SIZE DUEL (3 vs 5 vs 7) &amp; 25-NODE CHECK</text>
+          <text x="80" y="132" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="40" font-weight="700">ဘာကြောင့် ၃ လုံးစု ရှုံးပြီး ၅ လုံးစုမှ Worst-Case O(n) အောင်မြင်ရသလဲ</text>
+          <line x1="80" y1="158" x2="1520" y2="158" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- 3-Column Comparison: g=3, g=5, g=7 -->
+          <text x="80" y="214" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="18" font-weight="700">GROUP SIZE g = 3  (FAILS!)</text>
+          <text x="80" y="258" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19">Medians array size:  n / 3</text>
+          <text x="80" y="294" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19">Cut guaranteed:      (1/2)·(2/3) = n/3</text>
+          <text x="80" y="330" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19">Worst remaining:     2n / 3</text>
+          <line x1="80" y1="364" x2="500" y2="364" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
+          <text x="80" y="408" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="22" font-weight="700">1/3 + 2/3 = 1.00  (NOT &lt; 1!)</text>
+          <text x="80" y="452" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">အဆင့်တိုင်း အလုပ် 1·n မကျုံ့တော့ဘဲ</text>
+          <text x="80" y="486" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="20" font-weight="700">T(n) = Θ(n log n)!</text>
+
+          <line x1="540" y1="196" x2="540" y2="540" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <text x="580" y="214" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">GROUP SIZE g = 5  (SWEET SPOT ✓)</text>
+          <text x="580" y="258" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19">Medians array size:  n / 5  (0.20n)</text>
+          <text x="580" y="294" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19">Cut guaranteed:      (1/2)·(3/5) = 0.30n</text>
+          <text x="580" y="330" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19">Worst remaining:     7n / 10 (0.70n)</text>
+          <line x1="580" y1="364" x2="1010" y2="364" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
+          <text x="580" y="408" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="22" font-weight="700">0.20 + 0.70 = 0.90 &lt; 1 ✓</text>
+          <text x="580" y="452" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">Geometric r = 0.90 ကျုံ့သွားလို့</text>
+          <text x="580" y="486" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">T(n) ≤ 10·cn = O(n)!</text>
+
+          <line x1="1060" y1="196" x2="1060" y2="540" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <text x="1100" y="214" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="18" font-weight="700">GROUP SIZE g = 7  (ALSO O(n) ✓)</text>
+          <text x="1100" y="258" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19">Medians array size:  n / 7  (0.143n)</text>
+          <text x="1100" y="294" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19">Cut guaranteed:      (1/2)·(4/7) = 2n/7</text>
+          <text x="1100" y="330" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19">Worst remaining:     5n / 7 (0.714n)</text>
+          <line x1="1100" y1="364" x2="1520" y2="364" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
+          <text x="1100" y="408" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="22" font-weight="700">1/7 + 5/7 = 6/7 ≈ 0.857 &lt; 1 ✓</text>
+          <text x="1100" y="452" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">O(n) ရပေမယ့် 7-sort constant ပိုကြီး</text>
+          <text x="1100" y="486" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="20" font-weight="700">5 is smallest odd O(n)!</text>
+
+          <!-- Bottom concrete 25-element check -->
+          <line x1="80" y1="572" x2="1520" y2="572" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="80" y="618" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17" font-weight="700">EXACT CHECK ON OUR 25-ELEMENT LAB GRID (M = 13):</text>
+          <text x="80" y="662" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20">5 column medians: [6, 9, 13, 17, 21]   →   Median-of-Medians M = 13</text>
+          <text x="80" y="704" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">• ဘယ်အပေါ် 3×3 block = 9 လုံး (≤ 13)  ·  ညာအောက် 3×3 block = 9 လုံး (≥ 13)  →  9/25 = 36% ≥ 30%!</text>
+          <text x="80" y="746" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">• ဒါကြောင့် ဘယ်ခြမ်း လွှင့်ပစ်ပစ် အများဆုံး 25 − 9 = 16 လုံးပဲ ကျန်တော့မှာ သင်္ချာအတိအကျ အာမခံ!</text>
+
+          <line x1="80" y1="826" x2="1520" y2="826" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="80" y="860" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">SOURCES: CLRS 4e §9.3 &amp; Exercise 9.3-1 · Jeff Erickson §1.8 (MomSelect)</text>
+        </svg>
+
   whiteboardAssets:
     # Board 1 — Why 1/5 + 7/10 = 9/10 < 1 gives O(n) Geometric Collapse (strictly inside 250..1100, 150..650)
     - {
@@ -748,6 +912,57 @@ scenes:
       - { id: pt-s1-qs, type: slide.point, at: { mark: s1-qs }, target: { x: 0.73, y: 0.48 } }
       - { id: pt-s1-geom, type: slide.point, at: { mark: s1-geom }, target: { x: 0.73, y: 0.72 } }
 
+  - id: math-phase-decay-proof
+    chapter: "Math from Scratch — QuickSelect 8n = O(n) Phase-Decay သက်သေပြချက်"
+    narration: >-
+      [[mark:s1b-open]] QuickSort နဲ့ QuickSelect ဟာ ကုဒ်ပုံစံ အရမ်းတူပေမယ့် ဘာကြောင့် QuickSort က
+      n log n ဖြစ်ပြီး QuickSelect က O of n ဖြစ်သွားသလဲ — DPV အခန်း ၂ ဒသမ ၄ ရဲ့ Phase-Decay
+      သက်သေပြချက်ကို ၁၀ တန်း သင်္ချာအဆင့်ကနေ အတိအကျ တွက်ပြမယ်။
+      [[mark:s1b-good]] ဘယ်ဘက် ဘားတန်းကို ကြည့်ပါ — စီပြီးသား အစဉ်ရဲ့ အလယ် 25 percent ကနေ 75 percent
+      ကြားထဲ ကျတဲ့ Pivot ကို Good Pivot လို့ ခေါ်လိုက်မယ်။ အဲဒီအလယ်ဇုန်က array တစ်ဝက်တိတိ ရှိလို့
+      ကျပန်း Pivot ရွေးတိုင်း Good Pivot ရနိုင်ခြေဟာ တစ်ဝက် — 1 over 2 ဖြစ်ပါတယ်။
+      [[mark:s1b-wait]] Module 0 သင်ခန်းစာ 00c မှာ သင်ခဲ့သလို ဖြစ်နိုင်ခြေ 1 over 2 ရှိတဲ့ အကြွေစေ့ပစ်ရင်
+      ခေါင်းတစ်ခါကျဖို့ ပျမ်းမျှ 1 over 1 half — ၂ ခါပဲ ပစ်ရပါတယ်။ ဒါကြောင့် array အရွယ် 3 over 4
+      ကျုံ့သွားတဲ့ Phase တစ်ခု ပြီးဖို့ ပျမ်းမျှ Partition ၂ ကြိမ်ပဲ ကြာပါတယ်။
+      [[mark:s1b-sum]] အခု ညာဘက်က Phase 0, 1, 2, 3 အလုပ်တွေကို Linearity of Expectation နဲ့ ပေါင်းချလိုက်ပါ —
+      2n times 1 plus 3 over 4 plus 3 over 4 squared ဟာ Geometric Series r equals 3 over 4 ဖြစ်လို့
+      2n times 4 ညီမျှခြင်း 8n — Expected Linear O of n ဖြစ်ကြောင်း လုံးဝ ရှင်းလင်းသွားပါပြီ။
+    sources:
+      - {
+          title: "DPV — Algorithms, §2.4 (Expected Linear-Time Selection Phase-Decay Proof)",
+          url: "https://people.eecs.berkeley.edu/~vazirani/algorithms/chap2.pdf",
+        }
+    actions:
+      - { id: show-s1b, type: slide.show, at: { mark: s1b-open }, slideId: s1b-phase-decay }
+      - { id: pt-s1b-g, type: slide.point, at: { mark: s1b-good }, target: { x: 0.25, y: 0.30 } }
+      - { id: pt-s1b-w, type: slide.point, at: { mark: s1b-wait }, target: { x: 0.25, y: 0.56 } }
+      - { id: pt-s1b-s, type: slide.point, at: { mark: s1b-sum }, target: { x: 0.74, y: 0.54 } }
+
+  - id: bfprt-why-five-and-trace
+    chapter: "လက်တွေ့ တွက်ပြချက် — Group 3 vs 5 vs 7 နှိုင်းယှဉ်ချက်နဲ့ 25-Element Grid စစ်ဆေးခြင်း"
+    narration: >-
+      [[mark:s2b-open]] BFPRT Median-of-Medians သီအိုရီထဲ မဝင်ခင်မှာ CLRS Exercise 9.3-1 ရဲ့
+      အကျော်ကြားဆုံး မေးခွန်း — ဘာကြောင့် ၅ လုံးစုမှ ရတာလဲ၊ ၃ လုံးစုနဲ့ ၇ လုံးစုဆိုရင် ဘာဖြစ်မလဲ —
+      ကိန်းဂဏန်းအတိအကျနဲ့ ယှဉ်တွက်ကြည့်ကြမယ်။
+      [[mark:s2b-g3]] ဘယ်ဘက် Group size 3 ကို ကြည့်ပါ — Median array က n over 3 ဖြစ်ပြီး
+      အများဆုံး ကျန်နိုင်တာ 2n over 3 ဖြစ်လို့ 1 over 3 plus 2 over 3 ဟာ 1.00 တိတိ ဖြစ်သွားပါတယ်။
+      Ratio ၁ ထက် မငယ်လို့ အလွှာတိုင်း အလုပ် n ဖြစ်ပြီး Theta of n log n ပြန်ကျသွားပါတယ်။
+      [[mark:s2b-g57]] အလယ် Group size 5 မှာတော့ Median array 0.20 n နဲ့ ကျန်တာ 0.70 n ပေါင်းရင်
+      0.90 — ၁ အောက် ငယ်သွားလို့ O of n ရသွားပါတယ်။ ညာဘက် Group size 7 လည်း 6 over 7 — 0.857 ဖြစ်လို့
+      O of n ရပေမယ့် ၇ လုံးစီ စီရတဲ့ Constant ပိုကြီးလို့ ၅ ဟာ အကောင်းဆုံး အငယ်ဆုံး မဂဏန်း ဖြစ်ပါတယ်။
+      [[mark:s2b-25]] အောက်ခြေ ၂၅ လုံး Grid မှာ စစ်ကြည့်ရင် M equals 13 ထက် ငယ်တဲ့ 3 by 3 block ၉ လုံးနဲ့
+      ကြီးတဲ့ 3 by 3 block ၉ လုံး — 36 percent ဖယ်ထုတ်နိုင်လို့ ဘယ်ခြမ်းရွေးရွေး ၁၆ လုံးထက် မပိုပါဘူး။
+    sources:
+      - {
+          title: "CLRS 4th ed. — Exercise 9.3-1 (Group Size 3 vs 5 vs 7 Analysis)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: show-s2b, type: slide.show, at: { mark: s2b-open }, slideId: s2b-group-size-duel }
+      - { id: pt-s2b-3, type: slide.point, at: { mark: s2b-g3 }, target: { x: 0.19, y: 0.42 } }
+      - { id: pt-s2b-57, type: slide.point, at: { mark: s2b-g57 }, target: { x: 0.65, y: 0.42 } }
+      - { id: pt-s2b-25, type: slide.point, at: { mark: s2b-25 }, target: { x: 0.48, y: 0.78 } }
+
   - id: bfprt-worst-case-linear
     chapter: BFPRT (1973) Median-of-Medians — Worst-Case O(n) သက်သေပြချက် (CLRS Ch. 9.3)
     narration: >-
@@ -855,29 +1070,19 @@ scenes:
         type: runtime.collapseDock
         at: { afterAction: expect-lab-title }
 
-  - id: live-bfprt-and-quickselect-lab
-    chapter: လက်တွေ့ Lab — BFPRT 5-Group Grid နဲ့ QuickSelect O(n) ကုဒ် ဖြည့်ရေးမယ်
+  - id: live-bfprt-grid-trace
+    chapter: "လက်တွေ့ Lab (အပိုင်း ၁) — BFPRT 5-Group 25-Element Grid ၃၀% Cut မျက်မြင်စစ်ဆေးခြင်း"
     narration: >-
       [[mark:l1-open]] ညာဘက် Live Lab အပေါ်အကွက်မှာ BFPRT ၅ လုံးတစ်စု ၂၅ လုံး ဇယားကို
       ကြည့်ပါ။ တိုင်တိုင်း အပေါ်မှအောက် စီထားပြီး Median အလိုက် ဘယ်မှညာ စီထားပါတယ်။
       [[mark:l1-med]] Mark Medians ခလုတ်ကို နှိပ်လိုက်မယ်။ အလယ်တန်း ၆၊ ၉၊ ၁၃၊ ၁၇၊ ၂၁
-      ခရမ်းရောင် ပေါ်လာပြီး သူတို့ရဲ့ အလယ်ကိန်း Median-of-Medians M ၁၃ က အဝါရောင် တောက်လာပါပြီ။
-      [[mark:l1-cut]] အခု Show 30% Cut ခလုတ်ကို နှိပ်ကြည့်ပါ။ ဘယ်ဘက်အပေါ် အစိမ်း ၉ လုံးဟာ
-      ၁၃ ထက် သေချာပေါက် ငယ်ပြီး၊ ညာဘက်အောက် အနီ ၉ လုံးဟာ ၁၃ ထက် သေချာပေါက် ကြီးနေတာကို
+      ခရမ်းရောင် ပေါ်လာပြီး သူတို့ရဲ့ အလယ်ကိန်း Median-of-Medians M equals 13 က ရွှေရောင် တောက်လာပါပြီ။
+      [[mark:l1-cut]] အခု Show 30% Cut ခလုတ်ကို နှိပ်ကြည့်ပါ။ ဘယ်ဘက်အပေါ် အစိမ်း 3 by 3 block ၉ လုံးဟာ
+      ၁၃ ထက် သေချာပေါက် ငယ်ပြီး၊ ညာဘက်အောက် အနီ 3 by 3 block ၉ လုံးဟာ ၁၃ ထက် သေချာပေါက် ကြီးနေတာကို
       မျက်မြင် တွေ့ရပါပြီ။
-      [[mark:l1-run1]] အခု အောက်အကွက်မှာ ဂဏန်း ၁၂၈ လုံးထဲက Median ၆၄ ခုမြောက်ကို ရှာဖို့
-      Run Selection နှိပ်ကြည့်မယ်။ Merge Sort က အကုန်စီရလို့ နှိုင်းယှဉ်မှု ၇၆၁ ကြိမ်
-      လုပ်ရပြီး Median ၆၄ ကို ရပါတယ်။
-      [[mark:l1-sel]] အခု ဘယ်ဘက် algorithm.js ထဲက quickSelect ဖန်ရှင်ကို ကြည့်ပါ။
-      [[mark:l1-type]] CLRS အခန်း ၉ ဒသမ ၂ အတိုင်း ကျပန်း Pivot နဲ့ Partition လုပ်ပြီး
-      kIndex ရှိတဲ့ ၁ ခြမ်းတည်းကိုပဲ while loop နဲ့ ချုံ့ရှာသွားမယ့် QuickSelect ကို
-      အခုပဲ တိုက်ရိုက် ထည့်ရေးလိုက်မယ်။
-      [[mark:l1-run2]] အခု Run Selection ကို ပြန်နှိပ်ကြည့်မယ်။ [[mark:l1-res]] ကြည့်လိုက်ပါ။
-      QuickSelect ဟာ တစ်ထပ်တည်း EXACT မှန်ကန်တဲ့ Median ၆၄ ကို Merge Sort ရဲ့ ၇၆၁ ကြိမ်အစား
-      နှိုင်းယှဉ်မှု ၃၄၄ ကြိမ်တည်းနဲ့ ရှာပေးလိုက်ပါပြီ။
     sources:
       - {
-          title: "CLRS 4th ed. — Ch. 9.2–9.3 (Randomized-Select & BFPRT 5-Group Grid)",
+          title: "CLRS 4th ed. — Ch. 9.3 (BFPRT 5-Group Grid Visualization)",
           url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
         }
     actions:
@@ -914,6 +1119,26 @@ scenes:
         target: { by: testId, value: bfprt-badge }
         textContains: "30% CUT"
         retry: { maxAttempts: 3, delayMs: 250 }
+
+  - id: live-quickselect-code
+    chapter: "လက်တွေ့ Lab (အပိုင်း ၂) — Merge Sort 761 vs QuickSelect 344 Comparisons ကုဒ်"
+    narration: >-
+      [[mark:l1-run1]] အခု အောက်အကွက်မှာ ဂဏန်း ၁၂၈ လုံးထဲက Median ၆၄ ခုမြောက်ကို ရှာဖို့
+      Run Selection နှိပ်ကြည့်မယ်။ Merge Sort က အကုန်စီရလို့ နှိုင်းယှဉ်မှု ၇၆၁ ကြိမ်
+      လုပ်ရပြီး Median ၆၄ ကို ရပါတယ်။
+      [[mark:l1-sel]] အခု ဘယ်ဘက် algorithm.js ထဲက quickSelect ဖန်ရှင်ကို ကြည့်ပါ။
+      [[mark:l1-type]] CLRS အခန်း ၉ ဒသမ ၂ အတိုင်း ကျပန်း Pivot နဲ့ Partition လုပ်ပြီး
+      kIndex ရှိတဲ့ ၁ ခြမ်းတည်းကိုပဲ while loop နဲ့ ချုံ့ရှာသွားမယ့် QuickSelect ကို
+      အခုပဲ တိုက်ရိုက် ထည့်ရေးလိုက်မယ် — Tail-loop ဖြစ်လို့ Stack Space O of 1 တည်းပါ။
+      [[mark:l1-run2]] ကဲ၊ Run Selection ကို ပြန်နှိပ်ကြည့်မယ်။ [[mark:l1-res]] ကြည့်လိုက်ပါ။
+      QuickSelect ဟာ တစ်ထပ်တည်း မှန်ကန်တဲ့ Median ၆၄ ကို Merge Sort ရဲ့ ၇၆၁ ကြိမ်အစား
+      နှိုင်းယှဉ်မှု ၃၄၄ ကြိမ်တည်းနဲ့ — ၅၅ ရာခိုင်နှုန်း သက်သာစွာ — ရှာပေးလိုက်ပါပြီ။
+    sources:
+      - {
+          title: "CLRS 4th ed. — Ch. 9.2 (Randomized-Select Implementation)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
       - id: click-sel1
         type: preview.click
         at: { mark: l1-run1 }

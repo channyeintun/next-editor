@@ -101,13 +101,13 @@ lesson:
         * { box-sizing: border-box; }
         body {
           margin: 0;
-          background: #0b1120;
-          color: #e2e8f0;
+          background: radial-gradient(circle at 18% 0%, #172033 0%, #0b0f17 68%);
+          color: #f2ede4;
           font-family: "Noto Sans Myanmar", system-ui, -apple-system, sans-serif;
           line-height: 1.4;
         }
         .lab {
-          max-width: 520px;
+          max-width: 500px;
           margin: 0 auto;
           padding: 12px 14px 16px;
           display: flex;
@@ -116,21 +116,22 @@ lesson:
         }
         .eyebrow {
           margin: 0 0 2px;
-          font-size: 10.5px;
-          letter-spacing: 0.06em;
+          font-size: 10px;
+          letter-spacing: 0.1em;
           text-transform: uppercase;
-          color: #38bdf8;
+          color: #e4b363;
           font-weight: 700;
         }
-        h1 { margin: 0; font-size: 16.5px; color: #f8fafc; }
+        h1 { margin: 0; font-size: 16.5px; color: #f6f1e7; }
         .card {
-          background: #131c31;
-          border: 1px solid #1e293b;
-          border-radius: 12px;
+          background: rgba(18, 24, 37, 0.88);
+          border: 1px solid rgba(242, 237, 228, 0.11);
+          border-radius: 14px;
           padding: 10px 12px;
           display: flex;
           flex-direction: column;
           gap: 8px;
+          box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
         }
         .card-head {
           display: flex;
@@ -138,78 +139,89 @@ lesson:
           justify-content: space-between;
           gap: 8px;
         }
-        .card-head h2 { margin: 0; font-size: 13px; color: #f8fafc; }
+        .card-head h2 { margin: 0; font-size: 11.8px; color: #cbd5e1; font-weight: 700; }
         .badge {
-          font-size: 10px;
-          font-weight: 800;
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 9.5px;
+          font-weight: 700;
           padding: 2px 8px;
           border-radius: 999px;
           white-space: nowrap;
           flex-shrink: 0;
         }
-        .badge.pass { background: #14532d; color: #86efac; }
-        .legend { display: flex; gap: 10px; font-size: 11px; color: #94a3b8; flex-wrap: wrap; }
-        .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 4px; }
-        .dot.g { background: #22c55e; }
-        .dot.r { background: #ef4444; }
-        .dot.y { background: #fbbf24; }
+        .badge.pass {
+          background: rgba(95, 211, 167, 0.12);
+          color: #5fd3a7;
+          border: 1px solid rgba(95, 211, 167, 0.34);
+        }
+        .legend { display: flex; gap: 10px; font-size: 10.5px; color: #94a3b8; flex-wrap: wrap; }
+        .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; margin-right: 4px; }
+        .dot.g { background: #5fd3a7; }
+        .dot.r { background: #e87a6a; }
+        .dot.y { background: #e4b363; }
         .cells {
           display: grid;
           grid-template-columns: repeat(8, 1fr);
           gap: 5px;
+          background: #0d1320;
+          border: 1px solid rgba(242, 237, 228, 0.08);
+          border-radius: 10px;
+          padding: 10px 8px;
         }
         .cell {
-          border-radius: 8px;
-          padding: 10px 2px;
+          border-radius: 7px;
+          padding: 9px 2px;
           text-align: center;
-          font-family: ui-monospace, monospace;
-          font-size: 14px;
-          font-weight: 800;
-          border: 1.5px solid #334155;
-          background: #1e293b;
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 13.5px;
+          font-weight: 700;
+          border: 1.2px solid rgba(242, 237, 228, 0.14);
+          background: #151d2e;
           color: #cbd5e1;
           transition: all 0.2s ease;
         }
-        .cell.le { background: #14532d; border-color: #4ade80; color: #dcfce7; }
-        .cell.gt { background: #450a0a; border-color: #f87171; color: #fee2e2; }
-        .cell.piv { background: #f59e0b; border-color: #fde047; color: #090f1d; transform: translateY(-3px); }
-        .cell.cur { box-shadow: 0 0 0 2px #38bdf8; }
+        .cell.le { background: rgba(95, 211, 167, 0.14); border-color: #5fd3a7; color: #5fd3a7; }
+        .cell.gt { background: rgba(232, 122, 106, 0.14); border-color: #e87a6a; color: #e87a6a; }
+        .cell.piv { background: #e4b363; border-color: #f0c980; color: #0b0f17; transform: translateY(-2px); }
+        .cell.cur { box-shadow: 0 0 0 1.8px #6eb5ff; }
         .row-between {
           display: flex;
           align-items: center;
           justify-content: space-between;
           gap: 6px;
         }
-        .mono-s { font-family: ui-monospace, monospace; font-size: 11px; color: #94a3b8; }
-        .btn-row { display: flex; gap: 5px; }
+        .mono-s { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 10px; color: #94a3b8; }
+        .btn-row { display: flex; gap: 5px; flex-shrink: 0; }
         .btn {
-          border: 1px solid #334155;
-          border-radius: 7px;
+          border: 1px solid rgba(242, 237, 228, 0.22);
+          border-radius: 8px;
           padding: 5px 9px;
-          font-size: 11px;
-          font-weight: 600;
+          font-size: 10.5px;
+          font-weight: 700;
           cursor: pointer;
-          color: #e2e8f0;
-          background: #0f172a;
+          color: #cbd5e1;
+          background: transparent;
+          white-space: nowrap;
+          flex-shrink: 0;
         }
-        .btn.primary { background: #1d4ed8; border-color: #3b82f6; color: #fff; }
-        .btn.accent { background: #0f766e; border-color: #14b8a6; color: #fff; }
-        .btn.ghost { background: #1e293b; }
+        .btn.primary { background: #e4b363; border-color: #f0c980; color: #0b0f17; }
+        .btn.accent { background: rgba(95, 211, 167, 0.14); border-color: rgba(95, 211, 167, 0.4); color: #5fd3a7; }
+        .btn.ghost { background: transparent; color: #94a3b8; }
         .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
         .metric-box {
-          background: #0f172a;
-          border: 1px solid #1e293b;
-          border-radius: 8px;
-          padding: 8px 10px;
+          background: #0d1320;
+          border: 1px solid rgba(242, 237, 228, 0.1);
+          border-radius: 10px;
+          padding: 9px 10px;
           display: flex;
           flex-direction: column;
           gap: 3px;
         }
-        .metric-box small { font-size: 10px; color: #94a3b8; }
-        .metric-box strong { font-size: 16px; font-family: ui-monospace, monospace; }
-        .sub-m { font-size: 11px; color: #94a3b8; font-family: ui-monospace, monospace; }
-        .red-t { color: #f87171; }
-        .green-t { color: #4ade80; }
+        .metric-box small { font-size: 9.8px; color: #94a3b8; }
+        .metric-box strong { font-size: 15px; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+        .sub-m { font-size: 10.5px; color: #94a3b8; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+        .red-t { color: #e87a6a; }
+        .green-t { color: #5fd3a7; }
         .sub { margin: 0; font-size: 11px; color: #94a3b8; }
       algorithm.js: |
         // CLRS 4th ed., Ch. 7.1–7.3 — Lomuto Partition & Randomized QuickSort
@@ -676,6 +688,103 @@ lesson:
           <text x="116" y="844" class="cite">Algorithm Analysis &amp; Design (Burmese) · Lesson 05 Complete — Change the RNG seed in algorithm.js!</text>
         </svg>
 
+    - id: s3b-concrete-trace
+      contentType: html
+      name: "Concrete 4-Element Hand-Trace of Pair Comparison Probabilities (Before General Proof)"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg05tr" cx="20%" cy="10%" r="92%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="56%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid05tr" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg05tr)"/>
+          <rect width="1600" height="900" fill="url(#grid05tr)"/>
+
+          <text x="80" y="74" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="3">CONCRETE HAND-TRACE BEFORE GENERAL PROOF · n = 4 ELEMENTS</text>
+          <text x="80" y="132" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="40" font-weight="700">Σ ကြီးတွေ မတွက်ခင် [10, 20, 30, 40] ၄ လုံးတည်းပေါ် လက်တွေ့ တွက်ကြည့်မယ်</text>
+          <line x1="80" y1="158" x2="1520" y2="158" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Left column: All 6 pairs enumerated explicitly -->
+          <text x="80" y="208" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">ALL C(4, 2) = 6 PAIRS OF SORTED RANKS z₁=10, z₂=20, z₃=30, z₄=40</text>
+
+          <g transform="translate(80, 238)" font-family="ui-monospace,monospace">
+            <text x="16" y="24" fill="#94a3b8" font-size="15" font-weight="700">PAIR (z_i, z_j)</text>
+            <text x="210" y="24" fill="#94a3b8" font-size="15" font-weight="700">SUBSET Z_ij</text>
+            <text x="410" y="24" fill="#e4b363" font-size="15" font-weight="700">Pr[COMPARED]</text>
+            <text x="570" y="24" fill="#94a3b8" font-size="15" font-weight="700">WHY?</text>
+            <line x1="0" y1="36" x2="730" y2="36" stroke="rgba(242,237,228,0.18)" stroke-width="1"/>
+
+            <rect x="0" y="48" width="730" height="54" rx="7" fill="rgba(95,211,167,0.09)" stroke="rgba(95,211,167,0.3)" stroke-width="1"/>
+            <text x="16" y="81" fill="#f6f1e7" font-size="17" font-weight="700">(10, 20)  d=1</text>
+            <text x="210" y="81" fill="#cbd5e1" font-size="17">{10, 20} (size 2)</text>
+            <text x="430" y="81" fill="#5fd3a7" font-size="18" font-weight="700">2/2 = 1.00</text>
+            <text x="570" y="81" fill="#cbd5e1" font-size="15">No middle blocker!</text>
+
+            <rect x="0" y="112" width="730" height="54" rx="7" fill="rgba(95,211,167,0.09)" stroke="rgba(95,211,167,0.3)" stroke-width="1"/>
+            <text x="16" y="145" fill="#f6f1e7" font-size="17" font-weight="700">(20, 30)  d=1</text>
+            <text x="210" y="145" fill="#cbd5e1" font-size="17">{20, 30} (size 2)</text>
+            <text x="430" y="145" fill="#5fd3a7" font-size="18" font-weight="700">2/2 = 1.00</text>
+            <text x="570" y="145" fill="#cbd5e1" font-size="15">Adjacent → ALWAYS!</text>
+
+            <rect x="0" y="176" width="730" height="54" rx="7" fill="rgba(95,211,167,0.09)" stroke="rgba(95,211,167,0.3)" stroke-width="1"/>
+            <text x="16" y="209" fill="#f6f1e7" font-size="17" font-weight="700">(30, 40)  d=1</text>
+            <text x="210" y="209" fill="#cbd5e1" font-size="17">{30, 40} (size 2)</text>
+            <text x="430" y="209" fill="#5fd3a7" font-size="18" font-weight="700">2/2 = 1.00</text>
+            <text x="570" y="209" fill="#cbd5e1" font-size="15">Adjacent → ALWAYS!</text>
+
+            <rect x="0" y="240" width="730" height="54" rx="7" fill="rgba(110,181,255,0.09)" stroke="rgba(110,181,255,0.3)" stroke-width="1"/>
+            <text x="16" y="273" fill="#f6f1e7" font-size="17" font-weight="700">(10, 30)  d=2</text>
+            <text x="210" y="273" fill="#cbd5e1" font-size="17">{10, 20, 30} (3)</text>
+            <text x="430" y="273" fill="#6eb5ff" font-size="18" font-weight="700">2/3 = 0.67</text>
+            <text x="570" y="273" fill="#e87a6a" font-size="15">20 splits them!</text>
+
+            <rect x="0" y="304" width="730" height="54" rx="7" fill="rgba(110,181,255,0.09)" stroke="rgba(110,181,255,0.3)" stroke-width="1"/>
+            <text x="16" y="337" fill="#f6f1e7" font-size="17" font-weight="700">(20, 40)  d=2</text>
+            <text x="210" y="337" fill="#cbd5e1" font-size="17">{20, 30, 40} (3)</text>
+            <text x="430" y="337" fill="#6eb5ff" font-size="18" font-weight="700">2/3 = 0.67</text>
+            <text x="570" y="337" fill="#e87a6a" font-size="15">30 splits them!</text>
+
+            <rect x="0" y="368" width="730" height="54" rx="7" fill="rgba(228,179,99,0.10)" stroke="rgba(228,179,99,0.36)" stroke-width="1"/>
+            <text x="16" y="401" fill="#f6f1e7" font-size="17" font-weight="700">(10, 40)  d=3</text>
+            <text x="210" y="401" fill="#cbd5e1" font-size="17">{10,20,30,40} (4)</text>
+            <text x="430" y="401" fill="#e4b363" font-size="18" font-weight="700">2/4 = 0.50</text>
+            <text x="570" y="401" fill="#e87a6a" font-size="15">20 or 30 splits!</text>
+          </g>
+
+          <!-- Vertical editorial divider -->
+          <line x1="845" y1="196" x2="845" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Right column: Sum & Intuition -->
+          <text x="890" y="208" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">ADD ALL 6 BY LINEARITY OF EXPECTATION!</text>
+
+          <g transform="translate(890, 246)" font-family="ui-monospace,monospace">
+            <text x="0" y="24" fill="#f6f1e7" font-size="22" font-weight="700">E[Comps(n=4)] = 3·(1) + 2·(2/3) + 1·(1/2)</text>
+            <text x="0" y="68" fill="#5fd3a7" font-size="25" font-weight="700">= 3 + 1.333 + 0.500 = 4.833 comps!</text>
+
+            <line x1="0" y1="106" x2="620" y2="106" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
+
+            <text x="0" y="150" fill="#e4b363" font-size="18" font-weight="700">THE KEY INTUITION YOU JUST DISCOVERED:</text>
+            <text x="0" y="192" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">1. ကပ်နေတဲ့ အတွဲတွေ (10,20) ဟာ 100% နှိုင်းယှဉ်မိ</text>
+            <text x="0" y="230" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">2. ဝေးလေလေ ကြားထဲက Pivot ဝင်ခွဲဖို့ အခွင့်အရေး များလေ!</text>
+            <text x="0" y="268" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">3. n ကြီးလာရင် အဝေးအတွဲ အများစုဟာ 2/k ဖြစ်ပြီး</text>
+            <text x="0" y="302" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">   တစ်ခါမှတောင် မတွေ့လိုက်ရဘဲ ကျော်သွားကြတာပါ!</text>
+
+            <rect x="0" y="340" width="620" height="118" rx="10" fill="rgba(110,181,255,0.10)" stroke="#6eb5ff" stroke-width="1.6"/>
+            <text x="20" y="376" fill="#6eb5ff" font-size="17" font-weight="700">COMPARE n = 4 WORST vs EXPECTED:</text>
+            <text x="20" y="410" fill="#e87a6a" font-size="18">Worst-case (sorted):  4×3/2 = 6.00 comparisons</text>
+            <text x="20" y="442" fill="#5fd3a7" font-size="18">Randomized Expected:  4.833 (and at n=64: 2,016 → 356!)</text>
+          </g>
+
+          <line x1="80" y1="826" x2="1520" y2="826" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="80" y="860" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">SOURCES: CLRS 4e §7.4.2 · Tim Roughgarden Pt. 1 Ch. 5 (Worked Pair-Probability Table)</text>
+        </svg>
+
   whiteboardAssets:
     # Board 1 — Lomuto Partition 4-Region Loop Invariant (strictly inside 250..1100, 150..650)
     - {
@@ -880,6 +989,32 @@ scenes:
       - { id: pt-s2-lin, type: slide.point, at: { mark: s2-lin }, target: { x: 0.50, y: 0.56 } }
       - { id: pt-s2-harm, type: slide.point, at: { mark: s2-harm }, target: { x: 0.80, y: 0.62 } }
 
+  - id: concrete-four-element-trace
+    chapter: "လက်တွေ့ တွက်ပြချက် — Σ မတွက်ခင် [10, 20, 30, 40] အတွဲ ၆ တွဲလုံး စစ်ကြည့်ခြင်း"
+    narration: >-
+      [[mark:s3b-open]] Double Sigma သင်္ကေတကြီးတွေဆီ မသွားခင်မှာ ကိန်း ၄ လုံးတည်း — 10, 20, 30, 40 —
+      ပေါ်မှာ QuickSort က ဘယ်အတွဲတွေကို နှိုင်းယှဉ်မိနိုင်သလဲ အတွဲ ၆ တွဲလုံး လက်တွေ့ အတိအကျ တွက်ကြည့်ရအောင်။
+      [[mark:s3b-adj]] ပထမ အစိမ်းရောင် ကပ်နေတဲ့ ၃ တွဲ — 10 နဲ့ 20၊ 20 နဲ့ 30၊ 30 နဲ့ 40 — ကို ကြည့်ပါ။
+      သူတို့ကြားထဲမှာ ဝင်ခွဲမယ့် အလယ်ကိန်း တစ်ခုမှ မရှိလို့ ဘယ် Pivot ပဲ ရွေးရွေး 2 over 2 — 100 percent
+      မဖြစ်မနေ နှိုင်းယှဉ်မိကြပါတယ်။
+      [[mark:s3b-far]] အခု အပြာရောင် ၂ တွဲ — 10 နဲ့ 30 ကြားမှာ 20 ရှိနေပါတယ်။ 10, 20, 30 သုံးလုံးထဲက
+      20 ကို အရင်ဆုံး Pivot ရွေးမိရင် 10 က ဘယ်ခြမ်း၊ 30 က ညာခြမ်း ကွဲသွားပြီး သူတို့ ၂ လုံး
+      တစ်ခါမှ မနှိုင်းယှဉ်မိတော့ပါဘူး — ဒါကြောင့် နှိုင်းယှဉ်မိနိုင်ခြေက 2 over 3 ပဲ ကျန်ပါတယ်။
+      10 နဲ့ 40 အတွဲဆိုရင် 20 သို့မဟုတ် 30 ဝင်ခွဲနိုင်လို့ 2 over 4 — တစ်ဝက်တိတိပဲ ရှိပါတော့တယ်။
+      [[mark:s3b-sum]] ညာဘက်မှာ Linearity of Expectation နဲ့ ၆ တွဲလုံး ပေါင်းချလိုက်ရင် 3 plus 1.333 plus 0.5 —
+      စုစုပေါင်း ပျမ်းမျှ 4.833 ကြိမ်တိတိ ထွက်လာပါတယ်။ အခု ဒီအတွေးလေးကို n လုံးအတွက် ချဲ့လိုက်တာနဲ့
+      CLRS ရဲ့ နာမည်ကြီး 2 n ln n သက်သေပြချက်က အလိုအလျောက် ရှင်းလင်းသွားပါပြီ။
+    sources:
+      - {
+          title: "Tim Roughgarden — Algorithms Illuminated, Part 1, §5.5 (Decomposition Principle Concrete Trace)",
+          url: "https://www.algorithmsilluminated.org/",
+        }
+    actions:
+      - { id: show-s3b, type: slide.show, at: { mark: s3b-open }, slideId: s3b-concrete-trace }
+      - { id: pt-s3b-adj, type: slide.point, at: { mark: s3b-adj }, target: { x: 0.28, y: 0.42 } }
+      - { id: pt-s3b-far, type: slide.point, at: { mark: s3b-far }, target: { x: 0.28, y: 0.68 } }
+      - { id: pt-s3b-sum, type: slide.point, at: { mark: s3b-sum }, target: { x: 0.76, y: 0.44 } }
+
   - id: quicksort-proof-and-partition
     chapter: CLRS Ch. 7.4.2 2/(j−i+1) သက်သေပြချက်နဲ့ Lomuto Partition Invariant
     narration: >-
@@ -969,29 +1104,22 @@ scenes:
         type: runtime.collapseDock
         at: { afterAction: expect-lab-title }
 
-  - id: live-partition-and-adversary-race
-    chapter: လက်တွေ့ Lab — Lomuto Partition Trace နဲ့ Randomized Pivot Code ထည့်ရေးမယ်
+  - id: live-lomuto-trace
+    chapter: "လက်တွေ့ Lab (အပိုင်း ၁) — CLRS Fig. 7.1 Lomuto Partition Invariant တစ်ဆင့်ချင်း စစ်ဆေးခြင်း"
     narration: >-
       [[mark:l1-open]] ညာဘက် Live Lab အပေါ်အကွက်မှာ CLRS Figure 7.1 ရဲ့ array ၂၊ ၈၊ ၇၊ ၁၊ ၃၊ ၅၊
-      ၆၊ ၄ — pivot ၄ ကို တစ်ဆင့်ချင်း စမ်းကြည့်မယ်။ [[mark:l1-s1]] Step j ကို ပထမတစ်ချက်
-      နှိပ်လိုက်ပါ။ ၂ က ၄ ထက် ငယ်လို့ အစိမ်းရောင် zone ထဲ ဝင်သွားပြီး i ၀ ဖြစ်သွားပါပြီ။
-      [[mark:l1-s2]] နောက်တစ်ချက် ထပ်နှိပ်မယ် — ၈ က ၄ ထက် ကြီးလို့ အနီရောင် zone ထဲ ရောက်သွားပါတယ်။
-      [[mark:l1-fin]] Finish နှိပ်ပြီး Partition တစ်ခုလုံး ပြီးအောင် run ကြည့်လိုက်မယ်။ ကြည့်ပါ —
-      pivot ၄ ဟာ index ၃ နေရာမှာ သော့ခတ်သွားပြီး၊ ဘယ်ဘက် ၂၊ ၁၊ ၃ အားလုံး ၄ ထက် ငယ်ကာ ညာဘက်
-      ၇၊ ၅၊ ၆၊ ၈ အားလုံး ၄ ထက် ကြီးနေလို့ Invariant PASS ဖြစ်နေပါပြီ။
-      [[mark:l1-race1]] အခု အောက်အကွက်မှာ Sorted Input ၁ ကနေ ၆၄ အထိပေါ် Run Race နှိပ်ကြည့်မယ်။
-      ကြည့်လိုက်ပါ — Deterministic Last-Pivot ဟာ Comparisons ၂,၀၁၆ ကြိမ်နဲ့ Recursion Depth
-      ၆၃ ထပ်အထိ ပေါက်ကွဲသွားပါပြီ။
-      [[mark:l1-sel]] အခု ဘယ်ဘက် algorithm.js ထဲက quickSortRandomized ဖန်ရှင်ကို ကြည့်ပါ။
-      [[mark:l1-type]] CLRS အခန်း ၇ ဒသမ ၃ အတိုင်း lo နဲ့ hi ကြားထဲက ကျပန်း index p ကို ရွေးပြီး
-      A of hi နဲ့ လဲလိုက်တဲ့ Randomized Pivot QuickSort ကို အခုပဲ တိုက်ရိုက် ရေးထည့်လိုက်မယ်။
-      [[mark:l1-race2]] အခု Run Race ကို ပြန်နှိပ်ကြည့်မယ်။ [[mark:l1-res]] ကြည့်လိုက်ပါ။
-      တူညီတဲ့ Sorted Input ၁ ကနေ ၆၄ ပေါ်မှာတောင် Randomized Pivot ဟာ ၂,၀၁၆ ကြိမ်ကနေ
-      ၃၅၆ ကြိမ်တည်းနဲ့ — Recursion Depth ၆၃ ထပ်ကနေ ၁၁ ထပ်တည်းအထိ ချက်ချင်း ထိုးကျသွားပါပြီ။
-      Randomization တစ်ကြောင်းတည်းက Sorted Adversary ကို လုံးဝ အနိုင်ယူလိုက်တာ ဖြစ်ပါတယ်။
+      ၆၊ ၄ — pivot ၄ ကို တစ်ဆင့်ချင်း ခွဲကြည့်ပြီး 4-Region Invariant မပျက်ကြောင်း စစ်ဆေးကြမယ်။
+      [[mark:l1-s1]] Step j ကို ပထမတစ်ချက် နှိပ်လိုက်ပါ။ j equals 0 က ၂ ဟာ pivot ၄ ထက် ငယ်လို့
+      i ကို ၀ တိုးပြီး အစိမ်းရောင် less-than-or-equal zone ထဲ ထည့်လိုက်ပါပြီ။
+      [[mark:l1-s2]] နောက်တစ်ချက် ထပ်နှိပ်မယ် — j equals 1 က ၈ ဟာ pivot ၄ ထက် ကြီးလို့ i မတိုးဘဲ
+      အနီရောင် greater-than zone ထဲမှာပဲ ထားခဲ့ပြီး j ကို ရှေ့တိုးသွားပါတယ်။
+      [[mark:l1-fin]] အခု Finish နှိပ်ပြီး Partition တစ်ခုလုံး ပြီးအောင် run ကြည့်လိုက်မယ်။ ကြည့်ပါ —
+      နောက်ဆုံးအဆင့်မှာ pivot ၄ ကို A of i plus 1 နဲ့ လဲလိုက်တာနဲ့ pivot ၄ ဟာ index 3 နေရာမှာ
+      သော့ခတ်သွားပြီး၊ ဘယ်ဘက် ၂၊ ၁၊ ၃ အားလုံး ၄ ထက် ငယ်ကာ ညာဘက် ၇၊ ၅၊ ၆၊ ၈ အားလုံး ၄ ထက်
+      ကြီးနေလို့ Invariant PASS ဖြစ်နေပါပြီ။
     sources:
       - {
-          title: "CLRS 4th ed. — Ch. 7.1 (Fig. 7.1) & Ch. 7.3 (Randomized Version of Quicksort)",
+          title: "CLRS 4th ed. — Ch. 7.1 (Fig. 7.1 Lomuto Partition Trace)",
           url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
         }
     actions:
@@ -1041,6 +1169,26 @@ scenes:
         target: { by: testId, value: part-status }
         textContains: "index 3"
         retry: { maxAttempts: 3, delayMs: 250 }
+
+  - id: live-adversary-race-and-code
+    chapter: "လက်တွေ့ Lab (အပိုင်း ၂) — Sorted Adversary Race နဲ့ Randomized Pivot Code ထည့်ရေးခြင်း"
+    narration: >-
+      [[mark:l1-race1]] အခု အောက်အကွက်မှာ Sorted Input ၁ ကနေ ၆၄ အထိပေါ် Run Race နှိပ်ကြည့်မယ်။
+      ကြည့်လိုက်ပါ — Deterministic Last-Pivot ဟာ အဆိုးဆုံး 64 times 63 over 2 ညီမျှခြင်း Comparisons
+      ၂,၀၁၆ ကြိမ်နဲ့ Recursion Depth ၆၃ ထပ်အထိ ပေါက်ကွဲသွားပါပြီ။
+      [[mark:l1-sel]] အခု ဘယ်ဘက် algorithm.js ထဲက quickSortRandomized ဖန်ရှင်ကို ကြည့်ပါ။
+      [[mark:l1-type]] CLRS အခန်း ၇ ဒသမ ၃ အတိုင်း lo နဲ့ hi ကြားထဲက ကျပန်း index p ကို ရွေးပြီး
+      A of hi နဲ့ swap လုပ်လိုက်တဲ့ Randomized Pivot QuickSort ကို အခုပဲ တိုက်ရိုက် ရေးထည့်လိုက်မယ်။
+      [[mark:l1-race2]] ကဲ၊ Run Race ကို ပြန်နှိပ်ကြည့်မယ်။ [[mark:l1-res]] ကြည့်လိုက်ပါ။
+      တူညီတဲ့ Sorted Input ၁ ကနေ ၆၄ ပေါ်မှာတောင် Randomized Pivot ဟာ ၂,၀၁၆ ကြိမ်ကနေ
+      ၃၅၆ ကြိမ်တည်းနဲ့ — ၈၂ ရာခိုင်နှုန်း ကျဆင်းပြီး — Recursion Depth ၆၃ ထပ်ကနေ ၁၁ ထပ်တည်းအထိ
+      ချက်ချင်း ထိုးကျသွားပါပြီ။ Swap တစ်ကြောင်းတည်းက ဘယ် Adversary Input ကိုမဆို အနိုင်ယူလိုက်တာ ဖြစ်ပါတယ်။
+    sources:
+      - {
+          title: "CLRS 4th ed. — Ch. 7.3 (Randomized Version of Quicksort)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
       - id: click-qs1
         type: preview.click
         at: { mark: l1-race1 }

@@ -420,10 +420,12 @@ lesson:
         - **Dynamic Table Doubling:** `Φ(D) = 2·size − cap ≥ 0` ထားပါ။
           - Normal push (`size < cap`): `ĉ = 1 + 2 = 3`
           - Resize push (`size = cap = k`, doubles to `2k`): `c = k + 1`, `ΔΦ = 2 − k` ⇒ `ĉ = (k + 1) + (2 − k) = 3`!
+          - Concrete 9-push check: `Σ c_i = 24`, `Σ ĉ_i = 26`, `Φ(9) − Φ(0) = 2` (`26 = 24 + 2` exact!).
+        - **Linear `+4` vs Doubling `2×` on `n = 64`:** Linear copies `1+5+9+…+61 = 496` + `64` writes `= 560 ops` (`Θ(n²)`), vs Doubling copies `1+2+4+8+16+32 = 63` + `64` writes `= 127 ops` (`< 2n`)!
 
         ## ၃။ Shrink-at-1/2 Thrashing vs Shrink-at-1/4 Hysteresis (CLRS Ch. 16.4)
         - Half full မှာ shrink လုပ်ရင် boundary မှာ push/pop တစ်လှည့်စီလုပ်တိုင်း `Θ(n)` resize ဖြစ် (Thrashing!)။
-        - `size = cap / 4` ရောက်မှ `cap / 2` သို့ လျှော့ပေးလျှင် `O(1)` amortized ထိန်းထားနိုင်!
+        - `size = cap / 4` ရောက်မှ `cap / 2` သို့ လျှော့ပေးပြီး Piecewise Potential `Φ = 2n − cap` (`α ≥ ½`) / `Φ = cap/2 − n` (`α < ½`) သုံးလျှင် `O(1)` amortized ထိန်းထားနိုင်!
 
         ## ၄။ ကိုယ်တိုင် စမ်းသပ်ရန် (Pause & Try)
         - `algorithm.js` ထဲက `DUEL_PUSHES = 64` ကို `512` ပြောင်းပြီး Simulate နှိပ်ကြည့်ပါ — Linear (+4) က `33,280` ops ပေါက်ကွဲချိန် Doubling က `1,023` ops (`< 2n`) သာ ရှိနေတာ စစ်ဆေးပါ!
@@ -526,6 +528,81 @@ lesson:
           <text x="90" y="842" class="cite">Books: CLRS 4th ed., Ch. 16.1–16.3 · Robert E. Tarjan, "Amortized Computational Complexity" (SIAM 1985) · Erickson Ch. 10</text>
         </svg>
 
+    - id: s1b-push-ledger-trace
+      contentType: html
+      name: "Dynamic Table 9-Push လက်တွက် Ledger ဇယား & Binary Counter 8-Step Φ Trace"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="a09-bg1" cx="18%" cy="6%" r="85%">
+              <stop offset="0%" stop-color="#172033"/>
+              <stop offset="68%" stop-color="#0b0f17"/>
+            </radialGradient>
+            <pattern id="a09-grid1" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.038)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <style>
+            .title{font:700 41px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .h2{font:700 23px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .body{font:500 18.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .math{font:700 19.5px ui-monospace,"SF Mono",Menlo,monospace;fill:#e4b363}
+            .tag{font:700 16px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:1.8px}
+            .cite{font:600 16px system-ui,sans-serif;fill:#94a3b8}
+          </style>
+          <rect width="1600" height="900" fill="url(#a09-bg1)"/>
+          <rect width="1600" height="900" fill="url(#a09-grid1)"/>
+          <text x="90" y="76" class="tag" fill="#e4b363">CONCRETE NUMERICAL LEDGER · CLRS CH. 16.3 · TARJAN (1985)</text>
+          <text x="90" y="134" class="title">Push 1 မှ 9 အထိ Tarjan Potential Ledger ဇယား + Binary Counter Φ = #1-bits Trace</text>
+
+          <!-- Left Plate: 9-Push Exact Ledger -->
+          <rect x="90" y="185" width="740" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(228,179,99,0.36)" stroke-width="1.8"/>
+          <text x="126" y="234" class="tag" fill="#e4b363">1. DYNAMIC TABLE LEDGER (Φ = 2·n − cap, Start Φ₀ = 0)</text>
+
+          <rect x="124" y="258" width="672" height="398" rx="14" fill="#0d1320" stroke="rgba(242,237,228,0.1)" stroke-width="1.5"/>
+          <text x="148" y="294" class="math" fill="#94a3b8">Step   n  cap   Event      cᵢ    Φᵢ   ΔΦᵢ    ĉᵢ = cᵢ+ΔΦᵢ</text>
+          <line x1="144" y1="308" x2="776" y2="308" stroke="rgba(242,237,228,0.16)" stroke-width="1.2"/>
+          <text x="148" y="340" class="math" fill="#cbd5e1"> i=1   1   1    init       1     1    +1         2</text>
+          <text x="148" y="374" class="math" fill="#e87a6a"> i=2   2   2    RESIZE     2     2    +1         3 ★</text>
+          <text x="148" y="408" class="math" fill="#e87a6a"> i=3   3   4    RESIZE     3     2     0         3 ★</text>
+          <text x="148" y="442" class="math" fill="#6eb5ff"> i=4   4   4    normal     1     4    +2         3</text>
+          <text x="148" y="476" class="math" fill="#e87a6a"> i=5   5   8    RESIZE     5     2    −2         3 ★</text>
+          <text x="148" y="510" class="math" fill="#6eb5ff"> i=6   6   8    normal     1     4    +2         3</text>
+          <text x="148" y="544" class="math" fill="#6eb5ff"> i=7   7   8    normal     1     6    +2         3</text>
+          <text x="148" y="578" class="math" fill="#6eb5ff"> i=8   8   8    normal     1     8    +2         3</text>
+          <text x="148" y="612" class="math" fill="#e87a6a"> i=9   9  16    RESIZE     9     2    −6         3 ★</text>
+          <line x1="144" y1="628" x2="776" y2="628" stroke="rgba(242,237,228,0.16)" stroke-width="1.2"/>
+          <text x="148" y="648" class="math" fill="#5fd3a7">SUM:              Σ cᵢ = 24     Φ₉−Φ₀ = +2   Σ ĉᵢ = 26!</text>
+
+          <rect x="124" y="672" width="672" height="80" rx="12" fill="rgba(95,211,167,0.09)" stroke="rgba(95,211,167,0.34)" stroke-width="1.5"/>
+          <text x="148" y="706" class="h2" fill="#5fd3a7">Telescoping Exact Check: 24 + (2 − 0) = 26!</text>
+          <text x="148" y="738" class="body">i = 9 မှာ c₉ = 9 ကြီး ပေါက်ပေမဲ့ ΔΦ = −6 ချေပေးလို့ ĉ₉ = 3 တိတိ!</text>
+
+          <!-- Right Plate: Binary Counter 8-Step Trace -->
+          <rect x="855" y="185" width="655" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(184,156,247,0.36)" stroke-width="1.8"/>
+          <text x="891" y="234" class="tag" fill="#b89cf7">2. BINARY COUNTER TRACE (Φ = # OF 1-BITS)</text>
+
+          <rect x="891" y="258" width="584" height="330" rx="14" fill="#0d1320" stroke="rgba(242,237,228,0.1)" stroke-width="1.5"/>
+          <text x="915" y="294" class="math" fill="#94a3b8">Val   Bits    Flips cᵢ   Φ (#1s)   ΔΦᵢ    ĉᵢ</text>
+          <line x1="911" y1="308" x2="1455" y2="308" stroke="rgba(242,237,228,0.16)" stroke-width="1.2"/>
+          <text x="915" y="340" class="math" fill="#cbd5e1">0→1   0001       1          1      +1     2</text>
+          <text x="915" y="374" class="math" fill="#cbd5e1">1→2   0010       2          1       0     2</text>
+          <text x="915" y="408" class="math" fill="#cbd5e1">2→3   0011       1          2      +1     2</text>
+          <text x="915" y="442" class="math" fill="#e87a6a">3→4   0100       3          1      −1     2 ★</text>
+          <text x="915" y="476" class="math" fill="#cbd5e1">4→5   0101       1          2      +1     2</text>
+          <text x="915" y="510" class="math" fill="#cbd5e1">5→6   0110       2          2       0     2</text>
+          <text x="915" y="544" class="math" fill="#cbd5e1">6→7   0111       1          3      +1     2</text>
+          <text x="915" y="578" class="math" fill="#e87a6a">7→8   1000       4          1      −2     2 ★</text>
+
+          <rect x="891" y="608" width="584" height="144" rx="14" fill="rgba(184,156,247,0.09)" stroke="rgba(184,156,247,0.36)" stroke-width="1.5"/>
+          <text x="915" y="646" class="h2" fill="#b89cf7">General 1-Line Proof (t trailing 1-bits reset):</text>
+          <text x="915" y="688" class="math" fill="#f6f1e7">cᵢ = t + 1  (t resets 1→0, 1 flip 0→1)</text>
+          <text x="915" y="726" class="math" fill="#5fd3a7">ΔΦ = 1 − t  ⇒  ĉᵢ = (t + 1) + (1 − t) = 2!</text>
+
+          <rect x="90" y="808" width="1420" height="54" rx="12" fill="rgba(18,24,37,0.75)" stroke="rgba(242,237,228,0.08)"/>
+          <text x="116" y="842" class="cite">Books: CLRS 4e Ch. 16.3 (Dynamic Table &amp; Binary Counter Potential Proof) · Erickson Ch. 10</text>
+        </svg>
+
     - id: s2-three-methods-and-queue
       contentType: html
       name: "Amortized တွက်နည်း ၃ မျိုး (Aggregate, Accounting, Potential) နှင့် Two-Stack Queue"
@@ -621,6 +698,73 @@ lesson:
 
           <line x1="90" y1="802" x2="1510" y2="802" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
           <text x="90" y="842" class="cite">Books: CLRS 4th ed., Ch. 16.1–16.3 · Jeff Erickson, Algorithms Ch. 10 (Two-Stack Queue &amp; Binary Counter)</text>
+        </svg>
+
+    - id: s2b-linear-vs-hysteresis-math
+      contentType: html
+      name: "Linear (+4) 560 vs Doubling (2×) 127 သက်သေပြချက် & Shrink-at-1/4 Piecewise Φ"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="a09-bg2" cx="18%" cy="6%" r="85%">
+              <stop offset="0%" stop-color="#172033"/>
+              <stop offset="68%" stop-color="#0b0f17"/>
+            </radialGradient>
+            <pattern id="a09-grid2" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.038)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <style>
+            .title{font:700 41px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .h2{font:700 23.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .body{font:500 19px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .math{font:700 20.5px ui-monospace,"SF Mono",Menlo,monospace;fill:#e4b363}
+            .tag{font:700 16px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:1.8px}
+            .cite{font:600 16px system-ui,sans-serif;fill:#94a3b8}
+          </style>
+          <rect width="1600" height="900" fill="url(#a09-bg2)"/>
+          <rect width="1600" height="900" fill="url(#a09-grid2)"/>
+          <text x="90" y="76" class="tag" fill="#e4b363">ARITHMETIC VS GEOMETRIC SERIES &amp; SHRINK POTENTIAL · CLRS CH. 16.4 · MODULE 00b</text>
+          <text x="90" y="134" class="title">Linear +4 ဘာလို့ 560 ops (Θ(n²)) ပေါက်ကွဲသလဲ — နဲ့ Shrink-at-1/4 Piecewise Φ Proof</text>
+
+          <!-- Left Plate: Exact 560 vs 127 Derivation -->
+          <rect x="90" y="185" width="705" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(232,122,106,0.36)" stroke-width="1.8"/>
+          <text x="128" y="236" class="tag" fill="#e87a6a">1. EXACT LAB MATH ON n = 64 PUSHES (MODULE 00b SERIES!)</text>
+
+          <rect x="128" y="264" width="629" height="236" rx="14" fill="rgba(232,122,106,0.08)" stroke="rgba(232,122,106,0.36)" stroke-width="1.5"/>
+          <text x="156" y="306" class="h2" fill="#e87a6a">Linear (+4 slots): Arithmetic Series → Θ(n²)</text>
+          <text x="156" y="348" class="body">Resizes at n = 1, 5, 9, 13, …, 61 (စုစုပေါင်း 16 ကြိမ်!):</text>
+          <text x="156" y="390" class="math" fill="#f6f1e7">Copies = 1 + 5 + 9 + … + 61 = 16·(1+61)/2 = 496</text>
+          <text x="156" y="432" class="math" fill="#e87a6a">Total = 496 copies + 64 writes = 560 ops (8.75/op)!</text>
+          <text x="156" y="474" class="body" fill="#cbd5e1">General n: Σ (4j) = Θ(n²/8) = Θ(n²) — n=512 မှာ 33,280 ops!</text>
+
+          <rect x="128" y="522" width="629" height="224" rx="14" fill="rgba(95,211,167,0.08)" stroke="rgba(95,211,167,0.36)" stroke-width="1.5"/>
+          <text x="156" y="564" class="h2" fill="#5fd3a7">Doubling (2×): Geometric Series → Θ(n)</text>
+          <text x="156" y="606" class="body">Resizes at n = 1, 2, 4, 8, 16, 32 (6 ကြိမ်သာ!):</text>
+          <text x="156" y="648" class="math" fill="#f6f1e7">Copies = 1 + 2 + 4 + 8 + 16 + 32 = 2⁶ − 1 = 63</text>
+          <text x="156" y="690" class="math" fill="#5fd3a7">Total = 63 copies + 64 writes = 127 ops (1.98/op)!</text>
+          <text x="156" y="728" class="body" fill="#cbd5e1">General n: Copies &lt; n ⇒ Total &lt; 2n (n=512 မှာ 1,023 ops!)</text>
+
+          <!-- Right Plate: CLRS 16.4 Piecewise Potential for Grow + Shrink-at-1/4 -->
+          <rect x="825" y="185" width="685" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(110,181,255,0.36)" stroke-width="1.8"/>
+          <text x="863" y="236" class="tag" fill="#6eb5ff">2. CLRS CH. 16.4 PIECEWISE Φ FOR GROW (2×) + SHRINK (¼)</text>
+
+          <rect x="863" y="264" width="609" height="196" rx="14" fill="#0d1320" stroke="rgba(110,181,255,0.34)" stroke-width="1.5"/>
+          <text x="891" y="306" class="h2" fill="#e4b363">V-Shaped Potential Centered at α = n / cap = ½:</text>
+          <text x="891" y="352" class="math" fill="#5fd3a7">If α ≥ ½:   Φ(D) = 2·n − cap      (saves for Grow)</text>
+          <text x="891" y="396" class="math" fill="#b89cf7">If α &lt; ½:   Φ(D) = cap / 2 − n    (saves for Shrink)</text>
+          <text x="891" y="438" class="body" fill="#cbd5e1">α = ½ တိုင်းမှာ Φ = 0 ဖြစ်ပြီး ဘယ်နေရာမဆို Φ(D) ≥ 0!</text>
+
+          <rect x="863" y="482" width="609" height="264" rx="14" fill="rgba(184,156,247,0.08)" stroke="rgba(184,156,247,0.35)" stroke-width="1.5"/>
+          <text x="891" y="524" class="h2" fill="#b89cf7">Check Shrink Event (n drops to cap/4 → new cap = cap/2):</text>
+          <text x="891" y="568" class="body">• Shrink မဖြစ်ခင်: n = k, cap = 4k ⇒ Φ_before = 2k − k = k!</text>
+          <text x="891" y="610" class="body">• Pop ၁ ခု ဖျက်ပြီး Shrink (cap: 4k → 2k, n = k − 1):</text>
+          <text x="891" y="652" class="math" fill="#f6f1e7">  Actual cost c = k (1 delete + k−1 copies)</text>
+          <text x="891" y="692" class="math" fill="#6eb5ff">  Φ_after = k − (k − 1) = 1  ⇒  ΔΦ = 1 − k</text>
+          <text x="891" y="732" class="math" fill="#5fd3a7">  ĉ_pop = k + (1 − k) = 1!  (Grow + Shrink = O(1)!)</text>
+
+          <rect x="90" y="808" width="1420" height="54" rx="12" fill="rgba(18,24,37,0.75)" stroke="rgba(242,237,228,0.08)"/>
+          <text x="116" y="842" class="cite">Books: CLRS 4e Ch. 16.4 (Dynamic Table Expansion &amp; Contraction Potential Proof) · Tarjan (1985)</text>
         </svg>
 
     - id: s3-hysteresis-and-engineering
@@ -931,6 +1075,37 @@ scenes:
       - { id: pt-s1-wave, type: slide.point, at: { mark: s1-wave }, target: { x: 0.28, y: 0.56 } }
       - { id: pt-s1-tele, type: slide.point, at: { mark: s1-tele }, target: { x: 0.74, y: 0.52 } }
 
+  - id: concrete-ledger-and-binary-counter
+    chapter: Dynamic Table 9-Push လက်တွက် Ledger ဇယား နဲ့ Binary Counter Φ Trace
+    narration: >-
+      [[mark:s1b-open]] Potential Function Phi equals 2n minus cap ကို ဖော်မြူလာသက်သက် မယုံဘဲ
+      Push ၁ ကနေ ၉ အထိ ဂဏန်းအစစ်တွေနဲ့ စာရင်းဇယား Ledger ဆွဲစစ်ကြည့်မယ်။
+      [[mark:s1b-tbl]] Push ၁ မှာ cap ၁၊ c ၁၊ Phi ၁ ဖြစ်ပြီး Push ၂ နဲ့ ၃ မှာ Resize ဖြစ်ပေမဲ့
+      c hat က ၃ တိတိ ထွက်ပါတယ်။ Push ၅ မှာ cap ၄ ကနေ ၈ ချဲ့လို့ c ၅ ဖြစ်ချိန် Phi က ၄ ကနေ ၂
+      ကျသွားကာ delta Phi အနုတ် ၂ ဖြစ်လို့ 5 minus 2 ညီမျှခြင်း ၃ ပါ။ Push ၉ မှာ c ၉ ကြီး
+      ပေါက်ကွဲပေမဲ့ Phi က ၈ ကနေ ၂ အထိ ၆ ခု ထိုးဆင်းပေးလိုက်လို့ 9 minus 6 ညီမျှခြင်း ၃ တိတိပါ။
+      [[mark:s1b-chk]] စုစုပေါင်း Actual cost ၂၄ ပေါင်း နောက်ဆုံး Phi ၂ ဟာ စုစုပေါင်း Amortized
+      cost ၂၆ နဲ့ တစ်ဂဏန်းမလွဲ ထပ်တူကျနေပါတယ်။
+      [[mark:s1b-bin]] ညာဘက်မှာတော့ Binary Counter ၀ ကနေ ၈ အထိ တစ်ဆင့်ချင်း ကြည့်ပါ။
+      Potential Phi ကို bit 1 အရေအတွက် ထားလိုက်ပါ။ ၇ — 0111 ကနေ ၈ — 1000 ပြောင်းချိန်
+      bit ၄ လုံး ပြောင်းရပေမဲ့ 1-bit ၃ လုံးက ၀ ဖြစ်သွားပြီး ၁ လုံးသာ တိုးလို့ delta Phi အနုတ် ၂
+      ဖြစ်ကာ 4 minus 2 ညီမျှခြင်း ၂ ပါ။ ယေဘုယျ t လုံး reset ဖြစ်ရင် t plus 1 plus 1 minus t —
+      အမြဲ ၂ တိတိ ထွက်ပါတယ်။
+    sources:
+      - {
+          title: "CLRS 4th ed. — Ch. 16.3 (The Potential Method: Binary Counter & Dynamic Table)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+      - {
+          title: "Jeff Erickson — Algorithms, Ch. 10 (Amortized Analysis Ledger Examples)",
+          url: "https://jeffe.cs.illinois.edu/teaching/algorithms/",
+        }
+    actions:
+      - { id: show-s1b, type: slide.show, at: { mark: s1b-open }, slideId: s1b-push-ledger-trace }
+      - { id: pt-s1b-tbl, type: slide.point, at: { mark: s1b-tbl }, target: { x: 0.28, y: 0.50 } }
+      - { id: pt-s1b-chk, type: slide.point, at: { mark: s1b-chk }, target: { x: 0.28, y: 0.78 } }
+      - { id: pt-s1b-bin, type: slide.point, at: { mark: s1b-bin }, target: { x: 0.74, y: 0.56 } }
+
   - id: three-methods-and-potential-board
     chapter: တွက်နည်း ၃ မျိုး (Aggregate, Accounting, Potential) နဲ့ Two-Stack Queue
     narration: >-
@@ -956,9 +1131,6 @@ scenes:
       Amortized cost ၃ တိတိပဲ ပြန်ထွက်ပါတယ်။
       [[mark:wb1-sum]] ဒါကြောင့် Normal ဖြစ်ဖြစ် Resize ဖြစ်ဖြစ် Push တိုင်းရဲ့ Amortized Cost ဟာ
       ၃ တိတိဖြစ်ပြီး n ကြိမ်အတွက် စုစုပေါင်း 3n ထက် ဘယ်တော့မှ မကျော်တော့ပါဘူး။
-      [[mark:open-lab]] ကဲ၊ ညာဘက် Live Interactive Lab မှာ Potential Sawtooth Wave နဲ့
-      Resize Spike တွေ တိုက်ရိုက် ဘယ်လို ချေပျက်သွားလဲ မျက်မြင် ကြည့်ပြီး၊ Linear plus 4 နဲ့
-      Doubling 2x ကို algorithm.js ထဲ တိုက်ရိုက် ယှဉ်ပြိုင်ကြည့်ကြရအောင်ပါ။
     sources:
       - {
           title: "CLRS 4th ed. — Ch. 16.1–16.4 (Binary Counter & Dynamic Table Potential Proof)",
@@ -1008,7 +1180,42 @@ scenes:
           upsertIds: [p-sum, p-sum-t, p-chk],
           drawMs: 1100,
         }
-      - { id: wb1-close, type: whiteboard.apply, at: { mark: open-lab }, open: false }
+
+  - id: linear-blowup-and-shrink-potential
+    chapter: Linear +4 560 ops vs Doubling 127 ops သက်သေပြချက် နဲ့ Shrink-at-1/4 Piecewise Φ
+    narration: >-
+      [[mark:s2b-open]] အခု Live Lab မဖွင့်ခင် ဘာလို့ ပြည့်တိုင်း ၄ ကွက်တိုးတဲ့ Linear plus 4 က
+      Theta of n squared ပေါက်ကွဲပြီး Doubling 2x က Linear ဖြစ်တာလဲ Module 0 သင်ခန်းစာ 00b ရဲ့
+      Arithmetic နဲ့ Geometric Series ၂ ခုနဲ့ တိုက်ရိုက် တွက်ပြမယ်။
+      [[mark:s2b-lin]] n ၆၄ push မှာ Linear plus 4 ဟာ ၁၊ ၅၊ ၉ ကနေ ၆၁ အထိ ၁၆ ကြိမ် resize ဖြစ်ပြီး
+      ကူးရတဲ့ အရေအတွက်ဟာ Arithmetic Series ၁၆ မြှောက် ၆၂ စား ၂ — ၄၉၆ ကြိမ်ပါ။ ရေးခ ၆၄ ပေါင်းတော့
+      ၅၆၀ ops တိတိ ထွက်ပါတယ်။ [[mark:s2b-dbl]] Doubling 2x မှာတော့ ၁၊ ၂၊ ၄၊ ၈၊ ၁၆၊ ၃၂ — ၆ ကြိမ်ပဲ
+      resize ဖြစ်ပြီး Geometric Series ၆၃ ပေါင်း ရေးခ ၆၄ ညီမျှခြင်း ၁၂၇ ops တိတိပါ။
+      [[mark:s2b-shrink]] ညာဘက်မှာ CLRS အခန်း ၁၆ ဒသမ ၄ ရဲ့ Shrink-at-quarter Piecewise Potential ကို
+      ကြည့်ပါ။ Load factor တစ်ဝက်အထက်မှာ Phi equals 2n minus cap၊ တစ်ဝက်အောက်မှာ Phi equals
+      half cap minus n ထားလိုက်ပါ။ တစ်ဝက်မှာ Phi ၀ ဖြစ်ပြီး လေးပုံတစ်ပုံ n equals k၊ cap equals 4k
+      ရောက်တဲ့အချိန် စုထားတဲ့ Phi k ခုက Shrink ကူးခ k ကို အပြည့် ရှင်းပေးသွားလို့ pop ရော push ပါ
+      နှစ်ခုလုံး O of 1 amortized ဖြစ်သွားပါတယ်။
+      [[mark:open-lab]] ကဲ၊ အခု ညာဘက် Live Interactive Lab ကို ဖွင့်ပြီး Potential Sawtooth Wave နဲ့
+      Resize Spike တွေ တိုက်ရိုက် ဘယ်လို ချေပျက်သွားလဲ မျက်မြင် ကြည့်ကာ၊ ခုနက လက်တွက်ပြခဲ့တဲ့
+      Linear ၅၆၀ ops နဲ့ Doubling ၁၂၇ ops ကို algorithm.js ထဲ တိုက်ရိုက် ယှဉ်ပြိုင်ကြည့်ကြရအောင်ပါ။
+    sources:
+      - {
+          title: "CLRS 4th ed. — Ch. 16.4 (Dynamic Table Expansion & Contraction — Piecewise Potential)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: wb1-close, type: whiteboard.apply, at: { mark: s2b-open }, open: false }
+      - {
+          id: show-s2b,
+          type: slide.show,
+          at: { mark: s2b-open },
+          slideId: s2b-linear-vs-hysteresis-math,
+        }
+      - { id: pt-s2b-lin, type: slide.point, at: { mark: s2b-lin }, target: { x: 0.27, y: 0.42 } }
+      - { id: pt-s2b-dbl, type: slide.point, at: { mark: s2b-dbl }, target: { x: 0.27, y: 0.70 } }
+      - { id: pt-s2b-sh, type: slide.point, at: { mark: s2b-shrink }, target: { x: 0.72, y: 0.56 } }
+      - { id: close-s2b, type: slide.close, at: { mark: open-lab } }
       - id: wait-ready
         type: runtime.waitForReady
         at: { mark: open-lab }
@@ -1031,29 +1238,24 @@ scenes:
         type: runtime.collapseDock
         at: { afterAction: expect-lab-title }
 
-  - id: live-potential-wave-and-duel
-    chapter: လက်တွေ့ Lab — Potential Sawtooth Wave နဲ့ Doubling 2× ကုဒ် ဖြည့်ရေးမယ်
+  - id: live-potential-wave-exploration
+    chapter: လက်တွေ့ Lab အပိုင်း ၁ — Potential Sawtooth Wave နဲ့ Linear (+4) Explosion ကြည့်မယ်
     narration: >-
       [[mark:l1-open]] ညာဘက် Live Lab အပေါ်က SVG ဂရပ်ကို ကြည့်ပါ။ အစိမ်းရောင် မျဉ်းပြတ်က
       Amortized ceiling ၃ ဖြစ်ပြီး၊ ရွှေရောင် မျဉ်းက Tarjan Potential Phi ဖြစ်ပါတယ်။
+      အောက်က Capacity ribbon မှာ အခု n ၁၊ cap ၁ ပြည့်နေပါပြီ။
       [[mark:l1-p8]] Push times 8 ခလုတ်ကို နှိပ်ပြီး element ၈ ခု ဆက်တိုက် ထည့်ကြည့်မယ်။
       ကြည့်လိုက်ပါ — n ၂၊ ၃၊ ၅၊ ၉ မှာ အနီရောင် Resize Spike တွေ ထိုးတက်သွားတိုင်း ရွှေရောင်
-      Potential လှိုင်းက သုညအထိ ထိုးဆင်းပြီး ကုန်ကျစရိတ်ကို ချေဖျက်ပေးလိုက်လို့ အပေါ်ညာဘက်
-      Amortized cost ဟာ အမြဲ ၃ တိတိ ဖြစ်နေပါတယ်။
-      [[mark:l1-p8-2]] နောက်တစ်ခါ Push times 8 ထပ်နှိပ်လိုက်ရင် Capacity ၁၆ ပြည့်ပြီး ၃၂ အထိ
-      ချဲ့သွားချိန်မှာလည်း Sawtooth လှိုင်းက အတိအကျ ချေဖျက်ပေးနေတာ တွေ့ရပါတယ်။
+      Potential လှိုင်းက သုညနားအထိ ထိုးဆင်းပြီး ကုန်ကျစရိတ်ကို ချေဖျက်ပေးလိုက်လို့ အပေါ်ညာဘက်
+      Amortized cost ဟာ ခုနက Ledger ဇယားအတိုင်း အမြဲ ၃ တိတိ ဖြစ်နေပါတယ်။
+      [[mark:l1-p8-2]] နောက်တစ်ခါ Push times 8 ထပ်နှိပ်လိုက်ရင် Capacity ၁၆ ပြည့်ပြီး n ၁၇ မှာ
+      ၃၂ အထိ ချဲ့သွားချိန်မှာလည်း Sawtooth လှိုင်းက အတိအကျ ချေဖျက်ပေးနေတာ တွေ့ရပါတယ်။
       [[mark:l1-duel1]] အခု အောက်အကွက်မှာ Simulate 64 Pushes နှိပ်ကြည့်မယ်။ Linear plus 4 —
-      ပြည့်တိုင်း ၄ ကွက်သာ တိုးပေးတဲ့နည်းဟာ Resize ၁၆ ကြိမ် ဖြစ်ပြီး စုစုပေါင်း operation
-      ၅၆၀ ကြိမ် — ပျမ်းမျှ ၈ ဒသမ ၇၅ ကြိမ်အထိ ပေါက်ကွဲသွားပါတယ်။
-      [[mark:l1-sel]] အခု ဘယ်ဘက် algorithm.js ထဲက simulateDoublingResize ဖန်ရှင်ကို ကြည့်ပါ။
-      [[mark:l1-type]] ပြည့်တိုင်း capacity ကို ၂ ဆ မြှောက်ပေးတဲ့ CLRS အခန်း ၁၆ ဒသမ ၄
-      Geometric Doubling ကုဒ်ကို အခုပဲ တိုက်ရိုက် ထည့်ရေးလိုက်မယ်။
-      [[mark:l1-duel2]] အခု Simulate 64 Pushes ပြန်နှိပ်ကြည့်မယ်။ [[mark:l1-res]] ကြည့်လိုက်ပါ။
-      Doubling 2x ဟာ Resize ၆ ကြိမ်တည်းနဲ့ စုစုပေါင်း operation ၁၂၇ ကြိမ် — ပျမ်းမျှ
-      ၁ ဒသမ ၉၈ ကြိမ်တည်းနဲ့ ပြီးသွားပြီး Linear plus 4 ကို ပြတ်ပြတ်သားသား အနိုင်ရသွားပါပြီ။
+      ပြည့်တိုင်း ၄ ကွက်သာ တိုးပေးတဲ့နည်းဟာ Resize ၁၆ ကြိမ် ဖြစ်ပြီး ခုနက တွက်ပြတဲ့အတိုင်း
+      စုစုပေါင်း operation ၅၆၀ ကြိမ် — ပျမ်းမျှ ၈ ဒသမ ၇၅ ကြိမ်အထိ ပေါက်ကွဲသွားပါတယ်။
     sources:
       - {
-          title: "CLRS 4th ed. — Ch. 16.4 (Dynamic Tables — Doubling vs Linear Expansion)",
+          title: "CLRS 4th ed. — Ch. 16.3–16.4 (Interactive Potential Wave & Linear Resize Blow-Up)",
           url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
         }
     actions:
@@ -1103,16 +1305,35 @@ scenes:
         target: { by: testId, value: lin-ops }
         textContains: "560 ops"
         retry: { maxAttempts: 3, delayMs: 250 }
+
+  - id: live-doubling-resize-code
+    chapter: လက်တွေ့ Lab အပိုင်း ၂ — Doubling 2× ကုဒ် ဖြည့်ရေးပြီး 560 vs 127 ယှဉ်ပြိုင်မယ်
+    narration: >-
+      [[mark:l2-sel]] အခု ဘယ်ဘက် algorithm.js ထဲက simulateDoublingResize ဖန်ရှင်ကို ကြည့်ပါ။
+      အပေါ်က simulateLinearResize နဲ့ ကွာခြားချက်က တစ်ကြောင်းတည်းပါ — cap plus equals increment
+      အစား cap times equals 2 — ပြည့်တိုင်း နှစ်ဆ ချဲ့လိုက်တာနဲ့ Arithmetic Series ကနေ
+      Geometric Series ဖြစ်သွားပြီး Theta of n squared ကနေ Theta of n ပြောင်းသွားတာပါ။
+      [[mark:l2-type]] CLRS အခန်း ၁၆ ဒသမ ၄ Geometric Doubling ကုဒ်ကို အခုပဲ တိုက်ရိုက် ထည့်ရေးလိုက်မယ်။
+      [[mark:l2-duel2]] Preview ပြန်တက်လာပြီဆိုတော့ Simulate 64 Pushes ပြန်နှိပ်ကြည့်မယ်။
+      [[mark:l2-res]] ကြည့်လိုက်ပါ။ Doubling 2x ဟာ Resize ၆ ကြိမ်တည်းနဲ့ ခုနက လက်တွက်ပြတဲ့အတိုင်း
+      စုစုပေါင်း operation ၁၂၇ ကြိမ် — ပျမ်းမျှ ၁ ဒသမ ၉၈ ကြိမ်တည်းနဲ့ ပြီးသွားပြီး Linear plus 4 ရဲ့
+      ၅၆၀ ကြိမ်ကို ပြတ်ပြတ်သားသား အနိုင်ရသွားပါပြီ။
+    sources:
+      - {
+          title: "CLRS 4th ed. — Ch. 16.4 (Dynamic Tables — Doubling vs Linear Expansion)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
       - id: sel-dbl
         type: editor.select
-        at: { mark: l1-sel }
+        at: { mark: l2-sel }
         target:
           file: algorithm.js
           text: "export function simulateDoublingResize(n) {"
           occurrence: 1
       - id: type-dbl
         type: editor.type
-        at: { mark: l1-type }
+        at: { mark: l2-type }
         cadence: block
         target:
           file: algorithm.js
@@ -1128,7 +1349,7 @@ scenes:
         retry: { maxAttempts: 3, delayMs: 500 }
       - id: click-duel2
         type: preview.click
-        at: { mark: l1-duel2 }
+        at: { mark: l2-duel2 }
         timeoutMs: 5000
         target: { by: testId, value: run-duel-btn }
         retry: { maxAttempts: 1, delayMs: 0 }
@@ -1142,7 +1363,7 @@ scenes:
       - {
           id: pt-duel,
           type: preview.point,
-          at: { mark: l1-res },
+          at: { mark: l2-res },
           target: { by: testId, value: compare-panel },
         }
 

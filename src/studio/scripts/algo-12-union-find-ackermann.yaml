@@ -432,15 +432,17 @@ lesson:
         4. **John E. Hopcroft & Jeffrey D. Ullman** (1973), *SIAM J. Comput.* ($O(m \log^* n)$)
         5. **Robert Sedgewick & Kevin Wayne**, *Algorithms* (4th ed.), §1.5 (*Case Study: Union-Find*)
 
-        ## ၁။ Binomial Rank Tree Induction (CLRS Lemma 19.4)
+        ## ၁။ Binomial Rank Tree Induction & Exact Hops (CLRS Lemma 19.4)
         - Base case ($r = 0$): node တစ်ခုတည်း $\implies \text{size} = 1 = 2^0$.
-        - Inductive step: root ရဲ့ rank သည် rank တူ ($r - 1$) သစ်ပင်နှစ်ပင် ပေါင်းမှသာ $r$ ဖြစ်လာသဖြင့် $\text{size}(r) \ge 2^{r-1} + 2^{r-1} = 2^r$.
+        - Inductive step: root ရဲ့ rank သည် rank တူ ($r - 1$) သစ်ပင်နှစ်ပင် ပေါင်းမှသာ $r$ ဖြစ်လာသဖြင့် $\text{size}(r) \ge 2^{r-1} + 2^{r-1} = 2^r$ ($r=0,1,2,3 \implies \text{size} \ge 1, 2, 4, 8$).
         - ထို့ကြောင့် $2^r \le n \implies r \le \lfloor \log_2 n \rfloor$. Path Compression သုံးချိန်တွင် `rank` သည် height ရဲ့ upper bound ဖြစ်သည်။
+        - Live Lab (`n = 128`): Naive chain `0→1→…→127` ပေါ် 64 queries = `64 × 127 = 8,128 hops` vs Rank + Path Compression = `125 + 64 = 189 hops` (43× faster!).
 
-        ## ၂။ Iterated Logarithm $\log^* n$ နှင့် Inverse Ackermann $\alpha(n)$
+        ## ၂။ Hopcroft–Ullman Rank-Block Proof ($\log^* n$) နှင့် Inverse Ackermann $\alpha(n)$
         - $\log^*(2) = 1,\; \log^*(4) = 2,\; \log^*(16) = 3,\; \log^*(65{,}536) = 4,\; \log^*(2^{65{,}536}) = 5$.
+        - **Rank-Block Charging (Hopcroft–Ullman 1973):** Ranks ကို Tower Blocks `[0], [1], [2..3], [4..15], [16..65535]` ခွဲလိုက်လျှင် block အရေအတွက် $\le \log^* n$ ဖြစ်ပြီး block တစ်ခုချင်းအတွင်း စုစုပေါင်း same-block hops $\le n$ ⇒ $O((m+n)\log^* n)$!
         - စကြဝဠာထဲရှိ အက်တမ်အရေအတွက် $\approx 10^{80} \ll 2^{65{,}536}$ ဖြစ်၍ လက်တွေ့တွင် $\log^* n \le 5$ နှင့် $\alpha(n) \le 4$.
-        - Tarjan's Potential Bank (CLRS §19.4): $\Phi(x) = (\alpha(n) - \text{level}(x)) \cdot \text{rank}(x) - \text{iter}(x)$.
+        - Tarjan's Potential Bank (CLRS §19.4): $\Phi(x) = (\alpha(n) - \text{level}(x)) \cdot \text{rank}(x) - \text{iter}(x)$ ⇒ $O(m\,\alpha(n))$ tight (Fredman–Saks 1989 lower bound $\Omega(m\,\alpha(n))$!).
 
         ## ၃။ Senior Engineering Notes
         - **Path Halving (`parent[x] = parent[parent[x]]`):** Single-pass loop, zero recursion stack overflow, identical $O(m\,\alpha(n))$ bound.
@@ -584,6 +586,74 @@ lesson:
           <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: CLRS 4e Ch. 19 · Robert Tarjan, Data Structures &amp; Network Algorithms Ch. 2 · Sedgewick &amp; Wayne §1.5</text>
         </svg>
 
+    - id: s1b-rank-binomial-trace
+      contentType: html
+      name: "Binomial Tree Rank 0→1→2→3 လက်တွက် တည်ဆောက်ချက် & Live Lab 8,128 vs 189 Hops Math"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="a12-bg1" cx="18%" cy="6%" r="85%">
+              <stop offset="0%" stop-color="#172033"/>
+              <stop offset="68%" stop-color="#0b0f17"/>
+            </radialGradient>
+            <pattern id="a12-grid1" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.038)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <style>
+            .title{font:700 41px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .h2{font:700 23.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .body{font:500 19px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .math{font:700 20px ui-monospace,"SF Mono",Menlo,monospace;fill:#e4b363}
+            .tag{font:700 16px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:1.8px}
+            .cite{font:600 16px system-ui,sans-serif;fill:#94a3b8}
+          </style>
+          <rect width="1600" height="900" fill="url(#a12-bg1)"/>
+          <rect width="1600" height="900" fill="url(#a12-grid1)"/>
+          <text x="90" y="76" class="tag" fill="#e4b363">CONCRETE BINOMIAL TREES &amp; EXACT BENCHMARK · CLRS LEMMA 19.4</text>
+          <text x="90" y="134" class="title">Rank r သစ်ပင် ဘာလို့ အနည်းဆုံး 2ʳ လုံး ရှိရသလဲ — နဲ့ n=128 မှာ 8,128 vs 189 Hops</text>
+
+          <!-- Left Plate: Concrete Binomial Tree Growth r=0,1,2,3 -->
+          <rect x="90" y="185" width="710" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(110,181,255,0.36)" stroke-width="1.8"/>
+          <text x="128" y="236" class="tag" fill="#6eb5ff">1. SMALLEST TREE OF RANK r = 0, 1, 2, 3 (DOUBLING RULE)</text>
+
+          <rect x="128" y="264" width="634" height="330" rx="14" fill="#0d1320" stroke="rgba(242,237,228,0.1)"/>
+          <text x="154" y="304" class="math" fill="#94a3b8">Rank r   How Created                  Min Nodes   Formula</text>
+          <line x1="150" y1="318" x2="740" y2="318" stroke="rgba(242,237,228,0.15)"/>
+          <text x="154" y="356" class="math" fill="#cbd5e1">r = 0    MakeSet(x)                     1 node     2⁰ = 1</text>
+          <text x="154" y="398" class="math" fill="#6eb5ff">r = 1    Union(r=0, r=0)                2 nodes    2¹ = 2</text>
+          <text x="154" y="440" class="math" fill="#5fd3a7">r = 2    Union(r=1, r=1)                4 nodes    2² = 4</text>
+          <text x="154" y="482" class="math" fill="#e4b363">r = 3    Union(r=2, r=2)                8 nodes    2³ = 8</text>
+          <text x="154" y="524" class="math" fill="#b89cf7">r = k    Union(r=k−1, r=k−1)           2ᵏ nodes   ≤ n!</text>
+          <text x="154" y="570" class="body" fill="#5fd3a7">Rank မတူ (r=1 + r=3) ပေါင်းရင် rank မတိုး (3 အတိုင်းကျန်)!</text>
+
+          <rect x="128" y="614" width="634" height="132" rx="14" fill="rgba(110,181,255,0.08)" stroke="rgba(110,181,255,0.35)"/>
+          <text x="154" y="654" class="h2" fill="#6eb5ff">Counting Corollary (Used in Hopcroft–Ullman Proof!):</text>
+          <text x="154" y="694" class="math" fill="#e4b363"># of nodes with rank ≥ r  ≤  n / 2ʳ</text>
+          <text x="154" y="730" class="body">n = 1,000,000 မှာ Rank 20 ကျော်တဲ့ node တစ်လုံးမှ မရှိနိုင်!</text>
+
+          <!-- Right Plate: Exact n=128 Lab Hops Math -->
+          <rect x="830" y="185" width="680" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(95,211,167,0.36)" stroke-width="1.8"/>
+          <text x="868" y="236" class="tag" fill="#5fd3a7">2. EXACT LIVE LAB WORKLOAD (n = 128 + 64 QUERIES)</text>
+
+          <rect x="868" y="264" width="604" height="218" rx="14" fill="rgba(232,122,106,0.08)" stroke="rgba(232,122,106,0.36)"/>
+          <text x="896" y="304" class="h2" fill="#e87a6a">Naive Linking (parent[ra] = rb, no rank):</text>
+          <text x="896" y="346" class="body">• Union(0,1), Union(1,2), …, Union(126,127) ပြီးနောက်:</text>
+          <text x="896" y="384" class="math" fill="#f6f1e7">  Chain: 0 → 1 → 2 → … → 127  (maxDepth = 127!)</text>
+          <text x="896" y="426" class="math" fill="#e87a6a">• 64 × find(0) = 64 × 127 = 8,128 hops!</text>
+          <text x="896" y="464" class="body" fill="#cbd5e1">n = 512 ဆို 64 × 511 = 32,704 hops အထိ ပေါက်ကွဲ!</text>
+
+          <rect x="868" y="504" width="604" height="242" rx="14" fill="rgba(95,211,167,0.08)" stroke="rgba(95,211,167,0.36)"/>
+          <text x="896" y="544" class="h2" fill="#5fd3a7">Union by Rank + Path Compression:</text>
+          <text x="896" y="586" class="body">• Union(0,1): rank[0]=rank[1]=0 ⇒ p[0]=1, rank[1]=1 (0 hops)</text>
+          <text x="896" y="624" class="body">• i = 2..126: rank[1]=1 &gt; rank[i+1]=0 ⇒ p[i+1]=1 (125 hops)</text>
+          <text x="896" y="662" class="body">• 64 × find(0): 0 → 1 တိုက်ရိုက် 1 hop စီ = 64 hops!</text>
+          <text x="896" y="706" class="math" fill="#5fd3a7">Total = 125 + 64 = 189 hops · maxDepth = 1 (43× Faster!)</text>
+
+          <rect x="90" y="808" width="1420" height="54" rx="12" fill="rgba(18,24,37,0.75)" stroke="rgba(242,237,228,0.08)"/>
+          <text x="116" y="842" class="cite">Books: CLRS 4e Ch. 19.3 (Lemma 19.4) · Robert Sedgewick &amp; Kevin Wayne, Algorithms 4e §1.5</text>
+        </svg>
+
     - id: s2-ackermann-tower
       contentType: html
       name: "Math from Scratch — Iterated Logarithm log* n & Tarjan's Inverse Ackermann α(n)"
@@ -694,6 +764,74 @@ lesson:
 
           <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
           <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: Robert Tarjan (1975) JACM · CLRS 4e §19.4 (Theorem 19.14) · Hopcroft &amp; Ullman (1973)</text>
+        </svg>
+
+    - id: s2b-tarjan-potential-blocks
+      contentType: html
+      name: "Hopcroft–Ullman Rank-Block Accounting (log* n) & Tarjan Potential Bank (α(n))"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="a12-bg2" cx="18%" cy="6%" r="85%">
+              <stop offset="0%" stop-color="#172033"/>
+              <stop offset="68%" stop-color="#0b0f17"/>
+            </radialGradient>
+            <pattern id="a12-grid2" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.038)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <style>
+            .title{font:700 41px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .h2{font:700 23.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .body{font:500 19px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .math{font:700 20px ui-monospace,"SF Mono",Menlo,monospace;fill:#e4b363}
+            .tag{font:700 16px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:1.8px}
+            .cite{font:600 16px system-ui,sans-serif;fill:#94a3b8}
+          </style>
+          <rect width="1600" height="900" fill="url(#a12-bg2)"/>
+          <rect width="1600" height="900" fill="url(#a12-grid2)"/>
+          <text x="90" y="76" class="tag" fill="#e4b363">AMORTIZED CHARGING PROOF · HOPCROFT–ULLMAN (1973) · CLRS §19.4 · FREDMAN–SAKS (1989)</text>
+          <text x="90" y="134" class="title">Path Compression ဘာလို့ O(log* n) နှင့် O(α(n)) ဖြစ်သလဲ — Rank-Block Charging Proof</text>
+
+          <!-- Left Plate: Hopcroft-Ullman Rank-Block Proof -->
+          <rect x="90" y="185" width="710" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(228,179,99,0.36)" stroke-width="1.8"/>
+          <text x="128" y="236" class="tag" fill="#e4b363">1. HOPCROFT–ULLMAN RANK-BLOCK PROOF (O((m+n) log* n))</text>
+
+          <rect x="128" y="264" width="634" height="170" rx="14" fill="#0d1320" stroke="rgba(242,237,228,0.1)"/>
+          <text x="154" y="302" class="h2" fill="#6eb5ff">Partition Ranks [0 .. log₂ n] into ≤ log* n Tower Blocks:</text>
+          <text x="154" y="346" class="math" fill="#f6f1e7">B₀={0}  B₁={1}  B₂=[2,3]  B₃=[4..15]  B₄=[16..65535]</text>
+          <text x="154" y="388" class="body">Block B_k = [2↑↑k .. 2↑↑(k+1) − 1] (စုစုပေါင်း Blocks ≤ 5!)</text>
+          <text x="154" y="422" class="body" fill="#5fd3a7">Block B_k ထဲမှာ ရှိနိုင်တဲ့ node စုစုပေါင်း ≤ n / 2^(B_k_min)!</text>
+
+          <rect x="128" y="454" width="634" height="292" rx="14" fill="rgba(95,211,167,0.08)" stroke="rgba(95,211,167,0.34)"/>
+          <text x="154" y="494" class="h2" fill="#5fd3a7">Charge Every Find(x) Hop into 2 Accounts:</text>
+          <text x="154" y="538" class="body">① <tspan fill="#6eb5ff" font-weight="700">Cross-Block Hop</tspan> (parent is in a HIGHER block):</text>
+          <text x="178" y="574" class="body">   Find ၁ ခေါက်မှာ Block ≤ log* n ခုပဲ ကျော်နိုင် → m·log* n</text>
+          <text x="154" y="618" class="body">② <tspan fill="#e4b363" font-weight="700">Same-Block Hop</tspan> (x &amp; parent in SAME block B_k):</text>
+          <text x="178" y="654" class="body">   Compress လုပ်တိုင်း rank(p[x]) ≥ +1 တက် → အများဆုံး 2^(B_k) ခါ!</text>
+          <text x="154" y="704" class="math" fill="#5fd3a7">Nodes(B_k) × 2^(B_k) ≤ (n / 2^(B_k)) · 2^(B_k) = n / block!</text>
+          <text x="154" y="736" class="body" fill="#cbd5e1">Blocks ≤ log* n ခု ပေါင်း ⇒ Total ≤ O((m + n) log* n) Q.E.D.!</text>
+
+          <!-- Right Plate: Tarjan Potential Bank & Lower Bound -->
+          <rect x="830" y="185" width="680" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(184,156,247,0.36)" stroke-width="1.8"/>
+          <text x="868" y="236" class="tag" fill="#b89cf7">2. TARJAN'S α(n) POTENTIAL &amp; LOWER BOUND (CLRS §19.4)</text>
+
+          <rect x="868" y="264" width="604" height="260" rx="14" fill="#0d1320" stroke="rgba(184,156,247,0.35)"/>
+          <text x="896" y="306" class="h2" fill="#b89cf7">Tightening log* n → α(n) (One Step Deeper!):</text>
+          <text x="896" y="350" class="math" fill="#e4b363">level(x) = max { k : rank(p[x]) ≥ A_k(rank(x)) }</text>
+          <text x="896" y="392" class="math" fill="#5fd3a7">Φ(x) = (α(n) − level(x)) · rank(x) − iter(x)</text>
+          <text x="896" y="438" class="body">• Find လမ်းပေါ်က level တစ်ခုချင်းရဲ့ နောက်ဆုံး node ≤ α(n)+1</text>
+          <text x="896" y="476" class="body">• ကျန်တဲ့ node အားလုံး Path Compression ကြောင့် Φ(x) ≥ 1 ကျပြီး</text>
+          <text x="896" y="510" class="body" fill="#5fd3a7">  ကိုယ့် pointer hop ခ ကိုယ်တိုင် အခမဲ့ ပေးချေသွား!</text>
+
+          <rect x="868" y="546" width="604" height="200" rx="14" fill="rgba(232,122,106,0.08)" stroke="rgba(232,122,106,0.36)"/>
+          <text x="896" y="586" class="h2" fill="#e87a6a">Can ANY Data Structure Achieve True O(1)?</text>
+          <text x="896" y="630" class="math" fill="#f6f1e7">NO! Fredman &amp; Saks (STOC 1989) Lower Bound:</text>
+          <text x="896" y="672" class="math" fill="#e4b363">Every Union-Find algorithm requires Ω(m · α(n))!</text>
+          <text x="896" y="716" class="body">→ Tarjan ရဲ့ Union by Rank + Path Compression ဟာ သင်္ချာအရ Optimal!</text>
+
+          <rect x="90" y="808" width="1420" height="54" rx="12" fill="rgba(18,24,37,0.75)" stroke="rgba(242,237,228,0.08)"/>
+          <text x="116" y="842" class="cite">Books: Hopcroft &amp; Ullman (1973) · CLRS 4e §19.4 (Thm. 19.14) · Fredman &amp; Saks (STOC 1989) Cell-Probe Lower Bound</text>
         </svg>
 
     - id: s3-dsu-engineering
@@ -1109,6 +1247,32 @@ scenes:
       - { id: pt-s1-chain, type: slide.point, at: { mark: s1-chain }, target: { x: 0.72, y: 0.37 } }
       - { id: pt-s1-star, type: slide.point, at: { mark: s1-star }, target: { x: 0.73, y: 0.68 } }
 
+  - id: binomial-rank-and-exact-hops
+    chapter: "Binomial Tree Rank 0→3 လက်တွက် တည်ဆောက်ချက် နဲ့ Live Lab 8,128 vs 189 Hops Math"
+    narration: >-
+      [[mark:s1b-open]] Induction သက်သေမစခင် Union by Rank မှာ Rank ၀ ကနေ ၃ အထိ အသေးဆုံး
+      သစ်ပင်တွေ ဘယ်လို ကြီးထွားလာသလဲ ဂဏန်းအစစ်တွေနဲ့ လက်တွက် ကြည့်ကြမယ်။
+      [[mark:s1b-bin]] Rank ၀ က ၁ လုံးတည်းပါ။ Rank ၁ ရဖို့ Rank ၀ နှစ်ပင် ပေါင်းရလို့ ၂ လုံး၊
+      Rank ၂ ရဖို့ Rank ၁ နှစ်ပင် ပေါင်းရလို့ ၄ လုံး၊ Rank ၃ ရဖို့ Rank ၂ နှစ်ပင် ပေါင်းရလို့
+      ၈ လုံး ဖြစ်လာပါတယ်။ Rank ၁ နဲ့ Rank ၃ လို Rank မတူရင် ပေါင်းလိုက်လည်း Rank ၃ အတိုင်း
+      ကျန်နေလို့ Rank r တစ်ဆင့် တက်ဖို့ အရွယ်အစား နှစ်ဆ အမြဲ တိုးရပါတယ်။ ဒါကြောင့် Rank r အထက်
+      ရှိတဲ့ node အရေအတွက်ဟာ n over 2 power r ထက် ဘယ်တော့မှ မကျော်နိုင်ပါဘူး။
+      [[mark:s1b-lab]] ညာဘက်မှာ Live Lab ထဲက n ၁၂၈ workload ကို ကြိုတွက်ကြည့်ပါ။ Naive မှာ
+      ၀ ကနေ ၁၂၇ အထိ ဆက်တိုက် union လုပ်လိုက်တော့ အရှည် ၁၂၇ ရှိ သံကြိုးကြီး ဖြစ်သွားပြီး
+      find 0 ကို ၆၄ ခါ ခေါ်ချိန် ၆၄ မြှောက် ၁၂၇ — ၈,၁၂၈ hops ကုန်ပါတယ်။
+      [[mark:s1b-opt]] Union by Rank plus Path Compression မှာတော့ node ၁ ဟာ rank ၁ root ဖြစ်ပြီး
+      ကျန် ၁၂၇ လုံးလုံး တိုက်ရိုက် လာချိတ်လို့ ၁၂၅ ပေါင်း ၆၄ — ၁၈၉ hops တည်း — ၄၃ ဆ ပိုမြန်ပါတယ်။
+    sources:
+      - {
+          title: "CLRS 4th ed. — Ch. 19.3 (Lemma 19.4 & Rank Counting Corollary)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: show-s1b, type: slide.show, at: { mark: s1b-open }, slideId: s1b-rank-binomial-trace }
+      - { id: pt-s1b-bn, type: slide.point, at: { mark: s1b-bin }, target: { x: 0.28, y: 0.50 } }
+      - { id: pt-s1b-lb, type: slide.point, at: { mark: s1b-lab }, target: { x: 0.72, y: 0.42 } }
+      - { id: pt-s1b-op, type: slide.point, at: { mark: s1b-opt }, target: { x: 0.72, y: 0.72 } }
+
   - id: rank-induction-and-ackermann
     chapter: "Math from Scratch: Binomial Rank Induction၊ log* n နဲ့ Inverse Ackermann α(n)"
     narration: >-
@@ -1139,9 +1303,6 @@ scenes:
       node တစ်ခုစီရဲ့ Potential Phi ကို alpha of n minus level times rank minus iter လို့ သတ်မှတ်ကာ
       Path Compression လုပ်တိုင်း Potential ကျပြီး ကုန်ကျစရိတ် ပေးချေသွားလို့ O of m alpha of n
       ဖြစ်ကြောင်း မဟာသက်သေ ပြခဲ့တာပါ။
-      [[mark:open-lab]] ကဲ၊ အခု ညာဘက် Live Interactive Lab ကို ဖွင့်ပြီး ရှည်လျားတဲ့ သံကြိုးကြီး
-      မျက်စိရှေ့မှာ ကြယ်ပုံစံ ဘယ်လို ပြားချပ်သွားလဲ ကိုယ်တိုင် နှိပ်စမ်းပြီး algorithm.js ထဲမှာ
-      Union by Rank နဲ့ Path Compression ကို တိုက်ရိုက် အဆင့်မြှင့်တင်ကြည့်ကြရအောင်ပါ။
     sources:
       - {
           title: "CLRS 4th ed. — Lemma 19.4 & §19.4 Theorem 19.14 (Potential Analysis)",
@@ -1156,7 +1317,7 @@ scenes:
           url: "https://epubs.siam.org/doi/10.1137/0202024",
         }
     actions:
-      - { id: close-s1, type: slide.close, at: { mark: wb-open } }
+      - { id: close-s1b, type: slide.close, at: { mark: wb-open } }
       - {
           id: wb-open,
           type: whiteboard.apply,
@@ -1191,7 +1352,47 @@ scenes:
       - { id: pt-s2-ls, type: slide.point, at: { mark: s2-logstar }, target: { x: 0.28, y: 0.56 } }
       - { id: pt-s2-ack, type: slide.point, at: { mark: s2-ack }, target: { x: 0.72, y: 0.52 } }
       - { id: pt-s2-phi, type: slide.point, at: { mark: s2-phi }, target: { x: 0.72, y: 0.80 } }
-      - { id: close-s2, type: slide.close, at: { mark: open-lab } }
+
+  - id: rank-blocks-and-tarjan-potential
+    chapter: "Hopcroft–Ullman Rank-Block Charging (log* n) နဲ့ Tarjan Potential Bank (α(n))"
+    narration: >-
+      [[mark:s2b-open]] စာအုပ်တွေမှာ log star n နဲ့ alpha of n ကို ရလဒ်ပဲ ပြောပြီး ကျော်သွားတတ်ပေမဲ့
+      ဘယ်လို သက်သေပြလဲဆိုတဲ့ အဓိက ယန္တရားကို အခု ရှင်းရှင်းလင်းလင်း ကြည့်ကြမယ်။
+      [[mark:s2b-blk]] Hopcroft နဲ့ Ullman ရဲ့ ၁၉၇၃ နည်းမှာ Rank ၀ ကနေ log n အထိကို
+      Tower Block — ၀၊ ၁၊ ၂ ကနေ ၃၊ ၄ ကနေ ၁၅၊ ၁၆ ကနေ ၆၅,၅၃၅ ဆိုပြီး Block ၅ ခုအောက် ခွဲလိုက်ပါတယ်။
+      Find လမ်းပေါ်က pointer hop တိုင်းကို ၂ မျိုး ခွဲပါ။ Block တစ်ခုကနေ ပိုမြင့်တဲ့ Block ဆီ
+      ကျော်တဲ့ hop ဟာ Find တစ်ခေါက်မှာ အများဆုံး log star n ခါပဲ ဖြစ်နိုင်ပါတယ်။
+      [[mark:s2b-same]] Block တစ်ခုတည်း အတွင်း hop ကျတော့ Path Compression လုပ်လိုက်တိုင်း parent ရဲ့
+      rank အနည်းဆုံး ၁ တက်သွားလို့ node တစ်ခုဟာ Block B_k ထဲမှာ အများဆုံး 2 power B_k ခါပဲ
+      နေနိုင်ပါတယ်။ ခုနက Corollary အရ အဲဒီ Block ထဲ node စုစုပေါင်း n over 2 power B_k ပဲ ရှိလို့
+      မြှောက်ချလိုက်တာနဲ့ Block တစ်ခုလုံး စုစုပေါင်း hop n ထက် မကျော်ပါဘူး — Block log star n ခု
+      ပေါင်းတော့ O of m plus n times log star n ရသွားပါပြီ။
+      [[mark:s2b-tarj]] Tarjan က အဲဒီ Block ခွဲနည်းကို Ackermann level နဲ့ ထပ်ချုံ့ပြီး
+      O of m alpha of n အထိ သက်သေပြခဲ့သလို၊ ၁၉၈၉ Fredman နဲ့ Saks တို့က ဘယ် Union-Find မဆို
+      Omega of m alpha of n အောက် မြန်အောင် လုံးဝ မဖြစ်နိုင်ကြောင်း Lower Bound သက်သေပြခဲ့ပါတယ်။
+      [[mark:open-lab]] ကဲ၊ အခု ညာဘက် Live Interactive Lab ကို ဖွင့်ပြီး ရှည်လျားတဲ့ သံကြိုးကြီး
+      မျက်စိရှေ့မှာ ကြယ်ပုံစံ ဘယ်လို ပြားချပ်သွားလဲ ကိုယ်တိုင် နှိပ်စမ်းကာ algorithm.js ထဲမှာ
+      Union by Rank နဲ့ Path Compression ကို တိုက်ရိုက် ရေးထည့်ပြီး ၈,၁၂၈ hops မှ ၁၈၉ hops ပြောင်းကြည့်မယ်။
+    sources:
+      - {
+          title: "John E. Hopcroft & Jeffrey D. Ullman (1973) — Rank-Block Proof of O((m+n) log* n)",
+          url: "https://epubs.siam.org/doi/10.1137/0202024",
+        }
+      - {
+          title: "Michael L. Fredman & Michael E. Saks (STOC 1989) — Cell Probe Lower Bound Ω(m α(n))",
+          url: "https://dl.acm.org/doi/10.1145/73007.73040",
+        }
+    actions:
+      - {
+          id: show-s2b,
+          type: slide.show,
+          at: { mark: s2b-open },
+          slideId: s2b-tarjan-potential-blocks,
+        }
+      - { id: pt-s2b-bk, type: slide.point, at: { mark: s2b-blk }, target: { x: 0.28, y: 0.38 } }
+      - { id: pt-s2b-sm, type: slide.point, at: { mark: s2b-same }, target: { x: 0.28, y: 0.70 } }
+      - { id: pt-s2b-tj, type: slide.point, at: { mark: s2b-tarj }, target: { x: 0.72, y: 0.56 } }
+      - { id: close-s2b, type: slide.close, at: { mark: open-lab } }
       - id: wait-ready
         type: runtime.waitForReady
         at: { mark: open-lab }
@@ -1214,8 +1415,8 @@ scenes:
         type: runtime.collapseDock
         at: { afterAction: expect-lab-title }
 
-  - id: live-path-compression-and-code
-    chapter: "လက်တွေ့ Lab — Interactive Path Compression နဲ့ 8,128 → 189 Hops ကုဒ် အဆင့်မြှင့်မယ်"
+  - id: live-path-compression-trace
+    chapter: "လက်တွေ့ Lab အပိုင်း ၁ — Interactive Path Compression Star Flattening ကြည့်မယ်"
     narration: >-
       [[mark:l1-open]] ညာဘက် Live Lab အပေါ်က Directed Forest ကို ကြည့်ပါ။ node ၇ ကနေ ၆၊ ၅၊ ၄၊ ၃၊
       ၂၊ ၁ ကနေ root ၀ အထိ စောင်းဆင်းသွားတဲ့ DEPTH 7 သံကြိုးကြီး ဖြစ်နေပါတယ်။
@@ -1224,19 +1425,13 @@ scenes:
       node ၁ ကနေ ၇ အထိ အားလုံး root ၀ အောက်ကို ကြယ်ပုံစံ တိုက်ရိုက် လာချိတ်သွားလို့ DEPTH 7 ကနေ
       DEPTH 1 အထိ ချက်ချင်း ပြားချပ်သွားပါပြီ။
       [[mark:l1-c2]] နောက်တစ်ခေါက် ထပ်နှိပ်ကြည့်မယ်။ 1 HOP တည်းနဲ့ root ၀ ဆီ တန်းရောက်သွားပါပြီ။
-      ဒါဟာ Amortized Analysis ရဲ့ အနှစ်သာရ ဖြစ်ပါတယ်။
-      [[mark:l1-b1]] အောက်ဘက်က n equals 128 workload မှာတော့ လက်ရှိ နှစ်ဖက်လုံး ၈,၁၂၈ hops
-      စီ တူနေသေးတာ တွေ့ရပါမယ်။
-      [[mark:l1-sel]] အခု ဘယ်ဘက် algorithm.js ထဲက benchmarkRankCompressed ဖန်ရှင်ကို ကြည့်ပါ။
-      [[mark:l1-type]] CLRS Section 19.3 အတိုင်း recursive Path Compression နဲ့ Union by Rank ကို
-      အခုပဲ တိုက်ရိုက် ထည့်ရေးလိုက်မယ်။
-      [[mark:l1-b2]] ကဲ၊ Run Benchmark ပြန်နှိပ်ကြည့်မယ်။ [[mark:l1-res]] ကြည့်လိုက်ပါ။
-      Naive မှာ pointer ၈,၁၂၈ ကြိမ် ခုန်ပြီး depth ၁၂၇ ဖြစ်သွားတဲ့ တူညီတဲ့ workload ကို Union by Rank
-      နဲ့ Path Compression က ၁၈၉ hops တည်းနဲ့ depth ၁ ပဲ ရှိအောင် — ၄၃ ဆ ပိုမြန်အောင်
-      ချုံ့ပစ်လိုက်ကြောင်း မျက်မြင် အတည်ပြုလိုက်ပါပြီ။
+      ပထမအခေါက်မှာ ကုန်ခဲ့တဲ့ အားထုတ်မှုက နောက်လာမယ့် query အားလုံးကို 1 hop ဖြစ်အောင်
+      ကြိုတင် ရင်းနှီးမြှုပ်နှံပေးလိုက်တာပါ။
+      [[mark:l1-b1]] အောက်ဘက်က n equals 128 workload မှာ Run Benchmark နှိပ်ကြည့်မယ်။
+      လက်ရှိ နှစ်ဖက်လုံး ခုနက လက်တွက်ပြတဲ့ ၆၄ မြှောက် ၁၂၇ — ၈,၁၂၈ hops စီ တူနေသေးတာ တွေ့ရပါမယ်။
     sources:
       - {
-          title: "CLRS 4th ed. — §19.3 (Disjoint-Set Forests: Union by Rank & Path Compression)",
+          title: "CLRS 4th ed. — §19.3 (Interactive Path Compression Visualization)",
           url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
         }
     actions:
@@ -1286,16 +1481,36 @@ scenes:
         target: { by: testId, value: bench-naive }
         textContains: "8128 hops"
         retry: { maxAttempts: 3, delayMs: 250 }
+
+  - id: live-rank-compression-code
+    chapter: "လက်တွေ့ Lab အပိုင်း ၂ — Union by Rank + Path Compression ကုဒ်ဖြည့်ပြီး 8,128 → 189 Hops"
+    narration: >-
+      [[mark:l2-sel]] အခု ဘယ်ဘက် algorithm.js ထဲက benchmarkRankCompressed ဖန်ရှင်ကို ကြည့်ပါ။
+      Rank array နဲ့ recursive Path Compression — parent of x equals find of parent of x ကို
+      ပေါင်းထည့်ပေးရုံနဲ့ ခုနက သံကြိုးရှည်ကြီး လုံးဝ မဖြစ်တော့ပါဘူး။
+      [[mark:l2-type]] CLRS Section 19.3 အတိုင်း recursive Path Compression နဲ့ Union by Rank
+      — rank နိမ့်တဲ့အပင်ကို rank မြင့်တဲ့အပင်အောက် ချိတ်ပြီး၊ rank တူမှသာ plus 1 တိုးတဲ့ ကုဒ်ကို
+      အခုပဲ တိုက်ရိုက် ထည့်ရေးလိုက်မယ်။
+      [[mark:l2-b2]] ကဲ၊ Vite reload ဖြစ်သွားပြီဆိုတော့ Run Benchmark ပြန်နှိပ်ကြည့်မယ်။
+      [[mark:l2-res]] ကြည့်လိုက်ပါ။ Naive မှာ pointer ၈,၁၂၈ ကြိမ် ခုန်ပြီး depth ၁၂၇ ဖြစ်သွားတဲ့
+      တူညီတဲ့ workload ကို Union by Rank နဲ့ Path Compression က ခုနက တွက်ပြတဲ့အတိုင်း ၁၈၉ hops တည်းနဲ့
+      depth ၁ ပဲ ရှိအောင် — ၄၃ ဆ ပိုမြန်အောင် ချုံ့ပစ်လိုက်ကြောင်း မျက်မြင် အတည်ပြုလိုက်ပါပြီ။
+    sources:
+      - {
+          title: "CLRS 4th ed. — §19.3 (Disjoint-Set Forests: Union by Rank & Path Compression)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
       - id: sel-rank
         type: editor.select
-        at: { mark: l1-sel }
+        at: { mark: l2-sel }
         target:
           file: algorithm.js
           text: "export function benchmarkRankCompressed(n = WORKLOAD_N) {"
           occurrence: 1
       - id: type-rank
         type: editor.type
-        at: { mark: l1-type }
+        at: { mark: l2-type }
         cadence: block
         target:
           file: algorithm.js
@@ -1331,7 +1546,7 @@ scenes:
         retry: { maxAttempts: 3, delayMs: 500 }
       - id: click-b2
         type: preview.click
-        at: { mark: l1-b2 }
+        at: { mark: l2-b2 }
         timeoutMs: 5000
         target: { by: testId, value: run-bench-btn }
         retry: { maxAttempts: 1, delayMs: 0 }
@@ -1345,7 +1560,7 @@ scenes:
       - {
           id: pt-bench,
           type: preview.point,
-          at: { mark: l1-res },
+          at: { mark: l2-res },
           target: { by: testId, value: bench-panel },
         }
 
