@@ -14,13 +14,13 @@
 
 ## Pre-Flight Proof & Math Quick-Reference
 
-| သင်္ချာကိရိယာ                    | အဓိက ဖော်မြူလာ / ဥပဒေသ                                                                        | Algorithm Course ထဲ အသုံးချရာ                       |
-| :--------------------------- | :----------------------------------------------------------------------------------------- | :----------------------------------------------- |
-| **Contrapositive**           | $(P \Rightarrow Q) \equiv (\neg Q \Rightarrow \neg P)$ (Converse $Q \Rightarrow P$ နှင့် မတူ!) | Lower bounds, Exchange proofs, NP reductions     |
-| **Strong Induction**         | Base case + $(\forall k \le n,\, P(k)) \Rightarrow P(n+1)$                                 | Recursion trees, Merge Sort, Dynamic Programming |
-| **Geometric & Harmonic**     | $\sum_{k=0}^{L} r^k = \frac{r^{L+1}-1}{r-1}$, $\ln(n+1) \le H_n \le 1 + \ln n$             | Master Theorem, QuickSort, Set Cover             |
-| **Linearity of Expectation** | $\mathbb{E}[\sum X_i] = \sum \mathbb{E}[X_i]$ (**Dependent ဖြစ်လည်း မှန်!**)                   | Randomized QuickSort, Hashing, MAX-3-SAT         |
-| **Safe Modulo & Euler**      | $((a \bmod N) + N) \bmod N$, $e^{i\theta} = \cos\theta + i\sin\theta$                      | Universal Hashing, RSA, FFT Butterfly            |
+| သင်္ချာကိရိယာ                    | အဓိက ဖော်မြူလာ / ဥပဒေသ                                                                                                                           | Algorithm Course ထဲ အသုံးချရာ                       |
+| :--------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------- |
+| **Contrapositive**           | $(P \Rightarrow Q) \equiv (\neg Q \Rightarrow \neg P)$ (Converse $Q \Rightarrow P$ နှင့် မတူ!)                                                    | Lower bounds, Exchange proofs, NP reductions     |
+| **Strong Induction**         | Base case + $(\forall k \le n,\, P(k)) \Rightarrow P(n+1)$                                                                                    | Recursion trees, Merge Sort, Dynamic Programming |
+| **Geometric & Harmonic**     | $\sum_{k=0}^{L} r^k = \frac{r^{L+1}-1}{r-1}$, Power-of-2 grouping / $\frac{d}{dx}(\ln x)=\frac{1}{x} \implies \ln(n+1) \le H_n \le 1 + \ln n$ | Master Theorem, QuickSort, Set Cover             |
+| **Linearity of Expectation** | $\mathbb{E}[\sum X_i] = \sum \mathbb{E}[X_i]$ (**Dependent ဖြစ်လည်း မှန်!**)                                                                      | Randomized QuickSort, Hashing, MAX-3-SAT         |
+| **Safe Modulo & Euler**      | $((a \bmod N) + N) \bmod N$, $e^{i\theta} = \cos\theta + i\sin\theta$                                                                         | Universal Hashing, RSA, FFT Butterfly            |
 
 ---
 
@@ -159,14 +159,14 @@ console.assert(decompose3and7(25).b === 1 && decompose3and7(25).a === 6, "25 = 3
 
 1. **Telescoping Sum:** $\sum_{k=1}^{n} \frac{1}{k(k+1)} = 1 - \frac{1}{n+1}$ ကို Partial Fractions ဖြင့် သက်သေပြပါ။
 2. **Perturbation Method (GKP §2.3):** $S_n = \sum_{k=0}^{n} k \cdot 2^k$ ၏ Closed-form ဖော်မြူလာကို $2 S_n - S_n$ ဖြင့် ဆွဲထုတ်ပါ။ _(ဤနည်းသည် Lesson 07 Floyd's $O(n)$ Build-Heap သက်သေပြချက်၏ အခြေခံဖြစ်သည်။)_
-3. **Integral Sandwich:** $H_n = \sum_{k=1}^{n} \frac{1}{k}$ အတွက် $\ln(n+1) \le H_n \le 1 + \ln n$ ဖြစ်ကြောင်း သက်သေပြပြီး JavaScript ဖြင့် (1), (2), (3) အားလုံးကို $n = 1 \dots 1000$ အတွက် စစ်ဆေးပါ။
+3. **Harmonic Bound (2 Ways — Zero-Integral + Grade-11 Differentiation Bridge):** $H_n = \sum_{k=1}^{n} \frac{1}{k}$ အတွက် (က) **Integration လုံးဝ မသုံးဘဲ** Power-of-2 Grouping ဖြင့် $1 + \frac{1}{2}\log_2 n \le H_n \le 1 + \log_2 n$ ($n = 2^k$) သက်သေပြပြီး၊ (ခ) ၁၀ တန်း Differentiation $\frac{d}{dx}(\ln x) = \frac{1}{x}$ ကို ပြောင်းပြန်လှန်၍ မျဉ်းကွေးအောက် ဧရိယာ $\text{Area}_{1\to b}(1/x) = \ln b$ မှတစ်ဆင့် ပိုတိကျသော $\ln(n+1) \le H_n \le 1 + \ln n$ ကို ရယူကာ JavaScript ဖြင့် (1), (2), (3) အားလုံး စစ်ဆေးပါ။
 
 <details>
 <summary>💡 အရိပ်အမြွက် ၁ (Hint 1 — လမ်းကြောင်းညွှန်)</summary>
 
 1. $\frac{1}{k(k+1)} = \frac{1}{k} - \frac{1}{k+1}$ ခွဲရေးကြည့်ပါ။
 2. $S_n + (n+1)2^{n+1} = \sum_{k=0}^{n} (k+1)2^{k+1} = 2\sum_{k=0}^{n} k 2^k + 2\sum_{k=0}^{n} 2^k$ ဟု ညီမျှခြင်းတည်ပါ။
-3. $f(x) = 1/x$ သည် Strictly decreasing function ဖြစ်သဖြင့် Riemann sum ထောင့်မှန်စတုဂံများကို $\int_1^{n+1} \frac{dx}{x}$ နှင့် $\int_1^n \frac{dx}{x}$ ဖြင့် ညှပ်ပါ။
+3. (က) Power-of-2 grouping: $1 + (\frac{1}{2}+\frac{1}{3}) + (\frac{1}{4}+\frac{1}{5}+\frac{1}{6}+\frac{1}{7}) + \dots$ — အုပ်စုတိုင်း၏ အကြီးဆုံးကိန်းဖြင့် အစားထိုးလျှင် တစ်အုပ်စုလျှင် $\le 1$ ဖြစ်သည်။ (ခ) Area-under-curve: $A(t) =$ $y = 1/x$ မျဉ်းကွေးအောက် $[1, t]$ ဧရိယာထားလျှင် $t$ ကို အနည်းငယ် $\Delta x$ တိုးတိုင်း ဧရိယာ $\approx \frac{1}{t}\Delta x$ တိုး၍ $A'(t) = 1/t$ ဖြစ်သည် — ၁၀ တန်း $\frac{d}{dt}(\ln t) = 1/t$ ကြောင့် $A(t) = \ln t$!
 
 </details>
 
@@ -192,14 +192,17 @@ $$S_n + (n+1)2^{n+1} = \sum_{k=0}^{n} (k+1) 2^{k+1} = 2\sum_{k=0}^{n} k 2^k + 2\
 Solving for $S_n$:
 $$S_n = (n+1)2^{n+1} - 2^{n+2} + 2 = (n - 1)2^{n+1} + 2 \quad \blacksquare$$
 
-### (3) Harmonic Integral Sandwich Proof
+### (3) Harmonic Bounds — Both Zero-Calculus & Grade-11 Derivative Area Proofs
 
-Because $f(x) = 1/x$ is strictly decreasing on $[1, \infty)$:
-
-- **Lower bound:** On each interval $[k, k+1]$, $1/k \ge 1/x$, so $1/k \ge \int_k^{k+1} \frac{dx}{x}$. Summing $k = 1 \dots n$:
-  $$H_n \ge \int_1^{n+1} \frac{dx}{x} = \ln(n+1)$$
-- **Upper bound:** Keep $k=1$ separately; on $[k-1, k]$ for $k \ge 2$, $1/k \le 1/x$, so $1/k \le \int_{k-1}^{k} \frac{dx}{x}$. Summing $k = 2 \dots n$:
-  $$H_n = 1 + \sum_{k=2}^{n} \frac{1}{k} \le 1 + \int_1^{n} \frac{dx}{x} = 1 + \ln n \quad \blacksquare$$
+- **Method A (Zero Calculus — Oresme Power-of-2 Grouping, for $n = 2^k$):**
+  - _Upper bound:_ Group by powers of 2: $H_{2^k - 1} = 1 + \left(\frac{1}{2}+\frac{1}{3}\right) + \left(\frac{1}{4}+\dots+\frac{1}{7}\right) + \dots + \left(\frac{1}{2^{k-1}}+\dots+\frac{1}{2^k-1}\right) \le 1 + 2\left(\frac{1}{2}\right) + 4\left(\frac{1}{4}\right) + \dots + 2^{k-1}\left(\frac{1}{2^{k-1}}\right) = k$, so $H_{2^k} \le k + 1 = 1 + \log_2 n$.
+  - _Lower bound:_ Group as $H_{2^k} = 1 + \frac{1}{2} + \left(\frac{1}{3}+\frac{1}{4}\right) + \left(\frac{1}{5}+\dots+\frac{1}{8}\right) + \dots \ge 1 + \frac{1}{2} + 2\left(\frac{1}{4}\right) + 4\left(\frac{1}{8}\right) + \dots = 1 + \frac{k}{2} = 1 + \frac{1}{2}\log_2 n$.
+  - Hence $H_n = \Theta(\log n)$ using **only Grade-11 fractions**!
+- **Method B (Tighter Area Sandwich — Derived from Grade-11 Differentiation $\frac{d}{dx}(\ln x) = \frac{1}{x}$):**
+  Let $A(t)$ be the area under the curve $y = 1/x$ from $x = 1$ to $x = t$ (written $\int_1^t \frac{dx}{x}$). Increasing $t$ by a tiny width $\Delta x$ adds a thin vertical strip of height $\approx 1/t$, so $\frac{\Delta A}{\Delta x} \to \frac{1}{t}$, i.e., $A'(t) = \frac{1}{t}$. From Grade-11 differentiation, $\frac{d}{dt}(\ln t) = \frac{1}{t}$ and $A(1) = 0 = \ln 1$, so **$A(t) = \ln t$**!
+  Because $1/x$ is strictly decreasing:
+  - _Lower bound:_ Width-1 rectangles of heights $1, \frac{1}{2}, \dots, \frac{1}{n}$ placed on $[1,2], [2,3], \dots, [n, n+1]$ cover the entire curve from $1$ to $n+1 \implies H_n \ge A(n+1) = \ln(n+1)$.
+  - _Upper bound:_ Keep the first rectangle ($1$) aside; rectangles of heights $\frac{1}{2}, \dots, \frac{1}{n}$ placed on $[1,2], \dots, [n-1,n]$ sit completely underneath the curve from $1$ to $n \implies H_n \le 1 + A(n) = 1 + \ln n$. $\blacksquare$
 
 ### Executable Verification
 
@@ -339,7 +342,7 @@ Production JavaScript/C++/Java code များတွင် Module 0d မှ �
 ### Mathematical Justification
 
 - **Euclidean Division:** For any $a \in \mathbb{Z}$ and $N \in \mathbb{Z}_{>0}$, there exist unique $q, r \in \mathbb{Z}$ with $a = qN + r$ and $0 \le r < N$. Since JS `%` returns $r' \in (-N, N)$ with the sign of $a$, adding $N$ shifts negative remainders into $(0, N)$, and taking `% N` once more leaves non-negative remainders unchanged.
-- **Rotation Isometry:** Multiplying $z = r e^{i\phi}$ by $e^{i\theta}$ gives $r e^{i(\phi+\theta)}$, preserving modulus $|z \cdot e^{i\theta}| = |z|$ while adding $\theta$ to the angle. In particular, $(e^{i\pi/4})^4 = e^{i\pi} = -1$ and $(e^{i\pi/4})^8 = e^{i2\pi} = 1$.
+- **Rotation Isometry & Grade-11 Derivative Justification of $e^{i\theta}$:** Define $f(\theta) = \cos\theta + i\sin\theta$. Using only Grade-11 derivatives ($\frac{d}{d\theta}\cos\theta = -\sin\theta,\; \frac{d}{d\theta}\sin\theta = \cos\theta$), we get $f'(\theta) = -\sin\theta + i\cos\theta = i(\cos\theta + i\sin\theta) = i \cdot f(\theta)$ with $f(0) = 1$, matching $e^{i\theta}$ identically! Multiplying $z = r e^{i\phi}$ by $e^{i\theta}$ gives $r e^{i(\phi+\theta)}$, preserving modulus $|z \cdot e^{i\theta}| = |z|$ while adding $\theta$ to the angle (also provable directly from Grade-11 $\cos(\alpha+\beta), \sin(\alpha+\beta)$). In particular, $(e^{i\pi/4})^4 = e^{i\pi} = -1$ and $(e^{i\pi/4})^8 = e^{i2\pi} = 1$.
 
 ### Reference Implementation
 

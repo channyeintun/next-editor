@@ -354,9 +354,12 @@ lesson:
         - Equation $a^T x = b$ is a line (hyperplane) perpendicular to vector $a$; inequality $a^T x \le b$ selects one **half-space**.
         - Intersecting multiple linear inequalities produces a **convex polytope** — the exact geometry of Linear Programming (Lesson 28)!
 
-        ## 3. Complex Numbers & Euler's Formula ($e^{i\theta}$)
+        ## 3. Complex Numbers & Euler's Formula ($e^{i\theta}$) — From Grade-11 Trig & Derivatives!
         - Treat $i$ geometrically as a **$90^\circ$ counterclockwise rotation** ($i^2 = -1 = 180^\circ$ flip).
-        - Polar form: $z = r(\cos\theta + i\sin\theta) = r e^{i\theta}$.
+        - **Why write $\cos\theta + i\sin\theta$ as $e^{i\theta}$ (using ONLY Grade-11 Differentiation!):**
+          Let $f(\theta) = \cos\theta + i\sin\theta$. Differentiating with Grade-11 rules ($\cos' = -\sin, \sin' = \cos$):
+          $$f'(\theta) = -\sin\theta + i\cos\theta = i(\cos\theta + i\sin\theta) = i \cdot f(\theta), \qquad f(0) = 1$$
+          Since $g(\theta) = e^{c\theta}$ is the unique function with $g'(\theta) = c \cdot g(\theta)$ and $g(0) = 1$, setting $c = i$ yields **$e^{i\theta} = \cos\theta + i\sin\theta$** (no Taylor series needed!).
         - Multiplication: $(a + bi)(c + di) = (ac - bd) + (ad + bc)i \equiv r_1 r_2 e^{i(\theta_1 + \theta_2)}$ (scales lengths, **adds angles** via high-school $\cos(\alpha+\beta), \sin(\alpha+\beta)$!).
         - **Euler's Identity:** $(e^{i\pi/3})^3 = e^{i\pi} = -1 \implies e^{i\pi} + 1 = 0$ — the exact geometric engine of Cooley-Tukey FFT (Lesson 26)!
 
@@ -561,12 +564,13 @@ lesson:
 
             <line x1="0" y1="138" x2="650" y2="138" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
 
-            <text x="0" y="182" fill="#6eb5ff" font-size="18" font-weight="700">02 · EULER'S FORMULA (UNIT CIRCLE COORDS):</text>
-            <text x="0" y="226" fill="#f6f1e7" font-size="24" font-weight="700">e^(iθ)  =  cos(θ) + i · sin(θ)</text>
-            <text x="0" y="266" fill="#5fd3a7" font-size="21" font-weight="700">Multiply:  e^(iα) · e^(iβ)  =  e^(i(α + β))</text>
-            <text x="0" y="306" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">Complex ၂ ခု မြှောက်လိုက်တာဟာ ထောင့် α နဲ့ β ကို ပေါင်းလိုက်တာပဲ!</text>
+            <text x="0" y="176" fill="#6eb5ff" font-size="18" font-weight="700">02 · EULER'S FORMULA (VIA GRADE-11 DIFFERENTIATION!):</text>
+            <text x="0" y="218" fill="#f6f1e7" font-size="24" font-weight="700">e^(iθ)  =  cos(θ) + i · sin(θ)</text>
+            <text x="0" y="254" fill="#e4b363" font-size="17" font-weight="700">Why e?  d/dθ(cos θ + i sin θ) = −sin θ + i cos θ = i(cos θ + i sin θ)!</text>
+            <text x="0" y="290" fill="#5fd3a7" font-size="20" font-weight="700">Multiply:  e^(iα) · e^(iβ)  =  e^(i(α + β))</text>
+            <text x="0" y="324" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19.5">Complex ၂ ခု မြှောက်လိုက်တာဟာ ထောင့် α နဲ့ β ကို ပေါင်းလိုက်တာပဲ!</text>
 
-            <rect x="0" y="344" width="650" height="122" rx="10" fill="rgba(95,211,167,0.10)" stroke="#5fd3a7" stroke-width="1.8"/>
+            <rect x="0" y="348" width="650" height="122" rx="10" fill="rgba(95,211,167,0.10)" stroke="#5fd3a7" stroke-width="1.8"/>
             <text x="22" y="380" fill="#5fd3a7" font-size="19" font-weight="700">EULER'S IDENTITY (AT θ = π = 180°):</text>
             <text x="22" y="416" fill="#f6f1e7" font-size="22" font-weight="700">e^(iπ) = cos(π) + i·sin(π) = −1 + 0i  ⇒  e^(iπ) + 1 = 0!</text>
             <text x="22" y="450" fill="#e4b363" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18">Lesson 26 FFT ရဲ့ Roots of Unity ω_n^k = e^(2πik/n) ဟာ စက်ဝိုင်းပေါ် ညီညီ ခွဲထားတာ!</text>
@@ -937,8 +941,10 @@ scenes:
       ပြောင်းပြန်လှည့်တာ ဖြစ်သလို၊ 90 degrees တစ်ဝက်ပဲ လှည့်ပေးတဲ့ Rotation operator ကို i လို့ နာမည်ပေးလိုက်တာပါ။
       90 degrees ၂ ခါ လှည့်ရင် 180 degrees ပြောင်းပြန် ဖြစ်သွားလို့ i squared equals minus 1 ဖြစ်တာ လုံးဝ သဘာဝကျပါတယ်။
       [[mark:s3-eu]] ညာဘက် Unit Circle ကို ကြည့်ပါ — Euler's Formula e to the i theta equals cos theta plus
-      i sin theta ဟာ အချင်းဝက် ၁ ရှိတဲ့ စက်ဝိုင်းပေါ်က ထောင့် theta နေရာကို ညွှန်ပြတာပါ။
-      60 degrees e to the i pi over 3 နဲ့ ၃ ခါ မြှောက်လိုက်ရင် 60, 120, 180 degrees ဆိုပြီး minus 1 နေရာ
+      i sin theta ဟာ အချင်းဝက် ၁ ရှိတဲ့ စက်ဝိုင်းပေါ်က ထောင့် theta နေရာကို ညွှန်ပြတာပါ။ ဘာလို့ base e ဖြစ်ရသလဲဆိုရင်
+      ၁၀ တန်း Differentiation နဲ့ cos theta plus i sin theta ကို Differentiate လုပ်ကြည့်ရင် i times ကိုယ်တိုင် ပြန်ထွက်လာလို့
+      e to the i theta နဲ့ တစ်ထပ်တည်း ဖြစ်နေတာပါ။
+      [[mark:s3-id]] 60 degrees e to the i pi over 3 နဲ့ ၃ ခါ မြှောက်လိုက်ရင် 60, 120, 180 degrees ဆိုပြီး minus 1 နေရာ
       တိတိကျကျ ရောက်သွားတာဟာ သင်္ချာရဲ့ အလှဆုံး Euler's Identity — e to the i pi plus 1 equals 0 — ဖြစ်ပြီး
       Lesson 26 FFT ရဲ့ Roots of Unity မူလအစ ဖြစ်ပါတယ်။
     sources:
@@ -949,7 +955,8 @@ scenes:
     actions:
       - { id: show-s3, type: slide.show, at: { mark: s3-open }, slideId: s3-complex-euler }
       - { id: pt-s3-i, type: slide.point, at: { mark: s3-i }, target: { x: 0.25, y: 0.36 } }
-      - { id: pt-s3-eu, type: slide.point, at: { mark: s3-eu }, target: { x: 0.74, y: 0.50 } }
+      - { id: pt-s3-eu, type: slide.point, at: { mark: s3-eu }, target: { x: 0.25, y: 0.56 } }
+      - { id: pt-s3-id, type: slide.point, at: { mark: s3-id }, target: { x: 0.74, y: 0.50 } }
 
   - id: wb-complex-rotation-proof-and-lab
     chapter: "Whiteboard သက်သေပြချက် — ၁၀ တန်း Trig နဲ့ Complex Multiply = Angle Addition"
