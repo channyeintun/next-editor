@@ -1,0 +1,403 @@
+# Module 0 Companion Workbook — Discrete Mathematics & Proof Foundations
+
+> **သက်ဆိုင်ရာ သင်ခန်းစာများ:** `algo-00a-logic-proofs-induction` · `algo-00b-summations-logs-series` · `algo-00c-counting-probability-expectation` · `algo-00d-modular-matrices-complex`
+> **အဓိက ကျမ်းကိုးစာအုပ်များ:** Lehman, Leighton & Meyer (_MIT 6.042J Mathematics for Computer Science_, Ch. 1–5, 8–9, 13–19) · Graham, Knuth & Patashnik (_Concrete Mathematics_, Ch. 1–2) · CLRS 4e (App. A & C) · Kenneth Rosen (_Discrete Mathematics_, Ch. 1 & 5) · Mitzenmacher & Upfal (_Probability and Computing_, Ch. 1–3) · Gilbert Strang (_Linear Algebra_)
+> **အကြံပြု လေ့လာချိန်:** ၃ – ၄ နာရီ (စာရွက်နှင့် ဘောပင်ဖြင့် အရင် ချတွက်ပါ)
+
+## လေ့ကျင့်ခန်း ဖြေဆိုနည်း စည်းကမ်းချက်
+
+1. ပုစ္ဆာတစ်ပုဒ်စီကို **Hint မဖွင့်ဘဲ အနည်းဆုံး ၁၅ – ၂၀ မိနစ်** ကိုယ်တိုင် ချတွက်/သက်သေပြကြည့်ပါ။
+2. ပိတ်မိသွားမှ **Hint 1** ကို ဖွင့်ပါ — Hint 2 ကို မဖွင့်ခင် ၁၀ မိနစ် ထပ်ကြိုးစားပါ။
+3. ကုဒ်ပုစ္ဆာများအတွက် ကိုယ်တိုင် ရေးသားပြီး `bun` သို့မဟုတ် `node` ဖြင့် Test assertions များ အောင်မြင်အောင် စမ်းသပ်ပြီးမှ Reference Solution နှင့် တိုက်ဆိုင်စစ်ဆေးပါ။
+
+---
+
+## Pre-Flight Proof & Math Quick-Reference
+
+| သင်္ချာကိရိယာ                    | အဓိက ဖော်မြူလာ / ဥပဒေသ                                                                        | Algorithm Course ထဲ အသုံးချရာ                       |
+| :--------------------------- | :----------------------------------------------------------------------------------------- | :----------------------------------------------- |
+| **Contrapositive**           | $(P \Rightarrow Q) \equiv (\neg Q \Rightarrow \neg P)$ (Converse $Q \Rightarrow P$ နှင့် မတူ!) | Lower bounds, Exchange proofs, NP reductions     |
+| **Strong Induction**         | Base case + $(\forall k \le n,\, P(k)) \Rightarrow P(n+1)$                                 | Recursion trees, Merge Sort, Dynamic Programming |
+| **Geometric & Harmonic**     | $\sum_{k=0}^{L} r^k = \frac{r^{L+1}-1}{r-1}$, $\ln(n+1) \le H_n \le 1 + \ln n$             | Master Theorem, QuickSort, Set Cover             |
+| **Linearity of Expectation** | $\mathbb{E}[\sum X_i] = \sum \mathbb{E}[X_i]$ (**Dependent ဖြစ်လည်း မှန်!**)                   | Randomized QuickSort, Hashing, MAX-3-SAT         |
+| **Safe Modulo & Euler**      | $((a \bmod N) + N) \bmod N$, $e^{i\theta} = \cos\theta + i\sin\theta$                      | Universal Hashing, RSA, FFT Butterfly            |
+
+---
+
+## Problem 1 (`★☆☆☆☆` — Logic, Contrapositive vs Converse & Quantifier Negation)
+
+**Reference:** _MIT 6.042J_ §1.4 & §3.6 · _Rosen_ §1.1–1.4
+
+အောက်ပါ အဆို (statements) ၃ ခုကို သင်္ချာနည်းကျ စိစစ်ပါ —
+
+1. $n$ သည် ကိန်းပြည့်တစ်ခု ဖြစ်ပါစေ။ **Contrapositive** နည်းဖြင့် _"အကယ်၍ $n^2$ သည် မကိန်း (odd) ဖြစ်လျှင် $n$ သည် မကိန်းဖြစ်သည်"_ ကို သက်သေပြပါ။
+2. Software Engineer တစ်ယောက်က _"အကယ်၍ Algorithm A သည် $O(n \log n)$ ဖြစ်လျှင် ၎င်းသည် $n = 10^6$ တွင် 100 ms အောက် ပြီးသည်"_ ဟု ဆိုသည်။ ၎င်း၏ **Converse** နှင့် **Contrapositive** ကို ရေးပြပြီး ဘယ်တစ်ခုက မူလအဆိုနှင့် ယုတ္တိတန်ဖိုး တူညီကြောင်း (logically equivalent) Truth Table ဖြင့် ပြပါ။
+3. အောက်ပါ Quantified statement ၏ တိကျသော **Negation ($\neg$)** ကို De Morgan's Law သုံး၍ ရေးပါ —
+   $$\forall \varepsilon > 0,\; \exists n_0 \in \mathbb{N},\; \forall n \ge n_0,\; |f(n) - L| < \varepsilon$$
+
+<details>
+<summary>💡 အရိပ်အမြွက် ၁ (Hint 1 — လမ်းကြောင်းညွှန်)</summary>
+
+1. $P$: "$n^2$ is odd", $Q$: "$n$ is odd" ထားပါ။ Contrapositive သည် $\neg Q \Rightarrow \neg P$ ဖြစ်၍ "$n$ is even $\Rightarrow n^2$ is even" ကို တိုက်ရိုက်သက်သေပြရန်သာ လိုသည်။
+2. $P \Rightarrow Q$ ၏ Converse သည် $Q \Rightarrow P$ ဖြစ်ပြီး $P = \text{False}, Q = \text{True}$ အခြေအနေတွင် မတူညီပါ။
+3. $\neg(\forall x,\, R(x)) \equiv \exists x,\, \neg R(x)$ နှင့် $\neg(\exists x,\, R(x)) \equiv \forall x,\, \neg R(x)$ ကို အပြင်မှ အတွင်းသို့ တစ်ဆင့်ချင်း သွင်းပါ။
+
+</details>
+
+<details>
+<summary>🧭 အရိပ်အမြွက် ၂ (Hint 2 — အဓိက သော့ချက်)</summary>
+
+- (1) $n = 2k$ ($k \in \mathbb{Z}$) ဟု ထားလျှင် $n^2 = 4k^2 = 2(2k^2)$ ဖြစ်သဖြင့် စုံကိန်းဖြစ်သည်။
+- (3) $\neg(|f(n) - L| < \varepsilon)$ သည် $|f(n) - L| \ge \varepsilon$ ဖြစ်သည်။ Quantifier ၃ ခုလုံး $\forall \leftrightarrow \exists$ ပြောင်းပြန်လှန်သွားမည်။
+
+</details>
+
+<details>
+<summary>✅ အပြည့်အစုံ ဖြေရှင်းချက်နှင့် သက်သေပြချက် (Full Formal Solution)</summary>
+
+### (1) Contrapositive Proof
+
+- **Original ($P \Rightarrow Q$):** If $n^2$ is odd, then $n$ is odd.
+- **Contrapositive ($\neg Q \Rightarrow \neg P$):** If $n$ is even, then $n^2$ is even.
+- **Proof:** Suppose $n$ is even. By definition of even integers, there exists $k \in \mathbb{Z}$ such that $n = 2k$. Then:
+  $$n^2 = (2k)^2 = 4k^2 = 2(2k^2)$$
+  Since $2k^2 \in \mathbb{Z}$, $n^2$ is even ($\neg P$). Because $(\neg Q \Rightarrow \neg P) \equiv (P \Rightarrow Q)$, the original statement holds. $\blacksquare$
+
+### (2) Converse vs Contrapositive Truth Table
+
+Let $P$ = "$A$ is $O(n\log n)$", $Q$ = "$A$ finishes $< 100\text{ ms}$ at $n=10^6$".
+
+- **Converse ($Q \Rightarrow P$):** "If $A$ finishes $< 100\text{ ms}$ at $n=10^6$, then $A$ is $O(n\log n)$." (**NOT equivalent!** An $O(n^2)$ algorithm on a tiny constant factor or early exit could finish fast on one benchmark.)
+- **Contrapositive ($\neg Q \Rightarrow \neg P$):** "If $A$ does NOT finish $< 100\text{ ms}$ at $n=10^6$, then $A$ is NOT $O(n\log n)$." (**Logically equivalent!**)
+
+| $P$ | $Q$ | $P \Rightarrow Q$ | Contrapositive $\neg Q \Rightarrow \neg P$ | Converse $Q \Rightarrow P$ |
+| :-: | :-: | :---------------: | :----------------------------------------: | :------------------------: |
+|  T  |  T  |       **T**       |                   **T**                    |             T              |
+|  T  |  F  |       **F**       |                   **F**                    |             T              |
+|  F  |  T  |       **T**       |                   **T**                    |     **F** (mismatch!)      |
+|  F  |  F  |       **T**       |                   **T**                    |             T              |
+
+### (3) Quantifier Negation
+
+$$\neg\Big(\forall \varepsilon > 0,\; \exists n_0 \in \mathbb{N},\; \forall n \ge n_0,\; |f(n) - L| < \varepsilon\Big)$$
+$$\equiv \exists \varepsilon > 0,\; \forall n_0 \in \mathbb{N},\; \exists n \ge n_0,\; |f(n) - L| \ge \varepsilon$$
+_(ဤနည်းစနစ်သည် Lesson 02 တွင် $f(n) \notin O(g(n))$ ကို သက်သေပြရာ၌ တိုက်ရိုက်အသုံးဝင်သည်။)_
+
+</details>
+
+---
+
+## Problem 2 (`★★☆☆☆` — Strong Induction & Recursive Decomposer: 3-Kyat & 7-Kyat Stamps)
+
+**Reference:** _MIT 6.042J_ §5.2 · _Rosen_ §5.2
+
+တံဆိပ်ခေါင်း ၃ ကျပ်တန်နှင့် ၇ ကျပ်တန် နှစ်မျိုးသာ ရှိသည် ဆိုပါစို့။
+
+1. **Strong Induction** ဖြင့် $n \ge 12$ ဖြစ်သော ကိန်းပြည့်တိုင်းအတွက် $n = 3a + 7b$ ($a, b \in \mathbb{Z}_{\ge 0}$) ဖြစ်အောင် ပေါင်းဖွဲ့နိုင်ကြောင်း သက်သေပြပါ။ ($n = 11$ သည် မဖြစ်နိုင်ကြောင်းပါ စစ်ဆေးပါ။)
+2. သင်၏ Strong Induction သက်သေပြချက်ကို တိုက်ရိုက် ဘာသာပြန်ထားသော JavaScript ဖန်ရှင် `decompose3and7(n)` ကို ရေးသားပြီး $n = 12$ မှ $200$ အထိ အားလုံး မှန်ကန်ကြောင်း Verify လုပ်ပါ။
+
+<details>
+<summary>💡 အရိပ်အမြွက် ၁ (Hint 1 — လမ်းကြောင်းညွှန်)</summary>
+
+Induction step တွင် $n+1$ ကို ရရန် $(n+1) - 3 = n - 2$ မှ ၃ ကျပ်တန် ၁ ခု ထပ်ပေါင်းနိုင်သည်။ ထို့ကြောင့် Base Case ဘယ်နှခု ($12, 13, 14$) လိုအပ်မည်နည်း စဉ်းစားပါ။
+
+</details>
+
+<details>
+<summary>🧭 အရိပ်အမြွက် ၂ (Hint 2 — အဓိက သော့ချက်)</summary>
+
+- Base cases ၃ ခု: $12 = 3(4) + 7(0)$, $13 = 3(2) + 7(1)$, $14 = 3(0) + 7(2)$။
+- $k \ge 14$ ဖြစ်လျှင် $k + 1 - 3 = k - 2 \ge 12$ ဖြစ်သဖြင့် Strong Induction Hypothesis အရ $k - 2 = 3a + 7b$ ရှိပြီး $k + 1 = 3(a+1) + 7b$ ဖြစ်သည်။
+
+</details>
+
+<details>
+<summary>✅ အပြည့်အစုံ ဖြေရှင်းချက်နှင့် Reference Code</summary>
+
+### Formal Strong Induction Proof
+
+Let $P(n)$ be the predicate: "there exist integers $a, b \ge 0$ such that $n = 3a + 7b$."
+_(Note: for $n = 11$, $b = 0 \implies 3a = 11$ impossible; $b = 1 \implies 3a = 4$ impossible; $b \ge 2 \implies 7b \ge 14 > 11$. Hence $12$ is the exact Frobenius threshold $(3-1)(7-1) = 12$.)_
+
+1. **Base Cases ($n = 12, 13, 14$):**
+   - $P(12)$: $12 = 3(4) + 7(0)$.
+   - $P(13)$: $13 = 3(2) + 7(1)$.
+   - $P(14)$: $14 = 3(0) + 7(2)$.
+2. **Strong Inductive Hypothesis:** Fix $k \ge 14$ and assume $P(m)$ holds for all integers $12 \le m \le k$.
+3. **Inductive Step ($P(k+1)$):** Since $k \ge 14$, we have $12 \le k - 2 \le k$. By the Strong Inductive Hypothesis, $P(k-2)$ holds, so $k - 2 = 3a + 7b$ for some integers $a, b \ge 0$. Adding $3$ to both sides:
+   $$k + 1 = (k - 2) + 3 = 3(a + 1) + 7b$$
+   with $a + 1 \ge 1 \ge 0$ and $b \ge 0$. Thus $P(k+1)$ holds. By Strong Induction, $P(n)$ holds for all $n \ge 12$. $\blacksquare$
+
+### Reference Implementation (Recursion = Strong Induction)
+
+```js
+function decompose3and7(n) {
+  if (n < 12) throw new Error(`Cannot decompose ${n} with 3 and 7`);
+  if (n === 12) return { a: 4, b: 0 };
+  if (n === 13) return { a: 2, b: 1 };
+  if (n === 14) return { a: 0, b: 2 };
+  const sub = decompose3and7(n - 3);
+  return { a: sub.a + 1, b: sub.b };
+}
+
+for (let n = 12; n <= 200; n += 1) {
+  const { a, b } = decompose3and7(n);
+  console.assert(a >= 0 && b >= 0 && 3 * a + 7 * b === n, `Failed at n=${n}`);
+}
+console.assert(decompose3and7(25).b === 1 && decompose3and7(25).a === 6, "25 = 3*6 + 7*1");
+```
+
+**Complexity:** $O(n)$ recursion depth (or $O(1)$ directly via `b = (2 * (n % 3)) % 3`? Wait: $n \equiv 0 \pmod 3 \Rightarrow b=0$, $n \equiv 1 \pmod 3 \Rightarrow b=1$, $n \equiv 2 \pmod 3 \Rightarrow b=2$, so $b = n \bmod 3$ and $a = (n - 7b)/3$ works in $O(1)$!).
+
+</details>
+
+---
+
+## Problem 3 (`★★★☆☆` — Telescoping, Perturbation Method & Harmonic Sandwich)
+
+**Reference:** _Concrete Mathematics (GKP)_ Ch. 2 (§2.2–2.3) · _CLRS 4e_ App. A
+
+1. **Telescoping Sum:** $\sum_{k=1}^{n} \frac{1}{k(k+1)} = 1 - \frac{1}{n+1}$ ကို Partial Fractions ဖြင့် သက်သေပြပါ။
+2. **Perturbation Method (GKP §2.3):** $S_n = \sum_{k=0}^{n} k \cdot 2^k$ ၏ Closed-form ဖော်မြူလာကို $2 S_n - S_n$ ဖြင့် ဆွဲထုတ်ပါ။ _(ဤနည်းသည် Lesson 07 Floyd's $O(n)$ Build-Heap သက်သေပြချက်၏ အခြေခံဖြစ်သည်။)_
+3. **Integral Sandwich:** $H_n = \sum_{k=1}^{n} \frac{1}{k}$ အတွက် $\ln(n+1) \le H_n \le 1 + \ln n$ ဖြစ်ကြောင်း သက်သေပြပြီး JavaScript ဖြင့် (1), (2), (3) အားလုံးကို $n = 1 \dots 1000$ အတွက် စစ်ဆေးပါ။
+
+<details>
+<summary>💡 အရိပ်အမြွက် ၁ (Hint 1 — လမ်းကြောင်းညွှန်)</summary>
+
+1. $\frac{1}{k(k+1)} = \frac{1}{k} - \frac{1}{k+1}$ ခွဲရေးကြည့်ပါ။
+2. $S_n + (n+1)2^{n+1} = \sum_{k=0}^{n} (k+1)2^{k+1} = 2\sum_{k=0}^{n} k 2^k + 2\sum_{k=0}^{n} 2^k$ ဟု ညီမျှခြင်းတည်ပါ။
+3. $f(x) = 1/x$ သည် Strictly decreasing function ဖြစ်သဖြင့် Riemann sum ထောင့်မှန်စတုဂံများကို $\int_1^{n+1} \frac{dx}{x}$ နှင့် $\int_1^n \frac{dx}{x}$ ဖြင့် ညှပ်ပါ။
+
+</details>
+
+<details>
+<summary>🧭 အရိပ်အမြွက် ၂ (Hint 2 — အဓိက သော့ချက်)</summary>
+
+- (2) $S_n + (n+1)2^{n+1} = 2 S_n + 2(2^{n+1} - 1) \implies S_n = (n-1)2^{n+1} + 2$။ $n=3$ ဖြင့် စစ်ကြည့်ပါ: $0 + 2 + 8 + 24 = 34 = (2)(16) + 2$!
+
+</details>
+
+<details>
+<summary>✅ အပြည့်အစုံ ဖြေရှင်းချက်နှင့် Reference Code</summary>
+
+### (1) Telescoping Proof
+
+Since $\frac{1}{k(k+1)} = \frac{1}{k} - \frac{1}{k+1}$, consecutive middle terms cancel pairwise:
+$$\sum_{k=1}^{n} \frac{1}{k(k+1)} = \left(1 - \frac{1}{2}\right) + \left(\frac{1}{2} - \frac{1}{3}\right) + \cdots + \left(\frac{1}{n} - \frac{1}{n+1}\right) = 1 - \frac{1}{n+1} \quad \blacksquare$$
+
+### (2) Perturbation Derivation of $S_n = \sum_{k=0}^{n} k \cdot 2^k$
+
+Pull out the top term $(n+1)2^{n+1}$ on the left and the $0$-th term ($0$) on the right:
+$$S_n + (n+1)2^{n+1} = \sum_{k=0}^{n} (k+1) 2^{k+1} = 2\sum_{k=0}^{n} k 2^k + 2\sum_{k=0}^{n} 2^k = 2S_n + 2(2^{n+1} - 1)$$
+Solving for $S_n$:
+$$S_n = (n+1)2^{n+1} - 2^{n+2} + 2 = (n - 1)2^{n+1} + 2 \quad \blacksquare$$
+
+### (3) Harmonic Integral Sandwich Proof
+
+Because $f(x) = 1/x$ is strictly decreasing on $[1, \infty)$:
+
+- **Lower bound:** On each interval $[k, k+1]$, $1/k \ge 1/x$, so $1/k \ge \int_k^{k+1} \frac{dx}{x}$. Summing $k = 1 \dots n$:
+  $$H_n \ge \int_1^{n+1} \frac{dx}{x} = \ln(n+1)$$
+- **Upper bound:** Keep $k=1$ separately; on $[k-1, k]$ for $k \ge 2$, $1/k \le 1/x$, so $1/k \le \int_{k-1}^{k} \frac{dx}{x}$. Summing $k = 2 \dots n$:
+  $$H_n = 1 + \sum_{k=2}^{n} \frac{1}{k} \le 1 + \int_1^{n} \frac{dx}{x} = 1 + \ln n \quad \blacksquare$$
+
+### Executable Verification
+
+```js
+function verifySummations(maxN = 30) {
+  let tele = 0;
+  let pert = 0n;
+  let harm = 0;
+  for (let n = 1; n <= maxN; n += 1) {
+    tele += 1 / (n * (n + 1));
+    const teleClosed = 1 - 1 / (n + 1);
+    console.assert(Math.abs(tele - teleClosed) < 1e-12, `Tele mismatch at ${n}`);
+
+    pert += BigInt(n) * (1n << BigInt(n));
+    const pertClosed = BigInt(n - 1) * (1n << BigInt(n + 1)) + 2n;
+    console.assert(pert === pertClosed, `Perturbation mismatch at ${n}`);
+
+    harm += 1 / n;
+    console.assert(
+      Math.log(n + 1) <= harm + 1e-12 && harm <= 1 + Math.log(n) + 1e-12,
+      `Harmonic bound fail at ${n}`,
+    );
+  }
+  return { tele, pert, harm };
+}
+
+const r0 = verifySummations(40);
+console.assert(r0.pert === 39n * (1n << 41n) + 2n, "Exact BigInt closed form verified");
+```
+
+</details>
+
+---
+
+## Problem 4 (`★★★★☆` — Linearity of Expectation on Dependent Random Variables)
+
+**Reference:** _MIT 6.042J_ Ch. 18 · _Mitzenmacher & Upfal_ Ch. 2 · _CLRS 4e_ §5.2
+
+သမားရိုးကျ ကျောင်းသင်္ချာတွင် ဖြစ်ရပ်များ Dependent ဖြစ်နေလျှင် Joint Distribution ရှာရန် ခက်ခဲသော်လည်း **Indicator Random Variables + Linearity of Expectation** ဖြင့် စာကြောင်း ၃ ကြောင်းတည်းနှင့် တွက်နိုင်သည်။
+
+1. **Adjacent Heads:** မျှတသော အကြွေစေ့တစ်စေ့ကို $n \ge 2$ ကြိမ် ပစ်သည် ဆိုပါစို့။ ဆက်တိုက် `HH` (Head ၂ ခုကပ်လျက်) ကျမည့် အတွဲအရေအတွက်၏ Expected Value $\mathbb{E}[X]$ ကို ရှာပါ။ _(သတိ — $(i, i+1)$ နှင့် $(i+1, i+2)$ သည် Dependent ဖြစ်နေသည်!)_
+2. **Randomized Load-Balancer Empty Bins:** Request $n$ ခုကို Server $n$ လုံးထဲသို့ တစ်လုံးချင်းစီ Uniformly at Random ခွဲပို့လိုက်သည်။ Request တစ်ခုမှ မရဘဲ လွတ်နေမည့် Server အရေအတွက်၏ Expected Value ကို ရှာပြီး $n \to \infty$ တွင် $n / e \approx 0.368 n$ ဖြစ်ကြောင်း ပြပါ။
+3. JavaScript ဖြင့် နှစ်ခုလုံးအတွက် Deterministic Exact Formula နှင့် Seeded Simulation စစ်ဆေးပါ။
+
+<details>
+<summary>💡 အရိပ်အမြွက် ၁ (Hint 1 — လမ်းကြောင်းညွှန်)</summary>
+
+1. Indicator $X_i = 1$ (flip $i$ နှင့် $i+1$ နှစ်ခုလုံး H ဖြစ်လျှင်)၊ မဟုတ်လျှင် $0$ ဟု သတ်မှတ်ပါ။ $i$ ဘယ်နှခု ($1 \dots n-1$) ရှိသနည်း။
+2. Server $j$ လွတ်နေခြင်းအတွက် Indicator $Y_j = 1$ ထားပါ။ Request တစ်ခု Server $j$ ဆီ မရောက်နိုင်ခြေမှာ $1 - 1/n$ ဖြစ်သည်။
+
+</details>
+
+<details>
+<summary>🧭 အရိပ်အမြွက် ၂ (Hint 2 — အဓိက သော့ချက်)</summary>
+
+- (1) $\Pr[X_i = 1] = 1/4$ ဖြစ်ပြီး $n-1$ နေရာ ရှိသဖြင့် $\mathbb{E}[X] = \sum_{i=1}^{n-1} \mathbb{E}[X_i] = \frac{n-1}{4}$။
+- (2) $\Pr[Y_j = 1] = \left(1 - \frac{1}{n}\right)^n \implies \mathbb{E}[\sum_{j=1}^n Y_j] = n \left(1 - \frac{1}{n}\right)^n \to \frac{n}{e}$။
+
+</details>
+
+<details>
+<summary>✅ အပြည့်အစုံ ဖြေရှင်းချက်နှင့် Reference Code</summary>
+
+### (1) Adjacent `HH` Pairs Proof
+
+For each $i \in \{1, 2, \dots, n-1\}$, define indicator random variable:
+$$X_i = \begin{cases} 1 & \text{if flips } i \text{ and } i+1 \text{ are both Heads,} \\ 0 & \text{otherwise.} \end{cases}$$
+Total adjacent `HH` pairs is $X = \sum_{i=1}^{n-1} X_i$. Notice $X_i$ and $X_{i+1}$ share flip $i+1$, so they are **strongly dependent**! Yet Linearity of Expectation holds unconditionally:
+$$\mathbb{E}[X] = \sum_{i=1}^{n-1} \mathbb{E}[X_i] = \sum_{i=1}^{n-1} \Pr[\text{flip } i = H \land \text{flip } i+1 = H] = \sum_{i=1}^{n-1} \frac{1}{4} = \frac{n - 1}{4} \quad \blacksquare$$
+
+### (2) Expected Empty Servers (Balls-into-Bins) Proof
+
+For each server $j \in \{1, \dots, n\}$, define $Y_j = 1$ if server $j$ receives $0$ requests, else $0$. Each of the $n$ independent requests misses server $j$ with probability $1 - \frac{1}{n}$, so:
+$$\mathbb{E}[Y_j] = \Pr[Y_j = 1] = \left(1 - \frac{1}{n}\right)^n$$
+Even though $Y_1, \dots, Y_n$ are negatively correlated (they cannot all be $1$), Linearity of Expectation gives:
+$$\mathbb{E}[\text{empty servers}] = \sum_{j=1}^{n} \mathbb{E}[Y_j] = n \left(1 - \frac{1}{n}\right)^n \xrightarrow{n \to \infty} \frac{n}{e} \approx 0.3679\,n \quad \blacksquare$$
+_(Senior Engineering Lesson: Pure random load balancing leaves ~36.8% of servers completely idle! Using the **Power of Two Choices** — Lesson 08 / Mitzenmacher — dramatically evens out load.)_
+
+### Exact Verification Code
+
+```js
+// Exact exhaustive check for Adjacent HH on small n = 8 (2^8 = 256 outcomes)
+function exactAdjacentHH(n) {
+  let totalPairs = 0;
+  const outcomes = 1 << n;
+  for (let mask = 0; mask < outcomes; mask += 1) {
+    for (let i = 0; i < n - 1; i += 1) {
+      if (((mask >> i) & 3) === 3) totalPairs += 1;
+    }
+  }
+  return totalPairs / outcomes;
+}
+
+for (let n = 2; n <= 10; n += 1) {
+  const exact = exactAdjacentHH(n);
+  console.assert(Math.abs(exact - (n - 1) / 4) < 1e-12, `Mismatch at n=${n}`);
+}
+
+// Empty bins exact expectation convergence to 1/e
+const emptyFraction = (n) => Math.pow(1 - 1 / n, n);
+console.assert(Math.abs(emptyFraction(10000) - 1 / Math.E) < 1e-4, "Converges to 1/e");
+```
+
+</details>
+
+---
+
+## Problem 5 (`★★★★★` — Senior Engineer Bridge: Safe Modulo, Half-Space Feasibility & Polar Complex Rotation)
+
+**Reference:** _MIT 6.042J_ Ch. 8 · _DPV_ §1.2 & §2.6 · _Strang Linear Algebra_
+
+Production JavaScript/C++/Java code များတွင် Module 0d မှ သင်္ချာအခြေခံ ၃ ခုကြောင့် အဖြစ်များသော Bug များကို ဖြေရှင်းမည့် Utility Library တစ်ခု ရေးပါ —
+
+1. **Negative Modulo Bug (Ring Buffer / Rolling Hash):** JS တွင် `-3 % 7 === -3` ဖြစ်နေသဖြင့် Ring Buffer index နှင့် Rabin-Karp Rolling Hash subtraction တွင် Out-of-bounds crash ဖြစ်တတ်သည်။ Mathematical residue $r \in \{0, 1, \dots, N-1\}$ အမြဲပေးမည့် `mod(a, N)` ကို ရေးပါ။
+2. **2D Convex Half-Space Feasibility (LP Prep):** Constraint list `[{ a1, a2, b }]` ($a_1 x_1 + a_2 x_2 \le b$) အားလုံးကို Point $(x_1, x_2)$ ကိုက်ညီမညီ စစ်ပြီး **Tight constraints** ($|a^T x - b| \le 10^{-9}$) အရေအတွက်ကို ပြန်ပေးမည့် `checkHalfSpaces(x, constraints)` ကို ရေးပါ။
+3. **Complex Polar Rotation (FFT Prep):** $z = [re, im]$ ကို ထောင့် $\theta$ လှည့်ပေးသော `rotateComplex(z, theta)` ကို Euler's Formula $e^{i\theta} = \cos\theta + i\sin\theta$ ဖြင့် ရေးပြီး $z = (1, 0)$ ကို $\pi/4$ ၈ ကြိမ် လှည့်လျှင် 8th Roots of Unity အားလုံး ထွက်ကာ $(1, 0)$ သို့ ပြန်ရောက်ကြောင်း (နှင့် ၄ ကြိမ်တွင် $(-1, 0) = e^{i\pi}$ ဖြစ်ကြောင်း) သက်သေပြ/စမ်းသပ်ပါ။
+
+<details>
+<summary>💡 အရိပ်အမြွက် ၁ (Hint 1 — လမ်းကြောင်းညွှန်)</summary>
+
+1. `((a % N) + N) % N` သည် `a` အပေါင်းဖြစ်စေ အနုတ်ဖြစ်စေ $0 \le r < N$ အမြဲ ထုတ်ပေးသည်။
+2. Complex multiplication: $(x + iy)(\cos\theta + i\sin\theta) = (x\cos\theta - y\sin\theta) + i(x\sin\theta + y\cos\theta)$။
+
+</details>
+
+<details>
+<summary>🧭 အရိပ်အမြွက် ၂ (Hint 2 — အဓိက သော့ချက်)</summary>
+
+- `mod(-0, 7)` တွင် JavaScript `-0` မထွက်အောင် `r === 0 ? 0 : r` သို့မဟုတ် `((a % N) + N) % N` ပြီးနောက် `0` normalize လုပ်နိုင်သည်။
+- Half-space check တွင် `dot = c.a1 * x[0] + c.a2 * x[1]` တွက်ပြီး `dot <= c.b + 1e-9` ဖြစ်မဖြစ် စစ်ပါ။
+
+</details>
+
+<details>
+<summary>✅ အပြည့်အစုံ ဖြေရှင်းချက်နှင့် Reference Code</summary>
+
+### Mathematical Justification
+
+- **Euclidean Division:** For any $a \in \mathbb{Z}$ and $N \in \mathbb{Z}_{>0}$, there exist unique $q, r \in \mathbb{Z}$ with $a = qN + r$ and $0 \le r < N$. Since JS `%` returns $r' \in (-N, N)$ with the sign of $a$, adding $N$ shifts negative remainders into $(0, N)$, and taking `% N` once more leaves non-negative remainders unchanged.
+- **Rotation Isometry:** Multiplying $z = r e^{i\phi}$ by $e^{i\theta}$ gives $r e^{i(\phi+\theta)}$, preserving modulus $|z \cdot e^{i\theta}| = |z|$ while adding $\theta$ to the angle. In particular, $(e^{i\pi/4})^4 = e^{i\pi} = -1$ and $(e^{i\pi/4})^8 = e^{i2\pi} = 1$.
+
+### Reference Implementation
+
+```js
+function mod(a, N) {
+  if (N <= 0) throw new Error("Modulus N must be positive");
+  const r = ((a % N) + N) % N;
+  return r === 0 ? 0 : r;
+}
+
+function checkHalfSpaces(x, constraints, eps = 1e-9) {
+  let feasible = true;
+  let tightCount = 0;
+  for (const { a1, a2, b } of constraints) {
+    const lhs = a1 * x[0] + a2 * x[1];
+    if (lhs > b + eps) feasible = false;
+    if (Math.abs(lhs - b) <= eps) tightCount += 1;
+  }
+  return { feasible, tightCount };
+}
+
+function rotateComplex([re, im], theta) {
+  const c = Math.cos(theta);
+  const s = Math.sin(theta);
+  return [re * c - im * s, re * s + im * c];
+}
+
+// Assertions
+console.assert(mod(-3, 7) === 4 && mod(-14, 7) === 0 && mod(17, 7) === 3, "Safe mod works");
+const lpCons = [
+  { a1: 1, a2: 0, b: 4 },
+  { a1: 0, a2: 2, b: 12 },
+  { a1: 3, a2: 2, b: 18 },
+];
+const vOpt = checkHalfSpaces([2, 6], lpCons);
+console.assert(
+  vOpt.feasible && vOpt.tightCount === 2,
+  "(2,6) is feasible corner with 2 tight planes",
+);
+console.assert(!checkHalfSpaces([4, 4], lpCons).feasible, "(4,4) violates 3x1+2x2<=18");
+
+let z = [1, 0];
+for (let k = 1; k <= 8; k += 1) {
+  z = rotateComplex(z, Math.PI / 4);
+  if (k === 4)
+    console.assert(Math.abs(z[0] + 1) < 1e-12 && Math.abs(z[1]) < 1e-12, "e^{i*pi} = -1");
+}
+console.assert(Math.abs(z[0] - 1) < 1e-12 && Math.abs(z[1]) < 1e-12, "8 rotations return to 1");
+```
+
+</details>
+
+---
+
+## Module 0 Mastery Self-Audit
+
+- [ ] Converse နှင့် Contrapositive ကွာခြားချက်ကို Truth Table မကြည့်ဘဲ ရှင်းပြနိုင်ပြီ။
+- [ ] Strong Induction တွင် Base Case ဘယ်နှခု လိုအပ်ကြောင်း ကိုယ်တိုင် ဆုံးဖြတ်နိုင်ပြီ။
+- [ ] Geometric Series နှင့် Harmonic Integral Sandwich ကို စာရွက်ပေါ် ချတွက်နိုင်ပြီ။
+- [ ] Dependent ဖြစ်ရပ်များတွင် Indicator RV + Linearity of Expectation ကို ယုံကြည်မှုအပြည့် သုံးတတ်ပြီ။
+- [ ] Negative Modulo, Half-Space Inequalities နှင့် Complex Rotation ကို ကုဒ်အဖြစ် အမှားကင်းအောင် ရေးနိုင်ပြီ။

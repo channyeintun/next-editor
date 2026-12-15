@@ -155,3 +155,12 @@ Every lesson script in `src/studio/scripts/algo-NN-<topic>.yaml` must pass ALL T
 1. `bun scripts/studio-director.ts src/studio/scripts/<slug>.yaml` — strict schema validation, marker hygiene, source citations, and sidecar `.critique.json` generation (zero errors, zero banned filler).
 2. `bun scripts/studio-compile-check.ts src/studio/scripts/<slug>.yaml` — timeline compilation at 55 / 70 / 95 ms/char Burmese rates, dialog length & punctuation (`။`/`၊`), Burmese spelling lint, whiteboard legibility (ink ≥ dark-safe, labels ≥ 28px, titles ≥ 36px, within `(250,150)–(1100,650)`), slide/preview pointing coverage, and `preview.open` ≥ 5s load room.
 3. `bun scripts/studio-verify-lesson.ts src/studio/scripts/<slug>.yaml` — real Vite 5.4.21 dev server + headless Chrome execution of every `runtime.*`, `editor.type` (atomic `cadence: block` edits with zero Vite error overlays), `preview.*`, `expect.preview`, and `expect.file` gate.
+
+---
+
+## Companion Proof & Coding Workbooks (45 Graded Problems)
+
+Every module has a dedicated Burmese + English Proof & Coding Workbook with 5 graded problems (`★` Warm-Up to `★★★★★` Senior Production Engineering), graduated collapsible hints, formal textbook proofs, and verified runnable JavaScript reference implementations:
+
+- **Master Workbook Index & 12-Week Study Roadmap:** [docs/workbooks/README.md](./workbooks/README.md)
+- **Workbooks:** [Module 0](./workbooks/module-00.md) · [Module 1](./workbooks/module-01.md) · [Module 2](./workbooks/module-02.md) · [Module 3](./workbooks/module-03.md) · [Module 4](./workbooks/module-04.md) · [Module 5](./workbooks/module-05.md) · [Module 6](./workbooks/module-06.md) · [Module 7](./workbooks/module-07.md) · [Module 8](./workbooks/module-08.md)
