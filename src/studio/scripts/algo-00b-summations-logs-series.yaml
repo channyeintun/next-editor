@@ -374,8 +374,8 @@ lesson:
         - $r = 1$: Equal to $n + 1$ ($O(n \log n)$ Merge Sort levels).
         - $r > 1$ (e.g. $r = 2$): $1 + 2 + 4 + \dots + 2^k = 2^{k+1} - 1$ — **last term dominates** ($O(1)$ amortized array doubling).
 
-        ## 3. Harmonic Numbers — From Grade-11 Differentiation to Area Sandwich
-        - **No Integral Background Needed!** You already learned $\frac{d}{dx}(\ln x) = \frac{1}{x}$ in Grade 11 differentiation. The symbol $\int_1^b \frac{1}{x}\,dx$ simply means the **area under $y = 1/x$ from $x=1$ to $x=b$**. Because nudging $b$ by tiny $\Delta x$ adds a strip of area $\approx \frac{1}{b}\Delta x$, the area's derivative is $\frac{dA}{db} = \frac{1}{b}$ — reversing Grade 11 differentiation gives $A(b) = \ln b - \ln 1 = \ln b$!
+        ## 3. Harmonic Numbers — From Differentiation to Area Sandwich
+        - **No Prior Integration Needed!** From basic differentiation we know $\frac{d}{dx}(\ln x) = \frac{1}{x}$. The symbol $\int_1^b \frac{1}{x}\,dx$ simply means the **area under $y = 1/x$ from $x=1$ to $x=b$**. Because nudging $b$ by tiny $\Delta x$ adds a strip of area $\approx \frac{1}{b}\Delta x$, the area's derivative is $\frac{dA}{db} = \frac{1}{b}$ — reversing differentiation immediately gives $A(b) = \ln b - \ln 1 = \ln b$!
         - **Area Sandwich:** Comparing width-1 rectangles ($1, \frac{1}{2}, \dots, \frac{1}{n}$) above and below $y = 1/x$ gives:
           $$H_n = \sum_{k=1}^n \frac{1}{k}, \qquad \ln(n+1) \le H_n \le 1 + \ln n, \qquad H_n \approx \ln n + \gamma \; (\gamma \approx 0.5772)$$
         - **Pure Algebra Alternative (Zero Calculus, Oresme ~1350):** Grouping $H_{2^k}$ in blocks of size $1, 2, 4, 8, \dots$ immediately proves $1 + \frac{1}{2}\log_2 n \le H_n \le 1 + \log_2 n$!
@@ -562,12 +562,12 @@ lesson:
           <text x="80" y="132" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="40" font-weight="700">Harmonic H_n ≈ ln(n) Integral Sandwich နဲ့ Stirling log₂(n!) = Θ(n log n)</text>
           <line x1="80" y1="158" x2="1520" y2="158" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
 
-          <!-- Left column: Harmonic Numbers & Integral Sandwich (bridged from Grade-11 Differentiation!) -->
-          <text x="80" y="208" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">01 · HARMONIC H_n &amp; WHAT ∫ MEANS (FROM G11 DERIVATIVES!)</text>
+          <!-- Left column: Harmonic Numbers & Integral Sandwich (bridged from Differentiation!) -->
+          <text x="80" y="208" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">01 · HARMONIC H_n &amp; WHAT ∫ MEANS (REVERSE DERIVATIVES!)</text>
 
           <rect x="80" y="226" width="656" height="148" rx="10" fill="rgba(228,179,99,0.10)" stroke="#e4b363" stroke-width="1.6"/>
-          <text x="102" y="258" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700">GRADE-11 BRIDGE: INTEGRAL ∫ = REVERSE DIFFERENTIATION!</text>
-          <text x="102" y="294" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18.5" font-weight="700">G11 Known: d/dx (ln x) = 1/x  ⇒  Area(1..b) = ∫(1..b) 1/x dx = ln b</text>
+          <text x="102" y="258" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700">FIRST-PRINCIPLES BRIDGE: INTEGRAL ∫ = REVERSE DIFFERENTIATION!</text>
+          <text x="102" y="294" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18.5" font-weight="700">Since d/dx (ln x) = 1/x  ⇒  Area(1..b) = ∫(1..b) 1/x dx = ln b</text>
           <text x="102" y="330" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18.5">• Area A(t) ကို tiny Δx တိုးရင် ΔA ≈ (1/t)·Δx ⇒ A'(t) = 1/t ⇒ A(b) = ln b − ln 1!</text>
           <text x="102" y="360" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15.5">Zero-Calculus Alt (Power-of-2 blocks): 1 + ½ log₂ n ≤ H_n ≤ 1 + log₂ n</text>
 
@@ -578,7 +578,7 @@ lesson:
             <text x="0" y="114" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="17" font-weight="700">CONCRETE NUMERICAL CHECK AT n = 16:</text>
             <text x="0" y="152" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19.5">ln(17) = 2.833   ≤   H₁₆ = 3.381   ≤   1 + ln(16) = 3.773</text>
             <text x="0" y="190" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19.5" font-weight="700">Euler's Asymptotic:  H_n ≈ ln(n) + 0.5772  (3.350!)</text>
-            <text x="0" y="236" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19.5">• ၁၀ တန်း Differentiation ကို ပြောင်းပြန်လှန်ရုံနဲ့ Closed-form မရှိတဲ့ H_n</text>
+            <text x="0" y="236" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19.5">• Differentiation ကို ပြောင်းပြန်လှန်ရုံနဲ့ Closed-form မရှိတဲ့ H_n</text>
             <text x="0" y="270" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19.5">  ကို Θ(ln n) ဖြစ်ကြောင်း ၂ ကြောင်းတည်း သက်သေပြနိုင်!</text>
             <text x="0" y="314" fill="#e4b363" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18.5">• QuickSort (2n H_n) · Coupon Collector (n H_n) · Set Cover (H_n)</text>
           </g>
@@ -881,7 +881,7 @@ scenes:
     narration: >-
       [[mark:s1-open]] မင်္ဂလာပါ။ Module 0 သင်ခန်းစာ 00b မှာ Graham, Knuth and Patashnik ရဲ့ Concrete Mathematics
       Chapter 2၊ CLRS Appendix A နဲ့ MIT 6.042J Chapter 13 တို့ရဲ့ အသက်ဖြစ်တဲ့ Summations၊ Geometric နဲ့
-      Harmonic Series၊ Logarithms နဲ့ Stirling's Bound တို့ကို ၁၀ တန်း သင်္ချာကနေ တိုက်ရိုက် ချိတ်ဆက် လေ့လာကြမယ်။
+      Harmonic Series၊ Logarithms နဲ့ Stirling's Bound တို့ကို အခြေခံသင်္ချာကနေ တိုက်ရိုက် ချိတ်ဆက် လေ့လာကြမယ်။
       [[mark:s1-dict]] Algorithm စာအုပ်တွေမှာ တွေ့ရတဲ့ Sigma သင်္ကေတကြီးဟာ ကြောက်စရာ လုံးဝ မဟုတ်ပါဘူး —
       JavaScript for-loop တစ်ခုရဲ့ စုစုပေါင်းအတွက် အတိုကောက် သင်္ကေတပါပဲ။ i equals 1 to n, j equals 1 to i
       Nested loop ဆိုရင် 1 plus 2 plus dot dot dot n ဖြစ်ပြီး Gauss pairing အရ n times n plus 1 over 2 —
@@ -943,10 +943,9 @@ scenes:
     narration: >-
       [[mark:s3-open]] အခု Closed-form ညီမျှခြင်း အတိအကျ မရှိတဲ့ Harmonic Number H sub n နဲ့ n factorial ကို
       ဘယ်လို တိတိကျကျ ခန့်မှန်းသလဲ ကြည့်ကြမယ်။
-      [[mark:s3-ftc]] မြန်မာ ၁၀ တန်း သင်္ချာမှာ Differentiation d over dx of ln x equals 1 over x ကို သင်ခဲ့ပြီးသား
-      ဖြစ်ပေမယ့် Integration မသင်ခဲ့ရပါဘူး။ Integral သင်္ကေတ ∫ ဆိုတာ မျဉ်းကွေးအောက်က ဧရိယာဖြစ်ပြီး Differentiation ကို
-      ပြောင်းပြန်လှန်တာပါပဲ — ln x ကို Differentiate လုပ်ရင် 1 over x ရလို့ 1 over x မျဉ်းကွေးအောက် ၁ ကနေ b အထိ ဧရိယာဟာ
-      ln b minus ln 1 ညီမျှခြင်း ln b ဖြစ်သွားပါတယ်။
+      [[mark:s3-ftc]] Differentiation အခြေခံအရ d over dx of ln x equals 1 over x ဆိုတာ သိပြီးသား ဖြစ်ပါတယ်။
+      Integral သင်္ကေတ ∫ ဆိုတာ မျဉ်းကွေးအောက်က ဧရိယာဖြစ်ပြီး Differentiation ကို ပြောင်းပြန်လှန်တာပါပဲ — ln x ကို
+      Differentiate လုပ်ရင် 1 over x ရလို့ 1 over x မျဉ်းကွေးအောက် ၁ ကနေ b အထိ ဧရိယာဟာ ln b minus ln 1 ညီမျှခြင်း ln b ဖြစ်သွားပါတယ်။
       [[mark:s3-h]] ဒါကြောင့် အကျယ် ၁ ရှိတဲ့ ထောင့်မှန်စတုဂံ တုံးလေးတွေကို y equals 1 over x မျဉ်းကွေးအောက်က ဧရိယာနဲ့
       ညှပ်လိုက်ရင် ln of n plus 1 less-than-or-equal H sub n less-than-or-equal 1 plus ln of n ရပါတယ်။ Integral လုံးဝ
       မသုံးဘဲ 2 ပါဝါအုပ်စုဖွဲ့ရင်လည်း Theta of log n ရပါတယ်။

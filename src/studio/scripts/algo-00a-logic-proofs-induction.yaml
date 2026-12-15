@@ -419,8 +419,8 @@ lesson:
 
           <line x1="80" y1="466" x2="730" y2="466" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
 
-          <text x="80" y="514" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">02 · MATRICULATION MATH → CS PROOF BRIDGE</text>
-          <text x="80" y="560" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="21">၁၀ တန်း သင်္ချာ အခြေခံ + Software Engineering အတွေ့အကြုံ ရှိပြီးသားဆိုရင်</text>
+          <text x="80" y="514" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">02 · CORE MATH → CS PROOF BRIDGE</text>
+          <text x="80" y="560" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="21">အခြေခံသင်္ချာ + Software Engineering အတွေ့အကြုံ ရှိပြီးသားဆိုရင်</text>
           <text x="80" y="598" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">Discrete Math ဟာ ခက်ခဲတဲ့ မှော်ပညာ မဟုတ်ဘဲ ပုံစံ ၄ မျိုးတည်းနဲ့ တည်ဆောက်ထားတာပါ —</text>
           <text x="80" y="646" fill="#e4b363" font-family="ui-monospace,monospace" font-size="21" font-weight="700">Direct  ·  Contrapositive  ·  Contradiction  ·  Induction</text>
           <text x="80" y="692" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">Module 1 မှ 8 အထိ သင်ခန်းစာ ၂၈ ခုလုံးက သက်သေပြချက်တိုင်း ဒီ ၄ မျိုးထဲက တစ်ခုပဲ!</text>
@@ -934,7 +934,7 @@ scenes:
       မေးချင်ပါလိမ့်မယ်။ Edsger Dijkstra ပြောခဲ့သလို Testing ဟာ Bug ရှိကြောင်းပဲ ပြနိုင်ပြီး Bug လုံးဝ
       မရှိကြောင်း ဘယ်တော့မှ အာမမခံနိုင်ပါဘူး — Java JDK ရဲ့ Binary Search overflow bug ဟာ ၉ နှစ်လုံးလုံး
       Test အားလုံး အောင်ခဲ့တာ သက်သေပါပဲ။
-      [[mark:s1-bridge]] သတင်းကောင်းကတော့ ၁၀ တန်း သင်္ချာအခြေခံနဲ့ Coding အတွေ့အကြုံ ရှိပြီးသားဆိုရင်
+      [[mark:s1-bridge]] သတင်းကောင်းကတော့ အခြေခံသင်္ချာနဲ့ Coding အတွေ့အကြုံ ရှိပြီးသားဆိုရင်
       CS Proof တွေဟာ မှော်ပညာ လုံးဝ မဟုတ်ပါဘူး။
       [[mark:s1-four]] ညာဘက်မှာ ပြထားတဲ့အတိုင်း သင်ခန်းစာ ၂၈ ခုလုံးက သီအိုရီတိုင်းဟာ ပုံစံ ၄ မျိုးတည်း —
       Direct Proof၊ Contrapositive၊ Proof by Contradiction နဲ့ Weak/Strong Induction တို့အပေါ်ပဲ

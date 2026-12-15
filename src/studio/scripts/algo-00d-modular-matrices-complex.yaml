@@ -354,13 +354,13 @@ lesson:
         - Equation $a^T x = b$ is a line (hyperplane) perpendicular to vector $a$; inequality $a^T x \le b$ selects one **half-space**.
         - Intersecting multiple linear inequalities produces a **convex polytope** — the exact geometry of Linear Programming (Lesson 28)!
 
-        ## 3. Complex Numbers & Euler's Formula ($e^{i\theta}$) — From Grade-11 Trig & Derivatives!
+        ## 3. Complex Numbers & Euler's Formula ($e^{i\theta}$) — From Basic Trig & Derivatives!
         - Treat $i$ geometrically as a **$90^\circ$ counterclockwise rotation** ($i^2 = -1 = 180^\circ$ flip).
-        - **Why write $\cos\theta + i\sin\theta$ as $e^{i\theta}$ (using ONLY Grade-11 Differentiation!):**
-          Let $f(\theta) = \cos\theta + i\sin\theta$. Differentiating with Grade-11 rules ($\cos' = -\sin, \sin' = \cos$):
+        - **Why write $\cos\theta + i\sin\theta$ as $e^{i\theta}$ (using ONLY basic differentiation!):**
+          Let $f(\theta) = \cos\theta + i\sin\theta$. Differentiating with standard derivative rules ($\cos' = -\sin, \sin' = \cos$):
           $$f'(\theta) = -\sin\theta + i\cos\theta = i(\cos\theta + i\sin\theta) = i \cdot f(\theta), \qquad f(0) = 1$$
           Since $g(\theta) = e^{c\theta}$ is the unique function with $g'(\theta) = c \cdot g(\theta)$ and $g(0) = 1$, setting $c = i$ yields **$e^{i\theta} = \cos\theta + i\sin\theta$** (no Taylor series needed!).
-        - Multiplication: $(a + bi)(c + di) = (ac - bd) + (ad + bc)i \equiv r_1 r_2 e^{i(\theta_1 + \theta_2)}$ (scales lengths, **adds angles** via high-school $\cos(\alpha+\beta), \sin(\alpha+\beta)$!).
+        - Multiplication: $(a + bi)(c + di) = (ac - bd) + (ad + bc)i \equiv r_1 r_2 e^{i(\theta_1 + \theta_2)}$ (scales lengths, **adds angles** via standard $\cos(\alpha+\beta), \sin(\alpha+\beta)$!).
         - **Euler's Identity:** $(e^{i\pi/3})^3 = e^{i\pi} = -1 \implies e^{i\pi} + 1 = 0$ — the exact geometric engine of Cooley-Tukey FFT (Lesson 26)!
 
   slides:
@@ -564,7 +564,7 @@ lesson:
 
             <line x1="0" y1="138" x2="650" y2="138" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
 
-            <text x="0" y="176" fill="#6eb5ff" font-size="18" font-weight="700">02 · EULER'S FORMULA (VIA GRADE-11 DIFFERENTIATION!):</text>
+            <text x="0" y="176" fill="#6eb5ff" font-size="18" font-weight="700">02 · EULER'S FORMULA (VIA BASIC DIFFERENTIATION!):</text>
             <text x="0" y="218" fill="#f6f1e7" font-size="24" font-weight="700">e^(iθ)  =  cos(θ) + i · sin(θ)</text>
             <text x="0" y="254" fill="#e4b363" font-size="17" font-weight="700">Why e?  d/dθ(cos θ + i sin θ) = −sin θ + i cos θ = i(cos θ + i sin θ)!</text>
             <text x="0" y="290" fill="#5fd3a7" font-size="20" font-weight="700">Multiply:  e^(iα) · e^(iβ)  =  e^(i(α + β))</text>
@@ -732,7 +732,7 @@ lesson:
         y: 162,
         width: 820,
         height: 46,
-        text: "Why Complex Multiply Adds Angles (High-School Trig!)",
+        text: "Why Complex Multiply Adds Angles (Basic Trig!)",
         fontSize: 36,
         strokeColor: "#1971c2",
       }
@@ -880,7 +880,7 @@ scenes:
     narration: >-
       [[mark:s1-open]] မင်္ဂလာပါ။ Module 0 ရဲ့ နောက်ဆုံး သင်ခန်းစာ 00d မှာ Hashing၊ RSA Cryptography၊
       Linear Programming နဲ့ Fast Fourier Transform တို့ကို လွယ်လွယ်ကူကူ နားလည်စေမယ့် သင်္ချာကိရိယာ ၃ ခု —
-      Modular Arithmetic၊ 2D Half-Space Vectors နဲ့ Complex Plane Rotation — တို့ကို ၁၀ တန်း သင်္ချာကနေ
+      Modular Arithmetic၊ 2D Half-Space Vectors နဲ့ Complex Plane Rotation — တို့ကို အခြေခံသင်္ချာကနေ
       တိုက်ရိုက် ချိတ်ဆက် လေ့လာကြမယ်။
       [[mark:s1-mod]] ပထမ — Modular Arithmetic Z sub N ဟာ ၁၂ နာရီ ဒိုင်ခွက်သင်္ချာပါပဲ။ a congruent to b mod N
       ဆိုတာ N နဲ့ စားရင် အကြွင်းတူတာ — ၁၅ နာရီဟာ ၃ နာရီနဲ့ တူပါတယ်။ ပေါင်းတာနဲ့ မြှောက်တာတွေမှာ
@@ -942,7 +942,7 @@ scenes:
       90 degrees ၂ ခါ လှည့်ရင် 180 degrees ပြောင်းပြန် ဖြစ်သွားလို့ i squared equals minus 1 ဖြစ်တာ လုံးဝ သဘာဝကျပါတယ်။
       [[mark:s3-eu]] ညာဘက် Unit Circle ကို ကြည့်ပါ — Euler's Formula e to the i theta equals cos theta plus
       i sin theta ဟာ အချင်းဝက် ၁ ရှိတဲ့ စက်ဝိုင်းပေါ်က ထောင့် theta နေရာကို ညွှန်ပြတာပါ။ ဘာလို့ base e ဖြစ်ရသလဲဆိုရင်
-      ၁၀ တန်း Differentiation နဲ့ cos theta plus i sin theta ကို Differentiate လုပ်ကြည့်ရင် i times ကိုယ်တိုင် ပြန်ထွက်လာလို့
+      အခြေခံ Differentiation နဲ့ cos theta plus i sin theta ကို Differentiate လုပ်ကြည့်ရင် i times ကိုယ်တိုင် ပြန်ထွက်လာလို့
       e to the i theta နဲ့ တစ်ထပ်တည်း ဖြစ်နေတာပါ။
       [[mark:s3-id]] 60 degrees e to the i pi over 3 နဲ့ ၃ ခါ မြှောက်လိုက်ရင် 60, 120, 180 degrees ဆိုပြီး minus 1 နေရာ
       တိတိကျကျ ရောက်သွားတာဟာ သင်္ချာရဲ့ အလှဆုံး Euler's Identity — e to the i pi plus 1 equals 0 — ဖြစ်ပြီး
@@ -959,16 +959,16 @@ scenes:
       - { id: pt-s3-id, type: slide.point, at: { mark: s3-id }, target: { x: 0.74, y: 0.50 } }
 
   - id: wb-complex-rotation-proof-and-lab
-    chapter: "Whiteboard သက်သေပြချက် — ၁၀ တန်း Trig နဲ့ Complex Multiply = Angle Addition"
+    chapter: "Whiteboard သက်သေပြချက် — Trigonometry နဲ့ Complex Multiply = Angle Addition"
     narration: >-
       [[mark:wb-open]] Complex number ၂ ခု မြှောက်ရင် ဘာကြောင့် ထောင့် ၂ ခု ပေါင်းသွားရသလဲ —
-      မြန်မာ ၁၀ တန်း သင်္ချာမှာ သင်ခဲ့ပြီးသား cos of a plus b နဲ့ sin of a plus b ညီမျှခြင်းနဲ့
+      အခြေခံ Trigonometry မှာ ပါတဲ့ cos of a plus b နဲ့ sin of a plus b ညီမျှခြင်းနဲ့
       Whiteboard ပေါ်မှာ ၃ ကြောင်းတည်း သက်သေပြကြမယ်။
       [[mark:wb-b1]] Unit Circle ပေါ်က အမှတ် ၂ ခု — cos a plus i sin a နဲ့ cos b plus i sin b ကို
       ရိုးရိုး Algebra လို ဖြန့်မြှောက်လိုက်ပါ။
       [[mark:wb-b2]] i squared equals minus 1 ထည့်လိုက်တဲ့အခါ Real အပိုင်းက cos a cos b minus sin a sin b ဖြစ်ပြီး
       Imaginary အပိုင်းက sin a cos b plus cos a sin b ဖြစ်သွားပါတယ်။
-      [[mark:wb-bot]] ၁၀ တန်း Trig identity အရ အဲဒါဟာ တိတိကျကျ cos of a plus b plus i sin of a plus b ဖြစ်နေလို့
+      [[mark:wb-bot]] အခြေခံ Trig identity အရ အဲဒါဟာ တိတိကျကျ cos of a plus b plus i sin of a plus b ဖြစ်နေလို့
       Complex ၂ ခု မြှောက်ခြင်းဟာ ထောင့် ၂ ခု ပေါင်းလိုက်တဲ့ Pure Rotation ဖြစ်ကြောင်း သက်သေပြပြီးပါပြီ။
       [[mark:open-lab]] အခု Interactive Complex Rotation နဲ့ Safe Modulo Lab ကို ဖွင့်ပြီး 60 degrees ၃ ကြိမ်
       လှည့်ကာ Euler Identity minus 1 ဆီ ရောက်သွားပုံကို ကြည့်ပြီး JavaScript Negative % Bug နဲ့

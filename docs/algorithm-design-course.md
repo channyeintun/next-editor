@@ -53,7 +53,7 @@
 
 ## Complete 32-Lesson Curriculum (Modules 0–8)
 
-### Module 0 · Discrete Mathematics & Proof Foundations from Scratch (Lessons 00a–00d) — _Matriculation Math → CS Proofs Bridge_
+### Module 0 · Discrete Mathematics & Proof Foundations from Scratch (Lessons 00a–00d) — _First-Principles Math → CS Proofs Bridge_
 
 | #       | Slug & Burmese Title                                                                                                           | Math Taught from Scratch                                                                                                                              | Core Theorems, Proof Patterns & Engineering Links                                                                                                                                                      | Primary Book References                           | Live Interactive Vite Visualizer                                                                         |
 | ------- | ------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
