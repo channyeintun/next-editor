@@ -483,7 +483,7 @@ lesson:
           <text x="80" y="208" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">01 · VECTORS &amp; DOT PRODUCT GEOMETRY (STRANG CH. 1)</text>
           <g transform="translate(80, 244)" font-family="ui-monospace,monospace">
             <text x="0" y="26" fill="#f6f1e7" font-size="22" font-weight="700">a · x  =  aᵀx  =  a₁x₁ + a₂x₂  =  ‖a‖ ‖x‖ cos θ</text>
-            <text x="0" y="66" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">• aᵀx &gt; 0: ထောင့်ကျဉ်း (တူညီတဲ့ဘက်) · aᵀx = 0: ထောင့်မှန် 90° (Perpendicular!)</text>
+            <text x="0" y="66" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18.5">• aᵀx &gt; 0: ထောင့်ကျဉ်း (တူညီဘက်) · aᵀx = 0: ထောင့်မှန် 90° (⊥)</text>
             <text x="0" y="102" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">• AI Vector Search (pgvector / embeddings) မှာ Cosine Similarity ဟာ ဒါပါပဲ!</text>
 
             <line x1="0" y1="138" x2="650" y2="138" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
@@ -492,7 +492,7 @@ lesson:
             <text x="0" y="222" fill="#f6f1e7" font-size="22" font-weight="700">3x₁ + 2x₂ ≤ 18   (normal vector a = (3, 2))</text>
             <text x="0" y="262" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">• မျဉ်းဖြောင့် 3x₁ + 2x₂ = 18 ဟာ 2D ပြင်ကို ၂ ခြမ်း တိတိကျကျ ဖြတ်ပေးပြီး</text>
             <text x="0" y="298" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">  ≤ 18 က ခွင့်ပြုဘက်ခြမ်း (Feasible Half-Space) ကို ရွေးပေးပါတယ်</text>
-            <text x="0" y="346" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">• Half-space ၃ ခု ၄ ခု ထပ်ဖြတ်လိုက်တာနဲ့ Lesson 28 LP Convex Polytope ဖြစ်လာ!</text>
+            <text x="0" y="344" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• Half-space ၃–၄ ခု ထပ်ဖြတ်ရင် Lesson 28 LP Polytope ဖြစ်!</text>
             <text x="0" y="394" fill="#b89cf7" font-size="18" font-weight="700">Convexity: u, v feasible ⇒ λu + (1−λ)v ALSO feasible!</text>
             <text x="0" y="430" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">ဒါကြောင့် LP မှာ Local Maximum Trap လုံးဝ မရှိဘဲ Global Maximum အမြဲ ရတာပါ!</text>
           </g>
@@ -566,14 +566,15 @@ lesson:
 
             <text x="0" y="176" fill="#6eb5ff" font-size="18" font-weight="700">02 · EULER'S FORMULA (VIA BASIC DIFFERENTIATION!):</text>
             <text x="0" y="218" fill="#f6f1e7" font-size="24" font-weight="700">e^(iθ)  =  cos(θ) + i · sin(θ)</text>
-            <text x="0" y="254" fill="#e4b363" font-size="17" font-weight="700">Why e?  d/dθ(cos θ + i sin θ) = −sin θ + i cos θ = i(cos θ + i sin θ)!</text>
+            <text x="0" y="254" fill="#e4b363" font-size="15.5" font-weight="700">Why e? d/dθ(cos θ + i sin θ) = −sin θ + i cos θ = i(cos θ + i sin θ)</text>
             <text x="0" y="290" fill="#5fd3a7" font-size="20" font-weight="700">Multiply:  e^(iα) · e^(iβ)  =  e^(i(α + β))</text>
-            <text x="0" y="324" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19.5">Complex ၂ ခု မြှောက်လိုက်တာဟာ ထောင့် α နဲ့ β ကို ပေါင်းလိုက်တာပဲ!</text>
+            <text x="0" y="324" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">Complex ၂ ခု မြှောက်လိုက်တာဟာ ထောင့် α နဲ့ β ကို ပေါင်းလိုက်တာပဲ!</text>
 
-            <rect x="0" y="348" width="650" height="122" rx="10" fill="rgba(95,211,167,0.10)" stroke="#5fd3a7" stroke-width="1.8"/>
-            <text x="22" y="380" fill="#5fd3a7" font-size="19" font-weight="700">EULER'S IDENTITY (AT θ = π = 180°):</text>
-            <text x="22" y="416" fill="#f6f1e7" font-size="22" font-weight="700">e^(iπ) = cos(π) + i·sin(π) = −1 + 0i  ⇒  e^(iπ) + 1 = 0!</text>
-            <text x="22" y="450" fill="#e4b363" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18">Lesson 26 FFT ရဲ့ Roots of Unity ω_n^k = e^(2πik/n) ဟာ စက်ဝိုင်းပေါ် ညီညီ ခွဲထားတာ!</text>
+            <rect x="0" y="348" width="668" height="148" rx="10" fill="rgba(95,211,167,0.10)" stroke="#5fd3a7" stroke-width="1.8"/>
+            <text x="20" y="380" fill="#5fd3a7" font-size="18.5" font-weight="700">EULER'S IDENTITY (AT θ = π = 180°):</text>
+            <text x="20" y="414" fill="#f6f1e7" font-size="19" font-weight="700">e^(iπ) = cos(π) + i·sin(π) = −1  ⇒  e^(iπ) + 1 = 0!</text>
+            <text x="20" y="448" fill="#e4b363" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="17">Lesson 26 FFT ရဲ့ Roots of Unity ω_n^k = e^(2πik/n)</text>
+            <text x="20" y="478" fill="#e4b363" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="17">ဟာ စက်ဝိုင်းပေါ် ညီညီ ခွဲထားတဲ့ rotation တွေပါ!</text>
           </g>
 
           <!-- Vertical editorial divider -->
