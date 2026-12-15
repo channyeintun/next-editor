@@ -164,3 +164,17 @@ Every module has a dedicated Burmese + English Proof & Coding Workbook with 5 gr
 
 - **Master Workbook Index & 12-Week Study Roadmap:** [docs/workbooks/README.md](./workbooks/README.md)
 - **Workbooks:** [Module 0](./workbooks/module-00.md) · [Module 1](./workbooks/module-01.md) · [Module 2](./workbooks/module-02.md) · [Module 3](./workbooks/module-03.md) · [Module 4](./workbooks/module-04.md) · [Module 5](./workbooks/module-05.md) · [Module 6](./workbooks/module-06.md) · [Module 7](./workbooks/module-07.md) · [Module 8](./workbooks/module-08.md)
+
+---
+
+## Lesson Thumbnails
+
+One 1280×720 PNG per lesson in [`docs/algorithm-design-thumbnails/`](./algorithm-design-thumbnails/), named `<code-slug>.png` (`00a-logic-proofs-induction.png` … `28-lp-duality-approximation-randomized.png`, matching the end of each lesson slug so the Studio workflow's `matchThumbnail()` pairs every card automatically).
+
+All 32 cards are rendered from a single interactive template, [`docs/algorithm-design-thumbnail.html`](./algorithm-design-thumbnail.html), in the Next Editor Obsidian dark-figure house style with 9 module accent bands (Modules 0–8), a bespoke mathematical/algorithmic SVG diagram per lesson, and one verified formula or real line from that lesson's YAML.
+
+```bash
+bun docs/algorithm-design-thumbnails/render.ts            # render all 32 PNGs
+bun docs/algorithm-design-thumbnails/render.ts 00a 01 28  # render specific lessons
+bun docs/algorithm-design-thumbnails/render.ts --check    # verify YAML grounding, module map, and layout bounds
+```
