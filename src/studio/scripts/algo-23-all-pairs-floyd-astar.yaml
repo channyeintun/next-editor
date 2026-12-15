@@ -423,15 +423,16 @@ lesson:
         ## ၁။ Floyd-Warshall $O(V^3)$ — Intermediate-Vertex Induction (CLRS §23.2)
         - $d^{(k)}_{ij}$ = ကြားခံ vertex များကို $\{1,\dots,k\}$ ထဲမှသာ သုံးခွင့်ပြုသော $i \to j$ အတိုဆုံးလမ်း:
           $$d^{(k)}_{ij} = \min\bigl(d^{(k-1)}_{ij},\; d^{(k-1)}_{ik} + d^{(k-1)}_{kj}\bigr)$$
-        - **`k` loop သည် အမြဲ အပြင်ဆုံး (outermost)** ဖြစ်ရမည်! Negative edges ရသော်လည်း `d[i][i] < 0` ဖြစ်လျှင် Negative Cycle ရှိသည်။
+        - Lab `ADJ_MATRIX` evolution: `k=1` drops `d[2][3]: 9 → 0` and `d[0][3]: ∞ → 10`; `k=2` drops `d[0][1]: 8 → 1` and `d[0][3]: 10 → 3` (`0→2→1→3`)!
+        - **`k` loop သည် အမြဲ အပြင်ဆုံး (outermost)** ဖြစ်ရမည်! `i→j→k` မှားစီလျှင် `d[0][3]` သည် `10` တွင် တစ်နေမည်။
 
         ## ₂။ Johnson's Telescoping Reweighting ($O(VE + V^2 \log V)$, CLRS §23.3)
-        - Super-source $s$ ထည့်ပြီး Bellman-Ford ၁ ကြိမ်ဖြင့် Potential $h(v) = \delta(s, v)$ တွက်ပါ။
-        - Edge weight အသစ် $\hat{w}(u, v) = w(u, v) + h(u) - h(v) \ge 0$ (Triangle Inequality!).
+        - Super-source $s$ ထည့်ပြီး Bellman-Ford ၁ ကြိမ်ဖြင့် Potential $h(v) = \delta(s, v)$ တွက်ပါ — Lab 4-node graph: `h = [0, -2, 0, 0]`!
+        - Edge weight အသစ် $\hat{w}(u, v) = w(u, v) + h(u) - h(v) \ge 0$ (`2→1: -2+0-(-2) = 0`, `1→3: 2-2-0 = 0`).
         - မည်သည့်လမ်း $p = \langle v_0, \dots, v_m \rangle$ မဆို ကြားခံ $h$ များ Telescoping ကျေသွား၍ $\hat{w}(p) = w(p) + h(v_0) - h(v_m)$ — အတိုဆုံးလမ်းအားလုံး မပြောင်းလဲဘဲ Dijkstra $V$ ကြိမ် ပြေးနိုင်သည်။
 
         ## ₃။ A* Search = Consistent Reweighted Dijkstra (1968)
-        - Priority $f(v) = g(v) + h(v)$.
+        - Priority $f(v) = g(v) + h(v)$ — Lab `9×6` wall grid (`S(1,2)→G(7,2)`): `(2,2)` gets `f = 1+5 = 6` vs `(0,2)` gets `f = 1+7 = 8` $\implies$ expands `28` cells vs Dijkstra's `43` (`-35%`).
         - **Admissible:** $h(v) \le \delta(v, t)$ (never overestimates) $\implies$ Optimal.
         - **Consistent:** $h(u) \le w(u, v) + h(v) \iff \hat{w}(u, v) = w(u, v) + h(v) - h(u) \ge 0$ $\implies$ **A* သည် Johnson-reweighted Dijkstra နှင့် အတိအကျ တူညီသည်!**
 
@@ -505,6 +506,141 @@ lesson:
 
           <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
           <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: CLRS 4e §23.2 (Floyd-Warshall) &amp; §23.3 (Johnson's Algorithm) · DPV §6.6</text>
+        </svg>
+
+    - id: s1b-floyd-k-trace
+      contentType: html
+      name: "Concrete Floyd-Warshall Evolution D^(0)→D^(4) on Lab ADJ_MATRIX & Why i→j→k Fails"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg23e" cx="22%" cy="14%" r="86%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="62%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid23e" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg23e)"/>
+          <rect width="1600" height="900" fill="url(#grid23e)"/>
+
+          <text x="84" y="84" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">CONCRETE MATRIX EVOLUTION · EXACT 4-NODE LAB GRAPH (ADJ_MATRIX)</text>
+          <text x="84" y="142" fill="#f6f1e7" font-family="Georgia,serif" font-size="44" font-weight="700">Tracing Floyd-Warshall k = 0, 1, 2, 3 &amp; Why Swapping Loops Breaks It!</text>
+          <line x1="84" y1="170" x2="1516" y2="170" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
+
+          <!-- Left: Step-by-Step k=0..3 Snapshots -->
+          <text x="84" y="218" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">I. EXACT UPDATES FOR EACH INTERMEDIATE PIVOT k = 0..3</text>
+
+          <rect x="84" y="242" width="760" height="108" rx="8" fill="rgba(18,24,37,0.84)" stroke="rgba(110,181,255,0.35)"/>
+          <text x="110" y="276" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16.5" font-weight="700">k = 0 (allow via v0):  3→0(4) bridges to v1(8) &amp; v2(3)</text>
+          <text x="110" y="314" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">d[3][1]: ∞ → 4+8 = 12   ·   d[3][2]: ∞ → 4+3 = 7</text>
+
+          <rect x="84" y="362" width="760" height="118" rx="8" fill="rgba(228,179,99,0.14)" stroke="#e4b363" stroke-width="1.8"/>
+          <text x="110" y="396" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16.5" font-weight="700">k = 1 (allow via v1):  v1→v3 (+2) unlocks negative shortcut!</text>
+          <text x="110" y="432" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16">d[0][3]: ∞ → 8+2 = 10   ·   d[2][3]: 9 → (−2)+2 = 0 ★</text>
+          <text x="110" y="462" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="14.5">(Notice d[2][3] = 0 is now ready BEFORE k = 2 runs!)</text>
+
+          <rect x="84" y="492" width="760" height="126" rx="8" fill="rgba(95,211,167,0.18)" stroke="#5fd3a7" stroke-width="2.2"/>
+          <text x="110" y="526" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16.5" font-weight="700">k = 2 (allow via v2):  chains 0→2 (3) with d[2][3] (0)!</text>
+          <text x="110" y="564" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16.5" font-weight="700">d[0][1]: 8 → 3+(−2) = 1  ·  d[0][3]: 10 → 3+0 = 3 ★</text>
+          <text x="110" y="598" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15.5">d[3][1]: 12 → 7+(−2) = 5  (path 0→2→1→3 = 3 found!)</text>
+
+          <rect x="84" y="630" width="760" height="126" rx="8" fill="rgba(18,24,37,0.84)" stroke="rgba(184,156,247,0.4)"/>
+          <text x="110" y="664" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="16.5" font-weight="700">k = 3 (allow via v3):  closes return loops via 3→0 (4)</text>
+          <text x="110" y="700" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">d[1][0]: ∞ → 2+4 = 6  ·  d[1][2]: ∞ → 2+7 = 9  ·  d[2][0]: ∞ → 0+4 = 4</text>
+          <text x="110" y="734" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15.5">Diagonal d[i][i] = [0, 0, 0, 0] ≥ 0 ⇒ NO negative cycles!</text>
+
+          <line x1="876" y1="204" x2="876" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <!-- Right: Final 4x4 Matrix + Why i->j->k Bug Fails! -->
+          <text x="912" y="218" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">II. FINAL D⁽⁴⁾ MATRIX &amp; THE i→j→k BUG</text>
+
+          <rect x="912" y="244" width="604" height="236" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(95,211,167,0.42)" stroke-width="1.6"/>
+          <text x="942" y="280" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16.5" font-weight="700">FINAL ALL-PAIRS MATRIX D⁽⁴⁾:</text>
+          <text x="966" y="318" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16">        v0    v1    v2    v3</text>
+          <text x="966" y="354" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="17">v0:     0     1     3     3 ★</text>
+          <text x="966" y="388" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="17">v1:     6     0     9     2</text>
+          <text x="966" y="422" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="17">v2:     4    −2     0     0 ★</text>
+          <text x="966" y="456" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="17">v3:     4     5     7     0</text>
+
+          <rect x="912" y="504" width="604" height="252" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(232,122,106,0.5)" stroke-width="1.8"/>
+          <text x="938" y="542" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="17" font-weight="700">CLASSIC INTERVIEW BUG: PUTTING k INSIDE (i→j→k)!</text>
+          <text x="938" y="582" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="18.5">If i=0, j=3 runs BEFORE i=2, j=3 is updated:</text>
+          <text x="938" y="622" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="16">• k=1 tries 0→1→3 = 8+2 = 10</text>
+          <text x="938" y="656" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="16">• k=2 tries 0→2→3 = 3 + d[2][3](still 9!) = 12</text>
+          <text x="938" y="694" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="17" font-weight="700">⇒ d[0][3] GETS STUCK AT 10 INSTEAD OF 3!</text>
+          <text x="938" y="734" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="18">k outermost = DAG topological order over intermediate set {0..k}!</text>
+
+          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: CLRS 4e §23.2 (FLOYD-WARSHALL) · Exact ADJ_MATRIX trace in algorithm.js</text>
+        </svg>
+
+    - id: s2b-johnson-astar-trace
+      contentType: html
+      name: "Concrete Johnson Potentials on Lab Matrix & A* f=g+h Scoring on 9×6 Wall Grid"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg23f" cx="76%" cy="14%" r="86%">
+              <stop offset="0%" stop-color="#192136"/>
+              <stop offset="62%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid23f" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg23f)"/>
+          <rect width="1600" height="900" fill="url(#grid23f)"/>
+
+          <text x="84" y="84" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">CONCRETE REWEIGHTING &amp; HEURISTIC NUMBERS · EXACT LAB DATA</text>
+          <text x="84" y="142" fill="#f6f1e7" font-family="Georgia,serif" font-size="44" font-weight="700">Johnson Potentials h=[0,−2,0,0] &amp; A* f=g+h on Our 9×6 Wall Grid</text>
+          <line x1="84" y1="170" x2="1516" y2="170" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
+
+          <!-- Left: Concrete Johnson Reweighting on ADJ_MATRIX -->
+          <text x="84" y="218" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">I. JOHNSON REWEIGHTING ON OUR 4-NODE ADJ_MATRIX</text>
+
+          <rect x="84" y="242" width="690" height="118" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(110,181,255,0.42)" stroke-width="1.6"/>
+          <text x="110" y="278" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16.5" font-weight="700">STEP 1: 1 BELLMAN-FORD FROM SUPER-SOURCE s (0-WEIGHTS):</text>
+          <text x="110" y="316" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">h(0)=0,   h(1)=−2,   h(2)=0,   h(3)=0</text>
+          <text x="110" y="346" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="16.5">Only edge 2→1 (−2) pulls h(1) down from 0 to −2!</text>
+
+          <rect x="84" y="380" width="690" height="218" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(95,211,167,0.45)" stroke-width="1.6"/>
+          <text x="110" y="416" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16.5" font-weight="700">STEP 2: REWEIGHT ŵ(u, v) = w(u, v) + h(u) − h(v) ≥ 0:</text>
+          <text x="110" y="454" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">• 0→1:  8 + 0 − (−2) = 10   ·  0→2:  3 + 0 − 0 = 3</text>
+          <text x="110" y="490" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16.5" font-weight="700">• 2→1: −2 + 0 − (−2) = 0 ★  ·  1→3:  2 + (−2) − 0 = 0 ★</text>
+          <text x="110" y="526" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">• 2→3:  9 + 0 − 0 = 9       ·  3→0:  4 + 0 − 0 = 4</text>
+          <text x="110" y="570" fill="#e4b363" font-family="system-ui,sans-serif" font-size="18">ALL 6 weights are now ≥ 0 — Dijkstra runs safely from every node!</text>
+
+          <rect x="84" y="618" width="690" height="142" rx="10" fill="rgba(20,41,37,0.78)" stroke="#5fd3a7" stroke-width="1.8"/>
+          <text x="110" y="654" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">STEP 3: VERIFY PATH 0 → 2 → 1 → 3 &amp; SHIFT BACK:</text>
+          <text x="110" y="694" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="17">Reweighted cost: 3 + 0 + 0 = 3  (beats 0→1→3 = 10+0 = 10!)</text>
+          <text x="110" y="732" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16.5">True cost = 3 − h(0) + h(3) = 3 − 0 + 0 = 3  (EXACT MATCH!)</text>
+
+          <line x1="808" y1="204" x2="808" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <!-- Right: Concrete A* f = g + h Numbers on 9x6 Obstacle Grid -->
+          <text x="844" y="218" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19" font-weight="700">II. A* PRIORITY f = g + h ON OUR 9×6 WALL GRID</text>
+          <text x="844" y="256" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">Start S = (1, 2)  →  Goal G = (7, 2)  ·  Wall at x = 4, y = 1..4</text>
+
+          <rect x="844" y="280" width="672" height="270" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(228,179,99,0.45)" stroke-width="1.6"/>
+          <text x="870" y="318" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16.5" font-weight="700">MANHATTAN HEURISTIC h(x, y) = |x − 7| + |y − 2|:</text>
+          <text x="870" y="362" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">• Step RIGHT to (2,2): g=1, h=5  ⇒  f = 6  (EXPAND FIRST!)</text>
+          <text x="870" y="402" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16">• Step UP/DN to (1,1): g=1, h=7  ⇒  f = 8  (wait)</text>
+          <text x="870" y="442" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="16">• Step LEFT  to (0,2): g=1, h=7  ⇒  f = 8  (PRUNED AWAY!)</text>
+          <text x="870" y="486" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">• Top gap (4,0):       g=5, h=5  ⇒  f = 10 = OPT DIST!</text>
+          <text x="870" y="526" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="18">Every step changes h by at most ±1 ≤ step cost 1 ⇒ CONSISTENT!</text>
+
+          <rect x="844" y="574" width="672" height="186" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(184,156,247,0.45)" stroke-width="1.6"/>
+          <text x="870" y="612" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">LIVE LAB RESULT PREVIEW (S → G AROUND WALL):</text>
+          <text x="870" y="654" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="17">• Blind Dijkstra (h = 0):  43 cells expanded · dist = 10</text>
+          <text x="870" y="694" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">• Manhattan A* (f = g+h):  28 cells expanded · dist = 10 (−35%!)</text>
+          <text x="870" y="736" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="17.5">Same optimal path length 10, zero wasted expansion behind S!</text>
+
+          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: CLRS 4e §23.3 (Johnson's Algorithm) · Hart, Nilsson &amp; Raphael (1968) · Exact Lab Grid &amp; Matrix</text>
         </svg>
 
     - id: s2-astar-and-maps
@@ -816,6 +952,36 @@ scenes:
       - { id: pt-s1-fw, type: slide.point, at: { mark: s1-fw }, target: { x: 0.25, y: 0.44 } }
       - { id: pt-s1-jh, type: slide.point, at: { mark: s1-jh }, target: { x: 0.74, y: 0.50 } }
 
+  - id: floyd-warshall-k-matrix-trace
+    chapter: "Floyd-Warshall 4×4 Matrix ဂဏန်းတွက်ချက်မှုနဲ့ i→j→k Loop အမှား"
+    narration: >-
+      [[mark:s1b-open]] Telescoping Proof ထဲ မဝင်ခင် ကျွန်တော်တို့ Live Lab ထဲက 4-node ADJ_MATRIX ပေါ်မှာ
+      Floyd-Warshall က k equals 0, 1, 2, 3 တစ်ဆင့်ချင်း ဘယ်လို relax လုပ်သွားသလဲ လက်တွေ့
+      တွက်ကြည့်ကြမယ်။
+      [[mark:s1b-k01]] ပထမ k equals 0 မှာ v0 ကို ဖြတ်ပြီး d 3 comma 1 ဟာ ၁၂၊ d 3 comma 2 ဟာ ၇ ဖြစ်လာပါတယ်။
+      ဒုတိယ k equals 1 မှာ v1 ကို ဖြတ်တော့ d 0 comma 3 ဟာ Infinity ကနေ ၁၀ ဖြစ်ပြီး၊ အရေးကြီးဆုံး
+      d 2 comma 3 ဟာ ၉ ကနေ minus 2 plus 2 equals ၀ အထိ ကျသွားပါတယ်။
+      [[mark:s1b-k2]] တတိယ k equals 2 ရောက်တော့ ခုနက တွက်ထားပြီးသား d 2 comma 3 equals ၀ ကို
+      0 to 2 weight 3 နဲ့ ပေါင်းလိုက်တာနဲ့ d 0 comma 3 ဟာ ၁၀ ကနေ ၃ — 0 to 2 to 1 to 3 အတိုဆုံးလမ်း
+      အတိအကျ ထွက်လာပါပြီ။
+      [[mark:s1b-k3]] စတုတ္ထ k equals 3 မှာ v3 ကနေ ပြန်ပတ်တဲ့ d 1 comma 0 equals 6 နဲ့ d 2 comma 0 equals 4
+      ပြည့်သွားပြီး ထောင့်ဖြတ်အားလုံး သုညမို့ Negative Cycle မရှိကြောင်း အတည်ပြုနိုင်ပါတယ်။
+      [[mark:s1b-bug]] ညာအောက်မှာ Interview တွေမှာ အမှားများဆုံး Bug ကို ကြည့်ပါ — k loop ကို
+      အတွင်းထဲ မှားထည့်ပြီး i-j-k ပတ်မိရင် i 0, j 3 တွက်ချိန်မှာ d 2 comma 3 ဟာ ၉ ပဲ ရှိသေးလို့
+      d 0 comma 3 ဟာ ၃ မရဘဲ ၁၀ မှာ တစ်နေမှာ ဖြစ်ပါတယ်။
+    sources:
+      - {
+          title: "CLRS 4th ed. — §23.2 (FLOYD-WARSHALL Intermediate-Vertex Induction)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: close-s1, type: slide.close, at: { mark: s1b-open } }
+      - { id: show-s1b, type: slide.show, at: { mark: s1b-open }, slideId: s1b-floyd-k-trace }
+      - { id: pt-s1b-k1, type: slide.point, at: { mark: s1b-k01 }, target: { x: 0.30, y: 0.46 } }
+      - { id: pt-s1b-k2, type: slide.point, at: { mark: s1b-k2 }, target: { x: 0.30, y: 0.62 } }
+      - { id: pt-s1b-k3, type: slide.point, at: { mark: s1b-k3 }, target: { x: 0.74, y: 0.40 } }
+      - { id: pt-s1b-bg, type: slide.point, at: { mark: s1b-bug }, target: { x: 0.74, y: 0.70 } }
+
   - id: telescoping-proof-and-astar
     chapter: "Math from Scratch: Telescoping Reweighting Proof နဲ့ A* = Reweighted Dijkstra"
     narration: >-
@@ -830,16 +996,13 @@ scenes:
       [[mark:wb-bot]] အံ့ဩစရာအကောင်းဆုံးကတော့ Consistent Heuristic h ရှိတဲ့ A-Star Search ဟာ
       edge weight ကို w plus h of v minus h of u ပြောင်းထားတဲ့ Johnson-reweighted Dijkstra နဲ့
       သင်္ချာအရ တစ်ထပ်တည်း တူညီနေတာပါ။
-      [[mark:open-lab]] ကဲ၊ ညာဘက် Live Interactive Lab ကို ဖွင့်ပြီး 9 by 6 Obstacle Grid ပေါ်မှာ
-      Blind Dijkstra နဲ့ Manhattan A-Star ယှဉ်ပြေးကြည့်ကာ algorithm.js ထဲမှာ k-outermost
-      Floyd-Warshall All-Pairs ကို တိုက်ရိုက် ရေးထည့် စမ်းသပ်ကြည့်ကြရအောင်ပါ။
     sources:
       - {
           title: "CLRS 4th ed. — §23.3 (Lemma 23.1 Telescoping Reweighting) · Hart–Nilsson–Raphael (1968)",
           url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
         }
     actions:
-      - { id: close-s1, type: slide.close, at: { mark: wb-open } }
+      - { id: close-s1b, type: slide.close, at: { mark: wb-open } }
       - {
           id: wb-open,
           type: whiteboard.apply,
@@ -869,7 +1032,37 @@ scenes:
           upsertIds: [jh-bot, jh-bot1, jh-bot2, jh-chk],
           drawMs: 1300,
         }
-      - { id: wb-close, type: whiteboard.apply, at: { mark: open-lab }, open: false }
+
+  - id: johnson-and-astar-numerical-trace
+    chapter: "Johnson Potentials ဂဏန်းတွက်ချက်မှုနဲ့ A* f = g + h Grid Trace"
+    narration: >-
+      [[mark:s2b-open]] အခု Johnson Reweighting နဲ့ A-Star Priority နှစ်ခုလုံးကို ကျွန်တော်တို့
+      Live Lab ထဲက 4-node Matrix နဲ့ 9 by 6 Wall Grid ပေါ်မှာ ဂဏန်းအတိအကျ တွက်ပြကြမယ်။
+      [[mark:s2b-jh]] ဘယ်ဘက်မှာ ကျွန်တော်တို့ ADJ_MATRIX ပေါ် Super-source s ကနေ Bellman-Ford
+      တစ်ကြိမ် ပြေးလိုက်ရင် h equals 0, minus 2, 0, 0 ရပါတယ်။
+      [[mark:s2b-rw]] အဲဒီ Potential နဲ့ edge weight တွေ ပြောင်းကြည့်ပါ — Negative Edge 2 to 1 minus 2 ဟာ
+      minus 2 plus 0 minus negative 2 equals ၀ ဖြစ်သွားပြီး 1 to 3 လည်း ၀ ဖြစ်သွားလို့ edge ၆ ကြောင်းလုံး
+      အပေါင်းနဲ့ သုည ဖြစ်သွားပါပြီ။ Dijkstra ပြေးရင် 0 to 2 to 1 to 3 ဟာ ၃ အတိအကျ ပြန်ထွက်လာပါတယ်။
+      [[mark:s2b-as]] ညာဘက်မှာတော့ 9 by 6 Obstacle Grid ပေါ် Start 1 comma 2 ကနေ Goal 7 comma 2 ကို
+      Manhattan Heuristic h နဲ့ ဘယ်လို ရွေးသလဲ ကြည့်ပါ။ ညာဘက် 2 comma 2 ကို လှမ်းရင် g 1 plus h 5
+      equals ၆ ဖြစ်ပေမဲ့ ဘယ်ဘက် 0 comma 2 ကို နောက်ဆုတ်ရင် g 1 plus h 7 equals ၈ ဖြစ်သွားပါတယ်။
+      [[mark:s2b-res]] ဒါကြောင့် A-Star က နောက်ပြန်အကွက်တွေကို မဖွင့်ဘဲ Goal ဘက် တိုက်ရိုက် ဦးတည်ကာ
+      Dijkstra ၄၃ ကွက်အစား ၂၈ ကွက်တည်း — ၃၅ ရာခိုင်နှုန်း ပိုနည်းစွာ တူညီတဲ့ အတိုဆုံးလမ်း ၁၀ ရရှိပါတယ်။
+      [[mark:open-lab]] ကဲ၊ အခု ညာဘက် Live Interactive Lab ကို ဖွင့်ပြီး ပထမအပိုင်းမှာ 9 by 6 Wall Grid
+      ပေါ် Blind Dijkstra ၄၃ ကွက်နဲ့ Manhattan A-Star ၂၈ ကွက် ယှဉ်ပြေးကြည့်ကြရအောင်ပါ။
+    sources:
+      - {
+          title: "CLRS 4th ed. — §23.3 (Johnson Reweighting) · Hart, Nilsson & Raphael (1968)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: wb-close, type: whiteboard.apply, at: { mark: s2b-open }, open: false }
+      - { id: show-s2b, type: slide.show, at: { mark: s2b-open }, slideId: s2b-johnson-astar-trace }
+      - { id: pt-s2b-jh, type: slide.point, at: { mark: s2b-jh }, target: { x: 0.28, y: 0.34 } }
+      - { id: pt-s2b-rw, type: slide.point, at: { mark: s2b-rw }, target: { x: 0.28, y: 0.56 } }
+      - { id: pt-s2b-as, type: slide.point, at: { mark: s2b-as }, target: { x: 0.74, y: 0.46 } }
+      - { id: pt-s2b-rs, type: slide.point, at: { mark: s2b-res }, target: { x: 0.74, y: 0.74 } }
+      - { id: close-s2b, type: slide.close, at: { mark: open-lab } }
       - id: wait-ready
         type: runtime.waitForReady
         at: { mark: open-lab }
@@ -892,8 +1085,8 @@ scenes:
         type: runtime.collapseDock
         at: { afterAction: expect-lab-title }
 
-  - id: live-astar-and-floyd-code
-    chapter: "လက်တွေ့ Lab — Dijkstra 43 vs A* 28 Cells နဲ့ Floyd-Warshall k→i→j ကုဒ်"
+  - id: live-astar-grid-exploration
+    chapter: "လက်တွေ့ Lab (၁) — Obstacle Grid (Dijkstra 43 vs A* 28 Cells)"
     narration: >-
       [[mark:l1-open]] ညာဘက် Live Lab အပေါ်ပိုင်း 9 by 6 Obstacle Grid မှာ Start S ကနေ
       နံရံကို ကျော်ပြီး Goal G ဆီ သွားမယ့် လမ်းကို ယှဉ်ကြည့်ကြမယ်။
@@ -903,17 +1096,11 @@ scenes:
       Goal G ဘက်ကို တိုက်ရိုက် ဆွဲခေါ်သွားလို့ ၂၈ ကွက်တည်း — ၃၅ ရာခိုင်နှုန်း ပိုနည်းတဲ့
       အကွက်တွေနဲ့ တူညီတဲ့ အတိုဆုံးလမ်း ၁၀ ကို ချက်ချင်း ရှာတွေ့သွားပါပြီ။
       [[mark:l1-f1]] အောက်ဘက်က 4-node Floyd-Warshall မှာ Run All-Pairs နှိပ်ကြည့်မယ်။
-      လက်ရှိ direct edge တွေပဲ ရှိသေးလို့ d 0 comma 3 ဟာ Infinity ဖြစ်နေပါတယ်။
-      [[mark:l1-sel]] အခု ဘယ်ဘက် algorithm.js ထဲက solveFloydWarshall ဖန်ရှင်ကို ကြည့်ပါ။
-      [[mark:l1-type]] k loop ကို အပြင်ဆုံး ထားပြီး i နဲ့ j ကို relax လုပ်တဲ့ Floyd-Warshall ၃ ထပ်
-      loop ကို အခုပဲ တိုက်ရိုက် ထည့်ရေးလိုက်မယ်။
-      [[mark:l1-f2]] ကဲ၊ Run All-Pairs ပြန်နှိပ်ကြည့်မယ်။ [[mark:l1-res]] ကြည့်လိုက်ပါ။
-      d 0 comma 3 ဟာ Infinity ကနေ ၃ — 0 to 2 to 1 to 3 — ဖြစ်သွားပြီး d 2 comma 3 ကလည်း
-      ၉ ကနေ ၀ အထိ လျော့ကျသွားကြောင်း မျက်မြင် အတည်ပြုလိုက်ပါပြီ။
+      လက်ရှိ direct edge တွေပဲ ရှိသေးလို့ d 0 comma 3 ဟာ Infinity ဖြစ်နေတာ တွေ့ရပါမယ်။
     sources:
       - {
-          title: "CLRS 4th ed. — §23.2 (FLOYD-WARSHALL) · Hart–Nilsson–Raphael (1968)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+          title: "Hart, Nilsson & Raphael (1968) · A* Manhattan Heuristic Search",
+          url: "https://ieeexplore.ieee.org/document/4082128",
         }
     actions:
       - { id: open-algo, type: workspace.openFile, at: { mark: l1-open }, path: algorithm.js }
@@ -962,6 +1149,23 @@ scenes:
         target: { by: testId, value: fw-03 }
         textContains: "∞"
         retry: { maxAttempts: 3, delayMs: 250 }
+
+  - id: live-floyd-warshall-code
+    chapter: "လက်တွေ့ Lab (၂) — Floyd-Warshall k→i→j All-Pairs O(V³) ကုဒ်"
+    narration: >-
+      [[mark:l1-sel]] အခု ဒုတိယအပိုင်းမှာ ဘယ်ဘက် algorithm.js ထဲက solveFloydWarshall ဖန်ရှင်ကို
+      တိုက်ရိုက် ရေးသား အဆင့်မြှင့်ကြမယ်။
+      [[mark:l1-type]] k loop ကို အပြင်ဆုံး ထားပြီး i နဲ့ j ကို relax လုပ်တဲ့ Floyd-Warshall ၃ ထပ်
+      loop ကို အခုပဲ တိုက်ရိုက် ထည့်ရေးလိုက်မယ်။
+      [[mark:l1-f2]] ကဲ၊ Run All-Pairs ပြန်နှိပ်ကြည့်မယ်။
+      [[mark:l1-res]] ကြည့်လိုက်ပါ။ d 0 comma 3 ဟာ Infinity ကနေ ၃ — 0 to 2 to 1 to 3 — ဖြစ်သွားပြီး
+      d 2 comma 3 ကလည်း ၉ ကနေ ၀ အထိ လျော့ကျသွားကြောင်း မျက်မြင် အတည်ပြုလိုက်ပါပြီ။
+    sources:
+      - {
+          title: "CLRS 4th ed. — §23.2 (FLOYD-WARSHALL)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
       - id: sel-fw
         type: editor.select
         at: { mark: l1-sel }

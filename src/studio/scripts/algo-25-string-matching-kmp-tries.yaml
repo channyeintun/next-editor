@@ -415,7 +415,18 @@ lesson:
           - Every `while (q > 0 && P[q] !== T[i]) q = pi[q-1]` strictly decreases $q$ by $\ge 1$.
           - Since $q \ge 0$, total `while` iterations $\le n \implies$ exact worst-case $\Theta(n+m)$!
 
-        ## 4. Production String Engines
+        ## 4. Concrete Hand-Traces (Exact Lab Datasets)
+        - **`COMPUTE-PREFIX-FUNCTION` on `P = "ABABACA"`:**
+          - `q=0 ('A'): π=0`, `q=1 ('B'): π=0`, `q=2 ('A'): k→1`, `q=3 ('B'): k→2`, `q=4 ('A'): k→3 ("ABA")`, `q=5 ('C'): k=3→1→0, π=0`, `q=6 ('A'): k→1` ⇒ `π = [0, 0, 1, 2, 3, 0, 1]`.
+        - **Zero-Backtrack KMP Scan on `T = "ABABABABACABA"`:**
+          - Matches `i=0..4` (`q=5`), fails at `i=5 ('B' ≠ 'C')`, jumps `q = π[4] = 3` (reuses `"ABA"`!), matches `P[3]='B'` (`q=4`), repeats once at `i=7`, then matches `i=8..10 ('A','C','A')` ⇒ **Match @ index 4**!
+        - **Rabin-Karp Decimal Trace (`T = "3141526"`, `P = "26"`, $d=10, q=11$):**
+          - Target hash $26 \bmod 11 = 4$. Window `"15"` gives $15 \bmod 11 = 4$ (**spurious hit** rejected by char verification); window `"26"` gives $26 \bmod 11 = 4$ (**exact match @ 5**).
+        - **Adversarial Exact Count (`A^48 B` vs `A^12 B`):**
+          - Naive: $36 \times 13 + 13 = \mathbf{481}$ comparisons.
+          - KMP: $\pi$ build ($23$) + initial 12 `'A'`s ($12$) + 36 failure+match `'A'`s ($72$) + final `'B'` ($1$) = **$\mathbf{108}$ comparisons (-78%)**!
+
+        ## 5. Production String Engines
         - **Tries & Radix Trees:** $O(L)$ prefix search independent of dictionary size $N$ (autocomplete, IP Longest Prefix Match).
         - **Aho-Corasick Automaton:** KMP failure links layered onto a Trie — matches $k$ patterns simultaneously in $O(n + \sum |P_i| + z)$ (WAF, DLP, antivirus).
         - **Suffix Arrays + LCP / FM-Index (BWT):** Billions of DNA bases searched in $O(m)$ (`BWA`, `Bowtie2`).
@@ -547,6 +558,194 @@ lesson:
 
           <line x1="80" y1="826" x2="1520" y2="826" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
           <text x="80" y="860" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">SOURCES: CLRS 4e §32.1–32.4 · Knuth–Morris–Pratt (1977) · Sedgewick &amp; Wayne §5.3</text>
+        </svg>
+
+    - id: s1b-kmp-pi-and-scan-trace
+      contentType: html
+      name: "Concrete Hand-Trace — Computing π[q] & Zero-Backtrack KMP Scan"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg25d" cx="20%" cy="10%" r="92%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="56%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid25d" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg25d)"/>
+          <rect width="1600" height="900" fill="url(#grid25d)"/>
+
+          <text x="80" y="74" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="3">CONCRETE HAND-TRACE · CLRS §32.4 (EXACT LAB DEMO_TEXT &amp; DEMO_PAT)</text>
+          <text x="80" y="132" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="38" font-weight="700">π[q] Table ကို ကိုယ်တိုင်ချတွက်ခြင်း နဲ့ "ABABABABACABA" ပေါ်က KMP Scan</text>
+          <line x1="80" y1="158" x2="1520" y2="158" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Left column: Step-by-step COMPUTE-PREFIX-FUNCTION on P = ABABACA -->
+          <text x="80" y="206" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">01 · BUILD π TABLE FOR P = "ABABACA"</text>
+          <rect x="80" y="226" width="690" height="562" rx="12" fill="rgba(18,24,37,0.88)" stroke="rgba(242,237,228,0.14)" stroke-width="1.2"/>
+          <g font-family="ui-monospace,monospace" font-size="15.5">
+            <text x="106" y="262" fill="#e4b363" font-weight="700">q</text>
+            <text x="150" y="262" fill="#e4b363" font-weight="700">P[q]</text>
+            <text x="224" y="262" fill="#e4b363" font-weight="700">WHILE FALLBACK &amp; CHECK</text>
+            <text x="646" y="262" fill="#e4b363" font-weight="700">π[q]</text>
+            <line x1="100" y1="278" x2="748" y2="278" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+            <text x="106" y="320" fill="#94a3b8">0</text><text x="158" y="320" fill="#f6f1e7" font-weight="700">'A'</text><text x="224" y="320" fill="#cbd5e1">Base case (single char has no proper border)</text><text x="660" y="320" fill="#e4b363" font-weight="700">0</text>
+            <line x1="100" y1="338" x2="748" y2="338" stroke="rgba(242,237,228,0.07)" stroke-width="1"/>
+
+            <text x="106" y="378" fill="#94a3b8">1</text><text x="158" y="378" fill="#f6f1e7" font-weight="700">'B'</text><text x="224" y="378" fill="#cbd5e1">k=0: P[0]='A' ≠ 'B' → stay k=0</text><text x="660" y="378" fill="#e4b363" font-weight="700">0</text>
+            <line x1="100" y1="396" x2="748" y2="396" stroke="rgba(242,237,228,0.07)" stroke-width="1"/>
+
+            <text x="106" y="436" fill="#94a3b8">2</text><text x="158" y="436" fill="#5fd3a7" font-weight="700">'A'</text><text x="224" y="436" fill="#5fd3a7">k=0: P[0]='A' == 'A' → k→1  ("A")</text><text x="660" y="436" fill="#5fd3a7" font-weight="700">1</text>
+            <line x1="100" y1="454" x2="748" y2="454" stroke="rgba(242,237,228,0.07)" stroke-width="1"/>
+
+            <text x="106" y="494" fill="#94a3b8">3</text><text x="158" y="494" fill="#5fd3a7" font-weight="700">'B'</text><text x="224" y="494" fill="#5fd3a7">k=1: P[1]='B' == 'B' → k→2  ("AB")</text><text x="660" y="494" fill="#5fd3a7" font-weight="700">2</text>
+            <line x1="100" y1="512" x2="748" y2="512" stroke="rgba(242,237,228,0.07)" stroke-width="1"/>
+
+            <text x="106" y="552" fill="#6eb5ff" font-weight="700">4</text><text x="158" y="552" fill="#6eb5ff" font-weight="700">'A'</text><text x="224" y="552" fill="#6eb5ff" font-weight="700">k=2: P[2]='A' == 'A' → k→3  ("ABA"!)</text><text x="660" y="552" fill="#6eb5ff" font-weight="700">3</text>
+            <line x1="100" y1="570" x2="748" y2="570" stroke="rgba(242,237,228,0.07)" stroke-width="1"/>
+
+            <text x="106" y="610" fill="#e87a6a" font-weight="700">5</text><text x="158" y="610" fill="#e87a6a" font-weight="700">'C'</text><text x="224" y="610" fill="#e87a6a">P[3]='B'≠'C' → k=π[2]=1 → P[1]≠'C' → k=0</text><text x="660" y="610" fill="#e87a6a" font-weight="700">0</text>
+            <text x="224" y="636" fill="#94a3b8" font-size="14">Fallback chain k: 3 → 1 → 0 (P[0]='A' ≠ 'C')</text>
+            <line x1="100" y1="654" x2="748" y2="654" stroke="rgba(242,237,228,0.07)" stroke-width="1"/>
+
+            <text x="106" y="694" fill="#94a3b8">6</text><text x="158" y="694" fill="#5fd3a7" font-weight="700">'A'</text><text x="224" y="694" fill="#5fd3a7">k=0: P[0]='A' == 'A' → k→1  ("A")</text><text x="660" y="694" fill="#5fd3a7" font-weight="700">1</text>
+
+            <rect x="104" y="722" width="640" height="44" rx="8" fill="rgba(110,181,255,0.12)" stroke="#6eb5ff" stroke-width="1.2"/>
+            <text x="424" y="750" text-anchor="middle" fill="#f6f1e7" font-size="17" font-weight="700">Result:  π = [ 0, 0, 1, 2, 3, 0, 1 ]</text>
+          </g>
+
+          <!-- Right column: Exact KMP Scan on DEMO_TEXT -->
+          <text x="820" y="206" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">02 · KMP SCAN ON T = "ABABABABACABA" (ZERO BACKTRACK)</text>
+          <rect x="820" y="226" width="700" height="562" rx="12" fill="rgba(18,24,37,0.88)" stroke="rgba(242,237,228,0.14)" stroke-width="1.2"/>
+          <g font-family="ui-monospace,monospace" font-size="15.5">
+            <text x="848" y="264" fill="#e4b363" font-weight="700">TEXT i</text>
+            <text x="952" y="264" fill="#e4b363" font-weight="700">T[i]</text>
+            <text x="1024" y="264" fill="#e4b363" font-weight="700">STATE TRANSITION (q)</text>
+            <line x1="842" y1="280" x2="1496" y2="280" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+            <text x="848" y="324" fill="#94a3b8">i = 0..4</text>
+            <text x="952" y="324" fill="#5fd3a7" font-weight="700">ABABA</text>
+            <text x="1024" y="324" fill="#cbd5e1">Matches 5 chars cleanly:  q = 0 → 1 → 2 → 3 → 4 → 5</text>
+            <line x1="842" y1="344" x2="1496" y2="344" stroke="rgba(242,237,228,0.07)" stroke-width="1"/>
+
+            <rect x="842" y="354" width="654" height="64" rx="8" fill="rgba(110,181,255,0.10)" stroke="rgba(110,181,255,0.35)" stroke-width="1"/>
+            <text x="854" y="382" fill="#6eb5ff" font-weight="700">i = 5</text>
+            <text x="952" y="382" fill="#e87a6a" font-weight="700">'B'</text>
+            <text x="1024" y="382" fill="#e87a6a">P[5]='C' ≠ 'B'  ⇒  JUMP q = π[4] = 3!</text>
+            <text x="1024" y="406" fill="#5fd3a7" font-size="14.5">Reuses "ABA" · P[3]='B' == 'B' → q = 4 (i stays 5!)</text>
+
+            <text x="848" y="454" fill="#94a3b8">i = 6</text>
+            <text x="952" y="454" fill="#5fd3a7" font-weight="700">'A'</text>
+            <text x="1024" y="454" fill="#cbd5e1">P[4]='A' == 'A' → q = 5</text>
+            <line x1="842" y1="474" x2="1496" y2="474" stroke="rgba(242,237,228,0.07)" stroke-width="1"/>
+
+            <rect x="842" y="484" width="654" height="64" rx="8" fill="rgba(110,181,255,0.10)" stroke="rgba(110,181,255,0.35)" stroke-width="1"/>
+            <text x="854" y="512" fill="#6eb5ff" font-weight="700">i = 7</text>
+            <text x="952" y="512" fill="#e87a6a" font-weight="700">'B'</text>
+            <text x="1024" y="512" fill="#e87a6a">P[5]='C' ≠ 'B'  ⇒  JUMP q = π[4] = 3!</text>
+            <text x="1024" y="536" fill="#5fd3a7" font-size="14.5">Same border reuse · P[3]='B' == 'B' → q = 4</text>
+
+            <text x="848" y="584" fill="#94a3b8">i = 8..9</text>
+            <text x="952" y="584" fill="#5fd3a7" font-weight="700">'A','C'</text>
+            <text x="1024" y="584" fill="#cbd5e1">P[4]='A' (q=5) · P[5]='C' (q=6!)</text>
+            <line x1="842" y1="604" x2="1496" y2="604" stroke="rgba(242,237,228,0.07)" stroke-width="1"/>
+
+            <rect x="842" y="616" width="654" height="66" rx="8" fill="rgba(95,211,167,0.14)" stroke="#5fd3a7" stroke-width="1.6"/>
+            <text x="854" y="644" fill="#5fd3a7" font-weight="700">i = 10</text>
+            <text x="952" y="644" fill="#5fd3a7" font-weight="700">'A'</text>
+            <text x="1024" y="644" fill="#5fd3a7" font-weight="700">P[6]='A' → q = 7 = m ⇒ MATCH @ 10−7+1 = 4!</text>
+            <text x="1024" y="668" fill="#cbd5e1" font-size="14.5">Reset q = π[6] = 1 to keep scanning overlapping hits</text>
+
+            <text x="848" y="724" fill="#e4b363" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19" font-weight="700">သတိပြုရန်: i ဟာ 0 → 12 တစ်လမ်းတည်း ရှေ့တိုးသွားပြီး</text>
+            <text x="848" y="758" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">Streaming Network Packet ကို RAM Buffer မလိုဘဲ တစ်ခေါက်တည်း ဖတ်နိုင်!</text>
+          </g>
+
+          <line x1="80" y1="826" x2="1520" y2="826" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="80" y="860" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">SOURCES: CLRS 4e §32.4 (COMPUTE-PREFIX-FUNCTION &amp; KMP-MATCHER) · Knuth–Morris–Pratt (1977)</text>
+        </svg>
+
+    - id: s2b-rabin-karp-and-adversarial
+      contentType: html
+      name: "Concrete Hand-Trace — Rabin-Karp Spurious Hit & Adversarial 481 vs 108 Breakdown"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg25e" cx="20%" cy="10%" r="92%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="56%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid25e" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg25e)"/>
+          <rect width="1600" height="900" fill="url(#grid25e)"/>
+
+          <text x="80" y="74" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="3">NUMERICAL TRACE · RABIN-KARP ROLLING HASH &amp; ADVERSARIAL COMPARISON COUNT</text>
+          <text x="80" y="132" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="38" font-weight="700">Rabin-Karp Spurious Hit ဂဏန်းချတွက်ခြင်း နဲ့ Lab 481 vs 108 အတိအကျ ကွာဟချက်</text>
+          <line x1="80" y1="158" x2="1520" y2="158" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Left column: Concrete Rabin-Karp Rolling Hash Trace -->
+          <text x="80" y="206" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">01 · RABIN-KARP ROLLING HASH (d = 10, q = 11)</text>
+          <rect x="80" y="226" width="690" height="562" rx="12" fill="rgba(18,24,37,0.88)" stroke="rgba(242,237,228,0.14)" stroke-width="1.2"/>
+          <g font-family="ui-monospace,monospace" font-size="15.5">
+            <text x="106" y="264" fill="#f6f1e7" font-weight="700">T = "3141526"   ·   P = "26"   ·   H(P) = 26 mod 11 = 4</text>
+            <text x="106" y="292" fill="#94a3b8" font-size="14">Update: H(s+1) = ( 10·(H(s) − T[s]·10) + T[s+2] ) mod 11</text>
+            <line x1="100" y1="312" x2="748" y2="312" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+            <text x="106" y="346" fill="#e4b363" font-weight="700">SHIFT</text>
+            <text x="184" y="346" fill="#e4b363" font-weight="700">WINDOW</text>
+            <text x="290" y="346" fill="#e4b363" font-weight="700">HASH mod 11</text>
+            <text x="456" y="346" fill="#e4b363" font-weight="700">VERDICT</text>
+            <line x1="100" y1="362" x2="748" y2="362" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+
+            <text x="106" y="402" fill="#94a3b8">s = 0</text><text x="196" y="402" fill="#f6f1e7">"31"</text><text x="308" y="402" fill="#cbd5e1">31 mod 11 = 9</text><text x="456" y="402" fill="#94a3b8">9 ≠ 4 → skip O(1)</text>
+            <text x="106" y="446" fill="#94a3b8">s = 1</text><text x="196" y="446" fill="#f6f1e7">"14"</text><text x="308" y="446" fill="#cbd5e1">14 mod 11 = 3</text><text x="456" y="446" fill="#94a3b8">3 ≠ 4 → skip O(1)</text>
+            <text x="106" y="490" fill="#94a3b8">s = 2</text><text x="196" y="490" fill="#f6f1e7">"41"</text><text x="308" y="490" fill="#cbd5e1">41 mod 11 = 8</text><text x="456" y="490" fill="#94a3b8">8 ≠ 4 → skip O(1)</text>
+
+            <rect x="100" y="510" width="648" height="46" rx="8" fill="rgba(232,122,106,0.14)" stroke="#e87a6a" stroke-width="1.2"/>
+            <text x="106" y="539" fill="#e87a6a" font-weight="700">s = 3</text><text x="196" y="539" fill="#e87a6a" font-weight="700">"15"</text><text x="308" y="539" fill="#e87a6a" font-weight="700">15 mod 11 = 4</text><text x="456" y="539" fill="#e87a6a" font-weight="700">SPURIOUS HIT ("15"≠"26")</text>
+
+            <text x="106" y="592" fill="#94a3b8">s = 4</text><text x="196" y="592" fill="#f6f1e7">"52"</text><text x="308" y="592" fill="#cbd5e1">52 mod 11 = 8</text><text x="456" y="592" fill="#94a3b8">8 ≠ 4 → skip O(1)</text>
+
+            <rect x="100" y="612" width="648" height="46" rx="8" fill="rgba(95,211,167,0.14)" stroke="#5fd3a7" stroke-width="1.4"/>
+            <text x="106" y="641" fill="#5fd3a7" font-weight="700">s = 5</text><text x="196" y="641" fill="#5fd3a7" font-weight="700">"26"</text><text x="308" y="641" fill="#5fd3a7" font-weight="700">26 mod 11 = 4</text><text x="456" y="641" fill="#5fd3a7" font-weight="700">EXACT MATCH @ s=5 ✓</text>
+
+            <text x="106" y="704" fill="#e4b363" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18.5">• CLRS Fig. 32.5 မှာလည်း 31415 mod 13 = 7 နဲ့ 67399 mod 13 = 7 တူနေလို့</text>
+            <text x="106" y="738" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18.5">  Hash တူတိုင်း Exact Character ပြန်စစ်ပေးမှ 100% မှန်ကန် (Las Vegas!)</text>
+          </g>
+
+          <!-- Right column: Exact 481 vs 108 Breakdown -->
+          <text x="820" y="206" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">02 · EXACT LAB DUEL MATH — A⁴⁸B vs A¹²B</text>
+          <rect x="820" y="226" width="700" height="562" rx="12" fill="rgba(18,24,37,0.88)" stroke="rgba(242,237,228,0.14)" stroke-width="1.2"/>
+          <g font-family="ui-monospace,monospace">
+            <text x="848" y="268" fill="#e87a6a" font-size="18" font-weight="700">NAIVE SEARCH: 481 COMPARISONS — O(n·m)</text>
+            <text x="848" y="308" fill="#f6f1e7" font-size="16">• Shifts i = 0..35 (36 shifts): 12 'A' hits + 1 'B' fail = 13 each</text>
+            <text x="848" y="340" fill="#e87a6a" font-size="17" font-weight="700">  36 × 13 = 468 wasted comparisons</text>
+            <text x="848" y="374" fill="#f6f1e7" font-size="16">• Final shift i = 36: matches all 13 chars ('A'×12 + 'B')</text>
+            <text x="848" y="408" fill="#e87a6a" font-size="19" font-weight="700">  Total Naive = 468 + 13 = 481 comps!</text>
+
+            <line x1="848" y1="438" x2="1492" y2="438" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+            <text x="848" y="480" fill="#5fd3a7" font-size="18" font-weight="700">KMP SEARCH: 108 COMPARISONS — Θ(n + m)</text>
+            <text x="848" y="518" fill="#6eb5ff" font-size="15.5">1) Build π = [0,1,2,3,4,5,6,7,8,9,10,11,0]:</text>
+            <text x="866" y="546" fill="#cbd5e1" font-size="15">11 'A' matches + 12 drops on 'B' (11→0) = 23 comps</text>
+            <text x="848" y="582" fill="#6eb5ff" font-size="15.5">2) Scan T = A⁴⁸B without backtracking i:</text>
+            <text x="866" y="610" fill="#cbd5e1" font-size="15">• i=0..11: climb q = 0 → 12            (12 comps)</text>
+            <text x="866" y="638" fill="#cbd5e1" font-size="15">• i=12..47 (36 'A's): fail 'B', q→11, hit 'A' (36×2 = 72)</text>
+            <text x="866" y="666" fill="#cbd5e1" font-size="15">• i=48 ('B'): P[12]=='B' → MATCH @ 36!  (1 comp)</text>
+
+            <rect x="848" y="690" width="644" height="68" rx="10" fill="rgba(95,211,167,0.14)" stroke="#5fd3a7" stroke-width="1.5"/>
+            <text x="1170" y="722" text-anchor="middle" fill="#5fd3a7" font-size="18.5" font-weight="700">Total KMP = 23 + 12 + 72 + 1 = 108 comps!</text>
+            <text x="1170" y="748" text-anchor="middle" fill="#f6f1e7" font-size="15">481 → 108 (-78%, 4.5× faster) · Bounded by ≤ 2n + 2m</text>
+          </g>
+
+          <line x1="80" y1="826" x2="1520" y2="826" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="80" y="860" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">SOURCES: CLRS 4e §32.2 Fig. 32.5 &amp; §32.4 · Sedgewick &amp; Wayne §5.3</text>
         </svg>
 
     - id: s2-tries-aho-suffix
@@ -879,12 +1078,44 @@ scenes:
       - { id: pt-pi, type: slide.point, at: { mark: s1-pi }, target: { x: 0.26, y: 0.72 } }
       - { id: pt-jump, type: slide.point, at: { mark: s1-jump }, target: { x: 0.74, y: 0.44 } }
 
-  - id: kmp-potential-proof-and-lab
+  - id: kmp-pi-and-scan-hand-trace
+    chapter: "လက်တွေ့ ဂဏန်းချတွက်ခြင်း — π Table တည်ဆောက်ပုံနဲ့ Zero-Backtrack KMP Scan"
+    narration: >-
+      [[mark:t1-open]] Potential Proof မသွားခင် KMP ရဲ့ π table ကို ဘယ်လို ကိုယ်တိုင်တွက်ပြီး Text ပေါ်မှာ
+      ဘယ်လို Zero-Backtrack ရှာသွားသလဲ Lab dataset ABABACA နဲ့ ABABABABACABA အပေါ်မှာ အဆင့်ဆင့် ချတွက်ကြည့်မယ်။
+      [[mark:t1-pi]] ဘယ်ဘက်မှာ Pattern ABABACA အတွက် π တွက်ပုံကို ကြည့်ပါ — q ၀ နဲ့ ၁ က ၀ ဖြစ်ပြီး q ၂ မှာ A တူလို့ ၁၊
+      q ၃ မှာ AB တူလို့ ၂၊ q ၄ မှာ ABA တူလို့ π of 4 ညီမျှခြင်း ၃ ဖြစ်လာပါတယ်။
+      [[mark:t1-c]] q ၅ မှာ C ရောက်လာတော့ P of 3 ဖြစ်တဲ့ B နဲ့ မတူဘူး — ဒါကြောင့် k ကို π of 2 ညီမျှခြင်း ၁ ဆီ ပြန်ချ၊
+      မတူသေးလို့ ၀ ဆီ ချကာ π of 5 ညီမျှခြင်း ၀ ဖြစ်သွားပြီး နောက်ဆုံး q ၆ မှာ A ပြန်တူလို့ ၁ ဖြစ်ပါတယ်။
+      [[mark:t1-scan]] ညာဘက်မှာ Text ABABABABACABA ကို စကန်ဖတ်ကြည့်ပါ — i ၀ ကနေ ၄ အထိ ABABA ၅ လုံး ဆက်တိုက်တူပြီး
+      i ၅ မှာ B နဲ့ C လွဲသွားတာနဲ့ q ကို π of 4 ညီမျှခြင်း ၃ ဆီ တန်းခုန်ချကာ ABA ကို ပြန်သုံးပြီး P of 3 ဖြစ်တဲ့ B နဲ့
+      တိုက်ရိုက် ကိုက်ညီသွားပါတယ်။
+      [[mark:t1-hit]] i ၇ မှာလည်း အလားတူ တစ်ခါထပ်ခုန်ပြီး i ၈၊ ၉၊ ၁၀ မှာ A, C, A ဆက်တိုက်တူသွားတာနဲ့ q ညီမျှခြင်း ၇
+      ပြည့်ကာ index 4 မှာ ရှာတွေ့သွားပါတယ်။ Text pointer i ဟာ ၀ ကနေ ၁၂ တစ်လမ်းတည်း ရှေ့တိုးသွားတာကို သတိပြုပါ။
+    sources:
+      - {
+          title: "CLRS 4th ed. — §32.4 (COMPUTE-PREFIX-FUNCTION & KMP-MATCHER)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: close-s1, type: slide.close, at: { mark: t1-open } }
+      - {
+          id: show-s1b,
+          type: slide.show,
+          at: { mark: t1-open },
+          slideId: s1b-kmp-pi-and-scan-trace,
+        }
+      - { id: pt-t1-pi, type: slide.point, at: { mark: t1-pi }, target: { x: 0.27, y: 0.48 } }
+      - { id: pt-t1-c, type: slide.point, at: { mark: t1-c }, target: { x: 0.27, y: 0.68 } }
+      - { id: pt-t1-scan, type: slide.point, at: { mark: t1-scan }, target: { x: 0.72, y: 0.44 } }
+      - { id: pt-t1-hit, type: slide.point, at: { mark: t1-hit }, target: { x: 0.72, y: 0.72 } }
+
+  - id: kmp-potential-proof-whiteboard
     chapter: "Whiteboard သက်သေပြချက် — KMP ဘာကြောင့် While Loop ပါလျက်နဲ့ Θ(n+m) ဖြစ်သလဲ"
     narration: >-
-      [[mark:wb-open]] လူအများစု မေးတတ်တဲ့ မေးခွန်းရှိပါတယ် — KMP ထဲမှာ for loop အတွင်း while loop ထပ်ထည့်ထားတာ
-      ဘာကြောင့် O of n m မဖြစ်ဘဲ တိတိကျကျ Theta of n plus m ဖြစ်နေရသလဲ — Module 3 မှာ သင်ခဲ့တဲ့ Potential Method နဲ့
-      Whiteboard ပေါ်မှာ သက်သေပြကြမယ်။
+      [[mark:wb-open]] ခုနက q ၅ မှာ k ဟာ ၃ ကနေ ၁၊ ၁ ကနေ ၀ အထိ while loop ထဲ ၂ ကြိမ် ခုန်ချခဲ့တာ တွေ့ရပါတယ်။
+      ဒီလို for loop အတွင်း while loop ပါနေလျက်နဲ့ KMP ဟာ ဘာကြောင့် O of n m မဖြစ်ဘဲ တိတိကျကျ Theta of n plus m
+      ဖြစ်နေရသလဲ Potential Method နဲ့ Whiteboard ပေါ်မှာ သက်သေပြကြမယ်။
       [[mark:wb-b1]] Potential ဖန်ရှင် Phi ကို လက်ရှိ တူနေတဲ့ Prefix အရှည် q လို့ သတ်မှတ်လိုက်မယ်။ q ဟာ ၀ ထက်
       ဘယ်တော့မှ မငယ်သလို Outer loop တစ်ကြိမ်ပတ်တိုင်း q ဟာ အများဆုံး အပေါင်း ၁ တည်းပဲ တိုးနိုင်ပါတယ်။
       [[mark:wb-b2]] အတွင်း while loop ထဲက Failure jump q equals pi of q minus 1 တစ်ကြိမ် ခုန်တိုင်း π တန်ဖိုးဟာ
@@ -892,16 +1123,13 @@ scenes:
       [[mark:wb-bot]] Text အရှည် n တစ်လျှောက် q ဟာ စုစုပေါင်း n ကြိမ်ထက် ပိုမတက်နိုင်သလို ၀ အောက်လည်း
       မဆင်းနိုင်တာကြောင့် တစ်လျှောက်လုံး ခုန်ရမယ့် while loop စုစုပေါင်းဟာလည်း n ထက် ဘယ်တော့မှ မကျော်ပါဘူး။
       π table တွက်တာကလည်း အလားတူ m ထက် မကျော်လို့ စုစုပေါင်း Worst-case Theta of n plus m ဖြစ်ကြောင်း သက်သေပြပြီးပါပြီ။
-      [[mark:open-lab]] အခု Interactive KMP Prefix Border နဲ့ Adversarial Benchmark Lab ကို ဖွင့်ပြီး
-      ABABACA ပေါ်က Failure Jump ကို မျက်မြင် စစ်ဆေးကာ A ၄၈ လုံး B စမ်းသပ်ချက်မှာ Naive ၄၈၁ ကြိမ်ကို
-      KMP ၁၀၈ ကြိမ်အထိ လျှော့ချပြမယ့် ကုဒ်ကို ကိုယ်တိုင် ရေးကြမယ်။
     sources:
       - {
           title: "CLRS 4th ed. — §32.4 (Amortized Potential Analysis of KMP)",
           url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
         }
     actions:
-      - { id: close-s1, type: slide.close, at: { mark: wb-open } }
+      - { id: close-s1b, type: slide.close, at: { mark: wb-open } }
       - {
           id: wb-title,
           type: whiteboard.apply,
@@ -931,7 +1159,42 @@ scenes:
           upsertIds: [km-bot, km-bot1, km-bot2, km-bot3],
           drawMs: 1300,
         }
-      - { id: wb-close, type: whiteboard.apply, at: { mark: open-lab }, open: false }
+
+  - id: rabin-karp-and-adversarial-trace
+    chapter: "Rabin-Karp Spurious Hit ဂဏန်းချတွက်ခြင်း၊ 481 vs 108 ခွဲခြမ်းစိတ်ဖြာမှုနဲ့ Lab ဖွင့်ခြင်း"
+    narration: >-
+      [[mark:t2-open]] Live Lab မဖွင့်ခင် Rabin-Karp Rolling Hash ရဲ့ Spurious Hit ဖြစ်ပုံနဲ့ Lab ထဲက ၄၈၁ ကြိမ် vs ၁၀၈ ကြိမ်
+      ကိန်းဂဏန်းအတိအကျ ဘယ်က ထွက်လာသလဲ ကြည့်ကြမယ်။
+      [[mark:t2-rk]] ဘယ်ဘက်မှာ Text 3141526 ထဲ Pattern 26 ကို prime q ညီမျှခြင်း ၁၁ နဲ့ ရှာကြည့်ပါ — 26 mod 11 ဟာ ၄ ဖြစ်ပါတယ်။
+      shift 3 မှာ 15 mod 11 ကလည်း ၄ ဖြစ်နေလို့ Spurious Hit တုယောင် ဖြစ်ပေမယ့် စာလုံးတိုက်စစ်လိုက်တာနဲ့ 15 မဟုတ်မှန်းသိပြီး
+      shift 5 မှာ 26 အစစ်ကို တိတိကျကျ ရှာတွေ့ပါတယ်။
+      [[mark:t2-adv]] ညာဘက်မှာ Lab dataset A ၄၈ လုံး B နဲ့ A ၁၂ လုံး B ကို တွက်ကြည့်ပါ — Naive မှာ ရှေ့ shift ၃၆ ခုလုံး
+      ၁၃ ကြိမ်စီ မှားတိုက်လို့ ၄၆၈ ကြိမ် အလဟဿ ဖြစ်ပြီး နောက်ဆုံး ၁၃ ကြိမ်ပေါင်းတော့ ၄၈၁ ကြိမ် ဖြစ်ပါတယ်။
+      KMP မှာတော့ π တည်ဆောက်တာ ၂၃ ကြိမ်၊ ပထမ ၁၂ လုံး ၁၂ ကြိမ်၊ နောက် A ၃၆ လုံးမှာ fail တစ်ခါ hit တစ်ခါ ၇၂ ကြိမ်နဲ့
+      နောက်ဆုံး B ၁ ကြိမ် ပေါင်းလိုက်ရင် တိတိကျကျ ၁၀၈ ကြိမ်တည်း ဖြစ်သွားပါတယ်။
+      [[mark:open-lab]] အခု Interactive KMP Prefix Border နဲ့ Adversarial Benchmark Lab ကို ဖွင့်ပြီး
+      ABABACA ပေါ်က Failure Jump ကို မျက်မြင် စစ်ဆေးကာ A ၄၈ လုံး B စမ်းသပ်ချက်မှာ Naive ၄၈၁ ကြိမ်ကို
+      KMP ၁၀၈ ကြိမ်အထိ လျှော့ချပြမယ့် ကုဒ်ကို အဆင့်နှစ်ဆင့်ခွဲကာ ကိုယ်တိုင် ရေးသား စမ်းသပ်ကြမယ်။
+    sources:
+      - {
+          title: "CLRS 4th ed. — §32.2 Fig. 32.5 (Rabin-Karp Spurious Hits)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+      - {
+          title: "Sedgewick & Wayne — Algorithms 4th ed., §5.3 (Substring Search)",
+          url: "https://algs4.cs.princeton.edu/53substring/",
+        }
+    actions:
+      - { id: wb-close, type: whiteboard.apply, at: { mark: t2-open }, open: false }
+      - {
+          id: show-s2b,
+          type: slide.show,
+          at: { mark: t2-open },
+          slideId: s2b-rabin-karp-and-adversarial,
+        }
+      - { id: pt-t2-rk, type: slide.point, at: { mark: t2-rk }, target: { x: 0.27, y: 0.56 } }
+      - { id: pt-t2-adv, type: slide.point, at: { mark: t2-adv }, target: { x: 0.72, y: 0.56 } }
+      - { id: close-s2b, type: slide.close, at: { mark: open-lab } }
       - id: wait-ready
         type: runtime.waitForReady
         at: { mark: open-lab }
@@ -954,8 +1217,8 @@ scenes:
         type: runtime.collapseDock
         at: { afterAction: expect-lab-title }
 
-  - id: live-kmp-alignment-and-code
-    chapter: "လက်တွေ့ Lab — KMP Failure Jump နဲ့ Naive 481 vs KMP 108 Comparisons ကုဒ်"
+  - id: live-kmp-border-exploration
+    chapter: "လက်တွေ့ Lab အပိုင်း ၁ — Naive Backtrack vs KMP Border Jump နဲ့ 481 Baseline"
     narration: >-
       [[mark:l1-open]] ညာဘက် Live Lab အပေါ်ပိုင်းမှာ CLRS Figure 32.11 ရဲ့ Text T နဲ့ Pattern ABABACA အပြင်
       အောက်ခြေမှာ π table 0, 0, 1, 2, 3, 0, 1 ကို တွေ့ရပါမယ်။
@@ -964,16 +1227,10 @@ scenes:
       [[mark:l1-km]] အခု KMP Jump ခလုတ်ကို နှိပ်လိုက်မယ် — π of 4 ညီမျှခြင်း ၃ ကို သုံးပြီး
       ABA border ကို ပြန်သုံးကာ Text pointer ဘယ်တော့မှ နောက်ပြန်မဆုတ်ဘဲ index 4 မှာ တိတိကျကျ ရှာတွေ့သွားပါပြီ။
       [[mark:l1-b1]] အောက်ဘက်က Adversarial Duel မှာ Run Match Duel နှိပ်ကြည့်မယ်။
-      လက်ရှိ kmpSearch ဟာ Naive stub ကို ခေါ်ထားလို့ နှစ်ခုလုံး ၄၈၁ ကြိမ် ဖြစ်နေပါတယ်။
-      [[mark:l1-sel]] အခု ဘယ်ဘက် algorithm.js ထဲက kmpSearch ဖန်ရှင်ကို ကြည့်ပါ။
-      [[mark:l1-type]] π prefix table တွက်တဲ့ loop နဲ့ Zero-Backtrack KMP scan loop အပြည့်အစုံကို အခုပဲ
-      တိုက်ရိုက် ထည့်ရေးလိုက်မယ်။
-      [[mark:l1-b2]] ကဲ၊ Run Match Duel ပြန်နှိပ်ကြည့်မယ်။ [[mark:l1-res]] ကြည့်လိုက်ပါ။
-      တူညီတဲ့ အဖြေ index 36 ကို Naive က ၄၈၁ ကြိမ် နှိုင်းယှဉ်ရချိန်မှာ KMP က ၁၀၈ ကြိမ်တည်း —
-      ၇၈ ရာခိုင်နှုန်း သက်သာပြီး ၄ ဒသမ ၅ ဆ ပိုမြန်ကြောင်း မျက်မြင် အတည်ပြုလိုက်ပါပြီ။
+      လက်ရှိ kmpSearch ဟာ Naive stub ကို ခေါ်ထားလို့ နှစ်ခုလုံး ၄၈၁ ကြိမ် ဖြစ်နေပါတယ်။ နောက်အခန်းမှာ KMP အစစ်ကို ရေးကြမယ်။
     sources:
       - {
-          title: "CLRS 4th ed. — §32.4 (COMPUTE-PREFIX-FUNCTION & KMP-MATCHER)",
+          title: "CLRS 4th ed. — Fig. 32.11 (KMP Prefix Border Alignment)",
           url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
         }
     actions:
@@ -1023,6 +1280,23 @@ scenes:
         target: { by: testId, value: kmp-val }
         textContains: "481 comps"
         retry: { maxAttempts: 3, delayMs: 250 }
+
+  - id: live-kmp-linear-code
+    chapter: "လက်တွေ့ Lab အပိုင်း ၂ — KMP Θ(n+m) Prefix Function နဲ့ Zero-Backtrack ကုဒ်"
+    narration: >-
+      [[mark:l1-sel]] အခု ဘယ်ဘက် algorithm.js ထဲက kmpSearch ဖန်ရှင်ကို ကြည့်ပါ။
+      ခုနက ဂဏန်းချတွက်ခဲ့တဲ့ COMPUTE-PREFIX-FUNCTION နဲ့ KMP-MATCHER နှစ်ပိုင်းလုံးကို ရေးကြမယ်။
+      [[mark:l1-type]] π prefix table တွက်တဲ့ loop နဲ့ Zero-Backtrack KMP scan loop အပြည့်အစုံကို အခုပဲ
+      တိုက်ရိုက် ထည့်ရေးလိုက်မယ်။ နှိုင်းယှဉ်မှု အရေအတွက် comps ကိုပါ တိတိကျကျ ရေတွက်ထားပါတယ်။
+      [[mark:l1-b2]] ကဲ၊ Run Match Duel ပြန်နှိပ်ကြည့်မယ်။
+      [[mark:l1-res]] ကြည့်လိုက်ပါ — တူညီတဲ့ အဖြေ index 36 ကို Naive က ၄၈၁ ကြိမ် နှိုင်းယှဉ်ရချိန်မှာ KMP က ၁၀၈ ကြိမ်တည်း —
+      ၇၈ ရာခိုင်နှုန်း သက်သာပြီး ၄ ဒသမ ၅ ဆ ပိုမြန်ကြောင်း ခုနက တွက်ချက်မှုအတိုင်း မျက်မြင် အတည်ပြုလိုက်ပါပြီ။
+    sources:
+      - {
+          title: "CLRS 4th ed. — §32.4 (COMPUTE-PREFIX-FUNCTION & KMP-MATCHER)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
       - id: sel-kmp
         type: editor.select
         at: { mark: l1-sel }

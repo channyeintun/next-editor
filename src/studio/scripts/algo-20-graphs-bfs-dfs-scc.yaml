@@ -405,12 +405,15 @@ lesson:
 
         ## ၂။ DFS Parenthesis Theorem, Edge Types & Topological Sort (DPV §3.3)
         - DFS `[pre(u), post(u)]` intervals များသည် Disjoint သို့မဟုတ် Nested သာ ဖြစ်သည်။
+        - Lab graph `dfs1(A)` exact timestamps (`1..14`): `A[1,14]`, `B[2,13]`, `C[3,12]`, `D[4,11]`, `E[5,10]`, `F[6,9]`, `G[7,8]` — Back edges `C→A`, `E→D`, `G→F` expose the 3 cyclic SCCs!
+        - BFS from `A`: `L0={A}`, `L1={B}`, `L2={C,F}`, `L3={D,G}`, `L4={E}` (shortcut `B→F` puts `F` at 2 hops).
         - Directed Graph တွင် Cycle ရှိခြင်း **iff** DFS ၌ **Back Edge** ($u \to v$ where `pre(v) < pre(u) < post(u) < post(v)`) တွေ့သည်။
         - DAG တွင် Edge $u \to v$ တိုင်းအတွက် `post(u) > post(v)` ဖြစ်၍ **Reverse Post-Order** သည် Valid Topological Sort ဖြစ်သည်။
 
         ## ₃။ Strongly Connected Components (Kosaraju / Tarjan)
         - Directed Graph တိုင်း၏ SCC များကို Node တစ်ခုချင်းစီအဖြစ် ချုံ့လိုက်လျှင် **Metagraph DAG** အမြဲ ဖြစ်သည်။
-        - **Kosaraju 2-Pass:** (1) $G$ ပေါ် DFS ပြေး၍ Finish order သိမ်း → (2) $G^T$ (Transpose) ပေါ်တွင် Finish order ပြောင်းပြန်အတိုင်း DFS ပြေးလျှင် SCC တိုင်းကို $O(V + E)$ ဖြင့် ရရှိသည်။
+        - **Kosaraju 2-Pass:** (1) $G$ ပေါ် DFS ပြေး၍ Finish order သိမ်း → (2) $G^T$ (Transpose) ပေါ်တွင် Finish order ပြောင်းပြန်အတိုင်း DFS ပြေးလျှင် SCC တိုင်းကို $O(V + E)$ ဖြင့် ရရှိသည် — Lab: order `[G,F,E,D,C,B,A]` ⇒ `{A,C,B}`, `{D,E}`, `{F,G}`။
+        - **2-SAT:** Clause $(a \lor b) \iff (\neg a \to b) \land (\neg b \to a)$; satisfiable iff no $x$ and $\neg x$ lie in the same SCC!
 
   slides:
     - id: s1-graph-representations-bfs
@@ -497,6 +500,94 @@ lesson:
           <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: CLRS 4e §20.1–20.2 · Kleinberg &amp; Tardos §3.2–3.4 · DPV §3.1</text>
         </svg>
 
+    - id: s1b-bfs-dfs-clock-trace
+      contentType: html
+      name: "Concrete Hand-Trace: BFS Queue (L0..L4) & DFS [pre, post] Clock (1..14) on 7-Node Lab Graph"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg20e" cx="22%" cy="14%" r="86%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="62%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid20e" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg20e)"/>
+          <rect width="1600" height="900" fill="url(#grid20e)"/>
+
+          <text x="84" y="84" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">CONCRETE LAB GRAPH TRACE · V = 7, E = 10 (A→B, B→C,F, C→A,D, D→E, E→D,F, F↔G)</text>
+          <text x="84" y="142" fill="#f6f1e7" font-family="Georgia,serif" font-size="44" font-weight="700">Tracing BFS Queue Layers (L0..L4) &amp; DFS [pre, post] Timestamps (1..14)</text>
+          <line x1="84" y1="170" x2="1516" y2="170" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
+
+          <text x="84" y="218" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">I. FIFO BFS QUEUE TRACE FROM SOURCE A (SHORTEST HOPS)</text>
+
+          <rect x="84" y="240" width="690" height="38" rx="6" fill="rgba(18,24,37,0.92)" stroke="rgba(242,237,228,0.18)"/>
+          <text x="104" y="264" fill="#e4b363" font-family="ui-monospace,monospace" font-size="15" font-weight="700">POP u</text>
+          <text x="200" y="264" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="15" font-weight="700">NEWLY DISCOVERED</text>
+          <text x="456" y="264" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15" font-weight="700">QUEUE AFTER STEP</text>
+
+          <rect x="84" y="286" width="690" height="44" rx="4" fill="rgba(228,179,99,0.12)"/>
+          <text x="104" y="313" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700">A (L0)</text>
+          <text x="200" y="313" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="15.5">B → dist[B] = 1</text>
+          <text x="456" y="313" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15.5">[ B ]</text>
+
+          <rect x="84" y="336" width="690" height="44" rx="4" fill="rgba(18,24,37,0.75)"/>
+          <text x="104" y="363" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">B (L1)</text>
+          <text x="200" y="363" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="15.5">C, F → dist = 2</text>
+          <text x="456" y="363" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15.5">[ C, F ]</text>
+
+          <rect x="84" y="386" width="690" height="44" rx="4" fill="rgba(18,24,37,0.75)"/>
+          <text x="104" y="413" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700">C (L2)</text>
+          <text x="200" y="413" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="15.5">D → dist[D] = 3 (skip A)</text>
+          <text x="456" y="413" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15.5">[ F, D ]</text>
+
+          <rect x="84" y="436" width="690" height="44" rx="4" fill="rgba(18,24,37,0.75)"/>
+          <text x="104" y="463" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700">F (L2)</text>
+          <text x="200" y="463" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="15.5">G → dist[G] = 3</text>
+          <text x="456" y="463" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15.5">[ D, G ]</text>
+
+          <rect x="84" y="486" width="690" height="44" rx="4" fill="rgba(18,24,37,0.75)"/>
+          <text x="104" y="513" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">D (L3)</text>
+          <text x="200" y="513" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="15.5">E → dist[E] = 4</text>
+          <text x="456" y="513" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15.5">[ G, E ]</text>
+
+          <rect x="84" y="536" width="690" height="44" rx="4" fill="rgba(18,24,37,0.75)"/>
+          <text x="104" y="563" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="16" font-weight="700">G, E</text>
+          <text x="200" y="563" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15.5">all nbrs visited → DONE!</text>
+          <text x="456" y="563" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15.5">[ ] (MAX HOP = 4)</text>
+
+          <rect x="84" y="606" width="690" height="156" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(95,211,167,0.4)" stroke-width="1.5"/>
+          <text x="110" y="642" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">HANDSHAKING CHECK ON OUR LAB GRAPH:</text>
+          <text x="110" y="680" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="17">Σ outdeg = 1+2+2+1+2+1+1 = 10 = |E| exact!</text>
+          <text x="110" y="718" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="18.5">Shortcut B→F puts F at L2 (2 hops), BEFORE D (L3) &amp; E (L4)!</text>
+
+          <line x1="808" y1="204" x2="808" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <text x="844" y="218" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">II. DFS PASS 1 [pre, post] CLOCK &amp; EDGE TYPES (1..14)</text>
+
+          <rect x="844" y="242" width="672" height="312" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(110,181,255,0.4)" stroke-width="1.6"/>
+          <text x="870" y="278" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700">A: [ pre=1,  post=14 ]  ← FINISHES LAST (SOURCE SCC!)</text>
+          <text x="894" y="314" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16">B: [ pre=2,  post=13 ]  (B→F is Forward edge)</text>
+          <text x="918" y="350" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16">C: [ pre=3,  post=12 ]  (C→A is BACK EDGE!)</text>
+          <text x="942" y="386" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16">D: [ pre=4,  post=11 ]</text>
+          <text x="966" y="422" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16">E: [ pre=5,  post=10 ]  (E→D is BACK EDGE!)</text>
+          <text x="990" y="458" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16">F: [ pre=6,  post=9  ]</text>
+          <text x="1014" y="494" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16">G: [ pre=7,  post=8  ]  (G→F is BACK EDGE!)</text>
+          <text x="870" y="534" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">All 7 intervals strictly NESTED ⇒ Parenthesis Theorem!</text>
+
+          <rect x="844" y="578" width="672" height="184" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(228,179,99,0.45)" stroke-width="1.6"/>
+          <text x="870" y="614" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17" font-weight="700">PASS 1 FINISH STACK (PUSHED ON DFS EXIT):</text>
+          <text x="870" y="654" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">order = [ G, F, E, D, C, B, A ]</text>
+          <text x="870" y="694" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">Reverse order = [ A, B, C, D, E, F, G ]</text>
+          <text x="870" y="734" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="18">This EXACT reverse order drives Kosaraju Pass 2!</text>
+
+          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: CLRS 4e §20.2–20.3 (BFS &amp; Parenthesis Theorem) · Exact ADJ_LIST trace in algorithm.js</text>
+        </svg>
+
     - id: s2-dfs-toposort-scc
       contentType: html
       name: "DFS Parenthesis Theorem, Topological Sort & SCC Condensation DAG"
@@ -572,6 +663,71 @@ lesson:
 
           <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
           <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: CLRS 4e §20.3–20.5 · DPV §3.3–3.4 (Property 3.4) · Tarjan (1972) SIAM J. Comput.</text>
+        </svg>
+
+    - id: s2b-kosaraju-and-2sat-trace
+      contentType: html
+      name: "Concrete Kosaraju Pass 2 on Gᵀ & Linear-Time 2-SAT Implication Graph"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg20f" cx="76%" cy="14%" r="86%">
+              <stop offset="0%" stop-color="#192136"/>
+              <stop offset="62%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid20f" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg20f)"/>
+          <rect width="1600" height="900" fill="url(#grid20f)"/>
+
+          <text x="84" y="84" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">CONCRETE PASS 2 TRACE ON TRANSPOSE Gᵀ &amp; 2-SAT APPLICATION</text>
+          <text x="84" y="142" fill="#f6f1e7" font-family="Georgia,serif" font-size="44" font-weight="700">Why Pass 2 on Gᵀ Traps Each SCC Cleanly — Plus Solving 2-SAT!</text>
+          <line x1="84" y1="170" x2="1516" y2="170" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
+
+          <text x="84" y="218" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">I. PASS 2 ON Gᵀ IN REVERSE POST-ORDER [A, B, C, D, E, F, G]</text>
+
+          <rect x="84" y="242" width="710" height="148" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(110,181,255,0.45)" stroke-width="1.6"/>
+          <text x="110" y="276" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16.5" font-weight="700">TRANSPOSE ADJACENCY LISTS Gᵀ (EVERY ARROW FLIPPED):</text>
+          <text x="110" y="314" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">A→[C] · B→[A] · C→[B]        (ZERO outgoing bridges!)</text>
+          <text x="110" y="346" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">D→[C,E] · E→[D] · F→[B,E,G] · G→[F]</text>
+          <text x="110" y="376" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15">Bridges flipped: {F,G} → {D,E} → {A,B,C} ({A,B,C} is now a SINK!)</text>
+
+          <rect x="84" y="410" width="710" height="106" rx="8" fill="rgba(110,181,255,0.14)" stroke="#6eb5ff" stroke-width="1.8"/>
+          <text x="110" y="446" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="17" font-weight="700">1. Pop A → dfs2(A) on Gᵀ: A → C → B (TRAPPED!)</text>
+          <text x="110" y="482" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16.5">Cannot leak to D or F ⇒ SCC 1 = {A, C, B}! Skip B, C.</text>
+
+          <rect x="84" y="530" width="710" height="106" rx="8" fill="rgba(228,179,99,0.14)" stroke="#e4b363" stroke-width="1.8"/>
+          <text x="110" y="566" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17" font-weight="700">2. Pop D → dfs2(D) on Gᵀ: D → C (visited!) → E</text>
+          <text x="110" y="602" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16.5">Bridge to C already closed ⇒ SCC 2 = {D, E}! Skip E.</text>
+
+          <rect x="84" y="650" width="710" height="106" rx="8" fill="rgba(95,211,167,0.16)" stroke="#5fd3a7" stroke-width="2"/>
+          <text x="110" y="686" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">3. Pop F → dfs2(F) on Gᵀ: B, E visited → F → G</text>
+          <text x="110" y="722" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16.5">Clean capture ⇒ SCC 3 = {F, G}! Total = 3 SCCs in O(V+E)!</text>
+
+          <line x1="828" y1="204" x2="828" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <text x="864" y="218" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">II. HOW SCC SOLVES 2-SAT IN O(V + E) (DPV §3.4)</text>
+
+          <rect x="864" y="244" width="652" height="248" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(95,211,167,0.45)" stroke-width="1.6"/>
+          <text x="890" y="280" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">EXAMPLE 1 (SATISFIABLE): (x₁ ∨ x₂) ∧ (¬x₁ ∨ x₂)</text>
+          <text x="890" y="320" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">• (x₁ ∨ x₂)  ⇒ edges  ¬x₁ → x₂  and  ¬x₂ → x₁</text>
+          <text x="890" y="354" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">• (¬x₁ ∨ x₂) ⇒ edges   x₁ → x₂  and  ¬x₂ → ¬x₁</text>
+          <text x="890" y="396" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16">No literal shares an SCC with its own negation ⇒ SAT</text>
+          <text x="890" y="438" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="18.5">Rule: set x = TRUE if SCC(x) comes AFTER SCC(¬x)!</text>
+          <text x="890" y="470" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16.5" font-weight="700">¬x₂ reaches x₂ ⇒ x₂ = TRUE satisfies both clauses!</text>
+
+          <rect x="864" y="516" width="652" height="240" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(232,122,106,0.48)" stroke-width="1.6"/>
+          <text x="890" y="552" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="17" font-weight="700">EXAMPLE 2 (UNSAT): add clause (¬x₂ ∨ ¬x₂)</text>
+          <text x="890" y="592" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">(¬x₂ ∨ ¬x₂) adds the edge  x₂ → ¬x₂ !</text>
+          <text x="890" y="630" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="16.5" font-weight="700">Cycle forms:  ¬x₂ → x₁ → x₂ → ¬x₂ !</text>
+          <text x="890" y="672" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="18.5">x₂ and ¬x₂ sit in the SAME SCC ⇒ Contradiction (UNSAT)!</text>
+          <text x="890" y="716" fill="#b89cf7" font-family="system-ui,sans-serif" font-size="18.5">2-SAT is O(V+E), while 3-SAT is NP-Complete (Lesson 27!).</text>
+
+          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: CLRS 4e §20.5 (Kosaraju SCC) · DPV §3.4 (SCC &amp; 2-SAT Implication Graph)</text>
         </svg>
 
     - id: s3-graph-engineering
@@ -880,6 +1036,37 @@ scenes:
       - { id: pt-s1-h, type: slide.point, at: { mark: s1-hand }, target: { x: 0.25, y: 0.56 } }
       - { id: pt-s1-b, type: slide.point, at: { mark: s1-bfs }, target: { x: 0.74, y: 0.50 } }
 
+  - id: bfs-queue-and-dfs-clock-trace
+    chapter: "လက်တွေ့ ဂဏန်းတွက်ချက်မှု — BFS Queue (L0..L4) နဲ့ DFS [pre, post] Clock (1..14)"
+    narration: >-
+      [[mark:s1b-open]] DFS နဲ့ Kosaraju သီအိုရီထဲ မဝင်ခင် ကျွန်တော်တို့ Live Lab ထဲက Node ၇ ခု
+      A ကနေ G၊ Edge ၁၀ ကြောင်းပါတဲ့ Directed Graph ပေါ်မှာ BFS Queue နဲ့ DFS Clock ကို
+      တစ်ဆင့်ချင်း လက်တွေ့ တွက်ကြည့်ကြမယ်။
+      [[mark:s1b-bfs]] ဘယ်ဘက်က BFS FIFO Queue ကို ကြည့်ပါ။ A ကို Layer 0 ကနေ စထုတ်တော့ B ကို
+      L1 မှာ တွေ့ပါတယ်။ B ကို ထုတ်တော့ C နဲ့ shortcut F နှစ်ခုလုံးကို L2 — ၂ ခုန်တည်းနဲ့ တွေ့ပါတယ်။
+      [[mark:s1b-end]] ဆက်ထုတ်သွားရင် C ကနေ D ကို L3၊ F ကနေ G ကို L3၊ နောက်ဆုံး D ကနေ E ကို
+      L4 မှာ တွေ့ပြီး Queue ကုန်သွားပါတယ်။ Out-degree အားလုံးပေါင်း ၁၀ ကြောင်းတိတိ စစ်သွားလို့
+      Handshaking Lemma O of V plus E ကို မျက်မြင် စစ်ဆေးနိုင်ပါပြီ။
+      [[mark:s1b-dfs]] ညာဘက်မှာတော့ A ကနေ စပြေးတဲ့ DFS Pass 1 ရဲ့ pre နဲ့ post အချိန် ၁ ကနေ ၁၄ ကို
+      ကြည့်ပါ။ A က ၁ မှာဝင်၊ B ၂၊ C ၃ မှာဝင်ပြီး C to A Back Edge ကို တွေ့ပါတယ်။
+      [[mark:s1b-back]] ဆက်ဆင်းသွားရင် D ၄၊ E ၅ မှာ E to D Back Edge၊ F ၆၊ G ၇ မှာ G to F
+      Back Edge သုံးခုလုံးကို ဖမ်းမိပြီး ပြန်ထွက်လာတဲ့အခါ G ၈၊ F ၉၊ E ၁၀၊ D ၁၁၊ C ၁၂၊ B ၁၃၊
+      A ၁၄ ဆိုပြီး A ဟာ နောက်ဆုံးမှ ထွက်ပါတယ်။
+      [[mark:s1b-ord]] ဒီ Pass 1 finish stack G, F, E, D, C, B, A ကို ပြောင်းပြန်လှန်လိုက်တဲ့
+      A, B, C, D, E, F, G အစဉ်ဟာ Kosaraju Pass 2 ကို မောင်းနှင်မယ့် သော့ချက်ပဲ ဖြစ်ပါတယ်။
+    sources:
+      - {
+          title: "CLRS 4th ed. — §20.2–20.3 (BFS Queue & DFS Discovery/Finish Timestamps)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: close-s1, type: slide.close, at: { mark: s1b-open } }
+      - { id: show-s1b, type: slide.show, at: { mark: s1b-open }, slideId: s1b-bfs-dfs-clock-trace }
+      - { id: pt-s1b-b, type: slide.point, at: { mark: s1b-bfs }, target: { x: 0.28, y: 0.44 } }
+      - { id: pt-s1b-d, type: slide.point, at: { mark: s1b-dfs }, target: { x: 0.74, y: 0.36 } }
+      - { id: pt-s1b-bk, type: slide.point, at: { mark: s1b-back }, target: { x: 0.74, y: 0.52 } }
+      - { id: pt-s1b-or, type: slide.point, at: { mark: s1b-ord }, target: { x: 0.74, y: 0.76 } }
+
   - id: dfs-toposort-and-kosaraju
     chapter: "DFS Parenthesis Theorem၊ Topological Sort နဲ့ Kosaraju SCC Proof"
     narration: >-
@@ -902,9 +1089,6 @@ scenes:
       [[mark:wb-bot]] Pass 2 — G^T ပေါ်မှာ post အကြီးဆုံးကနေ ပြောင်းပြန်အစဉ်အတိုင်း DFS ပြေးလိုက်တာနဲ့
       Sink SCC တစ်ခုချင်းစီဟာ တခြားအုပ်စုထဲ မယိုဖိတ်ဘဲ သန့်သန့်လေး ထွက်လာကာ စုစုပေါင်း
       O of V plus E တိတိနဲ့ ပြီးဆုံးသွားပါတယ်။
-      [[mark:open-lab]] ကဲ၊ ညာဘက် Live Interactive Lab ကို ဖွင့်ပြီး 7-node Directed Graph မှာ
-      BFS Wavefront နဲ့ SCC ၃ ခု ချုံ့ပြတာကို နှိပ်ကြည့်ကာ algorithm.js ထဲမှာ Kosaraju 2-Pass DFS ကို
-      တိုက်ရိုက် ရေးထည့် စမ်းသပ်ကြည့်ကြရအောင်ပါ။
     sources:
       - {
           title: "CLRS 4th ed. — §20.3–20.5 (DFS, Topological Sort & Strongly Connected Components)",
@@ -915,6 +1099,7 @@ scenes:
           url: "https://people.eecs.berkeley.edu/~vazirani/algorithms.html",
         }
     actions:
+      - { id: close-s1b, type: slide.close, at: { mark: s2-open } }
       - { id: show-s2, type: slide.show, at: { mark: s2-open }, slideId: s2-dfs-toposort-scc }
       - { id: pt-s2-d, type: slide.point, at: { mark: s2-dfs }, target: { x: 0.25, y: 0.48 } }
       - { id: pt-s2-s, type: slide.point, at: { mark: s2-scc }, target: { x: 0.74, y: 0.42 } }
@@ -948,7 +1133,44 @@ scenes:
           upsertIds: [sc-bot, sc-bot1, sc-bot2, sc-chk],
           drawMs: 1300,
         }
-      - { id: wb-close, type: whiteboard.apply, at: { mark: open-lab }, open: false }
+
+  - id: kosaraju-2pass-and-2sat-trace
+    chapter: "Kosaraju Pass 2 ဂဏန်းတွက်ချက်မှုနဲ့ Linear-Time 2-SAT"
+    narration: >-
+      [[mark:s2b-open]] အခု ကျွန်တော်တို့ 7-node Graph ရဲ့ Transpose G^T ပေါ်မှာ Kosaraju Pass 2 က
+      SCC ၃ ခုကို ဘယ်လို မယိုဖိတ်ဘဲ ဖမ်းယူသလဲ တစ်ဆင့်ချင်း ကြည့်ပြီး 2-SAT ကိုပါ စစ်ဆေးကြမယ်။
+      [[mark:s2b-tr]] ဘယ်အပေါ်မှာ မြှားအားလုံး ပြောင်းပြန်လှန်ထားတဲ့ G^T ကို ကြည့်ပါ။
+      မူလက A-B-C ကနေ D နဲ့ F ဆီ ထွက်သွားတဲ့ တံတားနှစ်ခုလုံး ပြောင်းပြန် ဝင်လာတဲ့မြှားတွေ
+      ဖြစ်သွားလို့ A-B-C ဟာ G^T မှာ ဘယ်မှ ထွက်လမ်းမရှိတဲ့ Sink ဖြစ်သွားပါပြီ။
+      [[mark:s2b-p2]] ဒါကြောင့် Reverse order ထိပ်ဆုံး A ကနေ dfs2 စပြေးတော့ A-C-B သုံးခုတည်း
+      ပိတ်မိပြီး SCC 1 ထွက်လာပါတယ်။ နောက် D ကနေ ပြေးတော့ C ဟာ visited ဖြစ်ပြီးသားမို့ D-E တည်း
+      SCC 2 ထွက်လာပြီး၊ F ကနေ ပြေးတော့ F-G — SCC 3 ထွက်လာပါတယ်။
+      [[mark:s2b-2sat]] ညာဘက်မှာတော့ DPV Section 3.4 က 2-SAT ဥပမာနှစ်ခုကို ကြည့်ပါ။ Clause a or b ကို
+      not a implies b နဲ့ not b implies a မြှားနှစ်ကြောင်း ပြောင်းလိုက်တဲ့အခါ x2 နဲ့ not x2 တို့
+      SCC တစ်ခုတည်း မကျရင် Topological order နောက်ကျတဲ့ literal ကို TRUE ပေးရုံနဲ့ အဖြေရပါတယ်။
+      [[mark:s2b-unsat]] ဒါပေမဲ့ not x2 or not x2 ထပ်ထည့်လိုက်ရင် x2 နဲ့ not x2 ဟာ Cycle တစ်ခုတည်း
+      SCC တူသွားလို့ Contradiction — UNSAT ဖြစ်ကြောင်း O of V plus E တည်းနဲ့ ဖမ်းမိပါတယ်။
+      [[mark:open-lab]] ကဲ၊ အခု ညာဘက် Live Interactive Lab ကို ဖွင့်ပြီး ပထမအပိုင်းမှာ 7-node
+      Directed Graph ပေါ် BFS Wavefront Layer 0 မှ 4 နဲ့ SCC ၃ ခု ချုံ့ပြတာကို တိုက်ရိုက် နှိပ်စမ်း
+      ကြည့်ကြရအောင်ပါ။
+    sources:
+      - {
+          title: "CLRS 4th ed. — §20.5 (Kosaraju SCC) · DPV §3.4 (2-SAT via SCC)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: wb-close, type: whiteboard.apply, at: { mark: s2b-open }, open: false }
+      - {
+          id: show-s2b,
+          type: slide.show,
+          at: { mark: s2b-open },
+          slideId: s2b-kosaraju-and-2sat-trace,
+        }
+      - { id: pt-s2b-tr, type: slide.point, at: { mark: s2b-tr }, target: { x: 0.28, y: 0.36 } }
+      - { id: pt-s2b-p2, type: slide.point, at: { mark: s2b-p2 }, target: { x: 0.28, y: 0.64 } }
+      - { id: pt-s2b-2s, type: slide.point, at: { mark: s2b-2sat }, target: { x: 0.74, y: 0.42 } }
+      - { id: pt-s2b-un, type: slide.point, at: { mark: s2b-unsat }, target: { x: 0.74, y: 0.72 } }
+      - { id: close-s2b, type: slide.close, at: { mark: open-lab } }
       - id: wait-ready
         type: runtime.waitForReady
         at: { mark: open-lab }
@@ -971,8 +1193,8 @@ scenes:
         type: runtime.collapseDock
         at: { afterAction: expect-lab-title }
 
-  - id: live-bfs-scc-and-kosaraju-code
-    chapter: "လက်တွေ့ Lab — BFS Wavefront၊ SCC Condensation နဲ့ Kosaraju ကုဒ်"
+  - id: live-bfs-and-scc-exploration
+    chapter: "လက်တွေ့ Lab (၁) — BFS Wavefront Layers နဲ့ SCC Condensation"
     narration: >-
       [[mark:l1-open]] ညာဘက် Live Lab အပေါ်ပိုင်း Directed Graph မှာ Node A ကနေ G အထိ
       ၇ ခုကို ကြည့်ပါ။
@@ -981,13 +1203,7 @@ scenes:
       [[mark:l1-scc]] Show 3 SCCs ခလုတ်ကို နှိပ်လိုက်မယ် — A-B-C၊ D-E နဲ့ F-G စက်ဝိုင်းသုံးခုကို
       SCC အုပ်စု ၃ ခုအဖြစ် ချုံ့ပြီး ရွှေရောင်မြှားတွေနဲ့ DAG ဖြစ်သွားပုံကို တိုက်ရိုက် တွေ့ရပါပြီ။
       [[mark:l1-k1]] အောက်ဘက်က Kosaraju Solver မှာ Find SCCs နှိပ်ကြည့်မယ်။ လက်ရှိ stubbed ဖြစ်နေလို့
-      7 SCCs ပဲ ပြနေသေးပါတယ်။
-      [[mark:l1-sel]] အခု ဘယ်ဘက် algorithm.js ထဲက findKosarajuSCCs ဖန်ရှင်ကို ကြည့်ပါ။
-      [[mark:l1-type]] Pass 1 DFS finish order စုပြီး Transpose graph G^T ပေါ် ပြောင်းပြန်အစဉ်နဲ့
-      Pass 2 DFS ပြေးတဲ့ Kosaraju O of V plus E ကို အခုပဲ တိုက်ရိုက် ထည့်ရေးလိုက်မယ်။
-      [[mark:l1-k2]] ကဲ၊ Find SCCs ပြန်နှိပ်ကြည့်မယ်။ [[mark:l1-res]] ကြည့်လိုက်ပါ။
-      Kosaraju 2-Pass DFS ဟာ Node ၇ ခုကို SCC ၃ ခု — A-B-C၊ D-E၊ F-G Metagraph DAG အဖြစ်
-      O of V plus E အတိအကျ ချုံ့ပေးသွားကြောင်း မျက်မြင် အတည်ပြုလိုက်ပါပြီ။
+      singleton 7 SCCs ပဲ ပြနေသေးတာ တွေ့ရပါမယ်။
     sources:
       - {
           title: "CLRS 4th ed. — §20.5 (STRONGLY-CONNECTED-COMPONENTS)",
@@ -1040,6 +1256,24 @@ scenes:
         target: { by: testId, value: scc-count }
         textContains: "7 SCCs"
         retry: { maxAttempts: 3, delayMs: 250 }
+
+  - id: live-kosaraju-code
+    chapter: "လက်တွေ့ Lab (၂) — Kosaraju 2-Pass DFS O(V + E) ကုဒ်"
+    narration: >-
+      [[mark:l1-sel]] အခု ဒုတိယအပိုင်းမှာ ဘယ်ဘက် algorithm.js ထဲက findKosarajuSCCs ဖန်ရှင်ကို
+      တိုက်ရိုက် ရေးသား အဆင့်မြှင့်ကြမယ်။
+      [[mark:l1-type]] Pass 1 DFS finish order စု၊ Transpose graph G^T တည်ဆောက်ပြီး ပြောင်းပြန်အစဉ်နဲ့
+      Pass 2 DFS ပြေးတဲ့ Kosaraju O of V plus E ကို အခုပဲ တိုက်ရိုက် ထည့်ရေးလိုက်မယ်။
+      [[mark:l1-k2]] ကဲ၊ Find SCCs ပြန်နှိပ်ကြည့်မယ်။
+      [[mark:l1-res]] ကြည့်လိုက်ပါ။ Kosaraju 2-Pass DFS ဟာ Node ၇ ခုကို SCC ၃ ခု — A-B-C၊
+      D-E၊ F-G Metagraph DAG အဖြစ် O of V plus E အတိအကျ ချုံ့ပေးသွားကြောင်း မျက်မြင်
+      အတည်ပြုလိုက်ပါပြီ။
+    sources:
+      - {
+          title: "CLRS 4th ed. — §20.5 (Kosaraju 2-Pass Implementation)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
       - id: sel-kos
         type: editor.select
         at: { mark: l1-sel }

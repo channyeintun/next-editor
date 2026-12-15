@@ -404,7 +404,19 @@ lesson:
         3. **Metric TSP 2-Approx & 1.5-Approx:** MST DFS shortcutting $\le 2 \cdot \text{OPT}$; Christofides (MST + min-weight odd matching) $\le 1.5 \cdot \text{OPT}$.
         4. **Knapsack FPTAS:** Value rounding + value-indexed DP gives $(1-\varepsilon)\text{OPT}$ in $O(n^3 / \varepsilon)$.
 
-        ## 3. Complete 28-Lesson Senior Engineer Decision Matrix
+        ## 3. Concrete Numerical Hand-Traces (LP Dual & Lab Matching)
+        - **Primal Vertices & Complementary Slackness (`DPV §7.4`):**
+          - All 5 polytope corners: `(0,0)→0`, `(4,0)→12`, `(4,3)→27`, **`(2,6)→36`**, `(0,6)→30`.
+          - Dual LP: $\min w = 4y_1 + 12y_2 + 18y_3$ s.t. $y_1 + 3y_3 \ge 3$, $2y_2 + 2y_3 \ge 5$, $y \ge 0$.
+          - At $x^* = (2, 6)$, constraint $x_1 \le 4$ has slack $2 > 0 \implies$ shadow price $y_1^* = 0$! Tight constraints $2x_2 = 12$ and $3x_1+2x_2=18$ yield $y_2^* = 1.5, y_3^* = 1 \implies w^* = 12(1.5)+18(1) = \mathbf{36} = z^*$.
+        - **Edge-by-Edge Trace of `approxVertexCover(VC_EDGES)` (`OPT = {1,2,5}` = 3):**
+          - Picks `[1,2]` $\to C=\{1,2\}$; skips `[1,0], [1,3], [2,4]`; picks `[5,6]` $\to C=\{1,2,5,6\}$; skips `[5,4], [5,7], [2,5]`.
+          - Result: $|M| = 2 \le \text{OPT} = 3 \implies |C| = 4 \le 2 \cdot 3$ (**$1.33\times \le 2\times$**).
+        - **LP Rounding & Randomized Algorithms (`KT Ch. 11 & 13`):**
+          - **Weighted Vertex Cover 2-Approx:** Solve LP relaxation $x_u + x_v \ge 1, x_v \in [0,1]$, round $S = \{v : x_v \ge 1/2\}$.
+          - **Randomized MAX-3-SAT $7/8$-Approx:** Independent fair coins satisfy each 3-clause with probability $1 - (1/2)^3 = 7/8 \implies \mathbb{E}[\text{sat}] = \frac{7}{8}m \ge \frac{7}{8}\text{OPT}$.
+
+        ## 4. Complete 28-Lesson Senior Engineer Decision Matrix
         - **Structure first:** Invariants & Recurrences (M1) → Randomized Quickselect/Hashing (M2) → Amortized/B-Trees/Union-Find (M3).
         - **Optimization:** Greedy Exchange/Matroids (M4) → DAG/Sequence/Interval/Tree/Bitmask DP (M5).
         - **Networks & Algebra:** BFS/DFS/SCC/MST/Dijkstra/Bellman-Ford/A* (M6) → Max-Flow/KMP/Tries/RSA/FFT (M7).
@@ -480,6 +492,169 @@ lesson:
 
           <line x1="80" y1="826" x2="1520" y2="826" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
           <text x="80" y="860" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">SOURCES: DPV Ch. 7 &amp; 9 · Kleinberg &amp; Tardos Ch. 11 · Vazirani Ch. 1–3 · Williamson &amp; Shmoys Ch. 1–3</text>
+        </svg>
+
+    - id: s1b-lp-primal-dual-hand-trace
+      contentType: html
+      name: "Concrete Hand-Trace — Primal Simplex Vertices, Dual LP & Shadow Prices"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg28d" cx="20%" cy="10%" r="92%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="56%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid28d" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg28d)"/>
+          <rect width="1600" height="900" fill="url(#grid28d)"/>
+
+          <text x="80" y="74" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="3">CONCRETE LP DUALITY TRACE · DPV §7.1 &amp; §7.4 (EXACT LAB POLYTOPE)</text>
+          <text x="80" y="132" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="38" font-weight="700">Primal ထောင့်စွန်း ၅ ခု၊ Dual LP ဖွဲ့စည်းပုံ နဲ့ Shadow Price ဂဏန်းချတွက်ခြင်း</text>
+          <line x1="80" y1="158" x2="1520" y2="158" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Left column: All 5 Primal Corners & Slack -->
+          <text x="80" y="206" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">01 · PRIMAL LP &amp; ALL 5 POLYTOPE CORNERS</text>
+          <rect x="80" y="226" width="690" height="562" rx="12" fill="rgba(18,24,37,0.88)" stroke="rgba(242,237,228,0.14)" stroke-width="1.2"/>
+          <g font-family="ui-monospace,monospace" font-size="15.5">
+            <text x="106" y="264" fill="#f6f1e7" font-weight="700">Max z = 3x₁ + 5x₂   s.t.  x₁≤4,  2x₂≤12,  3x₁+2x₂≤18</text>
+            <line x1="100" y1="284" x2="748" y2="284" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+            <text x="106" y="320" fill="#e4b363" font-weight="700">CORNER</text>
+            <text x="234" y="320" fill="#e4b363" font-weight="700">z = 3x₁+5x₂</text>
+            <text x="410" y="320" fill="#e4b363" font-weight="700">TIGHT CONSTRAINTS &amp; SLACK</text>
+            <line x1="100" y1="336" x2="748" y2="336" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+
+            <text x="106" y="378" fill="#94a3b8">(0, 0)</text><text x="254" y="378" fill="#cbd5e1">z =  0</text><text x="410" y="378" fill="#94a3b8">Simplex start (x₁=0, x₂=0)</text>
+            <text x="106" y="424" fill="#6eb5ff">(4, 0)</text><text x="254" y="424" fill="#f6f1e7">z = 12</text><text x="410" y="424" fill="#cbd5e1">Pivot #1: x₁=4 tight (slack 0)</text>
+            <text x="106" y="470" fill="#6eb5ff">(4, 3)</text><text x="254" y="470" fill="#f6f1e7">z = 27</text><text x="410" y="470" fill="#cbd5e1">Pivot #2: x₁=4 &amp; 3x₁+2x₂=18</text>
+
+            <rect x="100" y="492" width="648" height="62" rx="8" fill="rgba(95,211,167,0.14)" stroke="#5fd3a7" stroke-width="1.6"/>
+            <text x="106" y="522" fill="#5fd3a7" font-weight="700">(2, 6)</text>
+            <text x="242" y="522" fill="#5fd3a7" font-weight="700">z* = 36 OPT!</text>
+            <text x="410" y="522" fill="#5fd3a7" font-weight="700">2x₂=12 &amp; 3x₁+2x₂=18 tight!</text>
+            <text x="410" y="544" fill="#e4b363" font-size="14">Constraint 1 has SLACK: 4 − 2 = 2 &gt; 0</text>
+
+            <text x="106" y="592" fill="#94a3b8">(0, 6)</text><text x="254" y="592" fill="#cbd5e1">z = 30</text><text x="410" y="592" fill="#94a3b8">Not visited (30 &lt; 36)</text>
+
+            <line x1="100" y1="622" x2="748" y2="622" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
+            <text x="106" y="662" fill="#e4b363" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19" font-weight="700">ဘာကြောင့် ထောင့်စွန်းတွေမှာပဲ အမြင့်ဆုံး ရှိသလဲ?</text>
+            <text x="106" y="700" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18.5">• Linear Function z = 3x₁+5x₂ ဟာ မျက်နှာပြင်အပြားဖြစ်လို့ အတွင်းမှတ်တိုင်းက</text>
+            <text x="106" y="734" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18.5">  Gradient (3, 5) ဘက် တိုးသွားရင် နံရံထောင့်စွန်းမှာပဲ အမြဲ ရပ်သွားပါတယ်!</text>
+          </g>
+
+          <!-- Right column: Exact Dual LP & Complementary Slackness -->
+          <text x="820" y="206" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">02 · DUAL LP &amp; COMPLEMENTARY SLACKNESS (SHADOW PRICES)</text>
+          <rect x="820" y="226" width="700" height="562" rx="12" fill="rgba(18,24,37,0.88)" stroke="rgba(242,237,228,0.14)" stroke-width="1.2"/>
+          <g font-family="ui-monospace,monospace" font-size="15.5">
+            <text x="848" y="266" fill="#b89cf7" font-weight="700">DUAL LP (TRANSPOSE Aᵀ, SWAP b AND c):</text>
+            <text x="848" y="304" fill="#f6f1e7" font-size="17" font-weight="700">Min  w = 4y₁ + 12y₂ + 18y₃</text>
+            <text x="848" y="340" fill="#cbd5e1">s.t.   1·y₁ + 0·y₂ + 3·y₃ ≥ 3   (matches coeff of x₁)</text>
+            <text x="848" y="372" fill="#cbd5e1">       0·y₁ + 2·y₂ + 2·y₃ ≥ 5   (matches coeff of x₂)</text>
+            <text x="848" y="404" fill="#94a3b8">       y₁, y₂, y₃ ≥ 0</text>
+
+            <line x1="844" y1="430" x2="1494" y2="430" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+            <rect x="844" y="450" width="650" height="126" rx="10" fill="rgba(228,179,99,0.12)" stroke="#e4b363" stroke-width="1.4"/>
+            <text x="868" y="484" fill="#e4b363" font-size="17" font-weight="700">VERIFY DUAL CERTIFICATE  y* = (0, 1.5, 1):</text>
+            <text x="868" y="518" fill="#f6f1e7">x₁ check: 0 + 3(1) = 3 ≥ 3 ✓  ·  x₂ check: 2(1.5)+2(1) = 5 ≥ 5 ✓</text>
+            <text x="868" y="552" fill="#5fd3a7" font-size="17.5" font-weight="700">w* = 4(0) + 12(1.5) + 18(1) = 0 + 18 + 18 = 36 == z* ✓</text>
+
+            <text x="848" y="618" fill="#6eb5ff" font-size="16" font-weight="700">COMPLEMENTARY SLACKNESS (ECONOMIC SHADOW PRICES):</text>
+            <text x="848" y="656" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18.5">• Constraint 1 (x₁=2 &lt; 4) မှာ ပိုလျှံ Slack 2 ရှိနေလို့ Shadow Price y₁ = 0!</text>
+            <text x="848" y="690" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18.5">  အရင်းအမြစ် ၁ ကို ထပ်ဝယ်လည်း အမြတ် ၀ ပဲ တိုးမယ်</text>
+            <text x="848" y="728" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18.5">• Tight ဖြစ်နေတဲ့ Constraint 2, 3 ကို +1 တိုးရင် အမြတ် +1.5 နဲ့ +1 တက်မယ်!</text>
+          </g>
+
+          <line x1="80" y1="826" x2="1520" y2="826" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="80" y="860" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">SOURCES: DPV §7.1 &amp; §7.4 (LP Duality &amp; Complementary Slackness) · CLRS 4e Ch. 29</text>
+        </svg>
+
+    - id: s2b-vc-matching-and-randomized-rounding
+      contentType: html
+      name: "Concrete Trace — 2-Approx Vertex Cover (|M|=2 → 1.33×), LP Rounding & MAX-3-SAT"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg28e" cx="20%" cy="10%" r="92%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="56%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid28e" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg28e)"/>
+          <rect width="1600" height="900" fill="url(#grid28e)"/>
+
+          <text x="80" y="74" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="3">APPROXIMATION &amp; RANDOMIZED TRACE · CLRS §35.1 · KT CH. 11 &amp; 13</text>
+          <text x="80" y="132" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="38" font-weight="700">8-Node Lab Matching ခြေလှမ်းချတွက်ခြင်း၊ LP Rounding နဲ့ Randomized 7/8 MAX-3-SAT</text>
+          <line x1="80" y1="158" x2="1520" y2="158" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Left column: Exact edge-by-edge trace on VC_EDGES -->
+          <text x="80" y="206" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">01 · EDGE-BY-EDGE TRACE ON LAB VC_EDGES (OPT = {1,2,5})</text>
+          <rect x="80" y="226" width="690" height="562" rx="12" fill="rgba(18,24,37,0.88)" stroke="rgba(242,237,228,0.14)" stroke-width="1.2"/>
+          <g font-family="ui-monospace,monospace" font-size="15.5">
+            <text x="106" y="264" fill="#e4b363" font-weight="700">EDGE</text>
+            <text x="206" y="264" fill="#e4b363" font-weight="700">ACTION</text>
+            <text x="484" y="264" fill="#e4b363" font-weight="700">COVER SET C</text>
+            <line x1="100" y1="280" x2="748" y2="280" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+            <rect x="100" y="292" width="648" height="40" rx="6" fill="rgba(95,211,167,0.13)" stroke="#5fd3a7" stroke-width="1.2"/>
+            <text x="108" y="318" fill="#5fd3a7" font-weight="700">[1, 2]</text>
+            <text x="206" y="318" fill="#5fd3a7" font-weight="700">UNCOVERED → MATCH #1!</text>
+            <text x="484" y="318" fill="#f6f1e7" font-weight="700">{ 1, 2 }</text>
+
+            <text x="108" y="362" fill="#94a3b8">[1, 0]</text><text x="206" y="362" fill="#94a3b8">1 ∈ C → already covered</text><text x="484" y="362" fill="#94a3b8">{ 1, 2 }</text>
+            <text x="108" y="398" fill="#94a3b8">[1, 3]</text><text x="206" y="398" fill="#94a3b8">1 ∈ C → already covered</text><text x="484" y="398" fill="#94a3b8">{ 1, 2 }</text>
+            <text x="108" y="434" fill="#94a3b8">[2, 4]</text><text x="206" y="434" fill="#94a3b8">2 ∈ C → already covered</text><text x="484" y="434" fill="#94a3b8">{ 1, 2 }</text>
+
+            <rect x="100" y="450" width="648" height="40" rx="6" fill="rgba(95,211,167,0.13)" stroke="#5fd3a7" stroke-width="1.2"/>
+            <text x="108" y="476" fill="#5fd3a7" font-weight="700">[5, 6]</text>
+            <text x="206" y="476" fill="#5fd3a7" font-weight="700">UNCOVERED → MATCH #2!</text>
+            <text x="484" y="476" fill="#f6f1e7" font-weight="700">{ 1, 2, 5, 6 }</text>
+
+            <text x="108" y="520" fill="#94a3b8">[5, 4]</text><text x="206" y="520" fill="#94a3b8">5 ∈ C → already covered</text><text x="484" y="520" fill="#94a3b8">{ 1, 2, 5, 6 }</text>
+            <text x="108" y="556" fill="#94a3b8">[5, 7]</text><text x="206" y="556" fill="#94a3b8">5 ∈ C → already covered</text><text x="484" y="556" fill="#94a3b8">{ 1, 2, 5, 6 }</text>
+            <text x="108" y="592" fill="#94a3b8">[2, 5]</text><text x="206" y="592" fill="#94a3b8">2,5 ∈ C → already covered</text><text x="484" y="592" fill="#94a3b8">{ 1, 2, 5, 6 }</text>
+
+            <rect x="100" y="616" width="648" height="72" rx="8" fill="rgba(95,211,167,0.10)" stroke="#5fd3a7" stroke-width="1.4"/>
+            <text x="122" y="646" fill="#5fd3a7" font-size="16.5" font-weight="700">Result: |M| = 2 ≤ OPT = 3  ⇒  |C| = 4 = 1.33× OPT ≤ 2×!</text>
+            <text x="122" y="674" fill="#cbd5e1" font-size="14.5">Exact OPT is {1, 2, 5} (size 3) · Our O(V+E) scan found {1, 2, 5, 6}</text>
+
+            <text x="106" y="728" fill="#e87a6a" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18.5">• သတိ: Degree အကြီးဆုံး Node ကို Greedy ရွေးရင် Ω(log n) ဆအထိ မှားနိုင်!</text>
+            <text x="106" y="760" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18.5">  Maximal Matching က Endpoint ၂ ဖက်လုံး ယူမှ 2× အာမခံ ရတာပါ!</text>
+          </g>
+
+          <!-- Right column: LP Rounding & Randomized 7/8 MAX-3-SAT -->
+          <text x="820" y="206" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">02 · LP ROUNDING &amp; RANDOMIZED APPROXIMATION</text>
+          <rect x="820" y="226" width="700" height="562" rx="12" fill="rgba(18,24,37,0.88)" stroke="rgba(242,237,228,0.14)" stroke-width="1.2"/>
+          <g font-family="ui-monospace,monospace">
+            <!-- LP Rounding Weighted VC -->
+            <rect x="846" y="252" width="648" height="236" rx="10" fill="rgba(110,181,255,0.10)" stroke="#6eb5ff" stroke-width="1.4"/>
+            <text x="870" y="286" fill="#6eb5ff" font-size="17" font-weight="700">A) LP RELAXATION + ROUNDING (WEIGHTED VC, KT §11.6)</text>
+            <text x="870" y="324" fill="#f6f1e7" font-size="15.5">1. Relax ILP x_v ∈ {0,1}  →  LP 0 ≤ x_v ≤ 1,  x_u + x_v ≥ 1</text>
+            <text x="870" y="356" fill="#f6f1e7" font-size="15.5">2. Solve LP in poly-time (value z*_LP ≤ OPT_ILP!)</text>
+            <text x="870" y="388" fill="#5fd3a7" font-size="16" font-weight="700">3. Round S = { v : x_v ≥ 1/2 }  ⇒  Cost(S) ≤ 2·z*_LP ≤ 2·OPT!</text>
+            <text x="870" y="426" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18.5">• Edge တိုင်း x_u + x_v ≥ 1 မို့ အနည်းဆုံး ၁ ဖက် ≥ 0.5 ဖြစ်ပြီး 100% ဖုံးအုပ်!</text>
+            <text x="870" y="460" fill="#e4b363" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18.5">• Weighted Vertex Cover မှာတောင် 2-Approx ကို LP Rounding နဲ့ ရ!</text>
+
+            <!-- Randomized 7/8 MAX-3-SAT -->
+            <rect x="846" y="512" width="648" height="248" rx="10" fill="rgba(184,156,247,0.10)" stroke="#b89cf7" stroke-width="1.4"/>
+            <text x="870" y="546" fill="#b89cf7" font-size="17" font-weight="700">B) RANDOMIZED 7/8-APPROX FOR MAX-3-SAT (KT §13.4)</text>
+            <text x="870" y="584" fill="#f6f1e7" font-size="15.5">Flip a fair coin for each variable:  Pr[x_i = T] = 1/2</text>
+            <text x="870" y="616" fill="#f6f1e7" font-size="15.5">Pr[3-literal clause fails] = (1/2)³ = 1/8  ⇒  Pr[sat] = 7/8!</text>
+            <text x="870" y="652" fill="#5fd3a7" font-size="17" font-weight="700">Linearity of Expectation:  E[# sat] = (7/8)·m ≥ (7/8)·OPT!</text>
+            <text x="870" y="692" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18.5">• Håstad (1997): P ≠ NP ဖြစ်ရင် 7/8 + ε ထက် ပိုကောင်းတဲ့ Poly-time</text>
+            <text x="870" y="726" fill="#e4b363" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18.5">  Algorithm လုံးဝ မရှိ — အကြွေစေ့ပစ်တာက သီအိုရီအမြင့်ဆုံး အကန့်အသတ်!</text>
+          </g>
+
+          <line x1="80" y1="826" x2="1520" y2="826" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="80" y="860" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">SOURCES: CLRS 4e §35.1 · Kleinberg &amp; Tardos §11.6 &amp; §13.4 · Vazirani Ch. 14 · Håstad (1997)</text>
         </svg>
 
     - id: s2-senior-playbook
@@ -829,7 +1004,37 @@ scenes:
       - { id: pt-dual, type: slide.point, at: { mark: s1-dual }, target: { x: 0.26, y: 0.56 } }
       - { id: pt-apx, type: slide.point, at: { mark: s1-apx }, target: { x: 0.74, y: 0.50 } }
 
-  - id: two-approx-proof-and-lab
+  - id: lp-primal-dual-hand-trace
+    chapter: "လက်တွေ့ ဂဏန်းချတွက်ခြင်း — Primal ထောင့်စွန်း ၅ ခု၊ Dual LP နဲ့ Shadow Prices"
+    narration: >-
+      [[mark:t1-open]] 2-Approximation Whiteboard သက်သေပြချက် မသွားခင် ကျွန်တော်တို့ Live Lab ထဲက LP ပြဿနာကို
+      Primal ထောင့်စွန်း ၅ ခုလုံးနဲ့ Dual LP ဘယ်လို ဖွဲ့စည်းတွက်ချက်သလဲ လက်တွေ့ ချတွက်ကြည့်မယ်။
+      [[mark:t1-prim]] ဘယ်ဘက်မှာ Feasible Polytope ရဲ့ ထောင့်စွန်း ၅ ခုလုံးကို ကြည့်ပါ — 0 comma 0 မှာ ၀၊
+      4 comma 0 မှာ ၁၂၊ 4 comma 3 မှာ ၂၇၊ 0 comma 6 မှာ ၃၀ ရပြီး အမြင့်ဆုံးထောင့် 2 comma 6 မှာ z star equals 36 ဖြစ်ပါတယ်။
+      Linear function ဟာ အပြားဖြစ်လို့ Gradient 3 comma 5 ဘက် တိုးသွားရင် ထောင့်စွန်းမှာပဲ အမြဲ ရပ်သွားတာပါ။
+      [[mark:t1-dual]] ညာဘက်မှာ Dual LP ကို Matrix Transpose လုပ်ပြီး ဖွဲ့ကြည့်ပါ — Min w equals 4 y1 plus 12 y2 plus 18 y3
+      ဖြစ်ပြီး x1 ကော်လံအတွက် y1 plus 3 y3 greater-than-or-equal 3၊ x2 ကော်လံအတွက် 2 y2 plus 2 y3 greater-than-or-equal 5 ဖြစ်ပါတယ်။
+      [[mark:t1-shdw]] y star equals 0, 1.5, 1 ကို အစားသွင်းလိုက်ရင် Constraint နှစ်ခုလုံး ကိုက်ညီပြီး w star equals 36
+      ရပါတယ်။ Complementary Slackness အရ Constraint 1 မှာ Slack ၂ ပိုနေလို့ Shadow price y1 ဟာ ၀ ဖြစ်ပြီး Tight ဖြစ်တဲ့
+      Constraint 2 နဲ့ 3 ကတော့ ၁ ယူနစ်တိုးတိုင်း အမြတ် ၁ ဒသမ ၅ နဲ့ ၁ တက်စေကြောင်း စီးပွားရေးအဓိပ္ပာယ်အထိ မြင်နိုင်ပါတယ်။
+    sources:
+      - {
+          title: "DPV — Algorithms, §7.1 (Simplex) & §7.4 (LP Duality & Shadow Prices)",
+          url: "https://people.eecs.berkeley.edu/~vazirani/algorithms/chap7.pdf",
+        }
+    actions:
+      - { id: close-s1, type: slide.close, at: { mark: t1-open } }
+      - {
+          id: show-s1b,
+          type: slide.show,
+          at: { mark: t1-open },
+          slideId: s1b-lp-primal-dual-hand-trace,
+        }
+      - { id: pt-t1-prim, type: slide.point, at: { mark: t1-prim }, target: { x: 0.27, y: 0.56 } }
+      - { id: pt-t1-dual, type: slide.point, at: { mark: t1-dual }, target: { x: 0.72, y: 0.40 } }
+      - { id: pt-t1-shdw, type: slide.point, at: { mark: t1-shdw }, target: { x: 0.72, y: 0.72 } }
+
+  - id: two-approx-proof-whiteboard
     chapter: "Whiteboard သက်သေပြချက် — OPT မသိဘဲနဲ့ 2·OPT ထက် မကျော်ကြောင်း ဘယ်လို သက်သေပြသလဲ"
     narration: >-
       [[mark:wb-open]] Approximation Algorithm တွေရဲ့ အလှဆုံး မေးခွန်းရှိပါတယ် — Vertex Cover ဟာ NP-Hard ဖြစ်လို့
@@ -843,9 +1048,6 @@ scenes:
       M အရေအတွက်ထက် အမြဲ ကြီး သို့မဟုတ် ညီရပါမယ်။
       [[mark:wb-bot]] ကျွန်တော်တို့ ယူလိုက်တဲ့ Cover C အရွယ်အစားက 2 times M ဖြစ်ပြီး M ဟာ OPT ထက် မကြီးတာမို့
       C less-than-or-equal 2 times OPT ဖြစ်ကြောင်း OPT ကို လုံးဝ မတွက်ဘဲ O of V plus E နဲ့ သက်သေပြပြီးပါပြီ။
-      [[mark:open-lab]] အခု Interactive 2D LP Convex Polytope Simplex Walker နဲ့ 2-Approx Vertex Cover Lab ကို ဖွင့်ပြီး
-      Simplex ထောင့်စွန်းတွေကနေ Dual ၃၆ ဆီ တက်သွားပုံကို ကြည့်ကာ Maximal Matching 2-Approx ကုဒ်ကို
-      ကိုယ်တိုင် ရေးသား စမ်းသပ်ကြမယ်။
     sources:
       - {
           title: "CLRS 4th ed. — §35.1 (The Vertex-Cover 2-Approximation Algorithm)",
@@ -856,7 +1058,7 @@ scenes:
           url: "https://people.eecs.berkeley.edu/~vazirani/algorithms/chap9.pdf",
         }
     actions:
-      - { id: close-s1, type: slide.close, at: { mark: wb-open } }
+      - { id: close-s1b, type: slide.close, at: { mark: wb-open } }
       - {
           id: wb-title,
           type: whiteboard.apply,
@@ -886,7 +1088,44 @@ scenes:
           upsertIds: [ap-bot, ap-bot1, ap-bot2, ap-bot3],
           drawMs: 1300,
         }
-      - { id: wb-close, type: whiteboard.apply, at: { mark: open-lab }, open: false }
+
+  - id: vc-matching-and-randomized-trace
+    chapter: "8-Node Matching ခြေလှမ်းချတွက်ခြင်း၊ LP Rounding၊ 7/8 MAX-3-SAT နဲ့ Lab ဖွင့်ခြင်း"
+    narration: >-
+      [[mark:t2-open]] Live Lab မဖွင့်ခင် 8-node Lab ဂရပ်ပေါ်မှာ Maximal Matching ဘယ်လို အလုပ်လုပ်သလဲနဲ့
+      LP Rounding၊ Randomized 7 over 8 MAX-3-SAT တို့ရဲ့ စွမ်းအားကို ကြည့်ကြမယ်။
+      [[mark:t2-vc]] ဘယ်ဘက်မှာ VC_EDGES ၈ ကြောင်းကို အစဉ်အတိုင်း စစ်ကြည့်ပါ — ပထမ edge 1, 2 ကို ယူလို့ C ဟာ 1, 2
+      ဖြစ်သွားပြီး နောက် ၃ ကြောင်းလုံး ဖုံးပြီးသားမို့ ကျော်သွားမယ်။ ၅ ကြောင်းမြောက် 5, 6 ကို ထပ်ယူလို့ C ဟာ 1, 2, 5, 6
+      ဖြစ်ပြီး ကျန် ၃ ကြောင်းလုံး ဖုံးသွားပါတယ်။ Matching ၂ ကြောင်းတည်းနဲ့ ၄ မှတ် — ၁ ဒသမ ၃၃ ဆပဲ ရပါတယ်။
+      [[mark:t2-lpr]] ညာဘက်အပေါ်မှာ Weighted Vertex Cover အတွက် LP Relaxation နဲ့ Rounding ကို ကြည့်ပါ — 0 or 1 ကို
+      0 to 1 အထိ လျှော့ပေးပြီး x_v greater-than-or-equal 0.5 ဖြစ်တဲ့ Node တွေ ယူလိုက်ရင် Weighted 2-Approximation ချက်ချင်း ရပါတယ်။
+      [[mark:t2-rnd]] ညာဘက်အောက်မှာ Randomized MAX-3-SAT — Variable တိုင်းကို အကြွေစေ့ပစ်ရုံနဲ့ Clause တိုင်း
+      7 over 8 ဖြစ်နိုင်ခြေနဲ့ မှန်ပြီး Linearity of Expectation အရ 7 over 8 OPT ရပါတယ်။ Håstad သီအိုရီအရ P not-equal NP မှာ
+      အဲဒီထက် ပိုကောင်းတဲ့ Poly-time Algorithm လုံးဝ မရှိပါဘူး။
+      [[mark:open-lab]] အခု Interactive 2D LP Convex Polytope Simplex Walker နဲ့ 2-Approx Vertex Cover Lab ကို ဖွင့်ပြီး
+      Simplex ထောင့်စွန်းတွေကနေ Dual ၃၆ ဆီ တက်သွားပုံကို ကြည့်ကာ Maximal Matching 2-Approx ကုဒ်ကို
+      အဆင့်နှစ်ဆင့်ခွဲပြီး ကိုယ်တိုင် ရေးသား စမ်းသပ်ကြမယ်။
+    sources:
+      - {
+          title: "Kleinberg & Tardos — §11.6 (LP Rounding) & §13.4 (Randomized 7/8 MAX-3-SAT)",
+          url: "https://www.cs.princeton.edu/~wayne/kleinberg-tardos/",
+        }
+      - {
+          title: "Johan Håstad (1997) — Some Optimal Inapproximability Results",
+          url: "https://dl.acm.org/doi/10.1145/502090.502098",
+        }
+    actions:
+      - { id: wb-close, type: whiteboard.apply, at: { mark: t2-open }, open: false }
+      - {
+          id: show-s2b,
+          type: slide.show,
+          at: { mark: t2-open },
+          slideId: s2b-vc-matching-and-randomized-rounding,
+        }
+      - { id: pt-t2-vc, type: slide.point, at: { mark: t2-vc }, target: { x: 0.27, y: 0.52 } }
+      - { id: pt-t2-lpr, type: slide.point, at: { mark: t2-lpr }, target: { x: 0.72, y: 0.42 } }
+      - { id: pt-t2-rnd, type: slide.point, at: { mark: t2-rnd }, target: { x: 0.72, y: 0.70 } }
+      - { id: close-s2b, type: slide.close, at: { mark: open-lab } }
       - id: wait-ready
         type: runtime.waitForReady
         at: { mark: open-lab }
@@ -909,8 +1148,8 @@ scenes:
         type: runtime.collapseDock
         at: { afterAction: expect-lab-title }
 
-  - id: live-simplex-and-two-approx-code
-    chapter: "လက်တွေ့ Lab — Simplex Vertex Walk (z=36) နဲ့ Maximal Matching 2-Approx ကုဒ်"
+  - id: live-simplex-polytope-walk
+    chapter: "လက်တွေ့ Lab အပိုင်း ၁ — Simplex Vertex Walk (0→12→27→36) နဲ့ VC Stub Baseline"
     narration: >-
       [[mark:l1-open]] ညာဘက် Live Lab အပေါ်ပိုင်းမှာ Constraint ၃ ခု ဖွဲ့ထားတဲ့ Convex Polytope နဲ့
       မူလအမှတ် 0 comma 0 မှာ z equals 0 ကို မြင်နေရပါပြီ။
@@ -919,16 +1158,10 @@ scenes:
       [[mark:l1-s3]] တတိယအကြိမ် နှိပ်လိုက်မယ် — အမြင့်ဆုံးထောင့် 2 comma 6 မှာ Primal z equals 36 ဟာ
       Dual certificate 1.5 times 12 plus 1 times 18 equals 36 နဲ့ တိတိကျကျ ညီသွားပါပြီ။
       [[mark:l1-v1]] အောက်ဘက်က 8-node Vertex Cover မှာ Run 2-Approx နှိပ်ကြည့်မယ် — Stub က Node ၈ ခုလုံး
-      ယူထားလို့ 2.67 times ဖြစ်ပြီး 2-Approx အာမခံကို ချိုးဖောက်နေပါတယ်။
-      [[mark:l1-sel]] အခု ဘယ်ဘက် algorithm.js ထဲက approxVertexCover ဖန်ရှင်ကို ကြည့်ပါ။
-      [[mark:l1-type]] မဖုံးရသေးတဲ့ Edge တိုင်းရဲ့ Endpoint ၂ ဖက်လုံးကို Cover ထဲ ထည့်ပေးတဲ့ Maximal Matching
-      O of V plus E ကုဒ်ကို အခုပဲ ရေးထည့်လိုက်မယ်။
-      [[mark:l1-v2]] ကဲ၊ Run 2-Approx ပြန်နှိပ်ကြည့်မယ်။ [[mark:l1-res]] ကြည့်လိုက်ပါ။
-      Matching edge ၂ ကြောင်းတည်းနဲ့ ၄ မှတ် 1, 2, 5, 6 ကို ရှာတွေ့ပြီး Exact OPT ၃ ရဲ့ ၁ ဒသမ ၃၃ ဆ —
-      အာမခံချက် ၂ ဆအောက်မှာ အေးအေးဆေးဆေး ရပ်တည်နေကြောင်း မျက်မြင် သက်သေပြလိုက်ပါပြီ။
+      ယူထားလို့ 2.67 times ဖြစ်ပြီး 2-Approx အာမခံကို ချိုးဖောက်နေပါတယ်။ နောက်အခန်းမှာ Maximal Matching ကုဒ်ကို ရေးကြမယ်။
     sources:
       - {
-          title: "DPV — §7.1 (Simplex Algorithm) & §9.2.1 (Vertex Cover 2-Approximation)",
+          title: "DPV — Algorithms, §7.1 (Simplex Vertex Walk Visualization)",
           url: "https://people.eecs.berkeley.edu/~vazirani/algorithms/chap7.pdf",
         }
     actions:
@@ -991,6 +1224,23 @@ scenes:
         target: { by: testId, value: apx-val }
         textContains: "8 (STUB)"
         retry: { maxAttempts: 3, delayMs: 250 }
+
+  - id: live-two-approx-matching-code
+    chapter: "လက်တွေ့ Lab အပိုင်း ၂ — Maximal Matching O(V+E) 2-Approximation Vertex Cover ကုဒ်"
+    narration: >-
+      [[mark:l1-sel]] အခု ဘယ်ဘက် algorithm.js ထဲက approxVertexCover ဖန်ရှင်ကို ကြည့်ပါ။
+      ခုနက လက်နဲ့ချတွက်ခဲ့တဲ့ Maximal Matching 2-Approximation ကို ကုဒ် ၁၀ ကြောင်းတည်းနဲ့ ရေးကြမယ်။
+      [[mark:l1-type]] မဖုံးရသေးတဲ့ Edge တိုင်းရဲ့ Endpoint ၂ ဖက်လုံးကို Cover set ထဲ ထည့်ပြီး Matching count ကိုပါ
+      တစ်ခါတည်း ရေတွက်ပေးတဲ့ O of V plus E ကုဒ်ကို အခုပဲ ရေးထည့်လိုက်မယ်။
+      [[mark:l1-v2]] ကဲ၊ Run 2-Approx ပြန်နှိပ်ကြည့်မယ်။
+      [[mark:l1-res]] ကြည့်လိုက်ပါ — Matching edge ၂ ကြောင်းတည်းနဲ့ ၄ မှတ် 1, 2, 5, 6 ကို ရှာတွေ့ပြီး Exact OPT ၃ ရဲ့
+      ၁ ဒသမ ၃၃ ဆ — အာမခံချက် ၂ ဆအောက်မှာ အေးအေးဆေးဆေး ရပ်တည်နေကြောင်း မျက်မြင် သက်သေပြလိုက်ပါပြီ။
+    sources:
+      - {
+          title: "DPV — §9.2.1 (Vertex Cover 2-Approximation) · CLRS 4e §35.1",
+          url: "https://people.eecs.berkeley.edu/~vazirani/algorithms/chap9.pdf",
+        }
+    actions:
       - id: sel-vc
         type: editor.select
         at: { mark: l1-sel }

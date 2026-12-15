@@ -407,10 +407,11 @@ lesson:
         - **Cut Property (CLRS Thm. 21.1 / KT Thm. 4.17):** မည်သည့် Cut $(S, V \setminus S)$ ကိုမဆို ဖြတ်ကူးသည့် အပေါ့ဆုံး Edge $e$ သည် MST ထဲ အမြဲ ပါဝင်သည်။ (သက်သေ: $T$ ထဲ $e$ မပါလျှင် $T \cup \{e\}$ တွင် Cycle ဖြစ်ကာ အခြား Cut edge $e'$ ($w(e') > w(e)$) ကို ဖြုတ်လဲလိုက်လျှင် $T'$ သည် ပိုပေါ့သွား — Contradiction!)
         - **Cycle Property:** မည်သည့် Cycle ပေါ်ကမဆို အလေးဆုံး Edge သည် MST ထဲ ဘယ်တော့မှ မပါဝင်ပါ။
 
-        ## ₃။ Kruskal vs Prim & Single-Link Clustering
-        - **Kruskal ($O(E \log V)$):** Edge များ စီပြီး **Lesson 12 Union-Find** ဖြင့် Cycle စစ်ကာ Forest ကြီးထွားစေသည်။
-        - **Prim ($O(E \log V)$):** **Lesson 07 Binary Min-Heap** ဖြင့် Single Tree တစ်ပင်တည်း Cut ချဲ့သွားသည်။
-        - **Single-Link $k$-Clustering (KT §4.7):** Kruskal ကို နောက်ဆုံး $k - 1$ edges မထည့်ဘဲ ရပ်လိုက်လျှင် Cluster များကြား အကွာအဝေး အများဆုံး ဖြစ်သည်။
+        ## ₃။ Kruskal vs Prim, Single-Link Clustering & MST ≠ Shortest-Path Tree
+        - **Kruskal ($O(E \log V)$):** Edge များ စီပြီး **Lesson 12 Union-Find** ဖြင့် Cycle စစ်ကာ Forest ကြီးထွားစေသည်။ Lab 6-node trace: `0–1(2), 1–2(3), 0–3(4), 2–4(4)` accepted $\to$ `1–3(5)` rejected (cycle `0–1–3`) $\to$ `4–5(5)` accepted $\implies$ `W = 18` (`-60%` vs full mesh `45`).
+        - **Prim ($O(E \log V)$):** **Lesson 07 Binary Min-Heap** ဖြင့် Single Tree တစ်ပင်တည်း Cut ချဲ့သွားသည် (same `W = 18` from root `0`).
+        - **Single-Link $k$-Clustering (KT §4.7):** Kruskal ကို နောက်ဆုံး $k - 1$ edges မထည့်ဘဲ ရပ်လိုက်လျှင် Cluster များကြား အကွာအဝေး အများဆုံး ဖြစ်သည် ($k=2$ drops `4–5(5)` $\implies$ max spacing `= 5`).
+        - **MST ≠ Shortest-Path Tree:** Triangle `S–A(3), S–B(4), A–B(2)` တွင် MST သည် `S–A–B` (total `5`, $d(S,B)=5$) ဖြစ်သော်လည်း Shortest-Path Tree သည် `S–A, S–B` ($d(S,B)=4$, total `7`) ဖြစ်သည်။
 
   slides:
     - id: s1-cut-cycle-properties
@@ -495,6 +496,100 @@ lesson:
           <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: CLRS 4e Ch. 21 (Theorem 21.1) · Kleinberg &amp; Tardos §4.5 (Theorems 4.17 &amp; 4.20) · DPV §5.1</text>
         </svg>
 
+    - id: s1b-kruskal-step-table
+      contentType: html
+      name: "Concrete 6-Node Lab Trace: Kruskal Edge-by-Edge DSU Decisions & Witnesses"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg21e" cx="22%" cy="14%" r="86%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="62%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid21e" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg21e)"/>
+          <rect width="1600" height="900" fill="url(#grid21e)"/>
+
+          <text x="84" y="84" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">CONCRETE HAND-TRACE BEFORE EXCHANGE PROOF · 6-NODE LAB NETWORK (9 EDGES)</text>
+          <text x="84" y="142" fill="#f6f1e7" font-family="Georgia,serif" font-size="44" font-weight="700">Kruskal + Union-Find Step-by-Step: From Full Mesh W=45 to MST W=18</text>
+          <line x1="84" y1="170" x2="1516" y2="170" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
+
+          <!-- Main Decision Table -->
+          <rect x="84" y="206" width="1432" height="42" rx="6" fill="rgba(18,24,37,0.92)" stroke="rgba(242,237,228,0.18)"/>
+          <text x="108" y="233" fill="#e4b363" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">STEP</text>
+          <text x="192" y="233" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">EDGE (w)</text>
+          <text x="364" y="233" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">DSU ACTION</text>
+          <text x="560" y="233" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">CUT / CYCLE WITNESS</text>
+          <text x="1050" y="233" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">COMPONENTS AFTER</text>
+          <text x="1420" y="233" fill="#e4b363" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">SUM W</text>
+
+          <!-- Step 1 -->
+          <rect x="84" y="258" width="1432" height="54" rx="5" fill="rgba(95,211,167,0.10)" stroke="rgba(95,211,167,0.3)"/>
+          <text x="108" y="291" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">#1</text>
+          <text x="192" y="291" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">0 – 1 (w=2)</text>
+          <text x="364" y="291" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">ACCEPT (union)</text>
+          <text x="560" y="291" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15.5">Lightest bridge across cut ({0}, V\{0})</text>
+          <text x="1050" y="291" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15">{0,1}, {2}, {3}, {4}, {5}</text>
+          <text x="1420" y="291" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">2</text>
+
+          <!-- Step 2 -->
+          <rect x="84" y="320" width="1432" height="54" rx="5" fill="rgba(95,211,167,0.10)" stroke="rgba(95,211,167,0.3)"/>
+          <text x="108" y="353" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">#2</text>
+          <text x="192" y="353" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">1 – 2 (w=3)</text>
+          <text x="364" y="353" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">ACCEPT (union)</text>
+          <text x="560" y="353" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15.5">Lightest bridge across cut ({0,1}, {2,3,4,5})</text>
+          <text x="1050" y="353" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15">{0,1,2}, {3}, {4}, {5}</text>
+          <text x="1420" y="353" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">5</text>
+
+          <!-- Step 3 -->
+          <rect x="84" y="382" width="1432" height="54" rx="5" fill="rgba(95,211,167,0.10)" stroke="rgba(95,211,167,0.3)"/>
+          <text x="108" y="415" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">#3</text>
+          <text x="192" y="415" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">0 – 3 (w=4)</text>
+          <text x="364" y="415" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">ACCEPT (union)</text>
+          <text x="560" y="415" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15.5">Lightest bridge across cut ({3}, V\{3})</text>
+          <text x="1050" y="415" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15">{0,1,2,3}, {4}, {5}</text>
+          <text x="1420" y="415" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">9</text>
+
+          <!-- Step 4 -->
+          <rect x="84" y="444" width="1432" height="54" rx="5" fill="rgba(95,211,167,0.10)" stroke="rgba(95,211,167,0.3)"/>
+          <text x="108" y="477" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">#4</text>
+          <text x="192" y="477" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">2 – 4 (w=4)</text>
+          <text x="364" y="477" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">ACCEPT (union)</text>
+          <text x="560" y="477" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15.5">Lightest bridge across cut ({0,1,2,3}, {4,5})</text>
+          <text x="1050" y="477" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15">{0,1,2,3,4}, {5}</text>
+          <text x="1420" y="477" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">13</text>
+
+          <!-- Step 5 (REJECT!) -->
+          <rect x="84" y="506" width="1432" height="56" rx="5" fill="rgba(232,122,106,0.16)" stroke="#e87a6a" stroke-width="2"/>
+          <text x="108" y="540" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="16" font-weight="700">#5</text>
+          <text x="192" y="540" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="16" font-weight="700">1 – 3 (w=5)</text>
+          <text x="364" y="540" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">REJECT (cycle!)</text>
+          <text x="560" y="540" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">Heaviest on cycle 0–1–3 (weights 2, 4, 5)!</text>
+          <text x="1050" y="540" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="15">find(1) == find(3)</text>
+          <text x="1420" y="540" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="17" font-weight="700">13</text>
+
+          <!-- Step 6 (DONE!) -->
+          <rect x="84" y="570" width="1432" height="58" rx="6" fill="rgba(95,211,167,0.22)" stroke="#5fd3a7" stroke-width="2.2"/>
+          <text x="108" y="605" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">#6</text>
+          <text x="192" y="605" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">4 – 5 (w=5)</text>
+          <text x="364" y="605" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">ACCEPT → DONE!</text>
+          <text x="560" y="605" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">Lightest bridge to {5} · |E| = V−1 = 5 → STOP!</text>
+          <text x="1050" y="605" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">{0,1,2,3,4,5}</text>
+          <text x="1410" y="605" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">18 ★</text>
+
+          <!-- Bottom summary bar -->
+          <rect x="84" y="656" width="1432" height="106" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(228,179,99,0.4)" stroke-width="1.6"/>
+          <text x="114" y="694" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17.5" font-weight="700">EARLY EXIT SAVES REMAINING SCANS: edges 3–4 (6), 3–5 (7), 2–5 (9) are ALL cycle edges — skipped!</text>
+          <text x="114" y="736" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19.5">Full mesh (9 edges) = weight 45  →  Kruskal MST (5 edges) = weight 18  (−60% infrastructure cost!)</text>
+
+          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: CLRS 4e §21.2 (MST-KRUSKAL) · Exact GRAPH_EDGES trace in algorithm.js</text>
+        </svg>
+
     - id: s2-kruskal-prim-clustering
       contentType: html
       name: "Kruskal (Union-Find) vs Prim (Min-Heap) & Single-Link k-Clustering"
@@ -551,6 +646,96 @@ lesson:
 
           <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
           <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: Kleinberg &amp; Tardos §4.6–4.7 · CLRS 4e §21.2 · Sedgewick &amp; Wayne §4.3</text>
+        </svg>
+
+    - id: s2b-prim-clustering-spt
+      contentType: html
+      name: "Concrete Prim Min-Heap Trace, k=2 Clustering Spacing & MST ≠ Shortest-Path Tree"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg21f" cx="76%" cy="14%" r="86%">
+              <stop offset="0%" stop-color="#192136"/>
+              <stop offset="62%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid21f" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg21f)"/>
+          <rect width="1600" height="900" fill="url(#grid21f)"/>
+
+          <text x="84" y="84" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">PRIM VS KRUSKAL TRACE · SINGLE-LINK CLUSTERING · MST ≠ SHORTEST-PATH TREE</text>
+          <text x="84" y="142" fill="#f6f1e7" font-family="Georgia,serif" font-size="44" font-weight="700">Prim's Heap Trace, Max-Spacing Clustering &amp; Avoiding the SPT Trap</text>
+          <line x1="84" y1="170" x2="1516" y2="170" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
+
+          <!-- Left: Prim Min-Heap Trace on Exact Same 6-Node Graph -->
+          <text x="84" y="218" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">I. PRIM'S MIN-HEAP TRACE FROM ROOT 0 (SAME 6-NODE GRAPH)</text>
+
+          <rect x="84" y="242" width="710" height="334" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(110,181,255,0.42)" stroke-width="1.6"/>
+          <text x="110" y="278" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700">Start S = {0}:  heap keys → 1:2,  3:4</text>
+          <text x="110" y="320" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16">1. Pop 1 (w=2): S={0,1} · push 2:3 (1–3 w=5 ≥ key[3]=4, keep 4!)</text>
+          <text x="110" y="362" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16">2. Pop 2 (w=3): S={0,1,2} · push 4:4, 5:9</text>
+          <text x="110" y="404" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16">3. Pop 3 (w=4): S={0,1,2,3} · decrease-key 5: 9 → 7</text>
+          <text x="110" y="446" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16">4. Pop 4 (w=4): S={0,1,2,3,4} · decrease-key 5: 7 → 5!</text>
+          <text x="110" y="488" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">5. Pop 5 (w=5): S={0..5} · Total = 2+3+4+4+5 = 18 ★</text>
+          <text x="110" y="544" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="18.5">Prim grows ONE connected tree — every pop is a Cut Property edge!</text>
+
+          <!-- Bottom-Left: k=2 Clustering -->
+          <rect x="84" y="598" width="710" height="164" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(184,156,247,0.45)" stroke-width="1.6"/>
+          <text x="110" y="634" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">II. SINGLE-LINK k = 2 CLUSTERING ON THIS GRAPH (KT §4.7):</text>
+          <text x="110" y="674" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16.5">Drop k−1 = 1 heaviest MST edge: delete 4–5 (w = 5)!</text>
+          <text x="110" y="712" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16.5" font-weight="700">Clusters: C₁ = {0,1,2,3,4}, C₂ = {5} ⇒ max spacing d* = 5!</text>
+          <text x="110" y="744" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="17.5">Every edge between C₁ and C₂ has weight ≥ 5 (4–5=5, 3–5=7, 2–5=9)!</text>
+
+          <line x1="828" y1="204" x2="828" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <!-- Right: MST != Shortest-Path Tree Counterexample -->
+          <text x="864" y="218" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="19" font-weight="700">III. CRITICAL DISTINCTION: MST ≠ SHORTEST-PATH TREE!</text>
+          <text x="864" y="256" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">3-node triangle: S–A (w=3), S–B (w=4), A–B (w=2):</text>
+
+          <!-- Two side-by-side triangles -->
+          <rect x="864" y="280" width="314" height="254" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(95,211,167,0.45)" stroke-width="1.6"/>
+          <text x="1021" y="314" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">MST (TOTAL = 5)</text>
+          <line x1="1021" y1="358" x2="932" y2="458" stroke="#5fd3a7" stroke-width="3.2"/>
+          <line x1="1021" y1="358" x2="1110" y2="458" stroke="rgba(148,163,184,0.28)" stroke-width="2" stroke-dasharray="5 3"/>
+          <line x1="932" y1="458" x2="1110" y2="458" stroke="#5fd3a7" stroke-width="3.2"/>
+          <circle cx="1021" cy="358" r="20" fill="#231d12" stroke="#e4b363" stroke-width="2.4"/>
+          <text x="1021" y="364" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700">S</text>
+          <circle cx="932" cy="458" r="19" fill="#151d2e" stroke="#5fd3a7" stroke-width="2"/>
+          <text x="932" y="464" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">A</text>
+          <circle cx="1110" cy="458" r="19" fill="#151d2e" stroke="#5fd3a7" stroke-width="2"/>
+          <text x="1110" y="464" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">B</text>
+          <text x="954" y="406" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">3</text>
+          <text x="1082" y="406" fill="#64748b" font-family="ui-monospace,monospace" font-size="15">4</text>
+          <text x="1021" y="484" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">2</text>
+          <text x="1021" y="518" text-anchor="middle" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="15">d(S→B) = 3+2 = 5!</text>
+
+          <rect x="1202" y="280" width="314" height="254" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(110,181,255,0.45)" stroke-width="1.6"/>
+          <text x="1359" y="314" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700">SPT FROM S (TOTAL = 7)</text>
+          <line x1="1359" y1="358" x2="1270" y2="458" stroke="#6eb5ff" stroke-width="3.2"/>
+          <line x1="1359" y1="358" x2="1448" y2="458" stroke="#6eb5ff" stroke-width="3.2"/>
+          <line x1="1270" y1="458" x2="1448" y2="458" stroke="rgba(148,163,184,0.28)" stroke-width="2" stroke-dasharray="5 3"/>
+          <circle cx="1359" cy="358" r="20" fill="#231d12" stroke="#e4b363" stroke-width="2.4"/>
+          <text x="1359" y="364" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700">S</text>
+          <circle cx="1270" cy="458" r="19" fill="#151d2e" stroke="#6eb5ff" stroke-width="2"/>
+          <text x="1270" y="464" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">A</text>
+          <circle cx="1448" cy="458" r="19" fill="#151d2e" stroke="#6eb5ff" stroke-width="2"/>
+          <text x="1448" y="464" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">B</text>
+          <text x="1292" y="406" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700">3</text>
+          <text x="1420" y="406" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700">4</text>
+          <text x="1359" y="484" text-anchor="middle" fill="#64748b" font-family="ui-monospace,monospace" font-size="15">2</text>
+          <text x="1359" y="518" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15">d(S→B) = 4 (OPT!)</text>
+
+          <rect x="864" y="556" width="652" height="206" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(228,179,99,0.45)" stroke-width="1.6"/>
+          <text x="890" y="592" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17" font-weight="700">THE ONE-LINE DIFFERENCE BETWEEN PRIM &amp; DIJKSTRA:</text>
+          <text x="890" y="632" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17">• Prim (MST):       heap key[v] = w(u, v)</text>
+          <text x="890" y="670" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="17">• Dijkstra (SPT):   heap key[v] = dist[u] + w(u, v)</text>
+          <text x="890" y="718" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="18.5">MST minimizes TOTAL cable cost; SPT minimizes each node's latency from S!</text>
+
+          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: CLRS 4e §21.2 (Prim) · Kleinberg &amp; Tardos §4.7 (Max-Spacing Clustering) · Prim vs Dijkstra</text>
         </svg>
 
     - id: s3-mst-engineering
@@ -857,6 +1042,35 @@ scenes:
       - { id: pt-s1-c, type: slide.point, at: { mark: s1-cut }, target: { x: 0.25, y: 0.50 } }
       - { id: pt-s1-y, type: slide.point, at: { mark: s1-cyc }, target: { x: 0.74, y: 0.50 } }
 
+  - id: kruskal-6node-step-trace
+    chapter: "လက်တွေ့ ဂဏန်းတွက်ချက်မှု — 6-Node Fiber Network ပေါ် Kruskal + Union-Find ဇယား"
+    narration: >-
+      [[mark:s1b-open]] Cut-and-Paste သက်သေမပြခင် ကျွန်တော်တို့ Live Lab ထဲက Node ၆ ခု၊ Edge ၉ ကြောင်း
+      ပါတဲ့ Fiber Network ပေါ်မှာ Kruskal နဲ့ Union-Find ဘယ်လို ဆုံးဖြတ်သလဲ တစ်ကြောင်းချင်း
+      လက်တွေ့ တွက်ကြည့်ကြမယ်။
+      [[mark:s1b-s14]] Edge ၉ ကြောင်းကို အလေးချိန် ငယ်ရာမှ ကြီးရာ စီလိုက်ပါတယ်။ အဆင့် ၁ ကနေ ၄ အထိ
+      0-1 weight 2၊ 1-2 weight 3၊ 0-3 weight 4 နဲ့ 2-4 weight 4 တွေဟာ တစ်ခုချင်းစီ သီးခြား
+      Component တွေကို ဆက်ပေးတဲ့ Safe Cut Edge တွေမို့ လက်ခံလိုက်ပြီး စုစုပေါင်း ၁၃ ရပါပြီ။
+      [[mark:s1b-s5]] အဆင့် ၅ ကို အထူးသတိထားကြည့်ပါ — Edge 1-3 weight 5 ရောက်တော့ Union-Find
+      find of 1 နဲ့ find of 3 နှစ်ခုလုံး အစုတစ်ခုတည်း ဖြစ်နေပါပြီ။ 0-1-3 Cycle ပေါ်က အလေးဆုံး
+      Edge ဖြစ်လို့ Cycle Property အရ ချက်ချင်း REJECT ပစ်လိုက်ပါတယ်။
+      [[mark:s1b-s6]] အဆင့် ၆ — 4-5 weight 5 ကို လက်ခံလိုက်တာနဲ့ Edge ၅ ကြောင်း — V minus 1
+      ပြည့်သွားလို့ စုစုပေါင်း Weight ၁၈ နဲ့ Early Exit ရပ်လိုက်ပါပြီ။
+      [[mark:s1b-save]] ကျန်နေတဲ့ weight 6, 7, 9 သုံးကြောင်းလုံးကို စစ်စရာတောင် မလိုတော့ဘဲ
+      Full Mesh ၄၅ ကနေ MST ၁၈ အထိ ၆၀ ရာခိုင်နှုန်း ကုန်ကျစရိတ် လျော့သွားတာကို တိတိကျကျ မြင်နိုင်ပါပြီ။
+    sources:
+      - {
+          title: "CLRS 4th ed. — §21.2 (MST-KRUSKAL) · Kleinberg & Tardos §4.6",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: close-s1, type: slide.close, at: { mark: s1b-open } }
+      - { id: show-s1b, type: slide.show, at: { mark: s1b-open }, slideId: s1b-kruskal-step-table }
+      - { id: pt-s1b-14, type: slide.point, at: { mark: s1b-s14 }, target: { x: 0.40, y: 0.42 } }
+      - { id: pt-s1b-5, type: slide.point, at: { mark: s1b-s5 }, target: { x: 0.40, y: 0.59 } }
+      - { id: pt-s1b-6, type: slide.point, at: { mark: s1b-s6 }, target: { x: 0.40, y: 0.67 } }
+      - { id: pt-s1b-sv, type: slide.point, at: { mark: s1b-save }, target: { x: 0.45, y: 0.78 } }
+
   - id: exchange-proof-kruskal-prim
     chapter: "Cut-and-Paste Exchange Proof၊ Kruskal (Union-Find) နဲ့ Prim (Min-Heap)"
     narration: >-
@@ -877,9 +1091,6 @@ scenes:
       [[mark:s2-cl]] ညာဘက် Kleinberg and Tardos Section 4.7 ရဲ့ Maximum-Spacing k-Clustering ကတော့
       Kruskal ကို နောက်ဆုံး k minus 1 edges မထည့်ဘဲ ရပ်လိုက်ရုံနဲ့ Cluster တွေကြား အကွာအဝေး
       အများဆုံး ဖြစ်အောင် ခွဲပေးနိုင်တာပါ။
-      [[mark:open-lab]] ကဲ၊ ညာဘက် Live Interactive Lab ကို ဖွင့်ပြီး 6-Node Fiber Network မှာ
-      Kruskal က Cut edge တွေ လက်ခံပြီး Cycle edge ကို ပယ်ချသွားပုံကို တိုက်ရိုက် နှိပ်ကြည့်ကာ
-      algorithm.js ထဲမှာ Kruskal Union-Find ကို ရေးထည့် စမ်းသပ်ကြည့်ကြရအောင်ပါ။
     sources:
       - {
           title: "Kleinberg & Tardos — Algorithm Design, §4.6–4.7 (Kruskal, Union-Find & Clustering)",
@@ -890,7 +1101,7 @@ scenes:
           url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
         }
     actions:
-      - { id: close-s1, type: slide.close, at: { mark: wb-open } }
+      - { id: close-s1b, type: slide.close, at: { mark: wb-open } }
       - {
           id: wb-open,
           type: whiteboard.apply,
@@ -929,7 +1140,40 @@ scenes:
         }
       - { id: pt-s2-kp, type: slide.point, at: { mark: s2-kp }, target: { x: 0.36, y: 0.44 } }
       - { id: pt-s2-cl, type: slide.point, at: { mark: s2-cl }, target: { x: 0.81, y: 0.44 } }
-      - { id: close-s2, type: slide.close, at: { mark: open-lab } }
+
+  - id: prim-trace-and-mst-vs-spt
+    chapter: "Prim Min-Heap ဂဏန်းတွက်ချက်မှု၊ k=2 Clustering နဲ့ MST ≠ Shortest-Path Tree"
+    narration: >-
+      [[mark:s2b-open]] အခု တူညီတဲ့ 6-node network ပေါ်မှာ Prim Min-Heap ဘယ်လို အလုပ်လုပ်သလဲ၊
+      k equals 2 Clustering ဘယ်လို ထွက်လာသလဲနဲ့ MST ဟာ ဘာကြောင့် Shortest-Path Tree မဟုတ်သလဲ
+      ဂဏန်းအတိအကျနဲ့ ကြည့်ကြမယ်။
+      [[mark:s2b-prim]] ဘယ်အပေါ် Prim trace ကို ကြည့်ပါ။ Root 0 ကနေ စပြီး အနီးဆုံး Cut edge 0-1 weight 2၊
+      1-2 weight 3၊ 0-3 weight 4၊ 2-4 weight 4 တို့ကို Min-Heap က ဆွဲထုတ်သွားပါတယ်။ Node 4 ဝင်လာတဲ့အခါ
+      Node 5 ရဲ့ key ကို ၇ ကနေ ၅ အထိ decrease-key လျှော့ချပြီး နောက်ဆုံး 4-5 ယူကာ တူညီတဲ့ Weight ၁၈ ရပါတယ်။
+      [[mark:s2b-cl]] ဘယ်အောက်မှာ k equals 2 Clustering ကို ကြည့်ပါ။ MST ရဲ့ အလေးဆုံး Edge 4-5 weight 5 ကို
+      ဖြုတ်လိုက်တာနဲ့ 0..4 နဲ့ 5 ဆိုပြီး အစု ၂ စု ဖြစ်သွားကာ Cluster ကြား အနည်းဆုံးအကွာအဝေး ၅ —
+      အများဆုံး Spacing ကို အာမခံပေးပါတယ်။
+      [[mark:s2b-spt]] ညာဘက်က 3-node တြိဂံ S-A 3, S-B 4, A-B 2 ကို သေချာကြည့်ပါ။ MST က ကေဘယ်စုစုပေါင်း
+      အသက်သာဆုံး ၅ ဖြစ်အောင် S-A-B ယူလို့ S ကနေ B ဟာ ၅ ကုန်ပါတယ်။ Shortest-Path Tree ကတော့ S-B ၄ ကို
+      တိုက်ရိုက် ယူလို့ စုစုပေါင်း ၇ ဖြစ်ပေမဲ့ S မှ B အတိုဆုံး ၄ ရပါတယ်။
+      [[mark:s2b-diff]] Prim နဲ့ Dijkstra ကုဒ်ချင်း တစ်ကြောင်းတည်းပဲ ကွာပါတယ် — Prim က edge weight w
+      သက်သက်ကို Heap key ထားပြီး Dijkstra က dist of u plus w ကို Heap key ထားတာပါ။
+      [[mark:open-lab]] ကဲ၊ အခု ညာဘက် Live Interactive Lab ကို ဖွင့်ပြီး ပထမအပိုင်းမှာ 6-Node Fiber
+      Network ပေါ် Kruskal က Cut edge ၅ ကြောင်း လက်ခံပြီး 1-3 Cycle edge ကို ပယ်ချသွားပုံကို
+      တစ်ချက်ချင်း နှိပ်စမ်းကြည့်ကြရအောင်ပါ။
+    sources:
+      - {
+          title: "CLRS 4th ed. — §21.2 (Prim) · Kleinberg & Tardos §4.7 (Max-Spacing k-Clustering)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: close-s2, type: slide.close, at: { mark: s2b-open } }
+      - { id: show-s2b, type: slide.show, at: { mark: s2b-open }, slideId: s2b-prim-clustering-spt }
+      - { id: pt-s2b-pr, type: slide.point, at: { mark: s2b-prim }, target: { x: 0.28, y: 0.44 } }
+      - { id: pt-s2b-cl, type: slide.point, at: { mark: s2b-cl }, target: { x: 0.28, y: 0.74 } }
+      - { id: pt-s2b-sp, type: slide.point, at: { mark: s2b-spt }, target: { x: 0.74, y: 0.44 } }
+      - { id: pt-s2b-df, type: slide.point, at: { mark: s2b-diff }, target: { x: 0.74, y: 0.72 } }
+      - { id: close-s2b, type: slide.close, at: { mark: open-lab } }
       - id: wait-ready
         type: runtime.waitForReady
         at: { mark: open-lab }
@@ -952,8 +1196,8 @@ scenes:
         type: runtime.collapseDock
         at: { afterAction: expect-lab-title }
 
-  - id: live-kruskal-step-and-code
-    chapter: "လက်တွေ့ Lab — Cut vs Cycle Property Stepper နဲ့ Kruskal Union-Find ကုဒ်"
+  - id: live-kruskal-stepper
+    chapter: "လက်တွေ့ Lab (၁) — Cut vs Cycle Property Stepper (W = 18)"
     narration: >-
       [[mark:l1-open]] ညာဘက် Live Lab အပေါ်ပိုင်း 6-node network မှာ Kruskal အဆင့်ဆင့်
       edge ရွေးပုံကို နှိပ်ကြည့်မယ်။
@@ -965,16 +1209,11 @@ scenes:
       Cycle Property အရ အနီရောင်နဲ့ ချက်ချင်း REJECT ပစ်လိုက်ပါပြီ။
       [[mark:l1-e6]] ဆဋ္ဌမတစ်ချက် — 4-5 weight 5 ကို ယူလိုက်တာနဲ့ Edge ၅ ခု ပြည့်ပြီး စုစုပေါင်း
       Weight ၁၈ နဲ့ MST ပြီးဆုံးသွားပါပြီ။
-      [[mark:l1-m1]] အောက်ဘက်မှာ Build MST နှိပ်ကြည့်မယ်။ Full Mesh ၉ ကြောင်းက Weight ၄၅ ကုန်နေပါတယ်။
-      [[mark:l1-sel]] အခု ဘယ်ဘက် algorithm.js ထဲက solveKruskalMST ဖန်ရှင်ကို ကြည့်ပါ။
-      [[mark:l1-type]] Edge တွေကို weight အလိုက် စီပြီး createUnionFind နဲ့ Cycle စစ်ကာ
-      MST ၅ ကြောင်း စုပေးမယ့် Kruskal loop ကို အခုပဲ တိုက်ရိုက် ထည့်ရေးလိုက်မယ်။
-      [[mark:l1-m2]] ကဲ၊ Build MST ပြန်နှိပ်ကြည့်မယ်။ [[mark:l1-res]] ကြည့်လိုက်ပါ။
-      Kruskal plus Union-Find ဟာ Cycle edge ၄ ခုကို ဖြတ်ထုတ်ပြီး ကုန်ကျစရိတ် ၄၅ ကနေ ၁၈ —
-      ၆၀ ရာခိုင်နှုန်း သက်သာသွားကြောင်း တိုက်ရိုက် အတည်ပြုလိုက်ပါပြီ။
+      [[mark:l1-m1]] အောက်ဘက်မှာ Build MST နှိပ်ကြည့်မယ်။ Full Mesh ၉ ကြောင်းက Weight ၄၅ ကုန်နေပြီး
+      Kruskal နေရာက လောလောဆယ် stub ဖြစ်နေတာ တွေ့ရပါမယ်။
     sources:
       - {
-          title: "CLRS 4th ed. — §21.2 (MST-KRUSKAL with Disjoint-Set Union)",
+          title: "CLRS 4th ed. — §21.2 (Cut & Cycle Property Stepper)",
           url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
         }
     actions:
@@ -1076,6 +1315,23 @@ scenes:
         target: { by: testId, value: cost-all }
         textContains: "W=45"
         retry: { maxAttempts: 3, delayMs: 250 }
+
+  - id: live-kruskal-dsu-code
+    chapter: "လက်တွေ့ Lab (၂) — Kruskal + Union-Find O(E log V) ကုဒ်"
+    narration: >-
+      [[mark:l1-sel]] အခု ဒုတိယအပိုင်းမှာ ဘယ်ဘက် algorithm.js ထဲက solveKruskalMST ဖန်ရှင်ကို
+      တိုက်ရိုက် ရေးသား အဆင့်မြှင့်ကြမယ်။
+      [[mark:l1-type]] Edge တွေကို weight အလိုက် စီပြီး createUnionFind နဲ့ Cycle စစ်ကာ
+      MST ၅ ကြောင်း ပြည့်တာနဲ့ early break လုပ်မယ့် Kruskal loop ကို အခုပဲ တိုက်ရိုက် ထည့်ရေးလိုက်မယ်။
+      [[mark:l1-m2]] ကဲ၊ Build MST ပြန်နှိပ်ကြည့်မယ်။
+      [[mark:l1-res]] ကြည့်လိုက်ပါ။ Kruskal plus Union-Find ဟာ Cycle edge ၄ ခုကို ဖြတ်ထုတ်ပြီး
+      ကုန်ကျစရိတ် ၄၅ ကနေ ၁၈ — ၆၀ ရာခိုင်နှုန်း သက်သာသွားကြောင်း တိုက်ရိုက် အတည်ပြုလိုက်ပါပြီ။
+    sources:
+      - {
+          title: "CLRS 4th ed. — §21.2 (MST-KRUSKAL with Disjoint-Set Union)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
       - id: sel-kr
         type: editor.select
         at: { mark: l1-sel }

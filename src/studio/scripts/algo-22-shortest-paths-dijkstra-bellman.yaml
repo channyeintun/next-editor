@@ -410,11 +410,12 @@ lesson:
         ## ၂။ Dijkstra ($O((V+E)\log V)$) vs Negative-Edge Counterexample
         - Edge weight အားလုံး $w \ge 0$ ဖြစ်လျှင် Min-Heap မှ ထုတ်ယူသော အသေးဆုံး $u$ သည် အခြားမည်သည့် လမ်းမှ ပိုတိုမသွားနိုင်တော့၍ အပြီးသတ် Settled ဖြစ်သည်။
         - Negative edge `B→A (-3)` ပါလျှင် Dijkstra သည် `A = 4` ကို စောစော Settled လုပ်မိပြီး `S→B→A = 2` (`T = 5`) ကို လွဲချော်ကာ `T = 7` မှားထွက်သည်။
+        - **Why "+C Offset Hack" Fails:** Edge တိုင်းကို `+3` ပေါင်းလိုက်လျှင် 3-edge path `S→A→C→T` သည် `7+9=16` ဖြစ်ပြီး 4-edge path `S→B→A→C→T` သည် `5+12=17` ဖြစ်သွား၍ hop ပိုများသော အတိုဆုံးလမ်းကို ဖျက်ဆီးပစ်သည်။
 
         ## ₃။ DAG-SP $O(V+E)$ & Bellman-Ford $O(VE)$ + FX Arbitrage
-        - **DAG:** Topological order အတိုင်း တစ်ကြိမ်တည်း Relax လုပ်လျှင် Negative weight ပါသော်လည်း $O(V + E)$ ဖြင့် ပြီးသည်။
-        - **Bellman-Ford:** Edge အားလုံးကို $V - 1$ ကျော့ Relax လုပ်လျှင် Simple shortest path အားလုံး ပြီးပြည့်စုံသည်။ $V$-th ကျော့တွင် ထပ်လျော့နေသေးလျှင် **Negative Cycle** ရှိသည်!
-        - **FX Currency Arbitrage:** $r_1 r_2 r_3 > 1 \iff -\log r_1 - \log r_2 - \log r_3 < 0$ (Negative Cycle!).
+        - **DAG:** Topological order `S, B, A, C, T` အတိုင်း တစ်ကြိမ်တည်း Relax လုပ်လျှင် Negative weight `B→A (-3)` ပါသော်လည်း $O(V + E)$ ဖြင့် exact `T = 5` ရသည်။
+        - **Bellman-Ford:** Worst-case reverse edge order တွင် `V − 1 = 4` ကျော့ relax လုပ်မှ `S→B→A→C→T = 5` ရောက်သည်။ $V$-th ကျော့တွင် ထပ်လျော့နေသေးလျှင် **Negative Cycle** ရှိသည်!
+        - **FX Currency Arbitrage:** $r_1 r_2 r_3 > 1 \iff -\log r_1 - \log r_2 - \log r_3 < 0$ (Lab `FX_EDGES` sum `-0.1` $\implies$ Round 3 catches `-0.4 < -0.3`!).
 
   slides:
     - id: s1-relaxation-dijkstra
@@ -497,6 +498,115 @@ lesson:
           <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: CLRS 4e §22.3–22.4 (Dijkstra &amp; Relaxation) · DPV §4.4 · Kleinberg &amp; Tardos §4.4</text>
         </svg>
 
+    - id: s1b-dijkstra-bellman-trace
+      contentType: html
+      name: "Concrete Trace: Dijkstra Settled-Set Bug, Why +C Hack Fails & Bellman-Ford 4-Round Table"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg22e" cx="22%" cy="14%" r="86%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="62%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid22e" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg22e)"/>
+          <rect width="1600" height="900" fill="url(#grid22e)"/>
+
+          <text x="84" y="84" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">CONCRETE LAB GRAPH TRACE · S→A(4), S→B(5), B→A(−3), A→C(2), C→T(1), B→T(6)</text>
+          <text x="84" y="142" fill="#f6f1e7" font-family="Georgia,serif" font-size="44" font-weight="700">Why Dijkstra &amp; "+C Hack" Both Fail — And Why BF Needs V−1 Rounds!</text>
+          <line x1="84" y1="170" x2="1516" y2="170" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
+
+          <!-- Left: Dijkstra Trace + "+C Offset" Counterexample -->
+          <text x="84" y="218" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="19" font-weight="700">I. DIJKSTRA SETTLED-SET FAILURE ON LAB GRAPH</text>
+
+          <rect x="84" y="242" width="690" height="252" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(232,122,106,0.45)" stroke-width="1.6"/>
+          <text x="110" y="278" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15.5">1. Pop S(0): d[A]=4, d[B]=5 · settled = {S}</text>
+          <text x="110" y="316" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">2. Pop A(4): d[C]=6 · LOCKS A=4 PERMANENTLY!</text>
+          <text x="110" y="354" fill="#e4b363" font-family="ui-monospace,monospace" font-size="15.5">3. Pop B(5): sees B→A(−3) → 2 &lt; 4, SKIPPED (A settled!)</text>
+          <text x="110" y="392" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15.5">4. Pop C(6): d[T] = min(11, 6+1) = 7</text>
+          <text x="110" y="430" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="16" font-weight="700">5. Pop T(7): RETURNS T = 7  (TRUE OPT = 5!)</text>
+          <text x="110" y="470" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="17.5">Removing settled guard fixes A, but can blow up to O(2ⱽ)!</text>
+
+          <rect x="84" y="518" width="690" height="244" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(228,179,99,0.45)" stroke-width="1.6"/>
+          <text x="110" y="554" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17" font-weight="700">WHY "ADD +3 TO EVERY EDGE" FAILS COMPLETELY!</text>
+          <text x="110" y="594" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="18.5">Add +3 to all 6 edges so B→A becomes 0 ≥ 0:</text>
+          <text x="110" y="636" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="16.5">• 3-hop path S→A→C→T:   7 + 3·(+3) = 16  (WINS WRONGLY!)</text>
+          <text x="110" y="674" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16.5">• 4-hop path S→B→A→C→T: 5 + 4·(+3) = 17  (LOSES!)</text>
+          <text x="110" y="724" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="18.5">Constant shift penalizes extra hops — ONLY Johnson h(u)−h(v) works!</text>
+
+          <line x1="808" y1="204" x2="808" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <!-- Right: Bellman-Ford Worst-Case Reverse Edge Order Table -->
+          <text x="844" y="218" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">II. BELLMAN-FORD WORST-CASE REVERSE ORDER (V−1 = 4)</text>
+          <text x="844" y="254" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">Edge list order: B→T, C→T, A→C, B→A, S→B, S→A (reverse of OPT!)</text>
+
+          <rect x="844" y="276" width="672" height="38" rx="6" fill="rgba(18,24,37,0.92)" stroke="rgba(242,237,228,0.18)"/>
+          <text x="868" y="300" fill="#e4b363" font-family="ui-monospace,monospace" font-size="15" font-weight="700">ROUND</text>
+          <text x="1008" y="300" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="15" font-weight="700">S</text>
+          <text x="1088" y="300" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="15" font-weight="700">A</text>
+          <text x="1168" y="300" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="15" font-weight="700">B</text>
+          <text x="1248" y="300" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="15" font-weight="700">C</text>
+          <text x="1328" y="300" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15" font-weight="700">T</text>
+          <text x="1428" y="300" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15" font-weight="700">NEW OPT</text>
+
+          <rect x="844" y="322" width="672" height="46" rx="4" fill="rgba(148,163,184,0.06)"/>
+          <text x="868" y="351" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15.5">Init (0)</text>
+          <text x="1008" y="351" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16">0</text>
+          <text x="1088" y="351" text-anchor="middle" fill="#64748b" font-family="ui-monospace,monospace" font-size="16">∞</text>
+          <text x="1168" y="351" text-anchor="middle" fill="#64748b" font-family="ui-monospace,monospace" font-size="16">∞</text>
+          <text x="1248" y="351" text-anchor="middle" fill="#64748b" font-family="ui-monospace,monospace" font-size="16">∞</text>
+          <text x="1328" y="351" text-anchor="middle" fill="#64748b" font-family="ui-monospace,monospace" font-size="16">∞</text>
+          <text x="1428" y="351" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="14">S = 0</text>
+
+          <rect x="844" y="376" width="672" height="48" rx="4" fill="rgba(18,24,37,0.75)"/>
+          <text x="868" y="406" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">Round 1</text>
+          <text x="1008" y="406" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">0</text>
+          <text x="1088" y="406" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16">4</text>
+          <text x="1168" y="406" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">5</text>
+          <text x="1248" y="406" text-anchor="middle" fill="#64748b" font-family="ui-monospace,monospace" font-size="16">∞</text>
+          <text x="1328" y="406" text-anchor="middle" fill="#64748b" font-family="ui-monospace,monospace" font-size="16">∞</text>
+          <text x="1428" y="406" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="14">B locked</text>
+
+          <rect x="844" y="432" width="672" height="48" rx="4" fill="rgba(18,24,37,0.75)"/>
+          <text x="868" y="462" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">Round 2</text>
+          <text x="1008" y="462" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">0</text>
+          <text x="1088" y="462" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">2 ★</text>
+          <text x="1168" y="462" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16">5</text>
+          <text x="1248" y="462" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16">6</text>
+          <text x="1328" y="462" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16">11</text>
+          <text x="1428" y="462" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="14">B→A fixes A</text>
+
+          <rect x="844" y="488" width="672" height="48" rx="4" fill="rgba(18,24,37,0.75)"/>
+          <text x="868" y="518" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">Round 3</text>
+          <text x="1008" y="518" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">0</text>
+          <text x="1088" y="518" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16">2</text>
+          <text x="1168" y="518" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16">5</text>
+          <text x="1248" y="518" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">4 ★</text>
+          <text x="1328" y="518" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16">7</text>
+          <text x="1428" y="518" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="14">A→C fixes C</text>
+
+          <rect x="844" y="544" width="672" height="54" rx="6" fill="rgba(95,211,167,0.18)" stroke="#5fd3a7" stroke-width="2"/>
+          <text x="868" y="577" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">Round 4</text>
+          <text x="1008" y="577" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">0</text>
+          <text x="1088" y="577" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16">2</text>
+          <text x="1168" y="577" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16">5</text>
+          <text x="1248" y="577" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16">4</text>
+          <text x="1328" y="577" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">5 ★</text>
+          <text x="1428" y="577" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="14.5" font-weight="700">T = 5 OPT!</text>
+
+          <rect x="844" y="622" width="672" height="140" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(95,211,167,0.4)" stroke-width="1.5"/>
+          <text x="870" y="658" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">PATH-LENGTH INDUCTION IN ACTION:</text>
+          <text x="870" y="698" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="18.5">Each round propagates 1 more edge along S → B → A → C → T!</text>
+          <text x="870" y="734" fill="#e4b363" font-family="system-ui,sans-serif" font-size="18.5">4-edge optimal path converges on Round 4 = V − 1 (never misses!).</text>
+
+          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: CLRS 4e §22.1 &amp; §22.3 · Exact SP_EDGES trace in algorithm.js</text>
+        </svg>
+
     - id: s2-dag-bellman-arbitrage
       contentType: html
       name: "Linear DAG-SP O(V+E), Bellman-Ford O(VE) & FX Currency Arbitrage"
@@ -564,6 +674,76 @@ lesson:
 
           <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
           <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: CLRS 4e §22.1–22.2 · DPV §4.6–4.7 · Kleinberg &amp; Tardos §6.8 (Currency Arbitrage)</text>
+        </svg>
+
+    - id: s2b-dag-and-fx-trace
+      contentType: html
+      name: "Concrete DAG-SP Single-Pass Trace & FX Arbitrage V-th Round Cycle Detection"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg22f" cx="76%" cy="14%" r="86%">
+              <stop offset="0%" stop-color="#192136"/>
+              <stop offset="62%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid22f" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg22f)"/>
+          <rect width="1600" height="900" fill="url(#grid22f)"/>
+
+          <text x="84" y="84" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">CONCRETE TRACES · SINGLE-PASS DAG-SP &amp; FX NEGATIVE CYCLE DETECTION</text>
+          <text x="84" y="142" fill="#f6f1e7" font-family="Georgia,serif" font-size="44" font-weight="700">1-Pass DAG-SP on SP_EDGES &amp; Catching FX Arbitrage on Round V!</text>
+          <line x1="84" y1="170" x2="1516" y2="170" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
+
+          <!-- Left: Single-Pass DAG-SP on exact SP_EDGES -->
+          <text x="84" y="218" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">I. DAG-SP ON SP_EDGES IN 1 SINGLE PASS O(V + E)</text>
+          <text x="84" y="256" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">Notice SP_EDGES has ZERO cycles — Topological Order is S → B → A → C → T!</text>
+
+          <rect x="84" y="280" width="690" height="314" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(110,181,255,0.42)" stroke-width="1.6"/>
+          <text x="110" y="318" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700">Init: d = [ S:0, A:∞, B:∞, C:∞, T:∞ ]</text>
+          <text x="110" y="362" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16">1. Visit S(0): relax S→A(4), S→B(5)  ⇒ A=4, B=5</text>
+          <text x="110" y="406" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">2. Visit B(5): relax B→A(−3), B→T(6) ⇒ A=2!, T=11</text>
+          <text x="110" y="450" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16">3. Visit A(2): relax A→C(2)          ⇒ C=4</text>
+          <text x="110" y="494" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">4. Visit C(4): relax C→T(1)          ⇒ T=5 OPT!</text>
+          <text x="110" y="538" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16">5. Visit T(5): no outgoing edges → DONE in 6 relaxations!</text>
+          <text x="110" y="576" fill="#e4b363" font-family="system-ui,sans-serif" font-size="18">Every incoming edge into A (S→A and B→A) finishes BEFORE A!</text>
+
+          <rect x="84" y="616" width="690" height="146" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(95,211,167,0.4)" stroke-width="1.5"/>
+          <text x="110" y="652" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">ALGORITHM SELECTION CHEATSHEET:</text>
+          <text x="110" y="692" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">Unweighted → BFS O(V+E)  ·  DAG (any w) → Topo O(V+E)</text>
+          <text x="110" y="730" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">w ≥ 0 → Dijkstra O(E log V) · Neg + Cycles → BF O(VE)</text>
+
+          <line x1="808" y1="204" x2="808" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+
+          <!-- Right: Concrete FX_EDGES Bellman-Ford Trace -->
+          <text x="844" y="218" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="19" font-weight="700">II. FX_EDGES ARBITRAGE TRACE (V = 3, SUM = −0.1)</text>
+          <text x="844" y="256" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15.5">USD→EUR (−0.2), EUR→JPY (+0.3), JPY→USD (−0.2) ⇒ e^0.1 ≈ 1.105×!</text>
+
+          <rect x="844" y="280" width="672" height="330" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(232,122,106,0.48)" stroke-width="1.8"/>
+          <text x="870" y="318" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16">Init:    d = [ USD: 0.0,  EUR: ∞,    JPY: ∞ ]</text>
+          <line x1="870" y1="336" x2="1488" y2="336" stroke="rgba(242,237,228,0.12)"/>
+
+          <text x="870" y="374" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700">Round 1: EUR = 0−0.2 = −0.2 · JPY = +0.1 · USD = −0.1</text>
+          <text x="870" y="410" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15.5">         d = [ −0.1,  −0.2,  +0.1 ]  (1 full cycle = −0.1!)</text>
+          <line x1="870" y1="430" x2="1488" y2="430" stroke="rgba(242,237,228,0.12)"/>
+
+          <text x="870" y="468" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700">Round 2 (V−1): EUR = −0.3 · JPY = 0.0 · USD = −0.2</text>
+          <text x="870" y="504" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15.5">         d = [ −0.2,  −0.3,   0.0 ]  (drops another −0.1!)</text>
+          <line x1="870" y1="524" x2="1488" y2="524" stroke="rgba(232,122,106,0.35)"/>
+
+          <text x="870" y="564" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="17" font-weight="700">Round 3 (V-th CHECK): USD→EUR gives −0.2 − 0.2 = −0.4 &lt; −0.3!</text>
+          <text x="870" y="596" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16.5" font-weight="700">⇒ hasNegCycle = true (ARBITRAGE DETECTED!)</text>
+
+          <rect x="844" y="632" width="672" height="130" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(184,156,247,0.45)" stroke-width="1.5"/>
+          <text x="870" y="668" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">QUANT TRADING NOTE:</text>
+          <text x="870" y="706" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="18.5">$1,000,000 looped once USD→EUR→JPY→USD returns $1,105,171</text>
+          <text x="870" y="738" fill="#e4b363" font-family="system-ui,sans-serif" font-size="18">(+10.5% risk-free profit before exchange spreads &amp; latency!).</text>
+
+          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: CLRS 4e §22.1–22.2 · Kleinberg &amp; Tardos §6.8 · Exact FX_EDGES trace in algorithm.js</text>
         </svg>
 
     - id: s3-routing-engineering
@@ -869,6 +1049,42 @@ scenes:
       - { id: pt-s1-d, type: slide.point, at: { mark: s1-dijk }, target: { x: 0.25, y: 0.50 } }
       - { id: pt-s1-n, type: slide.point, at: { mark: s1-neg }, target: { x: 0.74, y: 0.50 } }
 
+  - id: dijkstra-vs-bellman-round-trace
+    chapter: "လက်တွေ့ ဂဏန်းတွက်ချက်မှု — Dijkstra အမှား၊ +C ထောင်ချောက်နဲ့ Bellman-Ford 4 Rounds"
+    narration: >-
+      [[mark:s1b-open]] Bellman-Ford သီအိုရီထဲ မဝင်ခင် ကျွန်တော်တို့ Live Lab ထဲက 5-node Graph ပေါ်မှာ
+      Dijkstra ဘယ်လို မှားသွားသလဲ၊ Edge တိုင်းကို အပေါင်း ၃ ပေါင်းလိုက်ရင် ဘာလို့ မရသလဲနဲ့
+      Bellman-Ford ဘာကြောင့် ၄ ကျော့အပြည့် လိုသလဲ လက်တွေ့ တွက်ကြည့်ကြမယ်။
+      [[mark:s1b-dj]] ဘယ်အပေါ် Dijkstra trace ကို ကြည့်ပါ။ S ကို ၀ နဲ့ စထုတ်ပြီး A ၄ နဲ့ B ၅ ကို
+      ရပါတယ်။ A ၄ က B ၅ ထက် ငယ်လို့ A ကို အရင်ထုတ်ပြီး settled set ထဲ အပြီးသတ် ပိတ်သိမ်းလိုက်ပါတယ်။
+      နောက်မှ B ၅ ထွက်လာတော့ B to A minus 3 ဟာ ၂ ပဲ ရှိပေမဲ့ A ကို settled ဖြစ်ပြီးသားမို့ ကျော်သွားပြီး
+      နောက်ဆုံး T equals 7 မှားထွက်သွားတာပါ။
+      [[mark:s1b-hack]] ဘယ်အောက်မှာ လူတိုင်း စဉ်းစားမိတတ်တဲ့ မေးခွန်း — Negative ပျောက်အောင် Edge တိုင်းကို
+      plus 3 ပေါင်းလိုက်ရင် မရဘူးလား။ မရပါဘူး။ 3-hop လမ်း S-A-C-T က plus 9 ပဲ တက်ပြီး ၁၆ ဖြစ်ချိန်မှာ
+      4-hop လမ်းအမှန် S-B-A-C-T က plus 12 တက်ပြီး ၁၇ ဖြစ်သွားလို့ အဖြေအမှန်ကို ဖျက်ဆီးပစ်ပါတယ်။
+      [[mark:s1b-bf]] ညာဘက်မှာတော့ Bellman-Ford ကို အဆိုးဆုံး edge အစီအစဉ် ပြောင်းပြန်နဲ့ စမ်းကြည့်ပါ။
+      Round 1 မှာ B ၅ မှန်၊ Round 2 မှာ B to A minus 3 ကြောင့် A ၂ မှန်၊ Round 3 မှာ C ၄ မှန်၊
+      နောက်ဆုံး Round 4 — V minus 1 ကျော့မြောက်မှာမှ T equals 5 အတိအကျ ရောက်လာပါတယ်။
+      [[mark:s1b-ind]] အကျော့တိုင်းမှာ အတိုဆုံးလမ်းပေါ်က Edge တစ်ကြောင်းစီ သေချာပေါက် မှန်သွားတာဟာ
+      Bellman-Ford Path-Length Induction ရဲ့ လက်တွေ့ သက်သေပဲ ဖြစ်ပါတယ်။
+    sources:
+      - {
+          title: "CLRS 4th ed. — §22.1 & §22.3 (Bellman-Ford vs Dijkstra Counterexample)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: close-s1, type: slide.close, at: { mark: s1b-open } }
+      - {
+          id: show-s1b,
+          type: slide.show,
+          at: { mark: s1b-open },
+          slideId: s1b-dijkstra-bellman-trace,
+        }
+      - { id: pt-s1b-dj, type: slide.point, at: { mark: s1b-dj }, target: { x: 0.28, y: 0.38 } }
+      - { id: pt-s1b-hk, type: slide.point, at: { mark: s1b-hack }, target: { x: 0.28, y: 0.70 } }
+      - { id: pt-s1b-bf, type: slide.point, at: { mark: s1b-bf }, target: { x: 0.74, y: 0.56 } }
+      - { id: pt-s1b-in, type: slide.point, at: { mark: s1b-ind }, target: { x: 0.74, y: 0.76 } }
+
   - id: dag-sp-bellman-and-arbitrage
     chapter: "DAG-SP O(V + E)၊ Bellman-Ford Path-Length Induction နဲ့ FX Arbitrage"
     narration: >-
@@ -888,9 +1104,6 @@ scenes:
       ကြောင်းပဲ ရှိနိုင်ပါတယ်။
       [[mark:wb-bot]] ဒါကြောင့် V minus 1 ကျော့ relax လုပ်ရင် O of VE နဲ့ အဖြေအမှန် အားလုံး ရပြီး၊
       V-th ကျော့ ထပ်စစ်လို့ ထပ်လျော့နေသေးရင် Negative Cycle ရှိကြောင်း ၁၀၀ ရာခိုင်နှုန်း သေချာသွားပါပြီ။
-      [[mark:open-lab]] ကဲ၊ ညာဘက် Live Interactive Lab ကို ဖွင့်ပြီး B to A minus 3 ထောင်ချောက်မှာ
-      Dijkstra ဘယ်လိုမှားပြီး Bellman-Ford ဘယ်လိုပြင်ပေးလဲ နှိပ်ကြည့်ကာ algorithm.js ထဲမှာ
-      Bellman-Ford နဲ့ FX Arbitrage detector ကို တိုက်ရိုက် ရေးထည့် စမ်းသပ်ကြည့်ကြရအောင်ပါ။
     sources:
       - {
           title: "CLRS 4th ed. — §22.1–22.2 (Bellman-Ford & DAG Shortest Paths)",
@@ -901,6 +1114,7 @@ scenes:
           url: "https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259",
         }
     actions:
+      - { id: close-s1b, type: slide.close, at: { mark: s2-open } }
       - { id: show-s2, type: slide.show, at: { mark: s2-open }, slideId: s2-dag-bellman-arbitrage }
       - { id: pt-s2-d, type: slide.point, at: { mark: s2-dag }, target: { x: 0.25, y: 0.44 } }
       - { id: pt-s2-f, type: slide.point, at: { mark: s2-fx }, target: { x: 0.74, y: 0.56 } }
@@ -934,7 +1148,41 @@ scenes:
           upsertIds: [bf-bot, bf-bot1, bf-bot2, bf-chk],
           drawMs: 1300,
         }
-      - { id: wb-close, type: whiteboard.apply, at: { mark: open-lab }, open: false }
+
+  - id: dag-topo-and-fx-cycle-trace
+    chapter: "DAG-SP တစ်ကျော့တည်း တွက်ချက်မှုနဲ့ FX Arbitrage Round 3 ဖမ်းမိပုံ"
+    narration: >-
+      [[mark:s2b-open]] အခု ကျွန်တော်တို့ Lab ထဲက SP_EDGES ပေါ် DAG-SP တစ်ကျော့တည်း ဘယ်လို
+      အလုပ်လုပ်သလဲနဲ့ FX_EDGES မှာ Round 3 က Arbitrage Negative Cycle ကို ဘယ်လို ဖမ်းသလဲ
+      ဂဏန်းအတိအကျနဲ့ စစ်ကြည့်ကြမယ်။
+      [[mark:s2b-dag]] ဘယ်ဘက်ကို ကြည့်ပါ။ SP_EDGES မှာ Cycle လုံးဝ မရှိလို့ Topological Order ဟာ
+      S, B, A, C, T ဖြစ်ပါတယ်။ B ဟာ A ထက် အရင်လာတာမို့ B ကို ဝင်တဲ့အခါ B to A minus 3 ကို relax
+      လုပ်ပြီး A equals 2 ဖြစ်သွားပြီးမှ A နဲ့ C ကို ဆက်ဝင်လို့ ၆ ကြိမ်တည်းနဲ့ exact T equals 5 ရပါတယ်။
+      [[mark:s2b-cheat]] ဒါကြောင့် အလုပ်ခွင်မှာ Graph အမျိုးအစား စစ်ပြီး ရွေးတတ်ရပါမယ် —
+      Unweighted ဆို BFS၊ DAG ဆို Topo ၁ ကျော့၊ w greater than or equal 0 ဆို Dijkstra၊
+      Negative plus Cycles ဆို Bellman-Ford ပါ။
+      [[mark:s2b-fx]] ညာဘက် FX_EDGES — USD to EUR minus 0.2၊ EUR to JPY plus 0.3၊ JPY to USD minus 0.2
+      ကို တစ်ကျော့ချင်း ကြည့်ပါ။ Cycle ပေါင်းလဒ် minus 0.1 ဆိုတာ တစ်ပတ်ပတ်တိုင်း ၁၀ ဒသမ ၅ ရာခိုင်နှုန်း
+      အမြတ်ထွက်နေတာပါ။
+      [[mark:s2b-r3]] Round 1 မှာ USD ဟာ minus 0.1၊ Round 2 မှာ USD ဟာ minus 0.2 နဲ့ EUR ဟာ minus 0.3
+      ဖြစ်သွားပါတယ်။ V-th ကျော့ Round 3 ထပ်စစ်တော့ USD to EUR က minus 0.4 less than minus 0.3
+      ထပ်လျော့နေသေးလို့ hasNegCycle true — Arbitrage ဖမ်းမိသွားပါပြီ။
+      [[mark:open-lab]] ကဲ၊ အခု ညာဘက် Live Interactive Lab ကို ဖွင့်ပြီး ပထမအပိုင်းမှာ B to A minus 3
+      ထောင်ချောက်ပေါ် Dijkstra T equals 7 မှားပုံနဲ့ Bellman-Ford T equals 5 မှန်ပုံကို တိုက်ရိုက်
+      နှိပ်စမ်းကြည့်ကြရအောင်ပါ။
+    sources:
+      - {
+          title: "CLRS 4th ed. — §22.1–22.2 · Kleinberg & Tardos §6.8 (Currency Arbitrage)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: wb-close, type: whiteboard.apply, at: { mark: s2b-open }, open: false }
+      - { id: show-s2b, type: slide.show, at: { mark: s2b-open }, slideId: s2b-dag-and-fx-trace }
+      - { id: pt-s2b-dg, type: slide.point, at: { mark: s2b-dag }, target: { x: 0.28, y: 0.48 } }
+      - { id: pt-s2b-ch, type: slide.point, at: { mark: s2b-cheat }, target: { x: 0.28, y: 0.76 } }
+      - { id: pt-s2b-fx, type: slide.point, at: { mark: s2b-fx }, target: { x: 0.74, y: 0.48 } }
+      - { id: pt-s2b-r3, type: slide.point, at: { mark: s2b-r3 }, target: { x: 0.74, y: 0.64 } }
+      - { id: close-s2b, type: slide.close, at: { mark: open-lab } }
       - id: wait-ready
         type: runtime.waitForReady
         at: { mark: open-lab }
@@ -957,8 +1205,8 @@ scenes:
         type: runtime.collapseDock
         at: { afterAction: expect-lab-title }
 
-  - id: live-dijkstra-vs-bellman-code
-    chapter: "လက်တွေ့ Lab — Negative-Edge Trap 7 → 5 နဲ့ FX Arbitrage ကုဒ်"
+  - id: live-negative-edge-exploration
+    chapter: "လက်တွေ့ Lab (၁) — Negative-Edge Trap (Dijkstra 7 vs Bellman-Ford 5)"
     narration: >-
       [[mark:l1-open]] ညာဘက် Live Lab အပေါ်ပိုင်း 5-Node Graph မှာ ရွှေရောင် B to A minus 3
       Negative Edge ကို ကြည့်ပါ။
@@ -967,16 +1215,10 @@ scenes:
       [[mark:l1-bf]] အခု Bellman-Ford ခလုတ်ကို နှိပ်လိုက်မယ် — B to A minus 3 ကို မှန်ကန်စွာ relax လုပ်ပြီး
       A ၂၊ C ၄၊ T ၅ ဆိုတဲ့ အတိုဆုံးလမ်းအမှန် အစိမ်းရောင် လင်းလာပါပြီ။
       [[mark:l1-r1]] အောက်ဘက်မှာ Run Solver နှိပ်ကြည့်မယ်။ လက်ရှိ stubbed ဖြစ်နေလို့ BF T က ၇ နဲ့
-      FX Cycle က NONE ပဲ ပြနေသေးပါတယ်။
-      [[mark:l1-sel]] အခု ဘယ်ဘက် algorithm.js ထဲက runBellmanFord ဖန်ရှင်ကို ကြည့်ပါ။
-      [[mark:l1-type]] Edge အားလုံးကို n minus 1 ကျော့ relax လုပ်ပြီး n-th ကျော့မှာ Negative Cycle
-      စစ်ပေးမယ့် Bellman-Ford အစစ်ကို အခုပဲ တိုက်ရိုက် ထည့်ရေးလိုက်မယ်။
-      [[mark:l1-r2]] ကဲ၊ Run Solver ပြန်နှိပ်ကြည့်မယ်။ [[mark:l1-res]] ကြည့်လိုက်ပါ။
-      Bellman-Ford ဟာ T ကို ၇ မှ ၅ အမှန်ပြင်ပေးလိုက်သလို FX Arbitrage Negative Cycle ကိုပါ
-      DETECTED လို့ ချက်ချင်း ဖမ်းမိသွားကြောင်း မျက်မြင် အတည်ပြုလိုက်ပါပြီ။
+      FX Cycle က NONE ပဲ ပြနေသေးတာ တွေ့ရပါမယ်။
     sources:
       - {
-          title: "CLRS 4th ed. — §22.1 (BELLMAN-FORD Algorithm)",
+          title: "CLRS 4th ed. — §22.3 (Dijkstra Negative-Edge Counterexample)",
           url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
         }
     actions:
@@ -1026,6 +1268,24 @@ scenes:
         target: { by: testId, value: dist-dijk }
         textContains: "7 (ERR)"
         retry: { maxAttempts: 3, delayMs: 250 }
+
+  - id: live-bellman-ford-code
+    chapter: "လက်တွေ့ Lab (၂) — Bellman-Ford O(VE) နဲ့ FX Negative-Cycle Detector ကုဒ်"
+    narration: >-
+      [[mark:l1-sel]] အခု ဒုတိယအပိုင်းမှာ ဘယ်ဘက် algorithm.js ထဲက runBellmanFord ဖန်ရှင်ကို
+      တိုက်ရိုက် ရေးသား အဆင့်မြှင့်ကြမယ်။
+      [[mark:l1-type]] Edge အားလုံးကို n minus 1 ကျော့ relax လုပ်ပြီး n-th ကျော့မှာ Negative Cycle
+      စစ်ပေးမယ့် Bellman-Ford အစစ်ကို အခုပဲ တိုက်ရိုက် ထည့်ရေးလိုက်မယ်။
+      [[mark:l1-r2]] ကဲ၊ Run Solver ပြန်နှိပ်ကြည့်မယ်။
+      [[mark:l1-res]] ကြည့်လိုက်ပါ။ Bellman-Ford ဟာ T ကို ၇ မှ ၅ အမှန်ပြင်ပေးလိုက်သလို
+      FX Arbitrage Negative Cycle ကိုပါ DETECTED လို့ ချက်ချင်း ဖမ်းမိသွားကြောင်း မျက်မြင်
+      အတည်ပြုလိုက်ပါပြီ။
+    sources:
+      - {
+          title: "CLRS 4th ed. — §22.1 (BELLMAN-FORD Algorithm)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
       - id: sel-bf
         type: editor.select
         at: { mark: l1-sel }

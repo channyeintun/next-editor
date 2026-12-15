@@ -436,7 +436,20 @@ lesson:
           4. **Recurrence:** $T(n) = 2T(n/2) + O(n) = O(n \log n)$!
         - **Inverse FFT:** Identical algorithm replacing $\omega_n$ with $\omega_n^{-1}$ and dividing by $n$!
 
-        ## 4. Production Engineering
+        ## 4. Concrete Numerical Hand-Traces (Exact Lab Values)
+        - **Extended Euclid `extGcd(17, 3120)` → Private Key $d = 2753$:**
+          - $3120 = 183 \cdot 17 + 9$, $17 = 1 \cdot 9 + 8$, $9 = 1 \cdot 8 + 1$, $8 = 8 \cdot 1 + 0$.
+          - Back-substitute: $1 = 9 - (17 - 9) = 2 \cdot 9 - 17 = 2(3120 - 183 \cdot 17) - 17 = 2 \cdot 3120 - 367 \cdot 17$.
+          - Normalize mod $3120$: $d = -367 + 3120 = \mathbf{2753}$ ($17 \times 2753 = 46801 = 15 \times 3120 + 1$).
+        - **Binary Exponentiation `modPow(42, 17, 3233)` ($17 = 10001_2$):**
+          - $42^1 = 42$, $42^2 = 1764$, $42^4 \equiv 1550$, $42^8 \equiv 381$, $42^{16} \equiv 2909 \pmod{3233}$.
+          - Multiply bits $16 + 1$: $42 \times 2909 \bmod 3233 = 122178 \bmod 3233 = \mathbf{2557}$!
+        - **4-Point Cooley-Tukey Butterfly on `POLY_A = [1, 2, 3, 4]` ($\omega_4 = i$):**
+          - $E(y) = 1 + 3y \implies E(1)=4, E(-1)=-2$; $O(y) = 2 + 4y \implies O(1)=6, O(-1)=-2$.
+          - Butterfly: $A(1) = 4+6 = \mathbf{10}$, $A(-1) = 4-6 = \mathbf{-2}$, $A(i) = -2 + i(-2) = \mathbf{-2 - 2i}$, $A(-i) = \mathbf{-2 + 2i}$.
+          - Convolution `POLY_A × POLY_B` ($n = 8$ padded): $\mathbf{[2, 5, 8, 12, 6, 3, 4]}$.
+
+        ## 5. Production Engineering
         - **NTT (Number Theoretic Transform):** Exact FFT in $\mathbb{Z}_p$ using primitive roots modulo NTT-friendly primes ($p = 998244353$) — zero floating-point error, powering Big-Int multiplication & Post-Quantum Kyber/ML-KEM!
         - **Constant-Time Crypto:** Always use OAEP padding & Montgomery Ladder to prevent timing side-channel attacks.
 
@@ -540,6 +553,185 @@ lesson:
 
           <line x1="80" y1="826" x2="1520" y2="826" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
           <text x="80" y="860" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">SOURCES: DPV Ch. 1 (§1.2–1.4) &amp; §2.6 · CLRS 4e Ch. 30–31 · Cooley &amp; Tukey (1965)</text>
+        </svg>
+
+    - id: s1b-euclid-rsa-hand-trace
+      contentType: html
+      name: "Concrete Hand-Trace — Extended Euclid (d=2753) & Repeated Squaring (42^17 ≡ 2557)"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg26d" cx="20%" cy="10%" r="92%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="56%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid26d" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg26d)"/>
+          <rect width="1600" height="900" fill="url(#grid26d)"/>
+
+          <text x="80" y="74" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="3">CONCRETE NUMBER-THEORY TRACE · EXACT LAB RSA PARAMETERS</text>
+          <text x="80" y="132" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="38" font-weight="700">Extended Euclid ဖြင့် d = 2753 ရှာပုံ နဲ့ Binary Squaring ဖြင့် 42¹⁷ ≡ 2557 တွက်ပုံ</text>
+          <line x1="80" y1="158" x2="1520" y2="158" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Left column: Extended Euclid extGcd(17, 3120) -->
+          <text x="80" y="206" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">01 · EXTENDED EUCLID: FIND d = 17⁻¹ mod 3120</text>
+          <rect x="80" y="226" width="690" height="562" rx="12" fill="rgba(18,24,37,0.88)" stroke="rgba(242,237,228,0.14)" stroke-width="1.2"/>
+          <g font-family="ui-monospace,monospace" font-size="16">
+            <text x="108" y="266" fill="#e4b363" font-weight="700">A) EUCLID DIVISION CHAIN (DOWN)</text>
+            <text x="108" y="308" fill="#f6f1e7">1.  3120 = 183 × 17 + 9     →   9 = 3120 − 183·17</text>
+            <text x="108" y="344" fill="#f6f1e7">2.    17 =   1 ×  9 + 8     →   8 =   17 −   1·9</text>
+            <text x="108" y="380" fill="#5fd3a7" font-weight="700">3.     9 =   1 ×  8 + 1     →   1 =    9 −   1·8</text>
+            <text x="108" y="416" fill="#94a3b8">4.     8 =   8 ×  1 + 0     ⇒   gcd(17, 3120) = 1 ✓</text>
+
+            <line x1="104" y1="446" x2="746" y2="446" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+            <text x="108" y="486" fill="#6eb5ff" font-weight="700">B) BÉZOUT BACK-SUBSTITUTION (UP)</text>
+            <text x="108" y="528" fill="#cbd5e1">1 = 9 − 8</text>
+            <text x="108" y="562" fill="#cbd5e1">  = 9 − (17 − 9)            = 2·9 − 17</text>
+            <text x="108" y="596" fill="#cbd5e1">  = 2·(3120 − 183·17) − 17</text>
+            <text x="108" y="634" fill="#e4b363" font-size="18" font-weight="700">  = 2·3120 − 367·17         ⇒  x = −367</text>
+
+            <rect x="108" y="664" width="636" height="96" rx="10" fill="rgba(95,211,167,0.12)" stroke="#5fd3a7" stroke-width="1.4"/>
+            <text x="132" y="700" fill="#5fd3a7" font-size="18" font-weight="700">d = (−367 + 3120) mod 3120 = 2753!</text>
+            <text x="132" y="736" fill="#f6f1e7" font-size="15.5">Check: 17 × 2753 = 46,801 = 15 × 3120 + 1 ≡ 1 (mod 3120)</text>
+          </g>
+
+          <!-- Right column: Binary Exponentiation 42^17 mod 3233 -->
+          <text x="820" y="206" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">02 · BINARY EXPONENTIATION: 42¹⁷ mod 3233</text>
+          <rect x="820" y="226" width="700" height="562" rx="12" fill="rgba(18,24,37,0.88)" stroke="rgba(242,237,228,0.14)" stroke-width="1.2"/>
+          <g font-family="ui-monospace,monospace" font-size="15.5">
+            <text x="848" y="266" fill="#f6f1e7" font-weight="700">Exponent e = 17 = 16 + 1 = (10001)₂  → Only 4 squarings!</text>
+            <line x1="844" y1="286" x2="1494" y2="286" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+            <text x="848" y="320" fill="#e4b363" font-weight="700">POWER</text>
+            <text x="954" y="320" fill="#e4b363" font-weight="700">BIT</text>
+            <text x="1020" y="320" fill="#e4b363" font-weight="700">MODULAR SQUARING (mod 3233)</text>
+            <line x1="844" y1="336" x2="1494" y2="336" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+
+            <rect x="844" y="348" width="650" height="44" rx="7" fill="rgba(95,211,167,0.12)" stroke="rgba(95,211,167,0.4)" stroke-width="1"/>
+            <text x="854" y="376" fill="#5fd3a7" font-weight="700">42¹</text><text x="962" y="376" fill="#5fd3a7" font-weight="700">1</text><text x="1020" y="376" fill="#f6f1e7">base = 42               → KEEP (res = 42)</text>
+
+            <text x="854" y="424" fill="#94a3b8">42²</text><text x="962" y="424" fill="#94a3b8">0</text><text x="1020" y="424" fill="#cbd5e1">42²   = 1,764           ≡ 1764</text>
+            <text x="854" y="468" fill="#94a3b8">42⁴</text><text x="962" y="468" fill="#94a3b8">0</text><text x="1020" y="468" fill="#cbd5e1">1764² = 3,111,696       ≡ 1550</text>
+            <text x="854" y="512" fill="#94a3b8">42⁸</text><text x="962" y="512" fill="#94a3b8">0</text><text x="1020" y="512" fill="#cbd5e1">1550² = 2,402,500       ≡  381</text>
+
+            <rect x="844" y="534" width="650" height="44" rx="7" fill="rgba(95,211,167,0.12)" stroke="rgba(95,211,167,0.4)" stroke-width="1"/>
+            <text x="854" y="562" fill="#5fd3a7" font-weight="700">42¹⁶</text><text x="962" y="562" fill="#5fd3a7" font-weight="700">1</text><text x="1020" y="562" fill="#f6f1e7">381²  = 145,161         ≡ 2909  → KEEP!</text>
+
+            <line x1="844" y1="600" x2="1494" y2="600" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+            <rect x="844" y="618" width="650" height="82" rx="10" fill="rgba(228,179,99,0.13)" stroke="#e4b363" stroke-width="1.4"/>
+            <text x="868" y="652" fill="#e4b363" font-size="18" font-weight="700">c = 42¹⁶ · 42¹ ≡ 2909 × 42 = 122,178 ≡ 2557!</text>
+            <text x="868" y="684" fill="#f6f1e7" font-size="15">(122,178 = 37 × 3233 + 2557 · Decrypt 2557²⁷⁵³ ≡ 42!)</text>
+
+            <text x="848" y="742" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• 2048-bit RSA Key မှာတောင် 2²⁰⁴⁸ ကြိမ် မမြှောက်ရဘဲ အဆင့် ၂၀၄၈ တည်း O(log e)!</text>
+          </g>
+
+          <line x1="80" y1="826" x2="1520" y2="826" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="80" y="860" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">SOURCES: DPV §1.2–1.4 (Extended Euclid &amp; RSA) · CLRS 4e §31.2, §31.6–31.7</text>
+        </svg>
+
+    - id: s2b-fft-4point-butterfly-trace
+      contentType: html
+      name: "Concrete Hand-Trace — 4-Point Cooley-Tukey Butterfly on POLY_A = [1, 2, 3, 4]"
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
+          <defs>
+            <radialGradient id="bg26e" cx="20%" cy="10%" r="92%">
+              <stop offset="0%" stop-color="#182236"/>
+              <stop offset="56%" stop-color="#0d1320"/>
+              <stop offset="100%" stop-color="#080c14"/>
+            </radialGradient>
+            <pattern id="grid26e" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
+            </pattern>
+            <marker id="ar26e-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#6eb5ff"/>
+            </marker>
+            <marker id="ar26e-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#e4b363"/>
+            </marker>
+          </defs>
+          <rect width="1600" height="900" fill="url(#bg26e)"/>
+          <rect width="1600" height="900" fill="url(#grid26e)"/>
+
+          <text x="80" y="74" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="3">CONCRETE FFT TRACE · 4-POINT BUTTERFLY &amp; LAB POLYNOMIAL PRODUCT</text>
+          <text x="80" y="132" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="38" font-weight="700">POLY_A = 1 + 2x + 3x² + 4x³ ကို 4-Point Butterfly နဲ့ လက်တွေ့ချတွက်ခြင်း</text>
+          <line x1="80" y1="158" x2="1520" y2="158" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+
+          <!-- Top butterfly diagram (full width) -->
+          <text x="80" y="206" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">01 · COOLEY-TUKEY 4-POINT BUTTERFLY (ω₄ = i, ROOTS {1, i, −1, −i})</text>
+          <rect x="80" y="226" width="1440" height="330" rx="12" fill="rgba(18,24,37,0.88)" stroke="rgba(242,237,228,0.14)" stroke-width="1.2"/>
+
+          <g transform="translate(110, 254)" font-family="ui-monospace,monospace">
+            <!-- Stage 1: Split Even/Odd -->
+            <text x="0" y="22" fill="#94a3b8" font-size="14" font-weight="700">1. EVEN / ODD SPLIT</text>
+            <rect x="0" y="40" width="236" height="92" rx="8" fill="rgba(110,181,255,0.12)" stroke="#6eb5ff" stroke-width="1.5"/>
+            <text x="118" y="74" text-anchor="middle" fill="#6eb5ff" font-size="17" font-weight="700">E(y) = 1 + 3y</text>
+            <text x="118" y="108" text-anchor="middle" fill="#cbd5e1" font-size="15">coeffs [1, 3]</text>
+
+            <rect x="0" y="158" width="236" height="92" rx="8" fill="rgba(228,179,99,0.12)" stroke="#e4b363" stroke-width="1.5"/>
+            <text x="118" y="192" text-anchor="middle" fill="#e4b363" font-size="17" font-weight="700">O(y) = 2 + 4y</text>
+            <text x="118" y="226" text-anchor="middle" fill="#cbd5e1" font-size="15">coeffs [2, 4]</text>
+
+            <!-- Arrows Stage 1 -> 2 -->
+            <line x1="242" y1="86" x2="314" y2="86" stroke="#6eb5ff" stroke-width="2.4" marker-end="url(#ar26e-b)"/>
+            <line x1="242" y1="204" x2="314" y2="204" stroke="#e4b363" stroke-width="2.4" marker-end="url(#ar26e-g)"/>
+
+            <!-- Stage 2: 2-Point Sub-FFTs -->
+            <text x="324" y="22" fill="#94a3b8" font-size="14" font-weight="700">2. 2-PT FFT AT {+1, −1}</text>
+            <rect x="324" y="40" width="256" height="42" rx="7" fill="#151d2e" stroke="#6eb5ff" stroke-width="1.4"/>
+            <text x="452" y="67" text-anchor="middle" fill="#f6f1e7" font-size="16" font-weight="700">E[0] = E(1)  =  4</text>
+            <rect x="324" y="90" width="256" height="42" rx="7" fill="#151d2e" stroke="#6eb5ff" stroke-width="1.4"/>
+            <text x="452" y="117" text-anchor="middle" fill="#f6f1e7" font-size="16" font-weight="700">E[1] = E(−1) = −2</text>
+
+            <rect x="324" y="158" width="256" height="42" rx="7" fill="#151d2e" stroke="#e4b363" stroke-width="1.4"/>
+            <text x="452" y="185" text-anchor="middle" fill="#f6f1e7" font-size="16" font-weight="700">O[0] = O(1)  =  6</text>
+            <rect x="324" y="208" width="256" height="42" rx="7" fill="#151d2e" stroke="#e4b363" stroke-width="1.4"/>
+            <text x="452" y="235" text-anchor="middle" fill="#f6f1e7" font-size="16" font-weight="700">O[1] = O(−1) = −2</text>
+
+            <!-- Butterfly crossover lines Stage 2 -> 3 -->
+            <line x1="586" y1="61" x2="720" y2="61" stroke="#6eb5ff" stroke-width="2"/>
+            <line x1="586" y1="61" x2="720" y2="179" stroke="#6eb5ff" stroke-width="1.6" stroke-dasharray="5 4"/>
+            <line x1="586" y1="179" x2="720" y2="61" stroke="#e4b363" stroke-width="1.6" stroke-dasharray="5 4"/>
+            <line x1="586" y1="179" x2="720" y2="179" stroke="#e4b363" stroke-width="2"/>
+
+            <line x1="586" y1="111" x2="720" y2="111" stroke="#5fd3a7" stroke-width="2"/>
+            <line x1="586" y1="111" x2="720" y2="229" stroke="#5fd3a7" stroke-width="1.6" stroke-dasharray="5 4"/>
+            <line x1="586" y1="229" x2="720" y2="111" stroke="#b89cf7" stroke-width="1.6" stroke-dasharray="5 4"/>
+            <line x1="586" y1="229" x2="720" y2="229" stroke="#b89cf7" stroke-width="2"/>
+            <text x="652" y="274" text-anchor="middle" fill="#e4b363" font-size="14" font-weight="700">t₀=1·6=6 · t₁=i·(−2)=−2i</text>
+
+            <!-- Stage 3: Final 4-Point DFT Outputs -->
+            <text x="728" y="22" fill="#5fd3a7" font-size="14" font-weight="700">3. BUTTERFLY OUTPUTS  y[k] = E[k] ± ωᵏ·O[k]</text>
+            <rect x="728" y="40" width="632" height="42" rx="7" fill="rgba(95,211,167,0.12)" stroke="#5fd3a7" stroke-width="1.4"/>
+            <text x="748" y="67" fill="#5fd3a7" font-size="16" font-weight="700">y[0] = A( 1) =  4 +  6  =  10      (check: 1+2+3+4 = 10 ✓)</text>
+
+            <rect x="728" y="90" width="632" height="42" rx="7" fill="rgba(184,156,247,0.12)" stroke="#b89cf7" stroke-width="1.4"/>
+            <text x="748" y="117" fill="#b89cf7" font-size="16" font-weight="700">y[1] = A( i) = −2 − 2i             (check: 1+2i−3−4i = −2−2i ✓)</text>
+
+            <rect x="728" y="158" width="632" height="42" rx="7" fill="rgba(95,211,167,0.12)" stroke="#5fd3a7" stroke-width="1.4"/>
+            <text x="748" y="185" fill="#5fd3a7" font-size="16" font-weight="700">y[2] = A(−1) =  4 −  6  =  −2      (check: 1−2+3−4 = −2 ✓)</text>
+
+            <rect x="728" y="208" width="632" height="42" rx="7" fill="rgba(184,156,247,0.12)" stroke="#b89cf7" stroke-width="1.4"/>
+            <text x="748" y="235" fill="#b89cf7" font-size="16" font-weight="700">y[3] = A(−i) = −2 + 2i             (check: 1−2i−3+4i = −2+2i ✓)</text>
+          </g>
+
+          <!-- Bottom section: Exact Lab Convolution Verification -->
+          <text x="80" y="600" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">02 · LAB POLYNOMIAL CONVOLUTION VERIFICATION (ZERO-PAD TO n = 8)</text>
+          <rect x="80" y="620" width="1440" height="170" rx="12" fill="rgba(18,24,37,0.88)" stroke="rgba(95,211,167,0.34)" stroke-width="1.3"/>
+          <g font-family="ui-monospace,monospace">
+            <text x="112" y="660" fill="#f6f1e7" font-size="18" font-weight="700">A(x)·B(x) = (1 + 2x + 3x² + 4x³) · (2 + 1x + 0x² + 1x³)  →  deg 6 &lt; n = 8 (pad with zeros!)</text>
+            <text x="112" y="700" fill="#6eb5ff" font-size="16.5">c₀=2  ·  c₁=1+4=5  ·  c₂=2+6=8  ·  c₃ = 1·1 + 2·0 + 3·1 + 4·2 = 12  ·  c₄=6  ·  c₅=3  ·  c₆=4</text>
+            <text x="112" y="746" fill="#5fd3a7" font-size="19" font-weight="700">Exact Product = [ 2, 5, 8, 12, 6, 3, 4 ]  ·  Why pad to n=8? Prevents Cyclic Wrap-Around Aliasing!</text>
+          </g>
+
+          <line x1="80" y1="826" x2="1520" y2="826" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
+          <text x="80" y="860" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">SOURCES: DPV §2.6 (FFT Butterfly) · CLRS 4e §30.2 (RECURSIVE-FFT &amp; Zero Padding)</text>
         </svg>
 
     - id: s2-ntt-crypto-dsp
@@ -849,10 +1041,46 @@ scenes:
       - { id: pt-roots, type: slide.point, at: { mark: s1-roots }, target: { x: 0.67, y: 0.44 } }
       - { id: pt-pipe, type: slide.point, at: { mark: s1-pipe }, target: { x: 0.72, y: 0.74 } }
 
-  - id: cooley-tukey-proof-and-lab
+  - id: euclid-rsa-numerical-trace
+    chapter: "လက်တွေ့ ဂဏန်းချတွက်ခြင်း — Extended Euclid d = 2753 နဲ့ Binary Squaring 42¹⁷"
+    narration: >-
+      [[mark:t1-open]] FFT Whiteboard သက်သေပြချက် မသွားခင် Lab ထဲက RSA ကိန်းအစစ်တွေ ဘယ်လို ထွက်လာသလဲ
+      Extended Euclid နဲ့ Repeated Squaring ကို လက်နဲ့ ဂဏန်းအတိအကျ ချတွက်ကြည့်မယ်။
+      [[mark:t1-euc]] ဘယ်ဘက်မှာ e equals 17 ရဲ့ Modular Inverse ကို φ equals 3120 နဲ့ ရှာကြည့်ပါ —
+      ၃၁၂၀ ကို ၁၇ နဲ့ စားရင် အကြွင်း ၉၊ ၁၇ ကို ၉ နဲ့ စားရင် ၈၊ ၉ ကို ၈ နဲ့ စားရင် ၁ ရပြီး gcd ညီမျှခြင်း ၁ ဖြစ်ပါတယ်။
+      [[mark:t1-bez]] အဲဒီ အကြွင်း ၁ ကနေ အပေါ် ပြန်အစားသွင်းလိုက်ရင် ၁ ညီမျှခြင်း ၂ အမြှောက် ၃၁၂၀ အနုတ် ၃၆၇ အမြှောက် ၁၇
+      ဖြစ်လာပါတယ်။ အနုတ် ၃၆၇ ကို ၃၁၂၀ ပေါင်းလိုက်ရင် Private key d equals 2753 တိတိကျကျ ထွက်လာပြီး ၁၇ အမြှောက် ၂၇၅၃ ဟာ
+      ၃၁၂၀ နဲ့ စားရင် အကြွင်း ၁ ဖြစ်ပါတယ်။
+      [[mark:t1-sq]] ညာဘက်မှာ m equals 42 ကို ၁၇ ထပ်တင်ဖို့ ၁၇ ကို Binary 10001 လို့ ခွဲရေးလိုက်ပါ — ၁၆ အပေါင်း ၁ ပါ။
+      နှစ်ထပ် ၄ ခါတည်း တင်သွားရုံနဲ့ ၄၂ နှစ်ထပ် ၁၇၆၄၊ ၄ ထပ် ၁၅၅၀၊ ၈ ထပ် ၃၈၁၊ ၁၆ ထပ် ၂၉၀၉ ရလာပါတယ်။
+      [[mark:t1-res]] နောက်ဆုံး Bit 1 ဖြစ်တဲ့ ၁၆ ထပ် ၂၉၀၉ နဲ့ ၁ ထပ် ၄၂ ကို မြှောက်ပြီး ၃၂၃၃ နဲ့ Modulo ယူလိုက်တာနဲ့
+      Ciphertext ၂၅၅၇ တိတိကျကျ ထွက်လာပါပြီ — 2048-bit RSA မှာတောင် O of log e အဆင့်တည်းပဲ ကြာတာ ဒီနည်းကြောင့်ပါ။
+    sources:
+      - {
+          title: "DPV — Algorithms, §1.2–1.4 (Extended Euclid & RSA Modular Exponentiation)",
+          url: "https://people.eecs.berkeley.edu/~vazirani/algorithms/chap1.pdf",
+        }
+      - {
+          title: "CLRS 4th ed. — §31.2 & §31.6–31.7 (EXTENDED-EUCLID & MODULAR-EXPONENTIATION)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: close-s1, type: slide.close, at: { mark: t1-open } }
+      - {
+          id: show-s1b,
+          type: slide.show,
+          at: { mark: t1-open },
+          slideId: s1b-euclid-rsa-hand-trace,
+        }
+      - { id: pt-t1-euc, type: slide.point, at: { mark: t1-euc }, target: { x: 0.27, y: 0.39 } }
+      - { id: pt-t1-bez, type: slide.point, at: { mark: t1-bez }, target: { x: 0.27, y: 0.72 } }
+      - { id: pt-t1-sq, type: slide.point, at: { mark: t1-sq }, target: { x: 0.72, y: 0.48 } }
+      - { id: pt-t1-res, type: slide.point, at: { mark: t1-res }, target: { x: 0.72, y: 0.72 } }
+
+  - id: cooley-tukey-proof-whiteboard
     chapter: "Whiteboard သက်သေပြချက် — Cooley-Tukey Even/Odd Split နဲ့ Butterfly Recurrence"
     narration: >-
-      [[mark:wb-open]] Complex Roots of Unity တွေက ဘာကြောင့် Divide-and-Conquer FFT ကို O of n log n
+      [[mark:wb-open]] အခု Complex Roots of Unity တွေက ဘာကြောင့် Divide-and-Conquer FFT ကို O of n log n
       ဖြစ်စေသလဲ — Whiteboard ပေါ်မှာ Cooley-Tukey Butterfly သက်သေပြချက်ကို ရေးကြမယ်။
       [[mark:wb-b1]] ပထမအဆင့် — Polynomial A of x ကို စုံဂဏန်းကိန်း E of x squared နဲ့ မဂဏန်းကိန်း
       x times O of x squared ဆိုပြီး ၂ ပိုင်း ခွဲလိုက်မယ်။ Roots of Unity n ခုကို နှစ်ထပ်တင်လိုက်ရင်
@@ -863,8 +1091,6 @@ scenes:
       [[mark:wb-bot]] အဲဒါကြောင့် y of k ဟာ E plus t ဖြစ်ပြီး y of k plus n over 2 ဟာ E minus t ဖြစ်တဲ့
       Butterfly Combine က O of n တည်း ကြာပြီး Master Theorem အရ T of n equals 2 T of n over 2 plus O of n
       ညီမျှခြင်း O of n log n ရရှိပါတယ်။ Inverse FFT မှာတော့ ω inverse သုံးပြီး n နဲ့ ပြန်စားရုံပါပဲ။
-      [[mark:open-lab]] အခု Interactive Unit-Circle Roots of Unity၊ RSA Round-Trip နဲ့ Butterfly FFT Lab ကို ဖွင့်ပြီး
-      ω ၈ ခု နှစ်ထပ်တင်ရင် ၄ ခု ဖြစ်သွားပုံကို ကြည့်ကာ Cooley-Tukey FFT ကုဒ်ကို ကိုယ်တိုင် ရေးသား စမ်းသပ်ကြမယ်။
     sources:
       - {
           title: "DPV — Algorithms, §2.6 (The Fast Fourier Transform)",
@@ -875,7 +1101,7 @@ scenes:
           url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
         }
     actions:
-      - { id: close-s1, type: slide.close, at: { mark: wb-open } }
+      - { id: close-s1b, type: slide.close, at: { mark: wb-open } }
       - {
           id: wb-title,
           type: whiteboard.apply,
@@ -905,7 +1131,43 @@ scenes:
           upsertIds: [ft-bot, ft-bot1, ft-bot2, ft-bot3],
           drawMs: 1300,
         }
-      - { id: wb-close, type: whiteboard.apply, at: { mark: open-lab }, open: false }
+
+  - id: fft-4point-butterfly-hand-trace
+    chapter: "လက်တွေ့ Butterfly ချတွက်ခြင်း — POLY_A 4-Point FFT နဲ့ Lab ဖွင့်ခြင်း"
+    narration: >-
+      [[mark:t2-open]] Whiteboard ပေါ်က Butterfly ဖော်မြူလာကို ကျွန်တော်တို့ Lab ထဲက POLY_A ဖြစ်တဲ့
+      1 plus 2x plus 3x squared plus 4x cubed ပေါ်မှာ 4-point FFT နဲ့ တကယ် ဂဏန်းချတွက်ကြည့်မယ်။
+      [[mark:t2-sp]] အဆင့် ၁ မှာ စုံကိန်း E of y ညီမျှခြင်း 1 plus 3y နဲ့ မကိန်း O of y ညီမျှခြင်း 2 plus 4y ခွဲပြီး
+      အဆင့် ၂ မှာ plus 1 နဲ့ minus 1 မှာ တွက်လိုက်ရင် E က ၄ နဲ့ minus 2၊ O က ၆ နဲ့ minus 2 ရလာပါတယ်။
+      [[mark:t2-bf]] အဆင့် ၃ Butterfly မှာ ω sub 4 ဟာ i ဖြစ်လို့ k equals 0 အတွက် ၄ အပေါင်းအနုတ် ၆ က ၁၀ နဲ့ minus 2 ကို
+      တစ်ချက်တည်း ပေးပြီး k equals 1 အတွက် minus 2 အပေါင်းအနုတ် minus 2i က minus 2 minus 2i နဲ့ minus 2 plus 2i ကို
+      တိုက်ရိုက် အစားသွင်းတွက်တာနဲ့ တစ်ထပ်တည်း ညီအောင် ထုတ်ပေးပါတယ်။
+      [[mark:t2-pad]] အောက်ဘက်မှာ POLY_A နဲ့ POLY_B မြှောက်လဒ်ကို ကြည့်ပါ — Degree 6 ဖြစ်လို့ Cyclic Aliasing မဖြစ်အောင်
+      2 ပါဝါ n equals 8 အထိ Zero-pad လုပ်ရပြီး တိကျတဲ့ မြှောက်လဒ် 2, 5, 8, 12, 6, 3, 4 ထွက်လာမှာ ဖြစ်ပါတယ်။
+      [[mark:open-lab]] အခု Interactive Unit-Circle Roots of Unity၊ RSA Round-Trip နဲ့ Butterfly FFT Lab ကို ဖွင့်ပြီး
+      ω ၈ ခု နှစ်ထပ်တင်ရင် ၄ ခု ဖြစ်သွားပုံကို ကြည့်ကာ Cooley-Tukey FFT ကုဒ်ကို အဆင့်နှစ်ဆင့်ခွဲပြီး
+      ကိုယ်တိုင် ရေးသား စမ်းသပ်ကြမယ်။
+    sources:
+      - {
+          title: "DPV — Algorithms, §2.6 (4-Point FFT Butterfly Trace)",
+          url: "https://people.eecs.berkeley.edu/~vazirani/algorithms/chap2.pdf",
+        }
+      - {
+          title: "CLRS 4th ed. — §30.1–30.2 (Zero-Padding & DFT Evaluation)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - { id: wb-close, type: whiteboard.apply, at: { mark: t2-open }, open: false }
+      - {
+          id: show-s2b,
+          type: slide.show,
+          at: { mark: t2-open },
+          slideId: s2b-fft-4point-butterfly-trace,
+        }
+      - { id: pt-t2-sp, type: slide.point, at: { mark: t2-sp }, target: { x: 0.30, y: 0.44 } }
+      - { id: pt-t2-bf, type: slide.point, at: { mark: t2-bf }, target: { x: 0.72, y: 0.44 } }
+      - { id: pt-t2-pad, type: slide.point, at: { mark: t2-pad }, target: { x: 0.50, y: 0.78 } }
+      - { id: close-s2b, type: slide.close, at: { mark: open-lab } }
       - id: wait-ready
         type: runtime.waitForReady
         at: { mark: open-lab }
@@ -928,27 +1190,21 @@ scenes:
         type: runtime.collapseDock
         at: { afterAction: expect-lab-title }
 
-  - id: live-roots-rsa-and-fft-code
-    chapter: "လက်တွေ့ Lab — Unit Circle Halving၊ RSA 42→2557→42 နဲ့ Cooley-Tukey FFT ကုဒ်"
+  - id: live-roots-and-rsa-exploration
+    chapter: "လက်တွေ့ Lab အပိုင်း ၁ — Unit Circle Halving နဲ့ RSA 42→2557→42 Baseline"
     narration: >-
       [[mark:l1-open]] ညာဘက် Live Lab အပေါ်ပိုင်း Unit Circle မှာ 8th Roots of Unity ω 0 ကနေ ω 7 အထိ ၈ မှတ်ကို
-      မြင်နေရပါပြီ။
+      မြင်နေရပါပြီ။ အရင်ဆုံး Complex Unit Circle ရဲ့ Symmetry နှစ်ခုကို ကိုယ်တိုင် နှိပ်စမ်းကြည့်မယ်။
       [[mark:l1-pair]] Pairs ခလုတ်ကို နှိပ်လိုက်မယ် — စက်ဝိုင်းဗဟိုကို ဖြတ်သွားတဲ့ မျဉ်းပြတ် ၄ ကြောင်းက
       ဆန့်ကျင်ဘက် အပေါင်းအနုတ် အတွဲတွေကို ပြသပြီး Butterfly Reuse အတွက် O of n တည်း ကြာစေပါတယ်။
       [[mark:l1-sq]] အခု Square ခလုတ်ကို နှိပ်လိုက်မယ် — ၈ မှတ်လုံးကို နှစ်ထပ်တင်လိုက်တာနဲ့ Halving Lemma အရ
       plus 1, plus i, minus 1, minus i ဆိုတဲ့ ၄ မှတ်တည်းဆီ ချုံ့ဝင်သွားတာကို မျက်မြင် တွေ့ရပါမယ်။
       [[mark:l1-f1]] အောက်ဘက်က RSA plus FFT panel မှာ Run RSA plus FFT နှိပ်ကြည့်မယ်။
       RSA က m equals 42 ကနေ c equals 2557 ဖြစ်ပြီး ၄၂ ပြန်ထွက်လာပေမယ့် fft ဟာ Stub ဖြစ်နေသေးလို့
-      Convolution အဖြေ မှားနေပါတယ်။
-      [[mark:l1-sel]] အခု ဘယ်ဘက် algorithm.js ထဲက fft ဖန်ရှင်ကို ကြည့်ပါ။
-      [[mark:l1-type]] Even နဲ့ Odd ခွဲ၊ Recursive FFT ခေါ်ပြီး Complex Twiddle Factor cos နဲ့ sin ဖြင့်
-      Butterfly Combine လုပ်ပေးတဲ့ Cooley-Tukey FFT အပြည့်အစုံကို အခုပဲ ရေးထည့်လိုက်မယ်။
-      [[mark:l1-f2]] ကဲ၊ Run RSA plus FFT ပြန်နှိပ်ကြည့်မယ်။ [[mark:l1-res]] ကြည့်လိုက်ပါ။
-      1 plus 2x plus 3x squared plus 4x cubed နဲ့ 2 plus x plus x cubed မြှောက်လဒ်ဟာ တိကျတဲ့
-      2, 5, 8, 12, 6, 3, 4 — c3 equals 12 — ဖြစ်သွားကြောင်း မျက်မြင် အတည်ပြုလိုက်ပါပြီ။
+      Convolution အဖြေ မှားနေပါတယ်။ နောက်အခန်းမှာ Cooley-Tukey FFT အစစ်ကို ရေးကြမယ်။
     sources:
       - {
-          title: "CLRS 4th ed. — §30.2 (RECURSIVE-FFT) & §31.7 (The RSA Public-Key Cryptosystem)",
+          title: "CLRS 4th ed. — §30.2 (Complex Roots of Unity) & §31.7 (RSA)",
           url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
         }
     actions:
@@ -1005,6 +1261,23 @@ scenes:
         target: { by: testId, value: fft-val }
         textContains: "4 (STUB)"
         retry: { maxAttempts: 3, delayMs: 250 }
+
+  - id: live-cooley-tukey-fft-code
+    chapter: "လက်တွေ့ Lab အပိုင်း ၂ — Cooley-Tukey Recursive FFT O(n log n) Butterfly ကုဒ်"
+    narration: >-
+      [[mark:l1-sel]] အခု ဘယ်ဘက် algorithm.js ထဲက fft ဖန်ရှင်ကို ကြည့်ပါ။
+      Forward FFT နဲ့ Inverse FFT နှစ်မျိုးလုံးကို flag တစ်ခုတည်းနဲ့ ကိုင်တွယ်မယ့် Cooley-Tukey Butterfly ကို ရေးကြမယ်။
+      [[mark:l1-type]] Even နဲ့ Odd ခွဲ၊ Recursive FFT ခေါ်ပြီး Complex Twiddle Factor cos နဲ့ sin ဖြင့်
+      Butterfly Combine လုပ်ကာ Inverse ဆိုရင် အဆင့်တိုင်း ၂ နဲ့ စားပေးတဲ့ Cooley-Tukey FFT အပြည့်အစုံကို ရေးထည့်လိုက်မယ်။
+      [[mark:l1-f2]] ကဲ၊ Run RSA plus FFT ပြန်နှိပ်ကြည့်မယ်။
+      [[mark:l1-res]] ကြည့်လိုက်ပါ — 1 plus 2x plus 3x squared plus 4x cubed နဲ့ 2 plus x plus x cubed မြှောက်လဒ်ဟာ
+      တိကျတဲ့ 2, 5, 8, 12, 6, 3, 4 — c3 equals 12 — ဖြစ်သွားကြောင်း ခုနက တွက်ချက်မှုအတိုင်း မျက်မြင် အတည်ပြုလိုက်ပါပြီ။
+    sources:
+      - {
+          title: "CLRS 4th ed. — §30.2 (RECURSIVE-FFT) & §31.7 (The RSA Public-Key Cryptosystem)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
       - id: sel-fft
         type: editor.select
         at: { mark: l1-sel }
