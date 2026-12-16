@@ -912,8 +912,8 @@ lesson:
 
             <!-- LEFT PLATE: 1x1 Shrinking Square -->
             <rect x="64" y="138" width="556" height="528" rx="22" fill="rgba(16,23,37,0.9)" stroke="rgba(95,211,167,0.38)" stroke-width="1.5"/>
-            <rect x="92" y="162" width="234" height="32" rx="16" fill="rgba(95,211,167,0.14)" stroke="rgba(95,211,167,0.42)"/>
-            <text x="209" y="183" text-anchor="middle" fill="#5fd3a7" font-size="14" font-weight="800">r = 1/2 · 1 × 1 စတုရန်း ဖြတ်တမ်း</text>
+            <rect x="92" y="158" width="248" height="38" rx="19" fill="rgba(95,211,167,0.14)" stroke="rgba(95,211,167,0.42)"/>
+            <text x="216" y="181" text-anchor="middle" fill="#5fd3a7" font-size="14" font-weight="800">r = 1/2 · 1 × 1 စတုရန်း ဖြတ်တမ်း</text>
 
             <!-- 320 x 320 Subdivided Unit Square at (182, 218) -->
             <rect x="182" y="218" width="320" height="320" rx="10" fill="#0d1525" stroke="rgba(242,237,228,0.34)" stroke-width="2"/>
@@ -946,8 +946,8 @@ lesson:
 
             <!-- RIGHT PLATE: Doubling Towers (r = 2) -->
             <rect x="660" y="138" width="556" height="528" rx="22" fill="rgba(16,23,37,0.9)" stroke="rgba(228,179,99,0.38)" stroke-width="1.5"/>
-            <rect x="688" y="162" width="234" height="32" rx="16" fill="rgba(228,179,99,0.14)" stroke="rgba(228,179,99,0.42)"/>
-            <text x="805" y="183" text-anchor="middle" fill="#e4b363" font-size="14" font-weight="800">r = 2 · နှစ်ဆတိုး တိုင်ကြီးများ</text>
+            <rect x="688" y="158" width="248" height="38" rx="19" fill="rgba(228,179,99,0.14)" stroke="rgba(228,179,99,0.42)"/>
+            <text x="812" y="181" text-anchor="middle" fill="#e4b363" font-size="14" font-weight="800">r = 2 · နှစ်ဆတိုး တိုင်ကြီးများ</text>
 
             <!-- Baseline -->
             <line x1="704" y1="516" x2="1174" y2="516" stroke="rgba(242,237,228,0.28)" stroke-width="1.5"/>

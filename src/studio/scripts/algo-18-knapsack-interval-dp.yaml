@@ -449,45 +449,46 @@ lesson:
           <rect width="1600" height="900" fill="url(#grid18a)"/>
 
           <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">MODULE 5 · LESSON 18 · KNAPSACK &amp; COMPLEXITY SUBTLETIES</text>
-          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">0/1 Knapsack &amp; Why O(nW) Is Exponential in Input Bit-Length!</text>
+          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="41" font-weight="700">0/1 Knapsack &amp; Why O(nW) Is Exponential in Input Bit-Length!</text>
           <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
 
           <!-- Left: CLRS §15.2 Knapsack Comparison -->
           <text x="84" y="232" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">I. CLRS §15.2 TRAP (CAPACITY W = 50 KG)</text>
-          <text x="84" y="268" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="18">Gold: 10kg/$60 ($6/kg) · Silver: 20kg/$100 ($5/kg) · Bronze: 30kg/$120 ($4/kg)</text>
+          <text x="84" y="264" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16.5">Gold: 10kg/$60 ($6/kg) · Silver: 20kg/$100 ($5/kg)</text>
+          <text x="84" y="290" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16.5">Bronze: 30kg/$120 ($4/kg)</text>
 
           <!-- Visual Bars (50kg scale) -->
-          <text x="84" y="324" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="17" font-weight="700">0/1 GREEDY (value/weight) → $160  (20 kg WASTED!)</text>
-          <rect x="84" y="340" width="120" height="40" rx="5" fill="rgba(228,179,99,0.3)" stroke="#e4b363" stroke-width="1.8"/>
-          <text x="144" y="366" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="15">Gold 10</text>
-          <rect x="208" y="340" width="240" height="40" rx="5" fill="rgba(110,181,255,0.25)" stroke="#6eb5ff" stroke-width="1.8"/>
-          <text x="328" y="366" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="15">Silver 20</text>
-          <rect x="452" y="340" width="240" height="40" rx="5" fill="none" stroke="#e87a6a" stroke-width="1.8" stroke-dasharray="6 4"/>
-          <text x="572" y="366" text-anchor="middle" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="15">20 kg EMPTY!</text>
+          <text x="84" y="336" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="17" font-weight="700">0/1 GREEDY (value/weight) → $160  (20 kg WASTED!)</text>
+          <rect x="84" y="352" width="120" height="40" rx="5" fill="rgba(228,179,99,0.3)" stroke="#e4b363" stroke-width="1.8"/>
+          <text x="144" y="378" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="15">Gold 10</text>
+          <rect x="208" y="352" width="240" height="40" rx="5" fill="rgba(110,181,255,0.25)" stroke="#6eb5ff" stroke-width="1.8"/>
+          <text x="328" y="378" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="15">Silver 20</text>
+          <rect x="452" y="352" width="240" height="40" rx="5" fill="none" stroke="#e87a6a" stroke-width="1.8" stroke-dasharray="6 4"/>
+          <text x="572" y="378" text-anchor="middle" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="15">20 kg EMPTY!</text>
 
-          <text x="84" y="438" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">0/1 DYNAMIC PROGRAMMING → $220  (50 / 50 kg OPTIMAL!)</text>
-          <rect x="84" y="454" width="240" height="40" rx="5" fill="rgba(95,211,167,0.26)" stroke="#5fd3a7" stroke-width="2"/>
-          <text x="204" y="480" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="15" font-weight="700">Silver 20 ($100)</text>
-          <rect x="328" y="454" width="364" height="40" rx="5" fill="rgba(95,211,167,0.26)" stroke="#5fd3a7" stroke-width="2"/>
-          <text x="510" y="480" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="15" font-weight="700">Bronze 30 ($120)</text>
+          <text x="84" y="440" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">0/1 DYNAMIC PROGRAMMING → $220  (50 / 50 kg OPTIMAL!)</text>
+          <rect x="84" y="456" width="240" height="40" rx="5" fill="rgba(95,211,167,0.26)" stroke="#5fd3a7" stroke-width="2"/>
+          <text x="204" y="482" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="15" font-weight="700">Silver 20 ($100)</text>
+          <rect x="328" y="456" width="364" height="40" rx="5" fill="rgba(95,211,167,0.26)" stroke="#5fd3a7" stroke-width="2"/>
+          <text x="510" y="482" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="15" font-weight="700">Bronze 30 ($120)</text>
 
-          <text x="84" y="552" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">FRACTIONAL GREEDY (SPLITTING ALLOWED) → $240</text>
-          <rect x="84" y="568" width="120" height="38" rx="5" fill="rgba(184,156,247,0.2)" stroke="#b89cf7"/>
-          <text x="144" y="592" text-anchor="middle" fill="#e9ddff" font-family="ui-monospace,monospace" font-size="14">Gold</text>
-          <rect x="208" y="568" width="240" height="38" rx="5" fill="rgba(184,156,247,0.2)" stroke="#b89cf7"/>
-          <text x="328" y="592" text-anchor="middle" fill="#e9ddff" font-family="ui-monospace,monospace" font-size="14">Silver</text>
-          <rect x="452" y="568" width="240" height="38" rx="5" fill="rgba(184,156,247,0.2)" stroke="#b89cf7" stroke-dasharray="5 3"/>
-          <text x="572" y="592" text-anchor="middle" fill="#e9ddff" font-family="ui-monospace,monospace" font-size="14">2/3 Bronze ($80)</text>
+          <text x="84" y="544" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">FRACTIONAL GREEDY (SPLITTING ALLOWED) → $240</text>
+          <rect x="84" y="560" width="120" height="38" rx="5" fill="rgba(184,156,247,0.2)" stroke="#b89cf7"/>
+          <text x="144" y="584" text-anchor="middle" fill="#e9ddff" font-family="ui-monospace,monospace" font-size="14">Gold</text>
+          <rect x="208" y="560" width="240" height="38" rx="5" fill="rgba(184,156,247,0.2)" stroke="#b89cf7"/>
+          <text x="328" y="584" text-anchor="middle" fill="#e9ddff" font-family="ui-monospace,monospace" font-size="14">Silver</text>
+          <rect x="452" y="560" width="240" height="38" rx="5" fill="rgba(184,156,247,0.2)" stroke="#b89cf7" stroke-dasharray="5 3"/>
+          <text x="572" y="584" text-anchor="middle" fill="#e9ddff" font-family="ui-monospace,monospace" font-size="14">2/3 Bronze ($80)</text>
 
-          <text x="84" y="666" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19">OPT(i, w) = max( OPT(i−1, w),  vᵢ + OPT(i−1, w − wᵢ) )</text>
-          <text x="84" y="710" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">Table size: (n + 1) × (W + 1) ⇒ O(nW) operations.</text>
+          <text x="84" y="658" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18.5">OPT(i, w) = max(OPT(i−1, w), vᵢ + OPT(i−1, w − wᵢ))</text>
+          <text x="84" y="702" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">Table size: (n + 1) × (W + 1) ⇒ O(nW) operations.</text>
 
           <line x1="766" y1="210" x2="766" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
 
           <!-- Right: Pseudo-Polynomial Bit-Length Trap -->
           <text x="820" y="232" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="19" font-weight="700">II. THE PSEUDO-POLYNOMIAL TRAP (KT §6.4 · MATH FROM SCRATCH)</text>
           <text x="820" y="274" fill="#f6f1e7" font-family="system-ui,sans-serif" font-size="21">Wait — if O(nW) solves 0/1 Knapsack, didn't we just prove P = NP?!</text>
-          <text x="820" y="316" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="24" font-weight="700">NO! Complexity is measured in INPUT BITS b, not value W!</text>
+          <text x="820" y="316" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="20" font-weight="700">NO! Complexity is measured in INPUT BITS b, not value W!</text>
 
           <line x1="820" y1="354" x2="1500" y2="354" stroke="rgba(242,237,228,0.14)"/>
 
@@ -631,19 +632,20 @@ lesson:
           <rect width="1600" height="900" fill="url(#grid18b)"/>
 
           <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">INTERVAL DYNAMIC PROGRAMMING · DIAGONAL TOPOLOGICAL ORDER</text>
-          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">Matrix-Chain Multiplication (CLRS §14.2) &amp; RNA Folding (KT §6.5)</text>
+          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="39" font-weight="700">Matrix-Chain Multiplication (CLRS §14.2) &amp; RNA Folding (KT §6.5)</text>
           <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
 
           <!-- Left: Matrix Chain & Catalan -->
-          <text x="84" y="232" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">I. MATRIX-CHAIN MULTIPLICATION · O(n³) VS CATALAN Ω(4ⁿ/n^1.5)</text>
-          <text x="84" y="268" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="20">Matrix multiplication is associative, NOT equal-cost! Compare A₁(10×30) · A₂(30×5) · A₃(5×60):</text>
+          <text x="84" y="232" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="17" font-weight="700">I. MATRIX-CHAIN MULTIPLICATION · O(n³) VS CATALAN Ω(4ⁿ/n^1.5)</text>
+          <text x="84" y="266" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="19.5">Matrix multiplication is associative, NOT equal-cost!</text>
+          <text x="84" y="294" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="19.5">Compare A₁(10×30) · A₂(30×5) · A₃(5×60):</text>
 
-          <text x="84" y="324" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">• (A₁ · A₂) · A₃  =  10·30·5 + 10·5·60  =  4,500 mults</text>
-          <text x="84" y="366" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="20" font-weight="700">• A₁ · (A₂ · A₃)  =  30·5·60 + 10·30·60 = 27,000 mults (6× WORSE!)</text>
+          <text x="84" y="340" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">• (A₁·A₂)·A₃ = 10·30·5 + 10·5·60 = 4,500 mults</text>
+          <text x="84" y="378" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="17" font-weight="700">• A₁·(A₂·A₃) = 30·5·60 + 10·30·60 = 27,000 mults (6× WORSE!)</text>
 
-          <line x1="84" y1="406" x2="718" y2="406" stroke="rgba(242,237,228,0.14)"/>
-          <text x="84" y="454" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19" font-weight="700">INTERVAL SPLIT RECURRENCE (FILL BY LENGTH L = j − i + 1):</text>
-          <text x="84" y="498" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20">m[i, j] = min_(i ≤ k &lt; j) ( m[i, k] + m[k+1, j] + pᵢ₋₁·pₖ·pⱼ )</text>
+          <line x1="84" y1="416" x2="718" y2="416" stroke="rgba(242,237,228,0.14)"/>
+          <text x="84" y="458" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18.5" font-weight="700">INTERVAL SPLIT RECURRENCE (FILL BY LENGTH L = j − i + 1):</text>
+          <text x="84" y="498" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="17.5">m[i, j] = min_(i≤k&lt;j) (m[i, k] + m[k+1, j] + pᵢ₋₁·pₖ·pⱼ)</text>
 
           <!-- Sub-interval bar schematic -->
           <rect x="84" y="538" width="270" height="44" rx="6" fill="rgba(110,181,255,0.2)" stroke="#6eb5ff" stroke-width="2"/>
@@ -659,20 +661,24 @@ lesson:
 
           <!-- Right: RNA Secondary Structure Folding (KT §6.5) -->
           <text x="820" y="232" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">II. RNA SECONDARY STRUCTURE FOLDING (KT §6.5)</text>
-          <text x="820" y="268" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="20">Maximize non-crossing Watson–Crick base pairs (A–U, C–G) with sharp-turn gap ≥ 4:</text>
+          <text x="820" y="266" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="19.5">Maximize non-crossing Watson–Crick base pairs (A–U, C–G)</text>
+          <text x="820" y="294" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="19.5">with sharp-turn gap ≥ 4:</text>
 
           <!-- Non-crossing RNA Arc Diagram -->
-          <line x1="846" y1="472" x2="1484" y2="472" stroke="rgba(242,237,228,0.28)" stroke-width="2"/>
-          <path d="M 900 472 C 900 320, 1430 320, 1430 472" fill="none" stroke="#e4b363" stroke-width="2.8"/>
-          <path d="M 964 472 C 964 368, 1200 368, 1200 472" fill="none" stroke="#5fd3a7" stroke-width="2.4"/>
-          <path d="M 1244 472 C 1244 388, 1378 388, 1378 472" fill="none" stroke="#b89cf7" stroke-width="2.4"/>
-          <circle cx="900" cy="472" r="14" fill="#231d12" stroke="#e4b363" stroke-width="2"/>
-          <text x="900" y="477" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="14" font-weight="700">t</text>
-          <circle cx="1430" cy="472" r="14" fill="#231d12" stroke="#e4b363" stroke-width="2"/>
+          <line x1="846" y1="472" x2="908" y2="472" stroke="rgba(242,237,228,0.28)" stroke-width="2"/>
+          <line x1="940" y1="472" x2="1414" y2="472" stroke="rgba(242,237,228,0.28)" stroke-width="2"/>
+          <line x1="1446" y1="472" x2="1484" y2="472" stroke="rgba(242,237,228,0.28)" stroke-width="2"/>
+          <path d="M 924 456 C 924 338, 1430 338, 1430 456" fill="none" stroke="#e4b363" stroke-width="2.8"/>
+          <path d="M 982 472 C 982 382, 1206 382, 1206 472" fill="none" stroke="#5fd3a7" stroke-width="2.4"/>
+          <path d="M 1246 472 C 1246 398, 1378 398, 1378 472" fill="none" stroke="#b89cf7" stroke-width="2.4"/>
+          <circle cx="846" cy="472" r="5" fill="#94a3b8"/>
+          <circle cx="924" cy="472" r="15" fill="#231d12" stroke="#e4b363" stroke-width="2"/>
+          <text x="924" y="477" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="14" font-weight="700">t</text>
+          <circle cx="1430" cy="472" r="15" fill="#231d12" stroke="#e4b363" stroke-width="2"/>
           <text x="1430" y="477" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="14" font-weight="700">j</text>
-          <text x="850" y="508" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">i</text>
-          <text x="900" y="508" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="15">pair(t, j)</text>
-          <text x="1160" y="508" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15">independent sub-interval [t+1, j−1]</text>
+          <text x="1177" y="346" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">pair(t, j)</text>
+          <text x="846" y="510" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">i</text>
+          <text x="1177" y="510" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15.5">independent sub-interval [t+1, j−1]</text>
 
           <line x1="820" y1="546" x2="1500" y2="546" stroke="rgba(242,237,228,0.14)"/>
           <text x="820" y="592" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19">OPT(i, j) = max( OPT(i, j−1),</text>
@@ -707,63 +713,64 @@ lesson:
           <line x1="84" y1="170" x2="1516" y2="170" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
 
           <!-- Left: Exact 4x4 Upper-Triangular Table -->
-          <text x="84" y="218" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">I. UPPER-TRIANGULAR TABLE m[i, j] (A1:10×30, A2:30×5, A3:5×60, A4:60×10)</text>
+          <text x="84" y="214" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">I. UPPER-TRIANGULAR TABLE m[i, j]</text>
+          <text x="84" y="242" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15.5">A1: 10×30 · A2: 30×5 · A3: 5×60 · A4: 60×10</text>
 
-          <text x="234" y="264" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="18" font-weight="700">A1</text>
-          <text x="364" y="264" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="18" font-weight="700">A2</text>
-          <text x="494" y="264" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="18" font-weight="700">A3</text>
-          <text x="624" y="264" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="18" font-weight="700">A4</text>
+          <text x="234" y="278" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="18" font-weight="700">A1</text>
+          <text x="364" y="278" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="18" font-weight="700">A2</text>
+          <text x="494" y="278" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="18" font-weight="700">A3</text>
+          <text x="624" y="278" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="18" font-weight="700">A4</text>
 
-          <text x="132" y="324" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18" font-weight="700">A1</text>
-          <text x="132" y="404" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18" font-weight="700">A2</text>
-          <text x="132" y="484" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18" font-weight="700">A3</text>
-          <text x="132" y="564" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18" font-weight="700">A4</text>
+          <text x="132" y="334" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18" font-weight="700">A1</text>
+          <text x="132" y="412" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18" font-weight="700">A2</text>
+          <text x="132" y="490" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18" font-weight="700">A3</text>
+          <text x="132" y="568" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18" font-weight="700">A4</text>
 
           <!-- Row 1 -->
-          <rect x="174" y="284" width="120" height="70" rx="6" fill="rgba(148,163,184,0.10)" stroke="rgba(242,237,228,0.18)"/>
-          <text x="234" y="327" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="20">0</text>
-          <rect x="304" y="284" width="120" height="70" rx="6" fill="rgba(110,181,255,0.16)" stroke="#6eb5ff"/>
-          <text x="364" y="321" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">1,500</text>
-          <text x="364" y="344" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="12">L=2</text>
-          <rect x="434" y="284" width="120" height="70" rx="6" fill="rgba(228,179,99,0.16)" stroke="#e4b363"/>
-          <text x="494" y="321" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19" font-weight="700">4,500</text>
-          <text x="494" y="344" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="12">L=3 (k=2)</text>
-          <rect x="564" y="284" width="120" height="70" rx="6" fill="rgba(95,211,167,0.28)" stroke="#5fd3a7" stroke-width="2.6"/>
-          <text x="624" y="321" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="21" font-weight="700">5,000</text>
-          <text x="624" y="344" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="12" font-weight="700">OPT k=2 ★</text>
+          <rect x="174" y="294" width="120" height="68" rx="6" fill="rgba(148,163,184,0.10)" stroke="rgba(242,237,228,0.18)"/>
+          <text x="234" y="336" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="20">0</text>
+          <rect x="304" y="294" width="120" height="68" rx="6" fill="rgba(110,181,255,0.16)" stroke="#6eb5ff"/>
+          <text x="364" y="329" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">1,500</text>
+          <text x="364" y="352" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="12.5">L=2</text>
+          <rect x="434" y="294" width="120" height="68" rx="6" fill="rgba(228,179,99,0.16)" stroke="#e4b363"/>
+          <text x="494" y="329" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19" font-weight="700">4,500</text>
+          <text x="494" y="352" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="12.5">L=3 (k=2)</text>
+          <rect x="564" y="294" width="120" height="68" rx="6" fill="rgba(95,211,167,0.28)" stroke="#5fd3a7" stroke-width="2.6"/>
+          <text x="624" y="329" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="21" font-weight="700">5,000</text>
+          <text x="624" y="352" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="12.5" font-weight="700">OPT k=2 ★</text>
 
           <!-- Row 2 -->
-          <rect x="174" y="364" width="120" height="70" rx="6" fill="rgba(148,163,184,0.03)" stroke="rgba(242,237,228,0.06)"/>
-          <rect x="304" y="364" width="120" height="70" rx="6" fill="rgba(148,163,184,0.10)" stroke="rgba(242,237,228,0.18)"/>
-          <text x="364" y="407" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="20">0</text>
-          <rect x="434" y="364" width="120" height="70" rx="6" fill="rgba(110,181,255,0.16)" stroke="#6eb5ff"/>
-          <text x="494" y="401" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">9,000</text>
-          <text x="494" y="424" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="12">L=2</text>
-          <rect x="564" y="364" width="120" height="70" rx="6" fill="rgba(228,179,99,0.16)" stroke="#e4b363"/>
-          <text x="624" y="401" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19" font-weight="700">4,500</text>
-          <text x="624" y="424" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="12">L=3 (k=2)</text>
+          <rect x="174" y="372" width="120" height="68" rx="6" fill="rgba(148,163,184,0.03)" stroke="rgba(242,237,228,0.06)"/>
+          <rect x="304" y="372" width="120" height="68" rx="6" fill="rgba(148,163,184,0.10)" stroke="rgba(242,237,228,0.18)"/>
+          <text x="364" y="414" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="20">0</text>
+          <rect x="434" y="372" width="120" height="68" rx="6" fill="rgba(110,181,255,0.16)" stroke="#6eb5ff"/>
+          <text x="494" y="407" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">9,000</text>
+          <text x="494" y="430" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="12.5">L=2</text>
+          <rect x="564" y="372" width="120" height="68" rx="6" fill="rgba(228,179,99,0.16)" stroke="#e4b363"/>
+          <text x="624" y="407" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19" font-weight="700">4,500</text>
+          <text x="624" y="430" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="12.5">L=3 (k=2)</text>
 
           <!-- Row 3 -->
-          <rect x="174" y="444" width="120" height="70" rx="6" fill="rgba(148,163,184,0.03)" stroke="rgba(242,237,228,0.06)"/>
-          <rect x="304" y="444" width="120" height="70" rx="6" fill="rgba(148,163,184,0.03)" stroke="rgba(242,237,228,0.06)"/>
-          <rect x="434" y="444" width="120" height="70" rx="6" fill="rgba(148,163,184,0.10)" stroke="rgba(242,237,228,0.18)"/>
-          <text x="494" y="487" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="20">0</text>
-          <rect x="564" y="444" width="120" height="70" rx="6" fill="rgba(110,181,255,0.16)" stroke="#6eb5ff"/>
-          <text x="624" y="481" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">3,000</text>
-          <text x="624" y="504" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="12">L=2</text>
+          <rect x="174" y="450" width="120" height="68" rx="6" fill="rgba(148,163,184,0.03)" stroke="rgba(242,237,228,0.06)"/>
+          <rect x="304" y="450" width="120" height="68" rx="6" fill="rgba(148,163,184,0.03)" stroke="rgba(242,237,228,0.06)"/>
+          <rect x="434" y="450" width="120" height="68" rx="6" fill="rgba(148,163,184,0.10)" stroke="rgba(242,237,228,0.18)"/>
+          <text x="494" y="492" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="20">0</text>
+          <rect x="564" y="450" width="120" height="68" rx="6" fill="rgba(110,181,255,0.16)" stroke="#6eb5ff"/>
+          <text x="624" y="485" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">3,000</text>
+          <text x="624" y="508" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="12.5">L=2</text>
 
           <!-- Row 4 -->
-          <rect x="174" y="524" width="120" height="70" rx="6" fill="rgba(148,163,184,0.03)" stroke="rgba(242,237,228,0.06)"/>
-          <rect x="304" y="524" width="120" height="70" rx="6" fill="rgba(148,163,184,0.03)" stroke="rgba(242,237,228,0.06)"/>
-          <rect x="434" y="524" width="120" height="70" rx="6" fill="rgba(148,163,184,0.03)" stroke="rgba(242,237,228,0.06)"/>
-          <rect x="564" y="524" width="120" height="70" rx="6" fill="rgba(148,163,184,0.10)" stroke="rgba(242,237,228,0.18)"/>
-          <text x="624" y="567" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="20">0</text>
+          <rect x="174" y="528" width="120" height="68" rx="6" fill="rgba(148,163,184,0.03)" stroke="rgba(242,237,228,0.06)"/>
+          <rect x="304" y="528" width="120" height="68" rx="6" fill="rgba(148,163,184,0.03)" stroke="rgba(242,237,228,0.06)"/>
+          <rect x="434" y="528" width="120" height="68" rx="6" fill="rgba(148,163,184,0.03)" stroke="rgba(242,237,228,0.06)"/>
+          <rect x="564" y="528" width="120" height="68" rx="6" fill="rgba(148,163,184,0.10)" stroke="rgba(242,237,228,0.18)"/>
+          <text x="624" y="570" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="20">0</text>
 
           <rect x="84" y="622" width="668" height="148" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(95,211,167,0.4)" stroke-width="1.6"/>
           <text x="110" y="656" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16.5" font-weight="700">COMPUTING TOP-RIGHT CORNER m[1, 4] (ALL 3 SPLITS k):</text>
-          <text x="110" y="690" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15.5">• k=1: 0 + 4,500 + (10·30·10) = 7,500   A1·(A2·(A3·A4))</text>
-          <text x="110" y="722" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">• k=2: 1,500 + 3,000 + (10·5·10) = 5,000 ★ ((A1·A2)·(A3·A4))</text>
-          <text x="110" y="754" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="15.5">• k=3: 4,500 + 0 + (10·60·10) = 10,500  (NAIVE L→R = 2.1×!)</text>
+          <text x="110" y="690" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15.5">• k=1: 0 + 4,500 + (10·30·10) = 7,500 · A1·(A2·(A3·A4))</text>
+          <text x="110" y="722" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">• k=2: 1,500 + 3,000 + (10·5·10) = 5,000 ★ ((A1·A2)·(A3·A4))</text>
+          <text x="110" y="754" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="15.5">• k=3: 4,500 + 0 + (10·60·10) = 10,500 · (NAIVE L→R = 2.1×!)</text>
 
           <line x1="788" y1="204" x2="788" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
 
@@ -778,12 +785,27 @@ lesson:
 
           <rect x="826" y="442" width="690" height="328" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(184,156,247,0.45)" stroke-width="1.6"/>
           <text x="852" y="478" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">CATALAN NUMBER C_(n−1) VS O(n³) INTERVAL DP:</text>
-          <text x="852" y="518" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15.5">MATRICES n     BRUTE CATALAN C_(n−1)     INTERVAL DP n³</text>
+          <text x="852" y="518" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">MATRICES n</text>
+          <text x="992" y="518" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">BRUTE CATALAN C_(n−1)</text>
+          <text x="1256" y="518" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">INTERVAL DP n³</text>
           <line x1="852" y1="534" x2="1488" y2="534" stroke="rgba(242,237,228,0.16)"/>
-          <text x="862" y="572" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="17">n = 4          5 parenthesizations       64 ops</text>
-          <text x="862" y="612" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="17">n = 10         4,862 trees               1,000 ops</text>
-          <text x="862" y="652" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17">n = 15         2,674,440 trees           3,375 ops</text>
-          <text x="862" y="694" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="18" font-weight="700">n = 20         1,767,263,190 trees!      8,000 ops (220,000×!)</text>
+
+          <text x="852" y="572" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16.5">n = 4</text>
+          <text x="992" y="572" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16.5">5 parenthesizations</text>
+          <text x="1256" y="572" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16.5">64 ops</text>
+
+          <text x="852" y="612" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16.5">n = 10</text>
+          <text x="992" y="612" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16.5">4,862 trees</text>
+          <text x="1256" y="612" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16.5">1,000 ops</text>
+
+          <text x="852" y="652" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16.5">n = 15</text>
+          <text x="992" y="652" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16.5">2,674,440 trees</text>
+          <text x="1256" y="652" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16.5">3,375 ops</text>
+
+          <text x="852" y="694" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="16.5" font-weight="700">n = 20</text>
+          <text x="992" y="694" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="16.5" font-weight="700">1,767,263,190 trees!</text>
+          <text x="1256" y="694" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16.5" font-weight="700">8,000 ops (220,000×!)</text>
+
           <text x="852" y="742" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="18">C_(n−1) = (1/n)·C(2n−2, n−1) ≈ 4ⁿ / (n^1.5 √π) — crushed to n³!</text>
 
           <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
@@ -820,7 +842,8 @@ lesson:
           <text x="84" y="440" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17" font-weight="700">// Unbounded (unlimited copies):</text>
           <text x="84" y="472" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="17">for (w = it.w; w &lt;= W; w++)</text>
           <text x="102" y="500" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="17">dp[w] = max(dp[w], dp[w-it.w]+it.v)</text>
-          <text x="84" y="560" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="18.5">Reverse reads previous row; forward reuses updated row!</text>
+          <text x="84" y="556" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="18.5">Reverse reads previous row;</text>
+          <text x="84" y="586" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="18.5">forward reuses updated row!</text>
 
           <line x1="542" y1="210" x2="542" y2="740" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
 

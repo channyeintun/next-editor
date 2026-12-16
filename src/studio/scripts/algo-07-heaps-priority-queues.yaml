@@ -413,77 +413,78 @@ lesson:
       content: |
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
           <style>
-            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .h2{font:700 26px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .math{font:700 25px ui-monospace,monospace;fill:#fde047}
-            .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
-            .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
+            .bg{fill:#090f1d}.title{font:700 37px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 24px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 19px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .math{font:700 24px ui-monospace,monospace;fill:#fde047}
+            .tag{font:700 17px system-ui,sans-serif;letter-spacing:1.4px}
+            .cite{font:600 16.5px system-ui,sans-serif;fill:#94a3b8}
           </style>
           <rect width="1600" height="900" class="bg"/>
-          <text x="90" y="78" class="tag" fill="#38bdf8">MODULE 2 · LESSON 07 · CLRS CH. 6.1–6.2 · SEDGEWICK &amp; WAYNE CH. 2.4</text>
-          <text x="90" y="138" class="title">Binary Heap: Pointer ၁ ခုမှ မသုံးဘဲ Flat Array ထဲမှာ Tree ကို သိမ်းဆည်းခြင်း</text>
+          <text x="80" y="78" class="tag" fill="#38bdf8">MODULE 2 · LESSON 07 · CLRS CH. 6.1–6.2 · SEDGEWICK &amp; WAYNE CH. 2.4</text>
+          <text x="80" y="136" class="title">Binary Heap: Pointer ၁ ခုမှ မသုံးဘဲ Flat Array ထဲမှာ Tree ကို သိမ်းဆည်းခြင်း</text>
 
           <!-- Left: Tree diagram -->
-          <rect x="90" y="195" width="700" height="580" rx="24" fill="#111d35" stroke="#38bdf8" stroke-width="2.5"/>
-          <text x="130" y="246" class="tag" fill="#38bdf8">COMPLETE BINARY TREE (MAX-HEAP INVARIANT)</text>
+          <rect x="80" y="195" width="700" height="580" rx="24" fill="#111d35" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="120" y="246" class="tag" fill="#38bdf8">COMPLETE BINARY TREE (MAX-HEAP INVARIANT)</text>
 
-          <line x1="440" y1="320" x2="290" y2="425" stroke="#38bdf8" stroke-width="3.5"/>
-          <line x1="440" y1="320" x2="590" y2="425" stroke="#38bdf8" stroke-width="3.5"/>
-          <line x1="290" y1="425" x2="210" y2="530" stroke="#4ade80" stroke-width="3"/>
-          <line x1="290" y1="425" x2="370" y2="530" stroke="#4ade80" stroke-width="3"/>
-          <line x1="590" y1="425" x2="510" y2="530" stroke="#4ade80" stroke-width="3"/>
-          <line x1="590" y1="425" x2="670" y2="530" stroke="#4ade80" stroke-width="3"/>
+          <line x1="430" y1="320" x2="280" y2="425" stroke="#38bdf8" stroke-width="3.5"/>
+          <line x1="430" y1="320" x2="580" y2="425" stroke="#38bdf8" stroke-width="3.5"/>
+          <line x1="280" y1="425" x2="200" y2="530" stroke="#4ade80" stroke-width="3"/>
+          <line x1="280" y1="425" x2="360" y2="530" stroke="#4ade80" stroke-width="3"/>
+          <line x1="580" y1="425" x2="500" y2="530" stroke="#4ade80" stroke-width="3"/>
+          <line x1="580" y1="425" x2="660" y2="530" stroke="#4ade80" stroke-width="3"/>
 
-          <circle cx="440" cy="320" r="34" fill="#16a34a" stroke="#86efac" stroke-width="3"/>
-          <text x="440" y="330" text-anchor="middle" font-size="28" font-weight="800" fill="#fff">16</text>
-          <text x="492" y="315" font-size="18" font-weight="700" fill="#fde047">i=0</text>
+          <circle cx="430" cy="320" r="34" fill="#16a34a" stroke="#86efac" stroke-width="3"/>
+          <text x="430" y="330" text-anchor="middle" font-size="28" font-weight="800" fill="#fff">16</text>
+          <text x="482" y="315" font-size="18" font-weight="700" fill="#fde047">i=0</text>
 
-          <circle cx="290" cy="425" r="32" fill="#0d9488" stroke="#5eead4" stroke-width="2.5"/>
-          <text x="290" y="435" text-anchor="middle" font-size="26" font-weight="800" fill="#fff">14</text>
-          <text x="228" y="420" font-size="18" font-weight="700" fill="#fde047">i=1</text>
+          <circle cx="280" cy="425" r="32" fill="#0d9488" stroke="#5eead4" stroke-width="2.5"/>
+          <text x="280" y="435" text-anchor="middle" font-size="26" font-weight="800" fill="#fff">14</text>
+          <text x="218" y="420" font-size="18" font-weight="700" fill="#fde047">i=1</text>
 
-          <circle cx="590" cy="425" r="32" fill="#0d9488" stroke="#5eead4" stroke-width="2.5"/>
-          <text x="590" y="435" text-anchor="middle" font-size="26" font-weight="800" fill="#fff">10</text>
-          <text x="640" y="420" font-size="18" font-weight="700" fill="#fde047">i=2</text>
+          <circle cx="580" cy="425" r="32" fill="#0d9488" stroke="#5eead4" stroke-width="2.5"/>
+          <text x="580" y="435" text-anchor="middle" font-size="26" font-weight="800" fill="#fff">10</text>
+          <text x="630" y="420" font-size="18" font-weight="700" fill="#fde047">i=2</text>
 
-          <circle cx="210" cy="530" r="30" fill="#1d4ed8" stroke="#7dd3fc" stroke-width="2"/>
-          <text x="210" y="540" text-anchor="middle" font-size="24" font-weight="800" fill="#fff">8</text>
-          <circle cx="370" cy="530" r="30" fill="#1d4ed8" stroke="#7dd3fc" stroke-width="2"/>
-          <text x="370" y="540" text-anchor="middle" font-size="24" font-weight="800" fill="#fff">7</text>
-          <circle cx="510" cy="530" r="30" fill="#1d4ed8" stroke="#7dd3fc" stroke-width="2"/>
-          <text x="510" y="540" text-anchor="middle" font-size="24" font-weight="800" fill="#fff">9</text>
-          <circle cx="670" cy="530" r="30" fill="#1d4ed8" stroke="#7dd3fc" stroke-width="2"/>
-          <text x="670" y="540" text-anchor="middle" font-size="24" font-weight="800" fill="#fff">3</text>
+          <circle cx="200" cy="530" r="30" fill="#1d4ed8" stroke="#7dd3fc" stroke-width="2"/>
+          <text x="200" y="540" text-anchor="middle" font-size="24" font-weight="800" fill="#fff">8</text>
+          <circle cx="360" cy="530" r="30" fill="#1d4ed8" stroke="#7dd3fc" stroke-width="2"/>
+          <text x="360" y="540" text-anchor="middle" font-size="24" font-weight="800" fill="#fff">7</text>
+          <circle cx="500" cy="530" r="30" fill="#1d4ed8" stroke="#7dd3fc" stroke-width="2"/>
+          <text x="500" y="540" text-anchor="middle" font-size="24" font-weight="800" fill="#fff">9</text>
+          <circle cx="660" cy="530" r="30" fill="#1d4ed8" stroke="#7dd3fc" stroke-width="2"/>
+          <text x="660" y="540" text-anchor="middle" font-size="24" font-weight="800" fill="#fff">3</text>
 
           <!-- Flat array bar -->
-          <rect x="145" y="615" width="84" height="58" rx="8" fill="#16a34a"/><text x="187" y="654" text-anchor="middle" class="math" fill="#fff">16</text>
-          <rect x="234" y="615" width="84" height="58" rx="8" fill="#0d9488"/><text x="276" y="654" text-anchor="middle" class="math" fill="#fff">14</text>
-          <rect x="323" y="615" width="84" height="58" rx="8" fill="#0d9488"/><text x="365" y="654" text-anchor="middle" class="math" fill="#fff">10</text>
-          <rect x="412" y="615" width="84" height="58" rx="8" fill="#1d4ed8"/><text x="454" y="654" text-anchor="middle" class="math" fill="#fff">8</text>
-          <rect x="501" y="615" width="84" height="58" rx="8" fill="#1d4ed8"/><text x="543" y="654" text-anchor="middle" class="math" fill="#fff">7</text>
-          <rect x="590" y="615" width="84" height="58" rx="8" fill="#1d4ed8"/><text x="632" y="654" text-anchor="middle" class="math" fill="#fff">9</text>
-          <rect x="679" y="615" width="84" height="58" rx="8" fill="#1d4ed8"/><text x="721" y="654" text-anchor="middle" class="math" fill="#fff">3</text>
-          <text x="440" y="720" text-anchor="middle" class="body" fill="#7dd3fc">Index:  [0]     [1]     [2]     [3]     [4]     [5]     [6]</text>
+          <rect x="135" y="615" width="84" height="58" rx="8" fill="#16a34a"/><text x="177" y="654" text-anchor="middle" class="math" fill="#fff">16</text>
+          <rect x="224" y="615" width="84" height="58" rx="8" fill="#0d9488"/><text x="266" y="654" text-anchor="middle" class="math" fill="#fff">14</text>
+          <rect x="313" y="615" width="84" height="58" rx="8" fill="#0d9488"/><text x="355" y="654" text-anchor="middle" class="math" fill="#fff">10</text>
+          <rect x="402" y="615" width="84" height="58" rx="8" fill="#1d4ed8"/><text x="444" y="654" text-anchor="middle" class="math" fill="#fff">8</text>
+          <rect x="491" y="615" width="84" height="58" rx="8" fill="#1d4ed8"/><text x="533" y="654" text-anchor="middle" class="math" fill="#fff">7</text>
+          <rect x="580" y="615" width="84" height="58" rx="8" fill="#1d4ed8"/><text x="622" y="654" text-anchor="middle" class="math" fill="#fff">9</text>
+          <rect x="669" y="615" width="84" height="58" rx="8" fill="#1d4ed8"/><text x="711" y="654" text-anchor="middle" class="math" fill="#fff">3</text>
+          <text x="430" y="720" text-anchor="middle" class="body" fill="#7dd3fc">Index:  [0]     [1]     [2]     [3]     [4]     [5]     [6]</text>
 
           <!-- Right: Formulas & Operations -->
-          <rect x="820" y="195" width="690" height="580" rx="24" fill="#111d35" stroke="#4ade80" stroke-width="2.5"/>
-          <text x="860" y="246" class="tag" fill="#4ade80">0-INDEXED ARITHMETIC &amp; CORE OPERATIONS</text>
-          <rect x="860" y="280" width="610" height="175" rx="16" fill="#0d1729" stroke="#38bdf8" stroke-width="2"/>
-          <text x="890" y="330" class="math">parent(i) = ⌊(i − 1) / 2⌋</text>
-          <text x="890" y="378" class="math" fill="#7dd3fc">left(i)   = 2·i + 1</text>
-          <text x="890" y="426" class="math" fill="#4ade80">right(i)  = 2·i + 2</text>
+          <rect x="810" y="195" width="710" height="580" rx="24" fill="#111d35" stroke="#4ade80" stroke-width="2.5"/>
+          <text x="845" y="244" class="tag" fill="#4ade80">0-INDEXED ARITHMETIC &amp; CORE OPERATIONS</text>
+          <rect x="845" y="272" width="640" height="162" rx="16" fill="#0d1729" stroke="#38bdf8" stroke-width="2"/>
+          <text x="875" y="318" class="math">parent(i) = ⌊(i − 1) / 2⌋</text>
+          <text x="875" y="362" class="math" fill="#7dd3fc">left(i)   = 2·i + 1</text>
+          <text x="875" y="406" class="math" fill="#4ade80">right(i)  = 2·i + 2</text>
 
-          <text x="860" y="510" class="h2" fill="#fde047">Max-Heap Property (Invariant):</text>
-          <text x="860" y="552" class="body">Parent တိုင်းသည် သားသမီး ၂ ယောက်ထက် ကြီး သို့မဟုတ် ညီ (A[parent] ≥ A[i])</text>
-          <text x="860" y="592" class="body" fill="#86efac">→ အကြီးဆုံး Element သည် A[0] (Root) မှာ အမြဲ O(1) ဖြင့် ရှိ!</text>
+          <text x="845" y="480" class="h2" fill="#fde047">Max-Heap Property (Invariant):</text>
+          <text x="845" y="518" class="body">Parent တိုင်းသည် သားသမီး ၂ ယောက်ထက် ကြီး သို့မဟုတ် ညီ</text>
+          <text x="845" y="554" class="body" fill="#86efac">(A[parent] ≥ A[i]) → အကြီးဆုံး A[0] (Root) မှာ အမြဲ O(1)!</text>
 
-          <text x="860" y="655" class="h2" fill="#7dd3fc">Core Operations Cost (Height = ⌊log₂ n⌋):</text>
-          <text x="860" y="698" class="body">• peekMax: O(1) · insert (siftUp): O(log n) · extractMax (siftDown): O(log n)</text>
-          <text x="860" y="738" class="body" fill="#fde047">• ဒါဆို n လုံးလုံး Heap ဆောက်ရင် O(n log n) လား O(n) လား?</text>
+          <text x="845" y="616" class="h2" fill="#7dd3fc">Core Operations Cost (Height = ⌊log₂ n⌋):</text>
+          <text x="845" y="656" class="body">• peekMax: O(1) · insert (siftUp): O(log n)</text>
+          <text x="845" y="692" class="body">• extractMax (siftDown): O(log n)</text>
+          <text x="845" y="732" class="body" fill="#fde047">• ဒါဆို n လုံးလုံး Heap ဆောက်ရင် O(n log n) လား O(n) လား?</text>
 
-          <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
-          <text x="116" y="844" class="cite">Books: CLRS 4th ed., Ch. 6.1–6.2 (Heaps &amp; MAX-HEAPIFY) · Sedgewick &amp; Wayne, Algorithms 4e Ch. 2.4</text>
+          <rect x="80" y="810" width="1440" height="54" rx="12" fill="#111827"/>
+          <text x="106" y="844" class="cite">Books: CLRS 4th ed., Ch. 6.1–6.2 (Heaps &amp; MAX-HEAPIFY) · Sedgewick &amp; Wayne, Algorithms 4e Ch. 2.4</text>
         </svg>
 
     - id: s1b-heap-ops-trace
@@ -501,58 +502,58 @@ lesson:
             </pattern>
           </defs>
           <style>
-            .title{font:700 42px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .h2{font:700 24px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .body{font:500 19.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .math{font:700 22px ui-monospace,"SF Mono",Menlo,monospace;fill:#e4b363}
-            .tag{font:700 16px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:1.8px}
-            .cite{font:600 16px system-ui,sans-serif;fill:#94a3b8}
+            .title{font:700 36px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .h2{font:700 21.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .body{font:500 18px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .math{font:700 18.5px ui-monospace,"SF Mono",Menlo,monospace;fill:#e4b363}
+            .tag{font:700 15.5px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:1.4px}
+            .cite{font:600 15.5px system-ui,sans-serif;fill:#94a3b8}
           </style>
           <rect width="1600" height="900" fill="url(#h07-bg1)"/>
           <rect width="1600" height="900" fill="url(#h07-grid1)"/>
-          <text x="90" y="76" class="tag" fill="#e4b363">MATH FROM SCRATCH &amp; HAND TRACE · CLRS CH. 6.1–6.2 &amp; 6.5 · SEDGEWICK CH. 2.4</text>
-          <text x="90" y="134" class="title">2i + 1 ဘာလို့ မှန်တာလဲ — နဲ့ Insert / ExtractMax ကို လက်တွက် trace လိုက်ကြည့်မယ်</text>
+          <text x="65" y="76" class="tag" fill="#e4b363">MATH FROM SCRATCH &amp; HAND TRACE · CLRS CH. 6.1–6.2 &amp; 6.5 · SEDGEWICK CH. 2.4</text>
+          <text x="65" y="132" class="title">2i + 1 ဘာလို့ မှန်တာလဲ — Insert / ExtractMax လက်တွက် Trace</text>
 
           <!-- Left Plate: Proof of left(i) = 2i + 1 -->
-          <rect x="90" y="185" width="680" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(110,181,255,0.34)" stroke-width="1.8"/>
-          <text x="128" y="236" class="tag" fill="#6eb5ff">1. WHY left(i) = 2i + 1? (BINARY LEVEL PROOF)</text>
+          <rect x="65" y="182" width="715" height="598" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(110,181,255,0.34)" stroke-width="1.8"/>
+          <text x="95" y="230" class="tag" fill="#6eb5ff">1. WHY left(i) = 2i + 1? (BINARY LEVEL PROOF)</text>
 
-          <rect x="128" y="264" width="604" height="225" rx="14" fill="#0d1320" stroke="rgba(242,237,228,0.1)" stroke-width="1.5"/>
-          <text x="156" y="308" class="math" fill="#cbd5e1">Level 0: 1 node   → index [0]</text>
-          <text x="156" y="348" class="math" fill="#cbd5e1">Level 1: 2 nodes  → index [1, 2]</text>
-          <text x="156" y="388" class="math" fill="#cbd5e1">Level 2: 4 nodes  → index [3, 4, 5, 6]</text>
-          <text x="156" y="432" class="math" fill="#6eb5ff">Level d starts at: 1 + 2 + … + 2^(d−1) = 2^d − 1</text>
-          <text x="156" y="470" class="body" fill="#94a3b8">(Module 00b Geometric Sum ကို တိုက်ရိုက် ပြန်သုံးထား!)</text>
+          <rect x="95" y="254" width="655" height="232" rx="14" fill="#0d1320" stroke="rgba(242,237,228,0.1)" stroke-width="1.5"/>
+          <text x="120" y="296" class="math" fill="#cbd5e1">Level 0: 1 node   → index [0]</text>
+          <text x="120" y="334" class="math" fill="#cbd5e1">Level 1: 2 nodes  → index [1, 2]</text>
+          <text x="120" y="372" class="math" fill="#cbd5e1">Level 2: 4 nodes  → index [3, 4, 5, 6]</text>
+          <text x="120" y="414" class="math" fill="#6eb5ff">Level d starts: 1 + 2 + … + 2^(d−1) = 2^d − 1</text>
+          <text x="120" y="458" class="body" fill="#94a3b8">(Module 00b Geometric Sum ကို တိုက်ရိုက် ပြန်သုံးထား!)</text>
 
-          <rect x="128" y="514" width="604" height="228" rx="14" fill="rgba(110,181,255,0.08)" stroke="rgba(110,181,255,0.35)" stroke-width="1.5"/>
-          <text x="156" y="556" class="h2" fill="#e4b363">Offset k မှာ ရှိတဲ့ Node ရဲ့ ဘယ်သား index:</text>
-          <text x="156" y="602" class="math" fill="#f6f1e7">i = (2^d − 1) + k     (0 ≤ k &lt; 2^d)</text>
-          <text x="156" y="646" class="math" fill="#5fd3a7">left(i) = (2^(d+1) − 1) + 2k</text>
-          <text x="156" y="690" class="math" fill="#e4b363">        = 2 · ((2^d − 1) + k) + 1 = 2i + 1!</text>
-          <text x="156" y="726" class="body" fill="#cbd5e1">ညာသား = 2i + 2 · ပြောင်းပြန် parent(i) = ⌊(i − 1) / 2⌋</text>
+          <rect x="95" y="508" width="655" height="248" rx="14" fill="rgba(110,181,255,0.08)" stroke="rgba(110,181,255,0.35)" stroke-width="1.5"/>
+          <text x="120" y="548" class="h2" fill="#e4b363">Offset k မှာ ရှိတဲ့ Node ရဲ့ ဘယ်သား index:</text>
+          <text x="120" y="592" class="math" fill="#f6f1e7">i = (2^d − 1) + k      (0 ≤ k &lt; 2^d)</text>
+          <text x="120" y="632" class="math" fill="#5fd3a7">left(i) = (2^(d+1) − 1) + 2k</text>
+          <text x="120" y="672" class="math" fill="#e4b363">        = 2 · ((2^d − 1) + k) + 1 = 2i + 1!</text>
+          <text x="120" y="720" class="body" fill="#cbd5e1">ညာသား = 2i + 2 · ပြောင်းပြန် parent(i) = ⌊(i − 1) / 2⌋</text>
 
           <!-- Right Plate: Hand Trace Insert(15) & ExtractMax() -->
-          <rect x="810" y="185" width="700" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(95,211,167,0.34)" stroke-width="1.8"/>
-          <text x="848" y="236" class="tag" fill="#5fd3a7">2. CONCRETE TRACE ON [16, 14, 10, 8, 7, 9, 3]</text>
+          <rect x="805" y="182" width="730" height="598" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(95,211,167,0.34)" stroke-width="1.8"/>
+          <text x="835" y="230" class="tag" fill="#5fd3a7">2. CONCRETE TRACE ON [16, 14, 10, 8, 7, 9, 3]</text>
 
           <!-- Top half: Insert(15) -->
-          <rect x="848" y="264" width="624" height="232" rx="14" fill="#0d1320" stroke="rgba(228,179,99,0.35)" stroke-width="1.5"/>
-          <text x="876" y="306" class="h2" fill="#e4b363">A. insert(15) — Append + siftUp (Swim):</text>
-          <text x="876" y="350" class="body">① Array အဆုံး index 7 မှာ 15 ထည့် → parent ⌊6/2⌋ = 3 (val 8)</text>
-          <text x="876" y="390" class="math" fill="#5fd3a7">② 15 &gt; 8  → Swap(i=7, i=3)  · new parent ⌊2/2⌋ = 1 (val 14)</text>
-          <text x="876" y="430" class="math" fill="#5fd3a7">③ 15 &gt; 14 → Swap(i=3, i=1)  · new parent ⌊0/2⌋ = 0 (val 16)</text>
-          <text x="876" y="472" class="body" fill="#cbd5e1">④ 15 ≤ 16 → ရပ်! စုစုပေါင်း 2 swaps (≤ height ⌊log₂ 8⌋ = 3)</text>
+          <rect x="835" y="254" width="670" height="238" rx="14" fill="#0d1320" stroke="rgba(228,179,99,0.35)" stroke-width="1.5"/>
+          <text x="860" y="294" class="h2" fill="#e4b363">A. insert(15) — Append + siftUp (Swim):</text>
+          <text x="860" y="336" class="body">① Index 7 မှာ 15 ထည့် → parent ⌊6/2⌋ = 3 (val 8)</text>
+          <text x="860" y="376" class="math" fill="#5fd3a7">② 15 &gt; 8  → Swap(7, 3) · parent ⌊2/2⌋ = 1 (val 14)</text>
+          <text x="860" y="416" class="math" fill="#5fd3a7">③ 15 &gt; 14 → Swap(3, 1) · parent ⌊0/2⌋ = 0 (val 16)</text>
+          <text x="860" y="460" class="body" fill="#cbd5e1">④ 15 ≤ 16 → ရပ်! စုစုပေါင်း 2 swaps (≤ ⌊log₂ 8⌋ = 3)</text>
 
           <!-- Bottom half: ExtractMax() -->
-          <rect x="848" y="518" width="624" height="224" rx="14" fill="#0d1320" stroke="rgba(184,156,247,0.38)" stroke-width="1.5"/>
-          <text x="876" y="560" class="h2" fill="#b89cf7">B. extractMax() — Swap Root &amp; Last + siftDown (Sink):</text>
-          <text x="876" y="604" class="body">① Root 16 ကို ယူ၊ နောက်ဆုံး Leaf 3 ကို index 0 တင် (size 7 → 6)</text>
-          <text x="876" y="644" class="math" fill="#6eb5ff">② i=0 (3) vs children (14, 10) → အကြီး 14 နဲ့ လဲ (i → 1)</text>
-          <text x="876" y="684" class="math" fill="#6eb5ff">③ i=1 (3) vs children (8, 7)   → အကြီး 8 နဲ့ လဲ (i → 3, Leaf)</text>
-          <text x="876" y="724" class="body" fill="#5fd3a7">④ Complete Tree ပုံသဏ္ဌာန် မပျက်ဘဲ Max-Heap O(log n) ပြန်ဖြစ်!</text>
+          <rect x="835" y="514" width="670" height="242" rx="14" fill="#0d1320" stroke="rgba(184,156,247,0.38)" stroke-width="1.5"/>
+          <text x="860" y="554" class="h2" fill="#b89cf7">B. extractMax() — Swap Root/Last + siftDown:</text>
+          <text x="860" y="596" class="body">① Root 16 ထုတ်၊ Leaf 3 ကို index 0 တင် (size 7 → 6)</text>
+          <text x="860" y="638" class="math" fill="#6eb5ff">② i=0 (3) vs (14, 10) → အကြီး 14 နဲ့ လဲ (i → 1)</text>
+          <text x="860" y="680" class="math" fill="#6eb5ff">③ i=1 (3) vs (8, 7)   → အကြီး 8 နဲ့ လဲ (i → 3, Leaf)</text>
+          <text x="860" y="724" class="body" fill="#5fd3a7">④ Complete Tree မပျက်ဘဲ Max-Heap O(log n) ပြန်ဖြစ်!</text>
 
-          <rect x="90" y="808" width="1420" height="54" rx="12" fill="rgba(18,24,37,0.75)" stroke="rgba(242,237,228,0.08)"/>
-          <text x="116" y="842" class="cite">Books: CLRS 4e Ch. 6.1–6.2 &amp; 6.5 (HEAP-EXTRACT-MAX, MAX-HEAP-INSERT) · Sedgewick &amp; Wayne Ch. 2.4 (swim/sink)</text>
+          <rect x="65" y="808" width="1470" height="54" rx="12" fill="rgba(18,24,37,0.75)" stroke="rgba(242,237,228,0.08)"/>
+          <text x="92" y="842" class="cite">Books: CLRS 4e Ch. 6.1–6.2 &amp; 6.5 (HEAP-EXTRACT-MAX, MAX-HEAP-INSERT) · Sedgewick &amp; Wayne Ch. 2.4 (swim/sink)</text>
         </svg>
 
     - id: s2-floyd-series-proof
@@ -561,50 +562,51 @@ lesson:
       content: |
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
           <style>
-            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .h2{font:700 25px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .math{font:700 23px ui-monospace,monospace;fill:#fde047}
-            .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
-            .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
+            .bg{fill:#090f1d}.title{font:700 34px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 21.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 18.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .math{font:700 20.5px ui-monospace,monospace;fill:#fde047}
+            .tag{font:700 16.5px system-ui,sans-serif;letter-spacing:1.4px}
+            .cite{font:600 16.5px system-ui,sans-serif;fill:#94a3b8}
           </style>
           <rect width="1600" height="900" class="bg"/>
-          <text x="90" y="78" class="tag" fill="#fbbf24">MATH FROM SCRATCH · CLRS CH. 6.3 · KNUTH TAOCP VOL. 3 §5.2.3</text>
-          <text x="90" y="138" class="title">BUILD-MAX-HEAP ဘာလို့ O(n log n) မဟုတ်ဘဲ Θ(n) ဖြစ်တာလဲ — Calculus မပါဘဲ သက်သေပြမယ်</text>
+          <text x="65" y="76" class="tag" fill="#fbbf24">MATH FROM SCRATCH · CLRS CH. 6.3 · KNUTH TAOCP VOL. 3 §5.2.3</text>
+          <text x="65" y="132" class="title">BUILD-MAX-HEAP ဘာလို့ O(n log n) မဟုတ်ဘဲ Θ(n) ဖြစ်တာလဲ (Calculus မပါ)</text>
 
           <!-- Left: Elementary shift proof of sum h / 2^h = 2 -->
-          <rect x="90" y="195" width="700" height="580" rx="24" fill="#111d35" stroke="#a78bfa" stroke-width="2.5"/>
-          <text x="130" y="246" class="tag" fill="#c4b5fd">1. ELEMENTARY PROOF OF Σ (h / 2ʰ) = 2 (NO CALCULUS!)</text>
-          <rect x="130" y="280" width="620" height="235" rx="16" fill="#0d1729" stroke="#a78bfa" stroke-width="2"/>
-          <text x="158" y="330" class="math" fill="#e2e8f0">    S = 1/2 + 2/4 + 3/8 + 4/16 + …</text>
-          <text x="158" y="378" class="math" fill="#f472b6"> (½)S =       1/4 + 2/8 + 3/16 + …</text>
-          <line x1="158" y1="398" x2="720" y2="398" stroke="#64748b" stroke-width="2"/>
-          <text x="158" y="440" class="math" fill="#7dd3fc"> (½)S = 1/2 + 1/4 + 1/8 + 1/16 + … = 1</text>
-          <text x="158" y="492" class="math" fill="#4ade80">  ⇒  S = 2   Q.E.D.!</text>
+          <rect x="65" y="188" width="720" height="590" rx="24" fill="#111d35" stroke="#a78bfa" stroke-width="2.5"/>
+          <text x="100" y="238" class="tag" fill="#c4b5fd">1. ELEMENTARY PROOF OF Σ (h / 2ʰ) = 2 (NO CALCULUS!)</text>
+          <rect x="100" y="268" width="650" height="232" rx="16" fill="#0d1729" stroke="#a78bfa" stroke-width="2"/>
+          <text x="128" y="316" class="math" fill="#e2e8f0">    S = 1/2 + 2/4 + 3/8 + 4/16 + …</text>
+          <text x="128" y="362" class="math" fill="#f472b6"> (½)S =       1/4 + 2/8 + 3/16 + …</text>
+          <line x1="128" y1="382" x2="720" y2="382" stroke="#64748b" stroke-width="2"/>
+          <text x="128" y="424" class="math" fill="#7dd3fc"> (½)S = 1/2 + 1/4 + 1/8 + 1/16 + … = 1</text>
+          <text x="128" y="474" class="math" fill="#4ade80">  ⇒  S = 2   Q.E.D.!</text>
 
-          <text x="130" y="572" class="h2" fill="#fde047">ဘာလို့ အလုပ်အများစုက အပေါ်မှာ မဟုတ်ဘဲ အောက်မှာ ရှိတာလဲ?</text>
-          <text x="130" y="618" class="body">• Node တစ်ဝက် (n/2) က Leaves (height 0) → 0 steps!</text>
-          <text x="130" y="658" class="body">• Node n/4 က height 1 → အများဆုံး 1 step!</text>
-          <text x="130" y="698" class="body">• Node n/8 က height 2 → အများဆုံး 2 steps!</text>
-          <text x="130" y="738" class="body" fill="#86efac">• Root ၁ လုံးတည်းသာ log₂ n steps ဆင်းရတာပါ!</text>
+          <text x="100" y="556" class="h2" fill="#fde047">ဘာလို့ အလုပ်အများစုက အပေါ်မှာ မဟုတ်ဘဲ အောက်မှာ ရှိတာလဲ?</text>
+          <text x="100" y="602" class="body">• Node တစ်ဝက် (n/2) က Leaves (height 0) → 0 steps!</text>
+          <text x="100" y="642" class="body">• Node n/4 က height 1 → အများဆုံး 1 step!</text>
+          <text x="100" y="682" class="body">• Node n/8 က height 2 → အများဆုံး 2 steps!</text>
+          <text x="100" y="722" class="body" fill="#86efac">• Root ၁ လုံးတည်းသာ log₂ n steps ဆင်းရတာပါ!</text>
 
           <!-- Right: Floyd vs Top-Down contrast -->
-          <rect x="820" y="195" width="690" height="580" rx="24" fill="#111d35" stroke="#4ade80" stroke-width="3"/>
-          <text x="860" y="246" class="tag" fill="#4ade80">2. FLOYD BOTTOM-UP (Θ(n)) VS TOP-DOWN (Θ(n log n))</text>
-          <rect x="860" y="280" width="610" height="190" rx="16" fill="#0d281f" stroke="#4ade80" stroke-width="2"/>
-          <text x="890" y="330" class="math" fill="#e2e8f0">Work ≤ Σ_(h=0..log n) ⌈n / 2^(h+1)⌉ · O(h)</text>
-          <text x="890" y="382" class="math" fill="#7dd3fc">     ≤ (n / 2) · Σ_(h=0..∞) (h / 2ʰ)</text>
-          <text x="890" y="438" class="math" fill="#4ade80">     = (n / 2) · 2 = n  ⇒  Θ(n) LINEAR!</text>
+          <rect x="810" y="188" width="725" height="590" rx="24" fill="#111d35" stroke="#4ade80" stroke-width="3"/>
+          <text x="845" y="238" class="tag" fill="#4ade80">2. FLOYD BOTTOM-UP (Θ(n)) VS TOP-DOWN (Θ(n log n))</text>
+          <rect x="845" y="268" width="655" height="190" rx="16" fill="#0d281f" stroke="#4ade80" stroke-width="2"/>
+          <text x="872" y="318" class="math" fill="#e2e8f0">Work ≤ Σ_(h=0..log n) ⌈n / 2^(h+1)⌉ · O(h)</text>
+          <text x="872" y="370" class="math" fill="#7dd3fc">     ≤ (n / 2) · Σ_(h=0..∞) (h / 2ʰ)</text>
+          <text x="872" y="424" class="math" fill="#4ade80">     = (n / 2) · 2 = n  ⇒  Θ(n) LINEAR!</text>
 
-          <rect x="860" y="498" width="610" height="245" rx="16" fill="#241218" stroke="#f87171" stroke-width="2"/>
-          <text x="890" y="546" class="h2" fill="#fca5a5">Top-Down Repeated Insert က ဘာလို့ Θ(n log n) ဖြစ်တာလဲ?</text>
-          <text x="890" y="596" class="body">Top-down မှာ အောက်ဆုံး Leaves တစ်ဝက်လုံး (n/2 nodes) ဟာ</text>
-          <text x="890" y="636" class="body">အပေါ်ဆုံး Root အထိ log₂(n) အဆင့်လုံး တက်ရနိုင်လို့:</text>
-          <text x="890" y="684" class="math" fill="#f87171">(n / 2) · log₂(n) = Θ(n log n)!</text>
-          <text x="890" y="726" class="body" fill="#fde047">Knuth Vol. 3 §5.2.3: n=127 မှာ Floyd 120 swaps vs Top-Down 642!</text>
+          <rect x="845" y="482" width="655" height="270" rx="16" fill="#241218" stroke="#f87171" stroke-width="2"/>
+          <text x="872" y="524" class="h2" fill="#fca5a5">Top-Down Repeated Insert က ဘာလို့ Θ(n log n) လဲ?</text>
+          <text x="872" y="566" class="body">Top-down မှာ အောက်ဆုံး Leaves တစ်ဝက်လုံး (n/2 nodes) ဟာ</text>
+          <text x="872" y="602" class="body">အပေါ်ဆုံး Root အထိ log₂(n) အဆင့်လုံး တက်ရနိုင်လို့:</text>
+          <text x="872" y="646" class="math" fill="#f87171">(n / 2) · log₂(n) = Θ(n log n)!</text>
+          <text x="872" y="690" class="body" fill="#fde047">Knuth Vol. 3 §5.2.3: n = 127 မှာ Floyd 120 swaps</text>
+          <text x="872" y="726" class="body" fill="#fde047">vs Top-Down Insert 642 swaps (5×+ သက်သာ)!</text>
 
-          <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
-          <text x="116" y="844" class="cite">Books: CLRS 4th ed., Ch. 6.3 (Building a Heap) · Donald E. Knuth, TAOCP Vol. 3 §5.2.3 (Floyd 1964)</text>
+          <rect x="65" y="810" width="1470" height="54" rx="12" fill="#111827"/>
+          <text x="92" y="844" class="cite">Books: CLRS 4th ed., Ch. 6.3 (Building a Heap) · Donald E. Knuth, TAOCP Vol. 3 §5.2.3 (Floyd 1964)</text>
         </svg>
 
     - id: s2b-knuth-120-trace
@@ -622,59 +624,60 @@ lesson:
             </pattern>
           </defs>
           <style>
-            .title{font:700 42px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .h2{font:700 24px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .body{font:500 19.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .math{font:700 22px ui-monospace,"SF Mono",Menlo,monospace;fill:#e4b363}
-            .tag{font:700 16px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:1.8px}
-            .cite{font:600 16px system-ui,sans-serif;fill:#94a3b8}
+            .title{font:700 37px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .h2{font:700 21px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .body{font:500 18px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .math{font:700 19.5px ui-monospace,"SF Mono",Menlo,monospace;fill:#e4b363}
+            .tag{font:700 15px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:1.2px}
+            .cite{font:600 15.5px system-ui,sans-serif;fill:#94a3b8}
           </style>
           <rect width="1600" height="900" fill="url(#h07-bg2)"/>
           <rect width="1600" height="900" fill="url(#h07-grid2)"/>
-          <text x="90" y="76" class="tag" fill="#e4b363">CONCRETE VERIFICATION · KNUTH TAOCP VOL. 3 §5.2.3 · CLRS CH. 6.4 (HEAPSORT)</text>
-          <text x="90" y="134" class="title">n = 7 နှင့် n = 127 လက်တွက် Swap ရေတွက်ချက် + In-Place HeapSort ၂ ဆင့်</text>
+          <text x="65" y="76" class="tag" fill="#e4b363">CONCRETE VERIFICATION · KNUTH TAOCP VOL. 3 §5.2.3 · CLRS CH. 6.4 (HEAPSORT)</text>
+          <text x="65" y="132" class="title">n = 7 နှင့် n = 127 လက်တွက် Swap ရေတွက်ချက် + In-Place HeapSort ၂ ဆင့်</text>
 
           <!-- Left Plate: Concrete n=7 and n=127 Knuth Exact Formula -->
-          <rect x="90" y="185" width="710" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(228,179,99,0.38)" stroke-width="1.8"/>
-          <text x="128" y="236" class="tag" fill="#e4b363">1. CONCRETE TRACE ON ASCENDING [1, 2, 3, 4, 5, 6, 7] (n = 7)</text>
+          <rect x="65" y="182" width="725" height="598" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(228,179,99,0.38)" stroke-width="1.8"/>
+          <text x="95" y="230" class="tag" fill="#e4b363">1. CONCRETE TRACE ON ASCENDING [1, 2, 3, 4, 5, 6, 7] (n = 7)</text>
 
-          <rect x="128" y="264" width="634" height="145" rx="14" fill="rgba(232,122,106,0.09)" stroke="rgba(232,122,106,0.36)" stroke-width="1.5"/>
-          <text x="156" y="304" class="h2" fill="#e87a6a">Top-Down Insert (siftUp every node):</text>
-          <text x="156" y="346" class="math" fill="#f6f1e7">Swaps: 0 + 1 + 1 + 2 + 2 + 2 + 2 = 10 swaps</text>
-          <text x="156" y="386" class="body" fill="#cbd5e1">Leaves 4 လုံး (4, 5, 6, 7) တိုင်း Root အထိ 2 steps စီ တက်ရ!</text>
+          <rect x="95" y="254" width="665" height="144" rx="14" fill="rgba(232,122,106,0.09)" stroke="rgba(232,122,106,0.36)" stroke-width="1.5"/>
+          <text x="120" y="294" class="h2" fill="#e87a6a">Top-Down Insert (siftUp every node):</text>
+          <text x="120" y="336" class="math" fill="#f6f1e7">Swaps: 0 + 1 + 1 + 2 + 2 + 2 + 2 = 10 swaps</text>
+          <text x="120" y="376" class="body" fill="#cbd5e1">Leaves 4 လုံး (4, 5, 6, 7) တိုင်း Root အထိ 2 steps စီ တက်ရ!</text>
 
-          <rect x="128" y="428" width="634" height="170" rx="14" fill="rgba(95,211,167,0.09)" stroke="rgba(95,211,167,0.36)" stroke-width="1.5"/>
-          <text x="156" y="468" class="h2" fill="#5fd3a7">Floyd Bottom-Up (siftDown i = 2, 1, 0):</text>
-          <text x="156" y="510" class="body">• Leaves i = 3..6 → 0 swaps · i = 2 (3↔7): 1 · i = 1 (2↔5): 1</text>
-          <text x="156" y="548" class="body">• Root i = 0 (1↔7, then 1↔6): 2 swaps</text>
-          <text x="156" y="584" class="math" fill="#5fd3a7">Total = 1 + 1 + 2 = 4 swaps  (vs Top-Down 10!)</text>
+          <rect x="95" y="416" width="665" height="170" rx="14" fill="rgba(95,211,167,0.09)" stroke="rgba(95,211,167,0.36)" stroke-width="1.5"/>
+          <text x="120" y="456" class="h2" fill="#5fd3a7">Floyd Bottom-Up (siftDown i = 2, 1, 0):</text>
+          <text x="120" y="496" class="body">• Leaves i = 3..6 → 0 swaps · i = 2 (3↔7): 1 · i = 1 (2↔5): 1</text>
+          <text x="120" y="532" class="body">• Root i = 0 (1↔7, then 1↔6): 2 swaps</text>
+          <text x="120" y="568" class="math" fill="#5fd3a7">Total = 1 + 1 + 2 = 4 swaps  (vs Top-Down 10!)</text>
 
-          <rect x="128" y="616" width="634" height="128" rx="14" fill="#0d1320" stroke="rgba(110,181,255,0.38)" stroke-width="1.5"/>
-          <text x="156" y="656" class="h2" fill="#6eb5ff">Knuth Exact Identity (TAOCP Vol. 3 §5.2.3):</text>
-          <text x="156" y="696" class="math" fill="#e4b363">Max Swaps = n − popcount(n)  (sum of binary 1-bits)</text>
-          <text x="156" y="730" class="body">n = 7 (111₂): 7 − 3 = 4  ·  n = 127 (1111111₂): 127 − 7 = 120!</text>
+          <rect x="95" y="604" width="665" height="152" rx="14" fill="#0d1320" stroke="rgba(110,181,255,0.38)" stroke-width="1.5"/>
+          <text x="120" y="644" class="h2" fill="#6eb5ff">Knuth Exact Identity (TAOCP Vol. 3 §5.2.3):</text>
+          <text x="120" y="686" class="math" fill="#e4b363">Max Swaps = n − popcount(n) (binary 1-bits)</text>
+          <text x="120" y="726" class="body">n = 7 (111₂): 7 − 3 = 4 · n = 127 (1111111₂): 127 − 7 = 120!</text>
 
           <!-- Right Plate: In-Place HeapSort (CLRS Ch. 6.4) -->
-          <rect x="830" y="185" width="680" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(184,156,247,0.36)" stroke-width="1.8"/>
-          <text x="868" y="236" class="tag" fill="#b89cf7">2. IN-PLACE HEAPSORT (CLRS CH. 6.4 · O(1) EXTRA RAM)</text>
+          <rect x="815" y="182" width="720" height="598" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(184,156,247,0.36)" stroke-width="1.8"/>
+          <text x="845" y="230" class="tag" fill="#b89cf7">2. IN-PLACE HEAPSORT (CLRS CH. 6.4 · O(1) EXTRA RAM)</text>
 
-          <rect x="868" y="268" width="604" height="135" rx="14" fill="#0d1320" stroke="rgba(95,211,167,0.35)" stroke-width="1.5"/>
-          <text x="896" y="310" class="h2" fill="#5fd3a7">Phase 1: BUILD-MAX-HEAP(A)  →  Θ(n)</text>
-          <text x="896" y="352" class="body">Array တစ်ခုလုံးကို In-Place Max-Heap ဖွဲ့ (n=127 မှာ 120 swaps)။</text>
-          <text x="896" y="388" class="math" fill="#e4b363">A[0] = Global Maximum ချက်ချင်း အသင့်!</text>
+          <rect x="845" y="254" width="660" height="138" rx="14" fill="#0d1320" stroke="rgba(95,211,167,0.35)" stroke-width="1.5"/>
+          <text x="870" y="294" class="h2" fill="#5fd3a7">Phase 1: BUILD-MAX-HEAP(A)  →  Θ(n)</text>
+          <text x="870" y="334" class="body">Array တစ်ခုလုံးကို In-Place Max-Heap ဖွဲ့ (n = 127 မှာ 120 swaps)။</text>
+          <text x="870" y="372" class="math" fill="#e4b363">A[0] = Global Maximum ချက်ချင်း အသင့်!</text>
 
-          <rect x="868" y="424" width="604" height="186" rx="14" fill="#0d1320" stroke="rgba(184,156,247,0.35)" stroke-width="1.5"/>
-          <text x="896" y="466" class="h2" fill="#b89cf7">Phase 2: Shrink &amp; Extract Loop  →  Θ(n log n)</text>
-          <text x="896" y="508" class="math" fill="#6eb5ff">for k = n − 1 down to 1:</text>
-          <text x="896" y="544" class="math" fill="#f6f1e7">  swap(A[0], A[k])        // အကြီးဆုံးကို နောက်ဆုံးပို့</text>
-          <text x="896" y="580" class="math" fill="#f6f1e7">  siftDown(A, 0, k)       // ကျန် k လုံး ပြန်ညှိ</text>
+          <rect x="845" y="410" width="660" height="184" rx="14" fill="#0d1320" stroke="rgba(184,156,247,0.35)" stroke-width="1.5"/>
+          <text x="870" y="450" class="h2" fill="#b89cf7">Phase 2: Shrink &amp; Extract Loop  →  Θ(n log n)</text>
+          <text x="870" y="492" class="math" fill="#6eb5ff">for k = n − 1 down to 1:</text>
+          <text x="870" y="530" class="math" fill="#f6f1e7">  swap(A[0], A[k])    // အကြီးဆုံးကို နောက်ဆုံးပို့</text>
+          <text x="870" y="568" class="math" fill="#f6f1e7">  siftDown(A, 0, k)   // ကျန် k လုံး ပြန်ညှိ</text>
 
-          <rect x="868" y="630" width="604" height="114" rx="14" fill="rgba(228,179,99,0.09)" stroke="rgba(228,179,99,0.35)" stroke-width="1.5"/>
-          <text x="896" y="670" class="h2" fill="#e4b363">ဘာလို့ Phase 1 က O(n) ပြီး Phase 2 က O(n log n) လဲ?</text>
-          <text x="896" y="712" class="body">Phase 2 မှာ Root (အမြင့် log k) ကနေ အခေါက်တိုင်း ဆင်းရလို့ Σ log k = Θ(n log n)!</text>
+          <rect x="845" y="612" width="660" height="144" rx="14" fill="rgba(228,179,99,0.09)" stroke="rgba(228,179,99,0.35)" stroke-width="1.5"/>
+          <text x="870" y="650" class="h2" fill="#e4b363">ဘာလို့ Phase 1 က O(n) ပြီး Phase 2 က O(n log n) လဲ?</text>
+          <text x="870" y="692" class="body">Phase 2 မှာ Root (အမြင့် log k) ကနေ အခေါက်တိုင်း ဆင်းရလို့</text>
+          <text x="870" y="728" class="body">စုစုပေါင်း Σ log k = Θ(n log n) ဖြစ်သွားပါတယ်!</text>
 
-          <rect x="90" y="808" width="1420" height="54" rx="12" fill="rgba(18,24,37,0.75)" stroke="rgba(242,237,228,0.08)"/>
-          <text x="116" y="842" class="cite">Books: Donald E. Knuth, TAOCP Vol. 3 §5.2.3 · CLRS 4e Ch. 6.4 (The Heapsort Algorithm)</text>
+          <rect x="65" y="808" width="1470" height="54" rx="12" fill="rgba(18,24,37,0.75)" stroke="rgba(242,237,228,0.08)"/>
+          <text x="92" y="842" class="cite">Books: Donald E. Knuth, TAOCP Vol. 3 §5.2.3 · CLRS 4e Ch. 6.4 (The Heapsort Algorithm)</text>
         </svg>
 
     - id: s3-heapsort-and-pq
@@ -683,7 +686,7 @@ lesson:
       content: |
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
           <style>
-            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .bg{fill:#090f1d}.title{font:700 35px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
             .h2{font:700 26px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
             .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
             .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
@@ -691,7 +694,7 @@ lesson:
           </style>
           <rect width="1600" height="900" class="bg"/>
           <text x="90" y="78" class="tag" fill="#38bdf8">SENIOR ENGINEER REALITY · CLRS CH. 6.4–6.5 &amp; PROBLEM 6-2 · SKIENA CH. 4.3</text>
-          <text x="90" y="138" class="title">HeapSort ဘာလို့ QuickSort ထက် နှေးတတ်လဲ — Priority Queue &amp; d-ary Heap Engineering</text>
+          <text x="90" y="136" class="title">HeapSort ဘာလို့ QuickSort ထက် နှေးတတ်လဲ — Priority Queue &amp; d-ary Heaps</text>
 
           <rect x="90" y="205" width="445" height="560" rx="24" fill="#111d35" stroke="#f87171" stroke-width="2.5"/>
           <text x="125" y="260" class="tag" fill="#f87171">01 · HEAPSORT CACHE REALITY</text>
@@ -772,8 +775,9 @@ lesson:
           <text x="884" y="540" class="body">Algorithms (4e), Ch. 2.4 (Priority Queues)</text>
           <text x="860" y="600" class="h2" fill="#f8fafc">• Steven S. Skiena</text>
           <text x="884" y="635" class="body">The Algorithm Design Manual (3e), Ch. 4.3</text>
-          <rect x="860" y="680" width="610" height="72" rx="14" fill="#17253f" stroke="#38bdf8" stroke-width="2"/>
-          <text x="890" y="725" class="body" fill="#7dd3fc">Next Lesson 08 → Universal Hashing, FKS Perfect Hashing &amp; HashDoS</text>
+          <rect x="855" y="672" width="620" height="86" rx="14" fill="#17253f" stroke="#38bdf8" stroke-width="2"/>
+          <text x="885" y="708" class="body" fill="#7dd3fc">Next Lesson 08 → Universal Hashing,</text>
+          <text x="885" y="740" class="body" fill="#7dd3fc">FKS Perfect Hashing &amp; HashDoS</text>
 
           <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
           <text x="116" y="844" class="cite">Algorithm Analysis &amp; Design (Burmese) · Lesson 07 Complete — Test BENCH_N = 1023 in algorithm.js!</text>

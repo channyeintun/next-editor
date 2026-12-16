@@ -567,7 +567,7 @@ lesson:
           <g class="p5">
             <rect x="1242" y="195" width="268" height="270" rx="20" fill="#111d35" stroke="#f87171" stroke-width="2.5"/>
             <text x="1272" y="248" class="tag" fill="#f87171">05 · EFFECTIVENESS</text>
-            <text x="1272" y="300" class="h2">လက်တွေ့တွက်နိုင်ခြင်း</text>
+            <text x="1264" y="300" class="h2" style="font-size:22px">လက်တွေ့တွက်နိုင်ခြင်း</text>
             <text x="1272" y="352" class="body">အခြေခံအဆင့်တွေနဲ့</text>
             <text x="1272" y="388" class="body">စက္ကူနဲ့ ခဲတံဖြင့်ပင်</text>
             <text x="1272" y="424" class="body">တိကျစွာ လုပ်နိုင်ခြင်း</text>
@@ -630,7 +630,7 @@ lesson:
             <rect x="470" y="285" width="235" height="44" rx="8" fill="#17253f" stroke="#475569" stroke-width="1.5"/>
             <text x="588" y="314" text-anchor="middle" class="mono">Mem[0] = 5</text>
             <rect x="470" y="337" width="235" height="44" rx="8" class="cell-hi" stroke="#38bdf8" stroke-width="2"/>
-            <text x="588" y="366" text-anchor="middle" class="mono">Mem[1] = 2 ← O(1)</text>
+            <text x="588" y="366" text-anchor="middle" class="mono" style="font-size:19px">Mem[1] = 2 ← O(1)</text>
             <rect x="470" y="389" width="235" height="44" rx="8" fill="#17253f" stroke="#475569" stroke-width="1.5"/>
             <text x="588" y="418" text-anchor="middle" class="mono">Mem[2] = 4</text>
             <rect x="470" y="441" width="235" height="44" rx="8" fill="#17253f" stroke="#475569" stroke-width="1.5"/>
@@ -745,11 +745,11 @@ lesson:
       content: |
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
           <style>
-            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .body{font:500 21px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .math{font:800 32px ui-monospace,monospace;fill:#fde047}
-            .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
+            .bg{fill:#090f1d}.title{font:700 38px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 25px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 19.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .math{font:800 21px ui-monospace,monospace;fill:#fde047}
+            .tag{font:700 17px system-ui,sans-serif;letter-spacing:1.4px}
             .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
             @keyframes popIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
             .g1{animation:popIn .6s .1s ease-out both}.g2{animation:popIn .6s .45s ease-out both}
@@ -761,20 +761,20 @@ lesson:
 
           <rect x="90" y="195" width="660" height="585" rx="24" fill="#111d35" stroke="#38bdf8" stroke-width="2.5" class="g1"/>
           <text x="130" y="248" class="tag" fill="#38bdf8">1. READING SIGMA NOTATION FROM ZERO</text>
-          <rect x="130" y="280" width="580" height="115" rx="16" fill="#0d1729" stroke="#38bdf8" stroke-width="2"/>
-          <text x="420" y="352" text-anchor="middle" class="math">Σ (j = 1 to n−1) j  =  1 + 2 + 3 + … + (n−1)</text>
-          <text x="130" y="445" class="body">• Σ ဆိုတာ programming ထဲက for loop နဲ့ အတူတူပါပဲ</text>
-          <text x="130" y="490" class="body">• j = 1 က စပြီး n − 1 အထိ တစ်လုံးချင်း လှည့်ပေါင်းတာ</text>
-          <text x="130" y="555" class="h2" fill="#fde047">Gauss ရဲ့ အတွဲဖွဲ့ သက်သေပြချက် (n = 6 ဥပမာ)</text>
-          <text x="130" y="610" class="math" fill="#7dd3fc" style="font-size:26px">  S =  1 +  2 +  3 +  4 +  5</text>
-          <text x="130" y="654" class="math" fill="#f472b6" style="font-size:26px">+ S =  5 +  4 +  3 +  2 +  1</text>
-          <line x1="130" y1="674" x2="660" y2="674" stroke="#94a3b8" stroke-width="2"/>
-          <text x="130" y="716" class="math" fill="#4ade80" style="font-size:26px"> 2S =  6 +  6 +  6 +  6 +  6 = 5 × 6 = 30</text>
-          <text x="130" y="758" class="body" fill="#86efac">→ S = 30 ÷ 2 = 15  (ယေဘုယျ: S = n(n − 1) / 2)</text>
+          <rect x="130" y="280" width="580" height="110" rx="16" fill="#0d1729" stroke="#38bdf8" stroke-width="2"/>
+          <text x="420" y="344" text-anchor="middle" class="math">Σ (j = 1 to n−1) j = 1 + 2 + 3 + … + (n−1)</text>
+          <text x="130" y="438" class="body">• Σ ဆိုတာ programming ထဲက for loop နဲ့ အတူတူပါပဲ</text>
+          <text x="130" y="482" class="body">• j = 1 က စပြီး n − 1 အထိ တစ်လုံးချင်း လှည့်ပေါင်းတာ</text>
+          <text x="130" y="548" class="h2" fill="#fde047">Gauss ရဲ့ အတွဲဖွဲ့ သက်သေပြချက် (n = 6 ဥပမာ)</text>
+          <text x="130" y="602" class="math" fill="#7dd3fc" style="font-size:23px">  S =  1 +  2 +  3 +  4 +  5</text>
+          <text x="130" y="644" class="math" fill="#f472b6" style="font-size:23px">+ S =  5 +  4 +  3 +  2 +  1</text>
+          <line x1="130" y1="664" x2="660" y2="664" stroke="#94a3b8" stroke-width="2"/>
+          <text x="130" y="704" class="math" fill="#4ade80" style="font-size:22px"> 2S =  6 +  6 +  6 +  6 +  6 = 5 × 6 = 30</text>
+          <text x="130" y="750" class="body" fill="#86efac">→ S = 30 ÷ 2 = 15  (ယေဘုယျ: S = n(n − 1) / 2)</text>
 
           <rect x="790" y="195" width="720" height="585" rx="24" fill="#111d35" stroke="#4ade80" stroke-width="2.5" class="g2"/>
           <text x="830" y="248" class="tag" fill="#4ade80">2. GEOMETRIC AREA PROOF (2 TRIANGLES = 1 RECTANGLE)</text>
-          <text x="830" y="298" class="body">အပြာတြိဂံ (S) နဲ့ ပန်းရောင်တြိဂံ (S) ပေါင်းရင် (n−1) × n ထောင့်မှန်စတုဂံ ဖြစ်</text>
+          <text x="830" y="296" class="body">အပြာတြိဂံ (S) နဲ့ ပန်းရောင်တြိဂံ (S) ပေါင်းရင် (n−1) × n ထောင့်မှန်စတုဂံ ဖြစ်</text>
 
           <!-- 5 columns x 6 rows grid (n=6): blue bottom-left stair (1,2,3,4,5), pink top-right stair (5,4,3,2,1) -->
           <g transform="translate(885, 345)">
@@ -815,11 +815,11 @@ lesson:
             <rect x="392" y="240" width="90" height="44" rx="6" fill="#38bdf8" stroke="#0b1120" stroke-width="3"/>
 
             <text x="240" y="330" text-anchor="middle" class="h2" fill="#7dd3fc">Width = n − 1 = 5</text>
-            <text x="545" y="150" class="h2" fill="#f472b6">Height</text>
-            <text x="545" y="186" class="h2" fill="#f472b6">= n = 6</text>
+            <text x="506" y="142" class="h2" style="font-size:22px" fill="#f472b6">Height</text>
+            <text x="506" y="182" class="h2" style="font-size:22px" fill="#f472b6">= n = 6</text>
           </g>
 
-          <text x="1150" y="742" text-anchor="middle" class="math" fill="#4ade80">Area of Blue Stair = n(n − 1) / 2 = ½ n² − ½ n</text>
+          <text x="1150" y="742" text-anchor="middle" class="math" style="font-size:22px" fill="#4ade80">Area of Blue Stair = n(n − 1) / 2 = ½ n² − ½ n</text>
 
           <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
           <text x="116" y="844" class="cite">Books: Graham, Knuth &amp; Patashnik, Concrete Mathematics Ch. 2 (Sums) · CLRS 4th ed., Appendix A.1</text>
@@ -868,10 +868,10 @@ lesson:
           <rect x="665" y="195" width="845" height="580" rx="24" fill="#111d35" stroke="#38bdf8" stroke-width="2.5"/>
           <text x="705" y="248" class="tag" fill="#38bdf8">CLRS 3-STEP LOOP INVARIANT PROOF</text>
 
-          <rect x="705" y="280" width="765" height="140" rx="16" fill="#0d2238" stroke="#38bdf8" stroke-width="2"/>
-          <text x="735" y="328" class="h2" fill="#7dd3fc">1. Initialization (Base Case)</text>
-          <text x="735" y="370" class="body">j = 1 မှာ A[0..0] က element ၁ လုံးတည်း → အလိုလို စီပြီးသား (True)</text>
-          <text x="735" y="402" class="body" fill="#94a3b8">မူလ A[0..0] က element အတိအကျပဲ ပါဝင်</text>
+          <rect x="705" y="276" width="765" height="148" rx="16" fill="#0d2238" stroke="#38bdf8" stroke-width="2"/>
+          <text x="735" y="320" class="h2" fill="#7dd3fc">1. Initialization (Base Case)</text>
+          <text x="735" y="362" class="body" style="font-size:19.5px">j = 1 မှာ A[0..0] က element ၁ လုံးတည်း → အလိုလို စီပြီးသား (True)</text>
+          <text x="735" y="400" class="body" style="font-size:19.5px" fill="#94a3b8">မူလ A[0..0] က element အတိအကျပဲ ပါဝင်</text>
 
           <rect x="705" y="445" width="765" height="145" rx="16" fill="#1b1736" stroke="#a78bfa" stroke-width="2"/>
           <text x="735" y="493" class="h2" fill="#c4b5fd">2. Maintenance (Inductive Step)</text>
@@ -892,9 +892,9 @@ lesson:
       content: |
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
           <style>
-            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .body{font:500 21px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .bg{fill:#090f1d}.title{font:700 35px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 26px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 19px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
             .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
             .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
             @keyframes scan{0%{transform:translateX(0)}100%{transform:translateX(260px)}}
@@ -925,20 +925,20 @@ lesson:
           <rect x="830" y="205" width="680" height="565" rx="24" fill="#111d35" stroke="#4ade80" stroke-width="2.5"/>
           <text x="870" y="258" class="tag" fill="#4ade80">PRODUCTION HYBRID SORTING ARCHITECTURES</text>
 
-          <rect x="870" y="295" width="600" height="130" rx="16" fill="#0d281f" stroke="#22c55e" stroke-width="2"/>
-          <text x="900" y="343" class="h2" fill="#86efac">Python &amp; Java — Timsort</text>
-          <text x="900" y="388" class="body">Subarray သေး (minrun 32–64) တွေကို Binary Insertion Sort</text>
-          <text x="900" y="416" class="body" fill="#94a3b8">နဲ့ အရင်စီပြီးမှ Merge Sort နဲ့ ပေါင်းစပ်တယ်</text>
+          <rect x="870" y="286" width="600" height="142" rx="16" fill="#0d281f" stroke="#22c55e" stroke-width="2"/>
+          <text x="900" y="330" class="h2" fill="#86efac">Python &amp; Java — Timsort</text>
+          <text x="900" y="370" class="body">Subarray သေး (minrun 32–64) တွေကို Binary Insertion Sort</text>
+          <text x="900" y="406" class="body" fill="#94a3b8">နဲ့ အရင်စီပြီးမှ Merge Sort နဲ့ ပေါင်းစပ်တယ်</text>
 
-          <rect x="870" y="448" width="600" height="130" rx="16" fill="#17253f" stroke="#38bdf8" stroke-width="2"/>
-          <text x="900" y="496" class="h2" fill="#7dd3fc">C++ std::sort — Introsort</text>
-          <text x="900" y="541" class="body">QuickSort + HeapSort fallback + အရွယ် ≤ 16 ရောက်တာနဲ့</text>
-          <text x="900" y="569" class="body" fill="#94a3b8">Insertion Sort ဆီ ကူးပြောင်းပိတ်သိမ်းတယ်</text>
+          <rect x="870" y="444" width="600" height="142" rx="16" fill="#17253f" stroke="#38bdf8" stroke-width="2"/>
+          <text x="900" y="488" class="h2" fill="#7dd3fc">C++ std::sort — Introsort</text>
+          <text x="900" y="528" class="body">QuickSort + HeapSort fallback + အရွယ် ≤ 16 ရောက်တာနဲ့</text>
+          <text x="900" y="564" class="body" fill="#94a3b8">Insertion Sort ဆီ ကူးပြောင်းပိတ်သိမ်းတယ်</text>
 
-          <rect x="870" y="601" width="600" height="135" rx="16" fill="#271b10" stroke="#f59e0b" stroke-width="2"/>
-          <text x="900" y="649" class="h2" fill="#fde047">CLRS Problem 2-1 Hybrid Bound</text>
-          <text x="900" y="694" class="body">Coarsening leaves of Merge Sort with Insertion Sort (size k):</text>
-          <text x="900" y="724" class="body" fill="#fcd34d">Θ(nk + n log(n / k)) — k = Θ(log n) ထိ asymptotic မပျက်!</text>
+          <rect x="870" y="602" width="600" height="146" rx="16" fill="#271b10" stroke="#f59e0b" stroke-width="2"/>
+          <text x="900" y="646" class="h2" fill="#fde047">CLRS Problem 2-1 Hybrid Bound</text>
+          <text x="900" y="686" class="body" style="font-size:18px">Coarsening leaves of Merge Sort with Insertion Sort (size k):</text>
+          <text x="900" y="724" class="body" style="font-size:18.5px" fill="#fcd34d">Θ(nk + n log(n / k)) — k = Θ(log n) ထိ asymptotic မပျက်!</text>
 
           <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
           <text x="116" y="844" class="cite">Books: CLRS 4th ed., Problem 2-1 · Bentley, Programming Pearls Col. 11 · Skiena, Algorithm Design Manual Ch. 4</text>
@@ -987,7 +987,7 @@ lesson:
           <text x="860" y="600" class="h2" fill="#f8fafc">• Jon Bentley &amp; Kleinberg–Tardos</text>
           <text x="884" y="635" class="body">Programming Pearls Col. 4 · Algorithm Design Ch. 1</text>
           <rect x="860" y="680" width="610" height="72" rx="14" fill="#17253f" stroke="#38bdf8" stroke-width="2"/>
-          <text x="890" y="725" class="body" fill="#7dd3fc">Next Lesson 02 → Asymptotic Analysis (O, Ω, Θ) &amp; Bentley Race</text>
+          <text x="884" y="724" class="body" style="font-size:18.5px" fill="#7dd3fc">Next Lesson 02 → Asymptotic Analysis (O, Ω, Θ) &amp; Bentley Race</text>
 
           <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
           <text x="116" y="844" class="cite">Algorithm Analysis &amp; Design (Burmese) · Lesson 01 Complete — Now open algorithm.js to experiment!</text>

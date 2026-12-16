@@ -440,13 +440,13 @@ lesson:
           <rect width="1600" height="900" fill="url(#grid22a)"/>
 
           <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">MODULE 6 · LESSON 22 · SINGLE-SOURCE SHORTEST PATHS</text>
-          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">Edge Relaxation, Dijkstra's Cloud Proof &amp; The Negative-Edge Trap</text>
+          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="38" font-weight="700">Edge Relaxation, Dijkstra's Cloud Proof &amp; The Negative-Edge Trap</text>
           <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
 
           <!-- Left: Triangle Inequality & Dijkstra Settled Cloud -->
           <text x="84" y="232" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">I. EDGE RELAXATION &amp; DIJKSTRA'S INVARIANT (w ≥ 0)</text>
           <text x="84" y="274" fill="#e4b363" font-family="ui-monospace,monospace" font-size="21" font-weight="700">Triangle Inequality:  δ(s, v) ≤ δ(s, u) + w(u, v)</text>
-          <text x="84" y="314" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="19">Relax(u, v):  if d[u] + w(u,v) &lt; d[v] ⇒ d[v] = d[u] + w(u,v)</text>
+          <text x="84" y="314" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="17.5">Relax(u, v):  if d[u] + w(u,v) &lt; d[v] ⇒ d[v] = d[u] + w(u,v)</text>
 
           <!-- Settled Cloud Diagram -->
           <ellipse cx="265" cy="490" rx="165" ry="125" fill="rgba(95,211,167,0.08)" stroke="#5fd3a7" stroke-width="2" stroke-dasharray="6 4"/>
@@ -517,7 +517,7 @@ lesson:
           <rect width="1600" height="900" fill="url(#grid22e)"/>
 
           <text x="84" y="84" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">CONCRETE LAB GRAPH TRACE · S→A(4), S→B(5), B→A(−3), A→C(2), C→T(1), B→T(6)</text>
-          <text x="84" y="142" fill="#f6f1e7" font-family="Georgia,serif" font-size="44" font-weight="700">Why Dijkstra &amp; "+C Hack" Both Fail — And Why BF Needs V−1 Rounds!</text>
+          <text x="84" y="142" fill="#f6f1e7" font-family="Georgia,serif" font-size="36" font-weight="700">Why Dijkstra &amp; "+C Hack" Both Fail — And Why BF Needs V−1 Rounds!</text>
           <line x1="84" y1="170" x2="1516" y2="170" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
 
           <!-- Left: Dijkstra Trace + "+C Offset" Counterexample -->
@@ -626,14 +626,14 @@ lesson:
           <rect width="1600" height="900" fill="url(#grid22b)"/>
 
           <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">NEGATIVE WEIGHTS SOLVED · CLRS §22.1–22.2 · KLEINBERG &amp; TARDOS §6.8</text>
-          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">DAG-SP O(V + E), Bellman-Ford O(VE) &amp; FX Currency Arbitrage</text>
+          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="39" font-weight="700">DAG-SP O(V + E), Bellman-Ford O(VE) &amp; FX Currency Arbitrage</text>
           <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
 
           <!-- Left: DAG-SP & Bellman-Ford Induction -->
           <text x="84" y="232" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">I. DAG SHORTEST PATHS — ONE PASS O(V + E)</text>
           <text x="84" y="274" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">• Topologically sort vertices (Lesson 20 DFS Reverse Post-Order).</text>
           <text x="84" y="312" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">• Relax outgoing edges of each u in topological order ONCE!</text>
-          <text x="84" y="352" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="20">• Works with NEGATIVE weights &amp; solves Longest Path in DAGs (negate w)!</text>
+          <text x="84" y="352" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="18.5">• Works with NEGATIVE weights &amp; solves Longest Path in DAGs (negate w)!</text>
 
           <line x1="84" y1="394" x2="718" y2="394" stroke="rgba(242,237,228,0.14)"/>
 
@@ -642,7 +642,8 @@ lesson:
           <text x="84" y="534" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="21" font-weight="700">After round k: d[v] ≤ shortest ≤ k-edge path!</text>
           <text x="84" y="582" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="20">• Round 1..V−1: relax ALL E edges → exact δ(s, v) for all v!</text>
           <text x="84" y="622" fill="#e87a6a" font-family="system-ui,sans-serif" font-size="20">• Round V: if ANY edge STILL relaxes ⇒ NEGATIVE CYCLE EXISTS!</text>
-          <text x="84" y="672" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="19">Notice: Bellman-Ford IS Dynamic Programming over hop count k!</text>
+          <text x="84" y="672" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="19">Notice: Bellman-Ford IS Dynamic Programming</text>
+          <text x="84" y="704" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="19">over hop count k!</text>
 
           <line x1="766" y1="210" x2="766" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
 
@@ -695,7 +696,7 @@ lesson:
           <rect width="1600" height="900" fill="url(#grid22f)"/>
 
           <text x="84" y="84" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">CONCRETE TRACES · SINGLE-PASS DAG-SP &amp; FX NEGATIVE CYCLE DETECTION</text>
-          <text x="84" y="142" fill="#f6f1e7" font-family="Georgia,serif" font-size="44" font-weight="700">1-Pass DAG-SP on SP_EDGES &amp; Catching FX Arbitrage on Round V!</text>
+          <text x="84" y="142" fill="#f6f1e7" font-family="Georgia,serif" font-size="38" font-weight="700">1-Pass DAG-SP on SP_EDGES &amp; Catching FX Arbitrage on Round V!</text>
           <line x1="84" y1="170" x2="1516" y2="170" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
 
           <!-- Left: Single-Pass DAG-SP on exact SP_EDGES -->
@@ -765,7 +766,7 @@ lesson:
           <rect width="1600" height="900" fill="url(#grid22c)"/>
 
           <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">SENIOR NETWORK ENGINEERING · INTERNET ROUTING &amp; HEAP CRAFT</text>
-          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">OSPF vs BGP Routing, Lazy-Deletion Heaps &amp; Early Termination</text>
+          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="39" font-weight="700">OSPF vs BGP Routing, Lazy-Deletion Heaps &amp; Early Termination</text>
           <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
 
           <text x="84" y="232" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">01 · HOW THE INTERNET ROUTES</text>

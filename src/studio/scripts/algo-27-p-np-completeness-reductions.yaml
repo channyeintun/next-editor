@@ -438,9 +438,9 @@ lesson:
 
           <text x="80" y="578" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">02 · #1 REDUCTION DIRECTION RULE (KT §8.1)</text>
           <text x="80" y="622" fill="#e4b363" font-family="ui-monospace,monospace" font-size="22" font-weight="700">KNOWN NP-Complete (A)  ≤_P  TARGET (B)</text>
-          <text x="80" y="662" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">• B ကို ခက်ကြောင်း ပြချင်ရင် ခက်ပြီးသား A ကို B ထဲ ပြောင်းထည့်ပြရမယ်!</text>
-          <text x="80" y="700" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">• B မှာ Poly-time Solver ရှိရင် A ပါ ပြေလည်သွားမယ် → B ဟာ A ထက် မလွယ်နိုင်</text>
-          <text x="80" y="738" fill="#e87a6a" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">• ပြောင်းပြန် B ≤_P A ရေးမိရင် သက်သေပြချက် တစ်ခုလုံး အလကား ဖြစ်သွားမယ်!</text>
+          <text x="80" y="662" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18">• B ကို ခက်ကြောင်း ပြချင်ရင် ခက်ပြီးသား A ကို B ထဲ ပြောင်းထည့်ပြရမယ်!</text>
+          <text x="80" y="700" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18">• B မှာ Poly-time Solver ရှိရင် A ပါ ပြေလည်သွားမယ် → B ဟာ A ထက် မလွယ်နိုင်</text>
+          <text x="80" y="738" fill="#e87a6a" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18">• ပြောင်းပြန် B ≤_P A ရေးမိရင် သက်သေပြချက် တစ်ခုလုံး အလကား ဖြစ်သွားမယ်!</text>
 
           <!-- Vertical editorial divider -->
           <line x1="775" y1="196" x2="775" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
@@ -558,10 +558,11 @@ lesson:
 
             <line x1="108" y1="534" x2="764" y2="534" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
             <text x="108" y="572" fill="#e4b363" font-size="16" font-weight="700">TWO STRUCTURAL INVARIANTS:</text>
-            <text x="108" y="610" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">1. တြိဂံ ၁ ခုထဲက အများဆုံး ၁ မှတ်ပဲ ယူနိုင် → |S|=3 ဆိုရင် Clause တိုင်း ၁ မှတ်တိတိ!</text>
-            <text x="108" y="648" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">2. Conflict edge ၆ ကြောင်း (0,3)(0,6)(1,4)(2,8)(4,7)(5,8) က x_i နဲ့ ¬x_i တွဲမယူအောင် တား!</text>
-            <text x="108" y="694" fill="#5fd3a7" font-size="16" font-weight="700">Graph size: |V| = 3k = 9,  |E| ≤ 3k + (3k)² = Poly(n)!</text>
-            <text x="108" y="736" fill="#94a3b8" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18.5">Reduction ကိုယ်တိုင်က Polynomial time နဲ့ တည်ဆောက်နိုင်မှ တရားဝင် ≤_P ဖြစ်!</text>
+            <text x="108" y="606" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="17.5">1. တြိဂံ ၁ ခုထဲက အများဆုံး ၁ မှတ်ပဲ ယူနိုင် → |S|=3 ဆိုရင် Clause တိုင်း ၁ မှတ်တိတိ!</text>
+            <text x="108" y="640" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="17.5">2. Conflict edge ၆ ကြောင်း (0,3)(0,6)(1,4)(2,8)(4,7)(5,8)</text>
+            <text x="108" y="674" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="17.5">   က x_i နဲ့ ¬x_i ကို တစ်ပြိုင်နက် တွဲမယူအောင် တား!</text>
+            <text x="108" y="716" fill="#5fd3a7" font-size="16" font-weight="700">Graph size: |V| = 3k = 9,  |E| ≤ 3k + (3k)² = Poly(n)!</text>
+            <text x="108" y="752" fill="#94a3b8" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="17.5">Reduction ကိုယ်တိုင်က Polynomial time နဲ့ တည်ဆောက်နိုင်မှ တရားဝင် ≤_P ဖြစ်!</text>
           </g>
 
           <!-- Right column: Witness Verification & Complement VC Check -->
@@ -661,19 +662,19 @@ lesson:
           <g font-family="ui-monospace,monospace">
             <rect x="846" y="252" width="648" height="148" rx="10" fill="rgba(232,122,106,0.11)" stroke="#e87a6a" stroke-width="1.3"/>
             <text x="870" y="286" fill="#e87a6a" font-size="17" font-weight="700">PITFALL 1: REDUCING BACKWARDS (X ≤_P 3-SAT)</text>
-            <text x="870" y="324" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18.5">• X ကို 3-SAT ပြောင်းပြရုံနဲ့ "X ဟာ 3-SAT ထက် မခက်ဘူး" ပဲ ပြရာရောက်!</text>
-            <text x="870" y="358" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18.5">• မှန်ကန်ပုံ: ခက်ပြီးသား Known NPC (A) ကို Target X ထဲ ပြောင်းထည့် (A ≤_P X)!</text>
+            <text x="870" y="324" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="17">• X ကို 3-SAT ပြောင်းပြရုံနဲ့ "X ဟာ 3-SAT ထက် မခက်ဘူး" ပဲ ပြရာရောက်!</text>
+            <text x="870" y="358" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="17">• မှန်ကန်ပုံ: ခက်ပြီးသား Known NPC (A) ကို Target X ထဲ ပြောင်းထည့် (A ≤_P X)!</text>
 
             <rect x="846" y="422" width="648" height="154" rx="10" fill="rgba(228,179,99,0.10)" stroke="#e4b363" stroke-width="1.3"/>
             <text x="870" y="456" fill="#e4b363" font-size="17" font-weight="700">PITFALL 2: PROVING ONLY ONE DIRECTION (⇒)</text>
-            <text x="870" y="494" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18.5">• YES(A) ⇒ YES(X) တစ်ဖက်တည်း ပြပြီး YES(X) ⇒ YES(A) မေ့ကျန်တတ်</text>
-            <text x="870" y="528" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18.5">• Conflict edge ၆ ကြောင်း မေ့ရင် UNSAT 3-SAT မှာတောင် IS(3) ထွက်သွားမယ်!</text>
+            <text x="870" y="494" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="17">• YES(A) ⇒ YES(X) တစ်ဖက်တည်း ပြပြီး YES(X) ⇒ YES(A) မေ့ကျန်တတ်</text>
+            <text x="870" y="528" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="17">• Conflict edge ၆ ကြောင်း မေ့ရင် UNSAT 3-SAT မှာတောင် IS(3) ထွက်သွားမယ်!</text>
 
             <rect x="846" y="598" width="648" height="164" rx="10" fill="rgba(184,156,247,0.11)" stroke="#b89cf7" stroke-width="1.3"/>
             <text x="870" y="632" fill="#b89cf7" font-size="17" font-weight="700">PITFALL 3: WEAK vs STRONG NP-COMPLETENESS</text>
             <text x="870" y="670" fill="#f6f1e7" font-size="15.5">0/1 Knapsack DP O(n·W) = Pseudo-Poly (exp in log₂ W bits!)</text>
-            <text x="870" y="706" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18.5">• Knapsack က Weakly NPC (W သေးရင် DP ရ) · 3-SAT / VC / TSP က</text>
-            <text x="870" y="738" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18.5">  Strongly NPC — ဂဏန်းသေးလည်း Poly-time မရှိ (P ≠ NP အောက်မှာ)!</text>
+            <text x="870" y="706" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="17">• Knapsack က Weakly NPC (W သေးရင် DP ရ) · 3-SAT / VC / TSP က</text>
+            <text x="870" y="738" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="17">  Strongly NPC — ဂဏန်းသေးလည်း Poly-time မရှိ (P ≠ NP အောက်မှာ)!</text>
           </g>
 
           <line x1="80" y1="826" x2="1520" y2="826" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>

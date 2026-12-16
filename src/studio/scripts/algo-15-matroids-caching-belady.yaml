@@ -504,22 +504,22 @@ lesson:
           <text x="521" y="358" text-anchor="middle" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="14" font-weight="700">next t=9!</text>
 
           <!-- Lookahead arcs down to future tape -->
-          <path d="M 173 368 Q 173 418 228 450" fill="none" stroke="#6eb5ff" stroke-width="2.2"/>
-          <path d="M 347 368 Q 332 418 308 450" fill="none" stroke="#5fd3a7" stroke-width="2.2"/>
-          <path d="M 521 368 Q 590 408 628 450" fill="none" stroke="#e87a6a" stroke-width="2.6" stroke-dasharray="6 4"/>
+          <path d="M 173 368 Q 173 418 235 450" fill="none" stroke="#6eb5ff" stroke-width="2.2"/>
+          <path d="M 347 368 Q 336 418 323 450" fill="none" stroke="#5fd3a7" stroke-width="2.2"/>
+          <path d="M 521 368 Q 588 408 626 450" fill="none" stroke="#e87a6a" stroke-width="2.6" stroke-dasharray="6 4"/>
 
           <!-- Tape strip -->
-          <rect x="108" y="454" width="68" height="44" rx="6" fill="#e4b363"/>
-          <text x="142" y="482" text-anchor="middle" fill="#0b0f17" font-family="ui-monospace,monospace" font-size="18" font-weight="700">D (t=3)</text>
-          <rect x="190" y="454" width="68" height="44" rx="6" fill="#151d2e" stroke="#6eb5ff" stroke-width="2"/>
-          <text x="224" y="482" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="18" font-weight="700">A (4)</text>
-          <rect x="272" y="454" width="68" height="44" rx="6" fill="#151d2e" stroke="#5fd3a7" stroke-width="2"/>
-          <text x="306" y="482" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">B (5)</text>
-          <rect x="354" y="454" width="68" height="44" rx="6" fill="#151d2e" stroke="rgba(242,237,228,0.2)"/>
-          <text x="388" y="482" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="17">E (6)</text>
-          <text x="488" y="482" text-anchor="middle" fill="#64748b" font-family="ui-monospace,monospace" font-size="22">· · ·</text>
-          <rect x="592" y="454" width="76" height="44" rx="6" fill="rgba(232,122,106,0.25)" stroke="#e87a6a" stroke-width="2.4"/>
-          <text x="630" y="482" text-anchor="middle" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="18" font-weight="700">C (9)</text>
+          <rect x="88" y="454" width="96" height="44" rx="6" fill="#e4b363"/>
+          <text x="136" y="482" text-anchor="middle" fill="#0b0f17" font-family="ui-monospace,monospace" font-size="17" font-weight="700">D (t=3)</text>
+          <rect x="198" y="454" width="74" height="44" rx="6" fill="#151d2e" stroke="#6eb5ff" stroke-width="2"/>
+          <text x="235" y="482" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="17" font-weight="700">A (4)</text>
+          <rect x="286" y="454" width="74" height="44" rx="6" fill="#151d2e" stroke="#5fd3a7" stroke-width="2"/>
+          <text x="323" y="482" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">B (5)</text>
+          <rect x="374" y="454" width="74" height="44" rx="6" fill="#151d2e" stroke="rgba(242,237,228,0.2)"/>
+          <text x="411" y="482" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="17">E (6)</text>
+          <text x="512" y="482" text-anchor="middle" fill="#64748b" font-family="ui-monospace,monospace" font-size="22">· · ·</text>
+          <rect x="584" y="454" width="84" height="44" rx="6" fill="rgba(232,122,106,0.25)" stroke="#e87a6a" stroke-width="2.4"/>
+          <text x="626" y="482" text-anchor="middle" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="17" font-weight="700">C (9)</text>
 
           <line x1="84" y1="538" x2="718" y2="538" stroke="rgba(242,237,228,0.14)"/>
           <text x="84" y="582" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19" font-weight="700">KT THEOREM 4.10 — EXCHANGE PROOF SKETCH:</text>
@@ -576,58 +576,91 @@ lesson:
             </pattern>
           </defs>
           <style>
-            .title{font:700 41px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .h2{font:700 23.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .body{font:500 19px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .math{font:700 19.5px ui-monospace,"SF Mono",Menlo,monospace;fill:#e4b363}
-            .tag{font:700 16px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:1.8px}
-            .cite{font:600 16px system-ui,sans-serif;fill:#94a3b8}
+            .title{font:700 35px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .h2{font:700 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .body{font:500 18px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .math{font:700 18px ui-monospace,"SF Mono",Menlo,monospace;fill:#e4b363}
+            .tbl{font:700 15px ui-monospace,"SF Mono",Menlo,monospace}
+            .tag{font:700 15.5px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:1.6px}
+            .cite{font:600 15.5px system-ui,sans-serif;fill:#94a3b8}
           </style>
           <rect width="1600" height="900" fill="url(#a15-bg1)"/>
           <rect width="1600" height="900" fill="url(#a15-grid1)"/>
-          <text x="90" y="76" class="tag" fill="#e4b363">HAND TRACE &amp; INCLUSION PROPERTY · BELADY (1966) · MATTSON ET AL. (1970)</text>
-          <text x="90" y="134" class="title">Live Lab 15-Step Cache Trace (LRU 13 vs Belady 9) + Stack Inclusion Property</text>
+          <text x="84" y="76" class="tag" fill="#e4b363">HAND TRACE &amp; INCLUSION PROPERTY · BELADY (1966) · MATTSON ET AL. (1970)</text>
+          <text x="84" y="132" class="title">Live Lab 15-Step Cache Trace (LRU 13 vs Belady 9) + Stack Inclusion Property</text>
 
           <!-- Left Plate: Concrete 15-Request Lab Trace -->
-          <rect x="90" y="185" width="720" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(95,211,167,0.36)" stroke-width="1.8"/>
-          <text x="128" y="236" class="tag" fill="#5fd3a7">1. LIVE LAB TRACE: [A,B,C,D,A,B,E,A,B,C,D,E,A,B,C] (k=3)</text>
+          <rect x="84" y="182" width="732" height="596" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(95,211,167,0.36)" stroke-width="1.8"/>
+          <text x="116" y="232" class="tag" fill="#5fd3a7">1. LIVE LAB TRACE: [A,B,C,D,A,B,E,A,B,C,D,E,A,B,C] (k=3)</text>
 
-          <rect x="126" y="264" width="648" height="360" rx="14" fill="#0d1320" stroke="rgba(242,237,228,0.1)"/>
-          <text x="150" y="302" class="math" fill="#94a3b8">Time  Req   Belady OPT Cache       LRU Online Cache</text>
-          <line x1="146" y1="316" x2="754" y2="316" stroke="rgba(242,237,228,0.15)"/>
-          <text x="150" y="352" class="math" fill="#cbd5e1">0..2  A,B,C [A, B, C] (3 misses)   [A, B, C] (3 misses)</text>
-          <text x="150" y="392" class="math" fill="#e4b363">t=3    D    evict C → [A,B,D] (4)  evict A → [B,C,D] (4)</text>
-          <text x="150" y="432" class="math" fill="#5fd3a7">t=4    A    HIT A! (still 4)       MISS! evict B → [C,D,A] (5)</text>
-          <text x="150" y="472" class="math" fill="#5fd3a7">t=5    B    HIT B! (still 4)       MISS! evict C → [D,A,B] (6)</text>
-          <text x="150" y="512" class="math" fill="#6eb5ff">t=6    E    evict D → [A,B,E] (5)  evict D → [A,B,E] (7)</text>
-          <text x="150" y="552" class="math" fill="#5fd3a7">t=7,8  A,B  HIT, HIT! (still 5)    HIT, HIT (still 7)</text>
-          <line x1="146" y1="572" x2="754" y2="572" stroke="rgba(242,237,228,0.15)"/>
-          <text x="150" y="604" class="math" fill="#5fd3a7">Full 15 steps: Belady = 9  vs  FIFO = 12  vs  LRU = 13!</text>
+          <rect x="114" y="256" width="672" height="352" rx="14" fill="#0d1320" stroke="rgba(242,237,228,0.1)"/>
+          <text x="134" y="292" class="tbl" fill="#94a3b8">Time</text>
+          <text x="200" y="292" class="tbl" fill="#94a3b8">Req</text>
+          <text x="272" y="292" class="tbl" fill="#5fd3a7">Belady OPT Cache</text>
+          <text x="504" y="292" class="tbl" fill="#e87a6a">LRU Online Cache</text>
+          <line x1="132" y1="306" x2="768" y2="306" stroke="rgba(242,237,228,0.15)"/>
 
-          <rect x="126" y="642" width="648" height="104" rx="14" fill="rgba(232,122,106,0.08)" stroke="rgba(232,122,106,0.34)"/>
-          <text x="152" y="680" class="h2" fill="#e87a6a">Why LRU Cascaded at t=3..5:</text>
-          <text x="152" y="718" class="body">A ဟာ အစောဆုံးသုံးထားလို့ LRU ထုတ်လိုက်မှ နောက် ၁ ချက်အကြာ A ပြန်လာ!</text>
+          <text x="134" y="340" class="tbl" fill="#cbd5e1">0..2</text>
+          <text x="200" y="340" class="tbl" fill="#cbd5e1">A,B,C</text>
+          <text x="272" y="340" class="tbl" fill="#cbd5e1">[A, B, C] (3 misses)</text>
+          <text x="504" y="340" class="tbl" fill="#cbd5e1">[A, B, C] (3 misses)</text>
+
+          <text x="134" y="378" class="tbl" fill="#e4b363">t=3</text>
+          <text x="200" y="378" class="tbl" fill="#e4b363">D</text>
+          <text x="272" y="378" class="tbl" fill="#e4b363">evict C → [A,B,D] (4)</text>
+          <text x="504" y="378" class="tbl" fill="#e4b363">evict A → [B,C,D] (4)</text>
+
+          <text x="134" y="416" class="tbl" fill="#5fd3a7">t=4</text>
+          <text x="200" y="416" class="tbl" fill="#5fd3a7">A</text>
+          <text x="272" y="416" class="tbl" fill="#5fd3a7">HIT A! (still 4)</text>
+          <text x="504" y="416" class="tbl" fill="#e87a6a">MISS! evict B → [C,D,A] (5)</text>
+
+          <text x="134" y="454" class="tbl" fill="#5fd3a7">t=5</text>
+          <text x="200" y="454" class="tbl" fill="#5fd3a7">B</text>
+          <text x="272" y="454" class="tbl" fill="#5fd3a7">HIT B! (still 4)</text>
+          <text x="504" y="454" class="tbl" fill="#e87a6a">MISS! evict C → [D,A,B] (6)</text>
+
+          <text x="134" y="492" class="tbl" fill="#6eb5ff">t=6</text>
+          <text x="200" y="492" class="tbl" fill="#6eb5ff">E</text>
+          <text x="272" y="492" class="tbl" fill="#6eb5ff">evict D → [A,B,E] (5)</text>
+          <text x="504" y="492" class="tbl" fill="#6eb5ff">evict D → [A,B,E] (7)</text>
+
+          <text x="134" y="530" class="tbl" fill="#5fd3a7">t=7,8</text>
+          <text x="200" y="530" class="tbl" fill="#5fd3a7">A,B</text>
+          <text x="272" y="530" class="tbl" fill="#5fd3a7">HIT, HIT! (still 5)</text>
+          <text x="504" y="530" class="tbl" fill="#5fd3a7">HIT, HIT (still 7)</text>
+
+          <line x1="132" y1="552" x2="768" y2="552" stroke="rgba(242,237,228,0.15)"/>
+          <text x="134" y="586" class="math" fill="#5fd3a7">Full 15 steps: Belady = 9  vs  FIFO = 12  vs  LRU = 13!</text>
+
+          <rect x="114" y="624" width="672" height="128" rx="14" fill="rgba(232,122,106,0.08)" stroke="rgba(232,122,106,0.34)"/>
+          <text x="140" y="660" class="h2" fill="#e87a6a">Why LRU Cascaded at t=3..5:</text>
+          <text x="140" y="698" class="body">A ဟာ အစောဆုံးသုံးထားလို့ LRU က ထုတ်လိုက်မှ နောက် ၁ ချက်အကြာ</text>
+          <text x="140" y="732" class="body">A ပြန်ဝင်လာ → B ထုတ်မိ → B ပြန်ဝင်လာပြီး miss ဆက်တိုက်ဖြစ်!</text>
 
           <!-- Right Plate: Stack Inclusion Property -->
-          <rect x="835" y="185" width="675" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(110,181,255,0.36)" stroke-width="1.8"/>
-          <text x="873" y="236" class="tag" fill="#6eb5ff">2. STACK INCLUSION PROPERTY — WHY LRU NEVER HAS ANOMALY</text>
+          <rect x="840" y="182" width="676" height="596" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(110,181,255,0.36)" stroke-width="1.8"/>
+          <text x="874" y="232" class="tag" fill="#6eb5ff">2. STACK INCLUSION PROPERTY — WHY LRU NEVER HAS ANOMALY</text>
 
-          <rect x="873" y="264" width="600" height="218" rx="14" fill="#0d1320" stroke="rgba(95,211,167,0.35)"/>
-          <text x="901" y="304" class="h2" fill="#5fd3a7">Inclusion Theorem (Mattson et al., 1970):</text>
-          <text x="901" y="348" class="math" fill="#e4b363">Cache(k) ⊆ Cache(k + 1)  at EVERY time step t!</text>
-          <text x="901" y="392" class="body">• LRU ဟာ မကြာသေးခင်က သုံးထားတဲ့ k ခုကို သိမ်းလို့ k+1 ခုထဲ</text>
-          <text x="901" y="428" class="body">  အမြဲ ပါဝင်နေ ⇒ RAM တိုးလေ Miss လျော့လေ (100% Monotone!)</text>
-          <text x="901" y="464" class="body" fill="#5fd3a7">• Belady OPT လည်း Inclusion Property ရှိ!</text>
+          <rect x="872" y="256" width="612" height="226" rx="14" fill="#0d1320" stroke="rgba(95,211,167,0.35)"/>
+          <text x="900" y="296" class="h2" fill="#5fd3a7">Inclusion Theorem (Mattson et al., 1970):</text>
+          <text x="900" y="338" class="math" fill="#e4b363">Cache(k) ⊆ Cache(k + 1)  at EVERY time step t!</text>
+          <text x="900" y="380" class="body">• LRU ဟာ မကြာသေးခင်က သုံးထားတဲ့ k ခုကို သိမ်းလို့ k+1 ခုထဲ</text>
+          <text x="916" y="416" class="body">အမြဲ ပါဝင်နေ ⇒ RAM တိုးလေ Miss လျော့လေ (100% Monotone!)</text>
+          <text x="900" y="456" class="body" fill="#5fd3a7">• Belady OPT လည်း Inclusion Property ရှိ!</text>
 
-          <rect x="873" y="504" width="600" height="242" rx="14" fill="rgba(232,122,106,0.08)" stroke="rgba(232,122,106,0.36)"/>
-          <text x="901" y="544" class="h2" fill="#e87a6a">Where FIFO Breaks Inclusion ([1,2,3,4,1,2,5,…]):</text>
-          <text x="901" y="586" class="math" fill="#cbd5e1">At t=6 (req 5):  FIFO(k=3) = {1, 2, 5}   (1 is IN!)</text>
-          <text x="901" y="626" class="math" fill="#e87a6a">                 FIFO(k=4) = {2, 3, 4, 5} (1 EVICTED!)</text>
-          <text x="901" y="670" class="body">k=3 မှာ ရှိတဲ့ page 1 ဟာ ပိုကြီးတဲ့ k=4 ထဲမှာ မရှိတော့ဘဲ</text>
-          <text x="901" y="708" class="body" fill="#e87a6a">Inclusion ကျိုးပေါက်ကာ k=4 က 9 → 10 misses ပိုဆိုးသွား!</text>
+          <rect x="872" y="502" width="612" height="250" rx="14" fill="rgba(232,122,106,0.08)" stroke="rgba(232,122,106,0.36)"/>
+          <text x="900" y="540" class="h2" fill="#e87a6a">Where FIFO Breaks Inclusion ([1,2,3,4,1,2,5,…]):</text>
+          <text x="900" y="576" class="tbl" fill="#94a3b8">At t=6 (incoming request = 5):</text>
+          <text x="900" y="610" class="math" fill="#cbd5e1">FIFO(k=3) = {1, 2, 5}</text>
+          <text x="1222" y="610" class="math" fill="#5fd3a7">(1 is IN!)</text>
+          <text x="900" y="646" class="math" fill="#e87a6a">FIFO(k=4) = {2, 3, 4, 5}</text>
+          <text x="1222" y="646" class="math" fill="#e87a6a">(1 EVICTED!)</text>
+          <text x="900" y="690" class="body">k=3 မှာ ရှိတဲ့ page 1 ဟာ ပိုကြီးတဲ့ k=4 ထဲမှာ မရှိတော့ဘဲ</text>
+          <text x="900" y="726" class="body" fill="#e87a6a">Inclusion ကျိုးပေါက်ကာ k=4 က 9 → 10 misses ပိုဆိုးသွား!</text>
 
-          <rect x="90" y="808" width="1420" height="54" rx="12" fill="rgba(18,24,37,0.75)" stroke="rgba(242,237,228,0.08)"/>
-          <text x="116" y="842" class="cite">Books: Kleinberg &amp; Tardos §4.3 · Belady–Nelson–Shedler (1969) · Mattson et al. (1970) Stack Algorithms</text>
+          <rect x="84" y="808" width="1432" height="54" rx="12" fill="rgba(18,24,37,0.75)" stroke="rgba(242,237,228,0.08)"/>
+          <text x="110" y="842" class="cite">Books: Kleinberg &amp; Tardos §4.3 · Belady–Nelson–Shedler (1969) · Mattson et al. (1970) Stack Algorithms</text>
         </svg>
 
     - id: s2-matroid-unification
@@ -649,7 +682,7 @@ lesson:
           <rect width="1600" height="900" fill="url(#grid15b)"/>
 
           <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">GRAND UNIFICATION · WHY GREEDY WORKS (CLRS MATROIDS · RADO–EDMONDS)</text>
-          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">Matroid Theory: One Algebraic Structure Behind Greedy Optimality</text>
+          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="38" font-weight="700">Matroid Theory: One Algebraic Structure Behind Greedy Optimality</text>
           <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
 
           <!-- Top 3 Matroid Instances -->
@@ -703,58 +736,60 @@ lesson:
             </pattern>
           </defs>
           <style>
-            .title{font:700 41px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .h2{font:700 23.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .body{font:500 19px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .math{font:700 19.5px ui-monospace,"SF Mono",Menlo,monospace;fill:#e4b363}
-            .tag{font:700 16px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:1.8px}
-            .cite{font:600 16px system-ui,sans-serif;fill:#94a3b8}
+            .title{font:700 32px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .h2{font:700 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .body{font:500 18px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .math{font:700 16.5px ui-monospace,"SF Mono",Menlo,monospace;fill:#e4b363}
+            .tag{font:700 15.5px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:1.6px}
+            .cite{font:600 15.5px system-ui,sans-serif;fill:#94a3b8}
           </style>
           <rect width="1600" height="900" fill="url(#a15-bg2)"/>
           <rect width="1600" height="900" fill="url(#a15-grid2)"/>
-          <text x="90" y="76" class="tag" fill="#e4b363">PROOF FROM SCRATCH · RADO–EDMONDS THEOREM · CLRS MATROIDS</text>
-          <text x="90" y="134" class="title">Rado–Edmonds Matroid သက်သေပြချက် + Graphic Matroid (MST) ကို Axiom ၂ ခု စစ်ဆေးခြင်း</text>
+          <text x="72" y="74" class="tag" fill="#e4b363">PROOF FROM SCRATCH · RADO–EDMONDS THEOREM · CLRS MATROIDS</text>
+          <text x="72" y="130" class="title">Rado–Edmonds Matroid သက်သေပြချက် + Graphic Matroid (MST) Axiom ၂ ခု စစ်ဆေးခြင်း</text>
 
           <!-- Left Plate: Rado-Edmonds Exchange Proof -->
-          <rect x="90" y="185" width="715" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(228,179,99,0.36)" stroke-width="1.8"/>
-          <text x="128" y="236" class="tag" fill="#e4b363">1. PROOF: MATROID ⇒ GREEDY IS OPTIMAL FOR ALL w &gt; 0</text>
+          <rect x="72" y="182" width="714" height="596" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(228,179,99,0.36)" stroke-width="1.8"/>
+          <text x="104" y="230" class="tag" fill="#e4b363">1. PROOF: MATROID ⇒ GREEDY IS OPTIMAL FOR ALL w &gt; 0</text>
 
-          <rect x="126" y="264" width="643" height="482" rx="14" fill="#0d1320" stroke="rgba(242,237,228,0.1)"/>
-          <text x="152" y="304" class="body">Greedy A = {a₁, …, aₖ} (descending w) နှင့် OPT B = {b₁, …, bₖ}:</text>
-          <text x="152" y="346" class="math" fill="#6eb5ff">① Claim: w(aᵢ) ≥ w(bᵢ) for every i = 1..k (Stays Ahead!)</text>
-          <line x1="148" y1="366" x2="748" y2="366" stroke="rgba(242,237,228,0.12)"/>
+          <rect x="102" y="256" width="654" height="494" rx="14" fill="#0d1320" stroke="rgba(242,237,228,0.1)"/>
+          <text x="126" y="294" class="body">Greedy A = {a₁, …, aₖ} (descending w) နှင့် OPT B = {b₁, …, bₖ}:</text>
+          <text x="126" y="332" class="math" fill="#6eb5ff">① Claim: w(aᵢ) ≥ w(bᵢ) for every i = 1..k (Stays Ahead!)</text>
+          <line x1="124" y1="354" x2="734" y2="354" stroke="rgba(242,237,228,0.12)"/>
 
-          <text x="152" y="404" class="body">② Suppose for contradiction ∃ first index j with <tspan fill="#e87a6a" font-weight="700">w(bⱼ) &gt; w(aⱼ)</tspan>:</text>
-          <text x="152" y="446" class="math" fill="#f6f1e7">   Let A' = {a₁, …, aⱼ₋₁}  and  B' = {b₁, …, bⱼ}</text>
-          <text x="152" y="484" class="body">   Hereditary ⇒ A', B' ∈ ℐ, with |A'| = j−1 &lt; |B'| = j!</text>
-          <line x1="148" y1="504" x2="748" y2="504" stroke="rgba(242,237,228,0.12)"/>
+          <text x="126" y="392" class="body">② Suppose for contradiction ∃ first index j with <tspan fill="#e87a6a" font-weight="700">w(bⱼ) &gt; w(aⱼ)</tspan>:</text>
+          <text x="142" y="430" class="math" fill="#f6f1e7">Let A' = {a₁, …, aⱼ₋₁}  and  B' = {b₁, …, bⱼ}</text>
+          <text x="142" y="468" class="body">Hereditary ⇒ A', B' ∈ ℐ, with |A'| = j−1 &lt; |B'| = j!</text>
+          <line x1="124" y1="490" x2="734" y2="490" stroke="rgba(242,237,228,0.12)"/>
 
-          <text x="152" y="544" class="math" fill="#5fd3a7">③ By Exchange Axiom: ∃ x ∈ B' \ A' such that A' ∪ {x} ∈ ℐ!</text>
-          <text x="152" y="586" class="body">   Since x ∈ B' = {b₁..bⱼ}:  <tspan fill="#e4b363" font-weight="700">w(x) ≥ w(bⱼ) &gt; w(aⱼ)!</tspan></text>
-          <text x="152" y="628" class="body">   ⇒ Greedy ဟာ aⱼ မတိုင်ခင် x ကို အရင်စစ်ခဲ့ပြီး A' ထဲ ထည့်လို့ ရခဲ့မယ်!</text>
-          <text x="152" y="676" class="math" fill="#e87a6a">④ CONTRADICTION!  ∴ w(A) ≥ w(B) ⇒ Greedy = OPT! Q.E.D.</text>
-          <text x="152" y="720" class="body" fill="#94a3b8">(Module 00a Proof by Contradiction + Exchange Axiom!)</text>
+          <text x="126" y="528" class="math" fill="#5fd3a7">③ By Exchange Axiom: ∃ x ∈ B' \ A' such that A' ∪ {x} ∈ ℐ!</text>
+          <text x="142" y="568" class="body">Since x ∈ B' = {b₁..bⱼ}:  <tspan fill="#e4b363" font-weight="700">w(x) ≥ w(bⱼ) &gt; w(aⱼ)!</tspan></text>
+          <text x="142" y="608" class="body">⇒ Greedy ဟာ aⱼ မတိုင်ခင် x ကို အရင်စစ်ခဲ့ပြီး A' ထဲ ထည့်လို့ ရခဲ့မယ်!</text>
+          <line x1="124" y1="632" x2="734" y2="632" stroke="rgba(242,237,228,0.12)"/>
+          <text x="126" y="672" class="math" fill="#e87a6a">④ CONTRADICTION!  ∴ w(A) ≥ w(B) ⇒ Greedy = OPT! Q.E.D.</text>
+          <text x="126" y="714" class="body" fill="#94a3b8">(Module 00a Proof by Contradiction + Exchange Axiom!)</text>
 
           <!-- Right Plate: Graphic Matroid Verification vs Knapsack -->
-          <rect x="835" y="185" width="675" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(95,211,167,0.36)" stroke-width="1.8"/>
-          <text x="873" y="236" class="tag" fill="#5fd3a7">2. VERIFYING GRAPHIC MATROID (KRUSKAL MST · MODULE 6)</text>
+          <rect x="814" y="182" width="714" height="596" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(95,211,167,0.36)" stroke-width="1.8"/>
+          <text x="846" y="230" class="tag" fill="#5fd3a7">2. VERIFYING GRAPHIC MATROID (KRUSKAL MST · MODULE 6)</text>
 
-          <rect x="873" y="264" width="600" height="270" rx="14" fill="rgba(95,211,167,0.08)" stroke="rgba(95,211,167,0.35)"/>
-          <text x="901" y="304" class="h2" fill="#5fd3a7">S = Graph Edges E · ℐ = Acyclic Forests:</text>
-          <text x="901" y="346" class="body">① <tspan fill="#6eb5ff" font-weight="700">Hereditary ✓:</tspan> Forest ထဲက edge ဖျက်ရင် cycle မဖြစ်နိုင်!</text>
-          <text x="901" y="390" class="body">② <tspan fill="#e4b363" font-weight="700">Exchange ✓:</tspan> Forest A (|A| &lt; |B|) မှာ connected components:</text>
-          <text x="901" y="432" class="math" fill="#f6f1e7">   comp(A) = |V| − |A|  &gt;  |V| − |B| = comp(B)</text>
-          <text x="901" y="474" class="body">   ⇒ B ထဲက edge e တစ်ချောင်းဟာ A ရဲ့ မတူတဲ့ component ၂ ခု ဆက်!</text>
-          <text x="901" y="514" class="math" fill="#5fd3a7">   ⇒ A ∪ {e} has NO cycle ∈ ℐ! (Kruskal = Instant Corollary!)</text>
+          <rect x="844" y="256" width="654" height="292" rx="14" fill="rgba(95,211,167,0.08)" stroke="rgba(95,211,167,0.35)"/>
+          <text x="868" y="294" class="h2" fill="#5fd3a7">S = Graph Edges E · ℐ = Acyclic Forests:</text>
+          <text x="868" y="334" class="body">① <tspan fill="#6eb5ff" font-weight="700">Hereditary ✓:</tspan> Forest ထဲက edge ဖျက်ရင် cycle မဖြစ်နိုင်!</text>
+          <text x="868" y="374" class="body">② <tspan fill="#e4b363" font-weight="700">Exchange ✓:</tspan> Forest A (|A| &lt; |B|) မှာ connected components:</text>
+          <text x="884" y="412" class="math" fill="#f6f1e7">comp(A) = |V| − |A|  &gt;  |V| − |B| = comp(B)</text>
+          <text x="884" y="452" class="body">⇒ B ထဲက edge e တစ်ချောင်းဟာ A ရဲ့ မတူတဲ့ component ၂ ခု ဆက်!</text>
+          <text x="884" y="492" class="math" fill="#5fd3a7">⇒ A ∪ {e} has NO cycle ∈ ℐ!</text>
+          <text x="884" y="524" class="math" fill="#5fd3a7">(Kruskal's MST = Instant Corollary of Rado–Edmonds!)</text>
 
-          <rect x="873" y="556" width="600" height="190" rx="14" fill="rgba(232,122,106,0.08)" stroke="rgba(232,122,106,0.36)"/>
-          <text x="901" y="596" class="h2" fill="#e87a6a">Contrast — Non-Matroids Fail Exchange:</text>
-          <text x="901" y="638" class="body">• 0/1 Knapsack: W=10, A={6}, B={5,5} → 6+5=11 &gt; 10 ✗</text>
-          <text x="901" y="676" class="body">• Weighted Intervals: A={[2,7]}, B={[0,4],[5,9]} → overlap ✗</text>
-          <text x="901" y="718" class="math" fill="#b89cf7">⇒ Next Module 5: Dynamic Programming solves BOTH!</text>
+          <rect x="844" y="566" width="654" height="184" rx="14" fill="rgba(232,122,106,0.08)" stroke="rgba(232,122,106,0.36)"/>
+          <text x="868" y="604" class="h2" fill="#e87a6a">Contrast — Non-Matroids Fail Exchange:</text>
+          <text x="868" y="644" class="body">• 0/1 Knapsack: W=10, A={6}, B={5,5} → 6+5=11 &gt; 10 ✗</text>
+          <text x="868" y="680" class="body">• Weighted Intervals: A={[2,7]}, B={[0,4],[5,9]} → overlap ✗</text>
+          <text x="868" y="720" class="math" fill="#b89cf7">⇒ Next Module 5: Dynamic Programming solves BOTH!</text>
 
-          <rect x="90" y="808" width="1420" height="54" rx="12" fill="rgba(18,24,37,0.75)" stroke="rgba(242,237,228,0.08)"/>
-          <text x="116" y="842" class="cite">Books: CLRS Matroids Chapter (Theorem 16.11 Rado–Edmonds) · Jeff Erickson Ch. 4 · Whitney (1935)</text>
+          <rect x="72" y="808" width="1456" height="54" rx="12" fill="rgba(18,24,37,0.75)" stroke="rgba(242,237,228,0.08)"/>
+          <text x="98" y="842" class="cite">Books: CLRS Matroids Chapter (Theorem 16.11 Rado–Edmonds) · Jeff Erickson Ch. 4 · Whitney (1935)</text>
         </svg>
 
     - id: s3-online-systems
@@ -776,7 +811,7 @@ lesson:
           <rect width="1600" height="900" fill="url(#grid15c)"/>
 
           <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">SENIOR SYSTEMS ENGINEERING · PRODUCTION EVICTION &amp; ALGORITHM SELECTION</text>
-          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">How Production Caches Approximate Belady OPT Without a Crystal Ball</text>
+          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="37" font-weight="700">How Production Caches Approximate Belady OPT Without a Crystal Ball</text>
           <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
 
           <text x="84" y="232" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="19" font-weight="700">01 · WHY PURE LRU FAILS ON SCANS</text>
@@ -843,20 +878,24 @@ lesson:
           <text x="90" y="136" class="title">Belady Caching၊ Matroids နဲ့ Module 4 စုစည်းချက်</text>
           <line x1="90" y1="162" x2="1510" y2="162" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
 
-          <text x="90" y="232" class="h2" fill="#5fd3a7">၁။ Belady's Farthest-in-Future (KT Thm 4.10)</text>
-          <text x="90" y="270" class="body">အဝေးဆုံးမှ ပြန်သုံးမည့် Page ထုတ်ခြင်းသည် Optimal — 13 (LRU) / 12 (FIFO) မှ 9 misses</text>
-          <line x1="90" y1="302" x2="770" y2="302" stroke="rgba(242,237,228,0.1)"/>
+          <text x="90" y="218" class="h2" fill="#5fd3a7">၁။ Belady's Farthest-in-Future (KT Thm 4.10)</text>
+          <text x="90" y="256" class="body">အဝေးဆုံးမှ ပြန်သုံးမည့် Page ထုတ်ခြင်းသည် Optimal —</text>
+          <text x="90" y="290" class="body">13 (LRU) / 12 (FIFO) မှ 9 misses အထိ လျှော့ချနိုင်</text>
+          <line x1="90" y1="316" x2="770" y2="316" stroke="rgba(242,237,228,0.1)"/>
 
-          <text x="90" y="358" class="h2" fill="#e87a6a">၂။ Belady's Anomaly &amp; k-Competitive LRU</text>
-          <text x="90" y="396" class="body">FIFO တွင် Cache ချဲ့မှ miss တိုးနိုင် — LRU သည် Stack Property ရှိ၍ k-competitive</text>
-          <line x1="90" y1="428" x2="770" y2="428" stroke="rgba(242,237,228,0.1)"/>
+          <text x="90" y="356" class="h2" fill="#e87a6a">၂။ Belady's Anomaly &amp; k-Competitive LRU</text>
+          <text x="90" y="394" class="body">FIFO တွင် Cache ချဲ့မှ miss တိုးနိုင် (Belady's Anomaly)</text>
+          <text x="90" y="428" class="body">LRU သည် Stack Property ရှိ၍ k-competitive</text>
+          <line x1="90" y1="454" x2="770" y2="454" stroke="rgba(242,237,228,0.1)"/>
 
-          <text x="90" y="484" class="h2" fill="#e4b363">၃။ Matroid Axioms &amp; Rado–Edmonds Theorem</text>
-          <text x="90" y="522" class="body">Hereditary + Exchange ပြည့်စုံမှသာ Greedy သည် Weight function တိုင်းအတွက် Optimal</text>
-          <line x1="90" y1="554" x2="770" y2="554" stroke="rgba(242,237,228,0.1)"/>
+          <text x="90" y="494" class="h2" fill="#e4b363">၃။ Matroid Axioms &amp; Rado–Edmonds Theorem</text>
+          <text x="90" y="532" class="body">Hereditary + Exchange ပြည့်စုံမှသာ Greedy သည်</text>
+          <text x="90" y="566" class="body">Weight function တိုင်းအတွက် Optimal ဖြစ်</text>
+          <line x1="90" y1="592" x2="770" y2="592" stroke="rgba(242,237,228,0.1)"/>
 
-          <text x="90" y="610" class="h2" fill="#b89cf7">၄။ Non-Matroid Boundary → Dynamic Programming</text>
-          <text x="90" y="648" class="body">0/1 Knapsack နှင့် Weighted Intervals သည် Exchange Axiom ကျိုးပေါက်၍ DP လို</text>
+          <text x="90" y="632" class="h2" fill="#b89cf7">၄။ Non-Matroid Boundary → Dynamic Programming</text>
+          <text x="90" y="670" class="body">0/1 Knapsack နှင့် Weighted Intervals သည်</text>
+          <text x="90" y="704" class="body">Exchange Axiom ကျိုးပေါက်၍ DP လိုအပ်</text>
 
           <line x1="825" y1="196" x2="825" y2="755" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
 

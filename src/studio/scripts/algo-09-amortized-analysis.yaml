@@ -450,7 +450,7 @@ lesson:
             </linearGradient>
           </defs>
           <style>
-            .title{font:700 42px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .title{font:700 35px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
             .h2{font:700 25px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f2ede4}
             .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#c6cedb}
             .math{font:700 24px ui-monospace,monospace;fill:#e4b363}
@@ -464,11 +464,11 @@ lesson:
           <rect width="1600" height="900" fill="url(#draftGrid)"/>
 
           <text x="90" y="76" class="tag">MODULE 3 · LESSON 09 · CLRS CH. 16 · ROBERT TARJAN (1985)</text>
-          <text x="90" y="136" class="title">Amortized Analysis: ရှားပါးတဲ့ Spike ကြီးတွေကို စုဆောင်းထားတဲ့ Energy နဲ့ ချေဖျက်ခြင်း</text>
+          <text x="90" y="134" class="title">Amortized Analysis: ရှားပါးတဲ့ Spike ကြီးတွေကို စုဆောင်းထားတဲ့ Energy နဲ့ ချေဖျက်ခြင်း</text>
           <line x1="90" y1="162" x2="1510" y2="162" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
 
           <!-- Left: Coordinate-plane Plot of Dynamic Array Spikes + Potential Sawtooth -->
-          <text x="90" y="212" class="h2" fill="#6eb5ff">၁။ Dynamic Array (push) — Actual Spikes cᵢ vs. Potential Φ(Dᵢ)</text>
+          <text x="90" y="212" class="h2" style="font-size:22.5px" fill="#6eb5ff">၁။ Dynamic Array (push) — Actual Spikes cᵢ vs. Potential Φ(Dᵢ)</text>
           <g transform="translate(90, 238)">
             <!-- Axes -->
             <line x1="55" y1="305" x2="725" y2="305" stroke="rgba(242,237,228,0.45)" stroke-width="2"/>
@@ -485,9 +485,9 @@ lesson:
             <line x1="175" y1="305" x2="175" y2="252" stroke="#e87a6a" stroke-width="6"/><circle cx="175" cy="252" r="6" fill="#e87a6a"/>
             <line x1="255" y1="305" x2="255" y2="218" stroke="#e87a6a" stroke-width="6"/><circle cx="255" cy="218" r="6" fill="#e87a6a"/>
             <line x1="455" y1="305" x2="455" y2="145" stroke="#e87a6a" stroke-width="7"/><circle cx="455" cy="145" r="7" fill="#e87a6a"/>
-            <text x="455" y="128" text-anchor="middle" font-size="17" font-weight="700" fill="#e87a6a">Spike c₉ = 9</text>
-            <text x="580" y="110" font-size="18" font-weight="700" fill="#e4b363">Stored Φ drops to 0</text>
-            <text x="580" y="136" font-size="16" fill="#c6cedb">to pay for the copy!</text>
+            <text x="455" y="124" text-anchor="middle" font-size="17" font-weight="700" fill="#e87a6a">Spike c₉ = 9</text>
+            <text x="512" y="64" font-size="17" font-weight="700" fill="#e4b363">Stored Φ drops to 0</text>
+            <text x="512" y="88" font-size="16" fill="#c6cedb">to pay for the copy!</text>
             <!-- X labels -->
             <text x="135" y="330" text-anchor="middle" font-size="15" fill="#8c96a8">2</text>
             <text x="175" y="330" text-anchor="middle" font-size="15" fill="#8c96a8">3</text>
@@ -543,64 +543,83 @@ lesson:
             </pattern>
           </defs>
           <style>
-            .title{font:700 41px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .h2{font:700 23px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .body{font:500 18.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .math{font:700 19.5px ui-monospace,"SF Mono",Menlo,monospace;fill:#e4b363}
-            .tag{font:700 16px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:1.8px}
-            .cite{font:600 16px system-ui,sans-serif;fill:#94a3b8}
+            .title{font:700 34px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .h2{font:700 21.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .body{font:500 18px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .math{font:700 18.5px ui-monospace,"SF Mono",Menlo,monospace;fill:#e4b363}
+            .tbl{font:700 18px ui-monospace,"SF Mono",Menlo,monospace}
+            .tag{font:700 15.5px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:1.3px}
+            .cite{font:600 15.5px system-ui,sans-serif;fill:#94a3b8}
           </style>
           <rect width="1600" height="900" fill="url(#a09-bg1)"/>
           <rect width="1600" height="900" fill="url(#a09-grid1)"/>
-          <text x="90" y="76" class="tag" fill="#e4b363">CONCRETE NUMERICAL LEDGER · CLRS CH. 16.3 · TARJAN (1985)</text>
-          <text x="90" y="134" class="title">Push 1 မှ 9 အထိ Tarjan Potential Ledger ဇယား + Binary Counter Φ = #1-bits Trace</text>
+          <text x="65" y="76" class="tag" fill="#e4b363">CONCRETE NUMERICAL LEDGER · CLRS CH. 16.3 · TARJAN (1985)</text>
+          <text x="65" y="132" class="title">Push 1 မှ 9 အထိ Tarjan Potential Ledger ဇယား + Binary Counter Φ = #1-bits Trace</text>
 
           <!-- Left Plate: 9-Push Exact Ledger -->
-          <rect x="90" y="185" width="740" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(228,179,99,0.36)" stroke-width="1.8"/>
-          <text x="126" y="234" class="tag" fill="#e4b363">1. DYNAMIC TABLE LEDGER (Φ = 2·n − cap, Start Φ₀ = 0)</text>
+          <rect x="65" y="182" width="765" height="600" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(228,179,99,0.36)" stroke-width="1.8"/>
+          <text x="95" y="228" class="tag" fill="#e4b363">1. DYNAMIC TABLE LEDGER (Φ = 2·n − cap, Start Φ₀ = 0)</text>
 
-          <rect x="124" y="258" width="672" height="398" rx="14" fill="#0d1320" stroke="rgba(242,237,228,0.1)" stroke-width="1.5"/>
-          <text x="148" y="294" class="math" fill="#94a3b8">Step   n  cap   Event      cᵢ    Φᵢ   ΔΦᵢ    ĉᵢ = cᵢ+ΔΦᵢ</text>
-          <line x1="144" y1="308" x2="776" y2="308" stroke="rgba(242,237,228,0.16)" stroke-width="1.2"/>
-          <text x="148" y="340" class="math" fill="#cbd5e1"> i=1   1   1    init       1     1    +1         2</text>
-          <text x="148" y="374" class="math" fill="#e87a6a"> i=2   2   2    RESIZE     2     2    +1         3 ★</text>
-          <text x="148" y="408" class="math" fill="#e87a6a"> i=3   3   4    RESIZE     3     2     0         3 ★</text>
-          <text x="148" y="442" class="math" fill="#6eb5ff"> i=4   4   4    normal     1     4    +2         3</text>
-          <text x="148" y="476" class="math" fill="#e87a6a"> i=5   5   8    RESIZE     5     2    −2         3 ★</text>
-          <text x="148" y="510" class="math" fill="#6eb5ff"> i=6   6   8    normal     1     4    +2         3</text>
-          <text x="148" y="544" class="math" fill="#6eb5ff"> i=7   7   8    normal     1     6    +2         3</text>
-          <text x="148" y="578" class="math" fill="#6eb5ff"> i=8   8   8    normal     1     8    +2         3</text>
-          <text x="148" y="612" class="math" fill="#e87a6a"> i=9   9  16    RESIZE     9     2    −6         3 ★</text>
-          <line x1="144" y1="628" x2="776" y2="628" stroke="rgba(242,237,228,0.16)" stroke-width="1.2"/>
-          <text x="148" y="648" class="math" fill="#5fd3a7">SUM:              Σ cᵢ = 24     Φ₉−Φ₀ = +2   Σ ĉᵢ = 26!</text>
+          <rect x="95" y="250" width="705" height="398" rx="14" fill="#0d1320" stroke="rgba(242,237,228,0.1)" stroke-width="1.5"/>
+          <text x="118" y="284" class="tbl" fill="#94a3b8">Step</text>
+          <text x="208" y="284" text-anchor="end" class="tbl" fill="#94a3b8">n</text>
+          <text x="274" y="284" text-anchor="end" class="tbl" fill="#94a3b8">cap</text>
+          <text x="304" y="284" class="tbl" fill="#94a3b8">Event</text>
+          <text x="446" y="284" text-anchor="end" class="tbl" fill="#94a3b8">cᵢ</text>
+          <text x="512" y="284" text-anchor="end" class="tbl" fill="#94a3b8">Φᵢ</text>
+          <text x="594" y="284" text-anchor="end" class="tbl" fill="#94a3b8">ΔΦᵢ</text>
+          <text x="776" y="284" text-anchor="end" class="tbl" fill="#94a3b8">ĉᵢ = cᵢ+ΔΦᵢ</text>
+          <line x1="114" y1="298" x2="780" y2="298" stroke="rgba(242,237,228,0.16)" stroke-width="1.2"/>
 
-          <rect x="124" y="672" width="672" height="80" rx="12" fill="rgba(95,211,167,0.09)" stroke="rgba(95,211,167,0.34)" stroke-width="1.5"/>
-          <text x="148" y="706" class="h2" fill="#5fd3a7">Telescoping Exact Check: 24 + (2 − 0) = 26!</text>
-          <text x="148" y="738" class="body">i = 9 မှာ c₉ = 9 ကြီး ပေါက်ပေမဲ့ ΔΦ = −6 ချေပေးလို့ ĉ₉ = 3 တိတိ!</text>
+          <text x="118" y="330" class="tbl" fill="#cbd5e1">i=1</text><text x="208" y="330" text-anchor="end" class="tbl" fill="#cbd5e1">1</text><text x="274" y="330" text-anchor="end" class="tbl" fill="#cbd5e1">1</text><text x="304" y="330" class="tbl" fill="#cbd5e1">init</text><text x="446" y="330" text-anchor="end" class="tbl" fill="#cbd5e1">1</text><text x="512" y="330" text-anchor="end" class="tbl" fill="#cbd5e1">1</text><text x="594" y="330" text-anchor="end" class="tbl" fill="#cbd5e1">+1</text><text x="716" y="330" text-anchor="end" class="tbl" fill="#5fd3a7">2</text>
+          <text x="118" y="362" class="tbl" fill="#e87a6a">i=2</text><text x="208" y="362" text-anchor="end" class="tbl" fill="#e87a6a">2</text><text x="274" y="362" text-anchor="end" class="tbl" fill="#e87a6a">2</text><text x="304" y="362" class="tbl" fill="#e87a6a">RESIZE</text><text x="446" y="362" text-anchor="end" class="tbl" fill="#e87a6a">2</text><text x="512" y="362" text-anchor="end" class="tbl" fill="#e87a6a">2</text><text x="594" y="362" text-anchor="end" class="tbl" fill="#e87a6a">+1</text><text x="742" y="362" text-anchor="end" class="tbl" fill="#e4b363">3 ★</text>
+          <text x="118" y="394" class="tbl" fill="#e87a6a">i=3</text><text x="208" y="394" text-anchor="end" class="tbl" fill="#e87a6a">3</text><text x="274" y="394" text-anchor="end" class="tbl" fill="#e87a6a">4</text><text x="304" y="394" class="tbl" fill="#e87a6a">RESIZE</text><text x="446" y="394" text-anchor="end" class="tbl" fill="#e87a6a">3</text><text x="512" y="394" text-anchor="end" class="tbl" fill="#e87a6a">2</text><text x="594" y="394" text-anchor="end" class="tbl" fill="#e87a6a">0</text><text x="742" y="394" text-anchor="end" class="tbl" fill="#e4b363">3 ★</text>
+          <text x="118" y="426" class="tbl" fill="#6eb5ff">i=4</text><text x="208" y="426" text-anchor="end" class="tbl" fill="#6eb5ff">4</text><text x="274" y="426" text-anchor="end" class="tbl" fill="#6eb5ff">4</text><text x="304" y="426" class="tbl" fill="#6eb5ff">normal</text><text x="446" y="426" text-anchor="end" class="tbl" fill="#6eb5ff">1</text><text x="512" y="426" text-anchor="end" class="tbl" fill="#6eb5ff">4</text><text x="594" y="426" text-anchor="end" class="tbl" fill="#6eb5ff">+2</text><text x="716" y="426" text-anchor="end" class="tbl" fill="#5fd3a7">3</text>
+          <text x="118" y="458" class="tbl" fill="#e87a6a">i=5</text><text x="208" y="458" text-anchor="end" class="tbl" fill="#e87a6a">5</text><text x="274" y="458" text-anchor="end" class="tbl" fill="#e87a6a">8</text><text x="304" y="458" class="tbl" fill="#e87a6a">RESIZE</text><text x="446" y="458" text-anchor="end" class="tbl" fill="#e87a6a">5</text><text x="512" y="458" text-anchor="end" class="tbl" fill="#e87a6a">2</text><text x="594" y="458" text-anchor="end" class="tbl" fill="#e87a6a">−2</text><text x="742" y="458" text-anchor="end" class="tbl" fill="#e4b363">3 ★</text>
+          <text x="118" y="490" class="tbl" fill="#6eb5ff">i=6</text><text x="208" y="490" text-anchor="end" class="tbl" fill="#6eb5ff">6</text><text x="274" y="490" text-anchor="end" class="tbl" fill="#6eb5ff">8</text><text x="304" y="490" class="tbl" fill="#6eb5ff">normal</text><text x="446" y="490" text-anchor="end" class="tbl" fill="#6eb5ff">1</text><text x="512" y="490" text-anchor="end" class="tbl" fill="#6eb5ff">4</text><text x="594" y="490" text-anchor="end" class="tbl" fill="#6eb5ff">+2</text><text x="716" y="490" text-anchor="end" class="tbl" fill="#5fd3a7">3</text>
+          <text x="118" y="522" class="tbl" fill="#6eb5ff">i=7</text><text x="208" y="522" text-anchor="end" class="tbl" fill="#6eb5ff">7</text><text x="274" y="522" text-anchor="end" class="tbl" fill="#6eb5ff">8</text><text x="304" y="522" class="tbl" fill="#6eb5ff">normal</text><text x="446" y="522" text-anchor="end" class="tbl" fill="#6eb5ff">1</text><text x="512" y="522" text-anchor="end" class="tbl" fill="#6eb5ff">6</text><text x="594" y="522" text-anchor="end" class="tbl" fill="#6eb5ff">+2</text><text x="716" y="522" text-anchor="end" class="tbl" fill="#5fd3a7">3</text>
+          <text x="118" y="554" class="tbl" fill="#6eb5ff">i=8</text><text x="208" y="554" text-anchor="end" class="tbl" fill="#6eb5ff">8</text><text x="274" y="554" text-anchor="end" class="tbl" fill="#6eb5ff">8</text><text x="304" y="554" class="tbl" fill="#6eb5ff">normal</text><text x="446" y="554" text-anchor="end" class="tbl" fill="#6eb5ff">1</text><text x="512" y="554" text-anchor="end" class="tbl" fill="#6eb5ff">8</text><text x="594" y="554" text-anchor="end" class="tbl" fill="#6eb5ff">+2</text><text x="716" y="554" text-anchor="end" class="tbl" fill="#5fd3a7">3</text>
+          <text x="118" y="586" class="tbl" fill="#e87a6a">i=9</text><text x="208" y="586" text-anchor="end" class="tbl" fill="#e87a6a">9</text><text x="274" y="586" text-anchor="end" class="tbl" fill="#e87a6a">16</text><text x="304" y="586" class="tbl" fill="#e87a6a">RESIZE</text><text x="446" y="586" text-anchor="end" class="tbl" fill="#e87a6a">9</text><text x="512" y="586" text-anchor="end" class="tbl" fill="#e87a6a">2</text><text x="594" y="586" text-anchor="end" class="tbl" fill="#e87a6a">−6</text><text x="742" y="586" text-anchor="end" class="tbl" fill="#e4b363">3 ★</text>
+
+          <line x1="114" y1="604" x2="780" y2="604" stroke="rgba(242,237,228,0.16)" stroke-width="1.2"/>
+          <text x="118" y="634" class="tbl" fill="#5fd3a7">SUM:</text>
+          <text x="446" y="634" text-anchor="end" class="tbl" fill="#5fd3a7">Σ cᵢ = 24</text>
+          <text x="615" y="634" text-anchor="end" class="tbl" fill="#5fd3a7">Φ₉−Φ₀ = +2</text>
+          <text x="776" y="634" text-anchor="end" class="tbl" fill="#5fd3a7">Σ ĉᵢ = 26!</text>
+
+          <rect x="95" y="664" width="705" height="96" rx="12" fill="rgba(95,211,167,0.09)" stroke="rgba(95,211,167,0.34)" stroke-width="1.5"/>
+          <text x="120" y="700" class="h2" fill="#5fd3a7">Telescoping Exact Check: 24 + (2 − 0) = 26!</text>
+          <text x="120" y="736" class="body">i = 9 မှာ c₉ = 9 ကြီး ပေါက်ပေမဲ့ ΔΦ = −6 ချေပေးလို့ ĉ₉ = 3 တိတိ!</text>
 
           <!-- Right Plate: Binary Counter 8-Step Trace -->
-          <rect x="855" y="185" width="655" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(184,156,247,0.36)" stroke-width="1.8"/>
-          <text x="891" y="234" class="tag" fill="#b89cf7">2. BINARY COUNTER TRACE (Φ = # OF 1-BITS)</text>
+          <rect x="850" y="182" width="685" height="600" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(184,156,247,0.36)" stroke-width="1.8"/>
+          <text x="880" y="228" class="tag" fill="#b89cf7">2. BINARY COUNTER TRACE (Φ = # OF 1-BITS)</text>
 
-          <rect x="891" y="258" width="584" height="330" rx="14" fill="#0d1320" stroke="rgba(242,237,228,0.1)" stroke-width="1.5"/>
-          <text x="915" y="294" class="math" fill="#94a3b8">Val   Bits    Flips cᵢ   Φ (#1s)   ΔΦᵢ    ĉᵢ</text>
-          <line x1="911" y1="308" x2="1455" y2="308" stroke="rgba(242,237,228,0.16)" stroke-width="1.2"/>
-          <text x="915" y="340" class="math" fill="#cbd5e1">0→1   0001       1          1      +1     2</text>
-          <text x="915" y="374" class="math" fill="#cbd5e1">1→2   0010       2          1       0     2</text>
-          <text x="915" y="408" class="math" fill="#cbd5e1">2→3   0011       1          2      +1     2</text>
-          <text x="915" y="442" class="math" fill="#e87a6a">3→4   0100       3          1      −1     2 ★</text>
-          <text x="915" y="476" class="math" fill="#cbd5e1">4→5   0101       1          2      +1     2</text>
-          <text x="915" y="510" class="math" fill="#cbd5e1">5→6   0110       2          2       0     2</text>
-          <text x="915" y="544" class="math" fill="#cbd5e1">6→7   0111       1          3      +1     2</text>
-          <text x="915" y="578" class="math" fill="#e87a6a">7→8   1000       4          1      −2     2 ★</text>
+          <rect x="880" y="250" width="625" height="340" rx="14" fill="#0d1320" stroke="rgba(242,237,228,0.1)" stroke-width="1.5"/>
+          <text x="904" y="286" class="tbl" fill="#94a3b8">Val</text>
+          <text x="990" y="286" class="tbl" fill="#94a3b8">Bits</text>
+          <text x="1165" y="286" text-anchor="end" class="tbl" fill="#94a3b8">Flips cᵢ</text>
+          <text x="1285" y="286" text-anchor="end" class="tbl" fill="#94a3b8">Φ (#1s)</text>
+          <text x="1378" y="286" text-anchor="end" class="tbl" fill="#94a3b8">ΔΦᵢ</text>
+          <text x="1474" y="286" text-anchor="end" class="tbl" fill="#94a3b8">ĉᵢ</text>
+          <line x1="900" y1="300" x2="1484" y2="300" stroke="rgba(242,237,228,0.16)" stroke-width="1.2"/>
 
-          <rect x="891" y="608" width="584" height="144" rx="14" fill="rgba(184,156,247,0.09)" stroke="rgba(184,156,247,0.36)" stroke-width="1.5"/>
-          <text x="915" y="646" class="h2" fill="#b89cf7">General 1-Line Proof (t trailing 1-bits reset):</text>
-          <text x="915" y="688" class="math" fill="#f6f1e7">cᵢ = t + 1  (t resets 1→0, 1 flip 0→1)</text>
-          <text x="915" y="726" class="math" fill="#5fd3a7">ΔΦ = 1 − t  ⇒  ĉᵢ = (t + 1) + (1 − t) = 2!</text>
+          <text x="904" y="334" class="tbl" fill="#cbd5e1">0→1</text><text x="990" y="334" class="tbl" fill="#cbd5e1">0001</text><text x="1145" y="334" text-anchor="end" class="tbl" fill="#cbd5e1">1</text><text x="1265" y="334" text-anchor="end" class="tbl" fill="#cbd5e1">1</text><text x="1372" y="334" text-anchor="end" class="tbl" fill="#cbd5e1">+1</text><text x="1450" y="334" text-anchor="end" class="tbl" fill="#5fd3a7">2</text>
+          <text x="904" y="368" class="tbl" fill="#cbd5e1">1→2</text><text x="990" y="368" class="tbl" fill="#cbd5e1">0010</text><text x="1145" y="368" text-anchor="end" class="tbl" fill="#cbd5e1">2</text><text x="1265" y="368" text-anchor="end" class="tbl" fill="#cbd5e1">1</text><text x="1372" y="368" text-anchor="end" class="tbl" fill="#cbd5e1">0</text><text x="1450" y="368" text-anchor="end" class="tbl" fill="#5fd3a7">2</text>
+          <text x="904" y="402" class="tbl" fill="#cbd5e1">2→3</text><text x="990" y="402" class="tbl" fill="#cbd5e1">0011</text><text x="1145" y="402" text-anchor="end" class="tbl" fill="#cbd5e1">1</text><text x="1265" y="402" text-anchor="end" class="tbl" fill="#cbd5e1">2</text><text x="1372" y="402" text-anchor="end" class="tbl" fill="#cbd5e1">+1</text><text x="1450" y="402" text-anchor="end" class="tbl" fill="#5fd3a7">2</text>
+          <text x="904" y="436" class="tbl" fill="#e87a6a">3→4</text><text x="990" y="436" class="tbl" fill="#e87a6a">0100</text><text x="1145" y="436" text-anchor="end" class="tbl" fill="#e87a6a">3</text><text x="1265" y="436" text-anchor="end" class="tbl" fill="#e87a6a">1</text><text x="1372" y="436" text-anchor="end" class="tbl" fill="#e87a6a">−1</text><text x="1478" y="436" text-anchor="end" class="tbl" fill="#e4b363">2 ★</text>
+          <text x="904" y="470" class="tbl" fill="#cbd5e1">4→5</text><text x="990" y="470" class="tbl" fill="#cbd5e1">0101</text><text x="1145" y="470" text-anchor="end" class="tbl" fill="#cbd5e1">1</text><text x="1265" y="470" text-anchor="end" class="tbl" fill="#cbd5e1">2</text><text x="1372" y="470" text-anchor="end" class="tbl" fill="#cbd5e1">+1</text><text x="1450" y="470" text-anchor="end" class="tbl" fill="#5fd3a7">2</text>
+          <text x="904" y="504" class="tbl" fill="#cbd5e1">5→6</text><text x="990" y="504" class="tbl" fill="#cbd5e1">0110</text><text x="1145" y="504" text-anchor="end" class="tbl" fill="#cbd5e1">2</text><text x="1265" y="504" text-anchor="end" class="tbl" fill="#cbd5e1">2</text><text x="1372" y="504" text-anchor="end" class="tbl" fill="#cbd5e1">0</text><text x="1450" y="504" text-anchor="end" class="tbl" fill="#5fd3a7">2</text>
+          <text x="904" y="538" class="tbl" fill="#cbd5e1">6→7</text><text x="990" y="538" class="tbl" fill="#cbd5e1">0111</text><text x="1145" y="538" text-anchor="end" class="tbl" fill="#cbd5e1">1</text><text x="1265" y="538" text-anchor="end" class="tbl" fill="#cbd5e1">3</text><text x="1372" y="538" text-anchor="end" class="tbl" fill="#cbd5e1">+1</text><text x="1450" y="538" text-anchor="end" class="tbl" fill="#5fd3a7">2</text>
+          <text x="904" y="572" class="tbl" fill="#e87a6a">7→8</text><text x="990" y="572" class="tbl" fill="#e87a6a">1000</text><text x="1145" y="572" text-anchor="end" class="tbl" fill="#e87a6a">4</text><text x="1265" y="572" text-anchor="end" class="tbl" fill="#e87a6a">1</text><text x="1372" y="572" text-anchor="end" class="tbl" fill="#e87a6a">−2</text><text x="1478" y="572" text-anchor="end" class="tbl" fill="#e4b363">2 ★</text>
 
-          <rect x="90" y="808" width="1420" height="54" rx="12" fill="rgba(18,24,37,0.75)" stroke="rgba(242,237,228,0.08)"/>
-          <text x="116" y="842" class="cite">Books: CLRS 4e Ch. 16.3 (Dynamic Table &amp; Binary Counter Potential Proof) · Erickson Ch. 10</text>
+          <rect x="880" y="610" width="625" height="150" rx="14" fill="rgba(184,156,247,0.09)" stroke="rgba(184,156,247,0.36)" stroke-width="1.5"/>
+          <text x="906" y="648" class="h2" fill="#b89cf7">General 1-Line Proof (t trailing 1-bits reset):</text>
+          <text x="906" y="692" class="math" fill="#f6f1e7">cᵢ = t + 1  (t resets 1→0, 1 flip 0→1)</text>
+          <text x="906" y="732" class="math" fill="#5fd3a7">ΔΦ = 1 − t  ⇒  ĉᵢ = (t + 1) + (1 − t) = 2!</text>
+
+          <rect x="65" y="808" width="1470" height="54" rx="12" fill="rgba(18,24,37,0.75)" stroke="rgba(242,237,228,0.08)"/>
+          <text x="92" y="842" class="cite">Books: CLRS 4e Ch. 16.3 (Dynamic Table &amp; Binary Counter Potential Proof) · Erickson Ch. 10</text>
         </svg>
 
     - id: s2-three-methods-and-queue
@@ -618,8 +637,8 @@ lesson:
             </pattern>
           </defs>
           <style>
-            .title{font:700 42px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .h2{font:700 25px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f2ede4}
+            .title{font:700 35px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .h2{font:700 22.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f2ede4}
             .body{font:500 19.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#c6cedb}
             .math{font:700 22px ui-monospace,monospace;fill:#e4b363}
             .tag{font:700 17px system-ui,sans-serif;letter-spacing:2px;fill:#6eb5ff}
@@ -629,7 +648,7 @@ lesson:
           <rect width="1600" height="900" fill="url(#grid2)"/>
 
           <text x="90" y="76" class="tag">CLRS CHAPTER 16.1–16.3 · ERICKSON CHAPTER 10 · THREE EQUIVALENT LENSES</text>
-          <text x="90" y="136" class="title">Amortized သက်သေပြနည်း ၃ မျိုး — Binary Counter နှင့် Two-Stack Queue ဥပမာများ</text>
+          <text x="90" y="134" class="title">Amortized သက်သေပြနည်း ၃ မျိုး — Binary Counter နှင့် Two-Stack Queue ဥပမာများ</text>
           <line x1="90" y1="162" x2="1510" y2="162" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
 
           <!-- Three clean editorial columns separated by hairlines, NOT bulky colored boxes -->
@@ -662,39 +681,41 @@ lesson:
           <text x="1100" y="472" class="math" fill="#b89cf7">Binary Counter: Φ = # of 1-bits!</text>
 
           <!-- Bottom Architectural Diagram: Two-Stack Queue Visual -->
-          <line x1="90" y1="530" x2="1510" y2="530" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
-          <text x="90" y="578" class="h2" fill="#5fd3a7">လက်တွေ့ ဥပမာ: Stack ၂ ခု (Inbox &amp; Outbox) ဖြင့် O(1) Amortized Queue တည်ဆောက်ခြင်း</text>
+          <line x1="90" y1="522" x2="1510" y2="522" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+          <text x="90" y="566" class="h2" fill="#5fd3a7">လက်တွေ့ ဥပမာ: Stack ၂ ခု (Inbox &amp; Outbox) ဖြင့် O(1) Amortized Queue တည်ဆောက်ခြင်း</text>
 
           <!-- Inbox Stack -->
-          <g transform="translate(120, 610)">
-            <path d="M0,0 L0,145 L210,145 L210,0" fill="none" stroke="#6eb5ff" stroke-width="3"/>
-            <rect x="16" y="96" width="178" height="36" rx="6" fill="rgba(110,181,255,0.22)" stroke="#6eb5ff"/>
-            <text x="105" y="120" text-anchor="middle" class="math" style="font-size:18px" fill="#f2ede4">x₁  (+2 coins)</text>
-            <rect x="16" y="52" width="178" height="36" rx="6" fill="rgba(110,181,255,0.22)" stroke="#6eb5ff"/>
-            <text x="105" y="76" text-anchor="middle" class="math" style="font-size:18px" fill="#f2ede4">x₂  (+2 coins)</text>
-            <text x="105" y="172" text-anchor="middle" class="body" fill="#6eb5ff">INBOX Stack (Push: 3 coins)</text>
+          <g transform="translate(90, 618)">
+            <path d="M0,0 L0,130 L204,130 L204,0" fill="none" stroke="#6eb5ff" stroke-width="3"/>
+            <rect x="14" y="84" width="176" height="36" rx="6" fill="rgba(110,181,255,0.22)" stroke="#6eb5ff"/>
+            <text x="102" y="108" text-anchor="middle" class="math" style="font-size:17.5px" fill="#f2ede4">x₁ (+2 coins)</text>
+            <rect x="14" y="40" width="176" height="36" rx="6" fill="rgba(110,181,255,0.22)" stroke="#6eb5ff"/>
+            <text x="102" y="64" text-anchor="middle" class="math" style="font-size:17.5px" fill="#f2ede4">x₂ (+2 coins)</text>
+            <text x="102" y="162" text-anchor="middle" class="body" style="font-size:18px" fill="#6eb5ff">INBOX Stack (Push: 3 coins)</text>
           </g>
 
+          <!-- Transfer Label (cleanly above arc with generous line spacing) -->
+          <text x="498" y="618" text-anchor="middle" class="body" style="font-size:18px" fill="#e4b363">Outbox ဗလာဖြစ်မှ တစ်ခါတည်း ပြောင်း</text>
+          <text x="498" y="652" text-anchor="middle" class="body" style="font-size:16.5px" fill="#94a3b8">(Element တိုင်း ၁ ခါသာ ကူးရ → coin ၂ ခုနဲ့ ရှင်း!)</text>
+
           <!-- Curved Transfer Arc -->
-          <path d="M 370 670 Q 515 585 655 670" fill="none" stroke="#e4b363" stroke-width="3.5" stroke-dasharray="8 5"/>
-          <polygon points="650,660 668,674 646,678" fill="#e4b363"/>
-          <text x="515" y="616" text-anchor="middle" class="body" fill="#e4b363">Outbox ဗလာဖြစ်မှ တစ်ခါတည်း ပြောင်း</text>
-          <text x="515" y="644" text-anchor="middle" class="body" style="font-size:17px" fill="#8c96a8">(Element တိုင်း ၁ ခါသာ ကူးရ → စုထားတဲ့ coin ၂ ခုနဲ့ ရှင်း!)</text>
+          <path d="M 318 712 Q 498 656 672 712" fill="none" stroke="#e4b363" stroke-width="3.5" stroke-dasharray="8 5"/>
+          <polygon points="668,702 686,716 664,720" fill="#e4b363"/>
 
           <!-- Outbox Stack -->
-          <g transform="translate(690, 610)">
-            <path d="M0,0 L0,145 L210,145 L210,0" fill="none" stroke="#5fd3a7" stroke-width="3"/>
-            <rect x="16" y="96" width="178" height="36" rx="6" fill="rgba(95,211,167,0.22)" stroke="#5fd3a7"/>
-            <text x="105" y="120" text-anchor="middle" class="math" style="font-size:18px" fill="#f2ede4">x₂  (+1 coin)</text>
-            <rect x="16" y="52" width="178" height="36" rx="6" fill="rgba(95,211,167,0.22)" stroke="#5fd3a7"/>
-            <text x="105" y="76" text-anchor="middle" class="math" style="font-size:18px" fill="#f2ede4">x₁  → Dequeue!</text>
-            <text x="105" y="172" text-anchor="middle" class="body" fill="#5fd3a7">OUTBOX Stack (Pop: 0 extra!)</text>
+          <g transform="translate(702, 618)">
+            <path d="M0,0 L0,130 L204,130 L204,0" fill="none" stroke="#5fd3a7" stroke-width="3"/>
+            <rect x="14" y="84" width="176" height="36" rx="6" fill="rgba(95,211,167,0.22)" stroke="#5fd3a7"/>
+            <text x="102" y="108" text-anchor="middle" class="math" style="font-size:17.5px" fill="#f2ede4">x₂ (+1 coin)</text>
+            <rect x="14" y="40" width="176" height="36" rx="6" fill="rgba(95,211,167,0.22)" stroke="#5fd3a7"/>
+            <text x="102" y="64" text-anchor="middle" class="math" style="font-size:17.5px" fill="#f2ede4">x₁ → Dequeue!</text>
+            <text x="102" y="162" text-anchor="middle" class="body" style="font-size:18px" fill="#5fd3a7">OUTBOX Stack (Pop: 0 extra!)</text>
           </g>
 
           <!-- Formula Summary on right -->
-          <text x="965" y="655" class="math" fill="#e4b363">Potential Φ = 2 · |Inbox|</text>
-          <text x="965" y="700" class="body">• Enqueue: c = 1, ΔΦ = +2 ⇒ ĉ = 3</text>
-          <text x="965" y="738" class="body">• Dequeue (transfer k): c = k+1, ΔΦ = −2k ⇒ ĉ ≤ 1!</text>
+          <text x="955" y="654" class="math" fill="#e4b363">Potential Φ = 2 · |Inbox|</text>
+          <text x="955" y="698" class="body">• Enqueue: c = 1, ΔΦ = +2 ⇒ ĉ = 3</text>
+          <text x="955" y="736" class="body">• Dequeue (transfer k): c = k+1, ΔΦ = −2k ⇒ ĉ ≤ 1!</text>
 
           <line x1="90" y1="802" x2="1510" y2="802" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
           <text x="90" y="842" class="cite">Books: CLRS 4th ed., Ch. 16.1–16.3 · Jeff Erickson, Algorithms Ch. 10 (Two-Stack Queue &amp; Binary Counter)</text>
@@ -715,56 +736,56 @@ lesson:
             </pattern>
           </defs>
           <style>
-            .title{font:700 41px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .h2{font:700 23.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .body{font:500 19px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .math{font:700 20.5px ui-monospace,"SF Mono",Menlo,monospace;fill:#e4b363}
-            .tag{font:700 16px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:1.8px}
-            .cite{font:600 16px system-ui,sans-serif;fill:#94a3b8}
+            .title{font:700 34px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .h2{font:700 21px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .body{font:500 18px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .math{font:700 18.5px ui-monospace,"SF Mono",Menlo,monospace;fill:#e4b363}
+            .tag{font:700 15.5px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:1.3px}
+            .cite{font:600 15.5px system-ui,sans-serif;fill:#94a3b8}
           </style>
           <rect width="1600" height="900" fill="url(#a09-bg2)"/>
           <rect width="1600" height="900" fill="url(#a09-grid2)"/>
-          <text x="90" y="76" class="tag" fill="#e4b363">ARITHMETIC VS GEOMETRIC SERIES &amp; SHRINK POTENTIAL · CLRS CH. 16.4 · MODULE 00b</text>
-          <text x="90" y="134" class="title">Linear +4 ဘာလို့ 560 ops (Θ(n²)) ပေါက်ကွဲသလဲ — နဲ့ Shrink-at-1/4 Piecewise Φ Proof</text>
+          <text x="65" y="76" class="tag" fill="#e4b363">ARITHMETIC VS GEOMETRIC SERIES &amp; SHRINK POTENTIAL · CLRS CH. 16.4 · MODULE 00b</text>
+          <text x="65" y="132" class="title">Linear +4 ဘာလို့ 560 ops (Θ(n²)) ပေါက်ကွဲသလဲ — Shrink-at-1/4 Piecewise Φ Proof</text>
 
           <!-- Left Plate: Exact 560 vs 127 Derivation -->
-          <rect x="90" y="185" width="705" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(232,122,106,0.36)" stroke-width="1.8"/>
-          <text x="128" y="236" class="tag" fill="#e87a6a">1. EXACT LAB MATH ON n = 64 PUSHES (MODULE 00b SERIES!)</text>
+          <rect x="65" y="182" width="720" height="598" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(232,122,106,0.36)" stroke-width="1.8"/>
+          <text x="95" y="230" class="tag" fill="#e87a6a">1. EXACT LAB MATH ON n = 64 PUSHES (MODULE 00b SERIES!)</text>
 
-          <rect x="128" y="264" width="629" height="236" rx="14" fill="rgba(232,122,106,0.08)" stroke="rgba(232,122,106,0.36)" stroke-width="1.5"/>
-          <text x="156" y="306" class="h2" fill="#e87a6a">Linear (+4 slots): Arithmetic Series → Θ(n²)</text>
-          <text x="156" y="348" class="body">Resizes at n = 1, 5, 9, 13, …, 61 (စုစုပေါင်း 16 ကြိမ်!):</text>
-          <text x="156" y="390" class="math" fill="#f6f1e7">Copies = 1 + 5 + 9 + … + 61 = 16·(1+61)/2 = 496</text>
-          <text x="156" y="432" class="math" fill="#e87a6a">Total = 496 copies + 64 writes = 560 ops (8.75/op)!</text>
-          <text x="156" y="474" class="body" fill="#cbd5e1">General n: Σ (4j) = Θ(n²/8) = Θ(n²) — n=512 မှာ 33,280 ops!</text>
+          <rect x="95" y="254" width="660" height="240" rx="14" fill="rgba(232,122,106,0.08)" stroke="rgba(232,122,106,0.36)" stroke-width="1.5"/>
+          <text x="120" y="296" class="h2" fill="#e87a6a">Linear (+4 slots): Arithmetic Series → Θ(n²)</text>
+          <text x="120" y="338" class="body">Resizes at n = 1, 5, 9, 13, …, 61 (စုစုပေါင်း 16 ကြိမ်!):</text>
+          <text x="120" y="380" class="math" fill="#f6f1e7">Copies = 1 + 5 + 9 + … + 61 = 16·(1+61)/2 = 496</text>
+          <text x="120" y="422" class="math" fill="#e87a6a">Total = 496 copies + 64 writes = 560 ops (8.75/op)!</text>
+          <text x="120" y="466" class="body" fill="#cbd5e1">General n: Σ (4j) = Θ(n²/8) = Θ(n²) — n=512 မှာ 33,280 ops!</text>
 
-          <rect x="128" y="522" width="629" height="224" rx="14" fill="rgba(95,211,167,0.08)" stroke="rgba(95,211,167,0.36)" stroke-width="1.5"/>
-          <text x="156" y="564" class="h2" fill="#5fd3a7">Doubling (2×): Geometric Series → Θ(n)</text>
-          <text x="156" y="606" class="body">Resizes at n = 1, 2, 4, 8, 16, 32 (6 ကြိမ်သာ!):</text>
-          <text x="156" y="648" class="math" fill="#f6f1e7">Copies = 1 + 2 + 4 + 8 + 16 + 32 = 2⁶ − 1 = 63</text>
-          <text x="156" y="690" class="math" fill="#5fd3a7">Total = 63 copies + 64 writes = 127 ops (1.98/op)!</text>
-          <text x="156" y="728" class="body" fill="#cbd5e1">General n: Copies &lt; n ⇒ Total &lt; 2n (n=512 မှာ 1,023 ops!)</text>
+          <rect x="95" y="514" width="660" height="240" rx="14" fill="rgba(95,211,167,0.08)" stroke="rgba(95,211,167,0.36)" stroke-width="1.5"/>
+          <text x="120" y="556" class="h2" fill="#5fd3a7">Doubling (2×): Geometric Series → Θ(n)</text>
+          <text x="120" y="598" class="body">Resizes at n = 1, 2, 4, 8, 16, 32 (6 ကြိမ်သာ!):</text>
+          <text x="120" y="640" class="math" fill="#f6f1e7">Copies = 1 + 2 + 4 + 8 + 16 + 32 = 2⁶ − 1 = 63</text>
+          <text x="120" y="682" class="math" fill="#5fd3a7">Total = 63 copies + 64 writes = 127 ops (1.98/op)!</text>
+          <text x="120" y="726" class="body" fill="#cbd5e1">General n: Copies &lt; n ⇒ Total &lt; 2n (n=512 မှာ 1,023 ops!)</text>
 
           <!-- Right Plate: CLRS 16.4 Piecewise Potential for Grow + Shrink-at-1/4 -->
-          <rect x="825" y="185" width="685" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(110,181,255,0.36)" stroke-width="1.8"/>
-          <text x="863" y="236" class="tag" fill="#6eb5ff">2. CLRS CH. 16.4 PIECEWISE Φ FOR GROW (2×) + SHRINK (¼)</text>
+          <rect x="810" y="182" width="725" height="598" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(110,181,255,0.36)" stroke-width="1.8"/>
+          <text x="840" y="230" class="tag" fill="#6eb5ff">2. CLRS CH. 16.4 PIECEWISE Φ FOR GROW (2×) + SHRINK (¼)</text>
 
-          <rect x="863" y="264" width="609" height="196" rx="14" fill="#0d1320" stroke="rgba(110,181,255,0.34)" stroke-width="1.5"/>
-          <text x="891" y="306" class="h2" fill="#e4b363">V-Shaped Potential Centered at α = n / cap = ½:</text>
-          <text x="891" y="352" class="math" fill="#5fd3a7">If α ≥ ½:   Φ(D) = 2·n − cap      (saves for Grow)</text>
-          <text x="891" y="396" class="math" fill="#b89cf7">If α &lt; ½:   Φ(D) = cap / 2 − n    (saves for Shrink)</text>
-          <text x="891" y="438" class="body" fill="#cbd5e1">α = ½ တိုင်းမှာ Φ = 0 ဖြစ်ပြီး ဘယ်နေရာမဆို Φ(D) ≥ 0!</text>
+          <rect x="840" y="254" width="665" height="200" rx="14" fill="#0d1320" stroke="rgba(110,181,255,0.34)" stroke-width="1.5"/>
+          <text x="865" y="296" class="h2" fill="#e4b363">V-Shaped Potential Centered at α = n / cap = ½:</text>
+          <text x="865" y="342" class="math" fill="#5fd3a7">If α ≥ ½:  Φ(D) = 2·n − cap    (saves for Grow)</text>
+          <text x="865" y="386" class="math" fill="#b89cf7">If α &lt; ½:  Φ(D) = cap / 2 − n  (saves for Shrink)</text>
+          <text x="865" y="430" class="body" fill="#cbd5e1">α = ½ တိုင်းမှာ Φ = 0 ဖြစ်ပြီး ဘယ်နေရာမဆို Φ(D) ≥ 0!</text>
 
-          <rect x="863" y="482" width="609" height="264" rx="14" fill="rgba(184,156,247,0.08)" stroke="rgba(184,156,247,0.35)" stroke-width="1.5"/>
-          <text x="891" y="524" class="h2" fill="#b89cf7">Check Shrink Event (n drops to cap/4 → new cap = cap/2):</text>
-          <text x="891" y="568" class="body">• Shrink မဖြစ်ခင်: n = k, cap = 4k ⇒ Φ_before = 2k − k = k!</text>
-          <text x="891" y="610" class="body">• Pop ၁ ခု ဖျက်ပြီး Shrink (cap: 4k → 2k, n = k − 1):</text>
-          <text x="891" y="652" class="math" fill="#f6f1e7">  Actual cost c = k (1 delete + k−1 copies)</text>
-          <text x="891" y="692" class="math" fill="#6eb5ff">  Φ_after = k − (k − 1) = 1  ⇒  ΔΦ = 1 − k</text>
-          <text x="891" y="732" class="math" fill="#5fd3a7">  ĉ_pop = k + (1 − k) = 1!  (Grow + Shrink = O(1)!)</text>
+          <rect x="840" y="474" width="665" height="280" rx="14" fill="rgba(184,156,247,0.08)" stroke="rgba(184,156,247,0.35)" stroke-width="1.5"/>
+          <text x="865" y="516" class="h2" fill="#b89cf7">Check Shrink Event (n = cap/4 → new cap = cap/2):</text>
+          <text x="865" y="560" class="body">• Shrink မဖြစ်ခင်: n = k, cap = 4k ⇒ Φ_before = 2k − k = k!</text>
+          <text x="865" y="602" class="body">• Pop ၁ ခု ဖျက်ပြီး Shrink (cap: 4k → 2k, n = k − 1):</text>
+          <text x="865" y="646" class="math" fill="#f6f1e7">  Actual cost c = k (1 delete + k−1 copies)</text>
+          <text x="865" y="688" class="math" fill="#6eb5ff">  Φ_after = k − (k − 1) = 1 ⇒ ΔΦ = 1 − k</text>
+          <text x="865" y="730" class="math" fill="#5fd3a7">  ĉ_pop = k + (1 − k) = 1! (Grow + Shrink = O(1)!)</text>
 
-          <rect x="90" y="808" width="1420" height="54" rx="12" fill="rgba(18,24,37,0.75)" stroke="rgba(242,237,228,0.08)"/>
-          <text x="116" y="842" class="cite">Books: CLRS 4e Ch. 16.4 (Dynamic Table Expansion &amp; Contraction Potential Proof) · Tarjan (1985)</text>
+          <rect x="65" y="808" width="1470" height="54" rx="12" fill="rgba(18,24,37,0.75)" stroke="rgba(242,237,228,0.08)"/>
+          <text x="92" y="842" class="cite">Books: CLRS 4e Ch. 16.4 (Dynamic Table Expansion &amp; Contraction Potential Proof) · Tarjan (1985)</text>
         </svg>
 
     - id: s3-hysteresis-and-engineering
@@ -797,10 +818,10 @@ lesson:
           <line x1="90" y1="162" x2="1510" y2="162" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
 
           <!-- Top Diagram: Shrink at 1/2 Thrashing vs Shrink at 1/4 Hysteresis Gauge -->
-          <text x="90" y="218" class="h2" fill="#e4b363">၁။ Shrink-at-½ Thrashing vs. Shrink-at-¼ Hysteresis (CLRS Ch. 16.4)</text>
+          <text x="90" y="206" class="h2" fill="#e4b363">၁။ Shrink-at-½ Thrashing vs. Shrink-at-¼ Hysteresis (CLRS Ch. 16.4)</text>
 
           <!-- Horizontal Occupancy Gauge -->
-          <g transform="translate(110, 250)">
+          <g transform="translate(110, 274)">
             <rect x="0" y="25" width="1360" height="44" rx="22" fill="rgba(242,237,228,0.06)" stroke="rgba(242,237,228,0.2)"/>
             <!-- Zones -->
             <rect x="0" y="25" width="340" height="44" rx="22" fill="rgba(232,122,106,0.28)"/>
@@ -814,11 +835,11 @@ lesson:
             <line x1="1360" y1="12" x2="1360" y2="85" stroke="#e4b363" stroke-width="3"/>
             <text x="1310" y="108" text-anchor="end" class="math" fill="#e4b363">100% cap (Grow → 2×)</text>
             <!-- Thrashing oscillation arrow around 50% -->
-            <path d="M 640 8 Q 680 -18 720 8" fill="none" stroke="#e87a6a" stroke-width="3"/>
+            <path d="M 640 12 Q 680 -12 720 12" fill="none" stroke="#e87a6a" stroke-width="3"/>
             <text x="680" y="-12" text-anchor="middle" font-size="16" font-weight="700" fill="#e87a6a">Push/Pop ping-pong = Θ(n) EVERY step!</text>
           </g>
 
-          <line x1="90" y1="410" x2="1510" y2="410" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+          <line x1="90" y1="414" x2="1510" y2="414" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
 
           <!-- Bottom 2 Editorial Columns: Tail Latency & 1.5x vs 2x Growth -->
           <text x="90" y="466" class="h2" fill="#e87a6a">၂။ Amortized O(1) ≠ Real-Time p99 Latency!</text>
@@ -894,7 +915,8 @@ lesson:
           <text x="870" y="504" class="h2">• Jeff Erickson</text>
           <text x="894" y="540" class="body">Algorithms, Ch. 10 (Amortized Analysis)</text>
           <line x1="870" y1="600" x2="1480" y2="600" stroke="rgba(242,237,228,0.14)"/>
-          <text x="870" y="656" class="h2" fill="#6eb5ff">Next Lesson 10 → Balanced BSTs, Rotations &amp; Red-Black Trees</text>
+          <text x="870" y="646" class="h2" fill="#6eb5ff">Next Lesson 10 → Balanced BSTs,</text>
+          <text x="870" y="698" class="h2" fill="#6eb5ff">Rotations &amp; Red-Black Trees</text>
 
           <line x1="90" y1="802" x2="1510" y2="802" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
           <text x="90" y="842" class="cite">Algorithm Analysis &amp; Design (Burmese) · Lesson 09 Complete — Try DUEL_PUSHES = 512 in algorithm.js!</text>

@@ -402,7 +402,7 @@ lesson:
             </pattern>
           </defs>
           <style>
-            .title{font:700 42px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .title{font:700 35px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
             .h2{font:700 25px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f2ede4}
             .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#c6cedb}
             .math{font:700 22px ui-monospace,monospace;fill:#e4b363}
@@ -507,58 +507,58 @@ lesson:
             </pattern>
           </defs>
           <style>
-            .title{font:700 41px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .h2{font:700 23.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .body{font:500 19px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .math{font:700 20px ui-monospace,"SF Mono",Menlo,monospace;fill:#e4b363}
-            .tag{font:700 16px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:1.8px}
+            .title{font:700 32px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .h2{font:700 21.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .body{font:500 18px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .math{font:700 16px ui-monospace,"SF Mono",Menlo,monospace;fill:#e4b363}
+            .tag{font:700 15.5px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:1.5px}
             .cite{font:600 16px system-ui,sans-serif;fill:#94a3b8}
           </style>
           <rect width="1600" height="900" fill="url(#a10-bg1)"/>
           <rect width="1600" height="900" fill="url(#a10-grid1)"/>
           <text x="90" y="76" class="tag" fill="#e4b363">POINTER REWIRING &amp; INVARIANTS · CLRS CH. 13.1–13.2 · SEDGEWICK CH. 3.3</text>
-          <text x="90" y="134" class="title">RotateRight Pointer ၃ ခု လက်တွက် Rewiring + CLRS Red-Black စည်းမျဉ်း ၅ ချက် ဘာကြောင့်လဲ</text>
+          <text x="90" y="132" class="title">RotateRight Pointer ၃ ခု လက်တွက် Rewiring + CLRS Red-Black စည်းမျဉ်း ၅ ချက် ဘာကြောင့်လဲ</text>
 
           <!-- Left Plate: Concrete Pointer Trace -->
           <rect x="90" y="185" width="705" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(110,181,255,0.36)" stroke-width="1.8"/>
           <text x="128" y="236" class="tag" fill="#6eb5ff">1. CONCRETE TRACE: rotateRight(y=20) · x=10, β=[14,17]</text>
 
           <rect x="128" y="264" width="629" height="316" rx="14" fill="#0d1320" stroke="rgba(242,237,228,0.1)" stroke-width="1.5"/>
-          <text x="156" y="304" class="math" fill="#94a3b8">Before:  20.left = 10,  10.right = [14,17],  20.right = [25,30]</text>
-          <line x1="152" y1="320" x2="736" y2="320" stroke="rgba(242,237,228,0.14)"/>
-          <text x="156" y="356" class="math" fill="#6eb5ff">① const x = y.left;        // x = node(10)</text>
-          <text x="156" y="398" class="math" fill="#e4b363">② y.left = x.right;        // 20.left = [14,17] (β hand-off!)</text>
-          <text x="156" y="440" class="math" fill="#5fd3a7">③ x.right = y;             // 10.right = node(20)</text>
-          <text x="156" y="482" class="math" fill="#b89cf7">④ x.red = y.red; y.red = true;  // preserve parent color!</text>
-          <text x="156" y="524" class="math" fill="#f6f1e7">⑤ return x;                // new subtree root = 10</text>
-          <text x="156" y="562" class="body" fill="#5fd3a7">In-Order Check: [5] &lt; 10 &lt; [14,17] &lt; 20 &lt; [25,30] — 100% Same!</text>
+          <text x="148" y="304" class="math" fill="#94a3b8">Before: 20.left=10, 10.right=[14,17], 20.right=[25,30]</text>
+          <line x1="148" y1="320" x2="736" y2="320" stroke="rgba(242,237,228,0.14)"/>
+          <text x="148" y="356" class="math" fill="#6eb5ff">① const x = y.left;      // x = node(10)</text>
+          <text x="148" y="398" class="math" fill="#e4b363">② y.left = x.right;      // 20.left = [14,17] (β hand-off!)</text>
+          <text x="148" y="440" class="math" fill="#5fd3a7">③ x.right = y;           // 10.right = node(20)</text>
+          <text x="148" y="482" class="math" fill="#b89cf7">④ x.red = y.red; y.red = true; // preserve parent color!</text>
+          <text x="148" y="524" class="math" fill="#f6f1e7">⑤ return x;              // new subtree root = 10</text>
+          <text x="148" y="562" class="body" fill="#5fd3a7">In-Order Check: [5] &lt; 10 &lt; [14,17] &lt; 20 &lt; [25,30] — 100% Same!</text>
 
-          <rect x="128" y="602" width="629" height="144" rx="14" fill="rgba(228,179,99,0.08)" stroke="rgba(228,179,99,0.34)" stroke-width="1.5"/>
-          <text x="156" y="642" class="h2" fill="#e4b363">ဘာလို့ β = [14, 17] ဟာ 20.left မှာ တရားဝင်တာလဲ?</text>
-          <text x="156" y="684" class="body">မူလက β ဟာ x (10) ရဲ့ ညာဘက်ဖြစ်ပြီး y (20) ရဲ့ ဘယ်ဘက်အောက်မှာ ရှိလို့</text>
-          <text x="156" y="722" class="math" fill="#5fd3a7">10 &lt; every key in β &lt; 20  ⇒  20.left မှာ အတိအကျ မှန်!</text>
+          <rect x="128" y="602" width="629" height="146" rx="14" fill="rgba(228,179,99,0.08)" stroke="rgba(228,179,99,0.34)" stroke-width="1.5"/>
+          <text x="148" y="640" class="h2" fill="#e4b363">ဘာလို့ β = [14, 17] ဟာ 20.left မှာ တရားဝင်တာလဲ?</text>
+          <text x="148" y="682" class="body" style="font-size:17.5px">မူလက β ဟာ x (10) ရဲ့ ညာဘက်ဖြစ်ပြီး y (20) ရဲ့ ဘယ်ဘက်အောက်မှာ ရှိလို့</text>
+          <text x="148" y="722" class="math" style="font-size:17px" fill="#5fd3a7">10 &lt; every key in β &lt; 20  ⇒  20.left မှာ အတိအကျ မှန်!</text>
 
           <!-- Right Plate: Why the 5 CLRS Red-Black Invariants Exist -->
           <rect x="825" y="185" width="685" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(232,122,106,0.36)" stroke-width="1.8"/>
           <text x="863" y="236" class="tag" fill="#e87a6a">2. CLRS CH. 13.1 — THE 5 RED-BLACK INVARIANTS EXPLAINED</text>
 
-          <rect x="863" y="264" width="609" height="84" rx="12" fill="#0d1320" stroke="rgba(242,237,228,0.1)"/>
-          <text x="891" y="298" class="h2" fill="#f6f1e7">1. Node တိုင်း Red သို့မဟုတ် Black · 2. Root = Black</text>
-          <text x="891" y="332" class="body">Root Split ဖြစ်ပြီး အနက်ပြောင်းလိုက်မှ bh(tree) တစ်ပြိုင်နက် +1 တိုး!</text>
+          <rect x="863" y="264" width="609" height="92" rx="12" fill="#0d1320" stroke="rgba(242,237,228,0.1)"/>
+          <text x="891" y="296" class="h2" fill="#f6f1e7">1. Node တိုင်း Red သို့မဟုတ် Black · 2. Root = Black</text>
+          <text x="891" y="334" class="body">Root Split ဖြစ်ပြီး အနက်ပြောင်းလိုက်မှ bh(tree) တစ်ပြိုင်နက် +1 တိုး!</text>
 
-          <rect x="863" y="362" width="609" height="84" rx="12" fill="#0d1320" stroke="rgba(242,237,228,0.1)"/>
-          <text x="891" y="396" class="h2" fill="#6eb5ff">3. NIL Sentinel Leaf တိုင်း = Black</text>
-          <text x="891" y="430" class="body">Induction Base Case bh(NIL) = 0 ကို သပ်သပ်ရပ်ရပ် ဖြစ်စေ!</text>
+          <rect x="863" y="368" width="609" height="92" rx="12" fill="#0d1320" stroke="rgba(242,237,228,0.1)"/>
+          <text x="891" y="400" class="h2" fill="#6eb5ff">3. NIL Sentinel Leaf တိုင်း = Black</text>
+          <text x="891" y="438" class="body">Induction Base Case bh(NIL) = 0 ကို သပ်သပ်ရပ်ရပ် ဖြစ်စေ!</text>
 
-          <rect x="863" y="460" width="609" height="122" rx="12" fill="rgba(232,122,106,0.09)" stroke="rgba(232,122,106,0.36)"/>
-          <text x="891" y="496" class="h2" fill="#e87a6a">4. Red Node မှာ Red Child မရှိရ (No Red-Red!)</text>
-          <text x="891" y="534" class="body">အရှည်ဆုံးလမ်း (B-R-B-R-…) ဟာ အတိုဆုံးလမ်း (B-B-…) ထက်</text>
-          <text x="891" y="568" class="math" fill="#e4b363">အများဆုံး 2× ပဲ ရှည်နိုင် (bh ≥ h / 2)!</text>
+          <rect x="863" y="472" width="609" height="126" rx="12" fill="rgba(232,122,106,0.09)" stroke="rgba(232,122,106,0.36)"/>
+          <text x="891" y="506" class="h2" fill="#e87a6a">4. Red Node မှာ Red Child မရှိရ (No Red-Red!)</text>
+          <text x="891" y="544" class="body">အရှည်ဆုံးလမ်း (B-R-B-R-…) ဟာ အတိုဆုံးလမ်း (B-B-…) ထက်</text>
+          <text x="891" y="578" class="math" style="font-size:17.5px" fill="#e4b363">အများဆုံး 2× ပဲ ရှည်နိုင် (bh ≥ h / 2)!</text>
 
-          <rect x="863" y="598" width="609" height="148" rx="12" fill="rgba(95,211,167,0.09)" stroke="rgba(95,211,167,0.36)"/>
-          <text x="891" y="636" class="h2" fill="#5fd3a7">5. Path တိုင်း Black-Height bh(x) အတိအကျ တူရမယ်</text>
-          <text x="891" y="676" class="body">2-3 Tree ရဲ့ အရွက်တိုင်း အမြင့်တူတဲ့ Perfect Balance ကို</text>
-          <text x="891" y="714" class="body">Binary Tree ပေါ် တိုက်ရိုက် ဘာသာပြန်ထားတဲ့ အဓိက စည်းမျဉ်း!</text>
+          <rect x="863" y="610" width="609" height="138" rx="12" fill="rgba(95,211,167,0.09)" stroke="rgba(95,211,167,0.36)"/>
+          <text x="891" y="646" class="h2" fill="#5fd3a7">5. Path တိုင်း Black-Height bh(x) အတိအကျ တူရမယ်</text>
+          <text x="891" y="684" class="body">2-3 Tree ရဲ့ အရွက်တိုင်း အမြင့်တူတဲ့ Perfect Balance ကို</text>
+          <text x="891" y="720" class="body">Binary Tree ပေါ် တိုက်ရိုက် ဘာသာပြန်ထားတဲ့ အဓိက စည်းမျဉ်း!</text>
 
           <rect x="90" y="808" width="1420" height="54" rx="12" fill="rgba(18,24,37,0.75)" stroke="rgba(242,237,228,0.08)"/>
           <text x="116" y="842" class="cite">Books: CLRS 4e Ch. 13.1 (5 Red-Black Properties) &amp; Ch. 13.2 (LEFT-ROTATE / RIGHT-ROTATE)</text>
@@ -579,7 +579,7 @@ lesson:
             </pattern>
           </defs>
           <style>
-            .title{font:700 42px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .title{font:700 35px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
             .h2{font:700 25px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f2ede4}
             .body{font:500 19.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#c6cedb}
             .math{font:700 22px ui-monospace,monospace;fill:#e4b363}
@@ -673,54 +673,54 @@ lesson:
             </pattern>
           </defs>
           <style>
-            .title{font:700 41px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .h2{font:700 23.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .body{font:500 19px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .math{font:700 20px ui-monospace,"SF Mono",Menlo,monospace;fill:#e4b363}
-            .tag{font:700 16px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:1.8px}
+            .title{font:700 33px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .h2{font:700 23px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .body{font:500 18.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .math{font:700 16.5px ui-monospace,"SF Mono",Menlo,monospace;fill:#e4b363}
+            .tag{font:700 16px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:1.6px}
             .cite{font:600 16px system-ui,sans-serif;fill:#94a3b8}
           </style>
           <rect width="1600" height="900" fill="url(#a10-bg2)"/>
           <rect width="1600" height="900" fill="url(#a10-grid2)"/>
           <text x="90" y="76" class="tag" fill="#e4b363">HAND TRACE ON SORTED KEYS · SEDGEWICK &amp; WAYNE CH. 3.3 (LLRB)</text>
-          <text x="90" y="134" class="title">Sorted [1, 2, 3, 4, 5] ကို LLRB 3 Rules ဖြင့် လက်တွက် Insert — ဘာလို့ n=31 မှာ h=5 ဖြစ်သလဲ</text>
+          <text x="90" y="132" class="title">Sorted [1, 2, 3, 4, 5] ကို LLRB 3 Rules ဖြင့် လက်တွက် Insert — ဘာလို့ n=31 မှာ h=5 ဖြစ်သလဲ</text>
 
           <!-- Left Plate: Step-by-step trace 1 -> 5 -->
           <rect x="90" y="185" width="740" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(95,211,167,0.36)" stroke-width="1.8"/>
           <text x="128" y="236" class="tag" fill="#5fd3a7">1. STEP-BY-STEP LLRB TRACE (INSERT 1, 2, 3, 4, 5)</text>
 
           <rect x="126" y="264" width="668" height="482" rx="14" fill="#0d1320" stroke="rgba(242,237,228,0.1)" stroke-width="1.5"/>
-          <text x="152" y="306" class="math" fill="#6eb5ff">+1:  Root = 1(B)                    [h = 1, bh = 1]</text>
-          <line x1="148" y1="326" x2="774" y2="326" stroke="rgba(242,237,228,0.1)"/>
+          <text x="148" y="306" class="math" fill="#6eb5ff">+1: Root = 1(B)                    [h = 1, bh = 1]</text>
+          <line x1="146" y1="326" x2="774" y2="326" stroke="rgba(242,237,228,0.1)"/>
 
-          <text x="152" y="362" class="math" fill="#e4b363">+2:  1(B) → right 2(R)  ⇒  Rule 1: rotateLeft(1)</text>
-          <text x="152" y="396" class="body">     Root = 2(B), left = 1(R)  —  2-3 Tree 3-Node [1 | 2]!</text>
-          <line x1="148" y1="416" x2="774" y2="416" stroke="rgba(242,237,228,0.1)"/>
+          <text x="148" y="362" class="math" fill="#e4b363">+2: 1(B) → right 2(R) ⇒ Rule 1: rotateLeft(1)</text>
+          <text x="148" y="396" class="body">    Root = 2(B), left = 1(R) — 2-3 Tree 3-Node [1 | 2]!</text>
+          <line x1="146" y1="416" x2="774" y2="416" stroke="rgba(242,237,228,0.1)"/>
 
-          <text x="152" y="452" class="math" fill="#5fd3a7">+3:  2(B) has left 1(R) &amp; right 3(R)  ⇒  Rule 3: flipColors(2)</text>
-          <text x="152" y="486" class="body">     Root = 2(B), left = 1(B), right = 3(B)  [4-node split! h=2, bh=2]</text>
-          <line x1="148" y1="506" x2="774" y2="506" stroke="rgba(242,237,228,0.1)"/>
+          <text x="148" y="452" class="math" fill="#5fd3a7">+3: 2(B) has 1(R) &amp; 3(R) ⇒ Rule 3: flipColors(2)</text>
+          <text x="148" y="486" class="body">    Root = 2(B), left = 1(B), right = 3(B) [4-node split! h=2, bh=2]</text>
+          <line x1="146" y1="506" x2="774" y2="506" stroke="rgba(242,237,228,0.1)"/>
 
-          <text x="152" y="542" class="math" fill="#e4b363">+4:  3(B) → right 4(R)  ⇒  Rule 1: rotateLeft(3)</text>
-          <text x="152" y="576" class="body">     2(B) right child becomes 4(B) with left 3(R)  [3-node [3|4]]</text>
-          <line x1="148" y1="596" x2="774" y2="596" stroke="rgba(242,237,228,0.1)"/>
+          <text x="148" y="542" class="math" fill="#e4b363">+4: 3(B) → right 4(R) ⇒ Rule 1: rotateLeft(3)</text>
+          <text x="148" y="576" class="body">    2(B) right child becomes 4(B) with left 3(R) [3-node [3|4]]</text>
+          <line x1="146" y1="596" x2="774" y2="596" stroke="rgba(242,237,228,0.1)"/>
 
-          <text x="152" y="632" class="math" fill="#b89cf7">+5:  4(B) has 3(R) &amp; 5(R) ⇒ Rule 3 flipColors(4) → 4(R) goes up!</text>
-          <text x="152" y="668" class="math" fill="#5fd3a7">     2(B) → right 4(R) ⇒ Rule 1 rotateLeft(2) → Root = 4(B)!</text>
-          <text x="152" y="712" class="body" fill="#e4b363">Naive BST မှာ 5 လုံး မျဉ်းတန်း (h=5) ဖြစ်ချိန် LLRB မှာ h=3 ပဲ!</text>
+          <text x="148" y="632" class="math" fill="#b89cf7">+5: 4(B) has 3(R)&amp;5(R) ⇒ Rule 3 flipColors(4) → 4(R) up!</text>
+          <text x="148" y="668" class="math" fill="#5fd3a7">    2(B) → right 4(R) ⇒ Rule 1 rotateLeft(2) → Root = 4(B)!</text>
+          <text x="148" y="712" class="body" fill="#e4b363">Naive BST မှာ 5 လုံး မျဉ်းတန်း (h=5) ဖြစ်ချိန် LLRB မှာ h=3 ပဲ!</text>
 
           <!-- Right Plate: Exact Power-of-2 Scaling Table -->
           <rect x="855" y="185" width="655" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(228,179,99,0.36)" stroke-width="1.8"/>
           <text x="891" y="236" class="tag" fill="#e4b363">2. SORTED [1..2ᵏ−1] → PERFECT ALL-BLACK TREE!</text>
 
           <rect x="891" y="264" width="584" height="270" rx="14" fill="#0d1320" stroke="rgba(242,237,228,0.1)" stroke-width="1.5"/>
-          <text x="915" y="302" class="math" fill="#94a3b8">Sorted n        Naive BST   LLRB h   bh   Speedup</text>
+          <text x="912" y="302" class="math" fill="#94a3b8">Sorted n</text><text x="1194" y="302" text-anchor="end" class="math" fill="#94a3b8">Naive BST</text><text x="1282" y="302" text-anchor="end" class="math" fill="#94a3b8">LLRB h</text><text x="1340" y="302" text-anchor="end" class="math" fill="#94a3b8">bh</text><text x="1454" y="302" text-anchor="end" class="math" fill="#94a3b8">Speedup</text>
           <line x1="911" y1="316" x2="1455" y2="316" stroke="rgba(242,237,228,0.15)"/>
-          <text x="915" y="352" class="math" fill="#cbd5e1">n =     7 (2³−1)     7         3      3      2.3×</text>
-          <text x="915" y="392" class="math" fill="#5fd3a7">n =    31 (2⁵−1)    31         5      5      6.2×</text>
-          <text x="915" y="432" class="math" fill="#e4b363">n = 1,023 (2¹⁰−1) 1,023       10     10    102.3×</text>
-          <text x="915" y="472" class="math" fill="#b89cf7">n =   10⁶        1,000,000   ≤40    ≤20   25,000×</text>
-          <text x="915" y="512" class="body" fill="#94a3b8">n = 31 (Live Lab) မှာ height = 5, bh = 5 တိတိ ထွက်မယ်!</text>
+          <text x="912" y="352" class="math" fill="#cbd5e1">n = 7 (2³−1)</text><text x="1194" y="352" text-anchor="end" class="math" fill="#cbd5e1">7</text><text x="1282" y="352" text-anchor="end" class="math" fill="#cbd5e1">3</text><text x="1340" y="352" text-anchor="end" class="math" fill="#cbd5e1">3</text><text x="1454" y="352" text-anchor="end" class="math" fill="#cbd5e1">2.3×</text>
+          <text x="912" y="392" class="math" fill="#5fd3a7">n = 31 (2⁵−1)</text><text x="1194" y="392" text-anchor="end" class="math" fill="#5fd3a7">31</text><text x="1282" y="392" text-anchor="end" class="math" fill="#5fd3a7">5</text><text x="1340" y="392" text-anchor="end" class="math" fill="#5fd3a7">5</text><text x="1454" y="392" text-anchor="end" class="math" fill="#5fd3a7">6.2×</text>
+          <text x="912" y="432" class="math" fill="#e4b363">n = 1,023 (2¹⁰−1)</text><text x="1194" y="432" text-anchor="end" class="math" fill="#e4b363">1,023</text><text x="1282" y="432" text-anchor="end" class="math" fill="#e4b363">10</text><text x="1340" y="432" text-anchor="end" class="math" fill="#e4b363">10</text><text x="1454" y="432" text-anchor="end" class="math" fill="#e4b363">102.3×</text>
+          <text x="912" y="472" class="math" fill="#b89cf7">n = 10⁶</text><text x="1194" y="472" text-anchor="end" class="math" fill="#b89cf7">1,000,000</text><text x="1282" y="472" text-anchor="end" class="math" fill="#b89cf7">≤40</text><text x="1340" y="472" text-anchor="end" class="math" fill="#b89cf7">≤20</text><text x="1454" y="472" text-anchor="end" class="math" fill="#b89cf7">25,000×</text>
+          <text x="912" y="512" class="body" fill="#94a3b8">n = 31 (Live Lab) မှာ height = 5, bh = 5 တိတိ ထွက်မယ်!</text>
 
           <rect x="891" y="556" width="584" height="190" rx="14" fill="rgba(110,181,255,0.08)" stroke="rgba(110,181,255,0.35)" stroke-width="1.5"/>
           <text x="915" y="596" class="h2" fill="#6eb5ff">Rule Order Matters (3 Lines in Exact Order!):</text>
@@ -747,8 +747,8 @@ lesson:
             </pattern>
           </defs>
           <style>
-            .title{font:700 42px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .h2{font:700 25px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f2ede4}
+            .title{font:700 35px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .h2{font:700 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f2ede4}
             .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#c6cedb}
             .tag{font:700 17px system-ui,sans-serif;letter-spacing:2px;fill:#6eb5ff}
             .cite{font:600 16px system-ui,sans-serif;fill:#8c96a8}
@@ -852,7 +852,8 @@ lesson:
           <text x="870" y="504" class="h2">• Guibas &amp; Sedgewick (1978)</text>
           <text x="894" y="540" class="body">"A Dichromatic Framework for Balanced Trees"</text>
           <line x1="870" y1="600" x2="1480" y2="600" stroke="rgba(242,237,228,0.14)"/>
-          <text x="870" y="656" class="h2" fill="#6eb5ff">Next Lesson 11 → Memory Hierarchy, B-Trees &amp; Disk I/O Model</text>
+          <text x="870" y="646" class="h2" fill="#6eb5ff">Next Lesson 11 → Memory Hierarchy,</text>
+          <text x="870" y="698" class="h2" fill="#6eb5ff">B-Trees &amp; Disk I/O Model</text>
 
           <line x1="90" y1="802" x2="1510" y2="802" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
           <text x="90" y="842" class="cite">Algorithm Analysis &amp; Design (Burmese) · Lesson 10 Complete — Try TREE_N = 1023 in algorithm.js!</text>

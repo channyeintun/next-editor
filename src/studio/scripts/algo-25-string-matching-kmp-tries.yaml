@@ -461,22 +461,22 @@ lesson:
           <!-- Left column: Naive & Rabin-Karp -->
           <text x="80" y="208" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">01 · NAIVE BACKTRACKING TRAP — O(n·m)</text>
           <text x="80" y="250" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="21" font-weight="700">T = "AAAA...AAAB" (49)   ·   P = "AAAAAAAAAAAAB" (13)</text>
-          <text x="80" y="286" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">A ၁၂ လုံး တူပြီးမှ B မှာ လွဲတိုင်း i ကို နောက်ပြန်ဆုတ်နေရလို့ ၄၈၁ ကြိမ် နှိုင်းယှဉ်ရ</text>
+          <text x="80" y="286" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="17">A ၁၂ လုံး တူပြီးမှ B မှာ လွဲတိုင်း i ကို နောက်ပြန်ဆုတ်နေရလို့ ၄၈၁ ကြိမ် နှိုင်းယှဉ်ရ</text>
 
           <line x1="80" y1="326" x2="730" y2="326" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
 
           <text x="80" y="372" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">02 · RABIN-KARP ROLLING HASH (CLRS §32.2)</text>
           <text x="80" y="420" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="22" font-weight="700">H(s+1) = ( d·(H(s) − T[s]·d^(m−1)) + T[s+m] ) mod q</text>
-          <text x="80" y="460" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">• Window တစ်ကွက် ရွှေ့တိုင်း ဘယ်ဆုံးစာလုံး နုတ်၊ ညာဆုံးစာလုံး ပေါင်း → O(1) Update!</text>
-          <text x="80" y="498" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">• Prime q သုံးပြီး Hash တူမှ တကယ် စစ်ဆေး (Las Vegas check) → Expected O(n+m)</text>
-          <text x="80" y="536" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">• Plagiarism detection နဲ့ 2D Image Patch ရှာဖွေမှုတွေမှာ အထူး အားကောင်း</text>
+          <text x="80" y="460" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="17">• Window တစ်ကွက် ရွှေ့တိုင်း ဘယ်ဆုံးစာလုံး နုတ်၊ ညာဆုံးစာလုံး ပေါင်း → O(1) Update!</text>
+          <text x="80" y="498" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="17">• Prime q သုံးပြီး Hash တူမှ တကယ် စစ်ဆေး (Las Vegas check) → Expected O(n+m)</text>
+          <text x="80" y="536" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="17">• Plagiarism detection နဲ့ 2D Image Patch ရှာဖွေမှုတွေမှာ အထူး အားကောင်း</text>
 
           <line x1="80" y1="576" x2="730" y2="576" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
 
           <text x="80" y="622" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">03 · KMP INSIGHT — REMEMBER MATCHED PREFIXES</text>
           <text x="80" y="666" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="21" font-weight="700">π[q] = max { k &lt; q : P[0..k−1] suffix of P[0..q] }</text>
-          <text x="80" y="706" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">Prefix လည်းဖြစ် Suffix လည်းဖြစ်တဲ့ အရှည်ဆုံး Border ကို ကြိုတွက်ထားတာမို့</text>
-          <text x="80" y="742" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">Mismatch ဖြစ်တိုင်း Text Pointer i ဘယ်တော့မှ နောက်ပြန်မဆုတ် — Worst-case Θ(n+m)!</text>
+          <text x="80" y="706" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="17">Prefix လည်းဖြစ် Suffix လည်းဖြစ်တဲ့ အရှည်ဆုံး Border ကို ကြိုတွက်ထားတာမို့</text>
+          <text x="80" y="742" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="17">Mismatch ဖြစ်တိုင်း Text Pointer i ဘယ်တော့မှ နောက်ပြန်မဆုတ် — Worst-case Θ(n+m)!</text>
 
           <!-- Vertical editorial divider -->
           <line x1="775" y1="196" x2="775" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
@@ -550,8 +550,8 @@ lesson:
           <!-- Visual border reuse explanation -->
           <g transform="translate(830, 520)">
             <text x="0" y="20" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="1.5">WHY JUMP TO q = 3 IS SAFE &amp; OPTIMAL:</text>
-            <text x="0" y="64" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="22" font-weight="700">Matched prefix:   [A B A] B A  ← ends with "ABA"</text>
-            <text x="0" y="106" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="22" font-weight="700">Shifted pattern:       [A B A] B A C A</text>
+            <text x="0" y="64" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19.5" font-weight="700" xml:space="preserve">Matched prefix:  A B [A B A] ← ends with "ABA"</text>
+            <text x="0" y="106" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19.5" font-weight="700" xml:space="preserve">Shifted pattern:     [A B A] B A C A</text>
             <text x="0" y="154" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">• "ABA" ၃ လုံးက တိုက်ပြီးသားမို့ ပြန်မစစ်ဘဲ P[3] = 'B' ကို တိုက်ရိုက် ဆက်တိုက်</text>
             <text x="0" y="192" fill="#e4b363" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">• Shift 1 (index 1) ဟာ Border မဟုတ်လို့ ကျော်ပစ်လိုက်တာ ဘယ်အဖြေမှ မလွတ်နိုင်!</text>
           </g>
@@ -707,12 +707,12 @@ lesson:
             <text x="106" y="446" fill="#94a3b8">s = 1</text><text x="196" y="446" fill="#f6f1e7">"14"</text><text x="308" y="446" fill="#cbd5e1">14 mod 11 = 3</text><text x="456" y="446" fill="#94a3b8">3 ≠ 4 → skip O(1)</text>
             <text x="106" y="490" fill="#94a3b8">s = 2</text><text x="196" y="490" fill="#f6f1e7">"41"</text><text x="308" y="490" fill="#cbd5e1">41 mod 11 = 8</text><text x="456" y="490" fill="#94a3b8">8 ≠ 4 → skip O(1)</text>
 
-            <rect x="100" y="510" width="648" height="46" rx="8" fill="rgba(232,122,106,0.14)" stroke="#e87a6a" stroke-width="1.2"/>
+            <rect x="96" y="510" width="656" height="46" rx="8" fill="rgba(232,122,106,0.14)" stroke="#e87a6a" stroke-width="1.2"/>
             <text x="106" y="539" fill="#e87a6a" font-weight="700">s = 3</text><text x="196" y="539" fill="#e87a6a" font-weight="700">"15"</text><text x="308" y="539" fill="#e87a6a" font-weight="700">15 mod 11 = 4</text><text x="456" y="539" fill="#e87a6a" font-weight="700">SPURIOUS HIT ("15"≠"26")</text>
 
             <text x="106" y="592" fill="#94a3b8">s = 4</text><text x="196" y="592" fill="#f6f1e7">"52"</text><text x="308" y="592" fill="#cbd5e1">52 mod 11 = 8</text><text x="456" y="592" fill="#94a3b8">8 ≠ 4 → skip O(1)</text>
 
-            <rect x="100" y="612" width="648" height="46" rx="8" fill="rgba(95,211,167,0.14)" stroke="#5fd3a7" stroke-width="1.4"/>
+            <rect x="96" y="612" width="656" height="46" rx="8" fill="rgba(95,211,167,0.14)" stroke="#5fd3a7" stroke-width="1.4"/>
             <text x="106" y="641" fill="#5fd3a7" font-weight="700">s = 5</text><text x="196" y="641" fill="#5fd3a7" font-weight="700">"26"</text><text x="308" y="641" fill="#5fd3a7" font-weight="700">26 mod 11 = 4</text><text x="456" y="641" fill="#5fd3a7" font-weight="700">EXACT MATCH @ s=5 ✓</text>
 
             <text x="106" y="704" fill="#e4b363" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18.5">• CLRS Fig. 32.5 မှာလည်း 31415 mod 13 = 7 နဲ့ 67399 mod 13 = 7 တူနေလို့</text>

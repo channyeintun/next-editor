@@ -457,7 +457,7 @@ lesson:
           <rect width="1600" height="900" fill="url(#grid16a)"/>
 
           <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">MODULE 5 · LESSON 16 · DYNAMIC PROGRAMMING FOUNDATIONS</text>
-          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">Dynamic Programming = Evaluating a Subproblem DAG Without Cycles</text>
+          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="37" font-weight="700">Dynamic Programming = Evaluating a Subproblem DAG Without Cycles</text>
           <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
 
           <!-- Left: Exponential Tree -->
@@ -479,19 +479,19 @@ lesson:
           <text x="390" y="337" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">F(6)</text>
           <circle cx="235" cy="410" r="22" fill="#151d2e" stroke="#6eb5ff" stroke-width="2"/>
           <text x="235" y="417" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="17">F(5)</text>
-          <circle cx="545" cy="410" r="22" fill="rgba(232,122,106,0.25)" stroke="#e87a6a" stroke-width="2.4"/>
+          <circle cx="545" cy="410" r="22" fill="#2c1921" stroke="#e87a6a" stroke-width="2.4"/>
           <text x="545" y="417" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">F(4)</text>
 
-          <circle cx="155" cy="500" r="22" fill="rgba(232,122,106,0.25)" stroke="#e87a6a" stroke-width="2.4"/>
+          <circle cx="155" cy="500" r="22" fill="#2c1921" stroke="#e87a6a" stroke-width="2.4"/>
           <text x="155" y="507" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">F(4)</text>
-          <circle cx="315" cy="500" r="22" fill="rgba(228,179,99,0.25)" stroke="#e4b363" stroke-width="2.4"/>
+          <circle cx="315" cy="500" r="22" fill="#2b2216" stroke="#e4b363" stroke-width="2.4"/>
           <text x="315" y="507" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17" font-weight="700">F(3)</text>
-          <circle cx="465" cy="500" r="22" fill="rgba(228,179,99,0.25)" stroke="#e4b363" stroke-width="2.4"/>
+          <circle cx="465" cy="500" r="22" fill="#2b2216" stroke="#e4b363" stroke-width="2.4"/>
           <text x="465" y="507" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17" font-weight="700">F(3)</text>
           <circle cx="625" cy="500" r="20" fill="#151d2e" stroke="#e87a6a" stroke-width="2"/>
           <text x="625" y="507" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16">F(2)</text>
 
-          <circle cx="112" cy="590" r="20" fill="rgba(228,179,99,0.25)" stroke="#e4b363" stroke-width="2.2"/>
+          <circle cx="112" cy="590" r="20" fill="#2b2216" stroke="#e4b363" stroke-width="2.2"/>
           <text x="112" y="597" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16">F(3)</text>
           <circle cx="198" cy="590" r="20" fill="#151d2e" stroke="#e87a6a" stroke-width="1.8"/>
           <text x="198" y="597" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16">F(2)</text>
@@ -500,8 +500,9 @@ lesson:
           <circle cx="356" cy="590" r="20" fill="#151d2e" stroke="#6eb5ff" stroke-width="1.8"/>
           <text x="356" y="597" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16">F(1)</text>
 
-          <text x="84" y="676" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="21" font-weight="700">φ = (1 + √5)/2 ≈ 1.618  ⇒  F(50) ≈ 2.5 × 10¹⁰ calls!</text>
-          <text x="84" y="716" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">Overlapping subproblems blow polynomial state spaces into exponential trees.</text>
+          <text x="84" y="672" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="21" font-weight="700">φ = (1 + √5)/2 ≈ 1.618  ⇒  F(50) ≈ 2.5 × 10¹⁰ calls!</text>
+          <text x="84" y="712" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">Overlapping subproblems blow polynomial state spaces</text>
+          <text x="84" y="744" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">into exponential recursion trees.</text>
 
           <line x1="766" y1="210" x2="766" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
 
@@ -692,19 +693,19 @@ lesson:
           <rect width="1600" height="900" fill="url(#grid16b)"/>
 
           <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">BINARY CHOICE VS MULTI-WAY CHOICE · CANONICAL DP RECURRENCES</text>
-          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">Weighted Interval Scheduling (KT §6.1) &amp; Rod Cutting (CLRS §14.1)</text>
+          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="39" font-weight="700">Weighted Interval Scheduling (KT §6.1) &amp; Rod Cutting (CLRS §14.1)</text>
           <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
 
           <!-- Left: Weighted Interval Scheduling -->
           <text x="84" y="232" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">I. WEIGHTED INTERVALS — BINARY INCLUDE / EXCLUDE</text>
-          <text x="84" y="268" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="20">Sort jobs by finish time f₁ ≤ f₂ ≤ … ≤ fₙ. Define p(j) = rightmost compatible job:</text>
+          <text x="84" y="268" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="18.5">Sort jobs by finish time f₁ ≤ f₂ ≤ … ≤ fₙ. Define p(j) = rightmost compatible job:</text>
 
-          <rect x="88" y="308" width="160" height="36" rx="6" fill="rgba(95,211,167,0.22)" stroke="#5fd3a7" stroke-width="2"/>
-          <text x="168" y="332" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">p(j) [compatible]</text>
-          <rect x="278" y="356" width="220" height="36" rx="6" fill="rgba(232,122,106,0.18)" stroke="#e87a6a" stroke-dasharray="5 3" stroke-width="1.8"/>
-          <text x="388" y="380" text-anchor="middle" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="15">overlaps j (skipped if j picked)</text>
-          <rect x="424" y="406" width="248" height="42" rx="6" fill="rgba(228,179,99,0.24)" stroke="#e4b363" stroke-width="2.4"/>
-          <text x="548" y="433" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18" font-weight="700">Job j · value vⱼ</text>
+          <rect x="84" y="304" width="204" height="40" rx="6" fill="rgba(95,211,167,0.22)" stroke="#5fd3a7" stroke-width="2"/>
+          <text x="186" y="330" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">p(j) [compatible]</text>
+          <rect x="298" y="356" width="328" height="40" rx="6" fill="rgba(232,122,106,0.18)" stroke="#e87a6a" stroke-dasharray="5 3" stroke-width="1.8"/>
+          <text x="462" y="382" text-anchor="middle" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="14.5">overlaps j (skipped if j picked)</text>
+          <rect x="460" y="408" width="256" height="42" rx="6" fill="rgba(228,179,99,0.24)" stroke="#e4b363" stroke-width="2.4"/>
+          <text x="588" y="435" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18" font-weight="700">Job j · value vⱼ</text>
 
           <line x1="84" y1="490" x2="718" y2="490" stroke="rgba(242,237,228,0.14)"/>
           <text x="84" y="536" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="22" font-weight="700">OPT(j) = max ( vⱼ + OPT(p(j)) ,  OPT(j − 1) )</text>
@@ -720,10 +721,10 @@ lesson:
           <text x="820" y="268" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="20">Given steel rod of length n &amp; price table p[1..n], maximize total revenue:</text>
 
           <!-- Rod Schematic -->
-          <rect x="828" y="324" width="180" height="48" rx="6" fill="rgba(228,179,99,0.25)" stroke="#e4b363" stroke-width="2.4"/>
-          <text x="918" y="354" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18" font-weight="700">First piece i (pᵢ)</text>
-          <rect x="1020" y="324" width="460" height="48" rx="6" fill="rgba(110,181,255,0.16)" stroke="#6eb5ff" stroke-width="2.2" stroke-dasharray="6 4"/>
-          <text x="1250" y="354" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="18" font-weight="700">Remaining rod of length n − i  →  r[n − i]</text>
+          <rect x="824" y="324" width="224" height="48" rx="6" fill="rgba(228,179,99,0.25)" stroke="#e4b363" stroke-width="2.4"/>
+          <text x="936" y="354" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16.5" font-weight="700">First piece i (pᵢ)</text>
+          <rect x="1060" y="324" width="444" height="48" rx="6" fill="rgba(110,181,255,0.16)" stroke="#6eb5ff" stroke-width="2.2" stroke-dasharray="6 4"/>
+          <text x="1282" y="354" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700">Remaining rod of length n − i → r[n − i]</text>
 
           <line x1="820" y1="422" x2="1500" y2="422" stroke="rgba(242,237,228,0.14)"/>
           <text x="820" y="476" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="22" font-weight="700">r[n]  =  max_(1 ≤ i ≤ n) ( p[i] + r[n − i] )</text>
@@ -861,32 +862,34 @@ lesson:
           <rect width="1600" height="900" fill="url(#grid16c)"/>
 
           <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">THEORY BOUNDARY &amp; SENIOR ENGINEERING · CLRS §14.3</text>
-          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">Where Optimal Substructure Breaks &amp; Top-Down vs Bottom-Up</text>
+          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="41" font-weight="700">Where Optimal Substructure Breaks &amp; Top-Down vs Bottom-Up</text>
           <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
 
           <!-- Left: CLRS §14.3 Longest Simple Path Failure -->
           <text x="84" y="232" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="19" font-weight="700">I. CLRS §14.3 — WHY LONGEST SIMPLE PATH BREAKS DP</text>
-          <text x="84" y="268" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="20">4-node graph where Shortest Path HAS optimal substructure, Longest Simple Path DOES NOT:</text>
+          <text x="84" y="266" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="19.5">4-node graph where Shortest Path HAS optimal substructure,</text>
+          <text x="84" y="296" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="19.5">but Longest Simple Path DOES NOT:</text>
 
           <!-- 4-node square with diagonals -->
-          <line x1="200" y1="340" x2="480" y2="340" stroke="#6eb5ff" stroke-width="2.4"/>
-          <line x1="200" y1="520" x2="480" y2="520" stroke="#6eb5ff" stroke-width="2.4"/>
-          <line x1="200" y1="340" x2="200" y2="520" stroke="#e87a6a" stroke-width="2.8"/>
-          <line x1="480" y1="340" x2="480" y2="520" stroke="#e87a6a" stroke-width="2.8"/>
+          <line x1="200" y1="358" x2="480" y2="358" stroke="#6eb5ff" stroke-width="2.4"/>
+          <line x1="200" y1="526" x2="480" y2="526" stroke="#6eb5ff" stroke-width="2.4"/>
+          <line x1="200" y1="358" x2="200" y2="526" stroke="#e87a6a" stroke-width="2.8"/>
+          <line x1="480" y1="358" x2="480" y2="526" stroke="#e87a6a" stroke-width="2.8"/>
 
-          <circle cx="200" cy="340" r="24" fill="#151d2e" stroke="#e4b363" stroke-width="2.6"/>
-          <text x="200" y="347" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">q</text>
-          <circle cx="480" cy="340" r="24" fill="#151d2e" stroke="#e4b363" stroke-width="2.6"/>
-          <text x="480" y="347" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">r</text>
-          <circle cx="200" cy="520" r="24" fill="#151d2e" stroke="#e87a6a" stroke-width="2.6"/>
-          <text x="200" y="527" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">s</text>
-          <circle cx="480" cy="520" r="24" fill="#151d2e" stroke="#e87a6a" stroke-width="2.6"/>
-          <text x="480" y="527" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">t</text>
+          <circle cx="200" cy="358" r="24" fill="#151d2e" stroke="#e4b363" stroke-width="2.6"/>
+          <text x="200" y="365" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">q</text>
+          <circle cx="480" cy="358" r="24" fill="#151d2e" stroke="#e4b363" stroke-width="2.6"/>
+          <text x="480" y="365" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">r</text>
+          <circle cx="200" cy="526" r="24" fill="#151d2e" stroke="#e87a6a" stroke-width="2.6"/>
+          <text x="200" y="533" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">s</text>
+          <circle cx="480" cy="526" r="24" fill="#151d2e" stroke="#e87a6a" stroke-width="2.6"/>
+          <text x="480" y="533" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">t</text>
 
-          <text x="84" y="606" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="19">• Longest simple path q → r  =  q → s → t → r</text>
-          <text x="84" y="644" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="19">• Longest simple path r → t  =  r → q → s → t</text>
-          <text x="84" y="688" fill="#e87a6a" font-family="system-ui,sans-serif" font-size="20">• Combining them repeats vertices q, s, r, t — NOT independent!</text>
-          <text x="84" y="726" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="19">→ Subproblems MUST NOT share restricted resources (unless encoded in state, L19!).</text>
+          <text x="84" y="604" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="19">• Longest simple path q → r  =  q → s → t → r</text>
+          <text x="84" y="640" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="19">• Longest simple path r → t  =  r → q → s → t</text>
+          <text x="84" y="682" fill="#e87a6a" font-family="system-ui,sans-serif" font-size="19.5">• Combining them repeats vertices q, s, r, t — NOT independent!</text>
+          <text x="84" y="720" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="19">→ Subproblems MUST NOT share restricted resources</text>
+          <text x="108" y="750" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="19">(unless encoded in state, L19!).</text>
 
           <line x1="766" y1="210" x2="766" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
 
@@ -951,7 +954,8 @@ lesson:
           <line x1="90" y1="554" x2="770" y2="554" stroke="rgba(242,237,228,0.1)"/>
 
           <text x="90" y="610" class="h2" fill="#e87a6a">၄။ Subproblem Independence &amp; Tabulation</text>
-          <text x="90" y="648" class="body">Longest Simple Path တွင် Independence ပျက်၍ DP မရ · Production တွင် Bottom-Up</text>
+          <text x="90" y="648" class="body">Longest Simple Path တွင် Independence ပျက်၍ DP မရ ·</text>
+          <text x="90" y="682" class="body">Production တွင် Bottom-Up Tabulation ဖြင့် ရေးသား</text>
 
           <line x1="825" y1="196" x2="825" y2="755" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
 

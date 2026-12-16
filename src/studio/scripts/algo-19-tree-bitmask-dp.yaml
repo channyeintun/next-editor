@@ -436,7 +436,7 @@ lesson:
           <rect width="1600" height="900" fill="url(#grid19a)"/>
 
           <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">MODULE 5 · LESSON 19 · TREE DP &amp; BITMASK SUBSET DP</text>
-          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">Tree Post-Order DP: Turning NP-Hard Independent Set into O(V)</text>
+          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="40" font-weight="700">Tree Post-Order DP: Turning NP-Hard Independent Set into O(V)</text>
           <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
 
           <!-- Left: 7-Node Weighted Tree Post-Order Propagation -->
@@ -480,7 +480,7 @@ lesson:
           <text x="655" y="633" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">5</text>
           <text x="655" y="676" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16">(5, 0)</text>
 
-          <text x="400" y="736" text-anchor="middle" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="20">Green nodes = Max Independent Set (10 + 7 + 6 + 8 + 5 = 36, zero shared edges!)</text>
+          <text x="400" y="736" text-anchor="middle" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="18">Green nodes = Max Independent Set (10 + 7 + 6 + 8 + 5 = 36, zero shared edges!)</text>
 
           <line x1="766" y1="210" x2="766" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
 
@@ -573,7 +573,9 @@ lesson:
 
           <!-- 4-node path diagram: 5 - 1 - 1 - 5 -->
           <rect x="912" y="280" width="604" height="184" rx="10" fill="rgba(18,24,37,0.9)" stroke="rgba(232,122,106,0.45)" stroke-width="1.8"/>
-          <line x1="1004" y1="364" x2="1424" y2="364" stroke="rgba(242,237,228,0.4)" stroke-width="3"/>
+          <line x1="1034" y1="364" x2="1116" y2="364" stroke="rgba(242,237,228,0.4)" stroke-width="3"/>
+          <line x1="1172" y1="364" x2="1256" y2="364" stroke="rgba(242,237,228,0.4)" stroke-width="3"/>
+          <line x1="1312" y1="364" x2="1394" y2="364" stroke="rgba(242,237,228,0.4)" stroke-width="3"/>
           <circle cx="1004" cy="364" r="30" fill="#142925" stroke="#5fd3a7" stroke-width="3"/>
           <text x="1004" y="372" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="22" font-weight="700">5</text>
           <text x="1004" y="420" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="14">EVEN</text>
@@ -622,7 +624,7 @@ lesson:
           <rect width="1600" height="900" fill="url(#grid19b)"/>
 
           <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">BITMASK SUBSET DP · HELD &amp; KARP (1962) · DPV §6.6 · ROUGHGARDEN CH. 21</text>
-          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">Held-Karp TSP: Compressing (n − 1)! Tours into O(n² · 2ⁿ) States</text>
+          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="40" font-weight="700">Held-Karp TSP: Compressing (n − 1)! Tours into O(n² · 2ⁿ) States</text>
           <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
 
           <!-- Left: Why Order Inside S Doesn't Matter! -->
@@ -631,7 +633,7 @@ lesson:
           <text x="84" y="306" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">of visited cities — ONLY (1) the SET S visited, and (2) the LAST city j!</text>
 
           <!-- Bitmask Cell Visual -->
-          <text x="84" y="366" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17" font-weight="700">BITMASK REPRESENTATION OF SUBSET S = {0, 1, 3} → mask = 11 (0b01011):</text>
+          <text x="84" y="366" fill="#e4b363" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">BITMASK REPRESENTATION OF SUBSET S = {0, 1, 3} → mask = 11 (0b01011):</text>
           <rect x="84" y="384" width="90" height="52" fill="rgba(148,163,184,0.08)" stroke="rgba(242,237,228,0.2)"/>
           <text x="129" y="416" text-anchor="middle" fill="#64748b" font-family="ui-monospace,monospace" font-size="20">0</text>
           <text x="129" y="456" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="14">bit 4</text>
@@ -715,44 +717,44 @@ lesson:
           <rect width="1600" height="900" fill="url(#grid19f)"/>
 
           <text x="84" y="84" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">CONCRETE BITMASK HAND-TRACE · FIRST 4 CITIES {0, 1, 2, 3} OF LAB MATRIX</text>
-          <text x="84" y="142" fill="#f6f1e7" font-family="Georgia,serif" font-size="44" font-weight="700">Walking dp[mask][u] Bit-by-Bit: Held-Karp (38) vs NN Greedy (64)</text>
+          <text x="84" y="142" fill="#f6f1e7" font-family="Georgia,serif" font-size="40" font-weight="700">Walking dp[mask][u] Bit-by-Bit: Held-Karp (38) vs NN Greedy (64)</text>
           <line x1="84" y1="170" x2="1516" y2="170" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
 
           <!-- Left: Bitmask Transition Table -->
-          <text x="84" y="218" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">I. BITMASK DP TABLE ON CITIES {0,1,2,3} (d₀₁=5, d₀₂=3, d₀₃=20, d₁₂=6, d₁₃=35, d₂₃=7)</text>
+          <text x="84" y="218" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">I. BITMASK DP TABLE {0,1,2,3} (d₀₁=5, d₀₂=3, d₀₃=20, d₁₂=6, d₁₃=35, d₂₃=7)</text>
 
           <rect x="84" y="240" width="840" height="38" rx="6" fill="rgba(18,24,37,0.92)" stroke="rgba(242,237,228,0.18)"/>
           <text x="104" y="264" fill="#e4b363" font-family="ui-monospace,monospace" font-size="15" font-weight="700">MASK (BIN)</text>
-          <text x="256" y="264" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="15" font-weight="700">SUBSET S</text>
-          <text x="394" y="264" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15" font-weight="700">BEST PATH COST dp[mask][u]</text>
+          <text x="222" y="264" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="15" font-weight="700">SUBSET S</text>
+          <text x="404" y="264" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15" font-weight="700">BEST PATH COST dp[mask][u]</text>
 
           <rect x="84" y="286" width="840" height="44" rx="4" fill="rgba(148,163,184,0.06)"/>
           <text x="104" y="313" fill="#e4b363" font-family="ui-monospace,monospace" font-size="15.5">1 (0001)</text>
-          <text x="256" y="313" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15.5">{0}</text>
-          <text x="394" y="313" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="15.5">dp[0001][0] = 0   (start at city 0)</text>
+          <text x="222" y="313" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15.5">{0}</text>
+          <text x="404" y="313" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="15.5">dp[0001][0] = 0   (start at city 0)</text>
 
           <rect x="84" y="336" width="840" height="58" rx="4" fill="rgba(18,24,37,0.72)"/>
           <text x="104" y="362" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="15">3, 5, 9</text>
           <text x="104" y="384" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="13.5">(size 2)</text>
-          <text x="256" y="372" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15">{0,1},{0,2},{0,3}</text>
-          <text x="394" y="372" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15.5">dp[0011][1]=5 · dp[0101][2]=3 · dp[1001][3]=20</text>
+          <text x="222" y="372" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="14.5">{0,1},{0,2},{0,3}</text>
+          <text x="404" y="372" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15">dp[0011][1]=5 · dp[0101][2]=3 · dp[1001][3]=20</text>
 
           <rect x="84" y="402" width="840" height="54" rx="4" fill="rgba(18,24,37,0.78)" stroke="rgba(110,181,255,0.28)"/>
           <text x="104" y="434" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="15.5">7 (0111)</text>
-          <text x="256" y="434" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15.5">{0, 1, 2}</text>
-          <text x="394" y="434" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="15.5">end 1: 3+6=9 (0→2→1) · end 2: 5+6=11 (0→1→2)</text>
+          <text x="222" y="434" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15">{0, 1, 2}</text>
+          <text x="404" y="434" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="15">end 1: 3+6=9 (0→2→1) · end 2: 5+6=11 (0→1→2)</text>
 
           <rect x="84" y="464" width="840" height="54" rx="4" fill="rgba(18,24,37,0.78)" stroke="rgba(110,181,255,0.28)"/>
           <text x="104" y="496" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="15.5">11, 13</text>
-          <text x="256" y="496" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15.5">{0,1,3},{0,2,3}</text>
-          <text x="394" y="496" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="15.5">dp[1011][3]=40 · dp[1101][2]=27 · dp[1101][3]=10</text>
+          <text x="222" y="496" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="14.5">{0,1,3},{0,2,3}</text>
+          <text x="404" y="496" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="15">dp[1011][3]=40 · dp[1101][2]=27 · dp[1101][3]=10</text>
 
           <rect x="84" y="526" width="840" height="72" rx="6" fill="rgba(95,211,167,0.18)" stroke="#5fd3a7" stroke-width="2.2"/>
           <text x="104" y="558" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">15 (1111)</text>
           <text x="104" y="582" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="13.5">FULL SET</text>
-          <text x="256" y="568" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">{0,1,2,3}</text>
-          <text x="394" y="556" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15.5">dp[1111][1] = min(27+6, 10+35) = 33</text>
-          <text x="394" y="582" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">dp[1111][3] = min(9+35=44, 11+7=18) = 18 ★</text>
+          <text x="222" y="568" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="15" font-weight="700">{0,1,2,3}</text>
+          <text x="404" y="556" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15">dp[1111][1] = min(27+6, 10+35) = 33</text>
+          <text x="404" y="582" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">dp[1111][3] = min(9+35=44, 11+7=18) = 18 ★</text>
 
           <rect x="84" y="620" width="840" height="142" rx="10" fill="rgba(20,41,37,0.78)" stroke="#5fd3a7" stroke-width="1.8"/>
           <text x="110" y="656" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">CLOSE TOUR BACK TO CITY 0: min_u ( dp[1111][u] + d[u][0] )</text>
@@ -880,7 +882,8 @@ lesson:
           <line x1="90" y1="554" x2="770" y2="554" stroke="rgba(242,237,228,0.1)"/>
 
           <text x="90" y="610" class="h2" fill="#b89cf7">၄။ Flat TypedArrays, O(3ⁿ) Submasks &amp; Concorde</text>
-          <text x="90" y="648" class="body">dp[mask*n + u] cache speed · n &gt; 25 တွင် Branch-and-Cut နှင့် Christofides 1.5-approx</text>
+          <text x="90" y="648" class="body">dp[mask*n + u] cache speed · n &gt; 25 တွင် Branch-and-Cut</text>
+          <text x="90" y="684" class="body">နှင့် Christofides 1.5-approx တို့ဖြင့် ဖြေရှင်း</text>
 
           <line x1="825" y1="196" x2="825" y2="755" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
 

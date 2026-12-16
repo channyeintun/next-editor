@@ -416,11 +416,11 @@ lesson:
       content: |
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
           <style>
-            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .h2{font:700 26px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .bg{fill:#090f1d}.title{font:700 40px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 23px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 18.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
             .mono{font:700 22px ui-monospace,monospace;fill:#f8fafc}
-            .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
+            .tag{font:700 16px system-ui,sans-serif;letter-spacing:1.2px}
             .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
             @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
             .d1{animation:fadeUp .5s .05s ease-out both}.d2{animation:fadeUp .5s .25s ease-out both}
@@ -433,26 +433,26 @@ lesson:
 
           <!-- Left: 3 steps -->
           <g class="d1">
-            <rect x="90" y="195" width="540" height="175" rx="20" fill="#111d35" stroke="#38bdf8" stroke-width="2.5"/>
-            <text x="125" y="242" class="tag" fill="#38bdf8">STEP 1 · DIVIDE</text>
-            <text x="125" y="290" class="h2">ပြဿနာကို အရွယ်တူ အပိုင်းငယ် ခွဲပါ</text>
-            <text x="125" y="335" class="body">Merge Sort: အလယ် mid မှာ n/2 စီ ၂ ခြမ်း ခွဲ — O(1)</text>
+            <rect x="90" y="195" width="555" height="175" rx="20" fill="#111d35" stroke="#38bdf8" stroke-width="2.5"/>
+            <text x="118" y="242" class="tag" fill="#38bdf8">STEP 1 · DIVIDE</text>
+            <text x="118" y="290" class="h2">ပြဿနာကို အရွယ်တူ အပိုင်းငယ် ခွဲပါ</text>
+            <text x="118" y="335" class="body">Merge Sort: အလယ် mid မှာ n/2 စီ ၂ ခြမ်း ခွဲ — O(1)</text>
           </g>
           <g class="d2">
-            <rect x="90" y="395" width="540" height="175" rx="20" fill="#1b1736" stroke="#a78bfa" stroke-width="2.5"/>
-            <text x="125" y="442" class="tag" fill="#c4b5fd">STEP 2 · CONQUER (ERICKSON'S RECURSION FAIRY)</text>
-            <text x="125" y="490" class="h2">အပိုင်းငယ်တွေကို Recursion ဖြင့် ဖြေရှင်း</text>
-            <text x="125" y="535" class="body">n ≤ 1 base case မှန်ရင် ၂ ခြမ်းလုံး စီပြီးသား ပြန်ရ — 2·T(n/2)</text>
+            <rect x="90" y="395" width="555" height="175" rx="20" fill="#1b1736" stroke="#a78bfa" stroke-width="2.5"/>
+            <text x="118" y="442" class="tag" fill="#c4b5fd">STEP 2 · CONQUER (ERICKSON'S RECURSION FAIRY)</text>
+            <text x="118" y="490" class="h2">အပိုင်းငယ်တွေကို Recursion ဖြင့် ဖြေရှင်း</text>
+            <text x="118" y="535" class="body">n ≤ 1 base case မှန်ရင် ၂ ခြမ်းလုံး စီပြီးသား ပြန်ရ — 2·T(n/2)</text>
           </g>
           <g class="d3">
-            <rect x="90" y="595" width="540" height="180" rx="20" fill="#0d281f" stroke="#4ade80" stroke-width="2.5"/>
-            <text x="125" y="642" class="tag" fill="#4ade80">STEP 3 · COMBINE (MERGE)</text>
-            <text x="125" y="690" class="h2">စီပြီးသား ၂ ခြမ်းကို မျဉ်းဖြောင့်အချိန်နဲ့ ပေါင်း</text>
-            <text x="125" y="735" class="body">Two pointers i, j ဖြင့် တစ်ချက်ချင်း ရွေး — Θ(n)</text>
+            <rect x="90" y="595" width="555" height="180" rx="20" fill="#0d281f" stroke="#4ade80" stroke-width="2.5"/>
+            <text x="118" y="642" class="tag" fill="#4ade80">STEP 3 · COMBINE (MERGE)</text>
+            <text x="118" y="690" class="h2">စီပြီးသား ၂ ခြမ်းကို မျဉ်းဖြောင့်အချိန်နဲ့ ပေါင်း</text>
+            <text x="118" y="735" class="body">Two pointers i, j ဖြင့် တစ်ချက်ချင်း ရွေး — Θ(n)</text>
           </g>
 
           <!-- Right: Merge Sort visual tree -->
-          <rect x="670" y="195" width="840" height="580" rx="24" fill="#111d35" stroke="#334155" stroke-width="2"/>
+          <rect x="675" y="195" width="835" height="580" rx="24" fill="#111d35" stroke="#334155" stroke-width="2"/>
           <text x="710" y="248" class="tag" fill="#fbbf24">MERGE SORT RECURRENCE: T(n) = 2·T(n/2) + Θ(n)</text>
 
           <!-- Root -->
@@ -495,11 +495,12 @@ lesson:
       content: |
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
           <style>
-            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .h2{font:700 26px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .math{font:700 25px ui-monospace,monospace;fill:#fde047}
-            .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
+            .bg{fill:#090f1d}.title{font:700 42px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 24px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 19px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .math{font:700 22px ui-monospace,monospace}
+            .math-sm{font:700 20px ui-monospace,monospace}
+            .tag{font:700 17px system-ui,sans-serif;letter-spacing:1.3px}
             .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
           </style>
           <rect width="1600" height="900" class="bg"/>
@@ -507,38 +508,39 @@ lesson:
           <text x="90" y="138" class="title">Master Theorem ရဲ့ သင်္ချာအင်ဂျင် ၂ လုံးကို သုညကနေ သက်သေပြမယ်</text>
 
           <!-- Left: Geometric Series -->
-          <rect x="90" y="195" width="720" height="580" rx="24" fill="#111d35" stroke="#38bdf8" stroke-width="2.5"/>
-          <text x="130" y="248" class="tag" fill="#38bdf8">ENGINE 1 · GEOMETRIC SERIES (PERTURBATION METHOD)</text>
-          <rect x="130" y="278" width="640" height="205" rx="16" fill="#0d1729" stroke="#38bdf8" stroke-width="2"/>
-          <text x="160" y="324" class="math" fill="#e2e8f0">   S = 1 + r + r² + … + r^L</text>
-          <text x="160" y="368" class="math" fill="#f472b6"> r·S =     r + r² + … + r^L + r^(L+1)</text>
-          <line x1="160" y1="388" x2="735" y2="388" stroke="#64748b" stroke-width="2"/>
-          <text x="160" y="428" class="math" fill="#4ade80">(r−1)S = r^(L+1) − 1   ⇒   S = (r^(L+1) − 1) / (r − 1)</text>
-          <text x="160" y="466" class="body" fill="#94a3b8">အလယ်က r, r², …, r^L အကုန် ချေပျက်သွား (Telescoping!)</text>
+          <rect x="90" y="195" width="695" height="585" rx="24" fill="#111d35" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="125" y="244" class="tag" fill="#38bdf8">ENGINE 1 · GEOMETRIC SERIES (PERTURBATION METHOD)</text>
+          <rect x="125" y="270" width="625" height="232" rx="16" fill="#0d1729" stroke="#38bdf8" stroke-width="2"/>
+          <text x="155" y="308" class="math" fill="#e2e8f0">S   = 1 + r + r² + … + r^L</text>
+          <text x="155" y="344" class="math" fill="#f472b6">r·S = r + r² + … + r^L + r^(L+1)</text>
+          <line x1="155" y1="364" x2="720" y2="364" stroke="#64748b" stroke-width="2"/>
+          <text x="155" y="400" class="math" fill="#4ade80">(r − 1)·S = r^(L+1) − 1</text>
+          <text x="155" y="436" class="math" fill="#fde047">⇒  S = (r^(L+1) − 1) / (r − 1)</text>
+          <text x="155" y="478" class="body" fill="#94a3b8">အလယ်က r, r², …, r^L အကုန် ချေပျက်သွား (Telescoping!)</text>
 
-          <text x="130" y="535" class="h2" fill="#4ade80">• r &lt; 1 (ဥပမာ 1 + ½ + ¼ + … &lt; 2):</text>
-          <text x="155" y="572" class="body">ပထမဆုံး term 1 က ကြီးစိုး → Θ(1)</text>
-          <text x="130" y="622" class="h2" fill="#38bdf8">• r = 1 (1 + 1 + … + 1):</text>
-          <text x="155" y="659" class="body">အလွှာတိုင်း တူညီ → L + 1 = Θ(L)</text>
-          <text x="130" y="709" class="h2" fill="#f87171">• r &gt; 1 (ဥပမာ 1 + 2 + 4 + … + 2^L):</text>
-          <text x="155" y="746" class="body">နောက်ဆုံး term r^L က အကုန်ထက် ပိုကြီး → Θ(r^L)</text>
+          <text x="125" y="544" class="h2" fill="#4ade80">• r &lt; 1 (ဥပမာ 1 + ½ + ¼ + … &lt; 2):</text>
+          <text x="150" y="578" class="body">ပထမဆုံး term 1 က ကြီးစိုး → Θ(1)</text>
+          <text x="125" y="626" class="h2" fill="#38bdf8">• r = 1 (1 + 1 + … + 1):</text>
+          <text x="150" y="660" class="body">အလွှာတိုင်း တူညီ → L + 1 = Θ(L)</text>
+          <text x="125" y="708" class="h2" fill="#f87171">• r &gt; 1 (ဥပမာ 1 + 2 + 4 + … + 2^L):</text>
+          <text x="150" y="742" class="body">နောက်ဆုံး term r^L က အကုန်ထက် ပိုကြီး → Θ(r^L)</text>
 
           <!-- Right: Log Swap Identity -->
-          <rect x="850" y="195" width="660" height="580" rx="24" fill="#111d35" stroke="#a78bfa" stroke-width="2.5"/>
-          <text x="890" y="248" class="tag" fill="#c4b5fd">ENGINE 2 · LOG-SWAP IDENTITY (LEAF COUNT FORMULA)</text>
-          <text x="890" y="302" class="body">Recursion tree တစ်ခုမှာ အဆင့်တိုင်း a ခွဲပြီး အရွယ် n/b ဖြစ်ရင်:</text>
-          <text x="890" y="344" class="body">• Tree အမြင့် L = log_b(n)</text>
-          <text x="890" y="384" class="body">• အောက်ဆုံး အရွက် (Leaves) အရေအတွက် = a^L = a^(log_b n)</text>
+          <rect x="815" y="195" width="695" height="585" rx="24" fill="#111d35" stroke="#a78bfa" stroke-width="2.5"/>
+          <text x="850" y="244" class="tag" fill="#c4b5fd">ENGINE 2 · LOG-SWAP IDENTITY (LEAF COUNT FORMULA)</text>
+          <text x="850" y="294" class="body">Recursion tree တစ်ခုမှာ အဆင့်တိုင်း a ခွဲပြီး အရွယ် n/b ဖြစ်ရင်:</text>
+          <text x="850" y="334" class="body">• Tree အမြင့် L = log_b(n)</text>
+          <text x="850" y="372" class="body">• အောက်ဆုံး အရွက် (Leaves) အရေအတွက် = a^L = a^(log_b n)</text>
 
-          <rect x="890" y="420" width="580" height="210" rx="16" fill="#0d1729" stroke="#a78bfa" stroke-width="2"/>
-          <text x="920" y="468" class="math" fill="#cbd5e1">Proof: Take log_b of a^(log_b n):</text>
-          <text x="920" y="514" class="math" fill="#7dd3fc">log_b( a^(log_b n) ) = (log_b n)·(log_b a)</text>
-          <text x="920" y="560" class="math" fill="#7dd3fc">                     = (log_b a)·(log_b n) = log_b( n^(log_b a) )</text>
-          <text x="920" y="610" class="math" fill="#fde047">⇒   a^(log_b n)  =  n^(log_b a)   Q.E.D.</text>
+          <rect x="850" y="408" width="625" height="214" rx="16" fill="#0d1729" stroke="#a78bfa" stroke-width="2"/>
+          <text x="878" y="450" class="math-sm" fill="#cbd5e1">Proof: Take log_b of a^(log_b n):</text>
+          <text x="878" y="494" class="math-sm" fill="#7dd3fc">log_b(a^(log_b n)) = (log_b n)·(log_b a)</text>
+          <text x="878" y="538" class="math-sm" fill="#7dd3fc">= (log_b a)·(log_b n) = log_b(n^(log_b a))</text>
+          <text x="878" y="590" class="math" fill="#fde047">⇒  a^(log_b n) = n^(log_b a)   Q.E.D.</text>
 
-          <text x="890" y="685" class="h2" fill="#4ade80">လက်တွေ့ ဥပမာ ၂ ခု:</text>
-          <text x="890" y="726" class="body">• a=4, b=2 → 4^(log₂ n) = n^(log₂ 4) = n²</text>
-          <text x="890" y="758" class="body" fill="#fde047">• Karatsuba a=3, b=2 → 3^(log₂ n) = n^(log₂ 3) ≈ n^1.585!</text>
+          <text x="850" y="672" class="h2" fill="#4ade80">လက်တွေ့ ဥပမာ ၂ ခု:</text>
+          <text x="850" y="712" class="body">• a=4, b=2 → 4^(log₂ n) = n^(log₂ 4) = n²</text>
+          <text x="850" y="748" class="body" fill="#fde047">• Karatsuba a=3, b=2 → 3^(log₂ n) = n^(log₂ 3) ≈ n^1.585!</text>
 
           <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
           <text x="116" y="844" class="cite">Books: Graham, Knuth &amp; Patashnik, Concrete Mathematics Ch. 2 · DPV Ch. 2.2 · CLRS 4e Appendix A &amp; Ch. 4.5</text>
@@ -611,7 +613,7 @@ lesson:
       content: |
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
           <style>
-            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .bg{fill:#090f1d}.title{font:700 38px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
             .h2{font:700 26px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
             .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
             .math{font:700 24px ui-monospace,monospace;fill:#fde047}
@@ -620,7 +622,7 @@ lesson:
           </style>
           <rect width="1600" height="900" class="bg"/>
           <text x="90" y="78" class="tag" fill="#a78bfa">FULL THEORETICAL RIGOR · CLRS 4TH ED. CHAPTER 4.3–4.4</text>
-          <text x="90" y="138" class="title">Master Theorem မသုံးနိုင်တဲ့ Recurrence တွေကို Substitution Method နဲ့ ဘယ်လို ဖြေရှင်းမလဲ</text>
+          <text x="90" y="138" class="title">Master Theorem မသုံးနိုင်တဲ့ Recurrence များ — Substitution Method ဖြေရှင်းနည်း</text>
 
           <rect x="90" y="200" width="690" height="570" rx="24" fill="#111d35" stroke="#f87171" stroke-width="2.5"/>
           <text x="130" y="255" class="tag" fill="#f87171">WHEN SIMPLE MASTER THEOREM FAILS</text>
@@ -717,7 +719,7 @@ lesson:
           <style>
             .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
             .h2{font:700 26px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .body{font:500 18.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
             .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
             .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
           </style>
@@ -726,20 +728,20 @@ lesson:
           <text x="90" y="138" class="title">ဒီသင်ခန်းစာက ယူသွားရမယ့် အနှစ်ချုပ် ၄ ချက်</text>
 
           <rect x="90" y="195" width="690" height="135" rx="18" fill="#111d35" stroke="#fbbf24" stroke-width="2.5"/>
-          <text x="125" y="245" class="h2" fill="#fde047">၁။ Geometric Series + Log-Swap Proof</text>
-          <text x="125" y="290" class="body">(r^(L+1)−1)/(r−1) နဲ့ a^(log_b n) = n^(log_b a) က Master Theorem အခြေခံ</text>
+          <text x="122" y="245" class="h2" fill="#fde047">၁။ Geometric Series + Log-Swap Proof</text>
+          <text x="122" y="290" class="body">(r^(L+1)−1)/(r−1) နဲ့ a^(log_b n) = n^(log_b a) က Master Theorem အခြေခံ</text>
 
           <rect x="90" y="355" width="690" height="135" rx="18" fill="#111d35" stroke="#4ade80" stroke-width="2.5"/>
-          <text x="125" y="405" class="h2" fill="#86efac">၂။ Master Theorem = a vs bᵈ လွန်ဆွဲပွဲ</text>
-          <text x="125" y="450" class="body">Root-Heavy (nᵈ) · Balanced (nᵈ log n) · Leaf-Heavy (n^(log_b a))</text>
+          <text x="122" y="405" class="h2" fill="#86efac">၂။ Master Theorem = a vs bᵈ လွန်ဆွဲပွဲ</text>
+          <text x="122" y="450" class="body">Root-Heavy (nᵈ) · Balanced (nᵈ log n) · Leaf-Heavy (n^(log_b a))</text>
 
           <rect x="90" y="515" width="690" height="135" rx="18" fill="#111d35" stroke="#38bdf8" stroke-width="2.5"/>
-          <text x="125" y="565" class="h2" fill="#7dd3fc">၃။ Karatsuba 3-Way Breakthrough</text>
-          <text x="125" y="610" class="body">4 calls မှ 3 calls လျှော့လိုက်ရုံနဲ့ n² မှ n^1.585 အထိ အရှိန်တက်</text>
+          <text x="122" y="565" class="h2" fill="#7dd3fc">၃။ Karatsuba 3-Way Breakthrough</text>
+          <text x="122" y="610" class="body">4 calls မှ 3 calls လျှော့လိုက်ရုံနဲ့ n² မှ n^1.585 အထိ အရှိန်တက်</text>
 
           <rect x="90" y="675" width="690" height="105" rx="18" fill="#111d35" stroke="#a78bfa" stroke-width="2.5"/>
-          <text x="125" y="720" class="h2" fill="#c4b5fd">၄။ Substitution Method + Production</text>
-          <text x="125" y="758" class="body">Unbalanced splits ကို Induction နဲ့ ဖြေရှင်း · Single Aux Buffer သုံး</text>
+          <text x="122" y="720" class="h2" fill="#c4b5fd">၄။ Substitution Method + Production</text>
+          <text x="122" y="758" class="body">Unbalanced splits ကို Induction နဲ့ ဖြေရှင်း · Single Aux Buffer သုံး</text>
 
           <rect x="820" y="195" width="690" height="585" rx="24" fill="#0f172a" stroke="#475569" stroke-width="2"/>
           <text x="860" y="250" class="tag" fill="#fbbf24">LESSON 03 CANONICAL BOOK REFERENCES</text>
@@ -751,8 +753,8 @@ lesson:
           <text x="884" y="540" class="body">Algorithms Illuminated Pt. 1 Ch. 3–4 · Erickson Ch. 1</text>
           <text x="860" y="600" class="h2" fill="#f8fafc">• Kleinberg–Tardos &amp; GKP</text>
           <text x="884" y="635" class="body">Algorithm Design Ch. 5 · Concrete Mathematics Ch. 2</text>
-          <rect x="860" y="680" width="610" height="72" rx="14" fill="#17253f" stroke="#38bdf8" stroke-width="2"/>
-          <text x="890" y="725" class="body" fill="#7dd3fc">Next Lesson 04 → Binary Search Invariant &amp; Ω(n log n) Lower Bounds</text>
+          <rect x="850" y="680" width="630" height="72" rx="14" fill="#17253f" stroke="#38bdf8" stroke-width="2"/>
+          <text x="1165" y="724" text-anchor="middle" style="font:600 17.5px 'Noto Sans Myanmar',system-ui,sans-serif;fill:#7dd3fc">Next Lesson 04 → Binary Search Invariant &amp; Ω(n log n) Lower Bounds</text>
 
           <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
           <text x="116" y="844" class="cite">Algorithm Analysis &amp; Design (Burmese) · Lesson 03 Complete — Turn mergeArrays into an Inversion Counter!</text>

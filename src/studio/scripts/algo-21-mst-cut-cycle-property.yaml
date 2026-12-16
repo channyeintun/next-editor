@@ -433,7 +433,7 @@ lesson:
           <rect width="1600" height="900" fill="url(#grid21a)"/>
 
           <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">MODULE 6 · LESSON 21 · MINIMUM SPANNING TREES</text>
-          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">The Universal Cut Property &amp; Cycle Property (CLRS Thm. 21.1)</text>
+          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="42" font-weight="700">The Universal Cut Property &amp; Cycle Property (CLRS Thm. 21.1)</text>
           <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
 
           <!-- Left: Cut Property Visual -->
@@ -446,8 +446,8 @@ lesson:
           <ellipse cx="575" cy="450" rx="135" ry="150" fill="rgba(184,156,247,0.07)" stroke="#b89cf7" stroke-width="1.8" stroke-dasharray="6 4"/>
           <text x="575" y="330" text-anchor="middle" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">V \ S</text>
 
-          <!-- Vertical Cut Line -->
-          <line x1="400" y1="274" x2="400" y2="626" stroke="#e4b363" stroke-width="2" stroke-dasharray="8 5"/>
+          <!-- Vertical Cut Line (segmented cleanly around badge boxes) -->
+          <path d="M 400 274 L 400 374 M 400 408 L 400 490 M 400 524 L 400 626" fill="none" stroke="#e4b363" stroke-width="2" stroke-dasharray="8 5"/>
           <text x="400" y="264" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="15" font-weight="700">CUT (S, V \ S)</text>
 
           <!-- Crossing edges: e* (lightest) vs e' (heavier in hypothetical MST) -->
@@ -515,7 +515,7 @@ lesson:
           <rect width="1600" height="900" fill="url(#grid21e)"/>
 
           <text x="84" y="84" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">CONCRETE HAND-TRACE BEFORE EXCHANGE PROOF · 6-NODE LAB NETWORK (9 EDGES)</text>
-          <text x="84" y="142" fill="#f6f1e7" font-family="Georgia,serif" font-size="44" font-weight="700">Kruskal + Union-Find Step-by-Step: From Full Mesh W=45 to MST W=18</text>
+          <text x="84" y="142" fill="#f6f1e7" font-family="Georgia,serif" font-size="36" font-weight="700">Kruskal + Union-Find Step-by-Step: From Full Mesh W=45 to MST W=18</text>
           <line x1="84" y1="170" x2="1516" y2="170" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
 
           <!-- Main Decision Table -->
@@ -609,7 +609,7 @@ lesson:
           <rect width="1600" height="900" fill="url(#grid21b)"/>
 
           <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">TWO CLASSIC IMPLEMENTATIONS + DATA SCIENCE CLUSTERING</text>
-          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">Kruskal (Lesson 12 DSU) vs Prim (Lesson 07 Heap) &amp; k-Clustering</text>
+          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="38" font-weight="700">Kruskal (Lesson 12 DSU) vs Prim (Lesson 07 Heap) &amp; k-Clustering</text>
           <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
 
           <text x="84" y="232" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">01 · KRUSKAL'S ALGORITHM (1956)</text>
@@ -667,7 +667,7 @@ lesson:
           <rect width="1600" height="900" fill="url(#grid21f)"/>
 
           <text x="84" y="84" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">PRIM VS KRUSKAL TRACE · SINGLE-LINK CLUSTERING · MST ≠ SHORTEST-PATH TREE</text>
-          <text x="84" y="142" fill="#f6f1e7" font-family="Georgia,serif" font-size="44" font-weight="700">Prim's Heap Trace, Max-Spacing Clustering &amp; Avoiding the SPT Trap</text>
+          <text x="84" y="142" fill="#f6f1e7" font-family="Georgia,serif" font-size="37" font-weight="700">Prim's Heap Trace, Max-Spacing Clustering &amp; Avoiding the SPT Trap</text>
           <line x1="84" y1="170" x2="1516" y2="170" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
 
           <!-- Left: Prim Min-Heap Trace on Exact Same 6-Node Graph -->
@@ -729,10 +729,11 @@ lesson:
           <text x="1359" y="518" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15">d(S→B) = 4 (OPT!)</text>
 
           <rect x="864" y="556" width="652" height="206" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(228,179,99,0.45)" stroke-width="1.6"/>
-          <text x="890" y="592" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17" font-weight="700">THE ONE-LINE DIFFERENCE BETWEEN PRIM &amp; DIJKSTRA:</text>
-          <text x="890" y="632" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17">• Prim (MST):       heap key[v] = w(u, v)</text>
-          <text x="890" y="670" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="17">• Dijkstra (SPT):   heap key[v] = dist[u] + w(u, v)</text>
-          <text x="890" y="718" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="18.5">MST minimizes TOTAL cable cost; SPT minimizes each node's latency from S!</text>
+          <text x="890" y="590" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17" font-weight="700">THE ONE-LINE DIFFERENCE BETWEEN PRIM &amp; DIJKSTRA:</text>
+          <text x="890" y="626" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17">• Prim (MST):       heap key[v] = w(u, v)</text>
+          <text x="890" y="660" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="17">• Dijkstra (SPT):   heap key[v] = dist[u] + w(u, v)</text>
+          <text x="890" y="704" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="18.5">MST minimizes TOTAL cable cost;</text>
+          <text x="890" y="736" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="18.5">SPT minimizes each node's latency from S!</text>
 
           <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
           <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: CLRS 4e §21.2 (Prim) · Kleinberg &amp; Tardos §4.7 (Max-Spacing Clustering) · Prim vs Dijkstra</text>
@@ -757,7 +758,7 @@ lesson:
           <rect width="1600" height="900" fill="url(#grid21c)"/>
 
           <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">SENIOR NETWORK ENGINEERING · PARALLEL &amp; LINEAR-TIME MST</text>
-          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">Borůvka's Parallel Rounds, Randomized O(E) MST &amp; Bottleneck Paths</text>
+          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="36" font-weight="700">Borůvka's Parallel Rounds, Randomized O(E) MST &amp; Bottleneck Paths</text>
           <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
 
           <text x="84" y="232" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">01 · BORŮVKA'S ALGORITHM (1926)</text>
@@ -765,8 +766,9 @@ lesson:
           <text x="102" y="308" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">electrical power grid design)!</text>
           <text x="84" y="356" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Each round, EVERY component picks its</text>
           <text x="102" y="390" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">lightest outgoing edge SIMULTANEOUSLY!</text>
-          <text x="84" y="438" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18">Components halve each round ⇒ log₂ V rounds!</text>
-          <text x="84" y="488" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="19">• Naturally parallel on GPUs &amp; Spark!</text>
+          <text x="84" y="438" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18">Components halve each round</text>
+          <text x="84" y="468" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18">⇒ log₂ V rounds!</text>
+          <text x="84" y="518" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="19">• Naturally parallel on GPUs &amp; Spark!</text>
 
           <line x1="542" y1="210" x2="542" y2="740" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
 
@@ -822,20 +824,21 @@ lesson:
           <text x="90" y="136" class="title">Minimum Spanning Trees အနှစ်ချုပ် ၄ ချက်</text>
           <line x1="90" y1="162" x2="1510" y2="162" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
 
-          <text x="90" y="232" class="h2" fill="#5fd3a7">၁။ Universal Cut Property &amp; Cycle Property</text>
-          <text x="90" y="270" class="body">Cut ပေါ်က အပေါ့ဆုံး Edge အမြဲ Safe · Cycle ပေါ်က အလေးဆုံး Edge ဘယ်တော့မှ မပါ</text>
-          <line x1="90" y1="302" x2="770" y2="302" stroke="rgba(242,237,228,0.1)"/>
+          <text x="90" y="224" class="h2" fill="#5fd3a7">၁။ Universal Cut Property &amp; Cycle Property</text>
+          <text x="90" y="262" class="body">Cut ပေါ်က အပေါ့ဆုံး Edge အမြဲ Safe ·</text>
+          <text x="90" y="294" class="body">Cycle ပေါ်က အလေးဆုံး Edge ဘယ်တော့မှ မပါ</text>
+          <line x1="90" y1="324" x2="770" y2="324" stroke="rgba(242,237,228,0.1)"/>
 
-          <text x="90" y="358" class="h2" fill="#e4b363">၂။ Kruskal + Union-Find (O(E log V))</text>
-          <text x="90" y="396" class="body">Full Mesh 9 edges (W=45) မှ Cycle 4 ခု ပယ်ပြီး MST 5 edges (W=18, -60%!) ရ</text>
-          <line x1="90" y1="428" x2="770" y2="428" stroke="rgba(242,237,228,0.1)"/>
+          <text x="90" y="376" class="h2" fill="#e4b363">၂။ Kruskal + Union-Find (O(E log V))</text>
+          <text x="90" y="414" class="body">Full Mesh 9 edges (W=45) မှ Cycle 4 ခု ပယ်ပြီး MST 5 edges (W=18, -60%!) ရ</text>
+          <line x1="90" y1="446" x2="770" y2="446" stroke="rgba(242,237,228,0.1)"/>
 
-          <text x="90" y="484" class="h2" fill="#6eb5ff">၃။ Prim (Binary Heap / Dense O(V²)) &amp; k-Clustering</text>
-          <text x="90" y="522" class="body">Dense graph တွင် Prim O(V²) · Kruskal စောရပ်လျှင် Max-Spacing k-Clustering ရ</text>
-          <line x1="90" y1="554" x2="770" y2="554" stroke="rgba(242,237,228,0.1)"/>
+          <text x="90" y="498" class="h2" fill="#6eb5ff">၃။ Prim (Binary Heap / Dense O(V²)) &amp; k-Clustering</text>
+          <text x="90" y="536" class="body">Dense graph တွင် Prim O(V²) · Kruskal စောရပ်လျှင် Max-Spacing k-Clustering ရ</text>
+          <line x1="90" y1="568" x2="770" y2="568" stroke="rgba(242,237,228,0.1)"/>
 
-          <text x="90" y="610" class="h2" fill="#b89cf7">၄။ Borůvka Parallel &amp; Karger–Klein–Tarjan O(E)</text>
-          <text x="90" y="648" class="body">Parallel MST log₂ V rounds · MST ≠ Shortest-Path Tree (Next Lesson 22!)</text>
+          <text x="90" y="620" class="h2" fill="#b89cf7">၄။ Borůvka Parallel &amp; Karger–Klein–Tarjan O(E)</text>
+          <text x="90" y="658" class="body">Parallel MST log₂ V rounds · MST ≠ Shortest-Path Tree (Next Lesson 22!)</text>
 
           <line x1="825" y1="196" x2="825" y2="755" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
 

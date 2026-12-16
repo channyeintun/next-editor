@@ -459,7 +459,7 @@ lesson:
           <rect width="1600" height="900" fill="url(#grid23a)"/>
 
           <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">MODULE 6 · LESSON 23 · ALL-PAIRS SHORTEST PATHS</text>
-          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">Floyd-Warshall O(V³) &amp; Johnson's Telescoping Reweighting (CLRS Ch. 23)</text>
+          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="35" font-weight="700">Floyd-Warshall O(V³) &amp; Johnson's Telescoping Reweighting (CLRS Ch. 23)</text>
           <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
 
           <!-- Left: Floyd-Warshall -->
@@ -478,11 +478,12 @@ lesson:
           <line x1="172" y1="370" x2="615" y2="370" stroke="rgba(148,163,184,0.45)" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ar23a)"/>
           <text x="395" y="396" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16">d^(k−1)[i][j]  (skipping k)</text>
 
-          <text x="84" y="468" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="21" font-weight="700">d^(k)[i][j] = min( d^(k−1)[i][j], d^(k−1)[i][k] + d^(k−1)[k][j] )</text>
-          <text x="84" y="520" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="18">for (k=0..V-1) for (i=0..V-1) for (j=0..V-1)</text>
-          <text x="84" y="566" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">• Simple 4-line code, handles negative edges, O(V³) time &amp; O(V²) RAM!</text>
-          <text x="84" y="604" fill="#e87a6a" font-family="system-ui,sans-serif" font-size="20">• Negative cycle exists ⟺ any diagonal entry d[i][i] &lt; 0!</text>
-          <text x="84" y="642" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="19">• Best for DENSE graphs (V ≤ 500); too slow for sparse 10,000-node maps!</text>
+          <text x="84" y="458" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">d^(k)[i][j] = min( d^(k−1)[i][j],</text>
+          <text x="248" y="490" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">d^(k−1)[i][k] + d^(k−1)[k][j] )</text>
+          <text x="84" y="544" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="18">for (k=0..V-1) for (i=0..V-1) for (j=0..V-1)</text>
+          <text x="84" y="590" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">• Simple 4-line code, handles negative edges, O(V³) time &amp; O(V²) RAM!</text>
+          <text x="84" y="628" fill="#e87a6a" font-family="system-ui,sans-serif" font-size="20">• Negative cycle exists ⟺ any diagonal entry d[i][i] &lt; 0!</text>
+          <text x="84" y="666" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="19">• Best for DENSE graphs (V ≤ 500); too slow for sparse 10,000-node maps!</text>
 
           <line x1="766" y1="210" x2="766" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
 
@@ -490,19 +491,21 @@ lesson:
           <text x="820" y="232" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">II. JOHNSON'S SPARSE ALL-PAIRS: O(VE + V² log V)</text>
           <text x="820" y="274" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">How to run V fast Dijkstras when negative edges exist (CLRS §23.3):</text>
 
-          <text x="820" y="328" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19" font-weight="700">1. Add super-source s (0-weight edges) → 1 Bellman-Ford gives h(v):</text>
-          <text x="848" y="368" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="21">h(v) ≤ h(u) + w(u, v)   ⇒   ŵ(u, v) = w(u, v) + h(u) − h(v) ≥ 0!</text>
+          <text x="820" y="318" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18.5" font-weight="700">1. Add super-source s (0-weight edges)</text>
+          <text x="848" y="346" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18.5" font-weight="700">→ 1 Bellman-Ford gives potentials h(v):</text>
+          <text x="848" y="384" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20">h(v) ≤ h(u) + w(u, v)</text>
+          <text x="848" y="416" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">⇒ ŵ(u, v) = w(u, v) + h(u) − h(v) ≥ 0!</text>
 
-          <line x1="820" y1="406" x2="1500" y2="406" stroke="rgba(242,237,228,0.12)"/>
+          <line x1="820" y1="444" x2="1500" y2="444" stroke="rgba(242,237,228,0.12)"/>
 
-          <text x="820" y="454" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">2. Telescoping Sum (Lesson 9!) Preserves ALL Shortest Paths:</text>
-          <text x="848" y="496" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20">ŵ(p) = Σ [ w(vᵢ, vᵢ₊₁) + h(vᵢ) − h(vᵢ₊₁) ]</text>
-          <text x="848" y="538" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="22" font-weight="700">     = w(p) + h(v₀) − h(vₘ)   (constant shift!)</text>
+          <text x="820" y="486" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="18.5" font-weight="700">2. Telescoping Sum (Lesson 9!) Preserves ALL Shortest Paths:</text>
+          <text x="848" y="524" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20">ŵ(p) = Σ [ w(vᵢ, vᵢ₊₁) + h(vᵢ) − h(vᵢ₊₁) ]</text>
+          <text x="908" y="562" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="21" font-weight="700">= w(p) + h(v₀) − h(vₘ)  (constant shift!)</text>
 
-          <line x1="820" y1="576" x2="1500" y2="576" stroke="rgba(242,237,228,0.12)"/>
+          <line x1="820" y1="594" x2="1500" y2="594" stroke="rgba(242,237,228,0.12)"/>
 
-          <text x="820" y="622" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">3. Run V fast Dijkstras on ŵ ≥ 0, then shift back − h(u) + h(v):</text>
-          <text x="820" y="664" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">• Sparse graph (E = O(V)): O(V² log V) crushes Floyd-Warshall O(V³)!</text>
+          <text x="820" y="636" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">3. Run V fast Dijkstras on ŵ ≥ 0, then shift back − h(u) + h(v):</text>
+          <text x="820" y="676" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">• Sparse graph (E = O(V)): O(V² log V) crushes Floyd-Warshall O(V³)!</text>
 
           <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
           <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: CLRS 4e §23.2 (Floyd-Warshall) &amp; §23.3 (Johnson's Algorithm) · DPV §6.6</text>
@@ -527,7 +530,7 @@ lesson:
           <rect width="1600" height="900" fill="url(#grid23e)"/>
 
           <text x="84" y="84" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">CONCRETE MATRIX EVOLUTION · EXACT 4-NODE LAB GRAPH (ADJ_MATRIX)</text>
-          <text x="84" y="142" fill="#f6f1e7" font-family="Georgia,serif" font-size="44" font-weight="700">Tracing Floyd-Warshall k = 0, 1, 2, 3 &amp; Why Swapping Loops Breaks It!</text>
+          <text x="84" y="142" fill="#f6f1e7" font-family="Georgia,serif" font-size="37" font-weight="700">Tracing Floyd-Warshall k = 0, 1, 2, 3 &amp; Why Swapping Loops Breaks It!</text>
           <line x1="84" y1="170" x2="1516" y2="170" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
 
           <!-- Left: Step-by-Step k=0..3 Snapshots -->
@@ -559,11 +562,36 @@ lesson:
 
           <rect x="912" y="244" width="604" height="236" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(95,211,167,0.42)" stroke-width="1.6"/>
           <text x="942" y="280" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16.5" font-weight="700">FINAL ALL-PAIRS MATRIX D⁽⁴⁾:</text>
-          <text x="966" y="318" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16">        v0    v1    v2    v3</text>
-          <text x="966" y="354" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="17">v0:     0     1     3     3 ★</text>
-          <text x="966" y="388" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="17">v1:     6     0     9     2</text>
-          <text x="966" y="422" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="17">v2:     4    −2     0     0 ★</text>
-          <text x="966" y="456" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="17">v3:     4     5     7     0</text>
+          <g font-family="ui-monospace,monospace" font-size="16.5">
+            <text x="1084" y="318" text-anchor="middle" fill="#6eb5ff" font-weight="700">v0</text>
+            <text x="1174" y="318" text-anchor="middle" fill="#6eb5ff" font-weight="700">v1</text>
+            <text x="1264" y="318" text-anchor="middle" fill="#6eb5ff" font-weight="700">v2</text>
+            <text x="1354" y="318" text-anchor="middle" fill="#6eb5ff" font-weight="700">v3</text>
+
+            <text x="966" y="354" fill="#6eb5ff" font-weight="700">v0:</text>
+            <text x="1084" y="354" text-anchor="middle" fill="#f6f1e7">0</text>
+            <text x="1174" y="354" text-anchor="middle" fill="#5fd3a7" font-weight="700">1</text>
+            <text x="1264" y="354" text-anchor="middle" fill="#f6f1e7">3</text>
+            <text x="1354" y="354" text-anchor="middle" fill="#5fd3a7" font-weight="700">3 ★</text>
+
+            <text x="966" y="388" fill="#6eb5ff" font-weight="700">v1:</text>
+            <text x="1084" y="388" text-anchor="middle" fill="#cbd5e1">6</text>
+            <text x="1174" y="388" text-anchor="middle" fill="#cbd5e1">0</text>
+            <text x="1264" y="388" text-anchor="middle" fill="#cbd5e1">9</text>
+            <text x="1354" y="388" text-anchor="middle" fill="#cbd5e1">2</text>
+
+            <text x="966" y="422" fill="#6eb5ff" font-weight="700">v2:</text>
+            <text x="1084" y="422" text-anchor="middle" fill="#f6f1e7">4</text>
+            <text x="1174" y="422" text-anchor="middle" fill="#e4b363" font-weight="700">−2</text>
+            <text x="1264" y="422" text-anchor="middle" fill="#f6f1e7">0</text>
+            <text x="1354" y="422" text-anchor="middle" fill="#e4b363" font-weight="700">0 ★</text>
+
+            <text x="966" y="456" fill="#6eb5ff" font-weight="700">v3:</text>
+            <text x="1084" y="456" text-anchor="middle" fill="#cbd5e1">4</text>
+            <text x="1174" y="456" text-anchor="middle" fill="#cbd5e1">5</text>
+            <text x="1264" y="456" text-anchor="middle" fill="#cbd5e1">7</text>
+            <text x="1354" y="456" text-anchor="middle" fill="#cbd5e1">0</text>
+          </g>
 
           <rect x="912" y="504" width="604" height="252" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(232,122,106,0.5)" stroke-width="1.8"/>
           <text x="938" y="542" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="17" font-weight="700">CLASSIC INTERVIEW BUG: PUTTING k INSIDE (i→j→k)!</text>
@@ -596,7 +624,7 @@ lesson:
           <rect width="1600" height="900" fill="url(#grid23f)"/>
 
           <text x="84" y="84" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">CONCRETE REWEIGHTING &amp; HEURISTIC NUMBERS · EXACT LAB DATA</text>
-          <text x="84" y="142" fill="#f6f1e7" font-family="Georgia,serif" font-size="44" font-weight="700">Johnson Potentials h=[0,−2,0,0] &amp; A* f=g+h on Our 9×6 Wall Grid</text>
+          <text x="84" y="142" fill="#f6f1e7" font-family="Georgia,serif" font-size="38" font-weight="700">Johnson Potentials h=[0,−2,0,0] &amp; A* f=g+h on Our 9×6 Wall Grid</text>
           <line x1="84" y1="170" x2="1516" y2="170" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
 
           <!-- Left: Concrete Johnson Reweighting on ADJ_MATRIX -->
@@ -635,8 +663,8 @@ lesson:
 
           <rect x="844" y="574" width="672" height="186" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(184,156,247,0.45)" stroke-width="1.6"/>
           <text x="870" y="612" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">LIVE LAB RESULT PREVIEW (S → G AROUND WALL):</text>
-          <text x="870" y="654" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="17">• Blind Dijkstra (h = 0):  43 cells expanded · dist = 10</text>
-          <text x="870" y="694" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">• Manhattan A* (f = g+h):  28 cells expanded · dist = 10 (−35%!)</text>
+          <text x="870" y="654" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="15.5">• Blind Dijkstra (h = 0):  43 cells expanded · dist = 10</text>
+          <text x="870" y="694" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">• Manhattan A* (f = g+h):  28 cells expanded · dist = 10 (−35%!)</text>
           <text x="870" y="736" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="17.5">Same optimal path length 10, zero wasted expansion behind S!</text>
 
           <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
@@ -662,7 +690,7 @@ lesson:
           <rect width="1600" height="900" fill="url(#grid23b)"/>
 
           <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">HEURISTIC SEARCH &amp; MAPS ENGINEERING · HART–NILSSON–RAPHAEL (1968)</text>
-          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">A* Search Is Johnson-Reweighted Dijkstra + Real-World GPS Routing</text>
+          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="36" font-weight="700">A* Search Is Johnson-Reweighted Dijkstra + Real-World GPS Routing</text>
           <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
 
           <text x="84" y="232" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">01 · A* PRIORITY f(v) = g(v) + h(v)</text>

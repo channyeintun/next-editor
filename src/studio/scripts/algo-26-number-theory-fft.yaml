@@ -497,8 +497,8 @@ lesson:
           <line x1="80" y1="636" x2="730" y2="636" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
 
           <text x="80" y="680" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">03 · WHY COMPLEX ROOTS OF UNITY UNLOCK FFT</text>
-          <text x="80" y="724" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">Polynomial မြှောက်ဖို့ Coefficient ပုံစံက O(n²) ကြာပေမယ့် Point-Value ပုံစံက O(n)!</text>
-          <text x="80" y="762" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">Complex Roots ω_n^k မှာ တွက်ရင် Evaluate + Multiply + Interpolate = O(n log n)!</text>
+          <text x="80" y="724" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="17.5">Polynomial မြှောက်ဖို့ Coefficient ပုံစံက O(n²) ကြာပေမယ့် Point-Value ပုံစံက O(n)!</text>
+          <text x="80" y="762" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="17.5">Complex Roots ω_n^k မှာ တွက်ရင် Evaluate + Multiply + Interpolate = O(n log n)!</text>
 
           <!-- Vertical editorial divider -->
           <line x1="775" y1="196" x2="775" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
@@ -549,7 +549,7 @@ lesson:
             <text x="597" y="62" text-anchor="middle" fill="#f6f1e7" font-size="16">Points → Coeffs</text>
             <text x="597" y="82" text-anchor="middle" fill="#94a3b8" font-size="14">O(n log n)</text>
           </g>
-          <text x="820" y="756" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">Total Convolution Speedup (n=64): Naive 4,096 ops → FFT 384 ops (10.7×!)</text>
+          <text x="820" y="756" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16.5" font-weight="700">Total Convolution Speedup (n=64): Naive 4,096 ops → FFT 384 ops (10.7×!)</text>
 
           <line x1="80" y1="826" x2="1520" y2="826" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
           <text x="80" y="860" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">SOURCES: DPV Ch. 1 (§1.2–1.4) &amp; §2.6 · CLRS 4e Ch. 30–31 · Cooley &amp; Tukey (1965)</text>
@@ -628,7 +628,7 @@ lesson:
             <text x="868" y="652" fill="#e4b363" font-size="18" font-weight="700">c = 42¹⁶ · 42¹ ≡ 2909 × 42 = 122,178 ≡ 2557!</text>
             <text x="868" y="684" fill="#f6f1e7" font-size="15">(122,178 = 37 × 3233 + 2557 · Decrypt 2557²⁷⁵³ ≡ 42!)</text>
 
-            <text x="848" y="742" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• 2048-bit RSA Key မှာတောင် 2²⁰⁴⁸ ကြိမ် မမြှောက်ရဘဲ အဆင့် ၂၀၄၈ တည်း O(log e)!</text>
+            <text x="848" y="742" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="17">• 2048-bit RSA Key မှာတောင် 2²⁰⁴⁸ ကြိမ် မမြှောက်ရဘဲ အဆင့် ၂၀၄၈ တည်း O(log e)!</text>
           </g>
 
           <line x1="80" y1="826" x2="1520" y2="826" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>

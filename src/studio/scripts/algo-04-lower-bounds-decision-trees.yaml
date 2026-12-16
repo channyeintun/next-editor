@@ -464,53 +464,53 @@ lesson:
       content: |
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
           <style>
-            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .h2{font:700 26px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .mono{font:700 22px ui-monospace,monospace}
-            .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
+            .bg{fill:#090f1d}.title{font:700 37px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 24px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 18.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .mono{font:700 19.5px ui-monospace,monospace}
+            .tag{font:700 17px system-ui,sans-serif;letter-spacing:1.4px}
             .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
           </style>
           <rect width="1600" height="900" class="bg"/>
           <text x="90" y="78" class="tag" fill="#f87171">MODULE 1 · LESSON 04 · JON BENTLEY PROGRAMMING PEARLS COLUMN 4</text>
-          <text x="90" y="138" class="title">ပရိုဂရမ်မာ ၉၀% မှားရေးခဲ့တဲ့ Binary Search — Invariant ဖြင့် အပြစ်ကင်းအောင် သက်သေပြမယ်</text>
+          <text x="90" y="138" class="title">ပရိုဂရမ်မာ ၉၀% မှားရေးခဲ့တဲ့ Binary Search — Invariant ဖြင့် သက်သေပြမယ်</text>
 
           <!-- Left: 3 Classic Bugs -->
           <rect x="90" y="195" width="690" height="580" rx="24" fill="#231216" stroke="#f87171" stroke-width="2.5"/>
           <text x="130" y="248" class="tag" fill="#f87171">THE 3 FAMOUS BINARY SEARCH BUGS</text>
 
-          <rect x="130" y="280" width="610" height="140" rx="16" fill="#171015" stroke="#ef4444" stroke-width="2"/>
-          <text x="160" y="328" class="h2" fill="#fca5a5">Bug 1: Infinite Loop (lo = mid မှားရေး)</text>
-          <text x="160" y="368" class="body">lo = 5, hi = 6 ဖြစ်ချိန် mid = 5 ပြန်ထွက်ပြီး lo = mid ထပ်ထားရင်</text>
-          <text x="160" y="400" class="body" fill="#f87171">Search interval မကျုံ့တော့ဘဲ ထာဝရ loop ပတ်သွား!</text>
+          <rect x="125" y="280" width="620" height="140" rx="16" fill="#171015" stroke="#ef4444" stroke-width="2"/>
+          <text x="152" y="326" class="h2" fill="#fca5a5">Bug 1: Infinite Loop (lo = mid မှားရေး)</text>
+          <text x="152" y="366" class="body">lo = 5, hi = 6 ဖြစ်ချိန် mid = 5 ပြန်ထွက်ပြီး lo = mid ထပ်ထားရင်</text>
+          <text x="152" y="398" class="body" style="fill:#f87171">Search interval မကျုံ့တော့ဘဲ ထာဝရ loop ပတ်သွား!</text>
 
-          <rect x="130" y="442" width="610" height="140" rx="16" fill="#171015" stroke="#f59e0b" stroke-width="2"/>
-          <text x="160" y="490" class="h2" fill="#fde047">Bug 2: Off-by-One (while lo &lt; hi မှား)</text>
-          <text x="160" y="530" class="body">lo == hi ဖြစ်တဲ့ နောက်ဆုံး ၁ လုံးကို မစစ်ဘဲ ထွက်သွားလို့</text>
-          <text x="160" y="562" class="body" fill="#fcd34d">Array ထဲ တကယ်ရှိနေတဲ့ target ကို “မတွေ့” ပြန်မိ!</text>
+          <rect x="125" y="442" width="620" height="140" rx="16" fill="#171015" stroke="#f59e0b" stroke-width="2"/>
+          <text x="152" y="488" class="h2" fill="#fde047">Bug 2: Off-by-One (while lo &lt; hi မှား)</text>
+          <text x="152" y="528" class="body">lo == hi ဖြစ်တဲ့ နောက်ဆုံး ၁ လုံးကို မစစ်ဘဲ ထွက်သွားလို့</text>
+          <text x="152" y="560" class="body" style="fill:#fcd34d">Array ထဲ တကယ်ရှိနေတဲ့ target ကို “မတွေ့” ပြန်မိ!</text>
 
-          <rect x="130" y="604" width="610" height="145" rx="16" fill="#171015" stroke="#a78bfa" stroke-width="2"/>
-          <text x="160" y="652" class="h2" fill="#c4b5fd">Bug 3: 9-Year Java JDK Overflow Bug (2006)</text>
-          <text x="160" y="692" class="mono" fill="#f87171">BAD:  mid = (lo + hi) / 2   // overflows 2³¹−1!</text>
-          <text x="160" y="728" class="mono" fill="#4ade80">SAFE: mid = lo + Math.floor((hi − lo) / 2)</text>
+          <rect x="125" y="604" width="620" height="145" rx="16" fill="#171015" stroke="#a78bfa" stroke-width="2"/>
+          <text x="152" y="650" class="h2" fill="#c4b5fd">Bug 3: 9-Year Java JDK Overflow Bug (2006)</text>
+          <text x="152" y="692" class="mono" fill="#f87171">BAD:  mid = (lo + hi) / 2   // overflows 2³¹−1!</text>
+          <text x="152" y="728" class="mono" fill="#4ade80">SAFE: mid = lo + Math.floor((hi − lo) / 2)</text>
 
           <!-- Right: Bentley's Airtight Invariant -->
           <rect x="820" y="195" width="690" height="580" rx="24" fill="#0d241e" stroke="#4ade80" stroke-width="3"/>
-          <text x="860" y="248" class="tag" fill="#4ade80">BENTLEY'S AIRTIGHT LOOP INVARIANT PROOF</text>
+          <text x="855" y="248" class="tag" fill="#4ade80">BENTLEY'S AIRTIGHT LOOP INVARIANT PROOF</text>
 
-          <rect x="860" y="285" width="610" height="115" rx="16" fill="#102a24" stroke="#4ade80" stroke-width="2"/>
-          <text x="890" y="332" class="h2" fill="#86efac">Loop Invariant (Inclusive [lo .. hi]):</text>
-          <text x="890" y="376" class="body">target သည် array ထဲ ရှိလျှင် arr[lo .. hi] အတွင်းသာ မဖြစ်မနေ ရှိရမည်</text>
+          <rect x="855" y="282" width="620" height="118" rx="16" fill="#102a24" stroke="#4ade80" stroke-width="2"/>
+          <text x="882" y="328" class="h2" fill="#86efac">Loop Invariant (Inclusive [lo .. hi]):</text>
+          <text x="882" y="372" class="body">target သည် array ထဲ ရှိလျှင် arr[lo .. hi] အတွင်းသာ မဖြစ်မနေ ရှိရမည်</text>
 
-          <text x="860" y="452" class="h2" fill="#7dd3fc">1. Initialization: lo = 0, hi = n − 1</text>
-          <text x="860" y="492" class="body">Array တစ်ခုလုံး ပါဝင်လို့ Invariant အလိုလို မှန်</text>
+          <text x="855" y="452" class="h2" fill="#7dd3fc">1. Initialization: lo = 0, hi = n − 1</text>
+          <text x="855" y="492" class="body">Array တစ်ခုလုံး ပါဝင်လို့ Invariant အလိုလို မှန်</text>
 
-          <text x="860" y="555" class="h2" fill="#c4b5fd">2. Maintenance + Strict Progress:</text>
-          <text x="860" y="595" class="body">• arr[mid] &lt; target → ဘယ်ခြမ်းအကုန် ငယ် → lo = mid + 1</text>
-          <text x="860" y="633" class="body">• arr[mid] &gt; target → ညာခြမ်းအကုန် ကြီး → hi = mid − 1</text>
+          <text x="855" y="555" class="h2" fill="#c4b5fd">2. Maintenance + Strict Progress:</text>
+          <text x="855" y="595" class="body">• arr[mid] &lt; target → ဘယ်ခြမ်းအကုန် ငယ် → lo = mid + 1</text>
+          <text x="855" y="633" class="body">• arr[mid] &gt; target → ညာခြမ်းအကုန် ကြီး → hi = mid − 1</text>
 
-          <text x="860" y="696" class="h2" fill="#fde047">3. Termination: lo &gt; hi (interval ဗလာ)</text>
-          <text x="860" y="736" class="body">အဆင့်တိုင်း အကျယ် တစ်ဝက်ကျုံ့ → ⌈log₂(n+1)⌉ အတွင်း ရပ်!</text>
+          <text x="855" y="696" class="h2" fill="#fde047">3. Termination: lo &gt; hi (interval ဗလာ)</text>
+          <text x="855" y="736" class="body">အဆင့်တိုင်း အကျယ် တစ်ဝက်ကျုံ့ → ⌈log₂(n+1)⌉ အတွင်း ရပ်!</text>
 
           <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
           <text x="116" y="844" class="cite">Books: Jon Bentley, Programming Pearls 2nd ed., Column 4 · Joshua Bloch, "Nearly All Binary Searches Are Broken" (2006)</text>
@@ -522,64 +522,65 @@ lesson:
       content: |
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
           <style>
-            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .h2{font:700 26px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .math{font:700 24px ui-monospace,monospace;fill:#fde047}
-            .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
+            .bg{fill:#090f1d}.title{font:700 36px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 19px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .math{font:700 21px ui-monospace,monospace;fill:#fde047}
+            .math-sm{font:700 17.5px ui-monospace,monospace}
+            .tag{font:700 16px system-ui,sans-serif;letter-spacing:1px}
             .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
           </style>
           <rect width="1600" height="900" class="bg"/>
-          <text x="90" y="78" class="tag" fill="#fbbf24">MATH FROM SCRATCH · CLRS CH. 3.3 &amp; 8.1 · KNUTH TAOCP VOL. 3 §5.3.1</text>
-          <text x="90" y="138" class="title">Lower Bound သက်သေပြဖို့ သင်္ချာအုတ်မြစ် ၃ ခု (Stirling အလွတ်မကျက်ဘဲ သက်သေပြမယ်)</text>
+          <text x="70" y="78" class="tag" fill="#fbbf24">MATH FROM SCRATCH · CLRS CH. 3.3 &amp; 8.1 · KNUTH TAOCP VOL. 3 §5.3.1</text>
+          <text x="70" y="138" class="title">Lower Bound သင်္ချာအုတ်မြစ် ၃ ခု (Stirling အလွတ်မကျက်ဘဲ သက်သေပြမယ်)</text>
 
           <!-- Box 1: Factorials -->
-          <rect x="90" y="195" width="445" height="580" rx="22" fill="#111d35" stroke="#38bdf8" stroke-width="2.5"/>
-          <text x="122" y="246" class="tag" fill="#38bdf8">1. FACTORIALS (n! PERMUTATIONS)</text>
-          <text x="122" y="302" class="h2" fill="#7dd3fc">မတူတဲ့ ပစ္စည်း n ခုကို စီနိုင်တဲ့ နည်း</text>
-          <text x="122" y="356" class="body">• ပထမနေရာ: n မျိုး ရွေးနိုင်</text>
-          <text x="122" y="396" class="body">• ဒုတိယနေရာ: n − 1 မျိုး ရွေးနိုင်</text>
-          <text x="122" y="436" class="body">• နောက်ဆုံးနေရာ: 1 မျိုးသာ ကျန်</text>
-          <rect x="122" y="476" width="380" height="100" rx="14" fill="#0d1729" stroke="#38bdf8" stroke-width="2"/>
-          <text x="312" y="520" text-anchor="middle" class="math">n! = n × (n−1) × … × 2 × 1</text>
-          <text x="312" y="558" text-anchor="middle" class="body" fill="#7dd3fc">3! = 6  ·  5! = 120  ·  10! = 3,628,800</text>
-          <text x="122" y="636" class="body">Sorting algorithm ဟာ ဒီ n! မျိုးထဲက</text>
-          <text x="122" y="676" class="body">ဘယ်တစ်ခု ဝင်လာလဲ အတိအကျ</text>
-          <text x="122" y="716" class="body" fill="#fde047">ခွဲခြားနိုင်ရမယ်!</text>
+          <rect x="70" y="195" width="468" height="585" rx="22" fill="#111d35" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="100" y="246" class="tag" fill="#38bdf8">1. FACTORIALS (n! PERMUTATIONS)</text>
+          <text x="100" y="300" class="h2" fill="#7dd3fc">မတူတဲ့ ပစ္စည်း n ခုကို စီနိုင်တဲ့ နည်း</text>
+          <text x="100" y="352" class="body">• ပထမနေရာ: n မျိုး ရွေးနိုင်</text>
+          <text x="100" y="392" class="body">• ဒုတိယနေရာ: n − 1 မျိုး ရွေးနိုင်</text>
+          <text x="100" y="432" class="body">• နောက်ဆုံးနေရာ: 1 မျိုးသာ ကျန်</text>
+          <rect x="100" y="472" width="408" height="104" rx="14" fill="#0d1729" stroke="#38bdf8" stroke-width="2"/>
+          <text x="304" y="518" text-anchor="middle" class="math">n! = n × (n−1) × … × 2 × 1</text>
+          <text x="304" y="556" text-anchor="middle" class="body" style="fill:#7dd3fc">3! = 6  ·  5! = 120  ·  10! = 3,628,800</text>
+          <text x="100" y="636" class="body">Sorting algorithm ဟာ ဒီ n! မျိုးထဲက</text>
+          <text x="100" y="676" class="body">ဘယ်တစ်ခု ဝင်လာလဲ အတိအကျ</text>
+          <text x="100" y="716" class="body" style="fill:#fde047">ခွဲခြားနိုင်ရမယ်!</text>
 
           <!-- Box 2: Binary Tree Leaves -->
-          <rect x="577" y="195" width="445" height="580" rx="22" fill="#111d35" stroke="#a78bfa" stroke-width="2.5"/>
-          <text x="609" y="246" class="tag" fill="#c4b5fd">2. BINARY TREE LEAVES ≤ 2ʰ</text>
-          <text x="609" y="302" class="h2" fill="#c4b5fd">မေးခွန်း ၁ ခု = ၂ ခြမ်း (YES / NO)</text>
-          <text x="609" y="356" class="body">• Depth 0 (မေးခွန်း 0): 1 = 2⁰</text>
-          <text x="609" y="396" class="body">• Depth 1 (မေးခွန်း 1): 2 = 2¹</text>
-          <text x="609" y="436" class="body">• Depth 2 (မေးခွန်း 2): 4 = 2²</text>
-          <text x="609" y="476" class="body">• Depth h (မေးခွန်း h): အများဆုံး 2ʰ</text>
-          <rect x="609" y="514" width="380" height="115" rx="14" fill="#0d1729" stroke="#a78bfa" stroke-width="2"/>
-          <text x="799" y="560" text-anchor="middle" class="math">L ≤ 2ʰ   ⇒   h ≥ ⌈log₂ L⌉</text>
-          <text x="799" y="604" text-anchor="middle" class="body" fill="#c4b5fd">အရွက် L ခုရှိရင် အမြင့် ≥ log₂ L</text>
-          <text x="609" y="685" class="body">ဥပမာ L = 6 ဖြစ်ရင် 2² = 4 မလောက်လို့</text>
-          <text x="609" y="725" class="body" fill="#fde047">အနည်းဆုံး h ≥ ⌈log₂ 6⌉ = 3 မေးရမယ်!</text>
+          <rect x="566" y="195" width="468" height="585" rx="22" fill="#111d35" stroke="#a78bfa" stroke-width="2.5"/>
+          <text x="596" y="246" class="tag" fill="#c4b5fd">2. BINARY TREE LEAVES ≤ 2ʰ</text>
+          <text x="596" y="300" class="h2" fill="#c4b5fd">မေးခွန်း ၁ ခု = ၂ ခြမ်း (YES / NO)</text>
+          <text x="596" y="352" class="body">• Depth 0 (မေးခွန်း 0): 1 = 2⁰</text>
+          <text x="596" y="392" class="body">• Depth 1 (မေးခွန်း 1): 2 = 2¹</text>
+          <text x="596" y="432" class="body">• Depth 2 (မေးခွန်း 2): 4 = 2²</text>
+          <text x="596" y="472" class="body">• Depth h (မေးခွန်း h): အများဆုံး 2ʰ</text>
+          <rect x="596" y="510" width="408" height="115" rx="14" fill="#0d1729" stroke="#a78bfa" stroke-width="2"/>
+          <text x="800" y="556" text-anchor="middle" class="math">L ≤ 2ʰ   ⇒   h ≥ ⌈log₂ L⌉</text>
+          <text x="800" y="600" text-anchor="middle" class="body" style="fill:#c4b5fd">အရွက် L ခုရှိရင် အမြင့် ≥ log₂ L</text>
+          <text x="596" y="682" class="body">ဥပမာ L = 6 ဖြစ်ရင် 2² = 4 မလောက်လို့</text>
+          <text x="596" y="722" class="body" style="fill:#fde047">အနည်းဆုံး h ≥ ⌈log₂ 6⌉ = 3 မေးရမယ်!</text>
 
           <!-- Box 3: log(n!) elementary proof -->
-          <rect x="1064" y="195" width="445" height="580" rx="22" fill="#111d35" stroke="#4ade80" stroke-width="3"/>
-          <text x="1096" y="246" class="tag" fill="#4ade80">3. ELEMENTARY PROOF: log₂(n!) = Θ(n log n)</text>
-          <text x="1096" y="302" class="h2" fill="#86efac">အပေါ်ကန့် (Upper O):</text>
-          <text x="1096" y="344" class="math" style="font-size:20px" fill="#e2e8f0">n! = 1·2···n ≤ n·n···n = nⁿ</text>
-          <text x="1096" y="382" class="math" style="font-size:20px" fill="#7dd3fc">⇒ log₂(n!) ≤ n · log₂(n)</text>
+          <rect x="1062" y="195" width="468" height="585" rx="22" fill="#111d35" stroke="#4ade80" stroke-width="3"/>
+          <text x="1090" y="246" class="tag" fill="#4ade80">3. PROOF: log₂(n!) = Θ(n log n)</text>
+          <text x="1090" y="298" class="h2" fill="#86efac">အပေါ်ကန့် (Upper O):</text>
+          <text x="1090" y="338" class="math-sm" fill="#e2e8f0">n! = 1·2···n ≤ n·n···n = nⁿ</text>
+          <text x="1090" y="376" class="math-sm" fill="#7dd3fc">⇒ log₂(n!) ≤ n · log₂(n)</text>
 
-          <text x="1096" y="452" class="h2" fill="#fde047">အောက်ကန့် (Lower Ω — ထိပ်တစ်ဝက်ယူ!):</text>
-          <text x="1096" y="494" class="body">အကြီးဆုံး n/2 လုံးက တစ်လုံးချင်း ≥ n/2:</text>
-          <text x="1096" y="536" class="math" style="font-size:20px" fill="#e2e8f0">n! ≥ (n/2) · (n/2) ··· (n/2) = (n/2)^(n/2)</text>
-          <text x="1096" y="578" class="math" style="font-size:20px" fill="#4ade80">⇒ log₂(n!) ≥ (n/2)·log₂(n/2)</text>
-          <text x="1096" y="618" class="math" style="font-size:20px" fill="#4ade80">           = ½ n log₂ n − ½ n = Ω(n log n)</text>
+          <text x="1090" y="442" class="h2" fill="#fde047">အောက်ကန့် (Lower Ω — ထိပ်တစ်ဝက်):</text>
+          <text x="1090" y="482" class="body">အကြီးဆုံး n/2 လုံးက တစ်လုံးချင်း ≥ n/2:</text>
+          <text x="1090" y="524" class="math-sm" fill="#e2e8f0">n! ≥ (n/2)·(n/2)···(n/2) = (n/2)^(n/2)</text>
+          <text x="1090" y="564" class="math-sm" fill="#4ade80">⇒ log₂(n!) ≥ (n/2)·log₂(n/2)</text>
+          <text x="1090" y="604" class="math-sm" fill="#4ade80">= ½ n log₂ n − ½ n = Ω(n log n)</text>
 
-          <rect x="1096" y="656" width="380" height="90" rx="14" fill="#0d281f" stroke="#4ade80" stroke-width="2"/>
-          <text x="1286" y="698" text-anchor="middle" class="math" fill="#86efac">log₂(n!) = Θ(n log n)  Q.E.D.</text>
-          <text x="1286" y="732" text-anchor="middle" class="body" style="font-size:17px">(Stirling: ≈ n log₂ n − 1.44 n)</text>
+          <rect x="1090" y="644" width="412" height="106" rx="14" fill="#0d281f" stroke="#4ade80" stroke-width="2"/>
+          <text x="1296" y="688" text-anchor="middle" class="math" style="font-size:20px;fill:#86efac">log₂(n!) = Θ(n log n)  Q.E.D.</text>
+          <text x="1296" y="726" text-anchor="middle" class="body" style="font-size:17px">(Stirling: ≈ n log₂ n − 1.44 n)</text>
 
-          <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
-          <text x="116" y="844" class="cite">Books: CLRS 4th ed., Ch. 3.3 &amp; Ch. 8.1 · Donald E. Knuth, TAOCP Vol. 3 §5.3.1 (Minimum-Comparison Sorting)</text>
+          <rect x="70" y="810" width="1460" height="54" rx="12" fill="#111827"/>
+          <text x="96" y="844" class="cite">Books: CLRS 4th ed., Ch. 3.3 &amp; Ch. 8.1 · Donald E. Knuth, TAOCP Vol. 3 §5.3.1 (Minimum-Comparison Sorting)</text>
         </svg>
 
     - id: s3-decision-tree
@@ -588,7 +589,7 @@ lesson:
       content: |
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
           <style>
-            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .bg{fill:#090f1d}.title{font:700 36px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
             .h2{font:700 24px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
             .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
             .node{font:700 22px ui-monospace,monospace;fill:#f8fafc}
@@ -606,8 +607,8 @@ lesson:
           <!-- Edges -->
           <line x1="800" y1="265" x2="460" y2="385" stroke="#4ade80" stroke-width="3"/>
           <line x1="800" y1="265" x2="1140" y2="385" stroke="#f87171" stroke-width="3"/>
-          <text x="595" y="315" class="edge" fill="#4ade80">YES (a ≤ b)</text>
-          <text x="935" y="315" class="edge" fill="#f87171">NO (a &gt; b)</text>
+          <text x="615" y="302" text-anchor="end" class="edge" fill="#4ade80">YES (a ≤ b)</text>
+          <text x="985" y="302" text-anchor="start" class="edge" fill="#f87171">NO (a &gt; b)</text>
 
           <!-- Left subtree edges -->
           <line x1="460" y1="425" x2="260" y2="555" stroke="#4ade80" stroke-width="3"/>
@@ -680,11 +681,11 @@ lesson:
       content: |
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
           <style>
-            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .h2{font:700 26px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .math{font:700 24px ui-monospace,monospace;fill:#fde047}
-            .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
+            .bg{fill:#090f1d}.title{font:700 40px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 23px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 18.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .math{font:700 17.5px ui-monospace,monospace}
+            .tag{font:700 17px system-ui,sans-serif;letter-spacing:1.3px}
             .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
           </style>
           <rect width="1600" height="900" class="bg"/>
@@ -692,36 +693,38 @@ lesson:
           <text x="90" y="138" class="title">Comparison Model ကို စွန့်ခွာခြင်း (Radix Sort) နဲ့ 3n/2 Min-Max Adversary</text>
 
           <!-- Left: Radix Sort -->
-          <rect x="90" y="195" width="700" height="580" rx="24" fill="#111d35" stroke="#4ade80" stroke-width="2.5"/>
-          <text x="130" y="248" class="tag" fill="#4ade80">1. RADIX SORT — Θ(d·(n + k)) LINEAR TIME</text>
-          <text x="130" y="302" class="h2" fill="#86efac">ဘာလို့ Ω(n log n) ကို ဖောက်ထွက်နိုင်တာလဲ?</text>
-          <text x="130" y="346" class="body">Theorem 8.1 က element ချင်း နှိုင်းယှဉ်တဲ့ Model မှာပဲ အကျုံးဝင်!</text>
-          <text x="130" y="384" class="body">Counting / Radix Sort က ကိန်းဂဏန်း digit ကို တိုက်ရိုက် array index သုံး</text>
+          <rect x="90" y="195" width="695" height="585" rx="24" fill="#111d35" stroke="#4ade80" stroke-width="2.5"/>
+          <text x="122" y="246" class="tag" fill="#4ade80">1. RADIX SORT — Θ(d·(n + k)) LINEAR TIME</text>
+          <text x="122" y="298" class="h2" fill="#86efac">ဘာလို့ Ω(n log n) ကို ဖောက်ထွက်နိုင်တာလဲ?</text>
+          <text x="122" y="340" class="body">Theorem 8.1 က element ချင်း နှိုင်းယှဉ်တဲ့ Model မှာပဲ အကျုံးဝင်!</text>
+          <text x="122" y="376" class="body">Counting / Radix Sort က ကိန်းဂဏန်း digit ကို တိုက်ရိုက် array index သုံး</text>
 
-          <rect x="130" y="420" width="620" height="175" rx="16" fill="#0d1729" stroke="#38bdf8" stroke-width="2"/>
-          <text x="160" y="466" class="h2" fill="#7dd3fc">LSD → MSD Stable Pass (CLRS Fig. 8.3):</text>
-          <text x="160" y="510" class="math" style="font-size:21px" fill="#e2e8f0">329, 457, 657, 839  →  (1s) 457, 657, 329, 839</text>
-          <text x="160" y="548" class="math" style="font-size:21px" fill="#7dd3fc">→ (10s) 329, 839, 457, 657  → (100s) 329, 457, 657, 839</text>
-          <text x="160" y="582" class="body" fill="#fde047">Loop Invariant: Pass i ပြီးတိုင်း အောက် digit i လုံး စီပြီးသား (Stability မဖြစ်မနေ လို!)</text>
+          <rect x="122" y="410" width="631" height="215" rx="16" fill="#0d1729" stroke="#38bdf8" stroke-width="2"/>
+          <text x="148" y="452" class="h2" fill="#7dd3fc">LSD → MSD Stable Pass (CLRS Fig. 8.3):</text>
+          <text x="148" y="492" class="math" fill="#e2e8f0">Input: 329, 457, 657, 839 → (1s) 457, 657, 329, 839</text>
+          <text x="148" y="526" class="math" fill="#7dd3fc">(10s): 329, 839, 457, 657 → (100s) 329, 457, 657, 839</text>
+          <text x="148" y="568" class="body" style="fill:#fde047">Loop Invariant: Pass i ပြီးတိုင်း အောက် digit i လုံး စီပြီးသား</text>
+          <text x="148" y="600" class="body" style="fill:#fde047">(Stability မဖြစ်မနေ လိုအပ်!)</text>
 
-          <text x="130" y="655" class="body">• 64-bit integer ကို 16-bit base (k = 65536) နဲ့ d = 4 pass သာ!</text>
-          <text x="130" y="698" class="body" fill="#86efac">• Large integer datasets မှာ Radix Sort က QuickSort ထက် 3–5× မြန်နိုင်</text>
+          <text x="122" y="676" class="body">• 64-bit integer ကို 16-bit base (k = 65536) နဲ့ d = 4 pass သာ!</text>
+          <text x="122" y="718" class="body" style="fill:#86efac">• Large integer datasets မှာ Radix Sort က QuickSort ထက် 3–5× မြန်နိုင်</text>
 
           <!-- Right: Simultaneous Min-Max -->
-          <rect x="820" y="195" width="690" height="580" rx="24" fill="#111d35" stroke="#a78bfa" stroke-width="2.5"/>
-          <text x="860" y="248" class="tag" fill="#c4b5fd">2. SIMULTANEOUS MIN &amp; MAX (CLRS CH. 9.1 · ERICKSON)</text>
-          <text x="860" y="302" class="h2" fill="#c4b5fd">Min ရော Max ရော ရှာရင် ဘယ်နှစ်ကြိမ် နှိုင်းယှဉ်ရမလဲ?</text>
-          <text x="860" y="352" class="body">• Naive ၂ ခေါက်ရှာ: (n − 1) + (n − 1) = 2n − 2 comparisons</text>
+          <rect x="815" y="195" width="695" height="585" rx="24" fill="#111d35" stroke="#a78bfa" stroke-width="2.5"/>
+          <text x="847" y="246" class="tag" fill="#c4b5fd">2. SIMULTANEOUS MIN &amp; MAX (CLRS CH. 9.1 · ERICKSON)</text>
+          <text x="847" y="298" class="h2" fill="#c4b5fd">Min ရော Max ရော ရှာရင် ဘယ်နှစ်ကြိမ် နှိုင်းယှဉ်ရမလဲ?</text>
+          <text x="847" y="346" class="body">• Naive ၂ ခေါက်ရှာ: (n − 1) + (n − 1) = 2n − 2 comparisons</text>
 
-          <rect x="860" y="388" width="610" height="190" rx="16" fill="#0d1729" stroke="#a78bfa" stroke-width="2"/>
-          <text x="890" y="434" class="h2" fill="#fde047">Pairing Algorithm — 3 Comparisons per 2 Elements!</text>
-          <text x="890" y="478" class="body">1. Element ၂ လုံးတွဲ (x, y) ကို အရင် နှိုင်းယှဉ် (1 comp)</text>
-          <text x="890" y="516" class="body">2. ငယ်သူကိုသာ current min နဲ့ ယှဉ် (1 comp)</text>
-          <text x="890" y="554" class="body">3. ကြီးသူကိုသာ current max နဲ့ ယှဉ် (1 comp) → Total ≤ ⌊3n/2⌋!</text>
+          <rect x="847" y="382" width="631" height="196" rx="16" fill="#0d1729" stroke="#a78bfa" stroke-width="2"/>
+          <text x="874" y="424" class="h2" style="font-size:21.5px;fill:#fde047">Pairing Algorithm — 3 Comparisons per 2 Elements!</text>
+          <text x="874" y="466" class="body">1. Element ၂ လုံးတွဲ (x, y) ကို အရင် နှိုင်းယှဉ် (1 comp)</text>
+          <text x="874" y="504" class="body">2. ငယ်သူကိုသာ current min နဲ့ ယှဉ် (1 comp)</text>
+          <text x="874" y="542" class="body">3. ကြီးသူကိုသာ current max နဲ့ ယှဉ် (1 comp) → Total ≤ ⌊3n/2⌋!</text>
 
-          <text x="860" y="635" class="h2" fill="#4ade80">Adversary Lower Bound Proof:</text>
-          <text x="860" y="680" class="body">Min မဟုတ်ကြောင်း (n−1) ယောက်ရှုံး + Max မဟုတ်ကြောင်း (n−1) ယောက်နိုင်</text>
-          <text x="860" y="722" class="body" fill="#fde047">Adversary က ⌈3n/2⌉ − 2 ထက် ဘယ် Algorithm မှ မလျော့နိုင်ကြောင်း သက်သေပြ!</text>
+          <text x="847" y="626" class="h2" fill="#4ade80">Adversary Lower Bound Proof:</text>
+          <text x="847" y="668" class="body">Min မဟုတ်ကြောင်း (n−1) ယောက်ရှုံး + Max မဟုတ်ကြောင်း (n−1) ယောက်နိုင်</text>
+          <text x="847" y="708" class="body" style="fill:#fde047">Adversary က ⌈3n/2⌉ − 2 ထက် ဘယ် Algorithm မှ</text>
+          <text x="847" y="742" class="body" style="fill:#fde047">မလျော့နိုင်ကြောင်း သက်သေပြနိုင်!</text>
 
           <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
           <text x="116" y="844" class="cite">Books: CLRS 4th ed., Ch. 8.2–8.3 &amp; Ch. 9.1 · Jeff Erickson, Algorithms (Adversary Lower Bounds)</text>
@@ -733,10 +736,10 @@ lesson:
       content: |
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
           <style>
-            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .body{font:500 21px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
+            .bg{fill:#090f1d}.title{font:700 42px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 24px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 17px system-ui,sans-serif;letter-spacing:1.4px}
             .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
           </style>
           <rect width="1600" height="900" class="bg"/>
@@ -786,9 +789,9 @@ lesson:
       content: |
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
           <style>
-            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .bg{fill:#090f1d}.title{font:700 38px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
             .h2{font:700 26px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .body{font:500 19.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
             .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
             .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
           </style>
@@ -822,8 +825,8 @@ lesson:
           <text x="884" y="540" class="body">TAOCP Vol. 3, §5.3.1 (Minimum-Comparison Sorting)</text>
           <text x="860" y="600" class="h2" fill="#f8fafc">• Jeff Erickson</text>
           <text x="884" y="635" class="body">Algorithms, Ch. 1 &amp; Adversary Lower-Bound Arguments</text>
-          <rect x="860" y="680" width="610" height="72" rx="14" fill="#0d281f" stroke="#4ade80" stroke-width="2"/>
-          <text x="890" y="725" class="body" fill="#86efac">Module 2 Next → Lesson 05: Probability &amp; Randomized QuickSort!</text>
+          <rect x="850" y="680" width="630" height="72" rx="14" fill="#0d281f" stroke="#4ade80" stroke-width="2"/>
+          <text x="1165" y="724" text-anchor="middle" style="font:600 18px 'Noto Sans Myanmar',system-ui,sans-serif;fill:#86efac">Module 2 Next → Lesson 05: Probability &amp; Randomized QuickSort!</text>
 
           <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
           <text x="116" y="844" class="cite">Algorithm Analysis &amp; Design (Burmese) · Module 1 Complete — Test BS_TARGET = 50 in algorithm.js!</text>

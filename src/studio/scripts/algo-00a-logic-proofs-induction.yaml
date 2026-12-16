@@ -410,20 +410,24 @@ lesson:
 
           <!-- Left column: Dijkstra Quote & Testing Limit -->
           <text x="80" y="210" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">01 · THE LIMIT OF UNIT TESTING</text>
-          <text x="80" y="258" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="22" font-weight="700">"Program testing can show the presence of bugs,</text>
-          <text x="80" y="294" fill="#e4b363" font-family="ui-monospace,monospace" font-size="22" font-weight="700"> but never their absence."  — Edsger W. Dijkstra</text>
+          <text x="80" y="254" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">"Program testing can show the presence of bugs,</text>
+          <text x="80" y="286" fill="#e4b363" font-family="ui-monospace,monospace" font-size="20" font-weight="700"> but never their absence."  — Edsger W. Dijkstra</text>
 
-          <text x="80" y="346" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">• Production မှာ ၁၀၀ ကြိမ် စမ်းလို့ မှန်နေပေမယ့် n = 10⁹ နဲ့ Negative edge မှာ ပျက်တတ်</text>
-          <text x="80" y="384" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">• Binary Search overflow bug ဟာ Java JDK ထဲမှာ ၉ နှစ်လုံးလုံး Test အားလုံး အောင်ခဲ့!</text>
-          <text x="80" y="422" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">• Proof ဆိုတာ Input အနန္တ ∞ အားလုံးအတွက် ၁၀၀% အာမခံပေးတဲ့ Engineering Tool ပါ</text>
+          <text x="80" y="334" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18.5">• Production မှာ ၁၀၀ ကြိမ် စမ်းလို့ မှန်နေပေမယ့်</text>
+          <text x="98" y="366" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18.5">n = 10⁹ နဲ့ Negative edge မှာ ပျက်တတ်တယ်!</text>
+          <text x="80" y="408" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18.5">• Binary Search overflow bug ဟာ Java JDK ထဲမှာ</text>
+          <text x="98" y="440" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18.5">၉ နှစ်လုံးလုံး Test အားလုံး အောင်ခဲ့!</text>
+          <text x="80" y="482" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18.5">• Proof ဆိုတာ Input အနန္တ ∞ အားလုံးအတွက်</text>
+          <text x="98" y="514" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18.5">၁၀၀% အာမခံပေးတဲ့ Engineering Tool ပါ</text>
 
-          <line x1="80" y1="466" x2="730" y2="466" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+          <line x1="80" y1="546" x2="735" y2="546" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
 
-          <text x="80" y="514" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">02 · CORE MATH → CS PROOF BRIDGE</text>
-          <text x="80" y="560" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="21">အခြေခံသင်္ချာ + Software Engineering အတွေ့အကြုံ ရှိပြီးသားဆိုရင်</text>
-          <text x="80" y="598" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">Discrete Math ဟာ ခက်ခဲတဲ့ မှော်ပညာ မဟုတ်ဘဲ ပုံစံ ၄ မျိုးတည်းနဲ့ တည်ဆောက်ထားတာပါ —</text>
-          <text x="80" y="646" fill="#e4b363" font-family="ui-monospace,monospace" font-size="21" font-weight="700">Direct  ·  Contrapositive  ·  Contradiction  ·  Induction</text>
-          <text x="80" y="692" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">Module 1 မှ 8 အထိ သင်ခန်းစာ ၂၈ ခုလုံးက သက်သေပြချက်တိုင်း ဒီ ၄ မျိုးထဲက တစ်ခုပဲ!</text>
+          <text x="80" y="586" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">02 · CORE MATH → CS PROOF BRIDGE</text>
+          <text x="80" y="626" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">အခြေခံသင်္ချာ + Engineering အတွေ့အကြုံ ရှိရင်</text>
+          <text x="80" y="660" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18.5">Discrete Math ဟာ မှော်ပညာ မဟုတ် — ပုံစံ ၄ မျိုးတည်း:</text>
+          <text x="80" y="704" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19" font-weight="700">Direct · Contrapositive · Contradiction · Induction</text>
+          <text x="80" y="746" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18.5">Module 1–8 သင်ခန်းစာ ၂၈ ခုလုံးက သက်သေပြချက်တိုင်း</text>
+          <text x="80" y="778" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18.5">ဒီ ပုံစံ ၄ မျိုးထဲက တစ်ခုပဲ ဖြစ်ပါတယ်!</text>
 
           <!-- Vertical editorial divider -->
           <line x1="775" y1="196" x2="775" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
@@ -450,7 +454,7 @@ lesson:
             <rect x="0" y="372" width="680" height="104" rx="10" fill="rgba(95,211,167,0.10)" stroke="#5fd3a7" stroke-width="1.6"/>
             <text x="24" y="406" fill="#5fd3a7" font-size="19" font-weight="700">4. WEAK &amp; STRONG INDUCTION   (Base + Step)</text>
             <text x="24" y="436" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18">ဥပမာ: Loop Invariants · Recursion Trees · Red-Black Height · DP Correctness</text>
-            <text x="24" y="462" fill="#94a3b8" font-size="14">Used in: L01 Loop Invariants, L03 Recurrences, L10 RB-Trees, L16–L23 DP &amp; Graphs</text>
+            <text x="24" y="462" fill="#94a3b8" font-size="14">Used in: L01 Invariants, L03 Recurrences, L10 RB-Trees, L16–23 DP</text>
           </g>
 
           <line x1="80" y1="826" x2="1520" y2="826" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
@@ -480,48 +484,50 @@ lesson:
           <line x1="80" y1="158" x2="1520" y2="158" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
 
           <!-- Left column: Promise Metaphor & Truth Table -->
-          <text x="80" y="208" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">01 · THE PROMISE TEST: "IF IT RAINS (P), I CARRY AN UMBRELLA (Q)"</text>
+          <text x="80" y="208" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="1.5">01 · PROMISE TEST: "IF IT RAINS (P) ⇒ UMBRELLA (Q)"</text>
 
           <g transform="translate(80, 236)" font-family="ui-monospace,monospace">
-            <text x="20" y="24" fill="#94a3b8" font-size="16" font-weight="700">P (Rain)</text>
-            <text x="145" y="24" fill="#94a3b8" font-size="16" font-weight="700">Q (Umbrella)</text>
-            <text x="315" y="24" fill="#e4b363" font-size="16" font-weight="700">P ⇒ Q</text>
-            <text x="435" y="24" fill="#cbd5e1" font-size="16" font-weight="700">MEANING</text>
+            <text x="16" y="24" fill="#94a3b8" font-size="15" font-weight="700">P (Rain)</text>
+            <text x="112" y="24" fill="#94a3b8" font-size="15" font-weight="700">Q (Umb.)</text>
+            <text x="218" y="24" fill="#e4b363" font-size="15" font-weight="700">P ⇒ Q</text>
+            <text x="316" y="24" fill="#cbd5e1" font-size="15" font-weight="700">MEANING</text>
             <line x1="0" y1="38" x2="660" y2="38" stroke="rgba(242,237,228,0.18)" stroke-width="1.2"/>
 
             <!-- Row 1 -->
             <rect x="0" y="50" width="660" height="48" rx="8" fill="rgba(95,211,167,0.08)" stroke="rgba(95,211,167,0.3)" stroke-width="1"/>
-            <text x="54" y="80" text-anchor="middle" fill="#f6f1e7" font-size="18" font-weight="700">TRUE</text>
-            <text x="200" y="80" text-anchor="middle" fill="#f6f1e7" font-size="18" font-weight="700">TRUE</text>
-            <text x="342" y="80" text-anchor="middle" fill="#5fd3a7" font-size="18" font-weight="700">TRUE</text>
-            <text x="435" y="80" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="17">မိုးရွာလို့ ထီးယူ → ကတိတည်</text>
+            <text x="48" y="80" text-anchor="middle" fill="#f6f1e7" font-size="17" font-weight="700">TRUE</text>
+            <text x="148" y="80" text-anchor="middle" fill="#f6f1e7" font-size="17" font-weight="700">TRUE</text>
+            <text x="246" y="80" text-anchor="middle" fill="#5fd3a7" font-size="17" font-weight="700">TRUE</text>
+            <text x="316" y="80" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="16.5">မိုးရွာလို့ ထီးယူ → ကတိတည်</text>
 
             <!-- Row 2 (THE ONLY FALSE ROW!) -->
             <rect x="0" y="110" width="660" height="48" rx="8" fill="rgba(232,122,106,0.18)" stroke="#e87a6a" stroke-width="1.8"/>
-            <text x="54" y="140" text-anchor="middle" fill="#f6f1e7" font-size="18" font-weight="700">TRUE</text>
-            <text x="200" y="140" text-anchor="middle" fill="#e87a6a" font-size="18" font-weight="700">FALSE</text>
-            <text x="342" y="140" text-anchor="middle" fill="#e87a6a" font-size="18" font-weight="700">FALSE!</text>
-            <text x="435" y="140" fill="#e87a6a" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="17" font-weight="700">မိုးရွာပေမယ့် မယူ → ကတိပျက်!</text>
+            <text x="48" y="140" text-anchor="middle" fill="#f6f1e7" font-size="17" font-weight="700">TRUE</text>
+            <text x="148" y="140" text-anchor="middle" fill="#e87a6a" font-size="17" font-weight="700">FALSE</text>
+            <text x="246" y="140" text-anchor="middle" fill="#e87a6a" font-size="17" font-weight="700">FALSE!</text>
+            <text x="316" y="140" fill="#e87a6a" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="16.5" font-weight="700">မိုးရွာပေမယ့် မယူ → ကတိပျက်!</text>
 
             <!-- Row 3 -->
             <rect x="0" y="170" width="660" height="48" rx="8" fill="rgba(95,211,167,0.08)" stroke="rgba(95,211,167,0.3)" stroke-width="1"/>
-            <text x="54" y="200" text-anchor="middle" fill="#94a3b8" font-size="18" font-weight="700">FALSE</text>
-            <text x="200" y="200" text-anchor="middle" fill="#f6f1e7" font-size="18" font-weight="700">TRUE</text>
-            <text x="342" y="200" text-anchor="middle" fill="#5fd3a7" font-size="18" font-weight="700">TRUE</text>
-            <text x="435" y="200" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="17">မိုးမရွာလည်း နေပူလို့ ယူနိုင် (Vacuous)</text>
+            <text x="48" y="200" text-anchor="middle" fill="#94a3b8" font-size="17" font-weight="700">FALSE</text>
+            <text x="148" y="200" text-anchor="middle" fill="#f6f1e7" font-size="17" font-weight="700">TRUE</text>
+            <text x="246" y="200" text-anchor="middle" fill="#5fd3a7" font-size="17" font-weight="700">TRUE</text>
+            <text x="316" y="200" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="16.5">မိုးမရွာလည်း နေပူလို့ ယူနိုင် (Vacuous)</text>
 
             <!-- Row 4 -->
             <rect x="0" y="230" width="660" height="48" rx="8" fill="rgba(95,211,167,0.08)" stroke="rgba(95,211,167,0.3)" stroke-width="1"/>
-            <text x="54" y="260" text-anchor="middle" fill="#94a3b8" font-size="18" font-weight="700">FALSE</text>
-            <text x="200" y="260" text-anchor="middle" fill="#94a3b8" font-size="18" font-weight="700">FALSE</text>
-            <text x="342" y="260" text-anchor="middle" fill="#5fd3a7" font-size="18" font-weight="700">TRUE</text>
-            <text x="435" y="260" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="17">မိုးမရွာလို့ မယူ → ကတိမပျက်</text>
+            <text x="48" y="260" text-anchor="middle" fill="#94a3b8" font-size="17" font-weight="700">FALSE</text>
+            <text x="148" y="260" text-anchor="middle" fill="#94a3b8" font-size="17" font-weight="700">FALSE</text>
+            <text x="246" y="260" text-anchor="middle" fill="#5fd3a7" font-size="17" font-weight="700">TRUE</text>
+            <text x="316" y="260" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="16.5">မိုးမရွာလို့ မယူ → ကတိမပျက်</text>
           </g>
 
-          <text x="80" y="564" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="18" font-weight="700">Code Equivalence:  (P ⇒ Q)  ===  (!P || Q)</text>
-          <text x="80" y="604" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">• ဒါကြောင့် Loop Invariant Base Case မှာ Empty Array (n=0) ဟာ Vacuously True ဖြစ်နေတာပါ!</text>
-          <text x="80" y="644" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18" font-weight="700">De Morgan's Law:  !(A &amp;&amp; B) === (!A || !B)</text>
-          <text x="80" y="682" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">• Production if-guard တွေ ပြောင်းပြန်လှန်တဲ့အခါ &amp;&amp; ကို || ပြောင်းဖို့ မမေ့ပါနဲ့</text>
+          <text x="80" y="558" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="18" font-weight="700">Code Equivalence:  (P ⇒ Q)  ===  (!P || Q)</text>
+          <text x="80" y="596" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18.5">• Loop Invariant Base Case မှာ Empty Array (n=0)</text>
+          <text x="98" y="628" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18.5">ဟာ Vacuously True ဖြစ်နေတာ ဒီကြောင့်ပါ!</text>
+          <text x="80" y="676" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18" font-weight="700">De Morgan's Law:  !(A &amp;&amp; B) === (!A || !B)</text>
+          <text x="80" y="714" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18.5">• Production if-guard ပြောင်းပြန်လှန်တဲ့အခါ</text>
+          <text x="98" y="746" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18.5">&amp;&amp; ကို || ပြောင်းဖို့ မမေ့ပါနဲ့</text>
 
           <!-- Vertical editorial divider -->
           <line x1="775" y1="196" x2="775" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
@@ -599,7 +605,8 @@ lesson:
             <text x="20" y="378" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18">a ရော b ပါ ၂ နဲ့ စားပြတ် → gcd(a,b) = 1 ဆိုတဲ့ အစအဆိုနဲ့ ဝိရောဓိ! ∴ √2 ∉ ℚ</text>
           </g>
 
-          <text x="80" y="694" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• ဒီနည်းကို MST Cut Property၊ Dijkstra နဲ့ Greedy Exchange Proof တိုင်းမှာ ပြန်သုံးမယ်!</text>
+          <text x="80" y="690" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18.5">• ဒီနည်းကို MST Cut Property၊ Dijkstra နဲ့</text>
+          <text x="98" y="722" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18.5">Greedy Exchange Proof တိုင်းမှာ ပြန်သုံးမယ်!</text>
 
           <!-- Vertical editorial divider -->
           <line x1="775" y1="196" x2="775" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
@@ -676,7 +683,7 @@ lesson:
           <line x1="80" y1="158" x2="1520" y2="158" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
 
           <!-- Col 1: Polya's All Horses Fallacy -->
-          <text x="80" y="214" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">01 · ALL HORSES SAME COLOR (MIT 6.042J §5.1.3)</text>
+          <text x="80" y="214" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="15" font-weight="700" letter-spacing="1.2">01 · ALL HORSES FALLACY (6.042J §5.1.3)</text>
           <text x="80" y="260" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20" font-weight="700">အဆိုမှား: "မြင်း n ကောင်လုံး အရောင်တူတယ်"</text>
           <text x="80" y="298" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• Base n=1: မြင်း ၁ ကောင်တည်းမို့ မှန် ✓</text>
           <text x="80" y="334" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• Step: ရှေ့ n−1 နဲ့ နောက် n−1 ကြား</text>

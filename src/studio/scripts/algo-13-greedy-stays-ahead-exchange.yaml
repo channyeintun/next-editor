@@ -462,7 +462,7 @@ lesson:
           <text x="84" y="510" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="22" font-weight="700">Result: 1 job  (OPT = 3)</text>
           <text x="84" y="548" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">Can be arbitrarily bad: 1 vs n jobs!</text>
 
-          <line x1="542" y1="210" x2="542" y2="755" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+          <line x1="542" y1="210" x2="542" y2="604" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
 
           <!-- Column 2: Shortest Duration Trap -->
           <text x="584" y="232" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19" font-weight="700">TRAP 02 · SHORTEST DURATION</text>
@@ -475,7 +475,7 @@ lesson:
           <text x="584" y="510" fill="#e4b363" font-family="ui-monospace,monospace" font-size="22" font-weight="700">Result: 1 job  (OPT = 2)</text>
           <text x="584" y="548" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">Even "fewest conflicts" fails on 11 jobs!</text>
 
-          <line x1="1044" y1="210" x2="1044" y2="755" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
+          <line x1="1044" y1="210" x2="1044" y2="604" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
 
           <!-- Column 3: Earliest Finish Time (Optimal!) -->
           <text x="1086" y="232" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">OPTIMAL · EARLIEST FINISH (EFT)</text>
@@ -516,67 +516,67 @@ lesson:
             </pattern>
           </defs>
           <style>
-            .title{font:700 41px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .h2{font:700 23.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .body{font:500 19px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .math{font:700 19.5px ui-monospace,"SF Mono",Menlo,monospace;fill:#e4b363}
-            .tag{font:700 16px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:1.8px}
-            .cite{font:600 16px system-ui,sans-serif;fill:#94a3b8}
+            .title{font:700 32px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .h2{font:700 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .body{font:500 17px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .math{font:700 16.5px ui-monospace,"SF Mono",Menlo,monospace;fill:#e4b363}
+            .tag{font:700 15px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:1px}
+            .cite{font:600 15.5px system-ui,sans-serif;fill:#94a3b8}
           </style>
           <rect width="1600" height="900" fill="url(#a13-bg1)"/>
           <rect width="1600" height="900" fill="url(#a13-grid1)"/>
-          <text x="90" y="76" class="tag" fill="#e4b363">COUNTEREXAMPLES &amp; HAND TRACE · KLEINBERG &amp; TARDOS §4.1–4.2</text>
-          <text x="90" y="134" class="title">Trap 03 Fewest Conflicts + Min-Rooms Partitioning &amp; SPT vs EDD 5-Job လက်တွက် ဇယား</text>
+          <text x="60" y="72" class="tag" fill="#e4b363">COUNTEREXAMPLES &amp; HAND TRACE · KLEINBERG &amp; TARDOS §4.1–4.2</text>
+          <text x="60" y="130" class="title">Trap 03 Fewest Conflicts + Min-Rooms &amp; SPT vs EDD 5-Job လက်တွက် ဇယား</text>
 
           <!-- Left Plate: Fewest Conflicts & Interval Partitioning -->
-          <rect x="90" y="185" width="700" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(232,122,106,0.36)" stroke-width="1.8"/>
-          <text x="128" y="236" class="tag" fill="#e87a6a">1. TRAP 03: FEWEST CONFLICTS FAILS ON 11 INTERVALS (KT §4.1)</text>
+          <rect x="60" y="174" width="725" height="610" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(232,122,106,0.36)" stroke-width="1.8"/>
+          <text x="90" y="220" class="tag" fill="#e87a6a">1. TRAP 03: FEWEST CONFLICTS FAILS ON 11 INTERVALS (KT §4.1)</text>
 
-          <rect x="128" y="264" width="624" height="222" rx="14" fill="#0d1320" stroke="rgba(242,237,228,0.1)"/>
+          <rect x="90" y="244" width="665" height="234" rx="14" fill="#0d1320" stroke="rgba(242,237,228,0.1)"/>
           <!-- 4 top optimal intervals -->
-          <rect x="148" y="284" width="132" height="24" rx="5" fill="rgba(95,211,167,0.28)" stroke="#5fd3a7"/>
-          <rect x="294" y="284" width="132" height="24" rx="5" fill="rgba(95,211,167,0.28)" stroke="#5fd3a7"/>
-          <rect x="440" y="284" width="132" height="24" rx="5" fill="rgba(95,211,167,0.28)" stroke="#5fd3a7"/>
-          <rect x="586" y="284" width="132" height="24" rx="5" fill="rgba(95,211,167,0.28)" stroke="#5fd3a7"/>
+          <rect x="130" y="266" width="136" height="26" rx="5" fill="rgba(95,211,167,0.28)" stroke="#5fd3a7"/>
+          <rect x="280" y="266" width="136" height="26" rx="5" fill="rgba(95,211,167,0.28)" stroke="#5fd3a7"/>
+          <rect x="430" y="266" width="136" height="26" rx="5" fill="rgba(95,211,167,0.28)" stroke="#5fd3a7"/>
+          <rect x="580" y="266" width="136" height="26" rx="5" fill="rgba(95,211,167,0.28)" stroke="#5fd3a7"/>
           <!-- Middle 2-conflict trap bridging 2nd & 3rd -->
-          <rect x="366" y="324" width="144" height="26" rx="5" fill="#e87a6a"/>
-          <text x="438" y="342" text-anchor="middle" fill="#0b0f17" font-family="ui-monospace,monospace" font-size="13" font-weight="700">2 conflicts (TRAP!)</text>
+          <rect x="334" y="308" width="178" height="28" rx="5" fill="#e87a6a"/>
+          <text x="423" y="327" text-anchor="middle" fill="#0b0f17" font-family="ui-monospace,monospace" font-size="13" font-weight="700">2 conflicts (TRAP!)</text>
           <!-- 3 extra blockers under 1st/2nd and 3rd/4th so top middle two have 3+ conflicts -->
-          <rect x="220" y="364" width="120" height="16" rx="4" fill="rgba(148,163,184,0.22)"/>
-          <rect x="220" y="386" width="120" height="16" rx="4" fill="rgba(148,163,184,0.22)"/>
-          <rect x="220" y="408" width="120" height="16" rx="4" fill="rgba(148,163,184,0.22)"/>
-          <rect x="520" y="364" width="120" height="16" rx="4" fill="rgba(148,163,184,0.22)"/>
-          <rect x="520" y="386" width="120" height="16" rx="4" fill="rgba(148,163,184,0.22)"/>
-          <rect x="520" y="408" width="120" height="16" rx="4" fill="rgba(148,163,184,0.22)"/>
-          <text x="152" y="464" class="body" fill="#e87a6a">Fewest-Conflicts picks red (only 2 conflicts) → max 3 jobs vs OPT 4!</text>
+          <rect x="200" y="352" width="124" height="16" rx="4" fill="rgba(148,163,184,0.22)"/>
+          <rect x="200" y="376" width="124" height="16" rx="4" fill="rgba(148,163,184,0.22)"/>
+          <rect x="200" y="400" width="124" height="16" rx="4" fill="rgba(148,163,184,0.22)"/>
+          <rect x="522" y="352" width="124" height="16" rx="4" fill="rgba(148,163,184,0.22)"/>
+          <rect x="522" y="376" width="124" height="16" rx="4" fill="rgba(148,163,184,0.22)"/>
+          <rect x="522" y="400" width="124" height="16" rx="4" fill="rgba(148,163,184,0.22)"/>
+          <text x="114" y="456" class="body" fill="#e87a6a">Fewest-Conflicts picks red (only 2 conflicts) → max 3 jobs vs OPT 4!</text>
 
-          <rect x="128" y="506" width="624" height="240" rx="14" fill="rgba(110,181,255,0.08)" stroke="rgba(110,181,255,0.35)"/>
-          <text x="156" y="546" class="h2" fill="#6eb5ff">Dual Problem: Interval Partitioning (Min Lecture Halls):</text>
-          <text x="156" y="588" class="body">အလုပ် အားလုံး ကို အခန်းအနည်းဆုံး ခွဲထည့်ချင်ရင် Earliest Finish မဟုတ်ဘဲ:</text>
-          <text x="156" y="630" class="math" fill="#5fd3a7">Sort by Earliest Start + Min-Heap of Room Finish Times!</text>
-          <text x="156" y="674" class="body">Proof: အခန်းအသစ် k ဖွင့်တိုင်း အချိန်တစ်ခုတည်းမှာ အလုပ် k ခု ထပ်နေလို့</text>
-          <text x="156" y="712" class="math" fill="#e4b363">Rooms Used = Depth d (Lower Bound) ⇒ 100% Optimal!</text>
+          <rect x="90" y="496" width="665" height="264" rx="14" fill="rgba(110,181,255,0.08)" stroke="rgba(110,181,255,0.35)"/>
+          <text x="114" y="538" class="h2" fill="#6eb5ff">Dual Problem: Interval Partitioning (Min Lecture Halls):</text>
+          <text x="114" y="582" class="body">အလုပ် အားလုံး ကို အခန်းအနည်းဆုံး ခွဲထည့်ချင်ရင် Earliest Finish မဟုတ်ဘဲ:</text>
+          <text x="114" y="626" class="math" fill="#5fd3a7">Sort by Earliest Start + Min-Heap of Room Finish Times!</text>
+          <text x="114" y="672" class="body">Proof: အခန်းအသစ် k ဖွင့်တိုင်း အချိန်တစ်ခုတည်းမှာ အလုပ် k ခု ထပ်နေလို့</text>
+          <text x="114" y="718" class="math" fill="#e4b363">Rooms Used = Depth d (Lower Bound) ⇒ 100% Optimal!</text>
 
           <!-- Right Plate: Exact Live Lab 5-Job SPT vs EDD Trace -->
-          <rect x="820" y="185" width="690" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(95,211,167,0.36)" stroke-width="1.8"/>
-          <text x="858" y="236" class="tag" fill="#5fd3a7">2. EXACT LIVE LAB TRACE: SPT (L_max=8) VS EDD (L_max=0)</text>
+          <rect x="815" y="174" width="725" height="610" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(95,211,167,0.36)" stroke-width="1.8"/>
+          <text x="845" y="220" class="tag" fill="#5fd3a7">2. EXACT LIVE LAB TRACE: SPT (L_max=8) VS EDD (L_max=0)</text>
 
-          <rect x="858" y="264" width="614" height="224" rx="14" fill="rgba(232,122,106,0.08)" stroke="rgba(232,122,106,0.36)"/>
-          <text x="884" y="302" class="h2" fill="#e87a6a">SPT Heuristic (Shortest Time t first → 8 Inversions!):</text>
-          <text x="884" y="340" class="math" fill="#cbd5e1">J3(t=2,d=9) → f=2, L=0  ·  J5(t=2,d=15) → f=4, L=0</text>
-          <text x="884" y="376" class="math" fill="#cbd5e1">J1(t=3,d=14) → f=7, L=0 ·  J4(t=3,d=8)  → f=10, L=2</text>
-          <text x="884" y="412" class="math" fill="#e87a6a">J2(t=4,d=6)  → f=14, L = 14 − 6 = 8!! (Disaster!)</text>
-          <text x="884" y="458" class="body" fill="#cbd5e1">Urgent deadline d=6 ကို အရှည်ဆုံးမို့ နောက်ဆုံး ချန်ထားမိ!</text>
+          <rect x="845" y="244" width="665" height="234" rx="14" fill="rgba(232,122,106,0.08)" stroke="rgba(232,122,106,0.36)"/>
+          <text x="869" y="284" class="h2" fill="#e87a6a">SPT Heuristic (Shortest Time t first → 8 Inversions!):</text>
+          <text x="869" y="328" class="math" fill="#cbd5e1">J3(t=2,d=9) → f=2, L=0 · J5(t=2,d=15) → f=4, L=0</text>
+          <text x="869" y="366" class="math" fill="#cbd5e1">J1(t=3,d=14) → f=7, L=0 · J4(t=3,d=8) → f=10, L=2</text>
+          <text x="869" y="404" class="math" fill="#e87a6a">J2(t=4,d=6) → f=14, L = 14 − 6 = 8!! (Disaster!)</text>
+          <text x="869" y="452" class="body" fill="#cbd5e1">Urgent deadline d=6 ကို အရှည်ဆုံးမို့ နောက်ဆုံး ချန်ထားမိ!</text>
 
-          <rect x="858" y="510" width="614" height="236" rx="14" fill="rgba(95,211,167,0.08)" stroke="rgba(95,211,167,0.36)"/>
-          <text x="884" y="548" class="h2" fill="#5fd3a7">EDD Optimal (Sort by Deadline d asc → 0 Inversions!):</text>
-          <text x="884" y="586" class="math" fill="#f6f1e7">J2(t=4,d=6)  → f=4 ≤ 6  (L=0) · J4(t=3,d=8)  → f=7 ≤ 8</text>
-          <text x="884" y="622" class="math" fill="#f6f1e7">J3(t=2,d=9)  → f=9 ≤ 9  (L=0) · J1(t=3,d=14) → f=12 ≤ 14</text>
-          <text x="884" y="658" class="math" fill="#5fd3a7">J5(t=2,d=15) → f=14 ≤ 15 (L=0) ⇒ L_max = 0 (ALL ON TIME!)</text>
-          <text x="884" y="708" class="body" fill="#e4b363">Notice: Job duration t ကို လုံးဝ မကြည့်ဘဲ Deadline d တစ်ခုတည်း စီ!</text>
+          <rect x="845" y="496" width="665" height="264" rx="14" fill="rgba(95,211,167,0.08)" stroke="rgba(95,211,167,0.36)"/>
+          <text x="869" y="538" class="h2" fill="#5fd3a7">EDD Optimal (Sort by Deadline d asc → 0 Inversions!):</text>
+          <text x="869" y="582" class="math" fill="#f6f1e7">J2(t=4,d=6) → f=4 ≤ 6 (L=0) · J4(t=3,d=8) → f=7 ≤ 8</text>
+          <text x="869" y="622" class="math" fill="#f6f1e7">J3(t=2,d=9) → f=9 ≤ 9 (L=0) · J1(t=3,d=14) → f=12 ≤ 14</text>
+          <text x="869" y="662" class="math" fill="#5fd3a7">J5(t=2,d=15) → f=14 ≤ 15 (L=0) ⇒ L_max = 0 (ALL ON TIME!)</text>
+          <text x="869" y="718" class="body" fill="#e4b363">Notice: Job duration t ကို လုံးဝ မကြည့်ဘဲ Deadline d တစ်ခုတည်း စီ!</text>
 
-          <rect x="90" y="808" width="1420" height="54" rx="12" fill="rgba(18,24,37,0.75)" stroke="rgba(242,237,228,0.08)"/>
-          <text x="116" y="842" class="cite">Books: Kleinberg &amp; Tardos §4.1 (Interval Partitioning, 11-Job Counterexample) &amp; §4.2 (EDD Scheduling)</text>
+          <rect x="60" y="810" width="1480" height="52" rx="12" fill="rgba(18,24,37,0.75)" stroke="rgba(242,237,228,0.08)"/>
+          <text x="86" y="843" class="cite">Books: Kleinberg &amp; Tardos §4.1 (Interval Partitioning, 11-Job Counterexample) &amp; §4.2 (EDD Scheduling)</text>
         </svg>
 
     - id: s2-exchange-lateness
@@ -601,42 +601,44 @@ lesson:
           <rect width="1600" height="900" fill="url(#grid13b)"/>
 
           <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">PROOF TEMPLATE #2 · EXCHANGE ARGUMENT (KLEINBERG &amp; TARDOS §4.2)</text>
-          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">Minimizing Maximum Lateness: Swapping Adjacent Inversions</text>
+          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="42" font-weight="700">Minimizing Maximum Lateness: Swapping Adjacent Inversions</text>
           <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
 
           <!-- Left Column: Visual Gantt Swap Diagram -->
-          <text x="84" y="232" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="19" font-weight="700">BEFORE SWAP: SCHEDULE O HAS ADJACENT INVERSION (dᵢ &gt; dⱼ)</text>
-          <rect x="84" y="264" width="120" height="58" rx="6" fill="rgba(148,163,184,0.12)" stroke="rgba(148,163,184,0.3)"/>
-          <text x="144" y="299" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16">prefix</text>
-          <rect x="208" y="264" width="210" height="58" rx="6" fill="rgba(232,122,106,0.22)" stroke="#e87a6a" stroke-width="2.2"/>
-          <text x="313" y="290" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">Job i (tᵢ)</text>
-          <text x="313" y="312" text-anchor="middle" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="14">deadline dᵢ (LATER)</text>
-          <rect x="422" y="264" width="160" height="58" rx="6" fill="rgba(110,181,255,0.2)" stroke="#6eb5ff" stroke-width="2.2"/>
-          <text x="502" y="290" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">Job j (tⱼ)</text>
-          <text x="502" y="312" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="14">deadline dⱼ (URGENT)</text>
-          <rect x="586" y="264" width="120" height="58" rx="6" fill="rgba(148,163,184,0.12)" stroke="rgba(148,163,184,0.3)"/>
-          <text x="646" y="299" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16">suffix</text>
-          <text x="582" y="346" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="15">fⱼ = s + tᵢ + tⱼ</text>
+          <text x="76" y="232" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="17.5" font-weight="700">BEFORE SWAP: SCHEDULE O HAS ADJACENT INVERSION (dᵢ &gt; dⱼ)</text>
+          <rect x="76" y="264" width="100" height="58" rx="6" fill="rgba(148,163,184,0.12)" stroke="rgba(148,163,184,0.3)"/>
+          <text x="126" y="299" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">prefix</text>
+          <rect x="180" y="264" width="210" height="58" rx="6" fill="rgba(232,122,106,0.22)" stroke="#e87a6a" stroke-width="2.2"/>
+          <text x="285" y="290" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">Job i (tᵢ)</text>
+          <text x="285" y="312" text-anchor="middle" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="13.5">deadline dᵢ (LATER)</text>
+          <rect x="394" y="264" width="186" height="58" rx="6" fill="rgba(110,181,255,0.2)" stroke="#6eb5ff" stroke-width="2.2"/>
+          <text x="487" y="290" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">Job j (tⱼ)</text>
+          <text x="487" y="312" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="13">deadline dⱼ (URGENT)</text>
+          <rect x="584" y="264" width="100" height="58" rx="6" fill="rgba(148,163,184,0.12)" stroke="rgba(148,163,184,0.3)"/>
+          <text x="634" y="299" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">suffix</text>
+          <line x1="582" y1="252" x2="582" y2="332" stroke="#5fd3a7" stroke-width="2" stroke-dasharray="5 4"/>
+          <text x="582" y="352" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="15">fⱼ = s + tᵢ + tⱼ</text>
 
           <!-- Swap arrow -->
-          <line x1="395" y1="354" x2="395" y2="424" stroke="#e4b363" stroke-width="3" marker-end="url(#ar-ex)"/>
-          <text x="415" y="396" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17" font-weight="700">EXCHANGE (i, j) → (j, i)</text>
+          <line x1="365" y1="358" x2="365" y2="420" stroke="#e4b363" stroke-width="3" marker-end="url(#ar-ex)"/>
+          <text x="385" y="396" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17" font-weight="700">EXCHANGE (i, j) → (j, i)</text>
 
-          <text x="84" y="468" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">AFTER SWAP: SCHEDULE O' (1 FEWER INVERSION, SAME ENDPOINT!)</text>
-          <rect x="84" y="498" width="120" height="58" rx="6" fill="rgba(148,163,184,0.12)" stroke="rgba(148,163,184,0.3)"/>
-          <text x="144" y="533" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16">prefix</text>
-          <rect x="208" y="498" width="160" height="58" rx="6" fill="rgba(95,211,167,0.22)" stroke="#5fd3a7" stroke-width="2.2"/>
-          <text x="288" y="524" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">Job j (tⱼ)</text>
-          <text x="288" y="546" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="14">finishes EARLIER!</text>
-          <rect x="372" y="498" width="210" height="58" rx="6" fill="rgba(228,179,99,0.2)" stroke="#e4b363" stroke-width="2.2"/>
-          <text x="477" y="524" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">Job i (tᵢ)</text>
-          <text x="477" y="546" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="14">f'ᵢ = fⱼ (old end!)</text>
-          <rect x="586" y="498" width="120" height="58" rx="6" fill="rgba(148,163,184,0.12)" stroke="rgba(148,163,184,0.3)"/>
-          <text x="646" y="533" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16">suffix</text>
+          <text x="76" y="468" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17.5" font-weight="700">AFTER SWAP: SCHEDULE O' (1 FEWER INVERSION, SAME ENDPOINT!)</text>
+          <rect x="76" y="498" width="100" height="58" rx="6" fill="rgba(148,163,184,0.12)" stroke="rgba(148,163,184,0.3)"/>
+          <text x="126" y="533" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">prefix</text>
+          <rect x="180" y="498" width="186" height="58" rx="6" fill="rgba(95,211,167,0.22)" stroke="#5fd3a7" stroke-width="2.2"/>
+          <text x="273" y="524" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">Job j (tⱼ)</text>
+          <text x="273" y="546" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="13.5">finishes EARLIER!</text>
+          <rect x="370" y="498" width="210" height="58" rx="6" fill="rgba(228,179,99,0.2)" stroke="#e4b363" stroke-width="2.2"/>
+          <text x="475" y="524" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">Job i (tᵢ)</text>
+          <text x="475" y="546" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="13.5">f'ᵢ = fⱼ (old end!)</text>
+          <rect x="584" y="498" width="100" height="58" rx="6" fill="rgba(148,163,184,0.12)" stroke="rgba(148,163,184,0.3)"/>
+          <text x="634" y="533" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">suffix</text>
 
-          <line x1="582" y1="256" x2="582" y2="574" stroke="#5fd3a7" stroke-width="1.6" stroke-dasharray="5 4"/>
-          <text x="84" y="618" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">• Prefix and suffix completion times are 100% UNCHANGED!</text>
-          <text x="84" y="654" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="20">• Total duration tᵢ + tⱼ is identical before and after swap.</text>
+          <line x1="582" y1="488" x2="582" y2="570" stroke="#5fd3a7" stroke-width="2" stroke-dasharray="5 4"/>
+          <text x="582" y="588" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15">f'ᵢ = fⱼ (same end!)</text>
+          <text x="76" y="636" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19.5">• Prefix and suffix completion times are 100% UNCHANGED!</text>
+          <text x="76" y="672" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="19.5">• Total duration tᵢ + tⱼ is identical before and after swap.</text>
 
           <!-- Vertical Divider -->
           <line x1="768" y1="210" x2="768" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
@@ -658,7 +660,8 @@ lesson:
 
           <line x1="822" y1="642" x2="1500" y2="642" stroke="rgba(242,237,228,0.1)"/>
           <text x="822" y="688" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">4. Repeat at most n(n−1)/2 adjacent swaps:</text>
-          <text x="822" y="726" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">Every inversion vanishes ⇒ O transforms into EDD with L_max(EDD) ≤ L_max(O). Q.E.D.!</text>
+          <text x="822" y="726" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">Every inversion vanishes ⇒ O transforms into EDD</text>
+          <text x="822" y="758" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="20">with L_max(EDD) ≤ L_max(O). Q.E.D.!</text>
 
           <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
           <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: Kleinberg &amp; Tardos §4.2 (Theorem 4.4–4.5) · Jeff Erickson Ch. 4 (Exchange Arguments)</text>
@@ -679,60 +682,60 @@ lesson:
             </pattern>
           </defs>
           <style>
-            .title{font:700 41px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .h2{font:700 23.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .body{font:500 19px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .math{font:700 20px ui-monospace,"SF Mono",Menlo,monospace;fill:#e4b363}
-            .tag{font:700 16px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:1.8px}
-            .cite{font:600 16px system-ui,sans-serif;fill:#94a3b8}
+            .title{font:700 34px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .h2{font:700 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .body{font:500 17px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .math{font:700 16.5px ui-monospace,"SF Mono",Menlo,monospace;fill:#e4b363}
+            .tag{font:700 15.5px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:1.2px}
+            .cite{font:600 15.5px system-ui,sans-serif;fill:#94a3b8}
           </style>
           <rect width="1600" height="900" fill="url(#a13-bg2)"/>
           <rect width="1600" height="900" fill="url(#a13-grid2)"/>
-          <text x="90" y="76" class="tag" fill="#e4b363">RIGOROUS PROOF DETAILS · KLEINBERG &amp; TARDOS LEMMA 4.3–4.4 · ERICKSON CH. 4</text>
-          <text x="90" y="134" class="title">Adjacent Inversion Existence Lemma (KT §4.2) + Scheduling ၄ မျိုး ခွဲခြားဇယား</text>
+          <text x="60" y="72" class="tag" fill="#e4b363">RIGOROUS PROOF DETAILS · KLEINBERG &amp; TARDOS LEMMA 4.3–4.4 · ERICKSON CH. 4</text>
+          <text x="60" y="130" class="title">Adjacent Inversion Existence Lemma (KT §4.2) + Scheduling ၄ မျိုး ခွဲခြားဇယား</text>
 
           <!-- Left Plate: Idle Gap + Adjacent Inversion Lemma -->
-          <rect x="90" y="185" width="705" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(228,179,99,0.36)" stroke-width="1.8"/>
-          <text x="128" y="236" class="tag" fill="#e4b363">1. TWO HIDDEN LEMMAS THAT MAKE EXCHANGE RIGOROUS</text>
+          <rect x="60" y="172" width="725" height="618" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(228,179,99,0.36)" stroke-width="1.8"/>
+          <text x="90" y="218" class="tag" fill="#e4b363">1. TWO HIDDEN LEMMAS THAT MAKE EXCHANGE RIGOROUS</text>
 
-          <rect x="128" y="264" width="629" height="170" rx="14" fill="#0d1320" stroke="rgba(110,181,255,0.35)"/>
-          <text x="156" y="304" class="h2" fill="#6eb5ff">Lemma A (No Idle Time): Gaps Can Always Be Closed</text>
-          <text x="156" y="346" class="body">OPT schedule ထဲမှာ CPU အားနေတဲ့ gap ရှိရင် နောက်အလုပ်တွေ</text>
-          <text x="156" y="384" class="body">ရှေ့ဆွဲကပ်လိုက်တာနဲ့ ပြီးချိန် f_k တိုင်း လျော့ပြီး L_max ဘယ်တော့မှ မတိုး!</text>
-          <text x="156" y="420" class="math" fill="#5fd3a7">⇒ Only need to compare tight, zero-idle permutations!</text>
+          <rect x="90" y="242" width="665" height="184" rx="14" fill="#0d1320" stroke="rgba(110,181,255,0.35)"/>
+          <text x="114" y="280" class="h2" fill="#6eb5ff">Lemma A (No Idle Time): Gaps Can Always Be Closed</text>
+          <text x="114" y="320" class="body">OPT schedule ထဲမှာ CPU အားနေတဲ့ gap ရှိရင် နောက်အလုပ်တွေ</text>
+          <text x="114" y="356" class="body">ရှေ့ဆွဲကပ်လိုက်တာနဲ့ ပြီးချိန် f_k တိုင်း လျော့ပြီး L_max ဘယ်တော့မှ မတိုး!</text>
+          <text x="114" y="398" class="math" fill="#5fd3a7">⇒ Only need to compare tight, zero-idle permutations!</text>
 
-          <rect x="128" y="454" width="629" height="292" rx="14" fill="rgba(184,156,247,0.08)" stroke="rgba(184,156,247,0.35)"/>
-          <text x="156" y="494" class="h2" fill="#b89cf7">Lemma B (Why an ADJACENT Inversion Must Exist):</text>
-          <text x="156" y="536" class="body">Schedule O မှာ inversion ၁ ခုခု ရှိရင် ကပ်ရက် (i, i+1) inversion အမြဲ ရှိ:</text>
-          <text x="156" y="576" class="math" fill="#f6f1e7">Contrapositive (00a): If d₁ ≤ d₂ ≤ … ≤ dₙ for all adjacent</text>
-          <text x="156" y="614" class="math" fill="#5fd3a7">pairs ⇒ by transitivity d_a ≤ d_b for ALL a &lt; b (0 inv!)</text>
-          <text x="156" y="662" class="body" fill="#e4b363">Live Lab Concrete Swap: (J1 d=14, J4 d=8) at t=4..10:</text>
-          <text x="156" y="700" class="math" fill="#5fd3a7">Before: L(J4)=10−8=2 → Swap → After: L(J4)=0, L(J1)=0!</text>
-          <text x="156" y="732" class="body" fill="#94a3b8">Bubble-sort style adjacent swaps strictly decrease #inversions to 0!</text>
+          <rect x="90" y="444" width="665" height="324" rx="14" fill="rgba(184,156,247,0.08)" stroke="rgba(184,156,247,0.35)"/>
+          <text x="114" y="482" class="h2" fill="#b89cf7">Lemma B (Why an ADJACENT Inversion Must Exist):</text>
+          <text x="114" y="522" class="body">Schedule O မှာ inversion ၁ ခုခု ရှိရင် ကပ်ရက် (i, i+1) inversion အမြဲ ရှိ:</text>
+          <text x="114" y="564" class="math" fill="#f6f1e7">Contrapositive (00a): If d₁ ≤ d₂ ≤ … ≤ dₙ for all adjacent</text>
+          <text x="114" y="600" class="math" fill="#5fd3a7">pairs ⇒ by transitivity d_a ≤ d_b for ALL a &lt; b (0 inv!)</text>
+          <text x="114" y="652" class="body" fill="#e4b363">Live Lab Concrete Swap: (J1 d=14, J4 d=8) at t=4..10:</text>
+          <text x="114" y="694" class="math" fill="#5fd3a7">Before: L(J4)=10−8=2 → Swap → After: L(J4)=0, L(J1)=0!</text>
+          <text x="114" y="736" class="body" fill="#94a3b8">Bubble-sort style adjacent swaps strictly decrease #inversions to 0!</text>
 
           <!-- Right Plate: 4-Variant Diagnostic Matrix -->
-          <rect x="825" y="185" width="685" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(95,211,167,0.36)" stroke-width="1.8"/>
-          <text x="863" y="236" class="tag" fill="#5fd3a7">2. SCHEDULING DIAGNOSTIC — CHOOSE THE RIGHT ENGINE!</text>
+          <rect x="815" y="172" width="725" height="618" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(95,211,167,0.36)" stroke-width="1.8"/>
+          <text x="845" y="218" class="tag" fill="#5fd3a7">2. SCHEDULING DIAGNOSTIC — CHOOSE THE RIGHT ENGINE!</text>
 
-          <rect x="863" y="264" width="609" height="106" rx="12" fill="#0d1320" stroke="rgba(95,211,167,0.34)"/>
-          <text x="891" y="300" class="h2" fill="#5fd3a7">1. Max Count of Disjoint Intervals (1 Room)</text>
-          <text x="891" y="340" class="math" fill="#f6f1e7">EFT Greedy · O(n log n) · Proof: Stays Ahead</text>
+          <rect x="845" y="242" width="665" height="110" rx="12" fill="#0d1320" stroke="rgba(95,211,167,0.34)"/>
+          <text x="869" y="280" class="h2" fill="#5fd3a7">1. Max Count of Disjoint Intervals (1 Room)</text>
+          <text x="869" y="322" class="math" fill="#f6f1e7">EFT Greedy · O(n log n) · Proof: Stays Ahead</text>
 
-          <rect x="863" y="384" width="609" height="106" rx="12" fill="#0d1320" stroke="rgba(110,181,255,0.34)"/>
-          <text x="891" y="420" class="h2" fill="#6eb5ff">2. Schedule ALL Intervals in Min Rooms</text>
-          <text x="891" y="460" class="math" fill="#f6f1e7">Earliest Start + Min-Heap · O(n log n) · Depth d</text>
+          <rect x="845" y="366" width="665" height="110" rx="12" fill="#0d1320" stroke="rgba(110,181,255,0.34)"/>
+          <text x="869" y="404" class="h2" fill="#6eb5ff">2. Schedule ALL Intervals in Min Rooms</text>
+          <text x="869" y="446" class="math" fill="#f6f1e7">Earliest Start + Min-Heap · O(n log n) · Depth d</text>
 
-          <rect x="863" y="504" width="609" height="106" rx="12" fill="#0d1320" stroke="rgba(228,179,99,0.36)"/>
-          <text x="891" y="540" class="h2" fill="#e4b363">3. Minimize Max Lateness (1 Machine, All Jobs)</text>
-          <text x="891" y="580" class="math" fill="#f6f1e7">EDD Greedy · O(n log n) · Proof: Exchange (Inv→0)</text>
+          <rect x="845" y="490" width="665" height="110" rx="12" fill="#0d1320" stroke="rgba(228,179,99,0.36)"/>
+          <text x="869" y="528" class="h2" fill="#e4b363">3. Minimize Max Lateness (1 Machine, All Jobs)</text>
+          <text x="869" y="570" class="math" fill="#f6f1e7">EDD Greedy · O(n log n) · Proof: Exchange (Inv→0)</text>
 
-          <rect x="863" y="624" width="609" height="122" rx="12" fill="rgba(232,122,106,0.1)" stroke="rgba(232,122,106,0.4)"/>
-          <text x="891" y="662" class="h2" fill="#e87a6a">4. Weighted Interval Max Profit (Weights wᵢ)</text>
-          <text x="891" y="702" class="math" fill="#e87a6a">GREEDY FAILS! → Module 5 DP: O(n log n)!</text>
-          <text x="891" y="734" class="body">OPT(j) = max(wⱼ + OPT(p(j)), OPT(j − 1)) — Lesson 16!</text>
+          <rect x="845" y="614" width="665" height="154" rx="12" fill="rgba(232,122,106,0.1)" stroke="rgba(232,122,106,0.4)"/>
+          <text x="869" y="652" class="h2" fill="#e87a6a">4. Weighted Interval Max Profit (Weights wᵢ)</text>
+          <text x="869" y="694" class="math" fill="#e87a6a">GREEDY FAILS! → Module 5 DP: O(n log n)!</text>
+          <text x="869" y="736" class="body">OPT(j) = max(wⱼ + OPT(p(j)), OPT(j − 1)) — Lesson 16!</text>
 
-          <rect x="90" y="808" width="1420" height="54" rx="12" fill="rgba(18,24,37,0.75)" stroke="rgba(242,237,228,0.08)"/>
-          <text x="116" y="842" class="cite">Books: Kleinberg &amp; Tardos §4.1–4.2 (Lemmas 4.3–4.4) &amp; §6.1 · CLRS 4e §15.1–15.2</text>
+          <rect x="60" y="812" width="1480" height="52" rx="12" fill="rgba(18,24,37,0.75)" stroke="rgba(242,237,228,0.08)"/>
+          <text x="86" y="845" class="cite">Books: Kleinberg &amp; Tardos §4.1–4.2 (Lemmas 4.3–4.4) &amp; §6.1 · CLRS 4e §15.1–15.2</text>
         </svg>
 
     - id: s3-engineering-limits
@@ -779,13 +782,13 @@ lesson:
 
           <!-- Counterexample Diagram -->
           <line x1="822" y1="516" x2="1488" y2="516" stroke="rgba(242,237,228,0.22)" stroke-width="1.5"/>
-          <rect x="830" y="330" width="280" height="44" rx="7" fill="rgba(232,122,106,0.25)" stroke="#e87a6a" stroke-width="2.2"/>
-          <text x="970" y="358" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">Job 1 [0, 4] · weight = $2</text>
-          <rect x="1150" y="330" width="280" height="44" rx="7" fill="rgba(232,122,106,0.25)" stroke="#e87a6a" stroke-width="2.2"/>
-          <text x="1290" y="358" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">Job 3 [5, 9] · weight = $2</text>
+          <rect x="822" y="330" width="316" height="46" rx="7" fill="rgba(232,122,106,0.25)" stroke="#e87a6a" stroke-width="2.2"/>
+          <text x="980" y="359" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">Job 1 [0, 4] · weight = $2</text>
+          <rect x="1166" y="330" width="316" height="46" rx="7" fill="rgba(232,122,106,0.25)" stroke="#e87a6a" stroke-width="2.2"/>
+          <text x="1324" y="359" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">Job 3 [5, 9] · weight = $2</text>
 
-          <rect x="920" y="416" width="420" height="48" rx="7" fill="rgba(95,211,167,0.25)" stroke="#5fd3a7" stroke-width="2.6"/>
-          <text x="1130" y="446" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">Job 2 [2, 7] · weight = $100  (OPT!)</text>
+          <rect x="922" y="416" width="460" height="48" rx="7" fill="rgba(95,211,167,0.25)" stroke="#5fd3a7" stroke-width="2.6"/>
+          <text x="1152" y="446" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="18.5" font-weight="700">Job 2 [2, 7] · weight = $100 (OPT!)</text>
 
           <text x="822" y="576" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="20" font-weight="700">EFT Greedy picks Job 1 + Job 3 = $4</text>
           <text x="822" y="616" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">True Optimum picks Job 2 alone = $100!</text>

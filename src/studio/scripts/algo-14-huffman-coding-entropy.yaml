@@ -604,55 +604,55 @@ lesson:
             </pattern>
           </defs>
           <style>
-            .title{font:700 41px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .h2{font:700 23.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .body{font:500 19px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .math{font:700 20px ui-monospace,"SF Mono",Menlo,monospace;fill:#e4b363}
-            .tag{font:700 16px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:1.8px}
+            .title{font:700 34px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .h2{font:700 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .body{font:500 17.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .math{font:700 16px ui-monospace,"SF Mono",Menlo,monospace;fill:#e4b363}
+            .tag{font:700 15px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:1.2px}
             .cite{font:600 16px system-ui,sans-serif;fill:#94a3b8}
           </style>
           <rect width="1600" height="900" fill="url(#a14-bg1)"/>
           <rect width="1600" height="900" fill="url(#a14-grid1)"/>
           <text x="90" y="76" class="tag" fill="#e4b363">CONCRETE MIN-HEAP TRACE &amp; DOUBLE COUNTING · CLRS §15.3 FIG. 15.5</text>
-          <text x="90" y="134" class="title">CLRS 6-Symbol Min-Heap 5-Step Merge Trace — နဲ့ B(T) = Σ Internal Sums = 224 Bits</text>
+          <text x="90" y="132" class="title">CLRS 6-Symbol Min-Heap 5-Step Merge Trace — နဲ့ B(T) = Σ Internal Sums = 224 Bits</text>
 
           <!-- Left Plate: 5-Step Priority Queue Trace -->
           <rect x="90" y="185" width="730" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(95,211,167,0.36)" stroke-width="1.8"/>
           <text x="128" y="236" class="tag" fill="#5fd3a7">1. STEP-BY-STEP MIN-HEAP EXECUTION (n − 1 = 5 MERGES)</text>
 
           <rect x="126" y="264" width="658" height="350" rx="14" fill="#0d1320" stroke="rgba(242,237,228,0.1)"/>
-          <text x="150" y="302" class="math" fill="#94a3b8">Step   Pop 2 Mins        Sum    Min-Heap After Push</text>
+          <text x="146" y="302" class="math" fill="#94a3b8">Step</text><text x="206" y="302" class="math" fill="#94a3b8">Pop 2 Mins</text><text x="392" y="302" text-anchor="end" class="math" fill="#94a3b8">Sum</text><text x="414" y="302" class="math" fill="#94a3b8">Min-Heap After Push</text>
           <line x1="146" y1="316" x2="764" y2="316" stroke="rgba(242,237,228,0.15)"/>
-          <text x="150" y="352" class="math" fill="#cbd5e1">Init   —                  —     [f:5, e:9, c:12, b:13, d:16, a:45]</text>
-          <text x="150" y="392" class="math" fill="#6eb5ff">  1    f(5) + e(9)       14     [c:12, b:13, (14), d:16, a:45]</text>
-          <text x="150" y="432" class="math" fill="#6eb5ff">  2    c(12) + b(13)     25     [(14), d:16, (25), a:45]</text>
-          <text x="150" y="472" class="math" fill="#e4b363">  3    (14) + d(16)      30     [(25), (30), a:45]</text>
-          <text x="150" y="512" class="math" fill="#e4b363">  4    (25) + (30)       55     [a:45, (55)]</text>
-          <text x="150" y="552" class="math" fill="#5fd3a7">  5    a(45) + (55)     100     [(100) — COMPLETE TREE!]</text>
+          <text x="146" y="352" class="math" fill="#cbd5e1">Init</text><text x="206" y="352" class="math" fill="#cbd5e1">—</text><text x="392" y="352" text-anchor="end" class="math" fill="#cbd5e1">—</text><text x="414" y="352" class="math" fill="#cbd5e1">[f:5, e:9, c:12, b:13, d:16, a:45]</text>
+          <text x="146" y="392" class="math" fill="#6eb5ff">1</text><text x="206" y="392" class="math" fill="#6eb5ff">f(5) + e(9)</text><text x="392" y="392" text-anchor="end" class="math" fill="#6eb5ff">14</text><text x="414" y="392" class="math" fill="#6eb5ff">[c:12, b:13, (14), d:16, a:45]</text>
+          <text x="146" y="432" class="math" fill="#6eb5ff">2</text><text x="206" y="432" class="math" fill="#6eb5ff">c(12) + b(13)</text><text x="392" y="432" text-anchor="end" class="math" fill="#6eb5ff">25</text><text x="414" y="432" class="math" fill="#6eb5ff">[(14), d:16, (25), a:45]</text>
+          <text x="146" y="472" class="math" fill="#e4b363">3</text><text x="206" y="472" class="math" fill="#e4b363">(14) + d(16)</text><text x="392" y="472" text-anchor="end" class="math" fill="#e4b363">30</text><text x="414" y="472" class="math" fill="#e4b363">[(25), (30), a:45]</text>
+          <text x="146" y="512" class="math" fill="#e4b363">4</text><text x="206" y="512" class="math" fill="#e4b363">(25) + (30)</text><text x="392" y="512" text-anchor="end" class="math" fill="#e4b363">55</text><text x="414" y="512" class="math" fill="#e4b363">[a:45, (55)]</text>
+          <text x="146" y="552" class="math" fill="#5fd3a7">5</text><text x="206" y="552" class="math" fill="#5fd3a7">a(45) + (55)</text><text x="392" y="552" text-anchor="end" class="math" fill="#5fd3a7">100</text><text x="414" y="552" class="math" fill="#5fd3a7">[(100) — COMPLETE TREE!]</text>
           <line x1="146" y1="572" x2="764" y2="572" stroke="rgba(242,237,228,0.15)"/>
-          <text x="150" y="600" class="math" fill="#5fd3a7">Sum of Internal Merges = 14 + 25 + 30 + 55 + 100 = 224 bits!</text>
+          <text x="146" y="600" class="math" fill="#5fd3a7">Sum of Internal Merges = 14 + 25 + 30 + 55 + 100 = 224 bits!</text>
 
           <rect x="126" y="632" width="658" height="114" rx="14" fill="rgba(95,211,167,0.08)" stroke="rgba(95,211,167,0.34)"/>
-          <text x="152" y="670" class="h2" fill="#5fd3a7">Verify Leaf Depth Formula B(T) = Σ freq · depth:</text>
-          <text x="152" y="712" class="math" fill="#f6f1e7">45·1 + 13·3 + 12·3 + 16·3 + 9·4 + 5·4 = 224 bits!</text>
+          <text x="150" y="670" class="h2" fill="#5fd3a7">Verify Leaf Depth Formula B(T) = Σ freq · depth:</text>
+          <text x="150" y="712" class="math" style="font-size:17.5px" fill="#f6f1e7">45·1 + 13·3 + 12·3 + 16·3 + 9·4 + 5·4 = 224 bits!</text>
 
           <!-- Right Plate: Double-Counting Identity & Full Binary Tree Lemma -->
           <rect x="845" y="185" width="665" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(228,179,99,0.36)" stroke-width="1.8"/>
-          <text x="883" y="236" class="tag" fill="#e4b363">2. WHY Σ INTERNAL SUMS == Σ LEAF·DEPTH (DOUBLE COUNTING)</text>
+          <text x="883" y="236" class="tag" style="font-size:14.5px;letter-spacing:0.8px" fill="#e4b363">2. WHY Σ INTERNAL SUMS == Σ LEAF·DEPTH (DOUBLE COUNTING)</text>
 
           <rect x="883" y="264" width="590" height="224" rx="14" fill="#0d1320" stroke="rgba(110,181,255,0.35)"/>
-          <text x="911" y="304" class="h2" fill="#6eb5ff">Every Merge Pushes Subtree Leaves +1 Bit Deeper:</text>
-          <text x="911" y="348" class="body">• Leaf f (freq 5) ဟာ merge 14, 30, 55, 100 — 4 ခါ ပါဝင်</text>
-          <text x="911" y="388" class="body">  ⇒ သူ့ weight 5 ကို စုစုပေါင်း 4 ခါ (= depth 4!) ထည့်ပေါင်း!</text>
-          <text x="911" y="428" class="body">• Leaf a (freq 45) ဟာ merge 100 မှာ 1 ခါသာ ပါ (= depth 1!)</text>
-          <text x="911" y="466" class="math" fill="#5fd3a7">⇒ Code ထဲ tree မဆောက်ဘဲ totalBits += sum ဖြင့် တိတိကျကျ ရ!</text>
+          <text x="903" y="304" class="h2" fill="#6eb5ff">Every Merge Pushes Subtree Leaves +1 Bit Deeper:</text>
+          <text x="903" y="348" class="body">• Leaf f (freq 5) ဟာ merge 14, 30, 55, 100 — 4 ခါ ပါဝင်</text>
+          <text x="903" y="388" class="body">  ⇒ သူ့ weight 5 ကို စုစုပေါင်း 4 ခါ (= depth 4!) ထည့်ပေါင်း!</text>
+          <text x="903" y="428" class="body">• Leaf a (freq 45) ဟာ merge 100 မှာ 1 ခါသာ ပါ (= depth 1!)</text>
+          <text x="903" y="466" class="math" style="font-size:15.5px" fill="#5fd3a7">⇒ Code ထဲ tree မဆောက်ဘဲ totalBits += sum ဖြင့် တိကျစွာ ရ!</text>
 
           <rect x="883" y="510" width="590" height="236" rx="14" fill="rgba(184,156,247,0.08)" stroke="rgba(184,156,247,0.35)"/>
-          <text x="911" y="550" class="h2" fill="#b89cf7">Full Binary Tree Lemma (Needed Before Lemma 15.2!):</text>
-          <text x="911" y="594" class="body">Optimal prefix-free tree မှာ child ၁ ခုတည်း ရှိတဲ့ internal node</text>
-          <text x="911" y="632" class="body">လုံးဝ မရှိနိုင် (ရှိရင် ဖယ်ချလိုက်တာနဲ့ အောက်က leaf အားလုံး −1 bit!)</text>
-          <text x="911" y="676" class="math" fill="#e4b363">⇒ Every deepest leaf MUST have a sibling at depth d_max!</text>
-          <text x="911" y="718" class="body" fill="#cbd5e1">အဲဒီ ညီအစ်ကို (a, b) ကို အနည်းဆုံး (x, y) နဲ့ လဲပြတာ Lemma 15.2 ပါ!</text>
+          <text x="903" y="550" class="h2" fill="#b89cf7">Full Binary Tree Lemma (Needed Before Lemma 15.2!):</text>
+          <text x="903" y="594" class="body">Optimal prefix-free tree မှာ child ၁ ခုတည်း ရှိတဲ့ internal node</text>
+          <text x="903" y="632" class="body">လုံးဝ မရှိနိုင် (ရှိရင် ဖယ်ချလိုက်တာနဲ့ အောက်က leaf အားလုံး −1 bit!)</text>
+          <text x="903" y="676" class="math" fill="#e4b363">⇒ Every deepest leaf MUST have a sibling at depth d_max!</text>
+          <text x="903" y="718" class="body" fill="#cbd5e1">အဲဒီ ညီအစ်ကို (a, b) ကို အနည်းဆုံး (x, y) နဲ့ လဲပြတာ Lemma 15.2 ပါ!</text>
 
           <rect x="90" y="808" width="1420" height="54" rx="12" fill="rgba(18,24,37,0.75)" stroke="rgba(242,237,228,0.08)"/>
           <text x="116" y="842" class="cite">Books: CLRS 4e §15.3 (Figure 15.5 Execution Trace &amp; Full Tree Lemma) · Kleinberg &amp; Tardos §4.8</text>
@@ -750,47 +750,47 @@ lesson:
             </pattern>
           </defs>
           <style>
-            .title{font:700 41px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .h2{font:700 23.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .body{font:500 19px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .math{font:700 19.5px ui-monospace,"SF Mono",Menlo,monospace;fill:#e4b363}
-            .tag{font:700 16px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:1.8px}
+            .title{font:700 34px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .h2{font:700 22.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
+            .body{font:500 17.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .math{font:700 16.5px ui-monospace,"SF Mono",Menlo,monospace;fill:#e4b363}
+            .tag{font:700 16px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:1.6px}
             .cite{font:600 16px system-ui,sans-serif;fill:#94a3b8}
           </style>
           <rect width="1600" height="900" fill="url(#a14-bg2)"/>
           <rect width="1600" height="900" fill="url(#a14-grid2)"/>
           <text x="90" y="76" class="tag" fill="#e4b363">EXACT ENTROPY CALCULATION &amp; CANONICAL CODES · SHANNON (1948) · RFC 1951</text>
-          <text x="90" y="134" class="title">Shannon 222.0 Bits လက်တွက် တွက်ချက်မှု + Kraft Interval Proof &amp; Canonical Huffman</text>
+          <text x="90" y="132" class="title">Shannon 222.0 Bits လက်တွက် တွက်ချက်မှု + Kraft Interval Proof &amp; Canonical Huffman</text>
 
           <!-- Left Plate: Concrete Shannon Entropy Calculation -->
           <rect x="90" y="185" width="715" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(184,156,247,0.36)" stroke-width="1.8"/>
           <text x="128" y="236" class="tag" fill="#b89cf7">1. HAND-CALCULATING SHANNON LIMIT ON CLRS 6 SYMBOLS</text>
 
           <rect x="126" y="264" width="643" height="360" rx="14" fill="#0d1320" stroke="rgba(242,237,228,0.1)"/>
-          <text x="150" y="302" class="math" fill="#94a3b8">Sym   pᵢ    Ideal −log₂(pᵢ)   Huff ℓᵢ   Freq × Ideal</text>
+          <text x="148" y="302" class="math" fill="#94a3b8">Sym</text><text x="252" y="302" text-anchor="end" class="math" fill="#94a3b8">pᵢ</text><text x="440" y="302" text-anchor="end" class="math" fill="#94a3b8">Ideal −log₂(pᵢ)</text><text x="560" y="302" text-anchor="end" class="math" fill="#94a3b8">Huff ℓᵢ</text><text x="746" y="302" text-anchor="end" class="math" fill="#94a3b8">Freq × Ideal</text>
           <line x1="146" y1="316" x2="748" y2="316" stroke="rgba(242,237,228,0.15)"/>
-          <text x="150" y="352" class="math" fill="#5fd3a7"> a   0.45      1.152 bits       1       51.84 bits</text>
-          <text x="150" y="390" class="math" fill="#cbd5e1"> d   0.16      2.644 bits       3       42.30 bits</text>
-          <text x="150" y="428" class="math" fill="#cbd5e1"> b   0.13      2.943 bits       3       38.26 bits</text>
-          <text x="150" y="466" class="math" fill="#cbd5e1"> c   0.12      3.059 bits       3       36.71 bits</text>
-          <text x="150" y="504" class="math" fill="#6eb5ff"> e   0.09      3.474 bits       4       31.27 bits</text>
-          <text x="150" y="542" class="math" fill="#6eb5ff"> f   0.05      4.322 bits       4       21.61 bits</text>
+          <text x="156" y="352" class="math" fill="#5fd3a7">a</text><text x="252" y="352" text-anchor="end" class="math" fill="#5fd3a7">0.45</text><text x="440" y="352" text-anchor="end" class="math" fill="#5fd3a7">1.152 bits</text><text x="546" y="352" text-anchor="end" class="math" fill="#5fd3a7">1</text><text x="746" y="352" text-anchor="end" class="math" fill="#5fd3a7">51.84 bits</text>
+          <text x="156" y="390" class="math" fill="#cbd5e1">d</text><text x="252" y="390" text-anchor="end" class="math" fill="#cbd5e1">0.16</text><text x="440" y="390" text-anchor="end" class="math" fill="#cbd5e1">2.644 bits</text><text x="546" y="390" text-anchor="end" class="math" fill="#cbd5e1">3</text><text x="746" y="390" text-anchor="end" class="math" fill="#cbd5e1">42.30 bits</text>
+          <text x="156" y="428" class="math" fill="#cbd5e1">b</text><text x="252" y="428" text-anchor="end" class="math" fill="#cbd5e1">0.13</text><text x="440" y="428" text-anchor="end" class="math" fill="#cbd5e1">2.943 bits</text><text x="546" y="428" text-anchor="end" class="math" fill="#cbd5e1">3</text><text x="746" y="428" text-anchor="end" class="math" fill="#cbd5e1">38.26 bits</text>
+          <text x="156" y="466" class="math" fill="#cbd5e1">c</text><text x="252" y="466" text-anchor="end" class="math" fill="#cbd5e1">0.12</text><text x="440" y="466" text-anchor="end" class="math" fill="#cbd5e1">3.059 bits</text><text x="546" y="466" text-anchor="end" class="math" fill="#cbd5e1">3</text><text x="746" y="466" text-anchor="end" class="math" fill="#cbd5e1">36.71 bits</text>
+          <text x="156" y="504" class="math" fill="#6eb5ff">e</text><text x="252" y="504" text-anchor="end" class="math" fill="#6eb5ff">0.09</text><text x="440" y="504" text-anchor="end" class="math" fill="#6eb5ff">3.474 bits</text><text x="546" y="504" text-anchor="end" class="math" fill="#6eb5ff">4</text><text x="746" y="504" text-anchor="end" class="math" fill="#6eb5ff">31.27 bits</text>
+          <text x="156" y="542" class="math" fill="#6eb5ff">f</text><text x="252" y="542" text-anchor="end" class="math" fill="#6eb5ff">0.05</text><text x="440" y="542" text-anchor="end" class="math" fill="#6eb5ff">4.322 bits</text><text x="546" y="542" text-anchor="end" class="math" fill="#6eb5ff">4</text><text x="746" y="542" text-anchor="end" class="math" fill="#6eb5ff">21.61 bits</text>
           <line x1="146" y1="564" x2="748" y2="564" stroke="rgba(242,237,228,0.15)"/>
-          <text x="150" y="598" class="math" fill="#b89cf7">TOTAL SHANNON LIMIT = 222.0 bits (2.220/sym) vs Huff 224!</text>
+          <text x="148" y="598" class="math" fill="#b89cf7">TOTAL SHANNON LIMIT = 222.0 bits (2.220/sym) vs Huff 224!</text>
 
           <rect x="126" y="642" width="643" height="104" rx="14" fill="rgba(184,156,247,0.09)" stroke="rgba(184,156,247,0.34)"/>
-          <text x="152" y="680" class="h2" fill="#e4b363">Gap = 224 − 222.0 = 2.0 bits (0.9% overhead ONLY!)</text>
-          <text x="152" y="718" class="body">Ideal bits တွေက ဒသမကိန်းဖြစ်ပြီး Huffman က integer bit သာ ပေးရလို့ပါ!</text>
+          <text x="148" y="680" class="h2" fill="#e4b363">Gap = 224 − 222.0 = 2.0 bits (0.9% overhead ONLY!)</text>
+          <text x="148" y="718" class="body">Ideal bits တွေက ဒသမကိန်းဖြစ်ပြီး Huffman က integer bit သာ ပေးရလို့ပါ!</text>
 
           <!-- Right Plate: Kraft Interval Proof + Canonical Reconstruction -->
           <rect x="835" y="185" width="675" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(110,181,255,0.36)" stroke-width="1.8"/>
           <text x="873" y="236" class="tag" fill="#6eb5ff">2. KRAFT PROOF &amp; CANONICAL HUFFMAN RECONSTRUCTION</text>
 
           <rect x="873" y="264" width="600" height="196" rx="14" fill="#0d1320" stroke="rgba(95,211,167,0.34)"/>
-          <text x="901" y="304" class="h2" fill="#5fd3a7">Why Kraft–McMillan Σ 2⁻ˡ ≤ 1 Always Holds:</text>
-          <text x="901" y="346" class="body">• Root ကို unit interval [0, 1) (အကျယ် 1) လို့ သတ်မှတ်ပါ</text>
-          <text x="901" y="384" class="body">• Depth ℓ ရှိ Leaf တိုင်းက အကျယ် 2⁻ˡ ရှိတဲ့ မထပ်တဲ့ အပိုင်း ယူ!</text>
-          <text x="901" y="424" class="math" fill="#e4b363">Disjoint intervals inside [0, 1) ⇒ Σ 2⁻ˡ ≤ 1! Q.E.D.</text>
+          <text x="898" y="304" class="h2" fill="#5fd3a7">Why Kraft–McMillan Σ 2⁻ˡ ≤ 1 Always Holds:</text>
+          <text x="898" y="346" class="body">• Root ကို unit interval [0, 1) (အကျယ် 1) လို့ သတ်မှတ်ပါ</text>
+          <text x="898" y="384" class="body">• Depth ℓ ရှိ Leaf တိုင်းက အကျယ် 2⁻ˡ ရှိတဲ့ မထပ်တဲ့ အပိုင်း ယူ!</text>
+          <text x="898" y="424" class="math" fill="#e4b363">Disjoint intervals inside [0, 1) ⇒ Σ 2⁻ˡ ≤ 1! Q.E.D.</text>
 
           <rect x="873" y="482" width="600" height="264" rx="14" fill="rgba(228,179,99,0.08)" stroke="rgba(228,179,99,0.34)"/>
           <text x="901" y="522" class="h2" fill="#e4b363">Canonical Huffman (Send ONLY 6 Lengths!):</text>

@@ -423,7 +423,7 @@ lesson:
       content: |
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
           <style>
-            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .bg{fill:#090f1d}.title{font:700 36px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
             .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
             .body{font:500 21px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
             .big{font:800 54px ui-monospace,monospace}
@@ -473,7 +473,7 @@ lesson:
       content: |
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
           <style>
-            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .bg{fill:#090f1d}.title{font:700 36px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
             .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
             .body{font:500 21px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
             .math{font:800 30px ui-monospace,monospace;fill:#fde047}
@@ -492,32 +492,32 @@ lesson:
           <rect x="90" y="195" width="740" height="580" rx="24" fill="#111d35" stroke="#38bdf8" stroke-width="2.5"/>
           <text x="130" y="248" class="tag" fill="#38bdf8">1. VISUAL HALVING: log₂(16) = 4</text>
           <g class="st1">
-            <rect x="130" y="280" width="640" height="54" rx="10" fill="#1d4ed8"/>
-            <text x="450" y="315" text-anchor="middle" class="h2">16 elements (Start)</text>
+            <rect x="130" y="276" width="640" height="58" rx="10" fill="#1d4ed8"/>
+            <text x="450" y="311" text-anchor="middle" class="h2" style="font-size:22px">16 elements (Start)</text>
           </g>
           <g class="st2">
-            <rect x="130" y="352" width="320" height="54" rx="10" fill="#0284c7"/>
-            <text x="290" y="387" text-anchor="middle" class="h2">8</text>
-            <text x="475" y="387" class="body" fill="#7dd3fc">← Cut 1 (÷ 2)</text>
+            <rect x="130" y="348" width="320" height="58" rx="10" fill="#0284c7"/>
+            <text x="290" y="381" text-anchor="middle" class="h2" style="font-size:22px;font-family:ui-monospace,monospace">8</text>
+            <text x="475" y="384" class="body" fill="#7dd3fc">← Cut 1 (÷ 2)</text>
           </g>
           <g class="st3">
-            <rect x="130" y="424" width="160" height="54" rx="10" fill="#0d9488"/>
-            <text x="210" y="459" text-anchor="middle" class="h2">4</text>
-            <text x="315" y="459" class="body" fill="#5eead4">← Cut 2 (÷ 2)</text>
+            <rect x="130" y="420" width="160" height="58" rx="10" fill="#0d9488"/>
+            <text x="210" y="453" text-anchor="middle" class="h2" style="font-size:22px;font-family:ui-monospace,monospace">4</text>
+            <text x="315" y="456" class="body" fill="#5eead4">← Cut 2 (÷ 2)</text>
           </g>
           <g class="st4">
-            <rect x="130" y="496" width="80" height="54" rx="10" fill="#16a34a"/>
-            <text x="170" y="531" text-anchor="middle" class="h2">2</text>
-            <text x="235" y="531" class="body" fill="#86efac">← Cut 3 (÷ 2)</text>
+            <rect x="130" y="492" width="80" height="58" rx="10" fill="#16a34a"/>
+            <text x="170" y="525" text-anchor="middle" class="h2" style="font-size:22px;font-family:ui-monospace,monospace">2</text>
+            <text x="235" y="528" class="body" fill="#86efac">← Cut 3 (÷ 2)</text>
           </g>
           <g class="st5">
-            <rect x="130" y="568" width="44" height="54" rx="10" fill="#f59e0b"/>
-            <text x="152" y="603" text-anchor="middle" class="h2" fill="#090f1d">1</text>
-            <text x="198" y="603" class="body" fill="#fde047">← Cut 4 (÷ 2) · DONE! 2⁴ = 16 ⇔ log₂(16) = 4</text>
+            <rect x="130" y="564" width="44" height="58" rx="10" fill="#f59e0b"/>
+            <text x="152" y="597" text-anchor="middle" class="h2" style="font-size:22px;font-family:ui-monospace,monospace" fill="#090f1d">1</text>
+            <text x="198" y="600" class="body" fill="#fde047">← Cut 4 (÷ 2) · DONE! 2⁴ = 16 ⇔ log₂(16) = 4</text>
           </g>
-          <rect x="130" y="648" width="660" height="98" rx="14" fill="#0d1729" stroke="#4ade80" stroke-width="2"/>
-          <text x="160" y="692" class="h2" fill="#4ade80">n = 1,000,000,000 (၁ ဘီလီယံ) ဆိုရင်တောင်…</text>
-          <text x="160" y="730" class="body">2³⁰ ≈ 1.07 × 10⁹ → အဆင့် ၃၀ တည်းနဲ့ ၁ ခုတည်း ရောက်သွား!</text>
+          <rect x="130" y="644" width="660" height="108" rx="14" fill="#0d1729" stroke="#4ade80" stroke-width="2"/>
+          <text x="160" y="688" class="h2" style="font-size:24px" fill="#4ade80">n = 1,000,000,000 (၁ ဘီလီယံ) ဆိုရင်တောင်…</text>
+          <text x="160" y="728" class="body" style="font-size:19.5px">2³⁰ ≈ 1.07 × 10⁹ → အဆင့် ၃၀ တည်းနဲ့ ၁ ခုတည်း ရောက်သွား!</text>
 
           <rect x="870" y="195" width="640" height="580" rx="24" fill="#111d35" stroke="#a78bfa" stroke-width="2.5"/>
           <text x="910" y="248" class="tag" fill="#c4b5fd">2. WHY WE DROP THE BASE IN Θ(log n)</text>
@@ -525,7 +525,7 @@ lesson:
           <rect x="910" y="335" width="560" height="195" rx="16" fill="#0d1729" stroke="#a78bfa" stroke-width="2"/>
           <text x="940" y="388" class="math" style="font-size:24px" fill="#cbd5e1">Let x = log_a(n)  ⇒  a^x = n</text>
           <text x="940" y="438" class="math" style="font-size:24px" fill="#7dd3fc">Take log_b:  x · log_b(a) = log_b(n)</text>
-          <text x="940" y="496" class="math" style="font-size:27px" fill="#fde047">log_a(n) = (1 / log_b(a)) · log_b(n)</text>
+          <text x="936" y="496" class="math" style="font-size:22px" fill="#fde047">log_a(n) = (1 / log_b(a)) · log_b(n)</text>
 
           <text x="910" y="585" class="h2" fill="#4ade80">Constant Factor တစ်ခုပဲ ကွာတယ်!</text>
           <text x="910" y="635" class="body">• log₂(n) = 3.322 × log₁₀(n)</text>
@@ -542,7 +542,7 @@ lesson:
       content: |
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
           <style>
-            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .bg{fill:#090f1d}.title{font:700 36px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
             .h2{font:700 26px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
             .body{font:500 19px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
             .math{font:700 21px ui-monospace,monospace;fill:#fde047}
@@ -612,10 +612,10 @@ lesson:
           <text x="1092" y="555" class="body">အပေါ်နဲ့ အောက် နှစ်ဖက်ညှပ်ပြီး</text>
           <text x="1092" y="586" class="body">တိကျတဲ့ တိုးနှုန်း (O ∩ Ω) ကို ပြ</text>
 
-          <rect x="90" y="645" width="1420" height="135" rx="20" fill="#261717" stroke="#f59e0b" stroke-width="2.5"/>
-          <text x="130" y="692" class="h2" fill="#fde047">အများဆုံး မှားတတ်တဲ့ အယူအဆ (CLRS Ch. 3.1 Warning):</text>
-          <text x="130" y="738" class="body">Big-O ဟာ “Worst-Case” မဟုတ်ပါ!  Best Case ကိုလည်း O, Ω, Θ နဲ့ ပြောနိုင်သလို Worst Case ကိုလည်း O, Ω, Θ နဲ့ ပြောနိုင်တယ်။</text>
-          <text x="130" y="766" class="body" fill="#94a3b8">ဥပမာ: Insertion Sort ရဲ့ Worst Case က Θ(n²) ဖြစ်ပြီး Best Case က Θ(n) ဖြစ်တယ် — Input တိုင်းက O(n²) ထဲ ဝင်တယ်။</text>
+          <rect x="90" y="640" width="1420" height="148" rx="20" fill="#261717" stroke="#f59e0b" stroke-width="2.5"/>
+          <text x="130" y="684" class="h2" fill="#fde047">အများဆုံး မှားတတ်တဲ့ အယူအဆ (CLRS Ch. 3.1 Warning):</text>
+          <text x="130" y="726" class="body">Big-O ဟာ “Worst-Case” မဟုတ်ပါ! Best Case ကိုလည်း O, Ω, Θ နဲ့ ပြောနိုင်သလို Worst Case ကိုလည်း O, Ω, Θ နဲ့ ပြောနိုင်တယ်။</text>
+          <text x="130" y="764" class="body" fill="#94a3b8">ဥပမာ: Insertion Sort ရဲ့ Worst Case က Θ(n²) ဖြစ်ပြီး Best Case က Θ(n) ဖြစ်တယ် — Input တိုင်းက O(n²) ထဲ ဝင်တယ်။</text>
 
           <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
           <text x="116" y="844" class="cite">Books: Donald E. Knuth, "Big Omicron and Big Omega and Big Theta" (1976) · CLRS 4th ed., Ch. 3.1–3.2</text>
@@ -627,7 +627,7 @@ lesson:
       content: |
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
           <style>
-            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .bg{fill:#090f1d}.title{font:700 36px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
             .h2{font:700 26px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
             .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
             .mono{font:700 22px ui-monospace,monospace}
@@ -697,7 +697,7 @@ lesson:
       content: |
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
           <style>
-            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .bg{fill:#090f1d}.title{font:700 36px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
             .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
             .body{font:500 21px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
             .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
@@ -750,7 +750,7 @@ lesson:
       content: |
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
           <style>
-            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .bg{fill:#090f1d}.title{font:700 36px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
             .h2{font:700 26px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
             .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
             .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
@@ -787,7 +787,7 @@ lesson:
           <text x="860" y="600" class="h2" fill="#f8fafc">• Kleinberg–Tardos &amp; GKP</text>
           <text x="884" y="635" class="body">Algorithm Design Ch. 2 · Concrete Mathematics Ch. 9</text>
           <rect x="860" y="680" width="610" height="72" rx="14" fill="#17253f" stroke="#38bdf8" stroke-width="2"/>
-          <text x="890" y="725" class="body" fill="#7dd3fc">Next Lesson 03 → Divide &amp; Conquer, Geometric Series &amp; Master Theorem</text>
+          <text x="880" y="724" class="body" style="font-size:17px" fill="#7dd3fc">Next Lesson 03 → Divide &amp; Conquer, Geometric Series &amp; Master Theorem</text>
 
           <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
           <text x="116" y="844" class="cite">Algorithm Analysis &amp; Design (Burmese) · Lesson 02 Complete — Experiment with BENTLEY_N in algorithm.js!</text>

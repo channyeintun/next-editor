@@ -414,10 +414,10 @@ lesson:
       content: |
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
           <style>
-            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .h2{font:700 26px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
+            .bg{fill:#090f1d}.title{font:700 37px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 24px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 19px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .tag{font:700 17px system-ui,sans-serif;letter-spacing:1.4px}
             .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
           </style>
           <rect width="1600" height="900" class="bg"/>
@@ -425,31 +425,32 @@ lesson:
           <text x="90" y="138" class="title">Deterministic QuickSort ကို Sorted Array က ဘာလို့ O(n²) ဖြစ်အောင် ဖြိုခွဲနိုင်တာလဲ</text>
 
           <rect x="90" y="195" width="690" height="580" rx="24" fill="#241218" stroke="#f87171" stroke-width="2.5"/>
-          <text x="130" y="248" class="tag" fill="#f87171">DETERMINISTIC QUICKSORT (LAST ELEMENT PIVOT)</text>
-          <text x="130" y="302" class="h2" fill="#fca5a5">Sorted Input [1, 2, 3, …, n] ဝင်လာရင်…</text>
-          <text x="130" y="354" class="body">• Pivot = n → ဘယ်ဘက် (n−1) လုံး၊ ညာဘက် 0 လုံး (လုံးဝ မညီ!)</text>
-          <text x="130" y="396" class="body">• Recurrence: T(n) = T(n−1) + Θ(n)</text>
-          <text x="130" y="438" class="body" fill="#fca5a5">• Gauss ပေါင်းလဒ်အရ (n−1)+(n−2)+…+1 = Θ(n²)!</text>
-          <rect x="130" y="485" width="610" height="245" rx="16" fill="#171015" stroke="#ef4444" stroke-width="2"/>
-          <text x="160" y="534" class="h2" fill="#fde047">Average-Case vs Randomized ကွာခြားချက်:</text>
-          <text x="160" y="582" class="body">• Average-case ဟာ “Input က Random ဖြစ်မယ်” လို့ မျှော်လင့်</text>
-          <text x="160" y="622" class="body">• Production မှာ Input တွေက စီပြီးသား ဒါမှမဟုတ် တိုက်ခိုက်သူ</text>
-          <text x="160" y="660" class="body">  တမင်ဖန်တီးထားတဲ့ Adversarial input ဖြစ်နေတတ်!</text>
-          <text x="160" y="704" class="body" fill="#fca5a5">→ Worst-case O(n²) + Stack Overflow ပါ ဖြစ်နိုင်!</text>
+          <text x="125" y="248" class="tag" fill="#f87171">DETERMINISTIC QUICKSORT (LAST ELEMENT PIVOT)</text>
+          <text x="125" y="302" class="h2" fill="#fca5a5">Sorted Input [1, 2, 3, …, n] ဝင်လာရင်…</text>
+          <text x="125" y="352" class="body">• Pivot = n → ဘယ်ဘက် (n−1) လုံး၊ ညာဘက် 0 လုံး (လုံးဝ မညီ!)</text>
+          <text x="125" y="394" class="body">• Recurrence: T(n) = T(n−1) + Θ(n)</text>
+          <text x="125" y="436" class="body" style="fill:#fca5a5">• Gauss ပေါင်းလဒ်အရ (n−1)+(n−2)+…+1 = Θ(n²)!</text>
+          <rect x="125" y="482" width="620" height="252" rx="16" fill="#171015" stroke="#ef4444" stroke-width="2"/>
+          <text x="154" y="530" class="h2" style="fill:#fde047">Average-Case vs Randomized ကွာခြားချက်:</text>
+          <text x="154" y="578" class="body">• Average-case ဟာ “Input က Random ဖြစ်မယ်” လို့ မျှော်လင့်</text>
+          <text x="154" y="618" class="body">• Production မှာ Input တွေက စီပြီးသား ဒါမှမဟုတ် တိုက်ခိုက်သူ</text>
+          <text x="154" y="656" class="body">  တမင်ဖန်တီးထားတဲ့ Adversarial input ဖြစ်နေတတ်!</text>
+          <text x="154" y="702" class="body" style="fill:#fca5a5">→ Worst-case O(n²) + Stack Overflow ပါ ဖြစ်နိုင်!</text>
 
           <rect x="820" y="195" width="690" height="580" rx="24" fill="#0d2620" stroke="#4ade80" stroke-width="3"/>
-          <text x="860" y="248" class="tag" fill="#4ade80">RANDOMIZED ALGORITHMS (MOTWANI &amp; RAGHAVAN CH. 1)</text>
-          <text x="860" y="302" class="h2" fill="#86efac">Algorithm ကိုယ်တိုင်က အကြွေစေ့ပစ် (Coin Flip)!</text>
-          <text x="860" y="354" class="body">Input ဘယ်လိုပဲ စီထားထား — Pivot ကို ကျပန်း ရွေးလိုက်တာနဲ့</text>
-          <text x="860" y="396" class="body">Adversary ဟာ ဘယ် Input မှ ကြိုတင် တိုက်ခိုက်လို့ မရတော့ဘူး!</text>
+          <text x="850" y="248" class="tag" fill="#4ade80">RANDOMIZED ALGORITHMS (MOTWANI &amp; RAGHAVAN CH. 1)</text>
+          <text x="850" y="302" class="h2" fill="#86efac">Algorithm ကိုယ်တိုင်က အကြွေစေ့ပစ် (Coin Flip)!</text>
+          <text x="850" y="352" class="body">Input ဘယ်လိုပဲ စီထားထား — Pivot ကို ကျပန်း ရွေးလိုက်တာနဲ့</text>
+          <text x="850" y="394" class="body">Adversary ဟာ ဘယ် Input မှ ကြိုတင် တိုက်ခိုက်လို့ မရတော့ဘူး!</text>
 
-          <rect x="860" y="445" width="610" height="135" rx="16" fill="#102a24" stroke="#4ade80" stroke-width="2"/>
-          <text x="890" y="492" class="h2" fill="#86efac">1. Las Vegas Algorithm (Randomized QuickSort)</text>
-          <text x="890" y="536" class="body">အဖြေက ၁၀၀% အမြဲ မှန် · Running time ကသာ Random (Expected O(n log n))</text>
+          <rect x="850" y="436" width="630" height="152" rx="16" fill="#102a24" stroke="#4ade80" stroke-width="2"/>
+          <text x="876" y="478" class="h2" style="font-size:22px;fill:#86efac">1. Las Vegas Algorithm (Randomized QuickSort)</text>
+          <text x="876" y="520" class="body">အဖြေက ၁၀၀% အမြဲ မှန် · Running time ကသာ Random</text>
+          <text x="876" y="556" class="body" style="fill:#86efac">(Expected O(n log n) for every input!)</text>
 
-          <rect x="860" y="600" width="610" height="135" rx="16" fill="#17253f" stroke="#38bdf8" stroke-width="2"/>
-          <text x="890" y="647" class="h2" fill="#7dd3fc">2. Monte Carlo Algorithm (Karger Min-Cut / Miller-Rabin)</text>
-          <text x="890" y="691" class="body">Running time အမြဲ မြန် · အဖြေမှားနိုင်ခြေ ε &lt; 2⁻¹⁰⁰ ထိ ချုံ့နိုင်</text>
+          <rect x="850" y="608" width="630" height="132" rx="16" fill="#17253f" stroke="#38bdf8" stroke-width="2"/>
+          <text x="876" y="652" class="h2" style="font-size:20.5px;fill:#7dd3fc">2. Monte Carlo Algorithm (Karger Min-Cut / Miller-Rabin)</text>
+          <text x="876" y="698" class="body">Running time အမြဲ မြန် · အဖြေမှားနိုင်ခြေ ε &lt; 2⁻¹⁰⁰ ထိ ချုံ့နိုင်</text>
 
           <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
           <text x="116" y="844" class="cite">Books: CLRS 4e Ch. 5 &amp; 7.2–7.3 · Motwani &amp; Raghavan, Randomized Algorithms Ch. 1 · Roughgarden Pt. 1 Ch. 5</text>
@@ -461,61 +462,61 @@ lesson:
       content: |
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
           <style>
-            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .h2{font:700 25px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .body{font:500 19.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .math{font:700 23px ui-monospace,monospace;fill:#fde047}
-            .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
+            .bg{fill:#090f1d}.title{font:700 35px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .h2{font:700 20.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .body{font:500 19px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .math{font:700 20.5px ui-monospace,monospace}
+            .tag{font:700 16.5px system-ui,sans-serif;letter-spacing:1.2px}
             .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
           </style>
           <rect width="1600" height="900" class="bg"/>
-          <text x="90" y="78" class="tag" fill="#fbbf24">PROBABILITY FROM SCRATCH · CLRS CH. 5.2 · MITZENMACHER &amp; UPFAL CH. 2</text>
-          <text x="90" y="138" class="title">Randomized Analysis အတွက် Probability သင်္ချာ လက်နက် ၃ ခုကို သုညကနေ တည်ဆောက်မယ်</text>
+          <text x="70" y="78" class="tag" fill="#fbbf24">PROBABILITY FROM SCRATCH · CLRS CH. 5.2 · MITZENMACHER &amp; UPFAL CH. 2</text>
+          <text x="70" y="138" class="title">Randomized Analysis အတွက် Probability သင်္ချာ လက်နက် ၃ ခုကို သုညကနေ တည်ဆောက်မယ်</text>
 
           <!-- Tool 1: Indicator Random Variable -->
-          <rect x="90" y="195" width="445" height="580" rx="22" fill="#111d35" stroke="#38bdf8" stroke-width="2.5"/>
-          <text x="122" y="246" class="tag" fill="#38bdf8">1. INDICATOR RANDOM VARIABLE</text>
-          <text x="122" y="300" class="h2" fill="#7dd3fc">ဖြစ်ရပ် A ကို 0 / 1 ခလုတ် ပြောင်း</text>
-          <rect x="122" y="335" width="380" height="120" rx="14" fill="#0d1729" stroke="#38bdf8" stroke-width="2"/>
-          <text x="148" y="382" class="math">I_A = 1  if event A happens</text>
-          <text x="148" y="424" class="math" fill="#94a3b8">I_A = 0  otherwise</text>
-          <text x="122" y="505" class="h2" fill="#fde047">CLRS Lemma 5.1 (အသက်သွေးကြော):</text>
-          <text x="122" y="550" class="math" fill="#4ade80">E[I_A] = 1·Pr[A] + 0·Pr[¬A]</text>
-          <text x="122" y="592" class="math" fill="#4ade80">       = Pr[A] !</text>
-          <text x="122" y="655" class="body">Expectation တွက်ရခက်တဲ့ Count ကို</text>
-          <text x="122" y="695" class="body">0/1 ခလုတ်လေးတွေ ပေါင်းပြီး ရိုးရိုး</text>
-          <text x="122" y="735" class="body" fill="#7dd3fc">Probability ပေါင်းလဒ် ပြောင်းပစ်နိုင်!</text>
+          <rect x="70" y="195" width="468" height="585" rx="22" fill="#111d35" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="100" y="246" class="tag" fill="#38bdf8">1. INDICATOR RANDOM VARIABLE</text>
+          <text x="100" y="298" class="h2" style="fill:#7dd3fc">ဖြစ်ရပ် A ကို 0 / 1 ခလုတ် ပြောင်း</text>
+          <rect x="100" y="332" width="408" height="118" rx="14" fill="#0d1729" stroke="#38bdf8" stroke-width="2"/>
+          <text x="124" y="378" class="math" fill="#fde047">I_A = 1  if event A happens</text>
+          <text x="124" y="420" class="math" fill="#94a3b8">I_A = 0  otherwise</text>
+          <text x="100" y="502" class="h2" style="fill:#fde047">CLRS Lemma 5.1 (အသက်သွေးကြော):</text>
+          <text x="100" y="546" class="math" fill="#4ade80">E[I_A] = 1·Pr[A] + 0·Pr[¬A]</text>
+          <text x="100" y="588" class="math" fill="#4ade80">       = Pr[A] !</text>
+          <text x="100" y="652" class="body">Expectation တွက်ရခက်တဲ့ Count ကို</text>
+          <text x="100" y="692" class="body">0/1 ခလုတ်လေးတွေ ပေါင်းပြီး ရိုးရိုး</text>
+          <text x="100" y="732" class="body" style="fill:#7dd3fc">Probability ပေါင်းလဒ် ပြောင်းပစ်နိုင်!</text>
 
           <!-- Tool 2: Linearity of Expectation -->
-          <rect x="577" y="195" width="445" height="580" rx="22" fill="#111d35" stroke="#a78bfa" stroke-width="3"/>
-          <text x="609" y="246" class="tag" fill="#c4b5fd">2. LINEARITY OF EXPECTATION</text>
-          <text x="609" y="300" class="h2" fill="#c4b5fd">CS ရဲ့ အစွမ်းထက်ဆုံး မှော်ပညာ!</text>
-          <rect x="609" y="335" width="380" height="110" rx="14" fill="#0d1729" stroke="#a78bfa" stroke-width="2"/>
-          <text x="799" y="382" text-anchor="middle" class="math">E[Σ X_k] = Σ E[X_k]</text>
-          <text x="799" y="422" text-anchor="middle" class="body" fill="#c4b5fd">EVEN WHEN DEPENDENT!</text>
-          <text x="609" y="495" class="h2" fill="#fde047">Hat-Check ဥပမာ (CLRS Problem 5-2):</text>
-          <text x="609" y="542" class="body">လူ n ယောက် ဦးထုပ် ကျပန်း ပြန်ယူရင်</text>
-          <text x="609" y="580" class="body">ကိုယ့်ဦးထုပ် ပြန်ရမယ့် ပျမ်းမျှ လူအရေအတွက်:</text>
-          <text x="609" y="630" class="math" fill="#4ade80">Pr[I_k = 1] = 1 / n</text>
-          <text x="609" y="672" class="math" fill="#4ade80">E[Σ I_k] = n · (1/n) = 1 !</text>
-          <text x="609" y="726" class="body">တစ်ယောက်နဲ့တစ်ယောက် မှီခိုနေလည်း မှန်!</text>
+          <rect x="566" y="195" width="468" height="585" rx="22" fill="#111d35" stroke="#a78bfa" stroke-width="3"/>
+          <text x="596" y="246" class="tag" fill="#c4b5fd">2. LINEARITY OF EXPECTATION</text>
+          <text x="596" y="298" class="h2" style="fill:#c4b5fd">CS ရဲ့ အစွမ်းထက်ဆုံး မှော်ပညာ!</text>
+          <rect x="596" y="332" width="408" height="112" rx="14" fill="#0d1729" stroke="#a78bfa" stroke-width="2"/>
+          <text x="800" y="378" text-anchor="middle" class="math" fill="#fde047">E[Σ X_k] = Σ E[X_k]</text>
+          <text x="800" y="418" text-anchor="middle" class="body" style="fill:#c4b5fd">EVEN WHEN DEPENDENT!</text>
+          <text x="596" y="494" class="h2" style="fill:#fde047">Hat-Check ဥပမာ (CLRS Problem 5-2):</text>
+          <text x="596" y="540" class="body">လူ n ယောက် ဦးထုပ် ကျပန်း ပြန်ယူရင်</text>
+          <text x="596" y="578" class="body">ကိုယ့်ဦးထုပ် ပြန်ရမယ့် ပျမ်းမျှ လူအရေအတွက်:</text>
+          <text x="596" y="628" class="math" fill="#4ade80">Pr[I_k = 1] = 1 / n</text>
+          <text x="596" y="670" class="math" fill="#4ade80">E[Σ I_k] = n · (1/n) = 1 !</text>
+          <text x="596" y="726" class="body">တစ်ယောက်နဲ့တစ်ယောက် မှီခိုနေလည်း မှန်!</text>
 
           <!-- Tool 3: Harmonic Number -->
-          <rect x="1064" y="195" width="445" height="580" rx="22" fill="#111d35" stroke="#4ade80" stroke-width="2.5"/>
-          <text x="1096" y="246" class="tag" fill="#4ade80">3. HARMONIC NUMBER H_n</text>
-          <text x="1096" y="300" class="h2" fill="#86efac">1 + ½ + ⅓ + … + 1/n ဘယ်လောက်လဲ?</text>
-          <rect x="1096" y="335" width="380" height="100" rx="14" fill="#0d1729" stroke="#4ade80" stroke-width="2"/>
-          <text x="1286" y="380" text-anchor="middle" class="math">H_n = Σ (k=1..n) 1/k</text>
-          <text x="1286" y="418" text-anchor="middle" class="math" fill="#4ade80">≤ ln(n) + 1 = Θ(log n)</text>
-          <text x="1096" y="488" class="h2" fill="#fde047">အုပ်စုဖွဲ့ သက်သေပြချက် (Calculus မလို!):</text>
-          <text x="1096" y="536" class="body">• (1) + (½ + ⅓) + (¼ + ⅕ + ⅙ + ⅐) + …</text>
-          <text x="1096" y="578" class="body">• အုပ်စုတစ်စုချင်းစီက ≤ 1 ဖြစ်နေတယ်!</text>
-          <text x="1096" y="620" class="body">• 2^k အုပ်စုပေါင်း ⌊log₂ n⌋ + 1 စုသာ ရှိ</text>
-          <text x="1096" y="672" class="math" fill="#7dd3fc">⇒ H_n ≤ log₂(n) + 1  Q.E.D.!</text>
-          <text x="1096" y="726" class="body" fill="#86efac">(Exact: H_n ≈ ln n + 0.577)</text>
+          <rect x="1062" y="195" width="468" height="585" rx="22" fill="#111d35" stroke="#4ade80" stroke-width="2.5"/>
+          <text x="1092" y="246" class="tag" fill="#4ade80">3. HARMONIC NUMBER H_n</text>
+          <text x="1092" y="298" class="h2" style="fill:#86efac">1 + ½ + ⅓ + … + 1/n ဘယ်လောက်လဲ?</text>
+          <rect x="1092" y="332" width="408" height="106" rx="14" fill="#0d1729" stroke="#4ade80" stroke-width="2"/>
+          <text x="1296" y="376" text-anchor="middle" class="math" fill="#fde047">H_n = Σ (k=1..n) 1/k</text>
+          <text x="1296" y="416" text-anchor="middle" class="math" fill="#4ade80">≤ ln(n) + 1 = Θ(log n)</text>
+          <text x="1092" y="488" class="h2" style="fill:#fde047">အုပ်စုဖွဲ့ သက်သေပြချက် (Calculus မလို!):</text>
+          <text x="1092" y="536" class="body">• (1) + (½ + ⅓) + (¼ + ⅕ + ⅙ + ⅐) + …</text>
+          <text x="1092" y="578" class="body">• အုပ်စုတစ်စုချင်းစီက ≤ 1 ဖြစ်နေတယ်!</text>
+          <text x="1092" y="620" class="body">• 2^k အုပ်စုပေါင်း ⌊log₂ n⌋ + 1 စုသာ ရှိ</text>
+          <text x="1092" y="672" class="math" fill="#7dd3fc">⇒ H_n ≤ log₂(n) + 1  Q.E.D.!</text>
+          <text x="1092" y="726" class="body" style="fill:#86efac">(Exact: H_n ≈ ln n + 0.577)</text>
 
-          <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
-          <text x="116" y="844" class="cite">Books: CLRS 4e Ch. 5.2 (Indicator Random Variables) &amp; App. A · Mitzenmacher &amp; Upfal Ch. 2 · GKP Ch. 6.3</text>
+          <rect x="70" y="810" width="1460" height="54" rx="12" fill="#111827"/>
+          <text x="96" y="844" class="cite">Books: CLRS 4e Ch. 5.2 (Indicator Random Variables) &amp; App. A · Mitzenmacher &amp; Upfal Ch. 2 · GKP Ch. 6.3</text>
         </svg>
 
     - id: s3-quicksort-proof-visual
@@ -524,11 +525,11 @@ lesson:
       content: |
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
           <style>
-            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
+            .bg{fill:#090f1d}.title{font:700 38px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
             .h2{font:700 26px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .math{font:700 24px ui-monospace,monospace;fill:#fde047}
-            .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
+            .body{font:500 18.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
+            .math{font:700 24px ui-monospace,monospace}
+            .tag{font:700 17px system-ui,sans-serif;letter-spacing:1.4px}
             .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
           </style>
           <rect width="1600" height="900" class="bg"/>
@@ -564,23 +565,23 @@ lesson:
 
           <!-- Key Insight Left -->
           <rect x="90" y="405" width="690" height="370" rx="22" fill="#111d35" stroke="#4ade80" stroke-width="2.5"/>
-          <text x="130" y="458" class="tag" fill="#4ade80">KEY INSIGHT: WHO GETS PICKED FIRST FROM Z_ij?</text>
-          <text x="130" y="514" class="body">• Element ၂ လုံး z_i နဲ့ z_j ကို အများဆုံး ၁ ကြိမ်ပဲ နှိုင်းယှဉ်နိုင်</text>
-          <text x="130" y="562" class="body" fill="#86efac">• Z_ij ထဲက ပထမဆုံး Pivot ဖြစ်သူက z_i ဒါမှမဟုတ် z_j ဆိုရင်:</text>
-          <text x="155" y="600" class="body">တူညီတဲ့ partition ထဲ ရှိနေလို့ မဖြစ်မနေ နှိုင်းယှဉ်မိ (X_ij = 1)</text>
-          <text x="130" y="655" class="body" fill="#fca5a5">• အလယ်က တစ်လုံးလုံး ပထမဆုံး Pivot ဖြစ်သွားရင်:</text>
-          <text x="155" y="693" class="body">z_i က ဘယ်ခြမ်း၊ z_j က ညာခြမ်း ကွဲသွားပြီး ဘယ်တော့မှ မတွေ့ (X_ij = 0)!</text>
-          <text x="130" y="748" class="math" fill="#4ade80">⇒ Pr[X_ij = 1] = 2 / (j − i + 1)</text>
+          <text x="124" y="458" class="tag" fill="#4ade80">KEY INSIGHT: WHO GETS PICKED FIRST FROM Z_ij?</text>
+          <text x="124" y="514" class="body">• Element ၂ လုံး z_i နဲ့ z_j ကို အများဆုံး ၁ ကြိမ်ပဲ နှိုင်းယှဉ်နိုင်</text>
+          <text x="124" y="562" class="body" style="fill:#86efac">• Z_ij ထဲက ပထမဆုံး Pivot ဖြစ်သူက z_i ဒါမှမဟုတ် z_j ဆိုရင်:</text>
+          <text x="148" y="600" class="body">တူညီတဲ့ partition ထဲ ရှိနေလို့ မဖြစ်မနေ နှိုင်းယှဉ်မိ (X_ij = 1)</text>
+          <text x="124" y="655" class="body" style="fill:#fca5a5">• အလယ်က တစ်လုံးလုံး ပထမဆုံး Pivot ဖြစ်သွားရင်:</text>
+          <text x="148" y="693" class="body">z_i က ဘယ်ခြမ်း၊ z_j က ညာခြမ်း ကွဲသွားပြီး ဘယ်တော့မှ မတွေ့ (X_ij = 0)!</text>
+          <text x="124" y="748" class="math" fill="#4ade80">⇒ Pr[X_ij = 1] = 2 / (j − i + 1)</text>
 
           <!-- Summation Right -->
           <rect x="820" y="405" width="690" height="370" rx="22" fill="#111d35" stroke="#fbbf24" stroke-width="2.5"/>
-          <text x="860" y="458" class="tag" fill="#fbbf24">LINEARITY OF EXPECTATION FINISHES IN 3 LINES</text>
-          <rect x="860" y="490" width="610" height="250" rx="16" fill="#0d1729" stroke="#fbbf24" stroke-width="2"/>
-          <text x="888" y="540" class="math" style="font-size:21px" fill="#e2e8f0">E[X] = Σ_(i=1..n-1) Σ_(j=i+1..n) Pr[X_ij = 1]</text>
-          <text x="888" y="586" class="math" style="font-size:21px" fill="#7dd3fc">     = Σ_(i=1..n-1) Σ_(k=1..n-i) 2 / (k + 1)</text>
-          <text x="888" y="632" class="math" style="font-size:21px" fill="#7dd3fc">     &lt; Σ_(i=1..n-1) 2 · H_n</text>
-          <text x="888" y="684" class="math" style="font-size:24px" fill="#4ade80">     ≤ 2 n ln(n) = O(n log n)  Q.E.D.!</text>
-          <text x="888" y="724" class="body" style="font-size:17px" fill="#94a3b8">(Only ~1.39 n log₂ n comparisons — beating worst-case Merge Sort constants!)</text>
+          <text x="850" y="458" class="tag" fill="#fbbf24">LINEARITY OF EXPECTATION FINISHES IN 3 LINES</text>
+          <rect x="848" y="490" width="634" height="252" rx="16" fill="#0d1729" stroke="#fbbf24" stroke-width="2"/>
+          <text x="876" y="540" class="math" style="font-size:20.5px" fill="#e2e8f0">E[X] = Σ_(i=1..n-1) Σ_(j=i+1..n) Pr[X_ij = 1]</text>
+          <text x="876" y="586" class="math" style="font-size:20.5px" fill="#7dd3fc">     = Σ_(i=1..n-1) Σ_(k=1..n-i) 2 / (k + 1)</text>
+          <text x="876" y="632" class="math" style="font-size:20.5px" fill="#7dd3fc">     &lt; Σ_(i=1..n-1) 2 · H_n</text>
+          <text x="876" y="684" class="math" style="font-size:23px" fill="#4ade80">     ≤ 2 n ln(n) = O(n log n)  Q.E.D.!</text>
+          <text x="876" y="724" class="body" style="font-size:15.5px;fill:#94a3b8">(Only ~1.39 n log₂ n comparisons — beating worst-case Merge Sort constants!)</text>
 
           <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
           <text x="116" y="844" class="cite">Books: CLRS 4th ed., Ch. 7.4.2 (Expected Running Time) · Roughgarden Pt. 1 Ch. 5 · Motwani &amp; Raghavan Ch. 1</text>
@@ -681,8 +682,8 @@ lesson:
           <text x="884" y="540" class="body">Algorithms Illuminated, Part 1, Ch. 5</text>
           <text x="860" y="600" class="h2" fill="#f8fafc">• Robert Sedgewick &amp; Kevin Wayne</text>
           <text x="884" y="635" class="body">Algorithms (4e), Ch. 2.3 (3-Way Quicksort)</text>
-          <rect x="860" y="680" width="610" height="72" rx="14" fill="#17253f" stroke="#38bdf8" stroke-width="2"/>
-          <text x="890" y="725" class="body" fill="#7dd3fc">Next Lesson 06 → QuickSelect O(n) &amp; Median-of-Medians (BFPRT)</text>
+          <rect x="850" y="680" width="630" height="72" rx="14" fill="#17253f" stroke="#38bdf8" stroke-width="2"/>
+          <text x="1165" y="724" text-anchor="middle" style="font:600 18px 'Noto Sans Myanmar',system-ui,sans-serif;fill:#7dd3fc">Next Lesson 06 → QuickSelect O(n) &amp; Median-of-Medians (BFPRT)</text>
 
           <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
           <text x="116" y="844" class="cite">Algorithm Analysis &amp; Design (Burmese) · Lesson 05 Complete — Change the RNG seed in algorithm.js!</text>
@@ -715,46 +716,46 @@ lesson:
 
           <g transform="translate(80, 238)" font-family="ui-monospace,monospace">
             <text x="16" y="24" fill="#94a3b8" font-size="15" font-weight="700">PAIR (z_i, z_j)</text>
-            <text x="210" y="24" fill="#94a3b8" font-size="15" font-weight="700">SUBSET Z_ij</text>
-            <text x="410" y="24" fill="#e4b363" font-size="15" font-weight="700">Pr[COMPARED]</text>
-            <text x="570" y="24" fill="#94a3b8" font-size="15" font-weight="700">WHY?</text>
+            <text x="180" y="24" fill="#94a3b8" font-size="15" font-weight="700">SUBSET Z_ij</text>
+            <text x="380" y="24" fill="#e4b363" font-size="15" font-weight="700">Pr[COMPARED]</text>
+            <text x="530" y="24" fill="#94a3b8" font-size="15" font-weight="700">WHY?</text>
             <line x1="0" y1="36" x2="730" y2="36" stroke="rgba(242,237,228,0.18)" stroke-width="1"/>
 
             <rect x="0" y="48" width="730" height="54" rx="7" fill="rgba(95,211,167,0.09)" stroke="rgba(95,211,167,0.3)" stroke-width="1"/>
             <text x="16" y="81" fill="#f6f1e7" font-size="17" font-weight="700">(10, 20)  d=1</text>
-            <text x="210" y="81" fill="#cbd5e1" font-size="17">{10, 20} (size 2)</text>
-            <text x="430" y="81" fill="#5fd3a7" font-size="18" font-weight="700">2/2 = 1.00</text>
-            <text x="570" y="81" fill="#cbd5e1" font-size="15">No middle blocker!</text>
+            <text x="180" y="81" fill="#cbd5e1" font-size="17">{10, 20} (size 2)</text>
+            <text x="388" y="81" fill="#5fd3a7" font-size="18" font-weight="700">2/2 = 1.00</text>
+            <text x="530" y="81" fill="#cbd5e1" font-size="15">No middle blocker!</text>
 
             <rect x="0" y="112" width="730" height="54" rx="7" fill="rgba(95,211,167,0.09)" stroke="rgba(95,211,167,0.3)" stroke-width="1"/>
             <text x="16" y="145" fill="#f6f1e7" font-size="17" font-weight="700">(20, 30)  d=1</text>
-            <text x="210" y="145" fill="#cbd5e1" font-size="17">{20, 30} (size 2)</text>
-            <text x="430" y="145" fill="#5fd3a7" font-size="18" font-weight="700">2/2 = 1.00</text>
-            <text x="570" y="145" fill="#cbd5e1" font-size="15">Adjacent → ALWAYS!</text>
+            <text x="180" y="145" fill="#cbd5e1" font-size="17">{20, 30} (size 2)</text>
+            <text x="388" y="145" fill="#5fd3a7" font-size="18" font-weight="700">2/2 = 1.00</text>
+            <text x="530" y="145" fill="#cbd5e1" font-size="15">Adjacent → ALWAYS!</text>
 
             <rect x="0" y="176" width="730" height="54" rx="7" fill="rgba(95,211,167,0.09)" stroke="rgba(95,211,167,0.3)" stroke-width="1"/>
             <text x="16" y="209" fill="#f6f1e7" font-size="17" font-weight="700">(30, 40)  d=1</text>
-            <text x="210" y="209" fill="#cbd5e1" font-size="17">{30, 40} (size 2)</text>
-            <text x="430" y="209" fill="#5fd3a7" font-size="18" font-weight="700">2/2 = 1.00</text>
-            <text x="570" y="209" fill="#cbd5e1" font-size="15">Adjacent → ALWAYS!</text>
+            <text x="180" y="209" fill="#cbd5e1" font-size="17">{30, 40} (size 2)</text>
+            <text x="388" y="209" fill="#5fd3a7" font-size="18" font-weight="700">2/2 = 1.00</text>
+            <text x="530" y="209" fill="#cbd5e1" font-size="15">Adjacent → ALWAYS!</text>
 
             <rect x="0" y="240" width="730" height="54" rx="7" fill="rgba(110,181,255,0.09)" stroke="rgba(110,181,255,0.3)" stroke-width="1"/>
             <text x="16" y="273" fill="#f6f1e7" font-size="17" font-weight="700">(10, 30)  d=2</text>
-            <text x="210" y="273" fill="#cbd5e1" font-size="17">{10, 20, 30} (3)</text>
-            <text x="430" y="273" fill="#6eb5ff" font-size="18" font-weight="700">2/3 = 0.67</text>
-            <text x="570" y="273" fill="#e87a6a" font-size="15">20 splits them!</text>
+            <text x="180" y="273" fill="#cbd5e1" font-size="17">{10, 20, 30} (3)</text>
+            <text x="388" y="273" fill="#6eb5ff" font-size="18" font-weight="700">2/3 = 0.67</text>
+            <text x="530" y="273" fill="#e87a6a" font-size="15">20 splits them!</text>
 
             <rect x="0" y="304" width="730" height="54" rx="7" fill="rgba(110,181,255,0.09)" stroke="rgba(110,181,255,0.3)" stroke-width="1"/>
             <text x="16" y="337" fill="#f6f1e7" font-size="17" font-weight="700">(20, 40)  d=2</text>
-            <text x="210" y="337" fill="#cbd5e1" font-size="17">{20, 30, 40} (3)</text>
-            <text x="430" y="337" fill="#6eb5ff" font-size="18" font-weight="700">2/3 = 0.67</text>
-            <text x="570" y="337" fill="#e87a6a" font-size="15">30 splits them!</text>
+            <text x="180" y="337" fill="#cbd5e1" font-size="17">{20, 30, 40} (3)</text>
+            <text x="388" y="337" fill="#6eb5ff" font-size="18" font-weight="700">2/3 = 0.67</text>
+            <text x="530" y="337" fill="#e87a6a" font-size="15">30 splits them!</text>
 
             <rect x="0" y="368" width="730" height="54" rx="7" fill="rgba(228,179,99,0.10)" stroke="rgba(228,179,99,0.36)" stroke-width="1"/>
             <text x="16" y="401" fill="#f6f1e7" font-size="17" font-weight="700">(10, 40)  d=3</text>
-            <text x="210" y="401" fill="#cbd5e1" font-size="17">{10,20,30,40} (4)</text>
-            <text x="430" y="401" fill="#e4b363" font-size="18" font-weight="700">2/4 = 0.50</text>
-            <text x="570" y="401" fill="#e87a6a" font-size="15">20 or 30 splits!</text>
+            <text x="180" y="401" fill="#cbd5e1" font-size="17">{10,20,30,40} (4)</text>
+            <text x="388" y="401" fill="#e4b363" font-size="18" font-weight="700">2/4 = 0.50</text>
+            <text x="530" y="401" fill="#e87a6a" font-size="15">20 or 30 splits!</text>
           </g>
 
           <!-- Vertical editorial divider -->

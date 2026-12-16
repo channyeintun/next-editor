@@ -419,7 +419,7 @@ lesson:
             <line x1="0" y1="256" x2="650" y2="256" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
 
             <text x="0" y="296" fill="#5fd3a7" font-size="20" font-weight="700">3. Combinations (Order Ignored):  C(n, k)</text>
-            <text x="0" y="332" fill="#f6f1e7" font-size="22" font-weight="700">C(n, k) = n! / (k! (n − k)!)   ·   C(n, 2) = n(n − 1) / 2</text>
+            <text x="0" y="332" fill="#f6f1e7" font-size="19.5" font-weight="700">C(n, k) = n! / (k! (n − k)!)  ·  C(n, 2) = n(n − 1) / 2</text>
             <text x="0" y="368" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• QuickSort နှိုင်းယှဉ်အတွဲ C(n, 2) · Graph Max Edges C(V, 2) = O(V²)</text>
             <text x="0" y="402" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• ဥပမာ: Node 6 ခုကြား ဖြစ်နိုင်တဲ့ Edge အများဆုံး = 6×5/2 = 15 ကြိုး!</text>
           </g>
@@ -488,7 +488,7 @@ lesson:
           <rect width="1600" height="900" fill="url(#grid00c2)"/>
 
           <text x="80" y="74" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="3">MATH FROM SCRATCH · CONDITIONAL PROBABILITY &amp; BAYES' RULE</text>
-          <text x="80" y="132" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="40" font-weight="700">Conditional Probability နဲ့ Bayes' Rule — PagerDuty Alert ဘာကြောင့် 16.7% ပဲ စစ်သလဲ</text>
+          <text x="80" y="132" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="34" font-weight="700">Conditional Probability နဲ့ Bayes' Rule — PagerDuty Alert ဘာကြောင့် 16.7% ပဲ စစ်သလဲ</text>
           <line x1="80" y1="158" x2="1520" y2="158" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
 
           <!-- Left column: Axioms & Bayes Formula -->
@@ -502,13 +502,14 @@ lesson:
             <text x="0" y="138" fill="#e4b363" font-size="22" font-weight="700">Bayes:  Pr[A | B] = Pr[B | A] · Pr[A] / Pr[B]</text>
             <text x="0" y="176" fill="#5fd3a7" font-size="19">Independence:  Pr[A ∩ B] = Pr[A] · Pr[B]</text>
             <text x="0" y="212" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• Independence ဆိုတာ B ဖြစ်လည်း A ဖြစ်နိုင်ခြေ လုံးဝ မပြောင်းတာ</text>
-            <text x="0" y="248" fill="#e87a6a" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• သတိ: A ∩ B = ∅ (Disjoint) ဟာ Independent မဟုတ်! (တစ်ခုဖြစ်ရင် နောက်တစ်ခု 0%!)</text>
+            <text x="0" y="248" fill="#e87a6a" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18">• သတိ: A ∩ B = ∅ (Disjoint) ဟာ Independent မဟုတ်!</text>
+            <text x="16" y="278" fill="#e87a6a" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="17.5">(တစ်ခုဖြစ်ရင် နောက်တစ်ခု ဖြစ်နိုင်ခြေ 0% ဖြစ်သွား!)</text>
 
-            <line x1="0" y1="286" x2="650" y2="286" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+            <line x1="0" y1="306" x2="650" y2="306" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
 
-            <text x="0" y="330" fill="#b89cf7" font-size="18" font-weight="700">RANDOM VARIABLE &amp; EXPECTATION:</text>
-            <text x="0" y="370" fill="#f6f1e7" font-size="22" font-weight="700">E[X]  =  ∑ x · Pr[X = x]</text>
-            <text x="0" y="408" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">Weighted Average: ဖြစ်နိုင်တဲ့ တန်ဖိုးတိုင်းကို သူ့ဖြစ်နိုင်ခြေနဲ့ မြှောက်ပေါင်း!</text>
+            <text x="0" y="346" fill="#b89cf7" font-size="18" font-weight="700">RANDOM VARIABLE &amp; EXPECTATION:</text>
+            <text x="0" y="386" fill="#f6f1e7" font-size="22" font-weight="700">E[X]  =  ∑ x · Pr[X = x]</text>
+            <text x="0" y="424" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18.5">Weighted Average: တန်ဖိုးတိုင်းကို ဖြစ်နိုင်ခြေနဲ့ မြှောက်ပေါင်း!</text>
           </g>
 
           <!-- Vertical editorial divider -->
@@ -533,12 +534,13 @@ lesson:
             <text x="360" y="176" fill="#94a3b8" font-size="16">Quiet (95%):      9,405</text>
 
             <!-- Bayes Result Box -->
-            <rect x="0" y="230" width="660" height="156" rx="10" fill="rgba(228,179,99,0.12)" stroke="#e4b363" stroke-width="2"/>
-            <text x="24" y="266" fill="#e4b363" font-size="18" font-weight="700">WHEN YOUR PAGER RINGS AT 3 AM (99 + 495 = 594 ALERTS):</text>
-            <text x="24" y="308" fill="#f6f1e7" font-size="22" font-weight="700">Pr[Real Outage | Alert] = 99 / 594 = 16.7% !</text>
-            <text x="24" y="348" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">Detector က 99% တိကျပေမယ့် Outage ရှားလို့ Alert ၆ ခါမှာ ၅ ခါက False Alarm ဖြစ်နေတာ!</text>
+            <rect x="0" y="230" width="660" height="176" rx="10" fill="rgba(228,179,99,0.12)" stroke="#e4b363" stroke-width="2"/>
+            <text x="24" y="264" fill="#e4b363" font-size="17.5" font-weight="700">WHEN YOUR PAGER RINGS AT 3 AM (99 + 495 = 594 ALERTS):</text>
+            <text x="24" y="304" fill="#f6f1e7" font-size="22" font-weight="700">Pr[Real Outage | Alert] = 99 / 594 = 16.7% !</text>
+            <text x="24" y="344" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18">Detector က 99% တိကျပေမယ့် Outage ရှားလို့</text>
+            <text x="24" y="376" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18">Alert ၆ ခါမှာ ၅ ခါက False Alarm ဖြစ်နေတာ!</text>
 
-            <text x="0" y="438" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• ၁၀,၀၀၀ ပုံစံနဲ့ ချရေးလိုက်တာနဲ့ Bayes ညီမျှခြင်းက အလိုလို ရှင်းသွားပါတယ်!</text>
+            <text x="0" y="450" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18.5">• ၁၀,၀၀၀ ပုံစံနဲ့ ချရေးလိုက်တာနဲ့ Bayes က အလိုလို ရှင်းသွား!</text>
           </g>
 
           <line x1="80" y1="826" x2="1520" y2="826" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
@@ -591,24 +593,25 @@ lesson:
           <!-- Right column: Hat-Check Problem Comparison -->
           <text x="820" y="208" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">02 · WORKED EXAMPLE: THE HAT-CHECK PROBLEM (n GUESTS)</text>
 
-          <g transform="translate(820, 244)" font-family="ui-monospace,monospace">
-            <text x="0" y="24" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">ဧည့်သည် n ယောက် ဦးထုပ်တွေ ရောနှောပြီး ကျပန်း ပြန်ယူ — ပျမ်းမျှ ဘယ်နှယောက် ကိုယ့်ဦးထုပ် ပြန်ရမလဲ?</text>
+          <g transform="translate(820, 240)" font-family="ui-monospace,monospace">
+            <text x="0" y="20" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18">ဧည့်သည် n ယောက် ဦးထုပ်တွေ ရောနှောပြီး ကျပန်း ပြန်ယူ —</text>
+            <text x="0" y="48" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18">ပျမ်းမျှ ဘယ်နှယောက် ကိုယ့်ဦးထုပ် ပြန်ရမလဲ?</text>
 
-            <rect x="0" y="54" width="680" height="106" rx="10" fill="rgba(232,122,106,0.12)" stroke="#e87a6a" stroke-width="1.6"/>
-            <text x="22" y="88" fill="#e87a6a" font-size="18" font-weight="700">✗ HARD WAY (Direct Pr[X = k]):</text>
-            <text x="22" y="120" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18">လူ ၁ ယောက် ကိုယ့်ဦးထုပ်ရရင် ကျန်လူတွေရဲ့ ဖြစ်နိုင်ခြေ ပြောင်းကုန် (Dependent!)</text>
-            <text x="22" y="148" fill="#94a3b8" font-size="15">Requires Inclusion-Exclusion derangements D_n — 2 pages of algebra!</text>
+            <rect x="0" y="68" width="680" height="104" rx="10" fill="rgba(232,122,106,0.12)" stroke="#e87a6a" stroke-width="1.6"/>
+            <text x="22" y="100" fill="#e87a6a" font-size="18" font-weight="700">✗ HARD WAY (Direct Pr[X = k]):</text>
+            <text x="22" y="132" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="17.5">လူ ၁ ယောက် ကိုယ့်ဦးထုပ်ရရင် ကျန်လူတွေ ဖြစ်နိုင်ခြေ ပြောင်း (Dependent!)</text>
+            <text x="22" y="158" fill="#94a3b8" font-size="14.5">Requires Inclusion-Exclusion derangements D_n — 2 pages of algebra!</text>
 
-            <rect x="0" y="180" width="680" height="196" rx="10" fill="rgba(95,211,167,0.12)" stroke="#5fd3a7" stroke-width="2"/>
-            <text x="22" y="216" fill="#5fd3a7" font-size="18" font-weight="700">✓ 3-LINE INDICATOR + LINEARITY WAY:</text>
-            <text x="22" y="254" fill="#f6f1e7" font-size="19">Let I_i = 1 if guest i gets own hat  (else 0).</text>
-            <text x="22" y="290" fill="#6eb5ff" font-size="19">By symmetry:  E[I_i] = Pr[guest i gets own hat] = 1 / n.</text>
-            <text x="22" y="330" fill="#5fd3a7" font-size="22" font-weight="700">E[Total] = E[∑ I_i] = ∑ (1/n) = n · (1/n) = 1.00 !</text>
-            <text x="22" y="362" fill="#e4b363" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18">n = 8 ဖြစ်ဖြစ် n = 1,000,000 ဖြစ်ဖြစ် ပျမ်းမျှ ၁ ယောက်တိတိ!</text>
+            <rect x="0" y="190" width="680" height="202" rx="10" fill="rgba(95,211,167,0.12)" stroke="#5fd3a7" stroke-width="2"/>
+            <text x="22" y="224" fill="#5fd3a7" font-size="18" font-weight="700">✓ 3-LINE INDICATOR + LINEARITY WAY:</text>
+            <text x="22" y="260" fill="#f6f1e7" font-size="18.5">Let I_i = 1 if guest i gets own hat  (else 0).</text>
+            <text x="22" y="294" fill="#6eb5ff" font-size="18.5">By symmetry:  E[I_i] = Pr[guest i gets own hat] = 1 / n.</text>
+            <text x="22" y="332" fill="#5fd3a7" font-size="20" font-weight="700">E[Total] = E[∑ I_i] = ∑ (1/n) = n · (1/n) = 1.00 !</text>
+            <text x="22" y="366" fill="#e4b363" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="17.5">n = 8 ဖြစ်ဖြစ် n = 1,000,000 ဖြစ်ဖြစ် ပျမ်းမျှ ၁ ယောက်တိတိ!</text>
 
-            <text x="0" y="424" fill="#b89cf7" font-size="17" font-weight="700">DIRECT BRIDGE TO MODULE 2:</text>
-            <text x="0" y="458" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• Lesson 05 QuickSort: I_ij = 1 iff z_i &amp; z_j compared → ∑ 2/(j−i+1) = 2n ln n!</text>
-            <text x="0" y="492" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• Lesson 08 Universal Hashing: E[collisions] = ∑ (1/m) = n/m = α!</text>
+            <text x="0" y="432" fill="#b89cf7" font-size="17" font-weight="700">DIRECT BRIDGE TO MODULE 2:</text>
+            <text x="0" y="466" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18">• Lesson 05 QuickSort: I_ij = 1 iff z_i &amp; z_j compared → ∑ 2/(j−i+1)</text>
+            <text x="0" y="498" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18">• Lesson 08 Universal Hashing: E[collisions] = ∑ (1/m) = n/m = α!</text>
           </g>
 
           <line x1="80" y1="826" x2="1520" y2="826" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
@@ -638,7 +641,7 @@ lesson:
           <line x1="80" y1="158" x2="1520" y2="158" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
 
           <!-- Col 1: E[XY] != E[X]E[Y] -->
-          <text x="80" y="214" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">01 · SUMS ALWAYS SPLIT; PRODUCTS DO NOT!</text>
+          <text x="80" y="214" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="15" font-weight="700" letter-spacing="1.2">01 · SUMS SPLIT; PRODUCTS DO NOT!</text>
           <text x="80" y="262" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">✓ E[X + Y] = E[X] + E[Y]  (ALWAYS)</text>
           <text x="80" y="302" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="20" font-weight="700">✗ E[X · Y] ≠ E[X] · E[Y]  (DEPENDENT!)</text>
           <line x1="80" y1="336" x2="500" y2="336" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>

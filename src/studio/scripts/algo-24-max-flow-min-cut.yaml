@@ -453,11 +453,12 @@ lesson:
           <!-- Left column: Flow Conservation & Weak Duality -->
           <text x="80" y="206" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">01 · FLOW AXIOMS &amp; WEAK DUALITY</text>
           <text x="80" y="250" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="22" font-weight="700">0 ≤ f(e) ≤ c(e)   ·   ∑ f_in(v) = ∑ f_out(v)</text>
-          <text x="80" y="286" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="21">Source s နဲ့ Sink t မှလွဲပြီး ကြား Node တိုင်းမှာ ဝင်လာတဲ့ Flow နဲ့ ထွက်သွားတဲ့ Flow တူရမယ်</text>
+          <text x="80" y="282" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18.5">Source s နဲ့ Sink t မှလွဲပြီး ကြား Node တိုင်းမှာ</text>
+          <text x="80" y="318" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18.5">ဝင်လာတဲ့ Flow နဲ့ ထွက်သွားတဲ့ Flow တူရမယ်</text>
 
-          <line x1="80" y1="322" x2="720" y2="322" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+          <line x1="80" y1="344" x2="720" y2="344" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
 
-          <text x="80" y="366" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">02 · RESIDUAL GRAPH G_f (TWO EDGE TYPES)</text>
+          <text x="80" y="372" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">02 · RESIDUAL GRAPH G_f (TWO EDGE TYPES)</text>
           <g transform="translate(80, 396)">
             <circle cx="34" cy="40" r="24" fill="#151d2e" stroke="#6eb5ff" stroke-width="2.5"/>
             <text x="34" y="47" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">u</text>
@@ -473,13 +474,16 @@ lesson:
             <text x="348" y="64" fill="#6eb5ff" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19" font-weight="700">Backward = ပို့ပြီးသားကို ပြန်ဖျက်</text>
           </g>
 
-          <line x1="80" y1="534" x2="720" y2="534" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
+          <line x1="80" y1="518" x2="720" y2="518" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
 
-          <text x="80" y="580" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">03 · WHY PURE GREEDY FAILS (KT §7.1)</text>
-          <text x="80" y="622" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="21">• Backward edge မထားဘဲ Forward ပဲ ပို့ရင် S→A→B→T မှာ ၁၀ နဲ့ ပိတ်မိသွားမယ်</text>
-          <text x="80" y="662" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="21">• B→A backward edge က မှားပို့ခဲ့တဲ့ A→B flow ကို ၀ ပြန်ချပြီး ၂၀ အပြည့် ရစေတယ်</text>
-          <text x="80" y="704" fill="#e4b363" font-family="ui-monospace,monospace" font-size="20" font-weight="700">Weak Duality:  |f| = f_out(A) − f_in(A) ≤ c(A, B)</text>
-          <text x="80" y="742" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="20">မည်သည့် Flow မဆို မည်သည့် s-t Cut ရဲ့ Capacity ထက် ဘယ်တော့မှ မကျော်နိုင်ပါ</text>
+          <text x="80" y="550" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">03 · WHY PURE GREEDY FAILS (KT §7.1)</text>
+          <text x="80" y="584" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• Backward edge မထားဘဲ Forward ပဲ ပို့ရင်</text>
+          <text x="98" y="614" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">S→A→B→T မှာ ၁၀ နဲ့ ပိတ်မိသွားမယ်</text>
+          <text x="80" y="648" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• B→A backward edge က မှားပို့ခဲ့တဲ့ A→B flow ကို</text>
+          <text x="98" y="678" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">၀ ပြန်ချပြီး ၂၀ အပြည့် ရစေတယ်</text>
+          <text x="80" y="718" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19.5" font-weight="700">Weak Duality:  |f| = f_out(A) − f_in(A) ≤ c(A, B)</text>
+          <text x="80" y="752" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">မည်သည့် Flow မဆို မည်သည့် s-t Cut ရဲ့</text>
+          <text x="80" y="782" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">Capacity ထက် ဘယ်တော့မှ မကျော်နိုင်ပါ</text>
 
           <!-- Vertical editorial divider -->
           <line x1="770" y1="196" x2="770" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
@@ -496,8 +500,8 @@ lesson:
             <line x1="346" y1="30" x2="566" y2="90" stroke="rgba(148,163,184,0.45)" stroke-width="2" marker-end="url(#ar24-g)"/>
             <line x1="346" y1="168" x2="566" y2="108" stroke="#e87a6a" stroke-width="3.2" marker-end="url(#ar24-c)"/>
             <!-- Backward residual curve B->A -->
-            <path d="M 344 156 Q 408 100 344 44" fill="none" stroke="#6eb5ff" stroke-width="3" stroke-dasharray="7 4" marker-end="url(#ar24-b)"/>
-            <text x="434" y="106" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700">B→A (undo +10)</text>
+            <path d="M 344 156 Q 396 100 344 44" fill="none" stroke="#6eb5ff" stroke-width="3" stroke-dasharray="7 4" marker-end="url(#ar24-b)"/>
+            <text x="394" y="106" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="14.5" font-weight="700">B→A (undo +10)</text>
 
             <text x="172" y="44" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="15" font-weight="700">10/10</text>
             <text x="172" y="162" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">0/10</text>
@@ -527,8 +531,8 @@ lesson:
             <line x1="346" y1="30" x2="566" y2="90" stroke="#5fd3a7" stroke-width="3.2" marker-end="url(#ar24-s)"/>
             <line x1="346" y1="168" x2="566" y2="108" stroke="#5fd3a7" stroke-width="3.2" marker-end="url(#ar24-s)"/>
 
-            <text x="142" y="44" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15" font-weight="700">10/10</text>
-            <text x="142" y="162" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15" font-weight="700">10/10</text>
+            <text x="196" y="42" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15" font-weight="700">10/10</text>
+            <text x="196" y="166" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15" font-weight="700">10/10</text>
             <text x="342" y="104" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">0/10 (undone)</text>
             <text x="458" y="44" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15" font-weight="700">10/10</text>
             <text x="458" y="162" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15" font-weight="700">10/10</text>
@@ -585,14 +589,14 @@ lesson:
             <text x="104" y="262" fill="#e4b363" font-weight="700">ROUND</text>
             <text x="196" y="262" fill="#e4b363" font-weight="700">BFS SHORTEST PATH</text>
             <text x="456" y="262" fill="#e4b363" font-weight="700">BOTTLENECK</text>
-            <text x="646" y="262" fill="#e4b363" font-weight="700">SATURATED</text>
+            <text x="662" y="262" fill="#e4b363" font-weight="700">SATURATED</text>
             <line x1="100" y1="278" x2="820" y2="278" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
 
             <!-- Round 1 -->
             <text x="104" y="324" fill="#6eb5ff" font-weight="700">BFS #1</text>
             <text x="196" y="324" fill="#f6f1e7" font-weight="700">S → A → C → T</text>
             <text x="456" y="324" fill="#5fd3a7" font-weight="700">min(16,12,20) = 12</text>
-            <text x="646" y="324" fill="#e87a6a">A→C (0 left)</text>
+            <text x="662" y="324" fill="#e87a6a">A→C (0 left)</text>
             <text x="196" y="350" fill="#94a3b8" font-size="14">3 hops · |f| = 12 · residual S→A=4, C→T=8, back C→A=12</text>
             <line x1="100" y1="368" x2="820" y2="368" stroke="rgba(242,237,228,0.08)" stroke-width="1"/>
 
@@ -600,7 +604,7 @@ lesson:
             <text x="104" y="412" fill="#6eb5ff" font-weight="700">BFS #2</text>
             <text x="196" y="412" fill="#f6f1e7" font-weight="700">S → B → D → T</text>
             <text x="456" y="412" fill="#5fd3a7" font-weight="700">min(13,14,4) = 4</text>
-            <text x="646" y="412" fill="#e87a6a">D→T (0 left)</text>
+            <text x="662" y="412" fill="#e87a6a">D→T (0 left)</text>
             <text x="196" y="438" fill="#94a3b8" font-size="14">3 hops · |f| = 16 · residual S→B=9, B→D=10, back T→D=4</text>
             <line x1="100" y1="456" x2="820" y2="456" stroke="rgba(242,237,228,0.08)" stroke-width="1"/>
 
@@ -608,7 +612,7 @@ lesson:
             <text x="104" y="500" fill="#6eb5ff" font-weight="700">BFS #3</text>
             <text x="196" y="500" fill="#f6f1e7" font-weight="700">S → B → D → C → T</text>
             <text x="456" y="500" fill="#5fd3a7" font-weight="700">min(9,10,7,8) = 7</text>
-            <text x="646" y="500" fill="#e87a6a">D→C (0 left)</text>
+            <text x="662" y="500" fill="#e87a6a">D→C (0 left)</text>
             <text x="196" y="526" fill="#94a3b8" font-size="14">4 hops · |f| = 23 · residual S→B=2, B→D=3, C→T=1</text>
             <line x1="100" y1="544" x2="820" y2="544" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
 
@@ -616,7 +620,7 @@ lesson:
             <text x="104" y="588" fill="#e4b363" font-weight="700">BFS #4</text>
             <text x="196" y="588" fill="#e4b363" font-weight="700">NO s-t PATH IN G_f!</text>
             <text x="456" y="588" fill="#5fd3a7" font-weight="700">Reach A = {S,A,B,D}</text>
-            <text x="646" y="588" fill="#b89cf7" font-weight="700">B = {C, T}</text>
+            <text x="662" y="588" fill="#b89cf7" font-weight="700">B = {C, T}</text>
           </g>
 
           <!-- Bottom-left takeaway box -->
@@ -649,19 +653,19 @@ lesson:
             <text x="116" y="322" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="14" font-weight="700">11/13</text>
 
             <line x1="210" y1="322" x2="210" y2="160" stroke="rgba(148,163,184,0.35)" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#ar24d-g)"/>
-            <text x="174" y="246" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="13">0/4</text>
+            <text x="160" y="246" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="13">0/4</text>
 
             <line x1="234" y1="336" x2="274" y2="306" stroke="#5fd3a7" stroke-width="2.6" marker-end="url(#ar24d-s)"/>
             <text x="266" y="344" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="14" font-weight="700">11/14</text>
 
             <!-- Cut crossing edges A -> B (ALL SATURATED coral!) -->
             <line x1="238" y1="133" x2="404" y2="152" stroke="#e87a6a" stroke-width="3.4" marker-end="url(#ar24d-c)"/>
-            <rect x="292" y="114" width="66" height="24" rx="5" fill="#0d1320" stroke="#e87a6a" stroke-width="1.2"/>
-            <text x="325" y="131" text-anchor="middle" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="14" font-weight="700">12/12</text>
+            <rect x="268" y="112" width="62" height="24" rx="5" fill="#0d1320" stroke="#e87a6a" stroke-width="1.2"/>
+            <text x="299" y="129" text-anchor="middle" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="14" font-weight="700">12/12</text>
 
             <line x1="316" y1="272" x2="414" y2="176" stroke="#e87a6a" stroke-width="3.4" marker-end="url(#ar24d-c)"/>
-            <rect x="336" y="206" width="54" height="24" rx="5" fill="#0d1320" stroke="#e87a6a" stroke-width="1.2"/>
-            <text x="363" y="223" text-anchor="middle" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="14" font-weight="700">7/7</text>
+            <rect x="372" y="196" width="50" height="24" rx="5" fill="#0d1320" stroke="#e87a6a" stroke-width="1.2"/>
+            <text x="397" y="213" text-anchor="middle" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="14" font-weight="700">7/7</text>
 
             <line x1="322" y1="285" x2="502" y2="246" stroke="#e87a6a" stroke-width="3.4" marker-end="url(#ar24d-c)"/>
             <rect x="394" y="256" width="54" height="24" rx="5" fill="#0d1320" stroke="#e87a6a" stroke-width="1.2"/>
@@ -770,10 +774,10 @@ lesson:
           <!-- Bottom-right: 3-Rule Modeling Checklist -->
           <text x="820" y="568" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">03 · HOW TO RECOGNIZE A MAX-FLOW PROBLEM</text>
           <rect x="820" y="588" width="700" height="200" rx="12" fill="rgba(18,24,37,0.88)" stroke="rgba(95,211,167,0.34)" stroke-width="1.2"/>
-          <text x="848" y="630" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">1. Assignment / Matching ရှိလား → Super-Source S နဲ့ Super-Sink T ထည့် (cap 1)</text>
-          <text x="848" y="670" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">2. Node Capacity ရှိလား → Vertex v ကို v_in → v_out edge (cap c_v) အဖြစ် ခွဲ</text>
-          <text x="848" y="710" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">3. Binary Partition (A vs B) အနည်းဆုံး Penalty ရှာတာလား → Min-Cut ပြောင်း!</text>
-          <text x="848" y="754" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700">Integrality Theorem: Integer capacities ⇒ Integer Max-Flow guaranteed!</text>
+          <text x="842" y="630" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="17.5">1. Assignment / Matching ရှိလား → Super-Source S နဲ့ Super-Sink T ထည့် (cap 1)</text>
+          <text x="842" y="670" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="17.5">2. Node Capacity ရှိလား → Vertex v ကို v_in → v_out edge (cap c_v) အဖြစ် ခွဲ</text>
+          <text x="842" y="710" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="17.5">3. Binary Partition (A vs B) အနည်းဆုံး Penalty ရှာတာလား → Min-Cut ပြောင်း!</text>
+          <text x="842" y="754" fill="#e4b363" font-family="ui-monospace,monospace" font-size="15" font-weight="700">Integrality Theorem: Integer capacities ⇒ Integer Max-Flow guaranteed!</text>
 
           <line x1="80" y1="826" x2="1520" y2="826" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
           <text x="80" y="860" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">SOURCES: CLRS 4e Fig. 24.7 &amp; Thm 24.8 · Kleinberg &amp; Tardos §7.3, §7.5, §7.12 · Erickson Ch. 11</text>
@@ -859,14 +863,14 @@ lesson:
             <line x1="316" y1="120" x2="396" y2="120" stroke="#5fd3a7" stroke-width="1.8"/>
             <line x1="316" y1="190" x2="398" y2="130" stroke="#5fd3a7" stroke-width="1.8"/>
 
-            <text x="90" y="238" fill="#e4b363" font-family="ui-monospace,monospace" font-size="14" font-weight="700">cap = 1</text>
-            <text x="226" y="238" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="14" font-weight="700">Integrality Theorem!</text>
-            <text x="364" y="238" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="14" font-weight="700">cap = 1</text>
+            <text x="86" y="236" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="14" font-weight="700">cap = 1</text>
+            <text x="364" y="236" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="14" font-weight="700">cap = 1</text>
+            <text x="226" y="266" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15" font-weight="700">Integrality Theorem!</text>
           </g>
 
-          <text x="580" y="576" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• Capacity အားလုံး ၁ ထားရင် Integrality</text>
-          <text x="580" y="608" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">  Theorem အရ Flow တိုင်း 0 သို့မဟုတ် 1 ဖြစ်</text>
-          <text x="580" y="644" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• Max-Flow တန်ဖိုး = Maximum Matching!</text>
+          <text x="580" y="592" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• Capacity အားလုံး ၁ ထားရင် Integrality</text>
+          <text x="580" y="624" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">  Theorem အရ Flow တိုင်း 0 သို့မဟုတ် 1 ဖြစ်</text>
+          <text x="580" y="660" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• Max-Flow တန်ဖိုး = Maximum Matching!</text>
 
           <line x1="1060" y1="196" x2="1060" y2="780" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
 

@@ -473,7 +473,7 @@ lesson:
           <line x1="522" y1="390" x2="522" y2="480" stroke="#e87a6a" stroke-width="3" marker-end="url(#ar17)"/>
           <line x1="304" y1="538" x2="434" y2="538" stroke="#6eb5ff" stroke-width="3" marker-end="url(#ar17)"/>
 
-          <text x="84" y="656" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20">E(i, j) = min( E(i−1,j)+1, E(i,j−1)+1, E(i−1,j−1)+diff )</text>
+          <text x="84" y="656" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18.5">E(i, j) = min(E(i−1,j)+1, E(i,j−1)+1, E(i−1,j−1)+diff)</text>
           <text x="84" y="700" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="20">• Base cases: E(i, 0) = i (delete prefix), E(0, j) = j (insert prefix).</text>
           <text x="84" y="736" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="20">• (m+1)(n+1) states × O(1) work per cell = O(mn) time!</text>
 
@@ -483,9 +483,27 @@ lesson:
           <text x="820" y="232" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">II. ALIGNMENT VISUALIZATION (DPV §6.3)</text>
 
           <text x="820" y="286" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18" font-weight="700">1. SNOWY → SUNNY  (Edit Distance = 3):</text>
-          <text x="848" y="336" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="28" letter-spacing="8">S  -  N  O  W  Y</text>
-          <text x="848" y="376" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="28" letter-spacing="8">S  U  N  N  -  Y</text>
-          <text x="848" y="410" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16">0  +1  0  +1 +1  0   ⇒   Total cost = 3</text>
+          <text x="862" y="336" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="28" font-weight="700">S</text>
+          <text x="916" y="336" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="28" font-weight="700">-</text>
+          <text x="970" y="336" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="28" font-weight="700">N</text>
+          <text x="1024" y="336" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="28" font-weight="700">O</text>
+          <text x="1078" y="336" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="28" font-weight="700">W</text>
+          <text x="1132" y="336" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="28" font-weight="700">Y</text>
+
+          <text x="862" y="376" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="28" font-weight="700">S</text>
+          <text x="916" y="376" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="28" font-weight="700">U</text>
+          <text x="970" y="376" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="28" font-weight="700">N</text>
+          <text x="1024" y="376" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="28" font-weight="700">N</text>
+          <text x="1078" y="376" text-anchor="middle" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="28" font-weight="700">-</text>
+          <text x="1132" y="376" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="28" font-weight="700">Y</text>
+
+          <text x="862" y="412" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16">0</text>
+          <text x="916" y="412" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16">+1</text>
+          <text x="970" y="412" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16">0</text>
+          <text x="1024" y="412" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16">+1</text>
+          <text x="1078" y="412" text-anchor="middle" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="16">+1</text>
+          <text x="1132" y="412" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16">0</text>
+          <text x="1182" y="412" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="17" font-weight="700">⇒ Total cost = 3</text>
 
           <line x1="820" y1="448" x2="1500" y2="448" stroke="rgba(242,237,228,0.12)"/>
 
@@ -699,11 +717,12 @@ lesson:
           <circle cx="398" cy="450" r="10" fill="#e4b363" stroke="#f6f1e7" stroke-width="2.2"/>
           <circle cx="678" cy="670" r="7" fill="#5fd3a7"/>
 
-          <text x="414" y="444" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17" font-weight="700">(q*, n/2)</text>
-          <text x="258" y="346" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700">Forward f(q) →</text>
-          <text x="538" y="596" text-anchor="middle" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">← Backward g(q)</text>
+          <text x="414" y="440" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17" font-weight="700">(q*, n/2)</text>
+          <text x="306" y="330" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700">Forward f(q) →</text>
+          <text x="492" y="622" text-anchor="middle" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">← Backward g(q)</text>
 
-          <text x="84" y="732" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="18">Total subproblem area = q(n/2) + (m−q)(n/2) = mn / 2  (EXACTLY HALF!)</text>
+          <text x="84" y="726" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="18">Total subproblem area = q(n/2) + (m−q)(n/2)</text>
+          <text x="84" y="758" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">= mn / 2  (EXACTLY HALF!)</text>
 
           <line x1="766" y1="210" x2="766" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
 
@@ -758,52 +777,52 @@ lesson:
 
           <rect x="84" y="238" width="690" height="38" rx="6" fill="rgba(18,24,37,0.92)" stroke="rgba(242,237,228,0.18)"/>
           <text x="104" y="262" fill="#e4b363" font-family="ui-monospace,monospace" font-size="15" font-weight="700">ROW q</text>
-          <text x="190" y="262" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="15" font-weight="700">f(q)→"SU"</text>
-          <text x="332" y="262" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="15" font-weight="700">g(q)←"NNY"</text>
-          <text x="488" y="262" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15" font-weight="700">f(q)+g(q)</text>
-          <text x="614" y="262" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15" font-weight="700">VERDICT</text>
+          <text x="322" y="262" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="15" font-weight="700">f(q)→"SU"</text>
+          <text x="446" y="262" text-anchor="middle" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="15" font-weight="700">g(q)←"NNY"</text>
+          <text x="566" y="262" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15" font-weight="700">f(q)+g(q)</text>
+          <text x="646" y="262" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15" font-weight="700">VERDICT</text>
 
           <rect x="84" y="284" width="690" height="44" rx="4" fill="rgba(18,24,37,0.72)"/>
           <text x="104" y="311" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">q=0 (ε | SNOWY)</text>
-          <text x="234" y="311" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16">2</text>
-          <text x="376" y="311" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="16">3</text>
-          <text x="524" y="311" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="17">5</text>
-          <text x="614" y="311" fill="#64748b" font-family="ui-monospace,monospace" font-size="15">too high</text>
+          <text x="322" y="311" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16">2</text>
+          <text x="446" y="311" text-anchor="middle" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="16">3</text>
+          <text x="566" y="311" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="17">5</text>
+          <text x="646" y="311" fill="#64748b" font-family="ui-monospace,monospace" font-size="15">too high</text>
 
           <rect x="84" y="334" width="690" height="48" rx="6" fill="rgba(95,211,167,0.18)" stroke="#5fd3a7" stroke-width="2"/>
           <text x="104" y="363" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">q=1 (S | NOWY)</text>
-          <text x="234" y="363" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="17" font-weight="700">1</text>
-          <text x="376" y="363" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">2</text>
-          <text x="524" y="363" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">3 ★</text>
-          <text x="614" y="363" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15" font-weight="700">OPT q*=1!</text>
+          <text x="322" y="363" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="17" font-weight="700">1</text>
+          <text x="446" y="363" text-anchor="middle" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">2</text>
+          <text x="566" y="363" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">3 ★</text>
+          <text x="646" y="363" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15" font-weight="700">OPT q*=1!</text>
 
           <rect x="84" y="388" width="690" height="48" rx="6" fill="rgba(228,179,99,0.16)" stroke="#e4b363" stroke-width="1.8"/>
           <text x="104" y="417" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700">q=2 (SN | OWY)</text>
-          <text x="234" y="417" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="17" font-weight="700">1</text>
-          <text x="376" y="417" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">2</text>
-          <text x="524" y="417" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19" font-weight="700">3 ★</text>
-          <text x="614" y="417" fill="#e4b363" font-family="ui-monospace,monospace" font-size="15" font-weight="700">TIED q*=2!</text>
+          <text x="322" y="417" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="17" font-weight="700">1</text>
+          <text x="446" y="417" text-anchor="middle" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">2</text>
+          <text x="566" y="417" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19" font-weight="700">3 ★</text>
+          <text x="646" y="417" fill="#e4b363" font-family="ui-monospace,monospace" font-size="15" font-weight="700">TIED q*=2!</text>
 
           <rect x="84" y="442" width="690" height="44" rx="4" fill="rgba(18,24,37,0.72)"/>
           <text x="104" y="469" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">q=3 (SNO | WY)</text>
-          <text x="234" y="469" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16">2</text>
-          <text x="376" y="469" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="16">2</text>
-          <text x="524" y="469" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="17">4</text>
-          <text x="614" y="469" fill="#64748b" font-family="ui-monospace,monospace" font-size="15">sub-opt</text>
+          <text x="322" y="469" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16">2</text>
+          <text x="446" y="469" text-anchor="middle" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="16">2</text>
+          <text x="566" y="469" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="17">4</text>
+          <text x="646" y="469" fill="#64748b" font-family="ui-monospace,monospace" font-size="15">sub-opt</text>
 
           <rect x="84" y="492" width="690" height="44" rx="4" fill="rgba(18,24,37,0.72)"/>
           <text x="104" y="519" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">q=4 (SNOW | Y)</text>
-          <text x="234" y="519" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16">3</text>
-          <text x="376" y="519" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="16">2</text>
-          <text x="524" y="519" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="17">5</text>
-          <text x="614" y="519" fill="#64748b" font-family="ui-monospace,monospace" font-size="15">sub-opt</text>
+          <text x="322" y="519" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16">3</text>
+          <text x="446" y="519" text-anchor="middle" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="16">2</text>
+          <text x="566" y="519" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="17">5</text>
+          <text x="646" y="519" fill="#64748b" font-family="ui-monospace,monospace" font-size="15">sub-opt</text>
 
           <rect x="84" y="542" width="690" height="44" rx="4" fill="rgba(18,24,37,0.72)"/>
           <text x="104" y="569" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">q=5 (SNOWY | ε)</text>
-          <text x="234" y="569" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16">4</text>
-          <text x="376" y="569" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="16">3</text>
-          <text x="524" y="569" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="17">7</text>
-          <text x="614" y="569" fill="#64748b" font-family="ui-monospace,monospace" font-size="15">sub-opt</text>
+          <text x="322" y="569" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16">4</text>
+          <text x="446" y="569" text-anchor="middle" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="16">3</text>
+          <text x="566" y="569" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="17">7</text>
+          <text x="646" y="569" fill="#64748b" font-family="ui-monospace,monospace" font-size="15">sub-opt</text>
 
           <rect x="84" y="610" width="690" height="152" rx="10" fill="rgba(20,41,37,0.78)" stroke="#5fd3a7" stroke-width="1.8"/>
           <text x="110" y="646" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">2-ROW ROLLING BUILDING BLOCK (EXPONENTIAL → POLYNOMIAL):</text>
@@ -817,14 +836,37 @@ lesson:
           <text x="844" y="256" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="17">Input: A = [10, 9, 2, 5, 3, 7, 101, 18]</text>
 
           <rect x="844" y="278" width="672" height="360" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(110,181,255,0.4)" stroke-width="1.6"/>
-          <text x="870" y="316" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16">x = 10  →  tails = [ 10 ]             (append)</text>
-          <text x="870" y="356" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">x = 9   →  tails = [ 9 ]              (replace 10)</text>
-          <text x="870" y="396" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">x = 2   →  tails = [ 2 ]              (replace 9)</text>
-          <text x="870" y="436" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16">x = 5   →  tails = [ 2, 5 ]           (append!)</text>
-          <text x="870" y="476" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16">x = 3   →  tails = [ 2, 3 ]           (replace 5!)</text>
-          <text x="870" y="516" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16">x = 7   →  tails = [ 2, 3, 7 ]        (append!)</text>
-          <text x="870" y="556" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16">x = 101 →  tails = [ 2, 3, 7, 101 ]   (append!)</text>
-          <text x="870" y="596" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700">x = 18  →  tails = [ 2, 3, 7, 18 ]    ⇒ LIS = 4!</text>
+          <text x="870" y="316" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16">x = 10</text>
+          <text x="966" y="316" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16">→  tails = [ 10 ]</text>
+          <text x="1296" y="316" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16">(append)</text>
+
+          <text x="870" y="356" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">x = 9</text>
+          <text x="966" y="356" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">→  tails = [ 9 ]</text>
+          <text x="1296" y="356" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16">(replace 10)</text>
+
+          <text x="870" y="396" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">x = 2</text>
+          <text x="966" y="396" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">→  tails = [ 2 ]</text>
+          <text x="1296" y="396" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16">(replace 9)</text>
+
+          <text x="870" y="436" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16">x = 5</text>
+          <text x="966" y="436" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16">→  tails = [ 2, 5 ]</text>
+          <text x="1296" y="436" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16">(append!)</text>
+
+          <text x="870" y="476" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16">x = 3</text>
+          <text x="966" y="476" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16">→  tails = [ 2, 3 ]</text>
+          <text x="1296" y="476" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16">(replace 5!)</text>
+
+          <text x="870" y="516" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16">x = 7</text>
+          <text x="966" y="516" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16">→  tails = [ 2, 3, 7 ]</text>
+          <text x="1296" y="516" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16">(append!)</text>
+
+          <text x="870" y="556" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16">x = 101</text>
+          <text x="966" y="556" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16">→  tails = [ 2, 3, 7, 101 ]</text>
+          <text x="1296" y="556" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16">(append!)</text>
+
+          <text x="870" y="596" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700">x = 18</text>
+          <text x="966" y="596" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700">→  tails = [ 2, 3, 7, 18 ]</text>
+          <text x="1296" y="596" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700">⇒ LIS = 4!</text>
 
           <rect x="844" y="660" width="672" height="102" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(232,122,106,0.45)" stroke-width="1.5"/>
           <text x="870" y="696" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="16.5" font-weight="700">SUBTLE WARNING: tails[] IS NOT ALWAYS AN ACTUAL LIS!</text>
@@ -921,20 +963,24 @@ lesson:
           <text x="90" y="136" class="title">Sequence DP နဲ့ Hirschberg အနှစ်ချုပ် ၄ ချက်</text>
           <line x1="90" y1="162" x2="1510" y2="162" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
 
-          <text x="90" y="232" class="h2" fill="#6eb5ff">၁။ Edit Distance = 2D Grid DAG Shortest Path</text>
-          <text x="90" y="270" class="body">Match (+0), Sub/Ins/Del (+1) ဖြင့် SNOWY→SUNNY (3) နှင့် EXPONENTIAL→POLYNOMIAL (6)</text>
-          <line x1="90" y1="302" x2="770" y2="302" stroke="rgba(242,237,228,0.1)"/>
+          <text x="90" y="218" class="h2" fill="#6eb5ff">၁။ Edit Distance = 2D Grid DAG Shortest Path</text>
+          <text x="90" y="256" class="body">Match (+0), Sub/Ins/Del (+1) ဖြင့် SNOWY→SUNNY (3) နှင့်</text>
+          <text x="90" y="290" class="body">EXPONENTIAL→POLYNOMIAL (6) ကို 2D Grid တွင် ရှာ</text>
+          <line x1="90" y1="316" x2="770" y2="316" stroke="rgba(242,237,228,0.1)"/>
 
-          <text x="90" y="358" class="h2" fill="#5fd3a7">၂။ 2-Row Rolling Space Optimization</text>
-          <text x="90" y="396" class="body">prev နှင့် curr ၂ တန်းသာ သိမ်း၍ RAM ကို O(mn) မှ O(n) သို့ (132 → 22 cells) လျှော့</text>
-          <line x1="90" y1="428" x2="770" y2="428" stroke="rgba(242,237,228,0.1)"/>
+          <text x="90" y="356" class="h2" fill="#5fd3a7">၂။ 2-Row Rolling Space Optimization</text>
+          <text x="90" y="394" class="body">prev နှင့် curr ၂ တန်းသာ သိမ်း၍ RAM ကို O(mn) မှ O(n)</text>
+          <text x="90" y="428" class="body">(132 → 22 cells) သို့ လျှော့ချ</text>
+          <line x1="90" y1="454" x2="770" y2="454" stroke="rgba(242,237,228,0.1)"/>
 
-          <text x="90" y="484" class="h2" fill="#e4b363">၃။ Hirschberg's O(m+n) Full Alignment (KT §6.7)</text>
-          <text x="90" y="522" class="body">Forward + Backward 2-row DP ဖြင့် Midpoint q* ရှာကာ 2mn = O(mn) time, O(m+n) RAM</text>
-          <line x1="90" y1="554" x2="770" y2="554" stroke="rgba(242,237,228,0.1)"/>
+          <text x="90" y="494" class="h2" fill="#e4b363">၃။ Hirschberg's O(m+n) Full Alignment (KT §6.7)</text>
+          <text x="90" y="532" class="body">Forward + Backward 2-row DP ဖြင့် Midpoint q* ရှာကာ</text>
+          <text x="90" y="566" class="body">2mn = O(mn) time နှင့် O(m+n) RAM ဖြင့် Path ပြန်ထုတ်</text>
+          <line x1="90" y1="592" x2="770" y2="592" stroke="rgba(242,237,228,0.1)"/>
 
-          <text x="90" y="610" class="h2" fill="#b89cf7">၄။ LIS O(n log n), Git Diff &amp; Genomics</text>
-          <text x="90" y="648" class="body">Patience Tails binary search · Myers O(ND) git diff · Anti-diagonal GPU DNA alignment</text>
+          <text x="90" y="632" class="h2" fill="#b89cf7">၄။ LIS O(n log n), Git Diff &amp; Genomics</text>
+          <text x="90" y="670" class="body">Patience Tails binary search · Myers O(ND) git diff ·</text>
+          <text x="90" y="704" class="body">Anti-diagonal wavefront GPU DNA alignment</text>
 
           <line x1="825" y1="196" x2="825" y2="755" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
 
