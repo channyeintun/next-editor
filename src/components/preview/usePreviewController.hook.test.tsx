@@ -9,7 +9,11 @@ import {
   PreviewAdapterHandleProvider,
   usePreviewAdapterHandle,
 } from "../../contexts/PreviewAdapterHandleContext";
-import { clampPreviewDockWidth, PreviewPanelProvider } from "../../contexts/PreviewPanelContext";
+import {
+  clampPreviewDockWidth,
+  PreviewPanelProvider,
+  usePreviewPanel,
+} from "../../contexts/PreviewPanelContext";
 import { RuntimePanelStoreProvider } from "../../contexts/RuntimePanelStoreContext";
 import {
   NodeRuntimeActionsContext,
@@ -639,5 +643,54 @@ describe("usePreviewController runtime snapshots", () => {
     editWorkspace();
 
     expect(snapshotRequestReasons(postMessage)).toEqual([]);
+  });
+});
+
+describe("usePreviewController transitions", () => {
+  it("clears a stale transition when reopening the preview after a close missed transitionend", () => {
+    const { result } = renderHook(
+      () => ({
+        controller: usePreviewController(),
+        panel: usePreviewPanel(),
+      }),
+      { wrapper: Providers },
+    );
+
+    act(() => {
+      result.current.panel.openPreview("docked");
+    });
+    expect(result.current.controller.isOpen).toBe(true);
+    expect(result.current.controller.disablePointerEvents).toBe(false);
+
+    // Closing the docked preview starts a width transition, then unmounts the
+    // chrome before `transitionend` fires (e.g. between studio batch renders).
+    act(() => {
+      result.current.panel.closePreview();
+      result.current.controller.handleTransitionStart();
+    });
+    expect(result.current.controller.disablePointerEvents).toBe(true);
+
+    // Reopening the docked preview mounts straight at full width (no CSS
+    // transition), so `disablePointerEvents` must clear instead of staying
+    // stuck at `true` and putting `pointer-events-none` on the preview frame.
+    act(() => {
+      result.current.panel.openPreview("docked");
+    });
+    expect(result.current.controller.disablePointerEvents).toBe(false);
+  });
+
+  it("settles a transition whose transitionend never arrives", () => {
+    vi.useFakeTimers();
+    const { result } = renderController();
+
+    act(() => {
+      result.current.handleTransitionStart();
+    });
+    expect(result.current.disablePointerEvents).toBe(true);
+
+    act(() => {
+      vi.advanceTimersByTime(300);
+    });
+    expect(result.current.disablePointerEvents).toBe(false);
   });
 });

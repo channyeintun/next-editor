@@ -10,6 +10,7 @@ const previewState = vi.hoisted(() => ({
   showModeToggle: false,
   previewTab: { url: null, reason: "no-live-preview" } as PreviewTabTarget,
   handleResizeStep: vi.fn<(direction: 1 | -1) => void>(),
+  handleTransitionComplete: vi.fn<() => void>(),
 }));
 
 vi.mock("../hooks/useNextEditorContext", () => ({
@@ -54,7 +55,7 @@ vi.mock("./preview/usePreviewController", () => ({
       handleDockResizeStart: noop,
       handleResizeStep: previewState.handleResizeStep,
       handleTransitionStart: noop,
-      handleTransitionComplete: noop,
+      handleTransitionComplete: previewState.handleTransitionComplete,
       setActiveMode: noop,
       sendApiClientRequest: noop,
       recordApiClientTab: noop,
@@ -69,6 +70,7 @@ afterEach(() => {
   previewState.showModeToggle = false;
   previewState.previewTab = { url: null, reason: "no-live-preview" };
   previewState.handleResizeStep.mockClear();
+  previewState.handleTransitionComplete.mockClear();
 });
 
 describe("Preview", () => {
@@ -200,5 +202,17 @@ describe("Preview", () => {
     render(<Preview />);
 
     expect(screen.getByTitle("Runtime Preview")).not.toHaveAttribute("inert");
+  });
+
+  it("finishes an interrupted panel transition on transitioncancel", () => {
+    previewState.isOpen = true;
+    render(<Preview />);
+
+    fireEvent(
+      screen.getByRole("complementary", { name: "Preview" }),
+      new Event("transitioncancel", { bubbles: true }),
+    );
+
+    expect(previewState.handleTransitionComplete).toHaveBeenCalledTimes(1);
   });
 });

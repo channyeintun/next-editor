@@ -996,10 +996,32 @@ export function usePreviewController(): PreviewController {
     forceIframeRepaint(iframeRef);
   };
 
+  // `transitionend` / `transitioncancel` are not guaranteed when the panel
+  // unmounts mid-slide (such as closing a docked preview between studio
+  // renders) or drops its transition class early. Bound `isTransitioning` just
+  // past the longest panel transition (200ms dock slide) so `pointer-events-none`
+  // can never stay stuck on the preview iframe.
+  useEffect(() => {
+    if (!isTransitioning) {
+      return;
+    }
+
+    const timer = window.setTimeout(() => {
+      setIsTransitioning(false);
+      forceIframeRepaint(iframeRef);
+    }, 300);
+
+    return () => window.clearTimeout(timer);
+  }, [isTransitioning]);
+
   useEffect(() => {
     if (!isOpen) {
       return;
     }
+
+    // A reopened or mode-switched panel must not inherit a stale transition
+    // from an earlier close that unmounted before `transitionend` fired.
+    setIsTransitioning(false);
 
     // `transitionend` isn't guaranteed (reduced motion, an interrupted or absent
     // transition), so also force the repaint on the next frame and once more after

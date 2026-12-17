@@ -615,6 +615,11 @@ export function PreviewChrome({
           onTransitionComplete();
         }
       }}
+      onTransitionCancel={(event) => {
+        if (event.target === event.currentTarget) {
+          onTransitionComplete();
+        }
+      }}
     >
       {content}
       {isDocked ? <DockedPreviewResizeHandle onResizeStart={onDockResizeStart} /> : null}
