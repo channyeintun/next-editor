@@ -1,0 +1,813 @@
+# Algorithm Analysis & Design (Burmese) — Module 0 · Lesson 00f:
+# Smart Counting — Choice Trees, Factorials, Handshakes & Pigeonhole Principle
+#
+# Pedagogy: Everyday outfits & chairs on whiteboard -> Handshake double-count trap (A<->B) ->
+# Progressive 2-frame Pigeonhole Bucket SVG -> Interactive Bucket Clash & Counting Lab.
+#
+# Primary Book Sources:
+#   - Lehman, Leighton & Meyer, Mathematics for Computer Science (MIT 6.042J), Ch. 14
+#   - CLRS 4th ed., Appendix C.1 (Counting)
+#
+# Validate with:
+#   bun scripts/studio-director.ts src/studio/scripts/algo-00f-counting-and-pigeonhole.yaml
+#   bun scripts/studio-compile-check.ts src/studio/scripts/algo-00f-counting-and-pigeonhole.yaml
+#   bun scripts/studio-verify-lesson.ts src/studio/scripts/algo-00f-counting-and-pigeonhole.yaml
+schemaVersion: 1
+
+lesson:
+  slug: algo-00f-counting-and-pigeonhole
+  title: "Module 0 · Lesson 00f: မရေဘဲ တွက်နည်း — Choice Tree၊ လက်ဆွဲနှုတ်ဆက်နဲ့ Pigeonhole"
+  locale: my-MM
+  workspace:
+    lessonType: javascript
+    name: Module 0 (00f) — Handshake & Bucket Clash Lab
+    entryFilePath: algorithm.js
+    files:
+      package.json: |
+        {
+          "name": "algo-00f-counting-and-pigeonhole",
+          "private": true,
+          "version": "1.0.0",
+          "type": "module",
+          "scripts": {
+            "dev": "vite --host 0.0.0.0 --port 5173 --strictPort"
+          },
+          "devDependencies": {
+            "vite": "5.4.21"
+          }
+        }
+      index.html: |
+        <!doctype html>
+        <html lang="my">
+          <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>00f · Handshake &amp; Bucket Clash Lab</title>
+            <link rel="stylesheet" href="/style.css" />
+          </head>
+          <body>
+            <main class="shell">
+              <header class="head">
+                <h1 data-testid="lab-title">Handshake &amp; Bucket Clash Lab</h1>
+                <p class="sub">Bucket ၄ ခုထဲ Key ထည့်ကြည့်ပြီး Counting ဖော်မြူလာ စစ်မယ်</p>
+              </header>
+
+              <section class="card" data-testid="bucket-card">
+                <div class="card-head">
+                  <span class="label">1. Pigeonhole: 4 Buckets</span>
+                  <span class="badge" data-testid="clash-badge">3 keys · SAFE</span>
+                </div>
+                <div class="buckets">
+                  <div class="bucket" data-testid="b-0">B0: K1</div>
+                  <div class="bucket" data-testid="b-1">B1: K2</div>
+                  <div class="bucket" data-testid="b-2">B2: K3</div>
+                  <div class="bucket" data-testid="b-3">B3: —</div>
+                </div>
+                <div class="controls">
+                  <button type="button" class="btn gold" data-testid="btn-add-key">+1 Key ထည့်မယ်</button>
+                  <button type="button" class="btn quiet" data-testid="btn-reset">Reset</button>
+                </div>
+              </section>
+
+              <section class="card" data-testid="count-card">
+                <div class="card-head">
+                  <span class="label">2. Counting Shortcuts (n = PEOPLE)</span>
+                  <button type="button" class="btn gold" data-testid="btn-count">Compute</button>
+                </div>
+                <div class="stats">
+                  <div class="stat" data-testid="stat-hand">Handshakes C(n,2): <strong>—</strong></div>
+                  <div class="stat" data-testid="stat-sub">Subsets 2ⁿ: <strong>—</strong></div>
+                </div>
+                <p class="note" data-testid="count-note">algorithm.js ထဲမှာ handshakePairs နဲ့ subsetsCount ကို ဖြည့်ပါ။</p>
+              </section>
+            </main>
+            <script type="module" src="/main.js"></script>
+          </body>
+        </html>
+      style.css: |
+        * { box-sizing: border-box; }
+        body {
+          margin: 0;
+          background: #0b101b;
+          color: #f3efe6;
+          font-family: "Noto Sans Myanmar", system-ui, -apple-system, sans-serif;
+        }
+        .shell {
+          max-width: 440px;
+          margin: 0 auto;
+          padding: 14px;
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+        }
+        .head h1 { margin: 0; font-size: 18px; color: #f6c453; }
+        .sub { margin: 2px 0 0; font-size: 12.5px; color: #9fb0c8; }
+        .card {
+          background: #131b2c;
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          border-radius: 14px;
+          padding: 12px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+        .card-head {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 8px;
+        }
+        .label { font-size: 12px; font-weight: 700; color: #cbd5e1; }
+        .badge {
+          font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+          font-size: 11px;
+          font-weight: 700;
+          padding: 3px 9px;
+          border-radius: 999px;
+          background: rgba(95, 211, 167, 0.14);
+          color: #5fd3a7;
+          border: 1px solid rgba(95, 211, 167, 0.35);
+        }
+        .badge.bad { background: rgba(232, 122, 106, 0.16); color: #f48b7c; border-color: rgba(232, 122, 106, 0.5); }
+        .buckets { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .bucket {
+          background: #0d1422;
+          border: 1px solid rgba(110, 181, 255, 0.3);
+          border-radius: 9px;
+          padding: 9px;
+          text-align: center;
+          font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+          font-size: 12px;
+          font-weight: 700;
+          color: #f3efe6;
+        }
+        .bucket.clash { border-color: #e87a6a; background: rgba(232, 122, 106, 0.18); color: #f48b7c; }
+        .controls { display: flex; gap: 8px; }
+        .btn {
+          flex: 1;
+          border-radius: 9px;
+          padding: 7px 10px;
+          font-size: 11.5px;
+          font-weight: 700;
+          cursor: pointer;
+          border: 1px solid transparent;
+        }
+        .btn.gold { background: #f6c453; color: #0b101b; }
+        .btn.quiet { background: rgba(110, 181, 255, 0.12); color: #93c5fd; border-color: rgba(110, 181, 255, 0.3); }
+        .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .stat {
+          background: #0d1422;
+          border: 1px solid rgba(255, 255, 255, 0.08);
+          border-radius: 9px;
+          padding: 9px;
+          font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+          font-size: 11px;
+          color: #9fb0c8;
+        }
+        .stat strong { color: #5fd3a7; }
+        .stat.bad strong { color: #f48b7c; }
+        .note { margin: 0; font-size: 12px; color: #cbd5e1; line-height: 1.45; }
+      algorithm.js: |
+        // Lesson 00f: Counting without listing one by one
+        export const PEOPLE = 6;
+
+        // Handshakes among n people: n * (n - 1) / 2
+        export function handshakePairs(n) {
+          return 0;
+        }
+
+        // Yes/No switches for n items: 2 ** n
+        export function subsetsCount(n) {
+          return 0;
+        }
+      main.js: |
+        import { PEOPLE, handshakePairs, subsetsCount } from "./algorithm.js";
+
+        const badge = document.querySelector('[data-testid="clash-badge"]');
+        const statHand = document.querySelector('[data-testid="stat-hand"]');
+        const statSub = document.querySelector('[data-testid="stat-sub"]');
+        const countNote = document.querySelector('[data-testid="count-note"]');
+
+        let keys = 3;
+
+        function renderBuckets() {
+          const slots = [[], [], [], []];
+          for (let i = 1; i <= keys; i += 1) {
+            slots[(i - 1) % 4].push(`K${i}`);
+          }
+          let collided = false;
+          for (let b = 0; b < 4; b += 1) {
+            const el = document.querySelector(`[data-testid="b-${b}"]`);
+            const clash = slots[b].length > 1;
+            if (clash) collided = true;
+            el.className = clash ? "bucket clash" : "bucket";
+            el.textContent = `B${b}: ${slots[b].length ? slots[b].join(" + ") : "—"}`;
+          }
+          badge.className = collided ? "badge bad" : "badge";
+          badge.textContent = collided ? `${keys} keys · COLLISION!` : `${keys} keys · SAFE`;
+        }
+
+        function runCount() {
+          const h = handshakePairs(PEOPLE);
+          const s = subsetsCount(PEOPLE);
+          const okH = h === (PEOPLE * (PEOPLE - 1)) / 2;
+          const okS = s === 2 ** PEOPLE;
+          statHand.className = okH ? "stat" : "stat bad";
+          statHand.innerHTML = `C(${PEOPLE},2): <strong>${h > 0 ? h : "0 (STUB)"}</strong>`;
+          statSub.className = okS ? "stat" : "stat bad";
+          statSub.innerHTML = `2^${PEOPLE}: <strong>${s > 0 ? s : "0 (STUB)"}</strong>`;
+          countNote.textContent =
+            okH && okS
+              ? `လူ ${PEOPLE} ယောက် လက်ဆွဲနှုတ်ဆက်တာ ${h} ကြိမ်၊ Subset ပေါင်း ${s} မျိုး ကွက်တိ မှန်ပြီ!`
+              : "Stub က 0 ပြန်နေတယ် — algorithm.js မှာ ဖော်မြူလာ ၂ ကြောင်း ထည့်ပါ။";
+        }
+
+        document.querySelector('[data-testid="btn-add-key"]').addEventListener("click", () => {
+          keys = keys >= 6 ? 3 : keys + 1;
+          renderBuckets();
+        });
+        document.querySelector('[data-testid="btn-reset"]').addEventListener("click", () => {
+          keys = 3;
+          renderBuckets();
+        });
+        document.querySelector('[data-testid="btn-count"]').addEventListener("click", runCount);
+
+        renderBuckets();
+      study-notes.md: |
+        # Lesson 00f Notes — Counting & Pigeonhole Principle
+
+        - **Product Rule:** Independent choices multiply ($3 \text{ shirts} \times 2 \text{ pants} = 6$). For $n$ yes/no switches $\implies 2^n$ subsets.
+        - **Permutations ($n!$):** Arranging $n$ items in order: $n \times (n-1) \times \dots \times 1 = n!$.
+        - **Handshakes / Pairs ($\binom{n}{2}$):** $n(n-1)/2$ — divide by 2 because $A \leftrightarrow B$ and $B \leftrightarrow A$ are the same handshake!
+        - **Pigeonhole Principle:** $n + 1$ keys in $n$ buckets guarantees at least one collision.
+
+  slides:
+    # Progressive 2-frame Pigeonhole visual
+    - id: pig-1
+      contentType: html
+      name: "Pigeonhole — Step 1: 4 Keys in 4 Buckets Fit Safely"
+      content: |
+        <div style="width:100vw;height:100vh;margin:0;background:#0b101b;overflow:hidden;">
+          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;font-family:'Noto Sans Myanmar',system-ui,sans-serif;">
+            <rect width="1280" height="720" fill="#0b101b"/>
+            <text x="640" y="106" text-anchor="middle" fill="#f3efe6" font-size="38" font-weight="800">Bucket ၄ ခုထဲ Key ၄ ခု ထည့်ကြည့်မယ်</text>
+
+            <rect x="180" y="250" width="200" height="220" rx="18" fill="#131b2c" stroke="#6eb5ff" stroke-width="3"/>
+            <text x="280" y="294" text-anchor="middle" fill="#9fb0c8" font-size="22" font-family="ui-monospace,monospace">Bucket 0</text>
+            <circle cx="280" cy="382" r="42" fill="#6eb5ff"/>
+            <text x="280" y="394" text-anchor="middle" fill="#0b101b" font-size="28" font-weight="800" font-family="ui-monospace,monospace">K1</text>
+
+            <rect x="420" y="250" width="200" height="220" rx="18" fill="#131b2c" stroke="#6eb5ff" stroke-width="3"/>
+            <text x="520" y="294" text-anchor="middle" fill="#9fb0c8" font-size="22" font-family="ui-monospace,monospace">Bucket 1</text>
+            <circle cx="520" cy="382" r="42" fill="#5fd3a7"/>
+            <text x="520" y="394" text-anchor="middle" fill="#0b101b" font-size="28" font-weight="800" font-family="ui-monospace,monospace">K2</text>
+
+            <rect x="660" y="250" width="200" height="220" rx="18" fill="#131b2c" stroke="#6eb5ff" stroke-width="3"/>
+            <text x="760" y="294" text-anchor="middle" fill="#9fb0c8" font-size="22" font-family="ui-monospace,monospace">Bucket 2</text>
+            <circle cx="760" cy="382" r="42" fill="#f6c453"/>
+            <text x="760" y="394" text-anchor="middle" fill="#0b101b" font-size="28" font-weight="800" font-family="ui-monospace,monospace">K3</text>
+
+            <rect x="900" y="250" width="200" height="220" rx="18" fill="#131b2c" stroke="#6eb5ff" stroke-width="3"/>
+            <text x="1000" y="294" text-anchor="middle" fill="#9fb0c8" font-size="22" font-family="ui-monospace,monospace">Bucket 3</text>
+            <circle cx="1000" cy="382" r="42" fill="#b89cf7"/>
+            <text x="1000" y="394" text-anchor="middle" fill="#0b101b" font-size="28" font-weight="800" font-family="ui-monospace,monospace">K4</text>
+
+            <text x="640" y="576" text-anchor="middle" fill="#5fd3a7" font-size="28" font-weight="700">တစ်ခုစီ အေးအေးဆေးဆေး နေရာရနေတယ် — အခု K5 ထပ်ဝင်လာရင်ရော?</text>
+          </svg>
+        </div>
+
+    - id: pig-2
+      contentType: html
+      name: "Pigeonhole — Step 2: 5th Key Forces a Guaranteed Collision"
+      content: |
+        <div style="width:100vw;height:100vh;margin:0;background:#0b101b;overflow:hidden;">
+          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;font-family:'Noto Sans Myanmar',system-ui,sans-serif;">
+            <rect width="1280" height="720" fill="#0b101b"/>
+            <text x="640" y="106" text-anchor="middle" fill="#f48b7c" font-size="38" font-weight="800">5 Keys → 4 Buckets: ဘယ်လို ရှောင်ရှောင် တိုက်မိပြီ!</text>
+
+            <rect x="180" y="250" width="200" height="220" rx="18" fill="#131b2c" stroke="#6eb5ff" stroke-width="2" opacity="0.55"/>
+            <text x="280" y="294" text-anchor="middle" fill="#9fb0c8" font-size="22" font-family="ui-monospace,monospace">Bucket 0</text>
+            <circle cx="280" cy="382" r="36" fill="#6eb5ff" opacity="0.6"/>
+            <text x="280" y="392" text-anchor="middle" fill="#0b101b" font-size="24" font-weight="800" font-family="ui-monospace,monospace">K1</text>
+
+            <!-- Collided Bucket 1 -->
+            <rect x="405" y="236" width="230" height="248" rx="18" fill="rgba(232,122,106,0.18)" stroke="#f48b7c" stroke-width="4"/>
+            <text x="520" y="284" text-anchor="middle" fill="#f48b7c" font-size="24" font-weight="800" font-family="ui-monospace,monospace">Bucket 1 CLASH!</text>
+            <circle cx="476" cy="382" r="38" fill="#5fd3a7"/>
+            <text x="476" y="392" text-anchor="middle" fill="#0b101b" font-size="24" font-weight="800" font-family="ui-monospace,monospace">K2</text>
+            <circle cx="564" cy="382" r="38" fill="#f48b7c"/>
+            <text x="564" y="392" text-anchor="middle" fill="#0b101b" font-size="24" font-weight="800" font-family="ui-monospace,monospace">K5</text>
+
+            <rect x="660" y="250" width="200" height="220" rx="18" fill="#131b2c" stroke="#6eb5ff" stroke-width="2" opacity="0.55"/>
+            <text x="760" y="294" text-anchor="middle" fill="#9fb0c8" font-size="22" font-family="ui-monospace,monospace">Bucket 2</text>
+            <circle cx="760" cy="382" r="36" fill="#f6c453" opacity="0.6"/>
+            <text x="760" y="392" text-anchor="middle" fill="#0b101b" font-size="24" font-weight="800" font-family="ui-monospace,monospace">K3</text>
+
+            <rect x="900" y="250" width="200" height="220" rx="18" fill="#131b2c" stroke="#6eb5ff" stroke-width="2" opacity="0.55"/>
+            <text x="1000" y="294" text-anchor="middle" fill="#9fb0c8" font-size="22" font-family="ui-monospace,monospace">Bucket 3</text>
+            <circle cx="1000" cy="382" r="36" fill="#b89cf7" opacity="0.6"/>
+            <text x="1000" y="392" text-anchor="middle" fill="#0b101b" font-size="24" font-weight="800" font-family="ui-monospace,monospace">K4</text>
+
+            <rect x="200" y="544" width="880" height="84" rx="16" fill="rgba(246,196,83,0.12)" stroke="#f6c453" stroke-width="2.5"/>
+            <text x="640" y="596" text-anchor="middle" fill="#f6c453" font-size="26" font-weight="800">Pigeonhole Principle: (n + 1) items in n boxes ⇒ 100% Collision!</text>
+          </svg>
+        </div>
+
+  whiteboardAssets:
+    # ---- Board 1: Choice Multiplication & Factorials ----
+    - {
+        id: t-title,
+        kind: text,
+        x: 265,
+        y: 158,
+        width: 800,
+        height: 48,
+        text: "မရေဘဲ တွက်နည်း — မြှောက်ခြင်းနဲ့ အစီအစဉ်",
+        fontSize: 36,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: t-b1,
+        kind: rectangle,
+        x: 270,
+        y: 236,
+        width: 790,
+        height: 108,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: t-t1,
+        kind: text,
+        align: center,
+        x: 270,
+        y: 254,
+        width: 790,
+        height: 38,
+        text: "1) အင်္ကျီ 3 × ဘောင်းဘီ 2 = 6 မျိုး",
+        fontSize: 30,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: t-t1b,
+        kind: text,
+        align: center,
+        x: 270,
+        y: 298,
+        width: 790,
+        height: 36,
+        text: "Yes/No ခလုတ် n ခု  →  2 × 2 × ... × 2 = 2ⁿ",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: t-b2,
+        kind: rectangle,
+        x: 270,
+        y: 382,
+        width: 790,
+        height: 126,
+        rounded: true,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: t-t2,
+        kind: text,
+        align: center,
+        x: 270,
+        y: 402,
+        width: 790,
+        height: 38,
+        text: "2) ကုလားထိုင် 3 လုံး စီထိုင်နည်း",
+        fontSize: 30,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: t-t2b,
+        kind: text,
+        align: center,
+        x: 270,
+        y: 452,
+        width: 790,
+        height: 38,
+        text: "3 × 2 × 1 = 3! = 6    (n ယောက်ဆို n!)",
+        fontSize: 30,
+        strokeColor: "#2f9e44",
+      }
+
+    # ---- Board 2: The Handshake Double-Count Trap ----
+    - {
+        id: h-title,
+        kind: text,
+        x: 265,
+        y: 158,
+        width: 800,
+        height: 48,
+        text: "လူ 6 ယောက် လက်ဆွဲနှုတ်ဆက်ရင် ဘယ်နှကြိမ်?",
+        fontSize: 36,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: h-try,
+        kind: text,
+        align: center,
+        x: 270,
+        y: 242,
+        width: 790,
+        height: 42,
+        text: "လူ 6 ယောက် × ကျန် 5 ယောက် = 30 ကြိမ်?",
+        fontSize: 30,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: h-dup1,
+        kind: text,
+        x: 340,
+        y: 316,
+        width: 220,
+        height: 40,
+        text: "A ↔ B",
+        fontSize: 32,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: h-dup2,
+        kind: text,
+        x: 680,
+        y: 316,
+        width: 240,
+        height: 40,
+        text: "B ↔ A (ထပ်!)",
+        fontSize: 32,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: h-strike,
+        kind: freedraw,
+        stroke: strike,
+        x: 672,
+        y: 320,
+        width: 248,
+        height: 34,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: h-box,
+        kind: rectangle,
+        x: 270,
+        y: 404,
+        width: 790,
+        height: 152,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: h-ans1,
+        kind: text,
+        align: center,
+        x: 270,
+        y: 428,
+        width: 790,
+        height: 42,
+        text: "2 ခါ ရေမိလို့ 2 နဲ့ စား:  6 × 5 / 2 = 15",
+        fontSize: 32,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: h-ans2,
+        kind: text,
+        align: center,
+        x: 270,
+        y: 492,
+        width: 790,
+        height: 40,
+        text: "ဘယ် n မဆို:  C(n, 2) = n(n − 1) / 2",
+        fontSize: 30,
+        strokeColor: "#6741d9",
+      }
+
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 9632
+
+runtime:
+  kind: webcontainer
+  adapterVersion: 1
+  defaultMode: live
+  initCommand: pnpm install
+  runCommand: pnpm dev
+  expectedPort: 5173
+  environment: {}
+
+scenes:
+  - id: choice-and-order
+    chapter: "ရွေးချယ်မှု မြှောက်ခြင်းနဲ့ ကုလားထိုင် စီထိုင်နည်း"
+    narration: >-
+      [[mark:t-open]] ဖြစ်နိုင်တဲ့ နည်းလမ်းတွေ အများကြီး ရှိလာရင် တစ်ခုချင်း လိုက်ရေနေလို့ မဖြစ်ဘူးနော်။
+      ရိုးရှင်းတဲ့ ဥပမာ ၂ ခုနဲ့ စကြည့်ရအောင်။
+      [[mark:t-b1]] အင်္ကျီ ၃ ထည်နဲ့ ဘောင်းဘီ ၂ ထည် ရှိတယ် ဆိုပါစို့။ အင်္ကျီတစ်ထည်စီကို ဘောင်းဘီ ၂ ထည်
+      တွဲလို့ ရတာမို့ ၃ နှစ်လီ ၆ မျိုး ရပါတယ်။ အဲဒီလိုပဲ Yes သို့မဟုတ် No ခလုတ် n ခု ဆိုရင်
+      ၂ ကို n ခါ မြှောက်လို့ 2 to the n မျိုး ဖြစ်သွားတယ်။
+      [[mark:t-b2]] နောက်တစ်ခု — သူငယ်ချင်း ၃ ယောက် ကုလားထိုင် ၃ လုံးမှာ စီထိုင်ကြမယ်။
+      [[mark:t-fac]] ပထမခုံအတွက် ၃ ယောက်ထဲ ရွေးမယ်၊ ဒုတိယခုံအတွက် ကျန် ၂ ယောက်ထဲ ရွေးမယ်၊
+      နောက်ဆုံးခုံက ကျန် ၁ ယောက် — ၃ × ၂ × ၁ ညီမျှ ၆ နည်း။ ဒီလို ၁ အထိ ဆက်တိုက် မြှောက်တာကို အင်္ဂလိပ်လို
+      3 factorial လို့ ခေါ်ပြီး၊ လူ n ယောက် စီနည်းက n factorial ဖြစ်ပါတယ်။
+    sources:
+      - {
+          title: "Lehman, Leighton & Meyer — Mathematics for Computer Science (MIT 6.042J), Ch. 14",
+          url: "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
+        }
+    actions:
+      - id: start-runtime
+        type: runtime.start
+        at: { mark: t-open }
+        timeoutMs: 45000
+        retry: { maxAttempts: 2, delayMs: 500 }
+      - {
+          id: draw-t-title,
+          type: whiteboard.apply,
+          at: { mark: t-open },
+          open: true,
+          upsertIds: [t-title],
+          drawMs: 900,
+        }
+      - {
+          id: draw-t-b1,
+          type: whiteboard.apply,
+          at: { mark: t-b1 },
+          upsertIds: [t-b1, t-t1, t-t1b],
+          drawMs: 1300,
+        }
+      - {
+          id: draw-t-b2,
+          type: whiteboard.apply,
+          at: { mark: t-b2 },
+          upsertIds: [t-b2, t-t2],
+          drawMs: 1000,
+        }
+      - {
+          id: draw-t-fac,
+          type: whiteboard.apply,
+          at: { mark: t-fac },
+          upsertIds: [t-t2b],
+          drawMs: 900,
+        }
+
+  - id: handshake-trap
+    chapter: "လက်ဆွဲနှုတ်ဆက် ပဟေဠိ — ဘာလို့ ၂ နဲ့ ပြန်စားရသလဲ"
+    narration: >-
+      [[mark:h-open]] အခု အရမ်း နာမည်ကြီးတဲ့ ပဟေဠိတစ်ခု မေးကြည့်မယ်။ အခန်းထဲမှာ လူ ၆ ယောက် ရှိတယ်။
+      တစ်ယောက်နဲ့ တစ်ယောက် လက်ဆွဲနှုတ်ဆက်ကြရင် စုစုပေါင်း ဘယ်နှကြိမ် ဖြစ်မလဲ။
+      [[mark:h-try]] လူ ၆ ယောက်စီက ကျန် ၅ ယောက်ကို နှုတ်ဆက်လို့ ၆ ငါးလီ ၃၀ ကြိမ်လား။
+      ဗီဒီယိုကို ခဏ ရပ်ထားပြီး စဉ်းစားကြည့်ပါ။
+      [[mark:h-dup]] ၃၀ မဟုတ်ဘူးနော် — A က B ကို နှုတ်ဆက်တာနဲ့ B က A ကို နှုတ်ဆက်တာက တစ်ကြိမ်တည်းလေ။
+      [[mark:h-cut]] နှုတ်ဆက်မှုတိုင်းကို ၂ ခါစီ ထပ်ရေမိနေလို့ ပိုနေတဲ့ တစ်ဝက်ကို ဖြတ်ချရပါမယ်။
+      [[mark:h-ans]] ဒါကြောင့် ၃၀ ကို ၂ နဲ့ ပြန်စားလိုက်တော့ ၁၅ ကြိမ် ကွက်တိ ရပါတယ်။
+      လူ n ယောက်ထဲက အစီအစဉ် မရွေးဘဲ ၂ ယောက်တွဲ ရွေးတာကို Combination — အတိုကောက် C of n comma 2 လို့ ခေါ်ပြီး
+      n times n minus 1 divided by 2 ဖြစ်ပါတယ်။ အစက်လေးတွေကို မျဉ်းနဲ့ ဆက်ထားတဲ့ ကွန်ရက်ပုံ Graph ထဲက
+      အများဆုံး ဆက်နိုင်တဲ့ မျဉ်း Edge အရေအတွက်ကလည်း ဒါပါပဲ။
+    sources:
+      - {
+          title: "CLRS 4th ed. — Appendix C.1 (Combinations)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - {
+          id: draw-h-title,
+          type: whiteboard.apply,
+          at: { mark: h-open },
+          clear: true,
+          upsertIds: [h-title],
+          drawMs: 900,
+        }
+      - {
+          id: draw-h-try,
+          type: whiteboard.apply,
+          at: { mark: h-try },
+          upsertIds: [h-try],
+          drawMs: 900,
+        }
+      - {
+          id: draw-h-dup,
+          type: whiteboard.apply,
+          at: { mark: h-dup },
+          upsertIds: [h-dup1, h-dup2],
+          drawMs: 1000,
+        }
+      - {
+          id: draw-h-cut,
+          type: whiteboard.apply,
+          at: { mark: h-cut },
+          upsertIds: [h-strike],
+          drawMs: 700,
+        }
+      - {
+          id: draw-h-ans,
+          type: whiteboard.apply,
+          at: { mark: h-ans },
+          upsertIds: [h-box, h-ans1, h-ans2],
+          drawMs: 1400,
+        }
+
+  - id: pigeonhole-buckets
+    chapter: "Pigeonhole Principle — ဘာကြောင့် Collision ကို လုံးဝ ရှောင်မရလဲ"
+    narration: >-
+      [[mark:p1-open]] နောက်ဆုံး စည်းမျဉ်းတစ်ခုရဲ့ အင်္ဂလိပ်နာမည်က Pigeonhole Principle တဲ့ —
+      Pigeon ဆိုတာ ခို၊ Hole ဆိုတာ အခန်းပေါက် — ခို ၅ ကောင်ကို ခိုအိမ် ၄ ခန်းထဲ ထည့်ရင်
+      တစ်ခန်းမှာ ၂ ကောင် မဖြစ်မနေ အတူတူ ကျရမယ်ဆိုတဲ့ သဘောပါ။
+      [[mark:p1-pt]] ကွန်ပျူတာထဲမှာ ဒေတာ Key တွေ သိမ်းတဲ့ ပုံးလေးတွေကို Hash Bucket လို့ ခေါ်ပါတယ်။
+      Bucket ၄ ခုထဲကို Key ၄ ခု ထည့်ကြည့်ပါ — တစ်ခုစီ အေးအေးဆေးဆေး နေရာရနေတယ်။
+      [[mark:p2-open]] အခု Key ၅ ခုမြောက် K5 ဝင်လာပြီ ဆိုပါစို့။
+      [[mark:p2-pt]] ဘယ် Bucket ထဲပဲ ထည့်ထည့် အနည်းဆုံး Bucket တစ်ခုမှာ Key ၂ ခု တိုက်မိကို တိုက်မိသွားပါပြီ။
+      အဲဒီလို တစ်နေရာတည်း ဝင်တိုက်မိတာကို Collision — တိုက်မိခြင်း လို့ ခေါ်ပါတယ်။
+      [[mark:p2-rule]] ဒီ ခိုအိမ်စည်းမျဉ်း Pigeonhole Principle ကြောင့် Hash Table တွေမှာ Collision
+      လုံးဝ မရှိအောင် ဘယ်တော့မှ လုပ်မရဘဲ၊ တိုက်မိလာရင် ဘယ်လို ကိုင်တွယ်မလဲ ဒီဇိုင်းဆွဲရတာပါ။
+      [[mark:open-lab]] ကဲ — အခု ညာဘက်က လက်တွေ့ စမ်းသပ်ခန်း Handshake နဲ့ Bucket Clash Lab ကို ဖွင့်ပြီး
+      Bucket ၄ ခုထဲ Key တွေ ကိုယ်တိုင် ထည့်စမ်းကြည့်မယ်၊ ပြီးရင် ရေတွက်တဲ့ code ၂ ကြောင်း ရေးကြည့်ကြမယ်။
+    sources:
+      - {
+          title: "MIT 6.042J — §14.8 (The Pigeonhole Principle)",
+          url: "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
+        }
+    actions:
+      - { id: close-wb, type: whiteboard.apply, at: { mark: p1-open }, open: false }
+      - { id: show-p1, type: slide.show, at: { afterAction: close-wb }, slideId: pig-1 }
+      - { id: pt-p1, type: slide.point, at: { mark: p1-pt }, target: { x: 0.50, y: 0.70 } }
+      - { id: show-p2, type: slide.show, at: { mark: p2-open }, slideId: pig-2 }
+      - { id: pt-p2, type: slide.point, at: { mark: p2-pt }, target: { x: 0.41, y: 0.70 } }
+      - { id: pt-p2-rule, type: slide.point, at: { mark: p2-rule }, target: { x: 0.50, y: 0.87 } }
+      - { id: close-p2, type: slide.close, at: { mark: open-lab } }
+      - id: wait-ready
+        type: runtime.waitForReady
+        at: { mark: open-lab }
+        timeoutMs: 30000
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: open-preview
+        type: preview.open
+        at: { afterAction: wait-ready }
+        timeoutMs: 10000
+        mode: docked
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: expect-lab
+        type: expect.preview
+        at: { afterAction: open-preview }
+        timeoutMs: 5000
+        target: { by: testId, value: lab-title }
+        textContains: "Bucket Clash"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: collapse-dock
+        type: runtime.collapseDock
+        at: { afterAction: expect-lab }
+
+  - id: live-counting-lab
+    chapter: "လက်တွေ့ Lab — Bucket Collision စမ်းသပ်ခြင်းနဲ့ Counting Code"
+    narration: >-
+      ညာဘက် အပေါ်မှာ Bucket ၄ ခုထဲ Key ၃ ခု ထည့်ထားလို့ SAFE — မတိုက်သေးဘဲ လုံခြုံနေပါတယ်။
+      [[mark:l-k4]] Plus 1 Key နှိပ်ကြည့်မယ် — ၄ ခုမြောက် K4 က Bucket 3 ထဲ ဝင်ပြီး မတိုက်သေးပါဘူး။
+      [[mark:l-k5]] အခု ၅ ခုမြောက် K5 ထပ်ထည့်လိုက်မယ်။
+      [[mark:l-clash]] ကြည့်လိုက်ပါ — Bucket 0 မှာ K1 နဲ့ K5 ဝင်တိုက်ပြီး အနီရောင် COLLISION ဖြစ်သွားပြီ။
+      [[mark:l-c1]] အခု အောက်က Compute — တွက်ချက်တဲ့ ခလုတ် နှိပ်ကြည့်မယ် — code မဖြည့်ရသေးလို့ ၀ ပဲ ထွက်နေသေးတယ်။
+      [[mark:l-sel]] ဘယ်ဘက် algorithm ဖိုင်ထဲက handshakePairs နဲ့ subsetsCount ကို ကြည့်ပါ။
+      [[mark:l-type1]] လက်ဆွဲနှုတ်ဆက် အတွဲအတွက် n times n minus 1 divided by 2 ကို ရေးထည့်လိုက်မယ်။
+      [[mark:l-type2]] Subset — အစုထဲက ရွေးထုတ်နိုင်တဲ့ အစုငယ် အရေအတွက်အတွက် 2 to the power n ကို ထည့်လိုက်မယ်။
+      [[mark:l-c2]] ကဲ၊ Compute ပြန်နှိပ်ကြည့်ရအောင်။
+      [[mark:l-ok1]] လူ ၆ ယောက် လက်ဆွဲနှုတ်ဆက်တာ ၁၅ ကြိမ် ကွက်တိ ထွက်လာပြီ။
+      [[mark:l-ok2]] ခလုတ် ၆ ခုအတွက် အစုငယ် Subset ပေါင်း ၆၄ မျိုး ဖြစ်ကြောင်း ချက်ချင်း တွက်ပေးလိုက်ပါပြီ။
+    sources:
+      - {
+          title: "MIT 6.042J Ch. 14 · CLRS Appendix C.1",
+          url: "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
+        }
+    actions:
+      - id: click-k4
+        type: preview.click
+        at: { mark: l-k4 }
+        timeoutMs: 5000
+        target: { by: testId, value: btn-add-key }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-k4
+        type: expect.preview
+        at: { afterAction: click-k4 }
+        timeoutMs: 5000
+        target: { by: testId, value: clash-badge }
+        textContains: "4 keys · SAFE"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-k5
+        type: preview.click
+        at: { mark: l-k5 }
+        timeoutMs: 5000
+        target: { by: testId, value: btn-add-key }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-k5
+        type: expect.preview
+        at: { afterAction: click-k5 }
+        timeoutMs: 5000
+        target: { by: testId, value: clash-badge }
+        textContains: "COLLISION"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - {
+          id: pt-b0,
+          type: preview.point,
+          at: { mark: l-clash },
+          target: { by: testId, value: b-0 },
+        }
+      - id: click-c1
+        type: preview.click
+        at: { mark: l-c1 }
+        timeoutMs: 5000
+        target: { by: testId, value: btn-count }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-stub
+        type: expect.preview
+        at: { afterAction: click-c1 }
+        timeoutMs: 5000
+        target: { by: testId, value: stat-hand }
+        textContains: "STUB"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: sel-hand
+        type: editor.select
+        at: { mark: l-sel }
+        target:
+          file: algorithm.js
+          text: "export function handshakePairs(n) {"
+          occurrence: 1
+      - id: type-hand
+        type: editor.type
+        at: { mark: l-type1 }
+        cadence: line-by-line
+        target:
+          file: algorithm.js
+          after: "export function handshakePairs(n) {\n"
+          occurrence: 1
+        text: "  return (n * (n - 1)) / 2;\n"
+      - id: type-sub
+        type: editor.type
+        at: { mark: l-type2 }
+        cadence: line-by-line
+        target:
+          file: algorithm.js
+          after: "export function subsetsCount(n) {\n"
+          occurrence: 1
+        text: "  return 2 ** n;\n"
+      - id: expect-reload
+        type: expect.preview
+        at: { afterAction: type-sub }
+        timeoutMs: 8000
+        target: { by: testId, value: lab-title }
+        textContains: "Bucket Clash"
+        retry: { maxAttempts: 3, delayMs: 500 }
+      - id: click-c2
+        type: preview.click
+        at: { mark: l-c2 }
+        timeoutMs: 5000
+        target: { by: testId, value: btn-count }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-15
+        type: expect.preview
+        at: { afterAction: click-c2 }
+        timeoutMs: 5000
+        target: { by: testId, value: stat-hand }
+        textContains: "15"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - {
+          id: pt-hand,
+          type: preview.point,
+          at: { mark: l-ok1 },
+          target: { by: testId, value: stat-hand },
+        }
+      - {
+          id: pt-sub,
+          type: preview.point,
+          at: { mark: l-ok2 },
+          target: { by: testId, value: stat-sub },
+        }
+
+  - id: try-and-wrap
+    chapter: "ကိုယ်တိုင် စမ်းကြည့်ပြီး ပြန်ချုပ်ရရင်"
+    narration: >-
+      [[mark:w-try]] အခု ခဏ ရပ်ထားပြီး၊ PEOPLE ကို ၆ ကနေ ၂၀ ပြောင်းပြီး Compute ပြန်နှိပ်ကြည့်ပါ။
+      လက်ဆွဲနှုတ်ဆက်တာ ၁၉၀ ကြိမ်ပဲ ရှိချိန်မှာ အစုငယ် Subset က တစ်သန်းကျော် ခုန်တက်သွားတာ မြင်ရပါလိမ့်မယ်။
+      [[mark:w-wrap]] ဒါဆို ပြန်ချုပ်ရရင်၊ ရွေးချယ်မှုတွေ မြှောက်မယ်၊ အစီအစဉ်က n factorial၊
+      အတွဲရွေးရင် နှစ်ခါရေမိလို့ ၂ နဲ့ စားမယ်၊ ပြီးတော့ အခန်းထက် ပစ္စည်း ၁ ခုပိုရင် တိုက်မိကို တိုက်မိပါမယ်။
+      နောက် သင်ခန်းစာမှာတော့ ဖြစ်နိုင်ခြေ Probability နဲ့ Expectation ဖြတ်လမ်းကို ဆက်ကြည့်မယ်။
+    sources:
+      - {
+          title: "MIT 6.042J Ch. 14 · CLRS Appendix C.1",
+          url: "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
+        }
+    actions:
+      - id: sel-try
+        type: editor.select
+        at: { mark: w-try }
+        target:
+          file: algorithm.js
+          text: "export const PEOPLE = 6;"
+          occurrence: 1
+      - id: expect-file-cnt
+        type: expect.file
+        at: { afterAction: sel-try }
+        path: algorithm.js
+        contains: "return (n * (n - 1)) / 2;"
+
+checks:
+  - { type: timing.p95Ms, max: 300 }

@@ -1,0 +1,740 @@
+# Algorithm Analysis & Design (Burmese) — Module 0 · Lesson 00j:
+# Complex Numbers Demystified — Why i Is Just a 90-Degree Turn!
+#
+# Pedagogy: Number line 180° flip (× -1) -> Ask "what turns HALFWAY (90°)?" ->
+# Progressive 3-frame Rotation SVG (1 -> i -> -1, so i*i = -1!) ->
+# Pen-drawn angle-addition & +60° three times -> e^(i*pi) = -1 ->
+# Interactive Complex Rotation Stepper Lab.
+#
+# Primary Book Sources:
+#   - Dasgupta, Papadimitriou & Vazirani (DPV), §2.6 (Complex Roots of Unity)
+#   - CLRS 4th ed., Ch. 30 (Polynomials and the FFT)
+#
+# Validate with:
+#   bun scripts/studio-director.ts src/studio/scripts/algo-00j-complex-rotations.yaml
+#   bun scripts/studio-compile-check.ts src/studio/scripts/algo-00j-complex-rotations.yaml
+#   bun scripts/studio-verify-lesson.ts src/studio/scripts/algo-00j-complex-rotations.yaml
+schemaVersion: 1
+
+lesson:
+  slug: algo-00j-complex-rotations
+  title: "Module 0 · Lesson 00j: Complex Number i ဆိုတာ ဘာလဲ — 90° လှည့်ပေးတဲ့ မြား"
+  locale: my-MM
+  workspace:
+    lessonType: javascript
+    name: Module 0 (00j) — Complex Rotation Stepper Lab
+    entryFilePath: algorithm.js
+    files:
+      package.json: |
+        {
+          "name": "algo-00j-complex-rotations",
+          "private": true,
+          "version": "1.0.0",
+          "type": "module",
+          "scripts": {
+            "dev": "vite --host 0.0.0.0 --port 5173 --strictPort"
+          },
+          "devDependencies": {
+            "vite": "5.4.21"
+          }
+        }
+      index.html: |
+        <!doctype html>
+        <html lang="my">
+          <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>00j · Complex Rotation Stepper Lab</title>
+            <link rel="stylesheet" href="/style.css" />
+          </head>
+          <body>
+            <main class="shell">
+              <header class="head">
+                <h1 data-testid="lab-title">Complex Rotation Stepper</h1>
+                <p class="sub">Complex မြှောက်တိုင်း စက်ဝိုင်းပေါ် ထောင့်လှည့်သွားတာ မျက်မြင် ကြည့်မယ်</p>
+              </header>
+
+              <section class="card" data-testid="rot-card">
+                <div class="card-head">
+                  <span class="label">Unit Circle Stepper</span>
+                  <span class="badge" data-testid="angle-badge">0° · (1.00, 0.00i)</span>
+                </div>
+                <svg class="rot-svg" viewBox="0 0 340 190" data-testid="rot-svg"></svg>
+                <div class="stats">
+                  <div class="stat" data-testid="stat-pos">Pos: <strong>1.00 + 0.00i</strong></div>
+                  <div class="stat" data-testid="stat-steps">Turns: <strong>0</strong></div>
+                </div>
+                <div class="controls">
+                  <button type="button" class="btn quiet" data-testid="btn-90">Rotate +90° (× i)</button>
+                  <button type="button" class="btn gold" data-testid="btn-60">Rotate +60°</button>
+                  <button type="button" class="btn quiet" data-testid="btn-reset">Reset</button>
+                </div>
+                <p class="note" data-testid="rot-note">algorithm.js ထဲက complexMul() ကို ဖြည့်ပြီး +60° ၃ ခါ လှည့်ကြည့်ပါ။</p>
+              </section>
+            </main>
+            <script type="module" src="/main.js"></script>
+          </body>
+        </html>
+      style.css: |
+        * { box-sizing: border-box; }
+        body {
+          margin: 0;
+          background: #0b101b;
+          color: #f3efe6;
+          font-family: "Noto Sans Myanmar", system-ui, -apple-system, sans-serif;
+        }
+        .shell {
+          max-width: 440px;
+          margin: 0 auto;
+          padding: 14px;
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+        }
+        .head h1 { margin: 0; font-size: 18px; color: #f6c453; }
+        .sub { margin: 2px 0 0; font-size: 12.5px; color: #9fb0c8; }
+        .card {
+          background: #131b2c;
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          border-radius: 14px;
+          padding: 12px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+        .card-head {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 8px;
+        }
+        .label { font-size: 12px; font-weight: 700; color: #cbd5e1; }
+        .badge {
+          font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+          font-size: 11px;
+          font-weight: 700;
+          padding: 3px 9px;
+          border-radius: 999px;
+          background: rgba(95, 211, 167, 0.14);
+          color: #5fd3a7;
+          border: 1px solid rgba(95, 211, 167, 0.35);
+        }
+        .rot-svg {
+          width: 100%;
+          display: block;
+          border-radius: 10px;
+          background: #0d1422;
+          border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .stats { display: grid; grid-template-columns: 1.4fr 0.8fr; gap: 8px; }
+        .stat {
+          background: #0d1422;
+          border: 1px solid rgba(255, 255, 255, 0.08);
+          border-radius: 9px;
+          padding: 9px;
+          font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+          font-size: 11px;
+          color: #9fb0c8;
+        }
+        .stat strong { color: #5fd3a7; }
+        .controls { display: flex; gap: 6px; }
+        .btn {
+          flex: 1;
+          border-radius: 9px;
+          padding: 7px 8px;
+          font-size: 11px;
+          font-weight: 700;
+          cursor: pointer;
+          border: 1px solid transparent;
+          white-space: nowrap;
+        }
+        .btn.gold { background: #f6c453; color: #0b101b; }
+        .btn.quiet { background: rgba(110, 181, 255, 0.12); color: #93c5fd; border-color: rgba(110, 181, 255, 0.3); }
+        .note { margin: 0; font-size: 12px; color: #cbd5e1; line-height: 1.45; }
+      algorithm.js: |
+        // Lesson 00j: Multiplying complex numbers rotates on the circle!
+        export const STEP_DEG = 60;
+
+        // Multiply (a.re + a.im*i) * (b.re + b.im*i) using i*i = -1
+        export function complexMul(a, b) {
+          return { re: a.re, im: a.im };
+        }
+
+        export function unitStep(deg = STEP_DEG) {
+          const rad = (deg * Math.PI) / 180;
+          return { re: Math.cos(rad), im: Math.sin(rad) };
+        }
+      main.js: |
+        import { STEP_DEG, complexMul, unitStep } from "./algorithm.js";
+
+        const NS = "http://www.w3.org/2000/svg";
+        const rotSvg = document.querySelector('[data-testid="rot-svg"]');
+        const angleBadge = document.querySelector('[data-testid="angle-badge"]');
+        const statPos = document.querySelector('[data-testid="stat-pos"]');
+        const statSteps = document.querySelector('[data-testid="stat-steps"]');
+        const rotNote = document.querySelector('[data-testid="rot-note"]');
+
+        let cur = { re: 1, im: 0 };
+        let turns = 0;
+
+        function svgEl(tag, attrs, text) {
+          const el = document.createElementNS(NS, tag);
+          for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+          if (text !== undefined) el.textContent = text;
+          return el;
+        }
+
+        function fmt(n) {
+          const v = Math.abs(n) < 1e-9 ? 0 : n;
+          return v.toFixed(2);
+        }
+
+        function renderCircle() {
+          rotSvg.replaceChildren();
+          const cx = 170;
+          const cy = 95;
+          const r = 72;
+
+          rotSvg.appendChild(svgEl("line", { x1: cx - 96, y1: cy, x2: cx + 96, y2: cy, stroke: "rgba(255,255,255,0.2)", "stroke-width": 1.2 }));
+          rotSvg.appendChild(svgEl("line", { x1: cx, y1: cy - 84, x2: cx, y2: cy + 84, stroke: "rgba(255,255,255,0.2)", "stroke-width": 1.2 }));
+          rotSvg.appendChild(svgEl("circle", { cx, cy, r, fill: "none", stroke: "rgba(255,255,255,0.3)", "stroke-width": 1.6, "stroke-dasharray": "5 4" }));
+
+          rotSvg.appendChild(svgEl("text", { x: cx + r + 10, y: cy + 4, fill: "#9fb0c8", "font-size": 11, "font-family": "ui-monospace,monospace" }, "+1"));
+          rotSvg.appendChild(svgEl("text", { x: cx - r - 24, y: cy + 4, fill: "#5fd3a7", "font-size": 11, "font-weight": 700, "font-family": "ui-monospace,monospace" }, "-1"));
+          rotSvg.appendChild(svgEl("text", { x: cx + 6, y: cy - r - 6, fill: "#6eb5ff", "font-size": 11, "font-weight": 700, "font-family": "ui-monospace,monospace" }, "+i"));
+
+          const px = cx + cur.re * r;
+          const py = cy - cur.im * r;
+          rotSvg.appendChild(svgEl("line", { x1: cx, y1: cy, x2: px, y2: py, stroke: "#f6c453", "stroke-width": 3 }));
+          rotSvg.appendChild(svgEl("circle", { cx: px, cy: py, r: 7, fill: "#5fd3a7", stroke: "#0b101b", "stroke-width": 1.5 }));
+
+          let deg = Math.round((Math.atan2(cur.im, cur.re) * 180) / Math.PI);
+          if (deg < 0) deg += 360;
+          const sign = cur.im < -1e-9 ? "−" : "+";
+          const posText = `${fmt(cur.re)} ${sign} ${fmt(Math.abs(cur.im))}i`;
+          angleBadge.textContent = `${deg}°`;
+          statPos.innerHTML = `Pos: <strong>${posText}</strong>`;
+          statSteps.innerHTML = `Turns: <strong>${turns}</strong>`;
+          rotNote.textContent =
+            deg === 180
+              ? "180° −1 ပေါ် ကွက်တိ ဆိုက်သွားပြီ — e^(iπ) = −1 ကို မျက်မြင် တွေ့ရပြီ!"
+              : turns > 0 && deg === 0
+                ? "Stub က မလှည့်သေးဘဲ နေရာမှာ ရပ်နေတယ် — algorithm.js မှာ complexMul() ကို ဖြည့်ပါ!"
+                : `လက်ရှိ ထောင့် ${deg}° — ခလုတ်နှိပ်ပြီး စက်ဝိုင်းပေါ် ဆက်လှည့်ကြည့်ပါ။`;
+        }
+
+        document.querySelector('[data-testid="btn-90"]').addEventListener("click", () => {
+          cur = complexMul(cur, { re: 0, im: 1 });
+          turns += 1;
+          renderCircle();
+        });
+        document.querySelector('[data-testid="btn-60"]').addEventListener("click", () => {
+          cur = complexMul(cur, unitStep(STEP_DEG));
+          turns += 1;
+          renderCircle();
+        });
+        document.querySelector('[data-testid="btn-reset"]').addEventListener("click", () => {
+          cur = { re: 1, im: 0 };
+          turns = 0;
+          renderCircle();
+        });
+
+        renderCircle();
+      study-notes.md: |
+        # Lesson 00j Notes — Complex Numbers Are 2D Rotations
+
+        - Multiplying by $-1$ = **$180^\circ$ flip** ($+1 \to -1$).
+        - Multiplying by $i$ = **$90^\circ$ counterclockwise turn**!
+        - Turning $90^\circ$ twice = $180^\circ$ flip $\implies i \times i = i^2 = -1$ (nothing "imaginary"!).
+        - **Multiplying adds angles:** $(a + bi)(c + di) = (ac - bd) + (ad + bc)i$.
+        - Stepping $+60^\circ$ three times reaches $180^\circ = -1$: Euler's identity $e^{i\pi} = -1$ (the engine behind FFT!).
+
+  slides:
+    # Progressive 3-frame Rotation SVG (+1 -> -1 flip, then 90° turn to +i, then i*i = -1!)
+    - id: cx-1
+      contentType: html
+      name: "Complex Rotation — Step 1: Multiplying by -1 Is a 180° Flip"
+      content: |
+        <div style="width:100vw;height:100vh;margin:0;background:#0b101b;overflow:hidden;">
+          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;font-family:'Noto Sans Myanmar',system-ui,sans-serif;">
+            <rect width="1280" height="720" fill="#0b101b"/>
+            <text x="640" y="92" text-anchor="middle" fill="#f3efe6" font-size="38" font-weight="800">(−1) နဲ့ မြှောက်တာက 180° ပြောင်းပြန်လှည့်တာပါ</text>
+
+            <!-- Number line -->
+            <line x1="220" y1="420" x2="1060" y2="420" stroke="rgba(255,255,255,0.35)" stroke-width="4"/>
+            <circle cx="640" cy="420" r="8" fill="#9fb0c8"/>
+            <text x="640" y="464" text-anchor="middle" fill="#9fb0c8" font-size="24" font-family="ui-monospace,monospace">0</text>
+
+            <!-- +1 to -1 180 deg arc -->
+            <path d="M 880 420 A 240 240 0 0 0 400 420" fill="none" stroke="#f6c453" stroke-width="6" stroke-dasharray="12 7"/>
+            <polygon points="400,420 404,394 422,406" fill="#f6c453"/>
+            <text x="640" y="160" text-anchor="middle" fill="#f6c453" font-size="30" font-weight="800" font-family="ui-monospace,monospace">× (−1)  =  180° Flip!</text>
+
+            <circle cx="880" cy="420" r="18" fill="#6eb5ff"/>
+            <text x="880" y="476" text-anchor="middle" fill="#6eb5ff" font-size="30" font-weight="800" font-family="ui-monospace,monospace">+1</text>
+
+            <circle cx="400" cy="420" r="18" fill="#5fd3a7"/>
+            <text x="400" y="476" text-anchor="middle" fill="#5fd3a7" font-size="30" font-weight="800" font-family="ui-monospace,monospace">−1</text>
+
+            <text x="640" y="612" text-anchor="middle" fill="#cbd5e1" font-size="28" font-weight="700">ဒါဆို 180° မလှည့်ဘဲ တစ်ဝက်ဖြစ်တဲ့ 90° ပဲ လှည့်ချင်ရင် ဘယ်ရောက်မလဲ?</text>
+          </svg>
+        </div>
+
+    - id: cx-2
+      contentType: html
+      name: "Complex Rotation — Step 2: Halfway Turn (90°) Lands on +i!"
+      content: |
+        <div style="width:100vw;height:100vh;margin:0;background:#0b101b;overflow:hidden;">
+          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;font-family:'Noto Sans Myanmar',system-ui,sans-serif;">
+            <rect width="1280" height="720" fill="#0b101b"/>
+            <text x="640" y="88" text-anchor="middle" fill="#6eb5ff" font-size="38" font-weight="800">90° တစ်ဝက်ပဲ လှည့်လိုက် — အပေါ်ထောင်သွားတဲ့ နေရာကို i လို့ ခေါ်!</text>
+
+            <!-- Axes -->
+            <line x1="280" y1="420" x2="1000" y2="420" stroke="rgba(255,255,255,0.3)" stroke-width="3"/>
+            <line x1="640" y1="140" x2="640" y2="620" stroke="rgba(255,255,255,0.3)" stroke-width="3"/>
+            <circle cx="640" cy="420" r="220" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2" stroke-dasharray="8 6"/>
+
+            <!-- 90 deg arc +1 to +i -->
+            <path d="M 860 420 A 220 220 0 0 0 640 200" fill="none" stroke="#6eb5ff" stroke-width="7"/>
+            <polygon points="640,200 662,206 654,224" fill="#6eb5ff"/>
+            <text x="820" y="250" fill="#6eb5ff" font-size="30" font-weight="800" font-family="ui-monospace,monospace">× i  (+90°)</text>
+
+            <line x1="640" y1="420" x2="640" y2="200" stroke="#6eb5ff" stroke-width="5"/>
+            <circle cx="860" cy="420" r="14" fill="#f6c453"/>
+            <text x="896" y="428" fill="#f6c453" font-size="28" font-weight="800" font-family="ui-monospace,monospace">+1</text>
+
+            <circle cx="640" cy="200" r="18" fill="#6eb5ff"/>
+            <text x="640" y="176" text-anchor="middle" fill="#6eb5ff" font-size="34" font-weight="800" font-family="ui-monospace,monospace">+i  (90°)</text>
+
+            <text x="640" y="668" text-anchor="middle" fill="#cbd5e1" font-size="26">i ဆိုတာ စိတ်ကူးယဉ်ကိန်း မဟုတ်ဘူး — ဘယ်ဘက် 90° လှည့်ပေးတဲ့ ခလုတ်ပါ!</text>
+          </svg>
+        </div>
+
+    - id: cx-3
+      contentType: html
+      name: "Complex Rotation — Step 3: Turn 90° Twice -> i * i = -1!"
+      content: |
+        <div style="width:100vw;height:100vh;margin:0;background:#0b101b;overflow:hidden;">
+          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;font-family:'Noto Sans Myanmar',system-ui,sans-serif;">
+            <rect width="1280" height="720" fill="#0b101b"/>
+            <text x="640" y="88" text-anchor="middle" fill="#5fd3a7" font-size="38" font-weight="800">90° ကို ၂ ခါ လှည့်ရင် 180° = −1  ⇒  i × i = −1!</text>
+
+            <line x1="280" y1="410" x2="1000" y2="410" stroke="rgba(255,255,255,0.3)" stroke-width="3"/>
+            <line x1="640" y1="150" x2="640" y2="560" stroke="rgba(255,255,255,0.3)" stroke-width="3"/>
+            <circle cx="640" cy="410" r="210" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2" stroke-dasharray="8 6"/>
+
+            <!-- First 90° -->
+            <path d="M 850 410 A 210 210 0 0 0 640 200" fill="none" stroke="#6eb5ff" stroke-width="6"/>
+            <text x="806" y="250" fill="#6eb5ff" font-size="26" font-weight="800" font-family="ui-monospace,monospace">× i (90°)</text>
+
+            <!-- Second 90° -->
+            <path d="M 640 200 A 210 210 0 0 0 430 410" fill="none" stroke="#5fd3a7" stroke-width="7"/>
+            <polygon points="430,410 434,386 452,396" fill="#5fd3a7"/>
+            <text x="414" y="250" fill="#5fd3a7" font-size="26" font-weight="800" font-family="ui-monospace,monospace">× i (+90°)</text>
+
+            <circle cx="850" cy="410" r="13" fill="#f6c453"/>
+            <text x="886" y="418" fill="#f6c453" font-size="26" font-weight="800" font-family="ui-monospace,monospace">+1</text>
+            <circle cx="640" cy="200" r="14" fill="#6eb5ff"/>
+            <text x="640" y="176" text-anchor="middle" fill="#6eb5ff" font-size="28" font-weight="800" font-family="ui-monospace,monospace">+i</text>
+            <circle cx="430" cy="410" r="18" fill="#5fd3a7"/>
+            <text x="380" y="418" text-anchor="middle" fill="#5fd3a7" font-size="30" font-weight="800" font-family="ui-monospace,monospace">−1</text>
+
+            <rect x="260" y="592" width="760" height="82" rx="16" fill="rgba(95,211,167,0.14)" stroke="#5fd3a7" stroke-width="2.5"/>
+            <text x="640" y="644" text-anchor="middle" fill="#5fd3a7" font-size="34" font-weight="800" font-family="ui-monospace,monospace">i² = −1   (90° နှစ်ခါ = 180° လှည့်ခြင်း!)</text>
+          </svg>
+        </div>
+
+  whiteboardAssets:
+    # ---- Board 1: Multiplying Complex Numbers = Adding Angles (Euler!) ----
+    - {
+        id: m-title,
+        kind: text,
+        x: 265,
+        y: 158,
+        width: 820,
+        height: 48,
+        text: "Complex မြှောက် = ထောင့် ၂ ခု ပေါင်းခြင်း",
+        fontSize: 36,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: m-eq1,
+        kind: text,
+        align: center,
+        x: 270,
+        y: 236,
+        width: 790,
+        height: 40,
+        text: "(a + bi)(c + di) = (ac − bd) + (ad + bc)i",
+        fontSize: 30,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: m-note,
+        kind: text,
+        align: center,
+        x: 270,
+        y: 294,
+        width: 790,
+        height: 38,
+        text: "(bi × di = bd × i² = −bd ဖြစ်သွား!)",
+        fontSize: 28,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: m-step-box,
+        kind: rectangle,
+        x: 270,
+        y: 362,
+        width: 790,
+        height: 102,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: m-step-1,
+        kind: text,
+        align: center,
+        x: 270,
+        y: 380,
+        width: 790,
+        height: 38,
+        text: "60° ကို 3 ခါ မြှောက်:  60° → 120° → 180° (−1)",
+        fontSize: 28,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: m-step-2,
+        kind: text,
+        align: center,
+        x: 270,
+        y: 422,
+        width: 790,
+        height: 36,
+        text: "စက်ဝိုင်းပေါ် ညီညီလှည့် — FFT ရဲ့ အခြေခံ!",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: m-eul-box,
+        kind: rectangle,
+        x: 340,
+        y: 496,
+        width: 650,
+        height: 92,
+        rounded: true,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: m-eul,
+        kind: text,
+        align: center,
+        x: 340,
+        y: 522,
+        width: 650,
+        height: 42,
+        text: "Euler အတိုရေး:  e^(iπ) = −1  (180°)",
+        fontSize: 32,
+        strokeColor: "#6741d9",
+      }
+
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 9636
+
+runtime:
+  kind: webcontainer
+  adapterVersion: 1
+  defaultMode: live
+  initCommand: pnpm install
+  runCommand: pnpm dev
+  expectedPort: 5173
+  environment: {}
+
+scenes:
+  - id: what-is-i
+    chapter: "i ဆိုတာ စိတ်ကူးယဉ် မဟုတ် — 90° လှည့်ပေးတဲ့ မြား"
+    narration: >-
+      [[mark:c1-open]] ဒီနေ့ သင်မယ့် Complex Number ဆိုတဲ့ အင်္ဂလိပ်စကားလုံးက ရှုပ်ထွေးတဲ့ကိန်း လို့ မဟုတ်ပါဘူး —
+      ဘယ်ညာတန်ဖိုးနဲ့ အပေါ်အောက်တန်ဖိုး နှစ်ပိုင်းတွဲထားတဲ့ ပေါင်းစပ်ကိန်းကို ခေါ်တာပါ။
+      ကျောင်းတုန်းက i နှစ်ထပ် ညီမျှ minus 1 ဆိုတာ ကြားဖူးပြီး ဘာကြီးလဲလို့ တွေးဖူးလား။
+      တကယ်က အရမ်း ရိုးရှင်းတဲ့ လှည့်ခြင်းလေး တစ်ခုပါ။
+      [[mark:c1-pt]] ကိန်းမျဉ်းပေါ်မှာ plus 1 ကို minus 1 နဲ့ မြှောက်လိုက်ရင် 180 degrees ပြောင်းပြန်လှည့်ပြီး
+      minus 1 ပေါ် ရောက်သွားတယ်နော်။
+      [[mark:c2-open]] အခု ခဏ ရပ်ထားပြီး စဉ်းစားကြည့်ပါ — 180 degrees အပြည့် မလှည့်ဘဲ၊
+      တစ်ဝက်ဖြစ်တဲ့ 90 degrees ပဲ လှည့်ချင်ရင် ဘယ်နေရာ ရောက်သွားမလဲ။
+      [[mark:c2-pt]] ကိန်းမျဉ်းပေါ်ကနေ အပေါ်တည့်တည့် 90 degrees ထောင်သွားပါပြီ။ အဲဒီ 90 degrees လှည့်ပေးတဲ့
+      လုပ်ဆောင်ချက်ကိုပဲ သင်္ချာမှာ i လို့ နာမည်ပေးထားတာပါ။ အရင်ခေတ်က Imaginary — စိတ်ကူးယဉ်ကိန်းလို့ နာမည်မှားပေးမိခဲ့ပေမဲ့
+      တကယ်က 90 degrees လှည့်တဲ့ ခလုတ်လေးပါပဲ။
+      [[mark:c3-open]] ကဲ — အဲဒီ 90 degrees ကို နောက်တစ်ခါ ထပ်လှည့်လိုက်ရင် ဘယ်ရောက်မလဲ။
+      [[mark:c3-pt]] minus 1 ပေါ် ကွက်တိ ဆိုက်သွားပြီ — 90 degrees နှစ်ခါ လှည့်တာက 180 degrees ဖြစ်လို့
+      i times i ညီမျှ minus 1 ဖြစ်နေတာပါ။ ဘာမှ စိတ်ကူးယဉ် မဟုတ်ပါဘူး။
+    sources:
+      - {
+          title: "DPV — Algorithms, §2.6 (Complex Roots of Unity)",
+          url: "https://algorithmsbook.com/",
+        }
+      - {
+          title: "CLRS 4th ed. — Ch. 30 (Complex Roots of Unity)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - id: start-runtime
+        type: runtime.start
+        at: { mark: c1-open }
+        timeoutMs: 45000
+        retry: { maxAttempts: 2, delayMs: 500 }
+      - { id: show-c1, type: slide.show, at: { mark: c1-open }, slideId: cx-1 }
+      - { id: pt-c1, type: slide.point, at: { mark: c1-pt }, target: { x: 0.50, y: 0.28 } }
+      - { id: show-c2, type: slide.show, at: { mark: c2-open }, slideId: cx-2 }
+      - { id: pt-c2, type: slide.point, at: { mark: c2-pt }, target: { x: 0.50, y: 0.30 } }
+      - { id: show-c3, type: slide.show, at: { mark: c3-open }, slideId: cx-3 }
+      - { id: pt-c3, type: slide.point, at: { mark: c3-pt }, target: { x: 0.50, y: 0.90 } }
+
+  - id: multiply-adds-angles
+    chapter: "Complex မြှောက်ခြင်း = ထောင့်ပေါင်းခြင်းနဲ့ Euler အတိုရေး"
+    narration: >-
+      [[mark:m-open]] အဲဒီကနေ အရမ်း လှတဲ့ ရလဒ်တစ်ခု ထွက်လာပါတယ် — Complex ဂဏန်း ၂ ခုကို မြှောက်လိုက်တာဟာ
+      သူတို့ရဲ့ ထောင့် ၂ ခုကို ပေါင်းလိုက်တာနဲ့ အတူတူပါပဲ။
+      [[mark:m-eq]] ကွင်းဖြန့် မြှောက်ကြည့်ရင် a c minus b d အပေါင်း a d plus b c times i ထွက်လာတယ်။
+      [[mark:m-note]] အနုတ် b d ဖြစ်သွားတာက ခုနက i နှစ်ထပ် minus 1 ကြောင့်ပါ။
+      [[mark:m-step]] ဥပမာ 60 degrees လှည့်ပေးတဲ့ Complex ဂဏန်းကို ၃ ခါ ဆက်မြှောက်ကြည့်ပါ —
+      60 ကနေ 120၊ 120 ကနေ 180 degrees — minus 1 ပေါ် ကွက်တိ ဆိုက်သွားပါတယ်။
+      [[mark:m-eul]] သင်္ချာပညာရှင် Euler ရဲ့ နာမည်ကြီး အတိုရေးကတော့ ထောင့် pi — 180 degrees — လှည့်လို့
+      minus 1 ဖြစ်တာကို e to the i pi ညီမျှ minus 1 လို့ ရေးကြပါတယ်။
+      [[mark:open-lab]] ကဲ — အခု ညာဘက်က လက်တွေ့ စမ်းသပ်ခန်း Complex Rotation — လှည့်ခြင်း Lab ကို ဖွင့်ပြီး
+      complexMul ကိုယ်တိုင် ရေးကာ 90 degrees နဲ့ 60 degrees လှည့်တာကို စက်ဝိုင်းပေါ်မှာ မျက်မြင် စမ်းကြည့်ကြရအောင်။
+    sources:
+      - {
+          title: "DPV — §2.6 (Complex Multiplication as Rotation)",
+          url: "https://algorithmsbook.com/",
+        }
+    actions:
+      - { id: close-c3, type: slide.close, at: { mark: m-open } }
+      - {
+          id: draw-m-title,
+          type: whiteboard.apply,
+          at: { afterAction: close-c3 },
+          open: true,
+          upsertIds: [m-title],
+          drawMs: 900,
+        }
+      - {
+          id: draw-m-eq,
+          type: whiteboard.apply,
+          at: { mark: m-eq },
+          upsertIds: [m-eq1],
+          drawMs: 900,
+        }
+      - {
+          id: draw-m-note,
+          type: whiteboard.apply,
+          at: { mark: m-note },
+          upsertIds: [m-note],
+          drawMs: 800,
+        }
+      - {
+          id: draw-m-step,
+          type: whiteboard.apply,
+          at: { mark: m-step },
+          upsertIds: [m-step-box, m-step-1, m-step-2],
+          drawMs: 1300,
+        }
+      - {
+          id: draw-m-eul,
+          type: whiteboard.apply,
+          at: { mark: m-eul },
+          upsertIds: [m-eul-box, m-eul],
+          drawMs: 1000,
+        }
+      - { id: close-wb, type: whiteboard.apply, at: { mark: open-lab }, open: false }
+      - id: wait-ready
+        type: runtime.waitForReady
+        at: { mark: open-lab }
+        timeoutMs: 30000
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: open-preview
+        type: preview.open
+        at: { afterAction: wait-ready }
+        timeoutMs: 10000
+        mode: docked
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: expect-lab
+        type: expect.preview
+        at: { afterAction: open-preview }
+        timeoutMs: 5000
+        target: { by: testId, value: lab-title }
+        textContains: "Rotation Stepper"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: collapse-dock
+        type: runtime.collapseDock
+        at: { afterAction: expect-lab }
+
+  - id: live-rotation-lab
+    chapter: "လက်တွေ့ Lab — +90° နဲ့ +60° သုံးခါ လှည့်ပြီး −1 ဆိုက်ကြည့်ခြင်း"
+    narration: >-
+      ညာဘက် စက်ဝိုင်းပေါ်မှာ မြားက 0 degrees plus 1 နေရာမှာ ရှိနေပါတယ်။
+      [[mark:l-stub]] Rotate plus 90 — 90 degrees လှည့်တဲ့ ခလုတ် နှိပ်ကြည့်တော့ code မဖြည့်ရသေးလို့ မလှည့်သေးဘဲ နေရာမှာ ရပ်နေတယ်။
+      [[mark:l-sel]] ဘယ်ဘက် algorithm ဖိုင်ထဲက complexMul ကို ကြည့်ပါ။
+      [[mark:l-type]] ခုနက Whiteboard ပေါ်ကအတိုင်း ဘယ်ညာ real အပိုင်း a re times b re minus a im times b im နဲ့
+      အပေါ်အောက် imaginary အပိုင်းကို တွက်ပေးတဲ့ စာကြောင်း ၃ ကြောင်း ထည့်ရေးလိုက်မယ်။
+      [[mark:l-r90a]] ကဲ၊ Rotate plus 90 နှိပ်ကြည့်မယ် — အပေါ်တည့်တည့် 90 degrees i ပေါ် ရောက်သွားပြီ။
+      [[mark:l-r90b]] နောက်တစ်ခါ ထပ်နှိပ်လိုက်မယ် — 180 degrees minus 1 ပေါ် ကွက်တိ ရောက်သွားပြီ။
+      [[mark:l-rst]] Reset — အစပြန်စတဲ့ ခလုတ် နှိပ်ပြီး 60 degrees ၃ ခါ လှည့်ကြည့်ရအောင်။
+      [[mark:l-60a]] ပထမ တစ်ခါ — 60 degrees။
+      [[mark:l-60b]] ဒုတိယ တစ်ခါ — 120 degrees။
+      [[mark:l-60c]] တတိယ တစ်ခါ နှိပ်လိုက်မယ်။
+      [[mark:l-ok]] ကြည့်လိုက်ပါ — 180 degrees minus 1.00 ပေါ် ကွက်တိ ဆိုက်သွားပါပြီ။
+    sources:
+      - { title: "DPV §2.6 · CLRS Ch. 30", url: "https://algorithmsbook.com/" }
+    actions:
+      - id: click-stub
+        type: preview.click
+        at: { mark: l-stub }
+        timeoutMs: 5000
+        target: { by: testId, value: btn-90 }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-stub
+        type: expect.preview
+        at: { afterAction: click-stub }
+        timeoutMs: 5000
+        target: { by: testId, value: angle-badge }
+        textContains: "0°"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: sel-mul
+        type: editor.select
+        at: { mark: l-sel }
+        target:
+          file: algorithm.js
+          text: "export function complexMul(a, b) {"
+          occurrence: 1
+      - id: type-mul
+        type: editor.type
+        at: { mark: l-type }
+        cadence: line-by-line
+        target:
+          file: algorithm.js
+          after: "export function complexMul(a, b) {\n"
+          occurrence: 1
+        text: |
+          const re = a.re * b.re - a.im * b.im;
+          const im = a.re * b.im + a.im * b.re;
+          return { re, im };
+      - id: expect-reload
+        type: expect.preview
+        at: { afterAction: type-mul }
+        timeoutMs: 8000
+        target: { by: testId, value: lab-title }
+        textContains: "Rotation Stepper"
+        retry: { maxAttempts: 3, delayMs: 500 }
+      - id: click-90a
+        type: preview.click
+        at: { mark: l-r90a }
+        timeoutMs: 5000
+        target: { by: testId, value: btn-90 }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-90
+        type: expect.preview
+        at: { afterAction: click-90a }
+        timeoutMs: 5000
+        target: { by: testId, value: angle-badge }
+        textContains: "90°"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-90b
+        type: preview.click
+        at: { mark: l-r90b }
+        timeoutMs: 5000
+        target: { by: testId, value: btn-90 }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-180a
+        type: expect.preview
+        at: { afterAction: click-90b }
+        timeoutMs: 5000
+        target: { by: testId, value: angle-badge }
+        textContains: "180°"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-rst
+        type: preview.click
+        at: { mark: l-rst }
+        timeoutMs: 5000
+        target: { by: testId, value: btn-reset }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-0
+        type: expect.preview
+        at: { afterAction: click-rst }
+        timeoutMs: 5000
+        target: { by: testId, value: angle-badge }
+        textContains: "0°"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-60a
+        type: preview.click
+        at: { mark: l-60a }
+        timeoutMs: 5000
+        target: { by: testId, value: btn-60 }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-60
+        type: expect.preview
+        at: { afterAction: click-60a }
+        timeoutMs: 5000
+        target: { by: testId, value: angle-badge }
+        textContains: "60°"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-60b
+        type: preview.click
+        at: { mark: l-60b }
+        timeoutMs: 5000
+        target: { by: testId, value: btn-60 }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-120
+        type: expect.preview
+        at: { afterAction: click-60b }
+        timeoutMs: 5000
+        target: { by: testId, value: angle-badge }
+        textContains: "120°"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-60c
+        type: preview.click
+        at: { mark: l-60c }
+        timeoutMs: 5000
+        target: { by: testId, value: btn-60 }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-180b
+        type: expect.preview
+        at: { afterAction: click-60c }
+        timeoutMs: 5000
+        target: { by: testId, value: angle-badge }
+        textContains: "180°"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - {
+          id: pt-pos,
+          type: preview.point,
+          at: { mark: l-ok },
+          target: { by: testId, value: stat-pos },
+        }
+
+  - id: try-and-wrap
+    chapter: "ကိုယ်တိုင် စမ်းကြည့်ပြီး Module 0 ပြီးဆုံးခြင်း"
+    narration: >-
+      [[mark:w-try]] အခု ခဏ ရပ်ထားပြီး၊ STEP_DEG ကို ၆၀ ကနေ ၄၅ ပြောင်းကြည့်ပါ။
+      ၄ ခါ လှည့်လိုက်တာနဲ့ 180 degrees minus 1 ပေါ် ကွက်တိ ဆိုက်တာ ကိုယ်တိုင် မြင်ရပါလိမ့်မယ်။
+      [[mark:w-wrap]] ဒါဆို ပြန်ချုပ်ရရင်၊ Complex Number i ဆိုတာ 90 degrees လှည့်ပေးတဲ့ မြားဖြစ်ပြီး၊
+      Complex မြှောက်တိုင်း စက်ဝိုင်းပေါ် ထောင့်တွေ ပေါင်းသွားပါတယ်။
+      နောက် သင်ခန်းစာ 00k မှာတော့ ကွန်ပျူတာသိပ္ပံမှာ အမြဲသုံးတဲ့ အစုသင်္ကေတ Sets နဲ့ မီးခလုတ် Binary Bitmasks ကို ဆက်ကြည့်မယ်။
+    sources:
+      - { title: "DPV §2.6 · CLRS Ch. 30", url: "https://algorithmsbook.com/" }
+    actions:
+      - id: sel-try
+        type: editor.select
+        at: { mark: w-try }
+        target:
+          file: algorithm.js
+          text: "export const STEP_DEG = 60;"
+          occurrence: 1
+      - id: expect-file-cx
+        type: expect.file
+        at: { afterAction: sel-try }
+        path: algorithm.js
+        contains: "const re = a.re * b.re - a.im * b.im;"
+
+checks:
+  - { type: timing.p95Ms, max: 300 }

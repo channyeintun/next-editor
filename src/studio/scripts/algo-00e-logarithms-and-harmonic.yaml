@@ -1,0 +1,861 @@
+# Algorithm Analysis & Design (Burmese) — Module 0 · Lesson 00e:
+# Logarithms (How Many Halvings?) & The Harmonic Puzzle
+#
+# Pedagogy: 1-to-100 Guessing Game on whiteboard (earn log2 as "halving count") ->
+# Log turns multiplication into addition (saving 171! from Infinity crash) ->
+# Progressive 3-frame Harmonic Grouping SVG (Oresme's 1350 proof with zero calculus) ->
+# Interactive Halving & Log-Space Lab.
+#
+# Primary Book Sources:
+#   - Lehman, Leighton & Meyer, Mathematics for Computer Science (MIT 6.042J), Ch. 13 (§13.3, §13.6)
+#   - CLRS 4th ed., §3.3 & Appendix A
+#
+# Validate with:
+#   bun scripts/studio-director.ts src/studio/scripts/algo-00e-logarithms-and-harmonic.yaml
+#   bun scripts/studio-compile-check.ts src/studio/scripts/algo-00e-logarithms-and-harmonic.yaml
+#   bun scripts/studio-verify-lesson.ts src/studio/scripts/algo-00e-logarithms-and-harmonic.yaml
+schemaVersion: 1
+
+lesson:
+  slug: algo-00e-logarithms-and-harmonic
+  title: "Module 0 · Lesson 00e: Logarithms (ထက်ဝက်ခွဲ အကြိမ်ရေ) နဲ့ Harmonic ပဟေဠိ"
+  locale: my-MM
+  workspace:
+    lessonType: javascript
+    name: Module 0 (00e) — Halving & Log-Space Lab
+    entryFilePath: algorithm.js
+    files:
+      package.json: |
+        {
+          "name": "algo-00e-logarithms-and-harmonic",
+          "private": true,
+          "version": "1.0.0",
+          "type": "module",
+          "scripts": {
+            "dev": "vite --host 0.0.0.0 --port 5173 --strictPort"
+          },
+          "devDependencies": {
+            "vite": "5.4.21"
+          }
+        }
+      index.html: |
+        <!doctype html>
+        <html lang="my">
+          <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>00e · Halving &amp; Log-Space Lab</title>
+            <link rel="stylesheet" href="/style.css" />
+          </head>
+          <body>
+            <main class="shell">
+              <header class="head">
+                <h1 data-testid="lab-title">Halving &amp; Log-Space Lab</h1>
+                <p class="sub">ထက်ဝက်ခွဲ အကြိမ်ရေ (log₂) နဲ့ 171! Overflow ရှောင်နည်း</p>
+              </header>
+
+              <section class="card" data-testid="halve-card">
+                <div class="card-head">
+                  <span class="label">1. Cut in Half Until 1</span>
+                  <span class="badge" data-testid="step-badge">0 cuts</span>
+                </div>
+                <div class="halve-box">
+                  <span class="big" data-testid="cur-val">64</span>
+                  <span class="trail" data-testid="halve-trail">64</span>
+                </div>
+                <div class="controls">
+                  <button type="button" class="btn gold" data-testid="btn-halve">÷ 2 (Cut in Half)</button>
+                  <button type="button" class="btn quiet" data-testid="btn-reset">Reset 64</button>
+                </div>
+              </section>
+
+              <section class="card" data-testid="fact-card">
+                <div class="card-head">
+                  <span class="label">2. Direct 171! vs Log-Space</span>
+                  <button type="button" class="btn gold" data-testid="btn-fact">Run 171!</button>
+                </div>
+                <div class="stats">
+                  <div class="stat bad" data-testid="stat-direct">Direct 171!: <strong>—</strong></div>
+                  <div class="stat" data-testid="stat-log">Log₂(171!): <strong>—</strong></div>
+                </div>
+                <p class="note" data-testid="fact-note">algorithm.js ထဲက log2Factorial() ကို ရေးပြီး 171! ကို စမ်းကြည့်ပါ။</p>
+              </section>
+            </main>
+            <script type="module" src="/main.js"></script>
+          </body>
+        </html>
+      style.css: |
+        * { box-sizing: border-box; }
+        body {
+          margin: 0;
+          background: #0b101b;
+          color: #f3efe6;
+          font-family: "Noto Sans Myanmar", system-ui, -apple-system, sans-serif;
+        }
+        .shell {
+          max-width: 440px;
+          margin: 0 auto;
+          padding: 14px;
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+        }
+        .head h1 { margin: 0; font-size: 18px; color: #f6c453; }
+        .sub { margin: 2px 0 0; font-size: 12.5px; color: #9fb0c8; }
+        .card {
+          background: #131b2c;
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          border-radius: 14px;
+          padding: 12px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+        .card-head {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 8px;
+        }
+        .label { font-size: 12px; font-weight: 700; color: #cbd5e1; }
+        .badge {
+          font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+          font-size: 11px;
+          font-weight: 700;
+          padding: 3px 9px;
+          border-radius: 999px;
+          background: rgba(95, 211, 167, 0.14);
+          color: #5fd3a7;
+          border: 1px solid rgba(95, 211, 167, 0.35);
+        }
+        .halve-box {
+          background: #0d1422;
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          border-radius: 10px;
+          padding: 12px;
+          text-align: center;
+        }
+        .big {
+          display: block;
+          font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+          font-size: 30px;
+          font-weight: 800;
+          color: #f6c453;
+        }
+        .trail {
+          display: block;
+          margin-top: 6px;
+          font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+          font-size: 12px;
+          color: #93c5fd;
+        }
+        .controls { display: flex; gap: 8px; }
+        .btn {
+          flex: 1;
+          border-radius: 9px;
+          padding: 7px 10px;
+          font-size: 11.5px;
+          font-weight: 700;
+          cursor: pointer;
+          border: 1px solid transparent;
+        }
+        .btn.gold { background: #f6c453; color: #0b101b; }
+        .btn.quiet { background: rgba(110, 181, 255, 0.12); color: #93c5fd; border-color: rgba(110, 181, 255, 0.3); }
+        .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .stat {
+          background: #0d1422;
+          border: 1px solid rgba(255, 255, 255, 0.08);
+          border-radius: 9px;
+          padding: 9px;
+          font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+          font-size: 11px;
+          color: #9fb0c8;
+        }
+        .stat strong { color: #5fd3a7; }
+        .stat.bad strong { color: #f48b7c; }
+        .note { margin: 0; font-size: 12px; color: #cbd5e1; line-height: 1.45; }
+      algorithm.js: |
+        // Lesson 00e: Why log turns crashing multiplications into safe additions
+        export const FACT_N = 171;
+
+        export function directFactorial(n) {
+          let prod = 1;
+          for (let k = 2; k <= n; k += 1) prod *= k;
+          return prod;
+        }
+
+        // log2(1 * 2 * ... * n) = log2(2) + log2(3) + ... + log2(n)
+        export function log2Factorial(n) {
+          return 0;
+        }
+      main.js: |
+        import { FACT_N, directFactorial, log2Factorial } from "./algorithm.js";
+
+        const curVal = document.querySelector('[data-testid="cur-val"]');
+        const halveTrail = document.querySelector('[data-testid="halve-trail"]');
+        const stepBadge = document.querySelector('[data-testid="step-badge"]');
+        const statDirect = document.querySelector('[data-testid="stat-direct"]');
+        const statLog = document.querySelector('[data-testid="stat-log"]');
+        const factNote = document.querySelector('[data-testid="fact-note"]');
+
+        let trail = [64];
+
+        function renderHalve() {
+          const cur = trail[trail.length - 1];
+          const steps = trail.length - 1;
+          curVal.textContent = String(cur);
+          halveTrail.textContent = trail.join(" → ");
+          stepBadge.textContent = cur === 1 ? `${steps} cuts = log₂(64)` : `${steps} ${steps === 1 ? "cut" : "cuts"}`;
+        }
+
+        function runFact() {
+          const d = directFactorial(FACT_N);
+          const bits = log2Factorial(FACT_N);
+          statDirect.innerHTML = `Direct ${FACT_N}!: <strong>${Number.isFinite(d) ? d.toExponential(1) : "Infinity (CRASH)"}</strong>`;
+          statLog.className = bits > 0 ? "stat" : "stat bad";
+          statLog.innerHTML = `Log₂(${FACT_N}!): <strong>${bits > 0 ? `${bits.toFixed(1)} bits` : "0 (STUB)"}</strong>`;
+          factNote.textContent =
+            bits > 0
+              ? `Direct ${FACT_N}! က Infinity ဖြစ်ပျက်သွားပေမဲ့ Log-Space က ${bits.toFixed(1)} bits ကို အေးဆေး တွက်နိုင်ပြီ!`
+              : "Stub က 0 ပြန်နေတယ် — algorithm.js ထဲမှာ Math.log2(k) ပေါင်းတဲ့ loop ထည့်ပါ။";
+        }
+
+        document.querySelector('[data-testid="btn-halve"]').addEventListener("click", () => {
+          const cur = trail[trail.length - 1];
+          if (cur > 1) trail.push(Math.floor(cur / 2));
+          renderHalve();
+        });
+        document.querySelector('[data-testid="btn-reset"]').addEventListener("click", () => {
+          trail = [64];
+          renderHalve();
+        });
+        document.querySelector('[data-testid="btn-fact"]').addEventListener("click", runFact);
+
+        renderHalve();
+      study-notes.md: |
+        # Lesson 00e Notes — Logarithms & The Harmonic Puzzle
+
+        - **$\log_2(n)$ in plain words:** How many times you cut $n$ in half to reach $1$.
+          - $\log_2(64) = 6$, $\log_2(1{,}000) \approx 10$, $\log_2(1{,}000{,}000) \approx 20$.
+        - **Log-Space Superpower:** $\log_2(a \times b) = \log_2(a) + \log_2(b)$ — turns overflowing products like $171!$ into tiny sums.
+        - **Harmonic Grouping ($1 + \frac{1}{2} + \frac{1}{3} + \frac{1}{4} + \dots$):**
+          - Every doubling group adds at least $\frac{1}{2}$: $(\frac{1}{3}+\frac{1}{4}) \ge \frac{1}{2}$, $(\frac{1}{5}+\dots+\frac{1}{8}) \ge \frac{1}{2}$.
+          - Grows forever, but slowly — at $\log_2(n)$ speed!
+
+  slides:
+    # Progressive 3-frame Harmonic Grouping (Oresme 1350 — pure fractions, built group by group!)
+    - id: har-1
+      contentType: html
+      name: "Harmonic Grouping — Step 1: 1/3 + 1/4 >= 1/2"
+      content: |
+        <div style="width:100vw;height:100vh;margin:0;background:#0b101b;overflow:hidden;">
+          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;font-family:'Noto Sans Myanmar',system-ui,sans-serif;">
+            <rect width="1280" height="720" fill="#0b101b"/>
+            <text x="640" y="92" text-anchor="middle" fill="#f3efe6" font-size="36" font-weight="800">1 + 1/2 + 1/3 + 1/4 + ... ရပ်မလား၊ ဆက်တက်မလား?</text>
+
+            <line x1="160" y1="530" x2="1120" y2="530" stroke="rgba(255,255,255,0.25)" stroke-width="3"/>
+
+            <!-- Bar 1 -->
+            <rect x="200" y="210" width="76" height="320" rx="8" fill="#f6c453" fill-opacity="0.72" stroke="#fef3c7" stroke-width="2"/>
+            <text x="238" y="566" text-anchor="middle" fill="#f3efe6" font-size="22" font-family="ui-monospace,monospace">1</text>
+
+            <!-- Bar 1/2 -->
+            <rect x="310" y="370" width="76" height="160" rx="8" fill="#6eb5ff" fill-opacity="0.72" stroke="#bae6fd" stroke-width="2"/>
+            <text x="348" y="566" text-anchor="middle" fill="#f3efe6" font-size="22" font-family="ui-monospace,monospace">1/2</text>
+
+            <!-- Group [1/3, 1/4] with floor 1/4 = 80px -->
+            <rect x="440" y="423" width="76" height="107" rx="8" fill="#5fd3a7" fill-opacity="0.26" stroke="#5fd3a7" stroke-width="2.5"/>
+            <rect x="442" y="450" width="72" height="80" rx="4" fill="#5fd3a7" fill-opacity="0.72"/>
+            <rect x="530" y="450" width="76" height="80" rx="8" fill="#5fd3a7" fill-opacity="0.72" stroke="#5fd3a7" stroke-width="2.5"/>
+            <line x1="428" y1="450" x2="620" y2="450" stroke="#f3efe6" stroke-width="2.5" stroke-dasharray="7 5"/>
+            <text x="478" y="566" text-anchor="middle" fill="#f3efe6" font-size="22" font-family="ui-monospace,monospace">1/3</text>
+            <text x="568" y="566" text-anchor="middle" fill="#f3efe6" font-size="22" font-family="ui-monospace,monospace">1/4</text>
+
+            <rect x="434" y="330" width="184" height="52" rx="12" fill="rgba(95,211,167,0.16)" stroke="#5fd3a7" stroke-width="2.5"/>
+            <text x="526" y="365" text-anchor="middle" fill="#5fd3a7" font-size="24" font-weight="800" font-family="ui-monospace,monospace">2 × ¼ ≥ 1/2</text>
+
+            <text x="640" y="646" text-anchor="middle" fill="#5fd3a7" font-size="26" font-weight="700">1/3 နဲ့ 1/4 နှစ်လုံး တွဲလိုက်ရင် အနည်းဆုံး 1/2 ကျော်တယ်!</text>
+          </svg>
+        </div>
+
+    - id: har-2
+      contentType: html
+      name: "Harmonic Grouping — Step 2: 1/5..1/8 >= 1/2"
+      content: |
+        <div style="width:100vw;height:100vh;margin:0;background:#0b101b;overflow:hidden;">
+          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;font-family:'Noto Sans Myanmar',system-ui,sans-serif;">
+            <rect width="1280" height="720" fill="#0b101b"/>
+            <text x="640" y="92" text-anchor="middle" fill="#f3efe6" font-size="36" font-weight="800">နောက်တစ်အုပ်စု — 1/5 ကနေ 1/8 အထိ ၄ လုံး တွဲကြည့်မယ်</text>
+
+            <line x1="140" y1="530" x2="1140" y2="530" stroke="rgba(255,255,255,0.25)" stroke-width="3"/>
+
+            <!-- Prior bars slightly dimmed -->
+            <g opacity="0.55">
+              <rect x="170" y="210" width="66" height="320" rx="8" fill="#f6c453" fill-opacity="0.7"/>
+              <text x="203" y="566" text-anchor="middle" fill="#9fb0c8" font-size="20" font-family="ui-monospace,monospace">1</text>
+              <rect x="260" y="370" width="66" height="160" rx="8" fill="#6eb5ff" fill-opacity="0.7"/>
+              <text x="293" y="566" text-anchor="middle" fill="#9fb0c8" font-size="20" font-family="ui-monospace,monospace">1/2</text>
+              <rect x="360" y="423" width="66" height="107" rx="8" fill="#5fd3a7" fill-opacity="0.65"/>
+              <rect x="438" y="450" width="66" height="80" rx="8" fill="#5fd3a7" fill-opacity="0.65"/>
+              <text x="432" y="388" text-anchor="middle" fill="#5fd3a7" font-size="20" font-weight="800" font-family="ui-monospace,monospace">≥ 1/2</text>
+            </g>
+
+            <!-- Highlighted Group [1/5, 1/6, 1/7, 1/8] floor 1/8 = 40px -->
+            <rect x="560" y="466" width="76" height="64" rx="6" fill="#b89cf7" fill-opacity="0.28" stroke="#b89cf7" stroke-width="2.5"/>
+            <rect x="562" y="490" width="72" height="40" rx="4" fill="#b89cf7" fill-opacity="0.78"/>
+            <rect x="650" y="477" width="76" height="53" rx="6" fill="#b89cf7" fill-opacity="0.28" stroke="#b89cf7" stroke-width="2.5"/>
+            <rect x="652" y="490" width="72" height="40" rx="4" fill="#b89cf7" fill-opacity="0.78"/>
+            <rect x="740" y="484" width="76" height="46" rx="6" fill="#b89cf7" fill-opacity="0.28" stroke="#b89cf7" stroke-width="2.5"/>
+            <rect x="742" y="490" width="72" height="40" rx="4" fill="#b89cf7" fill-opacity="0.78"/>
+            <rect x="830" y="490" width="76" height="40" rx="6" fill="#b89cf7" fill-opacity="0.78" stroke="#b89cf7" stroke-width="2.5"/>
+            <line x1="548" y1="490" x2="920" y2="490" stroke="#f3efe6" stroke-width="2.5" stroke-dasharray="7 5"/>
+
+            <text x="598" y="566" text-anchor="middle" fill="#f3efe6" font-size="20" font-family="ui-monospace,monospace">1/5</text>
+            <text x="688" y="566" text-anchor="middle" fill="#f3efe6" font-size="20" font-family="ui-monospace,monospace">1/6</text>
+            <text x="778" y="566" text-anchor="middle" fill="#f3efe6" font-size="20" font-family="ui-monospace,monospace">1/7</text>
+            <text x="868" y="566" text-anchor="middle" fill="#f3efe6" font-size="20" font-family="ui-monospace,monospace">1/8</text>
+
+            <rect x="630" y="370" width="210" height="54" rx="12" fill="rgba(184,156,247,0.18)" stroke="#b89cf7" stroke-width="2.5"/>
+            <text x="735" y="406" text-anchor="middle" fill="#d4c2ff" font-size="24" font-weight="800" font-family="ui-monospace,monospace">4 × ⅛ ≥ 1/2</text>
+
+            <text x="640" y="646" text-anchor="middle" fill="#d4c2ff" font-size="26" font-weight="700">၄ လုံးလုံးက 1/8 ထက် ကြီးလို့ စုပေါင်းရင် 1/2 ကျော်ပြန်ပြီ!</text>
+          </svg>
+        </div>
+
+    - id: har-3
+      contentType: html
+      name: "Harmonic Grouping — Step 3: Grows Forever at log2(n) Speed"
+      content: |
+        <div style="width:100vw;height:100vh;margin:0;background:#0b101b;overflow:hidden;">
+          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;font-family:'Noto Sans Myanmar',system-ui,sans-serif;">
+            <rect width="1280" height="720" fill="#0b101b"/>
+            <text x="640" y="106" text-anchor="middle" fill="#f6c453" font-size="38" font-weight="800">၂ ဆ တိုးတိုင်း +1/2 ထပ်ပေါင်းနေတယ်!</text>
+
+            <rect x="180" y="186" width="920" height="142" rx="20" fill="rgba(246,196,83,0.12)" stroke="#f6c453" stroke-width="3"/>
+            <text x="640" y="254" text-anchor="middle" fill="#f3efe6" font-size="44" font-weight="800" font-family="ui-monospace,monospace">1  +  ½  +  ½  +  ½  +  ½  + ...  →  ∞</text>
+            <text x="640" y="302" text-anchor="middle" fill="#f6c453" font-size="23">ဘယ်တော့မှ မရပ်ဘူး — အနန္တအထိ ဆက်တက်သွားမယ်</text>
+
+            <rect x="180" y="392" width="920" height="156" rx="20" fill="rgba(95,211,167,0.12)" stroke="#5fd3a7" stroke-width="2.5"/>
+            <text x="640" y="454" text-anchor="middle" fill="#5fd3a7" font-size="34" font-weight="800" font-family="ui-monospace,monospace">H_n  ≈  log₂(n)   (အရမ်းနှေးတဲ့ တက်နှုန်း)</text>
+            <text x="640" y="508" text-anchor="middle" fill="#cbd5e1" font-size="24">၁,၀၀၀,၀၀၀,၀၀၀ အထိ ပေါင်းတာတောင် ၂၁ ကျော်ကျော်ပဲ ရှိသေးတယ်!</text>
+          </svg>
+        </div>
+
+  whiteboardAssets:
+    # ---- Board 1: 1-to-100 Guessing Game -> Earning log2(n) ----
+    - {
+        id: g-title,
+        kind: text,
+        x: 265,
+        y: 158,
+        width: 810,
+        height: 48,
+        text: "ဂဏန်းခန့်မှန်းဂိမ်း:  1 မှ 100 ကြား",
+        fontSize: 36,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: g-c1,
+        kind: text,
+        x: 270,
+        y: 238,
+        width: 480,
+        height: 42,
+        text: "100  →  50  →  25  →  12",
+        fontSize: 32,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: g-c2,
+        kind: text,
+        x: 270,
+        y: 300,
+        width: 480,
+        height: 42,
+        text: "     →   6  →   3  →   1",
+        fontSize: 32,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: g-cnt-box,
+        kind: rectangle,
+        x: 775,
+        y: 236,
+        width: 280,
+        height: 110,
+        rounded: true,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: g-cnt-txt,
+        kind: text,
+        align: center,
+        x: 775,
+        y: 270,
+        width: 280,
+        height: 42,
+        text: "7 ကြိမ်တည်း!",
+        fontSize: 32,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: g-mil,
+        kind: text,
+        align: center,
+        x: 270,
+        y: 382,
+        width: 785,
+        height: 42,
+        text: "1,000,000 ကြားဆိုရင်တောင် → 20 ကြိမ်တည်း!",
+        fontSize: 30,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: g-log-box,
+        kind: rectangle,
+        x: 270,
+        y: 454,
+        width: 790,
+        height: 144,
+        rounded: true,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: g-log-t1,
+        kind: text,
+        align: center,
+        x: 270,
+        y: 476,
+        width: 790,
+        height: 40,
+        text: "log₂(n) = 1 ရောက်ဖို့ ထက်ဝက်ခွဲ အကြိမ်ရေ",
+        fontSize: 30,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: g-log-t2,
+        kind: text,
+        align: center,
+        x: 270,
+        y: 534,
+        width: 790,
+        height: 38,
+        text: "log₂(8)=3  ·  log₂(64)=6  ·  log₂(1024)=10",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+
+    # ---- Board 2: Log Turns Multiplication Into Addition ----
+    - {
+        id: m-title,
+        kind: text,
+        x: 265,
+        y: 162,
+        width: 820,
+        height: 48,
+        text: "Log စွမ်းအား — မြှောက်ခြင်း → ပေါင်းခြင်း",
+        fontSize: 36,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: m-ex1,
+        kind: text,
+        align: center,
+        x: 270,
+        y: 244,
+        width: 790,
+        height: 42,
+        text: "8 × 4 = 32     ⇒     3 cuts + 2 cuts = 5 cuts",
+        fontSize: 30,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: m-box,
+        kind: rectangle,
+        x: 275,
+        y: 318,
+        width: 780,
+        height: 92,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: m-rule,
+        kind: text,
+        align: center,
+        x: 275,
+        y: 344,
+        width: 780,
+        height: 42,
+        text: "log₂(a × b)   =   log₂(a) + log₂(b)",
+        fontSize: 32,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: m-ovf,
+        kind: text,
+        align: center,
+        x: 270,
+        y: 446,
+        width: 790,
+        height: 40,
+        text: "171!  →  Infinity (CRASH!)",
+        fontSize: 30,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: m-safe,
+        kind: text,
+        align: center,
+        x: 270,
+        y: 514,
+        width: 790,
+        height: 40,
+        text: "log₂(171!) = ∑ log₂(k) = 1026.8  (SAFE ✓)",
+        fontSize: 30,
+        strokeColor: "#6741d9",
+      }
+
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 9631
+
+runtime:
+  kind: webcontainer
+  adapterVersion: 1
+  defaultMode: live
+  initCommand: pnpm install
+  runCommand: pnpm dev
+  expectedPort: 5173
+  environment: {}
+
+scenes:
+  - id: guessing-game-log
+    chapter: "၁ မှ ၁၀၀ ခန့်မှန်းဂိမ်း — Logarithm ဆိုတာ ဘာလဲ"
+    narration: >-
+      [[mark:g-open]] ဂိမ်းလေး တစ်ခု ဆော့ကြည့်ရအောင်။ ၁ ကနေ ၁၀၀ ကြား ဂဏန်းတစ်လုံးကို ကိုယ် စိတ်ထဲ
+      မှတ်ထားမယ်။ ကြီးလား၊ ငယ်လား ဆိုတဲ့ မေးခွန်း ဘယ်နှခုနဲ့ အမြဲ ဖမ်းမိနိုင်မလဲ။
+      [[mark:g-c1]] ၁၊ ၂၊ ၃ လို့ တစ်လုံးချင်း မမေးဘဲ အမြဲ အလယ်တည့်တည့် ထက်ဝက် ဖြတ်မေးမယ်။
+      ၁၀၀ ကနေ ၅၀၊ ၅၀ ကနေ ၂၅၊ ၂၅ ကနေ ၁၂။
+      [[mark:g-c2]] ၁၂ ကနေ ၆၊ ၆ ကနေ ၃၊ ၃ ကနေ ၁ — ရောက်သွားပြီ။
+      [[mark:g-cnt]] ရေကြည့်လိုက် — မေးခွန်း ၇ ခုတည်းနဲ့ ဘယ်ဂဏန်းမဆို သေချာပေါက် ဖမ်းမိတယ်။
+      [[mark:g-mil]] ခဏ ရပ်ထားပြီး ခန့်မှန်းကြည့်ပါ — ၁ ကနေ တစ်သန်းကြား ဆိုရင် မေးခွန်း ဘယ်နှခု လိုမယ် ထင်လဲ။
+      [[mark:g-mil-ans]] တစ်သန်းကြီး ဖြစ်နေတာတောင် ထက်ဝက်ခွဲသွားရင် အကြိမ် ၂၀ တည်းနဲ့ ဖမ်းမိပါတယ်။
+      [[mark:g-log]] အဲဒီ ၁ ရောက်အောင် ဘယ်နှခါ ထက်ဝက်ခွဲရလဲ ဆိုတဲ့ အရေအတွက်ကိုပဲ သင်္ချာမှာ
+      Logarithm — အတိုကောက် log base 2 လို့ နာမည်ပေးထားတာပါ။ Base 2 ဆိုတာ ၂ နဲ့ ထက်ဝက်ခွဲနေလို့ပါ။ ၈ ကို ၃ ခါ ခွဲရလို့ log 8 က ၃၊ ၆၄ ဆို ၆၊ ၁၀၂၄ ဆို ၁၀ ဖြစ်ပါတယ်။
+    sources:
+      - {
+          title: "CLRS 4th ed. — §3.3 (Logarithms)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - id: start-runtime
+        type: runtime.start
+        at: { mark: g-open }
+        timeoutMs: 45000
+        retry: { maxAttempts: 2, delayMs: 500 }
+      - {
+          id: draw-g-title,
+          type: whiteboard.apply,
+          at: { mark: g-open },
+          open: true,
+          upsertIds: [g-title],
+          drawMs: 800,
+        }
+      - {
+          id: draw-g-c1,
+          type: whiteboard.apply,
+          at: { mark: g-c1 },
+          upsertIds: [g-c1],
+          drawMs: 900,
+        }
+      - {
+          id: draw-g-c2,
+          type: whiteboard.apply,
+          at: { mark: g-c2 },
+          upsertIds: [g-c2],
+          drawMs: 900,
+        }
+      - {
+          id: draw-g-cnt,
+          type: whiteboard.apply,
+          at: { mark: g-cnt },
+          upsertIds: [g-cnt-box, g-cnt-txt],
+          drawMs: 900,
+        }
+      - {
+          id: draw-g-mil,
+          type: whiteboard.apply,
+          at: { mark: g-mil-ans },
+          upsertIds: [g-mil],
+          drawMs: 900,
+        }
+      - {
+          id: draw-g-log,
+          type: whiteboard.apply,
+          at: { mark: g-log },
+          upsertIds: [g-log-box, g-log-t1, g-log-t2],
+          drawMs: 1400,
+        }
+
+  - id: log-space-superpower
+    chapter: "Log ရဲ့ စွမ်းအား — မြှောက်ခြင်းကို ပေါင်းခြင်း ပြောင်းပေးခြင်း"
+    narration: >-
+      [[mark:m-open]] Log မှာ ပရိုဂရမ်မာတွေ အရမ်းကြိုက်တဲ့ စွမ်းအားတစ်ခု ရှိသေးတယ်။
+      [[mark:m-ex]] ၈ နဲ့ ၄ မြှောက်ရင် ၃၂ ရတယ်နော်။ ထက်ဝက်ခွဲ အကြိမ်ရေကို ကြည့်လိုက် —
+      ၈ က ၃ ခါ၊ ၄ က ၂ ခါ၊ ၃၂ က ၅ ခါ။ ၃ နဲ့ ၂ ပေါင်းတာ ၅ ကွက်တိ ဖြစ်နေတယ်။
+      [[mark:m-rule]] Log က မြှောက်ခြင်းကို ပေါင်းခြင်း ပြောင်းပေးပါတယ်။
+      [[mark:m-ovf]] ဒါ ဘာလို့ အရေးကြီးလဲ ဆိုတော့ — 171 factorial ဆိုတာ ၁ ကနေ ၁၇၁ အထိ ဂဏန်းအားလုံးကို ဆက်တိုက် မြှောက်တာပါ။
+      JavaScript ထဲမှာ ရိုးရိုးမြှောက်ရင် ကွန်ပျူတာ သိမ်းနိုင်တဲ့ ပမာဏထက် ကျော်လျှံ — Overflow ဖြစ်ပြီး Infinity — အနန္တ ဆိုပြီး ပျက်သွားတယ်။
+      [[mark:m-safe]] ဒါပေမဲ့ Log ပြောင်းပြီး ပေါင်းလိုက်ရင်တော့ 1026.8 bits — ကွန်ပျူတာ 0 နဲ့ 1 နေရာ ၁,၀၂၇ ကွက်စာ ဆိုပြီး အေးအေးဆေးဆေး တွက်လို့ ရသွားပါတယ်။
+    sources:
+      - {
+          title: "MIT 6.042J — §13.6 (Logarithms & Factorials)",
+          url: "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
+        }
+    actions:
+      - {
+          id: draw-m-title,
+          type: whiteboard.apply,
+          at: { mark: m-open },
+          clear: true,
+          upsertIds: [m-title],
+          drawMs: 800,
+        }
+      - {
+          id: draw-m-ex,
+          type: whiteboard.apply,
+          at: { mark: m-ex },
+          upsertIds: [m-ex1],
+          drawMs: 900,
+        }
+      - {
+          id: draw-m-rule,
+          type: whiteboard.apply,
+          at: { mark: m-rule },
+          upsertIds: [m-box, m-rule],
+          drawMs: 1000,
+        }
+      - {
+          id: draw-m-ovf,
+          type: whiteboard.apply,
+          at: { mark: m-ovf },
+          upsertIds: [m-ovf],
+          drawMs: 800,
+        }
+      - {
+          id: draw-m-safe,
+          type: whiteboard.apply,
+          at: { mark: m-safe },
+          upsertIds: [m-safe],
+          drawMs: 900,
+        }
+
+  - id: harmonic-grouping
+    chapter: "Harmonic ပဟေဠိ — 1 + 1/2 + 1/3 + 1/4 ... ဘာလို့ မရပ်လဲ"
+    narration: >-
+      [[mark:h1-open]] အခု ပဟေဠိလေး တစ်ခု ကြည့်မယ်။ ပြီးခဲ့တဲ့ သင်ခန်းစာမှာ 1/2၊ 1/4၊ 1/8 ပေါင်းတာ
+      ၁ အောက်မှာ ရပ်နေတယ်နော်။ ဒါဆို ၁၊ 1/2၊ 1/3၊ 1/4၊ 1/5 — ဂဏန်းတိုင်းရဲ့ ပြောင်းပြန်ကို
+      ဆက်ပေါင်းသွားရင်ရော တစ်နေရာမှာ ရပ်မလား။ ဒီအစဉ်ကို ဂီတကြိုးတွေရဲ့ အသံလှိုင်း အချိုးတွေကနေ နာမည်ပေးထားလို့ Harmonic Series လို့ ခေါ်ပါတယ်။
+      [[mark:h1-pt]] အုပ်စုဖွဲ့ကြည့်ရအောင်။ 1/3 နဲ့ 1/4 နှစ်လုံးကို တွဲကြည့်ပါ —
+      1/3 က 1/4 ထက် ကြီးလို့ ဒီနှစ်လုံးပေါင်းက 1/4 နှစ်ခု — ဆိုလိုတာက 1/2 ထက် ကြီးနေတယ်။
+      [[mark:h2-open]] နောက်တစ်အုပ်စု — 1/5 ကနေ 1/8 အထိ ၄ လုံးကို တွဲကြည့်ပါ။
+      [[mark:h2-pt]] ၄ လုံးလုံးက 1/8 ထက် ကြီးလို့ စုပေါင်းလိုက်ရင် 1/2 ထက် ကြီးပြန်ရော။
+      [[mark:h3-open]] အဲဒီလိုပဲ 9 ကနေ 16 အထိ ၈ လုံးတွဲလည်း 1/2 ထက် ကြီးပြန်တယ်။
+      [[mark:h3-inf]] 1/2 တွေကို အဆုံးမရှိ ထပ်ပေါင်းနေရလို့ ဒီပေါင်းလဒ်က ဘယ်တော့မှ မရပ်ဘဲ အနန္တထိ တက်သွားပါတယ်။
+      [[mark:h3-log]] ဒါပေမဲ့ အုပ်စုတစ်ခု ထပ်ရဖို့ ဂဏန်းကို ၂ ဆ တိုးပေးရလို့၊ တက်နှုန်းက log base 2 လိုပဲ
+      အရမ်းနှေးပါတယ် — တစ်ဘီလီယံအထိ ပေါင်းတာတောင် ၂၁ ကျော်ကျော်ပဲ ရှိသေးတယ်။
+      [[mark:open-lab]] ကဲ — အခု ညာဘက်က လက်တွေ့ စမ်းသပ်ခန်း Halving — ထက်ဝက်ခွဲနဲ့ Log-Space Lab ကို ဖွင့်ပြီး ၆၄ ကို တစ်ချက်ချင်း
+      ထက်ဝက်ခွဲကြည့်မယ်၊ ပြီးရင် 171 factorial ကို ဂဏန်းမလျှံ Overflow မဖြစ်အောင် code ရေးကြည့်ကြမယ်။
+    sources:
+      - {
+          title: "MIT 6.042J — §13.3 (Harmonic Numbers & Power-of-2 Grouping)",
+          url: "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
+        }
+    actions:
+      - { id: close-wb, type: whiteboard.apply, at: { mark: h1-open }, open: false }
+      - { id: show-h1, type: slide.show, at: { afterAction: close-wb }, slideId: har-1 }
+      - { id: pt-h1, type: slide.point, at: { mark: h1-pt }, target: { x: 0.41, y: 0.54 } }
+      - { id: show-h2, type: slide.show, at: { mark: h2-open }, slideId: har-2 }
+      - { id: pt-h2, type: slide.point, at: { mark: h2-pt }, target: { x: 0.57, y: 0.60 } }
+      - { id: show-h3, type: slide.show, at: { mark: h3-open }, slideId: har-3 }
+      - { id: pt-h3-inf, type: slide.point, at: { mark: h3-inf }, target: { x: 0.50, y: 0.44 } }
+      - { id: pt-h3-log, type: slide.point, at: { mark: h3-log }, target: { x: 0.50, y: 0.74 } }
+      - { id: close-h3, type: slide.close, at: { mark: open-lab } }
+      - id: wait-ready
+        type: runtime.waitForReady
+        at: { mark: open-lab }
+        timeoutMs: 30000
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: open-preview
+        type: preview.open
+        at: { afterAction: wait-ready }
+        timeoutMs: 10000
+        mode: docked
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: expect-lab
+        type: expect.preview
+        at: { afterAction: open-preview }
+        timeoutMs: 5000
+        target: { by: testId, value: lab-title }
+        textContains: "Halving"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: collapse-dock
+        type: runtime.collapseDock
+        at: { afterAction: expect-lab }
+
+  - id: live-halving-and-logspace
+    chapter: "လက်တွေ့ Lab — ၆၄ ကို ထက်ဝက်ခွဲခြင်းနဲ့ 171! Log-Space"
+    narration: >-
+      ညာဘက် အပေါ်အကွက်မှာ ၆၄ ကနေ စထားပါတယ်။
+      [[mark:l-h1]] ၂ နဲ့ စားတဲ့ ခလုတ်ကို နှိပ်ကြည့်မယ် — ၃၂ ဖြစ်သွားပြီ။
+      [[mark:l-h2]] ထပ်နှိပ်မယ် — ၁၆။
+      [[mark:l-h3]] ထပ်နှိပ်မယ် — ၈။ ၃ ခါ ခွဲလိုက်တာနဲ့ ၆၄ က ၈ ဖြစ်သွားပြီ။
+      [[mark:l-f1]] အခု အောက်က Run 171 factorial ခလုတ်ကို နှိပ်ကြည့်ရအောင်။
+      [[mark:l-crash]] တိုက်ရိုက်မြှောက်တဲ့ Direct 171 factorial ကို ကြည့်ပါ — Infinity — အနန္တ ဖြစ်ပြီး ပျက်သွားပါပြီ။
+      [[mark:l-sel]] ဘယ်ဘက် algorithm ဖိုင်ထဲက log2Factorial ကို ကြည့်ပါ။
+      [[mark:l-type]] ၂ ကနေ n အထိ မြှောက်မယ့်အစား Math log2 တွေကိုပဲ ထပ်ပေါင်းသွားတဲ့ စာကြောင်း ၃ ကြောင်း ထည့်လိုက်မယ်။
+      ပြီးရင် အဲဒီ bit ပေါင်းလဒ်ကို ပြန်ပေးလိုက်မယ်။
+      [[mark:l-f2]] ကဲ၊ Run 171 factorial ပြန်နှိပ်ကြည့်ရအောင်။
+      [[mark:l-ok]] ကြည့်လိုက်ပါ — တိုက်ရိုက်မြှောက်တာ ပျက်နေချိန်မှာ Log ပြောင်းပေါင်းတဲ့ Log-Space က 1026.8 bits ကို
+      အေးအေးဆေးဆေး တွက်ပေးလိုက်ပါပြီ။
+    sources:
+      - {
+          title: "MIT 6.042J — Ch. 13 (Logarithms & Asymptotics)",
+          url: "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
+        }
+    actions:
+      - id: click-h1
+        type: preview.click
+        at: { mark: l-h1 }
+        timeoutMs: 5000
+        target: { by: testId, value: btn-halve }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-32
+        type: expect.preview
+        at: { afterAction: click-h1 }
+        timeoutMs: 5000
+        target: { by: testId, value: cur-val }
+        textContains: "32"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-h2
+        type: preview.click
+        at: { mark: l-h2 }
+        timeoutMs: 5000
+        target: { by: testId, value: btn-halve }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-16
+        type: expect.preview
+        at: { afterAction: click-h2 }
+        timeoutMs: 5000
+        target: { by: testId, value: cur-val }
+        textContains: "16"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-h3
+        type: preview.click
+        at: { mark: l-h3 }
+        timeoutMs: 5000
+        target: { by: testId, value: btn-halve }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-8
+        type: expect.preview
+        at: { afterAction: click-h3 }
+        timeoutMs: 5000
+        target: { by: testId, value: cur-val }
+        textContains: "8"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-f1
+        type: preview.click
+        at: { mark: l-f1 }
+        timeoutMs: 5000
+        target: { by: testId, value: btn-fact }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-inf
+        type: expect.preview
+        at: { afterAction: click-f1 }
+        timeoutMs: 5000
+        target: { by: testId, value: stat-direct }
+        textContains: "Infinity"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - {
+          id: pt-crash,
+          type: preview.point,
+          at: { mark: l-crash },
+          target: { by: testId, value: stat-direct },
+        }
+      - id: sel-log
+        type: editor.select
+        at: { mark: l-sel }
+        target:
+          file: algorithm.js
+          text: "export function log2Factorial(n) {"
+          occurrence: 1
+      - id: type-log
+        type: editor.type
+        at: { mark: l-type }
+        cadence: line-by-line
+        target:
+          file: algorithm.js
+          after: "export function log2Factorial(n) {\n"
+          occurrence: 1
+        text: |
+          let bits = 0;
+          for (let k = 2; k <= n; k += 1) bits += Math.log2(k);
+          return bits;
+      - id: expect-reload
+        type: expect.preview
+        at: { afterAction: type-log }
+        timeoutMs: 8000
+        target: { by: testId, value: lab-title }
+        textContains: "Halving"
+        retry: { maxAttempts: 3, delayMs: 500 }
+      - id: click-f2
+        type: preview.click
+        at: { mark: l-f2 }
+        timeoutMs: 5000
+        target: { by: testId, value: btn-fact }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-1026
+        type: expect.preview
+        at: { afterAction: click-f2 }
+        timeoutMs: 5000
+        target: { by: testId, value: stat-log }
+        textContains: "1026.8"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - {
+          id: pt-ok,
+          type: preview.point,
+          at: { mark: l-ok },
+          target: { by: testId, value: stat-log },
+        }
+
+  - id: try-and-wrap
+    chapter: "ကိုယ်တိုင် စမ်းကြည့်ပြီး ပြန်ချုပ်ရရင်"
+    narration: >-
+      [[mark:w-try]] အခု ခဏ ရပ်ထားပြီး၊ FACT_N ကို ၁၇၁ ကနေ ၁၀၀၀ ပြောင်းကြည့်ပါ။
+      Log-Space က 1000 factorial ရဲ့ bit အရေအတွက်ကို ချက်ချင်း တွက်ပြပါလိမ့်မယ်။
+      [[mark:w-wrap]] ဒါဆို ပြန်ချုပ်ရရင်၊ Logarithm — log base 2 ဆိုတာ ၁ ရောက်အောင် ထက်ဝက် ဘယ်နှခါ ခွဲရလဲ ဆိုတဲ့
+      အရေအတွက်ပါပဲ။ မြှောက်ခြင်းကို ပေါင်းခြင်း ပြောင်းပေးသလို၊ Harmonic 1 over k ပေါင်းလဒ်ကလည်း
+      ၂ ဆ တိုးတိုင်း 1/2 ကျော် တိုးနေလို့ log အမြန်နှုန်းနဲ့ အနန္တထိ တက်သွားပါတယ်။
+      နောက် သင်ခန်းစာမှာတော့ တစ်ခုချင်း မရေဘဲ ဖြစ်နိုင်ခြေတွေကို စမတ်ကျကျ ရေတွက်နည်းကို ဆက်ကြည့်မယ်။
+    sources:
+      - {
+          title: "MIT 6.042J Ch. 13 · CLRS §3.3 & Appendix A",
+          url: "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
+        }
+    actions:
+      - id: sel-try
+        type: editor.select
+        at: { mark: w-try }
+        target:
+          file: algorithm.js
+          text: "export const FACT_N = 171;"
+          occurrence: 1
+      - id: expect-file-log
+        type: expect.file
+        at: { afterAction: sel-try }
+        path: algorithm.js
+        contains: "bits += Math.log2(k);"
+
+checks:
+  - { type: timing.p95Ms, max: 300 }

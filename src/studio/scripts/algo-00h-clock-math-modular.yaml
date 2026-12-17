@@ -1,0 +1,671 @@
+# Algorithm Analysis & Design (Burmese) — Module 0 · Lesson 00h:
+# Clock Math (Modular Arithmetic mod N) & JavaScript's Negative % Bug
+#
+# Pedagogy: Progressive 3-frame 12-Hour Clock SVG (10+5=3, 0-3=9, JS -3%12 bug) ->
+# Pen-drawn step-by-step shrinking trick for 7^5 mod 13 (no overflow!) ->
+# Interactive 12-Hour Clock & SafeMod Lab.
+#
+# Primary Book Sources:
+#   - Lehman, Leighton & Meyer, Mathematics for Computer Science (MIT 6.042J), Ch. 8–9
+#   - Dasgupta, Papadimitriou & Vazirani (DPV), §1.2 (Modular Arithmetic)
+#
+# Validate with:
+#   bun scripts/studio-director.ts src/studio/scripts/algo-00h-clock-math-modular.yaml
+#   bun scripts/studio-compile-check.ts src/studio/scripts/algo-00h-clock-math-modular.yaml
+#   bun scripts/studio-verify-lesson.ts src/studio/scripts/algo-00h-clock-math-modular.yaml
+schemaVersion: 1
+
+lesson:
+  slug: algo-00h-clock-math-modular
+  title: "Module 0 · Lesson 00h: နာရီဒိုင်ခွက် သင်္ချာ — Modular Arithmetic နဲ့ Negative % Bug"
+  locale: my-MM
+  workspace:
+    lessonType: javascript
+    name: Module 0 (00h) — 12-Hour Clock & SafeMod Lab
+    entryFilePath: algorithm.js
+    files:
+      package.json: |
+        {
+          "name": "algo-00h-clock-math-modular",
+          "private": true,
+          "version": "1.0.0",
+          "type": "module",
+          "scripts": {
+            "dev": "vite --host 0.0.0.0 --port 5173 --strictPort"
+          },
+          "devDependencies": {
+            "vite": "5.4.21"
+          }
+        }
+      index.html: |
+        <!doctype html>
+        <html lang="my">
+          <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>00h · 12-Hour Clock &amp; SafeMod Lab</title>
+            <link rel="stylesheet" href="/style.css" />
+          </head>
+          <body>
+            <main class="shell">
+              <header class="head">
+                <h1 data-testid="lab-title">12-Hour Clock &amp; SafeMod Lab</h1>
+                <p class="sub">နာရီလက်တံ ရှေ့တိုး နောက်ဆုတ်ပြီး JS Negative % Bug ကို ဖမ်းမယ်</p>
+              </header>
+
+              <section class="card" data-testid="clock-card">
+                <div class="card-head">
+                  <span class="label">1. 12-Hour Clock (0..11)</span>
+                  <span class="badge" data-testid="clock-badge">Hour: 10</span>
+                </div>
+                <div class="readouts">
+                  <div class="stat" data-testid="raw-mod">JS raw (% 12): <strong>10</strong></div>
+                  <div class="stat" data-testid="safe-mod">safeMod(h, 12): <strong>10</strong></div>
+                </div>
+                <div class="controls">
+                  <button type="button" class="btn quiet" data-testid="btn-plus5">+5 Hours</button>
+                  <button type="button" class="btn gold" data-testid="btn-neg3">Jump to −3</button>
+                </div>
+                <p class="note" data-testid="clock-note">0 ကနေ 3 နာရီ နောက်ဆုတ်ရင် 9 နာရီ ရောက်ရမယ်!</p>
+              </section>
+
+              <section class="card" data-testid="pow-card">
+                <div class="card-head">
+                  <span class="label">2. Step-by-Step 7⁵ mod 13</span>
+                  <button type="button" class="btn gold" data-testid="btn-pow">Test SafeMod &amp; Pow</button>
+                </div>
+                <div class="readouts">
+                  <div class="stat" data-testid="stat-neg">safeMod(−3, 12): <strong>—</strong></div>
+                  <div class="stat" data-testid="stat-pow">7⁵ mod 13: <strong>—</strong></div>
+                </div>
+                <p class="note" data-testid="pow-note">algorithm.js ထဲက safeMod() ကို ဖြည့်ပြီး စမ်းကြည့်ပါ။</p>
+              </section>
+            </main>
+            <script type="module" src="/main.js"></script>
+          </body>
+        </html>
+      style.css: |
+        * { box-sizing: border-box; }
+        body {
+          margin: 0;
+          background: #0b101b;
+          color: #f3efe6;
+          font-family: "Noto Sans Myanmar", system-ui, -apple-system, sans-serif;
+        }
+        .shell {
+          max-width: 440px;
+          margin: 0 auto;
+          padding: 14px;
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+        }
+        .head h1 { margin: 0; font-size: 18px; color: #f6c453; }
+        .sub { margin: 2px 0 0; font-size: 12.5px; color: #9fb0c8; }
+        .card {
+          background: #131b2c;
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          border-radius: 14px;
+          padding: 12px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+        .card-head {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 8px;
+        }
+        .label { font-size: 12px; font-weight: 700; color: #cbd5e1; }
+        .badge {
+          font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+          font-size: 11px;
+          font-weight: 700;
+          padding: 3px 9px;
+          border-radius: 999px;
+          background: rgba(246, 196, 83, 0.14);
+          color: #f6c453;
+          border: 1px solid rgba(246, 196, 83, 0.35);
+        }
+        .readouts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .stat {
+          background: #0d1422;
+          border: 1px solid rgba(255, 255, 255, 0.08);
+          border-radius: 9px;
+          padding: 9px;
+          font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+          font-size: 11px;
+          color: #9fb0c8;
+        }
+        .stat strong { color: #5fd3a7; }
+        .stat.bad strong { color: #f48b7c; }
+        .controls { display: flex; gap: 8px; }
+        .btn {
+          flex: 1;
+          border-radius: 9px;
+          padding: 7px 10px;
+          font-size: 11.5px;
+          font-weight: 700;
+          cursor: pointer;
+          border: 1px solid transparent;
+        }
+        .btn.gold { background: #f6c453; color: #0b101b; }
+        .btn.quiet { background: rgba(110, 181, 255, 0.12); color: #93c5fd; border-color: rgba(110, 181, 255, 0.3); }
+        .note { margin: 0; font-size: 12px; color: #cbd5e1; line-height: 1.45; }
+      algorithm.js: |
+        // Lesson 00h: Clock Math & Fixing JavaScript's Negative % Bug
+        export const CLOCK_MOD = 12;
+
+        // Buggy JS % returns -3 for (-3) % 12. Fix with ((a % m) + m) % m!
+        export function safeMod(a, m = CLOCK_MOD) {
+          return a % m;
+        }
+
+        // Compute (base ** exp) % m without ever blowing up to huge numbers
+        export function stepModPow(base, exp, m) {
+          let cur = 1;
+          for (let i = 0; i < exp; i += 1) {
+            cur = safeMod(cur * base, m);
+          }
+          return cur;
+        }
+      main.js: |
+        import { CLOCK_MOD, safeMod, stepModPow } from "./algorithm.js";
+
+        const badge = document.querySelector('[data-testid="clock-badge"]');
+        const rawMod = document.querySelector('[data-testid="raw-mod"]');
+        const safeOut = document.querySelector('[data-testid="safe-mod"]');
+        const clockNote = document.querySelector('[data-testid="clock-note"]');
+        const statNeg = document.querySelector('[data-testid="stat-neg"]');
+        const statPow = document.querySelector('[data-testid="stat-pow"]');
+        const powNote = document.querySelector('[data-testid="pow-note"]');
+
+        let hour = 10;
+
+        function renderClock() {
+          const raw = hour % CLOCK_MOD;
+          const safe = safeMod(hour, CLOCK_MOD);
+          badge.textContent = `Input: ${hour}`;
+          rawMod.className = raw < 0 ? "stat bad" : "stat";
+          rawMod.innerHTML = `JS raw (% ${CLOCK_MOD}): <strong>${raw}</strong>`;
+          safeOut.className = safe < 0 ? "stat bad" : "stat";
+          safeOut.innerHTML = `safeMod: <strong>${safe}</strong>`;
+          clockNote.textContent =
+            safe < 0
+              ? `အနုတ် ${safe} ထွက်ပြီး Ring Buffer arr[${safe}] ပျက်သွားပြီ — safeMod ကို ပြင်ပါ!`
+              : `နာရီဒိုင်ခွက်ပေါ်မှာ ${safe} နာရီ နေရာ ကွက်တိ ရောက်သွားပြီ!`;
+        }
+
+        function runTests() {
+          const neg = safeMod(-3, CLOCK_MOD);
+          const pow = stepModPow(7, 5, 13);
+          const ok = neg === 9 && pow === 11;
+          statNeg.className = neg === 9 ? "stat" : "stat bad";
+          statNeg.innerHTML = `safeMod(−3,12): <strong>${neg}</strong>`;
+          statPow.className = pow === 11 ? "stat" : "stat bad";
+          statPow.innerHTML = `7⁵ mod 13: <strong>${pow}</strong>`;
+          powNote.textContent = ok
+            ? "safeMod(−3, 12) = 9 ✓ နဲ့ 7⁵ mod 13 = 11 ✓ နှစ်ခုလုံး မှန်ပြီ!"
+            : "safeMod(−3, 12) က −3 ထွက်နေသေးတယ် — ((a % m) + m) % m ကို သုံးပါ။";
+        }
+
+        document.querySelector('[data-testid="btn-plus5"]').addEventListener("click", () => {
+          hour += 5;
+          renderClock();
+        });
+        document.querySelector('[data-testid="btn-neg3"]').addEventListener("click", () => {
+          hour = -3;
+          renderClock();
+        });
+        document.querySelector('[data-testid="btn-pow"]').addEventListener("click", runTests);
+
+        renderClock();
+      study-notes.md: |
+        # Lesson 00h Notes — Clock Math (Modular Arithmetic)
+
+        - **Clock Wrap-Around:** $10 + 5 = 15 \equiv 3 \pmod{12}$.
+        - **Shrink Every Step:** $(a \times b) \bmod N = ((a \bmod N) \times (b \bmod N)) \bmod N$ — keeps numbers small so they never overflow!
+        - **JavaScript Negative `%` Bug:** `(-3) % 12 === -3` crashes circular buffers (`arr[-3]`).
+        - **Safe Fix:** `((a % m) + m) % m` always lands cleanly in `0 .. m-1` (`safeMod(-3, 12) === 9`).
+
+  slides:
+    # Progressive 3-frame 12-Hour Clock SVG
+    - id: clk-1
+      contentType: html
+      name: "Clock Math — Step 1: 10 + 5 Wraps Around to 3"
+      content: |
+        <div style="width:100vw;height:100vh;margin:0;background:#0b101b;overflow:hidden;">
+          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;font-family:'Noto Sans Myanmar',system-ui,sans-serif;">
+            <rect width="1280" height="720" fill="#0b101b"/>
+            <text x="640" y="88" text-anchor="middle" fill="#f3efe6" font-size="38" font-weight="800">၁၀ နာရီ + ၅ နာရီ = ၁၅ မဟုတ် — ၃ နာရီ!</text>
+
+            <g transform="translate(640, 386)">
+              <circle cx="0" cy="0" r="210" fill="#131b2c" stroke="rgba(255,255,255,0.28)" stroke-width="3"/>
+              <!-- Arc from 10 (-60 deg from top -> -150 deg) clockwise to 3 (0 deg) -->
+              <path d="M -147 -85 A 170 170 0 0 1 170 0" fill="none" stroke="#6eb5ff" stroke-width="7" stroke-linecap="round"/>
+              <polygon points="170,10 158,-12 182,-12" fill="#6eb5ff"/>
+              <text x="20" y="-116" text-anchor="middle" fill="#6eb5ff" font-size="26" font-weight="800" font-family="ui-monospace,monospace">+5 hours</text>
+
+              <!-- Clock nodes -->
+              <circle cx="0" cy="-210" r="24" fill="#131b2c" stroke="#9fb0c8" stroke-width="2.5"/>
+              <text x="0" y="-202" text-anchor="middle" fill="#f3efe6" font-size="24" font-weight="800" font-family="ui-monospace,monospace">0</text>
+              <circle cx="-182" cy="-105" r="26" fill="rgba(246,196,83,0.22)" stroke="#f6c453" stroke-width="3.5"/>
+              <text x="-182" y="-97" text-anchor="middle" fill="#f6c453" font-size="24" font-weight="800" font-family="ui-monospace,monospace">10</text>
+              <circle cx="210" cy="0" r="28" fill="rgba(95,211,167,0.24)" stroke="#5fd3a7" stroke-width="4"/>
+              <text x="210" y="9" text-anchor="middle" fill="#5fd3a7" font-size="26" font-weight="800" font-family="ui-monospace,monospace">3</text>
+              <circle cx="0" cy="210" r="22" fill="#131b2c" stroke="#64748b" stroke-width="2"/>
+              <text x="0" y="218" text-anchor="middle" fill="#9fb0c8" font-size="22" font-family="ui-monospace,monospace">6</text>
+              <circle cx="-210" cy="0" r="22" fill="#131b2c" stroke="#64748b" stroke-width="2"/>
+              <text x="-210" y="8" text-anchor="middle" fill="#9fb0c8" font-size="22" font-family="ui-monospace,monospace">9</text>
+
+              <text x="0" y="14" text-anchor="middle" fill="#f3efe6" font-size="30" font-weight="800" font-family="ui-monospace,monospace">15 mod 12 = 3</text>
+            </g>
+
+            <text x="640" y="668" text-anchor="middle" fill="#5fd3a7" font-size="26" font-weight="700">၁၂ ပြည့်တိုင်း ၀ ပြန်စ — အကြွင်းကိုပဲ ယူတာကို Modulo (mod) လို့ ခေါ်တယ်</text>
+          </svg>
+        </div>
+
+    - id: clk-2
+      contentType: html
+      name: "Clock Math — Step 2: Walking Backward −3 Lands on 9"
+      content: |
+        <div style="width:100vw;height:100vh;margin:0;background:#0b101b;overflow:hidden;">
+          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;font-family:'Noto Sans Myanmar',system-ui,sans-serif;">
+            <rect width="1280" height="720" fill="#0b101b"/>
+            <text x="640" y="88" text-anchor="middle" fill="#f6c453" font-size="38" font-weight="800">၀ နာရီကနေ ၃ နာရီ နောက်ပြန်သွားရင် ဘယ်ရောက်မလဲ?</text>
+
+            <g transform="translate(640, 386)">
+              <circle cx="0" cy="0" r="210" fill="#131b2c" stroke="rgba(255,255,255,0.28)" stroke-width="3"/>
+              <!-- Backward arc from 0 (top) to 9 (left) -->
+              <path d="M 0 -170 A 170 170 0 0 0 -170 0" fill="none" stroke="#5fd3a7" stroke-width="7" stroke-dasharray="12 7"/>
+              <polygon points="-170,12 -182,-10 -158,-10" fill="#5fd3a7"/>
+              <text x="-112" y="-110" text-anchor="middle" fill="#5fd3a7" font-size="26" font-weight="800" font-family="ui-monospace,monospace">−3 hours</text>
+
+              <circle cx="0" cy="-210" r="26" fill="rgba(246,196,83,0.22)" stroke="#f6c453" stroke-width="3.5"/>
+              <text x="0" y="-202" text-anchor="middle" fill="#f6c453" font-size="24" font-weight="800" font-family="ui-monospace,monospace">0</text>
+              <circle cx="210" cy="0" r="22" fill="#131b2c" stroke="#64748b" stroke-width="2"/>
+              <text x="210" y="8" text-anchor="middle" fill="#9fb0c8" font-size="22" font-family="ui-monospace,monospace">3</text>
+              <circle cx="0" cy="210" r="22" fill="#131b2c" stroke="#64748b" stroke-width="2"/>
+              <text x="0" y="218" text-anchor="middle" fill="#9fb0c8" font-size="22" font-family="ui-monospace,monospace">6</text>
+              <circle cx="-210" cy="0" r="30" fill="rgba(95,211,167,0.24)" stroke="#5fd3a7" stroke-width="4.5"/>
+              <text x="-210" y="10" text-anchor="middle" fill="#5fd3a7" font-size="28" font-weight="800" font-family="ui-monospace,monospace">9</text>
+
+              <text x="0" y="14" text-anchor="middle" fill="#5fd3a7" font-size="30" font-weight="800" font-family="ui-monospace,monospace">−3 ≡ 9  (mod 12)</text>
+            </g>
+
+            <text x="640" y="668" text-anchor="middle" fill="#cbd5e1" font-size="26" font-weight="700">နာရီဒိုင်ခွက်ပေါ်မှာ −3 ဆိုတာ 9 နာရီနဲ့ အတူတူပဲ — ဒါပေမဲ့ JavaScript က ဘာပြန်ပေးလဲ?</text>
+          </svg>
+        </div>
+
+    - id: clk-3
+      contentType: html
+      name: "Clock Math — Step 3: JavaScript Negative % Trap & Safe Fix"
+      content: |
+        <div style="width:100vw;height:100vh;margin:0;background:#0b101b;overflow:hidden;">
+          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;font-family:'Noto Sans Myanmar',system-ui,sans-serif;">
+            <rect width="1280" height="720" fill="#0b101b"/>
+            <text x="640" y="106" text-anchor="middle" fill="#f48b7c" font-size="38" font-weight="800">JavaScript / C++ ရဲ့ နာမည်ကြီး Negative % Bug!</text>
+
+            <rect x="190" y="180" width="900" height="148" rx="20" fill="rgba(232,122,106,0.14)" stroke="#f48b7c" stroke-width="3"/>
+            <text x="640" y="246" text-anchor="middle" fill="#f48b7c" font-size="40" font-weight="800" font-family="ui-monospace,monospace">(-3) % 12   ===   -3   ✗</text>
+            <text x="640" y="298" text-anchor="middle" fill="#cbd5e1" font-size="24">Array index arr[-3] ဖြစ်ပြီး Circular Buffer ပျက်သွားတတ်တယ်!</text>
+
+            <rect x="190" y="388" width="900" height="162" rx="20" fill="rgba(95,211,167,0.14)" stroke="#5fd3a7" stroke-width="3"/>
+            <text x="640" y="458" text-anchor="middle" fill="#5fd3a7" font-size="40" font-weight="800" font-family="ui-monospace,monospace">((a % m) + m) % m   →   9   ✓</text>
+            <text x="640" y="514" text-anchor="middle" fill="#f3efe6" font-size="24">တစ်ပတ် (+m) ပြန်ပေါင်းပြီး ထပ် % m ချလိုက်ရင် အမြဲ 0..m−1 ထဲ ကွက်တိ!</text>
+          </svg>
+        </div>
+
+  whiteboardAssets:
+    # ---- Board 1: Shrink Every Step! 7^5 mod 13 Without Overflow ----
+    - {
+        id: p-title,
+        kind: text,
+        x: 265,
+        y: 158,
+        width: 810,
+        height: 48,
+        text: "7⁵ mod 13 — 16,807 အထိ မတက်ဘဲ တွက်နည်း",
+        fontSize: 36,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: p-s1,
+        kind: text,
+        x: 280,
+        y: 236,
+        width: 760,
+        height: 40,
+        text: "Step 1:   7 × 7 = 49   →   49 mod 13 = 10",
+        fontSize: 30,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: p-s2,
+        kind: text,
+        x: 280,
+        y: 298,
+        width: 760,
+        height: 40,
+        text: "Step 2:  10 × 7 = 70   →   70 mod 13 = 5",
+        fontSize: 30,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: p-s3,
+        kind: text,
+        x: 280,
+        y: 360,
+        width: 760,
+        height: 40,
+        text: "Step 3:   5 × 7 = 35   →   35 mod 13 = 9",
+        fontSize: 30,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: p-s4,
+        kind: text,
+        x: 280,
+        y: 422,
+        width: 720,
+        height: 40,
+        text: "Step 4:   9 × 7 = 63   →   63 mod 13 = 11",
+        fontSize: 30,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: p-chk,
+        kind: freedraw,
+        stroke: check,
+        x: 1005,
+        y: 416,
+        width: 48,
+        height: 48,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: p-box,
+        kind: rectangle,
+        x: 260,
+        y: 492,
+        width: 830,
+        height: 98,
+        rounded: true,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: p-rule,
+        kind: text,
+        align: center,
+        x: 260,
+        y: 520,
+        width: 830,
+        height: 42,
+        text: "အဆင့်တိုင်း % N ချရ — Overflow မဖြစ်!",
+        fontSize: 30,
+        strokeColor: "#6741d9",
+      }
+
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 9634
+
+runtime:
+  kind: webcontainer
+  adapterVersion: 1
+  defaultMode: live
+  initCommand: pnpm install
+  runCommand: pnpm dev
+  expectedPort: 5173
+  environment: {}
+
+scenes:
+  - id: clock-wrap
+    chapter: "နာရီဒိုင်ခွက် သင်္ချာ — ရှေ့တိုး နောက်ဆုတ်နဲ့ Negative % Bug"
+    narration: >-
+      [[mark:c1-open]] အခု ၁၀ နာရီ ထိုးနေပြီ ဆိုပါစို့။ နောက် ၅ နာရီ ကြာရင် ၁၅ နာရီလို့ မပြောဘဲ
+      ၃ နာရီလို့ပဲ ပြောကြတယ်နော်။
+      [[mark:c1-pt]] ၁၂ ပြည့်တိုင်း ၀ ကနေ ပြန်ပတ်ပြီး၊ စားလို့ ကျန်တဲ့ အကြွင်းကိုပဲ ယူတဲ့ ဒီနာရီသင်္ချာစနစ်ကို
+      အင်္ဂလိပ်လို Modular Arithmetic — အတိုကောက် mod လို့ ခေါ်ပါတယ်။ 15 mod 12 က အကြွင်း ၃ ပါ။
+      [[mark:c2-open]] အခု ပြောင်းပြန် စဉ်းစားကြည့်ပါ — ၀ နာရီကနေ ၃ နာရီ နောက်ပြန်ဆုတ်ရင်
+      နာရီလက်တံက ဘယ်နံပါတ်ပေါ် ရောက်သွားမလဲ။
+      [[mark:c2-pt]] ၉ နာရီပေါ် ရောက်သွားတယ်နော် — နာရီဒိုင်ခွက်ပေါ်မှာ အနုတ် minus 3 က ၉ နဲ့ အတူတူပဲ။
+      [[mark:c3-open]] ဒါပေမဲ့ ပရိုဂရမ်မာတွေ အမြဲ ခံရတတ်တဲ့ ထောင်ချောက်တစ်ခု ရှိတယ်။
+      [[mark:c3-bug]] JavaScript ထဲမှာ အနုတ် minus 3 mod 12 ရိုက်လိုက်ရင် ၉ မထွက်ဘဲ minus 3 ထွက်လာပါတယ်။
+      နာရီလို ဝိုင်းပတ်သိမ်းတဲ့ Circular Buffer အခန်းစဉ်တွေမှာ အခန်းနံပါတ် index က minus 3 ဖြစ်ပြီး ပရိုဂရမ် အမှား Bug တက်တတ်တာ ဒီကြောင့်ပါ။
+      [[mark:c3-fix]] ဖြေရှင်းနည်းက တစ်ကြောင်းတည်း — a mod m ထဲကို m တစ်ပတ် ပြန်ပေါင်းပြီး ထပ် mod m ချလိုက်ရင်
+      အမြဲ ၀ ကနေ m minus 1 ကြားထဲ ကွက်တိ ရောက်သွားပါတယ်။
+    sources:
+      - {
+          title: "Lehman, Leighton & Meyer — Mathematics for Computer Science (MIT 6.042J), Ch. 8",
+          url: "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
+        }
+    actions:
+      - id: start-runtime
+        type: runtime.start
+        at: { mark: c1-open }
+        timeoutMs: 45000
+        retry: { maxAttempts: 2, delayMs: 500 }
+      - { id: show-c1, type: slide.show, at: { mark: c1-open }, slideId: clk-1 }
+      - { id: pt-c1, type: slide.point, at: { mark: c1-pt }, target: { x: 0.66, y: 0.56 } }
+      - { id: show-c2, type: slide.show, at: { mark: c2-open }, slideId: clk-2 }
+      - { id: pt-c2, type: slide.point, at: { mark: c2-pt }, target: { x: 0.34, y: 0.56 } }
+      - { id: show-c3, type: slide.show, at: { mark: c3-open }, slideId: clk-3 }
+      - { id: pt-c3-bug, type: slide.point, at: { mark: c3-bug }, target: { x: 0.50, y: 0.42 } }
+      - { id: pt-c3-fix, type: slide.point, at: { mark: c3-fix }, target: { x: 0.50, y: 0.72 } }
+
+  - id: shrink-every-step
+    chapter: "အဆင့်တိုင်း ချုံ့တွက်နည်း — 7⁵ mod 13 ကို Overflow မဖြစ်ဘဲ ရှာခြင်း"
+    narration: >-
+      [[mark:p-open]] နာရီသင်္ချာရဲ့ နောက်ထပ် အသုံးဝင်ဆုံး အချက်ကတော့ — ဂဏန်းကြီးတွေကို မြှောက်နေတုန်း
+      အဆင့်တိုင်းမှာ mod ချပြီး ချုံ့ထားလို့ ရတာပါ။ 7 ပါဝါ 5 mod 13 ကို 16,807 အထိ မတက်ဘဲ တွက်ကြည့်ရအောင်။
+      [[mark:p-s1]] ပထမ — ၇ ခုနစ်လီ ၄၉။ ၁၃ နဲ့ စားလိုက်တော့ အကြွင်း ၁၀ ပဲ ကျန်တယ်။ ၄၉ ကို မေ့ပြီး ၁၀ ပဲ ယူမယ်။
+      [[mark:p-s2]] ဒုတိယ — ၁၀ ကို ၇ နဲ့ မြှောက်တော့ ၇၀။ ၁၃ နဲ့ စားလိုက်တော့ အကြွင်း ၅ ပဲ ကျန်ပြန်ပြီ။
+      [[mark:p-s3]] တတိယ — ၅ ခုနစ်လီ ၃၅။ ၁၃ နဲ့ စားတော့ အကြွင်း ၉။
+      [[mark:p-s4]] နောက်ဆုံး — ၉ ခုနစ်လီ ၆၃။ ၁၃ နဲ့ စားလိုက်တော့ အဖြေ ၁၁ ကွက်တိ ထွက်လာပြီ။
+      [[mark:p-rule]] ဂဏန်းက တစ်ခါမှ ၇၀ ထက်တောင် မကြီးသွားဘူးနော်။ ဒေတာနံပါတ်ထုတ်တဲ့ Hashing နဲ့
+      လျှို့ဝှက်ကုဒ် ဖွက်တဲ့ RSA Cryptography တွေမှာ ဂဏန်းကြီးတွေ လျှံမကျ — Overflow မဖြစ်အောင် ဒီနည်းကို အမြဲ သုံးပါတယ်။
+      [[mark:open-lab]] ကဲ — အခု ညာဘက်က လက်တွေ့ စမ်းသပ်ခန်း 12-Hour Clock Lab ကို ဖွင့်ပြီး minus 3 ကို ကိုယ်တိုင် နှိပ်စမ်းကာ
+      အနုတ်မဖြစ်အောင် စိတ်ချရတဲ့ safeMod code လေး ပြင်ကြည့်ကြရအောင်။
+    sources:
+      - {
+          title: "DPV — Algorithms, §1.2 (Addition and Multiplication mod N)",
+          url: "https://people.eecs.berkeley.edu/~vazirani/algorithms/chap1.pdf",
+        }
+    actions:
+      - { id: close-c3, type: slide.close, at: { mark: p-open } }
+      - {
+          id: draw-p-title,
+          type: whiteboard.apply,
+          at: { afterAction: close-c3 },
+          open: true,
+          upsertIds: [p-title],
+          drawMs: 900,
+        }
+      - {
+          id: draw-p-s1,
+          type: whiteboard.apply,
+          at: { mark: p-s1 },
+          upsertIds: [p-s1],
+          drawMs: 900,
+        }
+      - {
+          id: draw-p-s2,
+          type: whiteboard.apply,
+          at: { mark: p-s2 },
+          upsertIds: [p-s2],
+          drawMs: 900,
+        }
+      - {
+          id: draw-p-s3,
+          type: whiteboard.apply,
+          at: { mark: p-s3 },
+          upsertIds: [p-s3],
+          drawMs: 900,
+        }
+      - {
+          id: draw-p-s4,
+          type: whiteboard.apply,
+          at: { mark: p-s4 },
+          upsertIds: [p-s4, p-chk],
+          drawMs: 1000,
+        }
+      - {
+          id: draw-p-rule,
+          type: whiteboard.apply,
+          at: { mark: p-rule },
+          upsertIds: [p-box, p-rule],
+          drawMs: 1100,
+        }
+      - { id: close-wb, type: whiteboard.apply, at: { mark: open-lab }, open: false }
+      - id: wait-ready
+        type: runtime.waitForReady
+        at: { mark: open-lab }
+        timeoutMs: 30000
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: open-preview
+        type: preview.open
+        at: { afterAction: wait-ready }
+        timeoutMs: 10000
+        mode: docked
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: expect-lab
+        type: expect.preview
+        at: { afterAction: open-preview }
+        timeoutMs: 5000
+        target: { by: testId, value: lab-title }
+        textContains: "Clock"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: collapse-dock
+        type: runtime.collapseDock
+        at: { afterAction: expect-lab }
+
+  - id: live-clock-lab
+    chapter: "လက်တွေ့ Lab — Negative % Bug ကို ဖမ်းပြီး safeMod ပြင်ခြင်း"
+    narration: >-
+      ညာဘက်မှာ ၁၀ နာရီကနေ စထားပါတယ်။
+      [[mark:l-p5]] Plus 5 Hours နှိပ်ကြည့်မယ် — ၁၅ ဖြစ်ပြီး ၃ နာရီ နေရာ ရောက်သွားပြီ။
+      [[mark:l-n3]] အခု Jump to minus 3 ကို နှိပ်ကြည့်ပါ။
+      [[mark:l-bug]] ကြည့်လိုက် — နှစ်ကွက်လုံးမှာ minus 3 ထွက်ပြီး အနီရောင် ဖြစ်သွားပြီ။
+      [[mark:l-sel]] ဘယ်ဘက် algorithm ဖိုင်ထဲက safeMod ကို ကြည့်ပါ — ရိုးရိုး a mod m ပဲ ရေးထားလို့ပါ။
+      [[mark:l-type]] a mod m ထဲ m ပေါင်းပြီး ထပ် mod m ချတဲ့ တစ်ကြောင်းကို ထည့်ရေးလိုက်မယ်။
+      [[mark:l-test]] ကဲ၊ အောက်က Test SafeMod ခလုတ်ကို နှိပ်ကြည့်ရအောင်။
+      [[mark:l-ok1]] safeMod minus 3 က ၉ ကွက်တိ ဖြစ်ပြီး အစိမ်းရောင် ပြောင်းသွားပြီ။
+      [[mark:l-ok2]] 7 ပါဝါ 5 mod 13 လည်း ခုနက လက်နဲ့ တွက်ခဲ့သလို ၁၁ ကွက်တိ ထွက်လာပါပြီ။
+    sources:
+      - {
+          title: "MIT 6.042J Ch. 8 · DPV §1.2",
+          url: "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
+        }
+    actions:
+      - id: click-p5
+        type: preview.click
+        at: { mark: l-p5 }
+        timeoutMs: 5000
+        target: { by: testId, value: btn-plus5 }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-3
+        type: expect.preview
+        at: { afterAction: click-p5 }
+        timeoutMs: 5000
+        target: { by: testId, value: safe-mod }
+        textContains: "3"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-n3
+        type: preview.click
+        at: { mark: l-n3 }
+        timeoutMs: 5000
+        target: { by: testId, value: btn-neg3 }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-neg3
+        type: expect.preview
+        at: { afterAction: click-n3 }
+        timeoutMs: 5000
+        target: { by: testId, value: safe-mod }
+        textContains: "-3"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - {
+          id: pt-bug,
+          type: preview.point,
+          at: { mark: l-bug },
+          target: { by: testId, value: safe-mod },
+        }
+      - id: sel-mod
+        type: editor.select
+        at: { mark: l-sel }
+        target:
+          file: algorithm.js
+          text: "export function safeMod(a, m = CLOCK_MOD) {"
+          occurrence: 1
+      - id: type-mod
+        type: editor.type
+        at: { mark: l-type }
+        cadence: line-by-line
+        target:
+          file: algorithm.js
+          after: "export function safeMod(a, m = CLOCK_MOD) {\n"
+          occurrence: 1
+        text: "  return ((a % m) + m) % m;\n"
+      - id: expect-reload
+        type: expect.preview
+        at: { afterAction: type-mod }
+        timeoutMs: 8000
+        target: { by: testId, value: lab-title }
+        textContains: "Clock"
+        retry: { maxAttempts: 3, delayMs: 500 }
+      - id: click-test
+        type: preview.click
+        at: { mark: l-test }
+        timeoutMs: 5000
+        target: { by: testId, value: btn-pow }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-9
+        type: expect.preview
+        at: { afterAction: click-test }
+        timeoutMs: 5000
+        target: { by: testId, value: stat-neg }
+        textContains: "9"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - {
+          id: pt-ok1,
+          type: preview.point,
+          at: { mark: l-ok1 },
+          target: { by: testId, value: stat-neg },
+        }
+      - {
+          id: pt-ok2,
+          type: preview.point,
+          at: { mark: l-ok2 },
+          target: { by: testId, value: stat-pow },
+        }
+
+  - id: try-and-wrap
+    chapter: "ကိုယ်တိုင် စမ်းကြည့်ပြီး ပြန်ချုပ်ရရင်"
+    narration: >-
+      [[mark:w-try]] အခု ခဏ ရပ်ထားပြီး၊ CLOCK_MOD ကို ၁၂ ကနေ ၂၄ နာရီ နာရီဒိုင်ခွက် ပြောင်းစမ်းကြည့်ပါ။
+      minus 3 က ၂၁ နာရီ ဖြစ်သွားတာ ကိုယ်တိုင် မြင်ရပါလိမ့်မယ်။
+      [[mark:w-wrap]] ဒါဆို ပြန်ချုပ်ရရင်၊ Modulo ဆိုတာ နာရီဒိုင်ခွက်လို ပတ်လည် အကြွင်းယူတာပါ —
+      အဆင့်တိုင်း ချုံ့တွက်လို့ ရပြီး၊ code ထဲမှာ အနုတ် အမှား မဖြစ်အောင် safeMod ကို အမြဲ သုံးပါမယ်။
+      နောက် သင်ခန်းစာမှာတော့ မြားတွေနဲ့ နေရာခွဲခြင်း — Vectors နဲ့ Half-Spaces ကို ဆက်ကြည့်မယ်။
+    sources:
+      - {
+          title: "MIT 6.042J Ch. 8 · DPV §1.2",
+          url: "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
+        }
+    actions:
+      - id: sel-try
+        type: editor.select
+        at: { mark: w-try }
+        target:
+          file: algorithm.js
+          text: "export const CLOCK_MOD = 12;"
+          occurrence: 1
+      - id: expect-file-mod
+        type: expect.file
+        at: { afterAction: sel-try }
+        path: algorithm.js
+        contains: "return ((a % m) + m) % m;"
+
+checks:
+  - { type: timing.p95Ms, max: 300 }

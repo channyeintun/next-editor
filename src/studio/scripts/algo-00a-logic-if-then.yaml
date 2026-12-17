@@ -1,0 +1,1159 @@
+# Algorithm Analysis & Design (Burmese) — Module 0 · Lesson 00a:
+# If-Then Logic, Contrapositive vs Converse, Counterexamples & De Morgan's Flip
+#
+# Pedagogy: Feynman & Concrete-First (built step-by-step on a pen-drawn whiteboard,
+# then tested live row-by-row in a clean interactive lab + small De Morgan code edit).
+#
+# Primary Book Sources:
+#   - Lehman, Leighton & Meyer, Mathematics for Computer Science (MIT 6.042J), Ch. 1 (§1.4–1.6)
+#   - Kenneth H. Rosen, Discrete Mathematics and Its Applications (8th ed.), §1.1–1.4
+#
+# Validate with:
+#   bun scripts/studio-director.ts src/studio/scripts/algo-00a-logic-if-then.yaml
+#   bun scripts/studio-compile-check.ts src/studio/scripts/algo-00a-logic-if-then.yaml
+#   bun scripts/studio-verify-lesson.ts src/studio/scripts/algo-00a-logic-if-then.yaml
+schemaVersion: 1
+
+lesson:
+  slug: algo-00a-logic-if-then
+  title: "Module 0 · Lesson 00a: If-Then Logic၊ Contrapositive နဲ့ Counterexamples"
+  locale: my-MM
+  workspace:
+    lessonType: javascript
+    name: Module 0 (00a) — Promise Logic & Guard Lab
+    entryFilePath: algorithm.js
+    files:
+      package.json: |
+        {
+          "name": "algo-00a-logic-if-then",
+          "private": true,
+          "version": "1.0.0",
+          "type": "module",
+          "scripts": {
+            "dev": "vite --host 0.0.0.0 --port 5173 --strictPort"
+          },
+          "devDependencies": {
+            "vite": "5.4.21"
+          }
+        }
+      index.html: |
+        <!doctype html>
+        <html lang="my">
+          <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>00a · Promise Logic &amp; Guard Lab</title>
+            <link rel="stylesheet" href="/style.css" />
+          </head>
+          <body>
+            <main class="shell">
+              <header class="head">
+                <h1 data-testid="lab-title">Promise Logic Lab</h1>
+                <p class="sub">မိုးရွာရင် (P) → ထီးယူမယ် (Q)</p>
+              </header>
+
+              <section class="card" data-testid="promise-card">
+                <div class="card-head">
+                  <span class="label">1. Flip Tester</span>
+                  <span class="badge" data-testid="match-badge">P ⇒ Q · 4 rows</span>
+                </div>
+
+                <div class="table-head">
+                  <span>Rain (P)</span>
+                  <span>Umbrella (Q)</span>
+                  <span>P ⇒ Q</span>
+                  <span data-testid="cmp-col-head">Flip</span>
+                </div>
+
+                <div class="rows">
+                  <div class="row" data-testid="row-tt"></div>
+                  <div class="row" data-testid="row-tf"></div>
+                  <div class="row" data-testid="row-ft"></div>
+                  <div class="row" data-testid="row-ff"></div>
+                </div>
+
+                <div class="controls">
+                  <button type="button" class="btn quiet" data-testid="btn-converse">Converse (Q ⇒ P)</button>
+                  <button type="button" class="btn gold" data-testid="btn-contra">Contrapositive (¬Q ⇒ ¬P)</button>
+                </div>
+                <p class="note" data-testid="flip-note">ခလုတ်နှိပ်ပြီး ဘယ်တန်းတွေ တူလဲ စစ်ကြည့်ပါ။</p>
+              </section>
+
+              <section class="card" data-testid="guard-card">
+                <div class="card-head">
+                  <span class="label">2. De Morgan Guard Check</span>
+                  <button type="button" class="btn gold" data-testid="btn-guard">Test 4 Users</button>
+                </div>
+                <div class="guard-grid">
+                  <div class="gcell" data-testid="g-tt">Admin+Owner: —</div>
+                  <div class="gcell" data-testid="g-tf">Admin only: —</div>
+                  <div class="gcell" data-testid="g-ft">Owner only: —</div>
+                  <div class="gcell" data-testid="g-ff">Stranger: —</div>
+                </div>
+                <p class="note" data-testid="guard-verdict">algorithm.js ထဲက shouldBlock ကို စစ်ကြည့်ပါ။</p>
+              </section>
+            </main>
+            <script type="module" src="/main.js"></script>
+          </body>
+        </html>
+      style.css: |
+        * { box-sizing: border-box; }
+        body {
+          margin: 0;
+          background: #0b101b;
+          color: #f3efe6;
+          font-family: "Noto Sans Myanmar", system-ui, -apple-system, sans-serif;
+        }
+        .shell {
+          max-width: 440px;
+          margin: 0 auto;
+          padding: 14px;
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+        }
+        .head h1 { margin: 0; font-size: 18px; color: #f6c453; }
+        .sub { margin: 2px 0 0; font-size: 12.5px; color: #9fb0c8; }
+        .card {
+          background: #131b2c;
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          border-radius: 14px;
+          padding: 12px;
+          display: flex;
+          flex-direction: column;
+          gap: 9px;
+        }
+        .card-head {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 8px;
+        }
+        .label { font-size: 12px; font-weight: 700; color: #cbd5e1; }
+        .badge {
+          font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+          font-size: 11px;
+          font-weight: 700;
+          padding: 3px 9px;
+          border-radius: 999px;
+          background: rgba(246, 196, 83, 0.14);
+          color: #f6c453;
+          border: 1px solid rgba(246, 196, 83, 0.35);
+        }
+        .badge.ok { background: rgba(95, 211, 167, 0.14); color: #5fd3a7; border-color: rgba(95, 211, 167, 0.4); }
+        .badge.bad { background: rgba(232, 122, 106, 0.15); color: #f48b7c; border-color: rgba(232, 122, 106, 0.45); }
+        .table-head, .row {
+          display: grid;
+          grid-template-columns: 1fr 1fr 0.9fr 1.2fr;
+          align-items: center;
+          text-align: center;
+          font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+          font-size: 11.5px;
+        }
+        .table-head { color: #8da0ba; font-weight: 700; padding: 0 6px 2px; }
+        .rows { display: flex; flex-direction: column; gap: 6px; }
+        .row {
+          padding: 7px 6px;
+          border-radius: 8px;
+          background: #0d1422;
+          border: 1px solid rgba(255, 255, 255, 0.08);
+          font-weight: 700;
+        }
+        .row.match { border-color: rgba(95, 211, 167, 0.45); background: rgba(95, 211, 167, 0.08); }
+        .row.diff { border-color: #e87a6a; background: rgba(232, 122, 106, 0.16); }
+        .t { color: #5fd3a7; }
+        .f { color: #f48b7c; }
+        .muted { color: #64748b; }
+        .controls { display: flex; gap: 8px; }
+        .btn {
+          flex: 1;
+          border-radius: 9px;
+          padding: 7px 10px;
+          font-size: 11.5px;
+          font-weight: 700;
+          cursor: pointer;
+          border: 1px solid transparent;
+        }
+        .btn.gold { background: #f6c453; color: #0b101b; }
+        .btn.quiet { background: rgba(110, 181, 255, 0.12); color: #93c5fd; border-color: rgba(110, 181, 255, 0.3); }
+        .guard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+        .gcell {
+          font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+          font-size: 11px;
+          font-weight: 700;
+          padding: 8px;
+          border-radius: 8px;
+          background: #0d1422;
+          border: 1px solid rgba(255, 255, 255, 0.08);
+          color: #cbd5e1;
+        }
+        .gcell.ok { border-color: rgba(95, 211, 167, 0.45); color: #5fd3a7; background: rgba(95, 211, 167, 0.08); }
+        .gcell.bad { border-color: #e87a6a; color: #f48b7c; background: rgba(232, 122, 106, 0.16); }
+        .note { margin: 0; font-size: 12px; color: #cbd5e1; line-height: 1.45; }
+      algorithm.js: |
+        // Lesson 00a: Flipping an if-condition safely (De Morgan's Law)
+        export const SAMPLE_USER = { isAdmin: false, isOwner: false };
+
+        // Admin ဖြစ်ရင် OR Owner ဖြစ်ရင် ဝင်ခွင့်ပေးမယ်
+        export function canEnter(user) {
+          return user.isAdmin || user.isOwner;
+        }
+
+        // ဝင်ခွင့် ပိတ်ရမယ့် အခြေအနေ — !(isAdmin || isOwner) ကို ရေးကြည့်မယ်
+        export function shouldBlock(user) {
+          return false;
+        }
+      main.js: |
+        import { canEnter, shouldBlock } from "./algorithm.js";
+
+        const CASES = [
+          { id: "row-tt", p: true, q: true },
+          { id: "row-tf", p: true, q: false },
+          { id: "row-ft", p: false, q: true },
+          { id: "row-ff", p: false, q: false },
+        ];
+
+        const badge = document.querySelector('[data-testid="match-badge"]');
+        const colHead = document.querySelector('[data-testid="cmp-col-head"]');
+        const flipNote = document.querySelector('[data-testid="flip-note"]');
+        const guardVerdict = document.querySelector('[data-testid="guard-verdict"]');
+
+        let mode = "none";
+
+        function renderRows() {
+          colHead.textContent =
+            mode === "converse" ? "Q ⇒ P" : mode === "contra" ? "¬Q ⇒ ¬P" : "Flip";
+
+          let matches = 0;
+          for (const c of CASES) {
+            const row = document.querySelector(`[data-testid="${c.id}"]`);
+            const imp = !c.p || c.q;
+            const cmp = mode === "converse" ? !c.q || c.p : mode === "contra" ? c.q || !c.p : null;
+            const same = cmp === null ? null : imp === cmp;
+            if (same) matches += 1;
+
+            row.className = "row" + (same === true ? " match" : same === false ? " diff" : "");
+            const cmpText =
+              cmp === null
+                ? '<span class="muted">—</span>'
+                : `<span class="${cmp ? "t" : "f"}">${cmp ? "TRUE" : "FALSE"} ${same ? "✓" : "✗"}</span>`;
+
+            row.innerHTML =
+              `<span>${c.p ? "Yes" : "No"}</span>` +
+              `<span>${c.q ? "Yes" : "No"}</span>` +
+              `<span class="${imp ? "t" : "f"}">${imp ? "TRUE" : "FALSE"}</span>` +
+              cmpText;
+          }
+
+          if (mode === "converse") {
+            badge.className = "badge bad";
+            badge.textContent = `Converse · ${matches}/4 FAIL`;
+            flipNote.textContent = "Row 2 နဲ့ Row 3 မှာ ကွဲထွက်သွားပြီ — Q ⇒ P က မတူဘူး!";
+          } else if (mode === "contra") {
+            badge.className = "badge ok";
+            badge.textContent = `Contrapositive · ${matches}/4 MATCH`;
+            flipNote.textContent = "၄ တန်းလုံး အတိအကျ တူတယ် — ¬Q ⇒ ¬P ကို စိတ်ချချ သုံးနိုင်ပြီ!";
+          } else {
+            badge.className = "badge";
+            badge.textContent = "P ⇒ Q · 4 rows";
+          }
+        }
+
+        function testGuard() {
+          const users = [
+            { id: "g-tt", label: "Admin+Owner", u: { isAdmin: true, isOwner: true } },
+            { id: "g-tf", label: "Admin only", u: { isAdmin: true, isOwner: false } },
+            { id: "g-ft", label: "Owner only", u: { isAdmin: false, isOwner: true } },
+            { id: "g-ff", label: "Stranger", u: { isAdmin: false, isOwner: false } },
+          ];
+          let ok = 0;
+          for (const item of users) {
+            const cell = document.querySelector(`[data-testid="${item.id}"]`);
+            const blocked = Boolean(shouldBlock(item.u));
+            const expected = !canEnter(item.u);
+            const pass = blocked === expected;
+            if (pass) ok += 1;
+            cell.className = "gcell " + (pass ? "ok" : "bad");
+            cell.textContent = `${item.label}: ${blocked ? "BLOCK" : "ALLOW"} ${pass ? "✓" : "✗"}`;
+          }
+          guardVerdict.textContent =
+            ok === 4
+              ? "4/4 မှန်ပြီ — Stranger တစ်ယောက်တည်းကိုပဲ တိတိကျကျ ပိတ်ပေးတယ်!"
+              : `${ok}/4 ပဲ မှန်သေးတယ် — Stranger ကို ဝင်ခွင့်ပေးမိနေတယ်!`;
+        }
+
+        document.querySelector('[data-testid="btn-converse"]').addEventListener("click", () => {
+          mode = "converse";
+          renderRows();
+        });
+        document.querySelector('[data-testid="btn-contra"]').addEventListener("click", () => {
+          mode = "contra";
+          renderRows();
+        });
+        document.querySelector('[data-testid="btn-guard"]').addEventListener("click", testGuard);
+
+        renderRows();
+      study-notes.md: |
+        # Lesson 00a Notes — If-Then Logic, Contrapositive & Counterexamples
+
+        - **Promise Rule ($P \Rightarrow Q$):** Only FALSE when $P$ is TRUE and $Q$ is FALSE (a broken promise).
+        - **Converse ($Q \Rightarrow P$):** NOT the same! ("Mandalay $\Rightarrow$ Myanmar" is true; "Myanmar $\Rightarrow$ Mandalay" is false.)
+        - **Contrapositive ($\neg Q \Rightarrow \neg P$):** 100% identical to $P \Rightarrow Q$ on all 4 rows.
+        - **All ($\forall$) vs Exists ($\exists$):** One counterexample breaks "All"; one witness proves "Exists".
+        - **De Morgan's Flip:** `!(A || B) === (!A && !B)` and `!(A && B) === (!A || !B)`.
+
+  whiteboardAssets:
+    # ---- Board 1: The Rain & Umbrella Promise (built 1 row at a time!) ----
+    - {
+        id: p-title,
+        kind: text,
+        x: 270,
+        y: 158,
+        width: 780,
+        height: 48,
+        text: "ကတိ:  မိုးရွာရင်  →  ထီးယူလာမယ်",
+        fontSize: 36,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: p-r1,
+        kind: text,
+        x: 280,
+        y: 232,
+        width: 620,
+        height: 40,
+        text: "1)  မိုးရွာတယ်  +  ထီးယူတယ်",
+        fontSize: 30,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: p-r1-ok,
+        kind: text,
+        x: 920,
+        y: 232,
+        width: 150,
+        height: 40,
+        text: "✓ မှန်",
+        fontSize: 30,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: p-r2,
+        kind: text,
+        x: 280,
+        y: 304,
+        width: 620,
+        height: 40,
+        text: "2)  မိုးရွာတယ်  +  ထီးမယူဘူး",
+        fontSize: 30,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: p-r2-bad,
+        kind: text,
+        x: 910,
+        y: 304,
+        width: 170,
+        height: 40,
+        text: "✗ ပျက်!",
+        fontSize: 30,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: p-r2-box,
+        kind: freedraw,
+        stroke: box,
+        x: 266,
+        y: 292,
+        width: 816,
+        height: 62,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: p-r3,
+        kind: text,
+        x: 280,
+        y: 382,
+        width: 620,
+        height: 40,
+        text: "3)  မိုးမရွာဘူး  +  ထီးယူတယ်",
+        fontSize: 30,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: p-r3-ok,
+        kind: text,
+        x: 920,
+        y: 382,
+        width: 150,
+        height: 40,
+        text: "✓ မပျက်",
+        fontSize: 30,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: p-r4,
+        kind: text,
+        x: 280,
+        y: 454,
+        width: 620,
+        height: 40,
+        text: "4)  မိုးမရွာဘူး  +  ထီးမယူဘူး",
+        fontSize: 30,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: p-r4-ok,
+        kind: text,
+        x: 920,
+        y: 454,
+        width: 150,
+        height: 40,
+        text: "✓ မပျက်",
+        fontSize: 30,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: p-sym-box,
+        kind: rectangle,
+        x: 280,
+        y: 534,
+        width: 790,
+        height: 92,
+        rounded: true,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: p-sym-txt,
+        kind: text,
+        align: center,
+        x: 280,
+        y: 560,
+        width: 790,
+        height: 42,
+        text: "အတိုရေး:  P ⇒ Q   (P မှန်၊ Q မှားမှသာ ပျက်)",
+        fontSize: 30,
+        strokeColor: "#6741d9",
+      }
+
+    # ---- Board 2: Flipping Safely — Mandalay => Myanmar ----
+    - {
+        id: f-orig-box,
+        kind: rectangle,
+        x: 270,
+        y: 162,
+        width: 800,
+        height: 86,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: f-orig-txt,
+        kind: text,
+        align: center,
+        x: 270,
+        y: 184,
+        width: 800,
+        height: 42,
+        text: "မူလ:   မန္တလေး  ⇒  မြန်မာ   (P ⇒ Q)",
+        fontSize: 32,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: f-conv-box,
+        kind: rectangle,
+        x: 270,
+        y: 286,
+        width: 800,
+        height: 96,
+        rounded: true,
+        strokeStyle: dashed,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: f-conv-txt,
+        kind: text,
+        align: center,
+        x: 270,
+        y: 308,
+        width: 800,
+        height: 42,
+        text: "Converse:  မြန်မာ  ⇒  မန္တလေး   (Q ⇒ P)",
+        fontSize: 30,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: f-conv-strike,
+        kind: freedraw,
+        stroke: strike,
+        x: 290,
+        y: 312,
+        width: 760,
+        height: 36,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: f-conv-note,
+        kind: text,
+        align: center,
+        x: 270,
+        y: 392,
+        width: 800,
+        height: 36,
+        text: "✗ ရန်ကုန်သားက မြန်မာဖြစ်ပေမဲ့ မန္တလေး မဟုတ်!",
+        fontSize: 28,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: f-cont-box,
+        kind: rectangle,
+        x: 270,
+        y: 454,
+        width: 800,
+        height: 102,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: f-cont-txt,
+        kind: text,
+        align: center,
+        x: 270,
+        y: 472,
+        width: 800,
+        height: 40,
+        text: "မြန်မာ မဟုတ်  ⇒  မန္တလေး မဟုတ်",
+        fontSize: 30,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: f-cont-sub,
+        kind: text,
+        align: center,
+        x: 270,
+        y: 514,
+        width: 800,
+        height: 36,
+        text: "✓ Contrapositive:  ¬Q ⇒ ¬P   (မူလနဲ့ 100% တူ!)",
+        fontSize: 28,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: f-cont-chk,
+        kind: freedraw,
+        stroke: check,
+        x: 1015,
+        y: 474,
+        width: 48,
+        height: 48,
+        strokeColor: "#2f9e44",
+      }
+
+    # ---- Board 3: All vs One (Counterexample vs Witness) ----
+    - {
+        id: q-title,
+        kind: text,
+        x: 270,
+        y: 158,
+        width: 780,
+        height: 48,
+        text: "'အားလုံး' နဲ့ 'ရှိတယ်' — ဘယ်လို စစ်မလဲ?",
+        fontSize: 36,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: q-all-box,
+        kind: rectangle,
+        x: 265,
+        y: 234,
+        width: 380,
+        height: 120,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: q-all-t1,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 254,
+        width: 380,
+        height: 38,
+        text: "∀  အားလုံး (All)",
+        fontSize: 30,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: q-all-t2,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 302,
+        width: 380,
+        height: 36,
+        text: '"ငှက်တိုင်း ပျံနိုင်တယ်"',
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: q-all-arr,
+        kind: freedraw,
+        stroke: arrow-down,
+        x: 430,
+        y: 366,
+        width: 46,
+        height: 66,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: q-all-res,
+        kind: rectangle,
+        x: 265,
+        y: 444,
+        width: 380,
+        height: 132,
+        rounded: true,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: q-all-r1,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 466,
+        width: 380,
+        height: 38,
+        text: "ပင်ဂွင်း ၁ ကောင်ပြ",
+        fontSize: 30,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: q-all-r2,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 516,
+        width: 380,
+        height: 36,
+        text: "Counterexample = ဖြိုချ!",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: q-ex-box,
+        kind: rectangle,
+        x: 695,
+        y: 234,
+        width: 385,
+        height: 120,
+        rounded: true,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: q-ex-t1,
+        kind: text,
+        align: center,
+        x: 695,
+        y: 254,
+        width: 385,
+        height: 38,
+        text: "∃  ရှိတယ် (Exists)",
+        fontSize: 30,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: q-ex-t2,
+        kind: text,
+        align: center,
+        x: 695,
+        y: 302,
+        width: 385,
+        height: 36,
+        text: '"ပျံတဲ့ငှက် ရှိတယ်"',
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: q-ex-arr,
+        kind: freedraw,
+        stroke: arrow-down,
+        x: 862,
+        y: 366,
+        width: 46,
+        height: 66,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: q-ex-res,
+        kind: rectangle,
+        x: 695,
+        y: 444,
+        width: 385,
+        height: 132,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: q-ex-r1,
+        kind: text,
+        align: center,
+        x: 695,
+        y: 466,
+        width: 385,
+        height: 38,
+        text: "စာကလေး ၁ ကောင်ပြ",
+        fontSize: 30,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: q-ex-r2,
+        kind: text,
+        align: center,
+        x: 695,
+        y: 516,
+        width: 385,
+        height: 36,
+        text: "1 Example = မှန်ပြီ!",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 9597
+
+runtime:
+  kind: webcontainer
+  adapterVersion: 1
+  defaultMode: live
+  initCommand: pnpm install
+  runCommand: pnpm dev
+  expectedPort: 5173
+  environment: {}
+
+scenes:
+  - id: promise-puzzle
+    chapter: "မိုးရွာရင် ထီးယူမယ် — ကတိတစ်ခု ဘယ်အချိန် ပျက်လဲ"
+    narration: >-
+      [[mark:p-open]] ဒီနေ့ Logic — ဆင်ခြင်တုံတရားနဲ့ မှန်မမှန် စစ်နည်း — ကို နေ့စဉ် ဥပမာလေးနဲ့ စကြည့်ရအောင်။
+      သူငယ်ချင်း တစ်ယောက်က ကိုယ့်ကို ကတိပေးတယ် ဆိုပါစို့။ မိုးရွာရင် ထီးယူလာမယ်တဲ့ —
+      အင်္ဂလိပ်လို If Then — ဒါဖြစ်ရင် ဟိုဟာဖြစ်မယ် ဆိုတဲ့ ကတိမျိုးပေါ့။
+      ဒီကတိက ဘယ်အခြေအနေမှာ တကယ် ပျက်သွားမလဲ၊ တစ်ခုချင်း စမ်းကြည့်ရအောင်။
+      [[mark:p-r1]] ပထမ အခြေအနေ — မိုးရွာတယ်၊ သူလည်း ထီးယူလာတယ်။ ဒါဆို ကတိတည်တယ်နော်။ မှန်တယ်။
+      [[mark:p-r2]] ဒုတိယ အခြေအနေ — မိုးရွာနေပြီ၊ ဒါပေမဲ့ သူ ထီးမယူလာဘူး။
+      [[mark:p-r2-x]] အဲဒါကတော့ သေချာပြီ — ကတိပျက်သွားပြီ။
+      [[mark:p-r3]] တတိယ အခြေအနေကို သေချာ စဉ်းစားကြည့်ပါ။ မိုးမရွာဘူး၊ နေပူနေတယ်။ ဒါပေမဲ့ သူ ထီးယူလာတယ်။
+      သူ လိမ်တာလား။ ဗီဒီယိုကို ခဏ ရပ်ထားပြီး စဉ်းစားကြည့်ပါ။
+      [[mark:p-r3-ok]] မလိမ်ပါဘူး။ မိုးမရွာရင် ထီးမယူရဘူးလို့ သူ ကတိ မပေးထားဘူးလေ။ ဒါကြောင့် ကတိမပျက်ဘူး။
+      [[mark:p-r4]] စတုတ္ထ — မိုးမရွာလို့ ထီးမယူတာကလည်း ပုံမှန်ပဲမို့ ကတိမပျက်ဘူး။
+      [[mark:p-back]] အခု ဒီ ဒုတိယတန်းကို ပြန်ကြည့်လိုက်ပါ။ ဖြစ်နိုင်တဲ့ ၄ မျိုးထဲမှာ ကတိပျက်တာ ဒီတစ်ခုတည်းပါ။
+      ရှေ့ပိုင်း မှန်နေပါလျက် နောက်ပိုင်း မှားသွားမှသာ ပျက်တာပါ။
+      [[mark:p-sym]] သင်္ချာသမားတွေက ဒါကို အရှည်ကြီး မရေးချင်လို့ P မြား Q လို့ အတိုချုံး ရေးကြပါတယ်။
+    sources:
+      - {
+          title: "Lehman, Leighton & Meyer — Mathematics for Computer Science (MIT 6.042J), §1.4",
+          url: "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
+        }
+      - {
+          title: "Kenneth H. Rosen — Discrete Mathematics and Its Applications, §1.1",
+          url: "https://www.mheducation.com/highered/product/discrete-mathematics-applications-rosen/M9781259676512.html",
+        }
+    actions:
+      - id: start-runtime
+        type: runtime.start
+        at: { mark: p-open }
+        timeoutMs: 45000
+        retry: { maxAttempts: 2, delayMs: 500 }
+      - {
+          id: draw-p-title,
+          type: whiteboard.apply,
+          at: { mark: p-open },
+          open: true,
+          upsertIds: [p-title],
+          drawMs: 1000,
+        }
+      - {
+          id: draw-p-r1,
+          type: whiteboard.apply,
+          at: { mark: p-r1 },
+          upsertIds: [p-r1, p-r1-ok],
+          drawMs: 1100,
+        }
+      - {
+          id: draw-p-r2,
+          type: whiteboard.apply,
+          at: { mark: p-r2 },
+          upsertIds: [p-r2],
+          drawMs: 800,
+        }
+      - {
+          id: draw-p-r2-x,
+          type: whiteboard.apply,
+          at: { mark: p-r2-x },
+          upsertIds: [p-r2-bad, p-r2-box],
+          drawMs: 900,
+        }
+      - {
+          id: draw-p-r3,
+          type: whiteboard.apply,
+          at: { mark: p-r3 },
+          upsertIds: [p-r3],
+          drawMs: 800,
+        }
+      - {
+          id: draw-p-r3-ok,
+          type: whiteboard.apply,
+          at: { mark: p-r3-ok },
+          upsertIds: [p-r3-ok],
+          drawMs: 600,
+        }
+      - {
+          id: draw-p-r4,
+          type: whiteboard.apply,
+          at: { mark: p-r4 },
+          upsertIds: [p-r4, p-r4-ok],
+          drawMs: 1000,
+        }
+      - { id: pt-p-r2, type: whiteboard.point, at: { mark: p-back }, target: { assetId: p-r2 } }
+      - {
+          id: draw-p-sym,
+          type: whiteboard.apply,
+          at: { mark: p-sym },
+          upsertIds: [p-sym-box, p-sym-txt],
+          drawMs: 1100,
+        }
+
+  - id: flip-safely
+    chapter: "ပြောင်းပြန်လှန်နည်း — Converse ထောင်ချောက်နဲ့ Contrapositive"
+    narration: >-
+      [[mark:f-open]] အခု ဒီလို စကားတစ်ကြောင်းကို ပြောင်းပြန်လှန်ချင်ရင် ဘယ်လို လှန်မှ မှန်မလဲ ကြည့်ရအောင်။
+      မန္တလေးမှာ နေရင် မြန်မာနိုင်ငံထဲမှာ နေတယ် ဆိုတာ သေချာ မှန်တယ်နော်။
+      [[mark:f-conv]] ဒါကို ဒီအတိုင်း ပြောင်းပြန်လှန်လိုက်ရင်ရော။ မြန်မာနိုင်ငံထဲမှာ နေရင် မန္တလေးမှာ နေတယ်တဲ့။
+      [[mark:f-conv-x]] မှားသွားပြီနော်။ ရန်ကုန်မှာ နေတဲ့သူက မြန်မာနိုင်ငံထဲမှာ နေပေမဲ့ မန္တလေးမှာ မနေဘူးလေ။
+      အင်္ဂလိပ်လို Converse ဆိုတာ ရှေ့နောက် ဒီအတိုင်း ပြောင်းပြန်လှန်လိုက်တာကို ခေါ်ပြီး၊ လူအများစု မှားတတ်တဲ့ ထောင်ချောက် ဖြစ်ပါတယ်။
+      [[mark:f-cont]] ဒါဆို ဘယ်လို လှန်မှ မူလစကားနဲ့ တစ်ထပ်တည်း တူမလဲ။ နေရာလည်း ပြောင်း၊ နှစ်ဖက်လုံးကိုလည်း
+      မဟုတ် လို့ ပြောင်းကြည့်ပါ။ မြန်မာနိုင်ငံထဲမှာ မနေရင်၊ မန္တလေးမှာလည်း မနေဘူး။
+      [[mark:f-cont-ok]] ဒါကျတော့ ၁၀၀ ရာခိုင်နှုန်း မှန်တယ်နော်။ Contra ဆိုတာ ဆန့်ကျင်ဘက် — နေရာပြောင်းပြီး နှစ်ဖက်လုံးကို ငြင်းလိုက်တဲ့ ဒီအမွှာကို Contrapositive လို့ ခေါ်ပါတယ်။
+      [[mark:f-back]] အပေါ်က မူလအဆိုနဲ့ အောက်က Contrapositive က ပုံစံပဲ ပြောင်းသွားတာ၊ အဓိပ္ပာယ်က တစ်ခုတည်းပါ။
+      နောင်မှာ တိုက်ရိုက် သက်သေပြဖို့ ခက်တဲ့အခါ ဒီလို Contrapositive ပြောင်းပြီး လွယ်လွယ် ဖြေရှင်းကြမှာပါ။
+    sources:
+      - {
+          title: "MIT 6.042J — §1.4 (Contrapositive vs Converse)",
+          url: "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
+        }
+    actions:
+      - {
+          id: draw-f-orig,
+          type: whiteboard.apply,
+          at: { mark: f-open },
+          clear: true,
+          upsertIds: [f-orig-box, f-orig-txt],
+          drawMs: 1100,
+        }
+      - {
+          id: draw-f-conv,
+          type: whiteboard.apply,
+          at: { mark: f-conv },
+          upsertIds: [f-conv-box, f-conv-txt],
+          drawMs: 1100,
+        }
+      - {
+          id: draw-f-conv-x,
+          type: whiteboard.apply,
+          at: { mark: f-conv-x },
+          upsertIds: [f-conv-strike, f-conv-note],
+          drawMs: 1000,
+        }
+      - {
+          id: draw-f-cont,
+          type: whiteboard.apply,
+          at: { mark: f-cont },
+          upsertIds: [f-cont-box, f-cont-txt],
+          drawMs: 1100,
+        }
+      - {
+          id: draw-f-cont-ok,
+          type: whiteboard.apply,
+          at: { mark: f-cont-ok },
+          upsertIds: [f-cont-sub, f-cont-chk],
+          drawMs: 1000,
+        }
+      - {
+          id: pt-f-orig,
+          type: whiteboard.point,
+          at: { mark: f-back },
+          target: { assetId: f-orig-box },
+        }
+
+  - id: all-vs-exists
+    chapter: "အားလုံး နဲ့ ရှိတယ် — Counterexample တစ်ခုရဲ့ အစွမ်း"
+    narration: >-
+      [[mark:q-open]] နောက်ထပ် သိထားရမယ့် ရိုးရှင်းတဲ့ စည်းမျဉ်းတစ်ခု ရှိသေးတယ်။
+      [[mark:q-all]] တစ်ယောက်ယောက်က ငှက်တိုင်း ပျံနိုင်တယ် လို့ အားလုံးကို ခြုံပြောလိုက်တယ် ဆိုပါစို့။
+      [[mark:q-all-x]] ဒါ မှားကြောင်း ပြဖို့ ကမ္ဘာပေါ်က ငှက်အားလုံးကို လိုက်စစ်နေစရာ မလိုပါဘူး။
+      မပျံနိုင်တဲ့ ပင်ဂွင်း တစ်ကောင်တည်းကို ပြလိုက်တာနဲ့ အဲဒီ အဆို တစ်ခုလုံး ချက်ချင်း ပြိုကျသွားပါပြီ။
+      Counter ဆိုတာ ဆန့်ကျင်တုံ့ပြန်တာ၊ Example ဆိုတာ ဥပမာ — ဒီလို အဆိုတစ်ခုကို ဖြိုချလိုက်တဲ့ ဆန့်ကျင်ဘက် ဥပမာ တစ်ခုကို Counterexample လို့ ခေါ်ပါတယ်။
+      [[mark:q-ex]] ပြောင်းပြန်အနေနဲ့ ပျံနိုင်တဲ့ ငှက် ရှိတယ် လို့ ပြောတာကျတော့ရော။
+      [[mark:q-ex-ok]] စာကလေး တစ်ကောင်တည်းကို ပြလိုက်တာနဲ့ ချက်ချင်း မှန်ကြောင်း သက်သေပြပြီးသား ဖြစ်သွားပါတယ်။
+      [[mark:open-lab]] ကဲ — အခု ညာဘက်မှာ လက်တွေ့ စမ်းသပ်ခန်း Promise Logic Lab ကို ဖွင့်ပြီး၊ ခုနက ကိုယ်တို့ ဆွဲခဲ့တဲ့
+      Converse နဲ့ Contrapositive က ၄ တန်းလုံးမှာ တကယ် ဘယ်လို ဖြစ်သလဲ ကိုယ်တိုင် နှိပ်စမ်းကြည့်ရအောင်။
+    sources:
+      - {
+          title: "Kenneth H. Rosen — Discrete Mathematics, §1.4 (Quantifiers & Counterexamples)",
+          url: "https://www.mheducation.com/highered/product/discrete-mathematics-applications-rosen/M9781259676512.html",
+        }
+    actions:
+      - {
+          id: draw-q-title,
+          type: whiteboard.apply,
+          at: { mark: q-open },
+          clear: true,
+          upsertIds: [q-title],
+          drawMs: 800,
+        }
+      - {
+          id: draw-q-all,
+          type: whiteboard.apply,
+          at: { mark: q-all },
+          upsertIds: [q-all-box, q-all-t1, q-all-t2],
+          drawMs: 1200,
+        }
+      - {
+          id: draw-q-all-x,
+          type: whiteboard.apply,
+          at: { mark: q-all-x },
+          upsertIds: [q-all-arr, q-all-res, q-all-r1, q-all-r2],
+          drawMs: 1500,
+        }
+      - {
+          id: draw-q-ex,
+          type: whiteboard.apply,
+          at: { mark: q-ex },
+          upsertIds: [q-ex-box, q-ex-t1, q-ex-t2],
+          drawMs: 1200,
+        }
+      - {
+          id: draw-q-ex-ok,
+          type: whiteboard.apply,
+          at: { mark: q-ex-ok },
+          upsertIds: [q-ex-arr, q-ex-res, q-ex-r1, q-ex-r2],
+          drawMs: 1500,
+        }
+      - { id: close-wb, type: whiteboard.apply, at: { mark: open-lab }, open: false }
+      - id: wait-ready
+        type: runtime.waitForReady
+        at: { mark: open-lab }
+        timeoutMs: 30000
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: open-preview
+        type: preview.open
+        at: { afterAction: wait-ready }
+        timeoutMs: 10000
+        mode: docked
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: expect-lab
+        type: expect.preview
+        at: { afterAction: open-preview }
+        timeoutMs: 5000
+        target: { by: testId, value: lab-title }
+        textContains: "Promise Logic Lab"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: collapse-dock
+        type: runtime.collapseDock
+        at: { afterAction: expect-lab }
+
+  - id: live-flip-lab
+    chapter: "လက်တွေ့ စမ်းသပ်ခြင်း — Converse နဲ့ Contrapositive ကို တန်းချင်း ယှဉ်ကြည့်ခြင်း"
+    narration: >-
+      ညာဘက်က ဇယားမှာ မိုးရွာ၊ ထီးယူ အခြေအနေ ၄ တန်း ရှိနေပါတယ်။
+      [[mark:l1-tf]] ဒီ ဒုတိယတန်း — မိုးရွာပြီး ထီးမယူတဲ့ တစ်တန်းတည်းသာ FALSE — မှားနေတာ တွေ့လား။
+      [[mark:l1-conv]] အခု Converse ခလုတ်ကို နှိပ်ကြည့်ရအောင်။
+      [[mark:l1-c2]] ကြည့်လိုက်ပါ — ဒုတိယတန်းမှာ မူလက မှားပေမဲ့ Converse က TRUE — မှန်တယ် ထွက်နေပြီး၊
+      [[mark:l1-c3]] တတိယတန်းမှာကျတော့ ပြောင်းပြန် မှားထွက်ပြီး အနီရောင် ပြနေပါတယ်။ ဒါကြောင့် Converse ကို
+      မူလစကားအစား လုံးဝ ယူသုံးလို့ မရပါဘူး။
+      [[mark:l1-cont]] အခု Contrapositive ခလုတ်ကို နှိပ်ကြည့်မယ်။
+      [[mark:l1-ok]] အပေါ်က ရလဒ်အမှတ်အသားကို ကြည့်ပါ — ၄ တန်းလုံး အစိမ်းရောင် အတိအကျ တူညီသွားပြီ။
+      [[mark:l1-ok-tf]] ပျက်တဲ့ တန်းကလည်း ဒီ ဒုတိယတန်း တစ်ခုတည်းပဲ ဖြစ်နေပါတယ်။
+    sources:
+      - {
+          title: "Kenneth H. Rosen — Discrete Mathematics, §1.1 (Truth Tables)",
+          url: "https://www.mheducation.com/highered/product/discrete-mathematics-applications-rosen/M9781259676512.html",
+        }
+    actions:
+      - {
+          id: pt-row-tf-1,
+          type: preview.point,
+          at: { mark: l1-tf },
+          target: { by: testId, value: row-tf },
+        }
+      - id: click-conv
+        type: preview.click
+        at: { mark: l1-conv }
+        timeoutMs: 5000
+        target: { by: testId, value: btn-converse }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-conv
+        type: expect.preview
+        at: { afterAction: click-conv }
+        timeoutMs: 5000
+        target: { by: testId, value: match-badge }
+        textContains: "2/4 FAIL"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - {
+          id: pt-conv-tf,
+          type: preview.point,
+          at: { mark: l1-c2 },
+          target: { by: testId, value: row-tf },
+        }
+      - {
+          id: pt-conv-ft,
+          type: preview.point,
+          at: { mark: l1-c3 },
+          target: { by: testId, value: row-ft },
+        }
+      - id: click-contra
+        type: preview.click
+        at: { mark: l1-cont }
+        timeoutMs: 5000
+        target: { by: testId, value: btn-contra }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-contra
+        type: expect.preview
+        at: { afterAction: click-contra }
+        timeoutMs: 5000
+        target: { by: testId, value: match-badge }
+        textContains: "4/4 MATCH"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - {
+          id: pt-badge-ok,
+          type: preview.point,
+          at: { mark: l1-ok },
+          target: { by: testId, value: match-badge },
+        }
+      - {
+          id: pt-ok-tf,
+          type: preview.point,
+          at: { mark: l1-ok-tf },
+          target: { by: testId, value: row-tf },
+        }
+
+  - id: live-demorgan-code
+    chapter: "Code ထဲက Logic — if အခြေအနေကို ပြောင်းပြန်လှန်ခြင်း (De Morgan)"
+    narration: >-
+      [[mark:g-open]] ဒီ Logic က တကယ့် ပရိုဂရမ် code ရေးတဲ့အခါ ဘယ်မှာ သုံးလဲ ကြည့်ရအောင်။
+      အောက်ဘက်က Test 4 Users — အသုံးပြုသူ ၄ ယောက် စစ်တဲ့ ခလုတ်ကို နှိပ်ကြည့်မယ်။
+      [[mark:g-fail]] Stranger — သူစိမ်း အကွက်ကို ကြည့်ပါ — Admin လည်း မဟုတ်၊ Owner လည်း မဟုတ်တဲ့ သူစိမ်းကို
+      ALLOW — ဝင်ခွင့်ပေးမိပြီး အနီရောင် ပြနေပါတယ်။
+      [[mark:g-sel]] ဘယ်ဘက် algorithm ဖိုင်ထဲက canEnter ကို ကြည့်လိုက်ပါ။ Admin ဒါမှမဟုတ် — OR — Owner ဖြစ်ရင်
+      ဝင်ခွင့်ပေးထားတယ်။ အဲဒီတော့ ဝင်ခွင့် ပိတ်ရမယ့် အခြေအနေက ဘာဖြစ်မလဲ။
+      Admin လည်း မဟုတ်၊ ပြီးတော့ — AND — Owner လည်း မဟုတ်မှ ပိတ်ရမှာပါ။ ဒါမှမဟုတ် OR ကို ပြောင်းပြန်ငြင်းရင်
+      နှစ်ခုလုံး AND ဖြစ်သွားတယ် — သင်္ချာပညာရှင် De Morgan နာမည်နဲ့ De Morgan စည်းမျဉ်းလို့ ခေါ်ပါတယ်။
+      [[mark:g-type]] အခု shouldBlock ထဲမှာ Admin မဟုတ် AND Owner မဟုတ် ဆိုတဲ့ စာကြောင်းလေး တစ်ကြောင်းပဲ ထည့်လိုက်မယ်။
+      [[mark:g-and]] ဒီ AND သင်္ကေတလေးကို သတိထားပါ — OR ကနေ ပြောင်းလာတာပါ။
+      [[mark:g-run]] ကဲ၊ Test 4 Users ကို ပြန်နှိပ်ကြည့်ရအောင်။
+      [[mark:g-ok]] သူစိမ်း အကွက်က အခု BLOCK — ပိတ်ထားပြီး ၄ ယောက်လုံး အစိမ်းရောင် မှန်သွားပါပြီ။
+    sources:
+      - {
+          title: "Kenneth H. Rosen — Discrete Mathematics, §1.3 (De Morgan's Laws)",
+          url: "https://www.mheducation.com/highered/product/discrete-mathematics-applications-rosen/M9781259676512.html",
+        }
+    actions:
+      - id: click-guard-1
+        type: preview.click
+        at: { mark: g-open }
+        timeoutMs: 5000
+        target: { by: testId, value: btn-guard }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-guard-fail
+        type: expect.preview
+        at: { afterAction: click-guard-1 }
+        timeoutMs: 5000
+        target: { by: testId, value: g-ff }
+        textContains: "ALLOW ✗"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - {
+          id: pt-g-ff,
+          type: preview.point,
+          at: { mark: g-fail },
+          target: { by: testId, value: g-ff },
+        }
+      - id: sel-can-enter
+        type: editor.select
+        at: { mark: g-sel }
+        target:
+          file: algorithm.js
+          text: "return user.isAdmin || user.isOwner;"
+          occurrence: 1
+      - id: type-block
+        type: editor.type
+        at: { mark: g-type }
+        cadence: line-by-line
+        target:
+          file: algorithm.js
+          after: "export function shouldBlock(user) {\n"
+          occurrence: 1
+        text: "  if (!user.isAdmin && !user.isOwner) return true;\n"
+      - id: expect-reload
+        type: expect.preview
+        at: { afterAction: type-block }
+        timeoutMs: 8000
+        target: { by: testId, value: lab-title }
+        textContains: "Promise Logic Lab"
+        retry: { maxAttempts: 3, delayMs: 500 }
+      - id: sel-and
+        type: editor.select
+        at: { mark: g-and }
+        target:
+          file: algorithm.js
+          text: "!user.isAdmin && !user.isOwner"
+          occurrence: 1
+      - id: click-guard-2
+        type: preview.click
+        at: { mark: g-run }
+        timeoutMs: 5000
+        target: { by: testId, value: btn-guard }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-guard-ok
+        type: expect.preview
+        at: { afterAction: click-guard-2 }
+        timeoutMs: 5000
+        target: { by: testId, value: g-ff }
+        textContains: "BLOCK ✓"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - {
+          id: pt-g-ok,
+          type: preview.point,
+          at: { mark: g-ok },
+          target: { by: testId, value: g-ff },
+        }
+
+  - id: try-and-wrap
+    chapter: "ကိုယ်တိုင် စမ်းကြည့်ပြီး ပြန်ချုပ်ရရင်"
+    narration: >-
+      [[mark:w-try]] အခု ဗီဒီယိုကို ခဏ ရပ်ထားပြီး၊ ခုနက ရေးလိုက်တဲ့ AND နေရာမှာ တမင် OR ပြန်ပြောင်းကြည့်ပါ။
+      ပြီးရင် Test 4 Users နှိပ်ကြည့်လိုက် — Admin ကိုယ်တိုင် ဝင်မရတော့ဘဲ ပိတ်မိသွားတာ ကိုယ်တိုင် မြင်ရပါလိမ့်မယ်။
+      [[mark:w-wrap]] ဒါဆို ပြန်ချုပ်ရရင်၊ ကတိတစ်ခုဟာ ရှေ့မှန်ပြီး နောက်မှားတဲ့ တစ်ချက်တည်းမှာပဲ ပျက်တယ်။
+      ပြောင်းပြန်လှန်ချင်ရင် နှစ်ဖက်လုံး မဟုတ် ထည့်တဲ့ Contrapositive ကိုပဲ သုံးမယ်။
+      အားလုံး မှန်တယ် ဆိုတာကို ဖြိုချဖို့ကတော့ ဆန့်ကျင်ဘက် ဥပမာ Counterexample တစ်ခုတည်းနဲ့ လုံလောက်ပါပြီ။
+      နောက် သင်ခန်းစာမှာတော့ ဝိရောဓိ ဖမ်းပြီး သက်သေပြတဲ့ Proof by Contradiction ကို ဆက်လေ့လာကြမယ်။
+    sources:
+      - {
+          title: "MIT 6.042J Ch. 1 · Rosen Ch. 1",
+          url: "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
+        }
+    actions:
+      - id: sel-try
+        type: editor.select
+        at: { mark: w-try }
+        target:
+          file: algorithm.js
+          text: "if (!user.isAdmin && !user.isOwner) return true;"
+          occurrence: 1
+      - id: expect-file-guard
+        type: expect.file
+        at: { afterAction: sel-try }
+        path: algorithm.js
+        contains: "if (!user.isAdmin && !user.isOwner) return true;"
+
+checks:
+  - { type: timing.p95Ms, max: 300 }

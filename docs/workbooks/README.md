@@ -1,6 +1,6 @@
 # Algorithm Analysis & Design (Burmese Masterclass) — Companion Proof & Coding Workbooks
 
-> **Master Syllabus:** [algorithm-design-course.md](../algorithm-design-course.md) (32 full 8-scene narrated lessons across Modules 0–8)
+> **Master Syllabus:** [algorithm-design-course.md](../algorithm-design-course.md) (42 narrated lessons across Modules 0–8: 14 focused Module 0 math lessons + 28 core algorithm masterclasses)
 > **Workbook Suite:** **9 Workbooks · 45 Graded Problems** (5 per module: `★` Warm-Up $\to$ `★★` Formal Proof $\to$ `★★★` Coding & Invariants $\to$ `★★★★` CS Honors Challenge $\to$ `★★★★★` Senior Production Engineering)
 
 ---
@@ -19,7 +19,7 @@
 
 | Module | Workbook                       | Linked Studio Lessons   | Core Proof & Coding Drills (5 Problems Each)                                                                                                                                                                                                           | Est. Time |
 | :----: | :----------------------------- | :---------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------: |
-| **M0** | [module-00.md](./module-00.md) | `algo-00a` – `algo-00d` | Contrapositive & Quantifiers · Strong Induction (3 & 7 Stamps) · Telescoping/Perturbation/Harmonic · Dependent Linearity of Expectation · Safe Modulo / Half-Spaces / Complex Rotation                                                                 |  3–4 hrs  |
+| **M0** | [module-00.md](./module-00.md) | `algo-00a` – `algo-00n` | Contrapositive & Quantifiers · Strong Induction (3 & 7 Stamps) · Telescoping/Perturbation/Harmonic · Dependent Linearity of Expectation · Safe Modulo / Half-Spaces / Complex Rotation · Sets/Bitmasks / Bounds / Recurrences / Graphs & Trees         |  4–5 hrs  |
 | **M1** | [module-01.md](./module-01.md) | `algo-01` – `algo-04`   | Selection Sort Loop Invariant · Explicit $(c_1,c_2,n_0)$ & $\log_2(n!)$ · Overflow-Safe Binary Search & Kadane · Master Theorem Gap $n/\log n$ · Adversary MinMax & LSD Radix Sort                                                                     |  3–4 hrs  |
 | **M2** | [module-02.md](./module-02.md) | `algo-05` – `algo-08`   | QuickSort $\frac{2}{j-i+1}$ Proof · 3-Way DNF QuickSort + $O(\log n)$ Stack · BFPRT Group-5 vs Group-3 · Floyd $O(n)$ Build-Heap & $k$-Way Merge · Universal Hashing Proof & FKS Perfect Hash                                                          |  3–4 hrs  |
 | **M3** | [module-03.md](./module-03.md) | `algo-09` – `algo-12`   | Dynamic Table Hysteresis (Shrink $1/2$ vs $1/4$) · Two-Stack Queue Potential Proof · RB Black-Height & LLRB Tree · B-Tree Disk I/O & `splitChild` · Union-Find Size-Rank Lemma & Engine                                                                |  3–4 hrs  |
@@ -33,7 +33,7 @@
 
 ## Suggested 12-Week Study Roadmap (Working Senior Engineer Pace — ~5–6 hrs/week)
 
-- **Weeks 1–2:** Module 0 (`algo-00a`–`00d`) + [Workbook 0](./module-00.md) — Rebuild discrete math & proof fluency from scratch.
+- **Weeks 1–2:** Module 0 (`algo-00a`–`00n`) + [Workbook 0](./module-00.md) — Rebuild discrete math & proof fluency step by step from scratch.
 - **Weeks 3–4:** Module 1 (`algo-01`–`04`) + [Workbook 1](./module-01.md) — Master invariants, recurrences, and lower bounds.
 - **Week 5:** Module 2 (`algo-05`–`08`) + [Workbook 2](./module-02.md) — Randomization, linear selection, heaps, and HashDoS defense.
 - **Week 6:** Module 3 (`algo-09`–`12`) + [Workbook 3](./module-03.md) — Potential analysis, RB-trees, B-trees, and Union-Find.

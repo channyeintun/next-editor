@@ -1,6 +1,6 @@
 # Module 0 Companion Workbook — Discrete Mathematics & Proof Foundations
 
-> **သက်ဆိုင်ရာ သင်ခန်းစာများ:** `algo-00a-logic-proofs-induction` · `algo-00b-summations-logs-series` · `algo-00c-counting-probability-expectation` · `algo-00d-modular-matrices-complex`
+> **သက်ဆိုင်ရာ သင်ခန်းစာများ:** `algo-00a-logic-if-then` · `algo-00b-proof-by-contradiction` · `algo-00c-induction-dominoes` · `algo-00d-sums-staircase-geometric` · `algo-00e-logarithms-and-harmonic` · `algo-00f-counting-and-pigeonhole` · `algo-00g-probability-expectation` · `algo-00h-clock-math-modular` · `algo-00i-vectors-dot-halfspaces` · `algo-00j-complex-rotations` · `algo-00k-sets-and-binary-bitmasks` · `algo-00l-floors-ceilings-bounds-telescoping` · `algo-00m-recurrence-unrolling` · `algo-00n-trees-graphs-handshaking`
 > **အဓိက ကျမ်းကိုးစာအုပ်များ:** Lehman, Leighton & Meyer (_MIT 6.042J Mathematics for Computer Science_, Ch. 1–5, 8–9, 13–19) · Graham, Knuth & Patashnik (_Concrete Mathematics_, Ch. 1–2) · CLRS 4e (App. A & C) · Kenneth Rosen (_Discrete Mathematics_, Ch. 1 & 5) · Mitzenmacher & Upfal (_Probability and Computing_, Ch. 1–3) · Gilbert Strang (_Linear Algebra_)
 > **အကြံပြု လေ့လာချိန်:** ၃ – ၄ နာရီ (စာရွက်နှင့် ဘောပင်ဖြင့် အရင် ချတွက်ပါ)
 

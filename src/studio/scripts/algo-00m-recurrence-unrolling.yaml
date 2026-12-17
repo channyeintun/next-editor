@@ -1,0 +1,793 @@
+schemaVersion: 1
+lesson:
+  slug: algo-00m-recurrence-unrolling
+  title: "Module 0 · Lesson 00m: Recurrence ဖြည်တွက်နည်း — ကိုယ့်ကိုယ်ကိုယ် ပြန်ခေါ်တဲ့ ညီမျှခြင်းများ"
+  locale: my-MM
+  workspace:
+    lessonType: javascript
+    name: Module 0 (00m) — Recurrence Unroller Lab
+    entryFilePath: algorithm.js
+    files:
+      package.json: |
+        {
+          "name": "algo-00m-recurrence-unrolling",
+          "private": true,
+          "type": "module",
+          "scripts": {
+            "dev": "vite --host 0.0.0.0 --port 5173 --strictPort"
+          },
+          "devDependencies": {
+            "vite": "5.4.21"
+          },
+          "version": "1.0.0"
+        }
+      index.html: |
+        <!doctype html>
+        <html lang="en">
+          <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>Lesson 00m · Recurrence Unroller Lab</title>
+            <link rel="stylesheet" href="./styles.css" />
+          </head>
+          <body>
+            <main class="lab">
+              <header class="head">
+                <div class="eyebrow">MODULE 0 · LESSON 00m</div>
+                <h1 data-testid="lab-title">Recurrence Unroller Lab</h1>
+              </header>
+
+              <section class="card">
+                <div class="row-top">
+                  <span class="label">UNROLL T(8) = 2T(n/2) + n</span>
+                  <span class="badge" data-testid="floor-badge">Floor 0 · work 8</span>
+                </div>
+                <div class="floors" data-testid="floors-box">
+                  <div class="floor">L0: [ 8 ]  →  sum = 8</div>
+                </div>
+                <div class="controls">
+                  <button class="btn quiet" data-testid="btn-unroll">Unroll 1 Floor</button>
+                  <button class="btn quiet" data-testid="btn-reset">Reset</button>
+                </div>
+              </section>
+
+              <section class="card">
+                <div class="row-top">
+                  <span class="label">EXACT RECURRENCE CHECK (n = 8)</span>
+                  <button class="btn gold" data-testid="btn-calc">Compute T(n)</button>
+                </div>
+                <div class="stats">
+                  <div class="stat" data-testid="stat-merge">2T(n/2)+n: <strong>—</strong></div>
+                  <div class="stat" data-testid="stat-halve">T(n/2)+1: <strong>—</strong></div>
+                </div>
+                <p class="note" data-testid="rec-note">Compute T(n) နှိပ်ပြီး Recurrence ၂ ခုရဲ့ ရလဒ်ကို စစ်ကြည့်ပါ။</p>
+              </section>
+            </main>
+            <script type="module" src="./main.js"></script>
+          </body>
+        </html>
+      styles.css: >
+        :root { color-scheme: dark; }
+
+        * { box-sizing: border-box; }
+
+        body {
+          margin: 0;
+          padding: 16px;
+          background: #0b101b;
+          color: #eef3fa;
+          font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+        }
+
+        .lab { display: flex; flex-direction: column; gap: 12px; max-width: 520px; margin: 0 auto; }
+
+        .eyebrow {
+          font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+          font-size: 11px;
+          letter-spacing: 0.12em;
+          color: #f6c453;
+        }
+
+        h1 { margin: 2px 0 0; font-size: 18px; }
+
+        .card {
+          background: #131c2e;
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          border-radius: 12px;
+          padding: 12px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+
+        .row-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+        .label {
+          font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+          font-size: 11px;
+          color: #9fb0c8;
+        }
+
+        .badge {
+          font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+          font-size: 11px;
+          font-weight: 700;
+          padding: 3px 8px;
+          border-radius: 999px;
+          background: rgba(95, 211, 167, 0.14);
+          color: #5fd3a7;
+          border: 1px solid rgba(95, 211, 167, 0.35);
+        }
+
+        .floors { display: flex; flex-direction: column; gap: 6px; }
+
+        .floor {
+          background: #0d1422;
+          border: 1px solid rgba(110, 181, 255, 0.25);
+          border-radius: 8px;
+          padding: 7px 10px;
+          font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+          font-size: 12px;
+          color: #93c5fd;
+        }
+
+        .controls { display: flex; gap: 8px; }
+
+        .btn {
+          border-radius: 8px;
+          padding: 6px 12px;
+          font-size: 11.5px;
+          font-weight: 700;
+          cursor: pointer;
+          border: 1px solid transparent;
+        }
+
+        .btn.gold { background: #f6c453; color: #0b101b; }
+
+        .btn.quiet { flex: 1; background: rgba(110, 181, 255, 0.12); color: #93c5fd; border-color: rgba(110, 181, 255,
+        0.3); }
+
+        .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+        .stat {
+          background: #0d1422;
+          border: 1px solid rgba(255, 255, 255, 0.08);
+          border-radius: 9px;
+          padding: 9px;
+          font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+          font-size: 11.5px;
+          color: #9fb0c8;
+        }
+
+        .stat strong { color: #5fd3a7; }
+
+        .note { margin: 0; font-size: 12px; color: #cbd5e1; line-height: 1.45; }
+      algorithm.js: |
+        // Lesson 00m: Unrolling self-referencing Recurrence equations
+        export const START_N = 8;
+
+        // 1) T(n) = 2 * T(n / 2) + n,  T(1) = 1
+        export function mergeRec(n) {
+          if (n <= 1) return 1;
+          return 0;
+        }
+
+        // 2) T(n) = T(n / 2) + 1,  T(1) = 1
+        export function halveRec(n) {
+          if (n <= 1) return 1;
+          return 0;
+        }
+      main.js: |
+        import { START_N, halveRec, mergeRec } from "./algorithm.js";
+
+        const FLOORS = [
+          "L0: [ 8 ]  →  sum = 8",
+          "L1: [ 4 ] + [ 4 ]  →  sum = 8",
+          "L2: [ 2 ] + [ 2 ] + [ 2 ] + [ 2 ]  →  sum = 8",
+          "L3: 8 × [ 1 ]  →  sum = 8   (Total = 32)",
+        ];
+        let shown = 1;
+
+        const floorBadge = document.querySelector('[data-testid="floor-badge"]');
+        const floorsBox = document.querySelector('[data-testid="floors-box"]');
+        const statMerge = document.querySelector('[data-testid="stat-merge"]');
+        const statHalve = document.querySelector('[data-testid="stat-halve"]');
+        const recNote = document.querySelector('[data-testid="rec-note"]');
+
+        function renderFloors() {
+          floorsBox.replaceChildren();
+          for (let i = 0; i < shown; i += 1) {
+            const div = document.createElement("div");
+            div.className = "floor";
+            div.textContent = FLOORS[i];
+            floorsBox.appendChild(div);
+          }
+          floorBadge.textContent = `Floors: ${shown} / 4 · sum ${shown * 8}`;
+        }
+
+        document.querySelector('[data-testid="btn-unroll"]').addEventListener("click", () => {
+          if (shown < FLOORS.length) shown += 1;
+          renderFloors();
+        });
+        document.querySelector('[data-testid="btn-reset"]').addEventListener("click", () => {
+          shown = 1;
+          renderFloors();
+        });
+
+        document.querySelector('[data-testid="btn-calc"]').addEventListener("click", () => {
+          const m = mergeRec(START_N);
+          const h = halveRec(START_N);
+          if (m === 0 || h === 0) {
+            statMerge.innerHTML = "2T(n/2)+n: <strong>STUB</strong>";
+            statHalve.innerHTML = "T(n/2)+1: <strong>STUB</strong>";
+            recNote.textContent = "algorithm.js ထဲမှာ mergeRec နဲ့ halveRec ကို ဖြည့်ရေးပါ။";
+            return;
+          }
+          statMerge.innerHTML = `2T(n/2)+n: <strong>${m}</strong>`;
+          statHalve.innerHTML = `T(n/2)+1: <strong>${h}</strong>`;
+          recNote.textContent =
+            `n = ${START_N} အတွက် 2T(n/2)+n = ${m} (n(log₂n+1)) နဲ့ T(n/2)+1 = ${h} (log₂n+1) ကွက်တိ ကိုက်ညီပါပြီ!`;
+        });
+
+        renderFloors();
+      study-notes.md: |
+        # Lesson 00m Notes — Recurrence Unrolling
+
+        - **Recurrence:** An equation defining a function $T(n)$ in terms of smaller calls to $T$ itself.
+        - **3 Canonical Patterns:**
+          1. $T(n) = T(n/2) + 1 \implies \Theta(\log_2 n)$ (halving — Binary Search).
+          2. $T(n) = T(n-1) + n \implies \frac{n(n+1)}{2} = \Theta(n^2)$ (staircase — Insertion Sort).
+          3. $T(n) = 2T(n/2) + n \implies \Theta(n \log_2 n)$ (every floor sums to $n$, $\log_2 n$ floors — Merge Sort).
+  slides:
+    - id: rc-1
+      contentType: html
+      name: "Recurrence Tree — Step 1: Boss Delegates to 2 Halves"
+      content: >
+        <div style="width:100vw;height:100vh;margin:0;background:#0b101b;overflow:hidden;">
+          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;font-family:'Noto Sans Myanmar',system-ui,sans-serif;">
+            <rect width="1280" height="720" fill="#0b101b"/>
+            <text x="640" y="88" text-anchor="middle" fill="#f3efe6" font-size="38" font-weight="800">T(n) = 2T(n/2) + n  —  အလုပ်ခွဲပေးတဲ့ အထပ်လိုက် ဖြည်ကြည့်မယ်</text>
+
+            <rect x="470" y="160" width="340" height="96" rx="18" fill="#2c2414" stroke="#f6c453" stroke-width="4"/>
+            <text x="640" y="218" text-anchor="middle" fill="#f6c453" font-size="36" font-weight="800" font-family="ui-monospace,monospace">Floor 0:  n = 8</text>
+
+            <line x1="560" y1="256" x2="400" y2="370" stroke="#6eb5ff" stroke-width="4" stroke-dasharray="10 6"/>
+            <line x1="720" y1="256" x2="880" y2="370" stroke="#6eb5ff" stroke-width="4" stroke-dasharray="10 6"/>
+
+            <rect x="270" y="370" width="260" height="86" rx="16" fill="#131c2e" stroke="#6eb5ff" stroke-width="3" stroke-dasharray="8 6"/>
+            <text x="400" y="424" text-anchor="middle" fill="#93c5fd" font-size="30" font-weight="700" font-family="ui-monospace,monospace">T(4) = ?</text>
+
+            <rect x="750" y="370" width="260" height="86" rx="16" fill="#131c2e" stroke="#6eb5ff" stroke-width="3" stroke-dasharray="8 6"/>
+            <text x="880" y="424" text-anchor="middle" fill="#93c5fd" font-size="30" font-weight="700" font-family="ui-monospace,monospace">T(4) = ?</text>
+
+            <text x="640" y="576" text-anchor="middle" fill="#cbd5e1" font-size="28" font-weight="700">အပေါ်ထပ်မှာ အလုပ် 8 ခု လုပ်ပြီး၊ တစ်ဝက်စီ ၂ ဖွဲ့ ခွဲပေးလိုက်တယ်</text>
+          </svg>
+        </div>
+    - id: rc-2
+      contentType: html
+      name: "Recurrence Tree — Step 2: Every Floor Sums to n"
+      content: >
+        <div style="width:100vw;height:100vh;margin:0;background:#0b101b;overflow:hidden;">
+          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;font-family:'Noto Sans Myanmar',system-ui,sans-serif;">
+            <rect width="1280" height="720" fill="#0b101b"/>
+            <text x="640" y="84" text-anchor="middle" fill="#6eb5ff" font-size="38" font-weight="800">တစ်ထပ်ချင်း ဖြည်ချလိုက် — အထပ်တိုင်း စုစုပေါင်း n = 8 ပဲ!</text>
+
+            <g font-family="ui-monospace,monospace" text-anchor="middle">
+              <!-- L0 -->
+              <rect x="440" y="138" width="220" height="72" rx="14" fill="#2c2414" stroke="#f6c453" stroke-width="3"/>
+              <text x="550" y="184" fill="#f6c453" font-size="32" font-weight="800">8</text>
+              <text x="990" y="184" fill="#5fd3a7" font-size="30" font-weight="800">→  8</text>
+
+              <!-- L1 -->
+              <line x1="500" y1="210" x2="360" y2="274" stroke="#64748b" stroke-width="3"/>
+              <line x1="600" y1="210" x2="740" y2="274" stroke="#64748b" stroke-width="3"/>
+              <rect x="260" y="274" width="200" height="72" rx="14" fill="#132238" stroke="#6eb5ff" stroke-width="3"/>
+              <text x="360" y="320" fill="#6eb5ff" font-size="32" font-weight="800">4</text>
+              <rect x="640" y="274" width="200" height="72" rx="14" fill="#132238" stroke="#6eb5ff" stroke-width="3"/>
+              <text x="740" y="320" fill="#6eb5ff" font-size="32" font-weight="800">4</text>
+              <text x="990" y="320" fill="#5fd3a7" font-size="30" font-weight="800">→  4+4 = 8</text>
+
+              <!-- L2 -->
+              <line x1="330" y1="346" x2="230" y2="412" stroke="#64748b" stroke-width="2.5"/>
+              <line x1="390" y1="346" x2="450" y2="412" stroke="#64748b" stroke-width="2.5"/>
+              <line x1="710" y1="346" x2="650" y2="412" stroke="#64748b" stroke-width="2.5"/>
+              <line x1="770" y1="346" x2="870" y2="412" stroke="#64748b" stroke-width="2.5"/>
+
+              <rect x="160" y="412" width="140" height="68" rx="12" fill="#132520" stroke="#5fd3a7" stroke-width="3"/>
+              <text x="230" y="456" fill="#5fd3a7" font-size="30" font-weight="800">2</text>
+              <rect x="380" y="412" width="140" height="68" rx="12" fill="#132520" stroke="#5fd3a7" stroke-width="3"/>
+              <text x="450" y="456" fill="#5fd3a7" font-size="30" font-weight="800">2</text>
+              <rect x="580" y="412" width="140" height="68" rx="12" fill="#132520" stroke="#5fd3a7" stroke-width="3"/>
+              <text x="650" y="456" fill="#5fd3a7" font-size="30" font-weight="800">2</text>
+              <rect x="800" y="412" width="140" height="68" rx="12" fill="#132520" stroke="#5fd3a7" stroke-width="3"/>
+              <text x="870" y="456" fill="#5fd3a7" font-size="30" font-weight="800">2</text>
+              <text x="1040" y="456" fill="#5fd3a7" font-size="28" font-weight="800">→  2+2+2+2 = 8</text>
+            </g>
+
+            <text x="640" y="596" text-anchor="middle" fill="#f6c453" font-size="30" font-weight="800">အဖွဲ့ ၂ ဆ များလာပေမဲ့ အလုပ် ၂ ဆ သေးသွားလို့ အထပ်တိုင်း n ပဲ!</text>
+          </svg>
+        </div>
+    - id: rc-3
+      contentType: html
+      name: "Recurrence Tree — Step 3: n Per Floor × log2(n) Floors = n log2(n)"
+      content: >
+        <div style="width:100vw;height:100vh;margin:0;background:#0b101b;overflow:hidden;">
+          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;font-family:'Noto Sans Myanmar',system-ui,sans-serif;">
+            <rect width="1280" height="720" fill="#0b101b"/>
+            <text x="640" y="90" text-anchor="middle" fill="#5fd3a7" font-size="38" font-weight="800">တစ်ထပ် n × အထပ်ပေါင်း log₂(n)  ⇒  n log₂(n)!</text>
+
+            <g font-family="ui-monospace,monospace" text-anchor="middle">
+              <rect x="190" y="168" width="420" height="170" rx="20" fill="#2c2414" stroke="#f6c453" stroke-width="3"/>
+              <text x="400" y="232" fill="#f6c453" font-size="30" font-weight="800">တစ်ထပ်ချင်း အလုပ်</text>
+              <text x="400" y="298" fill="#fde68a" font-size="44" font-weight="800">n</text>
+
+              <text x="640" y="274" fill="#eef3fa" font-size="54" font-weight="800">×</text>
+
+              <rect x="670" y="168" width="420" height="170" rx="20" fill="#132238" stroke="#6eb5ff" stroke-width="3"/>
+              <text x="880" y="232" fill="#6eb5ff" font-size="30" font-weight="800">ထက်ဝက်ခွဲ အထပ်ပေါင်း</text>
+              <text x="880" y="298" fill="#bfdbfe" font-size="44" font-weight="800">log₂(n) + 1</text>
+
+              <rect x="230" y="408" width="820" height="156" rx="22" fill="#132520" stroke="#5fd3a7" stroke-width="4"/>
+              <text x="640" y="476" fill="#5fd3a7" font-size="42" font-weight="800">T(n) = n (log₂ n + 1)</text>
+              <text x="640" y="532" fill="#cbd5e1" font-size="26">n = 8 ဆိုရင်  8 × (3 + 1)  =  32  ကွက်တိ!</text>
+            </g>
+          </svg>
+        </div>
+  whiteboardAssets:
+    - id: r-title
+      kind: text
+      x: 265
+      y: 156
+      width: 820
+      height: 48
+      text: Recurrence — တစ်ဆင့်ချင်း ဖြည်တွက်နည်း
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: r-b1
+      kind: rectangle
+      x: 265
+      y: 228
+      width: 820
+      height: 170
+      rounded: true
+      strokeColor: "#1971c2"
+    - id: r-t1a
+      kind: text
+      x: 290
+      y: 244
+      width: 770
+      height: 38
+      text: 1) T(n) = T(n/2) + 1   (ထက်ဝက်ခွဲ)
+      fontSize: 28
+      strokeColor: "#1971c2"
+    - id: r-t1b
+      kind: text
+      x: 290
+      y: 292
+      width: 770
+      height: 38
+      text: T(8) → T(4)+1 → T(2)+2 → T(1)+3
+      fontSize: 28
+      strokeColor: "#1e1e1e"
+    - id: r-t1c
+      kind: text
+      x: 290
+      y: 340
+      width: 770
+      height: 38
+      text: ⇒  log₂(n) + 1  အဆင့်
+      fontSize: 28
+      strokeColor: "#2f9e44"
+    - id: r-b2
+      kind: rectangle
+      x: 265
+      y: 422
+      width: 820
+      height: 174
+      rounded: true
+      strokeColor: "#f08c00"
+    - id: r-t2a
+      kind: text
+      x: 290
+      y: 438
+      width: 770
+      height: 38
+      text: 2) T(n) = T(n − 1) + n   (၁ လျှော့)
+      fontSize: 28
+      strokeColor: "#f08c00"
+    - id: r-t2b
+      kind: text
+      x: 290
+      y: 486
+      width: 770
+      height: 38
+      text: n + (n−1) + ... + 1  (လှေကား ပေါင်းလဒ်!)
+      fontSize: 28
+      strokeColor: "#1e1e1e"
+    - id: r-t2c
+      kind: text
+      x: 290
+      y: 534
+      width: 770
+      height: 38
+      text: ⇒  n(n + 1) / 2   ≈   n²
+      fontSize: 28
+      strokeColor: "#e03131"
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 9639
+runtime:
+  kind: webcontainer
+  adapterVersion: 1
+  defaultMode: live
+  initCommand: pnpm install
+  runCommand: pnpm dev
+  expectedPort: 5173
+  environment: {}
+scenes:
+  - id: what-is-recurrence
+    chapter: Recurrence ဆိုတာ ဘာလဲ — တစ်ဆင့်ချင်း ဖြည်တွက်ကြည့်ခြင်း
+    narration:
+      "[[mark:r-open]] ဒီနေ့ သင်မယ့် အင်္ဂလိပ်စကားလုံး Recurrence ဆိုတာ ဘာလဲ အရင် ရှင်းပြမယ်။ Recur ဆိုတာ ထပ်ဖြစ်တာ
+      — function တစ်ခုရဲ့ ကုန်ကျချိန် T of n ကို ပိုငယ်တဲ့ T တန်ဖိုးနဲ့ ပြန်ဖော်ပြထားတဲ့ ညီမျှခြင်းကို Recurrence လို့
+      ခေါ်ပါတယ်။ ဆယ်တန်းမှာ AP နဲ့ GP ပဲ သင်ခဲ့ရလို့ ဒါက အသစ် ဖြစ်နေမှာပါ။ [[mark:r-h1]] ဖြေရှင်းနည်းက လွယ်လွယ်လေး —
+      လိပ်ထားတာကို တစ်ဆင့်ချင်း ဖြည်ကြည့်မယ်၊ အင်္ဂလိပ်လို Unrolling လို့ ခေါ်ပါတယ်။ ပထမ ဥပမာ — T of n ညီမျှ T of n over
+      2 အပေါင်း ၁။ [[mark:r-h2]] n ညီမျှ ၈ ကနေ စဖြည်ကြည့်ပါ — T 8 ကနေ T 4 အပေါင်း ၁၊ အဲဒီကနေ T 2 အပေါင်း ၂၊ အဲဒီကနေ T 1
+      အပေါင်း ၃။ [[mark:r-h3]] ၈ ကို ၁ ရောက်အောင် ၃ ခါ ထက်ဝက်ခွဲရလို့ log base 2 of n အပေါင်း ၁ အဆင့်ပဲ ကုန်ပါတယ်။
+      [[mark:r-lin]] ဒုတိယ ဥပမာ — T of n ညီမျှ T of n minus 1 အပေါင်း n ဆိုရင်ရော။ [[mark:r-lin2]] ဖြည်ချလိုက်တော့ n
+      အပေါင်း n minus 1 အပေါင်း ၁ အထိ ဖြစ်သွားတယ် — ဟိုးတုန်းက သင်ခဲ့တဲ့ လှေကား ပေါင်းလဒ်ကြီးပါပဲ။ [[mark:r-lin3]]
+      ဒါကြောင့် အဖြေက n times n plus 1 divided by 2 — n နှစ်ထပ် ဖြစ်သွားပါတယ်။"
+    sources:
+      - title: CLRS 4th ed. — §4.4 (The Recursion-Tree Method for Solving Recurrences)
+        url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
+      - title: DPV — Algorithms, §2.2 (Recurrence Relations)
+        url: https://algorithmsbook.com/
+    actions:
+      - id: start-runtime
+        type: runtime.start
+        at:
+          mark: r-open
+        timeoutMs: 45000
+        retry:
+          maxAttempts: 2
+          delayMs: 500
+      - id: draw-r-title
+        type: whiteboard.apply
+        at:
+          mark: r-open
+        open: true
+        upsertIds:
+          - r-title
+        drawMs: 900
+      - id: draw-r-h1
+        type: whiteboard.apply
+        at:
+          mark: r-h1
+        upsertIds:
+          - r-b1
+          - r-t1a
+        drawMs: 1000
+      - id: draw-r-h2
+        type: whiteboard.apply
+        at:
+          mark: r-h2
+        upsertIds:
+          - r-t1b
+        drawMs: 900
+      - id: draw-r-h3
+        type: whiteboard.apply
+        at:
+          mark: r-h3
+        upsertIds:
+          - r-t1c
+        drawMs: 800
+      - id: draw-r-l1
+        type: whiteboard.apply
+        at:
+          mark: r-lin
+        upsertIds:
+          - r-b2
+          - r-t2a
+        drawMs: 1000
+      - id: draw-r-l2
+        type: whiteboard.apply
+        at:
+          mark: r-lin2
+        upsertIds:
+          - r-t2b
+        drawMs: 900
+      - id: draw-r-l3
+        type: whiteboard.apply
+        at:
+          mark: r-lin3
+        upsertIds:
+          - r-t2c
+        drawMs: 800
+  - id: boss-delegation-tree
+    chapter: အထပ်လိုက် သစ်ပင် — T(n) = 2T(n/2) + n ဘာလို့ n log n ဖြစ်သလဲ
+    narration:
+      "[[mark:t1-open]] အခု Algorithm လောကရဲ့ နာမည်အကြီးဆုံး Recurrence — T of n ညီမျှ 2 T of n over 2 အပေါင်း n
+      ကို ပုံနဲ့ ဖြည်ကြည့်ရအောင်။ [[mark:t1-pt]] အပေါ်ဆုံး အထပ်မှာ ခေါင်းဆောင်က အလုပ် ၈ ခု လုပ်ပြီး၊ တစ်ဝက်စီ ၄ ခု ၂
+      ဖွဲ့ ခွဲပေးလိုက်တယ် ဆိုပါစို့။ [[mark:t2-open]] အောက်ကို တစ်ထပ်ချင်း ဖြည်ချကြည့်လိုက်ပါ။ [[mark:t2-pt]]
+      ဒုတိယထပ်မှာ ၄ နဲ့ ၄ ပေါင်းတော့ ၈။ တတိယထပ်မှာ ၂ လေးလုံး ပေါင်းတော့လည်း ၈။ အဖွဲ့အရေအတွက် ၂ ဆ များလာပေမဲ့
+      အဖွဲ့တစ်ဖွဲ့ချင်းစီရဲ့ အလုပ်က ၂ ဆ သေးသွားလို့ အထပ်တိုင်း စုစုပေါင်း n ညီမျှ ၈ ပဲ ဖြစ်နေပါတယ်။ [[mark:t3-open]]
+      ဒါဆို စုစုပေါင်း အလုပ် ဘယ်လောက်လဲ တွက်ဖို့ အရမ်း လွယ်သွားပြီ။ [[mark:t3-pt]] တစ်ထပ်ကို အလုပ် n၊ ထက်ဝက်ခွဲ
+      အထပ်ပေါင်းက log base 2 of n အပေါင်း ၁ မို့ — မြှောက်လိုက်ရင် n times log base 2 of n plus 1 ဖြစ်သွားပါတယ်။
+      [[mark:open-lab]] ကဲ — အခု ညာဘက်က လက်တွေ့ စမ်းသပ်ခန်း Recurrence Unroller Lab ကို ဖွင့်ပြီး အထပ်တွေ ကိုယ်တိုင်
+      ဖြည်ကြည့်ကာ code ၂ ကြောင်း ရေးစမ်းကြည့်ကြမယ်။"
+    sources:
+      - title: CLRS §4.4 · Roughgarden Part 1 Ch. 3
+        url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
+    actions:
+      - id: close-wb
+        type: whiteboard.apply
+        at:
+          mark: t1-open
+        open: false
+      - id: show-rc1
+        type: slide.show
+        at:
+          afterAction: close-wb
+        slideId: rc-1
+      - id: pt-rc1
+        type: slide.point
+        at:
+          mark: t1-pt
+        target:
+          x: 0.5
+          y: 0.29
+      - id: show-rc2
+        type: slide.show
+        at:
+          mark: t2-open
+        slideId: rc-2
+      - id: pt-rc2
+        type: slide.point
+        at:
+          mark: t2-pt
+        target:
+          x: 0.8
+          y: 0.46
+      - id: show-rc3
+        type: slide.show
+        at:
+          mark: t3-open
+        slideId: rc-3
+      - id: pt-rc3
+        type: slide.point
+        at:
+          mark: t3-pt
+        target:
+          x: 0.5
+          y: 0.68
+      - id: close-rc3
+        type: slide.close
+        at:
+          mark: open-lab
+      - id: wait-ready
+        type: runtime.waitForReady
+        at:
+          mark: open-lab
+        timeoutMs: 30000
+        retry:
+          maxAttempts: 2
+          delayMs: 250
+      - id: open-preview
+        type: preview.open
+        at:
+          afterAction: wait-ready
+        timeoutMs: 10000
+        mode: docked
+        retry:
+          maxAttempts: 2
+          delayMs: 250
+      - id: expect-lab
+        type: expect.preview
+        at:
+          afterAction: open-preview
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: lab-title
+        textContains: Recurrence Unroller
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: collapse-dock
+        type: runtime.collapseDock
+        at:
+          afterAction: expect-lab
+  - id: live-recurrence-lab
+    chapter: လက်တွေ့ Lab — အထပ်လိုက် ဖြည်ကြည့်ခြင်းနဲ့ Recurrence Code
+    narration:
+      ညာဘက် အပေါ်မှာ အထပ် 0 — အလုပ် ၈ ခုကနေ စထားပါတယ်။ [[mark:l-u1]] Unroll 1 Floor နှိပ်ကြည့်မယ် — အထပ် ၁ မှာ ၄
+      အပေါင်း ၄ ညီမျှ ၈ ထပ်ပေါ်လာပြီ။ [[mark:l-u2]] တစ်ချက် ထပ်နှိပ်မယ် — အထပ် ၂ မှာ ၂ လေးလုံး ပေါင်း ၈ ဖြစ်လာပြန်ပြီ။
+      [[mark:l-c1]] အခု အောက်က Compute T of n ခလုတ်ကို နှိပ်ကြည့်မယ် — code မဖြည့်ရသေးလို့ STUB ဖြစ်နေသေးတယ်။
+      [[mark:l-sel]] ဘယ်ဘက် algorithm ဖိုင်ထဲက mergeRec နဲ့ halveRec ကို ကြည့်ပါ။ [[mark:l-type1]] mergeRec ထဲမှာ 2
+      times mergeRec of n over 2 plus n ဆိုတဲ့ တစ်ကြောင်း ထည့်ရေးလိုက်မယ်။ [[mark:l-type2]] halveRec ထဲမှာလည်း halveRec
+      of n over 2 plus 1 တစ်ကြောင်း ထည့်လိုက်မယ်။ [[mark:l-c2]] ကဲ၊ Compute T of n ပြန်နှိပ်ကြည့်ရအောင်။ [[mark:l-ok1]]
+      n ညီမျှ ၈ အတွက် 2 T of n over 2 plus n က ၃၂ ကွက်တိ ထွက်လာပြီး၊ [[mark:l-ok2]] ထက်ဝက်ခွဲ T of n over 2 plus 1 ကတော့
+      ၄ အဆင့်တည်း ထွက်လာပါပြီ။
+    sources:
+      - title: CLRS Ch. 4 · DPV §2.2
+        url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
+    actions:
+      - id: click-u1
+        type: preview.click
+        at:
+          mark: l-u1
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: btn-unroll
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: expect-u1
+        type: expect.preview
+        at:
+          afterAction: click-u1
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: floor-badge
+        textContains: 2 / 4
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: click-u2
+        type: preview.click
+        at:
+          mark: l-u2
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: btn-unroll
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: expect-u2
+        type: expect.preview
+        at:
+          afterAction: click-u2
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: floor-badge
+        textContains: 3 / 4
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: click-c1
+        type: preview.click
+        at:
+          mark: l-c1
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: btn-calc
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: expect-stub
+        type: expect.preview
+        at:
+          afterAction: click-c1
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: stat-merge
+        textContains: STUB
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: sel-rec
+        type: editor.select
+        at:
+          mark: l-sel
+        target:
+          file: algorithm.js
+          text: export function mergeRec(n) {
+          occurrence: 1
+      - id: type-merge
+        type: editor.type
+        at:
+          mark: l-type1
+        cadence: line-by-line
+        target:
+          file: algorithm.js
+          after: |2
+              if (n <= 1) return 1;
+          occurrence: 1
+        text: |2
+            return 2 * mergeRec(n / 2) + n;
+      - id: type-halve
+        type: editor.type
+        at:
+          mark: l-type2
+        cadence: line-by-line
+        target:
+          file: algorithm.js
+          after: |2
+              if (n <= 1) return 1;
+          occurrence: 2
+        text: |2
+            return halveRec(n / 2) + 1;
+      - id: expect-reload
+        type: expect.preview
+        at:
+          afterAction: type-halve
+        timeoutMs: 8000
+        target:
+          by: testId
+          value: lab-title
+        textContains: Recurrence Unroller
+        retry:
+          maxAttempts: 3
+          delayMs: 500
+      - id: click-c2
+        type: preview.click
+        at:
+          mark: l-c2
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: btn-calc
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: expect-32
+        type: expect.preview
+        at:
+          afterAction: click-c2
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: stat-merge
+        textContains: "32"
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: pt-m
+        type: preview.point
+        at:
+          mark: l-ok1
+        target:
+          by: testId
+          value: stat-merge
+      - id: pt-h
+        type: preview.point
+        at:
+          mark: l-ok2
+        target:
+          by: testId
+          value: stat-halve
+  - id: try-and-wrap
+    chapter: ကိုယ်တိုင် စမ်းကြည့်ပြီး ပြန်ချုပ်ရရင်
+    narration:
+      "[[mark:w-try]] အခု ခဏ ရပ်ထားပြီး၊ START_N ကို ၈ ကနေ ၆၄ ပြောင်းပြီး Compute T of n ပြန်နှိပ်ကြည့်ပါ။
+      ထက်ဝက်ခွဲက ၇ အဆင့်တည်း ဖြစ်ချိန်မှာ 2 T of n over 2 plus n က ၄၄၈ ဖြစ်သွားတာ မြင်ရပါလိမ့်မယ်။ [[mark:w-wrap]] ဒါဆို
+      ပြန်ချုပ်ရရင်၊ Recurrence ညီမျှခြင်းတစ်ခု မြင်တိုင်း မကြောက်ပါနဲ့ — တစ်ထပ်ချင်း ဖြည်ကြည့်ပြီး တစ်ထပ်စာ အလုပ်နဲ့
+      အထပ်အရေအတွက် မြှောက်လိုက်ရုံပါပဲ။ Module 0 ရဲ့ နောက်ဆုံး သင်ခန်းစာ 00n မှာတော့ Graphs နဲ့ Trees အခြေခံကို
+      ဆက်ကြည့်မယ်။"
+    sources:
+      - title: CLRS Ch. 4 · DPV §2.2
+        url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
+    actions:
+      - id: sel-try
+        type: editor.select
+        at:
+          mark: w-try
+        target:
+          file: algorithm.js
+          text: export const START_N = 8;
+          occurrence: 1
+      - id: expect-file-rec
+        type: expect.file
+        at:
+          afterAction: sel-try
+        path: algorithm.js
+        contains: return 2 * mergeRec(n / 2) + n;
+checks:
+  - type: timing.p95Ms
+    max: 300

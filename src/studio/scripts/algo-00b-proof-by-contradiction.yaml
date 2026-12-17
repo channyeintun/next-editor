@@ -1,0 +1,995 @@
+# Algorithm Analysis & Design (Burmese) — Module 0 · Lesson 00b:
+# Proof by Contradiction — How to Prove Something Is Impossible Without Checking Forever
+#
+# Pedagogy: Courtroom Detective metaphor + Concrete Parity Warmup (2,3,4,5) ->
+# Step-by-step pen-drawn √2 proof -> Live Fraction Hunter Lab.
+#
+# Primary Book Sources:
+#   - Lehman, Leighton & Meyer, Mathematics for Computer Science (MIT 6.042J), §1.8
+#   - Kenneth H. Rosen, Discrete Mathematics and Its Applications (8th ed.), §1.7
+#
+# Validate with:
+#   bun scripts/studio-director.ts src/studio/scripts/algo-00b-proof-by-contradiction.yaml
+#   bun scripts/studio-compile-check.ts src/studio/scripts/algo-00b-proof-by-contradiction.yaml
+#   bun scripts/studio-verify-lesson.ts src/studio/scripts/algo-00b-proof-by-contradiction.yaml
+schemaVersion: 1
+
+lesson:
+  slug: algo-00b-proof-by-contradiction
+  title: "Module 0 · Lesson 00b: Proof by Contradiction — ဆန့်ကျင်ဘက် ယူဆပြီး ဖမ်းနည်း"
+  locale: my-MM
+  workspace:
+    lessonType: javascript
+    name: Module 0 (00b) — √2 Fraction Hunter Lab
+    entryFilePath: algorithm.js
+    files:
+      package.json: |
+        {
+          "name": "algo-00b-proof-by-contradiction",
+          "private": true,
+          "version": "1.0.0",
+          "type": "module",
+          "scripts": {
+            "dev": "vite --host 0.0.0.0 --port 5173 --strictPort"
+          },
+          "devDependencies": {
+            "vite": "5.4.21"
+          }
+        }
+      index.html: |
+        <!doctype html>
+        <html lang="my">
+          <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>00b · √2 Fraction Hunter Lab</title>
+            <link rel="stylesheet" href="/style.css" />
+          </head>
+          <body>
+            <main class="shell">
+              <header class="head">
+                <h1 data-testid="lab-title">√2 Fraction Hunter</h1>
+                <p class="sub">a² နဲ့ 2b² တူမယ့် ကိန်းပြည့်အတွဲ (a, b) ရှာကြည့်မယ်</p>
+              </header>
+
+              <section class="card" data-testid="single-card">
+                <div class="card-head">
+                  <span class="label">1. Try One Denominator (b)</span>
+                  <span class="badge" data-testid="frac-badge">b = 5 · a = 7</span>
+                </div>
+                <div class="duel">
+                  <div class="box" data-testid="box-a2">
+                    <span class="mini">a²</span>
+                    <strong data-testid="val-a2">49</strong>
+                  </div>
+                  <div class="vs" data-testid="val-gap">≠ (gap 1)</div>
+                  <div class="box" data-testid="box-2b2">
+                    <span class="mini">2 × b²</span>
+                    <strong data-testid="val-2b2">50</strong>
+                  </div>
+                </div>
+                <div class="controls">
+                  <button type="button" class="btn quiet" data-testid="btn-b5">Try b = 5</button>
+                  <button type="button" class="btn gold" data-testid="btn-b12">Try b = 12</button>
+                </div>
+                <p class="note" data-testid="single-note">7/5 = 1.4000 — နီးပေမဲ့ a² (49) နဲ့ 2b² (50) က 1 ကွာနေတယ်။</p>
+              </section>
+
+              <section class="card" data-testid="scan-card">
+                <div class="card-head">
+                  <span class="label">2. Scan Many Fractions</span>
+                  <button type="button" class="btn gold" data-testid="btn-scan">Scan b = 1..MAX_B</button>
+                </div>
+                <div class="stats">
+                  <div class="stat" data-testid="stat-hits">Exact hits: <strong>—</strong></div>
+                  <div class="stat" data-testid="stat-best">Closest: <strong>—</strong></div>
+                </div>
+                <p class="note" data-testid="scan-note">algorithm.js ထဲက huntFractions() ကို ဖြည့်ပြီး စမ်းကြည့်ပါ။</p>
+              </section>
+            </main>
+            <script type="module" src="/main.js"></script>
+          </body>
+        </html>
+      style.css: |
+        * { box-sizing: border-box; }
+        body {
+          margin: 0;
+          background: #0b101b;
+          color: #f3efe6;
+          font-family: "Noto Sans Myanmar", system-ui, -apple-system, sans-serif;
+        }
+        .shell {
+          max-width: 440px;
+          margin: 0 auto;
+          padding: 14px;
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+        }
+        .head h1 { margin: 0; font-size: 18px; color: #f6c453; }
+        .sub { margin: 2px 0 0; font-size: 12.5px; color: #9fb0c8; }
+        .card {
+          background: #131b2c;
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          border-radius: 14px;
+          padding: 12px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+        .card-head {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 8px;
+        }
+        .label { font-size: 12px; font-weight: 700; color: #cbd5e1; }
+        .badge {
+          font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+          font-size: 11px;
+          font-weight: 700;
+          padding: 3px 9px;
+          border-radius: 999px;
+          background: rgba(110, 181, 255, 0.14);
+          color: #93c5fd;
+          border: 1px solid rgba(110, 181, 255, 0.35);
+        }
+        .duel {
+          display: grid;
+          grid-template-columns: 1fr auto 1fr;
+          align-items: center;
+          gap: 8px;
+        }
+        .box {
+          background: #0d1422;
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          border-radius: 10px;
+          padding: 10px;
+          text-align: center;
+        }
+        .mini {
+          display: block;
+          font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+          font-size: 11px;
+          color: #9fb0c8;
+        }
+        .box strong {
+          display: block;
+          margin-top: 3px;
+          font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+          font-size: 20px;
+          color: #f6c453;
+        }
+        .vs {
+          font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+          font-size: 12px;
+          font-weight: 800;
+          color: #f48b7c;
+          padding: 5px 8px;
+          border-radius: 8px;
+          background: rgba(232, 122, 106, 0.15);
+          border: 1px solid rgba(232, 122, 106, 0.4);
+        }
+        .controls { display: flex; gap: 8px; }
+        .btn {
+          flex: 1;
+          border-radius: 9px;
+          padding: 7px 10px;
+          font-size: 11.5px;
+          font-weight: 700;
+          cursor: pointer;
+          border: 1px solid transparent;
+        }
+        .btn.gold { background: #f6c453; color: #0b101b; }
+        .btn.quiet { background: rgba(110, 181, 255, 0.12); color: #93c5fd; border-color: rgba(110, 181, 255, 0.3); }
+        .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .stat {
+          background: #0d1422;
+          border: 1px solid rgba(255, 255, 255, 0.08);
+          border-radius: 9px;
+          padding: 9px;
+          font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+          font-size: 11.5px;
+          color: #9fb0c8;
+        }
+        .stat strong { color: #5fd3a7; }
+        .note { margin: 0; font-size: 12px; color: #cbd5e1; line-height: 1.45; }
+      algorithm.js: |
+        // Lesson 00b: Can any integer fraction a/b satisfy a*a === 2*b*b?
+        export const MAX_B = 50;
+
+        export function testDenominator(b) {
+          const a = Math.round(b * Math.SQRT2);
+          const a2 = a * a;
+          const twoB2 = 2 * b * b;
+          return { a, b, a2, twoB2, gap: Math.abs(a2 - twoB2) };
+        }
+
+        // b = 1 မှ maxB အထိ စစ်ပြီး exact hit ရှိမရှိ ရှာမယ်
+        export function huntFractions(maxB = MAX_B) {
+          let exactHits = 0;
+          let best = null;
+          for (let b = 1; b <= maxB; b += 1) {
+            // b တစ်ခုချင်းစီကို testDenominator နဲ့ စစ်မယ်
+          }
+          return { checked: best ? maxB : 0, exactHits, best };
+        }
+      main.js: |
+        import { MAX_B, huntFractions, testDenominator } from "./algorithm.js";
+
+        const badge = document.querySelector('[data-testid="frac-badge"]');
+        const valA2 = document.querySelector('[data-testid="val-a2"]');
+        const val2B2 = document.querySelector('[data-testid="val-2b2"]');
+        const valGap = document.querySelector('[data-testid="val-gap"]');
+        const singleNote = document.querySelector('[data-testid="single-note"]');
+        const statHits = document.querySelector('[data-testid="stat-hits"]');
+        const statBest = document.querySelector('[data-testid="stat-best"]');
+        const scanNote = document.querySelector('[data-testid="scan-note"]');
+
+        function showOne(b) {
+          const r = testDenominator(b);
+          badge.textContent = `b = ${r.b} · a = ${r.a}`;
+          valA2.textContent = String(r.a2);
+          val2B2.textContent = String(r.twoB2);
+          valGap.textContent = `≠ (gap ${r.gap})`;
+          singleNote.textContent =
+            `${r.a}/${r.b} = ${(r.a / r.b).toFixed(4)} — နီးပေမဲ့ a² (${r.a2}) နဲ့ 2b² (${r.twoB2}) က ${r.gap} ကွာနေတယ်။`;
+        }
+
+        function runScan() {
+          const res = huntFractions(MAX_B);
+          if (res.checked === 0) {
+            statHits.innerHTML = "Exact hits: <strong>STUB</strong>";
+            statBest.innerHTML = "Closest: <strong>—</strong>";
+            scanNote.textContent = "Loop မရေးရသေးလို့ 0 ပဲ စစ်ထားတယ် — algorithm.js မှာ ထည့်ရေးပါ။";
+            return;
+          }
+          statHits.innerHTML = `Exact hits: <strong>${res.exactHits} / ${res.checked}</strong>`;
+          statBest.innerHTML = `Closest: <strong>${res.best.a}/${res.best.b} (gap ${res.best.gap})</strong>`;
+          scanNote.textContent =
+            `b = 1..${res.checked} အားလုံး စစ်ပြီးပြီ — exact hit လုံးဝ 0 ခု (Contradiction မှန်တယ်)!`;
+        }
+
+        document.querySelector('[data-testid="btn-b5"]').addEventListener("click", () => showOne(5));
+        document.querySelector('[data-testid="btn-b12"]').addEventListener("click", () => showOne(12));
+        document.querySelector('[data-testid="btn-scan"]').addEventListener("click", runScan);
+
+        showOne(5);
+      study-notes.md: |
+        # Lesson 00b Notes — Proof by Contradiction
+
+        1. **Parity Rule:** Even² = Even, Odd² = Odd $\implies$ if $a^2$ is even, then $a$ MUST be even.
+        2. **Proof that $\sqrt{2}$ is irrational:**
+           - Suppose $\sqrt{2} = a/b$ in lowest terms (cannot both be even).
+           - Square both sides: $a^2 = 2b^2 \implies a^2$ is even $\implies a = 2k$.
+           - Substitute: $(2k)^2 = 2b^2 \implies 4k^2 = 2b^2 \implies b^2 = 2k^2 \implies b$ is even too!
+           - Contradiction! Both $a$ and $b$ are even, breaking "lowest terms".
+        3. **Blueprint:** Assume the opposite $\to$ follow valid steps $\to$ hit an impossibility $\to$ original claim must be true.
+
+  whiteboardAssets:
+    # ---- Board 1: Concrete Even/Odd Warmup (2, 3, 4, 5) ----
+    - {
+        id: e-title,
+        kind: text,
+        x: 270,
+        y: 158,
+        width: 780,
+        height: 48,
+        text: "စုံ နဲ့ မ — နှစ်ထပ်တင်ရင် ဘာဖြစ်လဲ?",
+        fontSize: 36,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: e-even-box,
+        kind: rectangle,
+        x: 270,
+        y: 234,
+        width: 370,
+        height: 146,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: e-even-1,
+        kind: text,
+        align: center,
+        x: 270,
+        y: 256,
+        width: 370,
+        height: 38,
+        text: "2² = 4   (စုံ)",
+        fontSize: 30,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: e-even-2,
+        kind: text,
+        align: center,
+        x: 270,
+        y: 312,
+        width: 370,
+        height: 38,
+        text: "4² = 16  (စုံ)",
+        fontSize: 30,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: e-odd-box,
+        kind: rectangle,
+        x: 690,
+        y: 234,
+        width: 370,
+        height: 146,
+        rounded: true,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: e-odd-1,
+        kind: text,
+        align: center,
+        x: 690,
+        y: 256,
+        width: 370,
+        height: 38,
+        text: "3² = 9   (မ)",
+        fontSize: 30,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: e-odd-2,
+        kind: text,
+        align: center,
+        x: 690,
+        y: 312,
+        width: 370,
+        height: 38,
+        text: "5² = 25  (မ)",
+        fontSize: 30,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: e-arr,
+        kind: freedraw,
+        stroke: arrow-down,
+        x: 635,
+        y: 394,
+        width: 48,
+        height: 62,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: e-rule-box,
+        kind: rectangle,
+        x: 310,
+        y: 468,
+        width: 710,
+        height: 108,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: e-rule-txt,
+        kind: text,
+        align: center,
+        x: 310,
+        y: 500,
+        width: 710,
+        height: 42,
+        text: "a² က စုံဂဏန်း  ⇒  a ကိုယ်တိုင်လည်း စုံ!",
+        fontSize: 32,
+        strokeColor: "#2f9e44",
+      }
+
+    # ---- Board 2: The 4-Step √2 Detective Proof ----
+    - {
+        id: d-s1-box,
+        kind: rectangle,
+        x: 270,
+        y: 158,
+        width: 790,
+        height: 76,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: d-s1-txt,
+        kind: text,
+        align: center,
+        x: 270,
+        y: 177,
+        width: 790,
+        height: 38,
+        text: "1) ယူဆ:  √2 = a / b  (အရှင်းဆုံး — ၂ ခုလုံး မစုံ)",
+        fontSize: 28,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: d-s2-a,
+        kind: text,
+        x: 280,
+        y: 266,
+        width: 320,
+        height: 40,
+        text: "2)  a² = 2b²",
+        fontSize: 32,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: d-s2-arr,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 560,
+        y: 268,
+        width: 68,
+        height: 34,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: d-s2-b,
+        kind: text,
+        x: 645,
+        y: 266,
+        width: 420,
+        height: 40,
+        text: "a စုံ  ⇒  a = 2k",
+        fontSize: 32,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: d-s3-a,
+        kind: text,
+        x: 280,
+        y: 346,
+        width: 780,
+        height: 40,
+        text: "3)  (2k)² = 2b²   ⇒   4k² = 2b²",
+        fontSize: 32,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: d-s3-b,
+        kind: text,
+        x: 280,
+        y: 414,
+        width: 780,
+        height: 40,
+        text: "     b² = 2k²   ⇒   b လည်း စုံ!",
+        fontSize: 32,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: d-circ-a,
+        kind: freedraw,
+        stroke: circle,
+        x: 635,
+        y: 254,
+        width: 115,
+        height: 58,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: d-circ-b,
+        kind: freedraw,
+        stroke: circle,
+        x: 590,
+        y: 402,
+        width: 240,
+        height: 58,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: d-boom-box,
+        kind: rectangle,
+        x: 270,
+        y: 492,
+        width: 790,
+        height: 110,
+        rounded: true,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: d-boom-1,
+        kind: text,
+        align: center,
+        x: 270,
+        y: 508,
+        width: 790,
+        height: 38,
+        text: "4) ✗ ဝိရောဓိ! a ရော b ပါ စုံဖြစ်နေပြီ!",
+        fontSize: 30,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: d-boom-2,
+        kind: text,
+        align: center,
+        x: 270,
+        y: 554,
+        width: 790,
+        height: 36,
+        text: "ဒါကြောင့် √2 ကို a/b နဲ့ ဘယ်တော့မှ ရေးမရ!",
+        fontSize: 28,
+        strokeColor: "#6741d9",
+      }
+
+    # ---- Board 3: The 3-Step Detective Recipe ----
+    - {
+        id: r-title,
+        kind: text,
+        x: 270,
+        y: 162,
+        width: 780,
+        height: 48,
+        text: "Proof by Contradiction — အဆင့် ၃ ဆင့်",
+        fontSize: 36,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: r-b1,
+        kind: rectangle,
+        x: 255,
+        y: 258,
+        width: 255,
+        height: 150,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: r-t1,
+        kind: text,
+        align: center,
+        x: 255,
+        y: 312,
+        width: 255,
+        height: 40,
+        text: "1. ဆန့်ကျင်ဘက်ယူ",
+        fontSize: 28,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: r-a1,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 516,
+        y: 316,
+        width: 42,
+        height: 34,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: r-b2,
+        kind: rectangle,
+        x: 564,
+        y: 258,
+        width: 245,
+        height: 150,
+        rounded: true,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: r-t2,
+        kind: text,
+        align: center,
+        x: 564,
+        y: 312,
+        width: 245,
+        height: 40,
+        text: "2. လိုက်တွက်",
+        fontSize: 28,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: r-a2,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 814,
+        y: 316,
+        width: 42,
+        height: 34,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: r-b3,
+        kind: rectangle,
+        x: 862,
+        y: 258,
+        width: 228,
+        height: 150,
+        rounded: true,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: r-t3,
+        kind: text,
+        align: center,
+        x: 862,
+        y: 312,
+        width: 228,
+        height: 40,
+        text: "3. ဝိရောဓိ မိ!",
+        fontSize: 28,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: r-foot,
+        kind: text,
+        align: center,
+        x: 270,
+        y: 472,
+        width: 810,
+        height: 40,
+        text: "အဆုံးမရှိ မစမ်းဘဲ ၁၀၀% မဖြစ်နိုင်ကြောင်း အာမခံနိုင်!",
+        fontSize: 28,
+        strokeColor: "#2f9e44",
+      }
+
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 9598
+
+runtime:
+  kind: webcontainer
+  adapterVersion: 1
+  defaultMode: live
+  initCommand: pnpm install
+  runCommand: pnpm dev
+  expectedPort: 5173
+  environment: {}
+
+scenes:
+  - id: parity-warmup
+    chapter: "အပိုင်းကိန်း ရှာမရတဲ့ ပဟေဠိနဲ့ စုံ-မ အခြေခံ"
+    narration: >-
+      [[mark:e-open]] ဒီနေ့ Proof by Contradiction ကို ကြည့်မယ် — Proof ဆိုတာ သက်သေပြချက်၊ Contradiction ဆိုတာ ဝိရောဓိ —
+      တစ်ပြိုင်နက် မမှန်နိုင်တဲ့ ဆန့်ကျင်ဘက် အခြေအနေပါ။ ဥပမာ — နှစ်ရဲ့ နှစ်ထပ်ကိန်းရင်း root 2 ကို
+      အပိုင်းကိန်း အတိအကျ ရေးလို့ မရဘူးတဲ့။ အပိုင်းကိန်းတွေက အဆုံးမရှိ အများကြီး ရှိနေတာ —
+      အားလုံး လိုက်မစမ်းဘဲ ဘယ်လို ၁၀၀ ရာခိုင်နှုန်း သေချာပြောနိုင်မလဲ။
+      [[mark:e-even]] အဲဒီလှည့်ကွက်ကို မကြည့်ခင် ရိုးရှင်းတဲ့ စုံနဲ့ မ ဂဏန်းလေးတွေ အရင် ကြည့်ရအောင်။
+      ၂ နှစ်ထပ်က ၄၊ ၄ နှစ်ထပ်က ၁၆ — စုံဂဏန်းကို နှစ်ထပ်တင်ရင် အမြဲ စုံဂဏန်းပဲ ထွက်ပါတယ်။
+      [[mark:e-odd]] ၃ နှစ်ထပ်က ၉၊ ၅ နှစ်ထပ်က ၂၅ — မဂဏန်းကို နှစ်ထပ်တင်ရင်တော့ အမြဲ မဂဏန်းပဲ ထွက်တယ်။
+      [[mark:e-rule]] ဒါဆို ပြောင်းပြန် စဉ်းစားကြည့်ပါ။ ကိန်းတစ်ခုရဲ့ နှစ်ထပ်က စုံဂဏန်း ဖြစ်နေရင်၊
+      မူလကိန်းက မဂဏန်း ဖြစ်နိုင်ပါ့မလား။ လုံးဝ မဖြစ်နိုင်ဘူးနော် — မူလကိန်း ကိုယ်တိုင်လည်း စုံဂဏန်း ဖြစ်ကို ဖြစ်ရမယ်။
+    sources:
+      - {
+          title: "Lehman, Leighton & Meyer — Mathematics for Computer Science (MIT 6.042J), §1.8",
+          url: "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
+        }
+    actions:
+      - id: start-runtime
+        type: runtime.start
+        at: { mark: e-open }
+        timeoutMs: 45000
+        retry: { maxAttempts: 2, delayMs: 500 }
+      - {
+          id: draw-e-title,
+          type: whiteboard.apply,
+          at: { mark: e-open },
+          open: true,
+          upsertIds: [e-title],
+          drawMs: 900,
+        }
+      - {
+          id: draw-e-even,
+          type: whiteboard.apply,
+          at: { mark: e-even },
+          upsertIds: [e-even-box, e-even-1, e-even-2],
+          drawMs: 1200,
+        }
+      - {
+          id: draw-e-odd,
+          type: whiteboard.apply,
+          at: { mark: e-odd },
+          upsertIds: [e-odd-box, e-odd-1, e-odd-2],
+          drawMs: 1200,
+        }
+      - {
+          id: draw-e-rule,
+          type: whiteboard.apply,
+          at: { mark: e-rule },
+          upsertIds: [e-arr, e-rule-box, e-rule-txt],
+          drawMs: 1300,
+        }
+
+  - id: detective-proof
+    chapter: "စုံထောက်နည်း — √2 ကို အပိုင်းကိန်း ရေးမရကြောင်း အဆင့် ၄ ဆင့်နဲ့ ဖမ်းခြင်း"
+    narration: >-
+      [[mark:d-s1]] အခု စုံထောက် တစ်ယောက်လို တွေးကြည့်ရအောင်။ root 2 ကို အပိုင်းကိန်း ရေးလို့ ရတယ်လို့
+      ခဏ ဟန်ဆောင်ပြီး ယူဆလိုက်မယ်။ ပြီးတော့ ၆ ပုံ ၄ ကို ၃ ပုံ ၂ ဖြစ်အောင် ချေထားသလို၊ ထပ်ချေစရာ မကျန်တော့တဲ့
+      အရှင်းဆုံး အပိုင်းကိန်း a ပိုင်း b လို့ ရေးထားမယ်။ ဆိုလိုတာက a နဲ့ b နှစ်ခုလုံး စုံဂဏန်း မဖြစ်ရဘူး။
+      [[mark:d-s2]] ကဲ၊ နှစ်ဖက်လုံး နှစ်ထပ်တင်လိုက်ရင် a နှစ်ထပ်ဟာ 2 b နှစ်ထပ်နဲ့ ညီသွားပြီ။
+      [[mark:d-s2b]] ၂ နဲ့ မြှောက်ထားတာမို့ a နှစ်ထပ်က စုံဂဏန်း ဖြစ်နေတယ်။ ခုနက စည်းမျဉ်းအရ a ကိုယ်တိုင်လည်း
+      စုံဂဏန်း ဖြစ်ရမှာမို့၊ a ကို 2 k လို့ ရေးလို့ ရပါတယ်။
+      [[mark:d-s3]] အခု အဲဒီ 2 k ကို a နေရာမှာ ပြန်ထည့်ကြည့်မယ်။ 2 k နှစ်ထပ်က 4 k နှစ်ထပ် ဖြစ်သွားပြီ။
+      [[mark:d-s3b]] နှစ်ဖက်လုံးကို ၂ နဲ့ စားလိုက်တော့ b နှစ်ထပ်က 2 k နှစ်ထပ် ဖြစ်သွားပြန်ရော။
+      အဲဒါဆို b နှစ်ထပ်လည်း စုံဂဏန်း — ဒါကြောင့် b ကိုယ်တိုင်လည်း စုံဂဏန်း ဖြစ်သွားပြီ။
+      [[mark:d-catch]] ခဏ ရပ်လိုက်ပါ — အခု a လည်း စုံဂဏန်း၊ b လည်း စုံဂဏန်း ဖြစ်နေပြီ။
+      [[mark:d-back]] အပေါ်ဆုံးက ကိုယ်တို့ ယူဆချက်ကို ပြန်ကြည့်လိုက်ပါ။ ထပ်ချေစရာ မကျန်တော့လို့ နှစ်ခုလုံး
+      စုံဂဏန်း မဖြစ်ရဘူးလို့ အစတုန်းက ပြောထားတယ်လေ။
+      [[mark:d-boom]] ကိုယ့်စကားနဲ့ ကိုယ် ပြန်ငြိသွားပြီ — အဲဒါကို ဝိရောဓိ Contradiction လို့ ခေါ်ပါတယ်။
+      အဆင့်တိုင်းက မှန်နေပါလျက် မဖြစ်နိုင်တာ ထွက်လာတာမို့၊ အစယူဆချက်က လုံးဝ မှားနေတာ သေချာသွားပြီ။
+      ဒါကြောင့် root 2 ကို အပိုင်းကိန်းနဲ့ ဘယ်တော့မှ ရေးလို့ မရပါဘူး။
+    sources:
+      - {
+          title: "MIT 6.042J — §1.8 (Euclid's Proof that √2 Is Irrational)",
+          url: "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
+        }
+      - {
+          title: "Kenneth H. Rosen — Discrete Mathematics, §1.7 (Proof by Contradiction)",
+          url: "https://www.mheducation.com/highered/product/discrete-mathematics-applications-rosen/M9781259676512.html",
+        }
+    actions:
+      - {
+          id: draw-d-s1,
+          type: whiteboard.apply,
+          at: { mark: d-s1 },
+          clear: true,
+          upsertIds: [d-s1-box, d-s1-txt],
+          drawMs: 1100,
+        }
+      - {
+          id: draw-d-s2,
+          type: whiteboard.apply,
+          at: { mark: d-s2 },
+          upsertIds: [d-s2-a],
+          drawMs: 700,
+        }
+      - {
+          id: draw-d-s2b,
+          type: whiteboard.apply,
+          at: { mark: d-s2b },
+          upsertIds: [d-s2-arr, d-s2-b],
+          drawMs: 1000,
+        }
+      - {
+          id: draw-d-s3,
+          type: whiteboard.apply,
+          at: { mark: d-s3 },
+          upsertIds: [d-s3-a],
+          drawMs: 900,
+        }
+      - {
+          id: draw-d-s3b,
+          type: whiteboard.apply,
+          at: { mark: d-s3b },
+          upsertIds: [d-s3-b],
+          drawMs: 900,
+        }
+      - {
+          id: draw-d-catch,
+          type: whiteboard.apply,
+          at: { mark: d-catch },
+          upsertIds: [d-circ-a, d-circ-b],
+          drawMs: 900,
+        }
+      - { id: pt-d-s1, type: whiteboard.point, at: { mark: d-back }, target: { assetId: d-s1-box } }
+      - {
+          id: draw-d-boom,
+          type: whiteboard.apply,
+          at: { mark: d-boom },
+          upsertIds: [d-boom-box, d-boom-1, d-boom-2],
+          drawMs: 1300,
+        }
+
+  - id: recipe-and-open
+    chapter: "Proof by Contradiction ၏ အဆင့် ၃ ဆင့်"
+    narration: >-
+      [[mark:r-open]] ဒီနည်းက အဆင့် ၃ ဆင့်တည်းပါ။
+      [[mark:r-1]] ပထမ — ကိုယ် သက်သေပြချင်တာရဲ့ ဆန့်ကျင်ဘက်ကို မှန်တယ်လို့ ခဏ ယူဆလိုက်မယ်။
+      [[mark:r-2]] ဒုတိယ — မှန်ကန်တဲ့ သင်္ချာအဆင့်တွေနဲ့ ဆက်တွက်ကြည့်မယ်။
+      [[mark:r-3]] တတိယ — မဖြစ်နိုင်တဲ့ ဝိရောဓိ တစ်ခုနဲ့ ဝင်တိုက်မိတာနဲ့၊ မူလအဆိုက ၁၀၀ ရာခိုင်နှုန်း
+      မှန်ကြောင်း သက်သေပြပြီးသား ဖြစ်သွားပါတယ်။
+      [[mark:open-lab]] အခု ညာဘက်က Fraction — အပိုင်းကိန်းတွေ လိုက်ရှာတဲ့ Fraction Hunter Lab ကို ဖွင့်ပြီး၊
+      ကွန်ပျူတာနဲ့ အပိုင်းကိန်းတွေ အများကြီး လိုက်ရှာကြည့်ရင် a နှစ်ထပ်နဲ့ 2 b နှစ်ထပ် ဘယ်လောက် နီးနီး
+      ဘာလို့ ဘယ်တော့မှ မတူနိုင်လဲ ကိုယ်တိုင် မြင်ကြည့်ရအောင်။
+    sources:
+      - {
+          title: "MIT 6.042J — §1.8 (Proof by Contradiction)",
+          url: "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
+        }
+    actions:
+      - {
+          id: draw-r-title,
+          type: whiteboard.apply,
+          at: { mark: r-open },
+          clear: true,
+          upsertIds: [r-title],
+          drawMs: 800,
+        }
+      - {
+          id: draw-r-1,
+          type: whiteboard.apply,
+          at: { mark: r-1 },
+          upsertIds: [r-b1, r-t1],
+          drawMs: 900,
+        }
+      - {
+          id: draw-r-2,
+          type: whiteboard.apply,
+          at: { mark: r-2 },
+          upsertIds: [r-a1, r-b2, r-t2],
+          drawMs: 1100,
+        }
+      - {
+          id: draw-r-3,
+          type: whiteboard.apply,
+          at: { mark: r-3 },
+          upsertIds: [r-a2, r-b3, r-t3, r-foot],
+          drawMs: 1400,
+        }
+      - { id: close-wb, type: whiteboard.apply, at: { mark: open-lab }, open: false }
+      - id: wait-ready
+        type: runtime.waitForReady
+        at: { mark: open-lab }
+        timeoutMs: 30000
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: open-preview
+        type: preview.open
+        at: { afterAction: wait-ready }
+        timeoutMs: 10000
+        mode: docked
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: expect-lab
+        type: expect.preview
+        at: { afterAction: open-preview }
+        timeoutMs: 5000
+        target: { by: testId, value: lab-title }
+        textContains: "Fraction Hunter"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: collapse-dock
+        type: runtime.collapseDock
+        at: { afterAction: expect-lab }
+
+  - id: live-fraction-hunter
+    chapter: "လက်တွေ့ စမ်းသပ်ခြင်း — a² နဲ့ 2b² ဘယ်လောက် နီးနီး ဘာလို့ မတူနိုင်လဲ"
+    narration: >-
+      ညာဘက်မှာ b ကို ၅ ထားပြီး စမ်းထားတာ တွေ့ရမယ်။
+      [[mark:h-a2]] ၇ နှစ်ထပ်က ၄၉ ဖြစ်ပြီး၊
+      [[mark:h-2b2]] ၅ နှစ်ထပ်ရဲ့ နှစ်ဆက ၅၀ ဖြစ်နေတယ်။
+      [[mark:h-gap]] ကြားထဲမှာ ၁ လေးပဲ ကွာနေတာနော် — အရမ်း နီးနေပြီ။
+      [[mark:h-b12]] ပိုကြီးတဲ့ ဂဏန်း b ကို ၁၂ ထားပြီး စမ်းကြည့်ရအောင်။
+      [[mark:h-b12-gap]] ၁၇ နှစ်ထပ်က ၂၈၉၊ ၁၂ နှစ်ထပ် နှစ်ဆက ၂၈၈ — ပြန်ပြီး ၁ ကွာနေပြန်ပြီ။
+      [[mark:h-scan1]] အခု အောက်က Scan — အားလုံး လှည့်စစ်တဲ့ ခလုတ်ကို နှိပ်ကြည့်မယ် —
+      လောလောဆယ် code မဖြည့်ရသေးလို့ STUB လို့ ပြနေသေးတယ်။
+      [[mark:h-sel]] ဘယ်ဘက် algorithm ဖိုင်ထဲက huntFractions ကို ကြည့်လိုက်ပါ။
+      [[mark:h-type]] b ကို ၁ ကနေ ၅၀ အထိ လှည့်စစ်တဲ့ အပိုင်းထဲမှာ၊ a နှစ်ထပ်နဲ့ 2 b နှစ်ထပ် ကွက်တိ တူတဲ့
+      exact hit ရှိမရှိ စစ်တဲ့ စာကြောင်းလေး ၃ ကြောင်း ထည့်ရေးလိုက်မယ်။ ပြီးတော့ အနီးဆုံး အပိုင်းကိန်းကိုပါ မှတ်ထားမယ်။
+      [[mark:h-scan2]] ကဲ၊ Scan ခလုတ်ကို ပြန်နှိပ်ကြည့်ရအောင်။
+      [[mark:h-res]] ကွက်တိတူတဲ့ Exact hits ကို ကြည့်ပါ — ၅၀ လုံး စစ်ပြီးတာတောင် သုညပဲ ထွက်ပါတယ်။
+      [[mark:h-best]] အနီးဆုံးဖြစ်တဲ့ ၄၁ ပိုင်း ၂၉ တောင်မှ ၁ ကွာနေတုန်းပဲ။
+    sources:
+      - {
+          title: "MIT 6.042J — §1.8 (Irrationality of √2)",
+          url: "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
+        }
+    actions:
+      - {
+          id: pt-a2,
+          type: preview.point,
+          at: { mark: h-a2 },
+          target: { by: testId, value: val-a2 },
+        }
+      - {
+          id: pt-2b2,
+          type: preview.point,
+          at: { mark: h-2b2 },
+          target: { by: testId, value: val-2b2 },
+        }
+      - {
+          id: pt-gap,
+          type: preview.point,
+          at: { mark: h-gap },
+          target: { by: testId, value: val-gap },
+        }
+      - id: click-b12
+        type: preview.click
+        at: { mark: h-b12 }
+        timeoutMs: 5000
+        target: { by: testId, value: btn-b12 }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-b12
+        type: expect.preview
+        at: { afterAction: click-b12 }
+        timeoutMs: 5000
+        target: { by: testId, value: val-a2 }
+        textContains: "289"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - {
+          id: pt-b12-gap,
+          type: preview.point,
+          at: { mark: h-b12-gap },
+          target: { by: testId, value: val-gap },
+        }
+      - id: click-scan-1
+        type: preview.click
+        at: { mark: h-scan1 }
+        timeoutMs: 5000
+        target: { by: testId, value: btn-scan }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-stub
+        type: expect.preview
+        at: { afterAction: click-scan-1 }
+        timeoutMs: 5000
+        target: { by: testId, value: stat-hits }
+        textContains: "STUB"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: sel-hunt
+        type: editor.select
+        at: { mark: h-sel }
+        target:
+          file: algorithm.js
+          text: "export function huntFractions(maxB = MAX_B) {"
+          occurrence: 1
+      - id: type-hunt
+        type: editor.type
+        at: { mark: h-type }
+        cadence: line-by-line
+        target:
+          file: algorithm.js
+          after: "    // b တစ်ခုချင်းစီကို testDenominator နဲ့ စစ်မယ်\n"
+          occurrence: 1
+        text: |
+          const cur = testDenominator(b);
+          if (cur.gap === 0) exactHits += 1;
+          if (!best || cur.gap < best.gap) best = cur;
+      - id: expect-reload
+        type: expect.preview
+        at: { afterAction: type-hunt }
+        timeoutMs: 8000
+        target: { by: testId, value: lab-title }
+        textContains: "Fraction Hunter"
+        retry: { maxAttempts: 3, delayMs: 500 }
+      - id: click-scan-2
+        type: preview.click
+        at: { mark: h-scan2 }
+        timeoutMs: 5000
+        target: { by: testId, value: btn-scan }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-zero
+        type: expect.preview
+        at: { afterAction: click-scan-2 }
+        timeoutMs: 5000
+        target: { by: testId, value: stat-hits }
+        textContains: "0 / 50"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - {
+          id: pt-hits,
+          type: preview.point,
+          at: { mark: h-res },
+          target: { by: testId, value: stat-hits },
+        }
+      - {
+          id: pt-best,
+          type: preview.point,
+          at: { mark: h-best },
+          target: { by: testId, value: stat-best },
+        }
+
+  - id: try-and-wrap
+    chapter: "ကိုယ်တိုင် စမ်းကြည့်ပြီး ပြန်ချုပ်ရရင်"
+    narration: >-
+      [[mark:w-try]] အခု ဗီဒီယိုကို ခဏ ရပ်ထားပြီး၊ MAX_B ကို ၅၀ ကနေ ၅၀၀၀ ပြောင်းကြည့်ပါ။
+      Scan ပြန်နှိပ်ကြည့် — ၅၀၀၀ ထိ စစ်လည်း ကွက်တိတူတဲ့ အဖြေက သုညပဲ ဖြစ်နေမှာပါ။
+      [[mark:w-wrap]] ဒါဆို ပြန်ချုပ်ရရင်၊ အဆုံးမရှိ လိုက်စစ်မရတဲ့ အရာကို မဖြစ်နိုင်ဘူးလို့ သက်သေပြချင်ရင်
+      ဆန့်ကျင်ဘက်ကို ခဏ ယူဆပြီး ဝိရောဓိ Contradiction မိအောင် ဖမ်းလိုက်ရုံပါပဲ။
+      နောက် သင်ခန်းစာမှာတော့ ဒိုမီနို အချပ်တွေ ဆင့်လဲသလို သက်သေပြတဲ့ Induction နည်းကို ဆက်ကြည့်မယ်။
+    sources:
+      - {
+          title: "MIT 6.042J §1.8 · Rosen §1.7",
+          url: "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
+        }
+    actions:
+      - id: sel-maxb
+        type: editor.select
+        at: { mark: w-try }
+        target:
+          file: algorithm.js
+          text: "export const MAX_B = 50;"
+          occurrence: 1
+      - id: expect-file-hunt
+        type: expect.file
+        at: { afterAction: sel-maxb }
+        path: algorithm.js
+        contains: "if (cur.gap === 0) exactHits += 1;"
+
+checks:
+  - { type: timing.p95Ms, max: 300 }

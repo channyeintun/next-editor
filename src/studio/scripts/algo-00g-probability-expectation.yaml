@@ -1,0 +1,820 @@
+# Algorithm Analysis & Design (Burmese) — Module 0 · Lesson 00g:
+# Probability, Base-Rate Intuition & The Linearity of Expectation Shortcut
+#
+# Pedagogy: Whole-number 10,000-check SRE Alert Tree (no scary Bayes formula!) ->
+# Concrete 3-Guest Hat-Check (list all 6 shuffles -> average = 1!) ->
+# Feynman Reveal: zoom in on ONE guest (1/n) and ADD (Linearity works even when dependent!) ->
+# Live Hat-Check Monte Carlo Lab.
+#
+# Primary Book Sources:
+#   - Lehman, Leighton & Meyer, Mathematics for Computer Science (MIT 6.042J), Ch. 16–18
+#   - CLRS 4th ed., §5.2 & Appendix C.2
+#   - Mitzenmacher & Upfal, Probability and Computing (2nd ed.), Ch. 2
+#
+# Validate with:
+#   bun scripts/studio-director.ts src/studio/scripts/algo-00g-probability-expectation.yaml
+#   bun scripts/studio-compile-check.ts src/studio/scripts/algo-00g-probability-expectation.yaml
+#   bun scripts/studio-verify-lesson.ts src/studio/scripts/algo-00g-probability-expectation.yaml
+schemaVersion: 1
+
+lesson:
+  slug: algo-00g-probability-expectation
+  title: "Module 0 · Lesson 00g: Probability၊ Base Rate နဲ့ Expectation ဖြတ်လမ်း"
+  locale: my-MM
+  workspace:
+    lessonType: javascript
+    name: Module 0 (00g) — Hat-Check Expectation Lab
+    entryFilePath: algorithm.js
+    files:
+      package.json: |
+        {
+          "name": "algo-00g-probability-expectation",
+          "private": true,
+          "version": "1.0.0",
+          "type": "module",
+          "scripts": {
+            "dev": "vite --host 0.0.0.0 --port 5173 --strictPort"
+          },
+          "devDependencies": {
+            "vite": "5.4.21"
+          }
+        }
+      index.html: |
+        <!doctype html>
+        <html lang="my">
+          <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>00g · Hat-Check Expectation Lab</title>
+            <link rel="stylesheet" href="/style.css" />
+          </head>
+          <body>
+            <main class="shell">
+              <header class="head">
+                <h1 data-testid="lab-title">Hat-Check Expectation Lab</h1>
+                <p class="sub">ဦးထုပ်တွေ ကျပန်း ဝေကြည့်ပြီး ပျမ်းမျှ 1.00 တကယ် ရမရ စမ်းမယ်</p>
+              </header>
+
+              <section class="card" data-testid="sim-card">
+                <div class="card-head">
+                  <span class="label">1. Shuffle Hats (n = GUESTS)</span>
+                  <span class="badge" data-testid="sim-badge">Ready</span>
+                </div>
+                <div class="hat-strip" data-testid="hat-strip">Guest 1..8 — ခလုတ်နှိပ်ပြီး ဦးထုပ် ဝေကြည့်ပါ</div>
+                <div class="controls">
+                  <button type="button" class="btn quiet" data-testid="btn-one">Shuffle 1 Time</button>
+                  <button type="button" class="btn gold" data-testid="btn-many">Run 2,000 Shuffles</button>
+                </div>
+              </section>
+
+              <section class="card" data-testid="math-card">
+                <div class="card-head">
+                  <span class="label">2. Exact Shortcut vs Simulation</span>
+                  <button type="button" class="btn gold" data-testid="btn-math">Check Shortcut</button>
+                </div>
+                <div class="stats">
+                  <div class="stat" data-testid="stat-sim">Sim Avg: <strong>—</strong></div>
+                  <div class="stat" data-testid="stat-exact">Math E[X]: <strong>—</strong></div>
+                </div>
+                <p class="note" data-testid="math-note">algorithm.js ထဲမှာ expectedHatMatches() ကို ဖြည့်ပါ။</p>
+              </section>
+            </main>
+            <script type="module" src="/main.js"></script>
+          </body>
+        </html>
+      style.css: |
+        * { box-sizing: border-box; }
+        body {
+          margin: 0;
+          background: #0b101b;
+          color: #f3efe6;
+          font-family: "Noto Sans Myanmar", system-ui, -apple-system, sans-serif;
+        }
+        .shell {
+          max-width: 440px;
+          margin: 0 auto;
+          padding: 14px;
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+        }
+        .head h1 { margin: 0; font-size: 18px; color: #f6c453; }
+        .sub { margin: 2px 0 0; font-size: 12.5px; color: #9fb0c8; }
+        .card {
+          background: #131b2c;
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          border-radius: 14px;
+          padding: 12px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+        .card-head {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 8px;
+        }
+        .label { font-size: 12px; font-weight: 700; color: #cbd5e1; }
+        .badge {
+          font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+          font-size: 11px;
+          font-weight: 700;
+          padding: 3px 9px;
+          border-radius: 999px;
+          background: rgba(246, 196, 83, 0.14);
+          color: #f6c453;
+          border: 1px solid rgba(246, 196, 83, 0.35);
+        }
+        .hat-strip {
+          background: #0d1422;
+          border: 1px solid rgba(255, 255, 255, 0.08);
+          border-radius: 10px;
+          padding: 10px;
+          font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+          font-size: 12px;
+          color: #93c5fd;
+          text-align: center;
+        }
+        .controls { display: flex; gap: 8px; }
+        .btn {
+          flex: 1;
+          border-radius: 9px;
+          padding: 7px 10px;
+          font-size: 11.5px;
+          font-weight: 700;
+          cursor: pointer;
+          border: 1px solid transparent;
+        }
+        .btn.gold { background: #f6c453; color: #0b101b; }
+        .btn.quiet { background: rgba(110, 181, 255, 0.12); color: #93c5fd; border-color: rgba(110, 181, 255, 0.3); }
+        .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .stat {
+          background: #0d1422;
+          border: 1px solid rgba(255, 255, 255, 0.08);
+          border-radius: 9px;
+          padding: 9px;
+          font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+          font-size: 11.5px;
+          color: #9fb0c8;
+        }
+        .stat strong { color: #5fd3a7; }
+        .stat.bad strong { color: #f48b7c; }
+        .note { margin: 0; font-size: 12px; color: #cbd5e1; line-height: 1.45; }
+      algorithm.js: |
+        // Lesson 00g: Linearity of Expectation — Sum of 1/n across n guests!
+        export const GUESTS = 8;
+
+        // Deterministic PRNG so simulation results are repeatable
+        export function makeRng(seed = 42) {
+          let s = seed >>> 0;
+          return () => {
+            s = (Math.imul(1664525, s) + 1013904223) >>> 0;
+            return s / 4294967296;
+          };
+        }
+
+        export function oneShuffleMatches(n, rand) {
+          const hats = Array.from({ length: n }, (_, i) => i);
+          for (let i = n - 1; i > 0; i -= 1) {
+            const j = Math.floor(rand() * (i + 1));
+            [hats[i], hats[j]] = [hats[j], hats[i]];
+          }
+          let hits = 0;
+          for (let i = 0; i < n; i += 1) if (hats[i] === i) hits += 1;
+          return { hats, hits };
+        }
+
+        // Exact Expected Value via Linearity: sum(1 / n) for i = 1..n
+        export function expectedHatMatches(n = GUESTS) {
+          return 0;
+        }
+      main.js: |
+        import { GUESTS, expectedHatMatches, makeRng, oneShuffleMatches } from "./algorithm.js";
+
+        const simBadge = document.querySelector('[data-testid="sim-badge"]');
+        const hatStrip = document.querySelector('[data-testid="hat-strip"]');
+        const statSim = document.querySelector('[data-testid="stat-sim"]');
+        const statExact = document.querySelector('[data-testid="stat-exact"]');
+        const mathNote = document.querySelector('[data-testid="math-note"]');
+
+        let stepRand = makeRng(7);
+        let lastSimAvg = null;
+
+        function runOne() {
+          const { hats, hits } = oneShuffleMatches(GUESTS, stepRand);
+          simBadge.textContent = `1 trial · ${hits} match`;
+          hatStrip.textContent = hats.map((h, i) => (h === i ? `[${h + 1}✓]` : `${h + 1}`)).join("  ");
+        }
+
+        function runMany() {
+          const rand = makeRng(101);
+          const trials = 2000;
+          let totalHits = 0;
+          for (let t = 0; t < trials; t += 1) {
+            totalHits += oneShuffleMatches(GUESTS, rand).hits;
+          }
+          lastSimAvg = totalHits / trials;
+          simBadge.textContent = `2,000 trials · avg ${lastSimAvg.toFixed(2)}`;
+          hatStrip.textContent = `2,000 ကြိမ် ပျမ်းမျှ = ${lastSimAvg.toFixed(2)} ယောက် (n = ${GUESTS})`;
+          statSim.innerHTML = `Sim Avg: <strong>${lastSimAvg.toFixed(2)}</strong>`;
+        }
+
+        function checkMath() {
+          const exact = expectedHatMatches(GUESTS);
+          const ok = Math.abs(exact - 1) < 1e-6;
+          statExact.className = ok ? "stat" : "stat bad";
+          statExact.innerHTML = `Math E[X]: <strong>${ok ? exact.toFixed(2) : "0 (STUB)"}</strong>`;
+          mathNote.textContent = ok
+            ? `လူ ${GUESTS} ယောက် ဖြစ်ဖြစ် ၁,၀၀၀,၀၀၀ ဖြစ်ဖြစ် ပျမ်းမျှ = 1.00 ကွက်တိ!`
+            : "Stub က 0 ပြန်နေတယ် — algorithm.js မှာ 1/n ကို n ခါ ပေါင်းပေးပါ။";
+        }
+
+        document.querySelector('[data-testid="btn-one"]').addEventListener("click", runOne);
+        document.querySelector('[data-testid="btn-many"]').addEventListener("click", runMany);
+        document.querySelector('[data-testid="btn-math"]').addEventListener("click", checkMath);
+      study-notes.md: |
+        # Lesson 00g Notes — Base Rate & Linearity of Expectation
+
+        1. **Base-Rate Intuition (10,000 Server Checks):**
+           - 1% real outage (100) $\times$ 99% detection = **99 real alerts**.
+           - 99% healthy (9,900) $\times$ 5% false alarm = **495 false alerts**.
+           - When the pager rings: $99 / (99 + 495) = 99 / 594 \approx 16.7\%$!
+        2. **Linearity of Expectation (Always True — Even When Dependent!):**
+           $$\mathbb{E}[X_1 + X_2 + \dots + X_n] = \mathbb{E}[X_1] + \mathbb{E}[X_2] + \dots + \mathbb{E}[X_n]$$
+        3. **Hat-Check Problem:** Each guest gets their own hat with chance $1/n$, so expected matches $= n \times \frac{1}{n} = 1.00$ for ANY $n$!
+
+  whiteboardAssets:
+    # ---- Board 1: 10,000 Server Checks (Base-Rate Tree — zero scary formulas!) ----
+    - {
+        id: b-title,
+        kind: text,
+        x: 265,
+        y: 156,
+        width: 820,
+        height: 46,
+        text: "3 AM Alert — 99% တိကျပေမဲ့ တကယ် ပျက်လား?",
+        fontSize: 34,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: b-top,
+        kind: rectangle,
+        x: 490,
+        y: 214,
+        width: 340,
+        height: 62,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: b-top-t,
+        kind: text,
+        align: center,
+        x: 490,
+        y: 228,
+        width: 340,
+        height: 36,
+        text: "10,000 စစ်ဆေးမှု",
+        fontSize: 28,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: b-al,
+        kind: freedraw,
+        stroke: arrow-down-left,
+        x: 440,
+        y: 278,
+        width: 110,
+        height: 52,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: b-ar,
+        kind: freedraw,
+        stroke: arrow-down-right,
+        x: 770,
+        y: 278,
+        width: 110,
+        height: 52,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: b-left,
+        kind: rectangle,
+        x: 265,
+        y: 334,
+        width: 380,
+        height: 118,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: b-l1,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 350,
+        width: 380,
+        height: 36,
+        text: "တကယ်ပျက် (1%) = 100",
+        fontSize: 28,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: b-l2,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 398,
+        width: 380,
+        height: 36,
+        text: "Alert မြည် (99%) = 99 ✓",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: b-right,
+        kind: rectangle,
+        x: 685,
+        y: 334,
+        width: 395,
+        height: 118,
+        rounded: true,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: b-r1,
+        kind: text,
+        align: center,
+        x: 685,
+        y: 350,
+        width: 395,
+        height: 36,
+        text: "ကောင်း (99%) = 9,900",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: b-r2,
+        kind: text,
+        align: center,
+        x: 685,
+        y: 398,
+        width: 395,
+        height: 36,
+        text: "အမှားမြည် (5%) = 495 ✗",
+        fontSize: 28,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: b-ans-box,
+        kind: rectangle,
+        x: 265,
+        y: 486,
+        width: 815,
+        height: 112,
+        rounded: true,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: b-ans1,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 504,
+        width: 815,
+        height: 38,
+        text: "Alert မြည်တိုင်း တကယ်ပျက်တာ = 99 / 594 ≈ 17% ပဲ!",
+        fontSize: 30,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: b-ans2,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 550,
+        width: 815,
+        height: 36,
+        text: "ပုံမှန်အချိန်က အရမ်းများလို့ အမှား 5% က လွှမ်းသွား!",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+
+    # ---- Board 2: 3-Guest Hat Check -> Linearity of Expectation! ----
+    - {
+        id: h-title,
+        kind: text,
+        x: 265,
+        y: 156,
+        width: 820,
+        height: 46,
+        text: "ဦးထုပ် 3 လုံး — ပျမ်းမျှ ဘယ်နှယောက် မှန်လဲ?",
+        fontSize: 34,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: h-list1,
+        kind: text,
+        align: center,
+        x: 260,
+        y: 224,
+        width: 830,
+        height: 38,
+        text: "ABC(3) · ACB(1) · BAC(1) · CBA(1) · BCA(0) · CAB(0)",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: h-avg,
+        kind: text,
+        align: center,
+        x: 260,
+        y: 280,
+        width: 830,
+        height: 40,
+        text: "ပျမ်းမျှ = (3+1+1+1+0+0) / 6 = 1 ယောက်!",
+        fontSize: 30,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: h-short,
+        kind: rectangle,
+        x: 260,
+        y: 348,
+        width: 830,
+        height: 112,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: h-s1,
+        kind: text,
+        align: center,
+        x: 260,
+        y: 364,
+        width: 830,
+        height: 38,
+        text: "ဖြတ်လမ်း:  တစ်ယောက်ချင်း မှန်နိုင်ခြေ = 1/3",
+        fontSize: 30,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: h-s2,
+        kind: text,
+        align: center,
+        x: 260,
+        y: 412,
+        width: 830,
+        height: 38,
+        text: "3 ယောက်ပေါင်း = 1/3 + 1/3 + 1/3 = 1  (n လည်း 1!)",
+        fontSize: 28,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: h-lin-box,
+        kind: rectangle,
+        x: 260,
+        y: 492,
+        width: 830,
+        height: 108,
+        rounded: true,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: h-lin1,
+        kind: text,
+        align: center,
+        x: 260,
+        y: 508,
+        width: 830,
+        height: 38,
+        text: "E[X + Y] = E[X] + E[Y]  (Linearity)",
+        fontSize: 30,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: h-lin2,
+        kind: text,
+        align: center,
+        x: 260,
+        y: 554,
+        width: 830,
+        height: 36,
+        text: "Dependent ဖြစ်နေလည်း ပျမ်းမျှ တန်းပေါင်းခွင့်ရှိ!",
+        fontSize: 28,
+        strokeColor: "#2f9e44",
+      }
+
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 9633
+
+runtime:
+  kind: webcontainer
+  adapterVersion: 1
+  defaultMode: live
+  initCommand: pnpm install
+  runCommand: pnpm dev
+  expectedPort: 5173
+  environment: {}
+
+scenes:
+  - id: base-rate-alert
+    chapter: "Base Rate ပဟေဠိ — 99% တိကျတဲ့ Alert ဘာလို့ 17% ပဲ စစ်မှန်လဲ"
+    narration: >-
+      [[mark:b-open]] ဒီနေ့ Probability — ဖြစ်နိုင်ခြေ သင်္ချာ — မှာ လူအများစု အမြဲ မှားတတ်တဲ့ ပဟေဠိလေးနဲ့ စကြည့်ရအောင်။
+      မနက် ၃ နာရီမှာ ဖုန်း သတိပေးချက် Alert မြည်လာတယ် ဆိုပါစို့။ ကွန်ပျူတာ စက်မကြီး Server ပျက်ရင်
+      ၉၉ ရာခိုင်နှုန်း တိတိကျကျ မြည်ပေးတဲ့ စနစ်ပါ။ ဒါဆို အခု Server တကယ် ပျက်နေနိုင်ခြေ ၉၉ ရာခိုင်နှုန်းလား။
+      [[mark:b-top]] ဖော်မြူလာ မသုံးဘဲ ကိန်းအစစ် ၁၀,၀၀၀ ကြိမ် စစ်ကြည့်ရအောင်။
+      [[mark:b-left]] Server က ရှားရှားပါးပါး ၁ ရာခိုင်နှုန်းပဲ ပျက်တတ်တယ် ဆိုရင် ၁၀,၀၀၀ မှာ ၁၀၀ ကြိမ်ပဲ
+      တကယ် ပျက်မယ်။ Alert က ၉၉ ရာခိုင်နှုန်း မိလို့ တကယ်ပျက်ပြီး မြည်တာ ၉၉ ကြိမ် ရှိမယ်။
+      [[mark:b-right]] ကျန်တဲ့ ၉,၉၀၀ ကြိမ်ကတော့ Server အကောင်းကြီး ရှိနေတာပါ။ အဲဒီမှာ အမှားမြည်နှုန်း
+      ၅ ရာခိုင်နှုန်းလေးပဲ ရှိရင်တောင် ၉,၉၀၀ ရဲ့ ၅ ရာခိုင်နှုန်းက ၄၉၅ ကြိမ် ဖြစ်သွားပြီ။
+      [[mark:b-ask]] ခဏ ရပ်ထားပြီး အကွက် ၂ ခုကို ယှဉ်ကြည့်ပါ — Alert မြည်တာ စုစုပေါင်း ၅၉၄ ကြိမ်မှာ
+      တကယ် ပျက်တာက ၉၉ ကြိမ်တည်းပါ။
+      [[mark:b-ans]] ၉၉ ကို ၅၉၄ နဲ့ စားလိုက်ရင် ၁၇ ရာခိုင်နှုန်းလောက်ပဲ ရှိပါတယ်။
+      [[mark:b-back]] ဘာကြောင့်လဲ ဆိုတော့ ပုံမှန်ကောင်းနေတဲ့ ၉,၉၀၀ အချိန်က အရမ်း များလွန်းနေလို့ပါ။
+      ဒီလို မူလ အခြေခံ ဖြစ်ပွားနှုန်းကို Base Rate လို့ ခေါ်ပြီး၊ သင်္ချာပညာရှင် Bayes ရဲ့ နာမည်ကြီး နည်းလမ်းကလည်း ဒီ ၁၀,၀၀၀ ဇယားလေးပါပဲ။
+    sources:
+      - {
+          title: "Lehman, Leighton & Meyer — Mathematics for Computer Science (MIT 6.042J), Ch. 16",
+          url: "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
+        }
+    actions:
+      - id: start-runtime
+        type: runtime.start
+        at: { mark: b-open }
+        timeoutMs: 45000
+        retry: { maxAttempts: 2, delayMs: 500 }
+      - {
+          id: draw-b-title,
+          type: whiteboard.apply,
+          at: { mark: b-open },
+          open: true,
+          upsertIds: [b-title],
+          drawMs: 900,
+        }
+      - {
+          id: draw-b-top,
+          type: whiteboard.apply,
+          at: { mark: b-top },
+          upsertIds: [b-top, b-top-t],
+          drawMs: 900,
+        }
+      - {
+          id: draw-b-left,
+          type: whiteboard.apply,
+          at: { mark: b-left },
+          upsertIds: [b-al, b-left, b-l1, b-l2],
+          drawMs: 1400,
+        }
+      - {
+          id: draw-b-right,
+          type: whiteboard.apply,
+          at: { mark: b-right },
+          upsertIds: [b-ar, b-right, b-r1, b-r2],
+          drawMs: 1400,
+        }
+      - {
+          id: draw-b-ans,
+          type: whiteboard.apply,
+          at: { mark: b-ans },
+          upsertIds: [b-ans-box, b-ans1, b-ans2],
+          drawMs: 1300,
+        }
+      - {
+          id: pt-b-right,
+          type: whiteboard.point,
+          at: { mark: b-back },
+          target: { assetId: b-right },
+        }
+
+  - id: hat-check-linearity
+    chapter: "ဦးထုပ် ၃ လုံး ပဟေဠိ — Linearity of Expectation ဖြတ်လမ်း"
+    narration: >-
+      [[mark:h-open]] အခု ကျပန်း ရွေးချယ်မှု သုံးတဲ့ Randomized Algorithm တွေရဲ့ အစွမ်းအထက်ဆုံး ဖြတ်လမ်းကို
+      ဦးထုပ် ၃ လုံးနဲ့ ကြည့်ရအောင်။ ဧည့်သည် ၃ ယောက် ဦးထုပ်တွေ ရောနှောပြီး ကျပန်း ပြန်ယူကြရင်၊
+      ပျမ်းမျှ ဘယ်နှယောက် ကိုယ့်ဦးထုပ် ပြန်ရမလဲ။
+      [[mark:h-list]] ဖြစ်နိုင်တာ ၆ မျိုးလုံး ချရေးကြည့်မယ် — ၃ ယောက်လုံး မှန်တာ ၁ မျိုး၊ ၁ ယောက် မှန်တာ ၃ မျိုး၊
+      တစ်ယောက်မှ မမှန်တာ ၂ မျိုး။
+      [[mark:h-avg]] အားလုံးပေါင်း ၆ ကို ၆ မျိုးနဲ့ စားလိုက်တော့ ပျမ်းမျှ ၁ ယောက် ကွက်တိ ထွက်တယ်။
+      [[mark:h-short]] ဒါပေမဲ့ လူ တစ်သန်း ဆိုရင် ဘယ်လို တွက်မလဲ။ တစ်ယောက်ချင်းပဲ ခွဲကြည့်လိုက်ပါ —
+      ပထမလူ ကိုယ့်ဦးထုပ် ရနိုင်ခြေက ၃ ပုံ ၁ ပုံ။ ဒုတိယလူလည်း ၃ ပုံ ၁ ပုံ။ တတိယလူလည်း ၃ ပုံ ၁ ပုံ။
+      ၃ ခု ပေါင်းလိုက်တော့ ၁ ယောက် ကွက်တိ — လူ n ယောက် ဖြစ်ဖြစ် n times 1 over n ညီမျှ ၁ ယောက်တိတိပဲ။
+      [[mark:h-lin]] အံ့ဩစရာက တစ်ယောက် ကိုယ့်ဦးထုပ် ယူလိုက်ရင် နောက်လူအတွက် ကျန်တဲ့ဦးထုပ်တွေ
+      ပြောင်းသွားပေမဲ့ — ဆိုလိုတာက အချင်းချင်း မှီခို Dependent ဖြစ်နေပေမဲ့ — အကြိမ်များစွာ စမ်းရင် ရမယ့်
+      ပျမ်းမျှ မျှော်မှန်းတန်ဖိုး Expectation တွေကိုတော့ ဒီအတိုင်း တန်းပေါင်းခွင့် ရှိပါတယ်။
+      Linearity ဆိုတာ တစ်ခုချင်းစီကို ရိုးရိုးလေး တိုက်ရိုက်ပေါင်းချလို့ ရတဲ့ ဂုဏ်သတ္တိမို့ Linearity of Expectation လို့ ခေါ်ပါတယ်။
+      [[mark:open-lab]] ကဲ — အခု ညာဘက်က လက်တွေ့ စမ်းသပ်ခန်း Hat-Check Lab ကို ဖွင့်ပြီး ဦးထုပ် ၈ လုံးကို အကြိမ် ၂,၀၀၀
+      ကျပန်း ဝေကြည့်မယ် — ပျမ်းမျှက 1.00 နား တကယ် ကပ်မကပ် မျက်မြင် စစ်ကြည့်ရအောင်။
+    sources:
+      - {
+          title: "CLRS 4th ed. — §5.2 (Indicator Random Variables)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+      - {
+          title: "Mitzenmacher & Upfal — Probability and Computing, Ch. 2",
+          url: "https://www.cambridge.org/core/books/probability-and-computing/149C9E549093C6198A690E7478F4258B",
+        }
+    actions:
+      - {
+          id: draw-h-title,
+          type: whiteboard.apply,
+          at: { mark: h-open },
+          clear: true,
+          upsertIds: [h-title],
+          drawMs: 900,
+        }
+      - {
+          id: draw-h-list,
+          type: whiteboard.apply,
+          at: { mark: h-list },
+          upsertIds: [h-list1],
+          drawMs: 1100,
+        }
+      - {
+          id: draw-h-avg,
+          type: whiteboard.apply,
+          at: { mark: h-avg },
+          upsertIds: [h-avg],
+          drawMs: 900,
+        }
+      - {
+          id: draw-h-short,
+          type: whiteboard.apply,
+          at: { mark: h-short },
+          upsertIds: [h-short, h-s1, h-s2],
+          drawMs: 1400,
+        }
+      - {
+          id: draw-h-lin,
+          type: whiteboard.apply,
+          at: { mark: h-lin },
+          upsertIds: [h-lin-box, h-lin1, h-lin2],
+          drawMs: 1400,
+        }
+      - { id: close-wb, type: whiteboard.apply, at: { mark: open-lab }, open: false }
+      - id: wait-ready
+        type: runtime.waitForReady
+        at: { mark: open-lab }
+        timeoutMs: 30000
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: open-preview
+        type: preview.open
+        at: { afterAction: wait-ready }
+        timeoutMs: 10000
+        mode: docked
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: expect-lab
+        type: expect.preview
+        at: { afterAction: open-preview }
+        timeoutMs: 5000
+        target: { by: testId, value: lab-title }
+        textContains: "Hat-Check"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: collapse-dock
+        type: runtime.collapseDock
+        at: { afterAction: expect-lab }
+
+  - id: live-hat-sim
+    chapter: "လက်တွေ့ Lab — ဦးထုပ် ၈ လုံး အကြိမ် ၂,၀၀၀ ဝေကြည့်ခြင်း"
+    narration: >-
+      ညာဘက်မှာ ဧည့်သည် ၈ ယောက်အတွက် စမ်းကြည့်မယ်။
+      [[mark:l-one]] Shuffle 1 Time — တစ်ကြိမ် ကျပန်းမွှေဝေတဲ့ ခလုတ်ကို နှိပ်ကြည့်ပါ — တစ်ခါတလေ ၀ ယောက်၊ တစ်ခါတလေ ၂ ယောက် မှန်တတ်တယ်။
+      [[mark:l-many]] အခု Run 2,000 Shuffles ကို နှိပ်ပြီး အကြိမ် ၂,၀၀၀ ပျမ်းမျှ ရှာကြည့်ရအောင်။
+      [[mark:l-sim]] စမ်းသပ်မှု ပျမ်းမျှ Sim Avg ကို ကြည့်လိုက်ပါ — အကြိမ် ၂,၀၀၀ ပျမ်းမျှက 1.00 နားမှာ ကွက်တိ ကပ်နေပါတယ်။
+      [[mark:l-m1]] အခု Check Shortcut — ဖြတ်လမ်းစစ်တဲ့ ခလုတ် နှိပ်ကြည့်တော့ code မဖြည့်ရသေးလို့ ၀ ပဲ ထွက်နေသေးတယ်။
+      [[mark:l-sel]] ဘယ်ဘက် algorithm ဖိုင်ထဲက expectedHatMatches ကို ကြည့်ပါ။
+      [[mark:l-type]] ဧည့်သည် တစ်ယောက်ချင်းစီရဲ့ 1 over n ကို n ခါ ထပ်ပေါင်းပေးတဲ့ စာကြောင်း ၃ ကြောင်း ထည့်လိုက်မယ်။
+      ပြီးရင် အဲဒီ ပေါင်းလဒ်ကို ပြန်ပေးလိုက်မယ်။
+      [[mark:l-m2]] ကဲ၊ Check Shortcut ပြန်နှိပ်ကြည့်ရအောင်။
+      [[mark:l-ok]] Math E of X က 1.00 ကွက်တိ ထွက်လာပြီး၊ အကြိမ် ၂,၀၀၀ စမ်းထားတဲ့ ရလဒ်နဲ့ တစ်ထပ်တည်း
+      ကိုက်ညီသွားပါပြီ။
+    sources:
+      - {
+          title: "CLRS 4th ed. §5.2 · Mitzenmacher & Upfal Ch. 2",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - id: click-one
+        type: preview.click
+        at: { mark: l-one }
+        timeoutMs: 5000
+        target: { by: testId, value: btn-one }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-one
+        type: expect.preview
+        at: { afterAction: click-one }
+        timeoutMs: 5000
+        target: { by: testId, value: sim-badge }
+        textContains: "1 trial"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-many
+        type: preview.click
+        at: { mark: l-many }
+        timeoutMs: 5000
+        target: { by: testId, value: btn-many }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-many
+        type: expect.preview
+        at: { afterAction: click-many }
+        timeoutMs: 5000
+        target: { by: testId, value: sim-badge }
+        textContains: "2,000 trials"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - {
+          id: pt-sim,
+          type: preview.point,
+          at: { mark: l-sim },
+          target: { by: testId, value: stat-sim },
+        }
+      - id: click-m1
+        type: preview.click
+        at: { mark: l-m1 }
+        timeoutMs: 5000
+        target: { by: testId, value: btn-math }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-stub
+        type: expect.preview
+        at: { afterAction: click-m1 }
+        timeoutMs: 5000
+        target: { by: testId, value: stat-exact }
+        textContains: "STUB"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: sel-exp
+        type: editor.select
+        at: { mark: l-sel }
+        target:
+          file: algorithm.js
+          text: "export function expectedHatMatches(n = GUESTS) {"
+          occurrence: 1
+      - id: type-exp
+        type: editor.type
+        at: { mark: l-type }
+        cadence: line-by-line
+        target:
+          file: algorithm.js
+          after: "export function expectedHatMatches(n = GUESTS) {\n"
+          occurrence: 1
+        text: |
+          let total = 0;
+          for (let i = 0; i < n; i += 1) total += 1 / n;
+          return total;
+      - id: expect-reload
+        type: expect.preview
+        at: { afterAction: type-exp }
+        timeoutMs: 8000
+        target: { by: testId, value: lab-title }
+        textContains: "Hat-Check"
+        retry: { maxAttempts: 3, delayMs: 500 }
+      - id: click-m2
+        type: preview.click
+        at: { mark: l-m2 }
+        timeoutMs: 5000
+        target: { by: testId, value: btn-math }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-1
+        type: expect.preview
+        at: { afterAction: click-m2 }
+        timeoutMs: 5000
+        target: { by: testId, value: stat-exact }
+        textContains: "1.00"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - {
+          id: pt-ok,
+          type: preview.point,
+          at: { mark: l-ok },
+          target: { by: testId, value: stat-exact },
+        }
+
+  - id: try-and-wrap
+    chapter: "ကိုယ်တိုင် စမ်းကြည့်ပြီး ပြန်ချုပ်ရရင်"
+    narration: >-
+      [[mark:w-try]] အခု ခဏ ရပ်ထားပြီး၊ GUESTS ကို ၈ ကနေ ၅၀ ပြောင်းပြီး ၂,၀၀၀ ကြိမ် ပြန်ဝေကြည့်ပါ။
+      ဧည့်သည် ၅၀ ဖြစ်သွားလည်း ပျမ်းမျှက 1.00 နားမှာပဲ နေတာ ကိုယ်တိုင် မြင်ရပါလိမ့်မယ်။
+      [[mark:w-wrap]] ဒါဆို ပြန်ချုပ်ရရင်၊ Alert လို ဖြစ်နိုင်ခြေတွေကို ၁၀,၀၀၀ ဇယားလေး ချရေးရင် အမှန်ကို
+      တန်းမြင်ရပြီး၊ ရှုပ်ထွေးတဲ့ ပျမ်းမျှတွေကိုတော့ တစ်ခုချင်း ခွဲတွက်ပြီး တန်းပေါင်းနိုင်တဲ့ Linearity of Expectation
+      နဲ့ စက္ကန့်ပိုင်းအတွင်း ဖြေရှင်းနိုင်ပါတယ်။ နောက် သင်ခန်းစာမှာတော့ နာရီဒိုင်ခွက် သင်္ချာကို ဆက်ကြည့်မယ်။
+    sources:
+      - {
+          title: "MIT 6.042J Ch. 16–18 · CLRS §5.2",
+          url: "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
+        }
+    actions:
+      - id: sel-try
+        type: editor.select
+        at: { mark: w-try }
+        target:
+          file: algorithm.js
+          text: "export const GUESTS = 8;"
+          occurrence: 1
+      - id: expect-file-exp
+        type: expect.file
+        at: { afterAction: sel-try }
+        path: algorithm.js
+        contains: "for (let i = 0; i < n; i += 1) total += 1 / n;"
+
+checks:
+  - { type: timing.p95Ms, max: 300 }

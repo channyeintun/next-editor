@@ -1,0 +1,618 @@
+# Algorithm Analysis & Design (Burmese) — Module 0 · Lesson 00i:
+# Vectors, Dot Product ("Same Direction Score") & Half-Space Fences
+#
+# Pedagogy: Concrete 2D arrow pairs on whiteboard (same > 0, 90° = 0, opposite < 0) ->
+# Progressive 3-frame 2D Fence SVG (line -> perpendicular arrow -> convex polygon!) ->
+# Clean Interactive Arrow & Fence Tester Lab.
+#
+# Primary Book Sources:
+#   - Gilbert Strang, Introduction to Linear Algebra, Ch. 1 (Vectors & Dot Products)
+#   - Dasgupta, Papadimitriou & Vazirani (DPV), Ch. 7 (Linear Programming Geometry)
+#
+# Validate with:
+#   bun scripts/studio-director.ts src/studio/scripts/algo-00i-vectors-dot-halfspaces.yaml
+#   bun scripts/studio-compile-check.ts src/studio/scripts/algo-00i-vectors-dot-halfspaces.yaml
+#   bun scripts/studio-verify-lesson.ts src/studio/scripts/algo-00i-vectors-dot-halfspaces.yaml
+schemaVersion: 1
+
+lesson:
+  slug: algo-00i-vectors-dot-halfspaces
+  title: "Module 0 · Lesson 00i: မြားတွေနဲ့ နေရာခွဲခြင်း — Vectors၊ Dot Product နဲ့ Half-Spaces"
+  locale: my-MM
+  workspace:
+    lessonType: javascript
+    name: Module 0 (00i) — 2D Arrow & Fence Tester Lab
+    entryFilePath: algorithm.js
+    files:
+      package.json: |
+        {
+          "name": "algo-00i-vectors-dot-halfspaces",
+          "private": true,
+          "version": "1.0.0",
+          "type": "module",
+          "scripts": {
+            "dev": "vite --host 0.0.0.0 --port 5173 --strictPort"
+          },
+          "devDependencies": {
+            "vite": "5.4.21"
+          }
+        }
+      index.html: |
+        <!doctype html>
+        <html lang="my">
+          <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>00i · 2D Arrow &amp; Fence Tester Lab</title>
+            <link rel="stylesheet" href="/style.css" />
+          </head>
+          <body>
+            <main class="shell">
+              <header class="head">
+                <h1 data-testid="lab-title">2D Arrow &amp; Fence Tester</h1>
+                <p class="sub">Dot Product နဲ့ 3x + 2y ≤ 18 ခြံစည်းရိုး အတွင်း/အပြင် စစ်မယ်</p>
+              </header>
+
+              <section class="card" data-testid="fence-card">
+                <div class="card-head">
+                  <span class="label">1. Fence Check: 3x + 2y ≤ 18</span>
+                  <span class="badge" data-testid="fence-badge">Ready</span>
+                </div>
+                <div class="readouts">
+                  <div class="stat" data-testid="stat-pt">Point: <strong>(2, 6)</strong></div>
+                  <div class="stat" data-testid="stat-score">Score 3x+2y: <strong>—</strong></div>
+                </div>
+                <div class="controls">
+                  <button type="button" class="btn gold" data-testid="btn-in">Test (2, 6)</button>
+                  <button type="button" class="btn quiet" data-testid="btn-out">Test (5, 4)</button>
+                </div>
+                <p class="note" data-testid="fence-note">algorithm.js ထဲက dotProduct() ကို ဖြည့်ပြီး စမ်းကြည့်ပါ။</p>
+              </section>
+            </main>
+            <script type="module" src="/main.js"></script>
+          </body>
+        </html>
+      style.css: |
+        * { box-sizing: border-box; }
+        body {
+          margin: 0;
+          background: #0b101b;
+          color: #f3efe6;
+          font-family: "Noto Sans Myanmar", system-ui, -apple-system, sans-serif;
+        }
+        .shell {
+          max-width: 440px;
+          margin: 0 auto;
+          padding: 14px;
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+        }
+        .head h1 { margin: 0; font-size: 18px; color: #f6c453; }
+        .sub { margin: 2px 0 0; font-size: 12.5px; color: #9fb0c8; }
+        .card {
+          background: #131b2c;
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          border-radius: 14px;
+          padding: 12px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+        .card-head {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 8px;
+        }
+        .label { font-size: 12px; font-weight: 700; color: #cbd5e1; }
+        .badge {
+          font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+          font-size: 11px;
+          font-weight: 700;
+          padding: 3px 9px;
+          border-radius: 999px;
+          background: rgba(246, 196, 83, 0.14);
+          color: #f6c453;
+          border: 1px solid rgba(246, 196, 83, 0.35);
+        }
+        .badge.ok { background: rgba(95, 211, 167, 0.14); color: #5fd3a7; border-color: rgba(95, 211, 167, 0.4); }
+        .badge.bad { background: rgba(232, 122, 106, 0.16); color: #f48b7c; border-color: rgba(232, 122, 106, 0.45); }
+        .readouts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .stat {
+          background: #0d1422;
+          border: 1px solid rgba(255, 255, 255, 0.08);
+          border-radius: 9px;
+          padding: 9px;
+          font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+          font-size: 11.5px;
+          color: #9fb0c8;
+        }
+        .stat strong { color: #5fd3a7; }
+        .stat.bad strong { color: #f48b7c; }
+        .controls { display: flex; gap: 8px; }
+        .btn {
+          flex: 1;
+          border-radius: 9px;
+          padding: 7px 10px;
+          font-size: 11.5px;
+          font-weight: 700;
+          cursor: pointer;
+          border: 1px solid transparent;
+        }
+        .btn.gold { background: #f6c453; color: #0b101b; }
+        .btn.quiet { background: rgba(110, 181, 255, 0.12); color: #93c5fd; border-color: rgba(110, 181, 255, 0.3); }
+        .note { margin: 0; font-size: 12px; color: #cbd5e1; line-height: 1.45; }
+      algorithm.js: |
+        // Lesson 00i: Dot Product & Half-Space Fence (3x + 2y <= 18)
+        export const NORMAL = [3, 2];
+        export const LIMIT = 18;
+
+        // Dot product of two 2D arrows [a0, a1] and [b0, b1]: a0*b0 + a1*b1
+        export function dotProduct(a, b) {
+          return 0;
+        }
+
+        export function checkFence(point) {
+          const score = dotProduct(NORMAL, point);
+          return { score, allowed: score <= LIMIT };
+        }
+      main.js: |
+        import { LIMIT, checkFence } from "./algorithm.js";
+
+        const badge = document.querySelector('[data-testid="fence-badge"]');
+        const statPt = document.querySelector('[data-testid="stat-pt"]');
+        const statScore = document.querySelector('[data-testid="stat-score"]');
+        const fenceNote = document.querySelector('[data-testid="fence-note"]');
+
+        function testPoint(pt) {
+          const { score, allowed } = checkFence(pt);
+          statPt.innerHTML = `Point: <strong>(${pt[0]}, ${pt[1]})</strong>`;
+          if (score === 0 && (pt[0] !== 0 || pt[1] !== 0)) {
+            badge.className = "badge";
+            badge.textContent = "STUB (0)";
+            statScore.className = "stat bad";
+            statScore.innerHTML = "Score: <strong>0 (STUB)</strong>";
+            fenceNote.textContent = "dotProduct() က 0 ပြန်နေသေးတယ် — algorithm.js မှာ ဖြည့်ရေးပါ။";
+            return;
+          }
+          badge.className = allowed ? "badge ok" : "badge bad";
+          badge.textContent = allowed ? "ALLOWED ✓" : "FORBIDDEN ✗";
+          statScore.className = allowed ? "stat" : "stat bad";
+          statScore.innerHTML = `Score: <strong>${score} ${allowed ? "≤" : ">"} ${LIMIT}</strong>`;
+          fenceNote.textContent = allowed
+            ? `(${pt[0]}, ${pt[1]}) က ${score} ≤ ${LIMIT} ဖြစ်လို့ ခွင့်ပြုဘက်ခြမ်းထဲ ဝင်တယ်!`
+            : `(${pt[0]}, ${pt[1]}) က ${score} > ${LIMIT} ဖြစ်လို့ ခြံစည်းရိုး အပြင်ဘက် ရောက်နေပြီ!`;
+        }
+
+        document.querySelector('[data-testid="btn-in"]').addEventListener("click", () => testPoint([2, 6]));
+        document.querySelector('[data-testid="btn-out"]').addEventListener("click", () => testPoint([5, 4]));
+      study-notes.md: |
+        # Lesson 00i Notes — Vectors, Dot Product & Half-Spaces
+
+        - **Vector:** A 2D step `(right, up)` drawn as an arrow.
+        - **Dot Product:** $a \cdot b = a_1 b_1 + a_2 b_2$:
+          - $> 0$: pointing in a similar direction
+          - $= 0$: perpendicular ($90^\circ$)
+          - $< 0$: pointing opposite ways
+        - **Half-Space:** $a \cdot x \le b$ cuts space cleanly in half; intersecting fences forms a **Convex Polygon** with no dead-end local peaks (foundation of Linear Programming!).
+
+  slides:
+    # Progressive 3-frame 2D Fence -> Normal Arrow -> Convex Polygon
+    - id: hs-1
+      contentType: html
+      name: "Half-Space — Step 1: One Line Cuts the Map in Two"
+      content: |
+        <div style="width:100vw;height:100vh;margin:0;background:#0b101b;overflow:hidden;">
+          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;font-family:'Noto Sans Myanmar',system-ui,sans-serif;">
+            <rect width="1280" height="720" fill="#0b101b"/>
+            <text x="640" y="84" text-anchor="middle" fill="#f3efe6" font-size="38" font-weight="800">3x + 2y ≤ 18 — မျဉ်းတစ်ကြောင်းက မြေပုံကို ၂ ခြမ်း ခွဲပေး</text>
+
+            <g transform="translate(310, 130)">
+              <line x1="60" y1="470" x2="620" y2="470" stroke="rgba(255,255,255,0.35)" stroke-width="3"/>
+              <line x1="60" y1="40" x2="60" y2="470" stroke="rgba(255,255,255,0.35)" stroke-width="3"/>
+              <text x="636" y="476" fill="#9fb0c8" font-size="22" font-family="ui-monospace,monospace">x</text>
+              <text x="52" y="26" fill="#9fb0c8" font-size="22" font-family="ui-monospace,monospace">y</text>
+
+              <!-- Allowed half shaded green -->
+              <polygon points="60,470 500,470 60,70" fill="rgba(95,211,167,0.16)"/>
+              <line x1="60" y1="70" x2="500" y2="470" stroke="#b89cf7" stroke-width="5"/>
+
+              <text x="195" y="360" text-anchor="middle" fill="#5fd3a7" font-size="28" font-weight="800">ခွင့်ပြုဘက်ခြမ်း (≤ 18)</text>
+              <text x="470" y="190" text-anchor="middle" fill="#f48b7c" font-size="26" font-weight="700">တားမြစ်ဘက် (&gt; 18)</text>
+            </g>
+
+            <text x="640" y="668" text-anchor="middle" fill="#cbd5e1" font-size="25">ဒီလို မျဉ်းဖြတ်ထားတဲ့ တစ်ခြမ်းကို Half-Space လို့ ခေါ်ပါတယ်</text>
+          </svg>
+        </div>
+
+    - id: hs-2
+      contentType: html
+      name: "Half-Space — Step 2: Arrow (3, 2) Points Straight Out at 90 Degrees"
+      content: |
+        <div style="width:100vw;height:100vh;margin:0;background:#0b101b;overflow:hidden;">
+          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;font-family:'Noto Sans Myanmar',system-ui,sans-serif;">
+            <rect width="1280" height="720" fill="#0b101b"/>
+            <text x="640" y="84" text-anchor="middle" fill="#f6c453" font-size="38" font-weight="800">မြား (3, 2) က ခြံစည်းရိုးနဲ့ ထောင့်မှန် 90° ထွက်နေတယ်</text>
+
+            <g transform="translate(310, 130)">
+              <line x1="60" y1="470" x2="620" y2="470" stroke="rgba(255,255,255,0.35)" stroke-width="3"/>
+              <line x1="60" y1="40" x2="60" y2="470" stroke="rgba(255,255,255,0.35)" stroke-width="3"/>
+              <polygon points="60,470 500,470 60,70" fill="rgba(95,211,167,0.14)"/>
+              <line x1="60" y1="70" x2="500" y2="470" stroke="#b89cf7" stroke-width="5"/>
+
+              <!-- Normal vector arrow (3, 2) pointing up-right perpendicular -->
+              <line x1="280" y1="270" x2="410" y2="160" stroke="#f6c453" stroke-width="6" stroke-linecap="round"/>
+              <polygon points="422,150 396,154 410,174" fill="#f6c453"/>
+              <text x="440" y="156" fill="#f6c453" font-size="28" font-weight="800" font-family="ui-monospace,monospace">a = (3, 2) ⊥</text>
+              <text x="440" y="196" fill="#f48b7c" font-size="22">တားမြစ်ဘက်ကို ညွှန်!</text>
+            </g>
+
+            <text x="640" y="668" text-anchor="middle" fill="#cbd5e1" font-size="25">Dot Product score ကြီးလေ မြားဘက်ကို ကျော်ထွက်ပြီး ၁၈ ကျော်လေပါပဲ</text>
+          </svg>
+        </div>
+
+    - id: hs-3
+      contentType: html
+      name: "Half-Space — Step 3: Multiple Fences Form a Convex Polygon"
+      content: |
+        <div style="width:100vw;height:100vh;margin:0;background:#0b101b;overflow:hidden;">
+          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;font-family:'Noto Sans Myanmar',system-ui,sans-serif;">
+            <rect width="1280" height="720" fill="#0b101b"/>
+            <text x="640" y="84" text-anchor="middle" fill="#5fd3a7" font-size="38" font-weight="800">ခြံစည်းရိုးတွေ ထပ်ဖြတ်လိုက်ရင် Convex ဧရိယာ ဖြစ်လာ!</text>
+
+            <g transform="translate(310, 130)">
+              <line x1="60" y1="470" x2="620" y2="470" stroke="rgba(255,255,255,0.35)" stroke-width="3"/>
+              <line x1="60" y1="40" x2="60" y2="470" stroke="rgba(255,255,255,0.35)" stroke-width="3"/>
+
+              <!-- Convex polygon (0,0)-(4,0)-(4,3)-(2,6)-(0,6) -->
+              <polygon points="60,470 353,470 353,337 207,203 60,203" fill="rgba(95,211,167,0.22)" stroke="#5fd3a7" stroke-width="4"/>
+              <line x1="60" y1="70" x2="500" y2="470" stroke="#b89cf7" stroke-width="3" stroke-dasharray="8 5"/>
+
+              <circle cx="207" cy="203" r="11" fill="#f6c453"/>
+              <text x="230" y="196" fill="#f6c453" font-size="26" font-weight="800" font-family="ui-monospace,monospace">(2, 6) ထောင့်အမြင့်ဆုံး!</text>
+              <text x="196" y="382" text-anchor="middle" fill="#5fd3a7" font-size="26" font-weight="800">Convex Polygon</text>
+            </g>
+
+            <text x="640" y="668" text-anchor="middle" fill="#5fd3a7" font-size="25">ချိုင့်ခွက် မရှိလို့ အမြင့်ဆုံး ထောင့်ကို တိုက်ရိုက် ရှာနိုင် (Linear Programming!)</text>
+          </svg>
+        </div>
+
+  whiteboardAssets:
+    # ---- Board 1: What Is a Vector & What Does Dot Product Measure? ----
+    - {
+        id: v-title,
+        kind: text,
+        x: 265,
+        y: 158,
+        width: 810,
+        height: 48,
+        text: "Dot Product = မြား ၂ ချောင်း ဘယ်လောက် တူလဲ?",
+        fontSize: 34,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: v-def,
+        kind: text,
+        align: center,
+        x: 270,
+        y: 222,
+        width: 790,
+        height: 40,
+        text: "a · b  =  a₁×b₁ + a₂×b₂",
+        fontSize: 32,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: v-b1,
+        kind: rectangle,
+        x: 265,
+        y: 288,
+        width: 800,
+        height: 82,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: v-t1,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 310,
+        width: 800,
+        height: 38,
+        text: "တူညီဘက်:  (2, 1) · (3, 1) = 6 + 1 = +7  (> 0)",
+        fontSize: 28,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: v-b2,
+        kind: rectangle,
+        x: 265,
+        y: 392,
+        width: 800,
+        height: 82,
+        rounded: true,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: v-t2,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 414,
+        width: 800,
+        height: 38,
+        text: "ထောင့်မှန် 90°:  (1, 0) · (0, 1) = 0 + 0 = 0",
+        fontSize: 28,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: v-b3,
+        kind: rectangle,
+        x: 265,
+        y: 496,
+        width: 800,
+        height: 82,
+        rounded: true,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: v-t3,
+        kind: text,
+        align: center,
+        x: 265,
+        y: 518,
+        width: 800,
+        height: 38,
+        text: "ဆန့်ကျင်ဘက်:  (2, 1) · (−2, −1) = −5  (< 0)",
+        fontSize: 28,
+        strokeColor: "#e03131",
+      }
+
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 9635
+
+runtime:
+  kind: webcontainer
+  adapterVersion: 1
+  defaultMode: live
+  initCommand: pnpm install
+  runCommand: pnpm dev
+  expectedPort: 5173
+  environment: {}
+
+scenes:
+  - id: dot-product-meaning
+    chapter: "Vector နဲ့ Dot Product — မြား ၂ ချောင်း ဦးတည်ချက် တူမတူ တိုင်းနည်း"
+    narration: >-
+      [[mark:v-open]] Vector ဆိုတဲ့ စကားလုံးက နားထောင်ရတာ ခက်သလို ထင်ရပေမဲ့ တကယ်ကတော့
+      ညာဘက် ဘယ်နှကွက်၊ အပေါ် ဘယ်နှကွက် သွားမလဲ ပြတဲ့ မြားတစ်ချောင်းပါပဲ။
+      [[mark:v-def]] အဲဒီ မြား ၂ ချောင်း တူညီတဲ့ဘက် ညွှန်နေလား ဆိုတာ တိုင်းဖို့ ညာကိန်းချင်း မြှောက်၊
+      အပေါ်ကိန်းချင်း မြှောက်ပြီး ပေါင်းလိုက်ပါတယ်။ အစက်လေး Dot ခံပြီး မြှောက်ပေါင်းတာ — Product — မို့ Dot Product လို့ ခေါ်ပါတယ်။
+      [[mark:v-same]] ဥပမာ ကြည့်မယ် — 2 comma 1 နဲ့ 3 comma 1 က ဦးတည်ချက် တူနေလို့ ၆ နဲ့ ၁ ပေါင်း ၇ —
+      အပေါင်းဂဏန်း ထွက်ပါတယ်။
+      [[mark:v-90]] 1 comma 0 နဲ့ 0 comma 1 ကျတော့ ထောင့်မှန် 90 degrees ကျနေလို့ Dot Product က သုည ကွက်တိ ဖြစ်သွားတယ်။
+      [[mark:v-opp]] 2 comma 1 နဲ့ minus 2 comma minus 1 လို ဆန့်ကျင်ဘက် ညွှန်နေရင်တော့ အနုတ် minus 5 ထွက်ပါတယ်။
+      AI Vector Search တွေမှာ စာကြောင်း ၂ ကြောင်း အဓိပ္ပာယ် တူမတူ တိုင်းတာလည်း ဒီ Dot Product ပါပဲ။
+    sources:
+      - {
+          title: "Gilbert Strang — Introduction to Linear Algebra, Ch. 1 (Dot Products)",
+          url: "https://math.mit.edu/~gs/linearalgebra/",
+        }
+    actions:
+      - id: start-runtime
+        type: runtime.start
+        at: { mark: v-open }
+        timeoutMs: 45000
+        retry: { maxAttempts: 2, delayMs: 500 }
+      - {
+          id: draw-v-title,
+          type: whiteboard.apply,
+          at: { mark: v-open },
+          open: true,
+          upsertIds: [v-title],
+          drawMs: 900,
+        }
+      - {
+          id: draw-v-def,
+          type: whiteboard.apply,
+          at: { mark: v-def },
+          upsertIds: [v-def],
+          drawMs: 800,
+        }
+      - {
+          id: draw-v-1,
+          type: whiteboard.apply,
+          at: { mark: v-same },
+          upsertIds: [v-b1, v-t1],
+          drawMs: 1100,
+        }
+      - {
+          id: draw-v-2,
+          type: whiteboard.apply,
+          at: { mark: v-90 },
+          upsertIds: [v-b2, v-t2],
+          drawMs: 1100,
+        }
+      - {
+          id: draw-v-3,
+          type: whiteboard.apply,
+          at: { mark: v-opp },
+          upsertIds: [v-b3, v-t3],
+          drawMs: 1100,
+        }
+
+  - id: halfspace-fences
+    chapter: "Half-Space ခြံစည်းရိုးများ — မျဉ်းဖြောင့်ကနေ Convex Polygon ဆီ"
+    narration: >-
+      [[mark:h1-open]] အခု အဲဒီ Dot Product ကို မြေပုံပေါ်မှာ ခြံစည်းရိုး ခတ်ကြည့်ရအောင်။
+      [[mark:h1-pt]] 3 x plus 2 y less than or equal 18 ဆိုတာ မျဉ်းဖြောင့် တစ်ကြောင်းနဲ့ မြေပုံကို
+      ခွင့်ပြုဘက်ခြမ်းနဲ့ တားမြစ်ဘက်ခြမ်း ၂ ခြမ်း ခွဲလိုက်တာပါ။ Half ဆိုတာ တစ်ဝက်၊ Space ဆိုတာ နေရာ —
+      ခွင့်ပြုထားတဲ့ အဲဒီ တစ်ခြမ်းကို Half-Space လို့ ခေါ်ပါတယ်။
+      [[mark:h2-open]] ခြံစည်းရိုး ဂဏန်းဖြစ်တဲ့ 3 comma 2 မြားက ဘယ်ဘက် ညွှန်နေသလဲ ကြည့်ပါ။
+      [[mark:h2-pt]] မျဉ်းနဲ့ ထောင့်မှန် 90 degrees တားမြစ်ဘက်ခြမ်းဆီ တည့်တည့် ညွှန်ထွက်နေပါတယ်။
+      [[mark:h3-open]] အဲဒီလို ခြံစည်းရိုး ၃ ခု၊ ၄ ခု ထပ်ခတ်လိုက်ရင် ဘာပုံ ဖြစ်လာမလဲ။
+      [[mark:h3-pt]] အတွင်းဘက် ချိုင့်ခွက် လုံးဝ မရှိဘဲ ဘယ်နှစ်မှတ်ဆက်ဆက် အထဲမှာပဲ ရှိနေတဲ့ ပုံစံ —
+      အင်္ဂလိပ်လို Convex ဧရိယာ ဖြစ်လာပြီး၊ အကောင်းဆုံး အဖြေက အမြဲ ထောင့်စွန်းတစ်ခုပေါ်မှာပဲ ရှိနေပါတယ်။
+      ကန့်သတ်ချက်တွေကြားက အကောင်းဆုံး အဖြေရှာတဲ့ Linear Programming ရဲ့ ကျောရိုးက ဒါပါပဲ။
+      [[mark:open-lab]] ကဲ — အခု ညာဘက်က လက်တွေ့ စမ်းသပ်ခန်း 2D Fence Tester Lab ကို ဖွင့်ပြီး
+      အမှတ်တွေ ခြံစည်းရိုး အတွင်း ဝင်မဝင် code လေး တစ်ကြောင်း ရေးစမ်းကြည့်ကြရအောင်။
+    sources:
+      - {
+          title: "DPV — Algorithms, Ch. 7 (Linear Programming Geometry)",
+          url: "https://algorithmsbook.com/",
+        }
+    actions:
+      - { id: close-wb, type: whiteboard.apply, at: { mark: h1-open }, open: false }
+      - { id: show-h1, type: slide.show, at: { afterAction: close-wb }, slideId: hs-1 }
+      - { id: pt-h1, type: slide.point, at: { mark: h1-pt }, target: { x: 0.40, y: 0.68 } }
+      - { id: show-h2, type: slide.show, at: { mark: h2-open }, slideId: hs-2 }
+      - { id: pt-h2, type: slide.point, at: { mark: h2-pt }, target: { x: 0.59, y: 0.42 } }
+      - { id: show-h3, type: slide.show, at: { mark: h3-open }, slideId: hs-3 }
+      - { id: pt-h3, type: slide.point, at: { mark: h3-pt }, target: { x: 0.43, y: 0.46 } }
+      - { id: close-h3, type: slide.close, at: { mark: open-lab } }
+      - id: wait-ready
+        type: runtime.waitForReady
+        at: { mark: open-lab }
+        timeoutMs: 30000
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: open-preview
+        type: preview.open
+        at: { afterAction: wait-ready }
+        timeoutMs: 10000
+        mode: docked
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: expect-lab
+        type: expect.preview
+        at: { afterAction: open-preview }
+        timeoutMs: 5000
+        target: { by: testId, value: lab-title }
+        textContains: "Fence Tester"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: collapse-dock
+        type: runtime.collapseDock
+        at: { afterAction: expect-lab }
+
+  - id: live-fence-code
+    chapter: "လက်တွေ့ Lab — Dot Product ရေးပြီး ခြံစည်းရိုး အတွင်း/အပြင် စစ်ခြင်း"
+    narration: >-
+      ညာဘက် Lab မှာ Test 2 comma 6 ခလုတ်ကို နှိပ်ကြည့်မယ်။
+      [[mark:l-stub]] dotProduct မှာ code မဖြည့်ရသေးဘဲ ၀ ပဲ ပြန်ထားသေးလို့ STUB ဖြစ်နေပါတယ်။
+      [[mark:l-sel]] ဘယ်ဘက် algorithm ဖိုင်ထဲက dotProduct ကို ကြည့်ပါ။
+      [[mark:l-type]] a 0 times b 0 plus a 1 times b 1 ဆိုတဲ့ တစ်ကြောင်းတည်း ထည့်ရေးလိုက်မယ်။
+      [[mark:l-in]] ကဲ၊ Test 2 comma 6 ကို ပြန်နှိပ်ကြည့်ရအောင်။
+      [[mark:l-in-ok]] ရလဒ်တန်ဖိုး Score က ၁၈ ဖြစ်ပြီး ၁၈ အောက်မို့ အစိမ်းရောင် ALLOWED — ခွင့်ပြု ဖြစ်သွားပြီ။
+      [[mark:l-out]] အခု Test 5 comma 4 ကို နှိပ်ကြည့်မယ်။
+      [[mark:l-out-ok]] ရလဒ်တန်ဖိုးက ၂၃ ဖြစ်သွားလို့ ၁၈ ကျော်ပြီး ခြံစည်းရိုးအပြင် FORBIDDEN — တားမြစ် ဖြစ်နေတာ တွေ့ရပါပြီ။
+    sources:
+      - {
+          title: "Gilbert Strang Ch. 1 · DPV Ch. 7",
+          url: "https://math.mit.edu/~gs/linearalgebra/",
+        }
+    actions:
+      - id: click-stub
+        type: preview.click
+        at: { mark: l-stub }
+        timeoutMs: 5000
+        target: { by: testId, value: btn-in }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-stub
+        type: expect.preview
+        at: { afterAction: click-stub }
+        timeoutMs: 5000
+        target: { by: testId, value: fence-badge }
+        textContains: "STUB"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: sel-dot
+        type: editor.select
+        at: { mark: l-sel }
+        target:
+          file: algorithm.js
+          text: "export function dotProduct(a, b) {"
+          occurrence: 1
+      - id: type-dot
+        type: editor.type
+        at: { mark: l-type }
+        cadence: line-by-line
+        target:
+          file: algorithm.js
+          after: "export function dotProduct(a, b) {\n"
+          occurrence: 1
+        text: "  return a[0] * b[0] + a[1] * b[1];\n"
+      - id: expect-reload
+        type: expect.preview
+        at: { afterAction: type-dot }
+        timeoutMs: 8000
+        target: { by: testId, value: lab-title }
+        textContains: "Fence Tester"
+        retry: { maxAttempts: 3, delayMs: 500 }
+      - id: click-in
+        type: preview.click
+        at: { mark: l-in }
+        timeoutMs: 5000
+        target: { by: testId, value: btn-in }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-in
+        type: expect.preview
+        at: { afterAction: click-in }
+        timeoutMs: 5000
+        target: { by: testId, value: fence-badge }
+        textContains: "ALLOWED"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - {
+          id: pt-in,
+          type: preview.point,
+          at: { mark: l-in-ok },
+          target: { by: testId, value: stat-score },
+        }
+      - id: click-out
+        type: preview.click
+        at: { mark: l-out }
+        timeoutMs: 5000
+        target: { by: testId, value: btn-out }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-out
+        type: expect.preview
+        at: { afterAction: click-out }
+        timeoutMs: 5000
+        target: { by: testId, value: fence-badge }
+        textContains: "FORBIDDEN"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - {
+          id: pt-out,
+          type: preview.point,
+          at: { mark: l-out-ok },
+          target: { by: testId, value: stat-score },
+        }
+
+  - id: try-and-wrap
+    chapter: "ကိုယ်တိုင် စမ်းကြည့်ပြီး ပြန်ချုပ်ရရင်"
+    narration: >-
+      [[mark:w-try]] အခု ခဏ ရပ်ထားပြီး၊ ကန့်သတ်ချက် LIMIT ကို ၁၈ ကနေ ၂၅ ပြောင်းကြည့်ပါ။
+      Test 5 comma 4 ကို ပြန်နှိပ်လိုက်ရင် ခြံစည်းရိုး ကျယ်သွားလို့ ခွင့်ပြု ALLOWED ဖြစ်သွားတာ မြင်ရပါလိမ့်မယ်။
+      [[mark:w-wrap]] ဒါဆို ပြန်ချုပ်ရရင်၊ Dot Product က မြား ၂ ချောင်း ဘယ်လောက် တူလဲ တိုင်းပေးပြီး၊
+      ခြံစည်းရိုး Half-Space တွေ ထပ်ဖြတ်ရင် အကောင်းဆုံး ထောင့်ကို ရှာနိုင်တဲ့ Convex ဧရိယာ ဖြစ်လာပါတယ်။
+      Module 0 ရဲ့ နောက်ဆုံး သင်ခန်းစာ 00j မှာတော့ 90 degrees လှည့်ပေးတဲ့ Complex Number i ကို ဆက်ကြည့်မယ်။
+    sources:
+      - {
+          title: "Gilbert Strang Ch. 1 · DPV Ch. 7",
+          url: "https://math.mit.edu/~gs/linearalgebra/",
+        }
+    actions:
+      - id: sel-try
+        type: editor.select
+        at: { mark: w-try }
+        target:
+          file: algorithm.js
+          text: "export const LIMIT = 18;"
+          occurrence: 1
+      - id: expect-file-dot
+        type: expect.file
+        at: { afterAction: sel-try }
+        path: algorithm.js
+        contains: "return a[0] * b[0] + a[1] * b[1];"
+
+checks:
+  - { type: timing.p95Ms, max: 300 }

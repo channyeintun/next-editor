@@ -1,0 +1,928 @@
+# Algorithm Analysis & Design (Burmese) — Module 0 · Lesson 00d:
+# Visual Sums — Staircase Pairing, 1x1 Shrinking Square & Shift-and-Subtract
+#
+# Pedagogy: Progressive 3-frame Staircase SVG -> Progressive 3-frame 1x1 Cake Slicer ->
+# Pen-drawn Shift & Subtract (literally striking out cancelled middle terms!) ->
+# Clean Interactive Slicer & O(1) Shortcut Lab.
+#
+# Primary Book Sources:
+#   - Graham, Knuth & Patashnik, Concrete Mathematics (2nd ed.), Ch. 2 (§2.1–2.3)
+#   - CLRS 4th ed., Appendix A (Summations)
+#
+# Validate with:
+#   bun scripts/studio-director.ts src/studio/scripts/algo-00d-sums-staircase-geometric.yaml
+#   bun scripts/studio-compile-check.ts src/studio/scripts/algo-00d-sums-staircase-geometric.yaml
+#   bun scripts/studio-verify-lesson.ts src/studio/scripts/algo-00d-sums-staircase-geometric.yaml
+schemaVersion: 1
+
+lesson:
+  slug: algo-00d-sums-staircase-geometric
+  title: "Module 0 · Lesson 00d: ပုံနဲ့ ပေါင်းနည်း — လှေကား၊ စတုရန်းဖြတ်တမ်းနဲ့ နှစ်ဆတိုး"
+  locale: my-MM
+  workspace:
+    lessonType: javascript
+    name: Module 0 (00d) — Visual Sums & Slicer Lab
+    entryFilePath: algorithm.js
+    files:
+      package.json: |
+        {
+          "name": "algo-00d-sums-staircase-geometric",
+          "private": true,
+          "version": "1.0.0",
+          "type": "module",
+          "scripts": {
+            "dev": "vite --host 0.0.0.0 --port 5173 --strictPort"
+          },
+          "devDependencies": {
+            "vite": "5.4.21"
+          }
+        }
+      index.html: |
+        <!doctype html>
+        <html lang="my">
+          <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>00d · Visual Sums &amp; Slicer Lab</title>
+            <link rel="stylesheet" href="/style.css" />
+          </head>
+          <body>
+            <main class="shell">
+              <header class="head">
+                <h1 data-testid="lab-title">Visual Sums &amp; Slicer Lab</h1>
+                <p class="sub">1×1 စတုရန်းကို ထက်ဝက်ချင်း ဖြတ်ပြီး O(1) ဖြတ်လမ်း စစ်ကြည့်မယ်</p>
+              </header>
+
+              <section class="card" data-testid="slicer-card">
+                <div class="card-head">
+                  <span class="label">1. Cut the 1×1 Square in Half</span>
+                  <span class="badge" data-testid="slice-badge">1 cut · 1/2</span>
+                </div>
+                <svg class="sq-svg" viewBox="0 0 360 148" data-testid="sq-svg"></svg>
+                <div class="stats">
+                  <div class="stat" data-testid="stat-filled">Filled: <strong>0.5000</strong></div>
+                  <div class="stat warn" data-testid="stat-gap">Leftover: <strong>0.5000</strong></div>
+                </div>
+                <div class="controls">
+                  <button type="button" class="btn gold" data-testid="btn-slice">+1 Slice (Cut Half)</button>
+                  <button type="button" class="btn quiet" data-testid="btn-reset">Reset</button>
+                </div>
+              </section>
+
+              <section class="card" data-testid="shortcut-card">
+                <div class="card-head">
+                  <span class="label">2. Loop vs O(1) Formula Check</span>
+                  <button type="button" class="btn gold" data-testid="btn-check">Compare O(1)</button>
+                </div>
+                <div class="stats">
+                  <div class="stat" data-testid="stat-stair">Staircase(100): <strong>—</strong></div>
+                  <div class="stat" data-testid="stat-geo">Geo(1/2, 10): <strong>—</strong></div>
+                </div>
+                <p class="note" data-testid="shortcut-note">algorithm.js ထဲမှာ O(1) ဖြတ်လမ်း ၂ ကြောင်း ဖြည့်ရေးပါ။</p>
+              </section>
+            </main>
+            <script type="module" src="/main.js"></script>
+          </body>
+        </html>
+      style.css: |
+        * { box-sizing: border-box; }
+        body {
+          margin: 0;
+          background: #0b101b;
+          color: #f3efe6;
+          font-family: "Noto Sans Myanmar", system-ui, -apple-system, sans-serif;
+        }
+        .shell {
+          max-width: 440px;
+          margin: 0 auto;
+          padding: 14px;
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+        }
+        .head h1 { margin: 0; font-size: 18px; color: #f6c453; }
+        .sub { margin: 2px 0 0; font-size: 12.5px; color: #9fb0c8; }
+        .card {
+          background: #131b2c;
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          border-radius: 14px;
+          padding: 12px;
+          display: flex;
+          flex-direction: column;
+          gap: 9px;
+        }
+        .card-head {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 8px;
+        }
+        .label { font-size: 12px; font-weight: 700; color: #cbd5e1; }
+        .badge {
+          font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+          font-size: 11px;
+          font-weight: 700;
+          padding: 3px 9px;
+          border-radius: 999px;
+          background: rgba(246, 196, 83, 0.15);
+          color: #f6c453;
+          border: 1px solid rgba(246, 196, 83, 0.35);
+        }
+        .sq-svg {
+          width: 100%;
+          display: block;
+          border-radius: 10px;
+          background: #0d1422;
+          border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .stat {
+          background: #0d1422;
+          border: 1px solid rgba(255, 255, 255, 0.08);
+          border-radius: 9px;
+          padding: 8px;
+          font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+          font-size: 11px;
+          color: #9fb0c8;
+        }
+        .stat strong { color: #5fd3a7; }
+        .stat.warn strong { color: #f6c453; }
+        .stat.bad strong { color: #f48b7c; }
+        .controls { display: flex; gap: 8px; }
+        .btn {
+          flex: 1;
+          border-radius: 9px;
+          padding: 7px 10px;
+          font-size: 11.5px;
+          font-weight: 700;
+          cursor: pointer;
+          border: 1px solid transparent;
+        }
+        .btn.gold { background: #f6c453; color: #0b101b; }
+        .btn.quiet { background: rgba(110, 181, 255, 0.12); color: #93c5fd; border-color: rgba(110, 181, 255, 0.3); }
+        .note { margin: 0; font-size: 12px; color: #cbd5e1; line-height: 1.45; }
+      algorithm.js: |
+        // Lesson 00d: Turning loops into O(1) visual shortcuts
+        export const STAIR_N = 100;
+
+        // Loop version (slow): adds 1 + 2 + ... + n one by one
+        export function loopSumTo(n) {
+          let total = 0;
+          for (let k = 1; k <= n; k += 1) total += k;
+          return total;
+        }
+
+        // O(1) Staircase-to-Rectangle shortcut: n * (n + 1) / 2
+        export function fastSumTo(n) {
+          return 0;
+        }
+
+        // O(1) Shift-and-Subtract shortcut for 1 + r + r^2 + ... + r^(terms-1)
+        export function fastGeoSum(r, terms) {
+          return 0;
+        }
+      main.js: |
+        import { STAIR_N, fastGeoSum, fastSumTo, loopSumTo } from "./algorithm.js";
+
+        const NS = "http://www.w3.org/2000/svg";
+        const sqSvg = document.querySelector('[data-testid="sq-svg"]');
+        const sliceBadge = document.querySelector('[data-testid="slice-badge"]');
+        const statFilled = document.querySelector('[data-testid="stat-filled"]');
+        const statGap = document.querySelector('[data-testid="stat-gap"]');
+        const statStair = document.querySelector('[data-testid="stat-stair"]');
+        const statGeo = document.querySelector('[data-testid="stat-geo"]');
+        const shortcutNote = document.querySelector('[data-testid="shortcut-note"]');
+
+        const COLORS = ["#6eb5ff", "#5fd3a7", "#f6c453", "#b89cf7", "#f48b7c", "#78d9e8"];
+        let cuts = 1;
+
+        function svgEl(tag, attrs, text) {
+          const el = document.createElementNS(NS, tag);
+          for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+          if (text !== undefined) el.textContent = text;
+          return el;
+        }
+
+        function renderSquare() {
+          sqSvg.replaceChildren();
+          const x0 = 18;
+          const y0 = 12;
+          const size = 124;
+          sqSvg.appendChild(
+            svgEl("rect", {
+              x: x0,
+              y: y0,
+              width: size,
+              height: size,
+              rx: 6,
+              fill: "#0b101b",
+              stroke: "rgba(255,255,255,0.22)",
+              "stroke-width": 1.2,
+            }),
+          );
+          let rx = x0;
+          let ry = y0;
+          let rw = size;
+          let rh = size;
+          for (let i = 1; i <= cuts; i += 1) {
+            const vert = i % 2 === 1;
+            const sw = vert ? rw / 2 : rw;
+            const sh = vert ? rh : rh / 2;
+            const col = COLORS[(i - 1) % COLORS.length];
+            sqSvg.appendChild(
+              svgEl("rect", {
+                x: rx + 1,
+                y: ry + 1,
+                width: Math.max(2, sw - 2),
+                height: Math.max(2, sh - 2),
+                rx: 4,
+                fill: col,
+                "fill-opacity": 0.3,
+                stroke: col,
+                "stroke-width": 1.4,
+              }),
+            );
+            if (sw >= 24 && sh >= 18) {
+              sqSvg.appendChild(
+                svgEl(
+                  "text",
+                  {
+                    x: rx + sw / 2,
+                    y: ry + sh / 2 + 4,
+                    "text-anchor": "middle",
+                    fill: "#f3efe6",
+                    "font-size": sw >= 42 ? 12 : 9.5,
+                    "font-weight": 800,
+                    "font-family": "ui-monospace, Menlo, monospace",
+                  },
+                  `1/${2 ** i}`,
+                ),
+              );
+            }
+            if (vert) {
+              rx += sw;
+              rw -= sw;
+            } else {
+              ry += sh;
+              rh -= sh;
+            }
+          }
+          sqSvg.appendChild(
+            svgEl("rect", {
+              x: rx + 1.5,
+              y: ry + 1.5,
+              width: Math.max(3, rw - 3),
+              height: Math.max(3, rh - 3),
+              rx: 3,
+              fill: "rgba(246,196,83,0.12)",
+              stroke: "#f6c453",
+              "stroke-width": 1.4,
+              "stroke-dasharray": "4 3",
+            }),
+          );
+
+          const denom = 2 ** cuts;
+          const numer = denom - 1;
+          const filled = numer / denom;
+          const gap = 1 / denom;
+
+          sqSvg.appendChild(
+            svgEl(
+              "text",
+              {
+                x: 164,
+                y: 44,
+                fill: "#f3efe6",
+                "font-size": 16,
+                "font-weight": 800,
+                "font-family": "ui-monospace, Menlo, monospace",
+              },
+              `${numer}/${denom} = ${filled.toFixed(4)}`,
+            ),
+          );
+          sqSvg.appendChild(
+            svgEl("text", { x: 164, y: 74, fill: "#f6c453", "font-size": 11.5, "font-weight": 700 }, `Empty corner: 1/${denom}`),
+          );
+          sqSvg.appendChild(
+            svgEl("text", { x: 164, y: 102, fill: "#5fd3a7", "font-size": 11, "font-weight": 700 }, "Always strictly < 1.0000!"),
+          );
+
+          sliceBadge.textContent = `${cuts} ${cuts === 1 ? "cut" : "cuts"} · ${numer}/${denom}`;
+          statFilled.innerHTML = `Filled: <strong>${filled.toFixed(4)}</strong>`;
+          statGap.innerHTML = `Leftover: <strong>${gap.toFixed(4)}</strong>`;
+        }
+
+        function runCompare() {
+          const exactStair = loopSumTo(STAIR_N);
+          const gotStair = fastSumTo(STAIR_N);
+          const gotGeo = fastGeoSum(0.5, 10);
+          const okStair = gotStair === exactStair;
+          const okGeo = Math.abs(gotGeo - 1.998046875) < 1e-4;
+
+          statStair.className = okStair ? "stat" : "stat bad";
+          statStair.innerHTML = `Stair(${STAIR_N}): <strong>${gotStair > 0 ? gotStair : "0 (STUB)"}</strong>`;
+          statGeo.className = okGeo ? "stat" : "stat bad";
+          statGeo.innerHTML = `Geo(½,10): <strong>${gotGeo > 0 ? gotGeo.toFixed(4) : "0 (STUB)"}</strong>`;
+          shortcutNote.textContent =
+            okStair && okGeo
+              ? `Loop မပတ်ဘဲ ၁ ချက်တည်းနဲ့ 1..${STAIR_N} = ${gotStair} နဲ့ Geo = ${gotGeo.toFixed(4)} ကွက်တိ မှန်ပြီ!`
+              : "Stub က 0 ပြန်နေတယ် — algorithm.js ထဲမှာ fastSumTo နဲ့ fastGeoSum ကို ဖြည့်ပါ။";
+        }
+
+        document.querySelector('[data-testid="btn-slice"]').addEventListener("click", () => {
+          cuts = cuts >= 6 ? 1 : cuts + 1;
+          renderSquare();
+        });
+        document.querySelector('[data-testid="btn-reset"]').addEventListener("click", () => {
+          cuts = 1;
+          renderSquare();
+        });
+        document.querySelector('[data-testid="btn-check"]').addEventListener("click", runCompare);
+
+        renderSquare();
+      study-notes.md: |
+        # Lesson 00d Notes — Visual Sums (Staircase & Geometric Series)
+
+        1. **Staircase + Upside-down Copy = Rectangle:**
+           $$1 + 2 + \dots + n = \sum_{k=1}^{n} k = \frac{n(n+1)}{2}$$
+        2. **Shrinking Square ($r = 1/2$):** $\frac{1}{2} + \frac{1}{4} + \frac{1}{8} + \dots < 1$ forever.
+        3. **Shift & Subtract ($S - rS$):** Middle terms cancel, leaving only first and last:
+           $$1 + r + r^2 + \dots + r^{n-1} = \frac{1 - r^n}{1 - r}$$
+
+  slides:
+    # Progressive Staircase (3 clean frames — 1 piece revealed per beat!)
+    - id: st-1
+      contentType: html
+      name: "Staircase Sum — Step 1: Just the Gold Staircase 1..6"
+      content: |
+        <div style="width:100vw;height:100vh;margin:0;background:#0b101b;overflow:hidden;">
+          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;font-family:'Noto Sans Myanmar',system-ui,sans-serif;">
+            <rect width="1280" height="720" fill="#0b101b"/>
+            <text x="640" y="92" text-anchor="middle" fill="#f3efe6" font-size="38" font-weight="800">1 + 2 + 3 + 4 + 5 + 6 — ပုံနဲ့ ပေါင်းကြည့်မယ်</text>
+
+            <!-- Only the gold staircase of 6 rows -->
+            <g fill="#f6c453" stroke="#fef3c7" stroke-width="2">
+              <circle cx="380" cy="195" r="22"/>
+              <circle cx="380" cy="272" r="22"/><circle cx="468" cy="272" r="22"/>
+              <circle cx="380" cy="349" r="22"/><circle cx="468" cy="349" r="22"/><circle cx="556" cy="349" r="22"/>
+              <circle cx="380" cy="426" r="22"/><circle cx="468" cy="426" r="22"/><circle cx="556" cy="426" r="22"/><circle cx="644" cy="426" r="22"/>
+              <circle cx="380" cy="503" r="22"/><circle cx="468" cy="503" r="22"/><circle cx="556" cy="503" r="22"/><circle cx="644" cy="503" r="22"/><circle cx="732" cy="503" r="22"/>
+              <circle cx="380" cy="580" r="22"/><circle cx="468" cy="580" r="22"/><circle cx="556" cy="580" r="22"/><circle cx="644" cy="580" r="22"/><circle cx="732" cy="580" r="22"/><circle cx="820" cy="580" r="22"/>
+            </g>
+            <g fill="#9fb0c8" font-size="22" font-weight="800" font-family="ui-monospace,monospace" text-anchor="end">
+              <text x="338" y="203">1</text>
+              <text x="338" y="280">2</text>
+              <text x="338" y="357">3</text>
+              <text x="338" y="434">4</text>
+              <text x="338" y="511">5</text>
+              <text x="338" y="588">6</text>
+            </g>
+            <text x="640" y="668" text-anchor="middle" fill="#f6c453" font-size="26" font-weight="700">တစ်လုံးချင်း မပေါင်းဘဲ — ဇောက်ထိုးကော်ပီ တစ်ခု ကပ်လိုက်ရင် ဘာဖြစ်မလဲ?</text>
+          </svg>
+        </div>
+
+    - id: st-2
+      contentType: html
+      name: "Staircase Sum — Step 2: Upside-Down Mirror Locks Into 6 x 7 Rectangle"
+      content: |
+        <div style="width:100vw;height:100vh;margin:0;background:#0b101b;overflow:hidden;">
+          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;font-family:'Noto Sans Myanmar',system-ui,sans-serif;">
+            <rect width="1280" height="720" fill="#0b101b"/>
+            <text x="640" y="92" text-anchor="middle" fill="#6eb5ff" font-size="38" font-weight="800">ဇောက်ထိုး ကော်ပီ ကပ်လိုက်တာနဲ့ 6 × 7 စတုရန်း ကွက်တိ!</text>
+
+            <rect x="338" y="158" width="612" height="460" rx="18" fill="rgba(110,181,255,0.05)" stroke="#6eb5ff" stroke-width="2.5" stroke-dasharray="9 6"/>
+            <text x="644" y="144" text-anchor="middle" fill="#6eb5ff" font-size="24" font-weight="800" font-family="ui-monospace,monospace">Width = 7  (n + 1)</text>
+            <text x="275" y="390" text-anchor="middle" fill="#f6c453" font-size="24" font-weight="800" font-family="ui-monospace,monospace">Height = 6</text>
+
+            <g fill="#f6c453" stroke="#fef3c7" stroke-width="2">
+              <circle cx="380" cy="195" r="22"/>
+              <circle cx="380" cy="272" r="22"/><circle cx="468" cy="272" r="22"/>
+              <circle cx="380" cy="349" r="22"/><circle cx="468" cy="349" r="22"/><circle cx="556" cy="349" r="22"/>
+              <circle cx="380" cy="426" r="22"/><circle cx="468" cy="426" r="22"/><circle cx="556" cy="426" r="22"/><circle cx="644" cy="426" r="22"/>
+              <circle cx="380" cy="503" r="22"/><circle cx="468" cy="503" r="22"/><circle cx="556" cy="503" r="22"/><circle cx="644" cy="503" r="22"/><circle cx="732" cy="503" r="22"/>
+              <circle cx="380" cy="580" r="22"/><circle cx="468" cy="580" r="22"/><circle cx="556" cy="580" r="22"/><circle cx="644" cy="580" r="22"/><circle cx="732" cy="580" r="22"/><circle cx="820" cy="580" r="22"/>
+            </g>
+            <g fill="#6eb5ff" fill-opacity="0.35" stroke="#6eb5ff" stroke-width="2.5">
+              <circle cx="468" cy="195" r="22"/><circle cx="556" cy="195" r="22"/><circle cx="644" cy="195" r="22"/><circle cx="732" cy="195" r="22"/><circle cx="820" cy="195" r="22"/><circle cx="908" cy="195" r="22"/>
+              <circle cx="556" cy="272" r="22"/><circle cx="644" cy="272" r="22"/><circle cx="732" cy="272" r="22"/><circle cx="820" cy="272" r="22"/><circle cx="908" cy="272" r="22"/>
+              <circle cx="644" cy="349" r="22"/><circle cx="732" cy="349" r="22"/><circle cx="820" cy="349" r="22"/><circle cx="908" cy="349" r="22"/>
+              <circle cx="732" cy="426" r="22"/><circle cx="820" cy="426" r="22"/><circle cx="908" cy="426" r="22"/>
+              <circle cx="820" cy="503" r="22"/><circle cx="908" cy="503" r="22"/>
+              <circle cx="908" cy="580" r="22"/>
+            </g>
+            <text x="640" y="672" text-anchor="middle" fill="#f3efe6" font-size="30" font-weight="800" font-family="ui-monospace,monospace">စုစုပေါင်း = 6 × 7 = 42 စက်</text>
+          </svg>
+        </div>
+
+    - id: st-3
+      contentType: html
+      name: "Staircase Sum — Step 3: Cut in Half & Earn Sigma Shorthand"
+      content: |
+        <div style="width:100vw;height:100vh;margin:0;background:#0b101b;overflow:hidden;">
+          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;font-family:'Noto Sans Myanmar',system-ui,sans-serif;">
+            <rect width="1280" height="720" fill="#0b101b"/>
+            <text x="640" y="96" text-anchor="middle" fill="#5fd3a7" font-size="38" font-weight="800">ရွှေရောင် တစ်ခြမ်းပဲ ယူ — 42 ÷ 2 = 21</text>
+
+            <rect x="200" y="176" width="880" height="150" rx="20" fill="rgba(95,211,167,0.12)" stroke="#5fd3a7" stroke-width="3"/>
+            <text x="640" y="242" text-anchor="middle" fill="#5fd3a7" font-size="44" font-weight="800" font-family="ui-monospace,monospace">1 + 2 + ... + n  =  n(n + 1) / 2</text>
+            <text x="640" y="296" text-anchor="middle" fill="#cbd5e1" font-size="24">စတုရန်းကြီးရဲ့ တစ်ဝက် — ဘယ် n မဆို ၁ ချက်တည်း!</text>
+
+            <rect x="200" y="388" width="880" height="164" rx="20" fill="rgba(184,156,247,0.12)" stroke="#b89cf7" stroke-width="2.5"/>
+            <text x="640" y="446" text-anchor="middle" fill="#d4c2ff" font-size="24" font-weight="700">သင်္ချာ အတိုရေး (Sigma — ပေါင်းခိုင်းတဲ့ Loop သင်္ကေတ)</text>
+            <text x="640" y="514" text-anchor="middle" fill="#f3efe6" font-size="46" font-weight="800" font-family="ui-monospace,monospace">∑ (k = 1..n) k   =   n(n + 1) / 2</text>
+          </svg>
+        </div>
+
+    # Progressive 1x1 Cake Square Slicer (2 ultra-clean frames!)
+    - id: sq-1
+      contentType: html
+      name: "Shrinking Square — Step 1: First Half Cut"
+      content: |
+        <div style="width:100vw;height:100vh;margin:0;background:#0b101b;overflow:hidden;">
+          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;font-family:'Noto Sans Myanmar',system-ui,sans-serif;">
+            <rect width="1280" height="720" fill="#0b101b"/>
+            <text x="640" y="90" text-anchor="middle" fill="#f3efe6" font-size="38" font-weight="800">1 × 1 မုန့်တစ်ချပ်ကို ထက်ဝက် ထက်ဝက် ဖြတ်သွားရင်?</text>
+
+            <rect x="430" y="150" width="420" height="420" rx="14" fill="#131b2c" stroke="rgba(255,255,255,0.3)" stroke-width="3"/>
+            <rect x="434" y="154" width="206" height="412" rx="10" fill="#6eb5ff" fill-opacity="0.3" stroke="#6eb5ff" stroke-width="3"/>
+            <text x="537" y="374" text-anchor="middle" fill="#f3efe6" font-size="48" font-weight="800" font-family="ui-monospace,monospace">1/2</text>
+
+            <rect x="646" y="154" width="200" height="412" rx="10" fill="rgba(246,196,83,0.07)" stroke="#f6c453" stroke-width="2.5" stroke-dasharray="10 6"/>
+            <text x="746" y="370" text-anchor="middle" fill="#f6c453" font-size="30" font-weight="700">ကျန်တစ်ဝက်</text>
+
+            <text x="640" y="640" text-anchor="middle" fill="#9fb0c8" font-size="26">ပထမ တစ်ချက် ဖြတ် — တစ်ဝက် ပြည့်ပြီး တစ်ဝက် ကျန်သေးတယ်</text>
+          </svg>
+        </div>
+
+    - id: sq-2
+      contentType: html
+      name: "Shrinking Square — Step 2: 1/2 + 1/4 + 1/8 + 1/16 Trapped Inside 1"
+      content: |
+        <div style="width:100vw;height:100vh;margin:0;background:#0b101b;overflow:hidden;">
+          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;font-family:'Noto Sans Myanmar',system-ui,sans-serif;">
+            <rect width="1280" height="720" fill="#0b101b"/>
+            <text x="640" y="90" text-anchor="middle" fill="#5fd3a7" font-size="38" font-weight="800">ဘယ်လောက် ဖြတ်ဖြတ် 1 × 1 ဘောင်အပြင် မထွက်နိုင်!</text>
+
+            <rect x="430" y="150" width="420" height="420" rx="14" fill="#131b2c" stroke="rgba(255,255,255,0.35)" stroke-width="3"/>
+            <rect x="434" y="154" width="206" height="412" rx="8" fill="#6eb5ff" fill-opacity="0.28" stroke="#6eb5ff" stroke-width="2.5"/>
+            <text x="537" y="374" text-anchor="middle" fill="#f3efe6" font-size="44" font-weight="800" font-family="ui-monospace,monospace">1/2</text>
+
+            <rect x="644" y="154" width="202" height="204" rx="8" fill="#5fd3a7" fill-opacity="0.28" stroke="#5fd3a7" stroke-width="2.5"/>
+            <text x="745" y="268" text-anchor="middle" fill="#f3efe6" font-size="38" font-weight="800" font-family="ui-monospace,monospace">1/4</text>
+
+            <rect x="644" y="362" width="100" height="204" rx="6" fill="#f6c453" fill-opacity="0.3" stroke="#f6c453" stroke-width="2.5"/>
+            <text x="694" y="476" text-anchor="middle" fill="#f3efe6" font-size="28" font-weight="800" font-family="ui-monospace,monospace">1/8</text>
+
+            <rect x="748" y="362" width="98" height="100" rx="6" fill="#b89cf7" fill-opacity="0.32" stroke="#b89cf7" stroke-width="2.2"/>
+            <text x="797" y="422" text-anchor="middle" fill="#f3efe6" font-size="24" font-weight="800" font-family="ui-monospace,monospace">1/16</text>
+
+            <rect x="748" y="466" width="98" height="100" rx="6" fill="rgba(246,196,83,0.12)" stroke="#f6c453" stroke-width="2.5" stroke-dasharray="7 5"/>
+            <text x="797" y="525" text-anchor="middle" fill="#f6c453" font-size="22" font-weight="800" font-family="ui-monospace,monospace">gap</text>
+
+            <text x="640" y="646" text-anchor="middle" fill="#5fd3a7" font-size="32" font-weight="800" font-family="ui-monospace,monospace">1/2 + 1/4 + 1/8 + 1/16 + ...  &lt;  1</text>
+          </svg>
+        </div>
+
+  whiteboardAssets:
+    # ---- Board 1: Shift & Subtract on 1 + 2 + 4 + 8 ----
+    - {
+        id: ss-title,
+        kind: text,
+        x: 265,
+        y: 158,
+        width: 820,
+        height: 48,
+        text: "Shift & Subtract — အလယ်ကျေ လှည့်ကွက်",
+        fontSize: 36,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: ss-r1,
+        kind: text,
+        x: 270,
+        y: 244,
+        width: 720,
+        height: 44,
+        text: "S   =   1  +  2  +  4  +  8",
+        fontSize: 32,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: ss-arr,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 375,
+        y: 294,
+        width: 96,
+        height: 30,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: ss-r2,
+        kind: text,
+        x: 270,
+        y: 332,
+        width: 820,
+        height: 44,
+        text: "2S  =         2  +  4  +  8  +  16",
+        fontSize: 32,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: ss-st1,
+        kind: freedraw,
+        stroke: strike,
+        x: 472,
+        y: 250,
+        width: 300,
+        height: 32,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: ss-st2,
+        kind: freedraw,
+        stroke: strike,
+        x: 472,
+        y: 338,
+        width: 300,
+        height: 32,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: ss-c1,
+        kind: freedraw,
+        stroke: circle,
+        x: 375,
+        y: 236,
+        width: 68,
+        height: 58,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: ss-c2,
+        kind: freedraw,
+        stroke: circle,
+        x: 825,
+        y: 322,
+        width: 92,
+        height: 58,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: ss-box,
+        kind: rectangle,
+        x: 275,
+        y: 432,
+        width: 790,
+        height: 92,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: ss-ans,
+        kind: text,
+        align: center,
+        x: 275,
+        y: 458,
+        width: 790,
+        height: 42,
+        text: "2S − S  =  16 − 1  =  15",
+        fontSize: 32,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: ss-gen,
+        kind: text,
+        align: center,
+        x: 275,
+        y: 552,
+        width: 790,
+        height: 42,
+        text: "ဘယ် r မဆို:   S = (1 − rⁿ) / (1 − r)",
+        fontSize: 30,
+        strokeColor: "#6741d9",
+      }
+
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 9600
+
+runtime:
+  kind: webcontainer
+  adapterVersion: 1
+  defaultMode: live
+  initCommand: pnpm install
+  runCommand: pnpm dev
+  expectedPort: 5173
+  environment: {}
+
+scenes:
+  - id: staircase-visual
+    chapter: "လှေကား ပေါင်းနည်း — 1 + 2 + ... + n ကို စတုရန်း ဖွဲ့ကြည့်ခြင်း"
+    narration: >-
+      [[mark:st1-open]] ၁ ကနေ ၆ အထိ ပေါင်းခိုင်းရင် လူတိုင်း လက်ချိုးပြီး ပေါင်းတတ်ပါတယ်။
+      ဒါပေမဲ့ ၁ ကနေ ၁၀၀ အထိ၊ ဒါမှမဟုတ် တစ်သန်းအထိ ပေါင်းရမယ် ဆိုရင်ရော။
+      [[mark:st1-pt]] ဖော်မြူလာ အလွတ်မကျက်ဘဲ ပုံလေး တစ်ပုံနဲ့ ကြည့်ရအောင်။
+      ၁၊ ၂၊ ၃၊ ၄၊ ၅၊ ၆ ကို ရွှေရောင် လှေကားထစ်လေး စီလိုက်မယ်။
+      [[mark:st2-open]] အခု အဲဒီလှေကားနဲ့ တစ်ထပ်တည်းတူတဲ့ အပြာရောင် လှေကားတစ်ခုကို ဇောက်ထိုးလှန်ပြီး
+      အပေါ်ကနေ ကပ်လိုက်ပါ။
+      [[mark:st2-pt]] ကြည့်လိုက် — ၆ တန်း၊ ၇ တိုင် ရှိတဲ့ စတုရန်းကြီး ကွက်တိ ဖြစ်သွားပြီ။
+      စုစုပေါင်း အစက် ၆ ခုနစ်လီ ၄၂ စက် ရှိတယ်။
+      [[mark:st3-open]] ကိုယ်တို့ လိုချင်တာ ရွှေရောင် တစ်ခြမ်းတည်းပဲမို့ ထက်ဝက် ခွဲချလိုက်ရင် ၂၁ ရပြီ။
+      [[mark:st3-form]] ဘယ်ဂဏန်း n မဆို အတူတူပဲ — n နဲ့ n plus 1 မြှောက်ပြီး ၂ နဲ့ စားရုံပဲ။
+      [[mark:st3-sig]] သင်္ချာစာအုပ်တွေမှာ တွေ့ရတတ်တဲ့ ဒီ ဂရိအက္ခရာ Sigma သင်္ကေတကြီးကလည်း ကြောက်စရာ မဟုတ်ပါဘူး —
+      k ကို ၁ ကနေ n အထိ ထည့်ပြီး တစ်ခုချင်း အကုန်ပေါင်းပါ ဆိုတဲ့ အတိုရေးလေးပါပဲ။
+    sources:
+      - {
+          title: "Graham, Knuth & Patashnik — Concrete Mathematics (2nd ed.), Ch. 2",
+          url: "https://www-cs-faculty.stanford.edu/~knuth/gkp.html",
+        }
+      - {
+          title: "CLRS 4th ed. — Appendix A (Summations)",
+          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        }
+    actions:
+      - id: start-runtime
+        type: runtime.start
+        at: { mark: st1-open }
+        timeoutMs: 45000
+        retry: { maxAttempts: 2, delayMs: 500 }
+      - { id: show-st1, type: slide.show, at: { mark: st1-open }, slideId: st-1 }
+      - { id: pt-st1, type: slide.point, at: { mark: st1-pt }, target: { x: 0.42, y: 0.78 } }
+      - { id: show-st2, type: slide.show, at: { mark: st2-open }, slideId: st-2 }
+      - { id: pt-st2, type: slide.point, at: { mark: st2-pt }, target: { x: 0.50, y: 0.94 } }
+      - { id: show-st3, type: slide.show, at: { mark: st3-open }, slideId: st-3 }
+      - { id: pt-st3-f, type: slide.point, at: { mark: st3-form }, target: { x: 0.50, y: 0.42 } }
+      - { id: pt-st3-s, type: slide.point, at: { mark: st3-sig }, target: { x: 0.50, y: 0.76 } }
+
+  - id: shrinking-square
+    chapter: "ထက်ဝက်လျှော့ စတုရန်း — 1/2 + 1/4 + 1/8 ... ဘာလို့ ၁ ထက် မကျော်လဲ"
+    narration: >-
+      [[mark:sq1-open]] အခု ဒုတိယ ပုံကို ကြည့်ရအောင်။ စတုရန်းပုံ မုန့်တစ်ချပ်ကို ပထမ တစ်ခါ ထက်ဝက် ဖြတ်စားလိုက်မယ်။
+      [[mark:sq1-pt]] ညာဘက်မှာ တစ်ဝက် ကျန်နေသေးတယ်နော်။
+      [[mark:sq2-open]] ကျန်တဲ့အပိုင်းကို ထပ်ပြီး ထက်ဝက် ဖြတ်တော့ လေးပုံတစ်ပုံ ရတယ်။
+      ထပ်ဖြတ်တော့ ရှစ်ပုံတစ်ပုံ၊ ၁၆ ပုံ ၁ ပုံ။
+      [[mark:sq2-gap]] ခဏ ရပ်ထားပြီး စဉ်းစားကြည့်ပါ — ဒီလို အကြိမ် တစ်သန်း ဆက်ဖြတ်သွားရင်တောင်
+      ဒီ ၁ × ၁ မုန့်ဘောင်အပြင်ကို ထွက်သွားနိုင်မလား။
+      [[mark:sq2-ans]] လုံးဝ မထွက်နိုင်ဘူးနော် — အပိုင်းအားလုံး ပေါင်းလိုက်လည်း အမြဲ ၁ အောက်မှာပဲ ရှိနေပါတယ်။
+    sources:
+      - {
+          title: "Concrete Mathematics — §2.3 (Geometric Sums)",
+          url: "https://www-cs-faculty.stanford.edu/~knuth/gkp.html",
+        }
+    actions:
+      - { id: show-sq1, type: slide.show, at: { mark: sq1-open }, slideId: sq-1 }
+      - { id: pt-sq1, type: slide.point, at: { mark: sq1-pt }, target: { x: 0.58, y: 0.58 } }
+      - { id: show-sq2, type: slide.show, at: { mark: sq2-open }, slideId: sq-2 }
+      - { id: pt-sq2-gap, type: slide.point, at: { mark: sq2-gap }, target: { x: 0.62, y: 0.78 } }
+      - { id: pt-sq2-ans, type: slide.point, at: { mark: sq2-ans }, target: { x: 0.50, y: 0.92 } }
+
+  - id: shift-and-subtract-board
+    chapter: "Shift & Subtract — 1 + 2 + 4 + 8 = 15 ဖြစ်ရတဲ့ လှည့်ကွက်"
+    narration: >-
+      [[mark:ss-open]] အခု ပြောင်းပြန် — နှစ်ဆ တိုးသွားတဲ့ ၁၊ ၂၊ ၄၊ ၈ ကို ပေါင်းကြည့်မယ်။
+      အားလုံးပေါင်း ၁၅ ဖြစ်နေတာ ၁၆ ထက် ၁ လျော့နေတာ တိုက်ဆိုင်မှု မဟုတ်ပါဘူး။
+      ဒီလှည့်ကွက်ကို အင်္ဂလိပ်လို Shift and Subtract လို့ ခေါ်ပါတယ် — Shift ဆိုတာ ဘေးကို တစ်နေရာ ရွှေ့တာ၊ Subtract ဆိုတာ နုတ်ချလိုက်တာပါ။
+      ပထမတန်းမှာ S ကို ၁၊ ၂၊ ၄၊ ၈ ပေါင်းလဒ်လို့ ရေးလိုက်မယ်။
+      [[mark:ss-shift]] ဒုတိယတန်းမှာ အားလုံးကို ၂ နဲ့ မြှောက်ပြီး ညာဘက် တစ်နေရာစီ ရွှေ့ရေးလိုက်မယ် — Shift လုပ်လိုက်တာပါ။
+      ၁ က ၂ ဖြစ်၊ ၂ က ၄ ဖြစ်၊ ၄ က ၈ ဖြစ်၊ ၈ က ၁၆ ဖြစ်သွားပြီ။
+      [[mark:ss-cancel]] အလယ်က ၂၊ ၄၊ ၈ တွေ နှစ်တန်းလုံးမှာ တည့်တည့် တူနေတာ တွေ့လား။
+      အောက်တန်းထဲက အပေါ်တန်းကို နုတ်ချ — Subtract လုပ်လိုက်တာနဲ့ အလယ်ကိန်းတွေ အကုန် တစ်ပြိုင်နက် ကျေပျက်သွားပါပြီ။
+      [[mark:ss-survive]] ကျန်ခဲ့တာ ဘာပဲလဲ — အစက ၁ နဲ့ အဆုံးက ၁၆ နှစ်လုံးတည်းပဲ။
+      ဒါကြောင့် 2 S ထဲက S နုတ်တော့ S ဟာ ၁၆ ထဲက ၁ နုတ် — ၁၅ ကွက်တိ ထွက်လာတာပါ။
+      [[mark:ss-gen]] ၂ ဆတိုးမှ မဟုတ်ဘူး — ဘယ်အချိုး r နဲ့မဆို တူညီတဲ့ အချိုးနဲ့ ဆက်တိုက် မြှောက်တိုးသွားတဲ့ အစဉ်ကို
+      Geometric Series — အချိုးတူ ပေါင်းစဉ် လို့ ခေါ်ပြီး၊ အမြဲ အလယ်အကုန်ကျေကာ အစ ၁ နဲ့ အဆုံး r ပါဝါ n နှစ်ခုပဲ ကျန်ပါတယ်။
+      [[mark:open-lab]] ကဲ — အခု ညာဘက်မှာ လက်တွေ့ စမ်းသပ်ခန်း Visual Sums Lab ကို ဖွင့်ပြီး စတုရန်းကို ကိုယ်တိုင်
+      တစ်ချက်ချင်း ဖြတ်ကြည့်မယ်၊ ပြီးရင် အကြိမ်များစွာ ပတ်မတွက်ရဘဲ တစ်ချက်တည်း ဖြေရှင်းတဲ့ ဖြတ်လမ်း code ၂ ကြောင်း ရေးကြည့်ကြမယ်။
+    sources:
+      - {
+          title: "Concrete Mathematics — §2.3 (The Perturbation Method)",
+          url: "https://www-cs-faculty.stanford.edu/~knuth/gkp.html",
+        }
+    actions:
+      - { id: close-sq2, type: slide.close, at: { mark: ss-open } }
+      - {
+          id: draw-ss-1,
+          type: whiteboard.apply,
+          at: { afterAction: close-sq2 },
+          open: true,
+          upsertIds: [ss-title, ss-r1],
+          drawMs: 1200,
+        }
+      - {
+          id: draw-ss-2,
+          type: whiteboard.apply,
+          at: { mark: ss-shift },
+          upsertIds: [ss-arr, ss-r2],
+          drawMs: 1100,
+        }
+      - {
+          id: draw-ss-3,
+          type: whiteboard.apply,
+          at: { mark: ss-cancel },
+          upsertIds: [ss-st1, ss-st2],
+          drawMs: 1000,
+        }
+      - {
+          id: draw-ss-4,
+          type: whiteboard.apply,
+          at: { mark: ss-survive },
+          upsertIds: [ss-c1, ss-c2, ss-box, ss-ans],
+          drawMs: 1500,
+        }
+      - {
+          id: draw-ss-5,
+          type: whiteboard.apply,
+          at: { mark: ss-gen },
+          upsertIds: [ss-gen],
+          drawMs: 900,
+        }
+      - { id: close-wb, type: whiteboard.apply, at: { mark: open-lab }, open: false }
+      - id: wait-ready
+        type: runtime.waitForReady
+        at: { mark: open-lab }
+        timeoutMs: 30000
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: open-preview
+        type: preview.open
+        at: { afterAction: wait-ready }
+        timeoutMs: 10000
+        mode: docked
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: expect-lab
+        type: expect.preview
+        at: { afterAction: open-preview }
+        timeoutMs: 5000
+        target: { by: testId, value: lab-title }
+        textContains: "Visual Sums"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: collapse-dock
+        type: runtime.collapseDock
+        at: { afterAction: expect-lab }
+
+  - id: live-slicer-and-code
+    chapter: "လက်တွေ့ Lab — စတုရန်း ဖြတ်ကြည့်ခြင်းနဲ့ ဖြတ်လမ်း Code ရေးခြင်း"
+    narration: >-
+      ညာဘက်မှာ ၁ × ၁ စတုရန်းကို တစ်ချက် ဖြတ်ထားပြီးသားမို့ 0.5000 ပြည့်နေပါတယ်။
+      [[mark:l-c1]] Plus 1 Slice — တစ်ချပ် ထပ်ဖြတ်တဲ့ ခလုတ် နှိပ်ကြည့်မယ် — 0.7500 ပြည့်သွားပြီး လေးပုံတစ်ပုံ ကျန်တယ်။
+      [[mark:l-c2]] တစ်ချက် ထပ်နှိပ်မယ် — 0.8750 ပြည့်ပြီး ရှစ်ပုံတစ်ပုံပဲ ကျန်တော့တယ်။
+      [[mark:l-c3]] နောက်တစ်ချက် ထပ်ဖြတ်လိုက်မယ်။
+      [[mark:l-gap]] ကြည့်လိုက်ပါ — 0.9375 ပြည့်ပြီး ကျန်တဲ့အကွက်က 0.0625 ပဲ ရှိတော့ပေမဲ့ ၁ ကို ဘယ်တော့မှ မကျော်ဘူး။
+      [[mark:l-chk1]] အခု အောက်က Compare O of 1 — ဂဏန်း ဘယ်လောက်ကြီးကြီး တစ်ဆင့်တည်း တွက်တဲ့ ဖြတ်လမ်း ယှဉ်စစ်ခလုတ်ကို နှိပ်ကြည့်မယ် — code မဖြည့်ရသေးလို့ ၀ ပဲ ထွက်နေသေးတယ်။
+      [[mark:l-sel1]] ဘယ်ဘက် algorithm ဖိုင်ထဲက fastSumTo ကို ကြည့်ပါ။
+      [[mark:l-type1]] လှေကား ၂ ခုပေါင်း စတုရန်းတစ်ဝက် n times n plus 1 divided by 2 ကို ထည့်ရေးလိုက်မယ်။
+      [[mark:l-type2]] ပြီးတော့ fastGeoSum ထဲမှာလည်း Shift and Subtract ရလဒ်လေး တစ်ကြောင်းပဲ ထည့်လိုက်မယ်။
+      [[mark:l-chk2]] ကဲ၊ Compare O of 1 ပြန်နှိပ်ကြည့်ရအောင်။
+      [[mark:l-ok1]] ၁ ကနေ ၁၀၀ အထိ ပေါင်းလဒ် ၅၀၅၀ ကို တစ်ခုချင်း ထပ်ပေါင်းနေစရာ မလိုဘဲ ချက်ချင်း ရသွားပြီ။
+      [[mark:l-ok2]] အချိုးတူ Geometric ၁၀ လုံးပေါင်းလည်း 1.9980 ကွက်တိ ထွက်လာပါပြီ။
+    sources:
+      - {
+          title: "Concrete Mathematics Ch. 2 · CLRS Appendix A",
+          url: "https://www-cs-faculty.stanford.edu/~knuth/gkp.html",
+        }
+    actions:
+      - id: click-s1
+        type: preview.click
+        at: { mark: l-c1 }
+        timeoutMs: 5000
+        target: { by: testId, value: btn-slice }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-s2
+        type: expect.preview
+        at: { afterAction: click-s1 }
+        timeoutMs: 5000
+        target: { by: testId, value: stat-filled }
+        textContains: "0.7500"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-s2
+        type: preview.click
+        at: { mark: l-c2 }
+        timeoutMs: 5000
+        target: { by: testId, value: btn-slice }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-s3
+        type: expect.preview
+        at: { afterAction: click-s2 }
+        timeoutMs: 5000
+        target: { by: testId, value: stat-filled }
+        textContains: "0.8750"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: click-s3
+        type: preview.click
+        at: { mark: l-c3 }
+        timeoutMs: 5000
+        target: { by: testId, value: btn-slice }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-s4
+        type: expect.preview
+        at: { afterAction: click-s3 }
+        timeoutMs: 5000
+        target: { by: testId, value: stat-filled }
+        textContains: "0.9375"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - {
+          id: pt-gap,
+          type: preview.point,
+          at: { mark: l-gap },
+          target: { by: testId, value: stat-gap },
+        }
+      - id: click-chk1
+        type: preview.click
+        at: { mark: l-chk1 }
+        timeoutMs: 5000
+        target: { by: testId, value: btn-check }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-stub
+        type: expect.preview
+        at: { afterAction: click-chk1 }
+        timeoutMs: 5000
+        target: { by: testId, value: stat-stair }
+        textContains: "STUB"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - id: sel-fast
+        type: editor.select
+        at: { mark: l-sel1 }
+        target:
+          file: algorithm.js
+          text: "export function fastSumTo(n) {"
+          occurrence: 1
+      - id: type-sum
+        type: editor.type
+        at: { mark: l-type1 }
+        cadence: line-by-line
+        target:
+          file: algorithm.js
+          after: "export function fastSumTo(n) {\n"
+          occurrence: 1
+        text: "  return (n * (n + 1)) / 2;\n"
+      - id: type-geo
+        type: editor.type
+        at: { mark: l-type2 }
+        cadence: line-by-line
+        target:
+          file: algorithm.js
+          after: "export function fastGeoSum(r, terms) {\n"
+          occurrence: 1
+        text: "  return (1 - r ** terms) / (1 - r);\n"
+      - id: expect-reload
+        type: expect.preview
+        at: { afterAction: type-geo }
+        timeoutMs: 8000
+        target: { by: testId, value: lab-title }
+        textContains: "Visual Sums"
+        retry: { maxAttempts: 3, delayMs: 500 }
+      - id: click-chk2
+        type: preview.click
+        at: { mark: l-chk2 }
+        timeoutMs: 5000
+        target: { by: testId, value: btn-check }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - id: expect-5050
+        type: expect.preview
+        at: { afterAction: click-chk2 }
+        timeoutMs: 5000
+        target: { by: testId, value: stat-stair }
+        textContains: "5050"
+        retry: { maxAttempts: 3, delayMs: 250 }
+      - {
+          id: pt-stair,
+          type: preview.point,
+          at: { mark: l-ok1 },
+          target: { by: testId, value: stat-stair },
+        }
+      - {
+          id: pt-geo,
+          type: preview.point,
+          at: { mark: l-ok2 },
+          target: { by: testId, value: stat-geo },
+        }
+
+  - id: try-and-wrap
+    chapter: "ကိုယ်တိုင် စမ်းကြည့်ပြီး ပြန်ချုပ်ရရင်"
+    narration: >-
+      [[mark:w-try]] အခု ခဏ ရပ်ထားပြီး၊ STAIR_N ကို ၁၀၀ ကနေ ၁၀၀၀ ပြောင်းပြီး Compare ပြန်နှိပ်ကြည့်ပါ။
+      ငါးသိန်းငါးရာကို မျက်စိတစ်မှိတ်အတွင်း တွက်ပြပါလိမ့်မယ်။
+      [[mark:w-wrap]] ဒါဆို ပြန်ချုပ်ရရင်၊ ၁ ကနေ n ပေါင်းတာက စတုရန်းကြီး တစ်ဝက်၊ ထက်ဝက်ချင်း ဖြတ်တာက
+      ၁ ဘောင်ထဲ ညပ်နေပြီး၊ နှစ်ဆတိုးတာကျတော့ ရွှေ့နုတ်နည်း Shift and Subtract နဲ့ အလယ်အကုန်ကျေပြီး အစနဲ့ အဆုံးပဲ ကျန်ပါတယ်။
+      နောက် သင်ခန်းစာမှာတော့ ထက်ဝက်ခွဲ အကြိမ်ရေဖြစ်တဲ့ Logarithm နဲ့ Harmonic ပဟေဠိကို ဆက်ကြည့်မယ်။
+    sources:
+      - {
+          title: "Concrete Mathematics Ch. 2 · CLRS Appendix A",
+          url: "https://www-cs-faculty.stanford.edu/~knuth/gkp.html",
+        }
+    actions:
+      - id: sel-try
+        type: editor.select
+        at: { mark: w-try }
+        target:
+          file: algorithm.js
+          text: "export const STAIR_N = 100;"
+          occurrence: 1
+      - id: expect-file-geo
+        type: expect.file
+        at: { afterAction: sel-try }
+        path: algorithm.js
+        contains: "return (1 - r ** terms) / (1 - r);"
+
+checks:
+  - { type: timing.p95Ms, max: 300 }

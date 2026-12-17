@@ -1,0 +1,776 @@
+schemaVersion: 1
+lesson:
+  slug: algo-00l-floors-ceilings-bounds-telescoping
+  title: "Module 0 · Lesson 00l: Floor/Ceiling၊ Telescoping ပေါင်းနည်းနဲ့ Bounding ညှပ်တွက်နည်း"
+  locale: my-MM
+  workspace:
+    lessonType: javascript
+    name: Module 0 (00l) — Floor/Ceiling & Bounds Lab
+    entryFilePath: algorithm.js
+    files:
+      package.json: |
+        {
+          "name": "algo-00l-bounds-telescoping",
+          "private": true,
+          "type": "module",
+          "scripts": {
+            "dev": "vite --host 0.0.0.0 --port 5173 --strictPort"
+          },
+          "devDependencies": {
+            "vite": "5.4.21"
+          },
+          "version": "1.0.0"
+        }
+      index.html: >
+        <!doctype html>
+
+        <html lang="en">
+          <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>Lesson 00l · Floor/Ceiling & Bounds Lab</title>
+            <link rel="stylesheet" href="./styles.css" />
+          </head>
+          <body>
+            <main class="lab">
+              <header class="head">
+                <div class="eyebrow">MODULE 0 · LESSON 00l</div>
+                <h1 data-testid="lab-title">Floor/Ceiling &amp; Bounds Lab</h1>
+              </header>
+
+              <section class="card">
+                <div class="row-top">
+                  <span class="label">EGG CARTONS (6 EGGS / BOX)</span>
+                  <span class="badge" data-testid="egg-badge">14 eggs · 14/6 = 2.33</span>
+                </div>
+                <div class="stats">
+                  <div class="stat" data-testid="val-floor">Floor ⌊x⌋ (Full): <strong>2</strong></div>
+                  <div class="stat" data-testid="val-ceil">Ceiling ⌈x⌉ (Need): <strong>3</strong></div>
+                </div>
+                <div class="controls">
+                  <button class="btn quiet" data-testid="btn-add-egg">+1 Egg</button>
+                  <button class="btn quiet" data-testid="btn-reset-egg">Reset 14</button>
+                </div>
+              </section>
+
+              <section class="card">
+                <div class="row-top">
+                  <span class="label">TELESCOPE &amp; BOUND: 3n² + 10n ≤ 4n²</span>
+                  <button class="btn gold" data-testid="btn-check">Check Bounds</button>
+                </div>
+                <div class="stats">
+                  <div class="stat" data-testid="stat-tele">Telescope Sum: <strong>—</strong></div>
+                  <div class="stat" data-testid="stat-bound">Bound @ n=10: <strong>—</strong></div>
+                </div>
+                <p class="note" data-testid="bound-note">Check Bounds နှိပ်ပြီး Telescoping နဲ့ Upper Bound စမ်းကြည့်ပါ။</p>
+              </section>
+            </main>
+            <script type="module" src="./main.js"></script>
+          </body>
+        </html>
+      styles.css: >
+        :root { color-scheme: dark; }
+
+        * { box-sizing: border-box; }
+
+        body {
+          margin: 0;
+          padding: 16px;
+          background: #0b101b;
+          color: #eef3fa;
+          font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+        }
+
+        .lab { display: flex; flex-direction: column; gap: 12px; max-width: 520px; margin: 0 auto; }
+
+        .eyebrow {
+          font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+          font-size: 11px;
+          letter-spacing: 0.12em;
+          color: #f6c453;
+        }
+
+        h1 { margin: 2px 0 0; font-size: 18px; }
+
+        .card {
+          background: #131c2e;
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          border-radius: 12px;
+          padding: 12px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+
+        .row-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+        .label {
+          font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+          font-size: 11px;
+          color: #9fb0c8;
+        }
+
+        .badge {
+          font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+          font-size: 11px;
+          font-weight: 700;
+          padding: 3px 8px;
+          border-radius: 999px;
+          background: rgba(110, 181, 255, 0.14);
+          color: #6eb5ff;
+          border: 1px solid rgba(110, 181, 255, 0.35);
+        }
+
+        .controls { display: flex; gap: 8px; }
+
+        .btn {
+          border-radius: 8px;
+          padding: 6px 12px;
+          font-size: 11.5px;
+          font-weight: 700;
+          cursor: pointer;
+          border: 1px solid transparent;
+        }
+
+        .btn.gold { background: #f6c453; color: #0b101b; }
+
+        .btn.quiet { flex: 1; background: rgba(110, 181, 255, 0.12); color: #93c5fd; border-color: rgba(110, 181, 255,
+        0.3); }
+
+        .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+        .stat {
+          background: #0d1422;
+          border: 1px solid rgba(255, 255, 255, 0.08);
+          border-radius: 9px;
+          padding: 9px;
+          font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+          font-size: 11.5px;
+          color: #9fb0c8;
+        }
+
+        .stat strong { color: #5fd3a7; }
+
+        .note { margin: 0; font-size: 12px; color: #cbd5e1; line-height: 1.45; }
+      algorithm.js: |
+        // Lesson 00l: Telescoping shortcut & Asymptotic Upper Bound check
+        export const TEST_N = 10;
+        export const STEPS = [10, 22, 47, 73, 100];
+
+        // 1) (a[1]-a[0]) + (a[2]-a[1]) + ... + (a[k]-a[k-1]) = a[last] - a[0]
+        export function telescopeSum(arr) {
+          return -1;
+        }
+
+        // 2) Does 3n² + 10n <= 4n² hold at n?
+        export function holdsUpperBound(n) {
+          return null;
+        }
+      main.js: |
+        import { STEPS, TEST_N, holdsUpperBound, telescopeSum } from "./algorithm.js";
+
+        let eggs = 14;
+        const eggBadge = document.querySelector('[data-testid="egg-badge"]');
+        const valFloor = document.querySelector('[data-testid="val-floor"]');
+        const valCeil = document.querySelector('[data-testid="val-ceil"]');
+        const statTele = document.querySelector('[data-testid="stat-tele"]');
+        const statBound = document.querySelector('[data-testid="stat-bound"]');
+        const boundNote = document.querySelector('[data-testid="bound-note"]');
+
+        function renderEggs() {
+          const ratio = (eggs / 6).toFixed(2);
+          eggBadge.textContent = `${eggs} eggs · ${eggs}/6 = ${ratio}`;
+          valFloor.innerHTML = `Floor ⌊x⌋ (Full): <strong>${Math.floor(eggs / 6)}</strong>`;
+          valCeil.innerHTML = `Ceiling ⌈x⌉ (Need): <strong>${Math.ceil(eggs / 6)}</strong>`;
+        }
+
+        document.querySelector('[data-testid="btn-add-egg"]').addEventListener("click", () => {
+          eggs += 1;
+          renderEggs();
+        });
+        document.querySelector('[data-testid="btn-reset-egg"]').addEventListener("click", () => {
+          eggs = 14;
+          renderEggs();
+        });
+
+        document.querySelector('[data-testid="btn-check"]').addEventListener("click", () => {
+          const t = telescopeSum(STEPS);
+          const ok = holdsUpperBound(TEST_N);
+          if (t < 0 || ok === null) {
+            statTele.innerHTML = "Telescope Sum: <strong>STUB</strong>";
+            statBound.innerHTML = `Bound @ n=${TEST_N}: <strong>STUB</strong>`;
+            boundNote.textContent = "algorithm.js ထဲမှာ telescopeSum နဲ့ holdsUpperBound ကို ဖြည့်ပါ။";
+            return;
+          }
+          const lhs = 3 * TEST_N * TEST_N + 10 * TEST_N;
+          const rhs = 4 * TEST_N * TEST_N;
+          statTele.innerHTML = `Telescope Sum: <strong>${t} (100−10)</strong>`;
+          statBound.innerHTML = `Bound @ n=${TEST_N}: <strong>${ok ? "PASS ✓" : "FAIL ✗"}</strong>`;
+          boundNote.textContent = ok
+            ? `3n² + 10n = ${lhs} ≤ 4n² = ${rhs} — n = ${TEST_N} မှာ ဘောင်အောက် ဝင်သွားပြီ!`
+            : `3n² + 10n = ${lhs} > 4n² = ${rhs} — n = ${TEST_N} က ငယ်သေးလို့ n₀ = 10 ရောက်မှ ဝင်မယ်!`;
+        });
+
+        renderEggs();
+      study-notes.md: >
+        # Lesson 00l Notes — Floors, Ceilings, Telescoping & Bounding
+
+
+        - **Floor** $\lfloor x \rfloor$: round DOWN to nearest integer ($\lfloor 2.33 \rfloor = 2$).
+
+        - **Ceiling** $\lceil x \rceil$: round UP to nearest integer ($\lceil 2.33 \rceil = 3$).
+
+        - **Telescoping Sum:** $\sum_{i=1}^{n} (a_i - a_{i-1}) = a_n - a_0$ — every middle term cancels!
+
+        - **Lazy Upper Bounding:** To prove $3n^2 + 10n \le 4n^2$, observe $10n \le n^2$ for all $n \ge 10$.
+
+        - **Log Swap:** $\log_b n = \frac{\log_2 n}{\log_2 b}$ and $a^{\log_b n} = n^{\log_b a}$ (check: $4^{\log_2 8} =
+        4^3 = 64 = 8^2 = 8^{\log_2 4}$).
+  slides:
+    - id: fc-1
+      contentType: html
+      name: Floor — Round Down to Full Cartons
+      content: >
+        <div style="width:100vw;height:100vh;margin:0;background:#0b101b;overflow:hidden;">
+          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;font-family:'Noto Sans Myanmar',system-ui,sans-serif;">
+            <rect width="1280" height="720" fill="#0b101b"/>
+            <text x="640" y="92" text-anchor="middle" fill="#6eb5ff" font-size="38" font-weight="800">Floor ⌊x⌋ (ကြမ်းပြင်) — အောက်ကို ချပြီး ဖြတ်ယူခြင်း</text>
+            <text x="640" y="148" text-anchor="middle" fill="#cbd5e1" font-size="26">ကြက်ဥ ၁၄ လုံးကို ၆ လုံးဆံ့ ဗူးတွေထဲ ထည့်ရင် 14 ÷ 6 = 2.33</text>
+
+            <g>
+              <rect x="170" y="210" width="270" height="170" rx="18" fill="#132520" stroke="#5fd3a7" stroke-width="4"/>
+              <text x="305" y="280" text-anchor="middle" fill="#5fd3a7" font-size="34" font-weight="800">ဗူး ၁ (၆ လုံး)</text>
+              <text x="305" y="336" text-anchor="middle" fill="#a7f3d0" font-size="24">အပြည့် ✓</text>
+
+              <rect x="505" y="210" width="270" height="170" rx="18" fill="#132520" stroke="#5fd3a7" stroke-width="4"/>
+              <text x="640" y="280" text-anchor="middle" fill="#5fd3a7" font-size="34" font-weight="800">ဗူး ၂ (၆ လုံး)</text>
+              <text x="640" y="336" text-anchor="middle" fill="#a7f3d0" font-size="24">အပြည့် ✓</text>
+
+              <rect x="840" y="210" width="270" height="170" rx="18" fill="#131c2e" stroke="#64748b" stroke-width="3" stroke-dasharray="10 6"/>
+              <text x="975" y="280" text-anchor="middle" fill="#9fb0c8" font-size="30" font-weight="700">ပိုနေ ၂ လုံး</text>
+              <text x="975" y="336" text-anchor="middle" fill="#64748b" font-size="22">တစ်ဗူး မပြည့်သေး</text>
+            </g>
+
+            <rect x="260" y="458" width="760" height="118" rx="18" fill="#132238" stroke="#6eb5ff" stroke-width="3"/>
+            <text x="640" y="514" text-anchor="middle" fill="#6eb5ff" font-size="40" font-weight="800" font-family="ui-monospace,monospace">⌊14 / 6⌋  =  ⌊2.33⌋  =  2</text>
+            <text x="640" y="556" text-anchor="middle" fill="#cbd5e1" font-size="24">အောက်ခြေက ခြေထောက်လေး ⌊ ⌋ မြင်ရင် အောက်ကို ချဖြတ် (Floor)!</text>
+          </svg>
+        </div>
+    - id: fc-2
+      contentType: html
+      name: Ceiling — Round Up to Fit All Items
+      content: >
+        <div style="width:100vw;height:100vh;margin:0;background:#0b101b;overflow:hidden;">
+          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;font-family:'Noto Sans Myanmar',system-ui,sans-serif;">
+            <rect width="1280" height="720" fill="#0b101b"/>
+            <text x="640" y="92" text-anchor="middle" fill="#f6c453" font-size="38" font-weight="800">Ceiling ⌈x⌉ (မျက်နှာကြက်) — အပေါ်ကို တင်ပြီး ယူခြင်း</text>
+            <text x="640" y="148" text-anchor="middle" fill="#cbd5e1" font-size="26">ကြက်ဥ ၁၄ လုံးလုံး ထည့်သွားဖို့ ဗူးဘယ်နှဗူး ဝယ်ရမလဲ?</text>
+
+            <g>
+              <rect x="170" y="210" width="270" height="170" rx="18" fill="#132520" stroke="#5fd3a7" stroke-width="4"/>
+              <text x="305" y="294" text-anchor="middle" fill="#5fd3a7" font-size="34" font-weight="800">ဗူး ၁ (၆ လုံး)</text>
+
+              <rect x="505" y="210" width="270" height="170" rx="18" fill="#132520" stroke="#5fd3a7" stroke-width="4"/>
+              <text x="640" y="294" text-anchor="middle" fill="#5fd3a7" font-size="34" font-weight="800">ဗူး ၂ (၆ လုံး)</text>
+
+              <rect x="840" y="210" width="270" height="170" rx="18" fill="#2c2414" stroke="#f6c453" stroke-width="4"/>
+              <text x="975" y="280" text-anchor="middle" fill="#f6c453" font-size="32" font-weight="800">ဗူး ၃ (၂ လုံး)</text>
+              <text x="975" y="336" text-anchor="middle" fill="#fde68a" font-size="22">နောက်တစ်ဗူး လိုတယ်!</text>
+            </g>
+
+            <rect x="240" y="458" width="800" height="118" rx="18" fill="#2c2414" stroke="#f6c453" stroke-width="3"/>
+            <text x="640" y="514" text-anchor="middle" fill="#f6c453" font-size="40" font-weight="800" font-family="ui-monospace,monospace">⌈14 / 6⌉  =  ⌈2.33⌉  =  3</text>
+            <text x="640" y="556" text-anchor="middle" fill="#cbd5e1" font-size="24">အပေါ်ခေါင်မိုးလေး ⌈ ⌉ မြင်ရင် အပေါ်ကို တင်ယူ (Ceiling)!</text>
+          </svg>
+        </div>
+  whiteboardAssets:
+    - id: t-title
+      kind: text
+      x: 265
+      y: 156
+      width: 820
+      height: 48
+      text: Telescoping Sum — အလယ်ကျေ ပေါင်းနည်း
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: t-row
+      kind: text
+      x: 270
+      y: 244
+      width: 810
+      height: 44
+      text: (2 − 1) + (3 − 2) + (4 − 3) + (5 − 4)
+      fontSize: 32
+      strokeColor: "#1e1e1e"
+    - id: t-st1
+      kind: freedraw
+      stroke: strike
+      x: 280
+      y: 250
+      width: 240
+      height: 32
+      strokeColor: "#e03131"
+    - id: t-st2
+      kind: freedraw
+      stroke: strike
+      x: 540
+      y: 250
+      width: 240
+      height: 32
+      strokeColor: "#e03131"
+    - id: t-mid
+      kind: text
+      x: 270
+      y: 314
+      width: 810
+      height: 38
+      text: +2 နဲ့ −2 ကျေ၊  +3 နဲ့ −3 ကျေ၊  +4 နဲ့ −4 ကျေ!
+      fontSize: 28
+      strokeColor: "#e03131"
+    - id: t-box
+      kind: rectangle
+      x: 285
+      y: 384
+      width: 760
+      height: 102
+      rounded: true
+      strokeColor: "#2f9e44"
+    - id: t-ans
+      kind: text
+      align: center
+      x: 285
+      y: 400
+      width: 760
+      height: 40
+      text: "ကျန်တာ အစနဲ့ အဆုံး:   5 − 1 = 4"
+      fontSize: 30
+      strokeColor: "#2f9e44"
+    - id: t-gen
+      kind: text
+      align: center
+      x: 285
+      y: 444
+      width: 760
+      height: 36
+      text: Σ (aᵢ − aᵢ₋₁)  =  aₙ − a₀
+      fontSize: 28
+      strokeColor: "#1e1e1e"
+    - id: b-title
+      kind: text
+      x: 265
+      y: 156
+      width: 820
+      height: 48
+      text: Bounds (ဘောင်ခတ်) နဲ့ Log Swap
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: b-b1
+      kind: rectangle
+      x: 265
+      y: 226
+      width: 820
+      height: 156
+      rounded: true
+      strokeColor: "#f08c00"
+    - id: b-t1
+      kind: text
+      x: 290
+      y: 244
+      width: 770
+      height: 38
+      text: 3n² + 10n  ≤  3n² + n²  =  4n²   (n ≥ 10)
+      fontSize: 28
+      strokeColor: "#f08c00"
+    - id: b-t2
+      kind: text
+      x: 290
+      y: 294
+      width: 770
+      height: 38
+      text: 10n ≤ n² မို့ 10n ကို ပိုကြီးတဲ့ n² နဲ့ အစားထိုး!
+      fontSize: 28
+      strokeColor: "#1e1e1e"
+    - id: b-b2
+      kind: rectangle
+      x: 265
+      y: 414
+      width: 820
+      height: 170
+      rounded: true
+      strokeColor: "#6741d9"
+    - id: b-l1
+      kind: text
+      x: 290
+      y: 432
+      width: 770
+      height: 38
+      text: "Log Swap:   a^(log_b n)  =  n^(log_b a)"
+      fontSize: 28
+      strokeColor: "#6741d9"
+    - id: b-l2
+      kind: text
+      x: 290
+      y: 484
+      width: 770
+      height: 38
+      text: "4^(log₂ 8) = 4³ = 64  =  8² = 8^(log₂ 4)"
+      fontSize: 28
+      strokeColor: "#2f9e44"
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 9638
+runtime:
+  kind: webcontainer
+  adapterVersion: 1
+  defaultMode: live
+  initCommand: pnpm install
+  runCommand: pnpm dev
+  expectedPort: 5173
+  environment: {}
+scenes:
+  - id: floors-and-ceilings
+    chapter: Floor ⌊x⌋ နဲ့ Ceiling ⌈x⌉ — အောက်ချဖြတ်ခြင်းနဲ့ အပေါ်တင်ယူခြင်း
+    narration: "[[mark:fc1-open]] ဆယ်တန်းသင်္ချာမှာ မပါခဲ့တဲ့ Algorithm သင်္ကေတ ၃ မျိုးကို ဒီသင်ခန်းစာမှာ အပြီးရှင်းကြမယ်။
+      ပထမဆုံးကတော့ Floor နဲ့ Ceiling ပါ — အင်္ဂလိပ်လို Floor ဆိုတာ ကြမ်းပြင်၊ Ceiling ဆိုတာ မျက်နှာကြက်ကို ခေါ်ပါတယ်။
+      ကြက်ဥ ၁၄ လုံးကို ၆ လုံးဆံ့ ဗူးတွေထဲ ထည့်ရင် ၁၄ ကို ၆ နဲ့ စားတော့ 2.33 ရတယ်။ [[mark:fc1-pt]] အပြည့်ရတဲ့ ဗူးက ၂
+      ဗူးတည်းပါ — ဒီလို ဒသမကို အောက်ဘက် ကြမ်းပြင်ဆီ ချဖြတ်ယူတာကို Floor လို့ ခေါ်ပြီး၊ အောက်ခြေက ခြေထောက်လေး ၂ ခုနဲ့
+      ရေးပါတယ်။ [[mark:fc2-open]] ဒါပေမဲ့ ကြက်ဥ ၁၄ လုံးလုံးကို အိမ်သယ်သွားချင်ရင် ၂ ဗူးနဲ့ မဆံ့ဘူးနော် — ပိုနေတဲ့ ၂
+      လုံးအတွက် ၃ ဗူးမြောက် ထပ်လိုပါတယ်။ [[mark:fc2-pt]] ဒီလို အပေါ်ဘက် မျက်နှာကြက်ဆီ တင်ယူတာကို Ceiling လို့ ခေါ်ပြီး၊
+      အပေါ်ခေါင်မိုးလေး ၂ ခုနဲ့ ရေးပါတယ်။ 2.33 ရဲ့ Ceiling က ၃ ဖြစ်သွားပါပြီ။"
+    sources:
+      - title: Graham, Knuth & Patashnik — Concrete Mathematics, Ch. 3 (Floors and Ceilings)
+        url: https://www-cs-faculty.stanford.edu/~knuth/gkp.html
+    actions:
+      - id: start-runtime
+        type: runtime.start
+        at:
+          mark: fc1-open
+        timeoutMs: 45000
+        retry:
+          maxAttempts: 2
+          delayMs: 500
+      - id: show-fc1
+        type: slide.show
+        at:
+          mark: fc1-open
+        slideId: fc-1
+      - id: pt-fc1
+        type: slide.point
+        at:
+          mark: fc1-pt
+        target:
+          x: 0.5
+          y: 0.72
+      - id: show-fc2
+        type: slide.show
+        at:
+          mark: fc2-open
+        slideId: fc-2
+      - id: pt-fc2
+        type: slide.point
+        at:
+          mark: fc2-pt
+        target:
+          x: 0.5
+          y: 0.72
+  - id: telescoping-sums
+    chapter: Telescoping Sum — ခေါက်သိမ်းမှန်ပြောင်းလို အလယ်အကုန်ကျေ ပေါင်းနည်း
+    narration: "[[mark:t-open]] ဒုတိယ အရေးကြီးဆုံးကတော့ Telescoping Sum ပါ — အင်္ဂလိပ်လို Telescope ဆိုတာ အဆစ်လိုက်
+      ခေါက်သိမ်းလို့ရတဲ့ မှန်ပြောင်းကို ခေါ်ပါတယ်။ ၂ အနုတ် ၁၊ အပေါင်း ၃ အနုတ် ၂၊ အပေါင်း ၄ အနုတ် ၃၊ အပေါင်း ၅ အနုတ် ၄
+      ကို ပေါင်းကြည့်ပါ။ [[mark:t-cut]] သေချာ ကြည့်လိုက် — အပေါင်း ၂ နဲ့ အနုတ် ၂ ကျေသွားပြီ။ အပေါင်း ၃ နဲ့ အနုတ် ၃
+      ကျေသွားပြီ။ အပေါင်း ၄ နဲ့ အနုတ် ၄ လည်း ကျေသွားပြီ။ [[mark:t-ans]] အလယ်က အဆစ်တွေ အကုန် ခေါက်သိမ်းကျေပျက်သွားပြီး
+      အစက ၁ နဲ့ အဆုံးက ၅ နှစ်လုံးတည်းပဲ ကျန်ခဲ့ပါတယ်။ ၅ ထဲက ၁ နုတ်တော့ ၄ ကွက်တိ — အဆင့် တစ်သန်း ရှိရင်တောင် အစနဲ့ အဆုံး
+      နှစ်လုံးတည်း နုတ်လိုက်ရုံပါပဲ။ နောက်ပိုင်း သင်ခန်းစာ 09 Amortized Analysis မှာ ဒီ Telescoping နည်းကို တိုက်ရိုက်
+      ပြန်သုံးမှာပါ။"
+    sources:
+      - title: Concrete Mathematics — §2.2 (Telescoping Sums)
+        url: https://www-cs-faculty.stanford.edu/~knuth/gkp.html
+    actions:
+      - id: close-fc2
+        type: slide.close
+        at:
+          mark: t-open
+      - id: draw-t-open
+        type: whiteboard.apply
+        at:
+          afterAction: close-fc2
+        open: true
+        upsertIds:
+          - t-title
+          - t-row
+        drawMs: 1200
+      - id: draw-t-cut
+        type: whiteboard.apply
+        at:
+          mark: t-cut
+        upsertIds:
+          - t-st1
+          - t-st2
+          - t-mid
+        drawMs: 1300
+      - id: draw-t-ans
+        type: whiteboard.apply
+        at:
+          mark: t-ans
+        upsertIds:
+          - t-box
+          - t-ans
+          - t-gen
+        drawMs: 1300
+  - id: lazy-bounds-and-log-swap
+    chapter: Bound ဘောင်ခတ်တွက်နည်းနဲ့ Log အောက်ခြေ လဲလှယ်ခြင်း
+    narration:
+      "[[mark:b-open]] တတိယ အချက်က ဆယ်တန်းသင်္ချာနဲ့ အကွာဆုံး စဉ်းစားနည်းပါ။ ဆယ်တန်းတုန်းက အဖြေ အတိအကျ ရှာရပေမဲ့၊
+      Algorithm တွေမှာတော့ အတိအကျ မရှာဘဲ Bound — အပေါ်ဘောင် အောက်ဘောင် ခတ်ပြီး တွက်ပါတယ်။ [[mark:b-bound]] ဥပမာ — 3 n
+      နှစ်ထပ် အပေါင်း 10 n ဟာ 4 n နှစ်ထပ်ထက် ငယ်ကြောင်း ဘယ်လို အလွယ်ဆုံး ပြမလဲ။ n ၁၀ နဲ့အထက်မှာ 10 n ဟာ n နှစ်ထပ်ထက်
+      ငယ်တယ်လေ။ အဲဒီတော့ 10 n နေရာမှာ ပိုကြီးတဲ့ n နှစ်ထပ် အစားထိုးလိုက်တာနဲ့ 3 n နှစ်ထပ် အပေါင်း n နှစ်ထပ် ညီမျှ 4 n
+      နှစ်ထပ် အောက်မှာ ရှိနေကြောင်း ချက်ချင်း ပြီးသွားပြီ။ [[mark:b-log]] နောက်ဆုံး မှတ်ထားရမယ့် Log လှည့်ကွက်တစ်ခုကတော့
+      a ပါဝါ log base b of n ဟာ n ပါဝါ log base b of a နဲ့ အတူတူပါပဲ။ [[mark:b-chk]] ဂဏန်းအစစ်နဲ့ စစ်ကြည့်ပါ — 4 ပါဝါ
+      log base 2 of 8 ဆိုတာ 4 သုံးထပ် ညီမျှ ၆၄။ နေရာလဲပြီး 8 ပါဝါ log base 2 of 4 ဆိုတာလည်း 8 နှစ်ထပ် ညီမျှ ၆၄ ကွက်တိ
+      ဖြစ်နေပါတယ်။ [[mark:open-lab]] ကဲ — အခု ညာဘက်က လက်တွေ့ စမ်းသပ်ခန်း Floor/Ceiling နဲ့ Bounds Lab ကို ဖွင့်ပြီး
+      ကြက်ဥဗူးတွေ ထည့်စမ်းကာ Telescoping နဲ့ Bound code ၂ ကြောင်း ရေးကြည့်ကြမယ်။"
+    sources:
+      - title: CLRS 4th ed. — §3.3 (Standard Notations & Log Identities)
+        url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
+    actions:
+      - id: draw-b-open
+        type: whiteboard.apply
+        at:
+          mark: b-open
+        clear: true
+        upsertIds:
+          - b-title
+        drawMs: 900
+      - id: draw-b-bound
+        type: whiteboard.apply
+        at:
+          mark: b-bound
+        upsertIds:
+          - b-b1
+          - b-t1
+          - b-t2
+        drawMs: 1400
+      - id: draw-b-log
+        type: whiteboard.apply
+        at:
+          mark: b-log
+        upsertIds:
+          - b-b2
+          - b-l1
+        drawMs: 1100
+      - id: draw-b-chk
+        type: whiteboard.apply
+        at:
+          mark: b-chk
+        upsertIds:
+          - b-l2
+        drawMs: 900
+      - id: close-wb
+        type: whiteboard.apply
+        at:
+          mark: open-lab
+        open: false
+      - id: wait-ready
+        type: runtime.waitForReady
+        at:
+          mark: open-lab
+        timeoutMs: 30000
+        retry:
+          maxAttempts: 2
+          delayMs: 250
+      - id: open-preview
+        type: preview.open
+        at:
+          afterAction: wait-ready
+        timeoutMs: 10000
+        mode: docked
+        retry:
+          maxAttempts: 2
+          delayMs: 250
+      - id: expect-lab
+        type: expect.preview
+        at:
+          afterAction: open-preview
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: lab-title
+        textContains: Bounds Lab
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: collapse-dock
+        type: runtime.collapseDock
+        at:
+          afterAction: expect-lab
+  - id: live-bounds-lab
+    chapter: လက်တွေ့ Lab — ကြက်ဥဗူး Floor/Ceiling နဲ့ Telescoping/Bound Code
+    narration:
+      ညာဘက်မှာ ကြက်ဥ ၁၄ လုံးအတွက် Floor က ၂ ဗူး၊ Ceiling က ၃ ဗူး ပြနေပါတယ်။ [[mark:l-egg]] Plus 1 Egg ကို တစ်ချက်
+      နှိပ်ကြည့်မယ် — ၁၅ လုံး ဖြစ်သွားပြီး 2.50 မို့ Floor က ၂၊ Ceiling က ၃ ပဲ ဖြစ်နေတုန်းပဲ။ [[mark:l-chk1]] အခု အောက်က
+      Check Bounds ခလုတ်ကို နှိပ်ကြည့်မယ် — code မဖြည့်ရသေးလို့ STUB ဖြစ်နေသေးတယ်။ [[mark:l-sel]] ဘယ်ဘက် algorithm
+      ဖိုင်ထဲက telescopeSum နဲ့ holdsUpperBound ကို ကြည့်ပါ။ [[mark:l-type1]] Telescoping ပေါင်းလဒ်အတွက်
+      နောက်ဆုံးကိန်းထဲက ပထမဆုံးကိန်း နုတ်တဲ့ တစ်ကြောင်းတည်း ထည့်ရေးလိုက်မယ်။ [[mark:l-type2]] Upper Bound အတွက် 3 n
+      နှစ်ထပ် အပေါင်း 10 n ဟာ 4 n နှစ်ထပ်ထက် ငယ် သို့မဟုတ် ညီမညီ စစ်တဲ့ တစ်ကြောင်း ထည့်လိုက်မယ်။ [[mark:l-chk2]] ကဲ၊
+      Check Bounds ပြန်နှိပ်ကြည့်ရအောင်။ [[mark:l-ok1]] Telescoping Sum က ၁၀၀ အနုတ် ၁၀ ညီမျှ ၉၀ ကို ချက်ချင်း
+      တွက်ပေးလိုက်ပြီ။ [[mark:l-ok2]] n ညီမျှ ၁၀ မှာလည်း ၄၀၀ နဲ့ ၄၀၀ ညီလို့ Bound PASS ဖြစ်သွားပါပြီ။
+    sources:
+      - title: CLRS §3.3 · Concrete Mathematics Ch. 2–3
+        url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
+    actions:
+      - id: click-egg
+        type: preview.click
+        at:
+          mark: l-egg
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: btn-add-egg
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: expect-15
+        type: expect.preview
+        at:
+          afterAction: click-egg
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: egg-badge
+        textContains: 15 eggs
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: click-chk1
+        type: preview.click
+        at:
+          mark: l-chk1
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: btn-check
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: expect-stub
+        type: expect.preview
+        at:
+          afterAction: click-chk1
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: stat-tele
+        textContains: STUB
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: sel-tele
+        type: editor.select
+        at:
+          mark: l-sel
+        target:
+          file: algorithm.js
+          text: export function telescopeSum(arr) {
+          occurrence: 1
+      - id: type-tele
+        type: editor.type
+        at:
+          mark: l-type1
+        cadence: line-by-line
+        target:
+          file: algorithm.js
+          after: |
+            export function telescopeSum(arr) {
+          occurrence: 1
+        text: |2
+            return arr[arr.length - 1] - arr[0];
+      - id: type-bound
+        type: editor.type
+        at:
+          mark: l-type2
+        cadence: line-by-line
+        target:
+          file: algorithm.js
+          after: |
+            export function holdsUpperBound(n) {
+          occurrence: 1
+        text: |2
+            return 3 * n * n + 10 * n <= 4 * n * n;
+      - id: expect-reload
+        type: expect.preview
+        at:
+          afterAction: type-bound
+        timeoutMs: 8000
+        target:
+          by: testId
+          value: lab-title
+        textContains: Bounds Lab
+        retry:
+          maxAttempts: 3
+          delayMs: 500
+      - id: click-chk2
+        type: preview.click
+        at:
+          mark: l-chk2
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: btn-check
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: expect-90
+        type: expect.preview
+        at:
+          afterAction: click-chk2
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: stat-tele
+        textContains: "90"
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: pt-tele
+        type: preview.point
+        at:
+          mark: l-ok1
+        target:
+          by: testId
+          value: stat-tele
+      - id: pt-bound
+        type: preview.point
+        at:
+          mark: l-ok2
+        target:
+          by: testId
+          value: stat-bound
+  - id: try-and-wrap
+    chapter: ကိုယ်တိုင် စမ်းကြည့်ပြီး ပြန်ချုပ်ရရင်
+    narration:
+      "[[mark:w-try]] အခု ခဏ ရပ်ထားပြီး၊ TEST_N ကို ၁၀ ကနေ ၅ ပြောင်းပြီး Check Bounds ပြန်နှိပ်ကြည့်ပါ။ n
+      ငယ်သေးလို့ FAIL ဖြစ်သွားပြီး n ၁၀ ရောက်မှ ဘောင်အောက် ဝင်တာ ကိုယ်တိုင် မြင်ရပါလိမ့်မယ်။ [[mark:w-wrap]] ဒါဆို
+      ပြန်ချုပ်ရရင်၊ Floor က အောက်ချဖြတ်၊ Ceiling က အပေါ်တင်ယူ၊ Telescoping က အလယ်အကုန်ကျေပြီး၊ Upper Bound က အတိအကျ
+      မရှာဘဲ ဘောင်ခတ်ပေးပါတယ်။ နောက် သင်ခန်းစာ 00m မှာတော့ ကိုယ့်ကိုယ်ကိုယ် ပြန်ခေါ်တဲ့ ညီမျှခြင်း Recurrence
+      ဖြည်တွက်နည်းကို ဆက်ကြည့်မယ်။"
+    sources:
+      - title: CLRS §3.3 · Concrete Mathematics Ch. 2–3
+        url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
+    actions:
+      - id: sel-try
+        type: editor.select
+        at:
+          mark: w-try
+        target:
+          file: algorithm.js
+          text: export const TEST_N = 10;
+          occurrence: 1
+      - id: expect-file-bnd
+        type: expect.file
+        at:
+          afterAction: sel-try
+        path: algorithm.js
+        contains: return 3 * n * n + 10 * n <= 4 * n * n;
+checks:
+  - type: timing.p95Ms
+    max: 300

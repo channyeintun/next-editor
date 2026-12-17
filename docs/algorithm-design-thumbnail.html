@@ -400,34 +400,104 @@
       // One entry per lesson: [code, slug, module, title lines, real line].
       // Title lines joined by a space match the lesson YAML's title after its prefix.
       const LESSONS = [
-        // Module 0: Discrete Math Bridge
+        // Module 0: Discrete Math Bridge (10 focused Feynman lessons: 00a–00j)
         [
           "00a",
-          "algo-00a-logic-proofs-induction",
+          "algo-00a-logic-if-then",
           0,
-          ["Logic၊ Proof Techniques နဲ့", "Mathematical Induction", "အခြေခံ"],
-          "¬Q ⇒ ¬P  ·  n = 4a + 5b  ·  gcd(a, b) = 1",
+          ["If-Then Logic၊", "Contrapositive နဲ့", "Counterexamples"],
+          "P ⇒ Q  ·  ¬Q ⇒ ¬P  ·  !(A || B) === (!A && !B)",
         ],
         [
           "00b",
-          "algo-00b-summations-logs-series",
+          "algo-00b-proof-by-contradiction",
           0,
-          ["လှေကား၊ စတုရန်းဖြတ်တမ်း၊", "Harmonic အုပ်စုနဲ့", "Log-Space"],
-          "1 + 2 + ... + n ≈ n² / 2  ·  log₂(n!)",
+          ["Proof by Contradiction —", "ဆန့်ကျင်ဘက် ယူဆပြီး", "ဖမ်းနည်း"],
+          "√2 = a / b  ·  a² = 2b²  ·  b² = 2k²",
         ],
         [
           "00c",
-          "algo-00c-counting-probability-expectation",
+          "algo-00c-induction-dominoes",
           0,
-          ["Counting၊ Probability၊", "Indicator RVs နဲ့", "Linearity of Expectation"],
-          "E[X + Y] = E[X] + E[Y]  ·  E[T] = n · H_n",
+          ["Mathematical Induction —", "Domino အစဉ်နဲ့", "Recursion"],
+          "Base Case  ·  (n − 4) + 4  ·  makeCoins(n - 4)",
         ],
         [
           "00d",
-          "algo-00d-modular-matrices-complex",
+          "algo-00d-sums-staircase-geometric",
           0,
-          ["Modular Arithmetic (ℤ_N)၊", "Vectors/Half-Spaces နဲ့", "Complex Plane (e^(iθ))"],
-          "e^(iθ) = cos(θ) + i · sin(θ)  ·  ((a % m) + m) % m",
+          ["ပုံနဲ့ ပေါင်းနည်း —", "လှေကား၊", "စတုရန်းဖြတ်တမ်းနဲ့ နှစ်ဆတိုး"],
+          "n(n + 1) / 2  ·  2S − S  ·  S = (1 − rⁿ) / (1 − r)",
+        ],
+        [
+          "00e",
+          "algo-00e-logarithms-and-harmonic",
+          0,
+          ["Logarithms", "(ထက်ဝက်ခွဲ အကြိမ်ရေ) နဲ့", "Harmonic ပဟေဠိ"],
+          "log₂(a × b)  ·  2 × ¼ ≥ 1/2  ·  log₂(171!)",
+        ],
+        [
+          "00f",
+          "algo-00f-counting-and-pigeonhole",
+          0,
+          ["မရေဘဲ တွက်နည်း —", "Choice Tree၊", "လက်ဆွဲနှုတ်ဆက်နဲ့ Pigeonhole"],
+          "C(n, 2) = n(n − 1) / 2  ·  3! = 6  ·  2ⁿ",
+        ],
+        [
+          "00g",
+          "algo-00g-probability-expectation",
+          0,
+          ["Probability၊", "Base Rate နဲ့", "Expectation ဖြတ်လမ်း"],
+          "99 / 594 ≈ 17%  ·  E[X + Y] = E[X] + E[Y]",
+        ],
+        [
+          "00h",
+          "algo-00h-clock-math-modular",
+          0,
+          ["နာရီဒိုင်ခွက် သင်္ချာ —", "Modular Arithmetic နဲ့", "Negative % Bug"],
+          "15 mod 12 = 3  ·  ((a % m) + m) % m",
+        ],
+        [
+          "00i",
+          "algo-00i-vectors-dot-halfspaces",
+          0,
+          ["မြားတွေနဲ့ နေရာခွဲခြင်း —", "Vectors၊ Dot Product နဲ့", "Half-Spaces"],
+          "a · b = a₁×b₁ + a₂×b₂  ·  3x + 2y ≤ 18",
+        ],
+        [
+          "00j",
+          "algo-00j-complex-rotations",
+          0,
+          ["Complex Number i", "ဆိုတာ ဘာလဲ —", "90° လှည့်ပေးတဲ့ မြား"],
+          "i² = −1  ·  e^(iπ) = −1  ·  +90°",
+        ],
+        [
+          "00k",
+          "algo-00k-sets-and-binary-bitmasks",
+          0,
+          ["Sets (အစုသင်္ကေတ) နဲ့", "Binary Bitmasks", "(မီးခလုတ် အစု)"],
+          "A ∩ B = {2, 3}  ·  0101 | 0110 = 0111",
+        ],
+        [
+          "00l",
+          "algo-00l-floors-ceilings-bounds-telescoping",
+          0,
+          ["Floor/Ceiling၊", "Telescoping ပေါင်းနည်းနဲ့", "Bounding ညှပ်တွက်နည်း"],
+          "⌊14 / 6⌋  ·  ⌈14 / 6⌉  ·  aₙ − a₀  ·  3n² + 10n ≤ 4n²",
+        ],
+        [
+          "00m",
+          "algo-00m-recurrence-unrolling",
+          0,
+          ["Recurrence ဖြည်တွက်နည်း —", "ကိုယ့်ကိုယ်ကိုယ် ပြန်ခေါ်တဲ့", "ညီမျှခြင်းများ"],
+          "T(n) = 2T(n/2) + n  ·  T(n) = n (log₂ n + 1)",
+        ],
+        [
+          "00n",
+          "algo-00n-trees-graphs-handshaking",
+          0,
+          ["Graphs နဲ့ Trees အခြေခံ —", "အစက်၊ မျဉ်း၊ Handshaking", "နဲ့ အမြင့်"],
+          "Σ deg(v) = 2 |E|  ·  |E| = |V| − 1  ·  h ≥ ⌈log₂ L⌉",
         ],
         // Module 1: Foundations & Complexity
         [
@@ -978,18 +1048,19 @@
       /* ---------- 32 Bespoke Lesson Diagrams ---------- */
 
       const GLYPHS = {
-        // 00a: Contrapositive vs Converse + Strong Induction Stamp Chain
+        // 00a: Promise Logic (P => Q), Contrapositive vs Converse, Counterexample
         "00a": () => [
-          region(28, 30, 240, 290, { tone: "gold", label: "IMPLICATION P ⇒ Q" }),
+          region(28, 30, 240, 290, { tone: "gold", label: "P ⇒ Q", center: 1 }),
           card(46, 68, 204, 62, {
             tone: "gold",
             tint: 1,
             label: "P ⇒ Q",
-            sub: "Implication",
+            sub: "Rain → Umbrella",
             mono: 1,
             fs: 15,
             sfs: 11,
             lt: "gold",
+            sfree: 1,
           }),
           arrow(148, 132, 148, 160, { tone: "green", both: 1 }),
           card(46, 164, 204, 62, {
@@ -1016,13 +1087,108 @@
           }),
           mark(240, 254, "cross", 11),
 
-          region(288, 30, 252, 290, { tone: "teal", label: "STRONG INDUCTION" }),
-          txt(414, 76, "base 12..15", { fs: 12.5, fw: 700, mono: 1, tone: "teal" }),
-          cell(306, 98, 46, 36, "12", { tone: "teal", tint: 1, fs: 13 }),
-          cell(360, 98, 46, 36, "13", { tone: "teal", tint: 1, fs: 13, free: 1 }),
-          cell(414, 98, 46, 36, "14", { tone: "teal", tint: 1, fs: 13, free: 1 }),
-          cell(468, 98, 46, 36, "15", { tone: "teal", tint: 1, fs: 13 }),
-          arrow(329, 138, 329, 184, {
+          region(288, 30, 252, 290, { tone: "teal", label: "COUNTEREXAMPLE", center: 1 }),
+          card(308, 72, 212, 86, {
+            tone: "blue",
+            tint: 0.12,
+            label: "∀  (All)",
+            sub: "1 Counterexample",
+            fs: 15,
+            sfs: 12,
+            lt: "blue",
+            free: 1,
+          }),
+          card(308, 188, 212, 108, {
+            tone: "green",
+            tint: 0.12,
+            label: "De Morgan",
+            sub: "!isAdmin && !isOwner",
+            mono: 1,
+            fs: 14,
+            sfs: 11,
+            lt: "green",
+            sfree: 1,
+          }),
+        ],
+
+        // 00b: Proof by Contradiction — Even/Odd Detective Chain for √2
+        "00b": () => [
+          card(116, 36, 336, 60, {
+            tone: "blue",
+            tint: 1,
+            label: "√2 = a / b",
+            sub: "Assume lowest terms",
+            mono: 1,
+            fs: 16,
+            sfs: 11.5,
+            lt: "blue",
+            sfree: 1,
+          }),
+          arrow(284, 98, 284, 126, { tone: "gold" }),
+          card(48, 130, 214, 72, {
+            tone: "gold",
+            tint: 0.14,
+            label: "a² = 2b²",
+            sub: "a = 2k (even)",
+            mono: 1,
+            fs: 15,
+            sfs: 11.5,
+            lt: "gold",
+            sfree: 1,
+          }),
+          arrow(266, 166, 302, 166, { tone: "gold" }),
+          card(306, 130, 214, 72, {
+            tone: "orange",
+            tint: 0.14,
+            label: "b² = 2k²",
+            sub: "b even too!",
+            mono: 1,
+            fs: 15,
+            sfs: 11.5,
+            lt: "orange",
+            sfree: 1,
+          }),
+          arrow(284, 206, 284, 236, { tone: "red" }),
+          card(74, 240, 420, 74, {
+            tone: "red",
+            tint: 0.15,
+            label: "Contradiction",
+            sub: "a² vs 2b² gap ≥ 1",
+            mono: 1,
+            fs: 16,
+            sfs: 12,
+            lt: "red",
+            sfree: 1,
+          }),
+          mark(482, 250, "cross", 12),
+        ],
+
+        // 00c: Domino Chain + Strong Induction (4 & 5 Coins, step n-4)
+        "00c": () => [
+          region(28, 30, 224, 290, { tone: "gold", label: "DOMINOES", center: 1, free: 1 }),
+          cell(50, 82, 42, 76, "1", { tone: "gold", tint: 1, fs: 15, free: 1 }),
+          arrow(96, 120, 118, 120, { tone: "green" }),
+          cell(122, 82, 42, 76, "k", { tone: "green", tint: 1, fs: 15, free: 1 }),
+          arrow(168, 120, 190, 120, { tone: "green" }),
+          cell(194, 82, 44, 76, "k+1", { tone: "blue", tint: 1, fs: 12, free: 1 }),
+          card(46, 196, 188, 94, {
+            tone: "green",
+            tint: 0.12,
+            label: "Base Case",
+            sub: "k ⇒ k+1",
+            mono: 1,
+            fs: 14,
+            sfs: 12.5,
+            lt: "green",
+            sfree: 1,
+          }),
+
+          region(272, 30, 268, 290, { tone: "teal", label: "STRONG INDUCTION", center: 1 }),
+          cell(290, 78, 50, 38, "12", { tone: "teal", tint: 1, fs: 13 }),
+          cell(350, 78, 50, 38, "13", { tone: "teal", tint: 1, fs: 13 }),
+          cell(410, 78, 50, 38, "14", { tone: "teal", tint: 1, fs: 13 }),
+          cell(470, 78, 50, 38, "15", { tone: "teal", tint: 1, fs: 13 }),
+          arrow(315, 122, 315, 168, {
             tone: "gold",
             label: "+4",
             ldx: 18,
@@ -1030,44 +1196,41 @@
             fs: 12,
             free: 1,
           }),
-          arrow(383, 138, 383, 184, { tone: "gold" }),
-          arrow(437, 138, 437, 184, { tone: "gold" }),
-          arrow(491, 138, 491, 184, { tone: "gold" }),
-          cell(306, 188, 46, 36, "16", { tone: "gold", tint: 1, fs: 13, free: 1 }),
-          cell(360, 188, 46, 36, "17", { tone: "gold", tint: 1, fs: 13, free: 1 }),
-          cell(414, 188, 46, 36, "18", { tone: "gold", tint: 1, fs: 13, free: 1 }),
-          cell(468, 188, 46, 36, "19", { tone: "gold", tint: 1, fs: 13, free: 1 }),
-          card(310, 246, 208, 56, {
+          arrow(375, 122, 375, 168, { tone: "gold" }),
+          arrow(435, 122, 435, 168, { tone: "gold" }),
+          arrow(495, 122, 495, 168, { tone: "gold" }),
+          cell(290, 174, 50, 38, "16", { tone: "gold", tint: 1, fs: 13 }),
+          cell(350, 174, 50, 38, "17", { tone: "gold", tint: 1, fs: 13, free: 1 }),
+          cell(410, 174, 50, 38, "18", { tone: "gold", tint: 1, fs: 13, free: 1 }),
+          cell(470, 174, 50, 38, "19", { tone: "gold", tint: 1, fs: 13, free: 1 }),
+          card(296, 236, 220, 62, {
             tone: "gold",
             tint: 0.12,
-            label: "n = 4a + 5b",
-            sub: "step k-4",
+            label: "makeCoins(n - 4)",
+            sub: "(n − 4) + 4",
             mono: 1,
-            fs: 15,
-            sfs: 11,
+            fs: 13.5,
+            sfs: 11.5,
             lt: "gold",
           }),
         ],
 
-        // 00b: Three Visual Pictures — Staircase, 1x1 Shrinking Square, Harmonic Blocks
-        "00b": () => [
-          // 1. Staircase triangle
-          region(24, 34, 162, 286, { tone: "gold", label: "O(n²)", center: 1 }),
+        // 00d: Staircase Mirror + 1x1 Shrinking Square + Shift & Subtract
+        "00d": () => [
+          region(24, 34, 162, 286, { tone: "gold", label: "STAIRCASE", center: 1 }),
           rect(42, 76, 22, 26, { tone: "gold", tint: 0.25, rx: 4 }),
           rect(42, 106, 44, 26, { tone: "gold", tint: 0.25, rx: 4 }),
           rect(42, 136, 66, 26, { tone: "gold", tint: 0.25, rx: 4 }),
           rect(42, 166, 88, 26, { tone: "gold", tint: 0.25, rx: 4 }),
           rect(42, 196, 110, 26, { tone: "gold", tint: 0.25, rx: 4 }),
-          // Inverted copy outline
           rect(68, 76, 102, 26, { tone: "gray", dash: 1, rx: 4, op: 0.45 }),
           rect(90, 106, 80, 26, { tone: "gray", dash: 1, rx: 4, op: 0.45 }),
           rect(112, 136, 58, 26, { tone: "gray", dash: 1, rx: 4, op: 0.45 }),
           rect(134, 166, 36, 26, { tone: "gray", dash: 1, rx: 4, op: 0.45 }),
           txt(105, 250, "6 × 7 = 42", { fs: 13, mono: 1, tone: "gold" }),
-          txt(105, 276, "n(n+1)/2", { fs: 12, mono: 1, muted: 1, free: 1 }),
+          txt(105, 276, "n(n + 1) / 2", { fs: 11.5, mono: 1, muted: 1 }),
 
-          // 2. 1x1 Shrinking Square (Geometric)
-          region(202, 34, 164, 286, { tone: "teal", label: "GEOMETRIC", center: 1 }),
+          region(202, 34, 164, 286, { tone: "teal", label: "1×1 SQUARE", center: 1, free: 1 }),
           rect(220, 76, 128, 128, { tone: "teal", rx: 8, sw: 2 }),
           rect(220, 76, 64, 128, { tone: "teal", tint: 0.24, rx: 4 }),
           txt(252, 140, "1/2", { fs: 14, mono: 1, tone: "teal" }),
@@ -1077,161 +1240,611 @@
           txt(300, 172, "1/8", { fs: 10.5, mono: 1, tone: "violet" }),
           rect(316, 140, 32, 32, { tone: "gold", tint: 0.28, rx: 4 }),
           rect(316, 172, 16, 32, { tone: "orange", tint: 0.28, rx: 3 }),
-          txt(284, 250, "r = 1/2", { fs: 13, mono: 1, tone: "teal" }),
-          txt(284, 276, "1.0", { fs: 12.5, mono: 1, muted: 1 }),
+          txt(284, 250, "< 1", { fs: 14, mono: 1, tone: "teal" }),
+          txt(284, 276, "gap", { fs: 12, mono: 1, muted: 1 }),
 
-          // 3. Harmonic power-of-2 blocks
-          region(382, 34, 162, 286, { tone: "green", label: "HARMONIC", center: 1 }),
-          rect(398, 92, 18, 112, { tone: "green", tint: 0.25, rx: 3 }),
-          rect(422, 146, 18, 58, { tone: "teal", tint: 0.22, rx: 3 }),
-          rect(444, 164, 18, 40, { tone: "teal", tint: 0.22, rx: 3 }),
-          rect(468, 176, 14, 28, { tone: "gold", tint: 0.22, rx: 3 }),
-          rect(486, 180, 14, 24, { tone: "gold", tint: 0.22, rx: 3 }),
-          rect(504, 184, 14, 20, { tone: "gold", tint: 0.22, rx: 3 }),
-          rect(522, 186, 14, 18, { tone: "gold", tint: 0.22, rx: 3 }),
-          txt(463, 240, "2 × ¼ ≥ 1/2", { fs: 12.5, mono: 1, tone: "green" }),
-          txt(463, 270, "4 × ⅛ ≥ 1/2", { fs: 12.5, mono: 1, muted: 1 }),
-        ],
-
-        // 00c: Indicator RV + Linearity of Expectation + Coupon Collector
-        "00c": () => [
-          card(34, 34, 226, 98, {
-            tone: "gold",
-            tint: 1,
-            label: "I_A ∈ {0, 1}",
-            sub: "E[I_A] = Pr[A]",
+          region(382, 34, 162, 286, { tone: "green", label: "2S − S", center: 1 }),
+          card(396, 86, 134, 64, {
+            tone: "blue",
+            tint: 0.14,
+            label: "S = 1+2+4+8",
             mono: 1,
-            fs: 16,
-            sfs: 12.5,
-            lt: "gold",
+            fs: 11.5,
+            lt: "blue",
             free: 1,
           }),
-          arrow(264, 83, 304, 83, { tone: "gold" }),
-          card(308, 34, 226, 98, {
-            tone: "teal",
-            tint: 1,
-            label: "C(n, 2) = n(n−1)/2",
-            sub: "n! permutations",
-            mono: 1,
-            fs: 13.5,
-            sfs: 12,
-            lt: "teal",
-            free: 1,
-          }),
-
-          // Linearity works vs Product trap
-          card(34, 158, 252, 82, {
+          arrow(463, 154, 463, 184, { tone: "gold" }),
+          card(396, 188, 134, 76, {
             tone: "green",
-            tint: 1,
-            label: "E[X + Y] = E[X] + E[Y]",
-            sub: "ALWAYS",
-            mono: 1,
-            fs: 13.5,
-            sfs: 11.5,
-            lt: "green",
-          }),
-          mark(276, 166, "check", 11),
-
-          card(304, 158, 230, 82, {
-            tone: "red",
-            tint: 0.1,
-            dash: 1,
-            label: "E[X · Y] ≠ E[X] · E[Y]",
-            sub: "DEPENDENT!",
+            tint: 0.16,
+            label: "16 − 1 = 15",
+            sub: "Shift & Subtract",
             mono: 1,
             fs: 13,
-            sfs: 11.5,
-            lt: "red",
-          }),
-          mark(524, 166, "cross", 11),
-
-          // Bottom Coupon Collector + Monte Carlo bar
-          card(34, 260, 500, 62, {
-            tone: "gold",
-            tint: 0.1,
-            label: "Coupon Collector E[T] = n · H_n",
-            sub: "2,000-Trial Monte Carlo vs Math",
-            mono: 1,
-            fs: 14,
-            sfs: 11.5,
-            lt: "ink",
+            sfs: 10.5,
+            lt: "green",
           }),
         ],
 
-        // 00d: Modular Clock + Complex Unit Circle Euler Rotation
-        "00d": () => {
-          const cx1 = 152;
-          const cy1 = 174;
-          const r1 = 84;
-          const clockDots = [];
+        // 00e: Halving Chain (log2) + Harmonic Power-of-2 Grouping
+        "00e": () => [
+          region(28, 34, 246, 286, { tone: "gold", label: "HALVING · log₂", center: 1, free: 1 }),
+          cell(48, 80, 56, 40, "64", { tone: "gold", tint: 1, fs: 14 }),
+          arrow(108, 100, 126, 100, { tone: "gold" }),
+          cell(130, 80, 54, 40, "32", { tone: "blue", tint: 1, fs: 14 }),
+          arrow(188, 100, 206, 100, { tone: "gold" }),
+          cell(210, 80, 48, 40, "16", { tone: "teal", tint: 1, fs: 14 }),
+          txt(151, 148, "→ 8 → 4 → 2 → 1", { fs: 13, mono: 1, muted: 1, free: 1 }),
+          card(48, 182, 206, 110, {
+            tone: "violet",
+            tint: 0.14,
+            label: "log₂(171!)",
+            sub: "1026.8 bits (SAFE)",
+            mono: 1,
+            fs: 15,
+            sfs: 11.5,
+            lt: "violet",
+            sfree: 1,
+          }),
+
+          region(294, 34, 246, 286, { tone: "green", label: "HARMONIC", center: 1 }),
+          rect(318, 92, 24, 114, { tone: "gold", tint: 0.28, rx: 4 }),
+          rect(352, 148, 24, 58, { tone: "blue", tint: 0.26, rx: 4 }),
+          rect(388, 166, 22, 40, { tone: "green", tint: 0.28, rx: 4 }),
+          rect(414, 176, 22, 30, { tone: "green", tint: 0.28, rx: 4 }),
+          rect(450, 182, 16, 24, { tone: "violet", tint: 0.28, rx: 3 }),
+          rect(470, 186, 16, 20, { tone: "violet", tint: 0.28, rx: 3 }),
+          rect(490, 190, 16, 16, { tone: "violet", tint: 0.28, rx: 3 }),
+          rect(510, 192, 16, 14, { tone: "violet", tint: 0.28, rx: 3 }),
+          txt(417, 246, "2 × ¼ ≥ 1/2", { fs: 13.5, mono: 1, tone: "green" }),
+          txt(417, 278, "4 × ⅛ ≥ 1/2", { fs: 13.5, mono: 1, tone: "violet" }),
+        ],
+
+        // 00f: Handshake Pairs C(n,2) + Pigeonhole 5 Keys in 4 Buckets
+        "00f": () => [
+          region(28, 34, 244, 286, { tone: "gold", label: "COUNTING", center: 1 }),
+          card(46, 76, 208, 68, {
+            tone: "blue",
+            tint: 0.14,
+            label: "2ⁿ  ·  3! = 6",
+            sub: "Product & Order",
+            mono: 1,
+            fs: 15,
+            sfs: 11.5,
+            lt: "blue",
+            free: 1,
+          }),
+          card(46, 166, 208, 122, {
+            tone: "green",
+            tint: 0.14,
+            label: "C(n, 2)",
+            sub: "n(n − 1) / 2\n6 × 5 / 2 = 15",
+            mono: 1,
+            fs: 16,
+            sfs: 12,
+            lt: "green",
+            sfree: 1,
+          }),
+
+          region(292, 34, 248, 286, { tone: "red", label: "PIGEONHOLE", center: 1 }),
+          cell(312, 82, 96, 62, "B0: K1", { tone: "blue", tint: 0.14, fs: 12.5 }),
+          cell(424, 82, 96, 62, "B1: K2+K5", { tone: "red", tint: 0.22, fs: 11.5, free: 1 }),
+          cell(312, 160, 96, 62, "B2: K3", { tone: "green", tint: 0.14, fs: 12.5 }),
+          cell(424, 160, 96, 62, "B3: K4", { tone: "violet", tint: 0.14, fs: 12.5, free: 1 }),
+          txt(416, 266, "5 Keys → 4 Buckets", { fs: 13, mono: 1, tone: "red" }),
+          txt(416, 294, "COLLISION!", { fs: 13, mono: 1, tone: "gold" }),
+        ],
+
+        // 00g: 10,000 Base-Rate Alert Tree + Hat-Check Linearity of Expectation
+        "00g": () => [
+          region(28, 34, 248, 286, { tone: "orange", label: "BASE RATE", center: 1 }),
+          card(74, 72, 156, 46, {
+            tone: "blue",
+            tint: 0.14,
+            label: "10,000",
+            mono: 1,
+            fs: 14,
+            lt: "blue",
+          }),
+          arrow(120, 120, 88, 154, { tone: "green" }),
+          arrow(184, 120, 214, 154, { tone: "red" }),
+          card(42, 158, 98, 66, {
+            tone: "green",
+            tint: 0.16,
+            label: "99 ✓",
+            sub: "Real",
+            mono: 1,
+            fs: 14,
+            sfs: 11,
+            lt: "green",
+            sfree: 1,
+          }),
+          card(162, 158, 100, 66, {
+            tone: "red",
+            tint: 0.16,
+            label: "495 ✗",
+            sub: "False",
+            mono: 1,
+            fs: 14,
+            sfs: 11,
+            lt: "red",
+            sfree: 1,
+          }),
+          txt(152, 272, "99 / 594 ≈ 17%", { fs: 14, mono: 1, tone: "gold" }),
+
+          region(296, 34, 244, 286, { tone: "green", label: "LINEARITY", center: 1 }),
+          card(314, 82, 208, 86, {
+            tone: "green",
+            tint: 0.16,
+            label: "E[X + Y]",
+            sub: "= E[X] + E[Y]",
+            mono: 1,
+            fs: 16,
+            sfs: 13,
+            lt: "green",
+            free: 1,
+          }),
+          card(314, 194, 208, 98, {
+            tone: "violet",
+            tint: 0.14,
+            label: "Hat-Check",
+            sub: "1/3 + 1/3 + 1/3 = 1",
+            mono: 1,
+            fs: 15,
+            sfs: 12,
+            lt: "violet",
+          }),
+        ],
+
+        // 00h: 12-Hour Clock Wrap + Negative % Fix + Step Mod Pow
+        "00h": () => {
+          const cx = 160;
+          const cy = 176;
+          const r = 88;
+          const dots = [];
           for (let k = 0; k < 12; k++) {
             const ang = (k / 12) * Math.PI * 2 - Math.PI / 2;
-            const x = cx1 + r1 * Math.cos(ang);
-            const y = cy1 + r1 * Math.sin(ang);
-            clockDots.push(
+            const x = cx + r * Math.cos(ang);
+            const y = cy + r * Math.sin(ang);
+            dots.push(
               dot(
                 x,
                 y,
-                k === 0 || k === 9 ? 6 : 3.5,
-                k === 9 ? "green" : k === 0 ? "gold" : "gray",
+                k === 0 || k === 9 || k === 3 ? 6 : 3.5,
+                k === 9 ? "green" : k === 3 ? "blue" : k === 0 ? "gold" : "gray",
               ),
             );
           }
-          const cx2 = 414;
-          const cy2 = 174;
-          const r2 = 84;
-          const p0 = [cx2 + r2, cy2];
-          const p1 = [cx2 + r2 * Math.cos(Math.PI / 3), cy2 - r2 * Math.sin(Math.PI / 3)];
-          const p2 = [
-            cx2 + r2 * Math.cos((2 * Math.PI) / 3),
-            cy2 - r2 * Math.sin((2 * Math.PI) / 3),
-          ];
-          const p3 = [cx2 - r2, cy2];
           return [
-            region(30, 34, 244, 286, { tone: "gold", label: "CLOCK ℤ_12", center: 1, free: 1 }),
-            `<circle cx="${cx1}" cy="${cy1}" r="${r1}" fill="none" stroke="${RULE}" stroke-width="2.2"/>`,
-            ...clockDots,
-            txt(cx1, cy1 - r1 - 18, "0", { fs: 12, mono: 1, tone: "gold", free: 1 }),
-            txt(cx1 - r1 - 18, cy1, "9", { fs: 13, mono: 1, tone: "green" }),
-            arrow(cx1 - 4, cy1 - r1 + 6, cx1 - r1 + 8, cy1 - 6, {
+            region(28, 34, 264, 286, { tone: "gold", label: "CLOCK mod 12", center: 1, free: 1 }),
+            `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${RULE}" stroke-width="2.4"/>`,
+            ...dots,
+            txt(cx, cy - r - 16, "0", { fs: 13, mono: 1, tone: "gold", free: 1 }),
+            txt(cx + r + 16, cy, "3", { fs: 13, mono: 1, tone: "blue", free: 1 }),
+            txt(cx - r - 18, cy, "9", { fs: 14, mono: 1, tone: "green" }),
+            arrow(cx - 4, cy - r + 8, cx - r + 8, cy - 6, {
               tone: "green",
               curve: -28,
-              label: "−3 → 9",
-              ldx: -16,
+              label: "−3",
+              ldx: -14,
               ldy: -14,
               fs: 12,
+              free: 1,
             }),
-            txt(cx1, 294, "a ≡ b (mod N)", { fs: 12.5, mono: 1, tone: "gold" }),
+            txt(cx, 294, "15 mod 12 = 3", { fs: 12.5, mono: 1, tone: "gold" }),
 
-            region(294, 34, 244, 286, { tone: "teal", label: "COMPLEX PLANE", center: 1 }),
-            line(
-              [
-                [cx2 - r2 - 16, cy2],
-                [cx2 + r2 + 16, cy2],
-              ],
-              { tone: "gray", w: 1.4, op: 0.6 },
-            ),
-            line(
-              [
-                [cx2, cy2 - r2 - 14],
-                [cx2, cy2 + r2 + 14],
-              ],
-              { tone: "gray", w: 1.4, op: 0.6 },
-            ),
-            `<circle cx="${cx2}" cy="${cy2}" r="${r2}" fill="none" stroke="${TONE.teal}" stroke-width="2" opacity="0.7"/>`,
-            arrow(cx2, cy2, p0[0] - 4, p0[1], { tone: "gray", w: 1.8 }),
-            arrow(cx2, cy2, p1[0] - 2, p1[1] + 4, { tone: "gold", w: 2 }),
-            arrow(cx2, cy2, p2[0] + 2, p2[1] + 4, { tone: "gold", w: 2 }),
-            arrow(cx2, cy2, p3[0] + 4, p3[1], { tone: "teal", w: 2.6 }),
-            dot(p0[0], p0[1], 5, "gray"),
-            dot(p1[0], p1[1], 5, "gold"),
-            dot(p2[0], p2[1], 5, "gold"),
-            dot(p3[0], p3[1], 6, "teal"),
-            txt(p1[0] + 24, p1[1] - 12, "+60°", { fs: 11.5, mono: 1, tone: "gold" }),
-            txt(cx2 - 6, cy2 + 30, "e^(iπ) = −1", { fs: 12, mono: 1, tone: "teal", halo: 1 }),
-            txt(cx2, 294, "i² = −1", { fs: 12.5, mono: 1, tone: "teal" }),
+            region(310, 34, 232, 286, { tone: "teal", label: "SAFE MOD", center: 1, free: 1 }),
+            card(326, 76, 200, 66, {
+              tone: "red",
+              tint: 0.12,
+              dash: 1,
+              label: "(-3) % 12 = -3",
+              mono: 1,
+              fs: 12.5,
+              lt: "red",
+              free: 1,
+            }),
+            arrow(426, 146, 426, 174, { tone: "green" }),
+            card(326, 178, 200, 74, {
+              tone: "green",
+              tint: 0.16,
+              label: "((a % m) + m) % m",
+              sub: "safeMod(−3, 12) = 9",
+              mono: 1,
+              fs: 11.5,
+              sfs: 11,
+              lt: "green",
+            }),
+            txt(426, 288, "7⁵ mod 13 = 11", { fs: 13, mono: 1, tone: "teal" }),
           ];
         },
+
+        // 00i: Vectors, Dot Product & Half-Space Convex Polygon
+        "00i": () => [
+          region(28, 34, 236, 286, { tone: "blue", label: "DOT PRODUCT", center: 1 }),
+          card(46, 78, 200, 62, {
+            tone: "green",
+            tint: 0.14,
+            label: "(2, 1) · (3, 1) = +7",
+            mono: 1,
+            fs: 11.5,
+            lt: "green",
+            free: 1,
+          }),
+          card(46, 156, 200, 62, {
+            tone: "gold",
+            tint: 0.14,
+            label: "(1, 0) · (0, 1) = 0",
+            mono: 1,
+            fs: 11.5,
+            lt: "gold",
+            free: 1,
+          }),
+          card(46, 234, 200, 62, {
+            tone: "red",
+            tint: 0.14,
+            label: "(2, 1) · (−2, −1) = −5",
+            mono: 1,
+            fs: 11,
+            lt: "red",
+            free: 1,
+          }),
+
+          region(284, 34, 256, 286, { tone: "teal", label: "HALF-SPACE", center: 1 }),
+          line(
+            [
+              [314, 268],
+              [516, 268],
+            ],
+            { tone: "gray", w: 1.6, op: 0.7 },
+          ),
+          line(
+            [
+              [314, 78],
+              [314, 268],
+            ],
+            { tone: "gray", w: 1.6, op: 0.7 },
+          ),
+          `<polygon points="314,268 430,268 430,214 374,158 314,158" fill="${TONE.teal}" fill-opacity="0.22" stroke="${TONE.teal}" stroke-width="2.2"/>`,
+          line(
+            [
+              [314, 98],
+              [488, 268],
+            ],
+            { tone: "violet", w: 2.2, dash: "6 4" },
+          ),
+          arrow(402, 184, 456, 134, { tone: "gold", w: 2.6 }),
+          txt(474, 124, "(3, 2)", { fs: 12, mono: 1, tone: "gold", free: 1 }),
+          dot(374, 158, 5.5, "gold"),
+          txt(412, 294, "3x + 2y ≤ 18", { fs: 13, mono: 1, tone: "teal" }),
+        ],
+
+        // 00j: Complex Number i = 90° Rotation & +60° Three Times -> -1
+        "00j": () => {
+          const cx = 284;
+          const cy = 182;
+          const r = 90;
+          const p0 = [cx + r, cy];
+          const p60 = [cx + r * Math.cos(Math.PI / 3), cy - r * Math.sin(Math.PI / 3)];
+          const p90 = [cx, cy - r];
+          const p120 = [cx + r * Math.cos((2 * Math.PI) / 3), cy - r * Math.sin((2 * Math.PI) / 3)];
+          const p180 = [cx - r, cy];
+          return [
+            region(58, 28, 452, 294, { tone: "teal", label: "COMPLEX ROTATION", center: 1 }),
+            line(
+              [
+                [cx - r - 28, cy],
+                [cx + r + 28, cy],
+              ],
+              { tone: "gray", w: 1.5, op: 0.6 },
+            ),
+            line(
+              [
+                [cx, cy - r - 10],
+                [cx, cy + r + 10],
+              ],
+              { tone: "gray", w: 1.5, op: 0.6 },
+            ),
+            `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${TONE.teal}" stroke-width="2.2" opacity="0.7"/>`,
+            arrow(cx, cy, p0[0] - 4, p0[1], { tone: "gray", w: 1.8 }),
+            arrow(cx, cy, p90[0], p90[1] + 5, { tone: "blue", w: 2.6 }),
+            arrow(cx, cy, p60[0] - 2, p60[1] + 4, { tone: "gold", w: 2, dash: "5 4" }),
+            arrow(cx, cy, p120[0] + 2, p120[1] + 4, { tone: "gold", w: 2, dash: "5 4" }),
+            arrow(cx, cy, p180[0] + 4, p180[1], { tone: "green", w: 2.8 }),
+            dot(p0[0], p0[1], 5.5, "gray"),
+            dot(p90[0], p90[1], 6, "blue"),
+            dot(p180[0], p180[1], 6.5, "green"),
+            txt(p0[0] + 24, p0[1], "+1", { fs: 13, mono: 1, tone: "gold" }),
+            txt(cx, p90[1] - 22, "+i (90°)", { fs: 13, mono: 1, tone: "blue", free: 1 }),
+            txt(p180[0] - 26, p180[1], "−1", { fs: 14, mono: 1, tone: "green" }),
+            txt(cx, 304, "i² = −1   ·   e^(iπ) = −1", { fs: 13, mono: 1, tone: "teal", free: 1 }),
+          ];
+        },
+
+        // 00k: Sets & 4-Switch Binary Bitmask (OR = Union, AND = Intersection)
+        "00k": () => [
+          region(28, 34, 240, 286, { tone: "gold", label: "SET OPS", center: 1 }),
+          card(46, 76, 204, 58, {
+            tone: "green",
+            tint: 0.14,
+            label: "A ∪ B = {1, 2, 3, 4}",
+            mono: 1,
+            fs: 11.5,
+            lt: "green",
+          }),
+          card(46, 152, 204, 58, {
+            tone: "blue",
+            tint: 0.14,
+            label: "A ∩ B = {2, 3}",
+            mono: 1,
+            fs: 12,
+            lt: "blue",
+          }),
+          card(46, 228, 204, 58, {
+            tone: "red",
+            tint: 0.12,
+            label: "B \\ A = {4}",
+            mono: 1,
+            fs: 12,
+            lt: "red",
+            free: 1,
+          }),
+
+          region(288, 34, 252, 286, { tone: "teal", label: "BITMASK", center: 1 }),
+          cell(306, 82, 46, 52, "0", { tone: "gray", tint: 0.1, fs: 16 }),
+          cell(362, 82, 46, 52, "1", { tone: "gold", tint: 0.24, fs: 16 }),
+          cell(418, 82, 46, 52, "0", { tone: "gray", tint: 0.1, fs: 16 }),
+          cell(474, 82, 46, 52, "1", { tone: "gold", tint: 0.24, fs: 16 }),
+          txt(414, 154, "0101₂ = 5  ↔  {0, 2}", { fs: 12, mono: 1, tone: "gold", free: 1 }),
+          card(308, 182, 212, 48, {
+            tone: "green",
+            tint: 0.14,
+            label: "0101 | 0110 = 0111",
+            mono: 1,
+            fs: 11.5,
+            lt: "green",
+          }),
+          card(308, 244, 212, 48, {
+            tone: "blue",
+            tint: 0.14,
+            label: "0101 & 0110 = 0100",
+            mono: 1,
+            fs: 11.5,
+            lt: "blue",
+          }),
+        ],
+
+        // 00l: Floor/Ceiling Cartons + Telescoping Collapse + Upper Bound
+        "00l": () => [
+          region(28, 34, 238, 286, { tone: "blue", label: "FLOOR & CEIL", center: 1, free: 1 }),
+          card(46, 78, 202, 90, {
+            tone: "blue",
+            tint: 0.14,
+            label: "⌊14 / 6⌋ = 2",
+            sub: "Round Down",
+            mono: 1,
+            fs: 14,
+            sfs: 11,
+            lt: "blue",
+            free: 1,
+          }),
+          card(46, 192, 202, 90, {
+            tone: "gold",
+            tint: 0.14,
+            label: "⌈14 / 6⌉ = 3",
+            sub: "Round Up",
+            mono: 1,
+            fs: 14,
+            sfs: 11,
+            lt: "gold",
+            free: 1,
+          }),
+
+          region(286, 34, 254, 286, {
+            tone: "green",
+            label: "TELESCOPE & BOUND",
+            center: 1,
+            free: 1,
+          }),
+          card(304, 78, 218, 92, {
+            tone: "green",
+            tint: 0.16,
+            label: "aₙ − a₀",
+            sub: "Σ (aᵢ − aᵢ₋₁)",
+            mono: 1,
+            fs: 16,
+            sfs: 12,
+            lt: "green",
+            free: 1,
+          }),
+          card(304, 192, 218, 90, {
+            tone: "violet",
+            tint: 0.14,
+            label: "3n² + 10n ≤ 4n²",
+            sub: "n ≥ 10",
+            mono: 1,
+            fs: 12.5,
+            sfs: 11.5,
+            lt: "violet",
+          }),
+        ],
+
+        // 00m: Recurrence Unrolling Tree (L0=8, L1=4+4, L2=2+2+2+2 -> n log2 n)
+        "00m": () => [
+          region(36, 30, 496, 292, {
+            tone: "teal",
+            label: "RECURRENCE TREE · T(n) = 2T(n/2) + n",
+            center: 1,
+            free: 1,
+          }),
+          cell(184, 72, 64, 34, "8", { tone: "gold", tint: 0.2, fs: 14 }),
+          line(
+            [
+              [204, 106],
+              [148, 134],
+            ],
+            { tone: "gray", w: 1.6 },
+          ),
+          line(
+            [
+              [228, 106],
+              [284, 134],
+            ],
+            { tone: "gray", w: 1.6 },
+          ),
+          cell(116, 134, 64, 34, "4", { tone: "blue", tint: 0.2, fs: 14 }),
+          cell(252, 134, 64, 34, "4", { tone: "blue", tint: 0.2, fs: 14 }),
+          line(
+            [
+              [136, 168],
+              [102, 196],
+            ],
+            { tone: "gray", w: 1.4 },
+          ),
+          line(
+            [
+              [160, 168],
+              [186, 196],
+            ],
+            { tone: "gray", w: 1.4 },
+          ),
+          line(
+            [
+              [272, 168],
+              [248, 196],
+            ],
+            { tone: "gray", w: 1.4 },
+          ),
+          line(
+            [
+              [296, 168],
+              [330, 196],
+            ],
+            { tone: "gray", w: 1.4 },
+          ),
+          cell(78, 196, 48, 32, "2", { tone: "green", tint: 0.2, fs: 13 }),
+          cell(162, 196, 48, 32, "2", { tone: "green", tint: 0.2, fs: 13 }),
+          cell(224, 196, 48, 32, "2", { tone: "green", tint: 0.2, fs: 13 }),
+          cell(306, 196, 48, 32, "2", { tone: "green", tint: 0.2, fs: 13 }),
+          txt(442, 89, "→ sum = 8", { fs: 12.5, mono: 1, tone: "gold", free: 1 }),
+          txt(442, 151, "→ sum = 8", { fs: 12.5, mono: 1, tone: "blue", free: 1 }),
+          txt(442, 212, "→ sum = 8", { fs: 12.5, mono: 1, tone: "green", free: 1 }),
+          card(84, 248, 400, 52, {
+            tone: "teal",
+            tint: 0.16,
+            label: "T(n) = n (log₂ n + 1)",
+            mono: 1,
+            fs: 14,
+            lt: "teal",
+          }),
+        ],
+
+        // 00n: Graph Handshaking + Binary Tree Height + DAG
+        "00n": () => [
+          region(28, 34, 240, 286, {
+            tone: "gold",
+            label: "GRAPH & HANDSHAKING",
+            center: 1,
+            free: 1,
+          }),
+          line(
+            [
+              [148, 92],
+              [86, 162],
+            ],
+            { tone: "gold", w: 2.4 },
+          ),
+          line(
+            [
+              [148, 92],
+              [210, 162],
+            ],
+            { tone: "gold", w: 2.4 },
+          ),
+          line(
+            [
+              [86, 162],
+              [210, 162],
+            ],
+            { tone: "red", w: 2.4, dash: "5 4" },
+          ),
+          dot(148, 92, 13, "blue"),
+          dot(86, 162, 13, "blue"),
+          dot(210, 162, 13, "blue"),
+          txt(148, 92, "A", { fs: 12, fw: 700, mono: 1, tone: "ink", free: 1 }),
+          txt(86, 162, "B", { fs: 12, fw: 700, mono: 1, tone: "ink", free: 1 }),
+          txt(210, 162, "C", { fs: 12, fw: 700, mono: 1, tone: "ink", free: 1 }),
+          card(46, 206, 204, 88, {
+            tone: "green",
+            tint: 0.14,
+            label: "Σ deg(v) = 2 |E|",
+            sub: "Tree: |E| = |V| − 1",
+            mono: 1,
+            fs: 12.5,
+            sfs: 11,
+            lt: "green",
+            free: 1,
+          }),
+
+          region(288, 34, 252, 286, { tone: "teal", label: "BINARY TREE", center: 1 }),
+          line(
+            [
+              [414, 88],
+              [354, 146],
+            ],
+            { tone: "teal", w: 2.2 },
+          ),
+          line(
+            [
+              [414, 88],
+              [474, 146],
+            ],
+            { tone: "teal", w: 2.2 },
+          ),
+          line(
+            [
+              [354, 146],
+              [322, 202],
+            ],
+            { tone: "teal", w: 2 },
+          ),
+          line(
+            [
+              [354, 146],
+              [386, 202],
+            ],
+            { tone: "teal", w: 2 },
+          ),
+          line(
+            [
+              [474, 146],
+              [442, 202],
+            ],
+            { tone: "teal", w: 2 },
+          ),
+          line(
+            [
+              [474, 146],
+              [506, 202],
+            ],
+            { tone: "teal", w: 2 },
+          ),
+          dot(414, 88, 10, "gold"),
+          dot(354, 146, 9, "blue"),
+          dot(474, 146, 9, "blue"),
+          dot(322, 202, 8, "green"),
+          dot(386, 202, 8, "green"),
+          dot(442, 202, 8, "green"),
+          dot(506, 202, 8, "green"),
+          card(306, 236, 216, 58, {
+            tone: "teal",
+            tint: 0.16,
+            label: "h ≥ ⌈log₂ L⌉",
+            mono: 1,
+            fs: 14,
+            lt: "teal",
+          }),
+        ],
 
         // 01: Insertion Sort Bars + Sorted Prefix Invariant + 3-Step Induction
         "01": () => {
