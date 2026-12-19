@@ -79,7 +79,7 @@ build_server() {
   source_dir="$RAJ_HOME/llama.cpp"
   server="$source_dir/build/bin/llama-server"
   stamp="$source_dir/build/raj-build"
-  wanted="$RUNTIME_REV $RAJ_CMAKE_FLAGS"
+  wanted="$RUNTIME_REV no-ui $RAJ_CMAKE_FLAGS"
   if [ -x "$server" ] && [ "$(cat "$stamp" 2>/dev/null || true)" = "$wanted" ]; then
     return 0
   fi
@@ -110,11 +110,16 @@ build_server() {
   if [ "$(uname -s)" = "Darwin" ]; then
     platform_flags="-DGGML_METAL=ON -DGGML_BLAS=ON"
   fi
+  # Drop any previously downloaded WebUI assets: we run with --no-webui, and
+  # newer llama-ui bucket bundles fail ui-assets.cmake's legacy asset check.
+  rm -rf "$source_dir/build/tools/ui/dist" "$source_dir/build/tools/ui/.ui-stamp"
+
   # The flags are split into words on purpose.
   # shellcheck disable=SC2086
   cmake -S "$source_dir" -B "$source_dir/build" -DCMAKE_BUILD_TYPE=Release \
     -DBUILD_SHARED_LIBS=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_TOOLS=ON \
     -DLLAMA_BUILD_SERVER=ON -DLLAMA_OPENSSL=OFF \
+    -DLLAMA_BUILD_UI=OFF -DLLAMA_USE_PREBUILT_UI=OFF \
     $platform_flags $RAJ_CMAKE_FLAGS >"$RAJ_HOME/build.log" 2>&1 ||
     fail "the build could not be set up. See $RAJ_HOME/build.log"
   cmake --build "$source_dir/build" --target llama-server -j 4 >>"$RAJ_HOME/build.log" 2>&1 ||

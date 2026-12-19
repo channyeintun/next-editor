@@ -53,7 +53,9 @@ git clone https://github.com/ggml-org/llama.cpp.git
 git -C llama.cpp checkout fb34fc262c1b43f1832c7472429fb2247d650493
 cmake -S llama.cpp -B llama.cpp/build -DCMAKE_BUILD_TYPE=Release \
   -DBUILD_SHARED_LIBS=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_TOOLS=ON \
-  -DLLAMA_BUILD_SERVER=ON -DLLAMA_OPENSSL=OFF -DGGML_METAL=ON -DGGML_BLAS=ON
+  -DLLAMA_BUILD_SERVER=ON -DLLAMA_OPENSSL=OFF \
+  -DLLAMA_BUILD_UI=OFF -DLLAMA_USE_PREBUILT_UI=OFF \
+  -DGGML_METAL=ON -DGGML_BLAS=ON
 cmake --build llama.cpp/build --target llama-server -j 4
 
 llama.cpp/build/bin/llama-server \
