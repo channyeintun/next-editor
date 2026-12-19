@@ -61,6 +61,19 @@ describe("processHowardChunkPcm", () => {
     expect(durationMs).toBeLessThanOrEqual(1_090);
   });
 
+  it("compacts unnatural internal pauses even when an isolated codec pop sits in the middle", () => {
+    const silence = new Int16Array(2_000 * MS);
+    // 10 ms codec pop dead center inside 2 seconds of silence.
+    silence.set(tone(10, 14_000), 1_000 * MS);
+    const raw = concat(tone(400), silence, tone(400));
+    const processed = processHowardChunkPcm(raw, RATE);
+
+    expect(processed).not.toBeNull();
+    const durationMs = (processed!.length / RATE) * 1_000;
+    expect(durationMs).toBeGreaterThanOrEqual(1_040);
+    expect(durationMs).toBeLessThanOrEqual(1_090);
+  });
+
   it("leaves natural internal pauses up to 450 ms untouched", () => {
     const raw = concat(tone(400), new Int16Array(300 * MS), tone(400));
     const processed = processHowardChunkPcm(raw, RATE);
@@ -102,6 +115,32 @@ describe("pickBetterHowardAttempt", () => {
     expect(pickBetterHowardAttempt(clipped, tooShort)).toBe(tooShort);
     expect(pickBetterHowardAttempt(tooShort, tooLongA)).toBe(tooLongA);
     expect(pickBetterHowardAttempt(tooLongA, tooLongB)).toBe(tooLongB);
+
+    const mismatchHigh = {
+      ...assessHowardChunkAttempt(tone(2_500), RATE, false, 15),
+      defect: "transcript-mismatch" as const,
+      verification: {
+        passed: false,
+        cer: 0.72,
+        editDistance: 18,
+        expectedLength: 25,
+        transcript: "wrong",
+      },
+    };
+    const mismatchLow = {
+      ...assessHowardChunkAttempt(tone(2_900), RATE, false, 15),
+      defect: "transcript-mismatch" as const,
+      verification: {
+        passed: false,
+        cer: 0.41,
+        editDistance: 10,
+        expectedLength: 25,
+        transcript: "closer",
+      },
+    };
+    expect(pickBetterHowardAttempt(clipped, mismatchHigh)).toBe(mismatchHigh);
+    expect(pickBetterHowardAttempt(mismatchHigh, tooShort)).toBe(tooShort);
+    expect(pickBetterHowardAttempt(mismatchHigh, mismatchLow)).toBe(mismatchLow);
   });
 });
 

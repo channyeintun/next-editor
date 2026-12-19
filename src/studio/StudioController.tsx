@@ -82,6 +82,15 @@ import {
 import { isHowardReferenceReady } from "./tts/howard/protocol";
 import { HOWARD_SERVER_NOT_REPORTED, type HowardServerReport } from "./tts/howard/server";
 import { howardNarrationProfileOf } from "./tts/howardSynth";
+import { audioVerifierOf } from "./tts/raj/audioVerifier";
+import {
+  equalRajVerificationStates,
+  initialRajVerificationState,
+  RAJ_SERVER_NOT_REPORTED,
+  rajModelBlockedReason,
+  rajServerBlockedReason,
+  type RajVerificationState,
+} from "./tts/raj/server";
 import {
   athanLabProfileOf,
   customVoiceProfileOf,
@@ -106,6 +115,7 @@ import {
 import AthanLabPanel from "./AthanLabPanel";
 import HowardPanel from "./HowardPanel";
 import NarratorVoicePanel, { type NarratorVoiceTask } from "./NarratorVoicePanel";
+import RajPanel from "./RajPanel";
 import StudioIntro from "./StudioIntro";
 import { findPublishedLesson, replacePublishedLesson } from "./update/publishedLessonUpdate";
 import { ReplacePublishedLesson } from "./update/ReplacePublishedLesson";
@@ -349,6 +359,11 @@ export default function StudioController() {
   // Reported by <HowardPanel>: whether the Howard server on this computer
   // answers, and the model it runs, which keys Howard narration.
   const [howardServer, setHowardServer] = useState<HowardServerReport>(HOWARD_SERVER_NOT_REPORTED);
+  // Reported by <RajPanel>: optional provider-agnostic audio verification via
+  // a local Raj 0.6B server (off by default).
+  const [rajVerification, setRajVerification] = useState<RajVerificationState>(
+    initialRajVerificationState,
+  );
   const runningRef = useRef(false);
   const importInputRef = useRef<HTMLInputElement | null>(null);
   // The draft modal replaces the whole console (see the early return below), so
@@ -439,6 +454,10 @@ export default function StudioController() {
     );
   };
 
+  const reportRajVerification = (next: RajVerificationState) => {
+    setRajVerification((current) => (equalRajVerificationStates(current, next) ? current : next));
+  };
+
   const reportNarratorVoice = (voice: SavedCustomVoice | null) => {
     setNarratorVoice(voice);
     setNarratorVoiceReported(true);
@@ -465,6 +484,8 @@ export default function StudioController() {
     provider === "howard" && !howardServer.reachable
       ? (howardServer.reason ?? HOWARD_SERVER_NOT_REPORTED.reason)
       : null;
+  const rajModelNeeded = rajModelBlockedReason(rajVerification);
+  const rajServerNeeded = rajServerBlockedReason(rajVerification);
   const narrationImportRunning = useSelector(offlineNarrationStore, (snapshot) =>
     selectNarrationImportRunning(snapshot.context),
   );
@@ -665,6 +686,7 @@ export default function StudioController() {
       // Everything checkable without a network round trip fails here, before
       // the screen picker below opens for a render that cannot run.
       const { source, voiceProfile, voiceName, voiceKind } = narrationVoiceOf(slug);
+      const audioVerifier = audioVerifierOf(rajVerification);
 
       setBuildWarnings([]);
 
@@ -695,7 +717,11 @@ export default function StudioController() {
 
       // The in-page Director: per-dialog synthesis (cached; seeded where the
       // provider allows), joint scheduling, stitching, compilation.
-      const built = await buildPlanFromScript(script, { onPhase: reportPhase, voiceProfile });
+      const built = await buildPlanFromScript(script, {
+        onPhase: reportPhase,
+        voiceProfile,
+        audioVerifier,
+      });
       const plan = built.plan;
       const narrationProvider = narrationProviderLabel(renderProvider);
       warnings = built.warnings;
@@ -855,7 +881,8 @@ export default function StudioController() {
     try {
       // As a render does: the script as it is published now.
       const { script, voiceProfile } = await narrationSetupOf(slug, { latest: true });
-      return await synthesizeNarrationAhead(script, { ...options, voiceProfile });
+      const audioVerifier = audioVerifierOf(rajVerification);
+      return await synthesizeNarrationAhead(script, { ...options, voiceProfile, audioVerifier });
     } catch (error) {
       return { outcome: "failed", error: error instanceof Error ? error.message : String(error) };
     } finally {
@@ -944,14 +971,17 @@ export default function StudioController() {
     narratorVoiceReported,
     athanLabReported: athanLabReadiness !== ATHANLAB_NOT_REPORTED,
     howardServerReported: howardServer !== HOWARD_SERVER_NOT_REPORTED,
+    rajVerificationWaiting:
+      rajVerification.enabled && rajVerification.server === RAJ_SERVER_NOT_REPORTED,
   });
   // A render, unlike a resume, also needs AthanLab able to buy narration now:
   // its Start stays disabled until then. Howard's stays disabled until its
-  // server has named a model.
+  // server has named a model, and Raj verification waits for its model too.
   const autostartReady =
     waitingFor === null &&
     (provider !== "athanlab" || athanLabReadiness.ready) &&
-    howardModelNeeded === null;
+    howardModelNeeded === null &&
+    rajModelNeeded === null;
   useEffect(() => {
     patchStudioWindowHandle({ waitingFor });
   }, [waitingFor]);
@@ -995,7 +1025,8 @@ export default function StudioController() {
       (provider === "athanlab" && !athanLabReadiness.ready
         ? (athanLabReadiness.reason ?? ATHANLAB_NOT_REPORTED.reason)
         : null) ??
-      howardModelNeeded
+      howardModelNeeded ??
+      rajModelNeeded
     );
   };
   const startBlockedReason = startBlockedReasonOf(planSlug);
@@ -1039,20 +1070,22 @@ export default function StudioController() {
           (provider === "athanlab" && !athanLabReadiness.configured
             ? (athanLabReadiness.reason ?? ATHANLAB_NOT_REPORTED.reason)
             : null) ??
-          howardModelNeeded);
+          howardModelNeeded ??
+          rajModelNeeded);
   // A new workflow has all of its narration still to buy, so an empty AthanLab
   // balance stops it too. One that already ran may have every lesson narrated
   // (its own narration pass can be what emptied the balance): resuming it buys
   // nothing for those, and narration it does still need fails at its first
   // dialog with AthanLab's own refusal (narrationVoiceOf). Likewise a new
-  // workflow needs the Howard server answering, where a resumed one may find
-  // its narration kept.
+  // workflow needs the Howard server (and Raj when verification is on)
+  // answering, where a resumed one may find its narration kept.
   const workflowBlockedReason =
     workflowResumeBlockedReason ??
     (provider === "athanlab" && !athanLabReadiness.ready
       ? (athanLabReadiness.reason ?? ATHANLAB_NOT_REPORTED.reason)
       : null) ??
-    howardServerNeeded;
+    howardServerNeeded ??
+    rajServerNeeded;
   // A lesson the workflow cannot narrate fails before the workflow starts, not
   // hours in: it must be listed, and its locale suit the chosen narration.
   // From the lesson list alone: a published script that does not parse fails
@@ -1409,6 +1442,8 @@ export default function StudioController() {
             onTaskChange={reportVoiceTask}
             onError={setFatal}
           />
+
+          <RajPanel disabled={busy || voiceTask.busy !== null} onChange={reportRajVerification} />
 
           <label
             className={`mt-2 flex items-center gap-2 text-[12px] ${

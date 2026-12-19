@@ -101,12 +101,21 @@ export function pocketSynthProvider(
     sampleRate: profile.sampleRate,
     mimeType: profile.mimeType,
     seed: noiseSeed,
+    retryCachedOnVerificationMismatch: true,
     preload: () => preloadPocket(profile, onPhase),
     synthesize: async (speechText) => {
       const { wav, cappedChunkCount } = await synthesizePocketDialog(
         profile,
         speechText,
         noiseSeed,
+      );
+      return { wav, hitFrameCap: cappedChunkCount > 0 };
+    },
+    synthesizeAttempt: async (speechText, attempt) => {
+      const { wav, cappedChunkCount } = await synthesizePocketDialog(
+        profile,
+        speechText,
+        (noiseSeed + attempt) >>> 0,
       );
       return { wav, hitFrameCap: cappedChunkCount > 0 };
     },

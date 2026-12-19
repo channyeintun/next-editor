@@ -14,7 +14,24 @@ export interface DialogSynthProvider {
   seed: number;
   /** Called once, at the first dialog that misses the cache. */
   preload(): Promise<unknown>;
-  synthesize(speechText: string): Promise<CachedDialogWav>;
+  /**
+   * Synthesize one dialog's speech text. `displayText` (the pre-lexicon caption
+   * text) may be supplied so an optional audio verifier does not flag
+   * pronunciation respellings as transcription errors.
+   */
+  synthesize(speechText: string, displayText?: string): Promise<CachedDialogWav>;
+  /**
+   * Optional deterministic retry synthesis for free local seedable providers
+   * (`attempt >= 1` derives a retry seed). Paid providers omit this so audio
+   * verification never multiplies API costs.
+   */
+  synthesizeAttempt?(speechText: string, attempt: number): Promise<CachedDialogWav>;
+  /**
+   * Whether a cached, previously unverified take that fails audio verification
+   * should be re-synthesized with retries (true for free local providers; false
+   * for paid providers, which warn without re-buying).
+   */
+  readonly retryCachedOnVerificationMismatch?: boolean;
   /**
    * Turn a take as synthesized — and as the dialog cache keeps it — into the
    * take the Director validates and schedules, e.g. by trimming the model's

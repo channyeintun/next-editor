@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test"
 import type { SavedCustomVoice } from "./customVoices";
 import { HOWARD_SERVER_NOT_REPORTED } from "./howard/server";
 import { howardProfileOf } from "./profiles";
+import { createRajAudioVerifier } from "./raj/audioVerifier";
 import { decodeWavPcm16, encodeWavPcm16 } from "./wav";
 
 const voiceStore = vi.hoisted(() => ({
@@ -14,7 +15,9 @@ vi.mock("./customVoices", async (importOriginal) => {
 });
 
 const SERVER = "http://127.0.0.1:8080";
+const RAJ_SERVER = "http://127.0.0.1:8081";
 const MODEL = "Howard-0.6B-Q8_0.gguf";
+const RAJ_MODEL_ID = "Raj-0.6B-Q8_0.gguf";
 const SAMPLES_PER_FRAME = 1_920;
 
 const SAVED_VOICE: SavedCustomVoice = {
@@ -75,6 +78,63 @@ function json(body: unknown, status = 200): Response {
     status,
     headers: { "Content-Type": "application/json" },
   });
+}
+
+function rajModelsResponse(
+  id = RAJ_MODEL_ID,
+  capabilities = ["completion", "multimodal"],
+): Response {
+  return json({
+    object: "list",
+    data: [{ id }],
+    models: [{ name: id, capabilities }],
+  });
+}
+
+function rajTranscriptResponse(text: string): Response {
+  return json({
+    choices: [
+      {
+        finish_reason: "stop",
+        message: { content: `language Burmese<asr_text>${text}` },
+      },
+    ],
+  });
+}
+
+interface OriginCall extends Call {
+  origin: string;
+}
+
+/** Stub fetch with both Howard (8080) and Raj (8081) loopback servers. */
+function stubHowardAndRaj(answer: (call: OriginCall) => Response | undefined = () => undefined) {
+  const calls: OriginCall[] = [];
+  vi.stubGlobal(
+    "fetch",
+    vi.fn<(input: string | URL | Request, init?: RequestInit) => Promise<Response>>(
+      async (input, init) => {
+        const url = new URL(String(input));
+        expect([SERVER, RAJ_SERVER]).toContain(url.origin);
+        const call: OriginCall = {
+          origin: url.origin,
+          method: init?.method ?? "GET",
+          path: url.pathname,
+          body: init?.body ? (JSON.parse(String(init.body)) as Record<string, unknown>) : null,
+        };
+        calls.push(call);
+        const overridden = answer(call);
+        if (overridden) return overridden;
+        if (url.origin === RAJ_SERVER) {
+          if (call.path === "/v1/models") return rajModelsResponse();
+          return rajTranscriptResponse("မင်္ဂလာပါ။");
+        }
+        if (call.path === "/v1/models") return json({ object: "list", data: [{ id: MODEL }] });
+        if (call.path === "/v1/audio/voices") return json({ name: VOICE_NAME });
+        return wavResponse();
+      },
+    ),
+  );
+  return calls;
 }
 
 /** Stub fetch with a Howard server: `answer` overrides its default replies. */
@@ -222,6 +282,102 @@ describe("synthesizeHowardDialog", () => {
     );
   });
 
+  it("retries truncated or malformed WAV bodies before succeeding or failing clearly", async () => {
+    const brokenBody = new Uint8Array([82, 73, 70, 70, 0, 0]);
+    let speeches = 0;
+    const calls = stubServer((call) => {
+      if (call.path !== "/v1/audio/speech") return undefined;
+      speeches += 1;
+      return speeches === 1
+        ? new Response(brokenBody.slice().buffer, {
+            status: 200,
+            headers: { "Content-Type": "audio/wav" },
+          })
+        : wavResponse(20);
+    });
+    const { synthesizeHowardDialog } = await loadSynth();
+
+    const okTake = await synthesizeHowardDialog(PROFILE, "မင်္ဂလာပါ။", 3);
+    expect(
+      calls.filter((call) => call.path === "/v1/audio/speech").map((call) => call.body?.seed),
+    ).toEqual([3, 4]);
+    expect(okTake.hitFrameCap).toBe(false);
+
+    stubServer((call) =>
+      call.path === "/v1/audio/speech"
+        ? new Response(brokenBody.slice().buffer, {
+            status: 200,
+            headers: { "Content-Type": "audio/wav" },
+          })
+        : undefined,
+    );
+    await expect(synthesizeHowardDialog(PROFILE, "မင်္ဂလာပါ။", 3)).rejects.toThrow(
+      "broken audio after retrying",
+    );
+  });
+
+  it("retries chunks that Raj 0.6B hears as gibberish and accepts a verified retry", async () => {
+    let rajCalls = 0;
+    const calls = stubHowardAndRaj((call) => {
+      if (call.origin === RAJ_SERVER && call.path === "/v1/chat/completions") {
+        rajCalls += 1;
+        return rajTranscriptResponse(
+          rajCalls === 1 ? "လုံးဝမဆိုင်တဲ့ စကားလုံးတွေ" : "ဒီနေ့ React အကြောင်းကို လေ့လာပါမယ်။",
+        );
+      }
+      return undefined;
+    });
+    const { synthesizeHowardDialog } = await loadSynth();
+
+    const take = await synthesizeHowardDialog(PROFILE, "ဒီနေ့ React အကြောင်းကို လေ့လာပါမယ်။", 10, {
+      verifier: createRajAudioVerifier(RAJ_MODEL_ID),
+    });
+
+    const speechSeeds = calls
+      .filter((call) => call.origin === SERVER && call.path === "/v1/audio/speech")
+      .map((call) => call.body?.seed);
+    expect(speechSeeds).toEqual([10, 11]);
+    expect(rajCalls).toBe(2);
+    expect(take.verifiedBy).toContain(RAJ_MODEL_ID);
+    expect(take.verificationWarning).toBeUndefined();
+  });
+
+  it("keeps the lowest-CER attempt and attaches a warning when every retry still disagrees with Raj", async () => {
+    const expected = "ဒီနေ့ JavaScript async await အကြောင်းကို အသေးစိတ် လေ့လာပါမယ်။";
+    const transcripts = [
+      "မိုးရွာနေလို့ အပြင်မထွက်ဖြစ်ဘူး", // very high CER
+      "ဒီနေ့ JavaScript async await", // lower CER (~48%), still > 35%
+      "တခြားအကြောင်းအရာ လုံးဝမတူဘူး", // very high CER
+    ];
+    let speechIdx = 0;
+    let rajIdx = 0;
+    stubHowardAndRaj((call) => {
+      if (call.origin === SERVER && call.path === "/v1/audio/speech") {
+        // Give each attempt a distinct duration so we can verify attempt 1 won.
+        speechIdx += 1;
+        return wavResponse(speechIdx === 2 ? 28 : 22);
+      }
+      if (call.origin === RAJ_SERVER && call.path === "/v1/chat/completions") {
+        const reply = transcripts[rajIdx] ?? "";
+        rajIdx += 1;
+        return rajTranscriptResponse(reply);
+      }
+      return undefined;
+    });
+    const { synthesizeHowardDialog } = await loadSynth();
+
+    const take = await synthesizeHowardDialog(PROFILE, expected, 20, {
+      verifier: createRajAudioVerifier(RAJ_MODEL_ID),
+    });
+
+    expect(rajIdx).toBe(3);
+    expect(take.verifiedBy).toContain(RAJ_MODEL_ID);
+    expect(take.verificationWarning).toContain("Raj 0.6B transcript check flagged a mismatch");
+    expect(take.verificationWarning).toContain("ဒီနေ့ JavaScript async await");
+    // Attempt 2 had 28 frames (~2.24 s raw -> ~2.08 s trimmed) vs 22 frames (~1.76 s raw).
+    expect(decodeWavPcm16(take.wav).pcm.length).toBeGreaterThan(24_000 * 1.9);
+  });
+
   it("rejects audio at the wrong sample rate", async () => {
     stubServer((call) =>
       call.path === "/v1/audio/speech" ? wavResponse(20, 8_000, 48_000) : undefined,
@@ -346,6 +502,38 @@ describe("howardSynthProvider", () => {
     expect(prepared.sampleRate).toBe(24_000);
     expect(prepared.pcm.length).toBeLessThan(20 * SAMPLES_PER_FRAME);
     expect(prepared.pcm.length).toBeGreaterThanOrEqual(18 * SAMPLES_PER_FRAME);
+  });
+
+  it("checks Raj 0.6B on preload and verifies synthesized chunks when an audio verifier is passed", async () => {
+    const calls = stubHowardAndRaj();
+    const { howardSynthProvider } = await loadSynth();
+    const provider = howardSynthProvider(PROFILE, 7, createRajAudioVerifier(RAJ_MODEL_ID));
+
+    await provider.preload();
+    const take = await provider.synthesize("မင်္ဂလာပါ။");
+
+    expect(calls.map((call) => `${call.origin}${call.path}`)).toEqual([
+      `${SERVER}/v1/models`,
+      `${RAJ_SERVER}/v1/models`,
+      `${SERVER}/v1/audio/voices`,
+      `${SERVER}/v1/audio/speech`,
+      `${RAJ_SERVER}/v1/chat/completions`,
+    ]);
+    expect(take.verifiedBy).toContain(RAJ_MODEL_ID);
+    expect(take.verificationWarning).toBeUndefined();
+  });
+
+  it("stops the build on preload when the Raj server runs a different model", async () => {
+    stubHowardAndRaj((call) =>
+      call.origin === RAJ_SERVER && call.path === "/v1/models"
+        ? rajModelsResponse("Raj-0.6B-Q4_K_M.gguf")
+        : undefined,
+    );
+    const { howardSynthProvider } = await loadSynth();
+
+    await expect(
+      howardSynthProvider(PROFILE, 7, createRajAudioVerifier(RAJ_MODEL_ID)).preload(),
+    ).rejects.toThrow(`now runs "Raj-0.6B-Q4_K_M.gguf", not "${RAJ_MODEL_ID}"`);
   });
 });
 

@@ -25,6 +25,7 @@ import {
 } from "./howard/server";
 import { estimateHowardSyllables, prepareHowardChunks } from "./howard/textPrep";
 import { howardProfileOf, type HowardVoiceProfile } from "./profiles";
+import type { DialogAudioVerifier } from "./raj/audioVerifier";
 import type { DialogSynthProvider } from "./synthProvider";
 import { decodeWavPcm16, encodeWavPcm16, floatTo16BitPcm, trimWavSilence } from "./wav";
 import { bytesToBase64 } from "../../shared/base64";
@@ -33,9 +34,9 @@ import { bytesToBase64 } from "../../shared/base64";
  * Howard synthesis adapter: splits each dialog into sentence/clause/word chunks
  * sized for Howard 0.6B (howard/textPrep.ts), requests each chunk from the
  * local qwentts.cpp server (howard/server.ts), retries broken, silent,
- * frame-capped, early-EOS, or runaway chunks deterministically, trims and
- * compacts unnatural internal pauses (howard/audio.ts), and joins the chunks
- * with fixed natural silence gaps.
+ * frame-capped, early-EOS, runaway, or (optionally) Raj-0.6B-mismatched chunks
+ * deterministically, trims and compacts unnatural internal pauses
+ * (howard/audio.ts), and joins the chunks with fixed natural silence gaps.
  */
 
 /** Maximum synthesis attempts per chunk (the initial seed plus two deterministic retries). */
@@ -43,6 +44,13 @@ const MAX_CHUNK_ATTEMPTS = 3;
 
 /** The narrator recording a Howard voice is cloned from. */
 export type HowardReference = Pick<HowardVoiceProfile, "referenceVoiceId" | "referenceVoiceSha256">;
+
+export interface SynthesizeHowardOptions {
+  /** Optional provider-agnostic audio verifier (e.g. Raj 0.6B) applied per chunk. */
+  verifier?: DialogAudioVerifier;
+  /** Pre-lexicon display text (used on single-chunk dialogs to avoid respelling false-fails). */
+  displayText?: string;
+}
 
 /**
  * The profile a render narrates with now: the selected narrator reference,
@@ -147,10 +155,13 @@ async function synthesizeChunk(
   reference: HowardReference,
   input: string,
   baseSeed: number,
+  verifier: DialogAudioVerifier | undefined,
+  displayText?: string,
 ): Promise<HowardChunkAttempt> {
   const frameCap = howardFrameCapOf(input);
   const syllables = estimateHowardSyllables(input);
   let best: HowardChunkAttempt | null = null;
+  let lastDecodeError: Error | null = null;
 
   for (let attempt = 0; attempt < MAX_CHUNK_ATTEMPTS; attempt += 1) {
     const wav = await speakChunkOnce(
@@ -160,7 +171,14 @@ async function synthesizeChunk(
       chunkSeedOf(baseSeed, attempt),
       frameCap,
     );
-    const decoded = decodeWavPcm16(wav);
+    let decoded: ReturnType<typeof decodeWavPcm16>;
+    try {
+      decoded = decodeWavPcm16(wav);
+    } catch (error) {
+      // A transiently truncated or malformed WAV body retries on the next seed.
+      lastDecodeError = error instanceof Error ? error : new Error(String(error));
+      continue;
+    }
     if (decoded.sampleRate !== HOWARD_SAMPLE_RATE) {
       throw new HowardServerError(
         `Howard: expected ${HOWARD_SAMPLE_RATE}Hz audio, got ${decoded.sampleRate}Hz`,
@@ -174,12 +192,24 @@ async function synthesizeChunk(
     if (!processed) {
       continue;
     }
-    const evaluated = assessHowardChunkAttempt(
-      processed,
-      decoded.sampleRate,
-      hitFrameCap,
-      syllables,
-    );
+    let evaluated = assessHowardChunkAttempt(processed, decoded.sampleRate, hitFrameCap, syllables);
+    if (
+      verifier !== undefined &&
+      evaluated.defect !== "clipped" &&
+      evaluated.defect !== "frame-cap"
+    ) {
+      const verification = await verifier.verifyPcm(
+        evaluated.pcm,
+        decoded.sampleRate,
+        input,
+        displayText,
+      );
+      evaluated = {
+        ...evaluated,
+        verification,
+        defect: verification.passed ? evaluated.defect : "transcript-mismatch",
+      };
+    }
     if (evaluated.defect === "ok") {
       return evaluated;
     }
@@ -187,6 +217,14 @@ async function synthesizeChunk(
   }
 
   if (!best) {
+    if (lastDecodeError) {
+      throw new HowardServerError(
+        `Howard: the server returned broken audio after retrying (${lastDecodeError.message})`,
+        "rejected",
+        null,
+        { cause: lastDecodeError },
+      );
+    }
     throw new HowardServerError(
       "Howard: the server returned silent or empty audio after retrying",
       "rejected",
@@ -199,46 +237,75 @@ async function synthesizeChunk(
 /**
  * Synthesize one dialog on the author's Howard server as chunked, pause-compacted
  * 24 kHz mono WAV. The take is flagged when any chunk's best attempt still ran
- * to its frame cap.
+ * to its frame cap, and carries a verification warning when an optional audio
+ * verifier still disagreed after retries.
  */
 export async function synthesizeHowardDialog(
   reference: HowardReference,
   speechText: string,
   seed: number,
+  options?: SynthesizeHowardOptions,
 ): Promise<CachedDialogWav> {
   const serverUrl = howardServerUrl();
+  const verifier = options?.verifier;
   const chunks = prepareHowardChunks(speechText);
   if (chunks.length === 0) {
     throw new HowardServerError("Howard: dialog text is empty", "rejected", null);
   }
 
+  const singleChunkDisplay = chunks.length === 1 ? options?.displayText : undefined;
   const joined: { pcm: Int16Array; gapAfterMs: number }[] = [];
   let hitFrameCap = false;
+  let worstMismatch: HowardChunkAttempt["verification"] | undefined;
   for (const chunk of chunks) {
-    const attempt = await synthesizeChunk(serverUrl, reference, chunk.text, seed);
+    const attempt = await synthesizeChunk(
+      serverUrl,
+      reference,
+      chunk.text,
+      seed,
+      verifier,
+      singleChunkDisplay,
+    );
     if (attempt.hitFrameCap) hitFrameCap = true;
+    if (attempt.verification && !attempt.verification.passed) {
+      if (!worstMismatch || attempt.verification.cer > worstMismatch.cer) {
+        worstMismatch = attempt.verification;
+      }
+    }
     joined.push({ pcm: attempt.pcm, gapAfterMs: chunk.gapAfterMs });
   }
 
-  return {
+  const take: CachedDialogWav = {
     wav: encodeWavPcm16(joinHowardChunks(joined, HOWARD_SAMPLE_RATE), HOWARD_SAMPLE_RATE),
     hitFrameCap,
   };
+  if (verifier) {
+    take.verifiedBy = verifier.verifierKey;
+  }
+  if (worstMismatch && verifier) {
+    take.verificationWarning = verifier.formatWarning(worstMismatch);
+  }
+  return take;
 }
 
 /**
- * What a build does before its first uncached dialog: check that the server
- * still runs the model the profile is keyed by, then register the narrator. A
- * server that is off, or that now runs another talker, stops the build here
- * with the reason instead of filing takes under the wrong model.
+ * What a build does before its first uncached dialog: check that the Howard
+ * server (and any optional audio verifier) still run the expected models, then
+ * register the narrator.
  */
-async function prepareServer(profile: HowardVoiceProfile): Promise<void> {
+async function prepareServer(
+  profile: HowardVoiceProfile,
+  verifier?: DialogAudioVerifier,
+): Promise<void> {
   const serverUrl = howardServerUrl();
   const model = await fetchHowardServerModel(serverUrl);
   if (model !== profile.serverModelId) {
     throw new Error(
       `Howard: the server at ${serverUrl} now runs "${model}", not "${profile.serverModelId}" — check the server in the Render tab, then render again`,
     );
+  }
+  if (verifier) {
+    await verifier.preload();
   }
   await registerReference(serverUrl, profile);
 }
@@ -247,13 +314,16 @@ async function prepareServer(profile: HowardVoiceProfile): Promise<void> {
 export function howardSynthProvider(
   profile: HowardVoiceProfile,
   buildSeed: number,
+  verifier?: DialogAudioVerifier,
 ): DialogSynthProvider {
   return {
     sampleRate: profile.sampleRate,
     mimeType: profile.mimeType,
     seed: buildSeed,
-    preload: () => prepareServer(profile),
-    synthesize: (speechText) => synthesizeHowardDialog(profile, speechText, buildSeed),
+    retryCachedOnVerificationMismatch: true,
+    preload: () => prepareServer(profile, verifier),
+    synthesize: (speechText, displayText) =>
+      synthesizeHowardDialog(profile, speechText, buildSeed, { verifier, displayText }),
     // Outer trim remains idempotent for any raw WAV passed directly (e.g. unit checks).
     prepareTake: trimWavSilence,
   };

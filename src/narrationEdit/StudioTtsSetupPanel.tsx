@@ -3,6 +3,7 @@ import { ChevronDown, ChevronUp, Volume2 } from "lucide-react";
 import AthanLabPanel from "../studio/AthanLabPanel";
 import HowardPanel from "../studio/HowardPanel";
 import NarratorVoicePanel, { type NarratorVoiceTask } from "../studio/NarratorVoicePanel";
+import RajPanel from "../studio/RajPanel";
 import {
   isStudioNarrationProvider,
   narrationProviderLabel,
@@ -10,6 +11,7 @@ import {
 } from "../studio/narrationLanguage";
 import type { SavedCustomVoice } from "../studio/tts/customVoices";
 import type { HowardServerReport } from "../studio/tts/howard/server";
+import type { RajVerificationState } from "../studio/tts/raj/server";
 import { resolveSegmentVoiceProfile, type StudioTtsSetupState } from "./segmentTts";
 
 export interface StudioTtsSetupPanelProps {
@@ -23,6 +25,7 @@ export interface StudioTtsSetupPanelProps {
   onAthanLabVoiceChange: (voiceId: string | null, voiceName: string | null) => void;
   onAthanLabReadyChange: (ready: boolean, reason: string | null, configured: boolean) => void;
   onHowardServerChange: (report: HowardServerReport) => void;
+  onRajVerificationChange?: (state: RajVerificationState) => void;
   onSelectedVoiceChange: (voice: SavedCustomVoice | null) => void;
   onVoiceTaskChange: (task: NarratorVoiceTask) => void;
   onError: (message: string) => void;
@@ -48,6 +51,7 @@ export default function StudioTtsSetupPanel({
   onAthanLabVoiceChange,
   onAthanLabReadyChange,
   onHowardServerChange,
+  onRajVerificationChange,
   onSelectedVoiceChange,
   onVoiceTaskChange,
   onError,
@@ -130,6 +134,13 @@ export default function StudioTtsSetupPanel({
           onTaskChange={onVoiceTaskChange}
           onError={onError}
         />
+
+        {onRajVerificationChange ? (
+          <RajPanel
+            disabled={disabled || voiceTask.busy !== null}
+            onChange={onRajVerificationChange}
+          />
+        ) : null}
       </div>
     </section>
   );

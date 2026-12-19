@@ -1,0 +1,167 @@
+import type { CachedDialogWav } from "../dialogCache";
+import type { DialogSynthProvider } from "../synthProvider";
+import { decodeWavPcm16 } from "../wav";
+import {
+  fetchRajServerModel,
+  rajModelBlockedReason,
+  rajServerUrl,
+  rajVerificationKeyOf,
+  transcribeWithRaj,
+  type RajVerificationState,
+} from "./server";
+import {
+  formatRajMismatchWarning,
+  verifyRajTranscript,
+  type RajVerificationResult,
+} from "./verify";
+
+/**
+ * Provider-agnostic narration audio verification backed by a local Raj 0.6B
+ * `llama-server` (Burmese + English ASR).
+ *
+ * Works across every Studio TTS provider (Pocket-TTS, Howard, VoxCPM2,
+ * AthanLab):
+ * - Free local seedable providers retry mismatched takes automatically
+ *   (chunk-level inside Howard, dialog-level for Pocket-TTS).
+ * - Paid providers (VoxCPM2, AthanLab) synthesize once and verify locally
+ *   without re-buying takes, surfacing any mismatch as a warning.
+ */
+
+const MAX_DIALOG_VERIFY_ATTEMPTS = 3;
+
+export interface DialogAudioVerifier {
+  /** Identifies the verifier model + contract version, stored in dialogCache headers. */
+  readonly verifierKey: string;
+  /** Confirm the local verifier server answers with the expected model (called once lazily). */
+  preload(): Promise<void>;
+  /** Verify mono PCM16 audio against expected spoken text (and optional pre-lexicon display text). */
+  verifyPcm(
+    pcm: Int16Array,
+    sampleRate: number,
+    expectedText: string,
+    displayText?: string,
+  ): Promise<RajVerificationResult>;
+  /** Format a human-readable warning when a take still disagrees with the script. */
+  formatWarning(result: RajVerificationResult): string;
+}
+
+/** Build a Raj 0.6B verifier pinned to the model the author's server reported. */
+export function createRajAudioVerifier(expectedModelId: string): DialogAudioVerifier {
+  let preloaded = false;
+  return {
+    verifierKey: rajVerificationKeyOf(expectedModelId),
+    async preload() {
+      if (preloaded) return;
+      const serverUrl = rajServerUrl();
+      const liveModel = await fetchRajServerModel(serverUrl);
+      if (liveModel !== expectedModelId) {
+        throw new Error(
+          `Raj: the server at ${serverUrl} now runs "${liveModel}", not "${expectedModelId}" — check the Raj server, then try again`,
+        );
+      }
+      preloaded = true;
+    },
+    async verifyPcm(pcm, sampleRate, expectedText, displayText) {
+      const transcript = await transcribeWithRaj(rajServerUrl(), pcm, sampleRate);
+      return verifyRajTranscript(expectedText, transcript, displayText);
+    },
+    formatWarning: formatRajMismatchWarning,
+  };
+}
+
+/**
+ * Resolve the active audio verifier from the panel's reported state, or
+ * `undefined` when optional audio verification is turned off. Throws if
+ * verification is enabled but no Raj model is known yet.
+ */
+export function audioVerifierOf(
+  state: RajVerificationState | undefined,
+): DialogAudioVerifier | undefined {
+  if (!state?.enabled) return undefined;
+  const blocked = rajModelBlockedReason(state);
+  if (blocked !== null || state.server.modelId === null) {
+    throw new Error(
+      blocked ?? "Start the Raj 0.6B server on this computer, or turn off audio verification.",
+    );
+  }
+  return createRajAudioVerifier(state.server.modelId);
+}
+
+/**
+ * Wrap any `DialogSynthProvider` (Pocket-TTS, VoxCPM2, AthanLab) with Raj 0.6B
+ * verification. Free local seedable providers that implement `synthesizeAttempt`
+ * retry mismatched takes up to 3 seeds and keep the lowest-CER take; paid or
+ * non-seedable providers synthesize once and verify locally without extra cost.
+ */
+export function wrapProviderWithVerifier(
+  provider: DialogSynthProvider,
+  verifier: DialogAudioVerifier,
+): DialogSynthProvider {
+  const maxAttempts = provider.synthesizeAttempt ? MAX_DIALOG_VERIFY_ATTEMPTS : 1;
+
+  return {
+    sampleRate: provider.sampleRate,
+    mimeType: provider.mimeType,
+    seed: provider.seed,
+    retryCachedOnVerificationMismatch: provider.retryCachedOnVerificationMismatch,
+    prepareTake: (wav) => provider.prepareTake(wav),
+    async preload() {
+      // Check the local verifier first so a stopped/mismatched Raj server fails
+      // before loading Pocket's ONNX bundle or buying a paid dialog.
+      await verifier.preload();
+      await provider.preload();
+    },
+    async synthesize(speechText, displayText) {
+      let bestTake: CachedDialogWav | null = null;
+      let bestResult: RajVerificationResult | null = null;
+
+      for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
+        const raw =
+          attempt === 0 || !provider.synthesizeAttempt
+            ? await provider.synthesize(speechText, displayText)
+            : await provider.synthesizeAttempt(speechText, attempt);
+
+        const prepared = provider.prepareTake(raw.wav);
+        let decoded: ReturnType<typeof decodeWavPcm16>;
+        try {
+          decoded = decodeWavPcm16(prepared);
+        } catch {
+          // Let the caller's WAV validator reject malformed audio with its exact diagnostic.
+          return raw;
+        }
+        if (decoded.sampleRate !== provider.sampleRate) {
+          return raw;
+        }
+        const verification = await verifier.verifyPcm(
+          decoded.pcm,
+          decoded.sampleRate,
+          speechText,
+          displayText,
+        );
+
+        if (verification.passed) {
+          const verified: CachedDialogWav = {
+            wav: raw.wav,
+            hitFrameCap: raw.hitFrameCap,
+            verifiedBy: verifier.verifierKey,
+          };
+          return verified;
+        }
+
+        if (!bestResult || verification.cer < bestResult.cer) {
+          bestTake = raw;
+          bestResult = verification;
+        }
+      }
+
+      const chosen = bestTake!;
+      const warning = verifier.formatWarning(bestResult!);
+      return {
+        wav: chosen.wav,
+        hitFrameCap: chosen.hitFrameCap,
+        verifiedBy: verifier.verifierKey,
+        verificationWarning: warning,
+      };
+    },
+  };
+}

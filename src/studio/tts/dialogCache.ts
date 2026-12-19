@@ -17,6 +17,13 @@ const CACHE_NAME = "next-editor-studio-tts-v1";
  * hit repeats the Director's warning instead of silently replaying it.
  */
 const FRAME_CAP_HEADER = "X-Studio-Tts-Frame-Cap";
+/**
+ * Optional URI-encoded verification warning (e.g. from Raj 0.6B ASR checks),
+ * stored ASCII-safe in headers so Burmese transcripts survive Cache Storage.
+ */
+const VERIFICATION_WARNING_HEADER = "X-Studio-Tts-Verification-Warning";
+/** Identifier of the audio verifier (model + version) that checked this take. */
+const VERIFIED_BY_HEADER = "X-Studio-Tts-Verified-By";
 
 function cacheUrlFor(requestHash: string): string {
   return `/__studio-tts-cache/${requestHash}.wav`;
@@ -41,6 +48,10 @@ function reasonOf(error: unknown): string {
 export interface CachedDialogWav {
   wav: Uint8Array;
   hitFrameCap: boolean;
+  /** Identifier of the audio verifier that already checked this take. */
+  verifiedBy?: string;
+  /** Optional audio-verification warning to repeat on cache hits (e.g. Raj 0.6B mismatch). */
+  verificationWarning?: string;
 }
 
 export async function getCachedDialogWav(
@@ -56,10 +67,27 @@ export async function getCachedDialogWav(
     if (!hit) {
       return null;
     }
-    return {
+    const encodedWarning = hit.headers.get(VERIFICATION_WARNING_HEADER);
+    let verificationWarning: string | undefined;
+    if (encodedWarning) {
+      try {
+        verificationWarning = decodeURIComponent(encodedWarning);
+      } catch {
+        verificationWarning = encodedWarning;
+      }
+    }
+    const verifiedBy = hit.headers.get(VERIFIED_BY_HEADER);
+    const entry: CachedDialogWav = {
       wav: new Uint8Array(await hit.arrayBuffer()),
       hitFrameCap: hit.headers.get(FRAME_CAP_HEADER) === "1",
     };
+    if (verifiedBy) {
+      entry.verifiedBy = verifiedBy;
+    }
+    if (verificationWarning !== undefined) {
+      entry.verificationWarning = verificationWarning;
+    }
+    return entry;
   } catch (error) {
     onUnavailable?.(reasonOf(error));
     return null;
@@ -100,7 +128,7 @@ export async function hasCachedDialogWav(
 
 export async function putCachedDialogWav(
   requestHash: string,
-  { wav, hitFrameCap }: CachedDialogWav,
+  { wav, hitFrameCap, verifiedBy, verificationWarning }: CachedDialogWav,
   onUnavailable?: OnDialogCacheUnavailable,
 ): Promise<void> {
   if (!cacheAvailable()) {
@@ -109,6 +137,12 @@ export async function putCachedDialogWav(
   const headers: Record<string, string> = { "Content-Type": "audio/wav" };
   if (hitFrameCap) {
     headers[FRAME_CAP_HEADER] = "1";
+  }
+  if (verifiedBy) {
+    headers[VERIFIED_BY_HEADER] = verifiedBy;
+  }
+  if (verificationWarning) {
+    headers[VERIFICATION_WARNING_HEADER] = encodeURIComponent(verificationWarning);
   }
   try {
     const cache = await caches.open(CACHE_NAME);

@@ -90,6 +90,28 @@ describe("prepareHowardChunks", () => {
     expect(prepareHowardChunks("ဘယ်လို လုပ်မလဲ?")).toEqual([{ text: "ဘယ်လို လုပ်မလဲ?", gapAfterMs: 0 }]);
     expect(prepareHowardChunks('ဘာလဲ?" ရှင်းပြပါမယ်။').length).toBe(1);
   });
+
+  it("never exceeds maxChars even when appending ။ to a boundary-length sentence", () => {
+    const exact140 = Array.from({ length: 14 }, () => "abcdefghi").join(" "); // 139 chars
+    const padded140 = `${exact140}x`; // exactly 140 chars, no terminal punctuation
+    expect(Array.from(padded140).length).toBe(140);
+
+    const chunks = prepareHowardChunks(padded140, 140);
+    expect(chunks.length).toBeGreaterThan(1);
+    expect(chunks.every((c) => Array.from(c.text).length <= 140)).toBe(true);
+    expect(chunks[chunks.length - 1].text.endsWith("။")).toBe(true);
+  });
+
+  it("avoids tiny orphan word tails when splitting an over-long sentence on word boundaries", () => {
+    // 10 words * 6 chars + 9 spaces = 69 chars + ။ = 70 chars. With maxChars = 64,
+    // a greedy split would leave only a 5-char orphan word; stepping back keeps >= 20 chars.
+    const sentence = Array.from({ length: 10 }, () => "worker").join(" ");
+    const chunks = prepareHowardChunks(sentence, 64);
+
+    expect(chunks).toHaveLength(2);
+    expect(chunks.every((c) => Array.from(c.text).length <= 64)).toBe(true);
+    expect(Array.from(chunks[1].text).length).toBeGreaterThanOrEqual(20);
+  });
 });
 
 describe("estimateHowardSyllables", () => {

@@ -1,3 +1,5 @@
+import { loopbackServerUrlOf, type LoopbackServerUrl } from "../loopbackUrl";
+
 /**
  * Howard 0.6B (https://huggingface.co/aungzaythant/Howard-0.6B), a Burmese
  * fine-tune of Qwen3-TTS, as the studio speaks to it. The model runs on the
@@ -76,9 +78,7 @@ export function isHowardReferenceReady(
   return seconds >= HOWARD_MIN_REFERENCE_SECONDS && seconds <= maxSeconds;
 }
 
-export type HowardServerUrl = { ok: true; url: string } | { ok: false; error: string };
-
-const LOOPBACK_HOSTS = new Set(["127.0.0.1", "localhost", "[::1]"]);
+export type HowardServerUrl = LoopbackServerUrl;
 
 /**
  * The server address an author typed, as its origin. Only a plain-HTTP
@@ -87,29 +87,7 @@ const LOOPBACK_HOSTS = new Set(["127.0.0.1", "localhost", "[::1]"]);
  * call.
  */
 export function howardServerUrlOf(raw: string): HowardServerUrl {
-  const text = raw.trim();
-  let url: URL;
-  try {
-    url = new URL(text);
-  } catch {
-    return {
-      ok: false,
-      error: `"${text}" is not an address — use one like ${HOWARD_DEFAULT_SERVER_URL}`,
-    };
-  }
-  if (url.protocol !== "http:" || !LOOPBACK_HOSTS.has(url.hostname)) {
-    return {
-      ok: false,
-      error: `Howard runs on this computer — use an address like ${HOWARD_DEFAULT_SERVER_URL}`,
-    };
-  }
-  if (url.pathname !== "/" || url.username || url.password || url.search || url.hash) {
-    return {
-      ok: false,
-      error: `Use the server's address alone, like ${HOWARD_DEFAULT_SERVER_URL}`,
-    };
-  }
-  return { ok: true, url: url.origin };
+  return loopbackServerUrlOf(raw, HOWARD_DEFAULT_SERVER_URL, "Howard");
 }
 
 /**

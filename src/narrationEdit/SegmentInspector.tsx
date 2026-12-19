@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import {
+  AlertTriangle,
   CheckCircle2,
   Dices,
   Loader2,
@@ -427,6 +428,12 @@ export default function SegmentInspector({
                 ) : (
                   <p className="text-[10px] opacity-70">Manual microphone recording</p>
                 )}
+                {segment.replacement.verificationWarning ? (
+                  <p className="mt-1.5 flex items-start gap-1.5 rounded border border-amber-400/35 bg-amber-500/15 px-2 py-1 text-[11px] text-amber-200">
+                    <AlertTriangle className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
+                    <span>{segment.replacement.verificationWarning}</span>
+                  </p>
+                ) : null}
               </div>
             </div>
 

@@ -105,6 +105,8 @@ export interface StudioReadiness {
   athanLabReported: boolean;
   /** Whether the Howard panel has given its first answer (the local server, and its model). */
   howardServerReported: boolean;
+  /** Whether optional Raj 0.6B verification is enabled and still awaiting its first server check. */
+  rajVerificationWaiting?: boolean;
 }
 
 /**
@@ -130,6 +132,9 @@ export function studioWaitingFor(readiness: StudioReadiness): string | null {
   }
   if (readiness.provider === "howard" && !readiness.howardServerReported) {
     return "the Howard server on this computer";
+  }
+  if (readiness.rajVerificationWaiting) {
+    return "the Raj 0.6B server on this computer";
   }
   return null;
 }

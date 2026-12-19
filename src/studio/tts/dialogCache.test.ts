@@ -38,6 +38,27 @@ describe("dialogCache", () => {
     expect(await getCachedDialogWav("abc")).toBeNull();
   });
 
+  it("round-trips verifier identity and UTF-8 verification warnings via cache headers", async () => {
+    vi.stubGlobal("caches", memoryCaches());
+    const wav = new Uint8Array([82, 73, 70, 70]);
+    const verifiedBy = "aungzaythant/Raj-0.6B@Raj-0.6B-Q8_0.gguf@v1";
+    const warning = 'Raj 0.6B transcript check flagged a mismatch (60% CER — heard "မင်္ဂလာ")';
+
+    await putCachedDialogWav("raj", {
+      wav,
+      hitFrameCap: false,
+      verifiedBy,
+      verificationWarning: warning,
+    });
+
+    expect(await getCachedDialogWav("raj")).toEqual({
+      wav,
+      hitFrameCap: false,
+      verifiedBy,
+      verificationWarning: warning,
+    });
+  });
+
   it("says whether a take is kept without reading it", async () => {
     const storage = memoryCaches();
     const cache = await storage.open("");

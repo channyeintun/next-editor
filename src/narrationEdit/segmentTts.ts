@@ -13,6 +13,8 @@ import {
 } from "../studio/tts/customVoices";
 import { HOWARD_SERVER_NOT_REPORTED, type HowardServerReport } from "../studio/tts/howard/server";
 import { howardNarrationProfileOf } from "../studio/tts/howardSynth";
+import { audioVerifierOf } from "../studio/tts/raj/audioVerifier";
+import { rajServerBlockedReason, type RajVerificationState } from "../studio/tts/raj/server";
 import {
   athanLabProfileOf,
   customVoiceProfileOf,
@@ -52,6 +54,8 @@ export interface StudioTtsSetupState {
   athanLab: AthanLabSetupState;
   howardServer: HowardServerReport;
   narratorVoice: SavedCustomVoice | null;
+  /** Optional provider-agnostic Raj 0.6B verification state (off when omitted). */
+  rajVerification?: RajVerificationState;
 }
 
 export type ResolvedVoiceSetup =
@@ -75,6 +79,11 @@ export function nextRandomSeed(currentSeed: number): number {
  * exact same rules as `/studio` (`StudioController.narrationVoiceOf`).
  */
 export function resolveSegmentVoiceProfile(setup: StudioTtsSetupState): ResolvedVoiceSetup {
+  const rajBlocked = rajServerBlockedReason(setup.rajVerification);
+  if (rajBlocked !== null) {
+    return { ok: false, reason: rajBlocked };
+  }
+
   const { provider, narratorVoice } = setup;
 
   if (provider === "voxcpm2") {
@@ -180,13 +189,14 @@ export async function synthesizeSegmentTake({
 
   const language = narrationLanguageOf(setup.provider);
   const speechText = speechTextOf(trimmed.split(/\s+/), narrationLexiconFor(language));
-  const synthProvider = createDialogSynthProvider(resolved.profile, seed, onPhase);
+  const audioVerifier = audioVerifierOf(setup.rajVerification);
+  const synthProvider = createDialogSynthProvider(resolved.profile, seed, onPhase, audioVerifier);
 
   onPhase?.("Preparing voice…");
   await synthProvider.preload();
 
   onPhase?.(`Synthesizing with ${narrationProviderLabel(setup.provider)}…`);
-  const raw = await synthProvider.synthesize(speechText);
+  const raw = await synthProvider.synthesize(speechText, trimmed);
   const preparedWav = synthProvider.prepareTake(raw.wav);
 
   const wavBlob = new Blob([preparedWav as BlobPart], { type: "audio/wav" });
@@ -202,5 +212,6 @@ export async function synthesizeSegmentTake({
     seed: isProviderSeedable(setup.provider) ? seed : undefined,
     providerLabel: `${narrationProviderLabel(setup.provider)} · ${resolved.voiceLabel}`,
     synthesizedText: trimmed,
+    ...(raw.verificationWarning ? { verificationWarning: raw.verificationWarning } : {}),
   };
 }

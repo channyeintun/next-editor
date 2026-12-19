@@ -128,6 +128,10 @@ describe("studioWaitingFor", () => {
     expect(
       studioWaitingFor({ ...ready, provider: "howard", howardServerReported: true }),
     ).toBeNull();
+    expect(studioWaitingFor({ ...ready, rajVerificationWaiting: true })).toBe(
+      "the Raj 0.6B server on this computer",
+    );
+    expect(studioWaitingFor({ ...ready, rajVerificationWaiting: false })).toBeNull();
   });
 });
 

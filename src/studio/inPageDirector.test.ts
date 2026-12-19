@@ -15,19 +15,25 @@ import {
   type ModalVoxCpm2VoiceProfile,
   type PocketVoiceProfile,
 } from "./tts/profiles";
+import type { DialogAudioVerifier } from "./tts/raj/audioVerifier";
+import { formatRajMismatchWarning, verifyRajTranscript } from "./tts/raj/verify";
 import type { DialogSynthProvider } from "./tts/synthProvider";
 import { decodeWavPcm16, encodeWavPcm16 } from "./tts/wav";
 
 type PcmSegment = { pcm: Int16Array; startMs: number };
 
 const tts = vi.hoisted(() => ({
-  getCachedDialogWav:
-    vi.fn<
-      (
-        requestHash: string,
-        onUnavailable?: (reason: string) => void,
-      ) => Promise<{ wav: Uint8Array; hitFrameCap: boolean } | null>
-    >(),
+  getCachedDialogWav: vi.fn<
+    (
+      requestHash: string,
+      onUnavailable?: (reason: string) => void,
+    ) => Promise<{
+      wav: Uint8Array;
+      hitFrameCap: boolean;
+      verifiedBy?: string;
+      verificationWarning?: string;
+    } | null>
+  >(),
   deleteCachedDialogWav:
     vi.fn<(requestHash: string, onUnavailable?: (reason: string) => void) => Promise<void>>(),
   hasCachedDialogWav:
@@ -568,6 +574,143 @@ describe("buildPlanFromScript narration", () => {
 
     expect(tts.synthesizePocketDialog).not.toHaveBeenCalled();
     expect(second.warnings.filter((warning) => capWarning.test(warning))).toHaveLength(1);
+  });
+
+  it("surfaces verification warnings from synthesized and cached takes", async () => {
+    const verificationWarning =
+      'Raj 0.6B transcript check flagged a mismatch (55% CER — heard "wrong")';
+    let synthesized = 0;
+    tts.pocketSynthProvider.mockImplementationOnce((profile, buildSeed, onPhase) => ({
+      sampleRate: profile.sampleRate,
+      mimeType: profile.mimeType,
+      seed: buildSeed,
+      preload: () => tts.preloadPocket(profile, onPhase),
+      synthesize: async (speechText) => {
+        synthesized += 1;
+        const take = await tts.synthesizePocketDialog(profile, speechText, buildSeed);
+        return synthesized === 1
+          ? { wav: take.wav, hitFrameCap: false, verificationWarning }
+          : { wav: take.wav, hitFrameCap: false };
+      },
+      prepareTake: (wav) => wav,
+    }));
+
+    const first = await buildPlanFromScript(loadPilot());
+    expect(first.warnings.filter((warning) => warning.includes(verificationWarning))).toHaveLength(
+      1,
+    );
+    expect(tts.putCachedDialogWav.mock.calls[0][1]).toMatchObject({ verificationWarning });
+
+    tts.getCachedDialogWav.mockImplementation(async (requestHash) => {
+      const put = tts.putCachedDialogWav.mock.calls.find(([hash]) => hash === requestHash);
+      return (
+        (put?.[1] as
+          | { wav: Uint8Array; hitFrameCap: boolean; verificationWarning?: string }
+          | undefined) ?? null
+      );
+    });
+
+    const second = await buildPlanFromScript(loadPilot());
+    expect(second.warnings.filter((warning) => warning.includes(verificationWarning))).toHaveLength(
+      1,
+    );
+  });
+
+  it("verifies cached paid VoxCPM2 takes locally without re-buying and skips Raj once stamped", async () => {
+    const script = loadPilot();
+    script.lesson.locale = "my-MM";
+    const profile = VOICE_PROFILES["modal-voxcpm2-burmese-v1"];
+    const cache = new Map<
+      string,
+      { wav: Uint8Array; hitFrameCap: boolean; verifiedBy?: string; verificationWarning?: string }
+    >();
+    const rawCached = withLeadIn(voicedWav(1_200, 48_000), 400);
+    tts.getCachedDialogWav.mockImplementation(
+      async (hash) => cache.get(hash) ?? { wav: rawCached, hitFrameCap: false },
+    );
+    tts.putCachedDialogWav.mockImplementation(async (hash, take) => {
+      cache.set(
+        hash as string,
+        take as {
+          wav: Uint8Array;
+          hitFrameCap: boolean;
+          verifiedBy?: string;
+          verificationWarning?: string;
+        },
+      );
+    });
+
+    let verifiedCount = 0;
+    const audioVerifier: DialogAudioVerifier = {
+      verifierKey: "aungzaythant/Raj-0.6B@Raj-0.6B-Q8_0.gguf@v1",
+      preload: vi.fn<() => Promise<void>>().mockResolvedValue(undefined),
+      verifyPcm: vi.fn<DialogAudioVerifier["verifyPcm"]>(
+        async (_pcm, _rate, expectedText, displayText) => {
+          verifiedCount += 1;
+          // Dialog 1 fails verification; all later dialogs pass.
+          const heard = verifiedCount === 1 ? "wrong unrelated words" : expectedText;
+          return verifyRajTranscript(expectedText, heard, displayText);
+        },
+      ),
+      formatWarning: formatRajMismatchWarning,
+    };
+
+    const first = await buildPlanFromScript(script, { voiceProfile: profile, audioVerifier });
+    // Zero Modal synthesis calls: cached paid takes were audited locally without re-buying.
+    expect(tts.synthesizeModalVoxCpm2Wav).not.toHaveBeenCalled();
+    expect(first.synthesizedCount).toBe(0);
+    expect(verifiedCount).toBe(first.dialogCount);
+    expect(first.warnings.filter((w) => w.includes("Raj 0.6B transcript check"))).toHaveLength(1);
+    // Raw untrimmed bytes were preserved when updating verification headers in the cache.
+    expect([...cache.values()].every((entry) => entry.wav === rawCached)).toBe(true);
+    expect(
+      [...cache.values()].every((entry) => entry.verifiedBy === audioVerifier.verifierKey),
+    ).toBe(true);
+
+    // Second render finds every take already stamped `verifiedBy` and skips Raj completely.
+    const callsAfterFirst = verifiedCount;
+    const second = await buildPlanFromScript(script, { voiceProfile: profile, audioVerifier });
+    expect(verifiedCount).toBe(callsAfterFirst);
+    expect(second.warnings.filter((w) => w.includes("Raj 0.6B transcript check"))).toHaveLength(1);
+  });
+
+  it("re-synthesizes an unverified cached free local take when audio verification fails it", async () => {
+    const script = loadPilot();
+    const cachedWav = voicedWav(1_200, 24_000);
+    tts.getCachedDialogWav.mockResolvedValue({ wav: cachedWav, hitFrameCap: false });
+    tts.pocketSynthProvider.mockImplementationOnce((profile, buildSeed, onPhase) => ({
+      sampleRate: profile.sampleRate,
+      mimeType: profile.mimeType,
+      seed: buildSeed,
+      retryCachedOnVerificationMismatch: true,
+      preload: () => tts.preloadPocket(profile, onPhase),
+      synthesize: async (speechText) => {
+        const take = await tts.synthesizePocketDialog(profile, speechText, buildSeed);
+        return { wav: take.wav, hitFrameCap: take.cappedChunkCount > 0 };
+      },
+      prepareTake: (wav) => wav,
+    }));
+
+    let dialog1Seen = false;
+    const audioVerifier: DialogAudioVerifier = {
+      verifierKey: "aungzaythant/Raj-0.6B@Raj-0.6B-Q8_0.gguf@v1",
+      preload: vi.fn<() => Promise<void>>().mockResolvedValue(undefined),
+      verifyPcm: vi.fn<DialogAudioVerifier["verifyPcm"]>(
+        async (_pcm, _rate, expectedText, displayText) => {
+          if (!dialog1Seen) {
+            dialog1Seen = true;
+            return verifyRajTranscript(expectedText, "garbled noise", displayText);
+          }
+          return verifyRajTranscript(expectedText, displayText ?? expectedText, displayText);
+        },
+      ),
+      formatWarning: formatRajMismatchWarning,
+    };
+
+    const result = await buildPlanFromScript(script, { audioVerifier });
+    expect(result.synthesizedCount).toBe(1);
+    expect(tts.synthesizePocketDialog).toHaveBeenCalledTimes(1);
+    expect(result.warnings.filter((w) => w.includes("Raj 0.6B"))).toEqual([]);
   });
 
   it("levels every dialog to one loudness, and caches the raw take", async () => {

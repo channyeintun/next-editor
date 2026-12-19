@@ -1,3 +1,5 @@
+import type { RajVerificationResult } from "../raj/verify";
+
 /**
  * Chunk-level audio cleanup, quality assessment, and stitching for Howard 0.6B.
  *
@@ -45,14 +47,21 @@ const MIN_MS_PER_SYLLABLE = 45;
 const MAX_MS_PER_SYLLABLE = 480;
 const MIN_OVERLONG_FLOOR_MS = 4_500;
 
-export type HowardChunkDefect = "ok" | "too-long" | "too-short" | "clipped" | "frame-cap";
+export type HowardChunkDefect =
+  | "ok"
+  | "too-long"
+  | "too-short"
+  | "transcript-mismatch"
+  | "clipped"
+  | "frame-cap";
 
 const DEFECT_RANK: Record<HowardChunkDefect, number> = {
   ok: 0,
   "too-long": 1,
   "too-short": 2,
-  clipped: 3,
-  "frame-cap": 4,
+  "transcript-mismatch": 3,
+  clipped: 4,
+  "frame-cap": 5,
 };
 
 export interface HowardChunkAttempt {
@@ -61,6 +70,8 @@ export interface HowardChunkAttempt {
   hitFrameCap: boolean;
   defect: HowardChunkDefect;
   expectedMs: number;
+  /** Present when Raj 0.6B transcript verification ran on this attempt. */
+  verification?: RajVerificationResult;
 }
 
 function frameRmsList(pcm: Int16Array, frameLen: number): Float32Array {
@@ -116,10 +127,58 @@ function findOuterSpeechSpan(rms: Float32Array, threshold: number): [number, num
   return null;
 }
 
+/** Isolated 1–2 frame blips surrounded by at least this much silence count as quiet. */
+const ISOLATED_BLIP_MAX_FRAMES = 2;
+const ISOLATED_BLIP_SURROUND_FRAMES = 10;
+
+/**
+ * Mark each frame as voiced (1) or quiet (0), suppressing isolated 10–20 ms
+ * codec clicks that sit inside >= 100 ms of silence on both sides so periodic
+ * ticks cannot defeat internal-pause compaction.
+ */
+function voicedMaskOf(rms: Float32Array, threshold: number): Uint8Array {
+  const voiced = new Uint8Array(rms.length);
+  for (let i = 0; i < rms.length; i += 1) {
+    voiced[i] = rms[i] >= threshold ? 1 : 0;
+  }
+  let i = 0;
+  while (i < voiced.length) {
+    if (!voiced[i]) {
+      i += 1;
+      continue;
+    }
+    const runStart = i;
+    while (i < voiced.length && voiced[i]) {
+      i += 1;
+    }
+    const runLen = i - runStart;
+    if (runLen > ISOLATED_BLIP_MAX_FRAMES) continue;
+    let quietLeft = 0;
+    for (
+      let j = runStart - 1;
+      j >= 0 && !voiced[j] && quietLeft < ISOLATED_BLIP_SURROUND_FRAMES;
+      j -= 1
+    ) {
+      quietLeft += 1;
+    }
+    let quietRight = 0;
+    for (
+      let j = i;
+      j < voiced.length && !voiced[j] && quietRight < ISOLATED_BLIP_SURROUND_FRAMES;
+      j += 1
+    ) {
+      quietRight += 1;
+    }
+    if (quietLeft >= ISOLATED_BLIP_SURROUND_FRAMES && quietRight >= ISOLATED_BLIP_SURROUND_FRAMES) {
+      voiced.fill(0, runStart, i);
+    }
+  }
+  return voiced;
+}
+
 function compactInternalPauses(
   pcm: Int16Array,
-  rms: Float32Array,
-  threshold: number,
+  voiced: Uint8Array,
   frameLen: number,
   sampleRate: number,
   startSample: number,
@@ -138,12 +197,12 @@ function compactInternalPauses(
   let frame = firstVoicedFrame;
 
   while (frame <= lastVoicedFrame) {
-    if (rms[frame] >= threshold) {
+    if (voiced[frame]) {
       frame += 1;
       continue;
     }
     const quietStartFrame = frame;
-    while (frame <= lastVoicedFrame && rms[frame] < threshold) {
+    while (frame <= lastVoicedFrame && !voiced[frame]) {
       frame += 1;
     }
     const quietLengthFrames = frame - quietStartFrame;
@@ -216,10 +275,10 @@ export function processHowardChunkPcm(pcm: Int16Array, sampleRate: number): Int1
   const startSample = Math.max(0, firstFrame * frameLen - headPad);
   const endSample = Math.min(pcm.length, (lastFrame + 1) * frameLen + tailPad);
 
+  const voiced = voicedMaskOf(rms, threshold);
   const compacted = compactInternalPauses(
     pcm,
-    rms,
-    threshold,
+    voiced,
     frameLen,
     sampleRate,
     startSample,
@@ -279,6 +338,14 @@ export function pickBetterHowardAttempt(
   const candidateRank = DEFECT_RANK[candidate.defect];
   if (candidateRank !== currentRank) {
     return candidateRank < currentRank ? candidate : current;
+  }
+  if (
+    current.defect === "transcript-mismatch" &&
+    current.verification &&
+    candidate.verification &&
+    candidate.verification.cer !== current.verification.cer
+  ) {
+    return candidate.verification.cer < current.verification.cer ? candidate : current;
   }
   const currentDelta = Math.abs(current.durationMs - current.expectedMs);
   const candidateDelta = Math.abs(candidate.durationMs - candidate.expectedMs);

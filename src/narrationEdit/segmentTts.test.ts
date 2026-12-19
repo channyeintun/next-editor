@@ -97,6 +97,70 @@ describe("segmentTts", () => {
     expect(voxReady.ok).toBe(true);
   });
 
+  it("enforces Raj 0.6B server reachability across every provider only when verification is enabled", () => {
+    const unreachableRaj = {
+      enabled: true,
+      server: {
+        reachable: false,
+        modelId: null,
+        reason: "Raj: no server answers at http://127.0.0.1:8081",
+      },
+    };
+    const readyRaj = {
+      enabled: true,
+      server: { reachable: true, modelId: "Raj-0.6B-Q8_0.gguf", reason: null },
+    };
+
+    // Blocks Pocket-TTS, VoxCPM2, AthanLab, and Howard when Raj is enabled and unreachable.
+    expect(
+      resolveSegmentVoiceProfile(baseSetup({ provider: "pocket", rajVerification: unreachableRaj }))
+        .ok,
+    ).toBe(false);
+    expect(
+      resolveSegmentVoiceProfile(
+        baseSetup({
+          provider: "voxcpm2",
+          burmeseVoxCpm2Enabled: true,
+          narratorVoice: makeVoice(8),
+          rajVerification: unreachableRaj,
+        }),
+      ).ok,
+    ).toBe(false);
+    expect(
+      resolveSegmentVoiceProfile(
+        baseSetup({
+          provider: "howard",
+          narratorVoice: makeVoice(8),
+          howardServer: { reachable: true, modelId: "howard-q8", reason: null },
+          rajVerification: unreachableRaj,
+        }),
+      ).ok,
+    ).toBe(false);
+
+    // Succeeds across providers once Raj is reachable (or when verification is disabled).
+    expect(
+      resolveSegmentVoiceProfile(baseSetup({ provider: "pocket", rajVerification: readyRaj })).ok,
+    ).toBe(true);
+    expect(
+      resolveSegmentVoiceProfile(
+        baseSetup({
+          provider: "voxcpm2",
+          burmeseVoxCpm2Enabled: true,
+          narratorVoice: makeVoice(8),
+          rajVerification: readyRaj,
+        }),
+      ).ok,
+    ).toBe(true);
+    expect(
+      resolveSegmentVoiceProfile(
+        baseSetup({
+          provider: "pocket",
+          rajVerification: { enabled: false, server: unreachableRaj.server },
+        }),
+      ).ok,
+    ).toBe(true);
+  });
+
   it("reports which Studio providers accept a seed for rerolling takes", () => {
     expect(isProviderSeedable("pocket")).toBe(true);
     expect(isProviderSeedable("voxcpm2")).toBe(true);

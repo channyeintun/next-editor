@@ -41,6 +41,11 @@ import { narrationLanguageOf, type StudioNarrationProvider } from "../studio/nar
 import type { SavedCustomVoice } from "../studio/tts/customVoices";
 import { HOWARD_SERVER_NOT_REPORTED, type HowardServerReport } from "../studio/tts/howard/server";
 import {
+  equalRajVerificationStates,
+  initialRajVerificationState,
+  type RajVerificationState,
+} from "../studio/tts/raj/server";
+import {
   readStoredNarrationProvider,
   storeNarrationProvider,
 } from "../studio/tts/providerPreference";
@@ -334,6 +339,9 @@ export default function LessonNarrationEditController({
   const [provider, setProvider] = useState<StudioNarrationProvider>(readStoredNarrationProvider);
   const [athanLab, setAthanLab] = useState<AthanLabSetupState>(ATHANLAB_SETUP_INITIAL);
   const [howardServer, setHowardServer] = useState<HowardServerReport>(HOWARD_SERVER_NOT_REPORTED);
+  const [rajVerification, setRajVerification] = useState<RajVerificationState>(
+    initialRajVerificationState,
+  );
   const [narratorVoice, setNarratorVoice] = useState<SavedCustomVoice | null>(null);
   const [voiceTask, setVoiceTask] = useState<NarratorVoiceTask>(NO_VOICE_TASK);
   const [ttsSeed, setTtsSeed] = useState<number>(DEFAULT_SEGMENT_TTS_SEED);
@@ -397,6 +405,7 @@ export default function LessonNarrationEditController({
     athanLab,
     howardServer,
     narratorVoice,
+    rajVerification,
   };
   const resolvedVoice = resolveSegmentVoiceProfile(ttsSetup);
 
@@ -434,6 +443,10 @@ export default function LessonNarrationEditController({
         ? current
         : report,
     );
+  };
+
+  const reportRajVerification = (next: RajVerificationState) => {
+    setRajVerification((current) => (equalRajVerificationStates(current, next) ? current : next));
   };
 
   const reportVoiceTask = (task: NarratorVoiceTask) => {
@@ -1127,6 +1140,7 @@ export default function LessonNarrationEditController({
             onAthanLabVoiceChange={reportAthanLabVoice}
             onAthanLabReadyChange={reportAthanLabReadiness}
             onHowardServerChange={reportHowardServer}
+            onRajVerificationChange={reportRajVerification}
             onSelectedVoiceChange={setNarratorVoice}
             onVoiceTaskChange={reportVoiceTask}
             onError={setActionError}

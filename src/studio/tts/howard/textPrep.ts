@@ -187,14 +187,14 @@ function splitLongSentence(sentence: string, maxChars: number): RawSegment[] {
     let next = start;
     let length = 0;
     const clauseCandidates: number[] = [];
-    let word = start;
+    const wordCandidates: number[] = [];
 
     while (next < graphemes.length && length + graphemes[next].length <= maxChars) {
       const { end, length: graphemeLength } = graphemes[next];
       length += graphemeLength;
       next += 1;
       if (clauseEnds.has(end)) clauseCandidates.push(next);
-      if (wordEnds.has(end)) word = next;
+      if (wordEnds.has(end)) wordCandidates.push(next);
     }
 
     if (next === start) {
@@ -220,8 +220,25 @@ function splitLongSentence(sentence: string, maxChars: number): RawSegment[] {
           ? clauseCandidates[clauseCandidates.length - 2]
           : lastClause;
       boundary = "clause";
-    } else if (word > start) {
-      end = word;
+    } else if (wordCandidates.length > 0) {
+      const lastWord = wordCandidates[wordCandidates.length - 1];
+      const remaining = graphemes.slice(lastWord).reduce((sum, g) => sum + g.length, 0);
+      // Avoid leaving a tiny orphan word when an earlier word break in the
+      // second half of the window keeps both chunks well-sized.
+      let chosen = lastWord;
+      if (remaining < MIN_CHUNK_CHARS && wordCandidates.length > 1) {
+        const minSplit = start + Math.floor((lastWord - start) / 2);
+        for (let idx = wordCandidates.length - 2; idx >= 0; idx -= 1) {
+          const candidate = wordCandidates[idx];
+          if (candidate < minSplit) break;
+          const tailLen = graphemes.slice(candidate).reduce((sum, g) => sum + g.length, 0);
+          if (tailLen >= MIN_CHUNK_CHARS) {
+            chosen = candidate;
+            break;
+          }
+        }
+      }
+      end = chosen;
       boundary = "word";
     }
 
@@ -255,18 +272,26 @@ export function prepareHowardChunks(
   const normalized = normalizeHowardText(speechText);
   if (!normalized) return [];
 
-  const sentences = normalized.split("\n").flatMap(splitLineIntoSentences);
-  const grouped = mergeShortSentences(sentences, maxChars);
+  const budget = Math.max(1, maxChars);
+  // Append ။ to sentences missing terminal punctuation before length-splitting
+  // so every returned chunk stays within `budget` code points.
+  const sentences = normalized
+    .split("\n")
+    .flatMap(splitLineIntoSentences)
+    .map((sentence) => (CHUNK_TERMINAL_RE.test(sentence) ? sentence : `${sentence}။`));
+  const grouped = mergeShortSentences(sentences, budget);
   const segments: RawSegment[] = grouped.flatMap((sentence) =>
-    codePointCount(sentence) <= maxChars
+    codePointCount(sentence) <= budget
       ? [{ text: sentence, boundary: "sentence" as const }]
-      : splitLongSentence(sentence, maxChars),
+      : splitLongSentence(sentence, budget),
   );
 
   return segments.map((segment, index) => {
     const isLast = index === segments.length - 1;
     const text =
-      (segment.boundary === "sentence" || isLast) && !CHUNK_TERMINAL_RE.test(segment.text)
+      (segment.boundary === "sentence" || isLast) &&
+      !CHUNK_TERMINAL_RE.test(segment.text) &&
+      codePointCount(segment.text) < budget
         ? `${segment.text}။`
         : segment.text;
     return {

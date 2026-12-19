@@ -21,6 +21,8 @@ export interface ReplacementAudio {
   providerLabel?: string;
   /** Script text used when synthesizing a TTS take. */
   synthesizedText?: string;
+  /** Optional audio-verification warning when a verifier flagged a mismatch. */
+  verificationWarning?: string;
 }
 
 export interface EditableSegment {

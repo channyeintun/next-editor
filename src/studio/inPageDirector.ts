@@ -25,6 +25,7 @@ import {
 import { createDialogSynthProvider } from "./tts/createProvider";
 import { requireVoiceProfile, ttsRequestHash, type VoiceProfile } from "./tts/profiles";
 import { levelNarrationDialogs, NARRATION_LEVELING } from "./tts/loudness";
+import type { DialogAudioVerifier } from "./tts/raj/audioVerifier";
 import type { DialogSynthProvider } from "./tts/synthProvider";
 import { stitchPcmSegments, validateDialogWav } from "./tts/wav";
 
@@ -72,6 +73,12 @@ export interface InPageDirectorOptions {
    * the profile (including the sample hash) keys every dialog's cache entry.
    */
   voiceProfile?: VoiceProfile;
+  /**
+   * Optional provider-agnostic audio verifier (e.g. local Raj 0.6B ASR). When
+   * set, every unverified dialog take — cached or freshly synthesized — is
+   * checked against the script without invalidating cached request hashes.
+   */
+  audioVerifier?: DialogAudioVerifier;
 }
 
 /** The selected voice's provider; each adapter owns its seed and preload policy. */
@@ -101,6 +108,8 @@ function errorMessageOf(error: unknown): string {
 }
 
 interface DialogTake extends CachedDialogWav {
+  /** Original raw WAV bytes as kept in the dialog cache (before `prepareTake`). */
+  rawWav: Uint8Array;
   durationMs: number;
   /** The prepared take's samples, decoded once by its validation. */
   pcm: Int16Array;
@@ -113,7 +122,7 @@ interface DialogTake extends CachedDialogWav {
  */
 function preparedTakeOf(provider: DialogSynthProvider, raw: CachedDialogWav): DialogTake {
   const wav = provider.prepareTake(raw.wav);
-  return { ...raw, wav, ...validateDialogWav(wav, provider.sampleRate) };
+  return { ...raw, rawWav: raw.wav, wav, ...validateDialogWav(wav, provider.sampleRate) };
 }
 
 /**
@@ -150,11 +159,12 @@ async function readCachedTake(
 async function synthesizeTake(
   provider: DialogSynthProvider,
   speechText: string,
+  displayText: string,
   label: string,
 ): Promise<{ raw: CachedDialogWav; take: DialogTake }> {
   let raw: CachedDialogWav;
   try {
-    raw = await provider.synthesize(speechText);
+    raw = await provider.synthesize(speechText, displayText);
   } catch (error) {
     throw new Error(`Narration ${label}: ${errorMessageOf(error)}`, { cause: error });
   }
@@ -179,13 +189,13 @@ interface ScriptNarration {
 
 function scriptNarrationOf(
   script: LessonScript,
-  { onPhase, voiceProfile }: InPageDirectorOptions,
+  { onPhase, voiceProfile, audioVerifier }: InPageDirectorOptions,
 ): ScriptNarration {
   const profile = voiceProfile ?? requireVoiceProfile(script.build.voiceProfile);
   const extracted = extractScriptNarration(script);
   return {
     profile,
-    provider: providerFor(profile, script.build.seed, onPhase),
+    provider: providerFor(profile, script.build.seed, onPhase, audioVerifier),
     extracted,
     dialogs: splitIntoDialogs(extracted),
     lexicon: narrationLexiconFor(script.lesson.locale),
@@ -194,6 +204,8 @@ function scriptNarrationOf(
 
 interface DialogRequest {
   speechText: string;
+  /** Pre-lexicon display text (passed to optional audio verification). */
+  displayText: string;
   /** The content address of this dialog's take in the dialog cache. */
   requestHash: string;
   /** Names the dialog in errors and warnings. */
@@ -204,6 +216,7 @@ async function dialogRequestOf(
   { profile, provider, dialogs, lexicon }: ScriptNarration,
   index: number,
 ): Promise<DialogRequest> {
+  const displayText = dialogs[index].tokens.join(" ");
   const speechText = speechTextOf(dialogs[index].tokens, lexicon);
   const requestHash = await ttsRequestHash({
     profile,
@@ -216,7 +229,12 @@ async function dialogRequestOf(
     lexiconVersion: LEXICON_V1.version,
     seed: provider.seed,
   });
-  return { speechText, requestHash, label: dialogLabelOf(dialogs[index], index, dialogs.length) };
+  return {
+    speechText,
+    displayText,
+    requestHash,
+    label: dialogLabelOf(dialogs[index], index, dialogs.length),
+  };
 }
 
 /** One dialog as a speech service is asked for it, and where its take is kept. */
@@ -268,7 +286,7 @@ function missSynthesizerOf(provider: DialogSynthProvider, onPhase?: (phase: stri
       // The load reports its own sub-phases; put this dialog's progress back.
       onPhase?.(dialogPhase);
     }
-    return synthesizeTake(provider, request.speechText, request.label);
+    return synthesizeTake(provider, request.speechText, request.displayText, request.label);
   };
 }
 
@@ -346,7 +364,7 @@ export async function buildPlanFromScript(
   script: LessonScript,
   options: InPageDirectorOptions = {},
 ): Promise<InPageDirectorResult> {
-  const { onPhase } = options;
+  const { onPhase, audioVerifier } = options;
   const narration = scriptNarrationOf(script, options);
   const { provider, extracted, dialogs, lexicon } = narration;
 
@@ -394,6 +412,48 @@ export async function buildPlanFromScript(
         ),
       onCacheUnavailable,
     );
+    if (take && audioVerifier && take.verifiedBy !== audioVerifier.verifierKey) {
+      try {
+        await audioVerifier.preload();
+        const verification = await audioVerifier.verifyPcm(
+          take.pcm,
+          provider.sampleRate,
+          request.speechText,
+          request.displayText,
+        );
+        if (verification.passed) {
+          await putCachedDialogWav(
+            requestHash,
+            {
+              wav: take.rawWav,
+              hitFrameCap: take.hitFrameCap,
+              verifiedBy: audioVerifier.verifierKey,
+            },
+            onCacheUnavailable,
+          );
+          take = { ...take, verifiedBy: audioVerifier.verifierKey, verificationWarning: undefined };
+        } else if (provider.retryCachedOnVerificationMismatch) {
+          // Free local provider: re-synthesize with verifier-guided retries instead of keeping broken audio.
+          take = null;
+        } else {
+          // Paid provider: keep the already-bought take, stamp verification, and surface the warning.
+          const verificationWarning = audioVerifier.formatWarning(verification);
+          await putCachedDialogWav(
+            requestHash,
+            {
+              wav: take.rawWav,
+              hitFrameCap: take.hitFrameCap,
+              verifiedBy: audioVerifier.verifierKey,
+              verificationWarning,
+            },
+            onCacheUnavailable,
+          );
+          take = { ...take, verifiedBy: audioVerifier.verifierKey, verificationWarning };
+        }
+      } catch (error) {
+        throw new Error(`Narration ${label}: ${errorMessageOf(error)}`, { cause: error });
+      }
+    }
     if (!take) {
       const synthesized = await synthesizeMiss(request, phase);
       // The cache keeps the take as synthesized; preparing it happens on every
@@ -411,6 +471,9 @@ export async function buildPlanFromScript(
       synthesisWarnings.push(
         `${capitalize(label)} ran to the speech engine's length limit without the model ending the sentence — listen for run-on or cut-off audio, and reword or split that sentence if it sounds wrong`,
       );
+    }
+    if (take.verificationWarning) {
+      synthesisWarnings.push(`${capitalize(label)}: ${take.verificationWarning}`);
     }
     takes.push(take.pcm);
     durationsMs.push(take.durationMs);
