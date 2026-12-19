@@ -71,6 +71,18 @@ const MYANMAR_DOUBLE_SYLLABLE_PATTERN = /ဿ/gu;
 const MYANMAR_SYLLABLE_WEIGHT = 3;
 
 /**
+ * Count Burmese syllables in `text`: each consonant, independent vowel, or digit
+ * not killed by an asat (U+103A) or stacked under the next one by a virama (U+1039).
+ * ဿ (U+103F) is the one letter that reads as two.
+ */
+export function countMyanmarSyllables(text: string): number {
+  return (
+    (text.match(MYANMAR_SYLLABLE_PATTERN)?.length ?? 0) +
+    2 * (text.match(MYANMAR_DOUBLE_SYLLABLE_PATTERN)?.length ?? 0)
+  );
+}
+
+/**
  * Spoken length in virtual characters. Latin text is weighed by its letters. Burmese
  * is weighed by syllables: its code points (medials, vowel signs, asat, stacked
  * consonants) vary from one to seven per syllable while the syllables take about
@@ -79,10 +91,7 @@ const MYANMAR_SYLLABLE_WEIGHT = 3;
 function spokenLengthOf(spoken: string): number {
   if (!MYANMAR_SCRIPT_PATTERN.test(spoken)) return spoken.length;
   const latin = spoken.replace(/\p{Script=Myanmar}/gu, "").length;
-  const syllables =
-    (spoken.match(MYANMAR_SYLLABLE_PATTERN)?.length ?? 0) +
-    2 * (spoken.match(MYANMAR_DOUBLE_SYLLABLE_PATTERN)?.length ?? 0);
-  return latin + syllables * MYANMAR_SYLLABLE_WEIGHT;
+  return latin + countMyanmarSyllables(spoken) * MYANMAR_SYLLABLE_WEIGHT;
 }
 
 function speechWeightOf(token: string, lexicon: PronunciationLexicon): number {

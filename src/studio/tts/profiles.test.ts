@@ -11,6 +11,7 @@ import {
   ttsRequestHash,
   type PocketVoiceProfile,
 } from "./profiles";
+import { HOWARD_SYNTHESIS_VERSION } from "./howard/protocol";
 import { ATHANLAB_TEXT_PREP_VERSION } from "./athanlab/textPrep";
 import { POCKET_ENGINE_VERSION } from "./pocket/engineVersion";
 import { POCKET_TEXT_PREP_VERSION } from "./pocket/textPrep";
@@ -162,6 +163,7 @@ describe("howard voice profiles", () => {
       referenceVoiceSha256: voice.sampleSha256,
       cloning: "speaker-embedding",
       sampling: { language: "auto", temperature: 0.65, topP: 0.9, subtalkerTemperature: 0.15 },
+      synthesisVersion: HOWARD_SYNTHESIS_VERSION,
       sampleRate: 24000,
       mimeType: "audio/wav",
     });
@@ -202,5 +204,11 @@ describe("howard voice profiles", () => {
       }),
     ).not.toBe(hash);
     expect(await ttsRequestHash({ ...request, seed: 1 })).not.toBe(hash);
+    expect(
+      await ttsRequestHash({
+        ...request,
+        profile: { ...profile, synthesisVersion: 1 as unknown as 2 },
+      }),
+    ).not.toBe(hash);
   });
 });

@@ -1,6 +1,11 @@
 import { sha256HexOfJson } from "../hash";
 import { ATHANLAB_TEXT_PREP_VERSION } from "./athanlab/textPrep";
-import { HOWARD_MODEL, HOWARD_SAMPLE_RATE, HOWARD_SAMPLING } from "./howard/protocol";
+import {
+  HOWARD_MODEL,
+  HOWARD_SAMPLE_RATE,
+  HOWARD_SAMPLING,
+  HOWARD_SYNTHESIS_VERSION,
+} from "./howard/protocol";
 import { POCKET_ENGINE_VERSION } from "./pocket/engineVersion";
 import { POCKET_TEXT_PREP_VERSION } from "./pocket/textPrep";
 
@@ -123,6 +128,8 @@ export interface HowardVoiceProfile {
   cloning: "speaker-embedding";
   /** The request settings the adapter sends with every dialog. */
   sampling: typeof HOWARD_SAMPLING;
+  /** Version of Howard's chunking/pause/retry synthesis pipeline; re-keys only Howard takes. */
+  synthesisVersion: typeof HOWARD_SYNTHESIS_VERSION;
   sampleRate: typeof HOWARD_SAMPLE_RATE;
   mimeType: "audio/wav";
 }
@@ -235,6 +242,7 @@ export function howardProfileOf(
     referenceVoiceSha256: voice.sampleSha256,
     cloning: "speaker-embedding",
     sampling: HOWARD_SAMPLING,
+    synthesisVersion: HOWARD_SYNTHESIS_VERSION,
     sampleRate: HOWARD_SAMPLE_RATE,
     mimeType: "audio/wav",
   };

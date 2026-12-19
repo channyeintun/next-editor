@@ -21,6 +21,20 @@ export const HOWARD_START_COMMAND =
   "curl -fsSL https://raw.githubusercontent.com/channyeintun/next-editor/main/scripts/howard.sh | sh";
 
 /**
+ * Version of Howard's client-side synthesis contract (chunking, text prep,
+ * pause compaction, frame cap, and bad-take retries). Carried on the voice
+ * profile so changing any of those re-keys only Howard's cached dialogs.
+ *
+ * v1: one unchunked request per dialog, 125 + 3/char frame cap (up to 2,048),
+ *     outer amplitude trim only, no retries
+ * v2: sentence/clause/word chunking (<= 140 chars), text normalization, tight
+ *     per-chunk cap (60 + 2/char, max 340), RMS trim + internal long-pause
+ *     compaction + edge fades, deterministic retries on broken/capped/short/
+ *     silent/overlong chunks
+ */
+export const HOWARD_SYNTHESIS_VERSION = 2;
+
+/**
  * The request settings every dialog is spoken with: the ones the model's own
  * GGUF notes run it with (`--lang auto --temp 0.65 --top-p 0.90 --sub-temp
  * 0.15`). The voice profile carries this object, so a change to any of them
@@ -38,6 +52,13 @@ export const HOWARD_SAMPLE_RATE = 24_000;
 
 /** One codec frame is 1,920 samples: 12.5 frames a second. */
 const SAMPLES_PER_FRAME = 1_920;
+
+/**
+ * Maximum Unicode code points per synthesis request, matching the official
+ * Howard 0.6B demo Space (static/app.js). Longer multi-sentence inputs cause
+ * alignment drift, long dead pauses, and gibberish on the 0.6B talker.
+ */
+export const HOWARD_MAX_CHUNK_CHARS = 140;
 
 /** Qwen3-TTS clones from about three seconds of speech; the model card's own reference is 4.4 s. */
 export const HOWARD_MIN_REFERENCE_SECONDS = 3;
@@ -91,24 +112,28 @@ export function howardServerUrlOf(raw: string): HowardServerUrl {
   return { ok: true, url: url.origin };
 }
 
-/** The engine's own ceiling (qwentts.cpp's default `max_new_tokens`): about 164 s of speech. */
-const MAX_FRAMES = 2_048;
-/** Ten seconds every dialog may take whatever its length: a short line of digits is spoken long. */
-const BASE_FRAMES = 125;
+/**
+ * Per-chunk ceiling matching the official Howard 0.6B demo Space
+ * (`max_new_tokens=340`): 27.2 s of speech at 12.5 Hz.
+ */
+const MAX_FRAMES = 340;
+/** Nearly five seconds every chunk may take whatever its length (e.g. digits or acronyms). */
+const BASE_FRAMES = 60;
 /**
  * Burmese narration runs near 14 characters a second, under one frame a
- * character. Three leaves room for a speaker more than three times slower.
+ * character. Two leaves room for a speaker more than twice as slow while
+ * cutting off runaway loops promptly.
  */
-const FRAMES_PER_CHAR = 3;
+const FRAMES_PER_CHAR = 2;
 
 /**
- * The most frames one dialog may run to. The model ends a sentence itself; a
- * take that reaches this did not, and without a bound of its own a short
- * dialog that ran away would cost minutes of this computer's time for 164 s of
- * noise.
+ * The most frames one chunk may run to. The model ends a sentence itself; a
+ * take that reaches this did not, and without a tight bound a runaway chunk
+ * wastes compute and produces gibberish or long silence.
  */
 export function howardFrameCapOf(speechText: string): number {
-  return Math.min(MAX_FRAMES, BASE_FRAMES + FRAMES_PER_CHAR * speechText.trim().length);
+  const codePoints = Array.from(speechText.trim()).length;
+  return Math.min(MAX_FRAMES, BASE_FRAMES + FRAMES_PER_CHAR * codePoints);
 }
 
 /** Whether a take of `sampleCount` samples ran to `frameCap` (see howardFrameCapOf). */

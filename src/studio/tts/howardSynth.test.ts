@@ -37,17 +37,37 @@ interface Call {
 type Answer = (call: Call) => Response | undefined;
 
 /** A take of `frames` codec frames with a voiced middle, as the server returns one. */
-function takeOf(frames: number): Uint8Array {
+function takeOf(frames: number, amplitude = 8_000): Uint8Array {
   const pcm = new Int16Array(frames * SAMPLES_PER_FRAME);
-  pcm.fill(8_000, SAMPLES_PER_FRAME, pcm.length - SAMPLES_PER_FRAME);
+  for (let i = SAMPLES_PER_FRAME; i < pcm.length - SAMPLES_PER_FRAME; i += 1) {
+    pcm[i] = Math.round(amplitude * Math.sin((2 * Math.PI * 220 * i) / 24_000));
+  }
   return encodeWavPcm16(pcm, 24_000);
 }
 
-function wavResponse(frames = 20): Response {
-  return new Response(takeOf(frames).slice().buffer, {
+function wavResponse(frames = 20, amplitude = 8_000, sampleRate = 24_000): Response {
+  const pcm = new Int16Array(frames * SAMPLES_PER_FRAME);
+  if (frames > 0) {
+    const pad = Math.min(SAMPLES_PER_FRAME, Math.floor(pcm.length / 4));
+    for (let i = pad; i < pcm.length - pad; i += 1) {
+      pcm[i] = Math.round(amplitude * Math.sin((2 * Math.PI * 220 * i) / sampleRate));
+    }
+  }
+  const wav = encodeWavPcm16(pcm, sampleRate);
+  return new Response(wav.slice().buffer, {
     status: 200,
     headers: { "Content-Type": "audio/wav" },
   });
+}
+
+function silentWavResponse(frames = 10): Response {
+  return new Response(
+    encodeWavPcm16(new Int16Array(frames * SAMPLES_PER_FRAME), 24_000).slice().buffer,
+    {
+      status: 200,
+      headers: { "Content-Type": "audio/wav" },
+    },
+  );
 }
 
 function json(body: unknown, status = 200): Response {
@@ -122,13 +142,95 @@ describe("synthesizeHowardDialog", () => {
       language: "auto",
       response_format: "wav",
       seed: 42,
-      max_new_tokens: 125 + 3 * "မင်္ဂလာပါ။".length,
+      max_new_tokens: 60 + 2 * Array.from("မင်္ဂလာပါ။").length,
       temperature: 0.65,
       top_p: 0.9,
       subtalker_temperature: 0.15,
     });
     expect(first.hitFrameCap).toBe(false);
     expect(decodeWavPcm16(first.wav).sampleRate).toBe(24_000);
+  });
+
+  it("splits multi-sentence dialogs into separate requests and joins them cleanly", async () => {
+    const calls = stubServer(() => undefined);
+    const { synthesizeHowardDialog } = await loadSynth();
+
+    const firstSentence = "ပြီးခဲ့တဲ့ lesson မှာ Padauk က ဖြတ်လမ်း အကြွေး စာရင်း ရေးခဲ့ပါတယ်။";
+    const secondSentence = "ညတစ်ညမှာတော့ engineer တစ်ယောက်က config ကို ပြင်မိသွားပါတယ်။";
+    const take = await synthesizeHowardDialog(PROFILE, `${firstSentence} ${secondSentence}`, 42);
+
+    const speeches = calls.filter((call) => call.path === "/v1/audio/speech");
+    expect(speeches.map((call) => call.body?.input)).toEqual([firstSentence, secondSentence]);
+    expect(take.hitFrameCap).toBe(false);
+    const decoded = decodeWavPcm16(take.wav);
+    // Two trimmed ~18-frame chunks + 150 ms sentence gap -> ~3.1 s.
+    expect(decoded.pcm.length).toBeGreaterThan(24_000 * 2.5);
+    expect(decoded.pcm.length).toBeLessThan(24_000 * 3.8);
+  });
+
+  it("retries broken, empty, silent, and frame-capped chunks deterministically", async () => {
+    let speeches = 0;
+    const calls = stubServer((call) => {
+      if (call.path !== "/v1/audio/speech") return undefined;
+      speeches += 1;
+      if (speeches === 1) return wavResponse(0); // Empty 0-frame WAV
+      if (speeches === 2) return silentWavResponse(); // Silent WAV
+      return wavResponse(20);
+    });
+    const { synthesizeHowardDialog } = await loadSynth();
+
+    const result = await synthesizeHowardDialog(PROFILE, "မင်္ဂလာပါ။", 10);
+    const speechCalls = calls.filter((call) => call.path === "/v1/audio/speech");
+
+    expect(speechCalls.map((call) => call.body?.seed)).toEqual([10, 11, 12]);
+    expect(result.hitFrameCap).toBe(false);
+  });
+
+  it("retries a frame-capped chunk and succeeds when a retry finishes cleanly", async () => {
+    const text = "က".repeat(10);
+    const expectedCap = 60 + 2 * Array.from(`${text}။`).length; // 82 frames
+    let speeches = 0;
+    const calls = stubServer((call) => {
+      if (call.path !== "/v1/audio/speech") return undefined;
+      speeches += 1;
+      return speeches === 1 ? wavResponse(expectedCap) : wavResponse(20);
+    });
+    const { synthesizeHowardDialog } = await loadSynth();
+
+    const result = await synthesizeHowardDialog(PROFILE, text, 5);
+    expect(
+      calls.filter((call) => call.path === "/v1/audio/speech").map((c) => c.body?.seed),
+    ).toEqual([5, 6]);
+    expect(result.hitFrameCap).toBe(false);
+  });
+
+  it("flags a take when every retry still ran to its frame cap", async () => {
+    const text = "က".repeat(10);
+    const expectedCap = 60 + 2 * Array.from(`${text}။`).length; // 82 frames
+    stubServer((call) => (call.path === "/v1/audio/speech" ? wavResponse(expectedCap) : undefined));
+    const { synthesizeHowardDialog } = await loadSynth();
+
+    expect((await synthesizeHowardDialog(PROFILE, text, 1)).hitFrameCap).toBe(true);
+  });
+
+  it("fails clearly when every retry returns silent audio", async () => {
+    stubServer((call) => (call.path === "/v1/audio/speech" ? silentWavResponse() : undefined));
+    const { synthesizeHowardDialog } = await loadSynth();
+
+    await expect(synthesizeHowardDialog(PROFILE, "မင်္ဂလာပါ။", 1)).rejects.toThrow(
+      "silent or empty audio after retrying",
+    );
+  });
+
+  it("rejects audio at the wrong sample rate", async () => {
+    stubServer((call) =>
+      call.path === "/v1/audio/speech" ? wavResponse(20, 8_000, 48_000) : undefined,
+    );
+    const { synthesizeHowardDialog } = await loadSynth();
+
+    await expect(synthesizeHowardDialog(PROFILE, "မင်္ဂလာပါ။", 1)).rejects.toThrow(
+      "expected 24000Hz audio, got 48000Hz",
+    );
   });
 
   it("registers the voice again when a restarted server has forgotten it", async () => {
@@ -150,14 +252,6 @@ describe("synthesizeHowardDialog", () => {
       "/v1/audio/voices",
       "/v1/audio/speech",
     ]);
-  });
-
-  it("flags a take that ran to its frame cap", async () => {
-    const text = "က".repeat(10);
-    stubServer((call) => (call.path === "/v1/audio/speech" ? wavResponse(155) : undefined));
-    const { synthesizeHowardDialog } = await loadSynth();
-
-    expect((await synthesizeHowardDialog(PROFILE, text, 1)).hitFrameCap).toBe(true);
   });
 
   it("passes the server's own refusal on", async () => {

@@ -20,10 +20,15 @@ browser, started with one command. Nothing goes through the Worker.
 3. Before the first dialog a render has not kept, the page checks the model
    again and registers the narrator reference as a cloned voice
    (`POST /v1/audio/voices`, the recording as a base64 WAV).
-4. Each uncached dialog is one request (`POST /v1/audio/speech`) that names
-   that voice and answers with a 24 kHz PCM16 mono WAV. The take then goes
-   through the same dialog cache, scheduler, stitcher and captions as every
-   other provider.
+4. Each uncached dialog is normalized and split into sentence/clause/word
+   chunks of up to 140 code points (matching Howard's official demo Space).
+   Each chunk is one request (`POST /v1/audio/speech`) naming that voice,
+   answering with a 24 kHz PCM16 mono WAV; silent, empty, clipped, frame-capped,
+   clearly truncated, or wildly overlong chunks are retried deterministically
+   with derived seeds (up to 3 attempts), trimmed by frame RMS with internal
+   pauses longer than 450 ms compacted to 260 ms, faded at the edges, and
+   joined with fixed silence gaps. The take then goes through the same dialog
+   cache, scheduler, stitcher and captions as every other provider.
 
 The narrator recording and the lesson text go to that local server only. The
 panel accepts a plain-HTTP loopback address and nothing else
@@ -151,8 +156,11 @@ A dialog is synthesized once and reused while all of these stay the same:
 - the request settings, fixed in `src/studio/tts/howard/protocol.ts` to the
   ones the model's notes run it with: `language: auto`, `temperature: 0.65`,
   `top_p: 0.90`, `subtalker_temperature: 0.15`;
+- the synthesis pipeline version (`HOWARD_SYNTHESIS_VERSION`), which covers
+  client-side chunking, text prep, pause compaction, frame caps, and retries;
 - the dialog's text and the script's `build.seed`, which goes to the server as
-  it is.
+  it is (with deterministic `seed + 1`, `seed + 2` retries when a chunk fails
+  quality checks).
 
 ## How the voice is cloned
 
@@ -167,11 +175,16 @@ Only clone a voice you have the speaker's permission to use.
 
 ## Limits
 
-- Each dialog is one request, spoken whole. The page allows a take ten seconds
-  plus three codec frames a character, up to the engine's 2,048 frames (about
-  164 s). A take that reaches its allowance did not end on its own, and the
-  Director warns that the dialog "ran to the speech engine's length limit":
-  split or reword it.
+- Each dialog is split into chunks of at most 140 code points (sentence ends
+  first, merging tiny fragments under 20 code points, then clause `၊`, word,
+  and grapheme boundaries via `Intl.Segmenter("my")`). Each chunk is allowed
+  60 frames (~4.8 s) plus two codec frames per code point, up to 340 frames
+  (27.2 s, matching the official Space). Chunks that still hit their frame cap
+  after retries cause the Director to warn that the dialog "ran to the speech
+  engine's length limit": split or reword it.
+- The stock `qwentts.cpp` pre-tokenizer (`src/bpe.h`) treats Burmese digits
+  (`၀–၉`) as letters instead of digits, so digits preceded by whitespace can
+  produce different token IDs than Hugging Face's tokenizer (upstream PR #38).
 - The server keeps registered voices in memory. After a restart the page
   registers the reference again on its own.
 - Offline narration packs (the Colab notebook) carry VoxCPM2 only.

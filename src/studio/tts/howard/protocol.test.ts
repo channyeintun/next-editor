@@ -50,17 +50,19 @@ describe("howardServerUrlOf", () => {
 });
 
 describe("howardFrameCapOf", () => {
-  it("gives a short dialog ten seconds plus three frames a character", () => {
-    expect(howardFrameCapOf("")).toBe(125);
-    expect(howardFrameCapOf("a".repeat(100))).toBe(425);
+  it("gives a short chunk base frames plus two frames a code point", () => {
+    expect(howardFrameCapOf("")).toBe(60);
+    expect(howardFrameCapOf("a".repeat(100))).toBe(260);
   });
 
-  it("counts the trimmed text", () => {
-    expect(howardFrameCapOf(`  ${"a".repeat(100)}\n`)).toBe(425);
+  it("counts the trimmed text in Unicode code points", () => {
+    expect(howardFrameCapOf(`  ${"a".repeat(100)}\n`)).toBe(260);
+    expect(howardFrameCapOf("😀".repeat(10))).toBe(80);
   });
 
-  it("never passes the engine's own ceiling", () => {
-    expect(howardFrameCapOf("a".repeat(2_000))).toBe(2_048);
+  it("never passes the per-chunk ceiling matching the official Space", () => {
+    expect(howardFrameCapOf("a".repeat(140))).toBe(340);
+    expect(howardFrameCapOf("a".repeat(2_000))).toBe(340);
   });
 });
 

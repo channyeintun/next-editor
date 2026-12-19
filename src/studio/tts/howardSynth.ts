@@ -1,7 +1,15 @@
 import { getCustomVoice, MAX_SAMPLE_SECONDS, type SavedCustomVoice } from "./customVoices";
 import type { CachedDialogWav } from "./dialogCache";
 import {
+  assessHowardChunkAttempt,
+  joinHowardChunks,
+  pickBetterHowardAttempt,
+  processHowardChunkPcm,
+  type HowardChunkAttempt,
+} from "./howard/audio";
+import {
   HOWARD_MIN_REFERENCE_SECONDS,
+  HOWARD_SAMPLE_RATE,
   howardFrameCapOf,
   howardTakeHitFrameCap,
   isHowardReferenceReady,
@@ -9,22 +17,29 @@ import {
 import {
   fetchHowardServerModel,
   howardServerUrl,
+  HowardServerError,
   isUnknownHowardVoice,
   registerHowardVoice,
   requestHowardSpeech,
   type HowardServerReport,
 } from "./howard/server";
+import { estimateHowardSyllables, prepareHowardChunks } from "./howard/textPrep";
 import { howardProfileOf, type HowardVoiceProfile } from "./profiles";
 import type { DialogSynthProvider } from "./synthProvider";
 import { decodeWavPcm16, encodeWavPcm16, floatTo16BitPcm, trimWavSilence } from "./wav";
 import { bytesToBase64 } from "../../shared/base64";
 
 /**
- * Howard synthesis adapter: one request per dialog to the server the author
- * runs on this computer (howard/server.ts). The narrator's reference
- * recording is registered with that server once as a cloned voice; every
- * dialog then names the voice, so one speaker narrates the whole lesson.
+ * Howard synthesis adapter: splits each dialog into sentence/clause/word chunks
+ * sized for Howard 0.6B (howard/textPrep.ts), requests each chunk from the
+ * local qwentts.cpp server (howard/server.ts), retries broken, silent,
+ * frame-capped, early-EOS, or runaway chunks deterministically, trims and
+ * compacts unnatural internal pauses (howard/audio.ts), and joins the chunks
+ * with fixed natural silence gaps.
  */
+
+/** Maximum synthesis attempts per chunk (the initial seed plus two deterministic retries). */
+const MAX_CHUNK_ATTEMPTS = 3;
 
 /** The narrator recording a Howard voice is cloned from. */
 export type HowardReference = Pick<HowardVoiceProfile, "referenceVoiceId" | "referenceVoiceSha256">;
@@ -91,18 +106,23 @@ function registerReference(serverUrl: string, reference: HowardReference): Promi
 }
 
 /**
- * Synthesize one dialog on the author's Howard server. The take is flagged
- * when it ran to its frame cap, which means the model never ended the
- * sentence itself.
+ * Derive a deterministic non-negative int32 seed for retry `attempt`.
+ * Attempt 0 uses the script's seed verbatim; retries stay non-negative because
+ * qwentts.cpp treats -1 as a random seed.
  */
-export async function synthesizeHowardDialog(
+function chunkSeedOf(baseSeed: number, attempt: number): number {
+  if (attempt === 0) return baseSeed;
+  const normalized = Math.abs(Math.trunc(baseSeed));
+  return (normalized + attempt) % 0x80000000;
+}
+
+async function speakChunkOnce(
+  serverUrl: string,
   reference: HowardReference,
-  speechText: string,
+  input: string,
   seed: number,
-): Promise<CachedDialogWav> {
-  const serverUrl = howardServerUrl();
-  const input = speechText.trim();
-  const frameCap = howardFrameCapOf(input);
+  frameCap: number,
+): Promise<Uint8Array> {
   const speak = async () =>
     requestHowardSpeech(serverUrl, {
       input,
@@ -111,17 +131,99 @@ export async function synthesizeHowardDialog(
       maxNewTokens: frameCap,
     });
 
-  let wav: Uint8Array;
   try {
-    wav = await speak();
+    return await speak();
   } catch (error) {
     // The server keeps its voices in memory, so one that was restarted has
     // forgotten the voice this page registered. Register it again, once.
     if (!isUnknownHowardVoice(error)) throw error;
     registeredVoices.delete(registrationKeyOf(serverUrl, reference));
-    wav = await speak();
+    return speak();
   }
-  return { wav, hitFrameCap: howardTakeHitFrameCap(decodeWavPcm16(wav).pcm.length, frameCap) };
+}
+
+async function synthesizeChunk(
+  serverUrl: string,
+  reference: HowardReference,
+  input: string,
+  baseSeed: number,
+): Promise<HowardChunkAttempt> {
+  const frameCap = howardFrameCapOf(input);
+  const syllables = estimateHowardSyllables(input);
+  let best: HowardChunkAttempt | null = null;
+
+  for (let attempt = 0; attempt < MAX_CHUNK_ATTEMPTS; attempt += 1) {
+    const wav = await speakChunkOnce(
+      serverUrl,
+      reference,
+      input,
+      chunkSeedOf(baseSeed, attempt),
+      frameCap,
+    );
+    const decoded = decodeWavPcm16(wav);
+    if (decoded.sampleRate !== HOWARD_SAMPLE_RATE) {
+      throw new HowardServerError(
+        `Howard: expected ${HOWARD_SAMPLE_RATE}Hz audio, got ${decoded.sampleRate}Hz`,
+        "rejected",
+        null,
+      );
+    }
+    // Check the frame cap on raw pre-trim PCM so trimming silence never hides a runaway take.
+    const hitFrameCap = howardTakeHitFrameCap(decoded.pcm.length, frameCap);
+    const processed = processHowardChunkPcm(decoded.pcm, decoded.sampleRate);
+    if (!processed) {
+      continue;
+    }
+    const evaluated = assessHowardChunkAttempt(
+      processed,
+      decoded.sampleRate,
+      hitFrameCap,
+      syllables,
+    );
+    if (evaluated.defect === "ok") {
+      return evaluated;
+    }
+    best = pickBetterHowardAttempt(best, evaluated);
+  }
+
+  if (!best) {
+    throw new HowardServerError(
+      "Howard: the server returned silent or empty audio after retrying",
+      "rejected",
+      null,
+    );
+  }
+  return best;
+}
+
+/**
+ * Synthesize one dialog on the author's Howard server as chunked, pause-compacted
+ * 24 kHz mono WAV. The take is flagged when any chunk's best attempt still ran
+ * to its frame cap.
+ */
+export async function synthesizeHowardDialog(
+  reference: HowardReference,
+  speechText: string,
+  seed: number,
+): Promise<CachedDialogWav> {
+  const serverUrl = howardServerUrl();
+  const chunks = prepareHowardChunks(speechText);
+  if (chunks.length === 0) {
+    throw new HowardServerError("Howard: dialog text is empty", "rejected", null);
+  }
+
+  const joined: { pcm: Int16Array; gapAfterMs: number }[] = [];
+  let hitFrameCap = false;
+  for (const chunk of chunks) {
+    const attempt = await synthesizeChunk(serverUrl, reference, chunk.text, seed);
+    if (attempt.hitFrameCap) hitFrameCap = true;
+    joined.push({ pcm: attempt.pcm, gapAfterMs: chunk.gapAfterMs });
+  }
+
+  return {
+    wav: encodeWavPcm16(joinHowardChunks(joined, HOWARD_SAMPLE_RATE), HOWARD_SAMPLE_RATE),
+    hitFrameCap,
+  };
 }
 
 /**
@@ -152,7 +254,7 @@ export function howardSynthProvider(
     seed: buildSeed,
     preload: () => prepareServer(profile),
     synthesize: (speechText) => synthesizeHowardDialog(profile, speechText, buildSeed),
-    // The server returns the take as the model made it, lead-in silence and all.
+    // Outer trim remains idempotent for any raw WAV passed directly (e.g. unit checks).
     prepareTake: trimWavSilence,
   };
 }
