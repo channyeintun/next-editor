@@ -34,6 +34,16 @@ from fastapi.responses import JSONResponse, Response
 import soundfile as sf
 import torch
 import uvicorn
+
+# PyTorch 2.16 removed torch.jit.script, which voxcpm==2.0.3's AudioVAE still
+# decorates pure-tensor helpers (like snake) with at import time.
+if not hasattr(torch.jit, "script"):
+
+    def _compat_jit_script(obj=None, *_args, **_kwargs):
+        return (lambda fn: fn) if obj is None else obj
+
+    torch.jit.script = _compat_jit_script  # type: ignore[attr-defined]
+
 from voxcpm import VoxCPM
 
 MODEL_ID = "openbmb/VoxCPM2"

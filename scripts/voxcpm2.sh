@@ -54,17 +54,27 @@ if curl -fsS -m 2 "http://127.0.0.1:$VOXCPM2_PORT/v1/models" >/dev/null 2>&1; th
 fi
 
 VENV="$VOXCPM2_HOME/venv"
-STAMP="$VENV/voxcpm-$VOXCPM_VERSION"
+# PyTorch 2.16 removed torch.jit.script, which voxcpm==2.0.3's AudioVAE still
+# imports at module load time; pin torch/torchaudio below 2.16.
+TORCH_PIN="torch>=2.5.0,<2.16"
+TORCHAUDIO_PIN="torchaudio>=2.5.0,<2.16"
+STAMP="$VENV/voxcpm-$VOXCPM_VERSION-torch-lt2.16"
 if [ ! -f "$STAMP" ]; then
   say "setting up Python virtual environment ($VENV)"
   if command -v uv >/dev/null 2>&1; then
-    uv venv --quiet "$VENV"
+    if [ ! -x "$VENV/bin/python" ]; then
+      uv venv --quiet "$VENV"
+    fi
     uv pip install --python "$VENV/bin/python" --quiet \
+      "$TORCH_PIN" "$TORCHAUDIO_PIN" \
       "voxcpm==$VOXCPM_VERSION" "fastapi[standard]==0.116.1" "uvicorn>=0.30" "soundfile"
   else
-    python3 -m venv "$VENV"
-    "$VENV/bin/pip" install --quiet --upgrade pip
+    if [ ! -x "$VENV/bin/python" ]; then
+      python3 -m venv "$VENV"
+      "$VENV/bin/pip" install --quiet --upgrade pip
+    fi
     "$VENV/bin/pip" install --quiet \
+      "$TORCH_PIN" "$TORCHAUDIO_PIN" \
       "voxcpm==$VOXCPM_VERSION" "fastapi[standard]==0.116.1" "uvicorn>=0.30" "soundfile"
   fi
   printf '%s\n' "$VOXCPM_VERSION" >"$STAMP"

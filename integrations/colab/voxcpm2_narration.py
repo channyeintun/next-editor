@@ -198,6 +198,16 @@ import zipfile
 import soundfile
 import torch
 from huggingface_hub import snapshot_download
+
+# PyTorch 2.16 removed torch.jit.script, which voxcpm==2.0.3's AudioVAE still
+# decorates pure-tensor helpers with at import time.
+if not hasattr(torch.jit, "script"):
+
+    def _compat_jit_script(obj=None, *_args, **_kwargs):
+        return (lambda fn: fn) if obj is None else obj
+
+    torch.jit.script = _compat_jit_script
+
 from voxcpm import VoxCPM
 
 require_output_folder()

@@ -329,6 +329,18 @@ def wav_response(wav: bytes):
     )
 
 
+def _ensure_torch_jit_script() -> None:
+    """PyTorch 2.16 removed torch.jit.script; voxcpm==2.0.3 still imports it in AudioVAE."""
+    import torch
+
+    if not hasattr(torch.jit, "script"):
+
+        def _compat_jit_script(obj=None, *_args, **_kwargs):
+            return (lambda fn: fn) if obj is None else obj
+
+        torch.jit.script = _compat_jit_script  # type: ignore[attr-defined]
+
+
 def download_model() -> None:
     """Bake an immutable model snapshot (and optional ZipEnhancer denoiser) into the image."""
     from huggingface_hub import snapshot_download
@@ -340,6 +352,7 @@ def download_model() -> None:
     )
     if LOAD_DENOISER:
         try:
+            _ensure_torch_jit_script()
             from voxcpm.zipenhancer import ZipEnhancer
 
             ZipEnhancer()
@@ -357,6 +370,8 @@ image = (
         }
     )
     .uv_pip_install(
+        "torch>=2.5.0,<2.16",
+        "torchaudio>=2.5.0,<2.16",
         f"voxcpm=={VOXCPM_VERSION}",
         "fastapi[standard]==0.116.1",
     )
@@ -413,6 +428,7 @@ def _validate_wav_samples(wav) -> None:
 class VoxCpm2Tts:
     @modal.enter(snap=True)
     def load_model(self) -> None:
+        _ensure_torch_jit_script()
         from voxcpm import VoxCPM
 
         self._ref_dir = tempfile.mkdtemp(prefix="voxcpm2-refs-")

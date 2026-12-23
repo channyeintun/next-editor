@@ -43,6 +43,8 @@ image = (
     modal.Image.debian_slim(python_version="3.11")
     .apt_install("ffmpeg", "libsndfile1", "git")
     .uv_pip_install(
+        "torch>=2.5.0,<2.16",
+        "torchaudio>=2.5.0,<2.16",
         f"voxcpm=={VOXCPM_VERSION}",
         "pyyaml>=6.0",
     )
