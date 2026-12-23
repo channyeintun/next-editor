@@ -12,6 +12,8 @@
 #   VOXCPM2_PORT       port to listen on (default 8082; 8080=Howard, 8081=Raj)
 #   VOXCPM2_HOME       where venv and model weights are kept (default ~/.voxcpm2)
 #   VOXCPM2_DEVICE     auto (default), cuda, mps, or cpu
+#   VOXCPM_MPS_DTYPE   bfloat16, float16, or float32 on Apple Silicon MPS
+#                      (auto-defaults to bfloat16 on 8–16 GB Macs to avoid OOM)
 #   VOXCPM2_OPTIMIZE   1 to enable torch.compile on CUDA (default 0)
 #   VOXCPM2_DENOISER   1 to load ZipEnhancer reference denoiser (default 0)
 #   VOXCPM2_LORA_PATH  optional path to a fine-tuned LoRA checkpoint directory
@@ -99,6 +101,9 @@ export VOXCPM2_HOST="127.0.0.1"
 export VOXCPM2_PORT
 export VOXCPM2_MODEL_DIR="$MODEL_DIR"
 export VOXCPM2_DEVICE
+if [ -n "${VOXCPM_MPS_DTYPE:-}" ]; then
+  export VOXCPM_MPS_DTYPE
+fi
 export VOXCPM2_OPTIMIZE
 export VOXCPM2_DENOISER
 export VOXCPM2_LORA_PATH

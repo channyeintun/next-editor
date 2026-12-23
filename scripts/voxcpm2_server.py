@@ -10,6 +10,7 @@ Environment variables:
   VOXCPM2_PORT          Bind port (default 8082; 8080=Howard, 8081=Raj)
   VOXCPM2_MODEL_DIR     Local Hugging Face snapshot directory
   VOXCPM2_DEVICE        auto (default: cuda -> mps -> cpu), cuda, mps, or cpu
+  VOXCPM_MPS_DTYPE      bfloat16 (auto on <=16 GB Macs), float16, or float32 on MPS
   VOXCPM2_OPTIMIZE      1 to enable torch.compile on CUDA (default 0 locally)
   VOXCPM2_DENOISER      1 to load ZipEnhancer for reference denoising (default 0)
   VOXCPM2_LORA_PATH     Optional path to fine-tuned LoRA checkpoint directory
@@ -18,6 +19,7 @@ Environment variables:
 import base64
 import binascii
 from collections import OrderedDict
+import gc
 import hashlib
 import inspect
 import io
@@ -43,6 +45,52 @@ if not hasattr(torch.jit, "script"):
         return (lambda fn: fn) if obj is None else obj
 
     torch.jit.script = _compat_jit_script  # type: ignore[attr-defined]
+
+
+def detect_device() -> str:
+    requested = os.environ.get("VOXCPM2_DEVICE", "auto").strip().lower()
+    if requested != "auto":
+        return requested
+    if torch.cuda.is_available():
+        return "cuda"
+    if hasattr(torch.backends, "mps") and torch.backends.mps.is_available():
+        return "mps"
+    return "cpu"
+
+
+def total_ram_gib() -> float | None:
+    try:
+        return (os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES")) / (1024**3)
+    except (AttributeError, OSError, ValueError):
+        return None
+
+
+def configure_mps_dtype(device: str) -> str | None:
+    """Keep MPS within 8–16 GB Mac unified memory limits.
+
+    voxcpm==2.0.3 promotes bfloat16 -> float32 on MPS (~9.8 GB weights alone),
+    which exceeds PyTorch's ~9.1 GB MPS cap on 8 GB Macs and crowds 16 GB Macs.
+    Must run before importing voxcpm in case dtype helpers read the env early.
+    """
+    if device != "mps":
+        return None
+    explicit = os.environ.get("VOXCPM_MPS_DTYPE", "").strip().lower()
+    if explicit:
+        return explicit
+    ram_gib = total_ram_gib()
+    if ram_gib is not None and ram_gib <= 16.5:
+        os.environ["VOXCPM_MPS_DTYPE"] = "bfloat16"
+        print(
+            f"voxcpm2: detected {ram_gib:.0f} GiB unified memory on MPS — "
+            "using VOXCPM_MPS_DTYPE=bfloat16 (~5 GB) instead of float32 (~10 GB). "
+            "Set VOXCPM_MPS_DTYPE=float16|float32 or VOXCPM2_DEVICE=cpu to override."
+        )
+        return "bfloat16"
+    return None
+
+
+INITIAL_DEVICE = detect_device()
+INITIAL_MPS_DTYPE = configure_mps_dtype(INITIAL_DEVICE)
 
 from voxcpm import VoxCPM
 
@@ -83,17 +131,6 @@ VOICE_DESIGN_PROMPT_V4 = (
     "Clear, brisk conversational voice, natural developer tone, "
     "alert, direct, and lively pacing"
 )
-
-
-def detect_device() -> str:
-    requested = os.environ.get("VOXCPM2_DEVICE", "auto").strip().lower()
-    if requested != "auto":
-        return requested
-    if torch.cuda.is_available():
-        return "cuda"
-    if hasattr(torch.backends, "mps") and torch.backends.mps.is_available():
-        return "mps"
-    return "cpu"
 
 
 def is_burmese_heavy(text: str) -> bool:
@@ -177,13 +214,13 @@ def validate_wav(wav) -> None:
 
 class LocalVoxCpm2Engine:
     def __init__(self) -> None:
-        self.device = detect_device()
+        requested_device = os.environ.get("VOXCPM2_DEVICE", "auto").strip().lower()
+        self.device = INITIAL_DEVICE
         self.model_dir = os.environ.get("VOXCPM2_MODEL_DIR", MODEL_ID)
         self.optimize = os.environ.get("VOXCPM2_OPTIMIZE", "0") == "1" and self.device == "cuda"
         self.load_denoiser = os.environ.get("VOXCPM2_DENOISER", "0") == "1"
         self.lora_path = os.environ.get("VOXCPM2_LORA_PATH") or None
-        lora_suffix = f"-lora-{os.path.basename(self.lora_path)}" if self.lora_path else ""
-        self.model_id = f"VoxCPM2-{self.device}{lora_suffix}"
+        mps_dtype = INITIAL_MPS_DTYPE
 
         self._lock = threading.Lock()
         self._ref_dir = tempfile.mkdtemp(prefix="voxcpm2-local-refs-")
@@ -191,13 +228,42 @@ class LocalVoxCpm2Engine:
         self._denoised: OrderedDict[str, str] = OrderedDict()
         self._prompt_caches: OrderedDict[tuple, object] = OrderedDict()
 
-        self.model = VoxCPM.from_pretrained(
-            self.model_dir,
-            load_denoiser=self.load_denoiser,
-            optimize=self.optimize,
-            device=self.device,
-            lora_weights_path=self.lora_path,
-        )
+        try:
+            self.model = VoxCPM.from_pretrained(
+                self.model_dir,
+                load_denoiser=self.load_denoiser,
+                optimize=self.optimize,
+                device=self.device,
+                lora_weights_path=self.lora_path,
+            )
+        except RuntimeError as error:
+            if (
+                self.device == "mps"
+                and requested_device == "auto"
+                and "out of memory" in str(error).lower()
+            ):
+                print(
+                    f"voxcpm2: MPS ran out of memory ({error}); falling back to CPU. "
+                    "Close other memory-heavy apps or set VOXCPM_MPS_DTYPE=float16 to retry MPS."
+                )
+                gc.collect()
+                if hasattr(torch, "mps"):
+                    torch.mps.empty_cache()
+                self.device = "cpu"
+                mps_dtype = None
+                self.model = VoxCPM.from_pretrained(
+                    self.model_dir,
+                    load_denoiser=self.load_denoiser,
+                    optimize=False,
+                    device="cpu",
+                    lora_weights_path=self.lora_path,
+                )
+            else:
+                raise
+
+        dtype_suffix = f"-{mps_dtype}" if mps_dtype else ""
+        lora_suffix = f"-lora-{os.path.basename(self.lora_path)}" if self.lora_path else ""
+        self.model_id = f"VoxCPM2-{self.device}{dtype_suffix}{lora_suffix}"
 
     def register_voice(
         self,
@@ -315,39 +381,43 @@ class LocalVoxCpm2Engine:
 
             wav = None
             last_error: Exception | None = None
-            for attempt in (0, 1):
-                torch.manual_seed(seed if attempt == 0 else (seed + 1) & MAX_SEED)
-                if prompt_cache is not None:
-                    gen_cached = self.model.tts_model.generate_with_prompt_cache
-                    sig = inspect.signature(gen_cached).parameters
-                    call_kwargs = {
-                        "target_text": final_text,
-                        "prompt_cache": prompt_cache,
-                        "cfg_value": cfg_value,
-                        "inference_timesteps": timesteps,
-                    }
-                    for k, v in extra_kwargs.items():
-                        if k in sig and k not in ("prompt_wav_path", "prompt_text"):
-                            call_kwargs[k] = v
-                    candidate = extract_numpy_wav(gen_cached(**call_kwargs))
-                else:
-                    candidate = extract_numpy_wav(
-                        self.model.generate(
-                            text=final_text,
-                            reference_wav_path=ref_path,
-                            cfg_value=cfg_value,
-                            inference_timesteps=timesteps,
-                            normalize=False,
-                            denoise=False,
-                            **extra_kwargs,
+            try:
+                for attempt in (0, 1):
+                    torch.manual_seed(seed if attempt == 0 else (seed + 1) & MAX_SEED)
+                    if prompt_cache is not None:
+                        gen_cached = self.model.tts_model.generate_with_prompt_cache
+                        sig = inspect.signature(gen_cached).parameters
+                        call_kwargs = {
+                            "target_text": final_text,
+                            "prompt_cache": prompt_cache,
+                            "cfg_value": cfg_value,
+                            "inference_timesteps": timesteps,
+                        }
+                        for k, v in extra_kwargs.items():
+                            if k in sig and k not in ("prompt_wav_path", "prompt_text"):
+                                call_kwargs[k] = v
+                        candidate = extract_numpy_wav(gen_cached(**call_kwargs))
+                    else:
+                        candidate = extract_numpy_wav(
+                            self.model.generate(
+                                text=final_text,
+                                reference_wav_path=ref_path,
+                                cfg_value=cfg_value,
+                                inference_timesteps=timesteps,
+                                normalize=False,
+                                denoise=False,
+                                **extra_kwargs,
+                            )
                         )
-                    )
-                try:
-                    validate_wav(candidate)
-                    wav = candidate
-                    break
-                except ValueError as error:
-                    last_error = error
+                    try:
+                        validate_wav(candidate)
+                        wav = candidate
+                        break
+                    except ValueError as error:
+                        last_error = error
+            finally:
+                if self.device == "mps" and hasattr(torch, "mps"):
+                    torch.mps.empty_cache()
 
         if wav is None:
             raise last_error or ValueError("the model returned unusable audio")
