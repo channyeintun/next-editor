@@ -23,6 +23,7 @@ import io
 import math
 import os
 import re
+import struct
 import time
 import wave
 import zipfile
@@ -35,6 +36,9 @@ HASH_PATTERN = re.compile(r"[0-9a-f]{64}")
 PART_PATTERN = re.compile(r"audio-(\d{4,})\.zip")
 LORA_ID_PATTERN = re.compile(r"[a-z0-9][a-z0-9._-]{0,63}")
 LEADING_PAREN_PATTERN = re.compile(r"^\s*\(([^)]*)\)\s*")
+PROMPT_SENTENCE_END_PATTERN = re.compile(r"[။.!?。！？…][”’\"')\]】»]*$")
+PROMPT_FADE_OUT_MS = 20
+PROMPT_TRAILING_SILENCE_MS = 480
 AUDIO_FORMATS = {"flac": "FLAC", "wav": "WAV"}
 # The studio throws away a take with no sample above this share of full scale.
 SILENCE_PEAK = 0.004
@@ -681,6 +685,47 @@ def describe(summary: RunSummary, out_dir: str) -> str:
     return "\n".join(lines)
 
 
+def format_ultimate_prompt_text(prompt_text: str) -> str:
+    """Terminate Ultimate Cloning `prompt_text` cleanly before `prompt_text + target_text`."""
+    cleaned = re.sub(r"\s+", " ", prompt_text).strip()
+    if not cleaned:
+        return cleaned
+    if not PROMPT_SENTENCE_END_PATTERN.search(cleaned):
+        cleaned = f"{cleaned}{'။' if is_burmese_heavy(cleaned) else '.'}"
+    return f"{cleaned} "
+
+
+def prepare_continuation_prompt_wav(source_wav_path: str, output_wav_path: str) -> str:
+    """Pad `prompt_wav_path` with a gentle fade-out and 480 ms (3 patches) of trailing silence."""
+    if not os.path.isfile(source_wav_path):
+        return source_wav_path
+    try:
+        with wave.open(source_wav_path, "rb") as reader:
+            params = reader.getparams()
+            frames = reader.readframes(reader.getnframes())
+    except (EOFError, OSError, wave.Error):
+        return source_wav_path
+    if params.sampwidth != 2 or params.nchannels != 1 or params.comptype != "NONE":
+        return source_wav_path
+
+    sample_count = len(frames) // 2
+    samples = list(struct.unpack(f"<{sample_count}h", frames)) if sample_count else []
+    fade_samples = min(sample_count, int(params.framerate * PROMPT_FADE_OUT_MS / 1000))
+    if fade_samples > 1:
+        start = sample_count - fade_samples
+        for i in range(fade_samples):
+            gain = 0.5 * (1.0 + math.cos(math.pi * (i + 1) / fade_samples))
+            samples[start + i] = int(round(samples[start + i] * gain))
+    trailing_zeros = int(params.framerate * PROMPT_TRAILING_SILENCE_MS / 1000)
+    padded_frames = (
+        struct.pack(f"<{sample_count}h", *samples) if sample_count else b""
+    ) + (b"\x00\x00" * trailing_zeros)
+    with wave.open(output_wav_path, "wb") as writer:
+        writer.setparams(params)
+        writer.writeframes(padded_frames)
+    return output_wav_path
+
+
 def make_synthesizer(
     model,
     *,
@@ -719,6 +764,17 @@ def make_synthesizer(
             denoiser.enhance(reference_path, output_path=denoised_path)
             effective_reference_path = denoised_path
 
+    formatted_prompt_text = (
+        format_ultimate_prompt_text(prompt_text) if mode == "ultimate" and prompt_text else None
+    )
+    effective_prompt_wav_path = (
+        prepare_continuation_prompt_wav(
+            effective_reference_path, f"{effective_reference_path}.prompt.wav"
+        )
+        if mode == "ultimate" and formatted_prompt_text
+        else effective_reference_path
+    )
+
     prompt_cache = None
     tts_model = getattr(model, "tts_model", None)
     build_cache = getattr(tts_model, "build_prompt_cache", None)
@@ -726,9 +782,9 @@ def make_synthesizer(
     if build_cache is not None and gen_cached is not None:
         if "reference_wav_path" in inspect.signature(build_cache).parameters:
             cache_kwargs: dict = {"reference_wav_path": effective_reference_path}
-            if mode == "ultimate" and prompt_text:
-                cache_kwargs["prompt_wav_path"] = effective_reference_path
-                cache_kwargs["prompt_text"] = prompt_text
+            if mode == "ultimate" and formatted_prompt_text:
+                cache_kwargs["prompt_wav_path"] = effective_prompt_wav_path
+                cache_kwargs["prompt_text"] = formatted_prompt_text
             prompt_cache = build_cache(**cache_kwargs)
 
     def synthesize(dialog: Dialog) -> tuple[bytes, float]:
@@ -739,13 +795,17 @@ def make_synthesizer(
             final_text = f"({effective_prompt}) {clean_text}"
 
         extra_generate_kwargs = badcase_bounds_for(clean_text, mode)
-        if mode == "ultimate" and prompt_text and prompt_cache is None:
-            extra_generate_kwargs["prompt_wav_path"] = effective_reference_path
-            extra_generate_kwargs["prompt_text"] = prompt_text
+        if mode == "ultimate" and formatted_prompt_text and prompt_cache is None:
+            extra_generate_kwargs["prompt_wav_path"] = effective_prompt_wav_path
+            extra_generate_kwargs["prompt_text"] = formatted_prompt_text
 
         torch.manual_seed(dialog.seed)
         if prompt_cache is not None:
-            sig_params = inspect.signature(gen_cached).parameters
+            sig_target = getattr(tts_model, "_generate_with_prompt_cache", gen_cached)
+            sig_params = inspect.signature(sig_target).parameters
+            accepts_var_kw = any(
+                p.kind == inspect.Parameter.VAR_KEYWORD for p in sig_params.values()
+            )
             call_kwargs = {
                 "target_text": final_text,
                 "prompt_cache": prompt_cache,
@@ -753,7 +813,9 @@ def make_synthesizer(
                 "inference_timesteps": inference_timesteps,
             }
             for key, value in extra_generate_kwargs.items():
-                if key in sig_params and key not in ("prompt_wav_path", "prompt_text"):
+                if key not in ("prompt_wav_path", "prompt_text") and (
+                    accepts_var_kw or key in sig_params
+                ):
                     call_kwargs[key] = value
             wav = _extract_numpy_wav(gen_cached(**call_kwargs))
         else:

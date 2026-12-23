@@ -10,8 +10,11 @@ import { isBurmeseLocale } from "../../narrationLanguage";
  *     from being swallowed as a VoxCPM2 `(control instruction)` tag), curly
  *     apostrophe normalization, ellipsis/em-dash pause conversion, bracket
  *     unwrapping, Unicode whitespace collapse, and Burmese terminal `။` check.
+ * v2: Ultimate Cloning continuation prompt boundary fade-out + 480 ms trailing
+ *     silence and sentence-terminated `prompt_text`, preventing the reference
+ *     clip's trailing syllable from bleeding into sample 0 of every dialog.
  */
-export const VOXCPM2_TEXT_PREP_VERSION = 1;
+export const VOXCPM2_TEXT_PREP_VERSION = 2;
 
 /** Matches a leading `(...)` block that VoxCPM2 parses as a control instruction. */
 export const LEADING_CONTROL_TAG_RE = /^\s*\([^)]*\)/;

@@ -6,6 +6,7 @@
 import base64
 import io
 import os
+import struct
 import sys
 import tempfile
 import unittest
@@ -703,7 +704,13 @@ class MakeSynthesizer(unittest.TestCase):
         self.assertEqual(len(denoise_calls), 1)
         self.assertEqual(
             cache_calls,
-            [("/tmp/reference.wav.denoised.wav", "/tmp/reference.wav.denoised.wav", prompt_text)],
+            [
+                (
+                    "/tmp/reference.wav.denoised.wav",
+                    "/tmp/reference.wav.denoised.wav",
+                    f"{prompt_text} ",
+                )
+            ],
         )
         self.assertEqual(len(cached_gen_calls), 2)
         self.assertEqual(cached_gen_calls[0]["target_text"], "နမူနာ၊ မင်္ဂလာပါ။")
@@ -712,6 +719,33 @@ class MakeSynthesizer(unittest.TestCase):
         self.assertEqual(
             cached_gen_calls[0]["retry_badcase_ratio_threshold"], nb.BURMESE_RATIO_THRESHOLD
         )
+
+    def test_ultimate_prompt_boundary_padding_and_punctuation(self):
+        self.assertEqual(nb.format_ultimate_prompt_text("မင်္ဂလာပါ"), "မင်္ဂလာပါ။ ")
+        self.assertEqual(nb.format_ultimate_prompt_text("မင်္ဂလာပါ။"), "မင်္ဂလာပါ။ ")
+        self.assertEqual(nb.format_ultimate_prompt_text("Hello world"), "Hello world. ")
+
+        with tempfile.TemporaryDirectory() as directory:
+            src = os.path.join(directory, "ref.wav")
+            dst = os.path.join(directory, "ref.prompt.wav")
+            sample_rate = 24_000
+            samples = [10_000] * sample_rate  # 1.0 s constant voiced tone
+            with wave.open(src, "wb") as writer:
+                writer.setnchannels(1)
+                writer.setsampwidth(2)
+                writer.setframerate(sample_rate)
+                writer.writeframes(struct.pack(f"<{len(samples)}h", *samples))
+
+            out_path = nb.prepare_continuation_prompt_wav(src, dst)
+            self.assertEqual(out_path, dst)
+            with wave.open(dst, "rb") as reader:
+                padded_frames = reader.readframes(reader.getnframes())
+            unpacked = struct.unpack(f"<{len(padded_frames) // 2}h", padded_frames)
+            expected_silence = int(sample_rate * nb.PROMPT_TRAILING_SILENCE_MS / 1000)
+            self.assertEqual(len(unpacked), sample_rate + expected_silence)
+            # Last 480 ms is pure silence and the 20 ms edge fades down smoothly.
+            self.assertEqual(max(abs(x) for x in unpacked[-expected_silence:]), 0)
+            self.assertLess(abs(unpacked[sample_rate - 1]), 500)
 
 
 if __name__ == "__main__":

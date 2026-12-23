@@ -26,6 +26,7 @@ import io
 import math
 import os
 import re
+import struct
 import tempfile
 import threading
 import wave
@@ -116,6 +117,9 @@ MAX_CACHED_REFERENCES = 16
 
 REFERENCE_SHA256_PATTERN = re.compile(r"[0-9a-f]{64}")
 LEADING_PAREN_PATTERN = re.compile(r"^\s*\(([^)]*)\)\s*")
+PROMPT_SENTENCE_END_PATTERN = re.compile(r"[။.!?。！？…][”’\"')\]】»]*$")
+PROMPT_FADE_OUT_MS = 20
+PROMPT_TRAILING_SILENCE_MS = 480
 ALLOWED_MODES = frozenset({"v1", "v2", "ultimate"})
 ALLOWED_QUALITIES = frozenset({"standard", "hq"})
 
@@ -161,6 +165,47 @@ def sanitize_leading_parentheses(text: str) -> str:
         return inner
     sep = "၊ " if is_burmese_heavy(text) else ", "
     return f"{inner}{sep}{rest}"
+
+
+def format_ultimate_prompt_text(prompt_text: str) -> str:
+    """Terminate Ultimate Cloning `prompt_text` cleanly before `prompt_text + target_text`."""
+    cleaned = re.sub(r"\s+", " ", prompt_text).strip()
+    if not cleaned:
+        return cleaned
+    if not PROMPT_SENTENCE_END_PATTERN.search(cleaned):
+        cleaned = f"{cleaned}{'။' if is_burmese_heavy(cleaned) else '.'}"
+    return f"{cleaned} "
+
+
+def prepare_continuation_prompt_wav(source_wav_path: str, output_wav_path: str) -> str:
+    """Pad `prompt_wav_path` with a gentle fade-out and 480 ms (3 patches) of trailing silence."""
+    if not os.path.isfile(source_wav_path):
+        return source_wav_path
+    try:
+        with wave.open(source_wav_path, "rb") as reader:
+            params = reader.getparams()
+            frames = reader.readframes(reader.getnframes())
+    except (EOFError, OSError, wave.Error):
+        return source_wav_path
+    if params.sampwidth != 2 or params.nchannels != 1 or params.comptype != "NONE":
+        return source_wav_path
+
+    sample_count = len(frames) // 2
+    samples = list(struct.unpack(f"<{sample_count}h", frames)) if sample_count else []
+    fade_samples = min(sample_count, int(params.framerate * PROMPT_FADE_OUT_MS / 1000))
+    if fade_samples > 1:
+        start = sample_count - fade_samples
+        for i in range(fade_samples):
+            gain = 0.5 * (1.0 + math.cos(math.pi * (i + 1) / fade_samples))
+            samples[start + i] = int(round(samples[start + i] * gain))
+    trailing_zeros = int(params.framerate * PROMPT_TRAILING_SILENCE_MS / 1000)
+    padded_frames = (
+        struct.pack(f"<{sample_count}h", *samples) if sample_count else b""
+    ) + (b"\x00\x00" * trailing_zeros)
+    with wave.open(output_wav_path, "wb") as writer:
+        writer.setparams(params)
+        writer.writeframes(padded_frames)
+    return output_wav_path
 
 
 def decode_reference_wav(encoded: object) -> bytes:
@@ -226,6 +271,7 @@ class LocalVoxCpm2Engine:
         self._ref_dir = tempfile.mkdtemp(prefix="voxcpm2-local-refs-")
         self._voices: OrderedDict[str, str] = OrderedDict()
         self._denoised: OrderedDict[str, str] = OrderedDict()
+        self._prompts: OrderedDict[tuple[str, bool], str] = OrderedDict()
         self._prompt_caches: OrderedDict[tuple, object] = OrderedDict()
 
         try:
@@ -291,7 +337,9 @@ class LocalVoxCpm2Engine:
                 if denoised_path and os.path.exists(denoised_path):
                     os.remove(denoised_path)
             if prompt_text:
-                self._prompt_cache_locked(reference_sha256, "ultimate", prompt_text, denoise)
+                self._prompt_cache_locked(
+                    reference_sha256, "ultimate", format_ultimate_prompt_text(prompt_text), denoise
+                )
 
     def _audio_path_locked(self, reference_sha256: str, denoise: bool) -> str:
         raw_path = self._voices.get(reference_sha256)
@@ -312,31 +360,52 @@ class LocalVoxCpm2Engine:
         self._denoised[reference_sha256] = denoised_path
         return denoised_path
 
+    def _prompt_wav_path_locked(self, reference_sha256: str, ref_path: str, denoise: bool) -> str:
+        key = (reference_sha256, denoise)
+        cached = self._prompts.get(key)
+        if cached and os.path.exists(cached):
+            self._prompts.move_to_end(key)
+            return cached
+        suffix = "denoised-prompt" if denoise else "prompt"
+        target_path = os.path.join(self._ref_dir, f"{reference_sha256}-{suffix}.wav")
+        prompt_path = prepare_continuation_prompt_wav(ref_path, target_path)
+        self._prompts[key] = prompt_path
+        while len(self._prompts) > MAX_CACHED_REFERENCES:
+            _, evicted = self._prompts.popitem(last=False)
+            if evicted != ref_path and os.path.exists(evicted):
+                os.remove(evicted)
+        return prompt_path
+
     def _prompt_cache_locked(
         self, reference_sha256: str, mode: str, prompt_text: str | None, denoise: bool
     ):
         ref_path = self._audio_path_locked(reference_sha256, denoise)
+        prompt_wav_path = (
+            self._prompt_wav_path_locked(reference_sha256, ref_path, denoise)
+            if mode == "ultimate" and prompt_text
+            else None
+        )
         tts_model = getattr(self.model, "tts_model", None)
         build_cache = getattr(tts_model, "build_prompt_cache", None)
         gen_cached = getattr(tts_model, "generate_with_prompt_cache", None)
         if build_cache is None or gen_cached is None:
-            return ref_path, None
+            return ref_path, prompt_wav_path, None
         if "reference_wav_path" not in inspect.signature(build_cache).parameters:
-            return ref_path, None
+            return ref_path, prompt_wav_path, None
         key = (reference_sha256, mode, prompt_text or "", denoise)
         cached = self._prompt_caches.get(key)
         if cached is not None:
             self._prompt_caches.move_to_end(key)
-            return ref_path, cached
+            return ref_path, prompt_wav_path, cached
         kwargs: dict = {"reference_wav_path": ref_path}
         if mode == "ultimate" and prompt_text:
-            kwargs["prompt_wav_path"] = ref_path
+            kwargs["prompt_wav_path"] = prompt_wav_path or ref_path
             kwargs["prompt_text"] = prompt_text
         cached = build_cache(**kwargs)
         self._prompt_caches[key] = cached
         while len(self._prompt_caches) > MAX_CACHED_REFERENCES:
             self._prompt_caches.popitem(last=False)
-        return ref_path, cached
+        return ref_path, prompt_wav_path, cached
 
     def synthesize(
         self,
@@ -350,6 +419,9 @@ class LocalVoxCpm2Engine:
         denoise: bool = False,
     ) -> bytes:
         clean_text = sanitize_leading_parentheses(text.strip())
+        formatted_prompt_text = (
+            format_ultimate_prompt_text(prompt_text) if mode == "ultimate" and prompt_text else None
+        )
         if mode == "ultimate":
             final_text = clean_text
             cfg_value = CFG_VALUE_V2
@@ -372,12 +444,12 @@ class LocalVoxCpm2Engine:
         }
 
         with self._lock:
-            ref_path, prompt_cache = self._prompt_cache_locked(
-                reference_sha256, mode, prompt_text, denoise
+            ref_path, prompt_wav_path, prompt_cache = self._prompt_cache_locked(
+                reference_sha256, mode, formatted_prompt_text, denoise
             )
-            if mode == "ultimate" and prompt_text:
-                extra_kwargs["prompt_wav_path"] = ref_path
-                extra_kwargs["prompt_text"] = prompt_text
+            if mode == "ultimate" and formatted_prompt_text:
+                extra_kwargs["prompt_wav_path"] = prompt_wav_path or ref_path
+                extra_kwargs["prompt_text"] = formatted_prompt_text
 
             wav = None
             last_error: Exception | None = None
@@ -386,7 +458,13 @@ class LocalVoxCpm2Engine:
                     torch.manual_seed(seed if attempt == 0 else (seed + 1) & MAX_SEED)
                     if prompt_cache is not None:
                         gen_cached = self.model.tts_model.generate_with_prompt_cache
-                        sig = inspect.signature(gen_cached).parameters
+                        sig_target = getattr(
+                            self.model.tts_model, "_generate_with_prompt_cache", gen_cached
+                        )
+                        sig = inspect.signature(sig_target).parameters
+                        accepts_var_kw = any(
+                            p.kind == inspect.Parameter.VAR_KEYWORD for p in sig.values()
+                        )
                         call_kwargs = {
                             "target_text": final_text,
                             "prompt_cache": prompt_cache,
@@ -394,7 +472,9 @@ class LocalVoxCpm2Engine:
                             "inference_timesteps": timesteps,
                         }
                         for k, v in extra_kwargs.items():
-                            if k in sig and k not in ("prompt_wav_path", "prompt_text"):
+                            if k not in ("prompt_wav_path", "prompt_text") and (
+                                accepts_var_kw or k in sig
+                            ):
                                 call_kwargs[k] = v
                         candidate = extract_numpy_wav(gen_cached(**call_kwargs))
                     else:
