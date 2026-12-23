@@ -118,7 +118,7 @@ export default function OfflineNarrationSection({
     <div>
       <h3 className="font-semibold text-slate-100">Narrate on Google Colab</h3>
       <p className="mt-1 text-[12px] text-slate-400">
-        Makes the Burmese narration on a Colab GPU instead of the hosted one. Export the picked
+        Makes VoxCPM2 narration on a Colab GPU instead of the hosted one. Export the picked
         lessons&apos; narration requests, run them through{" "}
         <a
           href={COLAB_NOTEBOOK_URL}

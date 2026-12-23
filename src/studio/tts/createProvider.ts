@@ -5,6 +5,7 @@ import { pocketSynthProvider } from "./pocketSynth";
 import type { VoiceProfile } from "./profiles";
 import { wrapProviderWithVerifier, type DialogAudioVerifier } from "./raj/audioVerifier";
 import type { DialogSynthProvider } from "./synthProvider";
+import { localVoxCpm2SynthProvider } from "./voxcpm2/localSynth";
 
 /**
  * Build the active TTS synthesis provider for a resolved Studio voice profile.
@@ -26,6 +27,10 @@ export function createDialogSynthProvider(
     }
     case "voxcpm2-modal": {
       const base = voxCpm2SynthProvider(profile, seed);
+      return verifier ? wrapProviderWithVerifier(base, verifier) : base;
+    }
+    case "voxcpm2-local": {
+      const base = localVoxCpm2SynthProvider(profile, seed);
       return verifier ? wrapProviderWithVerifier(base, verifier) : base;
     }
     case "athanlab": {

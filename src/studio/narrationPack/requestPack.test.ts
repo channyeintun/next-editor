@@ -6,6 +6,7 @@ import {
   VOICE_PROFILES,
   type VoiceProfile,
 } from "../tts/profiles";
+import { DEFAULT_VOXCPM2_OPTIONS } from "../tts/voxcpm2/options";
 import { NARRATION_REQUEST_PACK_FORMAT, narrationPackEngineOf } from "./packFormat";
 import {
   buildNarrationRequestPack,
@@ -184,5 +185,44 @@ describe("buildNarrationRequestPack", () => {
     ).rejects.toThrow(
       '"loops", dialog 2/2 "loops.1": this dialog is 2001 characters long, and VoxCPM2 speaks at most 2000 per request',
     );
+  });
+
+  it("packs Ultimate Cloning promptText, hq timesteps, denoise, and loraId into engine & reference", async () => {
+    const ultimateVoice = {
+      id: "voice-u",
+      sampleSha256: "c".repeat(64),
+      transcript: "မင်္ဂလာပါ။",
+    };
+    const ultimateProfile = modalVoxCpm2BurmeseProfileOf(ultimateVoice, {
+      ...DEFAULT_VOXCPM2_OPTIONS,
+      mode: "ultimate",
+      quality: "hq",
+      denoiseReference: true,
+      loraId: "burmese-dev-v1",
+    });
+    const { deps, slugOf } = depsOf();
+    const lesson = lessonOf("intro", ultimateProfile);
+    slugOf.set(lesson.script, "intro");
+
+    const exported = await buildNarrationRequestPack([lesson], {
+      now: NOW,
+      deps: {
+        ...deps,
+        referencePayloadOf: async () => ({
+          wavBase64: "UkVGRVJFTkNF",
+          promptText: "မင်္ဂလာပါ။",
+        }),
+      },
+    });
+
+    expect(exported.pack?.engine).toMatchObject({
+      voiceDesignId: "ultimate-continuation-v1",
+      cloningMode: "ultimate",
+      cfgValue: 2.4,
+      inferenceTimesteps: 16,
+      denoiseReference: true,
+      loraId: "burmese-dev-v1",
+    });
+    expect(exported.pack?.reference.promptText).toBe("မင်္ဂလာပါ။");
   });
 });

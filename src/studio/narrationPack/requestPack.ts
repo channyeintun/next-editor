@@ -1,8 +1,17 @@
 import { narrationRequestsOf } from "../inPageDirector";
 import type { LessonScript } from "../script/schema";
 import { hasCachedDialogWav, isDialogCacheAvailable } from "../tts/dialogCache";
-import { voxCpm2ReferenceWavBase64, voxCpm2TextLengthError } from "../tts/modalVoxCpm2Synth";
-import type { ModalVoxCpm2VoiceProfile, VoiceProfile } from "../tts/profiles";
+import {
+  voxCpm2PreparedTextOf,
+  voxCpm2ReferencePayloadOf,
+  voxCpm2ReferenceWavBase64,
+  voxCpm2TextLengthError,
+} from "../tts/modalVoxCpm2Synth";
+import type {
+  LocalVoxCpm2VoiceProfile,
+  ModalVoxCpm2VoiceProfile,
+  VoiceProfile,
+} from "../tts/profiles";
 import {
   NARRATION_REQUEST_PACK_FORMAT,
   NARRATION_REQUEST_PACK_VERSION,
@@ -39,8 +48,8 @@ export interface NarrationRequestPack {
   createdAt: string;
   /** The notebook is built for one engine and refuses a pack that asks for another. */
   engine: NarrationPackEngine;
-  /** The narrator's reference recording: a mono PCM16 WAV in base64. */
-  reference: { sampleRate: number; wavBase64: string };
+  /** The narrator's reference recording: a mono PCM16 WAV in base64 (+ optional transcript for Ultimate Cloning). */
+  reference: { sampleRate: number; wavBase64: string; promptText?: string };
   dialogs: NarrationPackDialog[];
 }
 
@@ -71,6 +80,7 @@ export interface NarrationRequestPackDeps {
   hasCached: typeof hasCachedDialogWav;
   cacheAvailable: typeof isDialogCacheAvailable;
   referenceWavBase64: typeof voxCpm2ReferenceWavBase64;
+  referencePayloadOf?: typeof voxCpm2ReferencePayloadOf;
 }
 
 /**
@@ -87,7 +97,8 @@ export async function buildNarrationRequestPack(
   const hasCached = deps.hasCached ?? hasCachedDialogWav;
   const cacheAvailable = deps.cacheAvailable ?? isDialogCacheAvailable;
   const referenceWavBase64 = deps.referenceWavBase64 ?? voxCpm2ReferenceWavBase64;
-  let narrator: ModalVoxCpm2VoiceProfile | null = null;
+  const referencePayloadOf = deps.referencePayloadOf;
+  let narrator: ModalVoxCpm2VoiceProfile | LocalVoxCpm2VoiceProfile | null = null;
   // Where Cache storage does not exist a lookup misses without a report, and
   // the audio could not be imported here either.
   let cacheUnavailable: string | null = cacheAvailable()
@@ -98,9 +109,9 @@ export async function buildNarrationRequestPack(
 
   for (const { slug, script, voiceProfile } of lessons) {
     const { profile, requests } = await requestsOf(script, { voiceProfile });
-    if (profile.providerId !== "voxcpm2-modal") {
+    if (profile.providerId !== "voxcpm2-modal" && profile.providerId !== "voxcpm2-local") {
       throw new Error(
-        `"${slug}" is not narrated by VoxCPM2 — offline narration packs carry the Burmese voice only`,
+        `"${slug}" is not narrated by VoxCPM2 — offline narration packs carry VoxCPM2 voices only`,
       );
     }
     if (narrator && narrator.id !== profile.id) {
@@ -108,7 +119,8 @@ export async function buildNarrationRequestPack(
     }
     narrator = profile;
     for (const request of requests) {
-      const tooLong = voxCpm2TextLengthError(request.speechText);
+      const preparedText = voxCpm2PreparedTextOf(profile, request.speechText);
+      const tooLong = voxCpm2TextLengthError(preparedText);
       if (tooLong) {
         throw new Error(`"${slug}", ${request.label}: ${tooLong}`);
       }
@@ -131,7 +143,7 @@ export async function buildNarrationRequestPack(
       dialogs.set(request.requestHash, {
         hash: request.requestHash,
         lesson: slug,
-        text: request.speechText,
+        text: preparedText,
         seed: request.seed,
       });
     }
@@ -147,6 +159,10 @@ export async function buildNarrationRequestPack(
   if (!narrator || dialogs.size === 0) {
     return { pack: null, ...counts };
   }
+  const reference =
+    narrator.cloningMode === "ultimate"
+      ? await (referencePayloadOf ?? voxCpm2ReferencePayloadOf)(narrator)
+      : { wavBase64: await referenceWavBase64(narrator) };
   return {
     pack: {
       format: NARRATION_REQUEST_PACK_FORMAT,
@@ -155,7 +171,8 @@ export async function buildNarrationRequestPack(
       engine: narrationPackEngineOf(narrator),
       reference: {
         sampleRate: narrator.referenceSampleRate,
-        wavBase64: await referenceWavBase64(narrator),
+        wavBase64: reference.wavBase64,
+        ...(reference.promptText ? { promptText: reference.promptText } : {}),
       },
       dialogs: [...dialogs.values()],
     },

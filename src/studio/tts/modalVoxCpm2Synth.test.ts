@@ -1,7 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import type { SavedCustomVoice } from "./customVoices";
 import { modalVoxCpm2BurmeseProfileOf, MODAL_VOXCPM2_BURMESE_PROFILE } from "./profiles";
-import { synthesizeModalVoxCpm2Wav, voxCpm2SynthProvider } from "./modalVoxCpm2Synth";
+import {
+  synthesizeModalVoxCpm2BatchWavs,
+  synthesizeModalVoxCpm2Wav,
+  voxCpm2SynthProvider,
+} from "./modalVoxCpm2Synth";
+import { DEFAULT_VOXCPM2_OPTIONS } from "./voxcpm2/options";
 import { decodeWavPcm16, encodeWavPcm16 } from "./wav";
 
 const voiceStore = vi.hoisted(() => ({
@@ -209,5 +214,84 @@ describe("voxCpm2SynthProvider.prepareTake", () => {
   it("keeps the take's own rate, so a wrong-rate take still fails validation", () => {
     const { prepareTake } = voxCpm2SynthProvider(PROFILE, 1);
     expect(decodeWavPcm16(prepareTake(leadInTake(24_000))).sampleRate).toBe(24_000);
+  });
+});
+
+describe("VoxCPM2 modes, leading-parentheses guard, and batching", () => {
+  it("unwraps leading parentheses on classic v1 so spoken text is never parsed as a control tag", async () => {
+    const fetchSpy = vi.fn<FetchMock>(async () => wavResponse());
+    vi.stubGlobal("fetch", fetchSpy);
+
+    await synthesizeModalVoxCpm2Wav(PROFILE, "(HTTP 524) error ဖြစ်ပါတယ်။", 42);
+    const payload = JSON.parse(String(fetchSpy.mock.calls[0][1]?.body)) as Record<string, unknown>;
+    expect(payload.text).toBe("HTTP 524၊ error ဖြစ်ပါတယ်။");
+    expect(Object.keys(payload).sort()).toEqual(["referenceAudioBase64", "seed", "text"]);
+  });
+
+  it("sends Ultimate Cloning promptText, hq quality, denoise, and loraId when configured", async () => {
+    const voiceWithTranscript: SavedCustomVoice = {
+      ...SAVED_VOICE,
+      transcript: "မင်္ဂလာပါ။",
+    };
+    voiceStore.getCustomVoice.mockResolvedValue(voiceWithTranscript);
+    const ultimateProfile = modalVoxCpm2BurmeseProfileOf(voiceWithTranscript, {
+      ...DEFAULT_VOXCPM2_OPTIONS,
+      mode: "ultimate",
+      quality: "hq",
+      denoiseReference: true,
+      loraId: "burmese-dev-v1",
+    });
+    const fetchSpy = vi.fn<FetchMock>(async () => wavResponse());
+    vi.stubGlobal("fetch", fetchSpy);
+
+    await synthesizeModalVoxCpm2Wav(ultimateProfile, "စာသား", 7);
+
+    const payload = JSON.parse(String(fetchSpy.mock.calls[0][1]?.body)) as Record<string, unknown>;
+    expect(payload).toMatchObject({
+      text: "စာသား။",
+      seed: 7,
+      mode: "ultimate",
+      promptText: "မင်္ဂလာပါ။",
+      quality: "hq",
+      denoise: true,
+      loraId: "burmese-dev-v1",
+    });
+  });
+
+  it("batches multiple dialogs via /api/studio/tts/voxcpm2/batch", async () => {
+    const fetchSpy = vi.fn<FetchMock>(async () => {
+      return new Response(JSON.stringify({ wavsBase64: [btoa("RIFF"), btoa("RIFF")] }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      });
+    });
+    vi.stubGlobal("fetch", fetchSpy);
+
+    const wavs = await synthesizeModalVoxCpm2BatchWavs(PROFILE, ["တစ်။", "နှစ်။"], 42);
+    expect(wavs).toHaveLength(2);
+    expect(fetchSpy).toHaveBeenCalledOnce();
+    expect(fetchSpy.mock.calls[0][0]).toBe("/api/studio/tts/voxcpm2/batch");
+    const payload = JSON.parse(String(fetchSpy.mock.calls[0][1]?.body)) as Record<string, unknown>;
+    expect(payload.texts).toEqual(["တစ်။", "နှစ်။"]);
+  });
+
+  it("falls back to sequential single requests when /batch returns HTTP 404", async () => {
+    const fetchSpy = vi
+      .fn<FetchMock>()
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify({ error: "Not found" }), {
+          status: 404,
+          headers: { "Content-Type": "application/json" },
+        }),
+      )
+      .mockResolvedValueOnce(wavResponse())
+      .mockResolvedValueOnce(wavResponse());
+    vi.stubGlobal("fetch", fetchSpy);
+
+    const wavs = await synthesizeModalVoxCpm2BatchWavs(PROFILE, ["တစ်။", "နှစ်။"], 42);
+    expect(wavs).toHaveLength(2);
+    expect(fetchSpy).toHaveBeenCalledTimes(3);
+    expect(fetchSpy.mock.calls[1][0]).toBe("/api/studio/tts/voxcpm2");
+    expect(fetchSpy.mock.calls[2][0]).toBe("/api/studio/tts/voxcpm2");
   });
 });

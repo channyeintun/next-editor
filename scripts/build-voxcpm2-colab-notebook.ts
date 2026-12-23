@@ -27,11 +27,16 @@ import { COLAB_NOTEBOOK_PATH } from "../src/studio/narrationPack/colabNotebook";
 import { narrationPackEngineOf } from "../src/studio/narrationPack/packFormat";
 import { MODAL_VOXCPM2_BURMESE_PROFILE } from "../src/studio/tts/profiles";
 import {
+  VOXCPM2_CFG_BY_MODE,
+  VOXCPM2_MAX_BATCH_ITEMS,
+  VOXCPM2_MAX_PROMPT_TEXT_CHARS,
   VOXCPM2_MAX_REFERENCE_SECONDS,
   VOXCPM2_MAX_SEED,
   VOXCPM2_MAX_TEXT_CHARS,
   VOXCPM2_MIN_REFERENCE_SECONDS,
   VOXCPM2_REFERENCE_SAMPLE_RATE,
+  VOXCPM2_TIMESTEPS_BY_QUALITY,
+  VOXCPM2_VOICE_DESIGN_ID_BY_MODE,
 } from "../src/studio/tts/voxcpm2Protocol";
 
 const ROOT = resolve(__dirname, "..");
@@ -72,12 +77,12 @@ function hostedString(source: string, name: string): string {
   return literal.slice(1, -1);
 }
 
-/** The delivery prompt: adjacent plain string literals in parentheses. */
-export function hostedVoiceDesignPrompt(source: string): string {
-  const block = /^VOICE_DESIGN_PROMPT = \(\n((?: {4}"[^"\\\n]*"\n)+)\)$/m.exec(source);
+/** A delivery prompt: adjacent plain string literals in parentheses. */
+export function hostedVoiceDesignPrompt(source: string, name = "VOICE_DESIGN_PROMPT"): string {
+  const block = new RegExp(`^${name} = \\(\\n((?: {4}"[^"\\\\\\n]*"\\n)+)\\)$`, "m").exec(source);
   if (!block) {
     throw new Error(
-      `build-voxcpm2-colab-notebook: VOICE_DESIGN_PROMPT in ${HOSTED_PATH} is no longer a parenthesized run of plain string literals (update the generator)`,
+      `build-voxcpm2-colab-notebook: ${name} in ${HOSTED_PATH} is no longer a parenthesized run of plain string literals (update the generator)`,
     );
   }
   return [...block[1].matchAll(/"([^"\\\n]*)"/g)].map((part) => part[1]).join("");
@@ -95,12 +100,24 @@ export function hostedEngineDrift(source: string = read(HOSTED_PATH)): string[] 
     ["VOXCPM_VERSION", hostedString(source, "VOXCPM_VERSION"), profile.packageVersion],
     ["SAMPLE_RATE", hostedNumber(source, "SAMPLE_RATE"), profile.sampleRate],
     ["CFG_VALUE", hostedNumber(source, "CFG_VALUE"), profile.cfgValue],
+    ["CFG_VALUE_V2", hostedNumber(source, "CFG_VALUE_V2"), VOXCPM2_CFG_BY_MODE.v2],
     [
       "INFERENCE_TIMESTEPS",
       hostedNumber(source, "INFERENCE_TIMESTEPS"),
       profile.inferenceTimesteps,
     ],
+    [
+      "INFERENCE_TIMESTEPS_HQ",
+      hostedNumber(source, "INFERENCE_TIMESTEPS_HQ"),
+      VOXCPM2_TIMESTEPS_BY_QUALITY.hq,
+    ],
     ["MAX_TEXT_CHARS", hostedNumber(source, "MAX_TEXT_CHARS"), VOXCPM2_MAX_TEXT_CHARS],
+    [
+      "MAX_PROMPT_TEXT_CHARS",
+      hostedNumber(source, "MAX_PROMPT_TEXT_CHARS"),
+      VOXCPM2_MAX_PROMPT_TEXT_CHARS,
+    ],
+    ["MAX_BATCH_ITEMS", hostedNumber(source, "MAX_BATCH_ITEMS"), VOXCPM2_MAX_BATCH_ITEMS],
     ["MAX_SEED", hostedNumber(source, "MAX_SEED"), VOXCPM2_MAX_SEED],
     [
       "REFERENCE_SAMPLE_RATE",
@@ -150,23 +167,23 @@ export function hostedCallDrift(
   batch: string = read(BATCH_PATH),
   cells: string = read(CELLS_PATH),
 ): string[] {
-  const sameNames = (call: string) =>
+  const sameGenerateNames = (call: string) =>
+    call.replace("effective_reference_path", "reference_path");
+  const sameLoadNames = (call: string) =>
     call
-      .replace("{VOICE_DESIGN_PROMPT}", "{prompt}")
-      .replace("{dialog.text}", "{text}")
-      .replace("reference_file.name", "reference_path")
-      .replace('float(engine["cfgValue"])', "CFG_VALUE")
-      .replace('int(engine["inferenceTimesteps"])', "INFERENCE_TIMESTEPS");
+      .replace("bool(pack.denoise_reference)", "LOAD_DENOISER")
+      .replace("COMPILE_MODEL", "OPTIMIZE_MODEL")
+      .replace("LORA_WEIGHTS_PATH.strip() or None", "LORA_WEIGHTS_PATH");
   const pairs: [string, string, string][] = [
     [
       "generate",
-      sameNames(callArguments(hosted, "self.model.generate", HOSTED_PATH)),
-      sameNames(callArguments(batch, "model.generate", BATCH_PATH)),
+      sameGenerateNames(callArguments(hosted, "self.model.generate", HOSTED_PATH)),
+      sameGenerateNames(callArguments(batch, "model.generate", BATCH_PATH)),
     ],
     [
       "from_pretrained",
-      callArguments(hosted, "VoxCPM.from_pretrained", HOSTED_PATH),
-      callArguments(cells, "VoxCPM.from_pretrained", CELLS_PATH),
+      sameLoadNames(callArguments(hosted, "VoxCPM.from_pretrained", HOSTED_PATH)),
+      sameLoadNames(callArguments(cells, "VoxCPM.from_pretrained", CELLS_PATH)),
     ],
   ];
   return pairs
@@ -188,19 +205,29 @@ export function constantsCell(hosted: string = read(HOSTED_PATH)): string {
       `build-voxcpm2-colab-notebook: ${HOSTED_PATH} and the studio's VoxCPM2 profile disagree, so a take could not be the one its hash names — ${drift.join("; ")}`,
     );
   }
+  const promptV3 = hostedVoiceDesignPrompt(hosted, "VOICE_DESIGN_PROMPT");
+  const promptV4 = hostedVoiceDesignPrompt(hosted, "VOICE_DESIGN_PROMPT_V4");
+  const promptsMap = {
+    [VOXCPM2_VOICE_DESIGN_ID_BY_MODE.v1]: promptV3,
+    [VOXCPM2_VOICE_DESIGN_ID_BY_MODE.v2]: promptV4,
+    [VOXCPM2_VOICE_DESIGN_ID_BY_MODE.ultimate]: null,
+  };
   return [
     "# What this notebook synthesizes with. A request pack names the same engine, and",
     "# load_pack refuses one that does not: its takes would not be the ones its hashes name.",
     `ENGINE = ${python(narrationPackEngineOf(MODAL_VOXCPM2_BURMESE_PROFILE))}`,
     `LIMITS = ${python({
       maxTextChars: VOXCPM2_MAX_TEXT_CHARS,
+      maxPromptTextChars: VOXCPM2_MAX_PROMPT_TEXT_CHARS,
       maxSeed: VOXCPM2_MAX_SEED,
       referenceSampleRate: VOXCPM2_REFERENCE_SAMPLE_RATE,
       minReferenceSeconds: VOXCPM2_MIN_REFERENCE_SECONDS,
       maxReferenceSeconds: VOXCPM2_MAX_REFERENCE_SECONDS,
     })}`,
-    "# The delivery every dialog is spoken in, as the hosted synthesizer pins it.",
-    `VOICE_DESIGN_PROMPT = ${python(hostedVoiceDesignPrompt(hosted))}`,
+    "# The delivery prompts pinned by the hosted synthesizer (v1/v3, v2/v4, and Ultimate Cloning).",
+    `VOICE_DESIGN_PROMPT = ${python(promptV3)}`,
+    `VOICE_DESIGN_PROMPT_V4 = ${python(promptV4)}`,
+    `VOICE_DESIGN_PROMPTS = ${python(promptsMap)}`,
   ].join("\n");
 }
 

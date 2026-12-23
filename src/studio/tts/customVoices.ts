@@ -1,6 +1,7 @@
 import { requestToPromise, transactionToPromise } from "../../storage/idb";
 import { sha256Hex } from "../hash";
 import {
+  VOXCPM2_MAX_PROMPT_TEXT_CHARS,
   VOXCPM2_MAX_REFERENCE_SECONDS,
   VOXCPM2_MIN_REFERENCE_SECONDS,
   VOXCPM2_REFERENCE_SAMPLE_RATE,
@@ -45,6 +46,23 @@ export interface SavedCustomVoice {
   samples: Float32Array;
   /** Content hash of the sample — part of the TTS cache key. */
   sampleSha256: string;
+  /** Optional verbatim transcript of the reference clip (used for Ultimate Cloning). */
+  transcript?: string;
+  /** SHA-256 of the normalized transcript — keys Ultimate Cloning request hashes synchronously. */
+  transcriptSha256?: string;
+}
+
+/** Normalize an optional reference transcript, enforcing the shared protocol limit. */
+export function normalizeVoiceTranscript(raw: string | null | undefined): string | undefined {
+  if (raw === null || raw === undefined) return undefined;
+  const normalized = raw.replace(/\s+/g, " ").trim();
+  if (!normalized) return undefined;
+  if (normalized.length > VOXCPM2_MAX_PROMPT_TEXT_CHARS) {
+    throw new Error(
+      `Reference transcript is ${normalized.length} characters; keep it to ${VOXCPM2_MAX_PROMPT_TEXT_CHARS} characters or fewer`,
+    );
+  }
+  return normalized;
 }
 
 const DB_NAME = "next-editor-studio-voices";
@@ -128,9 +146,11 @@ export async function prepareVoiceSample(bytes: ArrayBuffer): Promise<Float32Arr
 export async function saveCustomVoice(
   name: string,
   samples: Float32Array,
+  rawTranscript?: string | null,
 ): Promise<SavedCustomVoice> {
   const trimmed = name.trim();
   if (!trimmed) throw new Error("Give the voice a name");
+  const transcript = normalizeVoiceTranscript(rawTranscript);
   const sampleSha256 = await sha256Hex(new Uint8Array(samples.buffer.slice(0)));
   const voice: SavedCustomVoice = {
     id: `${Date.now().toString(36)}-${sampleSha256.slice(0, 8)}`,
@@ -140,6 +160,10 @@ export async function saveCustomVoice(
     samples,
     sampleSha256,
   };
+  if (transcript !== undefined) {
+    voice.transcript = transcript;
+    voice.transcriptSha256 = await sha256Hex(new TextEncoder().encode(transcript));
+  }
   const db = await openDb();
   try {
     const tx = db.transaction(STORE, "readwrite");
@@ -149,6 +173,39 @@ export async function saveCustomVoice(
     db.close();
   }
   return voice;
+}
+
+/** Update or clear the verbatim transcript of an existing reference voice without re-recording. */
+export async function updateCustomVoiceTranscript(
+  id: string,
+  rawTranscript: string | null,
+): Promise<SavedCustomVoice> {
+  const transcript = normalizeVoiceTranscript(rawTranscript);
+  const existing = await getCustomVoice(id);
+  if (!existing) {
+    throw new Error(`Reference voice "${id}" is not in this browser`);
+  }
+  const updated: SavedCustomVoice = {
+    id: existing.id,
+    name: existing.name,
+    createdAtIso: existing.createdAtIso,
+    sampleRate: existing.sampleRate,
+    samples: existing.samples,
+    sampleSha256: existing.sampleSha256,
+  };
+  if (transcript !== undefined) {
+    updated.transcript = transcript;
+    updated.transcriptSha256 = await sha256Hex(new TextEncoder().encode(transcript));
+  }
+  const db = await openDb();
+  try {
+    const tx = db.transaction(STORE, "readwrite");
+    tx.objectStore(STORE).put(updated);
+    await transactionToPromise(tx);
+  } finally {
+    db.close();
+  }
+  return updated;
 }
 
 export async function listCustomVoices(): Promise<SavedCustomVoice[]> {

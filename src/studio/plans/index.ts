@@ -1,5 +1,10 @@
 import { queryOptions, useQuery, useQueryClient } from "@tanstack/react-query";
-import { validateNarrationLanguage, type StudioNarrationLanguage } from "../narrationLanguage";
+import {
+  validateNarrationLanguage,
+  validateProviderLocale,
+  type StudioNarrationLanguage,
+  type StudioNarrationProvider,
+} from "../narrationLanguage";
 import { defaultRuntimeModeOf, type StudioRuntimeMode } from "../plan";
 import { parseLessonScriptYaml } from "../script/parseYaml";
 import type { LessonScript } from "../script/schema";
@@ -233,14 +238,18 @@ export function missingLessonReason(lessons: StudioLessons, slug: string): strin
 export function lessonUsabilityOf(
   lessons: StudioLessons,
   slug: string,
-  language: StudioNarrationLanguage,
+  languageOrProvider: StudioNarrationLanguage | StudioNarrationProvider,
 ): { source: StudioLessonSource } | { error: string } {
   const source = lessons.sources[slug];
   if (!source) return { error: missingLessonReason(lessons, slug) };
   if (source.problem) return { error: source.problem };
   // A locale the list does not know is checked once the script is loaded.
   const mismatch =
-    source.locale === null ? null : validateNarrationLanguage(source.locale, language);
+    source.locale === null
+      ? null
+      : languageOrProvider === "en" || languageOrProvider === "my"
+        ? validateNarrationLanguage(source.locale, languageOrProvider)
+        : validateProviderLocale(source.locale, languageOrProvider);
   return mismatch ? { error: mismatch } : { source };
 }
 

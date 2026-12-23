@@ -14,12 +14,17 @@ lands in the browser under the right hashes:
 
 1. **Export.** In the studio's Workflow tab, pick the lessons and choose **Narrate on Google Colab →
    Export requests**. It downloads `narration-requests-<date>.json`: each dialog's text, seed and
-   hash, the narrator's reference recording, and the engine settings the takes need. Dialogs this
-   browser already keeps are left out.
+   hash, the narrator's reference recording (plus reference transcript when using Ultimate Cloning),
+   and the active engine settings (`v1`/`v2`/`ultimate` mode, `standard`/`hq` quality, optional
+   reference denoising, and optional LoRA adapter ID). Dialogs this browser already keeps are left
+   out.
 2. **Synthesize.** Open [the notebook](../integrations/colab/voxcpm2_narration.ipynb) in Colab (the
    link in the studio opens it), choose a GPU runtime, and run all cells. It asks for the request
-   file, synthesizes every dialog, and writes `audio-0001.zip`, `audio-0002.zip`, … to
-   `My Drive/next-editor-narration/pack-<date>/`. Each zip holds FLAC files named by hash.
+   file, enables `torch.compile` (`COMPILE_MODEL = True`) and pre-encoded prompt caching
+   (`build_prompt_cache` / `generate_with_prompt_cache`) across the batch, synthesizes every dialog
+   (applying Burmese-aware bad-case retry bounds on `v2`/`ultimate`), and writes `audio-0001.zip`,
+   `audio-0002.zip`, … to `My Drive/next-editor-narration/pack-<date>/`. Each zip holds FLAC files
+   named by hash.
 3. **Import.** Back in the studio, choose **Import audio…** and pick the zips, or the single zip
    Google Drive makes when you download their folder (a folder you zipped yourself works too). Each
    take is checked the way a render checks a cached take, then filed under its hash. Renders and
@@ -73,6 +78,15 @@ rest will take, so each run answers these for itself.
   usable. The run had no failed dialog; its longest take was 27 seconds of audio.
 - **Pace.** 2.1 times the audio's length on that free Colab GPU (parts 3 to 36: 153 minutes of audio in 318 minutes), about 125 ms of work for each character of narration. On the hosted GPUs, synthesis takes about as long as the audio on an A10G
   or L40S and about 1.7 to 1.9 times as long on an L4 (from Modal's billing).
+- **Compilation & prompt caching.** The notebook sets `COMPILE_MODEL = True` (`optimize=True` in
+  `VoxCPM.from_pretrained`) by default. A long Colab session easily amortizes the ~60 s initial
+  compile warm-up for ~1.5–2× faster generation per dialog. Set `COMPILE_MODEL = False` in Step 3
+  if you only need a few dialogs. The batch engine also pre-encodes the narrator reference once via
+  `build_prompt_cache` and reuses it across every dialog in the pack (running ZipEnhancer denoising
+  once upfront when the pack requests `denoiseReference: true`).
+- **Fine-tuned LoRA adapters.** If you exported a pack with a LoRA adapter ID set in Studio, mount
+  Drive and point `LORA_WEIGHTS_PATH` in Step 3 to the adapter directory on Drive so the notebook
+  loads `lora_weights_path=LORA_WEIGHTS_PATH`.
 - **The float16 switch.** It may be faster on a T4, and it is untested: nobody has published what
   the model sounds like in float16. Its takes go to a separate `pack-<date>-float16` folder, so
   they never mix with the others. Listen to step 6's sample first. Once imported, the studio cannot

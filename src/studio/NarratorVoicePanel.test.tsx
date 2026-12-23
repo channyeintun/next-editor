@@ -9,7 +9,14 @@ const library = vi.hoisted(() => ({
   synthesizePocket: vi.fn<() => Promise<Uint8Array>>(),
   synthesizeHoward:
     vi.fn<(reference: unknown, speechText: string, seed: number) => Promise<Uint8Array>>(),
-  saveVoice: vi.fn<(name: string, samples: Float32Array) => Promise<SavedCustomVoice>>(),
+  synthesizeLocalVoxCpm2:
+    vi.fn<(profile: unknown, speechText: string, seed: number) => Promise<Uint8Array>>(),
+  saveVoice:
+    vi.fn<
+      (name: string, samples: Float32Array, transcript?: string) => Promise<SavedCustomVoice>
+    >(),
+  updateTranscript: vi.fn<(id: string, transcript: string) => Promise<SavedCustomVoice>>(),
+  transcribeRaj: vi.fn<(url: string, pcm16: Int16Array, sampleRate: number) => Promise<string>>(),
   deleteVoice: vi.fn<(id: string) => Promise<void>>(),
 }));
 
@@ -17,13 +24,21 @@ vi.mock("./tts/pocketSynth", () => ({ synthesizePocketWav: library.synthesizePoc
 vi.mock("./tts/modalVoxCpm2Synth", () => ({
   synthesizeModalVoxCpm2Wav: () => Promise.reject(new Error("unused")),
 }));
+vi.mock("./tts/voxcpm2/localSynth", () => ({
+  synthesizeLocalVoxCpm2Wav: library.synthesizeLocalVoxCpm2,
+}));
 vi.mock("./tts/howardSynth", () => ({ synthesizeHowardWav: library.synthesizeHoward }));
+vi.mock("./tts/raj/server", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("./tts/raj/server")>()),
+  transcribeWithRaj: library.transcribeRaj,
+}));
 vi.mock("./tts/customVoices", async (importOriginal) => ({
   ...(await importOriginal<typeof import("./tts/customVoices")>()),
   listCustomVoices: () => Promise.resolve(library.voices),
   deleteCustomVoice: library.deleteVoice,
   prepareVoiceSample: () => Promise.resolve(new Float32Array(24_000 * 6)),
   saveCustomVoice: library.saveVoice,
+  updateCustomVoiceTranscript: library.updateTranscript,
 }));
 
 const { default: NarratorVoicePanel } = await import("./NarratorVoicePanel");
@@ -172,6 +187,62 @@ describe("NarratorVoicePanel with Howard", () => {
 
     const preview = await screen.findByRole<HTMLButtonElement>("button", { name: "Preview" });
     expect(preview.disabled).toBe(true);
+  });
+});
+
+describe("NarratorVoicePanel with VoxCPM2", () => {
+  it("edits and saves a reference transcript for Ultimate Cloning", async () => {
+    const updated: SavedCustomVoice = {
+      ...narrator,
+      transcript: "မင်္ဂလာပါ။",
+      transcriptSha256: "transcript-sha",
+    };
+    library.updateTranscript.mockImplementation(async () => {
+      library.voices = [updated];
+      return updated;
+    });
+    renderPanel("voxcpm2");
+
+    const textarea = await screen.findByLabelText("Reference transcript (Ultimate Cloning)");
+    fireEvent.change(textarea, { target: { value: "မင်္ဂလာပါ။" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save transcript" }));
+
+    await waitFor(() =>
+      expect(library.updateTranscript).toHaveBeenCalledWith(narrator.id, "မင်္ဂလာပါ။"),
+    );
+    await waitFor(() => expect(onSelectedVoiceChange).toHaveBeenLastCalledWith(updated));
+    expect(onError).not.toHaveBeenCalled();
+  });
+
+  it("auto-transcribes the selected reference voice with local Raj 0.6B", async () => {
+    const transcribed: SavedCustomVoice = {
+      ...narrator,
+      transcript: "ဒီနေ့ သင်ခန်းစာ",
+      transcriptSha256: "raj-sha",
+    };
+    library.transcribeRaj.mockResolvedValue("ဒီနေ့ သင်ခန်းစာ");
+    library.updateTranscript.mockImplementation(async () => {
+      library.voices = [transcribed];
+      return transcribed;
+    });
+    renderPanel("voxcpm2-local");
+
+    fireEvent.click(await screen.findByRole("button", { name: "Transcribe with Raj" }));
+
+    await waitFor(() => expect(library.transcribeRaj).toHaveBeenCalledOnce());
+    expect(library.updateTranscript).toHaveBeenCalledWith(narrator.id, "ဒီနေ့ သင်ခန်းစာ");
+    await waitFor(() => expect(onSelectedVoiceChange).toHaveBeenLastCalledWith(transcribed));
+  });
+
+  it("previews a reference voice on the local VoxCPM2 server", async () => {
+    library.synthesizeLocalVoxCpm2.mockResolvedValue(new Uint8Array(44));
+    vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue();
+    renderPanel("voxcpm2-local");
+
+    fireEvent.click(await screen.findByRole("button", { name: "Preview" }));
+
+    await waitFor(() => expect(library.synthesizeLocalVoxCpm2).toHaveBeenCalledOnce());
+    expect(onError).not.toHaveBeenCalled();
   });
 });
 

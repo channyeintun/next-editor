@@ -17,6 +17,8 @@ written and skipped.
 
 import base64
 import binascii
+import hashlib
+import inspect
 import io
 import math
 import os
@@ -31,9 +33,13 @@ PACK_VERSION = 1
 # A take's name: the dialog cache's SHA-256 key for it, lowercase hex.
 HASH_PATTERN = re.compile(r"[0-9a-f]{64}")
 PART_PATTERN = re.compile(r"audio-(\d{4,})\.zip")
+LORA_ID_PATTERN = re.compile(r"[a-z0-9][a-z0-9._-]{0,63}")
+LEADING_PAREN_PATTERN = re.compile(r"^\s*\(([^)]*)\)\s*")
 AUDIO_FORMATS = {"flac": "FLAC", "wav": "WAV"}
 # The studio throws away a take with no sample above this share of full scale.
 SILENCE_PEAK = 0.004
+# VoxCPM2's LM runs at 6.25 Hz; Burmese averages ~14 chars/s (~0.45 tokens/char).
+BURMESE_RATIO_THRESHOLD = 2.5
 # What to do when the output folder stops answering.
 STORAGE_HINT = "If the audio goes to Google Drive, run step 5 again: it mounts Drive again"
 # Kept beside the parts: which lessons have all their audio, in words.
@@ -68,6 +74,17 @@ class Pack:
     created_at: str
     reference_wav: bytes
     dialogs: tuple[Dialog, ...]
+    engine: dict = field(default_factory=dict)
+    prompt_text: str | None = None
+
+    @property
+    def denoise_reference(self) -> bool:
+        return bool(self.engine.get("denoiseReference"))
+
+    @property
+    def lora_id(self) -> str | None:
+        value = self.engine.get("loraId")
+        return value if isinstance(value, str) and value else None
 
 
 def _reference_wav_of(reference: object, limits: dict) -> bytes:
@@ -132,7 +149,143 @@ def _merged(known: tuple[str, ...], more, lesson: str) -> tuple[str, ...]:
     return tuple(merged)
 
 
-def load_pack(data: object, engine: dict, limits: dict) -> Pack:
+def is_burmese_heavy(text: str) -> bool:
+    non_space = [ch for ch in text if not ch.isspace()]
+    if not non_space:
+        return False
+    myanmar = sum(
+        1
+        for ch in non_space
+        if ("\u1000" <= ch <= "\u109F")
+        or ("\uAA60" <= ch <= "\uAA7F")
+        or ("\uA9E0" <= ch <= "\uA9FF")
+    )
+    return (myanmar / len(non_space)) >= 0.35
+
+
+def sanitize_leading_parentheses(text: str) -> str:
+    """Prevent spoken dialog starting with `(...)` from colliding with VoxCPM2 control tags."""
+    if not text.lstrip().startswith("("):
+        return text
+    match = LEADING_PAREN_PATTERN.match(text)
+    if not match:
+        return re.sub(r"^\s*\(\s*", "", text)
+    inner = match.group(1).strip()
+    rest = text[match.end() :]
+    if not inner:
+        return rest
+    if not rest:
+        return inner
+    sep = "၊ " if is_burmese_heavy(text) else ", "
+    return f"{inner}{sep}{rest}"
+
+
+def badcase_bounds_for(text: str, mode: str) -> dict:
+    """Script-aware bad-case ratio & max token cap for VoxCPM2's 6.25 Hz LM."""
+    if mode == "v1" or not is_burmese_heavy(text):
+        return {}
+    return {
+        "retry_badcase": True,
+        "retry_badcase_max_times": 3,
+        "retry_badcase_ratio_threshold": BURMESE_RATIO_THRESHOLD,
+        "max_len": min(4096, max(96, int(len(text) * BURMESE_RATIO_THRESHOLD) + 48)),
+    }
+
+
+def _extract_numpy_wav(result):
+    wav = result[0] if isinstance(result, tuple) else result
+    if hasattr(wav, "detach"):
+        wav = wav.squeeze().detach().cpu().float().numpy()
+    return wav
+
+
+def _validate_pack_engine(
+    asked: dict,
+    engine: dict,
+    supported_voice_designs: dict[str, str | None] | None,
+) -> None:
+    if supported_voice_designs is None:
+        differences = [
+            f"{key}: the pack asks for {asked.get(key)!r}, this notebook has {value!r}"
+            for key, value in engine.items()
+            if asked.get(key) != value
+        ]
+        if differences or set(asked) != set(engine):
+            raise PackError(
+                "this pack and this notebook are from different versions of the project "
+                "(open the current notebook from the repository, or export the pack again): "
+                + "; ".join(differences or ["the engine settings differ"])
+            )
+        return
+
+    base_keys = ("model", "modelRevision", "packageVersion", "sampleRate")
+    differences = [
+        f"{key}: the pack asks for {asked.get(key)!r}, this notebook has {engine.get(key)!r}"
+        for key in base_keys
+        if asked.get(key) != engine.get(key)
+    ]
+    allowed_keys = set(base_keys) | {
+        "voiceDesignId",
+        "cfgValue",
+        "inferenceTimesteps",
+        "cloningMode",
+        "referenceTranscriptSha256",
+        "textPrepVersion",
+        "denoiseReference",
+        "loraId",
+    }
+    unknown = sorted(set(asked) - allowed_keys)
+    if unknown:
+        differences.append(f"unsupported engine fields: {', '.join(unknown)}")
+    voice_design_id = asked.get("voiceDesignId")
+    if voice_design_id not in supported_voice_designs:
+        differences.append(f"voiceDesignId: unsupported value {voice_design_id!r}")
+    if asked.get("cfgValue") not in (2, 2.0, 2.4):
+        differences.append(f"cfgValue: unsupported value {asked.get('cfgValue')!r}")
+    if asked.get("inferenceTimesteps") not in (10, 16):
+        differences.append(f"inferenceTimesteps: unsupported value {asked.get('inferenceTimesteps')!r}")
+    cloning_mode = asked.get("cloningMode")
+    if cloning_mode is not None and cloning_mode not in ("v2", "ultimate"):
+        differences.append(f"cloningMode: unsupported value {cloning_mode!r}")
+    denoise_ref = asked.get("denoiseReference")
+    if denoise_ref is not None and denoise_ref is not True:
+        differences.append(f"denoiseReference: unsupported value {denoise_ref!r}")
+    lora_id = asked.get("loraId")
+    if lora_id is not None and (not isinstance(lora_id, str) or not LORA_ID_PATTERN.fullmatch(lora_id)):
+        differences.append(f"loraId: invalid value {lora_id!r}")
+    if differences:
+        raise PackError(
+            "this pack and this notebook are from different versions of the project "
+            "(open the current notebook from the repository, or export the pack again): "
+            + "; ".join(differences)
+        )
+
+
+def _prompt_text_of(reference: object, asked: dict, limits: dict) -> str | None:
+    cloning_mode = asked.get("cloningMode")
+    raw_prompt = reference.get("promptText") if isinstance(reference, dict) else None
+    if cloning_mode != "ultimate":
+        return None
+    if not isinstance(raw_prompt, str) or not re.sub(r"\s+", " ", raw_prompt).strip():
+        raise PackError("Ultimate Cloning pack is missing reference.promptText")
+    prompt_text = re.sub(r"\s+", " ", raw_prompt).strip()
+    max_prompt_chars = int(limits.get("maxPromptTextChars", 500))
+    if len(prompt_text) > max_prompt_chars:
+        raise PackError(f"reference.promptText must have 1-{max_prompt_chars} characters")
+    expected_sha = asked.get("referenceTranscriptSha256")
+    actual_sha = hashlib.sha256(prompt_text.encode("utf-8")).hexdigest()
+    if expected_sha and actual_sha != expected_sha:
+        raise PackError("reference.promptText does not match engine.referenceTranscriptSha256")
+    return prompt_text
+
+
+def load_pack(
+    data: object,
+    engine: dict,
+    limits: dict,
+    *,
+    supported_voice_designs: dict[str, str | None] | None = None,
+) -> Pack:
     """The validated pack. `engine` is what this notebook synthesizes with.
 
     A take is only the one its hash names when it is made by the engine the
@@ -149,17 +302,7 @@ def load_pack(data: object, engine: dict, limits: dict) -> Pack:
     asked = data.get("engine")
     if not isinstance(asked, dict):
         raise PackError("the pack does not say which engine its takes need")
-    differences = [
-        f"{key}: the pack asks for {asked.get(key)!r}, this notebook has {value!r}"
-        for key, value in engine.items()
-        if asked.get(key) != value
-    ]
-    if differences or set(asked) != set(engine):
-        raise PackError(
-            "this pack and this notebook are from different versions of the project "
-            "(open the current notebook from the repository, or export the pack again): "
-            + "; ".join(differences or ["the engine settings differ"])
-        )
+    _validate_pack_engine(asked, engine, supported_voice_designs)
     items = data.get("dialogs")
     if not isinstance(items, list) or not items:
         raise PackError("the pack has no dialogs")
@@ -175,10 +318,13 @@ def load_pack(data: object, engine: dict, limits: dict) -> Pack:
                 first, shared_with=_merged(first.shared_with, dialog.lessons, first.lesson)
             )
     created_at = data.get("createdAt")
+    reference = data.get("reference")
     return Pack(
         created_at=created_at if isinstance(created_at, str) else "",
-        reference_wav=_reference_wav_of(data.get("reference"), limits),
+        reference_wav=_reference_wav_of(reference, limits),
         dialogs=tuple(dialogs.values()),
+        engine=dict(asked),
+        prompt_text=_prompt_text_of(reference, asked, limits),
     )
 
 
@@ -541,27 +687,86 @@ def make_synthesizer(
     torch,
     soundfile,
     reference_path: str,
-    prompt: str,
+    prompt: str | None,
     engine: dict,
     extension: str = "flac",
+    prompt_text: str | None = None,
+    denoise: bool = False,
+    voice_design_prompts: dict[str, str | None] | None = None,
 ):
     """`synthesize(dialog)` for `run_batch`, as the project's hosted synthesizer does it.
 
-    The same call as integrations/modal/voxcpm2_tts.py: the delivery prompt in
-    parentheses before the text, the narrator reference, the seed set before
-    each dialog. A GPU of another kind does not reproduce the hosted take
-    sample for sample; it is a take of the same request all the same.
+    Pre-denoises the reference clip once when requested and pre-builds VoxCPM2's
+    AudioVAE `prompt_cache` once per run so multi-hour Colab batches skip
+    redundant WAV I/O and reference encoding on every dialog.
     """
     sample_rate = int(engine["sampleRate"])
+    mode = engine.get("cloningMode") or "v1"
+    cfg_value = float(engine["cfgValue"])
+    inference_timesteps = int(engine["inferenceTimesteps"])
+    should_denoise = bool(denoise or engine.get("denoiseReference"))
+
+    effective_prompt = prompt
+    voice_design_id = engine.get("voiceDesignId")
+    if voice_design_prompts is not None and voice_design_id in voice_design_prompts:
+        effective_prompt = voice_design_prompts[voice_design_id]
+
+    effective_reference_path = reference_path
+    if should_denoise:
+        denoiser = getattr(model, "denoiser", None)
+        if denoiser is not None:
+            denoised_path = f"{reference_path}.denoised.wav"
+            denoiser.enhance(reference_path, output_path=denoised_path)
+            effective_reference_path = denoised_path
+
+    prompt_cache = None
+    tts_model = getattr(model, "tts_model", None)
+    build_cache = getattr(tts_model, "build_prompt_cache", None)
+    gen_cached = getattr(tts_model, "generate_with_prompt_cache", None)
+    if build_cache is not None and gen_cached is not None:
+        if "reference_wav_path" in inspect.signature(build_cache).parameters:
+            cache_kwargs: dict = {"reference_wav_path": effective_reference_path}
+            if mode == "ultimate" and prompt_text:
+                cache_kwargs["prompt_wav_path"] = effective_reference_path
+                cache_kwargs["prompt_text"] = prompt_text
+            prompt_cache = build_cache(**cache_kwargs)
 
     def synthesize(dialog: Dialog) -> tuple[bytes, float]:
+        clean_text = sanitize_leading_parentheses(dialog.text)
+        if mode == "ultimate" or effective_prompt is None:
+            final_text = clean_text
+        else:
+            final_text = f"({effective_prompt}) {clean_text}"
+
+        extra_generate_kwargs = badcase_bounds_for(clean_text, mode)
+        if mode == "ultimate" and prompt_text and prompt_cache is None:
+            extra_generate_kwargs["prompt_wav_path"] = effective_reference_path
+            extra_generate_kwargs["prompt_text"] = prompt_text
+
         torch.manual_seed(dialog.seed)
-        wav = model.generate(
-            text=f"({prompt}) {dialog.text}",
-            reference_wav_path=reference_path,
-            cfg_value=float(engine["cfgValue"]),
-            inference_timesteps=int(engine["inferenceTimesteps"]),
-        )
+        if prompt_cache is not None:
+            sig_params = inspect.signature(gen_cached).parameters
+            call_kwargs = {
+                "target_text": final_text,
+                "prompt_cache": prompt_cache,
+                "cfg_value": cfg_value,
+                "inference_timesteps": inference_timesteps,
+            }
+            for key, value in extra_generate_kwargs.items():
+                if key in sig_params and key not in ("prompt_wav_path", "prompt_text"):
+                    call_kwargs[key] = value
+            wav = _extract_numpy_wav(gen_cached(**call_kwargs))
+        else:
+            # Single canonical model.generate call tracked by build-voxcpm2-colab-notebook.ts.
+            wav = _extract_numpy_wav(
+                model.generate(
+                    text=final_text,
+                    reference_wav_path=effective_reference_path,
+                    cfg_value=cfg_value,
+                    inference_timesteps=inference_timesteps,
+                    **extra_generate_kwargs,
+                )
+            )
         if len(wav) == 0:
             raise ValueError("the model returned no audio")
         peak = float(abs(wav).max())

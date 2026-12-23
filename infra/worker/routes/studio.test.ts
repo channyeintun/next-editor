@@ -710,4 +710,87 @@ describe("studioRoute VoxCPM2 proxy", () => {
     // Both retried answers and the reported one are released.
     expect(cancel).toHaveBeenCalledTimes(3);
   });
+
+  it("validates and forwards allowlisted VoxCPM2 v2, ultimate, hq, denoise, and loraId options", async () => {
+    const fetchSpy = stubModal();
+
+    // Missing promptText in ultimate mode or unexpected promptText in v1/v2 fails with 400.
+    expect((await postSynthesis(makeEnv(), synthesisBody({ mode: "ultimate" }))).status).toBe(400);
+    expect(
+      (await postSynthesis(makeEnv(), synthesisBody({ mode: "v2", promptText: "extra" }))).status,
+    ).toBe(400);
+    expect((await postSynthesis(makeEnv(), synthesisBody({ loraId: "../bad" }))).status).toBe(400);
+    expect(fetchSpy).not.toHaveBeenCalled();
+
+    const response = await postSynthesis(
+      makeEnv(),
+      synthesisBody({
+        mode: "ultimate",
+        promptText: "မင်္ဂလာပါ။",
+        quality: "hq",
+        denoise: true,
+        loraId: "burmese-dev-v1",
+      }),
+    );
+
+    expect(response.status).toBe(200);
+    const submitInit = callsWith(fetchSpy, "POST")[0][1];
+    expect(JSON.parse(String(submitInit?.body))).toMatchObject({
+      text: "မင်္ဂလာပါ။",
+      seed: 42,
+      mode: "ultimate",
+      prompt_text: "မင်္ဂလာပါ။",
+      quality: "hq",
+      denoise: true,
+      lora_id: "burmese-dev-v1",
+    });
+  });
+
+  it("batches dialogs through POST /tts/voxcpm2/batch with 409 reference upload and cancel on abort", async () => {
+    let submits = 0;
+    const fetchSpy = vi.fn<FetchFn>(async (input, init) => {
+      const url = String(input);
+      if (init?.method === "POST" && url === `${JOBS_URL}/jobs/batch`) {
+        submits += 1;
+        if (submits === 1) return jsonResponse({ detail: "reference audio is not cached" }, 409);
+        return jsonResponse({ call_id: CALL_ID }, 202);
+      }
+      if (init?.method === "GET" && url === `${JOBS_URL}/jobs/batch/${CALL_ID}`) {
+        return jsonResponse({ wavs_base64: [btoa("RIFF"), btoa("RIFF")] }, 200);
+      }
+      if (init?.method === "DELETE" && url === `${JOBS_URL}/jobs/${CALL_ID}`) {
+        return new Response(null, { status: 204 });
+      }
+      throw new Error(`unexpected fetch ${init?.method} ${url}`);
+    });
+    vi.stubGlobal("fetch", fetchSpy);
+
+    const bad = await request("/tts/voxcpm2/batch", makeEnv(), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        texts: [],
+        seed: 42,
+        referenceAudioBase64: REFERENCE_AUDIO_BASE64,
+      }),
+    });
+    expect(bad.status).toBe(400);
+
+    const ok = await request("/tts/voxcpm2/batch", makeEnv(), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        texts: ["တစ်။", "နှစ်။"],
+        seed: 42,
+        referenceAudioBase64: REFERENCE_AUDIO_BASE64,
+        mode: "v2",
+      }),
+    });
+    expect(ok.status).toBe(200);
+    expect(await ok.json()).toEqual({ wavsBase64: [btoa("RIFF"), btoa("RIFF")] });
+    expect(submits).toBe(2);
+    const secondPayload = JSON.parse(String(callsWith(fetchSpy, "POST")[1][1]?.body));
+    expect(secondPayload.reference_audio_base64).toBe(REFERENCE_AUDIO_BASE64);
+    expect(secondPayload.mode).toBe("v2");
+  });
 });

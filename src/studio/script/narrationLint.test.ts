@@ -75,4 +75,12 @@ describe("narrationIssues", () => {
     expect(severities("my-MM", "server side လောက် မအဆင်ပြေပါဘူး။")).toEqual(["scene.0 error"]);
     expect(severities("my-MM", "ဒီ plan ကို လက်မခံပါဘူး။", "အဆင်မပြေပါဘူး။")).toEqual([]);
   });
+
+  it("fails a non-English dialog starting with parentheses that VoxCPM2 would treat as a control tag", () => {
+    const [issue] = narrationIssues("my-MM", spoken("(HTTP 524) error တက်ပါတယ်။"));
+    expect(issue).toMatchObject({ severity: "error" });
+    expect(issue.message).toMatch(/voice-control instruction/);
+    expect(severities("ja-JP", "(注) こんにちは。")).toEqual(["scene.0 error", "scene.0 warning"]);
+    expect(severities("my-MM", "error (HTTP 524) တက်ပါတယ်။")).toEqual(["scene.0 warning"]);
+  });
 });

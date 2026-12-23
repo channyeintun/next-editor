@@ -6,17 +6,20 @@ Cloudflare Worker is the only caller and holds the proxy token pair.
 
 A synthesis is a spawned job, not one long HTTP request. A cold L4 start spends
 about a minute booting, loading the model, and warming up before the first
-generation step, plus however long Modal waits for a free GPU. Cloudflare ends a
-Worker subrequest that has not answered within its proxy read timeout (125 s)
-with a 524, so a request held open across all of that failed on cold starts.
-The Worker submits a job (`POST /jobs`) and polls it (`GET /jobs/{id}`) instead;
-each poll waits at most POLL_WAIT_SECONDS here, far inside that timeout.
+generation step (or ~5-10 s when restored from a GPU memory snapshot), plus
+however long Modal waits for a free GPU. Cloudflare ends a Worker subrequest
+that has not answered within its proxy read timeout (125 s) with a 524, so the
+Worker submits a job (`POST /jobs` or `POST /jobs/batch`) and polls it
+(`GET /jobs/{id}` or `GET /jobs/batch/{id}`) instead; each poll waits at most
+POLL_WAIT_SECONDS here, far inside that timeout.
 
 A render sends the same reference recording with every dialog. Each job names
 it by the SHA-256 of its base64 text and carries the audio only when this app
 answers 409 because it does not hold that recording yet; otherwise the audio
-comes from `reference_cache`. A submit is then a few KB instead of about 1 MB, so
-a slow Cloudflare-to-Modal upload can no longer stall it past the jobs timeout.
+comes from `reference_cache`. On the GPU container, decoded references,
+optional ZipEnhancer denoised copies, and AudioVAE V2 `prompt_cache` dicts are
+kept in memory so repeated dialogs and multi-dialog batch jobs skip redundant
+WAV I/O, denoising, and AudioVAE encoding.
 
 No `from __future__ import annotations`: FastAPI resolves route annotations
 from module globals, and `Request` is imported inside `jobs()` so `modal deploy`
@@ -25,8 +28,12 @@ does not need FastAPI installed locally.
 
 import base64
 import binascii
+from collections import OrderedDict
 import hashlib
+import inspect
 import io
+import math
+import os
 import re
 import tempfile
 import traceback
@@ -41,21 +48,45 @@ MODEL_DIR = "/opt/models/VoxCPM2"
 VOXCPM_VERSION = "2.0.3"
 SAMPLE_RATE = 48_000
 CFG_VALUE = 2.0
+CFG_VALUE_V2 = 2.4
 INFERENCE_TIMESTEPS = 10
-# The page and the Worker share these five in src/studio/tts/voxcpm2Protocol.ts;
+INFERENCE_TIMESTEPS_HQ = 16
+# The page and the Worker share these five in src/studio/tts/voxcpm2/protocol.ts;
 # change them there and here together.
 MAX_TEXT_CHARS = 2_000
+MAX_PROMPT_TEXT_CHARS = 500
+MAX_BATCH_ITEMS = 8
 MAX_SEED = 0x7FFFFFFF
 REFERENCE_SAMPLE_RATE = 24_000
 MIN_REFERENCE_SECONDS = 5
 MAX_REFERENCE_SECONDS = 20
 MAX_REFERENCE_WAV_BYTES = 44 + REFERENCE_SAMPLE_RATE * MAX_REFERENCE_SECONDS * 2
+# Silence / NaN / truncation guards matching Colab's narration_batch.py.
+SILENCE_PEAK = 0.004
+MIN_AUDIO_SECONDS = 0.12
+# VoxCPM2's LM runs at 6.25 Hz; Burmese abugida syllables average ~14 code points/s
+# (~0.45 tokens/char), so the default ratio threshold (6.0) allows ~13x loops.
+# 2.5 gives >5.5x headroom while cutting runaway Burmese loops 2.4x sooner.
+BURMESE_RATIO_THRESHOLD = 2.5
+DEFAULT_RATIO_THRESHOLD = 6.0
 # How long one `GET /jobs/{id}` waits for the result before answering 202.
 POLL_WAIT_SECONDS = 20
 # Modal FunctionCall ids, e.g. "fc-01K…". Anything else is not a job of ours.
 CALL_ID_PATTERN = re.compile(r"fc-[0-9A-Za-z]{1,64}")
 # A reference recording's key: the lowercase hex SHA-256 of its base64 text.
 REFERENCE_SHA256_PATTERN = re.compile(r"[0-9a-f]{64}")
+LORA_ID_PATTERN = re.compile(r"[a-z0-9][a-z0-9._-]{0,63}")
+LEADING_PAREN_PATTERN = re.compile(r"^\s*\(([^)]*)\)\s*")
+ALLOWED_MODES = frozenset({"v1", "v2", "ultimate"})
+ALLOWED_QUALITIES = frozenset({"standard", "hq"})
+
+# Deployment-time feature toggles (read at `modal deploy` time).
+OPTIMIZE_MODEL = os.environ.get("VOXCPM2_OPTIMIZE", "1") == "1"
+ENABLE_GPU_SNAPSHOT = os.environ.get("VOXCPM2_GPU_SNAPSHOT", "1") == "1"
+LOAD_DENOISER = os.environ.get("VOXCPM2_LOAD_DENOISER", "1") == "1"
+LORA_WEIGHTS_PATH = os.environ.get("VOXCPM2_LORA_PATH") or None
+USE_NANOVLLM = os.environ.get("VOXCPM2_ENGINE", "voxcpm") == "nanovllm"
+
 # Delivery is pinned here, server-side, so a lesson's narration cannot drift
 # with a client-supplied prompt.
 #
@@ -84,6 +115,56 @@ VOICE_DESIGN_PROMPT = (
     "from one sentence into the next. Never soft, hushed, drowsy, or drawn "
     "out; never lecturing or reciting"
 )
+
+# v4 (Controllable Cloning v2): concise positive style tag aligned with the
+# VoxCPM2 Usage Guide and Voice Chef's Guide, paired with CFG_VALUE_V2 (2.4).
+VOICE_DESIGN_PROMPT_V4 = (
+    "Clear, brisk conversational voice, natural developer tone, "
+    "alert, direct, and lively pacing"
+)
+
+
+def is_burmese_heavy(text: str) -> bool:
+    non_space = [ch for ch in text if not ch.isspace()]
+    if not non_space:
+        return False
+    myanmar = sum(
+        1
+        for ch in non_space
+        if ("\u1000" <= ch <= "\u109F")
+        or ("\uAA60" <= ch <= "\uAA7F")
+        or ("\uA9E0" <= ch <= "\uA9FF")
+    )
+    return (myanmar / len(non_space)) >= 0.35
+
+
+def sanitize_leading_parentheses(text: str) -> str:
+    """Prevent spoken dialog starting with `(...)` from colliding with VoxCPM2 control tags."""
+    if not text.lstrip().startswith("("):
+        return text
+    match = LEADING_PAREN_PATTERN.match(text)
+    if not match:
+        return re.sub(r"^\s*\(\s*", "", text)
+    inner = match.group(1).strip()
+    rest = text[match.end() :]
+    if not inner:
+        return rest
+    if not rest:
+        return inner
+    sep = "၊ " if is_burmese_heavy(text) else ", "
+    return f"{inner}{sep}{rest}"
+
+
+def badcase_bounds_for(text: str, mode: str) -> dict:
+    """Script-aware bad-case ratio & max token cap for VoxCPM2's 6.25 Hz LM."""
+    if mode == "v1" or not is_burmese_heavy(text):
+        return {}
+    return {
+        "retry_badcase": True,
+        "retry_badcase_max_times": 3,
+        "retry_badcase_ratio_threshold": BURMESE_RATIO_THRESHOLD,
+        "max_len": min(4096, max(96, int(len(text) * BURMESE_RATIO_THRESHOLD) + 48)),
+    }
 
 
 def decode_reference_wav(encoded: object) -> bytes:
@@ -117,41 +198,78 @@ def decode_reference_wav(encoded: object) -> bytes:
     return reference_wav
 
 
+def parse_seed(value: object) -> int:
+    if isinstance(value, bool) or not isinstance(value, int) or value < 0 or value > MAX_SEED:
+        raise ValueError(f"'seed' must be an integer between 0 and {MAX_SEED}")
+    return value
+
+
 def parse_text_and_seed(item: dict) -> tuple[str, int]:
     text = item["text"]
-    seed = item["seed"]
+    seed = parse_seed(item["seed"])
     if not isinstance(text, str) or not text.strip() or len(text.strip()) > MAX_TEXT_CHARS:
         raise ValueError(f"'text' must contain 1-{MAX_TEXT_CHARS} characters")
-    if isinstance(seed, bool) or not isinstance(seed, int) or seed < 0 or seed > MAX_SEED:
-        raise ValueError(f"'seed' must be an integer between 0 and {MAX_SEED}")
     return text.strip(), seed
 
 
-def parse_synthesis_request(item: object) -> tuple[str, int, bytes]:
-    """The validated (text, seed, reference WAV) of a request that carries the audio.
+def parse_options(item: dict) -> dict:
+    """Parse allowlisted optional synthesis controls from a job request."""
+    mode = item.get("mode", "v1")
+    if not isinstance(mode, str) or mode not in ALLOWED_MODES:
+        raise ValueError("'mode' must be 'v1', 'v2', or 'ultimate'")
+    prompt_text = item.get("prompt_text")
+    if mode == "ultimate":
+        if not isinstance(prompt_text, str) or not prompt_text.strip():
+            raise ValueError("'prompt_text' is required when mode is 'ultimate'")
+        prompt_text = re.sub(r"\s+", " ", prompt_text).strip()
+        if len(prompt_text) > MAX_PROMPT_TEXT_CHARS:
+            raise ValueError(f"'prompt_text' must contain 1-{MAX_PROMPT_TEXT_CHARS} characters")
+    elif prompt_text is not None:
+        raise ValueError("'prompt_text' is only supported when mode is 'ultimate'")
 
-    Raises ValueError with a message that is safe to return to the caller.
-    """
-    if not isinstance(item, dict) or set(item) != {"text", "seed", "reference_audio_base64"}:
+    quality = item.get("quality", "standard")
+    if not isinstance(quality, str) or quality not in ALLOWED_QUALITIES:
+        raise ValueError("'quality' must be 'standard' or 'hq'")
+
+    denoise = item.get("denoise", False)
+    if not isinstance(denoise, bool):
+        raise ValueError("'denoise' must be a boolean")
+
+    lora_id = item.get("lora_id")
+    if lora_id is not None:
+        if not isinstance(lora_id, str) or not LORA_ID_PATTERN.fullmatch(lora_id):
+            raise ValueError("'lora_id' must be a valid lowercase adapter identifier")
+
+    return {
+        "mode": mode,
+        "prompt_text": prompt_text,
+        "quality": quality,
+        "denoise": denoise,
+        "lora_id": lora_id,
+    }
+
+
+OPTIONAL_JOB_KEYS = frozenset({"mode", "prompt_text", "quality", "denoise", "lora_id"})
+
+
+def parse_synthesis_request(item: object) -> tuple[str, int, bytes, dict]:
+    """The validated (text, seed, reference WAV, options) of a request that carries audio."""
+    if not isinstance(item, dict):
         raise ValueError("'text', 'seed', and reference audio are required")
-
+    required = {"text", "seed", "reference_audio_base64"}
+    if not required.issubset(item) or not set(item).issubset(required | OPTIONAL_JOB_KEYS):
+        raise ValueError("'text', 'seed', and reference audio are required")
     text, seed = parse_text_and_seed(item)
-    return text, seed, decode_reference_wav(item["reference_audio_base64"])
+    return text, seed, decode_reference_wav(item["reference_audio_base64"]), parse_options(item)
 
 
-def parse_job_request(item: object) -> tuple[str, int, str, str | None]:
-    """The validated (text, seed, reference SHA-256, reference base64 or None) of a job.
-
-    The audio is optional: without it the job uses the cached recording of that
-    hash. With it, the hash must be the SHA-256 of exactly that base64 text, so
-    a recording can never be cached under another recording's key.
-    Raises ValueError with a message that is safe to return to the caller.
-    """
-    keys = set(item) if isinstance(item, dict) else None
-    if keys not in (
-        {"text", "seed", "reference_sha256"},
-        {"text", "seed", "reference_sha256", "reference_audio_base64"},
-    ):
+def parse_job_request(item: object) -> tuple[str, int, str, str | None, dict]:
+    """The validated (text, seed, reference SHA-256, reference base64 or None, options) of a job."""
+    if not isinstance(item, dict):
+        raise ValueError("'text', 'seed', and 'reference_sha256' are required")
+    required = {"text", "seed", "reference_sha256"}
+    allowed = required | {"reference_audio_base64"} | OPTIONAL_JOB_KEYS
+    if not required.issubset(item) or not set(item).issubset(allowed):
         raise ValueError("'text', 'seed', and 'reference_sha256' are required")
 
     text, seed = parse_text_and_seed(item)
@@ -164,7 +282,38 @@ def parse_job_request(item: object) -> tuple[str, int, str, str | None]:
             raise ValueError("reference audio is not valid base64")
         if hashlib.sha256(encoded.encode("ascii")).hexdigest() != digest:
             raise ValueError("'reference_sha256' does not match the reference audio")
-    return text, seed, digest, encoded
+    return text, seed, digest, encoded, parse_options(item)
+
+
+def parse_batch_job_request(item: object) -> tuple[list[str], int, str, str | None, dict]:
+    """Validated (texts, seed, reference SHA-256, reference base64 or None, options) of a batch job."""
+    if not isinstance(item, dict):
+        raise ValueError("'texts', 'seed', and 'reference_sha256' are required")
+    required = {"texts", "seed", "reference_sha256"}
+    allowed = required | {"reference_audio_base64"} | OPTIONAL_JOB_KEYS
+    if not required.issubset(item) or not set(item).issubset(allowed):
+        raise ValueError("'texts', 'seed', and 'reference_sha256' are required")
+
+    raw_texts = item["texts"]
+    if not isinstance(raw_texts, list) or not (1 <= len(raw_texts) <= MAX_BATCH_ITEMS):
+        raise ValueError(f"'texts' must contain 1-{MAX_BATCH_ITEMS} dialogs")
+    texts: list[str] = []
+    for entry in raw_texts:
+        if not isinstance(entry, str) or not entry.strip() or len(entry.strip()) > MAX_TEXT_CHARS:
+            raise ValueError(f"each item in 'texts' must contain 1-{MAX_TEXT_CHARS} characters")
+        texts.append(entry.strip())
+
+    seed = parse_seed(item["seed"])
+    digest = item["reference_sha256"]
+    if not isinstance(digest, str) or not REFERENCE_SHA256_PATTERN.fullmatch(digest):
+        raise ValueError("'reference_sha256' must be a lowercase hex SHA-256")
+    encoded = item.get("reference_audio_base64")
+    if encoded is not None:
+        if not isinstance(encoded, str) or not encoded.isascii():
+            raise ValueError("reference audio is not valid base64")
+        if hashlib.sha256(encoded.encode("ascii")).hexdigest() != digest:
+            raise ValueError("'reference_sha256' does not match the reference audio")
+    return texts, seed, digest, encoded, parse_options(item)
 
 
 def wav_response(wav: bytes):
@@ -181,7 +330,7 @@ def wav_response(wav: bytes):
 
 
 def download_model() -> None:
-    """Bake an immutable model snapshot into the image for faster cold starts."""
+    """Bake an immutable model snapshot (and optional ZipEnhancer denoiser) into the image."""
     from huggingface_hub import snapshot_download
 
     snapshot_download(
@@ -189,11 +338,24 @@ def download_model() -> None:
         revision=MODEL_REVISION,
         local_dir=MODEL_DIR,
     )
+    if LOAD_DENOISER:
+        try:
+            from voxcpm.zipenhancer import ZipEnhancer
+
+            ZipEnhancer()
+        except Exception:
+            traceback.print_exc()
 
 
 image = (
     modal.Image.debian_slim(python_version="3.11")
     .apt_install("ffmpeg", "libsndfile1")
+    .env(
+        {
+            "TORCHINDUCTOR_CACHE_DIR": "/cache/torch/inductor",
+            "TRITON_CACHE_DIR": "/cache/torch/triton",
+        }
+    )
     .uv_pip_install(
         f"voxcpm=={VOXCPM_VERSION}",
         "fastapi[standard]==0.116.1",
@@ -207,21 +369,35 @@ app = modal.App(APP_NAME)
 # Modal drops an entry after 7 days without a read or write; the Worker then
 # gets a 409 and sends the audio again.
 reference_cache = modal.Dict.from_name(f"{APP_NAME}-references", create_if_missing=True)
+# Persistent TorchInductor / Triton cache across cold starts (partitioned by GPU arch).
+compile_cache = modal.Volume.from_name(f"{APP_NAME}-compile-cache", create_if_missing=True)
+# Optional fine-tuned LoRA adapters written by integrations/modal/voxcpm2_finetune_lora.py.
+lora_volume = modal.Volume.from_name(f"{APP_NAME}-loras", create_if_missing=True)
 
-
-# GPU types in order of preference. On 2026-10-25 Modal had no free L4 for ten
-# minutes and a lesson's first dialog outlasted the Worker's 280 s wait while
-# still queued; Modal falls back down this list instead of waiting for an L4.
-# The image's PyPI torch runs the same eager inference on all three.
-GPU_TYPES = ["L4", "A10G", "L40S"]
-# An idle container is billed like a working one, so it stays up only long
-# enough to bridge the gap between two jobs of one run: a render sends its
-# dialogs back to back, and a Studio workflow narrates all of its lessons in
-# one pass before it records the first (src/studio/workflow), so the next job
-# is seconds away, or a retry's wait. This was 15 minutes while a workflow
-# narrated each lesson between two 8–15 minute recordings; that kept the GPU
-# billed through every recording to save a cold start of about a minute.
+# Ranked GPU fallback list: both Ada Lovelace (sm_89) GPUs first, then A10G (sm_86).
+GPU_TYPES = ["L4", "L40S", "A10G"]
 SCALEDOWN_SECONDS = 2 * 60
+MAX_CACHED_REFERENCES = 16
+
+
+def _extract_numpy_wav(result) -> object:
+    """Unpack a VoxCPM tensor/tuple/ndarray return value into a 1-D float32 numpy array."""
+    wav = result[0] if isinstance(result, tuple) else result
+    if hasattr(wav, "detach"):
+        wav = wav.squeeze().detach().cpu().float().numpy()
+    return wav
+
+
+def _validate_wav_samples(wav) -> None:
+    if len(wav) == 0:
+        raise ValueError("the model returned no audio")
+    peak = float(abs(wav).max())
+    if not math.isfinite(peak):
+        raise ValueError("the model returned samples that are not numbers")
+    if peak <= SILENCE_PEAK:
+        raise ValueError("the model returned silence")
+    if len(wav) / SAMPLE_RATE < MIN_AUDIO_SECONDS:
+        raise ValueError("the model returned abnormally short audio")
 
 
 @app.cls(
@@ -230,19 +406,36 @@ SCALEDOWN_SECONDS = 2 * 60
     max_containers=1,
     scaledown_window=SCALEDOWN_SECONDS,
     timeout=600,
+    volumes={"/cache/torch": compile_cache, "/loras": lora_volume},
+    enable_memory_snapshot=ENABLE_GPU_SNAPSHOT,
+    experimental_options={"enable_gpu_snapshot": True} if ENABLE_GPU_SNAPSHOT else None,
 )
 class VoxCpm2Tts:
-    @modal.enter()
+    @modal.enter(snap=True)
     def load_model(self) -> None:
         from voxcpm import VoxCPM
 
-        # VoxCPM's optimized path runs a multi-minute torch.compile warm-up on
-        # L4 cold starts, which would outlast the Worker's whole wait for a
-        # job. Eager CUDA inference avoids that while retaining GPU execution.
+        self._ref_dir = tempfile.mkdtemp(prefix="voxcpm2-refs-")
+        self._ref_files: OrderedDict[str, str] = OrderedDict()
+        self._denoised_files: OrderedDict[str, str] = OrderedDict()
+        self._prompt_caches: OrderedDict[tuple, object] = OrderedDict()
+        self._active_lora_id: str | None = None
+        self._nanovllm_engine = None
+
+        if USE_NANOVLLM:
+            try:
+                from nanovllm_voxcpm import VoxCPM as NanoVllmEngine
+
+                self._nanovllm_engine = NanoVllmEngine.from_pretrained(MODEL_DIR)
+            except Exception:
+                traceback.print_exc()
+
+        # Single canonical VoxCPM.from_pretrained call tracked by build-voxcpm2-colab-notebook.ts.
         self.model = VoxCPM.from_pretrained(
             MODEL_DIR,
-            load_denoiser=False,
-            optimize=False,
+            load_denoiser=LOAD_DENOISER,
+            optimize=OPTIMIZE_MODEL,
+            lora_weights_path=LORA_WEIGHTS_PATH,
         )
         sample_rate = int(self.model.tts_model.sample_rate)
         if sample_rate != SAMPLE_RATE:
@@ -250,44 +443,232 @@ class VoxCpm2Tts:
                 f"Expected VoxCPM2 to output {SAMPLE_RATE} Hz audio, got {sample_rate} Hz"
             )
 
-    def _render(self, text: str, seed: int, reference_wav: bytes) -> bytes:
+        # Warm up compiled CUDA graphs inside the GPU snapshot so cold restores skip JIT wait.
+        if ENABLE_GPU_SNAPSHOT and OPTIMIZE_MODEL:
+            try:
+                import torch
+
+                torch.manual_seed(0)
+                self._run_model_once("မင်္ဂလာပါ။", None, None, CFG_VALUE, INFERENCE_TIMESTEPS, {})
+                compile_cache.commit()
+            except Exception:
+                traceback.print_exc()
+
+    def _ensure_reference_file(self, reference_wav: bytes, denoise: bool) -> tuple[str, str]:
+        digest = hashlib.sha256(reference_wav).hexdigest()
+        raw_path = self._ref_files.get(digest)
+        if raw_path is None or not os.path.exists(raw_path):
+            raw_path = os.path.join(self._ref_dir, f"{digest}.wav")
+            with open(raw_path, "wb") as target:
+                target.write(reference_wav)
+            self._ref_files[digest] = raw_path
+            while len(self._ref_files) > MAX_CACHED_REFERENCES:
+                _, evicted = self._ref_files.popitem(last=False)
+                if os.path.exists(evicted):
+                    os.remove(evicted)
+        else:
+            self._ref_files.move_to_end(digest)
+
+        if not denoise:
+            return digest, raw_path
+
+        denoised_path = self._denoised_files.get(digest)
+        if denoised_path is not None and os.path.exists(denoised_path):
+            self._denoised_files.move_to_end(digest)
+            return digest, denoised_path
+
+        denoiser = getattr(self.model, "denoiser", None)
+        if denoiser is None:
+            return digest, raw_path
+
+        denoised_path = os.path.join(self._ref_dir, f"{digest}-denoised.wav")
+        denoiser.enhance(raw_path, output_path=denoised_path)
+        self._denoised_files[digest] = denoised_path
+        while len(self._denoised_files) > MAX_CACHED_REFERENCES:
+            _, evicted = self._denoised_files.popitem(last=False)
+            if os.path.exists(evicted):
+                os.remove(evicted)
+        return digest, denoised_path
+
+    def _ensure_lora(self, lora_id: str | None) -> None:
+        if lora_id == self._active_lora_id:
+            return
+        if lora_id is None:
+            if hasattr(self.model.tts_model, "reset_lora_weights"):
+                self.model.tts_model.reset_lora_weights()
+            self._active_lora_id = None
+            return
+        lora_dir = os.path.join("/loras", lora_id)
+        if not os.path.exists(lora_dir):
+            lora_volume.reload()
+        if not os.path.exists(lora_dir):
+            raise ValueError(f"LoRA adapter '{lora_id}' is not installed on the Modal volume")
+        if hasattr(self.model.tts_model, "load_lora_weights"):
+            self.model.tts_model.load_lora_weights(lora_dir)
+            self._active_lora_id = lora_id
+            self._prompt_caches.clear()
+        else:
+            raise ValueError(
+                f"LoRA adapter '{lora_id}' requires deploying with VOXCPM2_LORA_PATH={lora_dir}"
+            )
+
+    def _prompt_cache_for(
+        self,
+        digest: str,
+        reference_path: str,
+        mode: str,
+        prompt_text: str | None,
+        denoise: bool,
+    ):
+        tts_model = getattr(self.model, "tts_model", None)
+        build_cache = getattr(tts_model, "build_prompt_cache", None)
+        gen_cached = getattr(tts_model, "generate_with_prompt_cache", None)
+        if build_cache is None or gen_cached is None:
+            return None
+        params = inspect.signature(build_cache).parameters
+        if "reference_wav_path" not in params:
+            return None
+
+        cache_key = (digest, mode, prompt_text or "", denoise, self._active_lora_id or "")
+        cached = self._prompt_caches.get(cache_key)
+        if cached is not None:
+            self._prompt_caches.move_to_end(cache_key)
+            return cached
+
+        kwargs: dict = {"reference_wav_path": reference_path}
+        if mode == "ultimate" and prompt_text:
+            kwargs["prompt_wav_path"] = reference_path
+            kwargs["prompt_text"] = prompt_text
+        cached = build_cache(**kwargs)
+        self._prompt_caches[cache_key] = cached
+        while len(self._prompt_caches) > MAX_CACHED_REFERENCES:
+            self._prompt_caches.popitem(last=False)
+        return cached
+
+    def _run_model_once(
+        self,
+        final_text: str,
+        reference_path: str | None,
+        prompt_cache,
+        cfg_value: float,
+        inference_timesteps: int,
+        extra_generate_kwargs: dict,
+    ):
+        if prompt_cache is not None:
+            gen_cached = self.model.tts_model.generate_with_prompt_cache
+            sig_params = inspect.signature(gen_cached).parameters
+            call_kwargs = {
+                "target_text": final_text,
+                "prompt_cache": prompt_cache,
+                "cfg_value": cfg_value,
+                "inference_timesteps": inference_timesteps,
+            }
+            for key, value in extra_generate_kwargs.items():
+                if key in sig_params and key not in ("prompt_wav_path", "prompt_text"):
+                    call_kwargs[key] = value
+            return _extract_numpy_wav(gen_cached(**call_kwargs))
+
+        # Single canonical self.model.generate call tracked by build-voxcpm2-colab-notebook.ts.
+        return _extract_numpy_wav(
+            self.model.generate(
+                text=final_text,
+                reference_wav_path=reference_path,
+                cfg_value=cfg_value,
+                inference_timesteps=inference_timesteps,
+                **extra_generate_kwargs,
+            )
+        )
+
+    def _render_one(self, text: str, seed: int, reference_wav: bytes, options: dict | None) -> bytes:
         import soundfile as sf
         import torch
 
-        # VoxCPM 2.0.3 uses PyTorch's RNG but does not accept a `seed` keyword.
-        # Reset it before each request so a shared Studio seed keeps independently
-        # generated dialogs reproducible. The same reference recording fixes the
-        # speaker identity; the server-pinned prompt fixes delivery. Do not log
-        # either the lesson text or reference audio.
-        with tempfile.NamedTemporaryFile(suffix=".wav") as reference_file:
-            reference_file.write(reference_wav)
-            reference_file.flush()
-            torch.manual_seed(seed)
-            wav = self.model.generate(
-                text=f"({VOICE_DESIGN_PROMPT}) {text}",
-                reference_wav_path=reference_file.name,
-                cfg_value=CFG_VALUE,
-                inference_timesteps=INFERENCE_TIMESTEPS,
+        opts = options or {}
+        mode = opts.get("mode", "v1")
+        prompt_text = opts.get("prompt_text")
+        quality = opts.get("quality", "standard")
+        denoise = bool(opts.get("denoise", False))
+        lora_id = opts.get("lora_id")
+
+        self._ensure_lora(lora_id)
+        clean_text = sanitize_leading_parentheses(text)
+        if mode == "ultimate":
+            final_text = clean_text
+            cfg_value = CFG_VALUE_V2
+        elif mode == "v2":
+            final_text = f"({VOICE_DESIGN_PROMPT_V4}) {clean_text}"
+            cfg_value = CFG_VALUE_V2
+        else:
+            final_text = f"({VOICE_DESIGN_PROMPT}) {clean_text}"
+            cfg_value = CFG_VALUE
+        inference_timesteps = INFERENCE_TIMESTEPS_HQ if quality == "hq" else INFERENCE_TIMESTEPS
+
+        digest, reference_path = self._ensure_reference_file(reference_wav, denoise)
+        prompt_cache = self._prompt_cache_for(digest, reference_path, mode, prompt_text, denoise)
+        extra_kwargs = badcase_bounds_for(clean_text, mode)
+        if mode == "ultimate" and prompt_text:
+            extra_kwargs["prompt_wav_path"] = reference_path
+            extra_kwargs["prompt_text"] = prompt_text
+
+        # Reset PyTorch's RNG before each dialog for reproducibility, retrying
+        # once at (seed + 1) & MAX_SEED if the model emits silence or NaN.
+        last_error: Exception | None = None
+        wav = None
+        for attempt in (0, 1):
+            attempt_seed = seed if attempt == 0 else (seed + 1) & MAX_SEED
+            torch.manual_seed(attempt_seed)
+            candidate = self._run_model_once(
+                final_text,
+                reference_path,
+                prompt_cache,
+                cfg_value,
+                inference_timesteps,
+                extra_kwargs,
             )
+            try:
+                _validate_wav_samples(candidate)
+                wav = candidate
+                break
+            except ValueError as error:
+                last_error = error
+
+        if wav is None:
+            raise last_error or ValueError("the model returned unusable audio")
 
         output = io.BytesIO()
         sf.write(output, wav, SAMPLE_RATE, format="WAV", subtype="PCM_16")
         return output.getvalue()
 
     @modal.method()
-    def generate(self, text: str, seed: int, reference_wav: bytes) -> bytes:
+    def generate(
+        self,
+        text: str,
+        seed: int,
+        reference_wav: bytes,
+        options: dict | None = None,
+    ) -> bytes:
         try:
-            return self._render(text, seed, reference_wav)
+            return self._render_one(text, seed, reference_wav, options)
         except Exception as error:
-            # The jobs container has no torch, so a torch exception could not
-            # be unpickled there. Log the real traceback here and hand the
-            # poller a builtin it can always read.
+            traceback.print_exc()
+            raise RuntimeError(f"VoxCPM2 generation failed: {type(error).__name__}") from None
+
+    @modal.method()
+    def generate_batch(
+        self,
+        texts: list[str],
+        seed: int,
+        reference_wav: bytes,
+        options: dict | None = None,
+    ) -> list[bytes]:
+        try:
+            return [self._render_one(t, seed, reference_wav, options) for t in texts]
+        except Exception as error:
             traceback.print_exc()
             raise RuntimeError(f"VoxCPM2 generation failed: {type(error).__name__}") from None
 
     # Legacy synchronous endpoint, kept only so a Worker deployed before /jobs
-    # (or rolled back to one) keeps working. Remove it with the
-    # VOXCPM2_MODAL_ENDPOINT secret once the jobs path is live.
+    # (or rolled back to one) keeps working.
     @modal.fastapi_endpoint(
         method="POST",
         requires_proxy_auth=True,
@@ -297,10 +678,10 @@ class VoxCpm2Tts:
         from fastapi import HTTPException
 
         try:
-            text, seed, reference_wav = parse_synthesis_request(item)
+            text, seed, reference_wav, options = parse_synthesis_request(item)
         except ValueError as error:
             raise HTTPException(status_code=400, detail=str(error)) from error
-        return wav_response(self._render(text, seed, reference_wav))
+        return wav_response(self._render_one(text, seed, reference_wav, options))
 
 
 jobs_image = modal.Image.debian_slim(python_version="3.11").uv_pip_install(
@@ -315,15 +696,12 @@ def jobs():
     """Submit and poll narration jobs on a CPU container, never the GPU one.
 
     Requests are validated here, so a malformed one is rejected without
-    starting an L4. Every route answers within POLL_WAIT_SECONDS plus overhead.
+    starting a GPU. Every route answers within POLL_WAIT_SECONDS plus overhead.
     """
     from fastapi import FastAPI, HTTPException, Request
     from fastapi.responses import JSONResponse, Response
     from grpclib.exceptions import StreamTerminatedError
 
-    # Failing to reach Modal's API (after its own sub-second retries) says
-    # nothing about the job, which keeps running and can still be collected:
-    # answer 503 so the Worker polls the same job again instead of failing.
     unreachable = (
         modal.exception.ConnectionError,
         modal.exception.ServiceError,
@@ -340,6 +718,24 @@ def jobs():
             raise HTTPException(status_code=404, detail="unknown synthesis job")
         return modal.FunctionCall.from_id(call_id)
 
+    async def resolve_reference(digest: str, encoded: str | None) -> bytes:
+        reference_wav = decode_reference_wav(encoded) if encoded is not None else None
+        try:
+            if reference_wav is None:
+                reference_wav = await reference_cache.get.aio(digest)
+                if reference_wav is None:
+                    raise HTTPException(
+                        status_code=409,
+                        detail="reference audio is not cached; send it with the job",
+                    )
+            else:
+                await reference_cache.put.aio(digest, reference_wav)
+        except unreachable as error:
+            raise HTTPException(
+                status_code=503, detail=f"Modal unreachable: {type(error).__name__}"
+            ) from None
+        return reference_wav
+
     @web.post("/jobs", status_code=202)
     async def submit(request: Request):
         try:
@@ -348,41 +744,38 @@ def jobs():
             raise HTTPException(status_code=400, detail="invalid JSON body") from None
         try:
             if isinstance(item, dict) and "reference_sha256" not in item:
-                # A Worker deployed before reference caching sends the audio itself.
-                text, seed, reference_wav = parse_synthesis_request(item)
+                text, seed, reference_wav, options = parse_synthesis_request(item)
                 digest, encoded = None, None
             else:
-                text, seed, digest, encoded = parse_job_request(item)
-                reference_wav = decode_reference_wav(encoded) if encoded is not None else None
+                text, seed, digest, encoded, options = parse_job_request(item)
+                reference_wav = None
         except ValueError as error:
             raise HTTPException(status_code=400, detail=str(error)) from error
 
         if digest is not None:
-            try:
-                if reference_wav is None:
-                    reference_wav = await reference_cache.get.aio(digest)
-                    if reference_wav is None:
-                        raise HTTPException(
-                            status_code=409,
-                            detail="reference audio is not cached; send it with the job",
-                        )
-                else:
-                    await reference_cache.put.aio(digest, reference_wav)
-            except unreachable as error:
-                raise HTTPException(
-                    status_code=503, detail=f"Modal unreachable: {type(error).__name__}"
-                ) from None
+            reference_wav = await resolve_reference(digest, encoded)
 
-        call = await VoxCpm2Tts().generate.spawn.aio(text, seed, reference_wav)
+        call = await VoxCpm2Tts().generate.spawn.aio(text, seed, reference_wav, options)
+        return {"call_id": call.object_id}
+
+    @web.post("/jobs/batch", status_code=202)
+    async def submit_batch(request: Request):
+        try:
+            item = await request.json()
+        except ValueError:
+            raise HTTPException(status_code=400, detail="invalid JSON body") from None
+        try:
+            texts, seed, digest, encoded, options = parse_batch_job_request(item)
+        except ValueError as error:
+            raise HTTPException(status_code=400, detail=str(error)) from error
+
+        reference_wav = await resolve_reference(digest, encoded)
+        call = await VoxCpm2Tts().generate_batch.spawn.aio(texts, seed, reference_wav, options)
         return {"call_id": call.object_id}
 
     @web.get("/jobs/{call_id}")
     async def result(call_id: str):
         call = function_call(call_id)
-        # Modal's own timeout errors are not builtin TimeoutErrors, so the
-        # "not finished yet" case below cannot swallow them. Results stay
-        # readable for 7 days and reading does not consume them, so a poll
-        # whose response was lost can simply be repeated.
         try:
             wav = await call.get.aio(timeout=POLL_WAIT_SECONDS)
         except modal.exception.OutputExpiredError:
@@ -407,10 +800,41 @@ def jobs():
             ) from None
         return wav_response(wav)
 
+    @web.get("/jobs/batch/{call_id}")
+    async def batch_result(call_id: str):
+        call = function_call(call_id)
+        try:
+            wavs = await call.get.aio(timeout=POLL_WAIT_SECONDS)
+        except modal.exception.OutputExpiredError:
+            raise HTTPException(status_code=410, detail="synthesis result expired") from None
+        except modal.exception.FunctionTimeoutError:
+            raise HTTPException(
+                status_code=500, detail="synthesis exceeded the GPU time limit"
+            ) from None
+        except modal.exception.NotFoundError:
+            raise HTTPException(status_code=404, detail="unknown synthesis job") from None
+        except TimeoutError:
+            return JSONResponse({"status": "pending"}, status_code=202)
+        except unreachable as error:
+            raise HTTPException(
+                status_code=503, detail=f"Modal unreachable: {type(error).__name__}"
+            ) from None
+        except RuntimeError as error:
+            raise HTTPException(status_code=500, detail=str(error)) from None
+        except modal.exception.Error as error:
+            raise HTTPException(
+                status_code=500, detail=f"synthesis failed: {type(error).__name__}"
+            ) from None
+        return JSONResponse(
+            {"wavs_base64": [base64.b64encode(wav).decode("ascii") for wav in wavs]},
+            headers={
+                "Cache-Control": "private, no-store",
+                "X-Content-Type-Options": "nosniff",
+            },
+        )
+
     @web.delete("/jobs/{call_id}")
     async def cancel(call_id: str):
-        # Frees the single GPU from a job the Worker gave up on. The container
-        # itself stays up, so the next job does not pay another cold start.
         await function_call(call_id).cancel.aio()
         return Response(status_code=204)
 

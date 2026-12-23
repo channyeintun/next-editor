@@ -575,6 +575,144 @@ class MakeSynthesizer(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "not numbers"):
             self.synthesize()(self.dialog)
 
+    def test_reuses_prompt_cache_and_denoises_reference_once_across_dialogs(self):
+        import hashlib
+
+        outer = self
+        denoise_calls = []
+        cache_calls = []
+        cached_gen_calls = []
+
+        class Denoiser:
+            def enhance(self, src, output_path):
+                denoise_calls.append((src, output_path))
+
+        class TtsModel:
+            def build_prompt_cache(
+                self, *, reference_wav_path=None, prompt_wav_path=None, prompt_text=None
+            ):
+                cache_calls.append((reference_wav_path, prompt_wav_path, prompt_text))
+                return {"mode": "ref_continuation"}
+
+            def generate_with_prompt_cache(
+                self,
+                *,
+                target_text,
+                prompt_cache,
+                cfg_value,
+                inference_timesteps,
+                retry_badcase=True,
+                retry_badcase_max_times=3,
+                retry_badcase_ratio_threshold=6.0,
+                max_len=4096,
+            ):
+                cached_gen_calls.append(
+                    {
+                        "target_text": target_text,
+                        "prompt_cache": prompt_cache,
+                        "cfg_value": cfg_value,
+                        "inference_timesteps": inference_timesteps,
+                        "retry_badcase_ratio_threshold": retry_badcase_ratio_threshold,
+                        "max_len": max_len,
+                    }
+                )
+                return (outer.wave, None, None)
+
+        class CachedModel:
+            denoiser = Denoiser()
+            tts_model = TtsModel()
+
+            def generate(self, **kwargs):
+                raise AssertionError(f"should use prompt_cache instead of generate({kwargs})")
+
+        class Torch:
+            @staticmethod
+            def manual_seed(seed):
+                outer.seeds.append(seed)
+
+        class SoundFile:
+            @staticmethod
+            def write(target, wav, rate, format, subtype):  # noqa: A002
+                target.write(b"encoded")
+
+        prompt_text = "မင်္ဂလာပါ။"
+        prompt_sha = hashlib.sha256(prompt_text.encode("utf-8")).hexdigest()
+        ultimate_engine = {
+            **ENGINE,
+            "voiceDesignId": "ultimate-continuation-v1",
+            "cloningMode": "ultimate",
+            "cfgValue": 2.4,
+            "inferenceTimesteps": 16,
+            "referenceTranscriptSha256": prompt_sha,
+            "denoiseReference": True,
+            "textPrepVersion": 1,
+        }
+        supported = {
+            "burmese-educator-v3": "v3 prompt",
+            "burmese-educator-v4": "v4 prompt",
+            "ultimate-continuation-v1": None,
+        }
+        pack = nb.load_pack(
+            pack_data(
+                engine=ultimate_engine,
+                reference={
+                    "sampleRate": 24000,
+                    "wavBase64": base64.b64encode(reference_wav()).decode(),
+                    "promptText": prompt_text,
+                },
+            ),
+            ENGINE,
+            {**LIMITS, "maxPromptTextChars": 500},
+            supported_voice_designs=supported,
+        )
+        self.assertEqual(pack.prompt_text, prompt_text)
+        self.assertTrue(pack.denoise_reference)
+
+        # Mismatched transcript SHA-256 is rejected.
+        with self.assertRaisesRegex(nb.PackError, "referenceTranscriptSha256"):
+            nb.load_pack(
+                pack_data(
+                    engine=ultimate_engine,
+                    reference={
+                        "sampleRate": 24000,
+                        "wavBase64": base64.b64encode(reference_wav()).decode(),
+                        "promptText": "wrong transcript",
+                    },
+                ),
+                ENGINE,
+                {**LIMITS, "maxPromptTextChars": 500},
+                supported_voice_designs=supported,
+            )
+
+        synth = nb.make_synthesizer(
+            CachedModel(),
+            torch=Torch,
+            soundfile=SoundFile,
+            reference_path="/tmp/reference.wav",
+            prompt="v3 prompt",
+            engine=pack.engine,
+            prompt_text=pack.prompt_text,
+            denoise=pack.denoise_reference,
+            voice_design_prompts=supported,
+        )
+        d1 = nb.Dialog(hash=digest(1), lesson="l", text="(နမူနာ) မင်္ဂလာပါ။", seed=1)
+        d2 = nb.Dialog(hash=digest(2), lesson="l", text="ဒုတိယ စာကြောင်းပါ။", seed=2)
+        synth(d1)
+        synth(d2)
+
+        self.assertEqual(len(denoise_calls), 1)
+        self.assertEqual(
+            cache_calls,
+            [("/tmp/reference.wav.denoised.wav", "/tmp/reference.wav.denoised.wav", prompt_text)],
+        )
+        self.assertEqual(len(cached_gen_calls), 2)
+        self.assertEqual(cached_gen_calls[0]["target_text"], "နမူနာ၊ မင်္ဂလာပါ။")
+        self.assertEqual(cached_gen_calls[0]["cfg_value"], 2.4)
+        self.assertEqual(cached_gen_calls[0]["inference_timesteps"], 16)
+        self.assertEqual(
+            cached_gen_calls[0]["retry_badcase_ratio_threshold"], nb.BURMESE_RATIO_THRESHOLD
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

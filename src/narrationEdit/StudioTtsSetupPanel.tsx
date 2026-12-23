@@ -4,6 +4,8 @@ import AthanLabPanel from "../studio/AthanLabPanel";
 import HowardPanel from "../studio/HowardPanel";
 import NarratorVoicePanel, { type NarratorVoiceTask } from "../studio/NarratorVoicePanel";
 import RajPanel from "../studio/RajPanel";
+import VoxCpm2LocalPanel from "../studio/VoxCpm2LocalPanel";
+import VoxCpm2Panel from "../studio/VoxCpm2Panel";
 import {
   isStudioNarrationProvider,
   narrationProviderLabel,
@@ -12,6 +14,11 @@ import {
 import type { SavedCustomVoice } from "../studio/tts/customVoices";
 import type { HowardServerReport } from "../studio/tts/howard/server";
 import type { RajVerificationState } from "../studio/tts/raj/server";
+import type { LocalVoxCpm2ServerReport } from "../studio/tts/voxcpm2/localServer";
+import {
+  DEFAULT_VOXCPM2_OPTIONS,
+  type VoxCpm2SynthesisOptions,
+} from "../studio/tts/voxcpm2/options";
 import { resolveSegmentVoiceProfile, type StudioTtsSetupState } from "./segmentTts";
 
 export interface StudioTtsSetupPanelProps {
@@ -25,6 +32,8 @@ export interface StudioTtsSetupPanelProps {
   onAthanLabVoiceChange: (voiceId: string | null, voiceName: string | null) => void;
   onAthanLabReadyChange: (ready: boolean, reason: string | null, configured: boolean) => void;
   onHowardServerChange: (report: HowardServerReport) => void;
+  onVoxCpm2LocalServerChange?: (report: LocalVoxCpm2ServerReport) => void;
+  onVoxCpm2OptionsChange?: (options: VoxCpm2SynthesisOptions) => void;
   onRajVerificationChange?: (state: RajVerificationState) => void;
   onSelectedVoiceChange: (voice: SavedCustomVoice | null) => void;
   onVoiceTaskChange: (task: NarratorVoiceTask) => void;
@@ -51,6 +60,8 @@ export default function StudioTtsSetupPanel({
   onAthanLabVoiceChange,
   onAthanLabReadyChange,
   onHowardServerChange,
+  onVoxCpm2LocalServerChange,
+  onVoxCpm2OptionsChange,
   onRajVerificationChange,
   onSelectedVoiceChange,
   onVoiceTaskChange,
@@ -58,6 +69,8 @@ export default function StudioTtsSetupPanel({
 }: StudioTtsSetupPanelProps) {
   const [expanded, setExpanded] = useState(false);
   const resolved = resolveSegmentVoiceProfile(setup);
+  const voxCpm2Options = setup.voxCpm2Options ?? DEFAULT_VOXCPM2_OPTIONS;
+  const isVoxCpm2 = setup.provider === "voxcpm2" || setup.provider === "voxcpm2-local";
 
   const summary = resolved.ok
     ? `${narrationProviderLabel(setup.provider)} · ${resolved.voiceLabel}`
@@ -104,6 +117,7 @@ export default function StudioTtsSetupPanel({
           <option value="pocket">English · Pocket-TTS</option>
           <option value="athanlab">မြန်မာ · AthanLab (your API key)</option>
           <option value="howard">မြန်မာ · Howard (on-device)</option>
+          <option value="voxcpm2-local">မြန်မာ / 30 langs · VoxCPM2 (on-device)</option>
           {setup.burmeseVoxCpm2Enabled ? (
             <option value="voxcpm2">မြန်မာ · VoxCPM2 (Modal)</option>
           ) : null}
@@ -127,9 +141,27 @@ export default function StudioTtsSetupPanel({
           />
         ) : null}
 
+        {setup.provider === "voxcpm2-local" && onVoxCpm2LocalServerChange ? (
+          <VoxCpm2LocalPanel
+            disabled={disabled || voiceTask.busy !== null}
+            onServerChange={onVoxCpm2LocalServerChange}
+          />
+        ) : null}
+
+        {isVoxCpm2 && onVoxCpm2OptionsChange ? (
+          <VoxCpm2Panel
+            options={voxCpm2Options}
+            disabled={disabled || voiceTask.busy !== null}
+            selectedVoiceHasTranscript={Boolean(setup.narratorVoice?.transcript?.trim())}
+            onChange={onVoxCpm2OptionsChange}
+          />
+        ) : null}
+
         <NarratorVoicePanel
           provider={setup.provider}
           disabled={disabled}
+          voxCpm2Options={voxCpm2Options}
+          voxCpm2LocalModelId={setup.voxCpm2LocalServer?.modelId ?? null}
           onSelectedVoiceChange={onSelectedVoiceChange}
           onTaskChange={onVoiceTaskChange}
           onError={onError}

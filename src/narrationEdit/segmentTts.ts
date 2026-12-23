@@ -22,6 +22,12 @@ import {
   requireVoiceProfile,
   type VoiceProfile,
 } from "../studio/tts/profiles";
+import {
+  VOXCPM2_LOCAL_SERVER_NOT_REPORTED,
+  type LocalVoxCpm2ServerReport,
+} from "../studio/tts/voxcpm2/localServer";
+import { localVoxCpm2NarrationProfileOf } from "../studio/tts/voxcpm2/localSynth";
+import type { VoxCpm2SynthesisOptions } from "../studio/tts/voxcpm2/options";
 import { VOXCPM2_MAX_SEED } from "../studio/tts/voxcpm2Protocol";
 import type { ReplacementAudio } from "./narrationSegments";
 import {
@@ -53,6 +59,8 @@ export interface StudioTtsSetupState {
   athanLabAvailable: boolean;
   athanLab: AthanLabSetupState;
   howardServer: HowardServerReport;
+  voxCpm2LocalServer?: LocalVoxCpm2ServerReport;
+  voxCpm2Options?: VoxCpm2SynthesisOptions;
   narratorVoice: SavedCustomVoice | null;
   /** Optional provider-agnostic Raj 0.6B verification state (off when omitted). */
   rajVerification?: RajVerificationState;
@@ -96,11 +104,48 @@ export function resolveSegmentVoiceProfile(setup: StudioTtsSetupState): Resolved
         reason: `Burmese VoxCPM2 requires a ${MIN_VOXCPM2_REFERENCE_SECONDS}–${MAX_SAMPLE_SECONDS}s narrator reference voice.`,
       };
     }
-    return {
-      ok: true,
-      profile: modalVoxCpm2BurmeseProfileOf(narratorVoice),
-      voiceLabel: narratorVoice.name,
-    };
+    try {
+      return {
+        ok: true,
+        profile: modalVoxCpm2BurmeseProfileOf(narratorVoice, setup.voxCpm2Options),
+        voiceLabel: narratorVoice.name,
+      };
+    } catch (error) {
+      return {
+        ok: false,
+        reason: error instanceof Error ? error.message : "VoxCPM2 narrator setup is incomplete.",
+      };
+    }
+  }
+
+  if (provider === "voxcpm2-local") {
+    const localServer = setup.voxCpm2LocalServer ?? VOXCPM2_LOCAL_SERVER_NOT_REPORTED;
+    if (!localServer.reachable) {
+      return {
+        ok: false,
+        reason:
+          localServer.reason ??
+          VOXCPM2_LOCAL_SERVER_NOT_REPORTED.reason ??
+          "Local VoxCPM2 server is unreachable.",
+      };
+    }
+    try {
+      const profile = localVoxCpm2NarrationProfileOf(
+        narratorVoice,
+        localServer,
+        setup.voxCpm2Options,
+      );
+      return {
+        ok: true,
+        profile,
+        voiceLabel: narratorVoice?.name ?? "VoxCPM2 reference",
+      };
+    } catch (error) {
+      return {
+        ok: false,
+        reason: error instanceof Error ? error.message : "VoxCPM2 narrator setup is incomplete.",
+      };
+    }
   }
 
   if (provider === "athanlab") {
@@ -188,7 +233,10 @@ export async function synthesizeSegmentTake({
   }
 
   const language = narrationLanguageOf(setup.provider);
-  const speechText = speechTextOf(trimmed.split(/\s+/), narrationLexiconFor(language));
+  const speechText = speechTextOf(
+    trimmed.split(/\s+/),
+    narrationLexiconFor(language, setup.provider),
+  );
   const audioVerifier = audioVerifierOf(setup.rajVerification);
   const synthProvider = createDialogSynthProvider(resolved.profile, seed, onPhase, audioVerifier);
 

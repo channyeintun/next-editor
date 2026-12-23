@@ -1,5 +1,6 @@
 import { fetchPublishedDeck } from "../googleSlides/fetchPublishedDeck";
 import { sha256Hex, sha256HexOfJson } from "./hash";
+import type { StudioNarrationProvider } from "./narrationLanguage";
 import type { StudioPlan } from "./plan";
 import { compileLessonScript } from "./script/compile";
 import { resolveScriptSlides } from "./script/googleSlides";
@@ -27,6 +28,7 @@ import { requireVoiceProfile, ttsRequestHash, type VoiceProfile } from "./tts/pr
 import { levelNarrationDialogs, NARRATION_LEVELING } from "./tts/loudness";
 import type { DialogAudioVerifier } from "./tts/raj/audioVerifier";
 import type { DialogSynthProvider } from "./tts/synthProvider";
+import { VOXCPM2_MAX_BATCH_ITEMS } from "./tts/voxcpm2/protocol";
 import { stitchPcmSegments, validateDialogWav } from "./tts/wav";
 
 /**
@@ -187,6 +189,21 @@ interface ScriptNarration {
   lexicon: PronunciationLexicon;
 }
 
+function studioProviderOfProfile(profile: VoiceProfile): StudioNarrationProvider {
+  switch (profile.providerId) {
+    case "pocket-tts-web":
+      return "pocket";
+    case "athanlab":
+      return "athanlab";
+    case "howard-local":
+      return "howard";
+    case "voxcpm2-modal":
+      return "voxcpm2";
+    case "voxcpm2-local":
+      return "voxcpm2-local";
+  }
+}
+
 function scriptNarrationOf(
   script: LessonScript,
   { onPhase, voiceProfile, audioVerifier }: InPageDirectorOptions,
@@ -198,7 +215,7 @@ function scriptNarrationOf(
     provider: providerFor(profile, script.build.seed, onPhase, audioVerifier),
     extracted,
     dialogs: splitIntoDialogs(extracted),
-    lexicon: narrationLexiconFor(script.lesson.locale),
+    lexicon: narrationLexiconFor(script.lesson.locale, studioProviderOfProfile(profile)),
   };
 }
 
@@ -278,7 +295,7 @@ function synthesisPhaseOf(index: number, count: number): string {
  */
 function missSynthesizerOf(provider: DialogSynthProvider, onPhase?: (phase: string) => void) {
   let providerLoaded = false;
-  return async (request: DialogRequest, dialogPhase: string) => {
+  const ensureLoaded = async (dialogPhase: string) => {
     if (!providerLoaded) {
       onPhase?.("tts-model");
       await provider.preload();
@@ -286,7 +303,44 @@ function missSynthesizerOf(provider: DialogSynthProvider, onPhase?: (phase: stri
       // The load reports its own sub-phases; put this dialog's progress back.
       onPhase?.(dialogPhase);
     }
-    return synthesizeTake(provider, request.speechText, request.displayText, request.label);
+  };
+  return {
+    single: async (request: DialogRequest, dialogPhase: string) => {
+      await ensureLoaded(dialogPhase);
+      return synthesizeTake(provider, request.speechText, request.displayText, request.label);
+    },
+    batch: async (requests: readonly DialogRequest[], dialogPhase: string) => {
+      await ensureLoaded(dialogPhase);
+      let raws: CachedDialogWav[];
+      try {
+        raws = await provider.synthesizeBatch!(
+          requests.map((r) => r.speechText),
+          requests.map((r) => r.displayText),
+        );
+      } catch (error) {
+        const label =
+          requests.length === 1
+            ? requests[0].label
+            : `${requests[0].label}–${requests[requests.length - 1].label}`;
+        throw new Error(`Narration ${label}: ${errorMessageOf(error)}`, { cause: error });
+      }
+      if (raws.length !== requests.length) {
+        throw new Error(
+          `Narration ${requests[0].label}: batch synthesizer returned ${raws.length} takes for ${requests.length} dialogs`,
+        );
+      }
+      return requests.map((request, idx) => {
+        const raw = raws[idx];
+        try {
+          return { raw, take: preparedTakeOf(provider, raw) };
+        } catch (error) {
+          throw new Error(
+            `Narration ${request.label}: synthesized audio is unusable — ${errorMessageOf(error)}`,
+            { cause: error },
+          );
+        }
+      });
+    },
   };
 }
 
@@ -338,6 +392,55 @@ export async function synthesizeNarrationAhead(
 
   const synthesizeMiss = missSynthesizerOf(provider, onPhase);
   let synthesizedCount = 0;
+
+  if (provider.synthesizeBatch) {
+    let pending: { index: number; request: DialogRequest }[] = [];
+    const flushBatch = async (): Promise<NarrationAheadResult | null> => {
+      if (pending.length === 0) return null;
+      const chunk = pending;
+      pending = [];
+      const phase = synthesisPhaseOf(chunk[0].index, dialogs.length);
+      onPhase?.(phase);
+      const results =
+        chunk.length === 1
+          ? [await synthesizeMiss.single(chunk[0].request, phase)]
+          : await synthesizeMiss.batch(
+              chunk.map((item) => item.request),
+              phase,
+            );
+      for (let j = 0; j < chunk.length; j += 1) {
+        await putCachedDialogWav(chunk[j].request.requestHash, results[j].raw, onCacheUnavailable);
+        synthesizedCount += 1;
+        const unavailable = cacheUnavailable();
+        if (unavailable) return unavailable;
+      }
+      return null;
+    };
+
+    for (let i = 0; i < dialogs.length; i++) {
+      if (isCancelled?.()) {
+        return { outcome: "cancelled" };
+      }
+      const request = await dialogRequestOf(narration, i);
+      const cached = await hasCachedDialogWav(request.requestHash, onCacheUnavailable);
+      const unavailable = cacheUnavailable();
+      if (unavailable) return unavailable;
+      if (!cached) {
+        pending.push({ index: i, request });
+        if (pending.length >= VOXCPM2_MAX_BATCH_ITEMS) {
+          const stopped = await flushBatch();
+          if (stopped) return stopped;
+        }
+      }
+    }
+    if (isCancelled?.()) {
+      return { outcome: "cancelled" };
+    }
+    const stopped = await flushBatch();
+    if (stopped) return stopped;
+    return { outcome: "ready", dialogCount: dialogs.length, synthesizedCount };
+  }
+
   for (let i = 0; i < dialogs.length; i++) {
     if (isCancelled?.()) {
       return { outcome: "cancelled" };
@@ -348,7 +451,7 @@ export async function synthesizeNarrationAhead(
     const cached = await hasCachedDialogWav(request.requestHash, onCacheUnavailable);
     // A failed lookup is not a miss to pay for: the take could not be kept either.
     if (!cached && !cacheUnavailable()) {
-      const synthesized = await synthesizeMiss(request, phase);
+      const synthesized = await synthesizeMiss.single(request, phase);
       await putCachedDialogWav(request.requestHash, synthesized.raw, onCacheUnavailable);
       synthesizedCount += 1;
     }
@@ -396,10 +499,15 @@ export async function buildPlanFromScript(
   };
   let synthesizedCount = 0;
   const synthesizeMiss = missSynthesizerOf(provider, onPhase);
+  const requests: DialogRequest[] = [];
+  const resolvedTakes: (DialogTake | null)[] = Array.from({ length: dialogs.length }, () => null);
+  const missingIndices: number[] = [];
+
   for (let i = 0; i < dialogs.length; i++) {
     const phase = synthesisPhaseOf(i, dialogs.length);
     onPhase?.(phase);
     const request = await dialogRequestOf(narration, i);
+    requests.push(request);
     const { requestHash, label } = request;
     dialogHashes.push(requestHash);
     labels.push(label);
@@ -455,18 +563,41 @@ export async function buildPlanFromScript(
       }
     }
     if (!take) {
-      const synthesized = await synthesizeMiss(request, phase);
-      // The cache keeps the take as synthesized; preparing it happens on every
-      // build, like the leveling below, so a change to a provider's
-      // preparation never invalidates paid or slow synthesis. A frame-capped
-      // take is cached too: Pocket is seeded and deterministic, so
-      // synthesizing the same request again reproduces the same audio and
-      // would only cost time. The flag travels with the entry, so the warning
-      // repeats on every render until the dialog's text changes.
-      await putCachedDialogWav(requestHash, synthesized.raw, onCacheUnavailable);
-      take = synthesized.take;
-      synthesizedCount += 1;
+      if (provider.synthesizeBatch) {
+        missingIndices.push(i);
+      } else {
+        const synthesized = await synthesizeMiss.single(request, phase);
+        await putCachedDialogWav(requestHash, synthesized.raw, onCacheUnavailable);
+        take = synthesized.take;
+        synthesizedCount += 1;
+      }
     }
+    resolvedTakes[i] = take;
+  }
+
+  if (provider.synthesizeBatch && missingIndices.length > 0) {
+    for (let start = 0; start < missingIndices.length; start += VOXCPM2_MAX_BATCH_ITEMS) {
+      const indices = missingIndices.slice(start, start + VOXCPM2_MAX_BATCH_ITEMS);
+      const chunkRequests = indices.map((idx) => requests[idx]);
+      const phase = synthesisPhaseOf(indices[0], dialogs.length);
+      onPhase?.(phase);
+      const synthesizedList =
+        chunkRequests.length === 1
+          ? [await synthesizeMiss.single(chunkRequests[0], phase)]
+          : await synthesizeMiss.batch(chunkRequests, phase);
+      for (let j = 0; j < indices.length; j += 1) {
+        const idx = indices[j];
+        const synthesized = synthesizedList[j];
+        await putCachedDialogWav(requests[idx].requestHash, synthesized.raw, onCacheUnavailable);
+        resolvedTakes[idx] = synthesized.take;
+        synthesizedCount += 1;
+      }
+    }
+  }
+
+  for (let i = 0; i < dialogs.length; i++) {
+    const take = resolvedTakes[i]!;
+    const label = labels[i];
     if (take.hitFrameCap) {
       synthesisWarnings.push(
         `${capitalize(label)} ran to the speech engine's length limit without the model ending the sentence — listen for run-on or cut-off audio, and reword or split that sentence if it sounds wrong`,

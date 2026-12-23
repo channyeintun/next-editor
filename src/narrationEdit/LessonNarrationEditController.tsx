@@ -46,6 +46,15 @@ import {
   type RajVerificationState,
 } from "../studio/tts/raj/server";
 import {
+  VOXCPM2_LOCAL_SERVER_NOT_REPORTED,
+  type LocalVoxCpm2ServerReport,
+} from "../studio/tts/voxcpm2/localServer";
+import {
+  equalVoxCpm2Options,
+  readStoredVoxCpm2Options,
+  type VoxCpm2SynthesisOptions,
+} from "../studio/tts/voxcpm2/options";
+import {
   readStoredNarrationProvider,
   storeNarrationProvider,
 } from "../studio/tts/providerPreference";
@@ -339,6 +348,11 @@ export default function LessonNarrationEditController({
   const [provider, setProvider] = useState<StudioNarrationProvider>(readStoredNarrationProvider);
   const [athanLab, setAthanLab] = useState<AthanLabSetupState>(ATHANLAB_SETUP_INITIAL);
   const [howardServer, setHowardServer] = useState<HowardServerReport>(HOWARD_SERVER_NOT_REPORTED);
+  const [voxCpm2LocalServer, setVoxCpm2LocalServer] = useState<LocalVoxCpm2ServerReport>(
+    VOXCPM2_LOCAL_SERVER_NOT_REPORTED,
+  );
+  const [voxCpm2Options, setVoxCpm2Options] =
+    useState<VoxCpm2SynthesisOptions>(readStoredVoxCpm2Options);
   const [rajVerification, setRajVerification] = useState<RajVerificationState>(
     initialRajVerificationState,
   );
@@ -404,6 +418,8 @@ export default function LessonNarrationEditController({
     athanLabAvailable: studioCapabilities.athanlab,
     athanLab,
     howardServer,
+    voxCpm2LocalServer,
+    voxCpm2Options,
     narratorVoice,
     rajVerification,
   };
@@ -415,6 +431,7 @@ export default function LessonNarrationEditController({
     storeNarrationProvider(next);
     if (next === "athanlab") setAthanLab(ATHANLAB_SETUP_INITIAL);
     if (next === "howard") setHowardServer(HOWARD_SERVER_NOT_REPORTED);
+    if (next === "voxcpm2-local") setVoxCpm2LocalServer(VOXCPM2_LOCAL_SERVER_NOT_REPORTED);
   };
 
   const reportAthanLabVoice = (voiceId: string | null, voiceName: string | null) => {
@@ -443,6 +460,20 @@ export default function LessonNarrationEditController({
         ? current
         : report,
     );
+  };
+
+  const reportVoxCpm2LocalServer = (report: LocalVoxCpm2ServerReport) => {
+    setVoxCpm2LocalServer((current) =>
+      current.modelId === report.modelId &&
+      current.reachable === report.reachable &&
+      current.reason === report.reason
+        ? current
+        : report,
+    );
+  };
+
+  const reportVoxCpm2Options = (next: VoxCpm2SynthesisOptions) => {
+    setVoxCpm2Options((current) => (equalVoxCpm2Options(current, next) ? current : next));
   };
 
   const reportRajVerification = (next: RajVerificationState) => {
@@ -1140,6 +1171,8 @@ export default function LessonNarrationEditController({
             onAthanLabVoiceChange={reportAthanLabVoice}
             onAthanLabReadyChange={reportAthanLabReadiness}
             onHowardServerChange={reportHowardServer}
+            onVoxCpm2LocalServerChange={reportVoxCpm2LocalServer}
+            onVoxCpm2OptionsChange={reportVoxCpm2Options}
             onRajVerificationChange={reportRajVerification}
             onSelectedVoiceChange={setNarratorVoice}
             onVoiceTaskChange={reportVoiceTask}

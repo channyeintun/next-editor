@@ -214,6 +214,8 @@ export default ({ mode }: { mode: string }) => {
         "scripts/studio-driver/**/*.{test,spec}.ts",
         // The hand-run check of real recordings: its table, hash and cleanup.
         "scripts/recordings-check/**/*.{test,spec}.ts",
+        // LoRA dataset preparation and WAV header validation for VoxCPM2.
+        "scripts/prepare-voxcpm2-lora-dataset.test.ts",
         // infra/worker/** deliberately excluded: it runs in the Workers runtime,
         // not a browser — that side is tested against real wrangler dev + local
         // D1/R2 (see docs/progress.md), not jsdom.

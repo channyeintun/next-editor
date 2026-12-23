@@ -75,14 +75,14 @@ describe("the Colab narration notebook", () => {
     expect(hostedCallDrift(HOSTED)).toEqual([]);
 
     const tuned = HOSTED.replace(
-      "inference_timesteps=INFERENCE_TIMESTEPS,",
-      "inference_timesteps=INFERENCE_TIMESTEPS,\n                normalize=True,",
-    ).replace("optimize=False,", "optimize=True,");
+      "inference_timesteps=inference_timesteps,",
+      "inference_timesteps=inference_timesteps,\n                normalize=True,",
+    ).replace("optimize=OPTIMIZE_MODEL,", "optimize=True,");
     expect(tuned).not.toBe(HOSTED);
     const drift = hostedCallDrift(tuned);
     expect(drift).toHaveLength(2);
-    expect(drift[0]).toMatch(/^generate: hosted \(.*normalize=True\) ≠ notebook/);
-    expect(drift[1]).toMatch(/^from_pretrained: hosted \(.*optimize=True\) ≠ notebook/);
+    expect(drift[0]).toMatch(/^generate: hosted \(.*normalize=True.*\) ≠ notebook/);
+    expect(drift[1]).toMatch(/^from_pretrained: hosted \(.*optimize=True.*\) ≠ notebook/);
     expect(() => constantsCell(tuned)).toThrow("disagree");
   });
 

@@ -99,6 +99,61 @@ export function wrapProviderWithVerifier(
 ): DialogSynthProvider {
   const maxAttempts = provider.synthesizeAttempt ? MAX_DIALOG_VERIFY_ATTEMPTS : 1;
 
+  const verifyOrRetryOne = async (
+    initialTake: CachedDialogWav,
+    speechText: string,
+    displayText: string | undefined,
+  ): Promise<CachedDialogWav> => {
+    let bestTake: CachedDialogWav = initialTake;
+    let bestResult: RajVerificationResult | null = null;
+
+    for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
+      const raw =
+        attempt === 0 || !provider.synthesizeAttempt
+          ? initialTake
+          : await provider.synthesizeAttempt(speechText, attempt);
+
+      const prepared = provider.prepareTake(raw.wav);
+      let decoded: ReturnType<typeof decodeWavPcm16>;
+      try {
+        decoded = decodeWavPcm16(prepared);
+      } catch {
+        // Let the caller's WAV validator reject malformed audio with its exact diagnostic.
+        return raw;
+      }
+      if (decoded.sampleRate !== provider.sampleRate) {
+        return raw;
+      }
+      const verification = await verifier.verifyPcm(
+        decoded.pcm,
+        decoded.sampleRate,
+        speechText,
+        displayText,
+      );
+
+      if (verification.passed) {
+        return {
+          wav: raw.wav,
+          hitFrameCap: raw.hitFrameCap,
+          verifiedBy: verifier.verifierKey,
+        };
+      }
+
+      if (!bestResult || verification.cer < bestResult.cer) {
+        bestTake = raw;
+        bestResult = verification;
+      }
+    }
+
+    const warning = verifier.formatWarning(bestResult!);
+    return {
+      wav: bestTake.wav,
+      hitFrameCap: bestTake.hitFrameCap,
+      verifiedBy: verifier.verifierKey,
+      verificationWarning: warning,
+    };
+  };
+
   return {
     sampleRate: provider.sampleRate,
     mimeType: provider.mimeType,
@@ -112,56 +167,23 @@ export function wrapProviderWithVerifier(
       await provider.preload();
     },
     async synthesize(speechText, displayText) {
-      let bestTake: CachedDialogWav | null = null;
-      let bestResult: RajVerificationResult | null = null;
-
-      for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
-        const raw =
-          attempt === 0 || !provider.synthesizeAttempt
-            ? await provider.synthesize(speechText, displayText)
-            : await provider.synthesizeAttempt(speechText, attempt);
-
-        const prepared = provider.prepareTake(raw.wav);
-        let decoded: ReturnType<typeof decodeWavPcm16>;
-        try {
-          decoded = decodeWavPcm16(prepared);
-        } catch {
-          // Let the caller's WAV validator reject malformed audio with its exact diagnostic.
-          return raw;
-        }
-        if (decoded.sampleRate !== provider.sampleRate) {
-          return raw;
-        }
-        const verification = await verifier.verifyPcm(
-          decoded.pcm,
-          decoded.sampleRate,
-          speechText,
-          displayText,
-        );
-
-        if (verification.passed) {
-          const verified: CachedDialogWav = {
-            wav: raw.wav,
-            hitFrameCap: raw.hitFrameCap,
-            verifiedBy: verifier.verifierKey,
-          };
-          return verified;
-        }
-
-        if (!bestResult || verification.cer < bestResult.cer) {
-          bestTake = raw;
-          bestResult = verification;
-        }
-      }
-
-      const chosen = bestTake!;
-      const warning = verifier.formatWarning(bestResult!);
-      return {
-        wav: chosen.wav,
-        hitFrameCap: chosen.hitFrameCap,
-        verifiedBy: verifier.verifierKey,
-        verificationWarning: warning,
-      };
+      const initial = await provider.synthesize(speechText, displayText);
+      return verifyOrRetryOne(initial, speechText, displayText);
     },
+    ...(provider.synthesizeBatch
+      ? {
+          synthesizeBatch: async (
+            speechTexts: readonly string[],
+            displayTexts?: readonly (string | undefined)[],
+          ) => {
+            const rawTakes = await provider.synthesizeBatch!(speechTexts, displayTexts);
+            const verified: CachedDialogWav[] = [];
+            for (let i = 0; i < rawTakes.length; i += 1) {
+              verified.push(await verifyOrRetryOne(rawTakes[i], speechTexts[i], displayTexts?.[i]));
+            }
+            return verified;
+          },
+        }
+      : {}),
   };
 }

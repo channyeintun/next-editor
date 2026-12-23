@@ -1,4 +1,4 @@
-import { isBurmeseLocale } from "../narrationLanguage";
+import { isBurmeseLocale, type StudioNarrationProvider } from "../narrationLanguage";
 
 /**
  * Versioned pronunciation lexicon (docs/agent-lesson-production.md §6):
@@ -122,7 +122,25 @@ const BURMESE_RESPELLINGS: PronunciationLexicon = {
   },
 };
 
-/** The lexicon a lesson's narration is spoken with, by its locale. */
-export function narrationLexiconFor(locale: string): PronunciationLexicon {
-  return isBurmeseLocale(locale) ? BURMESE_RESPELLINGS : LEXICON_V1;
+/** No-op lexicon for multilingual VoxCPM2 narration outside Burmese (speaks natural text as written). */
+export const IDENTITY_LEXICON: PronunciationLexicon = {
+  version: 1,
+  entries: {},
+};
+
+function isEnglishLocale(locale: string): boolean {
+  const normalized = locale.trim().toLowerCase().replaceAll("_", "-");
+  return normalized === "en" || normalized.startsWith("en-");
+}
+
+/** The lexicon a lesson's narration is spoken with, by its locale and optional provider. */
+export function narrationLexiconFor(
+  locale: string,
+  provider?: StudioNarrationProvider,
+): PronunciationLexicon {
+  if (isBurmeseLocale(locale)) return BURMESE_RESPELLINGS;
+  if (isEnglishLocale(locale)) {
+    return provider === "voxcpm2" || provider === "voxcpm2-local" ? IDENTITY_LEXICON : LEXICON_V1;
+  }
+  return IDENTITY_LEXICON;
 }

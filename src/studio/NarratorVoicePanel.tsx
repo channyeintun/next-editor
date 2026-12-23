@@ -13,6 +13,7 @@ import {
   MIN_VOXCPM2_REFERENCE_SECONDS,
   prepareVoiceSample,
   saveCustomVoice,
+  updateCustomVoiceTranscript,
   type SavedCustomVoice,
   VOICE_SAMPLE_RATE,
 } from "./tts/customVoices";
@@ -21,7 +22,15 @@ import { synthesizeHowardWav } from "./tts/howardSynth";
 import { type LessonClip, saveLessonClipVoice } from "./tts/lessonVoiceClip";
 import { synthesizeModalVoxCpm2Wav } from "./tts/modalVoxCpm2Synth";
 import { synthesizePocketWav } from "./tts/pocketSynth";
-import { customVoiceProfileOf, modalVoxCpm2BurmeseProfileOf } from "./tts/profiles";
+import {
+  customVoiceProfileOf,
+  localVoxCpm2ProfileOf,
+  modalVoxCpm2BurmeseProfileOf,
+} from "./tts/profiles";
+import { rajServerUrl, transcribeWithRaj } from "./tts/raj/server";
+import { synthesizeLocalVoxCpm2Wav } from "./tts/voxcpm2/localSynth";
+import { BURMESE_CALIBRATION_SENTENCE, type VoxCpm2SynthesisOptions } from "./tts/voxcpm2/options";
+import { floatTo16BitPcm } from "./tts/wav";
 
 /**
  * The narrator voice library inside the Studio render panel. Narrator
@@ -52,6 +61,10 @@ export interface NarratorVoicePanelProps {
   provider: StudioNarrationProvider;
   /** A render is running. */
   disabled: boolean;
+  /** Active VoxCPM2 synthesis options (for previews when provider is VoxCPM2). */
+  voxCpm2Options?: VoxCpm2SynthesisOptions;
+  /** Active local VoxCPM2 server model ID (for local VoxCPM2 voice previews). */
+  voxCpm2LocalModelId?: string | null;
   /**
    * The voice dialogs are synthesized with, or null for the script default.
    * Reported once the library has been read, and on every change after.
@@ -94,7 +107,7 @@ async function runVoiceTask(
  * of it, or null for one that works without a reference.
  */
 function referenceSecondsOf(provider: StudioNarrationProvider): number | null {
-  if (provider === "voxcpm2") return MIN_VOXCPM2_REFERENCE_SECONDS;
+  if (provider === "voxcpm2" || provider === "voxcpm2-local") return MIN_VOXCPM2_REFERENCE_SECONDS;
   if (provider === "howard") return HOWARD_MIN_REFERENCE_SECONDS;
   return null;
 }
@@ -111,15 +124,31 @@ async function prepareAndSaveVoice(
   bytes: ArrayBuffer,
   name: string,
   provider: StudioNarrationProvider,
+  transcript?: string,
 ): Promise<SavedCustomVoice> {
   const samples = await prepareVoiceSample(bytes);
   const referenceSeconds = referenceSecondsOf(provider);
   if (referenceSeconds !== null && samples.length < referenceSeconds * VOICE_SAMPLE_RATE) {
     throw new Error(
-      `Burmese narration requires at least ${referenceSeconds}s of clear reference speech`,
+      `Reference narration requires at least ${referenceSeconds}s of clear reference speech`,
     );
   }
-  return saveCustomVoice(name, samples);
+  return transcript !== undefined
+    ? saveCustomVoice(name, samples, transcript)
+    : saveCustomVoice(name, samples);
+}
+
+/** Transcribe a saved reference clip locally with Raj 0.6B and persist its transcript. */
+async function transcribeVoiceWithRaj(voice: SavedCustomVoice): Promise<SavedCustomVoice> {
+  const transcript = await transcribeWithRaj(
+    rajServerUrl(),
+    floatTo16BitPcm(voice.samples),
+    voice.sampleRate,
+  );
+  if (!transcript.trim()) {
+    throw new Error("Raj 0.6B returned an empty transcript for this reference voice");
+  }
+  return updateCustomVoiceTranscript(voice.id, transcript);
 }
 
 const BURMESE_PREVIEW_SENTENCE = "မင်္ဂလာပါ။ ဒီအသံနဲ့ သင်ခန်းစာတစ်လျှောက် တစ်သမတ်တည်း ရှင်းပြပေးပါမယ်။";
@@ -128,25 +157,33 @@ const BURMESE_PREVIEW_SENTENCE = "မင်္ဂလာပါ။ ဒီအသံ
 async function playVoicePreview(
   voice: SavedCustomVoice,
   provider: StudioNarrationProvider,
+  voxCpm2Options?: VoxCpm2SynthesisOptions,
+  voxCpm2LocalModelId?: string | null,
 ): Promise<void> {
   const wav =
     provider === "voxcpm2"
       ? await synthesizeModalVoxCpm2Wav(
-          modalVoxCpm2BurmeseProfileOf(voice),
+          modalVoxCpm2BurmeseProfileOf(voice, voxCpm2Options),
           BURMESE_PREVIEW_SENTENCE,
           1,
         )
-      : provider === "howard"
-        ? await synthesizeHowardWav(
-            { referenceVoiceId: voice.id, referenceVoiceSha256: voice.sampleSha256 },
+      : provider === "voxcpm2-local"
+        ? await synthesizeLocalVoxCpm2Wav(
+            localVoxCpm2ProfileOf(voice, voxCpm2LocalModelId ?? "VoxCPM2-local", voxCpm2Options),
             BURMESE_PREVIEW_SENTENCE,
             1,
           )
-        : await synthesizePocketWav(
-            customVoiceProfileOf(voice),
-            "Hi! This is my cloned voice, reading a quick preview.",
-            1,
-          );
+        : provider === "howard"
+          ? await synthesizeHowardWav(
+              { referenceVoiceId: voice.id, referenceVoiceSha256: voice.sampleSha256 },
+              BURMESE_PREVIEW_SENTENCE,
+              1,
+            )
+          : await synthesizePocketWav(
+              customVoiceProfileOf(voice),
+              "Hi! This is my cloned voice, reading a quick preview.",
+              1,
+            );
   const url = URL.createObjectURL(new Blob([wav.slice() as BlobPart], { type: "audio/wav" }));
   const audio = new Audio(url);
   audio.onended = () => URL.revokeObjectURL(url);
@@ -206,6 +243,8 @@ function discardVoiceTake(take: VoiceTake): void {
 export default function NarratorVoicePanel({
   provider,
   disabled,
+  voxCpm2Options,
+  voxCpm2LocalModelId,
   onSelectedVoiceChange,
   onTaskChange,
   onError,
@@ -219,6 +258,11 @@ export default function NarratorVoicePanel({
   );
   const [voiceBusy, setVoiceBusy] = useState<string | null>(null);
   const [voiceRecording, setVoiceRecording] = useState(false);
+  const [useCalibrationTranscript, setUseCalibrationTranscript] = useState(false);
+  const useCalibrationRef = useRef(false);
+  useCalibrationRef.current = useCalibrationTranscript;
+  const [transcriptDraft, setTranscriptDraft] = useState("");
+  const transcriptInputId = useId();
   const voiceFileInputRef = useRef<HTMLInputElement | null>(null);
   const voiceSelectRef = useRef<HTMLSelectElement | null>(null);
   const voiceTakeRef = useRef<VoiceTake | null>(null);
@@ -255,9 +299,14 @@ export default function NarratorVoicePanel({
 
   const selectedVoice = customVoices.find((voice) => voice.id === voiceChoice) ?? null;
   const selectedVoiceId = selectedVoice?.id ?? null;
+  const selectedVoiceTranscript = selectedVoice?.transcript ?? "";
   useEffect(() => {
     if (voicesLoaded) onSelectedVoiceChange(selectedVoice);
-  }, [selectedVoiceId, voicesLoaded]);
+  }, [selectedVoiceId, selectedVoiceTranscript, voicesLoaded]);
+
+  useEffect(() => {
+    setTranscriptDraft(selectedVoiceTranscript);
+  }, [selectedVoiceId, selectedVoiceTranscript]);
 
   useEffect(() => {
     onTaskChange({ busy: voiceBusy, recording: voiceRecording });
@@ -270,6 +319,7 @@ export default function NarratorVoicePanel({
     lessonPickerButtonRef.current?.focus();
   }, [lessonPickerOpen, voiceBusy]);
 
+  const isVoxCpm2 = provider === "voxcpm2" || provider === "voxcpm2-local";
   const referenceSeconds = referenceSecondsOf(provider);
   const needsReference = referenceSeconds !== null;
   const selectedVoiceIsReferenceReady =
@@ -289,10 +339,34 @@ export default function NarratorVoicePanel({
       chooseVoice(voice.id);
     });
 
-  const saveVoiceFromAudio = (bytes: ArrayBuffer, suggestedName: string) =>
+  const saveVoiceFromAudio = (bytes: ArrayBuffer, suggestedName: string, transcript?: string) =>
     storeVoice("Preparing the sample (24 kHz mono)…", () =>
-      prepareAndSaveVoice(bytes, suggestedName, provider),
+      prepareAndSaveVoice(bytes, suggestedName, provider, transcript),
     );
+
+  const saveTranscript = () => {
+    if (!selectedVoice) return;
+    const voiceId = selectedVoice.id;
+    void runVoiceTask(setVoiceBusy, onError, "Saving reference transcript…", async () => {
+      await updateCustomVoiceTranscript(voiceId, transcriptDraft);
+      setCustomVoices(await listCustomVoices());
+    });
+  };
+
+  const autoTranscribeWithRaj = () => {
+    if (!selectedVoice) return;
+    const target = selectedVoice;
+    void runVoiceTask(
+      setVoiceBusy,
+      onError,
+      `Transcribing "${target.name}" with Raj 0.6B…`,
+      async () => {
+        const updated = await transcribeVoiceWithRaj(target);
+        setTranscriptDraft(updated.transcript ?? "");
+        setCustomVoices(await listCustomVoices());
+      },
+    );
+  };
 
   const closeLessonPicker = () => {
     setLessonPickerOpen(false);
@@ -333,7 +407,13 @@ export default function NarratorVoicePanel({
         setVoiceRecording(false);
         void audio
           .arrayBuffer()
-          .then((bytes) => saveVoiceFromAudio(bytes, "My voice"))
+          .then((bytes) =>
+            saveVoiceFromAudio(
+              bytes,
+              "My voice",
+              useCalibrationRef.current ? BURMESE_CALIBRATION_SENTENCE : undefined,
+            ),
+          )
           .catch((error: unknown) => onError(messageOf(error)));
       },
     )
@@ -349,7 +429,7 @@ export default function NarratorVoicePanel({
       setVoiceBusy,
       onError,
       `Synthesizing a preview with "${selectedVoice.name}"…`,
-      () => playVoicePreview(selectedVoice, provider),
+      () => playVoicePreview(selectedVoice, provider, voxCpm2Options, voxCpm2LocalModelId),
     );
   };
 
@@ -492,12 +572,74 @@ export default function NarratorVoicePanel({
       <div role="status">
         {voiceBusy ? <p className="mt-1 text-[12px] text-slate-400">{voiceBusy}</p> : null}
         {voiceRecording ? (
-          <p className="mt-1 text-[12px] text-amber-300">
-            Recording… speak naturally for at least {requiredVoiceSeconds}s; stops automatically at{" "}
-            {MAX_SAMPLE_SECONDS}s.
-          </p>
+          <div className="mt-1 space-y-1">
+            <p className="text-[12px] text-amber-300">
+              Recording… speak naturally for at least {requiredVoiceSeconds}s; stops automatically
+              at {MAX_SAMPLE_SECONDS}s.
+            </p>
+            {isVoxCpm2 ? (
+              <div className="rounded-md border border-slate-700 bg-[#121720] p-2 text-[11px] text-slate-300">
+                <p className="text-slate-400">Optional calibration line (for Ultimate Cloning):</p>
+                <p className="mt-0.5 text-slate-100">{BURMESE_CALIBRATION_SENTENCE}</p>
+                <label className="mt-1 flex items-center gap-1.5 text-slate-300">
+                  <input
+                    type="checkbox"
+                    checked={useCalibrationTranscript}
+                    onChange={(event) => setUseCalibrationTranscript(event.target.checked)}
+                    className="size-3 accent-sky-500"
+                  />
+                  Save this line as the voice&apos;s transcript
+                </label>
+              </div>
+            ) : null}
+          </div>
         ) : null}
       </div>
+      {isVoxCpm2 && selectedVoice ? (
+        <div className="mt-2 space-y-1 rounded-md border border-slate-700/80 bg-[#121720] p-2 text-[12px]">
+          <label
+            htmlFor={transcriptInputId}
+            className="block text-[11px] font-bold uppercase tracking-[0.04em] text-slate-400"
+          >
+            Reference transcript (Ultimate Cloning)
+          </label>
+          <textarea
+            id={transcriptInputId}
+            rows={2}
+            value={transcriptDraft}
+            disabled={disabled || voiceBusy !== null || voiceRecording}
+            onChange={(event) => setTranscriptDraft(event.target.value)}
+            placeholder="Exact words spoken in the reference recording…"
+            className="w-full rounded-md border border-slate-600 bg-[#151a22] px-2 py-1 text-[11px] text-slate-200 placeholder:text-slate-500 disabled:opacity-50"
+          />
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              disabled={
+                disabled ||
+                voiceBusy !== null ||
+                voiceRecording ||
+                transcriptDraft.trim() === selectedVoiceTranscript
+              }
+              onClick={saveTranscript}
+              className="shrink-0 rounded-md bg-[#222d3b] px-2 py-1 text-[11px] font-bold uppercase tracking-[0.04em] text-[#8db8ef] transition-colors hover:bg-[#2a3a4d] disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              Save transcript
+              <HoverRing />
+            </button>
+            <button
+              type="button"
+              disabled={disabled || voiceBusy !== null || voiceRecording}
+              onClick={autoTranscribeWithRaj}
+              className="shrink-0 rounded-md bg-[#222d3b] px-2 py-1 text-[11px] font-bold uppercase tracking-[0.04em] text-[#8db8ef] transition-colors hover:bg-[#2a3a4d] disabled:cursor-not-allowed disabled:opacity-50"
+              title="Run local Raj 0.6B ASR (http://127.0.0.1:8081) on this reference clip"
+            >
+              Transcribe with Raj
+              <HoverRing />
+            </button>
+          </div>
+        </div>
+      ) : null}
       {provider === "voxcpm2" ? (
         <p
           className={`mt-1 text-[12px] ${
@@ -506,9 +648,20 @@ export default function NarratorVoicePanel({
         >
           A {MIN_VOXCPM2_REFERENCE_SECONDS}–{MAX_SAMPLE_SECONDS}s narrator reference is required so
           every dialog keeps the same character. The selected sample goes to your private Modal
-          deployment with each narration job, along with the fixed Burmese educator prompt. Modal
-          stores each job's input and keeps its audio for up to 7 days. The LessonScript must use{" "}
-          <span className="font-mono text-slate-300">locale: my-MM</span>.
+          deployment with each narration job. Modal stores each job&apos;s input and keeps its audio
+          for up to 7 days. Supports Burmese (
+          <span className="font-mono text-slate-300">my-MM</span>) and all 30 VoxCPM2 languages.
+        </p>
+      ) : null}
+      {provider === "voxcpm2-local" ? (
+        <p
+          className={`mt-1 text-[12px] ${
+            selectedVoiceIsReferenceReady ? "text-slate-400" : "text-amber-300"
+          }`}
+        >
+          A {MIN_VOXCPM2_REFERENCE_SECONDS}–{MAX_SAMPLE_SECONDS}s narrator reference is required so
+          every dialog keeps the same character on your local VoxCPM2 server. Supports Burmese (
+          <span className="font-mono text-slate-300">my-MM</span>) and all 30 VoxCPM2 languages.
         </p>
       ) : null}
       {provider === "howard" ? (

@@ -7,9 +7,12 @@ import {
   listCustomVoices,
   MAX_SAMPLE_SECONDS,
   MIN_SAMPLE_SECONDS,
+  normalizeVoiceTranscript,
   saveCustomVoice,
+  updateCustomVoiceTranscript,
   VOICE_SAMPLE_RATE,
 } from "./customVoices";
+import { VOXCPM2_MAX_PROMPT_TEXT_CHARS } from "./voxcpm2Protocol";
 
 describe("clampVoiceSamples", () => {
   it("rejects samples shorter than the minimum", () => {
@@ -84,5 +87,25 @@ describe("custom voice store", () => {
     fake.failNextCommit(quota);
 
     await expect(deleteCustomVoice(voice.id)).rejects.toBe(quota);
+  });
+
+  it("saves, updates, and clears optional transcripts with SHA-256 hashes", async () => {
+    const saved = await saveCustomVoice("Narrator", samples(), "  မင်္ဂလာပါ။   စမ်းသပ်ပါတယ်။ ");
+    expect(saved.transcript).toBe("မင်္ဂလာပါ။ စမ်းသပ်ပါတယ်။");
+    expect(saved.transcriptSha256).toMatch(/^[0-9a-f]{64}$/);
+
+    const updated = await updateCustomVoiceTranscript(saved.id, "New transcript.");
+    expect(updated.transcript).toBe("New transcript.");
+    expect(updated.transcriptSha256).not.toBe(saved.transcriptSha256);
+
+    const cleared = await updateCustomVoiceTranscript(saved.id, "   ");
+    expect("transcript" in cleared).toBe(false);
+    expect("transcriptSha256" in cleared).toBe(false);
+  });
+
+  it("rejects transcripts over the VoxCPM2 prompt text limit", () => {
+    expect(() => normalizeVoiceTranscript("a".repeat(VOXCPM2_MAX_PROMPT_TEXT_CHARS + 1))).toThrow(
+      /500 characters or fewer/,
+    );
   });
 });

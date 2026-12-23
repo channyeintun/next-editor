@@ -918,4 +918,26 @@ describe("synthesizeNarrationAhead", () => {
     );
     expect(tts.putCachedDialogWav).toHaveBeenCalledOnce();
   });
+
+  it("batches uncached misses when the provider implements synthesizeBatch", async () => {
+    const synthesizeBatch = vi.fn<
+      (speechTexts: readonly string[]) => Promise<{ wav: Uint8Array; hitFrameCap: boolean }[]>
+    >(async (texts) => texts.map(() => ({ wav: voicedWav(1_200, 48_000), hitFrameCap: false })));
+    tts.voxCpm2SynthProvider.mockImplementationOnce((profile, seed) => ({
+      sampleRate: profile.sampleRate,
+      mimeType: profile.mimeType,
+      seed,
+      preload: async () => undefined,
+      synthesize: async () => ({ wav: voicedWav(1_200, 48_000), hitFrameCap: false }),
+      synthesizeBatch,
+      prepareTake: prepareModalVoxCpm2Take,
+    }));
+
+    const result = await synthesizeNarrationAhead(burmese(), { voiceProfile });
+    expect(result.outcome).toBe("ready");
+    if (result.outcome !== "ready") throw new Error("expected ready");
+    expect(result.synthesizedCount).toBeGreaterThan(1);
+    expect(synthesizeBatch).toHaveBeenCalledOnce();
+    expect(tts.putCachedDialogWav).toHaveBeenCalledTimes(synthesizeBatch.mock.calls[0][0].length);
+  });
 });

@@ -1,31 +1,47 @@
-# Private Burmese narration with VoxCPM2 on Modal
+# Private Burmese & Multilingual narration with VoxCPM2 on Modal
 
 This integration keeps English Studio narration on the existing in-browser
-Pocket-TTS path. Burmese narration uses VoxCPM2 in a Modal workspace and is
-available only when the signed-in user has the
-`studio.burmese-voxcpm2` D1 feature flag.
+Pocket-TTS path while adding VoxCPM2 (48 kHz, 30 languages including Burmese
+`my-MM`) in a private Modal workspace. It is available when the signed-in user
+has the `studio.burmese-voxcpm2` D1 feature flag.
 
-The same narration can be made without the hosted GPU: the studio exports the
-requests, a Colab notebook synthesizes them as a batch, and the studio imports
-the audio. See [colab-voxcpm2-burmese.md](./colab-voxcpm2-burmese.md).
+Two zero-billing alternatives use the exact same VoxCPM2 modes and take hashes:
+
+- **Google Colab batch**: export the requests from Studio, synthesize them as a
+  batch in Colab, and import the FLAC zips back into Studio. See
+  [colab-voxcpm2-burmese.md](./colab-voxcpm2-burmese.md).
+- **On-device local server**: run VoxCPM2 directly on your own CUDA GPU or
+  Apple Silicon Mac (`http://127.0.0.1:8082`) with no Modal billing or cold
+  starts. See [local-voxcpm2.md](./local-voxcpm2.md).
 
 ## Request path
 
 1. `GET /api/studio/capabilities` checks the session, D1 flag, and Modal
-   configuration. The Studio shows `မြန်မာ · VoxCPM2 (Modal)` only when all
-   are present.
-2. The user records or uploads 5–20 seconds of the narrator. Each uncached
-   Burmese dialog posts the text (as written — the English pronunciation
-   lexicon is not applied), seed, and that same PCM16 reference WAV to
-   `POST /api/studio/tts/voxcpm2`.
-3. The Worker rechecks the session and D1 flag and accepts only mono 24 kHz
-   PCM16 reference audio within the duration bound. With Modal proxy-auth
-   headers it then submits a job to the private Modal `jobs` app
-   (`POST /jobs`), which validates the request on a CPU container and spawns
-   the GPU synthesis, and polls that job (`GET /jobs/{id}`) until the audio is
-   ready.
-4. The browser receives PCM16 mono WAV audio and keeps using the existing
-   dialog cache, scheduler, stitcher, captions, and render pipeline.
+   configuration. The Studio shows `VoxCPM2 (Modal · 30 languages)` only when
+   all are present.
+2. The user records or uploads 5–20 seconds of the narrator (and optionally
+   saves or auto-transcribes its exact transcript with local Raj 0.6B for
+   Ultimate Cloning). Uncached dialogs pass through versioned TypeScript text
+   prep (`VOXCPM2_TEXT_PREP_VERSION = 1`, which neutralizes leading `(...)` so
+   spoken parentheses never hijack VoxCPM2's voice-control parser; Python keeps
+   `normalize=False` so `WeTextProcessing` never mangles Burmese). The Studio
+   Director sends up to 8 uncached dialogs per request to
+   `POST /api/studio/tts/voxcpm2/batch` (falling back to single-dialog
+   `POST /api/studio/tts/voxcpm2` on `404` when an older Worker is deployed).
+3. The Worker rechecks the session and D1 flag, validates optional synthesis
+   settings against strict allowlists (`mode`: `v1`/`v2`/`ultimate`, `quality`:
+   `standard`/`hq`, `denoise`: boolean, `promptText` for `ultimate`, `loraId`),
+   and accepts only mono 24 kHz PCM16 reference audio within the 5–20 s bound.
+   With Modal proxy-auth headers it submits a job to the private Modal `jobs`
+   app (`POST /jobs` or `POST /jobs/batch`), which validates on a CPU container
+   and spawns the GPU synthesis, then polls (`GET /jobs/{id}`) until ready.
+4. The GPU worker reuses a pre-encoded `build_prompt_cache` entry per reference
+   clip (optionally denoised once with pre-baked ZipEnhancer), synthesizes with
+   Burmese-aware bad-case bounds on `v2`/`ultimate`, checks each output for
+   NaN/silence/abnormally short audio (with 1 deterministic retry at
+   `(seed + 1) & 0x7fffffff`), and returns 48 kHz PCM16 mono WAV audio.
+5. The browser keeps using the existing dialog cache, scheduler, stitcher,
+   captions, and render pipeline.
 
 ### Why a job, not one request
 
@@ -77,13 +93,23 @@ spawned input over 8 KiB goes there) and keeps each job's result for 7 days so
 a poll can collect it; the function logs neither the text nor the sample. Reusing the recording fixes the speaker
 identity; the server-pinned `burmese-educator-v3` prompt fixes delivery.
 
-The prompt text lives only in `integrations/modal/voxcpm2_tts.py` and is never
-sent by the client. `voiceDesignId` in `src/studio/tts/profiles.ts` carries its
-version into the per-dialog TTS request hash, so the two must be bumped
-together: editing the prompt alone leaves every cached dialog on the old
-delivery, and redeploying Modal alone changes nothing the browser asks for.
+The prompt texts live only in `integrations/modal/voxcpm2_tts.py` (mirrored into
+the Colab notebook by `scripts/build-voxcpm2-colab-notebook.ts`) and are never
+sent by the client. `voiceDesignId` and the optional mode/quality/denoise/LoRA
+fields in `src/studio/tts/profiles.ts` carry the active configuration into the
+per-dialog TTS request hash:
 
-UI visibility is not authorization. Calling the synthesis endpoint directly
+| Mode                                 | Voice design / conditioning                                                     | CFG   | Bad-case ratio                        | Cache compatibility                                  |
+| ------------------------------------ | ------------------------------------------------------------------------------- | ----- | ------------------------------------- | ---------------------------------------------------- |
+| `v1` (Classic Controllable, default) | `burmese-educator-v3` + `reference_wav_path`                                    | `2.0` | default (`6.0`)                       | Identical SHA-256 hashes to earlier Studio releases  |
+| `v2` (Refined Controllable)          | Concise positive `burmese-educator-v4` + `reference_wav_path`                   | `2.4` | `2.5` + dynamic `max_len` for Burmese | Separate hash (new mode)                             |
+| `ultimate` (Ultimate Cloning)        | `reference_wav_path` + `prompt_wav_path` + exact `prompt_text` (no `(...)` tag) | `2.4` | `2.5` + dynamic `max_len` for Burmese | Separate hash (includes `referenceTranscriptSha256`) |
+
+Quality tiers select `inference_timesteps`: `standard` uses `10` (default) and
+`hq` (High Detail) uses `16`. Optional **Denoise reference** runs ZipEnhancer
+once per reference clip and caches the cleaned audio on the worker.
+
+UI visibility is not authorization. Calling the synthesis endpoints directly
 without the D1 flag returns `403`, and the Modal credentials never reach the
 browser.
 
@@ -94,11 +120,23 @@ The deployment pins:
 - `voxcpm==2.0.3`
 - `openbmb/VoxCPM2` revision
   `bffb3df5a29440629464e5e839f4d214c8714c3d`
-- 48 kHz PCM16 WAV, CFG 2.0, and 10 inference steps
-- the `burmese-educator-v3` delivery prompt plus a required 5–20 second
-  per-render narrator reference
-- eager CUDA inference; VoxCPM's `torch.compile` warm-up is disabled because on
-  an L4 cold start it would outlast the Worker's 280 s wait for a job
+- ZipEnhancer weights pre-baked into the image so optional reference denoising
+  needs no runtime download
+- 48 kHz PCM16 WAV output across all three modes (`v1`, `v2`, `ultimate`) and
+  both quality tiers (`standard` = 10 steps, `hq` = 16 steps)
+- Pre-encoded `build_prompt_cache` / `generate_with_prompt_cache` LRU cache per
+  reference clip so AudioVAE V2 encoding runs once per narrator instead of once
+  per dialog
+- Multi-dialog batching via `POST /jobs/batch` (`generate_batch`, up to 8
+  dialogs per Modal job) to amortize container RPC and polling overhead
+- GPU memory snapshots (`enable_memory_snapshot=True`,
+  `experimental_options={"enable_gpu_snapshot": True}`, `@modal.enter(snap=True)`)
+  plus a persistent `next-editor-voxcpm2-compile-cache` Modal Volume mounted at
+  `/cache/compile` (`TORCHINDUCTOR_CACHE_DIR` / `TRITON_CACHE_DIR`). Set
+  `VOXCPM2_OPTIMIZE=1` to enable `torch.compile` backed by that cache volume, or
+  `VOXCPM2_ENGINE=nanovllm` to opt into the NanoVLLM-VoxCPM inference backend
+- Shared `next-editor-voxcpm2-loras` Modal Volume mounted at `/loras` for
+  optional fine-tuned LoRA adapters (`lora_id`)
 - one GPU container maximum: an L4, or an A10G or L40S when Modal has no free L4
   (a ranked fallback list; on 2026-10-25 no L4 was free for ten minutes and a
   lesson's first dialog outlasted the Worker's 280 s wait while still queued)
@@ -112,7 +150,8 @@ The deployment pins:
   stored before the setting), or the browser cannot keep narration for the
   renders
 - a separate CPU `jobs` web app (FastAPI only) that validates, spawns, polls,
-  and cancels synthesis jobs, so a malformed request never starts an L4
+  and cancels single and batch synthesis jobs, so a malformed request never
+  starts a GPU container
 
 Authenticate the Modal CLI, then deploy from the repository root:
 
@@ -271,17 +310,56 @@ new synthesis immediately even if an open page still shows the option.
 
 ## 4. Use it in Studio
 
-Import a LessonScript whose locale is Burmese:
+Import a LessonScript whose locale is Burmese (`my-MM`) or any of the 30
+VoxCPM2 languages (e.g. `ja-JP`, `zh-CN`, `ko-KR`, `es-ES`, `fr-FR`, `en-US`):
 
 ```yaml
 lesson:
   locale: my-MM
 ```
 
-Choose `မြန်မာ · VoxCPM2 (Modal)`, then record or upload 5–20 seconds of clear
-narrator speech before rendering. Studio rejects a missing reference, a
-Burmese provider paired with a non-Burmese script, or the reverse pairing. The
-provider option selects TTS; it does not translate English narration.
+Choose `VoxCPM2 (Modal · 30 languages)`, then record or upload 5–20 seconds of
+clear narrator speech before rendering. Studio rejects a missing reference or a
+locale outside VoxCPM2's 30 supported languages. The provider option selects
+TTS; it does not translate narration.
+
+In the **VoxCPM2 settings** panel you can switch between:
+
+- **Mode**: `Classic Controllable (v1)` (default, preserves existing cached
+  takes), `Refined Controllable (v2)`, or `Ultimate Cloning` (requires a saved
+  reference transcript — enter it in the **Narrator voice** panel or click
+  **Transcribe with Raj** to fill it from local Raj 0.6B ASR).
+- **Quality**: `Standard (10 steps)` or `High Detail (16 steps)`.
+- **Denoise reference**: runs ZipEnhancer once on the narrator clip before
+  cloning (helpful for non-studio mic recordings).
+- **LoRA adapter ID**: optional ID of a fine-tuned adapter stored under
+  `/loras/<id>` in the `next-editor-voxcpm2-loras` Modal Volume.
+
+## 5. Fine-tune a narrator LoRA on Modal
+
+For permanent voice and pronunciation specialization (for example, consistent
+Burmese + English developer code-switching across an entire course), fine-tune a
+LoRA adapter from 5–15 minutes of clean 24–48 kHz mono WAV clips (`clips/*.wav`
+paired with `clips/*.txt` transcripts):
+
+```sh
+# 1. Validate WAVs, lint Burmese transcripts, and emit VoxCPM2 JSONL:
+bun scripts/prepare-voxcpm2-lora-dataset.ts ./my-voice-clips --out ./my-voice-clips/train.jsonl
+
+# 2. Upload the dataset to Modal Volume:
+modal volume put next-editor-voxcpm2-datasets ./my-voice-clips /burmese-dev-v1
+
+# 3. Run LoRA fine-tuning (saves adapter into next-editor-voxcpm2-loras:/burmese-dev-v1):
+modal run integrations/modal/voxcpm2_finetune_lora.py \
+  --dataset-name burmese-dev-v1 \
+  --lora-id burmese-dev-v1 \
+  --max-iters 2000
+```
+
+Once complete, enter `burmese-dev-v1` in Studio's **LoRA adapter ID** field
+(for Modal), pass `VOXCPM2_LORA_PATH` to `scripts/voxcpm2.sh` (for local), or
+set `LORA_WEIGHTS_PATH` in the Colab notebook. Each adapter ID folds into the
+per-dialog take hash so fine-tuned takes never collide with base-model takes.
 
 Previously synthesized dialogs remain in the browser's content-addressed
 dialog cache, which lives in Cache Storage (`next-editor-studio-tts-v1`,

@@ -9,7 +9,7 @@ import {
   type StudioTtsSetupState,
 } from "./segmentTts";
 
-function makeVoice(durationSec: number): SavedCustomVoice {
+function makeVoice(durationSec: number, extra: Partial<SavedCustomVoice> = {}): SavedCustomVoice {
   const sampleRate = 24_000;
   return {
     id: "voice-1",
@@ -18,6 +18,7 @@ function makeVoice(durationSec: number): SavedCustomVoice {
     sampleRate,
     sampleSha256: "abc123",
     createdAtIso: "2026-01-01T00:00:00.000Z",
+    ...extra,
   };
 }
 
@@ -95,6 +96,62 @@ describe("segmentTts", () => {
       }),
     );
     expect(voxReady.ok).toBe(true);
+
+    // Ultimate Cloning blocks without a reference transcript, succeeds with one.
+    expect(
+      resolveSegmentVoiceProfile(
+        baseSetup({
+          provider: "voxcpm2",
+          burmeseVoxCpm2Enabled: true,
+          narratorVoice: makeVoice(8),
+          voxCpm2Options: {
+            mode: "ultimate",
+            quality: "standard",
+            denoiseReference: false,
+            loraId: null,
+          },
+        }),
+      ).ok,
+    ).toBe(false);
+
+    const voxUltimateReady = resolveSegmentVoiceProfile(
+      baseSetup({
+        provider: "voxcpm2",
+        burmeseVoxCpm2Enabled: true,
+        narratorVoice: makeVoice(8, {
+          transcript: "မင်္ဂလာပါ။",
+          transcriptSha256: "tx-sha",
+        }),
+        voxCpm2Options: {
+          mode: "ultimate",
+          quality: "hq",
+          denoiseReference: true,
+          loraId: null,
+        },
+      }),
+    );
+    expect(voxUltimateReady.ok).toBe(true);
+
+    // Local VoxCPM2 requires a reachable server and a 5-20s narrator reference.
+    expect(
+      resolveSegmentVoiceProfile(
+        baseSetup({
+          provider: "voxcpm2-local",
+          narratorVoice: makeVoice(8),
+        }),
+      ).ok,
+    ).toBe(false);
+
+    const voxLocalReady = resolveSegmentVoiceProfile(
+      baseSetup({
+        provider: "voxcpm2-local",
+        narratorVoice: makeVoice(8),
+        voxCpm2LocalServer: { reachable: true, modelId: "VoxCPM2-mps", reason: null },
+      }),
+    );
+    expect(voxLocalReady.ok).toBe(true);
+    if (!voxLocalReady.ok) throw new Error("expected local voxcpm2 profile");
+    expect(voxLocalReady.profile.providerId).toBe("voxcpm2-local");
   });
 
   it("enforces Raj 0.6B server reachability across every provider only when verification is enabled", () => {
@@ -164,6 +221,7 @@ describe("segmentTts", () => {
   it("reports which Studio providers accept a seed for rerolling takes", () => {
     expect(isProviderSeedable("pocket")).toBe(true);
     expect(isProviderSeedable("voxcpm2")).toBe(true);
+    expect(isProviderSeedable("voxcpm2-local")).toBe(true);
     expect(isProviderSeedable("howard")).toBe(true);
     expect(isProviderSeedable("athanlab")).toBe(false);
   });

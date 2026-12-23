@@ -9,11 +9,18 @@ import { isUserFeatureEnabled, STUDIO_BURMESE_VOXCPM2_FEATURE } from "../../db/f
 import { keyVaultOf } from "../athanlab/keyVault";
 import { DATA, FMT_, RIFF, WAVE } from "../../../src/core/src/utils/wavPcm16";
 import {
+  isValidVoxCpm2LoraId,
+  isVoxCpm2CloningMode,
+  isVoxCpm2Quality,
+  VOXCPM2_MAX_BATCH_ITEMS,
+  VOXCPM2_MAX_PROMPT_TEXT_CHARS,
   VOXCPM2_MAX_REFERENCE_SECONDS,
   VOXCPM2_MAX_SEED,
   VOXCPM2_MAX_TEXT_CHARS,
   VOXCPM2_MIN_REFERENCE_SECONDS,
   VOXCPM2_REFERENCE_SAMPLE_RATE,
+  type VoxCpm2CloningMode,
+  type VoxCpm2Quality,
 } from "../../../src/studio/tts/voxcpm2Protocol";
 
 // Mounted at /api/studio in worker/index.ts. The capability response controls
@@ -114,6 +121,10 @@ function jobUrl(modal: ModalConfig, callId: string): URL {
   return new URL(`/jobs/${callId}`, modal.jobsUrl);
 }
 
+function batchJobUrl(modal: ModalConfig, callId: string): URL {
+  return new URL(`/jobs/batch/${callId}`, modal.jobsUrl);
+}
+
 /**
  * Make Modal text safe to hand back to the browser (upstreamText.ts): the
  * configured credentials and endpoint host are redacted wherever they appear,
@@ -166,9 +177,106 @@ async function hasBurmeseTtsAccess(env: Env, userId: string): Promise<boolean> {
   return isUserFeatureEnabled(env.DB, userId, STUDIO_BURMESE_VOXCPM2_FEATURE);
 }
 
+interface ValidatedVoxCpm2Options {
+  mode: VoxCpm2CloningMode;
+  promptText?: string;
+  quality: VoxCpm2Quality;
+  denoise: boolean;
+  loraId?: string;
+}
+
 type SynthesisRequestValidation =
-  | { ok: true; text: string; seed: number; referenceAudioBase64: string }
+  | {
+      ok: true;
+      text: string;
+      seed: number;
+      referenceAudioBase64: string;
+      options: ValidatedVoxCpm2Options;
+    }
   | { ok: false; status: 400 | 413; error: string };
+
+type BatchSynthesisRequestValidation =
+  | {
+      ok: true;
+      texts: string[];
+      seed: number;
+      referenceAudioBase64: string;
+      options: ValidatedVoxCpm2Options;
+    }
+  | { ok: false; status: 400 | 413; error: string };
+
+const OPTIONAL_SYNTHESIS_KEYS = new Set(["mode", "promptText", "quality", "denoise", "loraId"]);
+
+function validateSynthesisOptions(
+  body: Record<string, unknown>,
+): { ok: true; options: ValidatedVoxCpm2Options } | { ok: false; error: string } {
+  let mode: VoxCpm2CloningMode = "v1";
+  if ("mode" in body) {
+    if (!isVoxCpm2CloningMode(body.mode)) {
+      return { ok: false, error: "'mode' must be 'v1', 'v2', or 'ultimate'" };
+    }
+    mode = body.mode;
+  }
+
+  let promptText: string | undefined;
+  if ("promptText" in body) {
+    if (mode !== "ultimate") {
+      return { ok: false, error: "'promptText' is only supported when mode is 'ultimate'" };
+    }
+    if (typeof body.promptText !== "string") {
+      return { ok: false, error: "'promptText' must be a string" };
+    }
+    const trimmed = body.promptText.replace(/\s+/g, " ").trim();
+    if (!trimmed || trimmed.length > VOXCPM2_MAX_PROMPT_TEXT_CHARS) {
+      return {
+        ok: false,
+        error: `'promptText' must contain 1-${VOXCPM2_MAX_PROMPT_TEXT_CHARS} characters`,
+      };
+    }
+    promptText = trimmed;
+  } else if (mode === "ultimate") {
+    return { ok: false, error: "'promptText' is required when mode is 'ultimate'" };
+  }
+
+  let quality: VoxCpm2Quality = "standard";
+  if ("quality" in body) {
+    if (!isVoxCpm2Quality(body.quality)) {
+      return { ok: false, error: "'quality' must be 'standard' or 'hq'" };
+    }
+    quality = body.quality;
+  }
+
+  let denoise = false;
+  if ("denoise" in body) {
+    if (typeof body.denoise !== "boolean") {
+      return { ok: false, error: "'denoise' must be a boolean" };
+    }
+    denoise = body.denoise;
+  }
+
+  let loraId: string | undefined;
+  if ("loraId" in body) {
+    if (!isValidVoxCpm2LoraId(body.loraId)) {
+      return {
+        ok: false,
+        error: "'loraId' must match lowercase letters, digits, '.', '_', or '-'",
+      };
+    }
+    loraId = body.loraId;
+  }
+
+  return { ok: true, options: { mode, promptText, quality, denoise, loraId } };
+}
+
+function modalOptionFieldsOf(options: ValidatedVoxCpm2Options): Record<string, unknown> {
+  const fields: Record<string, unknown> = {};
+  if (options.mode !== "v1") fields.mode = options.mode;
+  if (options.promptText !== undefined) fields.prompt_text = options.promptText;
+  if (options.quality === "hq") fields.quality = options.quality;
+  if (options.denoise) fields.denoise = true;
+  if (options.loraId !== undefined) fields.lora_id = options.loraId;
+  return fields;
+}
 
 /**
  * Validate the reference clip without ever materializing it as bytes. The clip
@@ -257,17 +365,17 @@ async function validateSynthesisRequest(request: Request): Promise<SynthesisRequ
     return { ok: false, status: 400, error: "JSON body must be an object" };
   }
 
-  const keys = Object.keys(body).sort();
+  const requiredKeys = ["referenceAudioBase64", "seed", "text"];
+  const keys = Object.keys(body);
   if (
-    keys.length !== 3 ||
-    keys[0] !== "referenceAudioBase64" ||
-    keys[1] !== "seed" ||
-    keys[2] !== "text"
+    !requiredKeys.every((key) => key in body) ||
+    !keys.every((key) => requiredKeys.includes(key) || OPTIONAL_SYNTHESIS_KEYS.has(key))
   ) {
     return {
       ok: false,
       status: 400,
-      error: "'text', 'seed', and 'referenceAudioBase64' are the only supported fields",
+      error:
+        "'text', 'seed', 'referenceAudioBase64', and optional 'mode', 'promptText', 'quality', 'denoise', 'loraId' are the only supported fields",
     };
   }
 
@@ -288,6 +396,11 @@ async function validateSynthesisRequest(request: Request): Promise<SynthesisRequ
     };
   }
 
+  const optionsValidation = validateSynthesisOptions(body);
+  if (!optionsValidation.ok) {
+    return { ok: false, status: 400, error: optionsValidation.error };
+  }
+
   const referenceAudio = validateReferenceAudioBase64(rawReferenceAudio);
   if (!referenceAudio.ok) {
     return { ok: false, status: 400, error: referenceAudio.error };
@@ -298,6 +411,91 @@ async function validateSynthesisRequest(request: Request): Promise<SynthesisRequ
     text,
     seed: seed as number,
     referenceAudioBase64: referenceAudio.value,
+    options: optionsValidation.options,
+  };
+}
+
+async function validateBatchSynthesisRequest(
+  request: Request,
+): Promise<BatchSynthesisRequestValidation> {
+  const requestBody = await readJsonWithLimit(request, MAX_REQUEST_BYTES);
+  if (requestBody.status === "too-large") {
+    return { ok: false, status: 413, error: "request body is too large" };
+  }
+  if (requestBody.status === "read-error") {
+    return { ok: false, status: 400, error: "request body could not be read" };
+  }
+  if (requestBody.status === "invalid-json") {
+    return { ok: false, status: 400, error: "invalid JSON body" };
+  }
+
+  const body = requestBody.value;
+  if (!isJsonObject(body)) {
+    return { ok: false, status: 400, error: "JSON body must be an object" };
+  }
+
+  const requiredKeys = ["referenceAudioBase64", "seed", "texts"];
+  const keys = Object.keys(body);
+  if (
+    !requiredKeys.every((key) => key in body) ||
+    !keys.every((key) => requiredKeys.includes(key) || OPTIONAL_SYNTHESIS_KEYS.has(key))
+  ) {
+    return {
+      ok: false,
+      status: 400,
+      error:
+        "'texts', 'seed', 'referenceAudioBase64', and optional 'mode', 'promptText', 'quality', 'denoise', 'loraId' are the only supported fields",
+    };
+  }
+
+  const { texts: rawTexts, seed, referenceAudioBase64: rawReferenceAudio } = body;
+  if (
+    !Array.isArray(rawTexts) ||
+    rawTexts.length === 0 ||
+    rawTexts.length > VOXCPM2_MAX_BATCH_ITEMS
+  ) {
+    return {
+      ok: false,
+      status: 400,
+      error: `'texts' must contain 1-${VOXCPM2_MAX_BATCH_ITEMS} dialogs`,
+    };
+  }
+  const texts: string[] = [];
+  for (const entry of rawTexts) {
+    const trimmed = typeof entry === "string" ? entry.trim() : "";
+    if (!trimmed || trimmed.length > VOXCPM2_MAX_TEXT_CHARS) {
+      return {
+        ok: false,
+        status: 400,
+        error: `each item in 'texts' must contain 1-${VOXCPM2_MAX_TEXT_CHARS} characters`,
+      };
+    }
+    texts.push(trimmed);
+  }
+  if (!Number.isSafeInteger(seed) || (seed as number) < 0 || (seed as number) > VOXCPM2_MAX_SEED) {
+    return {
+      ok: false,
+      status: 400,
+      error: `'seed' must be an integer between 0 and ${VOXCPM2_MAX_SEED}`,
+    };
+  }
+
+  const optionsValidation = validateSynthesisOptions(body);
+  if (!optionsValidation.ok) {
+    return { ok: false, status: 400, error: optionsValidation.error };
+  }
+
+  const referenceAudio = validateReferenceAudioBase64(rawReferenceAudio);
+  if (!referenceAudio.ok) {
+    return { ok: false, status: 400, error: referenceAudio.error };
+  }
+
+  return {
+    ok: true,
+    texts,
+    seed: seed as number,
+    referenceAudioBase64: referenceAudio.value,
+    options: optionsValidation.options,
   };
 }
 
@@ -380,6 +578,64 @@ studioRoute.post("/tts/voxcpm2", requireUser, async (c) => {
   return result;
 });
 
+studioRoute.post("/tts/voxcpm2/batch", requireUser, async (c) => {
+  const user = c.get("user");
+
+  if (!(await hasBurmeseTtsAccess(c.env, user.id))) {
+    return c.json({ error: "Burmese Modal narration is not enabled for this user" }, 403);
+  }
+
+  const modal = modalConfigOf(c.env);
+  if (!modal) {
+    return c.json({ error: "Burmese Modal narration is not configured" }, 503);
+  }
+
+  const request = await validateBatchSynthesisRequest(c.req.raw);
+  if (!request.ok) {
+    return c.json({ error: request.error }, request.status);
+  }
+
+  const clientGone = c.req.raw.signal;
+  if (clientGone.aborted) return clientClosedResponse();
+
+  const submitted = await submitBatchJob(c, modal, request);
+  if (submitted === "client-gone") return clientClosedResponse();
+  if (!submitted) {
+    console.error("VoxCPM2 Modal batch job submission failed");
+    return c.json({ error: "Burmese narration service is unavailable" }, 502);
+  }
+  if (!submitted.ok) return upstreamFailure(c, submitted, modal, "submit");
+
+  const callId = await callIdOf(submitted);
+  if (!callId) {
+    console.error("VoxCPM2 Modal returned no batch synthesis job");
+    return c.json({ error: "Burmese narration service returned no synthesis job" }, 502);
+  }
+
+  let settled = false;
+  const cancelForGoneClient = () => {
+    if (settled) return;
+    settled = true;
+    requestWaitUntil(c)?.(cancelJob(modal, callId));
+  };
+  if (clientGone.aborted) {
+    cancelForGoneClient();
+    return clientClosedResponse();
+  }
+  clientGone.addEventListener("abort", cancelForGoneClient, { once: true });
+
+  let result: Response;
+  try {
+    result = await pollBatchJob(c, modal, callId, request.texts.length);
+  } finally {
+    clientGone.removeEventListener("abort", cancelForGoneClient);
+  }
+  if (settled) return result;
+  settled = true;
+  if (!result.ok) await cancelJob(modal, callId);
+  return result;
+});
+
 /**
  * Submit a job by the reference's hash, adding the audio once Modal answers 409
  * (it does not hold that recording yet), and send it again after a transient
@@ -390,9 +646,15 @@ studioRoute.post("/tts/voxcpm2", requireUser, async (c) => {
 async function submitJob(
   c: Context,
   modal: ModalConfig,
-  request: { text: string; seed: number; referenceAudioBase64: string },
+  request: {
+    text: string;
+    seed: number;
+    referenceAudioBase64: string;
+    options: ValidatedVoxCpm2Options;
+  },
 ): Promise<Response | null | "client-gone"> {
   const referenceSha256 = await sha256Hex(request.referenceAudioBase64);
+  const optionFields = modalOptionFieldsOf(request.options);
   let withAudio = false;
   let submitted: Response | null = null;
   for (let requests = 1; requests <= MAX_SUBMIT_REQUESTS; requests++) {
@@ -412,6 +674,58 @@ async function submitJob(
           text: request.text,
           seed: request.seed,
           reference_sha256: referenceSha256,
+          ...optionFields,
+          ...(withAudio ? { reference_audio_base64: request.referenceAudioBase64 } : {}),
+        }),
+        signal: AbortSignal.timeout(SUBMIT_TIMEOUT_MS),
+      });
+    } catch {
+      submitted = null;
+    }
+    if (submitted?.status === 409 && !withAudio) {
+      withAudio = true;
+      continue;
+    }
+    if (submitted && !TRANSIENT_SUBMIT_STATUSES.has(submitted.status)) return submitted;
+    if (requests < MAX_SUBMIT_REQUESTS) {
+      await new Promise((resolve) => setTimeout(resolve, SUBMIT_RETRY_DELAY_MS));
+    }
+  }
+  return submitted;
+}
+
+async function submitBatchJob(
+  c: Context,
+  modal: ModalConfig,
+  request: {
+    texts: string[];
+    seed: number;
+    referenceAudioBase64: string;
+    options: ValidatedVoxCpm2Options;
+  },
+): Promise<Response | null | "client-gone"> {
+  const referenceSha256 = await sha256Hex(request.referenceAudioBase64);
+  const optionFields = modalOptionFieldsOf(request.options);
+  let withAudio = false;
+  let submitted: Response | null = null;
+  for (let requests = 1; requests <= MAX_SUBMIT_REQUESTS; requests++) {
+    if (requests > 1) {
+      await submitted?.body?.cancel().catch(() => undefined);
+      if (c.req.raw.signal.aborted) return "client-gone";
+    }
+    try {
+      submitted = await fetch(new URL("/jobs/batch", modal.jobsUrl), {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+          ...modalAuthHeaders(modal),
+        },
+        body: JSON.stringify({
+          texts: request.texts,
+          seed: request.seed,
+          reference_sha256: referenceSha256,
+          ...optionFields,
           ...(withAudio ? { reference_audio_base64: request.referenceAudioBase64 } : {}),
         }),
         signal: AbortSignal.timeout(SUBMIT_TIMEOUT_MS),
@@ -573,5 +887,108 @@ async function wavResponse(c: Context, upstream: Response, modal: ModalConfig) {
       "Content-Type": "audio/wav",
       "X-Content-Type-Options": "nosniff",
     },
+  });
+}
+
+async function pollBatchJob(
+  c: Context,
+  modal: ModalConfig,
+  callId: string,
+  expectedCount: number,
+): Promise<Response> {
+  const startedAt = Date.now();
+  const deadline = startedAt + SYNTHESIS_DEADLINE_MS;
+  let consecutiveFailures = 0;
+  for (let polls = 1; polls <= MAX_POLLS && Date.now() < deadline; polls++) {
+    if (c.req.raw.signal.aborted) return clientClosedResponse();
+    const pollStartedAt = Date.now();
+    let upstream: Response | null = null;
+    try {
+      upstream = await fetch(batchJobUrl(modal, callId), {
+        method: "GET",
+        headers: { Accept: "application/json", ...modalAuthHeaders(modal) },
+        signal: AbortSignal.timeout(POLL_TIMEOUT_MS),
+      });
+    } catch {
+      upstream = null;
+    }
+
+    const pending = upstream?.status === 202;
+    if (pending || !upstream || TRANSIENT_POLL_STATUSES.has(upstream.status)) {
+      await upstream?.body?.cancel().catch(() => undefined);
+      if (pending) {
+        consecutiveFailures = 0;
+      } else if (++consecutiveFailures >= MAX_CONSECUTIVE_POLL_FAILURES) {
+        console.error("VoxCPM2 Modal batch job polling failed", {
+          status: upstream?.status ?? null,
+          polls,
+          elapsedMs: Date.now() - startedAt,
+        });
+        return c.json(
+          {
+            error: upstream
+              ? `Burmese narration service failed with HTTP ${upstream.status}`
+              : "Burmese narration service is unavailable",
+          },
+          502,
+        );
+      }
+      const wait = Math.min(
+        Math.max(0, MIN_POLL_INTERVAL_MS - (Date.now() - pollStartedAt)),
+        Math.max(0, deadline - Date.now()),
+      );
+      if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
+      continue;
+    }
+
+    if (!upstream.ok) return upstreamFailure(c, upstream, modal, "poll");
+    return batchJsonResponse(c, upstream, modal, expectedCount);
+  }
+
+  console.error("VoxCPM2 Modal batch job did not finish in time", {
+    elapsedMs: Date.now() - startedAt,
+  });
+  return c.json(
+    {
+      error: `Burmese narration did not finish within ${SYNTHESIS_DEADLINE_MS / 1000} s, so the job was cancelled; start the render again`,
+    },
+    504,
+  );
+}
+
+async function batchJsonResponse(
+  c: Context,
+  upstream: Response,
+  modal: ModalConfig,
+  expectedCount: number,
+) {
+  const contentType = upstream.headers.get("content-type")?.toLowerCase() ?? "";
+  if (!contentType.startsWith("application/json")) {
+    await upstream.body?.cancel().catch(() => undefined);
+    const received = contentType
+      ? `"${sanitizeModalText(contentType, modal) ?? "unknown"}"`
+      : "no content type";
+    return c.json(
+      { error: `Burmese narration service returned ${received} instead of application/json` },
+      502,
+    );
+  }
+  const payload = (await upstream.json().catch(() => null)) as {
+    wavs_base64?: unknown;
+  } | null;
+  const wavs = payload?.wavs_base64;
+  if (
+    !Array.isArray(wavs) ||
+    wavs.length !== expectedCount ||
+    !wavs.every((item): item is string => typeof item === "string" && item.length > 0)
+  ) {
+    return c.json(
+      { error: "Burmese narration service returned an incomplete batch response" },
+      502,
+    );
+  }
+  return c.json({ wavsBase64: wavs }, 200, {
+    "Cache-Control": "private, no-store",
+    "X-Content-Type-Options": "nosniff",
   });
 }

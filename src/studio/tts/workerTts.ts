@@ -27,6 +27,37 @@ export type WorkerTtsResult =
   /** An ok response that is not a WAV. */
   | { kind: "not-wav" };
 
+export type WorkerTtsJsonResult<T> =
+  | { kind: "json"; value: T }
+  | {
+      kind: "error";
+      status: number;
+      detail: string;
+      code: string | null;
+      retryAfterSeconds: unknown;
+    }
+  | { kind: "not-json" };
+
+async function readWorkerTtsError(response: Response): Promise<{
+  kind: "error";
+  status: number;
+  detail: string;
+  code: string | null;
+  retryAfterSeconds: unknown;
+}> {
+  const payload = (await response.json().catch(() => null)) as ErrorPayload | null;
+  return {
+    kind: "error",
+    status: response.status,
+    detail:
+      typeof payload?.error === "string"
+        ? payload.error
+        : `request failed with HTTP ${response.status}`,
+    code: typeof payload?.code === "string" ? payload.code : null,
+    retryAfterSeconds: payload?.retryAfterSeconds,
+  };
+}
+
 /** POST one synthesis request to the Worker's `/api/studio/tts/<path>` route. */
 export async function postStudioTtsWav(path: string, body: string): Promise<WorkerTtsResult> {
   const response = await fetch(`/api/studio/tts/${path}`, {
@@ -40,17 +71,7 @@ export async function postStudioTtsWav(path: string, body: string): Promise<Work
   });
 
   if (!response.ok) {
-    const payload = (await response.json().catch(() => null)) as ErrorPayload | null;
-    return {
-      kind: "error",
-      status: response.status,
-      detail:
-        typeof payload?.error === "string"
-          ? payload.error
-          : `request failed with HTTP ${response.status}`,
-      code: typeof payload?.code === "string" ? payload.code : null,
-      retryAfterSeconds: payload?.retryAfterSeconds,
-    };
+    return readWorkerTtsError(response);
   }
   const contentType = response.headers.get("content-type")?.toLowerCase() ?? "";
   if (!contentType.startsWith("audio/wav")) {
@@ -58,6 +79,35 @@ export async function postStudioTtsWav(path: string, body: string): Promise<Work
   }
 
   return { kind: "audio", bytes: new Uint8Array(await response.arrayBuffer()) };
+}
+
+/** POST one batch synthesis request expecting a JSON response from `/api/studio/tts/<path>`. */
+export async function postStudioTtsJson<T>(
+  path: string,
+  body: string,
+): Promise<WorkerTtsJsonResult<T>> {
+  const response = await fetch(`/api/studio/tts/${path}`, {
+    method: "POST",
+    credentials: "same-origin",
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+    },
+    body,
+  });
+
+  if (!response.ok) {
+    return readWorkerTtsError(response);
+  }
+  const contentType = response.headers.get("content-type")?.toLowerCase() ?? "";
+  if (!contentType.startsWith("application/json")) {
+    return { kind: "not-json" };
+  }
+  try {
+    return { kind: "json", value: (await response.json()) as T };
+  } catch {
+    return { kind: "not-json" };
+  }
 }
 
 /** How many times a dropped connection is tried in all, and the waits between. */

@@ -46,6 +46,11 @@ AUDIO_FORMAT = "flac"  #@param ["flac", "wav"]
 #@markdown Takes are written out in parts of at most this many dialogs, so little is lost with a
 #@markdown session. A part also ends where a lesson ends, and after ten minutes.
 PART_DIALOGS = 25  #@param {type:"integer"}
+#@markdown Compiles the model with `torch.compile` once at step 6 (~1–2 min warmup), which speeds
+#@markdown up multi-hour Colab batches significantly. Turn off if your runtime GPU hits a compiler error.
+COMPILE_MODEL = True  #@param {type:"boolean"}
+#@markdown Optional path to a fine-tuned VoxCPM2 LoRA checkpoint directory (required when the pack names a `loraId`).
+LORA_WEIGHTS_PATH = ""  #@param {type:"string"}
 #@markdown Untested: runs the model in float16, which a T4 computes faster than the model's own
 #@markdown bfloat16. Its takes go to a separate `…-float16` folder, so they never mix with the
 #@markdown others. Listen to step 6's sample; the studio cannot tell these takes from the hosted
@@ -137,7 +142,16 @@ else:
     raise SystemExit("Set PACK_PATH in step 1 to the request pack's path.")
 
 with open(pack_path, encoding="utf-8") as source:
-    pack = load_pack(json.load(source), ENGINE, LIMITS)
+    pack = load_pack(
+        json.load(source),
+        ENGINE,
+        LIMITS,
+        supported_voice_designs=VOICE_DESIGN_PROMPTS,
+    )
+if pack.lora_id and not LORA_WEIGHTS_PATH.strip():
+    raise SystemExit(
+        f"This pack asks for LoRA adapter '{pack.lora_id}'. Set LORA_WEIGHTS_PATH in step 1 to its checkpoint path."
+    )
 
 if USE_DRIVE:
     output_root = os.path.join("/content/drive/MyDrive", DRIVE_FOLDER.strip() or "next-editor-narration")
@@ -207,9 +221,13 @@ if EXPERIMENTAL_FLOAT16:
 elif os.path.exists(original_config_path):
     shutil.copyfile(original_config_path, config_path)
 
-# Eager inference without the denoiser, as the hosted synthesizer runs it: the compiled
-# path spends minutes warming up at every start, and the narrator reference is clean.
-model = VoxCPM.from_pretrained(MODEL_DIR, load_denoiser=False, optimize=False)
+# Single canonical VoxCPM.from_pretrained call tracked by build-voxcpm2-colab-notebook.ts.
+model = VoxCPM.from_pretrained(
+    MODEL_DIR,
+    load_denoiser=bool(pack.denoise_reference),
+    optimize=COMPILE_MODEL,
+    lora_weights_path=LORA_WEIGHTS_PATH.strip() or None,
+)
 if int(model.tts_model.sample_rate) != ENGINE["sampleRate"]:
     raise SystemExit(f"Expected {ENGINE['sampleRate']} Hz audio from VoxCPM2, got {model.tts_model.sample_rate} Hz.")
 
@@ -219,8 +237,11 @@ synthesize = make_synthesizer(
     soundfile=soundfile,
     reference_path=REFERENCE_PATH,
     prompt=VOICE_DESIGN_PROMPT,
-    engine=ENGINE,
+    engine=pack.engine,
     extension=AUDIO_FORMAT,
+    prompt_text=pack.prompt_text,
+    denoise=pack.denoise_reference,
+    voice_design_prompts=VOICE_DESIGN_PROMPTS,
 )
 
 trial = run_batch(todo[:2], OUT_DIR, synthesize, extension=AUDIO_FORMAT, part_dialogs=1)

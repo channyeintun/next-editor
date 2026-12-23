@@ -1,4 +1,4 @@
-import type { ModalVoxCpm2VoiceProfile } from "../tts/profiles";
+import type { LocalVoxCpm2VoiceProfile, ModalVoxCpm2VoiceProfile } from "../tts/profiles";
 
 /**
  * The narration request pack's identity, and the engine a pack's takes need.
@@ -21,10 +21,17 @@ export type NarrationPackEngine = Pick<
   | "cfgValue"
   | "inferenceTimesteps"
   | "sampleRate"
+  | "cloningMode"
+  | "referenceTranscriptSha256"
+  | "textPrepVersion"
+  | "denoiseReference"
+  | "loraId"
 >;
 
-export function narrationPackEngineOf(profile: ModalVoxCpm2VoiceProfile): NarrationPackEngine {
-  return {
+export function narrationPackEngineOf(
+  profile: ModalVoxCpm2VoiceProfile | LocalVoxCpm2VoiceProfile,
+): NarrationPackEngine {
+  const engine: NarrationPackEngine = {
     model: profile.model,
     modelRevision: profile.modelRevision,
     packageVersion: profile.packageVersion,
@@ -33,4 +40,12 @@ export function narrationPackEngineOf(profile: ModalVoxCpm2VoiceProfile): Narrat
     inferenceTimesteps: profile.inferenceTimesteps,
     sampleRate: profile.sampleRate,
   };
+  if (profile.cloningMode !== undefined) engine.cloningMode = profile.cloningMode;
+  if (profile.referenceTranscriptSha256 !== undefined) {
+    engine.referenceTranscriptSha256 = profile.referenceTranscriptSha256;
+  }
+  if (profile.textPrepVersion !== undefined) engine.textPrepVersion = profile.textPrepVersion;
+  if (profile.denoiseReference !== undefined) engine.denoiseReference = profile.denoiseReference;
+  if (profile.loraId !== undefined) engine.loraId = profile.loraId;
+  return engine;
 }

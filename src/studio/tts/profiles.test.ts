@@ -6,11 +6,13 @@ import {
   athanLabProfileOf,
   customVoiceProfileOf,
   howardProfileOf,
+  localVoxCpm2ProfileOf,
   modalVoxCpm2BurmeseProfileOf,
   requireVoiceProfile,
   ttsRequestHash,
   type PocketVoiceProfile,
 } from "./profiles";
+import { DEFAULT_VOXCPM2_OPTIONS } from "./voxcpm2/options";
 import { HOWARD_SYNTHESIS_VERSION } from "./howard/protocol";
 import { ATHANLAB_TEXT_PREP_VERSION } from "./athanlab/textPrep";
 import { POCKET_ENGINE_VERSION } from "./pocket/engineVersion";
@@ -107,6 +109,107 @@ describe("voxcpm2 request hash", () => {
         seed: 42,
       }),
     ).toBe("0e897f1c6cd990a2d466568a16bfefeedc226284894bc7292ffa4fa864ed3a41");
+  });
+
+  it("re-keys non-v1 modes, transcript edits, quality, denoise, and LoRA without affecting v1", async () => {
+    const voice = { id: "voice-1", sampleSha256: "abc", transcript: "မင်္ဂလာပါ။" };
+    const v1Hash = await ttsRequestHash({
+      profile: modalVoxCpm2BurmeseProfileOf(voice, DEFAULT_VOXCPM2_OPTIONS),
+      speechText: "မင်္ဂလာပါ။",
+      lexiconVersion: 1,
+      seed: 42,
+    });
+    expect(v1Hash).toBe("fd4e90cdaaeb185a9d38e6b99c4086d20452231db164412357060df7fad51cfa");
+
+    const v2 = await ttsRequestHash({
+      profile: modalVoxCpm2BurmeseProfileOf(voice, { ...DEFAULT_VOXCPM2_OPTIONS, mode: "v2" }),
+      speechText: "မင်္ဂလာပါ။",
+      lexiconVersion: 1,
+      seed: 42,
+    });
+    const ultimate = await ttsRequestHash({
+      profile: modalVoxCpm2BurmeseProfileOf(voice, {
+        ...DEFAULT_VOXCPM2_OPTIONS,
+        mode: "ultimate",
+      }),
+      speechText: "မင်္ဂလာပါ။",
+      lexiconVersion: 1,
+      seed: 42,
+    });
+    const ultimateEditedTranscript = await ttsRequestHash({
+      profile: modalVoxCpm2BurmeseProfileOf(
+        { ...voice, transcript: "မင်္ဂလာပါ။ အခု" },
+        { ...DEFAULT_VOXCPM2_OPTIONS, mode: "ultimate" },
+      ),
+      speechText: "မင်္ဂလာပါ။",
+      lexiconVersion: 1,
+      seed: 42,
+    });
+    const hq = await ttsRequestHash({
+      profile: modalVoxCpm2BurmeseProfileOf(voice, { ...DEFAULT_VOXCPM2_OPTIONS, quality: "hq" }),
+      speechText: "မင်္ဂလာပါ။",
+      lexiconVersion: 1,
+      seed: 42,
+    });
+    const denoised = await ttsRequestHash({
+      profile: modalVoxCpm2BurmeseProfileOf(voice, {
+        ...DEFAULT_VOXCPM2_OPTIONS,
+        denoiseReference: true,
+      }),
+      speechText: "မင်္ဂလာပါ။",
+      lexiconVersion: 1,
+      seed: 42,
+    });
+    const lora = await ttsRequestHash({
+      profile: modalVoxCpm2BurmeseProfileOf(voice, {
+        ...DEFAULT_VOXCPM2_OPTIONS,
+        loraId: "burmese-dev-v1",
+      }),
+      speechText: "မင်္ဂလာပါ။",
+      lexiconVersion: 1,
+      seed: 42,
+    });
+
+    const unique = new Set([v1Hash, v2, ultimate, ultimateEditedTranscript, hq, denoised, lora]);
+    expect(unique.size).toBe(7);
+  });
+
+  it("requires a transcript for Ultimate Cloning", () => {
+    expect(() =>
+      modalVoxCpm2BurmeseProfileOf(
+        { id: "voice-1", sampleSha256: "abc" },
+        { ...DEFAULT_VOXCPM2_OPTIONS, mode: "ultimate" },
+      ),
+    ).toThrow(/Ultimate Cloning requires a transcript/);
+  });
+
+  it("keys local VoxCPM2 profiles on serverModelId, voice, and synthesis options", async () => {
+    const voice = { id: "voice-1", sampleSha256: "ab".repeat(32), transcript: "hello world" };
+    const mps = localVoxCpm2ProfileOf(voice, "VoxCPM2-mps", DEFAULT_VOXCPM2_OPTIONS);
+    const cuda = localVoxCpm2ProfileOf(voice, "VoxCPM2-cuda", DEFAULT_VOXCPM2_OPTIONS);
+    const ultimate = localVoxCpm2ProfileOf(voice, "VoxCPM2-mps", {
+      mode: "ultimate",
+      quality: "hq",
+      denoiseReference: true,
+      loraId: "custom-lora",
+    });
+
+    const request = { speechText: "မင်္ဂလာပါ။", lexiconVersion: 1, seed: 7 };
+    expect(await ttsRequestHash({ ...request, profile: mps })).not.toBe(
+      await ttsRequestHash({ ...request, profile: cuda }),
+    );
+    expect(await ttsRequestHash({ ...request, profile: mps })).not.toBe(
+      await ttsRequestHash({ ...request, profile: ultimate }),
+    );
+    expect(ultimate).toMatchObject({
+      providerId: "voxcpm2-local",
+      serverModelId: "VoxCPM2-mps",
+      cloningMode: "ultimate",
+      cfgValue: 2.4,
+      inferenceTimesteps: 16,
+      denoiseReference: true,
+      loraId: "custom-lora",
+    });
   });
 });
 

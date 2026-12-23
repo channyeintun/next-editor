@@ -97,6 +97,16 @@ import {
   modalVoxCpm2BurmeseProfileOf,
   type VoiceProfile,
 } from "./tts/profiles";
+import {
+  VOXCPM2_LOCAL_SERVER_NOT_REPORTED,
+  type LocalVoxCpm2ServerReport,
+} from "./tts/voxcpm2/localServer";
+import { localVoxCpm2NarrationProfileOf } from "./tts/voxcpm2/localSynth";
+import {
+  equalVoxCpm2Options,
+  readStoredVoxCpm2Options,
+  type VoxCpm2SynthesisOptions,
+} from "./tts/voxcpm2/options";
 import { critiqueScript, type CritiqueNote } from "./script/critic";
 import { extractScriptNarration } from "./script/markers";
 import {
@@ -109,7 +119,7 @@ import {
   isStudioNarrationProvider,
   narrationLanguageOf,
   narrationProviderLabel,
-  validateNarrationLanguage,
+  validateProviderLocale,
   type StudioNarrationProvider,
 } from "./narrationLanguage";
 import AthanLabPanel from "./AthanLabPanel";
@@ -117,6 +127,8 @@ import HowardPanel from "./HowardPanel";
 import NarratorVoicePanel, { type NarratorVoiceTask } from "./NarratorVoicePanel";
 import RajPanel from "./RajPanel";
 import StudioIntro from "./StudioIntro";
+import VoxCpm2LocalPanel from "./VoxCpm2LocalPanel";
+import VoxCpm2Panel from "./VoxCpm2Panel";
 import { findPublishedLesson, replacePublishedLesson } from "./update/publishedLessonUpdate";
 import { ReplacePublishedLesson } from "./update/ReplacePublishedLesson";
 import AuthorPlaylists from "./workflow/AuthorPlaylists";
@@ -187,7 +199,7 @@ function narrationSetupErrorOf(
   scriptLocale: string,
   provider: StudioNarrationProvider,
 ): string | null {
-  return validateNarrationLanguage(scriptLocale, narrationLanguageOf(provider));
+  return validateProviderLocale(scriptLocale, provider);
 }
 
 function readImportedScripts(): Record<string, string> {
@@ -359,6 +371,13 @@ export default function StudioController() {
   // Reported by <HowardPanel>: whether the Howard server on this computer
   // answers, and the model it runs, which keys Howard narration.
   const [howardServer, setHowardServer] = useState<HowardServerReport>(HOWARD_SERVER_NOT_REPORTED);
+  // Reported by <VoxCpm2LocalPanel>: on-device VoxCPM2 server status & model.
+  const [voxCpm2LocalServer, setVoxCpm2LocalServer] = useState<LocalVoxCpm2ServerReport>(
+    VOXCPM2_LOCAL_SERVER_NOT_REPORTED,
+  );
+  // Persisted VoxCPM2 options (v1 classic / v2 controllable / ultimate / hq / denoise / LoRA).
+  const [voxCpm2Options, setVoxCpm2Options] =
+    useState<VoxCpm2SynthesisOptions>(readStoredVoxCpm2Options);
   // Reported by <RajPanel>: optional provider-agnostic audio verification via
   // a local Raj 0.6B server (off by default).
   const [rajVerification, setRajVerification] = useState<RajVerificationState>(
@@ -401,6 +420,7 @@ export default function StudioController() {
     // A remounting panel reports afresh; never start from its previous answer.
     if (next === "athanlab") setAthanLabReadiness(ATHANLAB_NOT_REPORTED);
     if (next === "howard") setHowardServer(HOWARD_SERVER_NOT_REPORTED);
+    if (next === "voxcpm2-local") setVoxCpm2LocalServer(VOXCPM2_LOCAL_SERVER_NOT_REPORTED);
     // A completed bundle belongs to the provider that synthesized it — also
     // across the two Burmese providers. Do not leave that artifact exposed
     // after the provider selection changes.
@@ -454,6 +474,20 @@ export default function StudioController() {
     );
   };
 
+  const reportVoxCpm2LocalServer = (report: LocalVoxCpm2ServerReport) => {
+    setVoxCpm2LocalServer((current) =>
+      current.modelId === report.modelId &&
+      current.reachable === report.reachable &&
+      current.reason === report.reason
+        ? current
+        : report,
+    );
+  };
+
+  const reportVoxCpm2Options = (next: VoxCpm2SynthesisOptions) => {
+    setVoxCpm2Options((current) => (equalVoxCpm2Options(current, next) ? current : next));
+  };
+
   const reportRajVerification = (next: RajVerificationState) => {
     setRajVerification((current) => (equalRajVerificationStates(current, next) ? current : next));
   };
@@ -471,8 +505,17 @@ export default function StudioController() {
 
   const selectedVoiceIsBurmeseReady =
     narratorVoice !== null && isVoxCpm2ReferenceReady(narratorVoice);
+  const selectedVoiceHasTranscript = Boolean(narratorVoice?.transcript?.trim());
   const selectedVoiceIsHowardReady =
     narratorVoice !== null && isHowardReferenceReady(narratorVoice, MAX_SAMPLE_SECONDS);
+  const isVoxCpm2Provider = provider === "voxcpm2" || provider === "voxcpm2-local";
+  const voxCpm2TranscriptNeeded =
+    isVoxCpm2Provider &&
+    selectedVoiceIsBurmeseReady &&
+    voxCpm2Options.mode === "ultimate" &&
+    !selectedVoiceHasTranscript
+      ? "Ultimate Cloning requires a transcript for the selected narrator reference voice — add one or click Transcribe with Raj."
+      : null;
   // Howard keys narration by the model its server named. With no model known,
   // nothing can be narrated or looked up; with one known and no server
   // answering, lessons narrated earlier still render from the dialog cache.
@@ -483,6 +526,14 @@ export default function StudioController() {
   const howardServerNeeded =
     provider === "howard" && !howardServer.reachable
       ? (howardServer.reason ?? HOWARD_SERVER_NOT_REPORTED.reason)
+      : null;
+  const voxCpm2LocalModelNeeded =
+    provider === "voxcpm2-local" && voxCpm2LocalServer.modelId === null
+      ? (voxCpm2LocalServer.reason ?? VOXCPM2_LOCAL_SERVER_NOT_REPORTED.reason)
+      : null;
+  const voxCpm2LocalServerNeeded =
+    provider === "voxcpm2-local" && !voxCpm2LocalServer.reachable
+      ? (voxCpm2LocalServer.reason ?? VOXCPM2_LOCAL_SERVER_NOT_REPORTED.reason)
       : null;
   const rajModelNeeded = rajModelBlockedReason(rajVerification);
   const rajServerNeeded = rajServerBlockedReason(rajVerification);
@@ -563,7 +614,7 @@ export default function StudioController() {
    * requirements.
    */
   const narrationVoiceOf = (slug: string) => {
-    const usable = lessonUsabilityOf(lessons, slug, narrationLanguageOf(provider));
+    const usable = lessonUsabilityOf(lessons, slug, provider);
     if ("error" in usable) throw new Error(usable.error);
     const { source } = usable;
     let voiceProfile: VoiceProfile | undefined;
@@ -575,11 +626,19 @@ export default function StudioController() {
       }
       if (!narratorVoice || !isVoxCpm2ReferenceReady(narratorVoice)) {
         throw new Error(
-          `Burmese narration requires a ${MIN_VOXCPM2_REFERENCE_SECONDS}–${MAX_SAMPLE_SECONDS}s narrator reference. Record or upload one first.`,
+          `VoxCPM2 narration requires a ${MIN_VOXCPM2_REFERENCE_SECONDS}–${MAX_SAMPLE_SECONDS}s narrator reference. Record or upload one first.`,
         );
       }
-      voiceProfile = modalVoxCpm2BurmeseProfileOf(narratorVoice);
+      voiceProfile = modalVoxCpm2BurmeseProfileOf(narratorVoice, voxCpm2Options);
       voiceName = narratorVoice.name;
+      voiceKind = "reference";
+    } else if (provider === "voxcpm2-local") {
+      voiceProfile = localVoxCpm2NarrationProfileOf(
+        narratorVoice,
+        voxCpm2LocalServer,
+        voxCpm2Options,
+      );
+      voiceName = narratorVoice?.name ?? null;
       voiceKind = "reference";
     } else if (provider === "athanlab") {
       if (!studioCapabilities.athanlab) {
@@ -929,21 +988,22 @@ export default function StudioController() {
     }
     return narrated;
   };
-  const offlineNarration: OfflineNarrationApi | null = studioCapabilities.burmeseVoxCpm2
-    ? {
-        exportBlockedReason:
-          provider !== "voxcpm2"
-            ? "Choose the Burmese voice (VoxCPM2) in the Render tab to export requests."
-            : !selectedVoiceIsBurmeseReady
-              ? NARRATOR_REFERENCE_NEEDED
-              : null,
-        exportRequests: async (slugs) =>
-          buildNarrationRequestPack(await narrationLessonsOf(slugs, "exported")),
-        importAudio: (files, onProgress) => importNarrationAudio(files, { onProgress }),
-        coverageOf: async (slugs, signal) =>
-          narrationCoverageOf(await narrationLessonsOf(slugs, "counted", signal), { signal }),
-      }
-    : null;
+  const offlineNarration: OfflineNarrationApi | null =
+    studioCapabilities.burmeseVoxCpm2 || provider === "voxcpm2-local"
+      ? {
+          exportBlockedReason:
+            provider !== "voxcpm2" && provider !== "voxcpm2-local"
+              ? "Choose VoxCPM2 in the Render tab to export requests."
+              : !selectedVoiceIsBurmeseReady
+                ? NARRATOR_REFERENCE_NEEDED
+                : (voxCpm2TranscriptNeeded ?? voxCpm2LocalModelNeeded),
+          exportRequests: async (slugs) =>
+            buildNarrationRequestPack(await narrationLessonsOf(slugs, "exported")),
+          importAudio: (files, onProgress) => importNarrationAudio(files, { onProgress }),
+          coverageOf: async (slugs, signal) =>
+            narrationCoverageOf(await narrationLessonsOf(slugs, "counted", signal), { signal }),
+        }
+      : null;
 
   useEffect(() => {
     patchStudioWindowHandle({
@@ -971,6 +1031,7 @@ export default function StudioController() {
     narratorVoiceReported,
     athanLabReported: athanLabReadiness !== ATHANLAB_NOT_REPORTED,
     howardServerReported: howardServer !== HOWARD_SERVER_NOT_REPORTED,
+    voxCpm2LocalServerReported: voxCpm2LocalServer !== VOXCPM2_LOCAL_SERVER_NOT_REPORTED,
     rajVerificationWaiting:
       rajVerification.enabled && rajVerification.server === RAJ_SERVER_NOT_REPORTED,
   });
@@ -981,6 +1042,8 @@ export default function StudioController() {
     waitingFor === null &&
     (provider !== "athanlab" || athanLabReadiness.ready) &&
     howardModelNeeded === null &&
+    voxCpm2LocalModelNeeded === null &&
+    voxCpm2TranscriptNeeded === null &&
     rajModelNeeded === null;
   useEffect(() => {
     patchStudioWindowHandle({ waitingFor });
@@ -1015,7 +1078,7 @@ export default function StudioController() {
   // for a published script that will not parse, and the click reports why.
   // An imported one that does not parse is known not to, and says so here.
   const lessonErrorOf = (slug: string): string | null => {
-    const usable = lessonUsabilityOf(lessons, slug, narrationLanguageOf(provider));
+    const usable = lessonUsabilityOf(lessons, slug, provider);
     return "error" in usable ? usable.error : null;
   };
   const startBlockedReasonOf = (slug: string) => {
@@ -1026,6 +1089,8 @@ export default function StudioController() {
         ? (athanLabReadiness.reason ?? ATHANLAB_NOT_REPORTED.reason)
         : null) ??
       howardModelNeeded ??
+      voxCpm2LocalModelNeeded ??
+      voxCpm2TranscriptNeeded ??
       rajModelNeeded
     );
   };
@@ -1035,7 +1100,7 @@ export default function StudioController() {
   const voiceBlockedReason =
     voiceTask.busy !== null || voiceTask.recording
       ? "Finish the narrator voice task first."
-      : (provider === "voxcpm2" && !selectedVoiceIsBurmeseReady) ||
+      : (isVoxCpm2Provider && !selectedVoiceIsBurmeseReady) ||
           (provider === "howard" && !selectedVoiceIsHowardReady)
         ? NARRATOR_REFERENCE_NEEDED
         : null;
@@ -1071,6 +1136,8 @@ export default function StudioController() {
             ? (athanLabReadiness.reason ?? ATHANLAB_NOT_REPORTED.reason)
             : null) ??
           howardModelNeeded ??
+          voxCpm2LocalModelNeeded ??
+          voxCpm2TranscriptNeeded ??
           rajModelNeeded);
   // A new workflow has all of its narration still to buy, so an empty AthanLab
   // balance stops it too. One that already ran may have every lesson narrated
@@ -1085,13 +1152,14 @@ export default function StudioController() {
       ? (athanLabReadiness.reason ?? ATHANLAB_NOT_REPORTED.reason)
       : null) ??
     howardServerNeeded ??
+    voxCpm2LocalServerNeeded ??
     rajServerNeeded;
   // A lesson the workflow cannot narrate fails before the workflow starts, not
   // hours in: it must be listed, and its locale suit the chosen narration.
   // From the lesson list alone: a published script that does not parse fails
   // at its own narration or render.
   const workflowLessonOf = (slug: string): { title: string } | { error: string } => {
-    const usable = lessonUsabilityOf(lessons, slug, narrationLanguageOf(provider));
+    const usable = lessonUsabilityOf(lessons, slug, provider);
     return "error" in usable ? usable : { title: usable.source.title };
   };
 
@@ -1411,6 +1479,7 @@ export default function StudioController() {
               <option value="pocket">English · Pocket-TTS</option>
               <option value="athanlab">မြန်မာ · AthanLab (your API key)</option>
               <option value="howard">မြန်မာ · Howard (on-device)</option>
+              <option value="voxcpm2-local">မြန်မာ / 30 langs · VoxCPM2 (on-device)</option>
               {studioCapabilities.burmeseVoxCpm2 ? (
                 <option value="voxcpm2">မြန်မာ · VoxCPM2 (Modal)</option>
               ) : null}
@@ -1435,9 +1504,27 @@ export default function StudioController() {
             />
           ) : null}
 
+          {provider === "voxcpm2-local" ? (
+            <VoxCpm2LocalPanel
+              disabled={busy || voiceTask.busy !== null}
+              onServerChange={reportVoxCpm2LocalServer}
+            />
+          ) : null}
+
+          {isVoxCpm2Provider ? (
+            <VoxCpm2Panel
+              options={voxCpm2Options}
+              disabled={busy || voiceTask.busy !== null}
+              selectedVoiceHasTranscript={selectedVoiceHasTranscript}
+              onChange={reportVoxCpm2Options}
+            />
+          ) : null}
+
           <NarratorVoicePanel
             provider={provider}
             disabled={busy}
+            voxCpm2Options={voxCpm2Options}
+            voxCpm2LocalModelId={voxCpm2LocalServer.modelId}
             onSelectedVoiceChange={reportNarratorVoice}
             onTaskChange={reportVoiceTask}
             onError={setFatal}

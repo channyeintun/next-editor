@@ -21,6 +21,15 @@ export interface DialogSynthProvider {
    */
   synthesize(speechText: string, displayText?: string): Promise<CachedDialogWav>;
   /**
+   * Optional batch synthesis for providers that amortize queue/RPC overhead by
+   * synthesizing multiple uncached dialogs in one GPU call (e.g. VoxCPM2).
+   * Returned entries align 1:1 with `speechTexts`.
+   */
+  synthesizeBatch?(
+    speechTexts: readonly string[],
+    displayTexts?: readonly (string | undefined)[],
+  ): Promise<CachedDialogWav[]>;
+  /**
    * Optional deterministic retry synthesis for free local seedable providers
    * (`attempt >= 1` derives a retry seed). Paid providers omit this so audio
    * verification never multiplies API costs.

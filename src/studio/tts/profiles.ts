@@ -8,6 +8,19 @@ import {
 } from "./howard/protocol";
 import { POCKET_ENGINE_VERSION } from "./pocket/engineVersion";
 import { POCKET_TEXT_PREP_VERSION } from "./pocket/textPrep";
+import {
+  isClassicV1VoxCpm2Options,
+  syncSha256Hex,
+  type VoxCpm2SynthesisOptions,
+} from "./voxcpm2/options";
+import {
+  isValidVoxCpm2LoraId,
+  VOXCPM2_CFG_BY_MODE,
+  VOXCPM2_TIMESTEPS_BY_QUALITY,
+  VOXCPM2_VOICE_DESIGN_ID_BY_MODE,
+  type VoxCpm2VoiceDesignId,
+} from "./voxcpm2/protocol";
+import { VOXCPM2_TEXT_PREP_VERSION } from "./voxcpm2/textPrep";
 
 /**
  * TTS provider surface (docs/agent-lesson-production.md §6). A voice profile
@@ -62,17 +75,56 @@ export interface ModalVoxCpm2VoiceProfile {
    * made the model read the script aloud rather than talk through it.
    * v3 (2026-07-28): defers rate, energy, and pitch to the reference
    * recording — v2's mood words made the delivery soft, slow, and sleepy.
+   * v4 (2026-12-20): concise positive style tag for Controllable Cloning v2.
+   * ultimate-continuation-v1 (2026-12-20): audio continuation with verbatim transcript.
    */
-  voiceDesignId: "burmese-educator-v3";
+  voiceDesignId: VoxCpm2VoiceDesignId;
   /** Browser-local reference sample used to keep one speaker across dialogs. */
   referenceVoiceId?: string;
   /** Reference sample hash — keys the synthesis cache without embedding audio. */
   referenceVoiceSha256?: string;
   referenceSampleRate: 24000;
-  cfgValue: 2;
-  inferenceTimesteps: 10;
+  cfgValue: 2 | 2.4;
+  inferenceTimesteps: 10 | 16;
   sampleRate: 48000;
   mimeType: "audio/wav";
+  /** Present only for non-v1 variants so classic v1 request hashes stay byte-identical. */
+  cloningMode?: "v2" | "ultimate";
+  /** SHA-256 of the reference clip's verbatim transcript (Ultimate Cloning only). */
+  referenceTranscriptSha256?: string;
+  /** Version of Studio's deterministic VoxCPM2 text preparation (non-v1 variants). */
+  textPrepVersion?: typeof VOXCPM2_TEXT_PREP_VERSION;
+  /** True when ZipEnhancer denoising runs on the reference clip once before cloning. */
+  denoiseReference?: true;
+  /** Optional allowlisted LoRA adapter ID mounted on `/loras/<loraId>`. */
+  loraId?: string;
+}
+
+/**
+ * VoxCPM2 running on the author's own computer (`scripts/voxcpm2.sh` /
+ * `scripts/voxcpm2_server.py`, PyTorch MPS / CUDA / CPU). Mirrors Howard's
+ * loopback contract so recordings and lesson text never leave the machine.
+ */
+export interface LocalVoxCpm2VoiceProfile {
+  id: string;
+  providerId: "voxcpm2-local";
+  model: "openbmb/VoxCPM2";
+  modelRevision: string;
+  packageVersion: string;
+  serverModelId: string;
+  voiceDesignId: VoxCpm2VoiceDesignId;
+  referenceVoiceId: string;
+  referenceVoiceSha256: string;
+  referenceSampleRate: 24000;
+  cfgValue: 2 | 2.4;
+  inferenceTimesteps: 10 | 16;
+  sampleRate: 48000;
+  mimeType: "audio/wav";
+  cloningMode?: "v2" | "ultimate";
+  referenceTranscriptSha256?: string;
+  textPrepVersion?: typeof VOXCPM2_TEXT_PREP_VERSION;
+  denoiseReference?: true;
+  loraId?: string;
 }
 
 /**
@@ -137,6 +189,7 @@ export interface HowardVoiceProfile {
 export type VoiceProfile =
   | PocketVoiceProfile
   | ModalVoxCpm2VoiceProfile
+  | LocalVoxCpm2VoiceProfile
   | AthanLabVoiceProfile
   | HowardVoiceProfile;
 
@@ -183,16 +236,140 @@ export const VOICE_PROFILES: Record<string, VoiceProfile> = {
   [MODAL_VOXCPM2_BURMESE_PROFILE.id]: MODAL_VOXCPM2_BURMESE_PROFILE,
 };
 
-/** Bind the server-pinned Burmese narrator style to one browser-local speaker. */
-export function modalVoxCpm2BurmeseProfileOf(voice: {
+export interface VoxCpm2ReferenceVoiceIdentity {
   id: string;
   sampleSha256: string;
-}): ModalVoxCpm2VoiceProfile {
+  transcript?: string;
+  transcriptSha256?: string;
+}
+
+function resolveVoxCpm2Variant(
+  voice: VoxCpm2ReferenceVoiceIdentity,
+  options?: VoxCpm2SynthesisOptions,
+): {
+  suffix: string;
+  voiceDesignId: VoxCpm2VoiceDesignId;
+  cfgValue: 2 | 2.4;
+  inferenceTimesteps: 10 | 16;
+  extra: Partial<
+    Pick<
+      ModalVoxCpm2VoiceProfile,
+      | "cloningMode"
+      | "referenceTranscriptSha256"
+      | "textPrepVersion"
+      | "denoiseReference"
+      | "loraId"
+    >
+  >;
+} {
+  if (!options || isClassicV1VoxCpm2Options(options)) {
+    return {
+      suffix: "",
+      voiceDesignId: VOXCPM2_VOICE_DESIGN_ID_BY_MODE.v1,
+      cfgValue: VOXCPM2_CFG_BY_MODE.v1,
+      inferenceTimesteps: VOXCPM2_TIMESTEPS_BY_QUALITY.standard,
+      extra: {},
+    };
+  }
+  const extra: Partial<
+    Pick<
+      ModalVoxCpm2VoiceProfile,
+      | "cloningMode"
+      | "referenceTranscriptSha256"
+      | "textPrepVersion"
+      | "denoiseReference"
+      | "loraId"
+    >
+  > = {};
+  const parts: string[] = [];
+  if (options.mode === "ultimate") {
+    const trimmedTranscript = voice.transcript?.replace(/\s+/g, " ").trim() ?? "";
+    if (!trimmedTranscript) {
+      throw new Error(
+        "Ultimate Cloning requires a transcript for the selected narrator reference voice — add one or click Transcribe with Raj.",
+      );
+    }
+    const transcriptSha = voice.transcriptSha256 ?? syncSha256Hex(trimmedTranscript);
+    extra.cloningMode = "ultimate";
+    extra.referenceTranscriptSha256 = transcriptSha;
+    extra.textPrepVersion = VOXCPM2_TEXT_PREP_VERSION;
+    parts.push(`ultimate-${transcriptSha.slice(0, 12)}`);
+  } else if (options.mode === "v2") {
+    extra.cloningMode = "v2";
+    extra.textPrepVersion = VOXCPM2_TEXT_PREP_VERSION;
+    parts.push("v2");
+  }
+  if (options.quality === "hq") {
+    parts.push("hq");
+  }
+  if (options.denoiseReference) {
+    extra.denoiseReference = true;
+    parts.push("denoise");
+  }
+  const rawLora = options.loraId?.trim() ?? "";
+  if (rawLora) {
+    if (!isValidVoxCpm2LoraId(rawLora)) {
+      throw new Error(
+        `Invalid VoxCPM2 LoRA adapter ID "${rawLora}" — use lowercase letters, digits, ".", "_", or "-"`,
+      );
+    }
+    extra.loraId = rawLora;
+    parts.push(`lora-${rawLora}`);
+  }
+  return {
+    suffix: parts.length > 0 ? `-${parts.join("-")}` : "",
+    voiceDesignId: VOXCPM2_VOICE_DESIGN_ID_BY_MODE[options.mode],
+    cfgValue: VOXCPM2_CFG_BY_MODE[options.mode],
+    inferenceTimesteps: VOXCPM2_TIMESTEPS_BY_QUALITY[options.quality],
+    extra,
+  };
+}
+
+/**
+ * Bind the server-pinned VoxCPM2 style to one browser-local speaker.
+ * Classic `v1` defaults return the exact legacy object shape (no extra keys)
+ * so every existing cached Burmese dialog hash remains unchanged.
+ */
+export function modalVoxCpm2BurmeseProfileOf(
+  voice: VoxCpm2ReferenceVoiceIdentity,
+  options?: VoxCpm2SynthesisOptions,
+): ModalVoxCpm2VoiceProfile {
+  const variant = resolveVoxCpm2Variant(voice, options);
   return {
     ...MODAL_VOXCPM2_BURMESE_PROFILE,
-    id: `${MODAL_VOXCPM2_BURMESE_PROFILE.id}-reference-${voice.sampleSha256}`,
+    id: `${MODAL_VOXCPM2_BURMESE_PROFILE.id}-reference-${voice.sampleSha256}${variant.suffix}`,
+    voiceDesignId: variant.voiceDesignId,
     referenceVoiceId: voice.id,
     referenceVoiceSha256: voice.sampleSha256,
+    cfgValue: variant.cfgValue,
+    inferenceTimesteps: variant.inferenceTimesteps,
+    ...variant.extra,
+  };
+}
+
+/** Bind an on-device VoxCPM2 server (`scripts/voxcpm2.sh`) to one browser-local speaker. */
+export function localVoxCpm2ProfileOf(
+  voice: VoxCpm2ReferenceVoiceIdentity,
+  serverModelId: string,
+  options?: VoxCpm2SynthesisOptions,
+): LocalVoxCpm2VoiceProfile {
+  const variant = resolveVoxCpm2Variant(voice, options);
+  return {
+    id: `local-voxcpm2-${serverModelId}-reference-${voice.sampleSha256}${variant.suffix}`,
+    providerId: "voxcpm2-local",
+    model: MODAL_VOXCPM2_BURMESE_PROFILE.model,
+    modelRevision: MODAL_VOXCPM2_BURMESE_PROFILE.modelRevision,
+    packageVersion: MODAL_VOXCPM2_BURMESE_PROFILE.packageVersion,
+    serverModelId,
+    voiceDesignId: variant.voiceDesignId,
+    referenceVoiceId: voice.id,
+    referenceVoiceSha256: voice.sampleSha256,
+    referenceSampleRate: MODAL_VOXCPM2_BURMESE_PROFILE.referenceSampleRate,
+    cfgValue: variant.cfgValue,
+    inferenceTimesteps: variant.inferenceTimesteps,
+    sampleRate: MODAL_VOXCPM2_BURMESE_PROFILE.sampleRate,
+    mimeType: MODAL_VOXCPM2_BURMESE_PROFILE.mimeType,
+    ...variant.extra,
   };
 }
 

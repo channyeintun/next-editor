@@ -1,4 +1,5 @@
 import { isBurmeseLocale } from "../narrationLanguage";
+import { LEADING_CONTROL_TAG_RE } from "../tts/voxcpm2/textPrep";
 import { VOXCPM2_MAX_TEXT_CHARS } from "../tts/voxcpm2Protocol";
 import type { ScriptNarration } from "./estimatedCompile";
 
@@ -84,6 +85,13 @@ export function narrationIssues(
     }
     if (burmese && !BURMESE_DIALOG_END.test(text)) {
       issue("warning", `does not end at a sentence end or a ၊ pause: …${text.slice(-30)}`);
+    }
+    const isEnglish = locale.trim().toLowerCase().startsWith("en");
+    if (!isEnglish && LEADING_CONTROL_TAG_RE.test(text)) {
+      issue(
+        "error",
+        `starts with parenthesized text, which VoxCPM2 interprets as a voice-control instruction instead of speaking — remove or rewrite the leading (...)`,
+      );
     }
     for (const word of burmese ? BURMESE_RUN_TOGETHER : []) {
       const run = word.spelling.exec(text);
