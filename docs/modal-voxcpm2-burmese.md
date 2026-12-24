@@ -129,12 +129,14 @@ The deployment pins:
   per dialog
 - Multi-dialog batching via `POST /jobs/batch` (`generate_batch`, up to 8
   dialogs per Modal job) to amortize container RPC and polling overhead
-- GPU memory snapshots (`enable_memory_snapshot=True`,
-  `experimental_options={"enable_gpu_snapshot": True}`, `@modal.enter(snap=True)`)
-  plus a persistent `next-editor-voxcpm2-compile-cache` Modal Volume mounted at
-  `/cache/torch` (`TORCHINDUCTOR_CACHE_DIR` / `TRITON_CACHE_DIR`). Set
-  `VOXCPM2_OPTIMIZE=1` to enable `torch.compile` backed by that cache volume, or
-  `VOXCPM2_ENGINE=nanovllm` to opt into the NanoVLLM-VoxCPM inference backend
+- Eager CUDA inference by default so cold starts stay well inside the Worker's
+  280 s job wait. Optional deploy-time toggles: `VOXCPM2_OPTIMIZE=1` enables
+  `torch.compile` backed by the persistent `next-editor-voxcpm2-compile-cache`
+  Modal Volume mounted at `/cache/torch` (`TORCHINDUCTOR_CACHE_DIR` /
+  `TRITON_CACHE_DIR`), `VOXCPM2_GPU_SNAPSHOT=1` enables experimental GPU memory
+  snapshots (`enable_memory_snapshot=True`,
+  `experimental_options={"enable_gpu_snapshot": True}`, `@modal.enter(snap=True)`),
+  and `VOXCPM2_ENGINE=nanovllm` opts into the NanoVLLM-VoxCPM inference backend
 - Shared `next-editor-voxcpm2-loras` Modal Volume mounted at `/loras` for
   optional fine-tuned LoRA adapters (`lora_id`)
 - one GPU container maximum: an L4, or an A10G or L40S when Modal has no free L4

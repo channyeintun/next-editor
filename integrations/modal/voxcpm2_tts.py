@@ -88,8 +88,11 @@ ALLOWED_MODES = frozenset({"v1", "v2", "ultimate"})
 ALLOWED_QUALITIES = frozenset({"standard", "hq"})
 
 # Deployment-time feature toggles (read at `modal deploy` time).
-OPTIMIZE_MODEL = os.environ.get("VOXCPM2_OPTIMIZE", "1") == "1"
-ENABLE_GPU_SNAPSHOT = os.environ.get("VOXCPM2_GPU_SNAPSHOT", "1") == "1"
+# Both `torch.compile` and experimental GPU memory snapshots default to off:
+# a cold L4 `torch.compile` warm-up plus GPU snapshot capture runs several
+# minutes and outlasts the Worker's 280 s job wait (which cancels the job).
+OPTIMIZE_MODEL = os.environ.get("VOXCPM2_OPTIMIZE", "0") == "1"
+ENABLE_GPU_SNAPSHOT = os.environ.get("VOXCPM2_GPU_SNAPSHOT", "0") == "1"
 LOAD_DENOISER = os.environ.get("VOXCPM2_LOAD_DENOISER", "1") == "1"
 LORA_WEIGHTS_PATH = os.environ.get("VOXCPM2_LORA_PATH") or None
 USE_NANOVLLM = os.environ.get("VOXCPM2_ENGINE", "voxcpm") == "nanovllm"
@@ -418,15 +421,16 @@ image = (
         "fastapi[standard]==0.116.1",
     )
     .run_function(download_model)
+)
+if OPTIMIZE_MODEL:
     # Set cache env vars after build steps so download_model() cannot create
     # /cache/torch/* in the image and block mounting compile_cache at /cache/torch.
-    .env(
+    image = image.env(
         {
             "TORCHINDUCTOR_CACHE_DIR": "/cache/torch/inductor",
             "TRITON_CACHE_DIR": "/cache/torch/triton",
         }
     )
-)
 
 app = modal.App(APP_NAME)
 
@@ -465,18 +469,24 @@ def _validate_wav_samples(wav) -> None:
         raise ValueError("the model returned abnormally short audio")
 
 
+CONTAINER_VOLUMES = {
+    "/loras": lora_volume,
+    **({"/cache/torch": compile_cache} if OPTIMIZE_MODEL else {}),
+}
+
+
 @app.cls(
     image=image,
     gpu=GPU_TYPES,
     max_containers=1,
     scaledown_window=SCALEDOWN_SECONDS,
     timeout=600,
-    volumes={"/cache/torch": compile_cache, "/loras": lora_volume},
+    volumes=CONTAINER_VOLUMES,
     enable_memory_snapshot=ENABLE_GPU_SNAPSHOT,
     experimental_options={"enable_gpu_snapshot": True} if ENABLE_GPU_SNAPSHOT else None,
 )
 class VoxCpm2Tts:
-    @modal.enter(snap=True)
+    @modal.enter(snap=ENABLE_GPU_SNAPSHOT)
     def load_model(self) -> None:
         _ensure_torch_jit_script()
         from voxcpm import VoxCPM
