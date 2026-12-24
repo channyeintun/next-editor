@@ -132,7 +132,7 @@ The deployment pins:
 - GPU memory snapshots (`enable_memory_snapshot=True`,
   `experimental_options={"enable_gpu_snapshot": True}`, `@modal.enter(snap=True)`)
   plus a persistent `next-editor-voxcpm2-compile-cache` Modal Volume mounted at
-  `/cache/compile` (`TORCHINDUCTOR_CACHE_DIR` / `TRITON_CACHE_DIR`). Set
+  `/cache/torch` (`TORCHINDUCTOR_CACHE_DIR` / `TRITON_CACHE_DIR`). Set
   `VOXCPM2_OPTIMIZE=1` to enable `torch.compile` backed by that cache volume, or
   `VOXCPM2_ENGINE=nanovllm` to opt into the NanoVLLM-VoxCPM inference backend
 - Shared `next-editor-voxcpm2-loras` Modal Volume mounted at `/loras` for

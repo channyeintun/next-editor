@@ -411,12 +411,6 @@ def download_model() -> None:
 image = (
     modal.Image.debian_slim(python_version="3.11")
     .apt_install("ffmpeg", "libsndfile1")
-    .env(
-        {
-            "TORCHINDUCTOR_CACHE_DIR": "/cache/torch/inductor",
-            "TRITON_CACHE_DIR": "/cache/torch/triton",
-        }
-    )
     .uv_pip_install(
         "torch>=2.5.0,<2.16",
         "torchaudio>=2.5.0,<2.16",
@@ -424,6 +418,14 @@ image = (
         "fastapi[standard]==0.116.1",
     )
     .run_function(download_model)
+    # Set cache env vars after build steps so download_model() cannot create
+    # /cache/torch/* in the image and block mounting compile_cache at /cache/torch.
+    .env(
+        {
+            "TORCHINDUCTOR_CACHE_DIR": "/cache/torch/inductor",
+            "TRITON_CACHE_DIR": "/cache/torch/triton",
+        }
+    )
 )
 
 app = modal.App(APP_NAME)
