@@ -51,7 +51,7 @@ function InvitationPrompt({ isAccepting, error, onAccept, onDecline }: Invitatio
       role="dialog"
       aria-label="Collaboration invitation"
       aria-describedby={descriptionId}
-      className="absolute right-0 top-10 z-50 w-[min(24rem,calc(100vw-2rem))] overflow-hidden rounded-xl border border-slate-700 bg-[#171b25] p-4 text-left shadow-2xl"
+      className="fixed right-4 top-11 z-120 w-[min(24rem,calc(100vw-2rem))] sm:absolute sm:right-0 sm:top-10 overflow-hidden rounded-xl border border-slate-700 bg-[#171b25] p-4 text-left shadow-2xl"
     >
       <h2 className="text-sm font-semibold text-white">Join this collaboration room?</h2>
       <p id={descriptionId} className="mt-2 text-xs leading-relaxed text-slate-300">
@@ -504,7 +504,7 @@ export default function CollaborationPanel() {
         aria-expanded={isOpen}
         aria-haspopup="dialog"
         onClick={() => setIsOpen((current) => !current)}
-        className={`group inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold transition-colors ${
+        className={`group inline-flex h-8 items-center gap-1.5 rounded-lg px-2 text-xs sm:px-2.5 font-semibold transition-colors ${
           isInRoom
             ? "bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25"
             : "text-slate-300 hover:bg-white/5 hover:text-white"
@@ -520,7 +520,7 @@ export default function CollaborationPanel() {
             aria-hidden="true"
           />
         )}
-        <span>{isInRoom ? status : "Live"}</span>
+        <span className="max-sm:sr-only">{isInRoom ? status : "Live"}</span>
         {presence.participants.length > 0 ? (
           <span className="rounded-full bg-white/10 px-1.5 text-[10px] text-slate-200">
             {presence.participants.length}
@@ -540,7 +540,7 @@ export default function CollaborationPanel() {
             setIsOpen(false);
             triggerRef.current?.focus();
           }}
-          className="absolute right-0 top-10 z-50 w-[min(24rem,calc(100vw-2rem))] overflow-hidden rounded-xl border border-slate-700 bg-[#171b25] text-left shadow-2xl"
+          className="fixed right-4 top-11 z-120 w-[min(24rem,calc(100vw-2rem))] sm:absolute sm:right-0 sm:top-10 overflow-hidden rounded-xl border border-slate-700 bg-[#171b25] text-left shadow-2xl"
         >
           <div className="flex items-center justify-between border-b border-slate-700/80 px-4 py-3">
             <div>

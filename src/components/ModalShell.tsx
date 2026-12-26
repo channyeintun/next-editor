@@ -3,7 +3,8 @@ import { useModalFocus } from "../hooks/useModalFocus";
 
 interface ModalShellProps {
   /** How wide the card may grow. */
-  maxWidthClassName: "max-w-md" | "max-w-xl";
+  maxWidthClassName: "max-w-md" | "max-w-xl" | "max-w-3xl";
+  centered?: boolean;
   /** The id of the element that titles the dialog, usually its heading. */
   labelledBy: string;
   /**
@@ -30,6 +31,7 @@ interface ModalShellProps {
  */
 export default function ModalShell({
   maxWidthClassName,
+  centered = false,
   labelledBy,
   modal = true,
   onDismiss,
@@ -49,7 +51,9 @@ export default function ModalShell({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#0b0d12]/62 px-4 py-8 backdrop-blur-[2px]"
+      // Interactive dialogs cover the player bar (101) and lesson start (110).
+      // A recording's non-modal mirror leaves the player exposed.
+      className={`fixed inset-0 ${modal ? "z-120" : "z-50"} bg-[#0b0d12]/62 backdrop-blur-[2px] ${centered ? "flex items-center p-3 sm:p-6" : "px-4 py-8"}`}
       onMouseDown={(event) => {
         pressedBackdrop.current = event.target === event.currentTarget;
       }}

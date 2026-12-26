@@ -59,8 +59,8 @@ export default function EditorShellSkeleton({
       className={`${fill ? "h-full" : "h-dvh"} flex flex-col overflow-hidden bg-[#11141c] text-white`}
       role="status"
     >
-      <div className="bg-[#11141c] px-4 py-1.5 flex items-center justify-between">
-        <div className="flex items-center gap-2 min-w-0">
+      <div className="flex items-center justify-between gap-1 bg-[#11141c] px-2 py-1.5 sm:px-4">
+        <div className="flex min-w-0 items-center gap-1 sm:gap-2">
           <div className={HEADER_ICON_CLASS}>
             <img src="/logo.svg" alt="" className="size-9 max-w-none shrink-0" />
           </div>
@@ -77,16 +77,16 @@ export default function EditorShellSkeleton({
             </span>
           )}
         </div>
-        <div className="flex items-center gap-2" aria-hidden="true">
-          <div className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold text-slate-300">
+        <div className="flex items-center gap-0.5 sm:gap-2" aria-hidden="true">
+          <div className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2 text-xs sm:px-2.5 font-semibold text-slate-300">
             <Users size={16} className="text-slate-400" />
-            <span>Live</span>
+            <span className="max-sm:sr-only">Live</span>
           </div>
           <div className={HEADER_ICON_CLASS}>
             <Settings size={16} />
           </div>
-          <div className="h-4 w-px bg-slate-700 mx-1" />
-          <div className="flex items-center gap-2">
+          <div className="mx-1 hidden h-4 w-px bg-slate-700 sm:block" />
+          <div className="flex items-center gap-0.5 sm:gap-2">
             <div className={HEADER_ICON_CLASS}>
               <PenTool size={16} />
             </div>

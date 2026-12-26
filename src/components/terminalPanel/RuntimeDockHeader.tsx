@@ -58,7 +58,7 @@ function RuntimeDockHeader({
   children,
 }: RuntimeDockHeaderProps) {
   return (
-    <div className="flex items-center border-b border-[#11151d] bg-[#1e2129] px-2">
+    <div className="@container flex items-center border-b border-[#11151d] bg-[#1e2129] px-2">
       {/* The tabs scroll sideways inside their own strip so the height and
           collapse controls after it stay on screen on a narrow phone dock. */}
       <div className={DOCK_TAB_STRIP_CLASS}>
@@ -72,8 +72,12 @@ function RuntimeDockHeader({
               type="button"
               aria-pressed={isActive}
               disabled={disabled}
-              onClick={() => onSelectTab(tab.id)}
-              className={`group inline-flex items-center gap-2.5 border-r border-[#11151d] px-4 py-3 text-[13px] font-semibold transition-colors ${dockTabStateClassName(
+              title={tab.label}
+              onClick={() => {
+                onSelectTab(tab.id);
+                if (displayIsCollapsed) toggleCollapsed();
+              }}
+              className={`group inline-flex h-11 shrink-0 items-center justify-center gap-1.5 border-r border-[#11151d] px-2 text-xs font-semibold transition-colors focus-visible:-outline-offset-2 @max-[22rem]:w-10 @min-[26rem]:gap-2.5 @min-[26rem]:px-4 @min-[26rem]:text-[13px] ${dockTabStateClassName(
                 isActive,
               )} disabled:cursor-default disabled:hover:bg-transparent disabled:hover:text-slate-300`}
             >
@@ -87,7 +91,7 @@ function RuntimeDockHeader({
               >
                 {tab.icon}
               </span>
-              {tab.label}
+              <span className="@max-[22rem]:sr-only">{tab.label}</span>
             </button>
           );
         })}
@@ -102,7 +106,7 @@ function RuntimeDockHeader({
         disabled={displayIsCollapsed}
         onClick={toggleFullHeight}
         // The hover ring traces the whole 40px touch target, so its corner is rounded.
-        className="inline-flex shrink-0 items-center justify-center rounded-md text-slate-500 transition-colors hover:text-white size-10 disabled:cursor-default disabled:opacity-40 disabled:hover:text-slate-500"
+        className="inline-flex shrink-0 items-center justify-center rounded-md text-slate-400 transition-colors hover:text-white size-10 disabled:cursor-default disabled:opacity-40 disabled:hover:text-slate-500"
         aria-label="Full-height runtime dock"
         aria-pressed={displayIsFullHeight}
         title={
@@ -118,7 +122,7 @@ function RuntimeDockHeader({
         data-runtime-dock-toggle=""
         {...collapseToggleAttributes}
         onClick={toggleCollapsed}
-        className="inline-flex shrink-0 items-center justify-center rounded-md text-slate-500 transition-colors hover:text-white size-10"
+        className="inline-flex shrink-0 items-center justify-center rounded-md text-slate-400 transition-colors hover:text-white size-10"
         aria-label="Runtime dock"
         aria-expanded={!displayIsCollapsed}
         title={displayIsCollapsed ? "Expand runtime dock" : "Collapse runtime dock"}

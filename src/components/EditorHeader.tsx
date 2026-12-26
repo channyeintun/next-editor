@@ -80,8 +80,8 @@ function EditorHeader({ isAuthoring, breadcrumb }: EditorHeaderProps) {
   const lessonType = useWorkspaceLessonType();
 
   return (
-    <div className="bg-[#11141c] px-4 py-1.5 flex items-center justify-between">
-      <div className="flex items-center gap-2 min-w-0">
+    <div className="flex items-center justify-between gap-1 bg-[#11141c] px-2 py-1.5 sm:px-4">
+      <div className="flex min-w-0 items-center gap-1 sm:gap-2">
         <Link
           to="/"
           aria-label="Next Editor home"
@@ -112,11 +112,11 @@ function EditorHeader({ isAuthoring, breadcrumb }: EditorHeaderProps) {
           </span>
         ) : null}
       </div>
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-0.5 sm:gap-2">
         <CollaborationPanel />
         <WorkspaceSettingsButton isAuthoring={isAuthoring} />
-        <div className="h-4 w-px bg-slate-700 mx-1" />
-        <div className="flex items-center gap-2">
+        <div className="mx-1 hidden h-4 w-px bg-slate-700 sm:block" />
+        <div className="flex items-center gap-0.5 sm:gap-2">
           <WhiteboardHeaderButton />
           <SlidesButton presentationToggleOnly={!isAuthoring} />
           {/* Playground lessons (Go, Kotlin, Rust, …) have no preview surface — the

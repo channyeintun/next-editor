@@ -54,7 +54,7 @@ describe("ModalShell", () => {
 
     expect(container.firstElementChild).toBe(backdrop);
     expect(backdrop.className).toBe(
-      "fixed inset-0 z-50 bg-[#0b0d12]/62 px-4 py-8 backdrop-blur-[2px]",
+      "fixed inset-0 z-120 bg-[#0b0d12]/62 backdrop-blur-[2px] px-4 py-8",
     );
     expect(card.className).toBe(
       "mx-auto flex max-h-full w-full max-w-xl flex-col overflow-hidden rounded-2xl border border-slate-800 bg-[#151821] shadow-[0_24px_48px_rgba(2,6,23,0.55)] outline-none",

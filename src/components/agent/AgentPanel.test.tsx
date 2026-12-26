@@ -25,6 +25,7 @@ vi.mock("../../hooks/useNextEditorContext", () => ({
 }));
 vi.mock("../../hooks/useWorkspace", () => ({
   useWorkspaceLoadVersion: () => 0,
+  useWorkspaceActiveFilePath: () => "src/App.tsx",
   useWorkspaceProjectId: () => "test",
 }));
 vi.mock("../../contexts/PreviewAdapterHandleContext", () => ({
@@ -41,7 +42,7 @@ vi.mock("../../runtime/node/sharedNodeRuntime", () => ({
 }));
 vi.mock("./useOpenRouterModelCatalog", () => ({
   useOpenRouterModelCatalog: () => ({
-    modelOptions: [],
+    modelOptions: [{ id: "test/text", label: "Text model", supportsImages: false }],
     isModelCatalogLoading: false,
     modelCatalogError: null,
   }),
@@ -94,6 +95,105 @@ afterEach(() => {
   getAgentSessionStore().trigger.clear();
   metadata.isPlaying = false;
   vi.clearAllMocks();
+});
+
+describe("AgentPanel shortcuts", () => {
+  it("drafts a question about the active file without sending or replacing existing text", () => {
+    renderPanel();
+    fireEvent.change(composer(), { target: { value: "I'm new to React." } });
+    fireEvent.click(screen.getByRole("button", { name: "Explain App.tsx" }));
+
+    expect(composer()).toHaveFocus();
+    const draft = getAgentStore().getSnapshot().context.draft;
+    expect(draft).toContain("I'm new to React.");
+    expect(draft).toContain("src/App.tsx");
+    expect(startAgentRun).not.toHaveBeenCalled();
+  });
+
+  it("takes the user straight to the relevant setting and preserves both drafts", () => {
+    getAgentCredentialStore().trigger.clear();
+    renderPanel();
+    const openKey = screen.getByRole("button", { name: "Add OpenRouter key" });
+    openKey.focus();
+    fireEvent.click(openKey);
+    const key = screen.getByLabelText("API key");
+    expect(key).toHaveFocus();
+    fireEvent.change(key, { target: { value: "test-key" } });
+    fireEvent.keyDown(key, { key: "Escape" });
+    expect(openKey).toHaveFocus();
+
+    fireEvent.click(screen.getByTitle("Choose agent model"));
+    const search = screen.getByLabelText("Search OpenRouter models");
+    expect(search).toHaveFocus();
+    expect(screen.getByLabelText("API key")).toHaveValue("test-key");
+    fireEvent.change(search, { target: { value: "vision" } });
+    fireEvent.click(screen.getByRole("button", { name: "Close settings" }));
+    fireEvent.click(screen.getByRole("button", { name: "Open agent settings" }));
+    expect(screen.getByLabelText("Search OpenRouter models")).toHaveValue("vision");
+  });
+
+  it("focuses the message field after setup removes the Add key shortcut", () => {
+    getAgentCredentialStore().trigger.clear();
+    renderPanel();
+    const openKey = screen.getByRole("button", { name: "Add OpenRouter key" });
+    openKey.focus();
+    fireEvent.click(openKey);
+    fireEvent.change(screen.getByLabelText("API key"), { target: { value: "test-key" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    fireEvent.click(screen.getByRole("button", { name: "Close settings" }));
+    expect(openKey).not.toBeInTheDocument();
+    expect(composer()).toHaveFocus();
+  });
+
+  it("keeps the draft until clearing is confirmed and returns focus to the composer", () => {
+    renderPanel();
+    fireEvent.change(composer(), { target: { value: "Keep this" } });
+    const newChat = screen.getByRole("button", { name: "New chat" });
+    fireEvent.click(newChat);
+    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(composer()).toHaveValue("Keep this");
+    fireEvent.click(newChat);
+    fireEvent.click(screen.getByRole("button", { name: "Clear chat" }));
+    expect(composer()).toHaveValue("");
+    expect(composer()).toHaveFocus();
+  });
+
+  it("attaches a selected image to the draft and lets the user remove it", async () => {
+    const { container } = renderPanel();
+    const input = container.querySelector('input[type="file"]')!;
+    const image = new File(["test"], "example.png", { type: "image/png" });
+    fireEvent.change(input, { target: { files: [image] } });
+
+    const remove = await screen.findByRole("button", { name: "Remove example.png" });
+    expect(screen.getByRole("button", { name: "Send message" })).toBeEnabled();
+    fireEvent.click(remove);
+    expect(screen.getByRole("button", { name: "Send message" })).toBeDisabled();
+    expect(startAgentRun).not.toHaveBeenCalled();
+  });
+
+  it("preserves the image draft and explains how to switch a text-only model", async () => {
+    getAgentStore().trigger.setModel({ model: "test/text" });
+    const { container } = renderPanel();
+    const input = container.querySelector('input[type="file"]')!;
+    const image = new File(["test"], "example.png", { type: "image/png" });
+    fireEvent.change(input, { target: { files: [image] } });
+    await screen.findByRole("button", { name: "Remove example.png" });
+
+    const send = screen.getByRole("button", { name: "Send message" });
+    expect(send).toBeDisabled();
+    expect(send).toHaveAccessibleDescription(/Choose a model that accepts images/);
+    fireEvent.keyDown(composer(), { key: "Enter" });
+    expect(startAgentRun).not.toHaveBeenCalled();
+    act(() => getAgentStore().trigger.setModel({ model: DEFAULT_AGENT_MODEL }));
+    expect(send).toBeEnabled();
+  });
+
+  it("does not offer live shortcuts or attachments during replay", () => {
+    metadata.isPlaying = true;
+    renderPanel();
+    expect(screen.queryByRole("button", { name: "Explain App.tsx" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Attach images" })).toBeDisabled();
+  });
 });
 
 describe("AgentPanel composer focus", () => {

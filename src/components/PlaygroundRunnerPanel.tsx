@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useSelector } from "@xstate/store-react";
-import { Bot, LoaderCircle } from "lucide-react";
+import { LoaderCircle } from "lucide-react";
+import AgentMark from "./agent/AgentMark";
 import AgentPanel from "./agent/AgentPanel";
 import XtermTerminal from "./XtermTerminal";
 import HoverRing from "./hoverRing/HoverRing";
@@ -293,7 +294,7 @@ function PlaygroundRunnerPanel<Client, ErrorKind extends string, RunResult>({
     {
       id: "agent",
       label: "Agent",
-      icon: <Bot size={16} />,
+      icon: <AgentMark size={17} />,
     },
   ] as const satisfies readonly RuntimeDockTabConfig[];
 

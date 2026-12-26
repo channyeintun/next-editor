@@ -303,7 +303,7 @@ export default function WorkspaceSettingsButton({ isAuthoring }: { isAuthoring: 
             <div className="fixed inset-0 z-2147483646" onClick={() => setIsMenuOpen(false)} />
             <div
               role="menu"
-              className="absolute right-0 top-full z-2147483647 mt-2 w-60 rounded-xl border border-slate-700 bg-[#151821] p-1 shadow-[0_18px_40px_rgba(2,6,23,0.45)]"
+              className="fixed right-3 top-11 z-2147483647 w-60 sm:absolute sm:right-0 sm:top-full sm:mt-2 rounded-xl border border-slate-700 bg-[#151821] p-1 shadow-[0_18px_40px_rgba(2,6,23,0.45)]"
             >
               {/* The submenu hides itself from isAuthoring: see isVisible. */}
               <StarterTemplateSubmenu

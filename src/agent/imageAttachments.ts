@@ -4,6 +4,7 @@ export const MAX_CHAT_IMAGES = 4;
 export const MAX_CHAT_IMAGE_BYTES = 5 * 1024 * 1024;
 
 const SUPPORTED_IMAGE_TYPES = new Set(["image/gif", "image/jpeg", "image/png", "image/webp"]);
+export const CHAT_IMAGE_ACCEPT = [...SUPPORTED_IMAGE_TYPES].join(",");
 
 /**
  * Whether a chat image's URL is what createChatImage makes: a base64 data: URL
@@ -34,11 +35,11 @@ export function getClipboardImageFiles(clipboardData: DataTransfer): File[] {
 function readFileAsDataUrl(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
-    reader.onerror = () => reject(reader.error ?? new Error("Could not read the pasted image."));
+    reader.onerror = () => reject(reader.error ?? new Error("Could not read the image."));
     reader.onload = () =>
       typeof reader.result === "string"
         ? resolve(reader.result)
-        : reject(new Error("Could not read the pasted image."));
+        : reject(new Error("Could not read the image."));
     reader.readAsDataURL(file);
   });
 }
@@ -52,10 +53,10 @@ function createImageId(): string {
 
 export async function createChatImage(file: File): Promise<ChatImage> {
   if (!SUPPORTED_IMAGE_TYPES.has(file.type)) {
-    throw new Error("Paste a PNG, JPEG, GIF, or WebP image.");
+    throw new Error("Choose a PNG, JPEG, GIF, or WebP image.");
   }
   if (file.size > MAX_CHAT_IMAGE_BYTES) {
-    throw new Error("Pasted images must be 5 MB or smaller.");
+    throw new Error("Images must be 5 MB or smaller.");
   }
 
   return {

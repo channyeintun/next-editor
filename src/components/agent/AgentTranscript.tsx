@@ -1,6 +1,9 @@
+import { Terminal } from "lucide-react";
 import { useState } from "react";
 import { isChatImageDataUrl } from "../../agent/imageAttachments";
 import type { ChatItem } from "../../types/chat";
+import AgentMark from "./AgentMark";
+import AgentReply from "./AgentReply";
 import { formatToolResultOutput } from "./toolResultOutput";
 
 function summarizeToolArguments(rawArguments: string): string {
@@ -17,10 +20,15 @@ function ToolCallChip({ item }: { item: Extract<ChatItem, { kind: "tool_call" }>
   const summary = summarizeToolArguments(item.arguments);
 
   return (
-    <div className="ml-4 inline-flex max-w-full items-center gap-1.5 rounded-md bg-[#1e2129] px-2.5 py-1 font-mono text-[11px] text-slate-400">
+    <div className="flex min-w-0 items-center gap-2 font-mono text-xs text-slate-400 @sm:pl-8">
+      <Terminal aria-hidden="true" size={14} className="shrink-0" />
       <span className="sr-only">Tool call: </span>
-      <span className="text-[#82b4ff]">{item.name}</span>
-      {summary ? <span className="truncate text-slate-300">{summary}</span> : null}
+      <span className="truncate text-indigo-200">{item.name}</span>
+      {summary ? (
+        <span title={summary} className="truncate">
+          {summary}
+        </span>
+      ) : null}
     </div>
   );
 }
@@ -37,19 +45,20 @@ function ToolResultRow({ item }: { item: Extract<ChatItem, { kind: "tool_result"
 
   return (
     <div
-      className={`ml-4 rounded-md border px-3 py-2 font-mono text-xs ${
+      className={`-mt-1 rounded-lg border-l-2 px-3 py-2 font-mono text-xs leading-5 @sm:ml-8 ${
         item.isError
           ? "border-red-900 bg-red-950/40 text-red-300"
-          : "border-slate-800 bg-[#171b22] text-slate-300"
+          : "border-slate-600 bg-[#10141b] text-slate-300"
       }`}
     >
       <span className="sr-only">{item.isError ? "Tool error: " : "Tool output: "}</span>
-      <pre className="whitespace-pre-wrap wrap-break-word">{shown}</pre>
+      <pre className="whitespace-pre-wrap wrap-anywhere">{shown}</pre>
       {isLong ? (
         <button
           type="button"
+          aria-expanded={expanded}
           onClick={() => setExpanded(!expanded)}
-          className="mt-1 text-[11px] font-semibold text-slate-300 hover:text-slate-100"
+          className="mt-1 min-h-6 rounded font-sans text-xs font-medium text-indigo-300 hover:text-indigo-100"
         >
           {expanded ? "Show less" : "Show more"}
         </button>
@@ -65,32 +74,32 @@ function MessageRow({ item }: { item: Extract<ChatItem, { kind: "message" }> }) 
     return null;
   }
 
+  const user = item.role === "user";
   return (
-    <div className={item.role === "user" ? "flex justify-end" : ""}>
-      <div className={item.role === "user" ? "max-w-[85%]" : "w-full"}>
-        <div
-          className={`rounded-md px-3 py-2 text-[13px] leading-6 ${
-            item.role === "user" ? "bg-[#233047] text-slate-100" : "bg-transparent text-slate-200"
-          }`}
-        >
-          {/* Who wrote it is otherwise shown only by alignment and colour. */}
-          <span className="sr-only">{item.role === "user" ? "You said: " : "Agent: "}</span>
-          {images.length ? (
-            <div className={`mb-2 grid gap-2 ${images.length > 1 ? "grid-cols-2" : ""}`}>
-              {images.map((image) => (
-                <img
-                  key={image.id}
-                  src={image.dataUrl}
-                  alt={image.name ?? "Pasted image"}
-                  className="max-h-56 w-full rounded border border-slate-700 object-contain"
-                />
-              ))}
-            </div>
-          ) : null}
-          {item.text ? (
-            <div className="whitespace-pre-wrap wrap-break-word">{item.text}</div>
-          ) : null}
-        </div>
+    <div className={`flex gap-2.5 ${user ? "justify-end" : "items-start"}`}>
+      {!user ? <AgentMark size={21} /> : null}
+      <div
+        className={`min-w-0 text-sm leading-[1.6] ${user ? "max-w-[90%] rounded-2xl rounded-br-md bg-[#28334c] px-3.5 py-2 text-slate-100" : "flex-1 text-slate-200"}`}
+      >
+        <span className="sr-only">{user ? "You said: " : "Agent: "}</span>
+        {images.length ? (
+          <div className={`grid gap-2 not-last:mb-2 ${images.length > 1 ? "grid-cols-2" : ""}`}>
+            {images.map((image) => (
+              <img
+                key={image.id}
+                src={image.dataUrl}
+                alt={image.name ?? "Pasted image"}
+                className="max-h-56 w-full rounded-lg border border-slate-700 object-contain"
+              />
+            ))}
+          </div>
+        ) : null}
+        {item.text &&
+          (user ? (
+            <div className="whitespace-pre-wrap wrap-anywhere">{item.text}</div>
+          ) : (
+            <AgentReply text={item.text} />
+          ))}
       </div>
     </div>
   );

@@ -13,28 +13,31 @@ export default function AgentErrorNotice({
   onRetry: () => void;
 }) {
   return (
-    <div className="mt-3 rounded-lg border border-red-500/25 bg-red-500/[0.07] p-3" role="alert">
-      <div className="flex items-start gap-2.5">
-        <TriangleAlert size={16} className="shrink-0 text-red-400" />
+    <div
+      className="flex flex-wrap items-center gap-2 rounded-xl border border-rose-400/25 bg-rose-400/5 p-3"
+      role="alert"
+    >
+      <div className="flex min-w-0 flex-1 basis-64 items-start gap-2.5">
+        <TriangleAlert aria-hidden="true" size={16} className="shrink-0 text-rose-300" />
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-semibold text-red-200">The agent hit an error</p>
-          <pre className="mt-1 whitespace-pre-wrap wrap-break-word font-sans text-xs leading-5 text-red-300/90">
+          <p className="text-xs font-semibold text-rose-200">The agent hit an error</p>
+          <pre className="mt-1 whitespace-pre-wrap wrap-anywhere font-sans text-xs leading-5 text-rose-200">
             {error}
           </pre>
-          <p className="mt-2 text-[11px] text-slate-400">
+          <p className="mt-1 text-xs text-slate-400">
             Try again. If it keeps failing, check the provider status or choose another model.
           </p>
         </div>
       </div>
       {canRetry ? (
-        <div className="mt-3 flex justify-end">
+        <div className="ml-auto flex justify-end">
           <button
             type="button"
             onClick={onRetry}
             disabled={isRetryDisabled}
-            className="inline-flex h-8 items-center gap-1.5 rounded-md bg-[#173925] px-3 text-xs font-semibold text-[#58d88d] transition-colors hover:bg-[#1f4a31] disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-white/10 px-3 text-xs font-semibold text-slate-100 transition-colors hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-50"
           >
-            <RefreshCw size={14} />
+            <RefreshCw aria-hidden="true" size={14} />
             Retry
           </button>
         </div>

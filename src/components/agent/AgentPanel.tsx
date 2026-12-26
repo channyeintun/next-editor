@@ -1,6 +1,6 @@
 import { useContext, useEffect, useId, useRef, useState } from "react";
 import { useSelector } from "@xstate/store-react";
-import { Bot, LoaderCircle, Send, Settings, Square, SquarePen } from "lucide-react";
+import { ArrowUp, ChevronDown, ImagePlus, Square } from "lucide-react";
 import { WorkspaceStoreContext } from "../../contexts/WorkspaceContext";
 import {
   getAgentStore,
@@ -25,8 +25,8 @@ import {
   stopAgentRun,
   synchronizeAgentWorkspace,
 } from "../../agent/agentSession";
-import type { ChatStatus } from "../../types/chat";
 import {
+  CHAT_IMAGE_ACCEPT,
   createChatImage,
   getClipboardImageFiles,
   MAX_CHAT_IMAGES,
@@ -38,30 +38,14 @@ import { createChatCheckpoint } from "../../agent/chatRecording";
 import { dockContentSizeClassName } from "../terminalPanel/runtimeDockHelpers";
 import HoverRing from "../hoverRing/HoverRing";
 import AgentErrorNotice from "./AgentErrorNotice";
-import AgentSettingsDialog from "./AgentSettingsDialog";
+import AgentSettingsDialog, { type SettingsTarget } from "./AgentSettingsDialog";
+import AgentToolbar from "./AgentToolbar";
+import AgentWelcome from "./AgentWelcome";
 import TranscriptItem from "./AgentTranscript";
 import DraftImageStrip from "./DraftImageStrip";
 import ToolConfirmationCard from "./ToolConfirmationCard";
 import { useAgentObservers } from "./useAgentObservers";
 import { useOpenRouterModelCatalog } from "./useOpenRouterModelCatalog";
-
-const STATUS_LABEL: Record<ChatStatus, string> = {
-  idle: "Idle",
-  streaming: "Streaming…",
-  "running-tool": "Running tool…",
-  "waiting-confirmation": "Waiting for confirmation…",
-  done: "Done",
-  error: "Error",
-};
-
-// Spoken through the header's status region. Errors are left out: AgentErrorNotice
-// already announces them as an alert.
-const STATUS_ANNOUNCEMENT: Partial<Record<ChatStatus, string>> = {
-  streaming: "Agent is working",
-  "running-tool": "Agent is working",
-  "waiting-confirmation": "The agent needs your permission to run a command",
-  done: "Agent finished",
-};
 
 // How close to the bottom (px) the transcript must be to keep following new output.
 const TRANSCRIPT_PIN_THRESHOLD_PX = 48;
@@ -104,7 +88,7 @@ function AgentPanel({ isFullHeight = false }: { isFullHeight?: boolean }) {
   const promptInput = isReplayActive ? (replaySnapshot?.draft ?? "") : liveDraft;
   const promptImages = isReplayActive ? [] : liveDraftImages;
 
-  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [settingsTarget, setSettingsTarget] = useState<SettingsTarget | null>(null);
   const [keyDraft, setKeyDraft] = useState("");
   const [attachmentError, setAttachmentError] = useState<string | null>(null);
   const [modelQuery, setModelQuery] = useState("");
@@ -113,7 +97,10 @@ function AgentPanel({ isFullHeight = false }: { isFullHeight?: boolean }) {
   // up, so a streamed token no longer pulls them back down mid-run.
   const pinnedToBottomRef = useRef(true);
   const messageInputRef = useRef<HTMLTextAreaElement | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const keyHintId = useId();
+  const modelHintId = useId();
+  const activeConfirmation = isReplayActive ? null : (pending[0] ?? null);
   const wasRecordingRef = useRef(false);
 
   useEffect(() => {
@@ -145,13 +132,13 @@ function AgentPanel({ isFullHeight = false }: { isFullHeight?: boolean }) {
     if (items.length === 0 || (last?.kind === "message" && last.role === "user")) {
       pinnedToBottomRef.current = true;
     }
-    if (pinnedToBottomRef.current) {
+    if (activeConfirmation || ((items.length || error) && pinnedToBottomRef.current)) {
       transcript.scrollTop = transcript.scrollHeight;
     }
-  }, [items]);
+  }, [items, activeConfirmation, error, isFullHeight]);
 
   // Called after the effects above so its fetch effect keeps its place in their order.
-  const modelCatalog = useOpenRouterModelCatalog(isSettingsOpen);
+  const modelCatalog = useOpenRouterModelCatalog(settingsTarget !== null);
 
   // Reflects the actual live run (for Send/Stop + read-only input); the status label/
   // spinner below tracks the displayed status, which during replay is the recorded one.
@@ -169,12 +156,26 @@ function AgentPanel({ isFullHeight = false }: { isFullHeight?: boolean }) {
     }
   }, [isBusy]);
 
-  const isActiveStatus =
-    status === "streaming" || status === "running-tool" || status === "waiting-confirmation";
-  const activeConfirmation = pending[0] ?? null;
   const isKeyHintShown = !apiKey && !isReplayActive;
+  const hasDraft = Boolean(promptInput || promptImages.length);
+  const showWelcome =
+    !isReplayActive &&
+    !items.length &&
+    !error &&
+    !isBusy &&
+    !activeConfirmation &&
+    (isFullHeight || (!promptImages.length && !attachmentError));
   const selectedModelOption = modelCatalog.modelOptions.find((option) => option.id === model);
   const selectedModelLabel = selectedModelOption?.label ?? model;
+  const textOnly = promptImages.length > 0 && selectedModelOption?.supportsImages === false;
+  const canSend = Boolean(
+    (promptInput.trim() || promptImages.length) &&
+    apiKey &&
+    workspaceStore &&
+    !isBusy &&
+    !isReplayActive &&
+    !textOnly,
+  );
   const observers = useAgentObservers(
     selectedModelLabel,
     selectedModelOption?.supportsImages ?? false,
@@ -187,18 +188,8 @@ function AgentPanel({ isFullHeight = false }: { isFullHeight?: boolean }) {
   };
 
   const handleSubmit = () => {
+    if (!canSend || !workspaceStore) return;
     const prompt = promptInput.trim();
-
-    if (
-      (!prompt && promptImages.length === 0) ||
-      isBusy ||
-      !apiKey ||
-      !workspaceStore ||
-      isReplayActive
-    ) {
-      return;
-    }
-
     const images = promptImages;
     applyDraft("");
     agentStore.trigger.clearDraftImages();
@@ -237,19 +228,11 @@ function AgentPanel({ isFullHeight = false }: { isFullHeight?: boolean }) {
     handleChatEvent({ k: "reset" });
     clearAgentRetry();
     setAttachmentError(null);
+    messageInputRef.current?.focus();
   };
 
-  const handlePaste = async (event: React.ClipboardEvent<HTMLTextAreaElement>) => {
-    // Paste still fires on a read-only field, so ignore it while a run is busy.
-    if (isBusy || isReplayActive) {
-      return;
-    }
-    const files = getClipboardImageFiles(event.clipboardData);
-    if (files.length === 0) {
-      return;
-    }
-
-    event.preventDefault();
+  const attachImages = async (files: File[]) => {
+    if (isBusy || isReplayActive || !files.length) return;
     const availableSlots = MAX_CHAT_IMAGES - agentStore.getSnapshot().context.draftImages.length;
     if (availableSlots <= 0) {
       setAttachmentError(`You can attach up to ${MAX_CHAT_IMAGES} images.`);
@@ -267,8 +250,8 @@ function AgentPanel({ isFullHeight = false }: { isFullHeight?: boolean }) {
       const latestSlots = MAX_CHAT_IMAGES - agentStore.getSnapshot().context.draftImages.length;
       agentStore.trigger.addDraftImages({ images: images.slice(0, latestSlots) });
       setAttachmentError(truncationNotice);
-    } catch (pasteError) {
-      setAttachmentError(pasteError instanceof Error ? pasteError.message : String(pasteError));
+    } catch (error) {
+      setAttachmentError(error instanceof Error ? error.message : String(error));
     }
   };
 
@@ -286,52 +269,30 @@ function AgentPanel({ isFullHeight = false }: { isFullHeight?: boolean }) {
   return (
     <>
       <div
-        className={`flex ${dockContentSizeClassName(isFullHeight)} flex-col bg-[#15191f]`}
+        className={`@container relative flex ${dockContentSizeClassName(isFullHeight)} min-w-0 flex-col overflow-y-auto bg-[#15191f]`}
         data-cursor-replay-target="agent-panel"
       >
-        <div className="flex min-h-11 items-center gap-2 border-b border-[#11151d] bg-[#191d25] px-4 py-2.5">
-          <Bot size={14} className="text-[#64a3ff]" />
-          <span className="truncate text-[11px] font-semibold text-slate-300">
-            {STATUS_LABEL[status]}
-          </span>
-          {/* Always mounted so screen readers hear each change; silent during lesson
-              replay so recorded statuses do not talk over the narration. */}
-          <span role="status" className="sr-only">
-            {isReplayActive ? "" : (STATUS_ANNOUNCEMENT[status] ?? "")}
-          </span>
-          {isActiveStatus ? (
-            <LoaderCircle size={14} className="shrink-0 animate-spin text-[#64a3ff]" />
-          ) : null}
-          <button
-            type="button"
-            onClick={handleNewChat}
-            disabled={isBusy || isReplayActive}
-            className="ml-auto inline-flex size-8 items-center justify-center rounded-md text-slate-500 transition-colors hover:text-slate-200 disabled:cursor-not-allowed disabled:opacity-40"
-            aria-label="New chat"
-            title="New chat"
+        {showWelcome ? (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,#6568ed1a,transparent_65%)]"
           >
-            <SquarePen size={16} />
-            <HoverRing />
-          </button>
-          <button
-            data-tour="agent-settings"
-            type="button"
-            onClick={() => setIsSettingsOpen(true)}
-            className="inline-flex size-8 items-center justify-center rounded-md text-slate-500 transition-colors hover:text-slate-200"
-            aria-label="Open agent settings"
-            title="Agent settings"
-          >
-            <Settings size={16} />
-            <HoverRing />
-          </button>
-        </div>
-
-        <div className="flex min-h-0 flex-1 flex-col">
-          {/* relative: the transcript's sr-only labels are absolutely positioned, so
-              they must scroll with it rather than stretch the page's overflow.
-              Focusable so the keyboard can scroll it when no message has a control
-              (Safari does not focus scroll containers on its own); the ring is drawn
-              inside so the dock does not clip it. */}
+            <div className="size-full bg-[radial-gradient(#a5b4fc29_0.75px,transparent_1px)] bg-size-[14px_14px] mask-[radial-gradient(ellipse_at_center,black,transparent_68%)]" />
+          </div>
+        ) : null}
+        <AgentToolbar
+          status={status}
+          replay={isReplayActive}
+          keyHintId={isKeyHintShown ? keyHintId : undefined}
+          canReset={!isBusy && !isReplayActive && Boolean(items.length || hasDraft || error)}
+          onNewChat={handleNewChat}
+          onSettings={setSettingsTarget}
+        />
+        <div
+          className={`relative flex min-h-0 flex-1 flex-col ${showWelcome && isFullHeight ? "justify-center pb-[4vh]" : ""}`}
+        >
+          {/* Scroll only the conversation. Commands requiring approval must also fit
+              inside the short dock, with Stop still visible below them. */}
           <div
             ref={transcriptRef}
             tabIndex={0}
@@ -343,109 +304,154 @@ function AgentPanel({ isFullHeight = false }: { isFullHeight?: boolean }) {
                 transcript.scrollHeight - transcript.scrollTop - transcript.clientHeight <
                 TRANSCRIPT_PIN_THRESHOLD_PX;
             }}
-            className="relative min-h-0 flex-1 overflow-y-auto p-3 focus-visible:outline-offset-[-2px]"
+            className={`editor-scrollbar relative min-h-0 overflow-y-auto overscroll-contain focus-visible:outline-offset-[-2px] ${showWelcome && isFullHeight ? "mb-5" : "flex-1"}`}
           >
-            {items.length === 0 ? (
-              <p className="px-1 text-xs text-slate-300">
-                Ask the agent to build or fix something in this workspace.
-              </p>
+            {showWelcome ? (
+              <AgentWelcome
+                expanded={isFullHeight}
+                onChoose={(draft) => {
+                  applyDraft(promptInput ? `${promptInput}\n${draft}` : draft);
+                  messageInputRef.current?.focus();
+                }}
+              />
             ) : (
-              <div className="flex flex-col gap-2">
+              <div className="mx-auto flex w-full max-w-4xl flex-col gap-3 px-3 py-2 @lg:px-6">
                 {items.map((item) => (
                   <TranscriptItem key={item.id} item={item} />
                 ))}
+                {error && !isReplayActive ? (
+                  <AgentErrorNotice
+                    error={error}
+                    canRetry={canRetry}
+                    isRetryDisabled={isBusy || !apiKey}
+                    onRetry={handleRetry}
+                  />
+                ) : null}
+                {activeConfirmation ? (
+                  <ToolConfirmationCard
+                    request={activeConfirmation.request}
+                    onResolve={(approved) => {
+                      resolveConfirmation(activeConfirmation.id, approved);
+                      messageInputRef.current?.focus();
+                    }}
+                  />
+                ) : null}
               </div>
             )}
-            {error && !isReplayActive ? (
-              <AgentErrorNotice
-                error={error}
-                canRetry={canRetry}
-                isRetryDisabled={isBusy || !apiKey}
-                onRetry={handleRetry}
-              />
-            ) : null}
           </div>
 
-          {activeConfirmation ? (
-            <ToolConfirmationCard
-              request={activeConfirmation.request}
-              onResolve={(approved) => {
-                resolveConfirmation(activeConfirmation.id, approved);
-                // The answered card unmounts with the focused Allow/Deny button.
-                messageInputRef.current?.focus();
-              }}
-            />
-          ) : null}
-
-          <div className="border-t border-[#11151d] bg-[#13171e] p-3">
-            <div className="rounded-lg border border-slate-700/80 bg-[#0f1319] shadow-[0_8px_20px_rgba(0,0,0,0.18)] transition-colors focus-within:border-[#64a3ff]/70 focus-within:ring-1 focus-within:ring-[#64a3ff]/25">
+          <div className="mx-auto w-full max-w-4xl shrink-0 px-2 pt-2 pb-3 @sm:px-4 @lg:px-6 @lg:pb-4">
+            <div className="rounded-2xl border border-[#394254] bg-[#1e232e] p-2 shadow-[0_6px_20px_#090c1326] transition-colors focus-within:border-indigo-400 focus-within:ring-2 focus-within:ring-indigo-400/15">
               <DraftImageStrip
                 images={promptImages}
-                onRemove={(id) => agentStore.trigger.removeDraftImage({ id })}
+                onRemove={(id) => {
+                  agentStore.trigger.removeDraftImage({ id });
+                  setAttachmentError(null);
+                  messageInputRef.current?.focus();
+                }}
               />
               <textarea
                 ref={messageInputRef}
+                name="agent-message"
+                autoComplete="off"
                 value={promptInput}
                 onChange={(event) => applyDraft(event.target.value)}
                 onKeyDown={handleKeyDown}
-                onPaste={(event) => void handlePaste(event)}
+                onPaste={(event) => {
+                  if (isBusy || isReplayActive) return;
+                  const files = getClipboardImageFiles(event.clipboardData);
+                  if (!files.length) return;
+                  event.preventDefault();
+                  void attachImages(files);
+                }}
                 disabled={isReplayActive}
                 readOnly={isBusy}
                 aria-label="Message the agent"
-                placeholder="Ask anything about this workspace"
+                placeholder={
+                  isReplayActive ? "Lesson replay" : "Ask a question or describe a change…"
+                }
                 rows={2}
-                className="h-14 min-h-14 w-full resize-none bg-transparent px-3 py-2.5 text-[13px] leading-5 text-slate-100 outline-none placeholder:text-slate-400 read-only:cursor-wait disabled:cursor-not-allowed disabled:opacity-60"
+                className={`editor-scrollbar block field-sizing-content w-full resize-none bg-transparent px-1.5 py-1 text-sm leading-5 text-slate-100 outline-none placeholder:text-slate-400 read-only:cursor-wait disabled:cursor-not-allowed disabled:opacity-60 ${isFullHeight ? "min-h-14 max-h-40" : "min-h-10 max-h-16"}`}
               />
               <div role="status">
+                {textOnly ? (
+                  <p id={modelHintId} className="px-2 py-1 text-xs text-amber-300">
+                    Choose a model that accepts images or remove the attachments.
+                  </p>
+                ) : null}
                 {attachmentError ? (
-                  <p className="px-3 pb-2 text-[11px] text-amber-400">{attachmentError}</p>
+                  <p className="px-2 py-1 text-xs text-amber-300">{attachmentError}</p>
                 ) : null}
               </div>
-              {isKeyHintShown ? (
-                <p id={keyHintId} className="px-3 pb-2 text-[11px] text-slate-400">
-                  Add an OpenRouter API key in agent settings to send messages.
-                </p>
-              ) : null}
-              <div className="flex items-center justify-between gap-2 border-t border-slate-800/80 px-2 py-1.5">
+              <div className="mt-1 flex items-center gap-1">
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  hidden
+                  multiple
+                  accept={CHAT_IMAGE_ACCEPT}
+                  onChange={(event) => {
+                    void attachImages(Array.from(event.target.files ?? []));
+                    event.target.value = "";
+                    messageInputRef.current?.focus();
+                  }}
+                />
                 <button
                   type="button"
-                  onClick={() => setIsSettingsOpen(true)}
-                  disabled={isReplayActive}
-                  className="max-w-[calc(100%-3rem)] truncate rounded px-1.5 py-1 text-[11px] font-medium text-slate-400 transition-colors hover:bg-slate-800 hover:text-slate-300 disabled:cursor-not-allowed disabled:opacity-60"
-                  title="Choose agent model"
+                  aria-label="Attach images"
+                  title="Attach images"
+                  disabled={isBusy || isReplayActive}
+                  onClick={() => fileInputRef.current?.click()}
+                  className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg text-slate-300 transition-colors hover:bg-white/5 hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
                 >
-                  {selectedModelLabel}
+                  <ImagePlus size={17} aria-hidden="true" />
                   <HoverRing />
                 </button>
-                {/* Keyed so the swap really unmounts the focused button rather than
-                    turning a focused Stop into a disabled Send in place. */}
+                <span className="h-3.5 w-px shrink-0 bg-white/15" />
+                <button
+                  type="button"
+                  onClick={() => setSettingsTarget("model")}
+                  disabled={isReplayActive}
+                  aria-haspopup="dialog"
+                  className="inline-flex h-8 min-w-0 items-center gap-1.5 rounded-lg px-1.5 text-xs font-medium text-slate-300 transition-colors hover:bg-white/5 hover:text-white disabled:cursor-not-allowed disabled:opacity-60"
+                  title="Choose agent model"
+                >
+                  <span className="truncate">{selectedModelLabel}</span>
+                  <ChevronDown size={14} aria-hidden="true" className="shrink-0 text-slate-400" />
+                  <HoverRing />
+                </button>
+                <span className="ml-auto" />
+                {promptInput && !isReplayActive && !isBusy ? (
+                  <span className="mr-2 hidden shrink-0 text-[11px] text-slate-400 @lg:inline">
+                    Shift + Enter for a new line
+                  </span>
+                ) : null}
+                {/* Keep distinct keys so Stop is unmounted when the run finishes. */}
                 {isBusy && !isReplayActive ? (
                   <button
                     key="stop"
                     type="button"
                     onClick={handleStop}
-                    className="inline-flex size-7 shrink-0 items-center justify-center rounded bg-red-900/80 text-red-200 transition-colors hover:bg-red-800"
+                    className="inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-rose-400/15 text-rose-200 transition-colors hover:bg-rose-400/25"
                     aria-label="Stop agent"
                     title="Stop agent"
                   >
-                    <Square size={14} fill="currentColor" />
+                    <Square size={13} fill="currentColor" aria-hidden="true" />
                   </button>
                 ) : (
                   <button
                     key="send"
                     type="button"
-                    onClick={() => void handleSubmit()}
-                    disabled={
-                      (!promptInput.trim() && promptImages.length === 0) ||
-                      !apiKey ||
-                      isReplayActive
-                    }
-                    className="inline-flex size-7 shrink-0 items-center justify-center rounded bg-[#58d88d] text-[#0b2416] transition-colors hover:bg-[#7ce5a5] disabled:cursor-not-allowed disabled:bg-[#27382f] disabled:text-slate-500"
+                    onClick={handleSubmit}
+                    disabled={!canSend}
+                    className="inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-indigo-300 text-slate-950 transition-colors hover:bg-indigo-200 disabled:cursor-not-allowed disabled:bg-[#343d50] disabled:text-slate-400"
                     aria-label="Send message"
-                    aria-describedby={isKeyHintShown ? keyHintId : undefined}
+                    aria-describedby={
+                      isKeyHintShown ? keyHintId : textOnly ? modelHintId : undefined
+                    }
                     title="Send message"
                   >
-                    <Send size={16} />
+                    <ArrowUp size={18} strokeWidth={2.5} aria-hidden="true" />
                   </button>
                 )}
               </div>
@@ -454,14 +460,19 @@ function AgentPanel({ isFullHeight = false }: { isFullHeight?: boolean }) {
         </div>
       </div>
 
-      {isSettingsOpen ? (
+      {settingsTarget ? (
         <AgentSettingsDialog
+          target={settingsTarget}
           modelCatalog={modelCatalog}
           modelQuery={modelQuery}
           onModelQueryChange={setModelQuery}
           keyDraft={keyDraft}
           onKeyDraftChange={setKeyDraft}
-          onClose={() => setIsSettingsOpen(false)}
+          onClose={() => {
+            setSettingsTarget(null);
+            // Saving removes the Add key button that opened this dialog.
+            if (settingsTarget === "key" && apiKey) messageInputRef.current?.focus();
+          }}
         />
       ) : null}
     </>

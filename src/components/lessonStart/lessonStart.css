@@ -49,6 +49,17 @@
   cursor: pointer;
 }
 
+/* At the start of a lesson the floating Play button can land on top of the
+   agent's message field or a dialog. Leave Play in the player bar, and keep
+   the non-interactive loading and buffering indicators. */
+[data-cursor-replay-target="app"]:has(
+    [data-cursor-replay-target="agent-panel"],
+    [aria-modal="true"]
+  )
+  > .lesson-start[data-pressable] {
+  display: none;
+}
+
 @media (hover: hover) {
   .lesson-start[data-pressable]:hover {
     transform: translate(-50%, -50%) scale(1.1);

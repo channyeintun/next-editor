@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router";
-import { ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import LangText from "./LangText";
 import BreadcrumbMenu from "./BreadcrumbMenu";
 
@@ -20,7 +20,7 @@ export interface BreadcrumbTitleMenu {
 
 const GALLERY: BreadcrumbParent = { to: "/learn", label: "Lessons" };
 
-const crumbText = "font-bold capitalize tracking-wider";
+const crumbText = "font-semibold";
 
 // Shared "Lessons > X" trail back to the gallery — used inside the editor's
 // header (the /learn/:slug detail view and the /code editor) and standalone
@@ -37,18 +37,28 @@ export default function Breadcrumb({
   menu?: BreadcrumbTitleMenu;
 }) {
   return (
-    <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-1.5 text-xs">
+    <nav
+      aria-label="Breadcrumb"
+      className="flex min-w-0 items-center gap-0.5 text-[13px] sm:gap-1.5"
+    >
       <Link
         to={parent.to}
-        className={`min-w-0 max-w-[45%] shrink-0 truncate ${crumbText} text-slate-300 transition-colors hover:text-white`}
+        title={parent.label}
+        className="min-w-0 max-w-[45%] shrink-0 truncate rounded font-medium text-slate-400 transition-colors hover:text-white max-sm:flex max-sm:size-6 max-sm:items-center max-sm:justify-center"
       >
-        <LangText text={parent.label} />
+        <ChevronLeft size={16} aria-hidden="true" className="sm:hidden" />
+        <span className="max-sm:sr-only">
+          <LangText text={parent.label} />
+        </span>
       </Link>
-      <ChevronRight aria-hidden="true" className="size-3.5 shrink-0 text-slate-600" />
+      <ChevronRight
+        aria-hidden="true"
+        className="hidden size-3.5 shrink-0 text-slate-500 sm:block"
+      />
       {menu ? (
         <BreadcrumbMenu
           crumb={
-            <span className={`truncate ${crumbText}`}>
+            <span title={title} className={`truncate ${crumbText}`}>
               <LangText text={title} />
             </span>
           }
@@ -57,7 +67,7 @@ export default function Breadcrumb({
           {menu.content}
         </BreadcrumbMenu>
       ) : (
-        <span aria-current="page" className={`truncate ${crumbText} text-slate-200`}>
+        <span aria-current="page" title={title} className={`truncate ${crumbText} text-slate-200`}>
           <LangText text={title} />
         </span>
       )}

@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import { getAgentStore } from "../../agent/agentStore";
@@ -46,6 +46,7 @@ function Dialog({
 }
 
 afterEach(() => {
+  cleanup();
   vi.restoreAllMocks();
   const credentialStore = getAgentCredentialStore();
   credentialStore.trigger.clear();
@@ -62,13 +63,17 @@ describe("AgentSettingsDialog", () => {
     expect(within(modelGroup).getAllByRole("radio")).toHaveLength(2);
     expect(screen.getByLabelText(/Vendor: Vision/)).toBeChecked();
     expect(screen.getByLabelText(/Vendor: Text Only/)).not.toBeChecked();
-    expect(screen.getByText("vendor/text-only · no image input")).toBeInTheDocument();
+    expect(screen.getByLabelText(/Vendor: Text Only/)).toHaveAccessibleName(/Text only/);
+    expect(screen.getByLabelText(/Vendor: Vision/)).toHaveAccessibleName(/Supports image input/);
+    expect(within(modelGroup).getAllByRole("radio")[0]).toBeChecked();
     expect(screen.getByText("2 models from OpenRouter.")).toBeInTheDocument();
 
     fireEvent.click(screen.getByLabelText(/Vendor: Text Only/));
 
     expect(getAgentStore().getSnapshot().context.model).toBe(textModel.id);
     expect(screen.getByLabelText(/Vendor: Text Only/)).toBeChecked();
+    // Arrow navigation should never reorder the list mid-selection.
+    expect(within(modelGroup).getAllByRole("radio")[0]).not.toBeChecked();
   });
 
   it("filters the models by the search text", () => {
@@ -90,7 +95,10 @@ describe("AgentSettingsDialog", () => {
     const search = screen.getByLabelText("Search OpenRouter models");
     // The filter status is mounted empty before the first keystroke, so a
     // screen reader hears every change to it.
-    const filterStatus = screen.getAllByRole("status").find((region) => region.textContent === "");
+    const modelGroup = screen.getByRole("group", { name: "Model" });
+    const filterStatus = within(modelGroup)
+      .getAllByRole("status")
+      .find((region) => region.textContent === "");
     expect(filterStatus).toBeDefined();
 
     fireEvent.change(search, { target: { value: "vendor" } });
@@ -113,7 +121,9 @@ describe("AgentSettingsDialog", () => {
     );
     const catalogStatus = screen.getByText("Loading models from OpenRouter…");
     expect(catalogStatus).toHaveAttribute("role", "status");
-    expect(screen.getByText("Usage this session: 1200 in / 34 out tokens.")).toBeInTheDocument();
+    expect(screen.getByText("Session tokens")).toBeInTheDocument();
+    expect(screen.getByText("input")).toHaveTextContent(`${(1200).toLocaleString()} input`);
+    expect(screen.getByText("output")).toHaveTextContent("34 output");
 
     rerender(<Dialog catalog={{ ...loadedCatalog, modelCatalogError: "Offline; fallbacks." }} />);
     // The same live region now carries the failure, so it is announced.
@@ -127,7 +137,7 @@ describe("AgentSettingsDialog", () => {
     expect(screen.queryByRole("button", { name: "Clear" })).toBeNull();
 
     const keyInput = screen.getByLabelText("API key");
-    expect(keyInput).toHaveAttribute("placeholder", "sk-or-v1-...");
+    expect(keyInput).toHaveAttribute("placeholder", "sk-or-v1-…");
     expect(keyInput).toHaveAttribute("autocomplete", "off");
     expect(keyInput).not.toHaveAccessibleDescription();
     fireEvent.change(keyInput, { target: { value: "  sk-or-v1-secret  " } });
@@ -135,7 +145,7 @@ describe("AgentSettingsDialog", () => {
 
     expect(getAgentCredentialStore().getSnapshot().context.apiKey).toBe("sk-or-v1-secret");
     expect(keyInput).toHaveValue("");
-    expect(keyInput).toHaveAttribute("placeholder", "•••• (set) — paste to replace");
+    expect(keyInput).toHaveAttribute("placeholder", "Paste to replace…");
     expect(keyInput).toHaveAccessibleDescription("A key is saved. Paste a new one to replace it.");
 
     fireEvent.click(screen.getByRole("button", { name: "Clear" }));

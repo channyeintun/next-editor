@@ -35,7 +35,14 @@ export function getClampedFileSidebarWidth(width: number, viewportWidth?: number
 // offsets (deltas) rather than absolute widths so playback adapts to the viewer's
 // own layout. Only the collapsed/expanded preference below is remembered.
 export function readStoredFileSidebarCollapsed(): boolean {
-  return readStoredPreference(FILE_SIDEBAR_COLLAPSED_STORAGE_KEY) === "true";
+  const stored = readStoredPreference(FILE_SIDEBAR_COLLAPSED_STORAGE_KEY);
+  if (stored !== null) return stored === "true";
+  // On first visit, leave room for the code and runtime tabs. The user's
+  // explicit choice takes precedence on every viewport.
+  return (
+    typeof window !== "undefined" &&
+    window.innerWidth < MIN_MAIN_EDITOR_WIDTH + MIN_FILE_SIDEBAR_WIDTH
+  );
 }
 
 export function writeStoredFileSidebarCollapsed(collapsed: boolean): void {

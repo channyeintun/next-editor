@@ -61,6 +61,14 @@ describe("RuntimeDockHeader", () => {
     expect(onSelectTab).toHaveBeenCalledWith("runner");
   });
 
+  it("reveals a tab when selected in the collapsed dock", () => {
+    const layout = layoutState({ displayIsCollapsed: true });
+    const { onSelectTab } = renderHeader({ layout });
+    fireEvent.click(screen.getByRole("button", { name: "Agent" }));
+    expect(onSelectTab).toHaveBeenCalledWith("agent");
+    expect(layout.toggleCollapsed).toHaveBeenCalledOnce();
+  });
+
   it("makes the tabs read-only during playback, but not the height or the collapse", () => {
     renderHeader({ disabled: true });
 

@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { useSelector } from "@xstate/store-react";
-import { Bot, Diamond, LoaderCircle, Plus, Settings, SquareTerminal, X } from "lucide-react";
+import { Diamond, LoaderCircle, Plus, Settings, SquareTerminal, X } from "lucide-react";
+import AgentMark from "./agent/AgentMark";
 import AgentPanel from "./agent/AgentPanel";
 import RunnerSettingsDialog from "./terminalPanel/RunnerSettingsDialog";
 import RuntimeDockHeader, { type RuntimeDockTabConfig } from "./terminalPanel/RuntimeDockHeader";
@@ -97,7 +98,7 @@ const DOCK_TABS: RuntimeDockTabConfig[] = [
   {
     id: "agent",
     label: "Agent",
-    icon: <Bot size={16} />,
+    icon: <AgentMark size={17} />,
   },
 ];
 

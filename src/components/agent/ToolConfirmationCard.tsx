@@ -10,49 +10,40 @@ export default function ToolConfirmationCard({
   onResolve: (approved: boolean) => void;
 }) {
   return (
-    // An alert, so the blocking request is announced when it appears; focus is
-    // left where the user put it.
     <div
       role="alert"
-      className="mx-3 mb-3 rounded-lg border border-[#64a3ff]/25 bg-[#1a202a] p-3 shadow-[0_8px_20px_rgba(0,0,0,0.16)]"
+      className="grid min-w-0 gap-2 rounded-xl border border-indigo-300/25 bg-indigo-300/5 p-2.5 @sm:grid-cols-[minmax(0,1fr)_auto]"
     >
-      <div className="flex items-start gap-2.5">
-        <div className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-md bg-[#64a3ff]/10 text-[#64a3ff]">
-          <ShieldCheck size={16} />
-        </div>
-        <div className="min-w-0 flex-1">
-          <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#82b4ff]">
-            Permission required
-          </p>
-          <p className="mt-0.5 text-xs font-medium text-slate-200">
-            Allow {request.toolName} to run this command?
-          </p>
-        </div>
+      <div className="flex items-center gap-2 @sm:col-span-2">
+        <ShieldCheck aria-hidden="true" size={16} className="shrink-0 text-indigo-300" />
+        <span className="sr-only">Permission required</span>
+        <p className="text-[13px] font-medium wrap-anywhere text-slate-100">
+          Allow {request.toolName} to run this command?
+        </p>
       </div>
-      {/* Focusable so a keyboard user can scroll to the end of a long command
-          before deciding; Safari does not focus scroll containers on its own. */}
+      {/* Safari needs an explicit tab stop for scrolling a long command. */}
       <pre
         tabIndex={0}
         role="region"
         aria-label="Command to approve"
-        className="mt-3 max-h-32 overflow-auto whitespace-pre-wrap wrap-break-word rounded-md border border-slate-800 bg-[#0f1319] px-3 py-2 font-mono text-xs leading-5 text-slate-300"
+        className="editor-scrollbar max-h-16 overflow-auto overscroll-contain rounded-lg bg-[#10131b] px-3 py-1.5 font-mono text-xs leading-5 wrap-anywhere whitespace-pre-wrap text-slate-200"
       >
         {request.summary}
       </pre>
-      <div className="mt-3 flex justify-end gap-2">
+      <div className="flex items-center justify-end gap-2">
         <button
           type="button"
           onClick={() => onResolve(false)}
-          className="h-8 rounded-md border border-slate-700 bg-transparent px-3 text-xs font-semibold text-slate-300 transition-colors hover:border-slate-600 hover:bg-slate-800 hover:text-white"
+          className="h-8 rounded-lg border border-slate-600 px-3 text-xs font-semibold text-slate-200 transition-colors hover:bg-white/5 hover:text-white"
         >
           Deny
         </button>
         <button
           type="button"
           onClick={() => onResolve(true)}
-          className="inline-flex h-8 items-center gap-1.5 rounded-md bg-[#173925] px-3 text-xs font-semibold text-[#58d88d] transition-colors hover:bg-[#1f4a31]"
+          className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-indigo-300 px-3 text-xs font-semibold text-slate-950 transition-colors hover:bg-indigo-200"
         >
-          <Check size={14} />
+          <Check size={14} aria-hidden="true" />
           Allow
         </button>
       </div>
