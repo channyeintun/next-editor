@@ -4,6 +4,7 @@ import {
   createWorkspaceTree,
   getWorkspaceRuntimeFileContents,
   readWorkspaceProject,
+  RUNTIME_IMPORT_IGNORED_ROOTS,
   shouldIgnoreRuntimeImportPath,
   syncWorkspaceProject,
 } from "../runtime/node/files";
@@ -118,7 +119,11 @@ function watchWorkdir(
   onChange: (filename: string | Uint8Array) => void,
 ): FileSystemWatcher | null {
   try {
-    return instance.fs.watch(".", { recursive: true }, (_event, filename) => onChange(filename));
+    return instance.fs.watch(
+      ".",
+      { recursive: true, ignoreRoots: RUNTIME_IMPORT_IGNORED_ROOTS },
+      (_event, filename) => onChange(filename),
+    );
   } catch {
     return null;
   }

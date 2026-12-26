@@ -22,6 +22,11 @@ import type { FetchLike, RetryOptions, TarballCache, TarballFetch } from "./regi
 /** The Cache Storage cache that keeps objects, decoded, by their URL. */
 export const DEPS_OBJECT_CACHE_NAME = "webnode-deps-objects-v1";
 
+// The small plan gates every download. Five seconds of silence per attempt
+// allows the usual two retries while bounding a completely stalled lookup
+// to 15.9 s before registry resolution. Large archives keep their own budget.
+const PLAN_TIMEOUT_MS = 5_000;
+
 /** What an install reads in place of the registry. */
 export interface PreparedInstalls {
   /**
@@ -109,14 +114,18 @@ export function createPreparedInstalls(options: PreparedOptions): PreparedInstal
     return null;
   };
 
-  const fromNetwork = async (url: string, id: string): Promise<Uint8Array | null> => {
+  const fromNetwork = async (
+    url: string,
+    id: string,
+    timeoutMs: number,
+  ): Promise<Uint8Array | null> => {
     let bytes: Uint8Array;
     try {
       bytes = await request(
         url,
         { cache: "no-store", credentials: "omit" },
         `The object ${id}`,
-        TARBALL_TIMEOUT_MS,
+        timeoutMs,
       );
     } catch {
       return null;
@@ -134,7 +143,7 @@ export function createPreparedInstalls(options: PreparedOptions): PreparedInstal
     return bytes;
   };
 
-  const object = (id: string): Promise<TarballFetch | null> =>
+  const object = (id: string, timeoutMs: number): Promise<TarballFetch | null> =>
     limit(async () => {
       if (!isDepsObjectId(id)) {
         return null;
@@ -144,7 +153,7 @@ export function createPreparedInstalls(options: PreparedOptions): PreparedInstal
       if (cached) {
         return { bytes: cached, cached: true };
       }
-      const fetched = await fromNetwork(url, id);
+      const fetched = await fromNetwork(url, id, timeoutMs);
       return fetched ? { bytes: fetched, cached: false } : null;
     });
 
@@ -153,10 +162,10 @@ export function createPreparedInstalls(options: PreparedOptions): PreparedInstal
       if (!Object.hasOwn(options.index, manifestHash)) {
         return null;
       }
-      const found = await object(options.index[manifestHash]);
+      const found = await object(options.index[manifestHash], PLAN_TIMEOUT_MS);
       return found ? decodePlan(found.bytes, manifestHash) : null;
     },
-    archive: (archive) => object(archive.id),
+    archive: (archive) => object(archive.id, TARBALL_TIMEOUT_MS),
     async stored() {
       await Promise.all(storing);
     },

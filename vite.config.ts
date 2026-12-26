@@ -199,6 +199,7 @@ export default () =>
         // The studio driver's pure parts (argument parsing, the published-id
         // check, the SQL for a local session); Node-side as well.
         "scripts/studio-driver/**/*.{test,spec}.ts",
+        "scripts/webnode-scenarios/**/*.{test,spec}.ts",
         // The hand-run check of real recordings: its table, hash and cleanup.
         "scripts/recordings-check/**/*.{test,spec}.ts",
         // LoRA dataset preparation and WAV header validation for VoxCPM2.

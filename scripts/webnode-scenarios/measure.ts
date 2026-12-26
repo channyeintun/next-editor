@@ -39,7 +39,8 @@
 //            lesson's page (for a testing lesson: with its first test result),
 //            or until a program without a page has printed its output;
 //   final    a lesson's files as they are at its end (every `editor.type`
-//            applied) are written, and the preview must still show the page.
+//            applied) are written and read back. The preview must satisfy the lesson's
+//            final checks that do not require playing its interactions.
 // Memory is the footprint of Chrome's renderer processes, the figure its task
 // manager shows: the tab, the runtime's and the preview's frames and all their
 // workers. Chrome names the processes; macOS is asked for each one's footprint
@@ -53,6 +54,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawn } from "node:child_process";
 import type { Browser } from "playwright-core";
+import { finalPreviewChecks, finalPreviewMismatch } from "./finalPreview";
 import { plainText } from "./text";
 import type { LessonScript } from "./workspaces";
 
@@ -70,6 +72,7 @@ type Shows =
       title: string;
       text?: string;
       result?: RegExp;
+      finalChecks?: ReturnType<typeof finalPreviewChecks>;
       /** The page has no text until the lesson writes it. */
       emptyAtStart?: boolean;
     }
@@ -235,6 +238,7 @@ async function lessonTarget(slug: string, setup: string, script: LessonScript): 
       ? {
           port: script.runtime?.expectedPort ?? 5173,
           title: titleOf(titled ?? ""),
+          finalChecks: finalPreviewChecks(script),
           emptyAtStart: EMPTY_AT_START.has(slug),
           ...(manifest.devDependencies?.vitest || manifest.dependencies?.vitest
             ? { result: TEST_RESULT }
@@ -388,7 +392,7 @@ function tail(output: string, lines = 12, characters = 900): string {
 
 async function measure(target: Target, run: number): Promise<Run> {
   const { chromium } = await import("playwright-core");
-  const { serve, previewFrame, pageQuery } = await import("../webnode-harness");
+  const { serve, previewFrame, findPreviewFrame, pageQuery } = await import("../webnode-harness");
   const { tree } = await import("./lessons");
   const result: Run = {
     target: target.name,
@@ -518,22 +522,26 @@ async function measure(target: Target, run: number): Promise<Run> {
           : view.overlay !== null
             ? `error overlay: ${view.overlay.slice(0, 500)}`
             : `title ${JSON.stringify(view.title)}, text ${JSON.stringify(view.text.slice(0, 300))}`;
-      const waitReady = async (what: string, timeoutMs: number, ready = atStart) => {
+      const waitReady = async (what: string, timeoutMs: number, final = false) => {
         const deadline = Date.now() + timeoutMs;
-        let view = await frame.read(url);
-        while (!ready(view) && Date.now() < deadline) {
+        for (;;) {
+          const view = await frame.read(url);
+          const ready = final ? atEnd(view) : atStart(view);
+          const mismatch =
+            final && ready
+              ? await finalPreviewMismatch(findPreviewFrame(page, url), shows.finalChecks ?? [])
+              : null;
+          if (ready && !mismatch) return view!;
+          if (Date.now() >= deadline) {
+            const state = await runnerState();
+            throw fail(
+              `${what}: the preview did not show the lesson's page within ${timeoutMs / 1000} s: ` +
+                (mismatch ? `${mismatch}; ` : "") +
+                `${describe(view)}; the server printed: ${tail(state.output, 40, 4000)}`,
+            );
+          }
           await sleep(100);
-          view = await frame.read(url);
         }
-        if (!ready(view)) {
-          const state = await runnerState();
-          throw fail(
-            `${what}: the preview did not show the lesson's page within ${timeoutMs / 1000} s: ` +
-              // A server that died says why above its stack: enough of the end to reach it.
-              `${describe(view)}; the server printed: ${tail(state.output, 40, 4000)}`,
-          );
-        }
-        return view!;
       };
       const stillRunning = async (when: string) => {
         const state = await runnerState();
@@ -556,10 +564,17 @@ async function measure(target: Target, run: number): Promise<Run> {
         }
         // The dev server takes the change up (a testing lesson runs its tests again).
         await sleep(4000);
-        const last = await waitReady("with the lesson's final files", 30000, atEnd);
+        await waitReady("with the lesson's final files", 30000, true);
         await sleep(1500);
-        result.final = ((await frame.read(url)) ?? last).text.slice(0, 300);
-        await waitReady("with the lesson's final files, after settling", 1000, atEnd);
+        const last = await waitReady("with the lesson's final files, after settling", 1000, true);
+        result.final = last.text.slice(0, 300);
+        // Some lessons leave the same text on screen, or check a result only
+        // after a click. A silently dropped write must still fail the run.
+        for (const [path, contents] of Object.entries(target.finalFiles)) {
+          if ((await call<string>("readFile", path)) !== contents) {
+            throw fail(`the runtime did not keep the lesson's final contents of ${path}`);
+          }
+        }
         await stillRunning("with the lesson's final files");
       }
     }

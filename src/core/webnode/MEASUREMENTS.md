@@ -546,6 +546,35 @@ early. It keeps the id now, and a request that finds none reads for itself
 (`99d889e6`). After that deploy: 60 requests cut off after 0.12 s, then 300
 more, all 200, and the thirty production runs of the table above all passed.
 
+## 12. Worker downloads and editor file watching (2026-12-26)
+
+Local headless Chrome 159 on an M1, comparing `d5fd6246` with early worker
+downloads. A local harness served a named, minified build with the runtime
+host's immutable headers. The three worker scripts (Brotli level 6) and the
+prepared objects shared 3,000,000 bytes/s with 150 ms to first byte. The
+standard harness throttles only the objects. Each figure is the median of
+three cold runs, alternating builds. Total is each run's boot, install and
+preview or output time added together, excluding mount and editor loading.
+
+| Target and download timing             | Boot ms | Install ms | Preview or output ms | Total ms | Peak MiB |
+| -------------------------------------- | ------: | ---------: | -------------------: | -------: | -------: |
+| `css-course-01-basics` on demand       |     254 |       1957 |                 1025 |     3231 |      491 |
+| Same lesson, process and prepare early |     280 |       1724 |                  734 |     2734 |      483 |
+| `a11y-course-01-why` on demand         |     258 |          – |                  439 |      697 |      109 |
+| Same lesson, process early             |     278 |          – |                  210 |      485 |      109 |
+
+The process download competes with the kernel during boot. The first output
+still arrived 212 ms sooner and the CSS lesson reached its page 497 ms sooner.
+Each script transferred once. The concept lesson skipped the 459 KB prepare
+script. An earlier five-run comparison measured savings of 201 and 473 ms.
+
+The ordinary harness has no editor watch. With the editor's recursive watch
+and local unthrottled prepared objects, five React starter installs per
+variant took a median of 591 ms before and 578 ms after filtering. The times
+overlap. The clearer difference is in callbacks the editor discarded, down
+from a median of 18,124 to zero. All ten runs delivered the following edit to
+`src/routes/index.tsx`.
+
 ## Measuring again
 
 ```bash

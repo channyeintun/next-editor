@@ -148,6 +148,7 @@ export const ISOLATION_HEADERS = {
 export const harnessHtml = (
   scriptUrl: string,
 ) => `<!doctype html><meta charset="utf-8"><title>webnode harness</title>
+<link rel="icon" href="data:,">
 <body style="font:14px system-ui;margin:24px"><h1>webnode harness</h1>
 <p>Open the console: <code>await webnodeHarness.boot()</code>, then <code>await webnodeHarness.run("sh", ["-c", "echo hi"])</code>.</p>
 <iframe id="preview" style="width:100%;height:60vh;border:1px solid #888"></iframe>
@@ -300,9 +301,13 @@ async function interceptHarnessPage(page: Page, target: string): Promise<string>
 /** The title of the page a preview origin serves before a runtime is connected (preview/connectPage.ts). */
 const PREVIEW_CONNECT_TITLE = "Connecting to preview…";
 
+/** The current document at a preview origin, if the frame has reached it. */
+export function findPreviewFrame(page: Page, url: string) {
+  return page.frames().find((frame) => frame.url().startsWith(url));
+}
+
 /** The page's preview frame (the `<iframe id="preview">` of `harnessHtml`), for a scenario's steps. */
 export function previewFrame(page: Page): PreviewFrame {
-  const frameOf = (url: string) => page.frames().find((frame) => frame.url().startsWith(url));
   return {
     async show(url) {
       await page.evaluate((address) => {
@@ -311,7 +316,7 @@ export function previewFrame(page: Page): PreviewFrame {
     },
     async read(url) {
       try {
-        const view = await frameOf(url)?.evaluate(() => ({
+        const view = await findPreviewFrame(page, url)?.evaluate(() => ({
           title: document.title,
           text: (document.body?.innerText ?? "").replace(/\s+/g, " ").trim(),
           overlay:
@@ -328,7 +333,7 @@ export function previewFrame(page: Page): PreviewFrame {
       }
     },
     async click(url, selector) {
-      const frame = frameOf(url);
+      const frame = findPreviewFrame(page, url);
       if (!frame) {
         throw new ScenarioFailure(`no preview of ${url} to click ${selector} in`);
       }

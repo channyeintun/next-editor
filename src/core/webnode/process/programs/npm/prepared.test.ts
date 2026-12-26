@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { depsObjectPath } from "../../../depsObjects";
 import { LOCK_VERSION } from "./install";
 import { PLAN_VERSION, encodePlan } from "./plan";
@@ -93,6 +93,37 @@ describe("preparedInstallsWanted", () => {
 });
 
 describe("createPreparedInstalls", () => {
+  it("falls back promptly for a silent plan without cutting short an archive download", async () => {
+    vi.useFakeTimers();
+    try {
+      const hash = "a".repeat(64);
+      const id = "b".repeat(64);
+      const attempts: string[] = [];
+      const prepared = createPreparedInstalls({
+        origin: ORIGIN,
+        index: { [hash]: id },
+        fetch: (url, init) =>
+          new Promise((_resolve, reject) => {
+            attempts.push(url);
+            init?.signal?.addEventListener("abort", () => reject(init.signal?.reason));
+          }),
+      });
+      const fallback = vi.fn<(plan: DependencyPlan | null) => void>();
+      const plan = prepared.plan(hash).then(fallback);
+      const archive = prepared.archive({ id: "c".repeat(64), size: 1000 });
+      await vi.advanceTimersByTimeAsync(15_900);
+      expect(fallback).toHaveBeenCalledWith(null);
+      expect(attempts.filter((url) => url.endsWith(id))).toHaveLength(3);
+      expect(attempts).toHaveLength(4);
+      await vi.runAllTimersAsync();
+      await plan;
+      expect(await archive).toBeNull();
+      expect(attempts).toHaveLength(6);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("asks for nothing when the index has no row", async () => {
     const host = createObjectHost();
     const prepared = createPreparedInstalls({ fetch: host.fetch, origin: ORIGIN, index: {} });

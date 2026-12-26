@@ -202,6 +202,18 @@ describe("webnodeHostResponse across a deploy", () => {
       currentBuild: "b2",
     });
     expect(response.body).toContain('<script src="/__webnode__/runtime.js?v=b2"></script>');
+    expect(response.body).toContain('<meta name="webnode-immutable-workers">');
+  });
+
+  it("skips warming when a dev host rebuilds workers under the same build id", () => {
+    const response = webnodeHostResponse(RUNTIME_FRAME_PATH, {
+      editorOrigin: EDITOR,
+      assetSource: null,
+      requestedBuild: "b2",
+      currentBuild: null,
+    });
+    expect(response.body).toContain("runtime.js?v=b2");
+    expect(response.body).not.toContain("webnode-immutable-workers");
   });
 
   it("escapes a build id it puts into the frame", () => {

@@ -21,25 +21,25 @@ import type { KernelWorker } from "./kernel";
 import { PagePreparedStore } from "./preparedModules";
 import type { PrepareWorker } from "./preparedModules";
 import { Vfs } from "./vfs/vfs";
+import { PREPARE_SCRIPT_PATH, PROCESS_SCRIPT_PATH, warmPrepareScript } from "./workerScripts";
 import { createSharedFilesystem } from "../sharedfs/boot";
 
 interface KernelScope {
   location: { href: string };
   addEventListener(
     type: "message",
-    listener: (event: MessageEvent<{ type?: string }>) => void,
+    listener: (event: MessageEvent<{ type?: string; immutableWorkers?: boolean }>) => void,
   ): void;
 }
 
 const scope = globalThis as unknown as KernelScope;
 /** The process worker script: this origin's own, never one the page names. */
-const PROCESS_SCRIPT_URL = new URL(versionedPath("/__webnode__/process.js"), scope.location.href)
-  .href;
+const PROCESS_SCRIPT_URL = new URL(versionedPath(PROCESS_SCRIPT_PATH), scope.location.href).href;
 /** The script of the worker that makes large modules' entries (process/prepareHost.ts). */
-const PREPARE_SCRIPT_URL = new URL(versionedPath("/__webnode__/prepare.js"), scope.location.href)
-  .href;
+const PREPARE_SCRIPT_URL = new URL(versionedPath(PREPARE_SCRIPT_PATH), scope.location.href).href;
 
 let page: MessagePort | null = null;
+let immutableWorkers = false;
 const send = (message: PageReply | KernelEvent) => page?.postMessage(message);
 
 let kernel: Kernel | null = null;
@@ -88,7 +88,9 @@ const methods: Record<string, (args: never, ports: readonly MessagePort[]) => un
     return { workdir: kernel.workdir, path: kernel.defaultEnvironment().PATH };
   },
   mount([entries]: [MountEntry[]]) {
-    booted().mount(entries);
+    const running = booted();
+    running.mount(entries);
+    if (immutableWorkers && preparedStore) warmPrepareScript(running.workdir, entries);
   },
   "fs.readFile": ([path]: [string]) => booted().pageFiles.readFile(path),
   "fs.writeFile"([path, data]: [string, Uint8Array]) {
@@ -102,7 +104,8 @@ const methods: Record<string, (args: never, ports: readonly MessagePort[]) => un
   "fs.rename"([from, to]: [string, string]) {
     booted().pageFiles.rename(from, to);
   },
-  watch: ([path, recursive]: [string, boolean]) => booted().watchFromPage(path, recursive),
+  watch: ([path, recursive, ignoreRoots]: [string, boolean, string[]?]) =>
+    booted().watchFromPage(path, recursive, ignoreRoots),
   unwatch([watchId]: [number]) {
     booted().unwatchFromPage(watchId);
   },
@@ -156,5 +159,6 @@ scope.addEventListener("message", (event) => {
     return;
   }
   page = event.ports[0];
+  immutableWorkers = event.data.immutableWorkers === true;
   page.onmessage = answer;
 });

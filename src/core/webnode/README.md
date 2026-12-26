@@ -7,7 +7,7 @@ on an in-memory filesystem, with an npm installer, a shell, and previews served
 through a service worker.
 
 It is an engine, like `src/core/x86`: nothing here imports from the app layer.
-The app wires it in from `src/runtime/webcontainer/engine.ts`.
+The app wires it in from `src/runtime/node/engine.ts`.
 
 ## Scope
 
@@ -54,7 +54,10 @@ about a day) goes to the owner first.
 
 **The numbers** come from `bun scripts/webnode-scenarios/measure.ts`: one
 lesson per setup and every starter, in headless Chrome (`--list` prints the
-setups and the lessons it measures).
+setups and the lessons it measures). After applying a lesson's edits, the
+benchmark reads back each changed file and checks the final `expect.preview`
+actions it can verify without replaying clicks, inputs or route changes.
+An intentional Vitest failure can be a valid lesson result.
 What they were on 2026-11-19, to compare a later run with, is in
 [MEASUREMENTS.md](MEASUREMENTS.md).
 
@@ -135,6 +138,16 @@ preview iframe                on a PREVIEW ORIGIN, <session>-<port>.<host>. Its
   the preview to a port nothing listens on.
 - **Devices.** /dev/null, /dev/stdin, /dev/stdout, /dev/stderr, /dev/tty, /dev/fd and /dev/fd/N are the kernel's, under any spelling (`//dev/null`, `/tmp/../dev/null`, a link to one, a directory linked to /dev). In the tree each one is a symbolic link to itself, root's, and the only link root owns, so a call that does not follow the last link (lstat, readlink, `rm -r` walking) also gets the device's answer through a link to / or to /dev. /dev/fd is a directory, root's dr-xr-xr-x, by every spelling of its path, as on macOS (on Linux it is a link to /proc/self/fd, and webnode has no /proc): `/dev/fd/..` is /dev (stat, lstat, access, readdir, realpath, `ls /dev/fd/..`, also through a link to / or to /dev), and a name after any other device or after /dev/fd/N goes through what is no directory: `/dev/null/..`, `/dev/null/` and `/dev/fd/0/..` are ENOTDIR (macOS says ENOENT for the last). A path that reaches one through a link therefore fails in the filesystem with ELOOP and never creates a file there; processBackend.ts sends that call to the kernel, which walks the path itself (kernel/devicePaths.ts) to find the device it names or the place in the tree it leads to. Reading /dev/stdin reads fd 0 to its end; writing /dev/stdout writes fd 1. /dev/tty is the controlling terminal: the terminal of the page process a process descends from, whatever its own stdio is. In the shell's own commands /dev/stdin, /dev/stdout, /dev/stderr and /dev/fd/N, as a redirection target or as an operand of cat, grep, sort, tee and the line filters, are the command's own descriptors (its pipe in a pipeline, its redirections), duplicated as bash does where the system has no such files; a device operand (`cat /dev/tty`, `grep x /dev/tty`) is read as it arrives. A device cannot be removed, renamed or replaced.
 - **One build's scripts never run against another's.** Every script carries its build's id (buildId.ts) and asks for the others by it. That includes the preview's service worker: the editor names its build when it hands a preview a control port, and the connect page registers `/__webnode__/sw.js?v=<that build>`. A host that serves a newer build answers a request for an older one with 409. So an editor left open across a deploy is told to reload, both by the runtime frame and by a preview's connect page, instead of driving a kernel or a gateway it does not match. The browser's own service-worker update check cannot swap a newer build's worker in either. The kernel and process scripts of a named build are cached for good.
+- **Worker downloads can overlap startup.** A host serving immutable worker
+  scripts marks the runtime frame. The frame fetches `process.js` as it starts
+  the kernel. When the mounted project's package.json lists Vite and the page
+  stores prepared modules, the kernel also fetches `prepare.js` during install.
+  Workers still start on demand. The dev server rebuilds under the same id,
+  so it leaves the frame unmarked.
+- **The workspace watch skips installed packages.** The editor passes its
+  ignored root names to its recursive watch. The kernel filters those names
+  before batching events for the page. A move out of an ignored directory
+  still reports the destination. Process watches keep seeing all changes.
 - **ES modules are linked by our own loader** (process/loader): each module is
   rewritten (es-module-lexer + sucrase) into a function and evaluated in
   dependency order, with top-level await. Import declarations are lifted to
@@ -222,7 +235,11 @@ preview iframe                on a PREVIEW ORIGIN, <session>-<port>.<host>. Its
   that fails its check or is made for another state-file version, `update`,
   another registry, or `WEBNODE_DEPS=0` resolves from the registry; an archive
   that cannot be had brings that one package's registry tarball, checked as
-  always. A plan is a snapshot of the registry on the day it was built: a
+  always. A plan download allows five seconds of inactivity per attempt.
+  With two retries and their backoff, a completely silent origin delays
+  registry resolution by about 16 seconds. Archive downloads retain the
+  five-minute inactivity allowance.
+  A plan is a snapshot of the registry on the day it was built: a
   learner who edits package.json resolves from the registry again, and
   versions that moved since then are installed anew (packages already on disk
   at the same version are kept). After a change to what the installer

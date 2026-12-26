@@ -4,13 +4,16 @@
 // editor one MessagePort to the kernel and takes no further part.
 import { BUILD_ID, versionedPath } from "../buildId";
 import { servedEditorOrigin } from "../preview/connectPage";
+import { WORKER_CACHE_META, warmProcessScript } from "./workerScripts";
 
 const editorOrigin = servedEditorOrigin();
 
 if (window.parent !== window) {
   const kernel = new Worker(versionedPath("/__webnode__/kernel.js"), { name: "webnode kernel" });
+  const immutableWorkers = !!document.querySelector(`meta[name="${WORKER_CACHE_META}"]`);
+  if (immutableWorkers) warmProcessScript();
   const channel = new MessageChannel();
-  kernel.postMessage({ type: "connect" }, [channel.port2]);
+  kernel.postMessage({ type: "connect", immutableWorkers }, [channel.port2]);
   // Only the editor this frame was served for receives the port.
   window.parent.postMessage({ type: "webnode:runtime-ready", buildId: BUILD_ID }, editorOrigin, [
     channel.port1,

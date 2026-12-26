@@ -4,6 +4,7 @@
 // both start from this one listing.
 import { readFileSync } from "node:fs";
 import { parse } from "yaml";
+import type { ScriptAction } from "../../src/studio/script/schema";
 import { lessonScriptPath, lessonScriptSlugs } from "../lessonScriptsDir";
 import { STARTERS, STARTERS_ROOT } from "./starters";
 import type { Shows } from "./starters";
@@ -18,13 +19,7 @@ export interface LessonScript {
     expectedPort?: number;
     environment?: Record<string, string>;
   };
-  scenes?: { actions?: LessonAction[] }[];
-}
-
-export interface LessonAction {
-  type: string;
-  target?: { file: string; after: string; occurrence?: number };
-  text?: string;
+  scenes?: { actions?: ScriptAction[] }[];
 }
 
 /** Every runtime lesson by slug, in the order of the scripts' file names. */

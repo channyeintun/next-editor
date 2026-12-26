@@ -546,14 +546,21 @@ export class Kernel {
   }
 
   /** Watches a path for the page. Returns the id its events carry. */
-  watchFromPage(path: string, recursive: boolean): number {
+  watchFromPage(path: string, recursive: boolean, ignoreRoots?: readonly string[]): number {
     const root = this.resolveWorkdirPath(path);
+    const ignored = ignoreRoots?.length ? new Set(ignoreRoots) : null;
     const watchId = this.nextWatchId++;
     let watched = root;
     // The page watches whatever the modes.
     const fs = this.vfs.privileged;
     const stop = fs.watch(root, recursive, (event) => {
       const filename = relativeName(watched, event.path, root);
+      // Omit these before batching or messaging the page. A notification for
+      // the watched directory itself (including an overflow) always gets through.
+      if (ignored && event.path !== watched) {
+        const slash = filename.indexOf("/");
+        if (ignored.has(slash < 0 ? filename : filename.slice(0, slash))) return;
+      }
       // One event per file and kind in each batch: an install touches
       // thousands of files, and the page only needs to know which.
       const key = `${watchId}\0${event.eventType}\0${filename}`;

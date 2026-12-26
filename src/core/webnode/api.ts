@@ -95,6 +95,14 @@ export interface FileSystemWatcher {
 
 type WatchListener = (event: "rename" | "change", filename: string | Uint8Array) => void;
 
+interface WatchOptions {
+  recursive?: boolean;
+  encoding?: string | null;
+  persistent?: boolean;
+  /** Direct children of the watched directory to omit along with their subtrees. */
+  ignoreRoots?: readonly string[];
+}
+
 export interface FileSystemApi {
   readFile(path: string, encoding?: null): Promise<Uint8Array>;
   readFile(path: string, encoding: string): Promise<string>;
@@ -116,11 +124,7 @@ export interface FileSystemApi {
   rename(oldPath: string, newPath: string): Promise<void>;
   watch(
     path: string,
-    options?:
-      | string
-      | { recursive?: boolean; encoding?: string | null; persistent?: boolean }
-      | null
-      | WatchListener,
+    options?: string | WatchOptions | null | WatchListener,
     listener?: WatchListener,
   ): FileSystemWatcher;
 }
@@ -746,20 +750,15 @@ export class WebNode {
       },
       watch: (
         path: string,
-        optionsOrListener?:
-          | string
-          | { recursive?: boolean; encoding?: string | null; persistent?: boolean }
-          | null
-          | WatchListener,
+        optionsOrListener?: string | WatchOptions | null | WatchListener,
         maybeListener?: WatchListener,
       ): FileSystemWatcher => {
         const listener =
           typeof optionsOrListener === "function" ? optionsOrListener : maybeListener;
-        const recursive =
-          typeof optionsOrListener === "object" && optionsOrListener?.recursive === true;
+        const options = typeof optionsOrListener === "object" ? optionsOrListener : null;
         let watchId: number | null = null;
         let closed = false;
-        void this.request("watch", [path, recursive]).then(
+        void this.request("watch", [path, options?.recursive === true, options?.ignoreRoots]).then(
           (id) => {
             watchId = id as number;
             if (closed) {

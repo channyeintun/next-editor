@@ -239,7 +239,11 @@ describe("useNodeRuntimeWorkspaceSync", () => {
       await hook.ensureProjectMounted({ instance, project });
     });
 
-    expect(instance.fs.watch).toHaveBeenCalledWith(".", { recursive: true }, expect.any(Function));
+    expect(instance.fs.watch).toHaveBeenCalledWith(
+      ".",
+      { recursive: true, ignoreRoots: [".git", "node_modules"] },
+      expect.any(Function),
+    );
     expect(hook.isFsWatchActive()).toBe(true);
 
     if (!capturedWatch.listener) {

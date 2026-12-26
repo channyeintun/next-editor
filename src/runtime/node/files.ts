@@ -24,7 +24,7 @@ import { base64ToBytes } from "../../shared/base64";
 import { getWorkspaceAssetBytes, registerWorkspaceAsset } from "../../storage/workspaceAssetStore";
 import { decodeWorkspaceText } from "../../utils/workspaceFileUpload";
 
-const RUNTIME_IMPORT_IGNORED_ROOTS = new Set([".git", "node_modules"]);
+export const RUNTIME_IMPORT_IGNORED_ROOTS: readonly string[] = [".git", "node_modules"];
 
 function getNormalizedProjectFiles(project: WorkspaceProject | null): Map<string, WorkspaceFile> {
   if (!project) {
@@ -161,7 +161,7 @@ export function shouldIgnoreRuntimeImportPath(path: string): boolean {
   const normalizedPath = normalizeWorkspacePath(path);
   const rootSegment = normalizedPath.split("/")[0];
 
-  return rootSegment ? RUNTIME_IMPORT_IGNORED_ROOTS.has(rootSegment) : false;
+  return rootSegment ? RUNTIME_IMPORT_IGNORED_ROOTS.includes(rootSegment) : false;
 }
 
 async function readRuntimeDirectory(

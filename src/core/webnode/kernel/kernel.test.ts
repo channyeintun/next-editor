@@ -2703,6 +2703,39 @@ describe("a client socket's own address", () => {
 });
 
 describe("fs.watch names", () => {
+  it("filters only the page watch's ignored roots, including across renames", () => {
+    vi.useFakeTimers();
+    try {
+      const { kernel, events } = boot();
+      const files = kernel.pageFiles;
+      files.mkdir("src/node_modules", true);
+      const editor = kernel.watchFromPage(".", true, ["node_modules", ".git"]);
+      const all = kernel.watchFromPage(".", true);
+      files.mkdir("node_modules", true);
+      files.mkdir(".git", true);
+      files.writeFile("node_modules/a", encoder.encode("a"));
+      files.rename("node_modules/a", "visible");
+      vi.advanceTimersByTime(50);
+      const names = (id: number) =>
+        new Set(
+          events.flatMap((e) => (e.event === "watch" && e.watchId === id ? [e.filename] : [])),
+        );
+      expect(names(editor)).toEqual(new Set(["visible"]));
+      expect(names(all)).toEqual(new Set(["node_modules", ".git", "node_modules/a", "visible"]));
+      events.length = 0;
+      files.rename("visible", ".git/a");
+      files.writeFile("node_modules-other", encoder.encode("b"));
+      files.writeFile("src/node_modules/a", encoder.encode("c"));
+      vi.advanceTimersByTime(50);
+      expect(names(editor)).toEqual(
+        new Set(["visible", "node_modules-other", "src/node_modules/a"]),
+      );
+      expect(names(all)).toContain(".git/a");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("reports entry names when the watched path is not canonical or goes through a link", () => {
     const h = boot();
     const proc = h.worker(h.kernel.spawnFromPage("node", ["w.js"], {}));

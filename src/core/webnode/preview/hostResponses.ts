@@ -4,6 +4,11 @@
 // runtime host gets the frame that runs the kernel and its worker scripts.
 import { STALE_BUILD_MESSAGE, versionedPath } from "../buildId";
 import { DEPS_OBJECT_PATH_PREFIX, depsObjectIdOfPath } from "../depsObjects";
+import {
+  PREPARE_SCRIPT_PATH,
+  PROCESS_SCRIPT_PATH,
+  WORKER_CACHE_META,
+} from "../kernel/workerScripts";
 import { createPreviewConnectHtml, EDITOR_ORIGIN_GLOBAL } from "./connectPage";
 import { isRuntimeHostname } from "./origin";
 import { PREVIEW_SERVICE_WORKER_PATH } from "./protocol";
@@ -30,8 +35,8 @@ const ASSET_PATHS: Record<string, WebnodeHostAsset> = {
   [PREVIEW_SERVICE_WORKER_PATH]: "preview-sw.js",
   "/__webnode__/runtime.js": "runtime.js",
   "/__webnode__/kernel.js": "kernel.js",
-  "/__webnode__/process.js": "process.js",
-  "/__webnode__/prepare.js": "prepare.js",
+  [PROCESS_SCRIPT_PATH]: "process.js",
+  [PREPARE_SCRIPT_PATH]: "prepare.js",
 };
 
 const ISOLATION_HEADERS = {
@@ -125,6 +130,9 @@ export function webnodeHostResponse(
   const asset = webnodeHostAsset(pathname);
   const requestedBuild = options.requestedBuild ?? null;
   const currentBuild = options.currentBuild ?? null;
+  // Dev rebuilds scripts under the same id, so a versioned URL alone
+  // does not mean a browser can reuse a download without revalidation.
+  const immutableWorkers = requestedBuild !== null && requestedBuild === currentBuild;
   // An editor, kernel or frame from before a deploy asks for its own build.
   // Answering with this one would run two builds against each other.
   const isStale =
@@ -151,7 +159,7 @@ export function webnodeHostResponse(
         "content-type": "text/javascript; charset=utf-8",
         // A process starts by loading process.js, so a named build is kept for good.
         "cache-control":
-          requestedBuild !== null && requestedBuild === currentBuild && IMMUTABLE_ASSETS.has(asset)
+          immutableWorkers && IMMUTABLE_ASSETS.has(asset)
             ? "public, max-age=31536000, immutable"
             : "no-cache",
         ...(asset === "preview-sw.js" ? { "service-worker-allowed": "/" } : {}),
@@ -210,10 +218,11 @@ export function webnodeHostResponse(
       };
     }
     const script = versionedPath("/__webnode__/runtime.js", requestedBuild ?? "");
+    const cache = immutableWorkers ? `<meta name="${WORKER_CACHE_META}">` : "";
     return {
       status: 200,
       headers: documentHeaders,
-      body: `${head}<script src="${script.replaceAll("&", "&amp;").replaceAll('"', "&quot;")}"></script>`,
+      body: `${head}${cache}<script src="${script.replaceAll("&", "&amp;").replaceAll('"', "&quot;")}"></script>`,
     };
   }
   return {
