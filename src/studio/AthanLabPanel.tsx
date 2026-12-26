@@ -440,12 +440,8 @@ export default function AthanLabPanel({
             {saveKey.isPending ? "Checking your AthanLab key…" : ""}
           </span>
           <div className="flex items-center gap-2">
-            {/* ph-no-capture keeps the field out of PostHog session replays
-                regardless of the global maskAllInputs setting, like the agent's
-                OpenRouter key field (AgentSettingsDialog). It is read-only, not
-                disabled, while checking so Enter-to-save keeps focus here, and
-                autoFocus fires only when Change opened the form (never on first
-                connect). */}
+            {/* Keep the field read-only while checking so Enter-to-save retains
+                focus. Only autofocus when Change opened the form. */}
             <input
               ref={keyInputRef}
               type="password"
@@ -466,7 +462,7 @@ export default function AthanLabPanel({
               }}
               placeholder={connected ? "ak_live_… (paste to replace)" : "ak_live_…"}
               aria-label="AthanLab API key"
-              className="ph-no-capture min-w-0 flex-1 rounded-md border border-slate-500 bg-[#151a22] px-2 py-1.5 font-mono text-[12px] text-slate-200 placeholder:text-slate-400 disabled:opacity-50"
+              className="min-w-0 flex-1 rounded-md border border-slate-500 bg-[#151a22] px-2 py-1.5 font-mono text-[12px] text-slate-200 placeholder:text-slate-400 disabled:opacity-50"
             />
             <button
               type="button"

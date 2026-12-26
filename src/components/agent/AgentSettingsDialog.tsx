@@ -142,9 +142,6 @@ function ApiKeySection({
       <label htmlFor={keyInputId} className="block text-sm font-medium text-slate-100">
         API key
       </label>
-      {/* ph-no-capture blocks this field from PostHog session replays so the
-          API key is never recorded, independent of the global maskAllInputs
-          setting (see posthog init in src/utils/posthogClient.ts). */}
       <input
         ref={keyInputRef}
         id={keyInputId}
@@ -154,7 +151,7 @@ function ApiKeySection({
         value={keyDraft}
         onChange={(event) => onKeyDraftChange(event.target.value)}
         placeholder={apiKey ? "•••• (set) — paste to replace" : "sk-or-v1-..."}
-        className="ph-no-capture mt-2 h-9 w-full rounded-md border border-slate-700 bg-[#11141c] px-3 font-mono text-xs text-slate-100 outline-none focus:border-slate-500"
+        className="mt-2 h-9 w-full rounded-md border border-slate-700 bg-[#11141c] px-3 font-mono text-xs text-slate-100 outline-none focus:border-slate-500"
       />
       {apiKey ? (
         <p id={keyStatusId} className="mt-1 text-[11px] text-slate-400">

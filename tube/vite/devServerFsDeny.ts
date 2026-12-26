@@ -3,11 +3,10 @@
 //
 // A configured server.fs.deny array REPLACES Vite's own list: the config
 // merge recurses into plain objects only and assigns arrays whole. A list of
-// just this project's patterns therefore served /.env (the PostHog personal
-// API key), key files, .npmrc and /.git/** to anyone who could reach the
-// port. Vite does not export its defaults, so they are restated here, copied
-// from the installed Vite (vite-plus-core 1.5.1); re-check them after a Vite
-// bump.
+// just this project's patterns therefore served /.env, key files, .npmrc and
+// /.git/** to anyone who could reach the port. Vite does not export its
+// defaults, so the list below copies them from vite-plus-core 1.5.1.
+// Re-check them after a Vite upgrade.
 const VITE_DEFAULT_FS_DENY = [
   ".env",
   ".env.*",

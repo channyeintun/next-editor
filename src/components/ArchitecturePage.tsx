@@ -279,12 +279,6 @@ const clientItems: DiagramItem[] = [
     detail:
       "audio-only voice chat; join is muted, unmute publishes one Opus track, mute releases the mic. Remote voice never enters the recorder.",
   },
-  {
-    title: "PostHog SDK",
-    lines: ["analytics, masked replay,", "exceptions → PostHog (US)"],
-    detail:
-      "autocapture + custom events, exception capture, privacy-masked session replay (inputs masked, Monaco/Excalidraw blocked); replay pauses during lesson recording.",
-  },
 ];
 
 const edgeItems: DiagramItem[] = [
@@ -388,12 +382,6 @@ const browserServiceItems: DiagramItem[] = [
     title: "Hugging Face",
     lines: ["Whisper + Pocket TTS weights,", "pinned revisions, cached"],
     detail: "Whisper and Pocket TTS weights at pinned revisions, downloaded once per browser.",
-  },
-  {
-    title: "PostHog Cloud (US)",
-    lines: ["analytics, masked session", "replay, exception reports"],
-    detail:
-      "receives analytics, masked replay, and error reports; edge request logs carry X-POSTHOG-* ids to cross-link them.",
   },
 ];
 
@@ -682,16 +670,16 @@ export default function ArchitecturePage() {
               </title>
               <desc>
                 The browser runs the single-page app — editor, runtimes, recorder, player, Studio,
-                and collaboration clients — and installs lessons' packages from the npm registry,
-                published decks from Google Slides, model weights from Hugging Face, and sends
-                analytics to PostHog. It reaches one Cloudflare Worker over HTTPS and WebSockets.
-                The Worker serves the static build with edge rendering, authenticates users, and
-                proxies the language playgrounds and the coding agent's model calls. It uses D1, R2,
-                Workers KV, room and voice Durable Objects, and rate-limit bindings, and calls
-                Google Identity, the language playgrounds, OpenRouter, AthanLab (Burmese narration
-                with each user's own encrypted key), Modal, and Upstash QStash. The voice Durable
-                Objects gate every call to the Cloudflare Realtime SFU, which exchanges audio-only
-                WebRTC media directly with the browser.
+                and collaboration clients. It fetches packages from the npm registry, published
+                decks from Google Slides, and model weights from Hugging Face. It reaches one
+                Cloudflare Worker over HTTPS and WebSockets. The Worker serves the static build with
+                edge rendering, authenticates users, and proxies the language playgrounds and the
+                coding agent's model calls. It uses D1, R2, Workers KV, room and voice Durable
+                Objects, and rate-limit bindings, and calls Google Identity, the language
+                playgrounds, OpenRouter, AthanLab (Burmese narration with each user's own encrypted
+                key), Modal, and Upstash QStash. The voice Durable Objects gate every call to the
+                Cloudflare Realtime SFU, which exchanges audio-only WebRTC media directly with the
+                browser.
               </desc>
 
               <defs>
@@ -978,10 +966,9 @@ export default function ArchitecturePage() {
                 <tr>
                   <th scope="row">observability</th>
                   <td>
-                    <code>posthog</code>
                     <code>workers logs + traces</code>{" "}
                     <span className="note-inline">
-                      edge request logs carry X-POSTHOG-* headers to cross-link sessions
+                      API and media request logs include method, path, status, and duration
                     </span>
                   </td>
                 </tr>

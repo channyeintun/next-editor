@@ -1,4 +1,4 @@
-import { defineConfig, lazyPlugins, loadEnv } from "vite-plus";
+import { defineConfig, lazyPlugins } from "vite-plus";
 import tailwindcss from "@tailwindcss/vite";
 import wasm from "vite-plugin-wasm";
 import { fileURLToPath } from "node:url";
@@ -10,7 +10,6 @@ import { rrwebRecorderBundlePlugin } from "./build/rrwebRecorderBundlePlugin";
 import { webnodeBundlePlugin } from "./build/webnodeBundlePlugin";
 import { excalidrawFontsPlugin } from "./build/excalidrawFontsPlugin";
 import { pyodideAssetsPlugin } from "./build/pyodideAssetsPlugin";
-import { posthogReleasePlugins } from "./build/posthogReleasePlugins";
 import { landingPrerenderPlugin } from "./build/landingPrerenderPlugin";
 import { precompressAssetsPlugin } from "./build/precompressAssetsPlugin";
 import { lessonScriptsDevPlugin } from "./build/lessonScriptsDevPlugin";
@@ -68,12 +67,8 @@ function stagedChecks(stagedFileNames: readonly string[]): string[] {
 }
 
 // https://viteplus.dev/ alignment
-export default ({ mode }: { mode: string }) => {
-  // Merge non-VITE_ prefixed vars (e.g. POSTHOG_API_KEY) into process.env so
-  // build-time plugins can read them. Vite only puts VITE_-prefixed vars in
-  // import.meta.env; everything else needs this explicit merge.
-  process.env = { ...process.env, ...loadEnv(mode, process.cwd(), "") };
-  return defineConfig({
+export default () =>
+  defineConfig({
     // Staged checks run serially on the low-memory deployment host. The
     // embedded `vp check` linter otherwise starts one worker per CPU and can
     // exhaust the allocator before analysis begins.
@@ -101,14 +96,6 @@ export default ({ mode }: { mode: string }) => {
       // Worker serves in production (see src/shared/openrouterProxy.ts).
       openrouterProxyPlugin(),
       wasm(),
-      // Source-map upload. Chunks carry a constant release so their names
-      // survive deploys; index.html carries the deploy's own release.
-      ...posthogReleasePlugins({
-        personalApiKey: process.env.POSTHOG_API_KEY!,
-        projectId: process.env.POSTHOG_PROJECT_ID,
-        host: process.env.POSTHOG_HOST,
-        sourcemaps: { deleteAfterUpload: true },
-      }),
       // Brotli-11 copies of dist/assets, served by the Worker (staticAssets.ts).
       precompressAssetsPlugin(),
       tailwindcss(),
@@ -347,9 +334,9 @@ export default ({ mode }: { mode: string }) => {
               },
               {
                 // First-party modules the entry loads that lazy routes import
-                // too: the routes' loading skeletons and their parts, route
-                // recovery, analytics. Rolldown gives each distinct set of
-                // importers its own chunk, so every first page load fetched
+                // too, including loading skeletons and route recovery.
+                // Rolldown gives each distinct set of importers its own
+                // chunk, so every first page load fetched
                 // these as a scatter of tiny files (21 in the entry closure),
                 // and each route split added more. `$initial` holds the group
                 // to modules the entry loads anyway, so no route downloads a
@@ -376,7 +363,6 @@ export default ({ mode }: { mode: string }) => {
       },
       chunkSizeWarningLimit: 4096,
       reportCompressedSize: false,
-      sourcemap: true,
     },
     server: {
       headers: crossOriginHeaders,
@@ -442,4 +428,3 @@ export default ({ mode }: { mode: string }) => {
       headers: crossOriginHeaders,
     },
   });
-};

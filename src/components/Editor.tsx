@@ -12,7 +12,6 @@ import { usePostRecordingTarget } from "../hooks/usePostRecordingTarget";
 import { usePlaybackSettings } from "../hooks/usePlaybackSettings";
 import { useDemoEmbedLargeControls } from "../hooks/useDemoEmbedLargeControls";
 import { useOnPlaybackEnded } from "../hooks/useOnPlaybackEnded";
-import { usePauseSessionReplayWhileRecording } from "../hooks/usePauseSessionReplayWhileRecording";
 import { useApplyPersistedPlaybackSettings } from "../hooks/useApplyPersistedPlaybackSettings";
 import { useAutoplayOnLoad } from "../hooks/useAutoplayOnLoad";
 import MediaControls from "./MediaControls";
@@ -34,7 +33,6 @@ import { PreviewPanelProvider } from "../contexts/PreviewPanelContext";
 import { useDragAndDropUrl } from "../hooks/useDragAndDropUrl";
 import { useUrlLoader } from "../hooks/useUrlLoader";
 import { useUrlQuery } from "../hooks/useUrlQuery";
-import { POSTHOG_SENSITIVE_ROOT_CLASS } from "../utils/posthogExceptionFilter";
 import { isReadOnlyView } from "../utils/embed";
 import ScreenClipPlayback from "./ScreenClipPlayback";
 import CameraOverlay from "./CameraOverlay";
@@ -199,7 +197,6 @@ function EditorLayout({
     largeControlsOverride ?? largeControlsProp ?? searchParams.get("largeControls") === "true";
 
   useOnPlaybackEnded(hasEnded, onEnded);
-  usePauseSessionReplayWhileRecording(isRecording);
   useApplyPersistedPlaybackSettings({
     currentRecording: disablePersistedPlaybackSettings ? null : currentRecording,
     playbackSpeed,
@@ -229,7 +226,7 @@ function EditorLayout({
   return (
     <div
       ref={surfaceRef}
-      className={`${POSTHOG_SENSITIVE_ROOT_CLASS} ${fill ? "h-full flex-1 min-h-0" : "h-dvh"} relative flex flex-col text-white overflow-hidden`}
+      className={`${fill ? "h-full flex-1 min-h-0" : "h-dvh"} relative flex flex-col text-white overflow-hidden`}
       data-cursor-replay-target="app"
     >
       <div className="flex-1 relative overflow-hidden" data-cursor-replay-target="editor-surface">

@@ -38,13 +38,6 @@ vi.mock("./usePasskey", () => ({
   useSignInWithPasskey: () => ({ mutate: vi.fn<() => void>(), isPending: false }),
 }));
 vi.mock("./GoogleOneTap", () => ({ default: () => null }));
-vi.mock("@app/utils/analytics", () => ({
-  analytics: {
-    identify: vi.fn<() => void>(),
-    capture: vi.fn<() => void>(),
-    reset: vi.fn<() => void>(),
-  },
-}));
 
 const { default: AuthMenu } = await import("./AuthMenu");
 

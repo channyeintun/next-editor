@@ -54,7 +54,6 @@ import {
   scheduleCollaborationAwarenessFlush,
 } from "../collaboration/followLifecycle";
 import { collaborationParticipantKey } from "../collaboration/participantKey";
-import { analytics } from "../utils/analytics";
 import {
   INITIAL_EDITOR_SURFACE,
   areCollaborationSurfacesEqual,
@@ -237,7 +236,6 @@ export function CollaborationProvider({ children }: { children: ReactNode }) {
   participantsBySessionRef.current = participantsBySession;
   const [followedParticipantKey, setFollowedParticipantKey] = useState<string | null>(null);
   const followedParticipantKeyRef = useRef<string | null>(null);
-  const followedSurfaceKindRef = useRef<CollaborationSurface["kind"] | null>(null);
   followedParticipantKeyRef.current = followedParticipantKey;
   // The key of the participant publishAwarenessState adds for this tab.
   const ownParticipantKey =
@@ -284,16 +282,14 @@ export function CollaborationProvider({ children }: { children: ReactNode }) {
     if (localError === null) setRetryableAssetError(null);
   }, [localError]);
 
-  const stopFollowing = useCallback((reason: CollaborationFollowStopReason = "user") => {
+  const stopFollowing = useCallback<CollaborationContextValue["stopFollowing"]>(() => {
     if (!followedParticipantKeyRef.current) return;
     followedParticipantKeyRef.current = null;
-    followedSurfaceKindRef.current = null;
     // publishSurface bails until the application's release timer lifts the
     // suppression, so that timer asks the surface bridge to republish.
     if (applyingFollowDepthRef.current > 0) stoppedDuringFollowApplicationRef.current = true;
     providerRef.current?.setAwarenessPublicationSuppressed(applyingFollowDepthRef.current > 0);
     setFollowedParticipantKey(null);
-    analytics.capture("collaboration_follow_stopped", { reason });
   }, []);
 
   const queueLocalTextEdit = useCallback(
@@ -922,7 +918,6 @@ export function CollaborationProvider({ children }: { children: ReactNode }) {
       followedParticipantKeyRef.current = key;
       current.setAwarenessPublicationSuppressed(true);
       setFollowedParticipantKey(key);
-      analytics.capture("collaboration_follow_started");
     },
     [ownParticipantKey, stopFollowing],
   );
@@ -1065,17 +1060,6 @@ export function CollaborationProvider({ children }: { children: ReactNode }) {
       }),
     [connectionState, followedParticipantKey, ownParticipantKey, participantsBySession],
   );
-
-  useEffect(() => {
-    const surfaceKind = followedParticipant?.surface.kind ?? null;
-    if (!surfaceKind) {
-      followedSurfaceKindRef.current = null;
-      return;
-    }
-    if (followedSurfaceKindRef.current === surfaceKind) return;
-    followedSurfaceKindRef.current = surfaceKind;
-    analytics.capture("collaboration_follow_surface_changed", { surface: surfaceKind });
-  }, [followedParticipant?.surface.kind]);
 
   useEffect(() => {
     if (followAvailability === "missing") stopFollowing("target-left");

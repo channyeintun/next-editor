@@ -177,7 +177,7 @@ header). Each runs in one of three places:
   Cloudflare Realtime SFU
 - Platform: Cloudflare Workers + Hono, D1, R2, Workers KV, Durable Objects, Workers Rate
   Limiting, and Static Assets; Upstash QStash for delayed room cleanup
-- Analytics: PostHog, Workers Logs and traces
+- Observability: Workers Logs and traces
 - Tooling: bun; Vite+ (`vp`: Vite 8, Rolldown, Oxc, Vitest, Oxlint, Oxfmt); TypeScript 7
 
 ## Project Structure
@@ -226,10 +226,8 @@ cp infra/.dev.vars.example infra/.dev.vars
 bun run d1:migrate:local
 ```
 
-- `.env` must set `POSTHOG_PROJECT_ID` and `POSTHOG_API_KEY`: `vite.config.ts` loads PostHog's
-  source-map plugin on every run, and it refuses to start without them. Placeholders are enough
-  for development and tests; a production build uploads its source maps and needs the real
-  values.
+- For production builds, set `VITE_WEBNODE_PREVIEW_HOST` in `.env` to match the Worker's
+  `WEBNODE_PREVIEW_HOST`. Local development uses `*.localhost` for Node.js previews.
 - `infra/.dev.vars` holds the Worker's secrets. `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, and
   `SESSION_SECRET` are needed for anything behind sign-in; QStash, voice chat, and Burmese
   narration are optional. AthanLab narration needs `ATHANLAB_KEY_ENCRYPTION_SECRET` (generate it
@@ -312,8 +310,8 @@ Provisioning, secrets, and the custom domain are covered in
   and following
 - [docs/live-collaboration-voice-cloudflare-realtime-sfu.md](docs/live-collaboration-voice-cloudflare-realtime-sfu.md):
   voice chat
-- [docs/observability-privacy.md](docs/observability-privacy.md): what analytics may and may not
-  receive
+- [docs/observability-privacy.md](docs/observability-privacy.md): local performance measurements
+  and Worker request logs
 - [docs/go-lessons-selective-runtime-plan.md](docs/go-lessons-selective-runtime-plan.md): how
   playground-backed lessons run, starting with Go
 - [docs/x86-assembly-runner.md](docs/x86-assembly-runner.md): the in-page assembly runner

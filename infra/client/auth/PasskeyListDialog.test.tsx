@@ -9,7 +9,6 @@ const api = vi.hoisted(() => ({
 }));
 
 vi.mock("../apiClient", () => ({ apiClient: api }));
-vi.mock("@app/utils/analytics", () => ({ analytics: { capture: vi.fn<() => void>() } }));
 
 const { default: PasskeyListDialog } = await import("./PasskeyListDialog");
 

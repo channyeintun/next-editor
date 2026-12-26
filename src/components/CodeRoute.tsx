@@ -13,7 +13,6 @@ import {
   clearResumeIntent,
   type ResumeIntent,
 } from "@next-editor/infra";
-import { POSTHOG_SENSITIVE_ROOT_CLASS } from "../utils/posthogExceptionFilter";
 import { runWhenIdleAfterLoad } from "../utils/idle";
 import { isReadOnlyView } from "../utils/embed";
 import {
@@ -151,21 +150,19 @@ export default function CodeRoute() {
         )}
       />
       {resumedRecording ? (
-        <div className={POSTHOG_SENSITIVE_ROOT_CLASS}>
-          <UploadLessonModal
-            recording={resumedRecording}
-            onClose={() => setResumedRecording(null)}
-            onUploaded={() => void discardRecordingDraftFor(resumedRecording.id)}
-            initialTitle={resumedDraft?.title}
-            initialDescription={resumedDraft?.description}
-            initialTags={resumedDraft?.tags}
-          />
-        </div>
+        <UploadLessonModal
+          recording={resumedRecording}
+          onClose={() => setResumedRecording(null)}
+          onUploaded={() => void discardRecordingDraftFor(resumedRecording.id)}
+          initialTitle={resumedDraft?.title}
+          initialDescription={resumedDraft?.description}
+          initialTags={resumedDraft?.tags}
+        />
       ) : null}
       {resumeError ? (
         <div
           role="alert"
-          className={`${POSTHOG_SENSITIVE_ROOT_CLASS} fixed bottom-4 right-4 z-50 max-w-sm rounded-lg border border-rose-500/30 bg-[#1b151a] p-3 text-xs text-rose-100 shadow-xl`}
+          className="fixed bottom-4 right-4 z-50 max-w-sm rounded-lg border border-rose-500/30 bg-[#1b151a] p-3 text-xs text-rose-100 shadow-xl"
         >
           <p>Pending upload recovery failed: {resumeError}</p>
           <button

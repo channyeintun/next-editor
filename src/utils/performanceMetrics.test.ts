@@ -1,18 +1,26 @@
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import {
   flushPerformanceMetrics,
-  installPerformanceMetricsReporter,
   recordPerformanceMetric,
   resetPerformanceMetricsForTests,
   startPerformanceSpan,
 } from "./performanceMetrics";
 
 afterEach(() => {
+  vi.unstubAllEnvs();
   resetPerformanceMetricsForTests();
-  vi.useRealTimers();
 });
 
 describe("performance metrics", () => {
+  it("skips samples and span timing in production", () => {
+    vi.stubEnv("DEV", false);
+    recordPerformanceMetric("workspace.update", 4, "ms");
+    const end = startPerformanceSpan("preview.snapshot");
+
+    expect(end()).toBe(0);
+    expect(flushPerformanceMetrics()).toEqual([]);
+  });
+
   it("aggregates bounded, content-free summaries with percentiles", () => {
     for (let value = 1; value <= 100; value += 1) {
       recordPerformanceMetric("collaboration.ack", value, "ms", {
@@ -70,19 +78,5 @@ describe("performance metrics", () => {
       },
     ]);
     now.mockRestore();
-  });
-
-  it("flushes on the interval and during cleanup", () => {
-    vi.useFakeTimers();
-    const reporter = vi.fn<(summaries: readonly unknown[]) => void>();
-    const cleanup = installPerformanceMetricsReporter(reporter, { flushIntervalMs: 1_000 });
-
-    recordPerformanceMetric("workspace.update", 4, "ms");
-    vi.advanceTimersByTime(1_000);
-    expect(reporter).toHaveBeenCalledTimes(1);
-
-    recordPerformanceMetric("workspace.update", 6, "ms");
-    cleanup();
-    expect(reporter).toHaveBeenCalledTimes(2);
   });
 });

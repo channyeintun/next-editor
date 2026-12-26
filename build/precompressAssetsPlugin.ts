@@ -47,10 +47,7 @@ export async function precompressAssets(assetsDir: string): Promise<string[]> {
   return names;
 }
 
-/**
- * Build-only: once every other plugin has written the bundle (PostHog's
- * chunk ids included), precompress the hashed /assets for the Worker to serve.
- */
+/** Precompress the final hashed assets for the Worker to serve. */
 export function precompressAssetsPlugin(): Plugin {
   let assetsDir = "";
   return {

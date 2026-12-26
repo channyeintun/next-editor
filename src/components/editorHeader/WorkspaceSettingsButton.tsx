@@ -11,7 +11,6 @@ import {
 } from "lucide-react";
 import { useNextEditorActions, useNextEditorMetadata } from "../../hooks/useNextEditorContext";
 import { useNodeRuntimeActions } from "../../hooks/useNodeRuntime";
-import { analytics } from "../../utils/analytics";
 import { downloadWorkspaceProjectAsZip } from "../../utils/workspaceZip";
 import {
   importWorkspaceProjectFromZip,
@@ -89,12 +88,11 @@ export default function WorkspaceSettingsButton({ isAuthoring }: { isAuthoring: 
   // Starter templates are split into per-framework chunks, so the starter is
   // fetched on demand before it replaces the workspace. A chunk that cannot load
   // (offline, or gone after a deploy) gets an alert, as the other actions here
-  // do, and leaves the workspace and runtime as they were. Returns whether the
-  // workspace was replaced.
+  // do, and leaves the workspace and runtime as they were.
   const replaceWithStarter = async (
     starterLessonType: WorkspaceLessonType,
     options: { resetRuntimeFirst?: boolean } = {},
-  ): Promise<boolean> => {
+  ): Promise<void> => {
     let project: WorkspaceProject;
     try {
       project = await createStarterWorkspaceForLessonType(starterLessonType);
@@ -103,11 +101,10 @@ export default function WorkspaceSettingsButton({ isAuthoring }: { isAuthoring: 
       window.alert(
         "That starter could not be loaded. Check your connection or reload the page, then try again.",
       );
-      return false;
+      return;
     }
 
     await swapInWorkspace(project, options);
-    return true;
   };
 
   // Every action runs from a menu item, which unmounts as the menu closes and
@@ -135,7 +132,6 @@ export default function WorkspaceSettingsButton({ isAuthoring }: { isAuthoring: 
       const importedRecordings = await importFromFile();
       if (importedRecordings.length > 0) {
         loadRecording(importedRecordings[0]);
-        analytics.capture("recording_imported");
       }
     } catch (error) {
       // These rejections are all descriptive and all actionable ("bad SCR3
@@ -162,9 +158,6 @@ export default function WorkspaceSettingsButton({ isAuthoring }: { isAuthoring: 
       await exportAsFile(currentRecording);
       // The take is saved to disk now, so it no longer needs its recovery draft.
       void discardRecordingDraftFor(currentRecording.id);
-      analytics.capture("recording_exported", {
-        recording_duration: currentRecording.duration,
-      });
     } catch (error) {
       console.error("Export failed:", error);
       window.alert(
@@ -178,7 +171,6 @@ export default function WorkspaceSettingsButton({ isAuthoring }: { isAuthoring: 
 
     try {
       await downloadWorkspaceProjectAsZip(getProject());
-      analytics.capture("workspace_downloaded", { lesson_type: lessonType });
     } catch (error) {
       console.error("Zip download failed:", error);
       window.alert(
@@ -227,7 +219,6 @@ export default function WorkspaceSettingsButton({ isAuthoring }: { isAuthoring: 
     // Imported projects ship their own dependencies, so the runtime is torn
     // down for a fresh mount + `pnpm install`.
     await swapInWorkspace(importedProject, { resetRuntimeFirst: true });
-    analytics.capture("project_zip_imported");
   };
 
   const handleCreateNewEditor = async () => {
@@ -279,9 +270,7 @@ export default function WorkspaceSettingsButton({ isAuthoring }: { isAuthoring: 
 
     // Each framework ships different dependencies, so the runtime is torn down
     // for a fresh mount + `pnpm install` of the new project.
-    if (await replaceWithStarter(nextOption.value, { resetRuntimeFirst: true })) {
-      analytics.capture("lesson_type_selected", { lesson_type: nextLessonType });
-    }
+    await replaceWithStarter(nextOption.value, { resetRuntimeFirst: true });
   };
 
   return (

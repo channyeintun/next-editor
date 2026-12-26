@@ -264,8 +264,7 @@ export function useNodeRuntimeSession({
     pending[stream] = true;
   };
 
-  // Runner output is mirrored to the browser console for local debugging;
-  // session replay never records it (POSTHOG_REPLAY_PRIVACY_OPTIONS).
+  // Runner output is mirrored to the browser console for local debugging.
   const appendOutput = (chunk: string) => {
     const sanitizedChunk = sanitizeTerminalChunk(chunk);
 

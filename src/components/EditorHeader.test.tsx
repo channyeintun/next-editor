@@ -5,7 +5,6 @@ import { PreviewAdapterHandleProvider } from "../contexts/PreviewAdapterHandleCo
 import { PreviewPanelProvider } from "../contexts/PreviewPanelContext";
 import type { WorkspaceLessonType, WorkspaceProject } from "../types/workspace";
 import { selectMetadata, type MetadataSelector } from "../test/selectMetadata";
-import { analytics } from "../utils/analytics";
 
 const mocks = vi.hoisted(() => {
   // The order the workspace swap's steps ran in, across all four spies.
@@ -352,7 +351,6 @@ describe("WorkspaceSettingsButton", () => {
       );
       const alert = vi.spyOn(window, "alert").mockImplementation(() => {});
       const error = vi.spyOn(console, "error").mockImplementation(() => {});
-      const capture = vi.spyOn(analytics, "capture");
       openMenuAndFocus("Starter Template");
       fireEvent.click(screen.getByRole("menuitem", { name: "Starter Template" }));
 
@@ -365,10 +363,8 @@ describe("WorkspaceSettingsButton", () => {
       );
       expect(error).toHaveBeenCalledTimes(1);
       expect(mocks.swapCalls).toEqual([]);
-      expect(capture).not.toHaveBeenCalledWith("lesson_type_selected", expect.anything());
       alert.mockRestore();
       error.mockRestore();
-      capture.mockRestore();
     });
 
     it("swaps a fresh starter of the same framework in for New Editor without a reset", async () => {

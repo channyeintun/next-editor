@@ -217,11 +217,6 @@ export function injectLessonDocument(
  * - `as="fetch"` with `crossorigin="anonymous"` gives it the same destination,
  *   mode (cors) and credentials mode (same-origin) as the plain same-origin
  *   `fetch(url, { signal })` in recordingFetch.ts.
- *
- * Chromium also reuses it when PostHog's tracing headers are added to that
- * fetch (src/main.tsx), because Blink does not compare request headers when
- * matching a preload. WebKit does, so Safari fetches the file again (a 304
- * once the preload is in its HTTP cache) and gains nothing from this.
  */
 function recordingPreloadLink(lesson: Lesson): string {
   return `<link rel="preload" href="/${escapeAttribute(lesson.ne)}" as="fetch" crossorigin="anonymous" />`;

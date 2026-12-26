@@ -82,12 +82,8 @@ app.use("*", async (c, next) => {
 // not show the app in a frame: the frame would be signed in (framing.ts).
 app.use("*", sameSiteFramingGuard);
 
-// One structured, queryable log line per API/media request (Workers Logs
-// indexes the object's fields). The X-POSTHOG-* headers are stamped on
-// same-host fetches by the SPA (__add_tracing_headers in src/main.tsx), so a
-// PostHog session/replay can be cross-referenced with its backend requests
-// and vice versa. Deliberately not registered on "*": static-asset traffic
-// would drown the 200k events/day free-plan quota.
+// Workers Logs indexes these fields for API and media requests. Static asset
+// traffic alone would exhaust the free plan's 200k events per day.
 const requestLog: MiddlewareHandler<{ Bindings: Env }> = async (c, next) => {
   const startedAt = Date.now();
   await next();
@@ -96,8 +92,6 @@ const requestLog: MiddlewareHandler<{ Bindings: Env }> = async (c, next) => {
     path: c.req.path,
     status: c.res.status,
     durationMs: Date.now() - startedAt,
-    phSessionId: c.req.header("X-POSTHOG-SESSION-ID") ?? null,
-    phDistinctId: c.req.header("X-POSTHOG-DISTINCT-ID") ?? null,
   });
 };
 app.use("/api/*", requestLog);

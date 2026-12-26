@@ -1,7 +1,6 @@
 import { useId, useState, type RefObject } from "react";
 import { KeyRound } from "lucide-react";
 import ModalShell from "@app/components/ModalShell";
-import { analytics } from "@app/utils/analytics";
 import { passkeyErrorMessage, usePasskeyList, useRemovePasskey } from "./usePasskey";
 
 function formatDay(epochMs: number): string {
@@ -72,7 +71,6 @@ export default function PasskeyListDialog({ onClose, returnFocusTo }: PasskeyLis
                   onClick={() => {
                     setError(null);
                     remove.mutate(passkey.id, {
-                      onSuccess: () => analytics.capture("passkey_removed"),
                       onError: (err) =>
                         setError(passkeyErrorMessage(err, "Couldn't remove the passkey.")),
                     });

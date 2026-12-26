@@ -1,10 +1,8 @@
 import { whenImagesSettle } from "./imagesSettled";
 
 // The gallery's first row of thumbnails is its LCP: those tiles load eagerly at
-// high priority (ThumbnailTile's `priority`). Optional downloads that would
-// share the network with them (the router holds PostHog back on this) wait for
-// whenFirstRowThumbnailsSettled. It settles once per page load, and never
-// later than the gallery has something else to show instead.
+// high priority (ThumbnailTile's `priority`). LessonGrid waits for them before
+// warming the lesson route. This promise settles once per page load.
 let settle: () => void = () => {};
 const settled = new Promise<void>((resolve) => {
   settle = resolve;

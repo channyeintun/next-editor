@@ -25,15 +25,7 @@ import {
 } from "../utils/demoEmbedControls";
 import { LESSON_SCRIPT_DOCS_URL } from "../studio/lessonScriptDocs";
 
-export type LandingAnalyticsEvent =
-  | "start_creating_clicked"
-  | "watch_lessons_clicked"
-  | "open_studio_clicked"
-  | "github_star_clicked";
-
-export interface LandingPageProps {
-  /** Browser-only analytics callback. Omitted by the server renderer. */
-  onAnalyticsEvent?: (event: LandingAnalyticsEvent, properties?: Record<string, string>) => void;
+interface LandingPageProps {
   /** Browser-fetched, non-critical repository metadata. */
   starCount?: number | null;
 }
@@ -233,7 +225,7 @@ const DEMO_URL = "/code?url=/lessons/introduction/introduction.ne";
 const DEMO_IFRAME_SRC = `${DEMO_URL}&readOnly=true&deferRuntimeAutostart=true&largeControls=true`;
 const DEMO_MOUNT_IDLE_TIMEOUT_MS = 2500;
 
-const LandingPage = ({ onAnalyticsEvent, starCount = null }: LandingPageProps) => {
+const LandingPage = ({ starCount = null }: LandingPageProps) => {
   useDocumentTitle(SITE_TITLE);
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -423,18 +415,12 @@ const LandingPage = ({ onAnalyticsEvent, starCount = null }: LandingPageProps) =
                   <div className="flex flex-wrap gap-4">
                     <Link
                       to="/code"
-                      onClick={() =>
-                        onAnalyticsEvent?.("start_creating_clicked", { location: "hero" })
-                      }
                       className="px-10 py-4 rounded-full bg-slate-950 text-white text-lg font-semibold hover:scale-105 active:scale-95 transition-all shadow-xl"
                     >
                       Start creating
                     </Link>
                     <Link
                       to="/learn"
-                      onClick={() =>
-                        onAnalyticsEvent?.("watch_lessons_clicked", { location: "hero" })
-                      }
                       className="px-10 py-4 rounded-full border-2 border-slate-950 text-slate-950 text-lg font-semibold hover:bg-slate-950 hover:text-white hover:scale-105 active:scale-95 transition-all"
                     >
                       Watch lessons
@@ -744,9 +730,6 @@ const LandingPage = ({ onAnalyticsEvent, starCount = null }: LandingPageProps) =
           <div className="flex flex-col items-center gap-5">
             <Link
               to="/studio"
-              onClick={() =>
-                onAnalyticsEvent?.("open_studio_clicked", { location: "studio_section" })
-              }
               className="inline-flex items-center px-10 py-4 rounded-full bg-white text-slate-950 text-lg font-semibold hover:scale-105 active:scale-95 transition-all shadow-xl"
             >
               Open Studio
@@ -847,7 +830,6 @@ const LandingPage = ({ onAnalyticsEvent, starCount = null }: LandingPageProps) =
             href="https://github.com/channyeintun/next-editor"
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => onAnalyticsEvent?.("github_star_clicked")}
             className="inline-flex items-center gap-3 px-10 py-4 rounded-full bg-white text-slate-950 text-lg font-semibold hover:scale-105 active:scale-95 transition-all shadow-xl"
           >
             <svg className="size-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">

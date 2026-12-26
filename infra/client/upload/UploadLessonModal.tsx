@@ -2,7 +2,6 @@ import { useEffect, useId, useState } from "react";
 import axios from "axios";
 import type { Recording } from "@app/core/src";
 import ModalShell from "@app/components/ModalShell";
-import { analytics } from "@app/utils/analytics";
 import { copyTextToClipboard } from "@app/utils/clipboard";
 import HoverRing from "@app/components/hoverRing/HoverRing";
 import { getRecordingStorage } from "@app/storage/RecordingStorage";
@@ -118,11 +117,6 @@ export default function UploadLessonModal({
     window.location.href = signInUrl(window.location.pathname);
   };
 
-  const handleSignIn = async () => {
-    analytics.capture("sign_in_initiated", { trigger: "upload_modal" });
-    await redirectToSignIn();
-  };
-
   const handleUpload = async () => {
     const trimmedTitle = title.trim();
     if (!trimmedTitle) {
@@ -161,13 +155,6 @@ export default function UploadLessonModal({
       const result = await upload({ lessonId, input });
       setUploadResult(result);
       if (onUploaded) onUploaded();
-      analytics.capture("lesson_uploaded", {
-        has_thumbnail: thumbnail.kind !== "none",
-        has_description: !!description.trim(),
-        tag_count: tags.length,
-        caption_count: captionTracks.length,
-        recording_duration: recording.duration,
-      });
     } catch (err) {
       // The user cancelled: the modal is already closing and nothing was
       // created, so this is not a failure to report or a state to reset into.
@@ -193,7 +180,6 @@ export default function UploadLessonModal({
       // `publish.isError` shows the message; the draft stays, so they can retry.
       return;
     }
-    analytics.capture("lesson_published", { lesson_id: uploadResult.id });
     onClose();
   };
 
@@ -285,7 +271,7 @@ export default function UploadLessonModal({
             </button>
             <button
               type="button"
-              onClick={() => void handleSignIn()}
+              onClick={() => void redirectToSignIn()}
               className="flex gap-3 items-center rounded-full border border-white/10 bg-white/10 px-4 py-2 text-xs font-semibold text-white transition-all hover:bg-white hover:text-slate-950"
             >
               <GoogleIcon /> Sign in with Google

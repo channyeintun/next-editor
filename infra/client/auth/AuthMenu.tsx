@@ -25,7 +25,6 @@ import PasskeyListDialog from "./PasskeyListDialog";
 import GoogleIcon from "@app/components/icon/Google";
 import PopoverMenu from "@app/components/PopoverMenu";
 import HoverRing from "@app/components/hoverRing/HoverRing";
-import { analytics } from "@app/utils/analytics";
 
 // Sign-in link / avatar menu for the Navbar's `actions` slot. Matches the
 // existing pill-button style ("Start creating" in Navbar.tsx) so it reads as
@@ -37,13 +36,6 @@ export default function AuthMenu() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [passkeysOpen, setPasskeysOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
-
-  // Identify user on login and on every page load when already signed in.
-  useEffect(() => {
-    if (user) {
-      analytics.identify(user.id, { username: user.username });
-    }
-  }, [user]);
 
   if (isLoading) {
     return <div className="size-9 rounded-full bg-white/5" aria-hidden="true" />;
@@ -135,8 +127,6 @@ export default function AuthMenu() {
           role="menuitem"
           onClick={() => {
             setMenuOpen(false);
-            analytics.capture("signed_out");
-            analytics.reset();
             signOut.mutate();
           }}
           disabled={signOut.isPending}
@@ -152,8 +142,6 @@ export default function AuthMenu() {
           role="menuitem"
           onClick={() => {
             setMenuOpen(false);
-            analytics.capture("signed_out_everywhere");
-            analytics.reset();
             signOutEverywhere.mutate();
           }}
           disabled={signOutEverywhere.isPending}
@@ -212,7 +200,6 @@ function PasskeySignInButton() {
         onClick={() => {
           setError(null);
           signIn.mutate(undefined, {
-            onSuccess: () => analytics.capture("signed_in_with_passkey"),
             onError: (err) => {
               if (isPasskeyCancel(err)) return;
               setError(passkeyErrorMessage(err, "Passkey sign-in failed. Please try again."));
@@ -287,10 +274,7 @@ function AddPasskeyMenuItem() {
       disabled={register.isPending}
       onClick={() => {
         register.mutate(undefined, {
-          onSuccess: () => {
-            setOutcome("added");
-            analytics.capture("passkey_added");
-          },
+          onSuccess: () => setOutcome("added"),
           onError: (err) =>
             setOutcome(
               isPasskeyCancel(err)

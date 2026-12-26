@@ -5,15 +5,6 @@ import App from "./App.tsx";
 import IconDefaults from "./components/icon/IconDefaults";
 import { hydrateServerQueryState } from "./queryClient";
 import { loadDmpCodec } from "./core/dmp/dmpCodec";
-import { analytics, bufferEarlyErrors, loadAnalyticsWhenIdle } from "./utils/analytics";
-import { installPerformanceMetricsReporter } from "./utils/performanceMetrics";
-
-// PostHog itself loads after the first render (loadAnalyticsWhenIdle, below).
-bufferEarlyErrors();
-
-installPerformanceMetricsReporter((metrics) => {
-  analytics.capture("performance_metrics", { metrics });
-});
 
 // Warm the diff-match-patch WASM codec that the recording encode/decode/replay
 // paths require, so it's ready before the user starts recording. A failure here
@@ -43,5 +34,3 @@ if (root.dataset.ssr === "landing") {
 } else {
   createRoot(root).render(app);
 }
-
-loadAnalyticsWhenIdle();

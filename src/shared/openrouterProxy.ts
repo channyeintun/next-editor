@@ -39,11 +39,8 @@ const OPENROUTER_RESPONSES_URL = "https://openrouter.ai/api/v1/responses";
 // sends them: the user's key, the body and stream negotiation, app attribution
 // (HTTP-Referer) and OpenRouter's own X-OpenRouter-* headers (title,
 // categories, metadata, and the x-openrouter-callmodel marker this proxy exists
-// for). Everything else stays on the browser->this-origin hop. The request is
-// same-origin, so it also carries what the app stamps on its own traffic:
-// cookies, Cloudflare's client metadata, and PostHog's X-POSTHOG-* tracing
-// headers, whose distinct id is the signed-in user's id. A denylist let those
-// through to openrouter.ai; an allow-list cannot leak a header added later.
+// for). The allowlist keeps cookies, Cloudflare client metadata, and other
+// same-origin headers out of the request to openrouter.ai.
 const FORWARDED_REQUEST_HEADERS = new Set([
   "authorization",
   "content-type",

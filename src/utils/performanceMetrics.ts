@@ -17,8 +17,6 @@ export interface PerformanceMetricSummary {
   p99: number;
 }
 
-type PerformanceMetricsReporter = (summaries: readonly PerformanceMetricSummary[]) => void;
-
 interface PerformanceMetricAggregate {
   name: string;
   unit: PerformanceMetricUnit;
@@ -36,10 +34,8 @@ const MAX_AGGREGATES = 64;
 const MAX_DIMENSIONS = 8;
 const MAX_SAMPLES_PER_AGGREGATE = 128;
 const MAX_DIMENSION_STRING_LENGTH = 80;
-const DEFAULT_FLUSH_INTERVAL_MS = 30_000;
 
 const aggregates = new Map<string, PerformanceMetricAggregate>();
-let reporterCleanup: (() => void) | null = null;
 
 function sanitizeDimensions(
   dimensions: PerformanceMetricDimensions | undefined,
@@ -82,9 +78,8 @@ function monotonicNow(): number {
 }
 
 /**
- * Records a bounded, content-free performance sample. Metric names and dimensions
- * must describe system behavior only: never pass room IDs, paths, source text, URLs,
- * user IDs, update IDs, or other user-controlled values.
+ * Local diagnostics for development and tests. Keep samples bounded and free of
+ * user-controlled values, including room IDs, paths, source text, and URLs.
  */
 export function recordPerformanceMetric(
   name: string,
@@ -92,6 +87,7 @@ export function recordPerformanceMetric(
   unit: PerformanceMetricUnit,
   dimensions?: PerformanceMetricDimensions,
 ): void {
+  if (!import.meta.env?.DEV) return;
   if (!METRIC_NAME_PATTERN.test(name) || !Number.isFinite(value) || value < 0) return;
 
   const safeDimensions = sanitizeDimensions(dimensions);
@@ -139,6 +135,7 @@ export function startPerformanceSpan(
   name: string,
   dimensions?: PerformanceMetricDimensions,
 ): (extraDimensions?: PerformanceMetricDimensions) => number {
+  if (!import.meta.env?.DEV) return () => 0;
   const startedAt = monotonicNow();
   let ended = false;
 
@@ -171,49 +168,6 @@ export function flushPerformanceMetrics(): PerformanceMetricSummary[] {
   return summaries;
 }
 
-export function installPerformanceMetricsReporter(
-  reporter: PerformanceMetricsReporter,
-  options: { flushIntervalMs?: number } = {},
-): () => void {
-  reporterCleanup?.();
-
-  const flush = () => {
-    const summaries = flushPerformanceMetrics();
-    if (summaries.length > 0) {
-      try {
-        reporter(summaries);
-      } catch {
-        // Observability must never affect the editor's runtime behavior.
-      }
-    }
-  };
-  const interval = globalThis.setInterval(
-    flush,
-    Math.max(1_000, options.flushIntervalMs ?? DEFAULT_FLUSH_INTERVAL_MS),
-  );
-  const handleVisibilityChange = () => {
-    if (typeof document !== "undefined" && document.visibilityState === "hidden") flush();
-  };
-
-  if (typeof document !== "undefined") {
-    document.addEventListener("visibilitychange", handleVisibilityChange);
-  }
-
-  const cleanup = () => {
-    globalThis.clearInterval(interval);
-    if (typeof document !== "undefined") {
-      document.removeEventListener("visibilitychange", handleVisibilityChange);
-    }
-    flush();
-    if (reporterCleanup === cleanup) reporterCleanup = null;
-  };
-  reporterCleanup = cleanup;
-  return cleanup;
-}
-
-/** Test-only reset for module-level bounded aggregates/reporters. */
 export function resetPerformanceMetricsForTests(): void {
-  reporterCleanup?.();
-  reporterCleanup = null;
   aggregates.clear();
 }

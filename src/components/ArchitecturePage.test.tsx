@@ -52,9 +52,9 @@ describe("ArchitecturePage", () => {
 
     expect(notes.tagName).toBe("OL");
     const noteItems = within(notes).getAllByRole("listitem");
-    expect(noteItems).toHaveLength(41);
+    expect(noteItems).toHaveLength(39);
     expect(within(noteItems[0]).getByText("01")).toBeInTheDocument();
-    expect(within(noteItems[40]).getByText("41")).toBeInTheDocument();
+    expect(within(noteItems[38]).getByText("39")).toBeInTheDocument();
   });
 
   it("names the build table and marks each label as its row header", () => {
@@ -69,9 +69,9 @@ describe("ArchitecturePage", () => {
     expect(within(table).queryAllByRole("columnheader")).toHaveLength(0);
   });
 
-  it("numbers the diagram's tags and the notes 1 to 41 in the same order", () => {
+  it("numbers the diagram's tags and the notes in the same order", () => {
     const { container } = renderPage();
-    const expected = Array.from({ length: 41 }, (_, index) => index + 1);
+    const expected = Array.from({ length: 39 }, (_, index) => index + 1);
 
     // Each chip and service box draws its tag as the text after its circle.
     const tags = [...container.querySelectorAll("svg circle + text")].map((tag) =>
@@ -89,7 +89,7 @@ describe("ArchitecturePage", () => {
       expect(item.querySelector(".d")?.textContent).not.toBe("");
     }
     expect(noteItems[2].textContent).toMatch(/^03xstate \+ store-react — the recorder\/player/);
-    expect(noteItems[26].textContent).toMatch(/^27Workers KV — playground Run\/Format results/);
+    expect(noteItems[25].textContent).toMatch(/^26Workers KV — playground Run\/Format results/);
   });
 
   it("describes Workers KV as the playground result cache only", () => {

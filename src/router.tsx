@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import {
   createBrowserRouter,
   isRouteErrorResponse,
@@ -11,6 +10,7 @@ import LessonGallerySkeleton from "./components/LessonGallerySkeleton";
 import LessonPageSkeleton from "./components/LessonPageSkeleton";
 import PageLoadingSpinner from "./components/PageLoadingSpinner";
 import LandingPageRoute from "./components/LandingPageRoute";
+import { whenCodeEditorLoaded } from "./components/codeEditorLoader";
 import {
   isAuthorProfileSlug,
   loadLearnSlugRoute,
@@ -23,7 +23,6 @@ import {
   lazyRoute,
   reloadWithRecoveryParam,
 } from "./routeRecovery";
-import { analytics, deferAnalyticsUntil } from "./utils/analytics";
 
 function getRouteErrorMessage(error: unknown) {
   if (isRouteErrorResponse(error)) {
@@ -41,15 +40,10 @@ function getRouteErrorMessage(error: unknown) {
 // fetch the lesson without waiting for Monaco. Routes that render the Editor
 // start that import alongside their own chunk, so Monaco still downloads from
 // the start of the navigation, in parallel. A failed fetch is left to Editor's
-// own lazy import, which reports it. PostHog waits for that chunk (Monaco text
-// is these routes' LCP) instead of taking a share of its download.
-function prefetchCodeEditor() {
-  deferAnalyticsUntil(import("./components/CodeEditor"));
-}
-
+// own lazy import, which reports it.
 function withCodeEditorPrefetch<T>(importer: () => Promise<T>) {
   return () => {
-    prefetchCodeEditor();
+    void whenCodeEditorLoaded();
     return importer();
   };
 }
@@ -59,19 +53,13 @@ function withCodeEditorPrefetch<T>(importer: () => Promise<T>) {
 // a route's loader alongside its lazy(), so this starts the request in parallel.
 // It returns at once: the navigation never waits on data. The grid's query has
 // the same options, so it adopts this request, in flight or done, rather than
-// repeating it; a failure here leaves the grid to fetch for itself. PostHog
-// waits for the first row of thumbnails, the gallery's LCP.
+// repeating it. A failure here leaves the grid to fetch for itself.
 function prefetchLessonGallery() {
   import("../tube/src/hooks/useLessons")
     .then(({ lessonsInfiniteQueryOptions }) =>
       queryClient.prefetchInfiniteQuery(lessonsInfiniteQueryOptions(queryClient)),
     )
     .catch(() => {});
-  deferAnalyticsUntil(
-    import("../tube/src/lib/firstRowThumbnails").then((thumbnails) =>
-      thumbnails.whenFirstRowThumbnailsSettled(),
-    ),
-  );
   return null;
 }
 
@@ -79,12 +67,11 @@ function prefetchLessonGallery() {
 // chunk (see LearnSlugRoute). A route's lazy() can't see the slug, but its
 // loader can, and runs alongside it, so this starts the right view's chunk in
 // the same batch as the route's. A lesson also starts the CodeEditor import
-// here; a profile renders no editor, so it skips Monaco and never holds
-// PostHog back for it. Like prefetchLessonGallery, it returns at once.
+// here. A profile renders no editor, so it skips Monaco.
 export function prefetchLearnSlugRouteView({ params }: LoaderFunctionArgs) {
   prefetchLearnSlugView(params.slug);
   if (!isAuthorProfileSlug(params.slug)) {
-    prefetchCodeEditor();
+    void whenCodeEditorLoaded();
   }
   return null;
 }
@@ -92,14 +79,6 @@ export function prefetchLearnSlugRouteView({ params }: LoaderFunctionArgs) {
 function RouteErrorBoundary() {
   const error = useRouteError();
   const dynamicImportError = isDynamicImportError(error);
-
-  // In an effect, not during render: StrictMode double-invokes render and any
-  // re-render of the boundary would re-report the same error.
-  useEffect(() => {
-    if (!dynamicImportError) {
-      analytics.captureException(error);
-    }
-  }, [error, dynamicImportError]);
 
   const title = dynamicImportError ? "App update required" : "Unexpected application error";
   const description = dynamicImportError
