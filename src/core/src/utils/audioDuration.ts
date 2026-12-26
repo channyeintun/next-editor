@@ -25,7 +25,7 @@ const ELEMENT_METADATA_TIMEOUT_MS = 5_000;
  * Rejects when the element has loaded no metadata after
  * `ELEMENT_METADATA_TIMEOUT_MS`.
  */
-function getDurationFromAudioElement(audioBlob: Blob): Promise<number> {
+function getDurationFromAudioElement(audioBlob: Blob, signal?: AbortSignal): Promise<number> {
   return new Promise((resolve, reject) => {
     const url = URL.createObjectURL(audioBlob);
     const audio = new Audio();
@@ -43,6 +43,15 @@ function getDurationFromAudioElement(audioBlob: Blob): Promise<number> {
         new Error(`HTMLAudioElement loaded no metadata within ${ELEMENT_METADATA_TIMEOUT_MS} ms`),
       );
     }, ELEMENT_METADATA_TIMEOUT_MS);
+
+    signal?.addEventListener(
+      "abort",
+      () => {
+        settle();
+        reject(signal.reason);
+      },
+      { signal: listeners.signal },
+    );
 
     audio.addEventListener(
       "loadedmetadata",
@@ -76,17 +85,22 @@ function getDurationFromAudioElement(audioBlob: Blob): Promise<number> {
  * Duration of `audioBlob` in seconds, decoded offline at a low rate; decodeAudioBlob
  * says why it must never use the page's realtime context.
  */
-export async function measureAudioDurationSeconds(audioBlob: Blob): Promise<number> {
+export async function measureAudioDurationSeconds(
+  audioBlob: Blob,
+  signal?: AbortSignal,
+): Promise<number> {
   try {
-    return (await decodeAudioBlob(audioBlob, DECODE_SAMPLE_RATE)).duration;
+    return (await decodeAudioBlob(audioBlob, DECODE_SAMPLE_RATE, signal)).duration;
   } catch (decodeError) {
+    signal?.throwIfAborted();
     console.warn(
       "AudioContext.decodeAudioData failed, falling back to HTMLAudioElement:",
       decodeError,
     );
     try {
-      return await getDurationFromAudioElement(audioBlob);
+      return await getDurationFromAudioElement(audioBlob, signal);
     } catch (fallbackError) {
+      signal?.throwIfAborted();
       console.error("Audio duration unavailable (all methods failed):", fallbackError);
       throw decodeError;
     }

@@ -83,9 +83,9 @@ import { getWhiteboardReplayResult } from "./whiteboard";
 // Each test below generates a time-sorted log and a walk of those moves, and
 // checks the law the move falls under after the load and after every move.
 //
-// The walk drives the real machine without an actor (testing/replayWalk.ts): for
-// each event it runs the actions editorMachine.ts runs, read from the machine's
-// own state nodes and setup(), on a context made by createInitialContext. So the
+// The walk uses the machine's own transition function (testing/replayWalk.ts)
+// with inactive clock and media actors. XState selects the branches and runs
+// their actions in the same order as in the live editor. So the
 // cursor resets (REPLAY_CURSORS_RESET), the resync rule (isReplayResync), the
 // replay time, the hand-over to the viewer and every apply action under test are
 // the real ones. Only the host hooks and the editor are fakes: they record what

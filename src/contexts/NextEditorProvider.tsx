@@ -1,7 +1,10 @@
 import { useEffect, useRef } from "react";
 import type * as monaco from "monaco-editor";
 import { useSelector } from "@xstate/react";
+import type { ActorOptions } from "xstate";
 import type { EditorMachineInput } from "../core/src";
+import { EDITOR_SYSTEM_IDS } from "../core/src/machine/actorSystem";
+import type { editorMachine } from "../core/src/machine/editorMachine";
 import {
   selectIsTakeInProgress,
   useNextEditorActorActions,
@@ -42,6 +45,8 @@ interface NextEditorProviderProps {
    * (hooks/useRecordingDraftJournal). Off where takes are not the author's to lose.
    */
   recordingDrafts?: boolean;
+  /** Optional XState v5 system inspector for observing the editor actor hierarchy. */
+  inspect?: ActorOptions<typeof editorMachine>["inspect"];
 }
 
 interface NextEditorProviderContentProps {
@@ -159,6 +164,7 @@ const NextEditorProviderContent: React.FC<NextEditorProviderContentProps> = ({
 export const NextEditorProvider: React.FC<NextEditorProviderProps> = ({
   children,
   recordingDrafts = true,
+  inspect,
 }) => {
   const editorRef = useRef<monaco.editor.IStandaloneCodeEditor | null>(null);
   const previewHandle = usePreviewAdapterHandle();
@@ -205,7 +211,13 @@ export const NextEditorProvider: React.FC<NextEditorProviderProps> = ({
   };
 
   return (
-    <NextEditorActorContext.Provider options={{ input: config }}>
+    <NextEditorActorContext.Provider
+      options={{
+        input: config,
+        systemId: EDITOR_SYSTEM_IDS.editor,
+        inspect,
+      }}
+    >
       <NextEditorProviderContent
         recordingDrafts={recordingDrafts}
         editorRef={editorRef}

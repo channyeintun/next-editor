@@ -1,13 +1,14 @@
 import { setup, assign, raise, stateIn, stopChild, enqueueActions } from "xstate";
 import type { EditorMachineContext, EditorMachineEvent, EditorMachineInput } from "./types";
 import { createInitialContext } from "./types";
-import type { MouseCursorPosition } from "../types";
+import { EDITOR_SYSTEM_IDS } from "./actorSystem";
 import { timelineMachine } from "./timelineMachine";
 import { audioRecordingActor, audioPlaybackActor } from "./audioActor";
 import { cameraRecordingActor } from "./cameraActor";
 import { screenRecordingActor } from "./screenActor";
 import { mouseTrackingActor } from "./mouseTrackingActor";
 import { loadRecordingActor } from "./loadRecordingActor";
+import { narrationLoadActor } from "./narrationLoadActor";
 import {
   initRecordingSession,
   captureSlideEvent,
@@ -186,21 +187,25 @@ export const editorMachine = setup({
     context: {} as EditorMachineContext,
     events: {} as EditorMachineEvent,
     input: {} as EditorMachineInput,
+    tags: {} as "takeInProgress" | "replayOwnsWorkspace",
     // Child id -> actor src. Without it, xstate infers ids only from root-level invokes, so
     // `snapshot.children.timelineActor` (invoked under `playback`) is untyped and a spawn id
-    // typo compiles. The screen recorders (dynamic `screenRecorder-N` ids) and the unnamed
-    // loadRecording invoke are left out, which keeps their ids plain strings.
+    // typo compiles. The screen recorders (dynamic `screenRecorder-N` ids) are left out, which
+    // keeps their ids plain strings.
     children: {} as {
       timelineActor: "timeline";
+      narrationLoadActor: "narrationLoad";
       audioPlayer: "audioPlayback";
       recordingAudioPlayer: "audioPlayback";
       audioRecorder: "audioRecording";
       cameraRecorder: "cameraRecording";
       mouseTracker: "mouseTracking";
+      recordingLoader: "loadRecording";
     },
   },
   actors: {
     timeline: timelineMachine,
+    narrationLoad: narrationLoadActor,
     audioRecording: audioRecordingActor,
     cameraRecording: cameraRecordingActor,
     screenRecording: screenRecordingActor,
@@ -414,7 +419,7 @@ export const editorMachine = setup({
     },
   },
 }).createMachine({
-  id: "editor",
+  id: EDITOR_SYSTEM_IDS.editor,
   context: ({ input }) => createInitialContext(input),
 
   initial: "idle",
@@ -550,6 +555,7 @@ export const editorMachine = setup({
     },
 
     startingRecording: {
+      tags: "takeInProgress",
       entry: "startMicrophoneRecorder",
       on: {
         AUDIO_RECORDING_STARTED: {
@@ -581,19 +587,12 @@ export const editorMachine = setup({
     },
 
     recording: {
+      tags: "takeInProgress",
       initial: "running",
       invoke: {
         src: "mouseTracking",
         id: "mouseTracker",
-        input: ({ self }) => ({
-          onMouseMove: (pos: MouseCursorPosition) => {
-            self.send({
-              type: "CAPTURE_FRAME",
-              isMouseMovement: true,
-              mousePosition: pos,
-            });
-          },
-        }),
+        systemId: EDITOR_SYSTEM_IDS.mouseTracker,
       },
       entry: ["startCameraRecorder", "startScreenRecorder"],
       exit: ["stopRecordingAudioPlayer", "stopScreenRecording"],
@@ -724,6 +723,7 @@ export const editorMachine = setup({
     },
 
     stoppingRecording: {
+      tags: "takeInProgress",
       entry: "stopRecordingMedia",
       // The mic recorder is deliberately not stopped on exit. When the watchdog wins, its
       // blob is still on the way, and a stopped actor can no longer deliver it to the root
@@ -769,8 +769,11 @@ export const editorMachine = setup({
     },
 
     loading: {
+      tags: "replayOwnsWorkspace",
       invoke: {
         src: "loadRecording",
+        id: EDITOR_SYSTEM_IDS.recordingLoader,
+        systemId: EDITOR_SYSTEM_IDS.recordingLoader,
         input: ({ context, event }) => ({
           recording: event.type === "LOAD_RECORDING" ? event.recording : context.recording,
         }),
@@ -816,16 +819,25 @@ export const editorMachine = setup({
     },
 
     playback: {
+      tags: "replayOwnsWorkspace",
       initial: "ready",
-      invoke: {
-        src: "timeline",
-        id: "timelineActor",
-        input: ({ context }) => ({
-          speed: context.timeline.speed,
-          duration: context.timeline.duration,
-          startPosition: context.timeline.currentTime,
-        }),
-      },
+      invoke: [
+        {
+          src: "timeline",
+          id: "timelineActor",
+          systemId: EDITOR_SYSTEM_IDS.timeline,
+          input: ({ context }) => ({
+            speed: context.timeline.speed,
+            duration: context.timeline.duration,
+            startPosition: context.timeline.currentTime,
+          }),
+        },
+        {
+          src: "narrationLoad",
+          id: "narrationLoadActor",
+          systemId: EDITOR_SYSTEM_IDS.narrationLoad,
+        },
+      ],
       entry: ["applyReplayStateAtTime", "spawnPlaybackAudio"],
       exit: ["stopAudioPlayer", "clearCursorDecorations", "clearPlaybackAudioSpawned"],
       on: {

@@ -87,8 +87,12 @@ export function applyAudioEditToSamples(
 }
 
 /** The audio as mono samples at `sampleRate`: every channel averaged. */
-async function decodeToMono(blob: Blob, sampleRate: number): Promise<Float32Array<ArrayBuffer>> {
-  const buffer = await decodeAudioBlob(blob, sampleRate);
+async function decodeToMono(
+  blob: Blob,
+  sampleRate: number,
+  signal?: AbortSignal,
+): Promise<Float32Array<ArrayBuffer>> {
+  const buffer = await decodeAudioBlob(blob, sampleRate, signal);
   if (buffer.numberOfChannels === 1) return buffer.getChannelData(0);
 
   const mono = new Float32Array(buffer.length);
@@ -105,6 +109,7 @@ async function decodeToMono(blob: Blob, sampleRate: number): Promise<Float32Arra
 async function encodeEditedAudio(
   samples: Float32Array<ArrayBuffer>,
   sampleRate: number,
+  signal?: AbortSignal,
 ): Promise<Blob> {
   if (samples.length === 0) {
     throw new Error("The edit leaves no narration");
@@ -117,10 +122,11 @@ async function encodeEditedAudio(
           sampleRate,
           read: (offset, frames) => samples.subarray(offset, offset + frames),
         },
-        { vendor: "next-editor" },
+        { vendor: "next-editor", signal },
       );
       return new Blob([bytes], { type: OGG_OPUS_MIME });
     } catch (error) {
+      signal?.throwIfAborted();
       console.warn("Could not encode the edited narration as Opus; saving it as WAV:", error);
     }
   }
@@ -136,11 +142,13 @@ async function encodeEditedAudio(
 export async function editRecordedAudio(
   blob: Blob,
   edit: AudioEdit,
+  signal?: AbortSignal,
 ): Promise<{ blob: Blob; durationMs: number }> {
-  const samples = await decodeToMono(blob, AUDIO_EDIT_SAMPLE_RATE);
+  const samples = await decodeToMono(blob, AUDIO_EDIT_SAMPLE_RATE, signal);
+  signal?.throwIfAborted();
   const edited = applyAudioEditToSamples(samples, AUDIO_EDIT_SAMPLE_RATE, edit);
   return {
-    blob: await encodeEditedAudio(edited, AUDIO_EDIT_SAMPLE_RATE),
+    blob: await encodeEditedAudio(edited, AUDIO_EDIT_SAMPLE_RATE, signal),
     durationMs: (edited.length / AUDIO_EDIT_SAMPLE_RATE) * 1000,
   };
 }

@@ -394,7 +394,7 @@ type SetChaptersEvent = {
 };
 
 /** Capture a frame during recording */
-type CaptureFrameEvent = {
+export type CaptureFrameEvent = {
   type: "CAPTURE_FRAME";
   isMouseMovement?: boolean;
   mousePosition?: MouseCursorPosition;

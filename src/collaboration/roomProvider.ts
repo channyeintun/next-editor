@@ -1,4 +1,4 @@
-import { createActor, type ActorRefFrom, type Subscription } from "xstate";
+import { createActor, type ActorOptions, type ActorRefFrom, type Subscription } from "xstate";
 import * as awarenessProtocol from "y-protocols/awareness";
 import * as syncProtocol from "y-protocols/sync";
 import * as Y from "yjs";
@@ -26,6 +26,7 @@ import {
 import { messageFromError, requestErrorStatus } from "./errorMessage";
 import { COLLABORATION_ORIGIN } from "./projectDocument";
 import {
+  COLLABORATION_SYSTEM_ID,
   collaborationConnectionState,
   collaborationMachine,
   type CollaborationConnectionState,
@@ -81,6 +82,8 @@ export interface CollaborationRoomProviderOptions {
    * from the room (hasDivergedDocument) and sends nothing from then on.
    */
   refusesLocalChanges?: () => boolean;
+  /** Optional XState v5 inspector for the room's connection state machine. */
+  inspect?: ActorOptions<typeof collaborationMachine>["inspect"];
 }
 
 interface PendingUpdate {
@@ -187,7 +190,10 @@ export class CollaborationRoomProvider {
     this.onControlEvent = options.onControlEvent;
     this.onRejectedLocalChanges = options.onRejectedLocalChanges;
     this.refusesLocalChanges = options.refusesLocalChanges;
-    this.actor = createActor(collaborationMachine);
+    this.actor = createActor(collaborationMachine, {
+      systemId: COLLABORATION_SYSTEM_ID,
+      inspect: options.inspect,
+    });
     this.awarenessChannel = new RoomAwarenessChannel({
       awareness: this.awareness,
       isLive: () => this.connectionState === "live",

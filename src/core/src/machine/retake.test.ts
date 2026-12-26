@@ -649,9 +649,11 @@ describe("retaking with recorders", () => {
 
     await vi.waitFor(() => expect(actor.getSnapshot().matches("playback")).toBe(true));
     const recording = actor.getSnapshot().context.recording!;
-    expect(audioEdit.editRecordedAudio).toHaveBeenCalledWith(expect.any(Blob), {
-      cuts: [{ start: 0, end: 2_000 }],
-    });
+    expect(audioEdit.editRecordedAudio).toHaveBeenCalledWith(
+      expect.any(Blob),
+      { cuts: [{ start: 0, end: 2_000 }] },
+      expect.any(AbortSignal),
+    );
     expect(recording.audioBlob).toBe(edited);
     expect(recording.pendingAudioEdit).toBeUndefined();
     expect(recording.tracks?.find((track) => track.kind === "audio")?.mimeType).toBe("audio/ogg");

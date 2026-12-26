@@ -68,7 +68,7 @@ export const setScreenStream = ({ context, event }: EditorActionArgs): EditorCon
 interface ScreenRecorderEnqueue {
   spawnChild: (
     src: "screenRecording",
-    options: { id: string; input: ScreenRecordingInput },
+    options: { id: string; systemId: string; input: ScreenRecordingInput },
   ) => void;
   sendTo: (actor: string, event: RecorderControlEvent) => void;
   assign: (updater: Partial<EditorMachineContext>) => void;
@@ -90,6 +90,7 @@ export const startScreenRecorder = ({
   const micTrack = context.audio.mediaRecorder?.stream.getAudioTracks()[0]?.clone() ?? null;
   enqueue.spawnChild("screenRecording", {
     id: actorId,
+    systemId: actorId,
     input: {
       stream: context.screenStream,
       micTrack,

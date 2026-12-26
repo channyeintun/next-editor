@@ -1,5 +1,6 @@
 import type { Recording } from "../types";
 import type { EditorActionArgs, EditorMachineContext } from "./types";
+import { EDITOR_SYSTEM_IDS } from "./actorSystem";
 import type { AudioPlaybackEvent, AudioPlaybackInput } from "./audioActor";
 import type { TimelineEvent } from "./timelineMachine";
 import { allowedRecordingMediaUrl } from "../utils/mediaUrl";
@@ -63,7 +64,11 @@ export const getPlaybackAudioState = (recording: Recording | null): PlaybackAudi
 interface PlaybackAudioEnqueue {
   spawnChild: (
     src: "audioPlayback",
-    options: { id: "audioPlayer"; input: AudioPlaybackInput },
+    options: {
+      id: "audioPlayer";
+      systemId: typeof EDITOR_SYSTEM_IDS.audioPlayer;
+      input: AudioPlaybackInput;
+    },
   ) => void;
   sendTo: (actor: "audioPlayer", event: AudioPlaybackEvent) => void;
   assign: (updater: Partial<EditorMachineContext>) => void;
@@ -115,6 +120,7 @@ export const syncPlaybackAudio = (
   if (spawning) {
     enqueue.spawnChild("audioPlayback", {
       id: "audioPlayer",
+      systemId: EDITOR_SYSTEM_IDS.audioPlayer,
       input: {
         blob: audioState.blob,
         audioUrl: audioState.audioUrl,

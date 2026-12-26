@@ -85,9 +85,7 @@ export const selectNextEditorMetadata = (state: EditorMachineSnapshot) => {
  * lives only in this tab.
  */
 export const selectIsTakeInProgress = (state: EditorMachineSnapshot) =>
-  state.matches("startingRecording") ||
-  state.matches("recording") ||
-  state.matches("stoppingRecording");
+  state.hasTag("takeInProgress");
 
 // Playback state selectors
 export const selectIsPlaying = (state: EditorMachineSnapshot) =>

@@ -15,10 +15,8 @@ import { NextEditorActorContext } from "../NextEditorActorContext";
  * projecting and accepting writes while this holds, and reprojects once it no
  * longer does.
  */
-export function isWorkspaceOwnedByReplay(
-  snapshot: Pick<EditorMachineSnapshot, "matches">,
-): boolean {
-  return snapshot.matches("loading") || snapshot.matches("playback");
+export function isWorkspaceOwnedByReplay(snapshot: Pick<EditorMachineSnapshot, "hasTag">): boolean {
+  return snapshot.hasTag("replayOwnsWorkspace");
 }
 
 /**

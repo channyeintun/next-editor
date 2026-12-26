@@ -313,11 +313,10 @@ The tests that check the rule:
   with the recorder's own frame encoder, replays it into an editor that counts every write, and
   sends SET_EDITOR_REF a few moves after the machine starts waiting for it. Its cold resolve is
   what the recorder captured, so an encoder that drops a change fails it too. The walk
-  ([replayWalk.ts](../src/core/src/machine/testing/replayWalk.ts)) runs the real actions from
-  replayActions.ts on a context made by `createInitialContext`, with fake host hooks that record
-  what each track shows. For each event it takes the branch xstate takes and runs the exit, the
-  branch's actions and the entry, all read from the machine's own state nodes. So the cursor
-  rules above are tested as they are, not as a copy. Each track adapter only names its recording
+  ([replayWalk.ts](../src/core/src/machine/testing/replayWalk.ts)) uses the editor machine's
+  own transition function. XState chooses branches, resolves raised events and runs assignments
+  and replay actions in order. The host hooks record what each track shows, and the walk leaves
+  the clock, media and persistence inactive. Each track adapter only names its recording
   fields, the host hooks that show the track, and the cold resolve. A new trigger, or a new
   transition that resets replay cursors or hands the page over, must be added to the test's
   `Move` union and its walk, or the property cannot see it.

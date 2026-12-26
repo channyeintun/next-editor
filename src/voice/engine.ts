@@ -1,4 +1,4 @@
-import { createActor, type Actor } from "xstate";
+import { createActor, type Actor, type ActorOptions } from "xstate";
 import {
   VOICE_CAPABILITY_HEADER,
   type VoiceLimits,
@@ -14,7 +14,13 @@ import {
   type VoiceCoordinationConnection,
   type VoiceSocketFactory,
 } from "./client";
-import { voiceMachine, type VoiceClientErrorCode, type VoiceUnavailableReason } from "./machine";
+import {
+  VOICE_SYSTEM_ID,
+  voiceMachine,
+  type VoiceClientErrorCode,
+  type VoiceMachineEvent,
+  type VoiceUnavailableReason,
+} from "./machine";
 import type {
   VoiceMediaSession,
   VoiceMediaSessionConfig,
@@ -31,6 +37,8 @@ const RECONNECT_MAX_DELAY_MS = 8_000;
 export interface VoiceEngineOptions {
   roomId: string;
   collaborationSessionId: string;
+  /** Optional XState v5 inspector for the voice lifecycle machine. */
+  inspect?: ActorOptions<typeof voiceMachine>["inspect"];
 }
 
 // Every effectful dependency is injectable so lifecycle invariants are
@@ -104,10 +112,12 @@ export class VoiceEngine {
   constructor(options: VoiceEngineOptions, deps: VoiceEngineDeps) {
     this.options = options;
     this.deps = deps;
-    this.actor = createActor(voiceMachine);
+    this.actor = createActor(voiceMachine, {
+      systemId: VOICE_SYSTEM_ID,
+      inspect: options.inspect,
+    });
     this.uiState = this.buildUiState();
-    this.actor.subscribe(() => {
-      const snapshot = this.actor.getSnapshot();
+    this.actor.subscribe((snapshot) => {
       if (snapshot.value === "leaving" && !this.cleaningUp) {
         this.cleaningUp = true;
         this.performCleanup();
@@ -141,8 +151,16 @@ export class VoiceEngine {
     else this.actor.send({ type: "SET_UNAVAILABLE", reason });
   }
 
+  // An ignored command can leave us in its target state (e.g. JOIN while
+  // joining). Check before sending so it cannot start the same work twice.
+  private sendIfEnabled(event: VoiceMachineEvent): boolean {
+    if (this.disposed || !this.actor.getSnapshot().can(event)) return false;
+    this.actor.send(event);
+    return true;
+  }
+
   join(): void {
-    this.actor.send({ type: "JOIN", roomId: this.options.roomId });
+    if (!this.sendIfEnabled({ type: "JOIN", roomId: this.options.roomId })) return;
     if (this.actor.getSnapshot().value !== "joining") return;
     this.muteRevision = 0;
     this.openGeneration();
@@ -153,14 +171,14 @@ export class VoiceEngine {
   }
 
   retry(): void {
-    this.actor.send({ type: "RETRY" });
+    if (!this.sendIfEnabled({ type: "RETRY" })) return;
     if (this.actor.getSnapshot().value !== "joining") return;
     this.muteRevision = 0;
     this.openGeneration();
   }
 
   unmute(): void {
-    this.actor.send({ type: "UNMUTE" });
+    if (!this.sendIfEnabled({ type: "UNMUTE" })) return;
     if (this.actor.getSnapshot().value !== "unmuting") return;
     const media = this.media;
     if (!media) {
@@ -196,9 +214,7 @@ export class VoiceEngine {
   }
 
   mute(): void {
-    const before = this.actor.getSnapshot().value;
-    this.actor.send({ type: "MUTE" });
-    if (before !== "live" && before !== "unmuting" && before !== "reconnecting") return;
+    if (!this.sendIfEnabled({ type: "MUTE" })) return;
     this.media?.muteAndReleaseMicrophone();
     this.stopLocalDetector();
     this.sendMuteChanged(true);

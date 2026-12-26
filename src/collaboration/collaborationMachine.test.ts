@@ -1,6 +1,13 @@
-import { createActor } from "xstate";
+import { createActor, transition } from "xstate";
+import { getShortestPaths } from "xstate/graph";
 import { describe, expect, it } from "vite-plus/test";
-import { collaborationConnectionState, collaborationMachine } from "./collaborationMachine";
+import { summarizeMachineGraph } from "../core/src/machine/testing/machineGraph";
+import {
+  COLLABORATION_SYSTEM_ID,
+  collaborationConnectionState,
+  collaborationMachine,
+  type CollaborationMachineEvent,
+} from "./collaborationMachine";
 
 const SESSION_ID = "20000000-0000-4000-8000-000000000001";
 const ATTEMPT_ID = "30000000-0000-4000-8000-000000000001";
@@ -41,6 +48,45 @@ describe("collaborationMachine", () => {
     expect(actor.getSnapshot().value).toBe("connecting");
     actor.send({ type: "PROVIDER_OPEN", sessionId: SESSION_ID, attemptId: nextAttempt });
     expect(actor.getSnapshot().value).toBe("syncing");
+  });
+
+  it("reaches every state in the directed graph and returns to clean disconnected on LEAVE", () => {
+    const graph = summarizeMachineGraph(collaborationMachine);
+    expect(graph.deadEndLeafStateIds).toEqual([]);
+    expect(graph.leafStateIds).toHaveLength(6);
+
+    const nextAttempt = "30000000-0000-4000-8000-000000000002";
+    const events: CollaborationMachineEvent[] = [
+      { type: "CONNECT", sessionId: SESSION_ID, attemptId: ATTEMPT_ID },
+      { type: "PROVIDER_OPEN", sessionId: SESSION_ID, attemptId: ATTEMPT_ID },
+      { type: "SYNCED", sessionId: SESSION_ID, attemptId: ATTEMPT_ID },
+      { type: "DISCONNECTED", sessionId: SESSION_ID, attemptId: ATTEMPT_ID, message: "lost" },
+      { type: "FATAL_ERROR", sessionId: SESSION_ID, attemptId: ATTEMPT_ID, message: "fatal" },
+      { type: "RETRY", sessionId: SESSION_ID, attemptId: nextAttempt },
+      { type: "OFFLINE_CHANGES" },
+      { type: "CHANGES_FLUSHED" },
+    ];
+
+    const paths = getShortestPaths(collaborationMachine, {
+      events,
+      serializeState: (s) => JSON.stringify(s.value),
+    });
+    expect(graph.unreachableLeaves(paths.map(({ state }) => state.value))).toEqual([]);
+
+    for (const path of paths) {
+      const [left] = transition(collaborationMachine, path.state, { type: "LEAVE" });
+      expect(left.value).toBe("disconnected");
+      expect(left.context).toEqual({
+        sessionId: null,
+        attemptId: null,
+        hasOfflineChanges: false,
+        error: null,
+      });
+    }
+
+    const actor = createActor(collaborationMachine, { systemId: COLLABORATION_SYSTEM_ID }).start();
+    expect(actor.system.get(COLLABORATION_SYSTEM_ID)).toBe(actor);
+    actor.stop();
   });
 });
 

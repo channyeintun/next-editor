@@ -1,9 +1,33 @@
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
-import { createActor } from "xstate";
+import { createActor, setup, type InspectionEvent } from "xstate";
 import type { MouseCursorPosition } from "../types";
 import { IFRAME_INTERACTION_MESSAGE_TYPE } from "../utils/iframeInteractionProtocol";
 import { RECORDED_CURSOR_VISIBILITY_EVENT } from "../utils/recordedCursorVisibility";
-import { mouseTrackingActor } from "./mouseTrackingActor";
+import { mouseTrackingActor, type MouseTrackingEmit } from "./mouseTrackingActor";
+
+function startMouseTracker(
+  onMouseMove: (position: MouseCursorPosition) => void,
+  inspect?: (event: InspectionEvent) => void,
+) {
+  const parent = setup({
+    types: { events: {} as MouseTrackingEmit },
+    actors: { mouseTracking: mouseTrackingActor },
+  }).createMachine({
+    invoke: {
+      id: "mouseTracker",
+      src: "mouseTracking",
+    },
+    on: {
+      CAPTURE_FRAME: {
+        actions: ({ event }) => {
+          expect(event.isMouseMovement).toBe(true);
+          onMouseMove(event.mousePosition);
+        },
+      },
+    },
+  });
+  return createActor(parent, { inspect }).start();
+}
 
 function mockRect(
   element: Element,
@@ -122,7 +146,7 @@ describe("mouseTrackingActor", () => {
   it("looks the app root up once per pointer move", () => {
     const { line } = renderApp();
     const onMouseMove = vi.fn<(position: MouseCursorPosition) => void>();
-    const actor = createActor(mouseTrackingActor, { input: { onMouseMove } }).start();
+    const actor = startMouseTracker(onMouseMove);
     const querySelector = vi.spyOn(document, "querySelector");
     const querySelectorAll = vi.spyOn(document, "querySelectorAll");
 
@@ -144,12 +168,32 @@ describe("mouseTrackingActor", () => {
     actor.stop();
   });
 
+  it("relays CAPTURE_FRAME events from the mouseTracker child actor via sendBack", () => {
+    const { line } = renderApp();
+    const inspectedEvents: Array<Extract<InspectionEvent, { type: "@xstate.event" }>> = [];
+    const onMouseMove = vi.fn<(position: MouseCursorPosition) => void>();
+    const actor = startMouseTracker(onMouseMove, (event) => {
+      if (event.type === "@xstate.event" && event.event.type === "CAPTURE_FRAME") {
+        inspectedEvents.push(event);
+      }
+    });
+
+    line.dispatchEvent(
+      new MouseEvent(pointerMoveType, { clientX: 300, clientY: 200, bubbles: true }),
+    );
+
+    expect(inspectedEvents).toHaveLength(1);
+    expect(inspectedEvents[0]?.sourceRef).toBe(actor.getSnapshot().children.mouseTracker);
+    expect(inspectedEvents[0]?.actorRef).toBe(actor);
+    actor.stop();
+  });
+
   it("ignores a pointer move outside the app root", () => {
     renderApp();
     const outside = document.createElement("div");
     document.body.appendChild(outside);
     const onMouseMove = vi.fn<(position: MouseCursorPosition) => void>();
-    const actor = createActor(mouseTrackingActor, { input: { onMouseMove } }).start();
+    const actor = startMouseTracker(onMouseMove);
 
     outside.dispatchEvent(
       new MouseEvent(pointerMoveType, { clientX: 10, clientY: 10, bubbles: true }),
@@ -162,7 +206,7 @@ describe("mouseTrackingActor", () => {
   it("hides the cursor only when the pointer leaves the page", () => {
     const { line } = renderApp();
     const onMouseMove = vi.fn<(position: MouseCursorPosition) => void>();
-    const actor = createActor(mouseTrackingActor, { input: { onMouseMove } }).start();
+    const actor = startMouseTracker(onMouseMove);
 
     // The capture listener on the document also sees leaves from its elements,
     // and the body's when the pointer only moves below a short body.
@@ -182,7 +226,7 @@ describe("mouseTrackingActor", () => {
     renderApp();
     const iframe = renderFrame();
     const onMouseMove = vi.fn<(position: MouseCursorPosition) => void>();
-    const actor = createActor(mouseTrackingActor, { input: { onMouseMove } }).start();
+    const actor = startMouseTracker(onMouseMove);
 
     firePointer(getFrameDocument(iframe).body);
 
@@ -198,7 +242,7 @@ describe("mouseTrackingActor", () => {
     const button = frameDocument.createElement("button");
     frameDocument.body.appendChild(button);
     const onMouseMove = vi.fn<(position: MouseCursorPosition) => void>();
-    const actor = createActor(mouseTrackingActor, { input: { onMouseMove } }).start();
+    const actor = startMouseTracker(onMouseMove);
 
     // The frame's root also gets a mouseleave when the pointer only moves on
     // to the page, and its body when the pointer moves below a short body.
@@ -220,7 +264,7 @@ describe("mouseTrackingActor", () => {
   it("tracks an iframe added after the actor starts", async () => {
     renderApp();
     const onMouseMove = vi.fn<(position: MouseCursorPosition) => void>();
-    const actor = createActor(mouseTrackingActor, { input: { onMouseMove } }).start();
+    const actor = startMouseTracker(onMouseMove);
     const iframe = renderFrame();
     await flushMutations();
 
@@ -234,7 +278,7 @@ describe("mouseTrackingActor", () => {
     renderApp();
     const iframe = renderFrame();
     const onMouseMove = vi.fn<(position: MouseCursorPosition) => void>();
-    const actor = createActor(mouseTrackingActor, { input: { onMouseMove } }).start();
+    const actor = startMouseTracker(onMouseMove);
 
     iframe.dispatchEvent(new Event("load"));
     iframe.dispatchEvent(new Event("load"));
@@ -249,7 +293,7 @@ describe("mouseTrackingActor", () => {
     const iframe = renderFrame();
     const firstDocument = giveFrameDocument(iframe);
     const onMouseMove = vi.fn<(position: MouseCursorPosition) => void>();
-    const actor = createActor(mouseTrackingActor, { input: { onMouseMove } }).start();
+    const actor = startMouseTracker(onMouseMove);
 
     const nextDocument = giveFrameDocument(iframe);
     iframe.dispatchEvent(new Event("load"));
@@ -268,7 +312,7 @@ describe("mouseTrackingActor", () => {
     const iframe = renderFrame();
     const frameDocument = giveFrameDocument(iframe);
     const onMouseMove = vi.fn<(position: MouseCursorPosition) => void>();
-    const actor = createActor(mouseTrackingActor, { input: { onMouseMove } }).start();
+    const actor = startMouseTracker(onMouseMove);
 
     // jsdom does not load srcdoc, so the frame keeps its document; the actor
     // still sets the frame up again with new handlers. A load listener left from
@@ -287,7 +331,7 @@ describe("mouseTrackingActor", () => {
     const iframe = renderFrame();
     const frameDocument = giveFrameDocument(iframe);
     const onMouseMove = vi.fn<(position: MouseCursorPosition) => void>();
-    const actor = createActor(mouseTrackingActor, { input: { onMouseMove } }).start();
+    const actor = startMouseTracker(onMouseMove);
 
     firePointer(frameDocument.body);
     iframe.remove();
@@ -303,7 +347,7 @@ describe("mouseTrackingActor", () => {
     const iframe = renderFrame();
     const frameDocument = getFrameDocument(iframe);
     const onMouseMove = vi.fn<(position: MouseCursorPosition) => void>();
-    const actor = createActor(mouseTrackingActor, { input: { onMouseMove } }).start();
+    const actor = startMouseTracker(onMouseMove);
     const fireFrameEvents = () => {
       for (const type of pointerEventTypes) firePointer(frameDocument.body, type);
     };
@@ -324,7 +368,7 @@ describe("mouseTrackingActor", () => {
     const { line } = renderApp();
     const crossOriginFrame = renderCrossOriginFrame();
     const onMouseMove = vi.fn<(position: MouseCursorPosition) => void>();
-    const actor = createActor(mouseTrackingActor, { input: { onMouseMove } }).start();
+    const actor = startMouseTracker(onMouseMove);
     const firePageEvents = () => {
       for (const type of pointerEventTypes) firePointer(line, type);
       fireMouseLeave(document.documentElement);
@@ -350,7 +394,7 @@ describe("mouseTrackingActor", () => {
     renderApp();
     const iframe = renderCrossOriginFrame();
     const onMouseMove = vi.fn<(position: MouseCursorPosition) => void>();
-    const actor = createActor(mouseTrackingActor, { input: { onMouseMove } }).start();
+    const actor = startMouseTracker(onMouseMove);
 
     postFrameMove(iframe, { clientX: Number.NaN, clientY: 48 });
     postFrameMove(iframe, { clientX: 64, clientY: Number.POSITIVE_INFINITY });
@@ -367,7 +411,7 @@ describe("mouseTrackingActor", () => {
     renderApp();
     const iframe = renderCrossOriginFrame();
     const onMouseMove = vi.fn<(position: MouseCursorPosition) => void>();
-    const actor = createActor(mouseTrackingActor, { input: { onMouseMove } }).start();
+    const actor = startMouseTracker(onMouseMove);
 
     postFrameMove(iframe, {
       clientX: 64,
@@ -391,7 +435,7 @@ describe("mouseTrackingActor", () => {
       const { line } = renderApp();
       const frameDocument = getFrameDocument(renderFrame());
       const onMouseMove = vi.fn<(position: MouseCursorPosition) => void>();
-      const actor = createActor(mouseTrackingActor, { input: { onMouseMove } }).start();
+      const actor = startMouseTracker(onMouseMove);
       const fireMouseEvents = () => {
         for (const type of ["mousemove", "mousedown", "mouseup"]) {
           firePointer(line, type);

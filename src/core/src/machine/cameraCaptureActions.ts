@@ -1,5 +1,6 @@
 import type { RecordingCameraSource } from "../types";
 import type { EditorActionArgs, EditorContextUpdate, EditorMachineContext } from "./types";
+import { EDITOR_SYSTEM_IDS } from "./actorSystem";
 import type { CameraRecordingInput } from "./cameraActor";
 import type { RecorderControlEvent } from "./recorderControl";
 import { getRecorderStartOffsetMs } from "./recordingSession";
@@ -69,7 +70,11 @@ export const setCameraRecordingEnabled = ({
 interface CameraRecorderEnqueue {
   spawnChild: (
     src: "cameraRecording",
-    options: { id: "cameraRecorder"; input: CameraRecordingInput },
+    options: {
+      id: "cameraRecorder";
+      systemId: typeof EDITOR_SYSTEM_IDS.cameraRecorder;
+      input: CameraRecordingInput;
+    },
   ) => void;
   sendTo: (actor: "cameraRecorder", event: RecorderControlEvent) => void;
   assign: (updater: Partial<EditorMachineContext>) => void;
@@ -84,6 +89,7 @@ export const startCameraRecorder = ({
   // Spawn, not invoke: conditional on enableCameraRecording.
   enqueue.spawnChild("cameraRecording", {
     id: "cameraRecorder",
+    systemId: EDITOR_SYSTEM_IDS.cameraRecorder,
     input: {},
   });
   enqueue.sendTo("cameraRecorder", { type: "START" });

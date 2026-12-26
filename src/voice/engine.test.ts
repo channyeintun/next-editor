@@ -284,6 +284,17 @@ function deferPublishes(media: MockMediaSession): DeferredPublish[] {
 }
 
 describe("voice engine join", () => {
+  it("ignores another join or retry while the first socket is opening", () => {
+    const harness = createHarness();
+    harness.engine.join();
+    harness.engine.join();
+    harness.engine.retry();
+    expect(harness.sockets).toHaveLength(1);
+    sendReady(harness.sockets[0]);
+    sendSnapshot(harness.sockets[0], [selfParticipant()]);
+    expect(harness.engine.getUiState().state).toBe("listening");
+  });
+
   it("joins in listening mode without acquiring the microphone", () => {
     const harness = createHarness();
     harness.engine.join();
@@ -338,6 +349,7 @@ describe("voice engine unmute/mute", () => {
   it("publishes once on unmute and reports live with a mute-changed frame", async () => {
     const harness = createHarness();
     await joinListening(harness);
+    harness.engine.unmute();
     harness.engine.unmute();
     expect(harness.engine.getUiState().state).toBe("unmuting");
     await flush();

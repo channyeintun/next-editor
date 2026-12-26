@@ -1,4 +1,4 @@
-import { fromCallback, type EventObject } from "xstate";
+import type { EventObject, NonReducibleUnknown } from "xstate";
 import type { MouseCursorPosition } from "../cursor";
 import {
   createCursorPositionFromClientPoint,
@@ -8,23 +8,26 @@ import {
   isRecordedCursorVisibilityDetail,
   RECORDED_CURSOR_VISIBILITY_EVENT,
 } from "../utils/recordedCursorVisibility";
+import { fromTypedCallback } from "./fromTypedCallback";
 import { startIframeCursorTracking } from "./iframeCursorTracking";
+import type { CaptureFrameEvent } from "./types";
 
 // ============================================================================
 // Mouse Tracking Actor
 //
 // A long-lived xstate callback actor that watches pointer movement across the
 // host document and every preview iframe, normalizes each point to the
-// recording root's coordinate space, and reports it via `input.onMouseMove`.
+// recording root's coordinate space, and relays it to its parent via `sendBack`.
 // The preview iframes are tracked by `startIframeCursorTracking`
 // (iframeCursorTracking.ts), which reports their points in page coordinates.
 // Every host listener is added with an AbortSignal, so the returned cleanup
 // removes them all by aborting, after disposing of the iframe tracking.
 // ============================================================================
 
-interface MouseTrackingInput {
-  onMouseMove: (pos: MouseCursorPosition) => void;
-}
+export type MouseTrackingEmit = CaptureFrameEvent & {
+  isMouseMovement: true;
+  mousePosition: MouseCursorPosition;
+};
 
 /**
  * True only when the pointer actually left the page.
@@ -70,103 +73,113 @@ function getPointerPressure(event: MouseEvent): number | undefined {
 // would say so more precisely but does not satisfy xstate's actor-logic constraint.
 type MouseTrackingEvent = EventObject;
 
-export const mouseTrackingActor = fromCallback<MouseTrackingEvent, MouseTrackingInput>(
-  ({ input }) => {
-    let forceRecordedCursorHidden = false;
-    const supportsPointerEvents = typeof window !== "undefined" && "PointerEvent" in window;
-    // Move, down and up. A browser without pointer events sends the mouse events.
-    const pointerEventTypes = supportsPointerEvents
-      ? (["pointermove", "pointerdown", "pointerup"] as const)
-      : (["mousemove", "mousedown", "mouseup"] as const);
-    // Aborting it removes the host document and window listeners.
-    const lifetime = new AbortController();
+export const mouseTrackingActor = fromTypedCallback<
+  MouseTrackingEvent,
+  NonReducibleUnknown,
+  MouseTrackingEmit
+>(({ sendBack }) => {
+  let forceRecordedCursorHidden = false;
+  const supportsPointerEvents = typeof window !== "undefined" && "PointerEvent" in window;
+  // Move, down and up. A browser without pointer events sends the mouse events.
+  const pointerEventTypes = supportsPointerEvents
+    ? (["pointermove", "pointerdown", "pointerup"] as const)
+    : (["mousemove", "mousedown", "mouseup"] as const);
+  // Aborting it removes the host document and window listeners.
+  const lifetime = new AbortController();
 
-    // Each handler looks the root up once and passes it on as `rootElement`.
-    // Without it createCursorPositionFromClientPoint finds the root again by
-    // itself, and this runs on every pointer event, ahead of the machine's frame
-    // throttle.
-    const getRootElement = (): Element | null => findCursorReplayRoot(document);
+  const reportMousePosition = (mousePosition: MouseCursorPosition) => {
+    sendBack({
+      type: "CAPTURE_FRAME",
+      isMouseMovement: true,
+      mousePosition,
+    });
+  };
 
-    const handlePointerEvent = (e: MouseEvent) => {
-      const rootElement = getRootElement();
-      if (rootElement && e.target instanceof Node && !rootElement.contains(e.target)) {
-        return;
-      }
+  // Each handler looks the root up once and passes it on as `rootElement`.
+  // Without it createCursorPositionFromClientPoint finds the root again by
+  // itself, and this runs on every pointer event, ahead of the machine's frame
+  // throttle.
+  const getRootElement = (): Element | null => findCursorReplayRoot(document);
 
-      input.onMouseMove(
-        createCursorPositionFromClientPoint({
-          clientX: e.clientX,
-          clientY: e.clientY,
-          visible: !forceRecordedCursorHidden,
-          flags: getPointerFlags(e),
-          angle: getPointerAngle(e),
-          pressure: getPointerPressure(e),
-          eventTarget: e.target,
-          rootElement,
-        }),
-      );
-    };
+  const handlePointerEvent = (e: MouseEvent) => {
+    const rootElement = getRootElement();
+    if (rootElement && e.target instanceof Node && !rootElement.contains(e.target)) {
+      return;
+    }
 
-    const handleMouseLeave = (event: Event) => {
-      if (!isPageBoundaryLeave(event, document)) return;
-      input.onMouseMove({ x: 0, y: 0, visible: false });
-    };
-
-    const handleRecordedCursorVisibility = (event: Event) => {
-      if (!(event instanceof CustomEvent) || !isRecordedCursorVisibilityDetail(event.detail)) {
-        return;
-      }
-
-      forceRecordedCursorHidden = !event.detail.visible;
-      input.onMouseMove(
-        createCursorPositionFromClientPoint({
-          clientX: event.detail.x,
-          clientY: event.detail.y,
-          visible: event.detail.visible,
-          eventTarget:
-            typeof document.elementFromPoint === "function"
-              ? document.elementFromPoint(event.detail.x, event.detail.y)
-              : null,
-          rootElement: getRootElement(),
-        }),
-      );
-    };
-
-    // Set the preview iframes up first, then the host listeners.
-    const stopIframeTracking = startIframeCursorTracking({
-      pointerEventTypes,
-      readPointer: (e) => ({
+    reportMousePosition(
+      createCursorPositionFromClientPoint({
+        clientX: e.clientX,
+        clientY: e.clientY,
+        visible: !forceRecordedCursorHidden,
         flags: getPointerFlags(e),
         angle: getPointerAngle(e),
         pressure: getPointerPressure(e),
+        eventTarget: e.target,
+        rootElement,
       }),
-      onPoint: ({ iframe, ...point }) =>
-        input.onMouseMove(
-          createCursorPositionFromClientPoint({
-            ...point,
-            visible: !forceRecordedCursorHidden,
-            targetElement: iframe,
-            rootElement: getRootElement(),
-          }),
-        ),
-    });
-    for (const type of pointerEventTypes) {
-      document.addEventListener(type, handlePointerEvent, {
-        capture: true,
-        signal: lifetime.signal,
-      });
+    );
+  };
+
+  const handleMouseLeave = (event: Event) => {
+    if (!isPageBoundaryLeave(event, document)) return;
+    reportMousePosition({ x: 0, y: 0, visible: false });
+  };
+
+  const handleRecordedCursorVisibility = (event: Event) => {
+    if (!(event instanceof CustomEvent) || !isRecordedCursorVisibilityDetail(event.detail)) {
+      return;
     }
-    document.addEventListener("mouseleave", handleMouseLeave, {
+
+    forceRecordedCursorHidden = !event.detail.visible;
+    reportMousePosition(
+      createCursorPositionFromClientPoint({
+        clientX: event.detail.x,
+        clientY: event.detail.y,
+        visible: event.detail.visible,
+        eventTarget:
+          typeof document.elementFromPoint === "function"
+            ? document.elementFromPoint(event.detail.x, event.detail.y)
+            : null,
+        rootElement: getRootElement(),
+      }),
+    );
+  };
+
+  // Set the preview iframes up first, then the host listeners.
+  const stopIframeTracking = startIframeCursorTracking({
+    pointerEventTypes,
+    readPointer: (e) => ({
+      flags: getPointerFlags(e),
+      angle: getPointerAngle(e),
+      pressure: getPointerPressure(e),
+    }),
+    onPoint: ({ iframe, ...point }) =>
+      reportMousePosition(
+        createCursorPositionFromClientPoint({
+          ...point,
+          visible: !forceRecordedCursorHidden,
+          targetElement: iframe,
+          rootElement: getRootElement(),
+        }),
+      ),
+  });
+  for (const type of pointerEventTypes) {
+    document.addEventListener(type, handlePointerEvent, {
       capture: true,
       signal: lifetime.signal,
     });
-    window.addEventListener(RECORDED_CURSOR_VISIBILITY_EVENT, handleRecordedCursorVisibility, {
-      signal: lifetime.signal,
-    });
+  }
+  document.addEventListener("mouseleave", handleMouseLeave, {
+    capture: true,
+    signal: lifetime.signal,
+  });
+  window.addEventListener(RECORDED_CURSOR_VISIBILITY_EVENT, handleRecordedCursorVisibility, {
+    signal: lifetime.signal,
+  });
 
-    return () => {
-      stopIframeTracking();
-      lifetime.abort();
-    };
-  },
-);
+  return () => {
+    stopIframeTracking();
+    lifetime.abort();
+  };
+});

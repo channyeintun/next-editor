@@ -1,5 +1,7 @@
 import { assign, setup } from "xstate";
 
+export const COLLABORATION_SYSTEM_ID = "collaboration" as const;
+
 export type CollaborationConnectionState =
   | "disconnected"
   | "connecting"
@@ -91,7 +93,7 @@ export const collaborationMachine = setup({
     reset: assign(() => initialContext),
   },
 }).createMachine({
-  id: "collaboration",
+  id: COLLABORATION_SYSTEM_ID,
   initial: "disconnected",
   context: initialContext,
   on: {

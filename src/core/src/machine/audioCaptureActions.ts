@@ -5,6 +5,7 @@ import type {
   EditorMachineContext,
   EditorMachineEvent,
 } from "./types";
+import { EDITOR_SYSTEM_IDS } from "./actorSystem";
 import type { AudioPlaybackEvent, AudioPlaybackInput, AudioRecordingInput } from "./audioActor";
 import type { RecorderControlEvent } from "./recorderControl";
 
@@ -90,7 +91,11 @@ interface MicrophoneRecorderEnqueue {
   stopChild: (actor: "audioRecorder") => void;
   spawnChild: (
     src: "audioRecording",
-    options: { id: "audioRecorder"; input: AudioRecordingInput },
+    options: {
+      id: "audioRecorder";
+      systemId: typeof EDITOR_SYSTEM_IDS.audioRecorder;
+      input: AudioRecordingInput;
+    },
   ) => void;
   sendTo: (actor: "audioRecorder", event: RecorderControlEvent) => void;
   assign: (updater: Partial<EditorMachineContext>) => void;
@@ -108,6 +113,7 @@ export const startMicrophoneRecorder = ({
   // AUDIO_RECORDING_STOPPED event arrives after leaving this state.
   enqueue.spawnChild("audioRecording", {
     id: "audioRecorder",
+    systemId: EDITOR_SYSTEM_IDS.audioRecorder,
     input: { deviceId: context.microphoneDeviceId ?? undefined },
   });
   enqueue.sendTo("audioRecorder", { type: "START" });
@@ -143,7 +149,11 @@ export const prepareExternalAudioRecording = ({
 interface RecordingAudioPlayerEnqueue {
   spawnChild: (
     src: "audioPlayback",
-    options: { id: "recordingAudioPlayer"; input: AudioPlaybackInput },
+    options: {
+      id: "recordingAudioPlayer";
+      systemId: typeof EDITOR_SYSTEM_IDS.recordingAudioPlayer;
+      input: AudioPlaybackInput;
+    },
   ) => void;
   sendTo: (actor: "recordingAudioPlayer", event: AudioPlaybackEvent) => void;
 }
@@ -158,6 +168,7 @@ export const startExternalAudioPlayback = ({
 
   enqueue.spawnChild("audioPlayback", {
     id: "recordingAudioPlayer",
+    systemId: EDITOR_SYSTEM_IDS.recordingAudioPlayer,
     input: {
       blob: audioBlob,
       volume: context.timeline.volume,

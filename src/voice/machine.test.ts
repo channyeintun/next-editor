@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vite-plus/test";
-import { createActor } from "xstate";
-import { voiceMachine, type VoiceMachineEvent } from "./machine";
+import { createActor, transition } from "xstate";
+import { getShortestPaths } from "xstate/graph";
+import { summarizeMachineGraph } from "../core/src/machine/testing/machineGraph";
+import { VOICE_SYSTEM_ID, voiceMachine, type VoiceMachineEvent } from "./machine";
 
 const ROOM_ID = "0d5f4c72-9a3b-4c1d-8e2f-6a7b8c9d0e1f";
 
@@ -155,5 +157,58 @@ describe("voice machine cleanup invariants", () => {
     expect(actor.getSnapshot().value).toBe("leaving");
     actor.send({ type: "CLEANUP_DONE" });
     expect(actor.getSnapshot().value).toBe("idle");
+  });
+
+  it("reaches every voice state and releases the room and microphone intent on leave", () => {
+    const graph = summarizeMachineGraph(voiceMachine);
+    expect(graph.deadEndLeafStateIds).toEqual([]);
+    expect(graph.leafStateIds).toHaveLength(9);
+
+    const events: VoiceMachineEvent[] = [
+      { type: "SET_AVAILABLE" },
+      { type: "SET_UNAVAILABLE", reason: "no-room" },
+      { type: "JOIN", roomId: ROOM_ID },
+      { type: "READY" },
+      { type: "UNMUTE" },
+      { type: "MUTE" },
+      { type: "PUBLISHED" },
+      { type: "UNMUTE_FAILED", code: "microphone-unavailable" },
+      { type: "TRANSPORT_LOST" },
+      { type: "TRANSPORT_RECOVERED", publishing: true },
+      { type: "TRANSPORT_RECOVERED", publishing: false },
+      { type: "FAIL", code: "internal" },
+      { type: "RETRY" },
+      { type: "LEAVE" },
+      { type: "CLEANUP_DONE" },
+    ];
+
+    const paths = getShortestPaths(voiceMachine, {
+      events,
+      serializeState: (s) =>
+        JSON.stringify({
+          value: s.value,
+          hasUnavailableReason: s.context.unavailableReason !== null,
+        }),
+    });
+
+    expect(graph.unreachableLeaves(paths.map(({ state }) => state.value))).toEqual([]);
+
+    for (const { state } of paths) {
+      if (state.matches("idle") || state.matches("unavailable")) continue;
+      const leaving = state.matches("leaving")
+        ? state
+        : transition(voiceMachine, state, { type: "LEAVE" })[0];
+      expect(leaving.value).toBe("leaving");
+      const [cleaned] = transition(voiceMachine, leaving, { type: "CLEANUP_DONE" });
+      expect(cleaned.value).toBe(
+        leaving.context.unavailableReason !== null ? "unavailable" : "idle",
+      );
+      expect(cleaned.context.roomId).toBeNull();
+      expect(cleaned.context.wantsMicrophone).toBe(false);
+    }
+
+    const actor = createActor(voiceMachine, { systemId: VOICE_SYSTEM_ID }).start();
+    expect(actor.system.get(VOICE_SYSTEM_ID)).toBe(actor);
+    actor.stop();
   });
 });

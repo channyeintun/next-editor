@@ -1,4 +1,12 @@
-import { setup, assign, fromCallback, sendParent, enqueueActions } from "xstate";
+import {
+  setup,
+  assign,
+  sendParent,
+  enqueueActions,
+  type EventObject,
+  type NonReducibleUnknown,
+} from "xstate";
+import { fromTypedCallback } from "./fromTypedCallback";
 import {
   normalizePlaybackSpeed,
   normalizeTimelineDuration,
@@ -30,6 +38,8 @@ export type TimelineEvent =
   | { type: "SET_DURATION"; duration: number }
   | { type: "SET_SPEED"; speed: number };
 
+type TickerEvent = { type: "PULSE" };
+
 /** Moves the playhead to `time`, clamped to the timeline; the clock counts on from there. */
 const seekTimeline = (context: TimelineContext, time: number) => {
   const currentTime = normalizeTimelineTime(time, context.duration, context.currentTime);
@@ -51,11 +61,11 @@ const clockPosition = (context: TimelineContext) =>
 export const timelineMachine = setup({
   types: {
     context: {} as TimelineContext,
-    events: {} as TimelineEvent | { type: "PULSE" },
+    events: {} as TimelineEvent | TickerEvent,
     input: {} as { duration: number; speed: number; startPosition: number },
   },
   actors: {
-    ticker: fromCallback(({ sendBack }) => {
+    ticker: fromTypedCallback<EventObject, NonReducibleUnknown, TickerEvent>(({ sendBack }) => {
       let animationFrameId: number | null = null;
       let active = true;
       const tick = () => {

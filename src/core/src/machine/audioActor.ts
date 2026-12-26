@@ -1,5 +1,7 @@
 import type { ActorRefFrom } from "xstate";
+import { EDITOR_SYSTEM_IDS, getEditorSystemActor } from "./actorSystem";
 import { fromTypedCallback } from "./fromTypedCallback";
+import type { NarrationLoadEvent } from "./narrationLoadActor";
 import { openMicrophone } from "./microphone";
 import {
   RECORDER_TIMESLICE_MS,
@@ -372,7 +374,7 @@ export const audioPlaybackActor = fromTypedCallback<
   AudioPlaybackInput,
   AudioPlaybackEmit,
   NarrationLoadEmitted
->(({ sendBack, receive, emit, input }) => {
+>(({ sendBack, receive, emit, input, self, system }) => {
   let disposed = false;
   const startOffsetMs = normalizeNonNegativeTime(input.startOffsetMs ?? 0);
   let requestedPlay = false;
@@ -493,14 +495,22 @@ export const audioPlaybackActor = fromTypedCallback<
   let dataArrivals = 0;
   // PLAY came while a warm-up ran: the wait that follows is the same download.
   let warmUpBecomesWait = false;
+  const sendToNarrationLoad = (event: NarrationLoadEvent) => {
+    // The same logic also plays a guide track during a take. Only the
+    // registered replay player may update this recording's progress.
+    if (system.get(EDITOR_SYSTEM_IDS.audioPlayer) !== self) return;
+    getEditorSystemActor(system, EDITOR_SYSTEM_IDS.narrationLoad)?.send(event);
+  };
   const emitNarrationLoad = (stage: NarrationLoadFacts["stage"]) => {
-    emit({
+    const emitted: NarrationLoadEmitted = {
       type: "NARRATION_LOAD",
       stage,
       readyState: audio.readyState,
       bufferedAheadSeconds: bufferedAheadSeconds(),
       dataArrivals,
-    });
+    };
+    sendToNarrationLoad(emitted);
+    emit(emitted);
   };
 
   // Whether the sound the lesson waited for is playing. A wait also ends when there is
@@ -769,6 +779,7 @@ export const audioPlaybackActor = fromTypedCallback<
         }
         // A new `src` starts the element over: put it back where the timeline is.
         loadSource(source);
+        sendToNarrationLoad({ type: "RESET" });
         audio.currentTime = targetSeconds();
         // A narration that was to be warmed up is warmed up from where it is now.
         if (warmRequested && !playedOnce) beginWarmUp();

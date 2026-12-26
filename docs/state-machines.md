@@ -15,14 +15,14 @@ update loop.
 | `editorMachine` (XState machine)   | Async orchestration | The timeline: recording/playback state, frames, cursor/preview/slide/workspace/runtime event streams, replay cursors, audio/camera  |
 | React contexts                     | Wiring/transport    | No durable state — an Actions context plus Metadata/Playback selector hooks (render perf), domain adapters, and panel-local UI only |
 
-A fourth, self-contained machine exists outside this table: the collaboration
-voice machine (`src/voice/machine.ts`), an XState machine owned by the
-`VoiceEngine` (not by React) that models the voice-chat lifecycle
-(`idle → joining → listening → unmuting → live`, plus reconnect/failed/leaving
-paths). All media side effects live in the engine; `CollaborationVoiceContext`
-only subscribes to its snapshots. See
-`docs/live-collaboration-voice-cloudflare-realtime-sfu.md` §9 for the full
-state model and its cleanup invariants.
+Collaboration runs two independent XState systems. `CollaborationRoomProvider`
+owns the connection machine in `src/collaboration/collaborationMachine.ts`.
+`VoiceEngine` owns the voice lifecycle in `src/voice/machine.ts` and manages
+its sockets, media sessions and microphone. It checks `snapshot.can(event)`
+before acting on join, retry, mute and unmute commands. A second join while the
+first socket opens leaves the state at `joining` and must not open another socket.
+See `docs/live-collaboration-voice-cloudflare-realtime-sfu.md` §9 for cleanup
+invariants.
 
 ### Who owns `project` / `activeFilePath`
 
@@ -177,6 +177,16 @@ handler of its own for them:
 
 ## Core States
 
+Two typed [state tags](https://stately.ai/docs/xstate/v5/tags) group states that
+share a policy. Nested states inherit the tag of their parent.
+
+- `takeInProgress` covers `startingRecording`, `recording` (including pause)
+  and `stoppingRecording`. The leave-page warning ends when finalization finishes.
+- `replayOwnsWorkspace` covers `loading` and all of `playback`. It keeps
+  collaboration writes separate from replay even while the viewer is paused.
+
+Use `matches` for a specific state such as `playback.playing.buffering`.
+
 ### `idle`
 
 No recording or playback is active.
@@ -226,7 +236,13 @@ This is a drain state, not a second recording mode.
 
 ### `loading`
 
-An invoked `loadRecording` actor (`loadRecordingActor.ts`; a promise actor, not a spawned child) normalizes the recording:
+The `recordingLoader` promise actor in `loadRecordingActor.ts` runs for the
+lifetime of `loading`. Unloading or replacing a recording aborts the actor.
+Its signal cancels pending metadata listeners and their timer, releases the
+object URL, and stops further audio processing. Web Audio cannot interrupt a
+decode already running, so the decoder checks the signal before and after it.
+
+The loader normalizes the recording.
 
 - computes exact duration from the audio blob via `measureAudioDurationSeconds` (an offline decode) when finalized non-external audio is present (avoids trailing silence from wall-clock overhead); when it has just applied a `pendingAudioEdit`, `editRecordedAudio` returns the edited samples' length and the file it encoded is not decoded again. The encoder behind an edit (`utils/audioEdit.ts`, with the Ogg/Opus muxer and the WAV encoder) is imported dynamically, only for a take that has an edit to apply; the edit's shape and `hasAudioEdit` live in `utils/audioEditSpec.ts`
 - `onDone` passes the actor's typed output to `setRecording` and transitions to `playback.ready`
@@ -241,7 +257,9 @@ recorder the finalize watchdog overtook, as `playback`'s `UNLOAD` and `LOAD_RECO
 
 ### `playback`
 
-Playback is a compound state with `ready`, `playing`, `paused`, and `ended` substates. It invokes the `timeline` child actor (`timelineActor`) for the whole compound state's lifetime.
+Playback has `ready`, `playing`, `paused`, and `ended` substates. Its two invoked
+children, `timelineActor` and `narrationLoadActor`, survive transitions between
+substates. Both stop when the recording is unloaded or replaced.
 
 The parent `playback` state also handles `APPEND_RECORDING_DELTA`, `EXTEND_RECORDING`, `TICK`, `SEEK`, `SET_SPEED`, `SET_VOLUME`, `WORKSPACE_EVENT`, `STOP`, `UNLOAD`, `PRESERVE_LEARNER_WORKSPACE`, `RESTORE_LEARNER_WORKSPACE`, and `LOAD_RECORDING` (re-entering `loading` for an unrelated file import while a recording is open) — which is what makes copy-bounded progressive streaming and mid-session recording swaps possible. `playing`, `paused` and `ended` override some of these (`WORKSPACE_EVENT` pauses `playing`; `paused` and `ended` take a stray `TICK` and do nothing with it, since the viewer owns the workspace there; `paused` and `ended` have their own `SEEK`).
 
@@ -301,7 +319,19 @@ The microphone, camera and screen recorders all take `RecorderControlEvent` (`ST
 
 - Plays the narration through an `HTMLAudioElement`, from the recording's published `audioUrl` or else its audio blob, following the timeline through `SEEK` and a periodic `SYNC` (at most every `PLAYBACK_AUDIO_SYNC_INTERVAL_MS` while playing).
 - Emits role-specific `AUDIO_PLAYBACK_READY`, `AUDIO_PLAYBACK_FINISHED`, and `AUDIO_PLAYBACK_ERROR` events so media completion cannot be mistaken for timeline completion, and `AUDIO_PLAYBACK_STALLED` / `AUDIO_PLAYBACK_RESUMED` while it is asked to play and has no sound to give.
-- Is spawned once per loaded recording through `syncPlaybackAudio` in `playbackActors.ts` (`playbackAudioSpawned` context flag): on entering playback (`spawnPlaybackAudio`) when the recording already has audio, or lazily when streamed audio first arrives (`syncStreamedRecordingGrowth`, `startPlaybackActors`).
+- Is spawned once per loaded recording through `syncPlaybackAudio` in `playbackActors.ts` (`playbackAudioSpawned` context flag, `systemId: "audioPlayer"`): on entering playback (`spawnPlaybackAudio`) when the recording already has audio, or lazily when streamed audio first arrives (`syncStreamedRecordingGrowth`, `startPlaybackActors`).
+- Sends `NARRATION_LOAD` to the sibling registered under `narrationLoad` before
+  emitting the same event to direct listeners. The player used during a take
+  never updates the replay's progress.
+
+### Narration load actor (`narrationLoadActor`)
+
+`narrationLoadActor.ts` uses `fromTransition` to keep the latest loading facts
+in a snapshot. `useNarrationLoad` subscribes with `useSelector`, so even a
+component mounted after warm-up sees the current progress. Repeated readings
+keep the same object. Changing the source resets the facts, and a new recording
+starts with a fresh actor. The editor processes only stall and resume events
+for the hold, keeping download progress off the replay path.
 
 ### Screen recording actor (`screenRecordingActor`)
 
@@ -311,8 +341,41 @@ The microphone, camera and screen recorders all take `RecorderControlEvent` (`ST
 
 ### Mouse tracking actor (`mouseTrackingActor`)
 
-- Invoked only while `recording`; forwards live mouse positions into `CAPTURE_FRAME` events for cursor sampling.
+- Invoked only while `recording` (`id: "mouseTracker"`, `systemId: "mouseTracker"`); built with `fromTypedCallback` and relays live mouse positions back to the parent machine via `sendBack` as `CAPTURE_FRAME` (`isMouseMovement: true`) events for cursor sampling.
 - Tracks preview iframes through `startIframeCursorTracking` (`iframeCursorTracking.ts`): same-origin frames by listeners on their documents, cross-origin frames by the injected script's postMessage. It reports each point in page coordinates, and the actor maps it to the recording root.
+
+## Actor systems and diagnostics
+
+`actorSystem.ts` names the editor root and its shared children. A local child
+ID is used for parent commands. A [system ID](https://stately.ai/docs/xstate/v5/system)
+also lets siblings find one another. Each screen recorder keeps its own
+`screenRecorder-N` ID because finalizing one capture can overlap the next.
+The timeline's private ticker only communicates with its parent.
+
+To inspect the editor, room or voice system, pass `inspect` to
+`NextEditorProvider`, `CollaborationRoomProvider` or `VoiceEngine` at creation,
+or attach to a running actor and unsubscribe when finished.
+
+```ts
+import { createActorSystemInspector } from "./src/core/src/machine/inspection";
+
+const inspector = createActorSystemInspector({ maxEntries: 128 });
+const subscription = inspector.attach(editorActor);
+// Exercise the editor, then read inspector.getEntries() and inspector.getActors().
+subscription.unsubscribe();
+```
+
+The inspector keeps bounded summaries of events and actors. It omits action
+details, `PULSE`, `TICK`, `SYNC` and mouse-only captures by default. An optional
+`forward` observer receives the original events that pass the filter, including
+their payloads. Inspection is off by default.
+
+The [graph tests](../src/core/src/machine/machineGraph.test.ts) use
+[`xstate/graph`](https://stately.ai/docs/xstate/v5/graph) to compare the
+declared leaves with states reached by representative events. Editor paths
+use pure transitions so branches can invoke the same system IDs independently.
+The tests also check timeline bounds and narration progress. Collaboration and
+voice test their own paths and cleanup on leave.
 
 ## Replay Cursors In Context
 
@@ -357,10 +420,10 @@ the download survives the extend.
 | Editor               | `SET_EDITOR_REF`                                                                                                                                                                                                                                            |
 | Child actors         | `AUDIO_RECORDING_*`, `AUDIO_PLAYBACK_*`, `CAMERA_*`, `SCREEN_*`                                                                                                                                                                                             |
 
-The `AUDIO_*`, `CAMERA_*` and `SCREEN_*` members are not declared in `types.ts`. `EditorMachineEvent`
-includes each actor's own union (`AudioRecordingEmit`, `AudioPlaybackEmit`, `CameraRecordingEmit`,
-`ScreenRecordingEmit`), and the actors are built with `fromTypedCallback`, which checks every
-`sendBack` call against that union. xstate's own `fromCallback` leaves `sendBack` untyped.
+`EditorMachineEvent` includes the audio, camera and screen actors' event unions.
+The mouse tracker sends a narrower `CaptureFrameEvent` with a required position.
+`fromTypedCallback` checks each actor's `sendBack` calls, including the timeline
+ticker's `PULSE`. The emitted events consumed with `.on()` have a separate type.
 
 ## Guards
 

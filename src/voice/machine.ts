@@ -1,6 +1,8 @@
 import { assign, setup } from "xstate";
 import type { VoiceErrorCode } from "./protocol";
 
+export const VOICE_SYSTEM_ID = "collaborationVoice" as const;
+
 // Deterministic lifecycle model for the collaboration voice client. All
 // side effects (sockets, WebRTC, microphone, sinks) live in the voice
 // engine; the machine only decides which transitions are legal so cleanup
@@ -101,7 +103,7 @@ export const voiceMachine = setup({
     })),
   },
 }).createMachine({
-  id: "collaborationVoice",
+  id: VOICE_SYSTEM_ID,
   initial: "unavailable",
   context: initialContext,
   states: {
