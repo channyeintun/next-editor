@@ -20,7 +20,17 @@ export function warmProcessScript(): void {
   if (BUILD_ID) warm(PROCESS_SCRIPT_PATH);
 }
 
-/** Vite loads large ES modules at startup. Small programs need no rewriter. */
+const PREPARE_PACKAGES = ["vite", "vitest"];
+
+function hasPreparePackage(dependencies: unknown): boolean {
+  return (
+    dependencies !== null &&
+    typeof dependencies === "object" &&
+    PREPARE_PACKAGES.some((name) => Object.hasOwn(dependencies, name))
+  );
+}
+
+/** Vite and Vitest load large ES modules at startup. Small programs need no rewriter. */
 export function warmPrepareScript(workdir: string, entries: MountEntry[]): void {
   if (!BUILD_ID) return;
   const path = `${workdir}/package.json`;
@@ -28,7 +38,9 @@ export function warmPrepareScript(workdir: string, entries: MountEntry[]): void 
   if (!manifest || !("data" in manifest)) return;
   try {
     const project = JSON.parse(new TextDecoder().decode(manifest.data));
-    if (project?.dependencies?.vite || project?.devDependencies?.vite) warm(PREPARE_SCRIPT_PATH);
+    if (hasPreparePackage(project?.dependencies) || hasPreparePackage(project?.devDependencies)) {
+      warm(PREPARE_SCRIPT_PATH);
+    }
   } catch {
     // Invalid package.json is for the installer to report, never a mount error.
   }

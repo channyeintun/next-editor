@@ -40,11 +40,15 @@ describe("warming worker scripts", () => {
     expect(fetch.mock.calls).toEqual([["/__webnode__/process.js?v=b2"]]);
   });
 
-  it.each(["dependencies", "devDependencies"])("warms the rewriter for Vite in %s", (field) => {
+  it.each([
+    ["dependencies", "vite"],
+    ["devDependencies", "vite"],
+    ["devDependencies", "vitest"],
+  ])("warms the rewriter for %s.%s", (field, pkg) => {
     const fetch = vi.fn<typeof globalThis.fetch>().mockResolvedValue(new Response("worker script"));
     vi.stubGlobal("fetch", fetch);
     build.id = "b2";
-    warmPrepareScript("/project", [manifest(JSON.stringify({ [field]: { vite: "5" } }))]);
+    warmPrepareScript("/project", [manifest(JSON.stringify({ [field]: { [pkg]: "5" } }))]);
     expect(fetch.mock.calls).toEqual([["/__webnode__/prepare.js?v=b2"]]);
   });
 });

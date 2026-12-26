@@ -182,6 +182,14 @@ describe("webnodeHostResponse across a deploy", () => {
         requestedBuild: "b2",
       }).headers["cache-control"],
     ).toBe("no-cache");
+    expect(
+      webnodeHostResponse("/__webnode__/process.js", {
+        editorOrigin: EDITOR,
+        assetSource: "code();",
+        requestedBuild: "",
+        currentBuild: "",
+      }).headers["cache-control"],
+    ).toBe("no-cache");
   });
 
   it("refuses a script of another build", () => {
@@ -214,6 +222,14 @@ describe("webnodeHostResponse across a deploy", () => {
     });
     expect(response.body).toContain("runtime.js?v=b2");
     expect(response.body).not.toContain("webnode-immutable-workers");
+    expect(
+      webnodeHostResponse(RUNTIME_FRAME_PATH, {
+        editorOrigin: EDITOR,
+        assetSource: null,
+        requestedBuild: "",
+        currentBuild: "",
+      }).body,
+    ).not.toContain("webnode-immutable-workers");
   });
 
   it("escapes a build id it puts into the frame", () => {

@@ -128,8 +128,8 @@ export function webnodeHostResponse(
   options: WebnodeHostOptions,
 ): WebnodeHostResponse {
   const asset = webnodeHostAsset(pathname);
-  const requestedBuild = options.requestedBuild ?? null;
-  const currentBuild = options.currentBuild ?? null;
+  const requestedBuild = options.requestedBuild || null;
+  const currentBuild = options.currentBuild || null;
   // Dev rebuilds scripts under the same id, so a versioned URL alone
   // does not mean a browser can reuse a download without revalidation.
   const immutableWorkers = requestedBuild !== null && requestedBuild === currentBuild;

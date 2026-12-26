@@ -522,13 +522,17 @@ async function measure(target: Target, run: number): Promise<Run> {
           : view.overlay !== null
             ? `error overlay: ${view.overlay.slice(0, 500)}`
             : `title ${JSON.stringify(view.title)}, text ${JSON.stringify(view.text.slice(0, 300))}`;
-      const waitReady = async (what: string, timeoutMs: number, final = false) => {
+      const waitReady = async (
+        what: string,
+        timeoutMs: number,
+        options: { edited?: boolean; checkFinal?: boolean } = {},
+      ) => {
         const deadline = Date.now() + timeoutMs;
         for (;;) {
           const view = await frame.read(url);
-          const ready = final ? atEnd(view) : atStart(view);
+          const ready = options.edited ? atEnd(view) : atStart(view);
           const mismatch =
-            final && ready
+            options.checkFinal && ready
               ? await finalPreviewMismatch(findPreviewFrame(page, url), shows.finalChecks ?? [])
               : null;
           if (ready && !mismatch) return view!;
@@ -550,23 +554,29 @@ async function measure(target: Target, run: number): Promise<Run> {
         }
       };
 
+      const hasEdits = Object.keys(target.finalFiles).length > 0;
       await frame.show(url);
       const first = await waitReady("first preview", 90000);
       result.previewMs = Date.now() - started;
       result.shown = first.text.slice(0, 300);
       await sleep(2500 + Number(process.env.HOLD ?? 0) * 1000);
-      await waitReady("after settling", 1000);
+      await waitReady("after settling", !hasEdits && shows.finalChecks?.length ? 30000 : 1000, {
+        checkFinal: !hasEdits,
+      });
       await stillRunning("after settling");
 
-      if (Object.keys(target.finalFiles).length) {
+      if (hasEdits) {
         for (const [path, contents] of Object.entries(target.finalFiles)) {
           await call("writeFile", path, contents);
         }
         // The dev server takes the change up (a testing lesson runs its tests again).
         await sleep(4000);
-        await waitReady("with the lesson's final files", 30000, true);
+        await waitReady("with the lesson's final files", 30000, { edited: true, checkFinal: true });
         await sleep(1500);
-        const last = await waitReady("with the lesson's final files, after settling", 1000, true);
+        const last = await waitReady("with the lesson's final files, after settling", 1000, {
+          edited: true,
+          checkFinal: true,
+        });
         result.final = last.text.slice(0, 300);
         // Some lessons leave the same text on screen, or check a result only
         // after a click. A silently dropped write must still fail the run.

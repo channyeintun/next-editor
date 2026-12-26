@@ -43,4 +43,12 @@ describe("final lesson preview", () => {
     document.body.innerHTML = '<div data-testid="vt-status" data-state="fail"></div>';
     expect(await finalPreviewMismatch(frame, checks)).toBeNull();
   });
+
+  it("collects preview checks for a runtime lesson with no file edits", async () => {
+    const path = lessonScriptPath("ai-course-01-blueprint");
+    const checks = finalPreviewChecks(parse(readFileSync(path, "utf8")));
+    expect(checks.length).toBeGreaterThan(0);
+    document.body.innerHTML = '<div data-testid="ai-status" data-state="running"></div>';
+    expect(await finalPreviewMismatch(frame, checks)).toContain("ai-status");
+  });
 });

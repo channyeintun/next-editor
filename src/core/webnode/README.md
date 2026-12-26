@@ -54,8 +54,8 @@ about a day) goes to the owner first.
 
 **The numbers** come from `bun scripts/webnode-scenarios/measure.ts`: one
 lesson per setup and every starter, in headless Chrome (`--list` prints the
-setups and the lessons it measures). After applying a lesson's edits, the
-benchmark reads back each changed file and checks the final `expect.preview`
+setups and the lessons it measures). After applying any edits, the benchmark
+reads back each changed file, and it checks the final `expect.preview`
 actions it can verify without replaying clicks, inputs or route changes.
 An intentional Vitest failure can be a valid lesson result.
 What they were on 2026-11-19, to compare a later run with, is in
@@ -140,10 +140,10 @@ preview iframe                on a PREVIEW ORIGIN, <session>-<port>.<host>. Its
 - **One build's scripts never run against another's.** Every script carries its build's id (buildId.ts) and asks for the others by it. That includes the preview's service worker: the editor names its build when it hands a preview a control port, and the connect page registers `/__webnode__/sw.js?v=<that build>`. A host that serves a newer build answers a request for an older one with 409. So an editor left open across a deploy is told to reload, both by the runtime frame and by a preview's connect page, instead of driving a kernel or a gateway it does not match. The browser's own service-worker update check cannot swap a newer build's worker in either. The kernel and process scripts of a named build are cached for good.
 - **Worker downloads can overlap startup.** A host serving immutable worker
   scripts marks the runtime frame. The frame fetches `process.js` as it starts
-  the kernel. When the mounted project's package.json lists Vite and the page
-  stores prepared modules, the kernel also fetches `prepare.js` during install.
-  Workers still start on demand. The dev server rebuilds under the same id,
-  so it leaves the frame unmarked.
+  the kernel. When the mounted project's package.json lists Vite or Vitest and
+  the page stores prepared modules, the kernel also fetches `prepare.js` during
+  install. Workers still start on demand. The dev server rebuilds under the
+  same id, so it leaves the frame unmarked.
 - **The workspace watch skips installed packages.** The editor passes its
   ignored root names to its recursive watch. The kernel filters those names
   before batching events for the page. A move out of an ignored directory
