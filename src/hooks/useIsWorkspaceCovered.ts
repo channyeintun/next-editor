@@ -1,23 +1,26 @@
+import { useContext } from "react";
+import { ScreenClipOpenContext } from "../contexts/ScreenClipOpenContext";
 import { useSlidesContext } from "../contexts/SlidesContext";
 import { useWhiteboardContext } from "../contexts/WhiteboardContext";
 
 /**
- * Whether an overlay is drawn over the whole workspace: a maximized slide deck
- * or the whiteboard (a non-maximized deck is not drawn at all). While one is,
- * the workspace is inert: keyboard focus and screen readers cannot reach
- * controls hidden under the overlay's scrim, just as a pointer cannot, and
- * nothing under it opens. The player bar sits outside.
+ * A maximized deck, whiteboard or screen clip makes the workspace inert.
+ * Keyboard focus and screen readers cannot reach controls hidden under
+ * the overlay. The player bar sits outside.
  */
 export function useIsWorkspaceCovered(): boolean {
   const slides = useSlidesContext();
   const whiteboard = useWhiteboardContext();
+  const clipOpen = useContext(ScreenClipOpenContext);
   return (
-    (slides.previewState.isOpen && slides.previewState.isMaximized === true) || whiteboard.isOpen
+    (slides.previewState.isOpen && slides.previewState.isMaximized === true) ||
+    whiteboard.isOpen ||
+    clipOpen
   );
 }
 
 /**
- * Whether slides or the whiteboard are open, so this member's published surface
+ * Whether slides, the whiteboard or a screen clip are open, so this member's published surface
  * is that overlay (see CollaborationSurfaceBridge) and the editor's selection,
  * cursor and viewport are not published over it. Unlike useIsWorkspaceCovered,
  * an open deck counts even when it is not maximized.
@@ -25,5 +28,6 @@ export function useIsWorkspaceCovered(): boolean {
 export function useIsEditorCovered(): boolean {
   const slides = useSlidesContext();
   const whiteboard = useWhiteboardContext();
-  return slides.previewState.isOpen || whiteboard.isOpen;
+  const clipOpen = useContext(ScreenClipOpenContext);
+  return slides.previewState.isOpen || whiteboard.isOpen || clipOpen;
 }

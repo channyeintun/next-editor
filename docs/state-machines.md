@@ -345,8 +345,10 @@ that clip and leaves the lesson running. A teacher can repeat this throughout th
 - Each `screenClips` entry covers `[start, end)` in lesson milliseconds. Export writes
   timing and a sibling filename in the `.ne` and saves each source video once. A partial
   cut skips footage during playback and leaves the full source file intact.
-- `ScreenClipPlayback` follows the lesson clock. It displays the clip over the editor
-  for that interval and lets the editor show through in the gaps.
+- `ScreenClipPlayback` follows the lesson clock. Each clip opens in the same dialog
+  frame as the whiteboard, with the main player bar available for seeking. Viewers
+  can maximize, close and reopen it until the interval ends. Clip markers appear
+  on the editing waveform only.
 
 The separate **Local video** option starts at the beginning of a take. It can mix tab
 audio and a cloned microphone track. Each capture has its own child ID so a late

@@ -272,6 +272,26 @@ describe("SlidePreview focus and keys", () => {
     },
   );
 
+  it("leaves a deck covered by a screen clip alone on Escape and arrow keys", () => {
+    const onClose = vi.fn<() => void>();
+    const onSlideEvent = vi.fn<(event: SlideEvent) => void>();
+    render(
+      <div inert>
+        <SlidePreview
+          slides={slides}
+          currentSlideIndex={0}
+          isOpen
+          onClose={onClose}
+          onSlideEvent={onSlideEvent}
+        />
+      </div>,
+    );
+    fireEvent.keyDown(document, { key: "ArrowRight" });
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(onSlideEvent).not.toHaveBeenCalled();
+    expect(onClose).not.toHaveBeenCalled();
+  });
+
   it("leaves focus alone when Escape closes the deck from outside it", () => {
     const onClose = vi.fn<() => void>();
     render(

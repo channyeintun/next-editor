@@ -1,6 +1,5 @@
 import React, { type KeyboardEvent, type MouseEvent, useRef, useState, useEffect } from "react";
 import { screenClipAt, type ScreenClip } from "../core/src/screenClips";
-import ScreenClipLane from "./ScreenClipLane";
 import type { RecordingChapter } from "../core/src/types";
 import { findChapterIndexAt } from "../core/src/utils/chapters";
 import { formatPlaybackTime } from "../utils/formatPlaybackTime";
@@ -298,7 +297,6 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
               ) : null,
             )
           : null}
-        <ScreenClipLane clips={screenClips} duration={duration} className="top-full mt-1 h-[3px]" />
         <div className="next-editor-progress-thumb" style={thumbStyle} />
         {hoverFraction !== null && duration > 0 ? (
           <HoverTooltip

@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { Maximize2, Minimize2, X } from "lucide-react";
 import { CaptureUpdateAction, Excalidraw, MainMenu } from "@excalidraw/excalidraw";
 import type { ExcalidrawImperativeAPI, ExcalidrawProps } from "@excalidraw/excalidraw/types";
 import type { AppState, BinaryFiles, NormalizedZoomValue } from "@excalidraw/excalidraw/types";
@@ -18,7 +17,7 @@ import {
   registerCursorCellAnchor,
   unregisterCursorCellAnchor,
 } from "../core/src/utils/cursorCellAnchors";
-import HoverRing from "./hoverRing/HoverRing";
+import LessonPanel from "./LessonPanel";
 import { WHITEBOARD_CANVAS_TARGET_ID, createWhiteboardSceneAnchor } from "./whiteboardSceneAnchor";
 
 // Before any canvas mounts: Excalidraw reads where its fonts are, and which
@@ -283,165 +282,120 @@ export default function WhiteboardPanel({
   };
 
   return (
-    <>
-      <div
-        className={`${positioning} inset-0 z-90 bg-[#0b0d12]/90 opacity-0 animate-[fade-in_0.2s_ease-out_forwards] motion-reduce:animate-none motion-reduce:opacity-100`}
-        onClick={close}
-      />
-      <div
-        role="dialog"
-        aria-labelledby="whiteboard-title"
-        className={`${positioning} z-100 flex flex-col overflow-hidden bg-slate-900 shadow-2xl transition-[inset,border-radius] motion-reduce:transition-none ${
-          scene.isMaximized
-            ? "inset-0 rounded-none"
-            : "top-[5%] left-[5%] right-[5%] bottom-[5%] rounded-2xl"
-        }`}
-      >
-        {/* Escape is handled here only: on the canvas it belongs to Excalidraw
-            (cancel a stroke, leave text editing, deselect). */}
-        <div
-          className="flex items-center justify-between px-4 py-2 bg-[#11141c] border-b border-white/10 shrink-0"
-          onKeyDown={(event) => {
-            if (event.key === "Escape") close();
-          }}
-        >
-          <h2
-            id="whiteboard-title"
-            className="text-xs font-bold text-slate-300 uppercase tracking-wider"
-          >
-            Whiteboard
-          </h2>
-          <div className="flex items-center gap-1">
-            <button
-              type="button"
-              aria-label="Maximize whiteboard"
-              aria-pressed={scene.isMaximized}
-              title={scene.isMaximized ? "Restore whiteboard" : "Maximize whiteboard"}
-              onClick={() => {
-                collaboration?.stopFollowing("local-whiteboard-input");
-                setMaximized(!scene.isMaximized);
-              }}
-              className="flex size-7 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-white/5 hover:text-white"
-            >
-              {scene.isMaximized ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
-              <HoverRing />
-            </button>
-            <button
-              ref={closeButtonRef}
-              type="button"
-              aria-label="Close whiteboard"
-              onClick={close}
-              className="flex size-7 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-white/5 hover:text-white"
-            >
-              <X size={16} />
-              <HoverRing />
-            </button>
-          </div>
-        </div>
-        {/* The arbitrary variant hides the library sidebar toggle — the library
+    <LessonPanel
+      title="Whiteboard"
+      positioning={positioning}
+      maximized={scene.isMaximized}
+      onToggleMaximized={() => {
+        collaboration?.stopFollowing("local-whiteboard-input");
+        setMaximized(!scene.isMaximized);
+      }}
+      onClose={close}
+      closeButtonRef={closeButtonRef}
+    >
+      {/* The arbitrary variant hides the library sidebar toggle — the library
             has no recording semantics and Excalidraw exposes no UIOptions flag
             for it. Zen mode is a default (via initialData, so the presenter can
             still toggle it), not the controlled `zenModeEnabled` prop. */}
-        <div
-          ref={canvasSurfaceRef}
-          role="region"
-          aria-label="Whiteboard drawing"
-          data-cursor-replay-target={WHITEBOARD_CANVAS_TARGET_ID}
-          className="relative flex-1 [&_.default-sidebar-trigger]:hidden"
-          onPointerDownCapture={() => collaboration?.stopFollowing("local-whiteboard-input")}
-          onWheelCapture={() => collaboration?.stopFollowing("local-whiteboard-input")}
-          onKeyDownCapture={() => collaboration?.stopFollowing("local-whiteboard-input")}
-        >
-          {/* Excalidraw paints into a canvas with no text alternative, so the
+      <div
+        ref={canvasSurfaceRef}
+        role="region"
+        aria-label="Whiteboard drawing"
+        data-cursor-replay-target={WHITEBOARD_CANVAS_TARGET_ID}
+        className="relative flex-1 [&_.default-sidebar-trigger]:hidden"
+        onPointerDownCapture={() => collaboration?.stopFollowing("local-whiteboard-input")}
+        onWheelCapture={() => collaboration?.stopFollowing("local-whiteboard-input")}
+        onKeyDownCapture={() => collaboration?.stopFollowing("local-whiteboard-input")}
+      >
+        {/* Excalidraw paints into a canvas with no text alternative, so the
               board's text is listed for screen readers (originalText keeps the
               author's line breaks; text holds the wrapped ones). Not live: a
               playing lesson would announce every stroke. */}
-          <ul className="sr-only" aria-label="Text on the whiteboard">
-            {scene.elements
-              .filter((element) => element.type === "text" && !element.isDeleted)
-              .map((element) => (
-                <li key={element.id}>{String(element.originalText ?? element.text ?? "")}</li>
-              ))}
-          </ul>
-          <Excalidraw
-            excalidrawAPI={(api) => {
-              // Excalidraw hands over a new API each time the canvas mounts
-              // (the board was closed and opened again).
-              if (apiRef.current !== api) canvasLoadedRef.current = false;
-              apiRef.current = api;
-            }}
-            theme="dark"
-            viewModeEnabled={contentReadOnly}
-            UIOptions={UI_OPTIONS}
-            onLinkOpen={openWhiteboardLink}
-            initialData={{
-              elements: toExcalidrawElements(scene.elements),
-              appState: { ...toExcalidrawView(initialView), zenModeEnabled: true },
-            }}
-            onChange={(
-              elements: readonly OrderedExcalidrawElement[],
-              appState: AppState,
-              _files: BinaryFiles,
-            ) => {
-              const view = {
-                scrollX: appState.scrollX,
-                scrollY: appState.scrollY,
-                zoom: appState.zoom.value,
-              };
-              const isLoadReport = !canvasLoadedRef.current;
-              canvasLoadedRef.current = true;
-              scheduleCanvasRefit();
-              if (isInPlaybackSession) {
-                store.trigger.observePlaybackCanvasView({
-                  view,
-                  appliedView: appliedViewRef.current,
-                });
-              } else {
-                // Outside a session the canvas's own view is the baseline: a pan made
-                // before PLAY (a canvas-origin scene the effect skips) must not read as
-                // a takeover when the first in-session onChange, fired by Excalidraw's
-                // commit before the scene effect runs, still reports that pan.
-                appliedViewRef.current = view;
-              }
-              if (usesPlaybackModel) {
-                // View mode leaves drag/scroll panning, wheel and trackpad zoom, and touch
-                // pinch to the viewer. While the lesson plays their view stays viewer-only:
-                // it is never written to the scene or the recording, and a playback canvas
-                // has no edits to capture. Paused or ended, the canvas is the viewer's to
-                // edit, so it goes through the live path below as before; the machine
-                // records whiteboard events only while recording.
-                return;
-              }
-              if (isLoadReport) {
-                // Loading tidies the scene the same way updateScene does (see
-                // markCanvasSynced), so it is the baseline, not an edit.
-                markCanvasSynced(elements as unknown as WhiteboardElementJSON[]);
-                return;
-              }
-              handleExcalidrawChange(
-                elements as unknown as WhiteboardElementJSON[],
+        <ul className="sr-only" aria-label="Text on the whiteboard">
+          {scene.elements
+            .filter((element) => element.type === "text" && !element.isDeleted)
+            .map((element) => (
+              <li key={element.id}>{String(element.originalText ?? element.text ?? "")}</li>
+            ))}
+        </ul>
+        <Excalidraw
+          excalidrawAPI={(api) => {
+            // Excalidraw hands over a new API each time the canvas mounts
+            // (the board was closed and opened again).
+            if (apiRef.current !== api) canvasLoadedRef.current = false;
+            apiRef.current = api;
+          }}
+          theme="dark"
+          viewModeEnabled={contentReadOnly}
+          UIOptions={UI_OPTIONS}
+          onLinkOpen={openWhiteboardLink}
+          initialData={{
+            elements: toExcalidrawElements(scene.elements),
+            appState: { ...toExcalidrawView(initialView), zenModeEnabled: true },
+          }}
+          onChange={(
+            elements: readonly OrderedExcalidrawElement[],
+            appState: AppState,
+            _files: BinaryFiles,
+          ) => {
+            const view = {
+              scrollX: appState.scrollX,
+              scrollY: appState.scrollY,
+              zoom: appState.zoom.value,
+            };
+            const isLoadReport = !canvasLoadedRef.current;
+            canvasLoadedRef.current = true;
+            scheduleCanvasRefit();
+            if (isInPlaybackSession) {
+              store.trigger.observePlaybackCanvasView({
                 view,
-                contentReadOnly,
-              );
-            }}
-          >
-            {/* Custom menu = the default composition minus the "Excalidraw links"
+                appliedView: appliedViewRef.current,
+              });
+            } else {
+              // Outside a session the canvas's own view is the baseline: a pan made
+              // before PLAY (a canvas-origin scene the effect skips) must not read as
+              // a takeover when the first in-session onChange, fired by Excalidraw's
+              // commit before the scene effect runs, still reports that pan.
+              appliedViewRef.current = view;
+            }
+            if (usesPlaybackModel) {
+              // View mode leaves drag/scroll panning, wheel and trackpad zoom, and touch
+              // pinch to the viewer. While the lesson plays their view stays viewer-only:
+              // it is never written to the scene or the recording, and a playback canvas
+              // has no edits to capture. Paused or ended, the canvas is the viewer's to
+              // edit, so it goes through the live path below as before; the machine
+              // records whiteboard events only while recording.
+              return;
+            }
+            if (isLoadReport) {
+              // Loading tidies the scene the same way updateScene does (see
+              // markCanvasSynced), so it is the baseline, not an edit.
+              markCanvasSynced(elements as unknown as WhiteboardElementJSON[]);
+              return;
+            }
+            handleExcalidrawChange(
+              elements as unknown as WhiteboardElementJSON[],
+              view,
+              contentReadOnly,
+            );
+          }}
+        >
+          {/* Custom menu = the default composition minus the "Excalidraw links"
                 socials group and ToggleTheme (theme is controlled, app is
                 dark-only). Providing any MainMenu child replaces the default. */}
-            <MainMenu>
-              <MainMenu.DefaultItems.LoadScene />
-              <MainMenu.DefaultItems.SaveToActiveFile />
-              <MainMenu.DefaultItems.Export />
-              <MainMenu.DefaultItems.SaveAsImage />
-              <MainMenu.DefaultItems.SearchMenu />
-              <MainMenu.DefaultItems.Help />
-              <MainMenu.DefaultItems.ClearCanvas />
-              <MainMenu.Separator />
-              <MainMenu.DefaultItems.ChangeCanvasBackground />
-            </MainMenu>
-          </Excalidraw>
-        </div>
+          <MainMenu>
+            <MainMenu.DefaultItems.LoadScene />
+            <MainMenu.DefaultItems.SaveToActiveFile />
+            <MainMenu.DefaultItems.Export />
+            <MainMenu.DefaultItems.SaveAsImage />
+            <MainMenu.DefaultItems.SearchMenu />
+            <MainMenu.DefaultItems.Help />
+            <MainMenu.DefaultItems.ClearCanvas />
+            <MainMenu.Separator />
+            <MainMenu.DefaultItems.ChangeCanvasBackground />
+          </MainMenu>
+        </Excalidraw>
       </div>
-    </>
+    </LessonPanel>
   );
 }

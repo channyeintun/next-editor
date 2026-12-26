@@ -116,6 +116,22 @@ afterEach(() => {
 });
 
 describe("RecordingEditPanel", () => {
+  it("keeps screen clip timing visible on the editing waveform", () => {
+    const recording = {
+      ...take,
+      duration: 1_500_000,
+      screenClips: [{ start: 600_000, end: 900_000 }],
+    };
+    render(
+      <Providers>
+        <RecordingEditPanel recording={recording} onClose={() => {}} onApplied={() => {}} />
+      </Providers>,
+    );
+    const clip = screen.getByTitle("Screen clip · 10:00–15:00");
+    expect(clip.style.left).toBe("40%");
+    expect(clip.style.width).toBe("20%");
+  });
+
   it("cuts a selected stretch and hands on the loaded, shorter recording", async () => {
     const onApplied = vi.fn<(recording: Recording) => void>();
     const onClose = vi.fn<() => void>();

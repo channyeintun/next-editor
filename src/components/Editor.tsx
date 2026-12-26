@@ -230,43 +230,38 @@ function EditorLayout({
       data-cursor-replay-target="app"
     >
       <div className="flex-1 relative overflow-hidden" data-cursor-replay-target="editor-surface">
-        {/* CodeEditor statically pulls in Monaco, so its chunk is by far the
+        <ScreenClipPlayback clips={currentRecording?.screenClips} cursor={<CursorComponent />}>
+          {/* CodeEditor statically pulls in Monaco, so its chunk is by far the
             heaviest thing on the critical path. The skeleton stands in for it
             while that chunk loads, so the shell, the player bar, and the
             lesson's loading indicator paint immediately instead of the
             whole UI popping in at once when Monaco lands. The boundary keeps
             the same skeleton for anything inside CodeEditor that suspends. */}
-        <Suspense fallback={<EditorShellSkeleton breadcrumb={breadcrumb} fill />}>
-          {CodeEditor ? (
-            <>
-              <CodeEditor isAuthoring={!readOnly} breadcrumb={breadcrumb} />
-              <ProductTourOnce
-                recordingLoading={recordingLoading}
-                loadError={loadError}
-                readOnly={readOnly}
-                authorInteracted={authorInteracted}
-              />
-            </>
-          ) : (
-            <EditorShellSkeleton breadcrumb={breadcrumb} fill />
-          )}
-        </Suspense>
+          <Suspense fallback={<EditorShellSkeleton breadcrumb={breadcrumb} fill />}>
+            {CodeEditor ? (
+              <>
+                <CodeEditor isAuthoring={!readOnly} breadcrumb={breadcrumb} />
+                <ProductTourOnce
+                  recordingLoading={recordingLoading}
+                  loadError={loadError}
+                  readOnly={readOnly}
+                  authorInteracted={authorInteracted}
+                />
+              </>
+            ) : (
+              <EditorShellSkeleton breadcrumb={breadcrumb} fill />
+            )}
+          </Suspense>
+          <SlidePanel positioning={fill ? "absolute" : "fixed"} />
+          {isWhiteboardOpen ? (
+            <Suspense fallback={null}>
+              <WhiteboardPanel positioning={fill ? "absolute" : "fixed"} />
+            </Suspense>
+          ) : null}
+          <CollaborationFollowOverlay />
+        </ScreenClipPlayback>
         <CameraOverlay />
         <CaptionsOverlay />
-        <SlidePanel positioning={fill ? "absolute" : "fixed"} />
-        {isWhiteboardOpen ? (
-          <Suspense fallback={null}>
-            <WhiteboardPanel positioning={fill ? "absolute" : "fixed"} />
-          </Suspense>
-        ) : null}
-        <CollaborationFollowOverlay />
-        {currentRecording?.screenClips?.length ? (
-          <ScreenClipPlayback clips={currentRecording.screenClips}>
-            <CursorComponent />
-          </ScreenClipPlayback>
-        ) : (
-          <CursorComponent />
-        )}
         {recordingDrafts && !readOnly && !collaboration?.provider ? (
           <RecordingDraftRecovery
             onRecovered={(recording) => {

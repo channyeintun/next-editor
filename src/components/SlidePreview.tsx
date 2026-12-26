@@ -180,6 +180,8 @@ function SlidePreview({
   // Keyboard navigation while the slide preview is open. An effect event, so the
   // listener is added once per opening rather than again on every render.
   const handleDeckKeyDown = useEffectEvent((e: KeyboardEvent) => {
+    // A screen clip can cover an open deck without unmounting it.
+    if (overlayRef.current?.closest("[inert]")) return;
     switch (e.key) {
       case "ArrowLeft":
       case "ArrowRight":

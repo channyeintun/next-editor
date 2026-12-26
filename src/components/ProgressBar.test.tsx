@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vite-plus/test";
 import { LIVE_PROGRESS_VARIABLE, ProgressBar } from "./ProgressBar";
 
 describe("ProgressBar", () => {
-  it("marks the screen track at the clip's actual position and labels it on hover", () => {
+  it("labels clips on hover without adding a second progress bar", () => {
     const onSeek = vi.fn<(time: number) => void>();
     render(
       <ProgressBar
@@ -14,9 +14,7 @@ describe("ProgressBar", () => {
         screenClips={[{ start: 600_000, end: 900_000 }]}
       />,
     );
-    const clip = screen.getByTitle("Screen clip · 10:00–15:00");
-    expect(clip.style.left).toBe("40%");
-    expect(clip.style.width).toBe("20%");
+    expect(screen.queryByTitle(/Screen clip/)).toBeNull();
     const bar = screen.getByRole("slider");
     bar.getBoundingClientRect = () => ({ left: 0, width: 200 }) as DOMRect;
     fireEvent.mouseMove(bar, { clientX: 100 });
