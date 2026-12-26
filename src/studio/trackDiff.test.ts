@@ -239,6 +239,7 @@ describe("diffRecordings", () => {
       "runtime",
       "whiteboard",
       "slides",
+      "pdf",
       "cursor",
       "captions",
       "chapters",

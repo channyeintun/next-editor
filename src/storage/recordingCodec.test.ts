@@ -739,7 +739,7 @@ describe("recordingCodec", () => {
   });
 
   it("skips a segment kind it does not know once the footer confirms the stream", () => {
-    // A newer writer's kind (12+), between a frame segment and a cursor segment.
+    // A newer writer's kind (255), between a frame segment and a cursor segment.
     const header = buildHeaderChunk(
       {
         version: 4,
@@ -753,7 +753,7 @@ describe("recordingCodec", () => {
     );
     const segments = [
       buildSegmentChunk(0, encodeRecords([makeKeyframe(0, "a\n")]).payload, 0, 10, 0, 0, true),
-      buildSegmentChunk(12, new Uint8Array([1, 2, 3, 4, 5]), 10, 10, -1, 0, false),
+      buildSegmentChunk(255, new Uint8Array([1, 2, 3, 4, 5]), 10, 10, -1, 0, false),
       buildSegmentChunk(
         7,
         encodeRecords([{ timestamp: 20, x: 1, y: 1, visible: true }]).payload,

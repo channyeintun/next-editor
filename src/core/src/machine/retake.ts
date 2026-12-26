@@ -1,3 +1,4 @@
+import { recordedPdf } from "./pdfTrack";
 import type { EditorFrame } from "../types";
 import { withFileContent, type WorkspaceRecordingSnapshot } from "../workspace";
 import {
@@ -163,6 +164,7 @@ export function rewindSessionToSafePoint(
   const trackTime = RECORDING_TRACK_TIME;
   const kept: RecordingTracks = {
     frames: keptUntil(session.frames, time, trackTime.frames),
+    pdfEvents: keptUntil(session.pdfEvents, time, trackTime.pdfEvents),
     slideEvents: keptUntil(session.slideEvents, time, trackTime.slideEvents),
     previewEvents: keptUntil(session.previewEvents, time, trackTime.previewEvents),
     previewInitialDocuments: keptUntil(
@@ -281,7 +283,7 @@ export const retakeRecording = ({
   // The session changed in place. A retake from `paused` lands in `paused` again, a
   // transition that changes no state, so this assign is what publishes a new snapshot
   // for the selectors that read the rewound clock, safe points and chapters.
-  enqueue.assign({ session });
+  enqueue.assign({ session, pdf: recordedPdf(session.pdfEvents, session.pdfEvents.length - 1) });
 
   // Put the editor back the way it was at the safe point. These write to the app's
   // stores, whose own capture records any remaining difference at that moment.

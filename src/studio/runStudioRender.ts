@@ -1,3 +1,4 @@
+import { preparePdf } from "./pdfRender";
 import type { Recording } from "../core/src";
 import type { EditorActorRef } from "../core/src/useNextEditor";
 import type { NextEditorActions } from "../contexts/NextEditorContext";
@@ -353,6 +354,7 @@ export async function runStudioRender(
       );
     }
   }
+  const pdfSource = await preparePdf(plan);
   deps.nextEditor.clearRecording();
   deps.preview.close();
   deps.workspace.loadProject(workspaceProjectFromPlan(plan), plan.workspace.entryFilePath);
@@ -521,6 +523,8 @@ export async function runStudioRender(
     runtimePanelStore: deps.runtimePanelStore,
     slidesStore: deps.slidesStore,
     whiteboardStore: deps.whiteboardStore,
+    pdfActor: deps.actor,
+    pdfSource,
     notifySlideEvent: (event) => deps.nextEditor.handleSlideEvent(event),
     notifyWhiteboardEvent: (event) => deps.nextEditor.handleWhiteboardEvent(event),
     notifyPreviewEvent: (event) => deps.nextEditor.handlePreviewEvent(event),

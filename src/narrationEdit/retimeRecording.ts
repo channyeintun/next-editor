@@ -205,6 +205,7 @@ export function retimeRecordingForSpanEdits(
   // Compile-time guarantee that every RecordingTrackName is retimed (mirrors recordingEdit.ts).
   const trackFields = {
     frames,
+    pdfEvents: hasEdits ? retimeByTimestamp(recording.pdfEvents, sorted) : recording.pdfEvents,
     slideEvents: hasEdits
       ? retimeByTimestamp(recording.slideEvents, sorted)
       : recording.slideEvents,

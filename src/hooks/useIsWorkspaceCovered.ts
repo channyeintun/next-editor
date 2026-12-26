@@ -1,3 +1,4 @@
+import { usePdfOpen } from "../components/pdf/PdfSurface";
 import { useContext } from "react";
 import { ScreenClipOpenContext } from "../contexts/ScreenClipOpenContext";
 import { useSlidesContext } from "../contexts/SlidesContext";
@@ -9,13 +10,15 @@ import { useWhiteboardContext } from "../contexts/WhiteboardContext";
  * the overlay. The player bar sits outside.
  */
 export function useIsWorkspaceCovered(): boolean {
+  const pdfOpen = usePdfOpen();
   const slides = useSlidesContext();
   const whiteboard = useWhiteboardContext();
   const clipOpen = useContext(ScreenClipOpenContext);
   return (
     (slides.previewState.isOpen && slides.previewState.isMaximized === true) ||
     whiteboard.isOpen ||
-    clipOpen
+    clipOpen ||
+    pdfOpen
   );
 }
 
@@ -26,8 +29,9 @@ export function useIsWorkspaceCovered(): boolean {
  * an open deck counts even when it is not maximized.
  */
 export function useIsEditorCovered(): boolean {
+  const pdfOpen = usePdfOpen();
   const slides = useSlidesContext();
   const whiteboard = useWhiteboardContext();
   const clipOpen = useContext(ScreenClipOpenContext);
-  return slides.previewState.isOpen || whiteboard.isOpen || clipOpen;
+  return slides.previewState.isOpen || whiteboard.isOpen || clipOpen || pdfOpen;
 }

@@ -1,3 +1,4 @@
+import { replayPdf } from "./pdfTrack";
 import type { EditorActionArgs, EditorContextUpdate, EditorMachineContext } from "./types";
 import type { Recording, RecordingStreamDelta } from "../types";
 import type { WorkspaceRecordingSnapshot } from "../workspace";
@@ -77,6 +78,7 @@ const REPLAY_CURSORS_RESET = {
   lastAppliedFrameIndex: -1,
   lastAppliedPreviewEventIndex: -1,
   lastAppliedSlideEventIndex: -1,
+  lastAppliedPdfEventIndex: -1,
   lastAppliedRuntimeEventIndex: -1,
   lastAppliedWhiteboardEventIndex: -1,
   lastAppliedChatEventIndex: -1,
@@ -185,6 +187,7 @@ export const setRecording = (
 
   return {
     recording,
+    pdf: null,
     recordingStreamCursor: 0,
     hasManualWorkspaceOverride: false,
     ...VIEWER_PANEL_HOLDS_RESET,
@@ -236,6 +239,7 @@ type StreamDeltaKeyOf<K extends RecordingTrackName> = {
 export const STREAM_DELTA_KEY: { readonly [K in RecordingTrackName]: StreamDeltaKeyOf<K> } = {
   frames: "newFrames",
   slideEvents: "newSlideEvents",
+  pdfEvents: "newPdfEvents",
   previewEvents: "newPreviewEvents",
   previewInitialDocuments: "newPreviewInitialDocuments",
   previewPatchBatches: "newPreviewPatchBatches",
@@ -504,6 +508,7 @@ export const clearRecording = ({ context }: EditorActionArgs): EditorContextUpda
   pendingPlaybackEditorSync: false,
   frameAwaitingEditor: null,
   recording: null,
+  pdf: null,
   ...APPLIED_PLAYBACK_STATE_RESET,
   // No recording is left for a width delta to be relative to.
   lastAppliedWorkspaceEventIndex: -1,
@@ -840,6 +845,7 @@ const REPLAY_STATE_STEPS: readonly ReplayStep[] = [
   applyPreviewPatchBatchesAtTime,
   applyPreviewEventsAtTime,
   applySlideEventsAtTime,
+  replayPdf,
   applyWhiteboardEventsAtTime,
   applyChatEventsAtTime,
 ];

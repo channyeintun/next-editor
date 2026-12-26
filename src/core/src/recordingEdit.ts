@@ -285,6 +285,7 @@ export function applyRecordingEdit(recording: Recording, edit: RecordingEdit): R
   // after the first cut; `satisfies` makes leaving one out a type error.
   const trackFields = {
     frames,
+    pdfEvents: retimeByTimestamp(recording.pdfEvents, validCuts),
     slideEvents: retimeByTimestamp(recording.slideEvents, validCuts),
     previewEvents: retimeByTimestamp(recording.previewEvents, validCuts),
     previewInitialDocuments: preview.initialDocuments,

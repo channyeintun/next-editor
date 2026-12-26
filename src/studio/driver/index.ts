@@ -1,3 +1,6 @@
+import { pdfCommands } from "./pdf";
+import type { PdfDocument, PdfView } from "../../core/src/pdf";
+import type { EditorActorRef } from "../../core/src/useNextEditor";
 import type { monaco } from "../../monaco";
 import type { WorkspaceActions } from "../../stores/workspaceActions";
 import type { RuntimePanelStoreInstance } from "../../stores/runtimePanelStore";
@@ -59,6 +62,8 @@ export { cursorDispatchTarget } from "./pointer";
  */
 
 export interface StudioDriverDeps {
+  pdfActor?: EditorActorRef;
+  pdfSource?: PdfDocument;
   getEditor: () => monaco.editor.IStandaloneCodeEditor | null;
   workspace: Pick<WorkspaceActions, "getFile" | "getProject" | "setActiveFilePath">;
   /** Records the active-file change on the workspace track (same call the sidebar makes). */
@@ -165,6 +170,8 @@ export interface StudioDriver {
     attribute?: { name: string; value: string };
     timeoutMs: number;
   }): Promise<Record<string, unknown>>;
+  showPdf(input: Omit<PdfView, "isOpen">): Promise<Record<string, unknown>>;
+  closePdf(): Promise<Record<string, unknown>>;
   showSlide(input: { slideId: string; maximized: boolean }): Promise<Record<string, unknown>>;
   closeSlide(): Promise<Record<string, unknown>>;
   applyWhiteboard(input: {
@@ -224,6 +231,7 @@ export function createStudioDriver(deps: StudioDriverDeps): ObservedStudioDriver
     ...consoleCommands(deps, pointer),
     ...nodeRuntimeCommands(deps, pointer),
     ...stageCommands(stageDeps, pointer),
+    ...pdfCommands(deps.pdfActor, deps.pdfSource, pointer, deps.signal),
     readActionEnd,
     readPage: () => ({
       ...readActionEnd(),

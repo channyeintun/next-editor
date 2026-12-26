@@ -67,6 +67,7 @@ function activityTimes(recording: Recording): number[] {
   };
   add(recording.frames);
   add(recording.slideEvents);
+  add(recording.pdfEvents);
   add(recording.previewEvents);
   add(recording.workspaceEvents);
   add(recording.runtimeEvents);

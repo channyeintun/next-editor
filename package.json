@@ -62,6 +62,7 @@
     "marked": "^18.3.0",
     "node-inspect-extracted": "^3.3.6",
     "partytracks": "0.0.56",
+    "pdfjs-dist": "6.5.438",
     "punycode": "^2.3.1",
     "pyodide": "314.0.8",
     "react": "^19.3.1",

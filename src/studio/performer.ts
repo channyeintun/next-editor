@@ -137,6 +137,10 @@ export async function invokeAction(
         durationMs: action.durationMs,
         timeoutMs: action.timeoutMs,
       });
+    case "pdf.show":
+      return driver.showPdf(action);
+    case "pdf.close":
+      return driver.closePdf();
     case "slide.show":
       return driver.showSlide({ slideId: action.slideId, maximized: action.maximized });
     case "slide.close":
@@ -286,6 +290,8 @@ export function actionAwaitsRuntimeStart(action: StudioPlanAction): boolean {
     case "workspace.openFile":
     case "editor.type":
     case "editor.select":
+    case "pdf.show":
+    case "pdf.close":
     case "slide.show":
     case "slide.close":
     case "slide.point":

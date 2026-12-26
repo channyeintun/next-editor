@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import YAML from "yaml";
 import { describe, expect, it } from "vite-plus/test";
@@ -25,7 +25,11 @@ const persona = readBundle("references/studio-persona.md");
 const distributedSkill = readBundle("SKILL.md");
 const canonicalReference = readFileSync(resolve(ROOT, "docs/lesson-script-authoring.md"), "utf8");
 const canonicalPersona = readFileSync(resolve(ROOT, "docs/studio-persona.md"), "utf8");
-const inRepoSkill = readFileSync(resolve(ROOT, ".claude/skills/lesson-script/SKILL.md"), "utf8");
+// The Claude Code skill is local to installations that still carry it.
+const localPath = resolve(ROOT, ".claude/skills/lesson-script/SKILL.md");
+const inRepoSkill = existsSync(localPath) ? readFileSync(localPath, "utf8") : undefined;
+const agentSkills =
+  inRepoSkill === undefined ? [distributedSkill] : [inRepoSkill, distributedSkill];
 
 /** The action types agents author. The compiler derives cursor.moveTo and runtime.expandDock. */
 const schemaActionTypes = studioPlanActionSchema.options.map(
@@ -360,20 +364,23 @@ describe("lesson-script skill bundle contract (SKILL-01)", () => {
     expect(persona).not.toMatch(/\b(?:docs|src|scripts)\//);
   });
 
-  it("never instructs the in-repo agent to launch a background dev server", () => {
-    expect(inRepoSkill).not.toMatch(/bun run dev.*\(background\)/);
-    expect(inRepoSkill).toMatch(/Never launch `bun run dev` in the background/);
-  });
+  it.runIf(inRepoSkill !== undefined)(
+    "never instructs the in-repo agent to launch a background dev server",
+    () => {
+      expect(inRepoSkill).not.toMatch(/bun run dev.*\(background\)/);
+      expect(inRepoSkill).toMatch(/Never launch `bun run dev` in the background/);
+    },
+  );
 
-  it("documents Studio's automatic recording buffers in both agent skills", () => {
-    for (const skill of [inRepoSkill, distributedSkill]) {
+  it("documents Studio's automatic recording buffers in the available agent skills", () => {
+    for (const skill of agentSkills) {
       expect(skill).toMatch(/two quiet seconds before the first dialog/);
       expect(skill).toMatch(/after the final dialog\/action/);
     }
   });
 
-  it("documents editor.select in both agent skills", () => {
-    for (const skill of [inRepoSkill, distributedSkill]) {
+  it("documents editor.select in the available agent skills", () => {
+    for (const skill of agentSkills) {
       expect(skill).toMatch(/`editor\.select` drag-highlights/);
       expect(skill).toMatch(/matched byte-for-byte/);
     }

@@ -1046,6 +1046,8 @@ async function verifyLesson(lessonPath: string, options: Options): Promise<Lesso
     waitForOutput: async () => skip("console output is not checked"),
     collapseRuntimeDock: async () => skip("dock state is not checked"),
     expandRuntimeDock: async () => skip("dock state is not checked"),
+    showPdf: async () => coverWorkspace("PDF pages are not checked"),
+    closePdf: async () => skip("PDF pages are not checked"),
     showSlide: async ({ maximized }) =>
       maximized ? coverWorkspace("slides are not checked") : skip("slides are not checked"),
     closeSlide: async () => skip("slides are not checked"),

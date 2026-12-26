@@ -1,4 +1,5 @@
 import type { PreviewDomPatchBatch, PreviewEvent, PreviewInitialDocument } from "../preview";
+import type { PdfRecordingEvent } from "../pdf";
 import type { Slide, SlideEvent } from "../slides";
 import type {
   CursorRecordingEvent,
@@ -41,6 +42,7 @@ export interface RecordingTracks {
   frames: DeltaFrame[];
   /** Collected slide events during recording */
   slideEvents: SlideEvent[];
+  pdfEvents: PdfRecordingEvent[];
   /** Collected preview events during recording */
   previewEvents: PreviewEvent[];
   /** Collected initial preview documents during recording */
@@ -64,6 +66,7 @@ export type RecordingTrackName = keyof RecordingTracks;
 export const createEmptyRecordingTracks = (): RecordingTracks => ({
   frames: [],
   slideEvents: [],
+  pdfEvents: [],
   previewEvents: [],
   previewInitialDocuments: [],
   previewPatchBatches: [],
@@ -98,6 +101,7 @@ export const RECORDING_TRACK_TIME: {
 } = {
   frames: byTimestamp,
   slideEvents: byTimestamp,
+  pdfEvents: byTimestamp,
   previewEvents: byTimestamp,
   previewInitialDocuments: byTime,
   previewPatchBatches: byTime,
@@ -170,6 +174,7 @@ export interface AssembleRecordingInput {
  */
 const EVENT_TRACKS: ReadonlyArray<readonly [RecordingTrackKind, readonly RecordingTrackName[]]> = [
   ["slide", ["slideEvents"]],
+  ["pdf", ["pdfEvents"]],
   ["preview", ["previewEvents", "previewInitialDocuments", "previewPatchBatches"]],
   ["workspace", ["workspaceEvents"]],
   ["runtime", ["runtimeEvents"]],
@@ -262,6 +267,7 @@ export function assembleRecording({
   const trackFields = {
     frames: tracks.frames,
     slideEvents: tracks.slideEvents,
+    pdfEvents: tracks.pdfEvents,
     previewEvents: tracks.previewEvents,
     previewInitialDocuments: tracks.previewInitialDocuments,
     previewPatchBatches: tracks.previewPatchBatches,

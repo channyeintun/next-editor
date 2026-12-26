@@ -1,3 +1,4 @@
+import { initialPdfEvents } from "./pdfTrack";
 import type { PreviewEvent } from "../preview";
 import type { SlideEvent } from "../slides";
 import type {
@@ -165,6 +166,7 @@ export const initRecordingSession = ({ context, event }: EditorActionArgs): Edit
       frames: [],
       encoder: createFrameStreamEncoder(),
       slideEvents,
+      pdfEvents: initialPdfEvents(context.pdf),
       previewEvents,
       previewInitialDocuments: [],
       previewPatchBatches: [],

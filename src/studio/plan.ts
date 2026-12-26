@@ -1,3 +1,4 @@
+import { pdfActionFields, studioPdfSchema, usesPdf } from "./pdf";
 import * as z from "zod";
 import { parseAsmPlaygroundRunResult } from "../runtime/asmPlayground/types";
 import { parseGoPlaygroundRunResult } from "../runtime/goPlayground/types";
@@ -173,6 +174,7 @@ export function studioActionFieldShapes<
       retry,
     },
     "preview.route": { route: z.string().startsWith("/").min(1), retry },
+    ...pdfActionFields,
     "slide.show": { slideId: z.string().min(1), maximized: z.boolean().default(true) },
     "slide.close": {},
     "whiteboard.apply": {
@@ -389,6 +391,11 @@ const previewRouteActionSchema = planActionBase.extend({
   ...fields["preview.route"],
 });
 
+const pdfShowActionSchema = planActionBase.extend({
+  type: z.literal("pdf.show"),
+  ...fields["pdf.show"],
+});
+const pdfCloseActionSchema = planActionBase.extend({ type: z.literal("pdf.close") });
 const slideShowActionSchema = planActionBase.extend({
   type: z.literal("slide.show"),
   ...fields["slide.show"],
@@ -438,6 +445,8 @@ export const studioPlanActionSchema = z.discriminatedUnion("type", [
   previewScrollActionSchema,
   previewRouteActionSchema,
   previewPointActionSchema,
+  pdfShowActionSchema,
+  pdfCloseActionSchema,
   slideShowActionSchema,
   slideCloseActionSchema,
   slidePointActionSchema,
@@ -1148,6 +1157,7 @@ export const studioPlanSchema = z
     /** Seed the generated durations were derived from (recorded for provenance). */
     seed: z.number().int().nonnegative(),
     workspace: studioWorkspacePinSchema,
+    pdf: studioPdfSchema.optional(),
     slides: z.array(studioSlideSchema).default([]),
     whiteboardAssets: z.array(studioWhiteboardAssetSchema).default([]),
     narration: studioNarrationSchema,
@@ -1177,6 +1187,8 @@ export const studioPlanSchema = z
     actions: z.array(studioPlanActionSchema).min(1),
   })
   .superRefine((plan, ctx) => {
+    if (!plan.pdf && usesPdf(plan.actions))
+      ctx.addIssue({ code: "custom", message: "PDF actions require a pinned PDF" });
     for (const message of runtimeContractIssues(plan.workspace, plan.runtime, plan.actions)) {
       ctx.addIssue({ code: "custom", message });
     }

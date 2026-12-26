@@ -70,6 +70,8 @@ function actionNeedsWallClock(action: StudioPlanAction, runtimeMode: StudioRunti
     case "console.point":
     case "runtime.collapseDock":
     case "runtime.expandDock":
+    case "pdf.show":
+    case "pdf.close":
     case "slide.show":
     case "slide.close":
     case "slide.point":

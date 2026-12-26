@@ -16,6 +16,7 @@ import { useApplyPersistedPlaybackSettings } from "../hooks/useApplyPersistedPla
 import { useAutoplayOnLoad } from "../hooks/useAutoplayOnLoad";
 import MediaControls from "./MediaControls";
 import DragDropOverlay from "./DragDropOverlay";
+import { PdfSurface } from "./pdf/PdfSurface";
 import SlidePanel from "./SlidePanel";
 import LessonStartIndicator from "./lessonStart/LessonStartIndicator";
 import { NextEditorProvider } from "../contexts/NextEditorProvider.tsx";
@@ -231,34 +232,36 @@ function EditorLayout({
     >
       <div className="flex-1 relative overflow-hidden" data-cursor-replay-target="editor-surface">
         <ScreenClipPlayback clips={currentRecording?.screenClips} cursor={<CursorComponent />}>
-          {/* CodeEditor statically pulls in Monaco, so its chunk is by far the
+          <PdfSurface author={!readOnly}>
+            {/* CodeEditor statically pulls in Monaco, so its chunk is by far the
             heaviest thing on the critical path. The skeleton stands in for it
             while that chunk loads, so the shell, the player bar, and the
             lesson's loading indicator paint immediately instead of the
             whole UI popping in at once when Monaco lands. The boundary keeps
             the same skeleton for anything inside CodeEditor that suspends. */}
-          <Suspense fallback={<EditorShellSkeleton breadcrumb={breadcrumb} fill />}>
-            {CodeEditor ? (
-              <>
-                <CodeEditor isAuthoring={!readOnly} breadcrumb={breadcrumb} />
-                <ProductTourOnce
-                  recordingLoading={recordingLoading}
-                  loadError={loadError}
-                  readOnly={readOnly}
-                  authorInteracted={authorInteracted}
-                />
-              </>
-            ) : (
-              <EditorShellSkeleton breadcrumb={breadcrumb} fill />
-            )}
-          </Suspense>
-          <SlidePanel positioning={fill ? "absolute" : "fixed"} />
-          {isWhiteboardOpen ? (
-            <Suspense fallback={null}>
-              <WhiteboardPanel positioning={fill ? "absolute" : "fixed"} />
+            <Suspense fallback={<EditorShellSkeleton breadcrumb={breadcrumb} fill />}>
+              {CodeEditor ? (
+                <>
+                  <CodeEditor isAuthoring={!readOnly} breadcrumb={breadcrumb} />
+                  <ProductTourOnce
+                    recordingLoading={recordingLoading}
+                    loadError={loadError}
+                    readOnly={readOnly}
+                    authorInteracted={authorInteracted}
+                  />
+                </>
+              ) : (
+                <EditorShellSkeleton breadcrumb={breadcrumb} fill />
+              )}
             </Suspense>
-          ) : null}
-          <CollaborationFollowOverlay />
+            <SlidePanel positioning={fill ? "absolute" : "fixed"} />
+            {isWhiteboardOpen ? (
+              <Suspense fallback={null}>
+                <WhiteboardPanel positioning={fill ? "absolute" : "fixed"} />
+              </Suspense>
+            ) : null}
+            <CollaborationFollowOverlay />
+          </PdfSurface>
         </ScreenClipPlayback>
         <CameraOverlay />
         <CaptionsOverlay />

@@ -277,6 +277,7 @@ export function compileLessonScript({
     },
     seed: script.build.seed,
     workspace: script.lesson.workspace,
+    ...(script.lesson.pdf ? { pdf: script.lesson.pdf } : {}),
     slides:
       resolvedSlides ??
       script.lesson.slides.map((slide) => {

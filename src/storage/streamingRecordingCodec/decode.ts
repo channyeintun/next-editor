@@ -1,3 +1,4 @@
+import type { PdfRecordingEvent } from "../../core/src/pdf";
 import { readScreenClipReferences } from "../screenClipFiles";
 import type { Recording, RecordingStreamDelta } from "../../core/src";
 import type { CursorRecordingEvent, RecordingClusterMeta } from "../../core/src/types";
@@ -208,6 +209,8 @@ function decodeSegment(
       assertFrameFormatCompatibility(frames, stream.formatVersion);
       return { recordCount: frames.length, commit: () => appendAll(records.frames, frames) };
     }
+    case SEGMENT_KIND.pdf:
+      return appendTo(records.pdfEvents, decodeRecords<PdfRecordingEvent>(payload, budget));
     case SEGMENT_KIND.slide: {
       const events = decodeRecords<SlideEvent>(payload, budget);
       const kept = events.filter(isSlideEventKeptOnDecode);
@@ -462,6 +465,7 @@ function buildDecodedRecording(
     createdAt: meta.createdAt,
     duration: Math.max(meta.duration, stream.maxSegmentTimeMs),
     frames: records.frames,
+    pdfEvents: nonEmpty(records.pdfEvents),
     slideEvents: nonEmpty(records.slideEvents),
     previewEvents: nonEmpty(records.previewEvents),
     previewInitialDocuments: nonEmpty(records.previewInitialDocuments),
@@ -734,6 +738,7 @@ export function createStreamingRecordingReader(): StreamingRecordingReader {
         duration,
         streamFinalized: finalized,
         newFrames: undelivered("frames"),
+        newPdfEvents: undelivered("pdfEvents"),
         newSlideEvents: undelivered("slideEvents"),
         newPreviewEvents: undelivered("previewEvents"),
         newPreviewInitialDocuments: undelivered("previewInitialDocuments"),

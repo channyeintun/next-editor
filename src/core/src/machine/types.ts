@@ -5,6 +5,7 @@ import type {
   PreviewInitialDocument,
   PreviewState,
 } from "../preview";
+import type { PdfChanged, PdfState } from "../pdf";
 import type { Slide, SlideEvent, SlidePreviewState } from "../slides";
 import type {
   CaptionTrack,
@@ -304,6 +305,8 @@ export interface EditorMachineContext extends EditorMachineHostHooks {
   lastAppliedPreviewEventIndex: number;
   /** Index of the last applied slide event during playback */
   lastAppliedSlideEventIndex: number;
+  pdf: PdfState | null;
+  lastAppliedPdfEventIndex: number;
   /** Index of the last applied workspace event during playback */
   lastAppliedWorkspaceEventIndex: number;
   /** Index of the last applied runtime event during playback */
@@ -555,6 +558,7 @@ type RecordingControlEvent =
 /** What the app reports while a take records. */
 type CaptureEvent =
   | CaptureFrameEvent
+  | PdfChanged
   | SlideEventOccurred
   | PreviewEventOccurred
   | PreviewInitialDocumentOccurred
@@ -728,6 +732,8 @@ export const createInitialContext = (input: EditorMachineInput): EditorMachineCo
     lastAppliedFrameIndex: -1,
     lastAppliedPreviewEventIndex: -1,
     lastAppliedSlideEventIndex: -1,
+    pdf: null,
+    lastAppliedPdfEventIndex: -1,
     lastAppliedWorkspaceEventIndex: -1,
     lastAppliedRuntimeEventIndex: -1,
     lastAppliedWhiteboardEventIndex: -1,

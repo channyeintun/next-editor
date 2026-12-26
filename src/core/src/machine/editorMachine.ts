@@ -1,3 +1,4 @@
+import { changePdf } from "./pdfTrack";
 import { setup, assign, raise, stateIn, stopChild, enqueueActions } from "xstate";
 import type { EditorMachineContext, EditorMachineEvent, EditorMachineInput } from "./types";
 import { createInitialContext } from "./types";
@@ -296,6 +297,7 @@ export const editorMachine = setup({
     captureInitialFrame,
     captureFrame,
     capturePreviewRefreshFrame,
+    changePdf: assign(changePdf),
     captureSlideEvent,
     capturePreviewEvent,
     capturePreviewInitialDocument,
@@ -490,6 +492,7 @@ export const editorMachine = setup({
       guard: "isForLoadedRecording",
       actions: "setChapters",
     },
+    PDF_VIEW: { actions: "changePdf" },
     // Screen recording is independent of the session's finalize join: its blob never enters the
     // `Recording`, so these are handled at the machine root and fire in any state. SCREEN_STOPPED
     // may land after the machine has already moved on to `loading`/`playback` or begun another

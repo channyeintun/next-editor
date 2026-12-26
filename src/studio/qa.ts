@@ -1,3 +1,5 @@
+import { usesPdf } from "./pdf";
+import { pdfMatchesPlan } from "./pdfRender";
 import type { Recording, RecordingTrackKind } from "../core/src";
 import { resolveLatestRuntimeSnapshot } from "../core/src/runtimeTrack";
 import { RECORDING_SCHEMA_VERSION } from "../core/src/utils/deltaTypes";
@@ -178,6 +180,24 @@ export async function runArtifactChecks({
   const requiredKinds: RecordingTrackKind[] = ["editor", "audio", "workspace", "runtime", "cursor"];
   if (usesPreview) {
     requiredKinds.push("preview");
+  }
+  if (usesPdf(plan.actions)) {
+    requiredKinds.push("pdf");
+    checkEventTrack(
+      "pdf.monotonic",
+      (artifactRecording.pdfEvents ?? []).map((event) => event.timestamp),
+      duration,
+      results,
+      true,
+    );
+    const ok = pdfMatchesPlan(plan, artifactRecording);
+    results.push({
+      id: "pdf.views",
+      ok,
+      detail: ok
+        ? "PDF pages match the script"
+        : "Recorded PDF or navigation differs from the script",
+    });
   }
   const missingKinds = requiredKinds.filter((kind) => !trackKinds.has(kind));
   results.push({

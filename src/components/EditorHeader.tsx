@@ -6,6 +6,7 @@ import { useWhiteboardContext } from "../contexts/WhiteboardContext";
 import { useWorkspaceLessonType, useWorkspaceSaveStatus } from "../hooks/useWorkspace";
 import { lessonSupportsPreview } from "../types/lessonTypes";
 import FileSidebarToggleButton from "./fileSidebar/FileSidebarToggleButton";
+import { PdfButton } from "./pdf/PdfSurface";
 import SlidesButton from "./SlidesButton";
 import CollaborationPanel from "./CollaborationPanel";
 import WorkspaceSettingsButton from "./editorHeader/WorkspaceSettingsButton";
@@ -117,6 +118,7 @@ function EditorHeader({ isAuthoring, breadcrumb }: EditorHeaderProps) {
         <WorkspaceSettingsButton isAuthoring={isAuthoring} />
         <div className="mx-1 hidden h-4 w-px bg-slate-700 sm:block" />
         <div className="flex items-center gap-0.5 sm:gap-2">
+          <PdfButton />
           <WhiteboardHeaderButton />
           <SlidesButton presentationToggleOnly={!isAuthoring} />
           {/* Playground lessons (Go, Kotlin, Rust, …) have no preview surface — the

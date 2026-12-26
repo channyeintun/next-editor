@@ -5,6 +5,7 @@ import type {
   PreviewInitialDocument,
   PreviewState,
 } from "./preview";
+import type { PdfRecordingEvent } from "./pdf";
 import type { Slide, SlideEvent, SlidePreviewState } from "./slides";
 import type { RuntimeRecordingEvent, RuntimeRecordingSnapshot } from "./runtime";
 import type { WorkspaceRecordingEvent, WorkspaceRecordingSnapshot } from "./workspace";
@@ -56,6 +57,7 @@ export type RecordingTrackKind =
   | "preview"
   | "workspace"
   | "runtime"
+  | "pdf"
   | "slide"
   | "whiteboard"
   | "chat";
@@ -130,6 +132,7 @@ export interface Recording {
    */
   keyframeInterval: number;
   slideEvents?: SlideEvent[];
+  pdfEvents?: PdfRecordingEvent[];
   previewEvents?: PreviewEvent[];
   previewInitialDocuments?: PreviewInitialDocument[];
   previewPatchBatches?: PreviewDomPatchBatch[];
@@ -208,6 +211,7 @@ export interface RecordingStreamDelta {
   streamFinalized: boolean;
   newFrames: import("./utils/deltaTypes").DeltaFrame[];
   newSlideEvents: SlideEvent[];
+  newPdfEvents: PdfRecordingEvent[];
   newPreviewEvents: PreviewEvent[];
   newPreviewInitialDocuments: PreviewInitialDocument[];
   newPreviewPatchBatches: PreviewDomPatchBatch[];

@@ -79,6 +79,12 @@ function makePlan(overrides?: { failRun?: boolean }): {
       calls.push(`preview-expect:${actionId}`);
       return { actionId };
     },
+    async showPdf({ page }) {
+      return { page };
+    },
+    async closePdf() {
+      return {};
+    },
     async showSlide({ slideId }) {
       calls.push(`slide:${slideId}`);
       return { slideId };

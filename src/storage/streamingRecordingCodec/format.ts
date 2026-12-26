@@ -123,7 +123,8 @@ export const SEGMENT_KIND = {
   // typecheck demands.
   /** Raw content-addressed workspace asset; project snapshots carry only its descriptor. */
   workspaceAsset: 11,
-  // Audio/camera are never inline — they remain sibling files. 12+ are free for future kinds.
+  pdf: 12,
+  // Audio/camera are never inline — they remain sibling files. 13+ are free for future kinds.
 } as const;
 
 export type SegmentKind = (typeof SEGMENT_KIND)[keyof typeof SEGMENT_KIND];
@@ -139,6 +140,7 @@ export type SegmentKind = (typeof SEGMENT_KIND)[keyof typeof SEGMENT_KIND];
  */
 const EVENT_TRACK_SEGMENT_KINDS: Record<Exclude<RecordingTrackName, "frames">, SegmentKind> = {
   slideEvents: SEGMENT_KIND.slide,
+  pdfEvents: SEGMENT_KIND.pdf,
   previewEvents: SEGMENT_KIND.preview,
   previewInitialDocuments: SEGMENT_KIND.previewDoc,
   previewPatchBatches: SEGMENT_KIND.previewPatch,

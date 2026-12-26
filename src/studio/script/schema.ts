@@ -1,3 +1,4 @@
+import { studioPdfSchema, usesPdf } from "../pdf";
 import * as z from "zod";
 import {
   consoleLineTargetSchema as planConsoleLineTargetSchema,
@@ -242,6 +243,11 @@ const scriptPreviewRouteSchema = scriptActionBase.extend({
   ...fields["preview.route"],
 });
 
+const scriptPdfShowSchema = scriptActionBase.extend({
+  type: z.literal("pdf.show"),
+  ...fields["pdf.show"],
+});
+const scriptPdfCloseSchema = scriptActionBase.extend({ type: z.literal("pdf.close") });
 const scriptSlideShowSchema = scriptActionBase.extend({
   type: z.literal("slide.show"),
   ...fields["slide.show"],
@@ -289,6 +295,8 @@ const scriptActionSchema = z.discriminatedUnion("type", [
   scriptPreviewScrollSchema,
   scriptPreviewRouteSchema,
   scriptPreviewPointSchema,
+  scriptPdfShowSchema,
+  scriptPdfCloseSchema,
   scriptSlideShowSchema,
   scriptSlideCloseSchema,
   scriptSlidePointSchema,
@@ -385,6 +393,7 @@ export const lessonScriptSchema = z
       title: z.string().min(1),
       locale: z.string().min(1),
       workspace: studioWorkspacePinSchema,
+      pdf: studioPdfSchema.optional(),
       slides: z.array(scriptSlideSchema).default([]),
       whiteboardAssets: z.array(studioWhiteboardAssetSchema).default([]),
     }),
@@ -405,6 +414,8 @@ export const lessonScriptSchema = z
   })
   .superRefine((script, ctx) => {
     const actions = script.scenes.flatMap((scene) => scene.actions);
+    if (!script.lesson.pdf && usesPdf(actions))
+      ctx.addIssue({ code: "custom", message: "PDF actions require lesson.pdf" });
     for (const message of runtimeContractIssues(script.lesson.workspace, script.runtime, actions)) {
       ctx.addIssue({ code: "custom", message });
     }

@@ -28,6 +28,7 @@ export type TrackName =
   | "workspace"
   | "runtime"
   | "whiteboard"
+  | "pdf"
   | "slides"
   | "cursor"
   | "captions"
@@ -865,6 +866,15 @@ export function diffRecordings(
     ["runtime", runtimeItems],
     ["whiteboard", whiteboardItems],
     ["slides", slideItems],
+    [
+      "pdf",
+      (recording) =>
+        (recording.pdfEvents ?? []).map(({ timestamp, document, ...view }) => ({
+          timesMs: [timestamp],
+          key: canonicalJson({ ...view, name: document?.name, bytes: document?.bytes.length }),
+          description: view.isOpen ? `PDF page ${view.page}` : "PDF closed",
+        })),
+    ],
     ["cursor", (recording) => cursorItems(recording, options.cursorRestGapMs)],
     ["captions", captionItems],
     ["chapters", chapterItems],

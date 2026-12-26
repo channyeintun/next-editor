@@ -160,6 +160,18 @@ function makeRecording(): DecodedRecording {
     duration: 2_000,
     keyframeInterval: 120,
     frames: FRAMES,
+    pdfEvents: [
+      {
+        timestamp: 110,
+        sourceIndex: 0,
+        document: { name: "test.pdf", bytes: new Uint8Array(new TextEncoder().encode("%PDF-1.7")) },
+        isOpen: true,
+        page: 1,
+        zoom: 1,
+        x: 0.5,
+        y: 0.5,
+      },
+    ],
     slideEvents: [{ timestamp: 100, type: "slide_open", slideId: "slide-1", indexv: 0 }],
     previewEvents: [{ type: "preview_open", timestamp: 120, isOpen: true }],
     previewInitialDocuments: [
