@@ -10,6 +10,7 @@ describe("invalidateLessonDerivedQueries", () => {
     const queryClient = new QueryClient();
     const keys: QueryKey[] = [
       ["lessons", "mine"],
+      ["lessons", "mine", "by-slug", "draft-lesson"],
       ["lessons", "infinite"],
       ["lessons", "detail", "rust-ownership"],
       ["authors", "chan"],

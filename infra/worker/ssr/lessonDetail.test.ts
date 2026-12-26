@@ -2,12 +2,15 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { hydrate, QueryClient, type DehydratedState } from "@tanstack/react-query";
 import { describe, expect, it } from "vite-plus/test";
+import type { OwnedLesson } from "../../db/types";
+import { lessonKeys } from "../../lessons/queryKeys";
 import type { Lesson } from "../../lessons/types";
 import {
   buildLessonJsonLd,
   injectLessonDocument,
   renderLessonDetailResponse,
   renderMissingLessonResponse,
+  renderOwnedDraftLessonResponse,
   toIsoDuration,
 } from "./lessonDetail";
 import {
@@ -252,5 +255,44 @@ describe("lesson detail SSR", () => {
     hydrate(queryClient, readQueryState(document));
     expect(queryClient.getQueryState(["lessons", "detail", "gone"])?.status).toBe("success");
     expect(queryClient.getQueryData(["lessons", "detail", "gone"])).toBeNull();
+  });
+
+  it("serves an owner's draft as a private noindex 200 shell hydrated under lessons.mine", async () => {
+    const draft: OwnedLesson = {
+      id: "draft-1",
+      slug: "rust-draft",
+      title: "Draft Ownership",
+      description: "Internal draft",
+      thumbnail: "media/lessons/draft-1/thumb.webp",
+      ne: "media/lessons/draft-1/lesson.ne",
+      duration: "5:00",
+      tags: ["rust"],
+      authorUrl: "/learn/@chan",
+      status: "draft",
+      publishedAt: null,
+    };
+
+    const response = await renderOwnedDraftLessonResponse(
+      new Response(INDEX_HTML, { headers: { "content-type": "text/html; charset=utf-8" } }),
+      { lesson: draft, slug: draft.slug },
+    );
+    const document = await response.text();
+
+    expect(response.status).toBe(200);
+    expect(response.headers.get("cache-control")).toBe("private, no-store");
+    expect(response.headers.get("content-security-policy")).toBe("frame-ancestors 'self'");
+    expect(document).toContain("<title>Draft Ownership | Next Editor</title>");
+    expect(document).toContain('<meta name="robots" content="noindex,nofollow" />');
+    expect(document).toContain(
+      '<link rel="preload" href="/media/lessons/draft-1/lesson.ne" as="fetch" crossorigin="anonymous" />',
+    );
+
+    const queryClient = new QueryClient();
+    hydrate(queryClient, readQueryState(document));
+    expect(queryClient.getQueryData(lessonDetailQueryKey("rust-draft"))).toBeNull();
+    expect(queryClient.getQueryData(lessonKeys.ownedBySlug("rust-draft"))).toEqual({
+      status: "ok",
+      lesson: draft,
+    });
   });
 });

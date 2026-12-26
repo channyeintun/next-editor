@@ -34,6 +34,27 @@ export async function fetchMyLesson(lessonId: string): Promise<MyLessonResult> {
   }
 }
 
+/**
+ * Fetch one lesson by slug verified by the server to belong to the signed-in
+ * user (draft or published), backing owner draft playback at `/learn/:slug`.
+ */
+export async function fetchMyLessonBySlug(slug: string): Promise<MyLessonResult> {
+  try {
+    const res = await apiClient.get<OwnedLesson>(
+      `/lessons/mine/by-slug/${encodeURIComponent(slug)}`,
+    );
+    return { status: "ok", lesson: res.data };
+  } catch (error) {
+    if (isUnauthorizedError(error)) {
+      return { status: "unauthenticated" };
+    }
+    if (isNotFoundError(error)) {
+      return { status: "not-found" };
+    }
+    throw error;
+  }
+}
+
 export async function publishLesson(lessonId: string): Promise<void> {
   await apiClient.post(`/lessons/${lessonId}/publish`);
 }

@@ -348,6 +348,21 @@ export async function getOwnedLessonById(
   return row ?? null;
 }
 
+// Owner-scoped counterpart to getPublishedLessonBySlug: lets the signed-in
+// owner play their own lesson by slug while it is still a draft, while
+// returning null for unknown slugs or another user's lesson.
+export async function getOwnedLessonBySlug(
+  db: D1Database,
+  slug: string,
+  ownerId: string,
+): Promise<LessonRow | null> {
+  const row = await db
+    .prepare("SELECT * FROM lessons WHERE slug = ? AND owner_id = ? LIMIT 1")
+    .bind(slug, ownerId)
+    .first<LessonRow>();
+  return row ?? null;
+}
+
 export interface InsertDraftLessonParams {
   id: string;
   slug: string;

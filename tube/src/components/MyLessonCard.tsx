@@ -28,7 +28,7 @@ import {
 import LangText from "@app/components/LangText";
 import PopoverMenu from "@app/components/PopoverMenu";
 import HoverRing from "@app/components/hoverRing/HoverRing";
-import { lessonEditHref, lessonExportHref, resolveThumb } from "../lib/links";
+import { lessonEditHref, lessonExportHref, lessonHref, resolveThumb } from "../lib/links";
 import AddToPlaylistPopover from "./AddToPlaylistPopover";
 import ThumbnailTile from "./ThumbnailTile";
 
@@ -139,9 +139,9 @@ export default function MyLessonCard({ lesson }: { lesson: OwnedLesson }) {
     );
   };
 
-  // Only a published lesson has a page to open: the public lesson routes never
-  // serve drafts, so a draft card stays a plain (non-link) card.
-  const href = isPublished ? `/learn/${lesson.slug}` : null;
+  // Both published and draft lessons open `/learn/:slug`: the owner-scoped
+  // lookup lets the author play and review drafts before publishing.
+  const href = lessonHref(lesson.slug);
 
   // The badges repeat what the heading's hidden text says, so they are hidden
   // from assistive tech; inside the thumbnail link they would be anyway.
@@ -149,10 +149,9 @@ export default function MyLessonCard({ lesson }: { lesson: OwnedLesson }) {
     <>
       <ThumbnailTile
         src={resolveThumb(lesson.thumbnail)}
-        // A draft's image is decorative: the title is the heading right below.
-        alt={href ? lesson.title : ""}
+        alt={lesson.title}
         fallbackIcon={Play}
-        hoverScale={href !== null}
+        hoverScale
       />
       <span
         aria-hidden="true"
@@ -181,20 +180,14 @@ export default function MyLessonCard({ lesson }: { lesson: OwnedLesson }) {
           screen-reader users get one stop for the lesson (the title), then
           one for its options. The options button sits in the title row, not
           on the thumbnail, so no control is nested inside the link. */}
-      {href ? (
-        <Link
-          to={href}
-          tabIndex={-1}
-          aria-hidden="true"
-          className="relative block aspect-video overflow-hidden rounded-xl bg-slate-900"
-        >
-          {thumbnail}
-        </Link>
-      ) : (
-        <div className="relative aspect-video overflow-hidden rounded-xl bg-slate-900">
-          {thumbnail}
-        </div>
-      )}
+      <Link
+        to={href}
+        tabIndex={-1}
+        aria-hidden="true"
+        className="relative block aspect-video overflow-hidden rounded-xl bg-slate-900"
+      >
+        {thumbnail}
+      </Link>
 
       <div className="mt-3 space-y-2">
         {/* Always mounted, and first, so screen readers announce the progress
@@ -248,18 +241,12 @@ export default function MyLessonCard({ lesson }: { lesson: OwnedLesson }) {
               <h3 className="text-sm font-semibold leading-snug text-white">
                 {/* The two-line clamp (overflow: hidden) sits on the link, not
                     the h3, so an ancestor's overflow cannot clip the focus ring. */}
-                {href ? (
-                  <Link
-                    to={href}
-                    className="line-clamp-2 rounded outline-none hover:underline focus-visible:ring-2 focus-visible:ring-pinata-purple focus-visible:ring-offset-2 focus-visible:ring-offset-[#11141c]"
-                  >
-                    <LangText text={lesson.title} />
-                  </Link>
-                ) : (
-                  <span className="line-clamp-2">
-                    <LangText text={lesson.title} />
-                  </span>
-                )}
+                <Link
+                  to={href}
+                  className="line-clamp-2 rounded outline-none hover:underline focus-visible:ring-2 focus-visible:ring-pinata-purple focus-visible:ring-offset-2 focus-visible:ring-offset-[#11141c]"
+                >
+                  <LangText text={lesson.title} />
+                </Link>
                 {/* The status and duration badges are hidden from assistive
                     tech, so the heading carries them, after the link: the
                     link's name stays exactly its visible title. */}

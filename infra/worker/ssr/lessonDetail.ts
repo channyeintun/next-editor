@@ -1,4 +1,6 @@
 import { dehydrate, QueryClient } from "@tanstack/react-query";
+import type { OwnedLesson } from "../../db/types";
+import { lessonKeys } from "../../lessons/queryKeys";
 import type { Lesson } from "../../lessons/types";
 import { lessonDetailQueryKey } from "../../../src/shared/serverQueryState";
 import {
@@ -218,7 +220,7 @@ export function injectLessonDocument(
  *   mode (cors) and credentials mode (same-origin) as the plain same-origin
  *   `fetch(url, { signal })` in recordingFetch.ts.
  */
-function recordingPreloadLink(lesson: Lesson): string {
+function recordingPreloadLink(lesson: Pick<Lesson, "ne">): string {
   return `<link rel="preload" href="/${escapeAttribute(lesson.ne)}" as="fetch" crossorigin="anonymous" />`;
 }
 
@@ -227,6 +229,46 @@ export function renderLessonDetailResponse(
   context: LessonDocumentContext,
 ): Promise<Response> {
   return rewriteHtmlAsset(assetResponse, (document) => injectLessonDocument(document, context));
+}
+
+export interface OwnedDraftLessonDocumentContext {
+  lesson: OwnedLesson;
+  slug: string;
+}
+
+/**
+ * Dehydrated React Query cache for the signed-in owner visiting their own
+ * draft lesson directly at `/learn/:slug`: the public detail key stays `null`
+ * (unpublished), while the owner-scoped key under `lessons.mine` starts ready
+ * and is dropped automatically on sign-out or account switch.
+ */
+export function dehydrateOwnedDraftDetail(slug: string, lesson: OwnedLesson) {
+  const client = new QueryClient();
+  client.setQueryData(lessonDetailQueryKey(slug), null);
+  client.setQueryData(lessonKeys.ownedBySlug(slug), { status: "ok", lesson });
+  const state = dehydrate(client);
+  client.clear();
+  return state;
+}
+
+export async function renderOwnedDraftLessonResponse(
+  assetResponse: Response,
+  { lesson, slug }: OwnedDraftLessonDocumentContext,
+): Promise<Response> {
+  const rewritten = await rewriteHtmlAsset(assetResponse, (document) => {
+    const titled = setTitle(document, `${lesson.title} | Next Editor`);
+    const noindex = setMeta(titled, "name", "robots", "noindex,nofollow");
+    return appendToHead(
+      noindex,
+      `${recordingPreloadLink(lesson)}\n    ${serverQueryStateScript(dehydrateOwnedDraftDetail(slug, lesson))}`,
+    );
+  });
+  if (rewritten === assetResponse) {
+    return assetResponse;
+  }
+  rewritten.headers.set("Cache-Control", "private, no-store");
+  rewritten.headers.set("Content-Security-Policy", "frame-ancestors 'self'");
+  return rewritten;
 }
 
 /**

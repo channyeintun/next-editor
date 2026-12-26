@@ -27,7 +27,7 @@ export default function LessonDetailRoute() {
   }
 
   if (lesson) {
-    return <LessonDetail lesson={lesson} />;
+    return <LessonDetail lesson={lesson} isDraft={Boolean(lessonQuery.isDraft)} />;
   }
 
   // lesson === null → no slug match; isError → fetch failed.

@@ -1,6 +1,8 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
+import { getLiveSession, getOwnedLessonBySlug } from "../../db/queries";
+import type { LessonRow, UserRow } from "../../db/types";
 import type { Lesson } from "../../lessons/types";
 import type { Env } from "../env";
 import app from "../index";
@@ -9,6 +11,11 @@ import { serveLessonDetailDocument } from "./lessonDetailRoute";
 
 vi.mock("../lessonCatalog", () => ({
   findPublishedLessonBySlug: vi.fn<(env: Env, slug: string) => Promise<Lesson | null>>(),
+}));
+vi.mock("../../db/queries", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../../db/queries")>()),
+  getLiveSession: vi.fn<() => Promise<{ user: UserRow; signedInAt: number } | null>>(),
+  getOwnedLessonBySlug: vi.fn<() => Promise<LessonRow | null>>(),
 }));
 
 const INDEX_HTML = readFileSync(
@@ -160,5 +167,64 @@ describe("lesson detail route", () => {
     expect(await response.text()).toContain(
       "<title>Ownership &amp; Borrowing | Next Editor</title>",
     );
+  });
+
+  it("serves a signed-in owner's unpublished draft at /learn/:slug as private 200 and hides it from others", async () => {
+    vi.mocked(findPublishedLessonBySlug).mockResolvedValue(null);
+    vi.mocked(getLiveSession).mockResolvedValue({
+      user: { id: "owner-1", username: "chan" } as UserRow,
+      signedInAt: 1,
+    });
+    vi.mocked(getOwnedLessonBySlug).mockImplementation(async (_db, slug, ownerId) =>
+      slug === "my-draft" && ownerId === "owner-1"
+        ? ({
+            id: "draft-1",
+            slug: "my-draft",
+            owner_id: "owner-1",
+            title: "My Draft Lesson",
+            description: "Reviewing draft",
+            thumbnail: "media/lessons/draft-1/thumb.webp",
+            ne: "media/lessons/draft-1/draft-1.ne",
+            duration: "4:00",
+            tags: null,
+            author: "Chan",
+            author_url: "/learn/@chan",
+            status: "draft",
+            published_at: null,
+            created_at: 1,
+            updated_at: 1,
+          } satisfies LessonRow)
+        : null,
+    );
+
+    const withDbEnv = { ...env(), DB: {} as D1Database };
+
+    const ownerResponse = await serveLessonDetailDocument(
+      withDbEnv,
+      new Request("https://nexteditor.dev/learn/my-draft", {
+        headers: { cookie: "__Host-ne_session=owner-session" },
+      }),
+      "my-draft",
+    );
+    const ownerDocument = await ownerResponse.text();
+    expect(ownerResponse.status).toBe(200);
+    expect(ownerResponse.headers.get("cache-control")).toBe("private, no-store");
+    expect(ownerResponse.headers.get("content-security-policy")).toBe("frame-ancestors 'self'");
+    expect(ownerDocument).toContain("<title>My Draft Lesson | Next Editor</title>");
+    expect(ownerDocument).toContain('<meta name="robots" content="noindex,nofollow" />');
+
+    // A signed-in non-owner gets the same 404 as an unknown slug.
+    vi.mocked(getLiveSession).mockResolvedValueOnce({
+      user: { id: "other-user", username: "ada" } as UserRow,
+      signedInAt: 1,
+    });
+    const nonOwnerResponse = await serveLessonDetailDocument(
+      withDbEnv,
+      new Request("https://nexteditor.dev/learn/my-draft", {
+        headers: { cookie: "__Host-ne_session=other-session" },
+      }),
+      "my-draft",
+    );
+    expect(nonOwnerResponse.status).toBe(404);
   });
 });

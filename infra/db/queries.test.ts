@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from "vite-plus/test";
 import { MAX_LESSONS_PER_OWNER, MAX_LIVE_SESSIONS_PER_USER } from "./ownerLimits";
 import {
   createSession,
+  getOwnedLessonBySlug,
   insertDraftLesson,
   listPublishedLessons,
   updateLesson,
@@ -554,5 +555,25 @@ describe("updateLesson", () => {
 
     expect(await updateLesson(db, "l1", "someone-else", { duration: "0:01" })).toBeNull();
     expect(await updateLesson(db, "l1", "owner", {})).toMatchObject({ duration: "12:34" });
+  });
+});
+
+describe("getOwnedLessonBySlug", () => {
+  it("returns the owner's draft or published lesson by slug and hides it from non-owners", async () => {
+    const db = createDb([
+      { id: "d1", publishedAt: 0, status: "draft" },
+      { id: "p1", publishedAt: 1, status: "published" },
+    ]);
+
+    expect(await getOwnedLessonBySlug(db, "slug-d1", "owner")).toMatchObject({
+      id: "d1",
+      status: "draft",
+    });
+    expect(await getOwnedLessonBySlug(db, "slug-p1", "owner")).toMatchObject({
+      id: "p1",
+      status: "published",
+    });
+    expect(await getOwnedLessonBySlug(db, "slug-d1", "someone-else")).toBeNull();
+    expect(await getOwnedLessonBySlug(db, "no-such-slug", "owner")).toBeNull();
   });
 });

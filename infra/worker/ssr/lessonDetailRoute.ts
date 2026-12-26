@@ -1,7 +1,14 @@
+import { getOwnedLessonBySlug } from "../../db/queries";
+import { lessonRowToOwnedLesson, type OwnedLesson } from "../../db/types";
 import type { Lesson } from "../../lessons/types";
+import { getCurrentUserFromRequest, sessionCookieValueFromRequest } from "../auth/session";
 import type { Env } from "../env";
 import { findPublishedLessonBySlug } from "../lessonCatalog";
-import { renderLessonDetailResponse, renderMissingLessonResponse } from "./lessonDetail";
+import {
+  renderLessonDetailResponse,
+  renderMissingLessonResponse,
+  renderOwnedDraftLessonResponse,
+} from "./lessonDetail";
 import { serveAppShell, withoutValidators } from "./staticDocuments";
 
 // A failed lookup is not a missing lesson: only a lookup that succeeded and
@@ -9,12 +16,33 @@ import { serveAppShell, withoutValidators } from "./staticDocuments";
 // to drop a real lesson, nor dehydrate a "Lesson not found" verdict the client
 // would then show without retrying.
 type LessonLookup = { ok: true; lesson: Lesson | null } | { ok: false; error: unknown };
+type OwnedDraftLookup = { ok: true; lesson: OwnedLesson | null } | { ok: false; error: unknown };
 
 function lookUpLesson(env: Env, slug: string): Promise<LessonLookup> {
   return findPublishedLessonBySlug(env, slug).then(
     (lesson): LessonLookup => ({ ok: true, lesson }),
     (error: unknown): LessonLookup => ({ ok: false, error }),
   );
+}
+
+async function lookUpOwnedDraftLesson(
+  env: Env,
+  request: Request,
+  slug: string,
+): Promise<OwnedDraftLookup> {
+  if (!env.DB || !sessionCookieValueFromRequest(request)) {
+    return { ok: true, lesson: null };
+  }
+  try {
+    const user = await getCurrentUserFromRequest(request, env.DB);
+    if (!user) {
+      return { ok: true, lesson: null };
+    }
+    const row = await getOwnedLessonBySlug(env.DB, slug, user.id);
+    return { ok: true, lesson: row ? lessonRowToOwnedLesson(row) : null };
+  } catch (error: unknown) {
+    return { ok: false, error };
+  }
 }
 
 /**
@@ -60,6 +88,17 @@ export async function serveLessonDetailDocument(
 
   try {
     if (!lookup.lesson) {
+      const ownedLookup = await lookUpOwnedDraftLesson(env, request, slug);
+      if (!ownedLookup.ok) {
+        console.error("Lesson detail SSR failed", { slug }, ownedLookup.error);
+        return assetResponse;
+      }
+      if (ownedLookup.lesson) {
+        return await renderOwnedDraftLessonResponse(assetResponse, {
+          lesson: ownedLookup.lesson,
+          slug,
+        });
+      }
       return await renderMissingLessonResponse(assetResponse, slug);
     }
 

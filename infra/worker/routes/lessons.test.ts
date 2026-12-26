@@ -4,6 +4,7 @@ import { getCurrentUser } from "../auth/session";
 import {
   deleteLesson,
   getOwnedLessonById,
+  getOwnedLessonBySlug,
   insertDraftLesson,
   listPublishedLessons,
   updateLesson,
@@ -21,6 +22,7 @@ vi.mock("../../db/queries", () => ({
   listPublishedLessons: vi.fn<() => Promise<{ rows: LessonRow[]; nextPage: number | null }>>(),
   updateLesson: vi.fn<() => Promise<LessonRow | null>>(),
   getOwnedLessonById: vi.fn<() => Promise<LessonRow | null>>(async () => null),
+  getOwnedLessonBySlug: vi.fn<() => Promise<LessonRow | null>>(async () => null),
   deleteLesson: vi.fn<() => Promise<boolean>>(),
 }));
 
@@ -679,5 +681,60 @@ describe("lessonsRoute GET /mine/:id", () => {
 
     expect(response.status).toBe(404);
     expect(getOwnedLessonById).toHaveBeenCalledWith(expect.anything(), VICTIM_ID, "user-1");
+  });
+});
+
+describe("lessonsRoute GET /mine/by-slug/:slug", () => {
+  it("requires a signed-in user", async () => {
+    vi.mocked(getCurrentUser).mockResolvedValueOnce(null);
+
+    const response = await lessonsRoute.request(
+      "https://nexteditor.dev/mine/by-slug/my-draft",
+      undefined,
+      env,
+    );
+
+    expect(response.status).toBe(401);
+    expect(getOwnedLessonBySlug).not.toHaveBeenCalled();
+  });
+
+  it("returns the owner's draft lesson with private no-store caching", async () => {
+    vi.mocked(getOwnedLessonBySlug).mockResolvedValueOnce({
+      ...lessonRow(LESSON_ID),
+      slug: "my-draft",
+      status: "draft",
+      published_at: null,
+    });
+
+    const response = await lessonsRoute.request(
+      "https://nexteditor.dev/mine/by-slug/my-draft",
+      undefined,
+      env,
+    );
+
+    expect(response.status).toBe(200);
+    expect(response.headers.get("cache-control")).toBe("private, no-store");
+    expect(getOwnedLessonBySlug).toHaveBeenCalledWith(expect.anything(), "my-draft", "user-1");
+    expect(await response.json()).toMatchObject({
+      id: LESSON_ID,
+      slug: "my-draft",
+      status: "draft",
+      authorUrl: "/learn/@ada",
+      ne: `media/lessons/${LESSON_ID}/${LESSON_ID}.ne`,
+    });
+  });
+
+  it("answers 404 when the slug belongs to someone else or does not exist", async () => {
+    vi.mocked(getOwnedLessonBySlug).mockResolvedValueOnce(null);
+
+    const response = await lessonsRoute.request(
+      "https://nexteditor.dev/mine/by-slug/victim-draft",
+      undefined,
+      env,
+    );
+
+    expect(response.status).toBe(404);
+    expect(response.headers.get("cache-control")).toBe("private, no-store");
+    expect(getOwnedLessonBySlug).toHaveBeenCalledWith(expect.anything(), "victim-draft", "user-1");
   });
 });

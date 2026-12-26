@@ -95,16 +95,20 @@ describe("MyLessonCard", () => {
     expect(screen.getByText("Published")).toHaveAttribute("aria-hidden", "true");
   });
 
-  it("keeps a draft card unlinked, since drafts have no lesson page", () => {
-    render(card({ status: "draft" }));
+  it("opens a draft lesson from the thumbnail and the title, with one tab stop", () => {
+    render(card({ status: "draft", publishedAt: null }));
 
-    expect(screen.queryByRole("link")).not.toBeInTheDocument();
-    expect(document.querySelector("a")).toBeNull();
+    const title = screen.getByRole("link", { name: "Intro" });
+    expect(title).toHaveAttribute("href", "/learn/intro");
+    const links = document.querySelectorAll('a[href="/learn/intro"]');
+    expect(links).toHaveLength(2);
+    const thumbnail = [...links].find((link) => link !== title)!;
+    expect(thumbnail).toHaveAttribute("tabindex", "-1");
+    expect(thumbnail).toHaveAttribute("aria-hidden", "true");
+    expect(thumbnail).toHaveTextContent("Draft");
     expect(
       screen.getByRole("heading", { name: "Intro, draft, duration 1:00" }),
     ).toBeInTheDocument();
-    // The title is the heading, so the draft's thumbnail image is decorative.
-    expect(screen.queryByRole("img")).not.toBeInTheDocument();
   });
 
   it("puts the options button in the title row, after the title and outside any link", () => {

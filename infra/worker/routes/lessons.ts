@@ -5,6 +5,7 @@ import { forgetMediaObject, forgetMediaObjectsUnder } from "../../db/mediaObject
 import {
   deleteLesson,
   getOwnedLessonById,
+  getOwnedLessonBySlug,
   insertDraftLesson,
   listOwnedLessons,
   publishLesson,
@@ -373,6 +374,20 @@ lessonsRoute.get("/mine", requireUser, async (c) => {
 
   const rows = await listOwnedLessons(c.env.DB, user.id);
   return c.json({ lessons: rows.map(lessonRowToOwnedLesson) });
+});
+
+// Single owned lesson (draft or published) by slug — lets the signed-in owner
+// play and review their own draft lesson at /learn/:slug while keeping the
+// public /:slug route below published-only. Returns 404 for unknown slugs and
+// for lessons owned by someone else.
+lessonsRoute.get("/mine/by-slug/:slug", requireUser, async (c) => {
+  const user = c.get("user");
+
+  const row = await getOwnedLessonBySlug(c.env.DB, c.req.param("slug"), user.id);
+  if (!row) {
+    return c.json({ error: "not found" }, 404, { "Cache-Control": "private, no-store" });
+  }
+  return c.json(lessonRowToOwnedLesson(row), 200, { "Cache-Control": "private, no-store" });
 });
 
 // Single owned lesson (draft or published) by id — backs owner-only flows

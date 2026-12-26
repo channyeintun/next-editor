@@ -1,7 +1,9 @@
+import { AxiosError } from "axios";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { apiClient } from "../apiClient";
 import {
   deleteLesson,
+  fetchMyLessonBySlug,
   fetchMyLessons,
   publishLesson,
   unpublishLesson,
@@ -10,7 +12,8 @@ import {
   updateLessonThumbnail,
 } from "./myLessonsApi";
 
-vi.mock("../apiClient", () => ({
+vi.mock("../apiClient", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../apiClient")>()),
   apiClient: {
     get: vi.fn<(url: string) => Promise<{ data: unknown }>>(),
     post: vi.fn<(url: string) => Promise<{ data: unknown }>>(),
@@ -41,6 +44,32 @@ describe("fetchMyLessons", () => {
 
     await expect(fetchMyLessons()).resolves.toEqual(lessons);
     expect(mockedGet).toHaveBeenCalledWith("/lessons/mine");
+  });
+});
+
+describe("fetchMyLessonBySlug", () => {
+  it("returns the owner's lesson from /lessons/mine/by-slug/:slug", async () => {
+    const lesson = { id: "lesson-1", slug: "my-draft", status: "draft" };
+    mockedGet.mockResolvedValueOnce({ data: lesson });
+
+    await expect(fetchMyLessonBySlug("my-draft")).resolves.toEqual({ status: "ok", lesson });
+    expect(mockedGet).toHaveBeenCalledWith("/lessons/mine/by-slug/my-draft");
+  });
+
+  it("maps 401 and 404 responses to typed statuses", async () => {
+    mockedGet.mockRejectedValueOnce(
+      new AxiosError("Unauthorized", "ERR_BAD_REQUEST", undefined, undefined, {
+        status: 401,
+      } as never),
+    );
+    await expect(fetchMyLessonBySlug("my-draft")).resolves.toEqual({ status: "unauthenticated" });
+
+    mockedGet.mockRejectedValueOnce(
+      new AxiosError("Not Found", "ERR_BAD_REQUEST", undefined, undefined, {
+        status: 404,
+      } as never),
+    );
+    await expect(fetchMyLessonBySlug("other-draft")).resolves.toEqual({ status: "not-found" });
   });
 });
 

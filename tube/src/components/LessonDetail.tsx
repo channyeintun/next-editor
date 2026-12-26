@@ -15,7 +15,14 @@ interface LessonDetailLocationState {
   autoplay?: boolean;
 }
 
-export default function LessonDetail({ lesson }: { lesson: Lesson }) {
+export default function LessonDetail({
+  lesson,
+  isDraft = false,
+}: {
+  lesson: Lesson;
+  /** True when the signed-in owner is reviewing an unpublished draft from My Library. */
+  isDraft?: boolean;
+}) {
   const [searchParams] = useSearchParams();
   const listSlug = searchParams.get("list") ?? undefined;
   const { data: playlist } = usePlaylist(listSlug);
@@ -67,10 +74,14 @@ export default function LessonDetail({ lesson }: { lesson: Lesson }) {
             title={lesson.title}
             // Opened from a playlist: the trail leads back to that playlist,
             // and the lesson's own crumb opens the playlist's lessons, in order.
+            // An unpublished draft lives only in My Library, so its trail leads
+            // back there instead of the public gallery.
             parent={
               playlistMode && playlist
                 ? { to: playlistHref(playlist.slug), label: playlist.title }
-                : undefined
+                : isDraft && lesson.authorUrl
+                  ? { to: lesson.authorUrl, label: "My Library" }
+                  : undefined
             }
             menu={
               playlistMode && playlist

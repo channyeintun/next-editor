@@ -1,5 +1,6 @@
 import { Hono } from "hono";
 import { deleteCookie, getCookie, setCookie } from "hono/cookie";
+import { parse as parseCookie } from "hono/utils/cookie";
 import type { Context } from "hono";
 import type { Env } from "../env";
 import { isJsonObject, readJsonWithLimit } from "../httpBody";
@@ -104,6 +105,22 @@ export async function getCurrentSession<E extends { Bindings: Env }>(
 // authenticated route in the Worker calls this.
 export async function getCurrentUser<E extends { Bindings: Env }>(c: Context<E>) {
   return (await getCurrentSession(c))?.user ?? null;
+}
+
+/** The id in a raw Request's session cookie, if it has one (same __Host- rule as sessionCookieValue). */
+export function sessionCookieValueFromRequest(request: Request): string | undefined {
+  const cookieHeader = request.headers.get("cookie");
+  if (!cookieHeader) return undefined;
+  const name =
+    new URL(request.url).protocol === "https:" ? `__Host-${SESSION_COOKIE}` : SESSION_COOKIE;
+  return parseCookie(cookieHeader, name)[name];
+}
+
+/** Resolves the signed-in user from a raw Request (e.g. an SSR document handler), or null. */
+export async function getCurrentUserFromRequest(request: Request, db: D1Database) {
+  const sessionId = sessionCookieValueFromRequest(request);
+  if (!sessionId) return null;
+  return (await getLiveSession(db, sessionId))?.user ?? null;
 }
 
 // Mounted at /api/auth in worker/index.ts.

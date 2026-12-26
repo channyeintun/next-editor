@@ -1,5 +1,11 @@
 import { useMutation, useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
-import { authorKeys, lessonKeys, playlistKeys, searchKeys } from "../../lessons/queryKeys";
+import {
+  authorKeys,
+  lessonKeys,
+  playlistKeys,
+  primeOwnedLessonDetails,
+  searchKeys,
+} from "../../lessons/queryKeys";
 import {
   deleteLesson,
   fetchMyLesson,
@@ -14,9 +20,14 @@ import {
 export type { MyLessonResult };
 
 export function useMyLessons() {
+  const queryClient = useQueryClient();
   return useQuery({
     queryKey: lessonKeys.mine,
-    queryFn: fetchMyLessons,
+    queryFn: async () => {
+      const lessons = await fetchMyLessons();
+      primeOwnedLessonDetails(queryClient, lessons);
+      return lessons;
+    },
   });
 }
 
@@ -80,7 +91,14 @@ export function useUnpublishLesson() {
 }
 
 export function useDeleteLesson() {
-  return useMyLessonMutation(deleteLesson);
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: deleteLesson,
+    onSuccess: () => {
+      queryClient.removeQueries({ queryKey: lessonKeys.ownedBySlugPrefix });
+      return invalidateLessonDerivedQueries(queryClient);
+    },
+  });
 }
 
 export function useUpdateThumbnail() {

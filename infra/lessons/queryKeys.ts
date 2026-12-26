@@ -1,5 +1,6 @@
 import type { QueryClient } from "@tanstack/react-query";
 import { lessonDetailQueryKey } from "../../src/shared/serverQueryState";
+import type { OwnedLesson } from "../db/types";
 import type { Lesson } from "./types";
 
 // React Query keys for lesson and playlist data, and for the author profiles
@@ -22,6 +23,11 @@ export const lessonKeys = {
   /** One of the signed-in owner's lessons by id (draft or published). Sits
    *  under `mine` so sign-out / account switch drops it with the rest. */
   ownedDetail: (lessonId: string | undefined) => ["lessons", "mine", lessonId] as const,
+  /** Prefix of every owner-scoped lesson-by-slug lookup (`ownedBySlug`). */
+  ownedBySlugPrefix: ["lessons", "mine", "by-slug"] as const,
+  /** One of the signed-in owner's lessons by slug (draft or published). Sits
+   *  under `mine` so sign-out / account switch drops it with the rest. */
+  ownedBySlug: (slug: string | undefined) => ["lessons", "mine", "by-slug", slug] as const,
   /** One lesson by slug. The edge render pre-fills it, so it lives with that
    *  contract in src/shared/serverQueryState.ts. */
   detail: lessonDetailQueryKey,
@@ -80,5 +86,22 @@ export const ownerScopedLessonQueryKeys = [
 export function primeLessonDetails(queryClient: QueryClient, lessons: readonly Lesson[]): void {
   for (const lesson of lessons) {
     queryClient.setQueryData(lessonKeys.detail(lesson.slug), lesson);
+  }
+}
+
+/**
+ * Seed the owner-scoped by-slug cache from My Library's list, so clicking a
+ * draft (or published) card in My Library opens at once without a round trip,
+ * while staying under `lessonKeys.mine` so sign-out drops it.
+ */
+export function primeOwnedLessonDetails(
+  queryClient: QueryClient,
+  lessons: readonly OwnedLesson[],
+): void {
+  for (const lesson of lessons) {
+    queryClient.setQueryData(lessonKeys.ownedBySlug(lesson.slug), {
+      status: "ok" as const,
+      lesson,
+    });
   }
 }

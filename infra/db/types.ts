@@ -129,6 +129,7 @@ export interface OwnedLesson {
   ne: string;
   duration: string | null;
   tags: string[];
+  authorUrl?: string;
   status: LessonStatus;
   publishedAt: number | null;
 }
@@ -143,8 +144,25 @@ export function lessonRowToOwnedLesson(row: LessonRow): OwnedLesson {
     ne: row.ne,
     duration: row.duration,
     tags: row.tags ? (JSON.parse(row.tags) as string[]) : [],
+    ...(row.author_url ? { authorUrl: row.author_url } : {}),
     status: row.status,
     publishedAt: row.published_at,
+  };
+}
+
+export function ownedLessonToLesson(lesson: OwnedLesson, fallbackAuthorUrl?: string): Lesson {
+  return {
+    slug: lesson.slug,
+    title: lesson.title,
+    description: lesson.description,
+    thumbnail: lesson.thumbnail,
+    ne: lesson.ne,
+    duration: lesson.duration ?? undefined,
+    tags: lesson.tags.length > 0 ? lesson.tags : undefined,
+    authorUrl: lesson.authorUrl ?? fallbackAuthorUrl,
+    publishedAt: lesson.publishedAt
+      ? new Date(lesson.publishedAt).toISOString().slice(0, 10)
+      : undefined,
   };
 }
 

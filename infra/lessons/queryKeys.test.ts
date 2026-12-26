@@ -6,8 +6,10 @@ import {
   ownerScopedLessonQueryKeys,
   playlistKeys,
   primeLessonDetails,
+  primeOwnedLessonDetails,
   searchKeys,
 } from "./queryKeys";
+import type { OwnedLesson } from "../db/types";
 import type { Lesson } from "./types";
 
 // The SSR payload already dehydrated into served documents, and prefix
@@ -17,6 +19,12 @@ describe("lesson and playlist query keys", () => {
     expect(lessonKeys.all).toEqual(["lessons"]);
     expect(lessonKeys.infinite).toEqual(["lessons", "infinite"]);
     expect(lessonKeys.mine).toEqual(["lessons", "mine"]);
+    expect(lessonKeys.ownedBySlug("rust-ownership")).toEqual([
+      "lessons",
+      "mine",
+      "by-slug",
+      "rust-ownership",
+    ]);
     expect(lessonKeys.detail("rust-ownership")).toEqual(["lessons", "detail", "rust-ownership"]);
   });
 
@@ -40,7 +48,10 @@ describe("lesson and playlist query keys", () => {
   // prefix match to reach the public gallery, details, profiles and searches.
   it("puts every lesson, author and search key under its prefix", () => {
     const groups = [
-      [lessonKeys.all, [lessonKeys.infinite, lessonKeys.mine, lessonKeys.detail("a")]],
+      [
+        lessonKeys.all,
+        [lessonKeys.infinite, lessonKeys.mine, lessonKeys.ownedBySlug("a"), lessonKeys.detail("a")],
+      ],
       [authorKeys.all, [authorKeys.profile("chan")]],
       [searchKeys.all, [searchKeys.query("rust")]],
     ] as const;
@@ -76,6 +87,8 @@ describe("lesson and playlist query keys", () => {
 
     for (const key of [
       lessonKeys.mine,
+      lessonKeys.ownedDetail("l1"),
+      lessonKeys.ownedBySlug("draft-a"),
       playlistKeys.mine,
       playlistKeys.forLesson("l1"),
       playlistKeys.members("p1"),
@@ -109,5 +122,33 @@ describe("primeLessonDetails", () => {
 
     expect(queryClient.getQueryData(lessonKeys.detail("a"))).toBe(lessons[0]);
     expect(queryClient.getQueryData(lessonKeys.detail("b"))).toBe(lessons[1]);
+  });
+});
+
+describe("primeOwnedLessonDetails", () => {
+  it("seeds each owned lesson's by-slug query under lessons.mine", () => {
+    const queryClient = new QueryClient();
+    const lessons: OwnedLesson[] = [
+      {
+        id: "l1",
+        slug: "draft-intro",
+        title: "Draft Intro",
+        description: "",
+        thumbnail: "thumbs/intro.webp",
+        ne: "media/lessons/l1/l1.ne",
+        duration: "1:00",
+        tags: [],
+        status: "draft",
+        publishedAt: null,
+      },
+    ];
+
+    primeOwnedLessonDetails(queryClient, lessons);
+
+    expect(queryClient.getQueryData(lessonKeys.ownedBySlug("draft-intro"))).toEqual({
+      status: "ok",
+      lesson: lessons[0],
+    });
+    expect(queryClient.getQueryData(lessonKeys.detail("draft-intro"))).toBeUndefined();
   });
 });
