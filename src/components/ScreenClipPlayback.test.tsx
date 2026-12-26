@@ -69,11 +69,14 @@ describe("ScreenClipPlayback", () => {
 
     const toggle = screen.getByRole("button", { name: "Maximize screen clip" });
     const originalVideo = video();
+    expect(screen.queryByRole("heading", { name: "Screen clip" })).toBeNull();
     fireEvent.click(toggle);
     expect(toggle).toHaveAttribute("aria-pressed", "true");
-    expect(dialog()).toHaveClass("inset-0");
+    expect(dialog()).toHaveAttribute("data-maximized", "true");
     fireEvent.click(toggle);
-    expect(dialog()).toHaveClass("rounded-2xl");
+    expect(dialog()).not.toHaveAttribute("data-maximized");
+    fireEvent.doubleClick(dialog()!);
+    expect(dialog()).toHaveAttribute("data-maximized", "true");
     expect(video()).toBe(originalVideo);
 
     view.rerender(<Player time={3000} />);
@@ -81,6 +84,26 @@ describe("ScreenClipPlayback", () => {
     expect(screen.getByTestId("workspace")).toBe(workspace);
     expect(workspace.closest("[inert]")).toBeNull();
     expect(screen.getByText("Replay cursor")).toBeInTheDocument();
+  });
+
+  it("fits the modal tightly to the recorded clip aspect ratio without outer letterbox chrome", () => {
+    render(<Player time={1000} />);
+    expect(dialog()).toHaveClass("opacity-0");
+
+    Object.defineProperty(video(), "videoWidth", { configurable: true, value: 820 });
+    Object.defineProperty(video(), "videoHeight", { configurable: true, value: 1180 });
+    fireEvent.loadedMetadata(video());
+
+    expect(dialog()?.style.aspectRatio).toBe("820 / 1180");
+    expect(dialog()?.style.width).toContain("100cqw");
+    expect(dialog()?.style.width).toContain("69.4915cqh");
+
+    Object.defineProperty(video(), "videoWidth", { configurable: true, value: 1920 });
+    Object.defineProperty(video(), "videoHeight", { configurable: true, value: 1080 });
+    fireEvent(video(), new Event("resize"));
+
+    expect(dialog()?.style.aspectRatio).toBe("1920 / 1080");
+    expect(dialog()?.style.width).toContain("177.778cqh");
   });
 
   it("allows dismissal, restores at the current time, and automatically opens the next clip", () => {
@@ -98,7 +121,7 @@ describe("ScreenClipPlayback", () => {
     expect(dialog()).toBeNull();
     view.rerender(<Player time={4200} />);
     expect(video().src).toBe(clips[1].url);
-    fireEvent.click(dialog()!.previousElementSibling!);
+    fireEvent.click(screen.getByTestId("screen-clip-backdrop"));
     expect(dialog()).toBeNull();
     view.rerender(<Player time={3500} />);
     expect(screen.queryByRole("button", { name: "Show screen clip" })).toBeNull();

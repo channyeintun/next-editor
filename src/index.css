@@ -140,6 +140,18 @@ body {
   }
 }
 
+@keyframes clip-in {
+  from {
+    opacity: 0;
+    transform: scale(0.975);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* Presentation typography for markdown slides (marked's output is plain,
    unclassed HTML — no Tailwind Typography plugin is installed here). */
 .slide-markdown {
