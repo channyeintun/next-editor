@@ -22,7 +22,7 @@ const Navbar = ({ actions, minimal = false }: NavbarProps = {}) => {
             alt="next-editor logo"
             className="object-contain group-hover:scale-105 transition-transform size-9 sm:size-10"
           />
-          <span className="text-base sm:text-xl leading-none font-machina tracking-tight whitespace-nowrap">
+          <span className="text-base sm:text-xl leading-none font-bold tracking-tight whitespace-nowrap">
             next-editor
           </span>
         </Link>
@@ -36,7 +36,7 @@ const Navbar = ({ actions, minimal = false }: NavbarProps = {}) => {
                 way in on a phone. */}
             <Link
               to="/studio"
-              className="hidden sm:inline-flex p-2 text-sm leading-none font-semibold text-slate-300 whitespace-nowrap hover:text-white transition-colors font-telegraf"
+              className="hidden sm:inline-flex p-2 text-sm leading-none font-semibold text-slate-300 whitespace-nowrap hover:text-white transition-colors"
             >
               Studio
             </Link>
@@ -58,7 +58,7 @@ const Navbar = ({ actions, minimal = false }: NavbarProps = {}) => {
             </a>
             <Link
               to="/code"
-              className="px-3 py-2 sm:px-6 rounded-full border border-white/10 bg-white/10 text-white text-xs sm:text-sm leading-none font-semibold whitespace-nowrap hover:bg-white hover:text-slate-950 transition-all font-telegraf"
+              className="px-3 py-2 sm:px-6 rounded-full border border-white/10 bg-white/10 text-white text-xs sm:text-sm leading-none font-semibold whitespace-nowrap hover:bg-white hover:text-slate-950 transition-all"
             >
               Start creating
             </Link>

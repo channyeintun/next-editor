@@ -6,12 +6,16 @@ import type { NextEditorActions } from "../contexts/NextEditorContext";
 import type { WorkspaceProject, WorkspaceTreeFile } from "../types/workspace";
 import { createWorkspaceFile } from "../types/workspaceFiles";
 import FileSidebar from "./FileSidebar";
+import FileSidebarToggleButton from "./fileSidebar/FileSidebarToggleButton";
 
 function treeFile(path: string): WorkspaceTreeFile {
   return { path, name: path.split("/").at(-1) ?? path, language: "typescript" };
 }
 
-const INITIAL_STATE: WorkspaceSidebarState = {
+type SidebarTestState = WorkspaceSidebarState & { sidebarCollapsed: boolean };
+
+const INITIAL_STATE: SidebarTestState = {
+  sidebarCollapsed: false,
   activeFilePath: "index.html",
   files: [
     { path: "index.html", name: "index.html", language: "html" },
@@ -31,7 +35,7 @@ const INITIAL_STATE: WorkspaceSidebarState = {
 // every update, as it does under the real provider.
 const workspace = vi.hoisted(() => {
   const listeners = new Set<() => void>();
-  const store = { version: 0, state: {} as WorkspaceSidebarState };
+  const store = { version: 0, state: {} as SidebarTestState };
   return {
     store,
     subscribe: (listener: () => void) => {
@@ -41,7 +45,7 @@ const workspace = vi.hoisted(() => {
       };
     },
     getVersion: () => store.version,
-    update: (patch: Partial<WorkspaceSidebarState>) => {
+    update: (patch: Partial<SidebarTestState>) => {
       store.state = { ...store.state, ...patch };
       store.version += 1;
       for (const listener of listeners) {
@@ -61,6 +65,7 @@ const actions = vi.hoisted(() => ({
   saveProject: vi.fn<WorkspaceActions["saveProject"]>(),
   setActiveFilePath: vi.fn<WorkspaceActions["setActiveFilePath"]>(),
   setCollapsedFolders: vi.fn<WorkspaceActions["setCollapsedFolders"]>(),
+  setSidebarCollapsed: vi.fn<WorkspaceActions["setSidebarCollapsed"]>(),
   setSidebarScrollTop: vi.fn<WorkspaceActions["setSidebarScrollTop"]>(),
   getSidebarScrollTop: vi.fn<WorkspaceActions["getSidebarScrollTop"]>(),
   setSidebarWidth: vi.fn<WorkspaceActions["setSidebarWidth"]>(),
@@ -82,7 +87,8 @@ vi.mock("../hooks/useWorkspace", async () => {
       useSyncExternalStore(workspace.subscribe, workspace.getVersion);
       return workspace.store.state;
     },
-    useWorkspaceSidebarCollapsed: () => false,
+    useWorkspaceSidebarCollapsed: () =>
+      useSyncExternalStore(workspace.subscribe, () => workspace.store.state.sidebarCollapsed),
     useWorkspaceSidebarWidth: () => 260,
   };
 });
@@ -403,6 +409,45 @@ describe("FileSidebar name field", () => {
 });
 
 describe("FileSidebar landmark", () => {
+  it("puts the collapse control immediately after Upload files", () => {
+    render(<FileSidebar />);
+    const sidebar = within(screen.getByRole("complementary", { name: "Files" }));
+    const toggle = sidebar.getByRole("button", { name: "File explorer", pressed: true });
+    expect(sidebar.getByRole("button", { name: "Upload files" }).nextElementSibling).toBe(toggle);
+    expect(toggle).toHaveAccessibleDescription("Hide file explorer");
+    fireEvent.click(toggle);
+    expect(actions.setSidebarCollapsed).toHaveBeenCalledExactlyOnceWith(true);
+  });
+
+  it("moves focus with the explorer toggle across a full collapse and reopen", () => {
+    vi.useFakeTimers();
+    try {
+      actions.setSidebarCollapsed.mockImplementation((sidebarCollapsed) =>
+        workspace.update({ sidebarCollapsed }),
+      );
+      render(
+        <>
+          <FileSidebarToggleButton inHeader />
+          <FileSidebar />
+        </>,
+      );
+      const toggle = row("File explorer");
+      toggle.focus();
+      fireEvent.click(toggle);
+      act(() => vi.advanceTimersByTime(300));
+      expect(screen.queryByRole("complementary")).not.toBeInTheDocument();
+      const reopen = row("File explorer");
+      expect(reopen).toHaveFocus();
+
+      fireEvent.click(reopen);
+      act(() => vi.advanceTimersToNextFrame());
+      expect(row("File explorer")).toHaveFocus();
+      expect(row("File explorer")).toHaveAttribute("aria-pressed", "true");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("is a complementary region named by its Files heading", () => {
     render(<FileSidebar />);
 

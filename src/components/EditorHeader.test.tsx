@@ -1,4 +1,5 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import type { MockInstance } from "vite-plus/test";
 import { PreviewAdapterHandleProvider } from "../contexts/PreviewAdapterHandleContext";
@@ -102,8 +103,7 @@ vi.mock("../utils/workspaceZipImport", async (importOriginal) => ({
 vi.mock("../starters", () => ({
   createStarterWorkspaceForLessonType: mocks.createStarterWorkspaceForLessonType,
 }));
-// The whole header renders only for the save-status tests, which don't need the
-// collaboration and slides controls (or the providers behind them).
+// These header tests don't need the collaboration and slides controls or their providers.
 vi.mock("./CollaborationPanel", () => ({ default: () => null }));
 vi.mock("./SlidesButton", () => ({ default: () => null }));
 vi.mock("./quickOpen/QuickOpen", () => ({ default: () => null }));
@@ -112,11 +112,7 @@ vi.mock("./tour/productTour", async (importOriginal) => ({
   startTour: mocks.startTour,
 }));
 
-import EditorHeader, {
-  FileSidebarToggleButton,
-  PreviewHeaderButton,
-  WhiteboardHeaderButton,
-} from "./EditorHeader";
+import EditorHeader, { PreviewHeaderButton, WhiteboardHeaderButton } from "./EditorHeader";
 import WorkspaceSettingsButton from "./editorHeader/WorkspaceSettingsButton";
 
 describe("PreviewHeaderButton", () => {
@@ -140,9 +136,10 @@ describe("PreviewHeaderButton", () => {
   });
 });
 
-describe("EditorHeader save status", () => {
+describe("EditorHeader", () => {
   beforeEach(() => {
     lessonType = "react";
+    sidebarCollapsed = false;
     saveStatus = { isSaving: false, errorMessage: null };
   });
 
@@ -150,13 +147,33 @@ describe("EditorHeader save status", () => {
     const header = () => (
       <PreviewAdapterHandleProvider>
         <PreviewPanelProvider>
-          <EditorHeader isAuthoring />
+          <MemoryRouter>
+            <EditorHeader isAuthoring />
+          </MemoryRouter>
         </PreviewPanelProvider>
       </PreviewAdapterHandleProvider>
     );
     const view = render(header());
     return { rerender: () => view.rerender(header()) };
   }
+
+  it("links the logo home and leaves the open explorer's toggle in the sidebar", () => {
+    renderHeader();
+    const home = screen.getByRole("link", { name: "Next Editor home" });
+    expect(home).toHaveAttribute("href", "/");
+    expect(home.querySelector("img")).toHaveAttribute("src", "/logo.svg");
+    expect(screen.queryByRole("button", { name: "File explorer" })).not.toBeInTheDocument();
+  });
+
+  it("keeps the logo and offers to reopen a collapsed explorer", () => {
+    sidebarCollapsed = true;
+    renderHeader();
+    expect(screen.getByRole("link", { name: "Next Editor home" })).toHaveAttribute("href", "/");
+    const open = screen.getByRole("button", { name: "File explorer", pressed: false });
+    expect(open).toHaveAccessibleDescription("Show file explorer");
+    fireEvent.click(open);
+    expect(mocks.setSidebarCollapsed).toHaveBeenCalledExactlyOnceWith(false);
+  });
 
   it("keeps one status region mounted and changes only its text while saving", () => {
     const { rerender } = renderHeader();
@@ -189,30 +206,6 @@ describe("EditorHeader save status", () => {
 
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
     expect(screen.getByRole("status")).toHaveTextContent("Saving…");
-  });
-});
-
-describe("FileSidebarToggleButton", () => {
-  beforeEach(() => {
-    mocks.setSidebarCollapsed.mockClear();
-  });
-
-  it("keeps the name File explorer and reports the open sidebar as pressed", () => {
-    sidebarCollapsed = false;
-    const { rerender } = render(<FileSidebarToggleButton />);
-    const button = screen.getByRole("button", { name: "File explorer" });
-
-    expect(button).toHaveAttribute("aria-pressed", "true");
-    fireEvent.click(button);
-    expect(mocks.setSidebarCollapsed).toHaveBeenCalledWith(true);
-
-    sidebarCollapsed = true;
-    rerender(<FileSidebarToggleButton />);
-
-    expect(screen.getByRole("button", { name: "File explorer" })).toHaveAttribute(
-      "aria-pressed",
-      "false",
-    );
   });
 });
 

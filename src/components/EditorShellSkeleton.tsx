@@ -61,9 +61,16 @@ export default function EditorShellSkeleton({
     >
       <div className="bg-[#11141c] px-4 py-1.5 flex items-center justify-between">
         <div className="flex items-center gap-2 min-w-0">
-          <div aria-hidden="true" className={HEADER_ICON_CLASS}>
-            {sidebarCollapsed ? <PanelLeftOpen size={16} /> : <PanelLeftClose size={16} />}
+          <div className={HEADER_ICON_CLASS}>
+            <img src="/logo.svg" alt="" className="size-9 max-w-none shrink-0" />
           </div>
+          {sidebarCollapsed && (
+            <PanelLeftOpen
+              size={16}
+              aria-hidden="true"
+              className="mx-1.5 shrink-0 text-slate-400"
+            />
+          )}
           {breadcrumb ?? (
             <span className="text-xs font-bold text-slate-300 uppercase tracking-wider">
               Editor
@@ -118,6 +125,9 @@ export default function EditorShellSkeleton({
                   </span>
                   <span className="-my-1 inline-flex size-7 items-center justify-center">
                     <Upload size={16} />
+                  </span>
+                  <span className="-my-1 inline-flex size-7 items-center justify-center">
+                    <PanelLeftClose size={16} />
                   </span>
                 </div>
               </div>

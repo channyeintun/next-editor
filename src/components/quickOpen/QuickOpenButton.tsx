@@ -3,6 +3,7 @@ import { Search } from "lucide-react";
 import { isApplePlatform } from "../../utils/keyboardPlatform";
 import { goToFileAriaKeyShortcuts, goToFileShortcutLabel } from "./goToFileShortcut";
 import { GO_TO_FILE_BUTTON_ID, useIsQuickOpenShowing, useOpenQuickOpen } from "./quickOpenState";
+import { SIDEBAR_ICON_BUTTON_CLASS } from "../fileSidebar/sidebarButtonClasses";
 import HoverRing from "../hoverRing/HoverRing";
 
 /** Go to File's button in the file explorer's header; the picker is QuickOpen's. */
@@ -21,9 +22,7 @@ export default function QuickOpenButton() {
       aria-keyshortcuts={goToFileAriaKeyShortcuts(isApple)}
       title={`Go to file (${goToFileShortcutLabel(isApple)})`}
       onClick={open}
-      // A box with room round the icon for the hover ring; the negative margin
-      // keeps the explorer header's row height.
-      className="-my-1 inline-flex size-7 items-center justify-center rounded-md text-slate-400 transition-colors hover:text-white"
+      className={SIDEBAR_ICON_BUTTON_CLASS}
     >
       <Search size={16} aria-hidden="true" />
       <HoverRing />

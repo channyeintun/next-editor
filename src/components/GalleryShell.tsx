@@ -25,7 +25,7 @@ export default function GalleryShell({
   return (
     <div
       aria-label={loadingLabel}
-      className="flex min-h-dvh flex-col bg-[#11141c] font-telegraf text-white selection:bg-pinata-purple selection:text-white"
+      className="flex min-h-dvh flex-col bg-[#11141c] font-brand text-white selection:bg-pinata-purple selection:text-white"
       role={loadingLabel ? "status" : undefined}
     >
       <Navbar

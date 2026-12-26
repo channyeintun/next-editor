@@ -8,7 +8,7 @@ import LessonNarrationEditController from "./LessonNarrationEditController";
 
 function CenteredMessage({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-dvh flex-col items-center justify-center gap-4 bg-[#11141c] px-6 text-center font-telegraf text-slate-300">
+    <div className="flex min-h-dvh flex-col items-center justify-center gap-4 bg-[#11141c] px-6 text-center font-brand text-slate-300">
       {children}
     </div>
   );

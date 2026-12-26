@@ -4,25 +4,17 @@
 /* The /learn gallery lives in the tube workspace package; scan it for classes. */
 @source "../tube/src";
 
+/* Latin, variable weight. @fontsource-variable/space-grotesk 6.0.0 (OFL). */
 @font-face {
-  font-family: "PP Neue Machina Inktrap Ultrabold";
-  src: url("/fonts/pp-neue-machina-inktrap-ultrabold.woff2") format("woff2");
-  font-display: block;
+  font-family: "Space Grotesk";
+  src: url("/fonts/space-grotesk-latin.woff2") format("woff2");
+  font-display: swap;
   font-style: normal;
-  font-weight: 800;
-}
-
-@font-face {
-  font-family: "PP Telegraf Regular";
-  src: url("/fonts/pp-telegraf-regular.woff2") format("woff2");
-  font-display: block;
-  font-style: normal;
-  font-weight: 400;
+  font-weight: 300 700;
 }
 
 @theme {
-  --font-machina: "PP Neue Machina Inktrap Ultrabold", sans-serif;
-  --font-telegraf: "PP Telegraf Regular", sans-serif;
+  --font-brand: "Space Grotesk", system-ui, sans-serif;
 
   --color-pinata-purple: #6d57ff;
   --color-pinata-cyan: #4de5d6;

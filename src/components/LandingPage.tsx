@@ -127,10 +127,8 @@ function useInView(threshold = 0.1) {
       );
       observer.observe(node);
     };
-    // Wait for web fonts to settle before observing: `font-display: block`
-    // swaps the heading font in after load, and that reflow can briefly scroll
-    // a below-the-fold section into view and fire a false reveal (gradient
-    // flashes in, then vanishes as the layout settles).
+    // Wait for the brand font to settle. A fallback font's reflow can briefly
+    // scroll a below-the-fold section into view and fire a false reveal.
     const fonts = (document as Document & { fonts?: FontFaceSet }).fonts;
     if (fonts?.ready) {
       fonts.ready.then(() => requestAnimationFrame(arm));
@@ -171,7 +169,7 @@ function RotatingFrameworkHeading() {
 
   return (
     <>
-      <h2 className="text-3xl md:text-5xl font-machina uppercase tracking-tight mb-6">
+      <h2 className="text-3xl md:text-5xl font-light tracking-tight text-balance mb-6">
         <span className="block">Works with</span>
         {/* Screen readers get one stable heading instead of a word that
             changes every two seconds. */}
@@ -352,7 +350,7 @@ const LandingPage = ({ starCount = null }: LandingPageProps) => {
   const offsetY = dimensions ? (dimensions.height - DEMO_IFRAME_HEIGHT * scale) / 2 : 0;
 
   return (
-    <div className="min-h-screen bg-[#11141c] text-white overflow-hidden selection:bg-pinata-purple selection:text-white font-telegraf">
+    <div className="min-h-screen bg-[#11141c] text-white overflow-hidden selection:bg-pinata-purple selection:text-white font-brand">
       <Navbar />
 
       {/* Hero Section */}
@@ -373,20 +371,20 @@ const LandingPage = ({ starCount = null }: LandingPageProps) => {
               <div className="absolute -right-20 bottom-10 bg-pinata-purple rounded-full z-0 opacity-20 size-40" />
 
               <div className="relative z-10 flex flex-col items-center gap-12 lg:flex-row">
-                <div className="flex-1 text-left order-1">
-                  <h1 className="text-5xl font-machina text-slate-950 leading-[0.9] mb-8 tracking-tight uppercase">
+                <div className="@container w-full flex-1 text-left order-1">
+                  <h1 className="text-[min(17cqw,4rem)] font-medium text-slate-950 leading-none mb-6 tracking-tight">
                     BUILD IT. <br />
                     RECORD IT. <br />
                     SHARE IT.
                   </h1>
 
-                  <p className="text-xl md:text-2xl text-slate-600 font-telegraf max-w-xl leading-relaxed mb-10">
+                  <p className="text-lg md:text-xl text-slate-600 max-w-xl leading-relaxed mb-8">
                     Turn real coding sessions into interactive tutorials with{" "}
                     <span className="relative inline-block whitespace-nowrap group-hover:text-slate-950 transition-colors">
                       built-in recording
                       <svg
                         aria-hidden="true"
-                        className="absolute -bottom-3 left-0 w-[105%] h-5 text-pinata-cyan overflow-visible px-1"
+                        className="absolute -bottom-2 left-0 w-[105%] h-4 text-pinata-cyan overflow-visible px-1"
                         viewBox="0 0 200 20"
                         fill="none"
                         xmlns="http://www.w3.org/2000/svg"
@@ -412,16 +410,16 @@ const LandingPage = ({ starCount = null }: LandingPageProps) => {
                     learners can explore directly in the browser.
                   </p>
 
-                  <div className="flex flex-wrap gap-4">
+                  <div className="grid max-w-md gap-3 text-center text-base font-semibold @xs:grid-cols-2 @sm:gap-4 @sm:text-lg">
                     <Link
                       to="/code"
-                      className="px-10 py-4 rounded-full bg-slate-950 text-white text-lg font-semibold hover:scale-105 active:scale-95 transition-all shadow-xl"
+                      className="px-3 py-4 rounded-full bg-slate-950 text-white hover:scale-105 active:scale-95 transition-all shadow-xl"
                     >
                       Start creating
                     </Link>
                     <Link
                       to="/learn"
-                      className="px-10 py-4 rounded-full border-2 border-slate-950 text-slate-950 text-lg font-semibold hover:bg-slate-950 hover:text-white hover:scale-105 active:scale-95 transition-all"
+                      className="px-3 py-3.5 rounded-full border-2 border-slate-950 text-slate-950 hover:bg-slate-950 hover:text-white hover:scale-105 active:scale-95 transition-all"
                     >
                       Watch lessons
                     </Link>
@@ -429,7 +427,7 @@ const LandingPage = ({ starCount = null }: LandingPageProps) => {
                 </div>
 
                 {/* Mockup code terminal */}
-                <div className="w-full lg:w-150 shrink-0 order-2">
+                <div className="w-full lg:w-[55%] lg:max-w-150 shrink-0 order-2">
                   <div className="overflow-hidden rounded-xl border border-slate-800 bg-[#11141c] shadow-2xl">
                     <div className="flex min-h-14 items-center justify-between gap-3 border-b border-white/10 bg-slate-950 px-3 py-2 sm:px-4">
                       <div className="flex min-w-0 items-center gap-3 text-slate-400">
@@ -631,7 +629,7 @@ const LandingPage = ({ starCount = null }: LandingPageProps) => {
                 >
                   {i + 1}
                 </div>
-                <h2 className="text-2xl font-machina mb-4">{feature.title}</h2>
+                <h2 className="text-2xl font-medium tracking-tight mb-4">{feature.title}</h2>
                 <div className="text-slate-300 leading-relaxed">{feature.desc}</div>
               </div>
             ))}
@@ -650,14 +648,14 @@ const LandingPage = ({ starCount = null }: LandingPageProps) => {
           }`}
         >
           <RotatingFrameworkHeading />
-          <p className="text-lg md:text-xl text-slate-300 font-telegraf mb-12 max-w-2xl mx-auto">
+          <p className="text-lg md:text-xl text-slate-300 mb-12 max-w-2xl mx-auto">
             Record lessons for any stack — or even with vanilla HTML, CSS, and JavaScript.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             {FRAMEWORKS.map((name) => (
               <span
                 key={name}
-                className="px-4 py-2 rounded-full border border-slate-700 bg-[#181d24]/90 text-sm font-telegraf text-slate-300 hover:border-slate-500 transition-colors"
+                className="px-4 py-2 rounded-full border border-slate-700 bg-[#181d24]/90 text-sm text-slate-300 hover:border-slate-500 transition-colors"
               >
                 {name}
               </span>
@@ -674,10 +672,10 @@ const LandingPage = ({ starCount = null }: LandingPageProps) => {
         }`}
       >
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl md:text-5xl font-machina uppercase tracking-tight text-center mb-4">
+          <h2 className="text-3xl md:text-5xl font-light tracking-tight text-balance text-center mb-4">
             Use Cases
           </h2>
-          <p className="text-lg text-slate-300 font-telegraf text-center mb-16 max-w-2xl mx-auto">
+          <p className="text-lg text-slate-300 text-center mb-16 max-w-2xl mx-auto">
             From interactive tutorials to async code reviews — Next Editor fits wherever you need to
             show, not just tell.
           </p>
@@ -693,7 +691,7 @@ const LandingPage = ({ starCount = null }: LandingPageProps) => {
                 >
                   <uc.icon className="size-6 text-slate-950" aria-hidden="true" />
                 </div>
-                <h3 className="text-2xl font-machina mb-4">{uc.title}</h3>
+                <h3 className="text-2xl font-medium tracking-tight mb-4">{uc.title}</h3>
                 <p className="text-slate-300 leading-relaxed">{uc.desc}</p>
               </div>
             ))}
@@ -709,10 +707,10 @@ const LandingPage = ({ starCount = null }: LandingPageProps) => {
         }`}
       >
         <div className="max-w-3xl mx-auto">
-          <h2 className="text-3xl md:text-5xl font-machina uppercase tracking-tight mb-6">
+          <h2 className="text-3xl md:text-5xl font-light tracking-tight text-balance mb-6">
             Studio
           </h2>
-          <p className="text-lg md:text-xl text-slate-300 font-telegraf mb-8 max-w-2xl mx-auto">
+          <p className="text-lg md:text-xl text-slate-300 mb-8 max-w-2xl mx-auto">
             Write a lesson as a script. Studio speaks the narration, types and runs the code in the
             editor, and records the lesson in your browser.
           </p>
@@ -721,7 +719,7 @@ const LandingPage = ({ starCount = null }: LandingPageProps) => {
             {STUDIO_FACTS.map((fact) => (
               <li
                 key={fact}
-                className="px-4 py-2 rounded-full border border-slate-700 bg-[#181d24]/90 text-sm font-telegraf text-slate-300"
+                className="px-4 py-2 rounded-full border border-slate-700 bg-[#181d24]/90 text-sm text-slate-300"
               >
                 {fact}
               </li>
@@ -754,10 +752,10 @@ const LandingPage = ({ starCount = null }: LandingPageProps) => {
         }`}
       >
         <div className="max-w-3xl mx-auto">
-          <h2 className="text-3xl md:text-5xl font-machina uppercase tracking-tight mb-6">
+          <h2 className="text-3xl md:text-5xl font-light tracking-tight text-balance mb-6">
             How It Works
           </h2>
-          <p className="text-lg md:text-xl text-slate-300 font-telegraf mb-10 max-w-2xl mx-auto">
+          <p className="text-lg md:text-xl text-slate-300 mb-10 max-w-2xl mx-auto">
             Curious about what's under the hood? Explore the technical architecture behind Next
             Editor — from event-based recording to the runtime sandbox.
           </p>
@@ -786,12 +784,12 @@ const LandingPage = ({ starCount = null }: LandingPageProps) => {
         }`}
       >
         <div className="max-w-3xl mx-auto">
-          <h2 className="text-4xl md:text-6xl font-machina uppercase tracking-tight mb-6">
+          <h2 className="text-4xl md:text-6xl font-light tracking-tight text-balance mb-6">
             Free for everyone,
             <br />
             forever
           </h2>
-          <p className="text-lg md:text-xl text-slate-300 font-telegraf mb-10 max-w-xl mx-auto">
+          <p className="text-lg md:text-xl text-slate-300 mb-10 max-w-xl mx-auto">
             Open source under the MIT License. No account required. Self-hostable.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
@@ -803,7 +801,7 @@ const LandingPage = ({ starCount = null }: LandingPageProps) => {
             ].map((badge) => (
               <span
                 key={badge.label}
-                className={`px-5 py-2 rounded-full border text-sm font-semibold font-telegraf ${badge.color}`}
+                className={`px-5 py-2 rounded-full border text-sm font-semibold ${badge.color}`}
               >
                 {badge.label}
               </span>
@@ -820,10 +818,10 @@ const LandingPage = ({ starCount = null }: LandingPageProps) => {
         }`}
       >
         <div className="max-w-2xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-machina uppercase tracking-tight mb-4">
+          <h2 className="text-3xl md:text-4xl font-light tracking-tight text-balance mb-4">
             Like what you see?
           </h2>
-          <p className="text-lg text-slate-300 font-telegraf mb-10">
+          <p className="text-lg text-slate-300 mb-10">
             Star us on GitHub and help spread the word.
           </p>
           <a
@@ -850,7 +848,7 @@ const LandingPage = ({ starCount = null }: LandingPageProps) => {
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
           <div className="flex items-center gap-2">
             <img src="/logo.svg" alt="next-editor logo" className="object-contain size-6" />
-            <span className="font-machina tracking-tight">next-editor</span>
+            <span className="font-bold tracking-tight">next-editor</span>
           </div>
           <div className="flex flex-col md:flex-row items-center gap-6">
             <p className="text-slate-300 text-sm">© 2026 Next Editor</p>

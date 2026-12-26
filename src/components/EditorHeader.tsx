@@ -1,20 +1,11 @@
 import type { ReactNode } from "react";
-import {
-  PanelLeftClose,
-  PanelLeftOpen,
-  PanelRightClose,
-  PanelRightOpen,
-  PenTool,
-} from "lucide-react";
+import { Link } from "react-router";
+import { PanelRightClose, PanelRightOpen, PenTool } from "lucide-react";
 import { usePreviewPanel } from "../contexts/PreviewPanelContext";
 import { useWhiteboardContext } from "../contexts/WhiteboardContext";
-import {
-  useWorkspaceActions,
-  useWorkspaceLessonType,
-  useWorkspaceSaveStatus,
-  useWorkspaceSidebarCollapsed,
-} from "../hooks/useWorkspace";
+import { useWorkspaceLessonType, useWorkspaceSaveStatus } from "../hooks/useWorkspace";
 import { lessonSupportsPreview } from "../types/lessonTypes";
+import FileSidebarToggleButton from "./fileSidebar/FileSidebarToggleButton";
 import SlidesButton from "./SlidesButton";
 import CollaborationPanel from "./CollaborationPanel";
 import WorkspaceSettingsButton from "./editorHeader/WorkspaceSettingsButton";
@@ -31,26 +22,6 @@ import { useSlidesContext } from "../contexts/SlidesContext";
 // aria-pressed; a name that flipped with the state ("Hide …", pressed) would
 // read as the opposite of what is showing. The title keeps the action as a
 // hover hint.
-
-export function FileSidebarToggleButton() {
-  const isCollapsed = useWorkspaceSidebarCollapsed();
-  const { setSidebarCollapsed } = useWorkspaceActions();
-  const isOpen = !isCollapsed;
-
-  return (
-    <button
-      type="button"
-      aria-label="File explorer"
-      aria-pressed={isOpen}
-      title={isOpen ? "Hide file explorer" : "Show file explorer"}
-      onClick={() => setSidebarCollapsed(!isCollapsed)}
-      className={`${HEADER_ICON_BUTTON_CLASS} ${HEADER_ICON_BUTTON_NEUTRAL_CLASS}`}
-    >
-      {isOpen ? <PanelLeftClose size={16} /> : <PanelLeftOpen size={16} />}
-      <HoverRing />
-    </button>
-  );
-}
 
 export function PreviewHeaderButton() {
   const { isOpen, togglePreview } = usePreviewPanel();
@@ -111,7 +82,16 @@ function EditorHeader({ isAuthoring, breadcrumb }: EditorHeaderProps) {
   return (
     <div className="bg-[#11141c] px-4 py-1.5 flex items-center justify-between">
       <div className="flex items-center gap-2 min-w-0">
-        <FileSidebarToggleButton />
+        <Link
+          to="/"
+          aria-label="Next Editor home"
+          title="Home"
+          className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg"
+        >
+          <img src="/logo.svg" alt="" className="size-9 max-w-none shrink-0" />
+          <HoverRing />
+        </Link>
+        <FileSidebarToggleButton inHeader />
         <QuickOpen />
         {breadcrumb ?? (
           <span className="text-xs font-bold text-slate-300 uppercase tracking-wider">Editor</span>

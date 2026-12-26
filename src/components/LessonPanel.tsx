@@ -1,6 +1,6 @@
 import { useId, type ReactNode, type Ref } from "react";
 import { Maximize2, Minimize2, X } from "lucide-react";
-import HoverRing from "./hoverRing/HoverRing";
+import LessonPanelButton from "./LessonPanelButton";
 
 interface LessonPanelProps {
   title: string;
@@ -33,43 +33,37 @@ export default function LessonPanel({
       <div
         role="dialog"
         aria-labelledby={titleId}
-        className={`${positioning} z-100 flex flex-col overflow-hidden bg-slate-900 shadow-2xl transition-[inset,border-radius] motion-reduce:transition-none ${
+        className={`${positioning} z-100 @container flex flex-col overflow-hidden bg-slate-900 shadow-2xl ring-1 ring-white/10 transition-[inset,border-radius] motion-reduce:transition-none ${
           maximized ? "inset-0 rounded-none" : "inset-[5%] rounded-2xl"
         }`}
       >
-        {/* The content can own Escape, for example to cancel a whiteboard stroke. */}
+        <h2 id={titleId} className="sr-only">
+          {title}
+        </h2>
+        {/* On narrow boards, clear the centered drawing toolbar and the tools
+            along the right edge. Escape on the canvas still belongs to Excalidraw. */}
         <div
-          className="flex items-center justify-between px-4 py-2 bg-[#11141c] border-b border-white/10 shrink-0"
+          className="absolute right-4 top-4 z-10 flex items-center gap-2 @max-[39rem]:right-12 @max-[39rem]:top-20"
           onKeyDown={(event) => {
             if (event.key === "Escape") onClose();
           }}
         >
-          <h2 id={titleId} className="text-xs font-bold text-slate-300 uppercase tracking-wider">
-            {title}
-          </h2>
-          <div className="flex items-center gap-1">
-            <button
-              type="button"
-              aria-label={`Maximize ${name}`}
-              aria-pressed={maximized}
-              title={`${maximized ? "Restore" : "Maximize"} ${name}`}
-              onClick={onToggleMaximized}
-              className="flex size-7 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-white/5 hover:text-white"
-            >
-              {maximized ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
-              <HoverRing />
-            </button>
-            <button
-              ref={closeButtonRef}
-              type="button"
-              aria-label={`Close ${name}`}
-              onClick={onClose}
-              className="flex size-7 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-white/5 hover:text-white"
-            >
-              <X size={16} />
-              <HoverRing />
-            </button>
-          </div>
+          <LessonPanelButton
+            aria-label={`Maximize ${name}`}
+            aria-pressed={maximized}
+            title={`${maximized ? "Restore" : "Maximize"} ${name}`}
+            onClick={onToggleMaximized}
+          >
+            {maximized ? <Minimize2 className="size-4.5" /> : <Maximize2 className="size-4.5" />}
+          </LessonPanelButton>
+          <LessonPanelButton
+            ref={closeButtonRef}
+            aria-label={`Close ${name}`}
+            title={`Close ${name}`}
+            onClick={onClose}
+          >
+            <X className="size-4.5" />
+          </LessonPanelButton>
         </div>
         {children}
       </div>

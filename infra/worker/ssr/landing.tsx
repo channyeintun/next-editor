@@ -13,20 +13,10 @@ import IconDefaults from "../../../src/components/icon/IconDefaults";
 
 const EMPTY_ROOT = '<div id="root"></div>';
 
-// The hero headline (Machina) and copy (Telegraf Regular) are
-// `font-display: block`, and without a hint the browser only requests them
-// once the render-blocking stylesheet has arrived and been applied, behind the
-// entry's modulepreloads: the landing's LCP text stays invisible until then.
-// Preloading them from this document starts both downloads at HTML parse. Not
-// in index.html: that shell also serves /code and /learn/:slug, which never
-// use these faces. The hrefs must match src/index.css's @font-face urls, and
-// `crossorigin` is required because fonts are always fetched in CORS mode.
-const LANDING_FONT_PRELOADS = [
-  "/fonts/pp-neue-machina-inktrap-ultrabold.woff2",
-  "/fonts/pp-telegraf-regular.woff2",
-]
-  .map((href) => `<link rel="preload" href="${href}" as="font" type="font/woff2" crossorigin />`)
-  .join("\n    ");
+// Start the landing page's one variable font before the stylesheet arrives.
+// The shared shell also serves the editor, which uses its own fonts.
+const LANDING_FONT_PRELOAD =
+  '<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />';
 
 export function renderLandingMarkup(): string {
   return renderToString(
@@ -50,7 +40,7 @@ export function injectLandingMarkup(document: string, markup = renderLandingMark
 export function injectLandingFontPreloads(document: string): string {
   return document.replace(
     /<meta charset[^>]*>/i,
-    (charset) => `${charset}\n    ${LANDING_FONT_PRELOADS}`,
+    (charset) => `${charset}\n    ${LANDING_FONT_PRELOAD}`,
   );
 }
 

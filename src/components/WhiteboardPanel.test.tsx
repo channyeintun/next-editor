@@ -629,13 +629,13 @@ describe("WhiteboardPanel dialog", () => {
     whiteboardStore = createWhiteboardStore();
   });
 
-  it("is a dialog named by its heading, and takes focus that was lost", () => {
+  it("retains a screen-reader heading without a visible title bar and takes lost focus", () => {
     render(<WhiteboardPanel />);
 
     const dialog = screen.getByRole("dialog", { name: "Whiteboard" });
     // Non-modal: the player bar stays usable above the board.
     expect(dialog).not.toHaveAttribute("aria-modal");
-    expect(screen.getByRole("heading", { level: 2, name: "Whiteboard" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "Whiteboard" })).toHaveClass("sr-only");
     expect(screen.getByRole("button", { name: "Close whiteboard" })).toHaveFocus();
   });
 
@@ -701,7 +701,7 @@ describe("WhiteboardPanel dialog", () => {
     ).toHaveAttribute("title", "Restore whiteboard");
   });
 
-  it("closes on Escape in its header bar, but leaves Escape on the canvas to Excalidraw", () => {
+  it("closes on Escape in its floating controls, but leaves Escape on the canvas to Excalidraw", () => {
     render(<WhiteboardPanel />);
 
     fireEvent.keyDown(screen.getByRole("region", { name: "Whiteboard drawing" }), {

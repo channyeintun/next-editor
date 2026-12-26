@@ -13,9 +13,8 @@ const MYANMAR_RUN = /(\p{Script=Myanmar}+(?:\s+\p{Script=Myanmar}+)*)/u;
 // and 0.5em below it, past the line box of the tight line heights used for
 // titles. Wherever that line is clipped (truncate, line-clamp), their bottoms
 // get cut off. A taller line box for the Burmese run holds them: measured in
-// Chrome on macOS, Telegraf needs a line height of 1.66 and the system UI font
-// needs 1.76. A clip margin cannot do this for line-clamp, because it uncovers
-// the hidden next line.
+// Chrome on macOS, the system UI font needs a line height of 1.76. A clip margin
+// cannot do this for line-clamp, because it uncovers the hidden next line.
 export default function LangText({ text }: { text: string }) {
   const parts = text.split(MYANMAR_RUN);
   if (parts.length === 1) return text;

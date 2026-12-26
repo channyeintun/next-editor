@@ -23,6 +23,8 @@ import {
   STUDIO_TARGET_ATTRIBUTE,
   studioTargetIdForFile,
 } from "../studio/targets";
+import FileSidebarToggleButton from "./fileSidebar/FileSidebarToggleButton";
+import { SIDEBAR_ICON_BUTTON_CLASS } from "./fileSidebar/sidebarButtonClasses";
 import FileContextMenu from "./fileSidebar/FileContextMenu";
 import HoverRing from "./hoverRing/HoverRing";
 import QuickOpenButton from "./quickOpen/QuickOpenButton";
@@ -628,25 +630,22 @@ function FileSidebarPanel() {
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
     >
-      <div className="border-b border-slate-800 px-3 py-2">
-        <div className="flex items-center justify-between gap-3">
+      <div className="@container border-b border-slate-800 px-3 py-2">
+        <div className="flex items-center justify-between gap-1">
           <div className="flex items-center gap-1.5">
             <h2
               id={titleId}
-              className="text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-300"
+              className="text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-300 @max-[13rem]:sr-only"
             >
               Files
             </h2>
             <QuickOpenButton />
           </div>
-          {/* Boxes with room round each icon for the hover ring, as on Go to File; the
-              negative margin keeps the header's row height, and the narrow gap keeps
-              the row inside the narrowest sidebar. */}
           <div className="flex items-center gap-0.5">
             <button
               type="button"
               onClick={handleCreateFile}
-              className="-my-1 inline-flex size-7 items-center justify-center rounded-md text-slate-400 transition-colors hover:text-white"
+              className={SIDEBAR_ICON_BUTTON_CLASS}
               aria-label="Create file"
               title="Create file"
             >
@@ -656,7 +655,7 @@ function FileSidebarPanel() {
             <button
               type="button"
               onClick={handleCreateFolder}
-              className="-my-1 inline-flex size-7 items-center justify-center rounded-md text-slate-400 transition-colors hover:text-white"
+              className={SIDEBAR_ICON_BUTTON_CLASS}
               aria-label="Create folder"
               title="Create folder"
             >
@@ -666,13 +665,14 @@ function FileSidebarPanel() {
             <button
               type="button"
               onClick={() => openUploadDialog("")}
-              className="-my-1 inline-flex size-7 items-center justify-center rounded-md text-slate-400 transition-colors hover:text-white"
+              className={SIDEBAR_ICON_BUTTON_CLASS}
               aria-label="Upload files"
               title="Upload local files (images, video, assets)"
             >
               <Upload size={16} aria-hidden="true" />
               <HoverRing />
             </button>
+            <FileSidebarToggleButton />
           </div>
         </div>
       </div>
@@ -740,9 +740,11 @@ function FileSidebar() {
         isAnimating ? "transition-[width] duration-200 ease-out motion-reduce:transition-none" : ""
       }`}
       style={{ width: isExpanded ? sidebarWidth : 0 }}
-      aria-hidden={isCollapsed ? true : undefined}
+      inert={isCollapsed}
     >
-      {isMounted ? <FileSidebarPanel /> : null}
+      {/* Mount on the opening click so the toggle can receive focus before
+          the first animation frame. Keep the panel mounted through closing. */}
+      {!isCollapsed || isMounted ? <FileSidebarPanel /> : null}
     </div>
   );
 }

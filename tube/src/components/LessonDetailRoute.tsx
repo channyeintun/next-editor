@@ -46,7 +46,7 @@ export default function LessonDetailRoute() {
 
 function Centered({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-dvh flex-col items-center justify-center gap-4 bg-[#11141c] font-telegraf text-slate-300">
+    <div className="flex min-h-dvh flex-col items-center justify-center gap-4 bg-[#11141c] font-brand text-slate-300">
       {children}
     </div>
   );

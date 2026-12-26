@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, Minimize2, RefreshCw, X } from "lucide-react
 import type { Slide, SlideEvent } from "../types/slides";
 import { useNextEditorMetadata } from "../hooks/useNextEditorContext";
 import CustomSlideRenderer from "./CustomSlideRenderer";
+import LessonPanelButton from "./LessonPanelButton";
 import HoverRing from "./hoverRing/HoverRing";
 import { useOptionalCollaboration } from "../contexts/CollaborationContext";
 import { IFRAME_INTERACTION_MESSAGE_TYPE } from "../core/src/utils/iframeInteractionProtocol";
@@ -294,25 +295,16 @@ function SlidePreview({
             />
 
             <div className="absolute right-4 top-4 z-10 flex items-center gap-2">
-              <button
-                type="button"
-                onClick={handleMinimize}
-                aria-label="Minimize slides"
-                className="flex size-9 items-center justify-center rounded-full bg-black/70 text-white transition-colors hover:bg-black/80"
-              >
+              <LessonPanelButton onClick={handleMinimize} aria-label="Minimize slides">
                 <Minimize2 className="size-4.5" />
-                <HoverRing />
-              </button>
-              <button
-                type="button"
+              </LessonPanelButton>
+              <LessonPanelButton
                 onClick={handleClose}
                 aria-label="Close slides"
                 data-slides-initial-focus
-                className="flex size-9 items-center justify-center rounded-full bg-black/70 text-white transition-colors hover:bg-black/80"
               >
                 <X className="size-4.5" />
-                <HoverRing />
-              </button>
+              </LessonPanelButton>
             </div>
 
             {isNavigationEnabled && (slides.length > 1 || stepCountOf(currentSlide) > 0) && (

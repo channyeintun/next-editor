@@ -99,31 +99,28 @@ describe("landing page SSR", () => {
     );
   });
 
-  it("preloads the hero fonts at the top of the landing document's head", () => {
+  it("preloads only the variable brand font at the top of the landing document's head", () => {
     const document = buildLandingDocument(repoFile("index.html"));
 
-    expect(fontPreloadHrefs(document)).toEqual([
-      "/fonts/pp-neue-machina-inktrap-ultrabold.woff2",
-      "/fonts/pp-telegraf-regular.woff2",
-    ]);
+    expect(fontPreloadHrefs(document)).toEqual(["/fonts/space-grotesk-latin.woff2"]);
     // Fonts are fetched in CORS mode; a preload without crossorigin is wasted.
     expect(document).toContain(
-      '<link rel="preload" href="/fonts/pp-telegraf-regular.woff2" as="font" type="font/woff2" crossorigin />',
+      '<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />',
     );
     // Ahead of the entry script, so they are not queued behind its modulepreloads.
     expect(document.indexOf('as="font"')).toBeLessThan(document.indexOf('<script type="module"'));
   });
 
-  it("preloads font urls that src/index.css actually declares", () => {
+  it("preloads the font file declared in src/index.css", () => {
     const css = repoFile("src/index.css");
     const hrefs = fontPreloadHrefs(
       injectLandingFontPreloads('<html><head><meta charset="UTF-8" /></head></html>'),
     );
 
-    expect(hrefs).toHaveLength(2);
-    for (const href of hrefs) {
-      expect(css).toContain(`src: url("${href}") format("woff2")`);
-    }
+    expect(hrefs).toHaveLength(1);
+    expect(css).toContain(`src: url("${hrefs[0]}") format("woff2")`);
+    expect(css).toContain("font-display: swap");
+    expect(repoFile(`public${hrefs[0]}`).slice(0, 4)).toBe("wOF2");
   });
 
   it("leaves the shared index.html without font preloads", () => {

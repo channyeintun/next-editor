@@ -302,7 +302,7 @@ export default function WhiteboardPanel({
         role="region"
         aria-label="Whiteboard drawing"
         data-cursor-replay-target={WHITEBOARD_CANVAS_TARGET_ID}
-        className="relative flex-1 [&_.default-sidebar-trigger]:hidden"
+        className="relative isolate flex-1 [&_.default-sidebar-trigger]:hidden"
         onPointerDownCapture={() => collaboration?.stopFollowing("local-whiteboard-input")}
         onWheelCapture={() => collaboration?.stopFollowing("local-whiteboard-input")}
         onKeyDownCapture={() => collaboration?.stopFollowing("local-whiteboard-input")}
