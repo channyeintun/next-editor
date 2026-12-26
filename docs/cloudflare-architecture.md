@@ -263,10 +263,10 @@ central store (~180–195 ms from Singapore) in front of an indexed D1 query tha
 costs ~55–90 ms. Reading D1 also makes a publish, unpublish or edit visible on
 the next request. Search (`/api/search`) was never cached.
 
-- **Cloudflare binding, fail-open behavior.** `infra/wrangler.toml` declares
-  the `CACHE` KV binding. Wrangler persists it locally and can automatically
+- **Cloudflare binding, fail-open behavior.** `infra/cloudflare.config.ts` declares
+  the `CACHE` KV binding. `bun run dev:worker` persists it locally and can automatically
   provision the production namespace on first deploy. `getCache(env)` still
-  returns `null` when a non-Wrangler/self-hosted environment omits the binding,
+  returns `null` when a self-hosted environment omits the binding,
   and every KV read and write is wrapped, so the playground runs uncached
   rather than failing.
 - **Encoding and expiry.** Values are JSON-serialized and written with
@@ -279,7 +279,7 @@ the next request. Search (`/api/search`) was never cached.
   A CI deploy token must have account-level **Workers KV Storage: Edit** in
   addition to its existing Worker permissions. The ID-less binding is
   auto-provisioned on first deploy; operators can instead create a namespace
-  manually and add its public ID to `wrangler.toml`.
+  manually and add its public ID to `infra/cloudflare.config.ts`.
 - **Migration boundary.** Catalog entries written before the switch to D1 are
   never read again and expire on their own (60–300s TTLs). Existing Redis cache
   entries were likewise disposable; remove obsolete `UPSTASH_REDIS_REST_*` and
@@ -287,7 +287,7 @@ the next request. Search (`/api/search`) was never cached.
 
 See Cloudflare's documentation for [KV consistency](https://developers.cloudflare.com/kv/concepts/how-kv-works/),
 [KV pricing](https://developers.cloudflare.com/kv/platform/pricing/), and
-[automatic Wrangler provisioning](https://developers.cloudflare.com/workers/wrangler/configuration/#automatic-provisioning),
+[automatic provisioning with cf](https://developers.cloudflare.com/cf/projects/#deploy),
 plus the [API token permission reference](https://developers.cloudflare.com/fundamentals/api/reference/permissions/).
 
 ## Auth — Google OAuth, first-party session

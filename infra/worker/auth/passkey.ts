@@ -62,7 +62,7 @@ interface ChallengePayload {
 // the client's to choose, so it never moves a deployment's ceremonies off its
 // own RP ID: only a local deployment (PUBLIC_URL on localhost, set in
 // infra/.dev.vars) takes the request's own localhost origin, because the
-// browser may sit on the vite or the wrangler port. localhost is the one
+// browser may sit on the vite or the Worker port. localhost is the one
 // hostname WebAuthn treats as a secure context over plain http.
 function relyingParty<E extends { Bindings: Env }>(
   c: Context<E>,

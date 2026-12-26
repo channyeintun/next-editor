@@ -10,8 +10,7 @@
 // production after one:
 //
 //   bun run build
-//   npx wrangler dev --config infra/wrangler.toml --port 8788 \
-//     --infer-origin-from-routes=false --var WEBNODE_PREVIEW_HOST:localhost \
+//   bun run dev:worker --port 8788 --var WEBNODE_PREVIEW_HOST:localhost \
 //     --var PUBLIC_URL:http://localhost:8788
 //   bun scripts/webnode-scenarios/editor-check.ts http://localhost:8788
 //

@@ -12,8 +12,8 @@ import { isNotFoundError } from "../../../infra/client/apiClient";
 // reads rather than apiClient, whose upload PUTs can legitimately run longer.
 export const REQUEST_TIMEOUT_MS = 15_000;
 
-// The Worker's SPA fallback (not_found_handling = "single-page-application",
-// see infra/wrangler.toml) means an unmatched path is NEVER a real 404 — it's
+// The Worker's SPA fallback (notFoundHandling: "single-page-application",
+// see infra/cloudflare.config.ts) means an unmatched path is NEVER a real 404 — it's
 // always a 200 carrying index.html. A seed shard that doesn't exist (any slug
 // beyond what's in the static manifest) hits exactly this: isNotFoundError()
 // never fires because there's no error at all, so the raw HTML would otherwise

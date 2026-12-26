@@ -269,7 +269,7 @@ haskellPlaygroundRoute.post("/run", async (c) => {
     return c.json(cachedResult);
   }
 
-  // The run budget is HASKELL_RUN_RATE_LIMITER's, set in infra/wrangler.toml.
+  // The run budget is HASKELL_RUN_RATE_LIMITER's, set in infra/cloudflare.config.ts.
   const rateLimitDecision = await checkRateLimit(c.env.HASKELL_RUN_RATE_LIMITER, {
     key: await playgroundRateLimitKey(c),
     label: LOG_LABEL,

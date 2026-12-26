@@ -1,7 +1,7 @@
 import type { MiddlewareHandler } from "hono";
 import type { Env } from "./env";
 
-// The local `wrangler dev` listener (`bun run dev:worker`, port 8787) answers
+// The local `cf dev` listener (`bun run dev:worker`, port 8787) answers
 // any Host: neither Wrangler nor Miniflare checks it outside /cdn-cgi/. A page
 // the developer visits can rebind its own name to 127.0.0.1 and make
 // same-origin, readable requests to the anonymous routes, /api/proxy above
@@ -10,8 +10,8 @@ import type { Env } from "./env";
 // developer actually browses with closes that path (the same defence Vite's
 // host validation gives :5173).
 //
-// This only works because dev:worker runs wrangler dev with
-// --infer-origin-from-routes=false (package.json). By default wrangler dev
+// This only works because dev:worker runs cf dev with
+// --infer-origin-from-routes=false (package.json). By default cf dev
 // rewrites every request to the first route's origin, http://nexteditor.dev,
 // before the Worker runs, so a rebinding Host would arrive as the PUBLIC_URL
 // host and pass.

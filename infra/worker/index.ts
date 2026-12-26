@@ -45,7 +45,7 @@ app.use("*", async (c, next) => {
 });
 
 // The app answers on the PUBLIC_URL host and loopback names only: this refuses
-// a DNS-rebinding Host on the local wrangler dev listener, and hands any other
+// a DNS-rebinding Host on the local cf dev listener, and hands any other
 // name a route sends here to that name's own origin, untouched, which is why
 // it comes before the middleware that adds headers (localDevHost.ts).
 app.use("*", requestHostGuard);
@@ -167,11 +167,11 @@ app.get("/learn", (c) => serveLearnGalleryDocument(c.env, c.req.raw));
 // top of the SPA shell. Author profiles (/learn/@username) share the segment.
 app.get("/learn/:slug", (c) => serveLessonDetailDocument(c.env, c.req.raw, c.req.param("slug")));
 
-// `run_worker_first = true` (wrangler.toml) sends every request through this
+// `runWorkerFirst: true` (cloudflare.config.ts) sends every request through this
 // Worker, so this catch-all serves all the static files too — JS chunks, the
 // seed /lessons/*.json shards, images — and the "*" middleware above stamps
 // COEP/COOP on them. For a path with no file (an SPA route such as /code or
-// /learn/:slug, or an unimplemented API path), `not_found_handling =
+// /learn/:slug, or an unimplemented API path), `notFoundHandling:
 // "single-page-application"` makes ASSETS.fetch return index.html (200)
 // directly, with no redirect. Hashed /assets/* files are cached for a year,
 // served as the build's Brotli copy when the browser takes br, and a missing

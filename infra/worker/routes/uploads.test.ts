@@ -71,7 +71,7 @@ describe("uploadsRoute cancelled uploads", () => {
   }
 
   // What R2's put rejects with when the browser drops the connection while the
-  // body is still streaming in (seen in wrangler dev).
+  // body is still streaming in (seen in cf dev).
   it("answers 499 with no body when the body breaks off", async () => {
     const logs = silenceLogs();
     const { env, put, del } = createEnv();

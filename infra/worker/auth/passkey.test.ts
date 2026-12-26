@@ -148,7 +148,7 @@ describe("passkey relying party", () => {
     );
   });
 
-  // Local dev: the browser may sit on the vite or the wrangler port.
+  // Local dev: the browser may sit on the vite or the Worker port.
   it("uses the request's localhost origin when PUBLIC_URL is itself localhost", async () => {
     const options = await loginOptions("http://localhost:8787", "http://localhost:5173");
 

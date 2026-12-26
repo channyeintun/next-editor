@@ -13,7 +13,7 @@ import type { Env } from "./env";
 // unpublish or edit visible immediately rather than after a TTL. The playground
 // keeps KV because the upstream compile it saves takes seconds.
 //
-// The checked-in Wrangler config provides this binding, but keeping it
+// The checked-in cf config provides this binding, but keeping it
 // optional lets self-hosted/test environments omit it: the playground routes
 // then run uncached against their upstream. Their per-caller rate limit never
 // touches KV: the *_RATE_LIMITER bindings (see env.d.ts) enforce it.

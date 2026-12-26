@@ -12,7 +12,7 @@ import { proxyUrl } from "../../../src/shared/proxy";
 // COEP:require-corp blocks from a direct <img src>/fetch()), it now forwards
 // any public https URL for whatever needs that same treatment.
 //
-// Every call is charged to PROXY_RATE_LIMITER first (infra/wrangler.toml),
+// Every call is charged to PROXY_RATE_LIMITER first (infra/cloudflare.config.ts),
 // keyed like the playground routes ("user:<id>" or "ip:<address>",
 // playgroundRateLimitKey), so anonymous callers cannot use it as an
 // unthrottled open relay. Like them it fails closed: a missing binding

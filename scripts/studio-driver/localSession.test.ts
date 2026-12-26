@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
+import { databaseId } from "../../infra/cloudflare.config.ts";
 import {
-  LOCAL_DATABASE,
   LOCAL_SESSION_TTL_MS,
   LOCAL_STUDIO_USER,
   localSessionCommands,
@@ -84,21 +84,19 @@ describe("localSessionCookie and commands", () => {
     });
   });
 
-  it("only ever runs wrangler against the local state, with the repo's config", () => {
-    const commands = localSessionCommands("SELECT 1;");
-    expect(commands.map((args) => args.slice(0, 4))).toEqual([
-      ["bunx", "wrangler", "d1", "migrations"],
-      ["bunx", "wrangler", "d1", "execute"],
+  it("only runs cf against the dev Worker's local D1 state", () => {
+    const [migrate, query] = localSessionCommands("SELECT 1;");
+    const cf = ["bunx", "--no-install", "cf", "d1"];
+    const local = ["--local", "--persist-to", "infra/.wrangler/state"];
+    expect(migrate).toEqual([
+      ...cf,
+      "migrations",
+      "apply",
+      databaseId,
+      "--dir",
+      "infra/db/migrations",
+      ...local,
     ]);
-    for (const args of commands) {
-      expect(args).toContain("--local");
-      expect(args).not.toContain("--remote");
-      expect(args).toContain(LOCAL_DATABASE);
-      expect(args.slice(args.indexOf("--config"), args.indexOf("--config") + 2)).toEqual([
-        "--config",
-        "infra/wrangler.toml",
-      ]);
-    }
-    expect(commands[1].at(-1)).toBe("SELECT 1;");
+    expect(query).toEqual([...cf, "raw", databaseId, ...local, "--sql", "SELECT 1;"]);
   });
 });

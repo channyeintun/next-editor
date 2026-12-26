@@ -520,7 +520,7 @@ goPlaygroundRoute.post("/run", async (c) => {
     return c.json(cachedResult);
   }
 
-  // The run budget is GO_RUN_RATE_LIMITER's, set in infra/wrangler.toml.
+  // The run budget is GO_RUN_RATE_LIMITER's, set in infra/cloudflare.config.ts.
   const rateLimitDecision = await checkRateLimit(c.env.GO_RUN_RATE_LIMITER, {
     key: await playgroundRateLimitKey(c),
     label: LOG_LABEL,
@@ -617,7 +617,7 @@ goPlaygroundRoute.post("/format", async (c) => {
     return c.json({ error: request.error }, request.status);
   }
 
-  // The format budget is GO_FORMAT_RATE_LIMITER's, set in infra/wrangler.toml.
+  // The format budget is GO_FORMAT_RATE_LIMITER's, set in infra/cloudflare.config.ts.
   const rateLimitDecision = await checkRateLimit(c.env.GO_FORMAT_RATE_LIMITER, {
     key: await playgroundRateLimitKey(c),
     label: LOG_LABEL,

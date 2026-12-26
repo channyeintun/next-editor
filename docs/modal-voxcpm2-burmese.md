@@ -188,13 +188,9 @@ that reads `VOXCPM2_MODAL_ENDPOINT` still works. Remove both together.
 
 ## 2. Configure the Cloudflare Worker
 
-Store all three values as Worker secrets:
-
-```sh
-bunx wrangler secret put VOXCPM2_MODAL_JOBS_URL --config infra/wrangler.toml
-bunx wrangler secret put MODAL_PROXY_TOKEN_ID --config infra/wrangler.toml
-bunx wrangler secret put MODAL_PROXY_TOKEN_SECRET --config infra/wrangler.toml
-```
+Store all three values as Worker secrets together. For first deployment, include
+them in the [production secrets file](./cloudflare-deploy-guide.md#4-prepare-production-secrets).
+For a running Worker, use the bulk update in step 3 below.
 
 Use the `jobs` URL for `VOXCPM2_MODAL_JOBS_URL`, the `wk-...` value
 for `MODAL_PROXY_TOKEN_ID`, and the `ws-...` value for
@@ -246,23 +242,37 @@ updated. A workspace switch does not require changing the D1 feature flag.
 
    ```json
    {
-     "VOXCPM2_MODAL_JOBS_URL": "https://WORKSPACE--next-editor-voxcpm2-jobs.modal.run",
-     "MODAL_PROXY_TOKEN_ID": "wk-REPLACE_ME",
-     "MODAL_PROXY_TOKEN_SECRET": "ws-REPLACE_ME"
+     "secrets": {
+       "VOXCPM2_MODAL_JOBS_URL": {
+         "name": "VOXCPM2_MODAL_JOBS_URL",
+         "type": "secret_text",
+         "text": "https://WORKSPACE--next-editor-voxcpm2-jobs.modal.run"
+       },
+       "MODAL_PROXY_TOKEN_ID": {
+         "name": "MODAL_PROXY_TOKEN_ID",
+         "type": "secret_text",
+         "text": "wk-REPLACE_ME"
+       },
+       "MODAL_PROXY_TOKEN_SECRET": {
+         "name": "MODAL_PROXY_TOKEN_SECRET",
+         "type": "secret_text",
+         "text": "ws-REPLACE_ME"
+       }
+     }
    }
    ```
 
-   Save the file, then apply it and remove the temporary copy:
+   Save the [bulk update](https://developers.cloudflare.com/api/workers/secrets/methods/bulk-edit/)
+   and apply it from the repo root. This format differs from the flat deploy secrets file.
 
    ```sh
-   bunx wrangler secret bulk "$TOKEN_FILE" --config infra/wrangler.toml
+   bunx cf workers secrets bulk-edit --worker next-editor-tube --file "$TOKEN_FILE"
    rm -f "$TOKEN_FILE"
    ```
 
-   Check that Wrangler reports success. If it fails, do not assume the Worker
-   was switched; resolve the error and retry with a valid token. Remove the
-   temporary file when finished, including after a failure. `secret list` shows
-   names, not values, so it cannot prove which workspace the Worker uses.
+   Check that `cf` reports success and remove the temporary file even on
+   failure. `bunx cf workers secrets list --worker next-editor-tube` shows
+   names only. Verify the workspace by rendering a dialog.
 
 4. Render an uncached Burmese dialog in Studio with a reference recording to
    verify the complete Worker-to-Modal path. An authenticated request reaching
@@ -282,28 +292,29 @@ to the old synchronous endpoint.
 Apply migrations before enabling anyone:
 
 ```sh
-bunx wrangler d1 migrations apply next-editor-tube --remote --config infra/wrangler.toml
+bun run d1:migrate:remote
 ```
 
-Find the exact user ID:
+Find the exact user ID. Keep this shell open for the next command.
 
 ```sh
-bunx wrangler d1 execute next-editor-tube --remote --config infra/wrangler.toml \
-  --command "SELECT id, email, username FROM users ORDER BY created_at DESC;"
+DB_ID=$(bun -e 'import { databaseId } from "./infra/cloudflare.config.ts"; console.log(databaseId)')
+bunx cf d1 query "$DB_ID" \
+  --sql "SELECT id, email, username FROM users ORDER BY created_at DESC;"
 ```
 
 Enable only that user:
 
 ```sh
-bunx wrangler d1 execute next-editor-tube --remote --config infra/wrangler.toml \
-  --command "INSERT INTO user_feature_flags (user_id, feature_key, enabled, updated_at) VALUES ('USER_UUID', 'studio.burmese-voxcpm2', 1, unixepoch() * 1000) ON CONFLICT(user_id, feature_key) DO UPDATE SET enabled = 1, updated_at = excluded.updated_at;"
+bunx cf d1 query "$DB_ID" \
+  --sql "INSERT INTO user_feature_flags (user_id, feature_key, enabled, updated_at) VALUES ('USER_UUID', 'studio.burmese-voxcpm2', 1, unixepoch() * 1000) ON CONFLICT(user_id, feature_key) DO UPDATE SET enabled = 1, updated_at = excluded.updated_at;"
 ```
 
 Disable the capability without deleting history:
 
 ```sh
-bunx wrangler d1 execute next-editor-tube --remote --config infra/wrangler.toml \
-  --command "UPDATE user_feature_flags SET enabled = 0, updated_at = unixepoch() * 1000 WHERE user_id = 'USER_UUID' AND feature_key = 'studio.burmese-voxcpm2';"
+bunx cf d1 query "$DB_ID" \
+  --sql "UPDATE user_feature_flags SET enabled = 0, updated_at = unixepoch() * 1000 WHERE user_id = 'USER_UUID' AND feature_key = 'studio.burmese-voxcpm2';"
 ```
 
 The capability query is cached in the browser for up to one minute. The

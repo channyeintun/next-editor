@@ -27,7 +27,7 @@
 // WEBNODE_HARNESS_DEPS_TTFB_MS=<ms> is a wait before each one's first byte.
 //
 // WEBNODE_HARNESS_TARGET=<editor origin> runs `run`, `cases` and `script`
-// against hosts something else serves: a `wrangler dev` listener
+// against hosts something else serves: a `cf dev` listener
 // (http://localhost:8787, whose hosts are *.localhost:8787), or the deployment
 // (https://nexteditor.dev, with WEBNODE_HARNESS_PREVIEW_HOST=<the domain its
 // runtime and preview hosts live under>). The harness page is put on the

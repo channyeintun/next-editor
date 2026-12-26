@@ -10,7 +10,7 @@ export type RateLimitDecision = "allowed" | "limited" | "unavailable";
  * Charge one call against `key`'s budget on `limiter`.
  *
  * Each budget is its own binding, declared with its limit and period in
- * infra/wrangler.toml. `label` only ever reaches console.error; user sources,
+ * infra/cloudflare.config.ts. `label` only ever reaches console.error; user sources,
  * output and the key itself must never be logged.
  */
 export async function checkRateLimit(

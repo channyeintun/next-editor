@@ -54,7 +54,7 @@ import {
 // The upstream also rate-limits at 5 requests per minute per client IP, and
 // /server/run and /server/fmt share that one counter. Runs and formats are
 // therefore charged against a single per-caller budget set below it
-// (ZIG_UPSTREAM_RATE_LIMITER in infra/wrangler.toml), then against the whole
+// (ZIG_UPSTREAM_RATE_LIMITER in infra/cloudflare.config.ts), then against the whole
 // Worker's total (ZIG_UPSTREAM_TOTAL_RATE_LIMITER), since every learner reaches
 // the upstream through this Worker's egress: a few callers' budgets together
 // must not overrun it (see chargeUpstreamCall). Deterministic outcomes of both
@@ -382,7 +382,7 @@ zigPlaygroundRoute.post("/run", async (c) => {
 
   // Charged only once the request is really going upstream, so re-running
   // unchanged source never spends a slot a Format may need. The budgets,
-  // shared with /format, are set in infra/wrangler.toml.
+  // shared with /format, are set in infra/cloudflare.config.ts.
   const charge = await chargeUpstreamCall(c);
   if (charge === "caller-limited") {
     return c.json({ error: "rate limit exceeded; retry in a minute" }, 429);
@@ -517,7 +517,7 @@ zigPlaygroundRoute.post("/format", async (c) => {
     return c.json(cachedFormat);
   }
 
-  // The budgets, shared with /run, are set in infra/wrangler.toml.
+  // The budgets, shared with /run, are set in infra/cloudflare.config.ts.
   const charge = await chargeUpstreamCall(c);
   if (charge === "caller-limited") {
     return c.json({ error: "rate limit exceeded; retry in a minute" }, 429);

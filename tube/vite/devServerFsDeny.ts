@@ -19,12 +19,14 @@ const VITE_DEFAULT_FS_DENY = [
 /**
  * Vite's defaults plus this project's own secrets: the Worker's local
  * secrets (`infra/.dev.vars`, GOOGLE_CLIENT_SECRET, SESSION_SECRET, the
- * QStash signing keys) and the local D1/R2/KV state `wrangler dev` writes
- * under `.wrangler/`. A pattern without a "/" matches at any depth.
+ * QStash signing keys) and the local D1/R2/KV state `cf dev` writes
+ * under `.wrangler/`, plus cf build output and state in `.cloudflare/`.
+ * A pattern without a "/" matches at any depth.
  */
 export const DEV_SERVER_FS_DENY = [
   ...VITE_DEFAULT_FS_DENY,
   ".dev.vars",
   ".dev.vars.*",
   "**/.wrangler/**",
+  "**/.cloudflare/**",
 ];

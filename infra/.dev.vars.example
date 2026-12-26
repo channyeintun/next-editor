@@ -1,4 +1,4 @@
-# Copy to infra/.dev.vars (git-ignored) for local `wrangler dev`. See
+# Copy to infra/.dev.vars (git-ignored) for local `cf dev`. See
 # docs/cloudflare-deploy-guide.md for setup and secret-handling guidance.
 
 GOOGLE_CLIENT_ID=
@@ -7,7 +7,7 @@ GOOGLE_CLIENT_SECRET=
 SESSION_SECRET=
 
 # Live collaboration needs nothing beyond the sign-in values above: rooms run on
-# the Durable Object bindings in infra/wrangler.toml, which `wrangler dev` runs
+# the Durable Object bindings in infra/cloudflare.config.ts, which `cf dev` runs
 # locally.
 
 # Optional locally; configure all three in production. QStash runs the signed,

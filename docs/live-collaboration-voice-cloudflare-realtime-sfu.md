@@ -484,7 +484,7 @@ infra/
     routes/
       collaboration.ts                     # room-scoped voice routes
     env.d.ts                               # binding and secret declarations
-  wrangler.toml                            # voice DO binding/migration and environment config
+  cloudflare.config.ts                     # voice DO binding, SQLite export and flags
 
 tests or colocated test directories/
   voice protocol, machine, engine, route, DO, and UI tests
@@ -513,9 +513,13 @@ REALTIME_TURN_KEY_ID             Optional, later rollout only
 REALTIME_TURN_API_TOKEN          Optional, later rollout only
 ```
 
-The exact Cloudflare credential names must match the current API/helper version. Store credentials with `wrangler secret put`; never use a `VITE_` variable and never commit a credential. Use separate Realtime applications for local/development, staging, and production so usage, credentials, and track namespaces remain isolated.
+Use the [voice deployment guide](./deployment-operations-collaboration.md#voice-chat-cloudflare-realtime-sfu)
+for credentials. Keep each environment on a separate Realtime application and keep its credentials
+out of source control and `VITE_*` variables.
 
-Add the new Voice Durable Object binding, exported class, and the appropriate Wrangler migration. It does not need SQLite storage. Confirm the migration syntax against the repository's current Workers compatibility date before editing production configuration.
+Preserve the existing `CollaborationVoiceRoomDurableObject` SQLite export and
+`COLLABORATION_VOICE_ROOMS` binding. The object uses hibernating WebSocket attachments for its
+ephemeral state.
 
 `VOICE_CHAT_ENABLED` must fail closed. When false or when required secrets are absent, voice routes return a sanitized unavailable response while existing collaboration endpoints continue normally.
 

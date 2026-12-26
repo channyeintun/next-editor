@@ -2,13 +2,19 @@
   "name": "next-editor",
   "version": "0.0.0",
   "private": true,
+  "workspaces": [
+    "infra"
+  ],
   "type": "module",
   "scripts": {
     "dev": "vp dev",
     "start": "vp dev",
-    "dev:worker": "wrangler dev --config infra/wrangler.toml --port 8787 --infer-origin-from-routes=false",
+    "dev:worker": "mkdir -p dist && cd infra && cf dev -- --infer-origin-from-routes=false --persist-to .wrangler/state",
     "dev:all": "bun run dev & bun run dev:worker & wait",
-    "d1:migrate:local": "wrangler d1 migrations apply next-editor-tube --local --config infra/wrangler.toml",
+    "d1:migrate:local": "bun scripts/d1-migrate.ts --local",
+    "d1:migrate:remote": "bun scripts/d1-migrate.ts --remote",
+    "build:worker": "cd infra && cf build",
+    "deploy": "bun run build && cd infra && cf deploy",
     "build": "bun run typecheck && vp build",
     "build:wasm": "node scripts/build-dmp-wasm.mjs",
     "build:webnode-fs": "node scripts/build-webnode-fs-wasm.mjs",
@@ -102,8 +108,7 @@
     "typescript": "^7.1.2",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
     "vite-plugin-wasm": "^3.6.0",
-    "vite-plus": "1.8.0",
-    "wrangler": "^4.168.0"
+    "vite-plus": "1.8.0"
   },
   "overrides": {
     "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001"

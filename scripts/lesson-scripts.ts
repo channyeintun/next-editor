@@ -14,8 +14,8 @@
 //       publish writes every script again (never touches lessons or other keys)
 //
 // --remote writes to PRODUCTION, the bucket nexteditor.dev serves. A person
-// runs it, or an agent on that person's word; it uses their wrangler login.
-// --local writes to the bucket `wrangler dev` keeps on this machine. Only the
+// runs it, or an agent on that person's word; it uses their cf login.
+// --local writes to the bucket `cf dev` keeps on this machine. Only the
 // Worker on :8787 reads it: under `vp dev` and `vp preview` the dev server
 // answers /api/studio/scripts from the folder itself
 // (build/lessonScriptsDevPlugin.ts), so --local is for testing the Worker's
@@ -73,14 +73,20 @@ import type {
   PublishedScriptIndex,
 } from "../src/studio/plans/publishedScripts.ts";
 import { lessonScriptsDir } from "./lessonScriptsDir.ts";
-import { boundBucketName } from "./r2Bucket.ts";
+import { bucketName as bucket } from "../infra/cloudflare.config.ts";
+import {
+  deleteObject,
+  destinationOf,
+  getObject,
+  putObject,
+  type Destination,
+} from "./cloudflare.ts";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
-const WRANGLER_CONFIG = resolve(ROOT, "infra/wrangler.toml");
 
 /**
  * Remote puts after the first, at once. The first runs alone, so only one
- * wrangler refreshes the login. Two, not more: with four, the bucket's API
+ * cf process refreshes the login. Two, not more: with four, the bucket's API
  * answered "internal error, please try again" within the first forty puts.
  */
 const REMOTE_PUTS_AT_ONCE = 2;
@@ -93,8 +99,6 @@ const REMOTE_PUTS_AT_ONCE = 2;
 const PUT_ATTEMPTS = 6;
 const PUT_FIRST_PAUSE_MS = 2_000;
 const PUT_LONGEST_PAUSE_MS = 30_000;
-
-type Destination = "remote" | "local";
 
 // ---------------------------------------------------------------- git
 
@@ -259,39 +263,14 @@ function readerWarnings(checkout: ScriptsCheckout, liveSource: string | null): s
 
 // ---------------------------------------------------------------- bucket
 
-/** The bucket the Worker binds as BUCKET, as infra/wrangler.toml names it. */
-function bucketName(): string {
-  return boundBucketName(WRANGLER_CONFIG);
-}
-
 /** A command as a person would type it, for the log and for --dry-run. */
 function printable(command: string[]): string {
   return command.map((arg) => (/^[\w./:@=-]+$/.test(arg) ? arg : `'${arg}'`)).join(" ");
 }
 
-function wrangler(destination: Destination, args: string[]): string[] {
-  return [
-    "bunx",
-    "wrangler",
-    "r2",
-    "object",
-    ...args,
-    "--config",
-    WRANGLER_CONFIG,
-    `--${destination}`,
-  ];
-}
-
 /** The live index and its text, or null when nothing was published to this bucket yet. */
-function liveIndex(
-  bucket: string,
-  destination: Destination,
-): { index: PublishedScriptIndex; text: string } | null {
-  const command = wrangler(destination, [
-    "get",
-    `${bucket}/${PUBLISHED_SCRIPT_INDEX_KEY}`,
-    "--pipe",
-  ]);
+function liveIndex(destination: Destination): { index: PublishedScriptIndex; text: string } | null {
+  const command = getObject(destination, PUBLISHED_SCRIPT_INDEX_KEY);
   console.log(printable(command));
   const result = spawnSync(command[0], command.slice(1), { cwd: ROOT, maxBuffer: 1 << 28 });
   if (result.status !== 0) {
@@ -302,13 +281,12 @@ function liveIndex(
     throw new Error(`reading the live index failed:\n${stderr.trim()}`);
   }
   const index = parsePublishedScriptIndex(JSON.parse(result.stdout.toString()));
-  // Compared in its own encoding, which is the one a publish stores, so a
-  // byte wrangler adds to what it pipes does not count as a change.
+  // Compare in the same encoding that publish writes.
   return { index, text: encodePublishedScriptIndex(index) };
 }
 
-/** Run one wrangler command; the result is null when it worked, else what wrangler said. */
-function runWrangler(command: string[]): Promise<string | null> {
+/** Run one cf command; the result is null when it worked, else what cf said. */
+function runCf(command: string[]): Promise<string | null> {
   return new Promise((done) => {
     const child = spawn(command[0], command.slice(1), {
       cwd: ROOT,
@@ -323,12 +301,12 @@ function runWrangler(command: string[]): Promise<string | null> {
 }
 
 /**
- * Run wrangler commands in order: the first alone, so only one wrangler
+ * Run cf commands in order: the first alone, so only one cf process
  * refreshes an expired login and writes it back, then `atOnce` at a time.
  * Stops at the first command that fails every try: no command starts after
  * that. True when all of them worked.
  */
-async function runWranglerAll(
+async function runCfAll(
   commands: { label: string; command: string[] }[],
   atOnce: number,
   verb: { present: string; past: string },
@@ -338,7 +316,7 @@ async function runWranglerAll(
   let failed = false;
   const runNext = async () => {
     const { label, command } = commands[next++];
-    let problem = await runWrangler(command);
+    let problem = await runCf(command);
     // Objects are content-addressed (and deletes / index puts are idempotent),
     // so retrying after a dropped connection on a slow line is safe.
     for (let attempt = 2; problem !== null && attempt <= PUT_ATTEMPTS && !failed; attempt++) {
@@ -347,7 +325,7 @@ async function runWranglerAll(
       );
       const pauseMs = Math.min(PUT_FIRST_PAUSE_MS * 2 ** (attempt - 2), PUT_LONGEST_PAUSE_MS);
       await new Promise((resume) => setTimeout(resume, pauseMs));
-      problem = await runWrangler(command);
+      problem = await runCf(command);
     }
     if (problem !== null) {
       failed = true;
@@ -366,17 +344,6 @@ async function runWranglerAll(
 }
 
 // ---------------------------------------------------------------- commands
-
-function destinationOf(args: string[], command: string): Destination {
-  const remote = args.includes("--remote");
-  const local = args.includes("--local");
-  if (remote === local) {
-    throw new Error(
-      `${command} needs exactly one of --remote (production) or --local (wrangler dev's bucket)`,
-    );
-  }
-  return remote ? "remote" : "local";
-}
 
 function courseOf(args: string[]): string | null {
   for (let i = 0; i < args.length; i++) {
@@ -415,7 +382,7 @@ async function list(args: string[]): Promise<number> {
   const checkout = scriptsCheckout();
   const head = git(checkout.top, ["rev-parse", "HEAD"]).toString().trim();
   const { index, failures } = await headIndex(checkout, head, course);
-  const live = liveIndex(bucketName(), destination);
+  const live = liveIndex(destination);
   const liveForCompare = live
     ? course
       ? filterIndexByCourse(live.index, course)
@@ -468,8 +435,7 @@ async function publish(args: string[]): Promise<number> {
     refusals.push(`no lesson scripts at HEAD match course "${course}"`);
   }
 
-  const bucket = bucketName();
-  const live = liveIndex(bucket, destination);
+  const live = liveIndex(destination);
   const ancestor = live ? isAncestor(checkout.top, live.index.source, head) : null;
   if (live && ancestor !== true) {
     refusals.push(
@@ -528,7 +494,7 @@ async function publish(args: string[]): Promise<number> {
     return 0;
   }
 
-  // The files wrangler puts from. A dry run makes none and names a stand-in.
+  // The files cf puts from. A dry run makes none and names a stand-in.
   const files = dryRun
     ? join(tmpdir(), "lesson-scripts-XXXXXX")
     : mkdtempSync(join(tmpdir(), "lesson-scripts-"));
@@ -538,27 +504,23 @@ async function publish(args: string[]): Promise<number> {
       if (!dryRun) writeFileSync(file, bytesOf.get(id)!);
       return {
         label: id.slice(0, 12),
-        command: wrangler(destination, [
-          "put",
-          `${bucket}/${publishedScriptObjectKey(id)}`,
-          "--file",
+        command: putObject(
+          destination,
+          publishedScriptObjectKey(id),
           file,
-          "--content-type",
           PUBLISHED_SCRIPT_CONTENT_TYPE,
-        ]),
+        ),
       };
     });
     const indexFile = join(files, "index.json");
     const indexPut = {
       label: "the index",
-      command: wrangler(destination, [
-        "put",
-        `${bucket}/${PUBLISHED_SCRIPT_INDEX_KEY}`,
-        "--file",
+      command: putObject(
+        destination,
+        PUBLISHED_SCRIPT_INDEX_KEY,
         indexFile,
-        "--content-type",
         PUBLISHED_SCRIPT_INDEX_CONTENT_TYPE,
-      ]),
+      ),
     };
 
     console.log(
@@ -571,7 +533,7 @@ async function publish(args: string[]): Promise<number> {
     }
     // Local puts each start their own copy of the local bucket on one folder: one at a time.
     if (
-      !(await runWranglerAll(puts, destination === "remote" ? REMOTE_PUTS_AT_ONCE : 1, {
+      !(await runCfAll(puts, destination === "remote" ? REMOTE_PUTS_AT_ONCE : 1, {
         present: "putting",
         past: "put",
       }))
@@ -582,14 +544,14 @@ async function publish(args: string[]): Promise<number> {
       return 1;
     }
     if (plan.putIndex) {
-      const moved = liveIndexMovedProblem(live, liveIndex(bucket, destination));
+      const moved = liveIndexMovedProblem(live, liveIndex(destination));
       if (moved) {
         console.error(`publish stopped: ${moved}`);
         return 1;
       }
       writeFileSync(indexFile, plan.indexText);
       // Last: an index never names an object that is not in the bucket.
-      if (!(await runWranglerAll([indexPut], 1, { present: "putting", past: "put" }))) return 1;
+      if (!(await runCfAll([indexPut], 1, { present: "putting", past: "put" }))) return 1;
     }
     console.log(`published HEAD ${head.slice(0, 10)} to ${bucket} (${destination})`);
     return 0;
@@ -602,8 +564,7 @@ async function clean(args: string[]): Promise<number> {
   const destination = destinationOf(args, "clean");
   const course = courseOf(args);
   const dryRun = args.includes("--dry-run");
-  const bucket = bucketName();
-  const live = liveIndex(bucket, destination);
+  const live = liveIndex(destination);
   if (!live) {
     console.log(`the ${destination} bucket has no lesson index: nothing to clean up`);
     return 0;
@@ -633,13 +594,13 @@ async function clean(args: string[]): Promise<number> {
 
   const objectDeletes = idsToDelete.map((id) => ({
     label: id.slice(0, 12),
-    command: wrangler(destination, ["delete", `${bucket}/${publishedScriptObjectKey(id)}`]),
+    command: deleteObject(destination, publishedScriptObjectKey(id)),
   }));
 
   if (deleteEntireIndex) {
     const indexDelete = {
       label: "the index",
-      command: wrangler(destination, ["delete", `${bucket}/${PUBLISHED_SCRIPT_INDEX_KEY}`]),
+      command: deleteObject(destination, PUBLISHED_SCRIPT_INDEX_KEY),
     };
     console.log(
       `\n${objectDeletes.length} script object(s) and the index to delete from ${bucket} (${destination})`,
@@ -651,7 +612,7 @@ async function clean(args: string[]): Promise<number> {
     }
 
     // Delete the index first so the live index never names deleted objects.
-    if (!(await runWranglerAll([indexDelete], 1, { present: "deleting", past: "deleted" }))) {
+    if (!(await runCfAll([indexDelete], 1, { present: "deleting", past: "deleted" }))) {
       console.error("clean stopped: the index was not deleted");
       return 1;
     }
@@ -668,14 +629,12 @@ async function clean(args: string[]): Promise<number> {
       const indexFile = join(files, "index.json");
       const indexPut = {
         label: "the index",
-        command: wrangler(destination, [
-          "put",
-          `${bucket}/${PUBLISHED_SCRIPT_INDEX_KEY}`,
-          "--file",
+        command: putObject(
+          destination,
+          PUBLISHED_SCRIPT_INDEX_KEY,
           indexFile,
-          "--content-type",
           PUBLISHED_SCRIPT_INDEX_CONTENT_TYPE,
-        ]),
+        ),
       };
       console.log(
         `\nremoving ${removedEntries.length} lesson(s) for course "${course}" from the index and ${objectDeletes.length} script object(s) from ${bucket} (${destination})`,
@@ -687,7 +646,7 @@ async function clean(args: string[]): Promise<number> {
       }
       writeFileSync(indexFile, nextIndexText);
       // Update the index first so it never names deleted objects.
-      if (!(await runWranglerAll([indexPut], 1, { present: "putting", past: "put" }))) {
+      if (!(await runCfAll([indexPut], 1, { present: "putting", past: "put" }))) {
         console.error("clean stopped: the index was not updated");
         return 1;
       }
@@ -697,7 +656,7 @@ async function clean(args: string[]): Promise<number> {
   }
 
   if (
-    !(await runWranglerAll(objectDeletes, destination === "remote" ? REMOTE_PUTS_AT_ONCE : 1, {
+    !(await runCfAll(objectDeletes, destination === "remote" ? REMOTE_PUTS_AT_ONCE : 1, {
       present: "deleting",
       past: "deleted",
     }))

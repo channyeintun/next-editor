@@ -199,13 +199,14 @@ export default () =>
         // The studio driver's pure parts (argument parsing, the published-id
         // check, the SQL for a local session); Node-side as well.
         "scripts/studio-driver/**/*.{test,spec}.ts",
+        "scripts/cloudflare.test.ts",
         "scripts/webnode-scenarios/**/*.{test,spec}.ts",
         // The hand-run check of real recordings: its table, hash and cleanup.
         "scripts/recordings-check/**/*.{test,spec}.ts",
         // LoRA dataset preparation and WAV header validation for VoxCPM2.
         "scripts/prepare-voxcpm2-lora-dataset.test.ts",
         // infra/worker/** deliberately excluded: it runs in the Workers runtime,
-        // not a browser — that side is tested against real wrangler dev + local
+        // not a browser — that side is tested against real cf dev + local
         // D1/R2 (see docs/progress.md), not jsdom.
         "infra/client/**/*.{test,spec}.{ts,tsx}",
         // infra/db/** is plain SQL-building logic against the D1 interface, so it
@@ -381,7 +382,7 @@ export default () =>
         deny: DEV_SERVER_FS_DENY,
       },
       // Every route the Worker mounts in infra/worker/index.ts (`bun run
-      // dev:worker`, see infra/wrangler.toml), so `bun run dev:all` behaves
+      // dev:worker`, see infra/cloudflare.config.ts), so `bun run dev:all` behaves
       // like production. Add a line here whenever the Worker gains a mount: a
       // GET this table misses falls through to Vite's SPA fallback and comes
       // back as index.html with a 200, which the app then fails to parse. The
@@ -400,7 +401,7 @@ export default () =>
         "/api/studio": "http://localhost:8787",
         // Authenticated collaboration HTTP and WebSocket routes.
         "/api/collaboration": "http://localhost:8787",
-        // Slide-image R2 ingestion (Worker-only — R2 lives behind wrangler).
+        // Only the Worker can ingest slide images into R2.
         // Without `dev:worker` running this proxy 500s and the import falls
         // back to /api/proxy hrefs client-side (src/googleSlides/storeImageHrefs.ts).
         "/api/slide-images": "http://localhost:8787",

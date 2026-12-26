@@ -1,0 +1,3 @@
+[install]
+# Keep the existing flat module layout when installing the infra workspace.
+linker = "hoisted"

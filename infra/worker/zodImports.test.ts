@@ -16,7 +16,7 @@ import { describe, expect, it } from "vite-plus/test";
  */
 const REPO_ROOT = fileURLToPath(new URL("../..", import.meta.url));
 const SOURCE_ROOTS = ["src", "infra", "tube/src", "scripts", "build"];
-const SKIPPED_DIRECTORIES = new Set(["node_modules", "dist"]);
+const SKIPPED_DIRECTORIES = new Set(["node_modules", "dist", ".cloudflare", ".wrangler"]);
 const ZOD_IMPORT = /\bimport\s+(type\s+)?([^;]*?)\s*from\s*["']zod["']/g;
 
 function listSourceFiles(dir: string): string[] {

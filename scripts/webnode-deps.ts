@@ -27,7 +27,7 @@
 // built, for whom, from which installer sources). upload keeps a ledger there
 // for each destination and bucket (uploaded-<destination>-<bucket>.json) of
 // what it has put, so a second run puts only new objects. It never asks the
-// bucket what it has, which would take one wrangler call per object: --all
+// bucket what it has, which would take one cf call per object: --all
 // ignores the ledger and puts every object, for a bucket that was emptied or
 // replaced.
 import { spawnSync } from "node:child_process";
@@ -75,13 +75,13 @@ import {
   DEPS_STORE_PLANS_DIR,
   depsStoreObjectFile,
 } from "./webnode-deps-store";
-import { boundBucketName } from "./r2Bucket";
+import { bucketName as bucket } from "../infra/cloudflare.config.ts";
+import { destinationOf, putObject } from "./cloudflare.ts";
 import { runtimeLessons, starterWorkspaces } from "./webnode-scenarios/workspaces";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const NPM_SOURCES = resolve(ROOT, "src/core/webnode/process/programs/npm");
 const INDEX_FILE = join(NPM_SOURCES, "plans.generated.ts");
-const WRANGLER_CONFIG = resolve(ROOT, "infra/wrangler.toml");
 const PROJECT = "/project";
 
 const encoder = new TextEncoder();
@@ -733,27 +733,14 @@ async function check(): Promise<number> {
   return problems.length > 0 ? 1 : 0;
 }
 
-/** The bucket the Worker binds as BUCKET, as infra/wrangler.toml names it. */
-function bucketName(): string {
-  return boundBucketName(WRANGLER_CONFIG);
-}
-
 async function upload(args: string[]): Promise<number> {
-  const remote = args.includes("--remote");
-  const local = args.includes("--local");
+  const destination = destinationOf(args, "upload");
   const dryRun = args.includes("--dry-run");
   const all = args.includes("--all");
-  if (remote === local) {
-    throw new Error(
-      "upload needs exactly one of --remote (the real bucket) or --local (wrangler dev's)",
-    );
-  }
   if ((await check()) !== 0) {
     console.error("upload stopped: check failed");
     return 1;
   }
-  const destination = remote ? "remote" : "local";
-  const bucket = bucketName();
   // What was put is known only from this ledger: the bucket is not asked.
   const ledgerFile = join(DEPS_STORE_DIR, `uploaded-${destination}-${bucket}.json`);
   const ledger = new Set<string>(
@@ -775,21 +762,12 @@ async function upload(args: string[]): Promise<number> {
           `${ledger.size} put before by its ledger (--all puts every object, for a bucket that was emptied or replaced)`,
   );
   for (const id of ids) {
-    const command = [
-      "bunx",
-      "wrangler",
-      "r2",
-      "object",
-      "put",
-      `${bucket}/${depsObjectKey(id)}`,
-      "--file",
+    const command = putObject(
+      destination,
+      depsObjectKey(id),
       depsStoreObjectFile(id),
-      "--content-type",
       "application/octet-stream",
-      "--config",
-      WRANGLER_CONFIG,
-      `--${destination}`,
-    ];
+    );
     console.log(command.join(" "));
     if (dryRun) {
       continue;

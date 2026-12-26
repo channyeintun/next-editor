@@ -60,6 +60,8 @@
     "tube/src",
     "tube/vite",
     "infra/client",
+    "infra/cloudflare.config.ts",
+    "infra/wrangler.config.ts",
     "api",
     "scripts"
   ]

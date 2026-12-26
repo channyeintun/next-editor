@@ -1,13 +1,13 @@
 # Selective Go Lessons — Go Playground API Integration Plan
 
 > Status: **implemented (Phases 1–3; Phase 4 rollout pending)**. Last reviewed 2026-07-18.
-> Live Go tool requests are guarded by `GO_PLAYGROUND_ENABLED` in `infra/wrangler.toml`; keep the
+> Live Go tool requests are guarded by `GO_PLAYGROUND_ENABLED` in `infra/cloudflare.config.ts`; keep the
 > flag disabled until the Phase 0 upstream-contact checklist below is complete.
 >
 > Since 2026-10-03, Run and Format no longer require sign-in, which replaces locked choice 8, §5.2
 > steps 4–5, and the authentication items below. Signed-out learners are rate-limited by client IP
-> and signed-in learners by user id, with the same budgets (see the `[[ratelimits]]` block in
-> `infra/wrangler.toml`).
+> and signed-in learners by user id, with the same budgets (see the `perMinute` calls in
+> `infra/cloudflare.config.ts`).
 >
 > This plan adds pure Go lessons to Next Editor by calling the official Go Playground compile and
 > formatting APIs.
@@ -453,7 +453,7 @@ Acceptance:
 | Go tool orchestration               | `src/hooks/useGoPlaygroundRunner.ts`                                           |
 | Runner console and UI gates         | `src/components/CodeEditor.tsx`, `src/components/GoPlaygroundRunnerPanel.tsx`  |
 | Worker proxy                        | `infra/worker/routes/goPlayground.ts`, `infra/worker/index.ts`                 |
-| Worker types/config                 | `infra/worker/env.d.ts`, `infra/wrangler.toml` if the flag is configured there |
+| Worker types/config                 | `infra/worker/env.d.ts`, `infra/cloudflare.config.ts` (Go flag and API limits) |
 | Recording/playback                  | existing console/runtime event modules and focused tests                       |
 | Preserved standalone runtime        | no changes under `remote-runtime/`                                             |
 

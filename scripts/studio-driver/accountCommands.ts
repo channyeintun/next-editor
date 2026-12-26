@@ -103,7 +103,7 @@ async function loginByPerson(shared: SharedOptions, chrome: string): Promise<voi
 /**
  * `login --local`: the dev server's local D1 gets the test user and a
  * session, and the profile gets its cookie. Nothing outside this machine's
- * wrangler state and the profile is written.
+ * cf dev state and the profile is written.
  */
 function mintLocalSession(): { sessionId: string; nowMs: number } {
   const sessionId = randomUUID();
@@ -144,7 +144,7 @@ export async function runLoginCommand(
     console.log(describeSignIn(shared.url, signIn));
     if (!signIn.signedIn && command.local && !signIn.problem) {
       console.log(
-        "  the session was written to local D1, but the Worker does not see it: is it the same wrangler state (bun run dev:worker)?",
+        "  the session was written to local D1, but the Worker does not see it: is it the same cf dev state (bun run dev:worker)?",
       );
     }
     return signIn.signedIn;

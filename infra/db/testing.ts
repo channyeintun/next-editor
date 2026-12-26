@@ -34,7 +34,7 @@ interface StatementResult {
 }
 
 /**
- * Every migration applied in the order wrangler applies them, with foreign
+ * Every migration applied in the order cf applies them, with foreign
  * keys enforced as D1 enforces them. Statements behave as D1's do where the
  * Worker relies on it: `first()` runs the whole statement (an upsert's write
  * included) and returns its first row or null, and `meta.changes` counts the

@@ -547,7 +547,7 @@ studioRoute.post("/tts/voxcpm2", requireUser, async (c) => {
 
   // A browser that leaves mid-wait (a closed tab, or a dropped connection its
   // retry replaces with a new job) fires the request signal
-  // (enable_request_signal, wrangler.toml). The job would otherwise keep the
+  // (enable_request_signal, cloudflare.config.ts). The job would otherwise keep the
   // single GPU container for a take nobody reads, so it is cancelled, under
   // waitUntil because the invocation ends with the client. `settled` keeps
   // that to one cancel, and none once this request has its answer.

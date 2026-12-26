@@ -33,9 +33,11 @@ describe("dev server fs.deny", () => {
       // The Worker's local secrets.
       "infra/.dev.vars",
       "infra/.dev.vars.production",
-      // Local D1/R2/KV state written by wrangler dev.
+      // Local D1/R2/KV state written by cf dev.
       "infra/.wrangler/state/v3/d1/miniflare-D1DatabaseObject/db.sqlite",
       ".wrangler/tmp/bundle.js",
+      "infra/.cloudflare/state/v3/d1/miniflare-D1DatabaseObject/db.sqlite",
+      "infra/.cloudflare/output/v1/workers/default/bundle/index.js.map",
     ]) {
       expect({ path, denied: denied(`${repoRoot}${path}`) }).toEqual({ path, denied: true });
     }
@@ -57,7 +59,7 @@ describe("dev server fs.deny", () => {
 
 describe("local secret files", () => {
   // The Worker's per-environment secret files are never committed either
-  // (wrangler dev reads infra/.dev.vars.<environment>), while the example
+  // (cf dev reads infra/.dev.vars.<environment>), while the example
   // beside them is.
   function isIgnored(path: string): boolean {
     try {
@@ -68,8 +70,9 @@ describe("local secret files", () => {
     }
   }
 
-  it("ignores every .dev.vars file but the example", () => {
+  it("ignores cf output and every .dev.vars file but the example", () => {
     for (const [path, ignored] of [
+      ["infra/.cloudflare/output/v1/config.json", true],
       ["infra/.dev.vars", true],
       ["infra/.dev.vars.production", true],
       ["infra/.dev.vars.staging", true],

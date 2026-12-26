@@ -7,7 +7,7 @@ import { describe, expect, it } from "vite-plus/test";
 
 /**
  * Data migrations run against the real schema: every earlier migration is
- * applied first, in the order wrangler applies them, so their UPDATEs meet the
+ * applied first, in the order cf applies them, so their UPDATEs meet the
  * same tables and UNIQUE constraints as production does.
  */
 
@@ -27,7 +27,7 @@ function readMigration(name: string): string {
   return readFileSync(`${MIGRATIONS_DIR}${name}`, "utf8");
 }
 
-/** Every migration wrangler applies before `migration`, in its order. */
+/** Every migration cf applies before `migration`, in its order. */
 function migrationsBefore(migration: string): string[] {
   return readdirSync(MIGRATIONS_DIR)
     .filter((name) => name.endsWith(".sql") && name < migration)

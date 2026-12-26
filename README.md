@@ -215,6 +215,7 @@ header). Each runs in one of three places:
 ### Prerequisites
 
 - [Bun](https://bun.sh/)
+- [Node.js](https://nodejs.org/) 22.19+ for the Cloudflare CLI (installed by `bun install`)
 - A desktop Chromium browser for Node.js lessons
 
 ### Setup
@@ -267,16 +268,20 @@ bun run build                                      # typecheck, then build into 
 
 ## Deployment
 
-The Worker serves `dist/` through its Static Assets binding, and `wrangler deploy` does not
-rebuild it, so build first:
+Run these from the repo root. The [Cloudflare CLI](https://developers.cloudflare.com/cf/)
+uses a separate login from Wrangler. Local development and dry runs work without signing in.
 
 ```bash
-bun run build
-bunx wrangler deploy --config infra/wrangler.toml
+bun run deploy --dry-run     # build the SPA and validate the Worker without uploading
+bunx cf auth login           # once per machine, or use CLOUDFLARE_API_TOKEN in CI
+bun run d1:migrate:remote    # only for pending production migrations
+bun run deploy               # rebuild dist/ and deploy it with the Worker
 ```
 
-When a change adds a file under `infra/db/migrations/`, apply it to production before deploying:
-`bunx wrangler d1 migrations apply next-editor-tube --remote --config infra/wrangler.toml`.
+The Worker project lives in `infra/cloudflare.config.ts`. `cf` uses Wrangler to bundle
+the Worker with the settings in `infra/wrangler.config.ts`. Use `bun run dev:worker`
+to keep sharing `infra/.wrangler/state` with local D1, Studio, and R2 scripts.
+
 Provisioning, secrets, and the custom domain are covered in
 [docs/cloudflare-deploy-guide.md](docs/cloudflare-deploy-guide.md).
 

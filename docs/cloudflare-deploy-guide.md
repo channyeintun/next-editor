@@ -7,25 +7,52 @@ doc is the "how do I ship a change / set this up from scratch" reference.
 
 ## Prerequisites
 
-- `wrangler` (already a devDependency — `bunx wrangler` or `npx wrangler` from
-  `infra/` picks it up)
-- Authenticated: `npx wrangler login` (opens a browser) or a
-  `CLOUDFLARE_API_TOKEN` env var
+- Use Node.js 22.19+ and Bun. Run `bun install --frozen-lockfile` at the repo
+  root. The `infra` workspace declares `cf` and its Wrangler bundler. Keep the
+  hoisted install so both are available to scripts throughout the repo.
+- Run all commands below from the repo root. Sign in with `bunx cf auth login`
+  and check the account with `bunx cf auth whoami`. A Wrangler login does
+  not carry over. CI can set `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
 - A CI API token must include the permissions already needed by this deployment
   plus account-level **Workers KV Storage: Edit** so the first deploy can
   provision and attach the `CACHE` namespace. Cloudflare's **Edit Cloudflare
   Workers** token template includes Workers KV write access; verify custom
   least-privilege tokens explicitly.
-- `bun` installed (package manager for this repo)
+
+## Local development
+
+```sh
+bun run d1:migrate:local
+bun run build          # optional for API-only work, required to serve the SPA
+bun run dev:worker     # http://localhost:8787
+```
+
+The dev script creates `dist/` if missing, forwards the real Host header and pins Miniflare
+to `infra/.wrangler/state` so existing databases and media remain available.
+Use `--local --persist-to infra/.wrangler/state` on direct D1 or R2 commands
+from the repo root. **Without `--local`, cf resource commands target the
+account.** The Studio and webnode scripts still require an explicit
+`--local` or `--remote`. Local secrets stay in `infra/.dev.vars`.
 
 ## Regular deploy (the common case)
 
-Once everything below is set up, shipping a change is two commands.
+```sh
+bun run deploy --dry-run  # builds and validates without credentials or uploads
+bun run d1:migrate:remote # only if there are pending production migrations
+bun run deploy
+```
+
+`bun run deploy` builds the SPA first, then runs `cf deploy` in `infra/`.
+[cloudflare.config.ts](../infra/cloudflare.config.ts) defines the Worker,
+routes and bindings. [wrangler.config.ts](../infra/wrangler.config.ts)
+configures bundling, source maps and the `../dist` assets directory.
+`bun run build:worker` packages an existing SPA build in `infra/.cloudflare/`.
+See [Cloudflare's project guide](https://developers.cloudflare.com/cf/projects/).
 
 Lesson scripts are not in the build: `/studio` reads them from R2
 (`studio-scripts/`, served by `/api/studio/scripts`), and they are put there by
 `bun scripts/lesson-scripts.ts publish --remote` (a person runs it, or an agent
-on that person's word; it uses their wrangler login and publishes the committed
+on that person's word; it uses their cf login and publishes the committed
 lessons at `HEAD`, which must be on `origin/main`). Two cases need it around a
 deploy:
 
@@ -39,17 +66,6 @@ deploy:
 
 A new or changed lesson on its own needs no deploy: publishing it is enough.
 
-```sh
-bun run build          # from the repo root — builds dist/
-cd infra
-npx wrangler deploy    # uploads the Worker + dist/ as static assets
-```
-
-`wrangler deploy` reads `infra/wrangler.toml`, which points `[assets]` at
-`../dist` (the just-built SPA) and the Worker entry at `./worker/index.ts`.
-Static assets are uploaded incrementally — only new/changed files get
-re-uploaded — so most deploys are fast.
-
 **Smoke test after every deploy** (replace the domain if not yet cut over,
 use the `*.workers.dev` URL instead, with `PUBLIC_URL` set to that URL: the
 app is served on the `PUBLIC_URL` host only, `worker/localDevHost.ts`):
@@ -62,8 +78,8 @@ curl -s https://<your-domain>/api/lessons                      # D1-backed galle
 ```
 
 If COEP/COOP headers are missing on a _static asset_ specifically (not an
-`/api/*` route), check `run_worker_first = true` is still set in
-`wrangler.toml`'s `[assets]` block — without it, exact-match static files
+`/api/*` route), check `worker.assets.runWorkerFirst` is still `true` in
+`infra/cloudflare.config.ts` — without it, exact-match static files
 bypass the Worker (and its header middleware) entirely.
 
 Hashed `/assets/*` files go to browsers that accept Brotli as the build's
@@ -80,48 +96,46 @@ should show `content-encoding: br` and
 ### 1. Create the D1 database
 
 ```sh
-cd infra
-npx wrangler d1 create next-editor-tube
+bunx cf d1 create --name next-editor-tube
 ```
 
-Copy the `database_id` from the output into `infra/wrangler.toml`'s
-`[[d1_databases]]` block (replacing whatever placeholder/old id is there).
+Copy the database UUID into `databaseId` in `infra/cloudflare.config.ts`.
+Both the Worker and the migration scripts read this value.
 
 ### 2. Create the R2 bucket
 
 ```sh
-npx wrangler r2 bucket create next-editor-tube-media
+bunx cf r2 buckets create --name next-editor-tube-media
 ```
 
-No id to copy — `wrangler.toml` only needs the bucket name, already there.
+The name must match `bucketName` in the same config.
 
 ### 3. Apply the D1 schema to the real (remote) database
 
 ```sh
-npx wrangler d1 migrations apply next-editor-tube --remote
+bun run d1:migrate:remote
+DB_ID=$(bun -e 'import { databaseId } from "./infra/cloudflare.config.ts"; console.log(databaseId)')
+bunx cf d1 query "$DB_ID" --sql "SELECT name FROM sqlite_master WHERE type='table';"
+# expect users, sessions, lessons, playlists, playlist_lessons,
+# collaboration_rooms, collaboration_members and D1's internal tables
 ```
 
-Verify:
+The migration scripts pass `--dir infra/db/migrations` explicitly. The CLI
+uses the same `d1_migrations` table and filenames as Wrangler.
 
-```sh
-npx wrangler d1 execute next-editor-tube --remote \
-  --command "SELECT name FROM sqlite_master WHERE type='table';"
-# expect: users, sessions, lessons, playlists, playlist_lessons,
-# collaboration_rooms, collaboration_members (plus D1's internal tables)
-```
+### 4. Prepare production secrets
 
-### 4. Set production secrets
+Prepare a private file outside the repo in JSON or dotenv format for the first
+deploy. Pass its absolute path with `--secrets-file`. Keep values out of shell
+arguments, source control, build logs and `VITE_*` variables. Remove temporary
+copies after use. Never use the local `.dev.vars` file for a production deploy.
 
-**Never pass secret values as CLI arguments or via `echo` — they'd end up in
-shell history and process listings.** Pipe from a file instead, then delete
-the file immediately:
-
-```sh
-npx wrangler secret put GOOGLE_CLIENT_ID     < /path/to/tmpfile
-npx wrangler secret put GOOGLE_CLIENT_SECRET < /path/to/tmpfile
-npx wrangler secret put SESSION_SECRET       < /path/to/tmpfile   # openssl rand -hex 32
-npx wrangler secret put ATHANLAB_KEY_ENCRYPTION_SECRET < /path/to/tmpfile   # openssl rand -base64 32
-```
+- Set `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and `SESSION_SECRET`
+  (generate the latter with `openssl rand -hex 32`).
+- For AthanLab, generate `ATHANLAB_KEY_ENCRYPTION_SECRET` with
+  `openssl rand -base64 32`.
+- See [the binding list](../infra/.dev.vars.example) for QStash, Realtime
+  and Modal. Include only configured integrations.
 
 Use a **different** `SESSION_SECRET` than local dev's `infra/.dev.vars` —
 it's what signs the OAuth handshake cookie, no reason to share it across
@@ -141,35 +155,11 @@ the public lesson and playlist endpoints read D1 directly. No cache
 credentials, `.dev.vars` entries, or data migration are required. The cache
 starts empty.
 
-`infra/wrangler.toml` intentionally declares the binding without an
-account-specific namespace ID:
-
-```toml
-[[kv_namespaces]]
-binding = "CACHE"
-```
-
-The checked-in Wrangler version supports
-[automatic resource provisioning](https://developers.cloudflare.com/workers/wrangler/configuration/#automatic-provisioning):
-
-- `wrangler dev` creates and persists a local KV namespace.
-- The first `wrangler deploy` creates and attaches the production namespace.
-- An interactive deploy may write the generated public ID back to
-  `wrangler.toml`. Committing it is optional because later deploys can inherit
-  the attached binding.
-
-If automatic provisioning is disabled or unavailable, create a namespace
-manually, then add the returned ID to the existing binding block:
-
-```sh
-npx wrangler kv namespace create next-editor-tube-cache
-```
-
-```toml
-[[kv_namespaces]]
-binding = "CACHE"
-id = "<returned-namespace-id>"
-```
+The config declares `CACHE: bindings.kv({})`. The dev server persists a local
+namespace. [Production deployments](https://developers.cloudflare.com/cf/projects/#deploy)
+can provision missing resources without writing IDs into the config. To pin
+an existing namespace, set `CACHE: bindings.kv({ id: "<namespace-id>" })`.
+To create one manually, use `bunx cf kv namespaces create --title next-editor-tube-cache`.
 
 See Cloudflare's
 [API token permission reference](https://developers.cloudflare.com/fundamentals/api/reference/permissions/)
@@ -177,26 +167,19 @@ for the **Workers KV Storage: Edit** scope.
 
 ### 6. First deploy (no custom domain yet)
 
-Publish the lesson scripts first: the build does not carry them (see
-"Regular deploy" above).
+For a new account without the zone, remove `worker.domains` and the wildcard
+fetch trigger temporarily. Set `workersDev: true` on the Worker and point
+`PUBLIC_URL` at its `https://<worker-name>.<your-subdomain>.workers.dev` URL.
+Publish the lesson scripts before the first build. Set `SECRETS_FILE` to the
+absolute path prepared in step 4.
 
 ```sh
 bun scripts/lesson-scripts.ts publish --remote
-bun run build
-cd infra
-npx wrangler deploy
+bun run deploy --secrets-file "$SECRETS_FILE"
+bunx cf kv namespaces list
 ```
 
-Without a `[[routes]]` entry in `wrangler.toml`, this deploys to the free
-`https://<worker-name>.<your-subdomain>.workers.dev` URL. Smoke test there
-first (see above, with `PUBLIC_URL` naming that URL) before touching any
-domain/DNS.
-
-Verify that provisioning succeeded:
-
-```sh
-npx wrangler kv namespace list
-```
+Smoke test the workers.dev URL before changing DNS.
 
 Also confirm **Workers & Pages → next-editor-tube → Settings → Bindings** shows
 `CACHE` as a KV namespace, then run the same playground program twice. The
@@ -207,16 +190,16 @@ After smoke-testing, remove the obsolete Redis-cache Worker secrets if they
 exist:
 
 ```sh
-npx wrangler secret delete UPSTASH_REDIS_REST_URL
-npx wrangler secret delete UPSTASH_REDIS_REST_TOKEN
-npx wrangler secret delete COLLAB_REDIS_REST_URL
-npx wrangler secret delete COLLAB_REDIS_REST_TOKEN
+bunx cf workers secrets delete --worker next-editor-tube UPSTASH_REDIS_REST_URL
+bunx cf workers secrets delete --worker next-editor-tube UPSTASH_REDIS_REST_TOKEN
+bunx cf workers secrets delete --worker next-editor-tube COLLAB_REDIS_REST_URL
+bunx cf workers secrets delete --worker next-editor-tube COLLAB_REDIS_REST_TOKEN
 ```
 
 ### Required for live collaboration
 
 Live collaboration is fail-closed and does not reuse the `CACHE` KV binding. Apply every D1
-migration, deploy the `CollaborationRoomDurableObject` class migration, and confirm the
+migration, retain the `CollaborationRoomDurableObject` SQLite export, and confirm the
 `COLLABORATION_ROOMS` binding is present. Every room uses binary WebSocket protocol v2 and its
 Durable Object's SQLite document log.
 
@@ -245,20 +228,13 @@ if you only intend to route one subdomain to the Worker:
    `8.8.8.8`, Cloudflare `1.1.1.1`) usually pick this up within minutes; your
    _own_ device/ISP resolver can lag much longer (see Troubleshooting).
 
-### Step 2 — Update `wrangler.toml`
+### Step 2 — Update `infra/cloudflare.config.ts`
 
-```toml
-[vars]
-PUBLIC_URL = "https://<your-domain>" # must exactly match what you register in Google Cloud Console
-
-[[routes]]
-pattern = "<your-domain>" # bare hostname, NO path glob — Custom Domains
-custom_domain = true # cover every path by design, unlike a plain Route
-```
-
-(Verified against Cloudflare's own docs, not assumed: Custom Domain
-`pattern` is a bare hostname; a plain Workers Route uses a path glob like
-`"example.com/*"` instead.)
+Set `domain` to the bare hostname, restore `worker.domains` and the wildcard
+fetch trigger, and remove any temporary `workersDev` override. `PUBLIC_URL`
+uses that domain as the OAuth origin. The wildcard route requires a proxied
+wildcard DNS record for the webnode hosts. Match `VITE_WEBNODE_PREVIEW_HOST`
+to `WEBNODE_PREVIEW_HOST` before building the SPA.
 
 ### Step 3 — Register the production OAuth redirect URI
 
@@ -274,9 +250,7 @@ The exact full path, not just the origin — Google matches this byte-for-byte.
 ### Step 4 — Deploy
 
 ```sh
-bun run build
-cd infra
-npx wrangler deploy
+bun run deploy
 ```
 
 **If this fails with a 409 Conflict** on
@@ -288,7 +262,7 @@ overwrite a record at a name the Custom Domain needs to claim.
 Fix: in the Cloudflare dashboard → **DNS → Records**, delete _only_ the
 record(s) for the bare domain itself (not `www`, not wildcard, not `CAA`,
 not any `_domainconnect`-style artifacts — those are unrelated). Then
-re-run `wrangler deploy`.
+re-run `bun run deploy`.
 
 ### Step 5 — Verify for real
 
@@ -310,29 +284,30 @@ Troubleshooting).
 
 ## Rollback
 
+Find a known-good version that is compatible with the current D1 schema,
+secrets and Durable Object namespaces. Replace `VERSION_UUID` below. Review
+the dry run before repeating the deployment command without `--dry-run`.
+
 ```sh
-cd infra
-npx wrangler rollback              # back to the previous version
-npx wrangler versions list         # to pick a specific earlier version instead
+bunx cf workers versions list --worker next-editor-tube
+bunx cf workers deployments create --worker next-editor-tube --strategy percentage \
+  --versions '[{"version_id":"VERSION_UUID","percentage":100}]' --dry-run
 ```
 
-Since this is a full domain cutover (not a subdomain trial), the other
-rollback lever is DNS: re-add the previous host's A/CNAME records for the
-bare domain (whatever they were before cutover) and remove/disable the
-`[[routes]]` Custom Domain. Slower than `wrangler rollback` (DNS
-propagation again), but available if the Worker itself is somehow
-unusable.
+This changes the Worker version serving traffic. D1 data and DNS stay in
+place. For a domain cutover rollback, disable the Custom Domain and restore
+the previous host's DNS records.
 
 ## Troubleshooting
 
-- **"Cannot find module 'hono'" (or `hono/cookie`) during `wrangler dev`/`deploy`**:
+- **"Cannot find module 'hono'" (or `hono/cookie`) during `cf dev`/`cf deploy`**:
   esbuild's Yarn PnP detection can walk up past the repo root and false-positive
   on an unrelated `.pnp.cjs` elsewhere on the machine (a parent directory or
   `~`). Move that stray manifest out of the way. Don't reach for Cloudflare's
-  documented `[alias]` workaround (`hono = "hono"`): self-aliases resolve
+  documented alias workaround (`hono: "hono"`): self-aliases resolve
   through Node's `require.resolve`, so every aliased package is bundled from its
   CJS/node build instead of its workerd/browser ESM, which made the Worker about
-  1.6 MB larger when `wrangler.toml` carried such a table.
+  1.6 MB larger with those aliases.
 - **A worker-side file typechecks under the root `tsc -b tsconfig.json` but fails
   under `infra/worker/tsconfig.json`**: the root config's `@app/*` alias is a
   Vite-only alias — Wrangler's bundler doesn't read `vite.config.ts` at all, so

@@ -1,15 +1,12 @@
 /**
  * `login --local`: one fixed test user and a session for it, written into the
- * D1 database `wrangler dev` keeps on this machine, and the cookie that
+ * D1 database `cf dev` keeps on this machine, and the cookie that
  * carries the session. The Worker accepts it as it accepts any sign-in: a
  * session row whose id is the cookie's value and whose expiry is in the
  * future (getLiveSession in infra/db/queries.ts).
  */
 
-/** The D1 database the Worker binds, as infra/wrangler.toml names it. */
-export const LOCAL_DATABASE = "next-editor-tube";
-/** The config both `wrangler dev` and the driver's wrangler calls use, so they share one local state. */
-export const WRANGLER_CONFIG = "infra/wrangler.toml";
+import { d1Migrations, localD1Sql } from "../cloudflare.ts";
 
 /**
  * The test user. Fixed, so a second `login --local` signs in the same account
@@ -41,7 +38,7 @@ function literal(value: string): string {
 }
 
 /**
- * The statements for `wrangler d1 execute --local --command`: the user when it
+ * The statements for `cf d1 raw --local --sql`: the user when it
  * is not there yet, this user's expired sessions swept as a real sign-in
  * sweeps them, and the new session.
  */
@@ -97,31 +94,7 @@ export function localSessionCookie(input: {
   };
 }
 
-/** The wrangler commands, in order, as argument lists. `--local` is in every one: nothing here reaches the account. */
+/** Both commands always use the same local D1 state as dev:worker. */
 export function localSessionCommands(sql: string): string[][] {
-  return [
-    [
-      "bunx",
-      "wrangler",
-      "d1",
-      "migrations",
-      "apply",
-      LOCAL_DATABASE,
-      "--local",
-      "--config",
-      WRANGLER_CONFIG,
-    ],
-    [
-      "bunx",
-      "wrangler",
-      "d1",
-      "execute",
-      LOCAL_DATABASE,
-      "--local",
-      "--config",
-      WRANGLER_CONFIG,
-      "--command",
-      sql,
-    ],
-  ];
+  return [d1Migrations("local"), localD1Sql(sql)];
 }

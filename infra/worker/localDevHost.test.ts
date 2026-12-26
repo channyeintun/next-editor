@@ -75,14 +75,16 @@ describe("local development Host allowlist", () => {
     expect(response.status).toBe(200);
   });
 
-  it("is what dev:worker runs: wrangler dev passes the real Host through", () => {
-    // By default wrangler dev rewrites every request to the first route's
+  it("is what dev:worker runs: cf dev passes the real Host through", () => {
+    // By default cf dev rewrites every request to the first route's
     // origin (http://nexteditor.dev) before the Worker sees it, so a
     // rebinding Host would look like the PUBLIC_URL host and pass.
     const packageJson = JSON.parse(
       readFileSync(new URL("../../package.json", import.meta.url), "utf8"),
     ) as { scripts: Record<string, string> };
 
-    expect(packageJson.scripts["dev:worker"]).toContain("--infer-origin-from-routes=false");
+    expect(packageJson.scripts["dev:worker"]).toContain(
+      "cf dev -- --infer-origin-from-routes=false",
+    );
   });
 });

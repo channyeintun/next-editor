@@ -975,10 +975,8 @@ export default function ArchitecturePage() {
                 <tr>
                   <th scope="row">deploy</th>
                   <td>
-                    <code>wrangler</code>{" "}
-                    <span className="note-inline">
-                      bun run build → wrangler deploy --config infra/wrangler.toml · nexteditor.dev
-                    </span>
+                    <code>cf</code>{" "}
+                    <span className="note-inline">bun run deploy → cf deploy · nexteditor.dev</span>
                   </td>
                 </tr>
               </tbody>

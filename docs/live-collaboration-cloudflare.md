@@ -654,7 +654,7 @@ prototype; Workers Paid is the safer production baseline.
 Selecting this option would require:
 
 - A new `CollaborationRoom` Durable Object class exported by a Worker deployment.
-- A SQLite Durable Object binding and `new_sqlite_classes` migration in Wrangler configuration.
+- A Durable Object binding and SQLite export in `infra/cloudflare.config.ts`.
 - D1 migrations and typed queries for rooms, memberships, invitations, roles, and audit metadata.
 - Same-origin Hono routes for room CRUD, token issuance, membership changes, WebSocket upgrades,
   asset access, export, and deletion.
@@ -670,20 +670,9 @@ The provider-specific code belongs under the infrastructure boundary. Monaco bin
 document commands, workspace projection, playback isolation, and SCR3 recording should depend on
 a collaboration provider interface and must not import Cloudflare APIs.
 
-An illustrative Wrangler addition is:
-
-```toml
-[[durable_objects.bindings]]
-name = "COLLAB_ROOMS"
-class_name = "CollaborationRoom"
-
-[[migrations]]
-tag = "collaboration-room-v1"
-new_sqlite_classes = ["CollaborationRoom"]
-```
-
-The final migration tag must be coordinated with every existing class migration in the chosen
-Worker deployment rather than copied blindly.
+The [Worker configuration](../infra/cloudflare.config.ts) binds `COLLABORATION_ROOMS` to
+`CollaborationRoomDurableObject`. Preserve its `exports.durableObject({ storage: "sqlite" })`
+declaration when changing the Worker.
 
 ## References
 

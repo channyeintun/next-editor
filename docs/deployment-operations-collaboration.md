@@ -175,13 +175,11 @@ this section covers deployment and operations only.
 - A Cloudflare Realtime SFU application **per environment** (development, staging, production),
   created in the Cloudflare dashboard under Realtime → SFU. Never share one application across
   environments and never commit its ID or token.
-- Secrets and flag:
-
-```text
-VOICE_CHAT_ENABLED=false            # [vars] — the server-side kill switch, defaults off
-REALTIME_SFU_APP_ID=...             # wrangler secret put REALTIME_SFU_APP_ID     --config infra/wrangler.toml
-REALTIME_SFU_APP_SECRET=...         # wrangler secret put REALTIME_SFU_APP_SECRET --config infra/wrangler.toml
-```
+- Set `VOICE_CHAT_ENABLED` in [the Worker configuration](../infra/cloudflare.config.ts).
+  Use `bindings.text("false")` to disable it. Set `REALTIME_SFU_APP_ID` and
+  `REALTIME_SFU_APP_SECRET` together in the
+  [deployment secrets file](./cloudflare-deploy-guide.md#4-prepare-production-secrets).
+  Use `infra/.dev.vars` for the development application.
 
 The feature fails closed: when the flag is not `"true"` or any secret/binding is missing, voice
 routes return a sanitized 503 while document collaboration continues unchanged. The client probes

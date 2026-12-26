@@ -1,4 +1,4 @@
-// Worker Env bindings — kept in sync with infra/wrangler.toml.
+// Worker Env bindings — kept in sync with infra/cloudflare.config.ts.
 export interface Env {
   ASSETS: Fetcher;
   DB: D1Database;
@@ -34,8 +34,8 @@ export interface Env {
   // (routes/zigPlayground.ts).
   ZIG_PLAYGROUND_ENABLED?: string;
   // Per-caller playground budgets, keyed by user id when signed in and by
-  // client IP when signed out (Workers Rate Limiting, see the [[ratelimits]]
-  // section of infra/wrangler.toml). Like the kill switches above they fail
+  // client IP when signed out (Workers Rate Limiting, see the perMinute calls
+  // in infra/cloudflare.config.ts). Like the kill switches above they fail
   // closed: a route whose binding is missing answers 502 instead of proxying.
   GO_RUN_RATE_LIMITER?: RateLimit;
   GO_FORMAT_RATE_LIMITER?: RateLimit;

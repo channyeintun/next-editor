@@ -1,5 +1,5 @@
 // Stand-ins for the Workers Rate Limiting bindings the playground routes charge
-// (the *_RATE_LIMITER entries in infra/wrangler.toml), plus a KV namespace that
+// (the *_RATE_LIMITER entries in infra/cloudflare.config.ts), plus a KV namespace that
 // enforces KV's per-key write limit, for proving the routes no longer need it.
 
 /** A rate limiter that also reports which keys it was asked to charge. */

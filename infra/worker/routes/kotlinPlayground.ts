@@ -448,7 +448,7 @@ kotlinPlaygroundRoute.post("/run", async (c) => {
     return c.json(cachedResult);
   }
 
-  // The run budget is KOTLIN_RUN_RATE_LIMITER's, set in infra/wrangler.toml.
+  // The run budget is KOTLIN_RUN_RATE_LIMITER's, set in infra/cloudflare.config.ts.
   const rateLimitDecision = await checkRateLimit(c.env.KOTLIN_RUN_RATE_LIMITER, {
     key: await playgroundRateLimitKey(c),
     label: LOG_LABEL,

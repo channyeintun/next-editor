@@ -5,7 +5,7 @@ const DROPPED_CONNECTION_MESSAGE = "Network connection lost.";
 
 /**
  * Whether `error`, thrown while reading `request`, means its client cancelled:
- * the request signal fired (enable_request_signal, wrangler.toml), or the body
+ * the request signal fired (enable_request_signal, cloudflare.config.ts), or the body
  * broke off because the connection dropped, which can surface first.
  */
 export function isClientCancel(request: Request, error: unknown): boolean {
