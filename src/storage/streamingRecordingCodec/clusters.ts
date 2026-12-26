@@ -1,3 +1,4 @@
+import { screenTrackMetadata } from "../../core/src/screenClips";
 import type { Recording } from "../../core/src";
 import {
   buildEventTrackMetadata,
@@ -61,6 +62,7 @@ export function deriveRecordingTracks(recording: Recording): RecordingTrackMeta[
     );
   }
 
+  if (recording.screenClips?.length) tracks.push(screenTrackMetadata(recording.screenClips));
   return tracks;
 }
 

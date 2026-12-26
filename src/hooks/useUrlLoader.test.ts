@@ -47,6 +47,8 @@ function makeActionsMock(): NextEditorActions {
     editorRef: { current: null },
     syncEditorRef: vi.fn(),
     startRecording: vi.fn(),
+    startScreenClip: vi.fn(),
+    stopScreenClip: vi.fn(),
     stopRecording: vi.fn(),
     pauseRecording: vi.fn(),
     resumeRecording: vi.fn(),

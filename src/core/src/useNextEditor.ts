@@ -272,6 +272,8 @@ const createNextEditorActorActions = (actorRef: EditorActorRef) => {
   return {
     startRecording,
     stopRecording,
+    startScreenClip: (stream: MediaStream) => actorRef.send({ type: "START_SCREEN_CLIP", stream }),
+    stopScreenClip: () => actorRef.send({ type: "STOP_SCREEN_CLIP" }),
     /** Stop the take's clock and recorders without ending the take. */
     pauseRecording,
     /** Run a paused take's clock and recorders again. */

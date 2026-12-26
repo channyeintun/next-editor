@@ -117,14 +117,14 @@ stateDiagram-v2
     }
 
     recording --> stoppingRecording : STOP_RECORDING [isMicrophoneAudioRecording]
-    recording --> stoppingRecording : STOP_RECORDING [isCameraRecording]
+    recording --> stoppingRecording : STOP_RECORDING [isLessonVideoRecording]
     recording --> loading : STOP_RECORDING [no async drain]
-    recording --> stoppingRecording : AUDIO_PLAYBACK_FINISHED [isCameraRecording]
+    recording --> stoppingRecording : AUDIO_PLAYBACK_FINISHED [isLessonVideoRecording]
     recording --> loading : AUDIO_PLAYBACK_FINISHED [isExternalAudioRecording]
     recording --> stoppingRecording : AUDIO_RECORDING_ERROR [isMicrophoneAudioRecording]
     recording --> idle : AUDIO_PLAYBACK_ERROR [isExternalAudioRecording]
 
-    stoppingRecording --> loading : always [areRecordersDrained] (after AUDIO_RECORDING_STOPPED / CAMERA_STOPPED / CAMERA_ERROR)
+    stoppingRecording --> loading : always [areRecordersDrained] (after narration, camera and lesson clip settle)
     stoppingRecording --> loading : after recorderStopWatchdog (2s)
 
     loading --> playbackReady : onDone
@@ -172,8 +172,8 @@ handler of its own for them:
 - `START_RECORDING` releases the display stream of a start that no state accepted (only
   `idle` accepts one).
 - `ADD_CAPTION_TRACK` and `SET_CHAPTERS` change the loaded recording (`isForLoadedRecording`).
-- `SCREEN_STOPPED` and `SCREEN_ERROR` follow the screen recorder, which is independent of the
-  take's finalize join.
+- `SCREEN_STOPPED` and `SCREEN_ERROR` follow the local screen recorder, which is independent of the
+  take's finalize join. `SCREEN_CLIP_FINISHED` stores a completed lesson clip or its error and retires its child.
 
 ## Core States
 
@@ -220,18 +220,17 @@ What happens here:
 - `RETAKE_RECORDING` rewinds the take to its last safe point (its start, or the last resume; `retake.ts`) and holds it paused there: from either substate it moves to `paused`, and `rewindRecordingClock` leaves the clock paused. Only the tail is discarded: every track is cut back to the entries at or before that point (new arrays), the frame encoder is re-based on the last kept frame, and the clock is rewound. The recorders keep their files, so the stretch they recorded since is added to `session.mediaCuts` (microphone narration is cut when the take loads, via `pendingAudioEdit`; the camera is mapped around `cameraCuts`), while a selected narration file is sought back instead. The live workspace, whiteboard, slides and preview panel are put back through their appliers. The workspace is put back including the safe point's editor text: typing is no workspace event, so the last kept frame's text is written into the file that frame belongs to (the one the last workspace event at or before it had open), and the workspace is applied only when something differs; the live terminal and agent chat, which cannot be rewound, are recorded whole at the safe point; and the preview's rrweb stream drops patches until a fresh full snapshot re-bases it
 - `ADD_CHAPTER_MARKER` marks a chapter at the take's current moment (one per moment); it is also a safe point a retake can rewind to, anchored at the pause when marked while paused. A retake drops the chapters it discards, and finalize hands the rest to the recording
 - camera lifecycle events are folded into camera state
-- `STOP_RECORDING` branches on `isMicrophoneAudioRecording` / `isCameraRecording` to decide whether a drain (`stoppingRecording`) is needed before finalizing
-- a selected narration file ends the take by itself: its `AUDIO_PLAYBACK_FINISHED` goes to `stoppingRecording` when the camera is on (after `stopExternalAudioRecording` marks the narration done), and otherwise finalizes straight to `loading`. If the file fails to play (`AUDIO_PLAYBACK_ERROR`), the take is dropped and the machine returns to `idle` with the error
+- `STOP_RECORDING` branches on `isMicrophoneAudioRecording` / `isLessonVideoRecording` to decide whether a drain (`stoppingRecording`) is needed before finalizing
+- a selected narration file ends the take by itself: its `AUDIO_PLAYBACK_FINISHED` goes to `stoppingRecording` when the camera or a lesson clip is on (after `stopExternalAudioRecording` marks the narration done), and otherwise finalizes straight to `loading`. If the file fails to play (`AUDIO_PLAYBACK_ERROR`), the take is dropped and the machine returns to `idle` with the error
 - a microphone that fails mid-take (`AUDIO_RECORDING_ERROR` with `isMicrophoneAudioRecording`) reports the error and drains through `stoppingRecording` like a stop. A microphone that ends by itself (`AUDIO_RECORDING_STOPPED`) only has its file stored; the take goes on
 
 ### `stoppingRecording`
 
 This is a drain state, not a second recording mode.
 
-- camera capture may stop before or after audio
-- entering it (`stopRecordingMedia`) asks the running microphone and camera recorders for their files (`getRunningRecorders`)
-- `AUDIO_RECORDING_STOPPED`, `CAMERA_STOPPED` and `CAMERA_ERROR` each only store what that recorder sent and stop it; storing clears the recorder's `isRecording` flag
-- the machine finalizes through one eventless join, `always` with `areRecordersDrained`: once no narration and no camera is still recording. xstate checks it after every event the state takes, and every way in has the microphone or the camera still recording, so it never passes on entry. Otherwise the two-second `recorderStopWatchdog` delay finalizes without the missing files. A microphone blob that lands after that is still spliced into the finalized take by the root `AUDIO_RECORDING_STOPPED` handler (`attachLateAudioBlob`); when the take still has a retake's cut to apply (`isLateAudioAwaitingEdit`), that handler sends it back through `loading`
+- entering it freezes the lesson clock and asks the running microphone, camera and lesson clip for their files (`stopRecordingMedia`)
+- `AUDIO_RECORDING_STOPPED`, `CAMERA_STOPPED`, `CAMERA_ERROR` and `SCREEN_CLIP_FINISHED` settle their respective recorders in any order
+- the eventless transition guarded by `areRecordersDrained` finalizes the take once all lesson media have settled. The two-second `recorderStopWatchdog` delay finalizes without any missing files. A microphone blob that lands after that is still spliced into the finalized take by the root `AUDIO_RECORDING_STOPPED` handler (`attachLateAudioBlob`); when the take still has a retake's cut to apply (`isLateAudioAwaitingEdit`), that handler sends it back through `loading`
 - a microphone that fails while stopping (`AUDIO_RECORDING_ERROR`) keeps its `isRecording` flag, so the join waits and the watchdog ends the take unless the recorder still sends its file
 
 ### `loading`
@@ -335,9 +334,24 @@ for the hold, keeping download progress off the replay path.
 
 ### Screen recording actor (`screenRecordingActor`)
 
-- Records a pre-acquired display stream and optionally mixes tab audio with a cloned microphone track.
-- Uses a unique child id per capture; every `SCREEN_*` event carries that id so late WebM-repair completions cannot stop or clear a newer capture.
-- Releases display tracks and the audio graph before asynchronous WebM duration repair, then delivers the blob through `onScreenRecordingReady` without storing it in the lesson recording.
+**Add screen clip** sends `START_SCREEN_CLIP` with a display stream while the lesson is
+running. The `screenClipRecorder` child records video only. Narration stays on its own
+track. **Stop screen clip** (`STOP_SCREEN_CLIP`) or the browser's **Stop sharing** ends
+that clip and leaves the lesson running. A teacher can repeat this throughout the take.
+
+- `screenClipCapture.ts` owns the current clip and completed clips. The recorder samples
+  `clipClock` at start and stop, excluding pauses and finalization time. Assembly maps
+  the resulting media intervals through retakes. Draft recovery includes completed clips.
+- Each `screenClips` entry covers `[start, end)` in lesson milliseconds. Export writes
+  timing and a sibling filename in the `.ne` and saves each source video once. A partial
+  cut skips footage during playback and leaves the full source file intact.
+- `ScreenClipPlayback` follows the lesson clock. It displays the clip over the editor
+  for that interval and lets the editor show through in the gaps.
+
+The separate **Local video** option starts at the beginning of a take. It can mix tab
+audio and a cloned microphone track. Each capture has its own child ID so a late
+`SCREEN_STOPPED` or `SCREEN_ERROR` cannot clear a newer one. It delivers its video
+through `onScreenRecordingReady` and never adds it to the lesson.
 
 ### Mouse tracking actor (`mouseTrackingActor`)
 
@@ -348,7 +362,7 @@ for the hold, keeping download progress off the replay path.
 
 `actorSystem.ts` names the editor root and its shared children. A local child
 ID is used for parent commands. A [system ID](https://stately.ai/docs/xstate/v5/system)
-also lets siblings find one another. Each screen recorder keeps its own
+also lets siblings find one another. Each local screen recorder keeps its own
 `screenRecorder-N` ID because finalizing one capture can overlap the next.
 The timeline's private ticker only communicates with its parent.
 
@@ -413,6 +427,7 @@ the download survives the extend.
 | Group                | Events                                                                                                                                                                                                                                                      |
 | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Recording controls   | `START_RECORDING` (an optional narration file `audioBlob`, `enableCamera`, `screenStream`, `microphoneDeviceId`), `STOP_RECORDING`, `PAUSE_RECORDING`, `RESUME_RECORDING`, `RETAKE_RECORDING`, `ADD_CHAPTER_MARKER`                                         |
+| Lesson screen clips  | `START_SCREEN_CLIP`, `STOP_SCREEN_CLIP`, `SCREEN_CLIP_FINISHED`                                                                                                                                                                                             |
 | Capture              | `CAPTURE_FRAME` (pointer moves, exact text edits, a collaborator's selection), `SLIDE_EVENT`, `PREVIEW_EVENT`, `PREVIEW_INITIAL_DOCUMENT`, `PREVIEW_PATCH_BATCH`, `WORKSPACE_EVENT` (panel width deltas), `RUNTIME_EVENT`, `WHITEBOARD_EVENT`, `CHAT_EVENT` |
 | The loaded recording | `LOAD_RECORDING`, `EXTEND_RECORDING`, `APPEND_RECORDING_DELTA`, `ADD_CAPTION_TRACK`, `SET_CHAPTERS`, `UNLOAD`                                                                                                                                               |
 | Playback             | `PLAY`, `PAUSE`, `STOP`, `SEEK`, `SET_SPEED`, `SET_VOLUME`, `USER_INTERACTION`, and the timeline actor's `TICK` and `FINISHED`                                                                                                                              |
@@ -436,8 +451,8 @@ Defined in the machine's `setup({ guards: { ... } })` block. The state config us
 | `isMicrophoneEnabled`              | `idle` `START_RECORDING`                                           | `enableAudioRecording` is set, so the take starts in `startingRecording`                               |
 | `isMicrophoneAudioRecording`       | `recording` `STOP_RECORDING`, `AUDIO_RECORDING_ERROR`              | `enableAudioRecording` is set and the microphone recorder is running                                   |
 | `isExternalAudioRecording`         | `recording` `AUDIO_PLAYBACK_FINISHED`, `AUDIO_PLAYBACK_ERROR`      | A narration file is playing along with the take                                                        |
-| `isCameraRecording`                | `recording` `STOP_RECORDING`, `AUDIO_PLAYBACK_FINISHED`            | The camera recorder is running                                                                         |
-| `areRecordersDrained`              | `stoppingRecording` `always` (the finalize join)                   | No narration and no camera is still recording, so the take has every file it waits for                 |
+| `isLessonVideoRecording`           | `recording` `STOP_RECORDING`, `AUDIO_PLAYBACK_FINISHED`            | A camera or lesson clip is running                                                                     |
+| `areRecordersDrained`              | `stoppingRecording` `always` (the finalize join)                   | The narration, camera and lesson clip have all settled                                                 |
 | `canRetake`                        | `recording` `RETAKE_RECORDING`                                     | There is a safe point before now                                                                       |
 | `isLateAudioAwaitingEdit`          | root `AUDIO_RECORDING_STOPPED`                                     | The late microphone blob's take still has a retake's cut to apply, so it goes back through `loading`   |
 | `canPlay`                          | `ready` `PLAY`                                                     | A recording with at least one frame is loaded                                                          |
@@ -448,7 +463,7 @@ Defined in the machine's `setup({ guards: { ... } })` block. The state config us
 | `isGrowthWhileViewerOwnsWorkspace` | `playback` stream growth                                           | The event grows the loaded recording, and the viewer has taken the workspace over                      |
 | `isAtPlaybackEnd`                  | `ended` `PLAY`                                                     | The playhead is within 100 ms of the end, so `PLAY` rewinds first                                      |
 
-Which recorders are running is answered once, by `getRunningRecorders(context)` in `runningRecorders.ts`; the recorder guards and the actions that pause, resume and stop the recorders all read it. Those actions, and a retake's hold, message the recorders through one fan-out there, `sendToRunningRecorders`, which sends in the fixed order microphone, narration file, camera, screen. The stop watchdog is the named delay `recorderStopWatchdog`.
+Which recorders are running is answered once, by `getRunningRecorders(context)` in `runningRecorders.ts`; the recorder guards and the actions that pause, resume and stop the recorders all read it. Those actions, and a retake's hold, message the recorders through one fan-out there, `sendToRunningRecorders`, which sends in the fixed order microphone, narration file, camera, lesson clip, local screen. The stop watchdog is the named delay `recorderStopWatchdog`.
 
 ## Actions Summary
 

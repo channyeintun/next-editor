@@ -15,6 +15,7 @@ import type { WorkspaceRecordingEvent, WorkspaceRecordingSnapshot } from "../wor
 import type { ChatRecordingEvent } from "../chat";
 import { DELTA_CONFIG, type DeltaFrame } from "../utils/deltaTypes";
 import { buildRecordingClusters } from "../utils/recordingClusters";
+import { editScreenClips, screenTrackMetadata, type ScreenClip } from "../screenClips";
 import type { MediaSpan } from "../utils/mediaSpans";
 
 // ============================================================================
@@ -153,6 +154,8 @@ export interface AssembleRecordingInput {
     pending?: boolean;
   };
   camera: RecordingMediaInput<RecordingCameraSource>;
+  /** Completed captures on the uncut media clock. */
+  screenClips?: readonly ScreenClip[];
   /**
    * What retakes discarded from the recorders' files (media time). Cut from recorded
    * narration when the take loads, and mapped around in the camera video.
@@ -224,6 +227,7 @@ export function assembleRecording({
   runtimeSnapshot,
   audio,
   camera,
+  screenClips: capturedClips,
   mediaCuts = [],
   chapters = [],
 }: AssembleRecordingInput): Recording {
@@ -248,6 +252,8 @@ export function assembleRecording({
       }),
     );
   }
+  const screenClips = editScreenClips(capturedClips, mediaCuts, { duration });
+  if (screenClips) trackMetadata.push(screenTrackMetadata(screenClips));
   // One clock read, so the id, the name and createdAt name the same instant.
   const createdAt = Date.now();
   // Every track but frames is optional on Recording, so a track left out of a plain
@@ -281,6 +287,7 @@ export function assembleRecording({
     audioBlob: audio.blob,
     audioSource: audio.source,
     audioStartOffsetMs: audio.blob ? audio.startOffsetMs : undefined,
+    ...(screenClips ? { screenClips } : {}),
     cameraBlob: camera.blob,
     cameraSource: camera.source,
     cameraStartOffsetMs: camera.blob ? camera.startOffsetMs : undefined,

@@ -30,9 +30,11 @@ interface StoredRecordingSegment {
   bytes: ArrayBuffer;
 }
 
-interface StoredCameraVideo {
+/** The existing per-recording video row also holds lesson screen clips. */
+interface StoredVideo {
   recordingId: string;
-  blob: Blob;
+  blob?: Blob;
+  screenClips?: Recording["screenClips"];
 }
 
 interface StoredAudio {
@@ -61,6 +63,7 @@ export interface StoredRecordingEntry {
   binaryStream?: ReadableStream<Uint8Array>;
   /** Camera video stored alongside the (media-free) stream; absent when there is no camera. */
   cameraBlob?: Blob;
+  screenClips?: Recording["screenClips"];
   /** Audio stored alongside the (media-free) stream; absent when there is no audio. */
   audioBlob?: Blob;
 }
@@ -195,7 +198,7 @@ export class IndexedDBRecordingStore {
     const audioStore = transaction.objectStore(RECORDING_AUDIO_STORE);
 
     const metadata = await requestToPromise(metadataStore.get(id));
-    const camera = await requestToPromise(cameraStore.get(id));
+    const video: StoredVideo | undefined = await requestToPromise(cameraStore.get(id));
     const audio = await requestToPromise(audioStore.get(id));
     await transactionToPromise(transaction);
 
@@ -203,16 +206,19 @@ export class IndexedDBRecordingStore {
       return null;
     }
 
+    const media = {
+      cameraBlob: video?.blob,
+      screenClips: video?.screenClips,
+      audioBlob: audio?.blob,
+    };
     if (metadata.payloadStorage === "opfs") {
       const binaryStream = await openRecordingOpfsStream(id);
-      return binaryStream
-        ? { metadata, binaryStream, cameraBlob: camera?.blob, audioBlob: audio?.blob }
-        : null;
+      return binaryStream ? { metadata, binaryStream, ...media } : null;
     }
 
     const binaryData = await this.getIndexedDBPayload(database, id);
     if (!binaryData) return null;
-    return { metadata, binaryData, cameraBlob: camera?.blob, audioBlob: audio?.blob };
+    return { metadata, binaryData, ...media };
   }
 
   async put(entry: StoredRecordingEntry): Promise<void> {
@@ -300,8 +306,12 @@ export class IndexedDBRecordingStore {
       } satisfies StoredRecordingSegment);
     }
     // Media lives in its own stores; replace or clear each to match the entry.
-    if (entry.cameraBlob) {
-      cameraStore.put({ recordingId, blob: entry.cameraBlob } satisfies StoredCameraVideo);
+    if (entry.cameraBlob || entry.screenClips?.length) {
+      cameraStore.put({
+        recordingId,
+        blob: entry.cameraBlob,
+        screenClips: entry.screenClips,
+      } satisfies StoredVideo);
     } else {
       cameraStore.delete(recordingId);
     }

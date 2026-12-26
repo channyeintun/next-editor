@@ -14,7 +14,7 @@ export async function recoverRecordingDraft(draftId: string): Promise<Recording 
   const draft = await getRecordingDraftStore().readDraft(draftId);
   if (!draft) return null;
 
-  const { tracks, slides } = rebuildRecordingDraftTracks(draft.records);
+  const { tracks, slides, screenClips } = rebuildRecordingDraftTracks(draft.records);
   if (tracks.frames.length === 0) return null;
 
   const { meta, media } = draft;
@@ -54,6 +54,7 @@ export async function recoverRecordingDraft(draftId: string): Promise<Recording 
       startOffsetMs: meta.camera?.startOffsetMs ?? 0,
     },
     // The recorders' chunks still hold what the take's retakes discarded.
+    screenClips,
     mediaCuts: meta.mediaCuts ?? [],
     chapters: meta.chapters ?? [],
   });

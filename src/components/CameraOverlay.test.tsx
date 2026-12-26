@@ -18,7 +18,7 @@ vi.mock("../contexts/NextEditorActorContext", () => ({
 }));
 
 // The timeline drives the <video>; the controls under test do not depend on it.
-vi.mock("./cameraOverlay/useTimelineSyncedVideo", () => ({
+vi.mock("../hooks/useTimelineSyncedVideo", () => ({
   useTimelineSyncedVideo: () => {},
 }));
 

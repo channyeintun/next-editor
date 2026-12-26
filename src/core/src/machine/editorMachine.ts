@@ -5,6 +5,13 @@ import { EDITOR_SYSTEM_IDS } from "./actorSystem";
 import { timelineMachine } from "./timelineMachine";
 import { audioRecordingActor, audioPlaybackActor } from "./audioActor";
 import { cameraRecordingActor } from "./cameraActor";
+import {
+  finishScreenClip,
+  releaseScreenClipStream,
+  SCREEN_CLIP_RECORDER,
+  startScreenClip,
+  stopScreenClip,
+} from "./screenClipCapture";
 import { screenRecordingActor } from "./screenActor";
 import { mouseTrackingActor } from "./mouseTrackingActor";
 import { loadRecordingActor } from "./loadRecordingActor";
@@ -226,16 +233,21 @@ export const editorMachine = setup({
       context.recording !== null && (context.recording.frames?.length ?? 0) > 0,
     hasExternalAudioBlob: ({ event }) => getExternalAudioBlob(event) !== null,
     isMicrophoneEnabled: ({ context }) => context.enableAudioRecording,
-    // The finalize join: no narration and no camera is still recording, so every file the
+    // The finalize join: the lesson media have all finished recording, so every file the
     // take waits for has arrived (or will never come). stoppingRecording finalizes on it.
     areRecordersDrained: ({ context }) => {
       const running = getRunningRecorders(context);
-      return !running.microphone && !running.externalAudio && !running.camera;
+      return (
+        !running.microphone && !running.externalAudio && !running.camera && !running.screenClip
+      );
     },
     isMicrophoneAudioRecording: ({ context }) =>
       context.enableAudioRecording && getRunningRecorders(context).microphone,
     isExternalAudioRecording: ({ context }) => getRunningRecorders(context).externalAudio,
-    isCameraRecording: ({ context }) => getRunningRecorders(context).camera,
+    isLessonVideoRecording: ({ context }) => {
+      const running = getRunningRecorders(context);
+      return running.camera || running.screenClip;
+    },
     canRetake: ({ context }) =>
       context.session !== null && findRetakeTargetNow(context.session) !== null,
     // A microphone blob that lands after its take finalized (the stop watchdog won) and
@@ -299,6 +311,11 @@ export const editorMachine = setup({
     startMicrophoneRecorder: enqueueActions(startMicrophoneRecorder),
     startCameraRecorder: enqueueActions(startCameraRecorder),
     startScreenRecorder: enqueueActions(startScreenRecorder),
+    startScreenClip: enqueueActions(startScreenClip),
+    stopScreenClip: enqueueActions(stopScreenClip),
+    finishScreenClip: assign(finishScreenClip),
+    releaseScreenClipStream,
+    retireScreenClip: stopChild(SCREEN_CLIP_RECORDER),
     // Pause, resume and stop the running recorders, through the one fan-out in
     // runningRecorders.ts.
     pauseRecordingMedia: enqueueActions(pauseRecordingMedia),
@@ -463,6 +480,8 @@ export const editorMachine = setup({
     START_RECORDING: {
       actions: "releaseUnacceptedScreenStream",
     },
+    START_SCREEN_CLIP: { actions: "releaseScreenClipStream" },
+    SCREEN_CLIP_FINISHED: { actions: ["finishScreenClip", "retireScreenClip"] },
     ADD_CAPTION_TRACK: {
       guard: "isForLoadedRecording",
       actions: "addCaptionTrack",
@@ -597,6 +616,7 @@ export const editorMachine = setup({
       entry: ["startCameraRecorder", "startScreenRecorder"],
       exit: ["stopRecordingAudioPlayer", "stopScreenRecording"],
       on: {
+        STOP_SCREEN_CLIP: { actions: "stopScreenClip" },
         CAPTURE_FRAME: {
           actions: "captureFrame",
         },
@@ -633,7 +653,7 @@ export const editorMachine = setup({
         AUDIO_PLAYBACK_FINISHED: [
           {
             target: "stoppingRecording",
-            guard: "isCameraRecording",
+            guard: "isLessonVideoRecording",
             actions: "stopExternalAudioRecording",
           },
           {
@@ -648,6 +668,7 @@ export const editorMachine = setup({
           actions: [
             "stopCameraRecorder",
             "clearCameraRecording",
+            "retireScreenClip",
             "handleExternalAudioError",
             "notifyError",
           ],
@@ -688,7 +709,7 @@ export const editorMachine = setup({
           },
           {
             target: "stoppingRecording",
-            guard: "isCameraRecording",
+            guard: "isLessonVideoRecording",
             actions: "stopExternalAudioRecording",
           },
           {
@@ -705,6 +726,7 @@ export const editorMachine = setup({
       states: {
         running: {
           on: {
+            START_SCREEN_CLIP: { actions: "startScreenClip" },
             PAUSE_RECORDING: {
               target: "paused",
               actions: ["pauseRecordingSession", "pauseRecordingMedia"],
@@ -724,12 +746,12 @@ export const editorMachine = setup({
 
     stoppingRecording: {
       tags: "takeInProgress",
-      entry: "stopRecordingMedia",
+      entry: ["pauseRecordingSession", "stopRecordingMedia"],
       // The mic recorder is deliberately not stopped on exit. When the watchdog wins, its
       // blob is still on the way, and a stopped actor can no longer deliver it to the root
       // late-blob handler. It is stopped where its blob is consumed instead, or when the
       // take is unloaded or replaced.
-      exit: "stopCameraRecorder",
+      exit: ["stopCameraRecorder", "retireScreenClip"],
       // Each handler only stores what its recorder sent and stops that recorder. Storing a
       // file (or a camera failure) clears that recorder's isRecording flag, and the join
       // below decides when the take has everything.
@@ -750,11 +772,8 @@ export const editorMachine = setup({
         },
       },
       // The finalize join. xstate checks it on entry and after every event this state takes.
-      // Today every way in has the microphone or the camera still recording, so it does not
-      // pass on entry; if a later way in arrives already drained, finalizing at once is right.
-      // A recorder this state waits for must be in areRecordersDrained, and a failed one keeps
-      // its isRecording flag so the watchdog, not the join, ends the take. Read only context
-      // here: the join is also checked after root events such as SET_EDITOR_REF.
+      // Include each awaited recorder in areRecordersDrained. Read only context here,
+      // since the join also runs after root events such as SCREEN_CLIP_FINISHED.
       always: {
         guard: "areRecordersDrained",
         target: "loading",

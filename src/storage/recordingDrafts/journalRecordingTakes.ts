@@ -16,6 +16,7 @@ interface JournaledTake {
   session: RecordingSession;
   journal: RecordingDraftJournal;
   clock: RecordingSession["clock"];
+  clipCount: number;
   timer: ReturnType<typeof setInterval>;
 }
 
@@ -105,6 +106,7 @@ export function journalRecordingTakes(actorRef: EditorActorRef): () => void {
         session,
         journal,
         clock: session.clock,
+        clipCount: 0,
         timer: setInterval(() => flushTake(), FLUSH_INTERVAL_MS),
       };
       // A selected narration file is the take's audio as it is.
@@ -116,9 +118,11 @@ export function journalRecordingTakes(actorRef: EditorActorRef): () => void {
     if (take) {
       attachRecorder(snapshot.context.audio.mediaRecorder, "audio", take.journal);
       attachRecorder(snapshot.context.camera.mediaRecorder, "camera", take.journal);
-      // A pause is a natural moment to be up to date.
-      if (session && session.clock !== take.clock) {
+      // Flush a newly finished clip promptly, just as on pause.
+      const clipCount = session?.screenClips?.length ?? 0;
+      if (session && (session.clock !== take.clock || clipCount !== take.clipCount)) {
         take.clock = session.clock;
+        take.clipCount = clipCount;
         flushTake();
       }
     }

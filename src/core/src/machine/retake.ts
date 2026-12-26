@@ -8,12 +8,13 @@ import {
 import { reconstructFrameAtIndex } from "../utils/frameDelta";
 import { findTimedEventIndexAtOrBefore } from "../utils/timedIndex";
 import { resumeFrameStreamEncoder } from "../utils/frameStreamEncoder";
-import { addMediaCut, totalMediaSpanLength } from "../utils/mediaSpans";
+import { addMediaCut } from "../utils/mediaSpans";
 import { RUNTIME_CHECKPOINT_DUE, resolveLatestRuntimeSnapshot } from "../runtimeTrack";
 import {
   appendChatDelta,
   appendRuntimeRecordingEvent,
   getRecordingTimestamp,
+  mediaTimeAt,
   restartPreviewStream,
 } from "./recordingSession";
 import { rewindRecordingClock } from "./recordingClock";
@@ -84,14 +85,6 @@ function withSafePoint(
   return last && last.recordingTime === point.recordingTime
     ? [...safePoints.slice(0, -1), point]
     : [...safePoints, point];
-}
-
-/**
- * Where the recorders' files stand at recorded time `recordingTime`: past every stretch
- * retakes discarded.
- */
-function mediaTimeAt(session: RecordingSession, recordingTime: number): number {
-  return recordingTime + totalMediaSpanLength(session.mediaCuts);
 }
 
 /** Marks `recordingTime`, read at clock readings `at`, as a moment a retake can rewind to. */

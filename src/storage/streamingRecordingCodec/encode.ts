@@ -1,3 +1,4 @@
+import { screenClipReferences } from "../screenClipFiles";
 import type { Recording } from "../../core/src";
 import type { RecordingClusterMeta } from "../../core/src/types";
 import type { DeltaFrame } from "../../core/src/utils/deltaTypes";
@@ -331,6 +332,7 @@ function buildRecordingStreamMeta(
     cameraSource: hasCamera ? normalized.cameraSource : undefined,
     cameraStartOffsetMs: hasCamera ? normalized.cameraStartOffsetMs : undefined,
     cameraCuts: hasCamera && normalized.cameraCuts?.length ? normalized.cameraCuts : undefined,
+    screenClips: screenClipReferences(normalized.screenClips),
     cameraFile: normalized.cameraFile,
     cameraUrl: normalized.cameraUrl,
     captions: normalized.captions,

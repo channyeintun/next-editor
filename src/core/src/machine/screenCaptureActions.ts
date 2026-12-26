@@ -6,27 +6,12 @@ import { normalizeNonNegativeTime } from "./playbackValues";
 // ============================================================================
 // Local screen-recording action bodies
 //
-// The screen video is a keep-forever, local-only artifact. It rides in on the
-// START_RECORDING event as a pre-acquired display stream (acquired in the click
-// handler to keep transient user activation) and exits via `onScreenRecordingReady`,
-// its only exit (the app saves it with `saveScreenRecordingLocally`). It NEVER enters
-// the `Recording`, the `.ne` codec, storage or any upload path; the screenRecording.test.ts
-// guardrail ("the finalized recording carries no screen fields") enforces it, and
-// "Screen recording actor" in docs/state-machines.md describes the actor. Nothing here
-// writes a `screen*` field onto the finalized recording.
+// Only the stream supplied on START_RECORDING belongs to this module. Its
+// video goes straight to onScreenRecordingReady for local saving and never
+// enters the lesson, storage or uploads. The lesson's silent screen clips
+// have their own child and state in screenClipCapture.ts.
 // ============================================================================
 
-/**
- * Local screen-recording state (opt-in, captured in parallel with the session).
- *
- * Deliberately minimal and fully separate from `CameraState`: the screen video is a
- * keep-forever local artifact. There is no `blob`/`source` field here: the blob never enters
- * the `Recording`, the `.ne` codec, storage or any upload path, and is never retained on
- * context. `onScreenRecordingReady` is its only exit (the app saves it with
- * `saveScreenRecordingLocally`). The screenRecording.test.ts guardrail ("the finalized recording
- * carries no screen fields") enforces this; see "Screen recording actor" in
- * docs/state-machines.md.
- */
 export interface ScreenState {
   /** Unique XState child id for this capture; late events use it to retire only their origin. */
   actorId: string | null;

@@ -3,6 +3,7 @@
 // to a route's eager graph.
 
 // Recording type exports
+export type { ScreenClip } from "./screenClips";
 export type {
   CaptionWord,
   CaptionCue,

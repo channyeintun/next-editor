@@ -95,7 +95,12 @@ export async function replaceLessonMedia(
     );
   }
 
+  if (recording.screenClips?.some((clip) => clip.blob || !clip.file)) {
+    throw new LessonReplaceError("New screen clips need a new lesson upload", [], null);
+  }
+
   const files = await buildRecordingFiles(recording, lessonId, {
+    keepScreenFiles: true,
     audioBaseFilename: await contentAddressedAudioBase(lessonId, audio),
   });
   if (!files.audio) {

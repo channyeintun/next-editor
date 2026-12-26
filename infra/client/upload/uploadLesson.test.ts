@@ -118,6 +118,25 @@ describe("uploadLesson", () => {
     expect(progressValues.at(-1)).toBeGreaterThan(0);
   });
 
+  it("uploads every screen clip alongside the lesson and its separate narration", async () => {
+    mockedPut.mockImplementation(async (url) => ({ data: { path: url } }));
+    mockedPost.mockResolvedValueOnce({ data: { id: "l1", slug: "my-lesson" } });
+    const recording = createRecording({
+      audioBlob: new Blob(["audio"], { type: "audio/webm" }),
+      screenClips: [
+        { start: 20, end: 100, blob: new Blob(["one"], { type: "video/webm" }) },
+        { start: 250, end: 600, blob: new Blob(["two"], { type: "video/mp4" }) },
+      ],
+    });
+    await uploadLesson("l1", { recording, title: "Test", description: "", tags: [] }, () => {});
+    expect(mockedPut.mock.calls.map(([url]) => url)).toEqual([
+      "/uploads/l1/media/l1.ne",
+      "/uploads/l1/media/l1.weba",
+      "/uploads/l1/media/l1-screen-1.webm",
+      "/uploads/l1/media/l1-screen-2.mp4",
+    ]);
+  });
+
   it("uploads a chosen thumbnail under a write-once timestamped name", async () => {
     vi.spyOn(Date, "now").mockReturnValue(1_791_222_405_295);
     mockedPut.mockImplementation((url) =>

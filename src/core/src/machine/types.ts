@@ -31,6 +31,7 @@ import type { RecordingSafePoint } from "./retake";
 import type { MediaSpan } from "../utils/mediaSpans";
 import type { AudioPlaybackEmit, AudioRecordingEmit } from "./audioActor";
 import type { CameraRecordingEmit } from "./cameraActor";
+import type { ScreenClipControlEvent, ScreenClipSession } from "./screenClipCapture";
 import type { ScreenRecordingEmit } from "./screenActor";
 import type { CapturedContentRef, CapturedViewStateRef } from "./frameCapture";
 import type {
@@ -80,7 +81,7 @@ export interface TimelineState {
  * The fields a selector follows (`clock`, `safePoints`, `chapters`) are replaced, never
  * mutated, by actions that publish a new snapshot (a state change or an assign).
  */
-export interface RecordingSession extends RecordingTracks {
+export interface RecordingSession extends RecordingTracks, ScreenClipSession {
   /**
    * Wall-clock time recording started (the time source's `wallNow()`). Metadata only
    * (e.g. the live elapsed-time display) — never subtracted from another wall-clock read
@@ -544,6 +545,7 @@ type AddCaptionTrackEvent = {
 /** Starting, pausing, retaking and stopping a take. */
 type RecordingControlEvent =
   | StartRecordingEvent
+  | ScreenClipControlEvent
   | StopRecordingEvent
   | PauseRecordingEvent
   | ResumeRecordingEvent

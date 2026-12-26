@@ -1,11 +1,12 @@
+import { buildScreenClipFiles, type ScreenClipFile } from "./screenClipFiles";
 import type { Recording } from "../core/src";
 import { encodeRecordingToStream } from "./recordingCodecClient";
 import { downloadBlob } from "../utils/downloadBlob";
 import { withNarrationInMemory } from "./recordingSiblingMedia";
 import { audioExtensionFromMime, cameraExtensionFromMime } from "../shared/recordingMediaFiles";
 
-// Writing a recording out as files: the `.ne` stream plus its sibling camera video
-// and narration. The upload flow and the studio renderer take the bytes from
+// Writing a recording out as files: the `.ne` stream plus its sibling camera video,
+// screen clips and narration. The upload flow and the studio renderer take the bytes from
 // buildRecordingFiles; the editor's export downloads them.
 
 /**
@@ -26,6 +27,7 @@ export interface RecordingFileSet {
   ne: Blob;
   audio?: { name: string; blob: Blob };
   camera?: { name: string; blob: Blob };
+  screens?: ScreenClipFile[];
 }
 
 export interface BuildRecordingFilesOptions {
@@ -43,11 +45,13 @@ export interface BuildRecordingFilesOptions {
    * who loaded the previous `.ne` keeps streaming the file it names.
    */
   audioBaseFilename?: string;
+  /** In-place narration edits leave published screen videos at their existing URLs. */
+  keepScreenFiles?: boolean;
 }
 
 /**
  * Serializes a recording into its `.ne` stream plus externalized sibling media
- * blobs (audio/camera) — the same encoding `exportRecordingFiles` uses, as a pure
+ * blobs (audio, camera and screen) — the same encoding `exportRecordingFiles` uses, as a pure
  * function (no DOM, no download side effect) so callers that need the bytes
  * without triggering a browser download (e.g. an upload flow) get byte-identical
  * output rather than a second, divergent encoding path.
@@ -90,6 +94,12 @@ export async function buildRecordingFiles(
     };
   }
 
+  let screens: ScreenClipFile[] | undefined;
+  if (recording.screenClips?.length && !options?.keepScreenFiles) {
+    const { files, references } = await buildScreenClipFiles(recording.screenClips, baseFilename);
+    recordingToEncode.screenClips = references;
+    screens = files;
+  }
   const streamBytes = await encodeRecordingToStream(recordingToEncode);
   const ne = new Blob([streamBytes as BlobPart], {
     type: "application/octet-stream",
@@ -97,6 +107,7 @@ export async function buildRecordingFiles(
 
   return {
     ne,
+    screens,
     audio: audioBlob && audioName ? { name: audioName, blob: audioBlob } : undefined,
     camera: cameraBlob && videoName ? { name: videoName, blob: cameraBlob } : undefined,
   };
@@ -116,15 +127,11 @@ export async function exportRecordingFiles(recording: Recording, filename?: stri
 
     downloadBlob(files.ne, `${baseFilename}.ne`);
 
-    if (files.camera) {
+    for (const file of [files.camera, files.audio, ...(files.screens ?? [])]) {
+      if (!file) continue;
       // Small gap so the browser doesn't collapse consecutive programmatic downloads into one.
       await new Promise((resolve) => setTimeout(resolve, 150));
-      downloadBlob(files.camera.blob, files.camera.name);
-    }
-
-    if (files.audio) {
-      await new Promise((resolve) => setTimeout(resolve, 150));
-      downloadBlob(files.audio.blob, files.audio.name);
+      downloadBlob(file.blob, file.name);
     }
   } catch (error) {
     throw new Error(

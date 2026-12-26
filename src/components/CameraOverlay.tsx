@@ -19,7 +19,7 @@ import {
 } from "./cameraOverlay/overlayGeometry";
 import { useCameraPreviewStream } from "./cameraOverlay/useCameraPreviewStream";
 import { useDraggableOverlayPosition } from "./cameraOverlay/useDraggableOverlayPosition";
-import { useTimelineSyncedVideo } from "./cameraOverlay/useTimelineSyncedVideo";
+import { useTimelineSyncedVideo } from "../hooks/useTimelineSyncedVideo";
 import HoverRing from "./hoverRing/HoverRing";
 
 const CameraOverlay: React.FC = () => {
@@ -81,10 +81,9 @@ const CameraOverlay: React.FC = () => {
   const { position, handlePointerDown, handlePointerMove, handleDragEnd, moveToNextCorner } =
     useDraggableOverlayPosition();
   useTimelineSyncedVideo(videoRef, videoUrl, {
-    cameraCuts,
-    cameraStartOffsetMs,
-    isVisible,
-    isMinimized,
+    cuts: cameraCuts,
+    startMs: cameraStartOffsetMs,
+    active: isVisible && !isMinimized,
   });
 
   // Minimize and move-to-corner are pure viewer-side conveniences (independent of

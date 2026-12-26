@@ -29,6 +29,7 @@ import ChaptersMenu from "./ChaptersMenu";
 import type { RecordingChapter } from "../core/src/types";
 import { resumeSharedAudioContext } from "../core/src/utils/audioContext";
 import RecordButton from "./mediaControls/RecordButton";
+import ScreenClipButton from "./mediaControls/ScreenClipButton";
 import RecordingTransportControls from "./mediaControls/RecordingTransportControls";
 import RecordingOptionToggle from "./mediaControls/RecordingOptionToggle";
 import CaptionsMenuButton from "./mediaControls/CaptionsMenuButton";
@@ -102,11 +103,13 @@ const PlaybackProgress = ({
   progressDuration,
   onSeek,
   chapters,
+  screenClips,
   large = false,
 }: {
   progressDuration: number;
   onSeek: (time: number) => void;
   chapters?: readonly RecordingChapter[];
+  screenClips?: Recording["screenClips"];
   large?: boolean;
 }) => {
   const editorActor = NextEditorActorContext.useActorRef();
@@ -147,6 +150,7 @@ const PlaybackProgress = ({
         getCurrentTime={() => editorActor.getSnapshot().context.timeline.currentTime}
         onSeek={onSeek}
         chapters={chapters}
+        screenClips={screenClips}
         height={large ? "10px" : "2px"}
         hoverHeight={large ? "14px" : "6px"}
         backgroundColor="#475569"
@@ -456,7 +460,12 @@ const MediaControls: React.FC<MediaControlsProps> = ({
         )}
 
         {effectiveRecordMode && isRecording ? (
-          <RecordingTransportControls iconSize={controlIconSize} className={controlButtonClass} />
+          <>
+            <RecordingTransportControls iconSize={controlIconSize} className={controlButtonClass} />
+            {isScreenSupported && typeof MediaRecorder !== "undefined" ? (
+              <ScreenClipButton paused={isRecordingPaused} iconSize={controlIconSize} />
+            ) : null}
+          </>
         ) : null}
 
         {showAudioSourceControls ? (
@@ -546,7 +555,7 @@ const MediaControls: React.FC<MediaControlsProps> = ({
             {isScreenSupported ? (
               <RecordingOptionToggle
                 tour="screen"
-                label="Screen"
+                label="Local video"
                 on={screenRecordingEnabled}
                 onToggle={() =>
                   recordingSettingsStore.trigger.setScreenRecordingEnabled({
@@ -555,8 +564,8 @@ const MediaControls: React.FC<MediaControlsProps> = ({
                 }
                 icon={{ on: Monitor, off: MonitorOff }}
                 title={{
-                  on: "Also screen-record (saved locally only, never uploaded)",
-                  off: "Do not screen-record",
+                  on: "Save a separate video of the entire take on this device",
+                  off: "Save a local video of the entire take. To add clips to the lesson, start recording first.",
                 }}
               />
             ) : null}
@@ -590,6 +599,7 @@ const MediaControls: React.FC<MediaControlsProps> = ({
               progressDuration={progressDuration}
               onSeek={handleSeek}
               chapters={currentRecording.chapters}
+              screenClips={currentRecording.screenClips}
               large={large}
             />
 

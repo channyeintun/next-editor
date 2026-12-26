@@ -60,6 +60,20 @@ function entry(
 }
 
 describe("IndexedDBRecordingStore", () => {
+  it("keeps screen clips without requiring a camera and clears them on replacement", async () => {
+    const store = new IndexedDBRecordingStore();
+    const take = entry("clip-only", new Uint8Array([1]));
+    await store.put({
+      ...take,
+      screenClips: [{ start: 100, end: 200, blob: new Blob(["video"]) }],
+    });
+    const restored = await store.getEntry("clip-only");
+    expect(await restored?.screenClips?.[0].blob?.text()).toBe("video");
+    expect(restored?.cameraBlob).toBeUndefined();
+    await store.put(take);
+    expect((await store.getEntry("clip-only"))?.screenClips).toBeUndefined();
+  });
+
   it("stores a take and reads back its payload and media", async () => {
     const store = new IndexedDBRecordingStore();
     const camera = new Blob(["camera"], { type: "video/webm" });

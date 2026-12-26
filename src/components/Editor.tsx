@@ -36,6 +36,7 @@ import { useUrlLoader } from "../hooks/useUrlLoader";
 import { useUrlQuery } from "../hooks/useUrlQuery";
 import { POSTHOG_SENSITIVE_ROOT_CLASS } from "../utils/posthogExceptionFilter";
 import { isReadOnlyView } from "../utils/embed";
+import ScreenClipPlayback from "./ScreenClipPlayback";
 import CameraOverlay from "./CameraOverlay";
 import CaptionsOverlay from "./CaptionsOverlay";
 import CursorComponent from "./Cursor.tsx";
@@ -253,7 +254,6 @@ function EditorLayout({
             <EditorShellSkeleton breadcrumb={breadcrumb} fill />
           )}
         </Suspense>
-        <CursorComponent />
         <CameraOverlay />
         <CaptionsOverlay />
         <SlidePanel positioning={fill ? "absolute" : "fixed"} />
@@ -263,6 +263,13 @@ function EditorLayout({
           </Suspense>
         ) : null}
         <CollaborationFollowOverlay />
+        {currentRecording?.screenClips?.length ? (
+          <ScreenClipPlayback clips={currentRecording.screenClips}>
+            <CursorComponent />
+          </ScreenClipPlayback>
+        ) : (
+          <CursorComponent />
+        )}
         {recordingDrafts && !readOnly && !collaboration?.provider ? (
           <RecordingDraftRecovery
             onRecovered={(recording) => {

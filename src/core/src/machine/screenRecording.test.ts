@@ -6,7 +6,7 @@ import { fromTypedCallback } from "./fromTypedCallback";
 import type { Recording } from "../types";
 
 // ===========================================================================
-// Local screen recording (opt-in, saved locally only)
+// Local screen recordings and silent lesson clips
 // ===========================================================================
 
 class FakeScreenTrack {
@@ -68,7 +68,7 @@ class FakeScreenMediaRecorder {
     return FakeScreenMediaRecorder.supported;
   }
 
-  state: "inactive" | "recording" = "inactive";
+  state: "inactive" | "recording" | "paused" = "inactive";
   stream: FakeScreenStream;
   mimeType: string;
   ondataavailable: ((event: { data: Blob }) => void) | null = null;
@@ -86,6 +86,13 @@ class FakeScreenMediaRecorder {
   start(_timeslice?: number) {
     this.state = "recording";
     this.onstart?.();
+  }
+
+  pause() {
+    this.state = "paused";
+  }
+  resume() {
+    this.state = "recording";
   }
 
   stop() {
@@ -124,7 +131,7 @@ class FakeScreenAudioContext {
   }
 }
 
-describe("editorMachine local screen recording", () => {
+describe("editorMachine screen recording", () => {
   const originalMediaStream = Object.getOwnPropertyDescriptor(globalThis, "MediaStream");
   const originalMediaRecorder = Object.getOwnPropertyDescriptor(globalThis, "MediaRecorder");
   const originalMediaDevices = Object.getOwnPropertyDescriptor(navigator, "mediaDevices");
@@ -153,6 +160,7 @@ describe("editorMachine local screen recording", () => {
     for (const actor of actors) actor.stop();
     actors = [];
     vi.unstubAllGlobals();
+    vi.restoreAllMocks();
     if (originalMediaStream) {
       Object.defineProperty(globalThis, "MediaStream", originalMediaStream);
     } else {
@@ -464,7 +472,123 @@ describe("editorMachine local screen recording", () => {
     expect(secondRecorder.state).toBe("recording");
   });
 
-  it("guardrail: the finalized recording carries no screen fields", async () => {
+  it("places silent screen clips on the lesson clock and keeps the editor recording between them", async () => {
+    let now = 100;
+    vi.spyOn(performance, "now").mockImplementation(() => now);
+    const local = vi.fn<() => void>();
+    const actor = start({ onScreenRecordingReady: local });
+    actor.send({ type: "START_RECORDING" });
+    now += 600_000;
+    const display = new FakeScreenStream([
+      new FakeScreenTrack("video"),
+      new FakeScreenTrack("audio"),
+    ]);
+    actor.send({ type: "START_SCREEN_CLIP", stream: display as unknown as MediaStream });
+    const recorder = FakeScreenMediaRecorder.instances[0];
+    expect(recorder.stream.getAudioTracks()).toHaveLength(0);
+    expect(recorder.mimeType).not.toContain("opus");
+    now += 120_000;
+    actor.send({ type: "PAUSE_RECORDING" });
+    expect(recorder.state).toBe("paused");
+    now += 60_000;
+    actor.send({ type: "RESUME_RECORDING" });
+    expect(recorder.state).toBe("recording");
+    now += 180_000;
+    actor.send({ type: "STOP_SCREEN_CLIP" });
+    await waitFor(actor, (s) => !s.context.session?.screenClip);
+    expect(display.getTracks().every((track) => track.stopped)).toBe(true);
+    expect(actor.getSnapshot().matches("recording")).toBe(true);
+    now += 120_000;
+    const second = makeDisplayStream();
+    actor.send({ type: "START_SCREEN_CLIP", stream: second });
+    now += 30_000;
+    (second.getVideoTracks()[0] as unknown as FakeScreenTrack).dispatch("ended");
+    await waitFor(actor, (s) => !s.context.session?.screenClip);
+    now += 450_000;
+    actor.send({ type: "STOP_RECORDING" });
+    await waitFor(actor, (s) => s.matches({ playback: "ready" }));
+    const recording = actor.getSnapshot().context.recording!;
+    expect(recording.duration).toBe(1_500_000);
+    expect(recording.screenClips).toEqual([
+      { start: 600_000, end: 900_000, blob: expect.any(Blob) },
+      { start: 1_020_000, end: 1_050_000, blob: expect.any(Blob) },
+    ]);
+    expect(recording.tracks).toContainEqual({
+      id: "screen",
+      kind: "screen",
+      startOffsetMs: 600_000,
+      durationMs: 330_000,
+    });
+    expect(local).not.toHaveBeenCalled();
+  });
+
+  it("skips a retake inside a clip and keeps the separate local recorder running", async () => {
+    let now = 100;
+    vi.spyOn(performance, "now").mockImplementation(() => now);
+    const local = vi.fn<() => void>();
+    const actor = start({ onScreenRecordingReady: local });
+    actor.send({ type: "START_RECORDING", screenStream: makeDisplayStream() });
+    now += 1_000;
+    actor.send({ type: "START_SCREEN_CLIP", stream: makeDisplayStream() });
+    now += 2_000;
+    actor.send({ type: "ADD_CHAPTER_MARKER" });
+    now += 3_000;
+    actor.send({ type: "RETAKE_RECORDING" });
+    expect(FakeScreenMediaRecorder.instances.map((r) => r.state)).toEqual(["paused", "paused"]);
+    now += 4_000;
+    actor.send({ type: "RESUME_RECORDING" });
+    now += 5_000;
+    actor.send({ type: "STOP_SCREEN_CLIP" });
+    await waitFor(actor, (s) => !s.context.session?.screenClip);
+    expect(FakeScreenMediaRecorder.instances[0].state).toBe("recording");
+    expect(local).not.toHaveBeenCalled();
+    actor.send({ type: "STOP_RECORDING" });
+    await waitFor(actor, (s) => s.matches({ playback: "ready" }) && !s.context.screen.isRecording);
+    const clips = actor.getSnapshot().context.recording?.screenClips;
+    expect(clips).toMatchObject([
+      { start: 1_000, end: 3_000, blob: expect.any(Blob) },
+      { start: 3_000, end: 8_000, offsetMs: 5_000 },
+    ]);
+    expect(clips?.[0].blob).toBe(clips?.[1].blob);
+    expect(local).toHaveBeenCalledOnce();
+  });
+
+  it("waits for the last clip when the lesson stops, excluding recorder flush time", async () => {
+    let now = 100;
+    vi.spyOn(performance, "now").mockImplementation(() => now);
+    FakeScreenMediaRecorder.deferStops = true;
+    const actor = start();
+    actor.send({ type: "START_RECORDING" });
+    now += 500;
+    actor.send({ type: "START_SCREEN_CLIP", stream: makeDisplayStream() });
+    now += 2000;
+    actor.send({ type: "STOP_RECORDING" });
+    expect(actor.getSnapshot().matches("stoppingRecording")).toBe(true);
+    now += 400;
+    FakeScreenMediaRecorder.instances[0].finishStop();
+    await waitFor(actor, (s) => s.matches({ playback: "ready" }));
+    expect(actor.getSnapshot().context.recording?.screenClips).toMatchObject([
+      { start: 500, end: 2500 },
+    ]);
+    expect(actor.getSnapshot().context.recording?.duration).toBe(2500);
+  });
+
+  it("releases refused streams, and a failed clip does not end the take", async () => {
+    const actor = start();
+    const stale = makeDisplayStream();
+    actor.send({ type: "START_SCREEN_CLIP", stream: stale });
+    expect(stale.getVideoTracks()[0]).toMatchObject({ stopped: true });
+    actor.send({ type: "START_RECORDING" });
+    FakeScreenMediaRecorder.supported = false;
+    const failed = makeDisplayStream();
+    actor.send({ type: "START_SCREEN_CLIP", stream: failed });
+    await waitFor(actor, (s) => Boolean(s.context.session?.screenClipError));
+    expect(failed.getVideoTracks()[0]).toMatchObject({ stopped: true });
+    expect(actor.getSnapshot().matches("recording")).toBe(true);
+    expect(actor.getSnapshot().context.session?.screenClip).toBeUndefined();
+  });
+
+  it("keeps local video out of the finalized lesson", async () => {
     const stopped: { value: Recording | null } = { value: null };
     const actor = start({ onRecordingStop: (recording) => (stopped.value = recording) });
 

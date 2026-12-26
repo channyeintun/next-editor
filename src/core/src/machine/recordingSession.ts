@@ -23,6 +23,7 @@ import {
   resolveLatestRuntimeSnapshot,
   RUNTIME_CHECKPOINT_RESET,
 } from "../runtimeTrack";
+import { totalMediaSpanLength } from "../utils/mediaSpans";
 import type { RecordingSession } from "./types";
 import { SYSTEM_TIME_SOURCE, type TimeSource } from "./timeSource";
 import {
@@ -31,6 +32,14 @@ import {
   recordingTimeAtPerf,
   toRecordingWallTime,
 } from "./recordingClock";
+
+/**
+ * Where the recorders' files stand at recorded time `recordingTime`: past every stretch
+ * retakes discarded.
+ */
+export function mediaTimeAt(session: RecordingSession, recordingTime: number): number {
+  return recordingTime + totalMediaSpanLength(session.mediaCuts);
+}
 
 /** What reading a take's recorded time needs: its clock, origin and time source. */
 export type RecordingTimeState = Pick<RecordingSession, "clock" | "startedAtPerf" | "timeSource">;

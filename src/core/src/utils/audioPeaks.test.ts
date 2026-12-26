@@ -38,6 +38,16 @@ describe("suggesting dead-air cuts", () => {
     expect(cuts).toEqual([]);
   });
 
+  it("keeps a silent screen demonstration", () => {
+    expect(
+      suggestDeadAirCuts({
+        durationMs: 15_000,
+        activityTimes: [],
+        activitySpans: [{ start: 500, end: 14_500 }],
+      }),
+    ).toEqual([]);
+  });
+
   it("keeps short pauses", () => {
     const cuts = suggestDeadAirCuts({
       durationMs: 10_000,

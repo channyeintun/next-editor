@@ -1,3 +1,4 @@
+import type { ScreenClip } from "../../core/src/screenClips";
 import type { Slide } from "../../core/src/slides";
 import type { RecordingChapter } from "../../core/src/types";
 import type { RecordingTrackName } from "../../core/src/machine/recordingAssembly";
@@ -50,6 +51,7 @@ export interface RecordingDraftMeta {
  */
 export type RecordingDraftRecord =
   | { kind: "append" | "reset"; track: RecordingTrackName; entries: unknown[] }
+  | { kind: "screenClip"; clip: ScreenClip }
   | { kind: "slides"; slides: Slide[] };
 
 interface StoredDraftRecord {

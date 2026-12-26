@@ -56,6 +56,7 @@ export class RecordingStorage {
       metadata: this.createStoredMetadata(normalizedRecording, binaryData.byteLength),
       binaryData,
       cameraBlob,
+      screenClips: normalizedRecording.screenClips,
       audioBlob,
     };
   }
@@ -90,6 +91,7 @@ export class RecordingStorage {
 
     let recording = normalizeRecording(decoded);
     // Reattach the separately-stored camera video (CameraOverlay turns the blob into an object URL).
+    if (entry.screenClips) recording = { ...recording, screenClips: entry.screenClips };
     if (entry.cameraBlob) {
       recording = { ...recording, cameraBlob: entry.cameraBlob };
     }

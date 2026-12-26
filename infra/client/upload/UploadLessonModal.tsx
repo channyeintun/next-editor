@@ -227,6 +227,13 @@ export default function UploadLessonModal({
     return null;
   }
 
+  const screenNotice = recording.screenClips?.length ? (
+    <p className="text-xs text-teal-200">
+      This upload includes the original screen videos. Partial cuts and retakes skip footage during
+      playback but keep it in the video files.
+    </p>
+  ) : null;
+
   return (
     <ModalShell maxWidthClassName="max-w-xl" labelledBy={titleId} onDismiss={requestClose}>
       {closeConfirmOpen ? (
@@ -262,6 +269,7 @@ export default function UploadLessonModal({
           <p className="text-xs text-slate-400">
             Sign in to save and share this recording — {formatDuration(recording.duration)} long.
           </p>
+          {screenNotice}
           {signInError ? (
             <p role="alert" className="text-xs text-rose-300">
               {signInError}
@@ -337,6 +345,7 @@ export default function UploadLessonModal({
           <h2 id={titleId} className="text-sm font-medium text-slate-100">
             Share this recording
           </h2>
+          {screenNotice}
 
           {/* The error sits outside the label so it describes the field
               instead of becoming part of its name. */}

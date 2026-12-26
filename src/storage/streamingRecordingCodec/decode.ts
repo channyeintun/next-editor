@@ -1,3 +1,4 @@
+import { readScreenClipReferences } from "../screenClipFiles";
 import type { Recording, RecordingStreamDelta } from "../../core/src";
 import type { CursorRecordingEvent, RecordingClusterMeta } from "../../core/src/types";
 import type {
@@ -485,6 +486,7 @@ function buildDecodedRecording(
     cameraStartOffsetMs: meta.cameraStartOffsetMs,
     // Header fields are the file's word, so the spans are checked before playback maps by them.
     cameraCuts: Array.isArray(meta.cameraCuts) ? normalizeMediaSpans(meta.cameraCuts) : undefined,
+    screenClips: readScreenClipReferences(meta.screenClips),
     cameraFile: meta.cameraFile,
     cameraUrl: meta.cameraUrl,
     streamFinalized,

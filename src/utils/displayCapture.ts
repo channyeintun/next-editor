@@ -3,12 +3,9 @@ import { isMobileBrowser } from "./isMobileBrowser";
 /**
  * Shared display-capture helpers for opt-in screen recording.
  *
- * Both the manual record button (`MediaControls`) and the studio render console
- * acquire a `getDisplayMedia` stream and hand it to `startRecording({ screenStream })`.
- * The machine owns the stream from there (spawns the screen recorder, muxes tab/mic
- * audio, saves the video locally on finalize) — see `screenActor.ts` and
- * `saveScreenRecordingLocally`. Keeping the acquisition in one place ensures both
- * entry points honour the same support gate and transient-activation constraint.
+ * Local recordings pass a stream to `startRecording`. The in-lesson button
+ * passes a video-only stream to `startScreenClip`. Both need a user gesture,
+ * and the machine owns the stream after handoff.
  */
 
 /**
@@ -30,7 +27,11 @@ export const isScreenCaptureSupported = (): boolean =>
  * The extra members below are Chromium-only hints (other browsers ignore unknown options), so they
  * are passed unconditionally via a widened options object.
  */
-export const acquireDisplayStream = async (captureTabAudio: boolean): Promise<MediaStream> => {
+export const acquireDisplayStream = async (
+  captureTabAudio: boolean,
+  purpose: "local" | "lessonClip" = "local",
+): Promise<MediaStream> => {
+  const local = purpose === "local";
   const displayOptions = {
     // Native surface size — downscaling screen text destroys readability; let bitrate do the work.
     video: { frameRate: { ideal: 30, max: 30 } },
@@ -38,9 +39,9 @@ export const acquireDisplayStream = async (captureTabAudio: boolean): Promise<Me
     // (runtime preview, external-audio narration). Firefox/Safari return no audio track — handled.
     // While voice chat is joined, tab audio is never requested: remote
     // collaborators' voice plays in this tab and must not be recorded.
-    audio: captureTabAudio,
-    preferCurrentTab: true,
-    selfBrowserSurface: "include",
+    audio: local && captureTabAudio,
+    preferCurrentTab: local,
+    selfBrowserSurface: local ? "include" : "exclude",
     surfaceSwitching: "include",
     systemAudio: "exclude",
   };
@@ -51,7 +52,7 @@ export const acquireDisplayStream = async (captureTabAudio: boolean): Promise<Me
       CaptureController?: new () => { setFocusBehavior?: (behavior: string) => void };
     }
   ).CaptureController;
-  if (CaptureControllerCtor) {
+  if (local && CaptureControllerCtor) {
     try {
       const controller = new CaptureControllerCtor();
       controller.setFocusBehavior?.("no-focus-change");

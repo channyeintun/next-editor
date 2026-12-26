@@ -40,9 +40,9 @@ const TOUR_STEPS: ProductTourStep[] = [
   {
     element: '[data-tour="screen"]',
     popover: {
-      title: "Screen",
+      title: "Local video",
       description:
-        "Toggle screen recording to capture your lesson. This is only required if you want to upload your lesson to YouTube or other platforms.",
+        "Save a separate video on this device. To show another app in your lesson, start recording and choose Add screen clip.",
     },
   },
   {

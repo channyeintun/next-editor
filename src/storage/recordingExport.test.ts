@@ -1,6 +1,9 @@
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import type { Recording } from "../core/src";
 import { decompressBinaryToRecording } from "./recordingCodecClient";
+import { attachCompanionMedia } from "./recordingImport";
+import { withResolvedMediaUrls } from "./recordingSiblingMedia";
+import { readScreenClipReferences } from "./screenClipFiles";
 import { buildRecordingFiles, exportRecordingFiles } from "./recordingExport";
 
 function createRecording(overrides: Partial<Recording> = {}): Recording {
@@ -77,6 +80,56 @@ describe("buildRecordingFiles", () => {
 
     expect(files.audio).toEqual({ name: "my-lesson.ogg", blob: audioBlob });
     expect(files.camera).toEqual({ name: "my-lesson.webm", blob: cameraBlob });
+  });
+
+  it("exports each screen video once and resolves clips by name on disk and online", async () => {
+    const blob = new Blob(["first"], { type: "video/webm" });
+    const recording = createRecording({
+      cameraFile: "lesson.webm",
+      screenClips: [
+        { start: 20, end: 100, blob, url: "blob:local" },
+        { start: 100, end: 200, blob, offsetMs: 180 },
+        { start: 500, end: 800, blob: new Blob(["second"], { type: "video/mp4" }) },
+      ],
+    });
+    const files = await buildRecordingFiles(recording, "lesson");
+    expect(files.screens?.map((file) => file.name)).toEqual([
+      "lesson-screen-1.webm",
+      "lesson-screen-2.mp4",
+    ]);
+    const decoded = await decompressBinaryToRecording(new Uint8Array(await files.ne.arrayBuffer()));
+    expect(decoded.screenClips).toEqual([
+      { start: 20, end: 100, file: "lesson-screen-1.webm" },
+      { start: 100, end: 200, offsetMs: 180, file: "lesson-screen-1.webm" },
+      { start: 500, end: 800, file: "lesson-screen-2.mp4" },
+    ]);
+    const hosted = withResolvedMediaUrls(decoded, "https://example.test/path/lesson.ne");
+    expect(hosted.screenClips?.[2].url).toBe("https://example.test/path/lesson-screen-2.mp4");
+    const video = new File([blob], "lesson-screen-1.webm");
+    const local = attachCompanionMedia(decoded, {
+      neFile: new File([files.ne], "lesson.ne"),
+      videoFiles: [video],
+      audioFiles: [],
+    });
+    expect(local.screenClips?.[0].blob).toBe(video);
+    expect(local.screenClips?.[1].blob).toBe(video);
+    expect(local.screenClips?.[2].blob).toBeUndefined();
+    expect(local.cameraUrl).toBeUndefined();
+    await expect(buildRecordingFiles(local, "copy")).rejects.toThrow("Missing screen clip");
+  });
+
+  it("accepts only well-formed sibling references and non-overlapping intervals", () => {
+    expect(
+      readScreenClipReferences([
+        null,
+        { start: 1, end: 10, file: "https://elsewhere.test/clip.mp4" },
+        { start: 5, end: 10, file: "../clip.mp4" },
+        { start: 5, end: 10, file: "clip.mp4", url: "https://elsewhere.test" },
+        { start: 6, end: 7, file: "overlap.webm" },
+        { start: 11, end: Infinity, file: "clip.webm" },
+        { start: 11, end: 15, rate: 0 },
+      ]),
+    ).toEqual([{ start: 5, end: 10, file: "clip.mp4" }]);
   });
 
   it("names the narration file by audioBaseFilename, and the .ne records that name", async () => {

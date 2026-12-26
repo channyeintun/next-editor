@@ -119,6 +119,24 @@ describe("RecordingDraftStore", () => {
 });
 
 describe("recovering a take from its draft", () => {
+  it("journals completed screen videos once and recovers them on the retaken clock", async () => {
+    const tracks = {
+      ...createEmptyRecordingTracks(),
+      screenClips: [{ start: 100, end: 450, blob: new Blob(["first"]) }],
+    };
+    tracks.frames.push(...compressFrames([frame(0, "a")]));
+    const journal = new RecordingDraftJournal(tracks, 1_000);
+    await journal.flush({ durationMs: 600 });
+    tracks.screenClips.push({ start: 800, end: 950, blob: new Blob(["second"]) });
+    await journal.flush({ durationMs: 800, mediaCuts: [{ start: 500, end: 700 }] });
+    const recording = await recoverRecordingDraft(journal.id);
+    expect(recording?.screenClips).toMatchObject([
+      { start: 100, end: 450 },
+      { start: 600, end: 750 },
+    ]);
+    expect(await recording?.screenClips?.[1].blob?.text()).toBe("second");
+  });
+
   it("rebuilds the recording the take would have become, audio included", async () => {
     const tracks = createEmptyRecordingTracks();
     const journal = new RecordingDraftJournal(tracks, 1_000, getRecordingDraftStore());

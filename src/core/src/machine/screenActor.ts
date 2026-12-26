@@ -6,13 +6,19 @@ import {
   syncRecorderPause,
   type RecorderControlEvent,
 } from "./recorderControl";
-import { getSupportedRecorderMimeType, SCREEN_VIDEO_MIME_TYPES } from "../utils/recorderMimeType";
+import {
+  CAMERA_VIDEO_MIME_TYPES,
+  getSupportedRecorderMimeType,
+  SCREEN_VIDEO_MIME_TYPES,
+} from "../utils/recorderMimeType";
 import { fixWebmDuration } from "../utils/webmDuration";
 
 // This is the keep-forever local file, so budget generously (unlike the session's telephony-grade
 // audio). VP9 screencast at 1080p is transparent at ~2.5 Mbps for low-motion text content.
 const SCREEN_VIDEO_BITS_PER_SECOND = 2_500_000;
 const SCREEN_AUDIO_BITS_PER_SECOND = 128_000;
+// Leave headroom for a five-minute lesson clip under the per-file upload limit.
+const CLIP_VIDEO_BITS_PER_SECOND = 1_800_000;
 
 export interface ScreenRecordingInput {
   /**
@@ -35,6 +41,8 @@ export interface ScreenRecordingInput {
    * earlier capture arrives after `context.screen` has moved on.
    */
   sessionStartedAtPerf: number;
+  /** Present only for a video-only lesson clip. Reads the uncut media clock. */
+  clipClock?: () => number;
 }
 
 /** What the machine sends a screen recorder. */
@@ -51,7 +59,13 @@ export type ScreenRecordingEmit =
       /** MediaRecorder start minus `sessionStartedAtPerf`; the only copy of the screen's offset. */
       startOffsetMs: number;
     }
-  | { type: "SCREEN_ERROR"; actorId: string; error: string };
+  | { type: "SCREEN_ERROR"; actorId: string; error: string }
+  | {
+      type: "SCREEN_CLIP_FINISHED";
+      clip: { start: number; end: number; blob: Blob };
+      error?: never;
+    }
+  | { type: "SCREEN_CLIP_FINISHED"; clip?: never; error: string };
 
 export interface ScreenCaptureMixResult {
   /** Combined stream: the display video track plus (when any audio source exists) one mixed audio track. */
@@ -115,8 +129,8 @@ export const buildScreenCaptureStream = (
  * optional microphone clone. External narration is present only when the chosen tab capture
  * supplies it; captures without audio are reported through `hasAudio`.
  *
- * The blob is emitted via `SCREEN_STOPPED` and saved to disk by the app layer — it is never
- * folded into the `Recording`, so nothing in the machine's finalize join waits on it.
+ * A local recording exits via SCREEN_STOPPED. A lesson clip uses only the display
+ * video and exits via SCREEN_CLIP_FINISHED, which the take waits for.
  */
 export const screenRecordingActor = fromTypedCallback<
   ScreenRecordingEvent,
@@ -132,6 +146,14 @@ export const screenRecordingActor = fromTypedCallback<
   let started = false;
   let failed = false;
   let startedAtPerfMs = 0;
+  let clipStart = 0;
+  let clipEnd: number | undefined;
+  const reportError = (error: string) => {
+    if (disposed || failed) return;
+    failed = true;
+    if (input.clipClock) sendBack({ type: "SCREEN_CLIP_FINISHED", error });
+    else sendBack({ type: "SCREEN_ERROR", actorId: self.id, error });
+  };
   // The take's pause state, and how long the recorder has spent paused: the file's
   // real length leaves those spans out, and its duration header must too.
   let paused = false;
@@ -190,30 +212,31 @@ export const screenRecordingActor = fromTypedCallback<
     started = true;
 
     try {
-      mimeType = getSupportedRecorderMimeType(SCREEN_VIDEO_MIME_TYPES);
-      if (!mimeType) {
-        if (!disposed) {
-          sendBack({
-            type: "SCREEN_ERROR",
-            actorId: self.id,
-            error: "No supported video MIME type found",
-          });
-        }
-        cleanup();
-        return;
+      if (!displayVideoTrack || displayVideoTrack.readyState === "ended") {
+        throw new Error("Screen sharing ended before capture started");
       }
+      mimeType = getSupportedRecorderMimeType(
+        input.clipClock ? CAMERA_VIDEO_MIME_TYPES : SCREEN_VIDEO_MIME_TYPES,
+      );
+      if (!mimeType) throw new Error("No supported video MIME type found");
 
-      const mix = buildScreenCaptureStream(input.stream, input.micTrack, {
-        audioContextCtor: input.audioContextCtor,
-      });
+      // Lesson narration already has its own track. Never mux a mic or a
+      // display audio track into a clip, even if the caller supplied one.
+      const mix = input.clipClock
+        ? { stream: new MediaStream([displayVideoTrack]), audioContext: null }
+        : buildScreenCaptureStream(input.stream, input.micTrack, {
+            audioContextCtor: input.audioContextCtor,
+          });
       audioContext = mix.audioContext;
       // Reported on SCREEN_STOPPED; the host decides how to surface a silent file.
       hasAudio = mix.stream.getAudioTracks().length > 0;
 
       mediaRecorder = new MediaRecorder(mix.stream, {
         mimeType,
-        videoBitsPerSecond: SCREEN_VIDEO_BITS_PER_SECOND,
-        audioBitsPerSecond: SCREEN_AUDIO_BITS_PER_SECOND,
+        videoBitsPerSecond: input.clipClock
+          ? CLIP_VIDEO_BITS_PER_SECOND
+          : SCREEN_VIDEO_BITS_PER_SECOND,
+        ...(input.clipClock ? {} : { audioBitsPerSecond: SCREEN_AUDIO_BITS_PER_SECOND }),
       });
 
       chunks = [];
@@ -234,7 +257,8 @@ export const screenRecordingActor = fromTypedCallback<
         // MediaRecorder WebM has no Duration header (Chromium issue 642012), so players can't build a
         // seek bar. Inject the measured wall-clock length before handing the file off. MP4 already
         // carries a duration; a non-WebM/failed patch falls back to the raw blob (see fixWebmDuration).
-        const durationMs = recordedDurationMs();
+        const end = clipEnd ?? input.clipClock?.() ?? 0;
+        const durationMs = input.clipClock ? end - clipStart : recordedDurationMs();
         const finalize = mimeType.startsWith("video/webm")
           ? fixWebmDuration(rawBlob, durationMs)
           : Promise.resolve(rawBlob);
@@ -249,6 +273,14 @@ export const screenRecordingActor = fromTypedCallback<
         cleanup();
         finalize.then((blob) => {
           if (!disposed) {
+            if (input.clipClock) {
+              if (end > clipStart && blob.size > 0) {
+                sendBack({ type: "SCREEN_CLIP_FINISHED", clip: { start: clipStart, end, blob } });
+              } else {
+                reportError("The screen clip was empty");
+              }
+              return;
+            }
             sendBack({
               type: "SCREEN_STOPPED",
               actorId: self.id,
@@ -269,30 +301,21 @@ export const screenRecordingActor = fromTypedCallback<
       };
 
       mediaRecorder.onerror = (event: Event) => {
-        if (disposed || failed) return;
-        failed = true;
-        sendBack({
-          type: "SCREEN_ERROR",
-          actorId: self.id,
-          error: recorderErrorMessage(event, "Screen recording error"),
-        });
+        reportError(recorderErrorMessage(event, "Screen recording error"));
         cleanup();
       };
 
+      clipStart = input.clipClock?.() ?? 0;
       mediaRecorder.start(RECORDER_TIMESLICE_MS);
     } catch (error) {
-      if (!disposed) {
-        sendBack({
-          type: "SCREEN_ERROR",
-          actorId: self.id,
-          error: error instanceof Error ? error.message : "Failed to start screen recording",
-        });
-      }
+      reportError(error instanceof Error ? error.message : "Failed to start screen recording");
       cleanup();
     }
   };
 
   const stopRecording = () => {
+    // Stamp the request, before the asynchronous recorder flush and WebM repair.
+    clipEnd ??= input.clipClock?.();
     stopRecorderIfActive(mediaRecorder);
   };
 

@@ -9,7 +9,7 @@ import {
 } from "../shared/recordingMediaFiles";
 
 // Reading a recording in from files: a `.ne` picked or dropped together with its
-// sibling camera video and narration, paired by the names the recording declares.
+// sibling camera video, screen clips and narration, paired by the names the recording declares.
 // The editor's import picker and the URL loader's drop path both go through here.
 
 function stripExtension(filename: string): string {
@@ -120,8 +120,21 @@ export function attachCompanionMedia(
   selection: RecordingFileSelection,
 ): Recording {
   const { neFile, videoFiles, audioFiles } = selection;
+  const videos = new Map(videoFiles.map((file) => [file.name, file]));
+  const screenFiles = new Set(recording.screenClips?.map((clip) => clip.file));
+  const withClips = recording.screenClips?.length
+    ? {
+        ...recording,
+        screenClips: recording.screenClips.map((clip) => ({
+          ...clip,
+          blob: clip.file ? videos.get(clip.file) : undefined,
+        })),
+      }
+    : recording;
+  // Never pick the sole screen video as a missing camera's fallback.
+  const cameraFiles = videoFiles.filter((file) => !screenFiles.has(file.name));
   return attachCompanionAudio(
-    attachCompanionVideo(recording, videoFiles, neFile.name),
+    attachCompanionVideo(withClips, cameraFiles, neFile.name),
     audioFiles,
     neFile.name,
   );

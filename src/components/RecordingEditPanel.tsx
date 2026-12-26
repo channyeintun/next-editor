@@ -27,6 +27,7 @@ import { normalizeMediaSpans, type MediaSpan } from "../core/src/utils/mediaSpan
 import { relinkRecordingDraft } from "../storage/recordingDrafts/recordingDraftJournal";
 import { loadRecordingNarration } from "../storage/recordingSiblingMedia";
 import { formatPlaybackTime } from "../utils/formatPlaybackTime";
+import ScreenClipLane from "./ScreenClipLane";
 import HoverRing from "./hoverRing/HoverRing";
 
 type EditKind = "cut" | "mute";
@@ -313,6 +314,7 @@ export default function RecordingEditPanel({
       durationMs,
       audio: narration ? { ...narration.peaks, offsetMs: audioOffsetMs } : undefined,
       activityTimes: activityTimes(recording),
+      activitySpans: recording.screenClips,
     });
     if (suggested.length === 0) {
       setError("No stretch of dead air long enough to cut.");
@@ -379,6 +381,11 @@ export default function RecordingEditPanel({
         onPointerUp={handlePointerUp}
       >
         <canvas ref={canvasRef} className="absolute inset-0 size-full" />
+        <ScreenClipLane
+          clips={recording.screenClips}
+          duration={durationMs}
+          className="bottom-0 h-1.5"
+        />
         {edits.map((edit, index) => (
           <div
             key={`${edit.kind}-${index}`}
@@ -468,6 +475,12 @@ export default function RecordingEditPanel({
         </span>
       </div>
 
+      {recording.screenClips?.length ? (
+        <p className="mt-2 text-xs text-slate-300">
+          <span className="text-teal-300">Screen clips</span> are marked in teal. A partial cut
+          skips footage during playback. The original video still accompanies the lesson.
+        </p>
+      ) : null}
       {edits.length > 0 ? (
         <ul className="mt-2.5 flex max-h-20 flex-wrap gap-1.5 overflow-y-auto">
           {edits.map((edit, index) => (

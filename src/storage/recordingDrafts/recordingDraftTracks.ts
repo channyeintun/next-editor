@@ -1,3 +1,5 @@
+import type { ScreenClip } from "../../core/src/screenClips";
+import type { ScreenClipSession } from "../../core/src/machine/screenClipCapture";
 import {
   createEmptyRecordingTracks,
   RECORDING_TRACK_NAMES,
@@ -34,14 +36,17 @@ interface JournaledWorkspaceEvent {
   removedPaths: string[];
 }
 
+export type DraftTracks = RecordingTracks & Pick<ScreenClipSession, "screenClips">;
+
 export class RecordingDraftTrackWriter {
   private readonly cursors = new Map<string, { entries: readonly unknown[]; length: number }>();
   /** Files of the last journaled workspace event, compared by identity. */
   private workspaceFiles: Record<string, WorkspaceFile> = {};
   private slides: Slide[] | undefined;
+  private clipCount = 0;
 
   /** Records for everything `tracks` gained since the last call, and a changed deck. */
-  collect(tracks: RecordingTracks, slides?: Slide[]): RecordingDraftRecord[] {
+  collect(tracks: DraftTracks, slides?: Slide[]): RecordingDraftRecord[] {
     const records: RecordingDraftRecord[] = [];
 
     for (const track of RECORDING_TRACK_NAMES) {
@@ -70,6 +75,13 @@ export class RecordingDraftTrackWriter {
         });
       }
       this.cursors.set(track, { entries, length: entries.length });
+    }
+
+    // A clip is one complete video. Store it once with its timing, in the same
+    // transaction as the take. Retakes keep the source and journal the cuts.
+    for (const clip of tracks.screenClips?.slice(this.clipCount) ?? []) {
+      records.push({ kind: "screenClip", clip });
+      this.clipCount++;
     }
 
     if (slides && slides !== this.slides) {
@@ -105,6 +117,7 @@ export class RecordingDraftTrackWriter {
 
 export interface RebuiltDraftTracks {
   tracks: RecordingTracks;
+  screenClips?: ScreenClip[];
   slides?: Slide[];
 }
 
@@ -114,6 +127,7 @@ export function rebuildRecordingDraftTracks(
 ): RebuiltDraftTracks {
   const tracks = createEmptyRecordingTracks();
   let slides: Slide[] | undefined;
+  const screenClips: ScreenClip[] = [];
   let workspaceFiles: Record<string, WorkspaceFile> = {};
 
   const decodeWorkspaceEvent = (entry: JournaledWorkspaceEvent): WorkspaceRecordingEvent => {
@@ -128,6 +142,10 @@ export function rebuildRecordingDraftTracks(
   };
 
   for (const record of records) {
+    if (record.kind === "screenClip") {
+      screenClips.push(record.clip);
+      continue;
+    }
     if (record.kind === "slides") {
       slides = record.slides;
       continue;
@@ -146,5 +164,5 @@ export function rebuildRecordingDraftTracks(
     (tracks as unknown as Record<string, unknown[]>)[record.track] = target;
   }
 
-  return { tracks, slides };
+  return { tracks, slides, screenClips };
 }

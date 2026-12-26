@@ -3,6 +3,30 @@ import { describe, expect, it, vi } from "vite-plus/test";
 import { LIVE_PROGRESS_VARIABLE, ProgressBar } from "./ProgressBar";
 
 describe("ProgressBar", () => {
+  it("marks the screen track at the clip's actual position and labels it on hover", () => {
+    const onSeek = vi.fn<(time: number) => void>();
+    render(
+      <ProgressBar
+        progress={0}
+        duration={1_500_000}
+        currentTime={0}
+        onSeek={onSeek}
+        screenClips={[{ start: 600_000, end: 900_000 }]}
+      />,
+    );
+    const clip = screen.getByTitle("Screen clip · 10:00–15:00");
+    expect(clip.style.left).toBe("40%");
+    expect(clip.style.width).toBe("20%");
+    const bar = screen.getByRole("slider");
+    bar.getBoundingClientRect = () => ({ left: 0, width: 200 }) as DOMRect;
+    fireEvent.mouseMove(bar, { clientX: 100 });
+    expect(screen.getByText("Screen clip ·")).toBeInTheDocument();
+    fireEvent.click(bar, { clientX: 100 });
+    expect(onSeek).toHaveBeenCalledWith(750_000);
+    fireEvent.mouseMove(bar, { clientX: 120 });
+    expect(screen.queryByText("Screen clip ·")).toBeNull();
+  });
+
   it("reports the position in whole seconds, read out as times", () => {
     render(<ProgressBar progress={25} duration={296_400} currentTime={83_900} />);
     // Without onSeek the bar only reports, so it is no tab stop.

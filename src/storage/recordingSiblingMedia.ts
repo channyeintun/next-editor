@@ -97,6 +97,16 @@ export function withResolvedMediaUrls(
   }
 
   let resolved = recording;
+  if (recording.screenClips?.length) {
+    resolved = {
+      ...resolved,
+      screenClips: recording.screenClips.map((clip) => {
+        if (clip.blob || !clip.file) return clip;
+        const url = resolveSiblingUrl(encodeURIComponent(clip.file), baseUrl);
+        return url ? { ...clip, url } : clip;
+      }),
+    };
+  }
   if (recording.cameraFile && !recording.cameraUrl) {
     try {
       resolved = { ...resolved, cameraUrl: new URL(recording.cameraFile, baseUrl).toString() };
@@ -139,7 +149,7 @@ async function fetchVttFile(url: string, signal?: AbortSignal): Promise<CaptionT
 }
 
 /**
- * Resolves one declared caption file against the recording's URL, returning it
+ * Resolves one declared companion file against the recording's URL, returning it
  * only when it stays a sibling of that recording (null otherwise, or when it is
  * not a URL at all). Captions are companion files by definition, so this is
  * exactly the intended relationship — and it stops a recording naming an
@@ -147,7 +157,7 @@ async function fetchVttFile(url: string, signal?: AbortSignal): Promise<CaptionT
  * making a viewer's browser fetch an arbitrary origin. The scheme stays the
  * `.ne`'s http(s).
  */
-function resolveSiblingCaptionUrl(file: string, neUrl: string): string | null {
+function resolveSiblingUrl(file: string, neUrl: string): string | null {
   try {
     const base = new URL(neUrl);
     const resolved = new URL(file, base);
@@ -180,7 +190,7 @@ export async function fetchSiblingCaptions(
 
   const results = await Promise.allSettled(
     captionFiles
-      .map((file) => resolveSiblingCaptionUrl(file, neUrl))
+      .map((file) => resolveSiblingUrl(file, neUrl))
       .filter((url): url is string => url !== null)
       .map((url) => fetchVttFile(url, signal)),
   );
@@ -196,7 +206,7 @@ export async function fetchSiblingCaptions(
     const basenameUrl = neBasenameMediaUrl(neUrl, "vtt");
     if (
       basenameUrl &&
-      !captionFiles.some((file) => resolveSiblingCaptionUrl(file, neUrl) === basenameUrl)
+      !captionFiles.some((file) => resolveSiblingUrl(file, neUrl) === basenameUrl)
     ) {
       const track = await fetchVttFile(basenameUrl, signal);
       if (track) tracks.push(track);

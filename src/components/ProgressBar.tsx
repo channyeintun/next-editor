@@ -1,4 +1,6 @@
 import React, { type KeyboardEvent, type MouseEvent, useRef, useState, useEffect } from "react";
+import { screenClipAt, type ScreenClip } from "../core/src/screenClips";
+import ScreenClipLane from "./ScreenClipLane";
 import type { RecordingChapter } from "../core/src/types";
 import { findChapterIndexAt } from "../core/src/utils/chapters";
 import { formatPlaybackTime } from "../utils/formatPlaybackTime";
@@ -57,6 +59,7 @@ export interface ProgressBarProps {
    * Chapters to mark on the bar, and to name in the hover tooltip
    */
   chapters?: readonly RecordingChapter[];
+  screenClips?: readonly ScreenClip[];
 }
 
 /**
@@ -94,6 +97,7 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
   className = "",
   style = {},
   chapters,
+  screenClips,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   // A bar that sets the position is a slider a keyboard can reach; without onSeek it only reports.
@@ -269,7 +273,7 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
         aria-valuenow={Math.floor(Math.min(currentTime, duration) / 1000)}
         aria-valuemin={0}
         aria-valuemax={Math.floor(duration / 1000)}
-        aria-valuetext={`${formatPlaybackTime(Math.min(currentTime, duration))} of ${formatPlaybackTime(duration)}`}
+        aria-valuetext={`${formatPlaybackTime(Math.min(currentTime, duration))} of ${formatPlaybackTime(duration)}${screenClipAt(screenClips, currentTime) ? ", screen clip" : ""}`}
         aria-label="Playback progress"
       >
         <div className="next-editor-progress-bar" style={progressStyle} />
@@ -294,12 +298,14 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
               ) : null,
             )
           : null}
+        <ScreenClipLane clips={screenClips} duration={duration} className="top-full mt-1 h-[3px]" />
         <div className="next-editor-progress-thumb" style={thumbStyle} />
         {hoverFraction !== null && duration > 0 ? (
           <HoverTooltip
             fraction={hoverFraction}
             time={hoverFraction * duration}
             chapters={chapters}
+            screenClips={screenClips}
           />
         ) : null}
       </div>
@@ -311,10 +317,12 @@ function HoverTooltip({
   fraction,
   time,
   chapters,
+  screenClips,
 }: {
   fraction: number;
   time: number;
   chapters?: readonly RecordingChapter[];
+  screenClips?: readonly ScreenClip[];
 }) {
   const chapter = chapters?.length ? chapters[findChapterIndexAt(chapters, time)] : undefined;
   return (
@@ -322,6 +330,9 @@ function HoverTooltip({
       className="pointer-events-none absolute bottom-full mb-2.5 max-w-56 -translate-x-1/2 truncate rounded-md border border-slate-700 bg-[#151821] px-2 py-1 text-[11px] whitespace-nowrap text-slate-200 shadow-lg"
       style={{ left: `${Math.min(Math.max(fraction * 100, 6), 94)}%` }}
     >
+      {screenClipAt(screenClips, time) ? (
+        <span className="font-semibold text-teal-300">Screen clip · </span>
+      ) : null}
       {chapter ? <span className="font-semibold">{chapter.title} · </span> : null}
       <span className="font-mono text-slate-400">{formatPlaybackTime(time)}</span>
     </div>

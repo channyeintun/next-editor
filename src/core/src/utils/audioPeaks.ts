@@ -43,6 +43,8 @@ export interface DeadAirOptions {
   audio?: AudioPeaks & { offsetMs: number };
   /** When anything was recorded happening: an edit, a click, terminal output. */
   activityTimes: readonly number[];
+  /** Continuous activity, such as a screen demonstration without speech. */
+  activitySpans?: readonly MediaSpan[];
   /** Quiet stretches shorter than this are pauses worth keeping. */
   minimumMs?: number;
   /** How much of each quiet stretch is left in, split either side of the cut. */
@@ -81,6 +83,7 @@ export function suggestDeadAirCuts({
   durationMs,
   audio,
   activityTimes,
+  activitySpans,
   minimumMs = 3_000,
   keepMs = 600,
 }: DeadAirOptions): MediaSpan[] {
@@ -102,6 +105,10 @@ export function suggestDeadAirCuts({
   for (const time of activityTimes) {
     const step = Math.floor(time / stepMs);
     if (step >= 0 && step < steps) busy[step] = 1;
+  }
+
+  for (const { start, end } of activitySpans ?? []) {
+    busy.fill(1, Math.max(0, Math.floor(start / stepMs)), Math.ceil(end / stepMs));
   }
 
   const cuts: MediaSpan[] = [];

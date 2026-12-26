@@ -13,6 +13,7 @@ import type { ChatRecordingEvent } from "./chat";
 import type { CursorRecordingEvent, MouseCursorPosition } from "./cursor";
 import type { RECORDING_SCHEMA_VERSION } from "./utils/deltaTypes";
 import type { MediaSpan } from "./utils/mediaSpans";
+import type { ScreenClip } from "./screenClips";
 import type { AudioEdit } from "./utils/audioEditSpec";
 
 export type RecordingAudioSource = "microphone" | "external";
@@ -50,6 +51,7 @@ export type RecordingTrackKind =
   | "editor"
   | "audio"
   | "camera"
+  | "screen"
   | "cursor"
   | "preview"
   | "workspace"
@@ -156,6 +158,8 @@ export interface Recording {
    * imported file. Playback fetches the audio from here when no `audioBlob` is attached.
    */
   audioUrl?: string;
+  /** Optional, non-overlapping screen videos shown over the editor. */
+  screenClips?: ScreenClip[];
   cameraBlob?: Blob;
   cameraSource?: RecordingCameraSource;
   /** Camera warmup offset (ms) between the recording origin and the first camera frame. */

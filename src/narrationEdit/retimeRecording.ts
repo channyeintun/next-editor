@@ -5,6 +5,7 @@ import type {
   PreviewInitialDocument,
   Recording,
 } from "../core/src";
+import { editScreenClips, withScreenTrack } from "../core/src/screenClips";
 import type { RecordingTrackName } from "../core/src/machine/recordingAssembly";
 import { getRrwebReplayLead } from "../core/src/utils/previewReplayLead";
 import { buildRecordingClusters } from "../core/src/utils/recordingClusters";
@@ -239,6 +240,13 @@ export function retimeRecordingForSpanEdits(
     options.captions ??
     (hasEdits ? retimeCaptionTracks(recording.captions, sorted) : recording.captions);
 
+  const screenClips = hasEdits
+    ? editScreenClips(
+        recording.screenClips,
+        sorted.map(({ oldStart: start, oldEnd: end }) => ({ start, end })),
+        { duration, mapTime: (time) => mapTimeThroughSpanEdits(time, sorted), keepInside: true },
+      )
+    : recording.screenClips;
   const audioBlob = options.audioBlob ?? recording.audioBlob;
   const tracks = recording.tracks?.map((track) => ({
     ...track,
@@ -257,7 +265,8 @@ export function retimeRecordingForSpanEdits(
         ? buildRecordingClusters(frames, duration)
         : undefined
       : recording.clusters,
-    tracks,
+    tracks: withScreenTrack(tracks, screenClips),
+    screenClips,
     audioBlob,
     ...(options.audioBlob ? { audioUrl: undefined } : {}),
     ...(options.clearCaptionFiles ? { captionFiles: undefined } : {}),

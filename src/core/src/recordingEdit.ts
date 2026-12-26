@@ -5,6 +5,7 @@ import type {
   EditorFrame,
   Recording,
 } from "./types";
+import { editScreenClips, withScreenTrack } from "./screenClips";
 import type { PreviewDomPatchBatch, PreviewInitialDocument } from "./preview";
 import { createKeyframe, reconstructFrameAtIndex } from "./utils/frameDelta";
 import type { DeltaFrame } from "./utils/deltaTypes";
@@ -273,6 +274,10 @@ export function applyRecordingEdit(recording: Recording, edit: RecordingEdit): R
       end: mapRecordingTimeToMediaTime(cut.end, priorCameraCuts),
     })),
   ]);
+  const screenClips = editScreenClips(recording.screenClips, validCuts, {
+    duration,
+    mapTime: (time) => mapTimeThroughCuts(time, validCuts),
+  });
   const hasCamera = Boolean(recording.cameraBlob || recording.cameraUrl || recording.cameraFile);
 
   // Every track but frames is optional on Recording, so a track left out here would
@@ -318,7 +323,11 @@ export function applyRecordingEdit(recording: Recording, edit: RecordingEdit): R
     })),
     duration,
     clusters: frames.length > 0 ? buildRecordingClusters(frames, duration) : undefined,
-    tracks: recording.tracks?.map((track) => ({ ...track, durationMs: duration })),
+    screenClips,
+    tracks: withScreenTrack(
+      recording.tracks?.map((track) => ({ ...track, durationMs: duration })),
+      screenClips,
+    ),
     pendingAudioEdit: audioEdit,
     // The edited narration is a new file: it is named from its own type when saved.
     ...(audioEdit ? { audioFile: undefined, audioUrl: undefined } : {}),

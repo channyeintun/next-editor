@@ -91,6 +91,8 @@ export async function uploadLesson(
   const targets: UploadTarget[] = [{ filename: `${lessonId}.ne`, blob: files.ne }];
   if (files.audio) targets.push({ filename: files.audio.name, blob: files.audio.blob });
   if (files.camera) targets.push({ filename: files.camera.name, blob: files.camera.blob });
+  for (const screen of files.screens ?? [])
+    targets.push({ filename: screen.name, blob: screen.blob });
   targets.push(...captionTargets);
   // A new write-once name on every call (thumbnailFiles.ts), retries included:
   // an earlier attempt's thumbnail is left unreferenced, like any abandoned

@@ -185,3 +185,16 @@ describe("retimeRecording", () => {
     expect(retimed.previewPatchBatches?.[0].events?.[0].timestamp).toBe(6200);
   });
 });
+
+it("maps screen footage through a variable-length narration replacement", () => {
+  const recording = makeRecording();
+  recording.screenClips = [{ file: "demo.webm", start: 500, end: 5_000 }];
+  const retimed = retimeRecordingForSpanEdits(recording, [
+    { oldStart: 1_000, oldEnd: 3_000, newDurationMs: 4_000 },
+  ]);
+  expect(retimed.screenClips).toEqual([
+    { file: "demo.webm", start: 500, end: 1_000 },
+    { file: "demo.webm", start: 1_000, end: 5_000, rate: 0.5, offsetMs: 500 },
+    { file: "demo.webm", start: 5_000, end: 7_000, offsetMs: 2_500 },
+  ]);
+});

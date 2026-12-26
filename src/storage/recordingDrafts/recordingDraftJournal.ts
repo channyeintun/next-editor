@@ -1,4 +1,3 @@
-import type { RecordingTracks } from "../../core/src/machine/recordingAssembly";
 import type { Slide } from "../../core/src/slides";
 import {
   getRecordingDraftStore,
@@ -7,7 +6,7 @@ import {
   type RecordingDraftMeta,
   type RecordingDraftStore,
 } from "./recordingDraftStore";
-import { RecordingDraftTrackWriter } from "./recordingDraftTracks";
+import { RecordingDraftTrackWriter, type DraftTracks } from "./recordingDraftTracks";
 
 // ============================================================================
 // The draft journal of one take, and the page-wide bookkeeping around drafts.
@@ -52,11 +51,11 @@ export class RecordingDraftJournal {
   private discarded = false;
   private queue: Promise<void> = Promise.resolve();
   /** Null once the take is over: nothing reads it again, and it is the whole take. */
-  private tracks: RecordingTracks | null;
+  private tracks: DraftTracks | null;
   private readonly store: RecordingDraftStore;
 
   constructor(
-    tracks: RecordingTracks,
+    tracks: DraftTracks,
     startedAt: number,
     store: RecordingDraftStore = getRecordingDraftStore(),
   ) {
@@ -178,7 +177,7 @@ export async function listOwnedRecordingDraftIds(): Promise<Set<string>> {
 
 /** Starts a journal for a take this tab is recording, and takes ownership of its draft. */
 export function startRecordingDraftJournal(
-  tracks: RecordingTracks,
+  tracks: DraftTracks,
   startedAt: number,
 ): RecordingDraftJournal {
   const journal = new RecordingDraftJournal(tracks, startedAt);

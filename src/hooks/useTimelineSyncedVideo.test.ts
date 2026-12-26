@@ -1,7 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { useTimelineSyncedVideo } from "./useTimelineSyncedVideo";
-import type { MediaSpan } from "../../core/src/utils/mediaSpans";
 
 const editor = vi.hoisted(() => {
   const timeline = { currentTime: 0, speed: 1 };
@@ -22,7 +21,7 @@ const editor = vi.hoisted(() => {
   return { timeline, state, listeners, actor };
 });
 
-vi.mock("../../contexts/NextEditorActorContext", () => ({
+vi.mock("../contexts/NextEditorActorContext", () => ({
   NextEditorActorContext: {
     useActorRef: () => editor.actor,
     useSelector: (selector: (snapshot: unknown) => unknown) => selector(editor.actor.getSnapshot()),
@@ -45,14 +44,12 @@ function fakeVideo() {
 
 const syncVideo = (
   video: ReturnType<typeof fakeVideo>,
-  options: { cameraCuts?: MediaSpan[]; cameraStartOffsetMs?: number } = {},
+  options: Partial<Parameters<typeof useTimelineSyncedVideo>[2]> = {},
 ) =>
   renderHook(() =>
     useTimelineSyncedVideo({ current: video as unknown as HTMLVideoElement }, "blob:camera", {
-      cameraCuts: options.cameraCuts,
-      cameraStartOffsetMs: options.cameraStartOffsetMs ?? 0,
-      isVisible: true,
-      isMinimized: false,
+      startMs: 0,
+      ...options,
     }),
   );
 
@@ -82,11 +79,33 @@ const runNextFrame = () => {
 };
 
 describe("useTimelineSyncedVideo", () => {
+  it("seeks precisely within an edited screen clip, including when metadata arrives late", () => {
+    editor.timeline.currentTime = 600_100;
+    editor.timeline.speed = 1.5;
+    const video = fakeVideo();
+    const { unmount } = syncVideo(video, {
+      startMs: 600_000,
+      offsetMs: 3000,
+      rate: 0.5,
+      preciseSeek: true,
+    });
+    expect(video.playbackRate).toBe(0.75);
+    expect(video.currentTime).toBeCloseTo(3.05);
+    video.currentTime = 0;
+    video.handlers.get("loadedmetadata")?.();
+    expect(video.currentTime).toBeCloseTo(3.05);
+    editor.timeline.currentTime += 100;
+    act(() => editor.listeners.forEach((listener) => listener()));
+    expect(video.currentTime).toBeCloseTo(3.1);
+    unmount();
+    expect(video.handlers.has("loadedmetadata")).toBe(false);
+  });
+
   it("holds the paused frame on the timeline, following seeks", () => {
     editor.timeline.currentTime = 10_000;
     editor.timeline.speed = 1.5;
     const video = fakeVideo();
-    const { unmount } = syncVideo(video, { cameraStartOffsetMs: 1_000 });
+    const { unmount } = syncVideo(video, { startMs: 1_000 });
 
     // The camera started a second after the recording.
     expect(video.srcObject).toBeNull();
@@ -110,7 +129,7 @@ describe("useTimelineSyncedVideo", () => {
   it("steps over what a retake cut from the camera", () => {
     editor.timeline.currentTime = 10_000;
     const video = fakeVideo();
-    syncVideo(video, { cameraCuts: [{ start: 2_000, end: 5_000 }] });
+    syncVideo(video, { cuts: [{ start: 2_000, end: 5_000 }] });
 
     expect(video.currentTime).toBe(13);
   });

@@ -46,6 +46,21 @@ describe("isScreenCaptureSupported", () => {
 });
 
 describe("acquireDisplayStream", () => {
+  it("offers external surfaces without requesting audio for lesson clips", async () => {
+    const getDisplayMedia = vi
+      .fn<typeof navigator.mediaDevices.getDisplayMedia>()
+      .mockResolvedValue({} as MediaStream);
+    setMediaDevices({ getDisplayMedia });
+    await acquireDisplayStream(false, "lessonClip");
+    expect(getDisplayMedia).toHaveBeenCalledWith(
+      expect.objectContaining({
+        audio: false,
+        preferCurrentTab: false,
+        selfBrowserSurface: "exclude",
+      }),
+    );
+  });
+
   it("requests the current tab with the pinned capture options and the given audio flag", async () => {
     const stream = {} as MediaStream;
     const getDisplayMedia = vi

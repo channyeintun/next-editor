@@ -300,11 +300,9 @@ export const finalizeRecording = ({ context }: EditorActionArgs): EditorContextU
   const elapsedMs = Math.max(getRecordingTimestamp(context.session), 1);
   const externalDurationMs = context.audio.externalDurationMs;
   // A selected-file take never outlives its narration: AUDIO_PLAYBACK_FINISHED ends it,
-  // directly or through stoppingRecording when the camera is on. On that second path the
-  // finalizing event is CAMERA_STOPPED, CAMERA_ERROR or the 2s watchdog, so clamp to the
-  // narration length whatever event lands here. Otherwise camera-stop latency becomes a
-  // silent tail that `loadRecording` never trims, because it does not re-measure external
-  // audio. An unknown length (none reported yet) leaves the wall clock in charge.
+  // directly or through stoppingRecording when a camera or clip is active. Clamp to
+  // the narration length since the ended event may arrive late. An unknown length
+  // (none reported yet) leaves the wall clock in charge.
   const duration =
     context.audio.source === "external" &&
     typeof externalDurationMs === "number" &&
@@ -339,6 +337,7 @@ export const finalizeRecording = ({ context }: EditorActionArgs): EditorContextU
       mimeType: context.camera.mimeType,
       startOffsetMs: context.camera.startOffsetMs,
     },
+    screenClips: context.session.screenClips,
     mediaCuts: context.session.mediaCuts,
     chapters: context.session.chapters,
   });

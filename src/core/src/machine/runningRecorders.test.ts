@@ -82,6 +82,7 @@ describe("getRunningRecorders", () => {
       externalAudio: false,
       camera: false,
       screenActorId: null,
+      screenClip: false,
     });
   });
 
@@ -136,7 +137,13 @@ describe("sendToRunningRecorders", () => {
 
     // A retake's hold: the pause sends, with the narration file also rewound.
     sendToRunningRecorders(
-      { microphone: true, externalAudio: true, camera: true, screenActorId: "screen-1" },
+      {
+        microphone: true,
+        externalAudio: true,
+        camera: true,
+        screenClip: true,
+        screenActorId: "screen-1",
+      },
       enqueue,
       {
         ...PAUSE_RECORDER_SENDS,
@@ -149,6 +156,7 @@ describe("sendToRunningRecorders", () => {
       { actor: "recordingAudioPlayer", event: { type: "PAUSE" } },
       { actor: "recordingAudioPlayer", event: { type: "SEEK", timeMs: 1_000 } },
       { actor: "cameraRecorder", event: { type: "PAUSE" } },
+      { actor: "screenClipRecorder", event: { type: "PAUSE" } },
       { actor: "screen-1", event: { type: "PAUSE" } },
     ]);
   });
@@ -157,7 +165,13 @@ describe("sendToRunningRecorders", () => {
     const { sent, enqueue } = recordingEnqueue();
 
     sendToRunningRecorders(
-      { microphone: false, externalAudio: false, camera: false, screenActorId: null },
+      {
+        microphone: false,
+        externalAudio: false,
+        camera: false,
+        screenClip: false,
+        screenActorId: null,
+      },
       enqueue,
       PAUSE_RECORDER_SENDS,
     );

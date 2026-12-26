@@ -1,3 +1,4 @@
+import type { ScreenClipReference } from "../screenClipFiles";
 import { decode as msgpackDecode, encode as msgpackEncode } from "@msgpack/msgpack";
 import { Unzlib, zlibSync } from "fflate";
 import type {
@@ -175,6 +176,7 @@ export interface RecordingStreamMeta {
   audioFile?: string;
   /** Resolved/absolute URL for external audio, when known at encode time. */
   audioUrl?: string;
+  screenClips?: ScreenClipReference[];
   cameraType?: string;
   cameraSource?: RecordingCameraSource;
   cameraStartOffsetMs?: number;

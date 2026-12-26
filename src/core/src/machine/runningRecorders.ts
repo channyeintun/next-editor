@@ -1,5 +1,6 @@
 import type { EditorActionArgs, EditorMachineContext } from "./types";
 import type { AudioPlaybackEvent } from "./audioActor";
+import { SCREEN_CLIP_RECORDER } from "./screenClipCapture";
 import type { RecorderControlEvent } from "./recorderControl";
 
 // ============================================================================
@@ -21,6 +22,8 @@ export interface RunningRecorders {
   camera: boolean;
   /** The screen recorder's child id, or null when none is running. */
   screenActorId: string | null;
+  /** Includes a clip still flushing its final bytes. */
+  screenClip: boolean;
 }
 
 /** The one answer to "which recorders are running", for the machine's sends and guards. */
@@ -28,6 +31,7 @@ export const getRunningRecorders = (context: EditorMachineContext): RunningRecor
   microphone: context.audio.isRecording && context.audio.source === "microphone",
   externalAudio: context.audio.isRecording && context.audio.source === "external",
   camera: context.enableCameraRecording && context.camera.isRecording,
+  screenClip: Boolean(context.session?.screenClip),
   screenActorId: context.screen.isRecording ? context.screen.actorId : null,
 });
 
@@ -50,11 +54,12 @@ export interface RecorderSends {
   externalAudio?: AudioPlaybackEvent | readonly AudioPlaybackEvent[];
   camera?: RecorderControlEvent;
   screen?: RecorderControlEvent;
+  screenClip?: RecorderControlEvent;
 }
 
 /**
  * Sends each running recorder its event, always in the order microphone, narration
- * file, camera, screen. A recorder that is not running is sent nothing.
+ * file, camera, lesson clip, local screen. A recorder that is not running is sent nothing.
  */
 export function sendToRunningRecorders(
   running: RunningRecorders,
@@ -73,6 +78,9 @@ export function sendToRunningRecorders(
   if (running.camera && sends.camera) {
     enqueue.sendTo("cameraRecorder", sends.camera);
   }
+  if (running.screenClip && sends.screenClip) {
+    enqueue.sendTo(SCREEN_CLIP_RECORDER, sends.screenClip);
+  }
   if (running.screenActorId && sends.screen) {
     enqueue.sendTo(running.screenActorId, sends.screen);
   }
@@ -89,6 +97,7 @@ export const PAUSE_RECORDER_SENDS: RecorderSends = {
   externalAudio: { type: "PAUSE" },
   camera: { type: "PAUSE" },
   screen: { type: "PAUSE" },
+  screenClip: { type: "PAUSE" },
 };
 
 type RecorderSendArgs = EditorActionArgs & { enqueue: RecorderSendEnqueue };
@@ -103,14 +112,16 @@ export const resumeRecordingMedia = ({ context, enqueue }: RecorderSendArgs): vo
     externalAudio: { type: "PLAY" },
     camera: { type: "RESUME" },
     screen: { type: "RESUME" },
+    screenClip: { type: "RESUME" },
   });
 };
 
-/** Asks the microphone and camera for their files; stoppingRecording waits for them. */
+/** Asks the microphone, camera and lesson clip for their files; stoppingRecording waits for them. */
 export const stopRecordingMedia = ({ context, enqueue }: RecorderSendArgs): void => {
   sendToRunningRecorders(getRunningRecorders(context), enqueue, {
     microphone: { type: "STOP" },
     camera: { type: "STOP" },
+    screenClip: { type: "STOP" },
   });
 };
 
