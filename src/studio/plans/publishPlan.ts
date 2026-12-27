@@ -49,8 +49,16 @@ export interface PublishPlanInput {
   live: { index: PublishedScriptIndex; text: string } | null;
   /** Whether a slug may leave the live index. */
   allowRemovals: boolean;
+  /** A scoped publish preserves unrelated entries, including any existing defaults. */
+  course?: string | null;
   /** The lessons the studio opens on: each must be there, in its voice's language. */
   defaultLessons: readonly DefaultLesson[];
+}
+
+/** Whether a lesson slug belongs to the given course prefix (e.g. "life-mastery"). */
+export function matchesCourse(slug: string, course: string): boolean {
+  const prefix = course.endsWith("-") ? course : `${course}-`;
+  return slug === course || slug.startsWith(prefix);
 }
 
 /** The lessons that differ between a live index (or none) and the next one. */
@@ -74,7 +82,7 @@ export function lessonChanges(
 }
 
 export function planPublish(input: PublishPlanInput): PublishPlan {
-  const { next, live, allowRemovals, defaultLessons } = input;
+  const { next, live, allowRemovals, defaultLessons, course } = input;
   const changes = lessonChanges(next, live?.index ?? null);
   const refusals: string[] = [];
 
@@ -86,6 +94,15 @@ export function planPublish(input: PublishPlanInput): PublishPlan {
   for (const { slug, language } of defaultLessons) {
     const entry = next.lessons[slug];
     if (!entry) {
+      // An index built one course at a time may never have included the
+      // other courses' defaults. Still protect every default already live.
+      if (
+        course &&
+        !matchesCourse(slug, course) &&
+        !Object.hasOwn(live?.index.lessons ?? {}, slug)
+      ) {
+        continue;
+      }
       refusals.push(`the studio opens on "${slug}" for ${language} narration, and it is missing`);
       continue;
     }

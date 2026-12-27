@@ -27,8 +27,9 @@
 // out. The live index is the only record of what was published (there is no
 // ledger on this machine): objects whose ids it names are in the bucket, since
 // objects are never rewritten or deleted. Its `source` is the commit it was
-// built from, and a publish refuses unless that commit is an ancestor of HEAD,
-// so a stale checkout or a second machine cannot roll lessons back.
+// built from. A publish requires that commit in HEAD's history. Only when
+// adding an entirely new course after a history rewrite may an ancestor
+// with exactly the same repository tree stand in for the old commit.
 //
 // Every script is validated with the schema in this checkout's working tree
 // (YAML, schema, file name equals lesson.slug, the studio's default lessons
@@ -52,6 +53,7 @@ import {
   lessonChanges,
   lessonScriptReaderFiles,
   liveIndexMovedProblem,
+  matchesCourse,
   planPublish,
 } from "../src/studio/plans/publishPlan.ts";
 import {
@@ -125,6 +127,25 @@ function isAncestor(cwd: string, ancestor: string, commit: string): boolean | nu
   return result.status === 0 ? true : result.status === 1 ? false : null;
 }
 
+/** Recover a rewritten source only for a course that cannot replace any live entry. */
+function rewrittenCourseBase(
+  cwd: string,
+  live: PublishedScriptIndex,
+  head: string,
+  course: string | null,
+): string | null {
+  if (!course || Object.keys(live.lessons).some((slug) => matchesCourse(slug, course))) return null;
+  if (!/^[a-f0-9]{40}$/.test(live.source)) return null;
+  const tree = git(cwd, ["rev-parse", `${live.source}^{tree}`])
+    .toString()
+    .trim();
+  const match = git(cwd, ["log", "--format=%T %H", head])
+    .toString()
+    .split("\n")
+    .find((line) => line.startsWith(`${tree} `));
+  return match?.split(" ")[1] ?? null;
+}
+
 function scriptsCheckout(): ScriptsCheckout {
   const dir = lessonScriptsDir();
   const [top, prefix] = git(dir, ["rev-parse", "--show-toplevel", "--show-prefix"])
@@ -167,12 +188,6 @@ function headScripts(checkout: ScriptsCheckout): { name: string; bytes: Uint8Arr
     at = start + Number(size) + 1;
     return { name: item.name, bytes };
   });
-}
-
-/** Whether a lesson slug belongs to the given course prefix (e.g. "life-mastery"). */
-function matchesCourse(slug: string, course: string): boolean {
-  const prefix = course.endsWith("-") ? course : `${course}-`;
-  return slug === course || slug.startsWith(prefix);
 }
 
 /** The index HEAD's scripts make, and every file that cannot be in it, with the reason. */
@@ -446,7 +461,13 @@ async function publish(args: string[]): Promise<number> {
 
   const live = liveIndex(destination);
   const ancestor = live ? isAncestor(checkout.top, live.index.source, head) : null;
-  if (live && ancestor !== true) {
+  const rewritten =
+    live && ancestor === false ? rewrittenCourseBase(checkout.top, live.index, head, course) : null;
+  if (rewritten && live) {
+    console.warn(
+      `Adding a new course: live source ${live.index.source} has the same tree as ancestor ${rewritten}`,
+    );
+  } else if (live && ancestor !== true) {
     refusals.push(
       ancestor === false
         ? `the live index was built from ${live.index.source}, which is not an ancestor of HEAD: publishing would roll lessons back`
@@ -475,10 +496,8 @@ async function publish(args: string[]): Promise<number> {
     next: index,
     live,
     allowRemovals,
-    defaultLessons:
-      course && !live
-        ? STUDIO_DEFAULT_LESSONS.filter((lesson) => matchesCourse(lesson.slug, course))
-        : STUDIO_DEFAULT_LESSONS,
+    course,
+    defaultLessons: STUDIO_DEFAULT_LESSONS,
   });
   refusals.push(...plan.refusals);
   const scope = course
@@ -489,7 +508,7 @@ async function publish(args: string[]): Promise<number> {
       `${plan.added.length} added, ${plan.changed.length} changed, ${plan.removed.length} removed`,
   );
   // Compared only with a commit this checkout knows and that HEAD descends from.
-  const liveSource = live && ancestor === true ? live.index.source : null;
+  const liveSource = live && ancestor === true ? live.index.source : rewritten;
   for (const warning of readerWarnings(checkout, liveSource)) {
     console.warn(`warning: ${warning}`);
   }

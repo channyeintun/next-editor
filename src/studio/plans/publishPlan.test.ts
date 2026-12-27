@@ -112,6 +112,35 @@ describe("planPublish", () => {
     );
   });
 
+  it("can add a second course when unrelated defaults were never published", () => {
+    const first = index("c1", { "first-01": entry("1") });
+    const next = index("c2", { ...first.lessons, "second-01": entry("2") });
+    const input = { next, live: liveOf(first), defaultLessons: DEFAULTS, allowRemovals: false };
+    expect(planPublish({ ...input, course: "second" })).toMatchObject({
+      refusals: [],
+      added: ["second-01"],
+      changed: [],
+      removed: [],
+      puts: [id("2")],
+    });
+    expect(planPublish(input).refusals).toHaveLength(2);
+    expect(planPublish({ ...input, course: "english" }).refusals).toHaveLength(1);
+  });
+
+  it("still protects existing and in-course defaults on a scoped publish", () => {
+    const input = {
+      course: "go",
+      live: liveOf(index("c1", { burmese: base.burmese })),
+      next: index("c2", { "go-other": entry("2") }),
+      defaultLessons: [...DEFAULTS, { slug: "go-first", language: "en" } as const],
+      allowRemovals: true,
+    };
+    expect(planPublish(input).refusals).toEqual([
+      expect.stringContaining('"burmese"'),
+      expect.stringContaining('"go-first"'),
+    ]);
+  });
+
   it("does not take an inherited member for a lesson", () => {
     const lessons = Object.create(null) as Record<string, PublishedScriptEntry>;
     Object.assign(lessons, base, { constructor: entry("6") });
