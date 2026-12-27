@@ -33,11 +33,18 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    result:
-      status: success
-      output: |
-        ထီပေါက်ပြီ True
-        ဆုရပြီ False
+    results:
+      run:
+        status: success
+        output: |
+          ထီပေါက်ပြီ True
+          ဆုရပြီ False
+      rerun:
+        status: success
+        output: |
+          ထီပေါက်ပြီ True
+          ဆုရပြီ False
+          ထီပေါက်တာ မဟုတ်ပါ True
 scenes:
   - id: page-1
     chapter: စာသားကနေ ဂဏန်းတွေဆီ
@@ -67,7 +74,7 @@ scenes:
         x: 0.5
         y: 1
   - id: page-2
-    narration: လေ့ကျင့်နေရင်း loss ကျလာရင် ဝမ်းသာရမလား။ စာဟောင်းတွေကို အလွတ်ကျက်မိတာလည်း ဖြစ်နိုင်တယ်။ အဲဒါကို ခွဲနိုင်ဖို့ ဘယ်ကိန်းပြောင်းသလဲ၊ ဘာနဲ့ပြန်စစ်မလဲဆိုတာ အစကတည်းက မေးထားပါ။ ပုံထဲက ဂဏန်းတွေကို ချတွက်ပြီးမှ Python နဲ့ တိုက်ကြည့်ရအောင်။
+    narration: လေ့ကျင့်နေရင်း loss ကျလာရင် ဝမ်းသာရမလား။ စာဟောင်းတွေကို အလွတ်ကျက်မိတာလည်း ဖြစ်နိုင်တယ်။ တကယ်ခွဲတတ်သလား သိချင်ရင် မမြင်ဖူးသေးတဲ့ စာအသစ်တွေနဲ့ စစ်ကြည့်ရမယ်။ အရင်ဆုံး လူက ရေးပေးတဲ့ စည်းမျဉ်းတစ်ခုကို စာအသစ်နဲ့ စမ်းကြည့်ရအောင်။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၂
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=2
@@ -178,25 +185,72 @@ scenes:
         target:
           text: ဆုရပြီ False
   - id: practice
-    chapter: ကိုယ်တိုင် ပြောင်းစမ်းပါ
+    chapter: ရိုးရိုးစာကို ဘာလို့ spam လို့ မှားသတ်မှတ်သလဲ
     narration: |-
-      ခဏရပ်ပြီး ဒုတိယစာကို ထီပေါက်တာ မဟုတ်ပါလို့ ပြောင်းရေးပြီး Run နှိပ်ကြည့်ပါ။
-      [[mark:answer]] ငြင်းထားတဲ့စာပါ အပိတ်ခံရမယ်။ ဒီအမှားကို ပြင်ဖို့ လူက စည်းမျဉ်းပြင်မလား၊ မှန်မှားတပ်ထားတဲ့ ဥပမာတွေနဲ့ သင်ပေးမလားဆိုတာ ခွဲနိုင်ပြီ။
+      သူငယ်ချင်းက ထီပေါက်လားလို့ မေးတယ်။ ကိုယ်က ထီပေါက်တာ မဟုတ်ပါလို့ ပြန်ဖြေတယ်။ ဒီစာကိုပါ spam လို့ သတ်မှတ်မလား။
+      [[mark:try]] ခဏရပ်ပြီး ဆုရပြီ ဆိုတဲ့စာနောက်မှာ ကော်မာခံ၊ ထီပေါက်တာ မဟုတ်ပါ ဆိုတဲ့စာကို ထည့်ပြီး Run နှိပ်ကြည့်ပါ။
+      [[mark:add-message]] တတိယစာကို ထည့်လိုက်ပြီ။ ပထမစာနဲ့ ဒီစာမှာ အဓိပ္ပာယ်က ပြောင်းပြန်ပဲနော်။
+      [[mark:run-again]] သုံးစောင်လုံးကို ပြန်စစ်ကြည့်မယ်။
+      [[mark:false-positive]] နောက်ဆုံးကြောင်းမှာလည်း True ထွက်တယ်။ သူငယ်ချင်းဆီ ပြန်ပို့တဲ့ ရိုးရိုးစာကို spam လို့ မှားသတ်မှတ်လိုက်တာပါ။ ဒါကို false positive လို့ ခေါ်တယ်။
+      [[mark:why]] ထီပေါက် ဆိုတဲ့ စာလုံးတွဲ ပါတာနဲ့ ဒီစည်းမျဉ်းက True လို့ ဖြေတယ်။ နောက်က မဟုတ်ပါ ဆိုတာကို ထည့်မစဉ်းစားဘူး။
+      [[mark:recap]] ဒီကုဒ်မှာ spam ခွဲဖို့ စည်းမျဉ်းကို လူက ရေးပေးတယ်။ ဥပမာတွေနဲ့ သင်ပေးတဲ့အခါမှာတော့ လူက ဘယ်စာက spam၊ ဘယ်စာက ရိုးရိုးစာလဲဆိုတာ ခွဲပြပေးတယ်။ စက်က အဲဒီဥပမာတွေကနေ စာအသစ်ကို ဘယ်လိုခွဲရမလဲဆိုတာ သင်ယူတယ်။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁–၄
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=1
+      - title: Python · Membership test operations
+        url: https://docs.python.org/3/reference/expressions.html#membership-test-operations
+      - title: Google Machine Learning Glossary · False positive
+        url: https://developers.google.com/machine-learning/glossary#false-positive-fp
     actions:
-      - id: expand
+      - id: collapse
         type: runtime.collapseDock
         at:
           scene: start
-      - id: change
+      - id: insertion-point
         type: editor.select
         at:
-          afterAction: expand
+          mark: try
         target:
           file: main.py
           text: '"ဆုရပြီ"'
+      - id: add-message
+        type: editor.type
+        at:
+          mark: add-message
+        target:
+          file: main.py
+          after: '"ဆုရပြီ"'
+        text: ', "ထီပေါက်တာ မဟုတ်ပါ"'
+        cadence: block
+      - id: verify-messages
+        type: expect.file
+        at:
+          afterAction: add-message
+        path: main.py
+        contains: 'messages = ["ထီပေါက်ပြီ", "ဆုရပြီ", "ထီပေါက်တာ မဟုတ်ပါ"]'
+      - id: rerun
+        type: runtime.run
+        at:
+          mark: run-again
+        timeoutMs: 15000
+      - id: verify-false-positive
+        type: expect.output
+        at:
+          afterAction: rerun
+        contains: ထီပေါက်တာ မဟုတ်ပါ True
+      - id: false-positive
+        type: console.point
+        at:
+          mark: false-positive
+        target:
+          text: ထီပေါက်တာ မဟုတ်ပါ True
+      - id: show-rule
+        type: editor.select
+        at:
+          mark: why
+        target:
+          file: main.py
+          text: '"ထီပေါက်" in message'
 checks:
   - type: timing.p95Ms
     max: 300
