@@ -14,14 +14,228 @@ lesson:
 
         from math import exp
 
-        scores = [4, 3, 1.5, 0.5]
-        cutoff = 0.9
-        for t in [0.5, 1, 2]:
-            weights = [exp(x / t) for x in scores]
-            p = [w / sum(weights) for w in weights]
-            # အမှတ်များရာကနေ စီထားပြီးသားပါ။
-            k = next(i for i in range(1, 5) if sum(p[:i]) >= cutoff)
-            print(t, "top %", round(p[0]*100, 1), "choices", k)
+        cities = ["နေပြည်တော်", "ရန်ကုန်", "မန္တလေး", "ပုဂံ"]
+        logits = [4.0, 3.0, 1.5, 0.5]
+        top_p = 0.9
+
+        for temp in [0.5, 1.0, 2.0]:
+            exps = [exp(score / temp) for score in logits]
+            probs = [val / sum(exps) for val in exps]
+            kept = next(i for i in range(1, 5) if sum(probs[:i]) >= top_p)
+            p1, p2 = round(probs[0] * 100, 1), round(probs[1] * 100, 1)
+            print(f"T={temp} {cities[0]} {p1}% {cities[1]} {p2}% kept={kept}")
+  slides:
+    - id: opening
+      contentType: html
+      name: တစ်ခွန်းတည်း မေးတာ ဘာလို့ အဖြေကွဲသလဲ
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:9vh;left:8vw;font:700 1.6vw system-ui,sans-serif;letter-spacing:.12em;color:#79f3c4}.title{position:absolute;top:19vh;left:8vw;width:84vw;font-size:3.8vw;line-height:1.5;font-weight:800}.sub{position:absolute;top:39vh;left:8vw;width:84vw;font-size:1.95vw;line-height:1.6;color:#cbd8f7}.card{position:absolute;top:54vh;height:26vh;width:39vw;border-radius:1.4vw;padding:2.4vh 2.4vw;border:.22vw solid}.c1{left:8vw;background:#162d68;border-color:#79f3c4}.c2{left:53vw;background:#1b2c5c;border-color:#ffda49}.ch{font:800 2.05vw system-ui,"Noto Sans Myanmar",sans-serif;margin-bottom:1.2vh}.c1 .ch{color:#79f3c4}.c2 .ch{color:#ffda49}.cb{font-size:1.68vw;line-height:1.55;color:#f4f7ff}.foot{position:absolute;bottom:6vh;left:8vw;font:600 1.35vw system-ui,sans-serif;letter-spacing:.08em;color:#9eb3e3}</style><main class="sd"><div class="tag">AI A SHALLOW DIVE &nbsp;·&nbsp; LESSON 14</div><div class="title">တစ်ခွန်းတည်း မေးတာ<br>ဘာလို့ အဖြေကွဲသွားသလဲ</div><div class="sub">“မြန်မာနိုင်ငံရဲ့ မြို့တော်က ဘယ်မြို့လဲ” — အစကနေ အဆုံးထိ Model ဘယ်လို ဖြေထုတ်သလဲ</div><div class="card c1"><div class="ch">Sampling · တစ်လုံးချင်း ရွေး</div><div class="cb">အဖြေတစ်ခုလုံး တစ်ခါတည်း မထုတ် · ဖြစ်နိုင်ခြေအလိုက် token တစ်လုံးချင်း ကံစမ်းရွေး</div></div><div class="card c2"><div class="ch">Hallucination · ယုံကြည်မှုနဲ့ မှား</div><div class="cb">ပထမ token တစ်လုံး လွဲသွားတာနဲ့ ကျန်စာကြောင်းတစ်ခုလုံး ချောချောမွေ့မွေ့ လွဲသွားနိုင်</div></div><div class="foot">INTRODUCTION TO AI — A SHALLOW DIVE &nbsp;/&nbsp; CHAPTER 14</div></main>'
+    - id: hallucination-story
+      contentType: html
+      name: ရန်ကုန် ဥပမာနဲ့ Hallucination
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:7vh;left:8vw;font:700 1.5vw system-ui,sans-serif;letter-spacing:.12em;color:#79f3c4}.title{position:absolute;top:13vh;left:8vw;width:84vw;font-size:3.1vw;font-weight:800;line-height:1.45}.row{position:absolute;left:8vw;width:84vw;height:18.5vh;border-radius:1.2vw;padding:2.1vh 2.5vw;background:#162b61;border-left:.6vw solid}.r1{top:26.5vh;border-color:#ffda49}.r2{top:49vh;border-color:#ff7b72}.r3{top:71.5vh;border-color:#79f3c4}.rh{font:800 1.95vw system-ui,"Noto Sans Myanmar",sans-serif;margin-bottom:.9vh}.r1 .rh{color:#ffda49}.r2 .rh{color:#ff9b94}.r3 .rh{color:#79f3c4}.rb{font-size:1.68vw;line-height:1.5;color:#eef3ff}</style><main class="sd"><div class="tag">CHAPTER 14 &nbsp;·&nbsp; HALLUCINATION &amp; RAG</div><div class="title">ဘာလို့ “ရန်ကုန်” လို့ ယုံကြည်မှုအပြည့်နဲ့ မှားဖြေနိုင်သလဲ</div><div class="row r1"><div class="rh">2005 အထိ ရန်ကုန် · Training Data ထဲ များနေတယ်</div><div class="rb">“မြန်မာနိုင်ငံရဲ့ မြို့တော် ရန်ကုန်” စာသားတွေ များလို့ 24.9% ရပြီး 4 ကြိမ်မှာ 1 ကြိမ်လောက် ကျနိုင်</div></div><div class="row r2"><div class="rh">Hallucination · ပထမ Token လွဲတာနဲ့ တစ်ကြောင်းလုံး လွဲ</div><div class="rb">“ရန်ကုန်” ကို ရွေးမိတာနဲ့ ကျန်စာကြောင်းကို ချောချောမွေ့မွေ့ ဆက်ရေး · လေသံက သေချာမှုကို မပြ</div></div><div class="row r3"><div class="rh">Temperature လျှော့ရုံနဲ့ မလုံလောက် · RAG လိုတယ်</div><div class="rb">ဖြစ်နိုင်ခြေ မြင့်တာ ≠ အမှန် · ယုံကြည်ရတဲ့ စာရွက်စာတမ်းကို Prompt ထဲ တွဲပေးတဲ့ RAG နဲ့ စစ်</div></div></main>'
+    - id: recap
+      contentType: html
+      name: ပြန်ချုပ်ရရင်
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:10vh;left:8vw;font:700 1.6vw system-ui,sans-serif;letter-spacing:.12em;color:#ffda49}.box{position:absolute;top:22vh;left:8vw;width:84vw;height:40vh;border-radius:1.6vw;background:#162b61;border:.22vw solid #ffda49;padding:4vh 3.5vw;display:flex;flex-direction:column;justify-content:center;gap:2.8vh}.line{font-size:2.4vw;line-height:1.6;font-weight:700}.a{color:#79f3c4}.b{color:#ffda49}.next{position:absolute;top:70vh;left:8vw;width:84vw;padding:2.6vh 2.8vw;border-radius:1.2vw;background:#122554;border:.16vw solid #3c5ba9;font-size:1.85vw;line-height:1.55;color:#d6e2ff}.nl{color:#79f3c4;font-weight:800;margin-right:1vw}</style><main class="sd"><div class="tag">LESSON 14 &nbsp;·&nbsp; TAKEAWAY</div><div class="box"><div class="line"><span class="a">Logits → ÷ Temp → Softmax → Top-K / Top-P</span> — တစ်လုံးချင်း ရွေးပြီး ပြန်ပတ်</div><div class="line"><span class="b">Probability ≠ Truth</span> — Hallucination ကို ကာကွယ်ဖို့ RAG နဲ့ မူရင်း ပြန်စစ်</div></div><div class="next"><span class="nl">NEXT 15</span>7 ဘီလီယံဆိုတာ ဖိုင်အရွယ်လား — Model အရွယ်အစားနဲ့ Memory လိုအပ်ချက်</div></main>'
+  whiteboardAssets:
+    - {
+        id: g-title,
+        kind: text,
+        x: 260,
+        y: 155,
+        width: 830,
+        height: 48,
+        text: "Text Generation Loop · တစ်လုံးချင်း ထုတ်",
+        strokeColor: "#1e1e1e",
+        fontSize: 36,
+      }
+    - {
+        id: s-soft,
+        kind: text,
+        x: 660,
+        y: 208,
+        width: 432,
+        height: 36,
+        align: center,
+        text: "÷ Temp → Softmax → Top-K/P",
+        strokeColor: "#f08c00",
+        fontSize: 28,
+      }
+    - {
+        id: b-in,
+        kind: rectangle,
+        x: 255,
+        y: 250,
+        width: 215,
+        height: 84,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: t-in,
+        kind: text,
+        x: 255,
+        y: 274,
+        width: 215,
+        height: 36,
+        align: center,
+        text: "Prompt+Chat",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: a1,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 475,
+        y: 274,
+        width: 34,
+        height: 36,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: b-xf,
+        kind: rectangle,
+        x: 514,
+        y: 250,
+        width: 210,
+        height: 84,
+        rounded: true,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: t-xf,
+        kind: text,
+        x: 514,
+        y: 274,
+        width: 210,
+        height: 36,
+        align: center,
+        text: "Transformer",
+        strokeColor: "#6741d9",
+        fontSize: 28,
+      }
+    - {
+        id: a2,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 729,
+        y: 274,
+        width: 34,
+        height: 36,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: b-lg,
+        kind: rectangle,
+        x: 768,
+        y: 250,
+        width: 125,
+        height: 84,
+        rounded: true,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: t-lg,
+        kind: text,
+        x: 768,
+        y: 274,
+        width: 125,
+        height: 36,
+        align: center,
+        text: "Logits",
+        strokeColor: "#f08c00",
+        fontSize: 28,
+      }
+    - {
+        id: a3,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 898,
+        y: 274,
+        width: 34,
+        height: 36,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: b-sp,
+        kind: rectangle,
+        x: 937,
+        y: 250,
+        width: 155,
+        height: 84,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: t-sp,
+        kind: text,
+        x: 937,
+        y: 274,
+        width: 155,
+        height: 36,
+        align: center,
+        text: "Sample",
+        strokeColor: "#2f9e44",
+        fontSize: 28,
+      }
+    - {
+        id: s-tok,
+        kind: text,
+        x: 880,
+        y: 342,
+        width: 214,
+        height: 36,
+        align: center,
+        text: "+ 1 token",
+        strokeColor: "#2f9e44",
+        fontSize: 28,
+      }
+    - {
+        id: loop-arc,
+        kind: freedraw,
+        stroke: arrow-arc-left,
+        x: 360,
+        y: 382,
+        width: 650,
+        height: 110,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: loop-lbl,
+        kind: text,
+        x: 370,
+        y: 496,
+        width: 630,
+        height: 36,
+        align: center,
+        text: "အဝင်နောက်မှာ ကပ်ပြီး ပြန်ပတ် (KV Cache)",
+        strokeColor: "#2f9e44",
+        fontSize: 28,
+      }
+    - {
+        id: eos-box,
+        kind: rectangle,
+        x: 275,
+        y: 550,
+        width: 800,
+        height: 74,
+        rounded: true,
+        strokeStyle: dashed,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: eos-txt,
+        kind: text,
+        x: 275,
+        y: 570,
+        width: 800,
+        height: 36,
+        align: center,
+        text: "ရပ်မည့်အချိန်: EOS token သို့ max_new_tokens",
+        strokeColor: "#e03131",
+        fontSize: 28,
+      }
   pdf:
     asset: Introduction-to-AI-A-Shallow-Dive-MM.pdf
     sha256: 5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c
@@ -37,139 +251,260 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    result:
-      status: success
-      output: |
-        0.5 top % 87.5 choices 2
-        1 top % 67.6 choices 2
-        2 top % 48.4 choices 3
+    results:
+      run:
+        status: success
+        output: |
+          T=0.5 နေပြည်တော် 87.5% ရန်ကုန် 11.8% kept=2
+          T=1.0 နေပြည်တော် 67.6% ရန်ကုန် 24.9% kept=2
+          T=2.0 နေပြည်တော် 48.4% ရန်ကုန် 29.3% kept=3
+      rerun:
+        status: success
+        output: |
+          T=0.5 နေပြည်တော် 87.5% ရန်ကုန် 11.8% kept=1
+          T=1.0 နေပြည်တော် 67.6% ရန်ကုန် 24.9% kept=2
+          T=2.0 နေပြည်တော် 48.4% ရန်ကုန် 29.3% kept=3
 scenes:
-  - id: page-33
-    chapter: မေးခွန်းကနေ နောက်တစ်လုံးဆီ
+  - id: hook-different-answers
+    chapter: တစ်ခွန်းတည်း မေးတာ ဘာလို့ အဖြေကွဲသလဲ
     narration: |-
-      မြန်မာနိုင်ငံရဲ့ မြို့တော်ကို နှစ်ခါမေးရင် တစ်ခါတလေ အဖြေနှစ်မျိုး ထွက်နိုင်တယ်။ မြားအတိုင်း လိုက်ကြည့်မယ်။ မေးခွန်းက ဘယ်သူ့စကားလဲ၊ ဘယ်ကစပြီး ပြန်ဖြေရမလဲဆိုတာ chat template က ထည့်ပေးတယ်။
-      [[mark:p33-2]] စာကို token ခွဲ၊ ID ကနေ embedding ရှာ၊ block တွေ ဖြတ်ပြီး နောက်ဆုံးနေရာက vector ကို LM head ထဲ ပို့တယ်။ အခုရတာက နောက်တစ်နေရာစာ အမှတ်တွေပါ။ အဖြေတစ်ကြောင်းလုံး မရသေးဘူး။
-      [[mark:p33-3]] အမှတ်တွေကို ဖြစ်နိုင်ခြေပြောင်း၊ တစ်လုံးရွေးပြီး အဝင်နောက်မှာ ကပ်တယ်။ အခုရွေးတာက နောက်တစ်လုံးရဲ့ အခြေအနေဖြစ်သွားတယ်။ KV cache ပြန်သုံးရင်း အဆုံးအမှတ် EOS ရရင်ဖြစ်ဖြစ်၊ သတ်မှတ်ထားတဲ့ အရေအတွက် ပြည့်ရင်ဖြစ်ဖြစ် ရပ်မယ်။
+      မြန်မာနိုင်ငံရဲ့ မြို့တော်က ဘယ်မြို့လဲ လို့ AI ကို တစ်ခွန်းတည်း နှစ်ခါ မေးတဲ့အခါ တစ်ခါတလေ အဖြေနှစ်မျိုး ကွဲထွက်လာတာ ကြုံဖူးတယ်မဟုတ်လား။ ပြီးခဲ့တဲ့ သင်ခန်းစာတွေမှာ အစိတ်အပိုင်းအားလုံး သိသွားပြီဆိုတော့ အခု မေးခွန်းတစ်ခုကနေ အဖြေတစ်ခု ဘယ်လို ထွက်လာသလဲ အစအဆုံး လိုက်ကြည့်ကြရအောင်။
+      [[mark:pt-samp]] အကြောင်းရင်းက model ဟာ အဖြေတစ်ကြောင်းလုံးကို တစ်ခါတည်း ထုတ်တာ မဟုတ်ဘဲ၊ ဖြစ်နိုင်ခြေတွေပေါ် မူတည်ပြီး token တစ်လုံးချင်း ကံစမ်းရွေးယူတဲ့ sampling လုပ်နေလို့ပါ။
+      [[mark:pt-hallu]] ပြီးတော့ အဲဒီ ပထမ token တစ်လုံး လွဲသွားတာနဲ့ ကျန်တဲ့ စာကြောင်းတစ်ခုလုံး ယုံကြည်မှုအပြည့်နဲ့ ချောချောမွေ့မွေ့ လွဲသွားတတ်တဲ့ hallucination လည်း ဒီအဆင့်ကနေ ပေါ်လာတာ ဖြစ်ပါတယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၃–၃၄
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=33
+    actions:
+      - id: show-opening
+        type: slide.show
+        at: { scene: start }
+        slideId: opening
+      - id: point-samp
+        type: slide.point
+        at: { mark: pt-samp }
+        target: { x: 0.22, y: 0.77 }
+      - id: point-hallu
+        type: slide.point
+        at: { mark: pt-hallu }
+        target: { x: 0.68, y: 0.77 }
+
+  - id: board-gen-loop
+    chapter: စာထုတ်ခြင်း သံသရာ
+    narration: |-
+      ကဲ၊ မေးခွန်းတစ်ခု ရိုက်ထည့်လိုက်တဲ့အချိန်ကနေ အဖြေပြီးသွားတဲ့အထိ model အထဲမှာ ဘယ်လို လည်ပတ်သလဲ whiteboard ပေါ်မှာ ဆွဲကြည့်ရအောင်။
+      [[mark:wb-forward]] ပထမဆုံး prompt ကို role tag တွေ ပါတဲ့ chat template ထဲ ထုပ်ပိုးပြီး tokenizer၊ embedding နဲ့ Transformer အလွှာတွေ ဖြတ်ပါတယ်။ နောက်ဆုံး token vector ကို LM head က vocabulary တိုင်းအတွက် အမှတ်တွေဖြစ်တဲ့ logits အဖြစ် ပြောင်းပေးပါတယ်။
+      [[mark:wb-sample]] အဲဒီ logits ကို temperature နဲ့ စားပြီး softmax နဲ့ ဖြစ်နိုင်ခြေ ပြောင်းကာ top-k သို့ top-p နဲ့ စစ်ထုတ်ပြီး sampling လုပ်ကာ token အသစ် တစ်လုံး ရွေးထုတ်ပါတယ်။
+      [[mark:wb-loop]] ပြီးတာနဲ့ အောက်က အစိမ်းရောင်မြားအတိုင်း အဲဒီ token ကို အဝင်နောက်မှာ ပြန်ကပ်ပြီး KV cache သုံးကာ ပြန်ပတ်ပါတယ်။ EOS token ထွက်လာရင် သို့ max new tokens ပြည့်ရင် ရပ်လိုက်ပါတယ်။
+      [[mark:wb-point-in]] ဒီတော့ အဝင်နောက်မှာ တစ်လုံးချင်း ကပ်ပြီး ပြန်ပတ်နေတာကြောင့် ပထမတစ်လုံး ဘာရွေးလိုက်သလဲဆိုတာ နောက်တစ်ကြောင်းလုံးအတွက် အရမ်း အရေးကြီးသွားပါပြီ။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၃
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=33
     actions:
-      - id: p33-1
-        type: pdf.show
-        at:
-          scene: start
-        page: 1
-        zoom: 2.12
-        x: 0.5
-        y: 0
-      - id: p33-2
-        type: pdf.show
-        at:
-          mark: p33-2
-        page: 1
-        zoom: 2.12
-        x: 0.5
-        y: 0.46
-      - id: p33-3
-        type: pdf.show
-        at:
-          mark: p33-3
-        page: 1
-        zoom: 2.12
-        x: 0.5
-        y: 0.87
-  - id: page-34
-    chapter: ဘယ်လောက် လွတ်လပ်စွာ ရွေးမလဲ
+      - id: close-opening
+        type: slide.close
+        at: { scene: start }
+      - id: open-board
+        type: whiteboard.apply
+        at: { scene: start }
+        open: true
+        clear: true
+        upsertIds: [g-title]
+      - id: draw-forward
+        type: whiteboard.apply
+        at: { mark: wb-forward }
+        upsertIds: [b-in, t-in, a1, b-xf, t-xf, a2, b-lg, t-lg]
+        drawMs: 2600
+      - id: draw-sample
+        type: whiteboard.apply
+        at: { mark: wb-sample }
+        upsertIds: [a3, s-soft, b-sp, t-sp, s-tok]
+        drawMs: 1700
+      - id: draw-loop
+        type: whiteboard.apply
+        at: { mark: wb-loop }
+        upsertIds: [loop-arc, loop-lbl, eos-box, eos-txt]
+        drawMs: 1500
+      - id: point-back-in
+        type: whiteboard.point
+        at: { mark: wb-point-in }
+        target: { assetId: b-in }
+
+  - id: pdf-temps
+    chapter: Temperature၊ Greedy၊ Top-K နဲ့ Top-P
     narration: |-
-      ဘယ်ဘက်ပုံမှာ အမှတ်တွေကို temperature သုည ဒသမ ၅ နဲ့ စားတော့ ကွာဟချက်တွေ နှစ်ဆတက်တယ်။ နေပြည်တော်က ၈၇ ဒသမ ၅ ရာခိုင်နှုန်းလောက်ထိ ရတယ်။ ညာဘက်မှာ ၂ နဲ့ စားရင် အမှတ်တွေ ပိုနီးပြီး အခြားမြို့တွေပါ အရွေးခံရနိုင်ခြေ များလာတယ်။
-      [[mark:p34-2]] အများဆုံးကိုပဲ အမြဲယူတာ greedy ပါ။ Top K က ထိပ်ဆုံး ဘယ်နှခုလို့ ဖြတ်တယ်။ Top P က အများဆုံးကနေ စပေါင်းပြီး သတ်မှတ်တဲ့ အချိုးပြည့်တဲ့အထိ ယူတယ်။ အလယ်ပုံမှာ ၉၀ ရာခိုင်နှုန်း ပြည့်ဖို့ ၆၇ ဒသမ ၆ နဲ့ ၂၄ ဒသမ ၉ ပေါင်းရင် လုံလောက်တယ်။ အဲဒီနှစ်ခုရဲ့ အချိုးကို ပြန်ညှိပြီး မဲနှိုက်သလို ရွေးမယ်။
-      [[mark:p34-3]] ရန်ကုန်ဆိုတဲ့ စာလုံးကို မကြာခဏ တွေ့ဖူးလို့ နောက်မှာ ဆက်ဖို့ အမှတ်များနိုင်တယ်။ ဖြစ်နိုင်ခြေဟာ အချက်အလက်မှန်ကြောင်း အာမခံချက် မပေးဘူး။ Temperature လျှော့ရုံနဲ့ မှားတာ မပျောက်နိုင်လို့ ယုံကြည်ရတဲ့ စာရွက်စာတမ်းကို အရင်ရှာ၊ အဝင်မှာ တွဲပေးတဲ့ RAG သုံးပြီး အဖြေကို မူရင်းနဲ့ ပြန်စစ်ပါ။
+      အခု စာအုပ် စာမျက်နှာ ၃၄ အပေါ်ပိုင်းက ပုံ ၁၄ ဒသမ ၂ ကို ဖွင့်ကြည့်ရအောင်။ မြန်မာနိုင်ငံရဲ့ မြို့တော်အတွက် logits ၄၊ ၃၊ ၁ ဒသမ ၅၊ သုည ဒသမ ၅ တူတူပဲ ဖြစ်ပေမဲ့ temperature သုံးမျိုး ပြောင်းလိုက်တာနဲ့ ရာခိုင်နှုန်းတွေ ဘယ်လို ပြောင်းသွားသလဲ ကြည့်ပါ။
+      [[mark:p34-three]] အလယ်ပုံ temperature ၁ မှာ မူလ logits အတိုင်းမို့ နေပြည်တော် ၆၇ ဒသမ ၆ ရာခိုင်နှုန်း၊ ရန်ကုန် ၂၄ ဒသမ ၉ ရာခိုင်နှုန်း ရှိပါတယ်။ ဘယ်ဘက်ပုံ temperature သုည ဒသမ ၅ နဲ့ စားလိုက်တော့ exponential မတိုင်ခင် ကွာဟချက် နှစ်ဆ ကျယ်ပြီး နေပြည်တော် ၈၇ ဒသမ ၅ ရာခိုင်နှုန်း ဖြစ်သွားပါတယ်။
+      [[mark:p34-flat]] ညာဘက်ပုံ temperature ၂ နဲ့ စားလိုက်ရင်တော့ ကွာဟချက် တစ်ဝက် လျော့ပြီး ပြန့်သွားတာကြောင့် နေပြည်တော် ၄၈ ဒသမ ၄ ရာခိုင်နှုန်းပဲ ကျန်ကာ မန္တလေးနဲ့ ပုဂံပါ အရွေးခံရနိုင်ခြေ တက်လာပါတယ်။
+      [[mark:p34-controls]] ရွေးနည်း သုံးမျိုး ရှိပါတယ်။ အများဆုံး တစ်ခုတည်း အမြဲယူတာ greedy ပါ၊ တသမတ်တည်း ဖြစ်ပေမဲ့ စာသား ခြောက်ကပ်တတ်ပါတယ်။ Top-k က ထိပ်ဆုံး အရေအတွက် အသေ ဖြတ်ယူပြီး၊ top-p ကတော့ သတ်မှတ်ရာခိုင်နှုန်း ပြည့်တဲ့အထိပဲ ယူတာမို့ ယုံကြည်မှုအလိုက် အလိုအလျောက် လိုက်ပြောင်းပေးနိုင်ပါတယ်။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၄
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=34
     actions:
-      - id: p34-1
+      - id: close-board
+        type: whiteboard.apply
+        at: { scene: start }
+        open: false
+      - id: show-p34
         type: pdf.show
-        at:
-          scene: start
+        at: { scene: start }
         page: 2
-        zoom: 2.12
+        zoom: 1.9
         x: 0.5
-        y: 0
-      - id: p34-2
-        type: pdf.show
-        at:
-          mark: p34-2
-        page: 2
-        zoom: 2.12
-        x: 0.5
-        y: 0.34
-      - id: p34-3
-        type: pdf.show
-        at:
-          mark: p34-3
-        page: 2
-        zoom: 2.12
-        x: 0.5
-        y: 0.83
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
+        y: 0.14
+
+  - id: slide-hallucination
+    chapter: ၂၀၀၅ ရန်ကုန် ဥပမာနဲ့ Hallucination
     narration: |-
-      အမှတ်လေးခုကို မပြောင်းဘဲ အပူချိန် သုံးမျိုးနဲ့ စမ်းကြည့်မယ်။
-      [[mark:focus]] အများဆုံးကနေ စုပေါင်းပြီး ၉၀ ရာခိုင်နှုန်း ကျော်တာနဲ့ ဖြတ်မယ်။ ညာဘက်ပုံမှာ နှစ်ခုနဲ့ လောက်ပါ့မလား။
-      [[mark:run]] မဲမနှိုက်ခင် ရွေးစရာ ဘယ်နှခုကျန်လဲပဲ ရေတွက်မယ်။
-      [[mark:result]] နောက်ဆုံးမှာ သုံးခု လိုတယ်။ ပထမနှစ်ခုပေါင်းမှ ၇၈ ရာခိုင်နှုန်းတောင် မပြည့်ဘူး။
+      ဒါပေမဲ့ စောစောက အလယ်ပုံမှာ ရန်ကုန်က ၂၄ ဒသမ ၉ ရာခိုင်နှုန်းအထိ ဘာလို့ ရနေတာလဲ သတိထားမိလား။ ဒီဥပမာလေးက hallucination ကို နားလည်ဖို့ အကောင်းဆုံးပါပဲ။
+      [[mark:pt-2005]] ရန်ကုန်ဟာ ၂၀၀၅ ခုနှစ်အထိ မြန်မာနိုင်ငံရဲ့ မြို့တော် ဖြစ်ခဲ့တာကြောင့် training စာသားတွေထဲမှာ မြန်မာနိုင်ငံရဲ့ မြို့တော် ရန်ကုန် ဆိုတဲ့ စာကြောင်းတွေ အများကြီး ပါနေပါတယ်။ အဲဒီပုံစံကို model က သင်ထားမိတဲ့အတွက် လေးကြိမ်မှာ တစ်ကြိမ်လောက် sampling က ရန်ကုန် ပေါ် ကျသွားနိုင်ပါတယ်။
+      [[mark:pt-diverge]] ပိုအရေးကြီးတာက ပထမ token တစ်လုံး ရန်ကုန် ဖြစ်သွားတာနဲ့၊ အဲဒီ ရန်ကုန်ကို အဝင်နောက်မှာ ကပ်ပြီး ဆက်တွက်တော့မှာမို့ ကျန်စာကြောင်းတစ်ခုလုံးကို ယုံကြည်မှုအပြည့်နဲ့ ချောချောမွေ့မွေ့ မှားဖြေသွားနိုင်ပါတယ်။ ဒါကို hallucination လို့ ခေါ်တာပါ။
+      [[mark:pt-rag]] ဆိုလိုတာက ဖြစ်နိုင်ခြေ မြင့်တာဟာ training data ပုံစံနဲ့ ကိုက်တယ်လို့ပဲ ပြောတာမို့ အမှန်တရားကို အာမမခံပါဘူး။ Temperature လျှော့ရုံနဲ့ မလုံလောက်လို့ ယုံကြည်ရတဲ့ စာရွက်စာတမ်းကို prompt ထဲ တွဲပေးတဲ့ RAG စနစ် သုံးပြီး မူရင်းနဲ့ ပြန်စစ်ရပါမယ်။
     sources:
-      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၃–၃၄
-        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=33
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၄
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=34
     actions:
-      - id: close
+      - id: close-pdf
         type: pdf.close
-        at:
-          scene: start
-      - id: focus
+        at: { scene: start }
+      - id: show-hallu
+        type: slide.show
+        at: { scene: start }
+        slideId: hallucination-story
+      - id: point-2005
+        type: slide.point
+        at: { mark: pt-2005 }
+        target: { x: 0.22, y: 0.42 }
+      - id: point-diverge
+        type: slide.point
+        at: { mark: pt-diverge }
+        target: { x: 0.22, y: 0.65 }
+      - id: point-rag
+        type: slide.point
+        at: { mark: pt-rag }
+        target: { x: 0.22, y: 0.87 }
+
+  - id: code-run1
+    chapter: Python နဲ့ Temperature နဲ့ Top-P စမ်းကြည့်မယ်
+    narration: |-
+      ကဲ၊ အခု နေပြည်တော်၊ ရန်ကုန်၊ မန္တလေး၊ ပုဂံ မြို့လေးမြို့ရဲ့ logits တွေကို temperature သုံးမျိုးနဲ့ top-p သုည ဒသမ ၉ မှာ Python နဲ့ ကိုယ်တိုင် တွက်ကြည့်ရအောင်။
+      [[mark:sel-topp]] ဒီကြောင်းကို ကြည့်ပါ၊ ထိပ်ဆုံးကနေ ရာခိုင်နှုန်းတွေ စ ပေါင်းလိုက်လို့ သုည ဒသမ ၉ ပြည့်တဲ့အထိ မြို့ဘယ်နှမြို့ ချန်ထားမလဲ ရေတွက်ထားပါတယ်။ Temperature ၂ မှာ နှစ်မြို့တည်းနဲ့ ၉၀ ရာခိုင်နှုန်း ပြည့်ပါ့မလား။
+      [[mark:run-1]] Run နှိပ်ပြီး temperature သုံးမျိုးလုံးရဲ့ ရလဒ်ကို ကြည့်ရအောင်။
+      [[mark:pt-t05]] ပထမကြောင်း temperature သုည ဒသမ ၅ မှာ နေပြည်တော် ၈၇ ဒသမ ၅ ရာခိုင်နှုန်းနဲ့ ရန်ကုန် ၁၁ ဒသမ ၈ ရာခိုင်နှုန်း ဖြစ်လို့ နှစ်မြို့ ချန်ထားပါတယ်။
+      [[mark:pt-t10]] ဒုတိယကြောင်း temperature ၁ မှာလည်း ၆၇ ဒသမ ၆ နဲ့ ၂၄ ဒသမ ၉ ပေါင်းရင် ၉၀ ကျော်လို့ နှစ်မြို့ပဲ ချန်ပါတယ်။
+      [[mark:pt-t20]] တတိယကြောင်း temperature ၂ မှာတော့ နေပြည်တော် ၄၈ ဒသမ ၄ နဲ့ ရန်ကုန် ၂၉ ဒသမ ၃ ပေါင်းလိုက်မှ ၇၇ ဒသမ ၇ ရာခိုင်နှုန်းပဲ ရှိသေးတာကြောင့် မန္တလေးပါ ဝင်လာပြီး သုံးမြို့ ချန်ထားရတာ တွေ့ရပါပြီ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၄
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=34
+    actions:
+      - id: close-hallu
+        type: slide.close
+        at: { scene: start }
+      - id: sel-topp
         type: editor.select
-        at:
-          mark: focus
+        at: { mark: sel-topp }
         target:
           file: main.py
-          text: sum(p[:i]) >= cutoff
+          text: sum(probs[:i]) >= top_p
       - id: run
         type: runtime.run
-        at:
-          mark: run
+        at: { mark: run-1 }
         timeoutMs: 15000
-      - id: verify
+      - id: verify-run-1
         type: expect.output
-        at:
-          afterAction: run
-        contains: 2 top % 48.4 choices 3
-      - id: result
+        at: { afterAction: run }
+        contains: kept=3
+      - id: pt-t05
         type: console.point
-        at:
-          mark: result
-        target:
-          text: 2 top % 48.4 choices 3
-  - id: practice
-    chapter: ကိုယ်တိုင် ပြောင်းစမ်းပါ
+        at: { mark: pt-t05 }
+        target: { text: T=0.5 နေပြည်တော် 87.5% }
+      - id: pt-t10
+        type: console.point
+        at: { mark: pt-t10 }
+        target: { text: T=1.0 နေပြည်တော် 67.6% }
+      - id: pt-t20
+        type: console.point
+        at: { mark: pt-t20 }
+        target: { text: T=2.0 နေပြည်တော် 48.4% }
+
+  - id: code-topp-adapt
+    chapter: Top-P ကို ၀ ဒသမ ၈ လျှော့ကြည့်ရင်
     narration: |-
-      ခဏရပ်ပြီး ဖြတ်မှတ်ကို သုည ဒသမ ၈ လို့ ပြောင်းပါ။ ပထမပုံမှာ တစ်ခုတည်း ကျန်မလား စမ်းကြည့်ပါ။
-      [[mark:answer]] အစဉ်လိုက် ၁၊ ၂၊ ၃ ခု ကျန်မယ်။ အမှတ်တွေ မပြောင်းလည်း ရွေးနည်းပြောင်းရင် အဖြေကွဲနိုင်တယ်။
+      အခု top-p ဟာ အရေအတွက် အသေဖြတ်တဲ့ top-k နဲ့ မတူဘဲ ဘယ်လို အလိုအလျောက် လိုက်ညှိပေးသလဲ ကြည့်ရအောင်။ Top-p ကို သုည ဒသမ ၈ လို့ လျှော့လိုက်ရင် temperature သုည ဒသမ ၅ မှာ ဘယ်နှမြို့ ကျန်မယ် ထင်သလဲ။
+      [[mark:type-topp]] top-p ကို သုည ဒသမ ၈ လို့ ပြောင်းထည့်ကြည့်ပါမယ်။ အခုဆိုရင် ပထမမြို့တစ်ခုတည်းနဲ့တင် ၈၀ ရာခိုင်နှုန်း ကျော်နေတဲ့ အခြေအနေမှာ နောက်ထပ် မြို့တွေ ထပ်ယူနေစရာ မလိုတော့ဘဲ တစ်မြို့တည်းပဲ ချန်တော့မှာ ဖြစ်ပါတယ်။
+      [[mark:run-2]] Run နှိပ်ပြီး ချန်ထားတဲ့ အရေအတွက်တွေ ပြန်စစ်ကြည့်ရအောင်။
+      [[mark:pt-r2-1]] တွေ့လား၊ temperature သုည ဒသမ ၅ မှာ နေပြည်တော် တစ်မြို့တည်းနဲ့ ၈၇ ဒသမ ၅ ရာခိုင်နှုန်း ရနေလို့ kept က ၁ ဖြစ်သွားပါပြီ။
+      [[mark:pt-r2-2]] Temperature ၁ မှာတော့ ၂ မြို့ ကျန်ပြီး၊
+      [[mark:pt-r2-3]] Temperature ၂ မှာ ၃ မြို့ ကျန်နေပါတယ်။ Logits တွေ မပြောင်းပေမဲ့ ယုံကြည်မှု အနည်းအများအလိုက် ၁၊ ၂၊ ၃ ဆိုပြီး top-p က အလိုအလျောက် လိုက်ညှိပေးတာ မြင်သွားပြီနော်။
     sources:
-      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၃–၃၄
-        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=33
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၄
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=34
     actions:
-      - id: expand
+      - id: collapse-for-topp
         type: runtime.collapseDock
-        at:
-          scene: start
-      - id: change
-        type: editor.select
-        at:
-          afterAction: expand
+        at: { scene: start }
+      - id: type-topp
+        type: editor.type
+        at: { mark: type-topp }
         target:
           file: main.py
-          text: cutoff = 0.9
+          after: "top_p = 0.9\n"
+        text: "top_p = 0.8\n"
+        cadence: fast-explainer
+      - id: verify-topp-edit
+        type: expect.file
+        at: { afterAction: type-topp }
+        path: main.py
+        contains: "top_p = 0.8"
+      - id: rerun
+        type: runtime.run
+        at: { mark: run-2 }
+        timeoutMs: 15000
+      - id: verify-run-2
+        type: expect.output
+        at: { afterAction: rerun }
+        contains: kept=1
+      - id: pt-r2-1
+        type: console.point
+        at: { mark: pt-r2-1 }
+        target: { text: T=0.5 နေပြည်တော် 87.5% ရန်ကုန် 11.8% kept=1 }
+      - id: pt-r2-2
+        type: console.point
+        at: { mark: pt-r2-2 }
+        target: { text: T=1.0 နေပြည်တော် 67.6% ရန်ကုန် 24.9% kept=2 }
+      - id: pt-r2-3
+        type: console.point
+        at: { mark: pt-r2-3 }
+        target: { text: T=2.0 နေပြည်တော် 48.4% ရန်ကုန် 29.3% kept=3 }
+
+  - id: handover-recap
+    chapter: ကိုယ်တိုင် စမ်းကြည့်ပြီး ပြန်ချုပ်မယ်
+    narration: |-
+      ကဲ၊ အခု ကိုယ်တိုင် ပြောင်းစမ်းကြည့်ဖို့ အလှည့် ရောက်ပါပြီ။
+      [[mark:sel-try]] သင်ခန်းစာကို ခဏရပ်ပြီး ဒီ top-p ကို သုည ဒသမ ၉၅ လို့ တင်ကြည့်တာ ဒါမှမဟုတ် အောက်က loop ထဲက သုည ဒသမ ၅ ကို greedy နီးပါး ဖြစ်တဲ့ သုည ဒသမ ၁ လို့ ပြောင်းပြီး Run နှိပ်ကြည့်ပါ။ နေပြည်တော်ရဲ့ ရာခိုင်နှုန်းနဲ့ ချန်ထားတဲ့ မြို့အရေအတွက် ဘယ်လို ပြောင်းသွားမလဲ ကိုယ်တိုင် စမ်းကြည့်ပါနော်။
+      [[mark:show-recap]] ပြန်ချုပ်ရရင်၊ စာထုတ်တာဟာ logits ကို temperature နဲ့ ချိန်၊ softmax ပြောင်း၊ top-k နဲ့ top-p စစ်ပြီး token တစ်လုံးချင်း sampling လုပ်ကာ ပြန်ပတ်တဲ့ သံသရာ ဖြစ်ပြီး၊ ဖြစ်နိုင်ခြေ မြင့်တာနဲ့ အမှန်ဖြစ်တာ မတူလို့ hallucination ကို RAG နဲ့ ကာကွယ်ရပါတယ်။
+      [[mark:pt-next]] အခု ဘာသာစကား model တစ်ခု အစအဆုံး ဘယ်လို ဖြေထုတ်သလဲ သိသွားပြီဆိုတော့၊ နောက်သင်ခန်းစာမှာ ၇ ဘီလီယံဆိုတာ ဖိုင်အရွယ်လား၊ ဒီ model တွေ ဘယ်လောက် ကြီးပြီး memory ဘယ်လောက် လိုသလဲ ဆက်ကြည့်ကြပါမယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၃–၃၄
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=34
+    actions:
+      - id: sel-try
+        type: editor.select
+        at: { mark: sel-try }
+        target:
+          file: main.py
+          text: "top_p = 0.8"
+      - id: show-recap
+        type: slide.show
+        at: { mark: show-recap }
+        slideId: recap
+      - id: pt-takeaway
+        type: slide.point
+        at: { mark: show-recap, offsetMs: 700 }
+        target: { x: 0.45, y: 0.56 }
+      - id: pt-next
+        type: slide.point
+        at: { mark: pt-next }
+        target: { x: 0.25, y: 0.80 }
 checks:
   - type: timing.p95Ms
     max: 300

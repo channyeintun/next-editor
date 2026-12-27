@@ -14,11 +14,286 @@ lesson:
 
         from collections import Counter
 
-        pairs = [("မိုး", "ရွာ"), ("မိုး", "တိတ်"),
-                 ("မိုး", "ရွာ"), ("နေ", "ပူ")]
+        pairs = [
+            ("မိုး", "ရွာ"), ("မိုး", "တိတ်"),
+            ("မိုး", "ရွာ"), ("နေ", "ပူ"),
+        ]
+
         word = "မိုး"
-        counts = Counter(b for a, b in pairs if a == word)
-        print(counts.most_common(1)[0])
+        counts = Counter(nxt for prev, nxt in pairs if prev == word)
+        print("counts", dict(counts))
+        if counts:
+            best, times = counts.most_common(1)[0]
+            print("next", best, times)
+        else:
+            print("next", "မတွေ့ဖူးပါ")
+  slides:
+    - id: opening
+      contentType: html
+      name: အသံဖတ်ပေးတဲ့ AI တိုင်းက LLM လား
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:9vh;left:8vw;font:700 1.6vw system-ui,sans-serif;letter-spacing:.12em;color:#79f3c4}.title{position:absolute;top:20vh;left:8vw;width:84vw;font-size:3.9vw;line-height:1.55;font-weight:800}.sub{position:absolute;top:41vh;left:8vw;width:84vw;font-size:1.95vw;line-height:1.6;color:#cbd8f7}.card{position:absolute;top:56vh;height:22vh;width:39vw;border-radius:1.4vw;padding:2.3vh 2.4vw;border:.22vw solid}.c1{left:8vw;background:#162d68;border-color:#79f3c4}.c2{left:53vw;background:#1b2c5c;border-color:#ffda49}.ch{font:800 2.1vw system-ui,"Noto Sans Myanmar",sans-serif;margin-bottom:1.1vh}.c1 .ch{color:#79f3c4}.c2 .ch{color:#ffda49}.cb{font-size:1.78vw;line-height:1.55;color:#f4f7ff}.foot{position:absolute;bottom:7vh;left:8vw;font:600 1.35vw system-ui,sans-serif;letter-spacing:.08em;color:#9eb3e3}</style><main class="sd"><div class="tag">AI A SHALLOW DIVE &nbsp;·&nbsp; LESSON 03</div><div class="title">အသံဖတ်ပေးတဲ့ AI တိုင်းက<br>LLM ဖြစ်နေတာလား</div><div class="sub">AI · ML · Deep Learning · Generative AI · LLM စကားလုံးတွေ ရောမသွားအောင် ဝင်ရိုး ၂ ခုနဲ့ ခွဲကြည့်မယ်</div><div class="card c1"><div class="ch">ဝင်ရိုး ၁ · ဘယ်လို တည်ဆောက်လဲ</div><div class="cb">Rule-based · ML · Deep Learning · Generative AI · LLM</div></div><div class="card c2"><div class="ch">ဝင်ရိုး ၂ · ဘယ် Data နယ်ပယ်လဲ</div><div class="cb">Vision (ပုံ) · NLP (စာ) · Speech (ASR, TTS) · Multimodal</div></div><div class="foot">INTRODUCTION TO AI — A SHALLOW DIVE &nbsp;/&nbsp; CHAPTER 03</div></main>'
+    - id: three-questions
+      contentType: html
+      name: AI အသစ်တစ်ခု တွေ့ရင် မေးရမယ့် မေးခွန်း ၃ ခု
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:7vh;left:8vw;font:700 1.5vw system-ui,sans-serif;letter-spacing:.12em;color:#79f3c4}.title{position:absolute;top:13vh;left:8vw;width:84vw;font-size:3.05vw;font-weight:800;line-height:1.45}.row{position:absolute;left:8vw;width:84vw;height:18vh;border-radius:1.2vw;padding:2.1vh 2.5vw;background:#162b61;border-left:.6vw solid}.r1{top:27vh;border-color:#79f3c4}.r2{top:49vh;border-color:#ffda49}.r3{top:71vh;border-color:#c084fc}.rh{font:800 1.95vw system-ui,"Noto Sans Myanmar",sans-serif;margin-bottom:.9vh}.r1 .rh{color:#79f3c4}.r2 .rh{color:#ffda49}.r3 .rh{color:#d8b4fe}.rb{font-size:1.72vw;line-height:1.5;color:#eef3ff}</style><main class="sd"><div class="tag">CHAPTER 03 &nbsp;·&nbsp; 3-QUESTION TEST</div><div class="title">AI စနစ်တစ်ခု တွေ့ရင် မေးရမယ့် မေးခွန်း ၃ ခု</div><div class="row r1"><div class="rh">၁။ ဘာလုပ်ပေးတာလဲ (Task)</div><div class="rb">ခွဲခြားပေးတာလား · စာ ပုံ အသံ အသစ် ထုတ်ပေးတာလား (Generative)</div></div><div class="row r2"><div class="rh">၂။ ဘယ် Data နယ်ပယ်လဲ (Domain)</div><div class="rb">အသံကနေ စာ (ASR) နဲ့ စာကနေ အသံ (TTS) — နှစ်ခုလုံး Speech နယ်ပယ်</div></div><div class="row r3"><div class="rh">၃။ ဘယ်လို တည်ဆောက်ထားလဲ (Method)</div><div class="rb">Rule-based လား · ML / n-gram လား · Deep Learning / LLM လား</div></div></main>'
+    - id: recap
+      contentType: html
+      name: ပြန်ချုပ်ရရင်
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:10vh;left:8vw;font:700 1.6vw system-ui,sans-serif;letter-spacing:.12em;color:#ffda49}.box{position:absolute;top:22vh;left:8vw;width:84vw;height:40vh;border-radius:1.6vw;background:#162b61;border:.22vw solid #ffda49;padding:4vh 3.5vw;display:flex;flex-direction:column;justify-content:center;gap:2.6vh}.line{font-size:2.45vw;line-height:1.6;font-weight:700}.a{color:#79f3c4}.b{color:#ffda49}.next{position:absolute;top:70vh;left:8vw;width:84vw;padding:2.6vh 2.8vw;border-radius:1.2vw;background:#122554;border:.16vw solid #3c5ba9;font-size:1.85vw;line-height:1.55;color:#d6e2ff}.nl{color:#79f3c4;font-weight:800;margin-right:1vw}</style><main class="sd"><div class="tag">LESSON 03 &nbsp;·&nbsp; TAKEAWAY</div><div class="box"><div class="line"><span class="a">ဘယ်လိုလုပ်လဲ (Method)</span> — AI ⊃ ML ⊃ DL · Generative ထဲမှာ LLM ရော n-gram ရော ပါ</div><div class="line"><span class="b">ဘယ်နယ်ပယ်လဲ (Domain)</span> — TTS နဲ့ ASR က Speech နယ်ပယ် · အသံထုတ်တိုင်း LLM မဟုတ်</div></div><div class="next"><span class="nl">NEXT 04</span>အိမ်ဈေး ခန့်မှန်းရင်း စက်က ဘယ်လို သင်ယူသလဲ — Feature · Label · Parameter</div></main>'
+  whiteboardAssets:
+    - {
+        id: f-title,
+        kind: text,
+        x: 266,
+        y: 154,
+        width: 810,
+        height: 48,
+        text: "AI ခွဲနည်း · ဝင်ရိုး ၂ ခု (How vs What)",
+        strokeColor: "#1e1e1e",
+        fontSize: 36,
+      }
+    - {
+        id: l-hdr,
+        kind: text,
+        x: 266,
+        y: 210,
+        width: 430,
+        height: 36,
+        text: "1. HOW · ဘယ်လိုလုပ်လဲ",
+        strokeColor: "#1971c2",
+        fontSize: 28,
+      }
+    - {
+        id: ai-box,
+        kind: rectangle,
+        x: 266,
+        y: 252,
+        width: 430,
+        height: 370,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: ai-lbl,
+        kind: text,
+        x: 282,
+        y: 260,
+        width: 400,
+        height: 36,
+        text: "AI (Rules / Search / ML)",
+        strokeColor: "#1971c2",
+        fontSize: 28,
+      }
+    - {
+        id: ml-box,
+        kind: rectangle,
+        x: 284,
+        y: 302,
+        width: 394,
+        height: 304,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: ml-lbl,
+        kind: text,
+        x: 298,
+        y: 310,
+        width: 366,
+        height: 36,
+        text: "ML (Tree / Linear / DL)",
+        strokeColor: "#2f9e44",
+        fontSize: 28,
+      }
+    - {
+        id: dl-box,
+        kind: rectangle,
+        x: 302,
+        y: 354,
+        width: 234,
+        height: 236,
+        rounded: true,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: dl-lbl,
+        kind: text,
+        x: 312,
+        y: 362,
+        width: 216,
+        height: 36,
+        text: "Deep Learning",
+        strokeColor: "#6741d9",
+        fontSize: 28,
+      }
+    - {
+        id: gen-box,
+        kind: rectangle,
+        x: 316,
+        y: 410,
+        width: 350,
+        height: 164,
+        rounded: true,
+        strokeStyle: dashed,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: gen-lbl,
+        kind: text,
+        x: 328,
+        y: 418,
+        width: 326,
+        height: 36,
+        text: "Generative AI",
+        strokeColor: "#f08c00",
+        fontSize: 28,
+      }
+    - {
+        id: llm-box,
+        kind: rectangle,
+        x: 330,
+        y: 462,
+        width: 192,
+        height: 96,
+        rounded: true,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: llm-lbl,
+        kind: text,
+        x: 330,
+        y: 472,
+        width: 192,
+        height: 36,
+        align: center,
+        text: "LLM",
+        strokeColor: "#e03131",
+        fontSize: 28,
+      }
+    - {
+        id: llm-sub,
+        kind: text,
+        x: 330,
+        y: 512,
+        width: 192,
+        height: 36,
+        align: center,
+        text: "GPT / Llama",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: ngram-txt,
+        kind: text,
+        x: 544,
+        y: 492,
+        width: 118,
+        height: 36,
+        align: center,
+        text: "n-gram",
+        strokeColor: "#f08c00",
+        fontSize: 28,
+      }
+    - {
+        id: r-hdr,
+        kind: text,
+        x: 726,
+        y: 210,
+        width: 358,
+        height: 36,
+        text: "2. WHAT · ဘယ်နယ်ပယ်လဲ",
+        strokeColor: "#f08c00",
+        fontSize: 28,
+      }
+    - {
+        id: dom-cv-box,
+        kind: rectangle,
+        x: 726,
+        y: 256,
+        width: 358,
+        height: 76,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: dom-cv-txt,
+        kind: text,
+        x: 726,
+        y: 276,
+        width: 358,
+        height: 36,
+        align: center,
+        text: "Vision (ပုံ / video)",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: dom-nlp-box,
+        kind: rectangle,
+        x: 726,
+        y: 348,
+        width: 358,
+        height: 76,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: dom-nlp-txt,
+        kind: text,
+        x: 726,
+        y: 368,
+        width: 358,
+        height: 36,
+        align: center,
+        text: "NLP (စာသား)",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: dom-sp-box,
+        kind: rectangle,
+        x: 726,
+        y: 440,
+        width: 358,
+        height: 76,
+        rounded: true,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: dom-sp-txt,
+        kind: text,
+        x: 726,
+        y: 460,
+        width: 358,
+        height: 36,
+        align: center,
+        text: "Speech (ASR · TTS)",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: dom-mm-box,
+        kind: rectangle,
+        x: 726,
+        y: 532,
+        width: 358,
+        height: 76,
+        rounded: true,
+        strokeStyle: dashed,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: dom-mm-txt,
+        kind: text,
+        x: 726,
+        y: 552,
+        width: 358,
+        height: 36,
+        align: center,
+        text: "Multimodal (ပေါင်းစုံ)",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
   pdf:
     asset: Introduction-to-AI-A-Shallow-Dive-MM.pdf
     sha256: 5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c
@@ -34,121 +309,266 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    result:
-      status: success
-      output: |
-        ('ရွာ', 2)
+    results:
+      run:
+        status: success
+        output: |
+          counts {'ရွာ': 2, 'တိတ်': 1}
+          next ရွာ 2
+      rerun:
+        status: success
+        output: |
+          counts {'ရွာ': 2, 'တိတ်': 3}
+          next တိတ် 3
 scenes:
-  - id: page-7
-    chapter: ဘောင်တွေ ဘာကြောင့် ထပ်နေလဲ
+  - id: hook
+    chapter: အသံဖတ်ပေးတဲ့ AI တိုင်းက LLM လား
     narration: |-
-      စာတစ်ကြောင်းကို အသံထွက် ဖတ်ပေးတဲ့ စနစ်နဲ့ အသံနားထောင်ပြီး စာပြန်ရေးပေးတဲ့ စနစ်ကို AI အမျိုးအစား တစ်ခုတည်းလို့ ခေါ်လို့ရမလား။ ဘယ်ဘက်က အကွက်တွေကို အပြင်ကနေ အတွင်းအထိ လိုက်ကြည့်ပါ။ AI ထဲမှာ လူရေးတဲ့ စည်းမျဉ်း၊ လမ်းကြောင်းရှာတဲ့ နည်းတွေလည်း ပါတယ်။
-      [[mark:p7-2]] ဥပမာတွေကနေ သင်ယူရင် machine learning ပါ။ Decision tree က မေးခွန်းတစ်ခုပြီး တစ်ခုခွဲတယ်။ Linear regression က မျဉ်းနဲ့ ခန့်မှန်းတယ်။ နှစ်ခုလုံး သင်ယူနိုင်တယ်။ အလွှာများတဲ့ neural network သုံးတဲ့ CNN၊ RNN နဲ့ Transformer တို့က deep learning ဘောင်ထဲပါ ထပ်ဝင်တယ်။
-      [[mark:p7-3]] အဝါရောင်ဘောင်ကို သတိထားပါ။ စာ၊ ပုံ၊ အသံအသစ် ထုတ်ပေးနိုင်တာကို generative AI လို့ ခေါ်တယ်။ GPT လို ဘာသာစကား model ကြီးက စာဆက်ပေးနိုင်တယ်။ Diffusion နဲ့ ပုံဆွဲတာ၊ neural TTS နဲ့ အသံဖန်တီးတာလည်း ဒီဘောင်ထဲ ပါတယ်။ ရှေ့က စကားလုံးတွေနောက် ဘာတွေ တွဲလာဖူးလဲ ရေတွက်တဲ့ နည်းနဲ့တောင် စာဆက်လို့ရတယ်။
-      [[mark:p7-4]] ညာဘက်မှာတော့ ဘာကို ကိုင်တွယ်သလဲလို့ မေးတာပါ။ ပုံကို ခွဲခြားရင် computer vision၊ စာရဲ့ အဓိပ္ပာယ်ကို ခွဲရင် NLP၊ အသံနဲ့ အလုပ်လုပ်ရင် speech ပါ။ ပုံတစ်ပုံနဲ့ စာမေးခွန်းကို တွဲနားလည်ပြီး ဖြေရင် multimodal လို့ ခေါ်နိုင်တယ်။
-      [[mark:p7-5]] အခု အစက မေးခွန်းကို ဖြေပါ။ နှစ်ခုလုံး speech ဖြစ်တယ်။ အသံဝင်ပြီး စာထွက်ရင် ASR၊ စာဝင်ပြီး အသံထွက်ရင် TTS ပါ။ အသံထုတ်နိုင်ရုံနဲ့ LLM သုံးထားတယ်လို့ ကောက်ချက်ချလို့ မရဘူး။
+      ပြီးခဲ့တဲ့ သင်ခန်းစာမှာ AI သမိုင်းထဲက Deep Learning နဲ့ Transformer လှိုင်းကြီးကို ကြည့်ခဲ့ကြပါပြီ။ အခုနောက်ပိုင်း နေရာတကာမှာ AI၊ Machine Learning၊ Deep Learning၊ Generative AI၊ LLM ဆိုတဲ့ စကားလုံးတွေ ရောနှောသုံးနေကြတာ ကြားဖူးမှာပါ။ ဒါဆို စာတစ်ကြောင်းကို အသံထွက် ဖတ်ပေးတဲ့ AI တိုင်းက LLM ဖြစ်နေတာလား။
+      [[mark:pt-how]] ဒီမေးခွန်းကို ရှင်းရှင်းလင်းလင်း ဖြေနိုင်ဖို့ ဝင်ရိုး ၂ ခုနဲ့ ခွဲကြည့်ရင် လုံးဝ မရောတော့ပါဘူး။ ပထမဝင်ရိုးက ဘယ်လို တည်ဆောက်ထားသလဲဆိုတဲ့ နည်းလမ်းပိုင်း ဖြစ်ပါတယ်။
+      [[mark:pt-what]] ဒုတိယဝင်ရိုးကတော့ ပုံလား၊ စာလား၊ အသံလား ဆိုတဲ့ ဘယ် data နယ်ပယ်ကို ကိုင်တွယ်သလဲဆိုတဲ့ အပိုင်းပါ။ ကဲ၊ ဒီဝင်ရိုး ၂ ခုကို whiteboard ပေါ်မှာ အတူတူ ဆွဲကြည့်ရအောင်။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၇
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=7
     actions:
-      - id: p7-1
-        type: pdf.show
-        at:
-          scene: start
-        page: 1
-        zoom: 2.12
-        x: 0.5
-        y: 0
-      - id: p7-2
-        type: pdf.show
-        at:
-          mark: p7-2
-        page: 1
-        zoom: 2.35
-        x: 0.5
-        y: 0.24
-      - id: p7-3
-        type: pdf.show
-        at:
-          mark: p7-3
-        page: 1
-        zoom: 2.12
-        x: 0.5
-        y: 0.43
-      - id: p7-4
-        type: pdf.show
-        at:
-          mark: p7-4
-        page: 1
-        zoom: 2.2
-        x: 0.5
-        y: 0.75
-      - id: p7-5
-        type: pdf.show
-        at:
-          mark: p7-5
-        page: 1
-        zoom: 2.4
-        x: 0.5
-        y: 1
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
+      - id: show-opening
+        type: slide.show
+        at: { scene: start }
+        slideId: opening
+      - id: point-how
+        type: slide.point
+        at: { mark: pt-how }
+        target: { x: 0.22, y: 0.74 }
+      - id: point-what
+        type: slide.point
+        at: { mark: pt-what }
+        target: { x: 0.68, y: 0.74 }
+
+  - id: board-two-axes
+    chapter: ဘယ်လိုလုပ်လဲနဲ့ ဘယ်နယ်ပယ်လဲ
     narration: |-
-      စကားလုံး နှစ်လုံးစီ တွဲထားတဲ့ ဥပမာလေးခုနဲ့ စာဆက်ကြည့်ရအောင်။
-      [[mark:focus]] ပထမစကားလုံး ကိုက်တဲ့အတွဲတွေမှာ ဒုတိယစကားလုံးကို ရေတွက်တယ်။ မိုးနောက်မှာ ရွာနဲ့ တိတ် ဘယ်ဟာ ပိုများမလဲ။
-      [[mark:run]] အများဆုံး တွဲဖက်ကို ထုတ်ကြည့်မယ်။
-      [[mark:result]] ရွာက နှစ်ကြိမ်ပါ။ ရေတွက်ထားတဲ့ အတွဲအရ စာဆက်လိုက်ပြီ။ ဒီနည်းကို bigram လို့ ခေါ်တယ်။
+      Whiteboard ပေါ်မှာ ဘယ်ဘက်က တည်ဆောက်နည်း၊ ညာဘက်က အသုံးချနယ်ပယ် ဆိုပြီး နှစ်ခြမ်း ခွဲဆွဲကြည့်ပါမယ်။
+      [[mark:draw-how]] အရင်ဆုံး ဘယ်ဘက်က အပြင်ဆုံးဘောင်ကို ကြည့်ပါ။ AI ဆိုတာ အကျယ်ဆုံး အုပ်စုဖြစ်ပြီး လူရေးတဲ့ rule-based စနစ်တွေနဲ့ လမ်းကြောင်းရှာတဲ့ algorithm တွေလည်း ပါဝင်ပါတယ်။ အဲဒီအထဲမှာ ဥပမာတွေကနေ သင်ယူတဲ့ decision tree နဲ့ linear regression လို နည်းတွေက Machine Learning ဘောင်ထဲ ဝင်ပါတယ်။ ပြီးတော့ အလွှာများတဲ့ neural network သုံးတဲ့ CNN၊ RNN နဲ့ Transformer တွေက Deep Learning ဘောင်ထဲ ထပ်ဝင်သွားတာပါ။
+      [[mark:draw-gen]] အခု လိမ္မော်ရောင် အစက်မျဉ်းဘောင်ကို သေချာ သတိထားပါနော်။ စာ၊ ပုံ၊ အသံ အသစ် ထုတ်ပေးနိုင်တဲ့ Generative AI ဘောင်က Deep Learning ထဲက GPT နဲ့ Llama လို LLM တွေကို ခြုံထားသလို၊ Deep Learning အပြင်ဘက်က ခေတ်ဟောင်း n-gram model တွေကိုပါ လှမ်းခြုံထားပါတယ်။ ဆိုလိုတာက neural network မသုံးဘဲတောင် စာဆက်ထုတ်နိုင်တဲ့ နည်း ရှိနေပါသေးတယ်။
+      [[mark:draw-what]] ညာဘက်မှာတော့ ဘယ်လို တည်ဆောက်လဲ မဟုတ်ဘဲ ဘယ် data ကို ကိုင်တွယ်လဲ မေးတဲ့ နယ်ပယ်တွေပါ။ ပုံနဲ့ video ဆိုရင် Vision၊ စာသားဆိုရင် NLP၊ အသံကနေ စာပြောင်းတဲ့ ASR နဲ့ စာကနေ အသံထုတ်တဲ့ TTS ဆိုရင် Speech နယ်ပယ် ဖြစ်ပါတယ်။ စာ၊ ပုံ၊ အသံ နှစ်မျိုးအထက် တွဲကိုင်တွယ်ရင် Multimodal လို့ ခေါ်ပါတယ်။
+      [[mark:pt-speech]] အဲဒီတော့ Speech နယ်ပယ်ထဲက TTS ဟာ အသံအသစ် ထုတ်ပေးပေမဲ့၊ LLM နဲ့ ဝင်ရိုးချင်းရော တည်ဆောက်ပုံချင်းပါ မတူပါဘူးနော်။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၇
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=7
     actions:
-      - id: close
+      - id: close-opening
+        type: slide.close
+        at: { scene: start }
+      - id: open-board
+        type: whiteboard.apply
+        at: { scene: start }
+        open: true
+        clear: true
+        upsertIds: [f-title]
+      - id: draw-how
+        type: whiteboard.apply
+        at: { mark: draw-how }
+        upsertIds: [l-hdr, ai-box, ai-lbl, ml-box, ml-lbl, dl-box, dl-lbl]
+        drawMs: 2400
+      - id: draw-gen
+        type: whiteboard.apply
+        at: { mark: draw-gen }
+        upsertIds: [gen-box, gen-lbl, llm-box, llm-lbl, llm-sub, ngram-txt]
+        drawMs: 2100
+      - id: draw-what
+        type: whiteboard.apply
+        at: { mark: draw-what }
+        upsertIds:
+          [
+            r-hdr,
+            dom-cv-box,
+            dom-cv-txt,
+            dom-nlp-box,
+            dom-nlp-txt,
+            dom-sp-box,
+            dom-sp-txt,
+            dom-mm-box,
+            dom-mm-txt,
+          ]
+        drawMs: 3000
+      - id: point-speech
+        type: whiteboard.point
+        at: { mark: pt-speech }
+        target: { assetId: dom-sp-box }
+
+  - id: book-map
+    chapter: စာအုပ်ထဲက မြေပုံနဲ့ အဖြစ်များတဲ့ အထင်လွဲမှုများ
+    narration: |-
+      စာအုပ် စာမျက်နှာ ၇ ကို တစ်ချက် ဖွင့်ကြည့်ရအောင်။ ပုံ ၃ ဒသမ ၁ မှာ ကိုယ်တို့ ခုနက ဆွဲခဲ့တဲ့ ဘယ်ဘက် နည်းလမ်းနဲ့ ညာဘက် အသုံးချနယ်ပယ်ကို တွဲပြထားပြီး၊ အောက်က ဇယားမှာ ဝေါဟာရ ၈ ခုလုံးရဲ့ အဓိပ္ပာယ်ကို အကျဉ်းချုပ် စုပေးထားပါတယ်။ Generative AI ဘောင်ထဲမှာ LLM အပြင် ပုံထုတ်တဲ့ Diffusion နဲ့ အသံထုတ်တဲ့ neural TTS တို့ပါ အတူ ပါနေတာ တွေ့ရပါမယ်။
+      [[mark:p7-myths]] အောက်ဆုံးက အနီရောင်ဘောင်ထဲက နားလည်မှုလွဲတတ်တဲ့ အချက် ၃ ချက်ကိုလည်း မှတ်ထားပါနော်။ ပထမတစ်ချက်က AI တိုင်း neural network မသုံးပါဘူး၊ rule-based နဲ့ decision tree တွေလည်း AI ပါပဲ။ ဒုတိယတစ်ချက်က Generative model တိုင်း LLM မဟုတ်ပါဘူး၊ ပုံထုတ်တာ၊ အသံထုတ်တာတွေလည်း ပါပါတယ်။ တတိယတစ်ချက်က Vision နဲ့ Speech တို့က နည်းလမ်း မဟုတ်ဘဲ နယ်ပယ်တွေပါ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၇
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=7
+    actions:
+      - id: close-board
+        type: whiteboard.apply
+        at: { scene: start }
+        open: false
+      - id: show-p7-top
+        type: pdf.show
+        at: { scene: start }
+        page: 1
+        zoom: 1.85
+        x: 0.5
+        y: 0.34
+      - id: show-p7-myths
+        type: pdf.show
+        at: { mark: p7-myths }
+        page: 1
+        zoom: 1.9
+        x: 0.5
+        y: 0.88
+
+  - id: three-question-test
+    chapter: မေးခွန်း ၃ ခုနဲ့ ခွဲခြားကြည့်မယ်
+    narration: |-
+      ဒါကြောင့် နောက်တစ်ခါ AI စနစ်အသစ်တစ်ခု တွေ့တဲ့အခါ မရှုပ်သွားအောင် ဒီမေးခွန်း ၃ ခုနဲ့ပဲ စစ်ကြည့်လိုက်ပါ။
+      [[mark:pt-q1]] ပထမမေးခွန်းက ဘာလုပ်ပေးတာလဲပါ။ Spam ခွဲသလို အမျိုးအစား ခွဲပေးတာလား၊ ဒါမှမဟုတ် စာ၊ ပုံ၊ အသံ အသစ်တစ်ခု ဖန်တီးထုတ်ပေးတဲ့ Generative အလုပ်လား။
+      [[mark:pt-q2]] ဒုတိယမေးခွန်းက ဘယ် data နယ်ပယ်လဲပါ။ ဥပမာ အသံဝင်ပြီး စာထွက်တဲ့ ASR နဲ့ စာဝင်ပြီး အသံထွက်တဲ့ TTS နှစ်ခုလုံးက Speech နယ်ပယ် ဖြစ်ကြပါတယ်။
+      [[mark:pt-q3]] တတိယမေးခွန်းက ဘယ်လို တည်ဆောက်ထားလဲပါ။ အဲဒီအထဲမှာမှ rule-based လား၊ ရိုးရိုး Machine Learning နဲ့ n-gram လား၊ ဒါမှမဟုတ် Deep Learning နဲ့ LLM လားဆိုတာ ခွဲသိရမှာ ဖြစ်ပါတယ်။ ဒါဆို စောစောက တွေ့ခဲ့တဲ့ n-gram ကို တစ်ချက် ပြန်စဉ်းစားကြည့်ရအောင်။ Neural network လုံးဝ မသုံးဘဲတောင် စာဆက်ခန့်မှန်းလို့ တကယ် ရနိုင်ပါ့မလား။ Python ထဲမှာ n-gram စာဆက်စက် သေးသေးလေးတစ်ခု ကိုယ်တိုင် ဆောက်စမ်းကြည့်ကြရအောင်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၇
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=7
+    actions:
+      - id: close-pdf
         type: pdf.close
-        at:
-          scene: start
-      - id: focus
+        at: { scene: start }
+      - id: show-3q
+        type: slide.show
+        at: { scene: start }
+        slideId: three-questions
+      - id: point-q1
+        type: slide.point
+        at: { mark: pt-q1 }
+        target: { x: 0.22, y: 0.42 }
+      - id: point-q2
+        type: slide.point
+        at: { mark: pt-q2 }
+        target: { x: 0.22, y: 0.64 }
+      - id: point-q3
+        type: slide.point
+        at: { mark: pt-q3 }
+        target: { x: 0.22, y: 0.86 }
+
+  - id: lab-ngram-run1
+    chapter: Neural network မပါတဲ့ n-gram စာဆက်စက်
+    narration: |-
+      ဒီမှာ neural network လုံးဝ မပါတဲ့ ရိုးရှင်းတဲ့ Python n-gram ဥပမာလေး တစ်ခု ရှိပါတယ်။ မိုး ရွာ၊ မိုး တိတ်၊ မိုး ရွာ၊ နေ ပူ ဆိုပြီး မြန်မာ မိုးလေဝသ စကားလုံး အတွဲ ၄ တွဲ ထည့်ထားပါတယ်။
+      [[mark:sel-counter]] ဒီကြောင်းကို ကြည့်ပါ၊ ပထမစကားလုံးက မိုး နဲ့ ကိုက်တဲ့ အတွဲတွေကို ရှာပြီး၊ နောက်က လိုက်လာတဲ့ စကားလုံး တစ်ခုချင်းစီ ဘယ်နှကြိမ် ပါသလဲ ရေတွက်ထားတာပါ။ မိုး ရဲ့ နောက်မှာ ရွာ နဲ့ တိတ် ဘယ်စကားလုံးကို အများဆုံးအဖြစ် ခန့်မှန်းပေးမယ် ထင်သလဲ။
+      [[mark:run-1]] Run နှိပ်ပြီး n-gram ရဲ့ ခန့်မှန်းချက်ကို ကြည့်ကြည့်ရအောင်။
+      [[mark:pt-c1]] ပထမကြောင်းမှာ ရွာ က ၂ ကြိမ်၊ တိတ် က ၁ ကြိမ်လို့ အတိအကျ ရေတွက်ပြထားပါတယ်။
+      [[mark:pt-n1]] ဒုတိယကြောင်းမှာတော့ အများဆုံး ဖြစ်တဲ့ ရွာ ကို ၂ ကြိမ်နဲ့ နောက်စကားလုံးအဖြစ် ထုတ်ပေးလိုက်ပါပြီ။ ဒီလို ရှေ့စကားလုံး ၁ လုံးကြည့်ပြီး နောက် ၁ လုံး ရေတွက်ခန့်မှန်းတဲ့ n-gram ကို bigram လို့ ခေါ်ပါတယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၇
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=7
+      - title: Python · collections.Counter
+        url: https://docs.python.org/3/library/collections.html#collections.Counter
+    actions:
+      - id: close-3q
+        type: slide.close
+        at: { scene: start }
+      - id: sel-counter
         type: editor.select
-        at:
-          mark: focus
+        at: { mark: sel-counter }
         target:
           file: main.py
-          text: Counter(b for a, b in pairs if a == word)
+          text: Counter(nxt for prev, nxt in pairs if prev == word)
       - id: run
         type: runtime.run
-        at:
-          mark: run
+        at: { mark: run-1 }
         timeoutMs: 15000
-      - id: verify
+      - id: verify-run-1
         type: expect.output
-        at:
-          afterAction: run
-        contains: ('ရွာ', 2)
-      - id: result
+        at: { afterAction: run }
+        contains: next ရွာ 2
+      - id: pt-c1
         type: console.point
-        at:
-          mark: result
-        target:
-          text: ('ရွာ', 2)
-  - id: practice
-    chapter: ကိုယ်တိုင် ပြောင်းစမ်းပါ
+        at: { mark: pt-c1 }
+        target: { text: "counts {'ရွာ': 2, 'တိတ်': 1}" }
+      - id: pt-n1
+        type: console.point
+        at: { mark: pt-n1 }
+        target: { text: next ရွာ 2 }
+
+  - id: lab-ngram-flip
+    chapter: Data ပြောင်းရင် ခန့်မှန်းချက် ဘယ်လိုပြောင်းလဲ
     narration: |-
-      ခဏရပ်ပြီး မိုးအစား နေကို ထည့်ပြီး Run နှိပ်ပါ။ ဘယ်အတွဲက ကျန်မလဲ။
-      [[mark:answer]] ပူဆိုတဲ့ စကားလုံး တစ်ကြိမ်ပဲ တွေ့မယ်။ စာဆက်တဲ့ အလုပ်တူပေမဲ့ တည်ဆောက်ပုံကို ကြည့်မှ neural network သုံးမသုံး သိမယ်။
+      အခု ဒီ n-gram က ဘာမှ တွေးမနေဘဲ မြင်ဖူးတဲ့ အကြိမ်အရေအတွက်အတိုင်းပဲ ဆုံးဖြတ်နေတယ်ဆိုတာ သက်သေပြကြည့်ရအောင်။
+      [[mark:type-more]] စာရင်းထဲမှာ မိုး တိတ် ဆိုတဲ့ အတွဲ ၂ တွဲ ထပ်ဖြည့်လိုက်ပါမယ်။ အရင်က ရွာ က ၂ ကြိမ်၊ တိတ် က ၁ ကြိမ် ဖြစ်နေခဲ့တာမို့၊ အခု တိတ် ၂ ကြိမ် ထပ်တိုးလာရင် ခန့်မှန်းချက် ဘယ်ဘက် ပြောင်းသွားမလဲ ကြိုခန့်မှန်းထားပါနော်။
+      [[mark:run-2]] Run နှိပ်ပြီး ရလဒ်အသစ်ကို စစ်ကြည့်ရအောင်။
+      [[mark:pt-c2]] ပထမကြောင်းမှာ ရွာ က ၂ ကြိမ်ပဲ ကျန်ပြီး တိတ် က ၃ ကြိမ်အထိ ကျော်တက်သွားပါပြီ။
+      [[mark:pt-n2]] ဒုတိယကြောင်းမှာလည်း နောက်စကားလုံး ခန့်မှန်းချက်က ရွာ ကနေ တိတ် ဆီ ချက်ချင်း ပြောင်းသွားတာ တွေ့ရပါမယ်။ ဘာ neural network မှ မပါဘဲ၊ ရေတွက်ရုံနဲ့တောင် စာဆက်ထုတ်ပေးနိုင်တာမို့ Generative AI ဟာ LLM တစ်ခုတည်း မဟုတ်ဘူးဆိုတာ ပိုရှင်းသွားပြီနော်။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၇
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=7
     actions:
-      - id: expand
+      - id: collapse-for-edit
         type: runtime.collapseDock
-        at:
-          scene: start
-      - id: change
+        at: { scene: start }
+      - id: add-pairs
+        type: editor.type
+        at: { mark: type-more }
+        target:
+          file: main.py
+          after: "    (\"မိုး\", \"ရွာ\"), (\"နေ\", \"ပူ\"),\n"
+        text: "    (\"မိုး\", \"တိတ်\"), (\"မိုး\", \"တိတ်\"),\n"
+        cadence: fast-explainer
+      - id: verify-pairs-file
+        type: expect.file
+        at: { afterAction: add-pairs }
+        path: main.py
+        contains: '("မိုး", "တိတ်"), ("မိုး", "တိတ်")'
+      - id: rerun
+        type: runtime.run
+        at: { mark: run-2 }
+        timeoutMs: 15000
+      - id: verify-run-2
+        type: expect.output
+        at: { afterAction: rerun }
+        contains: next တိတ် 3
+      - id: pt-c2
+        type: console.point
+        at: { mark: pt-c2 }
+        target: { text: "counts {'ရွာ': 2, 'တိတ်': 3}" }
+      - id: pt-n2
+        type: console.point
+        at: { mark: pt-n2 }
+        target: { text: next တိတ် 3 }
+
+  - id: handover-recap
+    chapter: ကိုယ်တိုင် စမ်းကြည့်ပြီး ပြန်ချုပ်မယ်
+    narration: |-
+      ကဲ၊ အခုတော့ ကိုယ်တိုင် ပြောင်းစမ်းကြည့်ဖို့ အလှည့် ရောက်ပါပြီ။
+      [[mark:sel-try]] သင်ခန်းစာကို ခဏရပ်ပြီး ဒီ word နေရာမှာ မိုး အစား နေ လို့ ပြောင်းပြီး Run နှိပ်ကြည့်ပါ။ ပြီးရင် စာရင်းထဲ လုံးဝ မပါတဲ့ လေ လို စကားလုံးတစ်လုံး ထည့်စမ်းကြည့်ပါနော်။ မမြင်ဖူးတဲ့ စကားလုံး ကြုံတဲ့အခါ n-gram ဘယ်လို အကန့်အသတ် ရှိသွားသလဲ ကိုယ်တိုင် ခံစားမိပါလိမ့်မယ်။
+      [[mark:show-recap]] ဒီနေ့ မေးခွန်းကို ပြန်ချုပ်ဖြေရရင်၊ အသံဖတ်ပေးတဲ့ TTS နဲ့ အသံကနေ စာပြောင်းတဲ့ ASR တို့ဟာ Speech နယ်ပယ်က စနစ်တွေဖြစ်ပြီး အသံထုတ်တိုင်း LLM မဟုတ်ပါဘူး။ AI တစ်ခုကို တွေ့တိုင်း ဘာလုပ်သလဲ၊ ဘယ်နယ်ပယ်လဲ၊ ဘယ်လို တည်ဆောက်ထားသလဲ ဆိုတဲ့ မေးခွန်း ၃ ခုနဲ့ ခွဲကြည့်လိုက်ပါ။
+      [[mark:pt-next]] အခု n-gram က ရေတွက်ရုံပဲ လုပ်နိုင်တယ်ဆိုတာ မြင်ပြီးပြီနော်။ ဒါဆို တကယ့် Machine Learning model တစ်ခုက ဥပမာတွေကနေ ဂဏန်းတွေကို ဘယ်လို တဖြည်းဖြည်း သင်ယူသွားသလဲ။ နောက်သင်ခန်းစာမှာ အိမ်ဈေး ခန့်မှန်းရင်း စက်သင်ယူပုံကို ဖွင့်ကြည့်ကြပါမယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၇
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=7
+    actions:
+      - id: sel-try
         type: editor.select
-        at:
-          afterAction: expand
+        at: { mark: sel-try }
         target:
           file: main.py
           text: word = "မိုး"
+      - id: show-recap
+        type: slide.show
+        at: { mark: show-recap }
+        slideId: recap
+      - id: pt-takeaway
+        type: slide.point
+        at: { mark: show-recap, offsetMs: 700 }
+        target: { x: 0.45, y: 0.56 }
+      - id: pt-next
+        type: slide.point
+        at: { mark: pt-next }
+        target: { x: 0.25, y: 0.80 }
 checks:
   - type: timing.p95Ms
     max: 300

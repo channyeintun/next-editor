@@ -21,13 +21,329 @@ lesson:
         def rain(s):
             return 1 / (1 + exp(-s))
 
+        print("before", round(rain(score), 3), "loss", round(-log(rain(score)), 3))
+
         for _ in range(steps):
             p = rain(score)
             gradient = p - 1
             score -= 0.5 * gradient
 
-        print("loss", round(-log(rain(score)), 3))
+        print("after_loss", round(-log(rain(score)), 3))
         print("inference", [round(rain(score), 3) for _ in range(2)])
+  slides:
+    - id: opening
+      contentType: html
+      name: ChatGPT ကို မေးလိုက်တာနဲ့ ချက်ချင်း သင်သွားပြီလား
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:9vh;left:8vw;font:700 1.6vw system-ui,sans-serif;letter-spacing:.12em;color:#79f3c4}.title{position:absolute;top:20vh;left:8vw;width:84vw;font-size:3.85vw;line-height:1.55;font-weight:800}.sub{position:absolute;top:40vh;left:8vw;width:84vw;font-size:1.95vw;line-height:1.6;color:#cbd8f7}.card{position:absolute;top:56vh;height:22vh;width:39vw;border-radius:1.4vw;padding:2.4vh 2.4vw;border:.22vw solid}.c1{left:8vw;background:#1b2c5c;border-color:#ffda49}.c2{left:53vw;background:#162d68;border-color:#79f3c4}.ch{font:800 2.1vw system-ui,sans-serif;margin-bottom:1.1vh}.c1 .ch{color:#ffda49}.c2 .ch{color:#79f3c4}.cb{font-size:1.78vw;line-height:1.55;color:#f4f7ff}.foot{position:absolute;bottom:7vh;left:8vw;font:600 1.35vw system-ui,sans-serif;letter-spacing:.08em;color:#9eb3e3}</style><main class="sd"><div class="tag">AI A SHALLOW DIVE &nbsp;·&nbsp; LESSON 21 · PART 5</div><div class="title">ChatGPT ကို စာရိုက်မေးလိုက်တာနဲ့<br>သူ ချက်ချင်း သင်သွားပြီလား</div><div class="sub">သင်ခန်းစာ ၂၀ လုံးမှာ တွေ့ခဲ့တဲ့ အစိတ်အပိုင်းတွေကို မြေပုံတစ်ချပ်တည်းပေါ်မှာ ပြန်ဆက်ကြမယ်</div><div class="card c1"><div class="ch">Training Loop</div><div class="cb">အမှားတိုင်းပြီး နောက်ပြန်တွက် · Optimizer က Parameter တွေကို ပြင်တယ်</div></div><div class="card c2"><div class="ch">Inference Loop</div><div class="cb">Weight တွေ အသေ · KV Cache ပြန်သုံးပြီး စာတစ်လုံးချင်း ထုတ်ပေးတယ်</div></div><div class="foot">INTRODUCTION TO AI — A SHALLOW DIVE &nbsp;/&nbsp; PART 5 · PAGE 48</div></main>'
+    - id: four-colors
+      contentType: html
+      name: မြေပုံထဲက အရောင် ၄ ရောင်
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:7vh;left:8vw;font:700 1.5vw system-ui,sans-serif;letter-spacing:.12em;color:#79f3c4}.title{position:absolute;top:13vh;left:8vw;width:84vw;font-size:3.1vw;font-weight:800;line-height:1.45}.g{position:absolute;width:40vw;height:28vh;border-radius:1.4vw;padding:2.6vh 2.5vw;background:#162b61;border-top:.55vh solid}.g1{top:27vh;left:8vw;border-color:#79f3c4}.g2{top:27vh;left:52vw;border-color:#60a5fa}.g3{top:60vh;left:8vw;border-color:#ff7b72}.g4{top:60vh;left:52vw;border-color:#ffda49}.gh{font:800 2.05vw system-ui,"Noto Sans Myanmar",sans-serif;margin-bottom:1.2vh}.g1 .gh{color:#79f3c4}.g2 .gh{color:#60a5fa}.g3 .gh{color:#ff9b94}.g4 .gh{color:#ffda49}.gb{font-size:1.75vw;line-height:1.55;color:#eef3ff}</style><main class="sd"><div class="tag">PART 5 &nbsp;·&nbsp; 4-COLOR MENTAL MAP</div><div class="title">စာမျက်နှာ ၄၈ မြေပုံထဲက အရောင် ၄ ရောင်</div><div class="g g1"><div class="gh">အစိမ်း · Data</div><div class="gb">Raw text သန့်စင် · Split လုပ်ပြီး Token ID တွေအဖြစ် ပြင်ဆင်တဲ့ အပိုင်း</div></div><div class="g g2"><div class="gh">အပြာ · Forward Compute</div><div class="gb">Embedding · Transformer · Logits · Softmax ရှေ့ဆက် တွက်ချက်မှု</div></div><div class="g g3"><div class="gh">အနီ · Loss · Grad · Opt</div><div class="gb">အမှားတိုင်း · Backprop နဲ့ Gradient ရှာ · ပြင်မယ့် ဦးတည်ရာ ပြတဲ့လမ်း</div></div><div class="g g4"><div class="gh">အဝါ · Parameters (Weights)</div><div class="gb">Model ရဲ့ ကိန်းဂဏန်းများ · Training မှာ ပြောင်းပြီး Inference မှာ အသေ</div></div></main>'
+    - id: recap
+      contentType: html
+      name: ပြန်ချုပ်ရရင်
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:10vh;left:8vw;font:700 1.6vw system-ui,sans-serif;letter-spacing:.12em;color:#ffda49}.box{position:absolute;top:22vh;left:8vw;width:84vw;height:40vh;border-radius:1.6vw;background:#162b61;border:.22vw solid #ffda49;padding:4vh 3.5vw;display:flex;flex-direction:column;justify-content:center;gap:2.8vh}.line{font-size:2.35vw;line-height:1.6;font-weight:700}.a{color:#ffda49}.b{color:#79f3c4}.next{position:absolute;top:70vh;left:8vw;width:84vw;padding:2.6vh 2.8vw;border-radius:1.2vw;background:#122554;border:.16vw solid #3c5ba9;font-size:1.85vw;line-height:1.55;color:#d6e2ff}.nl{color:#79f3c4;font-weight:800;margin-right:1vw}</style><main class="sd"><div class="tag">LESSON 21 &nbsp;·&nbsp; TAKEAWAY</div><div class="box"><div class="line"><span class="a">Training</span> — Forward + Loss + Backprop + Optimizer ပါလို့ အဝါရောင် Weight တွေ ပြောင်းတယ်</div><div class="line"><span class="b">Inference</span> — Forward + Sampling + KV Cache ပဲ ပါ · Weight အသေမို့ အခါခါမေးလည်း မသင်ဘူး</div></div><div class="next"><span class="nl">NEXT 22</span>သင်တန်း အနှစ်ချုပ် — မေးခွန်း ၁၄ ခု စမ်းသပ်ချက်နဲ့ ရှေ့ဆက်လေ့လာဖို့ လမ်းကြောင်း</div></main>'
+  whiteboardAssets:
+    - {
+        id: l-title,
+        kind: text,
+        x: 270,
+        y: 154,
+        width: 810,
+        height: 48,
+        text: "Training Loop vs Inference Loop",
+        strokeColor: "#1e1e1e",
+        fontSize: 36,
+      }
+    - {
+        id: tr-hdr,
+        kind: text,
+        x: 270,
+        y: 214,
+        width: 780,
+        height: 36,
+        text: "1. Training: Weights CHANGE (Red Path)",
+        strokeColor: "#e03131",
+        fontSize: 28,
+      }
+    - {
+        id: tr-data,
+        kind: rectangle,
+        x: 270,
+        y: 260,
+        width: 135,
+        height: 74,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: tr-data-t,
+        kind: text,
+        x: 270,
+        y: 279,
+        width: 135,
+        height: 36,
+        align: center,
+        text: "Data",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: tr-a1,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 410,
+        y: 279,
+        width: 38,
+        height: 36,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: tr-fwd,
+        kind: rectangle,
+        x: 453,
+        y: 260,
+        width: 165,
+        height: 74,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: tr-fwd-t,
+        kind: text,
+        x: 453,
+        y: 279,
+        width: 165,
+        height: 36,
+        align: center,
+        text: "Forward",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: tr-a2,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 623,
+        y: 279,
+        width: 38,
+        height: 36,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: tr-red,
+        kind: rectangle,
+        x: 666,
+        y: 260,
+        width: 195,
+        height: 74,
+        rounded: true,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: tr-red-t,
+        kind: text,
+        x: 666,
+        y: 279,
+        width: 195,
+        height: 36,
+        align: center,
+        text: "Loss+Opt",
+        strokeColor: "#e03131",
+        fontSize: 28,
+      }
+    - {
+        id: tr-a3,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 866,
+        y: 279,
+        width: 38,
+        height: 36,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: tr-w,
+        kind: rectangle,
+        x: 909,
+        y: 260,
+        width: 165,
+        height: 74,
+        rounded: true,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: tr-w-t,
+        kind: text,
+        x: 909,
+        y: 279,
+        width: 165,
+        height: 36,
+        align: center,
+        text: "Update W",
+        strokeColor: "#f08c00",
+        fontSize: 28,
+      }
+    - {
+        id: tr-loop,
+        kind: freedraw,
+        stroke: arrow-arc-left,
+        x: 520,
+        y: 340,
+        width: 470,
+        height: 40,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: in-hdr,
+        kind: text,
+        x: 270,
+        y: 414,
+        width: 800,
+        height: 36,
+        text: "2. Inference: Weights FROZEN (No Red)",
+        strokeColor: "#2f9e44",
+        fontSize: 28,
+      }
+    - {
+        id: in-pr,
+        kind: rectangle,
+        x: 270,
+        y: 460,
+        width: 155,
+        height: 74,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: in-pr-t,
+        kind: text,
+        x: 270,
+        y: 479,
+        width: 155,
+        height: 36,
+        align: center,
+        text: "Prompt",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: in-a1,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 430,
+        y: 479,
+        width: 38,
+        height: 36,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: in-fwd,
+        kind: rectangle,
+        x: 473,
+        y: 460,
+        width: 165,
+        height: 74,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: in-fwd-t,
+        kind: text,
+        x: 473,
+        y: 479,
+        width: 165,
+        height: 36,
+        align: center,
+        text: "Forward",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: in-a2,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 643,
+        y: 479,
+        width: 38,
+        height: 36,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: in-kv,
+        kind: rectangle,
+        x: 686,
+        y: 460,
+        width: 185,
+        height: 74,
+        rounded: true,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: in-kv-t,
+        kind: text,
+        x: 686,
+        y: 479,
+        width: 185,
+        height: 36,
+        align: center,
+        text: "Sample+KV",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: in-a3,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 876,
+        y: 479,
+        width: 38,
+        height: 36,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: in-out,
+        kind: rectangle,
+        x: 919,
+        y: 460,
+        width: 155,
+        height: 74,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: in-out-t,
+        kind: text,
+        x: 919,
+        y: 479,
+        width: 155,
+        height: 36,
+        align: center,
+        text: "Output",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: in-note,
+        kind: text,
+        x: 270,
+        y: 556,
+        width: 800,
+        height: 36,
+        text: "Frozen W: No Loss · No Grad · No Opt",
+        strokeColor: "#f08c00",
+        fontSize: 28,
+      }
+    - {
+        id: in-under,
+        kind: freedraw,
+        stroke: double-underline,
+        x: 270,
+        y: 602,
+        width: 360,
+        height: 14,
+        strokeColor: "#f08c00",
+      }
   pdf:
     asset: Introduction-to-AI-A-Shallow-Dive-MM.pdf
     sha256: 5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c
@@ -43,122 +359,295 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    result:
-      status: success
-      output: |
-        loss 0.416
-        inference [0.66, 0.66]
+    results:
+      run:
+        status: success
+        output: |
+          before 0.5 loss 0.693
+          after_loss 0.416
+          inference [0.66, 0.66]
+      rerun:
+        status: success
+        output: |
+          before 0.5 loss 0.693
+          after_loss 0.693
+          inference [0.5, 0.5]
 scenes:
-  - id: page-48
-    chapter: အပြာ၊ အနီနဲ့ အဝါကို လိုက်ကြည့်မယ်
+  - id: hook
+    chapter: စာရိုက်မေးလိုက်တာနဲ့ ချက်ချင်း သင်သွားပြီလား
     narration: |-
-      မြန်မာစာလို့ ရိုက်ပေးလိုက်ရင် model က အဲဒီစာကို ချက်ချင်း သင်သွားပြီလား။ ဒီတစ်မျက်နှာမှာ အဝါရောင်အကွက် ဘယ်အချိန် ပြောင်းသလဲ လိုက်ကြည့်ရအောင်။ အပေါ်ဆုံး အစိမ်းရောင်တန်းမှာ စာတွေ သန့်စင်၊ အထပ်ဖယ်၊ အစုခွဲပြီး token ID ပြောင်းတယ်။ မြန်မာစာဆိုတဲ့ နမူနာက ဒီစာရင်းမှာ လေးလုံးပါ။
-      [[mark:p48-2]] အလယ်က အပြာရောင်မြားအတိုင်း သွားမယ်။ လက်ရှိ ID တွေနဲ့ embedding ရှာ၊ attention နဲ့ အချက်အလက် ရော၊ feed forward နဲ့ ထပ်တွက်တယ်။ ထွက်လာတဲ့ အမှတ်တွေကို ဖြစ်နိုင်ခြေ ပြောင်းတယ်။ ရှေ့သုံးလုံးကြည့်ထားတဲ့ နေရာမှာ စတုတ္ထလုံးက တကယ့်အဖြေဖြစ်လို့ အဲဒီအဖြေကို ဘယ်လောက်ပေးခဲ့သလဲ စစ်လို့ရတယ်။
-      [[mark:p48-3]] ညာဘက်အနီရောင်မြားက အဖြေမှန်နဲ့ တိုက်ပြီး loss ရှာတယ်။ နောက်ပြန်တွက်ရင် ပြင်မယ့် ကိန်းတိုင်းအတွက် gradient ရမယ်။ Optimizer က နှုန်းနဲ့ ချိန်ညှိပြီး အဝါရောင်ထဲက parameter ကို ပြင်တယ်။ နောက်တစ်စု လာရင် ကိန်းအသစ်နဲ့ ထပ်တွက်တယ်။ တစ်လှမ်းချင်း လှုပ်နိုင်လို့ ဖယ်ထားတဲ့ data နဲ့ပါ စစ်မယ်။
-      [[mark:p48-4]] အောက်တစ်တန်းက လေ့ကျင့်ပြီးသား ကိန်းတွေကို ယူတယ်။ ကိုယ်လိုတဲ့ အမေးအဖြေနဲ့ ထပ်သင်ရင် အလယ်က လမ်းကြောင်းကိုပဲ နောက်တစ်ကြိမ် သုံးတာပါ။ တိုင်းတာ၊ လိုရင် ချုံ့၊ ပြန်စစ်ပြီး သုံးမယ့်စက်ပေါ် တင်မယ်။ အခုကစပြီး စာပြန်ဖြေတဲ့ဘက်ကို ကြည့်ပါ။
-      [[mark:p48-5]] အနက်ရောင်ဘောင်ထဲမှာ prompt ကနေ အမှတ်ရတဲ့အထိ အဆင့်တွေ တူတယ်။ ဒီတစ်ခါ အဖြေမှန် မပေးထားဘူး။ တစ်လုံးရွေး၊ နောက်မှာကပ်၊ cache ပြန်သုံးပြီး ဆက်တွက်မယ်။ အဖြေကို စာပြန်ပြောင်းတဲ့အထိ optimizer မခေါ်ဘူး။ စာရှည်လာလို့ cache ကြီးသွားနိုင်ပေမဲ့ weight ဟောင်းပဲ သုံးနေတယ်။
+      အခု အပိုင်း ၅ ကို ရောက်လာပါပြီ။ သင်ခန်းစာ ၂၀ လုံးမှာ တစ်ပိုင်းချင်းစီ ဖွင့်ကြည့်ခဲ့သမျှကို ဒီနေ့ မြေပုံတစ်ချပ်တည်းပေါ်မှာ ပြန်ဆက်ကြည့်ကြမယ်။ အရင်ဆုံး မေးခွန်းတစ်ခု မေးချင်ပါတယ်၊ ChatGPT ကို စာတစ်ကြောင်း ရိုက်မေးလိုက်တာနဲ့ model က အဲဒီစာကနေ ချက်ချင်း သင်သွားပြီလား။
+      [[mark:pt-train]] အဲဒီအဖြေကို ရှင်းရှင်းလင်းလင်း မြင်ဖို့ လမ်းကြောင်း နှစ်ခုကို ခွဲကြည့်ရပါမယ်။ ပထမတစ်ခုက အမှားတိုင်းပြီး optimizer နဲ့ weight တွေကို ပြင်တဲ့ training loop ပါ။
+      [[mark:pt-infer]] ဒုတိယတစ်ခုကတော့ weight တွေကို အသေထားပြီး KV cache ပြန်သုံးကာ စာတစ်လုံးချင်း ထုတ်ပေးတဲ့ inference loop ဖြစ်ပါတယ်။ ဒီနှစ်ခု ဘယ်နေရာမှာ တူပြီး ဘယ်နေရာမှာ လုံးဝ ကွာသွားသလဲ ကြည့်ကြရအောင်။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၈
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=48
     actions:
-      - id: p48-1
-        type: pdf.show
-        at:
-          scene: start
-        page: 1
-        zoom: 2.35
-        x: 0.5
-        y: 0
-      - id: p48-2
-        type: pdf.show
-        at:
-          mark: p48-2
-        page: 1
-        zoom: 2.34
-        x: 0.5
-        y: 0.27
-      - id: p48-3
-        type: pdf.show
-        at:
-          mark: p48-3
-        page: 1
-        zoom: 2.46
-        x: 0.5
-        y: 0.53
-      - id: p48-4
-        type: pdf.show
-        at:
-          mark: p48-4
-        page: 1
-        zoom: 2.5
-        x: 0.5
-        y: 0.73
-      - id: p48-5
-        type: pdf.show
-        at:
-          mark: p48-5
-        page: 1
-        zoom: 2.38
-        x: 0.5
-        y: 1
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
+      - id: show-opening
+        type: slide.show
+        at: { scene: start }
+        slideId: opening
+      - id: point-train
+        type: slide.point
+        at: { mark: pt-train }
+        target: { x: 0.24, y: 0.74 }
+      - id: point-infer
+        type: slide.point
+        at: { mark: pt-infer }
+        target: { x: 0.68, y: 0.74 }
+
+  - id: color-key
+    chapter: မြေပုံထဲက အရောင် ၄ ရောင်ရဲ့ အဓိပ္ပာယ်
     narration: |-
-      အခု Transformer တစ်ခုလုံးအစား တစ်နေရာစာ၊ ကိန်းတစ်လုံးပါတဲ့ model သေးသေးလေး သင်မယ်။ မိုးနောက်မှာ ရွာနဲ့ တိတ် နှစ်ခုပဲ ရှိတယ်။ Sigmoid က ရွာရဲ့ ဖြစ်နိုင်ခြေ ပေးတယ်။ အစမှာ နှစ်ခု ဖြစ်နိုင်ခြေ တူတယ်။
-      [[mark:focus]] အမှန်ကို ရွာလို့ ၁ ပေးထားတယ်။ ဒီ sigmoid နဲ့ cross entropy တွဲရင် အမှတ်အတွက် gradient က ဖြစ်နိုင်ခြေထဲက အဖြေမှန်ကို နုတ်တာပါ။ သုံးခါ ပြင်ပြီးရင် တစ်ဝက်ထက် ပိုမလား။
-      [[mark:run]] သုံးလှမ်း သင်ပြီး နှစ်ခါဆက် မေးကြည့်မယ်။
-      [[mark:result]] နှစ်ခါလုံး ၆၆ ရာခိုင်နှုန်း ဝန်းကျင် တူနေတယ်။ ဒီမှာ မဲနှိုက်တာမလုပ်ဘဲ ဖြစ်နိုင်ခြေကိုပဲ ကြည့်တာပါ။ အောက်ဆုံးမှာ ပြန်တွက်ပေမဲ့ အမှတ်ကို ပြန်မရေးဘူး။
+      စာအုပ် စာမျက်နှာ ၄၈ ပေါ်က မြေပုံကြီးကို မဖွင့်ခင်၊ အဲဒီမြေပုံတစ်ခုလုံးကို ဖတ်တတ်စေမယ့် အရောင် ၄ ရောင်ကို အရင် မှတ်ထားရအောင်။
+      [[mark:pt-green]] အစိမ်းရောင်က data အပိုင်းပါ။ စာသားတွေ သန့်စင်၊ အထပ်ဖယ်၊ split ခွဲပြီး model ဖတ်နိုင်မယ့် token ID တွေ ပြောင်းပေးတဲ့ အဆင့် ဖြစ်ပါတယ်။
+      [[mark:pt-blue]] အပြာရောင်က forward တွက်ချက်မှု ဖြစ်ပါတယ်။ Embedding ရှာ၊ Transformer ထဲက attention နဲ့ feed-forward တွေ ဖြတ်ပြီး၊ logits ကနေ softmax ဖြစ်နိုင်ခြေ ထုတ်ပေးတဲ့ လမ်းကြောင်းပါ။
+      [[mark:pt-red]] အနီရောင်ကတော့ သင်ယူမှုရဲ့ အသက် ဖြစ်ပါတယ်။ တကယ့် အဖြေမှန်နဲ့ တိုက်ပြီး loss ရှာ၊ backpropagation နဲ့ gradient တွက်၊ optimizer က ဘယ်ဘက် ပြင်ရမလဲ ဆုံးဖြတ်ပေးတဲ့ လမ်းပါ။
+      [[mark:pt-yellow]] နောက်ဆုံး အဝါရောင်က model ရဲ့ parameter တွေ ဖြစ်တဲ့ weight ကိန်းဂဏန်းတွေပါ။ ဒီအဝါရောင် အကွက် ဘယ်အချိန် ပြောင်းပြီး ဘယ်အချိန် အသေ ဖြစ်နေသလဲဆိုတာပဲ သတိထား လိုက်ကြည့်သွားရုံပါပဲ။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၈
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=48
     actions:
-      - id: close
+      - id: show-colors
+        type: slide.show
+        at: { scene: start }
+        slideId: four-colors
+      - id: point-green
+        type: slide.point
+        at: { mark: pt-green }
+        target: { x: 0.24, y: 0.48 }
+      - id: point-blue
+        type: slide.point
+        at: { mark: pt-blue }
+        target: { x: 0.68, y: 0.48 }
+      - id: point-red
+        type: slide.point
+        at: { mark: pt-red }
+        target: { x: 0.24, y: 0.81 }
+      - id: point-yellow
+        type: slide.point
+        at: { mark: pt-yellow }
+        target: { x: 0.68, y: 0.81 }
+
+  - id: board-two-loops
+    chapter: Training Loop နဲ့ Inference Loop ယှဉ်ဆွဲကြည့်မယ်
+    narration: |-
+      ကဲ၊ အဲဒီ အရောင် ၄ ရောင်ကို သုံးပြီး loop နှစ်ခုကို whiteboard ပေါ်မှာ အပေါ်နဲ့ အောက် ယှဉ်ဆွဲကြည့်ရအောင်။
+      [[mark:wb-train]] အပေါ်က training loop မှာ အစိမ်းရောင် data ဝင်လာပြီး အပြာရောင် forward တွက်ချက်မှုကို ဖြတ်ပါတယ်။ ပြီးတာနဲ့ အနီရောင် လမ်းကြောင်း ဝင်လာပြီး loss တွက်၊ gradient ရှာ၊ optimizer က အဝါရောင် weight တွေကို ပြင်ပေးလိုက်ပါတယ်။ အဲဒီ weight အသစ်တွေနဲ့ပဲ နောက် batch ကို ထပ်ပတ်ရင်း loss ကျလာအောင် အကြိမ်ထောင်သောင်းချီ သင်ယူသွားတာပါ။
+      [[mark:wb-pt-train]] ဒီ Update weight အကွက်ကို မှတ်ထားပါနော်။ Training ရဲ့ တစ်ခုတည်းသော ရည်ရွယ်ချက်က အဲဒီ အဝါရောင် weight ဂဏန်းတွေကို ပိုကောင်းအောင် ပြင်ဖို့ပါ။
+      [[mark:wb-infer]] အခု အောက်က inference loop ကို ကြည့်လိုက်ပါ။ ကိုယ့် prompt ဝင်လာပြီး အပြာရောင် forward တွက်ချက်မှု ဖြတ်တာချင်း တူပါတယ်။ ဒါပေမဲ့ အဲဒီနောက်မှာ အနီရောင် လမ်းကြောင်း လုံးဝ မရှိတော့ပါဘူး။ Sampling နဲ့ စာတစ်လုံး ရွေး၊ KV cache ပြန်သုံးပြီး အဖြေ ထုတ်ပေးရုံသက်သက်ပါပဲ။
+      [[mark:wb-pt-frozen]] အောက်ဆုံး မှတ်ချက်အတိုင်း inference မှာ weight တွေက အသေ ဖြစ်နေပါပြီ။ Loss မတွက်ဘူး၊ gradient မရှာဘူး၊ optimizer မခေါ်ဘူး။ ဒါကြောင့် ChatGPT ကို စာရိုက်မေးလိုက်ရုံနဲ့ သူ့ weight တွေ ချက်ချင်း ပြောင်းပြီး သင်သွားတာ မဟုတ်ပါဘူး။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၈
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=48
+    actions:
+      - id: close-colors
+        type: slide.close
+        at: { scene: start }
+      - id: open-board
+        type: whiteboard.apply
+        at: { scene: start }
+        open: true
+        clear: true
+        upsertIds: [l-title]
+      - id: draw-train
+        type: whiteboard.apply
+        at: { mark: wb-train }
+        upsertIds:
+          [
+            tr-hdr,
+            tr-data,
+            tr-data-t,
+            tr-a1,
+            tr-fwd,
+            tr-fwd-t,
+            tr-a2,
+            tr-red,
+            tr-red-t,
+            tr-a3,
+            tr-w,
+            tr-w-t,
+            tr-loop,
+          ]
+        drawMs: 4200
+      - id: point-train-w
+        type: whiteboard.point
+        at: { mark: wb-pt-train }
+        target: { assetId: tr-w }
+      - id: draw-infer
+        type: whiteboard.apply
+        at: { mark: wb-infer }
+        upsertIds:
+          [
+            in-hdr,
+            in-pr,
+            in-pr-t,
+            in-a1,
+            in-fwd,
+            in-fwd-t,
+            in-a2,
+            in-kv,
+            in-kv-t,
+            in-a3,
+            in-out,
+            in-out-t,
+          ]
+        drawMs: 3900
+      - id: draw-frozen
+        type: whiteboard.apply
+        at: { mark: wb-pt-frozen }
+        upsertIds: [in-note, in-under]
+        drawMs: 900
+      - id: point-frozen
+        type: whiteboard.point
+        at: { afterAction: draw-frozen }
+        target: { assetId: in-note }
+
+  - id: book-poster
+    chapter: စာမျက်နှာ ၄၈ မြေပုံအပြည့်ကို ဖတ်ကြည့်မယ်
+    narration: |-
+      အခု စာအုပ် စာမျက်နှာ ၄၈ မြေပုံအပြည့်ကို ဖွင့်ကြည့်ရအောင်။ အရောင် ၄ ရောင် သိထားတော့ တစ်မျက်နှာလုံး ရှင်းနေပြီနော်။ အပေါ်ပိုင်းမှာ မြန်မာစာ ကို token ID ၄ လုံး ပြောင်းပြီး၊ အပြာရောင် Transformer ဖြတ်ကာ၊ အနီရောင် loss နဲ့ backpropagation လမ်းအတိုင်း optimizer က အဝါရောင် parameter တွေ ပြင်နေတဲ့ training loop ကို မြင်ရပါမယ်။ အလယ်က မျဉ်းကွေးမှာလည်း ပတ်လေ loss ကျလေ ဖြစ်နေပါတယ်။
+      [[mark:show-infer-band]] အခု အောက်ပိုင်းကို ကြည့်လိုက်ပါ။ သင်ပြီးသား အဝါရောင် parameter တွေကို LoRA နဲ့ ထပ် fine-tune လုပ်၊ validation စစ်၊ quantization နဲ့ ချုံ့ပြီး deploy တင်လိုက်ပါတယ်။ အောက်ဆုံး အနက်ရောင် inference ဘောင်ထဲမှာတော့ Parameter မပြောင်း ဆိုတဲ့အတိုင်း အသေ weight တွေနဲ့ KV cache ကိုပဲ သုံးကာ စာတစ်လုံးချင်း ပြန်ဖြေပေးသွားတာ ဖြစ်ပါတယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၈
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=48
+    actions:
+      - id: close-board
+        type: whiteboard.apply
+        at: { scene: start }
+        open: false
+      - id: show-top
+        type: pdf.show
+        at: { scene: start }
+        page: 1
+        zoom: 1.95
+        x: 0.5
+        y: 0.25
+      - id: show-infer-band
+        type: pdf.show
+        at: { mark: show-infer-band }
+        page: 1
+        zoom: 1.95
+        x: 0.5
+        y: 0.85
+
+  - id: code-run1
+    chapter: Python နဲ့ Training နဲ့ Inference ကို ယှဉ်စမ်းမယ်
+    narration: |-
+      ကဲ၊ သင်ခန်းစာ ၃ မှာ တွေ့ခဲ့ဖူးတဲ့ မိုး နောက်မှာ ရွာ မလား၊ တိတ် မလား ဆိုတဲ့ မြန်မာ ဥပမာလေးကို ပြန်ယူပြီး၊ ကိန်းတစ်လုံးတည်းပါတဲ့ model သေးသေးလေးနဲ့ training နဲ့ inference ကွာခြားချက်ကို Python ထဲမှာ ကိုယ်တိုင် စမ်းကြည့်ရအောင်။ အစမှာ score က သုည ဖြစ်လို့ ရွာ နဲ့ တိတ် နှစ်ခုလုံး ၅၀ ရာခိုင်နှုန်းစီ တူနေပါတယ်။
+      [[mark:sel-grad]] ဒီကြောင်းကို ကြည့်ပါ၊ အဖြေမှန်ကို ရွာ ဖြစ်တဲ့ တစ် လို့ ပေးထားပြီး၊ gradient ရှာကာ score ကို သုံးလှမ်း ပြင်ပေးထားပါတယ်။ ပြီးမှ အောက်ဆုံးမှာ inference ကို နှစ်ခါဆက် ခေါ်ကြည့်ထားတယ်။ သုံးလှမ်း သင်ပြီးရင် ဖြစ်နိုင်ခြေ ဘယ်လောက် တက်လာပြီး၊ inference နှစ်ခါဆက် ခေါ်တဲ့အခါ တန်ဖိုး ပြောင်းသွားမယ် ထင်သလား။
+      [[mark:run-1]] Run နှိပ်ပြီး သင်မခင်နဲ့ သင်ပြီး ရလဒ် ၃ ကြောင်းလုံးကို စစ်ကြည့်ရအောင်။
+      [[mark:pt-before]] ပထမကြောင်းမှာ မသင်ခင် ရွာ ဖြစ်နိုင်ခြေက သုည ဒသမ ၅ နဲ့ loss က သုည ဒသမ ၆၉၃ ရှိပါတယ်။
+      [[mark:pt-after]] ဒုတိယကြောင်းမှာ သုံးလှမ်း သင်ပြီးတော့ loss က သုည ဒသမ ၄၁၆ အထိ သိသိသာသာ ကျသွားပါပြီ။
+      [[mark:pt-infer-out]] တတိယကြောင်းကို သေချာ ကြည့်ပါနော်။ Inference ကို နှစ်ခါဆက် ခေါ်လိုက်တော့ နှစ်ခါလုံး သုည ဒသမ ၆၆ အတိအကျ တူနေပါတယ်။ ဘာကြောင့်လဲဆိုတော့ inference က score ကို ဖတ်သုံးရုံပဲ လုပ်ပြီး လုံးဝ ပြန်မပြင်လို့ပါ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၈
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=48
+    actions:
+      - id: close-pdf
         type: pdf.close
-        at:
-          scene: start
-      - id: focus
+        at: { scene: start }
+      - id: sel-grad
         type: editor.select
-        at:
-          mark: focus
+        at: { mark: sel-grad }
         target:
           file: main.py
-          text: gradient = p - 1
+          text: "gradient = p - 1"
       - id: run
         type: runtime.run
-        at:
-          mark: run
+        at: { mark: run-1 }
         timeoutMs: 15000
-      - id: verify
+      - id: verify-run-1
         type: expect.output
-        at:
-          afterAction: run
-        contains: inference [0.66, 0.66]
-      - id: result
+        at: { afterAction: run }
+        contains: "inference [0.66, 0.66]"
+      - id: pt-before
         type: console.point
-        at:
-          mark: result
-        target:
-          text: inference [0.66, 0.66]
-  - id: practice
-    chapter: ကိုယ်တိုင် ပြောင်းစမ်းပါ
+        at: { mark: pt-before }
+        target: { text: "before 0.5 loss 0.693" }
+      - id: pt-after
+        type: console.point
+        at: { mark: pt-after }
+        target: { text: "after_loss 0.416" }
+      - id: pt-infer-out
+        type: console.point
+        at: { mark: pt-infer-out }
+        target: { text: "inference [0.66, 0.66]" }
+
+  - id: code-steps-zero
+    chapter: Training လုံးဝ မလုပ်ရင် Inference ဘာထွက်မလဲ
     narration: |-
-      ခဏရပ်ပြီး သင်တဲ့အကြိမ်ကို သုညထားပါ။ ဖြေတဲ့ နှစ်ကြိမ်တော့ မပြောင်းဘဲ Run နှိပ်ပါ။
-      [[mark:answer]] နှစ်ခါလုံး တစ်ဝက်ပဲ ရမယ်။ အဖြေထုတ်တာကို ထပ်လုပ်ရုံနဲ့ သင်ယူမသွားဘူး။ ပုံထဲမှာ အဝါရောင်ကိန်းတွေ ပြောင်းတဲ့လမ်းက သင်ယူတဲ့လမ်းပါ။
+      ဒါကို ပိုသေချာအောင် training အကြိမ်အရေအတွက် steps ကို သုည ထားပြီး၊ inference နှစ်ခါပဲ ခေါ်ကြည့်ရင် ဘာဖြစ်မယ် ထင်သလဲ။
+      [[mark:type-steps]] steps ကို သုည လို့ ထပ်ဖြည့်ပြီး စမ်းကြည့်ရအောင်။ ဒီလိုဆိုရင် အနီရောင် gradient နဲ့ optimizer loop ကြီး တစ်ခါမှ မပတ်တော့ဘဲ၊ အပြာရောင် inference နှစ်ခါပဲ တိုက်ရိုက် run သွားမှာ ဖြစ်ပါတယ်။
+      [[mark:run-2]] Run နှိပ်ပြီး ရလဒ်ကို နှိုင်းယှဉ်ကြည့်မယ်။
+      [[mark:pt-loss2]] တွေ့လား၊ သင်ပြီးနောက် loss က သုည ဒသမ ၆၉၃ အတိုင်း လုံးဝ မကျသွားပါဘူး။
+      [[mark:pt-inf2]] Inference နှစ်ခါလုံးလည်း သုည ဒသမ ၅ နဲ့ သုည ဒသမ ၅ အတိုင်း ငြိမ်နေပါပြီ။ ဆိုလိုတာက အဖြေထုတ်တဲ့ inference ကို ဘယ်နှခါပဲ ထပ်ခေါ်ခေါ် model က သူ့ဘာသာ သင်ယူမသွားပါဘူး။ အဝါရောင် parameter တွေ ပြောင်းတဲ့ တစ်ခုတည်းသော လမ်းက training loop ပဲ ဖြစ်ပါတယ်။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၈
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=48
     actions:
-      - id: expand
+      - id: collapse-for-edit
         type: runtime.collapseDock
-        at:
-          scene: start
-      - id: change
-        type: editor.select
-        at:
-          afterAction: expand
+        at: { scene: start }
+      - id: type-steps
+        type: editor.type
+        at: { mark: type-steps }
         target:
           file: main.py
-          text: steps = 3
+          after: "steps = 3\n"
+        text: "steps = 0\n"
+        cadence: fast-explainer
+      - id: verify-steps-edit
+        type: expect.file
+        at: { afterAction: type-steps }
+        path: main.py
+        contains: "steps = 0"
+      - id: rerun
+        type: runtime.run
+        at: { mark: run-2 }
+        timeoutMs: 15000
+      - id: verify-run-2
+        type: expect.output
+        at: { afterAction: rerun }
+        contains: "inference [0.5, 0.5]"
+      - id: pt-loss2
+        type: console.point
+        at: { mark: pt-loss2 }
+        target: { text: "after_loss 0.693" }
+      - id: pt-inf2
+        type: console.point
+        at: { mark: pt-inf2 }
+        target: { text: "inference [0.5, 0.5]" }
+
+  - id: handover-recap
+    chapter: ကိုယ်တိုင် စမ်းကြည့်ပြီး ပြန်ချုပ်မယ်
+    narration: |-
+      ကဲ၊ အခုတော့ ကိုယ်တိုင် steps ကို တိုးပြီး စမ်းကြည့်ဖို့ အလှည့် ရောက်ပါပြီ။
+      [[mark:sel-try]] သင်ခန်းစာကို ခဏရပ်ပြီး ဒီ steps သုည နေရာမှာ ၁၀ လို့ ပြောင်းပြီး Run နှိပ်ကြည့်ပါ။ ရွာ ဖြစ်နိုင်ခြေ ဘယ်လောက်အထိ တက်လာမလဲနဲ့၊ inference နှစ်ကြိမ်လုံး တူနေတုန်းပဲလားဆိုတာ ကိုယ်တိုင် စစ်ကြည့်ပါနော်။
+      [[mark:show-recap]] ပြန်ချုပ်ရရင်၊ training မှာ forward၊ loss၊ backpropagation နဲ့ optimizer ပါလို့ အဝါရောင် weight တွေ ပြောင်းလဲပါတယ်။ Inference မှာတော့ forward၊ sampling နဲ့ KV cache ပဲ ပါပြီး weight တွေ အသေ ဖြစ်နေလို့ အခါခါ မေးရုံနဲ့ သင်မသွားပါဘူး။
+      [[mark:pt-next]] အခု မြေပုံတစ်ခုလုံးကို မြင်သွားပြီဆိုတော့၊ နောက်ဆုံး သင်ခန်းစာ ၂၂ မှာ မေးခွန်း ၁၄ ခုနဲ့ ကိုယ့်နားလည်မှုကို စမ်းသပ်ပြီး၊ သင်တန်းပြီးရင် ရှေ့ဆက်လေ့လာဖို့ အကောင်းဆုံး လမ်းကြောင်းတွေကို အတူတူ ကြည့်ကြပါမယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၈
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=48
+    actions:
+      - id: sel-try
+        type: editor.select
+        at: { mark: sel-try }
+        target:
+          file: main.py
+          text: "steps = 0"
+      - id: show-recap
+        type: slide.show
+        at: { mark: show-recap }
+        slideId: recap
+      - id: pt-takeaway
+        type: slide.point
+        at: { mark: show-recap, offsetMs: 700 }
+        target: { x: 0.45, y: 0.56 }
+      - id: pt-next
+        type: slide.point
+        at: { mark: pt-next }
+        target: { x: 0.25, y: 0.80 }
 checks:
   - type: timing.p95Ms
     max: 300

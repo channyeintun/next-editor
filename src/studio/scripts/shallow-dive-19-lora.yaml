@@ -12,11 +12,188 @@ lesson:
       main.py: |
         # Weight အကုန်မပြင်ဘဲ ဘယ်လိုသင်မလဲ
 
-        width, rank = 4096, 16
-        base = width * width
-        adapter = width * rank + rank * width
-        print("base", base, "adapter", adapter)
-        print("ratio %", round(100 * adapter / base, 2))
+        width = 4096
+        rank = 16
+
+        full_params = width * width
+        lora_params = 2 * width * rank
+        ratio = round(100 * lora_params / full_params, 2)
+        qlora_gb = round(3.5 + 0.6 * (rank / 16), 1)
+
+        print("full_params", full_params)
+        print("lora_params", lora_params)
+        print("ratio %", ratio)
+        print("qlora_gb", qlora_gb)
+  slides:
+    - id: opening
+      contentType: html
+      name: Weight အကုန်မပြင်ဘဲ ဘယ်လိုသင်မလဲ
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:9vh;left:8vw;font:700 1.6vw system-ui,sans-serif;letter-spacing:.12em;color:#79f3c4}.title{position:absolute;top:20vh;left:8vw;width:84vw;font-size:4vw;line-height:1.55;font-weight:800}.sub{position:absolute;top:40vh;left:8vw;width:84vw;font-size:1.95vw;line-height:1.6;color:#cbd8f7}.card{position:absolute;top:56vh;height:22vh;width:39vw;border-radius:1.4vw;padding:2.4vh 2.4vw;border:.22vw solid}.c1{left:8vw;background:#162d68;border-color:#79f3c4}.c2{left:53vw;background:#1b2c5c;border-color:#ffda49}.ch{font:800 2.1vw system-ui,sans-serif;margin-bottom:1.1vh}.c1 .ch{color:#79f3c4}.c2 .ch{color:#ffda49}.cb{font-size:1.78vw;line-height:1.55;color:#f4f7ff}.foot{position:absolute;bottom:7vh;left:8vw;font:600 1.35vw system-ui,sans-serif;letter-spacing:.08em;color:#9eb3e3}</style><main class="sd"><div class="tag">AI A SHALLOW DIVE &nbsp;·&nbsp; LESSON 19</div><div class="title">Weight အကုန်မပြင်ဘဲ<br>ဘယ်လို Fine-Tune မလဲ</div><div class="sub">7B Model ကို အကုန်ပြင်ရင် VRAM 50 GB ကျော်လိုတယ် · Consumer GPU တစ်လုံးနဲ့ ဘယ်လို သင်ကြသလဲ</div><div class="card c1"><div class="ch">LoRA · Sticky-note</div><div class="cb">မူလ Weight ကို အသေထားပြီး ဘေးက Adapter အပါးလေး နှစ်ခုပဲ သင်တယ်</div></div><div class="card c2"><div class="ch">Quantization + QLoRA</div><div class="cb">Base ကို 4-bit နဲ့ ကျဉ်းကျဉ်းသိမ်း · 16-bit Adapter ကိုပဲ တိတိကျကျ သင်တယ်</div></div><div class="foot">INTRODUCTION TO AI — A SHALLOW DIVE &nbsp;/&nbsp; CHAPTER 19</div></main>'
+    - id: lora-anatomy
+      contentType: html
+      name: စာအုပ်ပေါ် Sticky-note ကပ်သလို LoRA
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:6vh;left:8vw;font:700 1.5vw system-ui,sans-serif;letter-spacing:.12em;color:#79f3c4}.title{position:absolute;top:11.5vh;left:8vw;width:84vw;font-size:3vw;font-weight:800;line-height:1.4}.row{position:absolute;left:8vw;width:84vw;height:16.5vh;border-radius:1.2vw;padding:2vh 2.5vw;background:#162b61;border-left:.6vw solid}.r1{top:23vh;border-color:#79f3c4}.r2{top:42.5vh;border-color:#ffda49}.r3{top:62vh;border-color:#c084fc}.rh{font:800 2vw system-ui,"Noto Sans Myanmar",sans-serif;margin-bottom:.8vh}.r1 .rh{color:#79f3c4}.r2 .rh{color:#ffda49}.r3 .rh{color:#d8b4fe}.rb{font-size:1.72vw;line-height:1.5;color:#eef3ff}.warn{position:absolute;top:82.5vh;left:8vw;width:84vw;padding:1.8vh 2.2vw;border-radius:1vw;background:#2b1e36;border:.18vw solid #ff7b72;font-size:1.58vw;line-height:1.5;color:#ffd8d4}</style><main class="sd"><div class="tag">CHAPTER 19 &nbsp;·&nbsp; STICKY-NOTE ANALOGY</div><div class="title">စာအုပ်ပေါ် Sticky-note ကပ်သလို LoRA အလုပ်လုပ်ပုံ</div><div class="row r1"><div class="rh">Rank (r) · Adapter အထူအပါး</div><div class="rb">8 · 16 · 32 လို သေးတဲ့ အကျယ် — ကြီးလေ ပြင်နိုင်စွမ်းများလေ · Parameter ပိုများလေ</div></div><div class="row r2"><div class="rh">Alpha ÷ Rank နဲ့ Zero Init</div><div class="rb">ပြင်ဆင်ချက် အားကို ချိန်ညှိ · အစမှာ တစ်ဖက်က သုညမို့ Step 0 မှာ မူလအဖြေ မပျက်ဘူး</div></div><div class="row r3"><div class="rh">Adapter ဖိုင်သေးသေးနဲ့ Merge</div><div class="rb">MB ဂဏန်းပဲရှိ · Base တစ်ခုတည်းပေါ် Adapter အများကြီး လဲတပ် · merge_and_unload နဲ့ ပေါင်းနိုင်</div></div><div class="warn">သတိပြုရန် — Parameter 1% သင်တိုင်း Memory 1% မဟုတ် · Base Weight နဲ့ Activation တွေ တင်ရတုန်း</div></main>'
+    - id: recap
+      contentType: html
+      name: ပြန်ချုပ်ရရင်
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:10vh;left:8vw;font:700 1.6vw system-ui,sans-serif;letter-spacing:.12em;color:#ffda49}.box{position:absolute;top:22vh;left:8vw;width:84vw;height:40vh;border-radius:1.6vw;background:#162b61;border:.22vw solid #ffda49;padding:4vh 3.5vw;display:flex;flex-direction:column;justify-content:center;gap:2.8vh}.line{font-size:2.35vw;line-height:1.6;font-weight:700}.a{color:#79f3c4}.b{color:#ffda49}.next{position:absolute;top:70vh;left:8vw;width:84vw;padding:2.6vh 2.8vw;border-radius:1.2vw;background:#122554;border:.16vw solid #3c5ba9;font-size:1.85vw;line-height:1.55;color:#d6e2ff}.nl{color:#79f3c4;font-weight:800;margin-right:1vw}</style><main class="sd"><div class="tag">LESSON 19 &nbsp;·&nbsp; TAKEAWAY</div><div class="box"><div class="line"><span class="a">LoRA</span> — မူလ Weight ကို အသေထား · ပါးတဲ့ Adapter ပဲသင်လို့ Gradient နဲ့ Optimizer သက်သာတယ်</div><div class="line"><span class="b">QLoRA</span> — 4-bit Base (3.5 GB) + 16-bit Adapter (0.6 GB) ပေါင်းပြီး 16 GB GPU မှာ 7B သင်နိုင်တယ်</div></div><div class="next"><span class="nl">NEXT 20</span>Inference မှာ ဆံ့နေတဲ့ စက်က Train နှိပ်မှ ဘာလို့ OOM ပြသလဲ — Memory နဲ့ Deploy</div></main>'
+  whiteboardAssets:
+    - {
+        id: wb-title,
+        kind: text,
+        x: 270,
+        y: 156,
+        width: 810,
+        height: 48,
+        text: "7B Model VRAM: 13x Memory Drop",
+        strokeColor: "#1e1e1e",
+        fontSize: 36,
+      }
+    - {
+        id: r1-lbl,
+        kind: text,
+        x: 270,
+        y: 222,
+        width: 790,
+        height: 36,
+        text: "1. Full FT: 56 GB (14W + 14G + 28 Opt)",
+        strokeColor: "#e03131",
+        fontSize: 28,
+      }
+    - { id: r1-w, kind: rectangle, x: 270, y: 266, width: 195, height: 64, strokeColor: "#e03131" }
+    - {
+        id: r1-w-t,
+        kind: text,
+        x: 270,
+        y: 280,
+        width: 195,
+        height: 36,
+        align: center,
+        text: "14W",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - { id: r1-g, kind: rectangle, x: 465, y: 266, width: 195, height: 64, strokeColor: "#e03131" }
+    - {
+        id: r1-g-t,
+        kind: text,
+        x: 465,
+        y: 280,
+        width: 195,
+        height: 36,
+        align: center,
+        text: "14G",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - { id: r1-o, kind: rectangle, x: 660, y: 266, width: 410, height: 64, strokeColor: "#e03131" }
+    - {
+        id: r1-o-t,
+        kind: text,
+        x: 660,
+        y: 280,
+        width: 410,
+        height: 36,
+        align: center,
+        text: "28 GB Optimizer",
+        strokeColor: "#e03131",
+        fontSize: 28,
+      }
+    - {
+        id: r2-lbl,
+        kind: text,
+        x: 270,
+        y: 356,
+        width: 790,
+        height: 36,
+        text: "2. LoRA: 14.6 GB (14W Frozen + 0.6)",
+        strokeColor: "#f08c00",
+        fontSize: 28,
+      }
+    - { id: r2-w, kind: rectangle, x: 270, y: 400, width: 280, height: 64, strokeColor: "#1971c2" }
+    - {
+        id: r2-w-t,
+        kind: text,
+        x: 270,
+        y: 414,
+        width: 280,
+        height: 36,
+        align: center,
+        text: "14W (16-bit)",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - { id: r2-a, kind: rectangle, x: 550, y: 400, width: 120, height: 64, strokeColor: "#f08c00" }
+    - {
+        id: r2-a-t,
+        kind: text,
+        x: 550,
+        y: 414,
+        width: 120,
+        height: 36,
+        align: center,
+        text: "+0.6",
+        strokeColor: "#f08c00",
+        fontSize: 28,
+      }
+    - {
+        id: r3-lbl,
+        kind: text,
+        x: 270,
+        y: 490,
+        width: 790,
+        height: 36,
+        text: "3. QLoRA: 4.1 GB (3.5 4-bit + 0.6)",
+        strokeColor: "#2f9e44",
+        fontSize: 28,
+      }
+    - { id: r3-w, kind: rectangle, x: 270, y: 534, width: 150, height: 64, strokeColor: "#2f9e44" }
+    - {
+        id: r3-w-t,
+        kind: text,
+        x: 270,
+        y: 548,
+        width: 150,
+        height: 36,
+        align: center,
+        text: "3.5W",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - { id: r3-a, kind: rectangle, x: 420, y: 534, width: 120, height: 64, strokeColor: "#f08c00" }
+    - {
+        id: r3-a-t,
+        kind: text,
+        x: 420,
+        y: 548,
+        width: 120,
+        height: 36,
+        align: center,
+        text: "+0.6",
+        strokeColor: "#f08c00",
+        fontSize: 28,
+      }
+    - {
+        id: r3-ok,
+        kind: text,
+        x: 560,
+        y: 548,
+        width: 500,
+        height: 36,
+        text: "-> 16 GB GPU မှာ Train နိုင်!",
+        strokeColor: "#2f9e44",
+        fontSize: 28,
+      }
+    - {
+        id: r3-under,
+        kind: freedraw,
+        stroke: double-underline,
+        x: 270,
+        y: 608,
+        width: 270,
+        height: 14,
+        strokeColor: "#2f9e44",
+      }
   pdf:
     asset: Introduction-to-AI-A-Shallow-Dive-MM.pdf
     sha256: 5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c
@@ -32,147 +209,278 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    result:
-      status: success
-      output: |
-        base 16777216 adapter 131072
-        ratio % 0.78
+    results:
+      run:
+        status: success
+        output: |
+          full_params 16777216
+          lora_params 131072
+          ratio % 0.78
+          qlora_gb 4.1
+      rerun:
+        status: success
+        output: |
+          full_params 16777216
+          lora_params 262144
+          ratio % 1.56
+          qlora_gb 4.7
 scenes:
-  - id: page-44
-    chapter: ဘယ်ကိန်းတွေကို ပြင်မလဲ
+  - id: hook
+    chapter: Weight အကုန်မပြင်ဘဲ ဘယ်လိုသင်မလဲ
     narration: |-
-      Model ကို တင်ထားလို့ရပေမဲ့ ထပ်သင်မယ်ဆို memory မဆံ့တော့ဘူး။ တစ်ခုလုံး ပြင်တဲ့ full fine tuning မှာ weight တိုင်းအတွက် gradient နဲ့ optimizer သိမ်းစရာတွေ ထပ်လိုတယ်။ အများစုကို အသေထားပြီး အနည်းငယ်ပဲ သင်ပေးတဲ့ နည်းတွေကို PEFT လို့ စုခေါ်တယ်။
-      [[mark:p44-2]] LoRA မှာ မူလ matrix ကို မပြင်ဘဲ ဘေးက matrix အပါးနှစ်ခု မြှောက်ပြီး ရလာတာကို ထပ်ပေါင်းတယ်။ ကြားအကျယ် rank သေးလေ သင်ရမယ့် ကိန်းနည်းလေပါ။ Alpha ကို rank နဲ့ စားပြီး ပြောင်းမယ့် ပမာဏ ချိန်တယ်။ အစမှာ တစ်ဖက်က သုညဆိုတော့ မူလအဖြေပဲ ရတယ်။
-      [[mark:p44-3]] ဇယားအောက်က နမူနာမှာ ဒေါင်လိုက် ၁ နဲ့ ၂ ကို အလျားလိုက် တစ်ဝက်နဲ့ အနုတ်တစ်ဝက်တို့နဲ့ မြှောက်တယ်။ ၂ ဆလုပ်လိုက်တော့ ပထမတန်းကို ၁ တိုး၊ ၁ လျှော့ရမယ်။ ဒုတိယတန်းကို ၂ တိုး၊ ၂ လျှော့ရမယ်။ အဖြေက ပထမတန်း ၂ နဲ့ ၁၊ ဒုတိယတန်း ၅ နဲ့ ၂ ပါ။
-      [[mark:p44-4]] ဘယ် matrix မှာ adapter တပ်မလဲကို target modules က ရွေးတယ်။ နမူနာမှာ query နဲ့ value အတွက် တပ်ထားတယ်။ သင်ပြီးရင် သက်ဆိုင်ရာ base နဲ့ တွဲသုံးဖို့ သီးသန့်သိမ်းနိုင်သလို weight ထဲ ပေါင်းသိမ်းလို့လည်း ရတယ်။
+      ပြီးခဲ့တဲ့ သင်ခန်းစာမှာ validation စစ်ပြီး အကောင်းဆုံး checkpoint ရွေးနည်း ကြည့်ခဲ့ရပါပြီ။ ဒါပေမဲ့ Parameter ၇ ဘီလီယံ model ကို weight အားလုံး ပြင်တဲ့ full fine-tuning လုပ်မယ်ဆိုရင် GPU VRAM ၅၀ ဂစ်ဂါဘိုက်ကျော် လိုပါတယ်။ ဒါဆို လူတွေက consumer GPU တစ်လုံးတည်းနဲ့ ဘယ်လို train နေကြတာလဲ။
+      [[mark:pt-lora]] အဖြေ နှစ်ခု ရှိပါတယ်။ ပထမနည်းက မူလ weight တွေကို အသေထားပြီး ဘေးက adapter အပါးလေးပဲ သင်တဲ့ LoRA နည်း ဖြစ်ပါတယ်။ ဒီလို parameter အနည်းငယ်ပဲ သင်တဲ့ နည်းတွေကို PEFT လို့ စုခေါ်ပါတယ်။
+      [[mark:pt-qlora]] ဒုတိယနည်းကတော့ မူလ weight တွေကို ဘစ်နည်းနည်းနဲ့ ကျဉ်းကျဉ်းသိမ်းတဲ့ quantization ကို LoRA နဲ့ ပေါင်းတဲ့ QLoRA ပါ။ အတူတူ ကြည့်ကြရအောင်။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၄
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=44
     actions:
-      - id: p44-1
-        type: pdf.show
-        at:
-          scene: start
-        page: 1
-        zoom: 2.12
-        x: 0.5
-        y: 0
-      - id: p44-2
-        type: pdf.show
-        at:
-          mark: p44-2
-        page: 1
-        zoom: 2.12
-        x: 0.5
-        y: 0.43
-      - id: p44-3
-        type: pdf.show
-        at:
-          mark: p44-3
-        page: 1
-        zoom: 2.35
-        x: 0.5
-        y: 0.74
-      - id: p44-4
-        type: pdf.show
-        at:
-          mark: p44-4
-        page: 1
-        zoom: 2.5
-        x: 0.5
-        y: 1
-  - id: page-45
-    chapter: ဘစ်လျှော့တာနဲ့ သင်စရာလျှော့တာ
+      - id: show-opening
+        type: slide.show
+        at: { scene: start }
+        slideId: opening
+      - id: point-lora
+        type: slide.point
+        at: { mark: pt-lora }
+        target: { x: 0.24, y: 0.74 }
+      - id: point-qlora
+        type: slide.point
+        at: { mark: pt-qlora }
+        target: { x: 0.68, y: 0.74 }
+
+  - id: sticky-note-lora
+    chapter: စာအုပ်ပေါ် Sticky-note ကပ်သလို LoRA
     narration: |-
-      ဘယ်ဘက်က အဝါရောင်အပြည့်ဟာ အကုန်ပြင်တာ၊ အလယ်မှာတော့ မီးခိုးရောင်က မပြင်ဘဲထားတဲ့ အပိုင်းပါ။ မပြင်တဲ့ weight အတွက် gradient နဲ့ optimizer state သက်သာပေမဲ့ မူလကိန်းတွေ တင်ရတုန်းပဲ။ ရှေ့နောက်တွက်ဖို့ activation လည်း လိုတယ်။
-      [[mark:p45-2]] Quantization ဆိုတာ တန်ဖိုးတွေကို အဆင့်နည်းနည်းနဲ့ ကိုယ်စားပြုတာပါ။ ၈ ဘစ်မှာ ၂၅၆ မျိုး၊ ၄ ဘစ်မှာ ၁၆ မျိုးပဲ မှတ်နိုင်တယ်။ အနီးဆုံးတန်ဖိုးဆီ ရွှေ့ရလို့ အရည်အသွေး ပြောင်းနိုင်တယ်။ ချုံ့ပြီးတိုင်း ထပ်စစ်ပါ။
-      [[mark:p45-3]] ညာဘက်က QLoRA ဟာ မူလ weight ကို ၄ ဘစ်နဲ့ ချုံ့ပြီး အသေထားတယ်။ ပိုတိကျတဲ့ adapter ကိုပဲ သင်တယ်။ ပုံထဲက ၄ ဒသမ ၁ ဂစ်ဂါဘိုက်မှာ activation မပါသေးလို့ အဲဒီနံပါတ်နဲ့ပဲ စက်အရွယ် မဆုံးဖြတ်ပါနဲ့။
+      LoRA ကို ဖတ်စာအုပ်တစ်အုပ်ပေါ် sticky-note ကပ်ပြီး မှတ်ချက်ထည့်သလို မြင်ကြည့်ပါနော်။ စာအုပ်ကြီးတစ်အုပ်လုံး အသစ်ပြန်မရိုက်ဘဲ၊ မူလ weight matrix ကို အသေထားကာ ဘေးက ပါးတဲ့ low-rank matrix နှစ်ခု မြှောက်လဒ်ကို ပြင်ဆင်ချက်အဖြစ် ထပ်ပေါင်းပေးတာပါ။
+      [[mark:pt-rank]] အဲဒီ matrix အပါးနှစ်ခုရဲ့ အထူကို rank လို့ ခေါ်ပြီး ၈၊ ၁၆၊ ၃၂ လို သေးတဲ့ ဂဏန်းတွေ ရွေးကြပါတယ်။ Rank ကြီးလေ ပြင်နိုင်စွမ်း များလေ ဖြစ်ပေမဲ့ parameter လည်း လိုက်တက်လာပါတယ်။
+      [[mark:pt-alpha]] ပြီးတော့ alpha ကို rank နဲ့ စားတဲ့ အချိုးက ပြင်ဆင်ချက် အားကို တည်ငြိမ်အောင် ချိန်ညှိပေးပါတယ်။ Training စ တဲ့ အလှမ်းမှာ တစ်ဖက်ကို သုညနဲ့ စ ထားတာမို့ မူလ model တတ်ထားပြီးသား ဗဟုသုတတွေ ပျက်မသွားဘူးပေါ့။
+      [[mark:pt-merge]] Adapter ဖိုင်က မဂ္ဂါဘိုက် ဂဏန်းပဲ သေးလို့ base model တစ်ခုတည်းပေါ် adapter အများကြီး လဲတပ်သုံးနိုင်သလို၊ အပြီးသတ်ချင်ရင် merge and unload နဲ့ မူလ weight ထဲ ပြန်ပေါင်းထည့်နိုင်ပါတယ်။
+      [[mark:pt-myth]] ဒါပေမဲ့ သတိထားပါနော်၊ parameter တစ်ရာခိုင်နှုန်းပဲ သင်တိုင်း memory တစ်ရာခိုင်နှုန်း မဟုတ်ပါဘူး။ မူလ weight ကြီးကို တင်ထားရတုန်း ဖြစ်ပြီး activation memory လည်း လိုနေသေးလို့ပါ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၄–၄၅
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=44
+      - title: Hu et al. · LoRA Low-Rank Adaptation of Large Language Models
+        url: https://arxiv.org/abs/2106.09685
+    actions:
+      - id: show-anatomy
+        type: slide.show
+        at: { scene: start }
+        slideId: lora-anatomy
+      - id: point-rank
+        type: slide.point
+        at: { mark: pt-rank }
+        target: { x: 0.20, y: 0.37 }
+      - id: point-alpha
+        type: slide.point
+        at: { mark: pt-alpha }
+        target: { x: 0.20, y: 0.57 }
+      - id: point-merge
+        type: slide.point
+        at: { mark: pt-merge }
+        target: { x: 0.20, y: 0.76 }
+      - id: point-myth
+        type: slide.point
+        at: { mark: pt-myth }
+        target: { x: 0.25, y: 0.91 }
+
+  - id: board-vram-drop
+    chapter: VRAM ၁၃ ဆ ကျသွားပုံကို ယှဉ်ကြည့်မယ်
+    narration: |-
+      ကဲ၊ ၇ ဘီလီယံ model အတွက် VRAM ဘယ်လောက် ကျသွားသလဲ whiteboard ပေါ်မှာ ယှဉ်ဆွဲကြည့်ရအောင်။
+      [[mark:wb-full]] အပေါ်က အနီရောင် full fine-tuning မှာ ၁၆ ဘစ် weight ၁၄၊ gradient ၁၄ နဲ့ AdamW optimizer ၂၈ ဂစ်ဂါဘိုက် ပေါင်းတော့ ၅၆ ဂစ်ဂါဘိုက် ရှိပါတယ်။ Optimizer တစ်ခုတည်းက တစ်ဝက်ကြီး ယူထားတာ တွေ့မယ်နော်။
+      [[mark:wb-lora]] ဒုတိယတန်း LoRA မှာ မူလ ၁၄ ဂစ်ဂါဘိုက် weight ကို ပိတ်ထားလိုက်တာနဲ့ gradient နဲ့ optimizer ၄၂ ဂစ်ဂါဘိုက်လုံး ပြုတ်ကျသွားပါတယ်။ Adapter သုည ဒသမ ၆ ပဲ ထပ်လိုလို့ ၁၄ ဒသမ ၆ ဂစ်ဂါဘိုက်ပဲ ကျန်တော့တာပါ။
+      [[mark:wb-qlora]] QLoRA ကျတော့ မူလ base weight ကို ၄ ဘစ်နဲ့ ၃ ဒသမ ၅ ဂစ်ဂါဘိုက်အထိ ထပ်ချုံ့ပြီး၊ ၁၆ ဘစ် adapter သုည ဒသမ ၆ နဲ့ ပေါင်းမှ ၄ ဒသမ ၁ ဂစ်ဂါဘိုက်ပဲ ရှိတော့ပါတယ်။ ၁၃ ဆကျော် ကျသွားလို့ ၁၆ ဂစ်ဂါဘိုက် GPU တစ်လုံးနဲ့တင် ၇ ဘီလီယံ model ကို သင်နိုင်သွားပါပြီ။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၅
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=45
     actions:
-      - id: p45-1
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-        zoom: 2.12
-        x: 0.5
-        y: 0
-      - id: p45-2
-        type: pdf.show
-        at:
-          mark: p45-2
-        page: 2
-        zoom: 2.12
-        x: 0.5
-        y: 0.55
-      - id: p45-3
-        type: pdf.show
-        at:
-          mark: p45-3
-        page: 2
-        zoom: 2.12
-        x: 0.5
-        y: 0.9
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
+      - id: close-anatomy
+        type: slide.close
+        at: { scene: start }
+      - id: open-board
+        type: whiteboard.apply
+        at: { scene: start }
+        open: true
+        clear: true
+        upsertIds: [wb-title]
+      - id: draw-full
+        type: whiteboard.apply
+        at: { mark: wb-full }
+        upsertIds: [r1-lbl, r1-w, r1-w-t, r1-g, r1-g-t, r1-o, r1-o-t]
+        drawMs: 2400
+      - id: draw-lora
+        type: whiteboard.apply
+        at: { mark: wb-lora }
+        upsertIds: [r2-lbl, r2-w, r2-w-t, r2-a, r2-a-t]
+        drawMs: 1800
+      - id: draw-qlora
+        type: whiteboard.apply
+        at: { mark: wb-qlora }
+        upsertIds: [r3-lbl, r3-w, r3-w-t, r3-a, r3-a-t, r3-ok, r3-under]
+        drawMs: 2400
+      - id: wb-point-qlora
+        type: whiteboard.point
+        at: { afterAction: draw-qlora }
+        target: { assetId: r3-w }
+
+  - id: book-quant-qlora
+    chapter: Target modules နဲ့ Quantization
     narration: |-
-      အလွှာတစ်ခုထဲက စတုရန်း matrix တစ်ချပ်စာပဲ တွက်ကြမယ်။
-      [[mark:focus]] အပါးနှစ်ခုမှာ အကျယ်နဲ့ rank ကို အပြောင်းအလဲ ထားတယ်။ မူလအရေအတွက်ရဲ့ တစ်ရာခိုင်နှုန်းတောင် ပြည့်မလား။
-      [[mark:run]] လေ့ကျင့်ရမယ့် ကိန်းအရေအတွက် ယှဉ်ကြည့်မယ်။
-      [[mark:result]] သုည ဒသမ ၇၈ ရာခိုင်နှုန်းပဲ။ အပါးနှစ်ခု ပေါင်းမှ ၁၃၁၀၇၂ လုံး ရှိတယ်။
+      စာအုပ် စာမျက်နှာ ၄၄ အောက်ဆုံးက LoraConfig ကို ခဏ ကြည့်ရအောင်။ Rank ၁၆၊ lora alpha ၃၂ နဲ့ target modules မှာ Query projection နဲ့ Value projection ကို ရွေးထားတာ တွေ့မယ်နော်။ သင်ခန်းစာ ၁၁ က attention ရဲ့ Query နဲ့ Value matrix တွေပေါ် adapter တပ်ထားတာပါ။
+      [[mark:show-p45]] ပြီးတော့ စာမျက်နှာ ၄၅ မှာ quantization ကို ပေတံနဲ့ ဥပမာပေးထားပါတယ်။ အစိတ်ပေတံကနေ အကျဲပေတံ ပြောင်းတိုင်းသလို သုည ဒသမ ၁၂၃၄ ကို သုည ဒသမ ၁၂ လို့ ခပ်ကြမ်းကြမ်း မှတ်လိုက်တာမျိုးပါ။ ၈ ဘစ်မှာ ၂၅၆ ဆင့်၊ ၄ ဘစ်မှာ ၁၆ ဆင့်ပဲ မှတ်နိုင်လို့ model သေးသွားပေမဲ့ တိကျမှု နည်းနည်း ကျတတ်ပါတယ်။
+      [[mark:why-16bit]] ဒါကြောင့် QLoRA မှာ အသေထားတဲ့ base weight ကို ၄ ဘစ်နဲ့ သိမ်းပေမဲ့၊ adapter ကိုတော့ ၁၆ ဘစ်နဲ့ပဲ သင်ရပါတယ်။ ဘာကြောင့်လဲဆိုတော့ gradient ခြေလှမ်းသေးသေးလေးတွေကို ၁၆ ဆင့်ပဲရှိတဲ့ ၄ ဘစ်က မဖော်ပြနိုင်လို့ပါ။ ပြီးတော့ ၄ ဒသမ ၁ ဂစ်ဂါဘိုက်ထဲမှာ activation memory မပါသေးဘူးနော်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၄–၄၅
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=44
+      - title: Dettmers et al. · QLoRA Efficient Finetuning of Quantized LLMs
+        url: https://arxiv.org/abs/2305.14314
+    actions:
+      - id: close-board
+        type: whiteboard.apply
+        at: { scene: start }
+        open: false
+      - id: show-p44
+        type: pdf.show
+        at: { scene: start }
+        page: 1
+        zoom: 2.0
+        x: 0.5
+        y: 0.96
+      - id: show-p45
+        type: pdf.show
+        at: { mark: show-p45 }
+        page: 2
+        zoom: 1.9
+        x: 0.5
+        y: 0.62
+
+  - id: code-run1
+    chapter: Python နဲ့ Parameter နဲ့ Memory တွက်ကြည့်မယ်
+    narration: |-
+      ကဲ၊ အခု Python ထဲမှာ အကျယ် ၄၀၉၆ ရှိတဲ့ စတုရန်း matrix တစ်ချပ်အတွက် LoRA က parameter ဘယ်လောက် သက်သာသလဲနဲ့၊ ၇ ဘီလီယံ QLoRA ရဲ့ ခန့်မှန်း VRAM ကို အတူတူ တွက်ကြည့်ရအောင်။
+      [[mark:sel-lora]] ဒီကြောင်းကို ကြည့်ပါ၊ မူလ matrix က ၄၀၉၆ အမြှောက် ၄၀၉၆ ရှိပေမဲ့၊ LoRA adapter နှစ်ခုပေါင်းက နှစ် အမြှောက် အကျယ် အမြှောက် rank ၁၆ ပဲ ရှိပါတယ်။ မူလ parameter စုစုပေါင်းရဲ့ တစ်ရာခိုင်နှုန်းတောင် ပြည့်မယ် ထင်သလား။
+      [[mark:run-1]] Run နှိပ်ပြီး ရလဒ် ၄ ကြောင်းလုံးကို စစ်ကြည့်ရအောင်။
+      [[mark:pt-full]] ပထမကြောင်းမှာ မူလ full parameter က ၁၆ သန်း ၇ သိန်းကျော် ရှိပါတယ်။
+      [[mark:pt-lora-p]] ဒုတိယကြောင်းမှာ LoRA adapter နှစ်ခုပေါင်းက ၁ သိန်း ၃ သောင်းကျော်ပဲ ရှိတာ တွေ့ရပါမယ်။
+      [[mark:pt-ratio]] တတိယကြောင်းကို ကြည့်လိုက်ပါ၊ တစ်ရာခိုင်နှုန်းတောင် မပြည့်ဘဲ သုည ဒသမ ၇၈ ရာခိုင်နှုန်းပဲ သင်ရတာပါ။
+      [[mark:pt-qgb]] နောက်ဆုံးကြောင်းမှာတော့ ၄ ဘစ် base ၃ ဒသမ ၅ ဂစ်ဂါဘိုက်နဲ့ adapter သုည ဒသမ ၆ ဂစ်ဂါဘိုက် ပေါင်းပြီး စုစုပေါင်း ၄ ဒသမ ၁ ဂစ်ဂါဘိုက် ထွက်လာပါပြီ။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၄–၄၅
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=44
     actions:
-      - id: close
+      - id: close-pdf
         type: pdf.close
-        at:
-          scene: start
-      - id: focus
+        at: { scene: start }
+      - id: sel-lora
         type: editor.select
-        at:
-          mark: focus
+        at: { mark: sel-lora }
         target:
           file: main.py
-          text: width * rank + rank * width
+          text: "lora_params = 2 * width * rank"
       - id: run
         type: runtime.run
-        at:
-          mark: run
+        at: { mark: run-1 }
         timeoutMs: 15000
-      - id: verify
+      - id: verify-run-1
         type: expect.output
-        at:
-          afterAction: run
-        contains: ratio % 0.78
-      - id: result
+        at: { afterAction: run }
+        contains: "qlora_gb 4.1"
+      - id: pt-full
         type: console.point
-        at:
-          mark: result
-        target:
-          text: ratio % 0.78
-  - id: practice
-    chapter: ကိုယ်တိုင် ပြောင်းစမ်းပါ
+        at: { mark: pt-full }
+        target: { text: "full_params 16777216" }
+      - id: pt-lora-p
+        type: console.point
+        at: { mark: pt-lora-p }
+        target: { text: "lora_params 131072" }
+      - id: pt-ratio
+        type: console.point
+        at: { mark: pt-ratio }
+        target: { text: "ratio % 0.78" }
+      - id: pt-qgb
+        type: console.point
+        at: { mark: pt-qgb }
+        target: { text: "qlora_gb 4.1" }
+
+  - id: code-rank32
+    chapter: Rank ကို နှစ်ဆ တင်ကြည့်ရင် ဘာပြောင်းမလဲ
     narration: |-
-      ခဏရပ်ပြီး rank ကို ၃၂ လို့ ပြောင်းစမ်းပါ။ မူလ matrix အရွယ် ပြောင်းမလား။
-      [[mark:answer]] မူလအရွယ် တူတယ်။ Adapter က နှစ်ဆဖြစ်ပြီး ၁ ဒသမ ၅၆ ရာခိုင်နှုန်း ဖြစ်မယ်။ သင်ရမယ့် ကိန်းအချိုးကို memory စုစုပေါင်းရဲ့ အချိုးလို့ မယူပါနဲ့။
+      ဒါဆို model ကို ပိုအသေးစိတ် ပြင်နိုင်အောင် rank ကို ၁၆ ကနေ ၃၂ အထိ နှစ်ဆ တင်လိုက်ရင် ဘာတွေ ပြောင်းသွားမယ် ထင်သလဲ။ မူလ matrix အရွယ်ပါ လိုက်ပြောင်းသွားမလား။
+      [[mark:type-rank]] rank ကို ၃၂ လို့ ထပ်ဖြည့်ပြီး လက်တွေ့ စမ်းကြည့်ရအောင်။ Rank နှစ်ဆ ဖြစ်သွားတော့ adapter နှစ်ခုရဲ့ အထူက နှစ်ဆ တက်လာမှာ ဖြစ်ပေမဲ့၊ မူလ base weight ကြီးကတော့ အသေထားတာမို့ လုံးဝ ပြောင်းစရာ မလိုပါဘူး။
+      [[mark:run-2]] Run နှိပ်ပြီး ရလဒ်အသစ်ကို နှိုင်းယှဉ်ကြည့်မယ်။
+      [[mark:pt-lora2]] တွေ့လား၊ မူလ full parameter က လုံးဝ မပြောင်းဘဲ LoRA adapter ပဲ ၂ သိန်း ၆ သောင်းကျော်နဲ့ နှစ်ဆ ဖြစ်သွားပါတယ်။
+      [[mark:pt-ratio2]] အချိုးကလည်း သုည ဒသမ ၇၈ ကနေ ၁ ဒသမ ၅၆ ရာခိုင်နှုန်း ဖြစ်သွားပါပြီ။
+      [[mark:pt-qgb2]] QLoRA memory ကတော့ ၄ ဒသမ ၇ ဂစ်ဂါဘိုက်ပဲ ရှိသေးတာ တွေ့မယ်နော်။ ဘာကြောင့်လဲဆိုတော့ ၄ ဘစ် base ၃ ဒသမ ၅ ဂစ်ဂါဘိုက်က မပြောင်းဘဲ adapter လေးပဲ နည်းနည်း တိုးလာလို့ပါ။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၄–၄၅
-        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=44
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=45
     actions:
-      - id: expand
+      - id: collapse-for-edit
         type: runtime.collapseDock
-        at:
-          scene: start
-      - id: change
-        type: editor.select
-        at:
-          afterAction: expand
+        at: { scene: start }
+      - id: type-rank
+        type: editor.type
+        at: { mark: type-rank }
         target:
           file: main.py
-          text: 4096, 16
+          after: "rank = 16\n"
+        text: "rank = 32\n"
+        cadence: fast-explainer
+      - id: verify-rank-edit
+        type: expect.file
+        at: { afterAction: type-rank }
+        path: main.py
+        contains: "rank = 32"
+      - id: rerun
+        type: runtime.run
+        at: { mark: run-2 }
+        timeoutMs: 15000
+      - id: verify-run-2
+        type: expect.output
+        at: { afterAction: rerun }
+        contains: "qlora_gb 4.7"
+      - id: pt-lora2
+        type: console.point
+        at: { mark: pt-lora2 }
+        target: { text: "lora_params 262144" }
+      - id: pt-ratio2
+        type: console.point
+        at: { mark: pt-ratio2 }
+        target: { text: "ratio % 1.56" }
+      - id: pt-qgb2
+        type: console.point
+        at: { mark: pt-qgb2 }
+        target: { text: "qlora_gb 4.7" }
+
+  - id: handover-recap
+    chapter: ကိုယ်တိုင် စမ်းကြည့်ပြီး ပြန်ချုပ်မယ်
+    narration: |-
+      ကဲ၊ အခုတော့ ကိုယ်တိုင် rank ကို ပြောင်းစမ်းကြည့်ဖို့ အလှည့် ရောက်ပါပြီ။
+      [[mark:sel-try]] သင်ခန်းစာကို ခဏရပ်ပြီး ဒီ rank ၃၂ နေရာမှာ ၈ ဒါမှမဟုတ် ၆၄ လို့ ပြောင်းပြီး Run နှိပ်ကြည့်ပါ။ Adapter အရေအတွက်၊ ရာခိုင်နှုန်းနဲ့ QLoRA ဂစ်ဂါဘိုက် ဘယ်လို လိုက်ပြောင်းသွားသလဲ ကိုယ်တိုင် စစ်ကြည့်ပါနော်။
+      [[mark:show-recap]] ပြန်ချုပ်ရရင်၊ LoRA က မူလ weight ကို အသေထားပြီး ပါးတဲ့ adapter ကိုပဲ သင်လို့ gradient နဲ့ optimizer memory ကို အများကြီး သက်သာစေပါတယ်။ QLoRA ကတော့ ၄ ဘစ် base weight နဲ့ ၁၆ ဘစ် adapter ကို ပေါင်းပြီး ၁၆ ဂစ်ဂါဘိုက် GPU တစ်လုံးပေါ်မှာ ၇ ဘီလီယံ model ကို သင်နိုင်အောင် လုပ်ပေးတာ ဖြစ်ပါတယ်။
+      [[mark:pt-next]] ဒါပေမဲ့ အခုနက ပြောခဲ့သလို activation memory တွေ ပါလာတဲ့အခါ၊ inference မှာ အေးဆေး ဆံ့နေတဲ့ စက်က training နှိပ်လိုက်မှ ဘာကြောင့် CUDA out of memory ဖြစ်သွားတတ်သလဲ။ နောက်သင်ခန်းစာမှာ OOM ဖြေရှင်းနည်းနဲ့၊ သင်ပြီးသား model ကို ဘယ် format၊ ဘယ် runtime နဲ့ deploy လုပ်မလဲဆိုတာ အတူတူ လေ့လာကြပါမယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၄–၄၅
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=45
+    actions:
+      - id: sel-try
+        type: editor.select
+        at: { mark: sel-try }
+        target:
+          file: main.py
+          text: "rank = 32"
+      - id: show-recap
+        type: slide.show
+        at: { mark: show-recap }
+        slideId: recap
+      - id: pt-takeaway
+        type: slide.point
+        at: { mark: show-recap, offsetMs: 700 }
+        target: { x: 0.45, y: 0.56 }
+      - id: pt-next
+        type: slide.point
+        at: { mark: pt-next }
+        target: { x: 0.25, y: 0.80 }
 checks:
   - type: timing.p95Ms
     max: 300

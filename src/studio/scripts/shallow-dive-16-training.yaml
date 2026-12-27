@@ -12,12 +12,258 @@ lesson:
       main.py: |
         # မြန်မာစာ ပိုတတ်အောင် ဘာထပ်သင်မလဲ
 
-        # စမ်းသပ်ရန် ဖန်တီးထားတဲ့ မေးခွန်းဆယ်ခုစီရဲ့ ရမှတ်
+        # ဘာသာစကားတစ်ခုစီအတွက် မေးခွန်း ၁၀ ခုစီ စမ်းသပ်ထားတဲ့ ရမှတ်
         before = {"my": 4, "en": 9}
         after = {"my": 8, "en": 6}
-        for task in before:
-            print(task, "change", after[task] - before[task])
-        print("total change", sum(after.values()) - sum(before.values()))
+
+        for lang in before:
+            diff = after[lang] - before[lang]
+            print(lang, f"+{diff}" if diff > 0 else diff)
+
+        total = sum(after.values()) - sum(before.values())
+        print("total", f"+{total}" if total > 0 else total)
+  slides:
+    - id: training-frame
+      contentType: html
+      name: Training နာမည်တွေ အားလုံးရဲ့ မေးခွန်းတစ်ခုတည်း
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:6.5vh;left:8vw;font:700 1.5vw system-ui,sans-serif;letter-spacing:.12em;color:#79f3c4}.title{position:absolute;top:12.5vh;left:8vw;width:84vw;font-size:3.25vw;line-height:1.45;font-weight:800}.frame{position:absolute;top:27.5vh;left:8vw;width:84vw;padding:2.2vh 2.6vw;border-radius:1.2vw;background:#122554;border:.2vw solid #ffda49;font-size:1.95vw;line-height:1.5;color:#fffdf4;font-weight:700}.hl{color:#ffda49}.card{position:absolute;top:43.5vh;height:25vh;width:40vw;border-radius:1.2vw;padding:2.3vh 2.3vw;border:.22vw solid;background:#162b61}.c1{left:8vw;border-color:#79f3c4}.c2{left:52vw;border-color:#ffda49}.ch{font:800 2.05vw system-ui,"Noto Sans Myanmar",sans-serif;margin-bottom:1.1vh}.c1 .ch{color:#79f3c4}.c2 .ch{color:#ffda49}.cb{font-size:1.68vw;line-height:1.55;color:#eef3ff}.warn{position:absolute;top:73.5vh;left:8vw;width:84vw;padding:2.1vh 2.4vw;border-radius:1.1vw;background:#2b1e36;border:.22vw solid #ff7b72;font-size:1.68vw;line-height:1.52;color:#ffd8d4}.wh{color:#ff9b94;font-weight:800;margin-right:.8vw}.foot{position:absolute;bottom:4.5vh;left:8vw;font:600 1.3vw system-ui,sans-serif;letter-spacing:.08em;color:#9eb3e3}</style><main class="sd"><div class="tag">AI A SHALLOW DIVE &nbsp;·&nbsp; PART 4 · LESSON 16</div><div class="title">နာမည်တွေ များနေပေမဲ့ မေးခွန်းက တစ်ခုတည်းပါ</div><div class="frame">“<span class="hl">ဘယ် Data</span> နဲ့ · <span class="hl">ဘယ်ရည်မှန်းချက်</span>ကို မှန်အောင်လုပ်ခိုင်းပြီး · <span class="hl">ဘယ် Parameter</span> တွေ ပြင်သလဲ”</div><div class="card c1"><div class="ch">1. Pretraining · အသိတည်ဆောက်</div><div class="cb">Raw text တွေထဲက နောက် token ခန့်မှန်းခိုင်း · ဘာသာစကားနဲ့ အသိအမြင်ကို Base model ထဲ ထည့်တယ်</div></div><div class="card c2"><div class="ch">2. Post-training · အပြုအမူ ပုံသွင်း</div><div class="cb">SFT နဲ့ Preference (RLHF · DPO · GRPO) သုံးပြီး ညွှန်ကြားချက် နားထောင်တဲ့ Assistant ဖြစ်စေတယ်</div></div><div class="warn"><span class="wh">အများဆုံး နားလည်မှုလွဲတဲ့အချက်</span>SFT က ပုံစံနဲ့ အပြုအမူပဲ ပြင်ပေးတာပါ — Model မကျွမ်းတဲ့ ဘာသာစကားတစ်ခုကို ဥပမာ ၁၀၀၀ လောက်နဲ့ SFT လုပ်ရုံနဲ့ မတတ်လာပါဘူး</div><div class="foot">INTRODUCTION TO AI — A SHALLOW DIVE &nbsp;/&nbsp; CHAPTER 16</div></main>'
+    - id: methods-roadmap
+      contentType: html
+      name: နည်းလမ်း ၄ မျိုးနဲ့ မြန်မာစာ ၅ ဆင့် လမ်းပြမြေပုံ
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:5.5vh;left:6vw;font:700 1.45vw system-ui,sans-serif;letter-spacing:.12em;color:#79f3c4}.title{position:absolute;top:10.5vh;left:6vw;width:88vw;font-size:2.9vw;font-weight:800;line-height:1.38}.col{position:absolute;top:21vh;height:56vh;width:42.5vw;border-radius:1.2vw;padding:2.1vh 2.1vw;background:#162b61;border:.2vw solid}.left{left:6vw;border-color:#79f3c4}.right{left:51.5vw;border-color:#ffda49}.ch{font:800 1.85vw system-ui,"Noto Sans Myanmar",sans-serif;margin-bottom:1.4vh}.left .ch{color:#79f3c4}.right .ch{color:#ffda49}.item{font-size:1.48vw;line-height:1.48;margin-bottom:1.5vh;color:#eef3ff}.k{font-weight:800;color:#fffdf4}.a{color:#79f3c4}.b{color:#ffda49}.p{color:#d8b4fe}.cap{position:absolute;top:81vh;left:6vw;width:88vw;padding:1.8vh 2.2vw;border-radius:1vw;background:#122554;border:.18vw solid #ffda49;font-size:1.58vw;line-height:1.5;color:#fffdf4}</style><main class="sd"><div class="tag">CHAPTER 16 &nbsp;·&nbsp; METHODS &amp; MYANMAR ROADMAP</div><div class="title">Post-training နည်းလမ်းများနဲ့ 600M မြန်မာစာ လမ်းပြမြေပုံ</div><div class="col left"><div class="ch">လိုအပ်ချက်အလိုက် နည်းလမ်း ၄ မျိုး</div><div class="item"><span class="k a">Continued Pretraining</span> — Raw text အသစ်နဲ့ ဘာသာစကား · နယ်ပယ်အသိ ဖြည့်တယ်</div><div class="item"><span class="k b">SFT / Instruction</span> — Input-Output အတွဲနဲ့ ပုံစံနဲ့ စကားပြောဟန် သင်တယ်</div><div class="item"><span class="k p">RLHF · DPO · GRPO</span> — ပိုကောင်းတဲ့အဖြေဘက် တွန်းတယ် · GRPO က math/code မှာ အားသာ</div><div class="item"><span class="k a">Distillation</span> — ဆရာ model ကြီးရဲ့ အဖြေတွေကို တပည့်ငယ်က တုသင်တယ် (အမှားပါ ကူးနိုင်)</div></div><div class="col right"><div class="ch">မြန်မာစာ ၅ ဆင့် လမ်းပြမြေပုံ</div><div class="item"><span class="k b">၁။ Baseline တိုင်း</span> — မြန်မာ test loss နဲ့ နမူနာအဖြေ အရင်မှတ်</div><div class="item"><span class="k b">၂။ Clean Raw Text</span> — သန့်စင်ပြီး ထပ်နေတာ ဖယ်ထားတဲ့ မြန်မာစာ စု</div><div class="item"><span class="k b">၃။ Cont. Pretrain + Replay</span> — LR နိမ့်နိမ့်နဲ့ မူလဘာသာ data အနည်းငယ် ရောသင်</div><div class="item"><span class="k b">၄။ SFT</span> — လူရေးနဲ့ စစ်ထားတဲ့ synthetic instruction အတွဲတွေနဲ့ သင်</div><div class="item"><span class="k b">၅။ ပြန်တိုင်း · DPO</span> — မူလ test နဲ့ ပြန်ယှဉ် · လိုမှ DPO အချောသတ်</div></div><div class="cap"><span class="k b">600M Capacity သတိပြုရန်</span> — Model ငယ်မှာ ဆံ့နိုင်စွမ်း ကန့်သတ်ချက်ရှိလို့ အရာအားလုံး မသင်နိုင်ဘူး · ကိုယ်တကယ်လိုတဲ့ အလုပ်ကို ဦးစားပေးပါ</div></main>'
+    - id: recap
+      contentType: html
+      name: ပြန်ချုပ်ရရင်
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:10vh;left:8vw;font:700 1.6vw system-ui,sans-serif;letter-spacing:.12em;color:#ffda49}.box{position:absolute;top:22vh;left:8vw;width:84vw;height:40vh;border-radius:1.6vw;background:#162b61;border:.22vw solid #ffda49;padding:4vh 3.5vw;display:flex;flex-direction:column;justify-content:center;gap:2.6vh}.line{font-size:2.3vw;line-height:1.58;font-weight:700}.a{color:#79f3c4}.b{color:#ffda49}.next{position:absolute;top:70vh;left:8vw;width:84vw;padding:2.6vh 2.8vw;border-radius:1.2vw;background:#122554;border:.16vw solid #3c5ba9;font-size:1.85vw;line-height:1.55;color:#d6e2ff}.nl{color:#79f3c4;font-weight:800;margin-right:1vw}</style><main class="sd"><div class="tag">LESSON 16 &nbsp;·&nbsp; TAKEAWAY</div><div class="box"><div class="line"><span class="a">အရင်တိုင်းပြီး နည်းရွေး</span> — အသိဖြည့် (Cont. Pretrain) · ပုံစံသင် (SFT) · အကြိုက်တွန်း (DPO/GRPO)</div><div class="line"><span class="b">မေ့မသွားအောင် ထိန်း</span> — Replay data ရောသင်ပြီး ဘာသာအလိုက် ရမှတ်တိုင်းကို ခွဲစစ်ပါ</div></div><div class="next"><span class="nl">NEXT 17</span>လက်တွေ့ training config ထဲက batch · step · learning rate · warmup တွေကို တစ်ကြောင်းချင်း ဖတ်ကြမယ်</div></main>'
+  whiteboardAssets:
+    - {
+        id: w-title,
+        kind: text,
+        x: 270,
+        y: 156,
+        width: 800,
+        height: 48,
+        text: "Model Training Lifecycle",
+        strokeColor: "#1e1e1e",
+        fontSize: 36,
+      }
+    - {
+        id: r1-hdr,
+        kind: text,
+        x: 270,
+        y: 214,
+        width: 680,
+        height: 36,
+        text: "1. Pretraining · ဘာသာစကားနဲ့ အသိ",
+        strokeColor: "#1971c2",
+        fontSize: 28,
+      }
+    - {
+        id: b-raw,
+        kind: rectangle,
+        x: 270,
+        y: 258,
+        width: 244,
+        height: 82,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: t-raw,
+        kind: text,
+        x: 270,
+        y: 281,
+        width: 244,
+        height: 36,
+        align: center,
+        text: "Raw + Tokenizer",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: arr-p1,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 520,
+        y: 281,
+        width: 46,
+        height: 36,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: b-pre,
+        kind: rectangle,
+        x: 572,
+        y: 258,
+        width: 218,
+        height: 82,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: t-pre,
+        kind: text,
+        x: 572,
+        y: 281,
+        width: 218,
+        height: 36,
+        align: center,
+        text: "Pretraining",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: arr-p2,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 796,
+        y: 281,
+        width: 46,
+        height: 36,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: b-base,
+        kind: rectangle,
+        x: 848,
+        y: 258,
+        width: 222,
+        height: 82,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: t-base,
+        kind: text,
+        x: 848,
+        y: 281,
+        width: 222,
+        height: 36,
+        align: center,
+        text: "Base Model",
+        strokeColor: "#1971c2",
+        fontSize: 28,
+      }
+    - {
+        id: r2-hdr,
+        kind: text,
+        x: 270,
+        y: 382,
+        width: 780,
+        height: 36,
+        text: "2. Adapt & Post-training · အပြုအမူ ပုံသွင်း",
+        strokeColor: "#2f9e44",
+        fontSize: 28,
+      }
+    - {
+        id: b-cont,
+        kind: rectangle,
+        x: 270,
+        y: 428,
+        width: 244,
+        height: 84,
+        rounded: true,
+        strokeStyle: dashed,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: t-cont,
+        kind: text,
+        x: 270,
+        y: 452,
+        width: 244,
+        height: 36,
+        align: center,
+        text: "Cont. Pretrain",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: arr-p3,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 520,
+        y: 452,
+        width: 46,
+        height: 36,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: b-sft,
+        kind: rectangle,
+        x: 572,
+        y: 428,
+        width: 218,
+        height: 84,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: t-sft,
+        kind: text,
+        x: 572,
+        y: 452,
+        width: 218,
+        height: 36,
+        align: center,
+        text: "SFT · Style",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: arr-p4,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 796,
+        y: 452,
+        width: 46,
+        height: 36,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: b-pref,
+        kind: rectangle,
+        x: 848,
+        y: 428,
+        width: 222,
+        height: 84,
+        rounded: true,
+        strokeStyle: dashed,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: t-pref,
+        kind: text,
+        x: 848,
+        y: 452,
+        width: 222,
+        height: 36,
+        align: center,
+        text: "DPO / GRPO",
+        strokeColor: "#f08c00",
+        fontSize: 28,
+      }
+    - {
+        id: u-sft,
+        kind: freedraw,
+        stroke: double-underline,
+        x: 584,
+        y: 522,
+        width: 194,
+        height: 14,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: w-note,
+        kind: text,
+        x: 270,
+        y: 568,
+        width: 800,
+        height: 36,
+        text: "Knowledge (Raw) -> Style (SFT) -> Preference",
+        strokeColor: "#f08c00",
+        fontSize: 28,
+      }
   pdf:
     asset: Introduction-to-AI-A-Shallow-Dive-MM.pdf
     sha256: 5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c
@@ -33,173 +279,280 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    result:
-      status: success
-      output: |
-        my change 4
-        en change -3
-        total change 1
+    results:
+      run:
+        status: success
+        output: |
+          my +4
+          en -3
+          total +1
+      rerun:
+        status: success
+        output: |
+          my +4
+          en 0
+          total +4
 scenes:
-  - id: page-36
-    chapter: ဘာသာစကားနဲ့ အပြုအမူ
+  - id: hook
+    chapter: နာမည်တွေ များနေပေမဲ့ မေးခွန်းက တစ်ခုတည်းပါ
     narration: |-
-      မြန်မာလို စာဆက်ရေးတတ်ပေမဲ့ မေးခွန်းမဖြေဘဲ နောက်ထပ် မေးခွန်းတွေ ဆက်ရေးတဲ့ model ကို ဘာသင်ပေးရမလဲ။ အပေါ်က အပြာရောင်အဆင့်မှာ သာမန်စာတွေထဲက နောက်တစ်လုံးကို ခန့်မှန်းခိုင်းတယ်။ အစက စပြီး လေ့ကျင့်ရင် ကိုယ့်စာရင်းနဲ့ ကိုယ့် parameter တွေ တည်ဆောက်ရလို့ တွက်အားများမယ်။
-      [[mark:p36-2]] အဲဒီလို pretraining ပြီးတဲ့ base model က စာဆက်တတ်တယ်။ နယ်ပယ်တစ်ခုရဲ့ အသုံးအနှုန်းတွေ မကျွမ်းရင် အဲဒီနယ်ပယ်က စာတွေ ဆက်ဖတ်ခိုင်းပြီး မူလအလုပ်ကိုပဲ ထပ်သင်ပေးနိုင်တယ်။ ဒါက continued pretraining ပါ။
-      [[mark:p36-3]] အောက်က အစိမ်းကွက်မှာ ညွှန်ကြားချက်တစ်ခုနဲ့ တုံ့ပြန်ပုံကောင်းတစ်ခု တွဲပြတယ်။ SFT လို့ အတိုကောက်ခေါ်တဲ့ ကြီးကြပ်သင်ကြားမှုပါ။ အမှားတိုင်းတာက အရင်လိုပဲ cross entropy သုံးနိုင်တယ်။ ဘာကို နမူနာပြသလဲက ကွာတယ်။
+      ပြီးခဲ့တဲ့ သင်ခန်းစာမှာ data ကောင်းကောင်းနဲ့ ထပ်သင်ထားတဲ့ သန်း ၆၀၀ model ငယ်လေးဟာ အလုပ်တစ်ခုမှာ ၇ ဘီလီယံထက်တောင် သာနိုင်တယ်လို့ ပြောခဲ့ပါတယ်။ အခု အပိုင်း ၄ မှာ ကိုယ့် data နဲ့ ဘယ်လို ထပ်သင်မလဲ စ ကြည့်ရအောင်။ Pretraining၊ SFT၊ DPO၊ GRPO၊ Distillation ဆိုပြီး နာမည်တွေ များနေပေမဲ့ မေးခွန်းက တစ်ခုတည်းပါ။ ဘယ် data နဲ့၊ ဘယ်ရည်မှန်းချက်ကို မှန်အောင်လုပ်ပြီး၊ ဘယ် parameter တွေ ပြင်သလဲဆိုတဲ့ မေးခွန်းပါ။
+      [[mark:pt-pre]] ပထမ Pretraining က raw text ထဲက နောက် token ခန့်မှန်းခိုင်းပြီး ဘာသာစကားနဲ့ အသိကို base model ထဲ ထည့်ပေးတာပါ။
+      [[mark:pt-post]] ဒုတိယ Post-training ကတော့ SFT နဲ့ preference optimization သုံးပြီး ညွှန်ကြားချက် နားထောင်တဲ့ assistant ဖြစ်အောင် ပုံသွင်းတာပါ။
+      [[mark:pt-warn]] အောက်က အနီရောင် သတိပေးချက်ကို သေချာ မှတ်ပါနော်။ SFT က ပုံစံနဲ့ အပြုအမူပဲ ပြင်ပေးတာပါ။ Model မကျွမ်းတဲ့ ဘာသာစကားတစ်ခုကို ဥပမာ ၁၀၀၀ လောက်နဲ့ SFT လုပ်ရုံနဲ့ မတတ်လာပါဘူး။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၆–၃၇
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=36
+    actions:
+      - id: show-frame
+        type: slide.show
+        at: { scene: start }
+        slideId: training-frame
+      - id: pt-pre
+        type: slide.point
+        at: { mark: pt-pre }
+        target: { x: 0.22, y: 0.64 }
+      - id: pt-post
+        type: slide.point
+        at: { mark: pt-post }
+        target: { x: 0.68, y: 0.64 }
+      - id: pt-warn
+        type: slide.point
+        at: { mark: pt-warn }
+        target: { x: 0.30, y: 0.85 }
+
+  - id: lifecycle-board
+    chapter: Raw Text ကနေ Chat Assistant ဖြစ်လာပုံ
+    narration: |-
+      အဲဒီ အဆင့်တွေ ဘယ်လို ဆက်စပ်နေသလဲ whiteboard ပေါ်မှာ ဆွဲကြည့်ရအောင်။
+      [[mark:wb-pre]] အပေါ် အပြာရောင်တန်းမှာ raw text အမြောက်အမြားနဲ့ tokenizer တွဲပြီး နောက် token ခန့်မှန်းခိုင်းတာက pretraining ပါ။ ထွက်လာတဲ့ base model က စာဆက်တတ်ပေမဲ့ မေးခွန်းမေးရင် မဖြေဘဲ နောက်ထပ် မေးခွန်းတွေ ဆက်ရေးတတ်ပါတယ်။
+      [[mark:wb-cont]] Base model က မြန်မာစာ ဒါမှမဟုတ် ဆေးပညာလို နယ်ပယ်တစ်ခု မကျွမ်းသေးရင်၊ အောက်က အစိမ်းရောင် အစက်မျဉ်း continued pretraining နဲ့ နယ်ပယ်အသစ်က raw text တွေ ဆက်ဖတ်ခိုင်းပြီး အသိဖြည့်ရပါတယ်။
+      [[mark:wb-sft]] အသိရှိသွားပြီဆိုမှ SFT မှာ ညွှန်ကြားချက်နဲ့ အဖြေကောင်း အတွဲတွေ ပြပြီး စကားပြောဟန် သင်ပေးပါတယ်။ Loss က cross entropy အတူတူပဲ၊ data ပုံစံပဲ ကွာတာပါ။
+      [[mark:wb-pref]] နောက်ဆုံး လိမ္မော်ရောင် အကွက်မှာ DPO နဲ့ GRPO လို preference optimization နဲ့ အချောသတ်ပါတယ်။ ဒါကြောင့် အသိဖြည့်တာ၊ ပုံစံသင်တာနဲ့ အကြိုက်ဘက် တွန်းတာ သုံးခုကို အမြဲ ခွဲမြင်ထားပါနော်။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၆
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=36
     actions:
-      - id: p36-1
-        type: pdf.show
-        at:
-          scene: start
-        page: 1
-        zoom: 2.12
-        x: 0.5
-        y: 0
-      - id: p36-2
-        type: pdf.show
-        at:
-          mark: p36-2
-        page: 1
-        zoom: 2.12
-        x: 0.5
-        y: 0.47
-      - id: p36-3
-        type: pdf.show
-        at:
-          mark: p36-3
-        page: 1
-        zoom: 2.12
-        x: 0.5
-        y: 0.94
-  - id: page-37
-    chapter: အဖြေနှစ်ခုကို ယှဉ်သင်မယ်
+      - id: close-frame
+        type: slide.close
+        at: { scene: start }
+      - id: open-board
+        type: whiteboard.apply
+        at: { scene: start }
+        open: true
+        clear: true
+        upsertIds: [w-title]
+      - id: draw-pre
+        type: whiteboard.apply
+        at: { mark: wb-pre }
+        upsertIds: [r1-hdr, b-raw, t-raw, arr-p1, b-pre, t-pre, arr-p2, b-base, t-base]
+        drawMs: 2700
+      - id: draw-cont
+        type: whiteboard.apply
+        at: { mark: wb-cont }
+        upsertIds: [r2-hdr, b-cont, t-cont]
+        drawMs: 1200
+      - id: draw-sft
+        type: whiteboard.apply
+        at: { mark: wb-sft }
+        upsertIds: [arr-p3, b-sft, t-sft, u-sft]
+        drawMs: 1500
+      - id: draw-pref
+        type: whiteboard.apply
+        at: { mark: wb-pref }
+        upsertIds: [arr-p4, b-pref, t-pref, w-note]
+        drawMs: 1500
+      - id: point-cont
+        type: whiteboard.point
+        at: { afterAction: draw-pref }
+        target: { assetId: b-cont }
+
+  - id: methods-and-roadmap
+    chapter: Post-training နည်းလမ်းများနဲ့ မြန်မာစာ ၅ ဆင့် လမ်းပြမြေပုံ
     narration: |-
-      အဖြေနှစ်ခုထဲက ဘယ်ဟာ ပိုကောင်းတယ်ဆိုတာ ရထားရင်ရော။ RLHF နည်းတစ်မျိုးမှာ လူတွေရွေးပုံကို အမှတ်ပေးတဲ့ model အရင်သင်ပြီး အဲဒီဆုမှတ်နဲ့ ထပ်လေ့ကျင့်တယ်။ DPO ကတော့ အကြိုက်နဲ့ အပယ် အတွဲကို တိုက်ရိုက်သုံးတယ်။ GRPO မှာ တစ်မေးခွန်းတည်းအတွက် အဖြေတစ်စု ထုတ်ပြီး အစုတွင်း ဆုမှတ်တွေ နှိုင်းယှဉ်တယ်။
-      [[mark:p37-2]] အကြီးက ထုတ်ပေးတဲ့ အဖြေတွေ ဒါမှမဟုတ် ဖြစ်နိုင်ခြေတွေကို အငယ်အတွက် သင်ခန်းစာ လုပ်ပေးတာက distillation ပါ။ ဆရာရဲ့ အမှားပါ ကူးလာနိုင်လို့ နမူနာတွေကို ပြန်စစ်ရမယ်။
-      [[mark:p37-3]] Parameter သန်း ၆၀၀ ရှိတဲ့ model ကို မြန်မာစာ ပိုကောင်းစေချင်တယ်။ စာတိုတစ်ကြောင်းကို token တွေ အများကြီး ခွဲနေသလား။ မြန်မာစာ ဆက်ရေးတတ်သလား။ ညွှန်ကြားချက်ကို လိုက်နာသလား။ ပြဿနာသုံးခုကို သပ်သပ်စစ်ကြမယ်။
+      ကဲ၊ နည်းလမ်း ၄ မျိုးနဲ့ သန်း ၆၀၀ model ကို မြန်မာစာ ပိုကောင်းအောင် လုပ်မယ့် ၅ ဆင့် လမ်းပြမြေပုံကို ယှဉ်ကြည့်ရအောင်။
+      [[mark:pt-pref]] ဘယ်ဘက်မှာ RLHF က reward model အရင်သင်ပြီး ညှိပါတယ်။ DPO ကတော့ အကြိုက်နဲ့ အပယ် အတွဲကို တိုက်ရိုက်သုံးလို့ ပိုရိုးရှင်းပါတယ်။ GRPO ကျတော့ အဖြေတစ်အုပ်စု ထုတ်ပြီး အမှတ်သာတဲ့ဘက် တွန်းတာမို့ စစ်လို့ရတဲ့ math နဲ့ code မှာ အထူး အားသာပါတယ်။
+      [[mark:pt-distill]] အောက်က distillation က ဆရာ model ကြီးရဲ့ အဖြေတွေကို တပည့်ငယ်က တုသင်တာပါ။ ဆရာရဲ့ အမှားပါ ကူးလာနိုင်လို့ နမူနာတွေကို လူပြန်စစ်ရပါမယ်။
+      [[mark:pt-roadmap]] ညာဘက် မြန်မာစာ ၅ ဆင့်မှာ ပထမ baseline loss နဲ့ အဖြေကို အရင်တိုင်း၊ ဒုတိယ သန့်စင်တဲ့ မြန်မာ raw text စု၊ တတိယ LR နိမ့်နိမ့်နဲ့ မူလဘာသာ data အနည်းငယ် ရောပြီး continued pretraining လုပ်ပါ။ စတုတ္ထ instruction data နဲ့ SFT သင်ပြီး၊ ပဉ္စမ မူလ test နဲ့ ပြန်တိုင်းကာ လိုမှ DPO နဲ့ အချောသတ်ပါတယ်။
+      [[mark:pt-cap]] ပြီးတော့ သန်း ၆၀၀ model မှာ capacity ကန့်သတ်ချက် ရှိလို့ အရာအားလုံး မသင်နိုင်ပါဘူး။ ကိုယ် တကယ် လိုတဲ့ အလုပ်ကို ဦးစားပေး ရွေးရမှာပါ။
     sources:
-      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၇
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၇–၃၈
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=37
     actions:
-      - id: p37-1
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-        zoom: 2.12
-        x: 0.5
-        y: 0
-      - id: p37-2
-        type: pdf.show
-        at:
-          mark: p37-2
-        page: 2
-        zoom: 2.12
-        x: 0.5
-        y: 0.35
-      - id: p37-3
-        type: pdf.show
-        at:
-          mark: p37-3
-        page: 2
-        zoom: 2.12
-        x: 0.5
-        y: 0.87
-  - id: page-38
-    chapter: လုပ်မယ့်အစီအစဉ် ရွေးမယ်
+      - id: close-board
+        type: whiteboard.apply
+        at: { scene: start }
+        open: false
+      - id: show-roadmap
+        type: slide.show
+        at: { scene: start }
+        slideId: methods-roadmap
+      - id: pt-pref
+        type: slide.point
+        at: { mark: pt-pref }
+        target: { x: 0.22, y: 0.54 }
+      - id: pt-distill
+        type: slide.point
+        at: { mark: pt-distill }
+        target: { x: 0.22, y: 0.69 }
+      - id: pt-roadmap
+        type: slide.point
+        at: { mark: pt-roadmap }
+        target: { x: 0.68, y: 0.50 }
+      - id: pt-cap
+        type: slide.point
+        at: { mark: pt-cap }
+        target: { x: 0.30, y: 0.89 }
+
+  - id: book-case-study
+    chapter: စာအုပ်ထဲက ပုံ ၁၆ ဒသမ ၁ နဲ့ Catastrophic Forgetting
     narration: |-
-      စာတတ်ပြီး ပုံစံပဲ လွဲရင် အမေးအဖြေကောင်းတွေ ပြပါ။ စာကြောင်းကိုယ်တိုင် မချောရင် သန့်စင်ထားတဲ့ မြန်မာစာနဲ့ အရင်ဆက်သင်ပြီးမှ မေးခွန်းဖြေခိုင်းမယ်။ အဖြေကောင်းတွေ ရှားရင် ဆရာ model နဲ့ ဖြည့်၊ ရွေးချယ်မှု အတွဲတွေရှိရင် DPO စဉ်းစားနိုင်တယ်။
-      [[mark:p38-2]] မူလမေးခွန်းတစ်စုနဲ့ ရလဒ်ကို အရင်မှတ်မယ်။ ထပ်သင်ပြီးရင် အဲဒီအစုနဲ့ ပြန်စစ်မယ်။ မြန်မာစာ ကောင်းလာပေမဲ့ အရင်တတ်တာတွေ မေ့သွားနိုင်လို့ မူလဘာသာက ဥပမာပါ ရောသင်ပြီး နှုန်းနည်းနည်းနဲ့ စမ်းပါ။ အရည်အချင်းဟောင်း ဆုံးရှုံးတာကို catastrophic forgetting လို့ ခေါ်တယ်။
-      [[mark:p38-3]] လက်ရှိသုံးနေတဲ့ data ကို ကြည့်ပြီး မေးပါ။ ရိုးရိုးစာလား၊ အမေးအဖြေ အတွဲလား၊ အဖြေနှစ်ခု ယှဉ်ထားတာလား။ ပြီးရင် ဘယ် model ကနေ စခဲ့တာလဲ။ သင်ချင်တာနဲ့ တကယ်သင်နေတဲ့အလုပ် ကိုက်မကိုက် ခွဲနိုင်ပြီ။
+      စာအုပ် စာမျက်နှာ ၃၆ က ပုံ ၁၆ ဒသမ ၁ ကို ခဏ ကြည့်ရအောင်။ အစက်မျဉ်းဘောင်တွေက လိုအပ်မှ သုံးတဲ့ အဆင့်တွေ ဖြစ်ပြီး၊ pretraining ကနေ post-training၊ quantization နဲ့ deployment အထိ တစ်မျက်နှာတည်း မြင်ရပါမယ်။
+      [[mark:pdf-p38]] စာမျက်နှာ ၃၈ ကို ကူးကြည့်ပါ။ မြန်မာစာ တစ်မျိုးတည်းနဲ့ ဖိသင်လိုက်ရင် အရင်တတ်ထားတဲ့ အင်္ဂလိပ်စာလို အရည်အချင်းဟောင်းတွေ ပျက်စီးမေ့သွားတတ်ပါတယ်။ ဒါကို catastrophic forgetting လို့ ခေါ်ပြီး၊ မူလဘာသာ data အနည်းငယ် ရောသင်တဲ့ replay နဲ့ LR နိမ့်နိမ့် တွဲကာကွယ်ရတာပါ။ ကဲ၊ Python ထဲမှာ စမ်းကြည့်ရအောင်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၆–၃၈
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=38
+    actions:
+      - id: close-roadmap
+        type: slide.close
+        at: { scene: start }
+      - id: show-p36
+        type: pdf.show
+        at: { scene: start }
+        page: 1
+        zoom: 1.95
+        x: 0.5
+        y: 0.24
+      - id: show-p38
+        type: pdf.show
+        at: { mark: pdf-p38 }
+        page: 3
+        zoom: 1.95
+        x: 0.5
+        y: 0.56
+
+  - id: code-run1
+    chapter: Python နဲ့ Catastrophic Forgetting ကို ဖမ်းကြည့်မယ်
+    narration: |-
+      ဒီ Python ဥပမာမှာ မြန်မာစာနဲ့ အင်္ဂလိပ်စာ တစ်ဘာသာစီအတွက် စမ်းသပ်မေးခွန်း ၁၀ ခုစီ စစ်ထားတယ်လို့ ယူဆကြည့်ရအောင်။ မသင်ခင် before မှာ မြန်မာစာ ၄ ခု၊ အင်္ဂလိပ်စာ ၉ ခု မှန်ပါတယ်။ မြန်မာစာသက်သက် ထပ်သင်ပြီး after မှာ မြန်မာစာက ၈ ခုအထိ တက်လာပေမဲ့ အင်္ဂလိပ်စာက ၆ ခုအထိ ပြုတ်ကျသွားပါတယ်။
+      [[mark:sel-diff]] ဒီကြောင်းမှာ ဘာသာစကား တစ်ခုချင်းစီရဲ့ အပြောင်းအလဲကို သီးခြားတွက်ပြီး အောက်မှာ စုစုပေါင်း total ကိုပါ ထုတ်ပြထားပါတယ်။ တကယ်လို့ ကိုယ်က total တစ်လုံးတည်းကိုပဲ ကြည့်မိရင် အင်္ဂလိပ်စာ ပြုတ်ကျသွားတာကို သိနိုင်ပါ့မလား။
+      [[mark:run-1]] Run နှိပ်ပြီး ရလဒ် သုံးကြောင်းလုံးကို ယှဉ်ကြည့်ရအောင်။
+      [[mark:pt-my1]] ပထမကြောင်းမှာ မြန်မာစာက အပေါင်း ၄ မှတ် တက်လာပါတယ်။
+      [[mark:pt-en1]] ဒုတိယကြောင်းမှာတော့ အင်္ဂလိပ်စာက အနုတ် ၃ မှတ် ပြုတ်ကျသွားတာ တွေ့ရပါပြီ။
+      [[mark:pt-tot1]] ဒါပေမဲ့ နောက်ဆုံးကြောင်း total ကို ကြည့်လိုက်ပါ၊ အပေါင်း ၁ မှတ် တက်နေသလို ပြနေပါတယ်။ ပျမ်းမျှ ဒါမှမဟုတ် စုစုပေါင်း တစ်လုံးတည်းပဲ ကြည့်မိရင် အင်္ဂလိပ်စာ ၃ မှတ် ဆုံးရှုံးသွားတဲ့ catastrophic forgetting ကို လုံးဝ ဖုံးထားမိမှာပါ။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၈
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=38
     actions:
-      - id: p38-1
-        type: pdf.show
-        at:
-          scene: start
-        page: 3
-        zoom: 2.12
-        x: 0.5
-        y: 0
-      - id: p38-2
-        type: pdf.show
-        at:
-          mark: p38-2
-        page: 3
-        zoom: 2.12
-        x: 0.5
-        y: 0.42
-      - id: p38-3
-        type: pdf.show
-        at:
-          mark: p38-3
-        page: 3
-        zoom: 2.12
-        x: 0.5
-        y: 0.88
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: |-
-      အစမ်းရမှတ်တွေနဲ့ အဟောင်း မေ့သလား စစ်မယ်။ တကယ်လေ့ကျင့်ပြီး တိုင်းထားတဲ့ ရလဒ်တွေ မဟုတ်ပါဘူး။
-      [[mark:focus]] မြန်မာစာက ၄ ခုကနေ ၈ ခုမှန်လာတယ်။ အင်္ဂလိပ်စာက ၉ ခုကနေ ၆ ခု ဖြစ်သွားတယ်။ စုစုပေါင်းပဲ ကြည့်ရင် ဘာပျောက်မလဲ။
-      [[mark:run]] ဘာသာအလိုက်နဲ့ စုစုပေါင်းကို ယှဉ်ကြည့်မယ်။
-      [[mark:result]] ပေါင်းရင် ၁ မှတ် တက်တယ်။ အင်္ဂလိပ်စာမှာ ၃ မှတ် ကျတာကို အဲဒီတစ်လုံးက ဖုံးထားတယ်။
-    sources:
-      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၆–၃၈
-        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=36
-    actions:
-      - id: close
+      - id: close-pdf
         type: pdf.close
-        at:
-          scene: start
-      - id: focus
+        at: { scene: start }
+      - id: sel-diff
         type: editor.select
-        at:
-          mark: focus
+        at: { mark: sel-diff }
         target:
           file: main.py
-          text: after[task] - before[task]
+          text: after[lang] - before[lang]
       - id: run
         type: runtime.run
-        at:
-          mark: run
+        at: { mark: run-1 }
         timeoutMs: 15000
-      - id: verify
+      - id: verify-run-1
         type: expect.output
-        at:
-          afterAction: run
-        contains: total change 1
-      - id: result
+        at: { afterAction: run }
+        contains: total +1
+      - id: pt-my1
         type: console.point
-        at:
-          mark: result
-        target:
-          text: total change 1
-  - id: practice
-    chapter: ကိုယ်တိုင် ပြောင်းစမ်းပါ
+        at: { mark: pt-my1 }
+        target: { text: my +4 }
+      - id: pt-en1
+        type: console.point
+        at: { mark: pt-en1 }
+        target: { text: en -3 }
+      - id: pt-tot1
+        type: console.point
+        at: { mark: pt-tot1 }
+        target: { text: total +1 }
+
+  - id: code-run2
+    chapter: Replay Data ရောသင်လိုက်ရင် ဘာပြောင်းသွားမလဲ
     narration: |-
-      ခဏရပ်ပြီး နောက်ဆုံး အင်္ဂလိပ်စာ ရမှတ်ကို မူလ ၉ ပြန်ထားပြီး စမ်းပါ။
-      [[mark:answer]] စုစုပေါင်း ၄ မှတ် တက်ပြီး အဟောင်း မလျော့တော့ဘူး။ ထပ်သင်မယ်ဆို ဘာတိုးချင်သလဲနဲ့ ဘာကို ထိန်းထားချင်သလဲ နှစ်ခုလုံး တိုင်းပါ။
+      အခု စောစောက ပြောခဲ့တဲ့ replay နည်းကို လက်တွေ့ ပုံဖော်ကြည့်ရအောင်။ မြန်မာစာ သင်တဲ့ထဲမှာ မူလ အင်္ဂလိပ်စာ ဥပမာ အနည်းငယ် ရောထည့်ပြီး learning rate နိမ့်နိမ့်နဲ့ သင်လိုက်လို့ အင်္ဂလိပ်စာ ရမှတ်က မူလ ၉ မှတ်အတိုင်း မပျက်ဘဲ ကျန်နေတယ် ဆိုပါစို့။
+      [[mark:type-replay]] ဒီမှာ after ထဲက အင်္ဂလိပ်စာ ရမှတ်ကို ၉ လို့ ပြန်ထည့်ကြည့်ပါမယ်။ မြန်မာစာက ၈ မှတ်အထိ ဆက်တက်နေပြီး အင်္ဂလိပ်စာလည်း ၉ မှတ်အတိုင်း မလျော့တော့ဘူးဆိုရင် အပြောင်းအလဲ သုံးကြောင်းလုံး ဘယ်လို ထွက်လာမလဲ ကြည့်ရအောင်။
+      [[mark:run-2]] Run နှိပ်ပြီး ပြန်စစ်ကြည့်မယ်။
+      [[mark:pt-my2]] မြန်မာစာက အပေါင်း ၄ မှတ် တက်နေတုန်းပါပဲ။
+      [[mark:pt-en2]] အင်္ဂလိပ်စာကျတော့ အနုတ် ၃ မဟုတ်တော့ဘဲ သုည ဖြစ်သွားပြီး မူလအရည်အချင်း မဆုံးရှုံးတော့ပါဘူး။
+      [[mark:pt-tot2]] ဒါကြောင့် စုစုပေါင်းလည်း အပေါင်း ၁ ကနေ အပေါင်း ၄ အထိ တကယ် တိုးတက်သွားတာ တွေ့ရပါပြီ။ ထပ်သင်တိုင်း ကိုယ် တိုးချင်တဲ့ အရည်အချင်းအပြင် ထိန်းထားချင်တဲ့ အရည်အချင်းဟောင်းကိုပါ အမြဲ တွဲတိုင်းရတာ အဲဒါကြောင့်ပါ။
     sources:
-      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၆–၃၈
-        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=36
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၈
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=38
     actions:
-      - id: expand
+      - id: collapse-for-replay
         type: runtime.collapseDock
-        at:
-          scene: start
-      - id: change
-        type: editor.select
-        at:
-          afterAction: expand
+        at: { scene: start }
+      - id: type-replay
+        type: editor.type
+        at: { mark: type-replay }
         target:
           file: main.py
-          text: '"en": 6'
+          after: "after = {\"my\": 8, \"en\": 6}\n"
+        text: "after[\"en\"] = 9\n"
+        cadence: fast-explainer
+      - id: verify-replay
+        type: expect.file
+        at: { afterAction: type-replay }
+        path: main.py
+        contains: 'after["en"] = 9'
+      - id: rerun
+        type: runtime.run
+        at: { mark: run-2 }
+        timeoutMs: 15000
+      - id: verify-run-2
+        type: expect.output
+        at: { afterAction: rerun }
+        contains: total +4
+      - id: pt-my2
+        type: console.point
+        at: { mark: pt-my2 }
+        target: { text: my +4 }
+      - id: pt-en2
+        type: console.point
+        at: { mark: pt-en2 }
+        target: { text: en 0 }
+      - id: pt-tot2
+        type: console.point
+        at: { mark: pt-tot2 }
+        target: { text: total +4 }
+
+  - id: handover-recap
+    chapter: ကိုယ်တိုင် စမ်းကြည့်ပြီး ပြန်ချုပ်မယ်
+    narration: |-
+      ကဲ၊ အခုတော့ ကိုယ်တိုင် စမ်းကြည့်ဖို့ အလှည့် ရောက်ပါပြီ။
+      [[mark:sel-try]] သင်ခန်းစာကို ခဏရပ်ပြီး before နဲ့ after နှစ်ခုလုံးထဲမှာ code လို တတိယ အရည်အချင်း တစ်ခု ထပ်ထည့်ကြည့်ပါ။ ဥပမာ before မှာ ၈ မှတ်ကနေ after မှာ ၅ မှတ် ကျသွားရင်၊ စုစုပေါင်းက အပေါင်း ဖြစ်နေတုန်းပဲ ဖြစ်ပေမဲ့ တစ်ခုချင်းစီ ခွဲစစ်လိုက်မှ ဘယ်အရည်အချင်း ကျသွားလဲ ဘယ်လို ဖမ်းမိသလဲ Run နှိပ်ကြည့်ပါနော်။
+      [[mark:show-recap]] ပြန်ချုပ်ရရင်၊ နည်းမရွေးခင် baseline ကို အရင်တိုင်းပြီး၊ အသိဖြည့်ဖို့ continued pretraining၊ ပုံစံသင်ဖို့ SFT၊ အကြိုက်ဘက် တွန်းဖို့ DPO ဒါမှမဟုတ် GRPO ကို ရွေးရပါမယ်။ ပြီးတော့ replay data ရောသင်ပြီး အရည်အချင်းဟောင်း မမေ့အောင် အမြဲ စစ်ရမှာပါ။
+      [[mark:pt-next]] အခု ဘယ်နည်းနဲ့ သင်မလဲ သိသွားပြီဆိုတော့၊ တကယ့် training script ဖွင့်လိုက်တဲ့အခါ တွေ့ရတဲ့ batch size၊ gradient accumulation၊ learning rate နဲ့ warmup ဂဏန်းတွေက ဘာကို ထိန်းနေသလဲ။ နောက်သင်ခန်းစာ ၁၇ မှာ တစ်ကြောင်းချင်း ဖွင့်ဖတ်ကြပါမယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၆–၃၈
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=38
+    actions:
+      - id: sel-try
+        type: editor.select
+        at: { mark: sel-try }
+        target:
+          file: main.py
+          text: 'before = {"my": 4, "en": 9}'
+      - id: show-recap
+        type: slide.show
+        at: { mark: show-recap }
+        slideId: recap
+      - id: pt-takeaway
+        type: slide.point
+        at: { mark: show-recap, offsetMs: 700 }
+        target: { x: 0.45, y: 0.57 }
+      - id: pt-next
+        type: slide.point
+        at: { mark: pt-next }
+        target: { x: 0.25, y: 0.80 }
 checks:
   - type: timing.p95Ms
     max: 300

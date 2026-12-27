@@ -19,11 +19,229 @@ lesson:
         car = (0.9, -0.6)
 
         def cosine(a, b):
-            dot = sum(x*y for x, y in zip(a, b))
+            dot = sum(x * y for x, y in zip(a, b))
             return dot / (hypot(*a) * hypot(*b))
 
-        for name, v in [("dog", dog), ("car", car)]:
+        def show(name, v):
             print(name, round(cosine(cat, v), 2))
+
+        show("dog", dog)
+        show("car", car)
+  slides:
+    - id: opening
+      contentType: html
+      name: Token ID ကနေ အဓိပ္ပာယ်ပါတဲ့ Vector ဆီ
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:9vh;left:8vw;font:700 1.6vw system-ui,sans-serif;letter-spacing:.12em;color:#79f3c4}.title{position:absolute;top:19vh;left:8vw;width:84vw;font-size:3.9vw;line-height:1.55;font-weight:800}.sub{position:absolute;top:39vh;left:8vw;width:84vw;font-size:1.95vw;line-height:1.6;color:#cbd8f7}.card{position:absolute;top:54vh;height:26vh;width:39vw;border-radius:1.4vw;padding:2.4vh 2.4vw;border:.22vw solid}.c1{left:8vw;background:#162d68;border-color:#79f3c4}.c2{left:53vw;background:#1b2c5c;border-color:#ffda49}.ch{font:800 2.05vw system-ui,"Noto Sans Myanmar",sans-serif;margin-bottom:1.2vh}.c1 .ch{color:#79f3c4}.c2 .ch{color:#ffda49}.cb{font-size:1.72vw;line-height:1.55;color:#f4f7ff}.foot{position:absolute;bottom:6vh;left:8vw;font:600 1.35vw system-ui,sans-serif;letter-spacing:.08em;color:#9eb3e3}</style><main class="sd"><div class="tag">AI A SHALLOW DIVE &nbsp;·&nbsp; LESSON 10</div><div class="title">Token ID ကနေ<br>အဓိပ္ပာယ်ပါတဲ့ Vector ဆီ</div><div class="sub">နံပါတ်စဉ်ချင်း နှိုင်းယှဉ်လို့ မရတာကြောင့် ID တစ်ခုချင်းစီကို ကိန်းအတွဲတွေနဲ့ ကိုယ်စားပြုရတယ်</div><div class="card c1"><div class="ch">Token ID · ဖုန်းစာအုပ် နံပါတ်</div><div class="cb">“မြ” 118641 · “မာ” 73883 — နံပါတ်ချင်း နုတ်ကြည့်ရုံနဲ့ အဓိပ္ပာယ် မထွက်</div></div><div class="card c2"><div class="ch">Embedding Table · Row Lookup</div><div class="cb">Llama 2 7B · 32,000 × 4,096 = 131M params — တွက်ချက်မှုမရှိ၊ တန်းဆွဲထုတ်</div></div><div class="foot">INTRODUCTION TO AI — A SHALLOW DIVE &nbsp;/&nbsp; CHAPTER 10</div></main>'
+    - id: myths-context
+      contentType: html
+      name: အထင်မှားတတ်တဲ့ အချက်နဲ့ Context
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:7vh;left:8vw;font:700 1.5vw system-ui,sans-serif;letter-spacing:.12em;color:#79f3c4}.title{position:absolute;top:13vh;left:8vw;width:84vw;font-size:3.1vw;font-weight:800;line-height:1.45}.row{position:absolute;left:8vw;width:84vw;height:18.5vh;border-radius:1.2vw;padding:2.1vh 2.5vw;background:#162b61;border-left:.6vw solid}.r1{top:26.5vh;border-color:#ff7b72}.r2{top:49vh;border-color:#79f3c4}.r3{top:71.5vh;border-color:#ffda49}.rh{font:800 1.95vw system-ui,"Noto Sans Myanmar",sans-serif;margin-bottom:.9vh}.r1 .rh{color:#ff9b94}.r2 .rh{color:#79f3c4}.r3 .rh{color:#ffda49}.rb{font-size:1.68vw;line-height:1.5;color:#eef3ff}</style><main class="sd"><div class="tag">CHAPTER 10 &nbsp;·&nbsp; DEEPER INSIGHTS</div><div class="title">Embedding အကြောင်း သိထားရမယ့် အချက် ၃ ချက်</div><div class="row r1"><div class="rh">အထင်မှားတတ်တဲ့ အချက် · လူသတ်မှတ်တဲ့ ဝင်ရိုးမဟုတ်</div><div class="rb">Dimension တစ်ခုချင်းမှာ လူနားလည်တဲ့ တံဆိပ်မရှိ · Training ကနေ အလိုလို စုဖွဲ့လာတာ</div></div><div class="row r2"><div class="rh">Static vs Contextual · “ကန်” နှစ်မျိုး</div><div class="rb">“ရေကန်ထဲမှာ ငါးတွေ ရှိတယ်” vs “ဘောလုံးကန်တယ်” — Table မှာ တူပေမဲ့ Layer ဖြတ်မှ ကွဲ</div></div><div class="row r3"><div class="rh">မြန်မာ Token အသစ် ထည့်တဲ့အခါ</div><div class="rb">Table ကို resize လုပ်ပြီး row အသစ်တွေကို data နဲ့ သင်ပေးရ · Embedding layer မပိတ်မိအောင် စစ်</div></div></main>'
+    - id: recap
+      contentType: html
+      name: ပြန်ချုပ်ရရင်
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:10vh;left:8vw;font:700 1.6vw system-ui,sans-serif;letter-spacing:.12em;color:#ffda49}.box{position:absolute;top:22vh;left:8vw;width:84vw;height:40vh;border-radius:1.6vw;background:#162b61;border:.22vw solid #ffda49;padding:4vh 3.5vw;display:flex;flex-direction:column;justify-content:center;gap:2.8vh}.line{font-size:2.45vw;line-height:1.6;font-weight:700}.a{color:#79f3c4}.b{color:#ffda49}.next{position:absolute;top:70vh;left:8vw;width:84vw;padding:2.6vh 2.8vw;border-radius:1.2vw;background:#122554;border:.16vw solid #3c5ba9;font-size:1.85vw;line-height:1.55;color:#d6e2ff}.nl{color:#79f3c4;font-weight:800;margin-right:1vw}</style><main class="sd"><div class="tag">LESSON 10 &nbsp;·&nbsp; TAKEAWAY</div><div class="box"><div class="line"><span class="a">Embedding Table</span> — Token ID နဲ့ row ကို lookup ဆွဲထုတ်တဲ့ vector ဇယား</div><div class="line"><span class="b">Cosine Similarity</span> — အလျားထက် ဦးတည်ရာ ထောင့်ကို တိုင်းပြီး နီးစပ်မှု ရှာ</div></div><div class="next"><span class="nl">NEXT 11</span>“ရေကန်” နဲ့ “ဘောလုံးကန်” ကို ဘေးကစကားလုံးကြည့်ပြီး ခွဲပေးမယ့် Attention</div></main>'
+  whiteboardAssets:
+    - {
+        id: e-title,
+        kind: text,
+        x: 260,
+        y: 155,
+        width: 830,
+        height: 48,
+        text: "Embedding: Lookup & Vector Space",
+        strokeColor: "#1e1e1e",
+        fontSize: 36,
+      }
+    - {
+        id: id-box,
+        kind: rectangle,
+        x: 260,
+        y: 225,
+        width: 240,
+        height: 74,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: id-txt,
+        kind: text,
+        x: 260,
+        y: 244,
+        width: 240,
+        height: 36,
+        align: center,
+        text: "ID 73883",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: lk-arr,
+        kind: freedraw,
+        stroke: arrow-down,
+        x: 362,
+        y: 306,
+        width: 36,
+        height: 48,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: tbl-box,
+        kind: rectangle,
+        x: 260,
+        y: 362,
+        width: 286,
+        height: 150,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: tbl-hdr,
+        kind: text,
+        x: 270,
+        y: 374,
+        width: 266,
+        height: 36,
+        align: center,
+        text: "Table 32K×4096",
+        strokeColor: "#1971c2",
+        fontSize: 28,
+      }
+    - {
+        id: tbl-row,
+        kind: rectangle,
+        x: 272,
+        y: 422,
+        width: 262,
+        height: 52,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: tbl-val,
+        kind: text,
+        x: 272,
+        y: 430,
+        width: 262,
+        height: 36,
+        align: center,
+        text: "row → [0.9, 0.8]",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: lk-note,
+        kind: text,
+        x: 260,
+        y: 530,
+        width: 300,
+        height: 36,
+        text: "Lookup သက်သက်",
+        strokeColor: "#1971c2",
+        fontSize: 28,
+      }
+    - {
+        id: ax-y,
+        kind: freedraw,
+        stroke: arrow-up,
+        x: 612,
+        y: 225,
+        width: 36,
+        height: 220,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: ax-x,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 630,
+        y: 427,
+        width: 340,
+        height: 36,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: v-dog,
+        kind: freedraw,
+        stroke: arrow-up-right,
+        x: 636,
+        y: 245,
+        width: 170,
+        height: 195,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: v-cat,
+        kind: freedraw,
+        stroke: arrow-up-right,
+        x: 636,
+        y: 278,
+        width: 208,
+        height: 162,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: lbl-dog,
+        kind: text,
+        x: 814,
+        y: 226,
+        width: 260,
+        height: 36,
+        text: "dog (0.8, 0.9)",
+        strokeColor: "#2f9e44",
+        fontSize: 28,
+      }
+    - {
+        id: lbl-cat,
+        kind: text,
+        x: 850,
+        y: 268,
+        width: 242,
+        height: 36,
+        text: "cat (0.9, 0.8)",
+        strokeColor: "#2f9e44",
+        fontSize: 28,
+      }
+    - {
+        id: cos-near,
+        kind: text,
+        x: 830,
+        y: 318,
+        width: 260,
+        height: 36,
+        text: "cos = 0.99 (နီး)",
+        strokeColor: "#2f9e44",
+        fontSize: 28,
+      }
+    - {
+        id: v-car,
+        kind: freedraw,
+        stroke: arrow-down-right,
+        x: 636,
+        y: 448,
+        width: 198,
+        height: 118,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: lbl-car,
+        kind: text,
+        x: 840,
+        y: 538,
+        width: 252,
+        height: 36,
+        text: "car (0.9,-0.6)",
+        strokeColor: "#f08c00",
+        fontSize: 28,
+      }
+    - {
+        id: cos-far,
+        kind: text,
+        x: 840,
+        y: 582,
+        width: 252,
+        height: 36,
+        text: "cos = 0.25 (ဝေး)",
+        strokeColor: "#f08c00",
+        fontSize: 28,
+      }
   pdf:
     asset: Introduction-to-AI-A-Shallow-Dive-MM.pdf
     sha256: 5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c
@@ -39,138 +257,243 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    result:
-      status: success
-      output: |
-        dog 0.99
-        car 0.25
+    results:
+      run:
+        status: success
+        output: |
+          dog 0.99
+          car 0.25
+      rerun:
+        status: success
+        output: |
+          dog 0.99
+          car 0.25
+          big_dog 0.99
 scenes:
-  - id: page-23
-    chapter: နံပါတ်စဉ်ကနေ vector ဆီ
+  - id: hook-id-to-embedding
+    chapter: Token ID ကနေ Embedding ဆီ
     narration: |-
-      စာရင်းထဲမှာ ကြောင်နဲ့ ခွေးရဲ့ နံပါတ်တွေ ကပ်နေရင် အဓိပ္ပာယ်နီးတယ်လို့ ပြောလို့ရလား။ အက္ခရာစဉ်နဲ့ ဖုန်းစာအုပ်ထဲမှာ နာမည်ကပ်နေရုံနဲ့ အိမ်နီးချင်း မဖြစ်သလိုပဲ။ ID က ဘယ်အတန်းကို ဆွဲထုတ်ရမလဲပဲ ပြောတယ်။ အဲဒီအတန်းက သင်ယူထားတဲ့ vector ကို embedding လို့ ခေါ်တယ်။
-      [[mark:p23-2]] ဒီဇယားမှာ အတန်း ၃၂၀၀၀၊ တစ်တန်းကို ကိန်း ၄၀၉၆ လုံးဆို မြှောက်ကြည့်ပါ။ ကိန်း ၁၃၁ သန်းကျော်ကို ဒီတစ်နေရာတည်းမှာ သင်ရမယ်။ တစ်ခါ ရှာတဲ့အခါ ကိုယ်လိုတဲ့ အတန်းကိုပဲ ယူတယ်။
-      [[mark:p23-3]] ပုံမှာ တိရစ္ဆာန်တွေ တစ်စု၊ ယာဉ်တွေ တစ်စု ဖြစ်နေတယ်။ တွက်ပြဖို့ ရွေးထားတဲ့ နှစ်ဖက်မြင် vector တွေပါ။ ကြောင်နဲ့ ခွေးက ဦးတည်ရာ နီးတယ်။ ကားက အောက်ကို စောင်းဆင်းနေတယ်။ ဒီလို ဆင်တူမှုကို သုံးပြီး မေးခွန်းနဲ့ နီးစပ်တဲ့ စာပိုဒ်တွေ ရှာလို့ရတယ်။
+      ပြီးခဲ့တဲ့ သင်ခန်းစာမှာ စာသားတွေကို tokenizer က token ID တွေအဖြစ် ခွဲပေးတာ တွေ့ခဲ့ရပါပြီ။ ဒါပေမဲ့ အဲဒီ နံပါတ်တွေကိုပဲ တိုက်ရိုက် ယှဉ်ကြည့်လို့ ရပါ့မလား။
+      [[mark:pt-id]] ဥပမာ မြ ဆိုတဲ့ token ID က ၁၁၈၆၄၁၊ မာ က ၇၃၈၈၃ ဖြစ်နေပေမဲ့၊ အဲဒီ ကိန်းနှစ်ခုကို နုတ်ကြည့်ရုံနဲ့ ဘာအဓိပ္ပာယ်မှ မထွက်ပါဘူး။ ဖုန်းစာအုပ်ထဲမှာ နာမည်ချင်း ကပ်နေရုံနဲ့ အိမ်နီးချင်း မဖြစ်သလိုပဲ၊ token ID ဆိုတာ စာရင်းထဲက နံပါတ်စဉ် သက်သက်ပါ။
+      [[mark:pt-emb]] ဒါကြောင့် model က အဓိပ္ပာယ်နဲ့ ဆက်စပ်မှုကို တွက်နိုင်ဖို့ ID တစ်ခုချင်းစီကို ကိန်းအများကြီး ပါတဲ့ vector တစ်ခုနဲ့ အစားထိုးပေးရပါတယ်။ အဲဒီ ဇယားကို embedding table လို့ ခေါ်ပါတယ်။ Llama ၂၊ ၇ ဘီလီယံမှာ vocabulary ၃၂၀၀၀ နဲ့ dimension ၄၀၉၆ ရှိလို့၊ ဒီတစ်နေရာတည်းမှာ parameter ၁၃၁ သန်းကျော် ရှိပါတယ်။ ဒါပေမဲ့ တကယ်သုံးတဲ့အခါ တွက်ချက်မှု လုံးဝ မရှိဘဲ၊ ID နံပါတ်အတိုင်း သက်ဆိုင်ရာ row ကို ဆွဲထုတ်တဲ့ lookup သက်သက်ပါပဲ။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၂၃
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=23
     actions:
-      - id: p23-1
-        type: pdf.show
-        at:
-          scene: start
-        page: 1
-        zoom: 2.12
-        x: 0.5
-        y: 0
-      - id: p23-2
-        type: pdf.show
-        at:
-          mark: p23-2
-        page: 1
-        zoom: 2.12
-        x: 0.5
-        y: 0.37
-      - id: p23-3
-        type: pdf.show
-        at:
-          mark: p23-3
-        page: 1
-        zoom: 2.12
-        x: 0.5
-        y: 0.93
-  - id: page-24
-    chapter: ကန်ဆိုတာ ဘယ်ကန်လဲ
+      - id: show-opening
+        type: slide.show
+        at: { scene: start }
+        slideId: opening
+      - id: point-id
+        type: slide.point
+        at: { mark: pt-id }
+        target: { x: 0.22, y: 0.77 }
+      - id: point-emb
+        type: slide.point
+        at: { mark: pt-emb }
+        target: { x: 0.68, y: 0.77 }
+
+  - id: board-vectors
+    chapter: Lookup နဲ့ နှစ်ဖက်မြင် Vector Space
     narration: |-
-      ရေကန်နဲ့ ဘောလုံးကန်မှာ ကန်ဆိုတဲ့ token တူတယ်လို့ ယူပါ။ ဇယားထဲက ထုတ်ခါစမှာ နှစ်ခုလုံး တစ်တန်းတည်း ရမယ်။ Word2Vec လို စကားလုံးတစ်လုံးကို ပုံသေ vector ပေးတာက static embedding ပါ။
-      [[mark:p24-2]] Transformer အလွှာတွေကို ဖြတ်ရင်း ကန်ရဲ့ vector ထဲကို ဘေးက ရေ၊ ဘောလုံးတို့ရဲ့ အချက်အလက် ဝင်လာနိုင်တယ်။ အသုံးအနှုန်းအလိုက် ပြောင်းသွားတဲ့ ကိုယ်စားပြုပုံကို contextual representation လို့ ခေါ်တယ်။
-      [[mark:p24-3]] Training လုပ်ချိန်မှာ တွဲသုံးပုံ ဆင်တူတဲ့ စကားလုံးတွေဟာ အမှားပြင်ရင်း အချင်းချင်း နီးလာနိုင်တယ်။ ကိုယ်က token အသစ်ထည့်ရင် စာရင်းချဲ့ပြီး embedding အတန်းအသစ်ကိုလည်း ဥပမာတွေနဲ့ သင်ပေးရမယ်။ အဲဒီအလွှာကို မပြင်ဖို့ ပိတ်ထားမိသလားပါ စစ်ပါ။
+      ကဲ၊ ID ကနေ vector ဆွဲထုတ်ပုံနဲ့ အဓိပ္ပာယ် နီးစပ်ပုံကို whiteboard ပေါ်မှာ အတူတူ ဆွဲကြည့်ရအောင်။
+      [[mark:wb-lookup]] အရင်ဆုံး ဘယ်ဘက်ကို ကြည့်ပါ။ ID ၇၃၈၈၃ ဝင်လာတဲ့အခါ embedding table ထဲက အတန်း ၇၃၈၈၃ ကို တိုက်ရိုက် lookup ဆွဲထုတ်လိုက်တာပါ။ တကယ့် model မှာ ကိန်း ၄၀၉၆ လုံး ပါပေမဲ့၊ မြင်သာအောင် ဒီမှာ ကိန်း နှစ်လုံးတည်း ရှိတဲ့ နှစ်ဖက်မြင် vector အဖြစ် ရိုးရှင်းအောင် ဆွဲပြထားပါတယ်။
+      [[mark:wb-near]] အခု ညာဘက်က ဝင်ရိုးပေါ်မှာ မူလမှတ်ကနေ မြားတွေ ဆွဲကြည့်ရအောင်။ ခွေးက သုည ဒသမ ၈ နဲ့ သုည ဒသမ ၉၊ ကြောင်က သုည ဒသမ ၉ နဲ့ သုည ဒသမ ၈ ဖြစ်လို့ အစိမ်းရောင် မြားနှစ်ချောင်းက တစ်ဖက်တည်းနီးပါး ဦးတည်နေပါတယ်။ ထောင့်ချင်း အရမ်းကျဉ်းတဲ့အတွက် cosine similarity က သုည ဒသမ ၉၉ အထိ နီးကပ်နေတာပေါ့။
+      [[mark:wb-far]] ဒါပေမဲ့ ကားကျတော့ သုည ဒသမ ၉ နဲ့ အနုတ် သုည ဒသမ ၆ ဖြစ်လို့ လိမ္မော်ရောင်မြားက အောက်ဘက်ကို စောင်းဆင်းသွားပါတယ်။ ထောင့်က အများကြီး ကျယ်သွားတဲ့အတွက် ကြောင်နဲ့ ကားရဲ့ cosine similarity က သုည ဒသမ ၂၅ ပဲ ကျန်တော့တာ တွေ့ရပါမယ်။
+      [[mark:wb-point-back]] ဆိုလိုတာက ဘယ်ဘက် table က ထုတ်ပေးလိုက်တဲ့ ကိန်းတွေရဲ့ ဦးတည်ရာကို ကြည့်ရုံနဲ့ ဘယ်စကားလုံးတွေ အဓိပ္ပာယ် နီးသလဲဆိုတာ သင်္ချာနဲ့ တိုင်းလို့ ရသွားပါပြီ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၂၃
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=23
+    actions:
+      - id: close-opening
+        type: slide.close
+        at: { scene: start }
+      - id: open-board
+        type: whiteboard.apply
+        at: { scene: start }
+        open: true
+        clear: true
+        upsertIds: [e-title]
+      - id: draw-lookup
+        type: whiteboard.apply
+        at: { mark: wb-lookup }
+        upsertIds: [id-box, id-txt, lk-arr, tbl-box, tbl-hdr, tbl-row, tbl-val, lk-note]
+        drawMs: 2600
+      - id: draw-near
+        type: whiteboard.apply
+        at: { mark: wb-near }
+        upsertIds: [ax-y, ax-x, v-dog, v-cat, lbl-dog, lbl-cat, cos-near]
+        drawMs: 2400
+      - id: draw-far
+        type: whiteboard.apply
+        at: { mark: wb-far }
+        upsertIds: [v-car, lbl-car, cos-far]
+        drawMs: 1200
+      - id: point-back-row
+        type: whiteboard.point
+        at: { mark: wb-point-back }
+        target: { assetId: tbl-row }
+
+  - id: pdf-clusters
+    chapter: အစုအဖွဲ့တွေနဲ့ RAG အသုံးချပုံ
+    narration: |-
+      အခု စာအုပ် စာမျက်နှာ ၂၃ အောက်ပိုင်းက ပုံ ၁၀ ဒသမ ၁ ကို ခဏ ဖွင့်ကြည့်ရအောင်။ စောစောက ကြောင်နဲ့ ခွေးအပြင် ဒီပုံထဲမှာ အစုအဖွဲ့ သုံးခုလုံး ခွဲမြင်ရပါတယ်။
+      [[mark:p23-clusters]] အပေါ်ညာဘက်မှာ ခွေး၊ ကြောင်၊ နွား စတဲ့ တိရစ္ဆာန်တွေ တစ်စု၊ အောက်ညာဘက်မှာ ဘတ်စ်ကား၊ ကား၊ စက်ဘီး၊ မော်တော်ဆိုင်ကယ် စတဲ့ ယာဉ်တွေ တစ်စု၊ ပြီးတော့ ဘယ်ဘက်မှာ မုန့်ဟင်းခါးနဲ့ လက်ဖက်ရည် စတဲ့ အစားအသောက်တွေ တစ်စု ဖြစ်နေတာ တွေ့ရပါမယ်။
+      [[mark:p23-rag]] ဒီလို အဓိပ္ပာယ်နီးရင် vector ချင်း နီးတဲ့ သဘောတရားက လက်တွေ့မှာ အရမ်း အသုံးဝင်ပါတယ်။ ဥပမာ စာလုံးအတိအကျ မတူပေမဲ့ အဓိပ္ပာယ်ချင်း နီးတဲ့ စာပိုဒ်တွေ ရှာပေးတဲ့ semantic search စနစ်တွေနဲ့၊ model ကို ကိုယ်ပိုင် စာရွက်စာတမ်းတွေ ထောက်ပြပေးတဲ့ RAG စနစ်တွေက ဒီ cosine similarity ကိုပဲ သုံးပြီး မေးခွန်းနဲ့ အနီးစပ်ဆုံး စာပိုဒ်ကို ရှာကြတာ ဖြစ်ပါတယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၂၃
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=23
+    actions:
+      - id: close-board
+        type: whiteboard.apply
+        at: { scene: start }
+        open: false
+      - id: show-p23
+        type: pdf.show
+        at: { scene: start }
+        page: 1
+        zoom: 1.95
+        x: 0.5
+        y: 0.86
+
+  - id: slide-myths-context
+    chapter: အထင်မှားတတ်တဲ့ အချက်နဲ့ Context
+    narration: |-
+      ကဲ၊ ဒီပုံကို ကြည့်ပြီး လူတော်တော်များများ အထင်မှားတတ်တဲ့ အချက်နဲ့ လက်တွေ့ training အတွက် အရေးကြီးတဲ့ အချက် ၃ ချက်ကို တစ်ချက် စုကြည့်ရအောင်။
+      [[mark:pt-myth]] ပထမဆုံး အထင်မှားတတ်တာက ဝင်ရိုး တစ်ခုချင်းစီမှာ တိရစ္ဆာန် ဟုတ်မဟုတ် ဆိုတဲ့ လူနားလည်တဲ့ တံဆိပ် သတ်မှတ်ထားတယ်လို့ ထင်တတ်တာပါ။ တကယ့် embedding မှာ အဓိပ္ပာယ်က dimension ရာထောင်ချီပေါ် ပြန့်နေပြီး၊ ဘယ်သူကမှ ကြောင်နဲ့ ခွေးကို နီးအောင်ထားလို့ မခိုင်းဘဲ training မှာ နောက် token ခန့်မှန်းရင်း အလိုလို နီးကပ်လာတာ ဖြစ်ပါတယ်။
+      [[mark:pt-ctx]] ဒုတိယအချက်က မြန်မာစာက ကန် ဆိုတဲ့ စကားလုံးကို ကြည့်ပါ။ ရေကန်ထဲမှာ ငါးတွေ ရှိတယ် ဆိုတဲ့ ရေအိုင်နဲ့၊ ဘောလုံးကန်တယ် ဆိုတဲ့ ခြေနဲ့ ခတ်တာဟာ embedding table က ထုတ်ခါစမှာ တစ်တန်းတည်းမို့ vector အတူတူပဲ ရပါတယ်။ အရင်ခေတ် static embedding စနစ်တွေက ဒီမှာတင် ရပ်ခဲ့ပေမဲ့၊ Transformer အလွှာတွေကို ဖြတ်သွားမှ ဘေးက စကားလုံးတွေရဲ့ သတင်း ရောဝင်ပြီး contextual vector အဖြစ် ကွဲသွားတာပါ။
+      [[mark:pt-resize]] တတိယအချက်က ကိုယ်က မြန်မာ token အသစ်တွေ tokenizer ထဲ ထည့်ချင်ရင် embedding table ကို အရွယ်ချဲ့ပေးရပါတယ်။ အသစ်တိုးလာတဲ့ row တွေက ကျပန်း ဂဏန်းတွေမို့ data လုံလုံလောက်လောက်နဲ့ ပြန်သင်ပေးမှ အသုံးဝင်မှာ ဖြစ်ပြီး၊ fine-tune လုပ်တဲ့အခါ embedding layer ကို မပြင်မိအောင် ပိတ်ထားသလားပါ သေချာ စစ်ရပါမယ်။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၂၄
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=24
     actions:
-      - id: p24-1
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-        zoom: 2.12
-        x: 0.5
-        y: 0
-      - id: p24-2
-        type: pdf.show
-        at:
-          mark: p24-2
-        page: 2
-        zoom: 2.12
-        x: 0.5
-        y: 0.36
-      - id: p24-3
-        type: pdf.show
-        at:
-          mark: p24-3
-        page: 2
-        zoom: 2.12
-        x: 0.5
-        y: 0.77
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
+      - id: close-pdf
+        type: pdf.close
+        at: { scene: start }
+      - id: show-myths
+        type: slide.show
+        at: { scene: start }
+        slideId: myths-context
+      - id: point-myth
+        type: slide.point
+        at: { mark: pt-myth }
+        target: { x: 0.22, y: 0.42 }
+      - id: point-ctx
+        type: slide.point
+        at: { mark: pt-ctx }
+        target: { x: 0.22, y: 0.65 }
+      - id: point-resize
+        type: slide.point
+        at: { mark: pt-resize }
+        target: { x: 0.22, y: 0.87 }
+
+  - id: code-run1
+    chapter: Python နဲ့ Cosine Similarity တွက်ကြည့်မယ်
     narration: |-
-      ကြောင်ကို အခြေခံထားပြီး ကျန်နှစ်ခုနဲ့ ထောင့်ချင်း ယှဉ်မယ်။
-      [[mark:focus]] အလျားနှစ်ခုနဲ့ စားထားတယ်။ ခွေးနဲ့ ကားမှာ ဘယ်တန်ဖိုး ပိုငယ်မလဲ။
-      [[mark:run]] ပုံထဲက ကိန်းတွေနဲ့ စစ်မယ်။
-      [[mark:result]] ကားက သုည ဒသမ ၂၅ ပဲ ရှိတယ်။ ခွေးက သုည ဒသမ ၉၉ ရတယ်။
+      ကဲ၊ အခု Python ထဲမှာ ကြောင်၊ ခွေးနဲ့ ကားရဲ့ vector တွေကို cosine similarity ကိုယ်တိုင် တွက်စမ်းကြည့်ရအောင်။
+      [[mark:sel-cos]] ဒီကြောင်းကို ကြည့်ပါ၊ vector နှစ်ခုရဲ့ dot product ကို နှစ်ခုလုံးရဲ့ အလျားမြှောက်လဒ်နဲ့ စားထားပါတယ်။ ကြောင်ကို အခြေခံပြီး ခွေးနဲ့ ကားကို ယှဉ်တဲ့အခါ ဘယ်တန်ဖိုးက ပိုငယ်မယ် ထင်သလဲ။
+      [[mark:run-1]] Run နှိပ်ပြီး ရလဒ်နှစ်ကြောင်းလုံးကို စစ်ကြည့်ရအောင်။
+      [[mark:pt-dog]] ပထမကြောင်းမှာ ခွေးက သုည ဒသမ ၉၉ ထွက်လာပါပြီ။ ကြောင်နဲ့ ဦးတည်ရာ အရမ်းနီးလို့ တစ်နီးပါး ရနေတာပါ။
+      [[mark:pt-car]] ဒုတိယကြောင်းမှာတော့ ကားက သုည ဒသမ ၂၅ ပဲ ရပါတယ်။ ဒုတိယကိန်း အနုတ်ဖြစ်ပြီး အောက်ဘက် စောင်းသွားလို့ ထောင့်ကျယ်သွားတာကို ဂဏန်းနဲ့ပါ အတည်ပြုနိုင်သွားပြီနော်။
     sources:
-      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၂၃–၂၄
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၂၃
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=23
     actions:
-      - id: close
-        type: pdf.close
-        at:
-          scene: start
-      - id: focus
+      - id: close-myths
+        type: slide.close
+        at: { scene: start }
+      - id: sel-cos
         type: editor.select
-        at:
-          mark: focus
+        at: { mark: sel-cos }
         target:
           file: main.py
           text: dot / (hypot(*a) * hypot(*b))
       - id: run
         type: runtime.run
-        at:
-          mark: run
+        at: { mark: run-1 }
         timeoutMs: 15000
-      - id: verify
+      - id: verify-run-1
         type: expect.output
-        at:
-          afterAction: run
+        at: { afterAction: run }
         contains: car 0.25
-      - id: result
+      - id: pt-dog
         type: console.point
-        at:
-          mark: result
-        target:
-          text: car 0.25
-  - id: practice
-    chapter: ကိုယ်တိုင် ပြောင်းစမ်းပါ
+        at: { mark: pt-dog }
+        target: { text: dog 0.99 }
+      - id: pt-car
+        type: console.point
+        at: { mark: pt-car }
+        target: { text: car 0.25 }
+
+  - id: code-length-test
+    chapter: အလျား ၁၀ ဆ ရှည်သွားရင် ဘာဖြစ်မလဲ
     narration: |-
-      ခဏရပ်ပြီး ကားရဲ့ ဒုတိယကိန်းက အနုတ်လက္ခဏာကို ဖြုတ်ပြီး စမ်းကြည့်ပါ။
-      [[mark:answer]] သုည ဒသမ ၉၉ လောက် ဖြစ်သွားမယ်။ ဒီဥပမာမှာ နာမည်ကို မဖတ်ဘဲ vector နှစ်ခုရဲ့ ဦးတည်ရာကိုပဲ တိုင်းနေတာ သိသာတယ်။
+      အခု စိတ်ဝင်စားစရာ စမ်းသပ်ချက် တစ်ခု ထပ်လုပ်ကြည့်ရအောင်။ ခွေးရဲ့ vector ဖြစ်တဲ့ သုည ဒသမ ၈ နဲ့ သုည ဒသမ ၉ ကို အလျား ၁၀ ဆ ချဲ့ပြီး ၈ နဲ့ ၉ ဖြစ်တဲ့ big dog vector တစ်ခု ထပ်ထည့်ရင်၊ ကြောင်နဲ့ တွက်တဲ့ cosine similarity ပြောင်းသွားမယ် ထင်သလား။
+      [[mark:type-bigdog]] big dog ကို ကိန်း ၁၀ ဆ ပိုကြီးအောင် ထည့်ပြီး print ထုတ်ကြည့်ရအောင်။ ဦးတည်ရာက ခွေးနဲ့ အတူတူပဲ ဖြစ်ပေမဲ့ မြားအလျားကတော့ ၁၀ ဆ ပိုရှည်သွားပါပြီ။ အလျားနဲ့ ပြန်စားထားတဲ့ cosine similarity က ဘာအဖြေ ပေးမလဲ ကြည့်ရအောင်။
+      [[mark:run-2]] Run နှိပ်ပြီး အဖြေသုံးကြောင်းလုံးကို နှိုင်းယှဉ်ကြည့်မယ်။
+      [[mark:pt-bigdog]] တွေ့လား၊ နောက်ဆုံးကြောင်းမှာ big dog လည်း သုည ဒသမ ၉၉ အတိအကျပဲ ကျန်နေပါတယ်။ ဘာကြောင့်လဲဆိုတော့ နှစ်ခုလုံးရဲ့ အလျားနဲ့ ပြန်စားလိုက်တဲ့အခါ အရွယ်အစား ပျောက်သွားပြီး ဦးတည်ရာ ထောင့်တစ်ခုတည်းကိုပဲ တိုင်းလို့ ဖြစ်ပါတယ်။
     sources:
-      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၂၃–၂၄
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၂၃
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=23
     actions:
-      - id: expand
+      - id: collapse-for-edit
         type: runtime.collapseDock
-        at:
-          scene: start
-      - id: change
+        at: { scene: start }
+      - id: add-bigdog
+        type: editor.type
+        at: { mark: type-bigdog }
+        target:
+          file: main.py
+          after: "show(\"car\", car)\n"
+        text: "big_dog = (8.0, 9.0)\nshow(\"big_dog\", big_dog)\n"
+        cadence: fast-explainer
+      - id: verify-bigdog-edit
+        type: expect.file
+        at: { afterAction: add-bigdog }
+        path: main.py
+        contains: "big_dog = (8.0, 9.0)"
+      - id: rerun
+        type: runtime.run
+        at: { mark: run-2 }
+        timeoutMs: 15000
+      - id: verify-run-2
+        type: expect.output
+        at: { afterAction: rerun }
+        contains: big_dog 0.99
+      - id: pt-bigdog
+        type: console.point
+        at: { mark: pt-bigdog }
+        target: { text: big_dog 0.99 }
+
+  - id: handover-recap
+    chapter: ကိုယ်တိုင် စမ်းကြည့်ပြီး ပြန်ချုပ်မယ်
+    narration: |-
+      ကဲ၊ အခုတော့ ကိုယ်တိုင် ပြောင်းစမ်းကြည့်ဖို့ အလှည့် ရောက်ပါပြီ။
+      [[mark:sel-car]] သင်ခန်းစာကို ခဏရပ်ပြီး ဒီ car vector ထဲက အနုတ် သုည ဒသမ ၆ ကို အပေါင်း သုည ဒသမ ၆ လို့ အနုတ်လက္ခဏာလေး ဖြုတ်ပြီး Run နှိပ်ကြည့်ပါ။ နာမည်က car လို့ ရေးထားပေမဲ့ သင်္ချာက နာမည်ကို မဖတ်ဘဲ ကိန်းတွေရဲ့ ဦးတည်ရာကိုပဲ တိုင်းနေတာ ဘယ်လောက် သိသာသွားမလဲ ကိုယ်တိုင် ကြည့်ကြည့်ပါနော်။
+      [[mark:show-recap]] ဒီနေ့ သင်ခန်းစာကို ပြန်ချုပ်ရရင်၊ embedding table က token ID အလိုက် သင်ယူထားတဲ့ vector row ကို lookup ဆွဲထုတ်ပေးပြီး၊ cosine similarity က vector တွေရဲ့ အလျားထက် ဦးတည်ရာ ထောင့်ကို တိုင်းကာ အဓိပ္ပာယ် နီးစပ်မှုကို ရှာပေးတာ ဖြစ်ပါတယ်။
+      [[mark:pt-next]] ဒါပေမဲ့ ခုနက ပြောခဲ့သလို embedding table က ထုတ်ခါစမှာ ရေကန်ထဲက ကန် နဲ့ ဘောလုံးကန်ထဲက ကန် ဟာ vector အတူတူပဲ ဖြစ်နေသေးတယ်လေ။ ဒါဆို ဘေးက စကားလုံးတွေကို ကြည့်ပြီး အဓိပ္ပာယ် ခွဲပေးမယ့် နောက်သင်ခန်းစာရဲ့ attention ကို အတူတူ သွားကြည့်ကြပါမယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၂၃–၂၄
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=24
+    actions:
+      - id: sel-car
         type: editor.select
-        at:
-          afterAction: expand
+        at: { mark: sel-car }
         target:
           file: main.py
           text: car = (0.9, -0.6)
+      - id: show-recap
+        type: slide.show
+        at: { mark: show-recap }
+        slideId: recap
+      - id: pt-takeaway
+        type: slide.point
+        at: { mark: show-recap, offsetMs: 700 }
+        target: { x: 0.45, y: 0.56 }
+      - id: pt-next
+        type: slide.point
+        at: { mark: pt-next }
+        target: { x: 0.25, y: 0.80 }
 checks:
   - type: timing.p95Ms
     max: 300

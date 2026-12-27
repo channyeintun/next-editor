@@ -12,10 +12,231 @@ lesson:
       main.py: |
         # အိမ်ဈေး ခန့်မှန်းရင်း စက်က ဘာသင်ယူသလဲ
 
-        area, actual = 1000, 1050
-        for w, b in [(0, 0), (0.60, 442), (0.92, 87)]:
-            prediction = round(w * area + b)
-            print(prediction, "error", abs(prediction - actual))
+        from math import sqrt
+
+        houses = [
+            (600, 650), (800, 800), (1000, 1050),
+            (1200, 1150), (1500, 1500), (1800, 1750),
+        ]
+
+        for step, w, b in [(0, 0, 0), (5, 0.60, 442), (300, 0.92, 87)]:
+            errs = [(w * area + b - price) ** 2 for area, price in houses]
+            rmse = round(sqrt(sum(errs) / len(houses)), 1)
+            h3 = abs(round(w * 1000 + b) - 1050)
+            print(f"step {step:<3} | RMSE {rmse:<6} | house3 err {h3}")
+  slides:
+    - id: opening
+      contentType: html
+      name: အိမ်ဈေး ခန့်မှန်းရင်း စက်က ဘာသင်ယူသလဲ
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:8vh;left:8vw;font:700 1.6vw system-ui,sans-serif;letter-spacing:.12em;color:#79f3c4}.title{position:absolute;top:18vh;left:8vw;width:84vw;font-size:3.85vw;line-height:1.5;font-weight:800}.sub{position:absolute;top:38vh;left:8vw;width:84vw;font-size:1.95vw;line-height:1.6;color:#cbd8f7}.card{position:absolute;top:54vh;height:24vh;width:26vw;border-radius:1.3vw;padding:2.2vh 2vw;border:.22vw solid}.c1{left:8vw;background:#162d68;border-color:#79f3c4}.c2{left:37vw;background:#1b2c5c;border-color:#ffda49}.c3{left:66vw;background:#21245b;border-color:#c084fc}.ch{font:800 2vw system-ui,"Noto Sans Myanmar",sans-serif;margin-bottom:1.1vh}.c1 .ch{color:#79f3c4}.c2 .ch{color:#ffda49}.c3 .ch{color:#d8b4fe}.cb{font-size:1.68vw;line-height:1.55;color:#f4f7ff}.foot{position:absolute;bottom:7vh;left:8vw;font:600 1.35vw system-ui,sans-serif;letter-spacing:.08em;color:#9eb3e3}</style><main class="sd"><div class="tag">AI A SHALLOW DIVE &nbsp;·&nbsp; LESSON 04</div><div class="title">အိမ်ဈေး ခန့်မှန်းရင်း<br>စက်က ဘာကို သင်ယူသွားသလဲ</div><div class="sub">ကလေးတစ်ယောက်ကို “ကြောင်” လို့ အဓိပ္ပာယ်မဖွင့်ဘဲ ဥပမာပြသင်သလို စက်က ကိန်းဂဏန်းတွေနဲ့ သင်ယူတယ်</div><div class="card c1"><div class="ch">Feature</div><div class="cb">Model ဆီ ထည့်ပေးတဲ့ အဝင် — အိမ်အကျယ် (စတုရန်းပေ)</div></div><div class="card c2"><div class="ch">Label</div><div class="cb">ခန့်မှန်းစေချင်တဲ့ အဖြေမှန် — ရောင်းဈေး (သိန်း)</div></div><div class="card c3"><div class="ch">Parameter</div><div class="cb">သင်ရင်း ပြင်မယ့် weight နဲ့ bias · ဈေး = w × အကျယ် + b</div></div><div class="foot">INTRODUCTION TO AI — A SHALLOW DIVE &nbsp;/&nbsp; CHAPTER 04</div></main>'
+    - id: learning-types
+      contentType: html
+      name: သင်ယူပုံ ၄ မျိုးနဲ့ Generalization
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:5.5vh;left:8vw;font:700 1.45vw system-ui,sans-serif;letter-spacing:.12em;color:#79f3c4}.title{position:absolute;top:10.5vh;left:8vw;width:84vw;font-size:2.9vw;font-weight:800;line-height:1.38}.g{position:absolute;width:40.5vw;height:18.5vh;border-radius:1.2vw;padding:1.9vh 2.1vw;background:#162b61;border-left:.55vw solid}.g1{top:21vh;left:8vw;border-color:#79f3c4}.g2{top:21vh;left:51.5vw;border-color:#93c5fd}.g3{top:42.5vh;left:8vw;background:#1e2f5e;border:.22vw solid #ffda49;border-left:.6vw solid #ffda49}.g4{top:42.5vh;left:51.5vw;border-color:#c084fc}.gh{font:800 1.8vw system-ui,"Noto Sans Myanmar",sans-serif;margin-bottom:.7vh}.g1 .gh{color:#79f3c4}.g2 .gh{color:#93c5fd}.g3 .gh{color:#ffda49}.g4 .gh{color:#d8b4fe}.gb{font-size:1.52vw;line-height:1.48;color:#eef3ff}.gen{position:absolute;top:65vh;left:8vw;width:84vw;height:26vh;border-radius:1.3vw;padding:2.2vh 2.5vw;background:#261e38;border:.2vw solid #ff7b72}.genh{font:800 1.95vw system-ui,"Noto Sans Myanmar",sans-serif;color:#ff9b94;margin-bottom:1vh}.genb{font-size:1.62vw;line-height:1.55;color:#ffe6e4}</style><main class="sd"><div class="tag">CHAPTER 04 &nbsp;·&nbsp; 4 WAYS TO LEARN &amp; GENERALIZATION</div><div class="title">သင်ယူပုံ ၄ မျိုးနဲ့ တကယ့် ပန်းတိုင်</div><div class="g g1"><div class="gh">Supervised Learning</div><div class="gb">Input နဲ့ အဖြေမှန် (Label) အတွဲ ပေးပြီး သင် — အိမ်ဈေး၊ Spam စစ်</div></div><div class="g g2"><div class="gh">Unsupervised Learning</div><div class="gb">Label မပါဘဲ Data ထဲက အုပ်စုနဲ့ ပုံစံကို ကိုယ်တိုင်ရှာ</div></div><div class="g g3"><div class="gh">Self-Supervised Learning ★</div><div class="gb">စာသားထဲက နောက်စကားလုံးကို Label လုပ် — LLM တွေ အကြီးအကျယ် သင်နိုင်စေတဲ့နည်း</div></div><div class="g g4"><div class="gh">Reinforcement Learning</div><div class="gb">စမ်းလုပ်ပြီး ဆု (Reward) များအောင် သင် — ဂိမ်း၊ စက်ရုပ်</div></div><div class="gen"><div class="genh">Generalization · အလွတ်ကျက်တာ vs နားလည်တာ</div><div class="genb">မေးခွန်းဟောင်း အလွတ်ကျက်တဲ့ ကျောင်းသားက မေးခွန်းအသစ် မဖြေနိုင် — ရန်ကုန်အိမ်နဲ့ သင်ပြီး မန္တလေးအိမ် စစ်ရင် ကွာနိုင်လို့ မမြင်ဖူးတဲ့ Data နဲ့ စစ်ရတယ်</div></div></main>'
+    - id: recap
+      contentType: html
+      name: ပြန်ချုပ်ရရင်
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:10vh;left:8vw;font:700 1.6vw system-ui,sans-serif;letter-spacing:.12em;color:#ffda49}.box{position:absolute;top:22vh;left:8vw;width:84vw;height:40vh;border-radius:1.6vw;background:#162b61;border:.22vw solid #ffda49;padding:4vh 3.5vw;display:flex;flex-direction:column;justify-content:center;gap:2.6vh}.line{font-size:2.4vw;line-height:1.6;font-weight:700}.a{color:#79f3c4}.b{color:#ffda49}.next{position:absolute;top:70vh;left:8vw;width:84vw;padding:2.6vh 2.8vw;border-radius:1.2vw;background:#122554;border:.16vw solid #3c5ba9;font-size:1.85vw;line-height:1.55;color:#d6e2ff}.nl{color:#79f3c4;font-weight:800;margin-right:1vw}</style><main class="sd"><div class="tag">LESSON 04 &nbsp;·&nbsp; TAKEAWAY</div><div class="box"><div class="line"><span class="a">ခန့်မှန်း → အမှားတိုင်း → Parameter ပြင်</span> — ၃ ဆင့် သံသရာကို ထပ်ခါထပ်ခါ လုပ်တာ = Training</div><div class="line"><span class="b">Generalization</span> — သင်ခဲ့တဲ့ Data မှာတင် မဟုတ်ဘဲ မမြင်ဖူးတဲ့ အိမ်အသစ်မှာပါ မှန်ဖို့က ပန်းတိုင်</div></div><div class="next"><span class="nl">NEXT 05</span>အမှားနည်းမယ့်ဘက်ကို ဘယ်လောက် ရွှေ့ရမလဲ — AI နောက်ကွယ်က သင်္ချာ</div></main>'
+  whiteboardAssets:
+    - {
+        id: l-title,
+        kind: text,
+        x: 268,
+        y: 156,
+        width: 816,
+        height: 48,
+        text: "Training Loop · ၃ ဆင့် သံသရာ",
+        strokeColor: "#1e1e1e",
+        fontSize: 36,
+      }
+    - {
+        id: s1-box,
+        kind: rectangle,
+        x: 268,
+        y: 230,
+        width: 240,
+        height: 116,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: s1-h,
+        kind: text,
+        x: 268,
+        y: 244,
+        width: 240,
+        height: 36,
+        align: center,
+        text: "1. Predict",
+        strokeColor: "#1971c2",
+        fontSize: 28,
+      }
+    - {
+        id: s1-b,
+        kind: text,
+        x: 268,
+        y: 290,
+        width: 240,
+        height: 36,
+        align: center,
+        text: "w × area + b",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: arr1,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 514,
+        y: 270,
+        width: 42,
+        height: 36,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: s2-box,
+        kind: rectangle,
+        x: 562,
+        y: 230,
+        width: 236,
+        height: 116,
+        rounded: true,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: s2-h,
+        kind: text,
+        x: 562,
+        y: 244,
+        width: 236,
+        height: 36,
+        align: center,
+        text: "2. Measure",
+        strokeColor: "#e03131",
+        fontSize: 28,
+      }
+    - {
+        id: s2-b,
+        kind: text,
+        x: 562,
+        y: 290,
+        width: 236,
+        height: 36,
+        align: center,
+        text: "Error (RMSE)",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: arr2,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 804,
+        y: 270,
+        width: 42,
+        height: 36,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: s3-box,
+        kind: rectangle,
+        x: 852,
+        y: 230,
+        width: 232,
+        height: 116,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: s3-h,
+        kind: text,
+        x: 852,
+        y: 244,
+        width: 232,
+        height: 36,
+        align: center,
+        text: "3. Adjust",
+        strokeColor: "#2f9e44",
+        fontSize: 28,
+      }
+    - {
+        id: s3-b,
+        kind: text,
+        x: 852,
+        y: 290,
+        width: 232,
+        height: 36,
+        align: center,
+        text: "Update w & b",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: loop-arc,
+        kind: freedraw,
+        stroke: arrow-arc-left,
+        x: 380,
+        y: 356,
+        width: 590,
+        height: 74,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: loop-lbl,
+        kind: text,
+        x: 490,
+        y: 432,
+        width: 380,
+        height: 36,
+        align: center,
+        text: "Repeat (Step 0 -> 300)",
+        strokeColor: "#f08c00",
+        fontSize: 28,
+      }
+    - {
+        id: rmse-box,
+        kind: rectangle,
+        x: 268,
+        y: 492,
+        width: 816,
+        height: 84,
+        rounded: true,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: rmse-txt,
+        kind: text,
+        x: 268,
+        y: 516,
+        width: 816,
+        height: 36,
+        align: center,
+        text: "RMSE:  1211  ->  138  ->  29 သိန်း",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: rmse-under,
+        kind: freedraw,
+        stroke: double-underline,
+        x: 410,
+        y: 584,
+        width: 530,
+        height: 14,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: l-note,
+        kind: text,
+        x: 268,
+        y: 604,
+        width: 816,
+        height: 36,
+        align: center,
+        text: "အမှားကို နှစ်ထပ်တင်တော့ အမှားကြီးလေ ပိုပြင်းလေ",
+        strokeColor: "#2f9e44",
+        fontSize: 28,
+      }
   pdf:
     asset: Introduction-to-AI-A-Shallow-Dive-MM.pdf
     sha256: 5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c
@@ -31,139 +252,269 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    result:
-      status: success
-      output: |
-        0 error 1050
-        1042 error 8
-        1007 error 43
+    results:
+      run:
+        status: success
+        output: |
+          step 0   | RMSE 1211.1 | house3 err 1050
+          step 5   | RMSE 138.5  | house3 err 8
+          step 300 | RMSE 29.8   | house3 err 43
+      rerun:
+        status: success
+        output: |
+          step 0   | RMSE 1211.1 | house3 err 1050
+          step 5   | RMSE 138.5  | house3 err 8
+          step 300 | RMSE 29.8   | house3 err 43
+          new 1300 -> 1283
 scenes:
-  - id: page-8
-    chapter: အိမ်ခြောက်လုံးနဲ့ မျဉ်းတစ်ကြောင်း
+  - id: hook
+    chapter: ဥပမာတွေကနေ စက်က ဘာကို သင်ယူသလဲ
     narration: |-
-      စတုရန်းပေ ၁၀၀၀ ရှိတဲ့ အိမ်တစ်လုံး ဘယ်လောက်ပေးရမလဲ။ ဇယားရဲ့ တတိယအတွဲကို ကြည့်ပါ။ အကျယ်က ခန့်မှန်းဖို့ပေးတဲ့ feature ပါ။ ရောင်းခဲ့တဲ့ဈေး ၁၀၅၀ သိန်းက အဖြေမှန်အဖြစ် သုံးမယ့် label ပါ။ အခု အတွဲခြောက်တွဲ ရှိတယ်။
-      [[mark:p8-2]] အကျယ်ကို ကိန်းတစ်လုံးနဲ့ မြှောက်ပြီး နောက်ကိန်းတစ်လုံး ပေါင်းမယ်။ ပထမကိန်းက တစ်ပေတိုးတိုင်း ဈေးဘယ်လောက်တိုးမလဲ သတ်မှတ်တယ်။ ဒုတိယကိန်းက မျဉ်းကို အပေါ်အောက် ရွှေ့တယ်။ ဒီနှစ်ခုက လေ့ကျင့်ရင်း ပြင်မယ့် parameter တွေပါ။
-      [[mark:p8-3]] ဘယ်ဘက်မှာ နှစ်ခုလုံး သုညဆိုတော့ အိမ်တိုင်းကို သုညလို့ ခန့်မှန်းတယ်။ အနီစက်မျဉ်းရှည်လေ မှားလေပါ။ အမှားတွေကို နှစ်ထပ်တင်၊ ပျမ်းမျှယူ၊ နှစ်ထပ်ကိန်းရင်း ပြန်ထုတ်ရင် RMSE ရတယ်။ ခန့်မှန်း၊ အမှားတိုင်း၊ ကိန်းနှစ်ခု ပြင်တာကို ထပ်လုပ်တော့ ပုံသုံးပုံမှာ ၁၂၁၁ ကနေ ၁၃၈၊ နောက်ဆုံး ၂၉ ဝန်းကျင်အထိ လျော့သွားတယ်။
+      ပြီးခဲ့တဲ့ သင်ခန်းစာမှာ AI အမျိုးအစားတွေ ခွဲခဲ့ကြပါပြီ။ အခုတော့ စက်က ဘယ်လို သင်ယူသလဲ ကြည့်ရအောင်။ ကလေးတစ်ယောက်ကို ကြောင်ဆိုတာ အဓိပ္ပာယ် ဖွင့်မပြဘဲ ကြောင်ပုံတွေ အများကြီး ပြရင်း သင်ပေးကြတယ်မဟုတ်လား။ စက်လည်း ဥပမာတွေကနေ သင်တာပါ၊ ကွာတာက ကိန်းဂဏန်းတွေနဲ့ အမှားကို တဖြည်းဖြည်း လျှော့သွားတာ ဖြစ်ပါတယ်။
+      [[mark:pt-feat]] အိမ်ဈေး ခန့်မှန်းတဲ့ ဥပမာမှာ model ဆီ ထည့်ပေးတဲ့ အိမ်အကျယ်ကို feature လို့ ခေါ်ပါတယ်။ လက်တွေ့မှာ အခန်းအရေအတွက်၊ မြို့နယ် စသဖြင့် အများကြီး ရှိနိုင်ပါတယ်။
+      [[mark:pt-label]] ခန့်မှန်းစေချင်တဲ့ တကယ့် ရောင်းဈေး သိန်းဂဏန်းကိုတော့ အဖြေမှန် label လို့ ခေါ်ပါတယ်။
+      [[mark:pt-param]] အရိုးရှင်းဆုံး မျဉ်းဖြောင့် model မှာ အကျယ်ကို မြှောက်မယ့် weight နဲ့ အပေါ်အောက် ရွှေ့မယ့် bias ရှိပါတယ်။ သင်ရင်း စက်က ပြင်သွားမယ့် ဒီကိန်းတွေကို parameter လို့ ခေါ်တာပါ။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၈
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=8
     actions:
-      - id: p8-1
-        type: pdf.show
-        at:
-          scene: start
-        page: 1
-        zoom: 2.12
-        x: 0.5
-        y: 0
-      - id: p8-2
-        type: pdf.show
-        at:
-          mark: p8-2
-        page: 1
-        zoom: 2.12
-        x: 0.5
-        y: 0.49
-      - id: p8-3
-        type: pdf.show
-        at:
-          mark: p8-3
-        page: 1
-        zoom: 2.12
-        x: 0.5
-        y: 1
-  - id: page-9
-    chapter: အဖြေကို ဘယ်ကရသလဲ
+      - id: show-opening
+        type: slide.show
+        at: { scene: start }
+        slideId: opening
+      - id: point-feat
+        type: slide.point
+        at: { mark: pt-feat }
+        target: { x: 0.19, y: 0.76 }
+      - id: point-label
+        type: slide.point
+        at: { mark: pt-label }
+        target: { x: 0.48, y: 0.76 }
+      - id: point-param
+        type: slide.point
+        at: { mark: pt-param }
+        target: { x: 0.77, y: 0.76 }
+
+  - id: board-training-loop
+    chapter: ခန့်မှန်း၊ အမှားတိုင်း၊ ပြင် — ၃ ဆင့် သံသရာ
     narration: |-
-      အိမ်ဈေးလို အဖြေတပ်ပေးရင် supervised learning ပါ။ ဈေးမပေးဘဲ တူတဲ့အိမ်တွေ အုပ်စုခွဲခိုင်းရင် unsupervised ပါ။ စာကြောင်းထဲမှာ ရှေ့ပိုင်းပြပြီး နောက်တစ်လုံးကို အဖြေအဖြစ် ယူရင်တော့ data ထဲကပဲ အဖြေထုတ်ယူတဲ့ self-supervised သင်ယူနည်းပါ။
-      [[mark:p9-2]] ကစားကွက်တိုင်းရဲ့ အဖြေမှန်ကို မပေးဘဲ နိုင်မှ ဆုရမယ်ဆိုရင်ရော။ လုပ်ဆောင်ချက်အလိုက် ရတဲ့ ဆုတွေကို ရေရှည် များလာအောင် သင်တာကို reinforcement learning လို့ ခေါ်တယ်။
-      [[mark:p9-3]] ရန်ကုန်က အိမ်ဈေးပဲ ပြပြီး မန္တလေးက အိမ်ကို ခန့်မှန်းခိုင်းရင် ဘယ်လိုဖြစ်မလဲ။ အကျယ်တူပေမဲ့ နေရာကွာရင် ဈေးကွာနိုင်တယ်။ မသင်ဖူးတဲ့ အိမ်တွေမှာပါ မှန်မမှန် စစ်မှ generalization ကောင်းမကောင်း သိမယ်။
+      အဲဒီတော့ weight နဲ့ bias ကို သုညကနေ စထားပြီး စက်က ဘယ်လို သင်ယူသွားသလဲ whiteboard ပေါ်မှာ ၃ ဆင့် သံသရာကို ဆွဲကြည့်ရအောင်။
+      [[mark:draw-s1]] ပထမအဆင့်က ခန့်မှန်းတာပါ။ လက်ရှိ weight ကို အိမ်အကျယ်နဲ့ မြှောက်ပြီး bias ပေါင်းကာ အိမ်တိုင်းရဲ့ ဈေးကို တွက်ထုတ်ပါတယ်။ အစမှာ နှစ်ခုလုံး သုညဆိုတော့ အိမ်တိုင်းကို သုညသိန်းလို့ပဲ ခန့်မှန်းနေဦးမှာပါ။
+      [[mark:draw-s2]] ဒုတိယအဆင့်က အမှားတိုင်းတာ ဖြစ်ပါတယ်။ ခန့်မှန်းဈေးနဲ့ တကယ့်ဈေး ဘယ်လောက် ကွာသလဲ တိုင်းတဲ့အခါ အမှားတိုင်းကို နှစ်ထပ်တင်၊ ပျမ်းမျှယူပြီး နှစ်ထပ်ကိန်းရင်း ပြန်ထုတ်တဲ့ RMSE ကို သုံးပါတယ်။ ဘာကြောင့် နှစ်ထပ်တင်ရလဲဆိုတော့ အပေါင်းအမှားနဲ့ အနုတ်အမှား အချင်းချင်း မချေဖျက်သွားအောင်ရယ်၊ အမှားကြီးလေ ပိုပြင်းပြင်း အပြစ်ပေးနိုင်အောင်ရယ်ပါ။
+      [[mark:draw-s3]] တတိယအဆင့်က ပြင်တာပါ။ RMSE နည်းသွားမယ့် ဘက်ကို weight နဲ့ bias ကို နည်းနည်းစီ ရွှေ့ပေးပါတယ်။ ပြီးရင် ပထမအဆင့်ဆီ ပြန်သွားပြီး ဒီ ၃ ဆင့်ကို အကြိမ် ၃၀၀ အထိ ထပ်ခါထပ်ခါ ပတ်နေတာ ဖြစ်ပါတယ်။
+      [[mark:draw-rmse]] အဲဒီလို ပတ်ရင်းနဲ့ ပျမ်းမျှအမှား RMSE ဟာ အစက ၁၂၁၁ သိန်းကနေ အကြိမ် ၅ မှာ ၁၃၈ သိန်း၊ အကြိမ် ၃၀၀ မှာတော့ ၂၉ သိန်းဝန်းကျင်အထိ ကျဆင်းသွားပါတယ်။ Training script တွေမှာ loss ကျလာတယ်ဆိုတာ ဒီ ၃ ဆင့် သံသရာကိုပဲ parameter သန်းရာချီ ဘီလီယံချီနဲ့ ထပ်လုပ်နေတာ ဖြစ်ပါတယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၈–၉
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=8
+    actions:
+      - id: close-opening
+        type: slide.close
+        at: { scene: start }
+      - id: open-board
+        type: whiteboard.apply
+        at: { scene: start }
+        open: true
+        clear: true
+        upsertIds: [l-title]
+      - id: draw-s1
+        type: whiteboard.apply
+        at: { mark: draw-s1 }
+        upsertIds: [s1-box, s1-h, s1-b]
+        drawMs: 1100
+      - id: draw-s2
+        type: whiteboard.apply
+        at: { mark: draw-s2 }
+        upsertIds: [arr1, s2-box, s2-h, s2-b]
+        drawMs: 1400
+      - id: draw-s3
+        type: whiteboard.apply
+        at: { mark: draw-s3 }
+        upsertIds: [arr2, s3-box, s3-h, s3-b, loop-arc, loop-lbl]
+        drawMs: 2100
+      - id: draw-rmse
+        type: whiteboard.apply
+        at: { mark: draw-rmse }
+        upsertIds: [rmse-box, rmse-txt, rmse-under, l-note]
+        drawMs: 1500
+      - id: point-rmse
+        type: whiteboard.point
+        at: { afterAction: draw-rmse }
+        target: { assetId: rmse-box }
+
+  - id: book-houses
+    chapter: ပုံ ၄ ဒသမ ၁ ထဲက မျဉ်းတက်လာပုံ
+    narration: |-
+      စာအုပ် စာမျက်နှာ ၈ ကို ခဏ ဖွင့်ပြီး ပုံ ၄ ဒသမ ၁ ကို ကြည့်ရအောင်။ အပေါ်က ဇယားမှာ စတုရန်းပေ ၆၀၀ ကနေ ၁၈၀၀ အထိ ရောင်းပြီးသား အိမ် ၆ လုံးရဲ့ အကျယ်နဲ့ ဈေးတွေ ပေးထားပါတယ်။
+      [[mark:p8-steps]] အောက်က ပုံသုံးပုံကို ဘယ်ကနေ ညာ လိုက်ကြည့်ပါ။ အစမှာ မျဉ်းက အောက်ခြေ သုညမှာ ပြားနေပြီး အနီရောင် အမှားစက်မျဉ်းတွေ အရှည်ကြီး ဖြစ်နေပါတယ်။ အကြိမ် ၅ မှာ မျဉ်းက တက်လာပြီး အမှားတွေ သိသိသာသာ တိုသွားပြီ။ အကြိမ် ၃၀၀ ရောက်တော့ အိမ် ၆ လုံးလုံးရဲ့ အစက်တွေပေါ် ကပ်နေအောင် ကိုက်ညီသွားတာ တွေ့ရပါမယ်။ ဒါဆို အဖြေမှန် label ကို အမြဲ လူက တပ်ပေးရတာလား၊ တခြား သင်ယူနည်းတွေ ရှိသေးလား ဆက်ကြည့်ရအောင်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၈
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=8
+    actions:
+      - id: close-board
+        type: whiteboard.apply
+        at: { scene: start }
+        open: false
+      - id: show-p8
+        type: pdf.show
+        at: { scene: start }
+        page: 1
+        zoom: 1.85
+        x: 0.5
+        y: 0.78
+
+  - id: learning-types-generalization
+    chapter: သင်ယူပုံ ၄ မျိုးနဲ့ Generalization
+    narration: |-
+      Machine Learning မှာ label ဘယ်က ရသလဲပေါ် မူတည်ပြီး သင်ယူပုံ ၄ မျိုး ခွဲထားပါတယ်။
+      [[mark:pt-sup]] ပထမက Supervised learning ပါ။ အိမ်ဈေးနဲ့ spam စစ်သလို input နဲ့ label အတွဲတွေ ပေးပြီး သင်တာပါ။
+      [[mark:pt-unsup]] ဒုတိယက Unsupervised learning ပါ။ Label မပါဘဲ ဖောက်သည် အုပ်စုခွဲသလို ပုံစံကို ကိုယ်တိုင် ရှာယူတာပါ။
+      [[mark:pt-self]] တတိယဖြစ်တဲ့ Self-supervised learning ကို သတိထားပါနော်။ စာသားထဲက နောက်တစ်လုံးကို ဝှက်ပြီး data ထဲကပဲ label ကိုယ်တိုင် ယူတာပါ။ လူက label တပ်စရာ မလိုတော့ဘဲ စာသားရှိရုံနဲ့ သင်နိုင်လို့ LLM တွေ ဒီလောက် ကြီးထွားလာတာ ဖြစ်ပါတယ်။
+      [[mark:pt-rl]] စတုတ္ထက ဂိမ်းနဲ့ စက်ရုပ်လို စမ်းလုပ်ပြီး ဆု reward များအောင် သင်တဲ့ Reinforcement learning ပါ။
+      [[mark:pt-gen]] ပြီးတော့ တကယ့် ပန်းတိုင်က generalization ပါ။ မေးခွန်းဟောင်း အလွတ်ကျက်တဲ့ ကျောင်းသားက မေးခွန်းအသစ် မဖြေနိုင်ဘူးလေ။ ရန်ကုန်အိမ်နဲ့ပဲ သင်ပြီး မန္တလေးအိမ် ခန့်မှန်းခိုင်းရင် နေရာကွာလို့ လွဲနိုင်တာမို့၊ မမြင်ဖူးတဲ့ data အသစ်ပေါ်မှာပါ မှန်အောင် စစ်ရတာ ဖြစ်ပါတယ်။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၉
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=9
     actions:
-      - id: p9-1
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-        zoom: 2.12
-        x: 0.5
-        y: 0.18
-      - id: p9-2
-        type: pdf.show
-        at:
-          mark: p9-2
-        page: 2
-        zoom: 2.12
-        x: 0.5
-        y: 0.46
-      - id: p9-3
-        type: pdf.show
-        at:
-          mark: p9-3
-        page: 2
-        zoom: 2.12
-        x: 0.5
-        y: 0.83
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
+      - id: close-pdf
+        type: pdf.close
+        at: { scene: start }
+      - id: show-types
+        type: slide.show
+        at: { scene: start }
+        slideId: learning-types
+      - id: point-sup
+        type: slide.point
+        at: { mark: pt-sup }
+        target: { x: 0.20, y: 0.36 }
+      - id: point-unsup
+        type: slide.point
+        at: { mark: pt-unsup }
+        target: { x: 0.64, y: 0.36 }
+      - id: point-self
+        type: slide.point
+        at: { mark: pt-self }
+        target: { x: 0.20, y: 0.58 }
+      - id: point-rl
+        type: slide.point
+        at: { mark: pt-rl }
+        target: { x: 0.64, y: 0.58 }
+      - id: point-gen
+        type: slide.point
+        at: { mark: pt-gen }
+        target: { x: 0.25, y: 0.86 }
+
+  - id: lab-rmse-6houses
+    chapter: အိမ် ၆ လုံးလုံးပေါ် RMSE တွက်ကြည့်မယ်
     narration: |-
-      ပုံမှာ လုံးထားတဲ့ မျဉ်းသုံးကြောင်းကို အိမ်တစ်လုံးတည်းနဲ့ စမ်းကြမယ်။
-      [[mark:focus]] နောက်ဆုံးမျဉ်းမှာ ၁၀၀၀ ကို သုည ဒသမ ၉၂ နဲ့ မြှောက်ပြီး ၈၇ ပေါင်းပါ။ တကယ့်ဈေးနဲ့ ဘယ်လောက်ကွာမလဲ။
-      [[mark:run]] တစ်အိမ်တည်းရဲ့ ဈေးကွာဟချက်ကို ထုတ်ကြည့်မယ်။
-      [[mark:result]] ၁၀၀၇ သိန်းလို့ ခန့်မှန်းတော့ ၄၃ သိန်း ကွာတယ်။ ဒီအိမ်အတွက် အလယ်မျဉ်းက ၈ သိန်းပဲ လွဲတာ သတိထားမိလား။ တစ်စုလုံးရဲ့ အမှားလျော့ပေမဲ့ တစ်အိမ်ချင်းမှာ တိုးနိုင်တယ်။
+      ကဲ၊ စာအုပ်ထဲက အိမ် ၆ လုံးလုံးကို Python ထဲ ထည့်ပြီး အဆင့် ၃ ခုရဲ့ RMSE ကို တွက်ကြည့်ရအောင်။
+      [[mark:sel-rmse]] ဒီကြောင်းမှာ အိမ် ၆ လုံးစာ အမှားတွေကို နှစ်ထပ်တင်၊ ပျမ်းမျှယူပြီး square root ထုတ်ထားပါတယ်။ ဘေးမှာ တတိယအိမ် ပေ ၁၀၀၀၊ ၁၀၅၀ သိန်းရဲ့ အမှားကိုပါ တွဲပြထားတယ်။ အဆင့် ၅ ကနေ ၃၀၀ သွားရင် စုစုပေါင်း RMSE ကျပေမဲ့၊ တတိယအိမ် အမှားကရော လိုက်ကျမယ် ထင်သလား။
+      [[mark:run-1]] Run နှိပ်ပြီး ၃ ကြောင်းလုံး ယှဉ်ကြည့်ရအောင်။
+      [[mark:pt-r0]] ပထမကြောင်း အဆင့် သုညမှာ RMSE ၁၂၁၁ ဒသမ ၁ သိန်း၊ တတိယအိမ် အမှား ၁၀၅၀ သိန်းပါ။
+      [[mark:pt-r5]] ဒုတိယကြောင်း အဆင့် ၅ မှာ RMSE ၁၃၈ ဒသမ ၅ အထိ ကျပြီး၊ တတိယအိမ် အမှား ၈ သိန်းပဲ ကျန်ပါတယ်။
+      [[mark:pt-r300]] တတိယကြောင်း အဆင့် ၃၀၀ မှာ စုစုပေါင်း RMSE ၂၉ ဒသမ ၈ သိန်းအထိ ကျသွားပေမဲ့၊ တတိယအိမ် တစ်လုံးတည်းမှာတော့ ၈ ကနေ ၄၃ သိန်း ဖြစ်သွားပါတယ်။ တစ်အိမ်ချင်း မဟုတ်ဘဲ အိမ် ၆ လုံးလုံး ပျမ်းမျှ အမှားအနည်းဆုံး ဖြစ်အောင် ညှိယူသွားတာပါ။
     sources:
-      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၈–၉
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၈
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=8
     actions:
-      - id: close
-        type: pdf.close
-        at:
-          scene: start
-      - id: focus
+      - id: close-types
+        type: slide.close
+        at: { scene: start }
+      - id: sel-rmse
         type: editor.select
-        at:
-          mark: focus
+        at: { mark: sel-rmse }
         target:
           file: main.py
-          text: w * area + b
+          text: round(sqrt(sum(errs) / len(houses)), 1)
       - id: run
         type: runtime.run
-        at:
-          mark: run
+        at: { mark: run-1 }
         timeoutMs: 15000
-      - id: verify
+      - id: verify-run-1
         type: expect.output
-        at:
-          afterAction: run
-        contains: 1007 error 43
-      - id: result
+        at: { afterAction: run }
+        contains: step 300 | RMSE 29.8
+      - id: pt-r0
         type: console.point
-        at:
-          mark: result
-        target:
-          text: 1007 error 43
-  - id: practice
-    chapter: ကိုယ်တိုင် ပြောင်းစမ်းပါ
+        at: { mark: pt-r0 }
+        target: { text: step 0   | RMSE 1211.1 }
+      - id: pt-r5
+        type: console.point
+        at: { mark: pt-r5 }
+        target: { text: step 5   | RMSE 138.5 }
+      - id: pt-r300
+        type: console.point
+        at: { mark: pt-r300 }
+        target: { text: step 300 | RMSE 29.8 }
+
+  - id: lab-unseen-house
+    chapter: မမြင်ဖူးတဲ့ အိမ်အသစ်ကို ခန့်မှန်းကြည့်မယ်
     narration: |-
-      ခဏရပ်ပြီး အကျယ်နဲ့ ဈေးကို ဇယားထဲက ၆၀၀ နဲ့ ၆၅၀ လို့ ပြောင်းစမ်းပါ။
-      [[mark:answer]] နောက်ဆုံးမျဉ်းက ၆၃၉ သိန်းလို့ ဖြေပြီး ၁၁ သိန်းပဲ လွဲမယ်။ မျဉ်းရွေးတဲ့အခါ တစ်အိမ်တည်းကြည့်မဆုံးဖြတ်ဘဲ ဖယ်ထားတဲ့ အိမ်တွေနဲ့ပါ စစ်ကြည့်ပါ။
+      အခု သင်ယူပြီးသွားတဲ့ အဆင့် ၃၀၀ မျဉ်းကို ဇယားထဲ လုံးဝ မပါခဲ့တဲ့ အိမ်အသစ်တစ်လုံးပေါ်မှာ စမ်းကြည့်ရအောင်။ ဇယားထဲမှာ ပေ ၁၂၀၀ က ၁၁၅၀ သိန်း၊ ပေ ၁၅၀၀ က ၁၅၀၀ သိန်း ရှိပါတယ်။ ဒါဆို စတုရန်းပေ ၁၃၀၀ အိမ်တစ်လုံးကို ဒီ model က ဘယ်လောက် ခန့်မှန်းပေးမလဲ။
+      [[mark:type-unseen]] အောက်ဆုံးမှာ စတုရန်းပေ ၁၃၀၀ အတွက် ခန့်မှန်းဈေး ထုတ်ပြမယ့် နှစ်ကြောင်း ထည့်လိုက်ပါမယ်။ ၁၂၀၀ နဲ့ ၁၅၀၀ ကြားထဲက ဈေး ဖြစ်မလား၊ သင်ထားတဲ့ weight နဲ့ bias က မမြင်ဖူးတဲ့ အိမ်အသစ်အပေါ် ဘယ်လောက် ကျိုးကြောင်းဆီလျော်အောင် ဖြေပေးမလဲ ကြည့်ကြမယ်။
+      [[mark:run-2]] Run နှိပ်ပြီး အိမ်အသစ်ရဲ့ ခန့်မှန်းဈေးကို စစ်ကြည့်ရအောင်။
+      [[mark:pt-new]] အောက်ဆုံးကြောင်းမှာ စတုရန်းပေ ၁၃၀၀ အတွက် ၁၂၈၃ သိန်းလို့ ဖြေပေးထားပါတယ်။ ၁၁၅၀ သိန်းနဲ့ ၁၅၀၀ သိန်းကြားထဲမှာ သဘာဝကျကျ ကျနေတာ တွေ့ရပါမယ်။ ဒါက ဥပမာတွေကနေ ပုံစံကို သင်ယူပြီး မမြင်ဖူးတဲ့ အဝင်အသစ်ပေါ် generalize လုပ်ပေးလိုက်တာ ဖြစ်ပါတယ်။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၈–၉
-        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=8
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=9
     actions:
-      - id: expand
+      - id: collapse-for-edit
         type: runtime.collapseDock
-        at:
-          scene: start
-      - id: change
-        type: editor.select
-        at:
-          afterAction: expand
+        at: { scene: start }
+      - id: add-unseen
+        type: editor.type
+        at: { mark: type-unseen }
         target:
           file: main.py
-          text: 1000, 1050
+          after: "    print(f\"step {step:<3} | RMSE {rmse:<6} | house3 err {h3}\")\n"
+        text: "\nnew_area = 1300\nprint(\"new\", new_area, \"->\", round(w * new_area + b))\n"
+        cadence: fast-explainer
+      - id: verify-unseen-file
+        type: expect.file
+        at: { afterAction: add-unseen }
+        path: main.py
+        contains: "new_area = 1300"
+      - id: rerun
+        type: runtime.run
+        at: { mark: run-2 }
+        timeoutMs: 15000
+      - id: verify-run-2
+        type: expect.output
+        at: { afterAction: rerun }
+        contains: new 1300 -> 1283
+      - id: pt-new
+        type: console.point
+        at: { mark: pt-new }
+        target: { text: new 1300 -> 1283 }
+
+  - id: handover-recap
+    chapter: ကိုယ်တိုင် စမ်းကြည့်ပြီး ပြန်ချုပ်မယ်
+    narration: |-
+      ကဲ၊ အခုတော့ ကိုယ်တိုင် ပြောင်းစမ်းကြည့်ဖို့ အလှည့် ရောက်ပါပြီ။
+      [[mark:sel-try]] သင်ခန်းစာကို ခဏရပ်ပြီး ဒီ ၁၃၀၀ နေရာမှာ ဇယားထဲ မပါတဲ့ စတုရန်းပေ ၁၆၀၀ လို့ ပြောင်းပြီး Run နှိပ်ကြည့်ပါ။ ရလာတဲ့ ဈေးက ၁၅၀၀ နဲ့ ၁၈၀၀ ပေ အိမ်တွေရဲ့ ဈေးကြားမှာ ကျမကျ ကိုယ်တိုင် တိုက်ကြည့်ပါနော်။
+      [[mark:show-recap]] ပြန်ချုပ်ရရင်၊ Machine Learning ဆိုတာ feature နဲ့ label ဥပမာတွေပေါ်မှာ ခန့်မှန်း၊ အမှားတိုင်း၊ parameter ပြင် ဆိုတဲ့ ၃ ဆင့် သံသရာကို ထပ်ခါထပ်ခါ ပတ်ပြီး မမြင်ဖူးတဲ့ data အသစ်တွေမှာပါ မှန်အောင် သင်ယူတာ ဖြစ်ပါတယ်။
+      [[mark:pt-next]] ဒါပေမဲ့ တတိယအဆင့်မှာ အမှားနည်းသွားမယ့် ဘက်ကို weight နဲ့ bias ကို ဘယ်လောက် ရွှေ့ရမလဲ စက်က ဘယ်လို သိသွားတာလဲ။ နောက်သင်ခန်းစာမှာ AI ရဲ့ နောက်ကွယ်က သင်္ချာကို ဂဏန်းသေးသေးလေးတွေနဲ့ အတူတူ လိုက်တွက်ကြည့်ကြပါမယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၈–၉
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=9
+    actions:
+      - id: sel-try
+        type: editor.select
+        at: { mark: sel-try }
+        target:
+          file: main.py
+          text: new_area = 1300
+      - id: show-recap
+        type: slide.show
+        at: { mark: show-recap }
+        slideId: recap
+      - id: pt-takeaway
+        type: slide.point
+        at: { mark: show-recap, offsetMs: 700 }
+        target: { x: 0.45, y: 0.56 }
+      - id: pt-next
+        type: slide.point
+        at: { mark: pt-next }
+        target: { x: 0.25, y: 0.80 }
 checks:
   - type: timing.p95Ms
     max: 300

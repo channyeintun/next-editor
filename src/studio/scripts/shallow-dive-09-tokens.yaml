@@ -14,12 +14,277 @@ lesson:
 
         text = "မင်္ဂလာပါ"
         print("code points", len(text))
-        print("bytes", len(text.encode("utf-8")))
+        print("utf8 bytes", len(text.encode("utf-8")))
 
         # စာမျက်နှာ ၂၂ မှ တိုင်းထားတဲ့ token အရေအတွက်
         counts = {"gpt2": 27, "cl100k": 18, "o200k": 6}
-        encoding = "o200k"
-        print("tokens", counts[encoding])
+        print("tokens gpt2", counts["gpt2"], "cl100k", counts["cl100k"], "o200k", counts["o200k"])
+
+        def compare(word):
+            print(word, "code points", len(word), "utf8 bytes", len(word.encode("utf-8")))
+  slides:
+    - id: opening
+      contentType: html
+      name: မင်္ဂလာပါမှာ token ဘယ်နှလုံးပါလဲ
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:9vh;left:8vw;font:700 1.6vw system-ui,sans-serif;letter-spacing:.12em;color:#79f3c4}.title{position:absolute;top:20vh;left:8vw;width:84vw;font-size:4vw;line-height:1.55;font-weight:800}.sub{position:absolute;top:40vh;left:8vw;width:84vw;font-size:1.95vw;line-height:1.6;color:#cbd8f7}.card{position:absolute;top:55vh;height:24vh;width:39vw;border-radius:1.4vw;padding:2.4vh 2.4vw;border:.22vw solid}.c1{left:8vw;background:#162d68;border-color:#79f3c4}.c2{left:53vw;background:#1b2c5c;border-color:#ffda49}.ch{font:800 2.1vw system-ui,"Noto Sans Myanmar",sans-serif;margin-bottom:1.2vh}.c1 .ch{color:#79f3c4}.c2 .ch{color:#ffda49}.cb{font-size:1.78vw;line-height:1.55;color:#f4f7ff}.foot{position:absolute;bottom:7vh;left:8vw;font:600 1.35vw system-ui,sans-serif;letter-spacing:.08em;color:#9eb3e3}</style><main class="sd"><div class="tag">AI A SHALLOW DIVE &nbsp;·&nbsp; LESSON 09 &nbsp;·&nbsp; PART 3</div><div class="title">“မင်္ဂလာပါ” မှာ<br>Token ဘယ်နှလုံး ပါလဲ</div><div class="sub">လူမျက်စိနဲ့ ၄ သံပဲ မြင်ရပေမဲ့ AI မှာ မြန်မာစာက အင်္ဂလိပ်ထက် ၃ ဆ ပိုကုန်တတ်တာ ဘာကြောင့်လဲ</div><div class="card c1"><div class="ch">Unicode → UTF-8 Bytes</div><div class="cb">စာလုံးနဲ့ အမှတ်အသားတိုင်းကို နံပါတ်တပ်ပြီး Byte အဖြစ် သိမ်းတယ်</div></div><div class="card c2"><div class="ch">Subword Token → Token ID</div><div class="cb">တွဲပေါ်များတဲ့ အပိုင်းတွေကို Token ခွဲပြီး Vocabulary ID ပေးတယ်</div></div><div class="foot">INTRODUCTION TO AI — A SHALLOW DIVE &nbsp;/&nbsp; CHAPTER 09</div></main>'
+    - id: tok-tools
+      contentType: html
+      name: BPE၊ SentencePiece နဲ့ Special Tokens
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:7vh;left:8vw;font:700 1.5vw system-ui,sans-serif;letter-spacing:.12em;color:#79f3c4}.title{position:absolute;top:13vh;left:8vw;width:84vw;font-size:3.1vw;font-weight:800;line-height:1.45}.row{position:absolute;left:8vw;width:84vw;height:18vh;border-radius:1.2vw;padding:2.2vh 2.5vw;background:#162b61;border-left:.6vw solid}.r1{top:27vh;border-color:#79f3c4}.r2{top:49vh;border-color:#ffda49}.r3{top:71vh;border-color:#ff7b72}.rh{font:800 2vw system-ui,"Noto Sans Myanmar",sans-serif;margin-bottom:1vh}.r1 .rh{color:#79f3c4}.r2 .rh{color:#ffda49}.r3 .rh{color:#ff9b94}.rb{font-size:1.72vw;line-height:1.5;color:#eef3ff}</style><main class="sd"><div class="tag">CHAPTER 09 &nbsp;·&nbsp; TOKENIZER DESIGN</div><div class="title">BPE၊ SentencePiece နဲ့ Special Token တွေ</div><div class="row r1"><div class="rh">BPE · Byte Pair Encoding</div><div class="rb">အသေးဆုံးယူနစ်ကနေ စ ပြီး အများဆုံး တွဲပေါ်တဲ့ အတွဲကို ထပ်တလဲလဲ ပေါင်းကာ Vocabulary တည်ဆောက်တယ်</div></div><div class="row r2"><div class="rh">SentencePiece · Space မခြားတဲ့ ဘာသာတွေအတွက်</div><div class="rb">Space ကိုပါ သင်္ကေတတစ်ခုလို သဘောထားပြီး raw text ကနေ တိုက်ရိုက်သင် (မြန်မာ · ထိုင်း · ဂျပန် · Llama · Gemma)</div></div><div class="row r3"><div class="rh">Special Tokens · BOS · EOS · PAD · Chat Tags</div><div class="rb">စာအစ/အဆုံးနဲ့ ဘယ်သူပြောလဲ ခွဲပေး · Fine-tune မှာ EOS မပါရင် Model က မရပ်ဘဲ ဆက်ရေးနေတတ်</div></div></main>'
+    - id: recap
+      contentType: html
+      name: ပြန်ချုပ်ရရင်
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:10vh;left:8vw;font:700 1.6vw system-ui,sans-serif;letter-spacing:.12em;color:#ffda49}.box{position:absolute;top:22vh;left:8vw;width:84vw;height:40vh;border-radius:1.6vw;background:#162b61;border:.22vw solid #ffda49;padding:4vh 3.5vw;display:flex;flex-direction:column;justify-content:center;gap:2.6vh}.line{font-size:2.35vw;line-height:1.6;font-weight:700}.a{color:#79f3c4}.b{color:#ffda49}.next{position:absolute;top:70vh;left:8vw;width:84vw;padding:2.6vh 2.8vw;border-radius:1.2vw;background:#122554;border:.16vw solid #3c5ba9;font-size:1.85vw;line-height:1.55;color:#d6e2ff}.nl{color:#79f3c4;font-weight:800;margin-right:1vw}</style><main class="sd"><div class="tag">LESSON 09 &nbsp;·&nbsp; TAKEAWAY</div><div class="box"><div class="line"><span class="a">Text → Token → Token ID</span> — Model ထဲ တကယ် ဝင်သွားတာက Vocabulary နံပါတ်တွေ</div><div class="line"><span class="b">မြန်မာစာ Token ကုန်ကျမှု</span> — Tokenizer ကောင်းလေ ကုန်ကျစရိတ် သက်သာပြီး စာပိုဆံ့လေ</div></div><div class="next"><span class="nl">NEXT 10</span>Token ID တွေက နံပါတ်သက်သက်ပဲ — ကြောင်နဲ့ ခွေး နီးမှန်း Model ဘယ်လိုသိသလဲ (Embeddings)</div></main>'
+  whiteboardAssets:
+    - {
+        id: tk-title,
+        kind: text,
+        x: 265,
+        y: 155,
+        width: 820,
+        height: 48,
+        text: "မင်္ဂလာပါ · Code Point → Byte → Token",
+        strokeColor: "#1e1e1e",
+        fontSize: 36,
+      }
+    - {
+        id: src-box,
+        kind: rectangle,
+        x: 265,
+        y: 222,
+        width: 185,
+        height: 74,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: src-txt,
+        kind: text,
+        x: 265,
+        y: 241,
+        width: 185,
+        height: 36,
+        align: center,
+        text: "မင်္ဂလာပါ",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: tk-a1,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 456,
+        y: 242,
+        width: 46,
+        height: 34,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: cp-box,
+        kind: rectangle,
+        x: 508,
+        y: 222,
+        width: 232,
+        height: 74,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: cp-txt,
+        kind: text,
+        x: 508,
+        y: 241,
+        width: 232,
+        height: 36,
+        align: center,
+        text: "9 code points",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: tk-a2,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 746,
+        y: 242,
+        width: 46,
+        height: 34,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: by-box,
+        kind: rectangle,
+        x: 798,
+        y: 222,
+        width: 284,
+        height: 74,
+        rounded: true,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: by-txt,
+        kind: text,
+        x: 798,
+        y: 241,
+        width: 284,
+        height: 36,
+        align: center,
+        text: "27 UTF-8 bytes",
+        strokeColor: "#f08c00",
+        fontSize: 28,
+      }
+    - {
+        id: g2-box,
+        kind: rectangle,
+        x: 265,
+        y: 320,
+        width: 380,
+        height: 68,
+        rounded: true,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: g2-txt,
+        kind: text,
+        x: 265,
+        y: 336,
+        width: 380,
+        height: 36,
+        align: center,
+        text: "GPT-2: 27 tokens",
+        strokeColor: "#e03131",
+        fontSize: 28,
+      }
+    - {
+        id: g4-box,
+        kind: rectangle,
+        x: 675,
+        y: 320,
+        width: 407,
+        height: 68,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: g4-txt,
+        kind: text,
+        x: 675,
+        y: 336,
+        width: 407,
+        height: 36,
+        align: center,
+        text: "GPT-4o (o200k): 6 tokens",
+        strokeColor: "#2f9e44",
+        fontSize: 28,
+      }
+    - {
+        id: bpe-hdr,
+        kind: text,
+        x: 265,
+        y: 422,
+        width: 810,
+        height: 36,
+        text: "BPE ပေါင်းနည်း (အများဆုံးတွဲကို ပေါင်း)",
+        strokeColor: "#6741d9",
+        fontSize: 28,
+      }
+    - {
+        id: bpe1-box,
+        kind: rectangle,
+        x: 265,
+        y: 472,
+        width: 210,
+        height: 72,
+        rounded: true,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: bpe1-txt,
+        kind: text,
+        x: 265,
+        y: 490,
+        width: 210,
+        height: 36,
+        align: center,
+        text: "1. l + o",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: bpe-a1,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 482,
+        y: 491,
+        width: 50,
+        height: 34,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: bpe2-box,
+        kind: rectangle,
+        x: 538,
+        y: 472,
+        width: 230,
+        height: 72,
+        rounded: true,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: bpe2-txt,
+        kind: text,
+        x: 538,
+        y: 490,
+        width: 230,
+        height: 36,
+        align: center,
+        text: "2. lo + w",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: bpe-a2,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 775,
+        y: 491,
+        width: 50,
+        height: 34,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: bpe3-box,
+        kind: rectangle,
+        x: 831,
+        y: 472,
+        width: 250,
+        height: 72,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: bpe3-txt,
+        kind: text,
+        x: 831,
+        y: 490,
+        width: 250,
+        height: 36,
+        align: center,
+        text: "3. low",
+        strokeColor: "#2f9e44",
+        fontSize: 28,
+      }
+    - {
+        id: bpe-note,
+        kind: text,
+        x: 265,
+        y: 572,
+        width: 820,
+        height: 36,
+        text: "မြန်မာစာ နည်းရင် Byte ချင်းပဲ ကွဲကျန်",
+        strokeColor: "#f08c00",
+        fontSize: 28,
+      }
   pdf:
     asset: Introduction-to-AI-A-Shallow-Dive-MM.pdf
     sha256: 5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c
@@ -35,148 +300,271 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    result:
-      status: success
-      output: |
-        code points 9
-        bytes 27
-        tokens 6
+    results:
+      run:
+        status: success
+        output: |
+          code points 9
+          utf8 bytes 27
+          tokens gpt2 27 cl100k 18 o200k 6
+      rerun:
+        status: success
+        output: |
+          code points 9
+          utf8 bytes 27
+          tokens gpt2 27 cl100k 18 o200k 6
+          Hello code points 5 utf8 bytes 5
 scenes:
-  - id: page-21
-    chapter: မြင်တဲ့စာနဲ့ စက်ရေတွက်တဲ့စာ
+  - id: hook
+    chapter: မင်္ဂလာပါ ကို စက်က ဘယ်နှပိုင်း မြင်သလဲ
     narration: |-
-      မင်္ဂလာပါကို ဘယ်နှလုံးလို့ ရေတွက်မလဲ။ အသံထွက်အတိုင်း ရေတွက်ရင် လေးသံပါ။ Unicode မှာတော့ ဗျည်း၊ သရနဲ့ အမှတ်အသားတွေကို သီးခြားနံပါတ် သတ်မှတ်နိုင်တယ်။ ဒီစာထဲမှာ code point ၉ ခုရှိတယ်။ UTF ၈ နဲ့ သိမ်းတော့ ဒီကိုးခုက တစ်ခုကို ၃ bytes စီ ယူတယ်။
-      [[mark:p21-2]] မြန်မာစာမှာ စကားလုံးတိုင်းကြား နေရာလွတ် မခြားဘူး။ တစ်လုံးချင်း ခွဲရင်လည်း စာရှည်သွားမယ်။ Tokenizer က မကြာခဏ တွဲတွေ့ရတဲ့ အပိုင်းတွေကို တစ်ယူနစ်အဖြစ် သုံးနိုင်တယ်။ အဲဒီအပိုင်းက token၊ စာရင်းတစ်ခုလုံးက vocabulary၊ စာရင်းထဲက နံပါတ်က ID ပါ။
-      [[mark:p21-3]] အဝါရောင်အကွက်က မြန်မာစာဆိုတဲ့ စာသားကို ဒီ tokenizer က လေးပိုင်း ခွဲတယ်။ ID တစ်ခုစီက အစိမ်းရောင် vector တစ်တန်းစီ ရွေးပေးတယ်။ စာသားတူပေမဲ့ စာရင်းပြောင်းရင် ခွဲပုံရော နံပါတ်ရော ပြောင်းနိုင်တယ်။
+      အပိုင်း ၃ ဘာသာစကား model တွေဆီ ကြိုဆိုပါတယ်။ Neural network တွေက ဂဏန်းတွေပဲ တွက်တတ်တာ မြင်ခဲ့ရပါပြီ။ ဒီတော့ မင်္ဂလာပါ ဟာ လူမျက်စိနဲ့ ၄ သံပဲ ရှိပေမဲ့၊ AI model တွေမှာ မြန်မာစာက အင်္ဂလိပ်ထက် သုံးဆလောက် ပိုကုန်တတ်တာ ဘာကြောင့်လဲ။
+      [[mark:pt-utf]] အဖြေကို သိဖို့ ကွန်ပျူတာက စာကို ဘယ်လို မြင်သလဲ အရင်ကြည့်ရပါမယ်။ Unicode က စာလုံးတိုင်းကို နံပါတ်တပ်ပြီး၊ UTF ၈ က byte တွေအဖြစ် သိမ်းပေးပါတယ်။
+      [[mark:pt-tok]] ပြီးမှ စာသားကို token အပိုင်းလေးတွေ ခွဲပြီး vocabulary ထဲက token ID ပြောင်းပေးရပါတယ်။ တစ်လုံးချင်း ခွဲရင် စာရှည်သွားပြီး၊ မြန်မာစာမှာ space မခြားလို့ စကားလုံးအလိုက်လည်း ခွဲရခက်တာမို့ subword tokenization ကို သုံးကြတာပါ။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၂၁
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=21
     actions:
-      - id: p21-1
-        type: pdf.show
-        at:
-          scene: start
-        page: 1
-        zoom: 2.12
-        x: 0.5
-        y: 0
-      - id: p21-2
-        type: pdf.show
-        at:
-          mark: p21-2
-        page: 1
-        zoom: 2.12
-        x: 0.5
-        y: 0.45
-      - id: p21-3
-        type: pdf.show
-        at:
-          mark: p21-3
-        page: 1
-        zoom: 2.12
-        x: 0.5
-        y: 0.97
-  - id: page-22
-    chapter: Token တစ်လုံး ဘယ်လိုဖြစ်လာလဲ
+      - id: show-opening
+        type: slide.show
+        at: { scene: start }
+        slideId: opening
+      - id: point-utf
+        type: slide.point
+        at: { mark: pt-utf }
+        target: { x: 0.24, y: 0.74 }
+      - id: point-tok
+        type: slide.point
+        at: { mark: pt-tok }
+        target: { x: 0.70, y: 0.74 }
+
+  - id: board-tokens
+    chapter: မင်္ဂလာပါ ခွဲခြမ်းစိတ်ဖြာပုံနဲ့ BPE ပေါင်းစည်းပုံ
     narration: |-
-      BPE က အစိတ်အပိုင်း အသေးတွေကနေ စတယ်။ အများဆုံး တွဲပေါ်တဲ့ အတွဲကို ပေါင်း၊ ပြီးရင် ပြန်ရေတွက်တယ်။ ပုံထဲမှာ အင်္ဂလိပ်စာလုံး နှစ်လုံး ပေါင်းပြီးမှ နောက်တစ်လုံးနဲ့ low ဖြစ်လာတယ်။ သင်ပြီးသား ပေါင်းစဉ်ကို စာသစ်မှာ ပြန်သုံးတယ်။ SentencePiece က ကြိုပြီး စကားလုံးခွဲမထားတဲ့ စာကိုပါ ကိုင်တွယ်နိုင်တဲ့ ကိရိယာပါ။
-      [[mark:p22-2]] စာစတာကို BOS၊ ဆုံးတာကို EOS၊ အရှည်ညီအောင် ဖြည့်တာကို PAD လို့ သတ်မှတ်နိုင်တယ်။ Chat မှာလည်း ဘယ်သူပြောတဲ့ အပိုင်းလဲ ခွဲဖို့ အမှတ်အသားတွေ ပါတယ်။ အဆုံးအမှတ် လွတ်သွားရင် ဘယ်မှာ ရပ်ရမလဲ သင်ဖို့ ခက်မယ်။
-      [[mark:p22-3]] မင်္ဂလာပါ အတန်းကို အလျားလိုက် ဖတ်ကြည့်ပါ။ ဘယ်ကနေ ညာကို ၂၇၊ ၁၈၊ ၆ လို့ ပြောင်းသွားတယ်။ မြန်မာစာအတွဲတွေ ပိုသင်ထားတဲ့ စာရင်းမှာ အပိုင်းကြီးကြီးနဲ့ ရနိုင်တယ်။ အောက်က အင်္ဂလိပ်စာကြောင်းက သုံးခုလုံး ၈ ပဲ။
-      [[mark:p22-4]] စာဝင်ဆံ့မဆံ့ သိဖို့ ကိုယ့် model နဲ့တွဲလာတဲ့ tokenizer က ပြန်ပေးတဲ့ ID တွေကို ရေတွက်ပါ။ ပိုတိုအောင်ဆိုပြီး တခြားစာရင်းနဲ့ လဲလိုက်ရင် နံပါတ်က မူလ embedding နဲ့ လွဲသွားနိုင်တယ်။
-    sources:
-      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၂၂
-        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=22
-    actions:
-      - id: p22-1
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-        zoom: 2.12
-        x: 0.5
-        y: 0
-      - id: p22-2
-        type: pdf.show
-        at:
-          mark: p22-2
-        page: 2
-        zoom: 2.12
-        x: 0.5
-        y: 0.33
-      - id: p22-3
-        type: pdf.show
-        at:
-          mark: p22-3
-        page: 2
-        zoom: 2.12
-        x: 0.5
-        y: 0.62
-      - id: p22-4
-        type: pdf.show
-        at:
-          mark: p22-4
-        page: 2
-        zoom: 2.12
-        x: 0.5
-        y: 1
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: |-
-      Python နဲ့ ပထမနှစ်မျိုးကို တိုက်ရိုက်ရေတွက်မယ်။ Token အရေအတွက်ကိုတော့ ဇယားကနေ ယူထားတယ်။
-      [[mark:focus]] Byte အဖြစ် ပြောင်းပြီးမှ ရေတွက်ရင် မူလ ၉ ထက် ဘယ်နှဆ ပိုမလဲ။
-      [[mark:run]] ရေတွက်နည်းသုံးမျိုး ယှဉ်ကြည့်မယ်။
-      [[mark:result]] Code point ၉ ခု၊ byte ၂၇ ခု၊ နောက်ဆုံးစာရင်းအရ token ၆ လုံးပါ။ Tokenizer ကို ဒီ code ထဲမှာ လေ့ကျင့်ထားတာ မရှိဘူး။
+      ကဲ၊ မင်္ဂလာပါ ကို whiteboard ပေါ်မှာ Unicode ကနေ token အထိ ခွဲကြည့်ရအောင်။
+      [[mark:wb-utf]] လူမျက်စိနဲ့ လေးသံ မြင်ရပေမဲ့၊ Unicode မှာ ဗျည်း၊ သရ၊ အသတ်နဲ့ မမြင်ရတဲ့ ပါဌ်ဆင့် အမှတ်အသားပါ ပေါင်းရင် code point ၉ ခု ရှိပါတယ်။ UTF ၈ မှာ မြန်မာ code point တစ်ခုက byte ၃ ခု ယူတာမို့ ၉ နဲ့ ၃ မြှောက်တော့ ၂၇ byte ဖြစ်သွားပါပြီ။
+      [[mark:wb-compare]] အဲဒီ ၂၇ byte ကို tokenizer နဲ့ ခွဲတော့ GPT ၂ မှာ token ၂၇ လုံးတိတိ ကုန်သွားပြီး၊ မြန်မာစာ ပိုပါတဲ့ GPT ၄ အို ရဲ့ tokenizer အသစ်မှာတော့ ၆ လုံးပဲ ကုန်ပါတော့တယ်။
+      [[mark:wb-bpe]] ဘာကြောင့် ကွာသွားသလဲ အောက်က BPE ကို ကြည့်ပါ။ BPE က အသေးဆုံး ယူနစ်ကနေ စ ပြီး အများဆုံး တွဲပေါ်တဲ့ အတွဲကို ဆင့်ကဲ ပေါင်းသွားတာပါ။ အယ်လ် နဲ့ အို ပေါင်းပြီး lo၊ ပြီးမှ နောက်တစ်လုံးနဲ့ ထပ်ပေါင်းပြီး low token ဖြစ်သွားပါတယ်။
+      [[mark:wb-pt-gpt2]] GPT ၂ အကွက်ကို ပြန်ကြည့်ပါနော်။ အင်္ဂလိပ်စာ အဓိကနဲ့ သင်ခဲ့လို့ မြန်မာ byte အတွဲ မပေါင်းနိုင်ဘဲ၊ UTF ၈ byte တစ်လုံးကို token တစ်လုံးနှုန်းနဲ့ ၂၇ လုံးလုံး ကွဲကျန်နေခဲ့တာပါ။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၂၁–၂၂
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=21
     actions:
-      - id: close
+      - id: close-opening
+        type: slide.close
+        at: { scene: start }
+      - id: open-board
+        type: whiteboard.apply
+        at: { scene: start }
+        open: true
+        clear: true
+        upsertIds: [tk-title]
+      - id: draw-utf
+        type: whiteboard.apply
+        at: { mark: wb-utf }
+        upsertIds: [src-box, src-txt, tk-a1, cp-box, cp-txt, tk-a2, by-box, by-txt]
+        drawMs: 2600
+      - id: draw-compare
+        type: whiteboard.apply
+        at: { mark: wb-compare }
+        upsertIds: [g2-box, g2-txt, g4-box, g4-txt]
+        drawMs: 1500
+      - id: draw-bpe
+        type: whiteboard.apply
+        at: { mark: wb-bpe }
+        upsertIds:
+          [
+            bpe-hdr,
+            bpe1-box,
+            bpe1-txt,
+            bpe-a1,
+            bpe2-box,
+            bpe2-txt,
+            bpe-a2,
+            bpe3-box,
+            bpe3-txt,
+            bpe-note,
+          ]
+        drawMs: 3200
+      - id: point-gpt2
+        type: whiteboard.point
+        at: { mark: wb-pt-gpt2 }
+        target: { assetId: g2-box }
+
+  - id: book-table
+    chapter: မြန်မာစာ ပုံ ၉ ဒသမ ၁ နဲ့ နှိုင်းယှဉ်ဇယား
+    narration: |-
+      အခု စာမျက်နှာ ၂၁ က ပုံ ၉ ဒသမ ၁ ကို ဖွင့်ကြည့်ရအောင်။ မြန်မာစာ ကို GPT ၄ အို tokenizer နဲ့ ခွဲတော့ token ၄ ပိုင်း ထွက်ပြီး၊ ID နံပါတ်တပ်ကာ အစိမ်းရောင် embedding vector တွေ သွားရှာယူပါတယ်။
+      [[mark:show-table]] စာမျက်နှာ ၂၂ ဇယားမှာ မင်္ဂလာပါ က ၂၇၊ ၁၈၊ ၆ လုံး ဖြစ်သွားပါတယ်။ အောက်ဆုံး ဝါကျတန်းကို ကြည့်ပါ၊ အင်္ဂလိပ်လို ၈ token ပဲ ကုန်ပေမဲ့ မြန်မာလိုက GPT ၂ မှာ ၁၂၂၊ GPT ၄ အို မှာတောင် ၂၄ token ဆိုတော့ သုံးဆ ပိုကုန်နေတုန်းပါပဲ။
+      [[mark:table-impact]] Token ပိုကုန်လို့ ငွေပိုကုန်ရုံတင် မဟုတ်ပါဘူး၊ context ထဲ ဆံ့မယ့် မြန်မာစာ သုံးဆ နည်းသွားပြီး ပိုနှေးစေပါတယ်။ ကိုယ့် model နဲ့ တွဲပါတဲ့ tokenizer ကိုပဲ အမြဲ တိုင်းရပါမယ်၊ တခြား tokenizer လဲလိုက်ရင် ID တွေ embedding နဲ့ လွဲသွားမယ်နော်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၂၁–၂၂
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=21
+    actions:
+      - id: close-board
+        type: whiteboard.apply
+        at: { scene: start }
+        open: false
+      - id: show-p21
+        type: pdf.show
+        at: { scene: start }
+        page: 1
+        zoom: 1.95
+        x: 0.5
+        y: 0.84
+      - id: show-p22
+        type: pdf.show
+        at: { mark: show-table }
+        page: 2
+        zoom: 1.95
+        x: 0.5
+        y: 0.62
+
+  - id: tools-special
+    chapter: BPE၊ SentencePiece နဲ့ Special Token တွေ
+    narration: |-
+      Tokenizer နည်းလမ်းတွေနဲ့ special token တွေကိုလည်း ကြည့်ထားရအောင်။
+      [[mark:pt-bpe]] ပထမ BPE က အများဆုံး တွဲပေါ်တဲ့ အတွဲတွေကို ပေါင်းပြီး GPT ၂ မှာ ငါးသောင်းကျော်၊ Llama ၃ မှာ တစ်သိန်းနှစ်သောင်းကျော် ရှိတဲ့ vocabulary တည်ဆောက်ပေးတာပါ။
+      [[mark:pt-sp]] ဒုတိယ SentencePiece က space ကိုပါ သင်္ကေတတစ်ခုလို သဘောထားပြီး raw text ကနေ တိုက်ရိုက် သင်ယူပါတယ်။ ဒါကြောင့် မြန်မာ၊ ထိုင်း၊ ဂျပန်လို space မသုံးတဲ့ ဘာသာတွေနဲ့ အဆင်ပြေပြီး Llama နဲ့ Gemma မှာ သုံးပါတယ်။
+      [[mark:pt-spec]] တတိယ special token တွေမှာ စာအစ BOS၊ စာအဆုံး EOS၊ ဖြည့်တဲ့ PAD နဲ့ chat tag တွေ ပါပါတယ်။ Fine-tune data ထဲ EOS မပါမိရင် model က ဘယ်မှာ ရပ်ရမလဲ မသိဘဲ ဆက်ရေးနေတတ်ပါတယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၂၁–၂၂
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=22
+    actions:
+      - id: close-pdf
         type: pdf.close
-        at:
-          scene: start
-      - id: focus
+        at: { scene: start }
+      - id: show-tools
+        type: slide.show
+        at: { scene: start }
+        slideId: tok-tools
+      - id: point-bpe
+        type: slide.point
+        at: { mark: pt-bpe }
+        target: { x: 0.22, y: 0.42 }
+      - id: point-sp
+        type: slide.point
+        at: { mark: pt-sp }
+        target: { x: 0.22, y: 0.64 }
+      - id: point-spec
+        type: slide.point
+        at: { mark: pt-spec }
+        target: { x: 0.22, y: 0.86 }
+
+  - id: code-run1
+    chapter: Python နဲ့ မင်္ဂလာပါ ကို တိုင်းကြည့်မယ်
+    narration: |-
+      ကဲ၊ အခု Python ထဲမှာ မင်္ဂလာပါ ရဲ့ Unicode code point နဲ့ UTF ၈ byte အရေအတွက်ကို ကိုယ်တိုင် တိုက်ရိုက် တိုင်းကြည့်ကြရအောင်။
+      [[mark:sel-enc]] ဒီကြောင်းကို ကြည့်ပါ၊ မင်္ဂလာပါ ကို UTF ၈ byte ပြောင်းပြီးမှ အရှည် တိုင်းထားပါတယ်။ အောက်မှာတော့ စာမျက်နှာ ၂၂ က တကယ် တိုင်းထားတဲ့ tokenizer သုံးမျိုးရဲ့ token အရေအတွက်ကို တွဲထုတ်ထားပါတယ်။ Byte အရေအတွက်က code point ထက် ဘယ်နှဆ များနေမလဲ ခန့်မှန်းကြည့်ပါဦး။
+      [[mark:run-1]] Run နှိပ်ပြီး သုံးကြောင်းလုံးကို စစ်ကြည့်ရအောင်။
+      [[mark:pt-cp]] ပထမကြောင်းမှာ code point ၉ ခု ထွက်လာပါတယ်။
+      [[mark:pt-bytes]] ဒုတိယကြောင်းမှာ UTF ၈ byte က ၂၇ ခု၊ တိတိကျကျ သုံးဆ ဖြစ်နေပါပြီ။
+      [[mark:pt-toks]] တတိယကြောင်းမှာတော့ tokenizer သုံးမျိုးအလိုက် ၂၇၊ ၁၈ နဲ့ ၆ ဆိုပြီး သိသိသာသာ ကွာသွားတာ တွေ့ရပါမယ်။ တူညီတဲ့ စာသား တစ်ကြောင်းတည်း ဖြစ်ပေမဲ့ vocabulary ပေါ် မူတည်ပြီး token အရေအတွက် လေးဆကျော် ကွာသွားနိုင်တာပါ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၂၁–၂၂
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=21
+      - title: Python · Unicode HOWTO
+        url: https://docs.python.org/3/howto/unicode.html
+    actions:
+      - id: close-tools
+        type: slide.close
+        at: { scene: start }
+      - id: sel-enc
         type: editor.select
-        at:
-          mark: focus
+        at: { mark: sel-enc }
         target:
           file: main.py
           text: len(text.encode("utf-8"))
       - id: run
         type: runtime.run
-        at:
-          mark: run
+        at: { mark: run-1 }
         timeoutMs: 15000
-      - id: verify
+      - id: verify-run-1
         type: expect.output
-        at:
-          afterAction: run
-        contains: tokens 6
-      - id: result
+        at: { afterAction: run }
+        contains: tokens gpt2 27 cl100k 18 o200k 6
+      - id: pt-cp
         type: console.point
-        at:
-          mark: result
-        target:
-          text: tokens 6
-  - id: practice
-    chapter: ကိုယ်တိုင် ပြောင်းစမ်းပါ
+        at: { mark: pt-cp }
+        target: { text: code points 9 }
+      - id: pt-bytes
+        type: console.point
+        at: { mark: pt-bytes }
+        target: { text: utf8 bytes 27 }
+      - id: pt-toks
+        type: console.point
+        at: { mark: pt-toks }
+        target: { text: tokens gpt2 27 cl100k 18 o200k 6 }
+
+  - id: code-run2
+    chapter: အင်္ဂလိပ်စာ Hello နဲ့ တိုက်ရိုက် ယှဉ်ကြည့်မယ်
     narration: |-
-      ခဏရပ်ပြီး နောက်ဆုံးစာရင်းအစား ပထမစာရင်းရဲ့ နာမည်ကို ကူးထည့်ပြီး Run နှိပ်ကြည့်ပါ။
-      [[mark:answer]] Token က ၂၇ ဖြစ်ပြီး ရှေ့နှစ်ကြောင်း မပြောင်းဘူး။ ဒီမှာ byte နဲ့ အရေအတွက်တူတာကို စာတိုင်းအတွက် စည်းမျဉ်း မလုပ်မိပါစေနဲ့။
+      အခု မင်္ဂလာပါ ကို အင်္ဂလိပ်စာ Hello နဲ့ တိုက်ရိုက် ဘေးချင်းယှဉ် တိုင်းကြည့်ရအောင်။ မင်္ဂလာပါ မှာ code point ၉ ခုကနေ ၂၇ byte ဖြစ်သွားပေမဲ့၊ စာလုံး ငါးလုံး ပါတဲ့ Hello ကျတော့ UTF ၈ byte ဘယ်နှခု ဖြစ်မယ် ထင်သလဲ။
+      [[mark:type-hello]] အောက်ဆုံးမှာ Hello ကို တိုင်းပေးမယ့် ကြောင်းလေး ထပ်ဖြည့်လိုက်ပါမယ်။ UTF ၈ ဟာ အင်္ဂလိပ် ASCII စာလုံးတွေအတွက် တစ်လုံးကို byte တစ်လုံးတည်းနဲ့ သိမ်းနိုင်အောင် ဒီဇိုင်းဆွဲထားတာမို့ မြန်မာစာနဲ့ ဘယ်လောက် ကွာသွားမလဲ ကြည့်ကြမယ်နော်။
+      [[mark:run-2]] Run နှိပ်ပြီး နှစ်ခုကို ယှဉ်ကြည့်ရအောင်။
+      [[mark:pt-hello]] တွေ့လား၊ နောက်ဆုံးကြောင်းမှာ Hello က code point ၅ ခု၊ UTF ၈ byte လည်း ၅ ခုတည်းပါပဲ။ ပြီးတော့ ဇယားထဲမှာ မြင်ခဲ့သလို tokenizer သုံးခုလုံးမှာ Hello တစ်လုံးလုံးက token ၁ ခုတည်း ဖြစ်နေပါတယ်။ အင်္ဂလိပ်က တစ်လုံး ၁ byte၊ မြန်မာက တစ်လုံး ၃ byte ဆိုတဲ့ အခြေခံ ကွာခြားချက်ကို အခု မျက်မြင် တွေ့ရပါပြီ။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၂၁–၂၂
-        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=21
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=22
     actions:
-      - id: expand
+      - id: collapse-for-edit
         type: runtime.collapseDock
-        at:
-          scene: start
-      - id: change
-        type: editor.select
-        at:
-          afterAction: expand
+        at: { scene: start }
+      - id: type-hello
+        type: editor.type
+        at: { mark: type-hello }
         target:
           file: main.py
-          text: encoding = "o200k"
+          after: "len(word.encode(\"utf-8\")))\n"
+        text: "\ncompare(\"Hello\")\n"
+        cadence: fast-explainer
+      - id: verify-hello
+        type: expect.file
+        at: { afterAction: type-hello }
+        path: main.py
+        contains: 'compare("Hello")'
+      - id: rerun
+        type: runtime.run
+        at: { mark: run-2 }
+        timeoutMs: 15000
+      - id: verify-run-2
+        type: expect.output
+        at: { afterAction: rerun }
+        contains: Hello code points 5 utf8 bytes 5
+      - id: pt-hello
+        type: console.point
+        at: { mark: pt-hello }
+        target: { text: Hello code points 5 utf8 bytes 5 }
+
+  - id: handover-recap
+    chapter: ကိုယ်တိုင် စမ်းကြည့်ပြီး ပြန်ချုပ်မယ်
+    narration: |-
+      ကဲ၊ အခု ကိုယ်တိုင် စမ်းကြည့်ဖို့ အလှည့် ရောက်ပါပြီ။
+      [[mark:sel-try]] ခဏရပ်ပြီး ဒီ မင်္ဂလာပါ နေရာမှာ ကိုယ့်နာမည် ဒါမှမဟုတ် မြန်မာစာကြောင်း တစ်ကြောင်း အစားထိုး Run ကြည့်ပါ။ Code point နဲ့ UTF ၈ byte ဘယ်လောက် ကွာနေသလဲ ကိုယ်တိုင် ကြည့်ပါနော်။
+      [[mark:show-recap]] ပြန်ချုပ်ရရင်၊ စာသားကနေ token ခွဲပြီး token ID ပြောင်းမှ model ထဲ ဝင်နိုင်တာပါ။ Tokenizer က မြန်မာစာ ခွဲနိုင်ပုံက ကုန်ကျစရိတ်ရော context ဆံ့မှုကိုပါ တိုက်ရိုက် ထိခိုက်ပါတယ်။
+      [[mark:pt-next]] ဒါပေမဲ့ token ID တွေက နံပါတ်သက်သက်ပဲ ရှိသေးတယ်လေ။ ကြောင်နဲ့ ခွေး အဓိပ္ပာယ် နီးမှန်း model ဘယ်လို သိသွားသလဲ။ နောက်သင်ခန်းစာမှာ embedding အကြောင်း အတူတူ လေ့လာကြပါမယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၂၁–၂၂
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=22
+    actions:
+      - id: sel-try
+        type: editor.select
+        at: { mark: sel-try }
+        target:
+          file: main.py
+          text: text = "မင်္ဂလာပါ"
+      - id: show-recap
+        type: slide.show
+        at: { mark: show-recap }
+        slideId: recap
+      - id: pt-takeaway
+        type: slide.point
+        at: { mark: show-recap, offsetMs: 700 }
+        target: { x: 0.45, y: 0.56 }
+      - id: pt-next
+        type: slide.point
+        at: { mark: pt-next }
+        target: { x: 0.25, y: 0.80 }
 checks:
   - type: timing.p95Ms
     max: 300

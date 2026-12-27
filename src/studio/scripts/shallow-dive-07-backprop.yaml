@@ -15,14 +15,317 @@ lesson:
         x, target = 2, 3
         w1, w2 = 0.5, 1.5
         lr = 0.05
+
         h = w1 * x
         slope = 2 * (w2 * h - target)
         g1, g2 = slope * w2 * x, slope * h
         print("gradients", g1, g2)
+
         w1 -= lr * g1
         w2 -= lr * g2
+        print("weights", round(w1, 3), round(w2, 3))
+
         pred = w2 * w1 * x
-        print("prediction", round(pred, 3), "loss", round((pred - target)**2, 3))
+        print("prediction", round(pred, 3), "loss", round((pred - target) ** 2, 3))
+  slides:
+    - id: opening
+      contentType: html
+      name: အမှားကို နောက်ပြန် ဘယ်လိုတွက်မလဲ
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:9vh;left:8vw;font:700 1.6vw system-ui,sans-serif;letter-spacing:.12em;color:#79f3c4}.title{position:absolute;top:20vh;left:8vw;width:84vw;font-size:4.1vw;line-height:1.55;font-weight:800}.sub{position:absolute;top:41vh;left:8vw;width:84vw;font-size:1.95vw;line-height:1.6;color:#cbd8f7}.card{position:absolute;top:55vh;height:24vh;width:39vw;border-radius:1.4vw;padding:2.4vh 2.4vw;border:.22vw solid}.c1{left:8vw;background:#162d68;border-color:#79f3c4}.c2{left:53vw;background:#1b2c5c;border-color:#ffda49}.ch{font:800 2.15vw system-ui,"Noto Sans Myanmar",sans-serif;margin-bottom:1.2vh}.c1 .ch{color:#79f3c4}.c2 .ch{color:#ffda49}.cb{font-size:1.8vw;line-height:1.55;color:#f4f7ff}.foot{position:absolute;bottom:7vh;left:8vw;font:600 1.35vw system-ui,sans-serif;letter-spacing:.08em;color:#9eb3e3}</style><main class="sd"><div class="tag">AI A SHALLOW DIVE &nbsp;·&nbsp; LESSON 07</div><div class="title">အမှားကို နောက်ပြန်<br>ဘယ်လိုတွက်မလဲ</div><div class="sub">ဂီယာ ၃ ခု ချိတ်ထားသလို အဆင့်တိုင်းရဲ့ ပြောင်းလဲနှုန်းကို ဆက်မြှောက်တဲ့ Chain Rule</div><div class="card c1"><div class="ch">Forward Pass · ရှေ့သို့</div><div class="cb">Input ကနေ Prediction ထုတ်ပြီး Loss ဘယ်လောက်လဲ တွက်တယ်</div></div><div class="card c2"><div class="ch">Backpropagation · နောက်ပြန်</div><div class="cb">Loss ကနေ နောက်ပြန်လိုက်ပြီး Weight တိုင်းရဲ့ Gradient ရှာတယ်</div></div><div class="foot">INTRODUCTION TO AI — A SHALLOW DIVE &nbsp;/&nbsp; CHAPTER 07</div></main>'
+    - id: roles-slide
+      contentType: html
+      name: Backprop၊ Optimizer နဲ့ zero_grad
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:7vh;left:8vw;font:700 1.5vw system-ui,sans-serif;letter-spacing:.12em;color:#79f3c4}.title{position:absolute;top:13vh;left:8vw;width:84vw;font-size:3.1vw;font-weight:800;line-height:1.45}.row{position:absolute;left:8vw;width:84vw;height:18vh;border-radius:1.2vw;padding:2.2vh 2.5vw;background:#162b61;border-left:.6vw solid}.r1{top:27vh;border-color:#79f3c4}.r2{top:49vh;border-color:#ffda49}.r3{top:71vh;border-color:#ff7b72}.rh{font:800 2vw system-ui,"Noto Sans Myanmar",sans-serif;margin-bottom:1vh}.r1 .rh{color:#79f3c4}.r2 .rh{color:#ffda49}.r3 .rh{color:#ff9b94}.rb{font-size:1.72vw;line-height:1.5;color:#eef3ff}</style><main class="sd"><div class="tag">CHAPTER 07 &nbsp;·&nbsp; SEPARATION OF ROLES</div><div class="title">Training တစ်ကြိမ်ထဲက တာဝန် ၃ ခု ခွဲကြည့်မယ်</div><div class="row r1"><div class="rh">1. loss.backward() · Backpropagation</div><div class="rb">Weight ကို မပြင်သေးဘူး — ဘယ်ဘက်ကို ဘယ်လောက်ပြင်သင့်လဲ Gradient ကိုပဲ တွက်ပေးတယ်</div></div><div class="row r2"><div class="rh">2. optimizer.step() · Optimizer</div><div class="rb">Gradient အတိုင်း Weight တွေကို တကယ် ရွှေ့ပြင်ပေးတယ် (w1: 0.95 · w2: 1.65)</div></div><div class="row r3"><div class="rh">3. optimizer.zero_grad() · အဟောင်းရှင်း</div><div class="rb">PyTorch က Gradient တွေကို ထပ်ပေါင်းတတ်လို့ နောက်တစ်ကြိမ်မတိုင်ခင် အဟောင်းကို ရှင်းရတယ်</div></div></main>'
+    - id: recap
+      contentType: html
+      name: ပြန်ချုပ်ရရင်
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:10vh;left:8vw;font:700 1.6vw system-ui,sans-serif;letter-spacing:.12em;color:#ffda49}.box{position:absolute;top:22vh;left:8vw;width:84vw;height:40vh;border-radius:1.6vw;background:#162b61;border:.22vw solid #ffda49;padding:4vh 3.5vw;display:flex;flex-direction:column;justify-content:center;gap:2.6vh}.line{font-size:2.4vw;line-height:1.6;font-weight:700}.a{color:#79f3c4}.b{color:#ffda49}.next{position:absolute;top:70vh;left:8vw;width:84vw;padding:2.6vh 2.8vw;border-radius:1.2vw;background:#122554;border:.16vw solid #3c5ba9;font-size:1.85vw;line-height:1.55;color:#d6e2ff}.nl{color:#79f3c4;font-weight:800;margin-right:1vw}</style><main class="sd"><div class="tag">LESSON 07 &nbsp;·&nbsp; TAKEAWAY</div><div class="box"><div class="line"><span class="a">Forward + Backprop</span> — ရှေ့တွက်ပြီး Chain Rule နဲ့ Gradient တွေကို နောက်ပြန် ရှာတယ်</div><div class="line"><span class="b">Optimizer + zero_grad</span> — Weight ကို တကယ်ပြင်ပြီး နောက်တစ်လှမ်းအတွက် Gradient ရှင်းတယ်</div></div><div class="next"><span class="nl">NEXT 08</span>Learning Rate ကြီးသွားရင် ဘာလို့ Loss ခုန်တက်တာလဲ — Loss Curve နဲ့ Optimizer များ</div></main>'
+  whiteboardAssets:
+    - {
+        id: bp-title,
+        kind: text,
+        x: 265,
+        y: 155,
+        width: 820,
+        height: 48,
+        text: "Forward (အပြာ) နှင့် Backward (အနီ)",
+        strokeColor: "#1e1e1e",
+        fontSize: 36,
+      }
+    - { id: x-box, kind: ellipse, x: 265, y: 230, width: 130, height: 78, strokeColor: "#1971c2" }
+    - {
+        id: x-txt,
+        kind: text,
+        x: 265,
+        y: 251,
+        width: 130,
+        height: 36,
+        align: center,
+        text: "x = 2",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: w1-lbl,
+        kind: text,
+        x: 392,
+        y: 214,
+        width: 96,
+        height: 36,
+        align: center,
+        text: "× 0.5",
+        strokeColor: "#f08c00",
+        fontSize: 28,
+      }
+    - {
+        id: fw-a1,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 400,
+        y: 252,
+        width: 72,
+        height: 34,
+        strokeColor: "#1971c2",
+      }
+    - { id: h-box, kind: ellipse, x: 478, y: 230, width: 145, height: 78, strokeColor: "#1971c2" }
+    - {
+        id: h-txt,
+        kind: text,
+        x: 478,
+        y: 251,
+        width: 145,
+        height: 36,
+        align: center,
+        text: "h = 1.0",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: w2-lbl,
+        kind: text,
+        x: 620,
+        y: 214,
+        width: 96,
+        height: 36,
+        align: center,
+        text: "× 1.5",
+        strokeColor: "#f08c00",
+        fontSize: 28,
+      }
+    - {
+        id: fw-a2,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 628,
+        y: 252,
+        width: 72,
+        height: 34,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: yhat-box,
+        kind: ellipse,
+        x: 706,
+        y: 230,
+        width: 145,
+        height: 78,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: yhat-txt,
+        kind: text,
+        x: 706,
+        y: 251,
+        width: 145,
+        height: 36,
+        align: center,
+        text: "ŷ = 1.5",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: tgt-lbl,
+        kind: text,
+        x: 846,
+        y: 214,
+        width: 96,
+        height: 36,
+        align: center,
+        text: "y = 3",
+        strokeColor: "#6741d9",
+        fontSize: 28,
+      }
+    - {
+        id: fw-a3,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 856,
+        y: 252,
+        width: 72,
+        height: 34,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: loss-box,
+        kind: ellipse,
+        x: 934,
+        y: 230,
+        width: 152,
+        height: 78,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: loss-txt,
+        kind: text,
+        x: 934,
+        y: 251,
+        width: 152,
+        height: 36,
+        align: center,
+        text: "L = 2.25",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: bw-dy-box,
+        kind: rectangle,
+        x: 856,
+        y: 355,
+        width: 230,
+        height: 64,
+        rounded: true,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: bw-dy-txt,
+        kind: text,
+        x: 856,
+        y: 369,
+        width: 230,
+        height: 36,
+        align: center,
+        text: "∂L/∂ŷ = -3",
+        strokeColor: "#e03131",
+        fontSize: 28,
+      }
+    - {
+        id: bw-a1,
+        kind: freedraw,
+        stroke: arrow-left,
+        x: 798,
+        y: 370,
+        width: 52,
+        height: 34,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: bw-dh-box,
+        kind: rectangle,
+        x: 556,
+        y: 355,
+        width: 236,
+        height: 64,
+        rounded: true,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: bw-dh-txt,
+        kind: text,
+        x: 556,
+        y: 369,
+        width: 236,
+        height: 36,
+        align: center,
+        text: "∂L/∂h = -4.5",
+        strokeColor: "#e03131",
+        fontSize: 28,
+      }
+    - {
+        id: bw-a2,
+        kind: freedraw,
+        stroke: arrow-left,
+        x: 498,
+        y: 370,
+        width: 52,
+        height: 34,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: bw-dw1-box,
+        kind: rectangle,
+        x: 265,
+        y: 355,
+        width: 227,
+        height: 64,
+        rounded: true,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: bw-dw1-txt,
+        kind: text,
+        x: 265,
+        y: 369,
+        width: 227,
+        height: 36,
+        align: center,
+        text: "∂L/∂w1 = -9",
+        strokeColor: "#e03131",
+        fontSize: 28,
+      }
+    - {
+        id: bw-a3,
+        kind: freedraw,
+        stroke: arrow-down-left,
+        x: 800,
+        y: 424,
+        width: 62,
+        height: 42,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: bw-dw2-box,
+        kind: rectangle,
+        x: 556,
+        y: 458,
+        width: 236,
+        height: 64,
+        rounded: true,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: bw-dw2-txt,
+        kind: text,
+        x: 556,
+        y: 472,
+        width: 236,
+        height: 36,
+        align: center,
+        text: "∂L/∂w2 = -3",
+        strokeColor: "#e03131",
+        fontSize: 28,
+      }
+    - {
+        id: upd-box,
+        kind: rectangle,
+        x: 265,
+        y: 552,
+        width: 821,
+        height: 68,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: upd-txt,
+        kind: text,
+        x: 265,
+        y: 568,
+        width: 821,
+        height: 36,
+        align: center,
+        text: "lr 0.05 → w1 = 0.95, w2 = 1.65 → L = 0.018",
+        strokeColor: "#2f9e44",
+        fontSize: 28,
+      }
   pdf:
     asset: Introduction-to-AI-A-Shallow-Dive-MM.pdf
     sha256: 5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c
@@ -38,147 +341,283 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    result:
-      status: success
-      output: |
-        gradients -9.0 -3.0
-        prediction 3.135 loss 0.018
+    results:
+      run:
+        status: success
+        output: |
+          gradients -9.0 -3.0
+          weights 0.95 1.65
+          prediction 3.135 loss 0.018
+      rerun:
+        status: success
+        output: |
+          gradients -9.0 -3.0
+          weights 1.4 1.8
+          prediction 5.04 loss 4.162
 scenes:
-  - id: page-17
-    chapter: ရှေ့ကို လိုက်တွက်မယ်
+  - id: hook
+    chapter: အမှားဖြစ်ရင် ဘယ် Weight ကို ပိုပြင်မလဲ
     narration: |-
-      ခန့်မှန်းချက် တစ်ခု လွဲသွားတယ်။ Weight နှစ်လုံးထဲက ဘယ်လုံးကို ပိုပြင်ရမလဲ။ ပုံထဲမှာ bias နဲ့ activation ကို ခဏဖယ်ထားပြီး အမြှောက်နှစ်ခါပဲ လုပ်မယ်။
-      [[mark:p17-2]] အပြာရောင်မြားအတိုင်း ၂ ကို တစ်ဝက်မြှောက်တော့ ကြားတန်ဖိုး ၁ ရတယ်။ ဒါကို ၁ ဒသမ ၅ နဲ့ မြှောက်တော့ ခန့်မှန်းချက် ၁ ဒသမ ၅ ရတယ်။ အဖြေမှန် ၃ ကို နုတ်ပြီး နှစ်ထပ်တင်တော့ loss ၂ ဒသမ ၂၅ ရတယ်။ ဒါက forward pass ပါ။
-      [[mark:p17-3]] အနီရောင်မြားနဲ့ ပြန်လာမယ်။ နှစ်ထပ်ကိန်းရဲ့ လျှောစောက်ဟာ ကွာဟချက်ရဲ့ နှစ်ဆဆိုတော့ အနုတ် ၃ ပါ။ ဒုတိယ weight နည်းနည်းပြောင်းရင် သူနဲ့မြှောက်ထားတဲ့ ကြားတန်ဖိုး ၁ ဆအတိုင်း ခန့်မှန်းချက် ပြောင်းမယ်။ ဒါကြောင့် ဒုတိယ weight အတွက် gradient က အနုတ် ၃ ပဲ။
-      [[mark:p17-4]] ပထမ weight ကနေ loss အထိဆို အဆင့်ပိုများတယ်။ အနုတ် ၃ ကို ဒုတိယ weight ၁ ဒသမ ၅ နဲ့ မြှောက်ပြီး အဝင် ၂ နဲ့ ထပ်မြှောက်တော့ အနုတ် ၉ ရတယ်။ လမ်းတစ်လျှောက်က ပြောင်းလဲနှုန်းတွေ ဆက်မြှောက်တာက chain rule ပါ။ ဒီလို နောက်ပြန်တွက်ပြီး ရပြီးသား ကိန်းတွေ ပြန်သုံးတာကို backpropagation လို့ ခေါ်တယ်။
+      ပြီးခဲ့တဲ့ သင်ခန်းစာမှာ neural network ထဲမှာ parameter တွေ သန်းချီ၊ ဘီလီယံချီ ပါနိုင်တာ မြင်ခဲ့ရပါပြီ။ ခန့်မှန်းချက် လွဲသွားရင် အဲဒီထဲက ဘယ် weight ကို ဘယ်လောက် ပြင်ရမလဲ စက်က ဘယ်လို သိသလဲ။
+      [[mark:pt-fw]] ပထမတစ်ပိုင်းက အဝင်ကနေ layer တွေဖြတ်ပြီး ခန့်မှန်းချက်နဲ့ loss ကို ရှေ့သို့ တွက်ထုတ်တဲ့ forward pass ပါ။
+      [[mark:pt-bw]] ဒုတိယတစ်ပိုင်း backpropagation က အဲဒီ အမှားကို နောက်ပြန် ခွဲဝေပေးပါတယ်။ ဂီယာ သုံးခု ချိတ်ထားသလို ပထမဂီယာ တစ်ပတ် လှည့်ရင် နောက်ဆုံးဂီယာ ဘယ်နှပတ် လည်မလဲ သိဖို့ ကြားအချိုးတွေ ဆက်မြှောက်ရတဲ့ စည်းမျဉ်းကို chain rule လို့ ခေါ်ပါတယ်။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၇
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=17
     actions:
-      - id: p17-1
-        type: pdf.show
-        at:
-          scene: start
-        page: 1
-        zoom: 2.12
-        x: 0.5
-        y: 0
-      - id: p17-2
-        type: pdf.show
-        at:
-          mark: p17-2
-        page: 1
-        zoom: 2.12
-        x: 0.5
-        y: 0.37
-      - id: p17-3
-        type: pdf.show
-        at:
-          mark: p17-3
-        page: 1
-        zoom: 2.48
-        x: 0.5
-        y: 0.58
-      - id: p17-4
-        type: pdf.show
-        at:
-          mark: p17-4
-        page: 1
-        zoom: 2.12
-        x: 0.5
-        y: 0.98
-  - id: page-18
-    chapter: Gradient နဲ့ ပြင်တဲ့အဆင့်
+      - id: show-opening
+        type: slide.show
+        at: { scene: start }
+        slideId: opening
+      - id: point-fw
+        type: slide.point
+        at: { mark: pt-fw }
+        target: { x: 0.24, y: 0.74 }
+      - id: point-bw
+        type: slide.point
+        at: { mark: pt-bw }
+        target: { x: 0.70, y: 0.74 }
+
+  - id: board-backprop
+    chapter: Forward နဲ့ Backward ကို ဂဏန်းနဲ့ လိုက်ဆွဲမယ်
     narration: |-
-      သင်ယူနှုန်း သုည ဒသမ ၀၅ သုံးရင် ပထမ weight ကို သုည ဒသမ ၄၅ တိုး၊ ဒုတိယကို သုည ဒသမ ၁၅ တိုးမယ်။ နှစ်လုံးလုံးကို မပြင်ခင်က တန်ဖိုးတွေနဲ့ တွက်ရမယ်။ တစ်လုံးပြင်ပြီးမှ နောက်တစ်လုံးတွက်ရင် မူလအမှတ်က gradient မဟုတ်တော့ဘူး။
-      [[mark:p18-2]] အနက်ရောင်အကွက်မှာ model နဲ့ ခန့်မှန်း၊ loss တွက်၊ backward ခေါ်ပြီး gradient ရှာတယ်။ အဲဒီအထိ weight မပြောင်းသေးဘူး။ Optimizer ရဲ့ step မှာမှ လက်တွေ့ပြင်တယ်။ နောက်တစ်ကြိမ်အတွက် gradient တွေ ရှင်းပေးတယ်။
-      [[mark:p18-3]] ဒုတိယ weight တွက်တုန်းက ကြားတန်ဖိုး ၁ လိုခဲ့တာ မှတ်မိလား။ အဲဒါကြောင့် ရှေ့မှာ တွက်ခဲ့တဲ့ activation တွေ သိမ်းရတယ်။ အလွှာများလာရင် အနောက်ကို မြှောက်လာတဲ့ ကိန်းတွေ သေးလွန်းတာ၊ ကြီးလွန်းတာ ဖြစ်တတ်တယ်။ ဖြတ်လမ်းဆက်ပေးတာ၊ တန်ဖိုးညှိတာ၊ gradient အရွယ် ကန့်သတ်တာတွေက ကူညီနိုင်တယ်။
-    sources:
-      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၈
-        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=18
-    actions:
-      - id: p18-1
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-        zoom: 2.12
-        x: 0.5
-        y: 0.05
-      - id: p18-2
-        type: pdf.show
-        at:
-          mark: p18-2
-        page: 2
-        zoom: 2.12
-        x: 0.5
-        y: 0.36
-      - id: p18-3
-        type: pdf.show
-        at:
-          mark: p18-3
-        page: 2
-        zoom: 2.12
-        x: 0.5
-        y: 0.82
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: |-
-      အခု ပုံထဲက မြားတွေကို Python နဲ့ ပြန်လိုက်ကြည့်မယ်။
-      [[mark:focus]] အနုတ် ၉ နဲ့ အနုတ် ၃ ကို တစ်ခါတည်း တွက်ပြီးမှ weight ပြင်တယ်။ အဖြေ ၃ ကို တိတိကျကျ ရောက်မလား။
-      [[mark:run]] ကိန်းအသစ်တွေနဲ့ ရှေ့ကို တစ်ခေါက် ပြန်တွက်မယ်။
-      [[mark:result]] ၃ ဒသမ ၁၃၅ ဆိုတော့ နည်းနည်းကျော်ပေမဲ့ loss က သုည ဒသမ ၀၁၈ လောက်ပဲ ကျန်တယ်။
+      ကဲ၊ weight နှစ်လုံးပဲ ပါတဲ့ network လေးကို whiteboard ပေါ်မှာ အတူတူ ဆွဲကြည့်ရအောင်။
+      [[mark:wb-fw]] အပြာရောင် forward pass ကို ဘယ်ကနေ ညာ သွားပါမယ်။ အဝင် ၂ ကို ပထမ weight သုည ဒသမ ၅ နဲ့ မြှောက်တော့ ကြားတန်ဖိုး ၁၊ ဒုတိယ weight ၁ ဒသမ ၅ နဲ့ ထပ်မြှောက်တော့ ခန့်မှန်းချက် ၁ ဒသမ ၅ ရပါတယ်။ အဖြေမှန် ၃ နဲ့ နုတ်ပြီး နှစ်ထပ်တင်တော့ loss ၂ ဒသမ ၂၅ ရပါပြီ။
+      [[mark:wb-bw-mid]] အခု အနီရောင် backward pass နဲ့ ညာကနေ ဘယ် ပြန်လာမယ်နော်။ နှစ်ထပ်ကိန်းရဲ့ လျှောစောက်က အနုတ် ၃ ပါ။ အဲဒါကို ဒုတိယ weight ၁ ဒသမ ၅ နဲ့ မြှောက်လိုက်တော့ အလယ် ကြားတန်ဖိုးဆီ ရောက်တဲ့ gradient က အနုတ် ၄ ဒသမ ၅ ဖြစ်သွားပါတယ်။
+      [[mark:wb-bw-weights]] ဆက်ပြီး အဲဒီ အနုတ် ၄ ဒသမ ၅ ကို အဝင် ၂ နဲ့ မြှောက်တော့ ပထမ weight ရဲ့ gradient အနုတ် ၉၊ အနုတ် ၃ ကို ကြားတန်ဖိုး ၁ နဲ့ မြှောက်တော့ ဒုတိယ weight ရဲ့ gradient အနုတ် ၃ ရပါပြီ။ တွက်ပြီးသား ကြား gradient တွေ ပြန်သုံးနိုင်လို့ပဲ parameter ဘီလီယံချီလည်း တစ်ခေါက်တည်းနဲ့ တွက်နိုင်တာပါ။
+      [[mark:wb-meaning]] အနုတ် ၉ နဲ့ အနုတ် ၃ ဆိုတာ ပထမ weight က ဒုတိယ weight ထက် သုံးဆ ပိုအကျိုးသက်ရောက်မှု ရှိတယ်လို့ ပြောနေတာပါ။ ဒါကြောင့် learning rate သုည ဒသမ ၀၅ နဲ့ ပြင်လိုက်ရင် weight တွေက သုည ဒသမ ၉၅ နဲ့ ၁ ဒသမ ၆၅ ဖြစ်ပြီး loss လည်း သုည ဒသမ ၀၁၈ အထိ ကျသွားပါတယ်။
+      [[mark:wb-pt-h]] ကြားတန်ဖိုး ၁ ကို တစ်ချက် ပြန်ကြည့်ပါနော်။ ဒုတိယ weight ရဲ့ gradient တွက်ဖို့ ရှေ့က ဒီ activation ကို သိမ်းထားရပါတယ်။ တကယ့် model မှာ layer တိုင်းရဲ့ activation တွေ သိမ်းထားရလို့ပဲ training က inference ထက် GPU memory အများကြီး ပိုစားတာပါ။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၇–၁၈
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=17
     actions:
-      - id: close
+      - id: close-opening
+        type: slide.close
+        at: { scene: start }
+      - id: open-board
+        type: whiteboard.apply
+        at: { scene: start }
+        open: true
+        clear: true
+        upsertIds: [bp-title]
+      - id: draw-fw
+        type: whiteboard.apply
+        at: { mark: wb-fw }
+        upsertIds:
+          [
+            x-box,
+            x-txt,
+            w1-lbl,
+            fw-a1,
+            h-box,
+            h-txt,
+            w2-lbl,
+            fw-a2,
+            yhat-box,
+            yhat-txt,
+            tgt-lbl,
+            fw-a3,
+            loss-box,
+            loss-txt,
+          ]
+        drawMs: 4200
+      - id: draw-bw-mid
+        type: whiteboard.apply
+        at: { mark: wb-bw-mid }
+        upsertIds: [bw-dy-box, bw-dy-txt, bw-a1, bw-dh-box, bw-dh-txt]
+        drawMs: 1800
+      - id: draw-bw-weights
+        type: whiteboard.apply
+        at: { mark: wb-bw-weights }
+        upsertIds: [bw-a2, bw-dw1-box, bw-dw1-txt, bw-a3, bw-dw2-box, bw-dw2-txt]
+        drawMs: 2100
+      - id: draw-update
+        type: whiteboard.apply
+        at: { mark: wb-meaning }
+        upsertIds: [upd-box, upd-txt]
+        drawMs: 900
+      - id: point-h
+        type: whiteboard.point
+        at: { mark: wb-pt-h }
+        target: { assetId: h-box }
+
+  - id: roles-separation
+    chapter: Backprop၊ Optimizer နဲ့ zero grad ခွဲခြားပုံ
+    narration: |-
+      အထင်လွဲတတ်တဲ့ အချက်တစ်ခုကို သေချာ ခွဲကြည့်ရအောင်။ Backpropagation က weight တွေကို ကိုယ်တိုင် ဝင်ပြင်ပေးတာ မဟုတ်ပါဘူးနော်။
+      [[mark:pt-r1]] ပထမ loss backward က ဘယ် weight ကို ဘယ်ဘက် ရွှေ့သင့်လဲဆိုတဲ့ gradient ကိုပဲ တွက်ပေးတာပါ။ အဲဒီအထိ weight တစ်လုံးမှ မပြောင်းသေးပါဘူး။
+      [[mark:pt-r2]] ဒုတိယ optimizer step ကျမှ gradient အတိုင်း weight တွေကို တစ်ပြိုင်တည်း ရွှေ့ပြင်ပေးတာပါ။ သုည ဒသမ ၉၅ နဲ့ ၁ ဒသမ ၆၅ ဖြစ်အောင် ပြင်ပေးတာက optimizer အလုပ်ပါ။
+      [[mark:pt-r3]] တတိယ optimizer zero grad ကလည်း အရေးကြီးပါတယ်။ PyTorch က gradient အသစ်ကို အဟောင်းပေါ် ထပ်ပေါင်းတတ်လို့၊ နောက်တစ်လှမ်း မစခင် အဟောင်းတွေ ရှင်းပေးရတာ ဖြစ်ပါတယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၈
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=18
+    actions:
+      - id: close-board
+        type: whiteboard.apply
+        at: { scene: start }
+        open: false
+      - id: show-roles
+        type: slide.show
+        at: { scene: start }
+        slideId: roles-slide
+      - id: point-r1
+        type: slide.point
+        at: { mark: pt-r1 }
+        target: { x: 0.22, y: 0.42 }
+      - id: point-r2
+        type: slide.point
+        at: { mark: pt-r2 }
+        target: { x: 0.22, y: 0.64 }
+      - id: point-r3
+        type: slide.point
+        at: { mark: pt-r3 }
+        target: { x: 0.22, y: 0.86 }
+
+  - id: book-pytorch
+    chapter: PyTorch ငါးကြောင်းနဲ့ အလွှာများလာတဲ့ ပြဿနာ
+    narration: |-
+      တကယ့် PyTorch code ထဲမှာ ဘယ်လို ရှိသလဲ၊ စာမျက်နှာ ၁၈ ကို ဖွင့်ကြည့်ရအောင်။
+      [[mark:pytorch-loop]] အနက်ရောင်အကွက်ထဲမှာ training loop က ငါးကြောင်းတည်းပါ။ Forward တွက်၊ loss တိုင်း၊ loss backward နဲ့ gradient ရှာ၊ optimizer step နဲ့ weight ပြင်၊ ပြီးရင် zero grad နဲ့ ရှင်းလိုက်တယ်။ LLM တွေ သင်တဲ့အခါလည်း အခြေခံက ဒီငါးကြောင်းပါပဲ။
+      [[mark:vanish-explode]] အောက်က မှတ်သားစရာ အချက်ကို ကြည့်ပါနော်။ Chain rule က ဆက်တိုက် မြှောက်သွားတာမို့ layer များလာရင် gradient အလွန်သေးသွားတဲ့ vanishing ဒါမှမဟုတ် အလွန်ကြီးသွားတဲ့ exploding gradient ဖြစ်တတ်ပါတယ်။ အဲဒါကို ထိန်းဖို့ residual connection၊ normalization နဲ့ gradient clipping ကို သုံးကြပါတယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၈
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=18
+    actions:
+      - id: close-roles
+        type: slide.close
+        at: { scene: start }
+      - id: show-p18-top
+        type: pdf.show
+        at: { scene: start }
+        page: 2
+        zoom: 1.95
+        x: 0.5
+        y: 0.28
+      - id: show-p18-bot
+        type: pdf.show
+        at: { mark: vanish-explode }
+        page: 2
+        zoom: 1.95
+        x: 0.5
+        y: 0.78
+
+  - id: code-run1
+    chapter: Python နဲ့ Gradient တွက်ပြီး တစ်လှမ်း ပြင်ကြည့်မယ်
+    narration: |-
+      ကဲ၊ whiteboard ပေါ်မှာ လက်နဲ့ တွက်ပြခဲ့တဲ့ မြားတွေအတိုင်း Python ထဲမှာ တကယ် run ကြည့်ကြရအောင်။
+      [[mark:sel-grad]] ဒီကြောင်းကို ကြည့်ပါ၊ gradient နှစ်ခုလုံးကို weight တွေ မပြင်ခင်က တန်ဖိုးတွေနဲ့ တစ်ခါတည်း တွက်ထားပါတယ်။ တစ်လုံး ပြင်ပြီးမှ နောက်တစ်လုံး တွက်မိရင် မူလအမှတ်က gradient မဟုတ်တော့ဘူးလေ။ Learning rate သုည ဒသမ ၀၅ နဲ့ တစ်လှမ်း ရွှေ့လိုက်ရင် ခန့်မှန်းချက်က အဖြေမှန် ၃ ကို တိတိကျကျ ရောက်သွားမလား။
+      [[mark:run-1]] Run နှိပ်ပြီး အဆင့်သုံးဆင့်လုံးရဲ့ ရလဒ်ကို ကြည့်ရအောင်။
+      [[mark:pt-g]] ပထမကြောင်းမှာ gradient တွေက အနုတ် ၉ နဲ့ အနုတ် ၃ ထွက်လာပါတယ်။
+      [[mark:pt-w]] ဒုတိယကြောင်းမှာ weight တွေက သုည ဒသမ ၉၅ နဲ့ ၁ ဒသမ ၆၅ ဖြစ်သွားပါပြီ။
+      [[mark:pt-p]] နောက်ဆုံးကြောင်းမှာတော့ ခန့်မှန်းချက်က ၃ ဒသမ ၁၃၅ ဖြစ်သွားပြီး၊ loss က ၂ ဒသမ ၂၅ ကနေ သုည ဒသမ ၀၁၈ အထိ တစ်ကြိမ်တည်းနဲ့ ဟိုးအောက်ကို ကျဆင်းသွားတာ တွေ့ရပါပြီ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၇–၁၈
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=17
+    actions:
+      - id: close-pdf
         type: pdf.close
-        at:
-          scene: start
-      - id: focus
+        at: { scene: start }
+      - id: sel-grad
         type: editor.select
-        at:
-          mark: focus
+        at: { mark: sel-grad }
         target:
           file: main.py
           text: g1, g2 = slope * w2 * x, slope * h
       - id: run
         type: runtime.run
-        at:
-          mark: run
+        at: { mark: run-1 }
         timeoutMs: 15000
-      - id: verify
+      - id: verify-run-1
         type: expect.output
-        at:
-          afterAction: run
+        at: { afterAction: run }
         contains: prediction 3.135 loss 0.018
-      - id: result
+      - id: pt-g
         type: console.point
-        at:
-          mark: result
-        target:
-          text: prediction 3.135 loss 0.018
-  - id: practice
-    chapter: ကိုယ်တိုင် ပြောင်းစမ်းပါ
+        at: { mark: pt-g }
+        target: { text: gradients -9.0 -3.0 }
+      - id: pt-w
+        type: console.point
+        at: { mark: pt-w }
+        target: { text: weights 0.95 1.65 }
+      - id: pt-p
+        type: console.point
+        at: { mark: pt-p }
+        target: { text: prediction 3.135 loss 0.018 }
+
+  - id: code-run2
+    chapter: Learning Rate နှစ်ဆ တိုးလိုက်ရင် ဘာဖြစ်သွားမလဲ
     narration: |-
-      ခဏရပ်ပြီး သင်ယူနှုန်းကို သုည ဒသမ ၁ လို့ နှစ်ဆတိုးပြီး စမ်းကြည့်ပါ။
-      [[mark:answer]] ခန့်မှန်းချက် ၅ ဒသမ ၀၄၊ loss ၄ ဒသမ ၁၆ ကျော် ဖြစ်သွားမယ်။ နောက်ပြန်တွက်တာက ဦးတည်ရာ ရှာပေးတယ်။ ဘယ်လောက်ဝေးဝေး ရွှေ့မလဲကလည်း ရလဒ်ကို ပြောင်းစေတယ်။
+      သုည ဒသမ ၀၅ နဲ့ တစ်လှမ်းတည်း loss သုည ဒသမ ၀၁၈ ကျသွားပြီဆိုတော့၊ learning rate နှစ်ဆ တိုးပြီး သုည ဒသမ ၁ ထားရင် ပိုမြန်မြန် ရောက်သွားမယ် ထင်သလား။
+      [[mark:type-lr]] Learning rate ကို သုည ဒသမ ၁ ပြောင်းထည့်ပြီး စမ်းကြည့်ရအောင်။ ဦးတည်ရာ တူပေမဲ့ ခြေလှမ်းအကျယ် နှစ်ဆ ဖြစ်သွားတဲ့အခါ ဘယ်နေရာ ရောက်သွားမလဲ ကြည့်ကြမယ်နော်။
+      [[mark:run-2]] Run နှိပ်ပြီး နှိုင်းယှဉ်ကြည့်ရအောင်။
+      [[mark:pt-w2]] Weight တွေက ၁ ဒသမ ၄ နဲ့ ၁ ဒသမ ၈ အထိ ခုန်တက်သွားပါတယ်။
+      [[mark:pt-p2]] နောက်ဆုံးကြောင်းမှာ ခန့်မှန်းချက် ၅ ဒသမ ၀၄ ဖြစ်ပြီး အဖြေမှန် ၃ ကို ကျော်ထွက်သွားပါပြီ။ Loss လည်း သုည ဒသမ ၀၁၈ ကနေ ၄ ဒသမ ၁၆၂ အထိ ခုန်တက်သွားပါတယ်။ ဘာကြောင့် ပြောင်းပြန် ဖြစ်သွားတာလဲ၊ နောက်သင်ခန်းစာမှာ ဆက်ရှာကြမှာပါ။
     sources:
-      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၇–၁၈
-        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=17
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၈
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=18
     actions:
-      - id: expand
+      - id: collapse-for-edit
         type: runtime.collapseDock
-        at:
-          scene: start
-      - id: change
-        type: editor.select
-        at:
-          afterAction: expand
+        at: { scene: start }
+      - id: type-lr
+        type: editor.type
+        at: { mark: type-lr }
         target:
           file: main.py
-          text: lr = 0.05
+          after: "lr = 0.05\n"
+        text: "lr = 0.1\n"
+        cadence: fast-explainer
+      - id: verify-lr
+        type: expect.file
+        at: { afterAction: type-lr }
+        path: main.py
+        contains: "lr = 0.1"
+      - id: rerun
+        type: runtime.run
+        at: { mark: run-2 }
+        timeoutMs: 15000
+      - id: verify-run-2
+        type: expect.output
+        at: { afterAction: rerun }
+        contains: prediction 5.04 loss 4.162
+      - id: pt-w2
+        type: console.point
+        at: { mark: pt-w2 }
+        target: { text: weights 1.4 1.8 }
+      - id: pt-p2
+        type: console.point
+        at: { mark: pt-p2 }
+        target: { text: prediction 5.04 loss 4.162 }
+
+  - id: handover-recap
+    chapter: ကိုယ်တိုင် စမ်းကြည့်ပြီး ပြန်ချုပ်မယ်
+    narration: |-
+      ကဲ၊ အခု ကိုယ်တိုင် စမ်းကြည့်ဖို့ အလှည့် ရောက်ပါပြီ။
+      [[mark:sel-try]] ခဏရပ်ပြီး learning rate ကို သုည ဒသမ ၀၂ နဲ့ တစ်ခေါက်၊ သုည ဒသမ ၀၈ နဲ့ တစ်ခေါက် ပြောင်း Run ကြည့်ပါ။ ဘယ်တန်ဖိုးမှာ ဖြည်းဖြည်း ချဉ်းကပ်ပြီး ဘယ်တန်ဖိုးမှာ ၃ ကို ကျော်ထွက်သွားသလဲ ကြည့်ပါနော်။
+      [[mark:show-recap]] ပြန်ချုပ်ရရင်၊ forward pass က ခန့်မှန်းချက်နဲ့ loss တွက်ပြီး၊ backpropagation က chain rule နဲ့ gradient ရှာပေးပါတယ်။ ပြီးမှ optimizer က weight ကို တကယ်ပြင်ပြီး gradient အဟောင်း ရှင်းပစ်ရတာပါ။
+      [[mark:pt-next]] ခုနက learning rate ကြောင့် loss ၄ ဒသမ ၁၆ အထိ ခုန်တက်သွားပြီနော်။ ဒါဆို တကယ့် training မှာ loss တစ်ချက် ခုန်ရင် ရပ်ပစ်သင့်သလား။ နောက်သင်ခန်းစာမှာ loss မျဉ်း ဖတ်နည်းနဲ့ optimizer တွေကို လေ့လာကြပါမယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၇–၁၈
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=18
+    actions:
+      - id: sel-try
+        type: editor.select
+        at: { mark: sel-try }
+        target:
+          file: main.py
+          text: lr = 0.1
+      - id: show-recap
+        type: slide.show
+        at: { mark: show-recap }
+        slideId: recap
+      - id: pt-takeaway
+        type: slide.point
+        at: { mark: show-recap, offsetMs: 700 }
+        target: { x: 0.45, y: 0.56 }
+      - id: pt-next
+        type: slide.point
+        at: { mark: pt-next }
+        target: { x: 0.25, y: 0.80 }
 checks:
   - type: timing.p95Ms
     max: 300

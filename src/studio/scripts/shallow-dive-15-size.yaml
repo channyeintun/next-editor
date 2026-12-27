@@ -13,9 +13,187 @@ lesson:
         # ၇ ဘီလီယံဆိုတာ ဖိုင်အရွယ်လား
 
         billions = 7
-        for bits in [32, 16, 8, 4]:
-            gb = billions * bits / 8
-            print(bits, "bits", gb, "GB")
+        bits = 16
+        kv_cache_gb = 2.0
+        overhead_gb = 1.5
+        gpu_gb = 16
+
+        weights_gb = billions * bits / 8
+        total_gb = weights_gb + kv_cache_gb + overhead_gb
+
+        print("weights", weights_gb, "GB")
+        print("total", total_gb, "GB")
+        print("fits", total_gb <= gpu_gb)
+  slides:
+    - id: opening
+      contentType: html
+      name: 7B ဆိုတာ ဖိုင်အရွယ် မဟုတ်ပါဘူး
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:7vh;left:8vw;font:700 1.5vw system-ui,sans-serif;letter-spacing:.12em;color:#79f3c4}.title{position:absolute;top:14vh;left:8vw;width:84vw;font-size:3.6vw;line-height:1.45;font-weight:800}.sub{position:absolute;top:29vh;left:8vw;width:84vw;font-size:1.95vw;line-height:1.55;color:#cbd8f7}.card{position:absolute;top:43vh;height:25vh;width:19.5vw;border-radius:1.2vw;padding:2.2vh 1.6vw;border:.22vw solid;background:#162b61}.c1{left:8vw;border-color:#ff7b72}.c2{left:29.5vw;border-color:#ffda49}.c3{left:51vw;border-color:#79f3c4}.c4{left:72.5vw;border-color:#c084fc}.ch{font:800 2.05vw system-ui,sans-serif;margin-bottom:1.2vh}.c1 .ch{color:#ff9b94}.c2 .ch{color:#ffda49}.c3 .ch{color:#79f3c4}.c4 .ch{color:#d8b4fe}.cm{font:800 2.5vw system-ui,sans-serif;color:#fffdf4;margin-bottom:1vh}.cb{font-size:1.5vw;line-height:1.45;color:#dbe6ff}.note{position:absolute;top:74vh;left:8vw;width:84vw;padding:2.1vh 2.4vw;border-radius:1.1vw;background:#122554;border:.18vw solid #3c5ba9;font-size:1.75vw;line-height:1.55;color:#eef3ff}.hl{color:#79f3c4;font-weight:800}.foot{position:absolute;bottom:5.5vh;left:8vw;font:600 1.3vw system-ui,sans-serif;letter-spacing:.08em;color:#9eb3e3}</style><main class="sd"><div class="tag">AI A SHALLOW DIVE &nbsp;·&nbsp; LESSON 15</div><div class="title">“7B” ဆိုတာ 7 GB မဟုတ်ပါဘူး</div><div class="sub">7B = သင်ယူထားတဲ့ Parameter ၇ ဘီလီယံ · ဖိုင်အရွယ်က Precision (တစ်ကိန်း ဘယ်နှဘစ်) ပေါ် မူတည်တယ်</div><div class="card c1"><div class="ch">FP32</div><div class="cm">28 GB</div><div class="cb">တစ်ကိန်း 4 bytes<br>အပြည့် တိကျမှု</div></div><div class="card c2"><div class="ch">FP16 / BF16</div><div class="cm">14 GB</div><div class="cb">တစ်ကိန်း 2 bytes<br>အသုံးအများဆုံး</div></div><div class="card c3"><div class="ch">INT8</div><div class="cm">7 GB</div><div class="cb">တစ်ကိန်း 1 byte<br>Quantization</div></div><div class="card c4"><div class="ch">INT4</div><div class="cm">3.5 GB</div><div class="cb">တစ်ကိန်း 0.5 byte<br>စက်ငယ်ထဲ ဆံ့</div></div><div class="note"><span class="hl">Quantization ချိန်ညှိချက်</span> — ဘစ်လျှော့လေ နေရာသက်သာပြီး မြန်လေ · ဒါပေမဲ့ တိကျမှု အနည်းငယ် လျော့နိုင်လို့ ပြန်စစ်ရမယ်</div><div class="foot">INTRODUCTION TO AI — A SHALLOW DIVE &nbsp;/&nbsp; CHAPTER 15</div></main>'
+    - id: size-tradeoff
+      contentType: html
+      name: Dense vs MoE နဲ့ ကြီးတိုင်း ကောင်းတာ မဟုတ်
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:7vh;left:8vw;font:700 1.5vw system-ui,sans-serif;letter-spacing:.12em;color:#79f3c4}.title{position:absolute;top:13vh;left:8vw;width:84vw;font-size:3.15vw;font-weight:800;line-height:1.45}.row{position:absolute;left:8vw;width:84vw;height:18vh;border-radius:1.2vw;padding:2.2vh 2.5vw;background:#162b61;border-left:.6vw solid}.r1{top:26.5vh;border-color:#79f3c4}.r2{top:48vh;border-color:#ffda49}.r3{top:69.5vh;border-color:#c084fc}.rh{font:800 2vw system-ui,"Noto Sans Myanmar",sans-serif;margin-bottom:1vh}.r1 .rh{color:#79f3c4}.r2 .rh{color:#ffda49}.r3 .rh{color:#d8b4fe}.rb{font-size:1.72vw;line-height:1.5;color:#eef3ff}</style><main class="sd"><div class="tag">CHAPTER 15 &nbsp;·&nbsp; ARCHITECTURE &amp; CHOICE</div><div class="title">Dense · MoE နဲ့ Model အရွယ် ရွေးချယ်ပုံ</div><div class="row r1"><div class="rh">Dense vs MoE (Mixtral 8×7B)</div><div class="rb">Dense က token တိုင်းမှာ Parameter အားလုံး သုံးတယ် · MoE က 46.7B VRAM စားပေမဲ့ တစ်လုံးကို 12.9B ပဲ တွက်လို့ ပိုမြန်တယ်</div></div><div class="row r2"><div class="rh">ကြီးတိုင်း ကောင်းတာ မဟုတ်ပါဘူး</div><div class="rb">Data ကောင်းကောင်းနဲ့ fine-tune ထားတဲ့ 600M model ဟာ အလုပ်တစ်ခုတည်းမှာ ယေဘုယျ 7B ထက် သာပြီး ဖုန်းထဲတောင် ဆံ့နိုင်တယ်</div></div><div class="row r3"><div class="rh">မေးရမယ့် မေးခွန်းအမှန်</div><div class="rb">“ဘယ်ဟာ အကြီးဆုံးလဲ” မမေးဘဲ — “ကိုယ့်အလုပ် · ကိုယ့်စက် · ကိုယ့်ဘတ်ဂျက်နဲ့ ဘယ်ဟာ ကိုက်မလဲ” လို့ မေးပါ</div></div></main>'
+    - id: recap
+      contentType: html
+      name: ပြန်ချုပ်ရရင်
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:10vh;left:8vw;font:700 1.6vw system-ui,sans-serif;letter-spacing:.12em;color:#ffda49}.box{position:absolute;top:22vh;left:8vw;width:84vw;height:40vh;border-radius:1.6vw;background:#162b61;border:.22vw solid #ffda49;padding:4vh 3.5vw;display:flex;flex-direction:column;justify-content:center;gap:2.6vh}.line{font-size:2.35vw;line-height:1.58;font-weight:700}.a{color:#79f3c4}.b{color:#ffda49}.next{position:absolute;top:70vh;left:8vw;width:84vw;padding:2.6vh 2.8vw;border-radius:1.2vw;background:#122554;border:.16vw solid #3c5ba9;font-size:1.85vw;line-height:1.55;color:#d6e2ff}.nl{color:#79f3c4;font-weight:800;margin-right:1vw}</style><main class="sd"><div class="tag">LESSON 15 &nbsp;·&nbsp; TAKEAWAY</div><div class="box"><div class="line"><span class="a">Weight နေရာ</span> — Parameter အရေအတွက် × တစ်ကိန်း byte · Precision လျှော့လေ သေးလေ</div><div class="line"><span class="b">တကယ့် VRAM</span> — Weight + KV Cache + Overhead (Training ဆို Gradient + Optimizer ထပ်ပေါင်း)</div></div><div class="next"><span class="nl">NEXT 16</span>အပိုင်း ၄ စတင်မယ် — ကိုယ့် data နဲ့ model ကို မြန်မာစာ ပိုတတ်အောင် ဘယ်လို ထပ်သင်မလဲ</div></main>'
+  whiteboardAssets:
+    - {
+        id: w-title,
+        kind: text,
+        x: 270,
+        y: 156,
+        width: 800,
+        height: 48,
+        text: "7B FP16 · 16 GB GPU VRAM Stack",
+        strokeColor: "#1e1e1e",
+        fontSize: 36,
+      }
+    - {
+        id: b-weights,
+        kind: rectangle,
+        x: 290,
+        y: 432,
+        width: 380,
+        height: 146,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: t-weights,
+        kind: text,
+        x: 290,
+        y: 486,
+        width: 380,
+        height: 36,
+        align: center,
+        text: "Weights FP16 · 14 GB",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - { id: b-kv, kind: rectangle, x: 290, y: 348, width: 380, height: 84, strokeColor: "#f08c00" }
+    - {
+        id: t-kv,
+        kind: text,
+        x: 290,
+        y: 372,
+        width: 380,
+        height: 36,
+        align: center,
+        text: "KV Cache · 1–4 GB",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - { id: b-act, kind: rectangle, x: 290, y: 268, width: 380, height: 80, strokeColor: "#6741d9" }
+    - {
+        id: t-act,
+        kind: text,
+        x: 290,
+        y: 290,
+        width: 380,
+        height: 36,
+        align: center,
+        text: "Activations + Overhead",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: gpu-limit,
+        kind: rectangle,
+        x: 274,
+        y: 326,
+        width: 412,
+        height: 262,
+        strokeStyle: dashed,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: arr-limit,
+        kind: freedraw,
+        stroke: arrow-left,
+        x: 694,
+        y: 312,
+        width: 52,
+        height: 36,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: t-limit,
+        kind: text,
+        x: 754,
+        y: 312,
+        width: 320,
+        height: 36,
+        text: "16 GB GPU Limit",
+        strokeColor: "#e03131",
+        fontSize: 28,
+      }
+    - {
+        id: t-oom,
+        kind: text,
+        x: 704,
+        y: 236,
+        width: 376,
+        height: 36,
+        text: "OOM! 17.5+ GB > 16 GB",
+        strokeColor: "#e03131",
+        fontSize: 28,
+      }
+    - {
+        id: u-oom,
+        kind: freedraw,
+        stroke: double-underline,
+        x: 704,
+        y: 278,
+        width: 350,
+        height: 14,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: tr-box,
+        kind: rectangle,
+        x: 704,
+        y: 420,
+        width: 376,
+        height: 158,
+        rounded: true,
+        strokeStyle: dashed,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: tr-h,
+        kind: text,
+        x: 704,
+        y: 446,
+        width: 376,
+        height: 36,
+        align: center,
+        text: "Training ဆို ထပ်ပေါင်း",
+        strokeColor: "#2f9e44",
+        fontSize: 28,
+      }
+    - {
+        id: tr-b,
+        kind: text,
+        x: 704,
+        y: 504,
+        width: 376,
+        height: 36,
+        align: center,
+        text: "+ Gradients + Optimizer",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: w-foot,
+        kind: text,
+        x: 270,
+        y: 604,
+        width: 810,
+        height: 36,
+        text: "Total VRAM = Weights + KV Cache + Overhead",
+        strokeColor: "#f08c00",
+        fontSize: 28,
+      }
   pdf:
     asset: Introduction-to-AI-A-Shallow-Dive-MM.pdf
     sha256: 5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c
@@ -31,115 +209,281 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    result:
-      status: success
-      output: |
-        32 bits 28.0 GB
-        16 bits 14.0 GB
-        8 bits 7.0 GB
-        4 bits 3.5 GB
+    results:
+      run:
+        status: success
+        output: |
+          weights 14.0 GB
+          total 17.5 GB
+          fits False
+      rerun:
+        status: success
+        output: |
+          weights 3.5 GB
+          total 7.0 GB
+          fits True
 scenes:
-  - id: page-35
-    chapter: အရေအတွက်နဲ့ ဖိုင်အရွယ်
+  - id: hook
+    chapter: ၇ ဘီလီယံဆိုတာ ဖိုင်အရွယ်လား
     narration: |-
-      Model နာမည်မှာ ၇ ဘီလီယံလို့ ရေးထားရင် ၇ ဂစ်ဂါဘိုက်နဲ့ ဆံ့မလား။ ဒီမှာ သန်းနဲ့ ဘီလီယံက သင်ယူထားတဲ့ ကိန်း အရေအတွက်ကို ပြောတာပါ။ တစ်ကိန်းကို ဘယ်လောက်နေရာပေးသလဲ မသိသေးဘူး။
-      [[mark:p35-2]] ပုံသေ အကျယ်ရှိတဲ့ ဒီနမူနာမှာ အကျယ်ရဲ့ နှစ်ထပ်ကို attention အတွက် ၄ ဆ၊ feed forward အတွက် ၈ ဆလောက် ယူတယ်။ အဲဒါကို အလွှာအရေအတွက်နဲ့ မြှောက်ပြီး embedding ဇယား ထပ်ပေါင်းတယ်။ GPT ၂ အငယ်အတွက် ၁၂၄ သန်း ဝန်းကျင်ပါ။ အကျယ်နှစ်ဆတိုးရင် block အပိုင်း လေးဆနီးပါး တက်မယ်။
-      [[mark:p35-3]] ဇယားထဲက ၇ ဘီလီယံအတန်းကို ဖတ်ပါ။ ၃၂ ဘစ်က တစ်လုံး ၄ bytes မို့ ၂၈ ဂစ်ဂါဘိုက်။ ၁၆ ဘစ်ဆို ၁၄၊ ၈ ဘစ်ဆို ၇၊ ၄ ဘစ်ဆို ၃ ဒသမ ၅ ပါ။ တကယ်တင်ရင် သိမ်းပုံအချက်အလက်နဲ့ cache အတွက်ပါ နေရာချန်ရမယ်။
-      [[mark:p35-4]] Dense model မှာ အလွှာရဲ့ weight အများစုကို သုံးရတယ်။ Expert ရွေးတဲ့ Mixtral ဥပမာမှာ စုစုပေါင်း ၄၆ ဒသမ ၇ ဘီလီယံရှိပြီး တစ်လုံးစာအတွက် ၁၂ ဒသမ ၉ ဘီလီယံလောက်ပဲ သုံးတယ်။ အကုန်တင်ထားဖို့ လိုတဲ့နေရာနဲ့ တစ်လုံးစာ တွက်အားကို ခွဲကြည့်ပါ။ ကိုယ်လုပ်ချင်တဲ့ အလုပ်မှာလည်း model အငယ်နဲ့ အကြီးကို တူညီတဲ့ မေးခွန်းတွေနဲ့ စစ်ပါ။
+      ပြီးခဲ့တဲ့ သင်ခန်းစာမှာ temperature နဲ့ sampling နည်းတွေသုံးပြီး စာလုံးတစ်လုံးချင်း ဘယ်လို ရွေးထုတ်သလဲ ကြည့်ခဲ့ပါပြီ။ အခု open model တွေ ရှာတဲ့အခါ ၇ ဘီလီယံ၊ သန်း ၆၀၀၊ ၇၀ ဘီလီယံ လို့ တွေ့ရပါမယ်။ ၇ ဘီလီယံဆိုတာ ၇ GB ဖိုင်လား။ မဟုတ်ပါဘူးနော်၊ သင်ယူထားတဲ့ parameter အရေအတွက်ကိုပဲ ပြောတာပါ။
+      [[mark:pt-fp32]] ဖိုင်အရွယ်က ကိန်းတစ်လုံးကို precision ဘယ်နှဘစ်နဲ့ သိမ်းသလဲပေါ် မူတည်ပါတယ်။ FP ၃၂ က တစ်ကိန်း ၄ bytes မို့ ၂၈ GB ရှိပါတယ်။
+      [[mark:pt-fp16]] အသုံးအများဆုံး FP ၁၆ ဒါမှမဟုတ် BF ၁၆ ကျတော့ တစ်ကိန်း ၂ bytes မို့ ၁၄ GB ဖြစ်သွားပါပြီ။
+      [[mark:pt-int8]] INT ၈ ဆို တစ်ကိန်း ၁ byte မို့ ၇ GB၊ တစ်ဘိုက်ထဲ နှစ်ကိန်း ထည့်တဲ့ INT ၄ ဆို ၃ ဒသမ ၅ GB အထိ ချုံ့လို့ ရပါတယ်။
+      [[mark:pt-quant]] ဒီလို ဘစ်လျှော့ပြီး ချုံ့သိမ်းတာကို quantization လို့ ခေါ်ပါတယ်။ Memory သက်သာပြီး မြန်လာပေမဲ့ တိကျမှု အနည်းငယ် လျော့နိုင်တဲ့ trade-off ရှိလို့ ချုံ့ပြီးတိုင်း ပြန်စစ်ရပါမယ်။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၅
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=35
     actions:
-      - id: p35-1
-        type: pdf.show
-        at:
-          scene: start
-        page: 1
-        zoom: 2.12
-        x: 0.5
-        y: 0
-      - id: p35-2
-        type: pdf.show
-        at:
-          mark: p35-2
-        page: 1
-        zoom: 2.4
-        x: 0.5
-        y: 0.23
-      - id: p35-3
-        type: pdf.show
-        at:
-          mark: p35-3
-        page: 1
-        zoom: 2.35
-        x: 0.5
-        y: 0.54
-      - id: p35-4
-        type: pdf.show
-        at:
-          mark: p35-4
-        page: 1
-        zoom: 2.12
-        x: 0.5
-        y: 0.9
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
+      - id: show-opening
+        type: slide.show
+        at: { scene: start }
+        slideId: opening
+      - id: pt-fp32
+        type: slide.point
+        at: { mark: pt-fp32 }
+        target: { x: 0.16, y: 0.65 }
+      - id: pt-fp16
+        type: slide.point
+        at: { mark: pt-fp16 }
+        target: { x: 0.38, y: 0.65 }
+      - id: pt-int8
+        type: slide.point
+        at: { mark: pt-int8 }
+        target: { x: 0.78, y: 0.65 }
+      - id: pt-quant
+        type: slide.point
+        at: { mark: pt-quant }
+        target: { x: 0.30, y: 0.85 }
+
+  - id: vram-stack
+    chapter: ၁၄ GB Weight က ၁၆ GB GPU မှာ ဘာလို့ မဆံ့တာလဲ
     narration: |-
-      ဘီလီယံနဲ့ ဂစ်ဂါကို ဆယ်လီစနစ်နဲ့ သုံးပြီး တွက်ကြည့်မယ်။
-      [[mark:focus]] တစ်ဘိုက်မှာ ၈ ဘစ်ပါ။ ၄ ဘစ်ဆိုရင် တစ်ဘိုက်ထဲ ကိန်းဘယ်နှလုံး ဆံ့မလဲ။
-      [[mark:run]] တစ်တန်းလုံးရဲ့ အရွယ်ကို ထုတ်ကြည့်မယ်။
-      [[mark:result]] တစ်ဘိုက် နှစ်လုံးမို့ ၃ ဒသမ ၅ ဂစ်ဂါဘိုက် ရတယ်။ Weight သက်သက်အတွက် သီအိုရီအရ လိုသလောက်ပါ။
+      ဒါဆို ၇ ဘီလီယံ FP ၁၆ က ၁၄ GB ပဲ ရှိရင် ၁၆ GB GPU မှာ ဆံ့ရမှာ မဟုတ်လား။ လက်တွေ့မှာတော့ မဆံ့ဘဲ memory ပြည့်သွားတတ်ပါတယ်။ ဘာကြောင့်လဲ whiteboard ပေါ်မှာ VRAM အလွှာလိုက် ဆွဲကြည့်ရအောင်။
+      [[mark:wb-weights]] အောက်ဆုံး အပြာရောင်အတုံးက FP ၁၆ weight သက်သက် ၁၄ GB ပါ။ ဒီတစ်ခုတည်းနဲ့တင် GPU နေရာ အတော်များများ ယူထားပြီးပါပြီ။
+      [[mark:wb-extra]] တကယ် run လိုက်တာနဲ့ သင်ခန်းစာ ၁၃ က KV cache အတွက် ၁ GB ကနေ ၄ GB လောက် ထပ်တက်လာပါတယ်။ ပြီးတော့ activations နဲ့ runtime overhead အတွက်ပါ ၁ ဒသမ ၅ GB လောက် ထပ်ပေါင်းရပါသေးတယ်။
+      [[mark:wb-limit]] အခု အနီရောင် အစက်မျဉ်းနဲ့ ၁၆ GB GPU မျက်နှာကြက် ချကြည့်ပါ။ အပေါ်အတုံးက ၁၆ GB ဘောင်ကို ကျော်ပြီး ၁၇ ဒသမ ၅ GB ကျော်သွားတာမို့ out of memory ဖြစ်သွားတာပါ။
+      [[mark:wb-train]] ဒါက inference သက်သက်ပဲ ရှိပါသေးတယ်နော်။ ညာဘက် အစိမ်းရောင် ဘောင်ထဲကလို training လုပ်မယ်ဆိုရင် gradients နဲ့ optimizer state တွေပါ အပေါ်ကနေ ထပ်ပေါင်းရဦးမှာမို့ weight တစ်ခုတည်းကြည့်ပြီး မဆုံးဖြတ်ပါနဲ့။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၅
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=35
     actions:
-      - id: close
+      - id: close-opening
+        type: slide.close
+        at: { scene: start }
+      - id: open-board
+        type: whiteboard.apply
+        at: { scene: start }
+        open: true
+        clear: true
+        upsertIds: [w-title]
+      - id: draw-weights
+        type: whiteboard.apply
+        at: { mark: wb-weights }
+        upsertIds: [b-weights, t-weights]
+        drawMs: 900
+      - id: draw-extra
+        type: whiteboard.apply
+        at: { mark: wb-extra }
+        upsertIds: [b-kv, t-kv, b-act, t-act]
+        drawMs: 1600
+      - id: draw-limit
+        type: whiteboard.apply
+        at: { mark: wb-limit }
+        upsertIds: [gpu-limit, arr-limit, t-limit, t-oom, u-oom]
+        drawMs: 1800
+      - id: draw-train
+        type: whiteboard.apply
+        at: { mark: wb-train }
+        upsertIds: [tr-box, tr-h, tr-b, w-foot]
+        drawMs: 1600
+      - id: point-kv
+        type: whiteboard.point
+        at: { afterAction: draw-train }
+        target: { assetId: b-kv }
+
+  - id: book-scale-moe
+    chapter: Parameter တွေ ဘယ်ကလာပြီး Dense နဲ့ MoE ဘယ်လိုကွာလဲ
+    narration: |-
+      စာအုပ် စာမျက်နှာ ၃၅ ကို ခဏ ဖွင့်ကြည့်ရအောင်။ Decoder-only model မှာ parameter အများစုက Transformer block ထဲက attention နဲ့ feed-forward matrix တွေ၊ ပြီးတော့ vocabulary embedding ဇယားမှာ ရှိပါတယ်။ ဥပမာ GPT ၂ အငယ်မှာ သန်း ၁၂၄ ဝန်းကျင် ရှိတာ တွေ့ရပါမယ်။
+      [[mark:scale-rule]] မှတ်ထားသင့်တာက hidden size ကို နှစ်ဆ တိုးရင် matrix တွေက အလျားရော အနံပါ နှစ်ဆစီ ကြီးသွားလို့ နှစ် မြှောက် နှစ် ဆိုပြီး parameter ၄ ဆ ခုန်တက်ပါတယ်။ Layer အရေအတွက် နှစ်ဆတိုးရင်တော့ နှစ်ဆပဲ တိုးပြီး၊ attention head ခွဲတာကတော့ parameter မပြောင်းပါဘူး။
+      [[mark:pdf-moe]] အောက်က Dense နဲ့ MoE ကို ဆင်းကြည့်ရအောင်။ ပုံမှန် Dense model က token တိုင်းမှာ parameter အားလုံးကို အပြည့် သုံးပြီး တွက်ပါတယ်။ MoE မှာတော့ total parameters နဲ့ active parameters မတူတော့ပါဘူး။ Mixtral မှာ စုစုပေါင်း ၄၆ ဒသမ ၇ ဘီလီယံ ရှိပေမဲ့ token တစ်လုံးကို ၁၂ ဒသမ ၉ ဘီလီယံပဲ တွက်တာမို့ VRAM က ၄၆ ဒသမ ၇ ဘီလီယံစာ လိုပြီး၊ အမြန်နှုန်းကတော့ ၁၂ ဒသမ ၉ ဘီလီယံ model လောက် မြန်သွားပါတယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၅
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=35
+    actions:
+      - id: close-board
+        type: whiteboard.apply
+        at: { scene: start }
+        open: false
+      - id: show-p35-top
+        type: pdf.show
+        at: { scene: start }
+        page: 1
+        zoom: 2.05
+        x: 0.5
+        y: 0.16
+      - id: show-p35-bot
+        type: pdf.show
+        at: { mark: pdf-moe }
+        page: 1
+        zoom: 2.05
+        x: 0.5
+        y: 0.78
+
+  - id: bigger-isnt-better
+    chapter: ကြီးတိုင်း ကောင်းတာ မဟုတ်ပါဘူး
+    narration: |-
+      ဒါဆို model တစ်ခု ရွေးတော့မယ်ဆို အချက်သုံးချက်ကို တွဲစဉ်းစားကြည့်ရအောင်။
+      [[mark:pt-moe]] ပထမ၊ Dense နဲ့ MoE ကို ခွဲမြင်ပါ။ MoE က မြန်ပေမဲ့ VRAM တွက်ရင် active parameters မဟုတ်ဘဲ စုစုပေါင်း total parameters အားလုံး တင်ရမယ်ဆိုတာ မမေ့ပါနဲ့။
+      [[mark:pt-small]] ဒုတိယ၊ ကြီးတိုင်း ကောင်းတာ မဟုတ်ပါဘူး။ Model ကြီးလေ memory ပိုစားပြီး ပိုနှေး၊ ပိုဈေးကြီးပါတယ်။ အလုပ်တစ်ခုတည်းအတွက် data ကောင်းကောင်းနဲ့ fine-tune ထားတဲ့ သန်း ၆၀၀ model ငယ်လေးဟာ ယေဘုယျ ၇ ဘီလီယံထက် သာနိုင်ပြီး ဖုန်းထဲမှာပါ မြန်မြန် run နိုင်ပါတယ်။
+      [[mark:pt-ask]] ဒါကြောင့် ဘယ်ဟာ အကြီးဆုံးလဲ မမေးဘဲ၊ ကိုယ့်အလုပ်၊ ကိုယ့်စက်၊ ကိုယ့်ဘတ်ဂျက်နဲ့ ဘယ်ဟာ ကိုက်မလဲလို့ မေးပါနော်။ ကဲ၊ ၁၆ GB GPU မှာ ၇ ဘီလီယံ ဆံ့မဆံ့ Python နဲ့ တွက်ကြည့်ရအောင်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၅
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=35
+    actions:
+      - id: close-pdf
         type: pdf.close
-        at:
-          scene: start
-      - id: focus
+        at: { scene: start }
+      - id: show-tradeoff
+        type: slide.show
+        at: { scene: start }
+        slideId: size-tradeoff
+      - id: pt-moe
+        type: slide.point
+        at: { mark: pt-moe }
+        target: { x: 0.22, y: 0.42 }
+      - id: pt-small
+        type: slide.point
+        at: { mark: pt-small }
+        target: { x: 0.22, y: 0.63 }
+      - id: pt-ask
+        type: slide.point
+        at: { mark: pt-ask }
+        target: { x: 0.22, y: 0.84 }
+
+  - id: code-run1
+    chapter: Python နဲ့ စုစုပေါင်း VRAM တွက်ကြည့်မယ်
+    narration: |-
+      ဒီ Python ဖိုင်ထဲမှာ ၇ ဘီလီယံ model ကို ၁၆ ဘစ်နဲ့ တင်မယ်လို့ ထားပြီး၊ ၁၆ GB GPU ပေါ်မှာ ဆံ့မဆံ့ တွက်ပြထားပါတယ်။
+      [[mark:sel-total]] ဒီကြောင်းကို ကြည့်ပါနော်။ Weight အရွယ်သက်သက် မဟုတ်ဘဲ၊ KV cache ၂ GB နဲ့ runtime overhead ၁ ဒသမ ၅ GB ကိုပါ ပေါင်းပြီး စုစုပေါင်း VRAM ကို တွက်ထားတာပါ။ Weight က ၁၄ GB ဆိုတော့ အဲဒီနှစ်ခု ထပ်ပေါင်းလိုက်ရင် ၁၆ GB GPU ထဲ ဆံ့ဦးမလား၊ True ထွက်မလား False ထွက်မလား ကြိုခန့်မှန်းကြည့်ပါ။
+      [[mark:run-1]] Run နှိပ်ပြီး ရလဒ် သုံးကြောင်းလုံးကို စစ်ကြည့်ရအောင်။
+      [[mark:pt-w1]] ပထမကြောင်းမှာ weight သက်သက်က ၁၄ GB ပါ။
+      [[mark:pt-t1]] ဒုတိယကြောင်းမှာ KV cache နဲ့ overhead ပါ ပေါင်းလိုက်တော့ စုစုပေါင်း ၁၇ ဒသမ ၅ GB ဖြစ်သွားပါပြီ။
+      [[mark:pt-f1]] ဒါကြောင့် နောက်ဆုံးကြောင်းမှာ fits က False ထွက်သွားတာ တွေ့ရပါမယ်။ Weight က ၁၄ GB ပဲမို့ ၁၆ GB GPU မှာ ဆံ့မယ်လို့ ထင်ရပေမဲ့၊ တကယ် run လိုက်ရင် ၁ ဒသမ ၅ GB လောက် ကျော်ပြီး မဆံ့တော့တာပါ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၅
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=35
+    actions:
+      - id: close-tradeoff
+        type: slide.close
+        at: { scene: start }
+      - id: sel-total
         type: editor.select
-        at:
-          mark: focus
+        at: { mark: sel-total }
         target:
           file: main.py
-          text: billions * bits / 8
+          text: weights_gb + kv_cache_gb + overhead_gb
       - id: run
         type: runtime.run
-        at:
-          mark: run
+        at: { mark: run-1 }
         timeoutMs: 15000
-      - id: verify
+      - id: verify-run-1
         type: expect.output
-        at:
-          afterAction: run
-        contains: 4 bits 3.5 GB
-      - id: result
+        at: { afterAction: run }
+        contains: fits False
+      - id: pt-w1
         type: console.point
-        at:
-          mark: result
-        target:
-          text: 4 bits 3.5 GB
-  - id: practice
-    chapter: ကိုယ်တိုင် ပြောင်းစမ်းပါ
+        at: { mark: pt-w1 }
+        target: { text: weights 14.0 GB }
+      - id: pt-t1
+        type: console.point
+        at: { mark: pt-t1 }
+        target: { text: total 17.5 GB }
+      - id: pt-f1
+        type: console.point
+        at: { mark: pt-f1 }
+        target: { text: fits False }
+
+  - id: code-run2
+    chapter: ၄ ဘစ် Quantization နဲ့ ပြန်စမ်းမယ်
     narration: |-
-      ခဏရပ်ပြီး ၇ အစား ၇၀ ထည့်စမ်းပါ။ ၄ ဘစ်နဲ့ ၂၄ ဂစ်ဂါဘိုက်ထဲ ဆံ့မလား။
-      [[mark:answer]] ၃၅ ဂစ်ဂါဘိုက် ဖြစ်လို့ မဆံ့ဘူး။ Model တစ်ခုကို တင်မယ်ဆို အရေအတွက်နဲ့ တစ်လုံးစာ ဘစ်ကို အရင်တွဲကြည့်ပါ။
+      ဒါဆို စက်မလဲဘဲ ဒီ ၁၆ GB GPU ပေါ်မှာပဲ ဆံ့အောင် ဘယ်လို လုပ်မလဲ။ ခုနက ပြောခဲ့တဲ့ quantization ကို သုံးပြီး precision ကို ၁၆ ဘစ်ကနေ ၄ ဘစ်ဆီ လျှော့ကြည့်ရအောင်။
+      [[mark:type-bits]] ဒီမှာ bits ကို ၄ လို့ ပြောင်းထည့်လိုက်ပါမယ်။ ၁၆ ဘစ်ကနေ ၄ ဘစ် ဖြစ်သွားတော့ ကိန်းတစ်လုံးစာ နေရာက လေးပုံတစ်ပုံအထိ သေးသွားမှာပါ။ တစ်ဘိုက်ထဲမှာ ကိန်းနှစ်လုံး ဆံ့သွားပြီဆိုတော့၊ အခု စုစုပေါင်း VRAM ဘယ်လောက်အထိ ကျသွားမယ် ထင်သလဲ။
+      [[mark:run-2]] Run နှိပ်ပြီး ချက်ချင်း ပြန်စစ်ကြည့်ရအောင်။
+      [[mark:pt-w2]] ပထမကြောင်းကို ကြည့်ပါ၊ weight က ၁၄ GB ကနေ ၃ ဒသမ ၅ GB အထိ လေးဆ လျော့ကျသွားပါပြီ။
+      [[mark:pt-t2]] KV cache နဲ့ overhead ကိုပါ ပေါင်းလိုက်တော့ စုစုပေါင်း ၇ GB ပဲ ရှိတော့တာပါ။
+      [[mark:pt-f2]] ဒါကြောင့် fits က True ဖြစ်သွားပြီး ၁၆ GB GPU ထဲမှာ နေရာ အများကြီးတောင် ပိုကျန်နေပါပြီ။ အဲဒီ ပိုနေတဲ့ နေရာကို စကားအရှည်ကြီး ပြောဖို့ context ပိုရှည်တဲ့ KV cache အတွက် သုံးနိုင်သွားပြီပေါ့။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၅
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=35
     actions:
-      - id: expand
+      - id: collapse-for-quant
         type: runtime.collapseDock
-        at:
-          scene: start
-      - id: change
+        at: { scene: start }
+      - id: type-bits
+        type: editor.type
+        at: { mark: type-bits }
+        target:
+          file: main.py
+          after: "bits = 16\n"
+        text: "bits = 4\n"
+        cadence: fast-explainer
+      - id: verify-bits
+        type: expect.file
+        at: { afterAction: type-bits }
+        path: main.py
+        contains: "bits = 4"
+      - id: rerun
+        type: runtime.run
+        at: { mark: run-2 }
+        timeoutMs: 15000
+      - id: verify-run-2
+        type: expect.output
+        at: { afterAction: rerun }
+        contains: fits True
+      - id: pt-w2
+        type: console.point
+        at: { mark: pt-w2 }
+        target: { text: weights 3.5 GB }
+      - id: pt-t2
+        type: console.point
+        at: { mark: pt-t2 }
+        target: { text: total 7.0 GB }
+      - id: pt-f2
+        type: console.point
+        at: { mark: pt-f2 }
+        target: { text: fits True }
+
+  - id: handover-recap
+    chapter: ကိုယ်တိုင် စမ်းကြည့်ပြီး ပြန်ချုပ်မယ်
+    narration: |-
+      ကဲ၊ အခုတော့ ကိုယ်တိုင် ပြောင်းစမ်းကြည့်ဖို့ အလှည့် ရောက်ပါပြီ။
+      [[mark:sel-try]] သင်ခန်းစာကို ခဏရပ်ပြီး ဒီ billions နေရာမှာ ၇ အစား ၇၀ လို့ ပြောင်း၊ gpu ကိုလည်း ၂၄ GB လို့ ပြင်ပြီး ၄ ဘစ်အတိုင်း Run နှိပ်ကြည့်ပါ။ ၇၀ ဘီလီယံ model ကြီးကို ၄ ဘစ်အထိ ချုံ့ထားတာတောင် ၂၄ GB GPU ထဲ ဆံ့ပါ့မလား၊ weight သက်သက်က ဘယ်လောက် ဖြစ်သွားမလဲ ကိုယ်တိုင် ကြည့်ကြည့်ပါနော်။
+      [[mark:show-recap]] ဒီနေ့ သင်ခန်းစာကို ပြန်ချုပ်ရရင်၊ ၇ ဘီလီယံဆိုတာ parameter အရေအတွက် ဖြစ်ပြီး၊ weight နေရာက parameter နဲ့ precision ဘစ်အရေအတွက်ပေါ် မူတည်ပါတယ်။ တကယ့် VRAM မှာတော့ KV cache နဲ့ overhead၊ training ဆို gradient နဲ့ optimizer ပါ ထပ်ပေါင်းရတာပါ။
+      [[mark:pt-next]] အခု အပိုင်း ၃ ပြီးသွားပြီဆိုတော့ ဘာသာစကား model တစ်ခု အတွင်းမှာ ဘယ်လို အလုပ်လုပ်သလဲ အပြည့်အစုံ မြင်သွားပါပြီ။ နောက်သင်ခန်းစာ ၁၆ ကနေ စ ပြီး အပိုင်း ၄ ကို ကူးကာ ကိုယ့် data နဲ့ model ကို မြန်မာစာ ပိုတတ်အောင် ဘယ်လို ထပ်သင်မလဲဆိုတာ လေ့လာကြပါမယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၅
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=35
+    actions:
+      - id: sel-try
         type: editor.select
-        at:
-          afterAction: expand
+        at: { mark: sel-try }
         target:
           file: main.py
           text: billions = 7
+      - id: show-recap
+        type: slide.show
+        at: { mark: show-recap }
+        slideId: recap
+      - id: pt-takeaway
+        type: slide.point
+        at: { mark: show-recap, offsetMs: 700 }
+        target: { x: 0.45, y: 0.57 }
+      - id: pt-next
+        type: slide.point
+        at: { mark: pt-next }
+        target: { x: 0.25, y: 0.80 }
 checks:
   - type: timing.p95Ms
     max: 300

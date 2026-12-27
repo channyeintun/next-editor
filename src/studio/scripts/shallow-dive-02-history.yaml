@@ -17,6 +17,194 @@ lesson:
         gap = runner_up - alexnet
         print("points", round(gap, 1))
         print("relative %", round(100 * gap / runner_up, 1))
+  slides:
+    - id: opening
+      contentType: html
+      name: စိတ်ကူးဟောင်းတွေ ဘာလို့ အခုမှ အလုပ်ဖြစ်လာတာလဲ
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:9vh;left:8vw;font:700 1.6vw system-ui,sans-serif;letter-spacing:.12em;color:#79f3c4}.title{position:absolute;top:20vh;left:8vw;width:84vw;font-size:3.9vw;line-height:1.55;font-weight:800}.sub{position:absolute;top:41vh;left:8vw;width:84vw;font-size:1.95vw;line-height:1.6;color:#cbd8f7}.card{position:absolute;top:56vh;height:22vh;width:39vw;border-radius:1.4vw;padding:2.3vh 2.4vw;border:.22vw solid}.c1{left:8vw;background:#162d68;border-color:#79f3c4}.c2{left:53vw;background:#1b2c5c;border-color:#ffda49}.ch{font:800 2.15vw system-ui,"Noto Sans Myanmar",sans-serif;margin-bottom:1.1vh}.c1 .ch{color:#79f3c4}.c2 .ch{color:#ffda49}.cb{font-size:1.78vw;line-height:1.55;color:#f4f7ff}.foot{position:absolute;bottom:7vh;left:8vw;font:600 1.35vw system-ui,sans-serif;letter-spacing:.08em;color:#9eb3e3}</style><main class="sd"><div class="tag">AI A SHALLOW DIVE &nbsp;·&nbsp; LESSON 02</div><div class="title">စိတ်ကူးဟောင်းတွေ ဘာလို့<br>အခုမှ အလုပ်ဖြစ်လာတာလဲ</div><div class="sub">၁၉၅၀ ကနေ ၁၉၈၆ အထိ သင်ယူတဲ့ စိတ်ကူးတွေ ရှိနေခဲ့ပြီးသား — ဘာလို့ ဆယ်စုနှစ်တွေ ကြာမှ ChatGPT ပေါ်လာတာလဲ</div><div class="card c1"><div class="ch">၁၉၅၀ – ၁၉၈၆ · အစောပိုင်းခေတ်</div><div class="cb">Perceptron · Expert Systems · Backpropagation ပေါ်ခဲ့ပေမဲ့ AI Winter ကြုံ</div></div><div class="card c2"><div class="ch">၂၀၁၂ – ယနေ့ · Deep Learning ခေတ်</div><div class="cb">AlexNet · Word2Vec · Transformer · ChatGPT ကနေ Reasoning Model ဆီ</div></div><div class="foot">INTRODUCTION TO AI — A SHALLOW DIVE &nbsp;/&nbsp; CHAPTER 02</div></main>'
+    - id: modern-wave
+      contentType: html
+      name: ၂၀၁၂ ကနေ ယနေ့အထိ အပြောင်းအလဲ လှိုင်းကြီး
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:7vh;left:8vw;font:700 1.5vw system-ui,sans-serif;letter-spacing:.12em;color:#79f3c4}.title{position:absolute;top:13vh;left:8vw;width:84vw;font-size:3.1vw;font-weight:800;line-height:1.45}.row{position:absolute;left:8vw;width:84vw;height:18vh;border-radius:1.2vw;padding:2.1vh 2.5vw;background:#162b61;border-left:.6vw solid}.r1{top:27vh;border-color:#79f3c4}.r2{top:49vh;border-color:#ffda49}.r3{top:71vh;border-color:#c084fc}.rh{font:800 1.95vw system-ui,"Noto Sans Myanmar",sans-serif;margin-bottom:.9vh}.r1 .rh{color:#79f3c4}.r2 .rh{color:#ffda49}.r3 .rh{color:#d8b4fe}.rb{font-size:1.72vw;line-height:1.5;color:#eef3ff}</style><main class="sd"><div class="tag">CHAPTER 02 &nbsp;·&nbsp; DEEP LEARNING WAVE</div><div class="title">၂၀၁၂ ကနေ ယနေ့အထိ ခုန်ပျံတိုးတက်လာပုံ</div><div class="row r1"><div class="rh">2012 AlexNet · 2013 Word2Vec</div><div class="rb">GPU နှစ်လုံးနဲ့ ImageNet ပြိုင်ပွဲကို အပြတ်နိုင် · စကားလုံးတွေကို အဓိပ္ပာယ်ပါတဲ့ Vector ပြောင်း</div></div><div class="row r2"><div class="rh">2017 Transformer · 2018 BERT &amp; GPT</div><div class="rb">ဝါကျတစ်ခုလုံးကို တစ်ပြိုင်နက် တွက်နိုင် · စာအများကြီးနဲ့ Pretrain ပြီးမှ Fine-tune လုပ်</div></div><div class="row r3"><div class="rh">2022 ChatGPT · Multimodal &amp; Reasoning</div><div class="rb">လူတိုင်း စကားပြောသုံးလာ · စာ ပုံ အသံ တွဲနားလည်ပြီး အဆင့်ဆင့် တွေးဖြေတဲ့ Model တွေ</div></div></main>'
+    - id: recap
+      contentType: html
+      name: ပြန်ချုပ်ရရင်
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:10vh;left:8vw;font:700 1.6vw system-ui,sans-serif;letter-spacing:.12em;color:#ffda49}.box{position:absolute;top:22vh;left:8vw;width:84vw;height:40vh;border-radius:1.6vw;background:#162b61;border:.22vw solid #ffda49;padding:4vh 3.5vw;display:flex;flex-direction:column;justify-content:center;gap:2.6vh}.line{font-size:2.45vw;line-height:1.6;font-weight:700}.a{color:#79f3c4}.b{color:#ffda49}.next{position:absolute;top:70vh;left:8vw;width:84vw;padding:2.6vh 2.8vw;border-radius:1.2vw;background:#122554;border:.16vw solid #3c5ba9;font-size:1.85vw;line-height:1.55;color:#d6e2ff}.nl{color:#79f3c4;font-weight:800;margin-right:1vw}</style><main class="sd"><div class="tag">LESSON 02 &nbsp;·&nbsp; TAKEAWAY</div><div class="box"><div class="line"><span class="a">စိတ်ကူးတစ်ခုတည်းနဲ့ မလုံလောက်</span> — Data · GPU · Algorithm · Open-source ဆုံမှ အလုပ်ဖြစ်လာ</div><div class="line"><span class="b">Transformer (2017)</span> — GPU ပေါ် တစ်ပြိုင်နက် တွက်နိုင်လို့ ယနေ့ LLM တွေရဲ့ အခြေခံဖြစ်လာ</div></div><div class="next"><span class="nl">NEXT 03</span>AI · ML · Deep Learning · LLM တွေ ဘယ်လိုကွာလဲ — အသံဖတ်ပေးတဲ့ AI တိုင်းက LLM လား</div></main>'
+  whiteboardAssets:
+    - {
+        id: h-title,
+        kind: text,
+        x: 270,
+        y: 156,
+        width: 800,
+        height: 48,
+        text: "4 Pillars Behind the AI Breakthrough",
+        strokeColor: "#1e1e1e",
+        fontSize: 36,
+      }
+    - {
+        id: p1-box,
+        kind: rectangle,
+        x: 270,
+        y: 224,
+        width: 440,
+        height: 74,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: p1-txt,
+        kind: text,
+        x: 270,
+        y: 243,
+        width: 440,
+        height: 36,
+        align: center,
+        text: "Data · ImageNet 14M+",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: p2-box,
+        kind: rectangle,
+        x: 270,
+        y: 312,
+        width: 440,
+        height: 74,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: p2-txt,
+        kind: text,
+        x: 270,
+        y: 331,
+        width: 440,
+        height: 36,
+        align: center,
+        text: "GPU · Parallel Compute",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: p3-box,
+        kind: rectangle,
+        x: 270,
+        y: 400,
+        width: 440,
+        height: 74,
+        rounded: true,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: p3-txt,
+        kind: text,
+        x: 270,
+        y: 419,
+        width: 440,
+        height: 36,
+        align: center,
+        text: "ReLU / Residual / Trans",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: p4-box,
+        kind: rectangle,
+        x: 270,
+        y: 488,
+        width: 440,
+        height: 74,
+        rounded: true,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: p4-txt,
+        kind: text,
+        x: 270,
+        y: 507,
+        width: 440,
+        height: 36,
+        align: center,
+        text: "Open · PyTorch / HF / arXiv",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: p-brace,
+        kind: freedraw,
+        stroke: brace-right,
+        x: 722,
+        y: 230,
+        width: 34,
+        height: 326,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: p-arr,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 762,
+        y: 375,
+        width: 54,
+        height: 36,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: out-box,
+        kind: rectangle,
+        x: 824,
+        y: 332,
+        width: 256,
+        height: 122,
+        rounded: true,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: out-txt1,
+        kind: text,
+        x: 824,
+        y: 356,
+        width: 256,
+        height: 36,
+        align: center,
+        text: "Breakthrough",
+        strokeColor: "#e03131",
+        fontSize: 28,
+      }
+    - {
+        id: out-txt2,
+        kind: text,
+        x: 824,
+        y: 400,
+        width: 256,
+        height: 36,
+        align: center,
+        text: "Deep Learning",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: out-under,
+        kind: freedraw,
+        stroke: double-underline,
+        x: 844,
+        y: 462,
+        width: 216,
+        height: 14,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: h-note,
+        kind: text,
+        x: 270,
+        y: 590,
+        width: 810,
+        height: 36,
+        text: "လေးချက် ဆုံမှ စိတ်ကူးဟောင်းတွေ တကယ် အလုပ်ဖြစ်လာ",
+        strokeColor: "#f08c00",
+        fontSize: 28,
+      }
   pdf:
     asset: Introduction-to-AI-A-Shallow-Dive-MM.pdf
     sha256: 5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c
@@ -32,138 +220,271 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    result:
-      status: success
-      output: |
-        points 10.9
-        relative % 41.6
+    results:
+      run:
+        status: success
+        output: |
+          points 10.9
+          relative % 41.6
+      rerun:
+        status: success
+        output: |
+          points 13.1
+          relative % 50.0
 scenes:
-  - id: page-5
-    chapter: စည်းမျဉ်းနဲ့ သင်ယူမှု
+  - id: hook
+    chapter: စိတ်ကူးဟောင်းတွေ ဘာလို့ အခုမှ အလုပ်ဖြစ်လာလဲ
     narration: |-
-      လွန်ခဲ့တဲ့ ဆယ်စုနှစ်တွေကတည်းက သင်ယူနိုင်တဲ့ စက်ရှိခဲ့ရင် ဘာလို့ အဲဒီတုန်းက စာပြန်ဖြေပေးတဲ့ စက်ကို မသုံးနိုင်ခဲ့တာလဲ။ အချိန်မျဉ်းရဲ့ ဘယ်ဘက်ကနေ စကြည့်မယ်။ ၁၉၅၀ မှာ Turing က စာနဲ့စကားပြောရင်း စက်နဲ့လူကို ခွဲနိုင်မလားလို့ မေးခဲ့တယ်။ ၁၉၅၆ Dartmouth အလုပ်ရုံဆွေးနွေးပွဲနဲ့ AI ဆိုတဲ့ နယ်ပယ် ပေါ်လာတယ်။
-      [[mark:p5-2]] ၁၉၅၈ က perceptron ဟာ ဥပမာတွေကြည့်ပြီး weight ပြင်နိုင်တယ်။ တစ်လွှာတည်းနဲ့ ခွဲမရတဲ့ ပုံစံတွေ ရှိတယ်။ Expert system တွေမှာတော့ ပညာရှင်တစ်ယောက် ဆုံးဖြတ်ပုံကို အခြေအနေလိုက် စည်းမျဉ်းရေးသွင်းရတယ်။ မမြင်ဖူးတဲ့ ကိစ္စတစ်ခု ကြုံတိုင်း လူက ထပ်ဖြည့်ရတာပေါ့။
-      [[mark:p5-3]] မျှော်မှန်းသလောက် မဖြစ်တော့ ရန်ပုံငွေကျပြီး သုတေသနနှေးသွားတဲ့ AI winter နှစ်ကြိမ်ကို ကြည့်ပါ။ ၁၉၈၆ မှာ အလွှာတွေအလိုက် အမှားကို နောက်ပြန်တွက်တဲ့ backpropagation လူသိများလာတယ်။ ဒါပေမဲ့ လေ့ကျင့်ဖို့ ဥပမာအများကြီးနဲ့ တွက်အား လိုနေတုန်းပဲ။
-    sources:
-      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၅
-        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=5
-    actions:
-      - id: p5-1
-        type: pdf.show
-        at:
-          scene: start
-        page: 1
-        zoom: 2.12
-        x: 0.5
-        y: 0
-      - id: p5-2
-        type: pdf.show
-        at:
-          mark: p5-2
-        page: 1
-        zoom: 2.12
-        x: 0.5
-        y: 0.47
-      - id: p5-3
-        type: pdf.show
-        at:
-          mark: p5-3
-        page: 1
-        zoom: 2.12
-        x: 0.5
-        y: 1
-  - id: page-6
-    chapter: ပုံခွဲတာကနေ စာဆက်တာဆီ
-    narration: |-
-      ၂၀၁၂ မှာ ပုံအများကြီးကို အမည်တပ်ထားတဲ့ ImageNet နဲ့ GPU နှစ်လုံးပေါ် လေ့ကျင့်တဲ့ AlexNet ဆုံကြတယ်။ တစ်ပြိုင်နက် တွက်နိုင်တော့ ပုံထဲက ပုံစံတွေကို အလွှာအများကြီးနဲ့ သင်နိုင်လာတယ်။ ၂၀၁၃ မှာ Word2Vec က ဆင်တူတဲ့ နေရာတွေမှာ တွေ့ရတဲ့ စကားလုံးတွေကို ဦးတည်ရာ နီးတဲ့ vector တွေအဖြစ် သင်ပြတယ်။
-      [[mark:p6-2]] ၂၀၁၇ မှာ Transformer ပေါ်လာတော့ စာလုံးတွေကြား ဆက်နွှယ်ပုံကို လေ့ကျင့်ချိန်မှာ တစ်ပြိုင်နက် တွက်နိုင်လာတယ်။ BERT နဲ့ GPT တို့မှာ စာအများကြီးနဲ့ အရင်သင်ပြီးမှ ကိုယ်လိုတဲ့အလုပ်ကို ထပ်သင်ပေးကြတယ်။ ၂၀၂၂ မှာ ChatGPT ကနေ လူအများ စကားပြောသုံးလာကြတယ်။ နောက်ပိုင်း စာနဲ့ပုံတွဲဖတ်တာ၊ အဆင့်ဆင့် စဉ်းစားရတဲ့ ပုစ္ဆာတွေ ဖြေတာအထိ ကျယ်လာတယ်။
-      [[mark:p6-3]] ဒီဇယားက နောက်ဆုံးအချက်လည်း အရေးကြီးတယ်။ စာတမ်းတွေ ဖတ်နိုင်ပြီး PyTorch လို ကိရိယာတွေ၊ Hugging Face ပေါ်က model တွေကို မျှဝေသုံးနိုင်ရင် အရင်ရလဒ်ပေါ်ကနေ ဆက်စမ်းနိုင်တယ်။ Data၊ GPU၊ နည်းလမ်းနဲ့ သုတေသန မျှဝေမှုဆိုတဲ့ လေးချက် အချင်းချင်း အားဖြည့်ကြတယ်။
-    sources:
-      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၆
-        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=6
-    actions:
-      - id: p6-1
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-        zoom: 2.12
-        x: 0.5
-        y: 0.1
-      - id: p6-2
-        type: pdf.show
-        at:
-          mark: p6-2
-        page: 2
-        zoom: 2.12
-        x: 0.5
-        y: 0.49
-      - id: p6-3
-        type: pdf.show
-        at:
-          mark: p6-3
-        page: 2
-        zoom: 2.12
-        x: 0.5
-        y: 0.94
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: |-
-      အပြောင်းအလဲ ဘယ်လောက်ကြီးလဲဆိုတာ ImageNet ပြိုင်ပွဲရဲ့ အမှားနှုန်းနှစ်ခုနဲ့ တိုင်းကြည့်မယ်။
-      [[mark:focus]] ဒုတိယနေရာက ၂၆ ဒသမ ၂ ရာခိုင်နှုန်း၊ AlexNet က ၁၅ ဒသမ ၃ ပါ။ နှစ်ခုနုတ်ရင် ၁၀ ဒသမ ၉ မှတ် ကွာတယ်။ ဒုတိယရဲ့ အမှားတွေကို အခြေခံပြီး တွက်ရင် ဘယ်နှရာခိုင်နှုန်း လျော့တာလဲ။
-      [[mark:run]] ကွာတဲ့ပမာဏကို မူလနှုန်းနဲ့ စားကြည့်မယ်။
-      [[mark:result]] ၄၁ ဒသမ ၆ ရာခိုင်နှုန်းလောက် လျော့တယ်။ ၁၀ ဒသမ ၉ မှတ် ကွာတယ်ဆိုတာနဲ့ တူညီတဲ့ ရလဒ်ကို အမြင်နှစ်မျိုးနဲ့ ပြထားတာပါ။
+      ပြီးခဲ့တဲ့ သင်ခန်းစာမှာ စည်းမျဉ်းရေးတာနဲ့ ဥပမာကနေ သင်တာ ဘယ်လို ကွာသလဲ မြင်ခဲ့ရပါပြီ။ ဒါပေမဲ့ ၁၉၅၀ ကနေ ၁၉၈၆ အတွင်းမှာကတည်းက သင်ယူတဲ့ စိတ်ကူးတွေ ရှိနေခဲ့တာဆိုရင်၊ ဘာလို့ ChatGPT လို AI တွေက ဆယ်စုနှစ်တွေ ကြာမှ ပေါ်လာတာလဲ။
+      [[mark:pt-early]] ဒီသမိုင်းကို နှစ်ပိုင်း ခွဲကြည့်ရင် ရှင်းပါတယ်။ ပထမပိုင်းက ၁၉၅၀ ကနေ ၁၉၈၆ အထိ စိတ်ကူးကောင်းတွေ ပေါ်ခဲ့ပေမဲ့ AI winter တွေနဲ့ ရပ်တန့်ခဲ့တဲ့ အစောပိုင်းခေတ်ပါ။
+      [[mark:pt-modern]] ဒုတိယပိုင်းက ၂၀၁၂ ကနေ ယနေ့အထိ Deep Learning နဲ့ Transformer တွေ ခုန်ပျံတိုးတက်လာတဲ့ ခေတ် ဖြစ်ပါတယ်။ စာအုပ်ထဲက အချိန်မျဉ်းနဲ့ စ ကြည့်ရအောင်။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၅–၆
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=5
     actions:
-      - id: close
+      - id: show-opening
+        type: slide.show
+        at: { scene: start }
+        slideId: opening
+      - id: point-early
+        type: slide.point
+        at: { mark: pt-early }
+        target: { x: 0.22, y: 0.74 }
+      - id: point-modern
+        type: slide.point
+        at: { mark: pt-modern }
+        target: { x: 0.68, y: 0.74 }
+
+  - id: early-era-winters
+    chapter: စည်းမျဉ်းခေတ်နဲ့ AI Winter နှစ်ကြိမ်
+    narration: |-
+      စာမျက်နှာ ၅ က အချိန်မျဉ်း ပုံ ၂ ဒသမ ၁ ကို ကြည့်ရအောင်။ ၁၉၅၀ မှာ Alan Turing က စက်ဟာ စာနဲ့ လူလို ဖြေနိုင်ရင် ဉာဏ်ရှိမလားဆိုတဲ့ Turing Test ကို မေးခဲ့ပါတယ်။ ၁၉၅၆ Dartmouth အစည်းအဝေးမှာ AI ဆိုတဲ့ နာမည် စသုံးပြီး၊ ၁၉၅၈ မှာ data ကနေ weight ပြင်သင်နိုင်တဲ့ အစောဆုံး neural network ဖြစ်တဲ့ perceptron ပေါ်လာပါတယ်။
+      [[mark:era-expert]] ဒါပေမဲ့ တစ်လွှာတည်း perceptron နဲ့ မဖြေနိုင်တဲ့ ပုံစံတွေ တွေ့တော့ expert system ဘက် ပြန်လှည့်သွားကြပါတယ်။ ပညာရှင်တွေရဲ့ အသိကို if-then စည်းမျဉ်း ထောင်ချီ လက်နဲ့ ရေးထည့်တာပါ။ သင်ခန်းစာ ၁ က rule-based spam စစ်စက်နဲ့ အတူတူပဲနော်။ ကိစ္စအသစ် ကြုံတိုင်း လူက ထပ်ဖြည့်နေရတော့ ရှေ့မတိုးနိုင်တော့ပါဘူး။
+      [[mark:era-winter]] အဲဒီလို ကတိပေးသလောက် ရလဒ် မထွက်တော့ ရန်ပုံငွေ ပြတ်ပြီး သုတေသန အေးခဲသွားတဲ့ AI winter ကို နှစ်ကြိမ် ကြုံခဲ့ရပါတယ်။ ၁၉၈၆ မှာ အလွှာများတဲ့ network သင်ပေးတဲ့ backpropagation နည်း လူသိများလာပေမဲ့၊ data ရော တွက်အားပါ မလုံလောက်သေးလို့ ထပ်တန့်နေခဲ့တာပါ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၅
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=5
+    actions:
+      - id: close-opening
+        type: slide.close
+        at: { scene: start }
+      - id: show-p5
+        type: pdf.show
+        at: { scene: start }
+        page: 1
+        zoom: 1.85
+        x: 0.5
+        y: 0.34
+
+  - id: board-four-pillars
+    chapter: စိတ်ကူးဟောင်းကို ဖွင့်ပေးလိုက်တဲ့ မဏ္ဍိုင် ၄ ခု
+    narration: |-
+      ဒါဆို ၁၉၈၆ က စိတ်ကူးဟောင်းတွေ ၂၀၁၂ နောက်ပိုင်းမှ ဘာလို့ ရုတ်တရက် အလုပ်ဖြစ်လာတာလဲ။ Whiteboard ပေါ်မှာ မဏ္ဍိုင် ၄ ခု ဆွဲကြည့်ရအောင်။
+      [[mark:draw-data]] ပထမက Data ပါ။ အင်တာနက်ကြောင့် စာ၊ ပုံ၊ အသံ အများကြီး စုမိလာပြီး ImageNet တစ်ခုတည်းမှာတင် အမည်တပ်ပြီးသား ပုံ ၁၄ သန်းကျော် ပါလာပါတယ်။
+      [[mark:draw-gpu]] ဒုတိယက GPU တွက်အားပါ။ Neural network တွက်ချက်မှု အများစုက matrix မြှောက်တာမို့ ဂိမ်း GPU တွေက တစ်ပြိုင်နက် အများကြီး တွက်ပေးနိုင်လာပါတယ်။
+      [[mark:draw-algo]] တတိယက Algorithms ပါ။ Backpropagation ပေါ်မှာ ReLU၊ residual connection နဲ့ Transformer တို့ ပေါင်းလာတော့ network တွေ ပိုနက်အောင် သင်နိုင်လာပါတယ်။
+      [[mark:draw-open]] စတုတ္ထက open-source မျှဝေမှုပါ။ arXiv စာတမ်းတွေ၊ PyTorch နဲ့ Hugging Face ကြောင့် အရင်ရလဒ်ပေါ်ကနေ ဘယ်သူမဆို ဆက်စမ်းနိုင်သွားပါတယ်။
+      [[mark:draw-breakthrough]] အဲဒီတော့ ဒီလေးချက်လုံး ဆုံသွားမှပဲ Deep Learning အောင်မြင်မှုကြီး ပေါက်ကွဲထွက်လာတာ ဖြစ်ပါတယ်။ တစ်ချက်တည်း မရဘဲ လေးချက်လုံး အချင်းချင်း အားဖြည့်ခဲ့ကြတာပါ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၆
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=6
+    actions:
+      - id: close-p5
         type: pdf.close
-        at:
-          scene: start
-      - id: focus
+        at: { scene: start }
+      - id: open-board
+        type: whiteboard.apply
+        at: { scene: start }
+        open: true
+        clear: true
+        upsertIds: [h-title]
+      - id: draw-data
+        type: whiteboard.apply
+        at: { mark: draw-data }
+        upsertIds: [p1-box, p1-txt]
+        drawMs: 1000
+      - id: draw-gpu
+        type: whiteboard.apply
+        at: { mark: draw-gpu }
+        upsertIds: [p2-box, p2-txt]
+        drawMs: 1000
+      - id: draw-algo
+        type: whiteboard.apply
+        at: { mark: draw-algo }
+        upsertIds: [p3-box, p3-txt]
+        drawMs: 1000
+      - id: draw-open
+        type: whiteboard.apply
+        at: { mark: draw-open }
+        upsertIds: [p4-box, p4-txt]
+        drawMs: 1000
+      - id: draw-breakthrough
+        type: whiteboard.apply
+        at: { mark: draw-breakthrough }
+        upsertIds: [p-brace, p-arr, out-box, out-txt1, out-txt2, out-under, h-note]
+        drawMs: 2400
+      - id: point-out
+        type: whiteboard.point
+        at: { afterAction: draw-breakthrough }
+        target: { assetId: out-box }
+
+  - id: modern-wave-and-table
+    chapter: AlexNet ကနေ Transformer နဲ့ LLM ဆီ
+    narration: |-
+      မဏ္ဍိုင် ၄ ခု ဆုံပြီးနောက် ၂၀၁၂ ကနေ ယနေ့အထိ ဘယ်မှတ်တိုင်တွေ ပေါ်လာသလဲ ကြည့်ရအောင်။
+      [[mark:pt-alex]] ပထမလှိုင်းက ၂၀၁၂ မှာ GPU နှစ်လုံးနဲ့ ImageNet ပြိုင်ပွဲကို အပြတ်နိုင်တဲ့ AlexNet ပါ။ ၂၀၁၃ မှာ Word to Vec က စကားလုံးတွေကို အဓိပ္ပာယ်ပါတဲ့ vector ပြောင်းပြခဲ့ပါတယ်။
+      [[mark:pt-trans]] ဒုတိယလှိုင်းက ၂၀၁၇ Transformer ပါ။ ဝါကျတစ်ခုလုံးကို GPU ပေါ် တစ်ပြိုင်နက် တွက်နိုင်လာပြီး၊ ၂၀၁၈ မှာ BERT နဲ့ GPT တို့က pretrain လုပ်ပြီးမှ fine-tune လုပ်တဲ့ ပုံစံကို စခဲ့ကြပါတယ်။
+      [[mark:pt-chat]] တတိယလှိုင်းက ၂၀၂၂ ChatGPT ပါ။ နောက်ပိုင်း စာ၊ ပုံ၊ အသံ တွဲနားလည်တဲ့ multimodal model တွေနဲ့ အဆင့်ဆင့် တွေးဖြေတဲ့ reasoning model တွေအထိ ကျယ်လာပါတယ်။
+      [[mark:show-p6]] စာမျက်နှာ ၆ ဇယားမှာလည်း ဒီမဏ္ဍိုင် ၄ ခုကို စုပြထားပါတယ်။ ကဲ၊ ၂၀၁၂ မှာ တစ်လောကလုံး အံ့ဩခဲ့ရတဲ့ AlexNet ရဲ့ ခုန်ပျံမှုကို Python နဲ့ တိုင်းကြည့်ရအောင်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၆
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=6
+    actions:
+      - id: close-board
+        type: whiteboard.apply
+        at: { scene: start }
+        open: false
+      - id: show-wave
+        type: slide.show
+        at: { scene: start }
+        slideId: modern-wave
+      - id: point-alex
+        type: slide.point
+        at: { mark: pt-alex }
+        target: { x: 0.22, y: 0.42 }
+      - id: point-trans
+        type: slide.point
+        at: { mark: pt-trans }
+        target: { x: 0.22, y: 0.64 }
+      - id: point-chat
+        type: slide.point
+        at: { mark: pt-chat }
+        target: { x: 0.22, y: 0.86 }
+      - id: close-wave
+        type: slide.close
+        at: { mark: show-p6 }
+      - id: show-p6-table
+        type: pdf.show
+        at: { mark: show-p6 }
+        page: 2
+        zoom: 1.85
+        x: 0.5
+        y: 0.72
+
+  - id: lab-alexnet
+    chapter: AlexNet ရဲ့ ခုန်ပျံမှုကို Python နဲ့ တိုင်းမယ်
+    narration: |-
+      ၂၀၁၂ ImageNet ပြိုင်ပွဲမှာ ပုံမှန်ဆို တစ်နှစ်ကို အမှား ၁ ကနေ ၂ ရာခိုင်နှုန်းပဲ လျော့တတ်ပါတယ်။ ဒီမှာ ဒုတိယနေရာ ၂၆ ဒသမ ၂ ရာခိုင်နှုန်းနဲ့ AlexNet ရဲ့ ၁၅ ဒသမ ၃ ရာခိုင်နှုန်း ထည့်ထားပါတယ်။
+      [[mark:sel-rel]] ဒီကြောင်းမှာ ကွာဟချက်ကို မူလအမှားနဲ့ စားပြီး ရာခိုင်နှုန်း တွက်ထားတာပါ။ မူလအမှား ၁၀ ခုထဲက ဘယ်နှခုကို တစ်နှစ်တည်းနဲ့ ဖျောက်နိုင်မယ် ထင်သလဲ။
+      [[mark:run-1]] Run နှိပ်ပြီး ကြည့်ကြည့်ရအောင်။
+      [[mark:pt-pts]] ပထမကြောင်းမှာ ၁၀ ဒသမ ၉ မှတ် ကွာနေပါတယ်။ တစ်နှစ်ကို ၁ မှတ်၊ ၂ မှတ်ပဲ တက်နေကျ ပြိုင်ပွဲမှာ ၁၀ မှတ်ကျော် ခုန်ကျသွားတာပါ။
+      [[mark:pt-rel]] ဒုတိယကြောင်းမှာတော့ ၄၁ ဒသမ ၆ ရာခိုင်နှုန်း လျော့သွားပါတယ်။ ဆိုလိုတာက အရင်မှားနေတဲ့ ပုံ ၁၀ ပုံမှာ ၄ ပုံကျော်ကို တစ်နှစ်တည်းနဲ့ ဖြတ်ချပြလိုက်လို့ တစ်နယ်ပယ်လုံး တုန်လှုပ်သွားခဲ့တာ ဖြစ်ပါတယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၅–၆
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=5
+      - title: Krizhevsky, Sutskever & Hinton (2012) · ImageNet Classification with Deep CNNs
+        url: https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html
+    actions:
+      - id: close-p6
+        type: pdf.close
+        at: { scene: start }
+      - id: sel-rel
         type: editor.select
-        at:
-          mark: focus
+        at: { mark: sel-rel }
         target:
           file: main.py
           text: 100 * gap / runner_up
       - id: run
         type: runtime.run
-        at:
-          mark: run
+        at: { mark: run-1 }
         timeoutMs: 15000
-      - id: verify
+      - id: verify-run-1
         type: expect.output
-        at:
-          afterAction: run
+        at: { afterAction: run }
         contains: relative % 41.6
-      - id: result
+      - id: pt-pts
         type: console.point
-        at:
-          mark: result
-        target:
-          text: relative % 41.6
-  - id: practice
-    chapter: ကိုယ်တိုင် ပြောင်းစမ်းပါ
+        at: { mark: pt-pts }
+        target: { text: points 10.9 }
+      - id: pt-rel
+        type: console.point
+        at: { mark: pt-rel }
+        target: { text: relative % 41.6 }
+
+  - id: lab-half-error
+    chapter: အမှားတစ်ဝက် လျော့ဖို့ ဘယ်လောက် နီးသလဲ
     narration: |-
-      ခဏရပ်ပြီး AlexNet ရဲ့ နေရာမှာ စိတ်ကူးနဲ့ အမှားနှုန်း ၁၃ ဒသမ ၁ ထည့်ပြီး စမ်းကြည့်ပါ။
-      [[mark:answer]] တစ်ဝက်တိတိ လျော့မယ်။ သမိုင်းထဲက အောင်မြင်မှုတစ်ခုကို ဖတ်ရင် ဘာတွေ ဆုံခဲ့သလဲ၊ ဘယ်ရလဒ်နဲ့ ယှဉ်ထားသလဲလို့ မေးကြည့်ပါ။
+      အဲဒီ ၄၁ ဒသမ ၆ ရာခိုင်နှုန်း ဘယ်လောက် ကြီးသလဲ ပိုမြင်အောင် နှိုင်းယှဉ်ကြည့်ရအောင်။ ဒုတိယရဲ့ အမှား ၂၆ ဒသမ ၂ ကို တစ်ဝက်တိတိ လျှော့ရင် ၁၃ ဒသမ ၁ ဖြစ်ရမှာပါ။
+      [[mark:type-half]] အဲဒီတော့ alexnet ကို ၁၃ ဒသမ ၁ လို့ ထပ်သတ်မှတ်ပြီး စမ်းကြည့်ပါမယ်။ ခုနက ၁၅ ဒသမ ၃ နဲ့ တစ်ဝက်တိတိ ဖြစ်တဲ့ ၁၃ ဒသမ ၁ ဘယ်လောက် နီးနေသလဲ ရလဒ်နဲ့ တိုက်ကြည့်ကြမယ်။
+      [[mark:run-2]] Run နှိပ်ပြီး စစ်ကြည့်ရအောင်။
+      [[mark:pt-pts2]] ပထမကြောင်းမှာ ၁၃ ဒသမ ၁ မှတ် ကွာပြီး၊
+      [[mark:pt-rel2]] ဒုတိယကြောင်းမှာ ၅၀ ဒသမ ၀ ရာခိုင်နှုန်း တိတိ ပြပါတယ်။ အမှားတစ်ဝက် ဖြတ်ချရင် ၅၀ ရာခိုင်နှုန်း ဖြစ်ပြီး၊ AlexNet က တစ်နှစ်တည်းနဲ့ ၄၁ ဒသမ ၆ ရာခိုင်နှုန်း ရောက်သွားတာမို့ တစ်ဝက်နီးပါး တစ်ချက်တည်း ဖြတ်ချနိုင်ခဲ့တာပါ။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၅–၆
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=5
     actions:
-      - id: expand
+      - id: collapse-for-edit
         type: runtime.collapseDock
-        at:
-          scene: start
-      - id: change
-        type: editor.select
-        at:
-          afterAction: expand
+        at: { scene: start }
+      - id: add-half
+        type: editor.type
+        at: { mark: type-half }
         target:
           file: main.py
-          text: alexnet = 15.3
+          after: "alexnet = 15.3\n"
+        text: "alexnet = 13.1\n"
+        cadence: fast-explainer
+      - id: verify-half-file
+        type: expect.file
+        at: { afterAction: add-half }
+        path: main.py
+        contains: "alexnet = 13.1"
+      - id: rerun
+        type: runtime.run
+        at: { mark: run-2 }
+        timeoutMs: 15000
+      - id: verify-run-2
+        type: expect.output
+        at: { afterAction: rerun }
+        contains: relative % 50.0
+      - id: pt-pts2
+        type: console.point
+        at: { mark: pt-pts2 }
+        target: { text: points 13.1 }
+      - id: pt-rel2
+        type: console.point
+        at: { mark: pt-rel2 }
+        target: { text: relative % 50.0 }
+
+  - id: handover-recap
+    chapter: ကိုယ်တိုင် စမ်းကြည့်ပြီး ပြန်ချုပ်မယ်
+    narration: |-
+      ကဲ၊ အခု ကိုယ်တိုင် စမ်းကြည့်ဖို့ အလှည့် ရောက်ပါပြီ။
+      [[mark:sel-try]] သင်ခန်းစာကို ခဏရပ်ပြီး ဒီ ၁၃ ဒသမ ၁ နေရာမှာ ခေတ်သစ် model တွေရဲ့ အမှားနှုန်း ၃ ဒသမ ၀ လို့ ပြောင်းပြီး Run နှိပ်ကြည့်ပါ။ ၂၀၁၂ မတိုင်ခင်နဲ့ ယှဉ်ရင် အမှား ဘယ်နှရာခိုင်နှုန်း လျော့သွားမလဲ ကိုယ်တိုင် ကြည့်ကြည့်ပါနော်။
+      [[mark:show-recap]] အစက မေးခွန်းကို ချုပ်ဖြေရရင်၊ ၁၉၅၀ ကနေ ၁၉၈၆ အထိ စိတ်ကူးတွေ ရှိနေခဲ့ပေမဲ့ Data၊ GPU၊ Algorithm နဲ့ Open-source မဏ္ဍိုင် ၄ ခု ဆုံမှ Deep Learning ခေတ် ပေါ်လာတာပါ။ ၂၀၁၇ Transformer က ယနေ့ LLM တွေရဲ့ အခြေခံ ဖြစ်လာပါတယ်။
+      [[mark:pt-next]] အခု AI၊ ML၊ Deep Learning၊ LLM စကားလုံးတွေ အများကြီး ကြားလာရပြီနော်။ ဒါဆို အသံဖတ်ပေးတဲ့ AI တိုင်းက LLM လား။ နောက်သင်ခန်းစာမှာ ရှင်းရှင်းလင်းလင်း ခွဲကြည့်ကြပါမယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၅–၆
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=6
+    actions:
+      - id: sel-try
+        type: editor.select
+        at: { mark: sel-try }
+        target:
+          file: main.py
+          text: alexnet = 13.1
+      - id: show-recap
+        type: slide.show
+        at: { mark: show-recap }
+        slideId: recap
+      - id: pt-takeaway
+        type: slide.point
+        at: { mark: show-recap, offsetMs: 700 }
+        target: { x: 0.45, y: 0.56 }
+      - id: pt-next
+        type: slide.point
+        at: { mark: pt-next }
+        target: { x: 0.25, y: 0.80 }
 checks:
   - type: timing.p95Ms
     max: 300

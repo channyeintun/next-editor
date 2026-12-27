@@ -12,11 +12,248 @@ lesson:
       main.py: |
         # ဘယ်အချိန်မှာ လေ့ကျင့်တာ ရပ်မလဲ
 
-        train = [2.2, 1.5, 0.9, 0.5]
-        valid = [2.3, 1.7, 1.4, 1.8]
+        train = [2.4, 1.5, 0.9, 0.5]
+        valid = [2.5, 1.7, 1.4, 1.8]
+
         best = valid.index(min(valid))
         print("last training loss", train[-1])
-        print("checkpoint", best + 1, "validation", valid[best])
+        print("best checkpoint", best + 1, "validation", valid[best])
+  slides:
+    - id: data-hygiene
+      contentType: html
+      name: Data ကောင်းမှ Model ကောင်းမယ်
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:6.5vh;left:8vw;font:700 1.5vw system-ui,sans-serif;letter-spacing:.12em;color:#79f3c4}.title{position:absolute;top:12.5vh;left:8vw;width:84vw;font-size:3.15vw;line-height:1.45;font-weight:800}.rule{position:absolute;top:27.5vh;left:8vw;width:84vw;padding:2vh 2.5vw;border-radius:1.1vw;background:#122554;border:.2vw solid #ffda49;font-size:1.9vw;line-height:1.5;font-weight:700;color:#fffdf4}.hl{color:#ffda49}.row{position:absolute;left:8vw;width:84vw;height:14.5vh;border-radius:1.1vw;padding:1.8vh 2.3vw;background:#162b61;border-left:.6vw solid}.r1{top:41vh;border-color:#79f3c4}.r2{top:58vh;border-color:#ffda49}.r3{top:75vh;border-color:#ff7b72}.rh{font:800 1.85vw system-ui,"Noto Sans Myanmar",sans-serif;margin-bottom:.6vh}.r1 .rh{color:#79f3c4}.r2 .rh{color:#ffda49}.r3 .rh{color:#ff9b94}.rb{font-size:1.58vw;line-height:1.48;color:#eef3ff}</style><main class="sd"><div class="tag">AI A SHALLOW DIVE &nbsp;·&nbsp; LESSON 18</div><div class="title">Training Loss ကျနေတိုင်း နောက်ဆုံး Checkpoint က<br>အကောင်းဆုံး မဟုတ်ပါဘူး</div><div class="rule"><span class="hl">အရည်အသွေး &gt; အရေအတွက်</span> — သန့်ရှင်းတဲ့ ဥပမာ 1,000 က ရှုပ်ပွတဲ့ ဥပမာ 10,000 ထက် ပိုကောင်းတတ်တယ်</div><div class="row r1"><div class="rh">Format &amp; Chat Template</div><div class="rb">SFT အတွက် JSONL မေး-ဖြေ အတွဲ · Training နဲ့ Inference chat template မတူရင် အဖြေပုံစံ ပျက်တယ်</div></div><div class="row r2"><div class="rh">မြန်မာ Data သန့်စင်ရေး (Data Cleaning)</div><div class="rb">Zawgyi → Unicode ပြောင်း · normalize လုပ် · အဖြေပြတ်နဲ့ HTML အမှိုက်ဖယ် · synthetic ကို လူပြန်စစ်</div></div><div class="row r3"><div class="rh">Train / Validation / Test ခွဲခြင်းနဲ့ Leakage ကာကွယ်</div><div class="rb">မခွဲခင် အရင် Deduplicate လုပ် (90% / 5% / 5%) · Test set ကို သော့ခတ်သိမ်းပြီး နောက်ဆုံးမှ တစ်ခါတိုင်း</div></div></main>'
+    - id: eval-metrics
+      contentType: html
+      name: ဘယ် Metric နဲ့ တိုင်းမလဲ
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:6vh;left:8vw;font:700 1.5vw system-ui,sans-serif;letter-spacing:.12em;color:#79f3c4}.title{position:absolute;top:11.5vh;left:8vw;width:84vw;font-size:3vw;font-weight:800;line-height:1.4}.row{position:absolute;left:8vw;width:84vw;height:15.5vh;border-radius:1.1vw;padding:1.8vh 2.4vw;background:#162b61;border-left:.6vw solid}.r1{top:23vh;border-color:#79f3c4}.r2{top:41vh;border-color:#ffda49}.r3{top:59vh;border-color:#c084fc}.r4{top:77vh;border-color:#ff7b72}.rh{font:800 1.9vw system-ui,"Noto Sans Myanmar",sans-serif;margin-bottom:.7vh}.r1 .rh{color:#79f3c4}.r2 .rh{color:#ffda49}.r3 .rh{color:#d8b4fe}.r4 .rh{color:#ff9b94}.rb{font-size:1.62vw;line-height:1.48;color:#eef3ff}</style><main class="sd"><div class="tag">CHAPTER 18 &nbsp;·&nbsp; EVALUATION METRICS</div><div class="title">ဂဏန်း Metric တွေနဲ့ လူကိုယ်တိုင် ဖတ်စစ်ခြင်း</div><div class="row r1"><div class="rh">Perplexity · Loss 2.0 → 7.4</div><div class="rb">နောက် token အတွက် ပျမ်းမျှ ရွေးစရာ ဘယ်နှခုကြား ဝေခွဲနေလဲ · Tokenizer နဲ့ Test set တူမှ နှိုင်းယှဉ်လို့ရ</div></div><div class="row r2"><div class="rh">Accuracy · အဖြေတိကျတဲ့ အလုပ်များ</div><div class="rb">အမျိုးအစားခွဲတာ · ရွေးချယ်စရာ မေးခွန်းတွေအတွက် ကောင်း · စာရှည်ထုတ်တဲ့ အလုပ်ကို မတိုင်းနိုင်</div></div><div class="row r3"><div class="rh">WER vs CER · မြန်မာစာအတွက် CER ပိုယုံရတယ်</div><div class="rb">မြန်မာစာမှာ စကားလုံးခွဲတဲ့ space မတိကျလို့ Word Error Rate (WER) ထက် Character Error Rate (CER) ကို သုံးပါ</div></div><div class="row r4"><div class="rh">Blind Human Eval + ဥပမာ 50 ကြိုစစ်</div><div class="rb">GPU နာရီတွေ မကုန်ခင် မိနစ်ပိုင်းနဲ့ ဥပမာ 50 ဖတ်စစ် · ဘယ် model လဲ ဖုံးထားပြီး လူကိုယ်တိုင် အမှတ်ပေးပါ</div></div></main>'
+    - id: recap
+      contentType: html
+      name: ပြန်ချုပ်ရရင်
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:10vh;left:8vw;font:700 1.6vw system-ui,sans-serif;letter-spacing:.12em;color:#ffda49}.box{position:absolute;top:22vh;left:8vw;width:84vw;height:40vh;border-radius:1.6vw;background:#162b61;border:.22vw solid #ffda49;padding:4vh 3.5vw;display:flex;flex-direction:column;justify-content:center;gap:2.6vh}.line{font-size:2.3vw;line-height:1.58;font-weight:700}.a{color:#79f3c4}.b{color:#ffda49}.next{position:absolute;top:70vh;left:8vw;width:84vw;padding:2.6vh 2.8vw;border-radius:1.2vw;background:#122554;border:.16vw solid #3c5ba9;font-size:1.85vw;line-height:1.55;color:#d6e2ff}.nl{color:#79f3c4;font-weight:800;margin-right:1vw}</style><main class="sd"><div class="tag">LESSON 18 &nbsp;·&nbsp; TAKEAWAY</div><div class="box"><div class="line"><span class="a">Data အရည်အသွေး</span> — Zawgyi/Unicode ရှင်း · မခွဲခင် deduplicate · Test set သော့ခတ်</div><div class="line"><span class="b">Early Stopping &amp; Human Check</span> — Validation အနိမ့်ဆုံး checkpoint ရွေးပြီး လူကိုယ်တိုင် ဖတ်စစ်ပါ</div></div><div class="next"><span class="nl">NEXT 19</span>7B model ရဲ့ weight ၇ ဘီလီယံလုံး မပြင်ဘဲ LoRA နဲ့ QLoRA သုံးပြီး ဘယ်လို ထပ်သင်မလဲ</div></main>'
+  whiteboardAssets:
+    - {
+        id: w-title,
+        kind: text,
+        x: 270,
+        y: 156,
+        width: 800,
+        height: 48,
+        text: "Train (Blue) vs Validation (Orange)",
+        strokeColor: "#1e1e1e",
+        fontSize: 36,
+      }
+    - {
+        id: h1-hdr,
+        kind: text,
+        x: 270,
+        y: 206,
+        width: 250,
+        height: 36,
+        align: center,
+        text: "1. Healthy",
+        strokeColor: "#2f9e44",
+        fontSize: 28,
+      }
+    - {
+        id: h1-box,
+        kind: rectangle,
+        x: 270,
+        y: 246,
+        width: 250,
+        height: 208,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: h1-tr,
+        kind: freedraw,
+        stroke: arrow-down-right,
+        x: 294,
+        y: 284,
+        width: 200,
+        height: 146,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: h1-vl,
+        kind: freedraw,
+        stroke: arrow-down-right,
+        x: 294,
+        y: 262,
+        width: 200,
+        height: 134,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: h1-cap,
+        kind: text,
+        x: 270,
+        y: 468,
+        width: 250,
+        height: 36,
+        align: center,
+        text: "နှစ်ခုလုံး ကျ",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: u2-hdr,
+        kind: text,
+        x: 545,
+        y: 206,
+        width: 250,
+        height: 36,
+        align: center,
+        text: "2. Underfit",
+        strokeColor: "#f08c00",
+        fontSize: 28,
+      }
+    - {
+        id: u2-box,
+        kind: rectangle,
+        x: 545,
+        y: 246,
+        width: 250,
+        height: 208,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: u2-tr,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 570,
+        y: 298,
+        width: 198,
+        height: 34,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: u2-vl,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 570,
+        y: 266,
+        width: 198,
+        height: 34,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: u2-cap,
+        kind: text,
+        x: 545,
+        y: 468,
+        width: 250,
+        height: 36,
+        align: center,
+        text: "နှစ်ခုလုံး မြင့်",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: o3-hdr,
+        kind: text,
+        x: 820,
+        y: 206,
+        width: 250,
+        height: 36,
+        align: center,
+        text: "3. Overfit",
+        strokeColor: "#e03131",
+        fontSize: 28,
+      }
+    - {
+        id: o3-box,
+        kind: rectangle,
+        x: 820,
+        y: 246,
+        width: 250,
+        height: 208,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: o3-tr,
+        kind: freedraw,
+        stroke: arrow-down-right,
+        x: 842,
+        y: 274,
+        width: 204,
+        height: 158,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: o3-vl1,
+        kind: freedraw,
+        stroke: arrow-down-right,
+        x: 842,
+        y: 264,
+        width: 100,
+        height: 98,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: o3-vl2,
+        kind: freedraw,
+        stroke: arrow-up-right,
+        x: 944,
+        y: 288,
+        width: 102,
+        height: 74,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: stop-line,
+        kind: rectangle,
+        x: 942,
+        y: 248,
+        width: 4,
+        height: 204,
+        strokeStyle: dashed,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: o3-cap,
+        kind: text,
+        x: 820,
+        y: 468,
+        width: 250,
+        height: 36,
+        align: center,
+        text: "Val ပြန်တက်!",
+        strokeColor: "#e03131",
+        fontSize: 28,
+      }
+    - {
+        id: es-box,
+        kind: rectangle,
+        x: 270,
+        y: 524,
+        width: 800,
+        height: 72,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: es-txt,
+        kind: text,
+        x: 270,
+        y: 542,
+        width: 800,
+        height: 36,
+        align: center,
+        text: "Early Stopping = Lowest Validation Loss",
+        strokeColor: "#2f9e44",
+        fontSize: 28,
+      }
+    - {
+        id: es-under,
+        kind: freedraw,
+        stroke: double-underline,
+        x: 410,
+        y: 606,
+        width: 520,
+        height: 14,
+        strokeColor: "#2f9e44",
+      }
   pdf:
     asset: Introduction-to-AI-A-Shallow-Dive-MM.pdf
     sha256: 5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c
@@ -32,147 +269,263 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    result:
-      status: success
-      output: |
-        last training loss 0.5
-        checkpoint 3 validation 1.4
+    results:
+      run:
+        status: success
+        output: |
+          last training loss 0.5
+          best checkpoint 3 validation 1.4
+      rerun:
+        status: success
+        output: |
+          last training loss 0.5
+          best checkpoint 4 validation 1.2
 scenes:
-  - id: page-42
-    chapter: မေးခွန်းဟောင်းကို ဖယ်မယ်
+  - id: hook
+    chapter: Training Loss ကျနေတိုင်း နောက်ဆုံး Checkpoint က အကောင်းဆုံးလား
     narration: |-
-      စာမေးပွဲမေးခွန်းကို အဖြေနဲ့တကွ ကြိုကျက်ထားပြီး အမှတ်ပြည့်ရရင် မေးခွန်းသစ်ပါ ဖြေနိုင်ပြီလား။ ပထမဆုံး ဘာသင်ခဲ့သလဲ ကြည့်ရမယ်။ ရိုးရိုးစာက pretraining အတွက် အသုံးဝင်တယ်။ JSONL နမူနာမှာ တစ်ကြောင်းကို ဥပမာတစ်ခုနဲ့ မေးသူ၊ ဖြေသူ ခွဲထားတာက SFT အတွက်ပါ။
-      [[mark:p42-2]] သင်ချိန်နဲ့ သုံးချိန် chat template ကို တူအောင်ထားပါ။ အဖြေမှား၊ မပြီးတဲ့စာ၊ ဝက်ဘ်စာမျက်နှာ အမှိုက်တွေကို စစ်ပါ။ ဇော်ဂျီပါရင် ခွဲခြားပြီး Unicode ပြောင်းပါ။ ရေးပုံကို ညှိပြီး ထပ်နေတဲ့စာ ဖယ်ပါ။ Model နဲ့ ထုတ်ထားတဲ့ ဥပမာမှာလည်း အဖြေကို လူပြန်စစ်ပါ။
-      [[mark:p42-3]] တူတဲ့ ဥပမာတွေကို အစုကွဲ မသွားစေပါနဲ့။ ကိုးဆယ်ရာခိုင်နှုန်းနဲ့ သင်၊ ငါးရာခိုင်နှုန်းကို checkpoint ရွေးဖို့သုံး၊ ကျန်ငါးရာခိုင်နှုန်းကို နောက်ဆုံး test အတွက် သီးသန့်ထားတာ နမူနာတစ်ခုပါ။ Test မေးခွန်း သင်တဲ့ထဲ ပါသွားတာကို contamination လို့ ခေါ်တယ်။
-    sources:
-      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၂
-        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=42
-    actions:
-      - id: p42-1
-        type: pdf.show
-        at:
-          scene: start
-        page: 1
-        zoom: 2.12
-        x: 0.5
-        y: 0
-      - id: p42-2
-        type: pdf.show
-        at:
-          mark: p42-2
-        page: 1
-        zoom: 2.12
-        x: 0.5
-        y: 0.47
-      - id: p42-3
-        type: pdf.show
-        at:
-          mark: p42-3
-        page: 1
-        zoom: 2.12
-        x: 0.5
-        y: 0.97
-  - id: page-43
-    chapter: မျဉ်းနှစ်ကြောင်း ဖတ်ကြည့်မယ်
-    narration: |-
-      အပြာက လေ့ကျင့်တဲ့အစု၊ လိမ္မော်က ဖယ်ထားတဲ့အစုပါ။ ဘယ်ပုံမှာ အတူကျတယ်။ အလယ်မှာ နှစ်ခုလုံး မြင့်နေတယ်။ ဒါက underfitting ဖြစ်နိုင်လို့ လုံလောက်အောင် သင်ပြီးပြီလား၊ model က ဒီအလုပ်ကို သင်နိုင်ရဲ့လား စစ်ပါ။
-      [[mark:p43-2]] ညာပုံမှာ အပြာက ဆက်ကျပြီး လိမ္မော်က ပြန်တက်တယ်။ အဟောင်းပဲ ကျက်နေတဲ့ overfitting ဖြစ်နိုင်တယ်။ အစိမ်းရောင်မျဉ်းနားက validation အနိမ့်ဆုံးကို ရွေးပြီး ထပ်မတိုးတက်ရင် ရပ်တာ early stopping ပါ။
-      [[mark:p43-3]] စာဆက်တာကို တိုင်းရင် ပျမ်းမျှ loss ၂ ကနေ ထပ်ညွှန်းတွက်လို့ perplexity ၇ ဒသမ ၄ လောက် ရတယ်။ Tokenizer နဲ့ စမ်းတဲ့အစုတူမှ ယှဉ်ပါ။ အဖြေတိတိကျကျ ရှိရင် မှန်တဲ့အချိုး၊ အသံကို စာပြောင်းရင် စကားလုံး ဒါမှမဟုတ် စာလုံးအဆင့် မှားတဲ့နှုန်းကို သုံးနိုင်တယ်။
-      [[mark:p43-4]] မြန်မာလို စာသဘာဝကျသလားကို လူကိုယ်တိုင်ပါ ဖတ်စစ်ပါ။ ဥပမာ ၅၀ ကောက်စစ်လို့ ၅ ခု မှားရင် နမူနာထဲမှာ ဆယ်ရာခိုင်နှုန်း မှားနေပြီ။ စက်နဲ့ မသင်ခင် ဒီအမှားတွေကို အရင်ရှာတာ အကျိုးရှိတယ်။
-    sources:
-      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၃
-        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=43
-    actions:
-      - id: p43-1
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-        zoom: 2.12
-        x: 0.5
-        y: 0
-      - id: p43-2
-        type: pdf.show
-        at:
-          mark: p43-2
-        page: 2
-        zoom: 2.12
-        x: 0.5
-        y: 0.3
-      - id: p43-3
-        type: pdf.show
-        at:
-          mark: p43-3
-        page: 2
-        zoom: 2.12
-        x: 0.5
-        y: 0.62
-      - id: p43-4
-        type: pdf.show
-        at:
-          mark: p43-4
-        page: 2
-        zoom: 2.12
-        x: 0.5
-        y: 1
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: |-
-      ညာဘက်ပုံလို အစမ်းရမှတ် လေးစုံ ယူထားတယ်။
-      [[mark:focus]] ရွေးတဲ့အခါ validation တန်ဖိုး အငယ်ဆုံးကို ရှာမယ်။ နောက်ဆုံးတစ်ခုကိုပဲ ယူမိရင် ဘာဖြစ်မလဲ။
-      [[mark:run]] အစဉ်နံပါတ်ကို တစ်ကနေ စပြီး ပြမယ်။
-      [[mark:result]] တတိယအကြိမ်မှာ ၁ ဒသမ ၄ နဲ့ အကောင်းဆုံးပါ။ နောက်ဆုံးမှာ လေ့ကျင့်တဲ့အမှား နည်းပေမဲ့ validation ပိုဆိုးလာတယ်။
+      ပြီးခဲ့တဲ့ သင်ခန်းစာမှာ step အလိုက် checkpoint သိမ်းတတ်သွားပါပြီ။ အခု training loss ဆက်တိုက် ကျနေရင် နောက်ဆုံး checkpoint က အကောင်းဆုံး ဖြစ်မှာလား။ မသေချာပါဘူးနော်။ မေးခွန်းဟောင်း အလွတ်ကျက်ထားတဲ့ ကျောင်းသားဟာ စာရွက်ဟောင်းမှာ အမှတ်ပြည့် ရပေမဲ့ မေးခွန်းအသစ်မှာ မဖြေနိုင်သလိုပါပဲ။
+      [[mark:pt-fmt]] ပြီးတော့ သန့်ရှင်းတဲ့ ဥပမာ ၁၀၀၀ က ရှုပ်ပွတဲ့ ဥပမာ ၁၀၀၀၀ ထက် ပိုကောင်းတတ်ပါတယ်။ SFT အတွက် JSONL သုံးရင် training နဲ့ inference မှာ chat template အတူတူ ထားရပါမယ်။
+      [[mark:pt-clean]] မြန်မာ data မှာ Zawgyi ပါရင် Unicode ပြောင်းပြီး normalize လုပ်ပါ။ အဖြေပြတ်နဲ့ HTML အမှိုက်ဖယ်ပြီး synthetic data ကို လူပြန်စစ်ရပါမယ်။
+      [[mark:pt-split]] Train၊ validation နဲ့ test မခွဲခင် အရင် deduplicate လုပ်ပါ။ မဟုတ်ရင် data leakage ဖြစ်သွားပြီး၊ test set ကိုတော့ နောက်ဆုံး တစ်ခါတည်း တိုင်းဖို့ သော့ခတ်ထားရမှာပါ။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၂–၄၃
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=42
     actions:
-      - id: close
+      - id: show-hygiene
+        type: slide.show
+        at: { scene: start }
+        slideId: data-hygiene
+      - id: pt-fmt
+        type: slide.point
+        at: { mark: pt-fmt }
+        target: { x: 0.22, y: 0.52 }
+      - id: pt-clean
+        type: slide.point
+        at: { mark: pt-clean }
+        target: { x: 0.22, y: 0.69 }
+      - id: pt-split
+        type: slide.point
+        at: { mark: pt-split }
+        target: { x: 0.22, y: 0.86 }
+
+  - id: curves-board
+    chapter: Train နဲ့ Validation မျဉ်း ၃ မျိုးကို ဖတ်ကြည့်မယ်
+    narration: |-
+      ဒါဆို training run နေတုန်း model တကယ် တိုးတက်နေသလား၊ အလွတ်ကျက်နေသလား ဘယ်လို သိနိုင်မလဲ။ Whiteboard ပေါ်မှာ အပြာရောင် training loss နဲ့ လိမ္မော်ရောင် validation loss မျဉ်း ၃ မျိုးကို ဆွဲကြည့်ရအောင်။
+      [[mark:wb-healthy]] ဘယ်ဘက် ပထမအကွက်က ကျန်းမာတဲ့ healthy training ပါ။ အပြာရောင် training loss ရော လိမ္မော်ရောင် validation loss ပါ အတူတူ ကျဆင်းနေပြီး နှစ်ခုကြား ကွာဟချက် နည်းနေပါတယ်။ Model က မမြင်ဖူးသေးတဲ့ ဥပမာအပေါ်မှာပါ တကယ် အသုံးချတတ်လာတာပါ။
+      [[mark:wb-under]] အလယ်အကွက်ကတော့ underfitting ပါ။ အပြာရော လိမ္မော်ပါ နှစ်ခုလုံး အမြင့်မှာပဲ တန့်နေပြီး မကျလာပါဘူး။ Training data ကိုတောင် ကောင်းကောင်း မသင်နိုင်သေးတာမို့ ပိုကြာကြာ သင်ဖို့၊ learning rate စစ်ဖို့ ဒါမှမဟုတ် model အရွယ် ကြည့်ဖို့ လိုပါတယ်။
+      [[mark:wb-over]] ညာဘက် တတိယအကွက်က အရေးအကြီးဆုံး overfitting ပါ။ အပြာရောင် training loss က အောက်အထိ ဆက်ကျနေပေမဲ့၊ လိမ္မော်ရောင် validation loss က တစ်နေရာအရောက်မှာ ပြန်ကွေးတက်သွားတာ မြင်ရပြီမဟုတ်လား။ ဥပမာဟောင်းတွေကို အလွတ်ကျက်ပြီး အသစ်ပေါ်မှာ ညံ့သွားတာပါ။
+      [[mark:wb-stop]] အဲဒီ လိမ္မော်ရောင် validation loss အနိမ့်ဆုံး နေရာမှာ အစိမ်းရောင် အစက်မျဉ်းနဲ့ ရပ်လိုက်ပြီး အဲဒီ checkpoint ကို ရွေးယူတာကို early stopping လို့ ခေါ်ပါတယ်။ ဒါကြောင့် training loss တစ်ခုတည်းကို ဘယ်တော့မှ မျက်စိမှိတ် မယုံပါနဲ့နော်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၃
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=43
+    actions:
+      - id: close-hygiene
+        type: slide.close
+        at: { scene: start }
+      - id: open-board
+        type: whiteboard.apply
+        at: { scene: start }
+        open: true
+        clear: true
+        upsertIds: [w-title]
+      - id: draw-healthy
+        type: whiteboard.apply
+        at: { mark: wb-healthy }
+        upsertIds: [h1-hdr, h1-box, h1-tr, h1-vl, h1-cap]
+        drawMs: 1700
+      - id: draw-under
+        type: whiteboard.apply
+        at: { mark: wb-under }
+        upsertIds: [u2-hdr, u2-box, u2-tr, u2-vl, u2-cap]
+        drawMs: 1700
+      - id: draw-over
+        type: whiteboard.apply
+        at: { mark: wb-over }
+        upsertIds: [o3-hdr, o3-box, o3-tr, o3-vl1, o3-vl2, o3-cap]
+        drawMs: 2100
+      - id: draw-stop
+        type: whiteboard.apply
+        at: { mark: wb-stop }
+        upsertIds: [stop-line, es-box, es-txt, es-under]
+        drawMs: 1500
+      - id: point-stop
+        type: whiteboard.point
+        at: { afterAction: draw-stop }
+        target: { assetId: stop-line }
+
+  - id: metrics-slide
+    chapter: ဘယ် Metric နဲ့ တိုင်းပြီး လူကိုယ်တိုင် ဘာလို့ ဖတ်စစ်ရသလဲ
+    narration: |-
+      Loss curve ဖတ်တတ်သွားပြီဆိုတော့ အဓိက evaluation metric ၄ ခုကို ကြည့်ရအောင်။
+      [[mark:pt-ppl]] ပထမ perplexity ပါ။ ပျမ်းမျှ loss ကို exponential တင်ထားတာမို့ loss ၂ ဆို perplexity ၇ ဒသမ ၄ ဝန်းကျင် ရပါတယ်။ နောက် token အတွက် ရွေးစရာ ၇ ခုခွဲလောက်ကြား ဝေခွဲနေရတဲ့ သဘောမို့ နည်းလေ ကောင်းလေပါ။ Tokenizer နဲ့ test set တူမှသာ နှိုင်းယှဉ်လို့ ရပါမယ်။
+      [[mark:pt-acc]] ဒုတိယ accuracy က အမျိုးအစားခွဲတာနဲ့ ရွေးချယ်စရာ မေးခွန်းတွေအတွက် ကောင်းပေမဲ့ စာရှည်ထုတ်တာကို မတိုင်းနိုင်ပါဘူး။
+      [[mark:pt-cer]] တတိယ WER နဲ့ CER မှာ မြန်မာစာအတွက် အရေးကြီးတဲ့ အချက် ရှိပါတယ်။ မြန်မာစာမှာ space ခွဲပုံ မတိကျလို့ word အဆင့် WER ထက် စာလုံးအဆင့် CER က အများကြီး ပိုယုံကြည်ရပါတယ်။
+      [[mark:pt-human]] နောက်ဆုံး GPU နာရီတွေ မကုန်ခင် မိနစ်ပိုင်းနဲ့ ဥပမာ ၅၀ ကို ကျပန်း ဖတ်စစ်ပါ။ ၅ ခု မှားနေရင် data ၁၀ ရာခိုင်နှုန်းလောက် ညစ်ပတ်နေနိုင်ပြီမို့ ကြိုရှင်းနိုင်ပြီး၊ model အဖြေတွေကိုလည်း blind human evaluation နဲ့ လူကိုယ်တိုင် ဖတ်စစ်ပါနော်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၃
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=43
+    actions:
+      - id: close-board
+        type: whiteboard.apply
+        at: { scene: start }
+        open: false
+      - id: show-metrics
+        type: slide.show
+        at: { scene: start }
+        slideId: eval-metrics
+      - id: pt-ppl
+        type: slide.point
+        at: { mark: pt-ppl }
+        target: { x: 0.22, y: 0.35 }
+      - id: pt-acc
+        type: slide.point
+        at: { mark: pt-acc }
+        target: { x: 0.22, y: 0.53 }
+      - id: pt-cer
+        type: slide.point
+        at: { mark: pt-cer }
+        target: { x: 0.22, y: 0.71 }
+      - id: pt-human
+        type: slide.point
+        at: { mark: pt-human }
+        target: { x: 0.22, y: 0.89 }
+
+  - id: book-checklist
+    chapter: စာအုပ်ထဲက Data ပြဿနာ ဇယားနဲ့ Loss Curve များ
+    narration: |-
+      စာအုပ် စာမျက်နှာ ၄၂ က data ပြဿနာ ဇယားကို ခဏ ကြည့်ရအောင်။ Data ထဲ အဖြေမှား ပါရင် model က ယုံကြည်မှုအပြည့်နဲ့ မှားဖြေမယ်၊ Zawgyi ရောနေရင် စာလုံးပေါင်းမှားမယ်၊ အဖြေပြတ်နေရင် စာတစ်ဝက်မှာ ရပ်တတ်ပြီး၊ စက်ဘာသာပြန် ကျွေးရင် မသဘာဝဘဲ ပြန်ရေးတတ်ပါတယ်။
+      [[mark:pdf-p43]] စာမျက်နှာ ၄၃ က ပုံ ၁၈ ဒသမ ၁ ကိုလည်း ပြန်တိုက်ကြည့်ပါ။ ညာဘက် overfitting ပုံထဲက အစိမ်းရောင် အစက်မျဉ်းဟာ early stopping နေရာ ဖြစ်ပြီး၊ အခန်း ၄ က generalization ကို လက်တွေ့ စောင့်ကြည့်နေတာပါ။ ကဲ၊ Python ထဲမှာ checkpoint ရွေးကြည့်ရအောင်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၂–၄၃
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=42
+    actions:
+      - id: close-metrics
+        type: slide.close
+        at: { scene: start }
+      - id: show-p42
+        type: pdf.show
+        at: { scene: start }
+        page: 1
+        zoom: 1.95
+        x: 0.5
+        y: 0.5
+      - id: show-p43
+        type: pdf.show
+        at: { mark: pdf-p43 }
+        page: 2
+        zoom: 1.95
+        x: 0.5
+        y: 0.24
+
+  - id: code-run1
+    chapter: Python နဲ့ အကောင်းဆုံး Checkpoint ရွေးကြည့်မယ်
+    narration: |-
+      ဒီ Python ဖိုင်ထဲမှာ epoch ၄ ခုစာ training loss နဲ့ validation loss ဂဏန်းတွေ ထည့်ထားပါတယ်။ Training loss က ၂ ဒသမ ၄ ကနေ ၁ ဒသမ ၅၊ သုည ဒသမ ၉၊ နောက်ဆုံး သုည ဒသမ ၅ အထိ ဆက်တိုက် ကျသွားပါတယ်။ Validation loss ကတော့ ၂ ဒသမ ၅၊ ၁ ဒသမ ၇၊ ၁ ဒသမ ၄ အထိ ကျပြီးမှ စတုတ္ထ epoch မှာ ၁ ဒသမ ၈ ကို ပြန်တက်သွားပါပြီ။
+      [[mark:sel-min]] ဒီကြောင်းကို ကြည့်ပါ၊ checkpoint ရွေးတဲ့အခါ training loss ကို မကြည့်ဘဲ validation loss အငယ်ဆုံး နေရာကို ရှာထားတာပါ။ ဒါဆို နောက်ဆုံး epoch ၄ နဲ့ ဘယ် checkpoint ကို ရွေးပေးမလဲ ခန့်မှန်းကြည့်ပါ။
+      [[mark:run-1]] Run နှိပ်ပြီး နှစ်ကြောင်းလုံးကို ယှဉ်ကြည့်ရအောင်။
+      [[mark:pt-last1]] ပထမကြောင်းမှာ နောက်ဆုံး epoch ၄ ရဲ့ training loss က သုည ဒသမ ၅ နဲ့ အနိမ့်ဆုံး ဖြစ်နေပါတယ်။
+      [[mark:pt-best1]] ဒါပေမဲ့ ဒုတိယကြောင်းကို ကြည့်လိုက်ပါ၊ အကောင်းဆုံး ရွေးပေးလိုက်တာက validation loss ၁ ဒသမ ၄ ရှိတဲ့ checkpoint ၃ ပါ။ Epoch ၄ မှာ training loss သုည ဒသမ ၅ အထိ ကျသွားပေမဲ့ validation က ၁ ဒသမ ၈ ကို ပြန်တက်ပြီး overfit စ နေပြီမို့ checkpoint ၃ ကိုပဲ ယူရမှာ ဖြစ်ပါတယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၃
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=43
+    actions:
+      - id: close-pdf
         type: pdf.close
-        at:
-          scene: start
-      - id: focus
+        at: { scene: start }
+      - id: sel-min
         type: editor.select
-        at:
-          mark: focus
+        at: { mark: sel-min }
         target:
           file: main.py
           text: min(valid)
       - id: run
         type: runtime.run
-        at:
-          mark: run
+        at: { mark: run-1 }
         timeoutMs: 15000
-      - id: verify
+      - id: verify-run-1
         type: expect.output
-        at:
-          afterAction: run
-        contains: checkpoint 3 validation 1.4
-      - id: result
+        at: { afterAction: run }
+        contains: best checkpoint 3 validation 1.4
+      - id: pt-last1
         type: console.point
-        at:
-          mark: result
-        target:
-          text: checkpoint 3 validation 1.4
-  - id: practice
-    chapter: ကိုယ်တိုင် ပြောင်းစမ်းပါ
+        at: { mark: pt-last1 }
+        target: { text: last training loss 0.5 }
+      - id: pt-best1
+        type: console.point
+        at: { mark: pt-best1 }
+        target: { text: best checkpoint 3 validation 1.4 }
+
+  - id: code-run2
+    chapter: Validation ဆက်ကျနေရင် ဘယ် Checkpoint ကို ရွေးမလဲ
     narration: |-
-      ခဏရပ်ပြီး နောက်ဆုံး validation တန်ဖိုးကို ၁ ဒသမ ၂ ပြောင်းစမ်းပါ။
-      [[mark:answer]] အခု စတုတ္ထအကြိမ်ကို ရွေးမယ်။ ရွေးဖို့ validation သုံးပြီး အပြီးသတ် အစွမ်းကိုတော့ မထိထားတဲ့ test နဲ့ တိုင်းပါ။
+      အခု ဒါနဲ့ ပြောင်းပြန် ကျန်းမာတဲ့ training အခြေအနေကို စမ်းကြည့်ရအောင်။ ကိုယ်က data ကို ပိုသန့်ရှင်းအောင် ပြင်ပြီး ထပ်သင်လိုက်တော့ စတုတ္ထ epoch မှာ validation loss က ၁ ဒသမ ၈ ကို မတက်တော့ဘဲ ၁ ဒသမ ၂ အထိ ဆက်ကျသွားတယ် ဆိုပါစို့။
+      [[mark:type-valid]] ဒီမှာ နောက်ဆုံး validation တန်ဖိုးကို ၁ ဒသမ ၂ လို့ ပြောင်းထည့်လိုက်ပါမယ်။ အခုလို training loss ရော validation loss ပါ အတူတူ ဆက်ကျနေတဲ့အခါ ဘယ် checkpoint ကို ရွေးပေးမလဲ ကြည့်ရအောင်။
+      [[mark:run-2]] Run နှိပ်ပြီး ပြန်စစ်ကြည့်မယ်။
+      [[mark:pt-best2]] တွေ့လား၊ အခုတော့ validation ၁ ဒသမ ၂ နဲ့ checkpoint ၄ ကို ရွေးပေးသွားပါပြီ။ Validation loss ဆက်ကျနေသရွေ့ model က မမြင်ဖူးသေးတဲ့ ဥပမာတွေအပေါ်ပါ တကယ် တိုးတက်နေတုန်းပဲဆိုတဲ့ လက္ခဏာပါ။ ပြီးမှ ရွေးလိုက်တဲ့ checkpoint ရဲ့ အပြီးသတ် အစွမ်းကို မထိရသေးတဲ့ test set နဲ့ တစ်ခါတည်း တိုင်းရမှာ ဖြစ်ပါတယ်။
     sources:
-      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၂–၄၃
-        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=42
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၃
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=43
     actions:
-      - id: expand
+      - id: collapse-for-valid
         type: runtime.collapseDock
-        at:
-          scene: start
-      - id: change
-        type: editor.select
-        at:
-          afterAction: expand
+        at: { scene: start }
+      - id: type-valid
+        type: editor.type
+        at: { mark: type-valid }
         target:
           file: main.py
-          text: 1.4, 1.8
+          after: "valid = [2.5, 1.7, 1.4, 1.8]\n"
+        text: "valid[-1] = 1.2\n"
+        cadence: fast-explainer
+      - id: verify-valid
+        type: expect.file
+        at: { afterAction: type-valid }
+        path: main.py
+        contains: "valid[-1] = 1.2"
+      - id: rerun
+        type: runtime.run
+        at: { mark: run-2 }
+        timeoutMs: 15000
+      - id: verify-run-2
+        type: expect.output
+        at: { afterAction: rerun }
+        contains: best checkpoint 4 validation 1.2
+      - id: pt-best2
+        type: console.point
+        at: { mark: pt-best2 }
+        target: { text: best checkpoint 4 validation 1.2 }
+
+  - id: handover-recap
+    chapter: ကိုယ်တိုင် စမ်းကြည့်ပြီး ပြန်ချုပ်မယ်
+    narration: |-
+      ကဲ၊ အခုတော့ ကိုယ်တိုင် ပြောင်းစမ်းကြည့်ဖို့ အလှည့် ရောက်ပါပြီ။
+      [[mark:sel-try]] သင်ခန်းစာကို ခဏရပ်ပြီး train နဲ့ valid စာရင်းနှစ်ခုလုံးရဲ့ အဆုံးမှာ ပဉ္စမ epoch တစ်ခု ထပ်ဖြည့်ကြည့်ပါ။ ဥပမာ train မှာ သုည ဒသမ ၃ အထိ ဆက်ကျပြီး valid မှာ ၁ ဒသမ ၆ ကို ပြန်တက်သွားရင် ဘယ် checkpoint ကို early stopping က ရွေးမလဲ Run နှိပ်ကြည့်ပါနော်။
+      [[mark:show-recap]] ပြန်ချုပ်ရရင်၊ data အရည်အသွေးဟာ model ရဲ့ အထက်ဘောင်ပါ။ မြန်မာ data မှာ Zawgyi နဲ့ Unicode ရှင်းပြီး မခွဲခင် deduplicate လုပ်၊ validation အနိမ့်ဆုံး checkpoint ကို ရွေးကာ ထွက်လာတဲ့ စာကို လူကိုယ်တိုင်ပါ ဖတ်စစ်ရပါမယ်။
+      [[mark:pt-next]] အခု ဘာသင်မလဲ၊ config ဘယ်လိုချိန်မလဲ၊ ဘယ်အချိန် ရပ်မလဲ အားလုံး သိသွားပြီဆိုပေမဲ့၊ ၇ ဘီလီယံ model ကို weight အကုန်ပြင်ဖို့ကျတော့ GPU memory မဆံ့ပြန်ဘူးလေ။ နောက်သင်ခန်းစာ ၁၉ မှာ weight ၇ ဘီလီယံလုံး မပြင်ဘဲ LoRA နဲ့ QLoRA သုံးပြီး ဘယ်လို ထပ်သင်မလဲဆိုတာ လေ့လာကြပါမယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၂–၄၃
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=43
+    actions:
+      - id: sel-try
+        type: editor.select
+        at: { mark: sel-try }
+        target:
+          file: main.py
+          text: valid = [2.5, 1.7, 1.4, 1.8]
+      - id: show-recap
+        type: slide.show
+        at: { mark: show-recap }
+        slideId: recap
+      - id: pt-takeaway
+        type: slide.point
+        at: { mark: show-recap, offsetMs: 700 }
+        target: { x: 0.45, y: 0.57 }
+      - id: pt-next
+        type: slide.point
+        at: { mark: pt-next }
+        target: { x: 0.25, y: 0.80 }
 checks:
   - type: timing.p95Ms
     max: 300

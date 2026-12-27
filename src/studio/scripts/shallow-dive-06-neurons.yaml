@@ -12,6 +12,12 @@ lesson:
       main.py: |
         # Neuron တစ်လုံးကနေ network ဘယ်လိုဆောက်မလဲ
 
+        # ၁။ အပြင်ထွက်ချင်စိတ် Neuron တစ်လုံး
+        z = 2 * 0.8 + 3 * (-0.4) + 0.1
+        y = max(0, z)
+        print("neuron output", round(y, 2))
+
+        # ၂။ အလွှာအလိုက် parameter ရေတွက်ခြင်း
         sizes = [3, 4, 4, 2]
         total = 0
         for inputs, outputs in zip(sizes, sizes[1:]):
@@ -19,6 +25,227 @@ lesson:
             print(inputs, "->", outputs, count)
             total += count
         print("total", total)
+  slides:
+    - id: opening
+      contentType: html
+      name: Neuron တစ်လုံးကနေ network ဘယ်လိုဆောက်မလဲ
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:9vh;left:8vw;font:700 1.6vw system-ui,sans-serif;letter-spacing:.12em;color:#79f3c4}.title{position:absolute;top:20vh;left:8vw;width:84vw;font-size:4vw;line-height:1.55;font-weight:800}.sub{position:absolute;top:41vh;left:8vw;width:84vw;font-size:1.95vw;line-height:1.6;color:#cbd8f7}.card{position:absolute;top:55vh;height:24vh;width:39vw;border-radius:1.4vw;padding:2.4vh 2.4vw;border:.22vw solid}.c1{left:8vw;background:#162d68;border-color:#79f3c4}.c2{left:53vw;background:#1b2c5c;border-color:#ffda49}.ch{font:800 2.15vw system-ui,"Noto Sans Myanmar",sans-serif;margin-bottom:1.2vh}.c1 .ch{color:#79f3c4}.c2 .ch{color:#ffda49}.cb{font-size:1.8vw;line-height:1.55;color:#f4f7ff}.foot{position:absolute;bottom:7vh;left:8vw;font:600 1.35vw system-ui,sans-serif;letter-spacing:.08em;color:#9eb3e3}</style><main class="sd"><div class="tag">AI A SHALLOW DIVE &nbsp;·&nbsp; LESSON 06</div><div class="title">Neuron တစ်လုံးကနေ<br>Neural Network ဘယ်လိုဆောက်မလဲ</div><div class="sub">ဥပမာ — “ဒီနေ့ အပြင်ထွက်ချင်စိတ်” ကို အဝင်ကိန်းတွေနဲ့ တွက်ကြည့်ရအောင်</div><div class="card c1"><div class="ch">နေသာမှု = 2 · w₁ = 0.8</div><div class="cb">နေသာတာကို ကြိုက်လို့ အပေါင်းဘက် ဆွဲပေးတဲ့ weight</div></div><div class="card c2"><div class="ch">အလုပ်များမှု = 3 · w₂ = -0.4</div><div class="cb">အလုပ်များရင် မထွက်ချင်လို့ အနုတ်ဘက် ဆွဲတဲ့ weight</div></div><div class="foot">INTRODUCTION TO AI — A SHALLOW DIVE &nbsp;/&nbsp; CHAPTER 06</div></main>'
+    - id: activations-scale
+      contentType: html
+      name: Activation ၄ မျိုးနဲ့ တကယ့် Model အရွယ်အစား
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:6vh;left:8vw;font:700 1.5vw system-ui,sans-serif;letter-spacing:.12em;color:#79f3c4}.title{position:absolute;top:11.5vh;left:8vw;width:84vw;font-size:3vw;font-weight:800;line-height:1.4}.grid{position:absolute;top:22vh;left:8vw;width:84vw;height:44vh;display:grid;grid-template-columns:1fr 1fr;gap:2vh 2.2vw}.card{border-radius:1.2vw;padding:2vh 2vw;background:#162b61;border-left:.55vw solid}.k1{border-color:#79f3c4}.k2{border-color:#ffda49}.k3{border-color:#c084fc}.k4{border-color:#ff7b72}.ch{font:800 1.9vw system-ui,"Noto Sans Myanmar",sans-serif;margin-bottom:.7vh}.k1 .ch{color:#79f3c4}.k2 .ch{color:#ffda49}.k3 .ch{color:#d8b4fe}.k4 .ch{color:#ff9b94}.cb{font-size:1.58vw;line-height:1.48;color:#eef3ff}.scale{position:absolute;top:71vh;left:8vw;width:84vw;height:21vh;border-radius:1.2vw;padding:2vh 2.4vw;background:#122554;border:.2vw solid #3c5ba9}.sh{font:800 1.75vw system-ui,"Noto Sans Myanmar",sans-serif;color:#ffda49;margin-bottom:1.2vh}.cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.5vw;font-size:1.55vw;line-height:1.48;color:#e6eeff}.hi{color:#79f3c4;font-weight:800}</style><main class="sd"><div class="tag">CHAPTER 06 &nbsp;·&nbsp; ACTIVATIONS &amp; SCALE</div><div class="title">အသုံးများတဲ့ Activation ၄ မျိုးနဲ့ တကယ့် Model အရွယ်</div><div class="grid"><div class="card k1"><div class="ch">ReLU · max(0, x)</div><div class="cb">အနုတ်ကို 0 လုပ်၊ အပေါင်းကို အတိုင်းထား · အရိုးဆုံးနဲ့ အမြန်ဆုံး</div></div><div class="card k2"><div class="ch">Sigmoid · 0 မှ 1 ကြား</div><div class="cb">တန်ဖိုးကို 0 နဲ့ 1 ကြား ချုံ့ပေး · Probability နဲ့ Gate နေရာတွေ</div></div><div class="card k3"><div class="ch">GELU · ချောမွေ့တဲ့ ReLU</div><div class="cb">ထောင့်ချိုးမပါအောင် ချောထား · BERT နဲ့ GPT-2 မှာ သုံး</div></div><div class="card k4"><div class="ch">SiLU (Swish)</div><div class="cb">x × sigmoid(x) · Llama နဲ့ Qwen လို ခေတ်သစ် LLM တွေမှာ သုံး</div></div></div><div class="scale"><div class="sh">တည်ဆောက်ပုံ တူပေမဲ့ အရေအတွက်ပဲ ကွာတယ် (config.json)</div><div class="cols"><div><span class="hi">ဒီအခန်း</span><br>3 layers · width 4 · 46 params</div><div><span class="hi">GPT-2 small</span><br>12 layers · width 768 · 124M</div><div><span class="hi">Llama 3 (8B)</span><br>32 layers · width 4,096 · 8B</div></div></div></main>'
+    - id: recap
+      contentType: html
+      name: ပြန်ချုပ်ရရင်
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:10vh;left:8vw;font:700 1.6vw system-ui,sans-serif;letter-spacing:.12em;color:#ffda49}.box{position:absolute;top:22vh;left:8vw;width:84vw;height:40vh;border-radius:1.6vw;background:#162b61;border:.22vw solid #ffda49;padding:4vh 3.5vw;display:flex;flex-direction:column;justify-content:center;gap:2.6vh}.line{font-size:2.4vw;line-height:1.6;font-weight:700}.a{color:#79f3c4}.b{color:#ffda49}.next{position:absolute;top:70vh;left:8vw;width:84vw;padding:2.6vh 2.8vw;border-radius:1.2vw;background:#122554;border:.16vw solid #3c5ba9;font-size:1.85vw;line-height:1.55;color:#d6e2ff}.nl{color:#79f3c4;font-weight:800;margin-right:1vw}</style><main class="sd"><div class="tag">LESSON 06 &nbsp;·&nbsp; TAKEAWAY</div><div class="box"><div class="line"><span class="a">Neuron တစ်လုံး</span> — Weight မြှောက်ပေါင်း + Bias + Nonlinear Activation</div><div class="line"><span class="b">Neural Network</span> — Layer တွေ ဆင့်တည်ဆောက် · Weight နဲ့ Bias အားလုံးက Parameter</div></div><div class="next"><span class="nl">NEXT 07</span>ခန့်မှန်းချက် လွဲသွားရင် ဘယ် Weight ကို ဘယ်လောက် ပြင်ရမလဲ — Backpropagation</div></main>'
+  whiteboardAssets:
+    - {
+        id: n-title,
+        kind: text,
+        x: 265,
+        y: 158,
+        width: 820,
+        height: 48,
+        text: "Neuron · အပြင်ထွက်ချင်စိတ် တွက်ပုံ",
+        strokeColor: "#1e1e1e",
+        fontSize: 36,
+      }
+    - {
+        id: in1-box,
+        kind: rectangle,
+        x: 265,
+        y: 230,
+        width: 225,
+        height: 80,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: in1-txt,
+        kind: text,
+        x: 265,
+        y: 252,
+        width: 225,
+        height: 36,
+        align: center,
+        text: "နေသာ 2 × 0.8",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: in2-box,
+        kind: rectangle,
+        x: 265,
+        y: 360,
+        width: 225,
+        height: 80,
+        rounded: true,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: in2-txt,
+        kind: text,
+        x: 265,
+        y: 382,
+        width: 225,
+        height: 36,
+        align: center,
+        text: "အလုပ် 3 × -0.4",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: arr-in1,
+        kind: freedraw,
+        stroke: arrow-down-right,
+        x: 496,
+        y: 280,
+        width: 68,
+        height: 48,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: arr-in2,
+        kind: freedraw,
+        stroke: arrow-up-right,
+        x: 496,
+        y: 344,
+        width: 68,
+        height: 48,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: bias-box,
+        kind: rectangle,
+        x: 562,
+        y: 215,
+        width: 156,
+        height: 58,
+        rounded: true,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: bias-txt,
+        kind: text,
+        x: 562,
+        y: 226,
+        width: 156,
+        height: 36,
+        align: center,
+        text: "bias 0.1",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: arr-bias,
+        kind: freedraw,
+        stroke: arrow-down,
+        x: 626,
+        y: 277,
+        width: 28,
+        height: 34,
+        strokeColor: "#6741d9",
+      }
+    - { id: sum-box, kind: ellipse, x: 572, y: 315, width: 136, height: 96, strokeColor: "#1971c2" }
+    - {
+        id: sum-txt,
+        kind: text,
+        x: 572,
+        y: 345,
+        width: 136,
+        height: 36,
+        align: center,
+        text: "Σ = 0.5",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: calc-note,
+        kind: text,
+        x: 265,
+        y: 472,
+        width: 820,
+        height: 36,
+        text: "1.6 + (-1.2) + 0.1 = 0.5  (dot product + bias)",
+        strokeColor: "#1971c2",
+        fontSize: 28,
+      }
+    - {
+        id: arr-relu,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 714,
+        y: 345,
+        width: 46,
+        height: 36,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: relu-box,
+        kind: rectangle,
+        x: 766,
+        y: 320,
+        width: 120,
+        height: 86,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: relu-txt,
+        kind: text,
+        x: 766,
+        y: 345,
+        width: 120,
+        height: 36,
+        align: center,
+        text: "ReLU",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: arr-out,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 892,
+        y: 345,
+        width: 46,
+        height: 36,
+        strokeColor: "#2f9e44",
+      }
+    - { id: out-box, kind: ellipse, x: 944, y: 315, width: 136, height: 96, strokeColor: "#2f9e44" }
+    - {
+        id: out-txt,
+        kind: text,
+        x: 944,
+        y: 345,
+        width: 136,
+        height: 36,
+        align: center,
+        text: "0.5",
+        strokeColor: "#2f9e44",
+        fontSize: 28,
+      }
+    - {
+        id: out-under,
+        kind: freedraw,
+        stroke: double-underline,
+        x: 952,
+        y: 418,
+        width: 120,
+        height: 14,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: out-note,
+        kind: text,
+        x: 265,
+        y: 530,
+        width: 820,
+        height: 36,
+        text: "ReLU(0.5) = 0.5  →  အပြင်ထွက်ဘက် နည်းနည်းယိမ်း",
+        strokeColor: "#2f9e44",
+        fontSize: 28,
+      }
   pdf:
     asset: Introduction-to-AI-A-Shallow-Dive-MM.pdf
     sha256: 5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c
@@ -34,165 +261,278 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    result:
-      status: success
-      output: |
-        3 -> 4 16
-        4 -> 4 20
-        4 -> 2 10
-        total 46
+    results:
+      run:
+        status: success
+        output: |
+          neuron output 0.5
+          3 -> 4 16
+          4 -> 4 20
+          4 -> 2 10
+          total 46
+      rerun:
+        status: success
+        output: |
+          neuron output 0.5
+          3 -> 4 16
+          4 -> 4 20
+          4 -> 3 15
+          total 51
 scenes:
-  - id: page-14
-    chapter: အဝင်နှစ်ခုနဲ့ အထွက်တစ်ခု
+  - id: hook
+    chapter: ဒီနေ့ အပြင်ထွက်ချင်စိတ်နဲ့ Neuron တစ်လုံး
     narration: |-
-      အိမ်ဈေးတွက်တဲ့အခါ အကျယ်အပြင် မြို့လယ်နဲ့ ဝေးတဲ့အကွာအဝေးကိုပါ ထည့်ချင်ရင် ဘယ်လိုလုပ်မလဲ။ အချက်တစ်ခုစီအတွက် သီးခြား weight ပေးမယ်။ တစ်ခုက ဈေးတက်စေပြီး နောက်တစ်ခုက လျော့စေနိုင်တယ်။ အားလုံး သုညဖြစ်ရင်တောင် အခြေခံတန်ဖိုး ထည့်ပေးနိုင်တာက bias ပါ။
-      [[mark:p14-2]] ပုံထဲမှာ အဝင် ၂ ကို သုည ဒသမ ၈ နဲ့ မြှောက်လို့ ၁ ဒသမ ၆ ရတယ်။ အဝင် ၃ ကို အနုတ် သုည ဒသမ ၄ နဲ့ မြှောက်လို့ အနုတ် ၁ ဒသမ ၂ ရတယ်။ ပေါင်းလို့ရတဲ့ သုည ဒသမ ၄ ကို bias သုည ဒသမ ၁ ထပ်ပေါင်းတော့ သုည ဒသမ ၅ ရတယ်။
-      [[mark:p14-3]] အစိမ်းရောင်မျဉ်းလေးက ReLU ပါ။ အနှုတ်ဆို သုညပြန်ပေးတယ်။ အခု အပေါင်းမို့ ရသလောက် ပြန်ထုတ်ပေးတယ်။ အဝင်တွေကို weight နဲ့ မြှောက်ပေါင်း၊ bias ထည့်၊ activation ဖြတ်တဲ့ တွက်ချက်မှုတစ်ခုဟာ artificial neuron ပါ။
+      ပြီးခဲ့တဲ့ သင်ခန်းစာမှာ dot product နဲ့ gradient အခြေခံတွေ လေ့လာခဲ့ပြီးပါပြီ။ အိမ်ဈေးကို မျဉ်းဖြောင့်တစ်ကြောင်းနဲ့ ခန့်မှန်းလို့ ရပေမဲ့၊ ပုံထဲက ကြောင်ကို မှတ်တာ၊ စာအဓိပ္ပာယ် ဖမ်းတာကျတော့ မျဉ်းဖြောင့်တစ်ကြောင်းနဲ့ မရနိုင်ပါဘူး။ ဒါကြောင့် ရိုးရှင်းတဲ့ neuron တွေ အများကြီး ဆင့်ပြီး neural network တည်ဆောက်ကြတာပါ။
+      [[mark:pt-sun]] ဥပမာတစ်ခုနဲ့ စ ကြည့်ရအောင်။ ဒီနေ့ အပြင်ထွက်ချင်စိတ် တွက်ပေးတဲ့ neuron တစ်လုံး ဆိုပါစို့။ ပထမ အဝင် နေသာမှုက ၂ ဖြစ်ပြီး၊ နေသာတာ ကြိုက်လို့ weight ကို အပေါင်း သုည ဒသမ ၈ ပေးထားပါတယ်။
+      [[mark:pt-work]] ဒုတိယ အဝင် အလုပ်များမှုက ၃ ဖြစ်ပြီး၊ အလုပ်များရင် မထွက်ချင်လို့ weight ကို အနုတ် သုည ဒသမ ၄ ပေးထားပါတယ်။ ဒီ weight နဲ့ bias ကို လူက ရေးထည့်ရတာ မဟုတ်ပါဘူးနော်၊ ကျပန်းကိန်းတွေကနေ စ ပြီး training က ပြင်ယူသွားတာပါ။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၄
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=14
     actions:
-      - id: p14-1
-        type: pdf.show
-        at:
-          scene: start
-        page: 1
-        zoom: 2.12
-        x: 0.5
-        y: 0
-      - id: p14-2
-        type: pdf.show
-        at:
-          mark: p14-2
-        page: 1
-        zoom: 2.12
-        x: 0.5
-        y: 0.72
-      - id: p14-3
-        type: pdf.show
-        at:
-          mark: p14-3
-        page: 1
-        zoom: 2.12
-        x: 0.5
-        y: 1
-  - id: page-15
-    chapter: မျဉ်းနဲ့ အစက်ကို ရေတွက်မယ်
+      - id: show-opening
+        type: slide.show
+        at: { scene: start }
+        slideId: opening
+      - id: point-sun
+        type: slide.point
+        at: { mark: pt-sun }
+        target: { x: 0.24, y: 0.74 }
+      - id: point-work
+        type: slide.point
+        at: { mark: pt-work }
+        target: { x: 0.70, y: 0.74 }
+
+  - id: board-neuron
+    chapter: Neuron တစ်လုံးထဲက အဆင့်သုံးဆင့်
     narration: |-
-      ဘယ်ဘက်က အဖြူစက် ၃ စက်ကို အပြာစက် ၄ စက်စီနဲ့ ဆက်ထားတယ်။ မျဉ်းတိုင်းမှာ weight တစ်လုံးဆို ၁၂ လုံး။ အပြာစက်တစ်စက်ကို bias တစ်လုံးစီဆို နောက်ထပ် ၄ လုံး။ ပထမအလွှာအတွက် ၁၆ လုံးပေါ့။ ကြားမှာရှိတဲ့ hidden layer ရဲ့ အထွက်က နောက်အလွှာရဲ့ အဝင်ဖြစ်တယ်။
-      [[mark:p15-2]] နောက်အလွှာမှာ ၄ နဲ့ ၄ မြှောက်ပြီး ၄ ပေါင်းရင် ၂၀၊ နောက်ဆုံးမှာ ၄ နဲ့ ၂ မြှောက်ပြီး ၂ ပေါင်းရင် ၁၀ ပါ။ ပေါင်းရင် ၄၆ လုံး။ အနက်ရောင်အကွက်ထဲက Linear တစ်ကြောင်းစီကို ဒီလိုဖတ်နိုင်တယ်။
-      [[mark:p15-3]] ကြားမှာ activation မထည့်ရင် ဘာဖြစ်မလဲ။ ၂ ဆ မြှောက်ပြီး ၃ ဆ ဆက်မြှောက်တာက ၆ ဆ တစ်ခါတည်း မြှောက်တာနဲ့ တူတယ်။ Matrix တွေလည်း ဒီလိုပေါင်းချုံ့လို့ရတယ်။ ကြားမှာ မျဉ်းကို ချိုးပေးမှ ပိုရှုပ်တဲ့ ပုံစံတွေ သင်ယူနိုင်တယ်။
+      ကဲ၊ ဒီ neuron တစ်လုံးထဲမှာ ဂဏန်းတွေ ဘယ်လို စီးဆင်းသလဲ၊ whiteboard ပေါ်မှာ ဆွဲကြည့်ရအောင်။
+      [[mark:wb-inputs]] ပထမအဆင့်မှာ အဝင်တစ်ခုစီကို weight နဲ့ မြှောက်ပါတယ်။ နေသာမှု ၂ နဲ့ သုည ဒသမ ၈ မြှောက်တော့ ၁ ဒသမ ၆၊ အလုပ်များမှု ၃ နဲ့ အနုတ် သုည ဒသမ ၄ မြှောက်တော့ အနုတ် ၁ ဒသမ ၂ ရပါတယ်။ ဒါက သင်ခန်းစာ ၅ က dot product အတိုင်းပါပဲ။
+      [[mark:wb-sum]] ဒုတိယအဆင့်မှာ အဝင်အားလုံး သုညဖြစ်နေရင်တောင် ရှိမယ့် bias သုည ဒသမ ၁ ကို ထပ်ပေါင်းပါတယ်။ ၁ ဒသမ ၆ နဲ့ အနုတ် ၁ ဒသမ ၂ ပေါင်းရင် သုည ဒသမ ၄၊ bias ထပ်ပေါင်းတော့ ပေါင်းလဒ် သုည ဒသမ ၅ ရလာပါတယ်။
+      [[mark:wb-relu]] တတိယအဆင့်မှာ ReLU activation ထဲ ဖြတ်လိုက်ပါတယ်။ ReLU က အနှုတ်ဆို သုည၊ အပေါင်းဆို အတိုင်း ပြန်ထုတ်ပေးတာမို့ အခု အထွက် သုည ဒသမ ၅ ထွက်လာပါပြီ။ ဆိုလိုတာက အပြင်ထွက်ချင်တဲ့ဘက် နည်းနည်း ယိမ်းနေတာပေါ့။
+      [[mark:wb-point-bias]] သတိထားရမှာက neuron လို့ ခေါ်ပေမဲ့ လူ့ဦးနှောက်ဆဲလ်လို အလုပ်လုပ်နေတာ မဟုတ်ပါဘူး၊ အမြှောက်၊ အပေါင်းနဲ့ function ပါတဲ့ ဖော်မြူလာလေးပါပဲ။ ပြီးတော့ ဒီ weight နဲ့ bias တွေအားလုံးက training မှာ ပြင်ယူမယ့် parameter တွေ ဖြစ်ပါတယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၄
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=14
+    actions:
+      - id: close-opening
+        type: slide.close
+        at: { scene: start }
+      - id: open-board
+        type: whiteboard.apply
+        at: { scene: start }
+        open: true
+        clear: true
+        upsertIds: [n-title]
+      - id: draw-inputs
+        type: whiteboard.apply
+        at: { mark: wb-inputs }
+        upsertIds: [in1-box, in1-txt, in2-box, in2-txt, arr-in1, arr-in2]
+        drawMs: 2100
+      - id: draw-sum
+        type: whiteboard.apply
+        at: { mark: wb-sum }
+        upsertIds: [bias-box, bias-txt, arr-bias, sum-box, sum-txt, calc-note]
+        drawMs: 2100
+      - id: draw-relu
+        type: whiteboard.apply
+        at: { mark: wb-relu }
+        upsertIds: [arr-relu, relu-box, relu-txt, arr-out, out-box, out-txt, out-under, out-note]
+        drawMs: 2600
+      - id: point-bias
+        type: whiteboard.point
+        at: { mark: wb-point-bias }
+        target: { assetId: bias-box }
+
+  - id: book-layers
+    chapter: Layer တွေ ဆင့်ပြီး Deep Network တည်ဆောက်ပုံ
+    narration: |-
+      Neuron တွေကို ဘေးတိုက်စီပြီး ရှေ့နောက် ဆင့်လိုက်ရင် ဘယ်လို ဖြစ်လာသလဲ၊ စာမျက်နှာ ၁၅ က ပုံ ၆ ဒသမ ၂ ကို ဖွင့်ကြည့်ရအောင်။
+      [[mark:count-params]] ဘယ်ဘက် input ၃ ခု၊ အလယ် hidden ၄ လုံးစီ နှစ်တန်း၊ ညာဘက် output ၂ ခုပါ။ မျဉ်းတိုင်းက weight၊ အပြာနဲ့ အစိမ်း အစက်တိုင်းမှာ bias ရှိပါတယ်။ ဒါကြောင့် ၃ မြှောက် ၄ ပေါင်း ၄ က ၁၆၊ ၄ မြှောက် ၄ ပေါင်း ၄ က ၂၀၊ ၄ မြှောက် ၂ ပေါင်း ၂ က ၁၀၊ စုစုပေါင်း parameter ၄၆ လုံးပါ။ ၇ ဘီလီယံ model ဆိုတာ ဒီလို ဂဏန်း ခုနစ်ဘီလီယံ ပါတာကို ပြောတာပါ။
+      [[mark:why-deep]] ဒါဆို layer တွေ အများကြီး ဘာလို့ ဆင့်ရတာလဲ။ ပုံတစ်ပုံမှာ အစောပိုင်း layer တွေက အနားသတ်မျဉ်းလို ရိုးရိုးပုံစံ၊ အလယ်ပိုင်းက မျက်လုံးနဲ့ နှာခေါင်း၊ နောက်ဆုံးပိုင်းက မျက်နှာတစ်ခုလုံးကို တွဲဖမ်းတာပါ။ ဒီလို အထပ်ထပ် ဆင့်ထားလို့ Deep Learning လို့ ခေါ်တာပါ။
+      [[mark:why-nonlinear]] ဒါပေမဲ့ ကြားမှာ nonlinear activation မထည့်ရင်တော့ ဘာမှ မထူးပါဘူး။ နှစ်ဆ မြှောက်ပြီး သုံးဆ ဆက်မြှောက်တာက ခြောက်ဆ တစ်ခါတည်း မြှောက်တာနဲ့ အတူတူပဲလေ။ အလွှာ တစ်ရာ ဆင့်လည်း မျဉ်းဖြောင့်တစ်ကြောင်း ပြန်ချုံ့သွားမှာမို့ nonlinear activation မဖြစ်မနေ လိုတာပါ။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၅
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=15
     actions:
-      - id: p15-1
+      - id: close-board
+        type: whiteboard.apply
+        at: { scene: start }
+        open: false
+      - id: show-p15-top
         type: pdf.show
-        at:
-          scene: start
+        at: { scene: start }
         page: 2
-        zoom: 2.12
+        zoom: 1.95
         x: 0.5
-        y: 0
-      - id: p15-2
+        y: 0.16
+      - id: show-p15-bot
         type: pdf.show
-        at:
-          mark: p15-2
+        at: { mark: why-deep }
         page: 2
-        zoom: 2.12
+        zoom: 1.95
         x: 0.5
-        y: 0.45
-      - id: p15-3
-        type: pdf.show
-        at:
-          mark: p15-3
-        page: 2
-        zoom: 2.12
-        x: 0.5
-        y: 1
-  - id: page-16
-    chapter: Activation ရွေးပုံ
+        y: 0.92
+
+  - id: activations-overview
+    chapter: Activation ၄ မျိုးနဲ့ တကယ့် Model အရွယ်အစား
     narration: |-
-      ReLU က သုညမှာ ချိုးတယ်။ Sigmoid က သုညနဲ့ ၁ ကြား ချုံ့ပေးလို့ ဘယ်လောက် ဖွင့်ပေးမလဲဆိုတဲ့ gate မှာ သုံးနိုင်တယ်။ GELU နဲ့ SiLU က အကွေးပြေပြီး အနှုတ်အနည်းငယ် ဖြတ်ခွင့်ပေးတယ်။ SiLU မှာ အဝင်ကို သူ့ sigmoid တန်ဖိုးနဲ့ မြှောက်တယ်။
-      [[mark:p16-2]] Config ထဲက hidden act က activation အမျိုးအစား၊ layer အရေအတွက်က အနက်၊ hidden size က အကျယ်ကို ပြတယ်။ ဥပမာ Llama ၃ ရဲ့ ဒီပုံစံမှာ ၃၂ လွှာ၊ အကျယ် ၄၀၉၆ ပါ။ အလွှာတိုးတာနဲ့ အကျယ်တိုးတာ ခွဲဖတ်ကြည့်ပါ။
+      လက်တွေ့ model တွေမှာ သုံးတဲ့ activation တွေနဲ့ အရွယ်အစား ကွာခြားပုံကို ကြည့်ရအောင်။
+      [[mark:pt-relu-sig]] အပေါ်တန်းမှာ ReLU နဲ့ Sigmoid ပါ။ ReLU က အနှုတ်ကို သုည လုပ်ပြီး တွက်ရ အမြန်ဆုံးပါ။ Sigmoid က သုညနဲ့ ၁ ကြား ချုံ့ပေးလို့ probability နဲ့ gate တွေမှာ သုံးပါတယ်။
+      [[mark:pt-gelu-silu]] အောက်တန်းက GELU နဲ့ SiLU က ထောင့်ချိုး မပါအောင် ချောထားတာပါ။ BERT နဲ့ GPT ၂ မှာ GELU သုံးပြီး၊ Llama နဲ့ Qwen လို LLM တွေမှာ SiLU သုံးပါတယ်။
+      [[mark:pt-scale]] အောက်ဆုံးအကွက်ကို ကြည့်ပါနော်။ ဒီအခန်းက network မှာ ၄၆ လုံးပဲ ရှိပေမဲ့၊ GPT ၂ small မှာ ၁၂ လွှာနဲ့ ၁၂၄ သန်း၊ Llama ၃ မှာ ၃၂ လွှာ၊ အကျယ် ၄၀၉၆ နဲ့ ၈ ဘီလီယံ ရှိပါတယ်။ တည်ဆောက်ပုံ တူပေမဲ့ အရေအတွက်ပဲ ကွာတာဖြစ်ပြီး model config ထဲမှာ ဒီတန်ဖိုးတွေ တိုက်ရိုက် ဖတ်နိုင်ပါတယ်။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၆
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=16
     actions:
-      - id: p16-1
-        type: pdf.show
-        at:
-          scene: start
-        page: 3
-        zoom: 2.12
-        x: 0.5
-        y: 0
-      - id: p16-2
-        type: pdf.show
-        at:
-          mark: p16-2
-        page: 3
-        zoom: 2.12
-        x: 0.5
-        y: 0.79
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: |-
-      Python မှာ အလွှာနှစ်ခုစီကို တွဲပြီး မျဉ်းတွေ ရေတွက်မယ်။
-      [[mark:focus]] ပထမပိုင်းက weight တွေ၊ နောက်ဆုံးပေါင်းတာက bias တွေပါ။ ပုံထဲက စုစုပေါင်းနဲ့ ကိုက်မလား။
-      [[mark:run]] အတွဲသုံးတွဲကို ပေါင်းကြည့်မယ်။
-      [[mark:result]] ၄၆ တိတိပါ။ ReLU မှာ ဒီလိုထပ်ရေတွက်ရမယ့် weight မရှိဘူး။
-    sources:
-      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၄–၁၆
-        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=14
-    actions:
-      - id: close
+      - id: close-pdf
         type: pdf.close
-        at:
-          scene: start
-      - id: focus
+        at: { scene: start }
+      - id: show-act-slide
+        type: slide.show
+        at: { scene: start }
+        slideId: activations-scale
+      - id: point-relu-sig
+        type: slide.point
+        at: { mark: pt-relu-sig }
+        target: { x: 0.25, y: 0.39 }
+      - id: point-gelu-silu
+        type: slide.point
+        at: { mark: pt-gelu-silu }
+        target: { x: 0.72, y: 0.61 }
+      - id: point-scale
+        type: slide.point
+        at: { mark: pt-scale }
+        target: { x: 0.48, y: 0.88 }
+
+  - id: code-run1
+    chapter: Python နဲ့ Neuron အထွက်ရော Parameter ရော တွက်မယ်
+    narration: |-
+      အခု Python ထဲမှာ အပိုင်းနှစ်ပိုင်းလုံးကို တစ်ခါတည်း တွက်ကြည့်ရအောင်။ အပေါ်ပိုင်းမှာ အပြင်ထွက်ချင်စိတ် neuron နဲ့ ReLU အထွက်ကို ရေးထားပါတယ်။
+      [[mark:sel-zip]] အောက်ပိုင်းမှာ ၃၊ ၄၊ ၄၊ ၂ layer တွေကို zip နဲ့ ကပ်လျက် နှစ်ခုစီ တွဲပြီး weight နဲ့ bias တွေကို ပေါင်းသွားမှာပါ။ Run နှိပ်ရင် neuron အထွက်နဲ့ parameter စုစုပေါင်း ဘယ်လောက် ထွက်မယ် ထင်သလဲ။
+      [[mark:run-1]] Run နှိပ်ပြီး စစ်ကြည့်ရအောင်။
+      [[mark:pt-neuron]] ပထမကြောင်းမှာ neuron အထွက် သုည ဒသမ ၅ နဲ့ whiteboard နဲ့ ကွက်တိ ကိုက်ပါတယ်။
+      [[mark:pt-l1]] ဒုတိယကြောင်း ၃ ကနေ ၄ ကို ၁၆ လုံး၊
+      [[mark:pt-l2]] တတိယကြောင်း ၄ ကနေ ၄ ကို ၂၀ လုံး၊
+      [[mark:pt-l3]] စတုတ္ထကြောင်း ၄ ကနေ ၂ ကို ၁၀ လုံး ထွက်လာပါတယ်။
+      [[mark:pt-total]] နောက်ဆုံးကြောင်းမှာ စုစုပေါင်း parameter ၄၆ လုံး ရပါပြီ။ ReLU မှာ weight မပါလို့ parameter ထပ်မတိုးဘူးနော်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၄–၁၅
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=15
+      - title: Python · Built-in Functions (zip)
+        url: https://docs.python.org/3/library/functions.html#zip
+    actions:
+      - id: close-act-slide
+        type: slide.close
+        at: { scene: start }
+      - id: sel-zip
         type: editor.select
-        at:
-          mark: focus
+        at: { mark: sel-zip }
         target:
           file: main.py
-          text: inputs * outputs + outputs
+          text: count = inputs * outputs + outputs
       - id: run
         type: runtime.run
-        at:
-          mark: run
+        at: { mark: run-1 }
         timeoutMs: 15000
-      - id: verify
+      - id: verify-run-1
         type: expect.output
-        at:
-          afterAction: run
+        at: { afterAction: run }
         contains: total 46
-      - id: result
+      - id: pt-neuron
         type: console.point
-        at:
-          mark: result
-        target:
-          text: total 46
-  - id: practice
-    chapter: ကိုယ်တိုင် ပြောင်းစမ်းပါ
+        at: { mark: pt-neuron }
+        target: { text: neuron output 0.5 }
+      - id: pt-l1
+        type: console.point
+        at: { mark: pt-l1 }
+        target: { text: 3 -> 4 16 }
+      - id: pt-l2
+        type: console.point
+        at: { mark: pt-l2 }
+        target: { text: 4 -> 4 20 }
+      - id: pt-l3
+        type: console.point
+        at: { mark: pt-l3 }
+        target: { text: 4 -> 2 10 }
+      - id: pt-total
+        type: console.point
+        at: { mark: pt-total }
+        target: { text: total 46 }
+
+  - id: code-run2
+    chapter: Output Neuron တစ်လုံး တိုးလိုက်ရင် ဘာဖြစ်မလဲ
     narration: |-
-      ခဏရပ်ပြီး အဆုံးက ၂ ကို ၃ လို့ ပြင်ကြည့်ပါ။ အစက်တစ်စက် ထပ်ထည့်ဖို့ ကိန်းဘယ်နှလုံး လိုမလဲ။
-      [[mark:answer]] ချိတ်ဖို့ ၄ လုံး၊ bias ၁ လုံး ထပ်လိုလို့ ၅၁ ရမယ်။ Parameter ရေတွက်ရင် မျဉ်းတွေအပြင် အထွက်တစ်ခုစီရဲ့ bias ပါ ထည့်ပါ။
+      အခု output layer ကို ၂ လုံးအစား ၃ လုံး ပြောင်းလိုက်ရင် parameter ဘယ်နှလုံး ထပ်တိုးလာမယ် ထင်သလဲ။
+      [[mark:type-sizes]] Output ကို ၃ လုံး ပြောင်းထည့်ကြည့်ပါမယ်။ ရှေ့က hidden layer ၄ လုံးက လာချိတ်မယ့် weight ၄ လုံးနဲ့ neuron အသစ်ရဲ့ bias ၁ လုံး၊ စုစုပေါင်း ၅ လုံး ထပ်တိုးရမှာပါ။
+      [[mark:run-2]] Run နှိပ်ပြီး တကယ် ၅၁ လုံး ဖြစ်မဖြစ် စစ်ကြည့်ရအောင်။
+      [[mark:pt-l3-new]] တွေ့လား၊ နောက်ဆုံးအလွှာ ၄ ကနေ ၃ မှာ ၁၀ ကနေ ၁၅ လုံး ဖြစ်သွားပါပြီ။
+      [[mark:pt-tot-new]] စုစုပေါင်းလည်း ၄၆ ကနေ ၅၁ လုံး ဖြစ်သွားပြီနော်။ Neuron တစ်လုံး တိုးရုံနဲ့ မျဉ်းတွေရော bias ပါ လိုက်တက်လာတာ တွေ့ရပါပြီ။
     sources:
-      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၄–၁၆
-        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=14
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၅
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=15
     actions:
-      - id: expand
+      - id: collapse-for-edit
         type: runtime.collapseDock
-        at:
-          scene: start
-      - id: change
-        type: editor.select
-        at:
-          afterAction: expand
+        at: { scene: start }
+      - id: type-sizes
+        type: editor.type
+        at: { mark: type-sizes }
         target:
           file: main.py
-          text: "[3, 4, 4, 2]"
+          after: "sizes = [3, 4, 4, 2]\n"
+        text: "sizes = [3, 4, 4, 3]\n"
+        cadence: fast-explainer
+      - id: verify-sizes
+        type: expect.file
+        at: { afterAction: type-sizes }
+        path: main.py
+        contains: "sizes = [3, 4, 4, 3]"
+      - id: rerun
+        type: runtime.run
+        at: { mark: run-2 }
+        timeoutMs: 15000
+      - id: verify-run-2
+        type: expect.output
+        at: { afterAction: rerun }
+        contains: total 51
+      - id: pt-l3-new
+        type: console.point
+        at: { mark: pt-l3-new }
+        target: { text: 4 -> 3 15 }
+      - id: pt-tot-new
+        type: console.point
+        at: { mark: pt-tot-new }
+        target: { text: total 51 }
+
+  - id: handover-recap
+    chapter: ကိုယ်တိုင် စမ်းကြည့်ပြီး ပြန်ချုပ်မယ်
+    narration: |-
+      ကဲ၊ အခု ကိုယ်တိုင် စမ်းကြည့်ဖို့ အလှည့် ရောက်ပါပြီ။
+      [[mark:sel-try]] ခဏရပ်ပြီး ဒီ neuron ကြောင်းမှာ နေသာမှု ၂ ကို အနုတ် ၂ ပြောင်းကြည့်ရင် ReLU က ဘာထုတ်ပေးမလဲ စမ်းကြည့်ပါ။ ပြီးရင် sizes ထဲမှာ hidden layer တစ်လွှာ ထပ်ဖြည့်ပြီး Run နှိပ်ကြည့်ပါနော်။
+      [[mark:show-recap]] ပြန်ချုပ်ရရင်၊ neuron တစ်လုံးက weight မြှောက်ပေါင်း၊ bias ထည့်ပြီး nonlinear activation ဖြတ်တဲ့ ယူနစ် ဖြစ်ပြီး၊ layer အထပ်ထပ် ဆင့်ထားတာက neural network ပါ။ Weight နဲ့ bias အားလုံးက parameter တွေ ဖြစ်ပါတယ်။
+      [[mark:pt-next]] ဒါဆို ခန့်မှန်းချက် လွဲသွားရင် အထဲက ဘယ် weight ကို ဘယ်လောက် ပြင်ရမလဲ စက်က ဘယ်လို သိသလဲ။ နောက်သင်ခန်းစာမှာ backpropagation ကို အတူတူ လေ့လာကြပါမယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၄–၁၆
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=16
+    actions:
+      - id: sel-try
+        type: editor.select
+        at: { mark: sel-try }
+        target:
+          file: main.py
+          text: "z = 2 * 0.8 + 3 * (-0.4) + 0.1"
+      - id: show-recap
+        type: slide.show
+        at: { mark: show-recap }
+        slideId: recap
+      - id: pt-takeaway
+        type: slide.point
+        at: { mark: show-recap, offsetMs: 700 }
+        target: { x: 0.45, y: 0.56 }
+      - id: pt-next
+        type: slide.point
+        at: { mark: pt-next }
+        target: { x: 0.25, y: 0.80 }
 checks:
   - type: timing.p95Ms
     max: 300

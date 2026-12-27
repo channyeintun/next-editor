@@ -12,11 +12,233 @@ lesson:
       main.py: |
         # ကိုယ့်စက်မှာ ဆံ့မလား ဘယ်လိုတင်မလဲ
 
-        steps, seconds = 300, 8
-        gpus, hourly = 1, 1.20
-        minutes = steps * seconds / 60
-        print("minutes", minutes)
-        print("USD", round(gpus * hourly * minutes / 60, 2))
+        gpu_gb = 16
+        mode = "full"
+
+        if mode == "full":
+            weights, grads, adamw, activations = 4.0, 4.0, 8.0, 4.0
+        else:
+            weights, grads, adamw, activations = 4.0, 0.2, 0.4, 2.0
+
+        total_gb = round(weights + grads + adamw + activations, 1)
+        status = "FITS" if total_gb <= gpu_gb else "OOM"
+
+        print("mode", mode)
+        print("total_gb", total_gb)
+        print("status", status)
+  slides:
+    - id: opening
+      contentType: html
+      name: Inference မှာ ဆံ့ပြီး Train မှ ဘာလို့ OOM ပြသလဲ
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:9vh;left:8vw;font:700 1.6vw system-ui,sans-serif;letter-spacing:.12em;color:#79f3c4}.title{position:absolute;top:20vh;left:8vw;width:84vw;font-size:3.9vw;line-height:1.55;font-weight:800}.sub{position:absolute;top:40vh;left:8vw;width:84vw;font-size:1.95vw;line-height:1.6;color:#cbd8f7}.card{position:absolute;top:56vh;height:22vh;width:39vw;border-radius:1.4vw;padding:2.4vh 2.4vw;border:.22vw solid}.c1{left:8vw;background:#162d68;border-color:#79f3c4}.c2{left:53vw;background:#1b2c5c;border-color:#ffda49}.ch{font:800 2.1vw system-ui,sans-serif;margin-bottom:1.1vh}.c1 .ch{color:#79f3c4}.c2 .ch{color:#ffda49}.cb{font-size:1.78vw;line-height:1.55;color:#f4f7ff}.foot{position:absolute;bottom:7vh;left:8vw;font:600 1.35vw system-ui,sans-serif;letter-spacing:.08em;color:#9eb3e3}</style><main class="sd"><div class="tag">AI A SHALLOW DIVE &nbsp;·&nbsp; LESSON 20</div><div class="title">Inference မှာ ဆံ့နေပြီး<br>Train နှိပ်မှ ဘာလို့ OOM ပြသလဲ</div><div class="sub">1B Model Inference က 2.8 GB ပဲ · Full Training ကျတော့ 20 GB အထိ ဘာကြောင့် ခုန်တက်သွားသလဲ</div><div class="card c1"><div class="ch">VRAM &amp; OOM ဖြေရှင်းနည်း</div><div class="cb">Weights · Gradients · AdamW · Activations ဘယ်သူက နေရာယူနေလဲ ရှာပြီး လျှော့မယ်</div></div><div class="card c2"><div class="ch">Format &amp; Runtime ရွေးနည်း</div><div class="cb">ကိုယ့်စက် · ဖုန်း/ဝက်ဘ် · GPU Server အလိုက် အကိုက်ဆုံး ဖိုင်နဲ့ Engine တွဲရွေးမယ်</div></div><div class="foot">INTRODUCTION TO AI — A SHALLOW DIVE &nbsp;/&nbsp; CHAPTER 20</div></main>'
+    - id: deploy-tree
+      contentType: html
+      name: Format နဲ့ Runtime ရွေးချယ်နည်း
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:6vh;left:8vw;font:700 1.5vw system-ui,sans-serif;letter-spacing:.12em;color:#79f3c4}.title{position:absolute;top:11.5vh;left:8vw;width:84vw;font-size:3vw;font-weight:800;line-height:1.4}.row{position:absolute;left:8vw;width:84vw;height:16.5vh;border-radius:1.2vw;padding:2vh 2.5vw;background:#162b61;border-left:.6vw solid}.r1{top:23vh;border-color:#79f3c4}.r2{top:42.5vh;border-color:#ffda49}.r3{top:62vh;border-color:#c084fc}.rh{font:800 1.95vw system-ui,"Noto Sans Myanmar",sans-serif;margin-bottom:.8vh}.r1 .rh{color:#79f3c4}.r2 .rh{color:#ffda49}.r3 .rh{color:#d8b4fe}.rb{font-size:1.7vw;line-height:1.5;color:#eef3ff}.bar{position:absolute;top:82.5vh;left:8vw;width:84vw;padding:1.8vh 2.2vw;border-radius:1vw;background:#122554;border:.18vw solid #3c5ba9;font-size:1.58vw;line-height:1.5;color:#dbe6ff}</style><main class="sd"><div class="tag">CHAPTER 20 &nbsp;·&nbsp; DEPLOYMENT DECISION TREE</div><div class="title">ဘယ်စက်မှာ သုံးမလဲ — Format နဲ့ Runtime ရွေးနည်း</div><div class="row r1"><div class="rh">ကိုယ့် Laptop / Mac &nbsp;→&nbsp; GGUF + llama.cpp · MLX</div><div class="rb">Quantized Weight · Tokenizer · Config ကို ဖိုင်တစ်ခုတည်း ထုပ်ထား · Apple Silicon မှာ MLX</div></div><div class="row r2"><div class="rh">Mobile / Web / Edge &nbsp;→&nbsp; ONNX</div><div class="rb">Framework တွေကြား Model လွှဲပြောင်းဖို့ စံ Format · ဖုန်းနဲ့ ဝက်ဘ်ပေါ် Run နိုင်တယ်</div></div><div class="row r3"><div class="rh">GPU API Server &nbsp;→&nbsp; safetensors + vLLM</div><div class="rb">Code ပါမလာလို့ ဘေးကင်းမြန်ဆန်တဲ့ Weight ဖိုင် · လူအများကြီးကို တစ်ပြိုင်နက် ဝန်ဆောင်မှုပေး</div></div><div class="bar">အမြန်နှုန်းနဲ့ ဈေးနှုန်း — Bandwidth 100 GB/s ÷ 4 GB = 25 tok/s · TTFT vs tok/s · GPU × နှုန်း × နာရီ</div></main>'
+    - id: recap
+      contentType: html
+      name: ပြန်ချုပ်ရရင်
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:10vh;left:8vw;font:700 1.6vw system-ui,sans-serif;letter-spacing:.12em;color:#ffda49}.box{position:absolute;top:22vh;left:8vw;width:84vw;height:40vh;border-radius:1.6vw;background:#162b61;border:.22vw solid #ffda49;padding:4vh 3.5vw;display:flex;flex-direction:column;justify-content:center;gap:2.8vh}.line{font-size:2.3vw;line-height:1.6;font-weight:700}.a{color:#79f3c4}.b{color:#ffda49}.next{position:absolute;top:70vh;left:8vw;width:84vw;padding:2.6vh 2.8vw;border-radius:1.2vw;background:#122554;border:.16vw solid #3c5ba9;font-size:1.85vw;line-height:1.55;color:#d6e2ff}.nl{color:#79f3c4;font-weight:800;margin-right:1vw}</style><main class="sd"><div class="tag">LESSON 20 &nbsp;·&nbsp; TAKEAWAY</div><div class="box"><div class="line"><span class="a">OOM စစ်ဆေးရန်</span> — batch size လျှော့ · max_seq_length ချုံ့ · gradient checkpointing ဖွင့် · LoRA ပြောင်း</div><div class="line"><span class="b">Format + Runtime</span> — ကိုယ့်စက် GGUF · ဖုန်း/ဝက်ဘ် ONNX · GPU Server safetensors + vLLM</div></div><div class="next"><span class="nl">NEXT 21</span>Part 5 — Training နဲ့ Inference နှစ်ခုလုံးကို မြေပုံတစ်ချပ်တည်းပေါ်မှာ ပြန်ဆက်ကြည့်မယ်</div></main>'
+  whiteboardAssets:
+    - {
+        id: v-title,
+        kind: text,
+        x: 270,
+        y: 156,
+        width: 810,
+        height: 48,
+        text: "1B Model VRAM: Inference vs Train",
+        strokeColor: "#1e1e1e",
+        fontSize: 36,
+      }
+    - {
+        id: m1-lbl,
+        kind: text,
+        x: 270,
+        y: 218,
+        width: 220,
+        height: 36,
+        text: "Inference",
+        strokeColor: "#2f9e44",
+        fontSize: 28,
+      }
+    - {
+        id: m1-bar,
+        kind: rectangle,
+        x: 496,
+        y: 214,
+        width: 120,
+        height: 46,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: m1-val,
+        kind: text,
+        x: 630,
+        y: 218,
+        width: 420,
+        height: 36,
+        text: "2.8 GB (2W + KV)",
+        strokeColor: "#2f9e44",
+        fontSize: 28,
+      }
+    - {
+        id: m2-lbl,
+        kind: text,
+        x: 270,
+        y: 284,
+        width: 220,
+        height: 36,
+        text: "Full FT",
+        strokeColor: "#e03131",
+        fontSize: 28,
+      }
+    - { id: m2-w, kind: rectangle, x: 496, y: 280, width: 110, height: 48, strokeColor: "#e03131" }
+    - {
+        id: m2-wt,
+        kind: text,
+        x: 496,
+        y: 286,
+        width: 110,
+        height: 36,
+        align: center,
+        text: "4W",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - { id: m2-g, kind: rectangle, x: 606, y: 280, width: 110, height: 48, strokeColor: "#e03131" }
+    - {
+        id: m2-gt,
+        kind: text,
+        x: 606,
+        y: 286,
+        width: 110,
+        height: 36,
+        align: center,
+        text: "4G",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - { id: m2-o, kind: rectangle, x: 716, y: 280, width: 220, height: 48, strokeColor: "#e03131" }
+    - {
+        id: m2-ot,
+        kind: text,
+        x: 716,
+        y: 286,
+        width: 220,
+        height: 36,
+        align: center,
+        text: "8 AdamW",
+        strokeColor: "#e03131",
+        fontSize: 28,
+      }
+    - { id: m2-a, kind: rectangle, x: 936, y: 280, width: 134, height: 48, strokeColor: "#f08c00" }
+    - {
+        id: m2-at,
+        kind: text,
+        x: 936,
+        y: 286,
+        width: 134,
+        height: 36,
+        align: center,
+        text: "4 Act",
+        strokeColor: "#f08c00",
+        fontSize: 28,
+      }
+    - {
+        id: m3-lbl,
+        kind: text,
+        x: 270,
+        y: 356,
+        width: 220,
+        height: 36,
+        text: "LoRA",
+        strokeColor: "#1971c2",
+        fontSize: 28,
+      }
+    - {
+        id: m3-bar,
+        kind: rectangle,
+        x: 496,
+        y: 352,
+        width: 190,
+        height: 46,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: m3-val,
+        kind: text,
+        x: 700,
+        y: 356,
+        width: 370,
+        height: 36,
+        text: "~5.2 GB (2W + Act)",
+        strokeColor: "#1971c2",
+        fontSize: 28,
+      }
+    - {
+        id: m4-lbl,
+        kind: text,
+        x: 270,
+        y: 422,
+        width: 220,
+        height: 36,
+        text: "QLoRA",
+        strokeColor: "#1971c2",
+        fontSize: 28,
+      }
+    - {
+        id: m4-bar,
+        kind: rectangle,
+        x: 496,
+        y: 418,
+        width: 150,
+        height: 46,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: m4-val,
+        kind: text,
+        x: 660,
+        y: 422,
+        width: 410,
+        height: 36,
+        text: "~3.9 GB (4-bit + Act)",
+        strokeColor: "#1971c2",
+        fontSize: 28,
+      }
+    - {
+        id: act-box,
+        kind: rectangle,
+        x: 270,
+        y: 492,
+        width: 800,
+        height: 122,
+        rounded: true,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: act-f,
+        kind: text,
+        x: 290,
+        y: 506,
+        width: 760,
+        height: 36,
+        text: "Act = batch x max_seq_length x layers",
+        strokeColor: "#f08c00",
+        fontSize: 28,
+      }
+    - {
+        id: act-fix,
+        kind: text,
+        x: 290,
+        y: 558,
+        width: 760,
+        height: 36,
+        text: "OOM: 1.batch 2.seq 3.ckpt 4.LoRA",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
   pdf:
     asset: Introduction-to-AI-A-Shallow-Dive-MM.pdf
     sha256: 5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c
@@ -32,147 +254,266 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    result:
-      status: success
-      output: |
-        minutes 40.0
-        USD 0.8
+    results:
+      run:
+        status: success
+        output: |
+          mode full
+          total_gb 20.0
+          status OOM
+      rerun:
+        status: success
+        output: |
+          mode lora
+          total_gb 6.6
+          status FITS
 scenes:
-  - id: page-46
-    chapter: စက်ထဲမှာ ဘာတွေ နေရာယူသလဲ
+  - id: hook
+    chapter: Inference မှာ ဆံ့ပြီး Train မှ ဘာလို့ OOM ပြသလဲ
     narration: |-
-      အဖြေထုတ်တုန်းက ဆံ့တယ်။ သင်ဖို့နှိပ်တော့ CUDA က memory မလောက်ဘူးလို့ ပြတယ်။ ဘယ်နေရာမှာ ကုန်သွားတာလဲ။ CPU က အထွေထွေ အလုပ်တွေနဲ့ data ပြင်တာကို လုပ်တယ်။ GPU က matrix တွေ တစ်ပြိုင်နက် တွက်ရာမှာ ကောင်းတယ်။ ဖုန်းထဲက NPU လို ချစ်ပ်တွေက AI တွက်ချက်မှုတွေကို အထူးပြုတယ်။
-      [[mark:p46-2]] သီးခြား GPU မှာ သုံးတဲ့ VRAM နဲ့ စက်ရဲ့ RAM ကို ခွဲကြည့်ပါ။ NVIDIA GPU ပေါ်မှာ CUDA နဲ့ တွက်တဲ့အခါ weight တွေကို အဲဒီနေရာမှာ ထားရတယ်။ တစ်စက္ကန့် ဂစ်ဂါဘိုက် ၁၀၀ ဖတ်နိုင်ပြီး တစ်လုံးထုတ်တိုင်း ၄ ဂစ်ဂါဘိုက် ဖတ်ရမယ်ဆိုရင် ဖတ်ချိန်သက်သက်နဲ့တင် တစ်စက္ကန့် ၂၅ လုံးက အများဆုံးပါ။
-      [[mark:p46-3]] ပုံက model တစ်ဘီလီယံအတွက် အကြမ်းတွက်ပြထားတာပါ။ အဖြေထုတ်ဖို့ ၁၆ ဘစ် weight က ၂ ဂစ်ဂါဘိုက်။ Cache နဲ့ ကြားရလဒ် နည်းနည်းထပ်လိုတယ်။ အကုန်သင်တဲ့ ဒုတိယတန်းမှာ ၃၂ ဘစ် weight ၄၊ gradient ၄၊ AdamW အတွက် ၈ ပေါင်းရင် ၁၆ ရှိပြီ။
+      ပြီးခဲ့တဲ့ သင်ခန်းစာမှာ LoRA နဲ့ QLoRA ကြောင့် memory ဘယ်လောက် သက်သာသလဲ တွေ့ခဲ့ရပါပြီ။ ဒါပေမဲ့ တကယ် စမ်းတဲ့အခါ အံ့ဩစရာ တစ်ခု ကြုံရတတ်ပါတယ်။ Model တစ်ခုက inference မှာ ၂ ဒသမ ၈ ဂစ်ဂါဘိုက်နဲ့ အေးဆေး ဆံ့နေပေမဲ့၊ Train နှိပ်လိုက်တာနဲ့ ချက်ချင်း CUDA out of memory ဆိုပြီး ၂၀ ဂစ်ဂါဘိုက်အထိ ဘာလို့ ခုန်တက်သွားတာလဲ။
+      [[mark:pt-vram]] ဒီနေ့ GPU VRAM ထဲ ဘာတွေ နေရာယူနေလဲ ခွဲကြည့်ပြီး၊ OOM ဖြစ်ရင် ဘာကို အရင်လျှော့ရမလဲ စနစ်တကျ ဖြေရှင်းနည်း လေ့လာပါမယ်။
+      [[mark:pt-deploy]] ပြီးတော့ fine-tune ပြီးသား model ကို ကိုယ့်စက်၊ ဖုန်း၊ ဒါမှမဟုတ် server ပေါ် တင်ဖို့ ဘယ် format နဲ့ runtime ရွေးရမလဲ ဆက်ကြည့်ကြရအောင်။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၆
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=46
     actions:
-      - id: p46-1
-        type: pdf.show
-        at:
-          scene: start
-        page: 1
-        zoom: 2.12
-        x: 0.5
-        y: 0
-      - id: p46-2
-        type: pdf.show
-        at:
-          mark: p46-2
-        page: 1
-        zoom: 2.12
-        x: 0.5
-        y: 0.45
-      - id: p46-3
-        type: pdf.show
-        at:
-          mark: p46-3
-        page: 1
-        zoom: 2.12
-        x: 0.5
-        y: 0.78
-  - id: page-47
-    chapter: သင်ပြီးရင် ဘယ်လို သုံးမလဲ
+      - id: show-opening
+        type: slide.show
+        at: { scene: start }
+        slideId: opening
+      - id: point-vram
+        type: slide.point
+        at: { mark: pt-vram }
+        target: { x: 0.24, y: 0.74 }
+      - id: point-deploy
+        type: slide.point
+        at: { mark: pt-deploy }
+        target: { x: 0.68, y: 0.74 }
+
+  - id: board-oom-vram
+    chapter: VRAM ၂၀ ဂစ်ဂါဘိုက်ထဲ ဘာတွေ ပါနေသလဲ
     narration: |-
-      နောက်ပြန်တွက်ဖို့ activation ကို ၄ လို့ မှန်းရင် စုစုပေါင်း ၂၀ ပါ။ ဒါက စာအရှည်၊ တစ်ခါတည်းတင်တဲ့ အရေအတွက်နဲ့ ပြောင်းနိုင်တယ်။ မဆံ့ရင် အစုငယ် လျှော့၊ စာကို လိုသလောက်ပဲထား၊ ကြားရလဒ်တွေ လိုမှ ပြန်တွက်ပါ။ Weight ဘက်က ကြီးနေရင် LoRA နဲ့ QLoRA ကို စဉ်းစားပါ။
-      [[mark:p47-2]] ပထမစာလုံးရတဲ့အထိ ဘယ်လောက်ကြာလဲနဲ့ နောက်ထပ် တစ်စက္ကန့် ဘယ်နှလုံး ဆက်ထုတ်နိုင်လဲ သပ်သပ်တိုင်းပါ။ သင်ဖို့ PyTorch၊ model နဲ့ tokenizer ကို တွဲသုံးဖို့ Hugging Face Transformers၊ weight သိမ်းဖို့ safetensors သုံးနိုင်တယ်။
-      [[mark:p47-3]] ကိုယ့်စက်မှာ ချုံ့ထားတဲ့ GGUF ဖိုင်ကို llama.cpp နဲ့ ဖွင့်နိုင်တယ်။ Apple Silicon ဆို MLX လည်း စဉ်းစားနိုင်တယ်။ ဖုန်းနဲ့ ဝက်ဘ်မှာ သုံးဖို့ ONNX ပုံစံ၊ လူများများကို GPU ကနေ အဖြေပြန်ပေးဖို့ vLLM လို server ကို ရွေးနိုင်တယ်။ ဖိုင်ပုံစံနဲ့ ဖိုင်ကို ဖွင့်တွက်ပေးမယ့်အရာ နှစ်ခုလုံး စစ်ထားပါ။
-      [[mark:p47-4]] အောက်က စိတ်ကူးဈေးနဲ့ အချိန်တွက်မယ်။ တစ်လှမ်းကြာချိန်နဲ့ စုစုပေါင်း အလှမ်းကို မြှောက်ပြီး နာရီပြောင်းပါ။ စက်အရေအတွက်နဲ့ တစ်လုံးရဲ့ တစ်နာရီစာ နှုန်း ထပ်မြှောက်ပါ။ စမ်းချိန်နဲ့ အကဲဖြတ်ချိန်ကို သတ်သတ် ထည့်ရဦးမယ်။
+      အဲဒီ OOM ပဟေဠိကို whiteboard ပေါ်မှာ parameter ၁ ဘီလီယံ model တစ်ခုနဲ့ အစအဆုံး ခွဲဆွဲကြည့်ရအောင်။
+      [[mark:wb-infer]] အပေါ်ဆုံး အစိမ်းရောင်တန်းက inference ပါ။ ၁၆ ဘစ် weight ၂ ဂစ်ဂါဘိုက်နဲ့ KV cache နည်းနည်းပဲ လိုလို့ စုစုပေါင်း ၂ ဒသမ ၈ ဂစ်ဂါဘိုက်နဲ့ အေးဆေး ဆံ့ပါတယ်။
+      [[mark:wb-full]] ဒါပေမဲ့ ဒုတိယတန်း full fine-tuning ကျတော့ အကုန် ပြောင်းသွားပါပြီ။ ၃၂ ဘစ် weight က ၄ ဂစ်ဂါဘိုက်၊ parameter တိုင်းအတွက် gradient က ၄ ဂစ်ဂါဘိုက်၊ AdamW optimizer က တစ်လုံးကို ကိန်းနှစ်လုံး သိမ်းရလို့ ၈ ဂစ်ဂါဘိုက်နဲ့၊ နောက်ပြန်တွက်ဖို့ သိမ်းရတဲ့ activation ၄ ဂစ်ဂါဘိုက် ပေါင်းလိုက်တော့ စုစုပေါင်း ၂၀ ဂစ်ဂါဘိုက်အထိ ခုန်တက်သွားတာပါ။
+      [[mark:wb-lora]] အဲဒီအစား အောက်က အပြာရောင်တန်း LoRA နဲ့ QLoRA ကို ပြောင်းလိုက်ရင် gradient နဲ့ optimizer က adapter သေးသေးလေးအတွက်ပဲ လိုတော့လို့၊ ၅ ဒသမ ၂ ဂစ်ဂါဘိုက်နဲ့ ၃ ဒသမ ၉ ဂစ်ဂါဘိုက်အထိ ပြန်ကျသွားတာ တွေ့ရပါမယ်။
+      [[mark:wb-act]] အောက်ဆုံး လိမ္မော်ရောင် အကွက်ကို ကြည့်ပါနော်။ Activation က batch size၊ max sequence length နဲ့ layer အရေအတွက် မြှောက်လဒ်အတိုင်း တက်တာပါ။ ဒါကြောင့် OOM ဖြစ်ရင် ပထမ batch size လျှော့၊ ဒုတိယ max sequence length ချုံ့၊ တတိယ gradient checkpointing ဖွင့်၊ နောက်ဆုံး LoRA ဒါမှမဟုတ် QLoRA ပြောင်းပါ။ ဒီ ၄ ဆင့်က အလွတ်ကျက်စရာ မလိုဘဲ အလိုလို ရှင်းသွားပြီနော်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၆–၄၇
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=46
+    actions:
+      - id: close-opening
+        type: slide.close
+        at: { scene: start }
+      - id: open-board
+        type: whiteboard.apply
+        at: { scene: start }
+        open: true
+        clear: true
+        upsertIds: [v-title]
+      - id: draw-infer
+        type: whiteboard.apply
+        at: { mark: wb-infer }
+        upsertIds: [m1-lbl, m1-bar, m1-val]
+        drawMs: 1200
+      - id: draw-full
+        type: whiteboard.apply
+        at: { mark: wb-full }
+        upsertIds: [m2-lbl, m2-w, m2-wt, m2-g, m2-gt, m2-o, m2-ot, m2-a, m2-at]
+        drawMs: 3000
+      - id: draw-lora
+        type: whiteboard.apply
+        at: { mark: wb-lora }
+        upsertIds: [m3-lbl, m3-bar, m3-val, m4-lbl, m4-bar, m4-val]
+        drawMs: 2100
+      - id: draw-act
+        type: whiteboard.apply
+        at: { mark: wb-act }
+        upsertIds: [act-box, act-f, act-fix]
+        drawMs: 1500
+      - id: point-act
+        type: whiteboard.point
+        at: { afterAction: draw-act }
+        target: { assetId: act-box }
+
+  - id: book-hardware-table
+    chapter: CPU၊ GPU၊ Memory Bandwidth နဲ့ ဇယား
+    narration: |-
+      အခု စာအုပ် စာမျက်နှာ ၄၆ ကို ခဏ ဖွင့်ကြည့်ရအောင်။ CPU က data ပြင်တာလို အထွေထွေ အလုပ်တွေအတွက် ကောင်းပြီး၊ GPU ကတော့ core ထောင်ချီနဲ့ matrix တွေ တစ်ပြိုင်နက် မြှောက်ဖို့ training ရဲ့ အဓိက စက် ဖြစ်ပါတယ်။ ဖုန်းနဲ့ laptop ထဲက NPU ကတော့ ပါဝါသက်သာစွာ inference လုပ်ဖို့ပါ။
+      [[mark:bw-note]] NVIDIA GPU ပေါ်မှာ CUDA သုံးရင် weight တွေကို RAM ကနေ VRAM ထဲ ရွှေ့ထားရပါတယ်။ Token တစ်လုံး ထုတ်တိုင်း weight အားလုံးကို တစ်ခေါက် ဖတ်ရလို့ memory bandwidth က အမြန်နှုန်း အထက်ဘောင် ဖြစ်သွားတာပါ။ ဥပမာ တစ်စက္ကန့် ဂစ်ဂါဘိုက် ၁၀၀ ဖတ်နိုင်တဲ့ စက်မှာ ၄ ဂစ်ဂါဘိုက် model ဆို တစ်စက္ကန့် ၂၅ လုံးထက် ပိုမမြန်နိုင်တော့ဘူးပေါ့။
+      [[mark:show-p47]] စာမျက်နှာ ၄၇ မှာတော့ format နဲ့ runtime ဇယားကြီးကို တစ်စုတည်း စုပေးထားပါတယ်။ သင်ဖို့ PyTorch နဲ့ Hugging Face Transformers ကို သုံးကြပြီး၊ အပြင်ထုတ် deploy လုပ်ဖို့ကျတော့ သုံးမယ့် စက်အလိုက် format နဲ့ runtime တွဲရွေးရပါတယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၆–၄၇
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=46
+    actions:
+      - id: close-board
+        type: whiteboard.apply
+        at: { scene: start }
+        open: false
+      - id: show-p46
+        type: pdf.show
+        at: { scene: start }
+        page: 1
+        zoom: 1.9
+        x: 0.5
+        y: 0.68
+      - id: show-p47
+        type: pdf.show
+        at: { mark: show-p47 }
+        page: 2
+        zoom: 1.9
+        x: 0.5
+        y: 0.62
+
+  - id: deploy-formats
+    chapter: ဘယ်စက်မှာ ဘယ် Format နဲ့ Runtime ရွေးမလဲ
+    narration: |-
+      အဲဒီ ဇယားကို လက်တွေ့ ဆုံးဖြတ်ရလွယ်အောင် သုံးမယ့် နေရာအလိုက် ၃ မျိုး ခွဲကြည့်ရအောင်။
+      [[mark:pt-local]] ပထမဆုံး ကိုယ့် laptop ဒါမှမဟုတ် Mac ပေါ်မှာ local run ချင်ရင် GGUF format နဲ့ llama.cpp ကို ရွေးကြပါတယ်။ GGUF က quantized weight၊ tokenizer နဲ့ config တွေကို ဖိုင်တစ်ခုတည်း ထုပ်ထားပေးလို့ သယ်ရ၊ ဖွင့်ရ အရမ်း လွယ်တာပါ။ Apple Silicon Mac မှာဆို MLX ကိုလည်း ရွေးသုံးနိုင်ပါတယ်။
+      [[mark:pt-edge]] ဒုတိယ ဖုန်းတွေ၊ ဝက်ဘ် browser တွေနဲ့ edge စက်တွေပေါ် တင်ချင်ရင်တော့ framework တွေကြား လွှဲပြောင်းလို့ရတဲ့ စံ format ဖြစ်တဲ့ ONNX ကို ရွေးပါတယ်။
+      [[mark:pt-server]] တတိယ လူအများကြီးကို GPU API server ကနေ တစ်ပြိုင်နက် ဝန်ဆောင်မှု ပေးမယ်ဆိုရင် safetensors နဲ့ vLLM ကို တွဲသုံးပါတယ်။ Safetensors က ဖိုင်ဖွင့်ချိန်မှာ code အလိုအလျောက် run နိုင်တဲ့ အန္တရာယ် မရှိဘဲ မြန်မြန်ဆန်ဆန် လုံခြုံစွာ ဖတ်နိုင်လို့ပါ။
+      [[mark:pt-speed]] Deploy လုပ်ပြီး အမြန်နှုန်း တိုင်းရင် ပထမ token ထွက်ချိန် TTFT နဲ့ တစ်စက္ကန့် ထွက်နှုန်း tokens per second ကို ခွဲတိုင်းရပါမယ်။ Cloud GPU ငှားရင်လည်း GPU အရေအတွက်၊ တစ်နာရီ နှုန်းနဲ့ နာရီ မြှောက်ပြီး စမ်းချိန်နဲ့ evaluation ချိန်ပါ ထည့်တွက်ပါနော်။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၇
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=47
     actions:
-      - id: p47-1
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-        zoom: 2.12
-        x: 0.5
-        y: 0
-      - id: p47-2
-        type: pdf.show
-        at:
-          mark: p47-2
-        page: 2
-        zoom: 2.12
-        x: 0.5
-        y: 0.28
-      - id: p47-3
-        type: pdf.show
-        at:
-          mark: p47-3
-        page: 2
-        zoom: 2.12
-        x: 0.5
-        y: 0.59
-      - id: p47-4
-        type: pdf.show
-        at:
-          mark: p47-4
-        page: 2
-        zoom: 2.12
-        x: 0.5
-        y: 1
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
+      - id: close-pdf
+        type: pdf.close
+        at: { scene: start }
+      - id: show-deploy
+        type: slide.show
+        at: { scene: start }
+        slideId: deploy-tree
+      - id: point-local
+        type: slide.point
+        at: { mark: pt-local }
+        target: { x: 0.22, y: 0.37 }
+      - id: point-edge
+        type: slide.point
+        at: { mark: pt-edge }
+        target: { x: 0.22, y: 0.57 }
+      - id: point-server
+        type: slide.point
+        at: { mark: pt-server }
+        target: { x: 0.22, y: 0.76 }
+      - id: point-speed
+        type: slide.point
+        at: { mark: pt-speed }
+        target: { x: 0.25, y: 0.91 }
+
+  - id: code-run1
+    chapter: Python နဲ့ OOM ဖြစ်မဖြစ် စစ်ကြည့်မယ်
     narration: |-
-      တစ်လှမ်းကို ၈ စက္ကန့်၊ စက်တစ်လုံး တစ်နာရီကို တစ်ဒေါ်လာနဲ့ ဆင့် ၂၀ လို့ ယူထားမယ်။
-      [[mark:focus]] အလှမ်း ၃၀၀ ဆို ၂၄၀၀ စက္ကန့်၊ မိနစ် ၄၀ ပါ။ တစ်နာရီရဲ့ သုံးပုံနှစ်ပုံအတွက် ဘယ်လောက်လဲ။
-      [[mark:run]] အချိန်နဲ့ နမူနာကုန်ကျစရိတ် တွက်ကြည့်မယ်။
-      [[mark:result]] ဆင့် ၈၀ ပါ။ တကယ် ငှားရမ်းတဲ့ နှုန်းထားအဖြစ် မယူပါနဲ့။
+      ကဲ၊ အခု Python ထဲမှာ ၁၆ ဂစ်ဂါဘိုက် GPU တစ်လုံးပေါ်မှာ parameter ၁ ဘီလီယံ model ကို training လုပ်ရင် ဆံ့မဆံ့ ကိုယ်တိုင် စစ်တဲ့ diagnostic script လေး run ကြည့်ရအောင်။
+      [[mark:sel-full]] ဒီကြောင်းကို ကြည့်ပါ၊ full fine-tuning mode မှာ weight ၄၊ gradient ၄၊ AdamW optimizer ၈ နဲ့ activation ၄ ဂစ်ဂါဘိုက် ထည့်ထားပါတယ်။ ၁၆ ဂစ်ဂါဘိုက် GPU ထဲ ဆံ့မယ် ထင်သလား။
+      [[mark:run-1]] Run နှိပ်ပြီး စုစုပေါင်း VRAM နဲ့ အခြေအနေကို စစ်ကြည့်မယ်။
+      [[mark:pt-total1]] စုစုပေါင်း ၂၀ ဂစ်ဂါဘိုက် ဖြစ်နေတာ တွေ့ရပါမယ်။
+      [[mark:pt-oom]] ဒါကြောင့် ၁၆ ဂစ်ဂါဘိုက် GPU ထက် ၄ ဂစ်ဂါဘိုက် ကျော်သွားပြီး status မှာ OOM ပြသွားပါပြီ။ Inference မှာ ၂ ဒသမ ၈ ဂစ်ဂါဘိုက်နဲ့ အေးဆေး ဆံ့ခဲ့ပေမဲ့၊ gradient၊ AdamW နဲ့ activation သုံးမျိုး ထပ်ဝင်လာလို့ မဆံ့တော့တာပါ။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၆–၄၇
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=46
     actions:
-      - id: close
-        type: pdf.close
-        at:
-          scene: start
-      - id: focus
+      - id: close-deploy
+        type: slide.close
+        at: { scene: start }
+      - id: sel-full
         type: editor.select
-        at:
-          mark: focus
+        at: { mark: sel-full }
         target:
           file: main.py
-          text: steps * seconds / 60
+          text: "weights, grads, adamw, activations = 4.0, 4.0, 8.0, 4.0"
       - id: run
         type: runtime.run
-        at:
-          mark: run
+        at: { mark: run-1 }
         timeoutMs: 15000
-      - id: verify
+      - id: verify-run-1
         type: expect.output
-        at:
-          afterAction: run
-        contains: USD 0.8
-      - id: result
+        at: { afterAction: run }
+        contains: "status OOM"
+      - id: pt-total1
         type: console.point
-        at:
-          mark: result
-        target:
-          text: USD 0.8
-  - id: practice
-    chapter: ကိုယ်တိုင် ပြောင်းစမ်းပါ
+        at: { mark: pt-total1 }
+        target: { text: "total_gb 20.0" }
+      - id: pt-oom
+        type: console.point
+        at: { mark: pt-oom }
+        target: { text: "status OOM" }
+
+  - id: code-lora-fit
+    chapter: LoRA နဲ့ Activation လျှော့လိုက်ရင် ဆံ့သွားမလား
     narration: |-
-      ခဏရပ်ပြီး တစ်လှမ်းကို ၁၂ စက္ကန့် ပြောင်းစမ်းပါ။ အလှမ်းအရေအတွက် မပြောင်းဘူး။
-      [[mark:answer]] တစ်နာရီပြည့်လို့ တစ်ဒေါ်လာနဲ့ ဆင့် ၂၀ ကျမယ်။ စက်ထဲ ဆံ့တာကို စစ်ပြီးရင် ကိုယ့်အလုပ်နဲ့ အချိန်တိုင်းကြည့်မှ ကုန်ကျစရိတ် တွက်နိုင်မယ်။
+      အခု OOM ဖြေရှင်းနည်းအတိုင်း mode ကို LoRA ပြောင်းပြီး၊ batch size နဲ့ gradient checkpointing နဲ့ activation ကို ၂ ဂစ်ဂါဘိုက်အထိ လျှော့လိုက်ရင် ဘယ်လောက်အထိ ကျသွားမယ် ထင်သလဲ။
+      [[mark:type-lora]] mode ကို lora လို့ ပြောင်းထည့်ကြည့်ရအောင်။ ဒီလို ပြောင်းလိုက်တာနဲ့ gradient က သုည ဒသမ ၂ ဂစ်ဂါဘိုက်၊ AdamW က သုည ဒသမ ၄ ဂစ်ဂါဘိုက်ပဲ ကျန်တော့ပြီး၊ activation လည်း ၂ ဂစ်ဂါဘိုက်အထိ ကျသွားမှာ ဖြစ်ပါတယ်။
+      [[mark:run-2]] Run နှိပ်ပြီး ၁၆ ဂစ်ဂါဘိုက် GPU ထဲ ပြန်ဆံ့သွားပြီလား စစ်ကြည့်မယ်။
+      [[mark:pt-total2]] တွေ့လား၊ ၂၀ ဂစ်ဂါဘိုက်ကနေ ၆ ဒသမ ၆ ဂစ်ဂါဘိုက်အထိ သုံးပုံတစ်ပုံနီးပါး ပြုတ်ကျသွားပါပြီ။
+      [[mark:pt-fits]] Status မှာလည်း FITS ဖြစ်သွားပြီး ၁၆ ဂစ်ဂါဘိုက် GPU ပေါ်မှာ နေရာအပိုတွေတောင် အများကြီး ကျန်နေပါသေးတယ်။ OOM ကြုံတိုင်း ဘယ်အပိုင်းက memory စားနေတာလဲ ခွဲကြည့်တတ်ရင် အလွယ်တကူ ဖြေရှင်းနိုင်ပြီနော်။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၆–၄၇
-        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=46
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=47
     actions:
-      - id: expand
+      - id: collapse-for-edit
         type: runtime.collapseDock
-        at:
-          scene: start
-      - id: change
-        type: editor.select
-        at:
-          afterAction: expand
+        at: { scene: start }
+      - id: type-lora
+        type: editor.type
+        at: { mark: type-lora }
         target:
           file: main.py
-          text: 300, 8
+          after: "mode = \"full\"\n"
+        text: "mode = \"lora\"\n"
+        cadence: fast-explainer
+      - id: verify-lora-edit
+        type: expect.file
+        at: { afterAction: type-lora }
+        path: main.py
+        contains: 'mode = "lora"'
+      - id: rerun
+        type: runtime.run
+        at: { mark: run-2 }
+        timeoutMs: 15000
+      - id: verify-run-2
+        type: expect.output
+        at: { afterAction: rerun }
+        contains: "status FITS"
+      - id: pt-total2
+        type: console.point
+        at: { mark: pt-total2 }
+        target: { text: "total_gb 6.6" }
+      - id: pt-fits
+        type: console.point
+        at: { mark: pt-fits }
+        target: { text: "status FITS" }
+
+  - id: handover-recap
+    chapter: ကိုယ်တိုင် စမ်းကြည့်ပြီး ပြန်ချုပ်မယ်
+    narration: |-
+      ကဲ၊ အခုတော့ ကိုယ့်စက်အရွယ်အစားနဲ့ ကိုယ်တိုင် စမ်းကြည့်ဖို့ အလှည့် ရောက်ပါပြီ။
+      [[mark:sel-try]] သင်ခန်းစာကို ခဏရပ်ပြီး ဒီ GPU memory ၁၆ နေရာမှာ ၈ ဒါမှမဟုတ် ၆ လို့ ပြောင်းပြီး Run နှိပ်ကြည့်ပါ။ LoRA mode မှာတောင် ဆံ့မဆံ့ စစ်ကြည့်ပြီး၊ အချိန်ရရင် အောက်ဆုံးမှာ cloud GPU တစ်နာရီ တစ်ဒေါ်လာ ဆင့် ၂၀ နဲ့ အလှမ်း ၃၀၀ စာ ကုန်ကျစရိတ် တွက်တဲ့ print တစ်ကြောင်းပါ ထပ်စမ်းကြည့်ပါနော်။
+      [[mark:show-recap]] ပြန်ချုပ်ရရင်၊ OOM ဖြစ်တဲ့အခါ batch size လျှော့၊ max sequence length ချုံ့၊ gradient checkpointing ဖွင့်ပြီး၊ လိုအပ်ရင် LoRA ဒါမှမဟုတ် QLoRA ပြောင်းပါ။ Deploy လုပ်တဲ့အခါမှာတော့ ကိုယ့်စက်အတွက် GGUF၊ ဖုန်းနဲ့ ဝက်ဘ်အတွက် ONNX၊ GPU API server အတွက် safetensors နဲ့ vLLM ကို ရွေးချယ်ရမှာ ဖြစ်ပါတယ်။
+      [[mark:pt-next]] အခု အပိုင်း ၄ အထိ အစိတ်အပိုင်းတွေ အကုန် စုံသွားပါပြီ။ နောက်သင်ခန်းစာမှာ အပိုင်း ၅ ကို ဝင်ပြီး၊ training နဲ့ inference လမ်းကြောင်း နှစ်ခုလုံးကို မြေပုံတစ်ချပ်တည်းပေါ်မှာ ခြုံငုံပြီး ပြန်ဆက်ကြည့်ကြပါမယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၆–၄၇
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=47
+    actions:
+      - id: sel-try
+        type: editor.select
+        at: { mark: sel-try }
+        target:
+          file: main.py
+          text: "gpu_gb = 16"
+      - id: show-recap
+        type: slide.show
+        at: { mark: show-recap }
+        slideId: recap
+      - id: pt-takeaway
+        type: slide.point
+        at: { mark: show-recap, offsetMs: 700 }
+        target: { x: 0.45, y: 0.56 }
+      - id: pt-next
+        type: slide.point
+        at: { mark: pt-next }
+        target: { x: 0.25, y: 0.80 }
 checks:
   - type: timing.p95Ms
     max: 300

@@ -14,12 +14,237 @@ lesson:
 
         from math import exp, log
 
+        labels = ["ကြောင်", "ခွေး", "ကား"]
         scores = [2.0, 1.0, 0.1]
         correct = 0
-        weights = [exp(x) for x in scores]
-        p = [w / sum(weights) for w in weights]
-        print([round(x, 3) for x in p])
-        print("loss", round(-log(p[correct]), 2))
+
+        raw = [exp(s) for s in scores]
+        probs = [v / sum(raw) for v in raw]
+        print("probs", {k: round(p, 3) for k, p in zip(labels, probs)})
+        print("loss", round(-log(probs[correct]), 2), f"({labels[correct]})")
+  slides:
+    - id: three-jobs
+      contentType: html
+      name: AI ထဲက သင်္ချာ လုပ်ပေးတဲ့ အလုပ် ၃ ခု
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:7vh;left:8vw;font:700 1.55vw system-ui,sans-serif;letter-spacing:.12em;color:#79f3c4}.title{position:absolute;top:13vh;left:8vw;width:84vw;font-size:3.25vw;font-weight:800;line-height:1.42}.row{position:absolute;left:8vw;width:84vw;height:18vh;border-radius:1.2vw;padding:2.1vh 2.5vw;background:#162b61;border-left:.6vw solid}.r1{top:27vh;border-color:#79f3c4}.r2{top:49vh;border-color:#ffda49}.r3{top:71vh;border-color:#c084fc}.rh{font:800 1.98vw system-ui,"Noto Sans Myanmar",sans-serif;margin-bottom:.9vh}.r1 .rh{color:#79f3c4}.r2 .rh{color:#ffda49}.r3 .rh{color:#d8b4fe}.rb{font-size:1.72vw;line-height:1.5;color:#eef3ff}</style><main class="sd"><div class="tag">AI A SHALLOW DIVE &nbsp;·&nbsp; LESSON 05</div><div class="title">AI ထဲက သင်္ချာ လုပ်ပေးတဲ့ အလုပ် ၃ ခု</div><div class="row r1"><div class="rh">၁။ ကိုယ်စားပြု &amp; ပုံစံပြောင်း (Represent &amp; Transform)</div><div class="rb">Tensor · Shape · Dot Product · Cosine Similarity · Matrix Multiplication</div></div><div class="row r2"><div class="rh">၂။ အမှား တိုင်းတာ (Measure Error)</div><div class="rb">Logits (အမှတ်) → Softmax (ဖြစ်နိုင်ခြေ) → Cross-Entropy Loss</div></div><div class="row r3"><div class="rh">၃။ အမှား ပြင်ဆင် (Fix Error)</div><div class="rb">Derivative (လျှောစောက်) · Gradient Descent နဲ့ Parameter ပြင်</div></div></main>'
+    - id: softmax-slide
+      contentType: html
+      name: Logits ကနေ Softmax နဲ့ Cross-Entropy
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:6vh;left:8vw;font:700 1.45vw system-ui,sans-serif;letter-spacing:.12em;color:#79f3c4}.title{position:absolute;top:11.5vh;left:8vw;width:84vw;font-size:2.95vw;font-weight:800;line-height:1.4}.row{position:absolute;left:8vw;width:84vw;height:13.5vh;border-radius:1.1vw;padding:1.8vh 2.2vw;background:#162b61;display:flex;align-items:center;justify-content:space-between;border-left:.55vw solid}.r1{top:23vh;border-color:#79f3c4}.r2{top:39.5vh;border-color:#93c5fd}.r3{top:56vh;border-color:#ffda49}.tok{font:800 2.1vw "Noto Sans Myanmar",system-ui,sans-serif;width:14vw}.r1 .tok{color:#79f3c4}.r2 .tok{color:#93c5fd}.r3 .tok{color:#ffda49}.mid{font:600 1.65vw system-ui,sans-serif;color:#dbe6ff;width:30vw}.pct{font:800 2.2vw system-ui,sans-serif;width:13vw;text-align:right}.r1 .pct{color:#79f3c4}.r2 .pct{color:#93c5fd}.r3 .pct{color:#ffda49}.loss{font:700 1.55vw system-ui,"Noto Sans Myanmar",sans-serif;width:21vw;text-align:right;color:#ffe6e4}.base{position:absolute;top:73.5vh;left:8vw;width:84vw;height:18vh;border-radius:1.2vw;padding:2vh 2.4vw;background:#261e38;border:.2vw solid #ff7b72}.bh{font:800 1.85vw system-ui,"Noto Sans Myanmar",sans-serif;color:#ff9b94;margin-bottom:.7vh}.bb{font-size:1.58vw;line-height:1.5;color:#ffe6e4}</style><main class="sd"><div class="tag">CHAPTER 05 &nbsp;·&nbsp; LOGITS → SOFTMAX → CROSS-ENTROPY</div><div class="title">“ကျွန်တော့်အိမ်မှာ ___ မွေးထားတယ်”</div><div class="row r1"><div class="tok">ကြောင်</div><div class="mid">Logit 2.0 → e^z 7.39</div><div class="pct">65.9%</div><div class="loss">မှန်ရင် Loss 0.42</div></div><div class="row r2"><div class="tok">ခွေး</div><div class="mid">Logit 1.0 → e^z 2.72</div><div class="pct">24.2%</div><div class="loss">ပေါင်း = 100%</div></div><div class="row r3"><div class="tok">ကား</div><div class="mid">Logit 0.1 → e^z 1.11</div><div class="pct">9.9%</div><div class="loss">မှန်ရင် Loss 2.32</div></div><div class="base"><div class="bh">Cross-Entropy = -ln(p_correct) · Vocab 50,257 အခြေခံ</div><div class="bb">အဖြေမှန်ကို Probability များများပေးလေ Loss 0 နားကပ် · စာလုံး 50,257 ခု ညီတူခန့်မှန်းရင် အစ Loss ≈ 10.8</div></div></main>'
+    - id: recap
+      contentType: html
+      name: ပြန်ချုပ်ရရင်
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:10vh;left:8vw;font:700 1.6vw system-ui,sans-serif;letter-spacing:.12em;color:#ffda49}.box{position:absolute;top:22vh;left:8vw;width:84vw;height:40vh;border-radius:1.6vw;background:#162b61;border:.22vw solid #ffda49;padding:4vh 3.5vw;display:flex;flex-direction:column;justify-content:center;gap:2.4vh}.line{font-size:2.35vw;line-height:1.58;font-weight:700}.a{color:#79f3c4}.b{color:#ffda49}.next{position:absolute;top:70vh;left:8vw;width:84vw;padding:2.6vh 2.8vw;border-radius:1.2vw;background:#122554;border:.16vw solid #3c5ba9;font-size:1.85vw;line-height:1.55;color:#d6e2ff}.nl{color:#79f3c4;font-weight:800;margin-right:1vw}</style><main class="sd"><div class="tag">LESSON 05 &nbsp;·&nbsp; TAKEAWAY</div><div class="box"><div class="line"><span class="a">Tensor · Dot Product · Matrix</span> — Data ကိုယ်စားပြုပြီး ပုံစံပြောင်းပေးတယ်</div><div class="line"><span class="b">Softmax · Cross-Entropy · Gradient</span> — အမှားတိုင်းပြီး တောင်ဆင်းသလို Parameter ပြင်တယ်</div></div><div class="next"><span class="nl">NEXT 06</span>ဒီ Dot Product နဲ့ Matrix တွေကို Neuron တစ်လုံးကနေ Network ဘယ်လိုဆောက်မလဲ</div></main>'
+  whiteboardAssets:
+    - {
+        id: gd-title,
+        kind: text,
+        x: 266,
+        y: 156,
+        width: 816,
+        height: 48,
+        text: "Gradient Descent · တောင်ဆင်းလမ်း",
+        strokeColor: "#1e1e1e",
+        fontSize: 36,
+      }
+    - {
+        id: gd-rule,
+        kind: text,
+        x: 266,
+        y: 214,
+        width: 816,
+        height: 36,
+        text: "w_new = w - 0.25 × slope   [Loss = (w - 3)²]",
+        strokeColor: "#f08c00",
+        fontSize: 28,
+      }
+    - {
+        id: st0-box,
+        kind: rectangle,
+        x: 266,
+        y: 264,
+        width: 174,
+        height: 92,
+        rounded: true,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: st0-t1,
+        kind: text,
+        x: 266,
+        y: 274,
+        width: 174,
+        height: 36,
+        align: center,
+        text: "w=0 · L=9",
+        strokeColor: "#e03131",
+        fontSize: 28,
+      }
+    - {
+        id: st0-t2,
+        kind: text,
+        x: 266,
+        y: 312,
+        width: 174,
+        height: 36,
+        align: center,
+        text: "slope=-6",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: arr01,
+        kind: freedraw,
+        stroke: arrow-down-right,
+        x: 444,
+        y: 316,
+        width: 34,
+        height: 34,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: st1-box,
+        kind: rectangle,
+        x: 482,
+        y: 330,
+        width: 174,
+        height: 92,
+        rounded: true,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: st1-t1,
+        kind: text,
+        x: 482,
+        y: 340,
+        width: 174,
+        height: 36,
+        align: center,
+        text: "w = 1.5",
+        strokeColor: "#f08c00",
+        fontSize: 28,
+      }
+    - {
+        id: st1-t2,
+        kind: text,
+        x: 482,
+        y: 378,
+        width: 174,
+        height: 36,
+        align: center,
+        text: "L = 2.25",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: arr12,
+        kind: freedraw,
+        stroke: arrow-down-right,
+        x: 660,
+        y: 382,
+        width: 34,
+        height: 34,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: st2-box,
+        kind: rectangle,
+        x: 698,
+        y: 396,
+        width: 174,
+        height: 92,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: st2-t1,
+        kind: text,
+        x: 698,
+        y: 406,
+        width: 174,
+        height: 36,
+        align: center,
+        text: "w = 2.25",
+        strokeColor: "#1971c2",
+        fontSize: 28,
+      }
+    - {
+        id: st2-t2,
+        kind: text,
+        x: 698,
+        y: 444,
+        width: 174,
+        height: 36,
+        align: center,
+        text: "L = 0.56",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: arr23,
+        kind: freedraw,
+        stroke: arrow-down-right,
+        x: 876,
+        y: 448,
+        width: 34,
+        height: 34,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: st3-box,
+        kind: rectangle,
+        x: 914,
+        y: 462,
+        width: 174,
+        height: 92,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: st3-t1,
+        kind: text,
+        x: 914,
+        y: 472,
+        width: 174,
+        height: 36,
+        align: center,
+        text: "Target w=3",
+        strokeColor: "#2f9e44",
+        fontSize: 28,
+      }
+    - {
+        id: st3-t2,
+        kind: text,
+        x: 914,
+        y: 510,
+        width: 174,
+        height: 36,
+        align: center,
+        text: "Loss = 0",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: st3-under,
+        kind: freedraw,
+        stroke: double-underline,
+        x: 924,
+        y: 562,
+        width: 154,
+        height: 14,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: gd-note,
+        kind: text,
+        x: 266,
+        y: 594,
+        width: 820,
+        height: 36,
+        text: "လျှောစောက် ဆန့်ကျင်ဘက်ကို ခြေလှမ်းသေးသေးနဲ့ ဆင်း",
+        strokeColor: "#6741d9",
+        fontSize: 28,
+      }
   pdf:
     asset: Introduction-to-AI-A-Shallow-Dive-MM.pdf
     sha256: 5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c
@@ -35,206 +260,267 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    result:
-      status: success
-      output: |
-        [0.659, 0.242, 0.099]
-        loss 0.42
+    results:
+      run:
+        status: success
+        output: |
+          probs {'ကြောင်': 0.659, 'ခွေး': 0.242, 'ကား': 0.099}
+          loss 0.42 (ကြောင်)
+      rerun:
+        status: success
+        output: |
+          probs {'ကြောင်': 0.659, 'ခွေး': 0.242, 'ကား': 0.099}
+          loss 2.32 (ကား)
 scenes:
-  - id: page-10
-    chapter: ကိန်းတွေကို ဘယ်လိုစီမလဲ
+  - id: hook
+    chapter: AI ထဲက သင်္ချာ လုပ်ပေးတဲ့ အလုပ် ၃ ခု
     narration: |-
-      စာကြောင်းလေးကြောင်းကို model ထဲ သွင်းလိုက်တော့ ကိန်းသုံးလုံးနဲ့ အရွယ်အစား ပြထားတယ်။ အဲဒီသုံးလုံးက ဘာတွေလဲ။ ပုံမှာ ၇ တစ်လုံးတည်းက scalar၊ တစ်တန်းတည်း စီထားရင် vector၊ အတန်းနဲ့ တိုင်ဖြစ်လာရင် matrix ပါ။ အဲဒီလို ဝင်ရိုးအရေအတွက် အမျိုးမျိုးရှိတဲ့ ကိန်းစုတွေကို tensor လို့ ခေါ်တယ်။
-      [[mark:p10-2]] ဒီဥပမာရဲ့ shape ကို ဖတ်ရင် စာကြောင်း ၄ ကြောင်း၊ တစ်ကြောင်းမှာ နေရာ ၂၀၄၈ ခု၊ တစ်နေရာကို ကိန်း ၇၆၈ လုံးစီပါ။ အရွယ်အစား မကိုက်ဘူးဆိုရင် ဘယ်ဝင်ရိုးက ဘာကို ရေတွက်ထားသလဲ အရင်ချရေးပါ။
-      [[mark:p10-3]] အောက်ဆုံးက vector နှစ်ခုကို ယူမယ်။ နေရာတူအချင်းချင်း မြှောက်ရင် ၂ နဲ့ ၄ က ၈၊ ၃ နဲ့ ၅ က ၁၅ ပါ။ နှစ်ခု ပေါင်းတော့ ၂၃ ရတယ်။ ဒီလို ကိန်းတစ်လုံး ထုတ်ပေးတာကို dot product လို့ ခေါ်တယ်။
+      ပြီးခဲ့တဲ့ သင်ခန်းစာမှာ ခန့်မှန်း၊ အမှားတိုင်း၊ parameter ပြင် ဆိုတဲ့ ၃ ဆင့် သံသရာကို တွေ့ခဲ့ကြပါပြီ။ ဒီနေ့ အဲဒီနောက်ကွယ်က သင်္ချာကို ကြည့်ကြမယ်ဆိုပေမဲ့၊ သင်္ချာ ဆိုတာနဲ့ စိတ်မညစ်ပါနဲ့နော်။ AI ထဲက သင်္ချာက အပေါင်း၊ အမြှောက်နဲ့ လျှောစောက်လောက်ပဲ ဖြစ်ပြီး လက်နဲ့ တွက်လို့ရတဲ့ ဂဏန်းသေးသေးလေးတွေနဲ့ အတူ လိုက်ကြည့်ကြမှာပါ။
+      [[mark:pt-j1]] ပထမအလုပ်က data ကို ဂဏန်းအဖြစ် ကိုယ်စားပြုပြီး ပုံစံပြောင်းပေးတာပါ။ Tensor၊ dot product နဲ့ matrix multiplication တို့ ပါပါတယ်။
+      [[mark:pt-j2]] ဒုတိယအလုပ်က အမှား တိုင်းတာပေးတာပါ။ Logits ကနေ softmax နဲ့ cross-entropy loss တွက်တာ ဖြစ်ပါတယ်။
+      [[mark:pt-j3]] တတိယအလုပ်ကတော့ ဘယ်ဘက် ပြင်ရမလဲ ညွှန်ပြပေးတဲ့ derivative နဲ့ gradient descent ပါ။ တစ်ဆင့်ချင်း ကြည့်ရအောင်။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၀
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=10
     actions:
-      - id: p10-1
-        type: pdf.show
-        at:
-          scene: start
-        page: 1
-        zoom: 2.12
-        x: 0.5
-        y: 0.07
-      - id: p10-2
-        type: pdf.show
-        at:
-          mark: p10-2
-        page: 1
-        zoom: 2.12
-        x: 0.5
-        y: 0.65
-      - id: p10-3
-        type: pdf.show
-        at:
-          mark: p10-3
-        page: 1
-        zoom: 2.4
-        x: 0.5
-        y: 1
-  - id: page-11
-    chapter: မြားနှစ်စင်းနဲ့ ဇယားနှစ်ခု
+      - id: show-jobs
+        type: slide.show
+        at: { scene: start }
+        slideId: three-jobs
+      - id: point-j1
+        type: slide.point
+        at: { mark: pt-j1 }
+        target: { x: 0.22, y: 0.42 }
+      - id: point-j2
+        type: slide.point
+        at: { mark: pt-j2 }
+        target: { x: 0.22, y: 0.64 }
+      - id: point-j3
+        type: slide.point
+        at: { mark: pt-j3 }
+        target: { x: 0.22, y: 0.86 }
+
+  - id: book-tensors-matrices
+    chapter: Tensor၊ Dot Product နဲ့ Matrix မြှောက်ခြင်း
     narration: |-
-      မြားတစ်စင်းကို နှစ်ဆဆွဲဆန့်ရင် dot product လည်း နှစ်ဆဖြစ်ပေမဲ့ ဦးတည်ရာ မပြောင်းဘူး။ ဦးတည်ရာပဲ ယှဉ်ချင်ရင် မြားနှစ်စင်းရဲ့ အလျားမြှောက်လဒ်နဲ့ စားပါ။ အပြာနဲ့ အစိမ်းရဲ့ cosine similarity က သုည ဒသမ ၉၉၆ ပါ။ ၁ နီးလို့ လမ်းကြောင်းတူတယ်။ ထောင့်မှန်ဆို သုည၊ ပြောင်းပြန်တိတိဆို အနုတ် ၁ ရမယ်။
-      [[mark:p11-2]] ပထမဇယားရဲ့ အပြာရောင်အတန်းနဲ့ ဒုတိယဇယားရဲ့ အဝါရောင်တိုင်ကို တွဲဖတ်ပါ။ ၁ နဲ့ ၅ မြှောက်၊ ၂ နဲ့ ၇ မြှောက်ပြီး ပေါင်းရင် ၁၉ ရတယ်။ ရလဒ်ရဲ့ အကွက်တိုင်းကို ဒီလိုတွက်တာက matrix မြှောက်နည်းပါ။ နောက်တစ်တိုင်နဲ့ဆို ၆ နဲ့ ၁၆ ပေါင်းလို့ ၂၂ ရတယ်။
-      [[mark:p11-3]] အတွင်းဘက် အရေအတွက်ချင်း တူရမယ်။ ဒါကြောင့် တိုင် ၇၆၈ တိုင်၊ အတန်း ၃၀၇၂ တန်းပါတဲ့ matrix နဲ့ အလျား ၇၆၈ ရှိတဲ့ vector ကို မြှောက်ရင် အတန်းတိုင်းက တစ်လုံးစီ ထွက်ပြီး ၃၀၇၂ လုံး ရမယ်။ ဒါက network တစ်လွှာမှာ အရွယ်ပြောင်းပေးပုံပါ။
+      စာမျက်နှာ ၁၀ က ပုံ ၅ ဒသမ ၁ ကို ကြည့်ရအောင်။ Model တွေက စာ၊ ပုံ၊ အသံ အားလုံးကို ဂဏန်းပြောင်းတွက်တာပါ။ ကိန်းတစ်လုံးတည်းက scalar၊ တစ်တန်းတည်းက vector၊ အတန်းနဲ့ ကော်လံက matrix၊ အတိုင်းအတာ ၃ ခုအထက်က tensor ပါ။ PyTorch မှာတော့ အကုန်လုံးကို tensor လို့ပဲ ခေါ်ပါတယ်။
+      [[mark:shape-dot]] အတိုင်းအတာတိုင်းက ကိန်းအရေအတွက်ကို shape လို့ ခေါ်ပါတယ်။ ဥပမာ ၄၊ ၂၀၄၈၊ ၇၆၈ ဆိုရင် စာ ၄ ကြောင်း၊ token ၂၀၄၈ လုံး၊ တစ်လုံးကို ကိန်း ၇၆၈ လုံးစီပါ။ အောက်မှာတော့ နေရာတူချင်း မြှောက်ပေါင်းတဲ့ dot product ဖြစ်ပြီး ၂ နဲ့ ၄ မြှောက် ၈၊ ၃ နဲ့ ၅ မြှောက် ၁၅ ပေါင်းတော့ ၂၃ ရပါတယ်။
+      [[mark:show-p11]] စာမျက်နှာ ၁၁ ပုံ ၅ ဒသမ ၂ မှာ vector နှစ်ခု ဦးတည်ရာ တူလေ dot product ကြီးလေ ဖြစ်ပေမဲ့ အလျားရှည်ရင်လည်း ကြီးတတ်ပါတယ်။ ဒါကြောင့် အလျားနဲ့ စားတဲ့ cosine similarity က ဦးတည်ရာကိုပဲ အနုတ် ၁ နဲ့ ၁ ကြား တိုင်းပေးတာပါ။ အပြာနဲ့ အစိမ်းက သုည ဒသမ ၉၉၆ မို့ လမ်းကြောင်း နီးစပ်ပါတယ်။
+      [[mark:mat-mul]] အောက်က ပုံ ၅ ဒသမ ၃ matrix မြှောက်နည်းက dot product တွေ အများကြီး လုပ်တာပါပဲ။ ပထမ matrix အတန်း ၁၊ ၂ နဲ့ ဒုတိယ ကော်လံ ၅၊ ၇ ကို မြှောက်ပေါင်းတော့ ၁၉ ရပါတယ်။ စည်းကမ်းက ဘယ်ဘက် ကော်လံနဲ့ ညာဘက် အတန်း အရေအတွက် တူရပါမယ်။ ပြီးတော့ batch အမှားပျမ်းမျှ mean နဲ့ ပြန့်နှံ့မှု standard deviation လည်း သုံးကြပါတယ်။
     sources:
-      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၁
-        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=11
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၀–၁၁
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=10
     actions:
-      - id: p11-1
+      - id: close-jobs
+        type: slide.close
+        at: { scene: start }
+      - id: show-p10
         type: pdf.show
-        at:
-          scene: start
-        page: 2
-        zoom: 2.12
+        at: { scene: start }
+        page: 1
+        zoom: 1.82
         x: 0.5
-        y: 0
-      - id: p11-2
+        y: 0.42
+      - id: show-p11
         type: pdf.show
-        at:
-          mark: p11-2
+        at: { mark: show-p11 }
         page: 2
-        zoom: 2.12
+        zoom: 1.82
         x: 0.5
-        y: 0.55
-      - id: p11-3
-        type: pdf.show
-        at:
-          mark: p11-3
-        page: 2
-        zoom: 2.12
-        x: 0.5
-        y: 1
-  - id: page-12
-    chapter: ဘယ်ဘက်ကို ရွှေ့မလဲ
+        y: 0.46
+
+  - id: board-gradient-descent
+    chapter: မြူဆိုင်းတောင်ပေါ်က ဆင်းသလို Gradient Descent
     narration: |-
-      ပျမ်းမျှနဲ့ ပြန့်နေတဲ့ ပမာဏကို ခွဲကြည့်ပါ။ ၂၊ ၄၊ ၆၊ ၈ ရဲ့ ပျမ်းမျှက ၅ ပါ။ အားလုံး ၅ ချည်းပဲဆို ပျမ်းမျှတူပေမဲ့ ပြန့်တာမရှိလို့ standard deviation သုည ဖြစ်သွားမယ်။
-      [[mark:p12-2]] မျဉ်းကွေးပေါ်မှာ နည်းနည်းရွှေ့ရင် အမြင့် ဘယ်နှဆ ပြောင်းမလဲ။ နှစ်ထပ်ကိန်းကို ၃ နားမှာ တွက်ရင် ၃ ကနေ ၃ ဒသမ ၀၁ သွားတိုင်း အမြင့် သုည ဒသမ ၀၆ လောက် တက်တယ်။ အဲဒီနေရာက လျှောစောက် ၆ ကို derivative လို့ ခေါ်တယ်။ Parameter တိုင်းအတွက် ဒီနှုန်းတွေ စုထားတာက gradient ပါ။
-      [[mark:p12-3]] အခု ပုံထဲက loss က ၃ နဲ့ကွာတဲ့ ပမာဏရဲ့ နှစ်ထပ်ပါ။ သုညမှာ လျှောစောက်က အနုတ် ၆။ အတက်ဘက်နဲ့ ပြောင်းပြန်ရွှေ့ဖို့ လေးပုံတစ်ပုံနဲ့ မြှောက်ပြီး နုတ်မယ်။ အနုတ်ကို နုတ်တာမို့ ၁ ဒသမ ၅ ရောက်တယ်။ အဲဒီမှာ loss က ၉ ကနေ ၂ ဒသမ ၂၅ ဖြစ်သွားတယ်။ ဒါက gradient descent ပါ။
+      ကဲ၊ သင်ခန်းစာ ၄ က မေးခွန်းကို ပြန်ဖြေရအောင်။ အမှားနည်းမယ့် ဘက်ကို ဘယ်လောက် ရွှေ့ရမလဲ ဘယ်လို သိတာလဲ။ မြူဆိုင်းတောင်ပေါ်ကနေ ခြေထောက်နဲ့ စမ်းပြီး နိမ့်ရာဘက် ဆင်းသလိုပါပဲ။ အနိမ့်ဆုံးနေရာ ကြိုမမြင်ရပေမဲ့၊ လျှောစောက်ကို စမ်းပြီး ဆန့်ကျင်ရာဆီ ခြေလှမ်းသေးသေးနဲ့ ဆင်းသွားရတာပါ။
+      [[mark:draw-start]] Whiteboard ပေါ်မှာ လိုက်ဆင်းကြည့်မယ်။ အနိမ့်ဆုံးက weight ၃ ဖြစ်တဲ့ မျဉ်းကွေးမှာ၊ အစမှတ် weight သုည နေရာမှာ loss ၉ နဲ့ လျှောစောက် derivative အနုတ် ၆ ဖြစ်နေပါတယ်။ လျှောစောက်တွေ စုထားတာကို gradient လို့ ခေါ်ပါတယ်။
+      [[mark:draw-step1]] Learning rate သုည ဒသမ ၂၅ ကို အနုတ် ၆ နဲ့ မြှောက်ပြီး သုညထဲက နုတ်လိုက်တော့ weight ၁ ဒသမ ၅ ဖြစ်သွားပြီး၊ loss က ၉ ကနေ ၂ ဒသမ ၂၅ ထိုးကျသွားပါပြီ။
+      [[mark:draw-step2]] နောက်တစ်လှမ်း ထပ်ဆင်းတော့ weight ၂ ဒသမ ၂၅ ဖြစ်ပြီး loss သုည ဒသမ ၅၆ အထိ ထပ်ကျသွားပါတယ်။
+      [[mark:draw-valley]] အဲဒီလို လျှောစောက် ဆန့်ကျင်ဘက်ကို ခြေလှမ်းသေးသေးနဲ့ ဆင်းရင်း ပန်းတိုင် weight ၃၊ loss သုညဆီ ကပ်သွားတာကို gradient descent လို့ ခေါ်ပါတယ်။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၂
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=12
     actions:
-      - id: p12-1
-        type: pdf.show
-        at:
-          scene: start
-        page: 3
-        zoom: 2.12
-        x: 0.5
-        y: 0
-      - id: p12-2
-        type: pdf.show
-        at:
-          mark: p12-2
-        page: 3
-        zoom: 2.12
-        x: 0.5
-        y: 0.34
-      - id: p12-3
-        type: pdf.show
-        at:
-          mark: p12-3
-        page: 3
-        zoom: 2.12
-        x: 0.5
-        y: 0.75
-  - id: page-13
-    chapter: အမှတ်နဲ့ ဖြစ်နိုင်ခြေ
+      - id: close-pdf
+        type: pdf.close
+        at: { scene: start }
+      - id: open-board
+        type: whiteboard.apply
+        at: { scene: start }
+        open: true
+        clear: true
+        upsertIds: [gd-title, gd-rule]
+      - id: draw-start
+        type: whiteboard.apply
+        at: { mark: draw-start }
+        upsertIds: [st0-box, st0-t1, st0-t2]
+        drawMs: 1200
+      - id: draw-step1
+        type: whiteboard.apply
+        at: { mark: draw-step1 }
+        upsertIds: [arr01, st1-box, st1-t1, st1-t2]
+        drawMs: 1500
+      - id: draw-step2
+        type: whiteboard.apply
+        at: { mark: draw-step2 }
+        upsertIds: [arr12, st2-box, st2-t1, st2-t2]
+        drawMs: 1500
+      - id: draw-valley
+        type: whiteboard.apply
+        at: { mark: draw-valley }
+        upsertIds: [arr23, st3-box, st3-t1, st3-t2, st3-under, gd-note]
+        drawMs: 2100
+      - id: point-valley
+        type: whiteboard.point
+        at: { afterAction: draw-valley }
+        target: { assetId: st3-box }
+
+  - id: softmax-cross-entropy
+    chapter: Logits ကနေ Softmax နဲ့ Cross-Entropy
     narration: |-
-      ကြောင်၊ ခွေး၊ ကားအတွက် ထွက်လာတဲ့ အမှတ်တွေကို logits လို့ ခေါ်တယ်။ ဖြစ်နိုင်ခြေဆိုရင် သုညနဲ့ ၁ ကြားမှာ ရှိရမယ်။ အခု အမှတ် ၂ တောင် ပါနေတယ်။ Softmax က အမှတ်တိုင်းကို ထပ်ညွှန်းအဖြစ်သုံးပြီး အပေါင်းကိန်း ပြောင်းတယ်။ ပြီးမှ စုစုပေါင်းနဲ့ စားတော့ အချိုးတွေပေါင်းရင် ၁ ရတယ်။
-      [[mark:p13-2]] အဖြေမှန်ရဲ့ ဖြစ်နိုင်ခြေကို သဘာဝ လော့ဂရစ်သမ်ယူပြီး အနှုတ်လက္ခဏာ တပ်လိုက်တာက ဒီဥပမာရဲ့ cross entropy ပါ။ အမှန်ကို ၁ ပေးနိုင်ရင် loss သုညပါ။ အမှန်ကို ဖြစ်နိုင်ခြေ နည်းနည်းပဲ ပေးထားမိရင် အမှားကြီးမယ်။
-      [[mark:p13-3]] စာလုံးရွေးစရာ ငါးသောင်းကျော်ကို အညီအမျှပေးထားရင် loss ၁၀ ဒသမ ၈ ဝန်းကျင် ရနိုင်တယ်။ အဲဒါကြောင့် loss ဖတ်ရင် ရွေးစရာ ဘယ်နှခုရှိသလဲပါ ကြည့်ပါ။ ဇယားထဲမှာ vector က စာလုံးကိုယ်စားပြုပြီး gradient က အမှားပြင်တဲ့နေရာမှာ ပြန်သုံးတာ တွေ့ရမယ်။
+      နောက်ဆုံးက ဘာသာစကား model တွေမှာ အမှား တိုင်းပုံပါ။ ကျွန်တော့်အိမ်မှာ ကွက်လပ် မွေးထားတယ် ဝါကျမှာ model က စကားလုံးတိုင်းအတွက် အမှတ်ကြမ်း logits အရင် ထုတ်ပေးပါတယ်။
+      [[mark:pt-cat]] ပထမတန်းမှာ ကြောင် အတွက် logit ၂ ဒသမ ၀ ရပါတယ်။ Logits က ဖြစ်နိုင်ခြေ မဟုတ်သေးလို့ softmax က အမှတ်တိုင်းကို exponential ထပ်ညွှန်းတင်ပြီး စုစုပေါင်း ၁၁ ဒသမ ၂၁ နဲ့ စားလိုက်တော့ ကြောင်က ၆၅ ဒသမ ၉ ရာခိုင်နှုန်း ဖြစ်လာပါတယ်။
+      [[mark:pt-dog-car]] ခွေးက ၂၄ ဒသမ ၂ ရာခိုင်နှုန်း၊ ကားက ၉ ဒသမ ၉ ရာခိုင်နှုန်း ရပြီး သုံးခုပေါင်း တစ်ရာ ရာခိုင်နှုန်း ပြည့်သွားပါပြီ။
+      [[mark:pt-ce]] အဲဒီနောက် cross-entropy က အဖြေမှန်ရဲ့ probability ကိုပဲ ကြည့်ပြီး အနှုတ် လော့ဂရစ်သမ် တွက်ပါတယ်။ ကြောင်မှန်ရင် loss သုည ဒသမ ၄၂ ပဲ ရှိပြီး၊ ကားသာ မှန်ခဲ့ရင် ၂ ဒသမ ၃၂ အထိ ခုန်တက်သွားမှာပါ။ စာလုံး ၅၀၂၅၇ မျိုး ညီတူ ခန့်မှန်းတဲ့ LLM အသစ်က loss ၁၀ ဒသမ ၈ ကနေ စတာ ဒါကြောင့်ပါ။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၃
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=13
     actions:
-      - id: p13-1
-        type: pdf.show
-        at:
-          scene: start
-        page: 4
-        zoom: 2.12
-        x: 0.5
-        y: 0
-      - id: p13-2
-        type: pdf.show
-        at:
-          mark: p13-2
-        page: 4
-        zoom: 2.12
-        x: 0.5
-        y: 0.35
-      - id: p13-3
-        type: pdf.show
-        at:
-          mark: p13-3
-        page: 4
-        zoom: 2.12
-        x: 0.5
-        y: 0.9
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
+      - id: close-board
+        type: whiteboard.apply
+        at: { scene: start }
+        open: false
+      - id: show-softmax
+        type: slide.show
+        at: { scene: start }
+        slideId: softmax-slide
+      - id: point-cat
+        type: slide.point
+        at: { mark: pt-cat }
+        target: { x: 0.45, y: 0.34 }
+      - id: point-dog-car
+        type: slide.point
+        at: { mark: pt-dog-car }
+        target: { x: 0.45, y: 0.66 }
+      - id: point-ce
+        type: slide.point
+        at: { mark: pt-ce }
+        target: { x: 0.30, y: 0.88 }
+
+  - id: lab-softmax-run1
+    chapter: Softmax နဲ့ Loss ကို Python နဲ့ တွက်မယ်
     narration: |-
-      ကြောင်ကို အဖြေမှန်ထားပြီး ဖြစ်နိုင်ခြေကနေ အမှားတွက်ကြည့်မယ်။
-      [[mark:focus]] ပထမနေရာကို သုညနဲ့ မှတ်ထားတယ်။ ကြောင်က အမှတ်အများဆုံးဆိုတော့ loss က ၁ ထက် ကြီးမလား၊ ငယ်မလား။
-      [[mark:run]] လုံးမထားတဲ့ ဖြစ်နိုင်ခြေနဲ့ တွက်ကြည့်မယ်။
-      [[mark:result]] သုည ဒသမ ၄၂ ပါ။ ကြောင်ကို ၆၆ ရာခိုင်နှုန်းလောက် ပေးထားတာကြောင့်ပါ။
+      ကဲ၊ ခုနက ကြောင်၊ ခွေး၊ ကား ဥပမာကို Python ထဲမှာ ကိုယ်တိုင် run ကြည့်ကြရအောင်။ ဒီမှာ labels စာရင်းနဲ့ scores ၂ ဒသမ ၀၊ ၁ ဒသမ ၀၊ သုည ဒသမ ၁ ကို ထည့်ထားပြီး၊ အဖြေမှန် correct ကို ပထမနေရာ ကြောင် ဖြစ်တဲ့ သုည ထားထားပါတယ်။
+      [[mark:sel-loss]] ဒီကြောင်းကို ကြည့်ပါ၊ softmax က ထွက်လာတဲ့ probability ထဲက အဖြေမှန် နေရာတစ်ခုတည်းကိုပဲ ယူပြီး cross-entropy loss တွက်ထားတာပါ။ ကြောင်က အမှတ်အများဆုံး ရထားတော့ loss က ၁ ထက် ငယ်မလား၊ ကြီးမလား။
+      [[mark:run-1]] Run နှိပ်ပြီး ဖြစ်နိုင်ခြေနဲ့ loss နှစ်ခုလုံးကို စစ်ကြည့်ရအောင်။
+      [[mark:pt-probs1]] ပထမကြောင်းမှာ ကြောင် သုည ဒသမ ၆၅၉၊ ခွေး သုည ဒသမ ၂၄၂၊ ကား သုည ဒသမ ၀၉၉ ဆိုပြီး စာအုပ်ထဲက ဂဏန်းတွေနဲ့ ကွက်တိ ကိုက်နေပါပြီ။
+      [[mark:pt-loss1]] ဒုတိယကြောင်းမှာတော့ ကြောင်အတွက် loss သုည ဒသမ ၄၂ ရပါတယ်။ အဖြေမှန်ကို ၆၆ ရာခိုင်နှုန်းနီးပါး ယုံကြည်ချက် ပေးထားနိုင်လို့ loss သေးနေတာ ဖြစ်ပါတယ်။
     sources:
-      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၀–၁၃
-        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=10
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၃
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=13
+      - title: Python · math.exp and math.log
+        url: https://docs.python.org/3/library/math.html
     actions:
-      - id: close
-        type: pdf.close
-        at:
-          scene: start
-      - id: focus
+      - id: close-softmax
+        type: slide.close
+        at: { scene: start }
+      - id: sel-loss
         type: editor.select
-        at:
-          mark: focus
+        at: { mark: sel-loss }
         target:
           file: main.py
-          text: -log(p[correct])
+          text: -log(probs[correct])
       - id: run
         type: runtime.run
-        at:
-          mark: run
+        at: { mark: run-1 }
         timeoutMs: 15000
-      - id: verify
+      - id: verify-run-1
         type: expect.output
-        at:
-          afterAction: run
-        contains: loss 0.42
-      - id: result
+        at: { afterAction: run }
+        contains: loss 0.42 (ကြောင်)
+      - id: pt-probs1
         type: console.point
-        at:
-          mark: result
-        target:
-          text: loss 0.42
-  - id: practice
-    chapter: ကိုယ်တိုင် ပြောင်းစမ်းပါ
+        at: { mark: pt-probs1 }
+        target: { text: "probs {'ကြောင်': 0.659" }
+      - id: pt-loss1
+        type: console.point
+        at: { mark: pt-loss1 }
+        target: { text: loss 0.42 (ကြောင်) }
+
+  - id: lab-wrong-answer
+    chapter: အဖြေမှန် ကား ဖြစ်နေရင် Loss ဘယ်လောက် ခုန်တက်မလဲ
     narration: |-
-      ခဏရပ်ပြီး အဖြေမှန်ကို တတိယနေရာက ကားလို့ သတ်မှတ်ဖို့ သုညအစား ၂ ထည့်ပြီး စမ်းပါ။
-      [[mark:answer]] အမှတ်တွေ လုံးဝမပြောင်းပေမဲ့ loss က ၂ ဒသမ ၃၂ ဝန်းကျင် တက်သွားမယ်။ အဖြေမှန်အတွက် ဘယ်လောက် ပေးထားသလဲဆိုတာ အဓိကပါ။
+      အခု scores တွေကို လုံးဝ မပြောင်းဘဲ၊ တကယ့် အဖြေမှန်က ကြောင် မဟုတ်ဘဲ ကား ဖြစ်နေခဲ့ရင် ဘာဖြစ်သွားမလဲ စမ်းကြည့်ရအောင်။
+      [[mark:type-c2]] correct ကို တတိယနေရာ ဖြစ်တဲ့ ၂ လို့ အောက်ကနေ ထပ်သတ်မှတ်လိုက်ပါမယ်။ Model က ကား ကို ၉ ဒသမ ၉ ရာခိုင်နှုန်းပဲ ပေးထားမိတာမို့၊ အမှတ်တွေ မပြောင်းပေမဲ့ loss ဘယ်လောက်အထိ ထိုးတက်သွားမလဲ ကြိုခန့်မှန်းကြည့်ပါနော်။
+      [[mark:run-2]] Run နှိပ်ပြီး နှိုင်းယှဉ်ကြည့်ရအောင်။
+      [[mark:pt-probs2]] ပထမကြောင်းမှာ probability သုံးခုလုံးက အရင်အတိုင်း လုံးဝ မပြောင်းပါဘူး။
+      [[mark:pt-loss2]] ဒါပေမဲ့ ဒုတိယကြောင်းကို ကြည့်လိုက်ပါ၊ loss က သုည ဒသမ ၄၂ ကနေ ၂ ဒသမ ၃၂ အထိ ငါးဆကျော် ခုန်တက်သွားပါပြီ။ ဆိုလိုတာက cross-entropy ဟာ တခြား ရွေးစရာတွေထက် အဖြေမှန်အပေါ် model က ဘယ်လောက် ဖြစ်နိုင်ခြေ ပေးထားသလဲဆိုတာကိုပဲ အဓိက ပြင်းပြင်းထန်ထန် အပြစ်ပေးတာ ဖြစ်ပါတယ်။
     sources:
-      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၀–၁၃
-        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=10
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၃
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=13
     actions:
-      - id: expand
+      - id: collapse-for-edit
         type: runtime.collapseDock
-        at:
-          scene: start
-      - id: change
-        type: editor.select
-        at:
-          afterAction: expand
+        at: { scene: start }
+      - id: set-car
+        type: editor.type
+        at: { mark: type-c2 }
         target:
           file: main.py
-          text: correct = 0
+          after: "correct = 0\n"
+        text: "correct = 2\n"
+        cadence: fast-explainer
+      - id: verify-car-file
+        type: expect.file
+        at: { afterAction: set-car }
+        path: main.py
+        contains: "correct = 2"
+      - id: rerun
+        type: runtime.run
+        at: { mark: run-2 }
+        timeoutMs: 15000
+      - id: verify-run-2
+        type: expect.output
+        at: { afterAction: rerun }
+        contains: loss 2.32 (ကား)
+      - id: pt-probs2
+        type: console.point
+        at: { mark: pt-probs2 }
+        target: { text: "probs {'ကြောင်': 0.659" }
+      - id: pt-loss2
+        type: console.point
+        at: { mark: pt-loss2 }
+        target: { text: loss 2.32 (ကား) }
+
+  - id: handover-recap
+    chapter: ကိုယ်တိုင် စမ်းကြည့်ပြီး ပြန်ချုပ်မယ်
+    narration: |-
+      ကဲ၊ အခု ကိုယ်တိုင် စမ်းကြည့်ဖို့ အလှည့် ရောက်ပါပြီ။
+      [[mark:sel-try]] သင်ခန်းစာကို ခဏရပ်ပြီး ဒီ scores ထဲက ပထမဂဏန်း ၂ ဒသမ ၀ ကို ၅ ဒသမ ၀ ပြောင်းပြီး Run နှိပ်ကြည့်ပါ။ ကြောင်အပေါ် ယုံကြည်ချက် ပိုလွန်သွားရင် ကားမှန်တဲ့အခါ loss ဘယ်လောက် ကြီးသွားမလဲ၊ correct သုည ပြန်ထားရင် ဘယ်လောက် သေးသွားမလဲ ကိုယ်တိုင် ကြည့်ကြည့်ပါနော်။
+      [[mark:show-recap]] ပြန်ချုပ်ရရင်၊ tensor၊ dot product နဲ့ matrix က data ကို ကိုယ်စားပြုပြီး ပုံစံပြောင်းပေးပါတယ်။ Softmax နဲ့ cross-entropy က အမှားတိုင်းပြီး၊ gradient descent က တောင်ဆင်းသလို parameter ပြင်ပေးတာပါ။
+      [[mark:pt-next]] အခု သင်္ချာအခြေခံတွေ စုံသွားပြီဆိုတော့၊ နောက်သင်ခန်းစာမှာ ဒီ dot product နဲ့ matrix တွေနဲ့ neuron တစ်လုံးကနေ neural network ဘယ်လို ဆောက်မလဲ ဆက်ကြည့်ကြပါမယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၀–၁၃
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=13
+    actions:
+      - id: sel-try
+        type: editor.select
+        at: { mark: sel-try }
+        target:
+          file: main.py
+          text: scores = [2.0, 1.0, 0.1]
+      - id: show-recap
+        type: slide.show
+        at: { mark: show-recap }
+        slideId: recap
+      - id: pt-takeaway
+        type: slide.point
+        at: { mark: show-recap, offsetMs: 700 }
+        target: { x: 0.45, y: 0.56 }
+      - id: pt-next
+        type: slide.point
+        at: { mark: pt-next }
+        target: { x: 0.25, y: 0.80 }
 checks:
   - type: timing.p95Ms
     max: 300

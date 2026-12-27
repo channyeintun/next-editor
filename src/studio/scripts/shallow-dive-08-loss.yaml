@@ -12,11 +12,239 @@ lesson:
       main.py: |
         # Loss တစ်ချက် ခုန်ရင် ရပ်သင့်ပြီလား
 
-        for lr in [0.05, 0.3, 1.05]:
+        rates = [0.05, 0.3, 1.05]
+        for lr in rates:
             w = 0.0
+            path = []
             for step in range(6):
                 w -= lr * 2 * (w - 3)
-            print(lr, "w", round(w, 3), "loss", round((w - 3)**2, 4))
+                path.append(round(w, 2))
+            print(lr, "loss", round((w - 3) ** 2, 4), "last2", path[-2:])
+  slides:
+    - id: opening
+      contentType: html
+      name: Loss တစ်ချက် ခုန်ရင် ရပ်သင့်ပြီလား
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:9vh;left:8vw;font:700 1.6vw system-ui,sans-serif;letter-spacing:.12em;color:#79f3c4}.title{position:absolute;top:20vh;left:8vw;width:84vw;font-size:4vw;line-height:1.55;font-weight:800}.sub{position:absolute;top:41vh;left:8vw;width:84vw;font-size:1.95vw;line-height:1.6;color:#cbd8f7}.card{position:absolute;top:55vh;height:24vh;width:39vw;border-radius:1.4vw;padding:2.4vh 2.4vw;border:.22vw solid}.c1{left:8vw;background:#162d68;border-color:#79f3c4}.c2{left:53vw;background:#1b2c5c;border-color:#ffda49}.ch{font:800 2.15vw system-ui,"Noto Sans Myanmar",sans-serif;margin-bottom:1.2vh}.c1 .ch{color:#79f3c4}.c2 .ch{color:#ffda49}.cb{font-size:1.8vw;line-height:1.55;color:#f4f7ff}.foot{position:absolute;bottom:7vh;left:8vw;font:600 1.35vw system-ui,sans-serif;letter-spacing:.08em;color:#9eb3e3}</style><main class="sd"><div class="tag">AI A SHALLOW DIVE &nbsp;·&nbsp; LESSON 08</div><div class="title">Loss တစ်ချက် ခုန်တက်ရင်<br>Training ကို ရပ်သင့်ပြီလား</div><div class="sub">ပြီးခဲ့တဲ့ အခန်းမှာ lr = 0.1 ကြောင့် Loss 4.16 အထိ ခုန်သွားတာ မှတ်မိလား</div><div class="card c1"><div class="ch">Loss နဲ့ Optimizer</div><div class="cb">အမှားကို ဘယ်လိုတိုင်းပြီး ဘယ်နည်းနဲ့ လျှော့ချမလဲ</div></div><div class="card c2"><div class="ch">Learning Rate နဲ့ Curve</div><div class="cb">ခြေလှမ်းအရွယ် ရွေးပုံနဲ့ Loss မျဉ်း ဖတ်တတ်အောင်</div></div><div class="foot">INTRODUCTION TO AI — A SHALLOW DIVE &nbsp;/&nbsp; CHAPTER 08</div></main>'
+    - id: loss-opt
+      contentType: html
+      name: Loss Function နဲ့ Optimizer များ
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:6vh;left:8vw;font:700 1.5vw system-ui,sans-serif;letter-spacing:.12em;color:#79f3c4}.title{position:absolute;top:11.5vh;left:8vw;width:84vw;font-size:2.95vw;font-weight:800;line-height:1.4}.row{position:absolute;left:8vw;width:84vw;height:16vh;border-radius:1.2vw;padding:1.8vh 2.4vw;background:#162b61;border-left:.55vw solid}.r1{top:22vh;border-color:#79f3c4}.r2{top:40.5vh;border-color:#ffda49}.rh{font:800 1.9vw system-ui,"Noto Sans Myanmar",sans-serif;margin-bottom:.6vh}.r1 .rh{color:#79f3c4}.r2 .rh{color:#ffda49}.rb{font-size:1.62vw;line-height:1.48;color:#eef3ff}.opts{position:absolute;top:61vh;left:8vw;width:84vw;height:30vh;display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.8vw}.oc{border-radius:1.2vw;padding:2vh 1.8vw;background:#122554;border:.2vw solid}.o1{border-color:#5ea8ff}.o2{border-color:#c084fc}.o3{border-color:#79f3c4;background:#162d68}.oh{font:800 1.95vw system-ui,sans-serif;margin-bottom:1vh}.o1 .oh{color:#8ac4ff}.o2 .oh{color:#d8b4fe}.o3 .oh{color:#79f3c4}.ob{font-size:1.52vw;line-height:1.5;color:#e6eeff}</style><main class="sd"><div class="tag">CHAPTER 08 &nbsp;·&nbsp; LOSS &amp; OPTIMIZERS</div><div class="title">အမှားတိုင်းနည်း ၂ မျိုးနဲ့ Optimizer ၃ မျိုး</div><div class="row r1"><div class="rh">MSE · Mean Squared Error (ကိန်းဂဏန်း ခန့်မှန်းရာ)</div><div class="rb">အမှားကို နှစ်ထပ်တင်ပြီး ပျမ်းမျှယူ — အမှားကြီးကို ပိုအပြစ်ပေး (ဥပမာ [3, 5] vs [2, 7] → 2.5)</div></div><div class="row r2"><div class="rh">Cross-Entropy (LLM နောက် Token ခန့်မှန်းရာ)</div><div class="rb">အဖြေမှန်ကို ပေးမိတဲ့ probability နည်းလေ loss ကြီးလေ · loss 2.0 ≈ 13.5% confidence</div></div><div class="opts"><div class="oc o1"><div class="oh">SGD</div><div class="ob">Mini-batch gradient အတိုင်း လှမ်း · မြန်ပေမဲ့ ယိမ်းယိုင်တတ်တယ်</div></div><div class="oc o2"><div class="oh">Adam</div><div class="ob">Gradient ပျမ်းမျှနဲ့ အရွယ်မှတ်ပြီး parameter အလိုက် ခြေလှမ်းညှိ</div></div><div class="oc o3"><div class="oh">AdamW (LLM စံ)</div><div class="ob">Weight decay ကို သပ်သပ်လုပ် · LLM fine-tuning ရဲ့ ပုံမှန် optimizer</div></div></div></main>'
+    - id: recap
+      contentType: html
+      name: ပြန်ချုပ်ရရင်
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:10vh;left:8vw;font:700 1.6vw system-ui,sans-serif;letter-spacing:.12em;color:#ffda49}.box{position:absolute;top:22vh;left:8vw;width:84vw;height:40vh;border-radius:1.6vw;background:#162b61;border:.22vw solid #ffda49;padding:4vh 3.5vw;display:flex;flex-direction:column;justify-content:center;gap:2.6vh}.line{font-size:2.35vw;line-height:1.6;font-weight:700}.a{color:#79f3c4}.b{color:#ffda49}.next{position:absolute;top:70vh;left:8vw;width:84vw;padding:2.6vh 2.8vw;border-radius:1.2vw;background:#122554;border:.16vw solid #3c5ba9;font-size:1.85vw;line-height:1.55;color:#d6e2ff}.nl{color:#79f3c4;font-weight:800;margin-right:1vw}</style><main class="sd"><div class="tag">LESSON 08 &nbsp;·&nbsp; TAKEAWAY</div><div class="box"><div class="line"><span class="a">Cross-Entropy + AdamW + LR</span> — LLM သင်ကြားရေးရဲ့ အဓိက သုံးပွင့်ဆိုင်</div><div class="line"><span class="b">Loss Curve ဖတ်နည်း</span> — တစ်ချက်ခုန်တာ မစိုးရိမ်နဲ့ · EMA နဲ့ Validation ကို တွဲကြည့်ပါ</div></div><div class="next"><span class="nl">NEXT 09</span>အပိုင်း ၃ စ မယ် — “မင်္ဂလာပါ” ဆိုတဲ့ မြန်မာစာက ဂဏန်းတွေ ဘယ်လိုဖြစ်သွားသလဲ</div></main>'
+  whiteboardAssets:
+    - {
+        id: c-title,
+        kind: text,
+        x: 265,
+        y: 155,
+        width: 820,
+        height: 48,
+        text: "Training Loss Curve · အဆင့် ၄ ဆင့်",
+        strokeColor: "#1e1e1e",
+        fontSize: 36,
+      }
+    - {
+        id: y-axis,
+        kind: freedraw,
+        stroke: arrow-up,
+        x: 270,
+        y: 225,
+        width: 30,
+        height: 275,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: x-axis,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 284,
+        y: 485,
+        width: 790,
+        height: 30,
+        strokeColor: "#1e1e1e",
+      }
+    - {
+        id: ax-lbl,
+        kind: text,
+        x: 265,
+        y: 520,
+        width: 820,
+        height: 36,
+        text: "Steps →   အပြာ=EMA trend · လိမ္မော်=Validation",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: p1-arr,
+        kind: freedraw,
+        stroke: arrow-down-right,
+        x: 310,
+        y: 268,
+        width: 150,
+        height: 122,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: p1-box,
+        kind: rectangle,
+        x: 310,
+        y: 215,
+        width: 175,
+        height: 52,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: p1-txt,
+        kind: text,
+        x: 310,
+        y: 223,
+        width: 175,
+        height: 36,
+        align: center,
+        text: "1. အမြန်ကျ",
+        strokeColor: "#1971c2",
+        fontSize: 28,
+      }
+    - {
+        id: p2-wiggle,
+        kind: freedraw,
+        stroke: wavy,
+        x: 465,
+        y: 370,
+        width: 185,
+        height: 42,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: p2-ema,
+        kind: freedraw,
+        stroke: underline,
+        x: 465,
+        y: 400,
+        width: 185,
+        height: 16,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: p2-box,
+        kind: rectangle,
+        x: 472,
+        y: 424,
+        width: 175,
+        height: 52,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: p2-txt,
+        kind: text,
+        x: 472,
+        y: 432,
+        width: 175,
+        height: 36,
+        align: center,
+        text: "2. Noise",
+        strokeColor: "#2f9e44",
+        fontSize: 28,
+      }
+    - {
+        id: p3-up,
+        kind: freedraw,
+        stroke: arrow-up-right,
+        x: 655,
+        y: 295,
+        width: 56,
+        height: 105,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: p3-dn,
+        kind: freedraw,
+        stroke: arrow-down-right,
+        x: 711,
+        y: 295,
+        width: 56,
+        height: 105,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: p3-box,
+        kind: rectangle,
+        x: 642,
+        y: 230,
+        width: 185,
+        height: 52,
+        rounded: true,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: p3-txt,
+        kind: text,
+        x: 642,
+        y: 238,
+        width: 185,
+        height: 36,
+        align: center,
+        text: "3. Spike!",
+        strokeColor: "#e03131",
+        fontSize: 28,
+      }
+    - {
+        id: p4-flat,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 775,
+        y: 410,
+        width: 265,
+        height: 24,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: p4-val,
+        kind: freedraw,
+        stroke: arrow-up-right,
+        x: 775,
+        y: 315,
+        width: 265,
+        height: 90,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: p4-box,
+        kind: rectangle,
+        x: 850,
+        y: 235,
+        width: 225,
+        height: 52,
+        rounded: true,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: p4-txt,
+        kind: text,
+        x: 850,
+        y: 243,
+        width: 225,
+        height: 36,
+        align: center,
+        text: "4. Overfit?",
+        strokeColor: "#f08c00",
+        fontSize: 28,
+      }
+    - {
+        id: c-note,
+        kind: text,
+        x: 265,
+        y: 572,
+        width: 820,
+        height: 36,
+        text: "တစ်ချက်ခုန်ပြန်ကျ = OK · ဆက်တိုက်တက် = စစ်ပါ",
+        strokeColor: "#2f9e44",
+        fontSize: 28,
+      }
   pdf:
     asset: Introduction-to-AI-A-Shallow-Dive-MM.pdf
     sha256: 5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c
@@ -32,148 +260,261 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    result:
-      status: success
-      output: |
-        0.05 w 1.406 loss 2.5419
-        0.3 w 2.988 loss 0.0002
-        1.05 w -2.315 loss 28.2459
+    results:
+      run:
+        status: success
+        output: |
+          0.05 loss 2.5419 last2 [1.23, 1.41]
+          0.3 loss 0.0002 last2 [2.97, 2.99]
+          1.05 loss 28.2459 last2 [7.83, -2.31]
+      rerun:
+        status: success
+        output: |
+          0.05 loss 2.5419 last2 [1.23, 1.41]
+          0.3 loss 0.0002 last2 [2.97, 2.99]
+          1.05 loss 28.2459 last2 [7.83, -2.31]
+          1.0 loss 9.0 last2 [6.0, 0.0]
 scenes:
-  - id: page-19
-    chapter: အမှားတိုင်းတာနဲ့ ခြေလှမ်း
+  - id: hook
+    chapter: Loss တစ်ချက် ခုန်တက်ရင် ရပ်သင့်ပြီလား
     narration: |-
-      ဈေးကို တစ်သိန်းလွဲတာနဲ့ စာလုံးတစ်လုံး မှားရွေးတာ ဘယ်လို တိုင်းကြမလဲ။ ကိန်းတွေကို ခန့်မှန်းရင် လွဲတဲ့ပမာဏတွေ နှစ်ထပ်တင်ပြီး ပျမ်းမျှယူတဲ့ MSE သုံးနိုင်တယ်။ ၃ နဲ့ ၅ လို့ ခန့်မှန်းပြီး အမှန်က ၂ နဲ့ ၇ ဆိုရင် ၁ နဲ့ ၄ ကို ပျမ်းမျှယူလို့ ၂ ဒသမ ၅ ရတယ်။
-      [[mark:p19-2]] စာလုံးအတွက်တော့ အဖြေမှန်ကို ဖြစ်နိုင်ခြေ ဘယ်လောက်ပေးမိသလဲဆိုတဲ့ cross entropy သုံးမယ်။ တစ်လုံးအတွက် loss ၂ ဆိုရင် အဖြေမှန်ကို ၁၃ ဒသမ ၅ ရာခိုင်နှုန်းလောက် ပေးထားတယ်။ စာအများကြီးရဲ့ ပျမ်းမျှ loss ဆိုရင်တော့ တစ်လုံးချင်းစီ အဲဒီလောက်ပေးတယ်လို့ မဆိုနိုင်ဘူး။
-      [[mark:p19-3]] ပုံသုံးပုံလုံးရဲ့ အနိမ့်ဆုံးက ၃ ပါ။ သင်ယူနှုန်း နည်းရင် တရွေ့ရွေ့ပဲ ရောက်တယ်။ အလယ်ပုံမှာ မြန်မြန် နီးလာတယ်။ ညာဘက်မှာတော့ တစ်ဖက်ကို ကျော်ပြီး ပြန်လာတိုင်း ပိုဝေးသွားတယ်။ Loss ကျချင်လို့ သင်ယူနှုန်း တိုးလိုက်တာက ပိုဆိုးသွားနိုင်တယ်။
+      ပြီးခဲ့တဲ့ အခန်းအဆုံးမှာ learning rate သုည ဒသမ ၁ ကြောင့် loss ၄ ဒသမ ၁၆ အထိ ခုန်တက်သွားတာ မှတ်မိလား။ တကယ့် GPU ပေါ်မှာ နာရီနဲ့ချီ သင်နေတုန်း loss တစ်ချက် ခုန်တက်သွားရင် ချက်ချင်း ရပ်ပစ်သင့်သလား။
+      [[mark:pt-loss]] Training ဆိုတာ loss ဂဏန်းတစ်လုံးကို သေးအောင် လုပ်တဲ့ ကစားပွဲပါ။ အဲဒီအတွက် အမှားကို ဘယ်လို တိုင်းပြီး ဘယ် optimizer နဲ့ လျှော့ချမလဲ ရွေးရပါတယ်။
+      [[mark:pt-lr]] ပြီးတော့ ခြေလှမ်းအကျယ် learning rate ကို ချိန်ပြီး loss မျဉ်း အတက်အကျ ဖတ်တတ်ဖို့ လိုပါတယ်။ ဒီနေ့ နှစ်ခုလုံးကို အတူတူ ကြည့်ကြရအောင်။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၉
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=19
     actions:
-      - id: p19-1
-        type: pdf.show
-        at:
-          scene: start
-        page: 1
-        zoom: 2.12
-        x: 0.5
-        y: 0
-      - id: p19-2
-        type: pdf.show
-        at:
-          mark: p19-2
-        page: 1
-        zoom: 2.12
-        x: 0.5
-        y: 0.4
-      - id: p19-3
-        type: pdf.show
-        at:
-          mark: p19-3
-        page: 1
-        zoom: 2.12
-        x: 0.5
-        y: 0.92
-  - id: page-20
-    chapter: Optimizer နဲ့ loss မျဉ်း
+      - id: show-opening
+        type: slide.show
+        at: { scene: start }
+        slideId: opening
+      - id: point-loss
+        type: slide.point
+        at: { mark: pt-loss }
+        target: { x: 0.24, y: 0.74 }
+      - id: point-lr
+        type: slide.point
+        at: { mark: pt-lr }
+        target: { x: 0.70, y: 0.74 }
+
+  - id: loss-optimizers
+    chapter: Loss Function နှစ်မျိုးနဲ့ Optimizer သုံးမျိုး
     narration: |-
-      ကိန်းအဖြစ် မတွက်နိုင်တော့တဲ့ NaN ထွက်ရင် data မှားမမှား၊ သင်ယူနှုန်း မြင့်မမြင့်နဲ့ gradient အရွယ်ကို စစ်ပါ။ အစမှာ နှုန်းကို ဖြည်းဖြည်းမြှင့်တဲ့ warmup နဲ့ gradient အလွန်ကြီးရင် ချုံ့တဲ့ clipping ကို စဉ်းစားနိုင်တယ်။
-      [[mark:p20-2]] SGD က ဥပမာတစ်စုရဲ့ gradient နဲ့ ရွှေ့တယ်။ Adam က အရင် gradient တွေနဲ့ သူတို့ရဲ့ နှစ်ထပ်ကိန်းတွေကို ပျမ်းမျှထားပြီး parameter တစ်ခုချင်းအလိုက် ခြေလှမ်းကို ညှိတယ်။ AdamW မှာ weight ကြီးတာကို လျှော့ပေးတဲ့ weight decay ကို သပ်သပ်လုပ်တယ်။ အရင်ကိန်းတွေ သိမ်းရလို့ memory ထပ်ကုန်တယ်။
-      [[mark:p20-3]] အပြာဖျော့မျဉ်းက တစ်စုနဲ့ တစ်စု ခက်တာချင်း မတူလို့ လှုပ်နေတယ်။ အပြာရင့်မျဉ်းက လတ်တလော တန်ဖိုးတွေကို ပိုအလေးပေးတဲ့ ပျမ်းမျှပါ။ တစ်ချက်ထိုးတက်ပြီး ပြန်ကျရင် အဲဒီအစုကို ကြည့်ပါ။ ဆက်တိုက်တက်မှ နှုန်းပါ ပြန်စစ်ပါ။
-      [[mark:p20-4]] လေ့ကျင့်တဲ့အစုမှာ ဆက်ကျနေပေမဲ့ ဖယ်ထားတဲ့ validation အစုမှာ တက်လာရင် အလွတ်ကျက်တာ ဖြစ်နိုင်တယ်။ အဲဒီအခါ စာအသစ်နဲ့ပါ ဖြေခိုင်းကြည့်မယ်။
-    sources:
-      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၂၀
-        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=20
-    actions:
-      - id: p20-1
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-        zoom: 2.12
-        x: 0.5
-        y: 0
-      - id: p20-2
-        type: pdf.show
-        at:
-          mark: p20-2
-        page: 2
-        zoom: 2.12
-        x: 0.5
-        y: 0.29
-      - id: p20-3
-        type: pdf.show
-        at:
-          mark: p20-3
-        page: 2
-        zoom: 2.12
-        x: 0.5
-        y: 0.7
-      - id: p20-4
-        type: pdf.show
-        at:
-          mark: p20-4
-        page: 2
-        zoom: 2.32
-        x: 0.5
-        y: 1
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: |-
-      ပုံသုံးပုံအတွက် တစ်ပုံကို ခြောက်လှမ်းစီ တူတူလှမ်းကြမယ်။
-      [[mark:focus]] သုညကနေ စရင် မူလ loss က ၉ ပါ။ ဘယ်နှုန်းက ၉ ထက်တောင် ပိုကြီးလာမလဲ။
-      [[mark:run]] ခြောက်လှမ်းအပြီး ရောက်တဲ့နေရာကို ယှဉ်မယ်။
-      [[mark:result]] နောက်ဆုံးနှုန်းမှာ loss က ၂၈ ကျော်တယ်။ တစ်လှမ်းတိုင်း ၃ နဲ့ ကွာတဲ့ အကွာအဝေးက အရင်ထက် ဆယ်ရာခိုင်နှုန်း ပိုကြီးလာလို့ပါ။
+      အရင်ဆုံး loss function နှစ်မျိုးနဲ့ optimizer သုံးမျိုးကို ယှဉ်ကြည့်ရအောင်။
+      [[mark:pt-mse]] အိမ်ဈေးလို ကိန်းဂဏန်း ခန့်မှန်းရာမှာ MSE ကို သုံးပါတယ်။ အမှားကို နှစ်ထပ် တင်ရတာက အနုတ်အပေါင်း မချေဖျက်မိအောင်နဲ့ အမှားကြီးကို ပိုအပြစ်ပေးဖို့ပါ။ ၃ နဲ့ ၅ ခန့်မှန်းပြီး အမှန် ၂ နဲ့ ၇ ဆိုရင် ၁ နဲ့ ၄ ကို ပျမ်းမျှယူလို့ ၂ ဒသမ ၅ ရပါတယ်။
+      [[mark:pt-ce]] LLM နောက် token ခန့်မှန်းတာမျိုးကျတော့ Cross-Entropy ကို သုံးပါတယ်။ အဖြေမှန်ကို ပေးမိတဲ့ probability နည်းလေ loss ကြီးလေ ဖြစ်ပြီး၊ loss ၂ ဆိုရင် ပျမ်းမျှ ၁၃ ဒသမ ၅ ရာခိုင်နှုန်းလောက် ယုံကြည်ချက် ပေးထားတယ်လို့ ဖတ်နိုင်ပါတယ်။
+      [[mark:pt-sgd-adam]] အောက်က optimizer တွေကို ကြည့်ပါ။ SGD က batch တစ်ခုရဲ့ gradient နဲ့ ရိုးရိုး လှမ်းလို့ မြန်ပေမဲ့ ယိမ်းယိုင်တတ်ပါတယ်။ Adam က အရင် gradient ပျမ်းမျှနဲ့ အရွယ်ကို မှတ်ပြီး parameter အလိုက် ခြေလှမ်း ညှိပေးပါတယ်။
+      [[mark:pt-adamw]] AdamW က weight decay ကို သပ်သပ် ခွဲလုပ်ထားလို့ ခေတ်သစ် LLM fine-tuning ရဲ့ ပုံမှန် စံ optimizer ပါ။ ဒါပေမဲ့ parameter တစ်လုံးစီအတွက် ကိန်းနှစ်လုံး ထပ်မှတ်ရလို့ GPU memory ပိုစားတယ်နော်။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၉–၂၀
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=19
     actions:
-      - id: close
+      - id: close-opening
+        type: slide.close
+        at: { scene: start }
+      - id: show-loss-opt
+        type: slide.show
+        at: { scene: start }
+        slideId: loss-opt
+      - id: point-mse
+        type: slide.point
+        at: { mark: pt-mse }
+        target: { x: 0.25, y: 0.35 }
+      - id: point-ce
+        type: slide.point
+        at: { mark: pt-ce }
+        target: { x: 0.25, y: 0.54 }
+      - id: point-sgd-adam
+        type: slide.point
+        at: { mark: pt-sgd-adam }
+        target: { x: 0.45, y: 0.85 }
+      - id: point-adamw
+        type: slide.point
+        at: { mark: pt-adamw }
+        target: { x: 0.78, y: 0.85 }
+
+  - id: book-lr
+    chapter: Learning Rate သုံးမျိုးရဲ့ ကွာခြားချက်
+    narration: |-
+      အခု စာမျက်နှာ ၁၉ က ပုံ ၈ ဒသမ ၁ ကို ဖွင့်ကြည့်ရအောင်။ ပုံသုံးပုံလုံးက အနိမ့်ဆုံး ၃ ရှိတဲ့ loss ချိုင့်ခွက် တစ်ခုတည်းကို သုညကနေ ဆင်းကြည့်ထားတာပါ။
+      [[mark:lr-compare]] ဘယ်ဘက် သုည ဒသမ ၀၅ က ခြေလှမ်း သေးလွန်းလို့ ခြောက်လှမ်းပြီးတာတောင် ၁ ဒသမ ၄၁ ပဲ ရောက်သေးပြီး GPU အချိန်ကုန်သွားနိုင်ပါတယ်။ အလယ် သုည ဒသမ ၃ ကျတော့ ငါးလှမ်းတည်းနဲ့ ၂ ဒသမ ၉၇ ဆိုပြီး အနိမ့်ဆုံးနား ချောချောမွေ့မွေ့ ရောက်သွားပါတယ်။
+      [[mark:lr-diverge]] ညာဘက် ၁ ဒသမ ၀၅ က ခြေလှမ်း ကြီးလွန်းလို့ ချိုင့်ကို ကျော်ပြီး ပြန်ခုန်တိုင်း ပိုဝေးသွားတဲ့ diverge ဖြစ်သွားပါတယ်။ ပြီးခဲ့တဲ့ အခန်းမှာ သုည ဒသမ ၁ ကြောင့် loss တက်တာလည်း ဒီသဘောပါပဲ။ မတည်ငြိမ်တာ၊ NaN ထွက်တာ ကြုံရင် learning rate လျှော့တာအပြင် warmup နဲ့ gradient clipping ကို သုံးကြပါတယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၉–၂၀
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=19
+    actions:
+      - id: close-loss-opt
+        type: slide.close
+        at: { scene: start }
+      - id: show-p19
+        type: pdf.show
+        at: { scene: start }
+        page: 1
+        zoom: 1.95
+        x: 0.5
+        y: 0.90
+
+  - id: board-curve
+    chapter: Training Loss မျဉ်းရဲ့ အဆင့် ၄ ဆင့်ကို ဖတ်မယ်
+    narration: |-
+      ကဲ၊ loss တစ်ချက် ခုန်ရင် ရပ်သင့်ပြီလား ဖြေဖို့ တကယ့် loss မျဉ်းရဲ့ အဆင့်လေးဆင့်ကို whiteboard ပေါ် ဆွဲကြည့်ရအောင်။
+      [[mark:wb-p1]] ပထမအဆင့်မှာ ကျပန်း weight တွေကနေ စ သင်တာမို့ loss က အစပိုင်းမှာ ခပ်မြန်မြန် ကျသွားပါတယ်။
+      [[mark:wb-p2]] ဒုတိယအဆင့်မှာ batch တစ်ခုနဲ့ တစ်ခု ခက်ပုံ မတူလို့ အစိမ်းရောင် လှိုင်းလေးလို လှုပ်နေပါမယ်။ တစ်လှမ်းချင်း စိတ်မပူဘဲ အပြာရောင် EMA ပျမ်းမျှ မျဉ်းလေး အောက်ဆင်းနေသလား ကြည့်ရပါတယ်။
+      [[mark:wb-p3]] တတိယအဆင့်မှာ အနီရောင် spike တစ်ချက် တွေ့နိုင်ပါတယ်။ ခက်တဲ့ batch တစ်ခုကြောင့် ခုန်ပြီး ပြန်ကျသွားရင် မစိုးရိမ်ပါနဲ့၊ ဆက်သွားလို့ ရပါတယ်။ ဆက်တိုက် ထိုးတက်မှသာ learning rate နဲ့ data စစ်ရမှာပါ။
+      [[mark:wb-p4]] စတုတ္ထအဆင့်မှာ training loss က ပြားပြီး ဆက်ကျနေပေမဲ့၊ လိမ္မော်ရောင် validation loss ပြန်တက်လာရင် အလွတ်ကျက်နေတဲ့ overfitting လက္ခဏာပါ။
+      [[mark:wb-pt-spike]] ဒါကြောင့် တစ်ချက်တည်း ခုန်ပြီး ပြန်ကျတဲ့ spike ကြောင့် မရပ်ပါနဲ့နော်၊ EMA လားရာနဲ့ validation loss ကို တွဲကြည့်ပြီး ဆုံးဖြတ်ပါ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၂၀
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=20
+    actions:
+      - id: close-pdf
         type: pdf.close
-        at:
-          scene: start
-      - id: focus
+        at: { scene: start }
+      - id: open-board
+        type: whiteboard.apply
+        at: { scene: start }
+        open: true
+        clear: true
+        upsertIds: [c-title, y-axis, x-axis, ax-lbl]
+      - id: draw-p1
+        type: whiteboard.apply
+        at: { mark: wb-p1 }
+        upsertIds: [p1-arr, p1-box, p1-txt]
+        drawMs: 1200
+      - id: draw-p2
+        type: whiteboard.apply
+        at: { mark: wb-p2 }
+        upsertIds: [p2-wiggle, p2-ema, p2-box, p2-txt]
+        drawMs: 1500
+      - id: draw-p3
+        type: whiteboard.apply
+        at: { mark: wb-p3 }
+        upsertIds: [p3-up, p3-dn, p3-box, p3-txt]
+        drawMs: 1500
+      - id: draw-p4
+        type: whiteboard.apply
+        at: { mark: wb-p4 }
+        upsertIds: [p4-flat, p4-val, p4-box, p4-txt, c-note]
+        drawMs: 1800
+      - id: point-spike
+        type: whiteboard.point
+        at: { mark: wb-pt-spike }
+        target: { assetId: p3-box }
+
+  - id: code-run1
+    chapter: Python နဲ့ Learning Rate သုံးမျိုး ယှဉ်စမ်းမယ်
+    narration: |-
+      ကဲ၊ ပုံ ၈ ဒသမ ၁ ထဲက learning rate သုံးမျိုးကို Python ထဲမှာ ခြောက်လှမ်းစီ လှမ်းပြီး လက်တွေ့ ယှဉ်ကြည့်ကြရအောင်။
+      [[mark:sel-step]] ဒီကြောင်းကို ကြည့်ပါ၊ weight ကို သုညကနေ စ ထားလို့ မူလ loss က ၉ ပါ။ တစ်လှမ်းတိုင်း gradient အတိုင်း ရွှေ့သွားပြီး နောက်ဆုံး နှစ်လှမ်းရဲ့ တန်ဖိုးတွေကိုပါ ထုတ်ပြထားပါတယ်။ ဘယ်နှုန်းက မူလ ၉ ထက်တောင် ပိုကြီးသွားမယ် ထင်သလဲ။
+      [[mark:run-1]] Run နှိပ်ပြီး ခြောက်လှမ်းအပြီး ရလဒ်တွေကို ကြည့်ရအောင်။
+      [[mark:pt-r1]] ပထမကြောင်း သုည ဒသမ ၀၅ မှာ loss က ၂ ဒသမ ၅၄ ကျန်နေသေးပြီး၊ ၁ ဒသမ ၂၃ ကနေ ၁ ဒသမ ၄၁ ဆီ တရွေ့ရွေ့ပဲ သွားနေပါတယ်။
+      [[mark:pt-r2]] ဒုတိယကြောင်း သုည ဒသမ ၃ မှာတော့ loss က သုည ဒသမ ၀၀၀၂ နဲ့ ပန်းတိုင် ၃ နား ၂ ဒသမ ၉၉ အထိ ကပ်သွားပါပြီ။
+      [[mark:pt-r3]] တတိယကြောင်း ၁ ဒသမ ၀၅ မှာ loss ၂၈ ကျော်အထိ ပေါက်ကွဲပြီး၊ ၇ ဒသမ ၈၃ ကနေ အနုတ် ၂ ဒသမ ၃၁ ဆီ ဘယ်ညာ လွှဲထွက်နေပါတယ်။ ၁ ထဲက နှစ်ဆ ၁ ဒသမ ၀၅ နုတ်ရင် အနုတ် ၁ ဒသမ ၁ ရလို့ တစ်လှမ်းတိုင်း လက္ခဏာ ပြောင်းပြန် ဖြစ်ပြီး ဆယ်ရာခိုင်နှုန်း ပိုပို ကျယ်သွားတာပါ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၉
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=19
+    actions:
+      - id: close-board
+        type: whiteboard.apply
+        at: { scene: start }
+        open: false
+      - id: sel-step
         type: editor.select
-        at:
-          mark: focus
+        at: { mark: sel-step }
         target:
           file: main.py
           text: w -= lr * 2 * (w - 3)
       - id: run
         type: runtime.run
-        at:
-          mark: run
+        at: { mark: run-1 }
         timeoutMs: 15000
-      - id: verify
+      - id: verify-run-1
         type: expect.output
-        at:
-          afterAction: run
-        contains: 1.05 w -2.315 loss 28.2459
-      - id: result
+        at: { afterAction: run }
+        contains: "1.05 loss 28.2459 last2 [7.83, -2.31]"
+      - id: pt-r1
         type: console.point
-        at:
-          mark: result
-        target:
-          text: 1.05 w -2.315 loss 28.2459
-  - id: practice
-    chapter: ကိုယ်တိုင် ပြောင်းစမ်းပါ
+        at: { mark: pt-r1 }
+        target: { text: "0.05 loss 2.5419" }
+      - id: pt-r2
+        type: console.point
+        at: { mark: pt-r2 }
+        target: { text: "0.3 loss 0.0002" }
+      - id: pt-r3
+        type: console.point
+        at: { mark: pt-r3 }
+        target: { text: "1.05 loss 28.2459" }
+
+  - id: code-run2
+    chapter: Learning Rate ၁ တိတိ ထားရင် ဘာဖြစ်မလဲ
     narration: |-
-      ခဏရပ်ပြီး နောက်ဆုံးနှုန်းကို ၁ တိတိ ပြင်ပါ။ ပထမခြေလှမ်းအပြီး ၆ ရောက်ရင် ဒုတိယမှာ ဘယ်ရောက်မလဲ စမ်းပါ။
-      [[mark:answer]] သုညနဲ့ ၆ ကို အသွားအပြန် ဖြစ်နေပြီး loss က ၉ မှာပဲ ရှိမယ်။ ခြေလှမ်းရဲ့ အကျိုးကို သိဖို့ လှုပ်နေတာနဲ့ ပန်းတိုင်နီးလာတာ ခွဲကြည့်ပါ။
+      သုည ဒသမ ၃ က ပန်းတိုင်ဆီ ဆင်းသွားပြီး ၁ ဒသမ ၀၅ က အပြင်ကို လွှင့်ထွက်သွားပြီဆိုတော့၊ ကြားက နယ်စပ်ဖြစ်တဲ့ learning rate ၁ တိတိကို ထည့်စမ်းလိုက်ရင် ဘာဖြစ်မယ် ထင်သလဲ။
+      [[mark:type-one]] စာရင်းထဲမှာ ၁ တိတိကို ထပ်ဖြည့်ကြည့်ရအောင်။ ပထမတစ်လှမ်းမှာ သုညကနေ ချိုင့်တစ်ဖက်က ၆ ဆီ ရောက်သွားမယ်၊ အဲဒီကနေ နောက်တစ်လှမ်း ပြန်လှမ်းလိုက်ရင် ဘယ်နေရာ ပြန်ကျမလဲ တွက်ကြည့်ပါဦး။
+      [[mark:run-2]] Run နှိပ်ပြီး မျက်မြင် စစ်ကြည့်ကြမယ်။
+      [[mark:pt-one]] တွေ့လား၊ နောက်ဆုံးကြောင်းမှာ loss က မူလ ၉ အတိုင်း မပြောင်းလဲဘဲ၊ နောက်ဆုံး နှစ်လှမ်းက ၆ နဲ့ သုည ကြားမှာပဲ အသွားအပြန် ခုန်နေပါတော့တယ်။ ခြေလှမ်းက ချိုင့်တစ်ဖက်ကနေ တစ်ဖက် အကွာအဝေး တိတိ ဖြစ်နေလို့ ဘယ်တော့မှ အောက်ကို မဆင်းနိုင်တော့တာပါ။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၉–၂၀
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=19
     actions:
-      - id: expand
+      - id: collapse-for-edit
         type: runtime.collapseDock
-        at:
-          scene: start
-      - id: change
-        type: editor.select
-        at:
-          afterAction: expand
+        at: { scene: start }
+      - id: type-one
+        type: editor.type
+        at: { mark: type-one }
         target:
           file: main.py
-          text: "1.05"
+          after: "rates = [0.05, 0.3, 1.05]\n"
+        text: "rates.append(1.0)\n"
+        cadence: fast-explainer
+      - id: verify-one
+        type: expect.file
+        at: { afterAction: type-one }
+        path: main.py
+        contains: "rates.append(1.0)"
+      - id: rerun
+        type: runtime.run
+        at: { mark: run-2 }
+        timeoutMs: 15000
+      - id: verify-run-2
+        type: expect.output
+        at: { afterAction: rerun }
+        contains: "1.0 loss 9.0 last2 [6.0, 0.0]"
+      - id: pt-one
+        type: console.point
+        at: { mark: pt-one }
+        target: { text: "1.0 loss 9.0 last2 [6.0, 0.0]" }
+
+  - id: handover-recap
+    chapter: ကိုယ်တိုင် စမ်းကြည့်ပြီး ပြန်ချုပ်မယ်
+    narration: |-
+      ကဲ၊ အခု ကိုယ်တိုင် စမ်းကြည့်ဖို့ အလှည့် ရောက်ပါပြီ။
+      [[mark:sel-try]] ခဏရပ်ပြီး ဒီ ၁ နေရာမှာ သုည ဒသမ ၅ ပြောင်းပြီး Run နှိပ်ကြည့်ပါ။ ပန်းတိုင် ၃ ရောက်ဖို့ ဘယ်နှလှမ်းပဲ လိုမလဲ ကိုယ်တိုင် ကြည့်ကြည့်ပါနော်။
+      [[mark:show-recap]] ပြန်ချုပ်ရရင်၊ LLM တွေမှာ Cross-Entropy နဲ့ AdamW သုံးကြပြီး၊ learning rate က ခြေလှမ်းအကျယ် ထိန်းပါတယ်။ Loss တစ်ချက် ခုန်ရုံနဲ့ မရပ်ဘဲ EMA နဲ့ validation ကို တွဲဖတ်ရမှာပါ။
+      [[mark:pt-next]] အခု အပိုင်း ၂ သင်္ချာနဲ့ neural network အခြေခံတွေ ပြီးပါပြီ။ ဒါပေမဲ့ မင်္ဂလာပါ လို မြန်မာစာတွေ ဘယ်လို ဂဏန်း ဖြစ်သွားသလဲ။ နောက်သင်ခန်းစာကနေ အပိုင်း ၃ token အကြောင်း စ လေ့လာကြပါမယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၉–၂၀
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=20
+    actions:
+      - id: sel-try
+        type: editor.select
+        at: { mark: sel-try }
+        target:
+          file: main.py
+          text: rates.append(1.0)
+      - id: show-recap
+        type: slide.show
+        at: { mark: show-recap }
+        slideId: recap
+      - id: pt-takeaway
+        type: slide.point
+        at: { mark: show-recap, offsetMs: 700 }
+        target: { x: 0.45, y: 0.56 }
+      - id: pt-next
+        type: slide.point
+        at: { mark: pt-next }
+        target: { x: 0.25, y: 0.80 }
 checks:
   - type: timing.p95Ms
     max: 300

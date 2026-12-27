@@ -22,7 +22,279 @@ lesson:
         for q in missed:
             if 1 <= q <= len(chapters):
                 review.update(chapters[q - 1])
+        print("missed", missed)
         print("review", sorted(review))
+  slides:
+    - id: opening
+      contentType: html
+      name: သင်ခန်းစာ ၂၁ ခုလုံး ပြီးမြောက်သွားပါပြီ
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:9vh;left:8vw;font:700 1.6vw system-ui,sans-serif;letter-spacing:.12em;color:#ffda49}.title{position:absolute;top:20vh;left:8vw;width:84vw;font-size:3.85vw;line-height:1.55;font-weight:800}.sub{position:absolute;top:40vh;left:8vw;width:84vw;font-size:1.95vw;line-height:1.6;color:#cbd8f7}.card{position:absolute;top:56vh;height:22vh;width:39vw;border-radius:1.4vw;padding:2.4vh 2.4vw;border:.22vw solid}.c1{left:8vw;background:#162d68;border-color:#79f3c4}.c2{left:53vw;background:#1b2c5c;border-color:#ffda49}.ch{font:800 2.05vw system-ui,"Noto Sans Myanmar",sans-serif;margin-bottom:1.1vh}.c1 .ch{color:#79f3c4}.c2 .ch{color:#ffda49}.cb{font-size:1.75vw;line-height:1.55;color:#f4f7ff}.foot{position:absolute;bottom:7vh;left:8vw;font:600 1.35vw system-ui,sans-serif;letter-spacing:.08em;color:#9eb3e3}</style><main class="sd"><div class="tag">AI A SHALLOW DIVE &nbsp;·&nbsp; LESSON 22 · FINALE</div><div class="title">သင်ခန်းစာ ၂၁ ခုလုံး<br>ပြီးမြောက်သွားပါပြီ!</div><div class="sub">Spam စစ်တဲ့ စည်းမျဉ်းလေးကနေ Attention · Transformer · LoRA နဲ့ Deploy အထိ ခရီးရှည်ကြီး လျှောက်လာခဲ့ကြပြီ</div><div class="card c1"><div class="ch">အခက်ဆုံး မေးခွန်း ၄ ခု</div><div class="cb">လူအများစု မှားတတ်တဲ့ အဓိက မေးခွန်းတွေကို အတူတူ သေချာ စစ်ကြည့်မယ်</div></div><div class="card c2"><div class="ch">Glossary နဲ့ ရှေ့ဆက်ခရီး</div><div class="cb">ဝေါဟာရတွေကို ချိတ်မှတ်နည်းနဲ့ ကိုယ်တိုင် ဆက်လေ့လာဖို့ အရင်းအမြစ်များ</div></div><div class="foot">INTRODUCTION TO AI — A SHALLOW DIVE &nbsp;/&nbsp; PART 5 · CONSOLIDATION</div></main>'
+    - id: hard-questions
+      contentType: html
+      name: လူအများစု မှားတတ်တဲ့ အခက်ဆုံး မေးခွန်း ၄ ခု
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:5.5vh;left:8vw;font:700 1.5vw system-ui,sans-serif;letter-spacing:.12em;color:#79f3c4}.title{position:absolute;top:10.5vh;left:8vw;width:84vw;font-size:2.9vw;font-weight:800;line-height:1.4}.row{position:absolute;left:8vw;width:84vw;height:15.5vh;border-radius:1.2vw;padding:1.8vh 2.4vw;background:#162b61;border-left:.6vw solid}.r1{top:21vh;border-color:#79f3c4}.r2{top:39vh;border-color:#ffda49}.r3{top:57vh;border-color:#c084fc}.r4{top:75vh;border-color:#ff7b72}.rh{font:800 1.9vw system-ui,"Noto Sans Myanmar",sans-serif;margin-bottom:.7vh}.r1 .rh{color:#79f3c4}.r2 .rh{color:#ffda49}.r3 .rh{color:#d8b4fe}.r4 .rh{color:#ff9b94}.rb{font-size:1.65vw;line-height:1.48;color:#eef3ff}</style><main class="sd"><div class="tag">KNOWLEDGE CHECK &nbsp;·&nbsp; 4 TRICKIEST QUESTIONS</div><div class="title">လူအများစု မှားတတ်တဲ့ အခက်ဆုံး မေးခွန်း ၄ ခု</div><div class="row r1"><div class="rh">မေးခွန်း ၅ · Attention (Q · K · V)</div><div class="rb">“ကြောင်လေး ငါးစားပြီး သူ အိပ်သွားတယ်” — Q နဲ့ K တိုက်ပြီး အလေးချိန်ရှာ · V ကို အချိုးကျ ရောယူ</div></div><div class="row r2"><div class="rh">မေးခွန်း ၈ · Training Loss ကျတိုင်း မယုံနဲ့</div><div class="rb">Overfitting ဖြစ်ပြီး Training Data ပဲ အလွတ်ကျက်မိနိုင် · Validation Loss နဲ့ တကယ့်အဖြေ စစ်ရမယ်</div></div><div class="row r3"><div class="rh">မေးခွန်း ၁၁ &amp; ၁၂ · LoRA နဲ့ Training OOM</div><div class="rb">Base Weight အသေမို့ Gradient + Optimizer သက်သာ · Train မှာ Act + Grad + Opt ထပ်လိုလို့ OOM ဖြစ်</div></div><div class="row r4"><div class="rh">မေးခွန်း ၁၄ · 7B × FP16 = 14 GB</div><div class="rb">7B × 2 bytes = 14 GB က Weight သက်သက်ပဲ · KV Cache နဲ့ Activation တွေ မပါသေးဘူး</div></div></main>'
+    - id: recap
+      contentType: html
+      name: သင်တန်း ပြီးမြောက်ခြင်း
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:10vh;left:8vw;font:700 1.6vw system-ui,sans-serif;letter-spacing:.12em;color:#ffda49}.box{position:absolute;top:22vh;left:8vw;width:84vw;height:40vh;border-radius:1.6vw;background:#162b61;border:.22vw solid #ffda49;padding:4vh 3.5vw;display:flex;flex-direction:column;justify-content:center;gap:2.8vh}.line{font-size:2.35vw;line-height:1.6;font-weight:700}.a{color:#79f3c4}.b{color:#ffda49}.next{position:absolute;top:70vh;left:8vw;width:84vw;padding:2.6vh 2.8vw;border-radius:1.2vw;background:#122554;border:.16vw solid #79f3c4;font-size:1.85vw;line-height:1.55;color:#e6fff6}.nl{color:#ffda49;font-weight:800;margin-right:1vw}</style><main class="sd"><div class="tag">CONGRATULATIONS &nbsp;·&nbsp; COURSE COMPLETE</div><div class="box"><div class="line"><span class="a">အခု ရှင်းပြတတ်သွားပြီ</span> — စာတစ်ကြောင်းကနေ Token · Attention · Backprop · LoRA · Deploy အထိ</div><div class="line"><span class="b">နောက်တစ်ဆင့် စ လိုက်ပါ</span> — Python + PyTorch နဲ့ Model ငယ်လေး ရေး · ကိုယ့် Data နဲ့ LoRA စမ်းပါ</div></div><div class="next"><span class="nl">KEEP BUILDING</span>Script Run တတ်ရုံတင် မဟုတ်တော့ဘဲ အတွင်းသဘောကို မြင်နေပြီမို့ ယုံကြည်မှုအပြည့်နဲ့ ရှေ့ဆက်လိုက်ပါနော်</div></main>'
+  whiteboardAssets:
+    - {
+        id: c-title,
+        kind: text,
+        x: 270,
+        y: 154,
+        width: 810,
+        height: 48,
+        text: "Glossary Chain: Before -> Term -> After",
+        strokeColor: "#1e1e1e",
+        fontSize: 36,
+      }
+    - {
+        id: c1-box,
+        kind: rectangle,
+        x: 270,
+        y: 230,
+        width: 145,
+        height: 74,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: c1-txt,
+        kind: text,
+        x: 270,
+        y: 249,
+        width: 145,
+        height: 36,
+        align: center,
+        text: "Tokens",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: c-a1,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 420,
+        y: 249,
+        width: 36,
+        height: 36,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: c2-box,
+        kind: rectangle,
+        x: 461,
+        y: 230,
+        width: 155,
+        height: 74,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: c2-txt,
+        kind: text,
+        x: 461,
+        y: 249,
+        width: 155,
+        height: 36,
+        align: center,
+        text: "Embed",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: c-a2,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 621,
+        y: 249,
+        width: 36,
+        height: 36,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: c3-box,
+        kind: rectangle,
+        x: 662,
+        y: 230,
+        width: 185,
+        height: 74,
+        rounded: true,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: c3-txt,
+        kind: text,
+        x: 662,
+        y: 249,
+        width: 185,
+        height: 36,
+        align: center,
+        text: "Attn/TF",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: c-a3,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 852,
+        y: 249,
+        width: 36,
+        height: 36,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: c4-box,
+        kind: rectangle,
+        x: 893,
+        y: 230,
+        width: 180,
+        height: 74,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: c4-txt,
+        kind: text,
+        x: 893,
+        y: 249,
+        width: 180,
+        height: 36,
+        align: center,
+        text: "Logits",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: c-down,
+        kind: freedraw,
+        stroke: arrow-down,
+        x: 965,
+        y: 312,
+        width: 36,
+        height: 64,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: t1-box,
+        kind: rectangle,
+        x: 865,
+        y: 384,
+        width: 208,
+        height: 74,
+        rounded: true,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: t1-txt,
+        kind: text,
+        x: 865,
+        y: 403,
+        width: 208,
+        height: 36,
+        align: center,
+        text: "Loss/Grad",
+        strokeColor: "#e03131",
+        fontSize: 28,
+      }
+    - {
+        id: t-a1,
+        kind: freedraw,
+        stroke: arrow-left,
+        x: 816,
+        y: 403,
+        width: 42,
+        height: 36,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: t2-box,
+        kind: rectangle,
+        x: 590,
+        y: 384,
+        width: 220,
+        height: 74,
+        rounded: true,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: t2-txt,
+        kind: text,
+        x: 590,
+        y: 403,
+        width: 220,
+        height: 36,
+        align: center,
+        text: "Optimizer",
+        strokeColor: "#f08c00",
+        fontSize: 28,
+      }
+    - {
+        id: t-a2,
+        kind: freedraw,
+        stroke: arrow-left,
+        x: 540,
+        y: 403,
+        width: 42,
+        height: 36,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: t3-box,
+        kind: rectangle,
+        x: 270,
+        y: 384,
+        width: 264,
+        height: 74,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: t3-txt,
+        kind: text,
+        x: 270,
+        y: 403,
+        width: 264,
+        height: 36,
+        align: center,
+        text: "LoRA & Deploy",
+        strokeColor: "#2f9e44",
+        fontSize: 28,
+      }
+    - {
+        id: c-tip,
+        kind: text,
+        x: 270,
+        y: 500,
+        width: 800,
+        height: 36,
+        text: "Tip: ဝေါဟာရ ၁ ခုရွေး -> ရှေ့နဲ့ နောက် ဆက်ပြော",
+        strokeColor: "#1971c2",
+        fontSize: 28,
+      }
+    - {
+        id: c-sub,
+        kind: text,
+        x: 270,
+        y: 556,
+        width: 800,
+        height: 36,
+        text: "Ex: Token ID -> Embedding -> Transformer",
+        strokeColor: "#f08c00",
+        fontSize: 28,
+      }
+    - {
+        id: c-under,
+        kind: freedraw,
+        stroke: double-underline,
+        x: 270,
+        y: 602,
+        width: 420,
+        height: 14,
+        strokeColor: "#1971c2",
+      }
   pdf:
     asset: Introduction-to-AI-A-Shallow-Dive-MM.pdf
     sha256: 5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c
@@ -38,216 +310,257 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    result:
-      status: success
-      output: |
-        review [8, 11, 15, 18, 19]
+    results:
+      run:
+        status: success
+        output: |
+          missed [5, 8, 14]
+          review [8, 11, 15, 18, 19]
+      rerun:
+        status: success
+        output: |
+          missed [4, 5]
+          review [9, 10, 11]
 scenes:
-  - id: page-49
-    chapter: အဖြေဖုံးပြီး ပြန်စဉ်းစားပါ
+  - id: celebration
+    chapter: သင်ခန်းစာ ၂၁ ခုလုံး ပြီးမြောက်သွားပါပြီ
     narration: |-
-      အဖြေတွေကို လက်နဲ့ဖုံးထားပါ။ မေးခွန်းတစ်စု ဖတ်ပြီးတိုင်း ခဏရပ်ပြီး ကိုယ့်စကားနဲ့ ဖြေပါ။ ပထမနှစ်ခုက model ထဲ ဘာသိမ်းထားသလဲ။ သင်ယူတဲ့အခါ ဘာပြောင်းသလဲ။ တတိယနဲ့ စတုတ္ထက စာကို ဘာလို့ vector ပြောင်းသလဲ။ Token နဲ့ embedding ဘာကွာလဲ။
-      [[mark:p49-2]] အဖြေတိုက်မယ်။ Weight နဲ့ bias လို ကိန်းတွေ သိမ်းတယ်။ တည်ဆောက်ပုံ တူတူထားပြီး အဲဒီကိန်းတွေ ပြင်တယ်။ ကိန်းတွေနဲ့ တွက်နိုင်ဖို့၊ နီးစပ်မှု တိုင်းဖို့ vector သုံးတယ်။ Token က စာအပိုင်းအစ၊ ID က နံပါတ်၊ embedding က အဲဒီနံပါတ်နဲ့ ဆွဲထုတ်တဲ့ vector ပါ။
-      [[mark:p49-3]] မေးခွန်း ၅ ကနေ ၇ အထိ ကြည့်ပါ။ Query၊ key၊ value တို့ရဲ့ အလုပ်ကို ခွဲပြပါ။ စကားလုံးရဲ့ နေရာကို ဘာလို့ သိရမလဲ။ KV cache က ဘာသိမ်းသလဲ။ ခဏရပ်ပြီး ကြောင်လေး ဥပမာနဲ့ ဖြေကြည့်ပါ။
-      [[mark:p49-4]] Query နဲ့ key ကို တိုက်ပြီး အလေးချိန်ရှာ၊ value တွေကို အချိုးကျ ပေါင်းတယ်။ ခွေးက လူကို ကိုက်တာနဲ့ လူက ခွေးကို ကိုက်တာ အစဉ်ကွာလို့ အဓိပ္ပာယ် ကွာတယ်။ ရှေ့က တွက်ထားတဲ့ key နဲ့ value ကို cache ထဲထားပြီး နောက်တစ်လုံးလာရင် ပြန်သုံးတယ်။
-      [[mark:p49-5]] ညာဘက်ကို ပြောင်းမယ်။ ၈ ကနေ ၁၀ အထိပါ။ လေ့ကျင့်တဲ့ loss နည်းတာ ဘာလို့ ယုံလို့မရသေးလဲ။ သင်ယူနှုန်း ကြီးလွန်းရင် ဘာဖြစ်မလဲ။ Step နဲ့ epoch ဘာကွာလဲ။ ဥပမာ ၃၂၀၀၊ တစ်လှမ်း ၃၂ ခုနဲ့ ဖြေပါ။
-      [[mark:p49-6]] သင်ခဲ့တာပဲ ကျက်မိနိုင်လို့ validation နဲ့ပါ စစ်ရမယ်။ ခြေလှမ်းကြီးလွန်းရင် အနိမ့်ဆုံးကို ကျော်ပြီး အမှားပြန်တက်နိုင်တယ်။ တစ်ခါပြင်တာ တစ်လှမ်း၊ တစ်စုံလုံး သင်တာ တစ်ပတ်၊ ဒီမှာ တစ်ပတ်ကို အလှမ်း ၁၀၀ ပါ။
-      [[mark:p49-7]] မေးခွန်း ၁၁ နဲ့ ၁၂ အတွက် LoRA က ဘာသက်သာစေလဲ၊ သင်ချိန်မှာ ဘာတွေ ပိုသိမ်းရသလဲ ဖြေပါ။ နောက်ဆုံးနှစ်ခုက temperature တိုးရင် ဘာဖြစ်မလဲ။ ၇ ဘီလီယံကို ၁၆ ဘစ်နဲ့ သိမ်းရင် ဘယ်လောက်လိုမလဲ။
-      [[mark:p49-8]] LoRA က မူလကိန်းတွေကို ပိတ်ထားလို့ အဲဒီအတွက် gradient နဲ့ optimizer state သက်သာတယ်။ သင်ချိန်မှာ ပြင်မယ့် ကိန်းတွေအတွက် အဲဒီနှစ်ခုရော၊ နောက်ပြန်တွက်ဖို့ activation တွေပါ လိုတယ်။ Temperature တိုးရင် ဖြစ်နိုင်ခြေတွေ ပိုညီလာတယ်။ နောက်ဆုံးက တစ်လုံး ၂ bytes မို့ weight အတွက် ၁၄ ဂစ်ဂါဘိုက်ပါ။
-      [[mark:p49-9]] အောက်က လမ်းကြောင်းမှာ Python နဲ့ NumPy ကို စမ်း၊ matrix လက်နဲ့မြှောက်၊ network အသေးလေးကို ရှေ့နောက်တွက်၊ PyTorch နဲ့ အလိုအလျောက်တွက်တာ ပြန်စစ်ပါ။ ပြီးရင် attention တစ်ခု ရေး၊ စာလုံးအဆင့် model ငယ်တစ်ခု သင်၊ ကိုယ့် data နဲ့ LoRA စမ်းပြီး ရလဒ်တိုင်းကာ သုံးမယ့်စက်မှာ တင်ပါ။
+      ဂုဏ်ယူပါတယ်နော်၊ အခုဆိုရင် သင်ခန်းစာ ၂၁ ခုလုံးကို ပြီးမြောက်ပြီး နောက်ဆုံး သင်ခန်းစာ ၂၂ ဆီ ရောက်လာပါပြီ။ စာတစ်စောင်ကို spam ခွဲတဲ့ ရိုးရိုး စည်းမျဉ်းလေးကနေ စ ခဲ့ပြီး၊ backpropagation၊ attention၊ Transformer၊ LoRA နဲ့ deployment အထိ ခရီးရှည်ကြီးကို အတူတူ လျှောက်လာခဲ့ကြတာပါ။
+      [[mark:pt-quiz]] ဒီနောက်ဆုံး သင်ခန်းစာမှာ မေးခွန်း ၁၄ ခုလုံးကို တန်းစီ ဖတ်ပြမနေဘဲ၊ လူအများစု အမှားများတတ်တဲ့ အခက်ဆုံး မေးခွန်း ၄ ခုကို အရင် သေချာ ရှင်းကြည့်ပါမယ်။
+      [[mark:pt-road]] ပြီးရင်တော့ စာမျက်နှာ ၅၀ က ဝေါဟာရတွေကို အလွတ်မကျက်ဘဲ ချိတ်မှတ်နည်းနဲ့၊ ဒီသင်တန်းပြီးရင် ကိုယ်တိုင် ဆက်လေ့လာဖို့ အကောင်းဆုံး လမ်းကြောင်းတွေကို ကြည့်ကြရအောင်။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၉
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=49
     actions:
-      - id: p49-1
-        type: pdf.show
-        at:
-          scene: start
-        page: 1
-        zoom: 2.35
-        x: 0.5
-        y: 0
-      - id: p49-2
-        type: pdf.show
-        at:
-          mark: p49-2
-        page: 1
-        zoom: 2.5
-        x: 0.5
-        y: 0.19
-      - id: p49-3
-        type: pdf.show
-        at:
-          mark: p49-3
-        page: 1
-        zoom: 2.45
-        x: 0.5
-        y: 0.45
-      - id: p49-4
-        type: pdf.show
-        at:
-          mark: p49-4
-        page: 1
-        zoom: 2.4
-        x: 0.5
-        y: 0.56
-      - id: p49-5
-        type: pdf.show
-        at:
-          mark: p49-5
-        page: 1
-        zoom: 2.4
-        x: 1
-        y: 0.15
-      - id: p49-6
-        type: pdf.show
-        at:
-          mark: p49-6
-        page: 1
-        zoom: 2.42
-        x: 1
-        y: 0.26
-      - id: p49-7
-        type: pdf.show
-        at:
-          mark: p49-7
-        page: 1
-        zoom: 2.42
-        x: 1
-        y: 0.49
-      - id: p49-8
-        type: pdf.show
-        at:
-          mark: p49-8
-        page: 1
-        zoom: 2.4
-        x: 1
-        y: 0.62
-      - id: p49-9
-        type: pdf.show
-        at:
-          mark: p49-9
-        page: 1
-        zoom: 2.3
-        x: 0.5
-        y: 1
-  - id: page-50
-    chapter: မမှတ်မိတဲ့စကားလုံးကို ချိတ်မယ်
+      - id: show-opening
+        type: slide.show
+        at: { scene: start }
+        slideId: opening
+      - id: point-quiz
+        type: slide.point
+        at: { mark: pt-quiz }
+        target: { x: 0.24, y: 0.74 }
+      - id: point-road
+        type: slide.point
+        at: { mark: pt-road }
+        target: { x: 0.68, y: 0.74 }
+
+  - id: mentor-triage
+    chapter: လူအများစု မှားတတ်တဲ့ အခက်ဆုံး မေးခွန်း ၄ ခု
     narration: |-
-      ဒီစာရင်းကို အလွတ်ကျက်မယ့်အစား တစ်ခုရွေးပြီး သူ့ရှေ့နဲ့ နောက်ကို ဆက်ပြောပါ။ ဥပမာ ဘယ်ဘက်က embedding ရဲ့ ရှေ့မှာ token ID လာတယ်။ နောက်မှာ Transformer ကို ပို့တယ်။ မမှတ်မိရင် အပြာရောင် အခန်းနံပါတ်ဆီ ပြန်သွားပါ။
-      [[mark:p50-2]] ညာဘက်က optimizer ကို ရွေးရင် ရှေ့မှာ gradient လိုမယ်။ နောက်မှာ ပြောင်းသွားတဲ့ parameter ရမယ်။ ဘယ်ဘက်အောက်က logits ကနေ ညာဘက်က softmax ကို ဖြတ်ပြီး sampling လုပ်တာ ပြောနိုင်ရင် စာပြန်ဖြေတဲ့ လမ်းကိုလည်း ဆက်နိုင်ပြီ။
+      စာမျက်နှာ ၄၉ မှာ ကိုယ့်ဘာသာ ပြန်စစ်ဖို့ မေးခွန်း ၁၄ ခု ပါပါတယ်။ အဲဒီထဲကမှ လူတော်တော်များများ ရောသွားတတ်တဲ့ အရေးအကြီးဆုံး ၄ ချက်ကို အတူတူ တိုက်စစ်ကြည့်ရအောင်။
+      [[mark:pt-q5]] ပထမတစ်ခုက မေးခွန်း ၅ ပါ။ ကြောင်လေး ငါးစားပြီး သူ အိပ်သွားတယ် ဆိုတဲ့ ဝါကျမှာ Query၊ Key နဲ့ Value ဘာလုပ်သလဲ မေးထားပါတယ်။ Query က သူ ဆိုတာ ဘယ်သူလဲ ရှာတဲ့ မေးခွန်း၊ Key က token တိုင်း ကိုယ့်မှာ ဘာသတင်း ရှိလဲ ပြတဲ့ တံဆိပ် ဖြစ်ပြီး၊ အဲဒီနှစ်ခု တိုက်လို့ ရတဲ့ အလေးချိန်အတိုင်း Value တွေကို အချိုးကျ ရောယူတာပါ။
+      [[mark:pt-q8]] ဒုတိယတစ်ခုက မေးခွန်း ၈ ပါ။ Training loss ဆက်တိုက် ကျနေပေမဲ့ နောက်ဆုံး checkpoint ကို ဘာကြောင့် တန်းမရွေးသင့်တာလဲ။ ဘာကြောင့်လဲဆိုတော့ model က training data ကိုပဲ အလွတ်ကျက်မိတဲ့ overfitting ဖြစ်နေနိုင်လို့ပါ။ Validation loss နဲ့ မမြင်ဖူးသေးတဲ့ မေးခွန်းတွေပေါ် တကယ် ထွက်လာတဲ့ အဖြေကိုပါ တွဲစစ်ရပါမယ်။
+      [[mark:pt-q11]] တတိယတစ်ခုက မေးခွန်း ၁၁ နဲ့ ၁၂ တွဲလျက်ပါ။ LoRA က မူလ base weight တွေကို အသေပိတ်ထားလို့ သူတို့အတွက် gradient နဲ့ optimizer state မလိုတော့တာကြောင့် memory သက်သာတာ ဖြစ်ပါတယ်။ ပြီးတော့ inference မှာ ဆံ့တဲ့ GPU မှာ training လုပ်မှ OOM ဖြစ်ရတာက gradient၊ optimizer state နဲ့ နောက်ပြန်တွက်ဖို့ activation တွေ ထပ်သိမ်းရလို့ပါ။
+      [[mark:pt-q14]] စတုတ္ထတစ်ခုက မေးခွန်း ၁၄ ပါ။ Parameter ၇ ဘီလီယံကို ၁၆ ဘစ်နဲ့ သိမ်းရင် တစ်လုံး ၂ bytes မို့ ၁၄ ဂစ်ဂါဘိုက် လိုပါတယ်။ ဒါပေမဲ့ သတိထားရမှာက အဲဒီ ၁၄ ဂစ်ဂါဘိုက်ဟာ weight သက်သက်ပဲ ဖြစ်ပြီး၊ KV cache နဲ့ activation memory တွေ လုံးဝ မပါသေးဘူးဆိုတာပါပဲ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၉
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=49
+    actions:
+      - id: show-hard
+        type: slide.show
+        at: { scene: start }
+        slideId: hard-questions
+      - id: point-q5
+        type: slide.point
+        at: { mark: pt-q5 }
+        target: { x: 0.22, y: 0.34 }
+      - id: point-q8
+        type: slide.point
+        at: { mark: pt-q8 }
+        target: { x: 0.22, y: 0.52 }
+      - id: point-q11
+        type: slide.point
+        at: { mark: pt-q11 }
+        target: { x: 0.22, y: 0.70 }
+      - id: point-q14
+        type: slide.point
+        at: { mark: pt-q14 }
+        target: { x: 0.22, y: 0.88 }
+
+  - id: board-concept-chain
+    chapter: ဝေါဟာရတွေကို အလွတ်မကျက်ဘဲ ချိတ်မှတ်နည်း
+    narration: |-
+      စာအုပ် စာမျက်နှာ ၅၀ မှာ အရေးကြီးတဲ့ ဝေါဟာရတွေကို အင်္ဂလိပ် မြန်မာ တွဲပြီး စုပေးထားပါတယ်။ အဲဒီ ဝေါဟာရတွေကို အက္ခရာစဉ်အတိုင်း အလွတ်ကျက်မယ့်အစား၊ ရှေ့က ဘာလာပြီး နောက်မှာ ဘာဆက်သလဲ ဆိုတဲ့ ကွင်းဆက်အတိုင်း မှတ်ကြည့်ရအောင်။
+      [[mark:wb-fwd]] အပေါ်တန်းကို ကြည့်ပါ။ စာသားကနေ token ID တွေ ထွက်လာမယ်၊ အဲဒီကနေ embedding vector ဆွဲထုတ်မယ်၊ ပြီးရင် attention နဲ့ Transformer အလွှာတွေ ဖြတ်ပြီး၊ နောက်ဆုံး logits ကနေ softmax နဲ့ sampling ဆီ ရောက်သွားပါတယ်။
+      [[mark:wb-train]] အဲဒီ logits ကနေ အောက်ဘက် ဆင်းလိုက်ရင် သင်ယူမှု ကွင်းဆက်ကြီး ပေါ်လာပါပြီ။ အဖြေမှန်နဲ့ တိုက်ပြီး loss နဲ့ backpropagation gradient ရှာမယ်၊ optimizer က weight တွေ ပြင်မယ်၊ ပြီးမှ LoRA နဲ့ ချွေတာသင်ပြီး စက်ပေါ် deploy တင်လိုက်တာပါ။
+      [[mark:wb-tip]] အောက်က အကြံပြုချက်အတိုင်း စာမျက်နှာ ၅၀ ထဲက ကြိုက်တဲ့ ဝေါဟာရ တစ်လုံးကို ကျပန်း ရွေးပြီး၊ သူ့ရှေ့မှာ ဘာလာလဲ၊ သူ့နောက်မှာ ဘယ်ပို့လဲ ကိုယ့်စကားနဲ့ ပြန်ပြောကြည့်ပါ။ ဥပမာ embedding ရဲ့ ရှေ့မှာ token ID ရှိပြီး နောက်မှာ Transformer ရှိတယ်လို့ ချိတ်ပြောနိုင်ရင် အလွတ်ကျက်စရာ မလိုဘဲ ရေရှည် စွဲသွားပါလိမ့်မယ်။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၅၀
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=50
     actions:
-      - id: p50-1
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-        zoom: 2.12
-        x: 0.5
-        y: 0.13
-      - id: p50-2
-        type: pdf.show
-        at:
-          mark: p50-2
-        page: 2
-        zoom: 2.12
-        x: 0.5
-        y: 0.64
-  - id: page-51
-    chapter: ဘယ်ကနေ ဆက်လေ့လာမလဲ
+      - id: close-hard
+        type: slide.close
+        at: { scene: start }
+      - id: open-board
+        type: whiteboard.apply
+        at: { scene: start }
+        open: true
+        clear: true
+        upsertIds: [c-title]
+      - id: draw-fwd
+        type: whiteboard.apply
+        at: { mark: wb-fwd }
+        upsertIds:
+          [c1-box, c1-txt, c-a1, c2-box, c2-txt, c-a2, c3-box, c3-txt, c-a3, c4-box, c4-txt]
+        drawMs: 3600
+      - id: draw-train
+        type: whiteboard.apply
+        at: { mark: wb-train }
+        upsertIds: [c-down, t1-box, t1-txt, t-a1, t2-box, t2-txt, t-a2, t3-box, t3-txt]
+        drawMs: 3000
+      - id: draw-tip
+        type: whiteboard.apply
+        at: { mark: wb-tip }
+        upsertIds: [c-tip, c-sub, c-under]
+        drawMs: 1200
+      - id: point-embed
+        type: whiteboard.point
+        at: { afterAction: draw-tip }
+        target: { assetId: c2-box }
+
+  - id: book-roadmap-resources
+    chapter: လက်တွေ့ လမ်းကြောင်း ၈ ဆင့်နဲ့ ဆက်လေ့လာစရာများ
     narration: |-
-      ပုံနဲ့ ထပ်ကြည့်ချင်ရင် အပေါ်ဘယ်ဘက်က 3Blue1Brown၊ ကိုယ်တိုင် ရေးချင်ရင် Karpathy ရဲ့ သင်ခန်းစာတွေ၊ စာအုပ်နဲ့ လိုက်ချင်ရင် ညာဘက်က Dive into Deep Learning ကို ရွေးနိုင်တယ်။ Model နဲ့ tokenizer လက်တွေ့တွဲသုံးဖို့ Hugging Face နဲ့ PyTorch လမ်းညွှန်တွေ ပါတယ်။
-      [[mark:p51-2]] မူရင်းသုတေသနကို ဖတ်ချင်ရင် အလယ်တိုင်က attention စာတမ်းနဲ့ ညာဘက်က LoRA စာတမ်းကို သက်ဆိုင်ရာ ပုံတွေနဲ့ ယှဉ်ဖတ်ပါ။ စာတမ်းတစ်စောင်ကို မေးခွန်းတစ်ခုနဲ့ ဖတ်ကြည့်ပါ။ ဥပမာ ဘယ်ကိန်းတွေကို မပြင်ဘဲ ထားသလဲ။
-      [[mark:p51-3]] အောက်ဆုံး မှတ်ချက်ကို သတိထားပါ။ လက်တွက်ဖို့ ရွေးထားတဲ့ ကိန်းနဲ့ လက်တွေ့တိုင်းထားတဲ့ token အရေအတွက်ကို ခွဲမှတ်ပါ။ စက်ငှားခလို နမူနာကို ကိုယ့်ဘတ်ဂျက်မှာ တန်းမသုံးဘဲ လက်ရှိနှုန်းနဲ့ ပြန်တွက်ပါ။
-    sources:
-      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၅၁
-        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=51
-    actions:
-      - id: p51-1
-        type: pdf.show
-        at:
-          scene: start
-        page: 3
-        zoom: 2.12
-        x: 0.5
-        y: 0
-      - id: p51-2
-        type: pdf.show
-        at:
-          mark: p51-2
-        page: 3
-        zoom: 2.12
-        x: 0.5
-        y: 0.6
-      - id: p51-3
-        type: pdf.show
-        at:
-          mark: p51-3
-        page: 3
-        zoom: 2.12
-        x: 0.5
-        y: 1
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: |-
-      နမူနာအနေနဲ့ ၅၊ ၈၊ ၁၄ မဖြေနိုင်သေးဘူးလို့ ယူထားတယ်။ ပြန်ကြည့်ရမယ့် အခန်းတွေ ရှာမယ်။
-      [[mark:focus]] မေးခွန်းက ၁ က စပေမဲ့ Python စာရင်းက သုညက စလို့ ၁ နုတ်တယ်။ ထပ်နေတဲ့ အခန်းတွေကို တစ်ခါပဲ ထုတ်မယ်။ ဘယ်အခန်းတွေ ရမလဲ။
-      [[mark:run]] အဖြေဘေးက နံပါတ်တွေနဲ့ တိုက်ကြည့်မယ်။
-      [[mark:result]] အခန်း ၈၊ ၁၁၊ ၁၅၊ ၁၈ နဲ့ ၁၉ ပါ။ ကိုယ့်စာရင်းနဲ့ အစားထိုးတဲ့အခါ ၁ ကနေ ၁၄ အတွင်းပဲ ထည့်ပါ။
+      အခု စာအုပ် စာမျက်နှာ ၄၉ အောက်ပိုင်းကို ခဏ ကြည့်ရအောင်။ မေးခွန်း ၁၄ ခုလုံးကိုတော့ သင်တန်းစာရွက်ပေါ်မှာ အဖြေမကြည့်ဘဲ ကိုယ်တိုင် အရင် စမ်းဖြေပြီးမှ ဒီစာမျက်နှာနဲ့ တိုက်စစ်ဖို့ အကြံပြုပါတယ်။
+      [[mark:roadmap-steps]] အောက်က လက်တွေ့ လမ်းကြောင်း ၈ ဆင့်မှာ Python နဲ့ NumPy ကနေ စ ပြီး၊ neural network အသေးလေး ကိုယ်တိုင်ရေး၊ PyTorch သုံး၊ simple attention နဲ့ tiny language model သင်ကာ၊ နောက်ဆုံး ကိုယ့် data နဲ့ LoRA fine-tune လုပ်ပြီး deploy တင်တဲ့အထိ စီပေးထားပါတယ်။
+      [[mark:show-p51]] ပြီးတော့ စာမျက်နှာ ၅၁ မှာ ဆက်လေ့လာဖို့ အရင်းအမြစ်ကောင်းတွေ စုပေးထားပါတယ်။ ပုံနဲ့ မြင်သာအောင် ကြည့်ချင်ရင် Three Blue One Brown၊ code အစကနေ လိုက်ရေးချင်ရင် Karpathy၊ စာအုပ်နဲ့ လိုက်ချင်ရင် Dive into Deep Learning ကို ရွေးနိုင်ပါတယ်။
+      [[mark:papers-caveat]] လက်တွေ့အတွက် PyTorch နဲ့ Hugging Face documentation တွေအပြင်၊ မူရင်း attention နဲ့ LoRA စာတမ်းတွေကိုပါ မေးခွန်းတစ်ခု ကိုင်ပြီး ဖတ်ကြည့်ပါနော်။ စာအုပ်ထဲက နမူနာ ဈေးနှုန်းနဲ့ ကိန်းတွေကိုတော့ လက်ရှိ documentation နဲ့ ပြန်တိုက်စစ်ဖို့ မမေ့ပါနဲ့။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၉–၅၁
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=49
     actions:
-      - id: close
+      - id: close-board
+        type: whiteboard.apply
+        at: { scene: start }
+        open: false
+      - id: show-p49
+        type: pdf.show
+        at: { scene: start }
+        page: 1
+        zoom: 1.9
+        x: 0.5
+        y: 0.92
+      - id: show-p51
+        type: pdf.show
+        at: { mark: show-p51 }
+        page: 3
+        zoom: 1.9
+        x: 0.5
+        y: 0.25
+
+  - id: code-run1
+    chapter: Python နဲ့ ပြန်ဖတ်ရမယ့် အခန်းတွေ ရှာကြည့်မယ်
+    narration: |-
+      ကဲ၊ မေးခွန်း ၁၄ ခု စမ်းဖြေပြီးလို့ မသေချာသေးတဲ့ နံပါတ်တွေ ရှိရင် ဘယ်အခန်းတွေ ပြန်ဖတ်ရမလဲ အလိုအလျောက် ရှာပေးတဲ့ Python script လေးကို Run ကြည့်ရအောင်။ နမူနာအနေနဲ့ ခုနက အခက်ဆုံး မေးခွန်း ၅၊ ၈ နဲ့ ၁၄ ကို missed စာရင်းထဲ ထည့်ထားပါတယ်။
+      [[mark:sel-idx]] ဒီကြောင်းကို ကြည့်ပါ၊ မေးခွန်းနံပါတ်က ၁ က စ ပေမဲ့ Python list က သုညက စ လို့ ၁ နုတ်ပြီး ရှာထားပါတယ်။ ပြီးတော့ ထပ်နေတဲ့ အခန်းနံပါတ်တွေ တစ်ခါတည်း စုသွားအောင် set သုံးထားတယ်။ ဘယ်အခန်းတွေ ပြန်ထွက်လာမယ် ထင်သလဲ။
+      [[mark:run-1]] Run နှိပ်ပြီး ကိုယ့်ရဲ့ ပြန်ဖတ်ရမယ့် အခန်းစာရင်းကို စစ်ကြည့်မယ်။
+      [[mark:pt-missed1]] ပထမကြောင်းမှာ ထည့်ထားတဲ့ မေးခွန်း ၅၊ ၈ နဲ့ ၁၄ ကို ပြန်ပြပေးပါတယ်။
+      [[mark:pt-rev1]] ဒုတိယကြောင်းမှာတော့ ပြန်ဖတ်သင့်တဲ့ အခန်း ၈၊ ၁၁၊ ၁၅၊ ၁၈ နဲ့ ၁၉ ဆိုပြီး စီပြီးသား ထွက်လာပါပြီ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၉–၅၁
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=49
+    actions:
+      - id: close-pdf
         type: pdf.close
-        at:
-          scene: start
-      - id: focus
+        at: { scene: start }
+      - id: sel-idx
         type: editor.select
-        at:
-          mark: focus
+        at: { mark: sel-idx }
         target:
           file: main.py
-          text: chapters[q - 1]
+          text: "chapters[q - 1]"
       - id: run
         type: runtime.run
-        at:
-          mark: run
+        at: { mark: run-1 }
         timeoutMs: 15000
-      - id: verify
+      - id: verify-run-1
         type: expect.output
-        at:
-          afterAction: run
-        contains: review [8, 11, 15, 18, 19]
-      - id: result
+        at: { afterAction: run }
+        contains: "review [8, 11, 15, 18, 19]"
+      - id: pt-missed1
         type: console.point
-        at:
-          mark: result
-        target:
-          text: review [8, 11, 15, 18, 19]
-  - id: practice
-    chapter: ကိုယ်တိုင် ပြောင်းစမ်းပါ
+        at: { mark: pt-missed1 }
+        target: { text: "missed [5, 8, 14]" }
+      - id: pt-rev1
+        type: console.point
+        at: { mark: pt-rev1 }
+        target: { text: "review [8, 11, 15, 18, 19]" }
+
+  - id: code-chain-check
+    chapter: မေးခွန်း ၄ နဲ့ ၅ တွဲစမ်းကြည့်ရအောင်
     narration: |-
-      ခဏရပ်ပြီး ၄ နဲ့ ၅ နှစ်ခုပဲ ထည့်စမ်းပါ။ ကိုယ်ဖြေနိုင်ပြီးသားဆိုရင် တခြားသူကို ပြန်ရှင်းပြဖို့ အဲဒီနှစ်ခု ရွေးပါ။
-      [[mark:answer]] အခန်း ၉၊ ၁၀၊ ၁၁ ရမယ်။ မြန်မာစာတစ်ကြောင်းကို ဘယ်လိုခွဲ၊ ဘယ်ကိန်းတွေယူ၊ ဘယ်အပိုင်းကို အလေးပေးလဲ ကိုယ့်စကားနဲ့ ပြန်ပြောကြည့်ပါ။ နောက်တစ်ခါ model သင်တဲ့အခါ ဘာပြောင်းသလဲ၊ ဘာနဲ့ပြန်စစ်မလဲဆိုတာ ကိုယ်တိုင် ဖြေနိုင်ပါပြီ။
+      အခု စကားလုံးကနေ attention အထိ ကွင်းဆက်ကို စစ်ကြည့်ဖို့ မေးခွန်း ၄ နဲ့ ၅ နှစ်ခုတည်းကို missed ထဲ ထည့်စမ်းကြည့်ရင် ဘယ်အခန်းတွေ ဆက်တိုက် ထွက်လာမယ် ထင်သလဲ။
+      [[mark:type-missed]] missed ကို ၄ နဲ့ ၅ လို့ ထပ်ဖြည့်ပြီး စမ်းကြည့်ရအောင်။ ဒီနှစ်ခုက token၊ embedding နဲ့ attention ကို မေးထားတာမို့ ဘယ်အခန်းတွေ ချိတ်နေလဲ ချက်ချင်း မြင်ရမှာ ဖြစ်ပါတယ်။
+      [[mark:run-2]] Run နှိပ်ပြီး ရလဒ်ကို ကြည့်မယ်။
+      [[mark:pt-missed2]] မေးခွန်း ၄ နဲ့ ၅ အတွက် အဖြေ ထွက်လာပါပြီ။
+      [[mark:pt-rev2]] အခန်း ၉၊ ၁၀ နဲ့ ၁၁ ဆိုပြီး ဆက်တိုက်ကြီး ထွက်လာတာ တွေ့လား။ Token ကနေ embedding၊ embedding ကနေ attention ဆိုတဲ့ ကွင်းဆက်က အဲဒီလို တစ်ခုနဲ့တစ်ခု တွဲနေတာ ဖြစ်ပါတယ်။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၉–၅၁
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=49
     actions:
-      - id: expand
+      - id: collapse-for-edit
         type: runtime.collapseDock
-        at:
-          scene: start
-      - id: change
-        type: editor.select
-        at:
-          afterAction: expand
+        at: { scene: start }
+      - id: type-missed
+        type: editor.type
+        at: { mark: type-missed }
         target:
           file: main.py
-          text: "[5, 8, 14]"
+          after: "missed = [5, 8, 14]\n"
+        text: "missed = [4, 5]\n"
+        cadence: fast-explainer
+      - id: verify-missed-edit
+        type: expect.file
+        at: { afterAction: type-missed }
+        path: main.py
+        contains: "missed = [4, 5]"
+      - id: rerun
+        type: runtime.run
+        at: { mark: run-2 }
+        timeoutMs: 15000
+      - id: verify-run-2
+        type: expect.output
+        at: { afterAction: rerun }
+        contains: "review [9, 10, 11]"
+      - id: pt-missed2
+        type: console.point
+        at: { mark: pt-missed2 }
+        target: { text: "missed [4, 5]" }
+      - id: pt-rev2
+        type: console.point
+        at: { mark: pt-rev2 }
+        target: { text: "review [9, 10, 11]" }
+
+  - id: graduation
+    chapter: ကိုယ့်စာရင်းနဲ့ စမ်းပြီး ရှေ့ဆက်ကြမယ်
+    narration: |-
+      ကဲ၊ အခုတော့ ကိုယ်တိုင် ဖြေကြည့်ထားတဲ့ ရလဒ်တွေကို ထည့်စမ်းဖို့ အလှည့် ရောက်ပါပြီ။
+      [[mark:sel-try]] သင်ခန်းစာကို ခဏရပ်ပြီး ဒီ missed စာရင်းထဲမှာ ကိုယ် မသေချာသေးတဲ့ ၁ ကနေ ၁၄ အတွင်း နံပါတ်တွေကို ထည့်ကာ Run နှိပ်ကြည့်ပါ။ အကုန် ဖြေနိုင်ပြီးသားဆိုရင်လည်း တခြားသူကို ပြန်ရှင်းပြချင်တဲ့ နံပါတ်နှစ်ခုလောက် ရွေးထည့်ပြီး ကိုယ့်စကားနဲ့ ပြန်ပြောကြည့်ပါနော်။
+      [[mark:show-recap]] ဒီသင်တန်းတစ်ခုလုံးကို အဆုံးထိ လိုက်လုပ်ခဲ့တဲ့အတွက် တကယ် ဂုဏ်ယူပါတယ်။ အခုဆိုရင် စာတစ်ကြောင်းကို token ခွဲတာကနေ embedding၊ attention၊ backpropagation၊ LoRA နဲ့ deploy အထိ အတွင်းမှာ ဘာတွေ ဖြစ်နေလဲဆိုတာ ကိုယ့်စကားနဲ့ ပြန်ရှင်းပြတတ်သွားပါပြီ။
+      [[mark:pt-next]] နောက်တစ်ခါ model တစ်ခု run တဲ့အခါ ဒါမှမဟုတ် fine-tune လုပ်တဲ့အခါ မျက်စိမှိတ် မလုပ်တော့ဘဲ မြေပုံကို မြင်နေပြီမို့ ယုံကြည်မှုအပြည့်နဲ့ ကိုယ်တိုင် စ တည်ဆောက်ကြည့်လိုက်ပါနော်။ ရှေ့ဆက်မယ့် AI ခရီးလမ်းမှာ အောင်မြင်ပါစေလို့ ဆုတောင်းပေးလိုက်ပါတယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၉–၅၁
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=51
+    actions:
+      - id: sel-try
+        type: editor.select
+        at: { mark: sel-try }
+        target:
+          file: main.py
+          text: "missed = [4, 5]"
+      - id: show-recap
+        type: slide.show
+        at: { mark: show-recap }
+        slideId: recap
+      - id: pt-takeaway
+        type: slide.point
+        at: { mark: show-recap, offsetMs: 700 }
+        target: { x: 0.45, y: 0.56 }
+      - id: pt-next
+        type: slide.point
+        at: { mark: pt-next }
+        target: { x: 0.25, y: 0.80 }
 checks:
   - type: timing.p95Ms
     max: 300

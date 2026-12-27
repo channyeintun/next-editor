@@ -16,10 +16,243 @@ lesson:
 
         examples, epochs = 3200, 3
         micro, accumulate, gpus = 4, 8, 1
-        batch = micro * accumulate * gpus
-        steps = ceil(examples / batch) * epochs
-        print("batch", batch, "steps", steps)
-        print("warmup", ceil(steps * 0.03))
+
+        effective_batch = micro * accumulate * gpus
+        steps_per_epoch = ceil(examples / effective_batch)
+        total_steps = steps_per_epoch * epochs
+        warmup_steps = ceil(total_steps * 0.03)
+
+        print("effective_batch", effective_batch)
+        print("steps_per_epoch", steps_per_epoch)
+        print("total_steps", total_steps)
+        print("warmup_steps", warmup_steps)
+  slides:
+    - id: config-hook
+      contentType: html
+      name: ဥပမာ ၃၂၀၀ နဲ့ save_steps ၁၀၀
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:7vh;left:8vw;font:700 1.5vw system-ui,sans-serif;letter-spacing:.12em;color:#79f3c4}.title{position:absolute;top:14vh;left:8vw;width:84vw;font-size:3.3vw;line-height:1.45;font-weight:800}.ans{position:absolute;top:30vh;left:8vw;width:84vw;padding:2.2vh 2.5vw;border-radius:1.2vw;background:#122554;border:.2vw solid #79f3c4;font-size:1.95vw;line-height:1.5;color:#fffdf4;font-weight:700}.hl{color:#79f3c4}.gold{color:#ffda49}.card{position:absolute;top:46vh;height:29vh;width:40vw;border-radius:1.2vw;padding:2.3vh 2.3vw;border:.22vw solid;background:#162b61}.c1{left:8vw;border-color:#79f3c4}.c2{left:52vw;border-color:#ffda49}.ch{font:800 2vw system-ui,"Noto Sans Myanmar",sans-serif;margin-bottom:1.1vh}.c1 .ch{color:#79f3c4}.c2 .ch{color:#ffda49}.cb{font-size:1.66vw;line-height:1.55;color:#eef3ff}.foot{position:absolute;bottom:6vh;left:8vw;font:600 1.3vw system-ui,sans-serif;letter-spacing:.08em;color:#9eb3e3}</style><main class="sd"><div class="tag">AI A SHALLOW DIVE &nbsp;·&nbsp; LESSON 17</div><div class="title">ဥပမာ 3,200 မှာ save_steps = 100 ဆိုတာ<br>ဥပမာ 100 ပဲ ပြီးသေးတာလား</div><div class="ans"><span class="hl">မဟုတ်ပါဘူး</span> — Step 100 မှာ <span class="gold">ဥပမာ 3,200 လုံး (1 Epoch အပြည့်)</span> ပြီးသွားပါပြီ</div><div class="card c1"><div class="ch">Effective Batch &amp; Step</div><div class="cb">Micro 4 × Accum 8 × 1 GPU = <span class="hl">Batch 32</span><br>Weight 1 ခါ ပြင် = 1 Step<br>3,200 ÷ 32 = 100 Steps / Epoch</div></div><div class="card c2"><div class="ch">Token Count က အချိန်ကို ဆုံးဖြတ်</div><div class="cb">3,200 ဥပမာ × ပျမ်းမျှ 500 tokens = <span class="gold">1.6M tokens</span><br>မြန်မာစာက token ပိုကုန်လို့ ဥပမာအရေအတွက် တူလည်း အချိန်ပိုကြာနိုင်</div></div><div class="foot">INTRODUCTION TO AI — A SHALLOW DIVE &nbsp;/&nbsp; CHAPTER 17</div></main>'
+    - id: config-knobs
+      contentType: html
+      name: Training Config တစ်ကြောင်းချင်း
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:5vh;left:6vw;font:700 1.45vw system-ui,sans-serif;letter-spacing:.12em;color:#79f3c4}.title{position:absolute;top:10vh;left:6vw;width:88vw;font-size:2.9vw;font-weight:800;line-height:1.38}.col{position:absolute;top:20.5vh;height:56.5vh;width:42.5vw;border-radius:1.2vw;padding:2vh 2vw;background:#162b61;border:.2vw solid}.left{left:6vw;border-color:#79f3c4}.right{left:51.5vw;border-color:#ffda49}.ch{font:800 1.8vw system-ui,"Noto Sans Myanmar",sans-serif;margin-bottom:1.3vh}.left .ch{color:#79f3c4}.right .ch{color:#ffda49}.item{font-size:1.42vw;line-height:1.46;margin-bottom:1.35vh;color:#eef3ff}.code{font:700 1.38vw ui-monospace,SFMono-Regular,monospace;color:#79f3c4}.right .code{color:#ffda49}.hi{color:#ff9b94;font-weight:800}.warn{position:absolute;top:81vh;left:6vw;width:88vw;padding:1.8vh 2.2vw;border-radius:1vw;background:#2b1e36;border:.2vw solid #ff7b72;font-size:1.58vw;line-height:1.5;color:#ffd8d4}</style><main class="sd"><div class="tag">CHAPTER 17 &nbsp;·&nbsp; CONFIG KNOBS</div><div class="title">ဘယ် Knob ပြင်ရင် VRAM နဲ့ သင်ယူမှု ဘယ်လို ထိမလဲ</div><div class="col left"><div class="ch">VRAM နဲ့ အမြန်နှုန်း ထိန်းတဲ့ Knob များ</div><div class="item"><span class="code">per_device_train_batch_size</span> — GPU ပေါ် တစ်ခါတင် · OOM ဖြစ်ရင် အရင်လျှော့</div><div class="item"><span class="code">max_seq_length</span> — Token ကန့်သတ်ချက် · တိုလွန်းရင် အဖြေ ပြတ်ကျန်နိုင်</div><div class="item"><span class="code">bf16</span> — 16-bit mixed precision · VRAM သက်သာပြီး FP16 ထက် တည်ငြိမ်</div><div class="item"><span class="code">gradient_checkpointing</span> vs <span class="code">save_steps</span> — ပထမက VRAM ချွေတာ (20% နှေး) · ဒုတိယက disk ပေါ် model သိမ်း</div></div><div class="col right"><div class="ch">သင်ယူပုံနဲ့ Schedule ထိန်းတဲ့ Knob များ</div><div class="item"><span class="code">gradient_accumulation_steps</span> — Update မလုပ်ခင် စုမယ့် micro batch</div><div class="item"><span class="code">learning_rate</span> — <span class="hi">LoRA 2e-4 vs Full fine-tune 1e-5</span> (20× ကွာ! မကူးမှားပါနဲ့)</div><div class="item"><span class="code">warmup_ratio</span> — အစမှာ LR ကို 0 ကနေ ဖြည်းဖြည်း တင်ပေးတယ်</div><div class="item"><span class="code">num_train_epochs</span> — Dataset ဘယ်နှပတ် ပတ်မလဲ · များလွန်းရင် overfit</div></div><div class="warn"><span class="hi">ရွှေစည်းမျဉ်း</span> — ပုံသေ “အကောင်းဆုံး config” မရှိပါဘူး · တစ်ခါမှာ knob တစ်ခုပဲ ပြောင်းပြီး loss curve ကို နှိုင်းကြည့်ပါ</div></main>'
+    - id: recap
+      contentType: html
+      name: ပြန်ချုပ်ရရင်
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:10vh;left:8vw;font:700 1.6vw system-ui,sans-serif;letter-spacing:.12em;color:#ffda49}.box{position:absolute;top:22vh;left:8vw;width:84vw;height:40vh;border-radius:1.6vw;background:#162b61;border:.22vw solid #ffda49;padding:4vh 3.5vw;display:flex;flex-direction:column;justify-content:center;gap:2.6vh}.line{font-size:2.3vw;line-height:1.58;font-weight:700}.a{color:#79f3c4}.b{color:#ffda49}.next{position:absolute;top:70vh;left:8vw;width:84vw;padding:2.6vh 2.8vw;border-radius:1.2vw;background:#122554;border:.16vw solid #3c5ba9;font-size:1.85vw;line-height:1.55;color:#d6e2ff}.nl{color:#79f3c4;font-weight:800;margin-right:1vw}</style><main class="sd"><div class="tag">LESSON 17 &nbsp;·&nbsp; TAKEAWAY</div><div class="box"><div class="line"><span class="a">Effective Batch</span> — Micro × Accumulation × GPUs · 1 Step = 1 Weight Update</div><div class="line"><span class="b">ခွဲမြင်ပါ</span> — VRAM ကို Batch · Seq · BF16 က ထိန်း · သင်ယူမှုကို LR · Warmup · Epochs က ထိန်း</div></div><div class="next"><span class="nl">NEXT 18</span>Step 100 · 200 · 300 မှာ သိမ်းထားတဲ့ checkpoint တွေထဲက ဘယ်တစ်ခု ရွေးပြီး ဘယ်အချိန် ရပ်မလဲ</div></main>'
+  whiteboardAssets:
+    - {
+        id: w-title,
+        kind: text,
+        x: 270,
+        y: 156,
+        width: 800,
+        height: 48,
+        text: "Gradient Accumulation Loop",
+        strokeColor: "#1e1e1e",
+        fontSize: 36,
+      }
+    - { id: b-m1, kind: rectangle, x: 270, y: 224, width: 132, height: 74, strokeColor: "#1971c2" }
+    - {
+        id: t-m1,
+        kind: text,
+        x: 270,
+        y: 243,
+        width: 132,
+        height: 36,
+        align: center,
+        text: "#1 (4)",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - { id: b-m2, kind: rectangle, x: 410, y: 224, width: 132, height: 74, strokeColor: "#1971c2" }
+    - {
+        id: t-m2,
+        kind: text,
+        x: 410,
+        y: 243,
+        width: 132,
+        height: 36,
+        align: center,
+        text: "#2 (4)",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: t-dots,
+        kind: text,
+        x: 550,
+        y: 243,
+        width: 84,
+        height: 36,
+        align: center,
+        text: "...",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - { id: b-m8, kind: rectangle, x: 642, y: 224, width: 132, height: 74, strokeColor: "#1971c2" }
+    - {
+        id: t-m8,
+        kind: text,
+        x: 642,
+        y: 243,
+        width: 132,
+        height: 36,
+        align: center,
+        text: "#8 (4)",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: arr-acc,
+        kind: freedraw,
+        stroke: arrow-down,
+        x: 500,
+        y: 304,
+        width: 44,
+        height: 40,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: b-acc,
+        kind: rectangle,
+        x: 270,
+        y: 350,
+        width: 504,
+        height: 76,
+        rounded: true,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: t-acc,
+        kind: text,
+        x: 270,
+        y: 370,
+        width: 504,
+        height: 36,
+        align: center,
+        text: "Accumulate 8 Gradients",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: arr-opt,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 780,
+        y: 370,
+        width: 50,
+        height: 36,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: b-opt,
+        kind: rectangle,
+        x: 836,
+        y: 318,
+        width: 244,
+        height: 108,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: t-opt1,
+        kind: text,
+        x: 836,
+        y: 332,
+        width: 244,
+        height: 36,
+        align: center,
+        text: "1 Update Step",
+        strokeColor: "#2f9e44",
+        fontSize: 28,
+      }
+    - {
+        id: t-opt2,
+        kind: text,
+        x: 836,
+        y: 378,
+        width: 244,
+        height: 36,
+        align: center,
+        text: "Batch = 32",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: arr-zero,
+        kind: freedraw,
+        stroke: arrow-down,
+        x: 936,
+        y: 432,
+        width: 44,
+        height: 40,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: b-zero,
+        kind: rectangle,
+        x: 836,
+        y: 478,
+        width: 244,
+        height: 74,
+        rounded: true,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: t-zero,
+        kind: text,
+        x: 836,
+        y: 497,
+        width: 244,
+        height: 36,
+        align: center,
+        text: "zero_grad()",
+        strokeColor: "#6741d9",
+        fontSize: 28,
+      }
+    - {
+        id: t-epoch,
+        kind: text,
+        x: 270,
+        y: 454,
+        width: 530,
+        height: 36,
+        text: "3200 ÷ 32 = 100 steps = 1 Epoch",
+        strokeColor: "#2f9e44",
+        fontSize: 28,
+      }
+    - {
+        id: t-caveat,
+        kind: text,
+        x: 270,
+        y: 512,
+        width: 540,
+        height: 36,
+        text: "VRAM သက်သာ · အချိန် မမြန်လာဘူး!",
+        strokeColor: "#e03131",
+        fontSize: 28,
+      }
+    - {
+        id: u-caveat,
+        kind: freedraw,
+        stroke: double-underline,
+        x: 270,
+        y: 554,
+        width: 500,
+        height: 14,
+        strokeColor: "#e03131",
+      }
+    - {
+        id: t-fwd,
+        kind: text,
+        x: 270,
+        y: 586,
+        width: 800,
+        height: 36,
+        text: "800 Forward/Backward -> 100 Weight updates",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
   pdf:
     asset: Introduction-to-AI-A-Shallow-Dive-MM.pdf
     sha256: 5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c
@@ -35,172 +268,277 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    result:
-      status: success
-      output: |
-        batch 32 steps 300
-        warmup 9
+    results:
+      run:
+        status: success
+        output: |
+          effective_batch 32
+          steps_per_epoch 100
+          total_steps 300
+          warmup_steps 9
+      rerun:
+        status: success
+        output: |
+          effective_batch 64
+          steps_per_epoch 50
+          total_steps 150
+          warmup_steps 5
 scenes:
-  - id: page-39
-    chapter: ဘာကို တစ်လှမ်းလို့ ခေါ်သလဲ
+  - id: hook
+    chapter: ဥပမာ ၃၂၀၀ မှာ save steps ၁၀၀ ဆိုတာ ဥပမာ ၁၀၀ လား
     narration: |-
-      ဥပမာ ၃၂၀၀ သင်မယ်။ အကြိမ် ၁၀၀ တိုင်း သိမ်းမယ်ဆို ပထမဆုံး သိမ်းချိန်မှာ ဥပမာ ၁၀၀ ပဲ ပြီးသေးတာလား။ အနက်ရောင်အကွက်ထဲမှာ GPU တစ်လုံးကို လေးခုစီ၊ gradient ၈ ခါ စုမယ်လို့ သတ်မှတ်ထားတယ်။
-      [[mark:p39-2]] ဥပမာတစ်ခုမှာ ပျမ်းမျှ token ၅၀၀ ပါရင် စုစုပေါင်း ၁၆ သိန်း ရှိတယ်။ အစုတစ်ခုလုံး တစ်ပတ်ဖတ်တာ epoch ပါ။ တစ်ခါ ရှေ့တွက် နောက်တွက်လုပ်တဲ့ အစုငယ်က micro batch၊ optimizer က weight တစ်ကြိမ်ပြင်တာကို ဒီနေရာမှာ step လို့ ခေါ်တယ်။
-      [[mark:p39-3]] လေးခုစီ ၈ ကြိမ်ဆို တစ်လှမ်းကို ၃၂ ခုပါ။ တစ်ပတ်မှာ ရှေ့နောက် အကြိမ် ၈၀၀ တွက်ရပေမဲ့ weight ပြင်တာ ၁၀၀ ခါပဲ။ သုံးပတ်ဆို ၃၀၀။ အစ ၃ ရာခိုင်နှုန်းဆို warmup ၉ လှမ်းပါ။
+      ပြီးခဲ့တဲ့ သင်ခန်းစာမှာ ဘယ်အဆင့်ကို ဘယ် data နဲ့ သင်မလဲ ရွေးတတ်သွားပါပြီ။ အခု training config ထဲမှာ ဥပမာ ၃၂၀၀ ပါတဲ့ dataset ကို save steps ၁၀၀ လို့ ထားရင် ပထမဆုံး သိမ်းချိန်မှာ ဥပမာ ၁၀၀ ပဲ ပြီးသေးတာလား။ မဟုတ်ပါဘူးနော်၊ အဲဒီ step ၁၀၀ မှာ ဥပမာ ၃၂၀၀ လုံး တစ် epoch အပြည့် ပြီးသွားပါပြီ။
+      [[mark:pt-batch]] ဘာကြောင့်လဲဆိုတော့ micro batch ၄ ခုကို ၈ ကြိမ် စုပြီးမှ weight တစ်ခါ ပြင်တာမို့ effective batch က ၃၂ ခု ဖြစ်သွားလို့ပါ။ Weight တစ်ကြိမ် ပြင်တာကို ၁ step လို့ ခေါ်တော့ ၃၂၀၀ ကို ၃၂ နဲ့ စားရင် တစ် epoch မှာ ၁၀၀ step ပါ။
+      [[mark:pt-tokens]] ပြီးတော့ training အချိန်ကို ဥပမာအရေအတွက်ထက် စုစုပေါင်း token count က ဆုံးဖြတ်ပါတယ်။ ဥပမာ ၃၂၀၀ မှာ ပျမ်းမျှ token ၅၀၀ စီဆို ၁၆ သိန်း ရှိပြီး၊ မြန်မာစာက token ပိုကုန်လို့ အချိန်ပိုကြာနိုင်ပါတယ်။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၉
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=39
     actions:
-      - id: p39-1
-        type: pdf.show
-        at:
-          scene: start
-        page: 1
-        zoom: 2.12
-        x: 0.5
-        y: 0
-      - id: p39-2
-        type: pdf.show
-        at:
-          mark: p39-2
-        page: 1
-        zoom: 2.12
-        x: 0.5
-        y: 0.48
-      - id: p39-3
-        type: pdf.show
-        at:
-          mark: p39-3
-        page: 1
-        zoom: 2.12
-        x: 0.5
-        y: 1
-  - id: page-40
-    chapter: ဘယ်ကိန်းပြင်ရင် ဘာထိမလဲ
+      - id: show-hook
+        type: slide.show
+        at: { scene: start }
+        slideId: config-hook
+      - id: pt-batch
+        type: slide.point
+        at: { mark: pt-batch }
+        target: { x: 0.24, y: 0.69 }
+      - id: pt-tokens
+        type: slide.point
+        at: { mark: pt-tokens }
+        target: { x: 0.68, y: 0.69 }
+
+  - id: accum-board
+    chapter: Gradient Accumulation ဘယ်လို အလုပ်လုပ်သလဲ
     narration: |-
-      ပန်းရောင်အကွက် ၈ ခုမှာ gradient စုတယ်။ အပြာရောက်မှ ပြင်၊ ပြီးမှ စုထားတာ ရှင်းတယ်။ GPU အများကြီးနဲ့ ဥပမာခွဲသင်ရင် တစ်လုံးစာကို အလုံးရေနဲ့ ထပ်မြှောက်ရမယ်။ အောက်က မျဉ်းပေါ်မှာ အလှမ်း ၁၀၀၊ ၂၀၀၊ ၃၀၀ တိုင်း သိမ်းပြီး validation စစ်တယ်။
-      [[mark:p40-2]] တစ်ခါတည်း တင်တဲ့ အစုကြီးရင် memory ပိုလိုတယ်။ စုတဲ့အကြိမ် တိုးရင် တစ်ပတ်မှာ ပြင်တဲ့အကြိမ် နည်းသွားမယ်။ စာအရှည် ကန့်သတ်ချက် နည်းလွန်းရင် အဆုံးက အဖြေ ဖြတ်ခံရနိုင်တယ်။ Epoch များလွန်းရင် ဥပမာဟောင်းတွေ ကျက်မိနိုင်တယ်။
-      [[mark:p40-3]] Weight decay က အလေးချိန်တွေ ကြီးလွန်းတာကို ထိန်းတယ်။ သင့်တော်တဲ့စက်မှာ ၁၆ ဘစ်နဲ့ တွက်ရင် နေရာသက်သာနိုင်တယ်။ သိမ်းတာ စိပ်ရင် disk ပိုလိုပြီး စစ်တာ စိပ်ရင် အချိန်ပိုယူတယ်။ ပြန်ရနိုင်မယ့် အခြေအနေနဲ့ အမှားကို ဘယ်လောက်စောစော သိချင်သလဲ ချိန်ပါ။
+      ကဲ၊ GPU ထဲမှာ micro batch ၄ ခုပဲ ဆံ့နေတာကို ဘယ်လိုလုပ် effective batch ၃၂ ခု ဖြစ်အောင် ပေါင်းယူသလဲ whiteboard ပေါ်မှာ ဆွဲကြည့်ရအောင်။
+      [[mark:wb-micro]] အပေါ်က အပြာရောင် အကွက်တွေကို ကြည့်ပါ။ GPU ပေါ်မှာ ဥပမာ ၄ ခုစီ ပါတဲ့ micro batch နံပါတ် ၁၊ ၂ ကနေ နံပါတ် ၈ အထိ တစ်ခုချင်းစီ forward နဲ့ backward တွက်သွားပါတယ်။
+      [[mark:wb-acc]] ဒါပေမဲ့ micro batch တစ်ခု ပြီးတိုင်း weight ကို ချက်ချင်း မပြင်သေးပါဘူး။ လိမ္မော်ရောင် အကွက်ထဲမှာ ၈ ခုစာ gradient တွေကို ပေါင်းစုထားလိုက်တာပါ။
+      [[mark:wb-opt]] ၈ ခု ပြည့်မှ ညာဘက် အစိမ်းရောင် optimizer step ကို တစ်ခါ ခေါ်ပြီး batch ၃၂ ခုစာ ပေါင်းအားနဲ့ weight တွေကို တစ်ကြိမ်တည်း ပြင်လိုက်ပါတယ်။ ပြီးတာနဲ့ ခရမ်းရောင် zero grad နဲ့ စုထားတဲ့ gradient တွေကို ပြန်ရှင်းပြီး နောက်တစ်ကျော့ စ ပါတယ်။
+      [[mark:wb-caveat]] ဒါကြောင့် ဥပမာ ၃၂၀၀ မှာ ၁၀၀ step ဆိုတာ epoch တစ်ပတ်ပြည့်ပါ။ ဒါပေမဲ့ အောက်က အနီရောင် သတိပေးချက်ကို သေချာ မှတ်ထားပါနော်။ Gradient accumulation ဟာ VRAM ကိုပဲ သက်သာစေတာပါ၊ အချိန် ပိုမြန်မလာပါဘူး။ ဘာကြောင့်လဲဆိုတော့ တစ် epoch မှာ weight ပြင်တာ အကြိမ် ၁၀၀ ပဲ ဖြစ်ပေမဲ့၊ forward နဲ့ backward ကိုတော့ အကြိမ် ၈၀၀ အပြည့် တွက်နေရတုန်းမို့ပါ။
     sources:
-      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၀
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၉–၄၀
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=40
     actions:
-      - id: p40-1
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-        zoom: 2.12
-        x: 0.5
-        y: 0
-      - id: p40-2
-        type: pdf.show
-        at:
-          mark: p40-2
-        page: 2
-        zoom: 2.12
-        x: 0.5
-        y: 0.47
-      - id: p40-3
-        type: pdf.show
-        at:
-          mark: p40-3
-        page: 2
-        zoom: 2.12
-        x: 0.5
-        y: 0.91
-  - id: page-41
-    chapter: Checkpoint နှစ်မျိုး
+      - id: close-hook
+        type: slide.close
+        at: { scene: start }
+      - id: open-board
+        type: whiteboard.apply
+        at: { scene: start }
+        open: true
+        clear: true
+        upsertIds: [w-title]
+      - id: draw-micro
+        type: whiteboard.apply
+        at: { mark: wb-micro }
+        upsertIds: [b-m1, t-m1, b-m2, t-m2, t-dots, b-m8, t-m8]
+        drawMs: 2200
+      - id: draw-acc
+        type: whiteboard.apply
+        at: { mark: wb-acc }
+        upsertIds: [arr-acc, b-acc, t-acc]
+        drawMs: 1100
+      - id: draw-opt
+        type: whiteboard.apply
+        at: { mark: wb-opt }
+        upsertIds: [arr-opt, b-opt, t-opt1, t-opt2, arr-zero, b-zero, t-zero]
+        drawMs: 2200
+      - id: draw-caveat
+        type: whiteboard.apply
+        at: { mark: wb-caveat }
+        upsertIds: [t-epoch, t-caveat, u-caveat, t-fwd]
+        drawMs: 1500
+      - id: point-acc
+        type: whiteboard.point
+        at: { afterAction: draw-caveat }
+        target: { assetId: b-acc }
+
+  - id: knobs-slide
+    chapter: Config တစ်ကြောင်းချင်းက ဘာကို ထိန်းသလဲ
     narration: |-
-      အဝါရောင်မှာ learning rate ကို တဖြည်းဖြည်း တင်တယ်။ နောက်ပိုင်း အပြာရောင်မျဉ်းဖြောင့်အတိုင်းဖြစ်ဖြစ်၊ cosine အကွေးအတိုင်းဖြစ်ဖြစ် လျှော့ပေးနိုင်တယ်။ Gradient အရွယ်ကို ကန့်သတ်တာက clipping ပါ။ တချို့တွက်ချက်မှုတွေကို ဘစ်နည်းနည်းနဲ့ တွက်တာက mixed precision ပါ။
-      [[mark:p41-2]] Gradient checkpointing ဆိုတာ activation တချို့ကိုပဲ သိမ်းပြီး လိုမှ ပြန်တွက်တာပါ။ အချိန်ပိုကုန်ပြီး memory သက်သာတယ်။ Checkpoint saving ကတော့ နောက်မှ ပြန်ဖွင့်ဖို့ အခြေအနေကို disk ပေါ် သိမ်းတာပါ။
-      [[mark:p41-3]] Batch ပြောင်းရင် step နဲ့ warmup ပြန်တွက်ပါ။ စာအရှည်မရွေးခင် token အရေအတွက်တွေ စစ်ပါ။ Adapter အတွက် သုံးတဲ့နှုန်းကို model တစ်ခုလုံး ပြင်တဲ့အခါ မျက်စိမှိတ် မကူးပါနဲ့။ ဖယ်ထားတဲ့ နမူနာတွေနဲ့ စစ်ပြီး ဘယ်အချိန်မှာ ရပ်မလဲ ဆုံးဖြတ်ပါ။
+      အခု training config ထဲက နာမည်တွေကို VRAM ထိန်းတဲ့ဘက်နဲ့ သင်ယူမှု ထိန်းတဲ့ဘက် ခွဲကြည့်ရအောင်။
+      [[mark:pt-vram]] ဘယ်ဘက်မှာ per device train batch size က GPU ပေါ် တစ်ခါတင်တဲ့ အရေအတွက်မို့ out of memory ဖြစ်ရင် အရင် လျှော့ပါတယ်။ Max seq length တိုလွန်းရင် အဖြေ ပြတ်ကျန်နိုင်လို့ မြန်မာ token အရှည် စစ်ထားပါ။ BF ၁၆ က VRAM သက်သာပြီး FP ၁၆ ထက် တည်ငြိမ်ပါတယ်။
+      [[mark:pt-ckpt]] နာမည်ဆင်လို့ ရောတတ်တဲ့ နှစ်ခုကို သတိထားပါနော်။ Gradient checkpointing က activation တွေ လိုမှ ပြန်တွက်ပြီး VRAM ချွေတာပေးတာ ဖြစ်ပြီး ၂၀ ရာခိုင်နှုန်းလောက် ပိုနှေးပါတယ်။ Save steps ကတော့ disk ပေါ် model သိမ်းတဲ့ အကြိမ်ပါ။
+      [[mark:pt-lr]] ညာဘက် learning rate မှာ LoRA က သုည ဒသမ သုည သုည သုည နှစ် လောက် သုံးပေမဲ့၊ full fine-tuning မှာတော့ သုည ဒသမ သုည သုည သုည သုည တစ် ဝန်းကျင်ပဲ သုံးရပါတယ်။ အဆ ၂၀ ကွာတာမို့ LoRA နှုန်းကို full fine-tuning မှာ မျက်စိမှိတ် မကူးပါနဲ့။
+      [[mark:pt-rule]] နောက်ဆုံး ရွှေစည်းမျဉ်းက ပုံသေ အကောင်းဆုံး config ဆိုတာ မရှိပါဘူး။ တစ်ခါမှာ knob တစ်ခုပဲ ပြောင်းပြီး loss curve ကို နှိုင်းကြည့်ပါ။
     sources:
-      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၁
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၀–၄၁
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=40
+    actions:
+      - id: close-board
+        type: whiteboard.apply
+        at: { scene: start }
+        open: false
+      - id: show-knobs
+        type: slide.show
+        at: { scene: start }
+        slideId: config-knobs
+      - id: pt-vram
+        type: slide.point
+        at: { mark: pt-vram }
+        target: { x: 0.22, y: 0.36 }
+      - id: pt-ckpt
+        type: slide.point
+        at: { mark: pt-ckpt }
+        target: { x: 0.22, y: 0.67 }
+      - id: pt-lr
+        type: slide.point
+        at: { mark: pt-lr }
+        target: { x: 0.68, y: 0.45 }
+      - id: pt-rule
+        type: slide.point
+        at: { mark: pt-rule }
+        target: { x: 0.30, y: 0.89 }
+
+  - id: book-curves
+    chapter: Step Timeline နဲ့ Warmup Scheduler
+    narration: |-
+      စာအုပ် စာမျက်နှာ ၄၀ ထိပ်က ပုံ ၁၇ ဒသမ ၁ ကို ခဏ ကြည့်ရအောင်။ Epoch ၃ ပတ်လုံးမှာ အစဆုံး ၉ step ကို warmup လုပ်ပြီး၊ step ၁၀၀၊ ၂၀၀ နဲ့ ၃၀၀ တိုင်းမှာ checkpoint သိမ်းကာ validation စစ်သွားတာ တွေ့ရပါမယ်။
+      [[mark:pdf-p41]] စာမျက်နှာ ၄၁ ထိပ်က ပုံ ၁၇ ဒသမ ၂ ကို ကြည့်ပါ။ အစမှာ gradient တွေ မတည်ငြိမ်သေးလို့ learning rate ကို သုညကနေ ဖြည်းဖြည်း တင်ပေးတာက warmup ပါ။ ပြီးမှ linear ဒါမှမဟုတ် cosine အကွေးအတိုင်း သုညနားအထိ လျှော့ချသွားပြီး၊ batch ဆိုးကြောင့် gradient ကြီးလွန်းရင် gradient clipping နဲ့ ဖြတ်ထိန်းပေးပါတယ်။ ကဲ၊ Python ထဲမှာ တွက်ကြည့်ရအောင်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၀–၄၁
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=41
     actions:
-      - id: p41-1
+      - id: close-knobs
+        type: slide.close
+        at: { scene: start }
+      - id: show-p40
         type: pdf.show
-        at:
-          scene: start
-        page: 3
-        zoom: 2.12
+        at: { scene: start }
+        page: 2
+        zoom: 1.95
         x: 0.5
-        y: 0
-      - id: p41-2
+        y: 0.14
+      - id: show-p41
         type: pdf.show
-        at:
-          mark: p41-2
+        at: { mark: pdf-p41 }
         page: 3
-        zoom: 2.12
+        zoom: 2.0
         x: 0.5
-        y: 0.38
-      - id: p41-3
-        type: pdf.show
-        at:
-          mark: p41-3
-        page: 3
-        zoom: 2.12
-        x: 0.5
-        y: 0.8
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
+        y: 0.18
+
+  - id: code-run1
+    chapter: Python နဲ့ Batch၊ Step နဲ့ Warmup တွက်ကြည့်မယ်
     narration: |-
-      နောက်ဆုံး မပြည့်တဲ့အစုပါ သုံးပြီး ဒဿမကျန်ရင် အပေါ်ကိန်းပြည့် ယူမယ်။
-      [[mark:focus]] တစ်လှမ်းကို ၃၂ ခု ရရင် သုံးပတ်မှာ warmup အတွက် ဘယ်နှလှမ်းလဲ။
-      [[mark:run]] တွက်ထားတဲ့ ၉ လှမ်းနဲ့ ကိုက်မကိုက် ကြည့်မယ်။
-      [[mark:result]] ၃၀၀ ရဲ့ ၃ ရာခိုင်နှုန်းက ၉ ပါ။ ဒါက weight ပြင်တဲ့ အကြိမ်ကို ရေတွက်ထားတာပါ။
+      ဒီ Python ဖိုင်ထဲမှာ ဥပမာ ၃၂၀၀၊ epoch ၃ ပတ်အတွက် effective batch၊ တစ် epoch မှာ ရှိတဲ့ step၊ စုစုပေါင်း step နဲ့ ၃ ရာခိုင်နှုန်း warmup ကို တွက်ပြထားပါတယ်။
+      [[mark:sel-formula]] ဒီကြောင်းကို ကြည့်ပါနော်။ Effective batch ဆိုတာ micro batch ၄၊ gradient accumulation ၈ နဲ့ GPU ၁ လုံးကို မြှောက်ထားတာ ဖြစ်ပါတယ်။ ဒါဆို effective batch ဘယ်လောက် ရပြီး၊ ၃ epoch စာ total steps နဲ့ warmup steps ဘယ်နှလှမ်းစီ ထွက်လာမယ် ထင်သလဲ။
+      [[mark:run-1]] Run နှိပ်ပြီး လေးကြောင်းလုံးကို စစ်ကြည့်ရအောင်။
+      [[mark:pt-eb1]] ပထမကြောင်းမှာ effective batch က ၃၂ ဖြစ်ပြီး၊ တစ် epoch မှာ ၁၀၀ step ပါ။
+      [[mark:pt-ts1]] တတိယကြောင်းမှာ ၃ epoch စာ total steps က ၃၀၀ ရလာပါတယ်။
+      [[mark:pt-ws1]] နောက်ဆုံးကြောင်းမှာ ၃၀၀ ရဲ့ ၃ ရာခိုင်နှုန်းဖြစ်တဲ့ warmup steps ၉ လှမ်း ထွက်လာပါပြီ။ ဒါတွေအားလုံးက weight ပြင်တဲ့ optimizer step ကို ရေတွက်ထားတာ ဖြစ်ပါတယ်။
     sources:
-      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၉–၄၁
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၉
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=39
     actions:
-      - id: close
+      - id: close-pdf
         type: pdf.close
-        at:
-          scene: start
-      - id: focus
+        at: { scene: start }
+      - id: sel-formula
         type: editor.select
-        at:
-          mark: focus
+        at: { mark: sel-formula }
         target:
           file: main.py
           text: micro * accumulate * gpus
       - id: run
         type: runtime.run
-        at:
-          mark: run
+        at: { mark: run-1 }
         timeoutMs: 15000
-      - id: verify
+      - id: verify-run-1
         type: expect.output
-        at:
-          afterAction: run
-        contains: warmup 9
-      - id: result
+        at: { afterAction: run }
+        contains: warmup_steps 9
+      - id: pt-eb1
         type: console.point
-        at:
-          mark: result
-        target:
-          text: warmup 9
-  - id: practice
-    chapter: ကိုယ်တိုင် ပြောင်းစမ်းပါ
+        at: { mark: pt-eb1 }
+        target: { text: effective_batch 32 }
+      - id: pt-ts1
+        type: console.point
+        at: { mark: pt-ts1 }
+        target: { text: total_steps 300 }
+      - id: pt-ws1
+        type: console.point
+        at: { mark: pt-ws1 }
+        target: { text: warmup_steps 9 }
+
+  - id: code-run2
+    chapter: GPU ၂ လုံး ပြောင်းလိုက်ရင် Schedule ဘယ်လို ပြောင်းသွားမလဲ
     narration: |-
-      ခဏရပ်ပြီး GPU အရေအတွက်ကို ၂ ပြောင်းပါ။ စုတဲ့အကြိမ်ကို မပြောင်းရင် warmup ဘယ်လောက်ကျန်မလဲ။
-      [[mark:answer]] တစ်လှမ်းကို ၆၄ ခု၊ သုံးပတ်မှာ ၁၅၀ လှမ်း၊ အပေါ်ကို လုံးတော့ warmup ၅ လှမ်းပါ။ စက်ထပ်တိုးလိုက်ရုံနဲ့ သင်ကြားမယ့် အစီအစဉ် ပြောင်းသွားနိုင်တယ်။
+      အခု လက်တွေ့မှာ လူတော်တော်များများ မှားတတ်တဲ့ အခြေအနေတစ်ခု စမ်းကြည့်ရအောင်။ GPU ၁ လုံးကနေ ၂ လုံးပါတဲ့ စက်ဆီ ပြောင်း run လိုက်ပြီး၊ ကျန်တဲ့ accumulation ၈ ကို မပြောင်းဘဲ ထားလိုက်တယ် ဆိုပါစို့။
+      [[mark:type-gpus]] ဒီမှာ gpus ကို ၂ လို့ ပြောင်းထည့်လိုက်ပါမယ်။ GPU နှစ်ဆ ဖြစ်သွားတော့ effective batch လည်း နှစ်ဆ ကြီးသွားမှာပါ။ အဲဒီအခါ total steps ၃၀၀ နဲ့ warmup ၉ လှမ်းက ဘယ်လို ပြောင်းသွားမယ် ထင်သလဲ။
+      [[mark:run-2]] Run နှိပ်ပြီး ချက်ချင်း နှိုင်းယှဉ်ကြည့်မယ်။
+      [[mark:pt-eb2]] တွေ့လား၊ effective batch က ၃၂ ကနေ ၆၄ ဖြစ်သွားပါပြီ။
+      [[mark:pt-ts2]] အဲဒီတော့ ၃ epoch စာ total steps က ၃၀၀ ကနေ တစ်ဝက်ဖြစ်တဲ့ ၁၅၀ ပဲ ကျန်တော့တာပါ။
+      [[mark:pt-ws2]] Warmup လည်း ၉ လှမ်းကနေ ၅ လှမ်းပဲ ကျန်တော့ပါတယ်။ ဒါကြောင့် GPU ထပ်တိုးလိုက်ရုံနဲ့ သင်ကြားမယ့် အကြိမ်အရေအတွက် တစ်ဝက် လျော့သွားနိုင်ပြီး၊ effective batch နှစ်ဆ ဖြစ်သွားတဲ့အခါ learning rate နဲ့ save steps ကိုပါ ပြန်ချိန်ညှိပေးရမှာ ဖြစ်ပါတယ်။
     sources:
-      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၉–၄၁
-        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=39
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၀–၄၁
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=41
     actions:
-      - id: expand
+      - id: collapse-for-gpu
         type: runtime.collapseDock
-        at:
-          scene: start
-      - id: change
-        type: editor.select
-        at:
-          afterAction: expand
+        at: { scene: start }
+      - id: type-gpus
+        type: editor.type
+        at: { mark: type-gpus }
         target:
           file: main.py
-          text: 4, 8, 1
+          after: "micro, accumulate, gpus = 4, 8, 1\n"
+        text: "gpus = 2\n"
+        cadence: fast-explainer
+      - id: verify-gpus
+        type: expect.file
+        at: { afterAction: type-gpus }
+        path: main.py
+        contains: "gpus = 2"
+      - id: rerun
+        type: runtime.run
+        at: { mark: run-2 }
+        timeoutMs: 15000
+      - id: verify-run-2
+        type: expect.output
+        at: { afterAction: rerun }
+        contains: warmup_steps 5
+      - id: pt-eb2
+        type: console.point
+        at: { mark: pt-eb2 }
+        target: { text: effective_batch 64 }
+      - id: pt-ts2
+        type: console.point
+        at: { mark: pt-ts2 }
+        target: { text: total_steps 150 }
+      - id: pt-ws2
+        type: console.point
+        at: { mark: pt-ws2 }
+        target: { text: warmup_steps 5 }
+
+  - id: handover-recap
+    chapter: ကိုယ်တိုင် စမ်းကြည့်ပြီး ပြန်ချုပ်မယ်
+    narration: |-
+      ကဲ၊ အခုတော့ ကိုယ်တိုင် ပြင်စမ်းကြည့်ဖို့ အလှည့် ရောက်ပါပြီ။
+      [[mark:sel-try]] သင်ခန်းစာကို ခဏရပ်ပြီး gpus ကို ၂ အတိုင်း ထားရင်း၊ ဒီကြောင်းက accumulate ၈ ကို တစ်ဝက်ဖြစ်တဲ့ ၄ ဆီ လျှော့ပြီး Run နှိပ်ကြည့်ပါ။ အဲဒီလို ပြန်ညှိလိုက်ရင် effective batch နဲ့ total steps က မူလအတိုင်း ပြန်ဖြစ်သွားပြီး ဘာအကျိုးထူး ရမလဲ ကိုယ်တိုင် စစ်ကြည့်ပါနော်။
+      [[mark:show-recap]] ပြန်ချုပ်ရရင်၊ effective batch ဆိုတာ micro batch၊ accumulation နဲ့ GPU အရေအတွက် မြှောက်လဒ် ဖြစ်ပြီး၊ step တစ်လှမ်းဟာ weight update တစ်ကြိမ်ပါ။ VRAM ကို batch၊ sequence length နဲ့ BF ၁၆ က ထိန်းပြီး၊ သင်ယူမှုကို learning rate၊ warmup နဲ့ epochs က ထိန်းပါတယ်။
+      [[mark:pt-next]] အခု step ၁၀၀၊ ၂၀၀၊ ၃၀၀ မှာ checkpoint တွေ သိမ်းတတ်သွားပြီဆိုတော့၊ training loss ဆက်ကျနေတဲ့အခါ ဘယ် checkpoint က တကယ် အကောင်းဆုံးလဲ၊ ဘယ်အချိန်မှာ လေ့ကျင့်တာ ရပ်သင့်လဲ။ နောက်သင်ခန်းစာ ၁၈ မှာ ဆက်ကြည့်ကြပါမယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၉–၄၁
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=41
+    actions:
+      - id: sel-try
+        type: editor.select
+        at: { mark: sel-try }
+        target:
+          file: main.py
+          text: micro, accumulate, gpus = 4, 8, 1
+      - id: show-recap
+        type: slide.show
+        at: { mark: show-recap }
+        slideId: recap
+      - id: pt-takeaway
+        type: slide.point
+        at: { mark: show-recap, offsetMs: 700 }
+        target: { x: 0.45, y: 0.57 }
+      - id: pt-next
+        type: slide.point
+        at: { mark: pt-next }
+        target: { x: 0.25, y: 0.80 }
 checks:
   - type: timing.p95Ms
     max: 300
