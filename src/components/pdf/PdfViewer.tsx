@@ -4,11 +4,10 @@ import type { PDFDocumentProxy, PDFDocumentLoadingTask } from "pdfjs-dist";
 import { PDF_FIT, type PdfDocument, type PdfState, type PdfView } from "../../core/src/pdf";
 import { isImeComposingKey } from "../../utils/keyboardPlatform";
 import { PdfHeader, PdfToolbar } from "./PdfControls";
-import PdfThumbnails from "./PdfThumbnails";
+import { clampPan, framedPan } from "./pdfViewport";
 import { usePdfCanvas } from "./usePdfCanvas";
 import "./pdfViewer.css";
 
-const clamp = (n: number) => Math.max(0, Math.min(1, n));
 const importPdf = () => import("./loadPdf");
 
 function useDocument(source: PdfDocument) {
@@ -45,14 +44,24 @@ export default function PdfViewer({
   pick?: () => void;
   ref: Ref<HTMLDivElement>;
 }) {
-  const { document: source, page, zoom, x, y } = state;
+  const { document: source, page, x } = state;
   const pdf = useDocument(source);
   const area = useRef<HTMLDivElement>(null);
   const drag = useRef<{ left: number; top: number } | null>(null);
   const [expanded, setExpanded] = useState(false);
-  const [thumbnails, setThumbnails] = useState(true);
+  // The next replay cue supersedes the reader's manual zoom or drag.
+  const [manualView, setManualView] = useState<PdfState>();
+  const lesson = !!source.excerpt && state !== manualView;
   const [box, setBox] = useState({ width: 0, height: 0 });
-  const { surface, paint, visible, ready, failed } = usePdfCanvas(pdf ?? null, page, box, zoom);
+  const { surface, paint, visible, ready, failed } = usePdfCanvas(
+    pdf ?? null,
+    page,
+    box,
+    state.zoom,
+    lesson,
+  );
+  const zoom = lesson && visible && paint ? paint.zoom : state.zoom;
+  const y = framedPan(state.y, state.zoom, zoom);
 
   useEffect(() => {
     const observer = new ResizeObserver(([entry]) =>
@@ -62,8 +71,12 @@ export default function PdfViewer({
     return () => observer.disconnect();
   }, []);
 
-  const update = (patch: Partial<PdfView>) => change({ ...state, ...patch });
-  const close = () => update({ isOpen: false });
+  const update = (patch: Partial<PdfView>) => {
+    const next = { ...state, zoom, y, ...patch };
+    if (source.excerpt) setManualView(next);
+    change(next);
+  };
+  const close = () => change({ ...state, isOpen: false });
   const go = (number: number) => {
     if (pdf && Number.isInteger(number) && number > 0 && number <= pdf.numPages && number !== page)
       update({ page: number, ...PDF_FIT });
@@ -78,11 +91,11 @@ export default function PdfViewer({
   const dx = (paint?.width ?? 0) - box.width;
   const dy = (paint?.height ?? 0) - box.height;
   const pan = (left: number, top: number) => {
-    const nextX = dx > 0 ? clamp(left / dx) : x;
-    const nextY = dy > 0 ? clamp(top / dy) : y;
+    const nextX = dx > 0 ? clampPan(left / dx) : x;
+    const nextY = dy > 0 ? clampPan(top / dy) : y;
     if (nextX !== x || nextY !== y) update({ x: nextX, y: nextY });
   };
-  const portrait = !!paint && paint.height > paint.width;
+  const portrait = !paint || paint.height > paint.width;
   const error =
     pdf === null
       ? "Cannot read this PDF. Choose an unencrypted document."
@@ -111,7 +124,7 @@ export default function PdfViewer({
           expanded
             ? undefined
             : {
-                maxWidth: portrait ? "max(50rem, 104cqh)" : "max(52rem, 148cqh)",
+                maxWidth: portrait && state.zoom === 1 ? "max(44rem, 96cqh)" : "max(52rem, 148cqh)",
                 maxHeight: portrait ? "calc(130cqw + 10rem)" : "calc(55cqw + 9rem)",
               }
         }
@@ -169,9 +182,6 @@ export default function PdfViewer({
             default:
               return;
           }
-          // A large jump can unmount the focused thumbnail.
-          if (event.target instanceof Element && event.target.closest("nav"))
-            event.currentTarget.focus({ preventScroll: true });
           event.preventDefault();
         }}
       >
@@ -186,82 +196,72 @@ export default function PdfViewer({
         <span className="sr-only" aria-live="polite">
           {pdf && `Page ${page} of ${pdf.numPages}, ${Math.round(zoom * 100)}%`}
         </span>
-        <div className="flex min-h-0 flex-1">
-          {thumbnails && pdf && pdf.numPages > 1 && (
-            <PdfThumbnails pdf={pdf} page={page} portrait={portrait} go={go} />
-          )}
-          <div className="pdf-stage flex min-w-0 flex-1 flex-col bg-[radial-gradient(ellipse_at_top,#303542,#20232d_80%)] gap-3 pb-3 @lg:gap-4 @lg:pb-4">
+        <div className="pdf-stage flex min-h-0 flex-1 flex-col bg-[radial-gradient(ellipse_at_top,#303542,#20232d_80%)] gap-3 pb-3 @lg:gap-4 @lg:pb-4">
+          <div
+            className={`relative min-h-0 flex-1 touch-none overflow-hidden select-none ${zoom > 1 ? "cursor-grab active:cursor-grabbing" : ""}`}
+            onPointerDown={(event) => {
+              if (zoom <= 1 || !event.isPrimary || event.button !== 0) return;
+              event.currentTarget.setPointerCapture(event.pointerId);
+              drag.current = { left: event.clientX + x * dx, top: event.clientY + y * dy };
+            }}
+            onPointerMove={(event) => {
+              if (drag.current && event.isPrimary && zoom > 1)
+                pan(drag.current.left - event.clientX, drag.current.top - event.clientY);
+            }}
+            onLostPointerCapture={() => {
+              drag.current = null;
+            }}
+            onWheel={(event) => {
+              if (zoom > 1 && !event.ctrlKey) pan(x * dx + event.deltaX, y * dy + event.deltaY);
+            }}
+          >
             <div
-              className={`relative min-h-0 flex-1 touch-none overflow-hidden select-none ${zoom > 1 ? "cursor-grab active:cursor-grabbing" : ""}`}
-              onPointerDown={(event) => {
-                if (zoom <= 1 || !event.isPrimary || event.button !== 0) return;
-                event.currentTarget.setPointerCapture(event.pointerId);
-                drag.current = { left: event.clientX + x * dx, top: event.clientY + y * dy };
-              }}
-              onPointerMove={(event) => {
-                if (drag.current && event.isPrimary && zoom > 1)
-                  pan(drag.current.left - event.clientX, drag.current.top - event.clientY);
-              }}
-              onLostPointerCapture={() => {
-                drag.current = null;
-              }}
-              onWheel={(event) => {
-                if (zoom > 1 && !event.ctrlKey) pan(x * dx + event.deltaX, y * dy + event.deltaY);
-              }}
+              ref={area}
+              className="pdf-sheet absolute inset-x-3 top-3 bottom-0 @lg:inset-x-5 @lg:top-5 @3xl:inset-x-6 @3xl:top-6"
             >
               <div
-                ref={area}
-                className="pdf-sheet absolute inset-x-3 top-3 bottom-0 @lg:inset-x-5 @lg:top-5 @3xl:inset-x-6 @3xl:top-6"
-              >
-                <div
-                  ref={surface}
-                  hidden={!visible}
-                  className="w-fit rounded-[3px] shadow-[0_6px_22px_rgba(0,0,0,0.35)] [&>canvas]:rounded-[inherit]"
-                  role="img"
-                  aria-label={`${source.name} · Page ${paint?.page ?? page}`}
-                  aria-busy={!ready}
-                  data-pdf-page={ready ? page : undefined}
-                  data-pdf-zoom={ready ? zoom : undefined}
-                  style={{
-                    transform: `translate(${Math.round(-dx * (dx > 0 ? x : 0.5))}px,${Math.round(-dy * (dy > 0 ? y : 0.5))}px)`,
-                  }}
-                />
-              </div>
-              {error ? (
-                <div
-                  role="alert"
-                  className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-5 text-center text-sm text-slate-200"
-                >
-                  <FileWarning size={28} className="text-rose-300" aria-hidden="true" />
-                  {error}
-                </div>
-              ) : (
-                !visible && (
-                  <div
-                    role="status"
-                    className="absolute inset-0 flex items-center justify-center gap-2 text-sm text-slate-300"
-                  >
-                    <LoaderCircle
-                      className="motion-safe:animate-spin"
-                      size={18}
-                      aria-hidden="true"
-                    />
-                    Loading PDF…
-                  </div>
-                )
-              )}
+                ref={surface}
+                hidden={!visible}
+                className="w-fit rounded-[3px] shadow-[0_6px_22px_rgba(0,0,0,0.35)] transition-none [&>canvas]:rounded-[inherit]"
+                role="img"
+                aria-label={`${source.name} · Page ${paint?.page ?? page}`}
+                aria-busy={!ready}
+                data-pdf-page={ready ? page : undefined}
+                data-pdf-zoom={ready ? state.zoom : undefined}
+                data-pdf-pan={ready ? `${state.x},${state.y}` : undefined}
+                style={{
+                  transform: `translate(${Math.round(-dx * (dx > 0 ? x : 0.5))}px,${Math.round(-dy * (dy > 0 ? y : 0.5))}px)`,
+                }}
+              />
             </div>
-            <PdfToolbar
-              page={page}
-              total={pdf?.numPages}
-              zoom={zoom}
-              go={go}
-              zoomBy={zoomBy}
-              fit={fit}
-              thumbnails={thumbnails}
-              toggleThumbnails={() => setThumbnails(!thumbnails)}
-            />
+            {error ? (
+              <div
+                role="alert"
+                className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-5 text-center text-sm text-slate-200"
+              >
+                <FileWarning size={28} className="text-rose-300" aria-hidden="true" />
+                {error}
+              </div>
+            ) : (
+              !visible && (
+                <div
+                  role="status"
+                  className="absolute inset-0 flex items-center justify-center gap-2 text-sm text-slate-300"
+                >
+                  <LoaderCircle className="motion-safe:animate-spin" size={18} aria-hidden="true" />
+                  Loading PDF…
+                </div>
+              )
+            )}
           </div>
+          <PdfToolbar
+            page={page}
+            total={pdf?.numPages}
+            zoom={zoom}
+            go={go}
+            zoomBy={zoomBy}
+            fit={fit}
+          />
         </div>
       </div>
     </div>

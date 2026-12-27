@@ -14,10 +14,13 @@ export function pdfCommands(
       if (!actor || !source) throw new StudioActionError("No PDF pinned for this lesson");
       pointer.hide();
       actor.send({ type: "PDF_VIEW", state: { document: source, isOpen: true, page, zoom, x, y } });
-      await waitUntil(
-        () => !!document.querySelector(`[data-pdf-page="${page}"][data-pdf-zoom="${zoom}"] canvas`),
-        { timeoutMs: 8000, signal, description: `PDF page ${page} to paint` },
-      );
+      // Consecutive cues can move within the same page at the same zoom.
+      const view = `[data-pdf-page="${page}"][data-pdf-zoom="${zoom}"][data-pdf-pan="${x},${y}"]`;
+      await waitUntil(() => !!document.querySelector(`${view} canvas`), {
+        timeoutMs: 8000,
+        signal,
+        description: `PDF page ${page} to paint`,
+      });
       return { page, zoom, x, y };
     },
     async closePdf() {

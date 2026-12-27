@@ -891,6 +891,10 @@ view. Its `zoom` goes from 1 (fit) to 4 and `x` and `y` position the view
 along each axis of overflow from 0 (left or top) to 1 (right or bottom).
 Both default to 0.5. For example, use
 `{ id: focus, type: pdf.show, at: { mark: proof }, page: 2, zoom: 2, y: 0 }`.
+For portrait excerpts selected with `pages`, the viewer keeps the full page
+width visible and adds context above and below the requested passage. Use
+`y` to frame the passage. The zoom shown to the reader can be lower than
+the scripted zoom, especially on narrow screens. Readers can zoom in manually.
 Close slides and the board first. Use `pdf.show` again to turn a page or
 change the view, then `pdf.close`. Learners can download every page included in the recording.
 

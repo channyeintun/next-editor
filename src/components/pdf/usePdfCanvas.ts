@@ -1,26 +1,30 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { PDFDocumentProxy, RenderTask } from "pdfjs-dist";
-
-interface Size {
-  width: number;
-  height: number;
-}
+import { pageScale, type PdfSize } from "./pdfViewport";
 
 /** Keep the previous sheet of this document visible until the next frame is painted. */
-export function usePdfCanvas(pdf: PDFDocumentProxy | null, page: number, box: Size, zoom = 1) {
+export function usePdfCanvas(
+  pdf: PDFDocumentProxy | null,
+  page: number,
+  box: PdfSize,
+  requestedZoom: number,
+  lesson: boolean,
+) {
   const surface = useRef<HTMLDivElement>(null);
   const [paint, setPaint] = useState<{
     pdf: PDFDocumentProxy;
     page: number;
     zoom: number;
-    box: Size;
+    requestedZoom: number;
+    lesson: boolean;
+    box: PdfSize;
+    canvas: HTMLCanvasElement;
     width: number;
     height: number;
   }>();
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    const container = surface.current!;
     let task: RenderTask | undefined;
     let current = true;
     setFailed(false);
@@ -30,7 +34,7 @@ export function usePdfCanvas(pdf: PDFDocumentProxy | null, page: number, box: Si
       .then(async (sheet) => {
         if (!current) return;
         const base = sheet.getViewport({ scale: 1 });
-        const scale = zoom * Math.min(box.width / base.width, box.height / base.height);
+        const { scale, zoom } = pageScale(base, box, requestedZoom, lesson);
         const width = base.width * scale;
         const height = base.height * scale;
         // Bound the backing store on high DPI displays. Panning only changes CSS.
@@ -47,8 +51,7 @@ export function usePdfCanvas(pdf: PDFDocumentProxy | null, page: number, box: Si
         task = sheet.render({ canvas, viewport });
         await task.promise;
         if (!current) return;
-        container.replaceChildren(canvas);
-        setPaint({ width, height, page, pdf, zoom, box });
+        setPaint({ canvas, width, height, page, pdf, zoom, requestedZoom, lesson, box });
       })
       .catch(() => {
         if (current) setFailed(true);
@@ -57,9 +60,19 @@ export function usePdfCanvas(pdf: PDFDocumentProxy | null, page: number, box: Si
       current = false;
       task?.cancel();
     };
-  }, [pdf, page, zoom, box]);
+  }, [pdf, page, requestedZoom, lesson, box]);
+
+  // Swap the bitmap in the same commit as its size and pan.
+  useLayoutEffect(() => {
+    if (paint) surface.current!.replaceChildren(paint.canvas);
+  }, [paint]);
 
   const visible = paint && paint.pdf === pdf && !failed;
-  const ready = visible && paint.page === page && paint.zoom === zoom && paint.box === box;
+  const ready =
+    visible &&
+    paint.page === page &&
+    paint.requestedZoom === requestedZoom &&
+    paint.lesson === lesson &&
+    paint.box === box;
   return { surface, paint, visible, ready, failed };
 }

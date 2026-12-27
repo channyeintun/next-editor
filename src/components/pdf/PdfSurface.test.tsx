@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { StrictMode } from "react";
 import { afterEach, beforeEach, expect, it, vi } from "vite-plus/test";
 import { NextEditorActorContext } from "../../contexts/NextEditorActorContext";
@@ -140,10 +140,43 @@ it("keeps playback focus and read-only permissions while following a lesson's pa
   expect(button("Download PDF")).toBeEnabled();
   show({ ...book, page: 145, zoom: 2 });
   await painted(145, 2);
-  expect(button("Go to page 145")).toHaveAttribute("aria-current", "page");
-  expect(within(screen.getByRole("navigation")).getAllByRole("button").length).toBeLessThan(10);
+  expect(screen.getByLabelText("Page number")).toHaveValue(145);
   show({ ...book, isOpen: false });
   expect(play).toHaveFocus();
+});
+
+it("frames an excerpt without rewriting its cue and releases the zoom limit for the reader", async () => {
+  const { show, state } = mount(false);
+  const cue: PdfState = {
+    ...book,
+    document: { ...book.document, excerpt: { sha256: "a".repeat(64), pages: [49, 51] } },
+    zoom: 2.5,
+    y: 0.19,
+  };
+  show(cue);
+  await painted(1, 2.5);
+  expect(state()).toBe(cue);
+  expect(screen.getByText("208%")).toBeInTheDocument();
+  const sheet = screen.getByRole("img");
+  const original = sheet.style.transform;
+  show({ ...cue, y: 0.8 });
+  expect(sheet).toHaveAttribute("data-pdf-pan", "0.5,0.8");
+  expect(sheet.style.transform).not.toBe(original);
+
+  fireEvent.click(button("Zoom in"));
+  await painted(1, state()!.zoom);
+  expect(screen.getByText("233%")).toBeInTheDocument();
+  fireEvent.click(button("Zoom in"));
+  await painted(1, state()!.zoom);
+  expect(parseFloat(sheet.querySelector("canvas")!.style.width)).toBeGreaterThan(800);
+
+  show(cue);
+  await painted(1, 2.5);
+  expect(sheet.style.transform).toBe(original);
+  expect(screen.getByText("208%")).toBeInTheDocument();
+  fireEvent.click(button("Fit page"));
+  await painted(1);
+  expect(state()).toMatchObject(PDF_FIT);
 });
 
 it("keeps display preferences local and writes page jumps, zoom and pan through the PDF track", async () => {
@@ -153,12 +186,10 @@ it("keeps display preferences local and writes page jumps, zoom and pan through 
   const original = state();
   fireEvent.click(button("Maximize PDF"));
   expect(button("Maximize PDF")).toHaveAttribute("aria-pressed", "true");
-  fireEvent.click(button("Page thumbnails"));
   expect(screen.queryByRole("navigation")).toBeNull();
-  fireEvent.click(button("Page thumbnails"));
   expect(state()).toBe(original);
 
-  fireEvent.click(button("Go to page 2"));
+  fireEvent.click(button("Next page"));
   await painted(2);
   fireEvent.click(button("Zoom in"));
   await painted(2, 1.25);
@@ -173,7 +204,6 @@ it("keeps display preferences local and writes page jumps, zoom and pan through 
   await painted(920);
   expect(state()).toMatchObject({ page: 920, ...PDF_FIT });
   expect(button("Next page")).toBeDisabled();
-  expect(button("Go to page 920")).toHaveAttribute("aria-current", "page");
 });
 
 it("allows recovery from an unreadable file without showing its predecessor", async () => {

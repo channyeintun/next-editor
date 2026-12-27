@@ -7,7 +7,6 @@ import {
   Maximize2,
   Minimize2,
   Minus,
-  PanelLeft,
   Plus,
   Scan,
   X,
@@ -120,8 +119,6 @@ export function PdfToolbar({
   go,
   zoomBy,
   fit,
-  thumbnails,
-  toggleThumbnails,
 }: {
   page: number;
   total?: number;
@@ -129,8 +126,6 @@ export function PdfToolbar({
   go: (page: number) => void;
   zoomBy: (direction: number) => void;
   fit: () => void;
-  thumbnails: boolean;
-  toggleThumbnails: () => void;
 }) {
   return (
     <div
@@ -138,20 +133,6 @@ export function PdfToolbar({
       aria-label="PDF controls"
       className="pdf-toolbar flex shrink-0 items-center self-center rounded-2xl border border-white/12 bg-[#191c25] p-1 text-[13px] tabular-nums shadow-[0_6px_18px_-6px_rgba(0,0,0,0.55)] @md:gap-1 @md:px-2"
     >
-      {total && total > 1 && (
-        <div className="pdf-toggle hidden items-center @2xl:flex">
-          <Control
-            aria-label="Page thumbnails"
-            aria-pressed={thumbnails}
-            title={thumbnails ? "Hide thumbnails" : "Show thumbnails"}
-            onClick={toggleThumbnails}
-            className="size-9 aria-pressed:bg-indigo-400/15 aria-pressed:text-indigo-300"
-          >
-            <PanelLeft size={17} aria-hidden="true" />
-          </Control>
-          <span className="ml-3 mr-1 h-5 w-px bg-white/12" />
-        </div>
-      )}
       <Control
         aria-label="Previous page"
         title={zoom > 1 ? "Previous page (Page Up)" : "Previous page (←)"}

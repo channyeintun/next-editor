@@ -16,8 +16,6 @@
 
 /* Short landscape readers have room for a single row of controls. */
 @container pdf (height < 28rem) and (width >= 44rem) {
-  .pdf-rail,
-  .pdf-toggle,
   .pdf-header span {
     display: none;
   }
