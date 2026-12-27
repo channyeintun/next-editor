@@ -2,8 +2,8 @@ import { Hono } from "hono";
 import type { Context } from "hono";
 import type { Env } from "../env";
 import {
-  isPublishedScriptId,
-  PUBLISHED_SCRIPT_CONTENT_TYPE,
+  isPublishedObjectId,
+  publishedObjectContentType,
   PUBLISHED_SCRIPT_INDEX_CONTENT_TYPE,
   PUBLISHED_SCRIPT_INDEX_CACHE_CONTROL,
   PUBLISHED_SCRIPT_INDEX_KEY,
@@ -19,7 +19,7 @@ import {
 // keys and shapes). Public, like /studio itself: a script is the same text as
 // the YAML in the repository.
 //
-// The bytes are stored and served as plain text. Cloudflare compresses text
+// Scripts are plain text and pinned PDF objects are binary. Cloudflare compresses text
 // for browsers on its own, and the studio hashes the decoded bytes either way,
 // so there is no stored encoding to honour and no client to refuse.
 //
@@ -82,11 +82,11 @@ studioScriptsRoute.get("/index", (c) =>
 studioScriptsRoute.get("/objects/:id{.+}", (c) => {
   const id = c.req.param("id");
   // Checked before the bucket is touched: only a well-formed id becomes a key.
-  if (!isPublishedScriptId(id)) return notFound(c);
+  if (!isPublishedObjectId(id)) return notFound(c);
   return serveObject(
     c,
     publishedScriptObjectKey(id),
-    PUBLISHED_SCRIPT_CONTENT_TYPE,
+    publishedObjectContentType(id),
     PUBLISHED_SCRIPT_OBJECT_CACHE_CONTROL,
   );
 });

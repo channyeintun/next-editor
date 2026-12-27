@@ -75,3 +75,20 @@ it("compiles PDF actions and checks both the document bytes and the exact views"
   document.bytes[7] = 48;
   expect(pdfMatchesPlan(plan, recording)).toBe(false);
 });
+
+it("pins shared PDFs by digest with a local filename and ordered, one-based range", () => {
+  const shared = { asset: "handout.pdf", sha256: "a".repeat(64), pages: [13, 15] };
+  const parse = (pdf: unknown) =>
+    parseLessonScript({ ...source, lesson: { ...source.lesson, pdf } });
+  expect(parse(shared).lesson.pdf).toEqual(shared);
+  for (const invalid of [
+    { asset: "../book.pdf" },
+    { asset: "https://example.org/file.pdf" },
+    { pages: [3, 2] },
+    { pages: [0, 1] },
+    { sha256: "wrong" },
+    { base64: "YWJj" },
+  ]) {
+    expect(() => parse({ ...shared, ...invalid })).toThrow(/lesson[.]pdf/);
+  }
+});

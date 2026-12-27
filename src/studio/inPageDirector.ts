@@ -1,3 +1,5 @@
+import { prepareScriptPdf } from "./pdfRender";
+import type { PdfDocument } from "../core/src/pdf";
 import { fetchPublishedDeck } from "../googleSlides/fetchPublishedDeck";
 import { sha256Hex, sha256HexOfJson } from "./hash";
 import type { StudioNarrationProvider } from "./narrationLanguage";
@@ -59,6 +61,7 @@ export interface BuiltNarration {
 }
 
 export interface InPageDirectorResult {
+  pdfSource?: PdfDocument;
   plan: StudioPlan;
   narration: BuiltNarration;
   dialogCount: number;
@@ -378,6 +381,7 @@ export async function synthesizeNarrationAhead(
     return { outcome: "cache-unavailable", reason: "Cache storage is not available in this page" };
   }
   const { onPhase } = options;
+  if (script.lesson.pdf) await prepareScriptPdf(script);
   const narration = scriptNarrationOf(script, options);
   const { provider, dialogs } = narration;
 
@@ -468,6 +472,7 @@ export async function buildPlanFromScript(
   options: InPageDirectorOptions = {},
 ): Promise<InPageDirectorResult> {
   const { onPhase, audioVerifier } = options;
+  const pdfSource = script.lesson.pdf ? await prepareScriptPdf(script) : undefined;
   const narration = scriptNarrationOf(script, options);
   const { provider, extracted, dialogs, lexicon } = narration;
 
@@ -677,6 +682,7 @@ export async function buildPlanFromScript(
 
   return {
     plan,
+    ...(pdfSource ? { pdfSource } : {}),
     narration: {
       blob: new Blob([stitched], { type: provider.mimeType }),
       bytes: stitched,

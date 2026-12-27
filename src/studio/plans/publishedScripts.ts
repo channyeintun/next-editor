@@ -52,6 +52,22 @@ export function isPublishedScriptId(value: unknown): value is string {
   return typeof value === "string" && PUBLISHED_SCRIPT_ID.test(value);
 }
 
+export function pdfObjectId(digest: string): string {
+  return digest + ".pdf";
+}
+
+export function isPublishedObjectId(id: string): boolean {
+  return isPublishedScriptId(id.endsWith(".pdf") ? id.slice(0, -4) : id);
+}
+
+export function publishedObjectContentType(id: string): string {
+  return id.endsWith(".pdf") ? "application/pdf" : PUBLISHED_SCRIPT_CONTENT_TYPE;
+}
+
+export function publishedObjectIds(entry: PublishedScriptEntry): string[] {
+  return entry.pdf ? [pdfObjectId(entry.pdf), entry.id] : [entry.id];
+}
+
 export function publishedScriptObjectPath(id: string): string {
   return `${PUBLISHED_SCRIPT_OBJECTS_PATH}${id}`;
 }
@@ -60,7 +76,7 @@ export function publishedScriptObjectPath(id: string): string {
 export function publishedScriptIdOfPath(pathname: string): string | null {
   if (!pathname.startsWith(PUBLISHED_SCRIPT_OBJECTS_PATH)) return null;
   const id = pathname.slice(PUBLISHED_SCRIPT_OBJECTS_PATH.length);
-  return isPublishedScriptId(id) ? id : null;
+  return isPublishedObjectId(id) ? id : null;
 }
 
 export function publishedScriptObjectKey(id: string): string {
@@ -73,6 +89,8 @@ export const PUBLISHED_SCRIPT_INDEX_VERSION = 1;
 export interface PublishedScriptEntry {
   /** The script's id, and so the object that holds it. */
   id: string;
+  /** Content address of the shared PDF this script pins, if any. */
+  pdf?: string;
   /** The size of the YAML in bytes. */
   bytes: number;
   /** `lesson.title`. */
@@ -108,7 +126,8 @@ function entryOf(slug: string, value: unknown): PublishedScriptEntry {
     throw new Error(`The lesson index is not valid: "${slug}" ${what}`);
   };
   if (!isRecord(value)) return fail("is not an entry");
-  const { id, bytes, title, locale, runtimeMode } = value;
+  const { id, bytes, title, locale, runtimeMode, pdf } = value;
+  if (pdf !== undefined && !isPublishedScriptId(pdf)) return fail("has an invalid PDF id");
   if (!isPublishedScriptId(id)) return fail("has no script id");
   if (typeof bytes !== "number" || !Number.isSafeInteger(bytes) || bytes < 0) {
     return fail("has no size");
@@ -116,7 +135,7 @@ function entryOf(slug: string, value: unknown): PublishedScriptEntry {
   if (typeof title !== "string" || title === "") return fail("has no title");
   if (typeof locale !== "string" || locale === "") return fail("has no locale");
   if (runtimeMode !== "live" && runtimeMode !== "fixture") return fail("has no runtime mode");
-  return { id, bytes, title, locale, runtimeMode };
+  return { id, bytes, title, locale, runtimeMode, ...(pdf ? { pdf } : {}) };
 }
 
 /** Check a decoded index and rebuild it with a null-prototype `lessons` record. Throws on anything else. */
@@ -148,8 +167,8 @@ export function parsePublishedScriptIndex(value: unknown): PublishedScriptIndex 
 export function encodePublishedScriptIndex(index: PublishedScriptIndex): string {
   const lessons: Record<string, PublishedScriptEntry> = {};
   for (const slug of Object.keys(index.lessons).sort()) {
-    const { id, bytes, title, locale, runtimeMode } = index.lessons[slug];
-    lessons[slug] = { id, bytes, title, locale, runtimeMode };
+    const { id, bytes, title, locale, runtimeMode, pdf } = index.lessons[slug];
+    lessons[slug] = { id, bytes, title, locale, runtimeMode, pdf };
   }
   return `${JSON.stringify({ version: index.version, source: index.source, lessons })}\n`;
 }

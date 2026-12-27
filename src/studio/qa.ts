@@ -1,3 +1,4 @@
+import type { PdfDocument } from "../core/src/pdf";
 import { usesPdf } from "./pdf";
 import { pdfMatchesPlan } from "./pdfRender";
 import type { Recording, RecordingTrackKind } from "../core/src";
@@ -61,6 +62,7 @@ function checkEventTrack(
 }
 
 export interface ArtifactCheckInput {
+  pdfSource?: PdfDocument;
   recording: Recording;
   /** The encoded `.ne` stream, decoded again to prove the artifact round-trips. */
   neBytes: Uint8Array;
@@ -89,6 +91,7 @@ export async function runArtifactChecks({
   neBytes,
   plan,
   capturePreviewScreenshot,
+  pdfSource,
   capture,
 }: ArtifactCheckInput): Promise<ArtifactCheckOutput> {
   const results: StudioCheckResult[] = [];
@@ -190,7 +193,7 @@ export async function runArtifactChecks({
       results,
       true,
     );
-    const ok = pdfMatchesPlan(plan, artifactRecording);
+    const ok = pdfMatchesPlan(plan, artifactRecording, pdfSource);
     results.push({
       id: "pdf.views",
       ok,

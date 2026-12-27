@@ -40,6 +40,9 @@ export async function publishedScriptFileOf(bytes: Uint8Array): Promise<Publishe
     entry: {
       id: await publishedScriptIdOf(bytes),
       bytes: bytes.byteLength,
+      ...(script.lesson.pdf && "asset" in script.lesson.pdf
+        ? { pdf: script.lesson.pdf.sha256 }
+        : {}),
       title: script.lesson.title,
       locale: script.lesson.locale,
       runtimeMode: defaultRuntimeModeOf(script.runtime),

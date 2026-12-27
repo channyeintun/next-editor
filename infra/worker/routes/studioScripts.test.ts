@@ -176,3 +176,19 @@ describe("studioScriptsRoute other paths", () => {
     expect(get).not.toHaveBeenCalled();
   });
 });
+
+it("serves shared PDF objects as immutable binary and rejects arbitrary paths", async () => {
+  const name = ID + ".pdf";
+  const { env, get } = bucketOf({
+    [publishedScriptObjectKey(name)]: { text: "%PDF-1.7", etag: '"pdf"' },
+  });
+  const fetchObject = (id: string) =>
+    studioScriptsRoute.request(request("/objects/" + id), undefined, env);
+  const item = await fetchObject(name);
+  expect(item.headers.get("content-type")).toBe("application/pdf");
+  expect(item.headers.get("cache-control")).toContain("immutable");
+  expect(await item.text()).toBe("%PDF-1.7");
+  expect((await fetchObject("unknown.pdf")).status).toBe(404);
+  expect((await fetchObject(ID + ".pdf.html")).status).toBe(404);
+  expect(get).toHaveBeenCalledTimes(1);
+});

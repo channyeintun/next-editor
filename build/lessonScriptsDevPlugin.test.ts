@@ -216,3 +216,36 @@ describe("the dev server's lesson scripts", () => {
     expect(answer.body.byteLength).toBe(0);
   });
 });
+
+it("serves a referenced worksheet by digest and leaves out lessons with stale pins", async () => {
+  const bytes = Buffer.from("%PDF-1.5\nworkbook");
+  const digest = sha256(bytes);
+  const script = join(dir, "go-swap.yaml");
+  writeFileSync(
+    script,
+    readFileSync(script, "utf8").replace(
+      "\nlesson:\n",
+      `\nlesson:\n  pdf: {asset: book.pdf, sha256: ${digest}, pages: [2, 4]}\n`,
+    ),
+  );
+  const path = join(dir, "book.pdf");
+  writeFileSync(path, bytes);
+  const middleware = createLessonScriptsMiddleware(dir, (warning) => warnings.push(warning));
+  const index = async () =>
+    parsePublishedScriptIndex(
+      JSON.parse((await ask(middleware, "/api/studio/scripts/index")).body.toString()),
+    );
+  expect((await index()).lessons["go-swap"].pdf).toBe(digest);
+  const url = "/api/studio/scripts/objects/" + digest + ".pdf";
+  const object = await ask(middleware, url);
+  expect(object.headers["content-type"]).toBe("application/pdf");
+  expect(object.body.equals(bytes)).toBe(true);
+  writeFileSync(path, "%PDF-1.6\nchanged");
+  middleware.invalidate();
+  expect((await index()).lessons["go-swap"]).toBeUndefined();
+  expect((await ask(middleware, url)).status).toBe(404);
+  expect(warnings[0]).toContain("hash mismatch");
+  rmSync(path);
+  middleware.invalidate();
+  expect((await index()).lessons["go-swap"]).toBeUndefined();
+});

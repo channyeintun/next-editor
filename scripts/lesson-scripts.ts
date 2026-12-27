@@ -60,7 +60,8 @@ import {
   publishedScriptFileOf,
 } from "../src/studio/plans/publishedScriptEntry.ts";
 import {
-  PUBLISHED_SCRIPT_CONTENT_TYPE,
+  publishedObjectContentType,
+  publishedObjectIds,
   PUBLISHED_SCRIPT_INDEX_CONTENT_TYPE,
   PUBLISHED_SCRIPT_INDEX_KEY,
   PUBLISHED_SCRIPT_INDEX_VERSION,
@@ -72,6 +73,7 @@ import type {
   PublishedScriptEntry,
   PublishedScriptIndex,
 } from "../src/studio/plans/publishedScripts.ts";
+import { collectSharedPdfs } from "../src/studio/plans/sharedPdfs.ts";
 import { lessonScriptsDir } from "./lessonScriptsDir.ts";
 import { bucketName as bucket } from "../infra/cloudflare.config.ts";
 import {
@@ -131,7 +133,7 @@ function scriptsCheckout(): ScriptsCheckout {
   return { top, prefix };
 }
 
-/** Every `*.yaml` in the scripts folder at HEAD: its file name and its bytes. */
+/** Every YAML and PDF in the scripts folder at HEAD: its file name and its bytes. */
 function headScripts(checkout: ScriptsCheckout): { name: string; bytes: Uint8Array }[] {
   const listing = git(checkout.top, ["ls-tree", "-z", "HEAD", "--", checkout.prefix || "."])
     .toString()
@@ -142,7 +144,9 @@ function headScripts(checkout: ScriptsCheckout): { name: string; bytes: Uint8Arr
       const [, type, object] = meta.split(" ");
       return { type, object, name: path.slice(checkout.prefix.length) };
     })
-    .filter((item) => item.type === "blob" && item.name.endsWith(".yaml"))
+    .filter(
+      (item) => item.type === "blob" && (item.name.endsWith(".yaml") || item.name.endsWith(".pdf")),
+    )
     .sort((a, b) => (a.name < b.name ? -1 : 1));
   // One git process for every blob: the blobs ls-tree named at HEAD, so these
   // are HEAD's bytes, as `git show HEAD:<file>` gives them.
@@ -180,7 +184,10 @@ async function headIndex(
   const lessons = Object.create(null) as Record<string, PublishedScriptEntry>;
   const failures: string[] = [];
   const bytesOf = new Map<string, Uint8Array>();
-  for (const { name, bytes } of headScripts(checkout)) {
+  const files = new Map(headScripts(checkout).map(({ name, bytes }) => [name, bytes]));
+  const pdfs = collectSharedPdfs(bytesOf, (name) => files.get(name));
+  for (const [name, bytes] of files) {
+    if (!name.endsWith(".yaml")) continue;
     const slugFromName = lessonSlugOfFileName(name);
     if (course && !matchesCourse(slugFromName ?? name, course)) continue;
     const file = `${checkout.prefix}${name}`;
@@ -191,6 +198,8 @@ async function headIndex(
         failures.push(`${file}: ${problem}`);
         continue;
       }
+      const pdf = script.lesson.pdf;
+      if (pdf && "asset" in pdf) await pdfs(pdf.asset, pdf.sha256);
       lessons[slugFromName!] = entry;
       bytesOf.set(entry.id, bytes);
     } catch (error) {
@@ -216,7 +225,7 @@ function workingTreeChanges(checkout: ScriptsCheckout): string[] {
   ])
     .toString()
     .split("\0")
-    .filter((line) => line.length > 3 && line.endsWith(".yaml"))
+    .filter((line) => line.length > 3 && /\.(yaml|pdf)$/.test(line))
     .map((line) => `${line.slice(0, 2)} ${line.slice(3)}`);
 }
 
@@ -508,7 +517,7 @@ async function publish(args: string[]): Promise<number> {
           destination,
           publishedScriptObjectKey(id),
           file,
-          PUBLISHED_SCRIPT_CONTENT_TYPE,
+          publishedObjectContentType(id),
         ),
       };
     });
@@ -586,9 +595,9 @@ async function clean(args: string[]): Promise<number> {
     return 0;
   }
 
-  const remainingIds = new Set(Object.values(remainingLessons).map((entry) => entry.id));
+  const remainingIds = new Set(Object.values(remainingLessons).flatMap(publishedObjectIds));
   const idsToDelete = [
-    ...new Set(removedEntries.map((entry) => entry.id).filter((id) => !remainingIds.has(id))),
+    ...new Set(removedEntries.flatMap(publishedObjectIds).filter((id) => !remainingIds.has(id))),
   ].sort();
   const deleteEntireIndex = Object.keys(remainingLessons).length === 0;
 

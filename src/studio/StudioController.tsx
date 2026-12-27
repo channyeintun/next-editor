@@ -833,6 +833,7 @@ export default function StudioController() {
         {
           startedAt,
           narration: built.narration,
+          pdfSource: built.pdfSource,
           screenStream: acquiredScreenStream,
           speed: options.speed ?? (options.ownLaunch ? checkboxSpeed : requestedSpeed),
         },

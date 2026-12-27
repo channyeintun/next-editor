@@ -2,6 +2,8 @@
 export interface PdfDocument {
   name: string;
   bytes: Uint8Array;
+  /** Stable content address and inclusive range for extracts with generated PDF metadata. */
+  excerpt?: { sha256: string; pages: [number, number] };
 }
 
 export interface PdfView {

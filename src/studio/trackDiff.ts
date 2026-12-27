@@ -871,7 +871,11 @@ export function diffRecordings(
       (recording) =>
         (recording.pdfEvents ?? []).map(({ timestamp, document, ...view }) => ({
           timesMs: [timestamp],
-          key: canonicalJson({ ...view, name: document?.name, bytes: document?.bytes.length }),
+          key: canonicalJson({
+            ...view,
+            name: document?.name,
+            source: document?.excerpt ?? document?.bytes.length,
+          }),
           description: view.isOpen ? `PDF page ${view.page}` : "PDF closed",
         })),
     ],

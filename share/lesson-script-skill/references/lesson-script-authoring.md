@@ -790,16 +790,38 @@ checkpoints, and authored interactions rather than timestamps.
 
 ### PDF handouts
 
-Pin one unencrypted PDF (up to 16 MiB) as `lesson.pdf` with a `name` such as
-`worksheet.pdf` and a `base64` string containing the entire file, without
-a data URL prefix. Use a one-based `page`. Each `pdf.show` sets a complete
+To share a workbook across lessons, put the unencrypted PDF (up to 16 MiB)
+beside the YAML files in the scripts folder. Use a simple filename ending in
+`.pdf` and pin its lowercase SHA-256 digest from `shasum -a 256 book.pdf`.
+
+```yaml
+lesson:
+  pdf:
+    asset: book.pdf
+    sha256: "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    pages: [13, 15]
+```
+
+Replace the example digest with the file's actual digest. The optional
+`pages` range is inclusive. In this example Studio extracts pages 13 through
+15, and `pdf.show` page 1 means workbook page 13. Only that excerpt is
+embedded in the offline recording. Omitting `pages` includes the entire file.
+Use a distributable workbook. The source PDF is public when published.
+
+Commit the PDF with the scripts that reference it. Studio's dev server and
+`lesson-scripts.ts publish` verify the digest and share one immutable object
+across all lessons using it. Changing the workbook requires updating its digest
+in each referencing lesson. Importing a YAML with an asset requires that
+object on the Studio server. A standalone import can instead pin `name` and
+`base64` with no data URL prefix.
+
+Use a one-based `page`. Each `pdf.show` sets a complete
 view. Its `zoom` goes from 1 (fit) to 4 and `x` and `y` position the view
 along each axis of overflow from 0 (left or top) to 1 (right or bottom).
 Both default to 0.5. For example, use
 `{ id: focus, type: pdf.show, at: { mark: proof }, page: 2, zoom: 2, y: 0 }`.
 Close slides and the board first. Use `pdf.show` again to turn a page or
-change the view, then `pdf.close`. A recording includes the whole file,
-including pages you never show. Learners can download it.
+change the view, then `pdf.close`. Learners can download every page included in the recording.
 
 ### Slides
 

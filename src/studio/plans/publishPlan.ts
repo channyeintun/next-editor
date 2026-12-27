@@ -1,5 +1,9 @@
 import { validateNarrationLanguage, type StudioNarrationLanguage } from "../narrationLanguage";
-import { encodePublishedScriptIndex, type PublishedScriptIndex } from "./publishedScripts";
+import {
+  publishedObjectIds,
+  encodePublishedScriptIndex,
+  type PublishedScriptIndex,
+} from "./publishedScripts";
 
 /**
  * What a publish of the lesson scripts puts, decided from the index it would
@@ -91,11 +95,13 @@ export function planPublish(input: PublishPlanInput): PublishPlan {
     }
   }
 
-  const published = new Set(live ? Object.values(live.index.lessons).map((entry) => entry.id) : []);
+  const published = new Set(
+    live ? Object.values(live.index.lessons).flatMap(publishedObjectIds) : [],
+  );
   const puts: string[] = [];
   for (const slug of Object.keys(next.lessons).sort()) {
-    const { id } = next.lessons[slug];
-    if (!published.has(id)) {
+    for (const id of publishedObjectIds(next.lessons[slug])) {
+      if (published.has(id)) continue;
       published.add(id);
       puts.push(id);
     }
@@ -134,6 +140,8 @@ export function liveIndexMovedProblem(
 export const LESSON_SCRIPT_READER_PATHS: readonly string[] = [
   "src/studio/script/",
   "src/studio/inPageDirector.ts",
+  "src/studio/pdf.ts",
+  "src/studio/pdfRender.ts",
 ];
 
 /**

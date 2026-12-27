@@ -5,7 +5,7 @@ import type { Plugin } from "vite";
 import type { PublishedScriptEntry } from "../src/studio/plans/publishedScripts";
 import {
   encodePublishedScriptIndex,
-  PUBLISHED_SCRIPT_CONTENT_TYPE,
+  publishedObjectContentType,
   PUBLISHED_SCRIPT_INDEX_CACHE_CONTROL,
   PUBLISHED_SCRIPT_INDEX_CONTENT_TYPE,
   PUBLISHED_SCRIPT_INDEX_PATH,
@@ -32,7 +32,7 @@ import { lessonScriptsDir } from "../scripts/lessonScriptsDir";
  */
 
 /** What one script's bytes gave: its entry and its slug, or why it has none. */
-type Parsed = { entry: PublishedScriptEntry; slug: string } | { problem: string };
+type Parsed = { entry: PublishedScriptEntry; slug: string; asset?: string } | { problem: string };
 
 interface Snapshot {
   indexText: string;
@@ -82,6 +82,11 @@ export function createLessonScriptsMiddleware(
     } = await import("../src/studio/plans/publishedScriptEntry");
     const lessons = Object.create(null) as Record<string, PublishedScriptEntry>;
     const objects = new Map<string, Uint8Array>();
+    const { collectSharedPdfs } = await import("../src/studio/plans/sharedPdfs");
+    const pdfs = collectSharedPdfs(
+      objects,
+      (name) => new Uint8Array(readFileSync(join(dir, name))),
+    );
     const names = readdirSync(dir)
       .filter((name) => name.endsWith(".yaml"))
       .sort();
@@ -99,7 +104,14 @@ export function createLessonScriptsMiddleware(
       let parsed = parsedById.get(id);
       if (!parsed) {
         parsed = await publishedScriptFileOf(bytes).then(
-          ({ entry, script }): Parsed => ({ entry, slug: script.lesson.slug }),
+          ({ entry, script }): Parsed => ({
+            entry,
+            slug: script.lesson.slug,
+            asset:
+              script.lesson.pdf && "asset" in script.lesson.pdf
+                ? script.lesson.pdf.asset
+                : undefined,
+          }),
           (error: unknown): Parsed => ({ problem: oneLine(error) }),
         );
         parsedById.set(id, parsed);
@@ -112,6 +124,16 @@ export function createLessonScriptsMiddleware(
           warn(`lesson scripts: ${name} is left out: ${problem}`);
         }
         continue;
+      }
+      if (parsed.asset && parsed.entry.pdf) {
+        try {
+          await pdfs(parsed.asset, parsed.entry.pdf);
+        } catch (error) {
+          const issue = oneLine(error);
+          if (!warned.has(issue)) warn("lesson scripts: " + issue);
+          warned.add(issue);
+          continue;
+        }
       }
       lessons[lessonSlugOfFileName(name)!] = parsed.entry;
       objects.set(parsed.entry.id, bytes);
@@ -209,7 +231,7 @@ export function createLessonScriptsMiddleware(
         // index holds are served.
         const id = publishedScriptIdOfPath(pathname);
         const bytes = id === null ? undefined : objects.get(id);
-        if (!bytes) {
+        if (!bytes || !id) {
           notFound(response, head);
           return;
         }
@@ -217,7 +239,7 @@ export function createLessonScriptsMiddleware(
           response,
           200,
           {
-            "content-type": PUBLISHED_SCRIPT_CONTENT_TYPE,
+            "content-type": publishedObjectContentType(id),
             "cache-control": PUBLISHED_SCRIPT_OBJECT_CACHE_CONTROL,
             "x-content-type-options": "nosniff",
           },

@@ -160,3 +160,22 @@ describe("lessonScriptReaderFiles", () => {
     ]);
   });
 });
+
+it("uploads a shared PDF once before the index, then reuses it on partial publishes", () => {
+  const shared = { pdf: id("a") };
+  const next = index("c1", {
+    one: { ...entry("1"), ...shared },
+    two: { ...entry("2"), ...shared },
+  });
+  const input = { next, allowRemovals: false, defaultLessons: [] };
+  expect(planPublish({ ...input, live: null }).puts).toEqual([id("a") + ".pdf", id("1"), id("2")]);
+  const live = liveOf(next);
+  expect(live.index.lessons.one.pdf).toEqual(id("a"));
+  expect(
+    planPublish({
+      ...input,
+      live,
+      next: index("c2", { ...next.lessons, three: { ...entry("3"), ...shared } }),
+    }).puts,
+  ).toEqual([id("3")]);
+});

@@ -136,6 +136,7 @@ const WHITEBOARD_WARM_UP_MS = 400;
 const WHITEBOARD_FONT_WAIT_MS = 2_000;
 
 export interface StudioRenderOptions {
+  pdfSource?: import("../core/src/pdf").PdfDocument;
   /**
    * In-memory narration from the in-page Director (per-dialog synthesis,
    * stitched): the studio synthesized these exact bytes for this plan. The
@@ -354,7 +355,16 @@ export async function runStudioRender(
       );
     }
   }
-  const pdfSource = await preparePdf(plan);
+  let pdfSource = options.pdfSource;
+  if (plan.pdf && !pdfSource) {
+    try {
+      pdfSource = await preparePdf(plan);
+    } catch (error) {
+      return failedResult(
+        `PDF preload failed: ${error instanceof Error ? error.message : String(error)}`,
+      );
+    }
+  }
   deps.nextEditor.clearRecording();
   deps.preview.close();
   deps.workspace.loadProject(workspaceProjectFromPlan(plan), plan.workspace.entryFilePath);
@@ -691,6 +701,7 @@ export async function runStudioRender(
     const { checks: artifactChecks, artifactRecording } = await runArtifactChecks({
       recording: publishedRecording,
       neBytes,
+      pdfSource,
       plan,
       capturePreviewScreenshot: deps.preview.captureScreenshot,
       capture: {
