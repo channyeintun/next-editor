@@ -99,12 +99,12 @@ To remove local VoxCPM2 from your computer, delete `~/.voxcpm2`.
 2. Choose `VoxCPM2 (on-device · 30 languages)` and press **Check**. The panel
    shows `Local VoxCPM2 is running: VoxCPM2-mps` (or `VoxCPM2-cuda`).
 3. Record or upload 5–20 seconds of clear narrator speech. For **Ultimate
-   Cloning**, enter its exact transcript or click **Transcribe with Raj** to
-   transcribe it automatically with local Raj 0.6B (`http://127.0.0.1:8081`).
+   Cloning**, enter its exact transcript or click **Transcribe with TinyASR**.
+   You can also choose Raj 0.6B if you have its local server running.
 4. Pick your mode (`v1`, `v2`, or `ultimate`), quality tier (`standard` or
    `hq`), and optional reference denoising in **VoxCPM2 settings**, then render.
 
 Like Howard, local VoxCPM2 is free and seedable: you can pair it with optional
-**Raj 0.6B audio verification** ([docs/audio-verification-raj.md](./audio-verification-raj.md))
+[audio verification with TinyASR or Raj](./audio-verification-raj.md)
 to automatically detect dropped or mangled Burmese words and reroll takes with
 deterministic retry seeds at zero GPU cost.

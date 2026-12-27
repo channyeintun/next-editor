@@ -6,9 +6,7 @@ import {
   encodeRajWavSegments,
   equalRajVerificationStates,
   fetchRajServerModel,
-  isRajVerificationEnabled,
   RAJ_SERVER_NOT_REPORTED,
-  RAJ_VERIFICATION_OFF,
   RajServerError,
   rajModelBlockedReason,
   rajServerBlockedReason,
@@ -17,7 +15,6 @@ import {
   rajVerificationKeyOf,
   rememberedRajModel,
   storeRajServerUrl,
-  storeRajVerificationEnabled,
   transcribeWithRaj,
 } from "./server";
 
@@ -35,14 +32,6 @@ describe("Raj preferences and report helpers", () => {
     localStorage.clear();
   });
 
-  it("defaults verification to off and persists toggles", () => {
-    expect(isRajVerificationEnabled()).toBe(false);
-    storeRajVerificationEnabled(true);
-    expect(isRajVerificationEnabled()).toBe(true);
-    storeRajVerificationEnabled(false);
-    expect(isRajVerificationEnabled()).toBe(false);
-  });
-
   it("defaults server URL to 127.0.0.1:8081 and falls back if storage is invalid", () => {
     expect(rajServerUrl()).toBe(RAJ_DEFAULT_SERVER_URL);
     storeRajServerUrl("http://localhost:8091");
@@ -56,8 +45,9 @@ describe("Raj preferences and report helpers", () => {
 
   it("reports model/server blocking only while verification is enabled", () => {
     expect(rajModelBlockedReason(undefined)).toBeNull();
-    expect(rajModelBlockedReason(RAJ_VERIFICATION_OFF)).toBeNull();
-    expect(rajServerBlockedReason(RAJ_VERIFICATION_OFF)).toBeNull();
+    const off = { enabled: false, server: RAJ_SERVER_NOT_REPORTED };
+    expect(rajModelBlockedReason(off)).toBeNull();
+    expect(rajServerBlockedReason(off)).toBeNull();
 
     const checking = { enabled: true, server: RAJ_SERVER_NOT_REPORTED };
     expect(rajModelBlockedReason(checking)).toContain("Checking the Raj 0.6B server");

@@ -1,3 +1,4 @@
+import { MAX_CUE_CHARACTERS, MAX_CUE_MS } from "../../captions/cueLimits";
 import type { CaptionCue, CaptionTrack, CaptionWord } from "../../core/src/types";
 import { captionTextFromWords } from "../../core/src/utils/captionCues";
 import type { PronunciationLexicon } from "./lexicon";
@@ -186,9 +187,6 @@ export function sceneStartMs(
   return alignment.tokens[scene.firstTokenIndex].startMs;
 }
 
-const MAX_CUE_CHARS = 84;
-const MAX_CUE_DURATION_MS = 7_000;
-
 /**
  * Segment aligned tokens into readable cues: break at sentence ends, scene
  * boundaries, the two-line character budget, or the duration cap.
@@ -230,7 +228,7 @@ export function buildCaptionTrack(
     const currentDuration = cueTokens.length > 0 ? token.endMs - cueTokens[0].startMs : 0;
     if (
       cueTokens.length > 0 &&
-      (currentChars > MAX_CUE_CHARS || currentDuration > MAX_CUE_DURATION_MS)
+      (currentChars > MAX_CUE_CHARACTERS || currentDuration > MAX_CUE_MS)
     ) {
       flush();
     }

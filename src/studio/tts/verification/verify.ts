@@ -1,5 +1,5 @@
 /**
- * Transcript comparison for Raj 0.6B audio verification.
+ * Transcript comparison for Studio audio verification.
  *
  * Follows the verification method documented on Howard 0.6B's model card:
  * NFC normalization, lowercasing, and removal of whitespace and punctuation,
@@ -13,29 +13,29 @@
  * loanword spellings, and spoken-vs-numeric digit rendering while still
  * catching gibberish, hallucinated words, and truncated audio.
  */
-export const RAJ_MAX_VERIFICATION_CER = 0.35;
+export const MAX_VERIFICATION_CER = 0.35;
 
 /** Floor on allowed edit distance so short phrases with one loanword do not false-fail. */
 const MIN_ALLOWED_EDITS = 4;
 
-/** Expected lengths at or above this fail automatically when Raj hears nothing. */
+/** Expected lengths at or above this fail automatically when the recognizer hears nothing. */
 const MIN_LENGTH_FOR_EMPTY_FAILURE = 4;
 
 const MYANMAR_DIGIT_RE = /[\u1040-\u1049]/g;
 const NON_WORD_RE = /[^\p{L}\p{M}\p{N}]/gu;
 
-export interface RajVerificationResult {
+export interface VerificationResult {
   passed: boolean;
   /** Character error rate: `editDistance / expectedLength` (0 when both are empty). */
   cer: number;
   editDistance: number;
   expectedLength: number;
-  /** Raw cleaned transcript returned by Raj 0.6B. */
+  /** Raw cleaned transcript returned by the recognizer. */
   transcript: string;
 }
 
 /** Normalize Burmese/English text for edit-distance comparison. */
-export function normalizeForRajComparison(text: string): string {
+export function normalizeForComparison(text: string): string {
   return text
     .normalize("NFC")
     .toLowerCase()
@@ -73,9 +73,9 @@ export function unicodeEditDistance(left: string, right: string): number {
   return prev[n];
 }
 
-function evaluateTranscript(expectedText: string, transcript: string): RajVerificationResult {
-  const normExpected = normalizeForRajComparison(expectedText);
-  const normActual = normalizeForRajComparison(transcript);
+function evaluateTranscript(expectedText: string, transcript: string): VerificationResult {
+  const normExpected = normalizeForComparison(expectedText);
+  const normActual = normalizeForComparison(transcript);
   const expectedLength = Array.from(normExpected).length;
   const actualLength = Array.from(normActual).length;
   const editDistance = unicodeEditDistance(normExpected, normActual);
@@ -91,10 +91,7 @@ function evaluateTranscript(expectedText: string, transcript: string): RajVerifi
   }
 
   const cer = editDistance / expectedLength;
-  const maxEdits = Math.max(
-    MIN_ALLOWED_EDITS,
-    Math.ceil(expectedLength * RAJ_MAX_VERIFICATION_CER),
-  );
+  const maxEdits = Math.max(MIN_ALLOWED_EDITS, Math.ceil(expectedLength * MAX_VERIFICATION_CER));
   const emptyFailure = actualLength === 0 && expectedLength >= MIN_LENGTH_FOR_EMPTY_FAILURE;
   const passed = !emptyFailure && editDistance <= maxEdits;
 
@@ -108,16 +105,16 @@ function evaluateTranscript(expectedText: string, transcript: string): RajVerifi
 }
 
 /**
- * Compare Raj 0.6B's transcript against the text a TTS provider was asked to
+ * Compare the transcript against the text a TTS provider was asked to
  * speak. When `alternateExpectedText` (such as pre-lexicon display text before
  * pronunciation respellings like "struckt" or "veet") is also supplied, pick
  * whichever comparison matches better so lexicon respellings never false-fail.
  */
-export function verifyRajTranscript(
+export function verifyTranscript(
   expectedText: string,
   transcript: string,
   alternateExpectedText?: string,
-): RajVerificationResult {
+): VerificationResult {
   const primary = evaluateTranscript(expectedText, transcript);
   if (!alternateExpectedText || alternateExpectedText === expectedText) {
     return primary;
@@ -130,10 +127,10 @@ export function verifyRajTranscript(
 }
 
 /** Human-readable Director warning when a verified chunk still mismatched after retries. */
-export function formatRajMismatchWarning(result: RajVerificationResult): string {
+export function formatMismatchWarning(result: VerificationResult, recognizer: string): string {
   const pct = Math.round(result.cer * 100);
   const heard = result.transcript
     ? `"${result.transcript.length > 80 ? `${result.transcript.slice(0, 80)}…` : result.transcript}"`
     : "nothing intelligible";
-  return `Raj 0.6B transcript check flagged a mismatch (${pct}% CER — heard ${heard}); listen for gibberish or missing words and reword if needed`;
+  return `${recognizer} transcript check flagged a mismatch (${pct}% CER — heard ${heard}); listen for gibberish or missing words and reword if needed`;
 }

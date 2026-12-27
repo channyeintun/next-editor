@@ -286,7 +286,7 @@ function resolveVoxCpm2Variant(
     const trimmedTranscript = voice.transcript?.replace(/\s+/g, " ").trim() ?? "";
     if (!trimmedTranscript) {
       throw new Error(
-        "Ultimate Cloning requires a transcript for the selected narrator reference voice — add one or click Transcribe with Raj.",
+        "Ultimate Cloning requires a transcript for the selected narrator reference voice — add one or click Transcribe.",
       );
     }
     const transcriptSha = voice.transcriptSha256 ?? syncSha256Hex(trimmedTranscript);

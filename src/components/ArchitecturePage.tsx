@@ -248,10 +248,10 @@ const clientItems: DiagramItem[] = [
       "Markdown (marked) or HTML slides, or a published Google Slides deck imported as SVG with its build steps.",
   },
   {
-    title: "ONNX Runtime Web",
-    lines: ["on-device Whisper captions", "+ Pocket TTS narration"],
+    title: "On-device speech",
+    lines: ["TinyASR captions", "+ Pocket TTS narration"],
     detail:
-      "Whisper captions and Pocket TTS narration run on the device; the weights are kept in Cache Storage.",
+      "TinyASR runs in WebAssembly. Pocket TTS and optional Whisper captions use ONNX Runtime Web.",
   },
   {
     title: "coding agent",
@@ -380,8 +380,9 @@ const browserServiceItems: DiagramItem[] = [
   },
   {
     title: "Hugging Face",
-    lines: ["Whisper + Pocket TTS weights,", "pinned revisions, cached"],
-    detail: "Whisper and Pocket TTS weights at pinned revisions, downloaded once per browser.",
+    lines: ["TinyASR + Pocket TTS weights,", "pinned revisions, cached"],
+    detail:
+      "TinyASR, optional Whisper and Pocket TTS weights at pinned revisions, cached in the browser.",
   },
 ];
 

@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test"
 import type { SavedCustomVoice } from "./customVoices";
 import { HOWARD_SERVER_NOT_REPORTED } from "./howard/server";
 import { howardProfileOf } from "./profiles";
-import { createRajAudioVerifier } from "./raj/audioVerifier";
+import { createRajAudioVerifier } from "./verification/audioVerifier";
 import { decodeWavPcm16, encodeWavPcm16 } from "./wav";
 
 const voiceStore = vi.hoisted(() => ({

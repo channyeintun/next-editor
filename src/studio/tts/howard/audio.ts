@@ -1,4 +1,4 @@
-import type { RajVerificationResult } from "../raj/verify";
+import type { VerificationResult } from "../verification/verify";
 
 /**
  * Chunk-level audio cleanup, quality assessment, and stitching for Howard 0.6B.
@@ -70,8 +70,8 @@ export interface HowardChunkAttempt {
   hitFrameCap: boolean;
   defect: HowardChunkDefect;
   expectedMs: number;
-  /** Present when Raj 0.6B transcript verification ran on this attempt. */
-  verification?: RajVerificationResult;
+  /** Present when transcript verification ran on this attempt. */
+  verification?: VerificationResult;
 }
 
 function frameRmsList(pcm: Int16Array, frameLen: number): Float32Array {

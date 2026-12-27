@@ -162,12 +162,11 @@ A dialog is synthesized once and reused while all of these stay the same:
   it is (with deterministic `seed + 1`, `seed + 2` retries when a chunk fails
   quality or optional transcript checks).
 
-## Verify audio with Raj 0.6B
+## Verify audio
 
-Optional transcript verification with Raj 0.6B works across **every** Studio
-narration provider (Howard, Pocket-TTS, VoxCPM2, and AthanLab) without changing
-cache keys. See [docs/audio-verification-raj.md](audio-verification-raj.md) for
-setup (`scripts/raj.sh`) and behavior.
+Enable **Verify audio** to check Howard chunks in the browser with TinyASR.
+The local Raj 0.6B server remains available. See the
+[audio verification guide](audio-verification-raj.md) for setup and retry behavior.
 
 ## How the voice is cloned
 

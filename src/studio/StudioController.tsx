@@ -82,15 +82,13 @@ import {
 import { isHowardReferenceReady } from "./tts/howard/protocol";
 import { HOWARD_SERVER_NOT_REPORTED, type HowardServerReport } from "./tts/howard/server";
 import { howardNarrationProfileOf } from "./tts/howardSynth";
-import { audioVerifierOf } from "./tts/raj/audioVerifier";
+import { audioVerifierOf } from "./tts/verification/audioVerifier";
 import {
-  equalRajVerificationStates,
-  initialRajVerificationState,
-  RAJ_SERVER_NOT_REPORTED,
-  rajModelBlockedReason,
-  rajServerBlockedReason,
-  type RajVerificationState,
-} from "./tts/raj/server";
+  equalAudioVerificationStates,
+  initialAudioVerificationState,
+  verificationReadiness,
+  type AudioVerificationState,
+} from "./tts/verification/settings";
 import {
   athanLabProfileOf,
   customVoiceProfileOf,
@@ -125,7 +123,7 @@ import {
 import AthanLabPanel from "./AthanLabPanel";
 import HowardPanel from "./HowardPanel";
 import NarratorVoicePanel, { type NarratorVoiceTask } from "./NarratorVoicePanel";
-import RajPanel from "./RajPanel";
+import AudioVerificationPanel from "./AudioVerificationPanel";
 import StudioIntro from "./StudioIntro";
 import VoxCpm2LocalPanel from "./VoxCpm2LocalPanel";
 import VoxCpm2Panel from "./VoxCpm2Panel";
@@ -378,10 +376,9 @@ export default function StudioController() {
   // Persisted VoxCPM2 options (v1 classic / v2 controllable / ultimate / hq / denoise / LoRA).
   const [voxCpm2Options, setVoxCpm2Options] =
     useState<VoxCpm2SynthesisOptions>(readStoredVoxCpm2Options);
-  // Reported by <RajPanel>: optional provider-agnostic audio verification via
-  // a local Raj 0.6B server (off by default).
-  const [rajVerification, setRajVerification] = useState<RajVerificationState>(
-    initialRajVerificationState,
+  // Optional audio checks, using the same settings as Narration Edit.
+  const [audioVerification, setAudioVerification] = useState<AudioVerificationState>(
+    initialAudioVerificationState,
   );
   const runningRef = useRef(false);
   const importInputRef = useRef<HTMLInputElement | null>(null);
@@ -488,8 +485,10 @@ export default function StudioController() {
     setVoxCpm2Options((current) => (equalVoxCpm2Options(current, next) ? current : next));
   };
 
-  const reportRajVerification = (next: RajVerificationState) => {
-    setRajVerification((current) => (equalRajVerificationStates(current, next) ? current : next));
+  const reportAudioVerification = (next: AudioVerificationState) => {
+    setAudioVerification((current) =>
+      equalAudioVerificationStates(current, next) ? current : next,
+    );
   };
 
   const reportNarratorVoice = (voice: SavedCustomVoice | null) => {
@@ -514,7 +513,7 @@ export default function StudioController() {
     selectedVoiceIsBurmeseReady &&
     voxCpm2Options.mode === "ultimate" &&
     !selectedVoiceHasTranscript
-      ? "Ultimate Cloning requires a transcript for the selected narrator reference voice — add one or click Transcribe with Raj."
+      ? "Ultimate Cloning requires a transcript for the selected narrator reference voice — add one or click Transcribe."
       : null;
   // Howard keys narration by the model its server named. With no model known,
   // nothing can be narrated or looked up; with one known and no server
@@ -535,8 +534,7 @@ export default function StudioController() {
     provider === "voxcpm2-local" && !voxCpm2LocalServer.reachable
       ? (voxCpm2LocalServer.reason ?? VOXCPM2_LOCAL_SERVER_NOT_REPORTED.reason)
       : null;
-  const rajModelNeeded = rajModelBlockedReason(rajVerification);
-  const rajServerNeeded = rajServerBlockedReason(rajVerification);
+  const verification = verificationReadiness(audioVerification);
   const narrationImportRunning = useSelector(offlineNarrationStore, (snapshot) =>
     selectNarrationImportRunning(snapshot.context),
   );
@@ -745,8 +743,6 @@ export default function StudioController() {
       // Everything checkable without a network round trip fails here, before
       // the screen picker below opens for a render that cannot run.
       const { source, voiceProfile, voiceName, voiceKind } = narrationVoiceOf(slug);
-      const audioVerifier = audioVerifierOf(rajVerification);
-
       setBuildWarnings([]);
 
       // Opt-in screen capture must be acquired here — the FIRST await in the
@@ -779,7 +775,7 @@ export default function StudioController() {
       const built = await buildPlanFromScript(script, {
         onPhase: reportPhase,
         voiceProfile,
-        audioVerifier,
+        audioVerifier: audioVerifierOf(audioVerification, script.lesson.locale),
       });
       const plan = built.plan;
       const narrationProvider = narrationProviderLabel(renderProvider);
@@ -941,7 +937,7 @@ export default function StudioController() {
     try {
       // As a render does: the script as it is published now.
       const { script, voiceProfile } = await narrationSetupOf(slug, { latest: true });
-      const audioVerifier = audioVerifierOf(rajVerification);
+      const audioVerifier = audioVerifierOf(audioVerification, script.lesson.locale);
       return await synthesizeNarrationAhead(script, { ...options, voiceProfile, audioVerifier });
     } catch (error) {
       return { outcome: "failed", error: error instanceof Error ? error.message : String(error) };
@@ -1033,8 +1029,7 @@ export default function StudioController() {
     athanLabReported: athanLabReadiness !== ATHANLAB_NOT_REPORTED,
     howardServerReported: howardServer !== HOWARD_SERVER_NOT_REPORTED,
     voxCpm2LocalServerReported: voxCpm2LocalServer !== VOXCPM2_LOCAL_SERVER_NOT_REPORTED,
-    rajVerificationWaiting:
-      rajVerification.enabled && rajVerification.server === RAJ_SERVER_NOT_REPORTED,
+    rajVerificationWaiting: verification.waitingForRaj,
   });
   // A render, unlike a resume, also needs AthanLab able to buy narration now:
   // its Start stays disabled until then. Howard's stays disabled until its
@@ -1045,7 +1040,7 @@ export default function StudioController() {
     howardModelNeeded === null &&
     voxCpm2LocalModelNeeded === null &&
     voxCpm2TranscriptNeeded === null &&
-    rajModelNeeded === null;
+    verification.modelNeeded === null;
   useEffect(() => {
     patchStudioWindowHandle({ waitingFor });
   }, [waitingFor]);
@@ -1092,7 +1087,7 @@ export default function StudioController() {
       howardModelNeeded ??
       voxCpm2LocalModelNeeded ??
       voxCpm2TranscriptNeeded ??
-      rajModelNeeded
+      verification.modelNeeded
     );
   };
   const startBlockedReason = startBlockedReasonOf(planSlug);
@@ -1139,13 +1134,13 @@ export default function StudioController() {
           howardModelNeeded ??
           voxCpm2LocalModelNeeded ??
           voxCpm2TranscriptNeeded ??
-          rajModelNeeded);
+          verification.modelNeeded);
   // A new workflow has all of its narration still to buy, so an empty AthanLab
   // balance stops it too. One that already ran may have every lesson narrated
   // (its own narration pass can be what emptied the balance): resuming it buys
   // nothing for those, and narration it does still need fails at its first
   // dialog with AthanLab's own refusal (narrationVoiceOf). Likewise a new
-  // workflow needs the Howard server (and Raj when verification is on)
+  // workflow needs the Howard server (and Raj when selected)
   // answering, where a resumed one may find its narration kept.
   const workflowBlockedReason =
     workflowResumeBlockedReason ??
@@ -1154,7 +1149,7 @@ export default function StudioController() {
       : null) ??
     howardServerNeeded ??
     voxCpm2LocalServerNeeded ??
-    rajServerNeeded;
+    verification.serverNeeded;
   // A lesson the workflow cannot narrate fails before the workflow starts, not
   // hours in: it must be listed, and its locale suit the chosen narration.
   // From the lesson list alone: a published script that does not parse fails
@@ -1531,7 +1526,11 @@ export default function StudioController() {
             onError={setFatal}
           />
 
-          <RajPanel disabled={busy || voiceTask.busy !== null} onChange={reportRajVerification} />
+          <AudioVerificationPanel
+            value={audioVerification}
+            disabled={busy || voiceTask.busy !== null}
+            onChange={reportAudioVerification}
+          />
 
           <label
             className={`mt-2 flex items-center gap-2 text-[12px] ${

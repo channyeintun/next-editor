@@ -26,7 +26,8 @@ import {
 import type { CaptionTrack, Recording } from "../core/src";
 import { computeAudioPeaks, type AudioPeaks } from "../core/src/utils/audioPeaks";
 import { captionTrackLabel, selectCaptionTrack } from "../captions/captionTracks";
-import { useCaptionGeneration } from "../hooks/useCaptionGeneration";
+import RecognizerSelect from "../speech/RecognizerSelect";
+import { describeCaptionGeneration, useCaptionGeneration } from "../hooks/useCaptionGeneration";
 import { useCaptionStoreTrigger } from "../hooks/useCaptionStore";
 import {
   useLiveTime,
@@ -41,10 +42,10 @@ import { narrationLanguageOf, type StudioNarrationProvider } from "../studio/nar
 import type { SavedCustomVoice } from "../studio/tts/customVoices";
 import { HOWARD_SERVER_NOT_REPORTED, type HowardServerReport } from "../studio/tts/howard/server";
 import {
-  equalRajVerificationStates,
-  initialRajVerificationState,
-  type RajVerificationState,
-} from "../studio/tts/raj/server";
+  equalAudioVerificationStates,
+  initialAudioVerificationState,
+  type AudioVerificationState,
+} from "../studio/tts/verification/settings";
 import {
   VOXCPM2_LOCAL_SERVER_NOT_REPORTED,
   type LocalVoxCpm2ServerReport,
@@ -341,7 +342,7 @@ export default function LessonNarrationEditController({
   const isStreamReady = Boolean(currentRecording && currentRecording.streamFinalized !== false);
   const audioOffsetMs = currentRecording?.audioStartOffsetMs ?? 0;
 
-  // Whisper on-device caption generation for lessons without existing captions.
+  // On-device caption generation for lessons without existing captions.
   const captionGeneration = useCaptionGeneration(recordingId);
 
   // Studio TTS setup state (reusing Studio's persisted provider & panels).
@@ -353,8 +354,8 @@ export default function LessonNarrationEditController({
   );
   const [voxCpm2Options, setVoxCpm2Options] =
     useState<VoxCpm2SynthesisOptions>(readStoredVoxCpm2Options);
-  const [rajVerification, setRajVerification] = useState<RajVerificationState>(
-    initialRajVerificationState,
+  const [audioVerification, setAudioVerification] = useState<AudioVerificationState>(
+    initialAudioVerificationState,
   );
   const [narratorVoice, setNarratorVoice] = useState<SavedCustomVoice | null>(null);
   const [voiceTask, setVoiceTask] = useState<NarratorVoiceTask>(NO_VOICE_TASK);
@@ -421,7 +422,9 @@ export default function LessonNarrationEditController({
     voxCpm2LocalServer,
     voxCpm2Options,
     narratorVoice,
-    rajVerification,
+    captionLanguage: currentRecording?.captions?.find((track) => track.id === activeTrackId)
+      ?.language,
+    audioVerification,
   };
   const resolvedVoice = resolveSegmentVoiceProfile(ttsSetup);
 
@@ -476,8 +479,10 @@ export default function LessonNarrationEditController({
     setVoxCpm2Options((current) => (equalVoxCpm2Options(current, next) ? current : next));
   };
 
-  const reportRajVerification = (next: RajVerificationState) => {
-    setRajVerification((current) => (equalRajVerificationStates(current, next) ? current : next));
+  const reportAudioVerification = (next: AudioVerificationState) => {
+    setAudioVerification((current) =>
+      equalAudioVerificationStates(current, next) ? current : next,
+    );
   };
 
   const reportVoiceTask = (task: NarratorVoiceTask) => {
@@ -520,7 +525,7 @@ export default function LessonNarrationEditController({
     };
   }, [currentRecording, isStreamReady, recordingId]);
 
-  // Populate segments when captions arrive (initial load, sibling VTT, or Whisper auto-caption).
+  // Populate segments when captions arrive (initial load, sibling VTT, or auto-caption).
   const captionTracks = currentRecording?.captions ?? [];
   const captionTrackCount = captionTracks.length;
   const firstTrackId = captionTracks[0]?.id ?? null;
@@ -1015,12 +1020,9 @@ export default function LessonNarrationEditController({
   const canSave = isStreamReady && hasPendingChanges && !isBusy && narrationState !== "loading";
 
   const captionGenRunning = captionGeneration.state.status === "running";
-  const captionGenProgressText =
-    captionGeneration.state.status === "running" && captionGeneration.state.progress
-      ? captionGeneration.state.progress.phase === "model"
-        ? `Loading Whisper model… ${Math.round(captionGeneration.state.progress.fraction * 100)}%`
-        : `Transcribing narration… ${Math.round(captionGeneration.state.progress.fraction * 100)}%`
-      : "Generating captions…";
+  const captionGenProgressText = captionGenRunning
+    ? describeCaptionGeneration(captionGeneration.state)
+    : "";
 
   return (
     <>
@@ -1173,7 +1175,7 @@ export default function LessonNarrationEditController({
             onHowardServerChange={reportHowardServer}
             onVoxCpm2LocalServerChange={reportVoxCpm2LocalServer}
             onVoxCpm2OptionsChange={reportVoxCpm2Options}
-            onRajVerificationChange={reportRajVerification}
+            onAudioVerificationChange={reportAudioVerification}
             onSelectedVoiceChange={setNarratorVoice}
             onVoiceTaskChange={reportVoiceTask}
             onError={setActionError}
@@ -1263,7 +1265,7 @@ export default function LessonNarrationEditController({
             />
           ) : null}
 
-          {/* Segments header + track switcher / Whisper auto-caption for uncaptioned lessons */}
+          {/* Segments header + track switcher / auto-caption for uncaptioned lessons */}
           <div className="space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-200">
@@ -1299,15 +1301,23 @@ export default function LessonNarrationEditController({
                       Cancel
                     </button>
                   ) : (
-                    <button
-                      type="button"
-                      disabled={isBusy}
-                      onClick={() => void captionGeneration.start(currentRecording)}
-                      className="inline-flex items-center gap-1 rounded-md border border-pinata-purple/40 bg-pinata-purple/15 px-2 py-1 text-[11px] font-semibold text-white hover:bg-pinata-purple/25 disabled:opacity-40"
-                    >
-                      <Sparkles className="size-3" aria-hidden="true" />
-                      Auto-generate captions
-                    </button>
+                    <>
+                      <RecognizerSelect
+                        alternative="whisper"
+                        value={captionGeneration.recognizer}
+                        onChange={captionGeneration.setRecognizer}
+                        disabled={isBusy}
+                      />
+                      <button
+                        type="button"
+                        disabled={isBusy}
+                        onClick={() => void captionGeneration.start(currentRecording)}
+                        className="inline-flex items-center gap-1 rounded-md border border-pinata-purple/40 bg-pinata-purple/15 px-2 py-1 text-[11px] font-semibold text-white hover:bg-pinata-purple/25 disabled:opacity-40"
+                      >
+                        <Sparkles className="size-3" aria-hidden="true" />
+                        Auto-generate captions
+                      </button>
+                    </>
                   )
                 ) : null}
               </div>

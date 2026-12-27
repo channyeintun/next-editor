@@ -146,7 +146,7 @@ export default function VoxCpm2Panel({
       {options.mode === "ultimate" && !selectedVoiceHasTranscript ? (
         <p className="text-[11px] text-amber-300">
           Ultimate Cloning needs the exact transcript of the selected reference clip — enter it
-          below or click Transcribe with Raj.
+          below or click Transcribe.
         </p>
       ) : null}
     </div>

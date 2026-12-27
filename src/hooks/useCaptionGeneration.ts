@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { CaptionCue, Recording } from "../core/src";
 import { useNextEditorActions } from "./useNextEditorContext";
 import { useCaptionStoreTrigger } from "./useCaptionStore";
+import type { CaptionRecognizer } from "../speech/recognizer";
 import type { CaptionGenerationProgress } from "../captions/generateCaptions";
 import { captionTrackLabel, createCaptionTrack } from "../captions/captionTracks";
 import { loadRecordingNarration } from "../storage/recordingSiblingMedia";
@@ -30,6 +31,7 @@ export interface CaptionNotice {
 async function runCaptionJob(
   recording: Recording,
   controller: AbortController,
+  recognizer: CaptionRecognizer,
   job: {
     update: (state: CaptionGenerationState) => void;
     onCaptions: (language: string, cues: CaptionCue[]) => void;
@@ -46,6 +48,7 @@ async function runCaptionJob(
     const narration = await loadRecordingNarration(recording);
     if (!narration) throw new Error("This recording has no narration to caption.");
     const { language, cues } = await generateCaptions(recording, narration, {
+      recognizer,
       signal: controller.signal,
       onProgress: (progress) => {
         if (!controller.signal.aborted) job.update({ status: "running", progress });
@@ -80,6 +83,7 @@ async function runCaptionJob(
 export function useCaptionGeneration(recordingId: string | null) {
   const { addCaptionTrack } = useNextEditorActions();
   const captionTrigger = useCaptionStoreTrigger();
+  const [recognizer, setRecognizer] = useState<CaptionRecognizer>("tinyasr");
   const [state, setState] = useState<CaptionGenerationState>({ status: "idle" });
   // A finished job is otherwise silent: its menu row is in Settings, usually closed by then.
   const [notice, setNotice] = useState<CaptionNotice | null>(null);
@@ -104,7 +108,7 @@ export function useCaptionGeneration(recordingId: string | null) {
     abortRef.current = controller;
     setState({ status: "running", progress: null });
     setNotice(null);
-    await runCaptionJob(recording, controller, {
+    await runCaptionJob(recording, controller, recognizer, {
       // A cancelled or replaced job settles later; cancel() has already set idle, and
       // its late write must not reset the job that replaced it.
       update: (next) => {
@@ -141,7 +145,7 @@ export function useCaptionGeneration(recordingId: string | null) {
     setNotice(null);
   };
 
-  return { state, notice, start, cancel };
+  return { state, notice, start, cancel, recognizer, setRecognizer };
 }
 
 /** One player's captioning job, as useCaptionGeneration hands it out. */

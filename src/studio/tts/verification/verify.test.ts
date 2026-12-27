@@ -1,17 +1,17 @@
 import { describe, expect, it } from "vite-plus/test";
 import {
-  formatRajMismatchWarning,
-  normalizeForRajComparison,
+  formatMismatchWarning,
+  normalizeForComparison,
   unicodeEditDistance,
-  verifyRajTranscript,
+  verifyTranscript,
 } from "./verify";
 
-describe("normalizeForRajComparison", () => {
+describe("normalizeForComparison", () => {
   it("normalizes NFC, lowercases English, folds Burmese digits, and strips punctuation/spaces", () => {
-    expect(normalizeForRajComparison("React ၁၉ မှာ၊ useState() ကို သုံးမယ်။")).toBe(
+    expect(normalizeForComparison("React ၁၉ မှာ၊ useState() ကို သုံးမယ်။")).toBe(
       "react19မှာusestateကိုသုံးမယ်",
     );
-    expect(normalizeForRajComparison("၀၁၂၃၄၅၆၇၈၉")).toBe("0123456789");
+    expect(normalizeForComparison("၀၁၂၃၄၅၆၇၈၉")).toBe("0123456789");
   });
 });
 
@@ -25,12 +25,9 @@ describe("unicodeEditDistance", () => {
   });
 });
 
-describe("verifyRajTranscript", () => {
+describe("verifyTranscript", () => {
   it("passes faithful transcripts ignoring case, punctuation, spacing, and digit script", () => {
-    const result = verifyRajTranscript(
-      "React 19 မှာ၊ state ၂ ခု ရှိပါတယ်။",
-      "react ၁၉ မှာ state 2 ခုရှိပါတယ်",
-    );
+    const result = verifyTranscript("React 19 မှာ၊ state ၂ ခု ရှိပါတယ်။", "react ၁၉ မှာ state 2 ခုရှိပါတယ်");
     expect(result.passed).toBe(true);
     expect(result.cer).toBe(0);
     expect(result.editDistance).toBe(0);
@@ -39,7 +36,7 @@ describe("verifyRajTranscript", () => {
   it("tolerates minor Burmese ASR spelling variance within the CER threshold", () => {
     const expected = "ဒီသင်ခန်းစာမှာ component တစ်ခုကို ဘယ်လိုတည်ဆောက်မလဲဆိုတာ လေ့လာသွားပါမယ်။";
     const transcript = "ဒီသင်ခန်းစာမှာ component တစ်ခုကို ဘယ်လိုတည်ဆောက်မလဲဆိုတာ လေ့လာသွားမယ်";
-    const result = verifyRajTranscript(expected, transcript);
+    const result = verifyTranscript(expected, transcript);
     expect(result.passed).toBe(true);
     expect(result.cer).toBeLessThan(0.15);
   });
@@ -47,29 +44,29 @@ describe("verifyRajTranscript", () => {
   it("rejects gibberish or heavily diverged speech", () => {
     const expected = "ဒီနေ့ JavaScript async await အကြောင်းကို အသေးစိတ် လေ့လာကြပါမယ်။";
     const transcript = "မိုးရွာနေလို့ အပြင်မထွက်ဖြစ်ဘူး";
-    const result = verifyRajTranscript(expected, transcript);
+    const result = verifyTranscript(expected, transcript);
     expect(result.passed).toBe(false);
     expect(result.cer).toBeGreaterThan(0.35);
   });
 
   it("fails when Raj hears nothing for non-trivial expected text", () => {
-    const result = verifyRajTranscript("မင်္ဂလာပါ။", "");
+    const result = verifyTranscript("မင်္ဂလာပါ။", "");
     expect(result.passed).toBe(false);
     expect(result.cer).toBe(1);
   });
 
   it("allows small edit tolerance on short phrases while still catching empty audio", () => {
-    const closeShort = verifyRajTranscript("React ပါ။", "Reacts ပါ");
+    const closeShort = verifyTranscript("React ပါ။", "Reacts ပါ");
     expect(closeShort.passed).toBe(true);
 
-    const punctuationOnly = verifyRajTranscript("။ ၊", "");
+    const punctuationOnly = verifyTranscript("။ ၊", "");
     expect(punctuationOnly.passed).toBe(true);
     expect(punctuationOnly.cer).toBe(0);
   });
 
   it("picks the better match when alternate pre-lexicon display text is provided", () => {
     // Pocket-TTS respells `struct` -> `struckt` and `HTML` -> `H T M L`; Raj hears the normal spelling.
-    const result = verifyRajTranscript(
+    const result = verifyTranscript(
       "A struckt formats H T M L.",
       "A struct formats HTML.",
       "A struct formats HTML.",
@@ -79,28 +76,34 @@ describe("verifyRajTranscript", () => {
   });
 });
 
-describe("formatRajMismatchWarning", () => {
+describe("formatMismatchWarning", () => {
   it("formats CER percentage and truncates long transcripts", () => {
     const longHeard = "က".repeat(100);
-    const warning = formatRajMismatchWarning({
-      passed: false,
-      cer: 0.624,
-      editDistance: 20,
-      expectedLength: 32,
-      transcript: longHeard,
-    });
+    const warning = formatMismatchWarning(
+      {
+        passed: false,
+        cer: 0.624,
+        editDistance: 20,
+        expectedLength: 32,
+        transcript: longHeard,
+      },
+      "Raj 0.6B",
+    );
     expect(warning).toContain("62% CER");
     expect(warning).toContain(`"${"က".repeat(80)}…"`);
   });
 
   it("explains when Raj heard nothing intelligible", () => {
-    const warning = formatRajMismatchWarning({
-      passed: false,
-      cer: 1,
-      editDistance: 10,
-      expectedLength: 10,
-      transcript: "",
-    });
+    const warning = formatMismatchWarning(
+      {
+        passed: false,
+        cer: 1,
+        editDistance: 10,
+        expectedLength: 10,
+        transcript: "",
+      },
+      "Raj 0.6B",
+    );
     expect(warning).toContain("100% CER");
     expect(warning).toContain("nothing intelligible");
   });

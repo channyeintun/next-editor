@@ -1,3 +1,7 @@
+import { tinyAsrBatch } from "../../../speech/tinyasr/client";
+import { MODEL_REVISION, RUNTIME_REVISION } from "../../../speech/tinyasr/revisions";
+import type { AudioVerificationState } from "./settings";
+import { speechSamples } from "../resample";
 import type { CachedDialogWav } from "../dialogCache";
 import type { DialogSynthProvider } from "../synthProvider";
 import { decodeWavPcm16 } from "../wav";
@@ -7,17 +11,11 @@ import {
   rajServerUrl,
   rajVerificationKeyOf,
   transcribeWithRaj,
-  type RajVerificationState,
-} from "./server";
-import {
-  formatRajMismatchWarning,
-  verifyRajTranscript,
-  type RajVerificationResult,
-} from "./verify";
+} from "../raj/server";
+import { formatMismatchWarning, verifyTranscript, type VerificationResult } from "./verify";
 
 /**
- * Provider-agnostic narration audio verification backed by a local Raj 0.6B
- * `llama-server` (Burmese + English ASR).
+ * Provider-agnostic narration audio verification.
  *
  * Works across every Studio TTS provider (Pocket-TTS, Howard, VoxCPM2,
  * AthanLab):
@@ -32,7 +30,7 @@ const MAX_DIALOG_VERIFY_ATTEMPTS = 3;
 export interface DialogAudioVerifier {
   /** Identifies the verifier model + contract version, stored in dialogCache headers. */
   readonly verifierKey: string;
-  /** Confirm the local verifier server answers with the expected model (called once lazily). */
+  /** Load or check the recognizer before buying a take. */
   preload(): Promise<void>;
   /** Verify mono PCM16 audio against expected spoken text (and optional pre-lexicon display text). */
   verifyPcm(
@@ -40,9 +38,9 @@ export interface DialogAudioVerifier {
     sampleRate: number,
     expectedText: string,
     displayText?: string,
-  ): Promise<RajVerificationResult>;
+  ): Promise<VerificationResult>;
   /** Format a human-readable warning when a take still disagrees with the script. */
-  formatWarning(result: RajVerificationResult): string;
+  formatWarning(result: VerificationResult): string;
 }
 
 /** Build a Raj 0.6B verifier pinned to the model the author's server reported. */
@@ -63,9 +61,22 @@ export function createRajAudioVerifier(expectedModelId: string): DialogAudioVeri
     },
     async verifyPcm(pcm, sampleRate, expectedText, displayText) {
       const transcript = await transcribeWithRaj(rajServerUrl(), pcm, sampleRate);
-      return verifyRajTranscript(expectedText, transcript, displayText);
+      return verifyTranscript(expectedText, transcript, displayText);
     },
-    formatWarning: formatRajMismatchWarning,
+    formatWarning: (result) => formatMismatchWarning(result, "Raj 0.6B"),
+  };
+}
+
+function createTinyAsrAudioVerifier(locale: string): DialogAudioVerifier {
+  const batch = tinyAsrBatch(locale);
+  return {
+    verifierKey: `TelegramMessenger/TinyASR@${MODEL_REVISION}@${RUNTIME_REVISION}@${locale}@v1`,
+    preload: batch.preload,
+    async verifyPcm(pcm, sampleRate, expectedText, displayText) {
+      const transcript = await batch.transcribe(speechSamples(pcm, sampleRate));
+      return verifyTranscript(expectedText, transcript, displayText);
+    },
+    formatWarning: (result) => formatMismatchWarning(result, "TinyASR"),
   };
 }
 
@@ -75,9 +86,11 @@ export function createRajAudioVerifier(expectedModelId: string): DialogAudioVeri
  * verification is enabled but no Raj model is known yet.
  */
 export function audioVerifierOf(
-  state: RajVerificationState | undefined,
+  state: AudioVerificationState | undefined,
+  locale: string,
 ): DialogAudioVerifier | undefined {
   if (!state?.enabled) return undefined;
+  if (state.engine === "tinyasr") return createTinyAsrAudioVerifier(locale);
   const blocked = rajModelBlockedReason(state);
   if (blocked !== null || state.server.modelId === null) {
     throw new Error(
@@ -88,7 +101,7 @@ export function audioVerifierOf(
 }
 
 /**
- * Wrap any `DialogSynthProvider` (Pocket-TTS, VoxCPM2, AthanLab) with Raj 0.6B
+ * Wrap any `DialogSynthProvider` (Pocket-TTS, VoxCPM2, AthanLab) with audio
  * verification. Free local seedable providers that implement `synthesizeAttempt`
  * retry mismatched takes up to 3 seeds and keep the lowest-CER take; paid or
  * non-seedable providers synthesize once and verify locally without extra cost.
@@ -105,7 +118,7 @@ export function wrapProviderWithVerifier(
     displayText: string | undefined,
   ): Promise<CachedDialogWav> => {
     let bestTake: CachedDialogWav = initialTake;
-    let bestResult: RajVerificationResult | null = null;
+    let bestResult: VerificationResult | null = null;
 
     for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
       const raw =
@@ -161,7 +174,7 @@ export function wrapProviderWithVerifier(
     retryCachedOnVerificationMismatch: provider.retryCachedOnVerificationMismatch,
     prepareTake: (wav) => provider.prepareTake(wav),
     async preload() {
-      // Check the local verifier first so a stopped/mismatched Raj server fails
+      // Check the local verifier first so a missing model or server fails
       // before loading Pocket's ONNX bundle or buying a paid dialog.
       await verifier.preload();
       await provider.preload();

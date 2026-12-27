@@ -1,17 +1,29 @@
-# Optional audio verification with Raj 0.6B
+# Optional audio verification with TinyASR or Raj
+
+Studio and Narration Edit can compare synthesized audio with the script. **Verify audio**
+starts off. Turn it on to use **TinyASR** in your browser, or select **Raj 0.6B** to
+use a local server. The editor remembers this choice. Existing verification opt-ins stay
+enabled with TinyASR as the new default.
+
+## TinyASR in the browser
+
+The [WebAssembly runtime](https://github.com/dkaraush/tinyasr) and
+[language packs](https://huggingface.co/TelegramMessenger/TinyASR) run in a worker.
+The first check downloads a pack of about 30–40 MB and the speech detector.
+Studio chooses the script locale. Narration Edit uses the provider language or the
+active caption language for multilingual VoxCPM2. The worker checks each take at
+16 kHz and reuses the loaded model between checks. No Raj server is needed.
+If a language has no TinyASR pack, turn off verification to continue with that voice.
+
+Reference transcription is independent of verification. For VoxCPM2 Ultimate Cloning,
+select a saved voice and click **Transcribe with TinyASR**. Use Auto, select English or
+Burmese for a short clip, or choose Raj. Review the saved transcript before rendering.
+
+## Raj on this computer
 
 [Raj 0.6B](https://huggingface.co/spaces/aungzaythant/Raj-0.6B)
-(`aungzaythant/Raj-0.6B`, Apache 2.0) is a Burmese + English speech-to-text
-fine-tune of Qwen3-ASR-0.6B. In Next Editor Studio and Narration Edit, it can
-optionally transcribe synthesized narration locally and compare what the voice
-actually said against the lesson script.
-
-Verification is **off by default** and works across **every narration
-provider** — English (`Pocket-TTS`) and Burmese (`Howard`, `VoxCPM2`,
-`AthanLab`). Nothing contacts Raj unless you check **Verify audio with Raj 0.6B
-— optional**.
-
-## Why it runs on this computer
+(`aungzaythant/Raj-0.6B`, Apache 2.0) recognizes Burmese and English. Choose
+**Raj 0.6B** and enable **Verify audio** to show the server address and **Check Raj**.
 
 The public Hugging Face Space rejects cross-origin browser requests and puts
 every visitor behind one server lock, so verification runs locally through
@@ -69,34 +81,17 @@ llama.cpp/build/bin/llama-server \
 
 ## How verification works across providers
 
-1. **Pre-flight check**: Before synthesizing or verifying audio, Studio checks
-   `GET /v1/models` on the Raj server and confirms that `--mmproj` multimodal
-   audio input is loaded. For paid providers, this runs _before_ buying a take.
-2. **Audio preprocessing**: Each candidate audio buffer is resampled to 16 kHz
-   mono PCM16 WAV (split at the quietest 100 ms boundary in `[15 s, 18 s]` if
-   over 18 s) and sent to `POST /v1/chat/completions` (`temperature: 0`,
-   `seed: 42`, `cache_prompt: false`).
-3. **Transcript comparison**: Raj's transcript (after `<asr_text>`) is compared
-   to the dialog text after NFC normalization, lowercasing, folding Burmese
-   digits (`၀–၉`) to ASCII (`0–9`), and stripping whitespace and punctuation.
-   Both the lexicon-respelled speech text and the pre-lexicon display text are
-   checked so pronunciation respellings (such as `struct` → `struckt` or
-   `Vite` → `veet`) never cause false mismatches.
-4. **Provider-aware retry & cost protection**:
-   - **Howard (on-device, free)**: verifies each chunk independently and
-     retries mismatched chunks up to 3 deterministic seeds (`seed`, `seed + 1`,
-     `seed + 2`) before joining.
-   - **Pocket-TTS (in-page, free)**: verifies each dialog and retries up to 3
-     deterministic seeds (`seed`, `seed + 1`, `seed + 2`) on mismatch.
-   - **VoxCPM2 (Modal, paid) & AthanLab (paid API)**: synthesizes **once** and
-     verifies locally with Raj — never re-buying takes automatically.
-5. **Zero cache invalidation**: Turning verification on or off never changes a
-   dialog's cache key (`ttsRequestHash`). Already-cached takes (including paid
-   ones) are verified locally with Raj once, stamped in cache metadata
-   (`X-Studio-Tts-Verified-By`), and skipped on later renders. If an unverified
-   cached take from a free local voice fails Raj, it is re-synthesized with
-   retries; if a paid cached take fails, it is kept and flagged with a warning.
-6. **Warnings**: Any dialog (in `/studio` build warnings) or regenerated
-   segment (in `/narration-edit`) that still exceeds `35%` CER (with a 4-edit
-   floor, or an empty transcript on text of 4+ characters) displays a warning
-   with the CER and what Raj heard so you can listen and reword or re-roll.
+1. Studio loads TinyASR or checks the Raj server before buying an uncached take.
+   For Raj, the server must have the audio projector loaded. The editor splits
+   audio into 16 kHz PCM16 WAV clips of up to 18 seconds and sends them to the
+   loopback server's `/v1/chat/completions` endpoint.
+2. The editor compares the transcript with both the spoken and display versions of
+   the script, ignoring punctuation, whitespace, case and Burmese versus ASCII digits.
+   A mismatch means over 35% character error with a four-edit allowance, or no
+   recognized speech for four or more expected characters.
+3. Howard retries individual chunks. Pocket-TTS and local VoxCPM2 retry dialogs.
+   Each allows up to three seeds. Paid VoxCPM2 and AthanLab takes are checked once.
+   Remaining mismatches appear as warnings with the error rate and recognized words.
+4. Changing the verifier preserves synthesized audio cache keys. The editor rechecks
+   cached takes when the verifier stamp changes, including a change of TinyASR
+   revision or language. It keeps paid takes even when they fail verification.

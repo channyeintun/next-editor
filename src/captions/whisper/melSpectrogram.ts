@@ -1,3 +1,4 @@
+import { SPEECH_SAMPLE_RATE } from "../../speech/transcription";
 // ============================================================================
 // Whisper's input features: an 80-bin log-mel spectrogram of a 30 s window of
 // 16 kHz mono audio, computed as OpenAI's reference and transformers'
@@ -6,7 +7,7 @@
 // peak and rescaled).
 // ============================================================================
 
-export const WHISPER_SAMPLE_RATE = 16_000;
+export const WHISPER_SAMPLE_RATE = SPEECH_SAMPLE_RATE;
 export const WHISPER_N_FFT = 400;
 export const WHISPER_HOP_LENGTH = 160;
 export const WHISPER_N_MELS = 80;

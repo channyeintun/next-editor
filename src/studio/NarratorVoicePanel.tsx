@@ -27,6 +27,11 @@ import {
   localVoxCpm2ProfileOf,
   modalVoxCpm2BurmeseProfileOf,
 } from "./tts/profiles";
+import RecognizerSelect from "../speech/RecognizerSelect";
+import { tinyAsrLocale, type ReferenceRecognizer } from "../speech/recognizer";
+import { SPEECH_SAMPLE_RATE } from "../speech/transcription";
+import { transcribeWithTinyAsr, transcriptText } from "../speech/tinyasr/client";
+import { resampleKaiserSinc } from "./tts/resample";
 import { rajServerUrl, transcribeWithRaj } from "./tts/raj/server";
 import { synthesizeLocalVoxCpm2Wav } from "./tts/voxcpm2/localSynth";
 import { BURMESE_CALIBRATION_SENTENCE, type VoxCpm2SynthesisOptions } from "./tts/voxcpm2/options";
@@ -138,15 +143,30 @@ async function prepareAndSaveVoice(
     : saveCustomVoice(name, samples);
 }
 
-/** Transcribe a saved reference clip locally with Raj 0.6B and persist its transcript. */
-async function transcribeVoiceWithRaj(voice: SavedCustomVoice): Promise<SavedCustomVoice> {
-  const transcript = await transcribeWithRaj(
-    rajServerUrl(),
-    floatTo16BitPcm(voice.samples),
-    voice.sampleRate,
-  );
+/** Always keep the stored reference intact. Only transfer a fresh 16 kHz buffer. */
+async function transcribeVoice(
+  voice: SavedCustomVoice,
+  recognizer: ReferenceRecognizer,
+): Promise<SavedCustomVoice> {
+  let transcript: string;
+  if (recognizer === "raj") {
+    transcript = await transcribeWithRaj(
+      rajServerUrl(),
+      floatTo16BitPcm(voice.samples),
+      voice.sampleRate,
+    );
+  } else {
+    const samples = resampleKaiserSinc(voice.samples, voice.sampleRate, SPEECH_SAMPLE_RATE);
+    const { words } = await transcribeWithTinyAsr(
+      samples === voice.samples ? samples.slice() : samples,
+      {
+        language: tinyAsrLocale(recognizer),
+      },
+    );
+    transcript = transcriptText(words);
+  }
   if (!transcript.trim()) {
-    throw new Error("Raj 0.6B returned an empty transcript for this reference voice");
+    throw new Error("No speech was found in this reference voice.");
   }
   return updateCustomVoiceTranscript(voice.id, transcript);
 }
@@ -261,6 +281,8 @@ export default function NarratorVoicePanel({
   const [useCalibrationTranscript, setUseCalibrationTranscript] = useState(false);
   const useCalibrationRef = useRef(false);
   useCalibrationRef.current = useCalibrationTranscript;
+  const [recognizer, setRecognizer] = useState<ReferenceRecognizer>("tinyasr");
+  const recognizerLabel = recognizer === "raj" ? "Raj" : "TinyASR";
   const [transcriptDraft, setTranscriptDraft] = useState("");
   const transcriptInputId = useId();
   const voiceFileInputRef = useRef<HTMLInputElement | null>(null);
@@ -353,15 +375,15 @@ export default function NarratorVoicePanel({
     });
   };
 
-  const autoTranscribeWithRaj = () => {
+  const autoTranscribe = () => {
     if (!selectedVoice) return;
     const target = selectedVoice;
     void runVoiceTask(
       setVoiceBusy,
       onError,
-      `Transcribing "${target.name}" with Raj 0.6B…`,
+      `Transcribing "${target.name}" with ${recognizerLabel}…`,
       async () => {
-        const updated = await transcribeVoiceWithRaj(target);
+        const updated = await transcribeVoice(target, recognizer);
         setTranscriptDraft(updated.transcript ?? "");
         setCustomVoices(await listCustomVoices());
       },
@@ -627,14 +649,24 @@ export default function NarratorVoicePanel({
               Save transcript
               <HoverRing />
             </button>
+            <RecognizerSelect
+              alternative="raj"
+              value={recognizer}
+              onChange={setRecognizer}
+              disabled={disabled || voiceBusy !== null || voiceRecording}
+            />
             <button
               type="button"
               disabled={disabled || voiceBusy !== null || voiceRecording}
-              onClick={autoTranscribeWithRaj}
+              onClick={autoTranscribe}
               className="shrink-0 rounded-md bg-[#222d3b] px-2 py-1 text-[11px] font-bold uppercase tracking-[0.04em] text-[#8db8ef] transition-colors hover:bg-[#2a3a4d] disabled:cursor-not-allowed disabled:opacity-50"
-              title="Run local Raj 0.6B ASR (http://127.0.0.1:8081) on this reference clip"
+              title={
+                recognizer === "raj"
+                  ? "Use your local Raj server"
+                  : "Transcribe in this browser. The first use downloads a language pack."
+              }
             >
-              Transcribe with Raj
+              Transcribe with {recognizerLabel}
               <HoverRing />
             </button>
           </div>

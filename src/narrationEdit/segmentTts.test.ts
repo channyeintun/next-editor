@@ -156,6 +156,7 @@ describe("segmentTts", () => {
 
   it("enforces Raj 0.6B server reachability across every provider only when verification is enabled", () => {
     const unreachableRaj = {
+      engine: "raj" as const,
       enabled: true,
       server: {
         reachable: false,
@@ -164,14 +165,16 @@ describe("segmentTts", () => {
       },
     };
     const readyRaj = {
+      engine: "raj" as const,
       enabled: true,
       server: { reachable: true, modelId: "Raj-0.6B-Q8_0.gguf", reason: null },
     };
 
     // Blocks Pocket-TTS, VoxCPM2, AthanLab, and Howard when Raj is enabled and unreachable.
     expect(
-      resolveSegmentVoiceProfile(baseSetup({ provider: "pocket", rajVerification: unreachableRaj }))
-        .ok,
+      resolveSegmentVoiceProfile(
+        baseSetup({ provider: "pocket", audioVerification: unreachableRaj }),
+      ).ok,
     ).toBe(false);
     expect(
       resolveSegmentVoiceProfile(
@@ -179,7 +182,7 @@ describe("segmentTts", () => {
           provider: "voxcpm2",
           burmeseVoxCpm2Enabled: true,
           narratorVoice: makeVoice(8),
-          rajVerification: unreachableRaj,
+          audioVerification: unreachableRaj,
         }),
       ).ok,
     ).toBe(false);
@@ -189,14 +192,14 @@ describe("segmentTts", () => {
           provider: "howard",
           narratorVoice: makeVoice(8),
           howardServer: { reachable: true, modelId: "howard-q8", reason: null },
-          rajVerification: unreachableRaj,
+          audioVerification: unreachableRaj,
         }),
       ).ok,
     ).toBe(false);
 
     // Succeeds across providers once Raj is reachable (or when verification is disabled).
     expect(
-      resolveSegmentVoiceProfile(baseSetup({ provider: "pocket", rajVerification: readyRaj })).ok,
+      resolveSegmentVoiceProfile(baseSetup({ provider: "pocket", audioVerification: readyRaj })).ok,
     ).toBe(true);
     expect(
       resolveSegmentVoiceProfile(
@@ -204,7 +207,7 @@ describe("segmentTts", () => {
           provider: "voxcpm2",
           burmeseVoxCpm2Enabled: true,
           narratorVoice: makeVoice(8),
-          rajVerification: readyRaj,
+          audioVerification: readyRaj,
         }),
       ).ok,
     ).toBe(true);
@@ -212,7 +215,7 @@ describe("segmentTts", () => {
       resolveSegmentVoiceProfile(
         baseSetup({
           provider: "pocket",
-          rajVerification: { enabled: false, server: unreachableRaj.server },
+          audioVerification: { engine: "raj", enabled: false, server: unreachableRaj.server },
         }),
       ).ok,
     ).toBe(true);

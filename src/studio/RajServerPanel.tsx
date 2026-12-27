@@ -5,24 +5,12 @@ import { copyTextToClipboard } from "../utils/clipboard";
 import { RAJ_SPACE_URL, RAJ_START_COMMAND, rajServerUrlOf } from "./tts/raj/protocol";
 import {
   fetchRajServerModel,
-  isRajVerificationEnabled,
-  RAJ_SERVER_NOT_REPORTED,
-  RAJ_VERIFICATION_OFF,
   rajServerReportOf,
   rajServerUrl,
   rememberedRajModel,
   storeRajServerUrl,
-  storeRajVerificationEnabled,
   type RajServerReport,
-  type RajVerificationState,
 } from "./tts/raj/server";
-
-/**
- * Optional, provider-agnostic audio verification toggle and local Raj 0.6B
- * server panel. Works with every Studio narration provider (Pocket-TTS,
- * Howard, VoxCPM2, AthanLab). Off by default: makes zero network requests
- * until the author turns verification on.
- */
 
 const SETUP_GUIDE_URL =
   "https://github.com/channyeintun/next-editor/blob/main/docs/audio-verification-raj.md";
@@ -31,11 +19,6 @@ const BUTTON_CLASS =
   "shrink-0 rounded-md bg-[#222d3b] px-2.5 py-1.5 text-[12px] font-bold uppercase tracking-[0.04em] text-[#8db8ef] transition-colors hover:bg-[#2a3a4d] disabled:cursor-not-allowed disabled:opacity-50";
 const LINK_CLASS = "text-[#8db8ef] underline underline-offset-2 hover:text-sky-200";
 const COPIED_NOTICE_MS = 2_000;
-
-export interface RajPanelProps {
-  disabled: boolean;
-  onChange: (state: RajVerificationState) => void;
-}
 
 function RajStartCommand() {
   const [copied, setCopied] = useState(false);
@@ -70,7 +53,7 @@ function RajStartCommand() {
   );
 }
 
-function RajServerPanel({
+export default function RajServerPanel({
   disabled,
   onServerChange,
 }: {
@@ -191,40 +174,6 @@ function RajServerPanel({
         ). On-device voices retry mismatches automatically; paid voices audit once without extra
         cost, and remaining mismatches appear in warnings.
       </p>
-    </div>
-  );
-}
-
-export default function RajPanel({ disabled, onChange }: RajPanelProps) {
-  const [enabled, setEnabled] = useState(isRajVerificationEnabled);
-
-  const toggle = (nextEnabled: boolean) => {
-    setEnabled(nextEnabled);
-    storeRajVerificationEnabled(nextEnabled);
-    onChange(
-      nextEnabled ? { enabled: true, server: RAJ_SERVER_NOT_REPORTED } : RAJ_VERIFICATION_OFF,
-    );
-  };
-
-  return (
-    <div className="mt-2 text-[12px] text-slate-300">
-      <label className="flex items-center gap-2">
-        <input
-          type="checkbox"
-          checked={enabled}
-          disabled={disabled}
-          onChange={(event) => toggle(event.target.checked)}
-          className="size-3.5 accent-sky-500 disabled:opacity-50"
-        />
-        <span>Verify audio with Raj 0.6B</span>
-        <span className="text-slate-400">— optional</span>
-      </label>
-      {enabled ? (
-        <RajServerPanel
-          disabled={disabled}
-          onServerChange={(server) => onChange({ enabled: true, server })}
-        />
-      ) : null}
     </div>
   );
 }

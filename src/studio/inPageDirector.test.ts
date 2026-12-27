@@ -15,8 +15,8 @@ import {
   type ModalVoxCpm2VoiceProfile,
   type PocketVoiceProfile,
 } from "./tts/profiles";
-import type { DialogAudioVerifier } from "./tts/raj/audioVerifier";
-import { formatRajMismatchWarning, verifyRajTranscript } from "./tts/raj/verify";
+import type { DialogAudioVerifier } from "./tts/verification/audioVerifier";
+import { formatMismatchWarning, verifyTranscript } from "./tts/verification/verify";
 import type { DialogSynthProvider } from "./tts/synthProvider";
 import { decodeWavPcm16, encodeWavPcm16 } from "./tts/wav";
 
@@ -649,10 +649,10 @@ describe("buildPlanFromScript narration", () => {
           verifiedCount += 1;
           // Dialog 1 fails verification; all later dialogs pass.
           const heard = verifiedCount === 1 ? "wrong unrelated words" : expectedText;
-          return verifyRajTranscript(expectedText, heard, displayText);
+          return verifyTranscript(expectedText, heard, displayText);
         },
       ),
-      formatWarning: formatRajMismatchWarning,
+      formatWarning: (result) => formatMismatchWarning(result, "Raj 0.6B"),
     };
 
     const first = await buildPlanFromScript(script, { voiceProfile: profile, audioVerifier });
@@ -699,12 +699,12 @@ describe("buildPlanFromScript narration", () => {
         async (_pcm, _rate, expectedText, displayText) => {
           if (!dialog1Seen) {
             dialog1Seen = true;
-            return verifyRajTranscript(expectedText, "garbled noise", displayText);
+            return verifyTranscript(expectedText, "garbled noise", displayText);
           }
-          return verifyRajTranscript(expectedText, displayText ?? expectedText, displayText);
+          return verifyTranscript(expectedText, displayText ?? expectedText, displayText);
         },
       ),
-      formatWarning: formatRajMismatchWarning,
+      formatWarning: (result) => formatMismatchWarning(result, "Raj 0.6B"),
     };
 
     const result = await buildPlanFromScript(script, { audioVerifier });

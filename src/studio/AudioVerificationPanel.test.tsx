@@ -1,13 +1,19 @@
+import { useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
-import RajPanel, { type RajPanelProps } from "./RajPanel";
+import AudioVerificationPanel from "./AudioVerificationPanel";
+import {
+  initialAudioVerificationState,
+  verificationReadiness,
+  type AudioVerificationState,
+} from "./tts/verification/settings";
 
-const ENABLED_KEY = "next-editor:studio:audio-verify-raj";
+const ENABLED_KEY = "next-editor:studio:audio-verify";
 const SERVER_URL_KEY = "next-editor:studio:raj-server-url";
 const RAJ_MODEL_ID = "Raj-0.6B-Q8_0.gguf";
 
-const onChange = vi.fn<RajPanelProps["onChange"]>();
+const onChange = vi.fn<(value: AudioVerificationState) => void>();
 const fetchSpy = vi.fn<(input: string | URL | Request, init?: RequestInit) => Promise<Response>>();
 
 function rajModelsResponse(id = RAJ_MODEL_ID): Response {
@@ -21,17 +27,36 @@ function rajModelsResponse(id = RAJ_MODEL_ID): Response {
   );
 }
 
+function ControlledPanel({ disabled }: { disabled: boolean }) {
+  const [state, setState] = useState(initialAudioVerificationState);
+  return (
+    <AudioVerificationPanel
+      disabled={disabled}
+      value={state}
+      onChange={(next) => {
+        setState(next);
+        onChange(next);
+      }}
+    />
+  );
+}
+
+function selectRaj() {
+  fireEvent.change(screen.getByLabelText("Audio verification model"), { target: { value: "raj" } });
+}
+
 function renderPanel(disabled = false) {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
     <QueryClientProvider client={queryClient}>
-      <RajPanel disabled={disabled} onChange={onChange} />
+      <ControlledPanel disabled={disabled} />
     </QueryClientProvider>,
   );
 }
 
 function lastState() {
-  return onChange.mock.calls.at(-1)?.[0];
+  const state = onChange.mock.calls.at(-1)?.[0];
+  return state?.engine === "raj" ? state : undefined;
 }
 
 beforeEach(() => {
@@ -45,26 +70,46 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe("RajPanel", () => {
+describe("AudioVerificationPanel", () => {
   it("stays off by default and makes zero requests to port 8081", () => {
     renderPanel();
     const checkbox = screen.getByRole<HTMLInputElement>("checkbox", {
-      name: /Verify audio with Raj 0\.6B/,
+      name: /Verify audio/,
     });
     expect(checkbox.checked).toBe(false);
+    expect(screen.getByLabelText("Audio verification model")).toHaveValue("tinyasr");
+    fireEvent.click(checkbox);
+    const next = initialAudioVerificationState();
+    expect(next).toEqual({ enabled: true, engine: "tinyasr" });
+    expect(verificationReadiness(next)).toEqual({
+      waitingForRaj: false,
+      modelNeeded: null,
+      serverNeeded: null,
+    });
     expect(fetchSpy).not.toHaveBeenCalled();
     expect(screen.queryByLabelText("Raj 0.6B server address")).toBeNull();
+  });
+
+  it("keeps an existing verification opt-in without requiring a Raj server", () => {
+    localStorage.setItem("next-editor:studio:audio-verify-raj", "true");
+    renderPanel();
+    expect(screen.getByRole("checkbox")).toBeChecked();
+    expect(screen.getByLabelText("Audio verification model")).toHaveValue("tinyasr");
+    expect(fetchSpy).not.toHaveBeenCalled();
   });
 
   it("probes the local Raj 0.6B server when enabled and disables cleanly when unchecked", async () => {
     renderPanel();
     const checkbox = screen.getByRole<HTMLInputElement>("checkbox", {
-      name: /Verify audio with Raj 0\.6B/,
+      name: /Verify audio/,
     });
 
+    selectRaj();
+    expect(fetchSpy).not.toHaveBeenCalled();
     fireEvent.click(checkbox);
     await waitFor(() =>
       expect(lastState()).toEqual({
+        engine: "raj",
         enabled: true,
         server: { modelId: RAJ_MODEL_ID, reachable: true, reason: null },
       }),
@@ -89,7 +134,8 @@ describe("RajPanel", () => {
     });
     renderPanel();
 
-    fireEvent.click(screen.getByRole("checkbox", { name: /Verify audio with Raj 0\.6B/ }));
+    selectRaj();
+    fireEvent.click(screen.getByRole("checkbox", { name: /Verify audio/ }));
     expect(await screen.findByText(/^curl -fsSL .*\/scripts\/raj\.sh \| sh$/)).toBeTruthy();
     await waitFor(() => expect(lastState()?.server.reason).toContain("no server answers"));
     expect(lastState()?.server.reachable).toBe(false);
@@ -112,9 +158,8 @@ describe("RajPanel", () => {
 
   it("disables its checkbox while a render or voice task is running", () => {
     renderPanel(true);
-    expect(
-      screen.getByRole<HTMLInputElement>("checkbox", { name: /Verify audio with Raj 0\.6B/ })
-        .disabled,
-    ).toBe(true);
+    expect(screen.getByRole<HTMLInputElement>("checkbox", { name: /Verify audio/ }).disabled).toBe(
+      true,
+    );
   });
 });

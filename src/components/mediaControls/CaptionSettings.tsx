@@ -1,3 +1,4 @@
+import RecognizerSelect from "../../speech/RecognizerSelect";
 import { Captions, Download, LoaderCircle, Sparkles } from "lucide-react";
 import type { CaptionTrack, Recording } from "../../core/src/types";
 import { serializeCuesToVtt } from "../../captions/serializeVtt";
@@ -73,16 +74,26 @@ const CaptionSettings = ({
             </button>
           </div>
         ) : (
-          <button
-            type="button"
-            onClick={() => void captionGeneration.start(recording)}
-            disabled={isNarrationBeingEdited}
-            title="Transcribe the narration on this device; the audio never leaves your browser"
-            className="group/row flex w-full items-center gap-2.5 rounded-md px-2.5 py-1.5 text-left text-sm font-medium text-slate-200 transition-colors hover:bg-slate-700 disabled:opacity-40 disabled:hover:bg-transparent"
-          >
-            <MenuRowIcon icon={Sparkles} />
-            Generate captions
-          </button>
+          <>
+            <button
+              type="button"
+              onClick={() => void captionGeneration.start(recording)}
+              disabled={isNarrationBeingEdited}
+              title="Transcribe the narration on this device; the audio never leaves your browser"
+              className="group/row flex w-full items-center gap-2.5 rounded-md px-2.5 py-1.5 text-left text-sm font-medium text-slate-200 transition-colors hover:bg-slate-700 disabled:opacity-40 disabled:hover:bg-transparent"
+            >
+              <MenuRowIcon icon={Sparkles} />
+              Generate captions
+            </button>
+            <div className="pb-1 pl-9">
+              <RecognizerSelect
+                alternative="whisper"
+                value={captionGeneration.recognizer}
+                onChange={captionGeneration.setRecognizer}
+                disabled={isNarrationBeingEdited}
+              />
+            </div>
+          </>
         )
       ) : null}
       {captionGeneration.state.status === "failed" ? (

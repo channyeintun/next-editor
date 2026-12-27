@@ -13,8 +13,11 @@ import {
 } from "../studio/tts/customVoices";
 import { HOWARD_SERVER_NOT_REPORTED, type HowardServerReport } from "../studio/tts/howard/server";
 import { howardNarrationProfileOf } from "../studio/tts/howardSynth";
-import { audioVerifierOf } from "../studio/tts/raj/audioVerifier";
-import { rajServerBlockedReason, type RajVerificationState } from "../studio/tts/raj/server";
+import { audioVerifierOf } from "../studio/tts/verification/audioVerifier";
+import {
+  verificationReadiness,
+  type AudioVerificationState,
+} from "../studio/tts/verification/settings";
 import {
   athanLabProfileOf,
   customVoiceProfileOf,
@@ -62,8 +65,8 @@ export interface StudioTtsSetupState {
   voxCpm2LocalServer?: LocalVoxCpm2ServerReport;
   voxCpm2Options?: VoxCpm2SynthesisOptions;
   narratorVoice: SavedCustomVoice | null;
-  /** Optional provider-agnostic Raj 0.6B verification state (off when omitted). */
-  rajVerification?: RajVerificationState;
+  captionLanguage?: string;
+  audioVerification?: AudioVerificationState;
 }
 
 export type ResolvedVoiceSetup =
@@ -87,9 +90,9 @@ export function nextRandomSeed(currentSeed: number): number {
  * exact same rules as `/studio` (`StudioController.narrationVoiceOf`).
  */
 export function resolveSegmentVoiceProfile(setup: StudioTtsSetupState): ResolvedVoiceSetup {
-  const rajBlocked = rajServerBlockedReason(setup.rajVerification);
-  if (rajBlocked !== null) {
-    return { ok: false, reason: rajBlocked };
+  const { serverNeeded } = verificationReadiness(setup.audioVerification);
+  if (serverNeeded !== null) {
+    return { ok: false, reason: serverNeeded };
   }
 
   const { provider, narratorVoice } = setup;
@@ -237,7 +240,12 @@ export async function synthesizeSegmentTake({
     trimmed.split(/\s+/),
     narrationLexiconFor(language, setup.provider),
   );
-  const audioVerifier = audioVerifierOf(setup.rajVerification);
+  const multilingual = setup.provider === "voxcpm2" || setup.provider === "voxcpm2-local";
+  const locale =
+    multilingual && setup.captionLanguage && setup.captionLanguage !== "und"
+      ? setup.captionLanguage
+      : language;
+  const audioVerifier = audioVerifierOf(setup.audioVerification, locale);
   const synthProvider = createDialogSynthProvider(resolved.profile, seed, onPhase, audioVerifier);
 
   onPhase?.("Preparing voice…");

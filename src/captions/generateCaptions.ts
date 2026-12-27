@@ -1,32 +1,32 @@
 import type { CaptionCue, Recording } from "../core/src/types";
 import { decodeAudioBlob } from "../core/src/utils/audioDecode";
-import { WHISPER_SAMPLE_RATE } from "./whisper/melSpectrogram";
-import type { TranscribedSegment } from "./whisper/whisperTranscriber";
-import { proxy, transfer, wrap } from "comlink";
-import type { CaptionWorkerApi, CaptionWorkerProgress } from "./whisper/captionWorker";
+import { SPEECH_SAMPLE_RATE, type SpeechProgress, type TimedText } from "../speech/transcription";
+import { transcribeWithTinyAsr } from "../speech/tinyasr/client";
+import { wordsToCues } from "./wordsToCues";
+import { displayLength, MAX_CUE_CHARACTERS, MAX_CUE_MS } from "./cueLimits";
+import { transcribeWithWhisperWorker } from "./whisper/client";
+import { tinyAsrLocale, type CaptionRecognizer } from "../speech/recognizer";
 import { isWorkspaceTextFile } from "../types/workspace";
 import { WORKSPACE_LESSON_TYPE_LABELS } from "../types/lessonTypes";
 
 // ============================================================================
 // Captions for a human-recorded narration, generated on this device: the audio
-// never leaves the browser. Whisper runs in a worker (captionWorker.ts); this
+// never leaves the browser. Recognition runs in a worker; this
 // side decodes the narration, prompts the model with the lesson's vocabulary,
 // and turns its segments into caption cues on the recording's clock.
 // ============================================================================
 
-/** Cues longer than this are split, so each fits a caption line or two. */
-const MAX_CUE_CHARACTERS = 84;
-const MAX_CUE_MS = 7_000;
 /** A long, slow segment is split no finer than this, or its cues would flicker by word. */
 const MIN_SPLIT_CHARACTERS = 32;
 
-export type CaptionGenerationProgress =
-  | { phase: "model"; fraction: number }
-  | { phase: "transcribe"; fraction: number };
+export type CaptionGenerationProgress = SpeechProgress;
 
 /** The narration as 16 kHz mono samples: every channel averaged. */
-async function decodeNarration(audio: Blob): Promise<Float32Array<ArrayBuffer>> {
-  const buffer = await decodeAudioBlob(audio, WHISPER_SAMPLE_RATE);
+async function decodeNarration(
+  audio: Blob,
+  signal?: AbortSignal,
+): Promise<Float32Array<ArrayBuffer>> {
+  const buffer = await decodeAudioBlob(audio, SPEECH_SAMPLE_RATE, signal);
   if (buffer.numberOfChannels === 1) return buffer.getChannelData(0).slice();
   const mono = new Float32Array(buffer.length);
   for (let channel = 0; channel < buffer.numberOfChannels; channel++) {
@@ -69,7 +69,7 @@ const LIBRARY_NAMES: Record<string, string> = {
 /**
  * What the lesson is likely to say that a speech model mishears: its libraries (from
  * package.json), its language, and its files, as the lesson ends (by then it has
- * everything it talks about). Whisper takes it as a prompt.
+ * everything it talks about). Both recognizers use this context.
  */
 export function buildCaptionPrompt(recording: Recording): string | undefined {
   const snapshot = recording.workspaceEvents?.at(-1)?.snapshot ?? recording.workspaceSnapshot;
@@ -141,23 +141,6 @@ function splitParts(text: string, pattern: RegExp): SplitPart[] {
   return parts;
 }
 
-const graphemeSegmenter =
-  typeof Intl.Segmenter === "function"
-    ? new Intl.Segmenter(undefined, { granularity: "grapheme" })
-    : null;
-
-/**
- * Characters as a reader sees them: a Burmese syllable's vowel signs and stacked
- * consonants are code units of their own but take no extra width on the line.
- * ASCII is counted by length, exactly as before.
- */
-function displayLength(text: string): number {
-  if (!graphemeSegmenter || !/[\u0080-￿]/.test(text)) return text.length;
-  let count = 0;
-  for (const _ of graphemeSegmenter.segment(text)) count++;
-  return count;
-}
-
 /** Joins parts greedily into pieces of at most `limit` characters. */
 function pack(parts: readonly SplitPart[], limit: number): string[] {
   const pieces: string[] = [];
@@ -184,12 +167,12 @@ function splitText(text: string, limit: number, level = 0): string[] {
 }
 
 /**
- * Caption cues from Whisper's segments: on the recording's clock (the narration starts
+ * Caption cues from timed segments: on the recording's clock (the narration starts
  * `offsetMs` into it), within its length, and split so no cue runs long in text or in
  * time. A split shares its segment's time by characters.
  */
 export function segmentsToCues(
-  segments: readonly TranscribedSegment[],
+  segments: readonly TimedText[],
   offsetMs: number,
   durationMs: number,
 ): CaptionCue[] {
@@ -214,69 +197,31 @@ export function segmentsToCues(
   return cues;
 }
 
-/**
- * Transcribes a recording's narration on this device. The first run downloads the
- * speech model (~79 MB, cached after that); both phases report progress.
- */
+/** Transcribe on-device with the selected recognizer. Audio never leaves the browser. */
 export async function generateCaptions(
   recording: Recording,
   audio: Blob,
   options: {
+    recognizer?: CaptionRecognizer;
     onProgress?: (progress: CaptionGenerationProgress) => void;
     signal?: AbortSignal;
   } = {},
 ): Promise<{ language: string; cues: CaptionCue[] }> {
-  const samples = await decodeNarration(audio);
+  const samples = await decodeNarration(audio, options.signal);
   options.signal?.throwIfAborted();
-
-  const worker = new Worker(new URL("./whisper/captionWorker.ts", import.meta.url), {
-    name: "next-editor-captions",
-    type: "module",
-  });
-  try {
-    // Comlink settles a call only on a reply, so a worker that dies (or an abort, which
-    // terminates it) must reject the wait itself.
-    const stopped = new Promise<never>((_, reject) => {
-      worker.addEventListener("error", (event) =>
-        reject(new Error(event.message || "Captioning failed")),
-      );
-      options.signal?.addEventListener(
-        "abort",
-        () => reject(options.signal?.reason ?? new DOMException("Aborted", "AbortError")),
-        { once: true },
-      );
-    });
-    // Once the call has settled, a later rejection (an abort after the fact) is nobody's.
-    stopped.catch(() => {});
-    const onProgress = (progress: CaptionWorkerProgress) =>
-      options.onProgress?.(
-        progress.phase === "model"
-          ? {
-              phase: "model",
-              fraction: progress.totalBytes > 0 ? progress.loadedBytes / progress.totalBytes : 0,
-            }
-          : {
-              phase: "transcribe",
-              fraction:
-                progress.totalSeconds > 0 ? progress.doneSeconds / progress.totalSeconds : 0,
-            },
-      );
-    const transcript = await Promise.race([
-      wrap<CaptionWorkerApi>(worker).transcribe(
-        transfer({ samples, prompt: buildCaptionPrompt(recording) }, [samples.buffer]),
-        proxy(onProgress),
-      ),
-      stopped,
-    ]);
-    return {
-      language: transcript.language,
-      cues: segmentsToCues(
-        transcript.segments,
-        recording.audioStartOffsetMs ?? 0,
-        recording.duration,
-      ),
-    };
-  } finally {
-    worker.terminate();
-  }
+  const prompt = buildCaptionPrompt(recording);
+  const recognition =
+    options.recognizer === "whisper"
+      ? await transcribeWithWhisperWorker({ samples, prompt }, options)
+      : await transcribeWithTinyAsr(samples, {
+          ...options,
+          prompt,
+          language: tinyAsrLocale(options.recognizer ?? "tinyasr"),
+        });
+  const offset = recording.audioStartOffsetMs ?? 0;
+  const cues =
+    "words" in recognition
+      ? wordsToCues(recognition.words, offset, recording.duration)
+      : segmentsToCues(recognition.segments, offset, recording.duration);
+  return { language: recognition.language, cues };
 }

@@ -20,7 +20,7 @@ Two zero-billing alternatives use the exact same VoxCPM2 modes and take hashes:
    configuration. The Studio shows `VoxCPM2 (Modal · 30 languages)` only when
    all are present.
 2. The user records or uploads 5–20 seconds of the narrator (and optionally
-   saves or auto-transcribes its exact transcript with local Raj 0.6B for
+   saves or auto-transcribes its exact transcript with TinyASR or Raj for
    Ultimate Cloning). Uncached dialogs pass through versioned TypeScript text
    prep (`VOXCPM2_TEXT_PREP_VERSION = 1`, which neutralizes leading `(...)` so
    spoken parentheses never hijack VoxCPM2's voice-control parser; Python keeps
@@ -341,7 +341,7 @@ In the **VoxCPM2 settings** panel you can switch between:
 - **Mode**: `Classic Controllable (v1)` (default, preserves existing cached
   takes), `Refined Controllable (v2)`, or `Ultimate Cloning` (requires a saved
   reference transcript — enter it in the **Narrator voice** panel or click
-  **Transcribe with Raj** to fill it from local Raj 0.6B ASR).
+  **Transcribe with TinyASR** to fill it in the browser).
 - **Quality**: `Standard (10 steps)` or `High Detail (16 steps)`.
 - **Denoise reference**: runs ZipEnhancer once on the narrator clip before
   cloning (helpful for non-studio mic recordings).

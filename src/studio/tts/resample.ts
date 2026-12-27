@@ -1,7 +1,8 @@
+import { SPEECH_SAMPLE_RATE } from "../../speech/transcription";
 /**
  * Deterministic, environment-agnostic rational polyphase Kaiser-windowed sinc
  * resampler. Shared by AthanLab WAV normalization (arbitrary rate → 48 kHz)
- * and Raj 0.6B audio verification (24 kHz → 16 kHz).
+ * and audio verification (synthesizer rate → 16 kHz).
  */
 
 /** Rates this module reads and writes; outside them a header is not trusted. */
@@ -148,4 +149,10 @@ export function resampleKaiserSinc(
     }
   }
   return output;
+}
+
+/** Normalize a synthesized mono PCM16 take for on-device recognition. */
+export function speechSamples(pcm: Int16Array, sampleRate: number): Float32Array {
+  const floats = Float32Array.from(pcm, (value) => (value < 0 ? value / 0x8000 : value / 0x7fff));
+  return resampleKaiserSinc(floats, sampleRate, SPEECH_SAMPLE_RATE);
 }

@@ -3,7 +3,7 @@ import { ChevronDown, ChevronUp, Volume2 } from "lucide-react";
 import AthanLabPanel from "../studio/AthanLabPanel";
 import HowardPanel from "../studio/HowardPanel";
 import NarratorVoicePanel, { type NarratorVoiceTask } from "../studio/NarratorVoicePanel";
-import RajPanel from "../studio/RajPanel";
+import AudioVerificationPanel from "../studio/AudioVerificationPanel";
 import VoxCpm2LocalPanel from "../studio/VoxCpm2LocalPanel";
 import VoxCpm2Panel from "../studio/VoxCpm2Panel";
 import {
@@ -13,7 +13,7 @@ import {
 } from "../studio/narrationLanguage";
 import type { SavedCustomVoice } from "../studio/tts/customVoices";
 import type { HowardServerReport } from "../studio/tts/howard/server";
-import type { RajVerificationState } from "../studio/tts/raj/server";
+import type { AudioVerificationState } from "../studio/tts/verification/settings";
 import type { LocalVoxCpm2ServerReport } from "../studio/tts/voxcpm2/localServer";
 import {
   DEFAULT_VOXCPM2_OPTIONS,
@@ -34,7 +34,7 @@ export interface StudioTtsSetupPanelProps {
   onHowardServerChange: (report: HowardServerReport) => void;
   onVoxCpm2LocalServerChange?: (report: LocalVoxCpm2ServerReport) => void;
   onVoxCpm2OptionsChange?: (options: VoxCpm2SynthesisOptions) => void;
-  onRajVerificationChange?: (state: RajVerificationState) => void;
+  onAudioVerificationChange?: (state: AudioVerificationState) => void;
   onSelectedVoiceChange: (voice: SavedCustomVoice | null) => void;
   onVoiceTaskChange: (task: NarratorVoiceTask) => void;
   onError: (message: string) => void;
@@ -62,7 +62,7 @@ export default function StudioTtsSetupPanel({
   onHowardServerChange,
   onVoxCpm2LocalServerChange,
   onVoxCpm2OptionsChange,
-  onRajVerificationChange,
+  onAudioVerificationChange,
   onSelectedVoiceChange,
   onVoiceTaskChange,
   onError,
@@ -167,10 +167,11 @@ export default function StudioTtsSetupPanel({
           onError={onError}
         />
 
-        {onRajVerificationChange ? (
-          <RajPanel
+        {onAudioVerificationChange && setup.audioVerification ? (
+          <AudioVerificationPanel
+            value={setup.audioVerification}
             disabled={disabled || voiceTask.busy !== null}
-            onChange={onRajVerificationChange}
+            onChange={onAudioVerificationChange}
           />
         ) : null}
       </div>

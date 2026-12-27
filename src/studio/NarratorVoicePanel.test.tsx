@@ -16,6 +16,7 @@ const library = vi.hoisted(() => ({
       (name: string, samples: Float32Array, transcript?: string) => Promise<SavedCustomVoice>
     >(),
   updateTranscript: vi.fn<(id: string, transcript: string) => Promise<SavedCustomVoice>>(),
+  transcribeTiny: vi.fn<typeof import("../speech/tinyasr/client").transcribeWithTinyAsr>(),
   transcribeRaj: vi.fn<(url: string, pcm16: Int16Array, sampleRate: number) => Promise<string>>(),
   deleteVoice: vi.fn<(id: string) => Promise<void>>(),
 }));
@@ -28,6 +29,10 @@ vi.mock("./tts/voxcpm2/localSynth", () => ({
   synthesizeLocalVoxCpm2Wav: library.synthesizeLocalVoxCpm2,
 }));
 vi.mock("./tts/howardSynth", () => ({ synthesizeHowardWav: library.synthesizeHoward }));
+vi.mock("../speech/tinyasr/client", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../speech/tinyasr/client")>()),
+  transcribeWithTinyAsr: library.transcribeTiny,
+}));
 vi.mock("./tts/raj/server", async (importOriginal) => ({
   ...(await importOriginal<typeof import("./tts/raj/server")>()),
   transcribeWithRaj: library.transcribeRaj,
@@ -214,6 +219,24 @@ describe("NarratorVoicePanel with VoxCPM2", () => {
     expect(onError).not.toHaveBeenCalled();
   });
 
+  it("defaults to TinyASR and saves joined words without contacting Raj", async () => {
+    library.transcribeTiny.mockResolvedValue({
+      language: "my",
+      words: [
+        { start: 0, end: 1, text: "ဒီနေ့" },
+        { start: 1, end: 2, text: "ပါ။", join: true },
+      ],
+    });
+    library.updateTranscript.mockResolvedValue({ ...narrator, transcript: "ဒီနေ့ပါ။" });
+    renderPanel("voxcpm2");
+    fireEvent.click(await screen.findByRole("button", { name: "Transcribe with TinyASR" }));
+    await waitFor(() =>
+      expect(library.updateTranscript).toHaveBeenCalledWith(narrator.id, "ဒီနေ့ပါ။"),
+    );
+    expect(library.transcribeTiny.mock.calls[0][0]).toHaveLength(16000 * 6);
+    expect(library.transcribeRaj).not.toHaveBeenCalled();
+  });
+
   it("auto-transcribes the selected reference voice with local Raj 0.6B", async () => {
     const transcribed: SavedCustomVoice = {
       ...narrator,
@@ -227,6 +250,9 @@ describe("NarratorVoicePanel with VoxCPM2", () => {
     });
     renderPanel("voxcpm2-local");
 
+    fireEvent.change(await screen.findByLabelText("Reference transcription"), {
+      target: { value: "raj" },
+    });
     fireEvent.click(await screen.findByRole("button", { name: "Transcribe with Raj" }));
 
     await waitFor(() => expect(library.transcribeRaj).toHaveBeenCalledOnce());

@@ -28,7 +28,7 @@ import {
 import { createDialogSynthProvider } from "./tts/createProvider";
 import { requireVoiceProfile, ttsRequestHash, type VoiceProfile } from "./tts/profiles";
 import { levelNarrationDialogs, NARRATION_LEVELING } from "./tts/loudness";
-import type { DialogAudioVerifier } from "./tts/raj/audioVerifier";
+import type { DialogAudioVerifier } from "./tts/verification/audioVerifier";
 import type { DialogSynthProvider } from "./tts/synthProvider";
 import { VOXCPM2_MAX_BATCH_ITEMS } from "./tts/voxcpm2/protocol";
 import { stitchPcmSegments, validateDialogWav } from "./tts/wav";

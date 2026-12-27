@@ -1,3 +1,4 @@
+import { SPEECH_SAMPLE_RATE } from "../../../speech/transcription";
 import { loopbackServerUrlOf, type LoopbackServerUrl } from "../loopbackUrl";
 
 /**
@@ -31,7 +32,7 @@ export const RAJ_START_COMMAND =
 export const RAJ_VERIFICATION_VERSION = 1;
 
 /** Raj 0.6B expects 16 kHz mono PCM16 WAV segments up to 18 s (Space app.py). */
-export const RAJ_SAMPLE_RATE = 16_000;
+export const RAJ_SAMPLE_RATE = SPEECH_SAMPLE_RATE;
 export const RAJ_MAX_SEGMENT_SECONDS = 18;
 
 export type RajServerUrl = LoopbackServerUrl;

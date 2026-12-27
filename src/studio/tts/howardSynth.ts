@@ -25,7 +25,7 @@ import {
 } from "./howard/server";
 import { estimateHowardSyllables, prepareHowardChunks } from "./howard/textPrep";
 import { howardProfileOf, type HowardVoiceProfile } from "./profiles";
-import type { DialogAudioVerifier } from "./raj/audioVerifier";
+import type { DialogAudioVerifier } from "./verification/audioVerifier";
 import type { DialogSynthProvider } from "./synthProvider";
 import { decodeWavPcm16, encodeWavPcm16, floatTo16BitPcm, trimWavSilence } from "./wav";
 import { bytesToBase64 } from "../../shared/base64";
@@ -34,7 +34,7 @@ import { bytesToBase64 } from "../../shared/base64";
  * Howard synthesis adapter: splits each dialog into sentence/clause/word chunks
  * sized for Howard 0.6B (howard/textPrep.ts), requests each chunk from the
  * local qwentts.cpp server (howard/server.ts), retries broken, silent,
- * frame-capped, early-EOS, runaway, or (optionally) Raj-0.6B-mismatched chunks
+ * frame-capped, early-EOS, runaway, or (optionally) transcript-mismatched chunks
  * deterministically, trims and compacts unnatural internal pauses
  * (howard/audio.ts), and joins the chunks with fixed natural silence gaps.
  */

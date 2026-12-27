@@ -220,7 +220,7 @@ and pressing "Start at playhead" and "End at playhead"; the selected range is an
   re-based onto recorded time so the cut applies to them directly, by the same lead replay uses
   (`getRrwebReplayLead`, `src/core/src/utils/previewReplayLead.ts`).
 - Caption cues said inside a cut are dropped and those across one are shortened. A cue with word
-  timings (a studio render's) also loses the words cut from the narration: its text is rebuilt
+  timings (Studio or TinyASR) also loses the words cut from the narration: its text is rebuilt
   from the words left by the producer's own join rule (`captionTextFromWords`,
   `src/core/src/utils/captionCues.ts`), and it is dropped when every word went. A Whisper cue
   has no word timings, so it keeps its whole text.
@@ -234,25 +234,24 @@ and pressing "Start at playhead" and "End at playhead"; the selected range is an
 
 ### Generating captions
 
-"Generate captions" (player settings, record mode, a recording with narration) transcribes the
-narration on the author's device with Whisper; the audio never leaves the browser
-(`src/captions/generateCaptions.ts`, `useCaptionGeneration`):
+**Generate captions** in the player and **Auto-generate captions** in Narration Edit use
+TinyASR by default. `useCaptionGeneration` loads `src/captions/generateCaptions.ts` on demand.
+It decodes narration to 16 kHz mono and transfers it to a browser worker. Both engines get the
+lesson vocabulary from `buildCaptionPrompt`. The audio stays in the browser.
 
-- The narration is decoded to 16 kHz mono on the page and transferred to a module worker
-  (`src/captions/whisper/captionWorker.ts`), which runs `whisper-base` (int8 ONNX, a pinned
-  Hugging Face revision, ~79 MB cached in Cache Storage after the first run) on ONNX Runtime
-  Web's single-threaded WASM backend.
-- The worker computes Whisper's log-mel features, decodes each 30 s window greedily under the
-  reference timestamp rules, and moves on from the window's last closed segment. Every window is
-  prompted with the lesson's vocabulary (`buildCaptionPrompt`: its libraries from `package.json`,
-  lesson type, and file names) rather than the text before it.
-- `segmentsToCues` puts the segments on the recording's clock (`audioStartOffsetMs`), clamps them
-  to its length, and splits cues that run long in text or time — between sentences (including
-  Burmese `။`), then clauses (including `၊`), then words — keeping the source's spacing around
-  the break and measuring length in grapheme clusters, so Burmese vowel signs and stacked
-  consonants do not count as extra characters. The result is added with
-  `addCaptionTrack` as an "(auto)" track and shown; "Download captions (.vtt)" saves a track for
-  correction and re-import.
+- TinyASR uses [the single-threaded WASM runtime](https://github.com/dkaraush/tinyasr)
+  and [quantized models](https://huggingface.co/TelegramMessenger/TinyASR) (GPL-3.0).
+  The worker in `src/speech/tinyasr` downloads pinned files, checks their SHA-256 hashes and
+  caches them in Cache Storage. Auto uses Silero and TinyLID to detect speech and choose a
+  pack. Choosing English or Burmese skips language detection. A recording uses one pack.
+- The worker feeds the file decoder five seconds at a time. `wordsToCues` groups timed words
+  at pauses, sentence ends and reading limits. It applies `audioStartOffsetMs`, clips words to
+  the recording and retains their timing for later cuts. Joined pieces stay together.
+- Authors can also select Whisper (`whisper-base`, int8 ONNX, about 79 MB cached) for
+  segment timestamps. Its worker uses ONNX Runtime Web and decodes 30-second windows.
+  `segmentsToCues` places and splits those segments on the recording clock.
+- Both paths add an automatic track and show it immediately. **Download captions (.vtt)**
+  saves the track for correction and re-import.
 - Generating is disabled while a cut is still reaching the narration (`pendingAudioEdit`), since
   that audio runs on the old clock. Cancel (or leaving the player) terminates the worker.
 

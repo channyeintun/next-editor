@@ -3,7 +3,7 @@ import { howardSynthProvider } from "./howardSynth";
 import { voxCpm2SynthProvider } from "./modalVoxCpm2Synth";
 import { pocketSynthProvider } from "./pocketSynth";
 import type { VoiceProfile } from "./profiles";
-import { wrapProviderWithVerifier, type DialogAudioVerifier } from "./raj/audioVerifier";
+import { wrapProviderWithVerifier, type DialogAudioVerifier } from "./verification/audioVerifier";
 import type { DialogSynthProvider } from "./synthProvider";
 import { localVoxCpm2SynthProvider } from "./voxcpm2/localSynth";
 

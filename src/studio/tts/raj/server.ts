@@ -1,6 +1,6 @@
 import { bytesToBase64 } from "../../../shared/base64";
 import { readStoredPreference, writeStoredPreference } from "../../../stores/preferenceStorage";
-import { resampleKaiserSinc } from "../resample";
+import { speechSamples } from "../resample";
 import { encodeWavPcm16, floatTo16BitPcm } from "../wav";
 import {
   RAJ_DEFAULT_SERVER_URL,
@@ -18,22 +18,12 @@ import {
  * segmentation, and `<asr_text>` parsing from the official Raj 0.6B Space.
  */
 
-const VERIFY_ENABLED_KEY = "next-editor:studio:audio-verify-raj";
 const SERVER_URL_KEY = "next-editor:studio:raj-server-url";
 const SERVER_MODEL_KEY = "next-editor:studio:raj-server-model";
 
 /** Minimum segment duration (200 ms) and RMS (12 / 32768) worth sending to Raj (Space app.py). */
 const MIN_SEGMENT_SAMPLES = Math.floor(RAJ_SAMPLE_RATE / 5);
 const MIN_SEGMENT_RMS_PCM16 = 12;
-
-/** Whether the author opted into verifying narration audio with Raj 0.6B (off by default). */
-export function isRajVerificationEnabled(): boolean {
-  return readStoredPreference(VERIFY_ENABLED_KEY) === "true";
-}
-
-export function storeRajVerificationEnabled(enabled: boolean): void {
-  writeStoredPreference(VERIFY_ENABLED_KEY, enabled ? "true" : null);
-}
 
 /** The local Raj server address: the stored one while valid, else the default. */
 export function rajServerUrl(): string {
@@ -67,18 +57,6 @@ export const RAJ_SERVER_NOT_REPORTED: RajServerReport = {
 export interface RajVerificationState {
   enabled: boolean;
   server: RajServerReport;
-}
-
-export const RAJ_VERIFICATION_OFF: RajVerificationState = {
-  enabled: false,
-  server: RAJ_SERVER_NOT_REPORTED,
-};
-
-export function initialRajVerificationState(): RajVerificationState {
-  return {
-    enabled: isRajVerificationEnabled(),
-    server: RAJ_SERVER_NOT_REPORTED,
-  };
 }
 
 export function equalRajServerReports(a: RajServerReport, b: RajServerReport): boolean {
@@ -252,17 +230,8 @@ function segmentPcm16k(pcm16k: Int16Array): Int16Array[] {
 /** Resample mono PCM16 to 16 kHz and split into <= 18 s WAV segments for Raj 0.6B. */
 export function encodeRajWavSegments(pcm: Int16Array, sampleRate: number): Uint8Array[] {
   if (pcm.length === 0) return [];
-  let pcm16k: Int16Array;
-  if (sampleRate === RAJ_SAMPLE_RATE) {
-    pcm16k = pcm;
-  } else {
-    const floats = new Float32Array(pcm.length);
-    for (let i = 0; i < pcm.length; i += 1) {
-      const value = pcm[i];
-      floats[i] = value < 0 ? value / 0x8000 : value / 0x7fff;
-    }
-    pcm16k = floatTo16BitPcm(resampleKaiserSinc(floats, sampleRate, RAJ_SAMPLE_RATE));
-  }
+  const pcm16k =
+    sampleRate === RAJ_SAMPLE_RATE ? pcm : floatTo16BitPcm(speechSamples(pcm, sampleRate));
 
   return segmentPcm16k(pcm16k)
     .filter((seg) => seg.length >= MIN_SEGMENT_SAMPLES && pcm16Rms(seg) >= MIN_SEGMENT_RMS_PCM16)

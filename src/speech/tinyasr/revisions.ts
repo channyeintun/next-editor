@@ -1,0 +1,2 @@
+export const RUNTIME_REVISION = "39021c5372df3d311c9968583c60331e03ab097b";
+export const MODEL_REVISION = "7a22af6ecb5b28aab96afb92be6b528b079a4d7d";

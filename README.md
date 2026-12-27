@@ -96,10 +96,12 @@ header). Each runs in one of three places:
 
 ### Captions
 
-- Import `.vtt` or `.srt`, or generate captions from the narration on your own device: Whisper
-  (`whisper-base`, int8 ONNX, about 79 MB, downloaded once and cached) runs in a worker on ONNX
-  Runtime Web, prompted with the lesson's libraries and file names. The audio never leaves the
-  browser, and the result downloads as `.vtt` for correction.
+- Import `.vtt` or `.srt`, or generate captions in your browser with [TinyASR](https://github.com/dkaraush/tinyasr).
+  Auto detects the spoken language and downloads one [language pack](https://huggingface.co/TelegramMessenger/TinyASR)
+  (about 30–40 MB). You can also choose English, Burmese, or Whisper. The browser caches the
+  models and keeps the audio on your device. Download the result as `.vtt` for correction.
+- Studio and Narration Edit also default to TinyASR for reference transcripts and
+  [optional audio verification](docs/audio-verification-raj.md). Raj remains available with a local server.
 - Several language tracks per lesson, right-to-left layout, and caption files published alongside
   a hosted lesson.
 
@@ -171,7 +173,7 @@ header). Each runs in one of three places:
 - Recording: rrweb for the preview; a Rust diff-match-patch codec compiled to WASM; MessagePack
   and fflate in the SCR3 container; MediaRecorder, with WebCodecs for Ogg/Opus
 - Slides and whiteboard: marked, Google Slides SVG import, Excalidraw
-- In-browser models: ONNX Runtime Web for Whisper captions and Pocket TTS narration
+- In-browser models: TinyASR (WebAssembly) for speech recognition, ONNX Runtime Web for Whisper and Pocket TTS
 - Coding agent: `@openrouter/agent`
 - Collaboration: Yjs, y-monaco, Durable Objects with SQLite; voice through partytracks and the
   Cloudflare Realtime SFU
@@ -193,7 +195,8 @@ header). Each runs in one of three places:
 - `src/runtime`: the playground and in-page runners
 - `src/monaco`: Monaco setup and the first-party grammars
 - `src/agent`: the coding agent
-- `src/captions`: caption parsing and on-device Whisper
+- `src/captions`: caption parsing, generation, and optional Whisper recognition
+- `src/speech`: on-device TinyASR, speech worker clients, and cached model downloads
 - `src/googleSlides`: published-deck import
 - `src/studio`: Studio — the LessonScript schema, director, performer, QA gates, and scripts
 - `src/collaboration`, `src/voice`: live rooms and voice chat
@@ -296,7 +299,7 @@ Provisioning, secrets, and the custom domain are covered in
 - Narration and camera video are sibling files named in the header. Captions are stored as cues,
   or as sibling caption files listed in `captionFiles`.
 - In the browser, drafts, workspace assets (keyed by SHA-256), and learner versions live in
-  IndexedDB, `.ne` payloads of 8 MiB or more in OPFS, and the Whisper and TTS models in Cache
+  IndexedDB, `.ne` payloads of 8 MiB or more in OPFS, and speech recognition and TTS models in Cache
   Storage.
 
 ## Learn More

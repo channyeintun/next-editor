@@ -7,9 +7,15 @@ import {
   wrapProviderWithVerifier,
   type DialogAudioVerifier,
 } from "./audioVerifier";
-import { RAJ_DEFAULT_SERVER_URL } from "./protocol";
-import { RAJ_SERVER_NOT_REPORTED, RAJ_VERIFICATION_OFF } from "./server";
-import { formatRajMismatchWarning, verifyRajTranscript } from "./verify";
+import { RAJ_DEFAULT_SERVER_URL } from "../raj/protocol";
+import { RAJ_SERVER_NOT_REPORTED } from "../raj/server";
+import { formatMismatchWarning, verifyTranscript } from "./verify";
+
+const batch = vi.hoisted(() => ({
+  preload: vi.fn<() => Promise<void>>(),
+  transcribe: vi.fn<(samples: Float32Array) => Promise<string>>(),
+}));
+vi.mock("../../../speech/tinyasr/client", () => ({ tinyAsrBatch: () => batch }));
 
 const RAJ_MODEL_ID = "Raj-0.6B-Q8_0.gguf";
 
@@ -36,25 +42,46 @@ function fakeVerifier(transcripts: string[]): {
       verifyCalls.push({ expectedText, displayText, sampleRate });
       const heard = transcripts[index] ?? transcripts.at(-1) ?? "";
       index += 1;
-      return verifyRajTranscript(expectedText, heard, displayText);
+      return verifyTranscript(expectedText, heard, displayText);
     },
-    formatWarning: formatRajMismatchWarning,
+    formatWarning: (result) => formatMismatchWarning(result, "Raj 0.6B"),
   };
   return { verifier, preload, verifyCalls };
 }
 
 describe("audioVerifierOf", () => {
-  it("returns undefined while disabled and throws when enabled without a known Raj model", () => {
-    expect(audioVerifierOf(undefined)).toBeUndefined();
-    expect(audioVerifierOf(RAJ_VERIFICATION_OFF)).toBeUndefined();
-    expect(() => audioVerifierOf({ enabled: true, server: RAJ_SERVER_NOT_REPORTED })).toThrow(
-      /Checking the Raj 0\.6B server/,
-    );
+  it("checks resampled takes in the lesson language and stamps the chosen engine", async () => {
+    const settings = { engine: "tinyasr", enabled: true } as const;
+    const verifier = audioVerifierOf(settings, "my-MM")!;
+    expect(verifier.verifierKey).toContain("TinyASR");
+    expect(verifier.verifierKey).not.toBe(audioVerifierOf(settings, "en")!.verifierKey);
+    batch.transcribe.mockResolvedValueOnce("မင်္ဂလာပါ").mockResolvedValueOnce("");
+    await verifier.preload();
+    expect(batch.preload).toHaveBeenCalledOnce();
+    const pcm = new Int16Array(24000);
+    const result = await verifier.verifyPcm(pcm, 24000, "မင်္ဂလာပါ။");
+    expect(batch.transcribe.mock.calls[0][0]).toHaveLength(16000);
+    expect(result.passed).toBe(true);
+    const mismatch = await verifier.verifyPcm(pcm, 24000, "မင်္ဂလာပါ။");
+    expect(mismatch.passed).toBe(false);
+    expect(verifier.formatWarning(mismatch)).toMatch(/^TinyASR transcript check/);
+  });
 
-    const verifier = audioVerifierOf({
-      enabled: true,
-      server: { modelId: RAJ_MODEL_ID, reachable: true, reason: null },
-    });
+  it("returns undefined while disabled and throws when enabled without a known Raj model", () => {
+    expect(audioVerifierOf(undefined, "en")).toBeUndefined();
+    expect(audioVerifierOf({ engine: "tinyasr", enabled: false }, "en")).toBeUndefined();
+    expect(() =>
+      audioVerifierOf({ engine: "raj", enabled: true, server: RAJ_SERVER_NOT_REPORTED }, "en"),
+    ).toThrow(/Checking the Raj 0\.6B server/);
+
+    const verifier = audioVerifierOf(
+      {
+        engine: "raj",
+        enabled: true,
+        server: { modelId: RAJ_MODEL_ID, reachable: true, reason: null },
+      },
+      "en",
+    );
     expect(verifier?.verifierKey).toContain(RAJ_MODEL_ID);
   });
 });

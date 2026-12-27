@@ -1,48 +1,29 @@
 import { expose } from "comlink";
-// The WASM-only build of ONNX Runtime, as the studio's pocket-tts uses.
 import * as ort from "onnxruntime-web/wasm";
-// Self-hosted loader pair, served as assets (no CDN).
 import ortWasmMjs from "onnxruntime-web/ort-wasm-simd-threaded.mjs?url";
 import ortWasm from "onnxruntime-web/ort-wasm-simd-threaded.wasm?url";
+import type { SpeechRequest, SpeechProgress } from "../../speech/transcription";
 import { loadWhisperAssets } from "./whisperAssets";
 import { transcribeWithWhisper, type Transcript } from "./whisperTranscriber";
 
-// ============================================================================
-// Captioning runs here, off the page: model download, features, and decoding.
-// One thread: this worker is already off the main thread, and ONNX Runtime's
-// own pthread workers would re-run this bundle (see the "ort" chunk group in
-// vite.config.ts for why that breaks).
-// ============================================================================
-
-export interface CaptionWorkerRequest {
-  /** 16 kHz mono samples; transferred. */
-  samples: Float32Array;
-  language?: string;
-  prompt?: string;
-}
-
-export type CaptionWorkerProgress =
-  | { phase: "model"; loadedBytes: number; totalBytes: number }
-  | { phase: "transcribe"; doneSeconds: number; totalSeconds: number };
-
+// One thread here. ORT's own pthread workers would re-run this entire bundle.
 ort.env.wasm.wasmPaths = { mjs: ortWasmMjs, wasm: ortWasm };
 ort.env.wasm.numThreads = 1;
 
 const api = {
   async transcribe(
-    request: CaptionWorkerRequest,
-    onProgress: (progress: CaptionWorkerProgress) => void,
+    request: SpeechRequest,
+    onProgress?: (progress: SpeechProgress) => void,
   ): Promise<Transcript> {
-    const assets = await loadWhisperAssets((loadedBytes, totalBytes) =>
-      onProgress({ phase: "model", loadedBytes, totalBytes }),
+    const assets = await loadWhisperAssets((loaded, total) =>
+      onProgress?.({ phase: "model", fraction: total ? loaded / total : 0 }),
     );
-    const transcript = await transcribeWithWhisper(ort, assets, request.samples, {
+    return transcribeWithWhisper(ort, assets, request.samples, {
       language: request.language,
       prompt: request.prompt,
-      onProgress: (doneSeconds, totalSeconds) =>
-        onProgress({ phase: "transcribe", doneSeconds, totalSeconds }),
+      onProgress: (done, total) =>
+        onProgress?.({ phase: "transcribe", fraction: total ? done / total : 0 }),
     });
-    return transcript;
   },
 };
 

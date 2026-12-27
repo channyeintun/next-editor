@@ -1,3 +1,4 @@
+import type { TimedText } from "../../speech/transcription";
 import type * as Ort from "onnxruntime-web/wasm";
 import { WHISPER_CHUNK_SAMPLES, WHISPER_SAMPLE_RATE, whisperLogMel } from "./melSpectrogram";
 import { WhisperModel, type WhisperModelConfig } from "./whisperModel";
@@ -37,16 +38,9 @@ export interface WhisperAssets {
   tokenizer: ConstructorParameters<typeof WhisperTokenizer>[0];
 }
 
-export interface TranscribedSegment {
-  /** Seconds from the start of the audio. */
-  start: number;
-  end: number;
-  text: string;
-}
-
 export interface Transcript {
   language: string;
-  segments: TranscribedSegment[];
+  segments: TimedText[];
 }
 
 function vocabularyFor(
@@ -116,7 +110,7 @@ export async function transcribeWithWhisper(
   const model = await WhisperModel.create(ort, assets.encoder, assets.decoder, assets.config);
   const vocab = vocabularyFor(tokenizer, assets.generationConfig, model.vocabSize);
   const totalSeconds = samples.length / WHISPER_SAMPLE_RATE;
-  const segments: TranscribedSegment[] = [];
+  const segments: TimedText[] = [];
   let language = options.language;
   let seek = 0;
   const promptTokens = options.prompt?.trim() ? tokenizer.encode(` ${options.prompt.trim()}`) : [];

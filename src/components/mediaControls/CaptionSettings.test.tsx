@@ -20,6 +20,8 @@ const english: CaptionTrack = {
 const idle: CaptionGeneration = {
   state: { status: "idle" },
   notice: null,
+  recognizer: "tinyasr",
+  setRecognizer: vi.fn<CaptionGeneration["setRecognizer"]>(),
   start: vi.fn<CaptionGeneration["start"]>(async () => {}),
   cancel: vi.fn<CaptionGeneration["cancel"]>(),
 };
