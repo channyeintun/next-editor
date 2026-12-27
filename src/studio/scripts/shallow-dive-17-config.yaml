@@ -1,0 +1,206 @@
+schemaVersion: 1
+lesson:
+  slug: shallow-dive-17-config
+  title: AI အခြေခံ 17 · ဥပမာ ၃၂၀၀ မှာ ဘာလို့ အကြိမ် ၁၀၀ ပဲ ပြင်သလဲ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Shallow Dive 17
+    entryFilePath: main.py
+    sidebarStartsCollapsed: true
+    files:
+      main.py: |
+        # ဥပမာ ၃၂၀၀ မှာ ဘာလို့ အကြိမ် ၁၀၀ ပဲ ပြင်သလဲ
+
+        from math import ceil
+
+        examples, epochs = 3200, 3
+        micro, accumulate, gpus = 4, 8, 1
+        batch = micro * accumulate * gpus
+        steps = ceil(examples / batch) * epochs
+        print("batch", batch, "steps", steps)
+        print("warmup", ceil(steps * 0.03))
+  pdf:
+    asset: Introduction-to-AI-A-Shallow-Dive-MM.pdf
+    sha256: 5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c
+    pages:
+      - 39
+      - 41
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 77117
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    result:
+      status: success
+      output: |
+        batch 32 steps 300
+        warmup 9
+scenes:
+  - id: page-39
+    chapter: ဘာကို တစ်လှမ်းလို့ ခေါ်သလဲ
+    narration: |-
+      ဥပမာ ၃၂၀၀ သင်မယ်။ အကြိမ် ၁၀၀ တိုင်း သိမ်းမယ်ဆို ပထမဆုံး သိမ်းချိန်မှာ ဥပမာ ၁၀၀ ပဲ ပြီးသေးတာလား။ အနက်ရောင်အကွက်ထဲမှာ GPU တစ်လုံးကို လေးခုစီ၊ gradient ၈ ခါ စုမယ်လို့ သတ်မှတ်ထားတယ်။
+      [[mark:p39-2]] ဥပမာတစ်ခုမှာ ပျမ်းမျှ token ၅၀၀ ပါရင် စုစုပေါင်း ၁၆ သိန်း ရှိတယ်။ အစုတစ်ခုလုံး တစ်ပတ်ဖတ်တာ epoch ပါ။ တစ်ခါ ရှေ့တွက် နောက်တွက်လုပ်တဲ့ အစုငယ်က micro batch၊ optimizer က weight တစ်ကြိမ်ပြင်တာကို ဒီနေရာမှာ step လို့ ခေါ်တယ်။
+      [[mark:p39-3]] လေးခုစီ ၈ ကြိမ်ဆို တစ်လှမ်းကို ၃၂ ခုပါ။ တစ်ပတ်မှာ ရှေ့နောက် အကြိမ် ၈၀၀ တွက်ရပေမဲ့ weight ပြင်တာ ၁၀၀ ခါပဲ။ သုံးပတ်ဆို ၃၀၀။ အစ ၃ ရာခိုင်နှုန်းဆို warmup ၉ လှမ်းပါ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၉
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=39
+    actions:
+      - id: p39-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 0
+      - id: p39-2
+        type: pdf.show
+        at:
+          mark: p39-2
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 0.48
+      - id: p39-3
+        type: pdf.show
+        at:
+          mark: p39-3
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 1
+  - id: page-40
+    chapter: ဘယ်ကိန်းပြင်ရင် ဘာထိမလဲ
+    narration: |-
+      ပန်းရောင်အကွက် ၈ ခုမှာ gradient စုတယ်။ အပြာရောက်မှ ပြင်၊ ပြီးမှ စုထားတာ ရှင်းတယ်။ GPU အများကြီးနဲ့ ဥပမာခွဲသင်ရင် တစ်လုံးစာကို အလုံးရေနဲ့ ထပ်မြှောက်ရမယ်။ အောက်က မျဉ်းပေါ်မှာ အလှမ်း ၁၀၀၊ ၂၀၀၊ ၃၀၀ တိုင်း သိမ်းပြီး validation စစ်တယ်။
+      [[mark:p40-2]] တစ်ခါတည်း တင်တဲ့ အစုကြီးရင် memory ပိုလိုတယ်။ စုတဲ့အကြိမ် တိုးရင် တစ်ပတ်မှာ ပြင်တဲ့အကြိမ် နည်းသွားမယ်။ စာအရှည် ကန့်သတ်ချက် နည်းလွန်းရင် အဆုံးက အဖြေ ဖြတ်ခံရနိုင်တယ်။ Epoch များလွန်းရင် ဥပမာဟောင်းတွေ ကျက်မိနိုင်တယ်။
+      [[mark:p40-3]] Weight decay က အလေးချိန်တွေ ကြီးလွန်းတာကို ထိန်းတယ်။ သင့်တော်တဲ့စက်မှာ ၁၆ ဘစ်နဲ့ တွက်ရင် နေရာသက်သာနိုင်တယ်။ သိမ်းတာ စိပ်ရင် disk ပိုလိုပြီး စစ်တာ စိပ်ရင် အချိန်ပိုယူတယ်။ ပြန်ရနိုင်မယ့် အခြေအနေနဲ့ အမှားကို ဘယ်လောက်စောစော သိချင်သလဲ ချိန်ပါ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၀
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=40
+    actions:
+      - id: p40-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 0
+      - id: p40-2
+        type: pdf.show
+        at:
+          mark: p40-2
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 0.47
+      - id: p40-3
+        type: pdf.show
+        at:
+          mark: p40-3
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 0.91
+  - id: page-41
+    chapter: Checkpoint နှစ်မျိုး
+    narration: |-
+      အဝါရောင်မှာ learning rate ကို တဖြည်းဖြည်း တင်တယ်။ နောက်ပိုင်း အပြာရောင်မျဉ်းဖြောင့်အတိုင်းဖြစ်ဖြစ်၊ cosine အကွေးအတိုင်းဖြစ်ဖြစ် လျှော့ပေးနိုင်တယ်။ Gradient အရွယ်ကို ကန့်သတ်တာက clipping ပါ။ တချို့တွက်ချက်မှုတွေကို ဘစ်နည်းနည်းနဲ့ တွက်တာက mixed precision ပါ။
+      [[mark:p41-2]] Gradient checkpointing ဆိုတာ activation တချို့ကိုပဲ သိမ်းပြီး လိုမှ ပြန်တွက်တာပါ။ အချိန်ပိုကုန်ပြီး memory သက်သာတယ်။ Checkpoint saving ကတော့ နောက်မှ ပြန်ဖွင့်ဖို့ အခြေအနေကို disk ပေါ် သိမ်းတာပါ။
+      [[mark:p41-3]] Batch ပြောင်းရင် step နဲ့ warmup ပြန်တွက်ပါ။ စာအရှည်မရွေးခင် token အရေအတွက်တွေ စစ်ပါ။ Adapter အတွက် သုံးတဲ့နှုန်းကို model တစ်ခုလုံး ပြင်တဲ့အခါ မျက်စိမှိတ် မကူးပါနဲ့။ ဖယ်ထားတဲ့ နမူနာတွေနဲ့ စစ်ပြီး ဘယ်အချိန်မှာ ရပ်မလဲ ဆုံးဖြတ်ပါ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၁
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=41
+    actions:
+      - id: p41-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 2.12
+        x: 0.5
+        y: 0
+      - id: p41-2
+        type: pdf.show
+        at:
+          mark: p41-2
+        page: 3
+        zoom: 2.12
+        x: 0.5
+        y: 0.38
+      - id: p41-3
+        type: pdf.show
+        at:
+          mark: p41-3
+        page: 3
+        zoom: 2.12
+        x: 0.5
+        y: 0.8
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: |-
+      နောက်ဆုံး မပြည့်တဲ့အစုပါ သုံးပြီး ဒဿမကျန်ရင် အပေါ်ကိန်းပြည့် ယူမယ်။
+      [[mark:focus]] တစ်လှမ်းကို ၃၂ ခု ရရင် သုံးပတ်မှာ warmup အတွက် ဘယ်နှလှမ်းလဲ။
+      [[mark:run]] တွက်ထားတဲ့ ၉ လှမ်းနဲ့ ကိုက်မကိုက် ကြည့်မယ်။
+      [[mark:result]] ၃၀၀ ရဲ့ ၃ ရာခိုင်နှုန်းက ၉ ပါ။ ဒါက weight ပြင်တဲ့ အကြိမ်ကို ရေတွက်ထားတာပါ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၉–၄၁
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=39
+    actions:
+      - id: close
+        type: pdf.close
+        at:
+          scene: start
+      - id: focus
+        type: editor.select
+        at:
+          mark: focus
+        target:
+          file: main.py
+          text: micro * accumulate * gpus
+      - id: run
+        type: runtime.run
+        at:
+          mark: run
+        timeoutMs: 15000
+      - id: verify
+        type: expect.output
+        at:
+          afterAction: run
+        contains: warmup 9
+      - id: result
+        type: console.point
+        at:
+          mark: result
+        target:
+          text: warmup 9
+  - id: practice
+    chapter: ကိုယ်တိုင် ပြောင်းစမ်းပါ
+    narration: |-
+      ခဏရပ်ပြီး GPU အရေအတွက်ကို ၂ ပြောင်းပါ။ စုတဲ့အကြိမ်ကို မပြောင်းရင် warmup ဘယ်လောက်ကျန်မလဲ။
+      [[mark:answer]] တစ်လှမ်းကို ၆၄ ခု၊ သုံးပတ်မှာ ၁၅၀ လှမ်း၊ အပေါ်ကို လုံးတော့ warmup ၅ လှမ်းပါ။ စက်ထပ်တိုးလိုက်ရုံနဲ့ သင်ကြားမယ့် အစီအစဉ် ပြောင်းသွားနိုင်တယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၉–၄၁
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=39
+    actions:
+      - id: expand
+        type: runtime.collapseDock
+        at:
+          scene: start
+      - id: change
+        type: editor.select
+        at:
+          afterAction: expand
+        target:
+          file: main.py
+          text: 4, 8, 1
+checks:
+  - type: timing.p95Ms
+    max: 300

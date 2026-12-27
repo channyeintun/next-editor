@@ -1,0 +1,169 @@
+schemaVersion: 1
+lesson:
+  slug: shallow-dive-13-cache
+  title: AI အခြေခံ 13 · စကားရှည်လာရင် memory ဘာလို့တက်သလဲ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Shallow Dive 13
+    entryFilePath: main.py
+    sidebarStartsCollapsed: true
+    files:
+      main.py: |
+        # စကားရှည်လာရင် memory ဘာလို့တက်သလဲ
+
+        layers, heads, width = 32, 8, 128
+        tokens = 8192
+        per_token = 2 * layers * heads * width * 2
+        print("KiB/token", per_token // 1024)
+        print("GiB/request", per_token * tokens / 1024**3)
+  pdf:
+    asset: Introduction-to-AI-A-Shallow-Dive-MM.pdf
+    sha256: 5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c
+    pages:
+      - 31
+      - 32
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 77113
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    result:
+      status: success
+      output: |
+        KiB/token 128
+        GiB/request 1.0
+scenes:
+  - id: page-31
+    chapter: စာဘယ်လောက် ဆံ့မလဲ
+    narration: |-
+      စကားပြောရင်း ပထမဆုံးပြောထားတဲ့ နာမည်ကို မေ့သွားတာ ဘာကြောင့်လဲ။ တစ်ခါမှာ model မြင်နိုင်တဲ့ token အရေအတွက်ကို context window လို့ ခေါ်တယ်။ စနစ်ညွှန်ကြားချက်၊ စကားဟောင်း၊ အခုမေးခွန်းနဲ့ အဖြေအတွက် နေရာတွေ အားလုံး ထည့်တွက်ပါ။
+      [[mark:p31-2]] ၈၁၉၂ နေရာမှာ အဝင်က ၇၀၀၀ ယူထားရင် ကျန်တာ ၁၁၉၂ ပါ။ အဝင်ကို ဖြတ်ပစ်ရင် နာမည်ပျောက်နိုင်တယ်။ ပြန်ထုတ်တဲ့အခါ နောက်တစ်လုံးက ရှေ့စာတစ်ခုလုံးနဲ့ ဆက်စပ်ရတယ်။ ဒါဆို ရှေ့က တွက်ခဲ့သမျှ အစက ပြန်တွက်ရမှာလား။
+      [[mark:p31-3]] ညာဘက်က အစိမ်းရောင်အကွက်တွေကို ကြည့်ပါ။ နောက်စာလုံးက ရှေ့စာလုံးကို ပြန်မပြောင်းနိုင်လို့ အရင် key နဲ့ value တွေကို အလွှာတိုင်းမှာ သိမ်းထားလို့ရတယ်။ နေရာသစ်အတွက်ပဲ ထပ်ထုတ်ပြီး query အသစ်က သိမ်းထားတာတွေနဲ့ ယှဉ်တယ်။ ရှေ့ကိန်းတွေ ပြန်တွက်ရတာ သက်သာပေမဲ့ ပြန်ဖတ်ရဆဲပါ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၁
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=31
+    actions:
+      - id: p31-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 0
+      - id: p31-2
+        type: pdf.show
+        at:
+          mark: p31-2
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 0.44
+      - id: p31-3
+        type: pdf.show
+        at:
+          mark: p31-3
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 1
+  - id: page-32
+    chapter: သိမ်းထားခြင်းရဲ့ ကုန်ကျစရိတ်
+    narration: |-
+      နေရာ ၁၀၀ အထိ တစ်နေရာချင်း တိုးကြည့်ရင် အစကပြန်တွက်တိုင်း ၁ ကနေ ၁၀၀ ပေါင်းလို့ ၅၀၅၀ နေရာစာပါ။ သိမ်းထားရင် key နဲ့ value အသစ် ထုတ်ရတာ ၁၀၀ နေရာပဲ။ Prompt ကို အရင်ဖြည့်တဲ့ prefill က ပထမအဖြေရချိန်ကို ထိခိုက်တယ်။ ဆက်ထုတ်တဲ့ decode ကို တစ်စက္ကန့် ဘယ်နှလုံးနဲ့ တိုင်းတယ်။
+      [[mark:p32-2]] ဇယားထဲက ၂ က key နဲ့ value အတွက်ပါ။ အလွှာ ၃၂၊ KV head ၈၊ တစ်ခုကို ကိန်း ၁၂၈ လုံး၊ တစ်ကိန်း ၂ bytes နဲ့ စာအရှည် မြှောက်တယ်။ Query head ၃၂ ခုက လေးခုတစ်စုစီ key နဲ့ value မျှသုံးလို့ ၈ စုံပဲ သိမ်းရတာကို grouped query attention လို့ ခေါ်တယ်။
+      [[mark:p32-3]] လေ့ကျင့်ပြီး သိမ်းထားတဲ့ weight၊ အခုစာအတွက် တွက်ထားတဲ့ cache၊ အက်ပ်က သိမ်းပြီး နောက်တစ်ခါ prompt ထဲ ပြန်ထည့်ပေးတဲ့ အချက်အလက်ဆိုပြီး သုံးမျိုးရှိတယ်။ နောက်နေ့မှာ နာမည်မှတ်မိတာနဲ့ weight ပြောင်းသွားပြီလို့ မယူဆပါနဲ့။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၂
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=32
+    actions:
+      - id: p32-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 0
+      - id: p32-2
+        type: pdf.show
+        at:
+          mark: p32-2
+        page: 2
+        zoom: 2.25
+        x: 0.5
+        y: 0.41
+      - id: p32-3
+        type: pdf.show
+        at:
+          mark: p32-3
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 0.84
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: |-
+      တစ်ယောက်စာ cache ကို binary ယူနစ်နဲ့ တိတိကျကျ တွက်မယ်။
+      [[mark:focus]] အစက ၂ က အတွဲအတွက်၊ အဆုံးက ၂ က ကိန်းတစ်လုံး သိမ်းဖို့ လိုတဲ့ ဘိုက်အရေအတွက်ပါ။ Token တစ်လုံး တိုးတိုင်း ဘယ်လောက် ထပ်လိုမလဲ။
+      [[mark:run]] တစ်လုံးစာနဲ့ စာအပြည့် နှစ်ခုလုံး ကြည့်မယ်။
+      [[mark:result]] တစ်လုံးကို ၁၂၈ ကီဘီဘိုက်၊ စုစုပေါင်း တစ်ဂီဘီဘိုက်ပါ။ ဒါက cache သက်သက်ပါ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၁–၃၂
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=31
+    actions:
+      - id: close
+        type: pdf.close
+        at:
+          scene: start
+      - id: focus
+        type: editor.select
+        at:
+          mark: focus
+        target:
+          file: main.py
+          text: 2 * layers * heads * width * 2
+      - id: run
+        type: runtime.run
+        at:
+          mark: run
+        timeoutMs: 15000
+      - id: verify
+        type: expect.output
+        at:
+          afterAction: run
+        contains: GiB/request 1.0
+      - id: result
+        type: console.point
+        at:
+          mark: result
+        target:
+          text: GiB/request 1.0
+  - id: practice
+    chapter: ကိုယ်တိုင် ပြောင်းစမ်းပါ
+    narration: |-
+      ခဏရပ်ပြီး head အရေအတွက် ၈ ကို ၃၂ ပြောင်းကာ မျှမသုံးတော့ရင် ဘယ်လောက်ဖြစ်မလဲ စမ်းပါ။
+      [[mark:answer]] အရင်ထက် လေးဆ လိုမယ်။ အချိန်သက်သာဖို့ သိမ်းထားတဲ့ ကိန်းတွေက စာရှည်လာတာနဲ့အမျှ နေရာပိုယူတယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၁–၃၂
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=31
+    actions:
+      - id: expand
+        type: runtime.collapseDock
+        at:
+          scene: start
+      - id: change
+        type: editor.select
+        at:
+          afterAction: expand
+        target:
+          file: main.py
+          text: 32, 8, 128
+checks:
+  - type: timing.p95Ms
+    max: 300

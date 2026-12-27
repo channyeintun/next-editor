@@ -1,0 +1,211 @@
+schemaVersion: 1
+lesson:
+  slug: shallow-dive-11-attention
+  title: AI အခြေခံ 11 · သူဆိုတာ ကြောင်လေးလား ငါးလား
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Shallow Dive 11
+    entryFilePath: main.py
+    sidebarStartsCollapsed: true
+    files:
+      main.py: |
+        # သူဆိုတာ ကြောင်လေးလား ငါးလား
+
+        from math import exp
+
+        q = [2, 0, 2, 0]
+        keys = [[1, 0, 1, 0], [0, 1, 0, 1], [1, 1, 0, 0]]
+        values = [[1, 0], [0, 1], [1, 1]]
+        scale = 2
+        scores = [sum(a*b for a, b in zip(q, k)) for k in keys]
+        raw = [exp(s / scale) for s in scores]
+        weights = [v / sum(raw) for v in raw]
+        print("weights", [round(w, 3) for w in weights])
+        out = [sum(w*v for w, v in zip(weights, col))
+               for col in zip(*values)]
+        print("context", [round(x, 3) for x in out])
+  pdf:
+    asset: Introduction-to-AI-A-Shallow-Dive-MM.pdf
+    sha256: 5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c
+    pages:
+      - 25
+      - 27
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 77111
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    result:
+      status: success
+      output: |
+        weights [0.665, 0.09, 0.245]
+        context [0.91, 0.335]
+scenes:
+  - id: page-25
+    chapter: ရှာတာနဲ့ ယူတာ ဘာကွာလဲ
+    narration: |-
+      ကြောင်လေး ငါးစားပြီး သူ အိပ်သွားတယ်။ သူဆိုတာ ဘယ်သူလဲ။ စကားလုံးတစ်လုံးတည်း ဖတ်လို့ မသိနိုင်ဘူး။ ရှေ့က ဘယ်စကားလုံးဆီက အချက်အလက် ဘယ်လောက်ယူမလဲ ဆုံးဖြတ်ပေးတာ attention ပါ။
+      [[mark:p25-2]] စာကြည့်တိုက်မှာ ကိုယ်ရှာချင်တာက query၊ စာအုပ်ကျောပေါ်က ခေါင်းစဉ်က key၊ ဖတ်ယူမယ့် အထဲက အကြောင်းအရာက value လို့ တွေးကြည့်ပါ။ တကယ်တွက်တဲ့အခါ token တစ်လုံးရဲ့ vector ကို သင်ထားတဲ့ matrix သုံးခုနဲ့ သီးခြားမြှောက်ပြီး သုံးမျိုးလုံး ထုတ်တယ်။
+      [[mark:p25-3]] ပုံမှာ အပြာရောင်အကွက်က query နဲ့ key ကို တိုက်ပြီး အမှတ်ပေးတယ်။ အစိမ်းရောင်အကွက်မှာ အလေးချိန် ပြောင်းတယ်။ အောက်ကနေ ပတ်လာတဲ့ value မြားကို ကြည့်ပါ။ ရွေးချိန်မှာ မသုံးဘဲ နောက်ဆုံးမှ အချိုးကျ ပေါင်းစပ်ဖို့ သုံးတယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၂၅
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=25
+    actions:
+      - id: p25-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 0
+      - id: p25-2
+        type: pdf.show
+        at:
+          mark: p25-2
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 0.43
+      - id: p25-3
+        type: pdf.show
+        at:
+          mark: p25-3
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 0.83
+  - id: page-26
+    chapter: အလေးချိန်သုံးခု တွက်ကြည့်မယ်
+    narration: |-
+      သူရဲ့ query မှာ ၂၊ သုည၊ ၂၊ သုည ရှိတယ်။ ကြောင်လေးရဲ့ key နဲ့ နေရာချင်း မြှောက်ပေါင်းရင် ၄၊ ငါးအတွက် သုည၊ စားအတွက် ၂ ရတယ်။ Key မှာ ကိန်း ၄ လုံးမို့ ၄ ရဲ့ နှစ်ထပ်ကိန်းရင်း ၂ နဲ့ စားပါ။ အမှတ်တွေ ကြီးလွန်းပြီး တစ်နေရာတည်းမှာ စုပုံတာကို လျှော့ပေးတယ်။
+      [[mark:p26-2]] အမှတ် ၂၊ သုည၊ ၁ ကို softmax ဖြတ်ရင် ကြောင်လေးက ၆၆ ဒသမ ၅ ရာခိုင်နှုန်း၊ ငါးက ၉၊ စားက ၂၄ ဒသမ ၅ ရာခိုင်နှုန်း ဖြစ်တယ်။ ပထမတိုင်မှာ ကြောင်လေးနဲ့ စားဆီက ၁ စီပါလို့ နှစ်ခုရဲ့ အလေးချိန်ပေါင်းရင် သုည ဒသမ ၉၁ ရတယ်။ ဒုတိယတိုင်မှာ ငါးနဲ့ စားပေါင်းလို့ သုည ဒသမ ၃၃၅ ပါ။
+      [[mark:p26-3]] ဝါကျတစ်ခုထဲကပဲ သုံးမျိုးလုံး ထုတ်ရင် self attention ပါ။ အောက်ပုံက နောက်ဥပမာကို ကြည့်ပါ။ တစ်တန်းမှာ မေးသူတစ်ယောက်၊ တစ်တိုင်မှာ ဖတ်ခံရသူတစ်ယောက်ပါ။ နောက်စာလုံးကို သင်တဲ့အခါ အဖြေ ကြိုမမြင်ဖို့ ညာဘက်အပေါ်က အကွက်တွေ ပိတ်ထားတယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၂၆
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=26
+    actions:
+      - id: p26-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 0
+      - id: p26-2
+        type: pdf.show
+        at:
+          mark: p26-2
+        page: 2
+        zoom: 2.3
+        x: 0.5
+        y: 0.33
+      - id: p26-3
+        type: pdf.show
+        at:
+          mark: p26-3
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 0.96
+  - id: page-27
+    chapter: ရှေ့ကိုပိတ်ပြီး ဘက်စုံကြည့်မယ်
+    narration: |-
+      မမြင်စေချင်တဲ့ နေရာကို softmax မတိုင်ခင် အနုတ်အနန္တ ထားလိုက်ရင် အလေးချိန် သုည ဖြစ်တယ်။ ဒါက causal mask ပါ။ အမှတ်ကို သုညပဲထားရင် ထပ်ညွှန်းတွက်ပြီး ၁ ဖြစ်သွားမယ်ဆိုတာ သတိထားပါ။
+      [[mark:p27-2]] ဘေးချင်းယှဉ်ထားတဲ့ လမ်းကြောင်းတွေက head တွေပါ။ တစ်ခုစီမှာ ကိုယ်ပိုင် matrix တွေနဲ့ ဆက်စပ်ပုံအမျိုးမျိုး သင်ယူနိုင်တယ်။ တစ်ခုကို ကိန်း ၆၄ လုံးနဲ့ ၁၂ ခု ဆက်ရင် ၇၆၈ လုံး ရတယ်။ အဲဒါတွေကို နောက်ဆုံး matrix နဲ့ ရောပေးတယ်။
+      [[mark:p27-3]] စာအရှည် နှစ်ဆတိုးရင် အတွဲလိုက် အမှတ်ဇယားက လေးဆဖြစ်မယ်။ အခုတော့ အောက်က မေးခွန်းအတိုင်း အမှတ်ကို ၂ နဲ့ မစားရင် ဘာဖြစ်မလဲ စမ်းမယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၂၇
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=27
+    actions:
+      - id: p27-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 2.12
+        x: 0.5
+        y: 0
+      - id: p27-2
+        type: pdf.show
+        at:
+          mark: p27-2
+        page: 3
+        zoom: 2.12
+        x: 0.5
+        y: 0.33
+      - id: p27-3
+        type: pdf.show
+        at:
+          mark: p27-3
+        page: 3
+        zoom: 2.12
+        x: 0.5
+        y: 0.83
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: |-
+      အခု သုံးလုံးကိုပဲ ကြည့်တဲ့ head တစ်ခု ရေးထားတယ်။
+      [[mark:focus]] အမှတ်တွေကို အရင်စားပြီးမှ ထပ်ညွှန်းတွက်မယ်။ လက်နဲ့ပေါင်းထားတဲ့ တိုင်နှစ်တိုင်နဲ့ ကိုက်မလား။
+      [[mark:run]] တိုင်လိုက်ပေါင်းပြီး ရလဒ်ကို ကြည့်မယ်။
+      [[mark:result]] သုည ဒသမ ၉၁ နဲ့ သုည ဒသမ ၃၃၅ ပါ။ အမှတ်အများဆုံး တစ်ခုတည်းကို ယူခဲ့ရင် ၁ နဲ့ သုညပဲ ရမှာပါ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၂၅–၂၇
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=25
+    actions:
+      - id: close
+        type: pdf.close
+        at:
+          scene: start
+      - id: focus
+        type: editor.select
+        at:
+          mark: focus
+        target:
+          file: main.py
+          text: exp(s / scale)
+      - id: run
+        type: runtime.run
+        at:
+          mark: run
+        timeoutMs: 15000
+      - id: verify
+        type: expect.output
+        at:
+          afterAction: run
+        contains: context [0.91, 0.335]
+      - id: result
+        type: console.point
+        at:
+          mark: result
+        target:
+          text: context [0.91, 0.335]
+  - id: practice
+    chapter: ကိုယ်တိုင် ပြောင်းစမ်းပါ
+    narration: |-
+      ခဏရပ်ပြီး စားကိန်း ၂ ကို ၁ လို့ ပြင်ပါ။ ကြောင်လေးရဲ့ အလေးချိန် ဘယ်လောက် တက်လာမလဲ။
+      [[mark:answer]] ၈၆ ဒသမ ၇ ရာခိုင်နှုန်းလောက် ဖြစ်မယ်။ Query နဲ့ key က ဘယ်သူ့ကို ဘယ်လောက် အလေးပေးမလဲ ဆုံးဖြတ်ပြီး value တွေကို အဲဒီအတိုင်း ရောပေးတာပါ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၂၅–၂၇
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=25
+    actions:
+      - id: expand
+        type: runtime.collapseDock
+        at:
+          scene: start
+      - id: change
+        type: editor.select
+        at:
+          afterAction: expand
+        target:
+          file: main.py
+          text: scale = 2
+checks:
+  - type: timing.p95Ms
+    max: 300

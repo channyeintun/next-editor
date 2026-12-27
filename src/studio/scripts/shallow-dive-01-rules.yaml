@@ -1,0 +1,202 @@
+schemaVersion: 1
+lesson:
+  slug: shallow-dive-01-rules
+  title: AI အခြေခံ 01 · စာတစ်စောင်ကို spam လို့ ဘယ်လိုခွဲမလဲ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Shallow Dive 01
+    entryFilePath: main.py
+    sidebarStartsCollapsed: true
+    files:
+      main.py: |
+        # စာတစ်စောင်ကို spam လို့ ဘယ်လိုခွဲမလဲ
+
+        def is_spam(message):
+            return "ထီပေါက်" in message or "အခမဲ့ ငွေလွှဲ" in message
+
+        messages = ["ထီပေါက်ပြီ", "ဆုရပြီ"]
+        for text in messages:
+            print(text, is_spam(text))
+  pdf:
+    asset: Introduction-to-AI-A-Shallow-Dive-MM.pdf
+    sha256: 5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c
+    pages:
+      - 1
+      - 4
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 77101
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    result:
+      status: success
+      output: |
+        ထီပေါက်ပြီ True
+        ဆုရပြီ False
+scenes:
+  - id: page-1
+    chapter: စာသားကနေ ဂဏန်းတွေဆီ
+    narration: |-
+      ဖုန်းထဲ ဝင်လာတဲ့ စာတစ်စောင်ကို မဖတ်ရသေးခင်မှာပဲ spam အကွက်ထဲ ရောက်နေတာ တွေ့ဖူးလား။ ဘယ်သူက ခွဲပေးလိုက်တာလဲ။
+      [[mark:p1-2]] မျက်နှာဖုံးက ရေအောက်ကို လိုက်ကြည့်ရအောင်။ အစက်လေးတွေမှာ ကိန်းတွေရှိတယ်။ ကိန်းတွေကို စုလိုက်တော့ မြားနဲ့ပြလို့ရတဲ့ vector ဖြစ်လာတယ်။ အဲဒီကနေ network ကို ဖြတ်ပြီး စာပြန်ထွက်လာတဲ့အထိ တစ်ဆင့်ချင်း လိုက်ကြမယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=1
+      - title: Aung Zay Thant · စာရေးသူ
+        url: https://huggingface.co/aungzaythant
+    actions:
+      - id: p1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.75
+        x: 0.5
+        y: 0
+      - id: p1-2
+        type: pdf.show
+        at:
+          mark: p1-2
+        page: 1
+        zoom: 1.92
+        x: 0.5
+        y: 1
+  - id: page-2
+    narration: လေ့ကျင့်နေရင်း loss ကျလာရင် ဝမ်းသာရမလား။ စာဟောင်းတွေကို အလွတ်ကျက်မိတာလည်း ဖြစ်နိုင်တယ်။ အဲဒါကို ခွဲနိုင်ဖို့ ဘယ်ကိန်းပြောင်းသလဲ၊ ဘာနဲ့ပြန်စစ်မလဲဆိုတာ အစကတည်းက မေးထားပါ။ ပုံထဲက ဂဏန်းတွေကို ချတွက်ပြီးမှ Python နဲ့ တိုက်ကြည့်ရအောင်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၂
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=2
+    actions:
+      - id: p2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.85
+        x: 0.5
+        y: 0.26
+  - id: page-3
+    chapter: ဘယ်သူက စည်းမျဉ်းပေးသလဲ
+    narration: |-
+      မျက်နှာကို ခွဲမှတ်တာ၊ စကားသံကို စာပြောင်းတာလို လူ့ဉာဏ်သုံးရတဲ့ အလုပ်တွေ စက်နဲ့ လုပ်နိုင်အောင် ကြိုးစားတဲ့ နယ်ပယ်ကို AI လို့ ခေါ်တယ်။ လူလို ပြန်ဖြေနိုင်တာတစ်ခုတည်းနဲ့ လူလို ခံစားတတ်ကြောင်း သက်သေမပြနိုင်ဘူး။
+      [[mark:p3-2]] အနက်ရောင်အကွက်မှာ ထီပေါက်ဆိုတဲ့ စာလုံးပါရင် ပိတ်ဖို့ လူက ရေးထားတယ်။ ပို့တဲ့သူက ဆုရပြီလို့ ပြောင်းရေးလိုက်ရင် လွတ်သွားမယ်။ စည်းမျဉ်းအဟောင်းက သူ့ဘာသာ မပြောင်းဘူး။
+      [[mark:p3-3]] မြားနှစ်ကြောင်းကို ယှဉ်ကြည့်ပါ။ အပေါ်မှာ စည်းမျဉ်းနဲ့ စာပေးပြီး အဖြေယူတယ်။ အောက်မှာတော့ စာတွေနဲ့ မှန်ကန်တဲ့ အဖြေတွေကို တွဲပေးပြီး ပုံစံတူတာတွေ ရှာခိုင်းတယ်။ အဲဒီလို သင်ယူပြီးရလာတဲ့ model နဲ့ စာသစ်ကို ခွဲတာက machine learning နည်းတစ်မျိုးပါ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=3
+    actions:
+      - id: p3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 2.12
+        x: 0.5
+        y: 0
+      - id: p3-2
+        type: pdf.show
+        at:
+          mark: p3-2
+        page: 3
+        zoom: 2.12
+        x: 0.5
+        y: 0.52
+      - id: p3-3
+        type: pdf.show
+        at:
+          mark: p3-3
+        page: 3
+        zoom: 2.12
+        x: 0.5
+        y: 1
+  - id: page-4
+    chapter: ဝင်လာတာနဲ့ ပြန်ထွက်တာ
+    narration: |-
+      ဒီလို သင်ထားတဲ့ network ရဲ့ weight တွေကို safetensors ဖိုင်ထဲမှာ ကိန်းတွေအဖြစ် သိမ်းနိုင်တယ်။ အဲဒီကိန်းတွေကို ဘယ်လိုသုံးရမလဲဆိုတာ တည်ဆောက်ပုံက သတ်မှတ်တယ်။ ဇယားထဲက အသံကနေ စာထွက်တာက ASR ပါ။ ပြောင်းပြန် စာကနေ အသံထွက်တာက TTS ပါ။
+      [[mark:p4-2]] အလုပ်တစ်မျိုးမှာ ထူးချွန်တဲ့ narrow AI နဲ့ လူတစ်ယောက်လို အလုပ်အမျိုးမျိုးကို အခြေအနေအသစ်မှာပါ သင်ယူဖြေရှင်းနိုင်မယ့် AGI ဆိုတဲ့ ရည်မှန်းချက်ကို ခွဲထားပါ။ စာဆက်ရေးတာ ကျွမ်းကျင်ပေမဲ့ မသိတဲ့အချက်ကိုတောင် ယုံချင်စရာကောင်းအောင် ဖြည့်ရေးနိုင်တယ်။ အဲဒါကို hallucination လို့ ခေါ်တယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=4
+    actions:
+      - id: p4-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 2.12
+        x: 0.5
+        y: 0
+      - id: p4-2
+        type: pdf.show
+        at:
+          mark: p4-2
+        page: 4
+        zoom: 2.12
+        x: 0.5
+        y: 0.75
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: |-
+      လူရေးထားတဲ့ စည်းမျဉ်းကို စမ်းရအောင်။
+      [[mark:focus]] ဒီနေရာမှာ စာလုံး ပါမပါပဲ စစ်တယ်။ ဆုရပြီဆိုတဲ့ စာက ဖမ်းမိမလား။
+      [[mark:run]] စာနှစ်စောင်လုံးကို တစ်ခါတည်း စစ်ကြည့်မယ်။
+      [[mark:result]] နောက်တစ်စောင်မှာ False ထွက်တယ်။ တကယ်စိတ်ချရတယ်လို့ အာမခံတာလား။ သတ်မှတ်ထားတဲ့ စကားလုံးနှစ်ခုလုံး ရှာမတွေ့တာပဲ သိရတယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁–၄
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=1
+    actions:
+      - id: close
+        type: pdf.close
+        at:
+          scene: start
+      - id: focus
+        type: editor.select
+        at:
+          mark: focus
+        target:
+          file: main.py
+          text: '"ထီပေါက်" in message'
+      - id: run
+        type: runtime.run
+        at:
+          mark: run
+        timeoutMs: 15000
+      - id: verify
+        type: expect.output
+        at:
+          afterAction: run
+        contains: ဆုရပြီ False
+      - id: result
+        type: console.point
+        at:
+          mark: result
+        target:
+          text: ဆုရပြီ False
+  - id: practice
+    chapter: ကိုယ်တိုင် ပြောင်းစမ်းပါ
+    narration: |-
+      ခဏရပ်ပြီး ဒုတိယစာကို ထီပေါက်တာ မဟုတ်ပါလို့ ပြောင်းရေးပြီး Run နှိပ်ကြည့်ပါ။
+      [[mark:answer]] ငြင်းထားတဲ့စာပါ အပိတ်ခံရမယ်။ ဒီအမှားကို ပြင်ဖို့ လူက စည်းမျဉ်းပြင်မလား၊ မှန်မှားတပ်ထားတဲ့ ဥပမာတွေနဲ့ သင်ပေးမလားဆိုတာ ခွဲနိုင်ပြီ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁–၄
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=1
+    actions:
+      - id: expand
+        type: runtime.collapseDock
+        at:
+          scene: start
+      - id: change
+        type: editor.select
+        at:
+          afterAction: expand
+        target:
+          file: main.py
+          text: '"ဆုရပြီ"'
+checks:
+  - type: timing.p95Ms
+    max: 300

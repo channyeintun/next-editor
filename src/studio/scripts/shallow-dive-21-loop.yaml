@@ -1,0 +1,164 @@
+schemaVersion: 1
+lesson:
+  slug: shallow-dive-21-loop
+  title: AI အခြေခံ 21 · သင်တဲ့အခါနဲ့ ဖြေတဲ့အခါ ဘာပြောင်းသလဲ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Shallow Dive 21
+    entryFilePath: main.py
+    sidebarStartsCollapsed: true
+    files:
+      main.py: |
+        # သင်တဲ့အခါနဲ့ ဖြေတဲ့အခါ ဘာပြောင်းသလဲ
+
+        from math import exp, log
+
+        # "မိုး" နောက်မှာ "ရွာ" နဲ့ "တိတ်" နှစ်ခုထဲက ရွေးမယ်။
+        score = 0.0
+        steps = 3
+
+        def rain(s):
+            return 1 / (1 + exp(-s))
+
+        for _ in range(steps):
+            p = rain(score)
+            gradient = p - 1
+            score -= 0.5 * gradient
+
+        print("loss", round(-log(rain(score)), 3))
+        print("inference", [round(rain(score), 3) for _ in range(2)])
+  pdf:
+    asset: Introduction-to-AI-A-Shallow-Dive-MM.pdf
+    sha256: 5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c
+    pages:
+      - 48
+      - 48
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 77121
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    result:
+      status: success
+      output: |
+        loss 0.416
+        inference [0.66, 0.66]
+scenes:
+  - id: page-48
+    chapter: အပြာ၊ အနီနဲ့ အဝါကို လိုက်ကြည့်မယ်
+    narration: |-
+      မြန်မာစာလို့ ရိုက်ပေးလိုက်ရင် model က အဲဒီစာကို ချက်ချင်း သင်သွားပြီလား။ ဒီတစ်မျက်နှာမှာ အဝါရောင်အကွက် ဘယ်အချိန် ပြောင်းသလဲ လိုက်ကြည့်ရအောင်။ အပေါ်ဆုံး အစိမ်းရောင်တန်းမှာ စာတွေ သန့်စင်၊ အထပ်ဖယ်၊ အစုခွဲပြီး token ID ပြောင်းတယ်။ မြန်မာစာဆိုတဲ့ နမူနာက ဒီစာရင်းမှာ လေးလုံးပါ။
+      [[mark:p48-2]] အလယ်က အပြာရောင်မြားအတိုင်း သွားမယ်။ လက်ရှိ ID တွေနဲ့ embedding ရှာ၊ attention နဲ့ အချက်အလက် ရော၊ feed forward နဲ့ ထပ်တွက်တယ်။ ထွက်လာတဲ့ အမှတ်တွေကို ဖြစ်နိုင်ခြေ ပြောင်းတယ်။ ရှေ့သုံးလုံးကြည့်ထားတဲ့ နေရာမှာ စတုတ္ထလုံးက တကယ့်အဖြေဖြစ်လို့ အဲဒီအဖြေကို ဘယ်လောက်ပေးခဲ့သလဲ စစ်လို့ရတယ်။
+      [[mark:p48-3]] ညာဘက်အနီရောင်မြားက အဖြေမှန်နဲ့ တိုက်ပြီး loss ရှာတယ်။ နောက်ပြန်တွက်ရင် ပြင်မယ့် ကိန်းတိုင်းအတွက် gradient ရမယ်။ Optimizer က နှုန်းနဲ့ ချိန်ညှိပြီး အဝါရောင်ထဲက parameter ကို ပြင်တယ်။ နောက်တစ်စု လာရင် ကိန်းအသစ်နဲ့ ထပ်တွက်တယ်။ တစ်လှမ်းချင်း လှုပ်နိုင်လို့ ဖယ်ထားတဲ့ data နဲ့ပါ စစ်မယ်။
+      [[mark:p48-4]] အောက်တစ်တန်းက လေ့ကျင့်ပြီးသား ကိန်းတွေကို ယူတယ်။ ကိုယ်လိုတဲ့ အမေးအဖြေနဲ့ ထပ်သင်ရင် အလယ်က လမ်းကြောင်းကိုပဲ နောက်တစ်ကြိမ် သုံးတာပါ။ တိုင်းတာ၊ လိုရင် ချုံ့၊ ပြန်စစ်ပြီး သုံးမယ့်စက်ပေါ် တင်မယ်။ အခုကစပြီး စာပြန်ဖြေတဲ့ဘက်ကို ကြည့်ပါ။
+      [[mark:p48-5]] အနက်ရောင်ဘောင်ထဲမှာ prompt ကနေ အမှတ်ရတဲ့အထိ အဆင့်တွေ တူတယ်။ ဒီတစ်ခါ အဖြေမှန် မပေးထားဘူး။ တစ်လုံးရွေး၊ နောက်မှာကပ်၊ cache ပြန်သုံးပြီး ဆက်တွက်မယ်။ အဖြေကို စာပြန်ပြောင်းတဲ့အထိ optimizer မခေါ်ဘူး။ စာရှည်လာလို့ cache ကြီးသွားနိုင်ပေမဲ့ weight ဟောင်းပဲ သုံးနေတယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၈
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=48
+    actions:
+      - id: p48-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 2.35
+        x: 0.5
+        y: 0
+      - id: p48-2
+        type: pdf.show
+        at:
+          mark: p48-2
+        page: 1
+        zoom: 2.34
+        x: 0.5
+        y: 0.27
+      - id: p48-3
+        type: pdf.show
+        at:
+          mark: p48-3
+        page: 1
+        zoom: 2.46
+        x: 0.5
+        y: 0.53
+      - id: p48-4
+        type: pdf.show
+        at:
+          mark: p48-4
+        page: 1
+        zoom: 2.5
+        x: 0.5
+        y: 0.73
+      - id: p48-5
+        type: pdf.show
+        at:
+          mark: p48-5
+        page: 1
+        zoom: 2.38
+        x: 0.5
+        y: 1
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: |-
+      အခု Transformer တစ်ခုလုံးအစား တစ်နေရာစာ၊ ကိန်းတစ်လုံးပါတဲ့ model သေးသေးလေး သင်မယ်။ မိုးနောက်မှာ ရွာနဲ့ တိတ် နှစ်ခုပဲ ရှိတယ်။ Sigmoid က ရွာရဲ့ ဖြစ်နိုင်ခြေ ပေးတယ်။ အစမှာ နှစ်ခု ဖြစ်နိုင်ခြေ တူတယ်။
+      [[mark:focus]] အမှန်ကို ရွာလို့ ၁ ပေးထားတယ်။ ဒီ sigmoid နဲ့ cross entropy တွဲရင် အမှတ်အတွက် gradient က ဖြစ်နိုင်ခြေထဲက အဖြေမှန်ကို နုတ်တာပါ။ သုံးခါ ပြင်ပြီးရင် တစ်ဝက်ထက် ပိုမလား။
+      [[mark:run]] သုံးလှမ်း သင်ပြီး နှစ်ခါဆက် မေးကြည့်မယ်။
+      [[mark:result]] နှစ်ခါလုံး ၆၆ ရာခိုင်နှုန်း ဝန်းကျင် တူနေတယ်။ ဒီမှာ မဲနှိုက်တာမလုပ်ဘဲ ဖြစ်နိုင်ခြေကိုပဲ ကြည့်တာပါ။ အောက်ဆုံးမှာ ပြန်တွက်ပေမဲ့ အမှတ်ကို ပြန်မရေးဘူး။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၈
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=48
+    actions:
+      - id: close
+        type: pdf.close
+        at:
+          scene: start
+      - id: focus
+        type: editor.select
+        at:
+          mark: focus
+        target:
+          file: main.py
+          text: gradient = p - 1
+      - id: run
+        type: runtime.run
+        at:
+          mark: run
+        timeoutMs: 15000
+      - id: verify
+        type: expect.output
+        at:
+          afterAction: run
+        contains: inference [0.66, 0.66]
+      - id: result
+        type: console.point
+        at:
+          mark: result
+        target:
+          text: inference [0.66, 0.66]
+  - id: practice
+    chapter: ကိုယ်တိုင် ပြောင်းစမ်းပါ
+    narration: |-
+      ခဏရပ်ပြီး သင်တဲ့အကြိမ်ကို သုညထားပါ။ ဖြေတဲ့ နှစ်ကြိမ်တော့ မပြောင်းဘဲ Run နှိပ်ပါ။
+      [[mark:answer]] နှစ်ခါလုံး တစ်ဝက်ပဲ ရမယ်။ အဖြေထုတ်တာကို ထပ်လုပ်ရုံနဲ့ သင်ယူမသွားဘူး။ ပုံထဲမှာ အဝါရောင်ကိန်းတွေ ပြောင်းတဲ့လမ်းက သင်ယူတဲ့လမ်းပါ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၈
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=48
+    actions:
+      - id: expand
+        type: runtime.collapseDock
+        at:
+          scene: start
+      - id: change
+        type: editor.select
+        at:
+          afterAction: expand
+        target:
+          file: main.py
+          text: steps = 3
+checks:
+  - type: timing.p95Ms
+    max: 300

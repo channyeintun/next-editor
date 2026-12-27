@@ -1,0 +1,198 @@
+schemaVersion: 1
+lesson:
+  slug: shallow-dive-06-neurons
+  title: AI အခြေခံ 06 · Neuron တစ်လုံးကနေ network ဘယ်လိုဆောက်မလဲ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Shallow Dive 06
+    entryFilePath: main.py
+    sidebarStartsCollapsed: true
+    files:
+      main.py: |
+        # Neuron တစ်လုံးကနေ network ဘယ်လိုဆောက်မလဲ
+
+        sizes = [3, 4, 4, 2]
+        total = 0
+        for inputs, outputs in zip(sizes, sizes[1:]):
+            count = inputs * outputs + outputs
+            print(inputs, "->", outputs, count)
+            total += count
+        print("total", total)
+  pdf:
+    asset: Introduction-to-AI-A-Shallow-Dive-MM.pdf
+    sha256: 5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c
+    pages:
+      - 14
+      - 16
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 77106
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    result:
+      status: success
+      output: |
+        3 -> 4 16
+        4 -> 4 20
+        4 -> 2 10
+        total 46
+scenes:
+  - id: page-14
+    chapter: အဝင်နှစ်ခုနဲ့ အထွက်တစ်ခု
+    narration: |-
+      အိမ်ဈေးတွက်တဲ့အခါ အကျယ်အပြင် မြို့လယ်နဲ့ ဝေးတဲ့အကွာအဝေးကိုပါ ထည့်ချင်ရင် ဘယ်လိုလုပ်မလဲ။ အချက်တစ်ခုစီအတွက် သီးခြား weight ပေးမယ်။ တစ်ခုက ဈေးတက်စေပြီး နောက်တစ်ခုက လျော့စေနိုင်တယ်။ အားလုံး သုညဖြစ်ရင်တောင် အခြေခံတန်ဖိုး ထည့်ပေးနိုင်တာက bias ပါ။
+      [[mark:p14-2]] ပုံထဲမှာ အဝင် ၂ ကို သုည ဒသမ ၈ နဲ့ မြှောက်လို့ ၁ ဒသမ ၆ ရတယ်။ အဝင် ၃ ကို အနုတ် သုည ဒသမ ၄ နဲ့ မြှောက်လို့ အနုတ် ၁ ဒသမ ၂ ရတယ်။ ပေါင်းလို့ရတဲ့ သုည ဒသမ ၄ ကို bias သုည ဒသမ ၁ ထပ်ပေါင်းတော့ သုည ဒသမ ၅ ရတယ်။
+      [[mark:p14-3]] အစိမ်းရောင်မျဉ်းလေးက ReLU ပါ။ အနှုတ်ဆို သုညပြန်ပေးတယ်။ အခု အပေါင်းမို့ ရသလောက် ပြန်ထုတ်ပေးတယ်။ အဝင်တွေကို weight နဲ့ မြှောက်ပေါင်း၊ bias ထည့်၊ activation ဖြတ်တဲ့ တွက်ချက်မှုတစ်ခုဟာ artificial neuron ပါ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၄
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=14
+    actions:
+      - id: p14-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 0
+      - id: p14-2
+        type: pdf.show
+        at:
+          mark: p14-2
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 0.72
+      - id: p14-3
+        type: pdf.show
+        at:
+          mark: p14-3
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 1
+  - id: page-15
+    chapter: မျဉ်းနဲ့ အစက်ကို ရေတွက်မယ်
+    narration: |-
+      ဘယ်ဘက်က အဖြူစက် ၃ စက်ကို အပြာစက် ၄ စက်စီနဲ့ ဆက်ထားတယ်။ မျဉ်းတိုင်းမှာ weight တစ်လုံးဆို ၁၂ လုံး။ အပြာစက်တစ်စက်ကို bias တစ်လုံးစီဆို နောက်ထပ် ၄ လုံး။ ပထမအလွှာအတွက် ၁၆ လုံးပေါ့။ ကြားမှာရှိတဲ့ hidden layer ရဲ့ အထွက်က နောက်အလွှာရဲ့ အဝင်ဖြစ်တယ်။
+      [[mark:p15-2]] နောက်အလွှာမှာ ၄ နဲ့ ၄ မြှောက်ပြီး ၄ ပေါင်းရင် ၂၀၊ နောက်ဆုံးမှာ ၄ နဲ့ ၂ မြှောက်ပြီး ၂ ပေါင်းရင် ၁၀ ပါ။ ပေါင်းရင် ၄၆ လုံး။ အနက်ရောင်အကွက်ထဲက Linear တစ်ကြောင်းစီကို ဒီလိုဖတ်နိုင်တယ်။
+      [[mark:p15-3]] ကြားမှာ activation မထည့်ရင် ဘာဖြစ်မလဲ။ ၂ ဆ မြှောက်ပြီး ၃ ဆ ဆက်မြှောက်တာက ၆ ဆ တစ်ခါတည်း မြှောက်တာနဲ့ တူတယ်။ Matrix တွေလည်း ဒီလိုပေါင်းချုံ့လို့ရတယ်။ ကြားမှာ မျဉ်းကို ချိုးပေးမှ ပိုရှုပ်တဲ့ ပုံစံတွေ သင်ယူနိုင်တယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၅
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=15
+    actions:
+      - id: p15-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 0
+      - id: p15-2
+        type: pdf.show
+        at:
+          mark: p15-2
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 0.45
+      - id: p15-3
+        type: pdf.show
+        at:
+          mark: p15-3
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 1
+  - id: page-16
+    chapter: Activation ရွေးပုံ
+    narration: |-
+      ReLU က သုညမှာ ချိုးတယ်။ Sigmoid က သုညနဲ့ ၁ ကြား ချုံ့ပေးလို့ ဘယ်လောက် ဖွင့်ပေးမလဲဆိုတဲ့ gate မှာ သုံးနိုင်တယ်။ GELU နဲ့ SiLU က အကွေးပြေပြီး အနှုတ်အနည်းငယ် ဖြတ်ခွင့်ပေးတယ်။ SiLU မှာ အဝင်ကို သူ့ sigmoid တန်ဖိုးနဲ့ မြှောက်တယ်။
+      [[mark:p16-2]] Config ထဲက hidden act က activation အမျိုးအစား၊ layer အရေအတွက်က အနက်၊ hidden size က အကျယ်ကို ပြတယ်။ ဥပမာ Llama ၃ ရဲ့ ဒီပုံစံမှာ ၃၂ လွှာ၊ အကျယ် ၄၀၉၆ ပါ။ အလွှာတိုးတာနဲ့ အကျယ်တိုးတာ ခွဲဖတ်ကြည့်ပါ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၆
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=16
+    actions:
+      - id: p16-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 2.12
+        x: 0.5
+        y: 0
+      - id: p16-2
+        type: pdf.show
+        at:
+          mark: p16-2
+        page: 3
+        zoom: 2.12
+        x: 0.5
+        y: 0.79
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: |-
+      Python မှာ အလွှာနှစ်ခုစီကို တွဲပြီး မျဉ်းတွေ ရေတွက်မယ်။
+      [[mark:focus]] ပထမပိုင်းက weight တွေ၊ နောက်ဆုံးပေါင်းတာက bias တွေပါ။ ပုံထဲက စုစုပေါင်းနဲ့ ကိုက်မလား။
+      [[mark:run]] အတွဲသုံးတွဲကို ပေါင်းကြည့်မယ်။
+      [[mark:result]] ၄၆ တိတိပါ။ ReLU မှာ ဒီလိုထပ်ရေတွက်ရမယ့် weight မရှိဘူး။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၄–၁၆
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=14
+    actions:
+      - id: close
+        type: pdf.close
+        at:
+          scene: start
+      - id: focus
+        type: editor.select
+        at:
+          mark: focus
+        target:
+          file: main.py
+          text: inputs * outputs + outputs
+      - id: run
+        type: runtime.run
+        at:
+          mark: run
+        timeoutMs: 15000
+      - id: verify
+        type: expect.output
+        at:
+          afterAction: run
+        contains: total 46
+      - id: result
+        type: console.point
+        at:
+          mark: result
+        target:
+          text: total 46
+  - id: practice
+    chapter: ကိုယ်တိုင် ပြောင်းစမ်းပါ
+    narration: |-
+      ခဏရပ်ပြီး အဆုံးက ၂ ကို ၃ လို့ ပြင်ကြည့်ပါ။ အစက်တစ်စက် ထပ်ထည့်ဖို့ ကိန်းဘယ်နှလုံး လိုမလဲ။
+      [[mark:answer]] ချိတ်ဖို့ ၄ လုံး၊ bias ၁ လုံး ထပ်လိုလို့ ၅၁ ရမယ်။ Parameter ရေတွက်ရင် မျဉ်းတွေအပြင် အထွက်တစ်ခုစီရဲ့ bias ပါ ထည့်ပါ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၄–၁၆
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=14
+    actions:
+      - id: expand
+        type: runtime.collapseDock
+        at:
+          scene: start
+      - id: change
+        type: editor.select
+        at:
+          afterAction: expand
+        target:
+          file: main.py
+          text: "[3, 4, 4, 2]"
+checks:
+  - type: timing.p95Ms
+    max: 300

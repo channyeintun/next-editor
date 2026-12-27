@@ -1,0 +1,178 @@
+schemaVersion: 1
+lesson:
+  slug: shallow-dive-18-evaluation
+  title: AI အခြေခံ 18 · ဘယ်အချိန်မှာ လေ့ကျင့်တာ ရပ်မလဲ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Shallow Dive 18
+    entryFilePath: main.py
+    sidebarStartsCollapsed: true
+    files:
+      main.py: |
+        # ဘယ်အချိန်မှာ လေ့ကျင့်တာ ရပ်မလဲ
+
+        train = [2.2, 1.5, 0.9, 0.5]
+        valid = [2.3, 1.7, 1.4, 1.8]
+        best = valid.index(min(valid))
+        print("last training loss", train[-1])
+        print("checkpoint", best + 1, "validation", valid[best])
+  pdf:
+    asset: Introduction-to-AI-A-Shallow-Dive-MM.pdf
+    sha256: 5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c
+    pages:
+      - 42
+      - 43
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 77118
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    result:
+      status: success
+      output: |
+        last training loss 0.5
+        checkpoint 3 validation 1.4
+scenes:
+  - id: page-42
+    chapter: မေးခွန်းဟောင်းကို ဖယ်မယ်
+    narration: |-
+      စာမေးပွဲမေးခွန်းကို အဖြေနဲ့တကွ ကြိုကျက်ထားပြီး အမှတ်ပြည့်ရရင် မေးခွန်းသစ်ပါ ဖြေနိုင်ပြီလား။ ပထမဆုံး ဘာသင်ခဲ့သလဲ ကြည့်ရမယ်။ ရိုးရိုးစာက pretraining အတွက် အသုံးဝင်တယ်။ JSONL နမူနာမှာ တစ်ကြောင်းကို ဥပမာတစ်ခုနဲ့ မေးသူ၊ ဖြေသူ ခွဲထားတာက SFT အတွက်ပါ။
+      [[mark:p42-2]] သင်ချိန်နဲ့ သုံးချိန် chat template ကို တူအောင်ထားပါ။ အဖြေမှား၊ မပြီးတဲ့စာ၊ ဝက်ဘ်စာမျက်နှာ အမှိုက်တွေကို စစ်ပါ။ ဇော်ဂျီပါရင် ခွဲခြားပြီး Unicode ပြောင်းပါ။ ရေးပုံကို ညှိပြီး ထပ်နေတဲ့စာ ဖယ်ပါ။ Model နဲ့ ထုတ်ထားတဲ့ ဥပမာမှာလည်း အဖြေကို လူပြန်စစ်ပါ။
+      [[mark:p42-3]] တူတဲ့ ဥပမာတွေကို အစုကွဲ မသွားစေပါနဲ့။ ကိုးဆယ်ရာခိုင်နှုန်းနဲ့ သင်၊ ငါးရာခိုင်နှုန်းကို checkpoint ရွေးဖို့သုံး၊ ကျန်ငါးရာခိုင်နှုန်းကို နောက်ဆုံး test အတွက် သီးသန့်ထားတာ နမူနာတစ်ခုပါ။ Test မေးခွန်း သင်တဲ့ထဲ ပါသွားတာကို contamination လို့ ခေါ်တယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၂
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=42
+    actions:
+      - id: p42-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 0
+      - id: p42-2
+        type: pdf.show
+        at:
+          mark: p42-2
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 0.47
+      - id: p42-3
+        type: pdf.show
+        at:
+          mark: p42-3
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 0.97
+  - id: page-43
+    chapter: မျဉ်းနှစ်ကြောင်း ဖတ်ကြည့်မယ်
+    narration: |-
+      အပြာက လေ့ကျင့်တဲ့အစု၊ လိမ္မော်က ဖယ်ထားတဲ့အစုပါ။ ဘယ်ပုံမှာ အတူကျတယ်။ အလယ်မှာ နှစ်ခုလုံး မြင့်နေတယ်။ ဒါက underfitting ဖြစ်နိုင်လို့ လုံလောက်အောင် သင်ပြီးပြီလား၊ model က ဒီအလုပ်ကို သင်နိုင်ရဲ့လား စစ်ပါ။
+      [[mark:p43-2]] ညာပုံမှာ အပြာက ဆက်ကျပြီး လိမ္မော်က ပြန်တက်တယ်။ အဟောင်းပဲ ကျက်နေတဲ့ overfitting ဖြစ်နိုင်တယ်။ အစိမ်းရောင်မျဉ်းနားက validation အနိမ့်ဆုံးကို ရွေးပြီး ထပ်မတိုးတက်ရင် ရပ်တာ early stopping ပါ။
+      [[mark:p43-3]] စာဆက်တာကို တိုင်းရင် ပျမ်းမျှ loss ၂ ကနေ ထပ်ညွှန်းတွက်လို့ perplexity ၇ ဒသမ ၄ လောက် ရတယ်။ Tokenizer နဲ့ စမ်းတဲ့အစုတူမှ ယှဉ်ပါ။ အဖြေတိတိကျကျ ရှိရင် မှန်တဲ့အချိုး၊ အသံကို စာပြောင်းရင် စကားလုံး ဒါမှမဟုတ် စာလုံးအဆင့် မှားတဲ့နှုန်းကို သုံးနိုင်တယ်။
+      [[mark:p43-4]] မြန်မာလို စာသဘာဝကျသလားကို လူကိုယ်တိုင်ပါ ဖတ်စစ်ပါ။ ဥပမာ ၅၀ ကောက်စစ်လို့ ၅ ခု မှားရင် နမူနာထဲမှာ ဆယ်ရာခိုင်နှုန်း မှားနေပြီ။ စက်နဲ့ မသင်ခင် ဒီအမှားတွေကို အရင်ရှာတာ အကျိုးရှိတယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၃
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=43
+    actions:
+      - id: p43-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 0
+      - id: p43-2
+        type: pdf.show
+        at:
+          mark: p43-2
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 0.3
+      - id: p43-3
+        type: pdf.show
+        at:
+          mark: p43-3
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 0.62
+      - id: p43-4
+        type: pdf.show
+        at:
+          mark: p43-4
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 1
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: |-
+      ညာဘက်ပုံလို အစမ်းရမှတ် လေးစုံ ယူထားတယ်။
+      [[mark:focus]] ရွေးတဲ့အခါ validation တန်ဖိုး အငယ်ဆုံးကို ရှာမယ်။ နောက်ဆုံးတစ်ခုကိုပဲ ယူမိရင် ဘာဖြစ်မလဲ။
+      [[mark:run]] အစဉ်နံပါတ်ကို တစ်ကနေ စပြီး ပြမယ်။
+      [[mark:result]] တတိယအကြိမ်မှာ ၁ ဒသမ ၄ နဲ့ အကောင်းဆုံးပါ။ နောက်ဆုံးမှာ လေ့ကျင့်တဲ့အမှား နည်းပေမဲ့ validation ပိုဆိုးလာတယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၂–၄၃
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=42
+    actions:
+      - id: close
+        type: pdf.close
+        at:
+          scene: start
+      - id: focus
+        type: editor.select
+        at:
+          mark: focus
+        target:
+          file: main.py
+          text: min(valid)
+      - id: run
+        type: runtime.run
+        at:
+          mark: run
+        timeoutMs: 15000
+      - id: verify
+        type: expect.output
+        at:
+          afterAction: run
+        contains: checkpoint 3 validation 1.4
+      - id: result
+        type: console.point
+        at:
+          mark: result
+        target:
+          text: checkpoint 3 validation 1.4
+  - id: practice
+    chapter: ကိုယ်တိုင် ပြောင်းစမ်းပါ
+    narration: |-
+      ခဏရပ်ပြီး နောက်ဆုံး validation တန်ဖိုးကို ၁ ဒသမ ၂ ပြောင်းစမ်းပါ။
+      [[mark:answer]] အခု စတုတ္ထအကြိမ်ကို ရွေးမယ်။ ရွေးဖို့ validation သုံးပြီး အပြီးသတ် အစွမ်းကိုတော့ မထိထားတဲ့ test နဲ့ တိုင်းပါ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၂–၄၃
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=42
+    actions:
+      - id: expand
+        type: runtime.collapseDock
+        at:
+          scene: start
+      - id: change
+        type: editor.select
+        at:
+          afterAction: expand
+        target:
+          file: main.py
+          text: 1.4, 1.8
+checks:
+  - type: timing.p95Ms
+    max: 300

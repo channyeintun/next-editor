@@ -1,0 +1,169 @@
+schemaVersion: 1
+lesson:
+  slug: shallow-dive-02-history
+  title: AI အခြေခံ 02 · စိတ်ကူးဟောင်းတွေ ဘယ်လို အလုပ်ဖြစ်လာလဲ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Shallow Dive 02
+    entryFilePath: main.py
+    sidebarStartsCollapsed: true
+    files:
+      main.py: |
+        # စိတ်ကူးဟောင်းတွေ ဘယ်လို အလုပ်ဖြစ်လာလဲ
+
+        runner_up = 26.2
+        alexnet = 15.3
+        gap = runner_up - alexnet
+        print("points", round(gap, 1))
+        print("relative %", round(100 * gap / runner_up, 1))
+  pdf:
+    asset: Introduction-to-AI-A-Shallow-Dive-MM.pdf
+    sha256: 5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c
+    pages:
+      - 5
+      - 6
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 77102
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    result:
+      status: success
+      output: |
+        points 10.9
+        relative % 41.6
+scenes:
+  - id: page-5
+    chapter: စည်းမျဉ်းနဲ့ သင်ယူမှု
+    narration: |-
+      လွန်ခဲ့တဲ့ ဆယ်စုနှစ်တွေကတည်းက သင်ယူနိုင်တဲ့ စက်ရှိခဲ့ရင် ဘာလို့ အဲဒီတုန်းက စာပြန်ဖြေပေးတဲ့ စက်ကို မသုံးနိုင်ခဲ့တာလဲ။ အချိန်မျဉ်းရဲ့ ဘယ်ဘက်ကနေ စကြည့်မယ်။ ၁၉၅၀ မှာ Turing က စာနဲ့စကားပြောရင်း စက်နဲ့လူကို ခွဲနိုင်မလားလို့ မေးခဲ့တယ်။ ၁၉၅၆ Dartmouth အလုပ်ရုံဆွေးနွေးပွဲနဲ့ AI ဆိုတဲ့ နယ်ပယ် ပေါ်လာတယ်။
+      [[mark:p5-2]] ၁၉၅၈ က perceptron ဟာ ဥပမာတွေကြည့်ပြီး weight ပြင်နိုင်တယ်။ တစ်လွှာတည်းနဲ့ ခွဲမရတဲ့ ပုံစံတွေ ရှိတယ်။ Expert system တွေမှာတော့ ပညာရှင်တစ်ယောက် ဆုံးဖြတ်ပုံကို အခြေအနေလိုက် စည်းမျဉ်းရေးသွင်းရတယ်။ မမြင်ဖူးတဲ့ ကိစ္စတစ်ခု ကြုံတိုင်း လူက ထပ်ဖြည့်ရတာပေါ့။
+      [[mark:p5-3]] မျှော်မှန်းသလောက် မဖြစ်တော့ ရန်ပုံငွေကျပြီး သုတေသနနှေးသွားတဲ့ AI winter နှစ်ကြိမ်ကို ကြည့်ပါ။ ၁၉၈၆ မှာ အလွှာတွေအလိုက် အမှားကို နောက်ပြန်တွက်တဲ့ backpropagation လူသိများလာတယ်။ ဒါပေမဲ့ လေ့ကျင့်ဖို့ ဥပမာအများကြီးနဲ့ တွက်အား လိုနေတုန်းပဲ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၅
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=5
+    actions:
+      - id: p5-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 0
+      - id: p5-2
+        type: pdf.show
+        at:
+          mark: p5-2
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 0.47
+      - id: p5-3
+        type: pdf.show
+        at:
+          mark: p5-3
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 1
+  - id: page-6
+    chapter: ပုံခွဲတာကနေ စာဆက်တာဆီ
+    narration: |-
+      ၂၀၁၂ မှာ ပုံအများကြီးကို အမည်တပ်ထားတဲ့ ImageNet နဲ့ GPU နှစ်လုံးပေါ် လေ့ကျင့်တဲ့ AlexNet ဆုံကြတယ်။ တစ်ပြိုင်နက် တွက်နိုင်တော့ ပုံထဲက ပုံစံတွေကို အလွှာအများကြီးနဲ့ သင်နိုင်လာတယ်။ ၂၀၁၃ မှာ Word2Vec က ဆင်တူတဲ့ နေရာတွေမှာ တွေ့ရတဲ့ စကားလုံးတွေကို ဦးတည်ရာ နီးတဲ့ vector တွေအဖြစ် သင်ပြတယ်။
+      [[mark:p6-2]] ၂၀၁၇ မှာ Transformer ပေါ်လာတော့ စာလုံးတွေကြား ဆက်နွှယ်ပုံကို လေ့ကျင့်ချိန်မှာ တစ်ပြိုင်နက် တွက်နိုင်လာတယ်။ BERT နဲ့ GPT တို့မှာ စာအများကြီးနဲ့ အရင်သင်ပြီးမှ ကိုယ်လိုတဲ့အလုပ်ကို ထပ်သင်ပေးကြတယ်။ ၂၀၂၂ မှာ ChatGPT ကနေ လူအများ စကားပြောသုံးလာကြတယ်။ နောက်ပိုင်း စာနဲ့ပုံတွဲဖတ်တာ၊ အဆင့်ဆင့် စဉ်းစားရတဲ့ ပုစ္ဆာတွေ ဖြေတာအထိ ကျယ်လာတယ်။
+      [[mark:p6-3]] ဒီဇယားက နောက်ဆုံးအချက်လည်း အရေးကြီးတယ်။ စာတမ်းတွေ ဖတ်နိုင်ပြီး PyTorch လို ကိရိယာတွေ၊ Hugging Face ပေါ်က model တွေကို မျှဝေသုံးနိုင်ရင် အရင်ရလဒ်ပေါ်ကနေ ဆက်စမ်းနိုင်တယ်။ Data၊ GPU၊ နည်းလမ်းနဲ့ သုတေသန မျှဝေမှုဆိုတဲ့ လေးချက် အချင်းချင်း အားဖြည့်ကြတယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၆
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=6
+    actions:
+      - id: p6-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 0.1
+      - id: p6-2
+        type: pdf.show
+        at:
+          mark: p6-2
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 0.49
+      - id: p6-3
+        type: pdf.show
+        at:
+          mark: p6-3
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 0.94
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: |-
+      အပြောင်းအလဲ ဘယ်လောက်ကြီးလဲဆိုတာ ImageNet ပြိုင်ပွဲရဲ့ အမှားနှုန်းနှစ်ခုနဲ့ တိုင်းကြည့်မယ်။
+      [[mark:focus]] ဒုတိယနေရာက ၂၆ ဒသမ ၂ ရာခိုင်နှုန်း၊ AlexNet က ၁၅ ဒသမ ၃ ပါ။ နှစ်ခုနုတ်ရင် ၁၀ ဒသမ ၉ မှတ် ကွာတယ်။ ဒုတိယရဲ့ အမှားတွေကို အခြေခံပြီး တွက်ရင် ဘယ်နှရာခိုင်နှုန်း လျော့တာလဲ။
+      [[mark:run]] ကွာတဲ့ပမာဏကို မူလနှုန်းနဲ့ စားကြည့်မယ်။
+      [[mark:result]] ၄၁ ဒသမ ၆ ရာခိုင်နှုန်းလောက် လျော့တယ်။ ၁၀ ဒသမ ၉ မှတ် ကွာတယ်ဆိုတာနဲ့ တူညီတဲ့ ရလဒ်ကို အမြင်နှစ်မျိုးနဲ့ ပြထားတာပါ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၅–၆
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=5
+    actions:
+      - id: close
+        type: pdf.close
+        at:
+          scene: start
+      - id: focus
+        type: editor.select
+        at:
+          mark: focus
+        target:
+          file: main.py
+          text: 100 * gap / runner_up
+      - id: run
+        type: runtime.run
+        at:
+          mark: run
+        timeoutMs: 15000
+      - id: verify
+        type: expect.output
+        at:
+          afterAction: run
+        contains: relative % 41.6
+      - id: result
+        type: console.point
+        at:
+          mark: result
+        target:
+          text: relative % 41.6
+  - id: practice
+    chapter: ကိုယ်တိုင် ပြောင်းစမ်းပါ
+    narration: |-
+      ခဏရပ်ပြီး AlexNet ရဲ့ နေရာမှာ စိတ်ကူးနဲ့ အမှားနှုန်း ၁၃ ဒသမ ၁ ထည့်ပြီး စမ်းကြည့်ပါ။
+      [[mark:answer]] တစ်ဝက်တိတိ လျော့မယ်။ သမိုင်းထဲက အောင်မြင်မှုတစ်ခုကို ဖတ်ရင် ဘာတွေ ဆုံခဲ့သလဲ၊ ဘယ်ရလဒ်နဲ့ ယှဉ်ထားသလဲလို့ မေးကြည့်ပါ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၅–၆
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=5
+    actions:
+      - id: expand
+        type: runtime.collapseDock
+        at:
+          scene: start
+      - id: change
+        type: editor.select
+        at:
+          afterAction: expand
+        target:
+          file: main.py
+          text: alexnet = 15.3
+checks:
+  - type: timing.p95Ms
+    max: 300

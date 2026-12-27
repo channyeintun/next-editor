@@ -1,0 +1,169 @@
+schemaVersion: 1
+lesson:
+  slug: shallow-dive-04-learning
+  title: AI အခြေခံ 04 · အိမ်ဈေး ခန့်မှန်းရင်း စက်က ဘာသင်ယူသလဲ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Shallow Dive 04
+    entryFilePath: main.py
+    sidebarStartsCollapsed: true
+    files:
+      main.py: |
+        # အိမ်ဈေး ခန့်မှန်းရင်း စက်က ဘာသင်ယူသလဲ
+
+        area, actual = 1000, 1050
+        for w, b in [(0, 0), (0.60, 442), (0.92, 87)]:
+            prediction = round(w * area + b)
+            print(prediction, "error", abs(prediction - actual))
+  pdf:
+    asset: Introduction-to-AI-A-Shallow-Dive-MM.pdf
+    sha256: 5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c
+    pages:
+      - 8
+      - 9
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 77104
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    result:
+      status: success
+      output: |
+        0 error 1050
+        1042 error 8
+        1007 error 43
+scenes:
+  - id: page-8
+    chapter: အိမ်ခြောက်လုံးနဲ့ မျဉ်းတစ်ကြောင်း
+    narration: |-
+      စတုရန်းပေ ၁၀၀၀ ရှိတဲ့ အိမ်တစ်လုံး ဘယ်လောက်ပေးရမလဲ။ ဇယားရဲ့ တတိယအတွဲကို ကြည့်ပါ။ အကျယ်က ခန့်မှန်းဖို့ပေးတဲ့ feature ပါ။ ရောင်းခဲ့တဲ့ဈေး ၁၀၅၀ သိန်းက အဖြေမှန်အဖြစ် သုံးမယ့် label ပါ။ အခု အတွဲခြောက်တွဲ ရှိတယ်။
+      [[mark:p8-2]] အကျယ်ကို ကိန်းတစ်လုံးနဲ့ မြှောက်ပြီး နောက်ကိန်းတစ်လုံး ပေါင်းမယ်။ ပထမကိန်းက တစ်ပေတိုးတိုင်း ဈေးဘယ်လောက်တိုးမလဲ သတ်မှတ်တယ်။ ဒုတိယကိန်းက မျဉ်းကို အပေါ်အောက် ရွှေ့တယ်။ ဒီနှစ်ခုက လေ့ကျင့်ရင်း ပြင်မယ့် parameter တွေပါ။
+      [[mark:p8-3]] ဘယ်ဘက်မှာ နှစ်ခုလုံး သုညဆိုတော့ အိမ်တိုင်းကို သုညလို့ ခန့်မှန်းတယ်။ အနီစက်မျဉ်းရှည်လေ မှားလေပါ။ အမှားတွေကို နှစ်ထပ်တင်၊ ပျမ်းမျှယူ၊ နှစ်ထပ်ကိန်းရင်း ပြန်ထုတ်ရင် RMSE ရတယ်။ ခန့်မှန်း၊ အမှားတိုင်း၊ ကိန်းနှစ်ခု ပြင်တာကို ထပ်လုပ်တော့ ပုံသုံးပုံမှာ ၁၂၁၁ ကနေ ၁၃၈၊ နောက်ဆုံး ၂၉ ဝန်းကျင်အထိ လျော့သွားတယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၈
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=8
+    actions:
+      - id: p8-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 0
+      - id: p8-2
+        type: pdf.show
+        at:
+          mark: p8-2
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 0.49
+      - id: p8-3
+        type: pdf.show
+        at:
+          mark: p8-3
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 1
+  - id: page-9
+    chapter: အဖြေကို ဘယ်ကရသလဲ
+    narration: |-
+      အိမ်ဈေးလို အဖြေတပ်ပေးရင် supervised learning ပါ။ ဈေးမပေးဘဲ တူတဲ့အိမ်တွေ အုပ်စုခွဲခိုင်းရင် unsupervised ပါ။ စာကြောင်းထဲမှာ ရှေ့ပိုင်းပြပြီး နောက်တစ်လုံးကို အဖြေအဖြစ် ယူရင်တော့ data ထဲကပဲ အဖြေထုတ်ယူတဲ့ self-supervised သင်ယူနည်းပါ။
+      [[mark:p9-2]] ကစားကွက်တိုင်းရဲ့ အဖြေမှန်ကို မပေးဘဲ နိုင်မှ ဆုရမယ်ဆိုရင်ရော။ လုပ်ဆောင်ချက်အလိုက် ရတဲ့ ဆုတွေကို ရေရှည် များလာအောင် သင်တာကို reinforcement learning လို့ ခေါ်တယ်။
+      [[mark:p9-3]] ရန်ကုန်က အိမ်ဈေးပဲ ပြပြီး မန္တလေးက အိမ်ကို ခန့်မှန်းခိုင်းရင် ဘယ်လိုဖြစ်မလဲ။ အကျယ်တူပေမဲ့ နေရာကွာရင် ဈေးကွာနိုင်တယ်။ မသင်ဖူးတဲ့ အိမ်တွေမှာပါ မှန်မမှန် စစ်မှ generalization ကောင်းမကောင်း သိမယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၉
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=9
+    actions:
+      - id: p9-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 0.18
+      - id: p9-2
+        type: pdf.show
+        at:
+          mark: p9-2
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 0.46
+      - id: p9-3
+        type: pdf.show
+        at:
+          mark: p9-3
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 0.83
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: |-
+      ပုံမှာ လုံးထားတဲ့ မျဉ်းသုံးကြောင်းကို အိမ်တစ်လုံးတည်းနဲ့ စမ်းကြမယ်။
+      [[mark:focus]] နောက်ဆုံးမျဉ်းမှာ ၁၀၀၀ ကို သုည ဒသမ ၉၂ နဲ့ မြှောက်ပြီး ၈၇ ပေါင်းပါ။ တကယ့်ဈေးနဲ့ ဘယ်လောက်ကွာမလဲ။
+      [[mark:run]] တစ်အိမ်တည်းရဲ့ ဈေးကွာဟချက်ကို ထုတ်ကြည့်မယ်။
+      [[mark:result]] ၁၀၀၇ သိန်းလို့ ခန့်မှန်းတော့ ၄၃ သိန်း ကွာတယ်။ ဒီအိမ်အတွက် အလယ်မျဉ်းက ၈ သိန်းပဲ လွဲတာ သတိထားမိလား။ တစ်စုလုံးရဲ့ အမှားလျော့ပေမဲ့ တစ်အိမ်ချင်းမှာ တိုးနိုင်တယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၈–၉
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=8
+    actions:
+      - id: close
+        type: pdf.close
+        at:
+          scene: start
+      - id: focus
+        type: editor.select
+        at:
+          mark: focus
+        target:
+          file: main.py
+          text: w * area + b
+      - id: run
+        type: runtime.run
+        at:
+          mark: run
+        timeoutMs: 15000
+      - id: verify
+        type: expect.output
+        at:
+          afterAction: run
+        contains: 1007 error 43
+      - id: result
+        type: console.point
+        at:
+          mark: result
+        target:
+          text: 1007 error 43
+  - id: practice
+    chapter: ကိုယ်တိုင် ပြောင်းစမ်းပါ
+    narration: |-
+      ခဏရပ်ပြီး အကျယ်နဲ့ ဈေးကို ဇယားထဲက ၆၀၀ နဲ့ ၆၅၀ လို့ ပြောင်းစမ်းပါ။
+      [[mark:answer]] နောက်ဆုံးမျဉ်းက ၆၃၉ သိန်းလို့ ဖြေပြီး ၁၁ သိန်းပဲ လွဲမယ်။ မျဉ်းရွေးတဲ့အခါ တစ်အိမ်တည်းကြည့်မဆုံးဖြတ်ဘဲ ဖယ်ထားတဲ့ အိမ်တွေနဲ့ပါ စစ်ကြည့်ပါ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၈–၉
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=8
+    actions:
+      - id: expand
+        type: runtime.collapseDock
+        at:
+          scene: start
+      - id: change
+        type: editor.select
+        at:
+          afterAction: expand
+        target:
+          file: main.py
+          text: 1000, 1050
+checks:
+  - type: timing.p95Ms
+    max: 300

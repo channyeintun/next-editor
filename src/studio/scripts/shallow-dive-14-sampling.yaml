@@ -1,0 +1,175 @@
+schemaVersion: 1
+lesson:
+  slug: shallow-dive-14-sampling
+  title: AI အခြေခံ 14 · တစ်ခွန်းတည်း မေးတာ ဘာလို့ အဖြေကွဲသလဲ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Shallow Dive 14
+    entryFilePath: main.py
+    sidebarStartsCollapsed: true
+    files:
+      main.py: |
+        # တစ်ခွန်းတည်း မေးတာ ဘာလို့ အဖြေကွဲသလဲ
+
+        from math import exp
+
+        scores = [4, 3, 1.5, 0.5]
+        cutoff = 0.9
+        for t in [0.5, 1, 2]:
+            weights = [exp(x / t) for x in scores]
+            p = [w / sum(weights) for w in weights]
+            # အမှတ်များရာကနေ စီထားပြီးသားပါ။
+            k = next(i for i in range(1, 5) if sum(p[:i]) >= cutoff)
+            print(t, "top %", round(p[0]*100, 1), "choices", k)
+  pdf:
+    asset: Introduction-to-AI-A-Shallow-Dive-MM.pdf
+    sha256: 5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c
+    pages:
+      - 33
+      - 34
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 77114
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    result:
+      status: success
+      output: |
+        0.5 top % 87.5 choices 2
+        1 top % 67.6 choices 2
+        2 top % 48.4 choices 3
+scenes:
+  - id: page-33
+    chapter: မေးခွန်းကနေ နောက်တစ်လုံးဆီ
+    narration: |-
+      မြန်မာနိုင်ငံရဲ့ မြို့တော်ကို နှစ်ခါမေးရင် တစ်ခါတလေ အဖြေနှစ်မျိုး ထွက်နိုင်တယ်။ မြားအတိုင်း လိုက်ကြည့်မယ်။ မေးခွန်းက ဘယ်သူ့စကားလဲ၊ ဘယ်ကစပြီး ပြန်ဖြေရမလဲဆိုတာ chat template က ထည့်ပေးတယ်။
+      [[mark:p33-2]] စာကို token ခွဲ၊ ID ကနေ embedding ရှာ၊ block တွေ ဖြတ်ပြီး နောက်ဆုံးနေရာက vector ကို LM head ထဲ ပို့တယ်။ အခုရတာက နောက်တစ်နေရာစာ အမှတ်တွေပါ။ အဖြေတစ်ကြောင်းလုံး မရသေးဘူး။
+      [[mark:p33-3]] အမှတ်တွေကို ဖြစ်နိုင်ခြေပြောင်း၊ တစ်လုံးရွေးပြီး အဝင်နောက်မှာ ကပ်တယ်။ အခုရွေးတာက နောက်တစ်လုံးရဲ့ အခြေအနေဖြစ်သွားတယ်။ KV cache ပြန်သုံးရင်း အဆုံးအမှတ် EOS ရရင်ဖြစ်ဖြစ်၊ သတ်မှတ်ထားတဲ့ အရေအတွက် ပြည့်ရင်ဖြစ်ဖြစ် ရပ်မယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၃
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=33
+    actions:
+      - id: p33-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 0
+      - id: p33-2
+        type: pdf.show
+        at:
+          mark: p33-2
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 0.46
+      - id: p33-3
+        type: pdf.show
+        at:
+          mark: p33-3
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 0.87
+  - id: page-34
+    chapter: ဘယ်လောက် လွတ်လပ်စွာ ရွေးမလဲ
+    narration: |-
+      ဘယ်ဘက်ပုံမှာ အမှတ်တွေကို temperature သုည ဒသမ ၅ နဲ့ စားတော့ ကွာဟချက်တွေ နှစ်ဆတက်တယ်။ နေပြည်တော်က ၈၇ ဒသမ ၅ ရာခိုင်နှုန်းလောက်ထိ ရတယ်။ ညာဘက်မှာ ၂ နဲ့ စားရင် အမှတ်တွေ ပိုနီးပြီး အခြားမြို့တွေပါ အရွေးခံရနိုင်ခြေ များလာတယ်။
+      [[mark:p34-2]] အများဆုံးကိုပဲ အမြဲယူတာ greedy ပါ။ Top K က ထိပ်ဆုံး ဘယ်နှခုလို့ ဖြတ်တယ်။ Top P က အများဆုံးကနေ စပေါင်းပြီး သတ်မှတ်တဲ့ အချိုးပြည့်တဲ့အထိ ယူတယ်။ အလယ်ပုံမှာ ၉၀ ရာခိုင်နှုန်း ပြည့်ဖို့ ၆၇ ဒသမ ၆ နဲ့ ၂၄ ဒသမ ၉ ပေါင်းရင် လုံလောက်တယ်။ အဲဒီနှစ်ခုရဲ့ အချိုးကို ပြန်ညှိပြီး မဲနှိုက်သလို ရွေးမယ်။
+      [[mark:p34-3]] ရန်ကုန်ဆိုတဲ့ စာလုံးကို မကြာခဏ တွေ့ဖူးလို့ နောက်မှာ ဆက်ဖို့ အမှတ်များနိုင်တယ်။ ဖြစ်နိုင်ခြေဟာ အချက်အလက်မှန်ကြောင်း အာမခံချက် မပေးဘူး။ Temperature လျှော့ရုံနဲ့ မှားတာ မပျောက်နိုင်လို့ ယုံကြည်ရတဲ့ စာရွက်စာတမ်းကို အရင်ရှာ၊ အဝင်မှာ တွဲပေးတဲ့ RAG သုံးပြီး အဖြေကို မူရင်းနဲ့ ပြန်စစ်ပါ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၄
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=34
+    actions:
+      - id: p34-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 0
+      - id: p34-2
+        type: pdf.show
+        at:
+          mark: p34-2
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 0.34
+      - id: p34-3
+        type: pdf.show
+        at:
+          mark: p34-3
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 0.83
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: |-
+      အမှတ်လေးခုကို မပြောင်းဘဲ အပူချိန် သုံးမျိုးနဲ့ စမ်းကြည့်မယ်။
+      [[mark:focus]] အများဆုံးကနေ စုပေါင်းပြီး ၉၀ ရာခိုင်နှုန်း ကျော်တာနဲ့ ဖြတ်မယ်။ ညာဘက်ပုံမှာ နှစ်ခုနဲ့ လောက်ပါ့မလား။
+      [[mark:run]] မဲမနှိုက်ခင် ရွေးစရာ ဘယ်နှခုကျန်လဲပဲ ရေတွက်မယ်။
+      [[mark:result]] နောက်ဆုံးမှာ သုံးခု လိုတယ်။ ပထမနှစ်ခုပေါင်းမှ ၇၈ ရာခိုင်နှုန်းတောင် မပြည့်ဘူး။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၃–၃၄
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=33
+    actions:
+      - id: close
+        type: pdf.close
+        at:
+          scene: start
+      - id: focus
+        type: editor.select
+        at:
+          mark: focus
+        target:
+          file: main.py
+          text: sum(p[:i]) >= cutoff
+      - id: run
+        type: runtime.run
+        at:
+          mark: run
+        timeoutMs: 15000
+      - id: verify
+        type: expect.output
+        at:
+          afterAction: run
+        contains: 2 top % 48.4 choices 3
+      - id: result
+        type: console.point
+        at:
+          mark: result
+        target:
+          text: 2 top % 48.4 choices 3
+  - id: practice
+    chapter: ကိုယ်တိုင် ပြောင်းစမ်းပါ
+    narration: |-
+      ခဏရပ်ပြီး ဖြတ်မှတ်ကို သုည ဒသမ ၈ လို့ ပြောင်းပါ။ ပထမပုံမှာ တစ်ခုတည်း ကျန်မလား စမ်းကြည့်ပါ။
+      [[mark:answer]] အစဉ်လိုက် ၁၊ ၂၊ ၃ ခု ကျန်မယ်။ အမှတ်တွေ မပြောင်းလည်း ရွေးနည်းပြောင်းရင် အဖြေကွဲနိုင်တယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၃–၃၄
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=33
+    actions:
+      - id: expand
+        type: runtime.collapseDock
+        at:
+          scene: start
+      - id: change
+        type: editor.select
+        at:
+          afterAction: expand
+        target:
+          file: main.py
+          text: cutoff = 0.9
+checks:
+  - type: timing.p95Ms
+    max: 300

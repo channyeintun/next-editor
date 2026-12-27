@@ -1,0 +1,178 @@
+schemaVersion: 1
+lesson:
+  slug: shallow-dive-20-deployment
+  title: AI အခြေခံ 20 · ကိုယ့်စက်မှာ ဆံ့မလား ဘယ်လိုတင်မလဲ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Shallow Dive 20
+    entryFilePath: main.py
+    sidebarStartsCollapsed: true
+    files:
+      main.py: |
+        # ကိုယ့်စက်မှာ ဆံ့မလား ဘယ်လိုတင်မလဲ
+
+        steps, seconds = 300, 8
+        gpus, hourly = 1, 1.20
+        minutes = steps * seconds / 60
+        print("minutes", minutes)
+        print("USD", round(gpus * hourly * minutes / 60, 2))
+  pdf:
+    asset: Introduction-to-AI-A-Shallow-Dive-MM.pdf
+    sha256: 5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c
+    pages:
+      - 46
+      - 47
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 77120
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    result:
+      status: success
+      output: |
+        minutes 40.0
+        USD 0.8
+scenes:
+  - id: page-46
+    chapter: စက်ထဲမှာ ဘာတွေ နေရာယူသလဲ
+    narration: |-
+      အဖြေထုတ်တုန်းက ဆံ့တယ်။ သင်ဖို့နှိပ်တော့ CUDA က memory မလောက်ဘူးလို့ ပြတယ်။ ဘယ်နေရာမှာ ကုန်သွားတာလဲ။ CPU က အထွေထွေ အလုပ်တွေနဲ့ data ပြင်တာကို လုပ်တယ်။ GPU က matrix တွေ တစ်ပြိုင်နက် တွက်ရာမှာ ကောင်းတယ်။ ဖုန်းထဲက NPU လို ချစ်ပ်တွေက AI တွက်ချက်မှုတွေကို အထူးပြုတယ်။
+      [[mark:p46-2]] သီးခြား GPU မှာ သုံးတဲ့ VRAM နဲ့ စက်ရဲ့ RAM ကို ခွဲကြည့်ပါ။ NVIDIA GPU ပေါ်မှာ CUDA နဲ့ တွက်တဲ့အခါ weight တွေကို အဲဒီနေရာမှာ ထားရတယ်။ တစ်စက္ကန့် ဂစ်ဂါဘိုက် ၁၀၀ ဖတ်နိုင်ပြီး တစ်လုံးထုတ်တိုင်း ၄ ဂစ်ဂါဘိုက် ဖတ်ရမယ်ဆိုရင် ဖတ်ချိန်သက်သက်နဲ့တင် တစ်စက္ကန့် ၂၅ လုံးက အများဆုံးပါ။
+      [[mark:p46-3]] ပုံက model တစ်ဘီလီယံအတွက် အကြမ်းတွက်ပြထားတာပါ။ အဖြေထုတ်ဖို့ ၁၆ ဘစ် weight က ၂ ဂစ်ဂါဘိုက်။ Cache နဲ့ ကြားရလဒ် နည်းနည်းထပ်လိုတယ်။ အကုန်သင်တဲ့ ဒုတိယတန်းမှာ ၃၂ ဘစ် weight ၄၊ gradient ၄၊ AdamW အတွက် ၈ ပေါင်းရင် ၁၆ ရှိပြီ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၆
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=46
+    actions:
+      - id: p46-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 0
+      - id: p46-2
+        type: pdf.show
+        at:
+          mark: p46-2
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 0.45
+      - id: p46-3
+        type: pdf.show
+        at:
+          mark: p46-3
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 0.78
+  - id: page-47
+    chapter: သင်ပြီးရင် ဘယ်လို သုံးမလဲ
+    narration: |-
+      နောက်ပြန်တွက်ဖို့ activation ကို ၄ လို့ မှန်းရင် စုစုပေါင်း ၂၀ ပါ။ ဒါက စာအရှည်၊ တစ်ခါတည်းတင်တဲ့ အရေအတွက်နဲ့ ပြောင်းနိုင်တယ်။ မဆံ့ရင် အစုငယ် လျှော့၊ စာကို လိုသလောက်ပဲထား၊ ကြားရလဒ်တွေ လိုမှ ပြန်တွက်ပါ။ Weight ဘက်က ကြီးနေရင် LoRA နဲ့ QLoRA ကို စဉ်းစားပါ။
+      [[mark:p47-2]] ပထမစာလုံးရတဲ့အထိ ဘယ်လောက်ကြာလဲနဲ့ နောက်ထပ် တစ်စက္ကန့် ဘယ်နှလုံး ဆက်ထုတ်နိုင်လဲ သပ်သပ်တိုင်းပါ။ သင်ဖို့ PyTorch၊ model နဲ့ tokenizer ကို တွဲသုံးဖို့ Hugging Face Transformers၊ weight သိမ်းဖို့ safetensors သုံးနိုင်တယ်။
+      [[mark:p47-3]] ကိုယ့်စက်မှာ ချုံ့ထားတဲ့ GGUF ဖိုင်ကို llama.cpp နဲ့ ဖွင့်နိုင်တယ်။ Apple Silicon ဆို MLX လည်း စဉ်းစားနိုင်တယ်။ ဖုန်းနဲ့ ဝက်ဘ်မှာ သုံးဖို့ ONNX ပုံစံ၊ လူများများကို GPU ကနေ အဖြေပြန်ပေးဖို့ vLLM လို server ကို ရွေးနိုင်တယ်။ ဖိုင်ပုံစံနဲ့ ဖိုင်ကို ဖွင့်တွက်ပေးမယ့်အရာ နှစ်ခုလုံး စစ်ထားပါ။
+      [[mark:p47-4]] အောက်က စိတ်ကူးဈေးနဲ့ အချိန်တွက်မယ်။ တစ်လှမ်းကြာချိန်နဲ့ စုစုပေါင်း အလှမ်းကို မြှောက်ပြီး နာရီပြောင်းပါ။ စက်အရေအတွက်နဲ့ တစ်လုံးရဲ့ တစ်နာရီစာ နှုန်း ထပ်မြှောက်ပါ။ စမ်းချိန်နဲ့ အကဲဖြတ်ချိန်ကို သတ်သတ် ထည့်ရဦးမယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၇
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=47
+    actions:
+      - id: p47-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 0
+      - id: p47-2
+        type: pdf.show
+        at:
+          mark: p47-2
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 0.28
+      - id: p47-3
+        type: pdf.show
+        at:
+          mark: p47-3
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 0.59
+      - id: p47-4
+        type: pdf.show
+        at:
+          mark: p47-4
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 1
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: |-
+      တစ်လှမ်းကို ၈ စက္ကန့်၊ စက်တစ်လုံး တစ်နာရီကို တစ်ဒေါ်လာနဲ့ ဆင့် ၂၀ လို့ ယူထားမယ်။
+      [[mark:focus]] အလှမ်း ၃၀၀ ဆို ၂၄၀၀ စက္ကန့်၊ မိနစ် ၄၀ ပါ။ တစ်နာရီရဲ့ သုံးပုံနှစ်ပုံအတွက် ဘယ်လောက်လဲ။
+      [[mark:run]] အချိန်နဲ့ နမူနာကုန်ကျစရိတ် တွက်ကြည့်မယ်။
+      [[mark:result]] ဆင့် ၈၀ ပါ။ တကယ် ငှားရမ်းတဲ့ နှုန်းထားအဖြစ် မယူပါနဲ့။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၆–၄၇
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=46
+    actions:
+      - id: close
+        type: pdf.close
+        at:
+          scene: start
+      - id: focus
+        type: editor.select
+        at:
+          mark: focus
+        target:
+          file: main.py
+          text: steps * seconds / 60
+      - id: run
+        type: runtime.run
+        at:
+          mark: run
+        timeoutMs: 15000
+      - id: verify
+        type: expect.output
+        at:
+          afterAction: run
+        contains: USD 0.8
+      - id: result
+        type: console.point
+        at:
+          mark: result
+        target:
+          text: USD 0.8
+  - id: practice
+    chapter: ကိုယ်တိုင် ပြောင်းစမ်းပါ
+    narration: |-
+      ခဏရပ်ပြီး တစ်လှမ်းကို ၁၂ စက္ကန့် ပြောင်းစမ်းပါ။ အလှမ်းအရေအတွက် မပြောင်းဘူး။
+      [[mark:answer]] တစ်နာရီပြည့်လို့ တစ်ဒေါ်လာနဲ့ ဆင့် ၂၀ ကျမယ်။ စက်ထဲ ဆံ့တာကို စစ်ပြီးရင် ကိုယ့်အလုပ်နဲ့ အချိန်တိုင်းကြည့်မှ ကုန်ကျစရိတ် တွက်နိုင်မယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၆–၄၇
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=46
+    actions:
+      - id: expand
+        type: runtime.collapseDock
+        at:
+          scene: start
+      - id: change
+        type: editor.select
+        at:
+          afterAction: expand
+        target:
+          file: main.py
+          text: 300, 8
+checks:
+  - type: timing.p95Ms
+    max: 300

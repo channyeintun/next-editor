@@ -1,0 +1,240 @@
+schemaVersion: 1
+lesson:
+  slug: shallow-dive-05-math
+  title: AI အခြေခံ 05 · ဂဏန်းတွေကနေ အမှားကို ဘယ်လိုတိုင်းမလဲ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Shallow Dive 05
+    entryFilePath: main.py
+    sidebarStartsCollapsed: true
+    files:
+      main.py: |
+        # ဂဏန်းတွေကနေ အမှားကို ဘယ်လိုတိုင်းမလဲ
+
+        from math import exp, log
+
+        scores = [2.0, 1.0, 0.1]
+        correct = 0
+        weights = [exp(x) for x in scores]
+        p = [w / sum(weights) for w in weights]
+        print([round(x, 3) for x in p])
+        print("loss", round(-log(p[correct]), 2))
+  pdf:
+    asset: Introduction-to-AI-A-Shallow-Dive-MM.pdf
+    sha256: 5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c
+    pages:
+      - 10
+      - 13
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 77105
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    result:
+      status: success
+      output: |
+        [0.659, 0.242, 0.099]
+        loss 0.42
+scenes:
+  - id: page-10
+    chapter: ကိန်းတွေကို ဘယ်လိုစီမလဲ
+    narration: |-
+      စာကြောင်းလေးကြောင်းကို model ထဲ သွင်းလိုက်တော့ ကိန်းသုံးလုံးနဲ့ အရွယ်အစား ပြထားတယ်။ အဲဒီသုံးလုံးက ဘာတွေလဲ။ ပုံမှာ ၇ တစ်လုံးတည်းက scalar၊ တစ်တန်းတည်း စီထားရင် vector၊ အတန်းနဲ့ တိုင်ဖြစ်လာရင် matrix ပါ။ အဲဒီလို ဝင်ရိုးအရေအတွက် အမျိုးမျိုးရှိတဲ့ ကိန်းစုတွေကို tensor လို့ ခေါ်တယ်။
+      [[mark:p10-2]] ဒီဥပမာရဲ့ shape ကို ဖတ်ရင် စာကြောင်း ၄ ကြောင်း၊ တစ်ကြောင်းမှာ နေရာ ၂၀၄၈ ခု၊ တစ်နေရာကို ကိန်း ၇၆၈ လုံးစီပါ။ အရွယ်အစား မကိုက်ဘူးဆိုရင် ဘယ်ဝင်ရိုးက ဘာကို ရေတွက်ထားသလဲ အရင်ချရေးပါ။
+      [[mark:p10-3]] အောက်ဆုံးက vector နှစ်ခုကို ယူမယ်။ နေရာတူအချင်းချင်း မြှောက်ရင် ၂ နဲ့ ၄ က ၈၊ ၃ နဲ့ ၅ က ၁၅ ပါ။ နှစ်ခု ပေါင်းတော့ ၂၃ ရတယ်။ ဒီလို ကိန်းတစ်လုံး ထုတ်ပေးတာကို dot product လို့ ခေါ်တယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၀
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=10
+    actions:
+      - id: p10-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 0.07
+      - id: p10-2
+        type: pdf.show
+        at:
+          mark: p10-2
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 0.65
+      - id: p10-3
+        type: pdf.show
+        at:
+          mark: p10-3
+        page: 1
+        zoom: 2.4
+        x: 0.5
+        y: 1
+  - id: page-11
+    chapter: မြားနှစ်စင်းနဲ့ ဇယားနှစ်ခု
+    narration: |-
+      မြားတစ်စင်းကို နှစ်ဆဆွဲဆန့်ရင် dot product လည်း နှစ်ဆဖြစ်ပေမဲ့ ဦးတည်ရာ မပြောင်းဘူး။ ဦးတည်ရာပဲ ယှဉ်ချင်ရင် မြားနှစ်စင်းရဲ့ အလျားမြှောက်လဒ်နဲ့ စားပါ။ အပြာနဲ့ အစိမ်းရဲ့ cosine similarity က သုည ဒသမ ၉၉၆ ပါ။ ၁ နီးလို့ လမ်းကြောင်းတူတယ်။ ထောင့်မှန်ဆို သုည၊ ပြောင်းပြန်တိတိဆို အနုတ် ၁ ရမယ်။
+      [[mark:p11-2]] ပထမဇယားရဲ့ အပြာရောင်အတန်းနဲ့ ဒုတိယဇယားရဲ့ အဝါရောင်တိုင်ကို တွဲဖတ်ပါ။ ၁ နဲ့ ၅ မြှောက်၊ ၂ နဲ့ ၇ မြှောက်ပြီး ပေါင်းရင် ၁၉ ရတယ်။ ရလဒ်ရဲ့ အကွက်တိုင်းကို ဒီလိုတွက်တာက matrix မြှောက်နည်းပါ။ နောက်တစ်တိုင်နဲ့ဆို ၆ နဲ့ ၁၆ ပေါင်းလို့ ၂၂ ရတယ်။
+      [[mark:p11-3]] အတွင်းဘက် အရေအတွက်ချင်း တူရမယ်။ ဒါကြောင့် တိုင် ၇၆၈ တိုင်၊ အတန်း ၃၀၇၂ တန်းပါတဲ့ matrix နဲ့ အလျား ၇၆၈ ရှိတဲ့ vector ကို မြှောက်ရင် အတန်းတိုင်းက တစ်လုံးစီ ထွက်ပြီး ၃၀၇၂ လုံး ရမယ်။ ဒါက network တစ်လွှာမှာ အရွယ်ပြောင်းပေးပုံပါ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၁
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=11
+    actions:
+      - id: p11-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 0
+      - id: p11-2
+        type: pdf.show
+        at:
+          mark: p11-2
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 0.55
+      - id: p11-3
+        type: pdf.show
+        at:
+          mark: p11-3
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 1
+  - id: page-12
+    chapter: ဘယ်ဘက်ကို ရွှေ့မလဲ
+    narration: |-
+      ပျမ်းမျှနဲ့ ပြန့်နေတဲ့ ပမာဏကို ခွဲကြည့်ပါ။ ၂၊ ၄၊ ၆၊ ၈ ရဲ့ ပျမ်းမျှက ၅ ပါ။ အားလုံး ၅ ချည်းပဲဆို ပျမ်းမျှတူပေမဲ့ ပြန့်တာမရှိလို့ standard deviation သုည ဖြစ်သွားမယ်။
+      [[mark:p12-2]] မျဉ်းကွေးပေါ်မှာ နည်းနည်းရွှေ့ရင် အမြင့် ဘယ်နှဆ ပြောင်းမလဲ။ နှစ်ထပ်ကိန်းကို ၃ နားမှာ တွက်ရင် ၃ ကနေ ၃ ဒသမ ၀၁ သွားတိုင်း အမြင့် သုည ဒသမ ၀၆ လောက် တက်တယ်။ အဲဒီနေရာက လျှောစောက် ၆ ကို derivative လို့ ခေါ်တယ်။ Parameter တိုင်းအတွက် ဒီနှုန်းတွေ စုထားတာက gradient ပါ။
+      [[mark:p12-3]] အခု ပုံထဲက loss က ၃ နဲ့ကွာတဲ့ ပမာဏရဲ့ နှစ်ထပ်ပါ။ သုညမှာ လျှောစောက်က အနုတ် ၆။ အတက်ဘက်နဲ့ ပြောင်းပြန်ရွှေ့ဖို့ လေးပုံတစ်ပုံနဲ့ မြှောက်ပြီး နုတ်မယ်။ အနုတ်ကို နုတ်တာမို့ ၁ ဒသမ ၅ ရောက်တယ်။ အဲဒီမှာ loss က ၉ ကနေ ၂ ဒသမ ၂၅ ဖြစ်သွားတယ်။ ဒါက gradient descent ပါ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၂
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=12
+    actions:
+      - id: p12-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 2.12
+        x: 0.5
+        y: 0
+      - id: p12-2
+        type: pdf.show
+        at:
+          mark: p12-2
+        page: 3
+        zoom: 2.12
+        x: 0.5
+        y: 0.34
+      - id: p12-3
+        type: pdf.show
+        at:
+          mark: p12-3
+        page: 3
+        zoom: 2.12
+        x: 0.5
+        y: 0.75
+  - id: page-13
+    chapter: အမှတ်နဲ့ ဖြစ်နိုင်ခြေ
+    narration: |-
+      ကြောင်၊ ခွေး၊ ကားအတွက် ထွက်လာတဲ့ အမှတ်တွေကို logits လို့ ခေါ်တယ်။ ဖြစ်နိုင်ခြေဆိုရင် သုညနဲ့ ၁ ကြားမှာ ရှိရမယ်။ အခု အမှတ် ၂ တောင် ပါနေတယ်။ Softmax က အမှတ်တိုင်းကို ထပ်ညွှန်းအဖြစ်သုံးပြီး အပေါင်းကိန်း ပြောင်းတယ်။ ပြီးမှ စုစုပေါင်းနဲ့ စားတော့ အချိုးတွေပေါင်းရင် ၁ ရတယ်။
+      [[mark:p13-2]] အဖြေမှန်ရဲ့ ဖြစ်နိုင်ခြေကို သဘာဝ လော့ဂရစ်သမ်ယူပြီး အနှုတ်လက္ခဏာ တပ်လိုက်တာက ဒီဥပမာရဲ့ cross entropy ပါ။ အမှန်ကို ၁ ပေးနိုင်ရင် loss သုညပါ။ အမှန်ကို ဖြစ်နိုင်ခြေ နည်းနည်းပဲ ပေးထားမိရင် အမှားကြီးမယ်။
+      [[mark:p13-3]] စာလုံးရွေးစရာ ငါးသောင်းကျော်ကို အညီအမျှပေးထားရင် loss ၁၀ ဒသမ ၈ ဝန်းကျင် ရနိုင်တယ်။ အဲဒါကြောင့် loss ဖတ်ရင် ရွေးစရာ ဘယ်နှခုရှိသလဲပါ ကြည့်ပါ။ ဇယားထဲမှာ vector က စာလုံးကိုယ်စားပြုပြီး gradient က အမှားပြင်တဲ့နေရာမှာ ပြန်သုံးတာ တွေ့ရမယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၃
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=13
+    actions:
+      - id: p13-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 2.12
+        x: 0.5
+        y: 0
+      - id: p13-2
+        type: pdf.show
+        at:
+          mark: p13-2
+        page: 4
+        zoom: 2.12
+        x: 0.5
+        y: 0.35
+      - id: p13-3
+        type: pdf.show
+        at:
+          mark: p13-3
+        page: 4
+        zoom: 2.12
+        x: 0.5
+        y: 0.9
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: |-
+      ကြောင်ကို အဖြေမှန်ထားပြီး ဖြစ်နိုင်ခြေကနေ အမှားတွက်ကြည့်မယ်။
+      [[mark:focus]] ပထမနေရာကို သုညနဲ့ မှတ်ထားတယ်။ ကြောင်က အမှတ်အများဆုံးဆိုတော့ loss က ၁ ထက် ကြီးမလား၊ ငယ်မလား။
+      [[mark:run]] လုံးမထားတဲ့ ဖြစ်နိုင်ခြေနဲ့ တွက်ကြည့်မယ်။
+      [[mark:result]] သုည ဒသမ ၄၂ ပါ။ ကြောင်ကို ၆၆ ရာခိုင်နှုန်းလောက် ပေးထားတာကြောင့်ပါ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၀–၁၃
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=10
+    actions:
+      - id: close
+        type: pdf.close
+        at:
+          scene: start
+      - id: focus
+        type: editor.select
+        at:
+          mark: focus
+        target:
+          file: main.py
+          text: -log(p[correct])
+      - id: run
+        type: runtime.run
+        at:
+          mark: run
+        timeoutMs: 15000
+      - id: verify
+        type: expect.output
+        at:
+          afterAction: run
+        contains: loss 0.42
+      - id: result
+        type: console.point
+        at:
+          mark: result
+        target:
+          text: loss 0.42
+  - id: practice
+    chapter: ကိုယ်တိုင် ပြောင်းစမ်းပါ
+    narration: |-
+      ခဏရပ်ပြီး အဖြေမှန်ကို တတိယနေရာက ကားလို့ သတ်မှတ်ဖို့ သုညအစား ၂ ထည့်ပြီး စမ်းပါ။
+      [[mark:answer]] အမှတ်တွေ လုံးဝမပြောင်းပေမဲ့ loss က ၂ ဒသမ ၃၂ ဝန်းကျင် တက်သွားမယ်။ အဖြေမှန်အတွက် ဘယ်လောက် ပေးထားသလဲဆိုတာ အဓိကပါ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၀–၁၃
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=10
+    actions:
+      - id: expand
+        type: runtime.collapseDock
+        at:
+          scene: start
+      - id: change
+        type: editor.select
+        at:
+          afterAction: expand
+        target:
+          file: main.py
+          text: correct = 0
+checks:
+  - type: timing.p95Ms
+    max: 300

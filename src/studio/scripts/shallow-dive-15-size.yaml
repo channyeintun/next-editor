@@ -1,0 +1,145 @@
+schemaVersion: 1
+lesson:
+  slug: shallow-dive-15-size
+  title: AI အခြေခံ 15 · ၇ ဘီလီယံဆိုတာ ဖိုင်အရွယ်လား
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Shallow Dive 15
+    entryFilePath: main.py
+    sidebarStartsCollapsed: true
+    files:
+      main.py: |
+        # ၇ ဘီလီယံဆိုတာ ဖိုင်အရွယ်လား
+
+        billions = 7
+        for bits in [32, 16, 8, 4]:
+            gb = billions * bits / 8
+            print(bits, "bits", gb, "GB")
+  pdf:
+    asset: Introduction-to-AI-A-Shallow-Dive-MM.pdf
+    sha256: 5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c
+    pages:
+      - 35
+      - 35
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 77115
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    result:
+      status: success
+      output: |
+        32 bits 28.0 GB
+        16 bits 14.0 GB
+        8 bits 7.0 GB
+        4 bits 3.5 GB
+scenes:
+  - id: page-35
+    chapter: အရေအတွက်နဲ့ ဖိုင်အရွယ်
+    narration: |-
+      Model နာမည်မှာ ၇ ဘီလီယံလို့ ရေးထားရင် ၇ ဂစ်ဂါဘိုက်နဲ့ ဆံ့မလား။ ဒီမှာ သန်းနဲ့ ဘီလီယံက သင်ယူထားတဲ့ ကိန်း အရေအတွက်ကို ပြောတာပါ။ တစ်ကိန်းကို ဘယ်လောက်နေရာပေးသလဲ မသိသေးဘူး။
+      [[mark:p35-2]] ပုံသေ အကျယ်ရှိတဲ့ ဒီနမူနာမှာ အကျယ်ရဲ့ နှစ်ထပ်ကို attention အတွက် ၄ ဆ၊ feed forward အတွက် ၈ ဆလောက် ယူတယ်။ အဲဒါကို အလွှာအရေအတွက်နဲ့ မြှောက်ပြီး embedding ဇယား ထပ်ပေါင်းတယ်။ GPT ၂ အငယ်အတွက် ၁၂၄ သန်း ဝန်းကျင်ပါ။ အကျယ်နှစ်ဆတိုးရင် block အပိုင်း လေးဆနီးပါး တက်မယ်။
+      [[mark:p35-3]] ဇယားထဲက ၇ ဘီလီယံအတန်းကို ဖတ်ပါ။ ၃၂ ဘစ်က တစ်လုံး ၄ bytes မို့ ၂၈ ဂစ်ဂါဘိုက်။ ၁၆ ဘစ်ဆို ၁၄၊ ၈ ဘစ်ဆို ၇၊ ၄ ဘစ်ဆို ၃ ဒသမ ၅ ပါ။ တကယ်တင်ရင် သိမ်းပုံအချက်အလက်နဲ့ cache အတွက်ပါ နေရာချန်ရမယ်။
+      [[mark:p35-4]] Dense model မှာ အလွှာရဲ့ weight အများစုကို သုံးရတယ်။ Expert ရွေးတဲ့ Mixtral ဥပမာမှာ စုစုပေါင်း ၄၆ ဒသမ ၇ ဘီလီယံရှိပြီး တစ်လုံးစာအတွက် ၁၂ ဒသမ ၉ ဘီလီယံလောက်ပဲ သုံးတယ်။ အကုန်တင်ထားဖို့ လိုတဲ့နေရာနဲ့ တစ်လုံးစာ တွက်အားကို ခွဲကြည့်ပါ။ ကိုယ်လုပ်ချင်တဲ့ အလုပ်မှာလည်း model အငယ်နဲ့ အကြီးကို တူညီတဲ့ မေးခွန်းတွေနဲ့ စစ်ပါ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၅
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=35
+    actions:
+      - id: p35-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 0
+      - id: p35-2
+        type: pdf.show
+        at:
+          mark: p35-2
+        page: 1
+        zoom: 2.4
+        x: 0.5
+        y: 0.23
+      - id: p35-3
+        type: pdf.show
+        at:
+          mark: p35-3
+        page: 1
+        zoom: 2.35
+        x: 0.5
+        y: 0.54
+      - id: p35-4
+        type: pdf.show
+        at:
+          mark: p35-4
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 0.9
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: |-
+      ဘီလီယံနဲ့ ဂစ်ဂါကို ဆယ်လီစနစ်နဲ့ သုံးပြီး တွက်ကြည့်မယ်။
+      [[mark:focus]] တစ်ဘိုက်မှာ ၈ ဘစ်ပါ။ ၄ ဘစ်ဆိုရင် တစ်ဘိုက်ထဲ ကိန်းဘယ်နှလုံး ဆံ့မလဲ။
+      [[mark:run]] တစ်တန်းလုံးရဲ့ အရွယ်ကို ထုတ်ကြည့်မယ်။
+      [[mark:result]] တစ်ဘိုက် နှစ်လုံးမို့ ၃ ဒသမ ၅ ဂစ်ဂါဘိုက် ရတယ်။ Weight သက်သက်အတွက် သီအိုရီအရ လိုသလောက်ပါ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၅
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=35
+    actions:
+      - id: close
+        type: pdf.close
+        at:
+          scene: start
+      - id: focus
+        type: editor.select
+        at:
+          mark: focus
+        target:
+          file: main.py
+          text: billions * bits / 8
+      - id: run
+        type: runtime.run
+        at:
+          mark: run
+        timeoutMs: 15000
+      - id: verify
+        type: expect.output
+        at:
+          afterAction: run
+        contains: 4 bits 3.5 GB
+      - id: result
+        type: console.point
+        at:
+          mark: result
+        target:
+          text: 4 bits 3.5 GB
+  - id: practice
+    chapter: ကိုယ်တိုင် ပြောင်းစမ်းပါ
+    narration: |-
+      ခဏရပ်ပြီး ၇ အစား ၇၀ ထည့်စမ်းပါ။ ၄ ဘစ်နဲ့ ၂၄ ဂစ်ဂါဘိုက်ထဲ ဆံ့မလား။
+      [[mark:answer]] ၃၅ ဂစ်ဂါဘိုက် ဖြစ်လို့ မဆံ့ဘူး။ Model တစ်ခုကို တင်မယ်ဆို အရေအတွက်နဲ့ တစ်လုံးစာ ဘစ်ကို အရင်တွဲကြည့်ပါ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၅
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=35
+    actions:
+      - id: expand
+        type: runtime.collapseDock
+        at:
+          scene: start
+      - id: change
+        type: editor.select
+        at:
+          afterAction: expand
+        target:
+          file: main.py
+          text: billions = 7
+checks:
+  - type: timing.p95Ms
+    max: 300

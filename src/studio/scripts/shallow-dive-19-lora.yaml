@@ -1,0 +1,178 @@
+schemaVersion: 1
+lesson:
+  slug: shallow-dive-19-lora
+  title: AI အခြေခံ 19 · Weight အကုန်မပြင်ဘဲ ဘယ်လိုသင်မလဲ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Shallow Dive 19
+    entryFilePath: main.py
+    sidebarStartsCollapsed: true
+    files:
+      main.py: |
+        # Weight အကုန်မပြင်ဘဲ ဘယ်လိုသင်မလဲ
+
+        width, rank = 4096, 16
+        base = width * width
+        adapter = width * rank + rank * width
+        print("base", base, "adapter", adapter)
+        print("ratio %", round(100 * adapter / base, 2))
+  pdf:
+    asset: Introduction-to-AI-A-Shallow-Dive-MM.pdf
+    sha256: 5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c
+    pages:
+      - 44
+      - 45
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 77119
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    result:
+      status: success
+      output: |
+        base 16777216 adapter 131072
+        ratio % 0.78
+scenes:
+  - id: page-44
+    chapter: ဘယ်ကိန်းတွေကို ပြင်မလဲ
+    narration: |-
+      Model ကို တင်ထားလို့ရပေမဲ့ ထပ်သင်မယ်ဆို memory မဆံ့တော့ဘူး။ တစ်ခုလုံး ပြင်တဲ့ full fine tuning မှာ weight တိုင်းအတွက် gradient နဲ့ optimizer သိမ်းစရာတွေ ထပ်လိုတယ်။ အများစုကို အသေထားပြီး အနည်းငယ်ပဲ သင်ပေးတဲ့ နည်းတွေကို PEFT လို့ စုခေါ်တယ်။
+      [[mark:p44-2]] LoRA မှာ မူလ matrix ကို မပြင်ဘဲ ဘေးက matrix အပါးနှစ်ခု မြှောက်ပြီး ရလာတာကို ထပ်ပေါင်းတယ်။ ကြားအကျယ် rank သေးလေ သင်ရမယ့် ကိန်းနည်းလေပါ။ Alpha ကို rank နဲ့ စားပြီး ပြောင်းမယ့် ပမာဏ ချိန်တယ်။ အစမှာ တစ်ဖက်က သုညဆိုတော့ မူလအဖြေပဲ ရတယ်။
+      [[mark:p44-3]] ဇယားအောက်က နမူနာမှာ ဒေါင်လိုက် ၁ နဲ့ ၂ ကို အလျားလိုက် တစ်ဝက်နဲ့ အနုတ်တစ်ဝက်တို့နဲ့ မြှောက်တယ်။ ၂ ဆလုပ်လိုက်တော့ ပထမတန်းကို ၁ တိုး၊ ၁ လျှော့ရမယ်။ ဒုတိယတန်းကို ၂ တိုး၊ ၂ လျှော့ရမယ်။ အဖြေက ပထမတန်း ၂ နဲ့ ၁၊ ဒုတိယတန်း ၅ နဲ့ ၂ ပါ။
+      [[mark:p44-4]] ဘယ် matrix မှာ adapter တပ်မလဲကို target modules က ရွေးတယ်။ နမူနာမှာ query နဲ့ value အတွက် တပ်ထားတယ်။ သင်ပြီးရင် သက်ဆိုင်ရာ base နဲ့ တွဲသုံးဖို့ သီးသန့်သိမ်းနိုင်သလို weight ထဲ ပေါင်းသိမ်းလို့လည်း ရတယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၄
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=44
+    actions:
+      - id: p44-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 0
+      - id: p44-2
+        type: pdf.show
+        at:
+          mark: p44-2
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 0.43
+      - id: p44-3
+        type: pdf.show
+        at:
+          mark: p44-3
+        page: 1
+        zoom: 2.35
+        x: 0.5
+        y: 0.74
+      - id: p44-4
+        type: pdf.show
+        at:
+          mark: p44-4
+        page: 1
+        zoom: 2.5
+        x: 0.5
+        y: 1
+  - id: page-45
+    chapter: ဘစ်လျှော့တာနဲ့ သင်စရာလျှော့တာ
+    narration: |-
+      ဘယ်ဘက်က အဝါရောင်အပြည့်ဟာ အကုန်ပြင်တာ၊ အလယ်မှာတော့ မီးခိုးရောင်က မပြင်ဘဲထားတဲ့ အပိုင်းပါ။ မပြင်တဲ့ weight အတွက် gradient နဲ့ optimizer state သက်သာပေမဲ့ မူလကိန်းတွေ တင်ရတုန်းပဲ။ ရှေ့နောက်တွက်ဖို့ activation လည်း လိုတယ်။
+      [[mark:p45-2]] Quantization ဆိုတာ တန်ဖိုးတွေကို အဆင့်နည်းနည်းနဲ့ ကိုယ်စားပြုတာပါ။ ၈ ဘစ်မှာ ၂၅၆ မျိုး၊ ၄ ဘစ်မှာ ၁၆ မျိုးပဲ မှတ်နိုင်တယ်။ အနီးဆုံးတန်ဖိုးဆီ ရွှေ့ရလို့ အရည်အသွေး ပြောင်းနိုင်တယ်။ ချုံ့ပြီးတိုင်း ထပ်စစ်ပါ။
+      [[mark:p45-3]] ညာဘက်က QLoRA ဟာ မူလ weight ကို ၄ ဘစ်နဲ့ ချုံ့ပြီး အသေထားတယ်။ ပိုတိကျတဲ့ adapter ကိုပဲ သင်တယ်။ ပုံထဲက ၄ ဒသမ ၁ ဂစ်ဂါဘိုက်မှာ activation မပါသေးလို့ အဲဒီနံပါတ်နဲ့ပဲ စက်အရွယ် မဆုံးဖြတ်ပါနဲ့။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၅
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=45
+    actions:
+      - id: p45-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 0
+      - id: p45-2
+        type: pdf.show
+        at:
+          mark: p45-2
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 0.55
+      - id: p45-3
+        type: pdf.show
+        at:
+          mark: p45-3
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 0.9
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: |-
+      အလွှာတစ်ခုထဲက စတုရန်း matrix တစ်ချပ်စာပဲ တွက်ကြမယ်။
+      [[mark:focus]] အပါးနှစ်ခုမှာ အကျယ်နဲ့ rank ကို အပြောင်းအလဲ ထားတယ်။ မူလအရေအတွက်ရဲ့ တစ်ရာခိုင်နှုန်းတောင် ပြည့်မလား။
+      [[mark:run]] လေ့ကျင့်ရမယ့် ကိန်းအရေအတွက် ယှဉ်ကြည့်မယ်။
+      [[mark:result]] သုည ဒသမ ၇၈ ရာခိုင်နှုန်းပဲ။ အပါးနှစ်ခု ပေါင်းမှ ၁၃၁၀၇၂ လုံး ရှိတယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၄–၄၅
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=44
+    actions:
+      - id: close
+        type: pdf.close
+        at:
+          scene: start
+      - id: focus
+        type: editor.select
+        at:
+          mark: focus
+        target:
+          file: main.py
+          text: width * rank + rank * width
+      - id: run
+        type: runtime.run
+        at:
+          mark: run
+        timeoutMs: 15000
+      - id: verify
+        type: expect.output
+        at:
+          afterAction: run
+        contains: ratio % 0.78
+      - id: result
+        type: console.point
+        at:
+          mark: result
+        target:
+          text: ratio % 0.78
+  - id: practice
+    chapter: ကိုယ်တိုင် ပြောင်းစမ်းပါ
+    narration: |-
+      ခဏရပ်ပြီး rank ကို ၃၂ လို့ ပြောင်းစမ်းပါ။ မူလ matrix အရွယ် ပြောင်းမလား။
+      [[mark:answer]] မူလအရွယ် တူတယ်။ Adapter က နှစ်ဆဖြစ်ပြီး ၁ ဒသမ ၅၆ ရာခိုင်နှုန်း ဖြစ်မယ်။ သင်ရမယ့် ကိန်းအချိုးကို memory စုစုပေါင်းရဲ့ အချိုးလို့ မယူပါနဲ့။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၄–၄၅
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=44
+    actions:
+      - id: expand
+        type: runtime.collapseDock
+        at:
+          scene: start
+      - id: change
+        type: editor.select
+        at:
+          afterAction: expand
+        target:
+          file: main.py
+          text: 4096, 16
+checks:
+  - type: timing.p95Ms
+    max: 300

@@ -1,0 +1,253 @@
+schemaVersion: 1
+lesson:
+  slug: shallow-dive-22-review
+  title: AI အခြေခံ 22 · မေးခွန်း ၁၄ ခုကို ကိုယ့်စကားနဲ့ ပြန်ဖြေမယ်
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Shallow Dive 22
+    entryFilePath: main.py
+    sidebarStartsCollapsed: true
+    files:
+      main.py: |
+        # မေးခွန်း ၁၄ ခုကို ကိုယ့်စကားနဲ့ ပြန်ဖြေမယ်
+
+        # မဖြေနိုင်သေးတဲ့ မေးခွန်းနံပါတ်တွေ ထည့်ပါ။
+        missed = [5, 8, 14]
+        chapters = [
+            (1, 15), (4, 7), (5, 10), (9, 10), (11,), (12,), (13,),
+            (8, 18), (8, 17), (17,), (19,), (20,), (14,), (15, 19),
+        ]
+        review = set()
+        for q in missed:
+            if 1 <= q <= len(chapters):
+                review.update(chapters[q - 1])
+        print("review", sorted(review))
+  pdf:
+    asset: Introduction-to-AI-A-Shallow-Dive-MM.pdf
+    sha256: 5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c
+    pages:
+      - 49
+      - 51
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 77122
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    result:
+      status: success
+      output: |
+        review [8, 11, 15, 18, 19]
+scenes:
+  - id: page-49
+    chapter: အဖြေဖုံးပြီး ပြန်စဉ်းစားပါ
+    narration: |-
+      အဖြေတွေကို လက်နဲ့ဖုံးထားပါ။ မေးခွန်းတစ်စု ဖတ်ပြီးတိုင်း ခဏရပ်ပြီး ကိုယ့်စကားနဲ့ ဖြေပါ။ ပထမနှစ်ခုက model ထဲ ဘာသိမ်းထားသလဲ။ သင်ယူတဲ့အခါ ဘာပြောင်းသလဲ။ တတိယနဲ့ စတုတ္ထက စာကို ဘာလို့ vector ပြောင်းသလဲ။ Token နဲ့ embedding ဘာကွာလဲ။
+      [[mark:p49-2]] အဖြေတိုက်မယ်။ Weight နဲ့ bias လို ကိန်းတွေ သိမ်းတယ်။ တည်ဆောက်ပုံ တူတူထားပြီး အဲဒီကိန်းတွေ ပြင်တယ်။ ကိန်းတွေနဲ့ တွက်နိုင်ဖို့၊ နီးစပ်မှု တိုင်းဖို့ vector သုံးတယ်။ Token က စာအပိုင်းအစ၊ ID က နံပါတ်၊ embedding က အဲဒီနံပါတ်နဲ့ ဆွဲထုတ်တဲ့ vector ပါ။
+      [[mark:p49-3]] မေးခွန်း ၅ ကနေ ၇ အထိ ကြည့်ပါ။ Query၊ key၊ value တို့ရဲ့ အလုပ်ကို ခွဲပြပါ။ စကားလုံးရဲ့ နေရာကို ဘာလို့ သိရမလဲ။ KV cache က ဘာသိမ်းသလဲ။ ခဏရပ်ပြီး ကြောင်လေး ဥပမာနဲ့ ဖြေကြည့်ပါ။
+      [[mark:p49-4]] Query နဲ့ key ကို တိုက်ပြီး အလေးချိန်ရှာ၊ value တွေကို အချိုးကျ ပေါင်းတယ်။ ခွေးက လူကို ကိုက်တာနဲ့ လူက ခွေးကို ကိုက်တာ အစဉ်ကွာလို့ အဓိပ္ပာယ် ကွာတယ်။ ရှေ့က တွက်ထားတဲ့ key နဲ့ value ကို cache ထဲထားပြီး နောက်တစ်လုံးလာရင် ပြန်သုံးတယ်။
+      [[mark:p49-5]] ညာဘက်ကို ပြောင်းမယ်။ ၈ ကနေ ၁၀ အထိပါ။ လေ့ကျင့်တဲ့ loss နည်းတာ ဘာလို့ ယုံလို့မရသေးလဲ။ သင်ယူနှုန်း ကြီးလွန်းရင် ဘာဖြစ်မလဲ။ Step နဲ့ epoch ဘာကွာလဲ။ ဥပမာ ၃၂၀၀၊ တစ်လှမ်း ၃၂ ခုနဲ့ ဖြေပါ။
+      [[mark:p49-6]] သင်ခဲ့တာပဲ ကျက်မိနိုင်လို့ validation နဲ့ပါ စစ်ရမယ်။ ခြေလှမ်းကြီးလွန်းရင် အနိမ့်ဆုံးကို ကျော်ပြီး အမှားပြန်တက်နိုင်တယ်။ တစ်ခါပြင်တာ တစ်လှမ်း၊ တစ်စုံလုံး သင်တာ တစ်ပတ်၊ ဒီမှာ တစ်ပတ်ကို အလှမ်း ၁၀၀ ပါ။
+      [[mark:p49-7]] မေးခွန်း ၁၁ နဲ့ ၁၂ အတွက် LoRA က ဘာသက်သာစေလဲ၊ သင်ချိန်မှာ ဘာတွေ ပိုသိမ်းရသလဲ ဖြေပါ။ နောက်ဆုံးနှစ်ခုက temperature တိုးရင် ဘာဖြစ်မလဲ။ ၇ ဘီလီယံကို ၁၆ ဘစ်နဲ့ သိမ်းရင် ဘယ်လောက်လိုမလဲ။
+      [[mark:p49-8]] LoRA က မူလကိန်းတွေကို ပိတ်ထားလို့ အဲဒီအတွက် gradient နဲ့ optimizer state သက်သာတယ်။ သင်ချိန်မှာ ပြင်မယ့် ကိန်းတွေအတွက် အဲဒီနှစ်ခုရော၊ နောက်ပြန်တွက်ဖို့ activation တွေပါ လိုတယ်။ Temperature တိုးရင် ဖြစ်နိုင်ခြေတွေ ပိုညီလာတယ်။ နောက်ဆုံးက တစ်လုံး ၂ bytes မို့ weight အတွက် ၁၄ ဂစ်ဂါဘိုက်ပါ။
+      [[mark:p49-9]] အောက်က လမ်းကြောင်းမှာ Python နဲ့ NumPy ကို စမ်း၊ matrix လက်နဲ့မြှောက်၊ network အသေးလေးကို ရှေ့နောက်တွက်၊ PyTorch နဲ့ အလိုအလျောက်တွက်တာ ပြန်စစ်ပါ။ ပြီးရင် attention တစ်ခု ရေး၊ စာလုံးအဆင့် model ငယ်တစ်ခု သင်၊ ကိုယ့် data နဲ့ LoRA စမ်းပြီး ရလဒ်တိုင်းကာ သုံးမယ့်စက်မှာ တင်ပါ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၉
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=49
+    actions:
+      - id: p49-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 2.35
+        x: 0.5
+        y: 0
+      - id: p49-2
+        type: pdf.show
+        at:
+          mark: p49-2
+        page: 1
+        zoom: 2.5
+        x: 0.5
+        y: 0.19
+      - id: p49-3
+        type: pdf.show
+        at:
+          mark: p49-3
+        page: 1
+        zoom: 2.45
+        x: 0.5
+        y: 0.45
+      - id: p49-4
+        type: pdf.show
+        at:
+          mark: p49-4
+        page: 1
+        zoom: 2.4
+        x: 0.5
+        y: 0.56
+      - id: p49-5
+        type: pdf.show
+        at:
+          mark: p49-5
+        page: 1
+        zoom: 2.4
+        x: 1
+        y: 0.15
+      - id: p49-6
+        type: pdf.show
+        at:
+          mark: p49-6
+        page: 1
+        zoom: 2.42
+        x: 1
+        y: 0.26
+      - id: p49-7
+        type: pdf.show
+        at:
+          mark: p49-7
+        page: 1
+        zoom: 2.42
+        x: 1
+        y: 0.49
+      - id: p49-8
+        type: pdf.show
+        at:
+          mark: p49-8
+        page: 1
+        zoom: 2.4
+        x: 1
+        y: 0.62
+      - id: p49-9
+        type: pdf.show
+        at:
+          mark: p49-9
+        page: 1
+        zoom: 2.3
+        x: 0.5
+        y: 1
+  - id: page-50
+    chapter: မမှတ်မိတဲ့စကားလုံးကို ချိတ်မယ်
+    narration: |-
+      ဒီစာရင်းကို အလွတ်ကျက်မယ့်အစား တစ်ခုရွေးပြီး သူ့ရှေ့နဲ့ နောက်ကို ဆက်ပြောပါ။ ဥပမာ ဘယ်ဘက်က embedding ရဲ့ ရှေ့မှာ token ID လာတယ်။ နောက်မှာ Transformer ကို ပို့တယ်။ မမှတ်မိရင် အပြာရောင် အခန်းနံပါတ်ဆီ ပြန်သွားပါ။
+      [[mark:p50-2]] ညာဘက်က optimizer ကို ရွေးရင် ရှေ့မှာ gradient လိုမယ်။ နောက်မှာ ပြောင်းသွားတဲ့ parameter ရမယ်။ ဘယ်ဘက်အောက်က logits ကနေ ညာဘက်က softmax ကို ဖြတ်ပြီး sampling လုပ်တာ ပြောနိုင်ရင် စာပြန်ဖြေတဲ့ လမ်းကိုလည်း ဆက်နိုင်ပြီ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၅၀
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=50
+    actions:
+      - id: p50-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 0.13
+      - id: p50-2
+        type: pdf.show
+        at:
+          mark: p50-2
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 0.64
+  - id: page-51
+    chapter: ဘယ်ကနေ ဆက်လေ့လာမလဲ
+    narration: |-
+      ပုံနဲ့ ထပ်ကြည့်ချင်ရင် အပေါ်ဘယ်ဘက်က 3Blue1Brown၊ ကိုယ်တိုင် ရေးချင်ရင် Karpathy ရဲ့ သင်ခန်းစာတွေ၊ စာအုပ်နဲ့ လိုက်ချင်ရင် ညာဘက်က Dive into Deep Learning ကို ရွေးနိုင်တယ်။ Model နဲ့ tokenizer လက်တွေ့တွဲသုံးဖို့ Hugging Face နဲ့ PyTorch လမ်းညွှန်တွေ ပါတယ်။
+      [[mark:p51-2]] မူရင်းသုတေသနကို ဖတ်ချင်ရင် အလယ်တိုင်က attention စာတမ်းနဲ့ ညာဘက်က LoRA စာတမ်းကို သက်ဆိုင်ရာ ပုံတွေနဲ့ ယှဉ်ဖတ်ပါ။ စာတမ်းတစ်စောင်ကို မေးခွန်းတစ်ခုနဲ့ ဖတ်ကြည့်ပါ။ ဥပမာ ဘယ်ကိန်းတွေကို မပြင်ဘဲ ထားသလဲ။
+      [[mark:p51-3]] အောက်ဆုံး မှတ်ချက်ကို သတိထားပါ။ လက်တွက်ဖို့ ရွေးထားတဲ့ ကိန်းနဲ့ လက်တွေ့တိုင်းထားတဲ့ token အရေအတွက်ကို ခွဲမှတ်ပါ။ စက်ငှားခလို နမူနာကို ကိုယ့်ဘတ်ဂျက်မှာ တန်းမသုံးဘဲ လက်ရှိနှုန်းနဲ့ ပြန်တွက်ပါ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၅၁
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=51
+    actions:
+      - id: p51-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 2.12
+        x: 0.5
+        y: 0
+      - id: p51-2
+        type: pdf.show
+        at:
+          mark: p51-2
+        page: 3
+        zoom: 2.12
+        x: 0.5
+        y: 0.6
+      - id: p51-3
+        type: pdf.show
+        at:
+          mark: p51-3
+        page: 3
+        zoom: 2.12
+        x: 0.5
+        y: 1
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: |-
+      နမူနာအနေနဲ့ ၅၊ ၈၊ ၁၄ မဖြေနိုင်သေးဘူးလို့ ယူထားတယ်။ ပြန်ကြည့်ရမယ့် အခန်းတွေ ရှာမယ်။
+      [[mark:focus]] မေးခွန်းက ၁ က စပေမဲ့ Python စာရင်းက သုညက စလို့ ၁ နုတ်တယ်။ ထပ်နေတဲ့ အခန်းတွေကို တစ်ခါပဲ ထုတ်မယ်။ ဘယ်အခန်းတွေ ရမလဲ။
+      [[mark:run]] အဖြေဘေးက နံပါတ်တွေနဲ့ တိုက်ကြည့်မယ်။
+      [[mark:result]] အခန်း ၈၊ ၁၁၊ ၁၅၊ ၁၈ နဲ့ ၁၉ ပါ။ ကိုယ့်စာရင်းနဲ့ အစားထိုးတဲ့အခါ ၁ ကနေ ၁၄ အတွင်းပဲ ထည့်ပါ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၉–၅၁
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=49
+    actions:
+      - id: close
+        type: pdf.close
+        at:
+          scene: start
+      - id: focus
+        type: editor.select
+        at:
+          mark: focus
+        target:
+          file: main.py
+          text: chapters[q - 1]
+      - id: run
+        type: runtime.run
+        at:
+          mark: run
+        timeoutMs: 15000
+      - id: verify
+        type: expect.output
+        at:
+          afterAction: run
+        contains: review [8, 11, 15, 18, 19]
+      - id: result
+        type: console.point
+        at:
+          mark: result
+        target:
+          text: review [8, 11, 15, 18, 19]
+  - id: practice
+    chapter: ကိုယ်တိုင် ပြောင်းစမ်းပါ
+    narration: |-
+      ခဏရပ်ပြီး ၄ နဲ့ ၅ နှစ်ခုပဲ ထည့်စမ်းပါ။ ကိုယ်ဖြေနိုင်ပြီးသားဆိုရင် တခြားသူကို ပြန်ရှင်းပြဖို့ အဲဒီနှစ်ခု ရွေးပါ။
+      [[mark:answer]] အခန်း ၉၊ ၁၀၊ ၁၁ ရမယ်။ မြန်မာစာတစ်ကြောင်းကို ဘယ်လိုခွဲ၊ ဘယ်ကိန်းတွေယူ၊ ဘယ်အပိုင်းကို အလေးပေးလဲ ကိုယ့်စကားနဲ့ ပြန်ပြောကြည့်ပါ။ နောက်တစ်ခါ model သင်တဲ့အခါ ဘာပြောင်းသလဲ၊ ဘာနဲ့ပြန်စစ်မလဲဆိုတာ ကိုယ်တိုင် ဖြေနိုင်ပါပြီ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄၉–၅၁
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=49
+    actions:
+      - id: expand
+        type: runtime.collapseDock
+        at:
+          scene: start
+      - id: change
+        type: editor.select
+        at:
+          afterAction: expand
+        target:
+          file: main.py
+          text: "[5, 8, 14]"
+checks:
+  - type: timing.p95Ms
+    max: 300

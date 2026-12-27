@@ -1,0 +1,182 @@
+schemaVersion: 1
+lesson:
+  slug: shallow-dive-09-tokens
+  title: AI အခြေခံ 09 · မင်္ဂလာပါမှာ token ဘယ်နှလုံးပါလဲ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Shallow Dive 09
+    entryFilePath: main.py
+    sidebarStartsCollapsed: true
+    files:
+      main.py: |
+        # မင်္ဂလာပါမှာ token ဘယ်နှလုံးပါလဲ
+
+        text = "မင်္ဂလာပါ"
+        print("code points", len(text))
+        print("bytes", len(text.encode("utf-8")))
+
+        # စာမျက်နှာ ၂၂ မှ တိုင်းထားတဲ့ token အရေအတွက်
+        counts = {"gpt2": 27, "cl100k": 18, "o200k": 6}
+        encoding = "o200k"
+        print("tokens", counts[encoding])
+  pdf:
+    asset: Introduction-to-AI-A-Shallow-Dive-MM.pdf
+    sha256: 5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c
+    pages:
+      - 21
+      - 22
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 77109
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    result:
+      status: success
+      output: |
+        code points 9
+        bytes 27
+        tokens 6
+scenes:
+  - id: page-21
+    chapter: မြင်တဲ့စာနဲ့ စက်ရေတွက်တဲ့စာ
+    narration: |-
+      မင်္ဂလာပါကို ဘယ်နှလုံးလို့ ရေတွက်မလဲ။ အသံထွက်အတိုင်း ရေတွက်ရင် လေးသံပါ။ Unicode မှာတော့ ဗျည်း၊ သရနဲ့ အမှတ်အသားတွေကို သီးခြားနံပါတ် သတ်မှတ်နိုင်တယ်။ ဒီစာထဲမှာ code point ၉ ခုရှိတယ်။ UTF ၈ နဲ့ သိမ်းတော့ ဒီကိုးခုက တစ်ခုကို ၃ bytes စီ ယူတယ်။
+      [[mark:p21-2]] မြန်မာစာမှာ စကားလုံးတိုင်းကြား နေရာလွတ် မခြားဘူး။ တစ်လုံးချင်း ခွဲရင်လည်း စာရှည်သွားမယ်။ Tokenizer က မကြာခဏ တွဲတွေ့ရတဲ့ အပိုင်းတွေကို တစ်ယူနစ်အဖြစ် သုံးနိုင်တယ်။ အဲဒီအပိုင်းက token၊ စာရင်းတစ်ခုလုံးက vocabulary၊ စာရင်းထဲက နံပါတ်က ID ပါ။
+      [[mark:p21-3]] အဝါရောင်အကွက်က မြန်မာစာဆိုတဲ့ စာသားကို ဒီ tokenizer က လေးပိုင်း ခွဲတယ်။ ID တစ်ခုစီက အစိမ်းရောင် vector တစ်တန်းစီ ရွေးပေးတယ်။ စာသားတူပေမဲ့ စာရင်းပြောင်းရင် ခွဲပုံရော နံပါတ်ရော ပြောင်းနိုင်တယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၂၁
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=21
+    actions:
+      - id: p21-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 0
+      - id: p21-2
+        type: pdf.show
+        at:
+          mark: p21-2
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 0.45
+      - id: p21-3
+        type: pdf.show
+        at:
+          mark: p21-3
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 0.97
+  - id: page-22
+    chapter: Token တစ်လုံး ဘယ်လိုဖြစ်လာလဲ
+    narration: |-
+      BPE က အစိတ်အပိုင်း အသေးတွေကနေ စတယ်။ အများဆုံး တွဲပေါ်တဲ့ အတွဲကို ပေါင်း၊ ပြီးရင် ပြန်ရေတွက်တယ်။ ပုံထဲမှာ အင်္ဂလိပ်စာလုံး နှစ်လုံး ပေါင်းပြီးမှ နောက်တစ်လုံးနဲ့ low ဖြစ်လာတယ်။ သင်ပြီးသား ပေါင်းစဉ်ကို စာသစ်မှာ ပြန်သုံးတယ်။ SentencePiece က ကြိုပြီး စကားလုံးခွဲမထားတဲ့ စာကိုပါ ကိုင်တွယ်နိုင်တဲ့ ကိရိယာပါ။
+      [[mark:p22-2]] စာစတာကို BOS၊ ဆုံးတာကို EOS၊ အရှည်ညီအောင် ဖြည့်တာကို PAD လို့ သတ်မှတ်နိုင်တယ်။ Chat မှာလည်း ဘယ်သူပြောတဲ့ အပိုင်းလဲ ခွဲဖို့ အမှတ်အသားတွေ ပါတယ်။ အဆုံးအမှတ် လွတ်သွားရင် ဘယ်မှာ ရပ်ရမလဲ သင်ဖို့ ခက်မယ်။
+      [[mark:p22-3]] မင်္ဂလာပါ အတန်းကို အလျားလိုက် ဖတ်ကြည့်ပါ။ ဘယ်ကနေ ညာကို ၂၇၊ ၁၈၊ ၆ လို့ ပြောင်းသွားတယ်။ မြန်မာစာအတွဲတွေ ပိုသင်ထားတဲ့ စာရင်းမှာ အပိုင်းကြီးကြီးနဲ့ ရနိုင်တယ်။ အောက်က အင်္ဂလိပ်စာကြောင်းက သုံးခုလုံး ၈ ပဲ။
+      [[mark:p22-4]] စာဝင်ဆံ့မဆံ့ သိဖို့ ကိုယ့် model နဲ့တွဲလာတဲ့ tokenizer က ပြန်ပေးတဲ့ ID တွေကို ရေတွက်ပါ။ ပိုတိုအောင်ဆိုပြီး တခြားစာရင်းနဲ့ လဲလိုက်ရင် နံပါတ်က မူလ embedding နဲ့ လွဲသွားနိုင်တယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၂၂
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=22
+    actions:
+      - id: p22-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 0
+      - id: p22-2
+        type: pdf.show
+        at:
+          mark: p22-2
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 0.33
+      - id: p22-3
+        type: pdf.show
+        at:
+          mark: p22-3
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 0.62
+      - id: p22-4
+        type: pdf.show
+        at:
+          mark: p22-4
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 1
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: |-
+      Python နဲ့ ပထမနှစ်မျိုးကို တိုက်ရိုက်ရေတွက်မယ်။ Token အရေအတွက်ကိုတော့ ဇယားကနေ ယူထားတယ်။
+      [[mark:focus]] Byte အဖြစ် ပြောင်းပြီးမှ ရေတွက်ရင် မူလ ၉ ထက် ဘယ်နှဆ ပိုမလဲ။
+      [[mark:run]] ရေတွက်နည်းသုံးမျိုး ယှဉ်ကြည့်မယ်။
+      [[mark:result]] Code point ၉ ခု၊ byte ၂၇ ခု၊ နောက်ဆုံးစာရင်းအရ token ၆ လုံးပါ။ Tokenizer ကို ဒီ code ထဲမှာ လေ့ကျင့်ထားတာ မရှိဘူး။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၂၁–၂၂
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=21
+    actions:
+      - id: close
+        type: pdf.close
+        at:
+          scene: start
+      - id: focus
+        type: editor.select
+        at:
+          mark: focus
+        target:
+          file: main.py
+          text: len(text.encode("utf-8"))
+      - id: run
+        type: runtime.run
+        at:
+          mark: run
+        timeoutMs: 15000
+      - id: verify
+        type: expect.output
+        at:
+          afterAction: run
+        contains: tokens 6
+      - id: result
+        type: console.point
+        at:
+          mark: result
+        target:
+          text: tokens 6
+  - id: practice
+    chapter: ကိုယ်တိုင် ပြောင်းစမ်းပါ
+    narration: |-
+      ခဏရပ်ပြီး နောက်ဆုံးစာရင်းအစား ပထမစာရင်းရဲ့ နာမည်ကို ကူးထည့်ပြီး Run နှိပ်ကြည့်ပါ။
+      [[mark:answer]] Token က ၂၇ ဖြစ်ပြီး ရှေ့နှစ်ကြောင်း မပြောင်းဘူး။ ဒီမှာ byte နဲ့ အရေအတွက်တူတာကို စာတိုင်းအတွက် စည်းမျဉ်း မလုပ်မိပါစေနဲ့။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၂၁–၂၂
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=21
+    actions:
+      - id: expand
+        type: runtime.collapseDock
+        at:
+          scene: start
+      - id: change
+        type: editor.select
+        at:
+          afterAction: expand
+        target:
+          file: main.py
+          text: encoding = "o200k"
+checks:
+  - type: timing.p95Ms
+    max: 300

@@ -1,0 +1,184 @@
+schemaVersion: 1
+lesson:
+  slug: shallow-dive-07-backprop
+  title: AI အခြေခံ 07 · အမှားကို နောက်ပြန် ဘယ်လိုတွက်မလဲ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Shallow Dive 07
+    entryFilePath: main.py
+    sidebarStartsCollapsed: true
+    files:
+      main.py: |
+        # အမှားကို နောက်ပြန် ဘယ်လိုတွက်မလဲ
+
+        x, target = 2, 3
+        w1, w2 = 0.5, 1.5
+        lr = 0.05
+        h = w1 * x
+        slope = 2 * (w2 * h - target)
+        g1, g2 = slope * w2 * x, slope * h
+        print("gradients", g1, g2)
+        w1 -= lr * g1
+        w2 -= lr * g2
+        pred = w2 * w1 * x
+        print("prediction", round(pred, 3), "loss", round((pred - target)**2, 3))
+  pdf:
+    asset: Introduction-to-AI-A-Shallow-Dive-MM.pdf
+    sha256: 5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c
+    pages:
+      - 17
+      - 18
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 77107
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    result:
+      status: success
+      output: |
+        gradients -9.0 -3.0
+        prediction 3.135 loss 0.018
+scenes:
+  - id: page-17
+    chapter: ရှေ့ကို လိုက်တွက်မယ်
+    narration: |-
+      ခန့်မှန်းချက် တစ်ခု လွဲသွားတယ်။ Weight နှစ်လုံးထဲက ဘယ်လုံးကို ပိုပြင်ရမလဲ။ ပုံထဲမှာ bias နဲ့ activation ကို ခဏဖယ်ထားပြီး အမြှောက်နှစ်ခါပဲ လုပ်မယ်။
+      [[mark:p17-2]] အပြာရောင်မြားအတိုင်း ၂ ကို တစ်ဝက်မြှောက်တော့ ကြားတန်ဖိုး ၁ ရတယ်။ ဒါကို ၁ ဒသမ ၅ နဲ့ မြှောက်တော့ ခန့်မှန်းချက် ၁ ဒသမ ၅ ရတယ်။ အဖြေမှန် ၃ ကို နုတ်ပြီး နှစ်ထပ်တင်တော့ loss ၂ ဒသမ ၂၅ ရတယ်။ ဒါက forward pass ပါ။
+      [[mark:p17-3]] အနီရောင်မြားနဲ့ ပြန်လာမယ်။ နှစ်ထပ်ကိန်းရဲ့ လျှောစောက်ဟာ ကွာဟချက်ရဲ့ နှစ်ဆဆိုတော့ အနုတ် ၃ ပါ။ ဒုတိယ weight နည်းနည်းပြောင်းရင် သူနဲ့မြှောက်ထားတဲ့ ကြားတန်ဖိုး ၁ ဆအတိုင်း ခန့်မှန်းချက် ပြောင်းမယ်။ ဒါကြောင့် ဒုတိယ weight အတွက် gradient က အနုတ် ၃ ပဲ။
+      [[mark:p17-4]] ပထမ weight ကနေ loss အထိဆို အဆင့်ပိုများတယ်။ အနုတ် ၃ ကို ဒုတိယ weight ၁ ဒသမ ၅ နဲ့ မြှောက်ပြီး အဝင် ၂ နဲ့ ထပ်မြှောက်တော့ အနုတ် ၉ ရတယ်။ လမ်းတစ်လျှောက်က ပြောင်းလဲနှုန်းတွေ ဆက်မြှောက်တာက chain rule ပါ။ ဒီလို နောက်ပြန်တွက်ပြီး ရပြီးသား ကိန်းတွေ ပြန်သုံးတာကို backpropagation လို့ ခေါ်တယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၇
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=17
+    actions:
+      - id: p17-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 0
+      - id: p17-2
+        type: pdf.show
+        at:
+          mark: p17-2
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 0.37
+      - id: p17-3
+        type: pdf.show
+        at:
+          mark: p17-3
+        page: 1
+        zoom: 2.48
+        x: 0.5
+        y: 0.58
+      - id: p17-4
+        type: pdf.show
+        at:
+          mark: p17-4
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 0.98
+  - id: page-18
+    chapter: Gradient နဲ့ ပြင်တဲ့အဆင့်
+    narration: |-
+      သင်ယူနှုန်း သုည ဒသမ ၀၅ သုံးရင် ပထမ weight ကို သုည ဒသမ ၄၅ တိုး၊ ဒုတိယကို သုည ဒသမ ၁၅ တိုးမယ်။ နှစ်လုံးလုံးကို မပြင်ခင်က တန်ဖိုးတွေနဲ့ တွက်ရမယ်။ တစ်လုံးပြင်ပြီးမှ နောက်တစ်လုံးတွက်ရင် မူလအမှတ်က gradient မဟုတ်တော့ဘူး။
+      [[mark:p18-2]] အနက်ရောင်အကွက်မှာ model နဲ့ ခန့်မှန်း၊ loss တွက်၊ backward ခေါ်ပြီး gradient ရှာတယ်။ အဲဒီအထိ weight မပြောင်းသေးဘူး။ Optimizer ရဲ့ step မှာမှ လက်တွေ့ပြင်တယ်။ နောက်တစ်ကြိမ်အတွက် gradient တွေ ရှင်းပေးတယ်။
+      [[mark:p18-3]] ဒုတိယ weight တွက်တုန်းက ကြားတန်ဖိုး ၁ လိုခဲ့တာ မှတ်မိလား။ အဲဒါကြောင့် ရှေ့မှာ တွက်ခဲ့တဲ့ activation တွေ သိမ်းရတယ်။ အလွှာများလာရင် အနောက်ကို မြှောက်လာတဲ့ ကိန်းတွေ သေးလွန်းတာ၊ ကြီးလွန်းတာ ဖြစ်တတ်တယ်။ ဖြတ်လမ်းဆက်ပေးတာ၊ တန်ဖိုးညှိတာ၊ gradient အရွယ် ကန့်သတ်တာတွေက ကူညီနိုင်တယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၈
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=18
+    actions:
+      - id: p18-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 0.05
+      - id: p18-2
+        type: pdf.show
+        at:
+          mark: p18-2
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 0.36
+      - id: p18-3
+        type: pdf.show
+        at:
+          mark: p18-3
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 0.82
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: |-
+      အခု ပုံထဲက မြားတွေကို Python နဲ့ ပြန်လိုက်ကြည့်မယ်။
+      [[mark:focus]] အနုတ် ၉ နဲ့ အနုတ် ၃ ကို တစ်ခါတည်း တွက်ပြီးမှ weight ပြင်တယ်။ အဖြေ ၃ ကို တိတိကျကျ ရောက်မလား။
+      [[mark:run]] ကိန်းအသစ်တွေနဲ့ ရှေ့ကို တစ်ခေါက် ပြန်တွက်မယ်။
+      [[mark:result]] ၃ ဒသမ ၁၃၅ ဆိုတော့ နည်းနည်းကျော်ပေမဲ့ loss က သုည ဒသမ ၀၁၈ လောက်ပဲ ကျန်တယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၇–၁၈
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=17
+    actions:
+      - id: close
+        type: pdf.close
+        at:
+          scene: start
+      - id: focus
+        type: editor.select
+        at:
+          mark: focus
+        target:
+          file: main.py
+          text: g1, g2 = slope * w2 * x, slope * h
+      - id: run
+        type: runtime.run
+        at:
+          mark: run
+        timeoutMs: 15000
+      - id: verify
+        type: expect.output
+        at:
+          afterAction: run
+        contains: prediction 3.135 loss 0.018
+      - id: result
+        type: console.point
+        at:
+          mark: result
+        target:
+          text: prediction 3.135 loss 0.018
+  - id: practice
+    chapter: ကိုယ်တိုင် ပြောင်းစမ်းပါ
+    narration: |-
+      ခဏရပ်ပြီး သင်ယူနှုန်းကို သုည ဒသမ ၁ လို့ နှစ်ဆတိုးပြီး စမ်းကြည့်ပါ။
+      [[mark:answer]] ခန့်မှန်းချက် ၅ ဒသမ ၀၄၊ loss ၄ ဒသမ ၁၆ ကျော် ဖြစ်သွားမယ်။ နောက်ပြန်တွက်တာက ဦးတည်ရာ ရှာပေးတယ်။ ဘယ်လောက်ဝေးဝေး ရွှေ့မလဲကလည်း ရလဒ်ကို ပြောင်းစေတယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၇–၁၈
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=17
+    actions:
+      - id: expand
+        type: runtime.collapseDock
+        at:
+          scene: start
+      - id: change
+        type: editor.select
+        at:
+          afterAction: expand
+        target:
+          file: main.py
+          text: lr = 0.05
+checks:
+  - type: timing.p95Ms
+    max: 300

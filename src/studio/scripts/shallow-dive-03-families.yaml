@@ -1,0 +1,154 @@
+schemaVersion: 1
+lesson:
+  slug: shallow-dive-03-families
+  title: AI အခြေခံ 03 · အသံဖတ်ပေးတဲ့ AI တိုင်းက LLM လား
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Shallow Dive 03
+    entryFilePath: main.py
+    sidebarStartsCollapsed: true
+    files:
+      main.py: |
+        # အသံဖတ်ပေးတဲ့ AI တိုင်းက LLM လား
+
+        from collections import Counter
+
+        pairs = [("မိုး", "ရွာ"), ("မိုး", "တိတ်"),
+                 ("မိုး", "ရွာ"), ("နေ", "ပူ")]
+        word = "မိုး"
+        counts = Counter(b for a, b in pairs if a == word)
+        print(counts.most_common(1)[0])
+  pdf:
+    asset: Introduction-to-AI-A-Shallow-Dive-MM.pdf
+    sha256: 5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c
+    pages:
+      - 7
+      - 7
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 77103
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    result:
+      status: success
+      output: |
+        ('ရွာ', 2)
+scenes:
+  - id: page-7
+    chapter: ဘောင်တွေ ဘာကြောင့် ထပ်နေလဲ
+    narration: |-
+      စာတစ်ကြောင်းကို အသံထွက် ဖတ်ပေးတဲ့ စနစ်နဲ့ အသံနားထောင်ပြီး စာပြန်ရေးပေးတဲ့ စနစ်ကို AI အမျိုးအစား တစ်ခုတည်းလို့ ခေါ်လို့ရမလား။ ဘယ်ဘက်က အကွက်တွေကို အပြင်ကနေ အတွင်းအထိ လိုက်ကြည့်ပါ။ AI ထဲမှာ လူရေးတဲ့ စည်းမျဉ်း၊ လမ်းကြောင်းရှာတဲ့ နည်းတွေလည်း ပါတယ်။
+      [[mark:p7-2]] ဥပမာတွေကနေ သင်ယူရင် machine learning ပါ။ Decision tree က မေးခွန်းတစ်ခုပြီး တစ်ခုခွဲတယ်။ Linear regression က မျဉ်းနဲ့ ခန့်မှန်းတယ်။ နှစ်ခုလုံး သင်ယူနိုင်တယ်။ အလွှာများတဲ့ neural network သုံးတဲ့ CNN၊ RNN နဲ့ Transformer တို့က deep learning ဘောင်ထဲပါ ထပ်ဝင်တယ်။
+      [[mark:p7-3]] အဝါရောင်ဘောင်ကို သတိထားပါ။ စာ၊ ပုံ၊ အသံအသစ် ထုတ်ပေးနိုင်တာကို generative AI လို့ ခေါ်တယ်။ GPT လို ဘာသာစကား model ကြီးက စာဆက်ပေးနိုင်တယ်။ Diffusion နဲ့ ပုံဆွဲတာ၊ neural TTS နဲ့ အသံဖန်တီးတာလည်း ဒီဘောင်ထဲ ပါတယ်။ ရှေ့က စကားလုံးတွေနောက် ဘာတွေ တွဲလာဖူးလဲ ရေတွက်တဲ့ နည်းနဲ့တောင် စာဆက်လို့ရတယ်။
+      [[mark:p7-4]] ညာဘက်မှာတော့ ဘာကို ကိုင်တွယ်သလဲလို့ မေးတာပါ။ ပုံကို ခွဲခြားရင် computer vision၊ စာရဲ့ အဓိပ္ပာယ်ကို ခွဲရင် NLP၊ အသံနဲ့ အလုပ်လုပ်ရင် speech ပါ။ ပုံတစ်ပုံနဲ့ စာမေးခွန်းကို တွဲနားလည်ပြီး ဖြေရင် multimodal လို့ ခေါ်နိုင်တယ်။
+      [[mark:p7-5]] အခု အစက မေးခွန်းကို ဖြေပါ။ နှစ်ခုလုံး speech ဖြစ်တယ်။ အသံဝင်ပြီး စာထွက်ရင် ASR၊ စာဝင်ပြီး အသံထွက်ရင် TTS ပါ။ အသံထုတ်နိုင်ရုံနဲ့ LLM သုံးထားတယ်လို့ ကောက်ချက်ချလို့ မရဘူး။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၇
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=7
+    actions:
+      - id: p7-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 0
+      - id: p7-2
+        type: pdf.show
+        at:
+          mark: p7-2
+        page: 1
+        zoom: 2.35
+        x: 0.5
+        y: 0.24
+      - id: p7-3
+        type: pdf.show
+        at:
+          mark: p7-3
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 0.43
+      - id: p7-4
+        type: pdf.show
+        at:
+          mark: p7-4
+        page: 1
+        zoom: 2.2
+        x: 0.5
+        y: 0.75
+      - id: p7-5
+        type: pdf.show
+        at:
+          mark: p7-5
+        page: 1
+        zoom: 2.4
+        x: 0.5
+        y: 1
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: |-
+      စကားလုံး နှစ်လုံးစီ တွဲထားတဲ့ ဥပမာလေးခုနဲ့ စာဆက်ကြည့်ရအောင်။
+      [[mark:focus]] ပထမစကားလုံး ကိုက်တဲ့အတွဲတွေမှာ ဒုတိယစကားလုံးကို ရေတွက်တယ်။ မိုးနောက်မှာ ရွာနဲ့ တိတ် ဘယ်ဟာ ပိုများမလဲ။
+      [[mark:run]] အများဆုံး တွဲဖက်ကို ထုတ်ကြည့်မယ်။
+      [[mark:result]] ရွာက နှစ်ကြိမ်ပါ။ ရေတွက်ထားတဲ့ အတွဲအရ စာဆက်လိုက်ပြီ။ ဒီနည်းကို bigram လို့ ခေါ်တယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၇
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=7
+    actions:
+      - id: close
+        type: pdf.close
+        at:
+          scene: start
+      - id: focus
+        type: editor.select
+        at:
+          mark: focus
+        target:
+          file: main.py
+          text: Counter(b for a, b in pairs if a == word)
+      - id: run
+        type: runtime.run
+        at:
+          mark: run
+        timeoutMs: 15000
+      - id: verify
+        type: expect.output
+        at:
+          afterAction: run
+        contains: ('ရွာ', 2)
+      - id: result
+        type: console.point
+        at:
+          mark: result
+        target:
+          text: ('ရွာ', 2)
+  - id: practice
+    chapter: ကိုယ်တိုင် ပြောင်းစမ်းပါ
+    narration: |-
+      ခဏရပ်ပြီး မိုးအစား နေကို ထည့်ပြီး Run နှိပ်ပါ။ ဘယ်အတွဲက ကျန်မလဲ။
+      [[mark:answer]] ပူဆိုတဲ့ စကားလုံး တစ်ကြိမ်ပဲ တွေ့မယ်။ စာဆက်တဲ့ အလုပ်တူပေမဲ့ တည်ဆောက်ပုံကို ကြည့်မှ neural network သုံးမသုံး သိမယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၇
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=7
+    actions:
+      - id: expand
+        type: runtime.collapseDock
+        at:
+          scene: start
+      - id: change
+        type: editor.select
+        at:
+          afterAction: expand
+        target:
+          file: main.py
+          text: word = "မိုး"
+checks:
+  - type: timing.p95Ms
+    max: 300

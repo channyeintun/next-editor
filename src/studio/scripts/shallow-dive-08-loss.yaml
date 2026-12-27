@@ -1,0 +1,179 @@
+schemaVersion: 1
+lesson:
+  slug: shallow-dive-08-loss
+  title: AI အခြေခံ 08 · Loss တစ်ချက် ခုန်ရင် ရပ်သင့်ပြီလား
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Shallow Dive 08
+    entryFilePath: main.py
+    sidebarStartsCollapsed: true
+    files:
+      main.py: |
+        # Loss တစ်ချက် ခုန်ရင် ရပ်သင့်ပြီလား
+
+        for lr in [0.05, 0.3, 1.05]:
+            w = 0.0
+            for step in range(6):
+                w -= lr * 2 * (w - 3)
+            print(lr, "w", round(w, 3), "loss", round((w - 3)**2, 4))
+  pdf:
+    asset: Introduction-to-AI-A-Shallow-Dive-MM.pdf
+    sha256: 5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c
+    pages:
+      - 19
+      - 20
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 77108
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    result:
+      status: success
+      output: |
+        0.05 w 1.406 loss 2.5419
+        0.3 w 2.988 loss 0.0002
+        1.05 w -2.315 loss 28.2459
+scenes:
+  - id: page-19
+    chapter: အမှားတိုင်းတာနဲ့ ခြေလှမ်း
+    narration: |-
+      ဈေးကို တစ်သိန်းလွဲတာနဲ့ စာလုံးတစ်လုံး မှားရွေးတာ ဘယ်လို တိုင်းကြမလဲ။ ကိန်းတွေကို ခန့်မှန်းရင် လွဲတဲ့ပမာဏတွေ နှစ်ထပ်တင်ပြီး ပျမ်းမျှယူတဲ့ MSE သုံးနိုင်တယ်။ ၃ နဲ့ ၅ လို့ ခန့်မှန်းပြီး အမှန်က ၂ နဲ့ ၇ ဆိုရင် ၁ နဲ့ ၄ ကို ပျမ်းမျှယူလို့ ၂ ဒသမ ၅ ရတယ်။
+      [[mark:p19-2]] စာလုံးအတွက်တော့ အဖြေမှန်ကို ဖြစ်နိုင်ခြေ ဘယ်လောက်ပေးမိသလဲဆိုတဲ့ cross entropy သုံးမယ်။ တစ်လုံးအတွက် loss ၂ ဆိုရင် အဖြေမှန်ကို ၁၃ ဒသမ ၅ ရာခိုင်နှုန်းလောက် ပေးထားတယ်။ စာအများကြီးရဲ့ ပျမ်းမျှ loss ဆိုရင်တော့ တစ်လုံးချင်းစီ အဲဒီလောက်ပေးတယ်လို့ မဆိုနိုင်ဘူး။
+      [[mark:p19-3]] ပုံသုံးပုံလုံးရဲ့ အနိမ့်ဆုံးက ၃ ပါ။ သင်ယူနှုန်း နည်းရင် တရွေ့ရွေ့ပဲ ရောက်တယ်။ အလယ်ပုံမှာ မြန်မြန် နီးလာတယ်။ ညာဘက်မှာတော့ တစ်ဖက်ကို ကျော်ပြီး ပြန်လာတိုင်း ပိုဝေးသွားတယ်။ Loss ကျချင်လို့ သင်ယူနှုန်း တိုးလိုက်တာက ပိုဆိုးသွားနိုင်တယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၉
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=19
+    actions:
+      - id: p19-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 0
+      - id: p19-2
+        type: pdf.show
+        at:
+          mark: p19-2
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 0.4
+      - id: p19-3
+        type: pdf.show
+        at:
+          mark: p19-3
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 0.92
+  - id: page-20
+    chapter: Optimizer နဲ့ loss မျဉ်း
+    narration: |-
+      ကိန်းအဖြစ် မတွက်နိုင်တော့တဲ့ NaN ထွက်ရင် data မှားမမှား၊ သင်ယူနှုန်း မြင့်မမြင့်နဲ့ gradient အရွယ်ကို စစ်ပါ။ အစမှာ နှုန်းကို ဖြည်းဖြည်းမြှင့်တဲ့ warmup နဲ့ gradient အလွန်ကြီးရင် ချုံ့တဲ့ clipping ကို စဉ်းစားနိုင်တယ်။
+      [[mark:p20-2]] SGD က ဥပမာတစ်စုရဲ့ gradient နဲ့ ရွှေ့တယ်။ Adam က အရင် gradient တွေနဲ့ သူတို့ရဲ့ နှစ်ထပ်ကိန်းတွေကို ပျမ်းမျှထားပြီး parameter တစ်ခုချင်းအလိုက် ခြေလှမ်းကို ညှိတယ်။ AdamW မှာ weight ကြီးတာကို လျှော့ပေးတဲ့ weight decay ကို သပ်သပ်လုပ်တယ်။ အရင်ကိန်းတွေ သိမ်းရလို့ memory ထပ်ကုန်တယ်။
+      [[mark:p20-3]] အပြာဖျော့မျဉ်းက တစ်စုနဲ့ တစ်စု ခက်တာချင်း မတူလို့ လှုပ်နေတယ်။ အပြာရင့်မျဉ်းက လတ်တလော တန်ဖိုးတွေကို ပိုအလေးပေးတဲ့ ပျမ်းမျှပါ။ တစ်ချက်ထိုးတက်ပြီး ပြန်ကျရင် အဲဒီအစုကို ကြည့်ပါ။ ဆက်တိုက်တက်မှ နှုန်းပါ ပြန်စစ်ပါ။
+      [[mark:p20-4]] လေ့ကျင့်တဲ့အစုမှာ ဆက်ကျနေပေမဲ့ ဖယ်ထားတဲ့ validation အစုမှာ တက်လာရင် အလွတ်ကျက်တာ ဖြစ်နိုင်တယ်။ အဲဒီအခါ စာအသစ်နဲ့ပါ ဖြေခိုင်းကြည့်မယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၂၀
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=20
+    actions:
+      - id: p20-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 0
+      - id: p20-2
+        type: pdf.show
+        at:
+          mark: p20-2
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 0.29
+      - id: p20-3
+        type: pdf.show
+        at:
+          mark: p20-3
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 0.7
+      - id: p20-4
+        type: pdf.show
+        at:
+          mark: p20-4
+        page: 2
+        zoom: 2.32
+        x: 0.5
+        y: 1
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: |-
+      ပုံသုံးပုံအတွက် တစ်ပုံကို ခြောက်လှမ်းစီ တူတူလှမ်းကြမယ်။
+      [[mark:focus]] သုညကနေ စရင် မူလ loss က ၉ ပါ။ ဘယ်နှုန်းက ၉ ထက်တောင် ပိုကြီးလာမလဲ။
+      [[mark:run]] ခြောက်လှမ်းအပြီး ရောက်တဲ့နေရာကို ယှဉ်မယ်။
+      [[mark:result]] နောက်ဆုံးနှုန်းမှာ loss က ၂၈ ကျော်တယ်။ တစ်လှမ်းတိုင်း ၃ နဲ့ ကွာတဲ့ အကွာအဝေးက အရင်ထက် ဆယ်ရာခိုင်နှုန်း ပိုကြီးလာလို့ပါ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၉–၂၀
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=19
+    actions:
+      - id: close
+        type: pdf.close
+        at:
+          scene: start
+      - id: focus
+        type: editor.select
+        at:
+          mark: focus
+        target:
+          file: main.py
+          text: w -= lr * 2 * (w - 3)
+      - id: run
+        type: runtime.run
+        at:
+          mark: run
+        timeoutMs: 15000
+      - id: verify
+        type: expect.output
+        at:
+          afterAction: run
+        contains: 1.05 w -2.315 loss 28.2459
+      - id: result
+        type: console.point
+        at:
+          mark: result
+        target:
+          text: 1.05 w -2.315 loss 28.2459
+  - id: practice
+    chapter: ကိုယ်တိုင် ပြောင်းစမ်းပါ
+    narration: |-
+      ခဏရပ်ပြီး နောက်ဆုံးနှုန်းကို ၁ တိတိ ပြင်ပါ။ ပထမခြေလှမ်းအပြီး ၆ ရောက်ရင် ဒုတိယမှာ ဘယ်ရောက်မလဲ စမ်းပါ။
+      [[mark:answer]] သုညနဲ့ ၆ ကို အသွားအပြန် ဖြစ်နေပြီး loss က ၉ မှာပဲ ရှိမယ်။ ခြေလှမ်းရဲ့ အကျိုးကို သိဖို့ လှုပ်နေတာနဲ့ ပန်းတိုင်နီးလာတာ ခွဲကြည့်ပါ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁၉–၂၀
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=19
+    actions:
+      - id: expand
+        type: runtime.collapseDock
+        at:
+          scene: start
+      - id: change
+        type: editor.select
+        at:
+          afterAction: expand
+        target:
+          file: main.py
+          text: "1.05"
+checks:
+  - type: timing.p95Ms
+    max: 300

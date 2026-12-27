@@ -1,0 +1,205 @@
+schemaVersion: 1
+lesson:
+  slug: shallow-dive-16-training
+  title: AI အခြေခံ 16 · မြန်မာစာ ပိုတတ်အောင် ဘာထပ်သင်မလဲ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Shallow Dive 16
+    entryFilePath: main.py
+    sidebarStartsCollapsed: true
+    files:
+      main.py: |
+        # မြန်မာစာ ပိုတတ်အောင် ဘာထပ်သင်မလဲ
+
+        # စမ်းသပ်ရန် ဖန်တီးထားတဲ့ မေးခွန်းဆယ်ခုစီရဲ့ ရမှတ်
+        before = {"my": 4, "en": 9}
+        after = {"my": 8, "en": 6}
+        for task in before:
+            print(task, "change", after[task] - before[task])
+        print("total change", sum(after.values()) - sum(before.values()))
+  pdf:
+    asset: Introduction-to-AI-A-Shallow-Dive-MM.pdf
+    sha256: 5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c
+    pages:
+      - 36
+      - 38
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 77116
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    result:
+      status: success
+      output: |
+        my change 4
+        en change -3
+        total change 1
+scenes:
+  - id: page-36
+    chapter: ဘာသာစကားနဲ့ အပြုအမူ
+    narration: |-
+      မြန်မာလို စာဆက်ရေးတတ်ပေမဲ့ မေးခွန်းမဖြေဘဲ နောက်ထပ် မေးခွန်းတွေ ဆက်ရေးတဲ့ model ကို ဘာသင်ပေးရမလဲ။ အပေါ်က အပြာရောင်အဆင့်မှာ သာမန်စာတွေထဲက နောက်တစ်လုံးကို ခန့်မှန်းခိုင်းတယ်။ အစက စပြီး လေ့ကျင့်ရင် ကိုယ့်စာရင်းနဲ့ ကိုယ့် parameter တွေ တည်ဆောက်ရလို့ တွက်အားများမယ်။
+      [[mark:p36-2]] အဲဒီလို pretraining ပြီးတဲ့ base model က စာဆက်တတ်တယ်။ နယ်ပယ်တစ်ခုရဲ့ အသုံးအနှုန်းတွေ မကျွမ်းရင် အဲဒီနယ်ပယ်က စာတွေ ဆက်ဖတ်ခိုင်းပြီး မူလအလုပ်ကိုပဲ ထပ်သင်ပေးနိုင်တယ်။ ဒါက continued pretraining ပါ။
+      [[mark:p36-3]] အောက်က အစိမ်းကွက်မှာ ညွှန်ကြားချက်တစ်ခုနဲ့ တုံ့ပြန်ပုံကောင်းတစ်ခု တွဲပြတယ်။ SFT လို့ အတိုကောက်ခေါ်တဲ့ ကြီးကြပ်သင်ကြားမှုပါ။ အမှားတိုင်းတာက အရင်လိုပဲ cross entropy သုံးနိုင်တယ်။ ဘာကို နမူနာပြသလဲက ကွာတယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၆
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=36
+    actions:
+      - id: p36-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 0
+      - id: p36-2
+        type: pdf.show
+        at:
+          mark: p36-2
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 0.47
+      - id: p36-3
+        type: pdf.show
+        at:
+          mark: p36-3
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 0.94
+  - id: page-37
+    chapter: အဖြေနှစ်ခုကို ယှဉ်သင်မယ်
+    narration: |-
+      အဖြေနှစ်ခုထဲက ဘယ်ဟာ ပိုကောင်းတယ်ဆိုတာ ရထားရင်ရော။ RLHF နည်းတစ်မျိုးမှာ လူတွေရွေးပုံကို အမှတ်ပေးတဲ့ model အရင်သင်ပြီး အဲဒီဆုမှတ်နဲ့ ထပ်လေ့ကျင့်တယ်။ DPO ကတော့ အကြိုက်နဲ့ အပယ် အတွဲကို တိုက်ရိုက်သုံးတယ်။ GRPO မှာ တစ်မေးခွန်းတည်းအတွက် အဖြေတစ်စု ထုတ်ပြီး အစုတွင်း ဆုမှတ်တွေ နှိုင်းယှဉ်တယ်။
+      [[mark:p37-2]] အကြီးက ထုတ်ပေးတဲ့ အဖြေတွေ ဒါမှမဟုတ် ဖြစ်နိုင်ခြေတွေကို အငယ်အတွက် သင်ခန်းစာ လုပ်ပေးတာက distillation ပါ။ ဆရာရဲ့ အမှားပါ ကူးလာနိုင်လို့ နမူနာတွေကို ပြန်စစ်ရမယ်။
+      [[mark:p37-3]] Parameter သန်း ၆၀၀ ရှိတဲ့ model ကို မြန်မာစာ ပိုကောင်းစေချင်တယ်။ စာတိုတစ်ကြောင်းကို token တွေ အများကြီး ခွဲနေသလား။ မြန်မာစာ ဆက်ရေးတတ်သလား။ ညွှန်ကြားချက်ကို လိုက်နာသလား။ ပြဿနာသုံးခုကို သပ်သပ်စစ်ကြမယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၇
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=37
+    actions:
+      - id: p37-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 0
+      - id: p37-2
+        type: pdf.show
+        at:
+          mark: p37-2
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 0.35
+      - id: p37-3
+        type: pdf.show
+        at:
+          mark: p37-3
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 0.87
+  - id: page-38
+    chapter: လုပ်မယ့်အစီအစဉ် ရွေးမယ်
+    narration: |-
+      စာတတ်ပြီး ပုံစံပဲ လွဲရင် အမေးအဖြေကောင်းတွေ ပြပါ။ စာကြောင်းကိုယ်တိုင် မချောရင် သန့်စင်ထားတဲ့ မြန်မာစာနဲ့ အရင်ဆက်သင်ပြီးမှ မေးခွန်းဖြေခိုင်းမယ်။ အဖြေကောင်းတွေ ရှားရင် ဆရာ model နဲ့ ဖြည့်၊ ရွေးချယ်မှု အတွဲတွေရှိရင် DPO စဉ်းစားနိုင်တယ်။
+      [[mark:p38-2]] မူလမေးခွန်းတစ်စုနဲ့ ရလဒ်ကို အရင်မှတ်မယ်။ ထပ်သင်ပြီးရင် အဲဒီအစုနဲ့ ပြန်စစ်မယ်။ မြန်မာစာ ကောင်းလာပေမဲ့ အရင်တတ်တာတွေ မေ့သွားနိုင်လို့ မူလဘာသာက ဥပမာပါ ရောသင်ပြီး နှုန်းနည်းနည်းနဲ့ စမ်းပါ။ အရည်အချင်းဟောင်း ဆုံးရှုံးတာကို catastrophic forgetting လို့ ခေါ်တယ်။
+      [[mark:p38-3]] လက်ရှိသုံးနေတဲ့ data ကို ကြည့်ပြီး မေးပါ။ ရိုးရိုးစာလား၊ အမေးအဖြေ အတွဲလား၊ အဖြေနှစ်ခု ယှဉ်ထားတာလား။ ပြီးရင် ဘယ် model ကနေ စခဲ့တာလဲ။ သင်ချင်တာနဲ့ တကယ်သင်နေတဲ့အလုပ် ကိုက်မကိုက် ခွဲနိုင်ပြီ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၈
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=38
+    actions:
+      - id: p38-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 2.12
+        x: 0.5
+        y: 0
+      - id: p38-2
+        type: pdf.show
+        at:
+          mark: p38-2
+        page: 3
+        zoom: 2.12
+        x: 0.5
+        y: 0.42
+      - id: p38-3
+        type: pdf.show
+        at:
+          mark: p38-3
+        page: 3
+        zoom: 2.12
+        x: 0.5
+        y: 0.88
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: |-
+      အစမ်းရမှတ်တွေနဲ့ အဟောင်း မေ့သလား စစ်မယ်။ တကယ်လေ့ကျင့်ပြီး တိုင်းထားတဲ့ ရလဒ်တွေ မဟုတ်ပါဘူး။
+      [[mark:focus]] မြန်မာစာက ၄ ခုကနေ ၈ ခုမှန်လာတယ်။ အင်္ဂလိပ်စာက ၉ ခုကနေ ၆ ခု ဖြစ်သွားတယ်။ စုစုပေါင်းပဲ ကြည့်ရင် ဘာပျောက်မလဲ။
+      [[mark:run]] ဘာသာအလိုက်နဲ့ စုစုပေါင်းကို ယှဉ်ကြည့်မယ်။
+      [[mark:result]] ပေါင်းရင် ၁ မှတ် တက်တယ်။ အင်္ဂလိပ်စာမှာ ၃ မှတ် ကျတာကို အဲဒီတစ်လုံးက ဖုံးထားတယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၆–၃၈
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=36
+    actions:
+      - id: close
+        type: pdf.close
+        at:
+          scene: start
+      - id: focus
+        type: editor.select
+        at:
+          mark: focus
+        target:
+          file: main.py
+          text: after[task] - before[task]
+      - id: run
+        type: runtime.run
+        at:
+          mark: run
+        timeoutMs: 15000
+      - id: verify
+        type: expect.output
+        at:
+          afterAction: run
+        contains: total change 1
+      - id: result
+        type: console.point
+        at:
+          mark: result
+        target:
+          text: total change 1
+  - id: practice
+    chapter: ကိုယ်တိုင် ပြောင်းစမ်းပါ
+    narration: |-
+      ခဏရပ်ပြီး နောက်ဆုံး အင်္ဂလိပ်စာ ရမှတ်ကို မူလ ၉ ပြန်ထားပြီး စမ်းပါ။
+      [[mark:answer]] စုစုပေါင်း ၄ မှတ် တက်ပြီး အဟောင်း မလျော့တော့ဘူး။ ထပ်သင်မယ်ဆို ဘာတိုးချင်သလဲနဲ့ ဘာကို ထိန်းထားချင်သလဲ နှစ်ခုလုံး တိုင်းပါ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၆–၃၈
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=36
+    actions:
+      - id: expand
+        type: runtime.collapseDock
+        at:
+          scene: start
+      - id: change
+        type: editor.select
+        at:
+          afterAction: expand
+        target:
+          file: main.py
+          text: '"en": 6'
+checks:
+  - type: timing.p95Ms
+    max: 300

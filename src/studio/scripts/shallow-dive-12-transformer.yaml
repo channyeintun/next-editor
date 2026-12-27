@@ -1,0 +1,200 @@
+schemaVersion: 1
+lesson:
+  slug: shallow-dive-12-transformer
+  title: AI အခြေခံ 12 · Transformer တစ်လွှာထဲမှာ ဘာတွေဖြစ်သလဲ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Shallow Dive 12
+    entryFilePath: main.py
+    sidebarStartsCollapsed: true
+    files:
+      main.py: |
+        # Transformer တစ်လွှာထဲမှာ ဘာတွေဖြစ်သလဲ
+
+        n = 4
+        causal = True
+        visible = 0
+        for i in range(n):
+            row = ["+" if not causal or j <= i else "." for j in range(n)]
+            visible += row.count("+")
+            print(i + 1, " ".join(row))
+        print("visible", visible)
+  pdf:
+    asset: Introduction-to-AI-A-Shallow-Dive-MM.pdf
+    sha256: 5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c
+    pages:
+      - 28
+      - 30
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 77112
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    result:
+      status: success
+      output: |
+        1 + . . .
+        2 + + . .
+        3 + + + .
+        4 + + + +
+        visible 10
+scenes:
+  - id: page-28
+    chapter: တစ်လုံးချင်း ဖတ်ဖို့လိုသလား
+    narration: |-
+      အဖြေတစ်လုံးချင်း ထုတ်ရပေမဲ့ လေ့ကျင့်ချိန်မှာ စာတစ်ကြောင်းလုံး တစ်ပြိုင်နက် တွက်လို့ ဘာလို့ရတာလဲ။ RNN မှာ အရင်တစ်လုံးဖတ်ပြီး ကျန်ခဲ့တဲ့ တန်ဖိုးကို နောက်တစ်လုံးက စောင့်ရတယ်။ Transformer မှာ စာရှိပြီးသားဆိုရင် အလွှာတစ်ခုအတွင်း နေရာတိုင်းရဲ့ attention ကို ပြိုင်တွက်နိုင်တယ်။ မြင်ခွင့်ကို mask နဲ့ ကန့်သတ်ပေးထားတယ်။
+      [[mark:p28-2]] ဘယ်ဘက်မှာ ID ကနေ vector ထုတ်ပြီး အပြာရောင် block တွေကို ဖြတ်တယ်။ နောက်ဆုံးမှာ တန်ဖိုးတွေ ညှိပြီး LM head က vocabulary ထဲက တစ်လုံးချင်းစီအတွက် အမှတ်ထုတ်ပေးတယ်။ Softmax နဲ့ ဖြစ်နိုင်ခြေ ပြောင်းနိုင်ပြီ။
+      [[mark:p28-3]] ညာဘက်ပုံမှာ အစိမ်းရောင် attention က နေရာအချင်းချင်း သတင်းဖလှယ်တယ်။ အပြာရောင် feed forward ကတော့ တစ်နေရာချင်းစီကို သီးသန့် အကျယ်ချဲ့၊ activation ဖြတ်၊ ပြန်ချုံ့တယ်။ နှစ်ခုလုံးမှာ အဝင်ကို ပတ်ယူလာပြီး ပြန်ပေါင်းထားတဲ့ အဝါရောင်မြား ရှိတယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၂၈
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=28
+    actions:
+      - id: p28-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 0
+      - id: p28-2
+        type: pdf.show
+        at:
+          mark: p28-2
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 0.55
+      - id: p28-3
+        type: pdf.show
+        at:
+          mark: p28-3
+        page: 1
+        zoom: 2.35
+        x: 0.5
+        y: 0.83
+  - id: page-29
+    chapter: နေရာနဲ့ မြင်ခွင့်
+    narration: |-
+      အဝင်ကို ပြန်ပေါင်းတဲ့ residual လမ်းက အလွှာတစ်ခုကို ပြောင်းဖို့လိုတဲ့ အပိုင်းပဲ သင်ယူစေပြီး gradient ပြန်စီးဖို့လည်း လမ်းရှိစေတယ်။ LayerNorm က ပျမ်းမျှနဲ့ ပြန့်ပုံကို သုံးပြီး တန်ဖိုးတွေ ညှိတယ်။ RMSNorm ကတော့ နှစ်ထပ်ကိန်းပျမ်းမျှရဲ့ ကိန်းရင်းနဲ့ အရွယ်ညှိတယ်။
+      [[mark:p29-2]] ၁ နဲ့ ၂ ကို ဘယ်ဟာ အရင်ထားသလဲ မသိရင် ၁၂ နဲ့ ၂၁ ခွဲရခက်မယ်။ အစဉ်သိဖို့ နေရာအလိုက် vector ကို ပေါင်းထည့်နိုင်တယ်။ RoPE ကတော့ query နဲ့ key ကို နေရာအလိုက် လှည့်ပေးလို့ အမှတ်တွက်တဲ့အခါ ဘယ်လောက်ကွာသလဲ ပါလာတယ်။
+      [[mark:p29-3]] BERT လို encoder က ရှေ့နောက် နှစ်ဖက်ကြည့်တယ်။ GPT လို decoder က လက်ရှိနဲ့ ရှေ့ကစာကိုပဲ ကြည့်တယ်။ T5 မှာတော့ encoder က မူရင်းစာကို ဖတ်ပြီး decoder က သူ့ရလဒ်ကို cross attention နဲ့ ပြန်ကြည့်ရင်း စာအသစ် ထုတ်တယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၂၉
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=29
+    actions:
+      - id: p29-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 0
+      - id: p29-2
+        type: pdf.show
+        at:
+          mark: p29-2
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 0.51
+      - id: p29-3
+        type: pdf.show
+        at:
+          mark: p29-3
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 1
+  - id: page-30
+    chapter: Model ကို ဖွင့်ဖတ်မယ်
+    narration: |-
+      Llama၊ Qwen နဲ့ Gemma တို့ရဲ့ ဒီဥပမာတွေက decoder အုပ်စုမှာ ရှိတယ်။ တချို့ model တွေမှာ feed forward တစ်ခုတည်းအစား expert အများကြီး ထားတယ်။ Mixtral ဥပမာမှာ token တစ်ခုစီအတွက် router က ၈ ခုထဲက ၂ ခု ရွေးတယ်။ ဒါကို mixture of experts လို့ ခေါ်တယ်။
+      [[mark:p30-2]] အနက်ရောင်အကွက်မှာ အပေါ်က embedding က ID တစ်လုံးကို ကိန်း ၄၀၉၆ လုံး ပြောင်းတယ်။ ကြားမှာ အလွှာ ၃၂ လွှာ၊ အောက်က head မှာ ၄၀၉၆ လုံးကနေ အမှတ် ၁၂၈၂၅၆ လုံး ပြန်ထုတ်တယ်။ အဝင်နဲ့ အထွက် အရွယ်အစားကို ပြောင်းပြန် ဖတ်နိုင်တယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃၀
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=30
+    actions:
+      - id: p30-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 2.12
+        x: 0.5
+        y: 0
+      - id: p30-2
+        type: pdf.show
+        at:
+          mark: p30-2
+        page: 3
+        zoom: 2.12
+        x: 0.5
+        y: 0.73
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: |-
+      စာလုံးလေးလုံးအတွက် မြင်ခွင့်ဇယား ကိုယ်တိုင် ဆွဲကြမယ်။
+      [[mark:focus]] တိုင်နံပါတ်က လက်ရှိအတန်းထက် မကြီးမှ မြင်ခွင့်ပေးရင် တတိယတန်းမှာ ဘယ်နှခု ပွင့်မလဲ။
+      [[mark:run]] မြင်ရတဲ့နေရာကို အပေါင်း၊ ပိတ်ထားရင် အစက် ထုတ်မယ်။
+      [[mark:result]] တတိယမှာ ၃ ခု၊ အားလုံးပေါင်း ၁၀ ခုပါ။ ဇယားကို တစ်ပြိုင်နက် ဆောက်ပေမဲ့ အနာဂတ်ကို မမြင်ရဘူး။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၂၈–၃၀
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=28
+    actions:
+      - id: close
+        type: pdf.close
+        at:
+          scene: start
+      - id: focus
+        type: editor.select
+        at:
+          mark: focus
+        target:
+          file: main.py
+          text: j <= i
+      - id: run
+        type: runtime.run
+        at:
+          mark: run
+        timeoutMs: 15000
+      - id: verify
+        type: expect.output
+        at:
+          afterAction: run
+        contains: visible 10
+      - id: result
+        type: console.point
+        at:
+          mark: result
+        target:
+          text: visible 10
+  - id: practice
+    chapter: ကိုယ်တိုင် ပြောင်းစမ်းပါ
+    narration: |-
+      ခဏရပ်ပြီး causal ကို False ပြောင်းကာ encoder လို နှစ်ဖက်ကြည့်ခွင့် ပေးကြည့်ပါ။
+      [[mark:answer]] လေးတန်းစလုံး လေးခုစီ မြင်လို့ ၁၆ ခု ရမယ်။ ဘယ်အလုပ်အတွက် သုံးမလဲပေါ် မူတည်ပြီး မြင်ခွင့်ရွေးတယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၂၈–၃၀
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=28
+    actions:
+      - id: expand
+        type: runtime.collapseDock
+        at:
+          scene: start
+      - id: change
+        type: editor.select
+        at:
+          afterAction: expand
+        target:
+          file: main.py
+          text: causal = True
+checks:
+  - type: timing.p95Ms
+    max: 300

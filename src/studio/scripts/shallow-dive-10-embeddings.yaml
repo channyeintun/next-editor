@@ -1,0 +1,176 @@
+schemaVersion: 1
+lesson:
+  slug: shallow-dive-10-embeddings
+  title: AI အခြေခံ 10 · ကြောင်နဲ့ ခွေး ဘယ်လောက် နီးသလဲ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Shallow Dive 10
+    entryFilePath: main.py
+    sidebarStartsCollapsed: true
+    files:
+      main.py: |
+        # ကြောင်နဲ့ ခွေး ဘယ်လောက် နီးသလဲ
+
+        from math import hypot
+
+        cat = (0.9, 0.8)
+        dog = (0.8, 0.9)
+        car = (0.9, -0.6)
+
+        def cosine(a, b):
+            dot = sum(x*y for x, y in zip(a, b))
+            return dot / (hypot(*a) * hypot(*b))
+
+        for name, v in [("dog", dog), ("car", car)]:
+            print(name, round(cosine(cat, v), 2))
+  pdf:
+    asset: Introduction-to-AI-A-Shallow-Dive-MM.pdf
+    sha256: 5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c
+    pages:
+      - 23
+      - 24
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 77110
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    result:
+      status: success
+      output: |
+        dog 0.99
+        car 0.25
+scenes:
+  - id: page-23
+    chapter: နံပါတ်စဉ်ကနေ vector ဆီ
+    narration: |-
+      စာရင်းထဲမှာ ကြောင်နဲ့ ခွေးရဲ့ နံပါတ်တွေ ကပ်နေရင် အဓိပ္ပာယ်နီးတယ်လို့ ပြောလို့ရလား။ အက္ခရာစဉ်နဲ့ ဖုန်းစာအုပ်ထဲမှာ နာမည်ကပ်နေရုံနဲ့ အိမ်နီးချင်း မဖြစ်သလိုပဲ။ ID က ဘယ်အတန်းကို ဆွဲထုတ်ရမလဲပဲ ပြောတယ်။ အဲဒီအတန်းက သင်ယူထားတဲ့ vector ကို embedding လို့ ခေါ်တယ်။
+      [[mark:p23-2]] ဒီဇယားမှာ အတန်း ၃၂၀၀၀၊ တစ်တန်းကို ကိန်း ၄၀၉၆ လုံးဆို မြှောက်ကြည့်ပါ။ ကိန်း ၁၃၁ သန်းကျော်ကို ဒီတစ်နေရာတည်းမှာ သင်ရမယ်။ တစ်ခါ ရှာတဲ့အခါ ကိုယ်လိုတဲ့ အတန်းကိုပဲ ယူတယ်။
+      [[mark:p23-3]] ပုံမှာ တိရစ္ဆာန်တွေ တစ်စု၊ ယာဉ်တွေ တစ်စု ဖြစ်နေတယ်။ တွက်ပြဖို့ ရွေးထားတဲ့ နှစ်ဖက်မြင် vector တွေပါ။ ကြောင်နဲ့ ခွေးက ဦးတည်ရာ နီးတယ်။ ကားက အောက်ကို စောင်းဆင်းနေတယ်။ ဒီလို ဆင်တူမှုကို သုံးပြီး မေးခွန်းနဲ့ နီးစပ်တဲ့ စာပိုဒ်တွေ ရှာလို့ရတယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၂၃
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=23
+    actions:
+      - id: p23-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 0
+      - id: p23-2
+        type: pdf.show
+        at:
+          mark: p23-2
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 0.37
+      - id: p23-3
+        type: pdf.show
+        at:
+          mark: p23-3
+        page: 1
+        zoom: 2.12
+        x: 0.5
+        y: 0.93
+  - id: page-24
+    chapter: ကန်ဆိုတာ ဘယ်ကန်လဲ
+    narration: |-
+      ရေကန်နဲ့ ဘောလုံးကန်မှာ ကန်ဆိုတဲ့ token တူတယ်လို့ ယူပါ။ ဇယားထဲက ထုတ်ခါစမှာ နှစ်ခုလုံး တစ်တန်းတည်း ရမယ်။ Word2Vec လို စကားလုံးတစ်လုံးကို ပုံသေ vector ပေးတာက static embedding ပါ။
+      [[mark:p24-2]] Transformer အလွှာတွေကို ဖြတ်ရင်း ကန်ရဲ့ vector ထဲကို ဘေးက ရေ၊ ဘောလုံးတို့ရဲ့ အချက်အလက် ဝင်လာနိုင်တယ်။ အသုံးအနှုန်းအလိုက် ပြောင်းသွားတဲ့ ကိုယ်စားပြုပုံကို contextual representation လို့ ခေါ်တယ်။
+      [[mark:p24-3]] Training လုပ်ချိန်မှာ တွဲသုံးပုံ ဆင်တူတဲ့ စကားလုံးတွေဟာ အမှားပြင်ရင်း အချင်းချင်း နီးလာနိုင်တယ်။ ကိုယ်က token အသစ်ထည့်ရင် စာရင်းချဲ့ပြီး embedding အတန်းအသစ်ကိုလည်း ဥပမာတွေနဲ့ သင်ပေးရမယ်။ အဲဒီအလွှာကို မပြင်ဖို့ ပိတ်ထားမိသလားပါ စစ်ပါ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၂၄
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=24
+    actions:
+      - id: p24-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 0
+      - id: p24-2
+        type: pdf.show
+        at:
+          mark: p24-2
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 0.36
+      - id: p24-3
+        type: pdf.show
+        at:
+          mark: p24-3
+        page: 2
+        zoom: 2.12
+        x: 0.5
+        y: 0.77
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: |-
+      ကြောင်ကို အခြေခံထားပြီး ကျန်နှစ်ခုနဲ့ ထောင့်ချင်း ယှဉ်မယ်။
+      [[mark:focus]] အလျားနှစ်ခုနဲ့ စားထားတယ်။ ခွေးနဲ့ ကားမှာ ဘယ်တန်ဖိုး ပိုငယ်မလဲ။
+      [[mark:run]] ပုံထဲက ကိန်းတွေနဲ့ စစ်မယ်။
+      [[mark:result]] ကားက သုည ဒသမ ၂၅ ပဲ ရှိတယ်။ ခွေးက သုည ဒသမ ၉၉ ရတယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၂၃–၂၄
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=23
+    actions:
+      - id: close
+        type: pdf.close
+        at:
+          scene: start
+      - id: focus
+        type: editor.select
+        at:
+          mark: focus
+        target:
+          file: main.py
+          text: dot / (hypot(*a) * hypot(*b))
+      - id: run
+        type: runtime.run
+        at:
+          mark: run
+        timeoutMs: 15000
+      - id: verify
+        type: expect.output
+        at:
+          afterAction: run
+        contains: car 0.25
+      - id: result
+        type: console.point
+        at:
+          mark: result
+        target:
+          text: car 0.25
+  - id: practice
+    chapter: ကိုယ်တိုင် ပြောင်းစမ်းပါ
+    narration: |-
+      ခဏရပ်ပြီး ကားရဲ့ ဒုတိယကိန်းက အနုတ်လက္ခဏာကို ဖြုတ်ပြီး စမ်းကြည့်ပါ။
+      [[mark:answer]] သုည ဒသမ ၉၉ လောက် ဖြစ်သွားမယ်။ ဒီဥပမာမှာ နာမည်ကို မဖတ်ဘဲ vector နှစ်ခုရဲ့ ဦးတည်ရာကိုပဲ တိုင်းနေတာ သိသာတယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၂၃–၂၄
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=23
+    actions:
+      - id: expand
+        type: runtime.collapseDock
+        at:
+          scene: start
+      - id: change
+        type: editor.select
+        at:
+          afterAction: expand
+        target:
+          file: main.py
+          text: car = (0.9, -0.6)
+checks:
+  - type: timing.p95Ms
+    max: 300
