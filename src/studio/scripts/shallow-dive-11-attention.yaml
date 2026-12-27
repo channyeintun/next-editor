@@ -14,17 +14,229 @@ lesson:
 
         from math import exp
 
+        tokens = ["ကြောင်လေး", "ငါး", "စား"]
         q = [2, 0, 2, 0]
         keys = [[1, 0, 1, 0], [0, 1, 0, 1], [1, 1, 0, 0]]
         values = [[1, 0], [0, 1], [1, 1]]
         scale = 2
-        scores = [sum(a*b for a, b in zip(q, k)) for k in keys]
+
+        scores = [sum(a * b for a, b in zip(q, k)) for k in keys]
         raw = [exp(s / scale) for s in scores]
         weights = [v / sum(raw) for v in raw]
-        print("weights", [round(w, 3) for w in weights])
-        out = [sum(w*v for w, v in zip(weights, col))
+        out = [sum(w * v for w, v in zip(weights, col))
                for col in zip(*values)]
+
+        print("scores", scores)
+        print("weights", {t: round(w, 3) for t, w in zip(tokens, weights)})
         print("context", [round(x, 3) for x in out])
+  slides:
+    - id: sentence-hook
+      contentType: html
+      name: သူဆိုတာ ကြောင်လေးလား ငါးလား
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:9vh;left:8vw;font:700 1.6vw system-ui,sans-serif;letter-spacing:.12em;color:#79f3c4}.title{position:absolute;top:19vh;left:8vw;width:84vw;font-size:3.8vw;line-height:1.5;font-weight:800}.tok{position:absolute;top:43vh;height:16vh;border-radius:1.2vw;display:flex;align-items:center;justify-content:center;font-size:2.35vw;font-weight:700;border:.24vw solid #4162b3;background:#162b61}.t1{left:8vw;width:19vw;border-color:#79f3c4;color:#79f3c4}.t2{left:29vw;width:11vw}.t3{left:42vw;width:15vw}.t4{left:59vw;width:11vw;border-color:#ffda49;background:#29396b;color:#ffda49}.t5{left:72vw;width:20vw;border-style:dashed;color:#8fa6db}.sub{position:absolute;top:70vh;left:8vw;width:84vw;font-size:2vw;line-height:1.65;color:#dbe6ff}.foot{position:absolute;bottom:7vh;left:8vw;font:600 1.35vw system-ui,sans-serif;letter-spacing:.08em;color:#9eb3e3}</style><main class="sd"><div class="tag">AI A SHALLOW DIVE &nbsp;·&nbsp; LESSON 11</div><div class="title">“သူ” ဆိုတာ ကြောင်လေးလား ငါးလား</div><div class="tok t1">ကြောင်လေး</div><div class="tok t2">ငါး</div><div class="tok t3">စားပြီး</div><div class="tok t4">သူ</div><div class="tok t5">အိပ်သွားတယ်</div><div class="sub">Token တစ်လုံးက ရှေ့က စကားလုံးတွေဆီ ပြန်ကြည့်ပြီး သက်ဆိုင်တဲ့ သတင်းကို ရောယူတာ = Attention</div><div class="foot">INTRODUCTION TO AI — A SHALLOW DIVE &nbsp;/&nbsp; CHAPTER 11</div></main>'
+    - id: qkv-cards
+      contentType: html
+      name: Query Key Value
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:6vh;left:8vw;font:700 1.5vw system-ui,sans-serif;letter-spacing:.12em;color:#79f3c4}.title{position:absolute;top:11.5vh;left:8vw;width:84vw;font-size:3vw;font-weight:800;line-height:1.4}.row{position:absolute;left:8vw;width:84vw;height:16.5vh;border-radius:1.2vw;padding:2vh 2.5vw;background:#162b61;border-left:.6vw solid}.r1{top:23vh;border-color:#79f3c4}.r2{top:42.5vh;border-color:#ffda49}.r3{top:62vh;border-color:#c084fc}.rh{font:800 2vw system-ui,"Noto Sans Myanmar",sans-serif;margin-bottom:.8vh}.r1 .rh{color:#79f3c4}.r2 .rh{color:#ffda49}.r3 .rh{color:#d8b4fe}.rb{font-size:1.72vw;line-height:1.5;color:#eef3ff}.warn{position:absolute;top:82.5vh;left:8vw;width:84vw;padding:1.8vh 2.2vw;border-radius:1vw;background:#2b1e36;border:.18vw solid #ff7b72;font-size:1.58vw;line-height:1.5;color:#ffd8d4}</style><main class="sd"><div class="tag">CHAPTER 11 &nbsp;·&nbsp; QUERY · KEY · VALUE</div><div class="title">စာကြည့်တိုက် ဥပမာနဲ့ တကယ့် အလုပ်လုပ်ပုံ</div><div class="row r1"><div class="rh">Query · ရှာချင်တဲ့ မေးခွန်း</div><div class="rb">“သူ” က ဘယ်သူ့ကို ညွှန်းနေတာလဲ လို့ မေးတဲ့ vector</div></div><div class="row r2"><div class="rh">Key · စာအုပ်ကျောက တံဆိပ်</div><div class="rb">Token တိုင်းက ကိုယ့်မှာ ဒီလို သတင်းရှိတယ် လို့ ကြော်ငြာထားတဲ့ vector</div></div><div class="row r3"><div class="rh">Value · စာအုပ်ထဲက အကြောင်းအရာ</div><div class="rb">ရွေးခံရတဲ့ အလေးချိန်အလိုက် တကယ် ပေါင်းစပ်ယူမယ့် သတင်း vector</div></div><div class="warn">သတိပြုရန် — တစ်အုပ်တည်း ရွေးယူတာ မဟုတ်ဘဲ အားလုံးကို အချိုးကျ ရောယူပြီး Q K V ကို training က သင်ထားတဲ့ matrix တွေနဲ့ ထုတ်တယ်</div></main>'
+    - id: recap
+      contentType: html
+      name: ပြန်ချုပ်ရရင်
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:10vh;left:8vw;font:700 1.6vw system-ui,sans-serif;letter-spacing:.12em;color:#ffda49}.box{position:absolute;top:22vh;left:8vw;width:84vw;height:40vh;border-radius:1.6vw;background:#162b61;border:.22vw solid #ffda49;padding:4vh 3.5vw;display:flex;flex-direction:column;justify-content:center;gap:2.8vh}.line{font-size:2.45vw;line-height:1.6;font-weight:700}.a{color:#79f3c4}.b{color:#ffda49}.next{position:absolute;top:70vh;left:8vw;width:84vw;padding:2.6vh 2.8vw;border-radius:1.2vw;background:#122554;border:.16vw solid #3c5ba9;font-size:1.85vw;line-height:1.55;color:#d6e2ff}.nl{color:#79f3c4;font-weight:800;margin-right:1vw}</style><main class="sd"><div class="tag">LESSON 11 &nbsp;·&nbsp; TAKEAWAY</div><div class="box"><div class="line"><span class="a">Q · K → ÷ √d → Softmax</span> — ဘယ်စကားလုံးကို ဘယ်လောက် အလေးပေးမလဲ ဆုံးဖြတ်တယ်</div><div class="line"><span class="b">× Value</span> — အဲဒီ အလေးချိန်အတိုင်း သတင်းတွေကို ရောပြီး context အသစ် ထုတ်တယ်</div></div><div class="next"><span class="nl">NEXT 12</span>Token · Embedding · Attention တွေကို ဘယ်လိုဆက်ပြီး Transformer တစ်လွှာ ဖြစ်လာသလဲ</div></main>'
+  whiteboardAssets:
+    - {
+        id: a-title,
+        kind: text,
+        x: 270,
+        y: 156,
+        width: 800,
+        height: 48,
+        text: "Attention · “သူ” အတွက် တွက်ကြည့်မယ်",
+        strokeColor: "#1e1e1e",
+        fontSize: 36,
+      }
+    - {
+        id: b1-box,
+        kind: rectangle,
+        x: 270,
+        y: 228,
+        width: 145,
+        height: 84,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: b1-txt,
+        kind: text,
+        x: 270,
+        y: 252,
+        width: 145,
+        height: 36,
+        align: center,
+        text: "Q · K",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: arr1,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 421,
+        y: 252,
+        width: 44,
+        height: 36,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: b2-box,
+        kind: rectangle,
+        x: 471,
+        y: 228,
+        width: 145,
+        height: 84,
+        rounded: true,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: b2-txt,
+        kind: text,
+        x: 471,
+        y: 252,
+        width: 145,
+        height: 36,
+        align: center,
+        text: "÷ √4",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: arr2,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 622,
+        y: 252,
+        width: 44,
+        height: 36,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: b3-box,
+        kind: rectangle,
+        x: 672,
+        y: 228,
+        width: 170,
+        height: 84,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: b3-txt,
+        kind: text,
+        x: 672,
+        y: 252,
+        width: 170,
+        height: 36,
+        align: center,
+        text: "Softmax",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: arr3,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 848,
+        y: 252,
+        width: 44,
+        height: 36,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: b4-box,
+        kind: rectangle,
+        x: 898,
+        y: 228,
+        width: 172,
+        height: 84,
+        rounded: true,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: b4-txt,
+        kind: text,
+        x: 898,
+        y: 252,
+        width: 172,
+        height: 36,
+        align: center,
+        text: "× Value",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: s1-num,
+        kind: text,
+        x: 270,
+        y: 344,
+        width: 780,
+        height: 36,
+        text: "1. Scores:  ကြောင် 4  ·  ငါး 0  ·  စား 2",
+        strokeColor: "#1971c2",
+        fontSize: 28,
+      }
+    - {
+        id: s2-num,
+        kind: text,
+        x: 270,
+        y: 400,
+        width: 780,
+        height: 36,
+        text: "2. ÷ 2:  ကြောင် 2  ·  ငါး 0  ·  စား 1",
+        strokeColor: "#f08c00",
+        fontSize: 28,
+      }
+    - {
+        id: s3-num,
+        kind: text,
+        x: 270,
+        y: 456,
+        width: 810,
+        height: 36,
+        text: "3. Weights:  ကြောင် 66.5% · ငါး 9% · စား 24.5%",
+        strokeColor: "#2f9e44",
+        fontSize: 28,
+      }
+    - {
+        id: s4-box,
+        kind: rectangle,
+        x: 270,
+        y: 516,
+        width: 800,
+        height: 76,
+        rounded: true,
+        strokeColor: "#6741d9",
+      }
+    - {
+        id: s4-txt,
+        kind: text,
+        x: 270,
+        y: 536,
+        width: 800,
+        height: 36,
+        align: center,
+        text: "4. Context = [0.91, 0.335]  (ကြောင်လေး + စား)",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: s4-under,
+        kind: freedraw,
+        stroke: double-underline,
+        x: 410,
+        y: 602,
+        width: 520,
+        height: 14,
+        strokeColor: "#6741d9",
+      }
   pdf:
     asset: Introduction-to-AI-A-Shallow-Dive-MM.pdf
     sha256: 5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c
@@ -40,172 +252,269 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    result:
-      status: success
-      output: |
-        weights [0.665, 0.09, 0.245]
-        context [0.91, 0.335]
+    results:
+      run:
+        status: success
+        output: |
+          scores [4, 0, 2]
+          weights {'ကြောင်လေး': 0.665, 'ငါး': 0.09, 'စား': 0.245}
+          context [0.91, 0.335]
+      rerun:
+        status: success
+        output: |
+          scores [4, 0, 2]
+          weights {'ကြောင်လေး': 0.867, 'ငါး': 0.016, 'စား': 0.117}
+          context [0.984, 0.133]
 scenes:
-  - id: page-25
-    chapter: ရှာတာနဲ့ ယူတာ ဘာကွာလဲ
+  - id: hook
+    chapter: သူဆိုတာ ဘယ်သူလဲ
     narration: |-
-      ကြောင်လေး ငါးစားပြီး သူ အိပ်သွားတယ်။ သူဆိုတာ ဘယ်သူလဲ။ စကားလုံးတစ်လုံးတည်း ဖတ်လို့ မသိနိုင်ဘူး။ ရှေ့က ဘယ်စကားလုံးဆီက အချက်အလက် ဘယ်လောက်ယူမလဲ ဆုံးဖြတ်ပေးတာ attention ပါ။
-      [[mark:p25-2]] စာကြည့်တိုက်မှာ ကိုယ်ရှာချင်တာက query၊ စာအုပ်ကျောပေါ်က ခေါင်းစဉ်က key၊ ဖတ်ယူမယ့် အထဲက အကြောင်းအရာက value လို့ တွေးကြည့်ပါ။ တကယ်တွက်တဲ့အခါ token တစ်လုံးရဲ့ vector ကို သင်ထားတဲ့ matrix သုံးခုနဲ့ သီးခြားမြှောက်ပြီး သုံးမျိုးလုံး ထုတ်တယ်။
-      [[mark:p25-3]] ပုံမှာ အပြာရောင်အကွက်က query နဲ့ key ကို တိုက်ပြီး အမှတ်ပေးတယ်။ အစိမ်းရောင်အကွက်မှာ အလေးချိန် ပြောင်းတယ်။ အောက်ကနေ ပတ်လာတဲ့ value မြားကို ကြည့်ပါ။ ရွေးချိန်မှာ မသုံးဘဲ နောက်ဆုံးမှ အချိုးကျ ပေါင်းစပ်ဖို့ သုံးတယ်။
+      ပြီးခဲ့တဲ့ သင်ခန်းစာမှာ ရေကန်နဲ့ ဘောလုံးကန်က ကန် နှစ်လုံးဟာ ဘေးက စကားလုံးပေါ် မူတည်ပြီး အဓိပ္ပာယ် ပြောင်းတာ မြင်ခဲ့ရပါပြီ။ Embedding table က ပေးလိုက်တဲ့ vector မှာတော့ အဲဒီ ပတ်ဝန်းကျင် context သတင်း မပါသေးပါဘူး။
+      [[mark:pt-thu]] အခု ဒီဝါကျလေးကို ကြည့်ပါ၊ ကြောင်လေး ငါးစားပြီး သူ အိပ်သွားတယ်။ ဒီထဲက သူ ဆိုတာ ဘယ်သူလဲ။ လူတွေကတော့ ချက်ချင်း ကြောင်လေးလို့ သိကြတယ်မဟုတ်လား။
+      [[mark:pt-cat]] ဘာကြောင့်လဲဆိုတော့ သူ ကို ဖတ်တဲ့အခါ ရှေ့က စကားလုံးတွေဆီ ပြန်ကြည့်ပြီး ဆက်စပ်ယူလိုက်လို့ပါ။ Model တွေကို အဲဒီလို တခြား token တွေဆီ ပြန်ကြည့်ခွင့် ပေးတဲ့ ယန္တရားကို attention လို့ ခေါ်ပါတယ်။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၂၅
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=25
     actions:
-      - id: p25-1
-        type: pdf.show
-        at:
-          scene: start
-        page: 1
-        zoom: 2.12
-        x: 0.5
-        y: 0
-      - id: p25-2
-        type: pdf.show
-        at:
-          mark: p25-2
-        page: 1
-        zoom: 2.12
-        x: 0.5
-        y: 0.43
-      - id: p25-3
-        type: pdf.show
-        at:
-          mark: p25-3
-        page: 1
-        zoom: 2.12
-        x: 0.5
-        y: 0.83
-  - id: page-26
-    chapter: အလေးချိန်သုံးခု တွက်ကြည့်မယ်
+      - id: show-hook
+        type: slide.show
+        at: { scene: start }
+        slideId: sentence-hook
+      - id: point-thu
+        type: slide.point
+        at: { mark: pt-thu }
+        target: { x: 0.63, y: 0.62 }
+      - id: point-cat
+        type: slide.point
+        at: { mark: pt-cat }
+        target: { x: 0.16, y: 0.62 }
+
+  - id: qkv-intuition
+    chapter: Query၊ Key နဲ့ Value
     narration: |-
-      သူရဲ့ query မှာ ၂၊ သုည၊ ၂၊ သုည ရှိတယ်။ ကြောင်လေးရဲ့ key နဲ့ နေရာချင်း မြှောက်ပေါင်းရင် ၄၊ ငါးအတွက် သုည၊ စားအတွက် ၂ ရတယ်။ Key မှာ ကိန်း ၄ လုံးမို့ ၄ ရဲ့ နှစ်ထပ်ကိန်းရင်း ၂ နဲ့ စားပါ။ အမှတ်တွေ ကြီးလွန်းပြီး တစ်နေရာတည်းမှာ စုပုံတာကို လျှော့ပေးတယ်။
-      [[mark:p26-2]] အမှတ် ၂၊ သုည၊ ၁ ကို softmax ဖြတ်ရင် ကြောင်လေးက ၆၆ ဒသမ ၅ ရာခိုင်နှုန်း၊ ငါးက ၉၊ စားက ၂၄ ဒသမ ၅ ရာခိုင်နှုန်း ဖြစ်တယ်။ ပထမတိုင်မှာ ကြောင်လေးနဲ့ စားဆီက ၁ စီပါလို့ နှစ်ခုရဲ့ အလေးချိန်ပေါင်းရင် သုည ဒသမ ၉၁ ရတယ်။ ဒုတိယတိုင်မှာ ငါးနဲ့ စားပေါင်းလို့ သုည ဒသမ ၃၃၅ ပါ။
-      [[mark:p26-3]] ဝါကျတစ်ခုထဲကပဲ သုံးမျိုးလုံး ထုတ်ရင် self attention ပါ။ အောက်ပုံက နောက်ဥပမာကို ကြည့်ပါ။ တစ်တန်းမှာ မေးသူတစ်ယောက်၊ တစ်တိုင်မှာ ဖတ်ခံရသူတစ်ယောက်ပါ။ နောက်စာလုံးကို သင်တဲ့အခါ အဖြေ ကြိုမမြင်ဖို့ ညာဘက်အပေါ်က အကွက်တွေ ပိတ်ထားတယ်။
+      ဒီတော့ attention က ဘယ်စကားလုံးဆီက သတင်း ဘယ်လောက် ယူမလဲဆိုတာ ဘယ်လို ဆုံးဖြတ်သလဲ။ စာကြည့်တိုက် ဥပမာလေးနဲ့ ကြည့်ရအောင်။
+      [[mark:pt-q]] ပထမတစ်ခုက Query ပါ၊ ကိုယ်ရှာချင်တဲ့ မေးခွန်းပေါ့။ ဒီမှာ သူ က ဘယ်သူ့ကို ညွှန်းနေတာလဲ လို့ မေးတဲ့ vector ဖြစ်ပါတယ်။
+      [[mark:pt-k]] ဒုတိယတစ်ခုက Key ပါ၊ စာအုပ်ကျောပေါ်က တံဆိပ်လိုပါပဲ။ Token တိုင်းက ကိုယ့်မှာ ဒီလို သတင်းရှိတယ် လို့ ကြော်ငြာထားတာ ဖြစ်ပါတယ်။
+      [[mark:pt-v]] တတိယတစ်ခုက Value ပါ၊ စာအုပ်ထဲက တကယ့် အကြောင်းအရာ ဖြစ်ပြီး၊ ရွေးခံရတဲ့ အလေးချိန်အတိုင်း ပေါင်းစပ်ယူမယ့် သတင်းပါ။
+      [[mark:pt-warn]] ဒါပေမဲ့ ဒီစာကြည့်တိုက် ဥပမာမှာ လူတော်တော်များများ အထင်လွဲတတ်တဲ့ အချက် နှစ်ခု ရှိပါတယ်နော်။ စာကြည့်တိုက်မှာ စာအုပ် တစ်အုပ်တည်း ရွေးယူပေမဲ့၊ attention ကတော့ token အားလုံးရဲ့ value တွေကို အမှတ်များရင် များများ၊ နည်းရင် နည်းနည်း အချိုးကျ ရောယူတာပါ။ ပြီးတော့ Query၊ Key၊ Value တွေကို လူက ရေးကပ်ထားတာ မဟုတ်ပါဘူး၊ token တိုင်းရဲ့ vector ကို training က သင်ထားတဲ့ matrix သုံးခုနဲ့ မြှောက်ပြီး သူ့ဘာသာ ထုတ်ယူတာ ဖြစ်ပါတယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၂၅
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=25
+    actions:
+      - id: show-qkv
+        type: slide.show
+        at: { scene: start }
+        slideId: qkv-cards
+      - id: point-q
+        type: slide.point
+        at: { mark: pt-q }
+        target: { x: 0.20, y: 0.37 }
+      - id: point-k
+        type: slide.point
+        at: { mark: pt-k }
+        target: { x: 0.20, y: 0.57 }
+      - id: point-v
+        type: slide.point
+        at: { mark: pt-v }
+        target: { x: 0.20, y: 0.76 }
+      - id: point-warn
+        type: slide.point
+        at: { mark: pt-warn }
+        target: { x: 0.25, y: 0.91 }
+
+  - id: board-math
+    chapter: အမှတ်ကနေ အလေးချိန်နဲ့ ရလဒ်ဆီ
+    narration: |-
+      ကဲ၊ သဘောတရား မြင်သွားပြီဆိုတော့ ဂဏန်းသေးသေးလေးတွေနဲ့ whiteboard ပေါ်မှာ အတူတူ လိုက်တွက်ကြည့်ရအောင်။
+      [[mark:wb-scores]] ပထမအဆင့်မှာ သူ ရဲ့ query ကို ရှေ့က စကားလုံး သုံးလုံးရဲ့ key တွေနဲ့ dot product တွက်ပါတယ်။ ကြောင်လေးနဲ့က အမှတ် ၄၊ ငါးနဲ့က သုည၊ စားနဲ့က ၂ ရပါတယ်။ ကိုက်ညီလေ အမှတ်များလေပေါ့။
+      [[mark:wb-scale]] ဒုတိယအဆင့်က အရေးကြီးပါတယ်နော်။ Key ထဲက ကိန်းအရေအတွက် များလာရင် ဒီအမှတ်တွေက အရမ်း ကြီးသွားတတ်လို့၊ softmax မဖြတ်ခင် ကိန်း ၄ လုံးရဲ့ square root ဖြစ်တဲ့ ၂ နဲ့ အရင် စားပြီး ချိန်ညှိပေးရပါတယ်။ အဲဒီတော့ အမှတ်တွေက ၂၊ သုည၊ ၁ ဖြစ်သွားပြီ။
+      [[mark:wb-softmax]] တတိယအဆင့်မှာ အဲဒီ ၂၊ သုည၊ ၁ ကို softmax ဖြတ်လိုက်တော့ စုစုပေါင်း တစ်ရာ ရာခိုင်နှုန်း ပြည့်တဲ့ attention weight တွေ ရလာပါတယ်။ ကြောင်လေးက ၆၆ ဒသမ ၅ ရာခိုင်နှုန်း၊ ငါးက ၉ ရာခိုင်နှုန်း၊ စားက ၂၄ ဒသမ ၅ ရာခိုင်နှုန်းပါ။
+      [[mark:wb-blend]] နောက်ဆုံး အဆင့်မှာမှ token တစ်ခုချင်းစီရဲ့ value vector တွေဖြစ်တဲ့ ကြောင်လေး တစ် သုည၊ ငါး သုည တစ်၊ စား တစ် တစ် တို့ကို အဲဒီ ရာခိုင်နှုန်းတွေနဲ့ မြှောက်ပြီး အကုန် ပေါင်းလိုက်တာပါ။ ရလာတဲ့ သုည ဒသမ ၉၁ နဲ့ သုည ဒသမ ၃၃၅ ကို ကြည့်လိုက်ပါ၊ ကြောင်လေးရဲ့ တစ် သုည ဘက်ကို အများဆုံး ယိမ်းနေပြီး စားတဲ့ လုပ်ရပ်လေးပါ ရောပါလာတာမို့၊ အခု သူ ဆိုတဲ့ vector အသစ်က ကြောင်လေးကို အဓိက ညွှန်းနေပြီဆိုတာ နားလည်သွားပါပြီ။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၂၆
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=26
     actions:
-      - id: p26-1
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-        zoom: 2.12
-        x: 0.5
-        y: 0
-      - id: p26-2
-        type: pdf.show
-        at:
-          mark: p26-2
-        page: 2
-        zoom: 2.3
-        x: 0.5
-        y: 0.33
-      - id: p26-3
-        type: pdf.show
-        at:
-          mark: p26-3
-        page: 2
-        zoom: 2.12
-        x: 0.5
-        y: 0.96
-  - id: page-27
-    chapter: ရှေ့ကိုပိတ်ပြီး ဘက်စုံကြည့်မယ်
+      - id: close-qkv
+        type: slide.close
+        at: { scene: start }
+      - id: open-board
+        type: whiteboard.apply
+        at: { scene: start }
+        open: true
+        clear: true
+        upsertIds: [a-title]
+      - id: draw-scores
+        type: whiteboard.apply
+        at: { mark: wb-scores }
+        upsertIds: [b1-box, b1-txt, s1-num]
+        drawMs: 1200
+      - id: draw-scale
+        type: whiteboard.apply
+        at: { mark: wb-scale }
+        upsertIds: [arr1, b2-box, b2-txt, s2-num]
+        drawMs: 1500
+      - id: draw-softmax
+        type: whiteboard.apply
+        at: { mark: wb-softmax }
+        upsertIds: [arr2, b3-box, b3-txt, s3-num]
+        drawMs: 1500
+      - id: draw-blend
+        type: whiteboard.apply
+        at: { mark: wb-blend }
+        upsertIds: [arr3, b4-box, b4-txt, s4-box, s4-txt, s4-under]
+        drawMs: 2100
+      - id: point-result
+        type: whiteboard.point
+        at: { afterAction: draw-blend }
+        target: { assetId: s4-box }
+
+  - id: book-mask-heads
+    chapter: Causal mask နဲ့ Multi-head attention
     narration: |-
-      မမြင်စေချင်တဲ့ နေရာကို softmax မတိုင်ခင် အနုတ်အနန္တ ထားလိုက်ရင် အလေးချိန် သုည ဖြစ်တယ်။ ဒါက causal mask ပါ။ အမှတ်ကို သုညပဲထားရင် ထပ်ညွှန်းတွက်ပြီး ၁ ဖြစ်သွားမယ်ဆိုတာ သတိထားပါ။
-      [[mark:p27-2]] ဘေးချင်းယှဉ်ထားတဲ့ လမ်းကြောင်းတွေက head တွေပါ။ တစ်ခုစီမှာ ကိုယ်ပိုင် matrix တွေနဲ့ ဆက်စပ်ပုံအမျိုးမျိုး သင်ယူနိုင်တယ်။ တစ်ခုကို ကိန်း ၆၄ လုံးနဲ့ ၁၂ ခု ဆက်ရင် ၇၆၈ လုံး ရတယ်။ အဲဒါတွေကို နောက်ဆုံး matrix နဲ့ ရောပေးတယ်။
-      [[mark:p27-3]] စာအရှည် နှစ်ဆတိုးရင် အတွဲလိုက် အမှတ်ဇယားက လေးဆဖြစ်မယ်။ အခုတော့ အောက်က မေးခွန်းအတိုင်း အမှတ်ကို ၂ နဲ့ မစားရင် ဘာဖြစ်မလဲ စမ်းမယ်။
+      အခု စာအုပ် စာမျက်နှာ ၂၆ အောက်ပိုင်းက ပုံ ၁၁ ဒသမ ၂ ကို ခဏ ဖွင့်ကြည့်ရအောင်။ ဘယ်ဘက်ပုံမှာ စောစောက ကြောင်လေး ဝါကျတစ်ခုတည်းကိုပဲ အဆုံးထိ ဆက်ထားပြီး၊ သူ ကနေ ကြောင်လေးဆီ သွားတဲ့ အပြာရောင်မျဉ်းက အထူဆုံး ဖြစ်နေတာ တွေ့ရပါမယ်။ ဝါကျတစ်ခုထဲက token တွေ အချင်းချင်း ပြန်ကြည့်တာကို self-attention လို့ ခေါ်ပါတယ်။
+      [[mark:causal-mask]] ညာဘက်က ဇယားမှာတော့ အပေါ်ညာထောင့် အကွက်တွေကို ခဲရောင်နဲ့ ပိတ်ထားတာ သတိထားမိလား။ GPT နဲ့ Llama လို စာထုတ်တဲ့ model တွေမှာ နောက်က token ဟာ ခန့်မှန်းရမယ့် အဖြေ ဖြစ်နေလို့ ကြိုမြင်ခွင့် မပေးရပါဘူး။ ဒါကြောင့် softmax မတိုင်ခင် အဲဒီနေရာတွေကို အနုတ် အနန္တ ထားပစ်လိုက်တော့ weight က သုည ဖြစ်သွားပါတယ်။ သုညပဲ ထားမိရင် softmax ထဲမှာ အလေးချိန် ဝင်သွားမှာမို့ အနုတ် အနန္တ သုံးရတာပါ။ ဒါကို causal mask လို့ ခေါ်ပါတယ်။
+      [[mark:show-heads]] ပြီးတော့ စာမျက်နှာ ၂၇ ကို ကြည့်လိုက်ပါ။ ဝါကျတစ်ကြောင်းမှာ ဆက်စပ်မှုက တစ်မျိုးတည်း မဟုတ်ပါဘူး၊ နာမ်စား ဘယ်သူ့ကို ညွှန်းလဲ ကြည့်တာရှိမယ်၊ ကပ်လျက် token ကို ကြည့်တာရှိမယ်၊ ကြိယာနဲ့ ကံကို တွဲကြည့်တာ ရှိမယ်။ ဒါကြောင့် head တစ်ခုတည်းအစား ကိုယ်ပိုင် Query Key Value တွေ ပါတဲ့ head အများကြီးကို တစ်ပြိုင်နက် တွက်ပြီး ပြန်ပေါင်းတဲ့ multi-head attention ကို သုံးကြပါတယ်။
+      [[mark:n-squared]] ပြီးတော့ token တစ်လုံးချင်းစီ အချင်းချင်း ကြည့်ရတာမို့ စာအရှည် နှစ်ဆ တိုးလာတိုင်း တွက်ရမယ့် အတွဲပေါင်းက လေးဆအထိ ခုန်တက်သွားတယ်ဆိုတာလည်း မှတ်ထားပါနော်။ နောက်ပိုင်း context window နဲ့ KV cache အကြောင်းက ဒီကနေ ဆင်းသက်လာမှာပါ။
     sources:
-      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၂၇
-        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=27
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၂၆–၂၇
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=26
     actions:
-      - id: p27-1
+      - id: close-board
+        type: whiteboard.apply
+        at: { scene: start }
+        open: false
+      - id: show-p26
         type: pdf.show
-        at:
-          scene: start
-        page: 3
-        zoom: 2.12
+        at: { scene: start }
+        page: 2
+        zoom: 2.0
         x: 0.5
-        y: 0
-      - id: p27-2
+        y: 0.92
+      - id: show-p27
         type: pdf.show
-        at:
-          mark: p27-2
+        at: { mark: show-heads }
         page: 3
-        zoom: 2.12
+        zoom: 2.0
         x: 0.5
-        y: 0.33
-      - id: p27-3
-        type: pdf.show
-        at:
-          mark: p27-3
-        page: 3
-        zoom: 2.12
-        x: 0.5
-        y: 0.83
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
+        y: 0.36
+
+  - id: code-run1
+    chapter: Python နဲ့ ကိုယ်တိုင် တွက်ကြည့်မယ်
     narration: |-
-      အခု သုံးလုံးကိုပဲ ကြည့်တဲ့ head တစ်ခု ရေးထားတယ်။
-      [[mark:focus]] အမှတ်တွေကို အရင်စားပြီးမှ ထပ်ညွှန်းတွက်မယ်။ လက်နဲ့ပေါင်းထားတဲ့ တိုင်နှစ်တိုင်နဲ့ ကိုက်မလား။
-      [[mark:run]] တိုင်လိုက်ပေါင်းပြီး ရလဒ်ကို ကြည့်မယ်။
-      [[mark:result]] သုည ဒသမ ၉၁ နဲ့ သုည ဒသမ ၃၃၅ ပါ။ အမှတ်အများဆုံး တစ်ခုတည်းကို ယူခဲ့ရင် ၁ နဲ့ သုညပဲ ရမှာပါ။
+      ကဲ၊ ခုနက whiteboard ပေါ်မှာ လက်နဲ့ တွက်ပြခဲ့တာတွေကို Python ထဲမှာ တကယ် run ကြည့်ကြရအောင်။ ဒီမှာ ကြောင်လေး၊ ငါး၊ စား ဆိုတဲ့ token သုံးခုရဲ့ key နဲ့ value တွေကို နာမည်နဲ့တကွ ထည့်ထားပါတယ်။
+      [[mark:sel-scale]] ဒီကြောင်းကို ကြည့်ပါ၊ dot product အမှတ်တွေကို scale ၂ နဲ့ အရင်စားပြီးမှ softmax တွက်ထားတာပါ။ စောစောက တွက်ခဲ့တဲ့ ဂဏန်းတွေနဲ့ တကယ် ကိုက်မကိုက် ကြည့်ရအောင်။
+      [[mark:run-1]] Run နှိပ်ပြီး အဆင့်သုံးဆင့်လုံးရဲ့ ရလဒ်ကို စစ်ကြည့်မယ်။
+      [[mark:pt-scores]] ပထမကြောင်းမှာ dot product အမှတ် ၄၊ သုည၊ ၂ ထွက်လာပါတယ်။
+      [[mark:pt-weights]] ဒုတိယကြောင်းမှာ ကြောင်လေးက ၆၆ ဒသမ ၅ ရာခိုင်နှုန်း၊ ငါးက ၉ ရာခိုင်နှုန်း၊ စားက ၂၄ ဒသမ ၅ ရာခိုင်နှုန်းနဲ့ ကွက်တိ ကိုက်နေပြီနော်။
+      [[mark:pt-context]] နောက်ဆုံးကြောင်းမှာတော့ value တွေကို အချိုးကျ ရောထားတဲ့ သုည ဒသမ ၉၁ နဲ့ သုည ဒသမ ၃၃၅ ရလာပါတယ်။ အမှတ်အများဆုံး ကြောင်လေး တစ်ခုတည်းကိုပဲ ဖြတ်ယူခဲ့ရင် တစ် နဲ့ သုည ပဲ ရမှာ ဖြစ်ပေမဲ့၊ အခုလို ရောယူလိုက်တော့ စားတယ် ဆိုတဲ့ သတင်းလေးပါ ပါလာတာ တွေ့ရပါမယ်။
     sources:
-      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၂၅–၂၇
-        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=25
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၂၆
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=26
     actions:
-      - id: close
+      - id: close-pdf
         type: pdf.close
-        at:
-          scene: start
-      - id: focus
+        at: { scene: start }
+      - id: sel-scale
         type: editor.select
-        at:
-          mark: focus
+        at: { mark: sel-scale }
         target:
           file: main.py
           text: exp(s / scale)
       - id: run
         type: runtime.run
-        at:
-          mark: run
+        at: { mark: run-1 }
         timeoutMs: 15000
-      - id: verify
+      - id: verify-run-1
         type: expect.output
-        at:
-          afterAction: run
-        contains: context [0.91, 0.335]
-      - id: result
+        at: { afterAction: run }
+        contains: "context [0.91, 0.335]"
+      - id: pt-scores
         type: console.point
-        at:
-          mark: result
-        target:
-          text: context [0.91, 0.335]
-  - id: practice
-    chapter: ကိုယ်တိုင် ပြောင်းစမ်းပါ
+        at: { mark: pt-scores }
+        target: { text: "scores [4, 0, 2]" }
+      - id: pt-weights
+        type: console.point
+        at: { mark: pt-weights }
+        target: { text: "weights {'ကြောင်လေး': 0.665" }
+      - id: pt-context
+        type: console.point
+        at: { mark: pt-context }
+        target: { text: "context [0.91, 0.335]" }
+
+  - id: code-scale-experiment
+    chapter: ၂ နဲ့ မစားဘဲ ထားရင် ဘာဖြစ်မလဲ
     narration: |-
-      ခဏရပ်ပြီး စားကိန်း ၂ ကို ၁ လို့ ပြင်ပါ။ ကြောင်လေးရဲ့ အလေးချိန် ဘယ်လောက် တက်လာမလဲ။
-      [[mark:answer]] ၈၆ ဒသမ ၇ ရာခိုင်နှုန်းလောက် ဖြစ်မယ်။ Query နဲ့ key က ဘယ်သူ့ကို ဘယ်လောက် အလေးပေးမလဲ ဆုံးဖြတ်ပြီး value တွေကို အဲဒီအတိုင်း ရောပေးတာပါ။
+      အခု စာအုပ် စာမျက်နှာ ၂၇ မှာ မေးထားတဲ့ စိတ်ဝင်စားစရာ မေးခွန်းကို လက်တွေ့ စမ်းကြည့်ရအောင်။ ခုနက ၂ နဲ့ မစားဘဲ အမှတ် ၄၊ သုည၊ ၂ ကို တိုက်ရိုက် softmax ဖြတ်လိုက်ရင် ကြောင်လေးရဲ့ အလေးချိန် ၆၆ ဒသမ ၅ ရာခိုင်နှုန်းကနေ ဘယ်လောက်အထိ ခုန်တက်သွားမယ် ထင်သလဲ။
+      [[mark:type-scale]] scale ကို ၁ လို့ ပြောင်းထည့်ကြည့်ရအောင်။ ဒီလိုဆိုရင် အမှတ် ၄၊ သုည၊ ၂ ကို ဘာနဲ့မှ မစားဘဲ တိုက်ရိုက် softmax ဖြတ်သွားတော့မှာပါ။
+      [[mark:run-2]] Run နှိပ်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
+      [[mark:pt-w2]] တွေ့လား၊ ကြောင်လေးက ၈၆ ဒသမ ၇ ရာခိုင်နှုန်းအထိ ခုန်တက်သွားပြီး၊ ငါးက ၁ ဒသမ ၆ ရာခိုင်နှုန်းပဲ ကျန်တော့ပါတယ်။
+      [[mark:pt-c2]] ရလဒ် context vector လည်း တစ် နဲ့ သုည ဘက်ကို အရမ်း ကပ်သွားပြီး တခြား စကားလုံးတွေရဲ့ သတင်း ပျောက်လုနီးပါး ဖြစ်သွားပြီနော်။ ဒါကြောင့် dimension ကြီးလာတဲ့ တကယ့် model တွေမှာ square root နဲ့ မစားရင် attention က တစ်နေရာတည်းမှာ စုပုံသွားပြီး သင်ယူရ ခက်သွားတတ်တာ ဖြစ်ပါတယ်။
     sources:
-      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၂၅–၂၇
-        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=25
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၂၇
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=27
     actions:
-      - id: expand
+      - id: collapse-for-scale
         type: runtime.collapseDock
-        at:
-          scene: start
-      - id: change
-        type: editor.select
-        at:
-          afterAction: expand
+        at: { scene: start }
+      - id: type-scale
+        type: editor.type
+        at: { mark: type-scale }
         target:
           file: main.py
-          text: scale = 2
+          after: "scale = 2\n"
+        text: "scale = 1\n"
+        cadence: fast-explainer
+      - id: verify-scale-edit
+        type: expect.file
+        at: { afterAction: type-scale }
+        path: main.py
+        contains: "scale = 1"
+      - id: rerun
+        type: runtime.run
+        at: { mark: run-2 }
+        timeoutMs: 15000
+      - id: verify-run-2
+        type: expect.output
+        at: { afterAction: rerun }
+        contains: "context [0.984, 0.133]"
+      - id: pt-w2
+        type: console.point
+        at: { mark: pt-w2 }
+        target: { text: "weights {'ကြောင်လေး': 0.867" }
+      - id: pt-c2
+        type: console.point
+        at: { mark: pt-c2 }
+        target: { text: "context [0.984, 0.133]" }
+
+  - id: handover-recap
+    chapter: ကိုယ်တိုင် စမ်းကြည့်ပြီး ပြန်ချုပ်မယ်
+    narration: |-
+      ကဲ၊ အခုတော့ ကိုယ်တိုင် တစ်ခု ပြောင်းစမ်းကြည့်ဖို့ အလှည့် ရောက်ပါပြီ။
+      [[mark:sel-q]] သင်ခန်းစာကို ခဏရပ်ပြီး ဒီ query ဖြစ်တဲ့ နှစ်၊ သုည၊ နှစ်၊ သုည နေရာမှာ သုည၊ နှစ်၊ သုည၊ နှစ် လို့ ပြောင်းပြီး Run နှိပ်ကြည့်ပါ။ ဒီတစ်ခါ သူ က ကြောင်လေးအစား ဘယ်စကားလုံးကို အလေးအပေးဆုံး ဖြစ်သွားမလဲ၊ context vector ဘယ်လို ပြောင်းသွားမလဲ ကိုယ်တိုင် ကြည့်ကြည့်ပါနော်။
+      [[mark:show-recap]] ပြန်ချုပ်ရရင်၊ attention ဆိုတာ query နဲ့ key ကို တိုက်ပြီး ဘယ်စကားလုံးကို ဘယ်လောက် အလေးပေးမလဲ ဆုံးဖြတ်ကာ၊ value တွေကို အဲဒီ အချိုးအတိုင်း ရောယူပေးတဲ့ ယန္တရား ဖြစ်ပါတယ်။
+      [[mark:pt-next]] အခု token၊ embedding နဲ့ attention ဆိုတဲ့ အစိတ်အပိုင်းတွေ စုံသွားပြီဆိုတော့၊ နောက်သင်ခန်းစာမှာ ဒါတွေအားလုံးကို ဘယ်လို ဆက်ပြီး Transformer block တစ်လွှာ ဖြစ်လာသလဲဆိုတာ ဖွင့်ကြည့်ကြပါမယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၂၅–၂၇
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=27
+    actions:
+      - id: sel-q
+        type: editor.select
+        at: { mark: sel-q }
+        target:
+          file: main.py
+          text: "q = [2, 0, 2, 0]"
+      - id: show-recap
+        type: slide.show
+        at: { mark: show-recap }
+        slideId: recap
+      - id: pt-takeaway
+        type: slide.point
+        at: { mark: show-recap, offsetMs: 700 }
+        target: { x: 0.45, y: 0.57 }
+      - id: pt-next
+        type: slide.point
+        at: { mark: pt-next }
+        target: { x: 0.25, y: 0.80 }
 checks:
   - type: timing.p95Ms
     max: 300

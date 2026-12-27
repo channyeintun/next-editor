@@ -18,6 +18,246 @@ lesson:
         messages = ["ထီပေါက်ပြီ", "ဆုရပြီ"]
         for text in messages:
             print(text, is_spam(text))
+  slides:
+    - id: opening
+      contentType: html
+      name: စာတစ်စောင်ကို spam လို့ ဘယ်သူက ခွဲပေးလဲ
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:9vh;left:8vw;font:700 1.6vw system-ui,sans-serif;letter-spacing:.12em;color:#79f3c4}.title{position:absolute;top:21vh;left:8vw;width:84vw;font-size:4.1vw;line-height:1.6;font-weight:800}.sub{position:absolute;top:41vh;left:8vw;width:84vw;font-size:2vw;line-height:1.6;color:#cbd8f7}.card{position:absolute;top:56vh;height:22vh;width:39vw;border-radius:1.4vw;padding:2.4vh 2.4vw;border:.22vw solid}.c1{left:8vw;background:#162d68;border-color:#79f3c4}.c2{left:53vw;background:#1b2c5c;border-color:#ffda49}.ch{font:800 2.2vw system-ui,sans-serif;margin-bottom:1.2vh}.c1 .ch{color:#79f3c4}.c2 .ch{color:#ffda49}.cb{font-size:1.85vw;line-height:1.55;color:#f4f7ff}.foot{position:absolute;bottom:7vh;left:8vw;font:600 1.35vw system-ui,sans-serif;letter-spacing:.08em;color:#9eb3e3}</style><main class="sd"><div class="tag">AI A SHALLOW DIVE &nbsp;·&nbsp; LESSON 01</div><div class="title">စာတစ်စောင်ကို spam လို့<br>ဘယ်သူက ခွဲပေးလိုက်တာလဲ</div><div class="sub">Script run တတ်ရုံမဟုတ်ဘဲ အထဲမှာ ဘာဖြစ်နေလဲ နားလည်အောင် စ ကြည့်ကြမယ်</div><div class="card c1"><div class="ch">Rule-based</div><div class="cb">လူက စည်းမျဉ်းတွေ ကိုယ်တိုင် ရေးပေးတယ်</div></div><div class="card c2"><div class="ch">Machine Learning</div><div class="cb">ဥပမာတွေကနေ စက်က ကိုယ်တိုင် သင်ယူတယ်</div></div><div class="foot">INTRODUCTION TO AI — A SHALLOW DIVE &nbsp;/&nbsp; CHAPTER 01</div></main>'
+    - id: ai-landscape
+      contentType: html
+      name: AI တိုင်းမှာ တူတဲ့အချက်နဲ့ သတိထားစရာ
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:7vh;left:8vw;font:700 1.5vw system-ui,sans-serif;letter-spacing:.12em;color:#79f3c4}.title{position:absolute;top:13vh;left:8vw;width:84vw;font-size:3.2vw;font-weight:800;line-height:1.45}.row{position:absolute;left:8vw;width:84vw;height:18vh;border-radius:1.2vw;padding:2.2vh 2.5vw;background:#162b61;border-left:.6vw solid}.r1{top:27vh;border-color:#79f3c4}.r2{top:49vh;border-color:#ffda49}.r3{top:71vh;border-color:#ff7b72}.rh{font:800 2vw system-ui,"Noto Sans Myanmar",sans-serif;margin-bottom:1vh}.r1 .rh{color:#79f3c4}.r2 .rh{color:#ffda49}.r3 .rh{color:#ff9b94}.rb{font-size:1.75vw;line-height:1.5;color:#eef3ff}</style><main class="sd"><div class="tag">CHAPTER 01 &nbsp;·&nbsp; BIG PICTURE</div><div class="title">AI တိုင်းမှာ တူတဲ့အချက်နဲ့ သတိထားစရာ</div><div class="row r1"><div class="rh">Input → Output ခန့်မှန်းချက်</div><div class="rb">Spam စစ်တာ · ASR အသံကနေ စာ · TTS စာကနေ အသံ · ChatGPT စာဆက်ရေးတာ</div></div><div class="row r2"><div class="rh">Narrow AI vs AGI</div><div class="rb">အခုသုံးနေတာတွေက အလုပ်တစ်မျိုးစီ ကျွမ်းကျင်တဲ့ Narrow AI · AGI က ရည်မှန်းချက်အဆင့်</div></div><div class="row r3"><div class="rh">Hallucination ဘာလို့ ဖြစ်တတ်သလဲ</div><div class="rb">အမှန်တရားကို သိလို့မဟုတ် — သင်ခဲ့တဲ့ data အရ ဖြစ်နိုင်ခြေ အများဆုံးကို ခန့်မှန်းတာ</div></div></main>'
+    - id: recap
+      contentType: html
+      name: ပြန်ချုပ်ရရင်
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Myanmar","Myanmar Sangam MN",system-ui,sans-serif}.tag{position:absolute;top:11vh;left:8vw;font:700 1.6vw system-ui,sans-serif;letter-spacing:.12em;color:#ffda49}.box{position:absolute;top:24vh;left:8vw;width:84vw;height:36vh;border-radius:1.6vw;background:#162b61;border:.22vw solid #ffda49;padding:4.5vh 3.5vw;display:flex;flex-direction:column;justify-content:center;gap:2.5vh}.line{font-size:2.7vw;line-height:1.6;font-weight:700}.a{color:#79f3c4}.b{color:#ffda49}.next{position:absolute;top:69vh;left:8vw;width:84vw;padding:2.6vh 2.8vw;border-radius:1.2vw;background:#122554;border:.16vw solid #3c5ba9;font-size:1.85vw;line-height:1.55;color:#d6e2ff}.nl{color:#79f3c4;font-weight:800;margin-right:1vw}</style><main class="sd"><div class="tag">LESSON 01 &nbsp;·&nbsp; TAKEAWAY</div><div class="box"><div class="line"><span class="a">Rule-based</span> — စည်းမျဉ်းကို လူက ကိုယ်တိုင် ရေးပေးတယ်</div><div class="line"><span class="b">Machine Learning</span> — ဥပမာတွေကနေ စက်က Model ကို သင်ယူတယ်</div></div><div class="next"><span class="nl">NEXT 02</span>စိတ်ကူးဟောင်းတွေ ဘာလို့ အခုမှ အလုပ်ဖြစ်လာသလဲ — AI သမိုင်းထဲက အပြောင်းအလဲ</div></main>'
+  whiteboardAssets:
+    - {
+        id: w-title,
+        kind: text,
+        x: 270,
+        y: 158,
+        width: 800,
+        height: 48,
+        text: "Rule-based vs Machine Learning",
+        strokeColor: "#1e1e1e",
+        fontSize: 36,
+      }
+    - {
+        id: t-hdr,
+        kind: text,
+        x: 270,
+        y: 222,
+        width: 640,
+        height: 36,
+        text: "1. Rule-based · လူက စည်းမျဉ်းရေး",
+        strokeColor: "#1971c2",
+        fontSize: 28,
+      }
+    - {
+        id: t-in-box,
+        kind: rectangle,
+        x: 270,
+        y: 268,
+        width: 220,
+        height: 84,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: t-in-txt,
+        kind: text,
+        x: 270,
+        y: 292,
+        width: 220,
+        height: 36,
+        align: center,
+        text: "Rules + Data",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: t-arr1,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 498,
+        y: 292,
+        width: 64,
+        height: 36,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: t-mid-box,
+        kind: rectangle,
+        x: 570,
+        y: 268,
+        width: 210,
+        height: 84,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: t-mid-txt,
+        kind: text,
+        x: 570,
+        y: 292,
+        width: 210,
+        height: 36,
+        align: center,
+        text: "Program",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: t-arr2,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 788,
+        y: 292,
+        width: 64,
+        height: 36,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: t-out-box,
+        kind: rectangle,
+        x: 860,
+        y: 268,
+        width: 210,
+        height: 84,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: t-out-txt,
+        kind: text,
+        x: 860,
+        y: 292,
+        width: 210,
+        height: 36,
+        align: center,
+        text: "Answers",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: m-hdr,
+        kind: text,
+        x: 270,
+        y: 396,
+        width: 660,
+        height: 36,
+        text: "2. Machine Learning · ဥပမာကနေ သင်",
+        strokeColor: "#2f9e44",
+        fontSize: 28,
+      }
+    - {
+        id: m-in-box,
+        kind: rectangle,
+        x: 270,
+        y: 442,
+        width: 240,
+        height: 84,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: m-in-txt,
+        kind: text,
+        x: 270,
+        y: 466,
+        width: 240,
+        height: 36,
+        align: center,
+        text: "Data + Answers",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: m-arr1,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 518,
+        y: 466,
+        width: 52,
+        height: 36,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: m-mid-box,
+        kind: rectangle,
+        x: 578,
+        y: 442,
+        width: 202,
+        height: 84,
+        rounded: true,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: m-mid-txt,
+        kind: text,
+        x: 578,
+        y: 466,
+        width: 202,
+        height: 36,
+        align: center,
+        text: "Training",
+        strokeColor: "#1e1e1e",
+        fontSize: 28,
+      }
+    - {
+        id: m-arr2,
+        kind: freedraw,
+        stroke: arrow-right,
+        x: 788,
+        y: 466,
+        width: 52,
+        height: 36,
+        strokeColor: "#2f9e44",
+      }
+    - {
+        id: m-out-box,
+        kind: rectangle,
+        x: 848,
+        y: 442,
+        width: 222,
+        height: 84,
+        rounded: true,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: m-out-txt,
+        kind: text,
+        x: 848,
+        y: 466,
+        width: 222,
+        height: 36,
+        align: center,
+        text: "Model",
+        strokeColor: "#f08c00",
+        fontSize: 28,
+      }
+    - {
+        id: m-underline,
+        kind: freedraw,
+        stroke: double-underline,
+        x: 864,
+        y: 534,
+        width: 190,
+        height: 14,
+        strokeColor: "#f08c00",
+      }
+    - {
+        id: m-note,
+        kind: text,
+        x: 270,
+        y: 572,
+        width: 800,
+        height: 36,
+        text: "Model = data ကနေ သင်ထားတဲ့ weight ဂဏန်းတွေ",
+        strokeColor: "#f08c00",
+        fontSize: 28,
+      }
   pdf:
     asset: Introduction-to-AI-A-Shallow-Dive-MM.pdf
     sha256: 5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c
@@ -46,211 +286,243 @@ runtime:
           ဆုရပြီ False
           ထီပေါက်တာ မဟုတ်ပါ True
 scenes:
-  - id: page-1
-    chapter: စာသားကနေ ဂဏန်းတွေဆီ
+  - id: hook
+    chapter: စာတစ်စောင်ကို spam လို့ ဘယ်သူက ခွဲပေးလဲ
     narration: |-
-      ဖုန်းထဲ ဝင်လာတဲ့ စာတစ်စောင်ကို မဖတ်ရသေးခင်မှာပဲ spam အကွက်ထဲ ရောက်နေတာ တွေ့ဖူးလား။ ဘယ်သူက ခွဲပေးလိုက်တာလဲ။
-      [[mark:p1-2]] မျက်နှာဖုံးက ရေအောက်ကို လိုက်ကြည့်ရအောင်။ အစက်လေးတွေမှာ ကိန်းတွေရှိတယ်။ ကိန်းတွေကို စုလိုက်တော့ မြားနဲ့ပြလို့ရတဲ့ vector ဖြစ်လာတယ်။ အဲဒီကနေ network ကို ဖြတ်ပြီး စာပြန်ထွက်လာတဲ့အထိ တစ်ဆင့်ချင်း လိုက်ကြမယ်။
+      ဖုန်းထဲ ဝင်လာတဲ့ စာတစ်စောင်ကို မဖတ်ရသေးခင်မှာပဲ spam အကွက်ထဲ ရောက်နေတာ တွေ့ဖူးတယ်မဟုတ်လား။ ဘယ်သူက ခွဲပေးလိုက်တာလဲ။ ဒီသင်တန်းက script တစ်ခုကို copy ကူးပြီး run တတ်ရုံတင် မဟုတ်ဘဲ၊ အထဲမှာ တကယ် ဘာတွေ ဖြစ်နေလဲဆိုတာ နားလည်အောင် အတူတူ လေ့လာသွားမှာပါ။ မြေပုံ မကြည့်ဘဲ သူများညွှန်တဲ့အတိုင်း ကားမောင်းရင် လမ်းမှန်နေသရွေ့ အဆင်ပြေပေမဲ့၊ လမ်းပိတ်တာနဲ့ ဘယ်ကွေ့ရမှန်း မသိတော့ဘူးလေ။
+      [[mark:pt-rule]] အဲဒီတော့ ဒီနေ့ ပထမဆုံး သင်ခန်းစာမှာ spam ခွဲတဲ့ ဥပမာလေးနဲ့ပဲ အခြေခံ အကျဆုံး ခြားနားချက်ကို စ ကြည့်ကြရအောင်။ ပထမနည်းက လူက စည်းမျဉ်းတွေ ကိုယ်တိုင် ရေးပေးတဲ့ rule-based နည်းပါ။
+      [[mark:pt-ml]] ဒုတိယနည်းကတော့ ဥပမာတွေကနေ စက်က ကိုယ်တိုင် ပုံစံရှာပြီး သင်ယူတဲ့ machine learning နည်း ဖြစ်ပါတယ်။
     sources:
-      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁
-        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=1
-      - title: Aung Zay Thant · စာရေးသူ
-        url: https://huggingface.co/aungzaythant
-    actions:
-      - id: p1-1
-        type: pdf.show
-        at:
-          scene: start
-        page: 1
-        zoom: 1.75
-        x: 0.5
-        y: 0
-      - id: p1-2
-        type: pdf.show
-        at:
-          mark: p1-2
-        page: 1
-        zoom: 1.92
-        x: 0.5
-        y: 1
-  - id: page-2
-    narration: လေ့ကျင့်နေရင်း loss ကျလာရင် ဝမ်းသာရမလား။ စာဟောင်းတွေကို အလွတ်ကျက်မိတာလည်း ဖြစ်နိုင်တယ်။ တကယ်ခွဲတတ်သလား သိချင်ရင် မမြင်ဖူးသေးတဲ့ စာအသစ်တွေနဲ့ စစ်ကြည့်ရမယ်။ အရင်ဆုံး လူက ရေးပေးတဲ့ စည်းမျဉ်းတစ်ခုကို စာအသစ်နဲ့ စမ်းကြည့်ရအောင်။
-    sources:
-      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၂
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၂–၃
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=2
     actions:
-      - id: p2-1
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-        zoom: 1.85
-        x: 0.5
-        y: 0.26
-  - id: page-3
-    chapter: ဘယ်သူက စည်းမျဉ်းပေးသလဲ
+      - id: show-opening
+        type: slide.show
+        at: { scene: start }
+        slideId: opening
+      - id: point-rule
+        type: slide.point
+        at: { mark: pt-rule }
+        target: { x: 0.22, y: 0.74 }
+      - id: point-ml
+        type: slide.point
+        at: { mark: pt-ml }
+        target: { x: 0.68, y: 0.74 }
+
+  - id: what-is-ai
+    chapter: AI ဆိုတာ တကယ်တော့ ဘာလဲ
     narration: |-
-      မျက်နှာကို ခွဲမှတ်တာ၊ စကားသံကို စာပြောင်းတာလို လူ့ဉာဏ်သုံးရတဲ့ အလုပ်တွေ စက်နဲ့ လုပ်နိုင်အောင် ကြိုးစားတဲ့ နယ်ပယ်ကို AI လို့ ခေါ်တယ်။ လူလို ပြန်ဖြေနိုင်တာတစ်ခုတည်းနဲ့ လူလို ခံစားတတ်ကြောင်း သက်သေမပြနိုင်ဘူး။
-      [[mark:p3-2]] အနက်ရောင်အကွက်မှာ ထီပေါက်ဆိုတဲ့ စာလုံးပါရင် ပိတ်ဖို့ လူက ရေးထားတယ်။ ပို့တဲ့သူက ဆုရပြီလို့ ပြောင်းရေးလိုက်ရင် လွတ်သွားမယ်။ စည်းမျဉ်းအဟောင်းက သူ့ဘာသာ မပြောင်းဘူး။
-      [[mark:p3-3]] မြားနှစ်ကြောင်းကို ယှဉ်ကြည့်ပါ။ အပေါ်မှာ စည်းမျဉ်းနဲ့ စာပေးပြီး အဖြေယူတယ်။ အောက်မှာတော့ စာတွေနဲ့ မှန်ကန်တဲ့ အဖြေတွေကို တွဲပေးပြီး ပုံစံတူတာတွေ ရှာခိုင်းတယ်။ အဲဒီလို သင်ယူပြီးရလာတဲ့ model နဲ့ စာသစ်ကို ခွဲတာက machine learning နည်းတစ်မျိုးပါ။
+      အခန်း ၁ ကို တစ်ချက် ဖွင့်ကြည့်ရအောင်။ မျက်နှာကို ကြည့်ပြီး ဖုန်းဖွင့်ပေးတာ၊ စကားသံကို စာပြောင်းပေးတာ၊ spam ခွဲပေးတာလို ပုံမှန်ဆို လူ့ဉာဏ်သုံးရတဲ့ အလုပ်တွေကို စက်နဲ့ လုပ်နိုင်အောင် ကြိုးစားတဲ့ နယ်ပယ်ကို AI လို့ ခေါ်ပါတယ်။
+      [[mark:ch1-clarify]] ဒါပေမဲ့ သတိထားရမှာက AI လို့ ခေါ်တိုင်း စက်က လူလို တွေးနေတယ်၊ ခံစားနေတယ်လို့ ဆိုလိုတာ မဟုတ်ပါဘူး။ အတွင်းမှာတော့ ကိန်းဂဏန်းတွေကို အဆင့်ဆင့် တွက်ချက်နေတာပဲ ဖြစ်ပါတယ်။ ဒါဆို ရိုးရိုး program နဲ့ machine learning က ဘယ်လို ကွာသွားသလဲ၊ whiteboard ပေါ်မှာ နှစ်ခုကို ယှဉ်ဆွဲကြည့်ရအောင်။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=3
+      - title: Aung Zay Thant · စာရေးသူ
+        url: https://huggingface.co/aungzaythant
     actions:
-      - id: p3-1
+      - id: close-opening
+        type: slide.close
+        at: { scene: start }
+      - id: show-ch1
         type: pdf.show
-        at:
-          scene: start
+        at: { scene: start }
         page: 3
-        zoom: 2.12
+        zoom: 1.9
         x: 0.5
-        y: 0
-      - id: p3-2
-        type: pdf.show
-        at:
-          mark: p3-2
-        page: 3
-        zoom: 2.12
-        x: 0.5
-        y: 0.52
-      - id: p3-3
-        type: pdf.show
-        at:
-          mark: p3-3
-        page: 3
-        zoom: 2.12
-        x: 0.5
-        y: 1
-  - id: page-4
-    chapter: ဝင်လာတာနဲ့ ပြန်ထွက်တာ
+        y: 0.14
+
+  - id: board-compare
+    chapter: စည်းမျဉ်းရေးတာနဲ့ ဥပမာကနေ သင်တာ
     narration: |-
-      ဒီလို သင်ထားတဲ့ network ရဲ့ weight တွေကို safetensors ဖိုင်ထဲမှာ ကိန်းတွေအဖြစ် သိမ်းနိုင်တယ်။ အဲဒီကိန်းတွေကို ဘယ်လိုသုံးရမလဲဆိုတာ တည်ဆောက်ပုံက သတ်မှတ်တယ်။ ဇယားထဲက အသံကနေ စာထွက်တာက ASR ပါ။ ပြောင်းပြန် စာကနေ အသံထွက်တာက TTS ပါ။
-      [[mark:p4-2]] အလုပ်တစ်မျိုးမှာ ထူးချွန်တဲ့ narrow AI နဲ့ လူတစ်ယောက်လို အလုပ်အမျိုးမျိုးကို အခြေအနေအသစ်မှာပါ သင်ယူဖြေရှင်းနိုင်မယ့် AGI ဆိုတဲ့ ရည်မှန်းချက်ကို ခွဲထားပါ။ စာဆက်ရေးတာ ကျွမ်းကျင်ပေမဲ့ မသိတဲ့အချက်ကိုတောင် ယုံချင်စရာကောင်းအောင် ဖြည့်ရေးနိုင်တယ်။ အဲဒါကို hallucination လို့ ခေါ်တယ်။
+      ကဲ၊ whiteboard ပေါ်မှာ နည်းလမ်းနှစ်ခုကို ဘေးချင်းယှဉ်ပြီး ဆွဲကြည့်ရအောင်။
+      [[mark:draw-trad]] အရင်ဆုံး အပေါ်က အပြာရောင် လမ်းကြောင်းကို ကြည့်ပါ။ ရိုးရိုး software မှာတော့ ဘယ်လို ခွဲရမလဲဆိုတဲ့ စည်းမျဉ်းတွေကို လူက ကိုယ်တိုင် ရေးပေးရပါတယ်။ အဲဒီ စည်းမျဉ်းနဲ့ ဝင်လာတဲ့ စာကို program ထဲ ထည့်လိုက်မှ spam ဟုတ်မဟုတ် အဖြေထွက်လာတာပါ။ ဒါကို rule-based system လို့ ခေါ်ပါတယ်။
+      [[mark:draw-ml]] အောက်က အစိမ်းရောင် machine learning လမ်းကြောင်းကတော့ လုံးဝ ပြောင်းပြန် ဖြစ်သွားပါပြီ။ ဒီမှာ စည်းမျဉ်းကို လူက မရေးတော့ပါဘူး။ အဲဒီအစား စာတွေနဲ့ ဒါက spam၊ ဒါက ရိုးရိုးစာ ဆိုတဲ့ အဖြေမှန် ဥပမာ ထောင်သောင်းချီကို စက်ဆီ ပေးလိုက်ပါတယ်။ အဲဒီ ဥပမာတွေထဲကနေ ပုံစံကို စက်က ကိုယ်တိုင် ရှာယူပြီး တည်ဆောက်လိုက်တာကို model လို့ ခေါ်တာပါ။
+      [[mark:point-model]] ဒီ model ကို တစ်ချက် သတိထားပါနော်။ Model ဆိုတာ လူရေးထားတဲ့ code မဟုတ်ပါဘူး။ Data ထဲက သင်ယူထားတဲ့ ပုံစံတွေကို weight ဂဏန်းတွေအဖြစ် သိမ်းထားတာ ဖြစ်ပါတယ်။ ပြီးမှ စာအသစ် ဝင်လာရင် အဲဒီ model နဲ့ ခွဲပေးသွားတာပါ။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃–၄
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=3
+    actions:
+      - id: close-pdf
+        type: pdf.close
+        at: { scene: start }
+      - id: open-board
+        type: whiteboard.apply
+        at: { scene: start }
+        open: true
+        clear: true
+        upsertIds: [w-title]
+      - id: draw-trad
+        type: whiteboard.apply
+        at: { mark: draw-trad }
+        upsertIds:
+          [t-hdr, t-in-box, t-in-txt, t-arr1, t-mid-box, t-mid-txt, t-arr2, t-out-box, t-out-txt]
+        drawMs: 2800
+      - id: draw-ml
+        type: whiteboard.apply
+        at: { mark: draw-ml }
+        upsertIds:
+          [m-hdr, m-in-box, m-in-txt, m-arr1, m-mid-box, m-mid-txt, m-arr2, m-out-box, m-out-txt]
+        drawMs: 2800
+      - id: draw-model-note
+        type: whiteboard.apply
+        at: { mark: point-model }
+        upsertIds: [m-underline, m-note]
+        drawMs: 900
+      - id: point-model-box
+        type: whiteboard.point
+        at: { afterAction: draw-model-note }
+        target: { assetId: m-out-box }
+
+  - id: ai-big-picture
+    chapter: AI တိုင်းမှာ တူတဲ့အချက်နဲ့ သတိထားစရာ
+    narration: |-
+      ဒါဆို နေ့စဉ် တွေ့နေရတဲ့ AI တွေ အားလုံးကို ခြုံငုံပြီး တစ်ချက် ကြည့်ရအောင်။
+      [[mark:pt-io]] အားလုံးမှာ တူတဲ့အချက် တစ်ခု ရှိပါတယ်။ Spam စစ်တာပဲ ဖြစ်ဖြစ်၊ အသံကနေ စာပြောင်းတဲ့ ASR နဲ့ စာကနေ အသံပြောင်းတဲ့ TTS ပဲ ဖြစ်ဖြစ်၊ ChatGPT လို စာဆက်ရေးတာပဲ ဖြစ်ဖြစ်၊ အားလုံးက input တစ်ခု ယူပြီး output တစ်ခု ခန့်မှန်းပေးတာချည်းပါပဲ။
+      [[mark:pt-narrow]] ဒီနေ့ နေ့စဉ် သုံးနေကြတဲ့ AI တွေက အဲဒီလို အလုပ်တစ်မျိုးစီမှာပဲ ကျွမ်းကျင်တဲ့ Narrow AI တွေ ဖြစ်ပါတယ်။ လူတစ်ယောက်လို အရာရာကို အခြေအနေအသစ်မှာပါ သင်ယူနိုင်မယ့် AGI ကတော့ ရည်မှန်းချက် အဆင့်ပဲ ရှိပါသေးတယ်။
+      [[mark:pt-hallu]] ပြီးတော့ အရေးကြီးတဲ့ သတိထားစရာ တစ်ခု ရှိပါသေးတယ်။ Model က အမှန်တရားကို တကယ် သိနေတာ မဟုတ်ဘဲ၊ မြင်ဖူးခဲ့တဲ့ data အရ ဖြစ်နိုင်ခြေ အများဆုံး အဖြေကိုပဲ ခန့်မှန်းတာ ဖြစ်ပါတယ်။ ဒါကြောင့် မသိတဲ့အချက် ကြုံတဲ့အခါမှာတောင် ယုံချင်စရာကောင်းအောင် ချောချောမွေ့မွေ့ ဖြည့်ရေးတတ်ပါတယ်။ အဲဒါကို hallucination လို့ ခေါ်ပါတယ်။ ကဲ၊ အခု rule-based စည်းမျဉ်းတစ်ခုဟာ လက်တွေ့မှာ ဘယ်နေရာတွေမှာ ကျရှုံးတတ်သလဲဆိုတာ Python ထဲမှာ ကိုယ်တိုင် သွားစမ်းကြည့်ရအောင်။
     sources:
       - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၄
         url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=4
     actions:
-      - id: p4-1
-        type: pdf.show
-        at:
-          scene: start
-        page: 4
-        zoom: 2.12
-        x: 0.5
-        y: 0
-      - id: p4-2
-        type: pdf.show
-        at:
-          mark: p4-2
-        page: 4
-        zoom: 2.12
-        x: 0.5
-        y: 0.75
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
+      - id: close-board
+        type: whiteboard.apply
+        at: { scene: start }
+        open: false
+      - id: show-landscape
+        type: slide.show
+        at: { scene: start }
+        slideId: ai-landscape
+      - id: point-io
+        type: slide.point
+        at: { mark: pt-io }
+        target: { x: 0.22, y: 0.42 }
+      - id: point-narrow
+        type: slide.point
+        at: { mark: pt-narrow }
+        target: { x: 0.22, y: 0.64 }
+      - id: point-hallu
+        type: slide.point
+        at: { mark: pt-hallu }
+        target: { x: 0.22, y: 0.86 }
+
+  - id: experiment-evade
+    chapter: စာလုံးပြောင်းလိုက်ရင် လွတ်သွားမလား
     narration: |-
-      လူရေးထားတဲ့ စည်းမျဉ်းကို စမ်းရအောင်။
-      [[mark:focus]] ဒီနေရာမှာ စာလုံး ပါမပါပဲ စစ်တယ်။ ဆုရပြီဆိုတဲ့ စာက ဖမ်းမိမလား။
-      [[mark:run]] စာနှစ်စောင်လုံးကို တစ်ခါတည်း စစ်ကြည့်မယ်။
-      [[mark:result]] နောက်တစ်စောင်မှာ False ထွက်တယ်။ တကယ်စိတ်ချရတယ်လို့ အာမခံတာလား။ သတ်မှတ်ထားတဲ့ စကားလုံးနှစ်ခုလုံး ရှာမတွေ့တာပဲ သိရတယ်။
+      ဒီမှာ လူက ရေးပေးထားတဲ့ spam စစ်တဲ့ Python function လေး တစ်ခု ရှိပါတယ်။
+      [[mark:sel-rule]] ဒီကြောင်းကို ကြည့်ပါ၊ စာထဲမှာ ထီပေါက် ဒါမှမဟုတ် အခမဲ့ ငွေလွှဲ ဆိုတဲ့ စကားလုံး ပါရင် True၊ မပါရင် False ပြန်ပေးဖို့ စည်းမျဉ်း ရေးထားပါတယ်။ အောက်မှာ စာနှစ်စောင် စမ်းထားတယ်။ ပထမတစ်စောင်က ထီပေါက်ပြီ၊ ဒုတိယတစ်စောင်က ဆုရပြီ ပါ။ Spam ပို့တဲ့သူက စကားလုံးလေး ပြောင်းပြီး ဆုရပြီ လို့ ရေးလိုက်ရင် ဒီစည်းမျဉ်းက ဖမ်းမိပါ့မလား။
+      [[mark:run-1]] စာနှစ်စောင်လုံးကို Run နှိပ်ပြီး တစ်ခါတည်း စစ်ကြည့်ရအောင်။
+      [[mark:pt-out-1]] ပထမကြောင်းမှာ ထီပေါက် ပါလို့ True ဆိုပြီး ဖမ်းမိပါတယ်။
+      [[mark:pt-out-2]] ဒါပေမဲ့ ဒုတိယကြောင်းကို ကြည့်လိုက်ပါ၊ ဆုရပြီ ကျတော့ False ထွက်ပြီး လွတ်သွားပါပြီ။ ဆိုလိုတာက ဒီစာက တကယ် စိတ်ချရလို့ မဟုတ်ပါဘူး၊ စည်းမျဉ်းထဲ ရေးထားတဲ့ စကားလုံး နှစ်ခုလုံး ရှာမတွေ့လို့ပဲ လွတ်သွားတာပါ။ စည်းမျဉ်းအဟောင်းက သူ့ဘာသာ လိုက်မပြောင်းနိုင်ဘူးလေ။
     sources:
-      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁–၄
-        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=1
-    actions:
-      - id: close
-        type: pdf.close
-        at:
-          scene: start
-      - id: focus
-        type: editor.select
-        at:
-          mark: focus
-        target:
-          file: main.py
-          text: '"ထီပေါက်" in message'
-      - id: run
-        type: runtime.run
-        at:
-          mark: run
-        timeoutMs: 15000
-      - id: verify
-        type: expect.output
-        at:
-          afterAction: run
-        contains: ဆုရပြီ False
-      - id: result
-        type: console.point
-        at:
-          mark: result
-        target:
-          text: ဆုရပြီ False
-  - id: practice
-    chapter: ရိုးရိုးစာကို ဘာလို့ spam လို့ မှားသတ်မှတ်သလဲ
-    narration: |-
-      သူငယ်ချင်းက ထီပေါက်လားလို့ မေးတယ်။ ကိုယ်က ထီပေါက်တာ မဟုတ်ပါလို့ ပြန်ဖြေတယ်။ ဒီစာကိုပါ spam လို့ သတ်မှတ်မလား။
-      [[mark:try]] ခဏရပ်ပြီး ဆုရပြီ ဆိုတဲ့စာနောက်မှာ ကော်မာခံ၊ ထီပေါက်တာ မဟုတ်ပါ ဆိုတဲ့စာကို ထည့်ပြီး Run နှိပ်ကြည့်ပါ။
-      [[mark:add-message]] တတိယစာကို ထည့်လိုက်ပြီ။ ပထမစာနဲ့ ဒီစာမှာ အဓိပ္ပာယ်က ပြောင်းပြန်ပဲနော်။
-      [[mark:run-again]] သုံးစောင်လုံးကို ပြန်စစ်ကြည့်မယ်။
-      [[mark:false-positive]] နောက်ဆုံးကြောင်းမှာလည်း True ထွက်တယ်။ သူငယ်ချင်းဆီ ပြန်ပို့တဲ့ ရိုးရိုးစာကို spam လို့ မှားသတ်မှတ်လိုက်တာပါ။ ဒါကို false positive လို့ ခေါ်တယ်။
-      [[mark:why]] ထီပေါက် ဆိုတဲ့ စာလုံးတွဲ ပါတာနဲ့ ဒီစည်းမျဉ်းက True လို့ ဖြေတယ်။ နောက်က မဟုတ်ပါ ဆိုတာကို ထည့်မစဉ်းစားဘူး။
-      [[mark:recap]] ဒီကုဒ်မှာ spam ခွဲဖို့ စည်းမျဉ်းကို လူက ရေးပေးတယ်။ ဥပမာတွေနဲ့ သင်ပေးတဲ့အခါမှာတော့ လူက ဘယ်စာက spam၊ ဘယ်စာက ရိုးရိုးစာလဲဆိုတာ ခွဲပြပေးတယ်။ စက်က အဲဒီဥပမာတွေကနေ စာအသစ်ကို ဘယ်လိုခွဲရမလဲဆိုတာ သင်ယူတယ်။
-    sources:
-      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁–၄
-        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=1
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=3
       - title: Python · Membership test operations
         url: https://docs.python.org/3/reference/expressions.html#membership-test-operations
+    actions:
+      - id: close-landscape
+        type: slide.close
+        at: { scene: start }
+      - id: sel-rule
+        type: editor.select
+        at: { mark: sel-rule }
+        target:
+          file: main.py
+          text: '"ထီပေါက်" in message or "အခမဲ့ ငွေလွှဲ" in message'
+      - id: run
+        type: runtime.run
+        at: { mark: run-1 }
+        timeoutMs: 15000
+      - id: verify-run-1
+        type: expect.output
+        at: { afterAction: run }
+        contains: ဆုရပြီ False
+      - id: pt-out-1
+        type: console.point
+        at: { mark: pt-out-1 }
+        target: { text: ထီပေါက်ပြီ True }
+      - id: pt-out-2
+        type: console.point
+        at: { mark: pt-out-2 }
+        target: { text: ဆုရပြီ False }
+
+  - id: experiment-false-positive
+    chapter: ရိုးရိုးစာကို ဘာလို့ spam လို့ မှားဖမ်းသလဲ
+    narration: |-
+      ဒါတင် မကသေးပါဘူး၊ နောက်ထပ် ပိုစိတ်ဝင်စားစရာ ပြဿနာတစ်ခု ရှိပါသေးတယ်။ သူငယ်ချင်းက ထီပေါက်လား လို့ မေးလို့၊ ကိုယ်က ထီပေါက်တာ မဟုတ်ပါ လို့ ပြန်ဖြေလိုက်တယ် ဆိုပါစို့။ ဒီရိုးရိုးစာလေးကိုရော ဒီစည်းမျဉ်းက ဘယ်လို ဖြေမယ် ထင်သလဲ။
+      [[mark:type-msg]] အဲဒီ တတိယစာကို စာရင်းထဲ ထည့်ကြည့်ရအောင်။ ပထမစာနဲ့ အခုစာက အဓိပ္ပာယ်ချင်း လုံးဝ ပြောင်းပြန်ပဲနော်။
+      [[mark:run-2]] သုံးစောင်လုံးကို Run နှိပ်ပြီး ပြန်စစ်ကြည့်မယ်။
+      [[mark:pt-fp]] တွေ့လား၊ နောက်ဆုံးကြောင်းမှာလည်း True ထွက်သွားပါတယ်။ သူငယ်ချင်းဆီ ပြန်ပို့တဲ့ ရိုးရိုးစာကို spam လို့ မှားသတ်မှတ်လိုက်တာပါ။ ဒီလို မဟုတ်တာကို ဟုတ်တယ်လို့ မှားဖမ်းမိတာကို false positive လို့ ခေါ်ပါတယ်။
+      [[mark:sel-why]] ဘာကြောင့် မှားသွားလဲဆိုတော့ ဒီစည်းမျဉ်းက ထီပေါက် ဆိုတဲ့ စာလုံးတွဲ ပါမပါပဲ ကြည့်လို့ပါ။ နောက်က မဟုတ်ပါ ဆိုတဲ့ အဓိပ္ပာယ်ကို လုံးဝ ထည့်မစဉ်းစားပါဘူး။ စကားလုံးတိုင်းအတွက် ခြွင်းချက်တွေ လိုက်ရေးနေရင် ထောင်ချီရေးလည်း မလုံလောက်တော့ဘူးပေါ့။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၃
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=3
       - title: Google Machine Learning Glossary · False positive
         url: https://developers.google.com/machine-learning/glossary#false-positive-fp
     actions:
-      - id: collapse
+      - id: collapse-for-edit
         type: runtime.collapseDock
-        at:
-          scene: start
-      - id: insertion-point
-        type: editor.select
-        at:
-          mark: try
-        target:
-          file: main.py
-          text: '"ဆုရပြီ"'
+        at: { scene: start }
       - id: add-message
         type: editor.type
-        at:
-          mark: add-message
+        at: { mark: type-msg }
         target:
           file: main.py
           after: '"ဆုရပြီ"'
         text: ', "ထီပေါက်တာ မဟုတ်ပါ"'
-        cadence: block
+        cadence: fast-explainer
       - id: verify-messages
         type: expect.file
-        at:
-          afterAction: add-message
+        at: { afterAction: add-message }
         path: main.py
         contains: 'messages = ["ထီပေါက်ပြီ", "ဆုရပြီ", "ထီပေါက်တာ မဟုတ်ပါ"]'
       - id: rerun
         type: runtime.run
-        at:
-          mark: run-again
+        at: { mark: run-2 }
         timeoutMs: 15000
-      - id: verify-false-positive
+      - id: verify-fp
         type: expect.output
-        at:
-          afterAction: rerun
+        at: { afterAction: rerun }
         contains: ထီပေါက်တာ မဟုတ်ပါ True
-      - id: false-positive
+      - id: pt-fp
         type: console.point
-        at:
-          mark: false-positive
-        target:
-          text: ထီပေါက်တာ မဟုတ်ပါ True
-      - id: show-rule
+        at: { mark: pt-fp }
+        target: { text: ထီပေါက်တာ မဟုတ်ပါ True }
+      - id: sel-why
         type: editor.select
-        at:
-          mark: why
+        at: { mark: sel-why }
         target:
           file: main.py
           text: '"ထီပေါက်" in message'
+
+  - id: handover-recap
+    chapter: ကိုယ်တိုင် စမ်းကြည့်ပြီး ပြန်ချုပ်မယ်
+    narration: |-
+      ကဲ၊ အခုတော့ ကိုယ်တိုင် စမ်းကြည့်ဖို့ အလှည့် ရောက်ပါပြီ။
+      [[mark:sel-try]] သင်ခန်းစာကို ခဏရပ်ပြီး ဒီ messages စာရင်းထဲမှာ ကိုယ့်ဖုန်းထဲ ဝင်ဖူးတဲ့ spam စာ ဒါမှမဟုတ် ရိုးရိုးစာ တစ်ကြောင်းကို မျက်တောင်အဖွင့်အပိတ် ထဲ ထည့်ပြီး Run နှိပ်ကြည့်ပါ။ ပြီးရင် function ထဲမှာ ဆုရပြီ ကို ထပ်ဖြည့်ကြည့်ရင် ဘယ်လို ရိုးရိုးစာမျိုး ထပ်မှားနိုင်ဦးမလဲ စဉ်းစားကြည့်ပါနော်။
+      [[mark:show-recap]] ဒီနေ့ သင်ခန်းစာကို တစ်ကြောင်းတည်းနဲ့ ပြန်ချုပ်ရရင်၊ rule-based စနစ်မှာ စည်းမျဉ်းကို လူက ရေးပေးရပြီး၊ machine learning မှာတော့ ဥပမာတွေနဲ့ အဖြေမှန်တွေကနေ model ကို စက်က ကိုယ်တိုင် သင်ယူတာ ဖြစ်ပါတယ်။
+      [[mark:pt-next]] ဒါဆို ဒီလို ဥပမာတွေကနေ သင်ယူနိုင်တဲ့ စိတ်ကူးက လွန်ခဲ့တဲ့ ဆယ်စုနှစ်တွေကတည်းက ရှိနေခဲ့တာဆိုရင်၊ ဘာလို့ အခုမှ ChatGPT လို AI တွေ ပေါ်လာတာလဲ။ နောက်သင်ခန်းစာမှာ AI သမိုင်းထဲက အဲဒီ အပြောင်းအလဲကြီးကို အတူတူ လိုက်ကြည့်ကြပါမယ်။
+    sources:
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive, Vol. 01 · စာမျက်နှာ ၁–၄
+        url: https://nexteditor.dev/api/studio/scripts/objects/5b4f485426b60942b9aaddf6bc31cbdea30b20c5aed30a9108a418fa2a4fe59c.pdf#page=4
+    actions:
+      - id: sel-try
+        type: editor.select
+        at: { mark: sel-try }
+        target:
+          file: main.py
+          text: 'messages = ["ထီပေါက်ပြီ", "ဆုရပြီ", "ထီပေါက်တာ မဟုတ်ပါ"]'
+      - id: show-recap
+        type: slide.show
+        at: { mark: show-recap }
+        slideId: recap
+      - id: pt-takeaway
+        type: slide.point
+        at: { mark: show-recap, offsetMs: 700 }
+        target: { x: 0.45, y: 0.56 }
+      - id: pt-next
+        type: slide.point
+        at: { mark: pt-next }
+        target: { x: 0.25, y: 0.80 }
 checks:
   - type: timing.p95Ms
     max: 300
