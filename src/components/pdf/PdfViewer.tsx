@@ -1,65 +1,59 @@
-import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Download, FolderOpen, Minus, Plus, X } from "lucide-react";
-import type { PDFDocumentProxy, PDFDocumentLoadingTask, RenderTask } from "pdfjs-dist";
+import { useEffect, useRef, useState, type Ref } from "react";
+import { FileWarning, LoaderCircle } from "lucide-react";
+import type { PDFDocumentProxy, PDFDocumentLoadingTask } from "pdfjs-dist";
 import { PDF_FIT, type PdfDocument, type PdfState, type PdfView } from "../../core/src/pdf";
+import { isImeComposingKey } from "../../utils/keyboardPlatform";
+import { PdfHeader, PdfToolbar } from "./PdfControls";
+import PdfThumbnails from "./PdfThumbnails";
+import { usePdfCanvas } from "./usePdfCanvas";
+import "./pdfViewer.css";
 
 const clamp = (n: number) => Math.max(0, Math.min(1, n));
-const button =
-  "inline-flex size-8 shrink-0 items-center justify-center rounded-lg hover:bg-slate-700 disabled:opacity-30";
-function download(pdf: PdfDocument) {
-  const link = document.createElement("a");
-  link.href = URL.createObjectURL(new Blob([pdf.bytes.slice()], { type: "application/pdf" }));
-  link.download = pdf.name.replace(/\.pdf$/i, "") + ".pdf";
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(link.href), 30_000);
-}
+const importPdf = () => import("./loadPdf");
 
-export default function PdfViewer({
-  state,
-  change,
-  pick,
-}: {
-  state: PdfState;
-  change: (state: PdfState) => void;
-  pick?: () => void;
-}) {
-  const { document: source, page, zoom, x, y } = state;
-  const [loaded, setLoaded] = useState<{ source: PdfDocument; pdf: PDFDocumentProxy }>();
-  const pdf = loaded?.source === source ? loaded.pdf : null;
-  const [error, setError] = useState("");
-  const area = useRef<HTMLDivElement>(null);
-  const drag = useRef<{ left: number; top: number } | null>(null);
-  const [box, setBox] = useState({ width: 0, height: 0 });
-  const [paint, setPaint] = useState<{
-    width: number;
-    height: number;
-    page: number;
-    pdf: PDFDocumentProxy;
-    zoom: number;
-  }>();
-  const update = (patch: Partial<PdfView>) => change({ ...state, ...patch });
-  const go = (number: number) => {
-    if (pdf && Number.isInteger(number) && number > 0 && number <= pdf.numPages)
-      update({ page: number, ...PDF_FIT });
-  };
+function useDocument(source: PdfDocument) {
+  const [loaded, setLoaded] = useState<{ source: PdfDocument; pdf: PDFDocumentProxy | null }>();
   useEffect(() => {
     let task: PDFDocumentLoadingTask | undefined;
     let current = true;
-    void import("./loadPdf")
+    void importPdf()
       .then(async ({ loadPdf }) => {
         if (!current) return;
         task = loadPdf(source);
-        const doc = await task.promise;
-        if (current) setLoaded({ source, pdf: doc });
+        const pdf = await task.promise;
+        if (current) setLoaded({ source, pdf });
       })
       .catch(() => {
-        if (current) setError("Cannot read this PDF. Choose an unencrypted document.");
+        if (current) setLoaded({ source, pdf: null });
       });
     return () => {
       current = false;
       void task?.destroy();
     };
   }, [source]);
+  return loaded?.source === source ? loaded.pdf : undefined;
+}
+
+export default function PdfViewer({
+  state,
+  change,
+  pick,
+  ref,
+}: {
+  state: PdfState;
+  change: (state: PdfState) => void;
+  pick?: () => void;
+  ref: Ref<HTMLDivElement>;
+}) {
+  const { document: source, page, zoom, x, y } = state;
+  const pdf = useDocument(source);
+  const area = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ left: number; top: number } | null>(null);
+  const [expanded, setExpanded] = useState(false);
+  const [thumbnails, setThumbnails] = useState(true);
+  const [box, setBox] = useState({ width: 0, height: 0 });
+  const { surface, paint, visible, ready, failed } = usePdfCanvas(pdf ?? null, page, box, zoom);
+
   useEffect(() => {
     const observer = new ResizeObserver(([entry]) =>
       setBox({ width: entry.contentRect.width, height: entry.contentRect.height }),
@@ -67,187 +61,209 @@ export default function PdfViewer({
     observer.observe(area.current!);
     return () => observer.disconnect();
   }, []);
-  useEffect(() => {
-    const container = area.current!;
-    let task: RenderTask | undefined;
-    let current = true;
-    setError("");
-    container.replaceChildren();
-    if (!pdf || !box.width || !box.height) return;
-    void pdf
-      .getPage(page)
-      .then(async (sheet) => {
-        if (!current) return;
-        const base = sheet.getViewport({ scale: 1 });
-        const scale = zoom * Math.min(box.width / base.width, box.height / base.height);
-        const width = base.width * scale,
-          height = base.height * scale;
-        // Bound the backing store on high DPI displays. Panning only changes CSS.
-        const ratio = Math.min(
-          window.devicePixelRatio || 1,
-          Math.sqrt(12_000_000 / (width * height)),
-          8192 / Math.max(width, height),
-        );
-        const viewport = sheet.getViewport({ scale: scale * ratio });
-        const canvas = document.createElement("canvas");
-        canvas.width = Math.ceil(viewport.width);
-        canvas.height = Math.ceil(viewport.height);
-        canvas.style.cssText = `width:${width}px;height:${height}px;max-width:none`;
-        task = sheet.render({ canvas, viewport });
-        await task.promise;
-        if (!current) return;
-        container.replaceChildren(canvas);
-        setPaint({ width, height, page, pdf, zoom });
-      })
-      .catch(() => {
-        if (current) setError("Cannot display this PDF page.");
-      });
-    return () => {
-      current = false;
-      task?.cancel();
-    };
-  }, [pdf, page, zoom, box]);
-  const dx = (paint?.width ?? 0) - box.width,
-    dy = (paint?.height ?? 0) - box.height;
-  const ready = paint && paint.pdf === pdf && paint.page === page && paint.zoom === zoom;
+
+  const update = (patch: Partial<PdfView>) => change({ ...state, ...patch });
+  const close = () => update({ isOpen: false });
+  const go = (number: number) => {
+    if (pdf && Number.isInteger(number) && number > 0 && number <= pdf.numPages && number !== page)
+      update({ page: number, ...PDF_FIT });
+  };
+  const fit = () => {
+    if (pdf && zoom !== 1) update(PDF_FIT);
+  };
+  const zoomBy = (direction: number) => {
+    const next = Math.max(1, Math.min(4, zoom + direction * 0.25));
+    if (pdf && next !== zoom) update(next === 1 ? PDF_FIT : { zoom: next });
+  };
+  const dx = (paint?.width ?? 0) - box.width;
+  const dy = (paint?.height ?? 0) - box.height;
+  const pan = (left: number, top: number) => {
+    const nextX = dx > 0 ? clamp(left / dx) : x;
+    const nextY = dy > 0 ? clamp(top / dy) : y;
+    if (nextX !== x || nextY !== y) update({ x: nextX, y: nextY });
+  };
+  const portrait = !!paint && paint.height > paint.width;
+  const error =
+    pdf === null
+      ? "Cannot read this PDF. Choose an unencrypted document."
+      : failed
+        ? "Cannot display this PDF page."
+        : null;
+
   return (
-    <section
-      aria-label="PDF viewer"
-      className="absolute inset-0 z-40 flex flex-col bg-[#10151f] text-slate-100"
-      onKeyDown={(event) => {
-        if (event.key === "Escape") update({ isOpen: false });
-      }}
-    >
-      <div className="flex flex-wrap items-center justify-center gap-1 border-b border-slate-700 bg-[#171f2c] px-2 py-1.5 text-xs">
-        <span className="hidden flex-1 truncate px-2 sm:block">{source.name}</span>
-        <button
-          className={button}
-          aria-label="Previous page"
-          disabled={page <= 1}
-          onClick={() => go(page - 1)}
-        >
-          <ChevronLeft size={17} />
-        </button>
-        <form
-          onSubmit={(event) => {
-            event.preventDefault();
-            go(Number(new FormData(event.currentTarget).get("page")));
-          }}
-        >
-          <input
-            key={page}
-            aria-label="Page number"
-            type="number"
-            className="w-14 rounded border border-slate-600 bg-slate-900 p-1 text-center"
-            name="page"
-            min={1}
-            max={pdf?.numPages}
-            defaultValue={page}
-            onBlur={(event) => {
-              if (event.currentTarget.valueAsNumber !== page) go(event.currentTarget.valueAsNumber);
-              event.currentTarget.value = String(page);
-            }}
-          />
-          <span className="ml-2 tabular-nums text-slate-300">/ {pdf?.numPages ?? "…"}</span>
-        </form>
-        <button
-          className={button}
-          aria-label="Next page"
-          disabled={!pdf || page >= pdf.numPages}
-          onClick={() => go(page + 1)}
-        >
-          <ChevronRight size={17} />
-        </button>
-        <button
-          className={button}
-          aria-label="Zoom out"
-          disabled={zoom <= 1}
-          onClick={() => update({ zoom: Math.max(1, zoom - 0.25) })}
-        >
-          <Minus size={16} />
-        </button>
-        <button
-          className="w-12 tabular-nums"
-          aria-label="Fit page"
-          title="Fit page"
-          onClick={() => update(PDF_FIT)}
-        >
-          {Math.round(zoom * 100)}%
-        </button>
-        <button
-          className={button}
-          aria-label="Zoom in"
-          disabled={zoom >= 4}
-          onClick={() => update({ zoom: Math.min(4, zoom + 0.25) })}
-        >
-          <Plus size={16} />
-        </button>
-        <span className="hidden flex-1 px-2 text-right text-slate-400 sm:block">
-          {pick ? "Recordings include the whole PDF" : ""}
-        </span>
-        {pick && (
-          <button
-            className={button}
-            aria-label="Choose another PDF"
-            title="Choose another PDF"
-            onClick={pick}
-          >
-            <FolderOpen size={16} />
-          </button>
-        )}
-        <button
-          className={button}
-          aria-label="Download PDF"
-          title="Download PDF"
-          onClick={() => download(source)}
-        >
-          <Download size={16} />
-        </button>
-        <button className={button} aria-label="Close PDF" onClick={() => update({ isOpen: false })}>
-          <X size={18} />
-        </button>
-      </div>
+    <div className="@container-size absolute inset-0 z-40 flex items-center justify-center overscroll-contain text-slate-100">
       <div
-        className="relative m-2 flex-1 touch-none overflow-hidden"
-        style={{ cursor: zoom > 1 ? "grab" : "auto" }}
-        onPointerDown={(event) => {
-          event.currentTarget.setPointerCapture(event.pointerId);
-          drag.current = { left: event.clientX + x * dx, top: event.clientY + y * dy };
+        aria-hidden="true"
+        className="absolute inset-0 bg-[#060810]/65 backdrop-blur-[4px] motion-safe:animate-[fade-in_180ms_ease-out]"
+        onClick={close}
+      />
+      <div
+        ref={ref}
+        role="dialog"
+        aria-label="PDF viewer"
+        tabIndex={-1}
+        className={`@container-size/pdf relative flex flex-col overflow-hidden border border-white/15 bg-[#20242e] shadow-[0_30px_100px_-15px_rgba(0,0,0,0.85)] outline-none focus-visible:border-indigo-300/50 motion-safe:animate-[clip-in_200ms_ease-out] ${
+          expanded
+            ? "size-[calc(100%-8px)] rounded-xl"
+            : "h-[92cqh] w-[94cqw] rounded-2xl @3xl:h-[91cqh] @3xl:w-[90cqw] @3xl:rounded-[20px]"
+        }`}
+        style={
+          expanded
+            ? undefined
+            : {
+                maxWidth: portrait ? "max(50rem, 104cqh)" : "max(52rem, 148cqh)",
+                maxHeight: portrait ? "calc(130cqw + 10rem)" : "calc(55cqw + 9rem)",
+              }
+        }
+        onBlur={(event) => {
+          // A button can disable itself at a page or zoom limit. Keep shortcuts
+          // in the reader when the browser drops that button's focus.
+          if (event.target instanceof HTMLButtonElement && event.target.disabled)
+            event.currentTarget.focus({ preventScroll: true });
         }}
-        onPointerMove={(event) => {
-          if (drag.current && zoom > 1)
-            update({
-              x: dx > 0 ? clamp((drag.current.left - event.clientX) / dx) : x,
-              y: dy > 0 ? clamp((drag.current.top - event.clientY) / dy) : y,
-            });
-        }}
-        onLostPointerCapture={() => {
-          drag.current = null;
+        onKeyDown={(event) => {
+          if (event.defaultPrevented || isImeComposingKey(event.nativeEvent)) return;
+          if (event.key === "Escape") {
+            event.stopPropagation();
+            close();
+            return;
+          }
+          if (event.target instanceof HTMLInputElement) {
+            if (event.key === "Enter") event.currentTarget.focus();
+            return;
+          }
+          if (event.metaKey || event.ctrlKey || event.altKey) return;
+          if (zoom > 1 && event.key.startsWith("Arrow")) {
+            event.preventDefault();
+            const horizontal =
+              Number(event.key === "ArrowRight") - Number(event.key === "ArrowLeft");
+            const vertical = Number(event.key === "ArrowDown") - Number(event.key === "ArrowUp");
+            pan(x * dx + horizontal * 48, y * dy + vertical * 48);
+            return;
+          }
+          switch (event.key) {
+            case "ArrowLeft":
+            case "PageUp":
+              go(page - 1);
+              break;
+            case "ArrowRight":
+            case "PageDown":
+              go(page + 1);
+              break;
+            case "Home":
+              go(1);
+              break;
+            case "End":
+              if (pdf) go(pdf.numPages);
+              break;
+            case "+":
+            case "=":
+              zoomBy(1);
+              break;
+            case "-":
+              zoomBy(-1);
+              break;
+            case "0":
+              fit();
+              break;
+            default:
+              return;
+          }
+          // A large jump can unmount the focused thumbnail.
+          if (event.target instanceof Element && event.target.closest("nav"))
+            event.currentTarget.focus({ preventScroll: true });
+          event.preventDefault();
         }}
       >
-        <div
-          ref={area}
-          className="absolute inset-0"
-          role="img"
-          aria-label={source.name + " · " + page}
-          data-pdf-page={ready ? page : undefined}
-          data-pdf-zoom={ready ? zoom : undefined}
-          style={{
-            transform: `translate(${-dx * (dx > 0 ? x : 0.5)}px,${-dy * (dy > 0 ? y : 0.5)}px)`,
-          }}
+        <PdfHeader
+          source={source}
+          total={pdf?.numPages}
+          pick={pick}
+          expanded={expanded}
+          toggleExpanded={() => setExpanded(!expanded)}
+          close={close}
         />
-        {error ? (
-          <p role="alert" className="p-8 text-center">
-            {error}
-          </p>
-        ) : (
-          !ready && (
-            <p role="status" className="p-8 text-center">
-              Loading PDF…
-            </p>
-          )
-        )}
+        <span className="sr-only" aria-live="polite">
+          {pdf && `Page ${page} of ${pdf.numPages}, ${Math.round(zoom * 100)}%`}
+        </span>
+        <div className="flex min-h-0 flex-1">
+          {thumbnails && pdf && pdf.numPages > 1 && (
+            <PdfThumbnails pdf={pdf} page={page} portrait={portrait} go={go} />
+          )}
+          <div className="pdf-stage flex min-w-0 flex-1 flex-col bg-[radial-gradient(ellipse_at_top,#303542,#20232d_80%)] gap-3 pb-3 @lg:gap-4 @lg:pb-4">
+            <div
+              className={`relative min-h-0 flex-1 touch-none overflow-hidden select-none ${zoom > 1 ? "cursor-grab active:cursor-grabbing" : ""}`}
+              onPointerDown={(event) => {
+                if (zoom <= 1 || !event.isPrimary || event.button !== 0) return;
+                event.currentTarget.setPointerCapture(event.pointerId);
+                drag.current = { left: event.clientX + x * dx, top: event.clientY + y * dy };
+              }}
+              onPointerMove={(event) => {
+                if (drag.current && event.isPrimary && zoom > 1)
+                  pan(drag.current.left - event.clientX, drag.current.top - event.clientY);
+              }}
+              onLostPointerCapture={() => {
+                drag.current = null;
+              }}
+              onWheel={(event) => {
+                if (zoom > 1 && !event.ctrlKey) pan(x * dx + event.deltaX, y * dy + event.deltaY);
+              }}
+            >
+              <div
+                ref={area}
+                className="pdf-sheet absolute inset-x-3 top-3 bottom-0 @lg:inset-x-5 @lg:top-5 @3xl:inset-x-6 @3xl:top-6"
+              >
+                <div
+                  ref={surface}
+                  hidden={!visible}
+                  className="w-fit rounded-[3px] shadow-[0_6px_22px_rgba(0,0,0,0.35)] [&>canvas]:rounded-[inherit]"
+                  role="img"
+                  aria-label={`${source.name} · Page ${paint?.page ?? page}`}
+                  aria-busy={!ready}
+                  data-pdf-page={ready ? page : undefined}
+                  data-pdf-zoom={ready ? zoom : undefined}
+                  style={{
+                    transform: `translate(${Math.round(-dx * (dx > 0 ? x : 0.5))}px,${Math.round(-dy * (dy > 0 ? y : 0.5))}px)`,
+                  }}
+                />
+              </div>
+              {error ? (
+                <div
+                  role="alert"
+                  className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-5 text-center text-sm text-slate-200"
+                >
+                  <FileWarning size={28} className="text-rose-300" aria-hidden="true" />
+                  {error}
+                </div>
+              ) : (
+                !visible && (
+                  <div
+                    role="status"
+                    className="absolute inset-0 flex items-center justify-center gap-2 text-sm text-slate-300"
+                  >
+                    <LoaderCircle
+                      className="motion-safe:animate-spin"
+                      size={18}
+                      aria-hidden="true"
+                    />
+                    Loading PDF…
+                  </div>
+                )
+              )}
+            </div>
+            <PdfToolbar
+              page={page}
+              total={pdf?.numPages}
+              zoom={zoom}
+              go={go}
+              zoomBy={zoomBy}
+              fit={fit}
+              thumbnails={thumbnails}
+              toggleThumbnails={() => setThumbnails(!thumbnails)}
+            />
+          </div>
+        </div>
       </div>
-    </section>
+    </div>
   );
 }
