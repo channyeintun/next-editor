@@ -1,0 +1,414 @@
+schemaVersion: 1
+lesson:
+  slug: mcs-122-recursion-cost
+  title: ကွန်ပျူတာသိပ္ပံအတွက် သင်္ချာ 122 · ဘယ်အလွှာက အလုပ်အများဆုံးလဲ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Divide and conquer
+    entryFilePath: main.py
+    sidebarStartsCollapsed: true
+    files:
+      main.py: |
+        # ဘယ်အလွှာက အလုပ်အများဆုံးလဲ
+
+        def test(n):
+            return [8*(n/2)**i for i in range(4)]
+
+        cases = [1, 2]
+        for n in cases:
+            print(n, "=>", test(n))
+  slides:
+    - id: ask
+      contentType: html
+      name: ဘယ်အလွှာက အလုပ်အများဆုံးလဲ
+      content: '<style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#342138;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#ffae9c">MCS &nbsp; / &nbsp; 122 &nbsp; &nbsp; <span style="color:#d6ddea">DIVIDE AND CONQUER</span></div><div class="figure"><svg viewBox="0 0 480 480" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><rect x="50" y="363.125" width="87.5" height="29.875" rx="6" stroke="#ffae9c" fill="#ffae9c" fill-opacity="0.23" stroke-width="3"/><rect x="147.5" y="324.25" width="87.5" height="68.75" rx="6" stroke="#ffae9c" fill="#ffae9c" fill-opacity="0.23" stroke-width="3"/><rect x="245" y="246.5" width="87.5" height="146.5" rx="6" stroke="#ffae9c" fill="#ffae9c" fill-opacity="0.23" stroke-width="3"/><rect x="342.5" y="91" width="87.5" height="302" rx="6" stroke="#fee26d" fill="#fee26d" fill-opacity="0.95" stroke-width="3"/></svg></div><div data-fit style="position:absolute;left:8%;top:25%;width:47%;height:36%;display:flex;align-items:center;font-size:4.38vw;line-height:1.85;font-weight:700;text-wrap:balance">ဘယ်အလွှာက အလုပ်အများဆုံးလဲ</div><div data-fit style="position:absolute;left:8%;top:65%;width:47%;height:14%;font-size:4.1666640625vw;color:#fee26d" class="math">T(n) = aT(n/2) + n</div><div style="position:absolute;bottom:9%;left:8%;border-top:1px solid #ffffff50;padding-top:1vw;font:600 1.32vw Arial;letter-spacing:.09em;color:#d6ddea">MATHEMATICS FOR COMPUTER SCIENCE &nbsp; / &nbsp; p. 883</div></main>'
+    - id: idea
+      contentType: html
+      name: ဘယ်အလွှာက အလုပ်အများဆုံးလဲ
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#342138;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#ffae9c">MCS &nbsp; / &nbsp; 122 &nbsp; &nbsp; <span style="color:#d6ddea">DIVIDE AND CONQUER</span></div><div style="position:absolute;left:0;width:100%;text-align:center;top:29%;color:#ffae9c;font-weight:700;font-size:2.4vw">မှတ်ထားရမယ့်အချက်</div><div style="position:absolute;left:0;top:40%;height:23%;width:100%;display:flex;justify-content:center;align-items:center;font-size:4.333333333333333vw" class="math">Θ(n)   /   Θ(n log n)   /   Θ(n²)</div><div style="position:absolute;top:69%;height:.5vw;left:43%;width:14%;background:#ffae9c"></div><div style="position:absolute;bottom:9%;width:100%;text-align:center;color:#c6cfdf;font:1.55vw Arial">MIT 6.042J &nbsp; / &nbsp; p. 883</div></main>
+    - id: practice
+      contentType: html
+      name: အရင် ကိုယ်တိုင်ဖြေပါ
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#342138;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#ffae9c">MCS &nbsp; / &nbsp; 122 &nbsp; &nbsp; <span style="color:#d6ddea">DIVIDE AND CONQUER</span></div><div style="position:absolute;top:22%;width:100%;text-align:center;font-weight:700;color:#ffae9c;font-size:2.16vw">အရင် ကိုယ်တိုင်ဖြေပါ</div><div data-fit  style="position:absolute;left:8%;top:31%;width:84%;height:40%;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.8;text-wrap:balance;font-size:3.4698795180722892vw;font-weight:700">နှစ်ကိုင်းစီ ခွဲပေမဲ့ ကိုယ်ပိုင်အလုပ်က အရွယ်အစားရဲ့ နှစ်ထပ်ဖြစ်ရင် ဘယ်အလွှာ အဓိကလဲ။</div><div style="position:absolute;display:flex;gap:1vw;top:78%;left:45%;width:10%"><i style="height:.4vw;flex:1;background:#ffae9c"></i><i style="height:.4vw;flex:1;background:#ffffff3d"></i></div></main>
+    - id: worked
+      contentType: html
+      name: အဖြေတိုက်ကြည့်ပါ
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#342138;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#ffae9c">MCS &nbsp; / &nbsp; 122 &nbsp; &nbsp; <span style="color:#d6ddea">DIVIDE AND CONQUER</span></div><div style="position:absolute;top:22%;width:100%;text-align:center;font-weight:700;color:#ffae9c;font-size:2.16vw">အဖြေတိုက်ကြည့်ပါ</div><div data-fit class="math" style="position:absolute;left:8%;top:31%;width:84%;height:40%;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.8;text-wrap:balance;font-size:7.8vw;font-weight:400">2(n/2)² / n² = ½</div><div style="position:absolute;display:flex;gap:1vw;top:78%;left:45%;width:10%"><i style="height:.4vw;flex:1;background:#ffae9c"></i><i style="height:.4vw;flex:1;background:#ffae9c"></i></div></main>
+    - id: recall
+      contentType: html
+      name: ဘယ်အလွှာက အလုပ်အများဆုံးလဲ
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#342138;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#ffae9c">MCS &nbsp; / &nbsp; 122 &nbsp; &nbsp; <span style="color:#d6ddea">DIVIDE AND CONQUER</span></div><div style="position:absolute;top:10%;right:8%;font:600 1.58vw Arial;letter-spacing:.04em;color:#d6ddea">Problem 21.1 &nbsp; · &nbsp; p. 889</div><div style="position:absolute;left:0;width:100%;text-align:center;top:29%;color:#fee26d;font-weight:700;font-size:2.4vw">ပြန်စဉ်းစားကြည့်ပါ</div><div style="position:absolute;left:0;top:40%;height:23%;width:100%;display:flex;justify-content:center;align-items:center;font-size:4.333333333333333vw" class="math">Θ(n)   /   Θ(n log n)   /   Θ(n²)</div><div style="position:absolute;top:69%;height:.5vw;left:43%;width:14%;background:#fee26d"></div><div style="position:absolute;bottom:8%;width:100%;text-align:center;color:#c6cfdf;font:1.43vw Arial">Mathematics for Computer Science · Lehman, Leighton &amp; Meyer · 2015 · p. 883 · CC BY-NC-SA 3.0</div></main>
+  whiteboardAssets:
+    - id: step-0
+      kind: text
+      x: 530
+      y: 189.375
+      width: 550
+      height: 41.25
+      strokeColor: "#1e1e1e"
+      text: "level i : n(a/2)ⁱ"
+      align: center
+      fontSize: 33
+    - id: ink-1
+      kind: freedraw
+      x: 790
+      y: 249
+      width: 30
+      height: 65
+      strokeColor: "#1971c2"
+      stroke: arrow-down
+    - id: step-1
+      kind: text
+      x: 530
+      y: 343.375
+      width: 550
+      height: 41.25
+      strokeColor: "#1e1e1e"
+      text: "a=1 : n + n/2 + … < 2n"
+      align: center
+      fontSize: 33
+    - id: ink-3
+      kind: freedraw
+      x: 790
+      y: 403
+      width: 30
+      height: 65
+      strokeColor: "#2f9e44"
+      stroke: arrow-down
+    - id: step-2
+      kind: text
+      x: 530
+      y: 497.375
+      width: 550
+      height: 41.25
+      strokeColor: "#2f9e44"
+      text: "a=4 : n + 2n + … + n²"
+      align: center
+      fontSize: 33
+    - id: ink-5
+      kind: freedraw
+      x: 600.565
+      y: 542
+      width: 408.87
+      height: 14
+      strokeColor: "#2f9e44"
+      stroke: double-underline
+    - id: ink-6
+      kind: rectangle
+      x: 269
+      y: 483.75
+      width: 49.75
+      height: 33.25
+      strokeColor: "#1971c2"
+      fillStyle: hachure
+      backgroundColor: "#a5d8ff"
+    - id: ink-7
+      kind: rectangle
+      x: 325.75
+      y: 450.5
+      width: 49.75
+      height: 66.5
+      strokeColor: "#1971c2"
+      fillStyle: hachure
+      backgroundColor: "#a5d8ff"
+    - id: ink-8
+      kind: rectangle
+      x: 382.5
+      y: 384
+      width: 49.75
+      height: 133
+      strokeColor: "#1971c2"
+      fillStyle: hachure
+      backgroundColor: "#a5d8ff"
+    - id: ink-9
+      kind: rectangle
+      x: 439.25
+      y: 251
+      width: 49.75
+      height: 266
+      strokeColor: "#f08c00"
+      fillStyle: hachure
+      backgroundColor: "#ffec99"
+    - id: ink-10
+      kind: freedraw
+      x: 258
+      y: 522
+      width: 250
+      height: 14
+      strokeColor: "#2f9e44"
+      stroke: underline
+  pdf:
+    asset: mit6_042js15_textbook.pdf
+    sha256: a07e73979a55f0be10633fcba12c0195f4475288a9b84331c8eb0de0e0a1571a
+    pages:
+      - 892
+      - 892
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 61121
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results:
+      run:
+        status: success
+        output: |
+          1 => [8.0, 4.0, 2.0, 1.0]
+          2 => [8.0, 8.0, 8.0, 8.0]
+      rerun:
+        status: success
+        output: |
+          1 => [8.0, 4.0, 2.0, 1.0]
+          2 => [8.0, 8.0, 8.0, 8.0]
+          4 => [8.0, 16.0, 32.0, 64.0]
+scenes:
+  - id: question
+    chapter: ဘယ်အလွှာက အလုပ်အများဆုံးလဲ
+    narration: အရွယ်တစ်ဝက် ပြဿနာငယ်တွေကို တစ်ခု၊ နှစ်ခု၊ လေးခု ခွဲကြည့်မယ်။ [[mark:look]] တစ်ခုချင်း အရွယ်က တူတူ လျော့ပေမဲ့ စုစုပေါင်း ကြာချိန် ဘာကြောင့် မတူသလဲ။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 21.4–21.5   ·   p. 881
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: show-ask
+        type: slide.show
+        at:
+          scene: start
+        slideId: ask
+      - id: look
+        type: slide.point
+        at:
+          mark: look
+        target:
+          x: 0.21
+          y: 0.76
+  - id: original
+    chapter: မူရင်းစာအုပ်နဲ့ တွဲဖတ်မယ်
+    narration: စာမျက်နှာ ၈၈၃ ကို ကြည့်ပါ။ စာအုပ်ထဲက အထွေထွေပုံစံမှာ ပြဿနာအသေး ဘယ်နှခု၊ တစ်ခုစီ မူလရဲ့ ဘယ်လောက်အရွယ်နဲ့ ကျန်အလုပ် ဘယ်လောက်လဲ ခွဲဖတ်ပါ။ [[mark:passage]] ပေါင်းစီနည်းမှာ တစ်ဝက်စီ နှစ်ခုရှိတယ်။ သစ်ပင်ပုံဆွဲပြီး အဆင့်တစ်ဆင့်လုံးရဲ့ အလုပ်ကို တွက်ရင် အပေါ်ဆုံးနဲ့ အောက်ဆုံးကြား ဘယ်လို ပြောင်းသလဲ။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015) · p. 883
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+      - title: CC BY-NC-SA 3.0
+        url: https://creativecommons.org/licenses/by-nc-sa/3.0/
+    actions:
+      - id: put-away
+        type: slide.close
+        at:
+          scene: start
+      - id: open-text
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.85
+        x: 0.5
+        y: 0.09
+      - id: read-text
+        type: pdf.show
+        at:
+          mark: passage
+        page: 1
+        zoom: 2.38
+        x: 0.5
+        y: 0.72
+  - id: derive
+    chapter: အဆင့်ဆင့် ဆက်စဉ်းစားမယ်
+    narration: တစ်လွှာဆင်းတိုင်း အကိုင်းအရေအတွက် အေဆတိုးပြီး တစ်ကိုင်းစာ အလုပ်က တစ်ဝက်လျော့တယ်။ ဒီတော့ တစ်လွှာလုံးစာ အချိုးဟာ အေကို ၂ နဲ့ စားတာပါ။ [[mark:link]] တစ်ကိုင်းဆိုရင် ပထမဆုံးအလွှာက အများဆုံး။ စုလိုက်ရင် အန်နှစ်ဆတောင် မပြည့်ဘူး။ နှစ်ကိုင်းဆိုရင်တော့ တစ်လွှာတိုင်း အန်တူပြီး ပေါင်းစီတဲ့ သင်ခန်းစာက အဖြေ ပြန်ရတယ်။ [[mark:conclude]] လေးကိုင်းဆိုရင် တစ်လွှာလုံးရဲ့ အလုပ်က နှစ်ဆ တိုးသွားတယ်။ အရွက်တစ်ခုကို အလုပ်တစ်ယူနစ် သတ်မှတ်ရင် နောက်ဆုံးမှာ အန်နှစ်ထပ် ရတယ်။ အဆုံးကနေ ပြန်ပေါင်းရင် တစ်ဝက်စီ လျော့တယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 21.4–21.5   ·   p. 881
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: close-text
+        type: pdf.close
+        at:
+          scene: start
+      - id: write-0
+        type: whiteboard.apply
+        at:
+          scene: start
+        open: true
+        clear: true
+        upsertIds:
+          - step-0
+          - ink-6
+        drawMs: 1430
+      - id: write-1
+        type: whiteboard.apply
+        at:
+          mark: link
+        upsertIds:
+          - ink-1
+          - step-1
+          - ink-7
+          - ink-8
+          - ink-9
+        drawMs: 1925
+      - id: write-2
+        type: whiteboard.apply
+        at:
+          mark: conclude
+        upsertIds:
+          - ink-3
+          - step-2
+          - ink-5
+          - ink-10
+        drawMs: 1760
+  - id: rule
+    narration: တစ်လွှာလုံးစာ အချိုးကို အရင်ရှာပါ။ [[mark:read]] လျော့ရင် အပေါ်လွှာ၊ တူရင် အလွှာအရေအတွက်၊ တိုးရင် နောက်ဆုံးလွှာက အဖြေကို ဆုံးဖြတ်ပေးတယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 21.4–21.5   ·   p. 881
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: shut
+        type: whiteboard.apply
+        at:
+          scene: start
+        open: false
+      - id: show-idea
+        type: slide.show
+        at:
+          scene: start
+        slideId: idea
+      - id: read
+        type: slide.point
+        at:
+          mark: read
+        target:
+          x: 0.48
+          y: 0.62
+  - id: experiment
+    chapter: Python နဲ့ စစ်ကြည့်မယ်
+    narration: အဖြေမကြည့်ခင် ဂဏန်းတွေကို ကိုယ်တိုင် အစားထိုးကြည့်ရအောင်။ [[mark:focus]] အရွယ် ၈ က စမယ်။ ခွဲတဲ့ အကိုင်း ၁၊ ၂၊ ၄ အတွက် လွှာတိုင်းရဲ့ ကိန်းတွေကို ဖတ်ပါ။ ဘယ်စာရင်းက တစ်လျှောက်လုံး ညီနေသလဲ။ [[mark:execute]] တွက်ထားတာနဲ့ တိုက်ကြည့်ဖို့ Run နှိပ်မယ်။ [[mark:compare]] ဒုတိယရလဒ်ကို စာရွက်ပေါ်မှာ မှတ်ထားပါ။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 21.4–21.5   ·   p. 881
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: editor
+        type: slide.close
+        at:
+          scene: start
+      - id: open-file
+        type: workspace.openFile
+        at:
+          scene: start
+        path: main.py
+      - id: focus
+        type: editor.select
+        at:
+          mark: focus
+        target:
+          file: main.py
+          text: cases = [1, 2]
+      - id: run
+        type: runtime.run
+        at:
+          mark: execute
+      - type: expect.output
+        id: check
+        at:
+          afterAction: run
+        contains: 2 => [8.0, 8.0, 8.0, 8.0]
+      - id: compare
+        type: console.point
+        at:
+          mark: compare
+        target:
+          text: 2 => [8.0, 8.0, 8.0, 8.0]
+  - id: prediction
+    narration: သင်ခန်းစာကို ခဏရပ်ပြီး စာရင်းအဆုံးမှာ ကော်မာခံ၊ ၄ ကို ထပ်ထည့်ပြီး ကိုယ်တိုင် တွက်ကြည့်ပါ။ [[mark:edit]] တတိယအကြိမ်အတွက် ၄ ကို ရွေးလိုက်မယ်။ အရင်အဖြေတွေနဲ့ ဘာကွာမလဲ။ [[mark:again]] အဖြေတွေကို တစ်ကြောင်းစီ ထုတ်ကြည့်မယ်။ [[mark:explain]] လေးကိုင်းခွဲတဲ့အခါ တစ်လွှာစာ ၈၊ ၁၆၊ ၃၂၊ ၆၄ ဖြစ်လာတယ်။ နောက်ဆုံးလွှာတစ်ခုတည်းက အရင်သုံးလွှာပေါင်းထက် ပိုကြီးတယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 21.4–21.5   ·   p. 881
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: dock
+        type: runtime.collapseDock
+        at:
+          scene: start
+      - id: extra-case
+        type: editor.type
+        at:
+          mark: edit
+        target:
+          file: main.py
+          after: cases = [1, 2
+        text: ", 4"
+      - id: rerun
+        type: runtime.run
+        at:
+          mark: again
+      - type: expect.output
+        id: verify
+        at:
+          afterAction: rerun
+        contains: 4 => [8.0, 16.0, 32.0, 64.0]
+      - id: explain
+        type: console.point
+        at:
+          mark: explain
+        target:
+          text: 4 => [8.0, 16.0, 32.0, 64.0]
+  - id: exercise
+    chapter: ကိုယ်တိုင် ဖြေကြည့်မယ်
+    narration: နှစ်ကိုင်းစီ ခွဲပေမဲ့ ကိုယ်ပိုင်အလုပ်က အရွယ်အစားရဲ့ နှစ်ထပ်ဖြစ်ရင် ဘယ်အလွှာ အဓိကလဲ။ [[mark:attempt]] ဒီမှာ ခဏရပ်ထားပြီး အရင်ဆုံး ပေးထားချက်ကို ရေးချပါ။ ဘယ်အဆင့်မှာ ခုနက သဘောတရားကို သုံးမလဲ။ [[mark:solution]] နောက်အလွှာ အလုပ်စုစုပေါင်း တစ်ဝက်ပဲ ကျန်တယ်။ ပထမအလွှာက အန်နှစ်ထပ်၊ အားလုံးပေါင်းက အန်နှစ်ထပ် နှစ်ဆထက် မပိုဘူး။ နယ်နိမိတ် နှစ်ဖက်နဲ့ သက်သေပြထားတာကြောင့် နှစ်ထပ်နှုန်းပဲ ရတယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 21.4–21.5   ·   p. 881
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: show-practice
+        type: slide.show
+        at:
+          scene: start
+        slideId: practice
+      - id: pause
+        type: slide.point
+        at:
+          mark: attempt
+        target:
+          x: 0.5
+          y: 0.73
+      - id: show-worked
+        type: slide.show
+        at:
+          mark: solution
+        slideId: worked
+      - id: point-answer
+        type: slide.point
+        at:
+          mark: solution
+          offsetMs: 650
+        target:
+          x: 0.5
+          y: 0.62
+  - id: recap
+    narration: မူရင်းစာအုပ် စာမျက်နှာ ၈၈၉ မှာရှိတဲ့ အခန်း ၂၁ ရဲ့ ပုစ္ဆာနံပါတ် ၁ ကို ဆက်ဖြေကြည့်ပါ။ [[mark:result]] ပေးထားချက်တစ်ခု ပြောင်းလိုက်ရင် ဘယ်အဆင့်ကစပြီး ပြန်တွက်ရမလဲ စဉ်းစားပါ။ [[mark:takeaway]] လျော့ရင် အပေါ်လွှာ၊ တူရင် အလွှာအရေအတွက်၊ တိုးရင် နောက်ဆုံးလွှာက အဖြေကို ဆုံးဖြတ်ပေးတယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 21.4–21.5   ·   p. 881
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+      - title: Mathematics for Computer Science · Problem 21.1 · p. 889
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: show-recall
+        type: slide.show
+        at:
+          scene: start
+        slideId: recall
+      - id: result
+        type: slide.point
+        at:
+          mark: result
+        target:
+          x: 0.5
+          y: 0.4
+      - id: takeaway
+        type: slide.point
+        at:
+          mark: takeaway
+        target:
+          x: 0.48
+          y: 0.62
+checks:
+  - type: timing.p95Ms
+    max: 300

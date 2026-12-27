@@ -1,0 +1,678 @@
+schemaVersion: 1
+lesson:
+  slug: mcs-090-sample-space
+  title: ကွန်ပျူတာသိပ္ပံအတွက် သင်္ချာ 090 · ရလဒ်တိုင်း အခွင့်အရေး တူလား
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Sample spaces
+    entryFilePath: main.py
+    sidebarStartsCollapsed: true
+    files:
+      main.py: |
+        # ရလဒ်တိုင်း အခွင့်အရေး တူလား
+
+        from fractions import Fraction
+        from itertools import product
+
+        def test(n):
+            d=range(1,7)
+            return Fraction(sum(a+b==n for a,b in product(d,repeat=2)),36)
+
+        cases = [2, 7]
+        for n in cases:
+            print(n, "=>", test(n))
+  slides:
+    - id: ask
+      contentType: html
+      name: ရလဒ်တိုင်း အခွင့်အရေး တူလား
+      content: '<style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#122a4b;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#8adaff">MCS &nbsp; / &nbsp; 090 &nbsp; &nbsp; <span style="color:#d6ddea">SAMPLE SPACES</span></div><div class="figure"><svg viewBox="0 0 480 480" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><rect x="70" y="70" width="48.333333333333336" height="49.333333333333336" rx="6" stroke="#8adaff" fill="#8adaff" fill-opacity="0.23" stroke-width="3"/><rect x="70" y="128.33333333333331" width="48.333333333333336" height="49.333333333333336" rx="6" stroke="#8adaff" fill="#8adaff" fill-opacity="0.23" stroke-width="3"/><rect x="70" y="186.66666666666666" width="48.333333333333336" height="49.333333333333336" rx="6" stroke="#8adaff" fill="#8adaff" fill-opacity="0.23" stroke-width="3"/><rect x="70" y="245" width="48.333333333333336" height="49.333333333333336" rx="6" stroke="#8adaff" fill="#8adaff" fill-opacity="0.23" stroke-width="3"/><rect x="70" y="303.3333333333333" width="48.333333333333336" height="49.333333333333336" rx="6" stroke="#8adaff" fill="#8adaff" fill-opacity="0.23" stroke-width="3"/><rect x="70" y="361.6666666666667" width="48.333333333333336" height="49.333333333333336" rx="6" stroke="#ffcd65" fill="#ffcd65" fill-opacity="0.95" stroke-width="3"/><rect x="128.33333333333331" y="70" width="48.333333333333336" height="49.333333333333336" rx="6" stroke="#8adaff" fill="#8adaff" fill-opacity="0.23" stroke-width="3"/><rect x="128.33333333333331" y="128.33333333333331" width="48.333333333333336" height="49.333333333333336" rx="6" stroke="#8adaff" fill="#8adaff" fill-opacity="0.23" stroke-width="3"/><rect x="128.33333333333331" y="186.66666666666666" width="48.333333333333336" height="49.333333333333336" rx="6" stroke="#8adaff" fill="#8adaff" fill-opacity="0.23" stroke-width="3"/><rect x="128.33333333333331" y="245" width="48.333333333333336" height="49.333333333333336" rx="6" stroke="#8adaff" fill="#8adaff" fill-opacity="0.23" stroke-width="3"/><rect x="128.33333333333331" y="303.3333333333333" width="48.333333333333336" height="49.333333333333336" rx="6" stroke="#ffcd65" fill="#ffcd65" fill-opacity="0.95" stroke-width="3"/><rect x="128.33333333333331" y="361.6666666666667" width="48.333333333333336" height="49.333333333333336" rx="6" stroke="#8adaff" fill="#8adaff" fill-opacity="0.23" stroke-width="3"/><rect x="186.66666666666666" y="70" width="48.333333333333336" height="49.333333333333336" rx="6" stroke="#8adaff" fill="#8adaff" fill-opacity="0.23" stroke-width="3"/><rect x="186.66666666666666" y="128.33333333333331" width="48.333333333333336" height="49.333333333333336" rx="6" stroke="#8adaff" fill="#8adaff" fill-opacity="0.23" stroke-width="3"/><rect x="186.66666666666666" y="186.66666666666666" width="48.333333333333336" height="49.333333333333336" rx="6" stroke="#8adaff" fill="#8adaff" fill-opacity="0.23" stroke-width="3"/><rect x="186.66666666666666" y="245" width="48.333333333333336" height="49.333333333333336" rx="6" stroke="#ffcd65" fill="#ffcd65" fill-opacity="0.95" stroke-width="3"/><rect x="186.66666666666666" y="303.3333333333333" width="48.333333333333336" height="49.333333333333336" rx="6" stroke="#8adaff" fill="#8adaff" fill-opacity="0.23" stroke-width="3"/><rect x="186.66666666666666" y="361.6666666666667" width="48.333333333333336" height="49.333333333333336" rx="6" stroke="#8adaff" fill="#8adaff" fill-opacity="0.23" stroke-width="3"/><rect x="245" y="70" width="48.333333333333336" height="49.333333333333336" rx="6" stroke="#8adaff" fill="#8adaff" fill-opacity="0.23" stroke-width="3"/><rect x="245" y="128.33333333333331" width="48.333333333333336" height="49.333333333333336" rx="6" stroke="#8adaff" fill="#8adaff" fill-opacity="0.23" stroke-width="3"/><rect x="245" y="186.66666666666666" width="48.333333333333336" height="49.333333333333336" rx="6" stroke="#ffcd65" fill="#ffcd65" fill-opacity="0.95" stroke-width="3"/><rect x="245" y="245" width="48.333333333333336" height="49.333333333333336" rx="6" stroke="#8adaff" fill="#8adaff" fill-opacity="0.23" stroke-width="3"/><rect x="245" y="303.3333333333333" width="48.333333333333336" height="49.333333333333336" rx="6" stroke="#8adaff" fill="#8adaff" fill-opacity="0.23" stroke-width="3"/><rect x="245" y="361.6666666666667" width="48.333333333333336" height="49.333333333333336" rx="6" stroke="#8adaff" fill="#8adaff" fill-opacity="0.23" stroke-width="3"/><rect x="303.3333333333333" y="70" width="48.333333333333336" height="49.333333333333336" rx="6" stroke="#8adaff" fill="#8adaff" fill-opacity="0.23" stroke-width="3"/><rect x="303.3333333333333" y="128.33333333333331" width="48.333333333333336" height="49.333333333333336" rx="6" stroke="#ffcd65" fill="#ffcd65" fill-opacity="0.95" stroke-width="3"/><rect x="303.3333333333333" y="186.66666666666666" width="48.333333333333336" height="49.333333333333336" rx="6" stroke="#8adaff" fill="#8adaff" fill-opacity="0.23" stroke-width="3"/><rect x="303.3333333333333" y="245" width="48.333333333333336" height="49.333333333333336" rx="6" stroke="#8adaff" fill="#8adaff" fill-opacity="0.23" stroke-width="3"/><rect x="303.3333333333333" y="303.3333333333333" width="48.333333333333336" height="49.333333333333336" rx="6" stroke="#8adaff" fill="#8adaff" fill-opacity="0.23" stroke-width="3"/><rect x="303.3333333333333" y="361.6666666666667" width="48.333333333333336" height="49.333333333333336" rx="6" stroke="#8adaff" fill="#8adaff" fill-opacity="0.23" stroke-width="3"/><rect x="361.6666666666667" y="70" width="48.333333333333336" height="49.333333333333336" rx="6" stroke="#ffcd65" fill="#ffcd65" fill-opacity="0.95" stroke-width="3"/><rect x="361.6666666666667" y="128.33333333333331" width="48.333333333333336" height="49.333333333333336" rx="6" stroke="#8adaff" fill="#8adaff" fill-opacity="0.23" stroke-width="3"/><rect x="361.6666666666667" y="186.66666666666666" width="48.333333333333336" height="49.333333333333336" rx="6" stroke="#8adaff" fill="#8adaff" fill-opacity="0.23" stroke-width="3"/><rect x="361.6666666666667" y="245" width="48.333333333333336" height="49.333333333333336" rx="6" stroke="#8adaff" fill="#8adaff" fill-opacity="0.23" stroke-width="3"/><rect x="361.6666666666667" y="303.3333333333333" width="48.333333333333336" height="49.333333333333336" rx="6" stroke="#8adaff" fill="#8adaff" fill-opacity="0.23" stroke-width="3"/><rect x="361.6666666666667" y="361.6666666666667" width="48.333333333333336" height="49.333333333333336" rx="6" stroke="#8adaff" fill="#8adaff" fill-opacity="0.23" stroke-width="3"/></svg></div><div data-fit style="position:absolute;left:8%;top:25%;width:47%;height:36%;display:flex;align-items:center;font-size:3.75vw;line-height:1.85;font-weight:700;text-wrap:balance">ရလဒ်တိုင်း အခွင့်အရေး တူလား</div><div data-fit style="position:absolute;left:8%;top:65%;width:47%;height:14%;font-size:3.9473671875vw;color:#ffcd65" class="math">P(sum = 7) = 1/11 ?</div><div style="position:absolute;bottom:9%;left:8%;border-top:1px solid #ffffff50;padding-top:1vw;font:600 1.32vw Arial;letter-spacing:.09em;color:#d6ddea">MATHEMATICS FOR COMPUTER SCIENCE &nbsp; / &nbsp; p. 688</div></main>'
+    - id: idea
+      contentType: html
+      name: ရလဒ်တိုင်း အခွင့်အရေး တူလား
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#122a4b;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#8adaff">MCS &nbsp; / &nbsp; 090 &nbsp; &nbsp; <span style="color:#d6ddea">SAMPLE SPACES</span></div><div style="position:absolute;left:0;width:100%;text-align:center;top:29%;color:#8adaff;font-weight:700;font-size:2.4vw">မှတ်ထားရမယ့်အချက်</div><div style="position:absolute;left:0;top:40%;height:23%;width:100%;display:flex;justify-content:center;align-items:center;font-size:7.7vw" class="math">P(E) = Σω∈E P(ω)</div><div style="position:absolute;top:69%;height:.5vw;left:43%;width:14%;background:#8adaff"></div><div style="position:absolute;bottom:9%;width:100%;text-align:center;color:#c6cfdf;font:1.55vw Arial">MIT 6.042J &nbsp; / &nbsp; p. 688</div></main>
+    - id: practice
+      contentType: html
+      name: အရင် ကိုယ်တိုင်ဖြေပါ
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#122a4b;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#8adaff">MCS &nbsp; / &nbsp; 090 &nbsp; &nbsp; <span style="color:#d6ddea">SAMPLE SPACES</span></div><div style="position:absolute;top:22%;width:100%;text-align:center;font-weight:700;color:#8adaff;font-size:2.16vw">အရင် ကိုယ်တိုင်ဖြေပါ</div><div data-fit  style="position:absolute;left:8%;top:31%;width:84%;height:40%;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.8;text-wrap:balance;font-size:3.68vw;font-weight:700">ပေါင်းလဒ် ၇ သို့မဟုတ် ၁၁ ဖြစ်နိုင်ခြေကို ရှာပါ။</div><div style="position:absolute;display:flex;gap:1vw;top:78%;left:45%;width:10%"><i style="height:.4vw;flex:1;background:#8adaff"></i><i style="height:.4vw;flex:1;background:#ffffff3d"></i></div></main>
+    - id: worked
+      contentType: html
+      name: အဖြေတိုက်ကြည့်ပါ
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#122a4b;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#8adaff">MCS &nbsp; / &nbsp; 090 &nbsp; &nbsp; <span style="color:#d6ddea">SAMPLE SPACES</span></div><div style="position:absolute;top:22%;width:100%;text-align:center;font-weight:700;color:#8adaff;font-size:2.16vw">အဖြေတိုက်ကြည့်ပါ</div><div data-fit class="math" style="position:absolute;left:8%;top:31%;width:84%;height:40%;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.8;text-wrap:balance;font-size:7.8vw;font-weight:400">(6 + 2)/36 = 2/9</div><div style="position:absolute;display:flex;gap:1vw;top:78%;left:45%;width:10%"><i style="height:.4vw;flex:1;background:#8adaff"></i><i style="height:.4vw;flex:1;background:#8adaff"></i></div></main>
+    - id: recall
+      contentType: html
+      name: ရလဒ်တိုင်း အခွင့်အရေး တူလား
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#122a4b;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#8adaff">MCS &nbsp; / &nbsp; 090 &nbsp; &nbsp; <span style="color:#d6ddea">SAMPLE SPACES</span></div><div style="position:absolute;top:10%;right:8%;font:600 1.58vw Arial;letter-spacing:.04em;color:#d6ddea">Problem 16.2 &nbsp; · &nbsp; p. 691</div><div style="position:absolute;left:0;width:100%;text-align:center;top:29%;color:#ffcd65;font-weight:700;font-size:2.4vw">ပြန်စဉ်းစားကြည့်ပါ</div><div style="position:absolute;left:0;top:40%;height:23%;width:100%;display:flex;justify-content:center;align-items:center;font-size:7.7vw" class="math">P(E) = Σω∈E P(ω)</div><div style="position:absolute;top:69%;height:.5vw;left:43%;width:14%;background:#ffcd65"></div><div style="position:absolute;bottom:8%;width:100%;text-align:center;color:#c6cfdf;font:1.43vw Arial">Mathematics for Computer Science · Lehman, Leighton &amp; Meyer · 2015 · p. 688 · CC BY-NC-SA 3.0</div></main>
+  whiteboardAssets:
+    - id: step-0
+      kind: text
+      x: 530
+      y: 189.375
+      width: 550
+      height: 41.25
+      strokeColor: "#1e1e1e"
+      text: Ω = {1,…,6} × {1,…,6}
+      align: center
+      fontSize: 33
+    - id: ink-1
+      kind: freedraw
+      x: 790
+      y: 249
+      width: 30
+      height: 65
+      strokeColor: "#1971c2"
+      stroke: arrow-down
+    - id: step-1
+      kind: text
+      x: 530
+      y: 343.375
+      width: 550
+      height: 41.25
+      strokeColor: "#1e1e1e"
+      text: E = {(1,6),(2,5),…,(6,1)}
+      align: center
+      fontSize: 33
+    - id: ink-3
+      kind: freedraw
+      x: 790
+      y: 403
+      width: 30
+      height: 65
+      strokeColor: "#2f9e44"
+      stroke: arrow-down
+    - id: step-2
+      kind: text
+      x: 530
+      y: 497.375
+      width: 550
+      height: 41.25
+      strokeColor: "#2f9e44"
+      text: P(E) = 6/36 = 1/6
+      align: center
+      fontSize: 33
+    - id: ink-5
+      kind: freedraw
+      x: 639.505
+      y: 542
+      width: 330.99
+      height: 14
+      strokeColor: "#2f9e44"
+      stroke: double-underline
+    - id: ink-6
+      kind: rectangle
+      x: 282
+      y: 272
+      width: 35
+      height: 35
+      strokeColor: "#1971c2"
+    - id: ink-7
+      kind: rectangle
+      x: 317
+      y: 272
+      width: 35
+      height: 35
+      strokeColor: "#1971c2"
+    - id: ink-8
+      kind: rectangle
+      x: 352
+      y: 272
+      width: 35
+      height: 35
+      strokeColor: "#1971c2"
+    - id: ink-9
+      kind: rectangle
+      x: 387
+      y: 272
+      width: 35
+      height: 35
+      strokeColor: "#1971c2"
+    - id: ink-10
+      kind: rectangle
+      x: 422
+      y: 272
+      width: 35
+      height: 35
+      strokeColor: "#1971c2"
+    - id: ink-11
+      kind: rectangle
+      x: 457
+      y: 272
+      width: 35
+      height: 35
+      strokeColor: "#f08c00"
+      backgroundColor: "#ffec99"
+      fillStyle: hachure
+    - id: ink-12
+      kind: rectangle
+      x: 282
+      y: 307
+      width: 35
+      height: 35
+      strokeColor: "#1971c2"
+    - id: ink-13
+      kind: rectangle
+      x: 317
+      y: 307
+      width: 35
+      height: 35
+      strokeColor: "#1971c2"
+    - id: ink-14
+      kind: rectangle
+      x: 352
+      y: 307
+      width: 35
+      height: 35
+      strokeColor: "#1971c2"
+    - id: ink-15
+      kind: rectangle
+      x: 387
+      y: 307
+      width: 35
+      height: 35
+      strokeColor: "#1971c2"
+    - id: ink-16
+      kind: rectangle
+      x: 422
+      y: 307
+      width: 35
+      height: 35
+      strokeColor: "#f08c00"
+      backgroundColor: "#ffec99"
+      fillStyle: hachure
+    - id: ink-17
+      kind: rectangle
+      x: 457
+      y: 307
+      width: 35
+      height: 35
+      strokeColor: "#1971c2"
+    - id: ink-18
+      kind: rectangle
+      x: 282
+      y: 342
+      width: 35
+      height: 35
+      strokeColor: "#1971c2"
+    - id: ink-19
+      kind: rectangle
+      x: 317
+      y: 342
+      width: 35
+      height: 35
+      strokeColor: "#1971c2"
+    - id: ink-20
+      kind: rectangle
+      x: 352
+      y: 342
+      width: 35
+      height: 35
+      strokeColor: "#1971c2"
+    - id: ink-21
+      kind: rectangle
+      x: 387
+      y: 342
+      width: 35
+      height: 35
+      strokeColor: "#f08c00"
+      backgroundColor: "#ffec99"
+      fillStyle: hachure
+    - id: ink-22
+      kind: rectangle
+      x: 422
+      y: 342
+      width: 35
+      height: 35
+      strokeColor: "#1971c2"
+    - id: ink-23
+      kind: rectangle
+      x: 457
+      y: 342
+      width: 35
+      height: 35
+      strokeColor: "#1971c2"
+    - id: ink-24
+      kind: rectangle
+      x: 282
+      y: 377
+      width: 35
+      height: 35
+      strokeColor: "#1971c2"
+    - id: ink-25
+      kind: rectangle
+      x: 317
+      y: 377
+      width: 35
+      height: 35
+      strokeColor: "#1971c2"
+    - id: ink-26
+      kind: rectangle
+      x: 352
+      y: 377
+      width: 35
+      height: 35
+      strokeColor: "#f08c00"
+      backgroundColor: "#ffec99"
+      fillStyle: hachure
+    - id: ink-27
+      kind: rectangle
+      x: 387
+      y: 377
+      width: 35
+      height: 35
+      strokeColor: "#1971c2"
+    - id: ink-28
+      kind: rectangle
+      x: 422
+      y: 377
+      width: 35
+      height: 35
+      strokeColor: "#1971c2"
+    - id: ink-29
+      kind: rectangle
+      x: 457
+      y: 377
+      width: 35
+      height: 35
+      strokeColor: "#1971c2"
+    - id: ink-30
+      kind: rectangle
+      x: 282
+      y: 412
+      width: 35
+      height: 35
+      strokeColor: "#1971c2"
+    - id: ink-31
+      kind: rectangle
+      x: 317
+      y: 412
+      width: 35
+      height: 35
+      strokeColor: "#f08c00"
+      backgroundColor: "#ffec99"
+      fillStyle: hachure
+    - id: ink-32
+      kind: rectangle
+      x: 352
+      y: 412
+      width: 35
+      height: 35
+      strokeColor: "#1971c2"
+    - id: ink-33
+      kind: rectangle
+      x: 387
+      y: 412
+      width: 35
+      height: 35
+      strokeColor: "#1971c2"
+    - id: ink-34
+      kind: rectangle
+      x: 422
+      y: 412
+      width: 35
+      height: 35
+      strokeColor: "#1971c2"
+    - id: ink-35
+      kind: rectangle
+      x: 457
+      y: 412
+      width: 35
+      height: 35
+      strokeColor: "#1971c2"
+    - id: ink-36
+      kind: rectangle
+      x: 282
+      y: 447
+      width: 35
+      height: 35
+      strokeColor: "#f08c00"
+      backgroundColor: "#ffec99"
+      fillStyle: hachure
+    - id: ink-37
+      kind: rectangle
+      x: 317
+      y: 447
+      width: 35
+      height: 35
+      strokeColor: "#1971c2"
+    - id: ink-38
+      kind: rectangle
+      x: 352
+      y: 447
+      width: 35
+      height: 35
+      strokeColor: "#1971c2"
+    - id: ink-39
+      kind: rectangle
+      x: 387
+      y: 447
+      width: 35
+      height: 35
+      strokeColor: "#1971c2"
+    - id: ink-40
+      kind: rectangle
+      x: 422
+      y: 447
+      width: 35
+      height: 35
+      strokeColor: "#1971c2"
+    - id: ink-41
+      kind: rectangle
+      x: 457
+      y: 447
+      width: 35
+      height: 35
+      strokeColor: "#1971c2"
+    - id: ink-42
+      kind: freedraw
+      x: 282
+      y: 497
+      width: 210
+      height: 52
+      strokeColor: "#2f9e44"
+      stroke: brace-up
+  pdf:
+    asset: mit6_042js15_textbook.pdf
+    sha256: a07e73979a55f0be10633fcba12c0195f4475288a9b84331c8eb0de0e0a1571a
+    pages:
+      - 697
+      - 697
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 61089
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results:
+      run:
+        status: success
+        output: |
+          2 => 1/36
+          7 => 1/6
+      rerun:
+        status: success
+        output: |
+          2 => 1/36
+          7 => 1/6
+          10 => 1/12
+scenes:
+  - id: question
+    chapter: ရလဒ်တိုင်း အခွင့်အရေး တူလား
+    narration: မတူတဲ့ အရောင်နှစ်ရောင်ရှိတဲ့ အန်စာတုံး နှစ်တုံးကို သီးခြား လှိမ့်မယ်။ [[mark:look]] ပေါင်းလဒ်က ၂ ကနေ ၁၂ အထိ ရလို့ တစ်မျိုးစီ ၁၁ ပုံတစ်ပုံလား။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 16.2   ·   p. 668
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: show-ask
+        type: slide.show
+        at:
+          scene: start
+        slideId: ask
+      - id: look
+        type: slide.point
+        at:
+          mark: look
+        target:
+          x: 0.21
+          y: 0.76
+  - id: original
+    chapter: မူရင်းစာအုပ်နဲ့ တွဲဖတ်မယ်
+    narration: စာမျက်နှာ ၆၈၈ ကို ကြည့်ပါ။ ဖြစ်ရပ်ထဲက အဖြေအရေအတွက်ကို စုစုပေါင်းနဲ့ စားတဲ့ စည်းကမ်းကို ကြည့်ပါ။ ဒီစာမျက်နှာမှာ အဖြေတစ်ခုချင်းစီ အခွင့်အလမ်းတူဖို့ အထူးပြောထားတယ်။ [[mark:passage]] အန်စာတုံးနှစ်လုံး ပေါင်းလဒ် ၂ နဲ့ ၇ ကို တစ်ခုစီလို့ ယူရင် အဲဒီယူဆချက် ပြည့်သလား။ ပေါင်းလဒ်တစ်ခုစီ နောက်ကွယ်မှာ ဘယ်နှတွဲ ရှိသလဲ ရှာမယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015) · p. 688
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+      - title: CC BY-NC-SA 3.0
+        url: https://creativecommons.org/licenses/by-nc-sa/3.0/
+    actions:
+      - id: put-away
+        type: slide.close
+        at:
+          scene: start
+      - id: open-text
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.85
+        x: 0.5
+        y: 0.27
+      - id: read-text
+        type: pdf.show
+        at:
+          mark: passage
+        page: 1
+        zoom: 2.38
+        x: 0.5
+        y: 0.58
+  - id: derive
+    chapter: အဆင့်ဆင့် ဆက်စဉ်းစားမယ်
+    narration: အရောင်တစ်ရောင်ကို အတန်း၊ နောက်တစ်ရောင်ကို ကော်လံထားပါ။ တရားမျှတပြီး တစ်လုံးနဲ့တစ်လုံး လွတ်လပ်လို့ အကွက် ၃၆ ကွက်စီမှာ ဖြစ်နိုင်ခြေ ၃၆ ပုံ ၁ ပုံစီ ရတယ်။ [[mark:link]] ပေါင်းလဒ် ၇ ဖြစ်တဲ့ အကွက်တွေကို ထောင့်ဖြတ်တစ်လျှောက် ခြစ်ပါ။ ပထမအန်စာ ဘာထွက်ထွက် သူနဲ့လိုက်ဖက်တဲ့ ဒုတိယတန်ဖိုး တစ်ခုတိတိ ရှိတယ်။ [[mark:conclude]] ပေါင်းလဒ် ၂ အတွက်တော့ နှစ်ခုလုံး ၁ ထွက်တဲ့ တစ်ကွက်ပဲရှိတယ်။ ဒါကြောင့် ပေါင်းလဒ်တွေကို တူညီတဲ့ အလေးချိန်ပေးလို့ မရဘူး။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 16.2   ·   p. 668
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: close-text
+        type: pdf.close
+        at:
+          scene: start
+      - id: write-0
+        type: whiteboard.apply
+        at:
+          scene: start
+        open: true
+        clear: true
+        upsertIds:
+          - step-0
+          - ink-6
+          - ink-7
+          - ink-8
+          - ink-9
+          - ink-10
+          - ink-11
+        drawMs: 2255
+      - id: write-1
+        type: whiteboard.apply
+        at:
+          mark: link
+        upsertIds:
+          - ink-1
+          - step-1
+          - ink-12
+          - ink-13
+          - ink-14
+          - ink-15
+          - ink-16
+          - ink-17
+          - ink-18
+          - ink-19
+          - ink-20
+          - ink-21
+          - ink-22
+          - ink-23
+          - ink-24
+          - ink-25
+          - ink-26
+          - ink-27
+          - ink-28
+          - ink-29
+          - ink-30
+          - ink-31
+          - ink-32
+          - ink-33
+          - ink-34
+          - ink-35
+          - ink-36
+          - ink-37
+          - ink-38
+          - ink-39
+          - ink-40
+          - ink-41
+        drawMs: 3350
+      - id: write-2
+        type: whiteboard.apply
+        at:
+          mark: conclude
+        upsertIds:
+          - ink-3
+          - step-2
+          - ink-5
+          - ink-42
+        drawMs: 1760
+  - id: rule
+    narration: နမူနာရလဒ်တွေ ရေးပါ။ [[mark:read]] လိုချင်တဲ့ ဖြစ်ရပ်ကို ရွေးပါ။ တစ်ခုချင်း အလေးချိန် သတ်မှတ်ပြီးမှ ပေါင်းပါ။ အလေးချိန်တူမှသာ အရေအတွက်ချင်း စားလို့ရပါတယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 16.2   ·   p. 668
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: shut
+        type: whiteboard.apply
+        at:
+          scene: start
+        open: false
+      - id: show-idea
+        type: slide.show
+        at:
+          scene: start
+        slideId: idea
+      - id: read
+        type: slide.point
+        at:
+          mark: read
+        target:
+          x: 0.48
+          y: 0.62
+  - id: experiment
+    chapter: Python နဲ့ စစ်ကြည့်မယ်
+    narration: ဒီမှာ စက္ကူပေါ်က တွက်ချက်မှုနဲ့ စက်က တွက်ပေးတဲ့အဖြေ တူမတူ စစ်ကြမယ်။ [[mark:focus]] ၁၀ အတွက် ပထမအန်စာ ဘယ်လောက်ကစပြီး တွဲဖက် ရနိုင်မလဲ။ [[mark:execute]] အဖြေတွေကို တစ်ကြောင်းစီ ထုတ်ကြည့်မယ်။ [[mark:compare]] ဒီနှစ်ကြောင်းမှာ ထည့်တဲ့ကိန်းနဲ့ ထွက်တဲ့အဖြေကို ယှဉ်ပါ။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 16.2   ·   p. 668
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: editor
+        type: slide.close
+        at:
+          scene: start
+      - id: open-file
+        type: workspace.openFile
+        at:
+          scene: start
+        path: main.py
+      - id: focus
+        type: editor.select
+        at:
+          mark: focus
+        target:
+          file: main.py
+          text: cases = [2, 7]
+      - id: run
+        type: runtime.run
+        at:
+          mark: execute
+      - type: expect.output
+        id: check
+        at:
+          afterAction: run
+        contains: 7 => 1/6
+      - id: compare
+        type: console.point
+        at:
+          mark: compare
+        target:
+          text: 7 => 1/6
+  - id: prediction
+    narration: သင်ခန်းစာကို ခဏရပ်ပြီး စာရင်းအဆုံးမှာ ကော်မာခံ၊ ၁၀ ကို ထပ်ထည့်ပြီး ကိုယ်တိုင် တွက်ကြည့်ပါ။ [[mark:edit]] အခု ၁၀ ကို ထည့်တဲ့အခါ ဘာပြောင်းလဲဆိုတာ ကြည့်ပါ။ နောက်တစ်ကြောင်းမှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:again]] အခု Run နှိပ်ပြီး ခန့်မှန်းချက်ကို တိုက်ကြည့်ရအောင်။ [[mark:explain]] ၁၀ ရဖို့ ၄ နဲ့ ၆၊ ၅ နဲ့ ၅၊ ၆ နဲ့ ၄ ဆိုပြီး သုံးတွဲပဲ ရှိတယ်။ ၃၆ ပုံ ၃ ပုံက ၁၂ ပုံတစ်ပုံပါ။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 16.2   ·   p. 668
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: dock
+        type: runtime.collapseDock
+        at:
+          scene: start
+      - id: extra-case
+        type: editor.type
+        at:
+          mark: edit
+        target:
+          file: main.py
+          after: cases = [2, 7
+        text: ", 10"
+      - id: rerun
+        type: runtime.run
+        at:
+          mark: again
+      - type: expect.output
+        id: verify
+        at:
+          afterAction: rerun
+        contains: 10 => 1/12
+      - id: explain
+        type: console.point
+        at:
+          mark: explain
+        target:
+          text: 10 => 1/12
+  - id: exercise
+    chapter: ကိုယ်တိုင် ဖြေကြည့်မယ်
+    narration: ပေါင်းလဒ် ၇ သို့မဟုတ် ၁၁ ဖြစ်နိုင်ခြေကို ရှာပါ။ [[mark:attempt]] ကိုယ့်အဖြေနဲ့ ကိုယ့်အကြောင်းပြချက်ကို အခု ချရေးပါ။ တစ်ဆင့်ကနေ နောက်တစ်ဆင့်ကို ခုန်ကျော်ထားတာ ရှိမရှိ ပြန်စစ်ပါ။ [[mark:solution]] ၁၁ အတွက် ၅ နဲ့ ၆ ကို အစဉ်ပြောင်းပြီး နှစ်မျိုး ရတယ်။ ၇ နဲ့ တစ်ပြိုင်နက် မဖြစ်နိုင်လို့ ခြောက်ကွက်နဲ့ နှစ်ကွက် တန်းပေါင်းနိုင်တယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 16.2   ·   p. 668
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: show-practice
+        type: slide.show
+        at:
+          scene: start
+        slideId: practice
+      - id: pause
+        type: slide.point
+        at:
+          mark: attempt
+        target:
+          x: 0.5
+          y: 0.73
+      - id: show-worked
+        type: slide.show
+        at:
+          mark: solution
+        slideId: worked
+      - id: point-answer
+        type: slide.point
+        at:
+          mark: solution
+          offsetMs: 650
+        target:
+          x: 0.5
+          y: 0.62
+  - id: recap
+    narration: မူရင်းစာအုပ် စာမျက်နှာ ၆၉၁ မှာရှိတဲ့ အခန်း ၁၆ ရဲ့ ပုစ္ဆာနံပါတ် ၂ ကို ဆက်ဖြေကြည့်ပါ။ [[mark:result]] ဒီအချက်ကို အခြားနည်းနဲ့ပါ စစ်နိုင်မလား စဉ်းစားပါ။ [[mark:takeaway]] အလေးချိန်တူမှသာ အရေအတွက်ချင်း စားလို့ရပါတယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 16.2   ·   p. 668
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+      - title: Mathematics for Computer Science · Problem 16.2 · p. 691
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: show-recall
+        type: slide.show
+        at:
+          scene: start
+        slideId: recall
+      - id: result
+        type: slide.point
+        at:
+          mark: result
+        target:
+          x: 0.5
+          y: 0.4
+      - id: takeaway
+        type: slide.point
+        at:
+          mark: takeaway
+        target:
+          x: 0.48
+          y: 0.62
+checks:
+  - type: timing.p95Ms
+    max: 300

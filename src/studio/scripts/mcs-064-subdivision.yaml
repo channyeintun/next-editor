@@ -1,0 +1,473 @@
+schemaVersion: 1
+lesson:
+  slug: mcs-064-subdivision
+  title: ကွန်ပျူတာသိပ္ပံအတွက် သင်္ချာ 064 · အလယ်မှတ် ထည့်ဖုံးလို့ရမလား
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Subdivisions
+    entryFilePath: main.py
+    sidebarStartsCollapsed: true
+    files:
+      main.py: |
+        # အလယ်မှတ် ထည့်ဖုံးလို့ရမလား
+
+        def test(n):
+            v,e=5+n,10+n
+            return v,e,e<=3*v-6
+
+        cases = [0, 1]
+        for n in cases:
+            print(n, "=>", test(n))
+  slides:
+    - id: ask
+      contentType: html
+      name: အလယ်မှတ် ထည့်ဖုံးလို့ရမလား
+      content: '<style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#102d32;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#b4e787">MCS &nbsp; / &nbsp; 064 &nbsp; &nbsp; <span style="color:#d6ddea">SUBDIVISIONS</span></div><div class="figure"><svg viewBox="0 0 480 480" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><path d="M110 104 L370 104" stroke="#b4e787" stroke-width="5" stroke-linecap="round"/><path d="M370 104 L370 376" stroke="#b4e787" stroke-width="5" stroke-linecap="round"/><path d="M370 376 L110 376" stroke="#b4e787" stroke-width="5" stroke-linecap="round"/><circle cx="110" cy="104" r="61" fill="#102d32" stroke="#b4e787" stroke-width="5"/><text x="110" y="107" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,serif" font-size="52" fill="#b4e787">A</text><circle cx="370" cy="104" r="61" fill="#102d32" stroke="#b4e787" stroke-width="5"/><text x="370" y="107" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,serif" font-size="52" fill="#b4e787">X</text><circle cx="370" cy="376" r="61" fill="#102d32" stroke="#b4e787" stroke-width="5"/><text x="370" y="379" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,serif" font-size="52" fill="#b4e787">Y</text><circle cx="110" cy="376" r="61" fill="#102d32" stroke="#ffd379" stroke-width="5"/><text x="110" y="379" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,serif" font-size="52" fill="#ffd379">B</text></svg></div><div data-fit style="position:absolute;left:8%;top:25%;width:47%;height:36%;display:flex;align-items:center;font-size:4.38vw;line-height:1.85;font-weight:700;text-wrap:balance">အလယ်မှတ် ထည့်ဖုံးလို့ရမလား</div><div data-fit style="position:absolute;left:8%;top:65%;width:47%;height:14%;font-size:3.9473671875vw;color:#ffd379" class="math">A — B  →  A — X — B</div><div style="position:absolute;bottom:9%;left:8%;border-top:1px solid #ffffff50;padding-top:1vw;font:600 1.32vw Arial;letter-spacing:.09em;color:#d6ddea">MATHEMATICS FOR COMPUTER SCIENCE &nbsp; / &nbsp; pp. 492–493</div></main>'
+    - id: idea
+      contentType: html
+      name: အလယ်မှတ် ထည့်ဖုံးလို့ရမလား
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#102d32;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#b4e787">MCS &nbsp; / &nbsp; 064 &nbsp; &nbsp; <span style="color:#d6ddea">SUBDIVISIONS</span></div><div style="position:absolute;left:0;width:100%;text-align:center;top:29%;color:#b4e787;font-weight:700;font-size:2.4vw">မှတ်ထားရမယ့်အချက်</div><div style="position:absolute;left:0;top:40%;height:23%;width:100%;display:flex;justify-content:center;align-items:center;font-size:4.205882352941177vw" class="math">K₅ or K₃,₃ subdivision ⇒ nonplanar</div><div style="position:absolute;top:69%;height:.5vw;left:43%;width:14%;background:#b4e787"></div><div style="position:absolute;bottom:9%;width:100%;text-align:center;color:#c6cfdf;font:1.55vw Arial">MIT 6.042J &nbsp; / &nbsp; pp. 492–493</div></main>
+    - id: practice
+      contentType: html
+      name: အရင် ကိုယ်တိုင်ဖြေပါ
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#102d32;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#b4e787">MCS &nbsp; / &nbsp; 064 &nbsp; &nbsp; <span style="color:#d6ddea">SUBDIVISIONS</span></div><div style="position:absolute;top:22%;width:100%;text-align:center;font-weight:700;color:#b4e787;font-size:2.16vw">အရင် ကိုယ်တိုင်ဖြေပါ</div><div data-fit  style="position:absolute;left:8%;top:31%;width:84%;height:40%;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.8;text-wrap:balance;font-size:3.68vw;font-weight:700">လမ်းနှစ်ခု ဖြတ်ဆုံတဲ့ နေရာမှာ ဘုံဆုံမှတ် ထည့်တာနဲ့ တူလား။</div><div style="position:absolute;display:flex;gap:1vw;top:78%;left:45%;width:10%"><i style="height:.4vw;flex:1;background:#b4e787"></i><i style="height:.4vw;flex:1;background:#ffffff3d"></i></div></main>
+    - id: worked
+      contentType: html
+      name: အဖြေတိုက်ကြည့်ပါ
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#102d32;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#b4e787">MCS &nbsp; / &nbsp; 064 &nbsp; &nbsp; <span style="color:#d6ddea">SUBDIVISIONS</span></div><div style="position:absolute;top:22%;width:100%;text-align:center;font-weight:700;color:#b4e787;font-size:2.16vw">အဖြေတိုက်ကြည့်ပါ</div><div data-fit class="math" style="position:absolute;left:8%;top:31%;width:84%;height:40%;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.8;text-wrap:balance;font-size:7.8vw;font-weight:400">4 ≠ 2</div><div style="position:absolute;display:flex;gap:1vw;top:78%;left:45%;width:10%"><i style="height:.4vw;flex:1;background:#b4e787"></i><i style="height:.4vw;flex:1;background:#b4e787"></i></div></main>
+    - id: recall
+      contentType: html
+      name: အလယ်မှတ် ထည့်ဖုံးလို့ရမလား
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#102d32;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#b4e787">MCS &nbsp; / &nbsp; 064 &nbsp; &nbsp; <span style="color:#d6ddea">SUBDIVISIONS</span></div><div style="position:absolute;top:10%;right:8%;font:600 1.58vw Arial;letter-spacing:.04em;color:#d6ddea">Problem 12.2 &nbsp; · &nbsp; p. 494</div><div style="position:absolute;left:0;width:100%;text-align:center;top:29%;color:#ffd379;font-weight:700;font-size:2.4vw">ပြန်စဉ်းစားကြည့်ပါ</div><div style="position:absolute;left:0;top:40%;height:23%;width:100%;display:flex;justify-content:center;align-items:center;font-size:4.205882352941177vw" class="math">K₅ or K₃,₃ subdivision ⇒ nonplanar</div><div style="position:absolute;top:69%;height:.5vw;left:43%;width:14%;background:#ffd379"></div><div style="position:absolute;bottom:8%;width:100%;text-align:center;color:#c6cfdf;font:1.43vw Arial">Mathematics for Computer Science · Lehman, Leighton &amp; Meyer · 2015 · pp. 492–493 · CC BY-NC-SA 3.0</div></main>
+  whiteboardAssets:
+    - id: step-0
+      kind: text
+      x: 530
+      y: 189.375
+      width: 550
+      height: 41.25
+      strokeColor: "#1e1e1e"
+      text: ΔV = 1, ΔE = 1
+      align: center
+      fontSize: 33
+    - id: ink-1
+      kind: freedraw
+      x: 790
+      y: 249
+      width: 30
+      height: 65
+      strokeColor: "#1971c2"
+      stroke: arrow-down
+    - id: step-1
+      kind: text
+      x: 530
+      y: 343.375
+      width: 550
+      height: 41.25
+      strokeColor: "#1e1e1e"
+      text: deg(X) = 2
+      align: center
+      fontSize: 33
+    - id: ink-3
+      kind: freedraw
+      x: 790
+      y: 403
+      width: 30
+      height: 65
+      strokeColor: "#2f9e44"
+      stroke: arrow-down
+    - id: step-2
+      kind: text
+      x: 530
+      y: 497.375
+      width: 550
+      height: 41.25
+      strokeColor: "#2f9e44"
+      text: "K₅ : 10 → 11, 5 → 6"
+      align: center
+      fontSize: 33
+    - id: ink-5
+      kind: freedraw
+      x: 620.035
+      y: 542
+      width: 369.93
+      height: 14
+      strokeColor: "#2f9e44"
+      stroke: double-underline
+    - id: ink-6
+      kind: rectangle
+      x: 278
+      y: 161
+      width: 218
+      height: 74
+      strokeColor: "#1971c2"
+      rounded: true
+    - id: ink-7
+      kind: text
+      x: 278
+      y: 178.625
+      width: 218
+      height: 38.75
+      strokeColor: "#1e1e1e"
+      text: A
+      align: center
+      fontSize: 31
+    - id: ink-8
+      kind: freedraw
+      x: 372
+      y: 240
+      width: 30
+      height: 51
+      strokeColor: "#f08c00"
+      stroke: arrow-down
+    - id: ink-9
+      kind: rectangle
+      x: 278
+      y: 296
+      width: 218
+      height: 74
+      strokeColor: "#1971c2"
+      rounded: true
+    - id: ink-10
+      kind: text
+      x: 278
+      y: 313.625
+      width: 218
+      height: 38.75
+      strokeColor: "#1e1e1e"
+      text: X
+      align: center
+      fontSize: 31
+    - id: ink-11
+      kind: freedraw
+      x: 372
+      y: 375
+      width: 30
+      height: 51
+      strokeColor: "#f08c00"
+      stroke: arrow-down
+    - id: ink-12
+      kind: rectangle
+      x: 278
+      y: 431
+      width: 218
+      height: 74
+      strokeColor: "#f08c00"
+      rounded: true
+    - id: ink-13
+      kind: text
+      x: 278
+      y: 448.625
+      width: 218
+      height: 38.75
+      strokeColor: "#1e1e1e"
+      text: Y
+      align: center
+      fontSize: 31
+    - id: ink-14
+      kind: freedraw
+      x: 372
+      y: 510
+      width: 30
+      height: 51
+      strokeColor: "#f08c00"
+      stroke: arrow-down
+    - id: ink-15
+      kind: rectangle
+      x: 278
+      y: 566
+      width: 218
+      height: 74
+      strokeColor: "#2f9e44"
+      rounded: true
+    - id: ink-16
+      kind: text
+      x: 278
+      y: 583.625
+      width: 218
+      height: 38.75
+      strokeColor: "#1e1e1e"
+      text: B
+      align: center
+      fontSize: 31
+  pdf:
+    asset: mit6_042js15_textbook.pdf
+    sha256: a07e73979a55f0be10633fcba12c0195f4475288a9b84331c8eb0de0e0a1571a
+    pages:
+      - 501
+      - 502
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 61063
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results:
+      run:
+        status: success
+        output: |
+          0 => (5, 10, False)
+          1 => (6, 11, True)
+      rerun:
+        status: success
+        output: |
+          0 => (5, 10, False)
+          1 => (6, 11, True)
+          4 => (9, 14, True)
+scenes:
+  - id: question
+    chapter: အလယ်မှတ် ထည့်ဖုံးလို့ရမလား
+    narration: "[[mark:look]] ဖြတ်ဆုံမှု မရှောင်နိုင်တဲ့ ဂရပ်ထဲက မျဉ်းတစ်ကြောင်းကို နှစ်ပိုင်းခွဲရင် ပြင်ညီပေါ် ဆွဲလို့ရသွားမလား။"
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 12.8   ·   p. 492
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: show-ask
+        type: slide.show
+        at:
+          scene: start
+        slideId: ask
+      - id: look
+        type: slide.point
+        at:
+          mark: look
+        target:
+          x: 0.21
+          y: 0.76
+  - id: original
+    chapter: မူရင်းစာအုပ်နဲ့ တွဲဖတ်မယ်
+    narration: စာမျက်နှာ ၄၉၂ ကို ကြည့်ပါ။ စာအုပ်က အမှတ်ဖျက်တာ၊ အနားဖျက်တာ၊ အနားတစ်ခုရဲ့ အစွန်းနှစ်ဖက် ပေါင်းတာတွေ သုံးပြီး ဂရပ်အသေးတစ်ခု ထုတ်ပြထားတယ်။ [[mark:passage]] ပုံရဲ့ ပထမအဆင့်မှာ ပေါင်းလိုက်တဲ့ အမှတ်နှစ်ခုကို ကြည့်ပါ။ အခု အနားတစ်ခုအလယ်မှာ အမှတ်သစ် ထည့်ကြည့်မယ်။ အဲဒီအမှတ်ကို ဘေးကအမှတ်နဲ့ ပေါင်းရင် မူလပုံ ပြန်ရမယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015) · pp. 492–493
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+      - title: CC BY-NC-SA 3.0
+        url: https://creativecommons.org/licenses/by-nc-sa/3.0/
+    actions:
+      - id: put-away
+        type: slide.close
+        at:
+          scene: start
+      - id: open-text
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.85
+        x: 0.5
+        y: 0.26
+      - id: read-text
+        type: pdf.show
+        at:
+          mark: passage
+        page: 2
+        zoom: 2.38
+        x: 0.5
+        y: 0.42
+  - id: derive
+    chapter: အဆင့်ဆင့် ဆက်စဉ်းစားမယ်
+    narration: မူလမျဉ်း တစ်ကြောင်းကို ဖယ်ပြီး အမှတ်သစ်တစ်ခုနဲ့ မျဉ်းနှစ်ကြောင်း ထည့်တယ်။ မူလက မဖြတ်အောင် ဆွဲနိုင်ရင် အဲဒီမျဉ်းပေါ်မှာ အမှတ်တင်ရုံနဲ့ ရတယ်။ [[mark:link]] ပြောင်းပြန် စဉ်းစားပါ။ အသစ်ကို မဖြတ်အောင် ဆွဲနိုင်ရင် အလယ်မှတ်ကို ဖျောက်ပြီး မျဉ်းနှစ်ကြောင်းကို တစ်ဆက်တည်း ဖတ်လိုက်ပါ။ မူလပုံလည်း မဖြတ်ဘဲ ရသွားမယ်။ [[mark:conclude]] ငါးမှတ်အပြည့်ဆက်ထားတာမှာ အလယ်မှတ် ထည့်ရင် မျဉ်း ၁၁၊ ဆုံမှတ် ၆ ဖြစ်တယ်။ မျဉ်းကန့်သတ်ချက်ကို ကျော်မနေတော့ပေမဲ့ မူလပုံ မဆွဲနိုင်လို့ အခုလည်း မရဘူး။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 12.8   ·   p. 492
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: close-text
+        type: pdf.close
+        at:
+          scene: start
+      - id: write-0
+        type: whiteboard.apply
+        at:
+          scene: start
+        open: true
+        clear: true
+        upsertIds:
+          - step-0
+          - ink-6
+          - ink-7
+          - ink-8
+          - ink-9
+          - ink-10
+        drawMs: 2090
+      - id: write-1
+        type: whiteboard.apply
+        at:
+          mark: link
+        upsertIds:
+          - ink-1
+          - step-1
+          - ink-11
+          - ink-12
+          - ink-13
+        drawMs: 1925
+      - id: write-2
+        type: whiteboard.apply
+        at:
+          mark: conclude
+        upsertIds:
+          - ink-3
+          - step-2
+          - ink-5
+          - ink-14
+          - ink-15
+          - ink-16
+        drawMs: 2090
+  - id: rule
+    narration: ဒီပုံနှစ်မျိုးထဲက တစ်ခုကို မျဉ်းခွဲထားတဲ့ ပုံစံနဲ့ဖြစ်ဖြစ် အတွင်းမှာ တွေ့ရင် ပြင်ညီပေါ် မဆွဲနိုင်ဘူး။ [[mark:read]] ပြောင်းပြန်လည်း မှန်တယ်ဆိုတာ ကူရာတော့စကီရဲ့ ပိုနက်တဲ့ သီအိုရမ်ပါ။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 12.8   ·   p. 492
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: shut
+        type: whiteboard.apply
+        at:
+          scene: start
+        open: false
+      - id: show-idea
+        type: slide.show
+        at:
+          scene: start
+        slideId: idea
+      - id: read
+        type: slide.point
+        at:
+          mark: read
+        target:
+          x: 0.48
+          y: 0.62
+  - id: experiment
+    chapter: Python နဲ့ စစ်ကြည့်မယ်
+    narration: ပထမတစ်ခုကို လက်နဲ့တွက်ပါ။ ဒုတိယတစ်ခုမှာ ဘာပြောင်းသွားလဲ ကြည့်ပါ။ [[mark:focus]] အလယ်မှတ် ဘယ်နှခု ထည့်လိုက်တာနဲ့ မျဉ်းအရေအတွက် စစ်ချက်ကို ကျော်နိုင်သလဲ။ [[mark:execute]] အခု Run နှိပ်ပြီး ခန့်မှန်းချက်ကို တိုက်ကြည့်ရအောင်။ [[mark:compare]] အပေါ်က နှစ်ကြောင်းကို အရင်တိုက်ကြည့်ပါ။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 12.8   ·   p. 492
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: editor
+        type: slide.close
+        at:
+          scene: start
+      - id: open-file
+        type: workspace.openFile
+        at:
+          scene: start
+        path: main.py
+      - id: focus
+        type: editor.select
+        at:
+          mark: focus
+        target:
+          file: main.py
+          text: cases = [0, 1]
+      - id: run
+        type: runtime.run
+        at:
+          mark: execute
+      - type: expect.output
+        id: check
+        at:
+          afterAction: run
+        contains: 1 => (6, 11, True)
+      - id: compare
+        type: console.point
+        at:
+          mark: compare
+        target:
+          text: 1 => (6, 11, True)
+  - id: prediction
+    narration: သင်ခန်းစာကို ခဏရပ်ပြီး စာရင်းအဆုံးမှာ ကော်မာခံ၊ ၄ ကို ထပ်ထည့်ပြီး ကိုယ်တိုင် တွက်ကြည့်ပါ။ [[mark:edit]] နောက်ထပ် ၄ ကိုပါ ထည့်လိုက်မယ်။ အဖြေမထွက်ခင် ကိုယ်တိုင် ခန့်မှန်းကြည့်ပါ။ [[mark:again]] တွက်ထားတာနဲ့ တိုက်ကြည့်ဖို့ Run နှိပ်မယ်။ [[mark:explain]] အလယ်မှတ် တစ်ခုတည်း ထည့်လိုက်တာနဲ့ စစ်ချက်အောင်သွားတယ်။ လေးခုထည့်ရင်လည်း အောင်တယ်။ လိုအပ်ချက်တစ်ခု ပြည့်ရုံနဲ့ လုံလောက်ပြီလို့ ကောက်လို့မရဘူး။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 12.8   ·   p. 492
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: dock
+        type: runtime.collapseDock
+        at:
+          scene: start
+      - id: extra-case
+        type: editor.type
+        at:
+          mark: edit
+        target:
+          file: main.py
+          after: cases = [0, 1
+        text: ", 4"
+      - id: rerun
+        type: runtime.run
+        at:
+          mark: again
+      - type: expect.output
+        id: verify
+        at:
+          afterAction: rerun
+        contains: 4 => (9, 14, True)
+      - id: explain
+        type: console.point
+        at:
+          mark: explain
+        target:
+          text: 4 => (9, 14, True)
+  - id: exercise
+    chapter: ကိုယ်တိုင် ဖြေကြည့်မယ်
+    narration: လမ်းနှစ်ခု ဖြတ်ဆုံတဲ့ နေရာမှာ ဘုံဆုံမှတ် ထည့်တာနဲ့ တူလား။ [[mark:attempt]] အဖြေမကြည့်ခင် ကိုယ့်နည်းနဲ့ တစ်ခါတွက်ကြည့်ပါ။ စာရွက်ပေါ်မှာ ကိုယ့်အဖြေ မှန်ကြောင်း သူငယ်ချင်းတစ်ယောက်ကို ရှင်းပြသလို ရေးကြည့်ပါ။ [[mark:solution]] နှစ်လမ်းဖြတ်တဲ့နေရာကို ဘုံဆုံမှတ်လုပ်ရင် လေးကြောင်းဆုံပြီး လမ်းပြောင်းလို့ ရသွားမယ်။ တစ်လမ်းထဲမှာ နှစ်ကြောင်းပဲဆုံတဲ့ အမှတ်ထည့်တာနဲ့ မတူပါဘူး။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 12.8   ·   p. 492
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: show-practice
+        type: slide.show
+        at:
+          scene: start
+        slideId: practice
+      - id: pause
+        type: slide.point
+        at:
+          mark: attempt
+        target:
+          x: 0.5
+          y: 0.73
+      - id: show-worked
+        type: slide.show
+        at:
+          mark: solution
+        slideId: worked
+      - id: point-answer
+        type: slide.point
+        at:
+          mark: solution
+          offsetMs: 650
+        target:
+          x: 0.5
+          y: 0.62
+  - id: recap
+    narration: မူရင်းစာအုပ် စာမျက်နှာ ၄၉၄ မှာရှိတဲ့ အခန်း ၁၂ ရဲ့ ပုစ္ဆာနံပါတ် ၂ ကို ဆက်ဖြေကြည့်ပါ။ [[mark:result]] ဘုတ်ပေါ်ကနေ ဒီအချက်အထိ ရောက်ဖို့ အရေးကြီးဆုံး ခြေလှမ်းတစ်လှမ်းကို ကိုယ့်စကားနဲ့ ပြောကြည့်ပါ။ [[mark:takeaway]] ပြောင်းပြန်လည်း မှန်တယ်ဆိုတာ ကူရာတော့စကီရဲ့ ပိုနက်တဲ့ သီအိုရမ်ပါ။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 12.8   ·   p. 492
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+      - title: Mathematics for Computer Science · Problem 12.2 · p. 494
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: show-recall
+        type: slide.show
+        at:
+          scene: start
+        slideId: recall
+      - id: result
+        type: slide.point
+        at:
+          mark: result
+        target:
+          x: 0.5
+          y: 0.4
+      - id: takeaway
+        type: slide.point
+        at:
+          mark: takeaway
+        target:
+          x: 0.48
+          y: 0.62
+checks:
+  - type: timing.p95Ms
+    max: 300

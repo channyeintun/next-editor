@@ -1,0 +1,452 @@
+schemaVersion: 1
+lesson:
+  slug: mcs-089-monty
+  title: ကွန်ပျူတာသိပ္ပံအတွက် သင်္ချာ 089 · တံခါး ပြောင်းသင့်သလား
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Monty Hall
+    entryFilePath: main.py
+    sidebarStartsCollapsed: true
+    files:
+      main.py: |
+        # တံခါး ပြောင်းသင့်သလား
+
+        from fractions import Fraction
+
+        def test(n):
+            wins = sum(prize!=1 for prize in range(1,n+1))
+            return Fraction(wins,n)
+
+        cases = [3, 4]
+        for n in cases:
+            print(n, "=>", test(n))
+  slides:
+    - id: ask
+      contentType: html
+      name: တံခါး ပြောင်းသင့်သလား
+      content: '<style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#122a4b;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#8adaff">MCS &nbsp; / &nbsp; 089 &nbsp; &nbsp; <span style="color:#d6ddea">MONTY HALL</span></div><div class="figure"><svg viewBox="0 0 480 480" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><path d="M240 92 L117 260" stroke="#8adaff" stroke-width="5" stroke-linecap="round"/><path d="M240 92 L363 260" stroke="#8adaff" stroke-width="5" stroke-linecap="round"/><circle cx="240" cy="92" r="67" fill="#122a4b" stroke="#8adaff" stroke-width="5"/><text x="240" y="95" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,serif" font-size="52" fill="#8adaff">1</text><circle cx="117" cy="260" r="62" fill="#122a4b" stroke="#ffcd65" stroke-width="5"/><text x="117" y="263" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,serif" font-size="52" fill="#ffcd65">2</text><circle cx="363" cy="260" r="62" fill="#122a4b" stroke="#ffcd65" stroke-width="5"/><text x="363" y="263" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,serif" font-size="52" fill="#ffcd65">3</text></svg></div><div data-fit style="position:absolute;left:8%;top:25%;width:47%;height:36%;display:flex;align-items:center;font-size:4.38vw;line-height:1.85;font-weight:700;text-wrap:balance">တံခါး ပြောင်းသင့်သလား</div><div data-fit style="position:absolute;left:8%;top:65%;width:47%;height:14%;font-size:4.1666640625vw;color:#ffcd65" class="math">stay   vs   switch</div><div style="position:absolute;bottom:9%;left:8%;border-top:1px solid #ffffff50;padding-top:1vw;font:600 1.32vw Arial;letter-spacing:.09em;color:#d6ddea">MATHEMATICS FOR COMPUTER SCIENCE &nbsp; / &nbsp; pp. 669–670</div></main>'
+    - id: idea
+      contentType: html
+      name: တံခါး ပြောင်းသင့်သလား
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#122a4b;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#8adaff">MCS &nbsp; / &nbsp; 089 &nbsp; &nbsp; <span style="color:#d6ddea">MONTY HALL</span></div><div style="position:absolute;left:0;width:100%;text-align:center;top:29%;color:#8adaff;font-weight:700;font-size:2.4vw">မှတ်ထားရမယ့်အချက်</div><div style="position:absolute;left:0;top:40%;height:23%;width:100%;display:flex;justify-content:center;align-items:center;font-size:4.46875vw" class="math">switch wins ⇔ first choice wrong</div><div style="position:absolute;top:69%;height:.5vw;left:43%;width:14%;background:#8adaff"></div><div style="position:absolute;bottom:9%;width:100%;text-align:center;color:#c6cfdf;font:1.55vw Arial">MIT 6.042J &nbsp; / &nbsp; pp. 669–670</div></main>
+    - id: practice
+      contentType: html
+      name: အရင် ကိုယ်တိုင်ဖြေပါ
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#122a4b;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#8adaff">MCS &nbsp; / &nbsp; 089 &nbsp; &nbsp; <span style="color:#d6ddea">MONTY HALL</span></div><div style="position:absolute;top:22%;width:100%;text-align:center;font-weight:700;color:#8adaff;font-size:2.16vw">အရင် ကိုယ်တိုင်ဖြေပါ</div><div data-fit  style="position:absolute;left:8%;top:31%;width:84%;height:40%;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.8;text-wrap:balance;font-size:3.310344827586207vw;font-weight:700">ဒိုင်က ဆုဘယ်မှာရှိမှန်း မသိဘဲ ကျန်နှစ်ချပ်ထဲက ကျပန်းဖွင့်တယ်။ အလွတ်ဖြစ်နေတာ မြင်ရင်ရော။</div><div style="position:absolute;display:flex;gap:1vw;top:78%;left:45%;width:10%"><i style="height:.4vw;flex:1;background:#8adaff"></i><i style="height:.4vw;flex:1;background:#ffffff3d"></i></div></main>
+    - id: worked
+      contentType: html
+      name: အဖြေတိုက်ကြည့်ပါ
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#122a4b;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#8adaff">MCS &nbsp; / &nbsp; 089 &nbsp; &nbsp; <span style="color:#d6ddea">MONTY HALL</span></div><div style="position:absolute;top:22%;width:100%;text-align:center;font-weight:700;color:#8adaff;font-size:2.16vw">အဖြေတိုက်ကြည့်ပါ</div><div data-fit class="math" style="position:absolute;left:8%;top:31%;width:84%;height:40%;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.8;text-wrap:balance;font-size:6.285714285714286vw;font-weight:400">P(switch ∣ empty) = ½</div><div style="position:absolute;display:flex;gap:1vw;top:78%;left:45%;width:10%"><i style="height:.4vw;flex:1;background:#8adaff"></i><i style="height:.4vw;flex:1;background:#8adaff"></i></div></main>
+    - id: recall
+      contentType: html
+      name: တံခါး ပြောင်းသင့်သလား
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#122a4b;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#8adaff">MCS &nbsp; / &nbsp; 089 &nbsp; &nbsp; <span style="color:#d6ddea">MONTY HALL</span></div><div style="position:absolute;top:10%;right:8%;font:600 1.58vw Arial;letter-spacing:.04em;color:#d6ddea">Problem 16.1 &nbsp; · &nbsp; p. 690</div><div style="position:absolute;left:0;width:100%;text-align:center;top:29%;color:#ffcd65;font-weight:700;font-size:2.4vw">ပြန်စဉ်းစားကြည့်ပါ</div><div style="position:absolute;left:0;top:40%;height:23%;width:100%;display:flex;justify-content:center;align-items:center;font-size:4.46875vw" class="math">switch wins ⇔ first choice wrong</div><div style="position:absolute;top:69%;height:.5vw;left:43%;width:14%;background:#ffcd65"></div><div style="position:absolute;bottom:8%;width:100%;text-align:center;color:#c6cfdf;font:1.43vw Arial">Mathematics for Computer Science · Lehman, Leighton &amp; Meyer · 2015 · pp. 669–670 · CC BY-NC-SA 3.0</div></main>
+  whiteboardAssets:
+    - id: step-0
+      kind: text
+      x: 530
+      y: 189.375
+      width: 550
+      height: 41.25
+      strokeColor: "#1e1e1e"
+      text: win at 1 → stay wins
+      align: center
+      fontSize: 33
+    - id: ink-1
+      kind: freedraw
+      x: 790
+      y: 249
+      width: 30
+      height: 65
+      strokeColor: "#1971c2"
+      stroke: arrow-down
+    - id: step-1
+      kind: text
+      x: 530
+      y: 343.375
+      width: 550
+      height: 41.25
+      strokeColor: "#1e1e1e"
+      text: win at 2 → open 3 → 2
+      align: center
+      fontSize: 33
+    - id: ink-3
+      kind: freedraw
+      x: 790
+      y: 403
+      width: 30
+      height: 65
+      strokeColor: "#2f9e44"
+      stroke: arrow-down
+    - id: step-2
+      kind: text
+      x: 530
+      y: 497.375
+      width: 550
+      height: 41.25
+      strokeColor: "#2f9e44"
+      text: P(switch) = ⅓ + ⅓ = ⅔
+      align: center
+      fontSize: 33
+    - id: ink-5
+      kind: freedraw
+      x: 600.565
+      y: 542
+      width: 408.87
+      height: 14
+      strokeColor: "#2f9e44"
+      stroke: double-underline
+    - id: ink-6
+      kind: ellipse
+      x: 339
+      y: 160
+      width: 96
+      height: 96
+      strokeColor: "#1971c2"
+    - id: ink-7
+      kind: text
+      x: 339
+      y: 190.5
+      width: 96
+      height: 35
+      strokeColor: "#1e1e1e"
+      text: "1"
+      align: center
+      fontSize: 28
+    - id: ink-8
+      kind: freedraw
+      x: 328
+      y: 258
+      width: 49
+      height: 73
+      strokeColor: "#f08c00"
+      stroke: arrow-down-left
+    - id: ink-9
+      kind: ellipse
+      x: 272
+      y: 337
+      width: 86
+      height: 86
+      strokeColor: "#f08c00"
+    - id: ink-10
+      kind: text
+      x: 272
+      y: 362.5
+      width: 86
+      height: 35
+      strokeColor: "#1e1e1e"
+      text: "2"
+      align: center
+      fontSize: 28
+    - id: ink-11
+      kind: freedraw
+      x: 397
+      y: 258
+      width: 49
+      height: 73
+      strokeColor: "#f08c00"
+      stroke: arrow-down-right
+    - id: ink-12
+      kind: ellipse
+      x: 416
+      y: 337
+      width: 86
+      height: 86
+      strokeColor: "#f08c00"
+    - id: ink-13
+      kind: text
+      x: 416
+      y: 362.5
+      width: 86
+      height: 35
+      strokeColor: "#1e1e1e"
+      text: "3"
+      align: center
+      fontSize: 28
+    - id: ink-14
+      kind: freedraw
+      x: 275
+      y: 447
+      width: 224
+      height: 62
+      strokeColor: "#2f9e44"
+      stroke: brace-down
+  pdf:
+    asset: mit6_042js15_textbook.pdf
+    sha256: a07e73979a55f0be10633fcba12c0195f4475288a9b84331c8eb0de0e0a1571a
+    pages:
+      - 678
+      - 679
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 61088
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results:
+      run:
+        status: success
+        output: |
+          3 => 2/3
+          4 => 3/4
+      rerun:
+        status: success
+        output: |
+          3 => 2/3
+          4 => 3/4
+          10 => 9/10
+scenes:
+  - id: question
+    chapter: တံခါး ပြောင်းသင့်သလား
+    narration: တံခါး ၃ ချပ်ထဲက တစ်ချပ်နောက်မှာ ဆုရှိတယ်။ [[mark:look]] ကိုယ်က ပထမတံခါးကို ရွေးတယ်။ ဆုရှိရာကို သိတဲ့ ဒိုင်က ကိုယ်မရွေးထားတဲ့ အလွတ်တစ်ချပ် အမြဲဖွင့်ပြီး ပြောင်းခွင့်ပေးတယ်။ ပြောင်းသင့်သလား။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 16.1–16.2   ·   p. 667
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: show-ask
+        type: slide.show
+        at:
+          scene: start
+        slideId: ask
+      - id: look
+        type: slide.point
+        at:
+          mark: look
+        target:
+          x: 0.21
+          y: 0.76
+  - id: original
+    chapter: မူရင်းစာအုပ်နဲ့ တွဲဖတ်မယ်
+    narration: စာမျက်နှာ ၆၆၉ ကို ကြည့်ပါ။ တံခါးသုံးချပ် ဂိမ်းကို စာအုပ်က သစ်ပင်ပုံဆွဲပြီး ရှင်းထားတယ်။ ပထမအဆင့်မှာ ဆုရှိတဲ့ တံခါးကိုပဲ ခွဲထားတယ်။ [[mark:passage]] အပြည့်ဆွဲထားတဲ့ပုံမှာ ကိုယ်ရွေးတဲ့ တံခါးနဲ့ အစီအစဉ်မှူး ဖွင့်ပြတဲ့ တံခါးကိုပါ လိုက်မှတ်ပါ။ သူ့မှာ ရွေးခွင့် နှစ်ခုရှိတာ ဘယ်အခါလဲ။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015) · pp. 669–670
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+      - title: CC BY-NC-SA 3.0
+        url: https://creativecommons.org/licenses/by-nc-sa/3.0/
+    actions:
+      - id: put-away
+        type: slide.close
+        at:
+          scene: start
+      - id: open-text
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 2
+        x: 0.5
+        y: 0.2
+      - id: read-text
+        type: pdf.show
+        at:
+          mark: passage
+        page: 2
+        zoom: 1.65
+        x: 0.5
+        y: 0.45
+  - id: derive
+    chapter: အဆင့်ဆင့် ဆက်စဉ်းစားမယ်
+    narration: အရင်ဆုံး ဖြစ်နိုင်တဲ့ ဆုနေရာ ၃ ခုကို စာရင်းရေးမယ်။ တစ်ခုစီ အခွင့်အရေးတူတယ်။ ဆုက နံပါတ် ၁ မှာဆို ဒိုင် ဘယ်အလွတ်ဖွင့်ဖွင့် ပြောင်းလိုက်ရင် ရှုံးမယ်။ [[mark:link]] ဆုက နံပါတ် ၂ မှာဆို ဒိုင်က ၃ ကိုပဲ ဖွင့်ရမယ်။ ဒါကြောင့် ပြောင်းတဲ့သူ ဆုရမယ်။ ဆုက ၃ မှာဆိုလည်း ဒိုင်က ၂ ကိုပဲ ဖွင့်လို့ ပြောင်းရင် နိုင်တယ်။ [[mark:conclude]] ပြောင်းရင်နိုင်တဲ့ အဖြစ်အပျက်ကို အမှတ်အသားလုပ်ပြီး အခွင့်အရေး ပေါင်းပါ။ အစက ရွေးမှားတဲ့ နှစ်ကြိမ်စလုံးမှာ ပြောင်းသူက အနိုင်ရတာပါ။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 16.1–16.2   ·   p. 667
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: close-text
+        type: pdf.close
+        at:
+          scene: start
+      - id: write-0
+        type: whiteboard.apply
+        at:
+          scene: start
+        open: true
+        clear: true
+        upsertIds:
+          - step-0
+          - ink-6
+          - ink-7
+        drawMs: 1595
+      - id: write-1
+        type: whiteboard.apply
+        at:
+          mark: link
+        upsertIds:
+          - ink-1
+          - step-1
+          - ink-8
+          - ink-9
+          - ink-10
+          - ink-11
+          - ink-12
+          - ink-13
+        drawMs: 2420
+      - id: write-2
+        type: whiteboard.apply
+        at:
+          mark: conclude
+        upsertIds:
+          - ink-3
+          - step-2
+          - ink-5
+          - ink-14
+        drawMs: 1760
+  - id: rule
+    narration: တံခါး ၂ ချပ်ကျန်တာကိုပဲ ကြည့်လို့ မရဘူး။ [[mark:read]] ဘယ်တံခါးကို ဖွင့်ခွင့်ရှိသလဲဆိုတဲ့ ဒိုင်ရဲ့ စည်းကမ်းက အရေးကြီးတယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 16.1–16.2   ·   p. 667
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: shut
+        type: whiteboard.apply
+        at:
+          scene: start
+        open: false
+      - id: show-idea
+        type: slide.show
+        at:
+          scene: start
+        slideId: idea
+      - id: read
+        type: slide.point
+        at:
+          mark: read
+        target:
+          x: 0.48
+          y: 0.62
+  - id: experiment
+    chapter: Python နဲ့ စစ်ကြည့်မယ်
+    narration: အဖြေမကြည့်ခင် ဂဏန်းတွေကို ကိုယ်တိုင် အစားထိုးကြည့်ရအောင်။ [[mark:focus]] တံခါး ပိုများလာရင်လည်း ဒိုင်က အလွတ်တွေ ဖွင့်ပြီး တစ်ချပ်ပဲ ပြောင်းဖို့ ချန်ပေးမယ်။ ၄ ချပ်အတွက် အခွင့်အရေး ဘယ်လောက်ဖြစ်မလဲ။ [[mark:execute]] တွက်ထားတာနဲ့ တိုက်ကြည့်ဖို့ Run နှိပ်မယ်။ [[mark:compare]] ဒုတိယရလဒ်ကို စာရွက်ပေါ်မှာ မှတ်ထားပါ။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 16.1–16.2   ·   p. 667
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: editor
+        type: slide.close
+        at:
+          scene: start
+      - id: open-file
+        type: workspace.openFile
+        at:
+          scene: start
+        path: main.py
+      - id: focus
+        type: editor.select
+        at:
+          mark: focus
+        target:
+          file: main.py
+          text: cases = [3, 4]
+      - id: run
+        type: runtime.run
+        at:
+          mark: execute
+      - type: expect.output
+        id: check
+        at:
+          afterAction: run
+        contains: 4 => 3/4
+      - id: compare
+        type: console.point
+        at:
+          mark: compare
+        target:
+          text: 4 => 3/4
+  - id: prediction
+    narration: သင်ခန်းစာကို ခဏရပ်ပြီး စာရင်းအဆုံးမှာ ကော်မာခံ၊ ၁၀ ကို ထပ်ထည့်ပြီး ကိုယ်တိုင် တွက်ကြည့်ပါ။ [[mark:edit]] တတိယအကြိမ်အတွက် ၁၀ ကို ရွေးလိုက်မယ်။ အရင်အဖြေတွေနဲ့ ဘာကွာမလဲ။ [[mark:again]] အဖြေတွေကို တစ်ကြောင်းစီ ထုတ်ကြည့်မယ်။ [[mark:explain]] ဆယ်ချပ်မှာ အိမ်ရှင်က အလွတ် ရှစ်ချပ် အမြဲဖွင့်ပေးရင် ပထမရွေးတာ မှားနိုင်ခြေ ဆယ်ပုံကိုးပုံက ပြောင်းရွေးသူရဲ့ အနိုင်ဖြစ်နိုင်ခြေ ဖြစ်လာတယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 16.1–16.2   ·   p. 667
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: dock
+        type: runtime.collapseDock
+        at:
+          scene: start
+      - id: extra-case
+        type: editor.type
+        at:
+          mark: edit
+        target:
+          file: main.py
+          after: cases = [3, 4
+        text: ", 10"
+      - id: rerun
+        type: runtime.run
+        at:
+          mark: again
+      - type: expect.output
+        id: verify
+        at:
+          afterAction: rerun
+        contains: 10 => 9/10
+      - id: explain
+        type: console.point
+        at:
+          mark: explain
+        target:
+          text: 10 => 9/10
+  - id: exercise
+    chapter: ကိုယ်တိုင် ဖြေကြည့်မယ်
+    narration: ဒိုင်က ဆုဘယ်မှာရှိမှန်း မသိဘဲ ကျန်နှစ်ချပ်ထဲက ကျပန်းဖွင့်တယ်။ အလွတ်ဖြစ်နေတာ မြင်ရင်ရော။ [[mark:attempt]] ဒီမှာ ခဏရပ်ထားပြီး အရင်ဆုံး ပေးထားချက်ကို ရေးချပါ။ ဘယ်အဆင့်မှာ ခုနက သဘောတရားကို သုံးမလဲ။ [[mark:solution]] အစက မှန်တဲ့အခါ အလွတ်ပဲ ဖွင့်မိမယ်။ အစက မှားတဲ့ သုံးပုံနှစ်ပုံမှာ တစ်ဝက်ပဲ အလွတ်ဖွင့်မိမယ်။ နှစ်ဖက်လုံး သုံးပုံတစ်ပုံစီ ကျန်တော့ အလွတ်မြင်ပြီးမှ ယှဉ်ရင် တစ်ဝက်စီပါ။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 16.1–16.2   ·   p. 667
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: show-practice
+        type: slide.show
+        at:
+          scene: start
+        slideId: practice
+      - id: pause
+        type: slide.point
+        at:
+          mark: attempt
+        target:
+          x: 0.5
+          y: 0.73
+      - id: show-worked
+        type: slide.show
+        at:
+          mark: solution
+        slideId: worked
+      - id: point-answer
+        type: slide.point
+        at:
+          mark: solution
+          offsetMs: 650
+        target:
+          x: 0.5
+          y: 0.62
+  - id: recap
+    narration: မူရင်းစာအုပ် စာမျက်နှာ ၆၉၀ မှာရှိတဲ့ အခန်း ၁၆ ရဲ့ ပုစ္ဆာနံပါတ် ၁ ကို ဆက်ဖြေကြည့်ပါ။ [[mark:result]] ပေးထားချက်တစ်ခု ပြောင်းလိုက်ရင် ဘယ်အဆင့်ကစပြီး ပြန်တွက်ရမလဲ စဉ်းစားပါ။ [[mark:takeaway]] ဘယ်တံခါးကို ဖွင့်ခွင့်ရှိသလဲဆိုတဲ့ ဒိုင်ရဲ့ စည်းကမ်းက အရေးကြီးတယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 16.1–16.2   ·   p. 667
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+      - title: Mathematics for Computer Science · Problem 16.1 · p. 690
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: show-recall
+        type: slide.show
+        at:
+          scene: start
+        slideId: recall
+      - id: result
+        type: slide.point
+        at:
+          mark: result
+        target:
+          x: 0.5
+          y: 0.4
+      - id: takeaway
+        type: slide.point
+        at:
+          mark: takeaway
+        target:
+          x: 0.48
+          y: 0.62
+checks:
+  - type: timing.p95Ms
+    max: 300

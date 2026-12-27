@@ -1,0 +1,415 @@
+schemaVersion: 1
+lesson:
+  slug: mcs-092-birthday
+  title: ကွန်ပျူတာသိပ္ပံအတွက် သင်္ချာ 092 · မွေးနေ့တူသူ ဘယ်လောက်လွယ်လဲ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Birthday principle
+    entryFilePath: main.py
+    sidebarStartsCollapsed: true
+    files:
+      main.py: |
+        # မွေးနေ့တူသူ ဘယ်လောက်လွယ်လဲ
+        from math import prod
+
+        def test(n):
+            return round(1-prod(1-i/365 for i in range(n)),4)
+
+        cases = [22, 23]
+        for n in cases:
+            print(n, "=>", test(n))
+  slides:
+    - id: ask
+      contentType: html
+      name: မွေးနေ့တူသူ ဘယ်လောက်လွယ်လဲ
+      content: '<style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#122a4b;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#8adaff">MCS &nbsp; / &nbsp; 092 &nbsp; &nbsp; <span style="color:#d6ddea">BIRTHDAY PRINCIPLE</span></div><div class="figure"><svg viewBox="0 0 480 480" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><rect x="50" y="370.9" width="87.5" height="22.1" rx="6" stroke="#8adaff" fill="#8adaff" fill-opacity="0.23" stroke-width="3"/><rect x="147.5" y="308.7" width="87.5" height="84.3" rx="6" stroke="#8adaff" fill="#8adaff" fill-opacity="0.23" stroke-width="3"/><rect x="245" y="215.4" width="87.5" height="177.6" rx="6" stroke="#8adaff" fill="#8adaff" fill-opacity="0.23" stroke-width="3"/><rect x="342.5" y="91" width="87.5" height="302" rx="6" stroke="#ffcd65" fill="#ffcd65" fill-opacity="0.95" stroke-width="3"/></svg></div><div data-fit style="position:absolute;left:8%;top:25%;width:47%;height:36%;display:flex;align-items:center;font-size:4.38vw;line-height:1.85;font-weight:700;text-wrap:balance">မွေးနေ့တူသူ ဘယ်လောက်လွယ်လဲ</div><div data-fit style="position:absolute;left:8%;top:65%;width:47%;height:14%;font-size:4.65vw;color:#ffcd65" class="math">23 → 50% ?</div><div style="position:absolute;bottom:9%;left:8%;border-top:1px solid #ffffff50;padding-top:1vw;font:600 1.32vw Arial;letter-spacing:.09em;color:#d6ddea">MATHEMATICS FOR COMPUTER SCIENCE &nbsp; / &nbsp; pp. 684–685</div></main>'
+    - id: idea
+      contentType: html
+      name: မွေးနေ့တူသူ ဘယ်လောက်လွယ်လဲ
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#122a4b;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#8adaff">MCS &nbsp; / &nbsp; 092 &nbsp; &nbsp; <span style="color:#d6ddea">BIRTHDAY PRINCIPLE</span></div><div style="position:absolute;left:0;width:100%;text-align:center;top:29%;color:#8adaff;font-weight:700;font-size:2.4vw">မှတ်ထားရမယ့်အချက်</div><div style="position:absolute;left:0;top:40%;height:23%;width:100%;display:flex;justify-content:center;align-items:center;font-size:4.931034482758621vw" class="math">P(any match) = 1 − ∏(1−i/365)</div><div style="position:absolute;top:69%;height:.5vw;left:43%;width:14%;background:#8adaff"></div><div style="position:absolute;bottom:9%;width:100%;text-align:center;color:#c6cfdf;font:1.55vw Arial">MIT 6.042J &nbsp; / &nbsp; pp. 684–685</div></main>
+    - id: practice
+      contentType: html
+      name: အရင် ကိုယ်တိုင်ဖြေပါ
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#122a4b;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#8adaff">MCS &nbsp; / &nbsp; 092 &nbsp; &nbsp; <span style="color:#d6ddea">BIRTHDAY PRINCIPLE</span></div><div style="position:absolute;top:22%;width:100%;text-align:center;font-weight:700;color:#8adaff;font-size:2.16vw">အရင် ကိုယ်တိုင်ဖြေပါ</div><div data-fit  style="position:absolute;left:8%;top:31%;width:84%;height:40%;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.8;text-wrap:balance;font-size:3.68vw;font-weight:700">အခြားလူ ၂၂ ယောက်ထဲက တစ်ယောက်ဖြစ်ဖြစ် ကိုယ့်မွေးနေ့နဲ့ တူနိုင်ခြေကို တွက်ပါ။</div><div style="position:absolute;display:flex;gap:1vw;top:78%;left:45%;width:10%"><i style="height:.4vw;flex:1;background:#8adaff"></i><i style="height:.4vw;flex:1;background:#ffffff3d"></i></div></main>
+    - id: worked
+      contentType: html
+      name: အဖြေတိုက်ကြည့်ပါ
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#122a4b;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#8adaff">MCS &nbsp; / &nbsp; 092 &nbsp; &nbsp; <span style="color:#d6ddea">BIRTHDAY PRINCIPLE</span></div><div style="position:absolute;top:22%;width:100%;text-align:center;font-weight:700;color:#8adaff;font-size:2.16vw">အဖြေတိုက်ကြည့်ပါ</div><div data-fit class="math" style="position:absolute;left:8%;top:31%;width:84%;height:40%;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.8;text-wrap:balance;font-size:5.5vw;font-weight:400">1 − (364/365)²² ≈ 0.0586</div><div style="position:absolute;display:flex;gap:1vw;top:78%;left:45%;width:10%"><i style="height:.4vw;flex:1;background:#8adaff"></i><i style="height:.4vw;flex:1;background:#8adaff"></i></div></main>
+    - id: recall
+      contentType: html
+      name: မွေးနေ့တူသူ ဘယ်လောက်လွယ်လဲ
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#122a4b;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#8adaff">MCS &nbsp; / &nbsp; 092 &nbsp; &nbsp; <span style="color:#d6ddea">BIRTHDAY PRINCIPLE</span></div><div style="position:absolute;top:10%;right:8%;font:600 1.58vw Arial;letter-spacing:.04em;color:#d6ddea">Problem 16.8 &nbsp; · &nbsp; p. 694</div><div style="position:absolute;left:0;width:100%;text-align:center;top:29%;color:#ffcd65;font-weight:700;font-size:2.4vw">ပြန်စဉ်းစားကြည့်ပါ</div><div style="position:absolute;left:0;top:40%;height:23%;width:100%;display:flex;justify-content:center;align-items:center;font-size:4.931034482758621vw" class="math">P(any match) = 1 − ∏(1−i/365)</div><div style="position:absolute;top:69%;height:.5vw;left:43%;width:14%;background:#ffcd65"></div><div style="position:absolute;bottom:8%;width:100%;text-align:center;color:#c6cfdf;font:1.43vw Arial">Mathematics for Computer Science · Lehman, Leighton &amp; Meyer · 2015 · pp. 684–685 · CC BY-NC-SA 3.0</div></main>
+  whiteboardAssets:
+    - id: step-0
+      kind: text
+      x: 530
+      y: 192.5
+      width: 550
+      height: 35
+      strokeColor: "#1e1e1e"
+      text: P(all distinct) = 1 · 364/365 …
+      align: center
+      fontSize: 28
+    - id: ink-1
+      kind: freedraw
+      x: 790
+      y: 249
+      width: 30
+      height: 65
+      strokeColor: "#1971c2"
+      stroke: arrow-down
+    - id: step-1
+      kind: text
+      x: 530
+      y: 346.5
+      width: 550
+      height: 35
+      strokeColor: "#1e1e1e"
+      text: "person k : (366−k)/365"
+      align: center
+      fontSize: 28
+    - id: ink-3
+      kind: freedraw
+      x: 790
+      y: 403
+      width: 30
+      height: 65
+      strokeColor: "#2f9e44"
+      stroke: arrow-down
+    - id: step-2
+      kind: text
+      x: 530
+      y: 500.5
+      width: 550
+      height: 35
+      strokeColor: "#2f9e44"
+      text: 1 − P(distinct) ≈ 0.5073
+      align: center
+      fontSize: 28
+    - id: ink-5
+      kind: freedraw
+      x: 606.76
+      y: 542
+      width: 396.47999999999996
+      height: 14
+      strokeColor: "#2f9e44"
+      stroke: double-underline
+    - id: ink-6
+      kind: rectangle
+      x: 269
+      y: 490.4
+      width: 49.75
+      height: 26.6
+      strokeColor: "#1971c2"
+      fillStyle: hachure
+      backgroundColor: "#a5d8ff"
+    - id: ink-7
+      kind: rectangle
+      x: 325.75
+      y: 437.2
+      width: 49.75
+      height: 79.8
+      strokeColor: "#1971c2"
+      fillStyle: hachure
+      backgroundColor: "#a5d8ff"
+    - id: ink-8
+      kind: rectangle
+      x: 382.5
+      y: 357.4
+      width: 49.75
+      height: 159.6
+      strokeColor: "#1971c2"
+      fillStyle: hachure
+      backgroundColor: "#a5d8ff"
+    - id: ink-9
+      kind: rectangle
+      x: 439.25
+      y: 251
+      width: 49.75
+      height: 266
+      strokeColor: "#f08c00"
+      fillStyle: hachure
+      backgroundColor: "#ffec99"
+    - id: ink-10
+      kind: freedraw
+      x: 258
+      y: 522
+      width: 250
+      height: 14
+      strokeColor: "#2f9e44"
+      stroke: underline
+  pdf:
+    asset: mit6_042js15_textbook.pdf
+    sha256: a07e73979a55f0be10633fcba12c0195f4475288a9b84331c8eb0de0e0a1571a
+    pages:
+      - 693
+      - 694
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 61091
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results:
+      run:
+        status: success
+        output: |
+          22 => 0.4757
+          23 => 0.5073
+      rerun:
+        status: success
+        output: |
+          22 => 0.4757
+          23 => 0.5073
+          30 => 0.7063
+scenes:
+  - id: question
+    chapter: မွေးနေ့တူသူ ဘယ်လောက်လွယ်လဲ
+    narration: ရက် ၃၆၅ ရက်မှာ လူ ၂၃ ယောက်ပဲ ရှိတယ်။ [[mark:look]] နှစ်ယောက်ဖြစ်ဖြစ် မွေးနေ့တူနိုင်ခြေ တစ်ဝက်ကျော်မယ်ဆိုရင် ယုံမလား။ ရက်တိုင်း အခွင့်အရေးတူပြီး သီးခြားဖြစ်တယ်လို့ ယူမယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 16.4–16.5   ·   p. 684
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: show-ask
+        type: slide.show
+        at:
+          scene: start
+        slideId: ask
+      - id: look
+        type: slide.point
+        at:
+          mark: look
+        target:
+          x: 0.21
+          y: 0.76
+  - id: original
+    chapter: မူရင်းစာအုပ်နဲ့ တွဲဖတ်မယ်
+    narration: စာမျက်နှာ ၆၈၄ ကို ကြည့်ပါ။ မွေးနေ့တူမယ့်သူ ရှိသလား မေးတဲ့အခါ ကိုယ့်မွေးနေ့နဲ့ပဲ တိုက်စစ်ရမှာလား။ စာအုပ်က လူနှစ်ယောက်စီ ဖြစ်နိုင်သမျှ အတွဲတိုင်းကို စဉ်းစားတယ်။ [[mark:passage]] တစ်ယောက်မှ မတူသေးဖို့ ဒုတိယလူမှာ ရွေးစရာ တစ်ရက်လျော့၊ တတိယလူမှာ နှစ်ရက်လျော့မယ်။ ဒီလိုရတဲ့ ဖြစ်နိုင်ခြေကို ၁ ထဲက နုတ်ရမယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015) · pp. 684–685
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+      - title: CC BY-NC-SA 3.0
+        url: https://creativecommons.org/licenses/by-nc-sa/3.0/
+    actions:
+      - id: put-away
+        type: slide.close
+        at:
+          scene: start
+      - id: open-text
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.85
+        x: 0.5
+        y: 0.46
+      - id: read-text
+        type: pdf.show
+        at:
+          mark: passage
+        page: 2
+        zoom: 2.38
+        x: 0.5
+        y: 0.4
+  - id: derive
+    chapter: အဆင့်ဆင့် ဆက်စဉ်းစားမယ်
+    narration: တူတဲ့အတွဲတွေ ထပ်နိုင်လို့ တန်းမပေါင်းဘဲ အားလုံး မတူတဲ့ဘက်ကို ယူမယ်။ ပထမလူက ဘယ်ရက်မဆိုရတယ်။ ဒုတိယလူမှာ ၃၆၄ ရက်ပဲ ကျန်တယ်။ [[mark:link]] ရှေ့လူတွေ အားလုံး မတူခဲ့ရင် နောက်တစ်ယောက်က သုံးပြီးသား ရက်တွေကို ရှောင်ရမယ်။ ၂၃ ယောက်မြောက်အတွက် ၃၄၃ ရက် ရွေးလို့ရသေးတယ်။ [[mark:conclude]] အဆင့်အလိုက် ရတဲ့အချိုးတွေကို မြှောက်ပြီးမှ ၁ ထဲက နုတ်ပါ။ အနည်းဆုံး တစ်တွဲ တူနိုင်ခြေက တစ်ဝက် နည်းနည်းကျော်သွားတယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 16.4–16.5   ·   p. 684
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: close-text
+        type: pdf.close
+        at:
+          scene: start
+      - id: write-0
+        type: whiteboard.apply
+        at:
+          scene: start
+        open: true
+        clear: true
+        upsertIds:
+          - step-0
+          - ink-6
+        drawMs: 1430
+      - id: write-1
+        type: whiteboard.apply
+        at:
+          mark: link
+        upsertIds:
+          - ink-1
+          - step-1
+          - ink-7
+          - ink-8
+          - ink-9
+        drawMs: 1925
+      - id: write-2
+        type: whiteboard.apply
+        at:
+          mark: conclude
+        upsertIds:
+          - ink-3
+          - step-2
+          - ink-5
+          - ink-10
+        drawMs: 1760
+  - id: rule
+    narration: ကိုယ်နဲ့တူသူ ရှာတာနဲ့ ဘယ်သူချင်းမဆို တူတာကို ရှာတာ ကွာတယ်။ [[mark:read]] လူ ၂၃ ယောက်မှာ နှိုင်းယှဉ်စရာ အတွဲ ၂၅၃ တွဲရှိတယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 16.4–16.5   ·   p. 684
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: shut
+        type: whiteboard.apply
+        at:
+          scene: start
+        open: false
+      - id: show-idea
+        type: slide.show
+        at:
+          scene: start
+        slideId: idea
+      - id: read
+        type: slide.point
+        at:
+          mark: read
+        target:
+          x: 0.48
+          y: 0.62
+  - id: experiment
+    chapter: Python နဲ့ စစ်ကြည့်မယ်
+    narration: အဖြေမကြည့်ခင် ဂဏန်းတွေကို ကိုယ်တိုင် အစားထိုးကြည့်ရအောင်။ [[mark:focus]] လူ ၂၂ ယောက်ကနေ ၂၃ ယောက် ပြောင်းတဲ့အခါ တစ်ဝက်ကျော်တဲ့ အဆင့်ကို တွေ့မလား။ [[mark:execute]] တွက်ထားတာနဲ့ တိုက်ကြည့်ဖို့ Run နှိပ်မယ်။ [[mark:compare]] ဒုတိယရလဒ်ကို စာရွက်ပေါ်မှာ မှတ်ထားပါ။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 16.4–16.5   ·   p. 684
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: editor
+        type: slide.close
+        at:
+          scene: start
+      - id: open-file
+        type: workspace.openFile
+        at:
+          scene: start
+        path: main.py
+      - id: focus
+        type: editor.select
+        at:
+          mark: focus
+        target:
+          file: main.py
+          text: cases = [22, 23]
+      - id: run
+        type: runtime.run
+        at:
+          mark: execute
+      - type: expect.output
+        id: check
+        at:
+          afterAction: run
+        contains: 23 => 0.5073
+      - id: compare
+        type: console.point
+        at:
+          mark: compare
+        target:
+          text: 23 => 0.5073
+  - id: prediction
+    narration: သင်ခန်းစာကို ခဏရပ်ပြီး စာရင်းအဆုံးမှာ ကော်မာခံ၊ ၃၀ ကို ထပ်ထည့်ပြီး ကိုယ်တိုင် တွက်ကြည့်ပါ။ [[mark:edit]] တတိယအကြိမ်အတွက် ၃၀ ကို ရွေးလိုက်မယ်။ အရင်အဖြေတွေနဲ့ ဘာကွာမလဲ။ [[mark:again]] အဖြေတွေကို တစ်ကြောင်းစီ ထုတ်ကြည့်မယ်။ [[mark:explain]] ၂၂ မှာ တစ်ဝက်မပြည့်သေးဘဲ ၂၃ မှာ တစ်ဝက်ကျော်တယ်။ ၃၀ ဆို ခုနစ်ဆယ်ရာခိုင်နှုန်းတောင် ကျော်သွားပြီ။ အသစ်ဝင်လာသူတိုင်းက ရှိပြီးသားအားလုံးနဲ့ တွဲစစ်ရလို့ပါ။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 16.4–16.5   ·   p. 684
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: dock
+        type: runtime.collapseDock
+        at:
+          scene: start
+      - id: extra-case
+        type: editor.type
+        at:
+          mark: edit
+        target:
+          file: main.py
+          after: cases = [22, 23
+        text: ", 30"
+      - id: rerun
+        type: runtime.run
+        at:
+          mark: again
+      - type: expect.output
+        id: verify
+        at:
+          afterAction: rerun
+        contains: 30 => 0.7063
+      - id: explain
+        type: console.point
+        at:
+          mark: explain
+        target:
+          text: 30 => 0.7063
+  - id: exercise
+    chapter: ကိုယ်တိုင် ဖြေကြည့်မယ်
+    narration: အခြားလူ ၂၂ ယောက်ထဲက တစ်ယောက်ဖြစ်ဖြစ် ကိုယ့်မွေးနေ့နဲ့ တူနိုင်ခြေကို တွက်ပါ။ [[mark:attempt]] ဒီမှာ ခဏရပ်ထားပြီး အရင်ဆုံး ပေးထားချက်ကို ရေးချပါ။ ဘယ်အဆင့်မှာ ခုနက သဘောတရားကို သုံးမလဲ။ [[mark:solution]] ကိုယ့်ရက် တစ်ရက်တည်းကို ရှောင်ခိုင်းတာမို့ တစ်ယောက်စီမှာ အမြဲ ၃၆၄ ရက် ရွေးလို့ရတယ်။ သူတို့အချင်းချင်း တူနေလည်း ရတယ်။ အဖြေက ၆ ရာခိုင်နှုန်းနီးပါးပဲ ရှိတယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 16.4–16.5   ·   p. 684
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: show-practice
+        type: slide.show
+        at:
+          scene: start
+        slideId: practice
+      - id: pause
+        type: slide.point
+        at:
+          mark: attempt
+        target:
+          x: 0.5
+          y: 0.73
+      - id: show-worked
+        type: slide.show
+        at:
+          mark: solution
+        slideId: worked
+      - id: point-answer
+        type: slide.point
+        at:
+          mark: solution
+          offsetMs: 650
+        target:
+          x: 0.5
+          y: 0.62
+  - id: recap
+    narration: မူရင်းစာအုပ် စာမျက်နှာ ၆၉၄ မှာရှိတဲ့ အခန်း ၁၆ ရဲ့ ပုစ္ဆာနံပါတ် ၈ ကို ဆက်ဖြေကြည့်ပါ။ [[mark:result]] ပေးထားချက်တစ်ခု ပြောင်းလိုက်ရင် ဘယ်အဆင့်ကစပြီး ပြန်တွက်ရမလဲ စဉ်းစားပါ။ [[mark:takeaway]] လူ ၂၃ ယောက်မှာ နှိုင်းယှဉ်စရာ အတွဲ ၂၅၃ တွဲရှိတယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 16.4–16.5   ·   p. 684
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+      - title: Mathematics for Computer Science · Problem 16.8 · p. 694
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: show-recall
+        type: slide.show
+        at:
+          scene: start
+        slideId: recall
+      - id: result
+        type: slide.point
+        at:
+          mark: result
+        target:
+          x: 0.5
+          y: 0.4
+      - id: takeaway
+        type: slide.point
+        at:
+          mark: takeaway
+        target:
+          x: 0.48
+          y: 0.62
+checks:
+  - type: timing.p95Ms
+    max: 300

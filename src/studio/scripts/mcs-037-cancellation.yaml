@@ -1,0 +1,466 @@
+schemaVersion: 1
+lesson:
+  slug: mcs-037-cancellation
+  title: ကွန်ပျူတာသိပ္ပံအတွက် သင်္ချာ 037 · ဘယ်အခါ ဖြတ်ချလို့ရလဲ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modular cancellation
+    entryFilePath: main.py
+    sidebarStartsCollapsed: true
+    files:
+      main.py: |
+        # ဘယ်အခါ ဖြတ်ချလို့ရလဲ
+
+        def test(n):
+            return [x for x in range(12) if n*(x-1)%12==0]
+
+        cases = [3, 4]
+        for n in cases:
+            print(n, "=>", test(n))
+  slides:
+    - id: ask
+      contentType: html
+      name: ဘယ်အခါ ဖြတ်ချလို့ရလဲ
+      content: '<style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#102d32;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#b4e787">MCS &nbsp; / &nbsp; 037 &nbsp; &nbsp; <span style="color:#d6ddea">MODULAR CANCELLATION</span></div><div class="figure"><svg viewBox="0 0 480 480" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><path d="M105 108 L375 108" stroke="#b4e787" stroke-width="5" stroke-linecap="round"/><path d="M105 372 L375 372" stroke="#ffd379" stroke-width="5" stroke-linecap="round"/><circle cx="105" cy="108" r="66" fill="#102d32" stroke="#b4e787" stroke-width="5"/><text x="105" y="111" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,serif" font-size="52" fill="#b4e787">1</text><circle cx="375" cy="108" r="66" fill="#102d32" stroke="#b4e787" stroke-width="5"/><text x="375" y="111" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,serif" font-size="52" fill="#b4e787">3</text><circle cx="375" cy="372" r="66" fill="#102d32" stroke="#ffd379" stroke-width="5"/><text x="375" y="375" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,serif" font-size="52" fill="#ffd379">3</text><circle cx="105" cy="372" r="66" fill="#102d32" stroke="#ffd379" stroke-width="5"/><text x="105" y="375" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,serif" font-size="52" fill="#ffd379">5</text></svg></div><div data-fit style="position:absolute;left:8%;top:25%;width:47%;height:36%;display:flex;align-items:center;font-size:4.38vw;line-height:1.85;font-weight:700;text-wrap:balance">ဘယ်အခါ ဖြတ်ချလို့ရလဲ</div><div data-fit style="position:absolute;left:8%;top:65%;width:47%;height:14%;font-size:4.65vw;color:#ffd379" class="math">3x ≡ 3 (mod 12)</div><div style="position:absolute;bottom:9%;left:8%;border-top:1px solid #ffffff50;padding-top:1vw;font:600 1.32vw Arial;letter-spacing:.09em;color:#d6ddea">MATHEMATICS FOR COMPUTER SCIENCE &nbsp; / &nbsp; pp. 271–272</div></main>'
+    - id: idea
+      contentType: html
+      name: ဘယ်အခါ ဖြတ်ချလို့ရလဲ
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#102d32;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#b4e787">MCS &nbsp; / &nbsp; 037 &nbsp; &nbsp; <span style="color:#d6ddea">MODULAR CANCELLATION</span></div><div style="position:absolute;left:0;width:100%;text-align:center;top:29%;color:#b4e787;font-weight:700;font-size:2.4vw">မှတ်ထားရမယ့်အချက်</div><div style="position:absolute;left:0;top:40%;height:23%;width:100%;display:flex;justify-content:center;align-items:center;font-size:3.763157894736842vw" class="math">ax ≡ ay mod m ⇔ x ≡ y mod (m/gcd(a,m))</div><div style="position:absolute;top:69%;height:.5vw;left:43%;width:14%;background:#b4e787"></div><div style="position:absolute;bottom:9%;width:100%;text-align:center;color:#c6cfdf;font:1.55vw Arial">MIT 6.042J &nbsp; / &nbsp; pp. 271–272</div></main>
+    - id: practice
+      contentType: html
+      name: အရင် ကိုယ်တိုင်ဖြေပါ
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#102d32;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#b4e787">MCS &nbsp; / &nbsp; 037 &nbsp; &nbsp; <span style="color:#d6ddea">MODULAR CANCELLATION</span></div><div style="position:absolute;top:22%;width:100%;text-align:center;font-weight:700;color:#b4e787;font-size:2.16vw">အရင် ကိုယ်တိုင်ဖြေပါ</div><div data-fit  style="position:absolute;left:8%;top:31%;width:84%;height:40%;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.8;text-wrap:balance;font-size:3.68vw;font-weight:700">၈ ဆ မြှောက်ပြီး ၈ နဲ့ အကြွင်းတူရင် ၁၂ အောက်မှာ ဘာတွေ ရမလဲ။</div><div style="position:absolute;display:flex;gap:1vw;top:78%;left:45%;width:10%"><i style="height:.4vw;flex:1;background:#b4e787"></i><i style="height:.4vw;flex:1;background:#ffffff3d"></i></div></main>
+    - id: worked
+      contentType: html
+      name: အဖြေတိုက်ကြည့်ပါ
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#102d32;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#b4e787">MCS &nbsp; / &nbsp; 037 &nbsp; &nbsp; <span style="color:#d6ddea">MODULAR CANCELLATION</span></div><div style="position:absolute;top:22%;width:100%;text-align:center;font-weight:700;color:#b4e787;font-size:2.16vw">အဖြေတိုက်ကြည့်ပါ</div><div data-fit class="math" style="position:absolute;left:8%;top:31%;width:84%;height:40%;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.8;text-wrap:balance;font-size:5.5vw;font-weight:400">x ≡ 1 (mod 3) → 1,4,7,10</div><div style="position:absolute;display:flex;gap:1vw;top:78%;left:45%;width:10%"><i style="height:.4vw;flex:1;background:#b4e787"></i><i style="height:.4vw;flex:1;background:#b4e787"></i></div></main>
+    - id: recall
+      contentType: html
+      name: ဘယ်အခါ ဖြတ်ချလို့ရလဲ
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#102d32;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#b4e787">MCS &nbsp; / &nbsp; 037 &nbsp; &nbsp; <span style="color:#d6ddea">MODULAR CANCELLATION</span></div><div style="position:absolute;left:0;width:100%;text-align:center;top:29%;color:#ffd379;font-weight:700;font-size:2.4vw">ပြန်စဉ်းစားကြည့်ပါ</div><div style="position:absolute;left:0;top:40%;height:23%;width:100%;display:flex;justify-content:center;align-items:center;font-size:3.763157894736842vw" class="math">ax ≡ ay mod m ⇔ x ≡ y mod (m/gcd(a,m))</div><div style="position:absolute;top:69%;height:.5vw;left:43%;width:14%;background:#ffd379"></div><div style="position:absolute;bottom:8%;width:100%;text-align:center;color:#c6cfdf;font:1.43vw Arial">Mathematics for Computer Science · Lehman, Leighton &amp; Meyer · 2015 · pp. 271–272 · CC BY-NC-SA 3.0</div></main>
+  whiteboardAssets:
+    - id: step-0
+      kind: text
+      x: 530
+      y: 189.375
+      width: 550
+      height: 41.25
+      strokeColor: "#1e1e1e"
+      text: 12 ∣ 3(x − 1)
+      align: center
+      fontSize: 33
+    - id: ink-1
+      kind: freedraw
+      x: 790
+      y: 249
+      width: 30
+      height: 65
+      strokeColor: "#1971c2"
+      stroke: arrow-down
+    - id: step-1
+      kind: text
+      x: 530
+      y: 343.375
+      width: 550
+      height: 41.25
+      strokeColor: "#1e1e1e"
+      text: 3(x − 1) = 3·4k
+      align: center
+      fontSize: 33
+    - id: ink-3
+      kind: freedraw
+      x: 790
+      y: 403
+      width: 30
+      height: 65
+      strokeColor: "#2f9e44"
+      stroke: arrow-down
+    - id: step-2
+      kind: text
+      x: 530
+      y: 497.375
+      width: 550
+      height: 41.25
+      strokeColor: "#2f9e44"
+      text: x ≡ 1 (mod 4)
+      align: center
+      fontSize: 33
+    - id: ink-5
+      kind: freedraw
+      x: 678.445
+      y: 542
+      width: 253.10999999999999
+      height: 14
+      strokeColor: "#2f9e44"
+      stroke: double-underline
+    - id: ink-6
+      kind: ellipse
+      x: 265
+      y: 236
+      width: 86
+      height: 86
+      strokeColor: "#1971c2"
+    - id: ink-7
+      kind: text
+      x: 265
+      y: 261.5
+      width: 86
+      height: 35
+      strokeColor: "#1e1e1e"
+      text: "1"
+      align: center
+      fontSize: 28
+    - id: ink-8
+      kind: ellipse
+      x: 424
+      y: 236
+      width: 86
+      height: 86
+      strokeColor: "#f08c00"
+    - id: ink-9
+      kind: text
+      x: 424
+      y: 261.5
+      width: 86
+      height: 35
+      strokeColor: "#1e1e1e"
+      text: "3"
+      align: center
+      fontSize: 28
+    - id: ink-10
+      kind: freedraw
+      x: 359
+      y: 264
+      width: 58
+      height: 30
+      strokeColor: "#1971c2"
+      stroke: arrow-right
+    - id: ink-11
+      kind: ellipse
+      x: 265
+      y: 429
+      width: 86
+      height: 86
+      strokeColor: "#1971c2"
+    - id: ink-12
+      kind: text
+      x: 265
+      y: 454.5
+      width: 86
+      height: 35
+      strokeColor: "#1e1e1e"
+      text: "5"
+      align: center
+      fontSize: 28
+    - id: ink-13
+      kind: ellipse
+      x: 424
+      y: 429
+      width: 86
+      height: 86
+      strokeColor: "#f08c00"
+    - id: ink-14
+      kind: text
+      x: 424
+      y: 454.5
+      width: 86
+      height: 35
+      strokeColor: "#1e1e1e"
+      text: "3"
+      align: center
+      fontSize: 28
+    - id: ink-15
+      kind: freedraw
+      x: 359
+      y: 457
+      width: 58
+      height: 30
+      strokeColor: "#1971c2"
+      stroke: arrow-right
+    - id: ink-16
+      kind: freedraw
+      x: 256
+      y: 406
+      width: 262
+      height: 134
+      strokeColor: "#2f9e44"
+      stroke: box
+  pdf:
+    asset: mit6_042js15_textbook.pdf
+    sha256: a07e73979a55f0be10633fcba12c0195f4475288a9b84331c8eb0de0e0a1571a
+    pages:
+      - 280
+      - 281
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 61036
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results:
+      run:
+        status: success
+        output: |
+          3 => [1, 5, 9]
+          4 => [1, 4, 7, 10]
+      rerun:
+        status: success
+        output: |
+          3 => [1, 5, 9]
+          4 => [1, 4, 7, 10]
+          5 => [1]
+scenes:
+  - id: question
+    chapter: ဘယ်အခါ ဖြတ်ချလို့ရလဲ
+    narration: ၁ နဲ့ ၅ က နာရီပေါ်မှာ မတူဘူး။ [[mark:look]] နှစ်ခုလုံး ၃ နဲ့မြှောက်ရင် ဘယ်ဂဏန်းကို ရောက်မလဲ။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 8.9   ·   p. 270
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: show-ask
+        type: slide.show
+        at:
+          scene: start
+        slideId: ask
+      - id: look
+        type: slide.point
+        at:
+          mark: look
+        target:
+          x: 0.21
+          y: 0.76
+  - id: original
+    chapter: မူရင်းစာအုပ်နဲ့ တွဲဖတ်မယ်
+    narration: စာမျက်နှာ ၂၇၁ ကို ကြည့်ပါ။ စာမျက်နှာထိပ်က အဓိပ္ပာယ်ဖွင့်ဆိုချက်ကို ဖတ်ပါ။ သုဒ္ဓဆခွဲကိန်း တူတာမရှိရင် အကြီးဆုံးဘုံစားကိန်းက ၁ ပါ။ နှစ်လုံးစလုံး သုဒ္ဓကိန်းဖြစ်ဖို့ လိုသလား။ [[mark:passage]] မြှောက်ပြီး ၁ ပြန်ရစေမယ့် အဖော်ရှိတဲ့အခါ နှစ်ဖက်စလုံးကို အဲဒီအဖော်နဲ့ မြှောက်နိုင်တယ်။ ဒါက အကြွင်းနဲ့တွက်တဲ့အခါ အတိုချေနိုင်တဲ့ အကြောင်းရင်းပါ။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015) · pp. 271–272
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+      - title: CC BY-NC-SA 3.0
+        url: https://creativecommons.org/licenses/by-nc-sa/3.0/
+    actions:
+      - id: put-away
+        type: slide.close
+        at:
+          scene: start
+      - id: open-text
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.85
+        x: 0.5
+        y: 0.1
+      - id: read-text
+        type: pdf.show
+        at:
+          mark: passage
+        page: 2
+        zoom: 2.38
+        x: 0.5
+        y: 0.22
+  - id: derive
+    chapter: အဆင့်ဆင့် ဆက်စဉ်းစားမယ်
+    narration: အကြွင်းတူတယ်ဆိုတာ ခြားနားချက်ကို ၁၂ နဲ့ စားပြတ်တာပါ။ မြှောက်ထားတဲ့ ၃ ကို အပြင်ထုတ်ပြီး ၁၂ ကိုလည်း ၃ အမြှောက် ၄ လို့ရေးမယ်။ [[mark:link]] သာမန် ကိန်းပြည့် ညီမျှခြင်းထဲ ရောက်လာတော့ နှစ်ဖက်က ၃ ကို စားပစ်နိုင်တယ်။ ကျန်တာက ၄ ရဲ့ဆ ဖြစ်ကြောင်းပဲ သိရတယ်။ [[mark:conclude]] သုညကနေ ၁၁ အထိ စာရင်းထဲမှာ ၁၊ ၅၊ ၉ ဆိုတဲ့ အဖြေသုံးခု ရတယ်။ ၁၂ ကို ဒီအတိုင်းထားပြီး ဖြတ်ချရင် နှစ်ခု ပျောက်သွားမယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 8.9   ·   p. 270
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: close-text
+        type: pdf.close
+        at:
+          scene: start
+      - id: write-0
+        type: whiteboard.apply
+        at:
+          scene: start
+        open: true
+        clear: true
+        upsertIds:
+          - step-0
+          - ink-6
+          - ink-7
+          - ink-8
+          - ink-9
+          - ink-10
+        drawMs: 2090
+      - id: write-1
+        type: whiteboard.apply
+        at:
+          mark: link
+        upsertIds:
+          - ink-1
+          - step-1
+          - ink-11
+          - ink-12
+          - ink-13
+          - ink-14
+          - ink-15
+        drawMs: 2255
+      - id: write-2
+        type: whiteboard.apply
+        at:
+          mark: conclude
+        upsertIds:
+          - ink-3
+          - step-2
+          - ink-5
+          - ink-16
+        drawMs: 1760
+  - id: rule
+    narration: မြှောက်ဖော်ကိန်းနဲ့ မော်ဂျူးလပ်စ်ရဲ့ အကြီးဆုံး ဘုံစားကိန်းကို ရှာပါ။ [[mark:read]] အဲဒါနဲ့ မော်ဂျူးလပ်စ်ကိုပါ စားပေးရတယ်။ ဘုံစားကိန်း ၁ ဆိုမှ မူလနာရီအရွယ် မပြောင်းဘူး။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 8.9   ·   p. 270
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: shut
+        type: whiteboard.apply
+        at:
+          scene: start
+        open: false
+      - id: show-idea
+        type: slide.show
+        at:
+          scene: start
+        slideId: idea
+      - id: read
+        type: slide.point
+        at:
+          mark: read
+        target:
+          x: 0.48
+          y: 0.62
+  - id: experiment
+    chapter: Python နဲ့ စစ်ကြည့်မယ်
+    narration: ပထမတစ်ခုကို လက်နဲ့တွက်ပါ။ ဒုတိယတစ်ခုမှာ ဘာပြောင်းသွားလဲ ကြည့်ပါ။ [[mark:focus]] ၃ အစား ၄၊ ပြီးတော့ ၅ ထည့်ကြည့်မယ်။ ၁၂ နဲ့ တူညီတဲ့ ဘုံစားကိန်းက အဖြေအရေအတွက်နဲ့ ဘယ်လိုဆက်စပ်သလဲ။ [[mark:execute]] အခု Run နှိပ်ပြီး ခန့်မှန်းချက်ကို တိုက်ကြည့်ရအောင်။ [[mark:compare]] အပေါ်က နှစ်ကြောင်းကို အရင်တိုက်ကြည့်ပါ။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 8.9   ·   p. 270
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: editor
+        type: slide.close
+        at:
+          scene: start
+      - id: open-file
+        type: workspace.openFile
+        at:
+          scene: start
+        path: main.py
+      - id: focus
+        type: editor.select
+        at:
+          mark: focus
+        target:
+          file: main.py
+          text: cases = [3, 4]
+      - id: run
+        type: runtime.run
+        at:
+          mark: execute
+      - type: expect.output
+        id: check
+        at:
+          afterAction: run
+        contains: 4 => [1, 4, 7, 10]
+      - id: compare
+        type: console.point
+        at:
+          mark: compare
+        target:
+          text: 4 => [1, 4, 7, 10]
+  - id: prediction
+    narration: သင်ခန်းစာကို ခဏရပ်ပြီး စာရင်းအဆုံးမှာ ကော်မာခံ၊ ၅ ကို ထပ်ထည့်ပြီး ကိုယ်တိုင် တွက်ကြည့်ပါ။ [[mark:edit]] နောက်ထပ် ၅ ကိုပါ ထည့်လိုက်မယ်။ အဖြေမထွက်ခင် ကိုယ်တိုင် ခန့်မှန်းကြည့်ပါ။ [[mark:again]] တွက်ထားတာနဲ့ တိုက်ကြည့်ဖို့ Run နှိပ်မယ်။ [[mark:explain]] ၃ အတွက် သုံးခု၊ ၄ အတွက် လေးခု၊ ၅ အတွက် တစ်ခုတည်း ရတယ်။ ၅ နဲ့ ၁၂ မှာ ဘုံစားကိန်း ၁ ပဲ ရှိလို့ပါ။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 8.9   ·   p. 270
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: dock
+        type: runtime.collapseDock
+        at:
+          scene: start
+      - id: extra-case
+        type: editor.type
+        at:
+          mark: edit
+        target:
+          file: main.py
+          after: cases = [3, 4
+        text: ", 5"
+      - id: rerun
+        type: runtime.run
+        at:
+          mark: again
+      - type: expect.output
+        id: verify
+        at:
+          afterAction: rerun
+        contains: 5 => [1]
+      - id: explain
+        type: console.point
+        at:
+          mark: explain
+        target:
+          text: 5 => [1]
+  - id: exercise
+    chapter: ကိုယ်တိုင် ဖြေကြည့်မယ်
+    narration: ၈ ဆ မြှောက်ပြီး ၈ နဲ့ အကြွင်းတူရင် ၁၂ အောက်မှာ ဘာတွေ ရမလဲ။ [[mark:attempt]] အဖြေမကြည့်ခင် ကိုယ့်နည်းနဲ့ တစ်ခါတွက်ကြည့်ပါ။ စာရွက်ပေါ်မှာ ကိုယ့်အဖြေ မှန်ကြောင်း သူငယ်ချင်းတစ်ယောက်ကို ရှင်းပြသလို ရေးကြည့်ပါ။ [[mark:solution]] ၈ နဲ့ ၁၂ ရဲ့ အကြီးဆုံး ဘုံစားကိန်း ၄ နဲ့ စားလိုက်ရင် ၃ ကျန်တယ်။ ၁ ကစပြီး ၃ စီတိုးရင် ၁၂ အောက်မှာ လေးခု ရတယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 8.9   ·   p. 270
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: show-practice
+        type: slide.show
+        at:
+          scene: start
+        slideId: practice
+      - id: pause
+        type: slide.point
+        at:
+          mark: attempt
+        target:
+          x: 0.5
+          y: 0.73
+      - id: show-worked
+        type: slide.show
+        at:
+          mark: solution
+        slideId: worked
+      - id: point-answer
+        type: slide.point
+        at:
+          mark: solution
+          offsetMs: 650
+        target:
+          x: 0.5
+          y: 0.62
+  - id: recap
+    narration: စာအုပ် စာမျက်နှာ ၂၇၁ ကနေ ပြန်ဖတ်ရင်း ကိုယ်ပိုင်နမူနာတစ်ခု တည်ဆောက်ကြည့်ပါ။ [[mark:result]] ဘုတ်ပေါ်ကနေ ဒီအချက်အထိ ရောက်ဖို့ အရေးကြီးဆုံး ခြေလှမ်းတစ်လှမ်းကို ကိုယ့်စကားနဲ့ ပြောကြည့်ပါ။ [[mark:takeaway]] ဘုံစားကိန်း ၁ ဆိုမှ မူလနာရီအရွယ် မပြောင်းဘူး။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 8.9   ·   p. 270
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: show-recall
+        type: slide.show
+        at:
+          scene: start
+        slideId: recall
+      - id: result
+        type: slide.point
+        at:
+          mark: result
+        target:
+          x: 0.5
+          y: 0.4
+      - id: takeaway
+        type: slide.point
+        at:
+          mark: takeaway
+        target:
+          x: 0.48
+          y: 0.62
+checks:
+  - type: timing.p95Ms
+    max: 300

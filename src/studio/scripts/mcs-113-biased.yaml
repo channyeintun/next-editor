@@ -1,0 +1,498 @@
+schemaVersion: 1
+lesson:
+  slug: mcs-113-biased
+  title: ကွန်ပျူတာသိပ္ပံအတွက် သင်္ချာ 113 · ညာဘက်သွားဖို့ ပိုလွယ်ရင်
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Biased random walk
+    entryFilePath: main.py
+    sidebarStartsCollapsed: true
+    files:
+      main.py: |
+        # ညာဘက်သွားဖို့ ပိုလွယ်ရင်
+
+        from fractions import Fraction
+
+        def test(n):
+            p=Fraction(n,4)
+            return p*p/(1-p*(1-p))
+
+        cases = [1, 2]
+        for n in cases:
+            print(n, "=>", test(n))
+  slides:
+    - id: ask
+      contentType: html
+      name: ညာဘက်သွားဖို့ ပိုလွယ်ရင်
+      content: '<style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#122a4b;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#8adaff">MCS &nbsp; / &nbsp; 113 &nbsp; &nbsp; <span style="color:#d6ddea">BIASED RANDOM WALK</span></div><div class="figure"><svg viewBox="0 0 480 480" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><path d="M46 240 L434 240" stroke="#8adaff" stroke-width="5" stroke-linecap="round"/><circle cx="46" cy="240" r="41" fill="#122a4b" stroke="#ffcd65" stroke-width="5"/><text x="46" y="243" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,serif" font-size="52" fill="#ffcd65">0</text><circle cx="175.33333333333334" cy="240" r="41" fill="#122a4b" stroke="#8adaff" stroke-width="5"/><text x="175.33333333333334" y="243" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,serif" font-size="52" fill="#8adaff">1</text><circle cx="304.6666666666667" cy="240" r="41" fill="#122a4b" stroke="#8adaff" stroke-width="5"/><text x="304.6666666666667" y="243" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,serif" font-size="52" fill="#8adaff">2</text><circle cx="434" cy="240" r="41" fill="#122a4b" stroke="#ffcd65" stroke-width="5"/><text x="434" y="243" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,serif" font-size="52" fill="#ffcd65">3</text><path d="M52 165 Q238 40 425 165 L393 159 M425 165 L409 131 M425 315 Q238 440 52 315 L84 321 M52 315 L68 349" stroke="#ffcd65" stroke-width="5" fill="none"/></svg></div><div data-fit style="position:absolute;left:8%;top:25%;width:47%;height:36%;display:flex;align-items:center;font-size:4.38vw;line-height:1.85;font-weight:700;text-wrap:balance">ညာဘက်သွားဖို့ ပိုလွယ်ရင်</div><div data-fit style="position:absolute;left:8%;top:65%;width:47%;height:14%;font-size:4.65vw;color:#ffcd65" class="math">P(+1) = ⅔</div><div style="position:absolute;bottom:9%;left:8%;border-top:1px solid #ffffff50;padding-top:1vw;font:600 1.32vw Arial;letter-spacing:.09em;color:#d6ddea">MATHEMATICS FOR COMPUTER SCIENCE &nbsp; / &nbsp; pp. 843–844</div></main>'
+    - id: idea
+      contentType: html
+      name: ညာဘက်သွားဖို့ ပိုလွယ်ရင်
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#122a4b;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#8adaff">MCS &nbsp; / &nbsp; 113 &nbsp; &nbsp; <span style="color:#d6ddea">BIASED RANDOM WALK</span></div><div style="position:absolute;left:0;width:100%;text-align:center;top:29%;color:#8adaff;font-weight:700;font-size:2.4vw">မှတ်ထားရမယ့်အချက်</div><div style="position:absolute;left:0;top:40%;height:23%;width:100%;display:flex;justify-content:center;align-items:center;font-size:7.15vw" class="math">u₁ = 4/7,   u₂ = 6/7</div><div style="position:absolute;top:69%;height:.5vw;left:43%;width:14%;background:#8adaff"></div><div style="position:absolute;bottom:9%;width:100%;text-align:center;color:#c6cfdf;font:1.55vw Arial">MIT 6.042J &nbsp; / &nbsp; pp. 843–844</div></main>
+    - id: practice
+      contentType: html
+      name: အရင် ကိုယ်တိုင်ဖြေပါ
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#122a4b;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#8adaff">MCS &nbsp; / &nbsp; 113 &nbsp; &nbsp; <span style="color:#d6ddea">BIASED RANDOM WALK</span></div><div style="position:absolute;top:22%;width:100%;text-align:center;font-weight:700;color:#8adaff;font-size:2.16vw">အရင် ကိုယ်တိုင်ဖြေပါ</div><div data-fit  style="position:absolute;left:8%;top:31%;width:84%;height:40%;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.8;text-wrap:balance;font-size:3.68vw;font-weight:700">ညာဘက်ရွှေ့နိုင်ခြေ သုံးပုံတစ်ပုံပဲ ရှိရင် ၁ ကစတဲ့ အနိုင်အခွင့်အရေးရော။</div><div style="position:absolute;display:flex;gap:1vw;top:78%;left:45%;width:10%"><i style="height:.4vw;flex:1;background:#8adaff"></i><i style="height:.4vw;flex:1;background:#ffffff3d"></i></div></main>
+    - id: worked
+      contentType: html
+      name: အဖြေတိုက်ကြည့်ပါ
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#122a4b;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#8adaff">MCS &nbsp; / &nbsp; 113 &nbsp; &nbsp; <span style="color:#d6ddea">BIASED RANDOM WALK</span></div><div style="position:absolute;top:22%;width:100%;text-align:center;font-weight:700;color:#8adaff;font-size:2.16vw">အဖြေတိုက်ကြည့်ပါ</div><div data-fit class="math" style="position:absolute;left:8%;top:31%;width:84%;height:40%;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.8;text-wrap:balance;font-size:5.5vw;font-weight:400">u₁ = (1/9)/(1−2/9) = 1/7</div><div style="position:absolute;display:flex;gap:1vw;top:78%;left:45%;width:10%"><i style="height:.4vw;flex:1;background:#8adaff"></i><i style="height:.4vw;flex:1;background:#8adaff"></i></div></main>
+    - id: recall
+      contentType: html
+      name: ညာဘက်သွားဖို့ ပိုလွယ်ရင်
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#122a4b;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#8adaff">MCS &nbsp; / &nbsp; 113 &nbsp; &nbsp; <span style="color:#d6ddea">BIASED RANDOM WALK</span></div><div style="position:absolute;top:10%;right:8%;font:600 1.58vw Arial;letter-spacing:.04em;color:#d6ddea">Problem 20.2 &nbsp; · &nbsp; p. 854</div><div style="position:absolute;left:0;width:100%;text-align:center;top:29%;color:#ffcd65;font-weight:700;font-size:2.4vw">ပြန်စဉ်းစားကြည့်ပါ</div><div style="position:absolute;left:0;top:40%;height:23%;width:100%;display:flex;justify-content:center;align-items:center;font-size:7.15vw" class="math">u₁ = 4/7,   u₂ = 6/7</div><div style="position:absolute;top:69%;height:.5vw;left:43%;width:14%;background:#ffcd65"></div><div style="position:absolute;bottom:8%;width:100%;text-align:center;color:#c6cfdf;font:1.43vw Arial">Mathematics for Computer Science · Lehman, Leighton &amp; Meyer · 2015 · pp. 843–844 · CC BY-NC-SA 3.0</div></main>
+  whiteboardAssets:
+    - id: step-0
+      kind: text
+      x: 530
+      y: 189.375
+      width: 550
+      height: 41.25
+      strokeColor: "#1e1e1e"
+      text: u₀ = 0,  u₃ = 1
+      align: center
+      fontSize: 33
+    - id: ink-1
+      kind: freedraw
+      x: 790
+      y: 249
+      width: 30
+      height: 65
+      strokeColor: "#1971c2"
+      stroke: arrow-down
+    - id: step-1
+      kind: text
+      x: 530
+      y: 343.375
+      width: 550
+      height: 41.25
+      strokeColor: "#1e1e1e"
+      text: 3u₁ = 2u₂,   3u₂ = 2 + u₁
+      align: center
+      fontSize: 33
+    - id: ink-3
+      kind: freedraw
+      x: 790
+      y: 403
+      width: 30
+      height: 65
+      strokeColor: "#2f9e44"
+      stroke: arrow-down
+    - id: step-2
+      kind: text
+      x: 530
+      y: 497.375
+      width: 550
+      height: 41.25
+      strokeColor: "#2f9e44"
+      text: 9u₁ = 6u₂ = 4+2u₁
+      align: center
+      fontSize: 33
+    - id: ink-5
+      kind: freedraw
+      x: 639.505
+      y: 542
+      width: 330.99
+      height: 14
+      strokeColor: "#2f9e44"
+      stroke: double-underline
+    - id: ink-6
+      kind: ellipse
+      x: 356
+      y: 179
+      width: 62
+      height: 62
+      strokeColor: "#2f9e44"
+    - id: ink-7
+      kind: text
+      x: 356
+      y: 192.5
+      width: 62
+      height: 35
+      strokeColor: "#1e1e1e"
+      text: "0"
+      align: center
+      fontSize: 28
+    - id: ink-8
+      kind: freedraw
+      x: 362
+      y: 244
+      width: 20
+      height: 56.33333333333333
+      strokeColor: "#1971c2"
+      stroke: arrow-up
+    - id: ink-9
+      kind: freedraw
+      x: 392
+      y: 244
+      width: 20
+      height: 56.33333333333333
+      strokeColor: "#2f9e44"
+      stroke: arrow-down
+    - id: ink-10
+      kind: ellipse
+      x: 356
+      y: 303.3333333333333
+      width: 62
+      height: 62
+      strokeColor: "#1971c2"
+    - id: ink-11
+      kind: text
+      x: 356
+      y: 316.8333333333333
+      width: 62
+      height: 35
+      strokeColor: "#1e1e1e"
+      text: "1"
+      align: center
+      fontSize: 28
+    - id: ink-12
+      kind: freedraw
+      x: 362
+      y: 368.3333333333333
+      width: 20
+      height: 56.33333333333333
+      strokeColor: "#f08c00"
+      stroke: arrow-up
+    - id: ink-13
+      kind: freedraw
+      x: 392
+      y: 368.3333333333333
+      width: 20
+      height: 56.33333333333333
+      strokeColor: "#2f9e44"
+      stroke: arrow-down
+    - id: ink-14
+      kind: ellipse
+      x: 356
+      y: 427.66666666666663
+      width: 62
+      height: 62
+      strokeColor: "#1971c2"
+    - id: ink-15
+      kind: text
+      x: 356
+      y: 441.16666666666663
+      width: 62
+      height: 35
+      strokeColor: "#1e1e1e"
+      text: "2"
+      align: center
+      fontSize: 28
+    - id: ink-16
+      kind: freedraw
+      x: 362
+      y: 492.6666666666667
+      width: 20
+      height: 56.33333333333333
+      strokeColor: "#f08c00"
+      stroke: arrow-up
+    - id: ink-17
+      kind: freedraw
+      x: 392
+      y: 492.6666666666667
+      width: 20
+      height: 56.33333333333333
+      strokeColor: "#2f9e44"
+      stroke: arrow-down
+    - id: ink-18
+      kind: ellipse
+      x: 356
+      y: 552
+      width: 62
+      height: 62
+      strokeColor: "#2f9e44"
+    - id: ink-19
+      kind: text
+      x: 356
+      y: 565.5
+      width: 62
+      height: 35
+      strokeColor: "#1e1e1e"
+      text: "3"
+      align: center
+      fontSize: 28
+  pdf:
+    asset: mit6_042js15_textbook.pdf
+    sha256: a07e73979a55f0be10633fcba12c0195f4475288a9b84331c8eb0de0e0a1571a
+    pages:
+      - 852
+      - 853
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 61112
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results:
+      run:
+        status: success
+        output: |
+          1 => 1/13
+          2 => 1/3
+      rerun:
+        status: success
+        output: |
+          1 => 1/13
+          2 => 1/3
+          3 => 9/13
+scenes:
+  - id: question
+    chapter: ညာဘက်သွားဖို့ ပိုလွယ်ရင်
+    narration: သုညနဲ့ ၃ မှာ အဆုံးသတ်တဲ့ လမ်းပေါ်က ၁ မှာ ရပ်နေတယ်။ [[mark:look]] ညာဘက်ရွှေ့နိုင်ခြေ သုံးပုံနှစ်ပုံ ဖြစ်သွားရင် ၃ ကို အရင်ရောက်နိုင်ခြေ ဘယ်လောက်လဲ။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 20.1   ·   p. 839
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: show-ask
+        type: slide.show
+        at:
+          scene: start
+        slideId: ask
+      - id: look
+        type: slide.point
+        at:
+          mark: look
+        target:
+          x: 0.21
+          y: 0.76
+  - id: original
+    chapter: မူရင်းစာအုပ်နဲ့ တွဲဖတ်မယ်
+    narration: စာမျက်နှာ ၈၄၃ ကို ကြည့်ပါ။ ပထမခြေလှမ်းတက်ရင် အထက်တစ်နေရာက ပြန်စရသလိုပဲ။ ကျရင် အောက်တစ်နေရာက စမယ်။ စာအုပ်ထဲက ညီမျှခြင်းမှာ ဒီနှစ်ခုကို အလေးချိန် ပေးထားတယ်။ [[mark:passage]] အတက်အကျ အခွင့်အရေး မတူတဲ့အခါ အချိုးတစ်ခုရဲ့ ထပ်ကိန်းတွေ ပေါ်လာတယ်။ အချိုး ၁ ဖြစ်ရင် ဒီအပိုင်းကိန်းကို တိုက်ရိုက်သုံးလို့ ရဦးမလား။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015) · pp. 843–844
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+      - title: CC BY-NC-SA 3.0
+        url: https://creativecommons.org/licenses/by-nc-sa/3.0/
+    actions:
+      - id: put-away
+        type: slide.close
+        at:
+          scene: start
+      - id: open-text
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.85
+        x: 0.5
+        y: 0.35
+      - id: read-text
+        type: pdf.show
+        at:
+          mark: passage
+        page: 2
+        zoom: 2.38
+        x: 0.5
+        y: 0.7
+  - id: derive
+    chapter: အဆင့်ဆင့် ဆက်စဉ်းစားမယ်
+    narration: သုညက စရင် အရှုံး၊ ၃ က စရင် အနိုင်။ အလယ်နှစ်နေရာကို ပထမခြေလှမ်း ညာရွှေ့တာနဲ့ ဘယ်ရွှေ့တာ ခွဲတွက်ရမယ်။ [[mark:link]] ၁ ကနေ ညာသွားရင် ၂ ရဲ့ အနိုင်အခွင့်အရေး ရမယ်။ ဘယ်သွားရင် သုညပါ။ ၂ ကနေ ညာသွားရင် ချက်ချင်းနိုင်ပြီး ဘယ်သွားရင် ၁ ရဲ့ အခြေအနေ ပြန်ရတယ်။ [[mark:conclude]] ပထမညီမျှခြင်းကို သုံးနဲ့မြှောက်ရင် ညာဘက်မှာ ဒုတိယတန်ဖိုး ခြောက်ဆ ရတယ်။ ဒုတိယညီမျှခြင်း နှစ်ဆနဲ့ အစားထိုးရင် ၄ အပေါင်း ပထမတန်ဖိုး နှစ်ဆ ရပါတယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 20.1   ·   p. 839
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: close-text
+        type: pdf.close
+        at:
+          scene: start
+      - id: write-0
+        type: whiteboard.apply
+        at:
+          scene: start
+        open: true
+        clear: true
+        upsertIds:
+          - step-0
+          - ink-6
+          - ink-7
+          - ink-8
+          - ink-9
+          - ink-10
+          - ink-11
+        drawMs: 2255
+      - id: write-1
+        type: whiteboard.apply
+        at:
+          mark: link
+        upsertIds:
+          - ink-1
+          - step-1
+          - ink-12
+          - ink-13
+          - ink-14
+          - ink-15
+        drawMs: 2090
+      - id: write-2
+        type: whiteboard.apply
+        at:
+          mark: conclude
+        upsertIds:
+          - ink-3
+          - step-2
+          - ink-5
+          - ink-16
+          - ink-17
+          - ink-18
+          - ink-19
+        drawMs: 2255
+  - id: rule
+    narration: တူတဲ့ပုဒ်တွေ တစ်ဖက်ရွှေ့လိုက်ရင် ခုနစ်ဆက ၄ ဖြစ်လို့ ခုနစ်ပုံလေးပုံ ရတယ်။ [[mark:read]] ပထမတစ်လှမ်း ညာရွှေ့နိုင်ခြေကို နောက်ဆုံးအနိုင်ရနိုင်ခြေနဲ့ မရောပါနဲ့။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 20.1   ·   p. 839
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: shut
+        type: whiteboard.apply
+        at:
+          scene: start
+        open: false
+      - id: show-idea
+        type: slide.show
+        at:
+          scene: start
+        slideId: idea
+      - id: read
+        type: slide.point
+        at:
+          mark: read
+        target:
+          x: 0.48
+          y: 0.62
+  - id: experiment
+    chapter: Python နဲ့ စစ်ကြည့်မယ်
+    narration: အဖြေမကြည့်ခင် ဂဏန်းတွေကို ကိုယ်တိုင် အစားထိုးကြည့်ရအောင်။ [[mark:focus]] ညာဘက်သွားနိုင်ခြေကို လေးပုံတစ်ပုံစီ တိုးထားတယ်။ တစ်ဝက်မှာ မျှတတဲ့လမ်းရဲ့ အဖြေ ပြန်ရမလား။ [[mark:execute]] တွက်ထားတာနဲ့ တိုက်ကြည့်ဖို့ Run နှိပ်မယ်။ [[mark:compare]] ဒုတိယရလဒ်ကို စာရွက်ပေါ်မှာ မှတ်ထားပါ။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 20.1   ·   p. 839
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: editor
+        type: slide.close
+        at:
+          scene: start
+      - id: open-file
+        type: workspace.openFile
+        at:
+          scene: start
+        path: main.py
+      - id: focus
+        type: editor.select
+        at:
+          mark: focus
+        target:
+          file: main.py
+          text: cases = [1, 2]
+      - id: run
+        type: runtime.run
+        at:
+          mark: execute
+      - type: expect.output
+        id: check
+        at:
+          afterAction: run
+        contains: 2 => 1/3
+      - id: compare
+        type: console.point
+        at:
+          mark: compare
+        target:
+          text: 2 => 1/3
+  - id: prediction
+    narration: သင်ခန်းစာကို ခဏရပ်ပြီး စာရင်းအဆုံးမှာ ကော်မာခံ၊ ၃ ကို ထပ်ထည့်ပြီး ကိုယ်တိုင် တွက်ကြည့်ပါ။ [[mark:edit]] တတိယအကြိမ်အတွက် ၃ ကို ရွေးလိုက်မယ်။ အရင်အဖြေတွေနဲ့ ဘာကွာမလဲ။ [[mark:again]] အဖြေတွေကို တစ်ကြောင်းစီ ထုတ်ကြည့်မယ်။ [[mark:explain]] တစ်ဝက်မှာ သုံးပုံတစ်ပုံ ပြန်ရတယ်။ ညာဘက်ကို လေးပုံသုံးပုံနဲ့ သွားနိုင်ရင် ၁၃ ပုံ ၉ ပုံထိ အနိုင်အခွင့်အရေး တက်လာတယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 20.1   ·   p. 839
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: dock
+        type: runtime.collapseDock
+        at:
+          scene: start
+      - id: extra-case
+        type: editor.type
+        at:
+          mark: edit
+        target:
+          file: main.py
+          after: cases = [1, 2
+        text: ", 3"
+      - id: rerun
+        type: runtime.run
+        at:
+          mark: again
+      - type: expect.output
+        id: verify
+        at:
+          afterAction: rerun
+        contains: 3 => 9/13
+      - id: explain
+        type: console.point
+        at:
+          mark: explain
+        target:
+          text: 3 => 9/13
+  - id: exercise
+    chapter: ကိုယ်တိုင် ဖြေကြည့်မယ်
+    narration: ညာဘက်ရွှေ့နိုင်ခြေ သုံးပုံတစ်ပုံပဲ ရှိရင် ၁ ကစတဲ့ အနိုင်အခွင့်အရေးရော။ [[mark:attempt]] ဒီမှာ ခဏရပ်ထားပြီး အရင်ဆုံး ပေးထားချက်ကို ရေးချပါ။ ဘယ်အဆင့်မှာ ခုနက သဘောတရားကို သုံးမလဲ။ [[mark:solution]] ၁ ကနေ နှစ်ကြိမ်ဆက်ညာသွားရင် နိုင်မယ်။ ညာပြီး ဘယ်ဆို မူလနေရာ ပြန်ရောက်တယ်။ ပထမဘယ်သွားရင် ရှုံးတယ်။ ပြန်စတဲ့ အပိုင်းကို ဘယ်ဘက်ရွှေ့ပြီး စားရင် ခုနစ်ပုံတစ်ပုံပါ။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 20.1   ·   p. 839
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: show-practice
+        type: slide.show
+        at:
+          scene: start
+        slideId: practice
+      - id: pause
+        type: slide.point
+        at:
+          mark: attempt
+        target:
+          x: 0.5
+          y: 0.73
+      - id: show-worked
+        type: slide.show
+        at:
+          mark: solution
+        slideId: worked
+      - id: point-answer
+        type: slide.point
+        at:
+          mark: solution
+          offsetMs: 650
+        target:
+          x: 0.5
+          y: 0.62
+  - id: recap
+    narration: မူရင်းစာအုပ် စာမျက်နှာ ၈၅၄ မှာရှိတဲ့ အခန်း ၂၀ ရဲ့ ပုစ္ဆာနံပါတ် ၂ ကို ဆက်ဖြေကြည့်ပါ။ [[mark:result]] ပေးထားချက်တစ်ခု ပြောင်းလိုက်ရင် ဘယ်အဆင့်ကစပြီး ပြန်တွက်ရမလဲ စဉ်းစားပါ။ [[mark:takeaway]] ပထမတစ်လှမ်း ညာရွှေ့နိုင်ခြေကို နောက်ဆုံးအနိုင်ရနိုင်ခြေနဲ့ မရောပါနဲ့။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 20.1   ·   p. 839
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+      - title: Mathematics for Computer Science · Problem 20.2 · p. 854
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: show-recall
+        type: slide.show
+        at:
+          scene: start
+        slideId: recall
+      - id: result
+        type: slide.point
+        at:
+          mark: result
+        target:
+          x: 0.5
+          y: 0.4
+      - id: takeaway
+        type: slide.point
+        at:
+          mark: takeaway
+        target:
+          x: 0.48
+          y: 0.62
+checks:
+  - type: timing.p95Ms
+    max: 300

@@ -1,0 +1,498 @@
+schemaVersion: 1
+lesson:
+  slug: mcs-112-ruin
+  title: ကွန်ပျူတာသိပ္ပံအတွက် သင်္ချာ 112 · ဘယ်အစွန်းကို အရင်ရောက်မလဲ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Gambler’s ruin
+    entryFilePath: main.py
+    sidebarStartsCollapsed: true
+    files:
+      main.py: |
+        # ဘယ်အစွန်းကို အရင်ရောက်မလဲ
+
+        from fractions import Fraction
+
+        def test(n):
+            u=Fraction(n,3)
+            return str(u),n*(3-n)
+
+        cases = [1, 2]
+        for n in cases:
+            print(n, "=>", test(n))
+  slides:
+    - id: ask
+      contentType: html
+      name: ဘယ်အစွန်းကို အရင်ရောက်မလဲ
+      content: '<style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#122a4b;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#8adaff">MCS &nbsp; / &nbsp; 112 &nbsp; &nbsp; <span style="color:#d6ddea">GAMBLER’S RUIN</span></div><div class="figure"><svg viewBox="0 0 480 480" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><path d="M46 240 L434 240" stroke="#8adaff" stroke-width="5" stroke-linecap="round"/><circle cx="46" cy="240" r="41" fill="#122a4b" stroke="#ffcd65" stroke-width="5"/><text x="46" y="243" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,serif" font-size="52" fill="#ffcd65">0</text><circle cx="175.33333333333334" cy="240" r="41" fill="#122a4b" stroke="#8adaff" stroke-width="5"/><text x="175.33333333333334" y="243" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,serif" font-size="52" fill="#8adaff">1</text><circle cx="304.6666666666667" cy="240" r="41" fill="#122a4b" stroke="#8adaff" stroke-width="5"/><text x="304.6666666666667" y="243" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,serif" font-size="52" fill="#8adaff">2</text><circle cx="434" cy="240" r="41" fill="#122a4b" stroke="#ffcd65" stroke-width="5"/><text x="434" y="243" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,serif" font-size="52" fill="#ffcd65">3</text><path d="M52 165 Q238 40 425 165 L393 159 M425 165 L409 131 M425 315 Q238 440 52 315 L84 321 M52 315 L68 349" stroke="#ffcd65" stroke-width="5" fill="none"/></svg></div><div data-fit style="position:absolute;left:8%;top:25%;width:47%;height:36%;display:flex;align-items:center;font-size:4.38vw;line-height:1.85;font-weight:700;text-wrap:balance">ဘယ်အစွန်းကို အရင်ရောက်မလဲ</div><div data-fit style="position:absolute;left:8%;top:65%;width:47%;height:14%;font-size:4.65vw;color:#ffcd65" class="math">0 ← 1 → 2 → 3</div><div style="position:absolute;bottom:9%;left:8%;border-top:1px solid #ffffff50;padding-top:1vw;font:600 1.32vw Arial;letter-spacing:.09em;color:#d6ddea">MATHEMATICS FOR COMPUTER SCIENCE &nbsp; / &nbsp; pp. 840–842</div></main>'
+    - id: idea
+      contentType: html
+      name: ဘယ်အစွန်းကို အရင်ရောက်မလဲ
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#122a4b;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#8adaff">MCS &nbsp; / &nbsp; 112 &nbsp; &nbsp; <span style="color:#d6ddea">GAMBLER’S RUIN</span></div><div style="position:absolute;left:0;width:100%;text-align:center;top:29%;color:#8adaff;font-weight:700;font-size:2.4vw">မှတ်ထားရမယ့်အချက်</div><div style="position:absolute;left:0;top:40%;height:23%;width:100%;display:flex;justify-content:center;align-items:center;font-size:7.7vw" class="math">pᵢ = i / N</div><div style="position:absolute;top:69%;height:.5vw;left:43%;width:14%;background:#8adaff"></div><div style="position:absolute;bottom:9%;width:100%;text-align:center;color:#c6cfdf;font:1.55vw Arial">MIT 6.042J &nbsp; / &nbsp; pp. 840–842</div></main>
+    - id: practice
+      contentType: html
+      name: အရင် ကိုယ်တိုင်ဖြေပါ
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#122a4b;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#8adaff">MCS &nbsp; / &nbsp; 112 &nbsp; &nbsp; <span style="color:#d6ddea">GAMBLER’S RUIN</span></div><div style="position:absolute;top:22%;width:100%;text-align:center;font-weight:700;color:#8adaff;font-size:2.16vw">အရင် ကိုယ်တိုင်ဖြေပါ</div><div data-fit  style="position:absolute;left:8%;top:31%;width:84%;height:40%;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.8;text-wrap:balance;font-size:3.6vw;font-weight:700">နေရာ ၁ နဲ့ ၂ ကစရင် ပျမ်းမျှ ခြေလှမ်းတူကြောင်း အချိုးညီမှုကို သုံးပြီး အဖြေရှာပါ။</div><div style="position:absolute;display:flex;gap:1vw;top:78%;left:45%;width:10%"><i style="height:.4vw;flex:1;background:#8adaff"></i><i style="height:.4vw;flex:1;background:#ffffff3d"></i></div></main>
+    - id: worked
+      contentType: html
+      name: အဖြေတိုက်ကြည့်ပါ
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#122a4b;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#8adaff">MCS &nbsp; / &nbsp; 112 &nbsp; &nbsp; <span style="color:#d6ddea">GAMBLER’S RUIN</span></div><div style="position:absolute;top:22%;width:100%;text-align:center;font-weight:700;color:#8adaff;font-size:2.16vw">အဖြေတိုက်ကြည့်ပါ</div><div data-fit class="math" style="position:absolute;left:8%;top:31%;width:84%;height:40%;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.8;text-wrap:balance;font-size:6.947368421052632vw;font-weight:400">T = 1 + T/2 ⇒ T = 2</div><div style="position:absolute;display:flex;gap:1vw;top:78%;left:45%;width:10%"><i style="height:.4vw;flex:1;background:#8adaff"></i><i style="height:.4vw;flex:1;background:#8adaff"></i></div></main>
+    - id: recall
+      contentType: html
+      name: ဘယ်အစွန်းကို အရင်ရောက်မလဲ
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#122a4b;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#8adaff">MCS &nbsp; / &nbsp; 112 &nbsp; &nbsp; <span style="color:#d6ddea">GAMBLER’S RUIN</span></div><div style="position:absolute;top:10%;right:8%;font:600 1.58vw Arial;letter-spacing:.04em;color:#d6ddea">Problem 20.1 &nbsp; · &nbsp; p. 854</div><div style="position:absolute;left:0;width:100%;text-align:center;top:29%;color:#ffcd65;font-weight:700;font-size:2.4vw">ပြန်စဉ်းစားကြည့်ပါ</div><div style="position:absolute;left:0;top:40%;height:23%;width:100%;display:flex;justify-content:center;align-items:center;font-size:7.7vw" class="math">pᵢ = i / N</div><div style="position:absolute;top:69%;height:.5vw;left:43%;width:14%;background:#ffcd65"></div><div style="position:absolute;bottom:8%;width:100%;text-align:center;color:#c6cfdf;font:1.43vw Arial">Mathematics for Computer Science · Lehman, Leighton &amp; Meyer · 2015 · pp. 840–842 · CC BY-NC-SA 3.0</div></main>
+  whiteboardAssets:
+    - id: step-0
+      kind: text
+      x: 530
+      y: 189.375
+      width: 550
+      height: 41.25
+      strokeColor: "#1e1e1e"
+      text: p₀ = 0,   p₃ = 1
+      align: center
+      fontSize: 33
+    - id: ink-1
+      kind: freedraw
+      x: 790
+      y: 249
+      width: 30
+      height: 65
+      strokeColor: "#1971c2"
+      stroke: arrow-down
+    - id: step-1
+      kind: text
+      x: 530
+      y: 343.375
+      width: 550
+      height: 41.25
+      strokeColor: "#1e1e1e"
+      text: 2p₁ = p₂,   2p₂ = p₁ + 1
+      align: center
+      fontSize: 33
+    - id: ink-3
+      kind: freedraw
+      x: 790
+      y: 403
+      width: 30
+      height: 65
+      strokeColor: "#2f9e44"
+      stroke: arrow-down
+    - id: step-2
+      kind: text
+      x: 530
+      y: 497.375
+      width: 550
+      height: 41.25
+      strokeColor: "#2f9e44"
+      text: p₂ = 2p₁ ⇒ 3p₁ = 1
+      align: center
+      fontSize: 33
+    - id: ink-5
+      kind: freedraw
+      x: 629.77
+      y: 542
+      width: 350.46
+      height: 14
+      strokeColor: "#2f9e44"
+      stroke: double-underline
+    - id: ink-6
+      kind: ellipse
+      x: 356
+      y: 179
+      width: 62
+      height: 62
+      strokeColor: "#2f9e44"
+    - id: ink-7
+      kind: text
+      x: 356
+      y: 192.5
+      width: 62
+      height: 35
+      strokeColor: "#1e1e1e"
+      text: "0"
+      align: center
+      fontSize: 28
+    - id: ink-8
+      kind: freedraw
+      x: 362
+      y: 244
+      width: 20
+      height: 56.33333333333333
+      strokeColor: "#1971c2"
+      stroke: arrow-up
+    - id: ink-9
+      kind: freedraw
+      x: 392
+      y: 244
+      width: 20
+      height: 56.33333333333333
+      strokeColor: "#2f9e44"
+      stroke: arrow-down
+    - id: ink-10
+      kind: ellipse
+      x: 356
+      y: 303.3333333333333
+      width: 62
+      height: 62
+      strokeColor: "#1971c2"
+    - id: ink-11
+      kind: text
+      x: 356
+      y: 316.8333333333333
+      width: 62
+      height: 35
+      strokeColor: "#1e1e1e"
+      text: "1"
+      align: center
+      fontSize: 28
+    - id: ink-12
+      kind: freedraw
+      x: 362
+      y: 368.3333333333333
+      width: 20
+      height: 56.33333333333333
+      strokeColor: "#f08c00"
+      stroke: arrow-up
+    - id: ink-13
+      kind: freedraw
+      x: 392
+      y: 368.3333333333333
+      width: 20
+      height: 56.33333333333333
+      strokeColor: "#2f9e44"
+      stroke: arrow-down
+    - id: ink-14
+      kind: ellipse
+      x: 356
+      y: 427.66666666666663
+      width: 62
+      height: 62
+      strokeColor: "#1971c2"
+    - id: ink-15
+      kind: text
+      x: 356
+      y: 441.16666666666663
+      width: 62
+      height: 35
+      strokeColor: "#1e1e1e"
+      text: "2"
+      align: center
+      fontSize: 28
+    - id: ink-16
+      kind: freedraw
+      x: 362
+      y: 492.6666666666667
+      width: 20
+      height: 56.33333333333333
+      strokeColor: "#f08c00"
+      stroke: arrow-up
+    - id: ink-17
+      kind: freedraw
+      x: 392
+      y: 492.6666666666667
+      width: 20
+      height: 56.33333333333333
+      strokeColor: "#2f9e44"
+      stroke: arrow-down
+    - id: ink-18
+      kind: ellipse
+      x: 356
+      y: 552
+      width: 62
+      height: 62
+      strokeColor: "#2f9e44"
+    - id: ink-19
+      kind: text
+      x: 356
+      y: 565.5
+      width: 62
+      height: 35
+      strokeColor: "#1e1e1e"
+      text: "3"
+      align: center
+      fontSize: 28
+  pdf:
+    asset: mit6_042js15_textbook.pdf
+    sha256: a07e73979a55f0be10633fcba12c0195f4475288a9b84331c8eb0de0e0a1571a
+    pages:
+      - 849
+      - 851
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 61111
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results:
+      run:
+        status: success
+        output: |
+          1 => ('1/3', 2)
+          2 => ('2/3', 2)
+      rerun:
+        status: success
+        output: |
+          1 => ('1/3', 2)
+          2 => ('2/3', 2)
+          3 => ('1', 0)
+scenes:
+  - id: question
+    chapter: ဘယ်အစွန်းကို အရင်ရောက်မလဲ
+    narration: မျဉ်းပေါ် နေရာ ၁ မှာ စမယ်။ [[mark:look]] တစ်ကြိမ်စီ ဘယ်နဲ့ ညာကို တစ်ဝက်စီ ရွေးရွှေ့မယ်။ သုည ဒါမှမဟုတ် ၃ မှာ ရပ်ရင် ၃ ကို အရင်ရောက်နိုင်ခြေ ဘယ်လောက်လဲ။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 20.1   ·   p. 839
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: show-ask
+        type: slide.show
+        at:
+          scene: start
+        slideId: ask
+      - id: look
+        type: slide.point
+        at:
+          mark: look
+        target:
+          x: 0.21
+          y: 0.76
+  - id: original
+    chapter: မူရင်းစာအုပ်နဲ့ တွဲဖတ်မယ်
+    narration: စာမျက်နှာ ၈၄၀ ကို ကြည့်ပါ။ ပုံထဲမှာ နိုင်ရင် တစ်ယူနစ်တက်၊ ရှုံးရင် တစ်ယူနစ်ကျတယ်။ သုညနဲ့ အပေါ်ဆုံးမျဉ်းထဲက တစ်ခုခုကို ထိတဲ့အခါ ရပ်မယ်။ [[mark:passage]] အတက်အကျ အခွင့်အရေးတူရင် အပေါ်ဆုံးကို အရင်ထိနိုင်ခြေဟာ စတင်တဲ့ အမြင့်ကို ပန်းတိုင်အမြင့်နဲ့ စားထားတာပါ။ ဒီမျဉ်းဖြောင့်ပုံစံကို ဘယ်လို ရနိုင်သလဲ။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015) · pp. 840–842
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+      - title: CC BY-NC-SA 3.0
+        url: https://creativecommons.org/licenses/by-nc-sa/3.0/
+    actions:
+      - id: put-away
+        type: slide.close
+        at:
+          scene: start
+      - id: open-text
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.85
+        x: 0.5
+        y: 0.21
+      - id: read-text
+        type: pdf.show
+        at:
+          mark: passage
+        page: 3
+        zoom: 2.38
+        x: 0.5
+        y: 0.37
+  - id: derive
+    chapter: အဆင့်ဆင့် ဆက်စဉ်းစားမယ်
+    narration: နေရာတစ်ခုစီကနေ ညာအစွန်းရောက်မယ့် ဖြစ်နိုင်ခြေကို ပီလို့ ခေါ်မယ်။ အစွန်းနှစ်ခုမှာ အဖြေ သိပြီးသား။ အတွင်းမှတ်တွေမှာ ပထမတစ်လှမ်းအလိုက် ခွဲမယ်။ [[mark:link]] ၁ ကစရင် သုည ဒါမှမဟုတ် ၂။ ၂ ကစရင် ၁ ဒါမှမဟုတ် ၃။ တစ်ဝက်စီ အလေးပေးပြီး ပေါင်းထားတာကို ၂ နဲ့မြှောက်ပြထားတယ်။ [[mark:conclude]] ဒုတိယညီမျှခြင်းထဲ ပထမအဖြေ ထည့်ကြည့်။ ပီတစ်ရဲ့ ၄ ဆက ပီတစ်နဲ့ ၁ ပေါင်းတာနဲ့ တူတယ်။ ဒါကြောင့် ၁ ကစရင် သုံးပုံတစ်ပုံပါ။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 20.1   ·   p. 839
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: close-text
+        type: pdf.close
+        at:
+          scene: start
+      - id: write-0
+        type: whiteboard.apply
+        at:
+          scene: start
+        open: true
+        clear: true
+        upsertIds:
+          - step-0
+          - ink-6
+          - ink-7
+          - ink-8
+          - ink-9
+          - ink-10
+          - ink-11
+        drawMs: 2255
+      - id: write-1
+        type: whiteboard.apply
+        at:
+          mark: link
+        upsertIds:
+          - ink-1
+          - step-1
+          - ink-12
+          - ink-13
+          - ink-14
+          - ink-15
+        drawMs: 2090
+      - id: write-2
+        type: whiteboard.apply
+        at:
+          mark: conclude
+        upsertIds:
+          - ink-3
+          - step-2
+          - ink-5
+          - ink-16
+          - ink-17
+          - ink-18
+          - ink-19
+        drawMs: 2255
+  - id: rule
+    narration: အတွင်းမှတ်တိုင်းက အိမ်နီးချင်းနှစ်ခုရဲ့ ပျမ်းမျှဖြစ်တော့ ကပ်လျက် ခြားနားချက်တိုင်း တူတယ်။ [[mark:read]] သုညကနေ တစ်အထိ အညီအမျှ ခွဲလိုက်ရုံပဲ။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 20.1   ·   p. 839
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: shut
+        type: whiteboard.apply
+        at:
+          scene: start
+        open: false
+      - id: show-idea
+        type: slide.show
+        at:
+          scene: start
+        slideId: idea
+      - id: read
+        type: slide.point
+        at:
+          mark: read
+        target:
+          x: 0.48
+          y: 0.62
+  - id: experiment
+    chapter: Python နဲ့ စစ်ကြည့်မယ်
+    narration: ပထမတစ်ခုကို လက်နဲ့တွက်ပါ။ ဒုတိယတစ်ခုမှာ ဘာပြောင်းသွားလဲ ကြည့်ပါ။ [[mark:focus]] ပထမတန်ဖိုးက ညာဘက်ရောက်နိုင်ခြေ၊ ဒုတိယက ရပ်ဖို့ ပျမ်းမျှခြေလှမ်းပါ။ အစွန်းပေါ်က စရင် လှမ်းရသေးလား။ [[mark:execute]] အခု Run နှိပ်ပြီး ခန့်မှန်းချက်ကို တိုက်ကြည့်ရအောင်။ [[mark:compare]] အပေါ်က နှစ်ကြောင်းကို အရင်တိုက်ကြည့်ပါ။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 20.1   ·   p. 839
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: editor
+        type: slide.close
+        at:
+          scene: start
+      - id: open-file
+        type: workspace.openFile
+        at:
+          scene: start
+        path: main.py
+      - id: focus
+        type: editor.select
+        at:
+          mark: focus
+        target:
+          file: main.py
+          text: cases = [1, 2]
+      - id: run
+        type: runtime.run
+        at:
+          mark: execute
+      - type: expect.output
+        id: check
+        at:
+          afterAction: run
+        contains: 2 => ('2/3', 2)
+      - id: compare
+        type: console.point
+        at:
+          mark: compare
+        target:
+          text: 2 => ('2/3', 2)
+  - id: prediction
+    narration: သင်ခန်းစာကို ခဏရပ်ပြီး စာရင်းအဆုံးမှာ ကော်မာခံ၊ ၃ ကို ထပ်ထည့်ပြီး ကိုယ်တိုင် တွက်ကြည့်ပါ။ [[mark:edit]] နောက်ထပ် ၃ ကိုပါ ထည့်လိုက်မယ်။ အဖြေမထွက်ခင် ကိုယ်တိုင် ခန့်မှန်းကြည့်ပါ။ [[mark:again]] တွက်ထားတာနဲ့ တိုက်ကြည့်ဖို့ Run နှိပ်မယ်။ [[mark:explain]] ၃ မှာ စတာက အနိုင်ရပြီးသားမို့ ဖြစ်နိုင်ခြေ ၁ ဖြစ်ပြီး ထပ်လျှောက်စရာ သုညပါ။ ပထမအဖြေက အခွင့်အရေး၊ ဒုတိယက ကြာချိန်ပါ။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 20.1   ·   p. 839
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: dock
+        type: runtime.collapseDock
+        at:
+          scene: start
+      - id: extra-case
+        type: editor.type
+        at:
+          mark: edit
+        target:
+          file: main.py
+          after: cases = [1, 2
+        text: ", 3"
+      - id: rerun
+        type: runtime.run
+        at:
+          mark: again
+      - type: expect.output
+        id: verify
+        at:
+          afterAction: rerun
+        contains: 3 => ('1', 0)
+      - id: explain
+        type: console.point
+        at:
+          mark: explain
+        target:
+          text: 3 => ('1', 0)
+  - id: exercise
+    chapter: ကိုယ်တိုင် ဖြေကြည့်မယ်
+    narration: နေရာ ၁ နဲ့ ၂ ကစရင် ပျမ်းမျှ ခြေလှမ်းတူကြောင်း အချိုးညီမှုကို သုံးပြီး အဖြေရှာပါ။ [[mark:attempt]] အဖြေမကြည့်ခင် ကိုယ့်နည်းနဲ့ တစ်ခါတွက်ကြည့်ပါ။ စာရွက်ပေါ်မှာ ကိုယ့်အဖြေ မှန်ကြောင်း သူငယ်ချင်းတစ်ယောက်ကို ရှင်းပြသလို ရေးကြည့်ပါ။ [[mark:solution]] တစ်လှမ်းက မဖြစ်မနေ သွားရတယ်။ တစ်ဝက်မှာ ချက်ချင်းပြီးမယ်။ ကျန်တစ်ဝက်မှာ တစ်ဖက်အတွင်းမှတ်ကနေ အခြေအနေတူ ပြန်စရမယ်။ ဒါကြောင့် ပျမ်းမျှ ၂ လှမ်းပါ။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 20.1   ·   p. 839
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: show-practice
+        type: slide.show
+        at:
+          scene: start
+        slideId: practice
+      - id: pause
+        type: slide.point
+        at:
+          mark: attempt
+        target:
+          x: 0.5
+          y: 0.73
+      - id: show-worked
+        type: slide.show
+        at:
+          mark: solution
+        slideId: worked
+      - id: point-answer
+        type: slide.point
+        at:
+          mark: solution
+          offsetMs: 650
+        target:
+          x: 0.5
+          y: 0.62
+  - id: recap
+    narration: မူရင်းစာအုပ် စာမျက်နှာ ၈၅၄ မှာရှိတဲ့ အခန်း ၂၀ ရဲ့ ပုစ္ဆာနံပါတ် ၁ ကို ဆက်ဖြေကြည့်ပါ။ [[mark:result]] ဘုတ်ပေါ်ကနေ ဒီအချက်အထိ ရောက်ဖို့ အရေးကြီးဆုံး ခြေလှမ်းတစ်လှမ်းကို ကိုယ့်စကားနဲ့ ပြောကြည့်ပါ။ [[mark:takeaway]] သုညကနေ တစ်အထိ အညီအမျှ ခွဲလိုက်ရုံပဲ။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 20.1   ·   p. 839
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+      - title: Mathematics for Computer Science · Problem 20.1 · p. 854
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: show-recall
+        type: slide.show
+        at:
+          scene: start
+        slideId: recall
+      - id: result
+        type: slide.point
+        at:
+          mark: result
+        target:
+          x: 0.5
+          y: 0.4
+      - id: takeaway
+        type: slide.point
+        at:
+          mark: takeaway
+        target:
+          x: 0.48
+          y: 0.62
+checks:
+  - type: timing.p95Ms
+    max: 300

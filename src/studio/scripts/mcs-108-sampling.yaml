@@ -1,0 +1,415 @@
+schemaVersion: 1
+lesson:
+  slug: mcs-108-sampling
+  title: ကွန်ပျူတာသိပ္ပံအတွက် သင်္ချာ 108 · နမူနာ ဘယ်နှခု ယူမလဲ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Sampling and confidence
+    entryFilePath: main.py
+    sidebarStartsCollapsed: true
+    files:
+      main.py: |
+        # နမူနာ ဘယ်နှခု ယူမလဲ
+        from math import sqrt
+
+        def test(n):
+            return min(1,100/n), 1/(2*sqrt(n))
+
+        cases = [500, 2000]
+        for n in cases:
+            print(n, "=>", test(n))
+  slides:
+    - id: ask
+      contentType: html
+      name: နမူနာ ဘယ်နှခု ယူမလဲ
+      content: '<style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#122a4b;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#8adaff">MCS &nbsp; / &nbsp; 108 &nbsp; &nbsp; <span style="color:#d6ddea">SAMPLING AND CONFIDENCE</span></div><div class="figure"><svg viewBox="0 0 480 480" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><rect x="50" y="91" width="87.5" height="302" rx="6" stroke="#8adaff" fill="#8adaff" fill-opacity="0.23" stroke-width="3"/><rect x="147.5" y="246.5" width="87.5" height="146.5" rx="6" stroke="#8adaff" fill="#8adaff" fill-opacity="0.23" stroke-width="3"/><rect x="245" y="324.25" width="87.5" height="68.75" rx="6" stroke="#8adaff" fill="#8adaff" fill-opacity="0.23" stroke-width="3"/><rect x="342.5" y="363.125" width="87.5" height="29.875" rx="6" stroke="#ffcd65" fill="#ffcd65" fill-opacity="0.95" stroke-width="3"/></svg></div><div data-fit style="position:absolute;left:8%;top:25%;width:47%;height:36%;display:flex;align-items:center;font-size:4.38vw;line-height:1.85;font-weight:700;text-wrap:balance">နမူနာ ဘယ်နှခု ယူမလဲ</div><div data-fit style="position:absolute;left:8%;top:65%;width:47%;height:14%;font-size:4.65vw;color:#ffcd65" class="math">±0.05   •   95%</div><div style="position:absolute;bottom:9%;left:8%;border-top:1px solid #ffffff50;padding-top:1vw;font:600 1.32vw Arial;letter-spacing:.09em;color:#d6ddea">MATHEMATICS FOR COMPUTER SCIENCE &nbsp; / &nbsp; pp. 804–805</div></main>'
+    - id: idea
+      contentType: html
+      name: နမူနာ ဘယ်နှခု ယူမလဲ
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#122a4b;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#8adaff">MCS &nbsp; / &nbsp; 108 &nbsp; &nbsp; <span style="color:#d6ddea">SAMPLING AND CONFIDENCE</span></div><div style="position:absolute;left:0;width:100%;text-align:center;top:29%;color:#8adaff;font-weight:700;font-size:2.4vw">မှတ်ထားရမယ့်အချက်</div><div style="position:absolute;left:0;top:40%;height:23%;width:100%;display:flex;justify-content:center;align-items:center;font-size:7.7vw" class="math">n ≥ 1 / (4δ ε²)</div><div style="position:absolute;top:69%;height:.5vw;left:43%;width:14%;background:#8adaff"></div><div style="position:absolute;bottom:9%;width:100%;text-align:center;color:#c6cfdf;font:1.55vw Arial">MIT 6.042J &nbsp; / &nbsp; pp. 804–805</div></main>
+    - id: practice
+      contentType: html
+      name: အရင် ကိုယ်တိုင်ဖြေပါ
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#122a4b;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#8adaff">MCS &nbsp; / &nbsp; 108 &nbsp; &nbsp; <span style="color:#d6ddea">SAMPLING AND CONFIDENCE</span></div><div style="position:absolute;top:22%;width:100%;text-align:center;font-weight:700;color:#8adaff;font-size:2.16vw">အရင် ကိုယ်တိုင်ဖြေပါ</div><div data-fit  style="position:absolute;left:8%;top:31%;width:84%;height:40%;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.8;text-wrap:balance;font-size:3.68vw;font-weight:700">ယုံကြည်မှုကို မပြောင်းဘဲ အမှားအကွာအဝေး တစ်ဝက်လျှော့ချင်ရင်ရော။</div><div style="position:absolute;display:flex;gap:1vw;top:78%;left:45%;width:10%"><i style="height:.4vw;flex:1;background:#8adaff"></i><i style="height:.4vw;flex:1;background:#ffffff3d"></i></div></main>
+    - id: worked
+      contentType: html
+      name: အဖြေတိုက်ကြည့်ပါ
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#122a4b;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#8adaff">MCS &nbsp; / &nbsp; 108 &nbsp; &nbsp; <span style="color:#d6ddea">SAMPLING AND CONFIDENCE</span></div><div style="position:absolute;top:22%;width:100%;text-align:center;font-weight:700;color:#8adaff;font-size:2.16vw">အဖြေတိုက်ကြည့်ပါ</div><div data-fit class="math" style="position:absolute;left:8%;top:31%;width:84%;height:40%;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.8;text-wrap:balance;font-size:6.6vw;font-weight:400">n′ = 4 × 2000 = 8000</div><div style="position:absolute;display:flex;gap:1vw;top:78%;left:45%;width:10%"><i style="height:.4vw;flex:1;background:#8adaff"></i><i style="height:.4vw;flex:1;background:#8adaff"></i></div></main>
+    - id: recall
+      contentType: html
+      name: နမူနာ ဘယ်နှခု ယူမလဲ
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#122a4b;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#8adaff">MCS &nbsp; / &nbsp; 108 &nbsp; &nbsp; <span style="color:#d6ddea">SAMPLING AND CONFIDENCE</span></div><div style="position:absolute;top:10%;right:8%;font:600 1.58vw Arial;letter-spacing:.04em;color:#d6ddea">Problem 19.19 &nbsp; · &nbsp; p. 826</div><div style="position:absolute;left:0;width:100%;text-align:center;top:29%;color:#ffcd65;font-weight:700;font-size:2.4vw">ပြန်စဉ်းစားကြည့်ပါ</div><div style="position:absolute;left:0;top:40%;height:23%;width:100%;display:flex;justify-content:center;align-items:center;font-size:7.7vw" class="math">n ≥ 1 / (4δ ε²)</div><div style="position:absolute;top:69%;height:.5vw;left:43%;width:14%;background:#ffcd65"></div><div style="position:absolute;bottom:8%;width:100%;text-align:center;color:#c6cfdf;font:1.43vw Arial">Mathematics for Computer Science · Lehman, Leighton &amp; Meyer · 2015 · pp. 804–805 · CC BY-NC-SA 3.0</div></main>
+  whiteboardAssets:
+    - id: step-0
+      kind: text
+      x: 530
+      y: 189.375
+      width: 550
+      height: 41.25
+      strokeColor: "#1e1e1e"
+      text: Var(Xᵢ) = p(1−p) ≤ ¼
+      align: center
+      fontSize: 33
+    - id: ink-1
+      kind: freedraw
+      x: 790
+      y: 249
+      width: 30
+      height: 65
+      strokeColor: "#1971c2"
+      stroke: arrow-down
+    - id: step-1
+      kind: text
+      x: 530
+      y: 343.375
+      width: 550
+      height: 41.25
+      strokeColor: "#1e1e1e"
+      text: Var(mean) ≤ 1/(4n)
+      align: center
+      fontSize: 33
+    - id: ink-3
+      kind: freedraw
+      x: 790
+      y: 403
+      width: 30
+      height: 65
+      strokeColor: "#2f9e44"
+      stroke: arrow-down
+    - id: step-2
+      kind: text
+      x: 530
+      y: 497.375
+      width: 550
+      height: 41.25
+      strokeColor: "#2f9e44"
+      text: 1/(4n · 0.05²) ≤ 0.05
+      align: center
+      fontSize: 33
+    - id: ink-5
+      kind: freedraw
+      x: 600.565
+      y: 542
+      width: 408.87
+      height: 14
+      strokeColor: "#2f9e44"
+      stroke: double-underline
+    - id: ink-6
+      kind: rectangle
+      x: 269
+      y: 251
+      width: 49.75
+      height: 266
+      strokeColor: "#1971c2"
+      fillStyle: hachure
+      backgroundColor: "#a5d8ff"
+    - id: ink-7
+      kind: rectangle
+      x: 325.75
+      y: 384
+      width: 49.75
+      height: 133
+      strokeColor: "#1971c2"
+      fillStyle: hachure
+      backgroundColor: "#a5d8ff"
+    - id: ink-8
+      kind: rectangle
+      x: 382.5
+      y: 450.5
+      width: 49.75
+      height: 66.5
+      strokeColor: "#1971c2"
+      fillStyle: hachure
+      backgroundColor: "#a5d8ff"
+    - id: ink-9
+      kind: rectangle
+      x: 439.25
+      y: 483.75
+      width: 49.75
+      height: 33.25
+      strokeColor: "#f08c00"
+      fillStyle: hachure
+      backgroundColor: "#ffec99"
+    - id: ink-10
+      kind: freedraw
+      x: 258
+      y: 522
+      width: 250
+      height: 14
+      strokeColor: "#2f9e44"
+      stroke: underline
+  pdf:
+    asset: mit6_042js15_textbook.pdf
+    sha256: a07e73979a55f0be10633fcba12c0195f4475288a9b84331c8eb0de0e0a1571a
+    pages:
+      - 813
+      - 814
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 61107
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results:
+      run:
+        status: success
+        output: |
+          500 => (0.2, 0.022360679774997897)
+          2000 => (0.05, 0.011180339887498949)
+      rerun:
+        status: success
+        output: |
+          500 => (0.2, 0.022360679774997897)
+          2000 => (0.05, 0.011180339887498949)
+          8000 => (0.0125, 0.005590169943749474)
+scenes:
+  - id: question
+    chapter: နမူနာ ဘယ်နှခု ယူမလဲ
+    narration: လူတစ်ယောက်စီကို ကျပန်းသီးခြား ရွေးပြီး နှစ်သက်ရင် ၁၊ မနှစ်သက်ရင် သုည မှတ်တယ်။ [[mark:look]] အချိုးမှန်နဲ့ ၅ ရာခိုင်နှုန်းမှတ်ထက် မကွာစေချင်ဘူး။ ဘယ်နှယောက် လိုမလဲ။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 19.4–19.5   ·   p. 800
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: show-ask
+        type: slide.show
+        at:
+          scene: start
+        slideId: ask
+      - id: look
+        type: slide.point
+        at:
+          mark: look
+        target:
+          x: 0.21
+          y: 0.76
+  - id: original
+    chapter: မူရင်းစာအုပ်နဲ့ တွဲဖတ်မယ်
+    narration: စာမျက်နှာ ၈၀၄ ကို ကြည့်ပါ။ နမူနာတွေကို ပေါင်းပြီး အရေအတွက်နဲ့ စားလိုက်တဲ့အခါ ပျမ်းမျှရဲ့ ကွဲလွဲမှု ဘယ်လောက် ကျန်မလဲဆိုတာ စာအုပ်မှာ တွက်ပြထားတယ်။ [[mark:passage]] ပေါင်းတာကြောင့် အန်ဆဖြစ်ပြီး အန်နဲ့ စားတာကြောင့် အန်နှစ်ထပ်နဲ့ ပြန်စားရတယ်။ အဲဒါကြောင့် နမူနာတိုးတိုင်း ခန့်မှန်းချက်က ဘယ်လို တည်ငြိမ်လာသလဲ။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015) · pp. 804–805
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+      - title: CC BY-NC-SA 3.0
+        url: https://creativecommons.org/licenses/by-nc-sa/3.0/
+    actions:
+      - id: put-away
+        type: slide.close
+        at:
+          scene: start
+      - id: open-text
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.85
+        x: 0.5
+        y: 0.56
+      - id: read-text
+        type: pdf.show
+        at:
+          mark: passage
+        page: 2
+        zoom: 2.38
+        x: 0.5
+        y: 0.28
+  - id: derive
+    chapter: အဆင့်ဆင့် ဆက်စဉ်းစားမယ်
+    narration: တစ်ယောက်အတွက် နှစ်ထပ်တင်လည်း သုညနဲ့ တစ်ပဲ။ ဒါကြောင့် နှစ်ထပ်ပျမ်းမျှထဲက ပျမ်းမျှနှစ်ထပ် နုတ်ရင် ပီ အနှုတ် ပီနှစ်ထပ်ရတယ်။ တစ်ဝက်မှာ အများဆုံးပါ။ [[mark:link]] သီးခြားရွေးလို့ ပေါင်းလဒ်ရဲ့ variance ကို တစ်ယောက်ချင်းစီကနေ ပေါင်းနိုင်တယ်။ ပျမ်းမျှယူဖို့ အန်နဲ့စားတော့ variance က အန်နှစ်ထပ်နဲ့ စားရတယ်။ [[mark:conclude]] လွဲနိုင်ခြေကို ချေဘီရှက်နဲ့ ကန့်သတ်လိုက်ရင် တစ်ရာကို အန်နဲ့စားတာ ရတယ်။ အဲဒါ ၅ ရာခိုင်နှုန်း အများဆုံးဖြစ်ဖို့ အန် ၂၀၀၀ ဆို လုံလောက်တယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 19.4–19.5   ·   p. 800
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: close-text
+        type: pdf.close
+        at:
+          scene: start
+      - id: write-0
+        type: whiteboard.apply
+        at:
+          scene: start
+        open: true
+        clear: true
+        upsertIds:
+          - step-0
+          - ink-6
+        drawMs: 1430
+      - id: write-1
+        type: whiteboard.apply
+        at:
+          mark: link
+        upsertIds:
+          - ink-1
+          - step-1
+          - ink-7
+          - ink-8
+          - ink-9
+        drawMs: 1925
+      - id: write-2
+        type: whiteboard.apply
+        at:
+          mark: conclude
+        upsertIds:
+          - ink-3
+          - step-2
+          - ink-5
+          - ink-10
+        drawMs: 1760
+  - id: rule
+    narration: ယုံကြည်မှုက ဒီနည်းအတိုင်း နမူနာ ပြန်ယူတိုင်း ဖြစ်လာမယ့် ကာလပိုင်းတွေရဲ့ အောင်မြင်နှုန်းနဲ့ ဆိုင်တယ်။ [[mark:read]] ဒီ ၂၀၀၀ က လုံလောက်တဲ့ အရေအတွက်ပါ။ အနည်းဆုံးလို့ သက်သေမပြထားဘူး။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 19.4–19.5   ·   p. 800
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: shut
+        type: whiteboard.apply
+        at:
+          scene: start
+        open: false
+      - id: show-idea
+        type: slide.show
+        at:
+          scene: start
+        slideId: idea
+      - id: read
+        type: slide.point
+        at:
+          mark: read
+        target:
+          x: 0.48
+          y: 0.62
+  - id: experiment
+    chapter: Python နဲ့ စစ်ကြည့်မယ်
+    narration: ဒီမှာ စက္ကူပေါ်က တွက်ချက်မှုနဲ့ စက်က တွက်ပေးတဲ့အဖြေ တူမတူ စစ်ကြမယ်။ [[mark:focus]] ပထမက လွဲနိုင်ခြေ အပေါ်နယ်၊ ဒုတိယက နမူနာပျမ်းမျှရဲ့ စံသွေဖည်မှု အပေါ်နယ်။ နမူနာ လေးဆတိုးရင် ဘာဖြစ်မလဲ။ [[mark:execute]] အဖြေတွေကို တစ်ကြောင်းစီ ထုတ်ကြည့်မယ်။ [[mark:compare]] ဒီနှစ်ကြောင်းမှာ ထည့်တဲ့ကိန်းနဲ့ ထွက်တဲ့အဖြေကို ယှဉ်ပါ။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 19.4–19.5   ·   p. 800
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: editor
+        type: slide.close
+        at:
+          scene: start
+      - id: open-file
+        type: workspace.openFile
+        at:
+          scene: start
+        path: main.py
+      - id: focus
+        type: editor.select
+        at:
+          mark: focus
+        target:
+          file: main.py
+          text: cases = [500, 2000]
+      - id: run
+        type: runtime.run
+        at:
+          mark: execute
+      - type: expect.output
+        id: check
+        at:
+          afterAction: run
+        contains: 2000 => (0.05, 0.011180339887498949)
+      - id: compare
+        type: console.point
+        at:
+          mark: compare
+        target:
+          text: 2000 => (0.05, 0.011180339887498949)
+  - id: prediction
+    narration: သင်ခန်းစာကို ခဏရပ်ပြီး စာရင်းအဆုံးမှာ ကော်မာခံ၊ ၈၀၀၀ ကို ထပ်ထည့်ပြီး ကိုယ်တိုင် တွက်ကြည့်ပါ။ [[mark:edit]] အခု ၈၀၀၀ ကို ထည့်တဲ့အခါ ဘာပြောင်းလဲဆိုတာ ကြည့်ပါ။ နောက်တစ်ကြောင်းမှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:again]] အခု Run နှိပ်ပြီး ခန့်မှန်းချက်ကို တိုက်ကြည့်ရအောင်။ [[mark:explain]] နှစ်ထောင်ကနေ ရှစ်ထောင်ဆို နမူနာ လေးဆတိုးတယ်။ အမှားကြီးနိုင်ခြေ ကန့်သတ်ချက်က လေးပုံတစ်ပုံ၊ စံသွေဖည်မှု ကန့်သတ်ချက်က တစ်ဝက် ကျန်တယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 19.4–19.5   ·   p. 800
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: dock
+        type: runtime.collapseDock
+        at:
+          scene: start
+      - id: extra-case
+        type: editor.type
+        at:
+          mark: edit
+        target:
+          file: main.py
+          after: cases = [500, 2000
+        text: ", 8000"
+      - id: rerun
+        type: runtime.run
+        at:
+          mark: again
+      - type: expect.output
+        id: verify
+        at:
+          afterAction: rerun
+        contains: 8000 => (0.0125, 0.005590169943749474)
+      - id: explain
+        type: console.point
+        at:
+          mark: explain
+        target:
+          text: 8000 => (0.0125, 0.005590169943749474)
+  - id: exercise
+    chapter: ကိုယ်တိုင် ဖြေကြည့်မယ်
+    narration: ယုံကြည်မှုကို မပြောင်းဘဲ အမှားအကွာအဝေး တစ်ဝက်လျှော့ချင်ရင်ရော။ [[mark:attempt]] ကိုယ့်အဖြေနဲ့ ကိုယ့်အကြောင်းပြချက်ကို အခု ချရေးပါ။ တစ်ဆင့်ကနေ နောက်တစ်ဆင့်ကို ခုန်ကျော်ထားတာ ရှိမရှိ ပြန်စစ်ပါ။ [[mark:solution]] ပိုင်းခြေထဲမှာ ခွင့်ပြုအမှား နှစ်ထပ် ပါတယ်။ တစ်ဝက်လျှော့ရင် လေးပုံတစ်ပုံဖြစ်သွားလို့ နမူနာကို လေးဆ တိုးရမယ်။ နမူနာရွေးပုံ ဘက်လိုက်နေရင် အရေအတွက်တိုးရုံနဲ့ မဖြေရှင်းနိုင်ဘူး။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 19.4–19.5   ·   p. 800
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: show-practice
+        type: slide.show
+        at:
+          scene: start
+        slideId: practice
+      - id: pause
+        type: slide.point
+        at:
+          mark: attempt
+        target:
+          x: 0.5
+          y: 0.73
+      - id: show-worked
+        type: slide.show
+        at:
+          mark: solution
+        slideId: worked
+      - id: point-answer
+        type: slide.point
+        at:
+          mark: solution
+          offsetMs: 650
+        target:
+          x: 0.5
+          y: 0.62
+  - id: recap
+    narration: မူရင်းစာအုပ် စာမျက်နှာ ၈၂၆ မှာရှိတဲ့ အခန်း ၁၉ ရဲ့ ပုစ္ဆာနံပါတ် ၁၉ ကို ဆက်ဖြေကြည့်ပါ။ [[mark:result]] ဒီအချက်ကို အခြားနည်းနဲ့ပါ စစ်နိုင်မလား စဉ်းစားပါ။ [[mark:takeaway]] အနည်းဆုံးလို့ သက်သေမပြထားဘူး။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 19.4–19.5   ·   p. 800
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+      - title: Mathematics for Computer Science · Problem 19.19 · p. 826
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: show-recall
+        type: slide.show
+        at:
+          scene: start
+        slideId: recall
+      - id: result
+        type: slide.point
+        at:
+          mark: result
+        target:
+          x: 0.5
+          y: 0.4
+      - id: takeaway
+        type: slide.point
+        at:
+          mark: takeaway
+        target:
+          x: 0.48
+          y: 0.62
+checks:
+  - type: timing.p95Ms
+    max: 300

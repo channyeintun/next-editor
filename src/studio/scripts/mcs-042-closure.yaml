@@ -1,0 +1,474 @@
+schemaVersion: 1
+lesson:
+  slug: mcs-042-closure
+  title: ကွန်ပျူတာသိပ္ပံအတွက် သင်္ချာ 042 · ရောက်နိုင်သမျှ နေရာတွေ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Reachability
+    entryFilePath: main.py
+    sidebarStartsCollapsed: true
+    files:
+      main.py: |
+        # ရောက်နိုင်သမျှ နေရာတွေ
+
+        def test(n):
+            seen={0}
+            for _ in range(n):
+                seen.update({x+1 for x in seen if x<3})
+            return sorted(seen)
+
+        cases = [0, 2]
+        for n in cases:
+            print(n, "=>", test(n))
+  slides:
+    - id: ask
+      contentType: html
+      name: ရောက်နိုင်သမျှ နေရာတွေ
+      content: '<style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#102d32;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#b4e787">MCS &nbsp; / &nbsp; 042 &nbsp; &nbsp; <span style="color:#d6ddea">REACHABILITY</span></div><div class="figure"><svg viewBox="0 0 480 480" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><path d="M46 240 L434 240" stroke="#b4e787" stroke-width="5" stroke-linecap="round"/><circle cx="46" cy="240" r="41" fill="#102d32" stroke="#ffd379" stroke-width="5"/><text x="46" y="243" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,serif" font-size="52" fill="#ffd379">A</text><circle cx="175.33333333333334" cy="240" r="41" fill="#102d32" stroke="#b4e787" stroke-width="5"/><text x="175.33333333333334" y="243" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,serif" font-size="52" fill="#b4e787">B</text><circle cx="304.6666666666667" cy="240" r="41" fill="#102d32" stroke="#b4e787" stroke-width="5"/><text x="304.6666666666667" y="243" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,serif" font-size="52" fill="#b4e787">C</text><circle cx="434" cy="240" r="41" fill="#102d32" stroke="#ffd379" stroke-width="5"/><text x="434" y="243" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,serif" font-size="52" fill="#ffd379">D</text></svg></div><div data-fit style="position:absolute;left:8%;top:25%;width:47%;height:36%;display:flex;align-items:center;font-size:4.38vw;line-height:1.85;font-weight:700;text-wrap:balance">ရောက်နိုင်သမျှ နေရာတွေ</div><div data-fit style="position:absolute;left:8%;top:65%;width:47%;height:14%;font-size:4.65vw;color:#ffd379" class="math">A → B → C → D</div><div style="position:absolute;bottom:9%;left:8%;border-top:1px solid #ffffff50;padding-top:1vw;font:600 1.32vw Arial;letter-spacing:.09em;color:#d6ddea">MATHEMATICS FOR COMPUTER SCIENCE &nbsp; / &nbsp; p. 326</div></main>'
+    - id: idea
+      contentType: html
+      name: ရောက်နိုင်သမျှ နေရာတွေ
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#102d32;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#b4e787">MCS &nbsp; / &nbsp; 042 &nbsp; &nbsp; <span style="color:#d6ddea">REACHABILITY</span></div><div style="position:absolute;left:0;width:100%;text-align:center;top:29%;color:#b4e787;font-weight:700;font-size:2.4vw">မှတ်ထားရမယ့်အချက်</div><div style="position:absolute;left:0;top:40%;height:23%;width:100%;display:flex;justify-content:center;align-items:center;font-size:7.526315789473684vw" class="math">R* = I ∪ R ∪ R² ∪ …</div><div style="position:absolute;top:69%;height:.5vw;left:43%;width:14%;background:#b4e787"></div><div style="position:absolute;bottom:9%;width:100%;text-align:center;color:#c6cfdf;font:1.55vw Arial">MIT 6.042J &nbsp; / &nbsp; p. 326</div></main>
+    - id: practice
+      contentType: html
+      name: အရင် ကိုယ်တိုင်ဖြေပါ
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#102d32;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#b4e787">MCS &nbsp; / &nbsp; 042 &nbsp; &nbsp; <span style="color:#d6ddea">REACHABILITY</span></div><div style="position:absolute;top:22%;width:100%;text-align:center;font-weight:700;color:#b4e787;font-size:2.16vw">အရင် ကိုယ်တိုင်ဖြေပါ</div><div data-fit  style="position:absolute;left:8%;top:31%;width:84%;height:40%;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.8;text-wrap:balance;font-size:3.68vw;font-weight:700">ဒီကနေ ဘီကို မြားတစ်စင်း ထပ်ပေးရင် စီကနေ အေ ပြန်ရောက်မလား။</div><div style="position:absolute;display:flex;gap:1vw;top:78%;left:45%;width:10%"><i style="height:.4vw;flex:1;background:#b4e787"></i><i style="height:.4vw;flex:1;background:#ffffff3d"></i></div></main>
+    - id: worked
+      contentType: html
+      name: အဖြေတိုက်ကြည့်ပါ
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#102d32;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#b4e787">MCS &nbsp; / &nbsp; 042 &nbsp; &nbsp; <span style="color:#d6ddea">REACHABILITY</span></div><div style="position:absolute;top:22%;width:100%;text-align:center;font-weight:700;color:#b4e787;font-size:2.16vw">အဖြေတိုက်ကြည့်ပါ</div><div data-fit class="math" style="position:absolute;left:8%;top:31%;width:84%;height:40%;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.8;text-wrap:balance;font-size:7.8vw;font-weight:400">R*(C) = {B,C,D}</div><div style="position:absolute;display:flex;gap:1vw;top:78%;left:45%;width:10%"><i style="height:.4vw;flex:1;background:#b4e787"></i><i style="height:.4vw;flex:1;background:#b4e787"></i></div></main>
+    - id: recall
+      contentType: html
+      name: ရောက်နိုင်သမျှ နေရာတွေ
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#102d32;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#b4e787">MCS &nbsp; / &nbsp; 042 &nbsp; &nbsp; <span style="color:#d6ddea">REACHABILITY</span></div><div style="position:absolute;top:10%;right:8%;font:600 1.58vw Arial;letter-spacing:.04em;color:#d6ddea">Problem 9.2 &nbsp; · &nbsp; p. 345</div><div style="position:absolute;left:0;width:100%;text-align:center;top:29%;color:#ffd379;font-weight:700;font-size:2.4vw">ပြန်စဉ်းစားကြည့်ပါ</div><div style="position:absolute;left:0;top:40%;height:23%;width:100%;display:flex;justify-content:center;align-items:center;font-size:7.526315789473684vw" class="math">R* = I ∪ R ∪ R² ∪ …</div><div style="position:absolute;top:69%;height:.5vw;left:43%;width:14%;background:#ffd379"></div><div style="position:absolute;bottom:8%;width:100%;text-align:center;color:#c6cfdf;font:1.43vw Arial">Mathematics for Computer Science · Lehman, Leighton &amp; Meyer · 2015 · p. 326 · CC BY-NC-SA 3.0</div></main>
+  whiteboardAssets:
+    - id: step-0
+      kind: text
+      x: 530
+      y: 189.375
+      width: 550
+      height: 41.25
+      strokeColor: "#1e1e1e"
+      text: R⁰(A) = {A}
+      align: center
+      fontSize: 33
+    - id: ink-1
+      kind: freedraw
+      x: 790
+      y: 249
+      width: 30
+      height: 65
+      strokeColor: "#1971c2"
+      stroke: arrow-down
+    - id: step-1
+      kind: text
+      x: 530
+      y: 343.375
+      width: 550
+      height: 41.25
+      strokeColor: "#1e1e1e"
+      text: R¹(A) = {B}, R²(A) = {C}
+      align: center
+      fontSize: 33
+    - id: ink-3
+      kind: freedraw
+      x: 790
+      y: 403
+      width: 30
+      height: 65
+      strokeColor: "#2f9e44"
+      stroke: arrow-down
+    - id: step-2
+      kind: text
+      x: 530
+      y: 497.375
+      width: 550
+      height: 41.25
+      strokeColor: "#2f9e44"
+      text: R*(A) = {A,B,C,D}
+      align: center
+      fontSize: 33
+    - id: ink-5
+      kind: freedraw
+      x: 639.505
+      y: 542
+      width: 330.99
+      height: 14
+      strokeColor: "#2f9e44"
+      stroke: double-underline
+    - id: ink-6
+      kind: ellipse
+      x: 356
+      y: 179
+      width: 62
+      height: 62
+      strokeColor: "#2f9e44"
+    - id: ink-7
+      kind: text
+      x: 356
+      y: 192.5
+      width: 62
+      height: 35
+      strokeColor: "#1e1e1e"
+      text: A
+      align: center
+      fontSize: 28
+    - id: ink-8
+      kind: rectangle
+      x: 386
+      y: 244
+      width: 2
+      height: 56.33333333333333
+      strokeColor: "#1971c2"
+      fillStyle: solid
+      backgroundColor: "#1971c2"
+    - id: ink-9
+      kind: ellipse
+      x: 356
+      y: 303.3333333333333
+      width: 62
+      height: 62
+      strokeColor: "#1971c2"
+    - id: ink-10
+      kind: text
+      x: 356
+      y: 316.8333333333333
+      width: 62
+      height: 35
+      strokeColor: "#1e1e1e"
+      text: B
+      align: center
+      fontSize: 28
+    - id: ink-11
+      kind: rectangle
+      x: 386
+      y: 368.3333333333333
+      width: 2
+      height: 56.33333333333333
+      strokeColor: "#f08c00"
+      fillStyle: solid
+      backgroundColor: "#f08c00"
+    - id: ink-12
+      kind: ellipse
+      x: 356
+      y: 427.66666666666663
+      width: 62
+      height: 62
+      strokeColor: "#1971c2"
+    - id: ink-13
+      kind: text
+      x: 356
+      y: 441.16666666666663
+      width: 62
+      height: 35
+      strokeColor: "#1e1e1e"
+      text: C
+      align: center
+      fontSize: 28
+    - id: ink-14
+      kind: rectangle
+      x: 386
+      y: 492.6666666666667
+      width: 2
+      height: 56.33333333333333
+      strokeColor: "#f08c00"
+      fillStyle: solid
+      backgroundColor: "#f08c00"
+    - id: ink-15
+      kind: ellipse
+      x: 356
+      y: 552
+      width: 62
+      height: 62
+      strokeColor: "#2f9e44"
+    - id: ink-16
+      kind: text
+      x: 356
+      y: 565.5
+      width: 62
+      height: 35
+      strokeColor: "#1e1e1e"
+      text: D
+      align: center
+      fontSize: 28
+  pdf:
+    asset: mit6_042js15_textbook.pdf
+    sha256: a07e73979a55f0be10633fcba12c0195f4475288a9b84331c8eb0de0e0a1571a
+    pages:
+      - 335
+      - 335
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 61041
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results:
+      run:
+        status: success
+        output: |
+          0 => [0]
+          2 => [0, 1, 2]
+      rerun:
+        status: success
+        output: |
+          0 => [0]
+          2 => [0, 1, 2]
+          5 => [0, 1, 2, 3]
+scenes:
+  - id: question
+    chapter: ရောက်နိုင်သမျှ နေရာတွေ
+    narration: တိုက်ရိုက်သွားလို့ရတဲ့ မြို့စာရင်းပဲ ရှိတယ်။ [[mark:look]] ကားပြောင်းစီးလို့ရရင် အေကနေ ဘယ်အထိ ရောက်နိုင်မလဲ။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 9.4   ·   p. 326
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: show-ask
+        type: slide.show
+        at:
+          scene: start
+        slideId: ask
+      - id: look
+        type: slide.point
+        at:
+          mark: look
+        target:
+          x: 0.21
+          y: 0.76
+  - id: original
+    chapter: မူရင်းစာအုပ်နဲ့ တွဲဖတ်မယ်
+    narration: စာမျက်နှာ ၃၂၆ ကို ကြည့်ပါ။ ဆက်နွယ်မှုနှစ်ခု ဆက်ထားတဲ့ သင်္ကေတကို ကြည့်ပါ။ အစနဲ့အဆုံးကို သိရုံနဲ့ မရသေးဘူး။ ကြားမှာ ဆက်ပေးနိုင်တဲ့ အမှတ်တစ်ခု ရှိရမယ်။ [[mark:passage]] တစ်ဆင့်၊ နှစ်ဆင့် စသဖြင့် သွားလို့ရတာတွေ စုပေါင်းရင် ရောက်နိုင်တဲ့ အတွဲတွေ ရမယ်။ သုညဆင့်ပါ ထည့်လိုက်ရင် ကိုယ့်ဆီကိုယ် ပြန်ရောက်တာ ဘယ်လိုပြောင်းလဲမလဲ။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015) · p. 326
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+      - title: CC BY-NC-SA 3.0
+        url: https://creativecommons.org/licenses/by-nc-sa/3.0/
+    actions:
+      - id: put-away
+        type: slide.close
+        at:
+          scene: start
+      - id: open-text
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.85
+        x: 0.5
+        y: 0.14
+      - id: read-text
+        type: pdf.show
+        at:
+          mark: passage
+        page: 1
+        zoom: 2.38
+        x: 0.5
+        y: 0.65
+  - id: derive
+    chapter: အဆင့်ဆင့် ဆက်စဉ်းစားမယ်
+    narration: တစ်ဆင့်မှ မသွားခင်မှာ ကိုယ့်နေရာကိုယ် ရောက်ပြီးသားလို့ သတ်မှတ်မယ်။ ဒါကို ထည့်တွက်မတွက် အစကတည်းက ပြောဖို့လိုတယ်။ [[mark:link]] တစ်ဆင့်အတိအကျဆို ဘီ၊ နှစ်ဆင့်ဆို စီပါ။ ရောက်နိုင်သမျှ သိချင်လို့ အရင်ကတွေ့တာတွေကို မဖျက်ဘဲ အသစ်တွေနဲ့ ပေါင်းထားမယ်။ [[mark:conclude]] သုံးဆင့်မှာ ဒီရောက်ပြီး လမ်းဆုံးတယ်။ စက်ဝိုင်းရှိတဲ့ မြေပုံမှာလည်း ရောက်ပြီးသားမြို့ကို ထပ်မဖြန့်ရင် မြို့အရေအတွက် အကန့်အသတ်ရှိသမျှ ရပ်ပါမယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 9.4   ·   p. 326
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: close-text
+        type: pdf.close
+        at:
+          scene: start
+      - id: write-0
+        type: whiteboard.apply
+        at:
+          scene: start
+        open: true
+        clear: true
+        upsertIds:
+          - step-0
+          - ink-6
+          - ink-7
+          - ink-8
+          - ink-9
+          - ink-10
+        drawMs: 2090
+      - id: write-1
+        type: whiteboard.apply
+        at:
+          mark: link
+        upsertIds:
+          - ink-1
+          - step-1
+          - ink-11
+          - ink-12
+          - ink-13
+        drawMs: 1925
+      - id: write-2
+        type: whiteboard.apply
+        at:
+          mark: conclude
+        upsertIds:
+          - ink-3
+          - step-2
+          - ink-5
+          - ink-14
+          - ink-15
+          - ink-16
+        drawMs: 2090
+  - id: rule
+    narration: အပိုင်းနှစ်ခုလုံး သွားနိုင်ရင် ဆက်လျှောက်လို့ရလို့ ဆင့်ကဲဂုဏ်သတ္တိ ရတယ်။ [[mark:read]] သုညဆင့်ကို ထည့်ထားလို့ ကိုယ့်ဆီကိုယ်လည်း ရောက်နိုင်တယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 9.4   ·   p. 326
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: shut
+        type: whiteboard.apply
+        at:
+          scene: start
+        open: false
+      - id: show-idea
+        type: slide.show
+        at:
+          scene: start
+        slideId: idea
+      - id: read
+        type: slide.point
+        at:
+          mark: read
+        target:
+          x: 0.48
+          y: 0.62
+  - id: experiment
+    chapter: Python နဲ့ စစ်ကြည့်မယ်
+    narration: ဒီမှာ စက္ကူပေါ်က တွက်ချက်မှုနဲ့ စက်က တွက်ပေးတဲ့အဖြေ တူမတူ စစ်ကြမယ်။ [[mark:focus]] မြို့တွေကို သုညကနေ ၃ လို့ပေးထားတယ်။ ငါးကြိမ် ဖြန့်လိုက်ရင် မြို့ငါးမြို့ ရမလား။ [[mark:execute]] အဖြေတွေကို တစ်ကြောင်းစီ ထုတ်ကြည့်မယ်။ [[mark:compare]] ဒီနှစ်ကြောင်းမှာ ထည့်တဲ့ကိန်းနဲ့ ထွက်တဲ့အဖြေကို ယှဉ်ပါ။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 9.4   ·   p. 326
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: editor
+        type: slide.close
+        at:
+          scene: start
+      - id: open-file
+        type: workspace.openFile
+        at:
+          scene: start
+        path: main.py
+      - id: focus
+        type: editor.select
+        at:
+          mark: focus
+        target:
+          file: main.py
+          text: cases = [0, 2]
+      - id: run
+        type: runtime.run
+        at:
+          mark: execute
+      - type: expect.output
+        id: check
+        at:
+          afterAction: run
+        contains: 2 => [0, 1, 2]
+      - id: compare
+        type: console.point
+        at:
+          mark: compare
+        target:
+          text: 2 => [0, 1, 2]
+  - id: prediction
+    narration: သင်ခန်းစာကို ခဏရပ်ပြီး စာရင်းအဆုံးမှာ ကော်မာခံ၊ ၅ ကို ထပ်ထည့်ပြီး ကိုယ်တိုင် တွက်ကြည့်ပါ။ [[mark:edit]] အခု ၅ ကို ထည့်တဲ့အခါ ဘာပြောင်းလဲဆိုတာ ကြည့်ပါ။ နောက်တစ်ကြောင်းမှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:again]] အခု Run နှိပ်ပြီး ခန့်မှန်းချက်ကို တိုက်ကြည့်ရအောင်။ [[mark:explain]] ငါးကြိမ် ဖြန့်လိုက်လည်း သုညကနေ ၃ အထိ လေးမြို့ပဲ ရတယ်။ ရောက်ပြီးသားတွေကို အစုထဲ ထပ်ထည့်တာက အဖြေ မပြောင်းစေဘူး။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 9.4   ·   p. 326
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: dock
+        type: runtime.collapseDock
+        at:
+          scene: start
+      - id: extra-case
+        type: editor.type
+        at:
+          mark: edit
+        target:
+          file: main.py
+          after: cases = [0, 2
+        text: ", 5"
+      - id: rerun
+        type: runtime.run
+        at:
+          mark: again
+      - type: expect.output
+        id: verify
+        at:
+          afterAction: rerun
+        contains: 5 => [0, 1, 2, 3]
+      - id: explain
+        type: console.point
+        at:
+          mark: explain
+        target:
+          text: 5 => [0, 1, 2, 3]
+  - id: exercise
+    chapter: ကိုယ်တိုင် ဖြေကြည့်မယ်
+    narration: ဒီကနေ ဘီကို မြားတစ်စင်း ထပ်ပေးရင် စီကနေ အေ ပြန်ရောက်မလား။ [[mark:attempt]] ကိုယ့်အဖြေနဲ့ ကိုယ့်အကြောင်းပြချက်ကို အခု ချရေးပါ။ တစ်ဆင့်ကနေ နောက်တစ်ဆင့်ကို ခုန်ကျော်ထားတာ ရှိမရှိ ပြန်စစ်ပါ။ [[mark:solution]] စီ၊ ဒီ၊ ဘီလို့ လှည့်ပတ်သွားလို့ရပေမဲ့ အေထဲ ဝင်တဲ့မြား မရှိသေးဘူး။ စက်ဝိုင်းတစ်ခု ရှိတိုင်း မြို့တိုင်းကို မရောက်နိုင်ပါဘူး။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 9.4   ·   p. 326
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: show-practice
+        type: slide.show
+        at:
+          scene: start
+        slideId: practice
+      - id: pause
+        type: slide.point
+        at:
+          mark: attempt
+        target:
+          x: 0.5
+          y: 0.73
+      - id: show-worked
+        type: slide.show
+        at:
+          mark: solution
+        slideId: worked
+      - id: point-answer
+        type: slide.point
+        at:
+          mark: solution
+          offsetMs: 650
+        target:
+          x: 0.5
+          y: 0.62
+  - id: recap
+    narration: မူရင်းစာအုပ် စာမျက်နှာ ၃၄၅ မှာရှိတဲ့ အခန်း ၉ ရဲ့ ပုစ္ဆာနံပါတ် ၂ ကို ဆက်ဖြေကြည့်ပါ။ [[mark:result]] ဒီအချက်ကို အခြားနည်းနဲ့ပါ စစ်နိုင်မလား စဉ်းစားပါ။ [[mark:takeaway]] သုညဆင့်ကို ထည့်ထားလို့ ကိုယ့်ဆီကိုယ်လည်း ရောက်နိုင်တယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 9.4   ·   p. 326
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+      - title: Mathematics for Computer Science · Problem 9.2 · p. 345
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: show-recall
+        type: slide.show
+        at:
+          scene: start
+        slideId: recall
+      - id: result
+        type: slide.point
+        at:
+          mark: result
+        target:
+          x: 0.5
+          y: 0.4
+      - id: takeaway
+        type: slide.point
+        at:
+          mark: takeaway
+        target:
+          x: 0.48
+          y: 0.62
+checks:
+  - type: timing.p95Ms
+    max: 300

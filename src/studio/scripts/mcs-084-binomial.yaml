@@ -1,0 +1,450 @@
+schemaVersion: 1
+lesson:
+  slug: mcs-084-binomial
+  title: ကွန်ပျူတာသိပ္ပံအတွက် သင်္ချာ 084 · တစ်ခုတည်းကို နှစ်နည်းရေမယ်
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Combinatorial proofs
+    entryFilePath: main.py
+    sidebarStartsCollapsed: true
+    files:
+      main.py: |
+        # တစ်ခုတည်းကို နှစ်နည်းရေမယ်
+        from math import comb
+
+        def test(n):
+            return comb(n,2),comb(n-1,2)+comb(n-1,1)
+
+        cases = [3, 5]
+        for n in cases:
+            print(n, "=>", test(n))
+  slides:
+    - id: ask
+      contentType: html
+      name: တစ်ခုတည်းကို နှစ်နည်းရေမယ်
+      content: '<style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#291d48;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#d4b4ff">MCS &nbsp; / &nbsp; 084 &nbsp; &nbsp; <span style="color:#d6ddea">COMBINATORIAL PROOFS</span></div><div class="figure"><svg viewBox="0 0 480 480" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><path d="M240 92 L117 260" stroke="#d4b4ff" stroke-width="5" stroke-linecap="round"/><path d="M240 92 L363 260" stroke="#d4b4ff" stroke-width="5" stroke-linecap="round"/><circle cx="240" cy="92" r="67" fill="#291d48" stroke="#d4b4ff" stroke-width="5"/><text x="240" y="95" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,serif" font-size="52" fill="#d4b4ff">5</text><circle cx="117" cy="260" r="62" fill="#291d48" stroke="#ffc55d" stroke-width="5"/><text x="117" y="263" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,serif" font-size="52" fill="#ffc55d">4</text><circle cx="363" cy="260" r="62" fill="#291d48" stroke="#ffc55d" stroke-width="5"/><text x="363" y="263" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,serif" font-size="52" fill="#ffc55d">4</text></svg></div><div data-fit style="position:absolute;left:8%;top:25%;width:47%;height:36%;display:flex;align-items:center;font-size:4.38vw;line-height:1.85;font-weight:700;text-wrap:balance">တစ်ခုတည်းကို နှစ်နည်းရေမယ်</div><div data-fit style="position:absolute;left:8%;top:65%;width:47%;height:14%;font-size:4.65vw;color:#ffc55d" class="math">C(5,2) = 6 + 4</div><div style="position:absolute;bottom:9%;left:8%;border-top:1px solid #ffffff50;padding-top:1vw;font:600 1.32vw Arial;letter-spacing:.09em;color:#d6ddea">MATHEMATICS FOR COMPUTER SCIENCE &nbsp; / &nbsp; pp. 588–589</div></main>'
+    - id: idea
+      contentType: html
+      name: တစ်ခုတည်းကို နှစ်နည်းရေမယ်
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#291d48;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#d4b4ff">MCS &nbsp; / &nbsp; 084 &nbsp; &nbsp; <span style="color:#d6ddea">COMBINATORIAL PROOFS</span></div><div style="position:absolute;left:0;width:100%;text-align:center;top:29%;color:#d4b4ff;font-weight:700;font-size:2.4vw">မှတ်ထားရမယ့်အချက်</div><div style="position:absolute;left:0;top:40%;height:23%;width:100%;display:flex;justify-content:center;align-items:center;font-size:4.766666666666667vw" class="math">C(n,k) = C(n−1,k) + C(n−1,k−1)</div><div style="position:absolute;top:69%;height:.5vw;left:43%;width:14%;background:#d4b4ff"></div><div style="position:absolute;bottom:9%;width:100%;text-align:center;color:#c6cfdf;font:1.55vw Arial">MIT 6.042J &nbsp; / &nbsp; pp. 588–589</div></main>
+    - id: practice
+      contentType: html
+      name: အရင် ကိုယ်တိုင်ဖြေပါ
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#291d48;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#d4b4ff">MCS &nbsp; / &nbsp; 084 &nbsp; &nbsp; <span style="color:#d6ddea">COMBINATORIAL PROOFS</span></div><div style="position:absolute;top:22%;width:100%;text-align:center;font-weight:700;color:#d4b4ff;font-size:2.16vw">အရင် ကိုယ်တိုင်ဖြေပါ</div><div data-fit  style="position:absolute;left:8%;top:31%;width:84%;height:40%;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.8;text-wrap:balance;font-size:3.68vw;font-weight:700">အဖွဲ့တစ်ခု ရွေးပြီး ခေါင်းဆောင် တစ်ယောက်ပါ သတ်မှတ်ရင် နှစ်နည်း ဘယ်လိုရေမလဲ။</div><div style="position:absolute;display:flex;gap:1vw;top:78%;left:45%;width:10%"><i style="height:.4vw;flex:1;background:#d4b4ff"></i><i style="height:.4vw;flex:1;background:#ffffff3d"></i></div></main>
+    - id: worked
+      contentType: html
+      name: အဖြေတိုက်ကြည့်ပါ
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#291d48;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#d4b4ff">MCS &nbsp; / &nbsp; 084 &nbsp; &nbsp; <span style="color:#d6ddea">COMBINATORIAL PROOFS</span></div><div style="position:absolute;top:22%;width:100%;text-align:center;font-weight:700;color:#d4b4ff;font-size:2.16vw">အဖြေတိုက်ကြည့်ပါ</div><div data-fit class="math" style="position:absolute;left:8%;top:31%;width:84%;height:40%;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.8;text-wrap:balance;font-size:5.739130434782608vw;font-weight:400">k C(n,k) = n C(n−1,k−1)</div><div style="position:absolute;display:flex;gap:1vw;top:78%;left:45%;width:10%"><i style="height:.4vw;flex:1;background:#d4b4ff"></i><i style="height:.4vw;flex:1;background:#d4b4ff"></i></div></main>
+    - id: recall
+      contentType: html
+      name: တစ်ခုတည်းကို နှစ်နည်းရေမယ်
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#291d48;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#d4b4ff">MCS &nbsp; / &nbsp; 084 &nbsp; &nbsp; <span style="color:#d6ddea">COMBINATORIAL PROOFS</span></div><div style="position:absolute;top:10%;right:8%;font:600 1.58vw Arial;letter-spacing:.04em;color:#d6ddea">Problem 14.59 &nbsp; · &nbsp; p. 620</div><div style="position:absolute;left:0;width:100%;text-align:center;top:29%;color:#ffc55d;font-weight:700;font-size:2.4vw">ပြန်စဉ်းစားကြည့်ပါ</div><div style="position:absolute;left:0;top:40%;height:23%;width:100%;display:flex;justify-content:center;align-items:center;font-size:4.766666666666667vw" class="math">C(n,k) = C(n−1,k) + C(n−1,k−1)</div><div style="position:absolute;top:69%;height:.5vw;left:43%;width:14%;background:#ffc55d"></div><div style="position:absolute;bottom:8%;width:100%;text-align:center;color:#c6cfdf;font:1.43vw Arial">Mathematics for Computer Science · Lehman, Leighton &amp; Meyer · 2015 · pp. 588–589 · CC BY-NC-SA 3.0</div></main>
+  whiteboardAssets:
+    - id: step-0
+      kind: text
+      x: 530
+      y: 189.375
+      width: 550
+      height: 41.25
+      strokeColor: "#1e1e1e"
+      text: "M absent : C(4,2) = 6"
+      align: center
+      fontSize: 33
+    - id: ink-1
+      kind: freedraw
+      x: 790
+      y: 249
+      width: 30
+      height: 65
+      strokeColor: "#1971c2"
+      stroke: arrow-down
+    - id: step-1
+      kind: text
+      x: 530
+      y: 343.375
+      width: 550
+      height: 41.25
+      strokeColor: "#1e1e1e"
+      text: "M present : C(4,1) = 4"
+      align: center
+      fontSize: 33
+    - id: ink-3
+      kind: freedraw
+      x: 790
+      y: 403
+      width: 30
+      height: 65
+      strokeColor: "#2f9e44"
+      stroke: arrow-down
+    - id: step-2
+      kind: text
+      x: 530
+      y: 497.375
+      width: 550
+      height: 41.25
+      strokeColor: "#2f9e44"
+      text: 6 + 4 = 10 = C(5,2)
+      align: center
+      fontSize: 33
+    - id: ink-5
+      kind: freedraw
+      x: 620.035
+      y: 542
+      width: 369.93
+      height: 14
+      strokeColor: "#2f9e44"
+      stroke: double-underline
+    - id: ink-6
+      kind: ellipse
+      x: 339
+      y: 160
+      width: 96
+      height: 96
+      strokeColor: "#1971c2"
+    - id: ink-7
+      kind: text
+      x: 339
+      y: 190.5
+      width: 96
+      height: 35
+      strokeColor: "#1e1e1e"
+      text: "5"
+      align: center
+      fontSize: 28
+    - id: ink-8
+      kind: freedraw
+      x: 328
+      y: 258
+      width: 49
+      height: 73
+      strokeColor: "#f08c00"
+      stroke: arrow-down-left
+    - id: ink-9
+      kind: ellipse
+      x: 272
+      y: 337
+      width: 86
+      height: 86
+      strokeColor: "#f08c00"
+    - id: ink-10
+      kind: text
+      x: 272
+      y: 362.5
+      width: 86
+      height: 35
+      strokeColor: "#1e1e1e"
+      text: "4"
+      align: center
+      fontSize: 28
+    - id: ink-11
+      kind: freedraw
+      x: 397
+      y: 258
+      width: 49
+      height: 73
+      strokeColor: "#f08c00"
+      stroke: arrow-down-right
+    - id: ink-12
+      kind: ellipse
+      x: 416
+      y: 337
+      width: 86
+      height: 86
+      strokeColor: "#f08c00"
+    - id: ink-13
+      kind: text
+      x: 416
+      y: 362.5
+      width: 86
+      height: 35
+      strokeColor: "#1e1e1e"
+      text: "4"
+      align: center
+      fontSize: 28
+    - id: ink-14
+      kind: freedraw
+      x: 275
+      y: 447
+      width: 224
+      height: 62
+      strokeColor: "#2f9e44"
+      stroke: brace-down
+  pdf:
+    asset: mit6_042js15_textbook.pdf
+    sha256: a07e73979a55f0be10633fcba12c0195f4475288a9b84331c8eb0de0e0a1571a
+    pages:
+      - 597
+      - 598
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 61083
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results:
+      run:
+        status: success
+        output: |
+          3 => (3, 3)
+          5 => (10, 10)
+      rerun:
+        status: success
+        output: |
+          3 => (3, 3)
+          5 => (10, 10)
+          8 => (28, 28)
+scenes:
+  - id: question
+    chapter: တစ်ခုတည်းကို နှစ်နည်းရေမယ်
+    narration: ငါးယောက်ထဲက ကိုယ်စားလှယ်နှစ်ယောက် ရွေးမယ်။ [[mark:look]] ဒီအဖြေကို လူတစ်ယောက် အပေါ်မူတည်ပြီး နှစ်ပိုင်းခွဲလို့ ရမလား။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 14.10   ·   p. 587
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: show-ask
+        type: slide.show
+        at:
+          scene: start
+        slideId: ask
+      - id: look
+        type: slide.point
+        at:
+          mark: look
+        target:
+          x: 0.21
+          y: 0.76
+  - id: original
+    chapter: မူရင်းစာအုပ်နဲ့ တွဲဖတ်မယ်
+    narration: စာမျက်နှာ ၅၈၈ ကို ကြည့်ပါ။ ပါစကယ်ရဲ့ တြိဂံမှာ အောက်ကကိန်းတစ်လုံးဟာ အပေါ်ဘက်က နှစ်လုံးပေါင်းနဲ့ ညီတယ်။ ဒီကိန်းတွေကို လူရွေးနည်း အရေအတွက်အဖြစ် ဖတ်ကြည့်မယ်။ [[mark:passage]] စာအုပ်ရဲ့ သက်သေလို လူတစ်ယောက်ကို သီးသန့် မှတ်ပါ။ သူပါရင် တစ်ယောက်လျှော့ရွေး၊ မပါရင် မူလလိုသလောက် ရွေးရတယ်။ အုပ်စုနှစ်ခု ထပ်နိုင်သလား။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015) · pp. 588–589
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+      - title: CC BY-NC-SA 3.0
+        url: https://creativecommons.org/licenses/by-nc-sa/3.0/
+    actions:
+      - id: put-away
+        type: slide.close
+        at:
+          scene: start
+      - id: open-text
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.85
+        x: 0.5
+        y: 0.65
+      - id: read-text
+        type: pdf.show
+        at:
+          mark: passage
+        page: 2
+        zoom: 2.38
+        x: 0.5
+        y: 0.16
+  - id: derive
+    chapter: အဆင့်ဆင့် ဆက်စဉ်းစားမယ်
+    narration: မိုး မပါတဲ့အဖွဲ့ဆိုရင် ကျန်လေးယောက်ထဲက နှစ်ယောက် စိတ်ကြိုက်ရွေးနိုင်တယ်။ ခြောက်နည်းရှိတယ်။ [[mark:link]] မိုး ပါပြီးသားဆိုရင် နောက်တစ်နေရာပဲ လိုတယ်။ ကျန်လေးယောက်ထဲက တစ်ယောက် ရွေးရလို့ လေးနည်း ရပါတယ်။ [[mark:conclude]] အဖွဲ့တိုင်း ဒီနှစ်မျိုးထဲက တစ်မျိုးတည်းမှာ ပါရမယ်။ ဒါကြောင့် နှစ်မျိုးပေါင်းတာနဲ့ တိုက်ရိုက် ရွေးတာ တူပါတယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 14.10   ·   p. 587
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: close-text
+        type: pdf.close
+        at:
+          scene: start
+      - id: write-0
+        type: whiteboard.apply
+        at:
+          scene: start
+        open: true
+        clear: true
+        upsertIds:
+          - step-0
+          - ink-6
+          - ink-7
+        drawMs: 1595
+      - id: write-1
+        type: whiteboard.apply
+        at:
+          mark: link
+        upsertIds:
+          - ink-1
+          - step-1
+          - ink-8
+          - ink-9
+          - ink-10
+          - ink-11
+          - ink-12
+          - ink-13
+        drawMs: 2420
+      - id: write-2
+        type: whiteboard.apply
+        at:
+          mark: conclude
+        upsertIds:
+          - ink-3
+          - step-2
+          - ink-5
+          - ink-14
+        drawMs: 1760
+  - id: rule
+    narration: ယေဘုယျ အဖွဲ့အရွယ် ကေအတွက်လည်း ရွေးထားတဲ့လူ မပါရင် ကေယောက်၊ ပါရင် ကေအနုတ် ၁ ယောက် ထပ်ရွေးပါ။ [[mark:read]] ဒါက ပါစကယ်တြိဂံရဲ့ အပေါ်နှစ်ခု ပေါင်းတဲ့နည်းပါ။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 14.10   ·   p. 587
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: shut
+        type: whiteboard.apply
+        at:
+          scene: start
+        open: false
+      - id: show-idea
+        type: slide.show
+        at:
+          scene: start
+        slideId: idea
+      - id: read
+        type: slide.point
+        at:
+          mark: read
+        target:
+          x: 0.48
+          y: 0.62
+  - id: experiment
+    chapter: Python နဲ့ စစ်ကြည့်မယ်
+    narration: ဒီမှာ စက္ကူပေါ်က တွက်ချက်မှုနဲ့ စက်က တွက်ပေးတဲ့အဖြေ တူမတူ စစ်ကြမယ်။ [[mark:focus]] လူဦးရေ တိုးတဲ့အခါ ကိန်းနှစ်ခု တူနေဆဲလား။ သက်သေထဲမှာ ငါးယောက် ဆိုတဲ့အချက် ဘယ်လောက်အရေးကြီးသလဲ။ [[mark:execute]] အဖြေတွေကို တစ်ကြောင်းစီ ထုတ်ကြည့်မယ်။ [[mark:compare]] ဒီနှစ်ကြောင်းမှာ ထည့်တဲ့ကိန်းနဲ့ ထွက်တဲ့အဖြေကို ယှဉ်ပါ။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 14.10   ·   p. 587
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: editor
+        type: slide.close
+        at:
+          scene: start
+      - id: open-file
+        type: workspace.openFile
+        at:
+          scene: start
+        path: main.py
+      - id: focus
+        type: editor.select
+        at:
+          mark: focus
+        target:
+          file: main.py
+          text: cases = [3, 5]
+      - id: run
+        type: runtime.run
+        at:
+          mark: execute
+      - type: expect.output
+        id: check
+        at:
+          afterAction: run
+        contains: 5 => (10, 10)
+      - id: compare
+        type: console.point
+        at:
+          mark: compare
+        target:
+          text: 5 => (10, 10)
+  - id: prediction
+    narration: သင်ခန်းစာကို ခဏရပ်ပြီး စာရင်းအဆုံးမှာ ကော်မာခံ၊ ၈ ကို ထပ်ထည့်ပြီး ကိုယ်တိုင် တွက်ကြည့်ပါ။ [[mark:edit]] အခု ၈ ကို ထည့်တဲ့အခါ ဘာပြောင်းလဲဆိုတာ ကြည့်ပါ။ နောက်တစ်ကြောင်းမှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:again]] အခု Run နှိပ်ပြီး ခန့်မှန်းချက်ကို တိုက်ကြည့်ရအောင်။ [[mark:explain]] ရှစ်ယောက်အတွက် သီးခြားသတ်မှတ်ထားတဲ့ တစ်ယောက်မပါရင် ၂၁၊ ပါရင် ၇ ပါ။ နှစ်ဖက်ပေါင်း ၂၈ က တိုက်ရိုက် ရွေးထားတာနဲ့ ညီတယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 14.10   ·   p. 587
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: dock
+        type: runtime.collapseDock
+        at:
+          scene: start
+      - id: extra-case
+        type: editor.type
+        at:
+          mark: edit
+        target:
+          file: main.py
+          after: cases = [3, 5
+        text: ", 8"
+      - id: rerun
+        type: runtime.run
+        at:
+          mark: again
+      - type: expect.output
+        id: verify
+        at:
+          afterAction: rerun
+        contains: 8 => (28, 28)
+      - id: explain
+        type: console.point
+        at:
+          mark: explain
+        target:
+          text: 8 => (28, 28)
+  - id: exercise
+    chapter: ကိုယ်တိုင် ဖြေကြည့်မယ်
+    narration: အဖွဲ့တစ်ခု ရွေးပြီး ခေါင်းဆောင် တစ်ယောက်ပါ သတ်မှတ်ရင် နှစ်နည်း ဘယ်လိုရေမလဲ။ [[mark:attempt]] ကိုယ့်အဖြေနဲ့ ကိုယ့်အကြောင်းပြချက်ကို အခု ချရေးပါ။ တစ်ဆင့်ကနေ နောက်တစ်ဆင့်ကို ခုန်ကျော်ထားတာ ရှိမရှိ ပြန်စစ်ပါ။ [[mark:solution]] အဖွဲ့အရင်ရွေးရင် ခေါင်းဆောင် ရွေးစရာ ကေယောက်ရှိတယ်။ ခေါင်းဆောင် အရင်ရွေးရင် အန်ယောက်ထဲက ရွေးပြီး ကျန်သူတွေထဲက ကေအနုတ် ၁ ယောက် ထပ်ရွေးရပါတယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 14.10   ·   p. 587
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: show-practice
+        type: slide.show
+        at:
+          scene: start
+        slideId: practice
+      - id: pause
+        type: slide.point
+        at:
+          mark: attempt
+        target:
+          x: 0.5
+          y: 0.73
+      - id: show-worked
+        type: slide.show
+        at:
+          mark: solution
+        slideId: worked
+      - id: point-answer
+        type: slide.point
+        at:
+          mark: solution
+          offsetMs: 650
+        target:
+          x: 0.5
+          y: 0.62
+  - id: recap
+    narration: မူရင်းစာအုပ် စာမျက်နှာ ၆၂၀ မှာရှိတဲ့ အခန်း ၁၄ ရဲ့ ပုစ္ဆာနံပါတ် ၅၉ ကို ဆက်ဖြေကြည့်ပါ။ [[mark:result]] ဒီအချက်ကို အခြားနည်းနဲ့ပါ စစ်နိုင်မလား စဉ်းစားပါ။ [[mark:takeaway]] ဒါက ပါစကယ်တြိဂံရဲ့ အပေါ်နှစ်ခု ပေါင်းတဲ့နည်းပါ။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 14.10   ·   p. 587
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+      - title: Mathematics for Computer Science · Problem 14.59 · p. 620
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: show-recall
+        type: slide.show
+        at:
+          scene: start
+        slideId: recall
+      - id: result
+        type: slide.point
+        at:
+          mark: result
+        target:
+          x: 0.5
+          y: 0.4
+      - id: takeaway
+        type: slide.point
+        at:
+          mark: takeaway
+        target:
+          x: 0.48
+          y: 0.62
+checks:
+  - type: timing.p95Ms
+    max: 300

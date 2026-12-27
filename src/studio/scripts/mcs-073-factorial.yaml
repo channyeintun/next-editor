@@ -1,0 +1,413 @@
+schemaVersion: 1
+lesson:
+  slug: mcs-073-factorial
+  title: ကွန်ပျူတာသိပ္ပံအတွက် သင်္ချာ 073 · မြှောက်လဒ်ရဲ့ ကြီးထွားနှုန်း
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Factorial bounds
+    entryFilePath: main.py
+    sidebarStartsCollapsed: true
+    files:
+      main.py: |
+        # မြှောက်လဒ်ရဲ့ ကြီးထွားနှုန်း
+        from math import factorial, log2, ceil
+
+        def test(n):
+            return factorial(n),ceil(log2(factorial(n)))
+
+        cases = [4, 8]
+        for n in cases:
+            print(n, "=>", test(n))
+  slides:
+    - id: ask
+      contentType: html
+      name: မြှောက်လဒ်ရဲ့ ကြီးထွားနှုန်း
+      content: '<style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#291d48;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#d4b4ff">MCS &nbsp; / &nbsp; 073 &nbsp; &nbsp; <span style="color:#d6ddea">FACTORIAL BOUNDS</span></div><div class="figure"><svg viewBox="0 0 480 480" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><rect x="50" y="389.0416666666667" width="87.5" height="3.958333333333332" rx="6" stroke="#d4b4ff" fill="#d4b4ff" fill-opacity="0.23" stroke-width="3"/><rect x="147.5" y="376.0833333333333" width="87.5" height="16.916666666666664" rx="6" stroke="#d4b4ff" fill="#d4b4ff" fill-opacity="0.23" stroke-width="3"/><rect x="245" y="324.25" width="87.5" height="68.75" rx="6" stroke="#d4b4ff" fill="#d4b4ff" fill-opacity="0.23" stroke-width="3"/><rect x="342.5" y="91" width="87.5" height="302" rx="6" stroke="#ffc55d" fill="#ffc55d" fill-opacity="0.95" stroke-width="3"/></svg></div><div data-fit style="position:absolute;left:8%;top:25%;width:47%;height:36%;display:flex;align-items:center;font-size:3.75vw;line-height:1.85;font-weight:700;text-wrap:balance">မြှောက်လဒ်ရဲ့ ကြီးထွားနှုန်း</div><div data-fit style="position:absolute;left:8%;top:65%;width:47%;height:14%;font-size:4.65vw;color:#ffc55d" class="math">log₂(n!) = ?</div><div style="position:absolute;bottom:9%;left:8%;border-top:1px solid #ffffff50;padding-top:1vw;font:600 1.32vw Arial;letter-spacing:.09em;color:#d6ddea">MATHEMATICS FOR COMPUTER SCIENCE &nbsp; / &nbsp; pp. 522–523</div></main>'
+    - id: idea
+      contentType: html
+      name: မြှောက်လဒ်ရဲ့ ကြီးထွားနှုန်း
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#291d48;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#d4b4ff">MCS &nbsp; / &nbsp; 073 &nbsp; &nbsp; <span style="color:#d6ddea">FACTORIAL BOUNDS</span></div><div style="position:absolute;left:0;width:100%;text-align:center;top:29%;color:#d4b4ff;font-weight:700;font-size:2.4vw">မှတ်ထားရမယ့်အချက်</div><div style="position:absolute;left:0;top:40%;height:23%;width:100%;display:flex;justify-content:center;align-items:center;font-size:6.5vw" class="math">log₂(n!) = Θ(n log₂ n)</div><div style="position:absolute;top:69%;height:.5vw;left:43%;width:14%;background:#d4b4ff"></div><div style="position:absolute;bottom:9%;width:100%;text-align:center;color:#c6cfdf;font:1.55vw Arial">MIT 6.042J &nbsp; / &nbsp; pp. 522–523</div></main>
+    - id: practice
+      contentType: html
+      name: အရင် ကိုယ်တိုင်ဖြေပါ
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#291d48;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#d4b4ff">MCS &nbsp; / &nbsp; 073 &nbsp; &nbsp; <span style="color:#d6ddea">FACTORIAL BOUNDS</span></div><div style="position:absolute;top:22%;width:100%;text-align:center;font-weight:700;color:#d4b4ff;font-size:2.16vw">အရင် ကိုယ်တိုင်ဖြေပါ</div><div data-fit  style="position:absolute;left:8%;top:31%;width:84%;height:40%;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.8;text-wrap:balance;font-size:3.68vw;font-weight:700">၄ ခုစီတဲ့ ပုံစံတွေကို လေးဘစ်နဲ့ ခွဲနိုင်သလား။</div><div style="position:absolute;display:flex;gap:1vw;top:78%;left:45%;width:10%"><i style="height:.4vw;flex:1;background:#d4b4ff"></i><i style="height:.4vw;flex:1;background:#ffffff3d"></i></div></main>
+    - id: worked
+      contentType: html
+      name: အဖြေတိုက်ကြည့်ပါ
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#291d48;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#d4b4ff">MCS &nbsp; / &nbsp; 073 &nbsp; &nbsp; <span style="color:#d6ddea">FACTORIAL BOUNDS</span></div><div style="position:absolute;top:22%;width:100%;text-align:center;font-weight:700;color:#d4b4ff;font-size:2.16vw">အဖြေတိုက်ကြည့်ပါ</div><div data-fit class="math" style="position:absolute;left:8%;top:31%;width:84%;height:40%;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.8;text-wrap:balance;font-size:6vw;font-weight:400">2⁴ = 16 &lt; 24 ≤ 32 = 2⁵</div><div style="position:absolute;display:flex;gap:1vw;top:78%;left:45%;width:10%"><i style="height:.4vw;flex:1;background:#d4b4ff"></i><i style="height:.4vw;flex:1;background:#d4b4ff"></i></div></main>
+    - id: recall
+      contentType: html
+      name: မြှောက်လဒ်ရဲ့ ကြီးထွားနှုန်း
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#291d48;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#d4b4ff">MCS &nbsp; / &nbsp; 073 &nbsp; &nbsp; <span style="color:#d6ddea">FACTORIAL BOUNDS</span></div><div style="position:absolute;left:0;width:100%;text-align:center;top:29%;color:#ffc55d;font-weight:700;font-size:2.4vw">ပြန်စဉ်းစားကြည့်ပါ</div><div style="position:absolute;left:0;top:40%;height:23%;width:100%;display:flex;justify-content:center;align-items:center;font-size:6.5vw" class="math">log₂(n!) = Θ(n log₂ n)</div><div style="position:absolute;top:69%;height:.5vw;left:43%;width:14%;background:#ffc55d"></div><div style="position:absolute;bottom:8%;width:100%;text-align:center;color:#c6cfdf;font:1.43vw Arial">Mathematics for Computer Science · Lehman, Leighton &amp; Meyer · 2015 · pp. 522–523 · CC BY-NC-SA 3.0</div></main>
+  whiteboardAssets:
+    - id: step-0
+      kind: text
+      x: 530
+      y: 189.375
+      width: 550
+      height: 41.25
+      strokeColor: "#1e1e1e"
+      text: log₂(n!) = Σ log₂ k
+      align: center
+      fontSize: 33
+    - id: ink-1
+      kind: freedraw
+      x: 790
+      y: 249
+      width: 30
+      height: 65
+      strokeColor: "#1971c2"
+      stroke: arrow-down
+    - id: step-1
+      kind: text
+      x: 530
+      y: 343.375
+      width: 550
+      height: 41.25
+      strokeColor: "#1e1e1e"
+      text: n! ≥ (n/2)⁽ⁿ⁄²⁾
+      align: center
+      fontSize: 33
+    - id: ink-3
+      kind: freedraw
+      x: 790
+      y: 403
+      width: 30
+      height: 65
+      strokeColor: "#2f9e44"
+      stroke: arrow-down
+    - id: step-2
+      kind: text
+      x: 530
+      y: 497.375
+      width: 550
+      height: 41.25
+      strokeColor: "#2f9e44"
+      text: log₂(n!) ≥ n log₂(n)/4
+      align: center
+      fontSize: 33
+    - id: ink-5
+      kind: freedraw
+      x: 590.83
+      y: 542
+      width: 428.34
+      height: 14
+      strokeColor: "#2f9e44"
+      stroke: double-underline
+    - id: ink-6
+      kind: rectangle
+      x: 269
+      y: 505.9166666666667
+      width: 49.75
+      height: 11.083333333333332
+      strokeColor: "#1971c2"
+      fillStyle: hachure
+      backgroundColor: "#a5d8ff"
+    - id: ink-7
+      kind: rectangle
+      x: 325.75
+      y: 494.8333333333333
+      width: 49.75
+      height: 22.166666666666664
+      strokeColor: "#1971c2"
+      fillStyle: hachure
+      backgroundColor: "#a5d8ff"
+    - id: ink-8
+      kind: rectangle
+      x: 382.5
+      y: 450.5
+      width: 49.75
+      height: 66.5
+      strokeColor: "#1971c2"
+      fillStyle: hachure
+      backgroundColor: "#a5d8ff"
+    - id: ink-9
+      kind: rectangle
+      x: 439.25
+      y: 251
+      width: 49.75
+      height: 266
+      strokeColor: "#f08c00"
+      fillStyle: hachure
+      backgroundColor: "#ffec99"
+    - id: ink-10
+      kind: freedraw
+      x: 258
+      y: 522
+      width: 250
+      height: 14
+      strokeColor: "#2f9e44"
+      stroke: underline
+  pdf:
+    asset: mit6_042js15_textbook.pdf
+    sha256: a07e73979a55f0be10633fcba12c0195f4475288a9b84331c8eb0de0e0a1571a
+    pages:
+      - 531
+      - 532
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 61072
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results:
+      run:
+        status: success
+        output: |
+          4 => (24, 5)
+          8 => (40320, 16)
+      rerun:
+        status: success
+        output: |
+          4 => (24, 5)
+          8 => (40320, 16)
+          16 => (20922789888000, 45)
+scenes:
+  - id: question
+    chapter: မြှောက်လဒ်ရဲ့ ကြီးထွားနှုန်း
+    narration: အန်ခုကို အစဉ်စီတဲ့ နည်းလမ်းအားလုံးအတွက် နံပါတ်ပေးရင် ဘစ်ဘယ်နှလုံး လိုနိုင်မလဲ။ [[mark:look]] အလွန်ကြီးတဲ့ မြှောက်လဒ်ကို ပေါင်းလဒ်အဖြစ် ပြောင်းမယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 13.5   ·   p. 522
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: show-ask
+        type: slide.show
+        at:
+          scene: start
+        slideId: ask
+      - id: look
+        type: slide.point
+        at:
+          mark: look
+        target:
+          x: 0.21
+          y: 0.76
+  - id: original
+    chapter: မူရင်းစာအုပ်နဲ့ တွဲဖတ်မယ်
+    narration: စာမျက်နှာ ၅၂၂ ကို ကြည့်ပါ။ မြှောက်လဒ်ကြီးကို ခန့်မှန်းဖို့ စာအုပ်မှာ လော့ဂရစ်သမ် ယူထားတယ်။ တစ်ကနေ အန်အထိ မြှောက်ထားတာက လော့ဂရစ်သမ်တွေရဲ့ ပေါင်းလဒ် ဖြစ်သွားတယ်။ [[mark:passage]] စတာလင်ရဲ့ ဖော်မြူလာနဲ့ ယှဉ်မကြည့်ခင် နောက်တစ်ဝက်က ကိန်းတွေကိုပဲ ရေတွက်ရင် အကြမ်းဖျင်း အောက်ကန့်သတ်ချက် ဘယ်လောက် ရနိုင်မလဲ။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015) · pp. 522–523
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+      - title: CC BY-NC-SA 3.0
+        url: https://creativecommons.org/licenses/by-nc-sa/3.0/
+    actions:
+      - id: put-away
+        type: slide.close
+        at:
+          scene: start
+      - id: open-text
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.85
+        x: 0.5
+        y: 0.56
+      - id: read-text
+        type: pdf.show
+        at:
+          mark: passage
+        page: 2
+        zoom: 2.38
+        x: 0.5
+        y: 0.7
+  - id: derive
+    chapter: အဆင့်ဆင့် ဆက်စဉ်းစားမယ်
+    narration: မြှောက်ထားတဲ့ကိန်းတွေကို လော့ဂရစ်သမ်ယူရင် ပေါင်းလို့ရတယ်။ ပုဒ်တိုင်းက နောက်ဆုံးပုဒ်ထက် မကြီးလို့ အန်နဲ့ အဲဒီနောက်ဆုံးပုဒ် မြှောက်တာက အပေါ်ကန့်သတ်ချက်ပါ။ [[mark:link]] အောက်ဘက်ကို ခန့်မှန်းဖို့ နောက်ဆုံးတစ်ဝက်ကိုသာ ယူမယ်။ အဲဒီမှာ အန်တစ်ဝက်လောက် ကြီးတဲ့ကိန်း အနည်းဆုံး အန်တစ်ဝက် ရှိတယ်။ ကျန်တာတွေက ၁ အောက် မကျဘူး။ [[mark:conclude]] အန် ၄ နဲ့အထက်ဆို လော့ဂ်တန်ဖိုးက အနည်းဆုံး ၂။ အဲဒီထဲက ၁ နုတ်လည်း တစ်ဝက်လောက် ကျန်မယ်။ ဒီတော့ အပေါ်ကန့်သတ်ချက်ရဲ့ လေးပုံတစ်ပုံကို အောက်ကနေ ရပြီ။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 13.5   ·   p. 522
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: close-text
+        type: pdf.close
+        at:
+          scene: start
+      - id: write-0
+        type: whiteboard.apply
+        at:
+          scene: start
+        open: true
+        clear: true
+        upsertIds:
+          - step-0
+          - ink-6
+        drawMs: 1430
+      - id: write-1
+        type: whiteboard.apply
+        at:
+          mark: link
+        upsertIds:
+          - ink-1
+          - step-1
+          - ink-7
+          - ink-8
+          - ink-9
+        drawMs: 1925
+      - id: write-2
+        type: whiteboard.apply
+        at:
+          mark: conclude
+        upsertIds:
+          - ink-3
+          - step-2
+          - ink-5
+          - ink-10
+        drawMs: 1760
+  - id: rule
+    narration: ပုံစံအားလုံးကို ခွဲခြားဖို့လိုတဲ့ ဘစ်အရေအတွက်ဟာ အန်နဲ့ လော့ဂ်အန် မြှောက်လဒ်နှုန်းအတိုင်း တိုးတယ်။ [[mark:read]] နှစ်မျိုးဖြေပေးနိုင်တဲ့ နှိုင်းယှဉ်မေးခွန်းတွေအတွက်လည်း ဒီလိုပဲ တွေးနိုင်ပါတယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 13.5   ·   p. 522
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: shut
+        type: whiteboard.apply
+        at:
+          scene: start
+        open: false
+      - id: show-idea
+        type: slide.show
+        at:
+          scene: start
+        slideId: idea
+      - id: read
+        type: slide.point
+        at:
+          mark: read
+        target:
+          x: 0.48
+          y: 0.62
+  - id: experiment
+    chapter: Python နဲ့ စစ်ကြည့်မယ်
+    narration: ပထမတစ်ခုကို လက်နဲ့တွက်ပါ။ ဒုတိယတစ်ခုမှာ ဘာပြောင်းသွားလဲ ကြည့်ပါ။ [[mark:focus]] နံပါတ်စဉ် တစ်ခုစီကို အလျားတူ ဘစ်နဲ့ ရေးချင်ရင် ဘာကြောင့် အပေါ်ဘက်ကို ယူရသလဲ။ [[mark:execute]] အခု Run နှိပ်ပြီး ခန့်မှန်းချက်ကို တိုက်ကြည့်ရအောင်။ [[mark:compare]] အပေါ်က နှစ်ကြောင်းကို အရင်တိုက်ကြည့်ပါ။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 13.5   ·   p. 522
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: editor
+        type: slide.close
+        at:
+          scene: start
+      - id: open-file
+        type: workspace.openFile
+        at:
+          scene: start
+        path: main.py
+      - id: focus
+        type: editor.select
+        at:
+          mark: focus
+        target:
+          file: main.py
+          text: cases = [4, 8]
+      - id: run
+        type: runtime.run
+        at:
+          mark: execute
+      - type: expect.output
+        id: check
+        at:
+          afterAction: run
+        contains: 8 => (40320, 16)
+      - id: compare
+        type: console.point
+        at:
+          mark: compare
+        target:
+          text: 8 => (40320, 16)
+  - id: prediction
+    narration: သင်ခန်းစာကို ခဏရပ်ပြီး စာရင်းအဆုံးမှာ ကော်မာခံ၊ ၁၆ ကို ထပ်ထည့်ပြီး ကိုယ်တိုင် တွက်ကြည့်ပါ။ [[mark:edit]] နောက်ထပ် ၁၆ ကိုပါ ထည့်လိုက်မယ်။ အဖြေမထွက်ခင် ကိုယ်တိုင် ခန့်မှန်းကြည့်ပါ။ [[mark:again]] တွက်ထားတာနဲ့ တိုက်ကြည့်ဖို့ Run နှိပ်မယ်။ [[mark:explain]] ၁၆ မျိုး စီတဲ့ နည်းလမ်းတွေက အလွန်များပေမဲ့ အမှတ်တပ်ဖို့ ဘစ် ၄၅ လုံး လုံလောက်တယ်။ ဘစ်နည်းနည်းပဲ လိုနေသေးလည်း ဘစ်တစ်လုံး အပြည့် ထပ်ယူရတယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 13.5   ·   p. 522
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: dock
+        type: runtime.collapseDock
+        at:
+          scene: start
+      - id: extra-case
+        type: editor.type
+        at:
+          mark: edit
+        target:
+          file: main.py
+          after: cases = [4, 8
+        text: ", 16"
+      - id: rerun
+        type: runtime.run
+        at:
+          mark: again
+      - type: expect.output
+        id: verify
+        at:
+          afterAction: rerun
+        contains: 16 => (20922789888000, 45)
+      - id: explain
+        type: console.point
+        at:
+          mark: explain
+        target:
+          text: 16 => (20922789888000, 45)
+  - id: exercise
+    chapter: ကိုယ်တိုင် ဖြေကြည့်မယ်
+    narration: ၄ ခုစီတဲ့ ပုံစံတွေကို လေးဘစ်နဲ့ ခွဲနိုင်သလား။ [[mark:attempt]] အဖြေမကြည့်ခင် ကိုယ့်နည်းနဲ့ တစ်ခါတွက်ကြည့်ပါ။ စာရွက်ပေါ်မှာ ကိုယ့်အဖြေ မှန်ကြောင်း သူငယ်ချင်းတစ်ယောက်ကို ရှင်းပြသလို ရေးကြည့်ပါ။ [[mark:solution]] ပုံစံ ၂၄ ခု ရှိတယ်။ လေးဘစ်နဲ့ ၁၆ ခုပဲ ပေးနိုင်လို့ မလုံလောက်ဘူး။ ငါးဘစ်နဲ့မှ ၃၂ ခု ပေးနိုင်တယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 13.5   ·   p. 522
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: show-practice
+        type: slide.show
+        at:
+          scene: start
+        slideId: practice
+      - id: pause
+        type: slide.point
+        at:
+          mark: attempt
+        target:
+          x: 0.5
+          y: 0.73
+      - id: show-worked
+        type: slide.show
+        at:
+          mark: solution
+        slideId: worked
+      - id: point-answer
+        type: slide.point
+        at:
+          mark: solution
+          offsetMs: 650
+        target:
+          x: 0.5
+          y: 0.62
+  - id: recap
+    narration: စာအုပ် စာမျက်နှာ ၅၂၂ ကနေ ပြန်ဖတ်ရင်း ကိုယ်ပိုင်နမူနာတစ်ခု တည်ဆောက်ကြည့်ပါ။ [[mark:result]] ဘုတ်ပေါ်ကနေ ဒီအချက်အထိ ရောက်ဖို့ အရေးကြီးဆုံး ခြေလှမ်းတစ်လှမ်းကို ကိုယ့်စကားနဲ့ ပြောကြည့်ပါ။ [[mark:takeaway]] နှစ်မျိုးဖြေပေးနိုင်တဲ့ နှိုင်းယှဉ်မေးခွန်းတွေအတွက်လည်း ဒီလိုပဲ တွေးနိုင်ပါတယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 13.5   ·   p. 522
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: show-recall
+        type: slide.show
+        at:
+          scene: start
+        slideId: recall
+      - id: result
+        type: slide.point
+        at:
+          mark: result
+        target:
+          x: 0.5
+          y: 0.4
+      - id: takeaway
+        type: slide.point
+        at:
+          mark: takeaway
+        target:
+          x: 0.48
+          y: 0.62
+checks:
+  - type: timing.p95Ms
+    max: 300

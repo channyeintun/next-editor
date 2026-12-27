@@ -1,0 +1,468 @@
+schemaVersion: 1
+lesson:
+  slug: mcs-039-euler
+  title: ကွန်ပျူတာသိပ္ပံအတွက် သင်္ချာ 039 · မြှောက်လိုက်လည်း အစုမပြောင်းဘူး
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Euler’s theorem
+    entryFilePath: main.py
+    sidebarStartsCollapsed: true
+    files:
+      main.py: |
+        # မြှောက်လိုက်လည်း အစုမပြောင်းဘူး
+        from math import gcd
+
+        def test(n):
+            u = [i for i in range(n) if gcd(i,n)==1]
+            return u, pow(3,len(u),n)
+
+        cases = [8, 10]
+        for n in cases:
+            print(n, "=>", test(n))
+  slides:
+    - id: ask
+      contentType: html
+      name: မြှောက်လိုက်လည်း အစုမပြောင်းဘူး
+      content: '<style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#102d32;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#b4e787">MCS &nbsp; / &nbsp; 039 &nbsp; &nbsp; <span style="color:#d6ddea">EULER’S THEOREM</span></div><div class="figure"><svg viewBox="0 0 480 480" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><path d="M105 108 L375 108" stroke="#b4e787" stroke-width="5" stroke-linecap="round"/><path d="M105 372 L375 372" stroke="#ffd379" stroke-width="5" stroke-linecap="round"/><circle cx="105" cy="108" r="66" fill="#102d32" stroke="#b4e787" stroke-width="5"/><text x="105" y="111" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,serif" font-size="52" fill="#b4e787">1</text><circle cx="375" cy="108" r="66" fill="#102d32" stroke="#b4e787" stroke-width="5"/><text x="375" y="111" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,serif" font-size="52" fill="#b4e787">3</text><circle cx="375" cy="372" r="66" fill="#102d32" stroke="#ffd379" stroke-width="5"/><text x="375" y="375" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,serif" font-size="52" fill="#ffd379">1</text><circle cx="105" cy="372" r="66" fill="#102d32" stroke="#ffd379" stroke-width="5"/><text x="105" y="375" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,serif" font-size="52" fill="#ffd379">3</text></svg></div><div data-fit style="position:absolute;left:8%;top:25%;width:47%;height:36%;display:flex;align-items:center;font-size:3.75vw;line-height:1.85;font-weight:700;text-wrap:balance">မြှောက်လိုက်လည်း အစုမပြောင်းဘူး</div><div data-fit style="position:absolute;left:8%;top:65%;width:47%;height:14%;font-size:3.40909375vw;color:#ffd379" class="math">3 × {1, 3, 5, 7} mod 8</div><div style="position:absolute;bottom:9%;left:8%;border-top:1px solid #ffffff50;padding-top:1vw;font:600 1.32vw Arial;letter-spacing:.09em;color:#d6ddea">MATHEMATICS FOR COMPUTER SCIENCE &nbsp; / &nbsp; p. 276</div></main>'
+    - id: idea
+      contentType: html
+      name: မြှောက်လိုက်လည်း အစုမပြောင်းဘူး
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#102d32;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#b4e787">MCS &nbsp; / &nbsp; 039 &nbsp; &nbsp; <span style="color:#d6ddea">EULER’S THEOREM</span></div><div style="position:absolute;left:0;width:100%;text-align:center;top:29%;color:#b4e787;font-weight:700;font-size:2.4vw">မှတ်ထားရမယ့်အချက်</div><div style="position:absolute;left:0;top:40%;height:23%;width:100%;display:flex;justify-content:center;align-items:center;font-size:4.333333333333333vw" class="math">gcd(a,m) = 1 ⇒ a^φ(m) ≡ 1 (mod m)</div><div style="position:absolute;top:69%;height:.5vw;left:43%;width:14%;background:#b4e787"></div><div style="position:absolute;bottom:9%;width:100%;text-align:center;color:#c6cfdf;font:1.55vw Arial">MIT 6.042J &nbsp; / &nbsp; p. 276</div></main>
+    - id: practice
+      contentType: html
+      name: အရင် ကိုယ်တိုင်ဖြေပါ
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#102d32;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#b4e787">MCS &nbsp; / &nbsp; 039 &nbsp; &nbsp; <span style="color:#d6ddea">EULER’S THEOREM</span></div><div style="position:absolute;top:22%;width:100%;text-align:center;font-weight:700;color:#b4e787;font-size:2.16vw">အရင် ကိုယ်တိုင်ဖြေပါ</div><div data-fit  style="position:absolute;left:8%;top:31%;width:84%;height:40%;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.8;text-wrap:balance;font-size:3.68vw;font-weight:700">မော်ဂျူလပ် ၈ မှာ ၃ အစား ၂ သုံးရင် ဘယ်အဆင့်ပျက်သလဲ။</div><div style="position:absolute;display:flex;gap:1vw;top:78%;left:45%;width:10%"><i style="height:.4vw;flex:1;background:#b4e787"></i><i style="height:.4vw;flex:1;background:#ffffff3d"></i></div></main>
+    - id: worked
+      contentType: html
+      name: အဖြေတိုက်ကြည့်ပါ
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#102d32;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#b4e787">MCS &nbsp; / &nbsp; 039 &nbsp; &nbsp; <span style="color:#d6ddea">EULER’S THEOREM</span></div><div style="position:absolute;top:22%;width:100%;text-align:center;font-weight:700;color:#b4e787;font-size:2.16vw">အဖြေတိုက်ကြည့်ပါ</div><div data-fit class="math" style="position:absolute;left:8%;top:31%;width:84%;height:40%;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.8;text-wrap:balance;font-size:7.8vw;font-weight:400">2⁴ ≡ 0  (mod 8)</div><div style="position:absolute;display:flex;gap:1vw;top:78%;left:45%;width:10%"><i style="height:.4vw;flex:1;background:#b4e787"></i><i style="height:.4vw;flex:1;background:#b4e787"></i></div></main>
+    - id: recall
+      contentType: html
+      name: မြှောက်လိုက်လည်း အစုမပြောင်းဘူး
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#102d32;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#b4e787">MCS &nbsp; / &nbsp; 039 &nbsp; &nbsp; <span style="color:#d6ddea">EULER’S THEOREM</span></div><div style="position:absolute;left:0;width:100%;text-align:center;top:29%;color:#ffd379;font-weight:700;font-size:2.4vw">ပြန်စဉ်းစားကြည့်ပါ</div><div style="position:absolute;left:0;top:40%;height:23%;width:100%;display:flex;justify-content:center;align-items:center;font-size:4.333333333333333vw" class="math">gcd(a,m) = 1 ⇒ a^φ(m) ≡ 1 (mod m)</div><div style="position:absolute;top:69%;height:.5vw;left:43%;width:14%;background:#ffd379"></div><div style="position:absolute;bottom:8%;width:100%;text-align:center;color:#c6cfdf;font:1.43vw Arial">Mathematics for Computer Science · Lehman, Leighton &amp; Meyer · 2015 · p. 276 · CC BY-NC-SA 3.0</div></main>
+  whiteboardAssets:
+    - id: step-0
+      kind: text
+      x: 530
+      y: 189.375
+      width: 550
+      height: 41.25
+      strokeColor: "#1e1e1e"
+      text: 1,3,5,7 → 3,1,7,5
+      align: center
+      fontSize: 33
+    - id: ink-1
+      kind: freedraw
+      x: 790
+      y: 249
+      width: 30
+      height: 65
+      strokeColor: "#1971c2"
+      stroke: arrow-down
+    - id: step-1
+      kind: text
+      x: 530
+      y: 343.375
+      width: 550
+      height: 41.25
+      strokeColor: "#1e1e1e"
+      text: 3⁴·(1·3·5·7) ≡ 1·3·5·7
+      align: center
+      fontSize: 33
+    - id: ink-3
+      kind: freedraw
+      x: 790
+      y: 403
+      width: 30
+      height: 65
+      strokeColor: "#2f9e44"
+      stroke: arrow-down
+    - id: step-2
+      kind: text
+      x: 530
+      y: 497.375
+      width: 550
+      height: 41.25
+      strokeColor: "#2f9e44"
+      text: 3⁴ ≡ 1  (mod 8)
+      align: center
+      fontSize: 33
+    - id: ink-5
+      kind: freedraw
+      x: 658.975
+      y: 542
+      width: 292.05
+      height: 14
+      strokeColor: "#2f9e44"
+      stroke: double-underline
+    - id: ink-6
+      kind: ellipse
+      x: 265
+      y: 236
+      width: 86
+      height: 86
+      strokeColor: "#1971c2"
+    - id: ink-7
+      kind: text
+      x: 265
+      y: 261.5
+      width: 86
+      height: 35
+      strokeColor: "#1e1e1e"
+      text: "1"
+      align: center
+      fontSize: 28
+    - id: ink-8
+      kind: ellipse
+      x: 424
+      y: 236
+      width: 86
+      height: 86
+      strokeColor: "#f08c00"
+    - id: ink-9
+      kind: text
+      x: 424
+      y: 261.5
+      width: 86
+      height: 35
+      strokeColor: "#1e1e1e"
+      text: "3"
+      align: center
+      fontSize: 28
+    - id: ink-10
+      kind: freedraw
+      x: 359
+      y: 264
+      width: 58
+      height: 30
+      strokeColor: "#1971c2"
+      stroke: arrow-right
+    - id: ink-11
+      kind: ellipse
+      x: 265
+      y: 429
+      width: 86
+      height: 86
+      strokeColor: "#1971c2"
+    - id: ink-12
+      kind: text
+      x: 265
+      y: 454.5
+      width: 86
+      height: 35
+      strokeColor: "#1e1e1e"
+      text: "3"
+      align: center
+      fontSize: 28
+    - id: ink-13
+      kind: ellipse
+      x: 424
+      y: 429
+      width: 86
+      height: 86
+      strokeColor: "#f08c00"
+    - id: ink-14
+      kind: text
+      x: 424
+      y: 454.5
+      width: 86
+      height: 35
+      strokeColor: "#1e1e1e"
+      text: "1"
+      align: center
+      fontSize: 28
+    - id: ink-15
+      kind: freedraw
+      x: 359
+      y: 457
+      width: 58
+      height: 30
+      strokeColor: "#1971c2"
+      stroke: arrow-right
+    - id: ink-16
+      kind: freedraw
+      x: 256
+      y: 406
+      width: 262
+      height: 134
+      strokeColor: "#2f9e44"
+      stroke: box
+  pdf:
+    asset: mit6_042js15_textbook.pdf
+    sha256: a07e73979a55f0be10633fcba12c0195f4475288a9b84331c8eb0de0e0a1571a
+    pages:
+      - 285
+      - 285
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 61038
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results:
+      run:
+        status: success
+        output: |
+          8 => ([1, 3, 5, 7], 1)
+          10 => ([1, 3, 7, 9], 1)
+      rerun:
+        status: success
+        output: |
+          8 => ([1, 3, 5, 7], 1)
+          10 => ([1, 3, 7, 9], 1)
+          14 => ([1, 3, 5, 9, 11, 13], 1)
+scenes:
+  - id: question
+    chapter: မြှောက်လိုက်လည်း အစုမပြောင်းဘူး
+    narration: ၈ နဲ့ ဘုံစားကိန်း ၁ ပဲရှိတဲ့ အကြွင်းတွေကို ၃ နဲ့မြှောက်ပြီး ပြန်စားကြည့်မယ်။ [[mark:look]] အရင်အစုထဲက တန်ဖိုးတစ်ခု ပျောက်သွားနိုင်မလား။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 8.10   ·   p. 274
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: show-ask
+        type: slide.show
+        at:
+          scene: start
+        slideId: ask
+      - id: look
+        type: slide.point
+        at:
+          mark: look
+        target:
+          x: 0.21
+          y: 0.76
+  - id: original
+    chapter: မူရင်းစာအုပ်နဲ့ တွဲဖတ်မယ်
+    narration: စာမျက်နှာ ၂၇၆ ကို ကြည့်ပါ။ ဒီစာမျက်နှာက သက်သေကို စာရင်းနှစ်စောင် ယှဉ်ကြည့်သလို ဖတ်ပါ။ ကိန်းတစ်လုံးစီကို တူညီတဲ့ကိန်းနဲ့ မြှောက်ပြီး အကြွင်းပြန်ယူထားတယ်။ [[mark:passage]] အဖြေတွေ ထပ်မနေဘဲ မူလစာရင်းထဲမှာပဲ ရှိနေတော့ အစီအစဉ်ပဲ ပြောင်းမယ်။ စာရင်းနှစ်စောင်ရဲ့ မြှောက်လဒ်တွေ ယှဉ်လိုက်ရင် ဘာကျန်မလဲ။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015) · p. 276
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+      - title: CC BY-NC-SA 3.0
+        url: https://creativecommons.org/licenses/by-nc-sa/3.0/
+    actions:
+      - id: put-away
+        type: slide.close
+        at:
+          scene: start
+      - id: open-text
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.85
+        x: 0.5
+        y: 0.26
+      - id: read-text
+        type: pdf.show
+        at:
+          mark: passage
+        page: 1
+        zoom: 2.38
+        x: 0.5
+        y: 0.7
+  - id: derive
+    chapter: အဆင့်ဆင့် ဆက်စဉ်းစားမယ်
+    narration: ၃ နဲ့မြှောက်ရင် အကြွင်းပြောင်းပေမဲ့ မကိန်းပဲ ရတယ်။ ၃ ကို ပြန်ဖျက်လို့ရတာကြောင့် မတူတဲ့နှစ်ခုက တစ်ခုတည်းမှာ မဆုံနိုင်ဘူး။ [[mark:link]] အရေအတွက်တူပြီး မထပ်တော့ အစဉ်ပဲ ပြောင်းမယ်။ အစုနှစ်ဖက်ကို အကုန်မြှောက်ကြည့်ရင် ဘယ်ဘက်မှာ ၃ လေးလုံး ပိုလာတယ်။ [[mark:conclude]] နှစ်ဖက်မှာ တူနေတဲ့ မြှောက်လဒ်ကို ဖျက်ချင်တယ်။ ပါတဲ့ကိန်းတိုင်းမှာ inverse ရှိလို့ ဒီတစ်ခါ ဖျက်လို့ရတယ်။ ၈၁ ကို ၈ နဲ့စားရင် တကယ်ပဲ ၁ ကြွင်းတယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 8.10   ·   p. 274
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: close-text
+        type: pdf.close
+        at:
+          scene: start
+      - id: write-0
+        type: whiteboard.apply
+        at:
+          scene: start
+        open: true
+        clear: true
+        upsertIds:
+          - step-0
+          - ink-6
+          - ink-7
+          - ink-8
+          - ink-9
+          - ink-10
+        drawMs: 2090
+      - id: write-1
+        type: whiteboard.apply
+        at:
+          mark: link
+        upsertIds:
+          - ink-1
+          - step-1
+          - ink-11
+          - ink-12
+          - ink-13
+          - ink-14
+          - ink-15
+        drawMs: 2255
+      - id: write-2
+        type: whiteboard.apply
+        at:
+          mark: conclude
+        upsertIds:
+          - ink-3
+          - step-2
+          - ink-5
+          - ink-16
+        drawMs: 1760
+  - id: rule
+    narration: ဖိုင်ဆိုတာ မော်ဂျူလပ်နဲ့ ဘုံစားကိန်း ၁ ပဲရှိတဲ့ အကြွင်းအရေအတွက်ပါ။ [[mark:read]] RSA ရဲ့ မှန်ကန်မှုကို လေ့လာတဲ့အခါ ထပ်ကိန်း မြှောက်လဒ်က ဘယ်လို မူလတန်ဖိုး ပြန်ပေးနိုင်သလဲဆိုတာ ဒီသဘောနဲ့ ဆက်ကြည့်နိုင်တယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 8.10   ·   p. 274
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: shut
+        type: whiteboard.apply
+        at:
+          scene: start
+        open: false
+      - id: show-idea
+        type: slide.show
+        at:
+          scene: start
+        slideId: idea
+      - id: read
+        type: slide.point
+        at:
+          mark: read
+        target:
+          x: 0.48
+          y: 0.62
+  - id: experiment
+    chapter: Python နဲ့ စစ်ကြည့်မယ်
+    narration: ဒီမှာ စက္ကူပေါ်က တွက်ချက်မှုနဲ့ စက်က တွက်ပေးတဲ့အဖြေ တူမတူ စစ်ကြမယ်။ [[mark:focus]] မော်ဂျူလပ်ကို ၁၀ ပြောင်းရင် စာရင်းဘယ်လောက် ရှည်မလဲ။ ၃ ကို အဲဒီအရေအတွက်အတိုင်း ထပ်တင်ပါ။ [[mark:execute]] အဖြေတွေကို တစ်ကြောင်းစီ ထုတ်ကြည့်မယ်။ [[mark:compare]] ဒီနှစ်ကြောင်းမှာ ထည့်တဲ့ကိန်းနဲ့ ထွက်တဲ့အဖြေကို ယှဉ်ပါ။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 8.10   ·   p. 274
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: editor
+        type: slide.close
+        at:
+          scene: start
+      - id: open-file
+        type: workspace.openFile
+        at:
+          scene: start
+        path: main.py
+      - id: focus
+        type: editor.select
+        at:
+          mark: focus
+        target:
+          file: main.py
+          text: cases = [8, 10]
+      - id: run
+        type: runtime.run
+        at:
+          mark: execute
+      - type: expect.output
+        id: check
+        at:
+          afterAction: run
+        contains: 10 => ([1, 3, 7, 9], 1)
+      - id: compare
+        type: console.point
+        at:
+          mark: compare
+        target:
+          text: 10 => ([1, 3, 7, 9], 1)
+  - id: prediction
+    narration: သင်ခန်းစာကို ခဏရပ်ပြီး စာရင်းအဆုံးမှာ ကော်မာခံ၊ ၁၄ ကို ထပ်ထည့်ပြီး ကိုယ်တိုင် တွက်ကြည့်ပါ။ [[mark:edit]] အခု ၁၄ ကို ထည့်တဲ့အခါ ဘာပြောင်းလဲဆိုတာ ကြည့်ပါ။ နောက်တစ်ကြောင်းမှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:again]] အခု Run နှိပ်ပြီး ခန့်မှန်းချက်ကို တိုက်ကြည့်ရအောင်။ [[mark:explain]] ၁၄ နဲ့ ဘုံစားကိန်း ၁ ဖြစ်တာ ခြောက်လုံး ရှိတယ်။ ၃ ကို ခြောက်ထပ်တင်ပြီး ၁၄ နဲ့ စားရင် ၁ ကြွင်းတယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 8.10   ·   p. 274
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: dock
+        type: runtime.collapseDock
+        at:
+          scene: start
+      - id: extra-case
+        type: editor.type
+        at:
+          mark: edit
+        target:
+          file: main.py
+          after: cases = [8, 10
+        text: ", 14"
+      - id: rerun
+        type: runtime.run
+        at:
+          mark: again
+      - type: expect.output
+        id: verify
+        at:
+          afterAction: rerun
+        contains: 14 => ([1, 3, 5, 9, 11, 13], 1)
+      - id: explain
+        type: console.point
+        at:
+          mark: explain
+        target:
+          text: 14 => ([1, 3, 5, 9, 11, 13], 1)
+  - id: exercise
+    chapter: ကိုယ်တိုင် ဖြေကြည့်မယ်
+    narration: မော်ဂျူလပ် ၈ မှာ ၃ အစား ၂ သုံးရင် ဘယ်အဆင့်ပျက်သလဲ။ [[mark:attempt]] ကိုယ့်အဖြေနဲ့ ကိုယ့်အကြောင်းပြချက်ကို အခု ချရေးပါ။ တစ်ဆင့်ကနေ နောက်တစ်ဆင့်ကို ခုန်ကျော်ထားတာ ရှိမရှိ ပြန်စစ်ပါ။ [[mark:solution]] ၂ နဲ့ မြှောက်လိုက်တာနဲ့ စုံကိန်းဖြစ်ပြီး မူလအစုထဲက ထွက်သွားတယ်။ ပြန်ဖျက်လို့လည်း မရဘူး။ အွိုင်လာရဲ့ သတ်မှတ်ချက်ထဲက ဘုံစားကိန်း စည်းကမ်း အရေးကြီးတာ ဒီနေရာမှာပါ။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 8.10   ·   p. 274
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: show-practice
+        type: slide.show
+        at:
+          scene: start
+        slideId: practice
+      - id: pause
+        type: slide.point
+        at:
+          mark: attempt
+        target:
+          x: 0.5
+          y: 0.73
+      - id: show-worked
+        type: slide.show
+        at:
+          mark: solution
+        slideId: worked
+      - id: point-answer
+        type: slide.point
+        at:
+          mark: solution
+          offsetMs: 650
+        target:
+          x: 0.5
+          y: 0.62
+  - id: recap
+    narration: စာအုပ် စာမျက်နှာ ၂၇၆ ကနေ ပြန်ဖတ်ရင်း ကိုယ်ပိုင်နမူနာတစ်ခု တည်ဆောက်ကြည့်ပါ။ [[mark:result]] ဒီအချက်ကို အခြားနည်းနဲ့ပါ စစ်နိုင်မလား စဉ်းစားပါ။ [[mark:takeaway]] RSA ရဲ့ မှန်ကန်မှုကို လေ့လာတဲ့အခါ ထပ်ကိန်း မြှောက်လဒ်က ဘယ်လို မူလတန်ဖိုး ပြန်ပေးနိုင်သလဲဆိုတာ ဒီသဘောနဲ့ ဆက်ကြည့်နိုင်တယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 8.10   ·   p. 274
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: show-recall
+        type: slide.show
+        at:
+          scene: start
+        slideId: recall
+      - id: result
+        type: slide.point
+        at:
+          mark: result
+        target:
+          x: 0.5
+          y: 0.4
+      - id: takeaway
+        type: slide.point
+        at:
+          mark: takeaway
+        target:
+          x: 0.48
+          y: 0.62
+checks:
+  - type: timing.p95Ms
+    max: 300

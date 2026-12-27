@@ -1,0 +1,424 @@
+schemaVersion: 1
+lesson:
+  slug: mcs-075-asymptotics
+  title: ကွန်ပျူတာသိပ္ပံအတွက် သင်္ချာ 075 · နောက်ဆုံး ဘယ်နှုန်းနဲ့ ကြီးမလဲ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Asymptotic bounds
+    entryFilePath: main.py
+    sidebarStartsCollapsed: true
+    files:
+      main.py: |
+        # နောက်ဆုံး ဘယ်နှုန်းနဲ့ ကြီးမလဲ
+
+        def test(n):
+            return (3*n*n+7*n+4)/(n*n)
+
+        cases = [1, 10]
+        for n in cases:
+            print(n, "=>", test(n))
+  slides:
+    - id: ask
+      contentType: html
+      name: နောက်ဆုံး ဘယ်နှုန်းနဲ့ ကြီးမလဲ
+      content: '<style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#291d48;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#d4b4ff">MCS &nbsp; / &nbsp; 075 &nbsp; &nbsp; <span style="color:#d6ddea">ASYMPTOTIC BOUNDS</span></div><div class="figure"><svg viewBox="0 0 480 480" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><rect x="50" y="389.56" width="68" height="3.4399999999999995" rx="6" stroke="#d4b4ff" fill="#d4b4ff" fill-opacity="0.23" stroke-width="3"/><rect x="128" y="352.24" width="68" height="40.76" rx="6" stroke="#d4b4ff" fill="#d4b4ff" fill-opacity="0.23" stroke-width="3"/><rect x="206" y="290.04" width="68" height="102.96" rx="6" stroke="#d4b4ff" fill="#d4b4ff" fill-opacity="0.23" stroke-width="3"/><rect x="284" y="202.96" width="68" height="190.04" rx="6" stroke="#d4b4ff" fill="#d4b4ff" fill-opacity="0.23" stroke-width="3"/><rect x="362" y="91" width="68" height="302" rx="6" stroke="#ffc55d" fill="#ffc55d" fill-opacity="0.95" stroke-width="3"/></svg></div><div data-fit style="position:absolute;left:8%;top:25%;width:47%;height:36%;display:flex;align-items:center;font-size:3.75vw;line-height:1.85;font-weight:700;text-wrap:balance">နောက်ဆုံး ဘယ်နှုန်းနဲ့ ကြီးမလဲ</div><div data-fit style="position:absolute;left:8%;top:65%;width:47%;height:14%;font-size:4.65vw;color:#ffc55d" class="math">3n² + 7n + 4</div><div style="position:absolute;bottom:9%;left:8%;border-top:1px solid #ffffff50;padding-top:1vw;font:600 1.32vw Arial;letter-spacing:.09em;color:#d6ddea">MATHEMATICS FOR COMPUTER SCIENCE &nbsp; / &nbsp; pp. 530–531</div></main>'
+    - id: idea
+      contentType: html
+      name: နောက်ဆုံး ဘယ်နှုန်းနဲ့ ကြီးမလဲ
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#291d48;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#d4b4ff">MCS &nbsp; / &nbsp; 075 &nbsp; &nbsp; <span style="color:#d6ddea">ASYMPTOTIC BOUNDS</span></div><div style="position:absolute;left:0;width:100%;text-align:center;top:29%;color:#d4b4ff;font-weight:700;font-size:2.4vw">မှတ်ထားရမယ့်အချက်</div><div style="position:absolute;left:0;top:40%;height:23%;width:100%;display:flex;justify-content:center;align-items:center;font-size:7.7vw" class="math">f(n) = Θ(n²)</div><div style="position:absolute;top:69%;height:.5vw;left:43%;width:14%;background:#d4b4ff"></div><div style="position:absolute;bottom:9%;width:100%;text-align:center;color:#c6cfdf;font:1.55vw Arial">MIT 6.042J &nbsp; / &nbsp; pp. 530–531</div></main>
+    - id: practice
+      contentType: html
+      name: အရင် ကိုယ်တိုင်ဖြေပါ
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#291d48;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#d4b4ff">MCS &nbsp; / &nbsp; 075 &nbsp; &nbsp; <span style="color:#d6ddea">ASYMPTOTIC BOUNDS</span></div><div style="position:absolute;top:22%;width:100%;text-align:center;font-weight:700;color:#d4b4ff;font-size:2.16vw">အရင် ကိုယ်တိုင်ဖြေပါ</div><div data-fit  style="position:absolute;left:8%;top:31%;width:84%;height:40%;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.8;text-wrap:balance;font-size:3.68vw;font-weight:700">အန်နှစ်ထပ်ကို အန်ရဲ့ Big O လို့ ရေးလို့ရမလား။</div><div style="position:absolute;display:flex;gap:1vw;top:78%;left:45%;width:10%"><i style="height:.4vw;flex:1;background:#d4b4ff"></i><i style="height:.4vw;flex:1;background:#ffffff3d"></i></div></main>
+    - id: worked
+      contentType: html
+      name: အဖြေတိုက်ကြည့်ပါ
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#291d48;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#d4b4ff">MCS &nbsp; / &nbsp; 075 &nbsp; &nbsp; <span style="color:#d6ddea">ASYMPTOTIC BOUNDS</span></div><div style="position:absolute;top:22%;width:100%;text-align:center;font-weight:700;color:#d4b4ff;font-size:2.16vw">အဖြေတိုက်ကြည့်ပါ</div><div data-fit class="math" style="position:absolute;left:8%;top:31%;width:84%;height:40%;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.8;text-wrap:balance;font-size:7.8vw;font-weight:400">n² ≤ cn ⇒ n ≤ c</div><div style="position:absolute;display:flex;gap:1vw;top:78%;left:45%;width:10%"><i style="height:.4vw;flex:1;background:#d4b4ff"></i><i style="height:.4vw;flex:1;background:#d4b4ff"></i></div></main>
+    - id: recall
+      contentType: html
+      name: နောက်ဆုံး ဘယ်နှုန်းနဲ့ ကြီးမလဲ
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#291d48;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#d4b4ff">MCS &nbsp; / &nbsp; 075 &nbsp; &nbsp; <span style="color:#d6ddea">ASYMPTOTIC BOUNDS</span></div><div style="position:absolute;top:10%;right:8%;font:600 1.58vw Arial;letter-spacing:.04em;color:#d6ddea">Problem 13.16 &nbsp; · &nbsp; p. 541</div><div style="position:absolute;left:0;width:100%;text-align:center;top:29%;color:#ffc55d;font-weight:700;font-size:2.4vw">ပြန်စဉ်းစားကြည့်ပါ</div><div style="position:absolute;left:0;top:40%;height:23%;width:100%;display:flex;justify-content:center;align-items:center;font-size:7.7vw" class="math">f(n) = Θ(n²)</div><div style="position:absolute;top:69%;height:.5vw;left:43%;width:14%;background:#ffc55d"></div><div style="position:absolute;bottom:8%;width:100%;text-align:center;color:#c6cfdf;font:1.43vw Arial">Mathematics for Computer Science · Lehman, Leighton &amp; Meyer · 2015 · pp. 530–531 · CC BY-NC-SA 3.0</div></main>
+  whiteboardAssets:
+    - id: step-0
+      kind: text
+      x: 530
+      y: 189.375
+      width: 550
+      height: 41.25
+      strokeColor: "#1e1e1e"
+      text: 3n² ≤ f(n)
+      align: center
+      fontSize: 33
+    - id: ink-1
+      kind: freedraw
+      x: 790
+      y: 249
+      width: 30
+      height: 65
+      strokeColor: "#1971c2"
+      stroke: arrow-down
+    - id: step-1
+      kind: text
+      x: 530
+      y: 343.375
+      width: 550
+      height: 41.25
+      strokeColor: "#1e1e1e"
+      text: 7n ≤ 7n²,   4 ≤ 4n²
+      align: center
+      fontSize: 33
+    - id: ink-3
+      kind: freedraw
+      x: 790
+      y: 403
+      width: 30
+      height: 65
+      strokeColor: "#2f9e44"
+      stroke: arrow-down
+    - id: step-2
+      kind: text
+      x: 530
+      y: 497.375
+      width: 550
+      height: 41.25
+      strokeColor: "#2f9e44"
+      text: 3n² ≤ f(n) ≤ 14n²
+      align: center
+      fontSize: 33
+    - id: ink-5
+      kind: freedraw
+      x: 639.505
+      y: 542
+      width: 330.99
+      height: 14
+      strokeColor: "#2f9e44"
+      stroke: double-underline
+    - id: ink-6
+      kind: rectangle
+      x: 269
+      y: 506.36
+      width: 38.4
+      height: 10.64
+      strokeColor: "#1971c2"
+      fillStyle: hachure
+      backgroundColor: "#a5d8ff"
+    - id: ink-7
+      kind: rectangle
+      x: 314.4
+      y: 474.44
+      width: 38.4
+      height: 42.56
+      strokeColor: "#1971c2"
+      fillStyle: hachure
+      backgroundColor: "#a5d8ff"
+    - id: ink-8
+      kind: rectangle
+      x: 359.8
+      y: 421.24
+      width: 38.4
+      height: 95.75999999999999
+      strokeColor: "#1971c2"
+      fillStyle: hachure
+      backgroundColor: "#a5d8ff"
+    - id: ink-9
+      kind: rectangle
+      x: 405.2
+      y: 346.76
+      width: 38.4
+      height: 170.24
+      strokeColor: "#1971c2"
+      fillStyle: hachure
+      backgroundColor: "#a5d8ff"
+    - id: ink-10
+      kind: rectangle
+      x: 450.6
+      y: 251
+      width: 38.4
+      height: 266
+      strokeColor: "#f08c00"
+      fillStyle: hachure
+      backgroundColor: "#ffec99"
+    - id: ink-11
+      kind: freedraw
+      x: 258
+      y: 522
+      width: 250
+      height: 14
+      strokeColor: "#2f9e44"
+      stroke: underline
+  pdf:
+    asset: mit6_042js15_textbook.pdf
+    sha256: a07e73979a55f0be10633fcba12c0195f4475288a9b84331c8eb0de0e0a1571a
+    pages:
+      - 539
+      - 540
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 61074
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results:
+      run:
+        status: success
+        output: |
+          1 => 14.0
+          10 => 3.74
+      rerun:
+        status: success
+        output: |
+          1 => 14.0
+          10 => 3.74
+          100 => 3.0704
+scenes:
+  - id: question
+    chapter: နောက်ဆုံး ဘယ်နှုန်းနဲ့ ကြီးမလဲ
+    narration: ပေါင်းထားတဲ့ကိန်းတွေကို ဘယ်လို အထောက်အထားနဲ့ ချန်ခဲ့လို့ရတာလဲ။ [[mark:look]] အန်တိုးလာတဲ့အခါ အပေါ်နဲ့ အောက်ကနေ နှစ်ထပ်နဲ့ ညှပ်ပြမယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 13.7   ·   p. 528
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: show-ask
+        type: slide.show
+        at:
+          scene: start
+        slideId: ask
+      - id: look
+        type: slide.point
+        at:
+          mark: look
+        target:
+          x: 0.21
+          y: 0.76
+  - id: original
+    chapter: မူရင်းစာအုပ်နဲ့ တွဲဖတ်မယ်
+    narration: စာမျက်နှာ ၅၃၀ ကို ကြည့်ပါ။ အန်နှစ်ထပ်အပြင် အန်အဆတစ်ရာနဲ့ ဆယ် ပါတဲ့ ဥပမာမှာ အန်ကြီးလာတဲ့အခါ ဘယ်အပိုင်းက လွှမ်းမိုးသွားသလဲ ကြည့်ပါ။ [[mark:passage]] တစ်ဖက်ကနေ ကန့်ထားရုံနဲ့ တိုးနှုန်းအတန်း တူတယ်လို့ မပြောနိုင်ဘူး။ သီတာရဖို့ နှစ်ဖက်စလုံးကနေ ကိန်းသေဆတွေနဲ့ ညှပ်ပြဖို့ လိုတယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015) · pp. 530–531
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+      - title: CC BY-NC-SA 3.0
+        url: https://creativecommons.org/licenses/by-nc-sa/3.0/
+    actions:
+      - id: put-away
+        type: slide.close
+        at:
+          scene: start
+      - id: open-text
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.85
+        x: 0.5
+        y: 0.42
+      - id: read-text
+        type: pdf.show
+        at:
+          mark: passage
+        page: 2
+        zoom: 2.38
+        x: 0.5
+        y: 0.34
+  - id: derive
+    chapter: အဆင့်ဆင့် ဆက်စဉ်းစားမယ်
+    narration: အန်က ၁ နဲ့အထက်မှာ ကျန်တဲ့နှစ်လုံး အပေါင်းတွေချည်းပဲ။ ဖယ်လိုက်ရင် ပိုငယ်တဲ့ နှစ်ထပ် ၃ ဆ ရတယ်။ ဒါက အိုမီဂါဘက်ပါ။ [[mark:link]] အပေါ်ကနေ ဖိဖို့ အန်တစ်လုံးကို အန်နှစ်ထပ်နဲ့ အစားထိုးပါ။ ကိန်းသေ ၄ ကိုလည်း အန်နှစ်ထပ် ၄ ဆအထိ မြှင့်လို့ရတယ်။ [[mark:conclude]] အခု အပေါ်နယ်ကိန်း ၁၄၊ အောက်နယ်ကိန်း ၃၊ စမှတ် ၁ သုံးခုစလုံး ပေးနိုင်ပြီ။ အန်ပြောင်းတိုင်း လိုက်ပြောင်းတဲ့ ကိန်းသေ ရွေးလို့တော့ မရဘူး။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 13.7   ·   p. 528
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: close-text
+        type: pdf.close
+        at:
+          scene: start
+      - id: write-0
+        type: whiteboard.apply
+        at:
+          scene: start
+        open: true
+        clear: true
+        upsertIds:
+          - step-0
+          - ink-6
+        drawMs: 1430
+      - id: write-1
+        type: whiteboard.apply
+        at:
+          mark: link
+        upsertIds:
+          - ink-1
+          - step-1
+          - ink-7
+          - ink-8
+          - ink-9
+          - ink-10
+        drawMs: 2090
+      - id: write-2
+        type: whiteboard.apply
+        at:
+          mark: conclude
+        upsertIds:
+          - ink-3
+          - step-2
+          - ink-5
+          - ink-11
+        drawMs: 1760
+  - id: rule
+    narration: Big O က အပေါ်နယ်ကို ပြတယ်။ [[mark:read]] နှစ်ဖက်စလုံး နှုန်းတူအောင် ညှပ်လို့ရမှ Theta လို့ ခေါ်တယ်။ ကိန်းသေးသေးမှာ ဘယ်ဟာ ပိုမြန်သလဲဆိုတာ သီးခြားတွက်ပါ။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 13.7   ·   p. 528
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: shut
+        type: whiteboard.apply
+        at:
+          scene: start
+        open: false
+      - id: show-idea
+        type: slide.show
+        at:
+          scene: start
+        slideId: idea
+      - id: read
+        type: slide.point
+        at:
+          mark: read
+        target:
+          x: 0.48
+          y: 0.62
+  - id: experiment
+    chapter: Python နဲ့ စစ်ကြည့်မယ်
+    narration: ဒီမှာ စက္ကူပေါ်က တွက်ချက်မှုနဲ့ စက်က တွက်ပေးတဲ့အဖြေ တူမတူ စစ်ကြမယ်။ [[mark:focus]] နှစ်ထပ်နဲ့ စားပြီး ကြည့်ရင် အချိုးက ၃ နဲ့ ၁၄ ကြား ဘယ်ဘက်ကို ကပ်လာမလဲ။ [[mark:execute]] အဖြေတွေကို တစ်ကြောင်းစီ ထုတ်ကြည့်မယ်။ [[mark:compare]] ဒီနှစ်ကြောင်းမှာ ထည့်တဲ့ကိန်းနဲ့ ထွက်တဲ့အဖြေကို ယှဉ်ပါ။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 13.7   ·   p. 528
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: editor
+        type: slide.close
+        at:
+          scene: start
+      - id: open-file
+        type: workspace.openFile
+        at:
+          scene: start
+        path: main.py
+      - id: focus
+        type: editor.select
+        at:
+          mark: focus
+        target:
+          file: main.py
+          text: cases = [1, 10]
+      - id: run
+        type: runtime.run
+        at:
+          mark: execute
+      - type: expect.output
+        id: check
+        at:
+          afterAction: run
+        contains: 10 => 3.74
+      - id: compare
+        type: console.point
+        at:
+          mark: compare
+        target:
+          text: 10 => 3.74
+  - id: prediction
+    narration: သင်ခန်းစာကို ခဏရပ်ပြီး စာရင်းအဆုံးမှာ ကော်မာခံ၊ ၁၀၀ ကို ထပ်ထည့်ပြီး ကိုယ်တိုင် တွက်ကြည့်ပါ။ [[mark:edit]] အခု ၁၀၀ ကို ထည့်တဲ့အခါ ဘာပြောင်းလဲဆိုတာ ကြည့်ပါ။ နောက်တစ်ကြောင်းမှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:again]] အခု Run နှိပ်ပြီး ခန့်မှန်းချက်ကို တိုက်ကြည့်ရအောင်။ [[mark:explain]] ၁ မှာ အချိုး ၁၄ ရပြီး တစ်ရာမှာ ၃ ထက် နည်းနည်းပဲ ပိုတော့တယ်။ ၇ ကို အန်နဲ့ စားတာနဲ့ ၄ ကို အန်နှစ်ထပ်နဲ့ စားတာ နှစ်ခုလုံး သေးလာလို့ပါ။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 13.7   ·   p. 528
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: dock
+        type: runtime.collapseDock
+        at:
+          scene: start
+      - id: extra-case
+        type: editor.type
+        at:
+          mark: edit
+        target:
+          file: main.py
+          after: cases = [1, 10
+        text: ", 100"
+      - id: rerun
+        type: runtime.run
+        at:
+          mark: again
+      - type: expect.output
+        id: verify
+        at:
+          afterAction: rerun
+        contains: 100 => 3.0704
+      - id: explain
+        type: console.point
+        at:
+          mark: explain
+        target:
+          text: 100 => 3.0704
+  - id: exercise
+    chapter: ကိုယ်တိုင် ဖြေကြည့်မယ်
+    narration: အန်နှစ်ထပ်ကို အန်ရဲ့ Big O လို့ ရေးလို့ရမလား။ [[mark:attempt]] ကိုယ့်အဖြေနဲ့ ကိုယ့်အကြောင်းပြချက်ကို အခု ချရေးပါ။ တစ်ဆင့်ကနေ နောက်တစ်ဆင့်ကို ခုန်ကျော်ထားတာ ရှိမရှိ ပြန်စစ်ပါ။ [[mark:solution]] အပေါင်းကိန်း အန်နဲ့ နှစ်ဖက်လုံး စားလိုက်တယ်။ စမှတ်နဲ့ စီ နှစ်ခုစလုံးထက် ကြီးတဲ့ အန်ကို ရွေးလိုက်တာနဲ့ မညီမျှခြင်း ပျက်မယ်။ ဘယ်ကိန်းသေနဲ့မှ မရဘူး။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 13.7   ·   p. 528
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: show-practice
+        type: slide.show
+        at:
+          scene: start
+        slideId: practice
+      - id: pause
+        type: slide.point
+        at:
+          mark: attempt
+        target:
+          x: 0.5
+          y: 0.73
+      - id: show-worked
+        type: slide.show
+        at:
+          mark: solution
+        slideId: worked
+      - id: point-answer
+        type: slide.point
+        at:
+          mark: solution
+          offsetMs: 650
+        target:
+          x: 0.5
+          y: 0.62
+  - id: recap
+    narration: မူရင်းစာအုပ် စာမျက်နှာ ၅၄၁ မှာရှိတဲ့ အခန်း ၁၃ ရဲ့ ပုစ္ဆာနံပါတ် ၁၆ ကို ဆက်ဖြေကြည့်ပါ။ [[mark:result]] ဒီအချက်ကို အခြားနည်းနဲ့ပါ စစ်နိုင်မလား စဉ်းစားပါ။ [[mark:takeaway]] ကိန်းသေးသေးမှာ ဘယ်ဟာ ပိုမြန်သလဲဆိုတာ သီးခြားတွက်ပါ။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 13.7   ·   p. 528
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+      - title: Mathematics for Computer Science · Problem 13.16 · p. 541
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: show-recall
+        type: slide.show
+        at:
+          scene: start
+        slideId: recall
+      - id: result
+        type: slide.point
+        at:
+          mark: result
+        target:
+          x: 0.5
+          y: 0.4
+      - id: takeaway
+        type: slide.point
+        at:
+          mark: takeaway
+        target:
+          x: 0.48
+          y: 0.62
+checks:
+  - type: timing.p95Ms
+    max: 300
