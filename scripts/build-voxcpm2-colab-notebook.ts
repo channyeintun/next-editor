@@ -194,8 +194,16 @@ export function hostedCallDrift(
     );
 }
 
-/** JSON is a Python literal here: strings, numbers, and flat objects of them only. */
-const python = (value: unknown) => JSON.stringify(value, null, 4);
+type Setting = string | number | boolean | null;
+
+/** Emit Python literals for the flat settings maps. Keep prompt text quoted verbatim. */
+function python(value: Setting | Record<string, Setting>): string {
+  if (value === null) return "None";
+  if (typeof value === "boolean") return value ? "True" : "False";
+  if (typeof value !== "object") return JSON.stringify(value);
+  const entries = Object.entries(value).map(([key, item]) => `    ${python(key)}: ${python(item)}`);
+  return `{\n${entries.join(",\n")}\n}`;
+}
 
 /** The cell that states what this notebook synthesizes with. */
 export function constantsCell(hosted: string = read(HOSTED_PATH)): string {

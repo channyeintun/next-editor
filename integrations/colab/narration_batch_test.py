@@ -5,6 +5,7 @@
 
 import base64
 import io
+import json
 import os
 import struct
 import sys
@@ -73,6 +74,19 @@ class Clock:
 
     def __call__(self):
         return self.now
+
+
+class NotebookSettings(unittest.TestCase):
+    def test_generated_settings_execute_in_python(self):
+        path = os.path.join(os.path.dirname(__file__), "voxcpm2_narration.ipynb")
+        with open(path, encoding="utf-8") as f:
+            cells = [cell for cell in json.load(f)["cells"] if cell["cell_type"] == "code"]
+        settings = {}
+        exec("".join(cells[1]["source"]), settings)
+        prompts = settings["VOICE_DESIGN_PROMPTS"]
+        self.assertIsNone(prompts["ultimate-continuation-v1"])
+        self.assertEqual(prompts["burmese-educator-v3"], settings["VOICE_DESIGN_PROMPT"])
+        self.assertEqual(prompts["burmese-educator-v4"], settings["VOICE_DESIGN_PROMPT_V4"])
 
 
 class LoadPack(unittest.TestCase):
