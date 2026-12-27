@@ -127,7 +127,11 @@ import AudioVerificationPanel from "./AudioVerificationPanel";
 import StudioIntro from "./StudioIntro";
 import VoxCpm2LocalPanel from "./VoxCpm2LocalPanel";
 import VoxCpm2Panel from "./VoxCpm2Panel";
-import { findPublishedLesson, replacePublishedLesson } from "./update/publishedLessonUpdate";
+import {
+  findPublishedLesson,
+  listOwnLessons,
+  replacePublishedLesson,
+} from "./update/publishedLessonUpdate";
 import { ReplacePublishedLesson } from "./update/ReplacePublishedLesson";
 import AuthorPlaylists from "./workflow/AuthorPlaylists";
 import StudioWorkflowPanel from "./workflow/StudioWorkflowPanel";
@@ -1220,6 +1224,7 @@ export default function StudioController() {
         requestStop: workflow.requestStop,
       },
       findPublishedLesson,
+      listOwnLessons,
       // The lesson's lists refetch after a replacement.
       replacePublishedLesson: (input) => replacePublishedLesson({ ...input, queryClient }),
     };
@@ -1395,6 +1400,7 @@ export default function StudioController() {
               resumeBlockedReason={workflowResumeBlockedReason}
               phase={phase}
               offlineNarration={offlineNarration}
+              signedIn={userId !== null}
             />
           </div>
         ) : null}

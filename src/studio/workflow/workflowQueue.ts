@@ -7,12 +7,13 @@
  * drives it; workflowStorage persists it.
  */
 
-export type WorkflowStep = "render" | "draft" | "publish" | "playlist";
+export type WorkflowStep = "render" | "draft" | "replace" | "publish" | "playlist";
 
 export type WorkflowLessonStatus =
   | "queued"
   | "rendering"
   | "uploading"
+  | "replacing"
   | "publishing"
   | "adding"
   | "done"
@@ -23,6 +24,13 @@ export interface WorkflowSettings {
   createDraft: boolean;
   /** Publish every draft. Requires createDraft. */
   publish: boolean;
+  /**
+   * Replace each lesson's existing published or draft lesson in place
+   * (keeping its id, URL, thumbnail, playlist position and publish date)
+   * instead of uploading a new draft. Absent, and off, in workflows stored
+   * before it.
+   */
+  replaceExisting?: boolean;
   /** Give a lesson no picked image matches the site's default thumbnail. */
   defaultThumbnailWhenMissing: boolean;
   /**
@@ -53,6 +61,24 @@ export interface WorkflowDraft {
   urlSlug: string;
 }
 
+/** The existing lesson a replace workflow puts a new render in place of. */
+export interface WorkflowReplaceTarget {
+  /** The server's lesson id. */
+  lessonId: string;
+  /** The lesson's URL slug (/learn/<slug>). */
+  urlSlug: string;
+  status: "draft" | "published";
+}
+
+/** The outcome of replacing an existing lesson in place. */
+export interface WorkflowReplacement {
+  lessonId: string;
+  urlSlug: string;
+  outcome: "replaced" | "unchanged";
+  changedCues: number;
+  totalCues: number;
+}
+
 export interface WorkflowIssue {
   step: WorkflowStep;
   message: string;
@@ -78,6 +104,10 @@ export interface WorkflowLesson {
   published: boolean;
   /** Added to the settings' playlist. Absent in workflows stored before it. */
   inPlaylist?: boolean;
+  /** Existing lesson pinned at workflow start when `replaceExisting` is on. */
+  replaceTarget?: WorkflowReplaceTarget | null;
+  /** Outcome once the existing lesson has been replaced (or found identical). */
+  replacement?: WorkflowReplacement | null;
   issue: WorkflowIssue | null;
 }
 
@@ -104,15 +134,29 @@ export interface WorkflowLessonInput {
   slug: string;
   title: string;
   thumbnail: string | null;
+  /** Existing lesson to replace in place when `replaceExisting` is on. */
+  replaceTarget?: WorkflowReplaceTarget | null;
 }
 
 /**
- * The settings a workflow actually runs with: publishing needs a draft to
- * publish, and only a published lesson can join a playlist. The start rules
- * (workflowStart.ts) check these, not the settings as asked, so a start that
- * asks to publish without drafts is held to the drafts' rules too.
+ * The settings a workflow actually runs with: replacing existing lessons turns
+ * draft, publish, thumbnail and playlist options off (the lesson keeps all of
+ * them); otherwise publishing needs a draft to publish, and only a published
+ * lesson can join a playlist. The start rules (workflowStart.ts) check these,
+ * not the settings as asked, so a start that asks to publish without drafts is
+ * held to the drafts' rules too.
  */
 export function effectiveWorkflowSettings(settings: WorkflowSettings): WorkflowSettings {
+  if (settings.replaceExisting) {
+    return {
+      ...settings,
+      replaceExisting: true,
+      createDraft: false,
+      publish: false,
+      defaultThumbnailWhenMissing: false,
+      playlist: null,
+    };
+  }
   return {
     ...settings,
     createDraft: settings.createDraft || settings.publish,
@@ -139,6 +183,7 @@ export function createWorkflow(input: {
       draft: null,
       published: false,
       inPlaylist: false,
+      ...(lesson.replaceTarget ? { replaceTarget: lesson.replaceTarget } : {}),
       issue: null,
     })),
   };
@@ -147,8 +192,9 @@ export function createWorkflow(input: {
 /**
  * A stored workflow as a fresh page load finds it. Nothing survives a reload
  * mid-step — the render's recording lived in that page — so a lesson caught
- * rendering, uploading or publishing is queued again (keeping a draft it
- * already has), and a workflow that was running is stopped until resumed.
+ * rendering, uploading, replacing or publishing is queued again (keeping a
+ * draft it already has), and a workflow that was running is stopped until
+ * resumed.
  */
 export function restoreWorkflow(stored: StudioWorkflow): StudioWorkflow {
   const interrupted = stored.state === "running" || stored.state === "stopping";
@@ -158,6 +204,7 @@ export function restoreWorkflow(stored: StudioWorkflow): StudioWorkflow {
     lessons: stored.lessons.map((lesson) =>
       lesson.status === "rendering" ||
       lesson.status === "uploading" ||
+      lesson.status === "replacing" ||
       lesson.status === "publishing" ||
       lesson.status === "adding"
         ? { ...lesson, status: "queued" }
@@ -175,6 +222,9 @@ export function nextStepOf(
   lesson: WorkflowLesson,
   settings: WorkflowSettings,
 ): WorkflowStep | null {
+  if (settings.replaceExisting) {
+    return lesson.status === "done" || lesson.replacement ? null : "render";
+  }
   if (!lesson.draft) {
     if (lesson.status === "done") return null;
     return "render";

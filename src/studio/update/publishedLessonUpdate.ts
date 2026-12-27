@@ -38,19 +38,25 @@ const EXAMPLE_TEXT_LIMIT = 60;
 /** Cue times are sums of floating-point offsets; a smaller move is the same time. */
 const CUE_TIME_TOLERANCE_MS = 0.5;
 
-const NOT_SIGNED_IN =
+export const NOT_SIGNED_IN =
   "You are not signed in on this site. Sign in with the account that owns the lesson, then try again.";
 
-type OwnLessons = { lessons: OwnedLesson[] } | { refused: string };
+export type OwnLessonsResult = { lessons: OwnedLesson[] } | { refused: string };
 
-async function ownLessons(): Promise<OwnLessons> {
+/** Turn an error from `/lessons/mine` into a plain-words refusal. */
+export function describeOwnLessonsError(error: unknown): string {
+  if (axios.isAxiosError(error) && error.response?.status === 401) {
+    return NOT_SIGNED_IN;
+  }
+  return `Could not list your lessons: ${describeWorkflowError(error)}`;
+}
+
+/** List the signed-in author's lessons (draft and published), or say why not. */
+export async function listOwnLessons(): Promise<OwnLessonsResult> {
   try {
     return { lessons: await fetchMyLessons() };
   } catch (error) {
-    if (axios.isAxiosError(error) && error.response?.status === 401) {
-      return { refused: NOT_SIGNED_IN };
-    }
-    return { refused: `Could not list your lessons: ${describeWorkflowError(error)}` };
+    return { refused: describeOwnLessonsError(error) };
   }
 }
 
@@ -59,18 +65,25 @@ function describeLesson(lesson: OwnedLesson): string {
 }
 
 /**
- * The signed-in author's lesson a script was published as: the one whose URL
- * slug is `lesson` when given, else the one titled `title`. None or several is
- * a refusal that names what it found, so a person can pick one by its slug.
+ * Whether an owned lesson keeps its recording at `<id>.ne` so it can be
+ * replaced in place, or a refusal explaining why not.
  */
-export async function findPublishedLesson(input: {
-  title: string;
-  lesson?: string;
-}): Promise<StudioAutomationLessonMatch> {
-  const listed = await ownLessons();
-  if ("refused" in listed) return listed;
-  const { lessons } = listed;
+export function checkLessonReplaceable(lesson: OwnedLesson): string | null {
+  if (!lesson.ne || !lesson.ne.endsWith(`/${lesson.id}.ne`)) {
+    return `${describeLesson(lesson)} does not keep its recording at ${lesson.id}.ne, so it cannot be replaced in place.`;
+  }
+  return null;
+}
 
+/**
+ * Match a script to one of `lessons`: the one whose URL slug is `lesson` when
+ * given, else the one titled `title`. None or several is a refusal that names
+ * what it found, so a person can pick one by its slug.
+ */
+export function matchPublishedLesson(
+  lessons: readonly OwnedLesson[],
+  input: { title: string; lesson?: string },
+): StudioAutomationLessonMatch {
   const wanted = input.lesson?.trim();
   if (wanted) {
     const named = lessons.find((lesson) => lesson.slug === wanted);
@@ -93,6 +106,36 @@ export async function findPublishedLesson(input: {
       .map(describeLesson)
       .join(", ")}. Name the one to replace by its URL slug.`,
   };
+}
+
+/**
+ * Match a script to an existing lesson that can be replaced in place. Uses the
+ * same matching rules as `matchPublishedLesson` and also refuses a lesson
+ * whose recording is not kept at `<id>.ne`.
+ */
+export function matchReplaceableLesson(
+  lessons: readonly OwnedLesson[],
+  input: { title: string; lesson?: string },
+): StudioAutomationLessonMatch {
+  const match = matchPublishedLesson(lessons, input);
+  if ("refused" in match) return match;
+  const lesson = lessons.find((candidate) => candidate.id === match.found.lessonId);
+  const problem = lesson ? checkLessonReplaceable(lesson) : null;
+  return problem ? { refused: problem } : match;
+}
+
+/**
+ * The signed-in author's lesson a script was published as: the one whose URL
+ * slug is `lesson` when given, else the one titled `title`. None or several is
+ * a refusal that names what it found, so a person can pick one by its slug.
+ */
+export async function findPublishedLesson(input: {
+  title: string;
+  lesson?: string;
+}): Promise<StudioAutomationLessonMatch> {
+  const listed = await listOwnLessons();
+  if ("refused" in listed) return listed;
+  return matchPublishedLesson(listed.lessons, input);
 }
 
 function foundOf(lesson: OwnedLesson): StudioAutomationLessonMatch {
@@ -214,14 +257,14 @@ function describeReplaceFailure(error: unknown): string {
  */
 export async function replacePublishedLesson(input: {
   lessonId: string;
-  run: { title: string; artifacts: StudioRunArtifacts };
+  run: { title: string; artifacts: Pick<StudioRunArtifacts, "recording"> };
   replace: boolean;
   onProgress?: (fraction: number | null) => void;
   /** Told that the lesson's data changed, so lists that show it refetch. */
   queryClient?: QueryClient;
 }): Promise<StudioAutomationReplacement> {
   input.onProgress?.(null);
-  const listed = await ownLessons();
+  const listed = await listOwnLessons();
   if ("refused" in listed) return listed;
   const lesson = listed.lessons.find((candidate) => candidate.id === input.lessonId);
   if (!lesson) {
@@ -230,10 +273,13 @@ export async function replacePublishedLesson(input: {
 
   // A replacement writes `<id>.ne`; a lesson whose row names another file
   // would go on playing that one.
+  const replaceableProblem = checkLessonReplaceable(lesson);
   const neUrl = lessonNeUrl(lesson.ne, globalThis.location?.origin ?? "");
-  if (!neUrl || !lesson.ne.endsWith(`/${lesson.id}.ne`)) {
+  if (replaceableProblem || !neUrl) {
     return {
-      refused: `${describeLesson(lesson)} does not keep its recording at ${lesson.id}.ne, so it cannot be replaced in place.`,
+      refused:
+        replaceableProblem ??
+        `${describeLesson(lesson)} does not keep its recording at ${lesson.id}.ne, so it cannot be replaced in place.`,
     };
   }
 

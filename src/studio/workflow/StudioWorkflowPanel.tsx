@@ -8,13 +8,20 @@ import {
   Image,
   ImageOff,
   LoaderCircle,
+  Replace,
+  TriangleAlert,
 } from "lucide-react";
-import { useMyPlaylists } from "@next-editor/infra";
+import { useMyLessons, useMyPlaylists, type OwnedLesson } from "@next-editor/infra";
 import HoverRing from "../../components/hoverRing/HoverRing";
 import { copyTextToClipboard } from "../../utils/clipboard";
 import { downloadBlob } from "../../utils/downloadBlob";
 import type { OfflineNarrationApi } from "../narrationPack/offlineNarration";
 import OfflineNarrationSection from "../narrationPack/OfflineNarrationSection";
+import {
+  describeOwnLessonsError,
+  matchReplaceableLesson,
+  NOT_SIGNED_IN,
+} from "../update/publishedLessonUpdate";
 import type { StudioWorkflowApi } from "./useStudioWorkflow";
 import { groupLessons, matchThumbnail } from "./workflowLessons";
 import {
@@ -60,6 +67,8 @@ interface StudioWorkflowPanelProps {
    * or null where this user has no voice that takes it.
    */
   offlineNarration: OfflineNarrationApi | null;
+  /** Whether someone is signed in on this site (needed to replace existing lessons). */
+  signedIn: boolean;
 }
 
 const PRIMARY_BUTTON =
@@ -97,7 +106,8 @@ export default function StudioWorkflowPanel(props: StudioWorkflowPanelProps) {
       workflow={api.workflow}
       // A workflow that was built but never ran starts like a new one.
       blockedReason={
-        api.workflow.state === "ready" ? props.blockedReason : props.resumeBlockedReason
+        (api.workflow.state === "ready" ? props.blockedReason : props.resumeBlockedReason) ??
+        (api.workflow.settings.replaceExisting && !props.signedIn ? NOT_SIGNED_IN : null)
       }
       phase={props.phase}
       onNewWorkflow={() => setSettingUp(true)}
@@ -111,6 +121,7 @@ function WorkflowSetup({
   lessonOf,
   blockedReason,
   offlineNarration,
+  signedIn,
   onCancel,
   onStarted,
 }: StudioWorkflowPanelProps & { onCancel: (() => void) | null; onStarted: () => void }) {
@@ -120,12 +131,16 @@ function WorkflowSetup({
   const [settings, setSettings] = useState<WorkflowSettings>({
     createDraft: true,
     publish: true,
+    replaceExisting: false,
     defaultThumbnailWhenMissing: false,
     playlist: null,
     narrateFirst: true,
     fullSpeed: false,
   });
+  const [replaceOverrides, setReplaceOverrides] = useState<Record<string, string>>({});
+  const replacing = settings.replaceExisting === true;
   const { data: playlists } = useMyPlaylists({ fresh: true });
+  const myLessons = useMyLessons({ fresh: true, enabled: replacing && signedIn });
   const [thumbnails, setThumbnails] = useState<{ folder: string; files: Map<string, File> }>({
     folder: "",
     files: new Map(),
@@ -141,13 +156,62 @@ function WorkflowSetup({
   const groups = groupLessons(query ? slugs.filter((slug) => slug.includes(query)) : slugs);
   const thumbnailNames = [...thumbnails.files.keys()];
   const thumbnailOf = (slug: string) => matchThumbnail(slug, thumbnailNames);
+  const ownedLessons: readonly OwnedLesson[] = myLessons.data ?? [];
+  const replaceBlockedReason = !replacing
+    ? null
+    : !signedIn
+      ? NOT_SIGNED_IN
+      : myLessons.isError
+        ? describeOwnLessonsError(myLessons.error)
+        : !myLessons.data
+          ? "Reading your existing lessons…"
+          : null;
+  const replaceTargetOf =
+    replacing && myLessons.data
+      ? (slug: string, title: string) => {
+          const match = matchReplaceableLesson(myLessons.data, {
+            title,
+            lesson: replaceOverrides[slug],
+          });
+          if ("refused" in match) return match;
+          return {
+            target: {
+              lessonId: match.found.lessonId,
+              urlSlug: match.found.urlSlug,
+              status: match.found.status,
+            },
+          };
+        }
+      : undefined;
+  const titleMatchesOf = (slug: string): OwnedLesson[] => {
+    if (!replacing || !myLessons.data) return [];
+    const info = lessonOf(slug);
+    if ("error" in info) return [];
+    const title = info.title.trim();
+    return ownedLessons.filter((lesson) => lesson.title.trim() === title);
+  };
+  const replaceMatchOf = (slug: string) => {
+    if (!replaceTargetOf) return null;
+    const info = lessonOf(slug);
+    if ("error" in info) return null;
+    return replaceTargetOf(slug, info.title);
+  };
   const { queue, outcome } = planWorkflowStart({
     slugs: selected,
     settings,
     thumbnails: thumbnails.files.values(),
     lessonOf,
     blockedReason,
+    replaceBlockedReason,
+    replaceTargetOf,
   });
+  const matchedReplaceCount =
+    replacing && replaceTargetOf
+      ? queue.filter((lesson) => {
+          const match = replaceMatchOf(lesson.slug);
+          return match !== null && "target" in match;
+        }).length
+      : 0;
   const startBlockedReason = "refused" in outcome ? outcome.refused : null;
 
   const toggleLessons = (members: readonly string[], on: boolean) => {
@@ -239,6 +303,8 @@ function WorkflowSetup({
                   <ul className="pb-1">
                     {group.slugs.map((slug) => {
                       const thumbnail = thumbnailOf(slug);
+                      const replaceMatch = replaceMatchOf(slug);
+                      const duplicateMatches = selected.has(slug) ? titleMatchesOf(slug) : [];
                       return (
                         <li key={slug}>
                           <label className="flex items-center gap-2 py-0.5 pl-7 pr-2 text-[12px] text-slate-300 hover:bg-[#151a22]">
@@ -249,7 +315,31 @@ function WorkflowSetup({
                               className="size-3.5 accent-sky-500"
                             />
                             <span className="min-w-0 flex-1 truncate font-mono">{slug}</span>
-                            {thumbnails.files.size > 0 ? (
+                            {replacing ? (
+                              replaceMatch ? (
+                                "target" in replaceMatch ? (
+                                  <span
+                                    title={`Replaces ${replaceMatch.target.urlSlug} (${replaceMatch.target.status})`}
+                                    className="inline-flex shrink-0"
+                                  >
+                                    <Replace
+                                      aria-label={`Replaces ${replaceMatch.target.urlSlug} (${replaceMatch.target.status})`}
+                                      className="size-3.5 text-emerald-400"
+                                    />
+                                  </span>
+                                ) : (
+                                  <span
+                                    title={replaceMatch.refused}
+                                    className="inline-flex shrink-0"
+                                  >
+                                    <TriangleAlert
+                                      aria-label={replaceMatch.refused}
+                                      className="size-3.5 text-amber-400"
+                                    />
+                                  </span>
+                                )
+                              ) : null
+                            ) : thumbnails.files.size > 0 ? (
                               thumbnail ? (
                                 <Image
                                   aria-label={`Thumbnail ${thumbnail}`}
@@ -263,6 +353,33 @@ function WorkflowSetup({
                               )
                             ) : null}
                           </label>
+                          {replacing && duplicateMatches.length > 1 ? (
+                            <div className="pb-1 pl-12 pr-2">
+                              <select
+                                value={replaceOverrides[slug] ?? ""}
+                                onChange={(event) =>
+                                  setReplaceOverrides((current) => {
+                                    const next = { ...current };
+                                    if (event.target.value) next[slug] = event.target.value;
+                                    else delete next[slug];
+                                    return next;
+                                  })
+                                }
+                                aria-label={`Existing lesson to replace for ${slug}`}
+                                className="w-full rounded border border-amber-500/50 bg-[#151a22] px-1.5 py-0.5 font-mono text-[11px] text-slate-200"
+                              >
+                                <option value="">
+                                  Choose lesson to replace ({duplicateMatches.length} share this
+                                  title)…
+                                </option>
+                                {duplicateMatches.map((candidate) => (
+                                  <option key={candidate.id} value={candidate.slug}>
+                                    {candidate.slug} ({candidate.status})
+                                  </option>
+                                ))}
+                              </select>
+                            </div>
+                          ) : null}
                         </li>
                       );
                     })}
@@ -279,6 +396,7 @@ function WorkflowSetup({
         <div className="mt-1.5 flex items-center gap-2">
           <button
             type="button"
+            disabled={replacing}
             onClick={() => folderInputRef.current?.click()}
             className={`shrink-0 ${SECONDARY_BUTTON}`}
           >
@@ -286,13 +404,15 @@ function WorkflowSetup({
             <HoverRing />
           </button>
           <span className="min-w-0 truncate text-[12px] text-slate-400">
-            {thumbnails.files.size > 0
-              ? `${thumbnails.folder || "folder"}: ${thumbnails.files.size} images${
-                  queue.length > 0
-                    ? ` · ${queue.length - queue.filter((lesson) => !lesson.thumbnail).length}/${queue.length} lessons matched`
-                    : ""
-                }`
-              : "Matched to lessons by file name, like 01-basics.png"}
+            {replacing
+              ? "Not needed when replacing — each lesson keeps its existing thumbnail."
+              : thumbnails.files.size > 0
+                ? `${thumbnails.folder || "folder"}: ${thumbnails.files.size} images${
+                    queue.length > 0
+                      ? ` · ${queue.length - queue.filter((lesson) => !lesson.thumbnail).length}/${queue.length} lessons matched`
+                      : ""
+                  }`
+                : "Matched to lessons by file name, like 01-basics.png"}
           </span>
           <input
             ref={folderInputRef}
@@ -354,8 +474,36 @@ function WorkflowSetup({
         <label className="mt-1.5 flex items-center gap-2 text-[12px] text-slate-300">
           <input
             type="checkbox"
-            checked={settings.createDraft || settings.publish}
-            disabled={settings.publish}
+            checked={replacing}
+            onChange={(event) =>
+              setSettings((current) => ({ ...current, replaceExisting: event.target.checked }))
+            }
+            aria-describedby="studio-workflow-replace-existing-help"
+            className="size-3.5 accent-sky-500"
+          />
+          Replace existing lessons
+        </label>
+        <p
+          id="studio-workflow-replace-existing-help"
+          className="mt-0.5 pl-5.5 text-[12px] text-slate-400"
+        >
+          Finds each lesson by its title among your lessons and replaces its recording in place —
+          keeping its URL, thumbnail, playlist place and publish date.
+        </p>
+        {replacing && signedIn && myLessons.data && queue.length > 0 ? (
+          <p
+            className={`mt-0.5 pl-5.5 text-[12px] ${
+              matchedReplaceCount === queue.length ? "text-emerald-300" : "text-amber-300"
+            }`}
+          >
+            {matchedReplaceCount}/{queue.length} selected lessons matched
+          </p>
+        ) : null}
+        <label className="mt-1.5 flex items-center gap-2 text-[12px] text-slate-300">
+          <input
+            type="checkbox"
+            checked={!replacing && (settings.createDraft || settings.publish)}
+            disabled={replacing || settings.publish}
             onChange={(event) =>
               setSettings((current) => ({ ...current, createDraft: event.target.checked }))
             }
@@ -366,7 +514,8 @@ function WorkflowSetup({
         <label className="mt-1 flex items-center gap-2 text-[12px] text-slate-300">
           <input
             type="checkbox"
-            checked={settings.publish}
+            checked={!replacing && settings.publish}
+            disabled={replacing}
             onChange={(event) =>
               setSettings((current) => ({
                 ...current,
@@ -374,15 +523,15 @@ function WorkflowSetup({
                 createDraft: current.createDraft || event.target.checked,
               }))
             }
-            className="size-3.5 accent-sky-500"
+            className="size-3.5 accent-sky-500 disabled:opacity-50"
           />
           Publish the draft
         </label>
         <label className="mt-1 flex items-center gap-2 text-[12px] text-slate-300">
           <input
             type="checkbox"
-            checked={settings.defaultThumbnailWhenMissing}
-            disabled={!settings.createDraft}
+            checked={!replacing && settings.defaultThumbnailWhenMissing}
+            disabled={replacing || !settings.createDraft}
             onChange={(event) =>
               setSettings((current) => ({
                 ...current,
@@ -396,8 +545,8 @@ function WorkflowSetup({
         <label className="mt-1.5 flex items-center gap-2 text-[12px] text-slate-300">
           <span className="shrink-0">Then add it to</span>
           <select
-            value={settings.publish ? (settings.playlist?.id ?? "") : ""}
-            disabled={!settings.publish || !playlists?.length}
+            value={!replacing && settings.publish ? (settings.playlist?.id ?? "") : ""}
+            disabled={replacing || !settings.publish || !playlists?.length}
             onChange={(event) => {
               const picked = playlists?.find((playlist) => playlist.id === event.target.value);
               setSettings((current) => ({
@@ -415,7 +564,7 @@ function WorkflowSetup({
             ))}
           </select>
         </label>
-        {settings.publish && playlists?.length === 0 ? (
+        {!replacing && settings.publish && playlists?.length === 0 ? (
           <p className="mt-1 text-[12px] text-slate-400">
             Create a playlist in your library (another tab is fine) to add lessons to one as they
             publish; it shows here when you come back.
@@ -489,11 +638,13 @@ function WorkflowRun({
   const stoppedAt = workflowIssueOf(workflow);
   const canResume =
     !api.active && workflow.state !== "finished" && done < total && blockedReason === null;
-  const lessonSteps = workflow.settings.publish
-    ? `render → draft → publish${workflow.settings.playlist ? ` → “${workflow.settings.playlist.title}”` : ""}`
-    : workflow.settings.createDraft
-      ? "render → draft"
-      : "render only";
+  const lessonSteps = workflow.settings.replaceExisting
+    ? "render → replace existing"
+    : workflow.settings.publish
+      ? `render → draft → publish${workflow.settings.playlist ? ` → “${workflow.settings.playlist.title}”` : ""}`
+      : workflow.settings.createDraft
+        ? "render → draft"
+        : "render only";
   const steps = `${workflow.settings.narrateFirst ? `narrate all → ${lessonSteps}` : lessonSteps}${
     workflow.settings.fullSpeed ? " · full speed" : ""
   }`;
@@ -687,6 +838,9 @@ function WorkflowLessonRow({
     case "uploading":
       detail = `uploading${active && uploadProgress !== null ? ` ${Math.round(uploadProgress * 100)}%` : ""}`;
       break;
+    case "replacing":
+      detail = `replacing${active && uploadProgress !== null ? ` ${Math.round(uploadProgress * 100)}%` : ""}`;
+      break;
     case "adding":
       detail = "adding to playlist";
       break;
@@ -697,21 +851,34 @@ function WorkflowLessonRow({
       detail = `failed at ${lesson.issue?.step ?? "a step"}`;
       break;
     case "done":
-      detail =
-        lesson.published && lesson.draft ? (
-          <a
-            href={`/learn/${lesson.draft.urlSlug}`}
-            target="_blank"
-            rel="noreferrer"
-            className="text-emerald-300 underline-offset-2 hover:underline"
-          >
-            published
-          </a>
-        ) : lesson.draft ? (
-          "draft created"
-        ) : (
-          "rendered"
-        );
+      detail = lesson.replacement ? (
+        <a
+          href={`/learn/${lesson.replacement.urlSlug}`}
+          target="_blank"
+          rel="noreferrer"
+          title={
+            lesson.replacement.outcome === "unchanged"
+              ? "Identical to what the lesson already plays — nothing written"
+              : `${lesson.replacement.changedCues} of ${lesson.replacement.totalCues} caption cues changed`
+          }
+          className="text-emerald-300 underline-offset-2 hover:underline"
+        >
+          {lesson.replacement.outcome === "unchanged" ? "unchanged" : "replaced"}
+        </a>
+      ) : lesson.published && lesson.draft ? (
+        <a
+          href={`/learn/${lesson.draft.urlSlug}`}
+          target="_blank"
+          rel="noreferrer"
+          className="text-emerald-300 underline-offset-2 hover:underline"
+        >
+          published
+        </a>
+      ) : lesson.draft ? (
+        "draft created"
+      ) : (
+        "rendered"
+      );
       break;
     default:
       detail =

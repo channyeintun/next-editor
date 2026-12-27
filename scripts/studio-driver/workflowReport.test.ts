@@ -157,4 +157,61 @@ describe("workflowReport", () => {
     });
     expect(slugsStillToRender(stored)).toEqual(["c", "d"]);
   });
+
+  it("reports and summarizes replace-existing workflows", () => {
+    const before = {
+      workflow: workflow({
+        settings: {
+          createDraft: false,
+          publish: false,
+          replaceExisting: true,
+          defaultThumbnailWhenMissing: false,
+        },
+      }),
+      narration: NO_WORKFLOW_NARRATION,
+    };
+    const afterWorkflow = workflow({
+      state: "finished",
+      settings: before.workflow.settings,
+      lessons: [
+        lesson("a", {
+          status: "done",
+          replacement: {
+            lessonId: "L1",
+            urlSlug: "a-live",
+            outcome: "replaced",
+            changedCues: 2,
+            totalCues: 8,
+          },
+        }),
+        lesson("b", {
+          status: "done",
+          replacement: {
+            lessonId: "L2",
+            urlSlug: "b-live",
+            outcome: "unchanged",
+            changedCues: 0,
+            totalCues: 5,
+          },
+        }),
+      ],
+    });
+
+    expect(
+      workflowChanges(before, { workflow: afterWorkflow, narration: NO_WORKFLOW_NARRATION }),
+    ).toEqual([
+      "workflow: finished",
+      "  a: done (/learn/a-live, replaced)",
+      "  b: done (/learn/b-live, unchanged)",
+    ]);
+    const summary = workflowSummary("https://nexteditor.dev", afterWorkflow, []);
+    expect(summary.lessons[0].replacement).toEqual({
+      lessonId: "L1",
+      urlSlug: "a-live",
+      outcome: "replaced",
+      changedCues: 2,
+      totalCues: 8,
+    });
+    expect(slugsStillToRender(afterWorkflow)).toEqual([]);
+  });
 });

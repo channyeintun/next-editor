@@ -106,8 +106,9 @@ export async function runWorkflowCommand(
     const input: StudioAutomationWorkflowInput = {
       slugs: command.slugs,
       settings: {
-        createDraft: command.mode !== "render",
+        createDraft: command.mode === "draft" || command.mode === "publish",
         publish: command.mode === "publish",
+        replaceExisting: command.mode === "replace",
         defaultThumbnailWhenMissing: command.defaultThumbnail,
         playlistId: command.playlist,
         narrateFirst: command.narrateFirst,

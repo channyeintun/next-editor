@@ -135,8 +135,23 @@ describe("parseArgs", () => {
       mode: "draft",
       defaultThumbnail: true,
     });
+    expect(command(["workflow", "a", "b", "--replace"])).toMatchObject({
+      kind: "workflow",
+      slugs: ["a", "b"],
+      mode: "replace",
+      narrateFirst: true,
+      resume: false,
+    });
     expect(error(["workflow"])).toContain("at least one lesson");
     expect(error(["workflow", "a", "--draft", "--publish"])).toContain("exclusive");
+    expect(error(["workflow", "a", "--replace", "--publish"])).toContain("cannot be combined");
+    expect(error(["workflow", "a", "--replace", "--draft"])).toContain("cannot be combined");
+    expect(error(["workflow", "a", "--replace", "--playlist=p"])).toBe(
+      "--playlist needs --publish",
+    );
+    expect(error(["workflow", "a", "--replace", "--default-thumbnail"])).toContain(
+      "existing thumbnail",
+    );
     expect(error(["workflow", "a", "--draft", "--playlist=p", "--default-thumbnail"])).toBe(
       "--playlist needs --publish",
     );
@@ -152,6 +167,7 @@ describe("parseArgs", () => {
     });
     expect(error(["workflow", "--resume", "--speed=real"])).toContain("drop --speed");
     expect(error(["workflow", "--resume", "--publish"])).toContain("drop --publish");
+    expect(error(["workflow", "--resume", "--replace"])).toContain("drop --replace");
   });
 
   it("takes exactly one lesson to update", () => {

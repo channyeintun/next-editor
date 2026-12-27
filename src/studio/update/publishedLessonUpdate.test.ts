@@ -9,6 +9,7 @@ import type { StudioRunArtifacts } from "../runStudioRender";
 import {
   compareCaptions,
   findPublishedLesson,
+  matchReplaceableLesson,
   replacePublishedLesson,
 } from "./publishedLessonUpdate";
 
@@ -221,6 +222,31 @@ describe("findPublishedLesson", () => {
     mockedGet.mockRejectedValue(unauthorized());
     const match = await findPublishedLesson({ title: "Go error values" });
     expect(match).toEqual({ refused: expect.stringContaining("not signed in") });
+  });
+});
+
+describe("matchReplaceableLesson", () => {
+  it("matches an owned lesson whose recording lives at <id>.ne and refuses others", () => {
+    const replaceable = lesson();
+    const legacy = lesson({
+      id: "lesson-2",
+      slug: "legacy-lesson",
+      title: "Legacy lesson",
+      ne: "media/lessons/legacy/custom.ne",
+    });
+
+    expect(matchReplaceableLesson([replaceable, legacy], { title: "Go error values" })).toEqual({
+      found: {
+        lessonId: "lesson-1",
+        urlSlug: "go-error-values",
+        title: "Go error values",
+        status: "published",
+        duration: "1:00",
+      },
+    });
+    expect(matchReplaceableLesson([replaceable, legacy], { title: "Legacy lesson" })).toEqual({
+      refused: expect.stringContaining("does not keep its recording at lesson-2.ne"),
+    });
   });
 });
 

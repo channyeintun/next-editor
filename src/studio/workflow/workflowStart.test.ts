@@ -140,4 +140,117 @@ describe("planWorkflowStart", () => {
     );
     expect(plan.queue).toHaveLength(1);
   });
+
+  it("matches existing lessons and skips thumbnails when replacing existing lessons", () => {
+    const targets = new Map([
+      [
+        "css-course-01-basics",
+        { lessonId: "l1", urlSlug: "css-basics", status: "published" as const },
+      ],
+      [
+        "css-course-02-box-model",
+        { lessonId: "l2", urlSlug: "css-box-model", status: "draft" as const },
+      ],
+    ]);
+    const plan = planWorkflowStart(
+      request({
+        thumbnails: [],
+        settings: {
+          ...SETTINGS,
+          replaceExisting: true,
+          playlist: { id: "p1", title: "CSS" },
+        },
+        replaceTargetOf: (slug) => {
+          const target = targets.get(slug);
+          return target ? { target } : { refused: `No existing lesson for ${slug}` };
+        },
+      }),
+    );
+
+    expect(plan.missingThumbnails).toEqual([]);
+    if (!("start" in plan.outcome)) throw new Error(plan.outcome.refused);
+    expect(plan.outcome.start.settings).toEqual({
+      createDraft: false,
+      publish: false,
+      replaceExisting: true,
+      defaultThumbnailWhenMissing: false,
+      playlist: null,
+      narrateFirst: true,
+    });
+    expect(plan.outcome.start.thumbnails.size).toBe(0);
+    expect(plan.outcome.start.lessons).toEqual([
+      {
+        slug: "css-course-01-basics",
+        title: "CSS-COURSE-01-BASICS",
+        thumbnail: null,
+        replaceTarget: { lessonId: "l1", urlSlug: "css-basics", status: "published" },
+      },
+      {
+        slug: "css-course-02-box-model",
+        title: "CSS-COURSE-02-BOX-MODEL",
+        thumbnail: null,
+        replaceTarget: { lessonId: "l2", urlSlug: "css-box-model", status: "draft" },
+      },
+    ]);
+  });
+
+  it("refuses a replace workflow when blocked, unmatched, or two scripts target one lesson", () => {
+    const replaceSettings: WorkflowSettings = { ...SETTINGS, replaceExisting: true };
+
+    expect(
+      planWorkflowStart(
+        request({
+          thumbnails: [],
+          settings: replaceSettings,
+          replaceBlockedReason: "You are not signed in on this site.",
+        }),
+      ).outcome,
+    ).toEqual({ refused: "You are not signed in on this site." });
+
+    expect(
+      planWorkflowStart(
+        request({
+          thumbnails: [],
+          settings: replaceSettings,
+          replaceTargetOf: (slug) =>
+            slug === "css-course-01-basics"
+              ? { target: { lessonId: "l1", urlSlug: "css-basics", status: "published" } }
+              : { refused: 'None of your 1 lessons is titled "CSS-COURSE-02-BOX-MODEL".' },
+        }),
+      ).outcome,
+    ).toEqual({
+      refused:
+        'css-course-02-box-model: None of your 1 lessons is titled "CSS-COURSE-02-BOX-MODEL".',
+    });
+
+    expect(
+      planWorkflowStart(
+        request({
+          thumbnails: [],
+          settings: replaceSettings,
+          replaceTargetOf: (_slug, title) => ({
+            refused: `None of your 0 lessons is titled "${title}".`,
+          }),
+        }),
+      ).outcome,
+    ).toEqual({
+      refused: expect.stringMatching(
+        /^2 of 2 lessons cannot be matched to an existing lesson \(css-course-01-basics, css-course-02-box-model\)/,
+      ),
+    });
+
+    expect(
+      planWorkflowStart(
+        request({
+          thumbnails: [],
+          settings: replaceSettings,
+          replaceTargetOf: () => ({
+            target: { lessonId: "same-id", urlSlug: "shared-slug", status: "published" },
+          }),
+        }),
+      ).outcome,
+    ).toEqual({
+      refused: 'css-course-02-box-model and css-course-01-basics would both replace "shared-slug".',
+    });
+  });
 });

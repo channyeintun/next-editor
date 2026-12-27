@@ -21,6 +21,7 @@ import {
 import {
   addWorkflowLessonToPlaylist,
   publishWorkflowDraft,
+  replaceWorkflowLesson,
   uploadWorkflowDraft,
 } from "./workflowUpload";
 
@@ -67,6 +68,7 @@ export function useStudioWorkflow(deps: StudioWorkflowDeps) {
       loadThumbnail: loadWorkflowThumbnail,
       clearThumbnails: clearWorkflowThumbnails,
       uploadDraft: uploadWorkflowDraft,
+      replaceExisting: (input) => replaceWorkflowLesson({ ...input, queryClient }),
       publishDraft: publishWorkflowDraft,
       addToPlaylist: addWorkflowLessonToPlaylist,
       onLibraryChanged: () => void invalidateLessonDerivedQueries(queryClient),

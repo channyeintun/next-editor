@@ -19,7 +19,13 @@ import {
 
 export type { MyLessonResult };
 
-export function useMyLessons() {
+// `fresh` refetches on mount and whenever the tab comes back into focus: the
+// studio workflow checks existing lessons the author may just have edited or
+// cleaned up in My Library, in another tab, while queries otherwise stay fresh.
+export function useMyLessons({
+  fresh = false,
+  enabled = true,
+}: { fresh?: boolean; enabled?: boolean } = {}) {
   const queryClient = useQueryClient();
   return useQuery({
     queryKey: lessonKeys.mine,
@@ -28,6 +34,8 @@ export function useMyLessons() {
       primeOwnedLessonDetails(queryClient, lessons);
       return lessons;
     },
+    enabled,
+    ...(fresh ? { staleTime: 0, refetchOnWindowFocus: true } : {}),
   });
 }
 

@@ -15,10 +15,11 @@ import {
   type WorkflowDraft,
   type WorkflowLesson,
   type WorkflowLessonInput,
+  type WorkflowReplacement,
   type WorkflowSettings,
   type WorkflowStep,
 } from "./workflowQueue";
-import type { WorkflowUploadInput } from "./workflowUpload";
+import type { WorkflowReplaceInput, WorkflowUploadInput } from "./workflowUpload";
 
 /**
  * The loop that takes a studio workflow's lessons through their steps: render
@@ -135,6 +136,7 @@ export interface WorkflowRunnerIo {
   loadThumbnail: (slug: string) => Promise<File | null>;
   clearThumbnails: () => Promise<void>;
   uploadDraft: (input: WorkflowUploadInput) => Promise<WorkflowDraft>;
+  replaceExisting: (input: WorkflowReplaceInput) => Promise<WorkflowReplacement>;
   publishDraft: (draft: WorkflowDraft) => Promise<void>;
   addToPlaylist: (playlistId: string, lessonId: string) => Promise<void>;
   /** A lesson was uploaded, published or added to a playlist: the library's cached lists are stale. */
@@ -267,6 +269,36 @@ export function createWorkflowRunner(
     }
   };
 
+  /** Replace the lesson's existing published or draft lesson in place; false when it failed. */
+  const replaceExisting = async (
+    lesson: WorkflowLesson,
+    rendered: { title: string; recording: Recording },
+  ): Promise<boolean> => {
+    const target = lesson.replaceTarget;
+    if (!target) {
+      return fail(lesson, "replace", {
+        message: "This lesson has no existing lesson to replace — start a new workflow.",
+      });
+    }
+    update(lesson.slug, { status: "replacing" });
+    io.onUploadProgress(null);
+    try {
+      const replacement = await io.replaceExisting({
+        lessonId: target.lessonId,
+        title: rendered.title,
+        recording: rendered.recording,
+        onProgress: io.onUploadProgress,
+      });
+      update(lesson.slug, { replacement });
+      if (replacement.outcome === "replaced") io.onLibraryChanged();
+      return true;
+    } catch (error) {
+      return fail(lesson, "replace", { message: describeWorkflowError(error) });
+    } finally {
+      io.onUploadProgress(null);
+    }
+  };
+
   /** Take one lesson through the steps it still needs; false when one failed. */
   const runLesson = async (slug: string, stream: MediaStream | null): Promise<boolean> => {
     const settings = current!.settings;
@@ -288,7 +320,9 @@ export function createWorkflowRunner(
           buildWarnings: attempt.buildWarnings,
         });
       }
-      if (settings.createDraft && !(await uploadDraft(lesson, settings, attempt))) {
+      if (settings.replaceExisting) {
+        if (!(await replaceExisting(lesson, attempt))) return false;
+      } else if (settings.createDraft && !(await uploadDraft(lesson, settings, attempt))) {
         return false;
       }
     }

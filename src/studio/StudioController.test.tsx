@@ -45,6 +45,7 @@ vi.mock("react-router", () => ({
 vi.mock("@next-editor/infra", () => ({
   invalidateAthanLabAccount: () => Promise.resolve(),
   THUMBNAIL_ACCEPT: "image/png,image/jpeg",
+  useMyLessons: () => ({ data: [], isPending: false, isError: false, error: null }),
   useMyPlaylists: () => ({ data: [] }),
   invalidateLessonDerivedQueries: () => Promise.resolve(),
   UploadLessonModal: ({ onClose }: { onClose: () => void }) => (

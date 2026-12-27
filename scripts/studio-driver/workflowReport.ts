@@ -3,7 +3,12 @@
  * what changed since the last look, and the workflow.json it leaves behind.
  */
 
-import type { StudioWorkflow, WorkflowState } from "../../src/studio/workflow/workflowQueue.ts";
+import {
+  nextStepOf,
+  type StudioWorkflow,
+  type WorkflowReplacement,
+  type WorkflowState,
+} from "../../src/studio/workflow/workflowQueue.ts";
 import type { WorkflowNarration } from "../../src/studio/workflow/workflowRunner.ts";
 import type { RenderedScript } from "./scriptIds.ts";
 
@@ -40,9 +45,11 @@ export function workflowChanges(before: WorkflowLook, after: WorkflowLook): stri
       const detail =
         lesson.status === "failed" && lesson.issue
           ? ` (${lesson.issue.step}: ${lesson.issue.message})`
-          : lesson.status === "done" && lesson.draft
-            ? ` (/learn/${lesson.draft.urlSlug}${lesson.published ? ", published" : ", draft"})`
-            : "";
+          : lesson.status === "done" && lesson.replacement
+            ? ` (/learn/${lesson.replacement.urlSlug}, ${lesson.replacement.outcome})`
+            : lesson.status === "done" && lesson.draft
+              ? ` (/learn/${lesson.draft.urlSlug}${lesson.published ? ", published" : ", draft"})`
+              : "";
       lines.push(`  ${lesson.slug}: ${lesson.status}${detail}`);
     }
   }
@@ -82,6 +89,8 @@ export interface WorkflowSummaryLesson {
   draftId: string | null;
   /** The lesson's URL slug once published; publishing keeps the draft's slug. */
   publishedSlug: string | null;
+  /** Present when the workflow replaced an existing lesson in place. */
+  replacement?: WorkflowReplacement;
   /** The published script that was rendered; null when the driver could not tell. */
   scriptId: string | null;
   issue: { step: string; message: string; phase: string | null; atIso: string } | null;
@@ -113,6 +122,7 @@ export function workflowSummary(
       status: lesson.status,
       draftId: lesson.draft?.lessonId ?? null,
       publishedSlug: lesson.published && lesson.draft ? lesson.draft.urlSlug : null,
+      ...(lesson.replacement ? { replacement: lesson.replacement } : {}),
       scriptId: scriptIds.get(lesson.slug) ?? null,
       issue: lesson.issue
         ? {
@@ -137,10 +147,10 @@ export function workflowIssueReports(workflow: StudioWorkflow): { slug: string; 
 
 /**
  * The lessons a resumed workflow will still render: not done, and with no
- * draft yet (a lesson that has one goes on from its upload).
+ * draft or replacement yet (a lesson that has a draft goes on from its upload).
  */
 export function slugsStillToRender(workflow: StudioWorkflow): string[] {
   return workflow.lessons
-    .filter((lesson) => lesson.status !== "done" && lesson.draft === null)
+    .filter((lesson) => nextStepOf(lesson, workflow.settings) === "render")
     .map((lesson) => lesson.slug);
 }

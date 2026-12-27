@@ -38,6 +38,7 @@ export interface WorkflowIssueInput {
 const STEP_LABELS: Record<WorkflowStep, string> = {
   render: "render",
   draft: "draft upload",
+  replace: "replace existing lesson",
   publish: "publish",
   playlist: "add to playlist",
 };

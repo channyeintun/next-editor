@@ -126,6 +126,8 @@ export interface StudioAutomationWorkflowInput {
   settings: {
     createDraft: boolean;
     publish: boolean;
+    /** Replace each lesson's existing published or draft lesson in place instead of uploading a new draft. */
+    replaceExisting?: boolean;
     defaultThumbnailWhenMissing: boolean;
     /** The playlist every published lesson joins; null for none. */
     playlistId: string | null;

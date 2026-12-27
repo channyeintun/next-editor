@@ -1,3 +1,4 @@
+import type { QueryClient } from "@tanstack/react-query";
 import {
   addLessonsToPlaylist,
   MAX_DESCRIPTION_CHARS,
@@ -9,7 +10,8 @@ import {
 } from "@next-editor/infra";
 import type { Recording } from "../../core/src";
 import { describeDraftDescription } from "../draftProvenance";
-import type { WorkflowDraft } from "./workflowQueue";
+import { replacePublishedLesson } from "../update/publishedLessonUpdate";
+import type { WorkflowDraft, WorkflowReplacement } from "./workflowQueue";
 
 /**
  * The workflow's draft and publish steps: what "Create draft…" and the
@@ -82,4 +84,51 @@ export async function addWorkflowLessonToPlaylist(
       "The playlist refused the lesson: it is not one of your published lessons (was it unpublished?)",
     );
   }
+}
+
+export interface WorkflowReplaceInput {
+  lessonId: string;
+  title: string;
+  recording: Recording;
+  onProgress: (progress: number | null) => void;
+  queryClient?: QueryClient;
+}
+
+/**
+ * Replace an existing published or draft lesson's recording in place using the
+ * same replacement flow as the single-render results panel (keeping its id,
+ * URL, thumbnail, playlist place and publish date).
+ */
+export async function replaceWorkflowLesson(
+  input: WorkflowReplaceInput,
+): Promise<WorkflowReplacement> {
+  const result = await replacePublishedLesson({
+    lessonId: input.lessonId,
+    run: { title: input.title, artifacts: { recording: input.recording } },
+    replace: true,
+    onProgress: input.onProgress,
+    queryClient: input.queryClient,
+  });
+  if ("refused" in result) {
+    throw new Error(result.refused);
+  }
+  if ("compared" in result) {
+    throw new Error("The studio compared the lesson instead of replacing it");
+  }
+  if ("unchanged" in result) {
+    return {
+      lessonId: result.unchanged.lessonId,
+      urlSlug: result.unchanged.urlSlug,
+      outcome: "unchanged",
+      changedCues: result.unchanged.changedCues,
+      totalCues: result.unchanged.totalCues,
+    };
+  }
+  return {
+    lessonId: result.replaced.lessonId,
+    urlSlug: result.replaced.urlSlug,
+    outcome: "replaced",
+    changedCues: result.replaced.changedCues,
+    totalCues: result.replaced.totalCues,
+  };
 }

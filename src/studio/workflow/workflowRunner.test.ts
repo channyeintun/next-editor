@@ -77,6 +77,8 @@ const runnerRef: { current: ReturnType<typeof createWorkflowRunner> | null } = {
 function harness(options: {
   renders: Record<string, LessonRenderAttempt[]>;
   publishFailures?: number;
+  replaceFailures?: number;
+  replaceOutcome?: Record<string, "replaced" | "unchanged">;
   thumbnails?: Record<string, File>;
   screenRecording?: boolean;
   /** Runs while a lesson renders, as Chan clicking mid-render would. */
@@ -100,9 +102,11 @@ function harness(options: {
   let activeLesson: string | null = null;
   const renderCalls: { slug: string; stream: MediaStream | null; speed: string }[] = [];
   const uploads: { uploadId: string; title: string; thumbnail: File | null }[] = [];
+  const replacements: { lessonId: string; title: string }[] = [];
   const published: string[] = [];
   const playlisted: string[] = [];
   let playlistFailures = options.playlistFailures ?? 0;
+  let replaceFailures = options.replaceFailures ?? 0;
   const libraryChanges = { count: 0 };
   let publishFailures = options.publishFailures ?? 0;
   const screen = fakeStream();
@@ -152,6 +156,21 @@ function harness(options: {
       uploads.push({ uploadId: input.uploadId, title: input.title, thumbnail: input.thumbnail });
       return { lessonId: `lesson-${input.uploadId}`, urlSlug: input.title.toLowerCase() };
     },
+    replaceExisting: async (input) => {
+      replacements.push({ lessonId: input.lessonId, title: input.title });
+      if (replaceFailures > 0) {
+        replaceFailures -= 1;
+        throw new Error("replace refused");
+      }
+      const outcome = options.replaceOutcome?.[input.lessonId] ?? "replaced";
+      return {
+        lessonId: input.lessonId,
+        urlSlug: `${input.title.toLowerCase()}-slug`,
+        outcome,
+        changedCues: outcome === "unchanged" ? 0 : 3,
+        totalCues: 10,
+      };
+    },
     publishDraft: async (draft) => {
       if (publishFailures > 0) {
         publishFailures -= 1;
@@ -186,6 +205,7 @@ function harness(options: {
     activeDuringNarration,
     renderCalls,
     uploads,
+    replacements,
     published,
     playlisted,
     libraryChanges,
@@ -661,6 +681,105 @@ describe("createWorkflowRunner", () => {
 
       expect(run.latest().state).toBe("finished");
       expect(run.steps).toEqual(["narrate b", "render b"]);
+    });
+  });
+
+  describe("replacing existing lessons", () => {
+    const targeted = [
+      {
+        slug: "a",
+        title: "A",
+        thumbnail: null,
+        replaceTarget: { lessonId: "existing-a", urlSlug: "a-slug", status: "published" as const },
+      },
+      {
+        slug: "b",
+        title: "B",
+        thumbnail: null,
+        replaceTarget: { lessonId: "existing-b", urlSlug: "b-slug", status: "draft" as const },
+      },
+    ];
+    const replaceSettings: WorkflowSettings = {
+      createDraft: false,
+      publish: false,
+      replaceExisting: true,
+      defaultThumbnailWhenMissing: false,
+    };
+
+    it("renders and replaces each targeted lesson in place without creating drafts", async () => {
+      const run = harness({
+        renders: { a: [passed("A")], b: [passed("B")] },
+        replaceOutcome: { "existing-b": "unchanged" },
+      });
+
+      await run.runner.start({
+        lessons: targeted,
+        settings: { ...replaceSettings, narrateFirst: true },
+        thumbnails: new Map(),
+      });
+
+      expect(run.latest().state).toBe("finished");
+      expect(run.steps).toEqual(["narrate a", "narrate b", "render a", "render b"]);
+      expect(run.uploads).toEqual([]);
+      expect(run.published).toEqual([]);
+      expect(run.replacements).toEqual([
+        { lessonId: "existing-a", title: "A" },
+        { lessonId: "existing-b", title: "B" },
+      ]);
+      expect(run.latest().lessons.map((lesson) => [lesson.status, lesson.replacement])).toEqual([
+        [
+          "done",
+          {
+            lessonId: "existing-a",
+            urlSlug: "a-slug",
+            outcome: "replaced",
+            changedCues: 3,
+            totalCues: 10,
+          },
+        ],
+        [
+          "done",
+          {
+            lessonId: "existing-b",
+            urlSlug: "b-slug",
+            outcome: "unchanged",
+            changedCues: 0,
+            totalCues: 10,
+          },
+        ],
+      ]);
+      // Only "replaced" changed the library; "unchanged" wrote nothing.
+      expect(run.libraryChanges.count).toBe(1);
+    });
+
+    it("stops at a failed replace with an issue report and resumes at that lesson", async () => {
+      const run = harness({
+        renders: { a: [passed("A"), passed("A")], b: [passed("B")] },
+        replaceFailures: 1,
+      });
+
+      await run.runner.start({
+        lessons: targeted,
+        settings: replaceSettings,
+        thumbnails: new Map(),
+      });
+
+      expect(run.latest().state).toBe("failed");
+      expect(run.latest().lessons[0]).toMatchObject({
+        status: "failed",
+        issue: { step: "replace", message: "replace refused" },
+      });
+      expect(run.latest().lessons[0].issue?.report).toContain("Step: replace existing lesson");
+
+      await run.runner.start();
+
+      expect(run.latest().state).toBe("finished");
+      expect(run.renderCalls.map((call) => call.slug)).toEqual(["a", "a", "b"]);
+      expect(run.replacements.map((entry) => entry.lessonId)).toEqual([
+        "existing-a",
+        "existing-a",
+        "existing-b",
+      ]);
     });
   });
 });

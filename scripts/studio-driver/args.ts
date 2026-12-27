@@ -36,7 +36,7 @@ export interface RenderGuards {
   published: boolean;
 }
 
-export type WorkflowMode = "render" | "draft" | "publish";
+export type WorkflowMode = "render" | "draft" | "publish" | "replace";
 
 export type Command =
   | { kind: "help" }
@@ -105,6 +105,7 @@ const COMMAND_FLAGS: Record<
     switches: [
       "draft",
       "publish",
+      "replace",
       "default-thumbnail",
       "no-narrate-first",
       "resume",
@@ -135,8 +136,9 @@ Commands
       --runtime=fixture|live   default: the lesson's own mode
       --runs=N                 renders per lesson (default ${DEFAULT_RUNS}); two give a repeatability check
   workflow <slug…>        take the lessons through the studio workflow
-      --draft | --publish      upload a draft, or a draft that is then published
-                               (neither: render only)
+      --draft | --publish | --replace
+                               upload a draft, publish it, or replace existing lessons in place
+                               (none: render only)
       --playlist=<id>          the playlist every published lesson joins (needs --publish)
       --thumbnails=<dir>       thumbnail images, matched to lessons by file name
       --default-thumbnail      give a lesson with no image the site's default
@@ -347,6 +349,7 @@ export function parseArgs(argv: readonly string[], env: ArgsEnvironment): Parsed
       const resume = switches.has("resume");
       const draft = switches.has("draft");
       const publish = switches.has("publish");
+      const replace = switches.has("replace");
       const defaultThumbnail = switches.has("default-thumbnail");
       const thumbnails = values.get("thumbnails") ?? null;
       const playlist = values.get("playlist") ?? null;
@@ -355,6 +358,7 @@ export function parseArgs(argv: readonly string[], env: ArgsEnvironment): Parsed
         const setting = [
           draft && "--draft",
           publish && "--publish",
+          replace && "--replace",
           playlist && "--playlist",
           thumbnails && "--thumbnails",
           defaultThumbnail && "--default-thumbnail",
@@ -370,16 +374,28 @@ export function parseArgs(argv: readonly string[], env: ArgsEnvironment): Parsed
       if (draft && publish) {
         return { error: "--draft and --publish are exclusive: --publish also uploads the draft" };
       }
+      if (replace && (draft || publish)) {
+        return { error: "--replace cannot be combined with --draft or --publish" };
+      }
       if (playlist && !publish) return { error: "--playlist needs --publish" };
       if (thumbnails && defaultThumbnail) {
         return { error: "--thumbnails and --default-thumbnail are exclusive" };
       }
-      const mode: WorkflowMode = publish ? "publish" : draft ? "draft" : "render";
-      if (!resume && mode !== "render" && !thumbnails && !defaultThumbnail) {
+      const mode: WorkflowMode = replace
+        ? "replace"
+        : publish
+          ? "publish"
+          : draft
+            ? "draft"
+            : "render";
+      if (!resume && (mode === "draft" || mode === "publish") && !thumbnails && !defaultThumbnail) {
         return {
           error:
             "a draft needs a thumbnail for every lesson: pass --thumbnails=<dir> or --default-thumbnail",
         };
+      }
+      if (!resume && mode === "replace" && (thumbnails || defaultThumbnail)) {
+        return { error: "--replace keeps each lesson's existing thumbnail: drop thumbnails" };
       }
       if (!resume && mode === "render" && (thumbnails || defaultThumbnail)) {
         return { error: "thumbnails are for drafts: add --draft or --publish, or drop them" };

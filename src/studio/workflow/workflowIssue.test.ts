@@ -85,4 +85,16 @@ describe("buildWorkflowIssueReport", () => {
     expect(report).toContain("### Failed checks");
     expect(report).not.toContain("### Warnings");
   });
+
+  it("labels a replace failure clearly", () => {
+    const report = buildWorkflowIssueReport(
+      issueInput({
+        step: "replace",
+        phase: null,
+        message: "Putting the lesson file lesson-1.ne failed: Network Error",
+      }),
+    );
+    expect(report).toContain("- Step: replace existing lesson\n");
+    expect(report).toContain("Putting the lesson file lesson-1.ne failed: Network Error");
+  });
 });

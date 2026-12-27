@@ -77,6 +77,34 @@ function fakeStudio(overrides: Partial<StudioAutomationDeps> = {}) {
         duration: "1:00",
       },
     })),
+    listOwnLessons: vi.fn<StudioAutomationDeps["listOwnLessons"]>(async () => ({
+      lessons: [
+        {
+          id: "l1",
+          slug: "go-basics",
+          title: "Title of go-01-basics",
+          description: "",
+          thumbnail: "",
+          ne: "media/lessons/l1/l1.ne",
+          duration: "1:00",
+          tags: [],
+          status: "published",
+          publishedAt: 1,
+        },
+        {
+          id: "l2",
+          slug: "go-errors",
+          title: "Title of go-02-errors",
+          description: "",
+          thumbnail: "",
+          ne: "media/lessons/l2/l2.ne",
+          duration: "1:00",
+          tags: [],
+          status: "draft",
+          publishedAt: null,
+        },
+      ],
+    })),
     replacePublishedLesson: vi.fn<StudioAutomationDeps["replacePublishedLesson"]>(async () => ({
       refused: "unused",
     })),
@@ -355,10 +383,111 @@ describe("createStudioAutomation", () => {
         }),
       ).toEqual({ refused: "Could not keep the thumbnails" });
     });
+
+    it("starts a replace-existing workflow with matched targets and no thumbnails", async () => {
+      const { automation, starts } = fakeStudio();
+      const started = await automation.startWorkflow({
+        slugs: ["go-02-errors", "go-01-basics"],
+        settings: {
+          ...WORKFLOW_SETTINGS,
+          createDraft: false,
+          publish: false,
+          replaceExisting: true,
+        },
+        thumbnails: [],
+      });
+
+      expect(started).toEqual({ started: true });
+      expect(starts).toHaveLength(1);
+      expect(starts[0].fresh?.settings).toEqual({
+        createDraft: false,
+        publish: false,
+        replaceExisting: true,
+        defaultThumbnailWhenMissing: false,
+        playlist: null,
+        narrateFirst: true,
+        fullSpeed: true,
+      });
+      expect(starts[0].fresh?.lessons).toEqual([
+        {
+          slug: "go-01-basics",
+          title: "Title of go-01-basics",
+          thumbnail: null,
+          replaceTarget: { lessonId: "l1", urlSlug: "go-basics", status: "published" },
+        },
+        {
+          slug: "go-02-errors",
+          title: "Title of go-02-errors",
+          thumbnail: null,
+          replaceTarget: { lessonId: "l2", urlSlug: "go-errors", status: "draft" },
+        },
+      ]);
+    });
+
+    it("refuses a replace-existing workflow when signed out, incompatible, or unmatched", async () => {
+      const replaceSettings = {
+        ...WORKFLOW_SETTINGS,
+        createDraft: false,
+        publish: false,
+        replaceExisting: true,
+      };
+      expect(
+        await fakeStudio().automation.startWorkflow({
+          slugs: ["go-01-basics"],
+          settings: { ...replaceSettings, publish: true },
+          thumbnails: [],
+        }),
+      ).toEqual({
+        refused: "Replace existing lessons cannot be combined with creating a draft or publishing.",
+      });
+      expect(
+        await fakeStudio().automation.startWorkflow({
+          slugs: ["go-01-basics"],
+          settings: { ...replaceSettings, playlistId: "p1" },
+          thumbnails: [],
+        }),
+      ).toEqual({
+        refused: "Replace existing lessons keeps each lesson's playlist place: drop the playlist.",
+      });
+      expect(
+        await fakeStudio().automation.startWorkflow({
+          slugs: ["go-01-basics"],
+          settings: { ...replaceSettings, defaultThumbnailWhenMissing: true },
+          thumbnails: [],
+        }),
+      ).toEqual({
+        refused: "Replace existing lessons keeps each lesson's thumbnail: drop thumbnails.",
+      });
+      expect(
+        await fakeStudio({ signedIn: false }).automation.startWorkflow({
+          slugs: ["go-01-basics"],
+          settings: replaceSettings,
+          thumbnails: [],
+        }),
+      ).toEqual({ refused: "Sign in first: only your own lessons can be replaced." });
+      expect(
+        await fakeStudio({
+          listOwnLessons: async () => ({ lessons: [] }),
+        }).automation.startWorkflow({
+          slugs: ["go-01-basics"],
+          settings: replaceSettings,
+          thumbnails: [],
+        }),
+      ).toEqual({
+        refused: expect.stringContaining("go-01-basics: None of your 0 lessons is titled"),
+      });
+    });
   });
 
   describe("resumeWorkflow and stopWorkflow", () => {
-    const stored = (state: StudioWorkflow["state"]) => ({ state }) as StudioWorkflow;
+    const stored = (
+      state: StudioWorkflow["state"],
+      settings: StudioWorkflow["settings"] = {
+        createDraft: true,
+        publish: true,
+        defaultThumbnailWhenMissing: false,
+      },
+    ) => ({ state, settings }) as StudioWorkflow;
 
     it("resumes with the resume rules and no screen, and stops", async () => {
       const { studio, automation, starts } = fakeStudio();
@@ -400,6 +529,16 @@ describe("createStudioAutomation", () => {
       });
       studio.workflow.current = stored("finished");
       expect(await automation.resumeWorkflow()).toEqual({ refused: "The workflow has finished." });
+      const signedOut = fakeStudio({ signedIn: false });
+      signedOut.studio.workflow.current = stored("stopped", {
+        createDraft: false,
+        publish: false,
+        replaceExisting: true,
+        defaultThumbnailWhenMissing: false,
+      });
+      expect(await signedOut.automation.resumeWorkflow()).toEqual({
+        refused: "Sign in first: only your own lessons can be replaced.",
+      });
       expect(starts).toHaveLength(0);
     });
   });

@@ -20,6 +20,7 @@ bun scripts/studio-render.ts status                  # sign-in, narration provid
 bun scripts/studio-render.ts login --local           # sign the dev server in as a fixed test user
 bun scripts/studio-render.ts login --url=https://nexteditor.dev   # a person signs in once
 bun scripts/studio-render.ts workflow <slug…> --publish --thumbnails=<dir> --url=https://nexteditor.dev
+bun scripts/studio-render.ts workflow <slug…> --replace --url=https://nexteditor.dev
 bun scripts/studio-render.ts update <slug> --url=https://nexteditor.dev [--replace]
 bun scripts/studio-render.ts --help                  # every command and option
 ```
@@ -104,7 +105,10 @@ unattended (`src/studio/workflow/`):
    name: `01-basics.png` for `css-course-01-basics`, `02-rust-variables.png`
    for `rust-variables`. Lessons with no match block Start unless "Use the
    default thumbnail" is checked.
-3. Choose the steps (create a draft; publish it; then add it to a playlist) and
+3. Choose the steps (create a draft; publish it; then add it to a playlist — or
+   check **Replace existing lessons** to match each selected script to your
+   existing published or draft lesson by title and replace its recording in
+   place, keeping its URL, thumbnail, playlist place and publish date) and
    press **Start workflow**.
    Lessons run in course order, each with the narration set in the Render tab,
    so a playlist receives them in course order too.

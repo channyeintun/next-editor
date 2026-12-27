@@ -87,4 +87,64 @@ describe("workflow queue", () => {
       }).settings.playlist,
     ).toBeNull();
   });
+
+  it("disables draft, publish, default thumbnail and playlist when replacing existing lessons", () => {
+    const replacing = createWorkflow({
+      id: "w",
+      createdAtIso: "2026-10-25T00:00:00.000Z",
+      settings: {
+        createDraft: true,
+        publish: true,
+        replaceExisting: true,
+        defaultThumbnailWhenMissing: true,
+        playlist: { id: "p", title: "CSS course" },
+      },
+      lessons: [
+        {
+          slug: "a",
+          title: "A",
+          thumbnail: null,
+          replaceTarget: { lessonId: "l1", urlSlug: "a-lesson", status: "published" },
+        },
+      ],
+    });
+
+    expect(replacing.settings).toEqual({
+      createDraft: false,
+      publish: false,
+      replaceExisting: true,
+      defaultThumbnailWhenMissing: false,
+      playlist: null,
+    });
+    expect(replacing.lessons[0].replaceTarget).toEqual({
+      lessonId: "l1",
+      urlSlug: "a-lesson",
+      status: "published",
+    });
+    expect(nextStepOf(replacing.lessons[0], replacing.settings)).toBe("render");
+    expect(
+      nextStepOf(
+        {
+          ...replacing.lessons[0],
+          replacement: {
+            lessonId: "l1",
+            urlSlug: "a-lesson",
+            outcome: "replaced",
+            changedCues: 2,
+            totalCues: 10,
+          },
+        },
+        replacing.settings,
+      ),
+    ).toBeNull();
+
+    const interrupted = withWorkflowState(
+      updateLesson(replacing, "a", { status: "replacing" }),
+      "running",
+    );
+    const restored = restoreWorkflow(interrupted);
+    expect(restored.state).toBe("stopped");
+    expect(restored.lessons[0].status).toBe("queued");
+    expect(restored.lessons[0].replaceTarget?.lessonId).toBe("l1");
+  });
 });

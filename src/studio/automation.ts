@@ -17,6 +17,7 @@ import type {
   StudioAutomationWorkflowInput,
 } from "./studioWindowHandle";
 import { patchStudioWindowHandle } from "./studioWindowHandle";
+import { matchReplaceableLesson, type OwnLessonsResult } from "./update/publishedLessonUpdate";
 import type { StudioWorkflow, WorkflowSettings } from "./workflow/workflowQueue";
 import type { NewWorkflowInput, WorkflowStartOptions } from "./workflow/workflowRunner";
 import { planWorkflowStart, type WorkflowLessonInfo } from "./workflow/workflowStart";
@@ -86,6 +87,7 @@ export interface StudioAutomationDeps {
     title: string;
     lesson?: string;
   }) => Promise<StudioAutomationLessonMatch>;
+  listOwnLessons: () => Promise<OwnLessonsResult>;
   replacePublishedLesson: (input: {
     lessonId: string;
     run: { title: string; artifacts: StudioRunArtifacts };
@@ -292,6 +294,56 @@ export function createStudioAutomation(deps: () => StudioAutomationDeps): Studio
       if (studio.busy) return { refused: "A render or a workflow is running." };
 
       const { playlistId, ...choices } = input.settings;
+      if (choices.replaceExisting) {
+        if (choices.createDraft || choices.publish) {
+          return {
+            refused:
+              "Replace existing lessons cannot be combined with creating a draft or publishing.",
+          };
+        }
+        if (playlistId !== null) {
+          return {
+            refused:
+              "Replace existing lessons keeps each lesson's playlist place: drop the playlist.",
+          };
+        }
+        if (input.thumbnails.length > 0 || choices.defaultThumbnailWhenMissing) {
+          return {
+            refused: "Replace existing lessons keeps each lesson's thumbnail: drop thumbnails.",
+          };
+        }
+        if (!studio.signedIn) {
+          return { refused: "Sign in first: only your own lessons can be replaced." };
+        }
+        let listed: OwnLessonsResult;
+        try {
+          listed = await studio.listOwnLessons();
+        } catch (error) {
+          return { refused: messageOf(error) };
+        }
+        if ("refused" in listed) return { refused: listed.refused };
+        const plan = planWorkflowStart({
+          slugs: input.slugs,
+          settings: { ...choices, playlist: null },
+          thumbnails: [],
+          lessonOf: studio.lessonOf,
+          blockedReason: studio.workflowBlockedReason,
+          replaceTargetOf: (_slug, title) => {
+            const match = matchReplaceableLesson(listed.lessons, { title });
+            if ("refused" in match) return match;
+            return {
+              target: {
+                lessonId: match.found.lessonId,
+                urlSlug: match.found.urlSlug,
+                status: match.found.status,
+              },
+            };
+          },
+        });
+        if ("refused" in plan.outcome) return { refused: plan.outcome.refused };
+        return startRunner(studio, plan.outcome.start);
+      }
+
       let playlist: WorkflowSettings["playlist"] = null;
       if (playlistId !== null) {
         if (!choices.publish) {
@@ -336,9 +388,12 @@ export function createStudioAutomation(deps: () => StudioAutomationDeps): Studio
       if (current.state === "finished") return { refused: "The workflow has finished." };
       // A workflow that was built but never ran starts like a new one.
       const blocked =
-        current.state === "ready"
+        (current.state === "ready"
           ? studio.workflowBlockedReason
-          : studio.workflowResumeBlockedReason;
+          : studio.workflowResumeBlockedReason) ??
+        (current.settings.replaceExisting && !studio.signedIn
+          ? "Sign in first: only your own lessons can be replaced."
+          : null);
       if (blocked) return { refused: blocked };
       return startRunner(studio);
     },

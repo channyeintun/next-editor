@@ -3,6 +3,7 @@ import { matchThumbnail, orderWorkflowLessons } from "./workflowLessons";
 import {
   effectiveWorkflowSettings,
   type WorkflowLessonInput,
+  type WorkflowReplaceTarget,
   type WorkflowSettings,
 } from "./workflowQueue";
 import type { NewWorkflowInput } from "./workflowRunner";
@@ -33,6 +34,20 @@ export interface WorkflowStartRequest {
   lessonOf: (slug: string) => WorkflowLessonInfo;
   /** Why the studio cannot start a new workflow now (busy, narration not set up), or null. */
   blockedReason: string | null;
+  /**
+   * For a replace-existing workflow (`settings.replaceExisting`), why existing
+   * lessons cannot be matched yet (not signed in, still loading, or failed to
+   * list), or null once `replaceTargetOf` can answer.
+   */
+  replaceBlockedReason?: string | null;
+  /**
+   * For a replace-existing workflow, the existing lesson each selected script
+   * replaces in place, or why it cannot be matched.
+   */
+  replaceTargetOf?: (
+    slug: string,
+    title: string,
+  ) => { target: WorkflowReplaceTarget } | { refused: string };
 }
 
 export interface WorkflowStartPlan {
@@ -65,23 +80,63 @@ export function planWorkflowStart(request: WorkflowStartRequest): WorkflowStartP
 
   if (request.blockedReason !== null) return refused(request.blockedReason);
   if (queue.length === 0) return refused("Pick at least one lesson.");
-  if (missingThumbnails.length > 0 && !settings.defaultThumbnailWhenMissing) {
+  if (settings.replaceExisting) {
+    if (request.replaceBlockedReason) return refused(request.replaceBlockedReason);
+    if (!request.replaceTargetOf) {
+      return refused("Your existing lessons have not been read yet: try again in a moment.");
+    }
+  } else if (missingThumbnails.length > 0 && !settings.defaultThumbnailWhenMissing) {
     const named = `${missingThumbnails.slice(0, 3).join(", ")}${missingThumbnails.length > 3 ? ", …" : ""}`;
     return refused(
       `${missingThumbnails.length} of ${queue.length} lessons have no thumbnail in the picked folder (${named}). Pick the course's thumbnail folder, or allow the default thumbnail.`,
     );
   }
 
-  // A lesson the workflow cannot narrate fails before the workflow starts,
-  // not hours in.
+  // A lesson the workflow cannot narrate (or match to an existing lesson when
+  // replacing) fails before the workflow starts, not hours in.
   const lessons: WorkflowLessonInput[] = [];
   const thumbnails = new Map<string, File>();
+  const unmatched: { slug: string; reason: string }[] = [];
+  const seenTargets = new Map<string, string>();
   for (const lesson of queue) {
     const info = request.lessonOf(lesson.slug);
     if ("error" in info) return refused(`${lesson.slug}: ${info.error}`);
-    lessons.push({ ...lesson, title: info.title });
-    const image = lesson.thumbnail ? images.get(lesson.thumbnail) : undefined;
-    if (image) thumbnails.set(lesson.slug, image);
+    if (settings.replaceExisting) {
+      const matched = request.replaceTargetOf!(lesson.slug, info.title);
+      if ("refused" in matched) {
+        unmatched.push({ slug: lesson.slug, reason: matched.refused });
+        continue;
+      }
+      const earlier = seenTargets.get(matched.target.lessonId);
+      if (earlier) {
+        return refused(
+          `${lesson.slug} and ${earlier} would both replace "${matched.target.urlSlug}".`,
+        );
+      }
+      seenTargets.set(matched.target.lessonId, lesson.slug);
+      lessons.push({
+        slug: lesson.slug,
+        title: info.title,
+        thumbnail: null,
+        replaceTarget: matched.target,
+      });
+    } else {
+      lessons.push({ ...lesson, title: info.title });
+      const image = lesson.thumbnail ? images.get(lesson.thumbnail) : undefined;
+      if (image) thumbnails.set(lesson.slug, image);
+    }
+  }
+  if (unmatched.length === 1) {
+    return refused(`${unmatched[0].slug}: ${unmatched[0].reason}`);
+  }
+  if (unmatched.length > 1) {
+    const named = `${unmatched
+      .slice(0, 3)
+      .map((entry) => entry.slug)
+      .join(", ")}${unmatched.length > 3 ? ", …" : ""}`;
+    return refused(
+      `${unmatched.length} of ${queue.length} lessons cannot be matched to an existing lesson (${named}). First: ${unmatched[0].reason}`,
+    );
   }
   return {
     queue,
