@@ -1,12 +1,14 @@
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { useSelector } from "@xstate/store-react";
 import HoverRing from "../../components/hoverRing/HoverRing";
+import { runColabJob, stopColabJob } from "./colabJob";
 import { COLAB_NOTEBOOK_URL } from "./colabNotebook";
 import {
   coverageReportOf,
   exportNarrationRequests,
   importNarrationFiles,
   offlineNarrationStore,
+  selectNarrationImportRunning,
   selectionKeyOf,
   type NarrationCoverageReport,
   type OfflineNarrationApi,
@@ -48,6 +50,10 @@ export default function OfflineNarrationSection({
   onPickOnly?: (slugs: readonly string[]) => void;
 }) {
   const busy = useSelector(offlineNarrationStore, (snapshot) => snapshot.context.busy);
+  const importing = useSelector(offlineNarrationStore, (snapshot) =>
+    selectNarrationImportRunning(snapshot.context),
+  );
+  const [pairingCode, setPairingCode] = useState("");
   const importedTakes = useSelector(
     offlineNarrationStore,
     (snapshot) => snapshot.context.importedTakes,
@@ -79,7 +85,7 @@ export default function OfflineNarrationSection({
   // now and for the takes kept now: an import that ends changes the answer.
   // Without the narrator the requests cannot be told, and during an import
   // the count would be of a cache that is still filling.
-  const countable = api.exportBlockedReason === null && slugs.length > 0 && busy !== "import";
+  const countable = api.exportBlockedReason === null && slugs.length > 0 && !importing;
   const coverageKey = `${importsEnded}\n${selectionKey}`;
   const countCoverage = useEffectEvent((signal: AbortSignal) => api.coverageOf(slugs, signal));
   useEffect(() => {
@@ -118,8 +124,7 @@ export default function OfflineNarrationSection({
     <div>
       <h3 className="font-semibold text-slate-100">Narrate on Google Colab</h3>
       <p className="mt-1 text-[12px] text-slate-400">
-        Makes VoxCPM2 narration on a Colab GPU instead of the hosted one. Export the picked
-        lessons&apos; narration requests, run them through{" "}
+        Run VoxCPM2 automatically with the local helper, or export requests, run{" "}
         <a
           href={COLAB_NOTEBOOK_URL}
           target="_blank"
@@ -128,10 +133,69 @@ export default function OfflineNarrationSection({
         >
           the notebook
         </a>
-        , then import the audio it writes. Renders find that audio in this browser and ask no speech
-        service for it. The notebook writes the audio in parts of a few dozen dialogs each, so the
-        number of parts is not the number of lessons that are ready.
+        , and import its audio here. Studio checks how many lessons have every dialog saved.
       </p>
+      <details className="mt-2 rounded-lg border border-slate-700 bg-slate-950/30 px-3 py-2 text-[12px] text-slate-300">
+        <summary className="cursor-pointer font-semibold text-sky-300">
+          Automatic · Google Colab CLI
+        </summary>
+        <p className="mt-2 leading-5">
+          On macOS or Linux with Python 3.12+ and uv, run this in the Next Editor repository.
+        </p>
+        <code className="my-2 block select-all rounded bg-slate-950 px-2 py-1.5 text-sky-200">
+          bun run colab:studio
+        </code>
+        <p>Keep the terminal open. Paste its pairing code below.</p>
+        <p className="mt-1 leading-5">
+          Running sends the narrator reference and missing dialogs to your Google account’s T4 GPU.
+          Colab may use compute units. Audio saves locally and imports here after each part.
+        </p>
+        <div className="mt-2 flex flex-wrap items-center gap-2">
+          <input
+            aria-label="Colab pairing code"
+            placeholder="Pairing code"
+            autoComplete="off"
+            spellCheck={false}
+            type="password"
+            value={pairingCode}
+            onChange={(event) => setPairingCode(event.target.value)}
+            disabled={busy !== null}
+            className="min-w-0 flex-[1_1_9rem] rounded-md border border-slate-600 bg-slate-950 px-2 py-1.5 text-slate-100"
+          />
+          {busy === "colab" ? (
+            <button type="button" className={BUTTON} onClick={stopColabJob}>
+              Stop after part
+              <HoverRing />
+            </button>
+          ) : (
+            <>
+              <button
+                type="button"
+                className={BUTTON}
+                disabled={
+                  !pairingCode.trim() || busy !== null || !!api.exportBlockedReason || !slugs.length
+                }
+                onClick={() => void runColabJob(api, slugs, pairingCode)}
+              >
+                Run on Colab
+                <HoverRing />
+              </button>
+              <button
+                type="button"
+                className={BUTTON}
+                disabled={!pairingCode.trim() || busy !== null}
+                onClick={() => void runColabJob(api, slugs, pairingCode, true)}
+              >
+                Reconnect
+                <HoverRing />
+              </button>
+            </>
+          )}
+        </div>
+        <p className="mt-1.5 text-slate-400">
+          After a reload, reconnect with the same code to import saved parts without starting a GPU.
+        </p>
+      </details>
       <div className="mt-1.5 flex flex-wrap items-center gap-2">
         <button
           type="button"

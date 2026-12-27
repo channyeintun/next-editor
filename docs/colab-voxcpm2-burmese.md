@@ -2,10 +2,62 @@
 
 The studio narrates Burmese lessons with VoxCPM2 on a hosted GPU (Modal, see
 [modal-voxcpm2-burmese.md](./modal-voxcpm2-burmese.md)), which bills by the second. This is the
-other way to make the same narration: on a Google Colab GPU, as a batch, with the audio imported
-into the studio afterwards.
+other way to make the same narration. Studio can manage the Colab batch through a local helper,
+or you can use the interactive notebook and Google Drive.
 
-## How it works
+## Automatic narration in Studio
+
+Use macOS or Linux with Python 3.12+, Bun and [uv](https://docs.astral.sh/uv/). The helper runs
+Google's [Colab CLI](https://github.com/googlecolab/google-colab-cli) through `uvx`. The pinned
+version is in [colab_runner.py](../integrations/colab/colab_runner.py). If uv is unavailable, the
+helper looks for an installed `colab` command.
+
+1. In the Next Editor repository run `bun run colab:studio`. Keep the terminal open. Starting
+   the helper alone uses no GPU.
+2. In Studio, select a Burmese VoxCPM2 narrator, then pick lessons in **Workflow**. Under
+   **Narrate on Google Colab → Automatic**, paste the pairing code from the terminal.
+3. Click **Run on Colab**. Allow local network access if your browser asks. Choose your Google
+   account if the CLI prompts you. This uses your Colab GPU quota and may consume compute units.
+4. Studio exports only missing dialogs. The helper verifies the pack, requests a T4 and uploads
+   the narrator recording, optional transcript, voice settings and pending dialogs to the VM.
+   The first two takes form a checkpoint. Later checkpoints hold up to eight takes. The helper
+   downloads each ZIP, checks its contents against the requested hashes and releases the named
+   runtime when the run ends. Studio validates and imports each take in the browser that started
+   the job. Wait for the coverage check before rendering.
+
+The pairing code works only while that helper is running. Keep it private. The helper listens
+on `127.0.0.1` and accepts Studio origins at `https://nexteditor.dev`, `http://localhost:5173`
+and `http://127.0.0.1:5173`. Use the same origin and browser profile throughout. The request
+file is temporary. Audio checkpoints stay under `~/.next-editor/colab/` on this computer.
+This path runs the generated notebook's model setup without mounting Drive. Use the interactive
+notebook for custom LoRA weights or a Drive backup.
+
+### Recovering a run
+
+- **Reloaded tab** — Paste the same code and choose **Reconnect**. Studio reads the helper's
+  latest job and imports any parts the browser missed. This never requests a GPU.
+- **Stop after part** — Finishes the current part, downloads it and releases this job's GPU.
+  Closing the Studio tab alone leaves the helper running. Keep the computer awake.
+- **Interrupted helper** — Restart it, import any missing local ZIPs from the printed output folder,
+  then run again for the remaining dialogs. For the exact same set of requests the helper
+  reuses intact local checkpoints. If a release fails, check the named session in Colab.
+- **Access, quota or storage errors** — Check the terminal and Studio's status before retrying.
+  The helper never changes accounts, selects a different accelerator or falls back to Modal.
+
+### Starting from an exported JSON
+
+For a terminal-only run, check the file first, then omit `--check` to allocate a GPU.
+
+```sh
+bun run colab:run --check ~/Desktop/narration-requests-2026-12-27.json
+bun run colab:run ~/Desktop/narration-requests-2026-12-27.json
+```
+
+Use **Import audio…** for the resulting ZIPs. This command works without Studio open.
+To test the runner and helper without Google sign-in or GPU time, run
+`python3 integrations/colab/colab_runner_test.py`.
+
+## Interactive notebook and Google Drive
 
 Every dialog of a lesson is one speech request, and the studio keeps each request's audio (its
 _take_) in the browser under a hash of the request. A render looks the hash up first and asks the

@@ -33,8 +33,10 @@ export interface OfflineNarrationStatus {
   forSlugs?: string;
 }
 
+type Operation = "export" | "import" | "colab";
+
 interface OfflineNarrationContext {
-  busy: "export" | "import" | null;
+  busy: Operation | null;
   /** Takes the running import has filed or found kept. */
   importedTakes: number;
   /** Imports that have ended: what this browser keeps may have changed with each. */
@@ -54,7 +56,7 @@ export const offlineNarrationStore = createStore({
   on: {
     started: (
       context,
-      event: { kind: "export" | "import"; status: OfflineNarrationStatus },
+      event: { kind: Operation; status: OfflineNarrationStatus },
     ): OfflineNarrationContext => ({
       ...context,
       busy: event.kind,
@@ -65,10 +67,14 @@ export const offlineNarrationStore = createStore({
       ...context,
       importedTakes: event.takes,
     }),
+    reported: (context, event: { status: OfflineNarrationStatus }): OfflineNarrationContext => ({
+      ...context,
+      status: event.status,
+    }),
     finished: (context, event: { status: OfflineNarrationStatus }): OfflineNarrationContext => ({
       ...context,
       busy: null,
-      importsEnded: context.importsEnded + (context.busy === "import" ? 1 : 0),
+      importsEnded: context.importsEnded + (selectNarrationImportRunning(context) ? 1 : 0),
       status: event.status,
     }),
     reset: (): OfflineNarrationContext => INITIAL_CONTEXT,
@@ -77,7 +83,7 @@ export const offlineNarrationStore = createStore({
 
 /** While an import files takes, a render would buy the ones it has not reached yet. */
 export const selectNarrationImportRunning = (context: OfflineNarrationContext): boolean =>
-  context.busy === "import";
+  context.busy === "import" || context.busy === "colab";
 
 /** The key a status is tied to a lesson selection by. */
 export const selectionKeyOf = (slugs: readonly string[]): string => slugs.join("\n");

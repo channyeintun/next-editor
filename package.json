@@ -8,6 +8,8 @@
   "type": "module",
   "scripts": {
     "dev": "vp dev",
+    "colab:studio": "python3 integrations/colab/studio_bridge.py",
+    "colab:run": "python3 integrations/colab/colab_runner.py",
     "start": "vp dev",
     "dev:worker": "mkdir -p dist && cd infra && cf dev -- --infer-origin-from-routes=false --persist-to .wrangler/state",
     "dev:all": "bun run dev & bun run dev:worker & wait",

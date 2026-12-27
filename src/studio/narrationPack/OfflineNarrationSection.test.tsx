@@ -64,6 +64,24 @@ afterEach(() => {
 });
 
 describe("OfflineNarrationSection", () => {
+  it("requires a code to run automatically and allows reconnect without a selection", () => {
+    const api = apiOf();
+    const view = render(<OfflineNarrationSection api={api} slugs={[]} />);
+    fireEvent.click(screen.getByText(/Automatic · Google Colab CLI/));
+    const run = screen.getByRole("button", { name: "Run on Colab" });
+    const reconnect = screen.getByRole("button", { name: "Reconnect" });
+    expect(run).toBeDisabled();
+    expect(reconnect).toBeDisabled();
+    fireEvent.change(screen.getByLabelText("Colab pairing code"), {
+      target: { value: "51234." + "a".repeat(32) },
+    });
+    expect(run).toBeDisabled();
+    expect(reconnect).toBeEnabled();
+    view.rerender(<OfflineNarrationSection api={api} slugs={["intro"]} />);
+    expect(run).toBeEnabled();
+    expect(api.exportRequests).not.toHaveBeenCalled();
+  });
+
   it("links the notebook and waits for lessons before it exports", () => {
     render(<OfflineNarrationSection api={apiOf()} slugs={[]} />);
 
