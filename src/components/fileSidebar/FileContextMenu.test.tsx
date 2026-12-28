@@ -37,6 +37,7 @@ function renderMenu(
       <button type="button">Outside</button>
       <FileContextMenu
         menu={menu}
+        scrollContainerRef={{ current: null }}
         canOpenInPreview={flags.canOpenInPreview ?? false}
         isInPreview={flags.isInPreview ?? false}
         isDeleteRefused={flags.isDeleteRefused ?? false}

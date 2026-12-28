@@ -10,7 +10,7 @@ import {
   Upload,
   type LucideIcon,
 } from "lucide-react";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { useDismissOnOutsideInteraction } from "../../hooks/useDismissOnOutsideInteraction";
 import { copyTextToClipboard } from "../../utils/clipboard";
 import {
@@ -20,8 +20,9 @@ import {
 } from "./contextMenuPlacement";
 import type { SidebarContextMenuState, SidebarEntryKind } from "./sidebarModel";
 
-const MENU_ITEM_CLASS =
-  "group flex w-full items-center gap-2.5 px-4 py-2 text-sm text-slate-200 transition-colors hover:bg-slate-800";
+const MENU_ITEM_BASE_CLASS =
+  "group flex w-full items-center gap-2.5 px-4 py-2 text-left text-sm transition-colors focus-visible:-outline-offset-2";
+const MENU_ITEM_CLASS = `${MENU_ITEM_BASE_CLASS} text-slate-200 hover:bg-slate-800`;
 
 const MENU_ICON_CLASS = "text-slate-400 transition-colors group-hover:text-slate-200";
 
@@ -46,6 +47,8 @@ function MenuItemIcon({
 interface FileContextMenuProps {
   /** The entry the menu was opened on, and where; null while it is closed. */
   menu: SidebarContextMenuState | null;
+  /** The sidebar's scrolling file list bounds the menu vertically. */
+  scrollContainerRef: RefObject<HTMLDivElement | null>;
   /** Offer "Open in Preview" (an HTML file, outside React lessons). */
   canOpenInPreview: boolean;
   /** The entry is the file the preview shows. */
@@ -61,16 +64,13 @@ interface FileContextMenuProps {
 }
 
 /**
- * The file sidebar's right-click menu, kept inside the viewport. The sidebar
- * renders it for as long as the sidebar is mounted, so the menu's last measured
- * size carries over to the next opening, as it did when the sidebar held it.
- *
  * It sits after the whole tree in the DOM, so opening it moves focus to its
  * first item, and tabbing out of it closes it; the sidebar then hands focus
  * back to the row it was opened from when nothing else took it.
  */
 export default function FileContextMenu({
   menu,
+  scrollContainerRef,
   canOpenInPreview,
   isInPreview,
   isDeleteRefused,
@@ -83,34 +83,50 @@ export default function FileContextMenu({
 }: FileContextMenuProps) {
   const menuRef = useRef<HTMLDivElement | null>(null);
   const firstItemRef = useRef<HTMLButtonElement | null>(null);
-  const [menuSize, setMenuSize] = useState({
-    width: CONTEXT_MENU_FALLBACK_WIDTH,
-    height: CONTEXT_MENU_FALLBACK_HEIGHT,
-  });
+  const [placement, setPlacement] = useState<ReturnType<
+    typeof getViewportClampedContextMenuPlacement
+  > | null>(null);
 
   useLayoutEffect(() => {
-    if (!menu || !menuRef.current) {
+    const element = menuRef.current;
+    if (!menu || !element) {
       return;
     }
 
-    const element = menuRef.current;
-    const bounds = element.getBoundingClientRect();
-    const nextSize = {
-      width: bounds.width || CONTEXT_MENU_FALLBACK_WIDTH,
-      height: element.scrollHeight || bounds.height || CONTEXT_MENU_FALLBACK_HEIGHT,
+    const scrollContainer = scrollContainerRef.current;
+    const updatePlacement = () => {
+      const bounds = scrollContainer?.getBoundingClientRect();
+      // Include content below the fold and the menu's outer border in the fit.
+      const height = element.scrollHeight + element.offsetHeight - element.clientHeight;
+      setPlacement(
+        getViewportClampedContextMenuPlacement({
+          anchorX: menu.x,
+          anchorY: menu.y,
+          menuWidth: element.getBoundingClientRect().width || CONTEXT_MENU_FALLBACK_WIDTH,
+          menuHeight: height || CONTEXT_MENU_FALLBACK_HEIGHT,
+          viewportWidth: window.innerWidth,
+          viewportHeight: window.innerHeight,
+          verticalBounds: bounds,
+        }),
+      );
     };
+    updatePlacement();
 
-    setMenuSize((currentSize) => {
-      if (currentSize.width === nextSize.width && currentSize.height === nextSize.height) {
-        return currentSize;
-      }
+    // The recording controls can resize the sidebar without a window resize.
+    const observer =
+      typeof ResizeObserver === "undefined" ? null : new ResizeObserver(updatePlacement);
+    if (scrollContainer) observer?.observe(scrollContainer);
+    window.addEventListener("resize", updatePlacement);
 
-      return nextSize;
-    });
-  }, [menu, canOpenInPreview]);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("resize", updatePlacement);
+    };
+  }, [menu, canOpenInPreview, isDeleteRefused, scrollContainerRef]);
 
   useEffect(() => {
     if (menu) {
+      if (menuRef.current) menuRef.current.scrollTop = 0;
       firstItemRef.current?.focus({ preventScroll: true });
     }
   }, [menu]);
@@ -123,21 +139,7 @@ export default function FileContextMenu({
     listenOn: "window",
   });
 
-  // Worked out inside `menu ?` on purpose: the compiler then recomputes it for
-  // every new menu object, reading the viewport size afresh, rather than only
-  // when the anchor coordinates change.
-  const placement = menu
-    ? getViewportClampedContextMenuPlacement({
-        anchorX: menu.x,
-        anchorY: menu.y,
-        menuWidth: menuSize.width,
-        menuHeight: menuSize.height,
-        viewportWidth: window.innerWidth,
-        viewportHeight: window.innerHeight,
-      })
-    : undefined;
-
-  if (!menu || !placement) {
+  if (!menu) {
     return null;
   }
 
@@ -161,12 +163,8 @@ export default function FileContextMenu({
       // Windows sends the Menu key's contextmenu on keyup, after this menu has
       // taken focus; without this the browser's own menu opens over it.
       onContextMenu={(event) => event.preventDefault()}
-      className="fixed z-60 min-w-56 overflow-y-auto rounded-xl border border-slate-700 bg-[#1b2029] py-2 shadow-[0_20px_40px_rgba(2,6,23,0.55)]"
-      style={{
-        left: placement.left,
-        top: placement.top,
-        maxHeight: placement.maxHeight,
-      }}
+      className="fixed z-60 w-56 max-w-[calc(100%-1rem)] overflow-y-auto overscroll-contain rounded-xl border border-slate-700 bg-[#1b2029] py-2 shadow-[0_20px_40px_rgba(2,6,23,0.55)]"
+      style={placement ?? undefined}
     >
       <button
         ref={firstItemRef}
@@ -196,8 +194,8 @@ export default function FileContextMenu({
           type="button"
           aria-current={isInPreview ? "true" : undefined}
           onClick={() => onOpenInPreview(menu.path)}
-          className={`group flex w-full items-center gap-2.5 px-4 py-2 text-sm transition-colors ${
-            isInPreview ? "text-sky-200 hover:bg-slate-800" : "text-slate-200 hover:bg-slate-800"
+          className={`${MENU_ITEM_BASE_CLASS} hover:bg-slate-800 ${
+            isInPreview ? "text-sky-200" : "text-slate-200"
           }`}
         >
           <MenuItemIcon
@@ -247,7 +245,7 @@ export default function FileContextMenu({
         disabled={isDeleteRefused}
         title={isDeleteRefused ? "A project needs at least one file" : undefined}
         onClick={() => onDelete(menu.kind, menu.path)}
-        className="group flex w-full items-center gap-2.5 px-4 py-2 text-sm text-rose-200 transition-colors hover:bg-rose-500/10 disabled:cursor-not-allowed disabled:text-slate-500 disabled:hover:bg-transparent"
+        className={`${MENU_ITEM_BASE_CLASS} text-rose-200 hover:bg-rose-500/10 disabled:cursor-not-allowed disabled:text-slate-500 disabled:hover:bg-transparent`}
       >
         <MenuItemIcon
           icon={Trash}

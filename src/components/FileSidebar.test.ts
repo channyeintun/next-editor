@@ -60,6 +60,36 @@ describe("getViewportClampedContextMenuPlacement", () => {
     expect(placement.maxHeight).toBe(784);
   });
 
+  it("fits above the recording bar even when the viewport extends below the file list", () => {
+    const placement = getViewportClampedContextMenuPlacement({
+      anchorX: 120,
+      anchorY: 770,
+      menuWidth: 224,
+      menuHeight: 304,
+      viewportWidth: 1440,
+      viewportHeight: 900,
+      verticalBounds: { top: 81, bottom: 860 },
+    });
+
+    expect(placement.top + 304).toBe(852);
+    expect(placement.maxHeight).toBe(763);
+  });
+
+  it("fits a tall menu into the visible portion of a short file list", () => {
+    const placement = getViewportClampedContextMenuPlacement({
+      anchorX: 120,
+      anchorY: 160,
+      menuWidth: 224,
+      menuHeight: 304,
+      viewportWidth: 840,
+      viewportHeight: 340,
+      verticalBounds: { top: 81, bottom: 380 },
+    });
+
+    expect(placement.top).toBe(89);
+    expect(placement.maxHeight).toBe(243);
+  });
+
   it("keeps a menu opened near the right edge fully inside the viewport", () => {
     const placement = getViewportClampedContextMenuPlacement({
       anchorX: 980,

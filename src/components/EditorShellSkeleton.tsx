@@ -12,6 +12,7 @@ import {
   Upload,
   Users,
 } from "lucide-react";
+import { NEXT_EDITOR_SURFACE_COLOR } from "../monaco/theme";
 import { DEFAULT_FILE_SIDEBAR_WIDTH, readStoredFileSidebarCollapsed } from "../utils/sidebarLayout";
 
 // Structural stand-in for the editor chrome (header, file sidebar, code surface,
@@ -136,7 +137,10 @@ export default function EditorShellSkeleton({
         )}
 
         <div className="flex min-w-0 flex-1 flex-col gap-2 overflow-hidden">
-          <div className="min-h-0 flex-1 rounded-t-md bg-[#181d24]" />
+          <div
+            className="min-h-0 flex-1 rounded-t-md"
+            style={{ backgroundColor: NEXT_EDITOR_SURFACE_COLOR }}
+          />
         </div>
       </div>
 

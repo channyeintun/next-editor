@@ -1,6 +1,7 @@
 import { Download, FileBox, RefreshCw } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useOptionalCollaboration } from "../contexts/CollaborationContext";
+import { NEXT_EDITOR_SURFACE_COLOR } from "../monaco/theme";
 import {
   isLegacyWorkspaceBinaryFile,
   isWorkspaceAssetFile,
@@ -168,11 +169,14 @@ const BinaryFilePreview: React.FC<BinaryFilePreviewProps> = ({ file }) => {
           : "";
 
   return (
-    <div className="flex h-full flex-col items-center justify-center gap-5 overflow-auto bg-[#11141c] p-8 text-slate-300">
+    <div
+      className="flex h-full flex-col items-center justify-center-safe gap-5 overflow-auto p-8 text-slate-300"
+      style={{ backgroundColor: NEXT_EDITOR_SURFACE_COLOR }}
+    >
       <p role="status" className="sr-only">
         {retryMessage}
       </p>
-      <div className="flex max-h-[60%] max-w-full items-center justify-center">
+      <div className="flex max-w-full shrink-0 items-center justify-center has-[img,video]:max-h-[60%]">
         {isAwaitingSharedAsset ? (
           <div className="flex size-28 items-center justify-center rounded-2xl border border-amber-700/50 bg-amber-950/20">
             <FileBox size={44} aria-hidden="true" className="text-amber-500" />

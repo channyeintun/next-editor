@@ -709,6 +709,7 @@ function FileSidebarPanel() {
 
         <FileContextMenu
           menu={contextMenu}
+          scrollContainerRef={sidebarScrollContainerRef}
           canOpenInPreview={canOpenContextFileInPreview}
           isInPreview={isContextFileInPreview}
           isDeleteRefused={isDeleteRefused}

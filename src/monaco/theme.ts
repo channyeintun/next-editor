@@ -2,13 +2,14 @@ import type { Monaco } from "./runtime";
 import { EDITOR_FONT_FAMILY, EDITOR_FONT_SIZE, EDITOR_LINE_HEIGHT } from "./editorFont";
 
 export const NEXT_EDITOR_MONACO_THEME = "next-editor-dark";
+export const NEXT_EDITOR_SURFACE_COLOR = "#181d24";
 
 export function defineNextEditorTheme(monaco: Monaco) {
   monaco.editor.defineTheme(NEXT_EDITOR_MONACO_THEME, {
     base: "vs-dark",
     inherit: false,
     rules: [
-      { token: "", foreground: "D4D4D4", background: "181d24" },
+      { token: "", foreground: "D4D4D4", background: NEXT_EDITOR_SURFACE_COLOR.slice(1) },
       { token: "invalid", foreground: "D4D4D4" },
       { token: "emphasis", fontStyle: "italic" },
       { token: "strong", fontStyle: "bold" },
@@ -122,8 +123,8 @@ export function defineNextEditorTheme(monaco: Monaco) {
     ],
     colors: {
       foreground: "#D4D4D4",
-      "editor.background": "#181d24",
-      "editorGutter.background": "#181d24",
+      "editor.background": NEXT_EDITOR_SURFACE_COLOR,
+      "editorGutter.background": NEXT_EDITOR_SURFACE_COLOR,
       "editor.selectionBackground": "#30455f",
       "editor.wordHighlightBackground": "#30455f66",
       "editor.wordHighlightStrongBackground": "#3f5f8066",
