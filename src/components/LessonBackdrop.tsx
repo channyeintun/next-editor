@@ -9,6 +9,7 @@ export default function LessonBackdrop({
   return (
     <div
       aria-hidden="true"
+      data-testid="lesson-backdrop"
       className={`${positioning} inset-0 z-90 bg-[#11141c]/55 backdrop-blur-md motion-safe:animate-[fade-in_200ms_ease-out]`}
       onClick={onClose}
     />

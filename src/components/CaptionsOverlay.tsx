@@ -37,7 +37,7 @@ const CaptionsOverlay: React.FC = () => {
   const isRtl = RTL_LANGUAGES.has(activeTrack.language.split("-")[0]);
 
   return (
-    <div className="absolute bottom-32 z-101 flex justify-center pointer-events-none px-4 inset-x-0 group-has-[.slide-preview]/surface:bottom-[5%]">
+    <div className="absolute bottom-32 z-101 flex justify-center pointer-events-none px-4 inset-x-0 group-has-[.lesson-media]/surface:bottom-[5%]">
       <div
         // So screen readers voice, and the browser picks fonts for, the captions' language.
         lang={activeTrack.language || undefined}

@@ -70,11 +70,14 @@ describe("ScreenClipPlayback", () => {
     const toggle = screen.getByRole("button", { name: "Maximize screen clip" });
     const originalVideo = video();
     expect(screen.queryByRole("heading", { name: "Screen clip" })).toBeNull();
+    expect(toggle.parentElement).toHaveClass("bottom-full");
     fireEvent.click(toggle);
     expect(toggle).toHaveAttribute("aria-pressed", "true");
     expect(dialog()).toHaveAttribute("data-maximized", "true");
+    expect(toggle.parentElement).not.toHaveClass("bottom-full");
     fireEvent.click(toggle);
     expect(dialog()).not.toHaveAttribute("data-maximized");
+    expect(toggle.parentElement).toHaveClass("bottom-full");
     fireEvent.doubleClick(dialog()!);
     expect(dialog()).toHaveAttribute("data-maximized", "true");
     expect(video()).toBe(originalVideo);
@@ -94,6 +97,7 @@ describe("ScreenClipPlayback", () => {
     Object.defineProperty(video(), "videoHeight", { configurable: true, value: 1180 });
     fireEvent.loadedMetadata(video());
 
+    expect(video()).toHaveClass("object-contain");
     expect(dialog()?.style.aspectRatio).toBe("820 / 1180");
     expect(dialog()?.style.width).toContain("100cqw");
     expect(dialog()?.style.width).toContain("69.4915cqh");
@@ -121,7 +125,7 @@ describe("ScreenClipPlayback", () => {
     expect(dialog()).toBeNull();
     view.rerender(<Player time={4200} />);
     expect(video().src).toBe(clips[1].url);
-    fireEvent.click(screen.getByTestId("screen-clip-backdrop"));
+    fireEvent.click(screen.getByTestId("lesson-backdrop"));
     expect(dialog()).toBeNull();
     view.rerender(<Player time={3500} />);
     expect(screen.queryByRole("button", { name: "Show screen clip" })).toBeNull();

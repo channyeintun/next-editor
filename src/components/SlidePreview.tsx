@@ -4,6 +4,7 @@ import type { Slide, SlideEvent } from "../types/slides";
 import { useNextEditorMetadata } from "../hooks/useNextEditorContext";
 import CustomSlideRenderer from "./CustomSlideRenderer";
 import LessonBackdrop from "./LessonBackdrop";
+import { lessonMediaLayout } from "./lessonMediaLayout";
 import LessonPanelButton from "./LessonPanelButton";
 import { useOptionalCollaboration } from "../contexts/CollaborationContext";
 import { IFRAME_INTERACTION_MESSAGE_TYPE } from "../core/src/utils/iframeInteractionProtocol";
@@ -18,12 +19,7 @@ interface SlidePreviewProps {
   positioning?: "fixed" | "absolute";
 }
 
-// The wrapper's content box excludes the row above the artwork. Size the 16:9
-// frame against that box (including in short embeds), not the whole viewport.
-const SLIDE_WRAPPER =
-  "slide-preview pointer-events-none inset-0 z-100 @container-size flex items-center justify-center pt-10 pb-2";
-const SLIDE_FRAME =
-  "pointer-events-auto relative aspect-video max-h-full w-[min(96%,80rem,calc(100cqh*16/9))] bg-slate-900";
+const SLIDE_LAYOUT = lessonMediaLayout();
 
 /** Controls that move with the arrow keys themselves: a field's caret, a slider's value. */
 const OWN_ARROW_TARGETS = "input, textarea, [role='slider']";
@@ -227,12 +223,13 @@ function SlidePreview({
     return (
       <>
         <LessonBackdrop positioning={positioning} onClose={handleClose} />
-        <div className={`${positioning} ${SLIDE_WRAPPER}`}>
+        <div className={`${positioning} ${SLIDE_LAYOUT.wrapper}`}>
           <div
             ref={overlayRef}
             role="region"
             aria-label="Presentation slides"
-            className={`${SLIDE_FRAME} flex items-center justify-center text-slate-300`}
+            style={SLIDE_LAYOUT.style}
+            className={`${SLIDE_LAYOUT.frame} flex items-center justify-center text-slate-300`}
           >
             <div className="flex flex-col items-center gap-3 text-sm" role="status">
               <p>{loading ? "Loading shared slide…" : "Shared slide unavailable"}</p>
@@ -269,16 +266,17 @@ function SlidePreview({
       <LessonBackdrop positioning={positioning} onClose={handleClose} />
 
       {/* A labelled, non-modal region: [role=dialog] would switch off the player's keys. */}
-      <div className={`${positioning} ${SLIDE_WRAPPER}`}>
+      <div className={`${positioning} ${SLIDE_LAYOUT.wrapper}`}>
         <div
           ref={overlayRef}
           role="region"
           aria-label="Presentation slides"
-          className={SLIDE_FRAME}
+          style={SLIDE_LAYOUT.style}
+          className={SLIDE_LAYOUT.frame}
           data-cursor-replay-target="slide-preview"
           data-cursor-replay-scale="content"
         >
-          <div className="absolute right-0 bottom-full flex h-10 items-center gap-1">
+          <div className={SLIDE_LAYOUT.controls}>
             {isNavigationEnabled && (
               <LessonPanelButton
                 onClick={goToPrevSlide}

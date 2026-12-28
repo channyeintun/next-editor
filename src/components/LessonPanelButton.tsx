@@ -1,7 +1,7 @@
 import type { ComponentProps } from "react";
 import HoverRing from "./hoverRing/HoverRing";
 
-/** Floating window controls shared by slides and the whiteboard. */
+/** Floating window controls shared by lesson overlays. */
 export default function LessonPanelButton({ children, ...props }: ComponentProps<"button">) {
   return (
     <button
