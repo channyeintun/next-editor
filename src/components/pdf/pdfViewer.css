@@ -33,17 +33,8 @@
   }
   .pdf-toolbar {
     position: absolute;
-    top: 0.1875rem;
+    top: 0.5rem;
     left: 50%;
     transform: translateX(-50%);
-    background: transparent;
-    border-color: transparent;
-    box-shadow: none;
-  }
-  .pdf-stage {
-    padding-bottom: 0.625rem;
-  }
-  .pdf-sheet {
-    top: 0.625rem;
   }
 }

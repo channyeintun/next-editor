@@ -38,6 +38,8 @@ import { useCaptionFileImport } from "./mediaControls/useCaptionFileImport";
 import CaptionStatus from "./mediaControls/CaptionStatus";
 import MenuRowIcon from "./mediaControls/MenuRowIcon";
 import PlaybackSpeedVolume from "./mediaControls/PlaybackSpeedVolume";
+import MuteButton from "./mediaControls/MuteButton";
+import { BAR_CLASS, BAR_PADDING, BAR_ROW, recordingOptionClass } from "./mediaControls/barClasses";
 import PlayIcon from "./icon/Play";
 import PauseIcon from "./icon/Pause";
 import ProgressBar, { LIVE_PROGRESS_VARIABLE } from "./ProgressBar";
@@ -139,7 +141,7 @@ const PlaybackProgress = ({
     <div
       ref={liveProgressRef}
       className={`flex items-center pointer-events-auto ${
-        large ? "flex-1 max-w-[75%] ml-1 mr-auto" : "flex-1 mx-1"
+        large ? "flex-1 max-w-[75%] ml-1 mr-auto" : "flex-1 mr-2 @max-[25rem]/player:mr-1"
       }`}
     >
       <ProgressBar
@@ -151,54 +153,43 @@ const PlaybackProgress = ({
         onSeek={onSeek}
         chapters={chapters}
         screenClips={screenClips}
-        height={large ? "10px" : "2px"}
+        height={large ? "10px" : "3px"}
         hoverHeight={large ? "14px" : "6px"}
-        backgroundColor="#475569"
+        backgroundColor={large ? "#475569" : "#2b313d"}
         // The large bar is as tall as its thumb, so the fill's edge alone shows the position:
         // blue-300 keeps that edge at 4.2:1 against the track.
-        progressColor={large ? "#93c5fd" : "#3b82f6"}
+        progressColor={large ? "#93c5fd" : "var(--color-player-blue)"}
         className="w-full"
       />
     </div>
   );
 };
 
-const PlaybackTimer = ({
-  isRecording,
-  isRecordingPaused,
-  currentRecording,
-  progressDuration,
-  large = false,
-}: {
-  isRecording: boolean;
-  isRecordingPaused: boolean;
-  currentRecording: Recording | null;
-  progressDuration: number;
-  large?: boolean;
-}) => {
-  // The timer shows whole seconds, so it re-renders once a second rather than every tick.
-  const playbackSeconds = useLiveTimeValue((currentTime) =>
-    Math.floor(
-      (currentRecording ? Math.max(0, progressDuration - currentTime) : currentTime) / 1000,
-    ),
+function PlaybackTimer({ duration, large }: { duration: number; large: boolean }) {
+  // Only re-render when the displayed second changes.
+  const remaining = useLiveTimeValue((time) => Math.floor(Math.max(0, duration - time) / 1000));
+  return (
+    <span className={`shrink-0 text-slate-300 tabular-nums ${large ? "text-4xl" : "text-xs"}`}>
+      -{formatPlaybackTime(remaining * 1000)}
+    </span>
   );
-  // The take's recorded time, which stands still while it is paused.
-  const recordingTime = useRecordingElapsedMs();
-  const displayTime = isRecording ? recordingTime : playbackSeconds * 1000;
+}
 
+function RecordingTimer({ paused, large }: { paused: boolean; large: boolean }) {
+  const recordingTime = useRecordingElapsedMs();
   return (
     <span
       className={`inline-flex items-center gap-2 text-slate-300 font-mono pointer-events-auto ${large ? "text-4xl" : "text-sm"}`}
     >
-      {isRecording && isRecordingPaused ? (
+      {paused && (
         <span className="rounded-full bg-amber-500/15 px-2 py-0.5 font-sans text-[11px] font-semibold uppercase tracking-wide text-amber-300">
           Paused
         </span>
-      ) : null}
-      {isRecording ? formatPlaybackTime(displayTime) : `-${formatPlaybackTime(displayTime)}`}
+      )}
+      {formatPlaybackTime(recordingTime)}
     </span>
   );
-};
+}
 
 const MediaControls: React.FC<MediaControlsProps> = ({
   recordMode = true,
@@ -400,12 +391,13 @@ const MediaControls: React.FC<MediaControlsProps> = ({
   const activeCaptionTrack = selectCaptionTrack(captionTracks, captionPreference);
 
   // Size tokens — scale the controls up for small embeds when `large` is set.
-  const containerPadding = large ? "px-10 py-8" : "px-4 py-1";
-  const containerHeight = large ? "" : "max-h-10";
-  const rowSizing = large ? "gap-8 min-h-20" : "gap-3 min-h-8";
+  const containerPadding = large ? "px-10 py-8" : BAR_PADDING;
+  const rowClass = large ? "flex w-full items-center gap-8 min-h-20" : BAR_ROW;
   // A box with room round the icon, for the hover ring to trace.
-  const controlButtonClass = large ? "size-[72px] rounded-xl" : "size-7 rounded-md";
-  const transportIconSize = large ? 72 : 24;
+  const controlButtonClass = large
+    ? "size-[72px] rounded-xl"
+    : "size-7 shrink-0 rounded-sm @max-[25rem]/player:size-6";
+  const transportIconSize = large ? 72 : 28;
   // A line glyph between filled Play and Pause: a little smaller and heavier, to weigh the same.
   const replayIconSize = large ? 60 : 20;
   const controlIconSize = large ? 52 : 16;
@@ -418,7 +410,7 @@ const MediaControls: React.FC<MediaControlsProps> = ({
 
   return (
     <div
-      className={`${positioning} bottom-0 left-0 z-101 w-full border-t border-[#0f131a] bg-[#11141c] ${containerPadding} ${containerHeight} pointer-events-none`}
+      className={`${positioning} bottom-0 left-0 z-101 ${BAR_CLASS} ${containerPadding} pointer-events-none`}
     >
       {/* Caption file picker — kept outside the record-only controls so "Import captions…"
           works once a recording is loaded (when the audio-source row is no longer rendered).
@@ -445,7 +437,7 @@ const MediaControls: React.FC<MediaControlsProps> = ({
           />
         </Suspense>
       ) : null}
-      <div className={`flex items-center w-full ${rowSizing}`}>
+      <div className={rowClass}>
         {effectiveRecordMode && (
           <RecordButton
             isRecording={isRecording}
@@ -469,25 +461,19 @@ const MediaControls: React.FC<MediaControlsProps> = ({
         ) : null}
 
         {showAudioSourceControls ? (
-          <div className="flex min-w-0 items-center gap-2 pointer-events-auto">
-            <div className="inline-flex h-7 overflow-hidden rounded-full border border-slate-700 bg-slate-900/90 p-0.5 text-xs font-semibold text-slate-400 shadow-sm">
+          <div className="flex min-w-0 items-center gap-1 pointer-events-auto">
+            <div className="inline-flex gap-1">
               <button
                 data-tour="mic"
                 type="button"
                 onClick={handleSelectMicrophoneAudio}
                 aria-pressed={recordingAudioSource === "microphone"}
                 title="Use microphone"
-                className={`inline-flex items-center gap-1.5 rounded-full px-2.5 transition-colors ${
-                  recordingAudioSource === "microphone"
-                    ? "bg-slate-100 text-slate-950"
-                    : "hover:bg-slate-800 hover:text-white"
-                }`}
+                className={recordingOptionClass(recordingAudioSource === "microphone")}
               >
                 <Mic size={14} aria-hidden="true" />
                 <span className="hidden sm:inline">Mic</span>
-                {/* Inside each option, which touch in the track; not on the chosen one, whose
-                    light fill would hide it. */}
-                {recordingAudioSource === "microphone" ? null : <HoverRing gap={0} />}
+                <HoverRing />
               </button>
               <button
                 data-tour="audio-file"
@@ -495,21 +481,17 @@ const MediaControls: React.FC<MediaControlsProps> = ({
                 onClick={handleSelectExternalAudio}
                 aria-pressed={recordingAudioSource === "external"}
                 title="Use audio file"
-                className={`inline-flex items-center gap-1.5 rounded-full px-2.5 transition-colors ${
-                  recordingAudioSource === "external"
-                    ? "bg-pinata-cyan text-slate-950"
-                    : "hover:bg-slate-800 hover:text-white"
-                }`}
+                className={recordingOptionClass(recordingAudioSource === "external")}
               >
                 <FileMusic size={14} aria-hidden="true" />
                 <span className="hidden sm:inline">File</span>
-                {recordingAudioSource === "external" ? null : <HoverRing gap={0} />}
+                <HoverRing />
               </button>
             </div>
             {recordingAudioSource === "microphone" ? <MicrophoneCheck /> : null}
             {isVoiceJoined ? (
               <span
-                className="hidden items-center rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-[11px] font-medium text-amber-200 shadow-sm sm:inline-flex"
+                className="hidden items-center rounded-sm bg-amber-500/10 px-2 py-1 text-[11px] font-medium text-amber-200 sm:inline-flex"
                 title="Remote collaborators' voice plays in this tab, so tab audio is excluded from recordings while voice chat is active. Your microphone narration is still recorded."
               >
                 Tab audio off while in voice chat
@@ -517,7 +499,7 @@ const MediaControls: React.FC<MediaControlsProps> = ({
             ) : null}
             {recordingAudioSource === "external" && selectedAudioFile ? (
               <div
-                className="hidden max-w-48 items-center gap-1.5 rounded-full border border-slate-700 bg-slate-900/90 px-2.5 py-1 text-xs font-medium text-slate-300 shadow-sm sm:inline-flex"
+                className="hidden max-w-48 items-center gap-1.5 px-2 py-1 text-xs font-medium text-slate-300 sm:inline-flex"
                 title={selectedAudioFile.name}
               >
                 <span className="truncate">{selectedAudioFile.name}</span>
@@ -525,8 +507,7 @@ const MediaControls: React.FC<MediaControlsProps> = ({
                   type="button"
                   onClick={handleClearSelectedAudio}
                   aria-label="Clear selected audio file"
-                  // Room for the ring, reaching into the pill's padding so its height stays.
-                  className="-my-1 -mr-1 shrink-0 rounded-full p-1 text-slate-500 transition-colors hover:text-white"
+                  className="-my-1 -mr-1 shrink-0 rounded-sm p-1 text-slate-400 transition-colors hover:text-white"
                 >
                   <X size={14} aria-hidden="true" />
                   <HoverRing />
@@ -578,17 +559,12 @@ const MediaControls: React.FC<MediaControlsProps> = ({
               type="button"
               onClick={handlePlayPause}
               aria-label={isPlaying ? "Pause" : hasEnded ? "Replay" : "Play"}
-              className={`flex items-center justify-center transition-colors cursor-pointer pointer-events-auto ${controlButtonClass}`}
+              className={`flex items-center justify-center text-player-blue transition-colors hover:text-blue-400 pointer-events-auto ${controlButtonClass}`}
             >
               {isPlaying ? (
                 <PauseIcon size={transportIconSize} />
               ) : hasEnded ? (
-                <RotateCcw
-                  size={replayIconSize}
-                  strokeWidth={2.25}
-                  className="text-white"
-                  aria-hidden="true"
-                />
+                <RotateCcw size={replayIconSize} strokeWidth={2.25} aria-hidden="true" />
               ) : (
                 <PlayIcon size={transportIconSize} />
               )}
@@ -602,6 +578,8 @@ const MediaControls: React.FC<MediaControlsProps> = ({
               screenClips={currentRecording.screenClips}
               large={large}
             />
+
+            <PlaybackTimer duration={progressDuration} large={large} />
 
             <ChaptersMenu
               recording={currentRecording}
@@ -651,13 +629,18 @@ const MediaControls: React.FC<MediaControlsProps> = ({
               </button>
             ) : null}
 
+            <MuteButton
+              onClick={playerShortcuts.toggleMute}
+              iconSize={controlIconSize}
+              className={controlButtonClass}
+            />
+
             {hasCaptionTracks ? (
               <CaptionsMenuButton
                 tracks={captionTracks}
                 menuOpen={showCaptionMenu}
                 setMenuOpen={setShowCaptionMenu}
-                iconSize={controlIconSize}
-                className={controlButtonClass}
+                large={large}
               />
             ) : null}
 
@@ -687,7 +670,7 @@ const MediaControls: React.FC<MediaControlsProps> = ({
                 aria-label="Settings"
                 aria-expanded={showSettings}
                 title="Settings"
-                className={`flex items-center justify-center text-slate-300 transition-colors cursor-pointer hover:text-white ${controlButtonClass}`}
+                className={`flex items-center justify-center text-slate-400 transition-colors hover:text-white ${controlButtonClass}`}
               >
                 <Settings size={controlIconSize} aria-hidden="true" />
                 <HoverRing />
@@ -763,16 +746,11 @@ const MediaControls: React.FC<MediaControlsProps> = ({
           </>
         )}
 
-        {isRecording ? <RecordingMicrophoneLevel /> : null}
-
-        {(isRecording || currentRecording) && (
-          <PlaybackTimer
-            isRecording={isRecording}
-            isRecordingPaused={isRecordingPaused}
-            currentRecording={currentRecording}
-            progressDuration={progressDuration}
-            large={large}
-          />
+        {isRecording && (
+          <>
+            <RecordingMicrophoneLevel />
+            <RecordingTimer paused={isRecordingPaused} large={large} />
+          </>
         )}
       </div>
     </div>

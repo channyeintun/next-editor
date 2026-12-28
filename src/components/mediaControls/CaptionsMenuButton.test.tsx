@@ -17,15 +17,7 @@ function Player({ tracks }: { tracks: readonly CaptionTrack[] }) {
   seen.enabled = captions.enabled;
   seen.trackId = captions.trackId;
   seen.language = captions.language;
-  return (
-    <CaptionsMenuButton
-      tracks={tracks}
-      menuOpen={menuOpen}
-      setMenuOpen={setMenuOpen}
-      iconSize={16}
-      className="w-6"
-    />
-  );
+  return <CaptionsMenuButton tracks={tracks} menuOpen={menuOpen} setMenuOpen={setMenuOpen} />;
 }
 
 const renderPlayer = (tracks: readonly CaptionTrack[]) =>
@@ -49,17 +41,14 @@ describe("CaptionsMenuButton", () => {
     // One name in both states: aria-pressed says whether captions are on.
     const button = screen.getByRole("button", { name: "Captions", pressed: false });
     expect(button).not.toHaveAttribute("aria-haspopup");
-    expect(button).toHaveClass("text-slate-500", "w-6");
-    // Off shows a struck-through icon, not only a dimmer one.
-    expect(button.querySelector(".lucide-captions-off")).not.toBeNull();
+    expect(button).toHaveAccessibleDescription("English");
+    expect(screen.getByText("CC")).toHaveClass("line-through");
 
     fireEvent.click(button);
     expect(seen.enabled).toBe(true);
     expect(button).toHaveAccessibleName("Captions");
     expect(button).toHaveAttribute("aria-pressed", "true");
-    expect(button).toHaveClass("text-white");
-    expect(button.querySelector(".lucide-captions-off")).toBeNull();
-    expect(button.querySelector(".lucide-captions")).not.toBeNull();
+    expect(screen.getByText("CC")).not.toHaveClass("line-through");
     expect(screen.queryByRole("menu")).not.toBeInTheDocument();
   });
 
@@ -82,6 +71,8 @@ describe("CaptionsMenuButton", () => {
     frenchItem.focus();
     fireEvent.click(frenchItem);
     expect(seen).toEqual({ enabled: true, trackId: "fr", language: "fr" });
+    expect(button).toHaveTextContent("French");
+    expect(button).toHaveAccessibleDescription("French");
     expect(screen.queryByRole("menu")).not.toBeInTheDocument();
     // The chosen item went with the menu; focus is back on the button, not the page.
     expect(button).toHaveFocus();

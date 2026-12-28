@@ -24,7 +24,7 @@ function Control({
     <button
       type="button"
       title={title ?? props["aria-label"]}
-      className={`inline-flex shrink-0 touch-manipulation items-center justify-center gap-2 rounded-lg text-xs font-medium text-slate-300 transition-colors enabled:hover:bg-white/10 enabled:hover:text-white disabled:opacity-30 ${className}`}
+      className={`inline-flex shrink-0 touch-manipulation items-center justify-center gap-2 rounded-sm text-xs font-medium text-slate-300 transition-colors enabled:hover:bg-white/10 enabled:hover:text-white disabled:opacity-30 ${className}`}
       {...props}
     >
       {children}
@@ -57,7 +57,7 @@ export function PdfHeader({
   close: () => void;
 }) {
   return (
-    <header className="pdf-header flex shrink-0 items-center gap-1 border-b border-white/10 bg-[#191c25] p-2 @lg:gap-2 @lg:px-4 @lg:py-3">
+    <header className="pdf-header flex shrink-0 items-center gap-1 py-2 @lg:gap-2 @lg:px-2">
       <svg aria-hidden="true" className="mx-1 shrink-0" width="30" height="36" viewBox="0 0 30 36">
         <path fill="#ff7474" d="M1 5a4 4 0 0 1 4-4h14l10 10v20a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4Z" />
         <path fill="#ffb9b9" d="M19 1v7a3 3 0 0 0 3 3h7Z" />
@@ -87,7 +87,7 @@ export function PdfHeader({
       <Control
         aria-label="Download PDF"
         onClick={() => download(source)}
-        className="size-9 @lg:w-auto @lg:border @lg:border-white/10 @lg:bg-white/6 @lg:px-3"
+        className="size-9 @lg:w-auto @lg:px-3"
       >
         <Download size={16} aria-hidden="true" />
         <span className="hidden @lg:inline">Download</span>
@@ -131,7 +131,7 @@ export function PdfToolbar({
     <div
       role="group"
       aria-label="PDF controls"
-      className="pdf-toolbar flex shrink-0 items-center self-center rounded-2xl border border-white/12 bg-[#191c25] p-1 text-[13px] tabular-nums shadow-[0_6px_18px_-6px_rgba(0,0,0,0.55)] @md:gap-1 @md:px-2"
+      className="pdf-toolbar flex shrink-0 items-center self-center text-[13px] tabular-nums @md:gap-1 @md:px-2"
     >
       <Control
         aria-label="Previous page"
@@ -147,7 +147,7 @@ export function PdfToolbar({
         type="number"
         inputMode="numeric"
         autoComplete="off"
-        className="h-7 w-10 rounded-md border border-white/12 bg-black/25 text-center font-medium text-white [appearance:textfield] focus:border-indigo-400 @md:w-12 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+        className="h-7 w-10 rounded-sm bg-white/10 text-center font-medium text-white [appearance:textfield] @md:w-12 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
         name="page"
         min={1}
         max={total}

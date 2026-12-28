@@ -91,10 +91,10 @@ export default function ScreenClipButton({
         onClick={() => void handleClick()}
         aria-label={label}
         title={hint}
-        className={`inline-flex h-7 items-center gap-1.5 rounded-full border px-2.5 text-xs font-semibold transition-colors disabled:opacity-50 ${
+        className={`inline-flex h-7 items-center gap-1.5 rounded-sm px-2 text-xs font-semibold transition-colors disabled:opacity-50 ${
           active
-            ? "border-rose-400/60 bg-rose-500/15 text-rose-200 hover:bg-rose-500/25"
-            : "border-slate-700 bg-slate-900/90 text-slate-200 hover:bg-slate-800 hover:text-white"
+            ? "bg-rose-500/15 text-rose-200 hover:bg-rose-500/25"
+            : "text-slate-300 hover:bg-white/5 hover:text-white"
         }`}
       >
         <Icon

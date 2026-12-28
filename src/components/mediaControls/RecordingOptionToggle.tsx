@@ -1,10 +1,8 @@
 import type { LucideIcon } from "lucide-react";
 import HoverRing from "../hoverRing/HoverRing";
+import { recordingOptionClass } from "./barClasses";
 
-/**
- * A pill beside the audio source that switches something else the next take records, such as
- * the camera or the screen, on or off.
- */
+/** Switch the camera or screen on or off for the next take. */
 const RecordingOptionToggle = ({
   tour,
   label,
@@ -32,11 +30,7 @@ const RecordingOptionToggle = ({
       // The name stays the label when narrow screens hide it; the title describes the state.
       aria-label={label}
       title={on ? title.on : title.off}
-      className={`inline-flex h-7 items-center gap-1.5 rounded-full border px-2.5 text-xs font-semibold shadow-sm transition-colors ${
-        on
-          ? "border-pinata-cyan bg-pinata-cyan text-slate-950"
-          : "border-slate-700 bg-slate-900/90 text-slate-400 hover:bg-slate-800 hover:text-white"
-      }`}
+      className={recordingOptionClass(on)}
     >
       {on ? <OnIcon size={14} aria-hidden="true" /> : <OffIcon size={14} aria-hidden="true" />}
       <span className="hidden sm:inline">{label}</span>

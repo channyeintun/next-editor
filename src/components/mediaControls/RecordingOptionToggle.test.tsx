@@ -25,7 +25,7 @@ describe("RecordingOptionToggle", () => {
     expect(button).toHaveAttribute("aria-pressed", "true");
     expect(button).toHaveAttribute("title", "Record camera");
     expect(button).toHaveAttribute("data-tour", "camera");
-    expect(button).toHaveClass("border-pinata-cyan", "bg-pinata-cyan", "text-slate-950");
+    expect(button).toHaveClass("bg-[#29354b]", "text-sky-300");
     expect(button.querySelector(".lucide-video")).not.toBeNull();
     expect(button.querySelector(".lucide-video-off")).toBeNull();
   });
@@ -35,7 +35,7 @@ describe("RecordingOptionToggle", () => {
 
     expect(button).toHaveAttribute("aria-pressed", "false");
     expect(button).toHaveAttribute("title", "Do not record camera");
-    expect(button).toHaveClass("border-slate-700", "text-slate-400");
+    expect(button).toHaveClass("text-slate-400");
     expect(button.querySelector(".lucide-video-off")).not.toBeNull();
   });
 

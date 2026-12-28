@@ -16,6 +16,7 @@
 @theme {
   --font-brand: "Space Grotesk", system-ui, sans-serif;
 
+  --color-player-blue: #3b82f6;
   --color-pinata-purple: #6d57ff;
   --color-pinata-cyan: #4de5d6;
   --color-pinata-green: #3ace8c;

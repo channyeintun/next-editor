@@ -147,8 +147,7 @@ describe("MediaControls", () => {
     await Promise.all([import("../captions/parseCaptions"), import("./RecordingEditPanel")]);
   });
 
-  // The bar renders neither value (PlaybackSpeedVolume, inside Settings, does), so a drag
-  // of either control must not re-render the whole bar on every input event.
+  // Outside Settings only the muted state matters, not each step of a slider drag.
   it("does not re-render when the speed or volume changes", async () => {
     await renderPlayer();
     const { speed, volume } = playbackSettingsStore.getSnapshot().context;
@@ -176,9 +175,31 @@ describe("MediaControls", () => {
     expect(playedFill()).toHaveStyle({ backgroundColor: "#93c5fd" });
   });
 
-  it("keeps the default bar's blue, where the thumb stands out above the thin bar", async () => {
+  it("uses the play button's blue on the thin timeline", async () => {
     await renderPlayer();
-    expect(playedFill()).toHaveStyle({ backgroundColor: "#3b82f6" });
+    expect(screen.getByRole("button", { name: "Play" })).toHaveClass("text-player-blue");
+    expect(playedFill()?.style.backgroundColor).toBe("var(--color-player-blue)");
+    expect(screen.getByRole("slider", { name: "Playback progress" })).toHaveStyle({
+      height: "3px",
+      backgroundColor: "#2b313d",
+    });
+  });
+
+  it("shares the previous volume between the speaker button and the M shortcut", async () => {
+    await renderPlayer();
+    const { volume } = playbackSettingsStore.getSnapshot().context;
+    act(() => seen.actions!.setVolume(0.6));
+    fireEvent.click(screen.getByRole("button", { name: "Mute" }));
+    expect(playbackSettingsStore.getSnapshot().context.volume).toBe(0);
+    expect(screen.getByRole("button", { name: "Unmute" })).toBeEnabled();
+
+    fireEvent.keyDown(document.body, { key: "m" });
+    expect(playbackSettingsStore.getSnapshot().context.volume).toBe(0.6);
+    expect(screen.getByRole("button", { name: "Mute" })).toBeEnabled();
+    fireEvent.keyDown(document.body, { key: "m" });
+    fireEvent.click(screen.getByRole("button", { name: "Unmute" }));
+    expect(playbackSettingsStore.getSnapshot().context.volume).toBe(0.6);
+    playbackSettingsStore.trigger.setVolume({ volume });
   });
 
   it("shows the time left in slate-300, 12.4:1 on the bar (slate-400 was 6.9997:1)", async () => {

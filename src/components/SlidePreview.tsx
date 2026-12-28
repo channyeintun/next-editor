@@ -3,8 +3,8 @@ import { ChevronLeft, ChevronRight, Minimize2, RefreshCw, X } from "lucide-react
 import type { Slide, SlideEvent } from "../types/slides";
 import { useNextEditorMetadata } from "../hooks/useNextEditorContext";
 import CustomSlideRenderer from "./CustomSlideRenderer";
+import LessonBackdrop from "./LessonBackdrop";
 import LessonPanelButton from "./LessonPanelButton";
-import HoverRing from "./hoverRing/HoverRing";
 import { useOptionalCollaboration } from "../contexts/CollaborationContext";
 import { IFRAME_INTERACTION_MESSAGE_TYPE } from "../core/src/utils/iframeInteractionProtocol";
 
@@ -15,8 +15,15 @@ interface SlidePreviewProps {
   onClose?: () => void;
   isOpen: boolean;
   verticalIndex?: number;
-  positioning?: "fixed" | "relative" | "absolute" | "sticky";
+  positioning?: "fixed" | "absolute";
 }
+
+// The wrapper's content box excludes the row above the artwork. Size the 16:9
+// frame against that box (including in short embeds), not the whole viewport.
+const SLIDE_WRAPPER =
+  "slide-preview pointer-events-none inset-0 z-100 @container-size flex items-center justify-center pt-10 pb-2";
+const SLIDE_FRAME =
+  "pointer-events-auto relative aspect-video max-h-full w-[min(96%,80rem,calc(100cqh*16/9))] bg-slate-900";
 
 /** Controls that move with the arrow keys themselves: a field's caret, a slider's value. */
 const OWN_ARROW_TARGETS = "input, textarea, [role='slider']";
@@ -219,13 +226,13 @@ function SlidePreview({
     const loading = Boolean(collaboration?.provider && collaboration.isTeachingLoading);
     return (
       <>
-        <div className={`${positioning} inset-0 z-90 bg-[#0b0d12]/90`} onClick={handleClose} />
-        <div className={`${positioning} pointer-events-none inset-0 z-100 @container-size`}>
+        <LessonBackdrop positioning={positioning} onClose={handleClose} />
+        <div className={`${positioning} ${SLIDE_WRAPPER}`}>
           <div
             ref={overlayRef}
             role="region"
             aria-label="Presentation slides"
-            className="pointer-events-auto absolute inset-1/2 flex aspect-video max-h-full w-[min(100%,80rem,calc(100cqh*16/9))] -translate-1/2 items-center justify-center rounded-2xl bg-slate-900 text-slate-300 shadow-2xl"
+            className={`${SLIDE_FRAME} flex items-center justify-center text-slate-300`}
           >
             <div className="flex flex-col items-center gap-3 text-sm" role="status">
               <p>{loading ? "Loading shared slide…" : "Shared slide unavailable"}</p>
@@ -255,38 +262,65 @@ function SlidePreview({
     );
   }
 
-  const isNavigationEnabled = !isPlaying;
+  const isNavigationEnabled = !isPlaying && (slides.length > 1 || stepCountOf(currentSlide) > 0);
 
   return (
     <>
-      <div
-        className={`${positioning} inset-0 z-90 bg-[#0b0d12]/90 opacity-0 animate-[fade-in_0.2s_ease-out_forwards] motion-reduce:animate-none motion-reduce:opacity-100`}
-        onClick={handleClose}
-      />
+      <LessonBackdrop positioning={positioning} onClose={handleClose} />
 
-      {/* A labelled, non-modal region: the media controls and captions stacked above
-          it stay operable, and [role=dialog] would switch off the player's keys.
-          Sized against the overlay wrapper's height (`cqh`) as well as width so a
-          shorter fill container (such as the video export viewport below its header bar)
-          scales the 16:9 frame down instead of clipping its top and bottom. */}
-      <div className={`${positioning} pointer-events-none inset-0 z-100 @container-size`}>
+      {/* A labelled, non-modal region: [role=dialog] would switch off the player's keys. */}
+      <div className={`${positioning} ${SLIDE_WRAPPER}`}>
         <div
           ref={overlayRef}
           role="region"
           aria-label="Presentation slides"
-          className="pointer-events-auto absolute inset-1/2 -translate-1/2 bg-slate-900 rounded-2xl overflow-hidden flex flex-col shadow-2xl transition-shadow aspect-video max-h-full w-[min(100%,80rem,calc(100cqh*16/9))]"
+          className={SLIDE_FRAME}
           data-cursor-replay-target="slide-preview"
           data-cursor-replay-scale="content"
-          onClick={(e) => {
-            e.stopPropagation();
-          }}
         >
+          <div className="absolute right-0 bottom-full flex h-10 items-center gap-1">
+            {isNavigationEnabled && (
+              <LessonPanelButton
+                onClick={goToPrevSlide}
+                disabled={isFirst}
+                aria-label="Previous slide"
+              >
+                <ChevronLeft className="size-5" />
+              </LessonPanelButton>
+            )}
+            <span
+              aria-live={isPlaying ? "off" : "polite"}
+              aria-atomic="true"
+              className="px-1 text-xs font-medium text-slate-300 tabular-nums"
+            >
+              <span className="sr-only">Slide </span>
+              {currentSlideIndex + 1}
+              <span aria-hidden="true"> / </span>
+              <span className="sr-only"> of </span>
+              {slides.length}
+            </span>
+            {isNavigationEnabled && (
+              <LessonPanelButton onClick={goToNextSlide} disabled={isLast} aria-label="Next slide">
+                <ChevronRight className="size-5" />
+              </LessonPanelButton>
+            )}
+            <LessonPanelButton onClick={handleMinimize} aria-label="Minimize slides">
+              <Minimize2 className="size-4.5" />
+            </LessonPanelButton>
+            <LessonPanelButton
+              onClick={handleClose}
+              aria-label="Close slides"
+              data-slides-initial-focus
+            >
+              <X className="size-4.5" />
+            </LessonPanelButton>
+          </div>
           {/* Slide content area */}
           <div
             ref={slideContentRef}
             // The sandboxed slide frames cannot report pointer positions.
             // During a take let the host capture them on the scaled surface.
-            className={`relative w-full flex-1 bg-black${isRecording ? " [&_iframe]:pointer-events-none" : ""}`}
+            className={`relative size-full overflow-hidden bg-black${isRecording ? " [&_iframe]:pointer-events-none" : ""}`}
             data-cursor-replay-target="slide-content"
             data-cursor-replay-scale="content"
             onClick={(e) => e.stopPropagation()}
@@ -296,58 +330,6 @@ function SlidePreview({
               currentSlideIndex={currentSlideIndex}
               currentVerticalIndex={verticalIndex}
             />
-
-            <div className="absolute right-4 top-4 z-10 flex items-center gap-2">
-              <LessonPanelButton onClick={handleMinimize} aria-label="Minimize slides">
-                <Minimize2 className="size-4.5" />
-              </LessonPanelButton>
-              <LessonPanelButton
-                onClick={handleClose}
-                aria-label="Close slides"
-                data-slides-initial-focus
-              >
-                <X className="size-4.5" />
-              </LessonPanelButton>
-            </div>
-
-            {isNavigationEnabled && (slides.length > 1 || stepCountOf(currentSlide) > 0) && (
-              <>
-                <button
-                  type="button"
-                  onClick={goToPrevSlide}
-                  disabled={isFirst}
-                  aria-label="Previous slide"
-                  className="absolute left-4 top-1/2 -translate-y-1/2 flex size-10 items-center justify-center rounded-full bg-black/70 text-white transition-colors hover:bg-black/80 disabled:cursor-not-allowed disabled:opacity-30"
-                >
-                  <ChevronLeft className="size-5" />
-                  <HoverRing />
-                </button>
-                <button
-                  type="button"
-                  onClick={goToNextSlide}
-                  disabled={isLast}
-                  aria-label="Next slide"
-                  className="absolute right-4 top-1/2 -translate-y-1/2 flex size-10 items-center justify-center rounded-full bg-black/70 text-white transition-colors hover:bg-black/80 disabled:cursor-not-allowed disabled:opacity-30"
-                >
-                  <ChevronRight className="size-5" />
-                  <HoverRing />
-                </button>
-              </>
-            )}
-
-            {/* Slide counter. Reads "Slide 3 of 10" when the user moves; silent during
-              playback so it never talks over the narration. */}
-            <div
-              aria-live={isPlaying ? "off" : "polite"}
-              aria-atomic="true"
-              className="absolute bottom-4 right-4 rounded-full bg-black/70 px-3 py-1 text-xs font-medium text-white"
-            >
-              <span className="sr-only">Slide </span>
-              {currentSlideIndex + 1}
-              <span aria-hidden="true"> / </span>
-              <span className="sr-only"> of </span>
-              {slides.length}
-            </div>
           </div>
         </div>
       </div>

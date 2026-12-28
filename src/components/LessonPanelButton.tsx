@@ -6,7 +6,7 @@ export default function LessonPanelButton({ children, ...props }: ComponentProps
   return (
     <button
       type="button"
-      className="flex size-9 items-center justify-center rounded-full bg-black/70 text-white transition-colors hover:bg-black/80"
+      className="flex size-8 items-center justify-center rounded-sm text-slate-300 transition-colors enabled:hover:bg-[#273449] enabled:hover:text-white disabled:opacity-40"
       {...props}
     >
       {children}

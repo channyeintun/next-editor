@@ -1,9 +1,10 @@
 import { type Dispatch, type SetStateAction, useRef } from "react";
-import { Captions, CaptionsOff, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import type { CaptionTrack } from "../../core/src/types";
 import { useCaptionStore, useCaptionStoreTrigger } from "../../hooks/useCaptionStore";
 import { captionTrackLabel, selectCaptionTrack } from "../../captions/captionTracks";
 import HoverRing from "../hoverRing/HoverRing";
+import { ACTIVE_CONTROL } from "./barClasses";
 
 /**
  * Turns the lesson's captions on and off or, when it has several tracks, opens a menu to
@@ -15,20 +16,19 @@ const CaptionsMenuButton = ({
   tracks,
   menuOpen,
   setMenuOpen,
-  iconSize,
-  className,
+  large = false,
 }: {
   tracks: readonly CaptionTrack[];
   menuOpen: boolean;
   setMenuOpen: Dispatch<SetStateAction<boolean>>;
-  iconSize: number;
-  className: string;
+  large?: boolean;
 }) => {
   const { enabled: captionsEnabled, trackId, language } = useCaptionStore();
   const captionTrigger = useCaptionStoreTrigger();
   const hasMultipleTracks = tracks.length > 1;
   // By id: a studio track and a generated one can share a language.
-  const activeTrackId = selectCaptionTrack(tracks, { trackId, language })?.id;
+  const activeTrack = selectCaptionTrack(tracks, { trackId, language });
+  const label = activeTrack && captionTrackLabel(activeTrack);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
   // Choosing an item unmounts the focused item with the menu; focus goes back to the trigger
@@ -53,16 +53,22 @@ const CaptionsMenuButton = ({
         {...(hasMultipleTracks
           ? { "aria-haspopup": "menu" as const, "aria-expanded": menuOpen }
           : { "aria-pressed": captionsEnabled })}
-        title="Captions"
-        className={`flex items-center justify-center transition-colors hover:text-white ${
-          captionsEnabled ? "text-white" : "text-slate-500"
-        } ${className}`}
+        aria-label="Captions"
+        title={label ?? "Captions"}
+        className={`flex items-center justify-center gap-3 rounded-sm font-semibold text-slate-400 transition-colors hover:text-white ${
+          large ? "size-[72px] text-3xl" : "h-7 text-xs"
+        }`}
       >
-        {/* Off reads as a struck-through icon too, not only as a dimmer one. */}
-        {captionsEnabled || hasMultipleTracks ? (
-          <Captions size={iconSize} aria-hidden="true" />
-        ) : (
-          <CaptionsOff size={iconSize} aria-hidden="true" />
+        <span
+          aria-hidden="true"
+          className={`inline-flex items-center justify-center rounded-sm font-bold tracking-wide ${
+            large ? "size-full" : "h-6 w-9 @max-[25rem]/player:w-7"
+          } ${captionsEnabled ? ACTIVE_CONTROL : "line-through"}`}
+        >
+          CC
+        </span>
+        {!large && label && (
+          <span className="mr-2 hidden max-w-32 truncate uppercase @xl/player:block">{label}</span>
         )}
         <HoverRing />
       </button>
@@ -96,7 +102,7 @@ const CaptionsMenuButton = ({
             Off
           </button>
           {tracks.map((track) => {
-            const isSelected = captionsEnabled && track.id === activeTrackId;
+            const isSelected = captionsEnabled && track.id === activeTrack?.id;
             return (
               <button
                 key={track.id}

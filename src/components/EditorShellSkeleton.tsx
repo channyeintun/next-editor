@@ -13,6 +13,7 @@ import {
   Users,
 } from "lucide-react";
 import { NEXT_EDITOR_SURFACE_COLOR } from "../monaco/theme";
+import { BAR_CLASS, BAR_PADDING, BAR_ROW } from "./mediaControls/barClasses";
 import { DEFAULT_FILE_SIDEBAR_WIDTH, readStoredFileSidebarCollapsed } from "../utils/sidebarLayout";
 
 // Structural stand-in for the editor chrome (header, file sidebar, code surface,
@@ -149,20 +150,14 @@ export default function EditorShellSkeleton({
   );
 }
 
-// Placeholder for MediaControls, which renders nothing at all until a recording
-// is loaded. Mirrors its geometry (border, padding, min-h-8 row) so the bar is
-// there from the first paint and the code surface doesn't resize under the
-// viewer when the real controls take over.
+// Reserve the player height while the lesson loads so the code surface stays still.
 export function EditorPlayerBarSkeleton() {
   return (
-    <div
-      aria-hidden="true"
-      className="relative w-full max-h-10 border-t border-[#0f131a] bg-[#11141c] px-4 py-1"
-    >
-      <div className="flex min-h-8 w-full items-center gap-3">
-        <div className="size-7 shrink-0 rounded-full bg-white/5" />
-        <div className="h-1 flex-1 rounded-full bg-white/5" />
-        <div className="h-3 w-20 shrink-0 rounded bg-white/5" />
+    <div aria-hidden="true" className={`relative ${BAR_CLASS} ${BAR_PADDING}`}>
+      <div className={BAR_ROW}>
+        <div className="mx-1 size-4 shrink-0 rounded-sm bg-white/5" />
+        <div className="h-[3px] flex-1 bg-white/5" />
+        <div className="mx-2 h-3 w-24 shrink-0 rounded-sm bg-white/5" />
       </div>
     </div>
   );

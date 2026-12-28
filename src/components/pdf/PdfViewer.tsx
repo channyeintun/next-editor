@@ -3,6 +3,7 @@ import { FileWarning, LoaderCircle } from "lucide-react";
 import type { PDFDocumentProxy, PDFDocumentLoadingTask } from "pdfjs-dist";
 import { PDF_FIT, type PdfDocument, type PdfState, type PdfView } from "../../core/src/pdf";
 import { isImeComposingKey } from "../../utils/keyboardPlatform";
+import LessonBackdrop from "../LessonBackdrop";
 import { PdfHeader, PdfToolbar } from "./PdfControls";
 import { clampPan, framedPan } from "./pdfViewport";
 import { usePdfCanvas } from "./usePdfCanvas";
@@ -105,20 +106,14 @@ export default function PdfViewer({
 
   return (
     <div className="@container-size absolute inset-0 z-40 flex items-center justify-center overscroll-contain text-slate-100">
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-[#060810]/65 backdrop-blur-[4px] motion-safe:animate-[fade-in_180ms_ease-out]"
-        onClick={close}
-      />
+      <LessonBackdrop onClose={close} />
       <div
         ref={ref}
         role="dialog"
         aria-label="PDF viewer"
         tabIndex={-1}
-        className={`@container-size/pdf relative flex flex-col overflow-hidden border border-white/15 bg-[#20242e] shadow-[0_30px_100px_-15px_rgba(0,0,0,0.85)] outline-none focus-visible:border-indigo-300/50 motion-safe:animate-[clip-in_200ms_ease-out] ${
-          expanded
-            ? "size-[calc(100%-8px)] rounded-xl"
-            : "h-[92cqh] w-[94cqw] rounded-2xl @3xl:h-[91cqh] @3xl:w-[90cqw] @3xl:rounded-[20px]"
+        className={`@container-size/pdf relative z-100 flex flex-col overflow-hidden focus-visible:-outline-offset-2 motion-safe:animate-[clip-in_200ms_ease-out] ${
+          expanded ? "size-full bg-[#11141c]" : "h-[96cqh] w-[94cqw] @3xl:w-[90cqw]"
         }`}
         style={
           expanded
@@ -196,7 +191,7 @@ export default function PdfViewer({
         <span className="sr-only" aria-live="polite">
           {pdf && `Page ${page} of ${pdf.numPages}, ${Math.round(zoom * 100)}%`}
         </span>
-        <div className="pdf-stage flex min-h-0 flex-1 flex-col bg-[radial-gradient(ellipse_at_top,#303542,#20232d_80%)] gap-3 pb-3 @lg:gap-4 @lg:pb-4">
+        <div className="flex min-h-0 flex-1 flex-col gap-2 pb-2">
           <div
             className={`relative min-h-0 flex-1 touch-none overflow-hidden select-none ${zoom > 1 ? "cursor-grab active:cursor-grabbing" : ""}`}
             onPointerDown={(event) => {
@@ -215,14 +210,11 @@ export default function PdfViewer({
               if (zoom > 1 && !event.ctrlKey) pan(x * dx + event.deltaX, y * dy + event.deltaY);
             }}
           >
-            <div
-              ref={area}
-              className="pdf-sheet absolute inset-x-3 top-3 bottom-0 @lg:inset-x-5 @lg:top-5 @3xl:inset-x-6 @3xl:top-6"
-            >
+            <div ref={area} className="absolute inset-0">
               <div
                 ref={surface}
                 hidden={!visible}
-                className="w-fit rounded-[3px] shadow-[0_6px_22px_rgba(0,0,0,0.35)] transition-none [&>canvas]:rounded-[inherit]"
+                className="w-fit transition-none"
                 role="img"
                 aria-label={`${source.name} · Page ${paint?.page ?? page}`}
                 aria-busy={!ready}

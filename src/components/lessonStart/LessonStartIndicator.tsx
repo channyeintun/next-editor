@@ -20,7 +20,7 @@ import "./lessonStart.css";
  */
 const WAIT_NOTICE_DELAY_MS = 500;
 
-const BUTTON_SIZE = 80;
+const BUTTON_SIZE = 96;
 const MARK_SIZE = 40;
 
 interface LessonStartIndicatorProps {

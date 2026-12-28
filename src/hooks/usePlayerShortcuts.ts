@@ -141,8 +141,14 @@ export function usePlayerShortcuts() {
   const { applySpeed, applyVolume } = useApplySpeedAndVolume();
   const [feedback, setFeedback] = useState<{ text: string; at: number } | null>(null);
   const [helpOpen, setHelpOpen] = useState(false);
-  // The level to unmute back to.
+  // The speaker button and M share the same level to unmute back to.
   const unmutedVolumeRef = useRef(1);
+  const toggleMute = () => {
+    const volume = selectVolume(editorActor.getSnapshot());
+    if (volume > 0) unmutedVolumeRef.current = volume;
+    applyVolume(volume > 0 ? 0 : unmutedVolumeRef.current);
+    setFeedback({ text: volume > 0 ? "Muted" : "Sound on", at: performance.now() });
+  };
 
   const active = Boolean(currentRecording) && !isRecording;
 
@@ -213,18 +219,9 @@ export function usePlayerShortcuts() {
         if (title) show(title);
         return true;
       }
-      case "toggleMute": {
-        const volume = selectVolume(snapshot);
-        if (volume > 0) {
-          unmutedVolumeRef.current = volume;
-          applyVolume(0);
-          show("Muted");
-        } else {
-          applyVolume(unmutedVolumeRef.current || 1);
-          show("Sound on");
-        }
+      case "toggleMute":
+        toggleMute();
         return true;
-      }
       case "toggleCaptions": {
         if (!hasCaptions) return false;
         const captionsEnabled = selectCaptionsEnabled(captionStore.getSnapshot().context);
@@ -259,6 +256,7 @@ export function usePlayerShortcuts() {
   }, [active]);
 
   return {
+    toggleMute,
     feedback: active ? feedback : null,
     helpOpen: active && helpOpen,
     closeHelp: () => setHelpOpen(false),

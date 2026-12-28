@@ -75,8 +75,7 @@
   display: block;
   /* The border is drawn on the triangle's edge, half of it outside the view box. */
   overflow: visible;
-  /* A lesson may open on a light slide: the white triangle and its border keep an edge
-     there. On the dark editor it does not show. */
+  /* The white loading trace needs an edge when the lesson opens on a light slide. */
   filter: drop-shadow(0 1px 5px rgb(0 0 0 / 0.45));
 }
 
@@ -95,6 +94,11 @@
   fill-opacity: 1;
 }
 
+.lesson-start__glyph[data-solid] {
+  color: var(--color-player-blue);
+  filter: drop-shadow(0 3px 12px rgb(0 0 0 / 0.4));
+}
+
 .lesson-start__track,
 .lesson-start__trace {
   fill: none;
@@ -107,7 +111,7 @@
   stroke-opacity: 0.3;
 }
 
-/* The mark is half the button's size: a heavier line keeps its border as thick on screen. */
+/* The smaller mark needs a heavier line to keep its border legible. */
 .lesson-start[data-shape="mark"] .lesson-start__track,
 .lesson-start[data-shape="mark"] .lesson-start__trace {
   stroke-width: 18;

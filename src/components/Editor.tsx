@@ -231,7 +231,10 @@ function EditorLayout({
       data-cursor-replay-target="app"
       data-cursor-replay-scale="edges"
     >
-      <div className="flex-1 relative overflow-hidden" data-cursor-replay-target="editor-surface">
+      <div
+        className="group/surface flex-1 relative overflow-hidden"
+        data-cursor-replay-target="editor-surface"
+      >
         <ScreenClipPlayback clips={currentRecording?.screenClips} cursor={<CursorComponent />}>
           <PdfSurface author={!readOnly}>
             {/* CodeEditor statically pulls in Monaco, so its chunk is by far the
@@ -255,10 +258,11 @@ function EditorLayout({
                 <EditorShellSkeleton breadcrumb={breadcrumb} fill />
               )}
             </Suspense>
-            <SlidePanel positioning={fill ? "absolute" : "fixed"} />
+            {/* Keep the lesson inside the surface, clear of the player even when maximized. */}
+            <SlidePanel positioning="absolute" />
             {isWhiteboardOpen ? (
               <Suspense fallback={null}>
-                <WhiteboardPanel positioning={fill ? "absolute" : "fixed"} />
+                <WhiteboardPanel positioning="absolute" />
               </Suspense>
             ) : null}
             <CollaborationFollowOverlay />

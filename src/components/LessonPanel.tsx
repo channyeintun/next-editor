@@ -1,5 +1,6 @@
 import { useId, type ReactNode, type Ref } from "react";
 import { Maximize2, Minimize2, X } from "lucide-react";
+import LessonBackdrop from "./LessonBackdrop";
 import LessonPanelButton from "./LessonPanelButton";
 
 interface LessonPanelProps {
@@ -26,15 +27,12 @@ export default function LessonPanel({
   const name = title.toLowerCase();
   return (
     <>
-      <div
-        className={`${positioning} inset-0 z-90 bg-[#0b0d12]/90 opacity-0 animate-[fade-in_0.2s_ease-out_forwards] motion-reduce:animate-none motion-reduce:opacity-100`}
-        onClick={onClose}
-      />
+      <LessonBackdrop positioning={positioning} onClose={onClose} />
       <div
         role="dialog"
         aria-labelledby={titleId}
-        className={`${positioning} z-100 @container flex flex-col overflow-hidden bg-slate-900 shadow-2xl ring-1 ring-white/10 transition-[inset,border-radius] motion-reduce:transition-none ${
-          maximized ? "inset-0 rounded-none" : "inset-[5%] rounded-2xl"
+        className={`${positioning} z-100 @container flex flex-col bg-slate-900 motion-safe:transition-[inset] ${
+          maximized ? "inset-0" : "inset-x-[5%] top-[max(5%,2.5rem)] bottom-[5%]"
         }`}
       >
         <h2 id={titleId} className="sr-only">
@@ -43,7 +41,11 @@ export default function LessonPanel({
         {/* On narrow boards, clear the centered drawing toolbar and the tools
             along the right edge. Escape on the canvas still belongs to Excalidraw. */}
         <div
-          className="absolute right-4 top-4 z-10 flex items-center gap-2 @max-[39rem]:right-12 @max-[39rem]:top-20"
+          className={`absolute z-10 flex items-center gap-1 ${
+            maximized
+              ? "right-4 top-4 rounded-sm bg-[#11141c]/80 @max-[39rem]:right-12 @max-[39rem]:top-20"
+              : "right-0 bottom-full h-10"
+          }`}
           onKeyDown={(event) => {
             if (event.key === "Escape") onClose();
           }}
@@ -65,7 +67,7 @@ export default function LessonPanel({
             <X className="size-4.5" />
           </LessonPanelButton>
         </div>
-        {children}
+        <div className="flex min-h-0 flex-1 flex-col overflow-hidden">{children}</div>
       </div>
     </>
   );

@@ -207,19 +207,6 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
     ...style,
   };
 
-  // Add pseudo element for larger clickable area
-  const containerWithPseudo = `
-    .next-editor-progress-container::before {
-      content: '';
-      position: absolute;
-      top: -8px;
-      left: 0;
-      right: 0;
-      bottom: -8px;
-      cursor: pointer;
-    }
-  `;
-
   const progressStyle: React.CSSProperties = {
     width: position,
     height: "100%",
@@ -242,72 +229,73 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
   };
 
   return (
-    <>
-      <style>{containerWithPseudo}</style>
+    <div
+      ref={containerRef}
+      // Keep a generous hit area around the thin track, including before it grows on hover.
+      className={`next-editor-progress-container group/seek before:absolute before:inset-x-0 before:-inset-y-3 ${className}${isDragging ? " dragging" : ""}`}
+      style={containerStyle}
+      onClick={handleClick}
+      onMouseDown={handleMouseDown}
+      onMouseEnter={(e) => {
+        // Grow height on hover like the original
+        e.currentTarget.style.height = hoverHeight;
+      }}
+      onMouseMove={(e) => {
+        const fraction = fractionAt(e.clientX);
+        if (fraction !== null) setHoverFraction(fraction);
+      }}
+      onMouseLeave={(e) => {
+        // Return to original height
+        e.currentTarget.style.height = height;
+        setHoverFraction(null);
+      }}
+      // A slider when it seeks: focusable, with the arrows (5 s), Page Up/Down (10 s),
+      // Home and End. Without onSeek it only reports, as a progressbar. Whole seconds,
+      // read out as times.
+      role={seekable ? "slider" : "progressbar"}
+      tabIndex={seekable ? 0 : undefined}
+      onKeyDown={seekable ? handleKeyDown : undefined}
+      aria-valuenow={Math.floor(Math.min(currentTime, duration) / 1000)}
+      aria-valuemin={0}
+      aria-valuemax={Math.floor(duration / 1000)}
+      aria-valuetext={`${formatPlaybackTime(Math.min(currentTime, duration))} of ${formatPlaybackTime(duration)}${screenClipAt(screenClips, currentTime) ? ", screen clip" : ""}`}
+      aria-label="Playback progress"
+    >
+      <div className="next-editor-progress-bar" style={progressStyle} />
+      {duration > 0
+        ? chapters?.map((chapter) =>
+            chapter.time > 0 && chapter.time < duration ? (
+              // A notch in the bar where each chapter starts.
+              <div
+                key={chapter.time}
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  top: 0,
+                  bottom: 0,
+                  left: `${(chapter.time / duration) * 100}%`,
+                  width: "2px",
+                  transform: "translateX(-1px)",
+                  backgroundColor: "#11141c",
+                  pointerEvents: "none",
+                }}
+              />
+            ) : null,
+          )
+        : null}
       <div
-        ref={containerRef}
-        className={`next-editor-progress-container ${className}${isDragging ? " dragging" : ""}`}
-        style={containerStyle}
-        onClick={handleClick}
-        onMouseDown={handleMouseDown}
-        onMouseEnter={(e) => {
-          // Grow height on hover like the original
-          e.currentTarget.style.height = hoverHeight;
-        }}
-        onMouseMove={(e) => {
-          const fraction = fractionAt(e.clientX);
-          if (fraction !== null) setHoverFraction(fraction);
-        }}
-        onMouseLeave={(e) => {
-          // Return to original height
-          e.currentTarget.style.height = height;
-          setHoverFraction(null);
-        }}
-        // A slider when it seeks: focusable, with the arrows (5 s), Page Up/Down (10 s),
-        // Home and End. Without onSeek it only reports, as a progressbar. Whole seconds,
-        // read out as times.
-        role={seekable ? "slider" : "progressbar"}
-        tabIndex={seekable ? 0 : undefined}
-        onKeyDown={seekable ? handleKeyDown : undefined}
-        aria-valuenow={Math.floor(Math.min(currentTime, duration) / 1000)}
-        aria-valuemin={0}
-        aria-valuemax={Math.floor(duration / 1000)}
-        aria-valuetext={`${formatPlaybackTime(Math.min(currentTime, duration))} of ${formatPlaybackTime(duration)}${screenClipAt(screenClips, currentTime) ? ", screen clip" : ""}`}
-        aria-label="Playback progress"
-      >
-        <div className="next-editor-progress-bar" style={progressStyle} />
-        {duration > 0
-          ? chapters?.map((chapter) =>
-              chapter.time > 0 && chapter.time < duration ? (
-                // A notch in the bar where each chapter starts.
-                <div
-                  key={chapter.time}
-                  aria-hidden="true"
-                  style={{
-                    position: "absolute",
-                    top: 0,
-                    bottom: 0,
-                    left: `${(chapter.time / duration) * 100}%`,
-                    width: "2px",
-                    transform: "translateX(-1px)",
-                    backgroundColor: "#11141c",
-                    pointerEvents: "none",
-                  }}
-                />
-              ) : null,
-            )
-          : null}
-        <div className="next-editor-progress-thumb" style={thumbStyle} />
-        {hoverFraction !== null && duration > 0 ? (
-          <HoverTooltip
-            fraction={hoverFraction}
-            time={hoverFraction * duration}
-            chapters={chapters}
-            screenClips={screenClips}
-          />
-        ) : null}
-      </div>
-    </>
+        className={`next-editor-progress-thumb transition-opacity group-hover/seek:opacity-100 group-focus-visible/seek:opacity-100 ${isDragging ? "" : "opacity-0"}`}
+        style={thumbStyle}
+      />
+      {hoverFraction !== null && duration > 0 ? (
+        <HoverTooltip
+          fraction={hoverFraction}
+          time={hoverFraction * duration}
+          chapters={chapters}
+          screenClips={screenClips}
+        />
+      ) : null}
+    </div>
   );
 };
 

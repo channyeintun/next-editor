@@ -9,6 +9,7 @@ import { recordingSettingsStore } from "../stores/recordingSettingsStore";
 import type { MicrophoneVerdict } from "../utils/audioLevel";
 import { isImeComposingKey } from "../utils/keyboardPlatform";
 import HoverRing from "./hoverRing/HoverRing";
+import { recordingOptionClass } from "./mediaControls/barClasses";
 
 const VERDICT_TEXT: Record<MicrophoneVerdict, string> = {
   listening: "Listening…",
@@ -174,11 +175,7 @@ export default function MicrophoneCheck() {
         aria-expanded={open}
         aria-haspopup="dialog"
         title="Check the microphone"
-        className={`inline-flex h-7 items-center rounded-full border px-2 text-xs shadow-sm transition-colors ${
-          open
-            ? "border-slate-500 bg-slate-800 text-white"
-            : "border-slate-700 bg-slate-900/90 text-slate-400 hover:bg-slate-800 hover:text-white"
-        }`}
+        className={recordingOptionClass(open)}
       >
         <AudioLines size={14} aria-hidden="true" />
         <HoverRing />
