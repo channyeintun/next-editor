@@ -2,6 +2,8 @@ import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import { createActor, setup, type InspectionEvent } from "xstate";
 import type { MouseCursorPosition } from "../types";
 import { IFRAME_INTERACTION_MESSAGE_TYPE } from "../utils/iframeInteractionProtocol";
+import { registerCursorCellAnchor } from "../utils/cursorCellAnchors";
+import { notifyCursorLayoutChange } from "../utils/cursorLayout";
 import { RECORDED_CURSOR_VISIBILITY_EVENT } from "../utils/recordedCursorVisibility";
 import { mouseTrackingActor, type MouseTrackingEmit } from "./mouseTrackingActor";
 
@@ -166,6 +168,48 @@ describe("mouseTrackingActor", () => {
     expect(querySelector).toHaveBeenCalledTimes(1);
     expect(querySelectorAll).not.toHaveBeenCalled();
     actor.stop();
+  });
+
+  it("refreshes text beneath a parked pointer once after layout, until it leaves", () => {
+    const { line } = renderApp();
+    const surface = line.parentElement!;
+    let row = 6;
+    registerCursorCellAnchor(surface, {
+      toCell: () => ({ line: row, offset: 4, dx: 0, dy: 0.5 }),
+      toClient: () => null,
+    });
+    const frames: FrameRequestCallback[] = [];
+    vi.stubGlobal("requestAnimationFrame", (frame: FrameRequestCallback) => frames.push(frame));
+    const original = Object.getOwnPropertyDescriptor(document, "elementFromPoint");
+    Object.defineProperty(document, "elementFromPoint", { configurable: true, value: () => line });
+    const moves: MouseCursorPosition[] = [];
+    const actor = startMouseTracker((position) => moves.push(position));
+    try {
+      line.dispatchEvent(
+        new MouseEvent(pointerMoveType, {
+          clientX: 200,
+          clientY: 100,
+          buttons: 1,
+          bubbles: true,
+        }),
+      );
+      notifyCursorLayoutChange(surface);
+      surface.dispatchEvent(new Event("scroll"));
+      expect(frames).toHaveLength(1);
+      row = 11;
+      frames.shift()!(0);
+      expect(moves.map((move) => move.target?.cell?.line)).toEqual([6, 11]);
+      expect(moves[1]).toMatchObject({ x: 150, y: 75, flags: 1 });
+      notifyCursorLayoutChange(surface);
+      fireMouseLeave(document.documentElement);
+      frames.shift()!(10);
+      expect(moves).toHaveLength(3);
+      expect(moves.at(-1)?.visible).toBe(false);
+    } finally {
+      actor.stop();
+      if (original) Object.defineProperty(document, "elementFromPoint", original);
+      else Reflect.deleteProperty(document, "elementFromPoint");
+    }
   });
 
   it("relays CAPTURE_FRAME events from the mouseTracker child actor via sendBack", () => {

@@ -406,6 +406,23 @@ describe("createIframeInteractionCaptureScript", () => {
     );
   });
 
+  it("forwards a cross-origin tap without coalescing its press and release", () => {
+    const { button, documentTarget, frameWindow, installWithMouseMoveCapture, parentPostMessage } =
+      createCaptureHarness();
+    frameWindow.PointerEvent = class {};
+    const frames = deferFrames(frameWindow);
+    installWithMouseMoveCapture();
+    const point = { target: button, clientX: 97, clientY: 135 };
+    documentTarget.emit("pointermove", { ...point, type: "pointermove", buttons: 0 });
+    documentTarget.emit("pointerdown", { ...point, type: "pointerdown", buttons: 1 });
+    documentTarget.emit("pointerup", { ...point, type: "pointerup", buttons: 0 });
+    frames.flush();
+    const samples = parentPostMessage.mock.calls.map(
+      ([message]) => (message as { payload: { data: { buttons: number } } }).payload.data.buttons,
+    );
+    expect(samples).toEqual([1, 0]);
+  });
+
   it("describes click and pointer-move targets without an element path", () => {
     const { button, documentTarget, installWithMouseMoveCapture, parentPostMessage } =
       createCaptureHarness();

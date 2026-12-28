@@ -94,6 +94,8 @@ export default function SlidesButton({
     <div className="relative">
       <button
         data-tour="slides"
+        data-cursor-replay-target="header-slides"
+        data-cursor-replay-scale="content"
         type="button"
         onClick={() => {
           if (showPresentationToggle) {

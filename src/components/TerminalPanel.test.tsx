@@ -1,6 +1,10 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import {
+  createCursorPositionFromClientPoint,
+  resolveCursorViewportPosition,
+} from "../core/src/utils/cursorCoordinates";
+import {
   NodeRuntimeActionsContext,
   NodeRuntimeMetadataContext,
   NodeRuntimeOutputContext,
@@ -79,6 +83,32 @@ function dock(
 describe("TerminalPanel", () => {
   afterEach(() => {
     cleanup();
+    vi.restoreAllMocks();
+  });
+
+  it("keeps the pointer on the same control when the dock narrows and its tabs lose their text", () => {
+    render(dock("ready"));
+    const button = (name: string) => screen.getByRole("button", { name });
+    const targets = [
+      // The tab becomes an icon, the right-hand controls move left.
+      [button("Console"), new DOMRect(400, 560, 120, 44), new DOMRect(48, 320, 40, 44)],
+      [button("Runtime dock"), new DOMRect(1120, 562, 40, 40), new DOMRect(312, 322, 40, 40)],
+      [button("RUN"), new DOMRect(1050, 620, 60, 32), new DOMRect(244, 380, 56, 32)],
+    ] as const;
+    for (const [control, wide, narrow] of targets) {
+      const rect = vi.spyOn(control, "getBoundingClientRect").mockReturnValue(wide);
+      const recorded = createCursorPositionFromClientPoint({
+        clientX: wide.left + wide.width / 2,
+        clientY: wide.top + wide.height / 2,
+        visible: true,
+        eventTarget: control.querySelector("svg") ?? control,
+      });
+      rect.mockReturnValue(narrow);
+      expect(resolveCursorViewportPosition(recorded)).toEqual({
+        x: narrow.left + narrow.width / 2,
+        y: narrow.top + narrow.height / 2,
+      });
+    }
   });
 
   it("says in its status region that the runner is starting, and hides the spinner", () => {

@@ -209,6 +209,7 @@ function PreviewWindowMenu({
         }}
         className="inline-flex items-center justify-center rounded-md text-slate-300 transition-colors hover:bg-slate-700 hover:text-white size-6.5"
         aria-label="Preview options"
+        data-cursor-replay-target="preview-options"
         aria-expanded={isMenuOpen}
         aria-haspopup="menu"
         title="Preview options"
@@ -310,6 +311,7 @@ function PreviewTabLink({ target }: { target: PreviewTabTarget }) {
         role="link"
         aria-disabled="true"
         aria-label={PREVIEW_TAB_LINK_LABEL}
+        data-cursor-replay-target="preview-new-tab"
         title={`${PREVIEW_TAB_LINK_LABEL} (${PREVIEW_TAB_UNAVAILABLE[target.reason]})`}
         className={`${PREVIEW_TAB_LINK_CLASS} cursor-not-allowed opacity-40`}
       >
@@ -324,6 +326,7 @@ function PreviewTabLink({ target }: { target: PreviewTabTarget }) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={PREVIEW_TAB_LINK_LABEL}
+      data-cursor-replay-target="preview-new-tab"
       title={PREVIEW_TAB_LINK_LABEL}
       className={`${PREVIEW_TAB_LINK_CLASS} hover:bg-slate-700 hover:text-white`}
     >
@@ -363,7 +366,11 @@ function PreviewToolbar({
   const hasPanelBar = showModeToggle && Boolean(onModeChange);
 
   return (
-    <div className="shrink-0 rounded-t-md border-b border-slate-800 bg-[#242938]">
+    <div
+      className="shrink-0 rounded-t-md border-b border-slate-800 bg-[#242938]"
+      data-cursor-replay-target="preview-toolbar"
+      data-cursor-replay-scale="content"
+    >
       {/* Panel bar — the frame selector and window controls. Frame-agnostic: it
           sits above (never inside) either frame's own chrome. */}
       {hasPanelBar ? (
@@ -377,6 +384,7 @@ function PreviewToolbar({
               type="button"
               role="tab"
               aria-selected={activeMode === "browser"}
+              data-cursor-replay-target="preview-browser-tab"
               onClick={() => onModeChange?.("browser")}
               className={`rounded-[5px] px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                 activeMode === "browser"
@@ -390,6 +398,7 @@ function PreviewToolbar({
               type="button"
               role="tab"
               aria-selected={activeMode === "api"}
+              data-cursor-replay-target="preview-api-tab"
               onClick={() => onModeChange?.("api")}
               className={`rounded-[5px] px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                 activeMode === "api"
@@ -422,6 +431,7 @@ function PreviewToolbar({
               onClick={onBack}
               className="inline-flex size-6.5 shrink-0 items-center justify-center rounded-md text-slate-100 transition-colors hover:bg-slate-700 hover:text-white"
               aria-label="Go back in preview"
+              data-cursor-replay-target="preview-back"
               title="Go back in preview"
             >
               <ArrowLeft size={16} />
@@ -433,6 +443,7 @@ function PreviewToolbar({
               onClick={onForward}
               className="inline-flex size-6.5 shrink-0 items-center justify-center rounded-md text-slate-100 transition-colors hover:bg-slate-700 hover:text-white"
               aria-label="Go forward in preview"
+              data-cursor-replay-target="preview-forward"
               title="Go forward in preview"
             >
               <ArrowRight size={16} />
@@ -444,6 +455,7 @@ function PreviewToolbar({
               onClick={onRefresh}
               className="inline-flex size-6.5 shrink-0 items-center justify-center rounded-md text-slate-100 transition-colors hover:bg-slate-700 hover:text-white"
               aria-label="Refresh preview"
+              data-cursor-replay-target="preview-refresh"
               title="Refresh preview"
             >
               <RefreshCw size={16} className={isRefreshing ? "animate-spin" : undefined} />
@@ -455,6 +467,8 @@ function PreviewToolbar({
             className="flex h-6 min-w-0 flex-1 items-center rounded-lg border border-slate-950/70 bg-[#1e2430] px-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.03)]"
             title={previewAddressTitle}
             aria-label="Preview address"
+            data-cursor-replay-target="preview-address"
+            data-cursor-replay-scale="content"
           >
             <span className="truncate font-mono text-[13px] font-semibold leading-none text-slate-300">
               {previewAddressLabel}
@@ -468,6 +482,7 @@ function PreviewToolbar({
             onClick={onOpenConsole}
             className="inline-flex size-6.5 shrink-0 items-center justify-center rounded-md border border-slate-800 bg-[#263346] text-sky-300 transition-colors hover:border-sky-500/60 hover:bg-[#2b3f58] hover:text-sky-100"
             aria-label="Open preview console"
+            data-cursor-replay-target="preview-console"
             title="Open preview console"
           >
             <SquareTerminal size={16} />
@@ -491,6 +506,7 @@ function PreviewResizeHandle({ onResizeStart }: PreviewResizeHandleProps) {
       onPointerDown={onResizeStart}
       onDoubleClick={(event) => event.stopPropagation()}
       className="absolute bottom-0 left-0 z-50 flex items-end justify-start cursor-sw-resize touch-none transition-colors group size-10"
+      data-cursor-replay-target="preview-floating-resize"
       title="Resize preview"
     >
       <div className="mb-2 ml-2 flex flex-col items-start gap-0.5">
@@ -516,6 +532,8 @@ function DockedPreviewResizeHandle({ onResizeStart }: PreviewResizeHandleProps) 
       role="separator"
       aria-orientation="vertical"
       aria-label="Resize preview"
+      data-cursor-replay-target="preview-docked-resize"
+      data-cursor-replay-scale="content"
       onPointerDown={onResizeStart}
       className="absolute inset-y-0 left-0 z-50 w-2 cursor-ew-resize touch-none group"
       title="Resize preview"

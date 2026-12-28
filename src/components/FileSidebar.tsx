@@ -29,6 +29,7 @@ import FileContextMenu from "./fileSidebar/FileContextMenu";
 import HoverRing from "./hoverRing/HoverRing";
 import QuickOpenButton from "./quickOpen/QuickOpenButton";
 import SidebarResizeHandle from "./fileSidebar/SidebarResizeHandle";
+import { consumeSidebarPointerScroll } from "./fileSidebar/sidebarPointer";
 import { useWorkspaceFileImport } from "./fileSidebar/useWorkspaceFileImport";
 import { FolderIcon, getFileIcon } from "./fileSidebar/fileIcons";
 import {
@@ -368,7 +369,9 @@ function FileSidebarPanel() {
   };
 
   const handleSidebarScroll = (event: UIEvent<HTMLDivElement>) => {
-    pendingSidebarScrollTopRef.current = event.currentTarget.scrollTop;
+    const { currentTarget } = event;
+    if (consumeSidebarPointerScroll(currentTarget, currentTarget.scrollTop)) return;
+    pendingSidebarScrollTopRef.current = currentTarget.scrollTop;
 
     if (sidebarScrollAnimationFrameRef.current !== null) {
       return;
@@ -536,6 +539,20 @@ function FileSidebarPanel() {
   };
 
   const renderNode = (node: WorkspaceTreeNode, depth: number): React.ReactNode => {
+    // A row stretches to the sidebar width. Its name only changes width when
+    // truncated, so aim at the name itself when the pointer is over its text.
+    const targetId =
+      node.kind === "folder" ? `folder:${node.path}` : studioTargetIdForFile(node.path);
+    const name = (
+      <span
+        className="truncate font-medium"
+        data-cursor-replay-target={`label:${targetId}`}
+        data-cursor-replay-scale="content"
+        {...{ [STUDIO_TARGET_AIM_ATTRIBUTE]: node.kind === "file" ? "" : undefined }}
+      >
+        {node.name}
+      </span>
+    );
     if (node.kind === "folder") {
       const isEditing = editState?.mode === "rename" && editState.path === node.path;
       const isCollapsed = collapsedFolders.has(node.path);
@@ -557,6 +574,8 @@ function FileSidebarPanel() {
                 onContextMenu={(event) => handleRowContextMenu(event, "folder", node.path)}
                 onKeyDown={(event) => handleRowKeyDown(event, "folder", node.path)}
                 data-sidebar-path={node.path}
+                data-cursor-replay-target={targetId}
+                data-cursor-replay-scale="content"
                 aria-keyshortcuts="Shift+F10 F2 Delete"
                 className={`flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-[13px] leading-5 transition-colors hover:bg-slate-900 ${
                   node.hasActiveFile ? "text-slate-200" : "text-slate-300"
@@ -567,7 +586,7 @@ function FileSidebarPanel() {
                 <span className="flex size-4 shrink-0 items-center justify-center">
                   <FolderIcon open={isExpanded || node.hasActiveFile} />
                 </span>
-                <span className="truncate font-medium">{node.name}</span>
+                {name}
               </button>
             </div>
           )}
@@ -593,7 +612,9 @@ function FileSidebarPanel() {
       <li key={node.path} className="px-1.5">
         <button
           type="button"
-          {...{ [STUDIO_TARGET_ATTRIBUTE]: studioTargetIdForFile(node.path) }}
+          {...{ [STUDIO_TARGET_ATTRIBUTE]: targetId }}
+          data-cursor-replay-target={targetId}
+          data-cursor-replay-scale="content"
           onClick={() => openFile(node.path)}
           onContextMenu={(event) => handleRowContextMenu(event, "file", node.path)}
           onKeyDown={(event) => handleRowKeyDown(event, "file", node.path)}
@@ -612,9 +633,7 @@ function FileSidebarPanel() {
           <span className="flex size-4 shrink-0 items-center justify-center">
             {getFileIcon(node.file)}
           </span>
-          <span className="truncate font-medium" {...{ [STUDIO_TARGET_AIM_ATTRIBUTE]: "" }}>
-            {node.name}
-          </span>
+          {name}
         </button>
       </li>
     );
@@ -647,6 +666,7 @@ function FileSidebarPanel() {
               onClick={handleCreateFile}
               className={SIDEBAR_ICON_BUTTON_CLASS}
               aria-label="Create file"
+              data-cursor-replay-target="file-sidebar-new-file"
               title="Create file"
             >
               <FilePlusCorner size={16} aria-hidden="true" />
@@ -657,6 +677,7 @@ function FileSidebarPanel() {
               onClick={handleCreateFolder}
               className={SIDEBAR_ICON_BUTTON_CLASS}
               aria-label="Create folder"
+              data-cursor-replay-target="file-sidebar-new-folder"
               title="Create folder"
             >
               <FolderPlus size={16} aria-hidden="true" />
@@ -667,6 +688,7 @@ function FileSidebarPanel() {
               onClick={() => openUploadDialog("")}
               className={SIDEBAR_ICON_BUTTON_CLASS}
               aria-label="Upload files"
+              data-cursor-replay-target="file-sidebar-upload"
               title="Upload local files (images, video, assets)"
             >
               <Upload size={16} aria-hidden="true" />
@@ -696,6 +718,7 @@ function FileSidebarPanel() {
 
       <div
         ref={sidebarScrollContainerRef}
+        data-sidebar-scroll-top={sidebarScrollTop}
         onScroll={handleSidebarScroll}
         className="relative min-h-0 flex-1 overflow-y-auto px-1.5 py-2"
       >

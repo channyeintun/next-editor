@@ -146,9 +146,72 @@ describe("RrwebPreviewReplayer", () => {
 
     expect(fakeRrweb.instances[0]?.config.plugins).toEqual([
       expect.objectContaining({ handler: expect.any(Function) }),
+      expect.objectContaining({ handler: expect.any(Function) }),
     ]);
 
     preview.destroy();
+  });
+
+  it("fills the panel when the recording has no usable viewport size", async () => {
+    const root = document.createElement("div");
+    document.body.append(root);
+    const preview = await createRrwebPreviewReplayer({
+      root,
+      events: [rrwebEvent(4, 100), rrwebEvent(2, 100)],
+    });
+    const frame = root.querySelector("iframe")!;
+    expect(frame.style.width).toBe("100%");
+    expect(frame.style.height).toBe("100%");
+    expect(frame.style.transform).toContain("scale(1)");
+    preview.destroy();
+  });
+
+  it("fits the cursor target when the viewer resizes and stops observing each retired frame", async () => {
+    let resize!: (width: number, height: number) => void;
+    const disconnect = vi.fn<() => void>();
+    vi.stubGlobal(
+      "ResizeObserver",
+      class {
+        constructor(callback: ResizeObserverCallback) {
+          resize = (width, height) =>
+            callback([{ contentRect: { width, height } } as ResizeObserverEntry], this);
+        }
+        observe() {}
+        unobserve() {}
+        disconnect = disconnect;
+      },
+    );
+    try {
+      const root = document.createElement("div");
+      document.body.append(root);
+      const preview = await createRrwebPreviewReplayer({
+        root,
+        events: [
+          { type: 4, data: { href: "/", width: 600, height: 400 }, timestamp: 100 },
+          rrwebEvent(2, 100),
+        ],
+      });
+      const getTarget = () => root.querySelector('[data-cursor-replay-target="preview-frame"]');
+      const frame = root.querySelector("iframe")!;
+      expect(getTarget()).toBe(frame);
+      expect(frame).toHaveAttribute("data-cursor-replay-scale", "content");
+      resize(300, 400);
+      expect(frame.style.transform).toBe("translate(-50%, -50%) scale(0.5)");
+      resize(960, 500);
+      expect(frame.style.transform).toBe("translate(-50%, -50%) scale(1.25)");
+      expect(frame.style.width).toBe("600px");
+      expect(frame.style.height).toBe("400px");
+
+      preview.seekToRecordingTime(200);
+      preview.seekToRecordingTime(100);
+      expect(disconnect).toHaveBeenCalledTimes(1);
+      expect(getTarget()).not.toBe(frame);
+      expect(getTarget()).toBe(root.querySelector("iframe"));
+      preview.destroy();
+      expect(disconnect).toHaveBeenCalledTimes(2);
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   it("uses a fresh rrweb instance when a completed recording starts again", async () => {

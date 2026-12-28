@@ -1,5 +1,9 @@
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
+import {
+  createCursorPositionFromClientPoint,
+  resolveCursorViewportPosition,
+} from "../core/src/utils/cursorCoordinates";
 import type { WorkspaceSidebarState } from "../stores/workspaceStore";
 import type { WorkspaceActions } from "../stores/workspaceActions";
 import type { NextEditorActions } from "../contexts/NextEditorContext";
@@ -7,6 +11,7 @@ import type { WorkspaceProject, WorkspaceTreeFile } from "../types/workspace";
 import { createWorkspaceFile } from "../types/workspaceFiles";
 import FileSidebar from "./FileSidebar";
 import FileSidebarToggleButton from "./fileSidebar/FileSidebarToggleButton";
+import { fitSidebarPointer } from "./fileSidebar/sidebarPointer";
 
 function treeFile(path: string): WorkspaceTreeFile {
   return { path, name: path.split("/").at(-1) ?? path, language: "typescript" };
@@ -474,6 +479,23 @@ describe("FileSidebar active file", () => {
 describe("FileSidebar tree structure", () => {
   const itemOf = (element: HTMLElement) => element.closest("li")!;
 
+  it("replays a point on the same filename when its row moves and the name is truncated", () => {
+    render(<FileSidebar />);
+    const name = screen.getByText("util.ts");
+    const rect = vi.spyOn(name, "getBoundingClientRect");
+    rect.mockReturnValue(new DOMRect(96, 300, 50, 20));
+    const recorded = createCursorPositionFromClientPoint({
+      clientX: 121,
+      clientY: 310,
+      visible: true,
+      eventTarget: name,
+    });
+    expect(name).toHaveAttribute("data-studio-aim");
+    expect(row("util.ts")).toHaveAttribute("data-studio-target", "file:src/lib/util.ts");
+    rect.mockReturnValue(new DOMRect(96, 124, 32, 20));
+    expect(resolveCursorViewportPosition(recorded)).toEqual({ x: 112, y: 134 });
+  });
+
   it("nests each folder's entries in a list inside the folder's item", () => {
     render(<FileSidebar />);
 
@@ -665,6 +687,45 @@ describe("FileSidebar scroll position", () => {
 
   beforeEach(() => {
     frames = [];
+  });
+
+  it("reveals a replayed file without pausing playback or swallowing a later manual scroll", () => {
+    const container = renderScrollableSidebar();
+    vi.spyOn(container, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 80, 200, 300));
+    const point = { x: 100, y: 420 };
+    const cursor = {
+      ...point,
+      visible: true,
+      target: { id: "file-sidebar", ...point, rect: { left: 0, top: 0, width: 200, height: 800 } },
+    };
+    const shown = fitSidebarPointer(point, cursor);
+    expect(shown).toEqual({ x: 100, y: 356 });
+    expect(container.scrollTop).toBe(64);
+    expect(fitSidebarPointer(point, cursor)).toEqual(shown);
+    // A new label target already carries the scroll in its live position.
+    cursor.target.id = "label:file:index.html";
+    expect(fitSidebarPointer(shown, cursor)).toEqual(shown);
+    fireEvent.scroll(container);
+    runFrame();
+    expect(actions.setSidebarScrollTop).not.toHaveBeenCalled();
+    scrollTo(container, 55);
+    runFrame();
+    expect(actions.setSidebarScrollTop).toHaveBeenLastCalledWith(55);
+  });
+
+  it("does not draw a file click over the code when the viewer collapsed the tree", () => {
+    workspace.update({ sidebarCollapsed: true });
+    render(<FileSidebar />);
+    const point = { x: 50, y: 90 };
+    for (const id of ["file-sidebar", "label:file:index.html", "file-sidebar-new-file"]) {
+      expect(
+        fitSidebarPointer(point, {
+          ...point,
+          visible: true,
+          target: { ...point, id, rect: { top: 0, left: 0, width: 200, height: 500 } },
+        }),
+      ).toBeNull();
+    }
   });
 
   it("leaves the store alone when the browser clamps a replayed position it cannot reach", () => {

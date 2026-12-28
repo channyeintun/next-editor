@@ -4,6 +4,8 @@ import { selectIsPlaying, selectRecording } from "../core/src/useNextEditor";
 import { resolveCursorViewportPosition } from "../core/src/utils/cursorCoordinates";
 import { getCursorPositionAtTime, getCursorReplaySamples } from "../core/src/utils/cursorReplay";
 import IconCursor from "./icon/IconCursor";
+import { createEditorPointerViewport } from "./codeEditor/replayPointerViewport";
+import { fitSidebarPointer } from "./fileSidebar/sidebarPointer";
 import {
   isRecordedCursorVisibilityDetail,
   RECORDED_CURSOR_VISIBILITY_EVENT,
@@ -89,6 +91,7 @@ const CursorComponent: React.FC<{
 
     let animationFrameId = 0;
     let cursorSampleIndex = 0;
+    const fitEditorPointer = createEditorPointerViewport();
     let isPressedGlyph = false;
     // Where the previous frame was, to tell a press crossed during playback
     // from a seek or a resume landing mid-press.
@@ -151,12 +154,18 @@ const CursorComponent: React.FC<{
       const time = snapshot.context.timeline.currentTime;
       const result = getCursorPositionAtTime(cursorSamples, time, cursorSampleIndex);
 
+      let cursorPosition = null;
       if (result) {
         cursorSampleIndex = result.index;
         detectPress(result.index, time);
+        const cursor = fitEditorPointer(
+          result.cursor,
+          cursorSamples[result.index].target,
+          snapshot.context.pendingPlaybackEditorSync ? null : snapshot.context.editorRefs.editor,
+          snapshot.context.currentFrame?.state.viewState?.viewState,
+        );
+        cursorPosition = fitSidebarPointer(resolveCursorViewportPosition(cursor), cursor);
       }
-
-      const cursorPosition = result ? resolveCursorViewportPosition(result.cursor) : null;
 
       if (!cursorPosition) {
         element.style.opacity = "0";
@@ -194,8 +203,8 @@ const CursorComponent: React.FC<{
       aria-hidden="true"
       style={{
         position: hasParent ? "absolute" : "fixed",
-        left: -7,
-        top: -5,
+        left: -CURSOR_HOTSPOT.x,
+        top: -CURSOR_HOTSPOT.y,
         width: 24,
         height: 24,
         pointerEvents: "none",

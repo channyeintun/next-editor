@@ -1,4 +1,5 @@
 import type { RefObject } from "react";
+import { PREVIEW_FRAME_TARGET } from "./rrwebViewport";
 
 interface RuntimePreviewRendererProps {
   iframeRef: RefObject<HTMLIFrameElement | null>;
@@ -27,18 +28,13 @@ export function RuntimePreviewRenderer({
   allowSameOrigin,
   inert = false,
 }: RuntimePreviewRendererProps) {
-  // During runtime playback the recorded session is replayed by an rrweb Replayer
-  // that mounts its own iframe into this container — the live runtime iframe is not
-  // used. `data-cursor-replay-target` keeps the replayed cursor aligned over the
-  // preview region (same bounds the live iframe would occupy).
+  // rrwebViewport marks the fitted iframe inside this container as the target.
   if (isRrwebReplayActive) {
     return (
       <div
         ref={replayContainerRef}
         inert={inert}
         className={`absolute inset-0 block size-full overflow-hidden bg-transparent ${disablePointerEvents ? "pointer-events-none" : ""}`}
-        data-cursor-replay-target="preview-frame"
-        data-cursor-replay-scale="content"
       />
     );
   }
@@ -72,7 +68,7 @@ export function RuntimePreviewRenderer({
       className={`absolute inset-0 block border-0 bg-transparent align-middle size-full ${disablePointerEvents ? "pointer-events-none" : ""}`}
       title="Runtime Preview"
       sandbox={sandbox}
-      data-cursor-replay-target="preview-frame"
+      data-cursor-replay-target={PREVIEW_FRAME_TARGET}
       data-cursor-replay-scale="content"
     />
   );

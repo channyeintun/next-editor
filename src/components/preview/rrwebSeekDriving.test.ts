@@ -364,6 +364,30 @@ describe("rrweb preview replayer seeks inside a snapshot", () => {
   const replayedStep = (root: HTMLElement) =>
     root.querySelector("iframe")?.contentDocument?.getElementById("step")?.textContent;
 
+  it("keeps the recorded viewport through a resize, the late seed paint and a seek back", async () => {
+    const root = mountReplayRoot();
+    Object.defineProperties(root, { clientWidth: { value: 300 }, clientHeight: { value: 400 } });
+    const events = stepsWithCheckpoint();
+    events.splice(3, 0, {
+      type: 3,
+      timestamp: 1_150,
+      data: { source: 4, width: 400, height: 640 },
+    });
+    const preview = new RrwebPreviewReplayer({ root, events }, CountingReplayer);
+    const frame = root.querySelector("iframe")!;
+    expect(frame.style.width).toBe("600px");
+    preview.seekToRecordingTime(1_220);
+    await sleep(5);
+    expect(frame.style.width).toBe("400px");
+    expect(frame.style.height).toBe("640px");
+    expect(frame.style.transform).toContain("scale(0.625)");
+    preview.seekToRecordingTime(1_140);
+    expect(frame.style.width).toBe("600px");
+    expect(frame.style.height).toBe("400px");
+    expect(frame.style.transform).toContain("scale(0.5)");
+    preview.destroy();
+  });
+
   it("shows the checkpoint, not the seed, when playback starts while it was serialized", async () => {
     const root = mountReplayRoot();
     // As the app does: the first seek lands before rrweb's own seed paint.

@@ -28,6 +28,8 @@ import { WorkspaceEventRecorder } from "./WorkspaceEventRecorder";
 import BinaryFilePreview from "./BinaryFilePreview";
 import RuntimeDock from "./terminalPanel/RuntimeDock";
 import { createEditorViewStates } from "./codeEditor/editorViewStates";
+import { attachEditorPointer } from "./codeEditor/editorPointer";
+import { EDITOR_POINTER_TARGET } from "./codeEditor/replayPointerViewport";
 import { createMonacoTextEditEvent } from "./codeEditor/textEditEvent";
 import { useCollaborationPresence } from "./codeEditor/useCollaborationPresence";
 import { useFollowViewport } from "./codeEditor/useFollowViewport";
@@ -642,6 +644,7 @@ const CodeEditorComponent: React.FC<CodeEditorProps> = ({ isAuthoring = false, b
     ];
     yMonacoBinding.reconcile(editor);
     presence.publishViewport(editor);
+    return attachEditorPointer(editor);
   };
 
   // This component re-renders on every keystroke (the editor state carries the
@@ -672,6 +675,7 @@ const CodeEditorComponent: React.FC<CodeEditorProps> = ({ isAuthoring = false, b
     <div
       className="h-full flex flex-col"
       data-cursor-replay-target="workspace"
+      data-cursor-replay-scale="horizontal-edges"
       inert={isWorkspaceCovered}
     >
       {workspaceEventRecorder}
@@ -708,7 +712,7 @@ const CodeEditorComponent: React.FC<CodeEditorProps> = ({ isAuthoring = false, b
                 (isPlaying ? " playback-mode" : "") +
                 (isRunnerDockFullHeight ? " hidden" : "")
               }
-              data-cursor-replay-target="code-editor"
+              data-cursor-replay-target={EDITOR_POINTER_TARGET}
             >
               {isBinaryActiveFile || !activeModel ? (
                 <BinaryFilePreview key={activeFile.path} file={activeFile} />

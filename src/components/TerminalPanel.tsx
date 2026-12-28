@@ -30,6 +30,7 @@ import type {
 } from "../types/runtime";
 import {
   ANSI,
+  COMMAND_BAR_TARGETS,
   colorizeTaggedLine,
   describeRunnerOutput,
   dockContentSizeClassName,
@@ -333,6 +334,7 @@ function TerminalPanel() {
           fillsColumn,
         )}`}
         data-cursor-replay-target="runtime-dock"
+        data-cursor-replay-scale="horizontal-edges"
       >
         <RuntimeDockHeader
           tabs={DOCK_TABS}
@@ -356,6 +358,8 @@ function TerminalPanel() {
                 <button
                   type="button"
                   aria-pressed={isActiveSession}
+                  data-cursor-replay-target={`runtime-session:${session.id}`}
+                  data-cursor-replay-scale="content"
                   disabled={isPlaybackSnapshotActive}
                   onClick={() => {
                     setActiveTab("terminal");
@@ -380,6 +384,7 @@ function TerminalPanel() {
                   // the icon 11px from the tab's edge.
                   className="mr-1.5 inline-flex size-6 items-center justify-center rounded-md text-slate-500 transition-colors hover:text-white disabled:cursor-default disabled:hover:text-slate-500"
                   aria-label={`Close ${session.title}`}
+                  data-cursor-replay-target={`runtime-close:${session.id}`}
                   title={`Close ${session.title}`}
                 >
                   <X size={14} />
@@ -401,6 +406,7 @@ function TerminalPanel() {
             }}
             className="inline-flex shrink-0 items-center justify-center rounded-md text-slate-500 transition-colors hover:text-white size-10 disabled:cursor-default disabled:hover:text-slate-500"
             aria-label="New terminal"
+            data-cursor-replay-target="runtime-new-terminal"
             title="New terminal"
           >
             <Plus size={16} />
@@ -412,9 +418,16 @@ function TerminalPanel() {
           <>
             {displayActiveTab === "runner" && (
               <div className={`flex ${dockContentSizeClass} flex-col ${RUNTIME_PANEL_BG}`}>
-                <div className={RUNTIME_COMMAND_BAR_CLASS}>
+                <div
+                  className={RUNTIME_COMMAND_BAR_CLASS}
+                  data-cursor-replay-target={COMMAND_BAR_TARGETS.bar}
+                  data-cursor-replay-scale="content"
+                >
                   <div className="flex min-w-0 items-center gap-2.5">
-                    <p className={RUNTIME_COMMAND_TEXT_CLASS}>
+                    <p
+                      className={RUNTIME_COMMAND_TEXT_CLASS}
+                      data-cursor-replay-target={COMMAND_BAR_TARGETS.command}
+                    >
                       {runnerConfig.enabled ? runnerCommand : "Runner disabled"}
                     </p>
                     {isBusy ? (
@@ -443,6 +456,8 @@ function TerminalPanel() {
                       }
                       className="rounded-md px-3 py-1.5 text-[13px] font-bold uppercase tracking-[0.04em] text-slate-300 transition-colors hover:bg-[#222831] hover:text-white disabled:cursor-not-allowed disabled:text-slate-600 disabled:hover:bg-transparent disabled:hover:text-slate-600"
                       title="Clear the console"
+                      data-cursor-replay-target={COMMAND_BAR_TARGETS.clear}
+                      data-cursor-replay-scale="content"
                     >
                       Clear
                       <HoverRing />
@@ -453,6 +468,8 @@ function TerminalPanel() {
                         void rerunRunner();
                       }}
                       disabled={isPlaybackSnapshotActive || !runnerConfig.enabled || isBusy}
+                      data-cursor-replay-target={COMMAND_BAR_TARGETS.run}
+                      data-cursor-replay-scale="content"
                       className="rounded-md bg-[#173925] px-3 py-1.5 text-[13px] font-bold uppercase tracking-[0.04em] text-[#58d88d] transition-colors hover:bg-[#1f4a31] hover:text-[#75efa6] disabled:cursor-not-allowed disabled:bg-[#17241e] disabled:text-[#4f8e68]"
                     >
                       RUN
@@ -463,6 +480,7 @@ function TerminalPanel() {
                       disabled={isPlaybackSnapshotActive}
                       className="inline-flex size-8 items-center justify-center rounded-md text-slate-500 transition-colors hover:text-slate-200 disabled:cursor-default disabled:hover:text-slate-500"
                       aria-label="Open runner settings"
+                      data-cursor-replay-target="runtime-runner-settings"
                       title="Open runner settings"
                     >
                       <Settings size={16} />
@@ -532,6 +550,7 @@ function TerminalPanel() {
                   <button
                     type="button"
                     disabled={isPlaybackSnapshotActive || !effectiveActiveTerminalSessionId}
+                    data-cursor-replay-target="runtime-interrupt"
                     onClick={() => {
                       void sendTerminalInput("\u0003");
                     }}

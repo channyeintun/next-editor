@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { ChevronDown, ChevronUp, Maximize2, Minimize2 } from "lucide-react";
 import type { RuntimeDockLayout } from "../../hooks/useRuntimeDockLayout";
+import { STUDIO_DOCK_TOGGLE_TARGET_ID } from "../../studio/targets";
 import type { RuntimeDockTab } from "../../types/runtime";
 import { dockTabStateClassName } from "./runtimeDockHelpers";
 import HoverRing from "../hoverRing/HoverRing";
@@ -58,7 +59,11 @@ function RuntimeDockHeader({
   children,
 }: RuntimeDockHeaderProps) {
   return (
-    <div className="@container flex items-center border-b border-[#11151d] bg-[#1e2129] px-2">
+    <div
+      className="@container flex items-center border-b border-[#11151d] bg-[#1e2129] px-2"
+      data-cursor-replay-target="runtime-dock-header"
+      data-cursor-replay-scale="content"
+    >
       {/* The tabs scroll sideways inside their own strip so the height and
           collapse controls after it stay on screen on a narrow phone dock. */}
       <div className={DOCK_TAB_STRIP_CLASS}>
@@ -68,6 +73,8 @@ function RuntimeDockHeader({
           return (
             <button
               key={tab.id}
+              data-cursor-replay-target={`runtime-tab:${tab.id}`}
+              data-cursor-replay-scale="content"
               data-tour={tab.id === "agent" ? "agent" : undefined}
               type="button"
               aria-pressed={isActive}
@@ -104,6 +111,7 @@ function RuntimeDockHeader({
         // Like the collapse toggle, a viewer keeps it during playback; their choice stays
         // on screen without reaching the recording (see useRuntimeDockLayout).
         disabled={displayIsCollapsed}
+        data-cursor-replay-target="runtime-dock-height"
         onClick={toggleFullHeight}
         // The hover ring traces the whole 40px touch target, so its corner is rounded.
         className="inline-flex shrink-0 items-center justify-center rounded-md text-slate-400 transition-colors hover:text-white size-10 disabled:cursor-default disabled:opacity-40 disabled:hover:text-slate-500"
@@ -120,6 +128,7 @@ function RuntimeDockHeader({
       <button
         type="button"
         data-runtime-dock-toggle=""
+        data-cursor-replay-target={STUDIO_DOCK_TOGGLE_TARGET_ID}
         {...collapseToggleAttributes}
         onClick={toggleCollapsed}
         className="inline-flex shrink-0 items-center justify-center rounded-md text-slate-400 transition-colors hover:text-white size-10"

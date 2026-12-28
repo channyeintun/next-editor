@@ -229,6 +229,7 @@ function EditorLayout({
       ref={surfaceRef}
       className={`${fill ? "h-full flex-1 min-h-0" : "h-dvh"} relative flex flex-col text-white overflow-hidden`}
       data-cursor-replay-target="app"
+      data-cursor-replay-scale="edges"
     >
       <div className="flex-1 relative overflow-hidden" data-cursor-replay-target="editor-surface">
         <ScreenClipPlayback clips={currentRecording?.screenClips} cursor={<CursorComponent />}>

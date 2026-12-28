@@ -9,6 +9,7 @@ type CollaborationContextValue = ReturnType<typeof useCollaboration>;
 const stopFollowing = vi.fn<CollaborationContextValue["stopFollowing"]>();
 const retryAssets = vi.fn<CollaborationContextValue["retryAssets"]>();
 let isPlaying = false;
+let isRecording = false;
 
 vi.mock("../contexts/CollaborationContext", () => ({
   useOptionalCollaboration: () => ({
@@ -20,7 +21,8 @@ vi.mock("../contexts/CollaborationContext", () => ({
   }),
 }));
 vi.mock("../hooks/useNextEditorContext", () => ({
-  useNextEditorMetadata: (select?: MetadataSelector) => selectMetadata({ isPlaying }, select),
+  useNextEditorMetadata: (select?: MetadataSelector) =>
+    selectMetadata({ isPlaying, isRecording }, select),
 }));
 vi.mock("./CustomSlideRenderer", () => ({
   default: () => (
@@ -47,6 +49,20 @@ describe("SlidePreview local follow intent", () => {
     vi.clearAllMocks();
     sessionStorage.clear();
     isPlaying = false;
+    isRecording = false;
+  });
+
+  it("captures points on the scaled slide surface only while recording", () => {
+    const slide = () => <SlidePreview slides={slides} currentSlideIndex={0} isOpen />;
+    const view = render(slide());
+    const surface = screen
+      .getByTitle("Slide frame")
+      .closest('[data-cursor-replay-target="slide-content"]')!;
+    expect(surface.classList.contains("[&_iframe]:pointer-events-none")).toBe(false);
+    isRecording = true;
+    view.rerender(slide());
+    expect(surface.classList.contains("[&_iframe]:pointer-events-none")).toBe(true);
+    expect(screen.getByRole("button", { name: "Next slide" })).toBeEnabled();
   });
 
   it("stops following before minimizing and records only local view state", () => {

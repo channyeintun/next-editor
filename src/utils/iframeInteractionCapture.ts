@@ -279,6 +279,7 @@ export function createIframeInteractionCaptureScript(
           const signature = [
             nextMouseMove.clientX,
             nextMouseMove.clientY,
+            nextMouseMove.buttons,
             nextMouseMove.target.tagName,
           ].join(':');
 
@@ -294,26 +295,27 @@ export function createIframeInteractionCaptureScript(
           });
         };
 
-        addDocumentListener(
-          'mousemove',
-          (event) => {
-            if (!(event.target instanceof Element)) {
-              return;
-            }
-
-            pendingMouseMove = {
-              target: event.target,
-              clientX: event.clientX,
-              clientY: event.clientY,
-              buttons: event.buttons,
-            };
-
-            if (!mouseMoveFrame) {
-              mouseMoveFrame = window.requestAnimationFrame(flushMouseMove);
-            }
-          },
-          true,
-        );
+        // Cross-origin frames are the host's only source of these samples.
+        // Keep button edges even if both happen between animation frames.
+        const trackPoint = (event) => {
+          if (!(event.target instanceof Element)) return;
+          pendingMouseMove = {
+            target: event.target,
+            clientX: event.clientX,
+            clientY: event.clientY,
+            buttons: event.buttons,
+          };
+          if (event.type !== 'mousemove' && event.type !== 'pointermove') {
+            if (mouseMoveFrame) window.cancelAnimationFrame(mouseMoveFrame);
+            flushMouseMove();
+          } else if (!mouseMoveFrame) {
+            mouseMoveFrame = window.requestAnimationFrame(flushMouseMove);
+          }
+        };
+        const prefix = 'PointerEvent' in window ? 'pointer' : 'mouse';
+        for (const action of ['move', 'down', 'up']) {
+          addDocumentListener(prefix + action, trackPoint, true);
+        }
       }
 
       addDocumentListener(

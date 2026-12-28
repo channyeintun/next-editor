@@ -1,3 +1,14 @@
+import { STUDIO_RUN_BUTTON_TARGET_ID } from "../../studio/targets";
+
+// Both docks put the command on the left and the controls on the right. A
+// pointer aimed at Run must follow the button as the dock changes width.
+export const COMMAND_BAR_TARGETS = {
+  bar: "runtime-command-bar",
+  command: "runtime-command",
+  clear: "runtime-clear",
+  run: STUDIO_RUN_BUTTON_TARGET_ID,
+} as const;
+
 function formatTerminalContent(content: string): string {
   return content.replace(/\n{3,}/g, "\n\n").trim();
 }

@@ -38,6 +38,7 @@ function SlidePreview({
   positioning = "fixed",
 }: SlidePreviewProps) {
   const isPlaying = useNextEditorMetadata((m) => m.isPlaying);
+  const isRecording = useNextEditorMetadata((m) => m.isRecording);
   const collaboration = useOptionalCollaboration();
 
   const slideContentRef = useRef<HTMLDivElement>(null);
@@ -283,7 +284,9 @@ function SlidePreview({
           {/* Slide content area */}
           <div
             ref={slideContentRef}
-            className="relative w-full flex-1 bg-black"
+            // The sandboxed slide frames cannot report pointer positions.
+            // During a take let the host capture them on the scaled surface.
+            className={`relative w-full flex-1 bg-black${isRecording ? " [&_iframe]:pointer-events-none" : ""}`}
             data-cursor-replay-target="slide-content"
             data-cursor-replay-scale="content"
             onClick={(e) => e.stopPropagation()}

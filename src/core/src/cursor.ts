@@ -16,8 +16,10 @@ export interface CursorTargetRect {
 
 /**
  * A place in a target's own content, for targets whose content can move under
- * a still pointer. Over a terminal it is the written line, the character
- * offset within it, and where inside that character's cell (0–1 each way).
+ * a still pointer. In Monaco it records the one-based line and column of the
+ * nearest caret and the offset in text-grid units. Over a terminal it is the
+ * written line, the character offset within it, and where inside that
+ * character's cell (0–1 each way).
  * Over the whiteboard it is a scene point: `line` and `offset` are the whole
  * scene y and x, `dy` and `dx` their fractions. Only the target's own provider
  * (cursorCellAnchors.ts) reads the numbers.
@@ -38,7 +40,7 @@ export interface CursorTargetSnapshot {
   rect: CursorTargetRect;
   x: number;
   y: number;
-  /** Set over a terminal or the whiteboard: replay resolves it before the pixel offset. */
+  /** Replay resolves a content anchor before the pixel offset. */
   cell?: CursorCellAnchor;
 }
 

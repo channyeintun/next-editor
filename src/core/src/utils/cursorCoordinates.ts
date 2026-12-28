@@ -18,13 +18,23 @@ export const CURSOR_REPLAY_ROOT_TARGET_ID = "app";
 // from the live element, so the component that owns a scaled surface declares
 // it next to its target id.
 //
-// Every other target (the code editor, file explorer, terminal dock, layout
-// containers, app root) renders fixed-size, top-left-anchored content, so its
+// "horizontal-edges" keeps controls at either end of a flexible row in place.
+// "edges" also follows the bottom edge of the app for playback controls.
+// Other targets render fixed-size, top-left-anchored content, so their
 // cursor is anchored to the box's top-left by absolute offset instead — that
 // keeps the cursor over the same content when the box is merely resized (e.g.
 // the editor widens after the file explorer is hidden) rather than sliding it
 // sideways in proportion to the new width.
 export const CURSOR_REPLAY_SCALE_ATTRIBUTE = "data-cursor-replay-scale";
+
+// Old takes have the entire workspace/dock as the target of their toolbar
+// clicks. Preserve the distance to each edge across the outside thirds of
+// the smaller box, stretching the middle continuously between them.
+function mapEdgeOffset(x: number, before: number, after: number): number {
+  const edge = Math.min(before, after) / 3;
+  const progress = Math.max(0, Math.min(1, (x - edge) / (before - 2 * edge)));
+  return x + (after - before) * progress;
+}
 
 interface CreateCursorPositionOptions {
   clientX: number;
@@ -174,7 +184,7 @@ function createTargetSnapshot(
   };
 }
 
-// Where in a terminal's text a client point falls, when the target has one.
+// Where in the target's content a client point falls.
 function cellAt(target: Element | null, clientX: number, clientY: number): CursorCellAnchor | null {
   if (!target) return null;
   return getCursorCellAnchor(target)?.toCell(clientX, clientY) ?? null;
@@ -384,12 +394,13 @@ function resolveEndpointToViewport(
       ? null
       : findReplayTargetById(target.id, ownerDocument);
 
-  // Over a terminal, the place in its text wins over the pixel offset: the
-  // viewer's console may fit more or fewer rows than the recording's did, and
-  // the same pixel offset would then sit on a different line.
+  // Where the content has moved, the anchor wins over the pixel offset.
   if (target.cell && targetElement) {
-    const point = getCursorCellAnchor(targetElement)?.toClient(target.cell);
-    if (point) return point;
+    const provider = getCursorCellAnchor(targetElement);
+    if (provider) {
+      const point = provider.toClient(target.cell);
+      if (point || provider.hideWhenUnresolved) return point;
+    }
   }
 
   const currentRect =
@@ -403,10 +414,9 @@ function resolveEndpointToViewport(
     return resolveUntargetedPoint(cursor, ownerDocument);
   }
 
-  if (
-    target.id === CURSOR_REPLAY_VIEWPORT_TARGET_ID ||
-    targetElement?.getAttribute(CURSOR_REPLAY_SCALE_ATTRIBUTE) === "content"
-  ) {
+  if (currentRect.width <= 0 || currentRect.height <= 0) return null;
+  const scaling = targetElement?.getAttribute(CURSOR_REPLAY_SCALE_ATTRIBUTE);
+  if (target.id === CURSOR_REPLAY_VIEWPORT_TARGET_ID || scaling === "content") {
     return {
       x: currentRect.left + (target.x / target.rect.width) * currentRect.width,
       y: currentRect.top + (target.y / target.rect.height) * currentRect.height,
@@ -414,8 +424,16 @@ function resolveEndpointToViewport(
   }
 
   return {
-    x: currentRect.left + target.x,
-    y: currentRect.top + target.y,
+    x:
+      currentRect.left +
+      (scaling === "horizontal-edges" || scaling === "edges"
+        ? mapEdgeOffset(target.x, target.rect.width, currentRect.width)
+        : target.x),
+    y:
+      currentRect.top +
+      (scaling === "edges"
+        ? mapEdgeOffset(target.y, target.rect.height, currentRect.height)
+        : target.y),
   };
 }
 
@@ -430,11 +448,13 @@ export function resolveCursorViewportPosition(
   const tween = cursor.tween;
 
   if (tween) {
+    if (tween.progress <= 0) return resolveEndpointToViewport(tween.from, ownerDocument);
+    if (tween.progress >= 1) return resolveEndpointToViewport(tween.to, ownerDocument);
     const from = resolveEndpointToViewport(tween.from, ownerDocument);
     const to = resolveEndpointToViewport(tween.to, ownerDocument);
 
     if (!from || !to) {
-      return from ?? to;
+      return tween.progress < 0.5 ? from : to;
     }
 
     return {

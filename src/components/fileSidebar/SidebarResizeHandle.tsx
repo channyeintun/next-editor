@@ -173,6 +173,8 @@ export default function SidebarResizeHandle({ width, onWidthChange }: SidebarRes
       <div
         role="separator"
         aria-label="Resize file sidebar"
+        data-cursor-replay-target="file-sidebar-resize"
+        data-cursor-replay-scale="content"
         aria-orientation="vertical"
         aria-valuemin={MIN_FILE_SIDEBAR_WIDTH}
         aria-valuemax={getFileSidebarMaxWidth(

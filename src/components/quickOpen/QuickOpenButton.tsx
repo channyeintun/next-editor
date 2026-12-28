@@ -15,6 +15,7 @@ export default function QuickOpenButton() {
   return (
     <button
       id={GO_TO_FILE_BUTTON_ID}
+      data-cursor-replay-target={GO_TO_FILE_BUTTON_ID}
       type="button"
       aria-label="Go to file"
       aria-haspopup="dialog"

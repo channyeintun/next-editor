@@ -8,6 +8,7 @@ import HoverRing from "./hoverRing/HoverRing";
 import RuntimeDockHeader, { type RuntimeDockTabConfig } from "./terminalPanel/RuntimeDockHeader";
 import {
   ANSI,
+  COMMAND_BAR_TARGETS,
   colorizeTaggedLine,
   dockContentSizeClassName,
   dockRootSizeClassName,
@@ -38,11 +39,7 @@ import {
   clearRunnerConsole,
   resetRunnerConsoleForProject,
 } from "../runtime/playgroundConsoleStore";
-import {
-  STUDIO_DOCK_TOGGLE_TARGET_ID,
-  STUDIO_TARGET_ATTRIBUTE,
-  STUDIO_RUN_BUTTON_TARGET_ID,
-} from "../studio/targets";
+import { STUDIO_DOCK_TOGGLE_TARGET_ID, STUDIO_TARGET_ATTRIBUTE } from "../studio/targets";
 import type { PlaygroundRunTerminal } from "../runtime/playgroundLanguage";
 import type { RuntimeDockTab, RuntimeTerminalScrollLines } from "../types/runtime";
 
@@ -301,7 +298,9 @@ function PlaygroundRunnerPanel<Client, ErrorKind extends string, RunResult>({
   const runButton = (
     <button
       type="button"
-      {...{ [STUDIO_TARGET_ATTRIBUTE]: STUDIO_RUN_BUTTON_TARGET_ID }}
+      {...{ [STUDIO_TARGET_ATTRIBUTE]: COMMAND_BAR_TARGETS.run }}
+      data-cursor-replay-target={COMMAND_BAR_TARGETS.run}
+      data-cursor-replay-scale="content"
       onClick={() => {
         void handleRun();
       }}
@@ -318,6 +317,7 @@ function PlaygroundRunnerPanel<Client, ErrorKind extends string, RunResult>({
         fillsColumn,
       )}`}
       data-cursor-replay-target="runtime-dock"
+      data-cursor-replay-scale="horizontal-edges"
       {...{ [STUDIO_TARGET_ATTRIBUTE]: dockTargetId }}
     >
       {/* Unlike the Node.js runtime dock's, this collapse toggle carries no
@@ -338,9 +338,16 @@ function PlaygroundRunnerPanel<Client, ErrorKind extends string, RunResult>({
 
       {!displayIsCollapsed && displayActiveTab === "runner" && (
         <div className={`flex ${dockContentSizeClass} flex-col bg-[#15191f]`}>
-          <div className="flex min-h-15.5 items-center justify-between border-b border-[#11151d] bg-[#191d25] px-4 py-3">
+          <div
+            className="flex min-h-15.5 items-center justify-between border-b border-[#11151d] bg-[#191d25] px-4 py-3"
+            data-cursor-replay-target={COMMAND_BAR_TARGETS.bar}
+            data-cursor-replay-scale="content"
+          >
             <div className="flex min-w-0 items-center gap-2.5">
-              <p className="truncate font-mono text-[13px] font-semibold text-slate-300">
+              <p
+                className="truncate font-mono text-[13px] font-semibold text-slate-300"
+                data-cursor-replay-target={COMMAND_BAR_TARGETS.command}
+              >
                 {toolLabel}
               </p>
               {isRunning || isFormatting ? (
@@ -360,6 +367,8 @@ function PlaygroundRunnerPanel<Client, ErrorKind extends string, RunResult>({
                 disabled={isPlaybackSnapshotActive || effectiveConsoleLines.length === 0}
                 className="rounded-md px-3 py-1.5 text-[13px] font-bold uppercase tracking-[0.04em] text-slate-300 transition-colors hover:bg-[#222831] hover:text-white disabled:cursor-not-allowed disabled:text-slate-600 disabled:hover:bg-transparent disabled:hover:text-slate-600"
                 title="Clear the console"
+                data-cursor-replay-target={COMMAND_BAR_TARGETS.clear}
+                data-cursor-replay-scale="content"
               >
                 Clear
                 <HoverRing />
@@ -374,6 +383,8 @@ function PlaygroundRunnerPanel<Client, ErrorKind extends string, RunResult>({
                     disabled={isPlaybackSnapshotActive || !canFormatWorkspace}
                     className="rounded-md bg-[#222d3b] px-3 py-1.5 text-[13px] font-bold uppercase tracking-[0.04em] text-[#b5d5ff] transition-colors hover:bg-[#2a3a4d] hover:text-white disabled:cursor-not-allowed disabled:bg-[#1d232c] disabled:text-[#5c6a7c]"
                     title={format.buttonTitle}
+                    data-cursor-replay-target="runtime-format"
+                    data-cursor-replay-scale="content"
                   >
                     Format
                   </button>

@@ -4,6 +4,7 @@ import {
   createCursorPositionFromClientPoint,
   findCursorReplayRoot,
 } from "../utils/cursorCoordinates";
+import { CURSOR_LAYOUT_CHANGE } from "../utils/cursorLayout";
 import {
   isRecordedCursorVisibilityDetail,
   RECORDED_CURSOR_VISIBILITY_EVENT,
@@ -101,20 +102,53 @@ export const mouseTrackingActor = fromTypedCallback<
   // throttle.
   const getRootElement = (): Element | null => findCursorReplayRoot(document);
 
+  type Point = Pick<MouseEvent, "clientX" | "clientY"> &
+    Pick<MouseCursorPosition, "flags" | "angle" | "pressure">;
+  let parked: Point | null = null;
+  let layoutFrame = 0;
+
+  // Re-hit-test a resting pointer after virtual lines or sidebar rows scroll
+  // under it. Otherwise replay would carry the pointer away with the old text.
+  // Wait for the new lines to render and discard the work if the hand moved.
+  const refreshParkedPoint = () => {
+    if (!parked || layoutFrame || typeof document.elementFromPoint !== "function") return;
+    const point = parked;
+    layoutFrame = requestAnimationFrame(() => {
+      layoutFrame = 0;
+      if (parked !== point) return;
+      const hit = document.elementFromPoint(point.clientX, point.clientY);
+      const rootElement = getRootElement();
+      if (!hit || !rootElement?.contains(hit)) return;
+      reportMousePosition(
+        createCursorPositionFromClientPoint({
+          ...point,
+          visible: true,
+          eventTarget: hit,
+          rootElement,
+        }),
+      );
+    });
+  };
+
   const handlePointerEvent = (e: MouseEvent) => {
+    parked = null;
     const rootElement = getRootElement();
     if (rootElement && e.target instanceof Node && !rootElement.contains(e.target)) {
       return;
     }
 
+    const point = {
+      clientX: e.clientX,
+      clientY: e.clientY,
+      flags: getPointerFlags(e),
+      angle: getPointerAngle(e),
+      pressure: getPointerPressure(e),
+    };
+    if (!forceRecordedCursorHidden && e.target !== rootElement) parked = point;
     reportMousePosition(
       createCursorPositionFromClientPoint({
-        clientX: e.clientX,
-        clientY: e.clientY,
+        ...point,
         visible: !forceRecordedCursorHidden,
-        flags: getPointerFlags(e),
-        angle: getPointerAngle(e),
-        pressure: getPointerPressure(e),
         eventTarget: e.target,
         rootElement,
       }),
@@ -123,6 +157,7 @@ export const mouseTrackingActor = fromTypedCallback<
 
   const handleMouseLeave = (event: Event) => {
     if (!isPageBoundaryLeave(event, document)) return;
+    parked = null;
     reportMousePosition({ x: 0, y: 0, visible: false });
   };
 
@@ -132,6 +167,7 @@ export const mouseTrackingActor = fromTypedCallback<
     }
 
     forceRecordedCursorHidden = !event.detail.visible;
+    parked = event.detail.visible ? { clientX: event.detail.x, clientY: event.detail.y } : null;
     reportMousePosition(
       createCursorPositionFromClientPoint({
         clientX: event.detail.x,
@@ -154,7 +190,8 @@ export const mouseTrackingActor = fromTypedCallback<
       angle: getPointerAngle(e),
       pressure: getPointerPressure(e),
     }),
-    onPoint: ({ iframe, ...point }) =>
+    onPoint: ({ iframe, ...point }) => {
+      parked = null;
       reportMousePosition(
         createCursorPositionFromClientPoint({
           ...point,
@@ -162,7 +199,8 @@ export const mouseTrackingActor = fromTypedCallback<
           targetElement: iframe,
           rootElement: getRootElement(),
         }),
-      ),
+      );
+    },
   });
   for (const type of pointerEventTypes) {
     document.addEventListener(type, handlePointerEvent, {
@@ -174,11 +212,16 @@ export const mouseTrackingActor = fromTypedCallback<
     capture: true,
     signal: lifetime.signal,
   });
+  for (const type of ["scroll", CURSOR_LAYOUT_CHANGE]) {
+    document.addEventListener(type, refreshParkedPoint, { capture: true, signal: lifetime.signal });
+  }
+  window.addEventListener("resize", refreshParkedPoint, { signal: lifetime.signal });
   window.addEventListener(RECORDED_CURSOR_VISIBILITY_EVENT, handleRecordedCursorVisibility, {
     signal: lifetime.signal,
   });
 
   return () => {
+    if (layoutFrame) cancelAnimationFrame(layoutFrame);
     stopIframeTracking();
     lifetime.abort();
   };

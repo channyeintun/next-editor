@@ -30,6 +30,7 @@ export function PreviewHeaderButton() {
   return (
     <button
       data-tour="preview"
+      data-cursor-replay-target="header-preview"
       type="button"
       aria-label="Preview"
       aria-pressed={isOpen}
@@ -53,6 +54,7 @@ export function WhiteboardHeaderButton() {
   return (
     <button
       data-tour="whiteboard"
+      data-cursor-replay-target="header-whiteboard"
       type="button"
       aria-label="Whiteboard"
       aria-pressed={isOpen}
@@ -81,11 +83,16 @@ function EditorHeader({ isAuthoring, breadcrumb }: EditorHeaderProps) {
   const lessonType = useWorkspaceLessonType();
 
   return (
-    <div className="flex items-center justify-between gap-1 bg-[#11141c] px-2 py-1.5 sm:px-4">
+    <div
+      className="flex items-center justify-between gap-1 bg-[#11141c] px-2 py-1.5 sm:px-4"
+      data-cursor-replay-target="editor-header"
+      data-cursor-replay-scale="content"
+    >
       <div className="flex min-w-0 items-center gap-1 sm:gap-2">
         <Link
           to="/"
           aria-label="Next Editor home"
+          data-cursor-replay-target="header-home"
           title="Home"
           className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg"
         >

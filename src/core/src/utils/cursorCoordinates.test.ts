@@ -132,6 +132,44 @@ describe("cursorCoordinates", () => {
     });
   });
 
+  it("keeps old toolbar points near either edge and interpolates the space between", () => {
+    const row = document.createElement("div");
+    row.setAttribute("data-cursor-replay-target", "runtime-dock");
+    row.setAttribute(CURSOR_REPLAY_SCALE_ATTRIBUTE, "horizontal-edges");
+    document.body.append(row);
+    mockRect(row, { left: 200, top: 250, width: 1160, height: 350 });
+    const points = [34, 580, 1126].map((x) =>
+      createCursorPositionFromClientPoint({
+        clientX: x + 200,
+        clientY: 269,
+        visible: true,
+        eventTarget: row,
+      }),
+    );
+    mockRect(row, { left: 10, top: 430, width: 480, height: 210 });
+    expect(points.map(resolveCursorViewportPosition)).toEqual([
+      { x: 44, y: 449 },
+      { x: 250, y: 449 },
+      { x: 456, y: 449 },
+    ]);
+  });
+
+  it("keeps root-relative controls at the lower edge of a shorter app", () => {
+    const root = document.createElement("div");
+    root.setAttribute("data-cursor-replay-target", "app");
+    root.setAttribute(CURSOR_REPLAY_SCALE_ATTRIBUTE, "edges");
+    document.body.append(root);
+    mockRect(root, { left: 0, top: 0, width: 1440, height: 900 });
+    const cursor = createCursorPositionFromClientPoint({
+      clientX: 30,
+      clientY: 881,
+      visible: true,
+      eventTarget: root,
+    });
+    mockRect(root, { left: 10, top: 25, width: 720, height: 600 });
+    expect(resolveCursorViewportPosition(cursor)).toEqual({ x: 40, y: 606 });
+  });
+
   it("re-scales a viewport sample by the current window size", () => {
     // The viewport has no element to carry the attribute, so it scales by id.
     vi.spyOn(window, "innerWidth", "get").mockReturnValue(800);

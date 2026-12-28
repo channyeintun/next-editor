@@ -14,6 +14,7 @@ export default function FileSidebarToggleButton({ inHeader = false }: { inHeader
   return (
     <button
       id={TOGGLE_ID}
+      data-cursor-replay-target={TOGGLE_ID}
       type="button"
       aria-label="File explorer"
       aria-pressed={!isCollapsed}

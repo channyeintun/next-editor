@@ -317,6 +317,12 @@ export const getCursorPositionAtTime = (
   // until the next one. A tap's [press, release) — 13ms on a trackpad — reads
   // as pressed, and the stroke into a press does not.
   if (duration <= SPARSE_GAP_MS) {
+    // Scrolling can put a new file row or line of text under a still hand.
+    // That anchor belongs to the next layout. Gliding to it now would make
+    // the pointer move in the opposite direction to the scroll.
+    if (previous.x === next.x && previous.y === next.y && previous.target) {
+      return { cursor: copyCursorPosition(previous), index };
+    }
     // Dense samples of one continuous movement: interpolate across the span.
     const progress = Math.min(1, Math.max(0, (time - previous.timestamp) / duration));
     return { cursor: blendCursors(previous, next, progress, previous.flags), index };

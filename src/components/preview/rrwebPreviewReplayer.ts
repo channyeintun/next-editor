@@ -2,6 +2,7 @@ import type { Replayer } from "@rrweb/replay";
 import type { eventWithTime } from "@rrweb/types";
 import { RRWEB_EVENT_TYPE, RRWEB_INCREMENTAL_SOURCE } from "../../core/src/preview";
 import { createTopLayerReplayPlugin } from "./rrwebTopLayer";
+import { createRrwebViewport } from "./rrwebViewport";
 
 type ReplayerConstructor = (typeof import("@rrweb/replay"))["Replayer"];
 type ReplayModuleLoader = () => Promise<{ Replayer: ReplayerConstructor }>;
@@ -128,6 +129,7 @@ export class RrwebPreviewReplayer {
   private castEventCount: number | null = null;
   private castBaselineTime = 0;
   private destroyed = false;
+  private stopFitting?: () => void;
 
   constructor(
     { root, events }: RrwebPreviewReplayerOptions,
@@ -144,6 +146,7 @@ export class RrwebPreviewReplayer {
   }
 
   private createReplayer(): Replayer {
+    const viewport = createRrwebViewport(this.root);
     const replayer = new this.ReplayerConstructor(this.events, {
       root: this.root,
       liveMode: false,
@@ -159,14 +162,25 @@ export class RrwebPreviewReplayer {
       // animations simply run on the replay document's own clock.
       pauseAnimation: false,
       insertStyleRules: ["::selection { background-color: #b4d5fe; }"],
-      // Restores the recorded top-layer state rrweb itself does not replay.
-      plugins: [createTopLayerReplayPlugin()],
+      plugins: [createTopLayerReplayPlugin(), viewport.plugin],
     });
-    this.makeResponsive(replayer);
+    // Keep the fitted frame's containing block the size of the panel even
+    // when rrweb's own stylesheet makes the wrapper positioned.
+    replayer.wrapper.style.width = "100%";
+    replayer.wrapper.style.height = "100%";
+    // rrweb's fake pointer is unused — we have our own cursor-replay overlay.
+    const mouse = replayer.wrapper.querySelector<HTMLElement>(".replayer-mouse");
+    if (mouse) mouse.style.display = "none";
+    const { iframe } = replayer;
+    iframe.title = "Runtime Preview";
+    iframe.style.border = "0";
+    iframe.style.background = "transparent";
+    this.stopFitting = viewport.mount(iframe, this.events);
     return replayer;
   }
 
   private restartReplayer(): void {
+    this.stopFitting?.();
     try {
       this.replayer.destroy();
     } catch {
@@ -244,40 +258,13 @@ export class RrwebPreviewReplayer {
     return true;
   }
 
-  // The replay iframe fills the preview panel rather than rrweb's Meta-derived
-  // fixed pixel size, so it tracks the recorded float/unfloat panel size. Content
-  // fidelity comes from replaying the recorded DOM (exact rows/translateY), not
-  // from re-running the page at a specific width.
-  private makeResponsive(replayer: Replayer): void {
-    const { wrapper, iframe } = replayer;
-
-    if (wrapper) {
-      wrapper.style.width = "100%";
-      wrapper.style.height = "100%";
-      // rrweb's fake pointer is unused — we have our own cursor-replay overlay.
-      const mouse = wrapper.querySelector<HTMLElement>(".replayer-mouse");
-      if (mouse) {
-        mouse.style.display = "none";
-      }
-    }
-
-    if (iframe) {
-      // rrweb creates this frame with no name; give it the live frame's title
-      // so screen readers can identify it during playback (WCAG 4.1.2, H64).
-      iframe.title = "Runtime Preview";
-      iframe.style.width = "100%";
-      iframe.style.height = "100%";
-      iframe.style.border = "0";
-      iframe.style.background = "transparent";
-    }
-  }
-
   destroy(): void {
     if (this.destroyed) {
       return;
     }
 
     this.destroyed = true;
+    this.stopFitting?.();
     try {
       this.replayer.destroy();
     } catch {

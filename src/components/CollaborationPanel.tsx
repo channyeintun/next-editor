@@ -500,6 +500,8 @@ export default function CollaborationPanel() {
       <button
         ref={triggerRef}
         data-tour="collaboration"
+        data-cursor-replay-target="header-collaboration"
+        data-cursor-replay-scale="content"
         type="button"
         aria-expanded={isOpen}
         aria-haspopup="dialog"

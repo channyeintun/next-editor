@@ -287,6 +287,7 @@ export default function WorkspaceSettingsButton({ isAuthoring }: { isAuthoring: 
         <button
           ref={settingsButtonRef}
           data-tour="settings"
+          data-cursor-replay-target="header-settings"
           type="button"
           aria-label="Open workspace settings"
           aria-expanded={isMenuOpen}

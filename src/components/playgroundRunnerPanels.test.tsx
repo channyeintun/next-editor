@@ -570,14 +570,14 @@ describe("playground runner panels", () => {
     expect(screen.getByRole("button", { name: "Agent" })).toHaveAttribute("aria-pressed", "false");
     expect(screen.getByText(panel.command, { selector: "p" })).toBeInTheDocument();
     expect(screen.getByTestId("console")).toHaveAttribute("data-session", panel.surface);
-    expect(screen.getByRole("button", { name: "Run" })).toHaveAttribute(
-      "data-studio-target",
-      STUDIO_RUN_BUTTON_TARGET_ID,
-    );
+    const run = screen.getByRole("button", { name: "Run" });
+    expect(run).toHaveAttribute("data-studio-target", STUDIO_RUN_BUTTON_TARGET_ID);
+    expect(run).toHaveAttribute("data-cursor-replay-target", STUDIO_RUN_BUTTON_TARGET_ID);
     // The studio and the tour find the collapse toggle; the tour's Runner step,
     // which is about the Node.js runtime dock, does not.
     const collapse = screen.getByRole("button", { name: "Runtime dock" });
     expect(collapse).toHaveAttribute("data-studio-target", STUDIO_DOCK_TOGGLE_TARGET_ID);
+    expect(collapse).toHaveAttribute("data-cursor-replay-target", STUDIO_DOCK_TOGGLE_TARGET_ID);
     expect(collapse).toHaveAttribute("data-runtime-dock-toggle");
     expect(collapse).not.toHaveAttribute("data-tour");
   });

@@ -28,6 +28,7 @@ export function PdfButton() {
       className={HEADER_ICON_BUTTON_CLASS + " " + HEADER_ICON_BUTTON_NEUTRAL_CLASS}
       title={pdf.state?.document.name ?? "Open PDF · The whole file is included in a recording"}
       aria-label="Open PDF"
+      data-cursor-replay-target="header-pdf"
       aria-haspopup="dialog"
       onClick={(event) => pdf.open(event.currentTarget)}
     >

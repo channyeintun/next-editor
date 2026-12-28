@@ -8,9 +8,9 @@ import codeItalicUrl from "source-code-pro/WOFF2/TTF/SourceCodePro-It.ttf.woff2?
 import codeBoldUrl from "source-code-pro/WOFF2/TTF/SourceCodePro-Bold.ttf.woff2?url";
 import type { Monaco } from "./runtime";
 
-// The editor's text grid is part of every recording: a pointer sample over the
-// code is stored as a pixel offset from the editor's corner, so a viewer whose
-// grid differs sees the pointer on another line or character. Lessons were
+// Older recordings stored only pixel offsets from the editor's corner, so a
+// viewer whose grid differs sees the pointer on another character. New samples
+// also have a Monaco line and column (codeEditor/editorPointer.ts). Lessons were
 // recorded in Chrome on a Mac with Source Code Pro installed, so this
 // reproduces that grid on every OS:
 // - Both fonts ship with the app. Without them Windows draws Consolas (7.7px a
