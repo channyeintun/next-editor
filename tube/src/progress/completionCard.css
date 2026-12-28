@@ -1,0 +1,143 @@
+/* The same artwork fits both the share sheet and a full-page link. All
+   dimensions follow the available print width, including in a narrow modal. */
+.completion-print {
+  container-type: inline-size;
+  color: #f8fafb;
+  isolation: isolate;
+  text-align: left;
+}
+
+.completion-print-face {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 5cqi;
+  min-height: 54cqi;
+  overflow: hidden;
+  border: 1px solid #ffffff24;
+  border-radius: clamp(10px, 2cqi, 18px);
+  padding: 5.5cqi 6.2cqi;
+  background:
+    radial-gradient(ellipse at 76% 45%, #293136 0, transparent 49%),
+    linear-gradient(128deg, #20242b, #0e1117 46%, #14161b);
+  box-shadow:
+    inset 0 1px 0 #ffffff0a,
+    0 1.3cqi 4cqi #0003;
+}
+
+.completion-print-face::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.08;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' width='180' height='180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+.completion-mark {
+  position: absolute;
+  width: 43%;
+  top: 50%;
+  transform: translateY(-50%);
+  right: 2.6%;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .completion-mark {
+    animation: reveal-mark 620ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    transform-origin: center;
+  }
+  @keyframes reveal-mark {
+    from {
+      opacity: 0;
+      rotate: -12deg;
+      scale: 0.95;
+    }
+  }
+}
+
+.completion-print-signature {
+  font-size: max(14px, 2.55cqi);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+
+.completion-print-main {
+  width: 54%;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.completion-print-main p {
+  font-size: max(13px, 2.25cqi);
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+  color: #b8bdc5;
+}
+
+.completion-print-main bdi {
+  font-weight: 600;
+  color: #f5f6fa;
+}
+
+.completion-print-title {
+  margin-top: 1.4cqi;
+  font-size: max(24px, 6.2cqi);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.048em;
+}
+
+.completion-print-title[data-long="true"] {
+  font-size: max(17px, 4.25cqi);
+  line-height: 1.18;
+}
+
+.completion-print-title [lang="my"] {
+  letter-spacing: normal;
+}
+
+.completion-print-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.8cqi;
+  color: #c4c9cd;
+  font-size: max(12px, 1.85cqi);
+  font-weight: 500;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+.completion-print-foot time {
+  padding-left: 1.8cqi;
+  border-left: 1px solid #ffffff40;
+}
+
+@container (width < 425px) {
+  .completion-print-face {
+    padding: 7cqi;
+    min-height: 88cqi;
+    gap: 8cqi;
+  }
+  .completion-mark {
+    width: 38%;
+    top: 3cqi;
+    right: 3cqi;
+    transform: none;
+  }
+  .completion-print-main {
+    width: 100%;
+    margin-top: 23cqi;
+  }
+  .completion-print-title {
+    margin-top: 2cqi;
+    font-size: 8cqi;
+  }
+  .completion-print-title[data-long="true"] {
+    font-size: max(16px, 5.25cqi);
+  }
+}

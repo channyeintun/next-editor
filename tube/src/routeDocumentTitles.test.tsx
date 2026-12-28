@@ -13,6 +13,9 @@ const queries = vi.hoisted(() => ({
 
 vi.mock("./hooks/useLessons", () => ({ useLesson: () => queries.lesson }));
 vi.mock("./hooks/usePlaylists", () => ({ usePlaylist: () => queries.playlist }));
+vi.mock("./progress/useProgress", () => ({
+  useProgress: () => ({ completed: new Set(), playlistCounts: {} }),
+}));
 vi.mock("@next-editor/infra", () => ({
   AuthMenu: () => null,
   avatarProxyUrl: (url: string) => url,

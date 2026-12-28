@@ -207,6 +207,12 @@ export const router = createBrowserRouter([
     HydrateFallback: EditorRouteHydrateFallback,
     ErrorBoundary: RouteErrorBoundary,
   },
+  {
+    path: "/completion/:id",
+    lazy: lazyRoute(() => import("../tube/src/progress/CompletionPage"), "/completion/:id"),
+    HydrateFallback: RouteHydrateFallback,
+    ErrorBoundary: RouteErrorBoundary,
+  },
   // The gallery routes import their own page modules, not the tube package's
   // barrel: that re-exports the lesson route too, and with it the lesson player
   // (Editor, collaboration, the recording codec), which the gallery's

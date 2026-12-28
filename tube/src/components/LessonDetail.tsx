@@ -8,6 +8,8 @@ import Breadcrumb from "@app/components/Breadcrumb";
 import { useEmbedded } from "@app/utils/embed";
 import { lessonHref, playlistHref } from "../lib/links";
 import PlaylistLessonsMenu from "./PlaylistLessonsMenu";
+import { useCompletion } from "../progress/useCompletion";
+import { PlayerProgress } from "../progress/ProgressControls";
 
 interface LessonDetailLocationState {
   /** Set by the "Continue to Next" auto-advance navigation so the next lesson
@@ -35,8 +37,11 @@ export default function LessonDetail({
   // treated as no playlist context at all.
   const playlistMode = Boolean(playlist && currentIndex !== -1);
   const nextLesson = playlistMode && playlist ? playlist.lessons[currentIndex + 1] : undefined;
+  const tracking = !isDraft && !embedded;
+  const result = useCompletion(playlistMode && playlist ? playlist : lesson, tracking);
 
   const handleEnded = () => {
+    if (result.finish(lesson.slug)) return;
     if (!nextLesson || !listSlug) return;
     const { continueToNext } = playbackSettingsStore.getSnapshot().context;
     if (!continueToNext) return;
@@ -65,38 +70,50 @@ export default function LessonDetail({
   }, [autoplayOverride, location.key]);
 
   return (
-    <Editor
-      readOnly
-      recordingUrl={`/${lesson.ne}`}
-      breadcrumb={
-        embedded ? undefined : (
-          <Breadcrumb
-            title={lesson.title}
-            // Opened from a playlist: the trail leads back to that playlist,
-            // and the lesson's own crumb opens the playlist's lessons, in order.
-            // An unpublished draft lives only in My Library, so its trail leads
-            // back there instead of the public gallery.
-            parent={
-              playlistMode && playlist
-                ? { to: playlistHref(playlist.slug), label: playlist.title }
-                : isDraft && lesson.authorUrl
-                  ? { to: lesson.authorUrl, label: "My Library" }
-                  : undefined
-            }
-            menu={
-              playlistMode && playlist
-                ? {
-                    label: `Lessons in ${playlist.title}`,
-                    content: <PlaylistLessonsMenu playlist={playlist} currentSlug={lesson.slug} />,
-                  }
-                : undefined
-            }
-          />
-        )
-      }
-      playlistMode={playlistMode}
-      onEnded={handleEnded}
-      autoplayOverride={autoplayOverride}
-    />
+    <>
+      <Editor
+        readOnly
+        recordingUrl={`/${lesson.ne}`}
+        breadcrumb={
+          embedded ? undefined : (
+            <>
+              <Breadcrumb
+                title={lesson.title}
+                // Opened from a playlist: the trail leads back to that playlist,
+                // and the lesson's own crumb opens the playlist's lessons, in order.
+                // An unpublished draft lives only in My Library, so its trail leads
+                // back there instead of the public gallery.
+                parent={
+                  playlistMode && playlist
+                    ? { to: playlistHref(playlist.slug), label: playlist.title }
+                    : isDraft && lesson.authorUrl
+                      ? { to: lesson.authorUrl, label: "My Library" }
+                      : undefined
+                }
+                menu={
+                  playlistMode && playlist
+                    ? {
+                        label: `Lessons in ${playlist.title}`,
+                        content: (
+                          <PlaylistLessonsMenu
+                            playlist={playlist}
+                            currentSlug={lesson.slug}
+                            result={result}
+                          />
+                        ),
+                      }
+                    : undefined
+                }
+              />
+              {tracking && <PlayerProgress result={result} playlist={playlistMode} />}
+            </>
+          )
+        }
+        playlistMode={playlistMode}
+        onEnded={handleEnded}
+        autoplayOverride={autoplayOverride}
+      />
+      {result.dialog}
+    </>
   );
 }

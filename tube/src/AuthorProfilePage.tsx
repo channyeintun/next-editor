@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router";
+import { GalleryProgress } from "./progress/CardProgress";
 import GalleryShell from "@app/components/GalleryShell";
 import { AuthMenu, avatarProxyUrl, useAuth, useAuthorProfile } from "@next-editor/infra";
 import Breadcrumb from "@app/components/Breadcrumb";
@@ -42,7 +43,11 @@ export default function AuthorProfilePage({ username }: { username: string }) {
     );
   }
 
-  return <PublicAuthorProfile username={username} />;
+  return (
+    <GalleryProgress>
+      <PublicAuthorProfile username={username} />
+    </GalleryProgress>
+  );
 }
 
 function PublicAuthorProfile({ username }: { username: string }) {

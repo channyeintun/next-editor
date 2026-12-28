@@ -6,6 +6,7 @@ import type { Env } from "./env";
 import { galleryRoute } from "./routes/gallery";
 import { lessonsRoute } from "./routes/lessons";
 import { playlistsRoute } from "./routes/playlists";
+import { completionsRoute, progressRoute } from "./routes/progress";
 import { authorsRoute } from "./routes/authors";
 import { searchRoute } from "./routes/search";
 import { mediaRoute } from "./routes/media";
@@ -28,6 +29,7 @@ import { PUBLISHED_SCRIPTS_PATH } from "../../src/studio/plans/publishedScripts"
 import { LANDING_DOCUMENT_URLS, serveAppShell, serveLandingDocument } from "./ssr/staticDocuments";
 import { serveLessonDetailDocument } from "./ssr/lessonDetailRoute";
 import { serveLearnGalleryDocument } from "./ssr/learnGalleryRoute";
+import { serveCompletionDocument } from "./ssr/completionRoute";
 import { serveStaticFile } from "./staticAssets";
 import { frameAncestorsPolicy, sameSiteFramingGuard } from "./framing";
 import { requestHostGuard } from "./localDevHost";
@@ -112,6 +114,8 @@ app.get("/api/health", (c) => c.json({ status: "ok" }));
 app.route("/api/lessons", lessonsRoute);
 app.route("/api/gallery", galleryRoute);
 app.route("/api/playlists", playlistsRoute);
+app.route("/api/progress", progressRoute);
+app.route("/api/completions", completionsRoute);
 app.route("/api/authors", authorsRoute);
 app.route("/api/search", searchRoute);
 app.route("/media", mediaRoute);
@@ -161,6 +165,8 @@ app.on(["GET", "HEAD"], LANDING_DOCUMENT_URLS, (c) => serveAppShell(c.env.ASSETS
 // into React Query's cache and the first row's thumbnails preloaded, on top of
 // the SPA shell.
 app.get("/learn", (c) => serveLearnGalleryDocument(c.env, c.req.raw));
+
+app.get("/completion/:id", (c) => serveCompletionDocument(c.env, c.req.raw, c.req.param("id")));
 
 // Data-only SSR for lesson detail (ssr/lessonDetailRoute.ts): per-lesson
 // metadata for crawlers and the row dehydrated into React Query's cache, on

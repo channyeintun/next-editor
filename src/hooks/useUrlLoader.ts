@@ -41,6 +41,11 @@ export type UrlLoader = ReturnType<typeof useUrlLoader>;
  */
 export const useUrlLoader = () => {
   const [isLoading, setIsLoading] = useState(false);
+  // The first playable prefix clears isLoading. Only a successful download
+  // identifies a lesson for its end callback, even if that prefix can play.
+  const [loadedSource, setLoadedSource] = useState<{ url: string; recordingId: string } | null>(
+    null,
+  );
   // Surfaces a human-readable load failure to the UI instead of a blocking `alert()`,
   // so callers can render an inline, themeable error panel (with retry) in context.
   const [failure, setFailure] = useState<LoadFailure | null>(null);
@@ -56,6 +61,7 @@ export const useUrlLoader = () => {
     const abortController = new AbortController();
     abortControllerRef.current = abortController;
     setIsLoading(true);
+    setLoadedSource(null);
     setFailure(null);
     return {
       signal: abortController.signal,
@@ -107,10 +113,12 @@ export const useUrlLoader = () => {
       throw new Error(message);
     }
 
+    let recordingId: string | null = null;
     const failed = await failureOf(() =>
       loadRecordingFromUrl(url, signal, {
         isStale,
         load: (recording) => {
+          recordingId = recording.id;
           loadRecording(recording);
           setIsLoading(false);
         },
@@ -130,6 +138,7 @@ export const useUrlLoader = () => {
       setIsLoading(false);
       throw failed.error;
     }
+    if (!failed && recordingId !== null) setLoadedSource({ url, recordingId });
     setIsLoading(false);
   };
 
@@ -139,6 +148,7 @@ export const useUrlLoader = () => {
     fetchNextEditorFile,
     importNextEditorFile,
     isNextEditorUrl,
+    loadedSource,
     isLoading,
     error: failure?.message ?? null,
     /** Repeats a failed URL load; undefined when the last failure was a file. */

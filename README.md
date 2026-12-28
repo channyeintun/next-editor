@@ -133,6 +133,12 @@ header). Each runs in one of three places:
   (publish, unpublish, rename, re-thumbnail, delete), and ordered playlists
   (`/learn/playlist/:slug`). Lesson pages are resolved at the edge, so crawlers see each lesson's
   title and description.
+- Playback reaching the end marks a published lesson complete. The playlist shows your progress
+  and **Continue** opens the first unfinished lesson. Guests keep progress in their browser and
+  can choose to save it to their account after signing in.
+- Finish a standalone lesson or every published lesson in a playlist to unlock **Share completion**.
+  Creating a public link requires sign-in. Anyone with the link can see your public username,
+  the title, lesson count and completion date. Progress is private until you create a link.
 
 ### Studio
 

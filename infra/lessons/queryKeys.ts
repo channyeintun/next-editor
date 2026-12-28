@@ -63,17 +63,21 @@ export const searchKeys = {
   query: (q: string) => ["search", q] as const,
 };
 
+export const progressKeys = {
+  mine: ["progress", "mine"] as const,
+  account: (userId: string | undefined) => ["progress", "mine", userId] as const,
+};
+
 /**
- * Prefixes of the lesson and playlist queries holding the signed-in owner's own
- * data (drafts, private membership). Their keys carry no user id, so they are
- * dropped when the session ends or changes hands (clearOwnerScopedQueries in
- * infra/client/auth/useAuth.ts); playlistKeys.forLesson sits under
- * playlistKeys.mine.
+ * Private lesson data (drafts, playlist membership and learner progress).
+ * Clear it on sign-out and account changes in infra/client/auth/useAuth.ts.
+ * playlistKeys.forLesson sits under playlistKeys.mine.
  */
 export const ownerScopedLessonQueryKeys = [
   lessonKeys.mine,
   playlistKeys.mine,
   playlistKeys.allMembers,
+  progressKeys.mine,
 ] as const;
 
 /**

@@ -393,6 +393,8 @@ export default () =>
         "/api/gallery": "http://localhost:8787",
         // Public catalog reads: playlists, author profiles and search.
         "/api/playlists": "http://localhost:8787",
+        "/api/progress": "http://localhost:8787",
+        "/api/completions": "http://localhost:8787",
         "/api/authors": "http://localhost:8787",
         "/api/search": "http://localhost:8787",
         "/api/auth": "http://localhost:8787",

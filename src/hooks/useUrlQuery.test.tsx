@@ -16,6 +16,20 @@ function inRouterAt(entry: string) {
 }
 
 describe("useUrlQuery", () => {
+  it("only identifies the recording loaded from the current lesson URL", () => {
+    const { loader } = fakeLoader();
+    loader.loadedSource = { url: `${window.location.origin}/a.ne`, recordingId: "first" };
+    const { result, rerender } = renderHook((url) => useUrlQuery(loader, url), {
+      wrapper: inRouterAt("/learn/a"),
+      initialProps: "/a.ne",
+    });
+    expect(result.current).toBe("first");
+
+    // The previous lesson can finish before the new URL's load takes over.
+    rerender("/b.ne");
+    expect(result.current).toBeNull();
+  });
+
   it("does not reload the lesson when another query param changes", () => {
     const { loader, fetchNextEditorFile } = fakeLoader();
     const { result } = renderHook(

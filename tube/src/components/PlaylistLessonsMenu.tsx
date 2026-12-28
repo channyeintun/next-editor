@@ -4,6 +4,9 @@ import { Play } from "lucide-react";
 import LangText from "@app/components/LangText";
 import type { Playlist } from "../types";
 import { lessonHref } from "../lib/links";
+import { ProgressMeter } from "../progress/ProgressControls";
+import { CompletionCheck } from "../progress/ProgressRing";
+import type { Completion } from "../progress/useCompletion";
 
 /**
  * The playlist's lessons, in order, under the lesson page's title crumb
@@ -14,9 +17,11 @@ import { lessonHref } from "../lib/links";
 export default function PlaylistLessonsMenu({
   playlist,
   currentSlug,
+  result,
 }: {
   playlist: Playlist;
   currentSlug: string;
+  result?: Completion;
 }) {
   const listRef = useRef<HTMLOListElement>(null);
   const position = playlist.lessons.findIndex((lesson) => lesson.slug === currentSlug) + 1;
@@ -40,6 +45,11 @@ export default function PlaylistLessonsMenu({
           <p className="text-xs text-slate-300">
             Lesson {position} of {playlist.lessons.length}
           </p>
+        )}
+        {result && !result.progress.loading && result.total > 0 && (
+          <div className="mt-3">
+            <ProgressMeter result={result} />
+          </div>
         )}
       </div>
       {/* `relative`, so each item's offsetTop is measured from the list. */}
@@ -70,6 +80,12 @@ export default function PlaylistLessonsMenu({
                 <span className={`min-w-0 flex-1 line-clamp-2 ${current ? "font-semibold" : ""}`}>
                   <LangText text={lesson.title} />
                 </span>
+                {result?.progress.completed.has(lesson.slug) && (
+                  <span className="mt-0.5">
+                    <CompletionCheck />
+                    <span className="sr-only">, completed</span>
+                  </span>
+                )}
                 {lesson.duration ? (
                   <>
                     <span

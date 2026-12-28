@@ -8,6 +8,10 @@ import {
   escapeAttribute,
   serializeForScript,
   serverQueryStateScript,
+  setCanonical,
+  setMeta,
+  setTitle,
+  removeMeta,
 } from "./documentHtml";
 import { rewriteHtmlAsset } from "./rewriteHtmlAsset";
 
@@ -19,47 +23,6 @@ import { rewriteHtmlAsset } from "./rewriteHtmlAsset";
 // browser never re-fetches what the server already looked up. String-based,
 // with documentHtml.ts's helpers; every replacement below is a function, for
 // the reason given at appendToHead.
-
-function escapeText(value: string): string {
-  return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-}
-
-function escapeRegExp(value: string): string {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}
-
-// The static index.html writes its meta tags across several lines, so match on
-// the attribute rather than a fixed tag string. Replaces in place when the tag
-// exists (keeping document order sensible) and appends otherwise.
-function setMeta(
-  document: string,
-  attribute: "name" | "property",
-  key: string,
-  content: string,
-): string {
-  const tag = `<meta ${attribute}="${key}" content="${escapeAttribute(content)}" />`;
-  const pattern = new RegExp(`<meta[^>]*\\s${attribute}="${escapeRegExp(key)}"[^>]*>`, "i");
-  return pattern.test(document)
-    ? document.replace(pattern, () => tag)
-    : appendToHead(document, tag);
-}
-
-function removeMeta(document: string, attribute: "name" | "property", key: string): string {
-  const pattern = new RegExp(`\\s*<meta[^>]*\\s${attribute}="${escapeRegExp(key)}"[^>]*>`, "i");
-  return document.replace(pattern, "");
-}
-
-function setTitle(document: string, title: string): string {
-  return document.replace(/<title>[\s\S]*?<\/title>/i, () => `<title>${escapeText(title)}</title>`);
-}
-
-function setCanonical(document: string, href: string): string {
-  const tag = `<link rel="canonical" href="${escapeAttribute(href)}" />`;
-  const pattern = /<link[^>]*\srel="canonical"[^>]*>/i;
-  return pattern.test(document)
-    ? document.replace(pattern, () => tag)
-    : appendToHead(document, tag);
-}
 
 const IMAGE_MIME_TYPES: Record<string, string> = {
   avif: "image/avif",

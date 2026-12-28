@@ -1,3 +1,4 @@
+import { GalleryProgress } from "./progress/CardProgress";
 import GalleryShell from "@app/components/GalleryShell";
 import { useDocumentTitle } from "@app/hooks/useDocumentTitle";
 import { AuthMenu } from "@next-editor/infra";
@@ -12,7 +13,9 @@ export default function LearnPage() {
       {/* No visible title (content-first), but heading navigation still
           needs a top-level heading naming the view. */}
       <h1 className="sr-only">Lessons</h1>
-      <LessonGrid />
+      <GalleryProgress>
+        <LessonGrid />
+      </GalleryProgress>
     </GalleryShell>
   );
 }

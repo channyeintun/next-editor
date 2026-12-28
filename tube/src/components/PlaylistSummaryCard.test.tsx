@@ -21,11 +21,10 @@ function renderCard(overrides: Partial<PlaylistSummary> = {}, priority?: boolean
 }
 
 describe("PlaylistSummaryCard", () => {
-  it("gives the title link the lesson count the hidden thumbnail badge shows", () => {
+  it("gives the title link the lesson count even without an author", () => {
     renderCard();
 
-    // The thumbnail link (and the count badge on it) is hidden from assistive
-    // technology, so the only link left must carry the count, after the title.
+    expect(screen.getByText("3 lessons")).toHaveAttribute("aria-hidden", "true");
     const link = screen.getByRole("link");
     expect(link).toHaveAccessibleName("Rust from zero, 3 lessons");
     expect(link).toHaveAttribute("href", "/learn/playlist/rust-from-zero");

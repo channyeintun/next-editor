@@ -94,6 +94,7 @@ authoritative schema. D1 currently holds:
 | --------------------------- | ---------------------------------------------------------------------------------------------- |
 | Identity                    | `users` (including public usernames) and revocable `sessions`                                  |
 | Published content           | `lessons`, `playlists`, and ordered `playlist_lessons` membership                              |
+| Learning progress           | Private `lesson_completions` and explicitly shared snapshots in `shared_completions`           |
 | Collaboration control plane | rooms, members, invitations/claims, audit events, and asset metadata                           |
 | Studio narration            | `user_provider_credentials` (AES-256-GCM-encrypted AthanLab API keys), `provider_auth_breaker` |
 
@@ -195,9 +196,24 @@ comments already call out):
   back to `/api/lessons/:slug`. Returns `null` on a real miss (unchanged
   contract), so `LessonDetailRoute` still distinguishes not-found from error.
 
-The introduction lesson therefore **never touches D1** and keeps being served as
-plain edge-cached JSON + static assets — exactly the "frequent access" carve-out
-requested.
+The introduction lesson's content comes from edge-cached JSON and static assets.
+Signed-in progress for this seed lesson uses its reserved slug in D1.
+
+### Learner progress and sharing
+
+Apply migration `0018_lesson_completions.sql` before deploying the progress routes.
+Progress has its own account-scoped query, separate from the public catalog and
+its edge-rendered data. The player reports an end event once per lesson. Seeking
+ahead is possible, so a completion records the learner's progress without
+certifying time spent. The browser keeps guest progress and unsynced account
+updates separately. Importing guest progress requires an explicit action.
+
+The Worker checks all currently published members when creating a playlist
+link. An empty playlist cannot be shared. A repeated share reuses the same
+link for the same result. The public page at `/completion/:id` shows the
+current username and the saved title, count and completion date, even if the
+author later extends the playlist. Deleting the account or the source removes
+the link. Unpublishing a standalone lesson hides its completion page.
 
 ### Who resolves the slug, and when
 
@@ -335,6 +351,9 @@ deletes the stored copy along with the intent.
 | `PATCH /api/lessons/:id`                                           | owner               | Edit title, description, tags, thumbnail, and `duration` (`m:ss` or `h:mm:ss`, as the gallery shows it)               |
 | `PUT /api/uploads/:id/media/:filename`                             | owner/sign-in       | Validate and stream a lesson object through the Worker to R2                                                          |
 | `/api/playlists/*`                                                 | mixed               | Public playlist detail plus owner CRUD, membership, and ordering                                                      |
+| `GET /api/progress`, `POST /api/progress`                          | cookie              | Read progress or save a batch of completed lessons for the current account                                            |
+| `POST /api/progress/share`                                         | cookie              | Check completion and issue a public link                                                                              |
+| `GET /api/completions/:id`                                         | —                   | Read one explicitly shared completion                                                                                 |
 | `/api/authors/:username`, `/api/search`                            | —                   | Public author/catalog discovery; search is intentionally uncached                                                     |
 | `/api/collaboration/rooms/*`, `/invitations/*`                     | member/role         | D1 control plane, private R2 assets, binary WebSockets, and room-local SQLite                                         |
 | `/api/collaboration/rooms/:id/voice/*`                             | member + capability | Voice availability probe, JSON coordination WebSocket, and the authorized SFU gateway (feature-flagged, fails closed) |

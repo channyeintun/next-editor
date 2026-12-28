@@ -159,7 +159,7 @@ function EditorLayout({
   // One loader for the `?url=` lesson and for drops, so whichever load is newest wins and its
   // state is the one shown. A URL lesson's narration waits for Monaco's chunk, or for Play.
   const recordingLoader = useUrlLoader();
-  useUrlQuery(recordingLoader, recordingUrl);
+  const requestedRecordingId = useUrlQuery(recordingLoader, recordingUrl);
   const { isDragging } = useDragAndDropUrl(recordingLoader);
   const {
     isLoading: recordingLoading,
@@ -197,7 +197,9 @@ function EditorLayout({
   const largeControls =
     largeControlsOverride ?? largeControlsProp ?? searchParams.get("largeControls") === "true";
 
-  useOnPlaybackEnded(hasEnded, onEnded);
+  // A dropped file or the previous lesson can still be playing under this URL.
+  const matchesLesson = recordingUrl === undefined || currentRecording?.id === requestedRecordingId;
+  useOnPlaybackEnded(hasEnded && matchesLesson, onEnded);
   useApplyPersistedPlaybackSettings({
     currentRecording: disablePersistedPlaybackSettings ? null : currentRecording,
     playbackSpeed,

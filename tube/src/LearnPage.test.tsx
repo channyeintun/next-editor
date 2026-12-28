@@ -2,6 +2,9 @@ import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it, vi } from "vite-plus/test";
 
+vi.mock("./progress/useProgress", () => ({
+  useProgress: () => ({ completed: new Set(), playlistCounts: {} }),
+}));
 vi.mock("@next-editor/infra", () => ({ AuthMenu: () => null }));
 // The grid's queries and virtualizer are beside the point here.
 vi.mock("./components/LessonGrid", () => ({ default: () => null }));

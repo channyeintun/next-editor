@@ -712,6 +712,19 @@ describe("useUrlLoader", () => {
   // Editor.tsx serves the `?url=` load and drag-and-drop from one loader. A dropped file must
   // supersede a URL lesson that is still downloading, or that lesson lands on top of it.
   describe("a file import during a URL load", () => {
+    it("clears the lesson source when a file replaces it, even with the same recording id", async () => {
+      const bytes = await encodeRecordingToStream(createRecording({ id: "lesson" }));
+      vi.stubGlobal("fetch", async () => fakeResponse(bytes, { ok: true }));
+      const { result } = renderLoader(makeActionsMock());
+      const url = "https://example.com/a.ne";
+
+      await act(() => result.current.fetchNextEditorFile(url));
+      expect(result.current.loadedSource).toEqual({ url, recordingId: "lesson" });
+
+      await act(() => result.current.importNextEditorFile([new File([bytes as BlobPart], "b.ne")]));
+      expect(result.current.loadedSource).toBeNull();
+    });
+
     it("keeps the imported lesson when the URL lesson arrives afterwards", async () => {
       const urlBytes = await encodeRecordingToStream(createRecording({ id: "url-lesson" }));
       const droppedBytes = await encodeRecordingToStream(createRecording({ id: "dropped-lesson" }));
@@ -883,6 +896,27 @@ describe("useUrlLoader", () => {
   });
 
   describe("when streaming fails", () => {
+    it("never associates a failed stream's playable prefix with the lesson", async () => {
+      const bytes = await encodeRecordingToStream(largeRecording(40, 4000));
+      const broken = streamingResponse(bytes, { failAfter: 32 * 1024 });
+      vi.stubGlobal(
+        "fetch",
+        vi
+          .fn<() => Promise<Response>>()
+          .mockResolvedValueOnce(broken.response)
+          .mockRejectedValueOnce(new Error("retry failed")),
+      );
+      const actions = makeActionsMock();
+      const { result } = renderLoader(actions);
+      await act(async () => {
+        const load = result.current.fetchNextEditorFile(`${window.location.origin}/a.ne`);
+        await expect(load).rejects.toThrow("retry failed");
+      });
+      expect(actions.loadRecording).toHaveBeenCalledOnce();
+      act(() => result.current.clearError());
+      expect(result.current.loadedSource).toBeNull();
+    });
+
     it("reports a body that is not a .ne without downloading it again", async () => {
       const notARecording = new Uint8Array(256 * 1024).fill(0xff);
       const stream = streamingResponse(notARecording);

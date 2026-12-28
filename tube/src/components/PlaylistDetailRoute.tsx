@@ -49,17 +49,16 @@ export default function PlaylistDetailRoute() {
 function PlaylistDetailSkeleton() {
   return (
     <div className="py-4" aria-hidden="true">
-      {/* Breadcrumb row (text-xs nav) */}
-      <div className="h-4 w-48 animate-pulse rounded bg-slate-800" />
-      <div className="animate-pulse py-6">
-        {/* "Playlist · N lessons" eyebrow */}
-        <div className="h-3.5 w-40 rounded bg-slate-800" />
-        {/* Title (text-2xl) */}
-        <div className="mt-1.5 h-8 w-2/3 max-w-md rounded bg-slate-800" />
-        {/* Description */}
-        <div className="mt-2 h-4 w-full max-w-2xl rounded bg-slate-800" />
+      <div className="h-5 w-20 animate-pulse rounded bg-slate-800" />
+      <div className="mb-7 mt-6 flex animate-pulse flex-col gap-6 border-b border-white/10 pb-7 md:mb-9 md:mt-8 md:flex-row md:items-center md:justify-between md:gap-12 md:pb-9">
+        <div className="flex-1">
+          <div className="h-9 w-2/3 max-w-md rounded bg-slate-800 sm:h-11" />
+          <div className="mt-3 h-12 w-full max-w-2xl rounded bg-slate-800" />
+          <div className="mt-3 h-5 w-36 rounded bg-slate-800" />
+        </div>
+        <div className="h-[97px] rounded-lg bg-slate-800 md:w-[min(32%,320px)]" />
       </div>
-      <div className="grid grid-cols-1 gap-5 pb-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-x-5 gap-y-8 pb-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {Array.from({ length: 8 }, (_, i) => (
           <LessonCardSkeleton key={i} />
         ))}

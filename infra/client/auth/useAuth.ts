@@ -10,9 +10,8 @@ export const ME_QUERY_KEY = ["auth", "me"] as const;
 export const PASSKEY_LIST_QUERY_KEY = ["auth", "passkeys"] as const;
 
 /**
- * Drop the cached queries that hold the signed-in account's own data and carry
- * no user id in their key: My Library's lessons and playlists, and the passkey
- * list. With the app's staleTime: Infinity they never refetch on their own, so
+ * Drop My Library, progress and passkeys from the session cache. Some of these
+ * keys carry no user id. With the app's staleTime: Infinity they never refetch on their own, so
  * an account signing in later in the same tab (One Tap or a passkey, no reload)
  * would otherwise be shown the previous account's drafts and passkeys.
  */

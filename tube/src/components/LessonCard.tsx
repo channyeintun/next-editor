@@ -3,6 +3,7 @@ import { Play } from "lucide-react";
 import LangText from "@app/components/LangText";
 import type { Lesson } from "../types";
 import { lessonHref, resolveThumb } from "../lib/links";
+import { useCardProgress } from "../progress/CardProgress";
 import CardAuthor from "./CardAuthor";
 import ThumbnailTile from "./ThumbnailTile";
 
@@ -29,6 +30,7 @@ export default function LessonCard({
    *  loads at once and at high priority instead of lazily. */
   priority?: boolean;
 }) {
+  const progress = useCardProgress(lesson.slug);
   const href = lessonHref(lesson.slug, listSlug);
   const published = formatPublished(lesson.publishedAt);
 
@@ -51,31 +53,37 @@ export default function LessonCard({
           priority={priority}
           hoverScale
         />
-        {lesson.duration && (
-          <span className="absolute bottom-2 right-2 rounded-md bg-black/80 px-1.5 py-0.5 text-xs font-semibold text-white">
-            {lesson.duration}
-          </span>
-        )}
       </Link>
 
       <div className="mt-3">
         {/* The two-line clamp (overflow: hidden) sits on the link, not the h3:
             an element's own focus ring is not clipped by its own overflow, but
             it is by an ancestor's, which left only slivers of the ring. */}
-        <h3 className="text-sm font-semibold leading-snug">
-          <Link
-            to={href}
-            className="line-clamp-2 rounded text-white outline-none focus-visible:ring-2 focus-visible:ring-pinata-purple focus-visible:ring-offset-2 focus-visible:ring-offset-[#11141c]"
-          >
-            <LangText text={lesson.title} />
-          </Link>
-          {/* The visible duration badge sits inside the aria-hidden thumbnail
-              link, so screen readers get it here, after the link: heading and
+        <div className="flex items-start gap-2">
+          <h3 className="min-w-0 text-sm font-semibold leading-snug">
+            <Link
+              to={href}
+              aria-description={progress?.description}
+              className="line-clamp-2 rounded text-white outline-none focus-visible:ring-2 focus-visible:ring-pinata-purple focus-visible:ring-offset-2 focus-visible:ring-offset-[#11141c]"
+            >
+              <LangText text={lesson.title} />
+            </Link>
+            {/* Expose the duration after the link: heading and
               browse navigation read "title, duration 4:12" while the link's
               name stays exactly its visible title. */}
-          {lesson.duration && <span className="sr-only">, duration {lesson.duration}</span>}
-        </h3>
-        {(lesson.author || published) && (
+            {lesson.duration && <span className="sr-only">, duration {lesson.duration}</span>}
+          </h3>
+          {progress?.badge}
+          {lesson.duration && (
+            <span
+              aria-hidden="true"
+              className="ml-auto shrink-0 pt-0.5 text-xs tabular-nums text-slate-400"
+            >
+              {lesson.duration}
+            </span>
+          )}
+        </div>
+        {!listSlug && (lesson.author || published) && (
           // slate-300 on the #11141c page is 12.4:1 (WCAG AAA); slate-400 renders
           // as #90a1b9, 6.9997:1, just under the 7:1 AAA floor.
           <p className="mt-1 text-xs text-slate-300">
