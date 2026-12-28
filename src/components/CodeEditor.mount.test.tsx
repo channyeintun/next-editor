@@ -1,4 +1,4 @@
-import { render } from "@testing-library/react";
+import { fireEvent, render } from "@testing-library/react";
 import * as Y from "yjs";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { getCollaborationTexts } from "../collaboration/projectDocument";
@@ -163,6 +163,8 @@ function fakeModel(text: string) {
 function fakeEditor(model: ReturnType<typeof fakeModel>) {
   const listeners = new Map<string, Listener[]>();
   const domNode = document.createElement("div");
+  const textInput = document.createElement("textarea");
+  domNode.append(textInput);
   const on = (name: string) => (listener: Listener) => {
     listeners.set(name, [...(listeners.get(name) ?? []), listener]);
     return { dispose: () => {} };
@@ -170,6 +172,7 @@ function fakeEditor(model: ReturnType<typeof fakeModel>) {
   return {
     listeners,
     domNode,
+    textInput,
     fire(name: string, ...args: unknown[]) {
       for (const listener of listeners.get(name) ?? []) listener(...args);
     },
@@ -177,7 +180,8 @@ function fakeEditor(model: ReturnType<typeof fakeModel>) {
     getDomNode: () => domNode,
     getSelection: () => null,
     getVisibleRanges: () => [],
-    focus: () => {},
+    focus: () => textInput.focus(),
+    hasTextFocus: () => document.activeElement === textInput,
     saveViewState: () => null,
     restoreViewState: () => {},
     updateOptions: () => {},
@@ -289,6 +293,33 @@ beforeEach(() => {
 });
 
 describe("CodeEditor's Monaco listeners", () => {
+  it("leaves undo and redo to Find and Replace until the code has focus", () => {
+    const undo = vi.fn<Collaboration["undo"]>();
+    const redo = vi.fn<Collaboration["redo"]>();
+    harness.collaboration = fakeCollaboration({
+      provider: {} as Collaboration["provider"],
+      canWrite: true,
+      undo,
+      redo,
+    });
+    const { container } = render(<CodeEditor />);
+    container.append(editor.domNode);
+    const findInput = document.createElement("textarea");
+    editor.domNode.append(findInput);
+
+    findInput.focus();
+    expect(fireEvent.keyDown(findInput, { key: "z", ctrlKey: true })).toBe(true);
+    expect(fireEvent.keyDown(findInput, { key: "y", ctrlKey: true })).toBe(true);
+    expect(undo).not.toHaveBeenCalled();
+    expect(redo).not.toHaveBeenCalled();
+
+    editor.focus();
+    expect(fireEvent.keyDown(editor.textInput, { key: "z", ctrlKey: true })).toBe(false);
+    expect(fireEvent.keyDown(editor.textInput, { key: "y", ctrlKey: true })).toBe(false);
+    expect(undo).toHaveBeenCalledTimes(1);
+    expect(redo).toHaveBeenCalledTimes(1);
+  });
+
   it("flushes edits on blur to a room joined after the editor mounted", () => {
     const { rerender } = render(<CodeEditor />);
 

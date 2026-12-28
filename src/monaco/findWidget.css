@@ -1,0 +1,118 @@
+/* Standalone Monaco supplies the theme colors but omits these workbench tokens. */
+.monaco-editor .find-widget {
+  --vscode-cornerRadius-large: 8px;
+  --vscode-cornerRadius-small: 4px;
+  --vscode-shadow-lg: 0 6px 18px var(--vscode-widget-shadow);
+  anchor-name: --editor-find;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
+}
+
+/* Share column widths across rows. Monaco measures Replace before the
+   editor finishes resizing, which can leave it wider than Find. */
+.monaco-editor .find-widget > .find-part,
+.monaco-editor .find-widget.replaceToggled > .replace-part {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+
+.monaco-editor .find-widget .replace-part > .monaco-findInput {
+  width: auto !important;
+}
+
+.monaco-editor .find-widget .replace-actions {
+  justify-content: flex-end;
+  padding-right: 24px; /* Align with Previous and Next, before Find in Selection. */
+}
+
+/* Monaco sizes these buttons as a 16px icon plus 3px of padding. Tailwind's
+   border-box reset otherwise shrinks the hit targets and lifts the close icon. */
+.monaco-editor .find-widget .button:not(.toggle) {
+  box-sizing: content-box;
+}
+
+.monaco-editor .find-widget .input::placeholder {
+  color: var(--vscode-input-placeholderForeground);
+}
+
+.monaco-editor .find-widget .matchesCount {
+  justify-content: center;
+  padding: 0;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Monaco also reports "No results" before a search has been entered. */
+.monaco-editor .find-widget .find-part:has(textarea:placeholder-shown) .matchesCount {
+  display: none;
+}
+
+/* The built-in 257px and 170px caps leave little room to type in split panes.
+   Keep the panel inside the editor and let actions wrap on very small panes. */
+.monaco-editor .find-widget.narrow-find-widget {
+  max-width: calc(100% - 20px) !important;
+}
+
+.monaco-editor .find-widget.collapsed-find-widget {
+  container: editor-find / inline-size;
+  height: auto !important;
+  padding-bottom: 3px;
+}
+
+/* Monaco still sends Tab to Match Case when it hides the toggles. Keep
+   them reachable on a row below the field alongside Previous and Next. */
+.monaco-editor .find-widget.collapsed-find-widget > .find-part .monaco-findInput {
+  display: contents;
+}
+
+.monaco-editor .find-widget.collapsed-find-widget .find-part .monaco-scrollable-element {
+  grid-column: 1 / -1;
+}
+
+.monaco-editor .find-widget.collapsed-find-widget > .find-part .monaco-findInput .controls {
+  display: flex;
+  align-items: center;
+  position: static;
+}
+
+@container editor-find (width < 206px) {
+  .monaco-editor .find-widget .button.toggle {
+    height: 25px;
+  }
+
+  .monaco-editor .find-widget.collapsed-find-widget > :is(.find-part, .replace-part) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .monaco-editor .find-widget > .replace-part {
+    margin-inline: 0 5px;
+  }
+
+  .monaco-editor .find-widget :is(.controls, .find-actions, .replace-actions) {
+    justify-self: center;
+    min-width: max-content;
+  }
+}
+
+/* Monaco positions button hints against the browser viewport, but the editor
+   clips them at its top edge. Its tooltip host is a sibling of the editor. */
+.monaco-editor .find-widget :is(.button, .monaco-custom-toggle):hover {
+  anchor-name: --find-control;
+}
+
+.monaco-editor:has(.find-widget.visible:hover) ~ .context-view:has(.workbench-hover-pointer) {
+  top: 72px !important;
+
+  @supports (justify-self: anchor-center) {
+    position-anchor: --find-control;
+    top: calc(anchor(--editor-find bottom) + 6px) !important;
+    inset-inline: 4px !important;
+    justify-self: anchor-center;
+  }
+
+  .workbench-hover-pointer {
+    display: none;
+  }
+}

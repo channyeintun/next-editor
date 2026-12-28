@@ -284,10 +284,9 @@ const CodeEditorComponent: React.FC<CodeEditorProps> = ({ isAuthoring = false, b
 
   const onCollaborationUndoShortcut = useEffectEvent((event: KeyboardEvent) => {
     if (!collaboration?.provider || !collaboration.canWrite || usesPlaybackModel) return;
-    const editor = editorRef.current;
-    const editorNode = editor?.getDomNode();
-    if (!editorNode?.contains(editorNode.ownerDocument.activeElement)) return;
     if (!(event.metaKey || event.ctrlKey) || event.altKey) return;
+    // The Find and Replace fields inside Monaco have separate undo histories.
+    if (!editorRef.current?.hasTextFocus()) return;
 
     const isZ = isLetterKey(event, "z");
     const isUndo = isZ && !event.shiftKey;

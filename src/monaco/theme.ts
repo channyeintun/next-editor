@@ -4,6 +4,10 @@ import { EDITOR_FONT_FAMILY, EDITOR_FONT_SIZE, EDITOR_LINE_HEIGHT } from "./edit
 export const NEXT_EDITOR_MONACO_THEME = "next-editor-dark";
 export const NEXT_EDITOR_SURFACE_COLOR = "#181d24";
 
+const WIDGET_BORDER = "#334155";
+const WIDGET_HOVER = "#273449";
+const WIDGET_ACCENT = "#38bdf8";
+
 export function defineNextEditorTheme(monaco: Monaco) {
   monaco.editor.defineTheme(NEXT_EDITOR_MONACO_THEME, {
     base: "vs-dark",
@@ -129,21 +133,40 @@ export function defineNextEditorTheme(monaco: Monaco) {
       "editor.wordHighlightBackground": "#30455f66",
       "editor.wordHighlightStrongBackground": "#3f5f8066",
       "editor.selectionHighlightBackground": "#30455f55",
+      "editor.findMatchBackground": "#075985",
+      "editor.findMatchForeground": "#f0f9ff",
+      "editor.findMatchBorder": WIDGET_ACCENT,
+      "editor.findMatchHighlightBackground": `${WIDGET_ACCENT}33`,
+      "editor.findMatchHighlightForeground": "#bae6fd",
+      "editor.findRangeHighlightBackground": "#30455f66",
+      "editorOverviewRuler.findMatchForeground": `${WIDGET_ACCENT}aa`,
       "editorLineNumber.foreground": "#3b4750",
-      "editorWidget.background": "#2d3748",
-      "editorWidget.border": "#222a38",
+      "editorWidget.background": "#151821",
+      "editorWidget.foreground": "#cbd5e1",
+      "editorWidget.border": WIDGET_BORDER,
+      "widget.border": WIDGET_BORDER,
+      "widget.shadow": "#02061766",
+      focusBorder: WIDGET_ACCENT,
+      disabledForeground: "#64748b",
+      errorForeground: "#fb7185",
+      "toolbar.hoverBackground": WIDGET_HOVER,
+      "input.background": "#11141c",
+      "input.border": WIDGET_BORDER,
+      "input.foreground": "#f1f5f9",
+      "input.placeholderForeground": "#94a3b8",
+      "inputOption.hoverBackground": WIDGET_HOVER,
+      "inputOption.activeBackground": "#0c4a6e",
+      "inputOption.activeBorder": WIDGET_ACCENT,
+      "inputOption.activeForeground": "#e0f2fe",
+      "inputValidation.errorBackground": "#1b151a",
+      "inputValidation.errorBorder": "#9f354d",
+      "inputValidation.errorForeground": "#fecdd3",
       "list.focusBackground": "#33393f",
       "list.hoverBackground": "#181d24",
       "list.highlightForeground": "#ffffff",
-      "input.foreground": "#ffffff",
       "editorSuggestWidget.foreground": "#D4D4D4",
-      "editorHoverWidget.background": "#2d3748",
-      "editorHoverWidget.border": "#222a38",
       "editorError.foreground": "#f56565",
       "editorCursor.foreground": "#ffed4f",
-      "widget.shadow": "#252d37",
-      "input.background": "#202732",
-      "input.border": "#2a323f",
     },
   });
 }

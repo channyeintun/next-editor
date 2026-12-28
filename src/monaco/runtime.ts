@@ -19,6 +19,7 @@ import "monaco-editor/features/register.all";
 import "monaco-editor/editor/contrib/caretOperations/browser/caretOperations";
 import "monaco-editor/editor/contrib/dropOrPasteInto/browser/copyPasteContribution";
 import "monaco-editor/editor/contrib/semanticTokens/browser/documentSemanticTokens";
+import "./findWidget.css";
 
 // Monaco splits most languages into two independent pieces:
 //   - languages/definitions/*: registers the language id + a Monarch grammar.
