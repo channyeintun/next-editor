@@ -1,0 +1,584 @@
+schemaVersion: 1
+lesson:
+  slug: shallow-dive-vi-20-deployment
+  title: AI Cơ Bản 20 · Mô hình có vừa máy không và triển khai thế nào?
+  locale: vi-VN
+  workspace:
+    lessonType: python
+    name: Shallow Dive VI 20
+    entryFilePath: main.py
+    sidebarStartsCollapsed: true
+    files:
+      main.py: |
+        # Mô hình có vừa máy không và triển khai thế nào?
+
+        gpu_gb = 16
+        mode = "full"
+
+        if mode == "full":
+            weights, grads, adamw, activations = 4.0, 4.0, 8.0, 4.0
+        else:
+            weights, grads, adamw, activations = 4.0, 0.2, 0.4, 2.0
+
+        total_gb = round(weights + grads + adamw + activations, 1)
+        status = "FITS" if total_gb <= gpu_gb else "OOM"
+
+        print("mode", mode)
+        print("total_gb", total_gb)
+        print("status", status)
+  slides:
+    - id: opening
+      contentType: html
+      name: Chạy được mô hình nhưng huấn luyện lại hết VRAM?
+      content: '<style>*{box-sizing:border-box}body{margin:0}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Be Vietnam Pro","Inter","Helvetica Neue",Arial,system-ui,sans-serif}.tag{position:absolute;left:5vw;top:5vh;color:#79f3c4;font-size:1.4vw;font-weight:800;letter-spacing:.06em}.title{position:absolute;top:11vh;left:5vw;width:90vw;font-size:2.65vw;font-weight:800;line-height:1.26}.lede{position:absolute;top:27vh;left:5vw;width:90vw;color:#dbe6ff;font-size:1.7vw;line-height:1.32}.card{position:absolute;background:#192f65;border:.14vw solid #3c5ba9;border-radius:1vw;padding:1.8vh 1.6vw;line-height:1.28;color:#dbe6ff;font-size:1.52vw}.card b{display:block;color:#79f3c4;font-size:1.68vw;margin-bottom:.5vh}.frame{position:absolute;left:5vw;top:21vh;width:90vw;height:64vh;background:#fff;border-radius:1vw;border:.2vw solid #3c5ba9;padding:1.2vh 1.2vw;display:flex;align-items:center;justify-content:center}.frame img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}.foot{position:absolute;left:5vw;top:88vh;width:90vw;color:#dbe6ff;font-size:1.6vw;line-height:1.28}</style><main class="sd"><div class="tag">AI A SHALLOW DIVE · Bài 20</div><div class="title">Chạy được mô hình nhưng huấn luyện lại hết VRAM?</div><div class="lede">Một mô hình 1B có thể vừa khi suy luận và vượt ngân sách khi cập nhật toàn bộ trọng số.</div><div class="card" style="left:5vw;top:50vh;width:44vw;min-height:34vh"><b>Tìm phần tốn bộ nhớ</b>Tách trọng số, gradient, trạng thái AdamW, activation và KV cache.</div><div class="card" style="left:51vw;top:50vh;width:44vw;min-height:34vh"><b>Chọn cách triển khai</b>Định dạng và runtime phụ thuộc nơi bạn sẽ chạy mô hình.</div></main>'
+    - id: deploy-tree
+      contentType: html
+      name: Chọn định dạng theo đích triển khai
+      content: '<style>*{box-sizing:border-box}body{margin:0}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Be Vietnam Pro","Inter","Helvetica Neue",Arial,system-ui,sans-serif}.tag{position:absolute;left:5vw;top:5vh;color:#79f3c4;font-size:1.4vw;font-weight:800;letter-spacing:.06em}.title{position:absolute;top:11vh;left:5vw;width:90vw;font-size:2.65vw;font-weight:800;line-height:1.26}.lede{position:absolute;top:27vh;left:5vw;width:90vw;color:#dbe6ff;font-size:1.7vw;line-height:1.32}.card{position:absolute;background:#192f65;border:.14vw solid #3c5ba9;border-radius:1vw;padding:1.8vh 1.6vw;line-height:1.28;color:#dbe6ff;font-size:1.52vw}.card b{display:block;color:#79f3c4;font-size:1.68vw;margin-bottom:.5vh}.frame{position:absolute;left:5vw;top:21vh;width:90vw;height:64vh;background:#fff;border-radius:1vw;border:.2vw solid #3c5ba9;padding:1.2vh 1.2vw;display:flex;align-items:center;justify-content:center}.frame img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}.foot{position:absolute;left:5vw;top:88vh;width:90vw;color:#dbe6ff;font-size:1.6vw;line-height:1.28}</style><main class="sd"><div class="tag">AI A SHALLOW DIVE · Bài 20</div><div class="title">Chọn định dạng theo đích triển khai</div><div class="card" style="left:5vw;top:27vh;width:44vw;min-height:27vh"><b>Máy cá nhân</b>Thử GGUF với llama.cpp. Trên Apple Silicon cũng có thể dùng bộ công cụ MLX.</div><div class="card" style="left:51vw;top:27vh;width:44vw;min-height:27vh"><b>Điện thoại, web và edge</b>Xem ONNX và runtime tương thích. Kiểm tra toán tử, độ chính xác và backend của thiết bị.</div><div class="card" style="left:5vw;top:57vh;width:44vw;min-height:27vh"><b>Máy chủ GPU</b>Có thể nạp trọng số safetensors qua vLLM nếu kiến trúc mô hình được hỗ trợ.</div><div class="card" style="left:51vw;top:57vh;width:44vw;min-height:27vh"><b>Tốc độ và chi phí</b>Đo thời gian đến token đầu, token mỗi giây và mức đồng thời. Tính chi phí theo GPU và thời gian sử dụng.</div></main>'
+    - id: recap
+      contentType: html
+      name: Cộng đủ các khoản bộ nhớ trước khi triển khai
+      content: '<style>*{box-sizing:border-box}body{margin:0}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Be Vietnam Pro","Inter","Helvetica Neue",Arial,system-ui,sans-serif}.tag{position:absolute;left:5vw;top:5vh;color:#79f3c4;font-size:1.4vw;font-weight:800;letter-spacing:.06em}.title{position:absolute;top:11vh;left:5vw;width:90vw;font-size:2.65vw;font-weight:800;line-height:1.26}.lede{position:absolute;top:27vh;left:5vw;width:90vw;color:#dbe6ff;font-size:1.7vw;line-height:1.32}.card{position:absolute;background:#192f65;border:.14vw solid #3c5ba9;border-radius:1vw;padding:1.8vh 1.6vw;line-height:1.28;color:#dbe6ff;font-size:1.52vw}.card b{display:block;color:#79f3c4;font-size:1.68vw;margin-bottom:.5vh}.frame{position:absolute;left:5vw;top:21vh;width:90vw;height:64vh;background:#fff;border-radius:1vw;border:.2vw solid #3c5ba9;padding:1.2vh 1.2vw;display:flex;align-items:center;justify-content:center}.frame img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}.foot{position:absolute;left:5vw;top:88vh;width:90vw;color:#dbe6ff;font-size:1.6vw;line-height:1.28}</style><main class="sd"><div class="tag">AI A SHALLOW DIVE · Bài 20</div><div class="title">Cộng đủ các khoản bộ nhớ trước khi triển khai</div><div class="card" style="left:5vw;top:50vh;width:44vw;min-height:34vh"><b>Khi hết VRAM</b>Tìm khoản chiếm lớn. Thử giảm batch hoặc độ dài, gradient checkpointing hay LoRA.</div><div class="card" style="left:51vw;top:50vh;width:44vw;min-height:34vh"><b>Bài 21</b>Ghép vòng huấn luyện và vòng suy luận trên cùng một bản đồ.</div></main>'
+    - id: diagram-1
+      contentType: html
+      name: Huấn luyện và suy luận giữ những gì trong bộ nhớ?
+      content: '<style>*{box-sizing:border-box}body{margin:0}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Be Vietnam Pro","Inter","Helvetica Neue",Arial,system-ui,sans-serif}.tag{position:absolute;left:5vw;top:5vh;color:#79f3c4;font-size:1.4vw;font-weight:800;letter-spacing:.06em}.title{position:absolute;top:11vh;left:5vw;width:90vw;font-size:2.65vw;font-weight:800;line-height:1.26}.lede{position:absolute;top:27vh;left:5vw;width:90vw;color:#dbe6ff;font-size:1.7vw;line-height:1.32}.card{position:absolute;background:#192f65;border:.14vw solid #3c5ba9;border-radius:1vw;padding:1.8vh 1.6vw;line-height:1.28;color:#dbe6ff;font-size:1.52vw}.card b{display:block;color:#79f3c4;font-size:1.68vw;margin-bottom:.5vh}.frame{position:absolute;left:5vw;top:21vh;width:90vw;height:64vh;background:#fff;border-radius:1vw;border:.2vw solid #3c5ba9;padding:1.2vh 1.2vw;display:flex;align-items:center;justify-content:center}.frame img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}.foot{position:absolute;left:5vw;top:88vh;width:90vw;color:#dbe6ff;font-size:1.6vw;line-height:1.28}</style><main class="sd"><div class="tag">AI A SHALLOW DIVE · Bài 20 · Sơ đồ</div><div class="title">Huấn luyện và suy luận giữ những gì trong bộ nhớ?</div><div class="frame"><img src="data:image/webp;base64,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" alt="Đây là ví dụ ước lượng. Đo mức dùng bộ nhớ với cấu hình bạn định chạy."></div><div class="foot">Đây là ví dụ ước lượng. Đo mức dùng bộ nhớ với cấu hình bạn định chạy.</div></main>'
+    - id: diagram-2
+      contentType: html
+      name: Ba môi trường triển khai
+      content: '<style>*{box-sizing:border-box}body{margin:0}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Be Vietnam Pro","Inter","Helvetica Neue",Arial,system-ui,sans-serif}.tag{position:absolute;left:5vw;top:5vh;color:#79f3c4;font-size:1.4vw;font-weight:800;letter-spacing:.06em}.title{position:absolute;top:11vh;left:5vw;width:90vw;font-size:2.65vw;font-weight:800;line-height:1.26}.lede{position:absolute;top:27vh;left:5vw;width:90vw;color:#dbe6ff;font-size:1.7vw;line-height:1.32}.card{position:absolute;background:#192f65;border:.14vw solid #3c5ba9;border-radius:1vw;padding:1.8vh 1.6vw;line-height:1.28;color:#dbe6ff;font-size:1.52vw}.card b{display:block;color:#79f3c4;font-size:1.68vw;margin-bottom:.5vh}.frame{position:absolute;left:5vw;top:21vh;width:90vw;height:64vh;background:#fff;border-radius:1vw;border:.2vw solid #3c5ba9;padding:1.2vh 1.2vw;display:flex;align-items:center;justify-content:center}.frame img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}.foot{position:absolute;left:5vw;top:88vh;width:90vw;color:#dbe6ff;font-size:1.6vw;line-height:1.28}</style><main class="sd"><div class="tag">AI A SHALLOW DIVE · Bài 20</div><div class="title">Ba môi trường triển khai</div><div class="card" style="left:5vw;top:39vh;width:90vw;min-height:16vh"><b>Máy cá nhân</b>Thử mô hình nhỏ hoặc lượng tử hóa trên CPU hay GPU sẵn có.</div><div class="card" style="left:5vw;top:57vh;width:90vw;min-height:16vh"><b>Thiết bị biên</b>Chọn mô hình nhỏ và kiểm tra dung lượng bộ nhớ, tốc độ và hỗ trợ phép toán.</div><div class="card" style="left:5vw;top:75vh;width:90vw;min-height:16vh"><b>Máy chủ</b>Dự trù VRAM cho các yêu cầu đồng thời rồi đo tải và chi phí.</div></main>'
+  whiteboardAssets:
+    - id: v-title
+      kind: text
+      x: 270
+      y: 156
+      width: 810
+      height: 48
+      text: "VRAM mô hình 1B: chạy và huấn luyện"
+      strokeColor: "#1e1e1e"
+      fontSize: 36
+    - id: m1-lbl
+      kind: text
+      x: 270
+      y: 218
+      width: 220
+      height: 36
+      text: Suy luận
+      strokeColor: "#2f9e44"
+      fontSize: 28
+    - id: m1-bar
+      kind: rectangle
+      x: 496
+      y: 214
+      width: 120
+      height: 46
+      strokeColor: "#2f9e44"
+    - id: m1-val
+      kind: text
+      x: 630
+      y: 218
+      width: 420
+      height: 36
+      text: 2,8 GB (2W + KV)
+      strokeColor: "#2f9e44"
+      fontSize: 28
+    - id: m2-lbl
+      kind: text
+      x: 270
+      y: 284
+      width: 220
+      height: 36
+      text: Toàn phần
+      strokeColor: "#e03131"
+      fontSize: 28
+    - id: m2-w
+      kind: rectangle
+      x: 496
+      y: 280
+      width: 110
+      height: 48
+      strokeColor: "#e03131"
+    - id: m2-wt
+      kind: text
+      x: 496
+      y: 286
+      width: 110
+      height: 36
+      align: center
+      text: 4W
+      strokeColor: "#1e1e1e"
+      fontSize: 28
+    - id: m2-g
+      kind: rectangle
+      x: 606
+      y: 280
+      width: 110
+      height: 48
+      strokeColor: "#e03131"
+    - id: m2-gt
+      kind: text
+      x: 606
+      y: 286
+      width: 110
+      height: 36
+      align: center
+      text: 4G
+      strokeColor: "#1e1e1e"
+      fontSize: 28
+    - id: m2-o
+      kind: rectangle
+      x: 716
+      y: 280
+      width: 220
+      height: 48
+      strokeColor: "#e03131"
+    - id: m2-ot
+      kind: text
+      x: 716
+      y: 286
+      width: 220
+      height: 36
+      align: center
+      text: 8 AdamW
+      strokeColor: "#e03131"
+      fontSize: 28
+    - id: m2-a
+      kind: rectangle
+      x: 936
+      y: 280
+      width: 134
+      height: 48
+      strokeColor: "#f08c00"
+    - id: m2-at
+      kind: text
+      x: 936
+      y: 286
+      width: 134
+      height: 36
+      align: center
+      text: 4 Act
+      strokeColor: "#f08c00"
+      fontSize: 28
+    - id: m3-lbl
+      kind: text
+      x: 270
+      y: 356
+      width: 220
+      height: 36
+      text: LoRA
+      strokeColor: "#1971c2"
+      fontSize: 28
+    - id: m3-bar
+      kind: rectangle
+      x: 496
+      y: 352
+      width: 190
+      height: 46
+      strokeColor: "#1971c2"
+    - id: m3-val
+      kind: text
+      x: 700
+      y: 356
+      width: 370
+      height: 36
+      text: ~5,2 GB (2W + Act)
+      strokeColor: "#1971c2"
+      fontSize: 28
+    - id: m4-lbl
+      kind: text
+      x: 270
+      y: 422
+      width: 220
+      height: 36
+      text: QLoRA
+      strokeColor: "#1971c2"
+      fontSize: 28
+    - id: m4-bar
+      kind: rectangle
+      x: 496
+      y: 418
+      width: 150
+      height: 46
+      strokeColor: "#1971c2"
+    - id: m4-val
+      kind: text
+      x: 660
+      y: 422
+      width: 410
+      height: 36
+      text: ~3,9 GB (4 bit + Act)
+      strokeColor: "#1971c2"
+      fontSize: 28
+    - id: act-box
+      kind: rectangle
+      x: 270
+      y: 492
+      width: 800
+      height: 122
+      rounded: true
+      strokeColor: "#f08c00"
+    - id: act-f
+      kind: text
+      x: 290
+      y: 506
+      width: 760
+      height: 36
+      text: Activation tăng theo batch, chuỗi và số lớp
+      strokeColor: "#f08c00"
+      fontSize: 28
+    - id: act-fix
+      kind: text
+      x: 290
+      y: 558
+      width: 760
+      height: 36
+      text: "Thiếu VRAM: giảm batch, chuỗi; thử LoRA"
+      strokeColor: "#1e1e1e"
+      fontSize: 28
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 78120
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results:
+      run:
+        status: success
+        output: |
+          mode full
+          total_gb 20.0
+          status OOM
+      rerun:
+        status: success
+        output: |
+          mode lora
+          total_gb 6.6
+          status FITS
+scenes:
+  - id: hook
+    chapter: Vì sao huấn luyện tốn bộ nhớ
+    narration: |
+      Bạn chạy được mô hình trên máy, nhưng vừa bật huấn luyện đã báo hết VRAM. Bộ nhớ đi đâu? Ta sẽ chia ra từng khoản, rồi dùng kết quả để chọn cách chạy.
+      [[mark:pt-vram]] Khi suy luận, bạn chủ yếu giữ trọng số và vùng làm việc như KV cache. Khi huấn luyện, bạn còn giữ activation, gradient và trạng thái optimizer.
+      [[mark:pt-deploy]] Ở phần triển khai, mình sẽ xem máy cá nhân, thiết bị biên và máy chủ GPU cần những công cụ nào.
+    sources: &a1
+      - title: Aung Zay Thant · Introduction to AI — A Shallow Dive
+        url: https://huggingface.co/aungzaythant
+      - title: Hugging Face · Model memory anatomy
+        url: https://huggingface.co/docs/transformers/model_memory_anatomy
+      - title: llama.cpp · GGUF model format
+        url: https://github.com/ggml-org/llama.cpp
+    actions:
+      - id: show-opening
+        type: slide.show
+        at:
+          scene: start
+        slideId: opening
+      - id: point-vram
+        type: slide.point
+        at:
+          mark: pt-vram
+        target:
+          x: 0.08
+          y: 0.58
+      - id: point-deploy
+        type: slide.point
+        at:
+          mark: pt-deploy
+        target:
+          x: 0.54
+          y: 0.58
+  - id: board-oom-vram
+    chapter: Đọc ngân sách VRAM
+    narration: |
+      Đây là các con số minh họa cho một mô hình 1 tỷ tham số. Kích thước thật phụ thuộc cấu hình và phần mềm chạy.
+      [[mark:wb-infer]] Hàng đầu là suy luận. Hai gigabyte trọng số 16 bit cộng với KV cache giả định 0,8 cho tổng 2,8 gigabyte trong ví dụ.
+      [[mark:wb-full]] Khi huấn luyện toàn phần, thanh dài hơn. Trong cấu hình minh họa, bốn gigabyte trọng số, bốn gradient, tám trạng thái AdamW và bốn activation cộng thành 20.
+      [[mark:wb-lora]] LoRA giảm phần gradient và optimizer. QLoRA còn giảm bộ nhớ cho mô hình gốc. Hai thanh ngắn trên bảng dùng các giả định khác với phép tính Python sắp tới.
+      [[mark:wb-act]] Activation phụ thuộc số mẫu, độ dài chuỗi và số lớp. Khi thiếu VRAM, hãy thử giảm micro batch, kiểm tra giới hạn chuỗi, rồi cân nhắc gradient checkpointing hoặc LoRA.
+    sources: *a1
+    actions:
+      - id: close-opening
+        type: slide.close
+        at:
+          scene: start
+      - id: open-board
+        type: whiteboard.apply
+        at:
+          scene: start
+        open: true
+        clear: true
+        upsertIds:
+          - v-title
+      - id: draw-infer
+        type: whiteboard.apply
+        at:
+          mark: wb-infer
+        upsertIds:
+          - m1-lbl
+          - m1-bar
+          - m1-val
+        drawMs: 1200
+      - id: draw-full
+        type: whiteboard.apply
+        at:
+          mark: wb-full
+        upsertIds:
+          - m2-lbl
+          - m2-w
+          - m2-wt
+          - m2-g
+          - m2-gt
+          - m2-o
+          - m2-ot
+          - m2-a
+          - m2-at
+        drawMs: 3000
+      - id: draw-lora
+        type: whiteboard.apply
+        at:
+          mark: wb-lora
+        upsertIds:
+          - m3-lbl
+          - m3-bar
+          - m3-val
+          - m4-lbl
+          - m4-bar
+          - m4-val
+        drawMs: 2100
+      - id: draw-act
+        type: whiteboard.apply
+        at:
+          mark: wb-act
+        upsertIds:
+          - act-box
+          - act-f
+          - act-fix
+        drawMs: 1500
+      - id: point-act
+        type: whiteboard.point
+        at:
+          afterAction: draw-act
+        target:
+          assetId: act-box
+  - id: diagram-study
+    chapter: Chọn cách chạy theo thiết bị
+    narration: |-
+      Trên hình này, hãy nhìn những khoản chỉ phát sinh trong quá trình cập nhật trọng số.
+      [[mark:read-figure-1]] Cùng một mô hình có thể chạy vừa khi suy luận rồi hết VRAM khi huấn luyện. Dùng các cột trên hình như một bảng kiểm khi đo.
+      [[mark:show-figure-2]] Bây giờ đổi câu hỏi từ dung lượng sang nơi bạn sẽ dùng mô hình.
+      [[mark:read-figure-2]] Máy cá nhân, điện thoại và máy chủ có các giới hạn khác nhau. Bạn sẽ chọn một cặp định dạng và runtime phù hợp với nơi đó.
+    sources: *a1
+    actions:
+      - id: close-board
+        type: whiteboard.apply
+        at:
+          scene: start
+        open: false
+      - id: show-figure-1
+        type: slide.show
+        at:
+          scene: start
+        slideId: diagram-1
+      - id: point-figure-1
+        type: slide.point
+        at:
+          mark: read-figure-1
+          offsetMs: 450
+        target:
+          x: 0.48
+          y: 0.5
+      - id: show-figure-2
+        type: slide.show
+        at:
+          mark: show-figure-2
+        slideId: diagram-2
+      - id: point-figure-2
+        type: slide.point
+        at:
+          mark: read-figure-2
+          offsetMs: 450
+        target:
+          x: 0.08
+          y: 0.47
+  - id: deploy-formats
+    chapter: Chọn định dạng và runtime
+    narration: |
+      Định dạng cho biết mô hình được lưu như thế nào. Runtime là phần mềm nạp nó và chạy phép tính.
+      [[mark:pt-local]] Với máy cá nhân, GGUF và llama.cpp là một lựa chọn cho mô hình tương thích. Apple Silicon cũng có hệ sinh thái MLX.
+      [[mark:pt-edge]] Trên điện thoại hoặc web, ONNX có thể giúp chuyển mô hình giữa công cụ. Hãy thử trên backend thật vì mức hỗ trợ toán tử có thể khác.
+      [[mark:pt-server]] Trên máy chủ GPU, có thể dùng safetensors cho trọng số và vLLM để phục vụ nhiều yêu cầu nếu kiến trúc được hỗ trợ.
+      [[mark:pt-speed]] Đo riêng thời gian chờ token đầu tiên và tốc độ sinh các token sau đó. Khi tính giá, ghi lại cả số GPU cần dùng và số giờ chạy.
+    sources: *a1
+    actions:
+      - id: show-deploy
+        type: slide.show
+        at:
+          scene: start
+        slideId: deploy-tree
+      - id: point-local
+        type: slide.point
+        at:
+          mark: pt-local
+        target:
+          x: 0.08
+          y: 0.35
+      - id: point-edge
+        type: slide.point
+        at:
+          mark: pt-edge
+        target:
+          x: 0.54
+          y: 0.35
+      - id: point-server
+        type: slide.point
+        at:
+          mark: pt-server
+        target:
+          x: 0.08
+          y: 0.65
+      - id: point-speed
+        type: slide.point
+        at:
+          mark: pt-speed
+        target:
+          x: 0.54
+          y: 0.65
+  - id: code-run1
+    chapter: Thử toàn phần
+    narration: |
+      Trong lab Python ta có ngân sách GPU 16 gigabyte. Chương trình chỉ tính tổng bốn khoản trong ví dụ.
+      [[mark:sel-full]] Đọc bốn số của chế độ toàn phần. Cộng thử trước khi chạy và đoán có vượt 16 không.
+      [[mark:run-1]] Mình bấm Run nhé.
+      [[mark:pt-total1]] Tổng là 20 gigabyte.
+      [[mark:pt-oom]] Chương trình in OOM vì 20 vượt 16. Đây là nhãn của phép tính mô phỏng.
+    sources: *a1
+    actions:
+      - id: close-deploy
+        type: slide.close
+        at:
+          scene: start
+      - id: sel-full
+        type: editor.select
+        at:
+          mark: sel-full
+        target:
+          file: main.py
+          text: weights, grads, adamw, activations = 4.0, 4.0, 8.0, 4.0
+      - id: run
+        type: runtime.run
+        at:
+          mark: run-1
+        timeoutMs: 15000
+      - id: verify-run-1
+        type: expect.output
+        at:
+          afterAction: run
+        contains: status OOM
+      - id: pt-total1
+        type: console.point
+        at:
+          mark: pt-total1
+        target:
+          text: total_gb 20.0
+      - id: pt-oom
+        type: console.point
+        at:
+          mark: pt-oom
+        target:
+          text: status OOM
+  - id: code-lora-fit
+    chapter: Thử LoRA
+    narration: |
+      Giữ nguyên ngân sách, mình thử cấu hình LoRA trên cùng phép tính.
+      [[mark:type-lora]] Thêm dòng chuyển chế độ sang LoRA. Trong ví dụ này gradient, optimizer và activation dùng các ước lượng thấp hơn.
+      [[mark:run-2]] Gõ xong rồi, mình bấm Run lại.
+      [[mark:pt-total2]] Tổng mới là 6,6 gigabyte.
+      [[mark:pt-fits]] Nhãn FITS báo rằng 6,6 nằm trong ngân sách 16 của lab. Khi chạy thật hãy đo mức đỉnh, gồm cả vùng làm việc.
+    sources: *a1
+    actions:
+      - id: collapse-for-edit
+        type: runtime.collapseDock
+        at:
+          scene: start
+      - id: type-lora
+        type: editor.type
+        at:
+          mark: type-lora
+        target:
+          file: main.py
+          after: |
+            mode = "full"
+        text: |
+          mode = "lora"
+        cadence: fast-explainer
+      - id: verify-lora-edit
+        type: expect.file
+        at:
+          afterAction: type-lora
+        path: main.py
+        contains: mode = "lora"
+      - id: rerun
+        type: runtime.run
+        at:
+          mark: run-2
+        timeoutMs: 15000
+      - id: verify-run-2
+        type: expect.output
+        at:
+          afterAction: rerun
+        contains: status FITS
+      - id: pt-total2
+        type: console.point
+        at:
+          mark: pt-total2
+        target:
+          text: total_gb 6.6
+      - id: pt-fits
+        type: console.point
+        at:
+          mark: pt-fits
+        target:
+          text: status FITS
+  - id: handover-recap
+    chapter: Tự kiểm tra mức bộ nhớ
+    narration: |
+      Bạn thử tìm giới hạn của phép tính.
+      [[mark:sel-try]] Giữ chế độ LoRA và đặt ngân sách từ 16 xuống sáu gigabyte. Bấm Run để xem nhãn thay đổi thế nào.
+      [[mark:show-recap]] Cộng từng khoản bộ nhớ và đo trên thiết bị đích. Sau đó chọn định dạng và runtime phù hợp với môi trường triển khai.
+      [[mark:pt-next]] Bài sau ta nối lại tại sao vòng huấn luyện lưu những thứ mà vòng suy luận có thể bỏ qua.
+    sources: *a1
+    actions:
+      - id: sel-try
+        type: editor.select
+        at:
+          mark: sel-try
+        target:
+          file: main.py
+          text: gpu_gb = 16
+      - id: show-recap
+        type: slide.show
+        at:
+          mark: show-recap
+        slideId: recap
+      - id: pt-takeaway
+        type: slide.point
+        at:
+          mark: show-recap
+          offsetMs: 700
+        target:
+          x: 0.08
+          y: 0.58
+      - id: pt-next
+        type: slide.point
+        at:
+          mark: pt-next
+        target:
+          x: 0.54
+          y: 0.58
+checks:
+  - type: timing.p95Ms
+    max: 300

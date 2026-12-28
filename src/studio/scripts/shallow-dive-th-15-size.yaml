@@ -1,0 +1,564 @@
+schemaVersion: 1
+lesson:
+  slug: shallow-dive-th-15-size
+  title: AI พื้นฐาน 15 · โมเดลเจ็ดพันล้านพารามิเตอร์ใช้หน่วยความจำเท่าไร?
+  locale: th-TH
+  workspace:
+    lessonType: python
+    name: Shallow Dive TH 15
+    entryFilePath: main.py
+    sidebarStartsCollapsed: true
+    files:
+      main.py: |
+        # โมเดลเจ็ดพันล้านพารามิเตอร์ใช้หน่วยความจำเท่าไร?
+
+        billions = 7
+        bits = 16
+        kv_cache_gb = 2.0
+        overhead_gb = 1.5
+        gpu_gb = 16
+
+        weights_gb = billions * bits / 8
+        total_gb = weights_gb + kv_cache_gb + overhead_gb
+
+        print("weights", weights_gb, "GB")
+        print("total", total_gb, "GB")
+        print("fits", total_gb <= gpu_gb)
+  slides:
+    - id: opening
+      contentType: html
+      name: จำนวนพารามิเตอร์กับขนาด
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Thai","Sukhumvit Set","Thonburi",system-ui,sans-serif}.tag{position:absolute;top:7vh;left:8vw;font:700 1.5vw system-ui,sans-serif;letter-spacing:.12em;color:#79f3c4}.title{position:absolute;top:14vh;left:8vw;width:84vw;font-size:3.6vw;line-height:1.45;font-weight:800}.sub{position:absolute;top:29vh;left:8vw;width:84vw;font-size:1.95vw;line-height:1.55;color:#cbd8f7}.card{position:absolute;top:43vh;height:25vh;width:19.5vw;border-radius:1.2vw;padding:2.2vh 1.6vw;border:.22vw solid;background:#162b61}.c1{left:8vw;border-color:#ff7b72}.c2{left:29.5vw;border-color:#ffda49}.c3{left:51vw;border-color:#79f3c4}.c4{left:72.5vw;border-color:#c084fc}.ch{font:800 2.05vw system-ui,sans-serif;margin-bottom:1.2vh}.c1 .ch{color:#ff9b94}.c2 .ch{color:#ffda49}.c3 .ch{color:#79f3c4}.c4 .ch{color:#d8b4fe}.cm{font:800 2.5vw system-ui,sans-serif;color:#fffdf4;margin-bottom:1vh}.cb{font-size:1.5vw;line-height:1.45;color:#dbe6ff}.note{position:absolute;top:74vh;left:8vw;width:84vw;padding:2.1vh 2.4vw;border-radius:1.1vw;background:#122554;border:.18vw solid #3c5ba9;font-size:1.75vw;line-height:1.55;color:#eef3ff}.hl{color:#79f3c4;font-weight:800}.foot{position:absolute;bottom:5.5vh;left:8vw;font:600 1.3vw system-ui,sans-serif;letter-spacing:.08em;color:#9eb3e3}</style><main class="sd"><div class="tag">AI A SHALLOW DIVE · บทที่ 15</div><div class="title">โมเดล 7B มีขนาดเท่าไร?</div><div class="sub">เจ็ดพันล้านพารามิเตอร์ · ขนาดขึ้นกับวิธีเก็บแต่ละค่า</div><div class="card c1"><div class="ch">FP32</div><div class="cm">28 GB</div><div class="cb">4 ไบต์ต่อค่า<br>32 บิต</div></div><div class="card c2"><div class="ch">FP16 / BF16</div><div class="cm">14 GB</div><div class="cb">2 ไบต์ต่อค่า<br>16 บิต</div></div><div class="card c3"><div class="ch">INT8</div><div class="cm">7 GB</div><div class="cb">1 ไบต์ต่อค่า<br>8 บิต</div></div><div class="card c4"><div class="ch">INT4</div><div class="cm">3.5 GB</div><div class="cb">0.5 ไบต์ต่อค่า<br>4 บิต</div></div><div class="note"><span class="hl">Quantization</span> · ใช้พื้นที่น้อยลง วัดคุณภาพและความเร็วซ้ำบนอุปกรณ์จริง</div><div class="foot">INTRODUCTION TO AI — A SHALLOW DIVE</div></main>'
+    - id: size-tradeoff
+      contentType: html
+      name: Dense, MoE และการเลือกโมเดล
+      content: <style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Thai","Sukhumvit Set","Thonburi",system-ui,sans-serif}.tag{position:absolute;top:7vh;left:8vw;font:700 1.5vw system-ui,sans-serif;letter-spacing:.12em;color:#79f3c4}.title{position:absolute;top:13vh;left:8vw;width:84vw;font-size:3.15vw;font-weight:800;line-height:1.45}.row{position:absolute;left:8vw;width:84vw;height:18vh;border-radius:1.2vw;padding:2.2vh 2.5vw;background:#162b61;border-left:.6vw solid}.r1{top:26.5vh;border-color:#79f3c4}.r2{top:48vh;border-color:#ffda49}.r3{top:69.5vh;border-color:#c084fc}.rh{font:800 2vw "Noto Sans Thai","Sukhumvit Set","Thonburi",system-ui,sans-serif;margin-bottom:1vh}.r1 .rh{color:#79f3c4}.r2 .rh{color:#ffda49}.r3 .rh{color:#d8b4fe}.rb{font-size:1.72vw;line-height:1.5;color:#eef3ff}</style><main class="sd"><div class="tag">AI A SHALLOW DIVE · บทที่ 15</div><div class="title">เลือกขนาดให้เหมาะกับงาน</div><div class="row r1"><div class="rh">Dense และ MoE · Mixtral 8×7B</div><div class="rb">Mixtral มี 46.7B พารามิเตอร์ และใช้ราว 12.9B ต่อ Token</div></div><div class="row r2"><div class="rh">คุณภาพขึ้นกับงาน</div><div class="rb">ลองโมเดลเล็กที่ฝึกเพิ่มตรงกับงาน ถ้าโจทย์มีขอบเขตชัดเจน</div></div><div class="row r3"><div class="rh">เทียบตามเงื่อนไขการใช้งาน</div><div class="rb">วัดคุณภาพ ความหน่วง และหน่วยความจำ ด้วยข้อมูลและอุปกรณ์จริง</div></div></main>
+    - id: recap
+      contentType: html
+      name: ประเมินขนาดน้ำหนักและ VRAM
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Thai","Sukhumvit Set","Thonburi",system-ui,sans-serif}.tag{position:absolute;top:10vh;left:8vw;font:700 1.6vw system-ui,sans-serif;letter-spacing:.12em;color:#ffda49}.box{position:absolute;top:22vh;left:8vw;width:84vw;height:40vh;border-radius:1.6vw;background:#162b61;border:.22vw solid #ffda49;padding:4vh 3.5vw;display:flex;flex-direction:column;justify-content:center;gap:2.6vh}.line{font-size:2.35vw;line-height:1.58;font-weight:700}.a{color:#79f3c4}.b{color:#ffda49}.next{position:absolute;top:70vh;left:8vw;width:84vw;padding:2.6vh 2.8vw;border-radius:1.2vw;background:#122554;border:.16vw solid #3c5ba9;font-size:1.85vw;line-height:1.55;color:#d6e2ff}.nl{color:#79f3c4;font-weight:800;margin-right:1vw}</style><main class="sd"><div class="tag">บทที่ 15 · สรุป</div><div class="box"><div class="line"><span class="a">พื้นที่เก็บน้ำหนัก</span> · จำนวนพารามิเตอร์คูณด้วยไบต์ต่อค่า</div><div class="line"><span class="b">VRAM ตอนรัน</span> · รวม KV Cache และพื้นที่ทำงาน ส่วนตอนฝึกยังมีค่าอื่นเพิ่ม</div></div><div class="next"><span class="nl">บทถัดไป 16</span>ลองปรับโมเดลด้วยข้อมูลภาษาไทย</div></main>'
+    - id: fig-15-size-table
+      contentType: html
+      name: ตารางประมาณพื้นที่เก็บน้ำหนัก
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Thai","Sukhumvit Set","Thonburi",system-ui,sans-serif}.tag{position:absolute;top:4.5vh;left:5vw;font:700 1.35vw system-ui,sans-serif;letter-spacing:.07em;color:#79f3c4}.title{position:absolute;top:9.2vh;left:5vw;width:90vw;font-size:2.45vw;font-weight:800;line-height:1.35;color:#fffdf4}.frame{position:absolute;top:17.5vh;left:5vw;width:90vw;height:68vh;background:white;color:#151d35;border-radius:1.3vw;border:.22vw solid #3c5ba9;padding:1.6vh 1.6vw;display:flex;align-items:center;justify-content:center;box-shadow:0 1.2vh 3.2vh rgba(0,0,0,.35)}.frame img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}.foot{position:absolute;top:88.2vh;left:5vw;width:90vw;display:flex;align-items:center;gap:1.1vw;font-size:1.48vw;line-height:1.35;color:#dbe6ff}.badge{flex-shrink:0;background:#ffda49;color:#0f1f4a;font:800 1.2vw system-ui,sans-serif;padding:.45vh .95vw;border-radius:.55vw}.matrix{width:100%;height:87%;border-collapse:collapse;font-size:1.95vw;text-align:right;font-variant-numeric:tabular-nums}.matrix th,.matrix td{padding:1vh 1.16vw}.matrix th{background:#1a2e59;color:white}.matrix td:first-child,.matrix th:first-child{text-align:left}.matrix tbody tr:nth-child(even){background:#edf3ff}.matrix tbody tr:nth-child(4){background:#d3f7e9;font-weight:800}.experts{width:100%;display:flex;flex-direction:column;gap:3vh;font-size:2vw;font-weight:650}.expert-row{display:grid;grid-template-columns:21vw 1fr;align-items:center;gap:1vw}.cells{display:grid;grid-template-columns:repeat(4,1fr);gap:.6vw}.cell{background:#e8edf7;border-radius:.6vw;padding:2vh .4vw;text-align:center}.cell.active{background:#cbf1de;border:.2vw solid #117a5e}.key{color:#174b39;font-size:1.6vw}</style><main class="sd"><div class="tag">AI A SHALLOW DIVE &nbsp;·&nbsp; ภาพที่ 15.1</div><div class="title">ตารางประมาณพื้นที่เก็บน้ำหนัก</div><div class="frame"><table class="matrix" aria-label="พื้นที่เก็บน้ำหนักในหน่วย GB"><thead><tr><th scope="col">จำนวนพารามิเตอร์</th><th scope="col">FP32</th><th scope="col">FP16 / BF16</th><th scope="col">INT8</th><th scope="col">INT4</th></tr></thead><tbody><tr><th scope="row" style="background:transparent;color:inherit">100M</th><td>0.4 GB</td><td>0.2 GB</td><td>0.1 GB</td><td>0.05 GB</td></tr><tr><th scope="row" style="background:transparent;color:inherit">600M</th><td>2.4 GB</td><td>1.2 GB</td><td>0.6 GB</td><td>0.3 GB</td></tr><tr><th scope="row" style="background:transparent;color:inherit">1B</th><td>4 GB</td><td>2 GB</td><td>1 GB</td><td>0.5 GB</td></tr><tr><th scope="row" style="background:transparent;color:inherit">7B</th><td>28 GB</td><td>14 GB</td><td>7 GB</td><td>3.5 GB</td></tr><tr><th scope="row" style="background:transparent;color:inherit">70B</th><td>280 GB</td><td>140 GB</td><td>70 GB</td><td>35 GB</td></tr></tbody></table></div><div class="foot"><span class="badge">หัวใจสำคัญ</span><span>ใช้ GB แบบฐานสิบ ตัวเลขนับเฉพาะน้ำหนัก ยังไม่รวมข้อมูลประกอบ</span></div></main>'
+    - id: fig-15-experts
+      contentType: html
+      name: เส้นทางของหนึ่ง Token ใน Dense และ MoE
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Noto Sans Thai","Sukhumvit Set","Thonburi",system-ui,sans-serif}.tag{position:absolute;top:4.5vh;left:5vw;font:700 1.35vw system-ui,sans-serif;letter-spacing:.07em;color:#79f3c4}.title{position:absolute;top:9.2vh;left:5vw;width:90vw;font-size:2.45vw;font-weight:800;line-height:1.35;color:#fffdf4}.frame{position:absolute;top:17.5vh;left:5vw;width:90vw;height:68vh;background:white;color:#151d35;border-radius:1.3vw;border:.22vw solid #3c5ba9;padding:1.6vh 1.6vw;display:flex;align-items:center;justify-content:center;box-shadow:0 1.2vh 3.2vh rgba(0,0,0,.35)}.frame img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}.foot{position:absolute;top:88.2vh;left:5vw;width:90vw;display:flex;align-items:center;gap:1.1vw;font-size:1.48vw;line-height:1.35;color:#dbe6ff}.badge{flex-shrink:0;background:#ffda49;color:#0f1f4a;font:800 1.2vw system-ui,sans-serif;padding:.45vh .95vw;border-radius:.55vw}.matrix{width:100%;height:87%;border-collapse:collapse;font-size:1.95vw;text-align:right;font-variant-numeric:tabular-nums}.matrix th,.matrix td{padding:1vh 1.16vw}.matrix th{background:#1a2e59;color:white}.matrix td:first-child,.matrix th:first-child{text-align:left}.matrix tbody tr:nth-child(even){background:#edf3ff}.matrix tbody tr:nth-child(4){background:#d3f7e9;font-weight:800}.experts{width:100%;display:flex;flex-direction:column;gap:3vh;font-size:2vw;font-weight:650}.expert-row{display:grid;grid-template-columns:21vw 1fr;align-items:center;gap:1vw}.cells{display:grid;grid-template-columns:repeat(4,1fr);gap:.6vw}.cell{background:#e8edf7;border-radius:.6vw;padding:2vh .4vw;text-align:center}.cell.active{background:#cbf1de;border:.2vw solid #117a5e}.key{color:#174b39;font-size:1.6vw}</style><main class="sd"><div class="tag">AI A SHALLOW DIVE &nbsp;·&nbsp; ภาพที่ 15.2</div><div class="title">เส้นทางของหนึ่ง Token ใน Dense และ MoE</div><div class="frame"><div class="experts"><div class="expert-row"><div>Dense · FFN</div><div class="cell active">FFN</div></div><div class="expert-row"><div>MoE · 2 จาก 4</div><div class="cells"><div class="cell">ผู้เชี่ยวชาญ 1</div><div class="cell active">ผู้เชี่ยวชาญ 2</div><div class="cell">ผู้เชี่ยวชาญ 3</div><div class="cell active">ผู้เชี่ยวชาญ 4</div></div></div><div class="key">กล่องสีเขียวถูกใช้สำหรับ Token นี้ ระบบยังต้องเก็บน้ำหนักของทุกกล่อง</div></div></div><div class="foot"><span class="badge">หัวใจสำคัญ</span><span>ตัวอย่างนี้ Router เลือกสองจากสี่ผู้เชี่ยวชาญ Token อื่นอาจใช้คนละเส้นทาง</span></div></main>'
+  whiteboardAssets:
+    - id: w-title
+      kind: text
+      x: 270
+      y: 156
+      width: 800
+      height: 48
+      text: 7B แบบ FP16 บน GPU 16 GB
+      strokeColor: "#1e1e1e"
+      fontSize: 36
+    - id: b-weights
+      kind: rectangle
+      x: 290
+      y: 432
+      width: 380
+      height: 146
+      strokeColor: "#1971c2"
+    - id: t-weights
+      kind: text
+      x: 290
+      y: 486
+      width: 380
+      height: 36
+      align: center
+      text: น้ำหนัก FP16 · 14 GB
+      strokeColor: "#1e1e1e"
+      fontSize: 28
+    - id: b-kv
+      kind: rectangle
+      x: 290
+      y: 348
+      width: 380
+      height: 84
+      strokeColor: "#f08c00"
+    - id: t-kv
+      kind: text
+      x: 290
+      y: 372
+      width: 380
+      height: 36
+      align: center
+      text: KV Cache · 1–4 GB
+      strokeColor: "#1e1e1e"
+      fontSize: 28
+    - id: b-act
+      kind: rectangle
+      x: 290
+      y: 268
+      width: 380
+      height: 80
+      strokeColor: "#6741d9"
+    - id: t-act
+      kind: text
+      x: 290
+      y: 290
+      width: 380
+      height: 36
+      align: center
+      text: พื้นที่ทำงานเพิ่มเติม
+      strokeColor: "#1e1e1e"
+      fontSize: 28
+    - id: gpu-limit
+      kind: rectangle
+      x: 274
+      y: 326
+      width: 412
+      height: 262
+      strokeStyle: dashed
+      strokeColor: "#e03131"
+    - id: arr-limit
+      kind: freedraw
+      stroke: arrow-left
+      x: 694
+      y: 312
+      width: 52
+      height: 36
+      strokeColor: "#e03131"
+    - id: t-limit
+      kind: text
+      x: 754
+      y: 312
+      width: 320
+      height: 36
+      text: ขีดจำกัด GPU · 16 GB
+      strokeColor: "#e03131"
+      fontSize: 28
+    - id: t-oom
+      kind: text
+      x: 704
+      y: 236
+      width: 376
+      height: 36
+      text: พื้นที่ไม่พอ · 17.5 GB
+      strokeColor: "#e03131"
+      fontSize: 28
+    - id: u-oom
+      kind: freedraw
+      stroke: double-underline
+      x: 704
+      y: 278
+      width: 350
+      height: 14
+      strokeColor: "#e03131"
+    - id: tr-box
+      kind: rectangle
+      x: 704
+      y: 420
+      width: 376
+      height: 158
+      rounded: true
+      strokeStyle: dashed
+      strokeColor: "#2f9e44"
+    - id: tr-h
+      kind: text
+      x: 704
+      y: 446
+      width: 376
+      height: 36
+      align: center
+      text: ตอนฝึกยังต้องเก็บ
+      strokeColor: "#2f9e44"
+      fontSize: 28
+    - id: tr-b
+      kind: text
+      x: 704
+      y: 504
+      width: 376
+      height: 36
+      align: center
+      text: Gradient + Optimizer
+      strokeColor: "#1e1e1e"
+      fontSize: 28
+    - id: w-foot
+      kind: text
+      x: 270
+      y: 604
+      width: 810
+      height: 36
+      text: VRAM = น้ำหนัก + KV Cache + พื้นที่ทำงาน
+      strokeColor: "#f08c00"
+      fontSize: 28
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 79115
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results:
+      run:
+        status: success
+        output: |
+          weights 14.0 GB
+          total 17.5 GB
+          fits False
+      rerun:
+        status: success
+        output: |
+          weights 3.5 GB
+          total 7.0 GB
+          fits True
+scenes:
+  - id: hook
+    chapter: อ่านตัวเลข 7B
+    narration: |
+      ต้องมีพื้นที่อย่างน้อยเท่าไรถึงจะรันโมเดลเจ็ดพันล้านพารามิเตอร์ได้ครับ? เราจะเริ่มประมาณพื้นที่ของน้ำหนัก แล้วค่อยดูว่าใส่ใน GPU ได้ไหม
+      [[mark:pt-fp32]] ถ้าใช้ FP สามสิบสอง พารามิเตอร์หนึ่งตัวใช้สี่ไบต์ คูณเจ็ดพันล้านได้สองหมื่นแปดพันล้านไบต์ หรือยี่สิบแปด GB แบบฐานสิบครับ
+      [[mark:pt-fp16]] FP สิบหกและ BF สิบหกใช้สองไบต์ต่อค่า ตัวเลขจึงเหลือสิบสี่ GB ก่อนบวกส่วนที่เหลือของโปรแกรมครับ
+      [[mark:pt-int8]] ถ้าเก็บแปดบิตจะประมาณเจ็ด GB ส่วนสี่บิตบรรจุสองค่าในหนึ่งไบต์ได้ จึงเหลือประมาณสามจุดห้า GB ครับ
+      [[mark:pt-quant]] Quantization ลดพื้นที่เก็บน้ำหนัก ความเร็วที่ได้ขึ้นอยู่กับฮาร์ดแวร์และวิธีรัน ส่วนคุณภาพควรทดสอบอีกครั้งกับงานของคุณครับ
+    sources:
+      - &a1
+        title: Aung Zay Thant · Introduction to AI — A Shallow Dive
+        url: https://huggingface.co/aungzaythant
+      - &a2
+        title: Hugging Face · Quantization
+        url: https://huggingface.co/docs/transformers/en/quantization/overview
+    actions:
+      - id: show-opening
+        type: slide.show
+        at:
+          scene: start
+        slideId: opening
+      - id: pt-fp32
+        type: slide.point
+        at:
+          mark: pt-fp32
+        target:
+          x: 0.16
+          y: 0.65
+      - id: pt-fp16
+        type: slide.point
+        at:
+          mark: pt-fp16
+        target:
+          x: 0.38
+          y: 0.65
+      - id: pt-int8
+        type: slide.point
+        at:
+          mark: pt-int8
+        target:
+          x: 0.78
+          y: 0.65
+      - id: pt-quant
+        type: slide.point
+        at:
+          mark: pt-quant
+        target:
+          x: 0.3
+          y: 0.85
+  - id: vram-stack
+    chapter: รวมสิ่งที่กิน VRAM
+    narration: |
+      ถ้าเก็บน้ำหนักลง GPU ที่มีสิบหก GB ได้ แค่นี้รันได้หรือยังครับ? ลองวาดพื้นที่ที่แต่ละส่วนใช้บนกระดานกัน
+      [[mark:wb-weights]] กล่องแรกคือน้ำหนักแบบ FP สิบหก ใช้สิบสี่ GB จากความจุสิบหก GB จึงเหลืออีกสอง GB ครับ
+      [[mark:wb-extra]] ตอนสร้างข้อความยังมี KV Cache กับพื้นที่ทำงาน ในตัวอย่าง Python เราตั้งพื้นที่แคชไว้สอง GB และพื้นที่ทำงานอีกหนึ่งจุดห้า GB
+      [[mark:wb-limit]] เส้นนี้คือขีดจำกัดสิบหก GB พอเอาทั้งสามส่วนมารวมกันได้สิบเจ็ดจุดห้า GB เราจึงไม่มีพื้นที่พอสำหรับค่าชุดนี้ครับ
+      [[mark:wb-train]] ตอนฝึกยังใช้พื้นที่กับ Gradient สถานะของ Optimizer และ Activation สำหรับคำนวณย้อนกลับ แคชบนรูปเป็นตัวอย่างตอนสร้างคำตอบ จึงต้องตั้งงบหน่วยความจำตามงานที่ทำครับ
+    sources:
+      - *a1
+      - *a2
+    actions:
+      - id: close-opening
+        type: slide.close
+        at:
+          scene: start
+      - id: open-board
+        type: whiteboard.apply
+        at:
+          scene: start
+        open: true
+        clear: true
+        upsertIds:
+          - w-title
+      - id: draw-weights
+        type: whiteboard.apply
+        at:
+          mark: wb-weights
+        upsertIds:
+          - b-weights
+          - t-weights
+        drawMs: 900
+      - id: draw-extra
+        type: whiteboard.apply
+        at:
+          mark: wb-extra
+        upsertIds:
+          - b-kv
+          - t-kv
+          - b-act
+          - t-act
+        drawMs: 1600
+      - id: draw-limit
+        type: whiteboard.apply
+        at:
+          mark: wb-limit
+        upsertIds:
+          - gpu-limit
+          - arr-limit
+          - t-limit
+          - t-oom
+          - u-oom
+        drawMs: 1800
+      - id: draw-train
+        type: whiteboard.apply
+        at:
+          mark: wb-train
+        upsertIds:
+          - tr-box
+          - tr-h
+          - tr-b
+          - w-foot
+        drawMs: 1600
+      - id: point-kv
+        type: whiteboard.point
+        at:
+          afterAction: draw-train
+        target:
+          assetId: b-kv
+  - id: book-scale-moe
+    chapter: อ่านตารางขนาดและตามเส้นทาง MoE
+    narration: |
+      ในตาราง แต่ละแถวแทนจำนวนพารามิเตอร์ แต่ละคอลัมน์แทนวิธีเก็บค่า ดูตามแถวเดียวเพื่อเทียบหลายวิธี โดยที่จำนวนพารามิเตอร์ยังเท่าเดิมครับ
+      [[mark:scale-rule]] แถวเจ็ดพันล้านลดจากยี่สิบแปด GB เมื่อใช้ FP สามสิบสอง เหลือสามจุดห้า GB เมื่อใช้สี่บิต นี่คือพื้นที่ตามสูตร ไฟล์จริงอาจต้องเก็บข้อมูลประกอบการลดบิตด้วยครับ
+      [[mark:diagram-moe]] ใน MoE ตัว Router เลือกกลุ่มผู้เชี่ยวชาญให้แต่ละ Token กล่องเขียวคือสองกลุ่มที่ใช้ในตัวอย่าง เราต้องมีที่เก็บน้ำหนักของทุกกลุ่ม แม้หนึ่งรอบจะคำนวณเพียงบางกลุ่มครับ
+    sources:
+      - *a1
+      - &a3
+        title: Jiang et al. · Mixtral of Experts
+        url: https://arxiv.org/abs/2401.04088
+    actions:
+      - id: close-board
+        type: whiteboard.apply
+        at:
+          scene: start
+        open: false
+      - id: show-book-scale-moe
+        type: slide.show
+        at:
+          scene: start
+        slideId: fig-15-size-table
+        maximized: true
+      - id: point-at-weight-size
+        type: slide.point
+        at:
+          mark: scale-rule
+        target:
+          x: 0.55
+          y: 0.68
+      - id: show-experts
+        type: slide.show
+        at:
+          mark: diagram-moe
+        slideId: fig-15-experts
+        maximized: true
+      - id: point-at-routed-experts
+        type: slide.point
+        at:
+          afterAction: show-experts
+        target:
+          x: 0.66
+          y: 0.59
+  - id: bigger-isnt-better
+    chapter: เลือกโมเดลให้เหมาะกับงาน
+    narration: |
+      จำนวนพารามิเตอร์ทั้งหมดกับจำนวนที่ใช้ต่อ Token ช่วยให้เราเริ่มเปรียบเทียบได้ครับ ส่วนการตัดสินใจต้องดูงานที่จะนำไปใช้ด้วย
+      [[mark:pt-moe]] ตัวอย่าง Mixtral มีพารามิเตอร์ทั้งหมดสี่หมื่นหกพันเจ็ดร้อยล้าน และใช้ราวหนึ่งหมื่นสองพันเก้าร้อยล้านต่อ Token ค่าหนึ่งใช้คิดเรื่องพื้นที่เก็บ อีกค่าใช้พิจารณางานคำนวณครับ
+      [[mark:pt-small]] ถ้างานคือการติดป้ายกำกับ โมเดลเล็กที่ฝึกเฉพาะทางอาจเหมาะกว่าโมเดลใหญ่แบบทั่วไป ต้องลองวัดด้วยข้อมูลและอุปกรณ์ที่จะใช้จริงครับ
+      [[mark:pt-ask]] นอกจากคุณภาพ ลองจดความหน่วงกับหน่วยความจำตอนอินพุตยาวด้วยครับ แล้วค่อยเลือกว่าค่าตั้งไหนตรงกับงบที่คุณมี
+    sources:
+      - *a1
+      - *a3
+    actions:
+      - id: show-tradeoff
+        type: slide.show
+        at:
+          scene: start
+        slideId: size-tradeoff
+      - id: pt-moe
+        type: slide.point
+        at:
+          mark: pt-moe
+        target:
+          x: 0.22
+          y: 0.42
+      - id: pt-small
+        type: slide.point
+        at:
+          mark: pt-small
+        target:
+          x: 0.22
+          y: 0.63
+      - id: pt-ask
+        type: slide.point
+        at:
+          mark: pt-ask
+        target:
+          x: 0.22
+          y: 0.84
+  - id: code-run1
+    chapter: คำนวณพื้นที่ของ FP16 ใน Python
+    narration: |
+      โปรแกรม Python จำลองโมเดลเจ็ดพันล้านพารามิเตอร์กับ GPU สิบหก GB เรากำหนดพื้นที่ KV Cache กับพื้นที่ทำงานไว้แล้วครับ
+      [[mark:sel-total]] บรรทัดที่เลือกไว้รวมค่าใช้จ่ายสามส่วนตอนสร้างคำตอบ ก่อนกดรัน ลองคิดว่าพื้นที่ที่เหลือหลังใส่น้ำหนัก จะพอกับส่วนอื่นหรือเปล่าครับ?
+      [[mark:run-1]] กดรันแล้วตามอ่านผลทีละบรรทัดกันครับ
+      [[mark:pt-w1]] บรรทัดแรกบอกว่าน้ำหนักใช้สิบสี่ GB ตัวเลขนี้คิดจากจำนวนพารามิเตอร์และสิบหกบิตต่อค่าครับ
+      [[mark:pt-t1]] บรรทัดที่สองบวกแคชสอง GB กับพื้นที่ทำงานหนึ่งจุดห้า GB รวมเป็นสิบเจ็ดจุดห้า GB ครับ
+      [[mark:pt-f1]] ผลสุดท้ายเป็น False เพราะยอดรวมสูงกว่าขีดจำกัดสิบหก GB ที่ตั้งไว้ในโปรแกรมครับ
+    sources:
+      - *a1
+      - *a2
+    actions:
+      - id: close-tradeoff
+        type: slide.close
+        at:
+          scene: start
+      - id: sel-total
+        type: editor.select
+        at:
+          mark: sel-total
+        target:
+          file: main.py
+          text: weights_gb + kv_cache_gb + overhead_gb
+      - id: run
+        type: runtime.run
+        at:
+          mark: run-1
+        timeoutMs: 15000
+      - id: verify-run-1
+        type: expect.output
+        at:
+          afterAction: run
+        contains: fits False
+      - id: pt-w1
+        type: console.point
+        at:
+          mark: pt-w1
+        target:
+          text: weights 14.0 GB
+      - id: pt-t1
+        type: console.point
+        at:
+          mark: pt-t1
+        target:
+          text: total 17.5 GB
+      - id: pt-f1
+        type: console.point
+        at:
+          mark: pt-f1
+        target:
+          text: fits False
+  - id: code-run2
+    chapter: ลดน้ำหนักจาก 16 เหลือ 4 บิต
+    narration: |
+      เราใช้ GPU เดิมและให้พื้นที่กับแคชเท่าเดิมครับ จะเป็นอย่างไรถ้าลดเฉพาะจำนวนบิตของน้ำหนัก?
+      [[mark:type-bits]] ผมตั้ง bits ให้เป็นสี่ สูตรที่เหลือเหมือนเดิม ลองทายว่าขนาดน้ำหนักจะลดลงกี่เท่าครับ
+      [[mark:run-2]] รันอีกรอบ เพื่อดูทั้งขนาดน้ำหนักและยอดรวมครับ
+      [[mark:pt-w2]] น้ำหนักเหลือสามจุดห้า GB เป็นหนึ่งในสี่ของค่าก่อนหน้าครับ
+      [[mark:pt-t2]] พื้นที่ส่วนอื่นเท่าเดิมในตัวอย่าง ยอดรวมจึงเหลือเจ็ด GB ครับ
+      [[mark:pt-f2]] ผลเป็น True แปลว่าตามค่าที่ประมาณไว้ GPU มีพื้นที่พอ สำหรับโมเดลจริงยังต้องเผื่อข้อมูลประกอบ Quantization และวัด VRAM บนเครื่องที่จะใช้ครับ
+    sources:
+      - *a1
+      - *a2
+    actions:
+      - id: collapse-for-quant
+        type: runtime.collapseDock
+        at:
+          scene: start
+      - id: type-bits
+        type: editor.type
+        at:
+          mark: type-bits
+        target:
+          file: main.py
+          after: |
+            bits = 16
+        text: |
+          bits = 4
+        cadence: fast-explainer
+      - id: verify-bits
+        type: expect.file
+        at:
+          afterAction: type-bits
+        path: main.py
+        contains: bits = 4
+      - id: rerun
+        type: runtime.run
+        at:
+          mark: run-2
+        timeoutMs: 15000
+      - id: verify-run-2
+        type: expect.output
+        at:
+          afterAction: rerun
+        contains: fits True
+      - id: pt-w2
+        type: console.point
+        at:
+          mark: pt-w2
+        target:
+          text: weights 3.5 GB
+      - id: pt-t2
+        type: console.point
+        at:
+          mark: pt-t2
+        target:
+          text: total 7.0 GB
+      - id: pt-f2
+        type: console.point
+        at:
+          mark: pt-f2
+        target:
+          text: fits True
+  - id: handover-recap
+    chapter: ลองกับโมเดลใหญ่ขึ้น
+    narration: |
+      หยุดที่บรรทัดจำนวนพารามิเตอร์ แล้วลองทดสอบกับขนาดที่ใหญ่ขึ้นด้วยตัวเองครับ
+      [[mark:sel-try]] เปลี่ยนเจ็ดเป็นสามสิบสอง โดยคงสี่บิตไว้ น้ำหนักอย่างเดียวจะใช้สิบหก GB ลองกดรัน ดูว่ายอดรวมกับผลสุดท้ายเปลี่ยนอย่างที่คิดไหมครับ
+      [[mark:show-recap]] จำนวนพารามิเตอร์กับจำนวนบิตช่วยประมาณพื้นที่ของน้ำหนัก ถ้าจะดูว่าใส่ในเครื่องได้ไหม ให้บวกพื้นที่แคชและพื้นที่ทำงานด้วยครับ
+      [[mark:pt-next]] บทถัดไปเราจะลองปรับโมเดลให้ทำงานกับภาษาไทยดีขึ้น แล้ววัดว่างานเดิมเปลี่ยนไปอย่างไรครับ
+    sources:
+      - *a1
+      - *a2
+    actions:
+      - id: sel-try
+        type: editor.select
+        at:
+          mark: sel-try
+        target:
+          file: main.py
+          text: billions = 7
+      - id: show-recap
+        type: slide.show
+        at:
+          mark: show-recap
+        slideId: recap
+      - id: pt-takeaway
+        type: slide.point
+        at:
+          mark: show-recap
+          offsetMs: 700
+        target:
+          x: 0.45
+          y: 0.57
+      - id: pt-next
+        type: slide.point
+        at:
+          mark: pt-next
+        target:
+          x: 0.25
+          y: 0.8
+checks:
+  - type: timing.p95Ms
+    max: 300

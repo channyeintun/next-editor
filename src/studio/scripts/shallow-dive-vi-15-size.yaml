@@ -1,0 +1,564 @@
+schemaVersion: 1
+lesson:
+  slug: shallow-dive-vi-15-size
+  title: AI Cơ Bản 15 · Mô hình 7 tỷ tham số cần bao nhiêu bộ nhớ?
+  locale: vi-VN
+  workspace:
+    lessonType: python
+    name: Shallow Dive VI 15
+    entryFilePath: main.py
+    sidebarStartsCollapsed: true
+    files:
+      main.py: |
+        # Mô hình 7 tỷ tham số cần bao nhiêu bộ nhớ?
+
+        billions = 7
+        bits = 16
+        kv_cache_gb = 2.0
+        overhead_gb = 1.5
+        gpu_gb = 16
+
+        weights_gb = billions * bits / 8
+        total_gb = weights_gb + kv_cache_gb + overhead_gb
+
+        print("weights", weights_gb, "GB")
+        print("total", total_gb, "GB")
+        print("fits", total_gb <= gpu_gb)
+  slides:
+    - id: opening
+      contentType: html
+      name: Số tham số và kích thước
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Be Vietnam Pro","Inter","Helvetica Neue",Arial,system-ui,sans-serif}.tag{position:absolute;top:7vh;left:8vw;font:700 1.5vw system-ui,sans-serif;letter-spacing:.12em;color:#79f3c4}.title{position:absolute;top:14vh;left:8vw;width:84vw;font-size:3.6vw;line-height:1.45;font-weight:800}.sub{position:absolute;top:29vh;left:8vw;width:84vw;font-size:1.95vw;line-height:1.55;color:#cbd8f7}.card{position:absolute;top:43vh;height:25vh;width:19.5vw;border-radius:1.2vw;padding:2.2vh 1.6vw;border:.22vw solid;background:#162b61}.c1{left:8vw;border-color:#ff7b72}.c2{left:29.5vw;border-color:#ffda49}.c3{left:51vw;border-color:#79f3c4}.c4{left:72.5vw;border-color:#c084fc}.ch{font:800 2.05vw system-ui,sans-serif;margin-bottom:1.2vh}.c1 .ch{color:#ff9b94}.c2 .ch{color:#ffda49}.c3 .ch{color:#79f3c4}.c4 .ch{color:#d8b4fe}.cm{font:800 2.5vw system-ui,sans-serif;color:#fffdf4;margin-bottom:1vh}.cb{font-size:1.5vw;line-height:1.45;color:#dbe6ff}.note{position:absolute;top:74vh;left:8vw;width:84vw;padding:2.1vh 2.4vw;border-radius:1.1vw;background:#122554;border:.18vw solid #3c5ba9;font-size:1.75vw;line-height:1.55;color:#eef3ff}.hl{color:#79f3c4;font-weight:800}.foot{position:absolute;bottom:5.5vh;left:8vw;font:600 1.3vw system-ui,sans-serif;letter-spacing:.08em;color:#9eb3e3}</style><main class="sd"><div class="tag">AI A SHALLOW DIVE · BÀI 15</div><div class="title">Mô hình 7B nặng bao nhiêu?</div><div class="sub">7 tỷ tham số · Dung lượng tùy cách lưu từng giá trị</div><div class="card c1"><div class="ch">FP32</div><div class="cm">28 GB</div><div class="cb">4 byte mỗi giá trị<br>32 bit</div></div><div class="card c2"><div class="ch">FP16 / BF16</div><div class="cm">14 GB</div><div class="cb">2 byte mỗi giá trị<br>16 bit</div></div><div class="card c3"><div class="ch">INT8</div><div class="cm">7 GB</div><div class="cb">1 byte mỗi giá trị<br>8 bit</div></div><div class="card c4"><div class="ch">INT4</div><div class="cm">3,5 GB</div><div class="cb">0,5 byte mỗi giá trị<br>4 bit</div></div><div class="note"><span class="hl">Lượng tử hóa</span> — Giảm chỗ lưu. Hãy đo lại chất lượng và tốc độ trên thiết bị.</div><div class="foot">INTRODUCTION TO AI — A SHALLOW DIVE</div></main>'
+    - id: size-tradeoff
+      contentType: html
+      name: Dense, MoE và cách chọn mô hình
+      content: <style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Be Vietnam Pro","Inter","Helvetica Neue",Arial,system-ui,sans-serif}.tag{position:absolute;top:7vh;left:8vw;font:700 1.5vw system-ui,sans-serif;letter-spacing:.12em;color:#79f3c4}.title{position:absolute;top:13vh;left:8vw;width:84vw;font-size:3.15vw;font-weight:800;line-height:1.45}.row{position:absolute;left:8vw;width:84vw;height:18vh;border-radius:1.2vw;padding:2.2vh 2.5vw;background:#162b61;border-left:.6vw solid}.r1{top:26.5vh;border-color:#79f3c4}.r2{top:48vh;border-color:#ffda49}.r3{top:69.5vh;border-color:#c084fc}.rh{font:800 2vw "Be Vietnam Pro","Inter","Helvetica Neue",Arial,system-ui,sans-serif;margin-bottom:1vh}.r1 .rh{color:#79f3c4}.r2 .rh{color:#ffda49}.r3 .rh{color:#d8b4fe}.rb{font-size:1.72vw;line-height:1.5;color:#eef3ff}</style><main class="sd"><div class="tag">AI A SHALLOW DIVE · BÀI 15</div><div class="title">Mô hình nào hợp với công việc?</div><div class="row r1"><div class="rh">Dense và MoE · Mixtral 8×7B</div><div class="rb">Mixtral có 46,7 tỷ tham số tổng, dùng khoảng 12,9 tỷ cho mỗi token.</div></div><div class="row r2"><div class="rh">Chất lượng phụ thuộc tác vụ</div><div class="rb">Thử mô hình nhỏ đã tinh chỉnh nếu chỉ cần giải quyết một bài toán cụ thể.</div></div><div class="row r3"><div class="rh">So sánh theo yêu cầu thực tế</div><div class="rb">Đo chất lượng, độ trễ và bộ nhớ trên dữ liệu và thiết bị sẽ dùng.</div></div></main>
+    - id: recap
+      contentType: html
+      name: Ước lượng trọng số và VRAM
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Be Vietnam Pro","Inter","Helvetica Neue",Arial,system-ui,sans-serif}.tag{position:absolute;top:10vh;left:8vw;font:700 1.6vw system-ui,sans-serif;letter-spacing:.12em;color:#ffda49}.box{position:absolute;top:22vh;left:8vw;width:84vw;height:40vh;border-radius:1.6vw;background:#162b61;border:.22vw solid #ffda49;padding:4vh 3.5vw;display:flex;flex-direction:column;justify-content:center;gap:2.6vh}.line{font-size:2.35vw;line-height:1.58;font-weight:700}.a{color:#79f3c4}.b{color:#ffda49}.next{position:absolute;top:70vh;left:8vw;width:84vw;padding:2.6vh 2.8vw;border-radius:1.2vw;background:#122554;border:.16vw solid #3c5ba9;font-size:1.85vw;line-height:1.55;color:#d6e2ff}.nl{color:#79f3c4;font-weight:800;margin-right:1vw}</style><main class="sd"><div class="tag">BÀI 15 · GHI NHỚ</div><div class="box"><div class="line"><span class="a">Bộ nhớ cho trọng số</span> — Số tham số nhân số byte trên mỗi giá trị.</div><div class="line"><span class="b">VRAM khi chạy</span> — Tính thêm KV cache và bộ nhớ phụ. Huấn luyện còn cần thêm trạng thái.</div></div><div class="next"><span class="nl">TIẾP 16</span>Thử điều chỉnh mô hình bằng dữ liệu tiếng Việt.</div></main>'
+    - id: fig-15-size-table
+      contentType: html
+      name: Bảng ước lượng dung lượng trọng số
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Be Vietnam Pro","Inter","Helvetica Neue",Arial,system-ui,sans-serif}.tag{position:absolute;top:4.5vh;left:5vw;font:700 1.35vw system-ui,sans-serif;letter-spacing:.07em;color:#79f3c4}.title{position:absolute;top:9.2vh;left:5vw;width:90vw;font-size:2.45vw;font-weight:800;line-height:1.35;color:#fffdf4}.frame{position:absolute;top:17.5vh;left:5vw;width:90vw;height:68vh;background:white;color:#151d35;border-radius:1.3vw;border:.22vw solid #3c5ba9;padding:1.6vh 1.6vw;display:flex;align-items:center;justify-content:center;box-shadow:0 1.2vh 3.2vh rgba(0,0,0,.35)}.frame img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}.foot{position:absolute;top:88.2vh;left:5vw;width:90vw;display:flex;align-items:center;gap:1.1vw;font-size:1.48vw;line-height:1.35;color:#dbe6ff}.badge{flex-shrink:0;background:#ffda49;color:#0f1f4a;font:800 1.2vw system-ui,sans-serif;padding:.45vh .95vw;border-radius:.55vw}.matrix{width:100%;height:87%;border-collapse:collapse;font-size:1.95vw;text-align:right;font-variant-numeric:tabular-nums}.matrix th,.matrix td{padding:1vh 1.16vw}.matrix th{background:#1a2e59;color:white}.matrix td:first-child,.matrix th:first-child{text-align:left}.matrix tbody tr:nth-child(even){background:#edf3ff}.matrix tbody tr:nth-child(4){background:#d3f7e9;font-weight:800}.experts{width:100%;display:flex;flex-direction:column;gap:3vh;font-size:2vw;font-weight:650}.expert-row{display:grid;grid-template-columns:21vw 1fr;align-items:center;gap:1vw}.cells{display:grid;grid-template-columns:repeat(4,1fr);gap:.6vw}.cell{background:#e8edf7;border-radius:.6vw;padding:2vh .4vw;text-align:center}.cell.active{background:#cbf1de;border:.2vw solid #117a5e}.key{color:#174b39;font-size:1.6vw}</style><main class="sd"><div class="tag">AI A SHALLOW DIVE &nbsp;·&nbsp; HÌNH 15.1</div><div class="title">Bảng ước lượng dung lượng trọng số</div><div class="frame"><table class="matrix" aria-label="Dung lượng trọng số tính theo GB"><thead><tr><th scope="col">Số tham số</th><th scope="col">FP32</th><th scope="col">FP16 / BF16</th><th scope="col">INT8</th><th scope="col">INT4</th></tr></thead><tbody><tr><th scope="row" style="background:transparent;color:inherit">100M</th><td>0,4 GB</td><td>0,2 GB</td><td>0,1 GB</td><td>0,05 GB</td></tr><tr><th scope="row" style="background:transparent;color:inherit">600M</th><td>2,4 GB</td><td>1,2 GB</td><td>0,6 GB</td><td>0,3 GB</td></tr><tr><th scope="row" style="background:transparent;color:inherit">1B</th><td>4 GB</td><td>2 GB</td><td>1 GB</td><td>0,5 GB</td></tr><tr><th scope="row" style="background:transparent;color:inherit">7B</th><td>28 GB</td><td>14 GB</td><td>7 GB</td><td>3,5 GB</td></tr><tr><th scope="row" style="background:transparent;color:inherit">70B</th><td>280 GB</td><td>140 GB</td><td>70 GB</td><td>35 GB</td></tr></tbody></table></div><div class="foot"><span class="badge">ĐIỂM CHÍNH</span><span>GB thập phân. Bảng tính phần trọng số lý tưởng, chưa tính dữ liệu phụ.</span></div></main>'
+    - id: fig-15-experts
+      contentType: html
+      name: Một token đi qua Dense và MoE
+      content: '<style>body{margin:0}*{box-sizing:border-box}.sd{width:100vw;height:100vh;background:#0f1f4a;color:#fffdf4;position:relative;overflow:hidden;font-family:"Be Vietnam Pro","Inter","Helvetica Neue",Arial,system-ui,sans-serif}.tag{position:absolute;top:4.5vh;left:5vw;font:700 1.35vw system-ui,sans-serif;letter-spacing:.07em;color:#79f3c4}.title{position:absolute;top:9.2vh;left:5vw;width:90vw;font-size:2.45vw;font-weight:800;line-height:1.35;color:#fffdf4}.frame{position:absolute;top:17.5vh;left:5vw;width:90vw;height:68vh;background:white;color:#151d35;border-radius:1.3vw;border:.22vw solid #3c5ba9;padding:1.6vh 1.6vw;display:flex;align-items:center;justify-content:center;box-shadow:0 1.2vh 3.2vh rgba(0,0,0,.35)}.frame img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}.foot{position:absolute;top:88.2vh;left:5vw;width:90vw;display:flex;align-items:center;gap:1.1vw;font-size:1.48vw;line-height:1.35;color:#dbe6ff}.badge{flex-shrink:0;background:#ffda49;color:#0f1f4a;font:800 1.2vw system-ui,sans-serif;padding:.45vh .95vw;border-radius:.55vw}.matrix{width:100%;height:87%;border-collapse:collapse;font-size:1.95vw;text-align:right;font-variant-numeric:tabular-nums}.matrix th,.matrix td{padding:1vh 1.16vw}.matrix th{background:#1a2e59;color:white}.matrix td:first-child,.matrix th:first-child{text-align:left}.matrix tbody tr:nth-child(even){background:#edf3ff}.matrix tbody tr:nth-child(4){background:#d3f7e9;font-weight:800}.experts{width:100%;display:flex;flex-direction:column;gap:3vh;font-size:2vw;font-weight:650}.expert-row{display:grid;grid-template-columns:21vw 1fr;align-items:center;gap:1vw}.cells{display:grid;grid-template-columns:repeat(4,1fr);gap:.6vw}.cell{background:#e8edf7;border-radius:.6vw;padding:2vh .4vw;text-align:center}.cell.active{background:#cbf1de;border:.2vw solid #117a5e}.key{color:#174b39;font-size:1.6vw}</style><main class="sd"><div class="tag">AI A SHALLOW DIVE &nbsp;·&nbsp; HÌNH 15.2</div><div class="title">Một token đi qua Dense và MoE</div><div class="frame"><div class="experts"><div class="expert-row"><div>Dense · FFN</div><div class="cell active">FFN</div></div><div class="expert-row"><div>MoE · 2 trong 4</div><div class="cells"><div class="cell">Chuyên gia 1</div><div class="cell active">Chuyên gia 2</div><div class="cell">Chuyên gia 3</div><div class="cell active">Chuyên gia 4</div></div></div><div class="key">Các khối xanh được tính cho token này. Tất cả trọng số vẫn cần được lưu.</div></div></div><div class="foot"><span class="badge">ĐIỂM CHÍNH</span><span>Ví dụ bộ định tuyến chọn hai trong bốn chuyên gia. Token khác có thể đi đường khác.</span></div></main>'
+  whiteboardAssets:
+    - id: w-title
+      kind: text
+      x: 270
+      y: 156
+      width: 800
+      height: 48
+      text: 7B ở FP16 trên GPU 16 GB
+      strokeColor: "#1e1e1e"
+      fontSize: 36
+    - id: b-weights
+      kind: rectangle
+      x: 290
+      y: 432
+      width: 380
+      height: 146
+      strokeColor: "#1971c2"
+    - id: t-weights
+      kind: text
+      x: 290
+      y: 486
+      width: 380
+      height: 36
+      align: center
+      text: Trọng số FP16 · 14 GB
+      strokeColor: "#1e1e1e"
+      fontSize: 28
+    - id: b-kv
+      kind: rectangle
+      x: 290
+      y: 348
+      width: 380
+      height: 84
+      strokeColor: "#f08c00"
+    - id: t-kv
+      kind: text
+      x: 290
+      y: 372
+      width: 380
+      height: 36
+      align: center
+      text: KV Cache · 1–4 GB
+      strokeColor: "#1e1e1e"
+      fontSize: 28
+    - id: b-act
+      kind: rectangle
+      x: 290
+      y: 268
+      width: 380
+      height: 80
+      strokeColor: "#6741d9"
+    - id: t-act
+      kind: text
+      x: 290
+      y: 290
+      width: 380
+      height: 36
+      align: center
+      text: Phần bộ nhớ phụ
+      strokeColor: "#1e1e1e"
+      fontSize: 28
+    - id: gpu-limit
+      kind: rectangle
+      x: 274
+      y: 326
+      width: 412
+      height: 262
+      strokeStyle: dashed
+      strokeColor: "#e03131"
+    - id: arr-limit
+      kind: freedraw
+      stroke: arrow-left
+      x: 694
+      y: 312
+      width: 52
+      height: 36
+      strokeColor: "#e03131"
+    - id: t-limit
+      kind: text
+      x: 754
+      y: 312
+      width: 320
+      height: 36
+      text: Giới hạn GPU · 16 GB
+      strokeColor: "#e03131"
+      fontSize: 28
+    - id: t-oom
+      kind: text
+      x: 704
+      y: 236
+      width: 376
+      height: 36
+      text: Hết chỗ · 17,5 GB
+      strokeColor: "#e03131"
+      fontSize: 28
+    - id: u-oom
+      kind: freedraw
+      stroke: double-underline
+      x: 704
+      y: 278
+      width: 350
+      height: 14
+      strokeColor: "#e03131"
+    - id: tr-box
+      kind: rectangle
+      x: 704
+      y: 420
+      width: 376
+      height: 158
+      rounded: true
+      strokeStyle: dashed
+      strokeColor: "#2f9e44"
+    - id: tr-h
+      kind: text
+      x: 704
+      y: 446
+      width: 376
+      height: 36
+      align: center
+      text: Khi huấn luyện còn có
+      strokeColor: "#2f9e44"
+      fontSize: 28
+    - id: tr-b
+      kind: text
+      x: 704
+      y: 504
+      width: 376
+      height: 36
+      align: center
+      text: Gradient + optimizer
+      strokeColor: "#1e1e1e"
+      fontSize: 28
+    - id: w-foot
+      kind: text
+      x: 270
+      y: 604
+      width: 810
+      height: 36
+      text: VRAM = Trọng số + KV cache + Phần phụ
+      strokeColor: "#f08c00"
+      fontSize: 28
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 78115
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results:
+      run:
+        status: success
+        output: |
+          weights 14.0 GB
+          total 17.5 GB
+          fits False
+      rerun:
+        status: success
+        output: |
+          weights 3.5 GB
+          total 7.0 GB
+          fits True
+scenes:
+  - id: hook
+    chapter: Đọc đúng con số 7B
+    narration: |
+      Ít nhất cần bao nhiêu chỗ để chạy một mô hình bảy tỷ tham số? Ta bắt đầu bằng cách ước lượng phần trọng số, rồi mới xem nó có vừa GPU hay không.
+      [[mark:pt-fp32]] Nếu dùng FP ba mươi hai, mỗi tham số chiếm bốn byte. Nhân bảy tỷ sẽ ra hai mươi tám tỷ byte, tức hai mươi tám GB theo hệ thập phân.
+      [[mark:pt-fp16]] FP mười sáu và BF mười sáu đều dùng hai byte cho mỗi giá trị. Con số giảm xuống còn mười bốn GB trước khi cộng phần bộ nhớ phụ.
+      [[mark:pt-int8]] Với tám bit, mức ước tính là bảy GB. Với bốn bit, các giá trị có thể được đóng gói để hai giá trị nằm chung một byte, tương đương khoảng ba phẩy năm GB.
+      [[mark:pt-quant]] Lượng tử hóa giảm kích thước trọng số. Mức tăng tốc còn tùy phần cứng và cách chạy, còn độ chính xác cần được kiểm tra lại bằng các ví dụ của bạn.
+    sources:
+      - &a1
+        title: Aung Zay Thant · Introduction to AI — A Shallow Dive
+        url: https://huggingface.co/aungzaythant
+      - &a2
+        title: Hugging Face · Quantization
+        url: https://huggingface.co/docs/transformers/en/quantization/overview
+    actions:
+      - id: show-opening
+        type: slide.show
+        at:
+          scene: start
+        slideId: opening
+      - id: pt-fp32
+        type: slide.point
+        at:
+          mark: pt-fp32
+        target:
+          x: 0.16
+          y: 0.65
+      - id: pt-fp16
+        type: slide.point
+        at:
+          mark: pt-fp16
+        target:
+          x: 0.38
+          y: 0.65
+      - id: pt-int8
+        type: slide.point
+        at:
+          mark: pt-int8
+        target:
+          x: 0.78
+          y: 0.65
+      - id: pt-quant
+        type: slide.point
+        at:
+          mark: pt-quant
+        target:
+          x: 0.3
+          y: 0.85
+  - id: vram-stack
+    chapter: Cộng các phần chiếm VRAM
+    narration: |
+      Nếu trọng số vừa trong GPU mười sáu GB, bạn đã chạy được chưa? Ta dựng một thanh dung lượng trên bảng để xem phần nào còn thiếu.
+      [[mark:wb-weights]] Khối đầu là mười bốn GB trọng số FP mười sáu. Chỉ tính riêng nó thì còn hai GB.
+      [[mark:wb-extra]] Khi sinh văn bản còn có KV cache và bộ nhớ làm việc. Trong ví dụ Python, ta dùng hai GB cho cache và một phẩy năm GB cho phần phụ.
+      [[mark:wb-limit]] Đường giới hạn nằm ở mười sáu GB. Ba phần cộng thành mười bảy phẩy năm GB, vì vậy cấu hình minh họa vượt bộ nhớ.
+      [[mark:wb-train]] Nếu huấn luyện, ta lại cần tính gradient, trạng thái optimizer và các kích hoạt phục vụ lan truyền ngược. KV cache trong hình là ví dụ của lúc sinh. Ta phải lập ngân sách theo việc mình định chạy.
+    sources:
+      - *a1
+      - *a2
+    actions:
+      - id: close-opening
+        type: slide.close
+        at:
+          scene: start
+      - id: open-board
+        type: whiteboard.apply
+        at:
+          scene: start
+        open: true
+        clear: true
+        upsertIds:
+          - w-title
+      - id: draw-weights
+        type: whiteboard.apply
+        at:
+          mark: wb-weights
+        upsertIds:
+          - b-weights
+          - t-weights
+        drawMs: 900
+      - id: draw-extra
+        type: whiteboard.apply
+        at:
+          mark: wb-extra
+        upsertIds:
+          - b-kv
+          - t-kv
+          - b-act
+          - t-act
+        drawMs: 1600
+      - id: draw-limit
+        type: whiteboard.apply
+        at:
+          mark: wb-limit
+        upsertIds:
+          - gpu-limit
+          - arr-limit
+          - t-limit
+          - t-oom
+          - u-oom
+        drawMs: 1800
+      - id: draw-train
+        type: whiteboard.apply
+        at:
+          mark: wb-train
+        upsertIds:
+          - tr-box
+          - tr-h
+          - tr-b
+          - w-foot
+        drawMs: 1600
+      - id: point-kv
+        type: whiteboard.point
+        at:
+          afterAction: draw-train
+        target:
+          assetId: b-kv
+  - id: book-scale-moe
+    chapter: Đọc bảng kích thước và xem đường đi MoE
+    narration: |
+      Mỗi hàng trong bảng có một số tham số. Mỗi cột là một cách lưu giá trị. Cùng một hàng cho phép ta so sánh các kiểu lưu với số tham số cố định.
+      [[mark:scale-rule]] Hàng bảy tỷ đi từ hai mươi tám GB ở FP ba mươi hai xuống ba phẩy năm GB ở bốn bit. Đây là phép nhân lý tưởng, nên metadata và số liệu phụ dùng cho lượng tử hóa có thể làm file thật lớn hơn.
+      [[mark:diagram-moe]] Với MoE, bộ định tuyến chọn một số khối chuyên gia cho từng token. Hai ô xanh đang được dùng trong ví dụ. Ta vẫn phải có cách lưu và nạp tất cả chuyên gia, dù mỗi bước chỉ kích hoạt một phần.
+    sources:
+      - *a1
+      - &a3
+        title: Jiang et al. · Mixtral of Experts
+        url: https://arxiv.org/abs/2401.04088
+    actions:
+      - id: close-board
+        type: whiteboard.apply
+        at:
+          scene: start
+        open: false
+      - id: show-book-scale-moe
+        type: slide.show
+        at:
+          scene: start
+        slideId: fig-15-size-table
+        maximized: true
+      - id: point-at-weight-size
+        type: slide.point
+        at:
+          mark: scale-rule
+        target:
+          x: 0.55
+          y: 0.68
+      - id: show-experts
+        type: slide.show
+        at:
+          mark: diagram-moe
+        slideId: fig-15-experts
+        maximized: true
+      - id: point-at-routed-experts
+        type: slide.point
+        at:
+          afterAction: show-experts
+        target:
+          x: 0.66
+          y: 0.59
+  - id: bigger-isnt-better
+    chapter: Chọn mô hình theo công việc
+    narration: |
+      Nhìn con số tổng và con số hoạt động cho mỗi token là bước đầu. Còn để chọn mô hình, ta cần biết hệ thống của mình sẽ làm việc gì.
+      [[mark:pt-moe]] Ví dụ Mixtral có bốn mươi sáu phẩy bảy tỷ tham số tổng và khoảng mười hai phẩy chín tỷ tham số hoạt động mỗi token. Hai con số trả lời hai câu hỏi khác nhau về lưu trữ và tính toán.
+      [[mark:pt-small]] Một mô hình nhỏ đã tinh chỉnh cho việc gắn nhãn có thể phù hợp hơn một mô hình tổng quát lớn. Muốn biết có hiệu quả, hãy thử đúng bộ dữ liệu và loại thiết bị bạn cần chạy.
+      [[mark:pt-ask]] Ngoài chất lượng, hãy ghi cả độ trễ và mức bộ nhớ khi đầu vào dài. Khi đó bạn mới có căn cứ để chọn cấu hình vừa với ngân sách.
+    sources:
+      - *a1
+      - *a3
+    actions:
+      - id: show-tradeoff
+        type: slide.show
+        at:
+          scene: start
+        slideId: size-tradeoff
+      - id: pt-moe
+        type: slide.point
+        at:
+          mark: pt-moe
+        target:
+          x: 0.22
+          y: 0.42
+      - id: pt-small
+        type: slide.point
+        at:
+          mark: pt-small
+        target:
+          x: 0.22
+          y: 0.63
+      - id: pt-ask
+        type: slide.point
+        at:
+          mark: pt-ask
+        target:
+          x: 0.22
+          y: 0.84
+  - id: code-run1
+    chapter: Tính dung lượng ở FP16 bằng Python
+    narration: |
+      Đoạn Python mô phỏng một mô hình bảy tỷ tham số. GPU có mười sáu GB. Ta nhập trước chi phí KV cache và bộ nhớ phụ.
+      [[mark:sel-total]] Dòng này cộng ba khoản cho lúc sinh. Trước khi chạy, bạn thử nhẩm xem chỗ còn lại sau khi chứa trọng số có đủ cho các khoản khác không.
+      [[mark:run-1]] Cùng bấm chạy rồi đọc từng dòng của kết quả.
+      [[mark:pt-w1]] Dòng đầu in mười bốn GB. Đó là ước tính từ số tham số và mười sáu bit trên mỗi giá trị.
+      [[mark:pt-t1]] Dòng tiếp theo cộng thêm hai GB cache và một phẩy năm GB bộ nhớ phụ. Tổng là mười bảy phẩy năm GB.
+      [[mark:pt-f1]] Cuối cùng False cho biết tổng số vượt mức mười sáu GB đã đặt ở đầu chương trình.
+    sources:
+      - *a1
+      - *a2
+    actions:
+      - id: close-tradeoff
+        type: slide.close
+        at:
+          scene: start
+      - id: sel-total
+        type: editor.select
+        at:
+          mark: sel-total
+        target:
+          file: main.py
+          text: weights_gb + kv_cache_gb + overhead_gb
+      - id: run
+        type: runtime.run
+        at:
+          mark: run-1
+        timeoutMs: 15000
+      - id: verify-run-1
+        type: expect.output
+        at:
+          afterAction: run
+        contains: fits False
+      - id: pt-w1
+        type: console.point
+        at:
+          mark: pt-w1
+        target:
+          text: weights 14.0 GB
+      - id: pt-t1
+        type: console.point
+        at:
+          mark: pt-t1
+        target:
+          text: total 17.5 GB
+      - id: pt-f1
+        type: console.point
+        at:
+          mark: pt-f1
+        target:
+          text: fits False
+  - id: code-run2
+    chapter: Đổi trọng số từ 16 xuống 4 bit
+    narration: |
+      Ta giữ nguyên thiết bị và ngân sách cache. Vậy kết quả sẽ đổi thế nào nếu chỉ giảm số bit của trọng số?
+      [[mark:type-bits]] Mình đặt bits thành bốn. Cách tính không đổi, nên bạn có thể đoán luôn trọng số mới nhỏ đi mấy lần.
+      [[mark:run-2]] Chạy lại để kiểm tra cả trọng số lẫn tổng bộ nhớ nhé.
+      [[mark:pt-w2]] Trọng số xuống còn ba phẩy năm GB, bằng một phần tư con số trước.
+      [[mark:pt-t2]] Các khoản phụ không đổi trong ví dụ. Vì vậy tổng còn bảy GB theo phép ước tính này.
+      [[mark:pt-f2]] Giờ True báo rằng phép tính cho kết quả vừa GPU. Với mô hình thật, mình còn cần tính metadata lượng tử hóa và đo VRAM trên máy sẽ chạy.
+    sources:
+      - *a1
+      - *a2
+    actions:
+      - id: collapse-for-quant
+        type: runtime.collapseDock
+        at:
+          scene: start
+      - id: type-bits
+        type: editor.type
+        at:
+          mark: type-bits
+        target:
+          file: main.py
+          after: |
+            bits = 16
+        text: |
+          bits = 4
+        cadence: fast-explainer
+      - id: verify-bits
+        type: expect.file
+        at:
+          afterAction: type-bits
+        path: main.py
+        contains: bits = 4
+      - id: rerun
+        type: runtime.run
+        at:
+          mark: run-2
+        timeoutMs: 15000
+      - id: verify-run-2
+        type: expect.output
+        at:
+          afterAction: rerun
+        contains: fits True
+      - id: pt-w2
+        type: console.point
+        at:
+          mark: pt-w2
+        target:
+          text: weights 3.5 GB
+      - id: pt-t2
+        type: console.point
+        at:
+          mark: pt-t2
+        target:
+          text: total 7.0 GB
+      - id: pt-f2
+        type: console.point
+        at:
+          mark: pt-f2
+        target:
+          text: fits True
+  - id: handover-recap
+    chapter: Tự thử với mô hình lớn hơn
+    narration: |
+      Muốn thử ngay một cấu hình khác, hãy dừng ở dòng đặt số tỷ tham số.
+      [[mark:sel-try]] Đổi số bảy thành ba mươi hai và giữ bốn bit. Lần này trọng số đã dùng mười sáu GB. Chạy xem tổng bộ nhớ và kết quả cuối có đổi như bạn dự đoán không.
+      [[mark:show-recap]] Số tham số và số bit cho ta mức ước tính của trọng số. Để biết có chạy vừa thiết bị, hãy tính cả cache lẫn bộ nhớ làm việc.
+      [[mark:pt-next]] Sang phần tiếp theo, mình sẽ thử điều chỉnh một mô hình để nó xử lý tiếng Việt tốt hơn, rồi đo xem tác vụ cũ có bị ảnh hưởng không.
+    sources:
+      - *a1
+      - *a2
+    actions:
+      - id: sel-try
+        type: editor.select
+        at:
+          mark: sel-try
+        target:
+          file: main.py
+          text: billions = 7
+      - id: show-recap
+        type: slide.show
+        at:
+          mark: show-recap
+        slideId: recap
+      - id: pt-takeaway
+        type: slide.point
+        at:
+          mark: show-recap
+          offsetMs: 700
+        target:
+          x: 0.45
+          y: 0.57
+      - id: pt-next
+        type: slide.point
+        at:
+          mark: pt-next
+        target:
+          x: 0.25
+          y: 0.8
+checks:
+  - type: timing.p95Ms
+    max: 300
