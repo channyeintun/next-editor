@@ -1,7 +1,8 @@
-// Rebuild with bun docs/shallow-dive-thumbnails/render.ts (Chrome and Noto Sans Myanmar).
-import { readFileSync } from "node:fs";
+// Rebuild with bun docs/shallow-dive-thumbnails/render.ts [my|vi|th] and Chrome.
+import { mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { chromium } from "playwright-core";
+import { localizedCovers, type LocalizedThumbnailLocale } from "./localized";
 
 const latinFont = readFileSync(
   join(import.meta.dir, "../../public/fonts/space-grotesk-latin.woff2"),
@@ -40,6 +41,8 @@ const ink = "#141917",
   sun = "#ffda49",
   mint = "#79f3c4",
   sea = "#2954f5";
+
+type ThumbnailLocale = "my" | LocalizedThumbnailLocale;
 
 // The illustrations share the book's pool colours. Coordinates are in the right-hand 440px square.
 function path(d: string, stroke = paper, width = 8, fill = "none") {
@@ -84,7 +87,8 @@ function grid(
     repeat(cols, (j) => tile(left + j * step, top + i * step, step - 11, step - 11, fill(i, j))),
   );
 }
-function illustration(key: string) {
+function illustration(key: string, locale: ThumbnailLocale) {
+  const copy = locale === "my" ? undefined : localizedCovers[locale];
   switch (key) {
     case "course":
       return (
@@ -172,6 +176,22 @@ function illustration(key: string) {
         ]) + path("M65 56L362 198L162 289L269 340", mint, 7)
       );
     case "09":
+      if (copy) {
+        const tokenizers = ["GPT-2", "cl100k", "o200k"];
+        return (
+          tile(220, 98, 368, 122, sun, copy.tokenExample, 58) +
+          copy.tokenCounts
+            .map((count, index) => {
+              const x = 80 + 140 * index;
+              return (
+                path(`M220 165L${x} 272`, paper, 5) +
+                tile(x, 310, 114, 92, index === 2 ? mint : paper, String(count), 55) +
+                text(x, 391, tokenizers[index], 29, paper)
+              );
+            })
+            .join("")
+        );
+      }
       return (
         tile(220, 98, 368, 122, sun, "မြန်မာစာ", 54) +
         repeat(
@@ -239,12 +259,12 @@ function illustration(key: string) {
         tile(219, 315, 282, 104, sun, "14 GB", 68)
       );
     case "16":
-      return blocks(["Base", "SFT", "Assistant"]);
+      return blocks(copy?.trainingStages ?? ["Base", "SFT", "Assistant"]);
     case "17":
       return (
         grid(2, 4, 92, 78, 105, (i) => (i ? paper : sun)) +
         path("M74 255V280H355V255M220 280V324", paper, 6) +
-        tile(220, 357, 251, 84, mint, "1 step", 48)
+        tile(220, 357, 251, 84, mint, copy?.update ?? "1 step", 48)
       );
     case "18":
       return (
@@ -287,8 +307,10 @@ function illustration(key: string) {
   }
 }
 
-function thumbnail(file: string, top: string, bottom: string) {
+function thumbnail(file: string, top: string, bottom: string, locale: ThumbnailLocale) {
   const [key] = file.split("-");
+  const copy = locale === "my" ? undefined : localizedCovers[locale];
+  const fontFamily = copy?.fontFamily ?? 'Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif';
   const bubbles = [
     [794, 128, 11],
     [849, 69, 17],
@@ -300,9 +322,9 @@ function thumbnail(file: string, top: string, bottom: string) {
     [733, 578, 17],
     [890, 614, 8],
   ];
-  return `<!doctype html><html lang="my"><meta charset="utf-8"><style>
+  return `<!doctype html><html lang="${locale}"><meta charset="utf-8"><style>
     @font-face{font-family:Space;font-weight:300 700;src:url(data:font/woff2;base64,${latinFont})}
-    body{margin:0;background:${paper};color:${ink};font:700 28px Space,Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+    body{margin:0;background:${paper};color:${ink};font:700 28px Space,${fontFamily}}
     header{position:absolute;top:62px;left:66px;display:flex;align-items:center;gap:23px}
     strong{display:block;background:${sun};padding:10px 20px;font-size:30px;letter-spacing:.8px;border:4px solid;box-shadow:6px 6px}
     b{background:${ink};color:white;font-size:34px;padding:11px 20px}
@@ -317,18 +339,34 @@ function thumbnail(file: string, top: string, bottom: string) {
   ${path("M-8 565q32 -19 64 0t64 0t64 0t64 0t64 0t64 0t64 0t64 0t64 0t64 0C805 555 627 224 807 60Q870 2 946 -9H1290V730H-8Z", ink, 5, sea)}
   <path d="M785 209Q840 36 1060 24H1290V571H779Z" fill="url(#grid)"/>
   ${bubbles.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" stroke="${paper}" fill="none" stroke-width="3"/>`).join("")}
-  <g transform="translate(780 137)">${illustration(key)}</g>
+  <g transform="translate(780 137)">${illustration(key, locale)}</g>
   </svg>
   <header><strong>A SHALLOW DIVE</strong><b>${key === "course" ? "VOL. 01" : "AI &nbsp;/&nbsp; " + key}</b></header>
   <main><div>${top}</div><div>${bottom}</div></main>
-  <footer><span>မူရင်းစာအုပ်</span> Aung Zay Thant</footer><aside>Next Editor</aside></html>`;
+  <footer><span>${copy?.bookCredit ?? "မူရင်းစာအုပ်"}</span> Aung Zay Thant</footer><aside>Next Editor</aside></html>`;
 }
+
+const [locale = "my", ...extraArgs] = process.argv.slice(2);
+if (extraArgs.length > 0 || (locale !== "my" && locale !== "vi" && locale !== "th")) {
+  throw new Error("Usage: bun docs/shallow-dive-thumbnails/render.ts [my|vi|th]");
+}
+
+const output =
+  locale === "my" ? import.meta.dir : join(import.meta.dir, `../shallow-dive-${locale}-thumbnails`);
+mkdirSync(output, { recursive: true });
 
 const browser = await chromium.launch({ channel: "chrome" });
 try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
-  for (const [file, top, bottom] of covers) {
-    await page.setContent(thumbnail(file, top, bottom));
+  for (const [file, burmeseTop, burmeseBottom] of covers) {
+    if (locale !== "my" && file === "00-thanks") continue;
+    const [top, bottom] =
+      locale === "my" || file === "00-thanks"
+        ? [burmeseTop, burmeseBottom]
+        : localizedCovers[locale].titles[file];
+    const outputName =
+      locale === "my" || file === "course" ? file : `shallow-dive-${locale}-${file}`;
+    await page.setContent(thumbnail(file, top, bottom, locale));
     await page.evaluate(async () => {
       await document.fonts.ready;
       const title = document.querySelector("main")!;
@@ -337,7 +375,7 @@ try {
       if (title.offsetWidth > 615 || title.scrollHeight > title.offsetHeight)
         throw new Error(title.innerText);
     });
-    await page.screenshot({ path: join(import.meta.dir, file + ".png") });
+    await page.screenshot({ path: join(output, outputName + ".png") });
   }
 } finally {
   await browser.close();
