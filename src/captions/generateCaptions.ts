@@ -10,10 +10,8 @@ import { isWorkspaceTextFile } from "../types/workspace";
 import { WORKSPACE_LESSON_TYPE_LABELS } from "../types/lessonTypes";
 
 // ============================================================================
-// Captions for a human-recorded narration, generated on this device: the audio
-// never leaves the browser. Recognition runs in a worker; this
-// side decodes the narration, prompts the model with the lesson's vocabulary,
-// and turns its segments into caption cues on the recording's clock.
+// TinyASR and Whisper run in browser workers. Raj runs on a local server.
+// All three produce caption cues on the recording's clock.
 // ============================================================================
 
 /** A long, slow segment is split no finer than this, or its cues would flicker by word. */
@@ -22,20 +20,20 @@ const MIN_SPLIT_CHARACTERS = 32;
 export type CaptionGenerationProgress = SpeechProgress;
 
 /** The narration as 16 kHz mono samples: every channel averaged. */
-async function decodeNarration(
-  audio: Blob,
-  signal?: AbortSignal,
-): Promise<Float32Array<ArrayBuffer>> {
+async function decodeNarration(audio: Blob, tailSamples: number, signal?: AbortSignal) {
   const buffer = await decodeAudioBlob(audio, SPEECH_SAMPLE_RATE, signal);
-  if (buffer.numberOfChannels === 1) return buffer.getChannelData(0).slice();
-  const mono = new Float32Array(buffer.length);
-  for (let channel = 0; channel < buffer.numberOfChannels; channel++) {
-    const data = buffer.getChannelData(channel);
-    for (let index = 0; index < mono.length; index++) {
-      mono[index] += data[index] / buffer.numberOfChannels;
+  const samples = new Float32Array(buffer.length + tailSamples);
+  if (buffer.numberOfChannels === 1) {
+    samples.set(buffer.getChannelData(0));
+  } else {
+    for (let channel = 0; channel < buffer.numberOfChannels; channel++) {
+      const data = buffer.getChannelData(channel);
+      for (let index = 0; index < data.length; index++) {
+        samples[index] += data[index] / buffer.numberOfChannels;
+      }
     }
   }
-  return mono;
+  return { samples, durationMs: Math.round((buffer.length * 1000) / SPEECH_SAMPLE_RATE) };
 }
 
 /** Display names for libraries the model otherwise hears as ordinary words. */
@@ -69,7 +67,7 @@ const LIBRARY_NAMES: Record<string, string> = {
 /**
  * What the lesson is likely to say that a speech model mishears: its libraries (from
  * package.json), its language, and its files, as the lesson ends (by then it has
- * everything it talks about). Both recognizers use this context.
+ * everything it talks about). TinyASR and Whisper use this context.
  */
 export function buildCaptionPrompt(recording: Recording): string | undefined {
   const snapshot = recording.workspaceEvents?.at(-1)?.snapshot ?? recording.workspaceSnapshot;
@@ -197,7 +195,7 @@ export function segmentsToCues(
   return cues;
 }
 
-/** Transcribe on-device with the selected recognizer. Audio never leaves the browser. */
+/** Transcribe on this device with the selected recognizer. */
 export async function generateCaptions(
   recording: Recording,
   audio: Blob,
@@ -207,21 +205,34 @@ export async function generateCaptions(
     signal?: AbortSignal;
   } = {},
 ): Promise<{ language: string; cues: CaptionCue[] }> {
-  const samples = await decodeNarration(audio, options.signal);
+  // TinyASR can drop whole phrases when the take ends mid-speech. Give its
+  // speech detector a second of trailing silence, keeping the original clock.
+  const recognizer = options.recognizer ?? "tinyasr";
+  const tail = recognizer === "raj" || recognizer === "whisper" ? 0 : SPEECH_SAMPLE_RATE;
+  const { samples, durationMs } = await decodeNarration(audio, tail, options.signal);
   options.signal?.throwIfAborted();
-  const prompt = buildCaptionPrompt(recording);
-  const recognition =
-    options.recognizer === "whisper"
-      ? await transcribeWithWhisperWorker({ samples, prompt }, options)
-      : await transcribeWithTinyAsr(samples, {
-          ...options,
-          prompt,
-          language: tinyAsrLocale(options.recognizer ?? "tinyasr"),
-        });
   const offset = recording.audioStartOffsetMs ?? 0;
-  const cues =
-    "words" in recognition
-      ? wordsToCues(recognition.words, offset, recording.duration)
-      : segmentsToCues(recognition.segments, offset, recording.duration);
-  return { language: recognition.language, cues };
+  if (recognizer === "raj") {
+    const { transcribeRajSegments } = await import("../studio/tts/raj/server");
+    const { language, segments } = await transcribeRajSegments(samples, {
+      maxSegmentSeconds: MAX_CUE_MS / 1000,
+      signal: options.signal,
+      onProgress: options.onProgress,
+    });
+    return { language, cues: segmentsToCues(segments, offset, recording.duration) };
+  }
+
+  const prompt = buildCaptionPrompt(recording);
+  if (recognizer === "whisper") {
+    const { language, segments } = await transcribeWithWhisperWorker({ samples, prompt }, options);
+    return { language, cues: segmentsToCues(segments, offset, recording.duration) };
+  }
+
+  const { language, words } = await transcribeWithTinyAsr(samples, {
+    ...options,
+    prompt,
+    language: tinyAsrLocale(recognizer),
+  });
+  const end = Math.min(offset + durationMs, recording.duration);
+  return { language, cues: wordsToCues(words, offset, end) };
 }

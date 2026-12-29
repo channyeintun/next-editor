@@ -2,7 +2,12 @@ import { useEffect, useId, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import HoverRing from "../components/hoverRing/HoverRing";
 import { copyTextToClipboard } from "../utils/clipboard";
-import { RAJ_SPACE_URL, RAJ_START_COMMAND, rajServerUrlOf } from "./tts/raj/protocol";
+import {
+  RAJ_SETUP_GUIDE_URL,
+  RAJ_SPACE_URL,
+  RAJ_START_COMMAND,
+  rajServerUrlOf,
+} from "./tts/raj/protocol";
 import {
   fetchRajServerModel,
   rajServerReportOf,
@@ -11,9 +16,6 @@ import {
   storeRajServerUrl,
   type RajServerReport,
 } from "./tts/raj/server";
-
-const SETUP_GUIDE_URL =
-  "https://github.com/channyeintun/next-editor/blob/main/docs/audio-verification-raj.md";
 
 const BUTTON_CLASS =
   "shrink-0 rounded-md bg-[#222d3b] px-2.5 py-1.5 text-[12px] font-bold uppercase tracking-[0.04em] text-[#8db8ef] transition-colors hover:bg-[#2a3a4d] disabled:cursor-not-allowed disabled:opacity-50";
@@ -168,7 +170,12 @@ export default function RajServerPanel({
           Raj 0.6B
         </a>{" "}
         (
-        <a href={SETUP_GUIDE_URL} target="_blank" rel="noopener noreferrer" className={LINK_CLASS}>
+        <a
+          href={RAJ_SETUP_GUIDE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={LINK_CLASS}
+        >
           setup guide
         </a>
         ). On-device voices retry mismatches automatically; paid voices audit once without extra

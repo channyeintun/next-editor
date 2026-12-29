@@ -4,8 +4,8 @@ import { loopbackServerUrlOf, type LoopbackServerUrl } from "../loopbackUrl";
 /**
  * Raj 0.6B (https://huggingface.co/aungzaythant/Raj-0.6B, demo Space at
  * https://huggingface.co/spaces/aungzaythant/Raj-0.6B), a Burmese + English
- * speech-to-text fine-tune of Qwen3-ASR-0.6B, used optionally to verify
- * synthesized Studio narration on the author's own computer.
+ * speech-to-text fine-tune of Qwen3-ASR-0.6B, used for recorded lesson
+ * captions and optional verification of synthesized Studio narration.
  *
  * The public Hugging Face Space rejects cross-origin browser requests and
  * serializes all visitors behind one global lock, so Studio calls llama.cpp's
@@ -15,6 +15,8 @@ import { loopbackServerUrlOf, type LoopbackServerUrl } from "../loopbackUrl";
 
 export const RAJ_MODEL = "aungzaythant/Raj-0.6B";
 export const RAJ_SPACE_URL = "https://huggingface.co/spaces/aungzaythant/Raj-0.6B";
+export const RAJ_SETUP_GUIDE_URL =
+  "https://github.com/channyeintun/next-editor/blob/main/docs/audio-verification-raj.md";
 
 /** Default local port for Raj (`8081`, keeping Howard's `8080` free). */
 export const RAJ_DEFAULT_SERVER_URL = "http://127.0.0.1:8081";

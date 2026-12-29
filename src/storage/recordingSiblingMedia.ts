@@ -261,14 +261,15 @@ export async function findWorkingAudioUrl(
  */
 export async function loadRecordingNarration(
   recording: Pick<Recording, "audioBlob" | "audioUrl" | "audioFile">,
+  signal?: AbortSignal,
 ): Promise<Blob | null> {
   if (recording.audioBlob instanceof Blob) return recording.audioBlob;
   if (!recording.audioUrl) return null;
   // A web URL is fetched as the lesson's other files are (another host through the proxy,
   // since it may not allow CORS); anything else, such as a blob: URL, directly.
   const response = /^https?:\/\//i.test(recording.audioUrl)
-    ? await fetchNextEditorUrl(recording.audioUrl)
-    : await fetch(recording.audioUrl);
+    ? await fetchNextEditorUrl(recording.audioUrl, { signal })
+    : await fetch(recording.audioUrl, { signal });
   if (!response.ok) throw new Error(`The narration could not be loaded (${response.status}).`);
   const raw = await response.blob();
   // A host with a single-page fallback answers 200 with its HTML page for a file it does

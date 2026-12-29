@@ -9,7 +9,10 @@ export type ParsedCaptionFile = { cues: CaptionCue[]; language: string } | { err
  * the React Compiler cannot compile a function holding `import()`, the picker's hook
  * (components/mediaControls/useCaptionFileImport.ts) calls this rather than holding it.
  */
-export async function parseCaptionFile(file: File): Promise<ParsedCaptionFile> {
+export async function parseCaptionFile(
+  file: File,
+  { reloadOnChunkError = true } = {},
+): Promise<ParsedCaptionFile> {
   // The parser yields zero cues for any file whose timestamp lines miss its
   // format — timestamps with no fractional part, a non-subtitle file picked
   // past the accept filter, a UTF-16 file that decodes as mojibake. A bare
@@ -17,9 +20,11 @@ export async function parseCaptionFile(file: File): Promise<ParsedCaptionFile> {
   let parseCaptions: typeof import("./parseCaptions");
   let text: string;
   try {
-    // A parser chunk gone after a deploy reloads the page once; only a second
-    // failure in the session reaches the catch.
-    parseCaptions = await importWithChunkRecovery(() => import("./parseCaptions"), "parseCaptions");
+    // A share form can hold the only copy of a recording, so it opts out of reloading.
+    const load = () => import("./parseCaptions");
+    parseCaptions = await (reloadOnChunkError
+      ? importWithChunkRecovery(load, "parseCaptions")
+      : load());
     text = await file.text();
   } catch {
     return { error: `Couldn't read "${file.name}" — try selecting it again.` };

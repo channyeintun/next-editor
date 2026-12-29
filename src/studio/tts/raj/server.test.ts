@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
+import type { SpeechProgress } from "../../../speech/transcription";
 import { decodeWavPcm16 } from "../wav";
 import { RAJ_DEFAULT_SERVER_URL, RAJ_SAMPLE_RATE } from "./protocol";
 import {
@@ -15,6 +16,7 @@ import {
   rajVerificationKeyOf,
   rememberedRajModel,
   storeRajServerUrl,
+  transcribeRajSegments,
   transcribeWithRaj,
 } from "./server";
 
@@ -254,5 +256,78 @@ describe("transcribeWithRaj", () => {
     await expect(
       transcribeWithRaj(RAJ_DEFAULT_SERVER_URL, tone(1, 24_000), 24_000),
     ).rejects.toBeInstanceOf(RajServerError);
+  });
+});
+
+describe("transcribeRajSegments", () => {
+  const speech = (seconds: number) => new Float32Array(seconds * RAJ_SAMPLE_RATE).fill(0.25);
+  const reply = (content: string) => Response.json({ choices: [{ message: { content } }] });
+
+  afterEach(() => {
+    localStorage.clear();
+    vi.restoreAllMocks();
+  });
+
+  it("keeps absolute positions through silent clips and trims quiet edges", async () => {
+    storeRajServerUrl("http://localhost:8091");
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(reply("language English<asr_text> React"))
+      .mockResolvedValueOnce(reply("language Burmese<asr_text> မင်္ဂလာပါ။"));
+    const samples = new Float32Array(18 * RAJ_SAMPLE_RATE);
+    samples.set(speech(2), RAJ_SAMPLE_RATE);
+    samples.set(speech(2), 14 * RAJ_SAMPLE_RATE);
+    const onProgress = vi.fn<(progress: SpeechProgress) => void>();
+
+    const result = await transcribeRajSegments(samples, { maxSegmentSeconds: 7, onProgress });
+
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(fetchMock.mock.calls[0][0]).toBe("http://localhost:8091/v1/chat/completions");
+    expect(result).toEqual({
+      language: "my",
+      segments: [
+        { start: 1, end: 3, text: "React" },
+        { start: 14, end: 16, text: "မင်္ဂလာပါ။" },
+      ],
+    });
+    expect(onProgress).toHaveBeenNthCalledWith(1, { phase: "transcribe", fraction: 0 });
+    expect(onProgress).toHaveBeenLastCalledWith({ phase: "transcribe", fraction: 1 });
+  });
+
+  it("cuts at a quiet boundary within the requested limit", async () => {
+    vi.spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(reply("Hello"))
+      .mockResolvedValueOnce(reply("world"));
+    const samples = speech(8);
+    samples.fill(0, 5 * RAJ_SAMPLE_RATE, 5.2 * RAJ_SAMPLE_RATE);
+    expect(await transcribeRajSegments(samples, { maxSegmentSeconds: 7 })).toEqual({
+      language: "en",
+      segments: [
+        { start: 0, end: 5, text: "Hello" },
+        { start: 5.2, end: 8, text: "world" },
+      ],
+    });
+  });
+
+  it("passes the abort signal to the server and stops before the next clip", async () => {
+    const controller = new AbortController();
+    const fetchMock = vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(reply("Hello"));
+    const job = transcribeRajSegments(speech(10), {
+      maxSegmentSeconds: 7,
+      signal: controller.signal,
+      onProgress: ({ fraction }) => {
+        if (fraction > 0) controller.abort();
+      },
+    });
+    await expect(job).rejects.toMatchObject({ name: "AbortError" });
+    expect(fetchMock).toHaveBeenCalledOnce();
+    expect(fetchMock.mock.calls[0][1]?.signal).toBe(controller.signal);
+  });
+
+  it("explains how to run the local server when unreachable", async () => {
+    vi.spyOn(globalThis, "fetch").mockRejectedValue(new TypeError("Failed to fetch"));
+    await expect(transcribeRajSegments(speech(1), { maxSegmentSeconds: 7 })).rejects.toThrow(
+      "scripts/raj.sh",
+    );
   });
 });

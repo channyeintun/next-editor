@@ -651,6 +651,7 @@ export default function NarratorVoicePanel({
             </button>
             <RecognizerSelect
               alternative="raj"
+              label="Reference transcription"
               value={recognizer}
               onChange={setRecognizer}
               disabled={disabled || voiceBusy !== null || voiceRecording}

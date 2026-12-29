@@ -12,7 +12,8 @@ import { useUploadLesson, formatDuration, type UploadLessonInput } from "./useUp
 import { UploadLimitError } from "./uploadLesson";
 import { saveResumeIntent, type ResumeIntent } from "./resumeIntent";
 import UploadThumbnailField, { type ThumbnailSelection } from "./UploadThumbnailField";
-import UploadCaptionsField, { type SelectedCaption } from "./UploadCaptionsField";
+import UploadCaptionsField from "./UploadCaptionsField";
+import { useUploadCaptions } from "./useUploadCaptions";
 import {
   MAX_DESCRIPTION_CHARS,
   MAX_TITLE_CHARS,
@@ -83,7 +84,7 @@ export default function UploadLessonModal({
   const [copied, setCopied] = useState(false);
   const [closeConfirmOpen, setCloseConfirmOpen] = useState(false);
   const [thumbnail, setThumbnail] = useState<ThumbnailSelection>({ kind: "none" });
-  const [captionTracks, setCaptionTracks] = useState<SelectedCaption[]>([]);
+  const captions = useUploadCaptions(recording);
   const [signInError, setSignInError] = useState<string | null>(null);
 
   const { upload, cancel, progress, isUploading, error, reset } = useUploadLesson();
@@ -147,8 +148,8 @@ export default function UploadLessonModal({
       thumbnail: thumbnail.kind === "file" ? thumbnail.file : undefined,
       useDefaultThumbnail: thumbnail.kind === "default",
       captions:
-        captionTracks.length > 0
-          ? captionTracks.map(({ language, cues }) => ({ language, cues }))
+        captions.tracks.length > 0
+          ? captions.tracks.map(({ language, cues }) => ({ language, cues }))
           : undefined,
     };
     try {
@@ -395,11 +396,7 @@ export default function UploadLessonModal({
 
           <UploadThumbnailField value={thumbnail} onChange={setThumbnail} disabled={isUploading} />
 
-          <UploadCaptionsField
-            value={captionTracks}
-            onChange={setCaptionTracks}
-            disabled={isUploading}
-          />
+          <UploadCaptionsField captions={captions} disabled={isUploading} />
 
           {limitError ? (
             <p role="alert" className="text-sm text-rose-300">
@@ -448,7 +445,7 @@ export default function UploadLessonModal({
                 reset();
                 void handleUpload();
               }}
-              disabled={isUploading}
+              disabled={isUploading || captions.busy}
               className="rounded bg-emerald-500 px-3 py-2 text-xs font-semibold uppercase tracking-[0.08em] text-slate-950 transition-colors hover:bg-emerald-400 disabled:cursor-default disabled:opacity-60"
             >
               {isUploading ? "Uploading…" : error ? "Retry" : "Upload"}

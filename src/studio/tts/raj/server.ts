@@ -1,4 +1,5 @@
 import { bytesToBase64 } from "../../../shared/base64";
+import type { SpeechProgress, TimedText } from "../../../speech/transcription";
 import { readStoredPreference, writeStoredPreference } from "../../../stores/preferenceStorage";
 import { speechSamples } from "../resample";
 import { encodeWavPcm16, floatTo16BitPcm } from "../wav";
@@ -24,6 +25,7 @@ const SERVER_MODEL_KEY = "next-editor:studio:raj-server-model";
 /** Minimum segment duration (200 ms) and RMS (12 / 32768) worth sending to Raj (Space app.py). */
 const MIN_SEGMENT_SAMPLES = Math.floor(RAJ_SAMPLE_RATE / 5);
 const MIN_SEGMENT_RMS_PCM16 = 12;
+const WINDOW_SAMPLES = Math.floor(RAJ_SAMPLE_RATE / 10); // 100 ms
 
 /** The local Raj server address: the stored one while valid, else the default. */
 export function rajServerUrl(): string {
@@ -141,7 +143,7 @@ async function callServer(serverUrl: string, path: string, init?: RequestInit): 
   } catch (error) {
     if (!(error instanceof TypeError)) throw error;
     throw new RajServerError(
-      `Raj: no server answers at ${serverUrl} — start it on this computer, or turn off Raj audio verification`,
+      `Raj: no server answers at ${serverUrl} — start scripts/raj.sh on this computer and allow local network access if prompted.`,
       "unreachable",
       null,
       { cause: error },
@@ -184,7 +186,7 @@ export async function fetchRajServerModel(
   return id;
 }
 
-function pcm16Rms(pcm: Int16Array, start = 0, end = pcm.length): number {
+function pcmRms(pcm: Int16Array | Float32Array, start = 0, end = pcm.length): number {
   const count = end - start;
   if (count <= 0) return 0;
   let sum = 0;
@@ -196,35 +198,35 @@ function pcm16Rms(pcm: Int16Array, start = 0, end = pcm.length): number {
 }
 
 /**
- * Cut `pcm16k` into segments of at most 18 s at the quietest 100 ms boundary
- * between 15 s and 18 s, matching `cut_point` in the official Raj 0.6B Space.
+ * Cut at the quietest 100 ms boundary in each segment's last three seconds.
+ * Verification uses Raj's original 15–18 s search. For timed transcription,
+ * keep each segment short enough to display and retain its original position.
  */
-function segmentPcm16k(pcm16k: Int16Array): Int16Array[] {
-  const limit = RAJ_MAX_SEGMENT_SECONDS * RAJ_SAMPLE_RATE;
-  const window = Math.floor(RAJ_SAMPLE_RATE / 10); // 100 ms
-  const searchStart = Math.max(window, (RAJ_MAX_SEGMENT_SECONDS - 3) * RAJ_SAMPLE_RATE);
-
-  const out: Int16Array[] = [];
-  let offset = 0;
-  while (offset < pcm16k.length) {
-    const remaining = pcm16k.length - offset;
-    if (remaining <= limit) {
-      out.push(pcm16k.subarray(offset));
-      break;
-    }
-    let bestEnd = limit;
-    let bestRms = Number.POSITIVE_INFINITY;
-    for (let end = searchStart; end < limit; end += window) {
-      const level = pcm16Rms(pcm16k, offset + end - window, offset + end);
-      if (level < bestRms) {
-        bestRms = level;
-        bestEnd = end;
+function* segmentPcm16k(pcm: Int16Array | Float32Array, maxSeconds: number) {
+  const limit = Math.floor(Math.min(maxSeconds, RAJ_MAX_SEGMENT_SECONDS) * RAJ_SAMPLE_RATE);
+  if (!(limit >= MIN_SEGMENT_SAMPLES))
+    throw new RangeError("Raj segments must be at least 200 ms.");
+  const searchStart = Math.max(MIN_SEGMENT_SAMPLES, limit - 3 * RAJ_SAMPLE_RATE);
+  let start = 0;
+  while (start < pcm.length) {
+    let end = Math.min(start + limit, pcm.length);
+    if (end < pcm.length) {
+      let bestRms = Number.POSITIVE_INFINITY;
+      for (let cut = start + searchStart; cut < start + limit; cut += WINDOW_SAMPLES) {
+        const level = pcmRms(pcm, cut - WINDOW_SAMPLES, cut);
+        if (level < bestRms) {
+          bestRms = level;
+          end = cut;
+        }
       }
     }
-    out.push(pcm16k.subarray(offset, offset + bestEnd));
-    offset += bestEnd;
+    yield { start, end };
+    start = end;
   }
-  return out;
+}
+
+function hasAudio(pcm: Int16Array): boolean {
+  return pcm.length >= MIN_SEGMENT_SAMPLES && pcmRms(pcm) >= MIN_SEGMENT_RMS_PCM16;
 }
 
 /** Resample mono PCM16 to 16 kHz and split into <= 18 s WAV segments for Raj 0.6B. */
@@ -233,9 +235,12 @@ export function encodeRajWavSegments(pcm: Int16Array, sampleRate: number): Uint8
   const pcm16k =
     sampleRate === RAJ_SAMPLE_RATE ? pcm : floatTo16BitPcm(speechSamples(pcm, sampleRate));
 
-  return segmentPcm16k(pcm16k)
-    .filter((seg) => seg.length >= MIN_SEGMENT_SAMPLES && pcm16Rms(seg) >= MIN_SEGMENT_RMS_PCM16)
-    .map((seg) => encodeWavPcm16(seg, RAJ_SAMPLE_RATE));
+  const wavs = [];
+  for (const { start, end } of segmentPcm16k(pcm16k, RAJ_MAX_SEGMENT_SECONDS)) {
+    const segment = pcm16k.subarray(start, end);
+    if (hasAudio(segment)) wavs.push(encodeWavPcm16(segment, RAJ_SAMPLE_RATE));
+  }
+  return wavs;
 }
 
 /** Extract the spoken text after Qwen3-ASR's `<asr_text>` tag (Space app.py `clean_text`). */
@@ -256,48 +261,111 @@ export async function transcribeWithRaj(
 
   const parts: string[] = [];
   for (const wav of segments) {
-    const response = await callServer(serverUrl, "/v1/chat/completions", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        messages: [
-          { role: "system", content: "" },
-          {
-            role: "user",
-            content: [
-              {
-                type: "input_audio",
-                input_audio: { data: bytesToBase64(wav), format: "wav" },
-              },
-            ],
-          },
-        ],
-        temperature: 0,
-        seed: 42,
-        max_tokens: 1100,
-        cache_prompt: false,
-        stream: false,
-      }),
-    });
-
-    const payload = (await response.json().catch(() => null)) as {
-      choices?: { message?: { content?: unknown }; finish_reason?: unknown }[];
-    } | null;
-    const choice = payload?.choices?.[0];
-    const content = choice?.message?.content;
-    if (typeof content !== "string") {
-      throw new RajServerError("Raj: the server returned an unexpected response", "rejected", null);
-    }
-    if (choice?.finish_reason === "length") {
-      throw new RajServerError(
-        "Raj: transcript hit the model's token limit on a chunk",
-        "rejected",
-        null,
-      );
-    }
-    const text = cleanRajTranscript(content);
+    const text = await transcribeRajWav(serverUrl, wav);
     if (text) parts.push(text);
   }
-
   return parts.join(" ");
+}
+
+async function transcribeRajWav(serverUrl: string, wav: Uint8Array, signal?: AbortSignal) {
+  const response = await callServer(serverUrl, "/v1/chat/completions", {
+    signal,
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      messages: [
+        { role: "system", content: "" },
+        {
+          role: "user",
+          content: [
+            {
+              type: "input_audio",
+              input_audio: { data: bytesToBase64(wav), format: "wav" },
+            },
+          ],
+        },
+      ],
+      temperature: 0,
+      seed: 42,
+      max_tokens: 1100,
+      cache_prompt: false,
+      stream: false,
+    }),
+  });
+
+  const payload = (await response.json().catch(() => null)) as {
+    choices?: { message?: { content?: unknown }; finish_reason?: unknown }[];
+  } | null;
+  signal?.throwIfAborted();
+  const choice = payload?.choices?.[0];
+  const content = choice?.message?.content;
+  if (typeof content !== "string") {
+    throw new RajServerError("Raj: the server returned an unexpected response", "rejected", null);
+  }
+  if (choice?.finish_reason === "length") {
+    throw new RajServerError(
+      "Raj: transcript hit the model's token limit on a chunk",
+      "rejected",
+      null,
+    );
+  }
+  return cleanRajTranscript(content);
+}
+
+/** Raj only returns text, so time it to the audio between quiet leading and trailing windows. */
+function audibleSpan(pcm: Int16Array) {
+  let start = 0;
+  let end = pcm.length;
+  while (
+    start + WINDOW_SAMPLES <= end &&
+    pcmRms(pcm, start, start + WINDOW_SAMPLES) < MIN_SEGMENT_RMS_PCM16
+  ) {
+    start += WINDOW_SAMPLES;
+  }
+  while (
+    end - WINDOW_SAMPLES >= start &&
+    pcmRms(pcm, end - WINDOW_SAMPLES, end) < MIN_SEGMENT_RMS_PCM16
+  ) {
+    end -= WINDOW_SAMPLES;
+  }
+  return { start, end };
+}
+
+/** Transcribe 16 kHz mono narration. Convert and encode only the current clip of a long lesson. */
+export async function transcribeRajSegments(
+  samples: Float32Array,
+  {
+    maxSegmentSeconds,
+    signal,
+    onProgress,
+  }: {
+    maxSegmentSeconds: number;
+    signal?: AbortSignal;
+    onProgress?: (progress: SpeechProgress) => void;
+  },
+): Promise<{ language: string; segments: TimedText[] }> {
+  signal?.throwIfAborted();
+  const serverUrl = rajServerUrl();
+  const segments: TimedText[] = [];
+  onProgress?.({ phase: "transcribe", fraction: 0 });
+  for (const { start, end } of segmentPcm16k(samples, maxSegmentSeconds)) {
+    signal?.throwIfAborted();
+    const pcm = floatTo16BitPcm(samples.subarray(start, end));
+    const span = audibleSpan(pcm);
+    const clip = pcm.subarray(span.start, span.end);
+    if (hasAudio(clip)) {
+      const text = await transcribeRajWav(serverUrl, encodeWavPcm16(clip, RAJ_SAMPLE_RATE), signal);
+      if (text) {
+        segments.push({
+          start: (start + span.start) / RAJ_SAMPLE_RATE,
+          end: (start + span.end) / RAJ_SAMPLE_RATE,
+          text,
+        });
+      }
+    }
+    onProgress?.({ phase: "transcribe", fraction: end / samples.length });
+  }
+  // Burmese coding lessons often include English terms or whole English segments.
+  const burmese = segments.some(({ text }) => /\p{Script=Myanmar}/u.test(text));
+  return { language: !segments.length ? "und" : burmese ? "my" : "en", segments };
 }

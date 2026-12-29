@@ -100,6 +100,9 @@ header). Each runs in one of three places:
   Auto detects the spoken language and downloads one [language pack](https://huggingface.co/TelegramMessenger/TinyASR)
   (about 30–40 MB). You can also choose English, Burmese, or Whisper. The browser caches the
   models and keeps the audio on your device. Download the result as `.vtt` for correction.
+- In **Share this recording**, choose TinyASR or [a local Raj 0.6B server](docs/audio-verification-raj.md)
+  and click **Transcribe**. Use **Preview** to check the text before uploading. Raj supports English and Burmese
+  and estimates cue timing from short audio segments.
 - Studio and Narration Edit also default to TinyASR for reference transcripts and
   [optional audio verification](docs/audio-verification-raj.md). Raj remains available with a local server.
 - Several language tracks per lesson, right-to-left layout, and caption files published alongside

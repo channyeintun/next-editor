@@ -2,18 +2,20 @@ import type { TinyAsrChoice } from "./recognizer";
 
 export default function RecognizerSelect<Alternative extends "raj" | "whisper">({
   alternative,
+  label = "Caption transcription",
   value,
   onChange,
   disabled,
 }: {
   alternative: Alternative;
+  label?: string;
   value: TinyAsrChoice | Alternative;
   onChange: (next: TinyAsrChoice | Alternative) => void;
   disabled?: boolean;
 }) {
   return (
     <select
-      aria-label={alternative === "raj" ? "Reference transcription" : "Caption transcription"}
+      aria-label={label}
       disabled={disabled}
       value={value}
       onChange={(event) => onChange(event.target.value as TinyAsrChoice | Alternative)}

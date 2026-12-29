@@ -1,6 +1,6 @@
 import type { ReactElement } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { fireEvent, render as renderUi, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render as renderUi, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import type { Recording } from "@app/core/src";
 import {
@@ -14,6 +14,11 @@ import { UploadLimitError } from "./uploadLesson";
 import type { UploadedLesson, UploadLessonInput } from "./useUploadLesson";
 
 const auth = vi.hoisted(() => ({ isSignedIn: false }));
+
+const generate = vi.hoisted(() =>
+  vi.fn<typeof import("@app/captions/generateCaptions").generateCaptions>(),
+);
+vi.mock("@app/captions/generateCaptions", () => ({ generateCaptions: generate }));
 
 const upload = vi.hoisted(() =>
   vi.fn<(args: { lessonId: string; input: UploadLessonInput }) => Promise<UploadedLesson>>(),
@@ -242,6 +247,81 @@ describe("UploadLessonModal text limits", () => {
     typeTags("intro");
 
     expect(screen.queryByText("each tag must be at most 50 characters")).toBeNull();
+  });
+});
+
+describe("UploadLessonModal caption transcription", () => {
+  const take = { ...recording, audioBlob: new Blob(["narration"]) };
+  const cues = [{ start: 100, end: 950, text: "Hello" }];
+
+  beforeEach(() => {
+    auth.isSignedIn = true;
+    upload.mockReset().mockResolvedValue({ id: "l1", slug: "s" });
+    generate.mockReset();
+  });
+
+  afterEach(() => {
+    auth.isSignedIn = false;
+  });
+
+  it("waits for TinyASR and uploads the generated track alongside an imported track", async () => {
+    let finish!: () => void;
+    generate.mockImplementation((_recording, _blob, options) => {
+      options?.onProgress?.({ phase: "model", fraction: 0.4 });
+      return new Promise((resolve) => {
+        finish = () => resolve({ language: "en", cues });
+      });
+    });
+    const { container } = render(<UploadLessonModal recording={take} onClose={() => {}} />);
+    const spanish = new File(["1\n00:00:00,000 --> 00:00:01,000\nHola\n"], "lesson.es.srt");
+    fireEvent.change(container.querySelector('input[accept=".vtt,.srt"]')!, {
+      target: { files: [spanish] },
+    });
+    await screen.findByText(spanish.name);
+    const uploadButton = screen.getByRole("button", { name: "Upload" });
+    fireEvent.click(screen.getByRole("button", { name: "Transcribe" }));
+    expect(await screen.findByText("Downloading the speech model… 40%")).toBeInTheDocument();
+    expect(generate).toHaveBeenCalledWith(
+      take,
+      take.audioBlob,
+      expect.objectContaining({ recognizer: "tinyasr" }),
+    );
+    expect(uploadButton).toBeDisabled();
+    expect(screen.getByRole("button", { name: /Add caption file/ })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Remove es captions" })).toBeDisabled();
+
+    await act(async () => finish());
+    // Comlink can deliver a worker's last progress report after its result.
+    act(() => generate.mock.calls[0][2]?.onProgress?.({ phase: "transcribe", fraction: 1 }));
+    expect(uploadButton).toBeEnabled();
+    fireEvent.click(uploadButton);
+    await screen.findByText("Saved as a draft");
+    expect(upload.mock.calls[0][0].input.captions).toEqual([
+      { language: "es", cues: [{ start: 0, end: 1000, text: "Hola" }] },
+      { language: "en", cues },
+    ]);
+    expect(take.captions).toBeUndefined();
+  });
+
+  it("allows choosing Raj and removing the result before upload", async () => {
+    generate.mockResolvedValue({ language: "my", cues });
+    render(<UploadLessonModal recording={take} onClose={() => {}} />);
+    fireEvent.change(screen.getByRole("combobox", { name: "Caption transcription" }), {
+      target: { value: "raj" },
+    });
+    expect(screen.getByRole("link", { name: "local Raj server" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Transcribe" }));
+    fireEvent.click(await screen.findByText("Transcribed with Raj 0.6B"));
+    expect(screen.getByText("Hello")).toBeVisible();
+    expect(generate).toHaveBeenCalledWith(
+      take,
+      take.audioBlob,
+      expect.objectContaining({ recognizer: "raj" }),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Remove my captions" }));
+    fireEvent.click(screen.getByRole("button", { name: "Upload" }));
+    await screen.findByText("Saved as a draft");
+    expect(upload.mock.calls[0][0].input.captions).toBeUndefined();
   });
 });
 
