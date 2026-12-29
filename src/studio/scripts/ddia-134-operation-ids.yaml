@@ -1,0 +1,519 @@
+schemaVersion: 1
+lesson:
+  slug: ddia-134-operation-ids
+  title: DDIA 134 · ငွေချေပြီးမှ လိုင်းပြတ်တယ်
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: End-to-end request IDs
+    entryFilePath: main.py
+    sidebarStartsCollapsed: true
+    files:
+      main.py: |
+        requests = ["Q7", "Q7"]
+        receipts = {}
+        for request in requests:
+            if request not in receipts:
+                receipts[request] = 8000
+        print(len(receipts), sum(receipts.values()))
+  slides:
+    - id: opening
+      name: ငွေချေပြီးမှ လိုင်းပြတ်တယ်
+      contentType: html
+      content: |-
+        <style>
+        *{box-sizing:border-box}body{margin:0}
+        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
+        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
+        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
+        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
+        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
+        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
+        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
+        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
+        svg{width:100%;height:100%;overflow:visible}
+        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
+        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+        @keyframes show{from{opacity:0}}
+        @media(prefers-reduced-motion:no-preference){
+        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
+        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
+        .label{animation:show .4s ease var(--at,1.3s) backwards}}
+        </style><main lang="my"><header><span>DDIA　 /　 12　·　134</span><b>End-to-end request IDs</b></header><article data-fit>ငွေချေပြီးမှ လိုင်းပြတ်တယ်</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="57" y="243" width="396" height="60" rx="8" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><text class="label" style="--at:1.65s" text-anchor="middle" x="255" y="281" font-family="Arial" font-size="23" font-weight="700" fill="#a3c8ee">LOG</text><rect class="node" x="57" y="148" width="396" height="60" rx="8" style="--at:0.28s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><text class="label" style="--at:1.95s" text-anchor="middle" x="255" y="186" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">VIEWS</text><path class="wire" style="--at:1.04s" d="M150 240v-29m-7 8l7 -8 7 8 M360 240v-29m-7 8l7 -8 7 8" pathLength="1" stroke="#73e3c6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><rect class="node" x="57" y="53" width="396" height="60" rx="8" style="--at:0.56s" stroke="#ffbb6c" fill="#153344" stroke-width="3"/><text class="label" style="--at:2.25s" text-anchor="middle" x="255" y="91" font-family="Arial" font-size="23" font-weight="700" fill="#ffbb6c">APPS</text><path class="wire" style="--at:1.33s" d="M150 145v-29m-7 8l7 -8 7 8 M360 145v-29m-7 8l7 -8 7 8" pathLength="1" stroke="#73e3c6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 515-520</span></footer></main>
+    - id: choose
+      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+      contentType: html
+      content: |-
+        <style>
+        *{box-sizing:border-box}body{margin:0}
+        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
+        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
+        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
+        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
+        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
+        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
+        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
+        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
+        svg{width:100%;height:100%;overflow:visible}
+        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
+        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+        @keyframes show{from{opacity:0}}
+        @media(prefers-reduced-motion:no-preference){
+        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
+        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
+        .label{animation:show .4s ease var(--at,1.3s) backwards}}
+        </style><main lang="my"><header><span>DDIA　 /　 12　·　134</span><b>End-to-end request IDs</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">ခရီးသည်က လက်မှတ်တစ်စောင်အတွက် ငွေချေတယ်။ စာရင်း အတည်ဖြစ်ပေမယ့် ဖုန်းပေါ် အဖြေမရခင် လိုင်းပြတ်တယ်။ ပြန်နှိပ်တဲ့အခါ လုပ်ငန်းနံပါတ် အသစ် ပေးမလား။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">အကြိမ်တိုင်း အသစ်ပေးမယ်</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">မူလနံပါတ် ပြန်သုံးမယ်</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 515-520</span></footer></main>
+    - id: task
+      name: အခြေအနေ ပြောင်းကြည့်မယ်
+      contentType: html
+      content: |-
+        <style>
+        *{box-sizing:border-box}body{margin:0}
+        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
+        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
+        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
+        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
+        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
+        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
+        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
+        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
+        svg{width:100%;height:100%;overflow:visible}
+        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
+        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+        @keyframes show{from{opacity:0}}
+        @media(prefers-reduced-motion:no-preference){
+        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
+        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
+        .label{animation:show .4s ease var(--at,1.3s) backwards}}
+        </style><main lang="my"><header><span>DDIA　 /　 12　·　134</span><b>End-to-end request IDs</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">လူတစ်ယောက်က တန်ဖိုးတူတဲ့ လက်မှတ်နှစ်စောင်ကို တစ်စောင်ချင်း တကယ်ဝယ်ရင် နံပါတ်တူ သုံးလို့ရလား။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 515-520</span></footer></main>
+    - id: takeaway
+      name: မှတ်ထားရမယ့်အချက်
+      contentType: html
+      content: |-
+        <style>
+        *{box-sizing:border-box}body{margin:0}
+        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
+        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
+        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
+        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
+        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
+        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
+        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
+        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
+        svg{width:100%;height:100%;overflow:visible}
+        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
+        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+        @keyframes show{from{opacity:0}}
+        @media(prefers-reduced-motion:no-preference){
+        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
+        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
+        .label{animation:show .4s ease var(--at,1.3s) backwards}}
+        </style><main lang="my"><header><span>DDIA　 /　 12　·　134</span><b>End-to-end request IDs</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">တစ်ခါဝယ်တာကို နံပါတ်တစ်ခု ပေးပါ။ အဲဒါကို ထပ်ပို့တိုင်း နံပါတ်မပြောင်းပါနဲ့။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Request Q7</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">Charge 8000</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Reply lost</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">Unknown</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Retry Q7</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="21" font-weight="700" fill="#73e3c6">Return result</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 515-520</span></footer></main>
+  whiteboardAssets:
+    - id: step-1-1
+      kind: rectangle
+      x: 275
+      y: 181
+      width: 320
+      height: 106
+      strokeColor: "#1971c2"
+      rounded: true
+    - id: step-1-2
+      kind: text
+      x: 275
+      y: 211.5
+      width: 320
+      height: 45
+      strokeColor: "#1e1e1e"
+      text: Request Q7
+      fontSize: 36
+      align: center
+    - id: step-1-3
+      kind: freedraw
+      x: 616
+      y: 215
+      width: 121
+      height: 37
+      strokeColor: "#f08c00"
+      stroke: arrow-right
+    - id: step-1-4
+      kind: rectangle
+      x: 756
+      y: 181
+      width: 320
+      height: 106
+      strokeColor: "#2f9e44"
+      rounded: true
+    - id: step-1-5
+      kind: text
+      x: 756
+      y: 211.5
+      width: 320
+      height: 45
+      strokeColor: "#1e1e1e"
+      text: Charge 8000
+      fontSize: 36
+      align: center
+    - id: step-2-1
+      kind: rectangle
+      x: 275
+      y: 339
+      width: 320
+      height: 106
+      strokeColor: "#1971c2"
+      rounded: true
+    - id: step-2-2
+      kind: text
+      x: 275
+      y: 369.5
+      width: 320
+      height: 45
+      strokeColor: "#1e1e1e"
+      text: Reply lost
+      fontSize: 36
+      align: center
+    - id: step-2-3
+      kind: freedraw
+      x: 616
+      y: 373
+      width: 121
+      height: 37
+      strokeColor: "#f08c00"
+      stroke: arrow-right
+    - id: step-2-4
+      kind: rectangle
+      x: 756
+      y: 339
+      width: 320
+      height: 106
+      strokeColor: "#2f9e44"
+      rounded: true
+    - id: step-2-5
+      kind: text
+      x: 756
+      y: 369.5
+      width: 320
+      height: 45
+      strokeColor: "#1e1e1e"
+      text: Unknown
+      fontSize: 36
+      align: center
+    - id: step-3-1
+      kind: rectangle
+      x: 275
+      y: 497
+      width: 320
+      height: 106
+      strokeColor: "#1971c2"
+      rounded: true
+    - id: step-3-2
+      kind: text
+      x: 275
+      y: 527.5
+      width: 320
+      height: 45
+      strokeColor: "#1e1e1e"
+      text: Retry Q7
+      fontSize: 36
+      align: center
+    - id: step-3-3
+      kind: freedraw
+      x: 616
+      y: 531
+      width: 121
+      height: 37
+      strokeColor: "#f08c00"
+      stroke: arrow-right
+    - id: step-3-4
+      kind: rectangle
+      x: 756
+      y: 497
+      width: 320
+      height: 106
+      strokeColor: "#2f9e44"
+      rounded: true
+    - id: step-3-5
+      kind: text
+      x: 756
+      y: 528.75
+      width: 320
+      height: 42.5
+      strokeColor: "#1e1e1e"
+      text: Return result
+      fontSize: 34
+      align: center
+    - id: step-3-6
+      kind: freedraw
+      x: 807
+      y: 609
+      width: 220
+      height: 12
+      strokeColor: "#2f9e44"
+      stroke: double-underline
+  pdf:
+    asset: ddia-workbook.pdf
+    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    pages:
+      - 666
+      - 670
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 73134
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results:
+      run:
+        status: success
+        output: |
+          1 8000
+      rerun:
+        status: success
+        output: |
+          2 16000
+scenes:
+  - id: predict
+    chapter: ငွေချေပြီးမှ လိုင်းပြတ်တယ်
+    narration: ခရီးသည်က လက်မှတ်တစ်စောင်အတွက် ငွေချေတယ်။ [[mark:choice]]  စာရင်း အတည်ဖြစ်ပေမယ့် ဖုန်းပေါ် အဖြေမရခင် လိုင်းပြတ်တယ်။ ပြန်နှိပ်တဲ့အခါ လုပ်ငန်းနံပါတ် အသစ် ပေးမလား။ [[mark:think]] တစ်ဖက်ကို ရွေးပြီး ကျန်တစ်ဖက် ဘာကြောင့် မကိုက်သလဲ စဉ်းစားကြည့်ပါ။ [[mark:clue]] အသစ်တစ်စောင် ဝယ်တာနဲ့ အရင်ဝယ်တာကို ထပ်မေးတာ ဆာဗာဘက်က ဘယ်လို ခွဲသိမလဲ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 515-520
+        url: https://dataintensive.net/
+    actions:
+      - id: show-opening
+        type: slide.show
+        at:
+          scene: start
+        slideId: opening
+      - id: title
+        type: slide.point
+        at:
+          scene: start
+          offsetMs: 700
+        target:
+          x: 0.122
+          y: 0.773
+      - id: show-choose
+        type: slide.show
+        at:
+          mark: choice
+        slideId: choose
+      - id: question
+        type: slide.point
+        at:
+          mark: choice
+          offsetMs: 700
+        target:
+          x: 0.1
+          y: 0.586
+      - id: options
+        type: slide.point
+        at:
+          mark: think
+        target:
+          x: 0.49
+          y: 0.82
+  - id: trace
+    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
+    narration: မပို့ခင် ဖုန်းက သီးသန့်နံပါတ် ထုတ်ပြီး သိမ်းထားတယ်။ ဆာဗာက နံပါတ်မထပ်အောင် ကန့်သတ်ထားတဲ့ စာရင်းထဲ ထည့်တာနဲ့ ရှစ်ထောင် နုတ်တာကို အတူ အတည်ပြုတယ်။ [[mark:next]] လိုင်းပြတ်တော့ အဖြေမသိဘူး။ TCP က ချိတ်ဆက်မှုတစ်ခုအတွင်း စာအပိုင်း ထပ်တာကို ကိုင်တွယ်ပေးနိုင်ပေမယ့် အသစ်ပြန်ချိတ်ပြီး လှမ်းမေးတာကို မူလတစ်ခုမှန်း မသိပါဘူး။ [[mark:last]] နံပါတ်တူ၊ တောင်းဆိုသူတူ၊ တန်ဖိုးတူရင် သိမ်းထားတဲ့ ရလဒ် ပြန်ပေးမယ်။ နံပါတ်တူပြီး အကြောင်းအရာ ကွဲနေရင် ပယ်ပြီး စစ်ရမယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 515-520
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: draw-1
+        type: whiteboard.apply
+        at:
+          scene: start
+        upsertIds:
+          - step-1-1
+          - step-1-2
+          - step-1-3
+          - step-1-4
+          - step-1-5
+        drawMs: 1825
+        open: true
+        clear: true
+      - id: draw-2
+        type: whiteboard.apply
+        at:
+          mark: next
+        upsertIds:
+          - step-2-1
+          - step-2-2
+          - step-2-3
+          - step-2-4
+          - step-2-5
+        drawMs: 1825
+      - id: draw-3
+        type: whiteboard.apply
+        at:
+          mark: last
+        upsertIds:
+          - step-3-1
+          - step-3-2
+          - step-3-3
+          - step-3-4
+          - step-3-5
+          - step-3-6
+        drawMs: 2190
+  - id: reason
+    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    narration: ဒီတော့ အဖြေ ခ ပါ။ လုပ်ငန်းတစ်ခုတည်းကို ထပ်ပို့တာလို့ သိဖို့ မူလနံပါတ်ကို ဖုန်းကနေ နောက်ဆုံး စာရင်းထိ သယ်သွားပါ။ တစ်ကြိမ်စီ အောင်မြင်တဲ့ အရောင်းအဝယ်နှစ်ခု လုပ်မိနိုင်လို့ တစ်ကြိမ်ချင်း မှန်ရုံနဲ့ မလုံလောက်ဘူး။ [[mark:notes]] အဆုံးနှစ်ဖက်မှာ ဘာကို အောင်မြင်တယ်လို့ သတ်မှတ်သလဲ အရင်ကြည့်တာ end to end argument ပါ။ ဒေတာဘေ့စ်ရဲ့ ထပ်မရတဲ့ ကန့်သတ်ချက်ကို သုံးပါ။ ရှိမရှိ အရင်ဖတ်ပြီး သီးခြားရေးရင် ကြားမှာ နောက်တစ်ယောက် ဝင်ရေးနိုင်တယ်။ ပြင်ပငွေချေစနစ် သုံးရင် အဲဒီဘက်မှာပါ နံပါတ်နဲ့ ထပ်မလုပ်အောင် ပံ့ပိုးမှု လိုတယ်။ အလားတူ ကွန်ရက်ကူးနေစဉ် မှန်တာစစ်လည်း သိမ်းပြီး ပြန်ဖတ်တဲ့အထိ မှန်ကြောင်း သီးခြားစစ်ရပါတယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 515-520
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-board
+        type: whiteboard.apply
+        at:
+          scene: start
+        open: false
+      - id: worked
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+      - id: read
+        type: pdf.show
+        at:
+          mark: notes
+        page: 3
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: လုပ်ငန်းနံပါတ်နဲ့ ကောက်ခံငွေကို ပြေစာဇယားမှာ တွဲထားတယ်။ လက်ရှိ နံပါတ်ရှိပြီးသားလား စစ်ပြီးမှ တစ်ကြောင်း ထပ်ထည့်မယ်။ တစ်ကြိမ်တည်း နှစ်ယောက်ဝင်ရေးတာကို ဒီနမူနာမှာ မစမ်းထားလို့ တကယ့်စနစ်မှာ မထပ်အောင် ဒေတာဘေ့စ်ကပါ တားရမယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 515-520
+        url: https://dataintensive.net/
+    actions:
+      - id: close-notes
+        type: pdf.close
+        at:
+          scene: start
+      - id: file
+        type: workspace.openFile
+        at:
+          scene: start
+        path: main.py
+      - id: value
+        type: editor.select
+        at:
+          mark: select
+        target:
+          file: main.py
+          text: '["Q7", "Q7"]'
+      - id: run
+        type: runtime.run
+        at:
+          mark: run
+      - id: check-run-0
+        type: expect.output
+        at:
+          afterAction: run
+        contains: 1 8000
+      - id: point-original
+        type: console.point
+        at:
+          mark: baseline
+        target:
+          text: 1 8000
+          occurrence: 1
+  - id: vary
+    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
+    narration: တစ်ယောက်စီ အစဉ်လိုက် လုပ်ပြထားတဲ့ နမူနာမှာ ဒုတိယအကြိမ် နံပါတ် အသစ်ပေးရင် ဘယ်လောက် ကောက်မိမလဲ။ [[mark:change]] ကိုယ်တိုင် အရင်ပြင်ပြီးမှ ဆက်ကြည့်ပါ။ [[mark:insert]] မူလစာသားကို မှတ်ချက်ထဲမှာ တွေ့နိုင်ပါတယ်။ ပြန်မပြေးခင် အဖြေက ဘယ်လိုပြောင်းမလဲ ခန့်မှန်းကြည့်ပါ။ [[mark:rerun]] အခု အဖြေနှစ်ခုကို တိုက်ကြည့်မယ်။ [[mark:compare]] နံပါတ်တူရင် တစ်ကြိမ် ရှစ်ထောင်ပါ။ အသစ်ပေးရင် နှစ်ကြိမ်ဖြစ်ပြီး တစ်သောင်းခြောက်ထောင် ကောက်မိမယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 515-520
+        url: https://dataintensive.net/
+    actions:
+      - id: highlight
+        type: editor.select
+        at:
+          scene: start
+        target:
+          file: main.py
+          text: '["Q7", "Q7"]'
+      - id: modify
+        type: editor.type
+        at:
+          mark: insert
+        target:
+          file: main.py
+          after: "requests = "
+        text: '["Q7", "Q8"]  # '
+        cadence: block
+      - id: rerun
+        type: runtime.run
+        at:
+          mark: rerun
+      - id: check-rerun-0
+        type: expect.output
+        at:
+          afterAction: rerun
+        contains: 2 16000
+      - id: point-change
+        type: console.point
+        at:
+          mark: compare
+        target:
+          text: 2 16000
+          occurrence: 1
+  - id: transfer
+    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
+    narration: လူတစ်ယောက်က တန်ဖိုးတူတဲ့ လက်မှတ်နှစ်စောင်ကို တစ်စောင်ချင်း တကယ်ဝယ်ရင် နံပါတ်တူ သုံးလို့ရလား။ [[mark:pause]] တွက်ထားတဲ့အဖြေကို ချရေးပြီးမှ ဆက်ကြည့်ပါ။ [[mark:solution]] မရပါဘူး။ သီးခြား ဝယ်ယူမှု နှစ်ခုအတွက် နံပါတ်နှစ်ခု ပေးရမယ်။ တန်ဖိုးတူတာက လုပ်ငန်းတူကြောင်း မပြနိုင်ဘူး။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 515-520
+        url: https://dataintensive.net/
+    actions:
+      - id: show-task
+        type: slide.show
+        at:
+          scene: start
+        slideId: task
+      - id: problem
+        type: slide.point
+        at:
+          mark: pause
+        target:
+          x: 0.12
+          y: 0.755
+      - id: hide-task
+        type: slide.close
+        at:
+          mark: solution
+      - id: answer
+        type: pdf.show
+        at:
+          mark: solution
+        page: 5
+  - id: recall
+    chapter: ပြန်မှတ်မယ်
+    narration: သင်ပုန်းပေါ်က အဆင့်တွေကို တစ်ခေါက် ပြန်လိုက်ကြည့်ပါ။ တစ်ခါဝယ်တာကို နံပါတ်တစ်ခု ပေးပါ။ အဲဒါကို ထပ်ပို့တိုင်း နံပါတ်မပြောင်းပါနဲ့။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 515-520
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-answer
+        type: pdf.close
+        at:
+          scene: start
+      - id: show-takeaway
+        type: slide.show
+        at:
+          scene: start
+        slideId: takeaway
+      - id: point-rule
+        type: slide.point
+        at:
+          scene: start
+          offsetMs: 400
+        target:
+          x: 0.126
+          y: 0.797
+checks:
+  - type: timing.p95Ms
+    max: 300

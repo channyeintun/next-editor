@@ -1,0 +1,517 @@
+schemaVersion: 1
+lesson:
+  slug: ddia-086-safe-and-live
+  title: DDIA 086 · မှားမပေးဘူးလား၊ ပေးမှာလား
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Safety and liveness
+    entryFilePath: main.py
+    sidebarStartsCollapsed: true
+    files:
+      main.py: |
+        issued = [10, 10]
+        unique = len(issued) == len(set(issued))
+        increasing = all(x < y for x, y in zip(issued, issued[1:]))
+        print("unique", unique, "ordered", increasing)
+  slides:
+    - id: opening
+      name: မှားမပေးဘူးလား၊ ပေးမှာလား
+      contentType: html
+      content: |-
+        <style>
+        *{box-sizing:border-box}body{margin:0}
+        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
+        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
+        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
+        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
+        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
+        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
+        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
+        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
+        svg{width:100%;height:100%;overflow:visible}
+        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
+        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+        @keyframes show{from{opacity:0}}
+        @media(prefers-reduced-motion:no-preference){
+        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
+        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
+        .label{animation:show .4s ease var(--at,1.3s) backwards}}
+        </style><main lang="my"><header><span>DDIA　 /　 08　·　086</span><b>Safety and liveness</b></header><article data-fit>မှားမပေးဘူးလား၊ ပေးမှာလား</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path class="wire" style="--at:0.00s" d="M70 44V305M440 44V305" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:0.30s" text-anchor="middle" x="70" y="30" font-family="Arial" font-size="22" font-weight="700" fill="#73e3c6">A</text><text class="label" style="--at:0.30s" text-anchor="middle" x="440" y="30" font-family="Arial" font-size="22" font-weight="700" fill="#73e3c6">B</text><circle class="node" style="--at:0.40s" cx="70" cy="62" r="9" stroke="#73e3c6" fill="#14384a" stroke-width="4"/><path class="wire" style="--at:0.55s" d="M70 62L440 127" pathLength="1" stroke="#73e3c6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><circle class="node" style="--at:1.22s" cx="440" cy="127" r="8" stroke="#73e3c6" fill="#14384a" stroke-width="4"/><circle class="node" style="--at:1.00s" cx="440" cy="156" r="9" stroke="#73e3c6" fill="#14384a" stroke-width="4"/><path class="wire" style="--at:1.20s" d="M440 156L264 200" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><circle class="node" style="--at:1.87s" cx="264" cy="200" r="8" stroke="#ffbb6c" fill="#14384a" stroke-width="4"/><circle class="node" style="--at:1.60s" cx="70" cy="237" r="9" stroke="#73e3c6" fill="#14384a" stroke-width="4"/><path class="wire" style="--at:1.85s" d="M70 237L440 296" pathLength="1" stroke="#73e3c6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><circle class="node" style="--at:2.52s" cx="440" cy="296" r="8" stroke="#73e3c6" fill="#14384a" stroke-width="4"/><text class="label" style="--at:1.95s" text-anchor="middle" x="220" y="213" font-family="Arial" font-size="43" font-weight="700" fill="#ffbb6c">×</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 308-312</span></footer></main>
+    - id: choose
+      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+      contentType: html
+      content: |-
+        <style>
+        *{box-sizing:border-box}body{margin:0}
+        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
+        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
+        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
+        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
+        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
+        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
+        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
+        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
+        svg{width:100%;height:100%;overflow:visible}
+        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
+        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+        @keyframes show{from{opacity:0}}
+        @media(prefers-reduced-motion:no-preference){
+        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
+        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
+        .label{animation:show .4s ease var(--at,1.3s) backwards}}
+        </style><main lang="my"><header><span>DDIA　 /　 08　·　086</span><b>Safety and liveness</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">တန်းစီနံပါတ် ထုတ်စက်က တစ်ရက်လုံး ဘာမှ မထုတ်ပေးဘူး။ နံပါတ်မထပ်ရဘူးဆိုတဲ့ စည်းကမ်း ပျက်ပြီလား။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">ပျက်ပြီ</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">မပျက်သေးဘူး</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 308-312</span></footer></main>
+    - id: task
+      name: အခြေအနေ ပြောင်းကြည့်မယ်
+      contentType: html
+      content: |-
+        <style>
+        *{box-sizing:border-box}body{margin:0}
+        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
+        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
+        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
+        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
+        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
+        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
+        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
+        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
+        svg{width:100%;height:100%;overflow:visible}
+        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
+        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+        @keyframes show{from{opacity:0}}
+        @media(prefers-reduced-motion:no-preference){
+        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
+        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
+        .label{animation:show .4s ease var(--at,1.3s) backwards}}
+        </style><main lang="my"><header><span>DDIA　 /　 08　·　086</span><b>Safety and liveness</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">တောင်းပြီး ငါးစက္ကန့်အတွင်း ရရမယ်ဆိုရင် ငါးစက္ကန့်ကျော်တဲ့အခါ ဘာကို သိနိုင်ပြီလဲ။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 308-312</span></footer></main>
+    - id: takeaway
+      name: မှတ်ထားရမယ့်အချက်
+      contentType: html
+      content: |-
+        <style>
+        *{box-sizing:border-box}body{margin:0}
+        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
+        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
+        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
+        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
+        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
+        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
+        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
+        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
+        svg{width:100%;height:100%;overflow:visible}
+        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
+        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+        @keyframes show{from{opacity:0}}
+        @media(prefers-reduced-motion:no-preference){
+        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
+        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
+        .label{animation:show .4s ease var(--at,1.3s) backwards}}
+        </style><main lang="my"><header><span>DDIA　 /　 08　·　086</span><b>Safety and liveness</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">ဘယ်တော့မှ မမှားရမယ့်အချက်နဲ့ ဘယ်အခြေအနေမှာ အလုပ်ပြီးရမလဲ သီးသန့်ရေးပါ။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">10 then 10</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">unsafe</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">10 then 9</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">out of order</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">pending</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="21" font-weight="700" fill="#73e3c6">still waiting</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 308-312</span></footer></main>
+  whiteboardAssets:
+    - id: step-1-1
+      kind: rectangle
+      x: 275
+      y: 181
+      width: 320
+      height: 106
+      strokeColor: "#1971c2"
+      rounded: true
+    - id: step-1-2
+      kind: text
+      x: 275
+      y: 211.5
+      width: 320
+      height: 45
+      strokeColor: "#1e1e1e"
+      text: 10 then 10
+      fontSize: 36
+      align: center
+    - id: step-1-3
+      kind: freedraw
+      x: 616
+      y: 215
+      width: 121
+      height: 37
+      strokeColor: "#f08c00"
+      stroke: arrow-right
+    - id: step-1-4
+      kind: rectangle
+      x: 756
+      y: 181
+      width: 320
+      height: 106
+      strokeColor: "#2f9e44"
+      rounded: true
+    - id: step-1-5
+      kind: text
+      x: 756
+      y: 211.5
+      width: 320
+      height: 45
+      strokeColor: "#1e1e1e"
+      text: unsafe
+      fontSize: 36
+      align: center
+    - id: step-2-1
+      kind: rectangle
+      x: 275
+      y: 339
+      width: 320
+      height: 106
+      strokeColor: "#1971c2"
+      rounded: true
+    - id: step-2-2
+      kind: text
+      x: 275
+      y: 369.5
+      width: 320
+      height: 45
+      strokeColor: "#1e1e1e"
+      text: 10 then 9
+      fontSize: 36
+      align: center
+    - id: step-2-3
+      kind: freedraw
+      x: 616
+      y: 373
+      width: 121
+      height: 37
+      strokeColor: "#f08c00"
+      stroke: arrow-right
+    - id: step-2-4
+      kind: rectangle
+      x: 756
+      y: 339
+      width: 320
+      height: 106
+      strokeColor: "#2f9e44"
+      rounded: true
+    - id: step-2-5
+      kind: text
+      x: 756
+      y: 369.5
+      width: 320
+      height: 45
+      strokeColor: "#1e1e1e"
+      text: out of order
+      fontSize: 36
+      align: center
+    - id: step-3-1
+      kind: rectangle
+      x: 275
+      y: 497
+      width: 320
+      height: 106
+      strokeColor: "#1971c2"
+      rounded: true
+    - id: step-3-2
+      kind: text
+      x: 275
+      y: 527.5
+      width: 320
+      height: 45
+      strokeColor: "#1e1e1e"
+      text: pending
+      fontSize: 36
+      align: center
+    - id: step-3-3
+      kind: freedraw
+      x: 616
+      y: 531
+      width: 121
+      height: 37
+      strokeColor: "#f08c00"
+      stroke: arrow-right
+    - id: step-3-4
+      kind: rectangle
+      x: 756
+      y: 497
+      width: 320
+      height: 106
+      strokeColor: "#2f9e44"
+      rounded: true
+    - id: step-3-5
+      kind: text
+      x: 756
+      y: 528.75
+      width: 320
+      height: 42.5
+      strokeColor: "#1e1e1e"
+      text: still waiting
+      fontSize: 34
+      align: center
+    - id: step-3-6
+      kind: freedraw
+      x: 807
+      y: 609
+      width: 220
+      height: 12
+      strokeColor: "#2f9e44"
+      stroke: double-underline
+  pdf:
+    asset: ddia-workbook.pdf
+    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    pages:
+      - 426
+      - 430
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 73086
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results:
+      run:
+        status: success
+        output: |
+          unique False ordered False
+      rerun:
+        status: success
+        output: |
+          unique True ordered False
+scenes:
+  - id: predict
+    chapter: မှားမပေးဘူးလား၊ ပေးမှာလား
+    narration: တန်းစီနံပါတ် ထုတ်စက်က တစ်ရက်လုံး ဘာမှ မထုတ်ပေးဘူး။ [[mark:choice]]  နံပါတ်မထပ်ရဘူးဆိုတဲ့ စည်းကမ်း ပျက်ပြီလား။ [[mark:think]] တစ်ဖက်ကို ရွေးပြီး ကျန်တစ်ဖက် ဘာကြောင့် မကိုက်သလဲ စဉ်းစားကြည့်ပါ။ [[mark:clue]] တူတဲ့နံပါတ် နှစ်စောင်ကို သက်သေပြနိုင်လား။ ဘယ်တော့မှ မရတော့ဘူးဆိုတာကရော။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 308-312
+        url: https://dataintensive.net/
+    actions:
+      - id: show-opening
+        type: slide.show
+        at:
+          scene: start
+        slideId: opening
+      - id: title
+        type: slide.point
+        at:
+          scene: start
+          offsetMs: 700
+        target:
+          x: 0.122
+          y: 0.773
+      - id: show-choose
+        type: slide.show
+        at:
+          mark: choice
+        slideId: choose
+      - id: question
+        type: slide.point
+        at:
+          mark: choice
+          offsetMs: 700
+        target:
+          x: 0.1
+          y: 0.586
+      - id: options
+        type: slide.point
+        at:
+          mark: think
+        target:
+          x: 0.49
+          y: 0.82
+  - id: trace
+    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
+    narration: နံပါတ်ဆယ် နှစ်စောင် ထွက်ရင် ဒုတိယအစောင်မှာ စည်းကမ်း ပျက်ပြီ။ နောက်ထပ် မှန်အောင် ဘယ်လောက်ထုတ်ထုတ် အဲဒီအမှား ဖြစ်ခဲ့တာ ပြင်မရဘူး။ [[mark:next]] တစ်စောင်ပြီးမှ နောက်တစ်စောင် တောင်းရင် ဂဏန်းကြီးလာရမယ်ဆိုတဲ့ စည်းကမ်းလည်း ရှိမယ်။ ကိုးနဲ့ဆယ် မထပ်ပေမဲ့ ဆယ်ပြီးမှ ကိုးပေးရင် ဒီစည်းကမ်း ပျက်တယ်။ [[mark:last]] တောင်းထားပြီး မရသေးတဲ့အလုပ်က နောက်အခိုက်မှာ ရလာနိုင်တယ်။ အချိန်အကန့်အသတ် မပေးထားရင် လက်ရှိမှတ်တမ်းနဲ့တင် ဘယ်တော့မှ မရဘူးလို့ မဆုံးဖြတ်နိုင်ဘူး။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 308-312
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: draw-1
+        type: whiteboard.apply
+        at:
+          scene: start
+        upsertIds:
+          - step-1-1
+          - step-1-2
+          - step-1-3
+          - step-1-4
+          - step-1-5
+        drawMs: 1825
+        open: true
+        clear: true
+      - id: draw-2
+        type: whiteboard.apply
+        at:
+          mark: next
+        upsertIds:
+          - step-2-1
+          - step-2-2
+          - step-2-3
+          - step-2-4
+          - step-2-5
+        drawMs: 1825
+      - id: draw-3
+        type: whiteboard.apply
+        at:
+          mark: last
+        upsertIds:
+          - step-3-1
+          - step-3-2
+          - step-3-3
+          - step-3-4
+          - step-3-5
+          - step-3-6
+        drawMs: 2190
+  - id: reason
+    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    narration: ဒီတော့ အဖြေ ခ ပါ။ ဘာမှမထုတ်တော့ နံပါတ်မထပ်ဘူး။ မှားတဲ့အဖြစ် ဘယ်တော့မှ မဖြစ်ရတာကို safety လို့ခေါ်တယ်။ တောင်းထားရင် တစ်ချိန်ချိန် ရရမယ်ဆိုတာက liveness ပါ။ [[mark:notes]] ကွန်ရက်ကွဲနေချိန်မှာတောင် နံပါတ် မထပ်ရဘူး။ အများစု ပြန်ချိတ်နိုင်ပြီး အချိန်ကြန့်ကြာမှု ပြန်တည်ငြိမ်လာရင် နောက်ဆုံး အဖြေရမယ်လို့ အခြေအနေတပ်နိုင်တယ်။ မိတ္တူတွေ နောက်ဆုံး တူလာဖို့လည်း တိုးတက်မှုကတိ တစ်မျိုးပါ။ သက်သေက ယူဆချက်ထဲမှာပဲ မှန်တယ်။ လက်တွေ့မှာ မှတ်တမ်းပျက်တာ၊ အမှားပြန်လည်ထူထောင်တာကိုပါ စမ်းပြီး မသေချာချိန် ရပ်နိုင်ဖို့ ပြင်ထားပါ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 308-312
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-board
+        type: whiteboard.apply
+        at:
+          scene: start
+        open: false
+      - id: worked
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+      - id: read
+        type: pdf.show
+        at:
+          mark: notes
+        page: 3
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: နံပါတ်မထပ်တာ စစ်ဖို့ မူလစာရင်းနဲ့ အထပ်တွေ ဖယ်ထားတဲ့ အစု ဘယ်လောက်စီ ရှိသလဲ ယှဉ်မယ်။ ကြီးလာတာ စစ်ဖို့ ဘေးချင်းကပ် နံပါတ်နှစ်ခုစီ တွဲပြီး အရင်ကိန်းက ငယ်သလား ကြည့်မယ်။ တောင်းတဲ့အကြိမ်တွေ အချိန်ချင်း မထပ်ဘူးလို့ ယူထားပါတယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 308-312
+        url: https://dataintensive.net/
+    actions:
+      - id: close-notes
+        type: pdf.close
+        at:
+          scene: start
+      - id: file
+        type: workspace.openFile
+        at:
+          scene: start
+        path: main.py
+      - id: value
+        type: editor.select
+        at:
+          mark: select
+        target:
+          file: main.py
+          text: "[10, 10]"
+      - id: run
+        type: runtime.run
+        at:
+          mark: run
+      - id: check-run-0
+        type: expect.output
+        at:
+          afterAction: run
+        contains: unique False ordered False
+      - id: point-original
+        type: console.point
+        at:
+          mark: baseline
+        target:
+          text: unique False ordered False
+          occurrence: 1
+  - id: vary
+    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
+    narration: ဒုတိယနံပါတ်ကို ကိုး ပြောင်းပါ။ မထပ်တာနဲ့ ကြီးလာတာ နှစ်ခုစလုံး မှန်ပြီလား။ [[mark:change]] ကိုယ်တိုင် အရင်ပြင်ပြီးမှ ဆက်ကြည့်ပါ။ [[mark:insert]] မူလစာသားကို မှတ်ချက်ထဲမှာ တွေ့နိုင်ပါတယ်။ ပြန်မပြေးခင် အဖြေက ဘယ်လိုပြောင်းမလဲ ခန့်မှန်းကြည့်ပါ။ [[mark:rerun]] အခု အဖြေနှစ်ခုကို တိုက်ကြည့်မယ်။ [[mark:compare]] ဆယ်နှစ်ကြိမ်ဆို နှစ်ခုလုံး မှားတယ်။ ဆယ်ပြီးမှ ကိုးဆို မထပ်ပေမဲ့ ကြီးမလာဘူး။ မဖြေရသေးတာတွေ ဒီစာရင်းထဲမှာ မပါဘူး။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 308-312
+        url: https://dataintensive.net/
+    actions:
+      - id: highlight
+        type: editor.select
+        at:
+          scene: start
+        target:
+          file: main.py
+          text: "[10, 10]"
+      - id: modify
+        type: editor.type
+        at:
+          mark: insert
+        target:
+          file: main.py
+          after: "issued = "
+        text: "[10, 9]  # "
+        cadence: fast-explainer
+      - id: rerun
+        type: runtime.run
+        at:
+          mark: rerun
+      - id: check-rerun-0
+        type: expect.output
+        at:
+          afterAction: rerun
+        contains: unique True ordered False
+      - id: point-change
+        type: console.point
+        at:
+          mark: compare
+        target:
+          text: unique True ordered False
+          occurrence: 1
+  - id: transfer
+    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
+    narration: တောင်းပြီး ငါးစက္ကန့်အတွင်း ရရမယ်ဆိုရင် ငါးစက္ကန့်ကျော်တဲ့အခါ ဘာကို သိနိုင်ပြီလဲ။ [[mark:pause]] တွက်ထားတဲ့အဖြေကို ချရေးပြီးမှ ဆက်ကြည့်ပါ။ [[mark:solution]] နောက်မှ အဖြေရလည်း ငါးစက္ကန့်ကတိ ပျက်ကြောင်း သက်သေပြနိုင်ပြီ။ အချိန်မကန့်သတ်ဘဲ တစ်ချိန်ချိန် ရဖို့နဲ့ ကွာတယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 308-312
+        url: https://dataintensive.net/
+    actions:
+      - id: show-task
+        type: slide.show
+        at:
+          scene: start
+        slideId: task
+      - id: problem
+        type: slide.point
+        at:
+          mark: pause
+        target:
+          x: 0.12
+          y: 0.755
+      - id: hide-task
+        type: slide.close
+        at:
+          mark: solution
+      - id: answer
+        type: pdf.show
+        at:
+          mark: solution
+        page: 5
+  - id: recall
+    chapter: ပြန်မှတ်မယ်
+    narration: သင်ပုန်းပေါ်က အဆင့်တွေကို တစ်ခေါက် ပြန်လိုက်ကြည့်ပါ။ ဘယ်တော့မှ မမှားရမယ့်အချက်နဲ့ ဘယ်အခြေအနေမှာ အလုပ်ပြီးရမလဲ သီးသန့်ရေးပါ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 308-312
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-answer
+        type: pdf.close
+        at:
+          scene: start
+      - id: show-takeaway
+        type: slide.show
+        at:
+          scene: start
+        slideId: takeaway
+      - id: point-rule
+        type: slide.point
+        at:
+          scene: start
+          offsetMs: 400
+        target:
+          x: 0.126
+          y: 0.797
+checks:
+  - type: timing.p95Ms
+    max: 300

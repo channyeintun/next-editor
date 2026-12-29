@@ -1,0 +1,530 @@
+schemaVersion: 1
+lesson:
+  slug: ddia-122-event-time
+  title: DDIA 122 · မနေ့က ရောင်းတာ ဒီနေ့မှ ရောက်တယ်
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Event time and lateness
+    entryFilePath: main.py
+    sidebarStartsCollapsed: true
+    files:
+      main.py: |
+        device_event = 23 * 60 + 58
+        clock_fix = 0
+        received = 24 * 60 + 3
+        for minute in [device_event + clock_fix, received]:
+            print("day", minute // 1440, "minute", minute % 1440)
+  slides:
+    - id: opening
+      name: မနေ့က ရောင်းတာ ဒီနေ့မှ ရောက်တယ်
+      contentType: html
+      content: |-
+        <style>
+        *{box-sizing:border-box}body{margin:0}
+        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
+        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
+        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
+        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
+        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
+        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
+        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
+        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
+        svg{width:100%;height:100%;overflow:visible}
+        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
+        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+        @keyframes show{from{opacity:0}}
+        @media(prefers-reduced-motion:no-preference){
+        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
+        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
+        .label{animation:show .4s ease var(--at,1.3s) backwards}}
+        </style><main lang="my"><header><span>DDIA　 /　 11　·　122</span><b>Event time and lateness</b></header><article data-fit>မနေ့က ရောင်းတာ ဒီနေ့မှ ရောက်တယ်</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="24" y="138" width="164" height="76" rx="12" style="--at:0.00s" stroke="#ffbb6c" fill="#153344" stroke-width="3"/><text class="label" style="--at:0.45s" text-anchor="middle" x="106" y="184" font-family="Arial" font-size="23" font-weight="700" fill="#ffbb6c">TIME</text><rect class="node" x="315" y="84" width="174" height="71" rx="12" style="--at:0.18s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.66s" d="M192 174H248V119H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.46s" text-anchor="middle" x="402" y="128" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">EVENT</text><rect class="node" x="315" y="189" width="174" height="71" rx="12" style="--at:0.36s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.02s" d="M192 174H248V224H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.82s" text-anchor="middle" x="402" y="233" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">ARRIVAL</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 468-471</span></footer></main>
+    - id: choose
+      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+      contentType: html
+      content: |-
+        <style>
+        *{box-sizing:border-box}body{margin:0}
+        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
+        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
+        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
+        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
+        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
+        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
+        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
+        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
+        svg{width:100%;height:100%;overflow:visible}
+        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
+        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+        @keyframes show{from{opacity:0}}
+        @media(prefers-reduced-motion:no-preference){
+        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
+        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
+        .label{animation:show .4s ease var(--at,1.3s) backwards}}
+        </style><main lang="my"><header><span>DDIA　 /　 11　·　122</span><b>Event time and lateness</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">ဖုန်းက ည ဆယ့်တစ်နာရီ ငါးဆယ့်ရှစ်မိနစ်မှာ အရောင်းမှတ်တယ်။ လိုင်းပြန်ရမှ သန်းခေါင်ကျော် သုံးမိနစ်မှာ စနစ်က တွက်တယ်။ နာရီနှစ်လုံး မှန်ရင် ဘယ်နေ့ရဲ့ ရောင်းအားလဲ။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">တွက်တဲ့နေ့</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">ရောင်းတဲ့နေ့</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 468-471</span></footer></main>
+    - id: task
+      name: အခြေအနေ ပြောင်းကြည့်မယ်
+      contentType: html
+      content: |-
+        <style>
+        *{box-sizing:border-box}body{margin:0}
+        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
+        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
+        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
+        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
+        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
+        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
+        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
+        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
+        svg{width:100%;height:100%;overflow:visible}
+        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
+        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+        @keyframes show{from{opacity:0}}
+        @media(prefers-reduced-motion:no-preference){
+        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
+        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
+        .label{animation:show .4s ease var(--at,1.3s) backwards}}
+        </style><main lang="my"><header><span>DDIA　 /　 11　·　122</span><b>Event time and lateness</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">ဆိုင်တစ်ဆိုင်က ဆယ်နာရီမတိုင်ခင် စာမကျန်တော့ဘူး၊ နောက်ဆိုင်က ကိုးနာရီအထိပဲ အာမခံတယ်။ ကိုးနာရီခွဲအထိ စာရင်း ပိတ်နိုင်ပြီလား။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 468-471</span></footer></main>
+    - id: takeaway
+      name: မှတ်ထားရမယ့်အချက်
+      contentType: html
+      content: |-
+        <style>
+        *{box-sizing:border-box}body{margin:0}
+        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
+        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
+        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
+        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
+        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
+        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
+        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
+        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
+        svg{width:100%;height:100%;overflow:visible}
+        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
+        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+        @keyframes show{from{opacity:0}}
+        @media(prefers-reduced-motion:no-preference){
+        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
+        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
+        .label{animation:show .4s ease var(--at,1.3s) backwards}}
+        </style><main lang="my"><header><span>DDIA　 /　 11　·　122</span><b>Event time and lateness</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">ဖြစ်ချိန်၊ ပို့ချိန်၊ တွက်ချိန်ကို ခွဲပြီး နောက်ကျစာအတွက် ပြင်နည်းပါ သတ်မှတ်ပါ။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Event</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">23 h 58 m</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Processing</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">00 h 03 m</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="23" font-weight="700" fill="#a3c8ee">Clock +4 min</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">00 h 02 m</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 468-471</span></footer></main>
+  whiteboardAssets:
+    - id: step-1-1
+      kind: rectangle
+      x: 275
+      y: 181
+      width: 320
+      height: 106
+      strokeColor: "#1971c2"
+      rounded: true
+    - id: step-1-2
+      kind: text
+      x: 275
+      y: 211.5
+      width: 320
+      height: 45
+      strokeColor: "#1e1e1e"
+      text: Event
+      fontSize: 36
+      align: center
+    - id: step-1-3
+      kind: freedraw
+      x: 616
+      y: 215
+      width: 121
+      height: 37
+      strokeColor: "#f08c00"
+      stroke: arrow-right
+    - id: step-1-4
+      kind: rectangle
+      x: 756
+      y: 181
+      width: 320
+      height: 106
+      strokeColor: "#2f9e44"
+      rounded: true
+    - id: step-1-5
+      kind: text
+      x: 756
+      y: 211.5
+      width: 320
+      height: 45
+      strokeColor: "#1e1e1e"
+      text: 23 h 58 m
+      fontSize: 36
+      align: center
+    - id: step-2-1
+      kind: rectangle
+      x: 275
+      y: 339
+      width: 320
+      height: 106
+      strokeColor: "#1971c2"
+      rounded: true
+    - id: step-2-2
+      kind: text
+      x: 275
+      y: 369.5
+      width: 320
+      height: 45
+      strokeColor: "#1e1e1e"
+      text: Processing
+      fontSize: 36
+      align: center
+    - id: step-2-3
+      kind: freedraw
+      x: 616
+      y: 373
+      width: 121
+      height: 37
+      strokeColor: "#f08c00"
+      stroke: arrow-right
+    - id: step-2-4
+      kind: rectangle
+      x: 756
+      y: 339
+      width: 320
+      height: 106
+      strokeColor: "#2f9e44"
+      rounded: true
+    - id: step-2-5
+      kind: text
+      x: 756
+      y: 369.5
+      width: 320
+      height: 45
+      strokeColor: "#1e1e1e"
+      text: 00 h 03 m
+      fontSize: 36
+      align: center
+    - id: step-3-1
+      kind: rectangle
+      x: 275
+      y: 497
+      width: 320
+      height: 106
+      strokeColor: "#1971c2"
+      rounded: true
+    - id: step-3-2
+      kind: text
+      x: 275
+      y: 527.5
+      width: 320
+      height: 45
+      strokeColor: "#1e1e1e"
+      text: Clock +4 min
+      fontSize: 36
+      align: center
+    - id: step-3-3
+      kind: freedraw
+      x: 616
+      y: 531
+      width: 121
+      height: 37
+      strokeColor: "#f08c00"
+      stroke: arrow-right
+    - id: step-3-4
+      kind: rectangle
+      x: 756
+      y: 497
+      width: 320
+      height: 106
+      strokeColor: "#2f9e44"
+      rounded: true
+    - id: step-3-5
+      kind: text
+      x: 756
+      y: 527.5
+      width: 320
+      height: 45
+      strokeColor: "#1e1e1e"
+      text: 00 h 02 m
+      fontSize: 36
+      align: center
+    - id: step-3-6
+      kind: freedraw
+      x: 807
+      y: 609
+      width: 220
+      height: 12
+      strokeColor: "#2f9e44"
+      stroke: double-underline
+  pdf:
+    asset: ddia-workbook.pdf
+    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    pages:
+      - 606
+      - 610
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 73122
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results:
+      run:
+        status: success
+        output: |
+          day 0 minute 1438
+          day 1 minute 3
+      rerun:
+        status: success
+        output: |
+          day 1 minute 2
+          day 1 minute 3
+scenes:
+  - id: predict
+    chapter: မနေ့က ရောင်းတာ ဒီနေ့မှ ရောက်တယ်
+    narration: ဖုန်းက ည ဆယ့်တစ်နာရီ ငါးဆယ့်ရှစ်မိနစ်မှာ အရောင်းမှတ်တယ်။ [[mark:choice]]  လိုင်းပြန်ရမှ သန်းခေါင်ကျော် သုံးမိနစ်မှာ စနစ်က တွက်တယ်။ နာရီနှစ်လုံး မှန်ရင် ဘယ်နေ့ရဲ့ ရောင်းအားလဲ။ [[mark:think]] တစ်ဖက်ကို ရွေးပြီး ကျန်တစ်ဖက် ဘာကြောင့် မကိုက်သလဲ စဉ်းစားကြည့်ပါ။ [[mark:clue]] လိုင်းကျသွားတာက ရောင်းတဲ့အချိန်ကိုပါ ရွှေ့သွားစေသလား။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 468-471
+        url: https://dataintensive.net/
+    actions:
+      - id: show-opening
+        type: slide.show
+        at:
+          scene: start
+        slideId: opening
+      - id: title
+        type: slide.point
+        at:
+          scene: start
+          offsetMs: 700
+        target:
+          x: 0.122
+          y: 0.773
+      - id: show-choose
+        type: slide.show
+        at:
+          mark: choice
+        slideId: choose
+      - id: question
+        type: slide.point
+        at:
+          mark: choice
+          offsetMs: 700
+        target:
+          x: 0.1
+          y: 0.586
+      - id: options
+        type: slide.point
+        at:
+          mark: think
+        target:
+          x: 0.49
+          y: 0.82
+  - id: trace
+    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
+    narration: ဖုန်းပေါ်က ဖြစ်ရပ်အချိန်က ည ဆယ့်တစ်နာရီ ငါးဆယ့်ရှစ်မိနစ်ပါ။ အစဉ်မလိုက်ဘဲ နောက်ကျရောက်နိုင်တယ်။ [[mark:next]] တွက်ချိန်က နောက်နေ့ သုံးမိနစ်ပါ။ မနေ့က ရောင်းအား ထုတ်ပြန်ပြီးမှ ရောက်ရင် ပြန်ပြင်တဲ့ အဖြေကို ပို့မလား၊ နောက်ကျစာ ပယ်ပြီး ဘယ်နှစောင် လွတ်သလဲ တိုင်းမလား ရွေးရမယ်။ [[mark:last]] ဖုန်းနာရီက လေးမိနစ် နောက်ကျတယ်လို့ သိရင် ဖြစ်ချိန်ကို လေးမိနစ် ပေါင်းပြင်မယ်။ ဒီတစ်ခါတော့ တကယ်ရောင်းတဲ့အချိန်ကပါ နောက်နေ့ နှစ်မိနစ် ဖြစ်နိုင်ပါတယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 468-471
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: draw-1
+        type: whiteboard.apply
+        at:
+          scene: start
+        upsertIds:
+          - step-1-1
+          - step-1-2
+          - step-1-3
+          - step-1-4
+          - step-1-5
+        drawMs: 1825
+        open: true
+        clear: true
+      - id: draw-2
+        type: whiteboard.apply
+        at:
+          mark: next
+        upsertIds:
+          - step-2-1
+          - step-2-2
+          - step-2-3
+          - step-2-4
+          - step-2-5
+        drawMs: 1825
+      - id: draw-3
+        type: whiteboard.apply
+        at:
+          mark: last
+        upsertIds:
+          - step-3-1
+          - step-3-2
+          - step-3-3
+          - step-3-4
+          - step-3-5
+          - step-3-6
+        drawMs: 2190
+  - id: reason
+    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    narration: ဒီတော့ အဖြေ ခ ပါ။ အရောင်းစာရင်းအတွက် ရောင်းတဲ့နေ့ကို ယူရမယ်။ တကယ်ဖြစ်တဲ့အချိန်ကို event time၊ လက်ခံတွက်တဲ့အချိန်ကို processing time လို့ ခေါ်တယ်။ ပြန်တက်ချိန်မှာ တွက်ချက်မှု များတာကို အရောင်းသွက်လာတယ်လို့ မမှားပါနဲ့။ [[mark:notes]] ဖုန်းက ပို့ချိန်နဲ့ ဆာဗာက လက်ခံချိန်ကို နုတ်ပြီး နာရီကွာဟချက် ခန့်မှန်းနိုင်တယ်။ ကွန်ရက်ကြာချိန် နည်းပြီး ဖုန်းနာရီ အလယ်မှာ မပြောင်းမှ သုံးလို့ကောင်းတယ်။ ထုတ်သူတိုင်းက ဒီအချိန်ထက် စောတဲ့စာ မလာတော့ဘူးလို့ အချက်ပေးနိုင်ရင် အားလုံးရဲ့ အနိမ့်ဆုံးကို ကြည့်ပါ။ ဒီလို နယ်နိမိတ်ကို watermark လို့ ခေါ်ကြတယ်။ ခန့်မှန်းထားတဲ့ နယ်နိမိတ်ဆိုရင် နောက်ကျစာအတွက် စည်းကမ်း ထားရပါမယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 468-471
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-board
+        type: whiteboard.apply
+        at:
+          scene: start
+        open: false
+      - id: worked
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+      - id: read
+        type: pdf.show
+        at:
+          mark: notes
+        page: 3
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: ပထမနေ့ အစကနေ ကုန်သွားတဲ့ မိနစ်နဲ့ အချိန်နှစ်ခုကို ဖော်ပြထားတယ်။ တစ်ရက်မှာ မိနစ် တစ်ထောင့်လေးရာ့လေးဆယ် ရှိလို့ အဲဒီကိန်းနဲ့ စားရင် စားလဒ်အပြည့်က နေ့အမှတ်၊ အကြွင်းက အဲဒီနေ့ထဲက မိနစ် ဖြစ်မယ်။ ပထမနေ့ကို သုညက စပါတယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 468-471
+        url: https://dataintensive.net/
+    actions:
+      - id: close-notes
+        type: pdf.close
+        at:
+          scene: start
+      - id: file
+        type: workspace.openFile
+        at:
+          scene: start
+        path: main.py
+      - id: value
+        type: editor.select
+        at:
+          mark: select
+        target:
+          file: main.py
+          text: clock_fix = 0
+      - id: run
+        type: runtime.run
+        at:
+          mark: run
+      - id: check-run-0
+        type: expect.output
+        at:
+          afterAction: run
+        contains: day 0 minute 1438
+      - id: check-run-1
+        type: expect.output
+        at:
+          afterAction: run
+        contains: day 1 minute 3
+      - id: point-original
+        type: console.point
+        at:
+          mark: baseline
+        target:
+          text: day 0 minute 1438
+          occurrence: 1
+  - id: vary
+    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
+    narration: ဖုန်းအချိန်ကို လေးမိနစ် ပေါင်းပြင်ကြည့်ပါ။ ဖြစ်တဲ့နေ့နဲ့ လက်ခံတဲ့နေ့ တူသွားမလား။ [[mark:change]] ကိုယ်တိုင် အရင်ပြင်ပြီးမှ ဆက်ကြည့်ပါ။ [[mark:insert]] မူလစာသားကို မှတ်ချက်ထဲမှာ တွေ့နိုင်ပါတယ်။ ပြန်မပြေးခင် အဖြေက ဘယ်လိုပြောင်းမလဲ ခန့်မှန်းကြည့်ပါ။ [[mark:rerun]] အခု အဖြေနှစ်ခုကို တိုက်ကြည့်မယ်။ [[mark:compare]] မပြင်ခင် ရောင်းတာက ပထမနေ့၊ ရတာက နောက်နေ့ပါ။ လေးမိနစ် ပေါင်းလိုက်တော့ နောက်နေ့ နှစ်မိနစ်နဲ့ သုံးမိနစ် ဖြစ်သွားတယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 468-471
+        url: https://dataintensive.net/
+    actions:
+      - id: highlight
+        type: editor.select
+        at:
+          scene: start
+        target:
+          file: main.py
+          text: clock_fix = 0
+      - id: modify
+        type: editor.type
+        at:
+          mark: insert
+        target:
+          file: main.py
+          after: "device_event = 23 * 60 + 58\n"
+        text: "clock_fix = 4  # "
+        cadence: block
+      - id: rerun
+        type: runtime.run
+        at:
+          mark: rerun
+      - id: check-rerun-0
+        type: expect.output
+        at:
+          afterAction: rerun
+        contains: day 1 minute 2
+      - id: check-rerun-1
+        type: expect.output
+        at:
+          afterAction: rerun
+        contains: day 1 minute 3
+      - id: point-change
+        type: console.point
+        at:
+          mark: compare
+        target:
+          text: day 1 minute 2
+          occurrence: 1
+  - id: transfer
+    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
+    narration: ဆိုင်တစ်ဆိုင်က ဆယ်နာရီမတိုင်ခင် စာမကျန်တော့ဘူး၊ နောက်ဆိုင်က ကိုးနာရီအထိပဲ အာမခံတယ်။ ကိုးနာရီခွဲအထိ စာရင်း ပိတ်နိုင်ပြီလား။ [[mark:pause]] တွက်ထားတဲ့အဖြေကို ချရေးပြီးမှ ဆက်ကြည့်ပါ။ [[mark:solution]] မပိတ်နိုင်သေးပါဘူး။ ဒုတိယဆိုင်က ကိုးနာရီနောက်ပိုင်း စာ ပို့နိုင်သေးလို့ နှစ်ဆိုင်လုံးအတွက် ကိုးနာရီမတိုင်မီအထိပဲ သေချာပါတယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 468-471
+        url: https://dataintensive.net/
+    actions:
+      - id: show-task
+        type: slide.show
+        at:
+          scene: start
+        slideId: task
+      - id: problem
+        type: slide.point
+        at:
+          mark: pause
+        target:
+          x: 0.12
+          y: 0.755
+      - id: hide-task
+        type: slide.close
+        at:
+          mark: solution
+      - id: answer
+        type: pdf.show
+        at:
+          mark: solution
+        page: 5
+  - id: recall
+    chapter: ပြန်မှတ်မယ်
+    narration: သင်ပုန်းပေါ်က အဆင့်တွေကို တစ်ခေါက် ပြန်လိုက်ကြည့်ပါ။ ဖြစ်ချိန်၊ ပို့ချိန်၊ တွက်ချိန်ကို ခွဲပြီး နောက်ကျစာအတွက် ပြင်နည်းပါ သတ်မှတ်ပါ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 468-471
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-answer
+        type: pdf.close
+        at:
+          scene: start
+      - id: show-takeaway
+        type: slide.show
+        at:
+          scene: start
+        slideId: takeaway
+      - id: point-rule
+        type: slide.point
+        at:
+          scene: start
+          offsetMs: 400
+        target:
+          x: 0.126
+          y: 0.797
+checks:
+  - type: timing.p95Ms
+    max: 300

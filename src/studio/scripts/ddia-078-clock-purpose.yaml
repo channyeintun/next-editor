@@ -1,0 +1,517 @@
+schemaVersion: 1
+lesson:
+  slug: ddia-078-clock-purpose
+  title: DDIA 078 · စောင့်တာ အနုတ်ဖြစ်သွားတယ်
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Monotonic clock
+    entryFilePath: main.py
+    sidebarStartsCollapsed: true
+    files:
+      main.py: |
+        wall = (100, 97)
+        steady = (40, 42)
+        start, end = wall
+        print("elapsed", end - start)
+  slides:
+    - id: opening
+      name: စောင့်တာ အနုတ်ဖြစ်သွားတယ်
+      contentType: html
+      content: |-
+        <style>
+        *{box-sizing:border-box}body{margin:0}
+        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
+        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
+        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
+        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
+        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
+        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
+        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
+        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
+        svg{width:100%;height:100%;overflow:visible}
+        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
+        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+        @keyframes show{from{opacity:0}}
+        @media(prefers-reduced-motion:no-preference){
+        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
+        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
+        .label{animation:show .4s ease var(--at,1.3s) backwards}}
+        </style><main lang="my"><header><span>DDIA　 /　 08　·　078</span><b>Monotonic clock</b></header><article data-fit>စောင့်တာ အနုတ်ဖြစ်သွားတယ်</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="24" y="138" width="164" height="76" rx="12" style="--at:0.00s" stroke="#ffbb6c" fill="#153344" stroke-width="3"/><text class="label" style="--at:0.45s" text-anchor="middle" x="106" y="184" font-family="Arial" font-size="23" font-weight="700" fill="#ffbb6c">CLOCK</text><rect class="node" x="315" y="84" width="174" height="71" rx="12" style="--at:0.18s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.66s" d="M192 174H248V119H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.46s" text-anchor="middle" x="402" y="128" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">WALL</text><rect class="node" x="315" y="189" width="174" height="71" rx="12" style="--at:0.36s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.02s" d="M192 174H248V224H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.82s" text-anchor="middle" x="402" y="233" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">STEADY</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 287-291</span></footer></main>
+    - id: choose
+      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+      contentType: html
+      content: |-
+        <style>
+        *{box-sizing:border-box}body{margin:0}
+        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
+        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
+        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
+        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
+        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
+        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
+        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
+        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
+        svg{width:100%;height:100%;overflow:visible}
+        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
+        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+        @keyframes show{from{opacity:0}}
+        @media(prefers-reduced-motion:no-preference){
+        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
+        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
+        .label{animation:show .4s ease var(--at,1.3s) backwards}}
+        </style><main lang="my"><header><span>DDIA　 /　 08　·　078</span><b>Monotonic clock</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">ဆာဗာမှာ တောင်းဆိုချက်တစ်ခု စလုပ်တုန်းက နာရီတန်ဖိုး တစ်ရာ၊ ပြီးတော့ ကိုးဆယ့်ခုနစ်တဲ့။ အချိန်နောက်ပြန်သွားတာလား။ ကြာချိန်တိုင်းဖို့ ဘယ်နာရီ သုံးမလဲ။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">ပြက္ခဒိန်အချိန် ပြတဲ့နာရီ</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">နောက်ပြန်မဆုတ်တဲ့ နာရီ</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 287-291</span></footer></main>
+    - id: task
+      name: အခြေအနေ ပြောင်းကြည့်မယ်
+      contentType: html
+      content: |-
+        <style>
+        *{box-sizing:border-box}body{margin:0}
+        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
+        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
+        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
+        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
+        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
+        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
+        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
+        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
+        svg{width:100%;height:100%;overflow:visible}
+        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
+        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+        @keyframes show{from{opacity:0}}
+        @media(prefers-reduced-motion:no-preference){
+        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
+        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
+        .label{animation:show .4s ease var(--at,1.3s) backwards}}
+        </style><main lang="my"><header><span>DDIA　 /　 08　·　078</span><b>Monotonic clock</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">မနက်ကိုးနာရီ အကြောင်းကြားဖို့နဲ့ ပို့ပြီး ဆယ်စက္ကန့် စောင့်ဖို့ နာရီဘယ်လို ခွဲမလဲ။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 287-291</span></footer></main>
+    - id: takeaway
+      name: မှတ်ထားရမယ့်အချက်
+      contentType: html
+      content: |-
+        <style>
+        *{box-sizing:border-box}body{margin:0}
+        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
+        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
+        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
+        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
+        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
+        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
+        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
+        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
+        svg{width:100%;height:100%;overflow:visible}
+        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
+        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+        @keyframes show{from{opacity:0}}
+        @media(prefers-reduced-motion:no-preference){
+        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
+        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
+        .label{animation:show .4s ease var(--at,1.3s) backwards}}
+        </style><main lang="my"><header><span>DDIA　 /　 08　·　078</span><b>Monotonic clock</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">ဘယ်အချိန်လဲနဲ့ ဘယ်လောက်ကြာလဲ အရင် ခွဲမေးပါ။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">start</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">100</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">2s then -5s</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">97</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">40 to 42</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">2 seconds</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 287-291</span></footer></main>
+  whiteboardAssets:
+    - id: step-1-1
+      kind: rectangle
+      x: 275
+      y: 181
+      width: 320
+      height: 106
+      strokeColor: "#1971c2"
+      rounded: true
+    - id: step-1-2
+      kind: text
+      x: 275
+      y: 211.5
+      width: 320
+      height: 45
+      strokeColor: "#1e1e1e"
+      text: start
+      fontSize: 36
+      align: center
+    - id: step-1-3
+      kind: freedraw
+      x: 616
+      y: 215
+      width: 121
+      height: 37
+      strokeColor: "#f08c00"
+      stroke: arrow-right
+    - id: step-1-4
+      kind: rectangle
+      x: 756
+      y: 181
+      width: 320
+      height: 106
+      strokeColor: "#2f9e44"
+      rounded: true
+    - id: step-1-5
+      kind: text
+      x: 756
+      y: 211.5
+      width: 320
+      height: 45
+      strokeColor: "#1e1e1e"
+      text: "100"
+      fontSize: 36
+      align: center
+    - id: step-2-1
+      kind: rectangle
+      x: 275
+      y: 339
+      width: 320
+      height: 106
+      strokeColor: "#1971c2"
+      rounded: true
+    - id: step-2-2
+      kind: text
+      x: 275
+      y: 369.5
+      width: 320
+      height: 45
+      strokeColor: "#1e1e1e"
+      text: 2s then -5s
+      fontSize: 36
+      align: center
+    - id: step-2-3
+      kind: freedraw
+      x: 616
+      y: 373
+      width: 121
+      height: 37
+      strokeColor: "#f08c00"
+      stroke: arrow-right
+    - id: step-2-4
+      kind: rectangle
+      x: 756
+      y: 339
+      width: 320
+      height: 106
+      strokeColor: "#2f9e44"
+      rounded: true
+    - id: step-2-5
+      kind: text
+      x: 756
+      y: 369.5
+      width: 320
+      height: 45
+      strokeColor: "#1e1e1e"
+      text: "97"
+      fontSize: 36
+      align: center
+    - id: step-3-1
+      kind: rectangle
+      x: 275
+      y: 497
+      width: 320
+      height: 106
+      strokeColor: "#1971c2"
+      rounded: true
+    - id: step-3-2
+      kind: text
+      x: 275
+      y: 527.5
+      width: 320
+      height: 45
+      strokeColor: "#1e1e1e"
+      text: 40 to 42
+      fontSize: 36
+      align: center
+    - id: step-3-3
+      kind: freedraw
+      x: 616
+      y: 531
+      width: 121
+      height: 37
+      strokeColor: "#f08c00"
+      stroke: arrow-right
+    - id: step-3-4
+      kind: rectangle
+      x: 756
+      y: 497
+      width: 320
+      height: 106
+      strokeColor: "#2f9e44"
+      rounded: true
+    - id: step-3-5
+      kind: text
+      x: 756
+      y: 527.5
+      width: 320
+      height: 45
+      strokeColor: "#1e1e1e"
+      text: 2 seconds
+      fontSize: 36
+      align: center
+    - id: step-3-6
+      kind: freedraw
+      x: 807
+      y: 609
+      width: 220
+      height: 12
+      strokeColor: "#2f9e44"
+      stroke: double-underline
+  pdf:
+    asset: ddia-workbook.pdf
+    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    pages:
+      - 386
+      - 390
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 73078
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results:
+      run:
+        status: success
+        output: |
+          elapsed -3
+      rerun:
+        status: success
+        output: |
+          elapsed 2
+scenes:
+  - id: predict
+    chapter: စောင့်တာ အနုတ်ဖြစ်သွားတယ်
+    narration: ဆာဗာမှာ တောင်းဆိုချက်တစ်ခု စလုပ်တုန်းက နာရီတန်ဖိုး တစ်ရာ၊ ပြီးတော့ ကိုးဆယ့်ခုနစ်တဲ့။ [[mark:choice]]  အချိန်နောက်ပြန်သွားတာလား။ ကြာချိန်တိုင်းဖို့ ဘယ်နာရီ သုံးမလဲ။ [[mark:think]] တစ်ဖက်ကို ရွေးပြီး ကျန်တစ်ဖက် ဘာကြောင့် မကိုက်သလဲ စဉ်းစားကြည့်ပါ။ [[mark:clue]] နာရီ မှားနေမှန်းသိလို့ အလုပ်လုပ်နေတုန်း ငါးစက္ကန့် ပြန်ညှိလိုက်ရင်ရော။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 287-291
+        url: https://dataintensive.net/
+    actions:
+      - id: show-opening
+        type: slide.show
+        at:
+          scene: start
+        slideId: opening
+      - id: title
+        type: slide.point
+        at:
+          scene: start
+          offsetMs: 700
+        target:
+          x: 0.122
+          y: 0.773
+      - id: show-choose
+        type: slide.show
+        at:
+          mark: choice
+        slideId: choose
+      - id: question
+        type: slide.point
+        at:
+          mark: choice
+          offsetMs: 700
+        target:
+          x: 0.1
+          y: 0.586
+      - id: options
+        type: slide.point
+        at:
+          mark: think
+        target:
+          x: 0.49
+          y: 0.82
+  - id: trace
+    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
+    narration: ဆောင်းပါး ဘယ်တော့တင်သလဲဆိုရင် ပြက္ခဒိန်နာရီ သုံးရမယ်။ ကမ္ဘာ့စံချိန်နဲ့ ကိုက်ဖို့ NTP ဆာဗာတွေဆီ မေးပြီး ပြန်ညှိတယ်။ [[mark:next]] နှစ်စက္ကန့်ကြာရင် တစ်ရာ့နှစ် ရောက်မယ်။ ငါးပြန်နုတ်လိုက်တော့ ကိုးဆယ့်ခုနစ်ပဲ ကျန်တယ်။ ဒီနာရီနဲ့ ကြာချိန်တွက်ရင် အနုတ်သုံးဖြစ်မယ်။ [[mark:last]] နောက်ပြန်မဆုတ်တဲ့နာရီမှာ လေးဆယ်က လေးဆယ့်နှစ် ရောက်ရင် နှစ်စက္ကန့် ကြာတယ်။ အစပြုရာ မတူလို့ တခြားစက်ရဲ့ တန်ဖိုးနဲ့ မနုတ်ပါနဲ့။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 287-291
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: draw-1
+        type: whiteboard.apply
+        at:
+          scene: start
+        upsertIds:
+          - step-1-1
+          - step-1-2
+          - step-1-3
+          - step-1-4
+          - step-1-5
+        drawMs: 1825
+        open: true
+        clear: true
+      - id: draw-2
+        type: whiteboard.apply
+        at:
+          mark: next
+        upsertIds:
+          - step-2-1
+          - step-2-2
+          - step-2-3
+          - step-2-4
+          - step-2-5
+        drawMs: 1825
+      - id: draw-3
+        type: whiteboard.apply
+        at:
+          mark: last
+        upsertIds:
+          - step-3-1
+          - step-3-2
+          - step-3-3
+          - step-3-4
+          - step-3-5
+          - step-3-6
+        drawMs: 2190
+  - id: reason
+    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    narration: ရွေးစရာထဲက အဖြေ ခ ကို ကြည့်ပါ။ နောက်ပြန်မဆုတ်တဲ့ monotonic clock နဲ့ တစ်စက်တည်းပေါ်မှာ နှစ်ခါတိုင်းပြီး နုတ်ရမယ်။ နေ့စွဲနဲ့အချိန် ပြတဲ့နာရီက အပြင်အချိန်နဲ့ ပြန်ညှိရင် နောက်ပြန် ခုန်သွားနိုင်တယ်။ [[mark:notes]] အပူချိန်ကြောင့် စက်နာရီ အမြန်နှုန်း နည်းနည်းစီ ကွာတတ်တယ်။ ပြန်ညှိတဲ့ ကွန်ရက်ပိတ်တာ၊ အသွားအပြန် မညီတာ၊ အချိန်ပေးတဲ့စက် မှားတာတွေ ရှိတယ်။ စက္ကန့်ပိုထည့်ရချိန်မှာ တချို့က တဖြည်းဖြည်း ဖြန့်ညှိတယ်။ အတုယူစက် ရပ်ထားပြီးမှ ပြန်စရင်လည်း အချိန်ခုန်သလို ဖြစ်နိုင်တယ်။ ကြာချိန်နာရီကိုပါ နှုန်းအနည်းငယ် ညှိနိုင်တာကြောင့် လုံးဝ အမှားကင်းတယ်လို့ မယူပါနဲ့။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 287-291
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-board
+        type: whiteboard.apply
+        at:
+          scene: start
+        open: false
+      - id: worked
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+      - id: read
+        type: pdf.show
+        at:
+          mark: notes
+        page: 3
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: အပေါ်က အတွဲနှစ်ခုစလုံးက အလုပ်တစ်ခုတည်းရဲ့ အစနဲ့ အဆုံး မှတ်တမ်းတွေပါ။ ကွာတာက တိုင်းတဲ့ နာရီပါ။ အတွဲတစ်ခုထဲမှာပဲ အဆုံးကနေ အစကို နုတ်ရမယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 287-291
+        url: https://dataintensive.net/
+    actions:
+      - id: close-notes
+        type: pdf.close
+        at:
+          scene: start
+      - id: file
+        type: workspace.openFile
+        at:
+          scene: start
+        path: main.py
+      - id: value
+        type: editor.select
+        at:
+          mark: select
+        target:
+          file: main.py
+          text: end = wall
+      - id: run
+        type: runtime.run
+        at:
+          mark: run
+      - id: check-run-0
+        type: expect.output
+        at:
+          afterAction: run
+        contains: elapsed -3
+      - id: point-original
+        type: console.point
+        at:
+          mark: baseline
+        target:
+          text: elapsed -3
+          occurrence: 1
+  - id: vary
+    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
+    narration: အစနဲ့အဆုံးကို ဒုတိယနာရီက ယူကြည့်ပါ။ [[mark:change]] ခဏရပ်ပြီး အရင် ကိုယ်တိုင် ပြင်ကြည့်ပါ။ [[mark:insert]] ပြင်ထားတဲ့ စာကြောင်းကို မူလနဲ့ ယှဉ်ကြည့်ပါ။ ပြန်မပြေးခင် အဖြေက ဘယ်လိုပြောင်းမလဲ ခန့်မှန်းကြည့်ပါ။ [[mark:rerun]] နောက်တစ်ခါ ပြန်တွက်ကြည့်ရအောင်။ [[mark:compare]] ပထမနာရီက အနုတ်သုံး၊ ဒုတိယနာရီက နှစ် ဖြစ်လာတယ်။ တကယ်ကြာတာ နှစ်စက္ကန့်ပါ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 287-291
+        url: https://dataintensive.net/
+    actions:
+      - id: highlight
+        type: editor.select
+        at:
+          scene: start
+        target:
+          file: main.py
+          text: end = wall
+      - id: modify
+        type: editor.type
+        at:
+          mark: insert
+        target:
+          file: main.py
+          after: "wall = (100, 97)\nsteady = (40, 42)\n"
+        text: "start, end = steady  # "
+        cadence: block
+      - id: rerun
+        type: runtime.run
+        at:
+          mark: rerun
+      - id: check-rerun-0
+        type: expect.output
+        at:
+          afterAction: rerun
+        contains: elapsed 2
+      - id: point-change
+        type: console.point
+        at:
+          mark: compare
+        target:
+          text: elapsed 2
+          occurrence: 1
+  - id: transfer
+    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
+    narration: မနက်ကိုးနာရီ အကြောင်းကြားဖို့နဲ့ ပို့ပြီး ဆယ်စက္ကန့် စောင့်ဖို့ နာရီဘယ်လို ခွဲမလဲ။ [[mark:pause]] ဒီမှာ ခဏရပ်ပြီး ကိုယ့်ဘာသာ ဖြေကြည့်ပါဦး။ [[mark:solution]] ကိုးနာရီကို သက်ဆိုင်ရာ ဒေသအချိန်နဲ့ တွက်ပြီး ပြက္ခဒိန်နာရီ သုံးပါ။ အဖြေစောင့်ချိန်ကိုတော့ တစ်စက်တည်းက ကြာချိန်နာရီနဲ့ တိုင်းပါ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 287-291
+        url: https://dataintensive.net/
+    actions:
+      - id: show-task
+        type: slide.show
+        at:
+          scene: start
+        slideId: task
+      - id: problem
+        type: slide.point
+        at:
+          mark: pause
+        target:
+          x: 0.12
+          y: 0.755
+      - id: hide-task
+        type: slide.close
+        at:
+          mark: solution
+      - id: answer
+        type: pdf.show
+        at:
+          mark: solution
+        page: 5
+  - id: recall
+    chapter: ပြန်မှတ်မယ်
+    narration: အဆင့်သုံးခုကို ပြန်ကြည့်ရင်း ဒီအချက်ကို မှတ်ထားပါ။ ဘယ်အချိန်လဲနဲ့ ဘယ်လောက်ကြာလဲ အရင် ခွဲမေးပါ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 287-291
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-answer
+        type: pdf.close
+        at:
+          scene: start
+      - id: show-takeaway
+        type: slide.show
+        at:
+          scene: start
+        slideId: takeaway
+      - id: point-rule
+        type: slide.point
+        at:
+          scene: start
+          offsetMs: 400
+        target:
+          x: 0.126
+          y: 0.797
+checks:
+  - type: timing.p95Ms
+    max: 300

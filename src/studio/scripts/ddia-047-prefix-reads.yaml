@@ -1,0 +1,531 @@
+schemaVersion: 1
+lesson:
+  slug: ddia-047-prefix-reads
+  title: DDIA 047 · မေးခွန်း မရောက်ခင် အဖြေရောက်လာတယ်
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Monotonic & prefix reads
+    entryFilePath: main.py
+    sidebarStartsCollapsed: true
+    files:
+      main.py: |
+        seen = [12, 12, 13]
+        question, reply = False, True
+        print("monotonic", seen == sorted(seen))
+        print("prefix", not reply or question)
+  slides:
+    - id: opening
+      name: မေးခွန်း မရောက်ခင် အဖြေရောက်လာတယ်
+      contentType: html
+      content: |-
+        <style>
+        *{box-sizing:border-box}body{margin:0}
+        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
+        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
+        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
+        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
+        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
+        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
+        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
+        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
+        svg{width:100%;height:100%;overflow:visible}
+        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
+        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+        @keyframes show{from{opacity:0}}
+        @media(prefers-reduced-motion:no-preference){
+        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
+        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
+        .label{animation:show .4s ease var(--at,1.3s) backwards}}
+        </style><main lang="my"><header><span>DDIA　 /　 05　·　047</span><b>Monotonic &amp; prefix reads</b></header><article data-fit>မေးခွန်း မရောက်ခင် အဖြေရောက်လာတယ်</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="25" y="138" width="156" height="74" rx="12" style="--at:0.00s" stroke="#ffbb6c" fill="#153344" stroke-width="3"/><text class="label" style="--at:1.20s" text-anchor="middle" x="103" y="184" font-family="Arial" font-size="24" font-weight="700" fill="#ffbb6c">LEADER</text><rect class="node" x="317" y="35" width="155" height="71" rx="12" style="--at:0.10s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.56s" d="M185 174H248V70H308m-10 -9l10 9 -10 9" pathLength="1" stroke="#73e3c6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.42s" text-anchor="middle" x="395" y="79" font-family="Arial" font-size="26" font-weight="700" fill="#73e3c6">COPY</text><rect class="node" x="317" y="140" width="155" height="71" rx="12" style="--at:0.24s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.91s" d="M185 174H248V175H308m-10 -9l10 9 -10 9" pathLength="1" stroke="#73e3c6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.77s" text-anchor="middle" x="395" y="184" font-family="Arial" font-size="26" font-weight="700" fill="#73e3c6">COPY</text><rect class="node" x="317" y="245" width="155" height="71" rx="12" style="--at:0.38s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.26s" d="M185 174H248V280H308m-10 -9l10 9 -10 9" pathLength="1" stroke="#73e3c6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.12s" text-anchor="middle" x="395" y="289" font-family="Arial" font-size="26" font-weight="700" fill="#73e3c6">COPY</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 164-167</span></footer></main>
+    - id: choose
+      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+      contentType: html
+      content: |-
+        <style>
+        *{box-sizing:border-box}body{margin:0}
+        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
+        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
+        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
+        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
+        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
+        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
+        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
+        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
+        svg{width:100%;height:100%;overflow:visible}
+        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
+        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+        @keyframes show{from{opacity:0}}
+        @media(prefers-reduced-motion:no-preference){
+        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
+        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
+        .label{animation:show .4s ease var(--at,1.3s) backwards}}
+        </style><main lang="my"><header><span>DDIA　 /　 05　·　047</span><b>Monotonic &amp; prefix reads</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">ကားဘယ်ချိန်ထွက်မလဲ မေးထားတာ မပေါ်သေးဘဲ ရှစ်နာရီဆိုတဲ့ အဖြေပဲ ပေါ်လာတယ်။ ဘယ်အာမခံချက် လိုနေလဲ။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">အကြောင်းကို အရင်မြင်ရဖို့</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">မြင်ပြီးတာ နောက်မဆုတ်ဖို့</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 164-167</span></footer></main>
+    - id: task
+      name: အခြေအနေ ပြောင်းကြည့်မယ်
+      contentType: html
+      content: |-
+        <style>
+        *{box-sizing:border-box}body{margin:0}
+        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
+        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
+        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
+        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
+        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
+        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
+        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
+        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
+        svg{width:100%;height:100%;overflow:visible}
+        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
+        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+        @keyframes show{from{opacity:0}}
+        @media(prefers-reduced-motion:no-preference){
+        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
+        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
+        .label{animation:show .4s ease var(--at,1.3s) backwards}}
+        </style><main lang="my"><header><span>DDIA　 /　 05　·　047</span><b>Monotonic &amp; prefix reads</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">ဖတ်တိုင်း အမှတ်ကိုးပဲ မြင်ရတယ်။ တကယ်က တစ်ဆယ့်နှစ်ရောက်ပြီ။ နောက်မဆုတ်တဲ့ကတိ ပျက်လား။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 164-167</span></footer></main>
+    - id: takeaway
+      name: မှတ်ထားရမယ့်အချက်
+      contentType: html
+      content: |-
+        <style>
+        *{box-sizing:border-box}body{margin:0}
+        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
+        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
+        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
+        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
+        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
+        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
+        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
+        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
+        svg{width:100%;height:100%;overflow:visible}
+        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
+        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+        @keyframes show{from{opacity:0}}
+        @media(prefers-reduced-motion:no-preference){
+        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
+        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
+        .label{animation:show .4s ease var(--at,1.3s) backwards}}
+        </style><main lang="my"><header><span>DDIA　 /　 05　·　047</span><b>Monotonic &amp; prefix reads</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">ဖတ်ချက်အချင်းချင်းနဲ့ အကြောင်းအကျိုး အစဉ်ကို သီးခြားစစ်ပါ။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">read 12</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">read 9</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">question</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">partition A</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">reply</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">partition B</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 164-167</span></footer></main>
+  whiteboardAssets:
+    - id: step-1-1
+      kind: rectangle
+      x: 275
+      y: 181
+      width: 320
+      height: 106
+      strokeColor: "#1971c2"
+      rounded: true
+    - id: step-1-2
+      kind: text
+      x: 275
+      y: 211.5
+      width: 320
+      height: 45
+      strokeColor: "#1e1e1e"
+      text: read 12
+      fontSize: 36
+      align: center
+    - id: step-1-3
+      kind: freedraw
+      x: 616
+      y: 215
+      width: 121
+      height: 37
+      strokeColor: "#f08c00"
+      stroke: arrow-right
+    - id: step-1-4
+      kind: rectangle
+      x: 756
+      y: 181
+      width: 320
+      height: 106
+      strokeColor: "#2f9e44"
+      rounded: true
+    - id: step-1-5
+      kind: text
+      x: 756
+      y: 211.5
+      width: 320
+      height: 45
+      strokeColor: "#1e1e1e"
+      text: read 9
+      fontSize: 36
+      align: center
+    - id: step-2-1
+      kind: rectangle
+      x: 275
+      y: 339
+      width: 320
+      height: 106
+      strokeColor: "#1971c2"
+      rounded: true
+    - id: step-2-2
+      kind: text
+      x: 275
+      y: 369.5
+      width: 320
+      height: 45
+      strokeColor: "#1e1e1e"
+      text: question
+      fontSize: 36
+      align: center
+    - id: step-2-3
+      kind: freedraw
+      x: 616
+      y: 373
+      width: 121
+      height: 37
+      strokeColor: "#f08c00"
+      stroke: arrow-right
+    - id: step-2-4
+      kind: rectangle
+      x: 756
+      y: 339
+      width: 320
+      height: 106
+      strokeColor: "#2f9e44"
+      rounded: true
+    - id: step-2-5
+      kind: text
+      x: 756
+      y: 369.5
+      width: 320
+      height: 45
+      strokeColor: "#1e1e1e"
+      text: partition A
+      fontSize: 36
+      align: center
+    - id: step-3-1
+      kind: rectangle
+      x: 275
+      y: 497
+      width: 320
+      height: 106
+      strokeColor: "#1971c2"
+      rounded: true
+    - id: step-3-2
+      kind: text
+      x: 275
+      y: 527.5
+      width: 320
+      height: 45
+      strokeColor: "#1e1e1e"
+      text: reply
+      fontSize: 36
+      align: center
+    - id: step-3-3
+      kind: freedraw
+      x: 616
+      y: 531
+      width: 121
+      height: 37
+      strokeColor: "#f08c00"
+      stroke: arrow-right
+    - id: step-3-4
+      kind: rectangle
+      x: 756
+      y: 497
+      width: 320
+      height: 106
+      strokeColor: "#2f9e44"
+      rounded: true
+    - id: step-3-5
+      kind: text
+      x: 756
+      y: 527.5
+      width: 320
+      height: 45
+      strokeColor: "#1e1e1e"
+      text: partition B
+      fontSize: 36
+      align: center
+    - id: step-3-6
+      kind: freedraw
+      x: 807
+      y: 609
+      width: 220
+      height: 12
+      strokeColor: "#2f9e44"
+      stroke: double-underline
+  pdf:
+    asset: ddia-workbook.pdf
+    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    pages:
+      - 231
+      - 235
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 73047
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results:
+      run:
+        status: success
+        output: |
+          monotonic True
+          prefix False
+      rerun:
+        status: success
+        output: |
+          monotonic True
+          prefix True
+scenes:
+  - id: predict
+    chapter: မေးခွန်း မရောက်ခင် အဖြေရောက်လာတယ်
+    narration: ကားဘယ်ချိန်ထွက်မလဲ မေးထားတာ မပေါ်သေးဘဲ ရှစ်နာရီဆိုတဲ့ အဖြေပဲ ပေါ်လာတယ်။ [[mark:choice]]  ဘယ်အာမခံချက် လိုနေလဲ။ [[mark:think]] အဖြေမကြည့်ခင် ကိုယ်ထင်တာ ရေးကြည့်ပါဦး။ [[mark:clue]] အခု ပထမဆုံးဖွင့်တာ ဖြစ်နိုင်တယ်။ အရင်တစ်ခါ မြင်ပြီးသား တစ်ခုခု ပျောက်သွားတာလား။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 164-167
+        url: https://dataintensive.net/
+    actions:
+      - id: show-opening
+        type: slide.show
+        at:
+          scene: start
+        slideId: opening
+      - id: title
+        type: slide.point
+        at:
+          scene: start
+          offsetMs: 700
+        target:
+          x: 0.122
+          y: 0.773
+      - id: show-choose
+        type: slide.show
+        at:
+          mark: choice
+        slideId: choose
+      - id: question
+        type: slide.point
+        at:
+          mark: choice
+          offsetMs: 700
+        target:
+          x: 0.1
+          y: 0.586
+      - id: options
+        type: slide.point
+        at:
+          mark: think
+        target:
+          x: 0.49
+          y: 0.82
+  - id: trace
+    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
+    narration: တစ်ခါဖွင့်တုန်းက တစ်ဆယ့်နှစ်အထိ မြင်ပြီး နောက်တစ်ခါ ကိုးအထိပဲ မြင်ရင် နောက်ပြန်ဆုတ်သွားတယ်။ ဒါကို တားတာက monotonic reads ပါ။ [[mark:next]] မေးခွန်းကို ပထမအပိုင်းမှာ သိမ်းတယ်။ ဒီအပိုင်းရဲ့ မိတ္တူဆီ မေးခွန်း မရောက်သေးဘူး။ [[mark:last]] အဖြေက ဒုတိယအပိုင်းမှာ ရှိပြီး အရင်ရောက်တယ်။ အဖြေပြမယ့်အချိန် မေးခွန်း ရောက်ပြီးမပြီး စစ်မှ အစီအစဉ် မှန်မယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 164-167
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: draw-1
+        type: whiteboard.apply
+        at:
+          scene: start
+        upsertIds:
+          - step-1-1
+          - step-1-2
+          - step-1-3
+          - step-1-4
+          - step-1-5
+        drawMs: 1825
+        open: true
+        clear: true
+      - id: draw-2
+        type: whiteboard.apply
+        at:
+          mark: next
+        upsertIds:
+          - step-2-1
+          - step-2-2
+          - step-2-3
+          - step-2-4
+          - step-2-5
+        drawMs: 1825
+      - id: draw-3
+        type: whiteboard.apply
+        at:
+          mark: last
+        upsertIds:
+          - step-3-1
+          - step-3-2
+          - step-3-3
+          - step-3-4
+          - step-3-5
+          - step-3-6
+        drawMs: 2190
+  - id: reason
+    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    narration: ဒီတော့ အဖြေ က ပါ။ အကြောင်းကို အရင်မြင်ဖို့ လိုတယ်။ မေးခွန်းကို ဖတ်ပြီးမှ ဖြေခဲ့တာမို့ အဖြေကို မြင်ရတဲ့သူက မေးခွန်းကိုပါ မြင်ထားရမယ်။ ဒါက consistent prefix ဖတ်ခြင်းပါ။ [[mark:notes]] တစ်ယောက်တည်းရဲ့ ဖတ်ချက်တွေ နောက်ပြန်မဆုတ်အောင် အမြဲရှေ့တိုးနေတဲ့ မိတ္တူတစ်ခုတည်းကို ပို့နိုင်တယ်။ အဲဒီစက်ပျက်လို့ ပြောင်းရင် နောက်ဆုံးမြင်တဲ့ နေရာနဲ့ တိုက်ရမယ်။ ဒီနည်းက အပိုင်းနှစ်ခုကြား မေးခွန်းနဲ့ အဖြေကို အလိုလို မစီပေးဘူး။ စကားဝိုင်းတစ်ခုလုံးကို အပိုင်းတစ်ခုထဲ ထည့်ပြီး အစဉ်လိုက် ကူးပါ။ ခွဲရမယ်ဆို ဘာကိုဖတ်ပြီးမှ ရေးခဲ့တာလဲ မှတ်ထားပါ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 164-167
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-board
+        type: whiteboard.apply
+        at:
+          scene: start
+        open: false
+      - id: worked
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+      - id: read
+        type: pdf.show
+        at:
+          mark: notes
+        page: 3
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: မြင်ပြီးတဲ့ အမှတ်စာရင်းကို အငယ်ကနေ အကြီးပြန်စီရင် မူလအစဉ် ပျက်မပျက်နဲ့ နောက်ဆုတ်တာကို ဖမ်းမယ်။ မေးခွန်းနဲ့ အဖြေအတွက်တော့ တစ်ခုစီ ရောက်မရောက်ပဲ မှတ်ထားတယ်။ အဖြေရောက်မှ မေးခွန်းပါရှိရမယ့် စစ်ချက်ကို သီးခြားကြည့်ပါ။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 164-167
+        url: https://dataintensive.net/
+    actions:
+      - id: close-notes
+        type: pdf.close
+        at:
+          scene: start
+      - id: file
+        type: workspace.openFile
+        at:
+          scene: start
+        path: main.py
+      - id: value
+        type: editor.select
+        at:
+          mark: select
+        target:
+          file: main.py
+          text: False, True
+      - id: run
+        type: runtime.run
+        at:
+          mark: run
+      - id: check-run-0
+        type: expect.output
+        at:
+          afterAction: run
+        contains: monotonic True
+      - id: check-run-1
+        type: expect.output
+        at:
+          afterAction: run
+        contains: prefix False
+      - id: point-original
+        type: console.point
+        at:
+          mark: baseline
+        target:
+          text: prefix False
+          occurrence: 1
+  - id: vary
+    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
+    narration: မေးခွန်းပါ ရောက်နေပြီလို့ ပြောင်းပါ။ စစ်ချက်နှစ်ခုထဲက ဘယ်ဟာပဲ ပြောင်းမလဲ။ [[mark:change]] ကိုယ်တိုင် အရင်ပြင်ပြီးမှ ဆက်ကြည့်ပါ။ [[mark:insert]] မူလစာသားကို မှတ်ချက်ထဲမှာ တွေ့နိုင်ပါတယ်။ ပြန်မပြေးခင် အဖြေက ဘယ်လိုပြောင်းမလဲ ခန့်မှန်းကြည့်ပါ။ [[mark:rerun]] အခု အဖြေနှစ်ခုကို တိုက်ကြည့်မယ်။ [[mark:compare]] ဖတ်မှတ်တွေက အမြဲတိုးနေလို့ နှစ်ခါလုံး ပထမစစ်ချက် အောင်တယ်။ မေးခွန်းရောက်မှ အဖြေပြလို့ရကြောင်း ဒုတိယစစ်ချက် အောင်မယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 164-167
+        url: https://dataintensive.net/
+    actions:
+      - id: highlight
+        type: editor.select
+        at:
+          scene: start
+        target:
+          file: main.py
+          text: False, True
+      - id: modify
+        type: editor.type
+        at:
+          mark: insert
+        target:
+          file: main.py
+          after: "seen = [12, 12, 13]
+
+            question, reply = "
+        text: "True, True  # "
+        cadence: block
+      - id: rerun
+        type: runtime.run
+        at:
+          mark: rerun
+      - id: check-rerun-0
+        type: expect.output
+        at:
+          afterAction: rerun
+        contains: monotonic True
+      - id: check-rerun-1
+        type: expect.output
+        at:
+          afterAction: rerun
+        contains: prefix True
+      - id: point-change
+        type: console.point
+        at:
+          mark: compare
+        target:
+          text: prefix True
+          occurrence: 1
+  - id: transfer
+    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
+    narration: ဖတ်တိုင်း အမှတ်ကိုးပဲ မြင်ရတယ်။ တကယ်က တစ်ဆယ့်နှစ်ရောက်ပြီ။ နောက်မဆုတ်တဲ့ကတိ ပျက်လား။ [[mark:pause]] တွက်ထားတဲ့အဖြေကို ချရေးပြီးမှ ဆက်ကြည့်ပါ။ [[mark:solution]] မပျက်ဘူး။ နောက်မဆုတ်တာက နောက်ဆုံးအထိ ရောက်တယ်လို့ မဆိုလိုဘူး။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 164-167
+        url: https://dataintensive.net/
+    actions:
+      - id: show-task
+        type: slide.show
+        at:
+          scene: start
+        slideId: task
+      - id: problem
+        type: slide.point
+        at:
+          mark: pause
+        target:
+          x: 0.12
+          y: 0.755
+      - id: hide-task
+        type: slide.close
+        at:
+          mark: solution
+      - id: answer
+        type: pdf.show
+        at:
+          mark: solution
+        page: 5
+  - id: recall
+    chapter: ပြန်မှတ်မယ်
+    narration: သင်ပုန်းပေါ်က အဆင့်တွေကို တစ်ခေါက် ပြန်လိုက်ကြည့်ပါ။ ဖတ်ချက်အချင်းချင်းနဲ့ အကြောင်းအကျိုး အစဉ်ကို သီးခြားစစ်ပါ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 164-167
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-answer
+        type: pdf.close
+        at:
+          scene: start
+      - id: show-takeaway
+        type: slide.show
+        at:
+          scene: start
+        slideId: takeaway
+      - id: point-rule
+        type: slide.point
+        at:
+          scene: start
+          offsetMs: 400
+        target:
+          x: 0.126
+          y: 0.797
+checks:
+  - type: timing.p95Ms
+    max: 300
