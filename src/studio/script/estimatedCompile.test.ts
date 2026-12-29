@@ -33,6 +33,12 @@ describe("estimated dialog lengths", () => {
 });
 
 describe("narrationOf", () => {
+  it("counts the expanded Burmese speech toward the VoxCPM2 limit while retaining display tokens", () => {
+    const burmese = narrationOf(fixtureWith("my-MM", "၁၃၈၅ ကျပ်။"));
+    expect(burmese.speechTexts[0]).toMatch(/^တထောင့်သုံးရာရှစ်ဆယ့်ငါး ကျပ်။/);
+    expect(burmese.dialogs[0].tokens[0]).toBe("၁၃၈၅");
+  });
+
   it("speaks each dialog with the lexicon of the script's locale", () => {
     // English gets the Pocket respellings; Burmese only its short list, which leaves HTML alone.
     const english = narrationOf(fixtureWith("en-US", "HTML first."));

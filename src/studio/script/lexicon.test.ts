@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { LEXICON_V1, narrationLexiconFor, spokenFormOf } from "./lexicon";
+import { LEXICON_V1, narrationLexiconFor, speechTextOf, spokenFormOf } from "./lexicon";
 
 describe("spokenFormOf", () => {
   it("replaces a listed term and keeps surrounding punctuation", () => {
@@ -45,6 +45,27 @@ describe("spokenFormOf", () => {
 });
 
 describe("narrationLexiconFor", () => {
+  it.each(["voxcpm2", "voxcpm2-local"] as const)(
+    "speaks Burmese amounts with %s alongside existing English respellings",
+    (provider) => {
+      const lexicon = narrationLexiconFor("my-MM", provider);
+      expect(speechTextOf(["p95၊", "1385", "နဲ့", "၂,၃၀၀,၀၀၀ကျပ်။", "4D"], lexicon)).toBe(
+        "p ninety-five၊ တထောင့်သုံးရာရှစ်ဆယ့်ငါး နဲ့ နှစ်ဆယ့်သုံးသိန်းကျပ်။ four D",
+      );
+    },
+  );
+
+  it("leaves numerals alone for other languages and other Burmese providers", () => {
+    for (const lexicon of [
+      narrationLexiconFor("en-US", "voxcpm2"),
+      narrationLexiconFor("ja-JP", "voxcpm2-local"),
+      narrationLexiconFor("my", "athanlab"),
+      narrationLexiconFor("my", "howard"),
+    ]) {
+      expect(speechTextOf(["1385", "၂၃၀၀၀၀၀"], lexicon)).toBe("1385 ၂၃၀၀၀၀၀");
+    }
+  });
+
   it("respells English narration and only the mispronounced terms in Burmese", () => {
     expect(narrationLexiconFor("en-US")).toBe(LEXICON_V1);
     const burmese = narrationLexiconFor("my-MM");

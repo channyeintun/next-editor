@@ -1,13 +1,28 @@
 // @vitest-environment node
-import { describe, expect, it } from "vite-plus/test";
+import { describe, expect, it, vi } from "vite-plus/test";
 import type { SavedCustomVoice } from "../studio/tts/customVoices";
 import { HOWARD_SERVER_NOT_REPORTED } from "../studio/tts/howard/server";
+import type { DialogSynthProvider } from "../studio/tts/synthProvider";
 import {
   ATHANLAB_SETUP_INITIAL,
   isProviderSeedable,
   resolveSegmentVoiceProfile,
+  synthesizeSegmentTake,
   type StudioTtsSetupState,
 } from "./segmentTts";
+
+const synthesize = vi.hoisted(() => vi.fn<DialogSynthProvider["synthesize"]>());
+vi.mock("../studio/tts/createProvider", () => ({
+  createDialogSynthProvider: () => ({
+    preload: async () => undefined,
+    synthesize,
+    prepareTake: (wav: Uint8Array) => wav,
+  }),
+}));
+vi.mock("./narrationSplice", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("./narrationSplice")>()),
+  decodeBlobToMono: async () => new Float32Array(24_000),
+}));
 
 function makeVoice(durationSec: number, extra: Partial<SavedCustomVoice> = {}): SavedCustomVoice {
   const sampleRate = 24_000;
@@ -35,6 +50,30 @@ function baseSetup(overrides: Partial<StudioTtsSetupState> = {}): StudioTtsSetup
 }
 
 describe("segmentTts", () => {
+  it.each([
+    ["voxcpm2", "my-MM", "တထောင့်သုံးရာရှစ်ဆယ့်ငါး"],
+    ["voxcpm2", "en-US", "1385"],
+    ["voxcpm2-local", "und", "တထောင့်သုံးရာရှစ်ဆယ့်ငါး"],
+    ["voxcpm2-local", "ja-JP", "1385"],
+  ] as const)(
+    "uses %s caption locale %s for speech and keeps the digits on screen",
+    async (provider, captionLanguage, expected) => {
+      synthesize.mockResolvedValueOnce({ wav: new Uint8Array(), hitFrameCap: false });
+      const setup = baseSetup({
+        provider,
+        captionLanguage,
+        burmeseVoxCpm2Enabled: true,
+        narratorVoice: makeVoice(8),
+        voxCpm2LocalServer: { reachable: true, modelId: "VoxCPM2-mps", reason: null },
+      });
+      const take = await synthesizeSegmentTake({ setup, text: "1385", seed: 42 });
+      const [spoken, display] = synthesize.mock.lastCall!;
+      expect(spoken.normalize("NFC")).toBe(expected.normalize("NFC"));
+      expect(display).toBe("1385");
+      expect(take.synthesizedText).toBe("1385");
+    },
+  );
+
   it("resolves built-in and cloned Pocket-TTS profiles", () => {
     const builtIn = resolveSegmentVoiceProfile(baseSetup({ provider: "pocket" }));
     expect(builtIn.ok).toBe(true);

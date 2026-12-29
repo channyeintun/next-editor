@@ -1,3 +1,4 @@
+import { isBurmeseLocale } from "../narrationLanguage";
 import type { StudioPlan, StudioSlide } from "../plan";
 import { compileLessonScript } from "./compile";
 import { splitIntoDialogs, type NarrationDialog } from "./dialogs";
@@ -29,7 +30,9 @@ export interface ScriptNarration {
 export function narrationOf(script: LessonScript): ScriptNarration {
   const extracted = extractScriptNarration(script);
   const dialogs = splitIntoDialogs(extracted);
-  const lexicon = narrationLexiconFor(script.lesson.locale);
+  // Offline Burmese checks use VoxCPM2's speaking rate and request limit.
+  const { locale } = script.lesson;
+  const lexicon = narrationLexiconFor(locale, isBurmeseLocale(locale) ? "voxcpm2" : undefined);
   const speechTexts = dialogs.map((dialog) => speechTextOf(dialog.tokens, lexicon));
   return { extracted, dialogs, lexicon, speechTexts };
 }

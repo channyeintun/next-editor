@@ -1,3 +1,5 @@
+import { foldMyanmarDigits, spellBurmeseNumbers } from "../burmeseNumbers";
+
 /**
  * Transcript comparison for Studio audio verification.
  *
@@ -21,7 +23,6 @@ const MIN_ALLOWED_EDITS = 4;
 /** Expected lengths at or above this fail automatically when the recognizer hears nothing. */
 const MIN_LENGTH_FOR_EMPTY_FAILURE = 4;
 
-const MYANMAR_DIGIT_RE = /[\u1040-\u1049]/g;
 const NON_WORD_RE = /[^\p{L}\p{M}\p{N}]/gu;
 
 export interface VerificationResult {
@@ -36,11 +37,7 @@ export interface VerificationResult {
 
 /** Normalize Burmese/English text for edit-distance comparison. */
 export function normalizeForComparison(text: string): string {
-  return text
-    .normalize("NFC")
-    .toLowerCase()
-    .replace(MYANMAR_DIGIT_RE, (digit) => String(digit.codePointAt(0)! - 0x1040))
-    .replace(NON_WORD_RE, "");
+  return foldMyanmarDigits(text.normalize("NFC").toLowerCase()).replace(NON_WORD_RE, "");
 }
 
 /** Levenshtein edit distance over Unicode code points. */
@@ -118,6 +115,15 @@ export function verifyTranscript(
   const primary = evaluateTranscript(expectedText, transcript);
   if (!alternateExpectedText || alternateExpectedText === expectedText) {
     return primary;
+  }
+  // Raj can hear “နှစ်ဆယ့်သုံးသိန်း” as “၂၃ သိန်း” while the caption says
+  // “2300000”. Only accept an exact match after spelling the digits out.
+  const expanded = spellBurmeseNumbers(transcript);
+  if (
+    expanded !== transcript &&
+    normalizeForComparison(expanded) === normalizeForComparison(expectedText)
+  ) {
+    return { ...primary, passed: true, cer: 0, editDistance: 0 };
   }
   const alternate = evaluateTranscript(alternateExpectedText, transcript);
   if (alternate.passed !== primary.passed) {

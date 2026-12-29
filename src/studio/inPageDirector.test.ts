@@ -463,6 +463,28 @@ describe("buildPlanFromScript narration", () => {
     );
   });
 
+  it("sends and caches the spoken Burmese number while captioning the original digits", async () => {
+    const script = loadPilot();
+    script.lesson.locale = "my";
+    script.scenes[0].narration = script.scenes[0].narration.replace("Go functions", "1385");
+    const voiceProfile = VOICE_PROFILES["modal-voxcpm2-burmese-v1"];
+    const { requests } = await narrationRequestsOf(script, { voiceProfile });
+    const { plan } = await buildPlanFromScript(script, { voiceProfile });
+
+    const { speechText, requestHash } = requests[0];
+    expect(speechText).toMatch(/^တထောင့်သုံးရာရှစ်ဆယ့်ငါး /);
+    expect(tts.synthesizeModalVoxCpm2Wav.mock.calls[0][1]).toBe(speechText);
+    expect(requestHash).toBe(
+      await ttsRequestHash({
+        profile: voiceProfile,
+        speechText,
+        lexiconVersion: LEXICON_V1.version,
+        seed: script.build.seed,
+      }),
+    );
+    expect(plan.narration.captions.cues[0].text).toMatch(/^1385 /);
+  });
+
   it("refuses to cache a take that fails validation, naming the dialog", async () => {
     tts.synthesizePocketDialog.mockResolvedValueOnce({
       wav: voicedWav(800, 48_000),

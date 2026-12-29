@@ -1,4 +1,5 @@
 import { isBurmeseLocale, type StudioNarrationProvider } from "../narrationLanguage";
+import { spellBurmeseNumbers } from "../tts/burmeseNumbers";
 
 /**
  * Versioned pronunciation lexicon (docs/agent-lesson-production.md §6):
@@ -12,6 +13,8 @@ export interface PronunciationLexicon {
   version: number;
   /** Case-sensitive display token (without surrounding punctuation) → spoken form. */
   entries: Record<string, string>;
+  /** Applied after named terms so the speech request and alignment use the same words. */
+  expandNumbers?: (token: string) => string;
 }
 
 /**
@@ -43,11 +46,12 @@ const TOKEN_CORE_PATTERN = /^([^A-Za-z0-9]*)([A-Za-z0-9][A-Za-z0-9._-]*)?([^A-Za
 /** Spoken form of one display token: lexicon applied to its core, punctuation kept. */
 export function spokenFormOf(token: string, lexicon: PronunciationLexicon): string {
   const match = TOKEN_CORE_PATTERN.exec(token);
-  if (!match) {
-    return token;
+  let spoken = token;
+  if (match) {
+    const [, prefix = "", core = "", suffix = ""] = match;
+    spoken = `${prefix}${replacementFor(core, lexicon)}${suffix}`;
   }
-  const [, prefix = "", core = "", suffix = ""] = match;
-  return `${prefix}${replacementFor(core, lexicon)}${suffix}`;
+  return lexicon.expandNumbers?.(spoken) ?? spoken;
 }
 
 function replacementFor(core: string, lexicon: PronunciationLexicon): string {
@@ -122,6 +126,11 @@ const BURMESE_RESPELLINGS: PronunciationLexicon = {
   },
 };
 
+const VOXCPM2_BURMESE: PronunciationLexicon = {
+  ...BURMESE_RESPELLINGS,
+  expandNumbers: spellBurmeseNumbers,
+};
+
 /** No-op lexicon for multilingual VoxCPM2 narration outside Burmese (speaks natural text as written). */
 export const IDENTITY_LEXICON: PronunciationLexicon = {
   version: 1,
@@ -138,9 +147,8 @@ export function narrationLexiconFor(
   locale: string,
   provider?: StudioNarrationProvider,
 ): PronunciationLexicon {
-  if (isBurmeseLocale(locale)) return BURMESE_RESPELLINGS;
-  if (isEnglishLocale(locale)) {
-    return provider === "voxcpm2" || provider === "voxcpm2-local" ? IDENTITY_LEXICON : LEXICON_V1;
-  }
+  const voxCpm2 = provider === "voxcpm2" || provider === "voxcpm2-local";
+  if (isBurmeseLocale(locale)) return voxCpm2 ? VOXCPM2_BURMESE : BURMESE_RESPELLINGS;
+  if (isEnglishLocale(locale)) return voxCpm2 ? IDENTITY_LEXICON : LEXICON_V1;
   return IDENTITY_LEXICON;
 }

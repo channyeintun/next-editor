@@ -31,6 +31,8 @@ Cloudflare Worker.
 
 The narrator recording and lesson text stay on your computer. The panel accepts
 only plain-HTTP loopback addresses (`127.0.0.1`, `localhost`, `[::1]`).
+Studio spells out [Burmese whole numbers](./modal-voxcpm2-burmese.md#burmese-numbers)
+before sending them to the local server and keeps the original digits in captions.
 
 ## Start it: one command
 

@@ -21,11 +21,10 @@ Two zero-billing alternatives use the exact same VoxCPM2 modes and take hashes:
    all are present.
 2. The user records or uploads 5–20 seconds of the narrator (and optionally
    saves or auto-transcribes its exact transcript with TinyASR or Raj for
-   Ultimate Cloning). Uncached dialogs pass through versioned TypeScript text
-   prep (`VOXCPM2_TEXT_PREP_VERSION = 1`, which neutralizes leading `(...)` so
-   spoken parentheses never hijack VoxCPM2's voice-control parser; Python keeps
-   `normalize=False` so `WeTextProcessing` never mangles Burmese). The Studio
-   Director sends up to 8 uncached dialogs per request to
+   Ultimate Cloning). The Director applies the pronunciation lexicon before
+   looking up a take. For uncached dialogs, TypeScript unwraps leading
+   parentheses so VoxCPM2 speaks the words inside them. The Studio Director
+   sends up to 8 uncached dialogs per request to
    `POST /api/studio/tts/voxcpm2/batch` (falling back to single-dialog
    `POST /api/studio/tts/voxcpm2` on `404` when an older Worker is deployed).
 3. The Worker rechecks the session and D1 flag, validates optional synthesis
@@ -42,6 +41,22 @@ Two zero-billing alternatives use the exact same VoxCPM2 modes and take hashes:
    `(seed + 1) & 0x7fffffff`), and returns 48 kHz PCM16 mono WAV audio.
 5. The browser keeps using the existing dialog cache, scheduler, stitcher,
    captions, and render pipeline.
+
+### Burmese numbers
+
+Write whole numbers with ASCII or Myanmar digits in Burmese narration. Studio
+and Narration Edit keep those digits in captions and spell them out for VoxCPM2
+across all cloning modes, including local synthesis and Colab exports.
+`1385` becomes `တထောင့်သုံးရာရှစ်ဆယ့်ငါး`. Exactly `1,000,000` is `တသန်း`.
+Above that, Studio counts whole သိန်း and reads any remainder, so `၂,၃၀၀,၀၀၀`
+becomes `နှစ်ဆယ့်သုံးသိန်း`. Decimals, zero-padded strings and identifiers
+such as `v1.2` retain their original spelling.
+
+No voice tag is needed. The [VoxCPM usage guide](https://voxcpm.readthedocs.io/en/latest/usage_guide.html)
+documents phoneme input for Chinese and English. The [built-in normalizer](https://github.com/OpenBMB/VoxCPM/blob/main/src/voxcpm/utils/text_normalize.py)
+chooses between those same two languages. We keep `normalize=False` and apply
+the [Burmese number rules](../src/studio/tts/burmeseNumbers.ts) to the speech
+text before hashing it. Only dialogs whose spoken text changes need new takes.
 
 ### Why a job, not one request
 
@@ -101,7 +116,7 @@ per-dialog TTS request hash:
 
 | Mode                                 | Voice design / conditioning                                                     | CFG   | Bad-case ratio                        | Cache compatibility                                  |
 | ------------------------------------ | ------------------------------------------------------------------------------- | ----- | ------------------------------------- | ---------------------------------------------------- |
-| `v1` (Classic Controllable, default) | `burmese-educator-v3` + `reference_wav_path`                                    | `2.0` | default (`6.0`)                       | Identical SHA-256 hashes to earlier Studio releases  |
+| `v1` (Classic Controllable, default) | `burmese-educator-v3` + `reference_wav_path`                                    | `2.0` | default (`6.0`)                       | Existing hashes for unchanged speech text            |
 | `v2` (Refined Controllable)          | Concise positive `burmese-educator-v4` + `reference_wav_path`                   | `2.4` | `2.5` + dynamic `max_len` for Burmese | Separate hash (new mode)                             |
 | `ultimate` (Ultimate Cloning)        | `reference_wav_path` + `prompt_wav_path` + exact `prompt_text` (no `(...)` tag) | `2.4` | `2.5` + dynamic `max_len` for Burmese | Separate hash (includes `referenceTranscriptSha256`) |
 

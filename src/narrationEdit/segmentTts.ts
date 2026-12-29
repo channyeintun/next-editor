@@ -235,16 +235,15 @@ export async function synthesizeSegmentTake({
     throw new Error(resolved.reason);
   }
 
-  const language = narrationLanguageOf(setup.provider);
-  const speechText = speechTextOf(
-    trimmed.split(/\s+/),
-    narrationLexiconFor(language, setup.provider),
-  );
   const multilingual = setup.provider === "voxcpm2" || setup.provider === "voxcpm2-local";
   const locale =
     multilingual && setup.captionLanguage && setup.captionLanguage !== "und"
       ? setup.captionLanguage
-      : language;
+      : narrationLanguageOf(setup.provider);
+  const speechText = speechTextOf(
+    trimmed.split(/\s+/),
+    narrationLexiconFor(locale, setup.provider),
+  );
   const audioVerifier = audioVerifierOf(setup.audioVerification, locale);
   const synthProvider = createDialogSynthProvider(resolved.profile, seed, onPhase, audioVerifier);
 

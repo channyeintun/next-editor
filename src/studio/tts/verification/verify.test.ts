@@ -26,6 +26,16 @@ describe("unicodeEditDistance", () => {
 });
 
 describe("verifyTranscript", () => {
+  it("recognizes the same amount transcribed as a count of သိန်း", () => {
+    const expected = "နှစ်ဆယ့်သုံးသိန်း";
+    expect(verifyTranscript(expected, "၂၃ သိန်း", "2300000")).toMatchObject({
+      passed: true,
+      cer: 0,
+      transcript: "၂၃ သိန်း",
+    });
+    expect(verifyTranscript(expected, "၃၂ သိန်း", "2300000").passed).toBe(false);
+  });
+
   it("passes faithful transcripts ignoring case, punctuation, spacing, and digit script", () => {
     const result = verifyTranscript("React 19 မှာ၊ state ၂ ခု ရှိပါတယ်။", "react ၁၉ မှာ state 2 ခုရှိပါတယ်");
     expect(result.passed).toBe(true);
