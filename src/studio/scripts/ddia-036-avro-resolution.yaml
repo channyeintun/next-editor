@@ -249,11 +249,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 176
-      - 180
+      - 144
+      - 147
 build:
   voiceProfile: pocket-alba-v1
   seed: 73036
@@ -313,6 +313,66 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 122 · Avro
+    narration: အပေါ်က Person နဲ့ အောက်က JSON ကို တွဲကြည့်ပါ။ နာမည်တူတဲ့ အကွက်သုံးခုကို ပုံစံနှစ်မျိုးနဲ့ ရေးထားတယ်။ အကြိုက်ဆုံးကိန်း မပေးထားနိုင်တာကို null နဲ့ long ထဲက တစ်ခုရွေးလို့ရအောင် ရေးထားပြီး အကွက်အမှတ် ထည့်မထားဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 4 · p. 122 · Avro
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.72
+        y: 0
+  - id: read-2
+    chapter: p. 123 · Figure 4-5
+    narration: ပုံမှာ စုစုပေါင်း သုံးဆယ့်နှစ်ဘိုက်ပဲ ရှိတယ်။ Martin ပြီးတဲ့ နောက်တစ်ကွက်က ကိန်းတန်ဖိုးကိုယ်တိုင် မဟုတ်သေးဘူး။ ဘယ်ဘက်က union branch မြားကို လိုက်ရင် တန်ဖိုးမရှိတဲ့ဘက်လား၊ ကိန်းပါတဲ့ဘက်လား ခွဲပေးတာ တွေ့မယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 4 · p. 123 · Figure 4-5
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 2.18
+        y: 0.089
+  - id: read-3
+    chapter: p. 124 · Figure 4-6
+    narration: ဘယ်ဘက်အပေါ်ဆုံး userName က ညာဘက် တတိယတန်းဆီ သွားတယ်။ အစဉ်မတူလည်း နာမည်တူလို့ တွဲနိုင်တယ်။ photoURL က ညာဘက်မှာ မလိုလို့ ကျော်မယ်။ ညာဘက်အပေါ်ဆုံး userID အတွက် ဘယ်ဘက်က မြားမလာလို့ ဖတ်သူဘက်မှာ ဖြည့်စရာတန်ဖိုး လိုမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 4 · p. 124 · Figure 4-6
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 2.35
+        y: 0.34
+  - id: read-4
+    chapter: p. 125 · aliases
+    narration: နာမည်ပြောင်းတဲ့ စာပိုဒ်ထဲက aliases ကို ကြည့်ပါ။ ဖတ်သူအသစ်က နာမည်ဟောင်းကိုပါ နာမည်ကွဲအဖြစ် မှတ်ထားလို့ အဟောင်းဖတ်နိုင်မယ်။ ဖတ်သူဟောင်းဘက်မှာ နာမည်အသစ် သိအောင် မထည့်ခဲ့လို့ လမ်းပြောင်းပြန်မှာ အလားတူ မရနိုင်ဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 4 · p. 125 · aliases
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.72
+        y: 0.127
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: ရေးသူရဲ့ schema ဆိုတာ အကွက်နာမည်၊ အစဉ်နဲ့ အမျိုးအစားသတ်မှတ်ချက်ပါ။ ဒီမှာ ခုနစ်က ခုံ၊ နှစ်ဆယ့်တစ်က ကားပါ။ [[mark:next]] ဖတ်သူရဲ့ schema မှာ ကားပြီးမှ ခုံလာတယ်။ နာမည်နဲ့ တိုက်ယူလို့ အစဉ်ပြောင်းလည်း ပြဿနာမရှိဘူး။ ဖတ်သူမလိုတဲ့အကွက်တွေ ကျော်နိုင်တယ်။ [[mark:last]] ဖတ်သူက အထပ်ပါ လိုချင်ရင်ရော။ ရေးသူမှာ မပါရင် ဖတ်သူသတ်မှတ်ထားတဲ့ မူလတန်ဖိုး တစ်ကို ဖြည့်ပေးတယ်။
@@ -320,8 +380,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 122-125
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -361,8 +421,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ရွေးစရာထဲက အဖြေ က ကို ကြည့်ပါ။ မူလရေးခဲ့တဲ့ ပုံစံအတိုင်း ဖြည်မှ ခုနစ်က ခုံဆိုတာ သိမယ်။ ဖတ်သူလိုချင်တဲ့ နာမည်နဲ့ တိုက်ကြည့်ပြီးမှ နေရာပြောင်းလို့ရတယ်။ [[mark:notes]] အကွက်တိုးရင် ဖတ်သူသစ်က ဖြည့်ရသလို အကွက်ဖြုတ်ရင် ဖတ်သူဟောင်းမှာ ဖြည့်ဖို့ တန်ဖိုးလိုတယ်။ တန်ဖိုးမရှိကြောင်း ဖော်ပြဖို့ null ပါတဲ့ union ကို သတ်မှတ်ရမယ်။ အကွက်လုံးဝမပါတာနဲ့ ပါပြီး တန်ဖိုးမရှိတာ ခွဲပါ။ ဖတ်သူသစ်မှာ နာမည်ဟောင်းကို နာမည်ကွဲအဖြစ် သတ်မှတ်ပေးနိုင်ပေမဲ့ ဖတ်သူဟောင်းက နာမည်သစ်ကို သိမှာ မဟုတ်ဘူး။ ရွေးစရာအမျိုးအစား တိုးတဲ့အခါလည်း အသစ်ကို အဟောင်းက ဖတ်မရနိုင်ဘူး။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 122-125
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: ဘိုက်ဖြည်တဲ့ အပိုင်းကို ကျော်ပြီး တန်ဖိုးစာရင်းနဲ့ စထားတယ်။ ဇစ်ဆိုတဲ့ လုပ်ဆောင်ချက်က ပထမနာမည်နဲ့ ပထမတန်ဖိုး၊ ဒုတိယနာမည်နဲ့ ဒုတိယတန်ဖိုးကို တွဲပေးမယ်။ ဖတ်မယ့်အခါ အဲဒီထဲက နာမည်နဲ့ ပြန်ယူပြီး အထပ်မပါရင် ဘာဖြည့်မလဲဆိုတာ နောက်ဆုံးစာကြောင်းမှာ ကြည့်ပါ။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 122-125
         url: https://dataintensive.net/
@@ -372,27 +439,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: ဘိုက်ဖြည်တဲ့ အပိုင်းကို ကျော်ပြီး တန်ဖိုးစာရင်းနဲ့ စထားတယ်။ ဇစ်ဆိုတဲ့ လုပ်ဆောင်ချက်က ပထမနာမည်နဲ့ ပထမတန်ဖိုး၊ ဒုတိယနာမည်နဲ့ ဒုတိယတန်ဖိုးကို တွဲပေးမယ်။ ဖတ်မယ့်အခါ အဲဒီထဲက နာမည်နဲ့ ပြန်ယူပြီး အထပ်မပါရင် ဘာဖြည့်မလဲဆိုတာ နောက်ဆုံးစာကြောင်းမှာ ကြည့်ပါ။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 122-125
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -479,15 +525,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အဆင့်သုံးခုကို ပြန်ကြည့်ရင်း ဒီအချက်ကို မှတ်ထားပါ။ ရေးသူအတိုင်း ဖြည်၊ ဖတ်သူအတွက် နာမည်နဲ့ ညှိပါ။
@@ -495,10 +532,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 122-125
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

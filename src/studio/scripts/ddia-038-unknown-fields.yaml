@@ -249,11 +249,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 186
-      - 190
+      - 150
+      - 153
 build:
   voiceProfile: pocket-alba-v1
   seed: 73038
@@ -313,6 +313,66 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 128 · Modes of Dataflow
+    narration: အောက်ဆုံးစာပိုဒ်မှာ တစ်နေရာကနေ တစ်နေရာကို ပို့တယ်ဆိုတဲ့စကားကို သတိထားပါ။ ဖိုင်ရေးတဲ့အခါလည်း မှတ်ဉာဏ်မမျှတဲ့ နောက်လုပ်ငန်းတစ်ခုက ပြန်ဖတ်မှာပါ။ ဒီတော့ ပို့သူနဲ့ လက်ခံသူ ဘယ်အချိန်မှာ ဆုံနိုင်မလဲ မေးကြည့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 4 · p. 128 · Modes of Dataflow
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 1
+  - id: read-2
+    chapter: p. 129 · Dataflow Through Databases
+    narration: အပေါ်က လမ်းသုံးမျိုးထဲ ပထမတစ်မျိုးကို အာရုံစိုက်ပါ။ ကိုယ့်ကုဒ်ရဲ့ နောက်ဗားရှင်းက ကိုယ်ရေးခဲ့တဲ့ စာကို ပြန်ဖတ်ရနိုင်တယ်။ တစ်ဖက်မှာလည်း စက်အားလုံး မပြောင်းရသေးချိန် အသစ်ရေးတာကို အဟောင်းက ဖတ်ပြီး ပြန်ရေးနိုင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 4 · p. 129 · Dataflow Through Databases
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0
+  - id: read-3
+    chapter: p. 130 · Figure 4-7
+    narration: ဘယ်ဘက်အောက်က Martin ရဲ့ မှတ်တမ်းမှာ photoURL ပါတယ်။ မြားအတိုင်း အပေါ်က class ကို တက်ကြည့်ရင် အဲဒီအကွက် မပါဘူး။ ကြိုက်တဲ့ကိန်းကို လေးဆယ့်နှစ် ပြောင်းပြီး အကုန်ပြန်ရေးတော့ ညာဘက်မှာ ဓာတ်ပုံလိပ်စာပါ ပျောက်သွားတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 4 · p. 130 · Figure 4-7
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 2.35
+        y: 0.06
+  - id: read-4
+    chapter: p. 131 · Archival storage
+    narration: အပေါ်ဆုံးစာပိုဒ်က အရန်မိတ္တူ ထုတ်ချိန်ကို ကြည့်ပါ။ မူရင်းထဲမှာ ပုံစံအစုံ ရောနေလည်း ကူးရင်းနဲ့ မိတ္တူဘက်မှာ တစ်ပုံစံတည်း ဖြစ်အောင် လုပ်နိုင်တယ်။ ကော်လံအနည်းငယ်ကိုပဲ ဖတ်ပြီး ပေါင်းမယ့်အလုပ်အတွက် Parquet ရွေးဖို့ အခွင့်ကောင်းပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 4 · p. 131 · Archival storage
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.68
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: ခုနစ်နဲ့ ဆောင်ပြီးဆိုတဲ့ နှစ်ချက်လုံးကို စက်အသစ်က ရေးတယ်။ အဲဒီတုန်းက အသုံးပြုသူက ငွေဆောင်ပြီးသားပါ။ [[mark:next]] စက်ဟောင်းက သိတဲ့ အကွက်ကိုပဲ ထုတ်ယူရင် ခုနစ်ပဲ ကျန်တယ်။ မျက်နှာပြင်မှာ ခုံကို မှန်အောင် ပြနိုင်တယ်။ [[mark:last]] ရှစ်လို့ ပြောင်းပြီး တစ်စောင်လုံး အစားထိုးတဲ့အချိန် အိတ်သယ်ခ မှတ်တမ်း ပျောက်သွားတယ်။ ဖတ်လို့ရကြောင်း စမ်းရုံနဲ့ မဖမ်းမိဘူး။
@@ -320,8 +380,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 128-131
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -361,8 +421,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ဒီတော့ အဖြေ က ပါ။ ခုံနံပါတ်တစ်ခုပဲ ပြင်ခိုင်းပါ။ စက်ဟောင်းမှာ သိတဲ့အချက်နဲ့ လက်မှတ်တစ်စောင်လုံး ပြန်ဆောက်ရင် အိတ်သယ်ခ ဆောင်ပြီးကြောင်း ပျောက်သွားမယ်။ [[mark:notes]] အရင်ကရေးထားတဲ့ ဒေတာဟာ ကုဒ်လဲလိုက်တာနဲ့ အလိုက်သင့် ပြောင်းမသွားဘူး။ အားလုံးချက်ချင်း ပြန်ရေးရင် ကုန်ကျစရိတ်များလို့ အချို့စနစ်တွေက ကော်လံတိုးတဲ့အခါ ဖတ်ချိန်မှပဲ မူလတန်ဖိုး ဖြည့်တယ်။ ပြန်မပြင်တော့မယ့် မိတ္တူ ထုတ်တဲ့အခါတော့ တစ်ပုံစံတည်း ပြန်ရေးလို့ကောင်းတယ်။ မှတ်တမ်းလိုက် သိမ်းဖို့ Avro ဖိုင်၊ ကော်လံနည်းနည်းပဲ ဖတ်ပြီး စုစုပေါင်းတွက်ဖို့ Parquet ဖိုင်ကို စဉ်းစားပါ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 128-131
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: အပေါ်ဆုံးနှစ်ကြောင်းမှာ မူလစာရင်းနဲ့ ဖုန်းက ပြင်ချင်တဲ့အချက်ကို ခွဲထားတယ်။ ဒေတာဘေ့စ်အစား ရေးပြီးကျန်တဲ့ စာရင်းတစ်ခုတည်း ထားပြီး ခုံနဲ့ ငွေဆောင်ထားသလားဆိုတဲ့ နှစ်ချက်လုံး ပြန်မေးမယ်။ ကြားမှာ တခြားလူ ဝင်မပြင်သေးဘူးလို့ ယူထားတယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 128-131
         url: https://dataintensive.net/
@@ -372,27 +439,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: အပေါ်ဆုံးနှစ်ကြောင်းမှာ မူလစာရင်းနဲ့ ဖုန်းက ပြင်ချင်တဲ့အချက်ကို ခွဲထားတယ်။ ဒေတာဘေ့စ်အစား ရေးပြီးကျန်တဲ့ စာရင်းတစ်ခုတည်း ထားပြီး ခုံနဲ့ ငွေဆောင်ထားသလားဆိုတဲ့ နှစ်ချက်လုံး ပြန်မေးမယ်။ ကြားမှာ တခြားလူ ဝင်မပြင်သေးဘူးလို့ ယူထားတယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 128-131
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -481,15 +527,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: သင်ပုန်းပေါ်က အဆင့်တွေကို တစ်ခေါက် ပြန်လိုက်ကြည့်ပါ။ ဖတ်ပြီး ပြန်ရေးတဲ့အထိ မသိတဲ့အကွက်ကို ထိန်းပါ။
@@ -497,10 +534,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 128-131
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

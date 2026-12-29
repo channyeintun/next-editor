@@ -252,11 +252,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 251
-      - 255
+      - 199
+      - 203
 build:
   voiceProfile: pocket-alba-v1
   seed: 73051
@@ -316,6 +316,80 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 177 · Leaderless Replication
+    narration: အောက်တစ်ဝက်မှာ ပို့သူကိုယ်တိုင် စက်အများဆီ တိုက်ရိုက်ရေးတာနဲ့ ကြားခံ coordinator က ကိုယ်စားပို့တာကို ခွဲပြထားတယ်။ ဒီကြားခံက ခေါင်းဆောင်လို စက်အားလုံး ဘယ်အစဉ်နဲ့ ရေးရမလဲ သတ်မှတ်ပေးတာ မဟုတ်ဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 177 · Leaderless Replication
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 0.369
+  - id: read-2
+    chapter: p. 178 · Figure 5-10
+    narration: ပုံမှာ တတိယစက်က လိုင်းပြတ်တုန်း ဓာတ်ပုံအသစ် ရေးလိုက်တယ်။ ညာဘက်မှာ ပြန်ဖတ်တော့ တတိယစက်က ဗားရှင်းခြောက်၊ ကျန်နှစ်စက်က ခုနစ် ပြန်ပေးတယ်။ နောက်ဆုံး အပေါ်တက်တဲ့ မြားက ခုနစ်ကို တတိယစက်ဆီပါ ပြန်ဖြည့်ပေးတာပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 178 · Figure 5-10
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 2.35
+        y: 0.358
+  - id: read-3
+    chapter: p. 179 · Anti-entropy process
+    narration: အပေါ်က နည်းနှစ်ခုကို လူမကြည့်တာကြာတဲ့ ဓာတ်ပုံတစ်ပုံနဲ့ စဉ်းစားပါ။ လူလာဖတ်မှ ပြင်တဲ့နည်းဆို အဲဒီပုံဟာ မိတ္တူတစ်လုံးမှာ အမြဲနောက်ကျနေနိုင်တယ်။ နောက်ကွယ်မှာ စက်ချင်း တိုက်စစ်တဲ့နည်းဆို ဖတ်သူမရှိလည်း ပျောက်နေတဲ့ ပုံကို ကူးဖြည့်လို့ရတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 179 · Anti-entropy process
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0.144
+  - id: read-4
+    chapter: p. 180 · Figure 5-11
+    narration: အောက်ဆုံးပုံမှာ အပေါ်က မြားတွေက စက်တစ်၊ နှစ်၊ သုံးမှာ ရေးနိုင်ခဲ့တယ်။ အောက်က မြားတွေက သုံး၊ လေး၊ ငါးဆီက ဖတ်နိုင်တယ်။ အစက်ပြတ်ဘောင်နှစ်ခု ထပ်နေတဲ့ တတိယစက်မှာ နှစ်ဖက်ဆုံတာ တွေ့ရမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 180 · Figure 5-11
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 2.35
+        y: 0.877
+  - id: read-5
+    chapter: p. 181 · Limitations of Quorum Consistency
+    narration: ဒုတိယစာပိုဒ်မှာ ဖတ်သူနဲ့ ရေးသူဆုံဖို့ နှစ်ဖက်စလုံး အများစုဖြစ်စရာ မလိုကြောင်း သတိပြုပါ။ အောက်ဆုံးအချက်မှာတော့ အပြိုင်ရေးရင် ဘယ်ဟာ အသစ်လဲ ပြဿနာကျန်တယ်။ နာရီလွဲနေရင် အချိန်အကြီးဆုံးကို ရွေးတာက တကယ့်ပြင်ချက်ကို ပယ်မိနိုင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 181 · Limitations of Quorum Consistency
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.68
+        y: 0.085
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: ခေါင်းဆောင်မထားဘဲ သုံးလုံးစလုံးဆီ ပြိုင်ရေးတယ်။ အေနဲ့ ဘီက ခုနစ်ရပြီဆိုတော့ နှစ်လုံးရဲ့ အဖြေနဲ့ အတည်ပြုတယ်။ ကြားခံစက်ရှိလည်း သူက အစဉ်သတ်မှတ်ပေးဖို့ မလိုဘူး။ [[mark:next]] ဘီက ခုနစ်၊ စီက ခြောက်ပြန်ဖြေတယ်။ ဒီမှာ ခုနစ်က ခြောက်ကို ပြင်ထားတဲ့အသစ် ဆိုတာ သိလို့ ခုနစ်ကို ယူတယ်။ [[mark:last]] စီဆီ ခုနစ်ကို ပြန်ရေးပေးတာ read repair ပါ။ မေးသူမရှိတဲ့ မှတ်တမ်းတွေပါ ပြန်ကောင်းဖို့ နောက်ကွယ်က ပုံမှန်တိုက်စစ်ပြီး ဖြည့်တဲ့ anti entropy နည်းလည်း လိုနိုင်တယ်။
@@ -323,8 +397,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 177-181
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -364,8 +438,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ရွေးစရာထဲက အဖြေ က ကို ကြည့်ပါ။ အဟောင်းပဲရှိတာ တစ်စက်ထက် မပိုနိုင်ဘူး။ သတ်မှတ်ထားတဲ့ သုံးစက်ထဲကပဲ မတူတဲ့ နှစ်စက်ကို ဖတ်ရင် အသစ်ရသူ တစ်စက်တော့ ပါမယ်။ ကြားမှာ အပျောက်အရှနဲ့ အပြိုင်ပြင်တာ မရှိသေးဘူးလို့ ယူထားတယ်။ [[mark:notes]] အောင်မြင်ဖို့ စောင့်ရမယ့် အနည်းဆုံးအရေအတွက်ကို quorum လို့ ခေါ်တယ်။ ဖတ်ရေနဲ့ ရေးရေ ပေါင်းလဒ်က အဲဒီတန်ဖိုးကို ထားတဲ့ မိတ္တူအရေအတွက်ထက် ကြီးမှ နှစ်ဖွဲ့ မဖြစ်မနေ ဆုံမယ်။ အမြဲနှစ်ဖက်လုံး အများစုဖြစ်စရာ မလိုဘူး။ သုံးလုံးလုံး ရေးပြီးမှ တစ်လုံးဖတ်ရင်လည်း ဆုံတယ်။ ဒါပေမဲ့ တစ်လုံးမဖြေရင် ရေးမရတော့ဘူး။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 177-181
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: ကျပန်းမေးမယ့်အစား ဖြစ်နိုင်တဲ့ ဖတ်သူအဖွဲ့တွေကို တစ်ဖွဲ့မကျန် ထုတ်မယ်။ အောင်မြင်စွာ ရေးထားတဲ့သူနဲ့ လုံးဝမဆုံတဲ့ အဖွဲ့ကိုပဲ ရွေးပြီး ရေတွက်မယ်။ ဒေတာအဟောင်းအသစ် ခွဲတာကို ခဏချန်ပြီး အဖွဲ့ဆုံမဆုံကိုပဲ စစ်ထားတယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 177-181
         url: https://dataintensive.net/
@@ -375,27 +456,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: ကျပန်းမေးမယ့်အစား ဖြစ်နိုင်တဲ့ ဖတ်သူအဖွဲ့တွေကို တစ်ဖွဲ့မကျန် ထုတ်မယ်။ အောင်မြင်စွာ ရေးထားတဲ့သူနဲ့ လုံးဝမဆုံတဲ့ အဖွဲ့ကိုပဲ ရွေးပြီး ရေတွက်မယ်။ ဒေတာအဟောင်းအသစ် ခွဲတာကို ခဏချန်ပြီး အဖွဲ့ဆုံမဆုံကိုပဲ စစ်ထားတယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 177-181
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -486,15 +546,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အဆင့်သုံးခုကို ပြန်ကြည့်ရင်း ဒီအချက်ကို မှတ်ထားပါ။ တူတဲ့အဖွဲ့ထဲမှာ ဖတ်ရေနဲ့ ရေးရေပေါင်းက စုစုပေါင်းထက် ကျော်ပါစေ။
@@ -502,10 +553,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 177-181
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

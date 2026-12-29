@@ -253,11 +253,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 341
-      - 345
+      - 268
+      - 272
 build:
   voiceProfile: pocket-alba-v1
   seed: 73069
@@ -317,6 +317,80 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 246 · Write Skew and Phantoms
+    narration: အောက်ဆုံးက ဆေးရုံဥပမာကို ဖတ်ပါ။ အနည်းဆုံး ဆရာဝန်တစ်ယောက် တာဝန်ကျရမယ်ဆိုတာ တစ်ယောက်ချင်းအတွက် စည်းကမ်းလား၊ တစ်ချိန်တည်း တာဝန်ကျသူ အားလုံးအတွက်လား ခွဲကြည့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 246 · Write Skew and Phantoms
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 1
+  - id: read-2
+    chapter: p. 247 · Figure 7-8
+    narration: အလယ်ဇယားမှာ Carol က အစကတည်းက တာဝန်မကျဘူး။ Alice နဲ့ Bob က တစ်ဖက်စီက ရေတွက်တော့ နှစ်လို့ ရကြတယ်။ တစ်ယောက်တစ်တန်းစီ ပြင်ပြီး အောက်ဇယားကို ရောက်တော့ အားလုံး နားနေပြီ။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 247 · Figure 7-8
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 2.08
+        y: 0.348
+  - id: read-3
+    chapter: p. 248 · FOR UPDATE
+    narration: အောက်က ဆရာဝန်စာရင်းမှာ ပထမရှာတာက အလှည့်တစ်ခုလုံး၊ နောက်ပြင်တာက Alice တစ်ယောက်တည်းပါ။ ဘာလို့ Alice ရဲ့ အတန်းတစ်ခုတည်းကို သော့မခတ်တာလဲ။ သူနားလို့ရဖို့ တခြားဆရာဝန် ကျန်နေမှ ဖြစ်မှာမို့ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 248 · FOR UPDATE
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.72
+        y: 1
+  - id: read-4
+    chapter: p. 249 · Multiplayer game
+    narration: စာမျက်နှာအောက်က ဂိမ်းကို ပြန်ကြည့်ပါ။ တစ်ရုပ်ကို နှစ်ယောက် မရွှေ့အောင် သော့ခတ်ထားပြီးပြီ။ ရုပ်နှစ်ရုပ်ကို တစ်ကွက်တည်းဆီ ပြိုင်ရွှေ့ရင်တော့ ရုပ်နံပါတ်တွေ မတူလို့ အဲဒီသော့က မတားပေးနိုင်ဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 249 · Multiplayer game
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.68
+        y: 1
+  - id: read-5
+    chapter: p. 250 · Preventing double-spending
+    narration: ငွေသုံးတဲ့ ဥပမာမှာ တစ်ယောက်စီက ကိုယ့်အသုံးစာရင်းကို အရင်ထည့်ပြီးမှ လက်ကျန် စစ်တယ်။ တခြားလူရဲ့ စာကြောင်းသစ်ကို မမြင်ရင် နှစ်ဖက်စလုံး လက်ကျန်ရှိတယ်လို့ ယူဆပေမဲ့ ပေါင်းလိုက်ချိန် အနုတ် ဖြစ်နိုင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 250 · Preventing double-spending
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.68
+        y: 0.118
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: အေက ဘီရှိတယ်လို့ ဖတ်တယ်။ အေရဲ့အတန်းမှာပဲ နားမယ်လို့ မှတ်တယ်။ [[mark:next]] ဘီကလည်း အရင်ပုံရိပ်မှာ အေရဲ့ နားခွင့် မမြင်သေးဘူး။ ဘီရဲ့အတန်းကိုပဲ ပြင်တယ်။ [[mark:last]] အတန်းတစ်ခုချင်းမှာ ပြဿနာမရှိပေမဲ့ စည်းကမ်းပျက်သွားတယ်။ အစဉ်လိုက် လုပ်ကြည့်ရင် ဘယ်သူ အရင်နားနား နောက်လူ နားလို့မရဘူး။
@@ -324,8 +398,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 246-250
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -365,8 +439,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ရွေးစရာထဲက အဖြေ ခ ကို ကြည့်ပါ။ နှစ်ယောက်လုံး နားသွားနိုင်တယ်။ အတန်းတူကို လုရေးတာ မရှိဘူး။ တစ်ယောက်ရဲ့ ဆုံးဖြတ်ချက် အခြေခံကို တစ်ယောက်က ပြောင်းလိုက်တာကို write skew လို့ ခေါ်တယ်။ [[mark:notes]] ဆုံးဖြတ်ချက်မှာ ပါဝင်တဲ့ နှစ်တန်းစလုံးကို သော့ယူဖတ်ပြီး နောက်လူက အသစ်ပြန်စစ်ရအောင် လုပ်နိုင်တယ်။ ဒါမှမဟုတ် အစဉ်လိုက်လုပ်သလို အဖြေမှန်စေတဲ့ serializable အဆင့်ကို သုံးပါ။ တစ်တန်းချင်းစစ်တဲ့ စည်းကမ်းနဲ့တော့ အနည်းဆုံးတစ်ယောက် ကျန်ဖို့ မစစ်နိုင်ဘူး။ ထုတ်ယူငွေ တစ်ကြောင်းစီ ထပ်ထည့်ပြီး လက်ကျန်တွက်တဲ့ စနစ်မှာလည်း နှစ်ယောက်ပေါင်း ထုတ်တာက လက်ကျန် ကျော်သွားနိုင်တယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 246-250
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: တာဝန်ကျသူတွေကို အစုတစ်စုနဲ့ ကိုယ်စားပြုပြီး အစက အစုကို သီးခြားကူးထားမယ်။ တစ်ယောက်စီ နားခွင့်တောင်းတိုင်း ဆုံးဖြတ်ဖို့ ကြည့်တဲ့စာရင်းနဲ့ တကယ် နုတ်မယ့်စာရင်းကို ခွဲကြည့်ပါ။ တပြိုင်နက် ဖတ်တာကို မူဟောင်းတစ်ခုတည်း ပြန်သုံးပြီး ပုံဖော်ထားတယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 246-250
         url: https://dataintensive.net/
@@ -376,27 +457,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: တာဝန်ကျသူတွေကို အစုတစ်စုနဲ့ ကိုယ်စားပြုပြီး အစက အစုကို သီးခြားကူးထားမယ်။ တစ်ယောက်စီ နားခွင့်တောင်းတိုင်း ဆုံးဖြတ်ဖို့ ကြည့်တဲ့စာရင်းနဲ့ တကယ် နုတ်မယ့်စာရင်းကို ခွဲကြည့်ပါ။ တပြိုင်နက် ဖတ်တာကို မူဟောင်းတစ်ခုတည်း ပြန်သုံးပြီး ပုံဖော်ထားတယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 246-250
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -483,15 +543,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အဆင့်သုံးခုကို ပြန်ကြည့်ရင်း ဒီအချက်ကို မှတ်ထားပါ။ ကိုယ်ရေးတဲ့အတန်း အပြင် ကိုယ်ယုံထားတဲ့ အတန်းတွေပါ ကြည့်ပါ။
@@ -499,10 +550,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 246-250
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

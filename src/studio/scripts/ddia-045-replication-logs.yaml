@@ -250,11 +250,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 221
-      - 225
+      - 180
+      - 183
 build:
   voiceProfile: pocket-alba-v1
   seed: 73045
@@ -314,6 +314,66 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 158 · Statement-based replication
+    narration: အောက်ဆုံးခေါင်းစဉ်မှာ တစ်ကြောင်းချင်း ကူးပေးမယ့်အရာကို ကြည့်ပါ။ ဇယားထဲ ဘယ်လိုပြောင်းသွားတယ်ဆိုတာထက် မူလလုပ်ခိုင်းတဲ့ SQL အမိန့်ကို ပို့တာပါ။ နောက်လိုက်မှာ ထပ်လုပ်တဲ့အခါ ရလဒ်တူဖို့ ဘာတွေ လိုမလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 158 · Statement-based replication
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 1
+  - id: read-2
+    chapter: p. 159 · Write-ahead log
+    narration: အပေါ်က NOW နဲ့ RAND ဥပမာတွေမှာ နောက်လိုက်က ပြန်တွက်ရင် တူဖို့ မသေချာဘူး။ အောက်တစ်ဝက်က နည်းမှာတော့ hard drive ပေါ်က အချက်အလက်ကို ပြင်မီ ရေးထားတဲ့ မှတ်တမ်းကို နောက်လိုက်ဆီပါ ပို့တယ်။ ပျက်ပြီးပြန်ထူရာမှာ သုံးတဲ့စာရင်းကို နှစ်ခါ အသုံးချတာပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 159 · Write-ahead log
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 1
+  - id: read-3
+    chapter: p. 160 · Logical (row-based) log replication
+    narration: အလယ်က အချက်သုံးခုမှာ အသစ်ထည့်ရင် အတန်းရဲ့ တန်ဖိုးတွေ ပေးရပေမဲ့ ဖျက်တဲ့အခါ ဘာပဲ လိုသလဲ ကြည့်ပါ။ အတန်းတစ်ခုကို အတိအကျ ရှာနိုင်တဲ့ မူလအမှတ်ဆိုရင် လုံလောက်တယ်။ ဖိုင်ထဲ သိမ်းထားပုံနဲ့ မချည်ထားလို့ တခြားစနစ်က ဖတ်ရလည်း ပိုလွယ်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 160 · Logical (row-based) log replication
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0.51
+  - id: read-4
+    chapter: p. 161 · Trigger-based replication
+    narration: အပေါ်ပိုင်းမှာ trigger က အပြောင်းအလဲကို သီးခြားဇယားထဲ မှတ်ပြီး ပြင်ပလုပ်ငန်းက လာဖတ်တာ တွေ့ရမယ်။ အားလုံးကူးစရာမလိုရင် ဒီအဆင့်မှာ ကိုယ်လိုတာ ရွေးထုတ်နိုင်တယ်။ ပြင်လိုက်တိုင်း ကုဒ်ထပ်လည်ရတဲ့ ကုန်ကျစရိတ်ကိုပါ ထည့်တွက်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 161 · Trigger-based replication
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.68
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: အမိန့်ပို့တာက တစ်ကြောင်းတည်းနဲ့ အတန်းထောင်ချီ ပြင်နိုင်လို့ တိုတယ်။ အလိုအလျောက် နံပါတ်တပ်ရင် စက်တိုင်းမှာ အစဉ်တူ လုပ်ဖို့လိုတယ်။ [[mark:next]] disk ပေါ် အကွက်ဘယ်နေရာက ဘိုက်တွေ ပြောင်းသလဲဆိုတဲ့ ကြိုရေးမှတ်တမ်းကို ကူးရင် တည်ဆောက်ပုံပါ တူနိုင်တယ်။ disk ပုံစံမတူတဲ့ ဗားရှင်းကို ပြောင်းရခက်တယ်။ [[mark:last]] အတန်းလိုက် မှတ်တမ်းမှာ အသစ်ဆို တန်ဖိုးတွေ၊ ဖျက်ရင် ရှာဖို့အမှတ်၊ ပြင်ရင် အမှတ်နဲ့ တန်ဖိုးသစ် ပို့တယ်။ အုပ်စုလိုက် ပြင်ရင် ပြီးဆုံးကြောင်းပါ မှတ်တယ်။
@@ -321,8 +381,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 158-161
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -362,8 +422,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ရွေးစရာထဲက အဖြေ က ကို ကြည့်ပါ။ ခေါင်းဆောင်က ရွေးပြီးသားအချိန် ပို့ပါ။ နာရီနဲ့ ကျပန်းတန်ဖိုးလို ထပ်လုပ်တိုင်း အဖြေကွာနိုင်တဲ့ အမိန့်တွေကို တစ်စက်စီမှာ ထပ်လုပ်ရင် မိတ္တူတွေ မတူနိုင်ဘူး။ [[mark:notes]] အတန်းလိုက် ပြောင်းလဲမှုကို အခြားစနစ်က ဖတ်ပြီး ရှာဖွေရေးအညွှန်း တည်ဆောက်နိုင်တယ်။ ဒါကို change data capture လို့ ခေါ်တယ်။ စာရင်းတစ်စိတ်ပဲ ထုတ်ချင်ရင် ပြင်တဲ့အခါ အလိုအလျောက်အလုပ်လုပ်တဲ့ trigger နဲ့ သီးခြားဇယားထဲ မှတ်ပြီး တစ်ဆင့်ပို့လို့လည်း ရတယ်။ လိုသလို ရွေးနိုင်ပေမဲ့ ရေးတိုင်း အလုပ်ပိုလာပြီး ထပ်ခါထပ်ခါ လည်သွားတာမျိုး စမ်းစစ်ရတယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 158-161
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: ခေါင်းဆောင်မှာ မှတ်တဲ့အချိန်နဲ့ နောက်လိုက်ဆီ ရောက်တဲ့အချိန်ကို သီးခြားပေးထားတယ်။ အချိန်ကြည့်တဲ့ အမိန့်က ရောက်ရောက်ချင်း လည်တယ်လို့ယူပြီး ရေးသွားမယ့်တန်ဖိုးကို ရွေးတယ်။ ဒီမှာ နှစ်စက်ရဲ့ နာရီချင်း တူနေတယ်လို့ ယူထားတယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 158-161
         url: https://dataintensive.net/
@@ -373,27 +440,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: ခေါင်းဆောင်မှာ မှတ်တဲ့အချိန်နဲ့ နောက်လိုက်ဆီ ရောက်တဲ့အချိန်ကို သီးခြားပေးထားတယ်။ အချိန်ကြည့်တဲ့ အမိန့်က ရောက်ရောက်ချင်း လည်တယ်လို့ယူပြီး ရေးသွားမယ့်တန်ဖိုးကို ရွေးတယ်။ ဒီမှာ နှစ်စက်ရဲ့ နာရီချင်း တူနေတယ်လို့ ယူထားတယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 158-161
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -480,15 +526,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အဆင့်သုံးခုကို ပြန်ကြည့်ရင်း ဒီအချက်ကို မှတ်ထားပါ။ ထပ်လုပ်ရင် ပြောင်းနိုင်သလား စစ်ပြီး ကူးပါ။
@@ -496,10 +533,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 158-161
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

@@ -249,11 +249,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 636
-      - 640
+      - 515
+      - 516
 build:
   voiceProfile: pocket-alba-v1
   seed: 73128
@@ -313,6 +313,38 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 493 · The limits of total ordering
+    narration: အပေါ်က ပထမသုံးချက်ကို ကြည့်ပါ။ စက်တစ်လုံး မနိုင်လို့ အပိုင်းခွဲတာ၊ ဒေသမတူလို့ ခေါင်းဆောင် သီးခြားထားတာ၊ ဝန်ဆောင်မှုတစ်ခုစီ သီးခြားသိမ်းတာ တွေ့မယ်။ အကြောင်းရင်းမတူပေမယ့် အားလုံးအတွက် အစဉ်တစ်ခုတည်း ဘယ်က ရမလဲဆိုတဲ့ ပြဿနာ တူတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 12 · p. 493 · The limits of total ordering
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 0
+  - id: read-2
+    chapter: p. 494 · causal dependencies
+    narration: ထိပ်က မိတ်ဆွေစာရင်းက ဖယ်ပြီးမှ စာပို့တဲ့ ဥပမာကို ကြည့်ပါ။ ဖယ်တဲ့စာ နောက်ကျရင် မမြင်သင့်တဲ့သူဆီ အကြောင်းကြားစာ ရောက်သွားနိုင်တယ်။ အောက်က အကြံတစ်ခုက စာပို့သူ မြင်ခဲ့တဲ့ အခြေအနေကို နံပါတ်ပေးပြီး နောက်လုပ်ရပ်မှာ ပြန်ညွှန်းဖို့ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 12 · p. 494 · causal dependencies
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.72
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: ပို့ပေးမယ့်စက်မှာ မူလေးပဲ ရှိတယ်။ သုံးယောက်စလုံး အဖွဲ့ဝင်အဖြစ် မြင်နေတုန်းပါ။ [[mark:next]] စာမှာ ပို့သူ မြင်ပြီးသား အဖွဲ့စာရင်းမူ ငါးကို ညွှန်းထားတယ်။ စက်က မူလေးမှာပဲ ရှိလို့ ခဏထိန်းထားတယ်။ [[mark:last]] မူငါးမှာ ဘီ မပါတော့ဘူး။ အခုမှ အခွင့်ရှိတဲ့ အေ၊ စီကို ပို့မယ်။ ဒီနမူနာမှာ အဖွဲ့တစ်ခုအတွက် မူတစ်ခုချင်း အစဉ်ရှိတယ်လို့ ယူထားပါတယ်။
@@ -320,8 +352,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 493-494
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -361,8 +393,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ဒီတော့ အဖြေ က ပါ။ စာပို့ဖို့ ဆုံးဖြတ်ချိန်မှာ ဖယ်ပြီးသားဖြစ်နေတာကြောင့် အဲဒီအပြောင်းအလဲ ပြီးမှ စာပို့ရမယ်။ အကြောင်းအကျိုး ဆက်နွှယ်တဲ့ အစဉ်ကို လမ်းကြောင်းနှစ်ခုကြားပါ သယ်သွားဖို့ လိုတယ်။ [[mark:notes]] ဖြစ်ရပ်အားလုံးကို ခေါင်းဆောင်တစ်ခုဆီ ပို့ပြီး အစဉ်ပေးနိုင်ပေမယ့် စက်တစ်လုံး မနိုင်တာ၊ ဒေသဝေးတာ၊ စနစ်သီးခြားဖြစ်တာ ရှိတယ်။ တစ်ပိုင်းစီရဲ့ နံပါတ်ကို ယှဉ်ရုံ မလုံလောက်ဘူး။ ယုတ္တိနာရီနဲ့ အစဉ်စီလို့ရတာတောင် မရောက်သေးတဲ့ အရင်စာ ရှိမရှိ သိဖို့ အချက်ထပ်လိုတယ်။ စာရင်းချင်း နောက်မှ ပြန်ညှိလို့ရပေမယ့် ပို့ပြီးသား အကြောင်းကြားစာကို လက်ခံသူ မမြင်ခဲ့အောင် ပြန်လုပ်လို့မရပါဘူး။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 493-494
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: အဖွဲ့ဝင်စာရင်းကို မူအလိုက် သိမ်းထားတယ်။ ကိုယ့်စက်မှာ ဘယ်မူအထိ ရှိသလဲဆိုတာ စာပို့ဖို့ အနည်းဆုံးလိုတဲ့ မူနဲ့ ယှဉ်မယ်။ အဖွဲ့တစ်ခုရဲ့ မူတွေ အစဉ်မပြတ် ရလာတယ်လို့ ယူထားပါတယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 493-494
         url: https://dataintensive.net/
@@ -372,27 +411,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: အဖွဲ့ဝင်စာရင်းကို မူအလိုက် သိမ်းထားတယ်။ ကိုယ့်စက်မှာ ဘယ်မူအထိ ရှိသလဲဆိုတာ စာပို့ဖို့ အနည်းဆုံးလိုတဲ့ မူနဲ့ ယှဉ်မယ်။ အဖွဲ့တစ်ခုရဲ့ မူတွေ အစဉ်မပြတ် ရလာတယ်လို့ ယူထားပါတယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 493-494
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -479,15 +497,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: သင်ပုန်းပေါ်က အဆင့်တွေကို တစ်ခေါက် ပြန်လိုက်ကြည့်ပါ။ အပြင်ကို တစ်ခါပို့ပြီး ပြန်ယူမရတဲ့အခါ ရှေ့က ဘာပြီးထားရမလဲ အရင်စစ်ပါ။
@@ -495,10 +504,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 493-494
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

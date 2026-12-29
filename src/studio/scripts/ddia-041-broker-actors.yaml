@@ -252,11 +252,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 201
-      - 205
+      - 158
+      - 162
 build:
   voiceProfile: pocket-alba-v1
   seed: 73041
@@ -319,6 +319,80 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 136 · Message-Passing Dataflow
+    narration: အောက်ဆုံးခေါင်းစဉ်ရောက်ရင် အပေါ်မှာ လေ့လာခဲ့တဲ့ တောင်းပြီး အဖြေစောင့်တဲ့ပုံကို ပြန်စဉ်းစားပါ။ ဖုန်းစာပို့ဖို့ သတင်းတစ်ခု အပ်လိုက်တဲ့အခါ တကယ်ပို့ပြီးကြောင်း အဖြေကို အရောင်းစက်က စောင့်ဖို့ လိုမလို မေးကြည့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 4 · p. 136 · Message-Passing Dataflow
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 1
+  - id: read-2
+    chapter: p. 137 · Message brokers
+    narration: ခေါင်းစဉ်အပေါ်က အချက်ငါးခုထဲမှာ လက်ခံသူ မနိုင်သေးရင် ကြားကသိမ်းပေးတာနဲ့ လက်ခံသူပျက်ရင် ပြန်ပို့တာ ခွဲဖတ်ပါ။ အောက်မှာ queue ဒါမှမဟုတ် topic ရဲ့ နာမည်နဲ့ ပို့တယ်။ ဒါကြောင့် လက်ခံသူစက်ရဲ့ လိပ်စာကို ပို့သူက သိစရာမလိုဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 4 · p. 137 · Message brokers
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 1
+  - id: read-3
+    chapter: p. 138 · Distributed actor frameworks
+    narration: အောက်တစ်ဝက်က actor တစ်ခုရဲ့ အလုပ်ကို လိုက်ကြည့်ပါ။ ကိုယ်ပိုင်အခြေအနေကို ကိုယ်ပဲ ပြင်ပြီး တစ်ခါမှာ သတင်းတစ်ခုစီ ဖြေရှင်းတယ်။ တစ်စက်ထဲမှာရော စက်ကွဲတဲ့အခါပါ သတင်းပျောက်နိုင်တာကို ကြိုတွက်ထားလို့ နေရာပြောင်းရင် ဒီယူဆချက် မပျက်ဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 4 · p. 138 · Distributed actor frameworks
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0.368
+  - id: read-4
+    chapter: p. 139 · Akka
+    narration: အပေါ်က Akka နဲ့ Orleans ဥပမာတွေက စာအုပ်ရေးချိန်မှာ ကြုံရတဲ့ အခက်အခဲပါ။ တစ်စက်ချင်း အဆင့်မြှင့်ဖို့ သတင်းပုံစံကို လဲရနိုင်သလို စက်စုအသစ်တည်ပြီး အလုပ်တွေ ပြောင်းပို့ရနိုင်တယ်။ ကိုယ်သုံးတဲ့ ဗားရှင်းရဲ့ ဖတ်နိုင်ရေးနိုင်မှုကို ပြန်စစ်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 4 · p. 139 · Akka
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.72
+        y: 0
+  - id: read-5
+    chapter: p. 140 · Asynchronous message passing
+    narration: အလယ်က အချက်သုံးချက်မှာ မြားဆွဲကြည့်ပါ။ ဒေတာဘေ့စ်ဆို ရေးသူကနေ နောက်မှဖတ်သူဆီ၊ ဝန်ဆောင်မှုဆို တောင်းသူနဲ့ ဖြေသူကြား အသွားအပြန်ပါ။ သတင်းပို့တဲ့ နောက်ဆုံးတစ်မျိုးမှာတော့ အဖြေပြန်လိုရင် နောက်ထပ် ပြန်ပို့မယ့်လမ်း စီစဉ်ရမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 4 · p. 140 · Asynchronous message passing
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.68
+        y: 0.493
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: လက်မှတ်ရောင်းသူက ဘယ်စက်ဆီပို့ရမလဲ သိဖို့ မလိုဘူး။ ရောင်းပြီးဆိုတဲ့ ခေါင်းစဉ်အောက်မှာ လက်မှတ်အမှတ်နဲ့ သတင်းတင်တယ်။ [[mark:next]] အဲဒီခေါင်းစဉ်ကို စာပို့အဖွဲ့နဲ့ နေ့ချုပ်အဖွဲ့ သီးခြားနားထောင်ရင် တစ်ကြိမ်တင်တာကို နှစ်ဖွဲ့လုံး ရနိုင်တယ်။ [[mark:last]] စာပို့ပြီးမှ လက်ခံကြောင်း မဖြေနိုင်ဘဲ ပျက်ရင် ပြန်ပို့စနစ်ကြောင့် စာနှစ်ကြိမ် ရောက်နိုင်တယ်။ လက်ခံသူကလည်း အထပ် စစ်ဖို့လိုတယ်။
@@ -326,8 +400,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 136-140
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -367,8 +441,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ဒီတော့ အဖြေ ခ ပါ။ စာစောင့်ပေးတဲ့ ကြားခံစနစ်ကို broker လို့ ခေါ်တယ်။ ခိုင်ခိုင်မာမာ သိမ်းပြီးကြောင်း အတည်ပြုချက် ရယူရင် စာပို့စက် အားတဲ့အချိန်မှ ထုတ်ယူလို့ရတယ်။ ကြားခံလက်ခံပြီနဲ့ ဖုန်းထဲ စာရောက်ပြီ မတူဘူး။ [[mark:notes]] အဖြေပြန်လိုရင် သီးခြားတန်းစီတဲ့နေရာကို မူလအမှာအမှတ်နဲ့ ပြန်ပို့နိုင်တယ်။ ကြားကနေ တစ်ဆင့်ပြန်ထုတ်ရင် မသိတဲ့အကွက်တွေ မပျောက်စေနဲ့။ Actor ပုံစံမှာ ကားတစ်စီးစီရဲ့ ခုံစာရင်းကို တာဝန်ခံတစ်ခုစီက သီးသန့်ကိုင်ပြီး တစ်ခါမှာ သတင်းတစ်ခုပဲ ဖြေရှင်းတယ်။ စက်ကွဲသွားရင် ဘိုက်ပြောင်းပို့ရတယ်။ သတင်းပျောက်နိုင်သလို စက်ချင်း ဗားရှင်းမတူနိုင်လို့ နှစ်ဘက်ဖတ်နိုင်တဲ့ပုံစံ သုံးပါ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 136-140
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: စောင့်နေတဲ့ အမှတ်တွေကို တစ်ခုစီ ထုတ်ဖတ်ပြီး ပို့ပြီးသားထဲ ပါမပါ အရင်စစ်တယ်။ ပါရင် နောက်တစ်ခုဆီ တန်းကျော်သွားမယ်။ စာတကယ်ပို့တဲ့အစား အမှတ်ကို ထုတ်ပြပြီးမှ ပို့ပြီးစာရင်းထဲ မှတ်တာကို သတိထားပါ။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 136-140
         url: https://dataintensive.net/
@@ -378,27 +459,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: စောင့်နေတဲ့ အမှတ်တွေကို တစ်ခုစီ ထုတ်ဖတ်ပြီး ပို့ပြီးသားထဲ ပါမပါ အရင်စစ်တယ်။ ပါရင် နောက်တစ်ခုဆီ တန်းကျော်သွားမယ်။ စာတကယ်ပို့တဲ့အစား အမှတ်ကို ထုတ်ပြပြီးမှ ပို့ပြီးစာရင်းထဲ မှတ်တာကို သတိထားပါ။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 136-140
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -500,15 +560,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: သင်ပုန်းပေါ်က အဆင့်တွေကို တစ်ခေါက် ပြန်လိုက်ကြည့်ပါ။ ကြားခံက သိမ်းပေးတယ်။ ထပ်ရောက်ရင် ဘာလုပ်မလဲပါ စီစဉ်ပါ။
@@ -516,10 +567,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 136-140
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

@@ -249,11 +249,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 686
-      - 690
+      - 555
+      - 558
 build:
   voiceProfile: pocket-alba-v1
   seed: 73138
@@ -315,6 +315,66 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 533 · Predictive Analytics
+    narration: အောက်ဆုံးစာပိုဒ်မှာ မိုးလေဝသနဲ့ ချေးငွေလျှောက်တဲ့သူကို ခန့်မှန်းတဲ့ ဥပမာ နှစ်မျိုး ပါတယ်။ လူတစ်ယောက်အတွက် ခန့်မှန်းချက် မှားပြီး အခွင့်အရေး ဆုံးရှုံးသွားရင် ဘယ်သူ့ဆီ ပြန်ပြောရမလဲ။ တိကျနှုန်းအပြင် လူအပေါ် အကျိုးဆက်ကိုပါ မေးဖို့ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 12 · p. 533 · Predictive Analytics
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 1
+  - id: read-2
+    chapter: p. 534 · Bias and discrimination
+    narration: အပေါ်က ငြင်းလိုက်တာ ပိုသက်သာတယ်လို့ တွက်တဲ့အဖွဲ့နဲ့ ငြင်းခံရသူတို့ရဲ့ ဆုံးရှုံးမှုကို ယှဉ်ပါ။ အောက်မှာ နေတဲ့ရပ်ကွက်ကို အချက်တစ်ခုအဖြစ် ထည့်ရင် မသုံးသင့်တဲ့ လူမှုအုပ်စုဆိုင်ရာ အချက်ကို သွယ်ဝိုက်သုံးမိနိုင်ပုံ ရှင်းထားတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 12 · p. 534 · Bias and discrimination
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0.534
+  - id: read-3
+    chapter: p. 535 · Responsibility and accountability
+    narration: အောက်ပိုင်းက ပျမ်းမျှသက်တမ်း ရှစ်ဆယ်ဆိုတဲ့ ဥပမာကို ဖတ်ပါ။ လူတစ်ယောက်ချင်း ရှစ်ဆယ်ပြည့်တဲ့နေ့မှာ ဘာဖြစ်မလဲ ဒီကိန်းနဲ့ မဆုံးဖြတ်နိုင်ဘူး။ အပေါ်က အမှတ်ပေးစနစ်ကို ပြန်ကြည့်ပြီး အချက်မှားနေရင် ပြင်ခွင့် ဘယ်သူပေးမလဲ စဉ်းစားပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 12 · p. 535 · Responsibility and accountability
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0
+  - id: read-4
+    chapter: p. 536 · Feedback loops
+    narration: ဒီမှာ အကြွေးမှတ်တမ်းနဲ့ အလုပ်ခန့်တာကို ချိတ်ကြည့်ပါ။ အမှတ်နည်းလို့ အလုပ်ပိုရခက်ပြီး ဝင်ငွေမရှိလို့ ပြန်ဆပ်ရ ပိုခက်လာတယ်။ အဲဒီအကျိုးဆက်ကို နောက်တစ်ကြိမ် အမှတ်တွက်ရာမှာ ပြန်သုံးရင် အစက ဆုံးဖြတ်ချက်က ကိုယ့်အမှားကိုယ် အားပေးနေမလား။
+    sources:
+      - title: DDIA · 2017 · Ch. 12 · p. 536 · Feedback loops
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.68
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: ခန့်မှန်းစနစ်က ဆယ်ယောက်မှာ လေးယောက်ကိုပဲ ရွေးတယ်။ အရင်က အဲဒီဒေသကို ကားအနည်းငယ်ပဲ ပေးထားရင် ဝယ်ဖူးတဲ့အကြိမ် နည်းနေနိုင်တယ်။ [[mark:next]] လာတဲ့လူ လေးယောက်လုံးကို မြင်ရတယ်။ ကျန်ခြောက်ယောက်ကို မလာသူလို့ တံဆိပ်မတပ်ပါနဲ့။ သူတို့အတွက် အဖြေမှန်ကို တိုင်းမထားနိုင်တာပါ။ [[mark:last]] မလာဘူးလို့ မှားမှတ်ပြီး နောက်ထပ် ခန့်မှန်းစနစ် သင်ပေးရင် ဒီဒေသက လူတွေကို ပိုငြင်းမယ်။ နေရာအမည်က လူမှုအခြေအနေတစ်ခုကို သွယ်ဝိုက် ဖော်ပြနေနိုင်တယ်။
@@ -322,8 +382,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 533-536
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -363,8 +423,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ရွေးစရာထဲက အဖြေ ခ ကို ကြည့်ပါ။ ငြင်းခံရတဲ့သူတွေရဲ့ အဖြေမှန်ကို မတွေ့ရပါဘူး။ ကိုယ့်ဆုံးဖြတ်ချက်ကြောင့်ပဲ နောက်တစ်ခါ သင်ပေးမယ့် အချက်အလက်ပြောင်းပြီး မူလအမှား ပိုခိုင်သွားနိုင်တာကို feedback loop လို့ ခေါ်တယ်။ [[mark:notes]] အုပ်စုအတွက် ခန့်မှန်းနှုန်းဟာ လူတစ်ယောက်ချင်းရဲ့ ကံကြမ္မာ မဟုတ်ဘူး။ ဘယ်သူက အကျိုးရပြီး ဘယ်သူက အမှားရဲ့ ဆုံးရှုံးမှု ခံရလဲ စစ်ပါ။ အခွင့်အရေး ပိတ်မယ့်အစား သတိပေးစာ လိုချင်သူကို ပေးတာမျိုး စဉ်းစားပါ။ ဆုံးဖြတ်ရတဲ့ အကြောင်းရင်း၊ မှားတဲ့အချက် ပြင်နိုင်တဲ့လမ်း၊ လူကိုယ်တိုင် ပြန်စစ်ပေးမယ့် တာဝန်ရှိသူ သတ်မှတ်ပါ။ စနစ်ကို သင်ပေးခဲ့တဲ့ အချက်တွေ ဘယ်လို ရလာသလဲပါ စစ်ဖို့ လိုပါတယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 533-536
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: တကယ် လာမလာ သိတဲ့သူနဲ့ မသိတဲ့သူကို အရင်ခွဲမယ်။ အခြေအနေ သိရသူတွေအတွက်ပဲ ရောက်လာတဲ့ အရေအတွက်ကို ရေထားတယ်။ ဒါက လေ့လာထားတဲ့ အချက်တွေ ပြည့်စုံမှုကို စစ်တာပါ။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 533-536
         url: https://dataintensive.net/
@@ -374,27 +441,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: တကယ် လာမလာ သိတဲ့သူနဲ့ မသိတဲ့သူကို အရင်ခွဲမယ်။ အခြေအနေ သိရသူတွေအတွက်ပဲ ရောက်လာတဲ့ အရေအတွက်ကို ရေထားတယ်။ ဒါက လေ့လာထားတဲ့ အချက်တွေ ပြည့်စုံမှုကို စစ်တာပါ။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 533-536
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -491,15 +537,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အဆင့်သုံးခုကို ပြန်ကြည့်ရင်း ဒီအချက်ကို မှတ်ထားပါ။ ကိုယ်ငြင်းလိုက်လို့ မမြင်ရတော့တဲ့ အဖြေကို ကိုယ့်ခန့်မှန်းချက် မှန်ကြောင်း သက်သေ မလုပ်ပါနဲ့။
@@ -507,10 +544,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 533-536
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

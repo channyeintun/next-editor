@@ -250,11 +250,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 216
-      - 220
+      - 177
+      - 180
 build:
   voiceProfile: pocket-alba-v1
   seed: 73044
@@ -316,6 +316,66 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 155 · Setting Up New Followers
+    narration: အောက်ဆုံးမှာ ဒေတာဖိုင်ကူးရုံနဲ့ ဘာကြောင့် မလုံလောက်တာလဲ မေးထားတယ်။ ကူးနေတုန်း မူရင်းကို ပြင်နေတော့ ဖိုင်တစ်ခုနဲ့ တစ်ခုရဲ့ အချိန် မတူနိုင်ဘူး။ ကူးပြီးတဲ့အထိ အရောင်းအားလုံး ပိတ်မထားချင်ရင် ဘယ်အချက်ကို မှတ်ရမလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 155 · Setting Up New Followers
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 1
+  - id: read-2
+    chapter: p. 156 · Handling Node Outages
+    narration: ခေါင်းစဉ်မတိုင်ခင် အဆင့်လေးဆင့်ထဲ တတိယအဆင့်က အဓိကပါ။ ပုံရိပ်နဲ့ တွဲထားတဲ့ မှတ်တမ်းနေရာကို PostgreSQL မှာ ဘယ်လိုခေါ်လဲ ကြည့်ပါ။ ခဏပြတ်ပြီး ပြန်တက်တဲ့ နောက်လိုက်လည်း ကိုယ်လုပ်ပြီးတဲ့ နေရာကို သိရင် ကျန်တာပဲ ဆက်တောင်းနိုင်မယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 156 · Handling Node Outages
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0.653
+  - id: read-3
+    chapter: p. 157 · Leader failure
+    narration: နံပါတ်စဉ်သုံးခုအတိုင်း လိုက်ပါ။ အဖြေမလာတာနဲ့ ခေါင်းဆောင်ပျက်ပြီလို့ ယူဆပြီး အသစ်ရွေးတယ်။ တတိယအဆင့်မှာ ပြင်ခိုင်းသူတွေကို လမ်းပြောင်းပေးရုံနဲ့ မပြီးဘူး။ အဟောင်းပြန်တက်ရင် သူ့ကို နောက်လိုက်အဖြစ် လက်ခံစေဖို့ လိုသေးတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 157 · Leader failure
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0
+  - id: read-4
+    chapter: p. 158 · split brain
+    narration: အပေါ်ဆုံးက ဖြစ်ရပ်မှာ MySQL က အမှတ်ဟောင်းကို ပြန်ထုတ်မိလို့ Redis ထဲက တခြားသူ့ ဒေတာနဲ့ မှားချိတ်တယ်။ အောက်က split brain မှာတော့ နှစ်စက်လုံးက ငါပဲ ခေါင်းဆောင်လို့ ယူဆတယ်။ မှတ်တမ်းနောက်ကျတာနဲ့ ရေးခွင့်ထပ်နေတာ ဘာကွာလဲ စဉ်းစားပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 158 · split brain
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.72
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: အမှတ်လေးဆယ်အထိ ပါတဲ့ ပုံရိပ်ကို ကူးမယ်။ ဒီအမှတ်ဟာ အရောင်းနံပါတ်ထက် အပြောင်းအလဲ အစဉ်ထဲက နေရာလို့ နားလည်ပါ။ [[mark:next]] မကူးမီ မှတ်ထားတဲ့နေရာ နောက်က သုံးခုကို အစဉ်လိုက် ထပ်သွင်းမယ်။ နောက်လိုက်ပျက်ပြီး ပြန်တက်ရင်လည်း နောက်ဆုံးလုပ်ပြီးတဲ့ နေရာကနေ ဆက်ယူမယ်။ [[mark:last]] ခေါင်းဆောင်ပျက်ရင် တတ်နိုင်သမျှ နောက်ဆုံးအထိ ရထားသူကို ခေါင်းဆောင်တင်၊ စာရေးသူတွေနဲ့ ကျန်တဲ့နောက်လိုက်တွေကို အသစ်ဆီ ပြောင်းချိတ်မယ်။
@@ -323,8 +383,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 155-158
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -364,8 +424,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ဒီတော့ အဖြေ ခ ပါ။ လေးဆယ့်တစ်က စပါ။ လည်နေတဲ့ disk ကို ဖိုင်လိုက်ကူးရင် တစ်ဖိုင်နဲ့ တစ်ဖိုင် အချိန်မတူနိုင်ဘူး။ တစ်ချိန်တည်းက အခြေအနေကို ဖမ်းယူထားတဲ့ snapshot နဲ့ သူ့မှတ်တမ်းနေရာ အတိအကျကို တွဲယူပါ။ [[mark:notes]] ခေါင်းဆောင်ပြောင်းတာကို failover လို့ ခေါ်တယ်။ အဖြေနောက်ကျတာနဲ့ ပျက်တယ်လို့ အမြန်ယူဆရင် ခေါင်းဆောင်နှစ်လုံးလုံး ရေးခွင့်ရတဲ့ split brain ဖြစ်နိုင်တယ်။ ကြာကြာစောင့်ရင် တကယ်ပျက်ချိန် ပြန်ကောင်းဖို့ကြာမယ်။ အသစ်ကို သဘောတူရွေးပြီး အဟောင်းရဲ့ ရေးခွင့် ပိတ်ထားပါ။ အသစ်မှာ အဆုံးပိုင်း မပါရင် အမှတ်ဟောင်း ပြန်ထုတ်မိပြီး ပြင်ပစနစ်မှာ တခြားသူ့ လက်မှတ်နဲ့ မှားချိတ်နိုင်တယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 155-158
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: ကူးထားတဲ့ ပုံရိပ်နဲ့ မှတ်တမ်းအသစ်ကြား နယ်နိမိတ်က ဘယ်မှာလဲ ကြည့်ပါ။ စစ်ထုတ်ပြီး ကျန်ခဲ့တဲ့ အမှတ်တစ်ခုတိုင်းက လက်မှတ်တစ်စောင်စီ တိုးစေတယ်လို့ ယူထားတယ်။ ဒီတော့ ကူးပြီးအရေအတွက်နဲ့ ထပ်ဖြည့်ရေကို ပေါင်းစစ်နိုင်မယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 155-158
         url: https://dataintensive.net/
@@ -375,27 +442,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: ကူးထားတဲ့ ပုံရိပ်နဲ့ မှတ်တမ်းအသစ်ကြား နယ်နိမိတ်က ဘယ်မှာလဲ ကြည့်ပါ။ စစ်ထုတ်ပြီး ကျန်ခဲ့တဲ့ အမှတ်တစ်ခုတိုင်းက လက်မှတ်တစ်စောင်စီ တိုးစေတယ်လို့ ယူထားတယ်။ ဒီတော့ ကူးပြီးအရေအတွက်နဲ့ ထပ်ဖြည့်ရေကို ပေါင်းစစ်နိုင်မယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 155-158
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -496,15 +542,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: သင်ပုန်းပေါ်က အဆင့်တွေကို တစ်ခေါက် ပြန်လိုက်ကြည့်ပါ။ ပုံရိပ်ရဲ့ အဆုံးကို မှတ်၊ အဲဒီနောက်က ဆက်ပါ။
@@ -512,10 +549,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 155-158
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

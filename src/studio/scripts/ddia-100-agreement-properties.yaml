@@ -251,11 +251,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 496
-      - 500
+      - 386
+      - 389
 build:
   voiceProfile: pocket-alba-v1
   seed: 73100
@@ -315,6 +315,66 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 364 · Fault-Tolerant Consensus
+    narration: နောက်ဆုံး ခုံတစ်ခုံရဖို့ ပြိုင်တဲ့ ခရီးသည်တွေကို ကြည့်ပါ။ စက်တစ်လုံးစီက ကိုယ်တွေ့တဲ့ ဝယ်သူရဲ့ အမှတ်ကို တင်ပြနိုင်တယ်။ တကယ်တင်ထားတဲ့ အမှတ်တွေထဲက တစ်ခုတည်းကိုပဲ အားလုံး ရွေးမိဖို့ လိုတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 364 · Fault-Tolerant Consensus
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 0.999
+  - id: read-2
+    chapter: p. 365 · Uniform agreement
+    narration: စာရင်းထဲက အချက်လေးချက်ကို ခုံရောင်းတာနဲ့ ပြန်ယှဉ်ပါ။ အားလုံး အဖြေတူရမယ်၊ တစ်စက်က နှစ်ခါ မဆုံးဖြတ်ရဘူး၊ အဆိုပြုထားတဲ့ အဖြေပဲ ဖြစ်ရမယ်၊ အလုပ်လုပ်နေသူတွေ နောက်ဆုံး ဆုံးဖြတ်နိုင်ရမယ်။ အမြဲတမ်း အဖြေဗလာပေးရင် ဘယ်အချက် ပျက်မလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 365 · Uniform agreement
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0
+  - id: read-3
+    chapter: p. 366 · Consensus algorithms and total order broadcast
+    narration: အပေါ်ပိုင်းက စက်ဘယ်လောက် ပျက်နိုင်လဲဆိုတာနဲ့ အောက်ပိုင်းက စာတွေ အစဉ်လိုက် ပို့တာကို ဆက်ဖတ်ပါ။ အများစု မရချိန် ဆက်မတိုးနိုင်ပေမဲ့ အဖြေနှစ်မျိုး မထွက်ဖို့ လိုတယ်။ စာရင်းနေရာ တစ်ခုစီအတွက် ဆုံးဖြတ်ချက်တစ်ကြိမ်စီ ချကြည့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 366 · Consensus algorithms and total order broadcast
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0.698
+  - id: read-4
+    chapter: p. 367 · Multi-Paxos
+    narration: တစ်ကြိမ်မှာ အဖြေတစ်ခု ရွေးတာကို အကြိမ်ကြိမ် လုပ်ရင် အစဉ်တစ်ခု ထွက်လာတယ်။ ထိပ်က အချက်လေးချက်မှာ အဖြေတူဖို့က စာအစဉ်တူဖို့ ဘယ်လို ဖြစ်လာလဲ ကြည့်ပါ။ အောက်မှာတော့ Raft နဲ့ Zab တို့က အစဉ်လိုက်ပို့တာကို တိုက်ရိုက် လုပ်ပေးထားတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 367 · Multi-Paxos
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.72
+        y: 0.025
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: မေနဲ့ ဇော်ထဲက တစ်ယောက်ရွေးမှ validity ပြည့်မယ်။ အမြဲတမ်း လူမရှိလို့ ဖြေရုံနဲ့ မရဘူး။ [[mark:next]] အေက မေလို့ ဆုံးဖြတ်ပြီးမှ ပျက်သွားလည်း ကျန်သူတွေ ဇော်လို့ မဆုံးဖြတ်ရဘူး။ အဖြေတူခြင်းက agreement ပါ။ တစ်စက်တည်းမှာ ထပ်မဆုံးဖြတ်ရတာက integrity ပါ။ [[mark:last]] မပျက်တဲ့စက်တွေ နောက်ဆုံး ဆုံးဖြတ်ပြီးရမယ်။ ဒါက termination ပါ။ သတ်မှတ်ထားတဲ့ စက်ပျက်အရေအတွက်နဲ့ ကွန်ရက်အခြေအနေအတွင်း ပြီးဖို့ ကတိပေးတယ်။
@@ -322,8 +382,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 364-367
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -363,8 +423,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: အဖြေ က က ဘာလို့ ကိုက်သလဲ ပြန်စစ်ရအောင်။ လှ မပါလို့ ပျက်ပါတယ်။ Consensus မှာ အဖြေတူဖို့အပြင် တင်သွင်းခဲ့တဲ့ထဲကပဲ ရွေးရမယ်။ အကြိမ်တစ်ကြိမ်အတွက် စက်တစ်လုံးက နှစ်ခါ မဆုံးဖြတ်ရဘူး။ လည်ပတ်နေသူတွေလည်း နောက်ဆုံး အဖြေရဖို့ လိုပါတယ်။ [[mark:notes]] ပထမသုံးခုက မှားမသွားဖို့၊ နောက်ဆုံးတစ်ခုက အလုပ်ပြီးဖို့ပါ။ တစ်စက်တည်း ဆုံးဖြတ်ခိုင်းပြီး သူပျက်ရင် အမြဲစောင့်ရတဲ့နည်းက နောက်ဆုံးအချက် မပြည့်ဘူး။ မှတ်တမ်းနေရာ တစ်ခုစီမှာ ဘာထည့်မလဲ ထပ်ခါဆုံးဖြတ်ရင် အစဉ်တူ စာဖြန့်တဲ့နည်း ရလာတယ်။ Raft၊ Zab၊ Viewstamped Replication နဲ့ Multi-Paxos တို့မှာ ဒီလို အစဉ်တစ်ခုလုံး ညှိတဲ့ အယူအဆကို တွေ့နိုင်တယ်။ တစ်ခုချင်း လုပ်ပုံတော့ မတူကြဘူး။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 364-367
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: တင်သွင်းထားတဲ့ အမည်တွေကို အစုထဲ ထည့်ပြီး စက်သုံးလုံးရဲ့ အပြီးသတ် အဖြေတွေကို စာရင်းလုပ်ထားတယ်။ မတူတဲ့ အဖြေ ဘယ်နှမျိုး ရှိသလဲ အရင်စစ်မယ်။ ပြီးမှ အဲဒီအဖြေအားလုံး မူလအဆိုထဲ ပါမပါ စစ်မယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 364-367
         url: https://dataintensive.net/
@@ -374,27 +441,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: တင်သွင်းထားတဲ့ အမည်တွေကို အစုထဲ ထည့်ပြီး စက်သုံးလုံးရဲ့ အပြီးသတ် အဖြေတွေကို စာရင်းလုပ်ထားတယ်။ မတူတဲ့ အဖြေ ဘယ်နှမျိုး ရှိသလဲ အရင်စစ်မယ်။ ပြီးမှ အဲဒီအဖြေအားလုံး မူလအဆိုထဲ ပါမပါ စစ်မယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 364-367
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -483,15 +529,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အစက မေးခွန်းကို နောက်တစ်ခါ ကြုံရင် ဒီလိုစဉ်းစားပါ။ အဆိုထဲက ရွေး၊ အဖြေတူ၊ ထပ်မဆုံးဖြတ်၊ ပြီးအောင်လုပ်ပါ။
@@ -499,10 +536,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 364-367
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

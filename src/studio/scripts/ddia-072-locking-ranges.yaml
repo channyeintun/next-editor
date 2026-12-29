@@ -250,11 +250,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 356
-      - 360
+      - 279
+      - 283
 build:
   voiceProfile: pocket-alba-v1
   seed: 73072
@@ -314,6 +314,80 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 257 · Two-Phase Locking
+    narration: သတိပေးဘောင်ထဲက 2PL နဲ့ 2PC ကို ခွဲမှတ်ပါ။ ဒီမှာ အောက်က အချက်နှစ်ချက်အတိုင်း အေဖတ်ထားရင် ဘီရေးဖို့ စောင့်ရသလို အေ ရေးထားရင် ဘီ ဖတ်ဖို့လည်း စောင့်ရတယ်။ မူဟောင်းကို ယူဖတ်တဲ့နည်းနဲ့ ဒီနေရာမှာ ကွာပါတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 257 · Two-Phase Locking
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 1
+  - id: read-2
+    chapter: p. 258 · deadlock
+    narration: စာမျက်နှာအလယ်က deadlock မှာ အေနဲ့ ဘီ ဘယ်သူ့သော့ စောင့်နေသလဲ ပြောင်းပြန် ဖတ်ကြည့်ပါ။ အချင်းချင်း စောင့်နေပြီဆိုရင် တစ်ခုကို ပယ်မှ တခြားအလုပ် ရှေ့ဆက်နိုင်မယ်။ ပယ်ခံရတဲ့ အက်ပ်က အစကနေ ပြန်စရမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 258 · deadlock
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.72
+        y: 0.636
+  - id: read-3
+    chapter: p. 259 · Predicate locks
+    narration: အခန်း တစ်ရာ့နှစ်ဆယ့်သုံးအတွက် အောက်က ရှာဖွေချက်ကို ကြည့်ပါ။ သော့ခတ်ချင်တာက လက်ရှိတွေ့တဲ့ အတန်းတွေအပြင် အချိန်ချင်းထပ်မယ့် စာရင်းသစ်တွေပါ။ ဒါကြောင့် ရှာတဲ့အခြေအနေကိုပါ သော့ခတ်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 259 · Predicate locks
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0.463
+  - id: read-4
+    chapter: p. 260 · Index-range locks
+    narration: အလယ်စာပိုဒ်မှာ အခန်းတစ်ခန်းရဲ့ အချိန်အားလုံးနဲ့ အချိန်တစ်ခုရဲ့ အခန်းအားလုံးကို ယှဉ်ပါ။ နှစ်နည်းလုံး မူလရှာဖွေချက်ကို ခြုံမိတယ်။ ပိုကျယ်ကျယ် ခတ်တဲ့အတွက် မဆိုင်တဲ့ လူတွေပါ စောင့်ရမယ့် စရိတ်ရှိတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 260 · Index-range locks
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.68
+        y: 0.22
+  - id: read-5
+    chapter: p. 261 · entire table
+    narration: အပေါ်ဆုံး နှစ်ကြောင်းအောက်မှာ သင့်တော်တဲ့ အညွှန်းမရှိရင် ဘယ်အထိ သော့ခတ်မလဲ ဖတ်ပါ။ ဇယားတစ်ခုလုံးကို ခြုံလိုက်ရင် အခန်းမတူသူတွေပါ ရေးလို့မရတော့ဘူး။ အညွှန်းထည့်တာက စောင့်ချိန်ကိုပါ ပြောင်းလဲနိုင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 261 · entire table
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.72
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: ဖတ်သူအချင်းချင်း သော့မျှယူလို့ရတယ်။ ကိုယ်ဖတ်နေတုန်း တခြားလူက ရေးဖို့ သီးသန့်သော့ လာယူရင် စောင့်ရမယ်။ [[mark:next]] ရေးမယ့်လူ တစ်ယောက်ပဲ သော့ရမယ်။ ဖတ်ပြီးမှ ရေးဖို့ အဆင့်မြှင့်ရင်လည်း ကျန်တဲ့ဖတ်သူတွေ လွှတ်မှရမယ်။ [[mark:last]] ဒီပုံစံမှာ ပထမအဆင့် သော့တွေယူတယ်။ အတည်ပြုချိန် ဒါမှမဟုတ် ပယ်ချိန်မှ ဒုတိယအဆင့် သော့တွေလွှတ်တယ်။
@@ -321,8 +395,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 257-261
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -362,8 +436,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ရွေးစရာထဲက အဖြေ က ကို ကြည့်ပါ။ မြားပတ်လမ်း ဖြစ်နေတယ်။ ဒါကို deadlock လို့ ခေါ်တယ်။ ဒေတာဘေ့စ်က တစ်ခုကို ပယ်ပြီး သော့လွှတ်ပေးမှ နောက်တစ်ခု ပြီးနိုင်တယ်။ ပယ်ခံရတာကို အစက ပြန်လုပ်ရမယ်။ [[mark:notes]] ဒါက နှစ်ဆင့်သော့ခတ်နည်းပါ။ နောက်အခန်းက စက်စုံအတည်ပြုနည်းနဲ့ ခွဲမှတ်ပါ။ မရှိသေးတဲ့ ကြိုတင်စာရင်းအတွက်လည်း အခန်းနဲ့ အချိန်လို ရှာတဲ့အခြေအနေကို သော့ခတ်ရတယ်။ ဒီလို တိတိကျကျ စစ်ဖို့ စရိတ်များရင် အညွှန်းထဲမှာ အဲဒီအခန်းရဲ့ အချိန်အားလုံးကို ခြုံသော့ခတ်နိုင်တယ်။ တကယ် မတိုက်တဲ့သူပါ စောင့်ရပေမဲ့ လွတ်မသွားတော့ဘူး။ အညွှန်းမရှိရင် တစ်ဇယားလုံးအထိ သက်ရောက်နိုင်တယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 257-261
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: စာရင်းတစ်ခုစီက လူတစ်ယောက် သော့ယူမယ့် အခန်းအစဉ်ပါ။ အရင်ဆုံး တစ်ယောက်တစ်ခုစီ တကယ် ကိုင်ထားနိုင်မလား စစ်တယ်။ ပြီးရင် နောက်ထပ်လိုတဲ့အခန်းက တစ်ဖက်လူကိုင်ထားတဲ့ အခန်းနဲ့ နှစ်ဖက်လုံး တိုက်နေသလား တိုက်ကြည့်မယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 257-261
         url: https://dataintensive.net/
@@ -373,27 +454,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: စာရင်းတစ်ခုစီက လူတစ်ယောက် သော့ယူမယ့် အခန်းအစဉ်ပါ။ အရင်ဆုံး တစ်ယောက်တစ်ခုစီ တကယ် ကိုင်ထားနိုင်မလား စစ်တယ်။ ပြီးရင် နောက်ထပ်လိုတဲ့အခန်းက တစ်ဖက်လူကိုင်ထားတဲ့ အခန်းနဲ့ နှစ်ဖက်လုံး တိုက်နေသလား တိုက်ကြည့်မယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 257-261
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -480,15 +540,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အဆင့်သုံးခုကို ပြန်ကြည့်ရင်း ဒီအချက်ကို မှတ်ထားပါ။ စောင့်နေတာ ရှိရင် ဘယ်သူ့ဆီ ပြန်ပတ်ရောက်သလဲ ကြည့်ပါ။
@@ -496,10 +547,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 257-261
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

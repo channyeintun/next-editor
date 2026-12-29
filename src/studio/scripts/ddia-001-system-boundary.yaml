@@ -251,11 +251,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 1
-      - 5
+      - 23
+      - 27
 build:
   voiceProfile: pocket-alba-v1
   seed: 73001
@@ -315,6 +315,94 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 1 · Foundations of Data Systems
+    narration: ပထမပိုင်းမှာ အခန်းလေးခန်းကို ဘာကြောင့် ဒီအစဉ်အတိုင်း ချထားလဲ ကြည့်ရအောင်။ ဘာအတွက် တည်ဆောက်မလဲ၊ ဒေတာကို ဘယ်လိုဖော်ပြမလဲ၊ ဘယ်လိုသိမ်းမလဲ၊ နောက်စနစ်တစ်ခုဆီ ဘယ်လိုပို့မလဲဆိုတဲ့ မေးခွန်းလေးခုနဲ့ တွဲဖတ်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 1 · p. 1 · Foundations of Data Systems
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 0
+  - id: read-2
+    chapter: p. 2 · Reliability · Scalability · Maintainability
+    narration: ဖဲကြိုးသုံးခုအောက်က စာတွေကို ကြည့်ပါ။ စက်ပျက်သွားရင် ဘာဖြစ်မလဲ၊ သုံးသူဆယ်ဆတိုးရင် ဘယ်လောက်ကြာမလဲ၊ မနက်ဖြန် လူသစ်တစ်ယောက် လွယ်လွယ်ပြင်နိုင်မလား။ စနစ်တစ်ခုတည်းကို ဒီသုံးချက်နဲ့ တစ်လှည့်စီ စစ်ကြမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 1 · p. 2 · Reliability · Scalability · Maintainability
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1
+        y: 0.5
+  - id: read-3
+    chapter: p. 3 · data-intensive
+    narration: အဖွင့်စာပိုဒ်မှာ အဓိက အခက်အခဲက ဘယ်မှာလဲ မေးထားတယ်။ တွက်ချက်ရတာ ရိုးရှင်းပေမဲ့ မှတ်တမ်းတွေ များလာတာ၊ ပုံစံစုံလာတာနဲ့ အသစ်ဝင်နှုန်း မြန်လာတာကို တစ်ပြိုင်နက် ကိုင်တွယ်ရရင် ဒီစာအုပ်ထဲက ပြဿနာ ဖြစ်လာပြီ။
+    sources:
+      - title: DDIA · 2017 · Ch. 1 · p. 3 · data-intensive
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.72
+        y: 0.531
+  - id: read-4
+    chapter: p. 4 · Thinking About Data Systems
+    narration: Redis နဲ့ Kafka ကို ဥပမာပေးထားတဲ့နေရာ ဖတ်ပါ။ တန်းစီစောင့်နေတဲ့ အလုပ်တွေကို သိမ်းလို့လည်းရတယ်။ သိမ်းထားတာကို ပြန်ဖတ်လို့လည်းရတယ်။ ပစ္စည်းရဲ့ အမျိုးအစားအစား လိုအပ်တဲ့ အာမခံချက်ကနေ စဉ်းစားရင် ဘာကွာမလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 1 · p. 4 · Thinking About Data Systems
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.68
+        y: 0.604
+  - id: read-5
+    chapter: p. 5 · Figure 1-1
+    narration: ပုံအလယ်က Primary database ကို အရင်ရှာပါ။ အောက်ဘက်က ကုဒ်ဆီ အပြောင်းအလဲရောက်တော့ ဘယ်ဘက် cache ကို ပြင်ပြီး ညာဘက် search index ကို ဖြည့်တယ်။ ညာဘက်မြားပေါ်မှာ ခဏရပ်နေရင် နာမည်နဲ့ ရှာတဲ့သူ ဘာမြင်ရမလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 1 · p. 5 · Figure 1-1
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 2.05
+        y: 0.094
+  - id: read-6
+    chapter: p. 5 · API
+    narration: အပေါ်က သုံးသူဟာ API တစ်ခုကိုပဲ မြင်တယ်။ အောက်မှာ သိမ်းတဲ့စနစ်နဲ့ ရှာတဲ့စနစ် သီးခြားစီ အလုပ်လုပ်နေပေမဲ့ သိမ်းပြီးတာနဲ့ ရှာတွေ့မယ်လို့ ကတိပေးထားရင် အဲဒီကတိကို စနစ်တစ်ခုလုံးက ထိန်းပေးရမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 1 · p. 5 · API
+        url: https://dataintensive.net/
+    actions:
+      - id: book-6
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.72
+        y: 0.688
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: ဆိုင်က လက်ခံတဲ့ စာအုပ်တိုင်းမှာ နံပါတ်တစ်ခုစီ ရှိတယ်။ ဒီနံပါတ်နဲ့ ဈေးနှုန်းကို ရေးတဲ့ database ဟာ ဈေးနှုန်းအတည်ယူရမယ့် နေရာပါ။ [[mark:next]] သိမ်းပြီးရင် နောက်မှ ဆက်လုပ်ဖို့ သတင်းတစ်စောင် ပို့တယ်။ ရှာဖွေစနစ်က သတင်းကိုယူပြီး ခေါင်းစဉ်ထဲက စကားလုံးတိုင်းနဲ့ စာအုပ်နံပါတ်ကို တွဲပေးရမယ်။ [[mark:last]] လူကြည့်များတဲ့စာမျက်နှာကို မြန်အောင် cache ထဲ သိမ်းရင် နောက်ထပ် မိတ္တူတစ်ခု ရပြီ။ ဈေးပြောင်းတာနဲ့ မိတ္တူဟောင်းကို ဖယ်ဖို့လည်း လိုလာတယ်။
@@ -322,8 +410,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 1-5
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -363,8 +451,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: အဖြေ ခ က ဘာလို့ ကိုက်သလဲ ပြန်စစ်ရအောင်။ နံပါတ်နဲ့ ဖတ်လို့ရပြီဆိုတော့ အဓိကစာရင်းမှာ ရှိနေပြီ။ စာလုံးအလိုက် ရှာပေးတဲ့ index ဆီ အပြောင်းအလဲ မရောက်သေးရင် ဒီလိုပဲ နှစ်နေရာ နှစ်မျိုးဖြစ်မယ်။ [[mark:notes]] ဒီလိုစနစ်မှာ အခက်ဆုံးက တွက်ချက်တာထက် ဒေတာပမာဏ၊ ဆက်နွှယ်မှုနဲ့ ပြောင်းနှုန်းကို လိုက်မီဖို့ပါ။ အရောင်းစုစုပေါင်းကို ညတိုင်း တစ်ခါတည်းတွက်တာက batch၊ အမှာတစ်ခုဝင်တိုင်း လက်ကျန်ပြင်တာက stream ပါ။ အပြင်က မြင်ရတဲ့ ဝန်ဆောင်မှုတစ်ခုအဖြစ် ဆက်ပေးတဲ့အခါ ရှာလို့ရရမယ်ဆိုတဲ့ လုပ်ဆောင်ချက်အပြင် ဘယ်လောက်မြန်မြန် တွေ့ရမယ်၊ ဘယ်သူကြည့်ခွင့်ရှိမယ်ဆိုတဲ့ ကတိတွေပါ တာဝန်ယူရတယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 1-5
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: အဓိကစာရင်းနဲ့ ရှာဖွေစာရင်းကို သီးခြားထားတယ်။ သတင်းရောက်မှ ဒုတိယစာရင်းထဲ နံပါတ်ထည့်မယ်။ တကယ့်ကွန်ရက်အစား ရောက်မရောက်ကို အမှန်အမှားတန်ဖိုးနဲ့ ကိုယ်စားပြုထားတယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 1-5
         url: https://dataintensive.net/
@@ -374,27 +469,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: အဓိကစာရင်းနဲ့ ရှာဖွေစာရင်းကို သီးခြားထားတယ်။ သတင်းရောက်မှ ဒုတိယစာရင်းထဲ နံပါတ်ထည့်မယ်။ တကယ့်ကွန်ရက်အစား ရောက်မရောက်ကို အမှန်အမှားတန်ဖိုးနဲ့ ကိုယ်စားပြုထားတယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 1-5
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -485,15 +559,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အစက မေးခွန်းကို နောက်တစ်ခါ ကြုံရင် ဒီလိုစဉ်းစားပါ။ မိတ္တူဆွဲတိုင်း ဘယ်သူက ဘယ်အချိန်မှာ ပြန်ညှိမလဲ သတ်မှတ်ပါ။
@@ -501,10 +566,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 1-5
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

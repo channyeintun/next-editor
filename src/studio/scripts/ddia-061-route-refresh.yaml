@@ -252,11 +252,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 301
-      - 305
+      - 236
+      - 238
 build:
   voiceProfile: pocket-alba-v1
   seed: 73061
@@ -316,6 +316,66 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 214 · Request Routing
+    narration: အောက်က နံပါတ်စဉ်သုံးခုမှာ ဘယ်သူက စက်ပိုင်ရှင်စာရင်း သိရမလဲ ကွဲတယ်။ ပထမနည်းမှာ ကြုံတဲ့စက်ကို မေးမယ်၊ ဒုတိယမှာ လမ်းညွှန်စက်ကို မေးမယ်။ တတိယနည်းမှာ တောင်းသူကိုယ်တိုင် သိထားရင် တိုက်ရိုက် ပို့လို့ရမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 6 · p. 214 · Request Routing
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 0.252
+  - id: read-2
+    chapter: p. 215 · Figure 6-7
+    narration: အပေါ်က ပုံသုံးခုမှာ လိုချင်တဲ့တန်ဖိုးဟာ စက်နှစ်ဆီမှာချည်း ရှိတယ်။ မျဉ်းစောင်းတွေ ခြယ်ထားတဲ့နေရာက ဘယ်သူ့ဆီ မြေပုံရှိလဲ ပြတာပါ။ ဘယ်ကနေ ညာကို တစ်ပုံစီကြည့်ရင် စက်တွေကနေ လမ်းညွှန်စက်၊ နောက်ဆုံး တောင်းသူဆီ ပြောင်းသွားတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 6 · p. 215 · Figure 6-7
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 2.35
+        y: 0.016
+  - id: read-3
+    chapter: p. 215 · Figure 6-8
+    narration: အောက်ကပုံမှာ Danube ကို ညာဘက်စာရင်းထဲ နာမည်အစဉ်နဲ့ ရှာပါ။ အပိုင်းနှစ်ရဲ့ နယ်နိမိတ်ထဲ ကျလို့ စက်နှစ်ဆီ လမ်းညွှန်ပေးတယ်။ အပိုင်းပိုင်ရှင် ပြောင်းသွားရင် ZooKeeper က လမ်းညွှန်သူဆီ ဘာတွေ အသိပေးရမလဲ မြားပြတ်ကို ပြန်လိုက်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 6 · p. 215 · Figure 6-8
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 2.35
+        y: 0.917
+  - id: read-4
+    chapter: p. 216 · gossip protocol
+    narration: အပေါ်ပိုင်းက Cassandra နဲ့ Riak ဥပမာမှာ စက်ချင်း အပြောင်းအလဲ သတင်းလက်ဆင့်ကမ်းတယ်။ ကြုံတဲ့စက်ဆီ ပို့လို့ရပေမဲ့ ပထမဆုံး စချိတ်ဖို့ လိပ်စာ လိုနေသေးတယ်။ အဲဒီလိပ်စာတွေ ပြောင်းတာနည်းရင် DNS နဲ့ ရှာနိုင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 6 · p. 216 · gossip protocol
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.72
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: ပထမနည်းမှာ ဖုန်းက ကြုံတဲ့စက်ဆီ ပို့မယ်။ ကိုယ်ပိုင်အပိုင်းဖြစ်ရင် ဖြေပြီး မပိုင်ရင် မှန်တဲ့စက်ဆီ တစ်ဆင့်ပို့မယ်။ [[mark:next]] ဒုတိယနည်းမှာ လမ်းရွေးပေးတဲ့ သီးသန့်စက်ရှိတယ်။ သူက လက်မှတ်ကို ကိုယ်တိုင် မရေးဘူး။ အပိုင်းအလိုက် တာဝန်ခံဆီ ပို့ပေးတယ်။ [[mark:last]] တတိယနည်းမှာ တောင်းသူကိုယ်တိုင် အပိုင်းမြေပုံ ကိုင်ထားပြီး တိုက်ရိုက် ဆက်တယ်။ လမ်းတိုပေမဲ့ မြေပုံကို အမြဲအသစ်ဖြစ်အောင် လုပ်ရတယ်။
@@ -323,8 +383,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 214-216
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -364,8 +424,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: အဖြေ ခ က ဘာလို့ ကိုက်သလဲ ပြန်စစ်ရအောင်။ ဘီမှာ အသစ်ရေးနေချိန် အေကပါ လက်ခံလိုက်ရင် မှတ်တမ်းနှစ်ခု ကွဲမယ်။ တာဝန်ပြောင်းပြီးသားဆိုတာ စစ်ပြီး မှန်တဲ့စက်ဆီ လွှဲပို့တာ ဒါမှမဟုတ် လိပ်စာသစ်ယူခိုင်းတာ လိုတယ်။ [[mark:notes]] လိပ်စာနဲ့ ဝန်ဆောင်မှုကို တွဲရှာတာက service discovery ပါ။ အစချိတ်ဖို့ လိပ်စာကို DNS နဲ့ ရှာနိုင်တယ်။ ခဏခဏပြောင်းတဲ့ အပိုင်းပိုင်ရှင်ကိုတော့ ZooKeeper လို ညှိနှိုင်းစနစ်မှာ မှတ်ပြီး အပြောင်းအလဲရှိရင် လမ်းရွေးသူကို အသိပေးနိုင်တယ်။ စက်ချင်း သတင်းလက်ဆင့်ကမ်းတဲ့ gossip နည်းလည်း ရှိတယ်။ သတင်းမပြန့်မီ အချိန်မှာ မြေပုံဟောင်း ရှိနိုင်လို့ အမှာလက်ခံမယ့်စက်ဘက်ကပါ တာဝန်ကို ပြန်စစ်ရမယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 214-216
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: လမ်းရွေးသူ သိထားတဲ့စာရင်းနဲ့ လက်ရှိ ပိုင်ရှင်စာရင်းကို ခွဲထားတယ်။ လမ်းရွေးသူရဲ့ စာရင်းကိုပဲ သုံးပြီး ဘယ်ကို ပို့မလဲ အရင်ဆုံးဖြတ်မယ်။ စက်နှစ်လုံး တကယ်ချိတ်မယ့်အစား ရွေးလိုက်တာကို လက်ရှိစာရင်းနဲ့ တိုက်ကြည့်မယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 214-216
         url: https://dataintensive.net/
@@ -375,27 +442,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: လမ်းရွေးသူ သိထားတဲ့စာရင်းနဲ့ လက်ရှိ ပိုင်ရှင်စာရင်းကို ခွဲထားတယ်။ လမ်းရွေးသူရဲ့ စာရင်းကိုပဲ သုံးပြီး ဘယ်ကို ပို့မလဲ အရင်ဆုံးဖြတ်မယ်။ စက်နှစ်လုံး တကယ်ချိတ်မယ့်အစား ရွေးလိုက်တာကို လက်ရှိစာရင်းနဲ့ တိုက်ကြည့်မယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 214-216
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -484,15 +530,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အစက မေးခွန်းကို နောက်တစ်ခါ ကြုံရင် ဒီလိုစဉ်းစားပါ။ လမ်းညွှန်သူနဲ့ လက်ခံသူ နှစ်ဘက်လုံးမှာ ပိုင်ရှင်ကို စစ်ပါ။
@@ -500,10 +537,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 214-216
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

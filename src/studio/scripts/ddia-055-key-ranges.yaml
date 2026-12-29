@@ -252,11 +252,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 271
-      - 275
+      - 224
+      - 225
 build:
   voiceProfile: pocket-alba-v1
   seed: 73055
@@ -316,6 +316,38 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 202 · Figure 6-2
+    narration: စွယ်စုံကျမ်း ဆယ့်နှစ်တွဲရဲ့ ကျောဘက်က အစနဲ့ အဆုံးစာလုံးတွေကို ကြည့်ပါ။ ပထမတွဲက အေကနေ ဘီ၊ နောက်ဆုံးတွဲက တီကနေ ဇက်အထိ အက္ခရာ အများကြီး ယူထားတယ်။ စာအုပ်အထူ ညီစေချင်ရင် အက္ခရာအရေအတွက် ညီအောင် ခွဲလို့မရတာ ဘာကြောင့်လဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 6 · p. 202 · Figure 6-2
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 2.35
+        y: 0.245
+  - id: read-2
+    chapter: p. 203 · sensor name
+    narration: အပေါ်ဆုံးက တိုင်းတာရေးစက်တွေကို တစ်နေ့တစ်ပိုင်း ခွဲထားရင် ဒီနေ့အတွက် အသစ်ဝင်သမျှ တစ်နေရာတည်း စုတယ်။ စက်နာမည်ကို ရှေ့တင်ရင် ပြန့်သွားနိုင်တယ်။ ဒါပေမဲ့ တစ်လစာ ပြန်ယူတဲ့အခါ စက်ဘယ်နှလုံးစာ လိုသလဲဆိုတဲ့အတိုင်း တစ်လုံးစီ ပြန်ရှာရမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 6 · p. 203 · sensor name
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.72
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: ရက်စွဲရှေ့ကဆို ဒီနေ့ ရေးချက်တိုင်းဟာ နယ်နိမိတ် တစ်စုံတည်းကြား ကျမယ်။ အဟောင်းတွေ သိမ်းတဲ့ စက်တွေ အားနေပေမဲ့ အသစ်တွေ စုပြုံမယ်။ [[mark:next]] ဂိတ်ရှေ့တင်ပြီး ဂိတ်သုံးခုနဲ့ ကိုက်တဲ့ နယ်နိမိတ် ချထားရင် တစ်ချိန်တည်း ရေးတာတွေ ပြန့်သွားမယ်။ [[mark:last]] မနက်ကိုးနာရီကနေ ဆယ်နာရီမတိုင်မီ ဂိတ်အားလုံးရဲ့ အရောင်းကို ရှာရင် တစ်ဂိတ်တစ်ခါစီ စုစုပေါင်း သုံးခါဖတ်ရမယ်။
@@ -323,8 +355,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 202-203
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -364,8 +396,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: အဖြေ ခ က ဘာလို့ ကိုက်သလဲ ပြန်စစ်ရအောင်။ ဂိတ်အလိုက် အပိုင်းခွဲပြီး အထဲမှာ အချိန်နဲ့ စီပါ။ သုံးဂိတ်လုံး အလုပ်ရှိရင် သုံးနေရာ ခွဲရေးနိုင်မယ်။ ဂိတ်တစ်ခုမှာ တစ်နာရီအတွင်း ဘယ်လောက်ရောင်းလဲဆိုတာလည်း ဆက်တိုက်ဖတ်နိုင်တယ်။ [[mark:notes]] တန်ဖိုးငယ်ရာက ကြီးရာ စီထားတဲ့ key ကို ဆက်တိုက်အပိုင်းတွေ ဖြတ်တာက range partitioning ပါ။ ဖြတ်မှတ်တွေ အကွာအဝေးညီစရာ မလိုဘူး။ ဂိတ်ကြီးတစ်ခုရဲ့ မှတ်တမ်းအရေအတွက်က ဂိတ်ငယ်ဆယ်ခုစာ ဖြစ်နိုင်တယ်။ နယ်နိမိတ်မှာ တစ်ဖက်က အဆုံးမပါ၊ နောက်တစ်ဖက်က အစပါအောင် သဘောတူပါ။ အများဆုံးမေးတဲ့ အပိုင်းလိုက်မေးခွန်းနဲ့ အသစ်တွေ စုပြုံမယ့်နေရာ နှစ်ခုလုံးကို ရွေးချိန်မှာ ချိန်ပါ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 202-203
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: အရောင်းတစ်ကြောင်းစီမှာ ရက်နဲ့ ဂိတ်ကို အတွဲလိုက် ထည့်ထားတယ်။ ရှေ့ကထားဖို့ ရွေးတဲ့တန်ဖိုး တူတိုင်း ရှိပြီးသားအရေအတွက်ကို တစ်တိုးမယ်။ ဒီမှာ တန်ဖိုးတစ်မျိုးဟာ အပိုင်းတစ်ခုစီနဲ့ ကိုက်တယ်လို့ ယူပြီး တစ်ပိုင်းချင်းရဲ့ ဝန်ကို ကြည့်မယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 202-203
         url: https://dataintensive.net/
@@ -375,27 +414,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: အရောင်းတစ်ကြောင်းစီမှာ ရက်နဲ့ ဂိတ်ကို အတွဲလိုက် ထည့်ထားတယ်။ ရှေ့ကထားဖို့ ရွေးတဲ့တန်ဖိုး တူတိုင်း ရှိပြီးသားအရေအတွက်ကို တစ်တိုးမယ်။ ဒီမှာ တန်ဖိုးတစ်မျိုးဟာ အပိုင်းတစ်ခုစီနဲ့ ကိုက်တယ်လို့ ယူပြီး တစ်ပိုင်းချင်းရဲ့ ဝန်ကို ကြည့်မယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 202-203
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -482,15 +500,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အစက မေးခွန်းကို နောက်တစ်ခါ ကြုံရင် ဒီလိုစဉ်းစားပါ။ ဆက်ဖတ်ချင်တာကို စီပါ။ တစ်ပြိုင်တည်းရေးတာ ဘယ်မှာစုမလဲ ပြန်စစ်ပါ။
@@ -498,10 +507,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 202-203
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

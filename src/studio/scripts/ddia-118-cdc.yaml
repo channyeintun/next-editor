@@ -253,11 +253,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 586
-      - 590
+      - 476
+      - 479
 build:
   voiceProfile: pocket-alba-v1
   seed: 73118
@@ -317,6 +317,66 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 454 · Figure 11-5
+    narration: ပုံရဲ့ အလယ်က Change data capture မြားကို လိုက်ပါ။ မူရင်းမှာ အတည်ဖြစ်ပြီးသား ပြောင်းလဲမှုကို မှတ်တမ်းအဆုံး ထပ်ဖြည့်တယ်။ အောက်ညာဘက်က ဖတ်သူနှစ်ခုဟာ လိုတဲ့ပုံစံ မတူပေမယ့် အဲဒီပြောင်းလဲမှု တစ်ခုတည်းကနေ စတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 454 · Figure 11-5
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 2.35
+        y: 0.686
+  - id: read-2
+    chapter: p. 455 · Initial snapshot
+    narration: အောက်ဆုံးစာပိုဒ်က မိတ္တူနဲ့ မှတ်တမ်းနေရာကို တွဲယူရတဲ့အကြောင်း ဖတ်ပါ။ အညွှန်းအသစ်ဆောက်ရင် မကြာခင်က ပြင်ထားတာတွေချည်း ဖတ်လို့ ပစ္စည်းမစုံဘူး။ ဘယ်နေရာအထိ ပါပြီးသားလဲ သိမှ မိတ္တူနောက်က စာတွေကို ဆက်ဖြည့်နိုင်မယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 455 · Initial snapshot
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0.862
+  - id: read-3
+    chapter: p. 456 · Log compaction
+    narration: ထိပ်မှာ သော့တူသမျှ နောက်ဆုံးအရေးကို ချန်ပြီး အဟောင်း ရှင်းပုံပါ။ အစားထိုးတန်ဖိုး အပြည့် ပါမှ နောက်ဆုံးတစ်ကြောင်းနဲ့ လုံလောက်မယ်။ tombstone ဆိုတဲ့ ဖျက်မှတ်ကတော့ အဲဒီသော့ဟာ လက်ရှိစာရင်းထဲ မပါသင့်တော့ကြောင်း ပြောပေးတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 456 · Log compaction
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0
+  - id: read-4
+    chapter: p. 457 · Kafka Connect
+    narration: အပေါ်ပိုင်းမှာ ဒေတာဘေ့စ်အမျိုးမျိုးက ပြောင်းလဲမှုကို Kafka ဆီ ယူလာတဲ့နေရာနဲ့ အဲဒီကနေ ရှာဖွေရေး အညွှန်းဆီ ပို့တဲ့နေရာကို ခွဲကြည့်ပါ။ အောက်က Event Sourcing နဲ့ မတူတာက ဒီဘက်မှာ အက်ပ်က ဇယားကို အရင်အတိုင်း ပြင်နေဆဲပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 457 · Kafka Connect
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.68
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: နေရာ လေးဆယ်အထိ အတည်ဖြစ်ပြီးသား ဇယားမိတ္တူကို ယူတယ်။ အေ ငါးခု၊ ဘီ သုံးခု ရှိတယ်။ ဘယ်နေရာအထိ ပါသလဲ မိတ္တူနဲ့ တွဲမှတ်ပါ။ [[mark:next]] မိတ္တူကူးနေတုန်း ဘီ ရှစ်ခုဖြစ်သွားတယ်။ လေးဆယ့်တစ်ကနေ ဆက်ဖတ်တော့ ဘီကို ရှစ်နဲ့ အစားထိုးတယ်။ [[mark:last]] စီကို ဖျက်တယ်ဆိုတဲ့ အမှတ်အသားကို tombstone လို့ ခေါ်တယ်။ ရှိရင် ဖယ်ပြီး မရှိရင် ဒီအခြေအနေမှာ ထပ်လုပ်စရာ မရှိဘူး။
@@ -324,8 +384,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 454-457
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -365,8 +425,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: အဖြေ က က ဘာလို့ ကိုက်သလဲ ပြန်စစ်ရအောင်။ မပြင်တဲ့ အေ အကြောင်း လတ်တလော စာထဲ မပါဘူး။ ရေးပြီးသား ပြောင်းလဲမှုတွေကို ဖမ်းယူပို့တဲ့ CDC သုံးရင် အစမှာ ဘယ်အခြေအနေက စမလဲ အရေးကြီးပါတယ်။ [[mark:notes]] ဒေတာဘေ့စ်က ပေးတဲ့ အပြောင်းအလဲ ဖတ်နည်း သုံးနိုင်သလို ပုံတူကူးမှတ်တမ်း ဖတ်တာ၊ ပြင်တိုင်း အလိုလို လည်တဲ့ trigger ထည့်တာလည်း ရှိတယ်။ ပုံစံပြောင်းချိန်နဲ့ အရေးဝန်ကို သတိထားပါ။ သော့တစ်ခုစီရဲ့ နောက်ဆုံးစာမှာ တန်ဖိုးအပြည့်ပါရင် အဟောင်းတွေ ရှင်းပြီး နောက်ဆုံးစာကို ဆက်ထိန်းတဲ့ compaction သုံးနိုင်တယ်။ အချိန်နဲ့ ဖြတ်ပစ်တာနဲ့ မတူပါဘူး။ အညွှန်းက နောက်မှ လိုက်ရေးတာမို့ ခဏတာ နောက်ကျနိုင်ပါတယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 454-457
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: စစချင်း မူရင်းမိတ္တူကို ထပ်ကူးထားလို့ စမ်းနေရင်း အရင်စာရင်း မပြောင်းဘူး။ နောက်ဝင်လာတဲ့စာမှာ တန်ဖိုးပါရင် အစားထိုးပြီး ဖျက်မှတ်ပါရင် အဲဒီသော့ကို ဖယ်မယ်။ အစဉ်တကျ ရထားပြီးသား စာတွေကိုပဲ ဒီမှာ သုံးထားတယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 454-457
         url: https://dataintensive.net/
@@ -376,27 +443,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: စစချင်း မူရင်းမိတ္တူကို ထပ်ကူးထားလို့ စမ်းနေရင်း အရင်စာရင်း မပြောင်းဘူး။ နောက်ဝင်လာတဲ့စာမှာ တန်ဖိုးပါရင် အစားထိုးပြီး ဖျက်မှတ်ပါရင် အဲဒီသော့ကို ဖယ်မယ်။ အစဉ်တကျ ရထားပြီးသား စာတွေကိုပဲ ဒီမှာ သုံးထားတယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 454-457
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -485,15 +531,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အစက မေးခွန်းကို နောက်တစ်ခါ ကြုံရင် ဒီလိုစဉ်းစားပါ။ မိတ္တူက ဘယ်အထိ ပါသလဲ မှတ်ပါ။ အဲဒီနောက်က ပြောင်းသမျှ ဆက်ယူပါ။
@@ -501,10 +538,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 454-457
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

@@ -251,11 +251,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 421
-      - 425
+      - 328
+      - 330
 build:
   voiceProfile: pocket-alba-v1
   seed: 73085
@@ -315,6 +315,52 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 306 · System Model and Reality
+    narration: စာမျက်နှာအောက်ဆုံးမှာ စက်ပစ္စည်း အသေးစိတ်အားလုံးကို အားမကိုးဘဲ နည်းလမ်းတစ်ခု ရေးချင်တဲ့ ပြဿနာကို မိတ်ဆက်တယ်။ စက်ပိတ်လို့ ပြန်လာရင် အရင်မဲရှိမလားဆိုတဲ့ ယူဆချက်တစ်ခုကို ကိုယ်တိုင် အရင်ရေးထားကြည့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 306 · System Model and Reality
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 1
+  - id: read-2
+    chapter: p. 307 · Crash-recovery faults
+    narration: စာမျက်နှာအပေါ်ပိုင်းက အချိန်ဆိုင်ရာ သုံးမျိုးနဲ့ အောက်ပိုင်းက ပျက်ပုံ သုံးမျိုးကို ခွဲဖတ်ပါ။ ပြန်တက်နိုင်တဲ့ ပုံစံမှာ မှတ်ဉာဏ်ထဲက ပျောက်ပေမဲ့ hard drive က ကျန်ရမယ်။ ပြန်မလာတော့တဲ့ ပုံစံမှာ အဲဒီကတိ တောင်းဖို့ လိုသေးလား။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 307 · Crash-recovery faults
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 1
+  - id: read-3
+    chapter: p. 308 · Correctness of an algorithm
+    narration: ခေါင်းစဉ်အောက်က ရေးခွင့်အမှတ် ထုတ်ပေးတဲ့ ဥပမာမှာ အချက်သုံးခု ဖတ်ပါ။ အမှတ်မထပ်ဖို့၊ တစ်ခု ပြီးမှ နောက်တစ်ခု တောင်းရင် ပိုကြီးဖို့နဲ့ တောင်းသူ နောက်ဆုံး အဖြေရဖို့ ဆိုတဲ့ ယူဆချက်တွေကို ဘယ်လိုစမ်းမလဲ စဉ်းစားပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 308 · Correctness of an algorithm
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: ရပ်သွားရင် အပြီးရပ်တယ်လို့ ယူရင် နောက်တစ်ကြိမ် ပြန်မဲပေးမှာ စိုးရိမ်စရာ မရှိဘူး။ ပြန်ဝင်လာခွင့်ပေးတဲ့ စနစ်မှာ ဒီသက်သေ တိုက်ရိုက် သုံးမရဘူး။ [[mark:next]] ပြန်တက်နိုင်တဲ့ ပုံစံမှာ ယာယီမှတ်ဉာဏ် ပျောက်ပေမဲ့ disk က အရင်မဲ ကျန်မယ်လို့ ယူတယ်။ မဲပြန်မဖြေခင် disk မှာ အရင်သိမ်းရမယ်။ [[mark:last]] ကြိုက်သလို မှားနိုင်တယ်လို့ ယူရင် အရင်မဲ ရှိနေပါလျက် နောက်မဲ ထပ်ပေးနိုင်တာပါ ထည့်တွက်ရမယ်။
@@ -322,8 +368,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 306-308
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -363,8 +409,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: အဖြေ က က ဘာလို့ ကိုက်သလဲ ပြန်စစ်ရအောင်။ တူညီတဲ့ စက်အမှတ်နဲ့ ပြန်လာရင် မူလမဲကို မှတ်မိရမယ်။ နည်းလမ်းတစ်ခုရဲ့ မှန်ကန်မှု စစ်ဖို့ ခွင့်ပြုထားတဲ့ ပျက်စီးပုံနဲ့ အချိန်ဆိုင်ရာ ယူဆချက်တွေကို system model အဖြစ် ရေးထားရတယ်။ [[mark:notes]] အချိန်ဆိုင်ရာကိုလည်း သီးခြား ရွေးပါ။ Synchronous ဆိုရင် စာကြာချိန်၊ စက်ရပ်ချိန်၊ နာရီအမှား အများဆုံးကို သိတယ်။ Partially synchronous မှာ ခဏတာ ဘယ်လောက်ကြာမယ် မသိပေမဲ့ နောက်ဆုံးမှာ ကန့်သတ်ချက်တွေ ပြန်မှန်လာမယ်။ Asynchronous ဆိုရင် အချိန်ပေါ် အားမကိုးနိုင်ဘူး။ လက်တွေ့အတွက် စက်ပြန်တက်နိုင်ပြီး အချိန်ကန့်သတ်ချက်တွေ နောက်မှ ပြန်တည်တဲ့ ပုံစံကို တွဲစဉ်းစားနိုင်တယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 306-308
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: ပထမမဲကို မှတ်ထားဖို့ ယာယီမှတ်ဉာဏ်နဲ့ disk ကို ခွဲပြထားတယ်။ ပြန်နိုးချိန်မှာ disk ပေါ်က တန်ဖိုးတစ်ခုပဲ ယူခွင့်ရှိမယ်။ ဘီ့ကို မဲပေးခွင့် စစ်တဲ့နေရာမှာ အရင်က အမှန်တကယ် ဘာလုပ်ခဲ့သလဲ တိုက်ရိုက် မကြည့်နိုင်တော့ဘူး။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 306-308
         url: https://dataintensive.net/
@@ -374,27 +427,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: ပထမမဲကို မှတ်ထားဖို့ ယာယီမှတ်ဉာဏ်နဲ့ disk ကို ခွဲပြထားတယ်။ ပြန်နိုးချိန်မှာ disk ပေါ်က တန်ဖိုးတစ်ခုပဲ ယူခွင့်ရှိမယ်။ ဘီ့ကို မဲပေးခွင့် စစ်တဲ့နေရာမှာ အရင်က အမှန်တကယ် ဘာလုပ်ခဲ့သလဲ တိုက်ရိုက် မကြည့်နိုင်တော့ဘူး။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 306-308
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -481,15 +513,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အစက မေးခွန်းကို နောက်တစ်ခါ ကြုံရင် ဒီလိုစဉ်းစားပါ။ အာမခံချက် မယုံခင် ဘယ်ပျက်စီးမှုကို ခွင့်ပြုထားသလဲ ဖတ်ပါ။
@@ -497,10 +520,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 306-308
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

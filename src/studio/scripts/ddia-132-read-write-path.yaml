@@ -249,11 +249,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 656
-      - 660
+      - 531
+      - 535
 build:
   voiceProfile: pocket-alba-v1
   seed: 73132
@@ -313,6 +313,80 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 509 · Figure 12-1
+    narration: ပုံအောက်က ဘယ်ဘက် ကွင်းစကနေ လိုက်ပါ။ စာတမ်းအသစ်ကို ဘာသာစကား ခွဲခြမ်းပြီး အလယ်က ရှာဖွေရေးအညွှန်းထဲ ထည့်တယ်။ ညာအစွန်ကနေ မေးခွန်းကို ချဲ့ပြီး အလယ်က အညွှန်းဆီ ပြန်ရောက်လာပုံ ကြည့်ပါ။ နှစ်လမ်းစလုံး အဲဒီမှာ ဆုံတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 12 · p. 509 · Figure 12-1
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 2.35
+        y: 0.884
+  - id: read-2
+    chapter: p. 510 · Materialized views and caching
+    narration: အောက်မှာ မေးနိုင်မယ့် စကားလုံးအတွဲတိုင်းအတွက် အဖြေ ကြိုသိမ်းမယ်ဆိုရင် ဘယ်လောက်များမလဲ စဉ်းစားခိုင်းတယ်။ အပေါ်က ကြိုတွက်တဲ့အလုပ်နဲ့ မေးမှတွက်တဲ့အလုပ် ခွဲပုံကို သတိရပါ။ အမေးများတဲ့ အဖြေတချို့ပဲ ကြိုတွက်တာလည်း ရွေးစရာတစ်ခုပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 12 · p. 510 · Materialized views and caching
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0.463
+  - id: read-3
+    chapter: p. 511 · Stateful, offline-capable clients
+    narration: အပေါ်ပိုင်းက Twitter ဥပမာမှာ လူသိများသူနဲ့ သာမန်သူအတွက် ကြိုတွက်တဲ့နေရာ ကွာနိုင်တယ်။ အောက်က ဖုန်းဥပမာမှာတော့ အဲဒီနယ်နိမိတ်ကို သုံးသူရဲ့ စက်အထိ ရွှေ့ကြည့်မယ်။ ဆာဗာမရလည်း ဖုန်းက ဘာကို ဆက်ပြနိုင်မလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 12 · p. 511 · Stateful, offline-capable clients
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0.512
+  - id: read-4
+    chapter: p. 512 · Pushing state changes to clients
+    narration: အပေါ်မှာ ဖုန်းမျက်နှာပြင်က ပုံကို ဖုန်းထဲက မိတ္တူရဲ့ အမြင်တစ်ခုလို့ ယူထားတယ်။ အောက်က EventSource နဲ့ WebSockets က ချိတ်ဆက်နေတုန်း ပြောင်းသမျှကို ဆာဗာဘက်က ပို့ပေးနိုင်တယ်။ လိုင်းပြတ်နေချိန်က ပြောင်းတာကို ဘယ်လိုပြန်ယူမလဲ ထပ်စဉ်းစားပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 12 · p. 512 · Pushing state changes to clients
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.68
+        y: 0.088
+  - id: read-5
+    chapter: p. 513 · write path
+    narration: အပေါ်ပိုင်းမှာ စက်တစ်လုံးက လူတစ်ယောက် ပြင်လိုက်တာကို မှတ်တမ်း၊ ကြားတွက်ချက်မှုတွေကနေ နောက်တစ်ယောက်ရဲ့ မျက်နှာပြင်အထိ လိုက်ပါ။ စာပို့အက်ပ်မှာ မြန်မြန်ရောက်တာနဲ့ သတ်မှတ်ချိန်အတွင်း အမြဲရောက်ကြောင်း ကတိပေးနိုင်တာ မတူဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 12 · p. 513 · write path
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.72
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: အချက်အသစ် ရောက်ချိန်မှာ ကြိုတွက်ပြီး သိမ်းတဲ့အပိုင်းကို write path လို့ ခေါ်တယ်။ လမ်းကြောင်းနာမည်အတွက် အညွှန်းဆောက်တာ၊ မေးလေ့ရှိတဲ့ အဖြေ ကြိုထုတ်တာ လုပ်နိုင်တယ်။ [[mark:next]] အသုံးပြုသူ မေးမှ လုပ်ရတဲ့အပိုင်းက read path ပါ။ ကြိုတွက်သမျှ ဖတ်ချိန် သက်သာနိုင်ပေမယ့် ဖြစ်နိုင်သမျှ ရှာဖွေမှုအားလုံး ကြိုတွက်ဖို့ မလွယ်ပါဘူး။ [[mark:last]] ဖုန်းမှာ မူတစ်ခု သိမ်းထားရင် အင်တာနက် မရှိလည်း ဖတ်ရတယ်။ ကြားမှာ ကားထွက်ချိန် ပြောင်းသွားရင် ပြန်ချိတ်ချိန်အထိ အဟောင်း ဖြစ်နေနိုင်တယ်။
@@ -320,8 +394,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 509-513
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -361,8 +435,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ရွေးစရာထဲက အဖြေ ခ ကို ကြည့်ပါ။ ဆယ်ယောက်အတွက် နှစ်ဆယ် သက်သာပြီး လေးပဲ ပိုကုန်လို့ အသားတင် ဆယ့်ခြောက် သက်သာတယ်။ ဒီကိန်းတွေက ဥပမာတွက်ကြည့်ဖို့ ပေးထားတာပါ။ [[mark:notes]] ဖုန်းပေါ်က စာသားကို မူရင်းကနေ အဆင့်ဆင့် ပြောင်းထားတဲ့ အမြင်တစ်ခုလို့ ယူနိုင်တယ်။ ထပ်ခါထပ်ခါ မေးမယ့်အစား ချိတ်ဆက်ထားချိန်မှာ WebSocket ဒါမှမဟုတ် ဆာဗာက အပြောင်းအလဲ ပို့ပေးတဲ့ နည်းသုံးနိုင်တယ်။ ပြတ်နေတုန်းက အချက်တွေပါရဖို့ နောက်ဆုံးရတဲ့ မူကနေ ဆက်ပို့တာ၊ မရတော့ရင် မိတ္တူအသစ်ယူတာ ထည့်ပါ။ စက်တစ်ခုက ပြင်တာ နောက်တစ်ခုရဲ့ မျက်နှာပြင်မှာ ပေါ်တဲ့အထိ ကြာချိန်တိုင်းပါ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 509-513
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: တစ်ခါဖတ်တိုင်း သက်သာတာကို ဖတ်တဲ့အကြိမ်ရေနဲ့ မြှောက်ပြီး ကြိုပြင်ရတဲ့ စရိတ်အားလုံး နုတ်မယ်။ အဖြေက အပေါင်းလား အနုတ်လား ကြည့်ရင် ဘယ်ဘက် ပိုတန်သလဲ သိမယ်။ မှတ်ဉာဏ်သုံးစရိတ်ကို ဒီနမူနာမှာ ချန်ထားတယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 509-513
         url: https://dataintensive.net/
@@ -372,27 +453,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: တစ်ခါဖတ်တိုင်း သက်သာတာကို ဖတ်တဲ့အကြိမ်ရေနဲ့ မြှောက်ပြီး ကြိုပြင်ရတဲ့ စရိတ်အားလုံး နုတ်မယ်။ အဖြေက အပေါင်းလား အနုတ်လား ကြည့်ရင် ဘယ်ဘက် ပိုတန်သလဲ သိမယ်။ မှတ်ဉာဏ်သုံးစရိတ်ကို ဒီနမူနာမှာ ချန်ထားတယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 509-513
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -479,15 +539,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အဆင့်သုံးခုကို ပြန်ကြည့်ရင်း ဒီအချက်ကို မှတ်ထားပါ။ ကြိုတွက်တဲ့ ဝန်နဲ့ ဖတ်တိုင်း သက်သာတာကို အကြိမ်ရေ ထည့်ပြီး ယှဉ်ပါ။
@@ -495,10 +546,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 509-513
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

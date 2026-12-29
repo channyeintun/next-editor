@@ -248,11 +248,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 96
-      - 100
+      - 95
+      - 98
 build:
   voiceProfile: pocket-alba-v1
   seed: 73020
@@ -312,6 +312,80 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 73 · Figure 3-2
+    narration: ပုံထဲက mew ဆိုတဲ့ ဗီဒီယိုကို ရှာပါ။ ပထမဆုံးတန်ဖိုးက တစ်ထောင်ခုနစ်ဆယ့်ရှစ်၊ နောက်ဆုံးတန်ဖိုးက တစ်ထောင်ရှစ်ဆယ့်နှစ်ပါ။ အောက်က ဖိုင်မှာ နောက်ဆုံးတန်ဖိုးပဲ ချန်ထားတယ်။ ပြင်တာများပေမဲ့ key အသစ် မတိုးတဲ့အလုပ်မှာ နေရာဘယ်လောက် သက်သာမလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 3 · p. 73 · Figure 3-2
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 2.35
+        y: 0.49
+  - id: read-2
+    chapter: p. 74 · Figure 3-3
+    narration: အခု ဖိုင်တစ်ပိုင်းစီ သန့်စင်ရုံအပြင် အပိုင်းတွေပါ ပေါင်းလိုက်တယ်။ နှစ်ပိုင်းလုံးမှာ နာမည်တူရင် ပိုသစ်တဲ့ဘက်ကို ယူရမယ်။ ဖတ်နေသူတွေ အရင်ဖိုင်ကို သုံးနေတုန်း ဖိုင်အသစ် သီးခြား တည်ဆောက်ပေးလို့ ရတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 3 · p. 74 · Figure 3-3
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 2.35
+        y: 0.047
+  - id: read-3
+    chapter: p. 74 · Deleting records
+    narration: ဖျက်ချင်တဲ့အခါ အသစ်ဆုံး အပိုင်းထဲက စာကြောင်းကို ဖယ်လိုက်ရုံဆိုရင် အဟောင်းမှာ ရှိနေဦးမယ်။ အဲဒါကြောင့် ဖျက်ပြီးကြောင်း အမှတ်အသားကိုပါ မှတ်တမ်းတင်တယ်။ အဟောင်းတွေ မကျန်တော့မှ ဒီအမှတ်ကို ဘေးကင်းကင်း ဖယ်လို့ရမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 3 · p. 74 · Deleting records
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 1
+  - id: read-4
+    chapter: p. 75 · Partially written records
+    narration: ရေးလက်စမှာ စက်ရပ်ရင် နောက်ဆုံးမှတ်တမ်း မပြည့်တာကို ဘယ်လိုသိမလဲ။ စာပိုဒ်ထဲက checksum သုံးပုံကို ကြည့်ပါ။ အဲဒီနောက် စာရေးသူ ဘယ်နှယောက်ကို တစ်ပြိုင်နက် ခွင့်ပြုထားသလဲ ကြည့်ပါ။ ဒါက သီးခြားပြဿနာတစ်ခုပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 3 · p. 75 · Partially written records
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0
+  - id: read-5
+    chapter: p. 75 · kitty00000
+    narration: အောက်က ဥပမာမှာ အစနဲ့ အဆုံးကြားက key အားလုံး လိုချင်တယ်။ Hash map က တိကျတဲ့ တစ်ခုကို ညွှန်းပေးနိုင်ပေမဲ့ ကပ်နေတဲ့နာမည်တွေရဲ့ တည်နေရာပါ ကပ်နေမယ်လို့ ပြောလို့မရဘူး။ ဘယ်လို စီထားရင် အဆင်ပြေမလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 3 · p. 75 · kitty00000
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.72
+        y: 1
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: ဖိုင်တစ်ခု ပြည့်ရင် ပိတ်ပြီး နောက်ဖိုင်မှာပဲ ထပ်ရေးမယ်။ ပိတ်ထားတဲ့အပိုင်းကို ဖတ်သူရှိနေတုန်း နောက်ကနေ သီးခြားပြန်စုနိုင်တယ်။ [[mark:next]] နောက်ဆုံးဖိုင်က စဖတ်မယ်။ ဖျက်မှတ်ကို တွေ့တဲ့နေရာမှာပဲ ရပ်ပါ။ ဒီနည်းက တန်ဖိုးဟောင်းဆီ ဆက်မသွားအောင် တားပေးတယ်။ [[mark:last]] သက်ဆိုင်ရာ အဟောင်းအားလုံးကို ထည့်ပေါင်းပြီးမှ အေဟောင်းနဲ့ ဖျက်မှတ်ကို တွဲဖယ်မယ်။ မလိုတာချုံ့ပြီး ဖိုင်အသစ်လုပ်တာ compaction ပါ။
@@ -319,8 +393,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 73-76
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -360,8 +434,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ဒီတော့ အဖြေ က ပါ။ ဖိုင်သစ်ထဲမှာ မရှိတော့လို့ အဟောင်းဆီ ဆက်ရှာရင် အေကို ပြန်တွေ့မယ်။ မတွေ့တာနဲ့ ဖျက်ထားတာ ခွဲပြတဲ့ သင်္ကေတကို tombstone လို့ခေါ်တယ်။ [[mark:notes]] ပြန်စုထားတဲ့ဖိုင် ပြည့်စုံမှ ဖတ်သူကို အသစ်ဆီ လွှဲပြီး အဟောင်းသုံးနေသူ ကုန်မှ ဖျက်ရမယ်။ တစ်ချိန်တည်း အဆုံးမှာ ရေးသူတစ်ယောက်ပဲ ထားရင် ညှိရလွယ်တယ်။ မှတ်တမ်းအရှည်နဲ့ စစ်ဆေးတန်ဖိုး ထည့်ထားရင် မီးပျက်ချိန် တစ်ပိုင်းတစ်စကျန်တာ ဖော်ထုတ်နိုင်တယ်။ ပြန်တက်ချိန်မှာ ဖိုင်တစ်ခုလုံး စကန်ဖတ်ပြီး အညွှန်းဆောက်နိုင်သလို သော့နဲ့နေရာသာပါတဲ့ ဖိုင်ငယ်ကိုလည်း သုံးနိုင်တယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 73-76
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: တန်ဖိုးမရှိကြောင်း အထူးအမှတ်တစ်ခု ထည့်ထားပါတယ်။ အဘိဓာန်ထဲမှာ သော့မရှိမှသာ အဟောင်းက တန်ဖိုးကို ပြန်ပေးမယ်။ ဒီမှာ disk ဖတ်ရတဲ့ အကြိမ်ကို မတိုင်းပါဘူး။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 73-76
         url: https://dataintensive.net/
@@ -371,27 +452,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: တန်ဖိုးမရှိကြောင်း အထူးအမှတ်တစ်ခု ထည့်ထားပါတယ်။ အဘိဓာန်ထဲမှာ သော့မရှိမှသာ အဟောင်းက တန်ဖိုးကို ပြန်ပေးမယ်။ ဒီမှာ disk ဖတ်ရတဲ့ အကြိမ်ကို မတိုင်းပါဘူး။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 73-76
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -478,15 +538,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: သင်ပုန်းပေါ်က အဆင့်တွေကို တစ်ခေါက် ပြန်လိုက်ကြည့်ပါ။ ဖျက်မှတ် မဖယ်ခင် သူဖုံးထားတဲ့ တန်ဖိုးဟောင်း အကုန်ရှင်းပြီးပြီလား စစ်ပါ။
@@ -494,10 +545,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 73-76
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

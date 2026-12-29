@@ -251,11 +251,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 331
-      - 335
+      - 259
+      - 264
 build:
   voiceProfile: pocket-alba-v1
   seed: 73067
@@ -315,6 +315,94 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 237 · Figure 7-6
+    narration: ပုံမှာ Alice ဖတ်သွားတဲ့ ငါးရာနဲ့ လေးရာကို ပေါင်းပါ။ အောက်ခြေက လွှဲပြောင်းတာက ဒုတိယစာရင်းထဲက တစ်ရာကို ပထမထဲ ပို့လိုက်တာပါ။ တစ်ထောင်ရှိရမယ့်နေရာမှာ ကိုးရာပဲ မြင်ရတာ ဘယ်ချိန် နှစ်ခုကို ရောဖတ်မိလို့လဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 237 · Figure 7-6
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 2.35
+        y: 0.634
+  - id: read-2
+    chapter: p. 238 · Backups
+    narration: အရန်ကူးတဲ့ ဥပမာကို Alice ရဲ့ ဖတ်ချက်နဲ့ ပြန်တွဲပါ။ ခဏ မြင်မှားရုံဆို ပြန်ဖတ်လို့ ရပေမဲ့ မှားနေတဲ့စာရင်းကို အရန်အဖြစ် သိမ်းထားရင် နောက်မှ ပြန်တင်ချိန်မှာပါ မရှိသင့်တဲ့ ကွာဟချက် ကျန်ခဲ့မယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 238 · Backups
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.72
+        y: 0.45
+  - id: read-3
+    chapter: p. 239 · MVCC
+    narration: အောက်နားက query နဲ့ transaction ကို ခွဲဖတ်ပါ။ တစ်ခါမေးတိုင်း မူတစ်ခုစီ ယူတာနဲ့ အလုပ်တစ်ခုလုံးအတွက် တစ်မူပဲ ယူတာ နှစ်မျိုးလုံးမှာ မူကွဲတွေ သိမ်းနိုင်တယ်။ ဘယ်လောက်ကြာကြာ တစ်မူကိုပဲ မြင်ရမလဲဆိုတာ ကွာတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 239 · MVCC
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.72
+        y: 0.537
+  - id: read-4
+    chapter: p. 240 · Figure 7-7
+    narration: အပေါ်လိုင်းက အမှတ်ဆယ့်နှစ်၊ အောက်က ဆယ့်သုံးပါ။ ဒုတိယစာရင်းရဲ့ ငါးရာကို ဆယ့်သုံးက ဖျက်မှတ်တပ်ပြီး လေးရာကို အသစ်ရေးတယ်။ ဆယ့်နှစ်ရဲ့ မူထဲမှာ အဲဒီပြောင်းလဲမှု နှစ်ခုလုံး မပါလို့ ငါးရာပဲ ပြန်ဖတ်ရတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 240 · Figure 7-7
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.96
+        y: 0.098
+  - id: read-5
+    chapter: p. 241 · Indexes and snapshot isolation
+    narration: အပေါ်က စည်းကမ်းလေးချက်မှာ ကိုယ်စချိန် မပြီးသေးတဲ့ ရေးချက်ကို ဘယ်လိုဖယ်သလဲ ကြည့်ပါ။ အောက်က အညွှန်းက မူကွဲအားလုံးကို ညွှန်းထားရင် အညွှန်းတွေ့တာနဲ့ မပြီးဘူး။ မူဖန်တီးသူနဲ့ ဖျက်သူကိုပါ စစ်ရတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 241 · Indexes and snapshot isolation
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.68
+        y: 1
+  - id: read-6
+    chapter: p. 242 · B-tree root
+    narration: ပထမစာပိုဒ်နှစ်ခုက နောက်တစ်နည်းပါ။ ပြင်တဲ့စာမျက်နှာကနေ အမြစ်အထိ လမ်းတစ်လျှောက်ကိုပဲ အသစ်ကူးပြီး ကျန်တာကို မျှသုံးတယ်။ အမြစ်ဟောင်းကနေ ဝင်ဖတ်သူဟာ အဟောင်းကိုပဲ ဆက်မြင်ရမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 242 · B-tree root
+        url: https://dataintensive.net/
+    actions:
+      - id: book-6
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1.72
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: အချိန်ငါးမှာ စာရင်းကောက်ဖို့ snapshot ယူတယ်။ ဒီအချိန်အထိ အတည်ပြုထားတဲ့ မူကိုပဲ အစကနေ အဆုံးထိ ဖတ်မယ်။ [[mark:next]] အချိန်ခြောက်မှာ အဟောင်းကို ဖျက်ကြောင်း အမှတ်တပ်ပြီး မူသစ်တွေ ရေးတယ်။ မူကွဲတွေ အတူသိမ်းတာကို MVCC လို့ ခေါ်တယ်။ [[mark:last]] ခုနစ်မှာ ဒုတိယရုံကို ဖတ်လည်း မူဟောင်း ဖျက်ချက်က ကိုယ့်မြင်ကွင်းမှာ မပါဘူး။ မူသစ်လည်း မပါလို့ ခြောက်ဆယ်ပဲ ရတယ်။
@@ -322,8 +410,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 237-242
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -363,8 +451,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: အဖြေ ခ က ဘာလို့ ကိုက်သလဲ ပြန်စစ်ရအောင်။ လေးဆယ်နဲ့ ခုနစ်ဆယ်ဆိုတော့ တစ်ရာ့တစ်ဆယ်ပါ။ အတည်ပြုပြီးသားတွေချည်း ဖတ်ပေမဲ့ ရွှေ့တဲ့ ဆယ်အိတ်ကို နှစ်ကြိမ်ရေတွက်မိတာက read skew ပါ။ [[mark:notes]] ကိုယ်စဖတ်ချိန်မှာ မပြီးသေးတဲ့ တခြားအလုပ်တွေ နောက်မှ အတည်ပြုလည်း ကိုယ် မမြင်ရဘူး။ ပြန်ဖျက်ထားတာလည်း မယူဘူး။ အညွှန်းကနေ မူကွဲအားလုံးထဲက မြင်ခွင့်ရှိတာ ရွေးနိုင်သလို အမြစ်အသစ် ခွဲရေးတဲ့သစ်ပင်လည်း သုံးနိုင်တယ်။ စာရင်းစစ်တာ၊ အရန်ကူးတာ ကြာနေသရွေ့ သူတို့လိုတဲ့ မူဟောင်းကို မရှင်းသေးရဘူး။ Repeatable read ဆိုတဲ့ အမည်တူတိုင်း အာမခံချက် တူမတူ စစ်ပါ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 237-242
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: မူနံပါတ် တစ်ခုစီရဲ့ဘေးမှာ ဂိုဒေါင်နှစ်ရုံက အိတ်ရေကို အစုံလိုက် ထားတယ်။ တစ်ကြိမ်မှာ တစ်ရုံစီပဲ ရွေးဖတ်မယ်။ အဟောင်းကို မဖျက်သေးတာကြောင့် စာရင်းကောက်စဉ်က မူကို ပြန်ညွှန်းလို့ရတယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 237-242
         url: https://dataintensive.net/
@@ -374,27 +469,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: မူနံပါတ် တစ်ခုစီရဲ့ဘေးမှာ ဂိုဒေါင်နှစ်ရုံက အိတ်ရေကို အစုံလိုက် ထားတယ်။ တစ်ကြိမ်မှာ တစ်ရုံစီပဲ ရွေးဖတ်မယ်။ အဟောင်းကို မဖျက်သေးတာကြောင့် စာရင်းကောက်စဉ်က မူကို ပြန်ညွှန်းလို့ရတယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 237-242
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -485,15 +559,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အစက မေးခွန်းကို နောက်တစ်ခါ ကြုံရင် ဒီလိုစဉ်းစားပါ။ စုစုပေါင်း မှန်ချင်ရင် တစ်ချိန်တည်းက မူတွေကို ပေါင်းပါ။
@@ -501,10 +566,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 237-242
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

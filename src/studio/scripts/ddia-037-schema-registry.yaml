@@ -250,11 +250,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 181
-      - 185
+      - 147
+      - 150
 build:
   voiceProfile: pocket-alba-v1
   seed: 73037
@@ -316,6 +316,66 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 125 · Large file with lots of records
+    narration: အောက်က ခေါင်းစဉ်နှစ်ခုမှာ ရေးသူရဲ့ ပုံစံကို ဘယ်နှခါ တွဲသိမ်းလဲ နှိုင်းပါ။ မှတ်တမ်းသန်းချီ ပုံစံတူတဲ့ ဖိုင်ဆို အစမှာ တစ်ကြိမ်ထည့်ရုံပါ။ တစ်ကြောင်းချင်း အချိန်မတူဘဲ သိမ်းထားရင်တော့ အတန်းတိုင်းနဲ့ သက်ဆိုင်ရာ ပုံစံအမှတ် တွဲပေးရမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 4 · p. 125 · Large file with lots of records
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 1
+  - id: read-2
+    chapter: p. 126 · Dynamically generated schemas
+    narration: ဇယားတစ်ခုကနေ ဖိုင်ထုတ်တဲ့ ဥပမာကို လိုက်ပါ။ ကော်လံတစ်ခု ဖယ်ပြီး တစ်ခုတိုးတဲ့အခါ Avro က ကော်လံနာမည်တွေနဲ့ ပုံစံအသစ် ပြန်ဆောက်နိုင်တယ်။ နံပါတ်သုံးတဲ့နည်းမှာတော့ ဖယ်ပြီးသားအမှတ်ကို အသစ်ဆီ လွဲမပေးမိအောင် မှတ်ထားရမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 4 · p. 126 · Dynamically generated schemas
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0.466
+  - id: read-3
+    chapter: p. 127 · Code generation and dynamically typed languages
+    narration: အလယ်က Python နဲ့ Pig နမူနာတွေကို ကြည့်ပါ။ ဖိုင်ထဲမှာ ရေးသူရဲ့ သတ်မှတ်ချက်ပါပြီးသားဆိုရင် သီးသန့် class မထုတ်သေးဘဲ ဖတ်ပြီး သုံးသပ်နိုင်တယ်။ Java လို ဘာသာစကားမှာ ကုဒ်ကြိုထုတ်ပေးရင်တော့ အမျိုးအစား အလွဲကို မလည်ခင် စစ်နိုင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 4 · p. 127 · Code generation and dynamically typed languages
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0
+  - id: read-4
+    chapter: p. 128 · binary encodings based on schemas
+    narration: အလယ်က အချက်လေးချက်ထဲမှာ နေရာသက်သာတာအပြင် မှတ်တမ်းစာတမ်းအဖြစ် သုံးနိုင်တာကို ရှာပါ။ တကယ်ပြန်ဖတ်ရာမှာ သုံးရတဲ့ သတ်မှတ်ချက်မို့ လက်နဲ့ရေးထားတဲ့ မှတ်စုထက် လက်တွေ့နဲ့ ကိုက်နိုင်တယ်။ ပုံစံဟောင်းတွေပါ ရှိရင် မဖြန့်ခင် တွဲစမ်းနိုင်မယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 4 · p. 128 · binary encodings based on schemas
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.72
+        y: 0.018
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: ပုံစံတူ လက်မှတ်တစ်သန်းကို Avro ဖိုင်တစ်ဖိုင်တည်း ထုတ်ရင် အစမှာ ရေးသူရဲ့ သတ်မှတ်ချက်ကို တစ်ခါပဲ ထည့်ပါ။ [[mark:next]] ဒေတာဘေ့စ်ထဲမှာတော့ မှတ်တမ်းတစ်ခုချင်းစီရဲ့ ရှေ့မှာ ပုံစံအမှတ်ကို ထည့်မှ ပုံစံစုံ ဖတ်နိုင်တယ်။ [[mark:last]] စက်နှစ်လုံး တိုက်ရိုက်ဆက်သွယ်ရင် စချိတ်တဲ့အခါ နှစ်ဘက်သဘောတူတဲ့ ပုံစံရွေးပြီး အဲဒီချိတ်ဆက်မှုတစ်လျှောက် သုံးနိုင်တယ်။
@@ -323,8 +383,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 125-128
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -364,8 +424,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: အဖြေ ခ က ဘာလို့ ကိုက်သလဲ ပြန်စစ်ရအောင်။ ရေးတုန်းက အမှတ်နဲ့ ပုံစံစာရင်းထဲမှာ ပြန်ရှာမယ်။ ပုံစံတစ်ခုရဲ့ အဓိပ္ပာယ် ပြောင်းရင် အမှတ်အသစ်ယူပါ။ အဟောင်းကို ဖျက်လိုက်ရင် ဘိုက်ရှိပေမဲ့ ဖတ်မရနိုင်တော့ဘူး။ [[mark:notes]] ဇယားကနေ ဖိုင်ထုတ်တိုင်း ကော်လံအမည်တွေကို ယူပြီး Avro ပုံစံ အလိုအလျောက် ထုတ်လို့ရတယ်။ နံပါတ်သတ်မှတ်စရာ မလိုဘူး။ အမျိုးအစား ကြိုစစ်တဲ့ ဘာသာစကားမှာ ကုဒ်ထုတ်ပြီး မှားတာကို မလည်ခင် ဖမ်းနိုင်တယ်။ Python မှာတော့ ပုံစံဖတ်ပြီး တန်းသုံးနိုင်တယ်။ သတ်မှတ်ချက်ကို စာရွက်စာတမ်းလိုလည်း သုံးနိုင်သလို မဖြန့်ခင် ဗားရှင်းဟောင်းတွေနဲ့ စမ်းလို့ရတယ်။ ဘိုက်ဖတ်ရတယ်ဆိုရုံနဲ့ ဈေးနှုန်းမှန်ကြောင်း မသိနိုင်လို့ တန်ဖိုးလည်း စစ်ပါ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 125-128
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: ပုံစံစာရင်းကို ဆာဗာတစ်လုံးမှာ သွားရှာရမယ့်အစား အပေါ်ဆုံးက အဘိဓာန်ထဲမှာ သိမ်းထားတယ်။ အတန်းတစ်ကြောင်း ဖတ်တိုင်း ရှေ့ကအမှတ်ကို အရင်ယူပြီး အဲဒီအမှတ်နဲ့ ဆိုင်တဲ့ နာမည်စာရင်းကိုမှ တန်ဖိုးတွေနဲ့ တွဲမယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 125-128
         url: https://dataintensive.net/
@@ -375,27 +442,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: ပုံစံစာရင်းကို ဆာဗာတစ်လုံးမှာ သွားရှာရမယ့်အစား အပေါ်ဆုံးက အဘိဓာန်ထဲမှာ သိမ်းထားတယ်။ အတန်းတစ်ကြောင်း ဖတ်တိုင်း ရှေ့ကအမှတ်ကို အရင်ယူပြီး အဲဒီအမှတ်နဲ့ ဆိုင်တဲ့ နာမည်စာရင်းကိုမှ တန်ဖိုးတွေနဲ့ တွဲမယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 125-128
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -498,15 +544,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အစက မေးခွန်းကို နောက်တစ်ခါ ကြုံရင် ဒီလိုစဉ်းစားပါ။ ဒေတာရှိသရွေ့ ဖတ်နည်းလည်း ရှိပါစေ။
@@ -514,10 +551,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 125-128
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

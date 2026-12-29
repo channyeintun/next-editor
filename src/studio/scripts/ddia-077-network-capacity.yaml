@@ -253,11 +253,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 381
-      - 385
+      - 305
+      - 309
 build:
   voiceProfile: pocket-alba-v1
   seed: 73077
@@ -317,6 +317,80 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 283 · TCP Versus UDP
+    narration: အောက်က ဘောင်ထဲမှာ ဖုန်းပြောရင်း အသံခဏပြတ်တာကို ဥပမာပေးထားတယ်။ ပြန်ပို့ပေးချိန်မှာ ဖွင့်ရမယ့်အချိန် ကျော်သွားပြီဆိုရင် အသံအဟောင်းကို စောင့်တာထက် အဲဒီအပိုင်း ကျော်သွားတာက ပိုသင့်တော်နိုင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 283 · TCP Versus UDP
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 0.879
+  - id: read-2
+    chapter: p. 284 · ISDN
+    narration: အောက်ဆုံးစာပိုဒ်မှာ ရိုးရာဖုန်းလိုင်းက တစ်စက္ကန့်ကို အကွက်လေးထောင် ပို့တယ်။ အကွက်တစ်ခုတိုင်းမှာ တစ်ဖက်ကို ဆယ့်ခြောက်ဘစ်စီ ကြိုဖယ်ထားတယ်။ မြှောက်ကြည့်ရင် စက္ကန့်တိုင်း ခြောက်သောင်းလေးထောင်ဘစ် ရမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 284 · ISDN
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.72
+        y: 1
+  - id: read-3
+    chapter: p. 285 · bursty traffic
+    narration: ဖိုင်ကူးဖို့ လမ်းအကျယ် ကြိုရွေးရတဲ့ ဥပမာကို ဖတ်ပါ။ နည်းရွေးရင် လမ်းလွတ်နေလည်း နှေးမယ်။ များရွေးရင် အဲဒီလောက် မဖယ်ပေးနိုင်လို့ စတောင် မစရဘူး။ တစ်ခါတစ်ရံမှ အများကြီးပို့တဲ့အလုပ်အတွက် လိုသလို မျှသုံးတာ အကျိုးရှိတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 285 · bursty traffic
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.72
+        y: 0.443
+  - id: read-4
+    chapter: p. 286 · Latency and Resource Utilization
+    narration: ဖုန်းတစ်သောင်း ဆံ့တဲ့ကြိုးမှာ ကိုယ်တစ်ယောက်တည်း ပြောနေရင် ကျန်တဲ့ ကိုးထောင့်ကိုးရာကိုးဆယ့်ကိုးနေရာ ဘာဖြစ်မလဲ။ ကြိုခွဲထားရင် အလွတ်တွေကို ကိုယ်ယူမသုံးနိုင်ဘူး။ အောက်က တွက်စက်အလှည့် ခွဲသုံးပုံနဲ့ ယှဉ်ဖတ်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 286 · Latency and Resource Utilization
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.68
+        y: 0.022
+  - id: read-5
+    chapter: p. 287 · quality of service
+    narration: စာမျက်နှာအပေါ်က ကြာချိန် အာမခံချက်အကြောင်းနဲ့ အောက်က နာရီမေးခွန်းတွေကို ချိတ်ပါ။ အများသုံးကွန်ရက်မှာ ကြာချိန်ကို ကိန်းသေတစ်ခုနဲ့ သတ်မှတ်မရရင် ဘယ်နေရာက ဘယ်လိုတိုင်းပြီး စောင့်ချိန်ရွေးမလဲ ဆက်စဉ်းစားရမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 287 · quality of service
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.72
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: ရိုးရာ ကြိုးဖုန်းလို ဆက်သွယ်ချိန်တစ်လျှောက် လမ်းတစ်ဆင့်စီမှာ နေရာ ကြိုယူထားရင် ပုံမှန်နှုန်း ရမယ်။ တိတ်နေချိန်လည်း နေရာယူထားတယ်။ [[mark:next]] ပက်ကက်နည်းမှာ တခြားဆိုင် မပို့ချိန် အလွတ်နေရာ သုံးနိုင်တယ်။ တစ်ခါတည်း အများကြီး ပို့တတ်တဲ့ ဖိုင်ကူးအလုပ်နဲ့ ကိုက်တယ်။ [[mark:last]] နှစ်ဖက်စလုံး ရှစ်ဆယ်စီ ပို့ရင် ဝင်တာ တစ်ရာ့ခြောက်ဆယ်၊ ထွက်တာ တစ်ရာ။ နေရာရှိရင် ခြောက်ဆယ် တန်းစီမယ်။ မရှိရင် တချို့ ပျောက်မယ်။
@@ -324,8 +398,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 283-287
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -365,8 +439,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ဒီတော့ အဖြေ ခ ပါ။ လိုသလို မျှသုံးရင် ရှစ်ဆယ်စလုံး ပို့လို့ရတယ်။ အများဆုံး ဘယ်လောက် ကြာမယ်ဆိုတာကိုတော့ နှစ်ဆိုင် တပြိုင်နက် သုံးတဲ့အခါ အာမခံဖို့ ခက်လာတယ်။ [[mark:notes]] ကြာချိန်ကို ကန့်သတ်ချင်ရင် လမ်းတစ်လျှောက် စွမ်းရည်ဖယ်ထားပြီး လက်ခံမယ့် ဝန်ပမာဏကိုပါ ထိန်းရတယ်။ အများသုံးကွန်ရက်မှာ ဒီကတိ ရှိမယ်လို့ ယူဆလို့ မရဘူး။ TCP က ပျောက်တဲ့စာ ပြန်ပို့ပြီး အစဉ်တကျ ထုတ်ပေးလို့ နောက်စာပါ စောင့်ရနိုင်တယ်။ တိုက်ရိုက်စကားပြောတဲ့အခါ နောက်ကျတဲ့ အသံပိုင်းကို စောင့်မယ့်အစား ကျော်ချင်ရင် UDP ပေါ်မှာ ကိုယ်တိုင် စီမံနိုင်တယ်။ တန်းစီတာတော့ မပျောက်ဘူး။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 283-287
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: စာရင်းထဲက ကိန်းနှစ်ခုဟာ ဆိုင်တစ်ဆိုင်စီ ပို့ချင်တဲ့ စာအရေအတွက်ပါ။ သီးသန့်ခွဲရင် ဆိုင်တစ်ခုစီရဲ့ ပို့နိုင်နှုန်းကို သီးခြား ကန့်သတ်တယ်။ မျှသုံးရင် နှစ်ဆိုင်ပေါင်းကိုမှ ကန့်သတ်ပြီး ပို့ချင်သမျှထဲက တကယ်ပို့နိုင်တာ နုတ်ကြည့်မယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 283-287
         url: https://dataintensive.net/
@@ -376,27 +457,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: စာရင်းထဲက ကိန်းနှစ်ခုဟာ ဆိုင်တစ်ဆိုင်စီ ပို့ချင်တဲ့ စာအရေအတွက်ပါ။ သီးသန့်ခွဲရင် ဆိုင်တစ်ခုစီရဲ့ ပို့နိုင်နှုန်းကို သီးခြား ကန့်သတ်တယ်။ မျှသုံးရင် နှစ်ဆိုင်ပေါင်းကိုမှ ကန့်သတ်ပြီး ပို့ချင်သမျှထဲက တကယ်ပို့နိုင်တာ နုတ်ကြည့်မယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 283-287
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -487,15 +547,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: သင်ပုန်းပေါ်က အဆင့်တွေကို တစ်ခေါက် ပြန်လိုက်ကြည့်ပါ။ အလွတ်နေရာကို မျှသုံးနိုင်တာနဲ့ စောင့်ချိန်ကန့်သတ်နိုင်တာ ချိန်ကြည့်ပါ။
@@ -503,10 +554,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 283-287
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

@@ -251,11 +251,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 486
-      - 490
+      - 380
+      - 381
 build:
   voiceProfile: pocket-alba-v1
   seed: 73098
@@ -315,6 +315,52 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 358 · Coordinator failure
+    narration: ညှိနှိုင်းသူနဲ့ အဆက်ပြတ်တဲ့ အချိန်ကို ရွှေ့ကြည့်ပါ။ အဆင်သင့်လို့ မပြောရသေးခင် ပါဝင်သူက အလုပ်ဖျက်လို့ ရသေးတယ်။ ပြောပြီးသွားရင် တစ်ဖက်က အတည်ပြုပြီးပြီလား မသိတော့လို့ အချိန်ကုန်ရုံနဲ့ ဖျက်မရတော့ဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 358 · Coordinator failure
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 0.666
+  - id: read-2
+    chapter: p. 359 · Figure 9-10
+    narration: ကြယ်ပုံနဲ့ ပြထားတဲ့ ပျက်ချိန်မတိုင်ခင် ဒုတိယdatabaseဆီ အတည်ပြုစာ ရောက်သွားတယ်။ ပထမdatabaseမှာတော့ အဆင်သင့် ဖြစ်နေတဲ့အဆင့်က မတက်တော့ဘူး။ ညှိနှိုင်းသူ ပြန်လာရင် အရင် ရေးသိမ်းထားတဲ့ ဆုံးဖြတ်ချက်နဲ့ ဘယ်ဘက်ကို ဆက်ပြောရမလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 359 · Figure 9-10
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 2.35
+        y: 0
+  - id: read-3
+    chapter: p. 359 · Three-phase commit
+    narration: ပုံအောက်မှာ အဆင့်တစ်ဆင့် ထပ်တိုးတဲ့ နည်းကို ကြည့်ပါ။ ကွန်ရက်နဲ့ စက်တုံ့ပြန်ချိန် ဘယ်လောက်အထိ ကြာနိုင်မလဲ ကြိုသိမှ စောင့်ချိန်ကျော်ရင် ဘာလုပ်မလဲ ဆုံးဖြတ်လို့ရတယ်။ အခန်းရှစ်က နှောင့်နှေးမှုတွေရှိရင် ဒီယူဆချက် ခိုင်ပါ့မလား။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 359 · Three-phase commit
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0.991
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: နှစ်ဖက်လုံး ရပါတယ်လို့ ဖြေထားတဲ့ ဖြစ်ရပ်ကို ဆွဲမယ်။ ခုံဘက်က သူ့မဲကိုပဲ သိတယ်။ ပြင်ဆင်ပြီး အဖြေစောင့်နေတယ်။ [[mark:next]] ညှိနှိုင်းသူက အတည်ပြုမယ်လို့ disk ပေါ် တင်တယ်။ ငွေဘက်ဆီ ပို့ပြီး ခုံဘက်ဆီ မပို့ရသေးခင် ပျက်သွားတယ်။ [[mark:last]] ပြန်တက်ချိန် အမှာအမှတ်နဲ့ ဆုံးဖြတ်ချက် ပြန်ဖတ်ပြီး ခုံဘက်ဆီ အတည်ပြုခိုင်းမယ်။ အရင်ပေးထားတဲ့ ကတိကို အခု လိုက်နာရမယ်။
@@ -322,8 +368,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 358-359
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -363,8 +409,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ဒီတော့ အဖြေ က ပါ။ စောင့်ရမယ်။ ငွေဘက်မှာ အတည်ပြုပြီးသား ဖြစ်နိုင်တယ်။ ဒါမှမဟုတ် ငွေဘက်က ငြင်းထားလို့ ပယ်ပြီးသားလည်း ဖြစ်နိုင်တယ်။ ညှိနှိုင်းသူရဲ့ အဖြေ မသိသေးတာကို in doubt လို့ခေါ်တယ်။ [[mark:notes]] မဲမပေးရသေးခင် ပယ်နိုင်တာနဲ့ ရတယ်လို့ ဖြေပြီးမှ ပယ်တာ မတူဘူး။ မူရင်းညှိနှိုင်းသူရဲ့ ပြည့်စုံတဲ့ မှတ်တမ်းထဲမှာ အတည်ပြုချက် မရှိမှ ပယ်ဖို့ ဆုံးဖြတ်နိုင်တယ်။ disk ကိုယ်တိုင် ပျောက်ရင်တော့ အဲဒီလို ကောက်ချက်ချလို့ မရဘူး။ ဒီလိုစောင့်ရတာကြောင့် နှစ်ဆင့်နည်းက ပိတ်မိနိုင်တယ်။ သုံးဆင့်နည်းမှာလည်း စာပို့ချိန်နဲ့ စက်အဖြေချိန် အများဆုံးကို သိရမယ်။ ကြာချိန် အကန့်အသတ်မရှိရင် တကယ်ပျက်တာ ခွဲမရဘူး။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 358-359
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: ညှိနှိုင်းသူ disk ပေါ်က ဆုံးဖြတ်ချက်တစ်ခုနဲ့ ခုံဘက်က သိသလောက် အခြေအနေတစ်ခု ခွဲမှတ်ထားတယ်။ disk ပေါ်မှာ တကယ်ရှိနေတာနဲ့ ကိုယ်ဖတ်ခွင့်ရနေတာ ခွဲဖို့ သီးခြားခလုတ် သုံးထားတယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 358-359
         url: https://dataintensive.net/
@@ -374,27 +427,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: ညှိနှိုင်းသူ disk ပေါ်က ဆုံးဖြတ်ချက်တစ်ခုနဲ့ ခုံဘက်က သိသလောက် အခြေအနေတစ်ခု ခွဲမှတ်ထားတယ်။ disk ပေါ်မှာ တကယ်ရှိနေတာနဲ့ ကိုယ်ဖတ်ခွင့်ရနေတာ ခွဲဖို့ သီးခြားခလုတ် သုံးထားတယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 358-359
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -481,15 +513,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: သင်ပုန်းပေါ်က အဆင့်တွေကို တစ်ခေါက် ပြန်လိုက်ကြည့်ပါ။ ရတယ်လို့ ကတိပေးပြီးရင် တိတ်ဆိတ်နေတာကို ပယ်ခွင့်လို့ မယူပါနဲ့။
@@ -497,10 +520,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 358-359
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

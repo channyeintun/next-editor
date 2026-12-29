@@ -249,11 +249,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 131
-      - 135
+      - 110
+      - 112
 build:
   voiceProfile: pocket-alba-v1
   seed: 73027
@@ -313,6 +313,52 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 88 · Keeping everything in memory
+    narration: ဒေတာအားလုံး RAM ထဲ ဆံ့လာရင် ဖိုင်တွေ အပိုင်းလိုက် ဖတ်ရတဲ့ကုန်ကျစရိတ် သက်သာမယ်။ ဒါပေမဲ့ မီးပြတ်ပြီး ပြန်ဖွင့်တဲ့အခါ မှတ်တမ်းတွေ ဘယ်က ပြန်ယူမလဲ။ ဆံ့မဆံ့နဲ့ ပျောက်မပျောက်ကို ခွဲမေးပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 3 · p. 88 · Keeping everything in memory
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 1
+  - id: read-2
+    chapter: p. 89 · anti-caching
+    narration: မသုံးတာကြာတဲ့ အချက်အလက်ကို ဖိုင်ထဲ ယာယီရွှေ့ပြီး လိုလာရင် ပြန်ယူတယ်။ Operating system က စာမျက်နှာလိုက် ရွှေ့တာနဲ့ database က မှတ်တမ်းတစ်ခုချင်း ရွှေ့တာ ဘယ်လိုကွာလဲ။ အတူရှိပေမဲ့ တစ်ခုတည်း မကြာခဏ သုံးရင်ရော။
+    sources:
+      - title: DDIA · 2017 · Ch. 3 · p. 89 · anti-caching
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.72
+        y: 1
+  - id: read-3
+    chapter: p. 90 · indexes
+    narration: အပေါ်ဆုံးက သတိပေးချက်လေးကို ကြည့်ပါ။ တန်ဖိုးအချို့ ဖိုင်ထဲ ပြန်ချနိုင်ပေမဲ့ အညွှန်းတွေအားလုံး memory ထဲ ဆံ့ဖို့ လိုသေးတယ်။ ဖိုင်ပမာဏ မပြောင်းဘဲ key အရေအတွက် တိုးရင် ဘယ်နေရာမှာ အရင်ကျပ်လာမလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 3 · p. 90 · indexes
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.72
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: အချိန်တစ်ချက်က အခြေအနေကို ဓာတ်ပုံလို သိမ်းတယ်။ အစကနေ ပြန်တွက်ဖို့ မလိုတော့ပေမဲ့ နောက်ပိုင်း အပြောင်းအလဲတွေ မပါဘူး။ [[mark:next]] ရောင်းတာကို disk ပေါ်မှာ အစဉ်လိုက် မှတ်မယ်။ ဖတ်တဲ့အလုပ်က မှတ်ဉာဏ်ထဲကပဲ ဖတ်ပြီး disk ကို ပြန်ဆယ်ဖို့ သုံးတာပါ။ [[mark:last]] စက်ပြန်တက်တော့ ပုံရိပ်ထည့်ပြီး အဲဒီနောက်က အပြောင်းအလဲကိုပဲ တစ်ကြိမ်စီ ပြန်လည်အသုံးချမယ်။ ငါးထဲက နှစ်နုတ်လို့ သုံးပါ။
@@ -320,8 +366,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 88-90
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -361,8 +407,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ရွေးစရာထဲက အဖြေ ခ ကို ကြည့်ပါ။ အမှန်က သုံးအုပ်ပဲ ရှိတော့တယ်။ အဟောင်းကနေ ပြန်တင်ရင် ငါးလို့ပြပြီး မရှိတဲ့ နှစ်အုပ်ပါ ရောင်းမိနိုင်တယ်။ [[mark:notes]] disk သုံးတဲ့စနစ်မှာလည်း မကြာခဏဖတ်တဲ့ အပိုင်းတွေကို လည်ပတ်စနစ်က မှတ်ဉာဏ်ထဲ သိမ်းထားနိုင်တယ်။ အစကတည်းက မှတ်ဉာဏ်အတွက် ဆောက်ရင် disk ပုံစံ ပြောင်းရတဲ့ အလုပ်သက်သာပြီး အစုတွေ၊ ဦးစားပေးတန်းစီစာရင်းတွေ တိုက်ရိုက် ကိုင်တွယ်နိုင်တယ်။ ပျောက်လည်းပြန်ဆောက်နိုင်တဲ့ cache နဲ့ အတည်ပြုအမှာစာ မတူဘူး။ အခြားစက်ကို ကူးတာ၊ disk ပေါ်တင်တာ ဘယ်အချိန် ပြီးမှ လက်ခံကြောင်းပြန်မလဲ သတ်မှတ်ပါ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 88-90
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: မီးမပျက်ခင် ရေးပြီးသား အကြိမ်အရေအတွက်နဲ့ မှတ်တမ်းရဲ့ ရှေ့ပိုင်းကို ဖြတ်ယူတယ်။ ရောင်းတာဖြစ်လို့ အနှုတ်တွေကို ပုံရိပ်ဟောင်းထဲ ပေါင်းမယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 88-90
         url: https://dataintensive.net/
@@ -372,27 +425,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: မီးမပျက်ခင် ရေးပြီးသား အကြိမ်အရေအတွက်နဲ့ မှတ်တမ်းရဲ့ ရှေ့ပိုင်းကို ဖြတ်ယူတယ်။ ရောင်းတာဖြစ်လို့ အနှုတ်တွေကို ပုံရိပ်ဟောင်းထဲ ပေါင်းမယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 88-90
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -479,15 +511,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အဆင့်သုံးခုကို ပြန်ကြည့်ရင်း ဒီအချက်ကို မှတ်ထားပါ။ ဖတ်တဲ့နေရာနဲ့ ပြန်ဆယ်တဲ့နေရာ ခွဲစဉ်းစားပါ။
@@ -495,10 +518,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 88-90
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

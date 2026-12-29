@@ -251,11 +251,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 66
-      - 70
+      - 68
+      - 71
 build:
   voiceProfile: pocket-alba-v1
   seed: 73014
@@ -315,6 +315,52 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 46 · MapReduce Querying
+    narration: အောက်က SQL မှာ တစ်လအတွင်း တွေ့တဲ့ ငါးမန်းအရေအတွက် စုချင်တယ်။ စောင့်ကြည့်မှတ်တမ်း ဘယ်နှစောင်ရှိလဲ ရေတွက်တာနဲ့ မှတ်တမ်းတိုင်းမှာ တွေ့တဲ့ အကောင်ရေ ပေါင်းတာ ဘယ်လိုကွာလဲ။ GROUP BY က ဘယ်တန်ဖိုးနဲ့ အုပ်စုခွဲလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 2 · p. 46 · MapReduce Querying
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 0
+  - id: read-2
+    chapter: p. 47 · emit
+    narration: map ထဲက emit ကို ကြည့်ပါ။ ဘယ်ဘက်မှာ နှစ်နဲ့လကို တွဲပြီး ညာဘက်မှာ အကောင်ရေ ထည့်တယ်။ တူညီတဲ့ နှစ်နဲ့လ နောက်တစ်ကြိမ် ထွက်လာရင် အဲဒီတန်ဖိုးတွေကို ဘယ် function က စုမလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 2 · p. 47 · emit
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.72
+        y: 0
+  - id: read-3
+    chapter: p. 48 · 1995-12
+    narration: ဒီဇင်ဘာ တစ်ထောင်ကိုးရာကိုးဆယ့်ငါးမှာ သုံးကောင်နဲ့ လေးကောင် တွေ့တယ်။ လတူတဲ့အတွက် reduce ဆီ အတူရောက်ပြီး ခုနစ်ကောင် ရတယ်။ အောက်က aggregation pipeline မှာ အတူတူ စုတဲ့အလုပ်ကို ဘယ်လိုရေးထားလဲ ပြန်ရှာပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 2 · p. 48 · 1995-12
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.72
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: ပြေစာတစ်ခုချင်းကနေ ရက်ကိုချန်ပြီး နှစ်နဲ့ လအတွဲနဲ့ အရေအတွက် ထုတ်မယ်။ ဒီလို အတွဲအဖြစ် ပြောင်းပေးတဲ့ အဆင့်က map ပါ။ [[mark:next]] သော့တူတာတွေ တစ်စုတည်းရောက်အောင် စုတယ်။ တူတဲ့လအတွက် ဆိုင်မတူတာတွေကို အတူတူ ပေါင်းချင်သလားဆိုတာလည်း ဒီသော့ကပဲ ဆုံးဖြတ်တယ်။ [[mark:last]] တစ်စုချင်းရဲ့ အရေအတွက်တွေကို ပေါင်းပေးတာ reduce ပါ။ နှစ်ကို ဖြုတ်ထားရင် ငါးရမယ်။ နှစ်ပါရင် နှစ်နဲ့ သုံး သီးခြားရမယ်။
@@ -322,8 +368,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 46-49
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -363,8 +409,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ဒီတော့ အဖြေ ခ ပါ။ တစ်နှစ်စီ သီးခြားသိချင်တာမို့ နှစ်နဲ့လ တွဲရမယ်။ အုပ်စုခွဲတဲ့ သော့မှားရင် ပေါင်းနည်းမှန်လည်း အဖြေမှားတယ်။ [[mark:notes]] လုပ်ဆောင်ချက်က ပေးထားတဲ့ အချက်ပဲယူပြီး အပြင်မှာ အပြောင်းအလဲမလုပ်ရင် အလုပ်ပျက်တဲ့အခါ ပြန်တွက်လို့ရတယ်။ ငွေနှစ်ခါမဖြတ်မိအောင် map ထဲမှာ ငွေမဖြတ်ပါနဲ့။ SQL မှာ အုပ်စုခွဲပြီး စုစုပေါင်းတောင်းနိုင်တယ်။ MongoDB ရဲ့ aggregation pipeline မှာ ကိုက်တာရွေး၊ အုပ်စုဖွဲ့၊ စုပေါင်းတဲ့ အဆင့်တွေ သတ်မှတ်နိုင်တယ်။ အဆင့်မြင့် ဘာသာစကားနဲ့ ရေးလည်း နောက်က စက်ခွဲတွက်လို့ ရတယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 46-49
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: အတွဲထဲက ရက်စွဲကို ဖြတ်ယူပြီး အုပ်စုနာမည်ပေးထားတယ်။ အဲဒီအုပ်စုအတွက် အရင်ပေါင်းထားတာ ရှိရင် ဆက်ပေါင်းမယ်။ မရှိသေးရင် သုညကစမယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 46-49
         url: https://dataintensive.net/
@@ -374,27 +427,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: အတွဲထဲက ရက်စွဲကို ဖြတ်ယူပြီး အုပ်စုနာမည်ပေးထားတယ်။ အဲဒီအုပ်စုအတွက် အရင်ပေါင်းထားတာ ရှိရင် ဆက်ပေါင်းမယ်။ မရှိသေးရင် သုညကစမယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 46-49
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -487,15 +519,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: သင်ပုန်းပေါ်က အဆင့်တွေကို တစ်ခေါက် ပြန်လိုက်ကြည့်ပါ။ ဘာတွေကို အတူပေါင်းမလဲဆိုတာ သော့က ဆုံးဖြတ်တယ်။
@@ -503,10 +526,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 46-49
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

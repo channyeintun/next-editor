@@ -1,6 +1,7 @@
 import { sha256Hex } from "../shared/sha256Hex";
 import { isPdfDocument, PDF_BYTE_LIMIT } from "../core/src/pdf";
 import { pdfObjectId, publishedScriptObjectPath } from "./plans/publishedScripts";
+import { selectedBook } from "./localBook";
 import type { StudioPdf, SharedPdf } from "./pdf";
 import type { PdfDocument } from "../core/src/pdf";
 import type { LessonScript } from "./script/schema";
@@ -9,7 +10,7 @@ import type { Recording } from "../core/src/types";
 import { recordedPdf } from "../core/src/machine/pdfTrack";
 import { firstValueDifference } from "./valueDifference";
 
-function unpack(pin: Exclude<StudioPdf, SharedPdf>): PdfDocument {
+function unpack(pin: Extract<StudioPdf, { base64: string }>): PdfDocument {
   return { name: pin.name, bytes: Uint8Array.from(atob(pin.base64), (c) => c.charCodeAt(0)) };
 }
 
@@ -43,12 +44,13 @@ export async function preparePdf(plan: {
 }) {
   const pin = plan.pdf;
   if (!pin) return;
-  const source = "asset" in pin ? await fetchPdf(pin) : unpack(pin);
+  const source: PdfDocument =
+    "local" in pin ? selectedBook(pin) : "asset" in pin ? await fetchPdf(pin) : unpack(pin);
   const { loadPdf } = await import("../components/pdf/loadPdf");
   const task = loadPdf(source);
   try {
     const pdf = await task.promise;
-    const range = "asset" in pin ? pin.pages : undefined;
+    const range = "pages" in pin ? pin.pages : undefined;
     if (range && range[1] > pdf.numPages)
       throw new Error(`PDF range ends past page ${pdf.numPages} of ${source.name}`);
     const total = range ? range[1] - range[0] + 1 : pdf.numPages;
@@ -65,7 +67,7 @@ export async function preparePdf(plan: {
     const excerpt: PdfDocument = {
       name: plan.lesson.slug + ".pdf",
       bytes,
-      ...("asset" in pin ? { excerpt: { sha256: pin.sha256, pages: range } } : {}),
+      ...("sha256" in pin ? { excerpt: { sha256: pin.sha256, pages: range } } : {}),
     };
     if (!isPdfDocument(excerpt)) throw new Error(`Cannot extract pages from ${source.name}`);
     return excerpt;
@@ -76,7 +78,7 @@ export async function preparePdf(plan: {
 
 export function pdfMatchesPlan(plan: StudioPlan, recording: Recording, prepared?: PdfDocument) {
   if (!plan.pdf) return false;
-  const document = "asset" in plan.pdf ? prepared : unpack(plan.pdf);
+  const document = "base64" in plan.pdf ? unpack(plan.pdf) : prepared;
   if (!document) return false;
   const events = recording.pdfEvents ?? [];
   let previous = { page: 1, zoom: 1, x: 0.5, y: 0.5, isOpen: false };

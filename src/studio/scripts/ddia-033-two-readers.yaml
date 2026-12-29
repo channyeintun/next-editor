@@ -254,11 +254,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 161
-      - 165
+      - 132
+      - 136
 build:
   voiceProfile: pocket-alba-v1
   seed: 73033
@@ -282,7 +282,7 @@ scenes:
     chapter: ဖုန်းအဟောင်းက လက်မှတ်အသစ်ကို ဖတ်နိုင်မလား
     narration: ကားလက်မှတ်မှာ ခုံနံပါတ်အပြင် အထပ်ပါ ထည့်တော့မယ်။ [[mark:choice]]  ဖုန်းဟောင်းတွေမှာ မသိတဲ့အကွက်ပါရင် လက်မှတ်မဖွင့်ဘူး။ ဘယ်ဘက်ကို အရင်ပြင်ရမလဲ။ [[mark:think]] ခဏရပ်ပြီး ကိုယ်ရွေးမယ့်ဘက်ကို အကြောင်းပြပါ။ [[mark:clue]] လက်မှတ်အသစ်တစ်စောင် ထွက်သွားတဲ့အချိန်မှာ အရင်ဖုန်းနဲ့ ဖွင့်ကြည့်မယ်ဆိုပါစို့။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 111-114
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 110-114
         url: https://dataintensive.net/
     actions:
       - id: show-opening
@@ -318,15 +318,89 @@ scenes:
         target:
           x: 0.49
           y: 0.82
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
-    narration: ခုံနံပါတ်ကို မှတ်ဉာဏ်ထဲက လိပ်စာနဲ့ ပို့လို့မရဘူး။ တခြားစက်မှာလည်း ပြန်ဖော်နိုင်မယ့် ဘိုက်အစဉ်အဖြစ် ပြောင်းတာကို encoding လို့ ခေါ်တယ်။ [[mark:next]] ဘိုက်တွေကနေ တန်ဖိုးပြန်ဖော်တာက decoding ပါ။ ဖတ်စက်အသစ်က အထပ်မပါတဲ့ လက်မှတ်ဟောင်းကို အောက်ထပ်လို့ နားလည်ရင် နောက်ကြောင်းပြန် ဖတ်နိုင်တယ်။ ဒါက backward compatibility ပါ။ [[mark:last]] လက်မှတ်အသစ်ကို ဖတ်စက်ဟောင်းက ဖတ်နိုင်တာက forward compatibility ပါ။ အပေါ်ထပ်နဲ့ အောက်ထပ် ခုံနံပါတ်ထပ်ရင်တော့ အထပ်ကို ကျော်ဖတ်ရုံနဲ့ ခုံမှန်မှာ မဟုတ်ဘူး။
+  - id: read-1
+    chapter: p. 110 · Chapter 4 map
+    narration: မြေပုံမှာ JSON ရဲတိုက်က REST ပင်လယ်အော်နားမှာ ရှိတယ်။ တစ်ဖက်က Binary Encodings ပင်လယ်ကွေ့တစ်လျှောက်မှာတော့ Avro၊ Protocol Buffers နဲ့ Thrift ကို တွေ့မယ်။ ဒီနေရာမှာ ဘယ်နည်းနဲ့ ဝန်ဆောင်မှုကို ခေါ်မလဲဆိုတာနဲ့ ပို့မယ့်အချက်တွေကို ဘယ်လိုရေးထည့်မလဲဆိုတာ ခွဲစဉ်းစားပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 111-114
+      - title: DDIA · 2017 · Ch. 4 · p. 110 · Chapter 4 map
         url: https://dataintensive.net/
     actions:
       - id: hide-choice
         type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+        y: 0.5
+  - id: read-2
+    chapter: p. 111 · schema-on-read
+    narration: အလယ်ပိုင်းက schema ပြောင်းပုံ နှစ်မျိုးကို ယှဉ်ဖတ်ပါ။ ဇယားမှာ ကော်လံတိုးတဲ့အခါ အားလုံးအတွက် စည်းကမ်းပြောင်းတယ်။ ဖတ်ချိန်မှ ပုံစံသတ်မှတ်မယ်ဆိုရင် နှစ်ပေါင်းများစွာက စာရင်းနဲ့ အသစ်တွေ ရောနေနိုင်လို့ ဖတ်သူဘက်မှာ ဘာလုပ်ဖို့လိုမလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 4 · p. 111 · schema-on-read
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.72
+        y: 0.97
+  - id: read-3
+    chapter: p. 112 · Backward compatibility
+    narration: အပေါ်က rolling upgrade ဥပမာမှာ စက်တချို့ကိုပဲ အရင်ပြောင်းထားတယ်။ အောက်က ခေါင်းစဉ်နှစ်ခု ဖတ်ရင် ဘယ်သူက ဖတ်သူလဲ အရင်ပြောကြည့်ပါ။ အသစ်က အဟောင်းကို ဖတ်တာ backward ဖြစ်ပြီး အဟောင်းက အသစ်ကို ဖတ်နိုင်ဖို့တော့ မသိတာကို ကျော်တတ်ရမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 4 · p. 112 · Backward compatibility
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0.373
+  - id: read-4
+    chapter: p. 113 · Language-Specific Formats
+    narration: အောက်တစ်ဝက်မှာ Java နဲ့ Ruby ဘေးက Python ရဲ့ pickle ကို ရှာပါ။ မူလ object ပြန်ရဖို့ class ပါ ပြန်တည်ဆောက်ရတယ်။ အဲဒီအတွက် နှစ်ကြာမှ တခြားဘာသာနဲ့ ဖွင့်ဖို့ခက်သလို မယုံရတဲ့နေရာက ပို့တဲ့ pickle ကို ဖွင့်တာ အန္တရာယ်ရှိတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 4 · p. 113 · Language-Specific Formats
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.68
+        y: 0.567
+  - id: read-5
+    chapter: p. 114 · JSON, XML, and Binary Variants
+    narration: ဘာသာစကားတစ်မျိုးတည်းကို မမှီချင်ရင် ဒီစာရင်းက သုံးမျိုးကို ကြည့်ပါ။ တန်ဖိုးတစ်ခုမှာ ဂဏန်းတွေပဲ ပါနေရင် CSV ဖတ်သူက ကိန်းလား စာသားလား ဘယ်လိုသိမလဲ။ နှစ်ဘက် ဖိုင်ဖွင့်တတ်ရုံနဲ့ အဓိပ္ပာယ်တူစွာ ဖတ်နိုင်ပြီလို့ မယူဆပါနဲ့။
+    sources:
+      - title: DDIA · 2017 · Ch. 4 · p. 114 · JSON, XML, and Binary Variants
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.68
+        y: 0.231
+  - id: trace
+    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
+    narration: ခုံနံပါတ်ကို မှတ်ဉာဏ်ထဲက လိပ်စာနဲ့ ပို့လို့မရဘူး။ တခြားစက်မှာလည်း ပြန်ဖော်နိုင်မယ့် ဘိုက်အစဉ်အဖြစ် ပြောင်းတာကို encoding လို့ ခေါ်တယ်။ [[mark:next]] ဘိုက်တွေကနေ တန်ဖိုးပြန်ဖော်တာက decoding ပါ။ ဖတ်စက်အသစ်က အထပ်မပါတဲ့ လက်မှတ်ဟောင်းကို အောက်ထပ်လို့ နားလည်ရင် နောက်ကြောင်းပြန် ဖတ်နိုင်တယ်။ ဒါက backward compatibility ပါ။ [[mark:last]] လက်မှတ်အသစ်ကို ဖတ်စက်ဟောင်းက ဖတ်နိုင်တာက forward compatibility ပါ။ အပေါ်ထပ်နဲ့ အောက်ထပ် ခုံနံပါတ်ထပ်ရင်တော့ အထပ်ကို ကျော်ဖတ်ရုံနဲ့ ခုံမှန်မှာ မဟုတ်ဘူး။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 110-114
+        url: https://dataintensive.net/
+    actions:
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -366,10 +440,17 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ရွေးစရာထဲက အဖြေ ခ ကို ကြည့်ပါ။ မသိတဲ့အကွက်ကို ကျော်ဖတ်တတ်အောင် အရင်ပြင်ပါ။ ဖုန်းတိုင်း အဆင့်မြှင့်ပြီးပြီလို့ မယူဆနိုင်သေးရင် ဖုန်းဟောင်းအတွက် ပုံစံဟောင်းကို ဆက်ပေးရမယ်။ [[mark:notes]] ဆာဗာတွေကို တစ်စုချင်း လဲတဲ့ rolling upgrade မှာ ဗားရှင်းနှစ်မျိုးကြား အပြန်အလှန် ဖတ်ရတယ်။ ပြဿနာတွေ့လို့ ကုဒ်ဟောင်းပြန်တင်ရင်လည်း ရေးပြီးသား ဒေတာသစ် ကျန်မယ်။ ဘာသာစကားတစ်ခုရဲ့ အရာဝတ္ထုပုံစံကို တိုက်ရိုက်သိမ်းတဲ့နည်းမှာ အခြားဘာသာနဲ့ ပြန်ဖတ်ဖို့ ခက်တယ်။ အတန်းသတ်မှတ်ချက်ပြောင်းရင် ပျက်နိုင်တယ်။ မယုံရတဲ့ရင်းမြစ်က ရလာတဲ့ pickle ကို ပြန်မဖွင့်ပါနဲ့။ ဖွင့်ရင်း ကုဒ်လည်နိုင်တယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 111-114
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 110-114
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: ဖုန်းသစ်က ပို့တဲ့ လက်မှတ်ကို JSON နဲ့ ဘိုက်ပြောင်းပြီး တစ်ခါတည်း ပြန်ဖွင့်မယ်။ ရလာတဲ့ အကွက်နာမည်တွေထဲက ဖုန်းဟောင်းသိတဲ့ ခုံဆိုတာကို ဖယ်ကြည့်ရင် သူမသိတာတွေ ကျန်မယ်။ တကယ်ဖုန်းနှစ်လုံး ချိတ်စရာမလိုအောင် ဖတ်စည်းကမ်းကိုပဲ ဒီမှာ ရေးထားတယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 110-114
         url: https://dataintensive.net/
     actions:
       - id: hide-board
@@ -377,27 +458,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: ဖုန်းသစ်က ပို့တဲ့ လက်မှတ်ကို JSON နဲ့ ဘိုက်ပြောင်းပြီး တစ်ခါတည်း ပြန်ဖွင့်မယ်။ ရလာတဲ့ အကွက်နာမည်တွေထဲက ဖုန်းဟောင်းသိတဲ့ ခုံဆိုတာကို ဖယ်ကြည့်ရင် သူမသိတာတွေ ကျန်မယ်။ တကယ်ဖုန်းနှစ်လုံး ချိတ်စရာမလိုအောင် ဖတ်စည်းကမ်းကိုပဲ ဒီမှာ ရေးထားတယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 111-114
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -430,7 +490,7 @@ scenes:
     chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
     narration: မသိတဲ့အကွက်ကို ပယ်မယ့် စည်းကမ်းကို ပိတ်ပါ။ ဖတ်စက်ဟောင်းမှာ ဘာပေါ်မလဲ။ [[mark:change]] ခဏရပ်ပြီး အရင် ကိုယ်တိုင် ပြင်ကြည့်ပါ။ [[mark:insert]] ပြင်ထားတဲ့ စာကြောင်းကို မူလနဲ့ ယှဉ်ကြည့်ပါ။ ပြန်မပြေးခင် အဖြေက ဘယ်လိုပြောင်းမလဲ ခန့်မှန်းကြည့်ပါ။ [[mark:rerun]] နောက်တစ်ခါ ပြန်တွက်ကြည့်ရအောင်။ [[mark:compare]] စစချင်း လက်မှတ်ကို ငြင်းတယ်။ စည်းကမ်းပိတ်တော့ ခုံခုနစ်လို့ ပြတယ်။ အထပ်မပါလည်း ခုံရှာနိုင်မှ ဒီရလဒ်ကို လက်ခံပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 111-114
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 110-114
         url: https://dataintensive.net/
     actions:
       - id: highlight
@@ -473,7 +533,7 @@ scenes:
     chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
     narration: ဖတ်စက်အသစ်မှာ အထပ် မဖြစ်မနေ ပါရမယ်ဆိုရင် ဘယ်ဘက်က ပျက်မလဲ။ [[mark:pause]] ဒီမှာ ခဏရပ်ပြီး ကိုယ့်ဘာသာ ဖြေကြည့်ပါဦး။ [[mark:solution]] အထပ်မပါတဲ့ လက်မှတ်ဟောင်း အားလုံးကို ဖတ်မရတော့လို့ နောက်ကြောင်းပြန်ဖတ်နိုင်မှု ပျက်တယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 111-114
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 110-114
         url: https://dataintensive.net/
     actions:
       - id: show-task
@@ -488,26 +548,13 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အဆင့်သုံးခုကို ပြန်ကြည့်ရင်း ဒီအချက်ကို မှတ်ထားပါ။ ရေးသူနဲ့ ဖတ်သူ လဲပြီး နှစ်ဘက်လုံး စစ်ပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 111-114
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 110-114
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

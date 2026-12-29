@@ -252,11 +252,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 311
-      - 315
+      - 242
+      - 248
 build:
   voiceProfile: pocket-alba-v1
   seed: 73063
@@ -280,7 +280,7 @@ scenes:
     chapter: ပစ္စည်းပဲ လျော့သွားရင်
     narration: စာအုပ်တစ်အုပ် ရောင်းလိုက်လို့ လက်ကျန်စာရင်းက နုတ်ပြီးပြီ။ [[mark:choice]]  အရောင်းစာရင်း မသွင်းခင် စက်ပိတ်သွားတယ်။ နှစ်ခုလုံးကို transaction တစ်ခုတည်းမှာ ထည့်ထားပြီး အတည်မပြုရသေးရင် ပြန်ဖွင့်ချိန် ဘာတွေ့သင့်လဲ။ [[mark:think]] အဖြေမကြည့်ခင် ကိုယ်ထင်တာ ရေးကြည့်ပါဦး။ [[mark:clue]] ရောင်းပြီးတဲ့အုပ်ရေနဲ့ ကျန်တဲ့အုပ်ရေ ပေါင်းကြည့်ပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 221-226
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 220-226
         url: https://dataintensive.net/
     actions:
       - id: show-opening
@@ -316,15 +316,117 @@ scenes:
         target:
           x: 0.49
           y: 0.82
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
-    narration: ဆိုင်ဖွင့်ချိန် စာရင်းနှစ်ခု ပေါင်းရင် ဆယ့်နှစ်ပါ။ ရောင်းရုံနဲ့ ဒီစုစုပေါင်း မပြောင်းရဘူးဆိုတာ ကိုယ့်လုပ်ငန်းရဲ့ စည်းကမ်းပါ။ [[mark:next]] တစ်အုပ် နုတ်အပြီးမှာ စုစုပေါင်း ခဏပျက်နေတယ်။ ဒီကြားက အခြေအနေကို တခြားငွေကိုင်တွေ မြင်ရမလားဆိုတာ isolation အဆင့်နဲ့ ဆိုင်တယ်။ [[mark:last]] အတည်မပြုရသေးတော့ လက်ကျန်နုတ်ထားတာ ပြန်ရုပ်သိမ်းမယ်။ ပြန်ဖြည့်ဖို့ ကိုယ်တိုင် နောက်ထပ် ပြန်အမ်းစာရင်းတစ်ခု သွင်းစရာ မလိုပါဘူး။
+  - id: read-1
+    chapter: p. 220 · Chapter 7 map
+    narration: အောက်ခြေက ပိရမစ်နှစ်ခုမှာ No Dirty Reads နဲ့ No Dirty Writes လို့ ရေးထားတယ်။ လမ်းအတိုင်း MVCC ကို ဖြတ်ပြီး No Write Skew တံခါးဝကို တက်ကြည့်ပါ။ လူနှစ်ယောက်လုံးက အတည်ပြုပြီးသား စာရင်းကိုပဲ ဖတ်ထားပေမယ့် တစ်ယောက်တစ်ကြောင်းစီ ပြင်လိုက်တဲ့အခါ စာရင်းတစ်ခုလုံးရဲ့ စည်းကမ်း ပျက်နိုင်သေးတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 221-226
+      - title: DDIA · 2017 · Ch. 7 · p. 220 · Chapter 7 map
         url: https://dataintensive.net/
     actions:
       - id: hide-choice
         type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+        y: 0.5
+  - id: read-2
+    chapter: p. 221 · Transactions
+    narration: အဖွင့်မှာပါတဲ့ ပျက်နိုင်ပုံစာရင်းကို ဖတ်ကြည့်ပါ။ အလယ်မှာ အက်ပ်ပိတ်သွားတာ၊ စာရေးနေတုန်း ကွန်ရက်ပြတ်တာနဲ့ လူနှစ်ယောက် ပြိုင်ရေးတာကို ခွဲခြစ်ပါ။ သုံးမျိုးစလုံးကို တစ်နည်းတည်းနဲ့ ကာလို့ရမလား စဉ်းစားကြည့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 221 · Transactions
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0
+  - id: read-3
+    chapter: p. 222 · The Slippery Concept of a Transaction
+    narration: အပေါ်ဆုံးစာပိုဒ်မှာ commit နဲ့ abort ကို တွဲရှာပါ။ ဖတ်တာနဲ့ ရေးတာတွေကို တစ်ခုတည်းလို စုခွင့်ရရင် အလယ်မှာ ပျက်သွားတဲ့အခါ ဘယ်နှကြောင်း ပြီးခဲ့သလဲဆိုတာ အက်ပ်က တစ်ခုချင်း ပြန်တွက်စရာ လျော့သွားမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 222 · The Slippery Concept of a Transaction
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 1
+  - id: read-4
+    chapter: p. 223 · The Meaning of ACID
+    narration: ခေါင်းစဉ်အောက်က စကားလုံးလေးခုကို ခွဲဖတ်ပါ။ အောက်နားက BASE ဆိုတဲ့ အမည်နဲ့ ယှဉ်တဲ့အခါ နှစ်ဖက်လုံးမှာ နာမည်သိရုံနဲ့ ဘာကို အာမခံထားမှန်း မသိသေးဘူး။ အထူးသဖြင့် isolation ကို ဘယ်အထိပေးသလဲ ဆက်ဖတ်ရမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 223 · The Meaning of ACID
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.68
+        y: 0.647
+  - id: read-5
+    chapter: p. 224 · abortability
+    narration: စာမျက်နှာအလယ်က abortability ဆိုတဲ့ အကြံကို ကြည့်ပါ။ hard drive ပြည့်သွားလို့ အတည်မပြုနိုင်ရင် အရင်ရေးပြီးသမျှ ပြန်ဖျက်နိုင်တာကို ပြောတယ်။ အောက်က consistency လေးမျိုးထဲမှာ ဒီအခန်းအတွက် နောက်ဆုံးတစ်ချက်ကို ရွေးပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 224 · abortability
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.72
+        y: 0.617
+  - id: read-6
+    chapter: p. 225 · invariants
+    narration: အပေါ်က စာရင်းကိုင်ဥပမာမှာ အဝင်နဲ့ အထွက် ညီရမယ်ဆိုတဲ့ စည်းကမ်းကို ရှာပါ။ အမှတ်မထပ်ရဆိုတာကို databaseက စစ်ပေးနိုင်တယ်။ ငွေကိန်းကို ဘယ်လို မှန်အောင် ပြင်ရမလဲဆိုတာတော့ အက်ပ်က သတ်မှတ်ပေးရတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 225 · invariants
+        url: https://dataintensive.net/
+    actions:
+      - id: book-6
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1.72
+        y: 0
+  - id: read-7
+    chapter: p. 226 · Figure 7-1
+    narration: ပုံထဲက အပေါ်လမ်းနဲ့ အောက်လမ်းကို ဘယ်ကနေ ညာဘက် လိုက်ပါ။ နှစ်ယောက်စလုံး လေးဆယ့်နှစ်ကို ဖတ်ပြီး တစ်ပေါင်းလို့ လေးဆယ့်သုံးစီ ရေးကြတယ်။ နှစ်ခါ အောင်မြင်တယ်လို့ အဖြေရပေမဲ့ ဘာလို့ လေးဆယ့်လေး မဖြစ်သလဲ တွေ့ပြီလား။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 226 · Figure 7-1
+        url: https://dataintensive.net/
+    actions:
+      - id: book-7
+        type: pdf.show
+        at:
+          scene: start
+        page: 7
+        zoom: 2.35
+        y: 0
+  - id: trace
+    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
+    narration: ဆိုင်ဖွင့်ချိန် စာရင်းနှစ်ခု ပေါင်းရင် ဆယ့်နှစ်ပါ။ ရောင်းရုံနဲ့ ဒီစုစုပေါင်း မပြောင်းရဘူးဆိုတာ ကိုယ့်လုပ်ငန်းရဲ့ စည်းကမ်းပါ။ [[mark:next]] တစ်အုပ် နုတ်အပြီးမှာ စုစုပေါင်း ခဏပျက်နေတယ်။ ဒီကြားက အခြေအနေကို တခြားငွေကိုင်တွေ မြင်ရမလားဆိုတာ isolation အဆင့်နဲ့ ဆိုင်တယ်။ [[mark:last]] အတည်မပြုရသေးတော့ လက်ကျန်နုတ်ထားတာ ပြန်ရုပ်သိမ်းမယ်။ ပြန်ဖြည့်ဖို့ ကိုယ်တိုင် နောက်ထပ် ပြန်အမ်းစာရင်းတစ်ခု သွင်းစရာ မလိုပါဘူး။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 220-226
+        url: https://dataintensive.net/
+    actions:
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -364,10 +466,17 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ရွေးစရာထဲက အဖြေ က ကို ကြည့်ပါ။ မူလလက်ကျန် ပြန်ရှိရမယ်။ Transaction က ဖတ်တာတွေ ရေးတာတွေကို အလုပ်တစ်ခုအဖြစ် စုထားပေးတယ်။ ပြီးရင် commit လုပ်ပြီး အတည်ပြုတယ်။ မပြီးလို့ abort လုပ်ရင် ရေးထားသမျှ ပြန်ဖျက်ပေးတာကို atomicity လို့ ခေါ်တယ်။ [[mark:notes]] ACID ထဲက consistency က မှန်နေတဲ့စာရင်းကို နောက်ထပ် မှန်တဲ့အခြေအနေတစ်ခုဆီ ပို့နိုင်ဖို့ပါ။ တစ်အုပ်နုတ်ပြီး နှစ်အုပ်ရောင်းတယ်လို့ ရေးမိရင် နှစ်ခုစလုံး အတည်ပြုသွားနိုင်တယ်။ ဒီလို စည်းကမ်းကို ပရိုဂရမ်က စစ်ရမယ်။ တချို့ကို ဒေတာဘေ့စ်မှာ ကန့်သတ်ချက်အနေနဲ့ ထည့်လို့ရတယ်။ အတည်ပြုပြီးတာ ပျောက်မသွားစေဖို့က durability ပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 221-226
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 220-226
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: ပထမစာကြောင်းမှာ အတည်ဖြစ်ပြီးသား လက်ကျန်နဲ့ ရောင်းပြီးအုပ်ရေကို တွဲထားတယ်။ ရောင်းတဲ့အဆင့်တွေကိုတော့ သီးခြား မူကြမ်းမှာ အရင်တွက်မယ်။ စာရင်းနှစ်ခုလုံး ပြောင်းပြီးမှ မူကြမ်းကို အတည်အဖြစ် ကူးယူခွင့်ပေးထားတယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 220-226
         url: https://dataintensive.net/
     actions:
       - id: hide-board
@@ -375,27 +484,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: ပထမစာကြောင်းမှာ အတည်ဖြစ်ပြီးသား လက်ကျန်နဲ့ ရောင်းပြီးအုပ်ရေကို တွဲထားတယ်။ ရောင်းတဲ့အဆင့်တွေကိုတော့ သီးခြား မူကြမ်းမှာ အရင်တွက်မယ်။ စာရင်းနှစ်ခုလုံး ပြောင်းပြီးမှ မူကြမ်းကို အတည်အဖြစ် ကူးယူခွင့်ပေးထားတယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 221-226
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -428,7 +516,7 @@ scenes:
     chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
     narration: ပြီးဆုံးကြောင်း သတ်မှတ်ထားတဲ့ တန်ဖိုးကို အမှန် ပြောင်းကြည့်ပါ။ နောက်ဆုံးက စုစုပေါင်း ပြောင်းမလား။ [[mark:change]] ခဏရပ်ပြီး အရင် ကိုယ်တိုင် ပြင်ကြည့်ပါ။ [[mark:insert]] ပြင်ထားတဲ့ စာကြောင်းကို မူလနဲ့ ယှဉ်ကြည့်ပါ။ ပြန်မပြေးခင် အဖြေက ဘယ်လိုပြောင်းမလဲ ခန့်မှန်းကြည့်ပါ။ [[mark:rerun]] နောက်တစ်ခါ ပြန်တွက်ကြည့်ရအောင်။ [[mark:compare]] ပထမ ဆယ့်နှစ်နဲ့ သုည၊ အခု ဆယ့်တစ်နဲ့ တစ် ဖြစ်သွားပေမဲ့ နှစ်ခါလုံး ပေါင်းလဒ် ဆယ့်နှစ်ပါ။ ဒီမှာ စာရင်းမူကြမ်းနဲ့ အတည်ပြုတာကို ပုံဖော်ထားတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 221-226
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 220-226
         url: https://dataintensive.net/
     actions:
       - id: highlight
@@ -467,7 +555,7 @@ scenes:
     chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
     narration: အရောင်းနဲ့ လက်ကျန် နှစ်ခုစလုံး မှန်ပေမဲ့ လက်ခံဖြတ်ပိုင်း ထုတ်လို့မရရင် ဘာကို ပြန်လုပ်မလဲ။ [[mark:pause]] ဒီမှာ ခဏရပ်ပြီး ကိုယ့်ဘာသာ ဖြေကြည့်ပါဦး။ [[mark:solution]] အတည်ပြုပြီးသား အရောင်းနံပါတ်နဲ့ ဖြတ်ပိုင်းပဲ ပြန်ထုတ်ပါ။ အရောင်းကိုပါ ပြန်သွင်းရင် နှစ်ခါနုတ်မိမယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 221-226
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 220-226
         url: https://dataintensive.net/
     actions:
       - id: show-task
@@ -482,26 +570,13 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အဆင့်သုံးခုကို ပြန်ကြည့်ရင်း ဒီအချက်ကို မှတ်ထားပါ။ အတူမှန်ရမယ့် စာရင်းတွေကို အတူ အတည်ပြုပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 221-226
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 220-226
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

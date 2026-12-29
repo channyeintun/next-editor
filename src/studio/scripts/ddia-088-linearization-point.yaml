@@ -250,11 +250,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 436
-      - 440
+      - 346
+      - 351
 build:
   voiceProfile: pocket-alba-v1
   seed: 73088
@@ -314,6 +314,94 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 324 · Linearizability
+    narration: ဘောလုံးပွဲပုံကို တစ်ခါပြန်ကြည့်ပါ။ ရလဒ်ကို စက်တစ်လုံးမှာပဲ သိမ်းထားသလို လူတိုင်းမြင်ရမယ်ဆိုရင် Alice က ပွဲပြီးတာ မြင်ပြီးနောက်မှ စစ်တဲ့ Bob က နောက်ပြန်သွားလို့ မရတော့ဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 324 · Linearizability
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 0
+  - id: read-2
+    chapter: p. 325 · Figure 9-2
+    narration: အောက်ဆုံးက C ရဲ့ တစ်လို့ ရေးတဲ့ အချိန်တန်းကို အပေါ်က A ရဲ့ အဖတ်တွေနဲ့ ယှဉ်ပါ။ ရေးမစခင်က သုည၊ ပြီးသွားမှ တစ်ဆိုတာ ရှင်းတယ်။ အလယ်မှာ တန်းချင်းထပ်နေတဲ့ အဖတ်က ဘယ်အဖြေ ရနိုင်မလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 325 · Figure 9-2
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 2.35
+        y: 0.741
+  - id: read-3
+    chapter: p. 326 · regular register
+    narration: ရေးနေတုန်း ဖတ်ရင် အဟောင်းဖြစ်ဖြစ် အသစ်ဖြစ်ဖြစ် ဖြေလို့ရတယ်ဆိုတဲ့ စည်းကမ်းကို ဖတ်ပါ။ အဲဒီကြားမှာပဲ လူနှစ်ယောက် ရှေ့ဆင့်နောက်ဆင့် ဖတ်မယ်ဆိုရင် ပထမလူက အသစ်ရပြီး နောက်လူက အဟောင်းရတာကို ဒီစည်းကမ်းနဲ့ တားလို့ရသေးလား။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 326 · regular register
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.72
+        y: 1
+  - id: read-4
+    chapter: p. 327 · Figure 9-3
+    narration: အပေါ်က A က တစ်လို့ အဖြေရပြီး အောက်က B စဖတ်တဲ့ဘက် ဆင်းလာတဲ့ မြားကိုကြည့်ပါ။ C ဆီ ရေးပြီးကြောင်း စာပြန်မရောက်သေးလည်း ဒီအဖတ်နှစ်ခု မထပ်တော့လို့ B ကို သုညလို့ ဖြေလို့ မရတော့ဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 327 · Figure 9-3
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 2.35
+        y: 0.026
+  - id: read-5
+    chapter: p. 328 · Figure 9-4
+    narration: အမှတ်တွေကို ဘယ်ကနေ ညာဘက် လိုက်ဖတ်ပါ။ D က သုညကနေ သုံးလို့ ပြောင်းချင်ချိန် တန်ဖိုးက ပြောင်းပြီးသားမို့ မအောင်မြင်ဘူး။ နောက်ဆုံး အရိပ်ခြယ်ထားတဲ့ B ရဲ့အဖတ်မှာ A က လေးကို မြင်ပြီးသား ဖြစ်နေလို့ နှစ်လို့ ပြန်ဖြေလို့ မရဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 328 · Figure 9-4
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 2.35
+        y: 0.148
+  - id: read-6
+    chapter: p. 329 · Linearizability Versus Serializability
+    narration: ဘေးဘောင်ထဲက အဓိပ္ပာယ်နှစ်ခုကို တွဲဖတ်ပါ။ တစ်ခုက တန်ဖိုးတစ်ခုချင်း ပြောင်းချိန်နဲ့ အပြင်က မြင်ရတဲ့ အချိန်အစဉ်ကို ညှိတယ်။ နောက်တစ်ခုက အတန်းအများကြီးကို ကိုင်တဲ့ transaction တွေ တစ်ခုပြီးတစ်ခု လုပ်သလို ဖြစ်ဖို့ပါ။ နှစ်ခုတွဲတာကို strict serializability လို့ ခေါ်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 329 · Linearizability Versus Serializability
+        url: https://dataintensive.net/
+    actions:
+      - id: book-6
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1.68
+        y: 0.248
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: အချိန်တစ်ကနေ ကိုးအတွင်း တစ်နေရာမှာ ခုံ ရောင်းပြီးဖြစ်သွားမယ်။ အဲဒါနဲ့ အချိန်ထပ်နေတဲ့ ဖတ်ချက်တစ်ခုတည်းဆို အဟောင်းရော အသစ်ပါ ဖြစ်နိုင်တယ်။ [[mark:next]] အေက အချိန်နှစ်မှာ မေးပြီး လေးမှာ ရောင်းပြီးလို့ ကြားတယ်။ ပြောင်းမှတ်ဟာ နောက်အကျဆုံး လေးမှာ ဖြစ်ခဲ့ရမယ်။ [[mark:last]] ဘီက ငါးမှာမှ စမေးတော့ ပြောင်းမှတ်ကျော်ခဲ့ပြီ။ ကိုးအထိ ရေးသူ အဖြေ မရသေးလည်း ဘီက အဟောင်း ပြန်ရလို့ မရတော့ဘူး။
@@ -321,8 +409,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 324-329
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -362,8 +450,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: အဖြေ က က ဘာလို့ ကိုက်သလဲ ပြန်စစ်ရအောင်။ တစ်မှတ်တည်း ချမရဘူး။ Linearizability ဆိုတာ အလုပ်တစ်ခုစီ စခေါ်ချိန်နဲ့ အဖြေရချိန်ကြား တစ်နေရာမှာ ချက်ချင်း အကျိုးသက်ရောက်သလို အစဉ်ချလို့ ရရမယ်။ တကယ် မထပ်တဲ့ အလုပ်တွေရဲ့ ရှေ့နောက်အစဉ်ကို မပြောင်းရဘူး။ [[mark:notes]] အတည်ပြုချက်၊ ဖတ်ချက်၊ ရှိပြီးသားမူကို စစ်ပြီး တစ်ခါတည်း ပြင်ချက်တွေရဲ့ အဝင်အထွက်ချိန် မှတ်ပြီး ကိုက်တဲ့အစဉ် ရှိမရှိ စစ်နိုင်တယ်။ ဒါက တစ်ခုချင်းဆိုင်ရာ လတ်ဆတ်မှုပါ။ အတန်းများစွာကို စုပြင်တဲ့ အလုပ်တွေ အစဉ်တစ်ခုအတိုင်း မှန်ဖို့က serializability ပါ။ တစ်ခုချင်း လတ်ဆတ်လည်း ညစောင့်နှစ်ယောက် အတူနားတာ ဖြစ်နိုင်တယ်။ အလုပ်အစုလိုက်ပါ တကယ့်ရှေ့နောက်အစဉ် လိုက်ရင် strict serializability လို့ ခေါ်တယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 324-329
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: စစ်ချင်တာက ပထမလူ အဖြေရပြီးမှ နောက်လူ စမေးသလားဆိုတာပါ။ အချိန်အစဉ်နဲ့ သူတို့မြင်တဲ့ ခုံအခြေအနေ နှစ်ခုကို တွဲစစ်မယ်။ ခုံကို ပြန်လွှတ်တဲ့ ရေးချက် မရှိဘူးလို့ အရင် သတ်မှတ်ထားတယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 324-329
         url: https://dataintensive.net/
@@ -373,27 +468,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: စစ်ချင်တာက ပထမလူ အဖြေရပြီးမှ နောက်လူ စမေးသလားဆိုတာပါ။ အချိန်အစဉ်နဲ့ သူတို့မြင်တဲ့ ခုံအခြေအနေ နှစ်ခုကို တွဲစစ်မယ်။ ခုံကို ပြန်လွှတ်တဲ့ ရေးချက် မရှိဘူးလို့ အရင် သတ်မှတ်ထားတယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 324-329
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -480,15 +554,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အစက မေးခွန်းကို နောက်တစ်ခါ ကြုံရင် ဒီလိုစဉ်းစားပါ။ အလုပ်တစ်ခုကို တစ်မှတ်ချ၊ မထပ်တဲ့ အစဉ်ကို မပြောင်းပါနဲ့။
@@ -496,10 +561,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 324-329
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

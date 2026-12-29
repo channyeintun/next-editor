@@ -253,11 +253,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 506
-      - 510
+      - 392
+      - 397
 build:
   voiceProfile: pocket-alba-v1
   seed: 73102
@@ -317,6 +317,94 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 370 · Membership and Coordination Services
+    narration: ZooKeeper မှာ ဘာဒေတာမျိုး သိမ်းဖို့ ရည်ရွယ်သလဲ ကြည့်ပါ။ မှတ်ဉာဏ်ထဲ ဆံ့တဲ့ အချက်အလက်နည်းနည်းကို hard drive ပေါ်လည်း ရေး၊ မိတ္တူလည်း ကူးထားတယ်။ ပြောင်းလဲမှုတစ်ခုစီရဲ့ တိုးသွားတဲ့ zxid ကို ဘယ်အလုပ်အတွက် ပြန်သုံးနိုင်မလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 370 · Membership and Coordination Services
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 0
+  - id: read-2
+    chapter: p. 371 · Change notifications
+    narration: ပုံမှန် ဆက်သွယ်နေတဲ့ စက်တစ်လုံး ပျောက်သွားချိန် ဘာတွေ ဆက်ဖြစ်လဲ လိုက်ဖတ်ပါ။ ဆက်သွယ်ခွင့် သက်တမ်းကုန်ရင် ယာယီမှတ်တမ်း ပျောက်သွားတယ်။ အဲဒီနေရာကို စောင့်ကြည့်နေသူတွေ အပြောင်းအလဲသိပြီး တာဝန်ပြန်ယူဖို့ စစ်နိုင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 371 · Change notifications
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0.164
+  - id: read-3
+    chapter: p. 372 · Service discovery
+    narration: ဝန်ဆောင်မှုတစ်ခု ဘယ်စက်မှာရှိလဲ ရှာဖို့ DNS က အဟောင်း ခဏပြတာနဲ့ ခေါင်းဆောင် ဘယ်သူလဲ အတည်ပြုတာကို ခွဲပါ။ မဲပေးတဲ့ စက်သုံးလုံး ငါးလုံးလောက်နဲ့ ဆက်သွယ်သုံးစွဲတဲ့ စက်ထောင်ချီကို ဘယ်လို ခွဲထားလဲ ကြည့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 372 · Service discovery
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0.44
+  - id: read-4
+    chapter: p. 373 · membership service
+    narration: အဖွဲ့ဝင်စာရင်းထဲ အမှတ်အငယ်ဆုံးစက်ကို ခေါင်းဆောင်ထားမယ်ဆိုတဲ့ ဥပမာကို ကြည့်ပါ။ စာရင်းမတူရင် ရွေးနည်းတူလည်း အဖြေမတူနိုင်ဘူး။ စက်တကယ် ရပ်သလား မသေချာပေမဲ့ ဘယ်စက်ကို အဖွဲ့ထဲ ဆက်ထားမလဲ တူတူဆုံးဖြတ်နိုင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 373 · membership service
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.72
+        y: 0
+  - id: read-5
+    chapter: p. 374 · Uniqueness constraint
+    narration: အနှစ်ချုပ်ထဲက နာမည်မထပ်စေဖို့ စစ်တာ၊ lock နဲ့ သက်တမ်းပါတဲ့ အသုံးပြုခွင့်၊ အဖွဲ့ဝင်စာရင်းတွေကို တစ်ခုချင်း ကြည့်ပါ။ အားလုံးမှာ ရွေးစရာတွေထဲက ဘယ်တစ်ခုကို အတည်ယူမလဲဆိုတဲ့ ဘုံမေးခွန်းကို ကိုယ့်စကားနဲ့ ပြန်ပြောကြည့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 374 · Uniqueness constraint
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.68
+        y: 0.505
+  - id: read-6
+    chapter: p. 375 · ZooKeeper
+    narration: နောက်ဆုံးစာပိုဒ်တွေမှာ ခေါင်းဆောင် ပျက်ချိန် အလိုအလျောက် အစားထိုးဖို့ သက်သေပြပြီးသား နည်းကို သုံးဖို့ အကြံပေးထားတယ်။ ကိုယ့်အလုပ်မှာ နှစ်ဖက် ပြိုင်ရေးပြီး နောက်မှ ပေါင်းလို့ ရသလား ပြန်မေးပါ။ ရရင် အဖြေတစ်ခုတည်း ချက်ချင်းရွေးဖို့ မလိုတဲ့ နေရာတွေ ရှိတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 375 · ZooKeeper
+        url: https://dataintensive.net/
+    actions:
+      - id: book-6
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1.72
+        y: 0.033
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: အေက ယာယီပိုင်ဆိုင်မှု တစ်ခုတင်တယ်။ လွတ်မှ ယူနိုင်တယ်။ အချက်ပြစာ အပြန်အလှန် ပို့နေလို့ ဆက်သွယ်မှု ခဏပြတ်ရုံနဲ့ ချက်ချင်း မပျောက်ဘူး။ [[mark:next]] သတ်မှတ်ချိန်အထိ အချက်မရလို့ ဆက်သွယ်မှုသက်တမ်း ကုန်သွားရင် ယာယီမှတ်တမ်း ပျောက်မယ်။ စောင့်ကြည့်ထားတဲ့ ဘီကို အပြောင်းအလဲ အကြောင်းကြားမယ်။ [[mark:last]] ဘီက လက်ရှိအခြေအနေ ပြန်ဖတ်ပြီး အလွတ်ကို ယှဉ်ယူမယ်။ ရေးခွင့်အမှတ်သစ်နဲ့ အလုပ်ဆက်မယ်။ အေ့ဘက် အမှန်တကယ် ပျက်သလား သိစရာမလိုဘူး။
@@ -324,8 +412,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 370-375
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -365,8 +453,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ရွေးစရာထဲက အဖြေ က ကို ကြည့်ပါ။ ဘယ်အပိုင်းကို ဘယ်စက် တာဝန်ယူသလဲ ဆိုတဲ့ မှတ်တမ်းငယ်လေး ညှိရင်ရပါပြီ။ ZooKeeper လို ဝန်ဆောင်မှုမှာ မဲပေးစက် သုံးလုံး၊ ငါးလုံးနဲ့ အသုံးပြုစက် အများကြီးကို ညှိပေးနိုင်တယ်။ [[mark:notes]] အဖွဲ့ဝင်စာရင်းက ဘယ်စက်တွေကို လက်ရှိ ထည့်တွက်မယ်လို့ သဘောတူတာပါ။ စက်အားလုံးရဲ့ ကျန်းမာရေး အမှန်ကို သိတာ မဟုတ်ဘူး။ စက်ဝင်ထွက်ရင် အလုပ် ပြန်ခွဲနိုင်တယ်။ လိပ်စာရှာတာမျိုးအတွက်တော့ သိမ်းထားတဲ့ အဟောင်းကို ခဏသုံးလို့ရရင် မဲပေးစရာ မလိုပါဘူး။ ခေါင်းဆောင်ပျက်ရင် ပြန်လာသည်အထိ စောင့်တာ၊ လူကိုယ်တိုင် ပြောင်းတာ၊ စမ်းသပ်ထားတဲ့ သဘောတူညီမှုနည်းနဲ့ အလိုအလျောက် ပြောင်းတာ ရွေးနိုင်တယ်။ နောက်မှ ပေါင်းလို့ရတဲ့စာတွေဆို ဒီစရိတ် မလိုနိုင်ဘူး။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 370-375
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: အချက်ပြစာ မကြားရတဲ့ ကြာချိန်ကို သတ်မှတ်ထားတဲ့ သက်တမ်းနဲ့ တိုက်မယ်။ ပိုင်ရှင်ဟောင်းရဲ့ ယာယီမှတ်တမ်းကို ဘယ်တော့ ဖယ်ခွင့်ရလဲ၊ နောက်လူ ဘယ်တော့ ဝင်ယူခွင့်ရလဲ အဆင့်နှစ်ဆင့် ခွဲထားတယ်။ ကွန်ရက်စာတွေကိုတော့ ဒီမှာ ထည့်မပို့ထားပါဘူး။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 370-375
         url: https://dataintensive.net/
@@ -376,27 +471,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: အချက်ပြစာ မကြားရတဲ့ ကြာချိန်ကို သတ်မှတ်ထားတဲ့ သက်တမ်းနဲ့ တိုက်မယ်။ ပိုင်ရှင်ဟောင်းရဲ့ ယာယီမှတ်တမ်းကို ဘယ်တော့ ဖယ်ခွင့်ရလဲ၊ နောက်လူ ဘယ်တော့ ဝင်ယူခွင့်ရလဲ အဆင့်နှစ်ဆင့် ခွဲထားတယ်။ ကွန်ရက်စာတွေကိုတော့ ဒီမှာ ထည့်မပို့ထားပါဘူး။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 370-375
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -483,15 +557,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အဆင့်သုံးခုကို ပြန်ကြည့်ရင်း ဒီအချက်ကို မှတ်ထားပါ။ အလုပ်ခွဲတာကို ညှိပါ။ အသိပေးစာ ရရုံနဲ့ ပိုင်ရှင်ဖြစ်ပြီလို့ မယူပါနဲ့။
@@ -499,10 +564,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 370-375
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

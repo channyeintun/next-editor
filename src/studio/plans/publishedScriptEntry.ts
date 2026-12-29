@@ -43,6 +43,9 @@ export async function publishedScriptFileOf(bytes: Uint8Array): Promise<Publishe
       ...(script.lesson.pdf && "asset" in script.lesson.pdf
         ? { pdf: script.lesson.pdf.sha256 }
         : {}),
+      ...(script.lesson.pdf && "local" in script.lesson.pdf
+        ? { localPdf: script.lesson.pdf.sha256 }
+        : {}),
       title: script.lesson.title,
       locale: script.lesson.locale,
       runtimeMode: defaultRuntimeModeOf(script.runtime),

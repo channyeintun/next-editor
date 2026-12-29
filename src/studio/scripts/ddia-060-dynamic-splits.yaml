@@ -252,11 +252,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 296
-      - 300
+      - 234
+      - 236
 build:
   voiceProfile: pocket-alba-v1
   seed: 73060
@@ -316,6 +316,52 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 212 · Dynamic partitioning
+    narration: အပေါ်က HBase ဥပမာမှာ အရွယ်ဆယ်ဂစ်ဂါဘိုက် ကျော်တဲ့အခါ နှစ်ပိုင်းခွဲတယ်။ သတ်မှတ်ချက် မကျော်သေးရင် တစ်ပိုင်းပဲ ရှိနေနိုင်တယ်။ အလယ်က pre-splitting ဆိုတာ စဖွင့်တုန်းကတည်းက အလုပ်ပြန့်စေဖို့ နယ်နိမိတ် ကြိုချပေးတာပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 6 · p. 212 · Dynamic partitioning
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 0
+  - id: read-2
+    chapter: "p. 213 · Operations: Automatic or Manual Rebalancing"
+    narration: အပေါ်ပိုင်းမှာ ဒေတာအရွယ်အစားနဲ့ ခွဲမယ့်အစား စက်တစ်လုံးတိုးတိုင်း အပိုင်းအချို့ခွဲယူတဲ့နည်းကို ကြည့်ပါ။ အောက်မှာတော့ ဘယ်အချိန် ရွှေ့မလဲဆိုတာ ဆွေးနွေးတယ်။ စက်က အစီအစဉ်ဆွဲပေးပြီး လူက စစ်ပြီးမှ လက်ခံတဲ့ အလယ်လမ်းလည်း ရှိတယ်။
+    sources:
+      - title: "DDIA · 2017 · Ch. 6 · p. 213 · Operations: Automatic or Manual Rebalancing"
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0.858
+  - id: read-3
+    chapter: p. 214 · cascading failure
+    narration: အပေါ်ဆုံးက အကြောင်းအကျိုးကို တစ်ဆင့်စီ လိုက်ကြည့်ပါ။ အလုပ်များလို့ နှေးတာကို ပျက်တယ်ထင်ပြီး ဒေတာအများကြီး စကူးတယ်။ ကူးတာက ကွန်ရက်နဲ့ တခြားစက်တွေကိုပါ ဝန်ထပ်ပိစေလို့ သူတို့ပါ ထပ်နှေးမယ်။ ဘယ်အဆင့်မှာ လူက ဝင်စစ်မလဲ ရွေးပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 6 · p. 214 · cascading failure
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.72
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: ဆယ်ကျော်တဲ့အခါ ဆယ့်နှစ်ယူနစ် ရှိတယ်ဆိုပါစို့။ အကွာအဝေးအလယ်ကို ဖြတ်တာထက် ဒေတာပမာဏ တစ်ဝက်စီကျအောင် ဖြတ်မှတ်ရွေးပါ။ [[mark:next]] ဖျက်ရင်းနဲ့ တစ်ပိုင်းက တစ်ယူနစ်ပဲ ကျန်ရင် ဘေးချင်းကပ်တဲ့ သုံးယူနစ်အပိုင်းနဲ့ ပြန်ပေါင်းနိုင်တယ်။ [[mark:last]] နောက်နည်းက တစ်စက်ကို နှစ်ပိုင်းထားမယ်လို့ သတ်မှတ်တာပါ။ လေးစက်မှာ ရှစ်ပိုင်းရှိပြီး စက်တိုးမှ အပိုင်းထပ်ခွဲမယ်။
@@ -323,8 +369,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 212-214
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -364,8 +410,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ရွေးစရာထဲက အဖြေ က ကို ကြည့်ပါ။ အမှတ်တွေ ဘယ်လို ပြန့်မလဲ သိထားရင် လေးပိုင်းကြိုခွဲပြီး တစ်စက်တစ်ပိုင်း ကျအောင်ထားပါ။ အရွယ်အစားနဲ့ပဲ စောင့်ခွဲရင် ဆယ်မကျော်မချင်း ကျန်သုံးစက် အားနေနိုင်တယ်။ [[mark:notes]] ပထမနည်းမှာ ဒေတာတိုးသလို အပိုင်းရေ တိုးတယ်။ ဒုတိယနည်းမှာ စက်ဝင်လာတဲ့အခါ ရှိပြီးသားအပိုင်းအချို့ကို ခွဲပြီး တစ်ဝက် ယူတယ်။ ကျပန်းရွေးရင် အမြဲမညီနိုင်ဘူး။ အလိုအလျောက် ဝန်ပြန်ခွဲစနစ်က နှေးနေတဲ့စက်ကို ပျက်တယ်လို့ မှားယူဆပြီး အများကြီးကူးရင် ကွန်ရက်ပါ ပိလာမယ်။ တခြားစက်တွေပါ ဆက်နှေးနိုင်လို့ လူက အဆိုပြုချက်စစ်ပြီးမှ ရွှေ့တာ၊ ကူးနှုန်း ကန့်တာတွေ စဉ်းစားပါ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 212-214
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: အပိုင်းသုံးခုရဲ့ အရွယ်ကို တစ်ခုချင်းစီ ကန့်သတ်ချက်နဲ့ တိုက်မယ်။ ကျော်မှ တစ်ဝက်ယူပြီး ကျန်တဲ့အရွယ်ကို နုတ်တွက်လို့ မကိန်းဖြစ်လည်း တစ်ခုမပျောက်ဘူး။ ဒီတစ်ခေါက်မှာ အသစ်ဖြစ်လာတဲ့ အပိုင်းတွေကို ပြန်မခွဲသေးဘူး။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 212-214
         url: https://dataintensive.net/
@@ -375,27 +428,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: အပိုင်းသုံးခုရဲ့ အရွယ်ကို တစ်ခုချင်းစီ ကန့်သတ်ချက်နဲ့ တိုက်မယ်။ ကျော်မှ တစ်ဝက်ယူပြီး ကျန်တဲ့အရွယ်ကို နုတ်တွက်လို့ မကိန်းဖြစ်လည်း တစ်ခုမပျောက်ဘူး။ ဒီတစ်ခေါက်မှာ အသစ်ဖြစ်လာတဲ့ အပိုင်းတွေကို ပြန်မခွဲသေးဘူး။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 212-214
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -482,15 +514,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အဆင့်သုံးခုကို ပြန်ကြည့်ရင်း ဒီအချက်ကို မှတ်ထားပါ။ အပိုင်းရေကို ဒေတာနဲ့ ညှိမလား၊ စက်နဲ့ ညှိမလား ရွေးပါ။
@@ -498,10 +521,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 212-214
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

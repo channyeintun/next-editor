@@ -251,11 +251,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 566
-      - 570
+      - 460
+      - 465
 build:
   voiceProfile: pocket-alba-v1
   seed: 73114
@@ -283,7 +283,7 @@ scenes:
     chapter: စက္ကန့်တိုင်း တန်းစီသူ တိုးနေတယ်
     narration: လက်မှတ်ဝယ်ပြီးကြောင်း တစ်စက္ကန့်မှာ စာဆယ်စောင် ဝင်တယ်။ [[mark:choice]]  ပုံနှိပ်စက်က ခြောက်စောင်ပဲ ထုတ်နိုင်တယ်။ အပိုစာ ရှစ်စောင်ဆံ့တဲ့ အကန့် ထားလိုက်ရင် တစ်နေ့လုံး အဆင်ပြေမလား။ [[mark:think]] တစ်ဖက်ကို ရွေးပြီး ကျန်တစ်ဖက် ဘာကြောင့် မကိုက်သလဲ စဉ်းစားကြည့်ပါ။ [[mark:clue]] စက္ကန့်တိုင်း ဝင်တာထဲက ထွက်တာနုတ်ပြီး ဘယ်လောက် ကျန်လဲ တွက်ပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 439-443
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 438-443
         url: https://dataintensive.net/
     actions:
       - id: show-opening
@@ -319,15 +319,103 @@ scenes:
         target:
           x: 0.49
           y: 0.82
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
-    narration: ဝယ်ယူပြီးတဲ့ အချက်ကို အချိန်၊ လက်မှတ်နံပါတ်နဲ့အတူ ဖြစ်ရပ်တစ်ခုအဖြစ် ပို့မယ်။ ပို့သူကို producer၊ အမျိုးအစားတူ ဖြစ်ရပ်တွေ စုတဲ့နေရာကို topic လို့ ခေါ်တယ်။ [[mark:next]] စာယူပြီး အလုပ်လုပ်တဲ့ consumer က ခြောက်စောင်ပဲ ထုတ်တယ်။ အသစ်ရောက်မရောက် ခဏခဏ လှမ်းမေးရင် စာမရှိချိန်မှာပါ အလုပ်ပိုတယ်။ အသစ်ရောက်မှ အကြောင်းကြားပေးနိုင်တယ်။ [[mark:last]] စောင့်စာရင်းမှာ လေးစောင်ကနေ ရှစ်စောင် ဖြစ်လာတယ်။ ပြည့်လာသလို ပို့သူဘက်ကို နှေးခိုင်းတာ backpressure ပါ။ မပို့ရသေးတာကို ပို့သူဘက်မှာ ဘယ်လိုကိုင်မလဲပါ စီစဉ်ရမယ်။
+  - id: read-1
+    chapter: p. 438 · Chapter 11 map
+    narration: Kafka နဲ့ Kinesis ရှိတဲ့ Forest of Logs ကနေ Flink ဆီ တက်ပြီး နာရီစင်ဘေးက ပြတင်းပေါက်ကို ရှာပါ။ အဖြစ်အပျက်တွေ ဆက်ဝင်နေတဲ့အတွက် ငါးမိနစ်စာစီ အပိုင်းဖြတ်ပြီး ရေတွက်ကြမယ်။ အရင်ငါးမိနစ်ထဲက အဖြစ်အပျက်တစ်ခု အခုမှ ရောက်လာရင် ဘယ်အပိုင်းထဲ ထည့်မလဲ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 439-443
+      - title: DDIA · 2017 · Ch. 11 · p. 438 · Chapter 11 map
         url: https://dataintensive.net/
     actions:
       - id: hide-choice
         type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+        y: 0.5
+  - id: read-2
+    chapter: p. 439 · bounded
+    narration: အခန်းဖွင့်မှာ အဝင်အစု ပိတ်နိုင်ခြင်းက ဘာကြောင့် အရေးကြီးသလဲ ကြည့်ပါ။ ဖိုင်စီတဲ့အခါ နောက်ဆုံးစာက အငယ်ဆုံး ဖြစ်နေနိုင်လို့ အဆုံးထိ စောင့်ရတယ်။ နေ့တိုင်း အသစ်ဝင်နေတဲ့ ဝဘ်ဆိုက်မှာတော့ ဒီလိုစောင့်ရင် ဘယ်တော့မှ အဖြေမထွက်ဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 439 · bounded
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.72
+        y: 0.739
+  - id: read-3
+    chapter: p. 440 · Transmitting Event Streams
+    narration: ဒီမှာ လူတစ်ယောက် စာမျက်နှာဖွင့်တာနဲ့ အာရုံခံစက်က အပူချိန် တိုင်းတာတာကို ဘေးချင်းယှဉ်ထားတယ်။ နှစ်မျိုးလုံးမှာ ဘာဖြစ်ခဲ့လဲ၊ ဘယ်တုန်းကလဲ ထည့်ပြီး ဖြစ်ရပ်တစ်ခု လုပ်နိုင်တယ်။ ပို့သူတစ်ယောက်ရဲ့ စာကို ဖတ်သူအများက သုံးနိုင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 440 · Transmitting Event Streams
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0.467
+  - id: read-4
+    chapter: p. 441 · Messaging Systems
+    narration: အပေါ်ပိုင်းက polling မှာ အသစ်ရှိမရှိ မကြာခဏမေးလေလေ အလွတ်ပြန်ရတာ များလေလေပါ။ အောက်က ပထမမေးခွန်းမှာတော့ အသစ်ဝင်တာ မြန်လွန်းရင် ပစ်မလား၊ တန်းစီမလား၊ ပို့သူကို ခဏစောင့်ခိုင်းမလား ရွေးရပြန်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 441 · Messaging Systems
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.68
+        y: 0.67
+  - id: read-5
+    chapter: p. 442 · UDP multicast
+    narration: အပေါ်က အာရုံခံစက်နဲ့ အကြိမ်ရေ ဥပမာကို တွဲဖတ်ပါ။ အပူချိန်တစ်ချက် လွတ်လည်း နောက်တစ်ချက် ရနိုင်တယ်။ အရေအတွက်ဆိုရင် လွတ်သမျှ လျော့သွားမယ်။ အောက်က UDP သုံးတဲ့ စနစ်မှာ ပျောက်တဲ့စာ ပြန်တောင်းချင်ရင် ပို့သူက မှတ်ထားပေးရမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 442 · UDP multicast
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.68
+        y: 1
+  - id: read-6
+    chapter: p. 443 · webhooks
+    narration: ထိပ်က webhooks နည်းမှာ သတ်မှတ်ထားတဲ့ လိပ်စာကို ဖြစ်ရပ်အသစ် ရှိတိုင်း ခေါ်တယ်။ လက်ခံသူ အဆက်အသွယ်ပြတ်လို့ ထပ်ပို့ဖို့ စောင့်နေတုန်း ပို့သူပါ ပျက်ရင် စာဘယ်မှာ ကျန်မလဲ မေးကြည့်ပါ။ အောက်က ကြားခံစနစ် လိုလာနိုင်တဲ့ အကြောင်းပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 443 · webhooks
+        url: https://dataintensive.net/
+    actions:
+      - id: book-6
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1.72
+        y: 0
+  - id: trace
+    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
+    narration: ဝယ်ယူပြီးတဲ့ အချက်ကို အချိန်၊ လက်မှတ်နံပါတ်နဲ့အတူ ဖြစ်ရပ်တစ်ခုအဖြစ် ပို့မယ်။ ပို့သူကို producer၊ အမျိုးအစားတူ ဖြစ်ရပ်တွေ စုတဲ့နေရာကို topic လို့ ခေါ်တယ်။ [[mark:next]] စာယူပြီး အလုပ်လုပ်တဲ့ consumer က ခြောက်စောင်ပဲ ထုတ်တယ်။ အသစ်ရောက်မရောက် ခဏခဏ လှမ်းမေးရင် စာမရှိချိန်မှာပါ အလုပ်ပိုတယ်။ အသစ်ရောက်မှ အကြောင်းကြားပေးနိုင်တယ်။ [[mark:last]] စောင့်စာရင်းမှာ လေးစောင်ကနေ ရှစ်စောင် ဖြစ်လာတယ်။ ပြည့်လာသလို ပို့သူဘက်ကို နှေးခိုင်းတာ backpressure ပါ။ မပို့ရသေးတာကို ပို့သူဘက်မှာ ဘယ်လိုကိုင်မလဲပါ စီစဉ်ရမယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 438-443
+        url: https://dataintensive.net/
+    actions:
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -367,10 +455,17 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ရွေးစရာထဲက အဖြေ က ကို ကြည့်ပါ။ တစ်စက္ကန့်မှာ လေးစောင်စီ ပိုလို့ နှစ်စက္ကန့်နဲ့ ပြည့်မယ်။ တစ်နေ့စာ ဖိုင်ပိတ်ချိန်ကို မစောင့်ဘဲ ဝယ်သလို ပုံနှိပ်တဲ့အခါ အဝင်က အဆုံးမရှိ ဆက်လာနိုင်တာ ထည့်တွက်ရပါတယ်။ [[mark:notes]] နေရာတိုးတာက ခဏတာ အဝင်များချိန်ကိုပဲ ခံနိုင်တယ်။ ရေရှည်မှာ ထုတ်နိုင်စွမ်း တိုးမလား၊ ဝယ်ယူခွင့် ကန့်သတ်မလား ရွေးပါ။ တိုင်းတာချက်တချို့ ချန်လို့ရပေမယ့် ငွေချေပြီးတဲ့ လက်မှတ်ကို ပစ်လို့မရဘူး။ တိုက်ရိုက် webhook ပို့တာ မြန်နိုင်ပေမယ့် လက်ခံသူ မရှိချိန်နဲ့ ပို့သူစက်ပါ ပိတ်သွားချိန်အတွက် မပျောက်တဲ့ စောင့်စာရင်း လိုပါတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 439-443
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 438-443
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: တစ်စက္ကန့်စီမှာ စောင့်နေတဲ့အရေအတွက်ထဲ အဝင်ပေါင်းပြီး ထုတ်နိုင်သလောက် နုတ်တယ်။ စောင့်သူက သုညအောက် မကျနိုင်လို့ အနည်းဆုံး သုည ယူထားတယ်။ နေရာကျော်လည်း စာမပစ်ဘဲ လိုအပ်မယ့် နေရာအမှန်ကို ရေကြည့်မယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 438-443
         url: https://dataintensive.net/
     actions:
       - id: hide-board
@@ -378,27 +473,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: တစ်စက္ကန့်စီမှာ စောင့်နေတဲ့အရေအတွက်ထဲ အဝင်ပေါင်းပြီး ထုတ်နိုင်သလောက် နုတ်တယ်။ စောင့်သူက သုညအောက် မကျနိုင်လို့ အနည်းဆုံး သုည ယူထားတယ်။ နေရာကျော်လည်း စာမပစ်ဘဲ လိုအပ်မယ့် နေရာအမှန်ကို ရေကြည့်မယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 439-443
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -441,7 +515,7 @@ scenes:
     chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
     narration: တစ်စက္ကန့် ခြောက်စောင်ကနေ ရှစ်စောင် ထုတ်နိုင်အောင် ပြင်ပါ။ သုံးစက္ကန့်အပြီး နေရာကျော်ဦးမလား။ [[mark:change]] ခဏရပ်ပြီး အရင် ကိုယ်တိုင် ပြင်ကြည့်ပါ။ [[mark:insert]] ပြင်ထားတဲ့ စာကြောင်းကို မူလနဲ့ ယှဉ်ကြည့်ပါ။ ပြန်မပြေးခင် အဖြေက ဘယ်လိုပြောင်းမလဲ ခန့်မှန်းကြည့်ပါ။ [[mark:rerun]] နောက်တစ်ခါ ပြန်တွက်ကြည့်ရအောင်။ [[mark:compare]] အရင်က သုံးစက္ကန့်မှာ ဆယ့်နှစ်စောင် နေရာလိုတယ်။ ပြင်ပြီးရင် ခြောက်စောင်ပဲ စောင့်ရသေးတယ်။ ဒါပေမယ့် ဆက်တိုးနေတုန်းပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 439-443
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 438-443
         url: https://dataintensive.net/
     actions:
       - id: highlight
@@ -490,7 +564,7 @@ scenes:
     chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
     narration: အဝင်နှုန်း ဆယ်အတိုင်းပဲ။ စောင့်နေတဲ့ ရှစ်စောင်ကို နောက်လေးစက္ကန့်မှာ ရှင်းဖို့ တစ်စက္ကန့် ဘယ်နှစောင် ထုတ်ရမလဲ။ [[mark:pause]] ဒီမှာ ခဏရပ်ပြီး ကိုယ့်ဘာသာ ဖြေကြည့်ပါဦး။ [[mark:solution]] အဝင်ဆယ်စောင်အပြင် အဟောင်းနှစ်စောင်စီ ထပ်ရှင်းရပါမယ်။ တစ်စက္ကန့် ဆယ့်နှစ်စောင် ထုတ်နိုင်ရင် လေးစက္ကန့်မှာ ပြောင်မယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 439-443
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 438-443
         url: https://dataintensive.net/
     actions:
       - id: show-task
@@ -505,26 +579,13 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အဆင့်သုံးခုကို ပြန်ကြည့်ရင်း ဒီအချက်ကို မှတ်ထားပါ။ ကြားမှာ ထားစရာနေရာနဲ့ ရေရှည် လုပ်နိုင်တဲ့နှုန်းကို ခွဲတွက်ပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 439-443
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 438-443
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

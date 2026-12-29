@@ -249,11 +249,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 391
-      - 395
+      - 313
+      - 315
 build:
   voiceProfile: pocket-alba-v1
   seed: 73079
@@ -313,6 +313,52 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 291 · Timestamps for ordering events
+    narration: အောက်ဆုံးစာပိုဒ်က စက်နံပါတ်တွေကို အရင်မှတ်ပါ။ ပထမစက်မှာ တစ်လို့ ရေးတယ်။ တတိယစက်ဆီ ကူးပြီးမှ တစ်ထပ်ပေါင်းတယ်။ နှစ်ခုလုံး လက်ခံရမယ့် ဒုတိယစက်က ဘယ်တန်ဖိုး ယူသင့်သလဲ အရင်ဆုံးဖြတ်ကြည့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 291 · Timestamps for ordering events
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 1
+  - id: read-2
+    chapter: p. 292 · Figure 8-3
+    narration: ပုံထဲမှာ ပထမစက်က လေးဆယ့်နှစ်စက္ကန့်ကျော် လေးမီလီစက္ကန့်၊ တတိယစက်က သုံးမီလီစက္ကန့်လို့ မှတ်တယ်။ တစ်ကို ဖတ်ပြီးမှ နှစ်ရေးတဲ့ မြားကို လိုက်ပါ။ နာရီကိန်းကြီးတာကို ရွေးရင် နှစ်ဆိုတဲ့ အသစ်ကို ပစ်မိမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 292 · Figure 8-3
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 2.35
+        y: 0.023
+  - id: read-3
+    chapter: p. 293 · logical clocks
+    narration: ပို့ချိန် တစ်ရာ၊ ရောက်ချိန် ကိုးဆယ့်ကိုး မီလီစက္ကန့်ဆိုတဲ့ ဥပမာကို ရှာပါ။ တကယ် ပို့မတိုင်ခင် ရောက်တာမျိုး မဖြစ်နိုင်ဘူး။ အောက်က logical clocks ဟာ ဘယ်နှစက္ကန့်ကြာတယ်ဆိုတာထက် ဘယ်ဟာအရင်ဖြစ်တယ်ဆိုတဲ့ အစဉ်ကို မှတ်ပေးတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 293 · logical clocks
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.72
+        y: 0.523
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: မူကြမ်း မှတ်တမ်းမှာ တစ်ရာ့ငါးလို့ တပ်တယ်။ ဒီတန်ဖိုးက ဆရာ့ဘက်စက်ရဲ့ နာရီအရပါ။ [[mark:next]] စာတည်းက မူကြမ်းကို မြင်ပြီးမှ အတည်ပြုတာမို့ တကယ် နောက်ကျတာ သေချာတယ်။ သူ့နာရီ နှေးလို့ တစ်ရာ့သုံးပဲ ရတယ်။ [[mark:last]] မိတ္တူတွေ ပြန်ညှိတော့ တစ်ရာ့ငါးကို ရွေးလိုက်မယ်။ အတည်ပြုတာကို အောင်မြင်ပြီလို့ ပြောခဲ့ပေမဲ့ စာရင်းက ပျောက်သွားပြီ။
@@ -320,8 +366,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 291-293
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -361,8 +407,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: အဖြေ က က ဘာလို့ ကိုက်သလဲ ပြန်စစ်ရအောင်။ မူကြမ်း ပြန်ကျန်နိုင်တယ်။ Last write wins နည်းမှာ နာရီတန်ဖိုး အကြီးဆုံးကို နောက်ဆုံးရေးသူလို့ မှတ်တယ်။ အကြောင်းအကျိုးအစဉ်နဲ့ ပြောင်းပြန် ဖြစ်နိုင်တယ်။ [[mark:notes]] နာရီ တစ်မီလီစက္ကန့် ကွာရုံနဲ့ အဲဒီကြားမှာ အလုပ်နှစ်ခု ဖြစ်နိုင်တယ်။ တန်ဖိုးတူလာရင်လည်း ခွဲရွေးဖို့ လိုတယ်။ စက်နံပါတ်နဲ့ ဖြတ်ဆုံးဖြတ်လိုက်ရင် မိတ္တူအားလုံး တူနိုင်ပေမဲ့ ဘယ်ဟာကို ဖတ်ပြီး ပြင်ခဲ့သလဲ မပြနိုင်ဘူး။ မူနံပါတ် တွဲစာရင်းလို ဆက်စပ်မှုမှတ်တဲ့နည်း သုံးပါ။ နာရီကွာဟမှုကို စောင့်ကြည့်ပြီး အလွန်လွဲတဲ့စက်ကို သီးခြားထားပါ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 291-293
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: စာမူရဲ့ အခြေအနေတစ်ခုစီကို အချိန်တံဆိပ်နဲ့ တွဲထားတယ်။ အတွဲနှစ်ခု နှိုင်းယှဉ်တဲ့အခါ ရှေ့ဆုံးက အချိန်ကိန်းကို အရင်ကြည့်မယ်။ အချိန်တူတာကို ဒီနမူနာမှာ ချန်ထားပြီး နာရီကွာတဲ့ အကျိုးကိုပဲ စစ်ကြည့်ပါမယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 291-293
         url: https://dataintensive.net/
@@ -372,27 +425,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: စာမူရဲ့ အခြေအနေတစ်ခုစီကို အချိန်တံဆိပ်နဲ့ တွဲထားတယ်။ အတွဲနှစ်ခု နှိုင်းယှဉ်တဲ့အခါ ရှေ့ဆုံးက အချိန်ကိန်းကို အရင်ကြည့်မယ်။ အချိန်တူတာကို ဒီနမူနာမှာ ချန်ထားပြီး နာရီကွာတဲ့ အကျိုးကိုပဲ စစ်ကြည့်ပါမယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 291-293
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -479,15 +511,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အစက မေးခွန်းကို နောက်တစ်ခါ ကြုံရင် ဒီလိုစဉ်းစားပါ။ နာရီတန်ဖိုး ကြီးတာနဲ့ အရင်ပြင်ချက်ကို မြင်ပြီးသားလို့ မဆိုနိုင်ဘူး။
@@ -495,10 +518,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 291-293
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

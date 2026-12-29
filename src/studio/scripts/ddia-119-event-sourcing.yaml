@@ -256,11 +256,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 591
-      - 595
+      - 479
+      - 481
 build:
   voiceProfile: pocket-alba-v1
   seed: 73119
@@ -320,6 +320,52 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 457 · Event Sourcing
+    narration: အောက်ဆုံးက ကျောင်းသား သင်တန်းပယ်တဲ့ ဥပမာကို ကြည့်ပါ။ သင်တန်းစာရင်းက ဖျက်ပြီး မှတ်ချက်တစ်ကြောင်း ထည့်တာနဲ့ ကျောင်းသားက တက်ဖို့ ပယ်လိုက်ကြောင်း တစ်ခုတည်း မှတ်တာကို နှိုင်းပါ။ နောက်မှ စောင့်စာရင်းထဲကလူကို ခေါ်ချင်ရင် ဘယ်ဟာက အဓိပ္ပာယ် ပိုရှင်းမလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 457 · Event Sourcing
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 0.202
+  - id: read-2
+    chapter: p. 458 · Deriving current state from the event log
+    narration: စျေးခြင်းထဲ အခုဘာရှိသလဲ မြင်ချင်တဲ့ ဥပမာပါ။ ထည့်တာနဲ့ ထုတ်တာကို အစဉ်လိုက် တွက်မှ လက်ရှိအဖြေရမယ်။ နောက်ဆုံးလုပ်ရပ် တစ်ခုတည်း ကျန်အောင် အဟောင်းဖယ်လိုက်ရင် အရင်ထည့်ထားတဲ့ တခြားပစ္စည်းတွေ ပျောက်သွားနိုင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 458 · Deriving current state from the event log
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0.321
+  - id: read-3
+    chapter: p. 459 · Commands and events
+    narration: အပေါ်က ခုံမှာတဲ့ ဥပမာမှာ တောင်းတုန်းက ငြင်းလို့ရသေးတယ်။ အတည်ဖြစ်ပြီးသားကို နောက်မှ ခရီးသည်က ပယ်ရင် ပယ်တဲ့ဖြစ်ရပ် သီးခြားထပ်ရေးတယ်။ ချက်ချင်း မစစ်နိုင်ရင် ယာယီယူထားတာနဲ့ အတည်ရတာ နှစ်ဆင့် ခွဲထားတဲ့ အောက်ကနည်း ကြည့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 459 · Commands and events
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: အေ တောင်းချိန်မှာ ခုံလွတ်တယ်။ တစ်ယောက်စီ လုပ်သလို ဖြစ်စေတဲ့ အရောင်းအဝယ်တစ်ခုထဲမှာ ခုံစစ်တာနဲ့ ခုံရတဲ့ ဖြစ်ရပ် ရေးတာကို အတူလုပ်ပါ။ [[mark:next]] ဘီရဲ့ အလှည့်ရောက်တော့ ခုံမလွတ်တော့ဘူး။ တောင်းဆိုချက်ကို ငြင်းပြီး ခုံရတဲ့ဖြစ်ရပ် ထပ်မထုတ်ပါနဲ့။ [[mark:last]] အေက ပယ်လိုက်ရင် ခုံရဖူးတာ မဖျက်ဘဲ ပယ်တဲ့ဖြစ်ရပ် ထပ်ရေးတယ်။ နှစ်ခုလုံး အစဉ်လိုက် ဖတ်ရင် အခုခုံ ပြန်လွတ်ပြီလို့ သိမယ်။
@@ -327,8 +373,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 457-459
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -368,8 +414,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ဒီတော့ အဖြေ ခ ပါ။ တောင်းဆိုချက်ကို command လို့ ခေါ်တယ်။ ငြင်းလို့ရသေးတယ်။ နေရာရပြီးပြီဆိုတဲ့ event က ဖြစ်ခဲ့တာကို အတည်ပြုထားပြီမို့ တခြားစနစ်က ဖတ်ပြီး လက်မှတ် ထုတ်မိနိုင်တယ်။ [[mark:notes]] Event sourcing မှာ လုပ်ငန်းရဲ့ ဖြစ်ရပ်တွေကို မူရင်းအဖြစ် သိမ်းတယ်။ ဇယားက တစ်ကြောင်းဖျက်တာကို ဖမ်းယူတဲ့ CDC ထက် ခရီးသည်က ခုံပယ်လိုက်ကြောင်း သိရတာ စောင့်စာရင်းထဲက လူကို ကမ်းလှမ်းဖို့ ပိုအသုံးဝင်တယ်။ ချက်ချင်း စစ်မရရင် တောင်းဆိုမှု လက်ခံရရှိကြောင်းနဲ့ နေရာအတည်ပြုကြောင်း ဖြစ်ရပ်နှစ်ခု ခွဲပါ။ လက်ရှိအခြေအနေ အမြန်ဖတ်ဖို့ ကြားမိတ္တူတွေ ထားနိုင်တယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 457-459
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: တောင်းဆိုချက်စာရင်းနဲ့ တကယ်အတည်ဖြစ်တဲ့ မှတ်တမ်းကို ခွဲထားတယ်။ ခုံလွတ်မှ ယူခွင့်ပေးပြီး ယူထားတဲ့သူပဲ ပြန်ပယ်ခွင့် ရမယ်။ တစ်ခုံတည်းအတွက် တစ်ခါတစ်ယောက်စီ စစ်တာကို ဒီကုဒ်နဲ့ လိုက်ကြည့်ပါ။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 457-459
         url: https://dataintensive.net/
@@ -379,27 +432,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: တောင်းဆိုချက်စာရင်းနဲ့ တကယ်အတည်ဖြစ်တဲ့ မှတ်တမ်းကို ခွဲထားတယ်။ ခုံလွတ်မှ ယူခွင့်ပေးပြီး ယူထားတဲ့သူပဲ ပြန်ပယ်ခွင့် ရမယ်။ တစ်ခုံတည်းအတွက် တစ်ခါတစ်ယောက်စီ စစ်တာကို ဒီကုဒ်နဲ့ လိုက်ကြည့်ပါ။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 457-459
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -449,7 +481,9 @@ scenes:
         target:
           file: main.py
           after: ""
-        text: "commands = [(\"book\", \"A\"), (\"cancel\", \"A\"), (\"book\", \"B\")]\n# "
+        text: 'commands = [("book", "A"), ("cancel", "A"), ("book", "B")]
+
+          # '
         cadence: block
       - id: rerun
         type: runtime.run
@@ -486,15 +520,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: သင်ပုန်းပေါ်က အဆင့်တွေကို တစ်ခေါက် ပြန်လိုက်ကြည့်ပါ။ တောင်းဆိုချက်ကို စစ်ပါ။ အတည်ဖြစ်ပြီးသားကို ဖြစ်ရပ်အဖြစ် မှတ်ပါ။
@@ -502,10 +527,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 457-459
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

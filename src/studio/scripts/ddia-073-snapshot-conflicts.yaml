@@ -250,11 +250,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 361
-      - 365
+      - 283
+      - 289
 build:
   voiceProfile: pocket-alba-v1
   seed: 73073
@@ -314,6 +314,108 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 261 · Serializable Snapshot Isolation
+    narration: အောက်က optimistic နဲ့ pessimistic ခေါင်းစဉ်မှာ တားမယ့်အချိန်ကို ယှဉ်ပါ။ သော့ခတ်နည်းက မစခင် စောင့်ခိုင်းတယ်။ SSI က တူတဲ့မူပေါ် ဆက်လုပ်ခွင့်ပေးပြီး အတည်ပြုချိန်မှ အန္တရာယ်ရှိသလား စစ်မယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 261 · Serializable Snapshot Isolation
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 0.06
+  - id: read-2
+    chapter: p. 262 · Decisions based on an outdated premise
+    narration: အောက်ခြမ်းက ဆရာဝန်နှစ်ယောက် ရှိတယ်ဆိုတဲ့ အခြေခံယူဆချက်ကို ကြည့်ပါ။ စဖတ်တုန်းက မှန်ပေမဲ့ အတည်ပြုမယ့်အချိန်မှာ မှန်သေးလား ပြန်မေးရမယ်။ ပယ်ပြီး ပြန်စရတာ များရင် အပေါ်မှာ ပြောတဲ့အတိုင်း ဝန်ထပ်တိုးမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 262 · Decisions based on an outdated premise
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0.861
+  - id: read-3
+    chapter: p. 263 · Figure 7-10
+    narration: အောက်ကဇယားမှာ Alice နာမည်နဲ့ နှစ်ကြောင်း တွေ့ရတယ်။ လေးဆယ့်နှစ်က ပြင်ပြီး အတည်မပြုသေးလို့ လေးဆယ့်သုံး ဖတ်ချိန်မှာ တာဝန်ကျနေသေးတဲ့ မူကိုပဲ မြင်တယ်။ ညာဘက်အဆုံးက ABORT မတိုင်ခင် ဘယ်သူ အတည်ပြုလိုက်သလဲ လိုက်ကြည့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 263 · Figure 7-10
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 2.31
+        y: 0.798
+  - id: read-4
+    chapter: p. 264 · Figure 7-11
+    narration: ဒီပုံမှာတော့ နှစ်ယောက်စလုံး ရေတွက်ပြီးမှ စရေးတာပါ။ အောက်ဘယ်ဘက် အညွှန်းမှာ အလှည့် တစ်နှစ်သုံးလေးကို ဘယ်သူတွေ ဖတ်ခဲ့သလဲ မှတ်ထားတယ်။ ညာဘက်က Alice ကို ပြင်တာ အဲဒီအညွှန်းကို ထိလို့ ပြန်သတိပေးနိုင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 264 · Figure 7-11
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 2.27
+        y: 0.675
+  - id: read-5
+    chapter: p. 265 · Performance of serializable snapshot isolation
+    narration: အောက်ပိုင်းမှာ မှတ်တမ်း အသေးစိတ်ထားတဲ့ စရိတ်ကို ကြည့်ပါ။ တစ်ဇယားလုံး ဖတ်ထားသလို မှတ်ရင် သီးခြားအလှည့်ကို ပြင်တာတောင် တိုက်တယ်ထင်နိုင်တယ်။ အသေးစိတ်မှတ်ရင် မလိုဘဲ ပယ်ရတဲ့အကြိမ် လျော့နိုင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 265 · Performance of serializable snapshot isolation
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.68
+        y: 0.606
+  - id: read-6
+    chapter: p. 266 · Dirty reads
+    narration: အနှစ်ချုပ်ရဲ့ dirty reads နဲ့ dirty writes ကို တွဲဖတ်ပါ။ နှစ်ခုလုံးမှာ ပထမရေးသူ အတည်မပြုရသေးဘူး။ ဒုတိယလူက ဖတ်သွားတာလား၊ ထပ်ရေးသွားတာလား ဆိုတဲ့အချက်က ခွဲခြားပေးတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 266 · Dirty reads
+        url: https://dataintensive.net/
+    actions:
+      - id: book-6
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1.72
+        y: 0.839
+  - id: read-7
+    chapter: p. 267 · Write skew
+    narration: အပေါ်က Lost updates၊ Write skew နဲ့ Phantom reads ကို ဘေးချင်းယှဉ်မှတ်ပါ။ အတန်းတူကို ဖုံးရေးတာလား၊ ဆုံးဖြတ်ရတဲ့ အခြေခံကို ပြောင်းပစ်တာလား၊ ရှာဖွေချက်ထဲ အတန်းသစ် ဝင်လာတာလား ခွဲကြည့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 267 · Write skew
+        url: https://dataintensive.net/
+    actions:
+      - id: book-7
+        type: pdf.show
+        at:
+          scene: start
+        page: 7
+        zoom: 1.72
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: အေက ဘီ့ကို ဖတ်ခဲ့တယ်လို့ အညွှန်းမှာ မှတ်တယ်။ ဘီနောက်မှ ရေးရင် အေရဲ့ ဆုံးဖြတ်ချက် ထိနိုင်မှန်း သိရတယ်။ ဒီအမှတ်က ရေးသူကို တားမထားဘူး။ [[mark:next]] အေရဲ့ ပြင်ချက် ရှိနေပြီးသားကို ဘီက မူဟောင်းအရ မမြင်ခဲ့ရင်လည်း မှတ်ထားရတယ်။ အဲဒီပြင်ချက် တကယ် အတည်ပြုသွားသလား ပြန်စစ်နိုင်တယ်။ [[mark:last]] ဒီနှစ်ယောက်သာ ရှိတဲ့အခါ အရင် အေ အတည်ပြုပြီးရင် ဘီကို ပယ်လိုက်မယ်။ ဘီ ပြန်ဖတ်တော့ အေမရှိလို့ နားခွင့် မရတော့ဘူး။
@@ -321,8 +423,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 261-267
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -362,8 +464,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: အဖြေ ခ က ဘာလို့ ကိုက်သလဲ ပြန်စစ်ရအောင်။ နှစ်ဖက်လုံး ပြင်ထားရင် တစ်ယောက်ယောက် အရင်ပြီးတဲ့ အစဉ်တစ်ခုနဲ့မှ မကိုက်ဘူး။ SSI က တွဲလုပ်ခွင့်ပေးပြီး အန္တရာယ်ရှိတဲ့ ဆက်စပ်မှုတွေ့မှ ပယ်တဲ့နည်းပါ။ [[mark:notes]] အရင်က ဖတ်ထားတာ ပြောင်းတိုင်း ပယ်စရာမလိုပါဘူး။ တခြားအလုပ်က သူ့ဘာသာ ပျက်သွားနိုင်တယ်။ မူဟောင်းကို ဖတ်ပေမဲ့ အစဉ်တစ်ခုနဲ့ ကိုက်နိုင်တယ်။ မှတ်တဲ့အပိုင်း ကြီးရင် မလိုဘဲ ပယ်တာ များမယ်။ အသေးစိတ်မှတ်ရင် နေရာပိုကုန်တယ်။ ဖတ်သူများပြီး ထိပ်တိုက်တွေ့တာ နည်းရင် သော့စောင့်ချိန် လျော့မယ်။ ရေးသူတွေ အမြဲတိုက်နေရင် အစက ပြန်လုပ်ရတဲ့စရိတ်ကြီးလို့ ကြိုတန်းစီတာက ပိုတန်နိုင်တယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 261-267
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: ဘယ်သူ့အတန်းကို ဖတ်တယ်၊ ဘယ်သူ့အတန်းကို ပြင်တယ်ဆိုတာ အစုခွဲထားတယ်။ တစ်ယောက် ဖတ်ခဲ့တဲ့အစုနဲ့ တစ်ယောက် ပြင်တဲ့အစု ထပ်နေရင် စောင့်ကြည့်ဖို့ မြားတစ်စင်း ရမယ်။ ပြောင်းပြန်ဘက်ကိုပါ စစ်ပြီး ဒီနှစ်ယောက်ကြား မြားပတ်မပတ် ကြည့်မယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 261-267
         url: https://dataintensive.net/
@@ -373,27 +482,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: ဘယ်သူ့အတန်းကို ဖတ်တယ်၊ ဘယ်သူ့အတန်းကို ပြင်တယ်ဆိုတာ အစုခွဲထားတယ်။ တစ်ယောက် ဖတ်ခဲ့တဲ့အစုနဲ့ တစ်ယောက် ပြင်တဲ့အစု ထပ်နေရင် စောင့်ကြည့်ဖို့ မြားတစ်စင်း ရမယ်။ ပြောင်းပြန်ဘက်ကိုပါ စစ်ပြီး ဒီနှစ်ယောက်ကြား မြားပတ်မပတ် ကြည့်မယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 261-267
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -480,15 +568,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အစက မေးခွန်းကို နောက်တစ်ခါ ကြုံရင် ဒီလိုစဉ်းစားပါ။ ဆုံးဖြတ်ချက်ရဲ့ အခြေခံ ပြောင်းသွားရင် အစက ပြန်ဆုံးဖြတ်ပါ။
@@ -496,10 +575,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 261-267
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

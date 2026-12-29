@@ -248,11 +248,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 136
-      - 140
+      - 112
+      - 115
 build:
   voiceProfile: pocket-alba-v1
   seed: 73028
@@ -312,6 +312,66 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 90 · Transaction Processing or Analytics?
+    narration: အရောင်းတစ်ခုကို မှတ်တမ်းတင်တာနဲ့ တစ်နှစ်လုံးစာ ရောင်းရငွေ စုတာ နှစ်ခုလုံး အရောင်းစာရင်းကိုပဲ သုံးတယ်။ တစ်ခါခေါ်ရင် ဘယ်နှတန်း ထိမလဲဆိုတာ တွေးပြီး နောက်က ဇယားနဲ့ တိုက်ကြည့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 3 · p. 90 · Transaction Processing or Analytics?
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 0.064
+  - id: read-2
+    chapter: p. 91 · Table 3-1
+    narration: ဇယားကို အပေါ်ကနေ အောက်ကို တစ်ကြောင်းချင်း ဖြတ်ဖတ်ပါ။ OLTP မှာ လူတစ်ယောက်အတွက် အနည်းငယ်စီ ဖတ်ရေးရတယ်။ OLAP မှာ သမိုင်းတစ်လျှောက် မှတ်တမ်းများစွာကို စုပြီးတွက်တယ်။ နှစ်မျိုးလုံး တစ်ပြိုင်နက် လုပ်ရင် ဘယ်သူ့ကို စောင့်ခိုင်းမိမလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 3 · p. 91 · Table 3-1
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.7
+        y: 0.037
+  - id: read-3
+    chapter: p. 92 · Figure 3-8
+    narration: ဘယ်ဘက်က စနစ်တွေက ဒေတာကို အရင်ထုတ်တယ်။ အဓိပ္ပာယ်နဲ့ ပုံစံတူအောင် ပြောင်းပြီး သီးခြား warehouse ထဲ ဖြည့်တယ်။ ဆိုင်ခွဲတစ်ခုက ဈေးကို ကျပ်နဲ့၊ နောက်တစ်ခုက တခြားငွေနဲ့ ပို့လာရင် ဘယ်အဆင့်မှာ ပြင်မလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 3 · p. 92 · Figure 3-8
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 2.06
+        y: 0.408
+  - id: read-4
+    chapter: p. 93 · SQL
+    narration: နှစ်ဘက်လုံးမှာ SQL နဲ့ မေးလို့ရတဲ့အချက်ကို ကြည့်ပါ။ အတွင်းမှာ တစ်ကြောင်းချင်း ပြင်ဖို့ ပြင်ဆင်ထားတဲ့နည်းနဲ့ သန်းချီတဲ့ အတန်းတွေထဲက တန်ဖိုးအနည်းငယ်စီ စုဖို့ စီထားတဲ့နည်း တူစရာလိုသလား။
+    sources:
+      - title: DDIA · 2017 · Ch. 3 · p. 93 · SQL
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.72
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: ကောင်တာက အမှာတစ်ခုချင်း နံပါတ်နဲ့ရှာပြီး အနည်းငယ် ပြင်တယ်။ အလုပ်သေးသေး အကြိမ်များများကို အချိန်တိုအတွင်း ဖြေရမယ်။ [[mark:next]] ဆိုင်တိုင်းက အချက် ထုတ်ယူ၊ ငွေကြေးယူနစ်နဲ့ ရက်ပုံစံ ညှိ၊ ခွဲခြမ်းလေ့လာမယ့် သိုလှောင်ရုံထဲ တင်မယ်။ ဒီသုံးဆင့်ကို ETL လို့ ခေါ်တယ်။ [[mark:last]] သိုလှောင်ရုံမှာ မေးခွန်းနည်းပေမဲ့ တစ်ခုကို အတန်းအများကြီး ဖတ်ပေါင်းရတယ်။ တစ်ချိန်တည်းမှာ ဘယ်လောက် ဖတ်နိုင်သလဲ အရေးကြီးလာတယ်။
@@ -319,8 +379,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 90-93
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -360,8 +420,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: အဖြေ က က ဘာလို့ ကိုက်သလဲ ပြန်စစ်ရအောင်။ နှစ်ဖက်လုံး disk နဲ့ မှတ်ဉာဏ်ကို လုသုံးနေလို့ ငွေရှင်းတာ နှေးနိုင်တယ်။ နေ့စဉ်အရောင်း မထိခိုက်အောင် ခွဲယူထားတဲ့ စာရင်းပေါ်မှာ တွက်မယ်။ [[mark:notes]] နှစ်ဘက်လုံး ဇယားနဲ့ SQL သုံးနေရင်တောင် နောက်ကသိမ်းပုံ အတူတူဖြစ်ဖို့ မလိုဘူး။ သိုလှောင်ရုံထဲ ပေါင်းထည့်တဲ့အခါ ဘယ်အချိန်ထိ ပြည့်စုံပြီလဲ ဖော်ပြရမယ်။ ဆိုင်တစ်ဆိုင်က ဖိုင်နောက်ကျရင် စုစုပေါင်းနည်းသွားမယ်။ သီးခြားထားရတဲ့ စရိတ်နဲ့ အချက်ဟောင်းနေတဲ့ ကြာချိန်ကို အရောင်းစက် သက်သာတာနဲ့ ချိန်ပါ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 90-93
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: ကူးပြီးတဲ့နေရာအထိပဲ ဖတ်ပြီး အစီရင်ခံစာထုတ်တယ်။ နှိုင်းယှဉ်ဖို့ မူလစာရင်းကလည်း အားလုံးပေါင်းပြမယ်။ ကူးနေစဉ် အဟောင်းတွေ မပြင်ဘူးလို့ ယူထားတယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 90-93
         url: https://dataintensive.net/
@@ -371,27 +438,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: ကူးပြီးတဲ့နေရာအထိပဲ ဖတ်ပြီး အစီရင်ခံစာထုတ်တယ်။ နှိုင်းယှဉ်ဖို့ မူလစာရင်းကလည်း အားလုံးပေါင်းပြမယ်။ ကူးနေစဉ် အဟောင်းတွေ မပြင်ဘူးလို့ ယူထားတယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 90-93
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -478,15 +524,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အစက မေးခွန်းကို နောက်တစ်ခါ ကြုံရင် ဒီလိုစဉ်းစားပါ။ အစီရင်ခံစာကို ဘယ်အချိန်ထိ ယုံရမလဲ ရေးထားပါ။
@@ -494,10 +531,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 90-93
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

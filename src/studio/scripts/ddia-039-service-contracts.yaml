@@ -249,11 +249,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 191
-      - 195
+      - 153
+      - 155
 build:
   voiceProfile: pocket-alba-v1
   seed: 73039
@@ -313,6 +313,52 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 131 · Dataflow Through Services
+    narration: အောက်ပိုင်းက browser ဥပမာမှာ GET နဲ့ POST ကို ယှဉ်ပါ။ ဝက်ဘ်စာမျက်နှာ တောင်းတာနဲ့ ဖောင်ဖြည့်ပို့တာကို ခွဲကြည့်နိုင်တယ်။ လက်ခံသူက ဖုန်းဆော့ဖ်ဝဲဆိုရင် လူဖတ်မယ့် စာမျက်နှာအစား ဆက်တွက်လို့ရမယ့် JSON ကို ပြန်တောင်းနိုင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 4 · p. 131 · Dataflow Through Services
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 0.617
+  - id: read-2
+    chapter: p. 132 · Web services
+    narration: အောက်က နံပါတ်စဉ်သုံးခုမှာ ဘယ်သူက ဘယ်သူ့ကို ခေါ်သလဲ လိုက်ဖတ်ပါ။ ဖုန်းက ဆာဗာကို ခေါ်တယ်၊ အဖွဲ့တစ်ခုတည်းက ဝန်ဆောင်မှုချင်းလည်း ခေါ်တယ်။ အပြင်အဖွဲ့ရဲ့ ငွေရှင်းစနစ်ဆီ ရောက်တဲ့အခါ တစ်ဖက်ကို ကိုယ်ပြောင်းချင်တဲ့အချိန် လိုက်ပြောင်းခိုင်းလို့ ရဦးမလား။
+    sources:
+      - title: DDIA · 2017 · Ch. 4 · p. 132 · Web services
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0.839
+  - id: read-3
+    chapter: p. 133 · WSDL
+    narration: အလယ်က SOAP အပိုဒ်မှာ WSDL ကို ရှာပါ။ ဝန်ဆောင်မှုကို ဖော်ပြထားတဲ့စာကနေ ခေါ်သုံးဖို့ ကုဒ်ထုတ်ပေးလို့ရတယ်။ အပေါ်က REST အပိုဒ်နဲ့ ယှဉ်ရင် နောက်တစ်နည်းက လိပ်စာနဲ့ အရာဝတ္ထုကို ခွဲပြီး HTTP ရဲ့ မိတ္တူသိမ်းစည်းကမ်းတွေကို တိုက်ရိုက်သုံးတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 4 · p. 133 · WSDL
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.72
+        y: 0.36
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: ဖုန်းက ခရီးစဉ် နှစ်ဆယ့်တစ်ရဲ့ ခုံလွတ်တွေ တောင်းမယ်။ REST နည်းမှာ တောင်းတဲ့အရာကို လိပ်စာနဲ့ ခွဲခြားတယ်။ [[mark:next]] ခရီးစဉ်ဝန်ဆောင်မှုက ခုံစာရင်းဝန်ဆောင်မှုကို ထပ်မေးရင် ပထမအဆင့်မှာ ဆာဗာ၊ ဒီအဆင့်မှာ တောင်းသူ ဖြစ်သွားတယ်။ [[mark:last]] အတွင်းစာရင်းမှာ ဘယ်သူထိုင်သလဲ ပါပေမဲ့ ခုံလွတ်နှစ်ခုလို့ပဲ ဖြေမယ်။ အရေအတွက်လောက်နဲ့ ခုံရမယ်လို့တော့ မကတိပေးနိုင်ဘူး။
@@ -320,8 +366,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 131-133
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -361,8 +407,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ရွေးစရာထဲက အဖြေ ခ ကို ကြည့်ပါ။ ခုံလွတ်မေးတဲ့ လမ်းကြောင်းကိုပဲ ဖွင့်ပေးမယ်။ အတွင်းမှာ ခရီးသည်နာမည်တွေ သိမ်းထားလည်း အပြင်က မေးလို့ရတဲ့အထဲ မထည့်ရဘူး။ ဇယားပြောင်းလည်း အဖြေကို နဂိုပုံစံ ပြန်ပေးနိုင်တယ်။ [[mark:notes]] အဖွဲ့အလိုက် ဝန်ဆောင်မှုတွေ ခွဲထုတ်ရင် လုပ်ငန်းတစ်ခုကို တစ်ဖွဲ့က တာဝန်ယူပြီး သီးခြားထုတ်နိုင်ဖို့ အဝင်အထွက် သဘောတူညီချက် တည်ငြိမ်ရမယ်။ REST မှာ ပြန်လည်သုံးနိုင်ချိန်နဲ့ လိုချင်တဲ့အဖြေပုံစံတွေကို ဝက်ဘ်စည်းကမ်းတွေနဲ့ ညှိနိုင်တယ်။ OpenAPI နဲ့ ဖော်ပြနိုင်တယ်။ SOAP ကတော့ XML သတင်းစကားတွေ သုံးတယ်။ ဝန်ဆောင်မှုဖော်ပြချက်ကနေ ကုဒ်ထုတ်နိုင်ပေမဲ့ နှစ်ဘက်သုံးတဲ့ ကိရိယာတွေ အဆင်ပြေမပြေ စမ်းရမယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 131-133
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: ခုံနံပါတ်အောက်မှာ ခရီးသည်နာမည် မရှိတာကို ခုံလွတ်လို့ သတ်မှတ်ထားတယ်။ တစ်ခုံချင်း စစ်လို့ မှန်တိုင်း တစ်ပေါင်းမယ့်နေရာကို ကြည့်ပါ။ လုပ်ဆောင်ချက်ရဲ့ အဝင်နဲ့ အထွက်က ဝန်ဆောင်မှုရဲ့ နှစ်ဘက်ကို ကိုယ်စားပြုပြီး ကွန်ရက်ပိုင်းကို ချန်ထားတယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 131-133
         url: https://dataintensive.net/
@@ -372,27 +425,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: ခုံနံပါတ်အောက်မှာ ခရီးသည်နာမည် မရှိတာကို ခုံလွတ်လို့ သတ်မှတ်ထားတယ်။ တစ်ခုံချင်း စစ်လို့ မှန်တိုင်း တစ်ပေါင်းမယ့်နေရာကို ကြည့်ပါ။ လုပ်ဆောင်ချက်ရဲ့ အဝင်နဲ့ အထွက်က ဝန်ဆောင်မှုရဲ့ နှစ်ဘက်ကို ကိုယ်စားပြုပြီး ကွန်ရက်ပိုင်းကို ချန်ထားတယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 131-133
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -479,15 +511,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အဆင့်သုံးခုကို ပြန်ကြည့်ရင်း ဒီအချက်ကို မှတ်ထားပါ။ အပြင်က သိဖို့လိုတဲ့ အချက်ကိုပဲ ကတိပေးပါ။
@@ -495,10 +518,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 131-133
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

@@ -249,11 +249,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 241
-      - 245
+      - 194
+      - 197
 build:
   voiceProfile: pocket-alba-v1
   seed: 73049
@@ -313,6 +313,66 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 172 · Converging toward a consistent state
+    narration: အောက်ဆုံးက ဘီနဲ့ စီကို နှစ်နေရာခွဲ ရေးကြည့်ပါ။ ခေါင်းဆောင်တစ်မှာ ဘီပြီး စီ၊ နောက်တစ်ခုမှာ စီပြီး ဘီ ရောက်တယ်။ ရောက်သမျှနဲ့ အစားထိုးနေရင် စာအားလုံး ရောက်ပြီးတာတောင် အဖြေကွဲကျန်မယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 172 · Converging toward a consistent state
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 1
+  - id: read-2
+    chapter: p. 173 · Custom conflict resolution logic
+    narration: အပေါ်က ဖြေရှင်းနည်းတွေထဲမှာ အမှတ်ကြီးတာကို ရွေးတဲ့နည်းနဲ့ စာနှစ်ခုကို အစဉ်စီပြီး ဆက်တဲ့နည်း ယှဉ်ပါ။ ဘယ်နည်းက နှစ်ဖက်လုံးကို ထိန်းသလဲ။ အောက်က On read နည်းဆို နှစ်ခုလုံးကို သိမ်းပြီး နောက်ဖွင့်တဲ့သူကို ရွေးခိုင်းလို့ရတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 173 · Custom conflict resolution logic
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0.795
+  - id: read-3
+    chapter: p. 174 · Automatic Conflict Resolution
+    narration: ပထမစာပိုဒ်က ဈေးခြင်းတောင်းမှာ ထည့်ခဲ့တာကို ကောင်းကောင်း ပေါင်းပေးပေမဲ့ ဖယ်လိုက်တာကို မမှတ်လို့ ပစ္စည်းပြန်ပေါ်တယ်။ အောက်က ရွေးစရာတွေမှာ CRDT နဲ့ သုံးဖက်ပေါင်းနည်းကို ကြည့်ပါ။ သုံးဖက်ပေါင်းတဲ့အခါ နှစ်ယောက်စလုံး မပြင်မီက မူလပုံပါ လိုတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 174 · Automatic Conflict Resolution
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0
+  - id: read-4
+    chapter: p. 175 · two bookings
+    narration: အပေါ်ဆုံးစာကြောင်းမှာ အခန်းတစ်ခန်းကို အချိန်တူ နှစ်ဖွဲ့မှာမိတဲ့ ပြဿနာကို ဆက်ထားတယ်။ တစ်ဖွဲ့စီက မှာယူမှုအသစ် တစ်ကြောင်းစီ ထည့်တာမို့ တူတဲ့အတန်းကို နှစ်ခါပြင်မှ ရှာမယ့်နည်းနဲ့ ဒီပဋိပက္ခ ဖမ်းမိမလား စဉ်းစားပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 175 · two bookings
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.72
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: ပထမဖုန်းမှာ ရေဘူးကို ဖျက်လိုက်တယ်။ အလွတ်သာ ပို့ရင် အစကတည်းက ရေဘူး မမြင်ဖူးတာနဲ့ ခွဲလို့မရဘူး။ [[mark:next]] ဒုတိယဖုန်းမှာ မူလရေဘူးအပြင် နောက်တစ်မျိုး ထပ်ထည့်တယ်။ နှစ်ဘက်က နောက်ဆုံးရောက်တာနဲ့ အစားထိုးရင် တစ်ဖုန်းနဲ့ တစ်ဖုန်း အဖြေကွဲမယ်။ [[mark:last]] ဖျက်ခဲ့တဲ့ မူလပစ္စည်းရဲ့ အမှတ်ကို မှတ်ထားရင် ပေါင်းတဲ့အခါ အဲဒီအမှတ်ကို စစ်ထုတ်လို့ရတယ်။ ဖျက်ကြောင်း ကျန်ခဲ့တဲ့ အမှတ်ကို tombstone လို့ ခေါ်တယ်။
@@ -320,8 +380,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 172-175
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -361,8 +421,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: အဖြေ က က ဘာလို့ ကိုက်သလဲ ပြန်စစ်ရအောင်။ ရေဘူး ပြန်ပေါ်လာမယ်။ အစုနှစ်စု ပေါင်းတာက ဘယ်အရာ ရှိသလဲဆိုတာပဲ ယူတယ်။ ဘာကြောင့် မရှိတော့သလဲ မသိလို့ ဖျက်လိုက်တဲ့ အချက် ပျောက်တယ်။ [[mark:notes]] နာရီနောက်ဆုံးကို နိုင်စေတဲ့ နည်းမှာ အချိန်တူရင် ထပ်ခွဲမယ့် စည်းကမ်းပါ လိုတယ်။ အဖြေတူအောင် လုပ်နိုင်ပေမဲ့ တစ်ဖက်ပျောက်နိုင်တယ်။ စက်က ရောက်ရောက်ချင်း ဖြေရှင်းနိုင်သလို နှစ်ခုလုံးသိမ်းပြီး နောက်မှ လူကို ရွေးခိုင်းနိုင်တယ်။ အစုနဲ့ ကောင်တာအတွက် အလိုလို ပေါင်းနိုင်တဲ့ CRDT၊ မူလတန်ဖိုးပါယူတဲ့ သုံးဖက်ပေါင်းနည်း၊ စာတည်းဖြတ်ရာမှာ တခြားသူပြင်ထားတဲ့ နေရာနဲ့ ညှိရွှေ့တဲ့နည်းတွေ ရှိတယ်။ အတန်းတစ်ခုချင်း ညှိရုံနဲ့ ခုံထပ်ရောင်းမိတာကို မတားနိုင်ဘူး။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 172-175
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: ဖုန်းနှစ်လုံးရဲ့ အိတ်ထဲက ပစ္စည်းအားလုံးကို အရင်စုမယ်။ အဲဒီထဲကမှ ဖျက်စာရင်းပါတာတွေ နုတ်ပြီး နာမည်စီထားတယ်။ ပစ္စည်းတစ်မျိုးကို တစ်ခုတည်း ရှိတယ်လို့ယူပြီး ပြန်ထည့်တဲ့ မှတ်တမ်းတွေကို ချန်ထားတယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 172-175
         url: https://dataintensive.net/
@@ -372,27 +439,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: ဖုန်းနှစ်လုံးရဲ့ အိတ်ထဲက ပစ္စည်းအားလုံးကို အရင်စုမယ်။ အဲဒီထဲကမှ ဖျက်စာရင်းပါတာတွေ နုတ်ပြီး နာမည်စီထားတယ်။ ပစ္စည်းတစ်မျိုးကို တစ်ခုတည်း ရှိတယ်လို့ယူပြီး ပြန်ထည့်တဲ့ မှတ်တမ်းတွေကို ချန်ထားတယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 172-175
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -479,15 +525,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အစက မေးခွန်းကို နောက်တစ်ခါ ကြုံရင် ဒီလိုစဉ်းစားပါ။ အဖြေတူရုံနဲ့ မပြီးဘူး။ ဖျက်ခဲ့တာပါ ကျန်ရမယ်။
@@ -495,10 +532,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 172-175
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

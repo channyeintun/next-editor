@@ -247,11 +247,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 141
-      - 145
+      - 115
+      - 118
 build:
   voiceProfile: pocket-alba-v1
   seed: 73029
@@ -311,6 +311,66 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 93 · Stars and Snowflakes
+    narration: အရောင်းအကြောင်း ပြန်တွက်မယ့်အခါ တစ်တန်းဟာ ဘာကို ကိုယ်စားပြုသလဲ အရင်ဆုံးဖြတ်ကြည့်ပါ။ ပြေစာတစ်စောင်မှာ ပစ္စည်းသုံးမျိုး ပါနေရင် ပြေစာအလိုက် တစ်တန်းလား၊ ပစ္စည်းအမျိုးအစားလိုက် သုံးတန်းလား။ တွက်လို့ရတဲ့အဖြေ မတူတော့ဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 3 · p. 93 · Stars and Snowflakes
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 1
+  - id: read-2
+    chapter: p. 94 · Figure 3-9
+    narration: အလယ်ဇယား ပထမကြောင်းမှာ product နံပါတ် သုံးဆယ့်တစ်နဲ့ ဆိုင်နံပါတ် သုံးကို ရှာပါ။ မြားနှစ်စင်းအတိုင်း အပေါ်ကို လိုက်ရင် ငါးစာကို Palo Alto ဆိုင်မှာ ရောင်းတယ်လို့ ဖတ်နိုင်တယ်။ နံပါတ်ကိုယ်တိုင်က အရေအတွက် မဟုတ်ဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 3 · p. 94 · Figure 3-9
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.57
+        y: 0.133
+  - id: read-3
+    chapter: p. 95 · snowflake
+    narration: ပစ္စည်းတစ်မျိုးစီမှာ အမျိုးအစားနာမည် ထပ်ရေးမယ့်အစား သီးခြားဇယားတစ်ခု ထပ်ခွဲလိုက်ရင် ကြယ်ပုံက အကိုင်းထပ်ပွားလာတယ်။ ပြောင်းရမယ့်နေရာ နည်းသွားပေမဲ့ မေးခွန်းတစ်ခုဖြေဖို့ ဘာအလုပ် ပိုလာမလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 3 · p. 95 · snowflake
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.72
+        y: 0.142
+  - id: read-4
+    chapter: p. 96 · Example 3-1
+    narration: အခု SQL မှာ အပတ်စဉ် ဘယ်နေ့တွေမှာ သစ်သီးနဲ့ သကြားလုံး ဘယ်လောက်စီ ရောင်းရလဲ မေးတယ်။ WHERE က ခုနှစ်နဲ့ ပစ္စည်းအမျိုးအစားကို ရွေးပြီး GROUP BY က နေ့နဲ့ အမျိုးအစားအလိုက် ခွဲတယ်။ အရေအတွက်ကို ဘယ်ဇယားက ယူတာလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 3 · p. 96 · Example 3-1
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.52
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: တကယ်ဖြစ်ပွားတဲ့ ရောင်းချမှုကို အလယ်က fact ဇယားမှာ ထားမယ်။ ပစ္စည်းအရေအတွက်နဲ့ ငွေပမာဏအပြင် ရက်၊ ဆိုင်၊ ပစ္စည်းအမှတ်တွေ ထည့်မယ်။ [[mark:next]] ဘယ်ဆိုင်က ဘယ်မြို့မှာ ရှိတယ်၊ ဘယ်ရက်က ရုံးပိတ်ရက်လဲဆိုတာ ဘေးပတ်လည် အချက်ဖော်ပြဇယားတွေမှာ သိမ်းမယ်။ အလယ်နဲ့ တိုက်ရိုက်ဆက်တဲ့ ကြယ်ပုံစံပါ။ [[mark:last]] မြို့အကြောင်းကို ဆိုင်ဇယားထဲ ထပ်မထားဘဲ မြို့ဇယား ထပ်ခွဲရင် နှင်းပွင့်ပုံစံဖြစ်တယ်။ ထပ်နေတာနည်းပေမဲ့ မေးတိုင်း တစ်ဆင့်ထပ်တွဲရမယ်။
@@ -318,8 +378,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 93-96
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -359,8 +419,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ဒီတော့ အဖြေ ခ ပါ။ ဒီမှာ တစ်တန်းက ပြေစာထဲက ပစ္စည်းတစ်လိုင်းပါ။ နှစ်လိုင်းကို နှစ်စောင်လို့ ရေမိရင် အရေအတွက် နှစ်ဆဖြစ်မယ်။ [[mark:notes]] တစ်တန်းရဲ့ အဓိပ္ပာယ်ကို အရင်ပိုင်ပိုင်နိုင်နိုင် သတ်မှတ်ဖို့ လိုတယ်။ ပြေစာတစ်စောင်လုံးရဲ့ စုစုပေါင်းကို အတန်းနှစ်ခုစလုံးမှာ ကူးထားပြီး ပေါင်းမိရင် ငွေပါ နှစ်ဆဖြစ်မယ်။ ရောင်းငွေကို အတန်းအလိုက် သိမ်းပြီး ပေါင်းပါ။ ဝယ်သူအရေအတွက်ဆိုရင်တော့ ဝယ်သူအမှတ်အလိုက် ထပ်တာကို ဖယ်ပါ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 93-96
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: ပြေစာအမှတ်တွေကို အစုထဲထည့်လိုက်ရင် ထပ်တာတွေ ပျောက်သွားမယ်။ အောက်ဆုံးမှာ အတန်းရေ၊ ပြေစာရေနဲ့ ငွေကို သီးခြားစီ ထုတ်တယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 93-96
         url: https://dataintensive.net/
@@ -370,27 +437,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: ပြေစာအမှတ်တွေကို အစုထဲထည့်လိုက်ရင် ထပ်တာတွေ ပျောက်သွားမယ်။ အောက်ဆုံးမှာ အတန်းရေ၊ ပြေစာရေနဲ့ ငွေကို သီးခြားစီ ထုတ်တယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 93-96
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -477,15 +523,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: သင်ပုန်းပေါ်က အဆင့်တွေကို တစ်ခေါက် ပြန်လိုက်ကြည့်ပါ။ တစ်တန်းက ဘာလဲ သတ်မှတ်ပြီးမှ ဘာကိုပေါင်း၊ ဘာကိုရေမလဲ ဆုံးဖြတ်ပါ။
@@ -493,10 +530,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 93-96
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

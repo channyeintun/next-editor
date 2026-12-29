@@ -250,11 +250,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 101
-      - 105
+      - 98
+      - 100
 build:
   voiceProfile: pocket-alba-v1
   seed: 73021
@@ -314,6 +314,52 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 76 · Figure 3-4
+    narration: ပုံထဲက ဖိုင်သုံးခုစလုံး နာမည်အလိုက် စီပြီးသားပါ။ ရှေ့ဆုံးတစ်လုံးစီကို နှိုင်းပြီး အက္ခရာအရ အရင်လာတဲ့တစ်လုံး ထုတ်မယ်။ handful တန်ဖိုး နှစ်မျိုးတွေ့တဲ့အခါ ဘယ်အပိုင်းက အသစ်လဲဆိုတာနဲ့ အဖြေရွေးထားတာ စစ်ကြည့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 3 · p. 76 · Figure 3-4
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 2.26
+        y: 0.793
+  - id: read-2
+    chapter: p. 77 · Figure 3-5
+    narration: handwork ကို ရှာချင်ပေမဲ့ ဘယ်ဘက်အညွှန်းမှာ မပါဘူး။ handbag နဲ့ handsome ကြားမှာ ရှိရမယ်ဆိုတာ ဘယ်လို သိလဲ။ handbag ညွှန်းတဲ့အပိုင်းက စစ်သွားရင် နောက်အပိုင်းမရောက်ခင် အဖြေတွေ့မယ်။ ဒီနည်းနဲ့ မှတ်ဉာဏ် သက်သာတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 3 · p. 77 · Figure 3-5
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 2.35
+        y: 0.477
+  - id: read-3
+    chapter: p. 78 · Constructing and maintaining SSTables
+    narration: ရေးလာတဲ့ ဒေတာတွေကို အစကတည်းက စီပြီးသား ဖိုင်ထဲ တစ်ခုချင်း ထိုးထည့်ရင် ဘာတွေ ရွှေ့ရမလဲ။ အစားထိုးနည်းမှာ memory ထဲက သစ်ပင်ပုံဇယားမှာ အရင်စီပြီး သတ်မှတ်ပမာဏ ရောက်မှ ဖိုင်သစ်တစ်ခုအဖြစ် ရေးတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 3 · p. 78 · Constructing and maintaining SSTables
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: သော့တစ်ခုကို တစ်ကြိမ်ပဲ ထည့်ပြီး စီထားတဲ့ ဖိုင်ကို SSTable လို့ ခေါ်တယ်။ အပိုင်းအစတိုင်းရဲ့ ပထမသော့နဲ့ နေရာကိုပဲ အညွှန်းထားမယ်။ [[mark:next]] မှတ်ဉာဏ်ထဲက အညွှန်းကျဲမှာ ဒီကိုတွေ့ရင် အဲဒီအပိုင်းကို ဖတ်ပြီး အီးရောက်တဲ့အထိ ဆက်ရှာမယ်။ အပိုင်းတစ်ခုချင်း ချုံ့ထားလို့လည်း ရတယ်။ [[mark:last]] ဂျီအထိ ရောက်ရင် အီးကို ကျော်သွားပြီ။ စီထားကြောင်း သိထားလို့ ကျန်တဲ့ဖိုင်ကို ဖတ်ဖို့မလိုတော့ဘူး။
@@ -321,8 +367,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 76-78
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -362,8 +408,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ရွေးစရာထဲက အဖြေ ခ ကို ကြည့်ပါ။ အီးက ဒီထက်ကြီးပြီး ဂျီထက်ငယ်လို့ အလယ်အပိုင်းမှာပဲ ရှိနိုင်တယ်။ တကယ်ပါမပါတော့ အပိုင်းထဲ ဝင်ဖတ်ရမယ်။ [[mark:notes]] ဖိုင်နှစ်ခုလုံး စီထားရင် တစ်ဖိုင်စီက ပထမသော့ကို ယှဉ်ပြီး ငယ်တာအရင် ထုတ်မယ်။ တူတဲ့အခါ အသစ်ဘက် တန်ဖိုးယူပြီး နှစ်ဖက်စလုံး ရွှေ့မယ်။ စာရင်းတစ်ခုလုံး မှတ်ဉာဏ်ထဲ မဆံ့လည်း အစဉ်အတိုင်း ဖတ်ရေးနိုင်တယ်။ အညွှန်း ပိုကျဲလေ နေရာသက်သာပေမဲ့ တစ်ခါရှာတိုင်း ကြားထဲက ပိုဖတ်ရတယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 76-78
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: အပိုင်းသုံးခုရဲ့ အစစာလုံးတွေကို ယူပြီး ထက်ဝက်စီ ခွဲရှာတယ်။ ထည့်မယ့်နေရာရဲ့ ရှေ့တစ်ခုကို ယူပြီး အဲဒီအပိုင်းထဲမှာ တကယ်ပါမပါ ထပ်စစ်တယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 76-78
         url: https://dataintensive.net/
@@ -373,27 +426,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: အပိုင်းသုံးခုရဲ့ အစစာလုံးတွေကို ယူပြီး ထက်ဝက်စီ ခွဲရှာတယ်။ ထည့်မယ့်နေရာရဲ့ ရှေ့တစ်ခုကို ယူပြီး အဲဒီအပိုင်းထဲမှာ တကယ်ပါမပါ ထပ်စစ်တယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 76-78
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -484,15 +516,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အဆင့်သုံးခုကို ပြန်ကြည့်ရင်း ဒီအချက်ကို မှတ်ထားပါ။ အစဉ်မှန်ရင် အပိုင်းအစတွေကိုပဲ မှတ်ပြီး ကျန်တာကို ကျော်နိုင်တယ်။
@@ -500,10 +523,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 76-78
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

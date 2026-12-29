@@ -248,11 +248,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 6
-      - 10
+      - 28
+      - 30
 build:
   voiceProfile: pocket-alba-v1
   seed: 73002
@@ -312,6 +312,80 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 6 · Reliability
+    narration: Reliability အောက်က အချက်တွေကို တစ်ခုချင်း ဖတ်ကြည့်ပါ။ အမှာကို မှန်အောင်မှတ်ရုံနဲ့ လုံလောက်ပြီလား။ ဝယ်သူက အရေအတွက် မှားထည့်တာ၊ ခွင့်မရှိသူက လာဖတ်တာနဲ့ လူများချိန်မှာ အကြာကြီး စောင့်ရတာကိုပါ ထည့်စဉ်းစားပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 1 · p. 6 · Reliability
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.72
+        y: 0
+  - id: read-2
+    chapter: p. 7 · a fault is not the same as a failure
+    narration: ဒီစာပိုဒ်မှာ စာရေးသူ ခွဲထားတဲ့ စကားလုံးနှစ်လုံးကို မျဉ်းသားပါ။ စက်တစ်လုံး သတ်မှတ်ထားသလို အလုပ်မလုပ်တော့ရင် fault ဖြစ်တယ်။ သုံးသူရသင့်တဲ့ ဝန်ဆောင်မှုကို စနစ်တစ်ခုလုံးက မပေးနိုင်တော့တဲ့အခါမှ failure ဖြစ်မယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 1 · p. 7 · a fault is not the same as a failure
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.72
+        y: 0
+  - id: read-3
+    chapter: p. 7 · Netflix
+    narration: Netflix ရဲ့ ဥပမာမှာ အလုပ်လုပ်နေတဲ့ process တစ်ခုကို တမင်ရပ်ကြည့်တယ်။ ပုံမှန်အချိန်မှာ မသုံးဖြစ်တဲ့ အစားထိုးလမ်းကြောင်းကို ဒီလိုစမ်းမှ အရေးကြုံတဲ့အခါ တကယ်အလုပ်လုပ်မလား သိနိုင်မယ်။ အချက်အလက် ပေါက်ကြားသွားရင်တော့ နောက်မှ ပြန်ပြင်လို့ ရပါ့မလား။
+    sources:
+      - title: DDIA · 2017 · Ch. 1 · p. 7 · Netflix
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.72
+        y: 0.202
+  - id: read-4
+    chapter: p. 7 · Hardware Faults
+    narration: အောက်က သက်တမ်းကိန်းဂဏန်းကို ကြည့်ပါ။ Hard drive တစ်လုံးရဲ့ ပျမ်းမျှသက်တမ်းကို နှစ်သုံးဆယ်လို့ ယူရင် အလုံးတစ်သောင်းမှာ တစ်နှစ်ကို သုံးရာကျော် ပျက်နိုင်တယ်။ စက်တစ်လုံးအတွက် ရှားတဲ့ကိစ္စက ဒေတာစင်တာတစ်ခုအတွက် နေ့စဉ်အလုပ် ဖြစ်လာတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 1 · p. 7 · Hardware Faults
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0.858
+  - id: read-5
+    chapter: p. 8 · rolling upgrade
+    narration: ဒီနည်းမှာ တစ်ကြိမ်ကို စက်နည်းနည်းစီပဲ ပိတ်ပြီး ပြင်ကြတယ်။ စက်တစ်လုံး ပျက်တာကို ခံနိုင်အောင် လုပ်ထားတဲ့စနစ်က ဆော့ဖ်ဝဲအသစ် တင်ချိန်မှာလည်း ဘယ်လို အကျိုးပြုသလဲ။ ဆက်ကျန်တဲ့စက်တွေက ဝန်ကို ထမ်းနိုင်ဖို့တော့ လိုတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 1 · p. 8 · rolling upgrade
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.72
+        y: 0.437
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: ဒေတာသိမ်းတဲ့ စက်ပစ္စည်းတစ်မျိုးဖြစ်တဲ့ hard drive တစ်လုံး ပျမ်းမျှ ဆယ်နှစ်ခံတယ်ဆိုပါစို့။ တစ်သောင်း တပ်ထားရင် တစ်နှစ်ကို ခန့်မှန်း တစ်ထောင်လောက် လဲရတော့မယ်။ တစ်လုံးချင်း ကောင်းတာနဲ့ မလုံလောက်တော့ဘူး။ [[mark:next]] ဒုတိယမိတ္တူမှာ လက်ခံပြီးသား အမှာအားလုံးရှိပြီး အသစ်လည်း ဆက်ရေးနိုင်မှ ဆိုင်က ဆက်ရောင်းနိုင်မယ်။ ပျက်နေတုန်း မိတ္တူအသစ် ပြန်တည်ဆောက်ဖို့လည်း လိုသေးတယ်။ [[mark:last]] နှစ်လုံးစလုံး မီးကြိုးတစ်ချောင်းပေါ် တင်ထားရင် မီးပြတ်တာ တစ်ချက်နဲ့ နှစ်လုံးလုံး ဖတ်မရတော့ဘူး။ ဘာတွေ အတူပျက်နိုင်လဲ စစ်ရမယ်။
@@ -319,8 +393,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 6-8
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -360,8 +434,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ဒီတော့ အဖြေ က ပါ။ အစိတ်အပိုင်းတစ်ခု သတ်မှတ်ချက်ကနေ လွဲတာကို fault လို့ ခေါ်တယ်။ ကျန်တဲ့ drive ပေါ်မှာ ဆက်ရေးခွင့်ရှိပြီး အမှာမပျောက်ဘဲ အချိန်မီ အတည်ပြုနိုင်သေးရင် ဝန်ဆောင်မှု ပျက်ကွက်တာမျိုး မဖြစ်သေးဘူး။ နှစ်လုံးလုံး သိမ်းပြီးမှ လက်ခံမယ်ဆိုရင်တော့ ရပ်ရမယ်။ ဒါက ဝယ်သူမြင်ရတဲ့ failure ပါ။ [[mark:notes]] Reliability ကို ဆွေးနွေးတဲ့အခါ မျှော်မှန်းထားတဲ့အလုပ်၊ ခံနိုင်ရမယ့် အမှားနဲ့ အချိန်ကန့်သတ်ချက်ကို အရင်ပြောပါ။ မိတ္တူထားတာဟာ ပျက်နိုင်ခြေကို သုညမလုပ်ပေးဘူး။ စမ်းသပ်ပတ်ဝန်းကျင်မှာ စက်တစ်လုံးကို ရည်ရွယ်ချက်ရှိရှိ ခဏပိတ်ပြီး လွှဲပြောင်းတာနဲ့ ဒေတာပြန်ပြည့်တာ နှစ်ခုလုံးကို တိုင်းကြည့်မှ တကယ်ခံနိုင်မှန်း သိမယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 6-8
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: drive တစ်လုံးစီအတွက် မီးရှိမရှိရော အလုပ်လုပ်မလုပ်ပါ စစ်တယ်။ တစ်လုံးကောင်းရင် လုံလောက်တယ်လို့ ဒီမှာ သတ်မှတ်ထားလို့ မိတ္တူအချိန်မီ ရောက်ရဲ့လားဆိုတာ သီးခြားစစ်ဖို့ လိုမယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 6-8
         url: https://dataintensive.net/
@@ -371,27 +452,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: drive တစ်လုံးစီအတွက် မီးရှိမရှိရော အလုပ်လုပ်မလုပ်ပါ စစ်တယ်။ တစ်လုံးကောင်းရင် လုံလောက်တယ်လို့ ဒီမှာ သတ်မှတ်ထားလို့ မိတ္တူအချိန်မီ ရောက်ရဲ့လားဆိုတာ သီးခြားစစ်ဖို့ လိုမယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 6-8
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -478,15 +538,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: သင်ပုန်းပေါ်က အဆင့်တွေကို တစ်ခေါက် ပြန်လိုက်ကြည့်ပါ။ ပျက်မှာကို ရေတွက်ရုံနဲ့ မပြီးဘူး။ အတူပျက်မယ့် နယ်နိမိတ်ကို ရှာပါ။
@@ -494,10 +545,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 6-8
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

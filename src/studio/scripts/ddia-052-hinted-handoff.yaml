@@ -251,11 +251,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 256
-      - 260
+      - 203
+      - 206
 build:
   voiceProfile: pocket-alba-v1
   seed: 73052
@@ -315,6 +315,66 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 181 · sloppy quorum
+    narration: အောက်ဆုံးနားက ပထမအမှတ်စက်ကို ဖတ်ပါ။ ရေးတဲ့နေရာနဲ့ ဖတ်တဲ့နေရာက မူလသတ်မှတ်ထားတဲ့ စက်အစုတစ်ခုတည်းထဲက ဟုတ်သေးလား။ အရေအတွက်ပြည့်နေပေမဲ့ ရေးသူတစ်လုံးကို အပြင်က ငှားလိုက်ရင် နှစ်ဖက် လုံးဝမဆုံဘဲ နေနိုင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 181 · sloppy quorum
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.72
+        y: 1
+  - id: read-2
+    chapter: p. 182 · Monitoring staleness
+    narration: အပေါ်ပိုင်းမှာ တစ်စိတ်တစ်ပိုင်း ရေးပြီး ခွဲတမ်းမပြည့်တဲ့ ဥပမာရှိတယ်။ စနစ်က မအောင်မြင်ကြောင်း ပြန်ပြောလည်း တချို့စက်မှာ စာကျန်တယ်။ အောက်က စောင့်ကြည့်နည်းအရ ခေါင်းဆောင်စနစ်မှာ နေရာနှစ်ခု နုတ်တွက်လို့ရပေမဲ့ အစဉ်တူမရှိရင် ဘယ်လိုတိုင်းမလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 182 · Monitoring staleness
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 1
+  - id: read-3
+    chapter: p. 183 · Sloppy Quorums and Hinted Handoff
+    narration: အိမ်ထဲဝင်မရလို့ အိမ်နီးချင်းဆီ ခဏတည်းတဲ့ ဥပမာကို ကြည့်ပါ။ ကိုယ်လိုတဲ့ စက်အုပ်စုကို ဆက်မရပေမဲ့ တခြားစက်တွေကို ဆက်လို့ရနေတယ်။ အခုတင် ပယ်မလား၊ တခြားစက်ဆီ ခဏအပ်ပြီးမှ မူလစက်ဆီ ပြန်ပို့မလားဆိုတဲ့ ရွေးစရာနှစ်ခုပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 183 · Sloppy Quorums and Hinted Handoff
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0.248
+  - id: read-4
+    chapter: p. 184 · Multi-datacenter operation
+    narration: အလယ်ပိုင်းက နည်းနှစ်မျိုးမှာ မိတ္တူအရေအတွက်ကို ဘယ်နယ်ပယ်မှာ ရေလဲ ကြည့်ပါ။ ပထမနည်းက ဒေသအားလုံးဆီ ပို့ပြီး ကိုယ့်ဒေသက အဖြေတွေကိုပဲ စောင့်နိုင်တယ်။ ဒုတိယနည်းမှာ ဒေသတွင်းစက်တွေကိုပဲ ရေပြီး ဒေသချင်း နောက်ကွယ်မှာ ကူးတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 184 · Multi-datacenter operation
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.68
+        y: 0.485
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: ဒီက ဘီအစား ခဏလက်ခံထားတယ်။ ပုံမှန်အဖွဲ့ နှစ်လုံးမရပေမဲ့ ရေးနိုင်လို့ အလုပ်ဆက်လုပ်နိုင်တယ်။ [[mark:next]] ဘီနဲ့ စီကို မေးသူက နှစ်လုံးစလုံးမှာ အဟောင်းပဲ ရမယ်။ ရေးပြီးသူက လိုင်းမမိပေမဲ့ တခြားသူက ဘီနဲ့ စီကို မြင်နေနိုင်တယ်။ [[mark:last]] လိုင်းပြန်ရတော့ ဒီက ဘယ်သူ့အစား လက်ခံထားလဲဆိုတဲ့ မှတ်ချက်အရ ဘီဆီ ပြန်အပ်တယ်။ ဒါက hinted handoff ပါ။ အခုမှ ဘီက အသစ်ကို မြင်တယ်။
@@ -322,8 +382,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 181-184
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -363,8 +423,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: အဖြေ ခ က ဘာလို့ ကိုက်သလဲ ပြန်စစ်ရအောင်။ တစ်လုံးမှ မပါဘူး။ စောင့်ရမယ့် အရေအတွက် ပြည့်ပေမဲ့ သတ်မှတ်ထားတဲ့ အဖွဲ့အပြင်က စက်တစ်စက်ကို အစားသုံးလိုက်တယ်။ ဒါကို sloppy quorum လို့ ခေါ်တယ်။ [[mark:notes]] ပုံမှန်အဖွဲ့ထဲမှာတောင် တစ်ဝက်ပဲရေးပြီး အမှားပြန်လာတာက ရေးပြီးသားကို အလိုလို ဖျက်မပေးဘူး။ အသစ်ရသူပျက်ပြီး အဟောင်းနဲ့ ပြန်ထူရင်လည်း ဆုံမယ့်ကတိ ပျက်နိုင်တယ်။ တစ်ချိန်တည်းဖတ်ရေးရင် ဘာကို အသစ်လို့ ယူမလဲဆိုတာ ကျန်သေးတယ်။ ဒေသတွင်း အဖြေပဲစောင့်ပြီး အဝေးကို နောက်မှကူးရင် ဒေသပြောင်းဖတ်တဲ့ စမ်းသပ်ချက် ထည့်ပါ။ အစဉ်တစ်ခုတည်း မရှိလို့ နေရာနုတ်တွက်ရုံမရဘူး။ စမ်းရေးပြီး ဘယ်လောက်ကြာမှ မြင်ရလဲ တိုင်းပါ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 181-184
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: အသစ်ရပြီးတဲ့စက်တွေနဲ့ ဖတ်မယ့်စက်တွေကို သီးခြားအစုနှစ်ခု ထားတယ်။ ပြန်အပ်ပြီး မပြီးပေါ် မူတည်ပြီး ပထမအစုထဲ စက်အမှတ် ထပ်ထည့်ပေးမယ်။ ကူးတာ ဘယ်လောက်ကြာလဲ မသတ်မှတ်ဘဲ ဖတ်ချိန်မှာ ဘယ်သူရပြီးလဲပဲ ကြည့်တယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 181-184
         url: https://dataintensive.net/
@@ -374,27 +441,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: အသစ်ရပြီးတဲ့စက်တွေနဲ့ ဖတ်မယ့်စက်တွေကို သီးခြားအစုနှစ်ခု ထားတယ်။ ပြန်အပ်ပြီး မပြီးပေါ် မူတည်ပြီး ပထမအစုထဲ စက်အမှတ် ထပ်ထည့်ပေးမယ်။ ကူးတာ ဘယ်လောက်ကြာလဲ မသတ်မှတ်ဘဲ ဖတ်ချိန်မှာ ဘယ်သူရပြီးလဲပဲ ကြည့်တယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 181-184
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -483,15 +529,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အစက မေးခွန်းကို နောက်တစ်ခါ ကြုံရင် ဒီလိုစဉ်းစားပါ။ ဘယ်နှလုံး ဆိုတာနဲ့အတူ ဘယ်အဖွဲ့လဲ စစ်ပါ။
@@ -499,10 +536,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 181-184
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

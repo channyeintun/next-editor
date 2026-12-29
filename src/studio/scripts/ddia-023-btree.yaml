@@ -250,11 +250,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 111
-      - 115
+      - 101
+      - 105
 build:
   voiceProfile: pocket-alba-v1
   seed: 73023
@@ -314,6 +314,80 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 79 · B-Trees
+    narration: စာမျက်နှာအောက်မှာ အစဉ်လိုက် စီထားတာချင်း တူပေမဲ့ ဖိုင်ကို ကိုင်တွယ်ပုံ ကွဲတဲ့နည်းတစ်ခု စပြီ။ ဖိုင်အသစ် ထပ်တိုးသွားမယ့်အစား ရှိပြီးသားနေရာကို ပြန်ရေးရင် ဘာတွေ လွယ်သွားမလဲ ကြည့်ရအောင်။
+    sources:
+      - title: DDIA · 2017 · Ch. 3 · p. 79 · B-Trees
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.72
+        y: 1
+  - id: read-2
+    chapter: p. 80 · Figure 3-6
+    narration: ပုံထဲမှာ နှစ်ရာ့ငါးဆယ့်တစ်ကို လိုက်ရှာပါ။ အပေါ်ဆုံးက နှစ်ရာနဲ့ သုံးရာကြားကို ဆင်းပြီး နောက်တစ်ဆင့်မှာ နှစ်ရာ့ငါးဆယ်နဲ့ နှစ်ရာ့ခုနစ်ဆယ်ကြားကို ထပ်ဆင်းတယ်။ ဘယ်ဘက်က အကိုင်းတွေကို ဖတ်စရာလိုသေးလား။
+    sources:
+      - title: DDIA · 2017 · Ch. 3 · p. 80 · Figure 3-6
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 2.35
+        y: 0.626
+  - id: read-3
+    chapter: p. 81 · Figure 3-7
+    narration: သုံးရာ့သုံးဆယ့်လေးကို ထည့်ဖို့ အောက်က စာမျက်နှာ ပြည့်နေပြီ။ နှစ်ခြမ်းခွဲပြီးနောက် မိဘစာမျက်နှာမှာ သုံးရာ့သုံးဆယ့်ခုနစ် ထပ်တွေ့လား။ အဲဒီနယ်နိမိတ် မဖြည့်မိရင် နောက်တစ်ခါ ဘယ်အပိုင်းကို ရှာမတွေ့တော့ဘူးလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 3 · p. 81 · Figure 3-7
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 2.35
+        y: 0.58
+  - id: read-4
+    chapter: p. 82 · Making B-trees reliable
+    narration: အခုပဲ ခွဲပြခဲ့တဲ့ အဆင့်တွေ အလယ်မှာ မီးပြတ်တယ်ဆိုပါစို့။ စာမျက်နှာသစ်တွေ ရှိပေမဲ့ အပေါ်က ညွှန်ချက် မပြောင်းရသေးတာ ဖြစ်နိုင်တယ်။ မပြင်ခင် မှတ်တမ်းရေးထားတဲ့ WAL ကို ပြန်ဖတ်ရင် ဘာကို ပြီးအောင် လုပ်ပေးနိုင်မလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 3 · p. 82 · Making B-trees reliable
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.68
+        y: 0
+  - id: read-5
+    chapter: p. 83 · B+ tree
+    narration: အရွက်စာမျက်နှာတွေထဲမှာ တန်ဖိုးတွေ အပြည့်ထားပြီး အပေါ်ဆင့်မှာ လမ်းခွဲဖို့ လိုသလောက်ပဲ ထားကြည့်ပါ။ စာမျက်နှာတစ်ရွက်ထဲမှာ ညွှန်းလို့ရတဲ့ အကိုင်းပိုများလာရင် အောက်ဆုံးရောက်ဖို့ လိုတဲ့အဆင့် ဘယ်လိုပြောင်းမလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 3 · p. 83 · B+ tree
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.72
+        y: 1
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: B-tree မှာ အရွယ်တူ စာမျက်နှာတွေ ရှိတယ်။ အမြစ်က သော့ငါးဆယ်ထက် ငယ်ရင် ဘယ်ဘက်သွားလို့ ညွှန်မယ်။ တစ်ဆင့်မှာ လမ်းများများ ခွဲနိုင်လေ အစဉ်လိုက်ဖတ်ရတဲ့ အဆင့်နည်းလေပါ။ [[mark:next]] သုံးခုဆံ့တဲ့ အရွက်ထဲ လေးဆယ်ထည့်တော့ လေးခုဖြစ်သွားပြီ။ ဆယ်နဲ့ နှစ်ဆယ် တစ်ဖက်၊ သုံးဆယ်နဲ့ လေးဆယ် တစ်ဖက် ခွဲမယ်။ [[mark:last]] အပေါ်က ငါးဆယ်အပြင် သုံးဆယ်ကိုပါ ခွဲမှတ်အဖြစ်ထည့်ပြီး စာမျက်နှာအသစ်ကို ညွှန်မယ်။ မိဘလည်း ပြည့်ရင် အပေါ်အထိ ဆက်ခွဲရနိုင်တယ်။
@@ -321,8 +395,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 79-83
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -362,8 +436,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ဒီတော့ အဖြေ ခ ပါ။ အောက်မှာ ဒေတာရှိလည်း အပေါ်ကနေ ညွှန်မထားရင် ရှာမရဘူး။ ဘယ်အပိုင်းကို ဘယ်နေရာမှာ ဖတ်ရမယ်ဆိုတဲ့ မိဘစာမျက်နှာ ပြင်ရမယ်။ [[mark:notes]] မူလနေရာမှာ ပြန်ရေးရင်း မီးပျက်ရင် တစ်ဝက်သာပြီးနိုင်တယ်။ ဒါကြောင့် ပြင်ချက်ကို အရင်အခိုင်အမာ မှတ်တမ်းတင်တဲ့ write ahead log နဲ့ ပြန်ဆယ်တယ်။ တစ်ပြိုင်တည်း ဝင်တဲ့သူတွေ အခွဲကြား မမြင်ဖို့ ခဏပိတ်တဲ့ latch သုံးတယ်။ တခြားနည်းမှာ အသစ်ကို သီးခြားရေး၊ မိဘတွေကိုပါ အသစ်ကူး၊ ပြီးမှ အမြစ်ကို လွှဲတယ်။ အရွက်ချင်း ချိတ်ထားရင် အပိုင်းအခြားအလိုက် ဖတ်ဖို့လွယ်တယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 79-83
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: ခွဲမှတ်တွေကို ညာဘက်အထိ ဘယ်နှခု ကျော်ရသလဲဆိုတာ အရွက်အမှတ်အဖြစ် သုံးတယ်။ တစ်ဆင့်ပဲပါတဲ့ ဒီနမူနာမှာ အရွက်တွေ ခွဲထားပြီးသားပါ။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 79-83
         url: https://dataintensive.net/
@@ -373,27 +454,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: ခွဲမှတ်တွေကို ညာဘက်အထိ ဘယ်နှခု ကျော်ရသလဲဆိုတာ အရွက်အမှတ်အဖြစ် သုံးတယ်။ တစ်ဆင့်ပဲပါတဲ့ ဒီနမူနာမှာ အရွက်တွေ ခွဲထားပြီးသားပါ။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 79-83
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -480,15 +540,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: သင်ပုန်းပေါ်က အဆင့်တွေကို တစ်ခေါက် ပြန်လိုက်ကြည့်ပါ။ ခွဲတဲ့အခါ ဒေတာရှိရုံနဲ့ မပြီးဘူး။ အမြစ်ကနေ ရှာတွေ့ရမယ်။
@@ -496,10 +547,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 79-83
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

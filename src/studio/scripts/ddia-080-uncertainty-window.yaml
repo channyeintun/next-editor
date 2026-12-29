@@ -248,11 +248,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 396
-      - 400
+      - 315
+      - 317
 build:
   voiceProfile: pocket-alba-v1
   seed: 73080
@@ -312,6 +312,52 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 293 · Clock readings have a confidence interval
+    narration: အောက်ဆုံးမှာ ဆယ်ဒသမသုံးကနေ ဆယ်ဒသမငါးစက္ကန့်ကြားလို့ ယုံကြည်မှု ကိုးဆယ့်ငါးရာခိုင်နှုန်းနဲ့ ပြထားတယ်။ နာရီမှာ ဒသမနောက် ဂဏန်းတွေ အများကြီး မြင်ရလည်း အဲဒီအတိုင်း တိကျမယ်လို့ မယူဆပါနဲ့။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 293 · Clock readings have a confidence interval
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 1
+  - id: read-2
+    chapter: p. 294 · TrueTime
+    narration: TrueTime အကြောင်း စာပိုဒ်မှာ earliest နဲ့ latest ကို ရှာပါ။ တစ်မှတ်တည်းမပေးဘဲ ဖြစ်နိုင်တဲ့ အစောဆုံးနဲ့ နောက်အကျဆုံး ပေးတယ်။ နောက်ဆုံးနာရီညှိခဲ့ချိန်က ကြာလာရင် ဘောင်က ဘာလို့ ပိုကျယ်နိုင်သလဲ စဉ်းစားပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 294 · TrueTime
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.72
+        y: 0.179
+  - id: read-3
+    chapter: p. 295 · Spanner
+    narration: စာမျက်နှာအလယ်က ဘောင်နှစ်ခုကို ဖတ်ပါ။ ပထမဘောင်ရဲ့ ညာစွန်းဟာ ဒုတိယရဲ့ ဘယ်စွန်းမတိုင်ခင်မှာ ရှိမှ အစဉ်ကို သေချာခွဲနိုင်မယ်။ Spanner က အတည်ပြုချိန်မှာ တမင်စောင့်ရလို့ နာရီအမှားဘောင် ကျဉ်းစေဖို့ ရင်းနှီးတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 295 · Spanner
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.72
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: ပထမမြို့နာရီရဲ့ အမှားဘောင်ကို ထည့်တွက်တယ်။ နောက်ဆုံးညှိခဲ့ချိန်ကနေ လွဲလာနိုင်တာနဲ့ အချိန်ယူတဲ့ လမ်းကြောင်းစရိတ်တွေ ပါတယ်။ [[mark:next]] ဒုတိယမြို့ရဲ့ အစောဆုံးဟာ ပထမမြို့ရဲ့ နောက်အကျဆုံးကို မကျော်သေးဘူး။ ဘောင်ထပ်နေတော့ အချိန်နဲ့တင် မဖြတ်နိုင်ဘူး။ [[mark:last]] ဒုတိယမြို့ရဲ့ အစောဆုံး တစ်ရာ့သုံး ရောက်မှ ပထမက အရင်လို့ သေချာမယ်။ ဘောင်နှစ်ခုလုံး တကယ်မှန်ဖို့တော့ လိုပါတယ်။
@@ -319,8 +365,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 293-295
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -360,8 +406,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ဒီတော့ အဖြေ ခ ပါ။ တစ်ရာ့နှစ်နဲ့ တစ်ရာ့တစ် ဖြစ်နိုင်တော့ ဒုတိယက အရင်လည်း ဖြစ်နိုင်တယ်။ နာရီပြတဲ့ ဂဏန်းများများက တကယ် တိကျတယ်ဆိုတဲ့ သက်သေ မဟုတ်ဘူး။ [[mark:notes]] စက်အများကြီးမှာ အချိန်တူစာရင်း ဖတ်ဖို့ အလုပ်အမှတ်တွေက အကြောင်းအကျိုးအစဉ်ကို လိုက်ရမယ်။ တစ်နေရာတည်းက အမှတ်ထုတ်ပေးရင် အဲဒီမှာ ပိတ်ဆို့နိုင်တယ်။ Spanner ရဲ့ TrueTime က အစောဆုံးနဲ့ နောက်အကျဆုံးကို ပြတယ်။ အတည်ပြုချိန်တန်ဖိုး ရွေးပြီး ဒီတန်ဖိုးကို အချိန်တကယ် ကျော်ပြီဆိုတာ သေချာမှ အောင်မြင်ကြောင်း ပြန်ဖြေတယ်။ တိကျတဲ့ အချိန်ရင်းမြစ်တွေ သုံးပြီး အမှားဘောင် ကျဉ်းအောင်လုပ်ရင် စောင့်ချိန် တိုမယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 293-295
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: အတွဲတစ်တွဲရဲ့ ပထမကိန်းက ဖြစ်နိုင်တဲ့ အစောဆုံး၊ ဒုတိယကိန်းက နောက်အကျဆုံးပါ။ အေက ဘီထက် အရင်ဖြစ်ကြောင်း စစ်ချင်လို့ အေ့ညာဘက်အစွန်းနဲ့ ဘီ့ဘယ်ဘက်အစွန်းကိုပဲ ရွေးထားတယ်။ ဒီစစ်ချက် မအောင်ရင် ပြောင်းပြန်မှန်တယ်လို့ ချက်ချင်း မဆိုပါဘူး။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 293-295
         url: https://dataintensive.net/
@@ -371,27 +424,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: အတွဲတစ်တွဲရဲ့ ပထမကိန်းက ဖြစ်နိုင်တဲ့ အစောဆုံး၊ ဒုတိယကိန်းက နောက်အကျဆုံးပါ။ အေက ဘီထက် အရင်ဖြစ်ကြောင်း စစ်ချင်လို့ အေ့ညာဘက်အစွန်းနဲ့ ဘီ့ဘယ်ဘက်အစွန်းကိုပဲ ရွေးထားတယ်။ ဒီစစ်ချက် မအောင်ရင် ပြောင်းပြန်မှန်တယ်လို့ ချက်ချင်း မဆိုပါဘူး။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 293-295
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -478,15 +510,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: သင်ပုန်းပေါ်က အဆင့်တွေကို တစ်ခေါက် ပြန်လိုက်ကြည့်ပါ။ အလယ်တန်ဖိုးနှစ်ခု မယှဉ်ခင် အနားစွန်းနှစ်ဖက် ထပ်မထပ် ကြည့်ပါ။
@@ -494,10 +517,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 293-295
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

@@ -250,11 +250,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 166
-      - 170
+      - 136
+      - 139
 build:
   voiceProfile: pocket-alba-v1
   seed: 73034
@@ -314,6 +314,66 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 114 · Twitter
+    narration: ပထမအချက်မှာ Twitter က စာတစ်ပုဒ်ရဲ့ အမှတ်ကို နှစ်ခါထည့်ပေးတာ သတိပြုပါ။ တစ်ခုက ကိန်း၊ တစ်ခုက စာသားပါ။ အမှတ်ကြီးတွေကို JavaScript က ကိန်းအဖြစ်ဖတ်လို့ လုံးသွားနိုင်တဲ့အခါ စာသားမိတ္တူကနေ မူရင်းဂဏန်းတွေ ပြန်ရနိုင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 4 · p. 114 · Twitter
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.72
+        y: 1
+  - id: read-2
+    chapter: p. 115 · Binary encoding
+    narration: အောက်ဆုံးမှာ userName နဲ့ favoriteNumber လို အကွက်နာမည်တွေကို ကြည့်ပါ။ ဘိုင်နရီသုံးပေမဲ့ ပုံစံကို သီးခြား သဘောမတူထားရင် ဒီနာမည်တွေပါ မှတ်တမ်းတိုင်းမှာ သယ်ရတယ်။ အကွက်နာမည် ရှည်လာတိုင်း ဘယ်လောက်ထပ်ကုန်မလဲ စဉ်းစားပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 4 · p. 115 · Binary encoding
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0.752
+  - id: read-3
+    chapter: p. 116 · Example 4-1
+    narration: အပေါ်က မှတ်တမ်းမှာ Martin က စာသား၊ တစ်ထောင့်သုံးရာ့သုံးဆယ့်ခုနစ်က ကိန်း၊ စိတ်ဝင်စားတာတွေက စာရင်းတစ်ခုပါ။ အကွက်သုံးခုကို မှတ်ထားပါ။ ဒီတစ်စုံတည်းကိုပဲ ပုံစံအမျိုးမျိုး ပြောင်းကြည့်မှ ဘိုက်ဘယ်လောက် သက်သာသလဲ ယှဉ်လို့ရမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 4 · p. 116 · Example 4-1
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.52
+        y: 0
+  - id: read-4
+    chapter: p. 117 · Figure 4-1
+    narration: ပုံထဲက Breakdown မှာ ဘယ်စွန်းက အကွက်သုံးခုရှိကြောင်း အမှတ်အသားကို အရင်ရှာပါ။ ရှစ်ဘိုက်ဆိုတာ userName ရဲ့ အရှည်၊ ခြောက်ဘိုက်ဆိုတာ Martin ရဲ့ အရှည်ပါ။ အပေါ်က ဘိုက်ခြောက်ဆယ့်ခြောက်ထဲ နာမည်အတွက်ပါ နေရာပေးထားရတာ မြင်ရမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 4 · p. 117 · Figure 4-1
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.8
+        y: 0.108
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: နှစ်ကို ငါးဆယ့်သုံးထပ် တင်ထားတဲ့ကိန်းကို ဒဗယ်လ် အမျိုးအစားနဲ့ အတိအကျ သိမ်းလို့ရတယ်။ [[mark:next]] တစ်ထပ်ပေါင်းရင် အဲဒီတစ်ကို ဖော်ပြဖို့ နေရာမလောက်တော့ဘူး။ အနီးဆုံးဘက် လုံးလိုက်ရင် အရင်နံပါတ်ပဲ ပြန်ရတယ်။ [[mark:last]] မူလကိန်းထက် နှစ်ပိုရင်တော့ ကိုယ်စားပြုနိုင်ပြန်တယ်။ ဒီအပိုင်းမှာ ကပ်လျက် သိမ်းနိုင်တဲ့ ကိန်းနှစ်ခုကြား နှစ်ကွာလို့ပါ။
@@ -321,8 +381,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 114-117
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -362,8 +422,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: အဖြေ က က ဘာလို့ ကိုက်သလဲ ပြန်စစ်ရအောင်။ နံပါတ်ကို စာသားအဖြစ် ပို့ပြီး စာသားအတိုင်းပဲ ထိန်းပါ။ JSON က ကိန်းနဲ့ စာသားကို ခွဲပေးပေမဲ့ ဖတ်မယ့်ဘက်က ကိန်းကို ဘယ်လောက်အတိအကျ သိမ်းမလဲ အာမမခံဘူး။ [[mark:notes]] စာသားဇယားဖြစ်တဲ့ CSV မှာ ကော်မာနဲ့ လိုင်းသစ်ပါရင် ဘယ်လိုဖတ်မလဲ ကြိုညှိရတယ်။ XML မှာလည်း ဂဏန်းပုံစံ စာသားကို အမျိုးအစားသိဖို့ သတ်မှတ်ချက်လိုတယ်။ ပုံလို ဘိုက်အကြမ်းတွေကို စာသားထဲ ထည့်ဖို့ ဘေ့စ်ခြောက်ဆယ့်လေးနဲ့ ပြောင်းရင် သုံးဘိုက်ကို လေးလုံးဖြစ်မယ်။ MessagePack မှာ အမျိုးအစားနဲ့ အရှည်ကို အစမှာ ထည့်လို့ရပေမဲ့ အကွက်နာမည်တွေ ထပ်ပါသေးတယ်။ ပိုကျစ်လျစ်တာနဲ့ လူဖတ်ရလွယ်တာကို တိုင်းပြီးရွေးပါ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 114-117
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: Python က ကိန်းပြည့်ကြီးကို တန်းဖတ်ရင် အတိအကျ ရနိုင်တယ်။ ဒါကြောင့် ကိန်းပြည့်တွေ့တိုင်း ဒဿမကိန်းသိမ်းနည်းနဲ့ ဖတ်ခိုင်းပြီး ဝက်ဘ်ဘက်က အခြေအနေကို ပုံဖော်ထားတယ်။ စစ်တဲ့အခါ မူလကိန်းနဲ့ ပြန်ရတဲ့ ကိန်းပြည့်ကို တိုက်မယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 114-117
         url: https://dataintensive.net/
@@ -373,27 +440,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: Python က ကိန်းပြည့်ကြီးကို တန်းဖတ်ရင် အတိအကျ ရနိုင်တယ်။ ဒါကြောင့် ကိန်းပြည့်တွေ့တိုင်း ဒဿမကိန်းသိမ်းနည်းနဲ့ ဖတ်ခိုင်းပြီး ဝက်ဘ်ဘက်က အခြေအနေကို ပုံဖော်ထားတယ်။ စစ်တဲ့အခါ မူလကိန်းနဲ့ ပြန်ရတဲ့ ကိန်းပြည့်ကို တိုက်မယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 114-117
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -480,15 +526,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အစက မေးခွန်းကို နောက်တစ်ခါ ကြုံရင် ဒီလိုစဉ်းစားပါ။ တွက်မယ့်ကိန်းနဲ့ ခွဲခြားမယ့်အမှတ်ကို ခွဲပါ။
@@ -496,10 +533,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 114-117
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

@@ -248,11 +248,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 21
-      - 25
+      - 35
+      - 37
 build:
   voiceProfile: pocket-alba-v1
   seed: 73005
@@ -312,6 +312,66 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 13 · Describing Performance
+    narration: အောက်က မေးခွန်းနှစ်ခုကို ခွဲဖတ်ပါ။ စက်အရေအတွက် မပြောင်းဘဲ ဝန်တိုးရင် ဘယ်လောက်နှေးမလဲ။ အမြန်နှုန်း မပြောင်းစေချင်ရင် စက်ဘယ်လောက် တိုးရမလဲ။ စမ်းသပ်မှုနှစ်ခုမှာ ထိန်းထားတဲ့တန်ဖိုး မတူတာကို သတိထားပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 1 · p. 13 · Describing Performance
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 0.553
+  - id: read-2
+    chapter: p. 14 · Latency and response time
+    narration: တန်းစီစောင့်ချိန်နဲ့ တကယ်လုပ်ပေးတဲ့အချိန်ကို ခွဲကြည့်ပါ။ သုံးသူဘက်က နာရီစမှတ်ပြီး အဖြေပြန်ရတဲ့အထိ တိုင်းထားတဲ့ response time ထဲမှာ စောင့်ရတဲ့အချိန်ပါ ရောနေတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 1 · p. 14 · Latency and response time
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0
+  - id: read-3
+    chapter: p. 14 · Figure 1-4
+    narration: ပုံထဲက တိုင်တစ်ရာဟာ ဝင်လာတဲ့အစဉ်အတိုင်း ရှိနေတယ်။ အမြင့်အလိုက် ပြန်စီပြီး အလယ်က တိုင်နှစ်ခုကို မှတ်ပါ။ အမြင့်ဆုံးတိုင်ကို ပိုရှည်အောင် လုပ်ကြည့်ပါ။ ပျမ်းမျှကိန်း ပြောင်းသလောက် အလယ်တန်ဖိုးပါ ပြောင်းမလား။
+    sources:
+      - title: DDIA · 2017 · Ch. 1 · p. 14 · Figure 1-4
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 2.35
+        y: 0.671
+  - id: read-4
+    chapter: p. 15 · tail latencies
+    narration: Amazon ဥပမာမှာ တစ်ထောင်မှာ တစ်ခုလောက်ပဲ နှေးတာကို ဘာကြောင့် အလေးထားတာလဲ။ ဝယ်ဖူးတာများတဲ့သူရဲ့ စာရင်းက ပိုရှည်နိုင်တယ်။ နှေးတဲ့အုပ်စုထဲ အမြဲတမ်း ဘယ်သူတွေ ပါနေသလဲ ပြန်ကြည့်ဖို့ လိုတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 1 · p. 15 · tail latencies
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.72
+        y: 0.317
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: တစ်ဝက်အမှတ်မှာ ဆယ်ပဲရှိတယ်။ ဒီအလယ်တန်ဖိုးကို median လို့လည်း ခေါ်တယ်။ အများကြုံရတဲ့အချိန်ကို နားလည်ဖို့ အသုံးဝင်တယ်။ [[mark:next]] ဒီမှာ ရာခိုင်နှုန်းနဲ့ အရေအတွက်မြှောက်ပြီး အထက်ကိန်းပြည့်ယူတဲ့နည်း သုံးမယ်။ ကိုးဆယ့်ကိုးနေရာကစပြီး နှေးတဲ့နှစ်ခုထဲ ရောက်သွားပြီ။ [[mark:last]] အချိန်အားလုံးပေါင်းပြီး တစ်ရာနဲ့စားတော့ နှစ်ဆယ့်ကိုး ဒသမ ရှစ်ရတယ်။ ဒီအချိန်ကို တကယ်ကြုံခဲ့တဲ့ အမှာ တစ်ခုမှ မရှိဘူး။
@@ -319,8 +379,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 13-15
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -360,8 +420,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ဒီတော့ အဖြေ ခ ပါ။ ပျမ်းမျှက မီလီစက္ကန့် သုံးဆယ်တောင် မပြည့်ပါဘူး။ ဒါပေမဲ့ ကတိပေးထားတာက အကြိမ်တစ်ရာမှာ ကိုးဆယ့်ကိုးကြိမ် မှီဖို့ပါ။ နှစ်ကြိမ် လွန်နေတော့ ကတိပျက်တယ်။ [[mark:notes]] တစ်စက္ကန့် ဘယ်နှခု ပြီးသလဲဆိုတာ throughput ပါ။ တစ်ခုချင်း ပို့ချိန်ကနေ ပြန်ရချိန်အထိက response time ဖြစ်ပြီး တန်းစီချိန်နဲ့ အသွားအပြန်လည်း ပါတယ်။ အတွင်းမှာ ရည်မှန်းချက်ထားတာကို SLO လို့ခေါ်တယ်။ ဖောက်သည်နဲ့ အကျိုးဆက်ပါ သဘောတူရင် SLA ဖြစ်လာတယ်။ စက်အသီးသီးက ရာခိုင်နှုန်းတန်ဖိုးကို ပျမ်းမျှမယူပါနဲ့။ ကြာချိန်အုပ်စုတူ အကြိမ်ရေဇယားတွေကို ပေါင်းပြီးမှ ပြန်ရှာပါ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 13-15
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: တစ်ရာထဲက နှေးတဲ့အရေအတွက် နုတ်ရင် မြန်တဲ့ အရေအတွက် ရမယ်။ အချိန်နှစ်မျိုးနဲ့ပဲ စာရင်းဆောက်ပြီး စီထားတဲ့ အုပ်စုထဲက နေရာကို တိုက်ရိုက် ယူမယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 13-15
         url: https://dataintensive.net/
@@ -371,27 +438,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: တစ်ရာထဲက နှေးတဲ့အရေအတွက် နုတ်ရင် မြန်တဲ့ အရေအတွက် ရမယ်။ အချိန်နှစ်မျိုးနဲ့ပဲ စာရင်းဆောက်ပြီး စီထားတဲ့ အုပ်စုထဲက နေရာကို တိုက်ရိုက် ယူမယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 13-15
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -478,15 +524,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: သင်ပုန်းပေါ်က အဆင့်တွေကို တစ်ခေါက် ပြန်လိုက်ကြည့်ပါ။ ကတိပေးထားတဲ့ အချိုးကို အချိန်စီထားတဲ့ စာရင်းပေါ်မှာ စစ်ပါ။
@@ -494,10 +531,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 13-15
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

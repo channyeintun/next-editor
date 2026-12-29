@@ -250,11 +250,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 206
-      - 210
+      - 167
+      - 173
 build:
   voiceProfile: pocket-alba-v1
   seed: 73042
@@ -316,6 +316,94 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 145 · Distributed Data
+    narration: အောက်က ခေါင်းစဉ်သုံးခုကို သုံးရောင်ခွဲပြီး မှတ်ကြည့်ပါ။ စက်တစ်လုံး မနိုင်တာ၊ တစ်လုံးပျက်လည်း ဆက်သုံးချင်တာ၊ အဝေးကလူ မစောင့်စေချင်တာပါ။ တစ်ခုစီအတွက် ဒေတာ နေရာပြောင်းရတဲ့ အကြောင်းရင်း မတူတာကို သတိပြုပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 145 · Distributed Data
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 0
+  - id: read-2
+    chapter: p. 146 · Shared-Nothing Architectures
+    narration: အပေါ်ပိုင်းမှာ မှတ်ဉာဏ်အတူသုံးတာနဲ့ hard drive အတူသုံးတာ ခွဲထားတယ်။ hard drive ကို မျှသုံးရင် တစ်နေရာတည်း ပြိုင်ပြင်တဲ့အခါ အလှည့်စောင့်ရနိုင်တယ်။ အောက်ပိုင်းမှာ စက်တစ်လုံးချင်းစီ ကိုယ်ပိုင် hard drive ဖြစ်သွားတဲ့အခါ ကွန်ရက်ကနေ ဘာတွေ ပြန်ညှိရမလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 146 · Shared-Nothing Architectures
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0.882
+  - id: read-3
+    chapter: p. 147 · Replication Versus Partitioning
+    narration: အောက်က စာလုံးစောင်းနဲ့ စတဲ့ အပိုဒ်နှစ်ခုမှာ ကိုယ်လိုချင်တဲ့ ရလဒ်ကို ရွေးကြည့်ပါ။ အားလုံးကို နှစ်နေရာစီက ရချင်ရင် မိတ္တူပွားပါ။ တစ်စက်တည်း မဆံ့တော့ရင် အပိုင်းခွဲပါ။ ဒီနှစ်မျိုး တွဲသုံးတာကို နောက်ပုံမှာ ကြည့်မယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 147 · Replication Versus Partitioning
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0.457
+  - id: read-4
+    chapter: p. 148 · Figure II-1
+    narration: ပုံကို ဘယ်ညာဖတ်ရင် ပထမအပိုင်းမှာ အမှတ် တစ်ရာ့သုံးဆယ့်ခြောက်ကို တွေ့ပြီး ဒုတိယအပိုင်းမှာ မတွေ့ဘူး။ အပေါ်အောက်ဖတ်ရင် အဲဒီအမှတ်ကို နှစ်နေရာ တွေ့တယ်။ စာရွက်အရေအတွက် ဆယ့်နှစ်ရွက်ထဲမှာ မတူတဲ့အမှတ် ဘယ်နှခုလဲ ရေကြည့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 148 · Figure II-1
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.72
+        y: 0.317
+  - id: read-5
+    chapter: p. 150 · Chapter 5 map
+    narration: မြေပုံအပေါ်ပိုင်းက Pit of Failover ချိုင့်ကြီးကို ကြည့်ပါ။ ရေးခွင့်ရှိတဲ့ စက်တစ်လုံးတည်း ရပ်သွားရင် ဘယ်စက်က အစားဝင်မလဲ။ အောက်ဆင်းလာရင် Google Docs နဲ့ Etherpad နားမှာ Conflict Resolution တောင်တန်းကို တွေ့မယ်။ နေရာစုံက ပြင်ခွင့်ရပြီဆိုတော့ တစ်ပြိုင်တည်း ပြင်ထားတာတွေ ဘယ်လိုပေါင်းမလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 150 · Chapter 5 map
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1
+        y: 0.5
+  - id: read-6
+    chapter: p. 151 · Replication
+    narration: ပထမစာရင်းမှာ ဖတ်တဲ့အလုပ်တွေ ပိုခံနိုင်ဖို့ မိတ္တူတိုးတယ်လို့ ရေးထားတယ်။ အောက်က ယူဆချက်ကိုပါ တွဲဖတ်ပါ။ ဒီအခန်းမှာ တစ်စက်တည်း ဒေတာအကုန် ဆံ့တယ်လို့ ယူပြီး နောက်ထပ် ပြင်လိုက်သမျှ ဘယ်လိုရောက်မလဲကို အဓိကရှာမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 151 · Replication
+        url: https://dataintensive.net/
+    actions:
+      - id: book-6
+        type: pdf.show
+        at:
+          scene: start
+        page: 7
+        zoom: 1.72
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: စက်ကြီးတစ်လုံးထဲ တွက်စက်အများကြီးက မှတ်ဉာဏ်ကို မျှသုံးတာကို ဒေါင်လိုက် တိုးချဲ့တယ်လို့ ဆိုနိုင်တယ်။ စက်အရွယ်နှစ်ဆဆိုတိုင်း အလုပ်နှစ်ဆ မပြီးဘူး။ [[mark:next]] စက်နှစ်လုံးက မှတ်ဉာဏ်သီးခြားပေမဲ့ disk အတူ သုံးနိုင်တယ်။ disk တစ်နေရာတည်းကို ပြင်ဖို့ အလှည့်စောင့်ရင် နှေးမယ်။ [[mark:last]] ဂိတ်တစ်ခုစီက ကိုယ်ပိုင် disk နဲ့ ကိုယ်ပိုင်မှတ်ဉာဏ် သုံးပြီး ကွန်ရက်ကနေ ညှိကြတယ်။ စက်ထပ်တိုးပြီး အလျားလိုက် ချဲ့နိုင်တယ်။
@@ -323,8 +411,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 145-151
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -364,8 +452,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ရွေးစရာထဲက အဖြေ ခ ကို ကြည့်ပါ။ တစ်ဂိတ် တစ်စုံစီ မိတ္တူထားမှ ဂိတ်တစ်ခု ကွယ်သွားလည်း အားလုံး ရှာနိုင်မယ်။ တစ်ဝက်စီ ခွဲသိမ်းတာက စက်တစ်လုံးထဲ မဆံ့တော့တဲ့အခါ ကူညီတယ်။ [[mark:notes]] အနီးဆုံးဂိတ်က ဖတ်ရင် စောင့်ချိန် လျော့တယ်။ မိတ္တူတွေကို အလှည့်ကျမေးရင် ဖတ်နိုင်တဲ့ အရေအတွက် တိုးတယ်။ ဒါပေမဲ့ ခုံပြောင်းတိုင်း နှစ်ဂိတ်လုံးကို ပို့ဖို့ လိုလာတယ်။ အလုပ်များရင် ဒေတာကို အပိုင်းပိုင်းခွဲ၊ အပိုင်းတိုင်းကို မိတ္တူထပ်ထားနိုင်တယ်။ ရေးခွင့်ကို တစ်စက်တည်း ကိုင်မလား၊ အများကိုင်မလား၊ ခေါင်းဆောင်မထားဘဲ အဖွဲ့လိုက် လက်ခံမလားဆိုတာ ကွန်ရက်ပြတ်ချိန် ပေးချင်တဲ့ ကတိပေါ် မူတည်တယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 145-151
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: ဂိတ်တစ်ဂိတ်ရဲ့ ခရီးစဉ်တွေကို အစုတစ်စုစီနဲ့ ပြထားတယ်။ ပထမဂိတ် ပိတ်တယ်ဆိုတာကို ဒုတိယအစုတစ်ခုပဲ ဖတ်ခွင့်ပေးပြီး ပုံဖော်တယ်။ မူလစာရင်းထဲက ဖတ်လို့ရတာတွေ နုတ်ကြည့်ရင် ဘာတွေ လိုနေသေးလဲ စစ်နိုင်မယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 145-151
         url: https://dataintensive.net/
@@ -375,27 +470,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: ဂိတ်တစ်ဂိတ်ရဲ့ ခရီးစဉ်တွေကို အစုတစ်စုစီနဲ့ ပြထားတယ်။ ပထမဂိတ် ပိတ်တယ်ဆိုတာကို ဒုတိယအစုတစ်ခုပဲ ဖတ်ခွင့်ပေးပြီး ပုံဖော်တယ်။ မူလစာရင်းထဲက ဖတ်လို့ရတာတွေ နုတ်ကြည့်ရင် ဘာတွေ လိုနေသေးလဲ စစ်နိုင်မယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 145-151
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -494,15 +568,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အဆင့်သုံးခုကို ပြန်ကြည့်ရင်း ဒီအချက်ကို မှတ်ထားပါ။ ဆံ့ဖို့ ခွဲပါ။ ပျက်လည်း ရဖို့ ပွားပါ။
@@ -510,10 +575,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 145-151
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

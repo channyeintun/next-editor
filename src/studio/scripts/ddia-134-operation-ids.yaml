@@ -251,11 +251,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 666
-      - 670
+      - 537
+      - 542
 build:
   voiceProfile: pocket-alba-v1
   seed: 73134
@@ -315,6 +315,94 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 515 · Aiming for Correctness
+    narration: ခေါင်းစဉ်အောက်မှာ ဖတ်ရုံပဲလုပ်တဲ့ ဝန်ဆောင်မှုနဲ့ အချက်သိမ်းတဲ့စနစ်ကို နှိုင်းထားတယ်။ အမှားပြင်ပြီး စက်ပြန်ဖွင့်လိုက်တဲ့အခါ အရင်မှားရေးခဲ့တာတွေက ဆက်ကျန်နေမယ်။ အောက်က Jepsen ဥပမာလို စက်ပျက်တဲ့အချိန်အထိပါ စမ်းရတဲ့ အကြောင်းပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 12 · p. 515 · Aiming for Correctness
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 0.394
+  - id: read-2
+    chapter: p. 516 · Exactly-once execution of an operation
+    narration: ဒီအပိုဒ်မှာ အဖြေ မရတဲ့အခါ နည်းနှစ်နည်းရဲ့ အန္တရာယ်ကို ကြည့်ပါ။ အလျှော့ပေးလိုက်ရင် တကယ်မပြီးတာ ကျန်နိုင်တယ်။ ထပ်ပို့လိုက်ရင် ပထမတစ်ခါ ပြီးနေပြီးသားဖြစ်လို့ ဝယ်သူဆီက နှစ်ခါ ကောက်မိနိုင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 12 · p. 516 · Exactly-once execution of an operation
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 1
+  - id: read-3
+    chapter: p. 517 · Example 12-1
+    narration: SQL နှစ်ကြောင်းမှာ အကောင့် တစ်နှစ်သုံးလေးဘက် ဆယ့်တစ် တိုးပြီး လေးသုံးနှစ်တစ်ဘက် ဆယ့်တစ် လျှော့တယ်။ အတည်ပြုပြီး အဖြေပျောက်လို့ အသစ်ပြန်ချိတ်ပြီး ထပ်လုပ်ရင် နှစ်ကြောင်းလုံး နှစ်ခါအောင်နိုင်တယ်။ ဒါဆို တကယ်ရွှေ့သွားတာ နှစ်ဆယ့်နှစ်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 12 · p. 517 · Example 12-1
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.52
+        y: 1
+  - id: read-4
+    chapter: p. 518 · Example 12-2
+    narration: အရင်ဥပမာနဲ့ ကွာတာကို အပေါ်က UNIQUE နဲ့ အောက်က INSERT မှာ ကြည့်ပါ။ လက်ကျန် မပြင်ခင် လုပ်ငန်းအမှတ်ကို အရင်ထည့်တယ်။ ဖုန်းက ထပ်ပို့တိုင်း အရင်အမှတ်ပဲ သယ်လာမှ တူတဲ့ အလုပ်ဖြစ်ကြောင်း ဒီနေရာမှာ သိနိုင်မယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 12 · p. 518 · Example 12-2
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.52
+        y: 1
+  - id: read-5
+    chapter: p. 519 · The end-to-end argument
+    narration: အပေါ်က ပထမစာပိုဒ်မှာ အမှတ်တူ ဝင်ရင် အရောင်းအဝယ်တစ်ခုလုံး ပယ်ပေးပုံ ပါတယ်။ အောက်မှာတော့ TCP က ချိတ်ဆက်မှုတစ်ခုအတွင်း စာအပိုင်းထပ်တာ စစ်ပေးပေမယ့် သုံးသူက ထပ်နှိပ်တာကို ဘယ်လိုမှ မခွဲသိနိုင်ကြောင်း ဆက်ရှင်းထားတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 12 · p. 519 · The end-to-end argument
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.68
+        y: 0.4
+  - id: read-6
+    chapter: p. 520 · Applying end-to-end thinking in data systems
+    narration: အလယ်က commit နဲ့ abort နှစ်မျိုးကို ကြည့်ပါ။ စက်ပျက်တာ၊ စည်းကမ်းချိုးတာ အမျိုးမျိုးရှိပေမယ့် တစ်ကြိမ်ရဲ့ အဆုံးမှာ အတည်ဖြစ်မလား၊ ပယ်မလားပဲ စဉ်းစားရတာ အသုံးဝင်တယ်။ အဲဒီအာမခံချက်ထဲမှာ အကြိမ်နှစ်ကြိမ်က လုပ်ငန်းတစ်ခုတည်းလားဆိုတာ မပါသေးဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 12 · p. 520 · Applying end-to-end thinking in data systems
+        url: https://dataintensive.net/
+    actions:
+      - id: book-6
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1.68
+        y: 0.205
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: မပို့ခင် ဖုန်းက သီးသန့်နံပါတ် ထုတ်ပြီး သိမ်းထားတယ်။ ဆာဗာက နံပါတ်မထပ်အောင် ကန့်သတ်ထားတဲ့ စာရင်းထဲ ထည့်တာနဲ့ ရှစ်ထောင် နုတ်တာကို အတူ အတည်ပြုတယ်။ [[mark:next]] လိုင်းပြတ်တော့ အဖြေမသိဘူး။ TCP က ချိတ်ဆက်မှုတစ်ခုအတွင်း စာအပိုင်း ထပ်တာကို ကိုင်တွယ်ပေးနိုင်ပေမယ့် အသစ်ပြန်ချိတ်ပြီး လှမ်းမေးတာကို မူလတစ်ခုမှန်း မသိပါဘူး။ [[mark:last]] နံပါတ်တူ၊ တောင်းဆိုသူတူ၊ တန်ဖိုးတူရင် သိမ်းထားတဲ့ ရလဒ် ပြန်ပေးမယ်။ နံပါတ်တူပြီး အကြောင်းအရာ ကွဲနေရင် ပယ်ပြီး စစ်ရမယ်။
@@ -322,8 +410,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 515-520
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -363,8 +451,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ဒီတော့ အဖြေ ခ ပါ။ လုပ်ငန်းတစ်ခုတည်းကို ထပ်ပို့တာလို့ သိဖို့ မူလနံပါတ်ကို ဖုန်းကနေ နောက်ဆုံး စာရင်းထိ သယ်သွားပါ။ တစ်ကြိမ်စီ အောင်မြင်တဲ့ အရောင်းအဝယ်နှစ်ခု လုပ်မိနိုင်လို့ တစ်ကြိမ်ချင်း မှန်ရုံနဲ့ မလုံလောက်ဘူး။ [[mark:notes]] အဆုံးနှစ်ဖက်မှာ ဘာကို အောင်မြင်တယ်လို့ သတ်မှတ်သလဲ အရင်ကြည့်တာ end to end argument ပါ။ ဒေတာဘေ့စ်ရဲ့ ထပ်မရတဲ့ ကန့်သတ်ချက်ကို သုံးပါ။ ရှိမရှိ အရင်ဖတ်ပြီး သီးခြားရေးရင် ကြားမှာ နောက်တစ်ယောက် ဝင်ရေးနိုင်တယ်။ ပြင်ပငွေချေစနစ် သုံးရင် အဲဒီဘက်မှာပါ နံပါတ်နဲ့ ထပ်မလုပ်အောင် ပံ့ပိုးမှု လိုတယ်။ အလားတူ ကွန်ရက်ကူးနေစဉ် မှန်တာစစ်လည်း သိမ်းပြီး ပြန်ဖတ်တဲ့အထိ မှန်ကြောင်း သီးခြားစစ်ရပါတယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 515-520
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: လုပ်ငန်းနံပါတ်နဲ့ ကောက်ခံငွေကို ပြေစာဇယားမှာ တွဲထားတယ်။ လက်ရှိ နံပါတ်ရှိပြီးသားလား စစ်ပြီးမှ တစ်ကြောင်း ထပ်ထည့်မယ်။ တစ်ကြိမ်တည်း နှစ်ယောက်ဝင်ရေးတာကို ဒီနမူနာမှာ မစမ်းထားလို့ တကယ့်စနစ်မှာ မထပ်အောင် ဒေတာဘေ့စ်ကပါ တားရမယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 515-520
         url: https://dataintensive.net/
@@ -374,27 +469,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: လုပ်ငန်းနံပါတ်နဲ့ ကောက်ခံငွေကို ပြေစာဇယားမှာ တွဲထားတယ်။ လက်ရှိ နံပါတ်ရှိပြီးသားလား စစ်ပြီးမှ တစ်ကြောင်း ထပ်ထည့်မယ်။ တစ်ကြိမ်တည်း နှစ်ယောက်ဝင်ရေးတာကို ဒီနမူနာမှာ မစမ်းထားလို့ တကယ့်စနစ်မှာ မထပ်အောင် ဒေတာဘေ့စ်ကပါ တားရမယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 515-520
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -481,15 +555,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: သင်ပုန်းပေါ်က အဆင့်တွေကို တစ်ခေါက် ပြန်လိုက်ကြည့်ပါ။ တစ်ခါဝယ်တာကို နံပါတ်တစ်ခု ပေးပါ။ အဲဒါကို ထပ်ပို့တိုင်း နံပါတ်မပြောင်းပါနဲ့။
@@ -497,10 +562,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 515-520
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

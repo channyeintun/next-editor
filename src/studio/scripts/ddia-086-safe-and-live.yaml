@@ -249,11 +249,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 426
-      - 430
+      - 330
+      - 334
 build:
   voiceProfile: pocket-alba-v1
   seed: 73086
@@ -313,6 +313,80 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 308 · Safety and liveness
+    narration: အပေါ်က အချက်သုံးချက်ထဲမှာ အမှတ်မထပ်တာနဲ့ အစဉ်တိုးတာကို တစ်ဖက်၊ နောက်ဆုံး အဖြေရတာကို တစ်ဖက် ခွဲကြည့်ပါ။ အလုပ်တစ်ခုမှ မလုပ်ပေးဘဲနေရင်တောင် ပထမနှစ်ခု ဘာလို့ မပျက်သေးလဲ စဉ်းစားပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 308 · Safety and liveness
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 1
+  - id: read-2
+    chapter: p. 309 · Mapping system models to the real world
+    narration: အောက်ခြမ်းက hard drive ကို စက်ပြန်စချိန် မတွေ့တော့တဲ့ ဥပမာကို ကြည့်ပါ။ မဲပေးခဲ့တာ မှတ်မိရမယ်လို့ ယူထားတဲ့ နည်းမှာ အဟောင်းမေ့ပြီး ထပ်မဲပေးနိုင်ရင် အဖွဲ့ချင်း ထပ်တာတစ်ခုတည်းနဲ့ မလုံခြုံတော့ဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 309 · Mapping system models to the real world
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0.884
+  - id: read-3
+    chapter: p. 310 · Summary
+    narration: အနှစ်ချုပ်မှာ ကွန်ရက်စာ၊ နာရီနဲ့ ပရိုဂရမ်ရပ်ချိန် သုံးခုကို ခွဲပြထားတယ်။ ကိုယ့်ဥပမာမှာ တစ်ခုချင်းစီ မှားသွားရင် ပထမဆုံး ဘာကတိ ပျက်မလဲ ပြန်စစ်ပါ။ အပေါ်စာပိုဒ်အတိုင်း ယူဆချက်နဲ့ လက်တွေ့စမ်းသပ်တာ နှစ်ခုလုံး လိုတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 310 · Summary
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.72
+        y: 0.476
+  - id: read-4
+    chapter: p. 311 · Gigabit
+    narration: အပေါ်က တစ်စက္ကန့်ကို တစ်ကီလိုဘစ်အထိ နှေးသွားတဲ့ ကွန်ရက်ကတ် ဥပမာကို ဖတ်ပါ။ တစ်လုံးလုံး ပိတ်သွားတာထက် ဖြေတော့ဖြေနေပြီး အလွန်နှေးတာက ဘာလို့ ပိုခက်သလဲ။ အလုပ်လွှဲပြီးမှ မူလစက်ကပါ ဆက်လုပ်လာနိုင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 311 · Gigabit
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.72
+        y: 0
+  - id: read-5
+    chapter: p. 312 · configuration change
+    narration: ကိုးကားစာရင်း မစခင် အပေါ်ဆုံးက ခြွင်းချက်ကို ဖတ်ပါ။ မိတ္တူတွေ အားလုံးဆီ မှားနေတဲ့ ဆက်တင်တစ်ခု ပို့မိရင် တစ်စက်ချင်းပျက်တာ ခံနိုင်အောင် ဆောက်ထားလည်း အားလုံး အတူရပ်နိုင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 312 · configuration change
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.72
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: နံပါတ်ဆယ် နှစ်စောင် ထွက်ရင် ဒုတိယအစောင်မှာ စည်းကမ်း ပျက်ပြီ။ နောက်ထပ် မှန်အောင် ဘယ်လောက်ထုတ်ထုတ် အဲဒီအမှား ဖြစ်ခဲ့တာ ပြင်မရဘူး။ [[mark:next]] တစ်စောင်ပြီးမှ နောက်တစ်စောင် တောင်းရင် ဂဏန်းကြီးလာရမယ်ဆိုတဲ့ စည်းကမ်းလည်း ရှိမယ်။ ကိုးနဲ့ဆယ် မထပ်ပေမဲ့ ဆယ်ပြီးမှ ကိုးပေးရင် ဒီစည်းကမ်း ပျက်တယ်။ [[mark:last]] တောင်းထားပြီး မရသေးတဲ့အလုပ်က နောက်အခိုက်မှာ ရလာနိုင်တယ်။ အချိန်အကန့်အသတ် မပေးထားရင် လက်ရှိမှတ်တမ်းနဲ့တင် ဘယ်တော့မှ မရဘူးလို့ မဆုံးဖြတ်နိုင်ဘူး။
@@ -320,8 +394,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 308-312
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -361,8 +435,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ဒီတော့ အဖြေ ခ ပါ။ ဘာမှမထုတ်တော့ နံပါတ်မထပ်ဘူး။ မှားတဲ့အဖြစ် ဘယ်တော့မှ မဖြစ်ရတာကို safety လို့ခေါ်တယ်။ တောင်းထားရင် တစ်ချိန်ချိန် ရရမယ်ဆိုတာက liveness ပါ။ [[mark:notes]] ကွန်ရက်ကွဲနေချိန်မှာတောင် နံပါတ် မထပ်ရဘူး။ အများစု ပြန်ချိတ်နိုင်ပြီး အချိန်ကြန့်ကြာမှု ပြန်တည်ငြိမ်လာရင် နောက်ဆုံး အဖြေရမယ်လို့ အခြေအနေတပ်နိုင်တယ်။ မိတ္တူတွေ နောက်ဆုံး တူလာဖို့လည်း တိုးတက်မှုကတိ တစ်မျိုးပါ။ သက်သေက ယူဆချက်ထဲမှာပဲ မှန်တယ်။ လက်တွေ့မှာ မှတ်တမ်းပျက်တာ၊ အမှားပြန်လည်ထူထောင်တာကိုပါ စမ်းပြီး မသေချာချိန် ရပ်နိုင်ဖို့ ပြင်ထားပါ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 308-312
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: နံပါတ်မထပ်တာ စစ်ဖို့ မူလစာရင်းနဲ့ အထပ်တွေ ဖယ်ထားတဲ့ အစု ဘယ်လောက်စီ ရှိသလဲ ယှဉ်မယ်။ ကြီးလာတာ စစ်ဖို့ ဘေးချင်းကပ် နံပါတ်နှစ်ခုစီ တွဲပြီး အရင်ကိန်းက ငယ်သလား ကြည့်မယ်။ တောင်းတဲ့အကြိမ်တွေ အချိန်ချင်း မထပ်ဘူးလို့ ယူထားပါတယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 308-312
         url: https://dataintensive.net/
@@ -372,27 +453,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: နံပါတ်မထပ်တာ စစ်ဖို့ မူလစာရင်းနဲ့ အထပ်တွေ ဖယ်ထားတဲ့ အစု ဘယ်လောက်စီ ရှိသလဲ ယှဉ်မယ်။ ကြီးလာတာ စစ်ဖို့ ဘေးချင်းကပ် နံပါတ်နှစ်ခုစီ တွဲပြီး အရင်ကိန်းက ငယ်သလား ကြည့်မယ်။ တောင်းတဲ့အကြိမ်တွေ အချိန်ချင်း မထပ်ဘူးလို့ ယူထားပါတယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 308-312
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -479,15 +539,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: သင်ပုန်းပေါ်က အဆင့်တွေကို တစ်ခေါက် ပြန်လိုက်ကြည့်ပါ။ ဘယ်တော့မှ မမှားရမယ့်အချက်နဲ့ ဘယ်အခြေအနေမှာ အလုပ်ပြီးရမလဲ သီးသန့်ရေးပါ။
@@ -495,10 +546,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 308-312
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

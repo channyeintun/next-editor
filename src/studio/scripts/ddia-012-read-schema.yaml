@@ -250,11 +250,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 56
-      - 60
+      - 61
+      - 64
 build:
   voiceProfile: pocket-alba-v1
   seed: 73012
@@ -314,6 +314,66 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 39 · Schema flexibility in the document model
+    narration: ဇယားပုံစံကို ကြိုသတ်မှတ်စရာမလိုဘူး ဆိုတာနဲ့ ဖတ်မယ့် ကုဒ်က ဘာမှ ကြိုမသိလည်းရတယ် ဆိုတာ တူသလား။ နာမည်ကို စာသားအဖြစ် သုံးမယ့်သူက အဲဒီနေရာမှာ ဘာပါလာမလဲ ကြိုယူဆပြီးသားပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 2 · p. 39 · Schema flexibility in the document model
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 1
+  - id: read-2
+    chapter: p. 40 · ALTER TABLE
+    narration: စာရေးသူရဲ့ နာမည်အပြည့်ကို ခွဲတဲ့ နမူနာနှစ်ခုကို ယှဉ်ကြည့်ပါ။ တစ်နည်းက အဟောင်းကို ဖတ်မိတိုင်း ခွဲပေးတယ်။ နောက်တစ်နည်းက ကော်လံတိုးပြီး အတန်းဟောင်းတွေကို ကြိုပြင်ပေးတယ်။ တစ်လုံးတည်းရှိတဲ့ နာမည်ဆိုရင် နှစ်နည်းလုံးမှာ ဘယ်လိုလုပ်မလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 2 · p. 40 · ALTER TABLE
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.72
+        y: 0.508
+  - id: read-3
+    chapter: p. 41 · Data locality for queries
+    narration: ဒေတာကို အစုလိုက် သိမ်းတဲ့အခါ တစ်စုလုံး ဖတ်ရရင် နေရာအများကြီး လိုက်ရှာစရာ မလိုဘူး။ ဒါပေမဲ့ စာရွက်အရှည်ကြီးထဲက တစ်ကြောင်းပဲ လိုတဲ့အခါ ဘယ်လောက် ပိုဖတ်နေရမလဲ။ စာရွက်ကြီးလာအောင် ပြင်လိုက်ရင်ရော။
+    sources:
+      - title: DDIA · 2017 · Ch. 2 · p. 41 · Data locality for queries
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0.173
+  - id: read-4
+    chapter: p. 42 · JSON
+    narration: အခန်းကဏ္ဍတစ်ခု ပြီးခါနီးမှာ ဇယားစနစ်တွေထဲ JSON ထည့်လို့ရလာတဲ့အကြောင်း ဖတ်ပါ။ လူတိုင်းနဲ့ ဆိုင်တဲ့ ID ကို ဇယားမှာ ထားပြီး တစ်ယောက်ချင်း မတူတဲ့ အသေးစိတ်ကို JSON ထဲ ထားရင် ဘယ်လို မေးခွန်းတွေ လွယ်သွားမလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 2 · p. 42 · JSON
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.72
+        y: 1
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: အဟောင်းကို မရွှေ့သေးဘဲ ဖတ်တဲ့နေရာက စာသားတစ်ခုဆိုရင် စာရင်းတစ်ခုအဖြစ် ထုပ်ပေးမယ်။ ဒါက schema on read ပါ။ [[mark:next]] အသစ်တွေကို စာရင်းအဖြစ်ပဲ ရေးခွင့်ပေးမယ်။ သိမ်းချိန်မှာ ပုံစံစစ်တာ schema on write ပါ။ စာရင်းအလွတ်ကိုပါ ဘယ်လိုကိုင်တွယ်မလဲ ဆုံးဖြတ်ရမယ်။ [[mark:last]] အဟောင်းတွေကို တစ်စုချင်း ပုံစံပြောင်းပြီး လက်ကျန် သုညရောက်မှ ကုဒ်ဟောင်းဖြုတ်မယ်။ တစ်ခါတည်း အားလုံးပြင်ရင် အရေးဝန် တက်နိုင်တယ်။
@@ -321,8 +381,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 39-42
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -362,8 +422,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ရွေးစရာထဲက အဖြေ ခ ကို ကြည့်ပါ။ စာသားကို စာရင်းထင်ပြီး ပထမအကွက်ယူရင် ပထမဂဏန်းပဲ ရမယ်။ သိမ်းချိန်မှာ မစစ်တာဟာ ဖတ်ချိန်မှာ တာဝန်ယူရတာပါ။ [[mark:notes]] မူရင်းလာရာ မတူတဲ့အချက်တွေကို ပုံစံအတင်းညှိဖို့ ခက်နိုင်တယ်။ တူတဲ့အရာတွေ စစ်ချင်ရင် တိကျတဲ့ပုံစံက ကူညီမယ်။ အတူဖတ်တာတွေ ကပ်သိမ်းလို့ အဖတ်သက်သာတာ locality ပါ။ အကြီးကြီးတစ်ခုထဲက တစ်ကွက်သာ လိုတဲ့အခါ အပိုဖတ်ရတာ၊ အရွယ်ပြောင်းရင် ပြန်ရေးရတာ ရှိတယ်။ ဇယားထဲမှာ JSON ထည့်တာနဲ့ မိဘအောက်မှာ အတန်းတွေ ကပ်ထားတာမျိုးလည်း လုပ်နိုင်တယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 39-42
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: ဖုန်းနံပါတ်ကို ရှေ့က သုညမပျောက်အောင် စာသားနဲ့ သိမ်းထားတယ်။ အောက်ဆုံးလိုင်းက ပထမတစ်ခုကိုပဲ မေးလို့ သူလက်ခံရတဲ့ ပုံစံပေါ် မူတည်သွားမယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 39-42
         url: https://dataintensive.net/
@@ -373,27 +440,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: ဖုန်းနံပါတ်ကို ရှေ့က သုညမပျောက်အောင် စာသားနဲ့ သိမ်းထားတယ်။ အောက်ဆုံးလိုင်းက ပထမတစ်ခုကိုပဲ မေးလို့ သူလက်ခံရတဲ့ ပုံစံပေါ် မူတည်သွားမယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 39-42
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -480,15 +526,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အဆင့်သုံးခုကို ပြန်ကြည့်ရင်း ဒီအချက်ကို မှတ်ထားပါ။ ပုံစံကို ဘယ်သူစစ်မလဲ၊ ဘယ်အချိန်စစ်မလဲ သတ်မှတ်ထားပါ။
@@ -496,10 +533,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 39-42
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

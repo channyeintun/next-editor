@@ -252,11 +252,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 571
-      - 575
+      - 465
+      - 468
 build:
   voiceProfile: pocket-alba-v1
   seed: 73115
@@ -318,6 +318,66 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 443 · Message brokers
+    narration: ဒီခေါင်းစဉ်အောက်မှာ စာကို ကြားခံက လက်ခံသိမ်းပေးတဲ့အချိန်နဲ့ ဖတ်သူက တကယ်လုပ်တဲ့အချိန်ကို ခွဲထားတယ်။ ကြားခံဆီက အဖြေ မြန်မြန်ရပေမယ့် စောင့်စာရင်း ရှည်နေရင် လက်ခံသူဘက်မှာ အလုပ် မစရသေးနိုင်ဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 443 · Message brokers
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 0.525
+  - id: read-2
+    chapter: p. 444 · Load balancing
+    narration: အပေါ်က အချက်လေးချက်ထဲမှာ စာဖတ်ပြီးရင် ဖယ်သလားဆိုတာ ကြည့်ပါ။ အောက်က load balancing မှာ စာတစ်စောင်ကို အဖွဲ့ထဲက တစ်ယောက်ဆီ ပို့တယ်။ လုပ်ရတာ ကြာတဲ့စာတွေကို လူထပ်ထည့်ပြီး အလုပ်ခွဲပေးဖို့ သင့်တော်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 444 · Load balancing
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 1
+  - id: read-3
+    chapter: p. 445 · Figure 11-1
+    narration: ဘယ်ပုံမှာ ပထမစာက ဒုတိယလူဆီ၊ ဒုတိယစာက ပထမလူဆီ သွားတယ်။ ညာပုံမှာ ပထမစာတစ်စောင်တည်းကနေ မြားနှစ်စင်း ဆင်းနေတာ ကြည့်ပါ။ နှစ်ယောက်လုံး စာရတာနဲ့ စာတွေ ခွဲယူတာကို မြားအဆုံးမှာ ခွဲသိနိုင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 445 · Figure 11-1
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 2.35
+        y: 0.246
+  - id: read-4
+    chapter: p. 446 · Figure 11-2
+    narration: အောက်ဆုံးအတန်းမှာ တတိယစာကို လုပ်နေတုန်း စက်ပျက်တဲ့ ကြယ်ပုံရှိတယ်။ အပေါ်တစ်တန်းက လူက စတုတ္ထစာ ပြီးသွားမှ တတိယစာ ပြန်ရတယ်။ လမ်းလယ်က အတည်ပြုမြားတွေကို လိုက်ရင် မူရင်းအစဉ် ဘာကြောင့် ပျက်သလဲ မြင်မယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 446 · Figure 11-2
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 2.35
+        y: 0.291
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: ထုပ်ပိုးအဖွဲ့နဲ့ ငွေစာရင်းအဖွဲ့ နှစ်ဖွဲ့စလုံး တူတဲ့အော်ဒါကို ရစေချင်တာက fan out ပါ။ သီးခြား အလုပ်လုပ်ကြတယ်။ [[mark:next]] ထုပ်ပိုးအဖွဲ့ထဲမှာတော့ တစ်ယောက်စီ အလုပ်ခွဲတယ်။ သုံးကို အေ၊ လေးကို ဘီ ထုပ်မယ်။ ဒီလို ခွဲပေးတာကို load balancing လို့ ခေါ်ပါတယ်။ [[mark:last]] အေ ပြန်ပို့တဲ့ အတည်ပြုစာ မရတော့ ဘီဆီ သုံး ထပ်ရောက်တယ်။ ဘီက လေးကို အရင်ပြီးသွားလို့ အစဉ်ပါ ပြောင်းသွားတယ်။ အော်ဒါနံပါတ်နဲ့ ပြီးထားသလား စစ်ရမယ်။
@@ -325,8 +385,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 443-446
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -366,8 +426,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: အဖြေ ခ က ဘာလို့ ကိုက်သလဲ ပြန်စစ်ရအောင်။ ကြားခံ broker က လက်ခံပြီးကြောင်းနဲ့ လုပ်ငန်းပြီးကြောင်းဟာ အဆင့်နှစ်ဆင့်ပါ။ ဝန်ထမ်းဆီက ပြီးကြောင်း အတည်ပြုစာ မရရင် မပြီးသေးဘူး ယူဆပြီး ထပ်ပို့နိုင်တယ်။ [[mark:notes]] သာမန် စာစီစနစ်မှာ လုပ်ပြီးကြောင်း အတည်ပြုပြီးမှ စာဖယ်လေ့ရှိတယ်။ ရေရှည် သိမ်းပြီး အချက်မျိုးစုံနဲ့ ပြန်ရှာတဲ့ ဒေတာဘေ့စ်ထက် စာအသစ်ရောက်တာ အသိပေးဖို့ သင့်တော်တယ်။ စက်ပျက်လည်း ကျန်မကျန်က မှတ်ဉာဏ်ထဲပဲ ထားသလား၊ disk နဲ့ မိတ္တူတွေရှိလားပေါ် မူတည်တယ်။ လွတ်လပ်တဲ့အလုပ်တွေအတွက် စာတစ်စောင်စီ ခွဲနိုင်ပေမယ့် အော်ဒါပြင်ပြီးမှ ပယ်ရမယ်ဆိုရင် အစဉ်ပျက်တာ ပြဿနာဖြစ်မယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 443-446
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: ဝန်ထမ်းတစ်ယောက်စီ လက်ခံတဲ့ အော်ဒါတွေကို သီးခြားစာရင်းနဲ့ ပြထားတယ်။ ပြီးကြောင်း မသိရရင် နောက်တစ်ယောက်ဆီ ထပ်ပို့တဲ့ အခြေအနေ တစ်မျိုးကို စမ်းမယ်။ စာရင်းနှစ်ခု ဆက်ရင် အလုပ်ကြိုးစားခဲ့တဲ့ အကြိမ်ရေ၊ ထပ်တာဖယ်ရင် သီးခြား အော်ဒါရေ ရမယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 443-446
         url: https://dataintensive.net/
@@ -377,27 +444,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: ဝန်ထမ်းတစ်ယောက်စီ လက်ခံတဲ့ အော်ဒါတွေကို သီးခြားစာရင်းနဲ့ ပြထားတယ်။ ပြီးကြောင်း မသိရရင် နောက်တစ်ယောက်ဆီ ထပ်ပို့တဲ့ အခြေအနေ တစ်မျိုးကို စမ်းမယ်။ စာရင်းနှစ်ခု ဆက်ရင် အလုပ်ကြိုးစားခဲ့တဲ့ အကြိမ်ရေ၊ ထပ်တာဖယ်ရင် သီးခြား အော်ဒါရေ ရမယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 443-446
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -494,15 +540,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အစက မေးခွန်းကို နောက်တစ်ခါ ကြုံရင် ဒီလိုစဉ်းစားပါ။ အတည်ပြုစာ ပျောက်တာက အလုပ်မပြီးကြောင်း သက်သေ မဟုတ်ပါဘူး။
@@ -510,10 +547,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 443-446
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

@@ -250,11 +250,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 626
-      - 630
+      - 498
+      - 503
 build:
   voiceProfile: pocket-alba-v1
   seed: 73126
@@ -318,6 +318,94 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 476 · Fault Tolerance
+    narration: အောက်ဆုံးမှာ အစုလိုက် အလုပ်တစ်ခု ပျက်ရင် မအောင်မြင်တဲ့အထွက်ကို ဖယ်ပြီး ပြန်လုပ်ပုံ ကြည့်ပါ။ အပြင်က မြင်သူအတွက် တစ်ခါပဲလုပ်သလို ဖြစ်တယ်။ စီးကြောင်းမှာတော့ အလုပ်ကြီးတစ်ခုလုံး ပြီးမှ ပြမယ်ဆိုရင် အဆုံးမရောက်နိုင်ဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 476 · Fault Tolerance
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 0.717
+  - id: read-2
+    chapter: p. 477 · Microbatching and checkpointing
+    narration: Spark Streaming ဥပမာက တစ်စက္ကန့်လောက်စီ အစုငယ် ခွဲတယ်။ အောက်က Flink နည်းကတော့ စီးကြောင်းထဲက အမှတ်တွေမှာ တွက်လက်စကို သိမ်းတယ်။ ပြန်ဆုတ်ဖို့ ဒီနည်းတွေ သုံးနိုင်ပေမယ့် အပြင်ကို ပို့ပြီးသား အီးမေးလ်ကိုပါ ပြန်ယူလို့ မရဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 477 · Microbatching and checkpointing
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0
+  - id: read-3
+    chapter: p. 478 · Idempotence
+    narration: အလယ်က နမူနာနှစ်ခု နှိုင်းပါ။ ပုံသေတန်ဖိုးတစ်ခု ထပ်ရေးတာနဲ့ လက်ရှိတန်ဖိုးကို တစ်စီ ထပ်ပေါင်းတာ မတူဘူး။ Kafka က offset ကို လက်ကျန်နဲ့ တွဲသိမ်းရင် ဘယ်အထိ လုပ်ပြီးပြီလဲ သိနိုင်တယ်။ စက်ဟောင်းပါ ဝင်မရေးအောင် တားရမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 478 · Idempotence
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.72
+        y: 0
+  - id: read-4
+    chapter: p. 479 · Kafka Streams
+    narration: အပေါ်ပိုင်းမှာ Flink က အခြေအနေမိတ္တူ သိမ်းတယ်။ Kafka Streams ကတော့ ပြောင်းလဲမှုတွေကို သီးသန့် ပို့သိမ်းတယ်။ အချိန်တိုတိုအတွင်း စာရေတွက်တာဆို အဲဒီအချိန်အတွက် အဝင်တွေကို ပြန်ဖတ်တာက ပိုသက်သာနိုင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 479 · Kafka Streams
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.68
+        y: 0.02
+  - id: read-5
+    chapter: p. 480 · Log-based message broker
+    narration: အပေါ်ဆုံး အနှစ်ချုပ်မှာ စာတစ်စောင်ချင်း အတည်ပြုပြီး ဖယ်တာအစား အပိုင်းတစ်ခုကို ဖတ်သူတစ်ယောက် တာဝန်ယူပုံ ပြထားတယ်။ ဖတ်လက်စ နေရာနဲ့ မူရင်းစာ နှစ်ခုစလုံး ကျန်မှ ပျက်တဲ့စက်အစား နောက်စက်က ပြန်ဆက်နိုင်မယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 480 · Log-based message broker
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.68
+        y: 0
+  - id: read-6
+    chapter: p. 481 · Table-table joins
+    narration: အပေါ်က ဇယားနှစ်ခုတွဲနည်းမှာ တစ်ဖက်ပြောင်းတိုင်း နောက်တစ်ဖက်ရဲ့ လက်ရှိအခြေအနေ လိုတယ်။ ဒါကြောင့် အောက်က မှတ်တိုင်သိမ်းနည်းကို သုံးရင် ဖတ်လက်စ နေရာအပြင် တွဲဖို့ သိမ်းထားတဲ့ ဇယားတွေကိုပါ ပြန်ရနိုင်အောင် စီစဉ်ရမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 481 · Table-table joins
+        url: https://dataintensive.net/
+    actions:
+      - id: book-6
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1.68
+        y: 0.143
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: စာနံပါတ် ခုနစ်ရောက်တော့ ငါးခု တိုးတယ်။ တစ်ပိုင်းတည်းက စာတွေကို အစဉ်လိုက်ဖတ်ပြီး တစ်ယောက်တည်း ရေးနေတယ်လို့ ယူထားပါ။ [[mark:next]] ခုနစ် ထပ်ရောက်ချိန်မှာ သိမ်းထားတဲ့ ခုနစ်နဲ့ တူလို့ ထပ်မပေါင်းဘူး။ ပုံသေ တန်ဖိုးကို ထပ်ရေးတာနဲ့ ရှိပြီးသားပေါ် ထပ်ပေါင်းတာ ကွာပါတယ်။ [[mark:last]] စာနံပါတ် ရှစ်က သုံးခု တိုးခိုင်းတယ်။ ခုနစ်ထက် ကြီးလို့ လက်ခံမယ်။ စက်ဟောင်း ပြန်ပေါ်လာရင် တစ်ပြိုင်တည်း မရေးနိုင်အောင် တားဖို့လည်း လိုပါတယ်။
@@ -325,8 +413,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 476-481
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -366,8 +454,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ရွေးစရာထဲက အဖြေ ခ ကို ကြည့်ပါ။ တစ်ခါထပ်လုပ်လည်း မူလတစ်ခါအတိုင်းပဲ အကျိုးသက်ရောက်တာကို idempotence လို့ ခေါ်တယ်။ လက်ကျန်နဲ့ နောက်ဆုံး လုပ်ပြီးတဲ့နံပါတ်ကို တစ်ခါတည်း အတည်ပြုသိမ်းရင် ထပ်လာတာကို ကျော်နိုင်တယ်။ [[mark:notes]] အစုငယ်လေးတွေနဲ့ တွက်တဲ့ microbatch မှာ အစုကြီးရင် စောင့်ရချိန်တိုးပြီး သေးလွန်းရင် စီမံစရိတ်တက်တယ်။ တွက်လက်စ အခြေအနေကို မှတ်တိုင်တွေမှာ အတူသိမ်းတာ၊ အပြောင်းအလဲမှတ်တမ်းကနေ ပြန်ဆောက်တာလည်း ရှိတယ်။ အတွင်းမှာ ပြန်ဆုတ်နိုင်ပေမယ့် အပြင်ကို ပို့ပြီးသားစာကို ပြန်ရုပ်လို့မရဘူး။ အထွက်၊ အခြေအနေနဲ့ ဖတ်လက်စနေရာ အတူအတည်ပြုတာ ဒါမှမဟုတ် လက်ခံသူဆီမှာပါ ထပ်တာကို စစ်တာ လိုပါတယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 476-481
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: စာတစ်စောင်စီမှာ နေရာအမှတ်နဲ့ တိုးရမယ့် အရေအတွက် ပါတယ်။ လက်ခံတိုင်း နောက်ဆုံးအမှတ်နဲ့ လက်ကျန်ကို တွဲပြင်မယ်။ ဒီကိန်းနှစ်ခုကို တစ်ပြိုင်တည်း ခိုင်ခိုင်မာမာ သိမ်းရမယ့်အလုပ်ကို ဒီမှာ ကိန်းနှစ်ခု အတူပြောင်းပြီး သရုပ်ပြထားတယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 476-481
         url: https://dataintensive.net/
@@ -377,27 +472,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: စာတစ်စောင်စီမှာ နေရာအမှတ်နဲ့ တိုးရမယ့် အရေအတွက် ပါတယ်။ လက်ခံတိုင်း နောက်ဆုံးအမှတ်နဲ့ လက်ကျန်ကို တွဲပြင်မယ်။ ဒီကိန်းနှစ်ခုကို တစ်ပြိုင်တည်း ခိုင်ခိုင်မာမာ သိမ်းရမယ့်အလုပ်ကို ဒီမှာ ကိန်းနှစ်ခု အတူပြောင်းပြီး သရုပ်ပြထားတယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 476-481
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -503,15 +577,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အဆင့်သုံးခုကို ပြန်ကြည့်ရင်း ဒီအချက်ကို မှတ်ထားပါ။ စက်က အကြိမ်များစွာ လုပ်နိုင်တယ်။ မြင်ရတဲ့ အကျိုးသက်ရောက်မှု တစ်ကြိမ်ပဲ ဖြစ်ပါစေ။
@@ -519,10 +584,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 476-481
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

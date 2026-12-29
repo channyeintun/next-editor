@@ -249,11 +249,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 41
-      - 45
+      - 48
+      - 55
 build:
   voiceProfile: pocket-alba-v1
   seed: 73009
@@ -277,7 +277,7 @@ scenes:
     chapter: စာအုပ်နဲ့ မာတိကာကို အတူထားမလား
     narration: စာအုပ်တစ်အုပ်ရဲ့ မာတိကာကို စာအုပ်နဲ့အတူ အမြဲဖတ်တယ်။ [[mark:choice]]  အခန်းတစ်ခုက အခြားစာအုပ်နဲ့ မဆိုင်ဘူး။ တစ်ခါဖတ်ရုံနဲ့ ပြည့်စုံချင်ရင် ဘယ်လိုသိမ်းမလဲ။ [[mark:think]] ခဏရပ်ပြီး ကိုယ်ရွေးမယ့်ဘက်ကို အကြောင်းပြပါ။ [[mark:clue]] အခန်းတစ်ခုကို ပိုင်ဆိုင်တဲ့ စာအုပ် ဘယ်နှအုပ်ရှိသလဲ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 27-33
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 26-33
         url: https://dataintensive.net/
     actions:
       - id: show-opening
@@ -313,15 +313,131 @@ scenes:
         target:
           x: 0.49
           y: 0.82
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
-    narration: အပြင်လောကက စာအုပ်ကို အမှတ်နဲ့ ခေါင်းစဉ်အဖြစ် ကိုယ်စားပြုတယ်။ အပလီကေးရှင်းမှာ အခန်းစာရင်းပါတဲ့ အရာတစ်ခုလို မြင်ရမယ်။ [[mark:next]] ဆက်စပ်ဇယားမှာ စာအုပ်တစ်တန်း၊ အခန်းနှစ်တန်း ခွဲသိမ်းလို့ရတယ်။ အခန်းတိုင်းမှာ စာအုပ်အမှတ် ရှစ်ကို ထည့်ပြီး ပြန်တွဲဖတ်မယ်။ [[mark:last]] JSON ပုံစံမှာတော့ အခန်းနှစ်ခုလုံးကို စာအုပ်ရဲ့ အကွက်တစ်ခုထဲ ထည့်နိုင်တယ်။ ပရိုဂရမ်ထဲက ပုံစံအတိုင်းဖြစ်လို့ ပြန်တည်ဆောက်ရတာ သက်သာတယ်။
+  - id: read-1
+    chapter: p. 26 · Chapter 2 map
+    narration: မြေပုံမှာ MongoDB နဲ့ CouchDB ကို Document Data District ထဲမှာ ရှာပါ။ ပြီးရင် Graph Data Peaks တောင်တန်းပေါ်က Cypher ကို လိုက်ကြည့်ပါ။ လူတစ်ယောက်ရဲ့ ကိုယ်ရေးအချက်တွေ စုဖတ်ဖို့နဲ့ သူ့မိတ်ဆွေတွေကတစ်ဆင့် ဘယ်သူတွေနဲ့ ဆက်စပ်နေသလဲ ရှာဖို့ ဒေတာကို ဘယ်လိုပုံစံနဲ့ စီထားရင် အဆင်ပြေမလဲ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 27-33
+      - title: DDIA · 2017 · Ch. 2 · p. 26 · Chapter 2 map
         url: https://dataintensive.net/
     actions:
       - id: hide-choice
         type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+        y: 0.5
+  - id: read-2
+    chapter: p. 27 · Data Models and Query Languages
+    narration: စာမျက်နှာအောက်က အဆင့်တစ်ဆင့်ချင်းကို လိုက်ကြည့်ပါ။ လက်တွေ့က လူတစ်ယောက်ဟာ ကုဒ်ထဲမှာ object ဖြစ်လာတယ်။ အဲဒါကို သိမ်းချိန်မှာ ဇယားဘယ်နှခု ဖြစ်မလဲ။ ထပ်ဆင်းသွားရင် ဘယ်အဆင့်မှာ byte တွေကို စဉ်းစားရမလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 2 · p. 27 · Data Models and Query Languages
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0
+  - id: read-3
+    chapter: p. 28 · Relational Model Versus Document Model
+    narration: Codd ရဲ့ မူရင်းအသုံးအနှုန်းထဲက relation နဲ့ tuple ကို ကိုယ်သိတဲ့ ဇယားနဲ့ အတန်းတို့နဲ့ တွဲကြည့်ပါ။ အတန်းတွေကို ဘယ်အစဉ်နဲ့ သိမ်းထားလဲ မသိဘဲ ရှာလို့ရခြင်းက နောက်ပိုင်း ပြင်ဆင်ရာမှာ ဘာကြောင့် အရေးကြီးမလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 2 · p. 28 · Relational Model Versus Document Model
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0.673
+  - id: read-4
+    chapter: p. 29 · The Birth of NoSQL
+    narration: ဒီစာရင်းထဲက အကြောင်းတစ်ခုစီကို ခွဲကြည့်ပါ။ ဒေတာအများကြီး ခွဲသိမ်းချင်တာနဲ့ ဒေတာပုံစံကို လွတ်လွတ်လပ်လပ် ပြင်ချင်တာဟာ လိုအပ်ချက်နှစ်မျိုးပါ။ NoSQL လို့ တစ်ခွန်းတည်းပြောရုံနဲ့ ဘယ်တစ်ခုကို ဖြေရှင်းပေးမလဲ မသိရသေးဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 2 · p. 29 · The Birth of NoSQL
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.68
+        y: 0.296
+  - id: read-5
+    chapter: p. 30 · user_id
+    narration: ကိုယ်ရေးအကျဉ်း တစ်စောင်မှာ နာမည်တစ်ခုနဲ့ အလုပ်အတွေ့အကြုံ အများကြီး ရှိတယ်။ အလုပ်အသစ် ထပ်ဝင်တိုင်း ကော်လံထပ်တိုးမလား။ အလုပ်တစ်ခုကို အတန်းတစ်ကြောင်းစီ ထားရင် ဘယ်သူ့အလုပ်လဲ သိဖို့ user ID ကို ပြန်ချိတ်ရမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 2 · p. 30 · user_id
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.72
+        y: 0
+  - id: read-6
+    chapter: p. 31 · Figure 2-1
+    narration: ပုံမှာ အသုံးပြုသူတစ်ယောက်အတွက် အလုပ်မှတ်တမ်းဘယ်နှကြောင်းနဲ့ ကျောင်းမှတ်တမ်းဘယ်နှကြောင်း တွဲထားလဲ ရေတွက်ပါ။ နှစ်ဖက်စလုံးမှာ လူနံပါတ် တစ်ခုတည်း ပြန်တွေ့တာက အဲဒီလူရဲ့ နာမည်ကို ထပ်ရေးစရာမလိုအောင် လုပ်ပေးတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 2 · p. 31 · Figure 2-1
+        url: https://dataintensive.net/
+    actions:
+      - id: book-6
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1.7
+        y: 0.117
+  - id: read-7
+    chapter: p. 31 · Example 2-1
+    narration: အောက်က JSON နမူနာအစမှာ user ID နှစ်ရာ့ငါးဆယ့်တစ်ကို ရှာပါ။ နာမည်နဲ့ ဒေသအမှတ်ကို အပေါ်ပုံထဲက ဘယ်နေရာမှာ တွေ့ခဲ့လဲ။ အလုပ်တွေကို ဒီတစ်ခါ ဘယ်လိုထည့်သလဲ နောက်စာမျက်နှာကို ဆက်ကြည့်ရအောင်။
+    sources:
+      - title: DDIA · 2017 · Ch. 2 · p. 31 · Example 2-1
+        url: https://dataintensive.net/
+    actions:
+      - id: book-7
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1.52
+        y: 1
+  - id: read-8
+    chapter: p. 32 · Figure 2-2
+    narration: positions အောက်က အလုပ်နှစ်ခုကို ပုံထဲက သစ်ကိုင်းတွေနဲ့ တွဲကြည့်ပါ။ တစ်ယောက်စာ အကုန်ဖတ်ချင်ရင် အရင်းကနေ ခေါ်လိုက်ရုံပဲ။ Microsoft မှာ အလုပ်လုပ်ဖူးသူ အားလုံးကို ရှာမယ်ဆိုရင်တော့ ဘယ်သစ်ပင်တွေကို စစ်ရမလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 2 · p. 32 · Figure 2-2
+        url: https://dataintensive.net/
+    actions:
+      - id: book-8
+        type: pdf.show
+        at:
+          scene: start
+        page: 7
+        zoom: 2.35
+        y: 0.87
+  - id: trace
+    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
+    narration: အပြင်လောကက စာအုပ်ကို အမှတ်နဲ့ ခေါင်းစဉ်အဖြစ် ကိုယ်စားပြုတယ်။ အပလီကေးရှင်းမှာ အခန်းစာရင်းပါတဲ့ အရာတစ်ခုလို မြင်ရမယ်။ [[mark:next]] ဆက်စပ်ဇယားမှာ စာအုပ်တစ်တန်း၊ အခန်းနှစ်တန်း ခွဲသိမ်းလို့ရတယ်။ အခန်းတိုင်းမှာ စာအုပ်အမှတ် ရှစ်ကို ထည့်ပြီး ပြန်တွဲဖတ်မယ်။ [[mark:last]] JSON ပုံစံမှာတော့ အခန်းနှစ်ခုလုံးကို စာအုပ်ရဲ့ အကွက်တစ်ခုထဲ ထည့်နိုင်တယ်။ ပရိုဂရမ်ထဲက ပုံစံအတိုင်းဖြစ်လို့ ပြန်တည်ဆောက်ရတာ သက်သာတယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 26-33
+        url: https://dataintensive.net/
+    actions:
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -361,10 +477,17 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ရွေးစရာထဲက အဖြေ က ကို ကြည့်ပါ။ စာအုပ်တစ်အုပ်မှာ အခန်းအများကြီးရှိတဲ့ တစ်ခုနဲ့အများ ဆက်နွှယ်မှုပါ။ အရွယ်ကန့်သတ်ထားပြီး အတူဖတ်ရတဲ့အခါ document တစ်ခုထဲ စာရင်းအဖြစ် ထည့်ရင် တစ်ခါတည်း ပြန်ရတယ်။ [[mark:notes]] အရာဝတ္ထုပုံစံနဲ့ ဇယားပုံစံကြား ကူးပြောင်းရတဲ့ အကွာဟကို object relational mismatch လို့ ခေါ်တယ်။ ကြားခံစာကြည့်တိုက်က ကုဒ်လျှော့ပေးပေမဲ့ ဘာကို အတူဖတ်မလဲ ကိုယ်တိုင်ရွေးရတယ်။ အရွယ်ချဲ့ချင်တာ၊ ပုံစံပြောင်းလွယ်ချင်တာနဲ့ အခမဲ့ရနိုင်တဲ့ ကိရိယာတွေက NoSQL ပေါ်ပေါက်လာရတဲ့ အကြောင်းတွေပါ။ နာမည်တူတိုင်း အတွင်းက ပုံစံတော့ မတူဘူး။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 27-33
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 26-33
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: အတူသိမ်းထားတဲ့ အခန်းစာရင်းကို အရင်ထုတ်တယ်။ ပြီးမှ အတွဲတွေထဲမှာ စာအုပ်နံပါတ်နဲ့ ကိုက်တဲ့ အခန်းတွေကို ကောက်ယူတယ်။ ဒီမှာ ဖတ်ချိန်ကို တိုင်းတာမထားဘူး။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 26-33
         url: https://dataintensive.net/
     actions:
       - id: hide-board
@@ -372,27 +495,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: အတူသိမ်းထားတဲ့ အခန်းစာရင်းကို အရင်ထုတ်တယ်။ ပြီးမှ အတွဲတွေထဲမှာ စာအုပ်နံပါတ်နဲ့ ကိုက်တဲ့ အခန်းတွေကို ကောက်ယူတယ်။ ဒီမှာ ဖတ်ချိန်ကို တိုင်းတာမထားဘူး။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 27-33
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -425,7 +527,7 @@ scenes:
     chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
     narration: တွဲဖတ်မယ့် အမှတ်ကို ကိုးလို့ပြောင်းရင် ဘယ်ဖက်က ပြောင်းမလဲ။ [[mark:change]] ခဏရပ်ပြီး အရင် ကိုယ်တိုင် ပြင်ကြည့်ပါ။ [[mark:insert]] ပြင်ထားတဲ့ စာကြောင်းကို မူလနဲ့ ယှဉ်ကြည့်ပါ။ ပြန်မပြေးခင် အဖြေက ဘယ်လိုပြောင်းမလဲ ခန့်မှန်းကြည့်ပါ။ [[mark:rerun]] နောက်တစ်ခါ ပြန်တွက်ကြည့်ရအောင်။ [[mark:compare]] ပထမက နှစ်ဖက်လုံးမှာ အေနဲ့ ဘီ ရတယ်။ ကိုးကို ရှာတော့ ဇယားဘက်မှာ စီပဲ ကျန်မယ်။ မူလစာအုပ်ထဲက နှစ်ခန်းကတော့ အဲဒီအတိုင်းပဲ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 27-33
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 26-33
         url: https://dataintensive.net/
     actions:
       - id: highlight
@@ -466,7 +568,7 @@ scenes:
     chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
     narration: စာအုပ်မှာ မှတ်ချက် သိန်းချီလာပြီး နောက်ဆုံး ဆယ်ခုသာ လိုရင် အတူသိမ်းမလား။ [[mark:pause]] ဒီမှာ ခဏရပ်ပြီး ကိုယ့်ဘာသာ ဖြေကြည့်ပါဦး။ [[mark:solution]] မှတ်ချက်ကို သီးခြားခွဲပြီး စာအုပ်နံပါတ်နဲ့ အချိန်အလိုက် ရှာနိုင်အောင် လုပ်ပါ။ စာအုပ်ဖွင့်တိုင်း မှတ်ချက်အားလုံး သယ်စရာမလိုတော့ဘူး။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 27-33
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 26-33
         url: https://dataintensive.net/
     actions:
       - id: show-task
@@ -481,26 +583,13 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အဆင့်သုံးခုကို ပြန်ကြည့်ရင်း ဒီအချက်ကို မှတ်ထားပါ။ အတူပိုင်၊ အတူဖတ်ပြီး အရွယ်ကန့်သတ်နိုင်မှ တစ်ထုပ်တည်း ထည့်ပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 27-33
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 26-33
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

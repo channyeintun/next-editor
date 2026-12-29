@@ -250,11 +250,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 546
-      - 550
+      - 436
+      - 440
 build:
   voiceProfile: pocket-alba-v1
   seed: 73110
@@ -314,6 +314,80 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 414 · Avro
+    narration: အောက်ပိုင်းမှာ အရင်က ခုနစ်ကွက်မြောက် လိပ်စာကို ထုတ်ခဲ့တဲ့နည်းနဲ့ Avro၊ Parquet ကို နှိုင်းထားတယ်။ အကွက်ပုံစံပါ ဖော်ပြထားရင် စာကြောင်းခွဲဖတ်နည်းတွေကို အလုပ်တိုင်းမှာ ပြန်ရေးစရာ လျော့သွားတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 10 · p. 414 · Avro
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.72
+        y: 1
+  - id: read-2
+    chapter: p. 415 · Diversity of storage
+    narration: ဒီစာရင်းမှာ ပုံတွေ၊ အာရုံခံစက်က တိုင်းတာချက်တွေနဲ့ ကိန်းဇယားတွေ ပါတယ်။ ဖိုင်အဖြစ် အရင်စုထားရင် ဇယားပုံစံ ဆုံးဖြတ်ဖို့ မစောင့်ရဘူး။ အောက်က data lake ဆိုတဲ့နည်းမှာ အဓိပ္ပာယ်ဖော်ဖို့ တာဝန်က ဖတ်တဲ့သူဆီ ရွှေ့သွားတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 10 · p. 415 · Diversity of storage
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0.465
+  - id: read-3
+    chapter: p. 416 · Diversity of processing models
+    narration: အပေါ်က ETL လမ်းကြောင်းကို လိုက်ပါ။ မူရင်းဖိုင် စုထားပြီးမှ သန့်စင်၊ ဇယားပြောင်း၊ အစီရင်ခံစာအတွက် ထည့်သွင်းတယ်။ အောက်က Hive က အဲဒီဖိုင်တွေပေါ်မှာ SQL နဲ့ မေးနိုင်အောင် လုပ်ပေးတဲ့ ဥပမာပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 10 · p. 416 · Diversity of processing models
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0.44
+  - id: read-4
+    chapter: p. 417 · Designing for frequent faults
+    narration: HBase နဲ့ Impala နှစ်ခုလုံးက HDFS သုံးပေမယ့် MapReduce မသုံးတာကို သတိထားပါ။ အောက်မှာ မေးခွန်းတစ်ခုလုံး ပြန်စရတဲ့ စရိတ်နဲ့ ပျက်တဲ့အလုပ်ငယ်တစ်ခုတည်း ပြန်လုပ်နိုင်ဖို့ ကြားမှာ အမြဲသိမ်းရတဲ့စရိတ်ကို ယှဉ်ထားတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 10 · p. 417 · Designing for frequent faults
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.68
+        y: 0.51
+  - id: read-5
+    chapter: p. 418 · preempted
+    narration: စာရေးသူ ပေးထားတဲ့ Google ဥပမာမှာ တစ်နာရီစာ အလုပ်တစ်ခုကို ကြားဖြတ်ရပ်ခိုင်းနိုင်ခြေ ငါးရာခိုင်နှုန်းလောက် ရှိတယ်။ ဆယ်မိနစ်စာ အလုပ်တစ်ရာဆို အနည်းဆုံး တစ်ခုရပ်နိုင်ခြေ ထက်ဝက်ကျော်တယ်။ စက်ပျက်မှသာ အလုပ်ပြန်လုပ်ရတာ မဟုတ်ဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 10 · p. 418 · preempted
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.72
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: ပုံတွေကို မူရင်းအတိုင်း စုထားမယ်။ အချက်အလက်ပုံစံမျိုးစုံကို data lake မှာ စုလို့ရပေမယ့် ဖတ်တဲ့အဖွဲ့တိုင်းက ပုံစံကို နားလည်ပြီး စစ်ဆေးဖို့ တာဝန်ယူရတယ်။ [[mark:next]] ပုံတွေကနေ အမျိုးအစားနဲ့ အချိန်တွေ ထုတ်၊ သန့်စင်ပြီး ဇယားထဲသွင်းတာက ETL ပါ။ အစီရင်ခံစာအတွက် SQL မေးခွန်းကို စက်အများနဲ့ ပြိုင်တွက်တဲ့ MPP စနစ် သုံးနိုင်တယ်။ [[mark:last]] ကြာမြင့်တဲ့ ပုံစစ်အလုပ်မှာ တစ်စုစီ သီးခြား ပြန်လုပ်နိုင်ဖို့ disk ပေါ် မကြာခဏ ရေးရတယ်။ ခဏလေးနဲ့ ပြီးတဲ့မေးခွန်းဆိုရင် အစကပြန်မေးတာက ပိုသက်သာနိုင်တယ်။
@@ -321,8 +395,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 414-418
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -362,8 +436,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ဒီတော့ အဖြေ က ပါ။ အုပ်စုအလိုက် အဖြေတွေ သီးခြားသိမ်းရင် ပျက်တဲ့တစ်စုသာ ပြန်တွက်ရမယ်။ စက်ပြန်ယူခံရတာကို preemption လို့ ခေါ်တယ်။ စက်မပျက်ဘဲနဲ့လည်း တွက်လက်စ အလုပ်ဆုံးရှုံးနိုင်ပါတယ်။ [[mark:notes]] Hadoop မှာ ဖိုင်စုတစ်ခုတည်းကို ကိုယ်ရေးထားတဲ့ ပုံစစ်ကုဒ်ကလည်း ဖတ်နိုင်၊ ဇယားလို ဖတ်တဲ့ စနစ်ကလည်း သုံးနိုင်ပါတယ်။ ရိုးရာ MPP စနစ်မှာတော့ သိမ်းပုံနဲ့ မေးခွန်းတွက်ပုံကို အတူတူ ညှိထားလို့ သတ်မှတ်ထားတဲ့ အလုပ်မှာ မြန်နိုင်တယ်။ စာအုပ်ထဲက ဒီနှိုင်းယှဉ်ချက်ကို ယနေ့ထုတ်ကုန်တိုင်းရဲ့ ကန့်သတ်ချက်လို့ မယူပါနဲ့။ ကိုယ့်အလုပ်ရဲ့ ကြာချိန်၊ ပျက်နှုန်းနဲ့ သိမ်းချိန်ကို တိုင်းကြည့်ပါ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 414-418
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: ပြီးထားတဲ့ အစုအရေအတွက်ထဲ ဘယ်နှကြိမ် အပြည့်သိမ်းနိုင်ခဲ့လဲ အရင်ရှာတယ်။ အဲဒီကနေ နောက်ဆုံးသိမ်းထားတဲ့ အစုအမှတ်ရမှ လုပ်စရာအားလုံးထဲက နုတ်နိုင်မယ်။ ကြားက ရပ်သွားတဲ့ အစုကို အစကနေ ပြန်လုပ်ရမယ်လို့ ယူထားတယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 414-418
         url: https://dataintensive.net/
@@ -373,27 +454,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: ပြီးထားတဲ့ အစုအရေအတွက်ထဲ ဘယ်နှကြိမ် အပြည့်သိမ်းနိုင်ခဲ့လဲ အရင်ရှာတယ်။ အဲဒီကနေ နောက်ဆုံးသိမ်းထားတဲ့ အစုအမှတ်ရမှ လုပ်စရာအားလုံးထဲက နုတ်နိုင်မယ်။ ကြားက ရပ်သွားတဲ့ အစုကို အစကနေ ပြန်လုပ်ရမယ်လို့ ယူထားတယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 414-418
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -480,15 +540,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: သင်ပုန်းပေါ်က အဆင့်တွေကို တစ်ခေါက် ပြန်လိုက်ကြည့်ပါ။ ပြန်တွက်ရမယ့် စရိတ်နဲ့ မပျက်လည်း ကုန်နေမယ့် သိမ်းခကို နှိုင်းပါ။
@@ -496,10 +547,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 414-418
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

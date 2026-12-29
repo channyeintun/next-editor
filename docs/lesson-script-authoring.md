@@ -886,6 +886,16 @@ in each referencing lesson. Importing a YAML with an asset requires that
 object on the Studio server. A standalone import can instead pin `name` and
 `base64` with no data URL prefix.
 
+For a book that stays on the instructor’s computer, use `local: book.pdf`
+in place of `asset: book.pdf`, keep the SHA-256 digest and specify `pages`.
+Keep the file outside the repository. The instructor chooses **Original PDF**
+once per Studio tab. **Read with lesson** previews each `pdf.show` with the
+scene heading and its narration. For a close reading, give each passage its
+own scene with a descriptive chapter heading and a view at scene start.
+A local book may exceed 16 MiB. Each extracted range must still fit in
+16 MiB. The publisher stores the script and digest only. A rendered recording
+or draft embeds the selected pages, so check permission before sharing it.
+
 Use a one-based `page`. Each `pdf.show` sets a complete
 view. Its `zoom` goes from 1 (fit) to 4 and `x` and `y` position the view
 along each axis of overflow from 0 (left or top) to 1 (right or bottom).

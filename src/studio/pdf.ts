@@ -11,19 +11,20 @@ const inlinePdfSchema = z.strictObject({
 
 const pageNumber = z.number().int().positive();
 
-const sharedPdfSchema = z.strictObject({
-  asset: z
-    .string()
-    .max(255)
-    .regex(/^[a-zA-Z0-9][a-zA-Z0-9._-]*\.pdf$/),
-  sha256: z.string().regex(/^[a-f0-9]{64}$/),
-  pages: z
-    .tuple([pageNumber, pageNumber])
-    .refine(([start, end]) => start <= end, "Reversed PDF page range")
-    .optional(),
-});
+const fileName = z
+  .string()
+  .max(255)
+  .regex(/^[a-zA-Z0-9][a-zA-Z0-9._-]*\.pdf$/);
+const sha256 = z.string().regex(/^[a-f0-9]{64}$/);
+const range = z
+  .tuple([pageNumber, pageNumber])
+  .refine(([start, end]) => start <= end, "Reversed PDF page range");
+const sharedPdfSchema = z.strictObject({ asset: fileName, sha256, pages: range.optional() });
+// A file selected by the instructor. Only an excerpt may enter a recording.
+const localPdfSchema = z.strictObject({ local: fileName, sha256, pages: range });
+export type LocalPdf = z.infer<typeof localPdfSchema>;
 
-export const studioPdfSchema = z.union([sharedPdfSchema, inlinePdfSchema]);
+export const studioPdfSchema = z.union([sharedPdfSchema, localPdfSchema, inlinePdfSchema]);
 export type StudioPdf = z.infer<typeof studioPdfSchema>;
 export type SharedPdf = z.infer<typeof sharedPdfSchema>;
 

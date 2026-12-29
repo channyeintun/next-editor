@@ -252,11 +252,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 521
-      - 525
+      - 419
+      - 425
 build:
   voiceProfile: pocket-alba-v1
   seed: 73105
@@ -317,6 +317,108 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 397 · MapReduce and Distributed Filesystems
+    narration: အောက်ဆုံးခေါင်းစဉ်မှာ Unix လုပ်ငန်းတစ်ခုနဲ့ MapReduce အလုပ်တစ်ခုကို ယှဉ်ထားတယ်။ အဝင်ဖိုင်ကို ချန်ထားပြီး အထွက်ဖိုင် သီးခြားထုတ်တာ တူတယ်။ ကွာတာက အဝင်အများကြီးကို စက်အများက တစ်ပြိုင်တည်း လုပ်နိုင်တာပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 10 · p. 397 · MapReduce and Distributed Filesystems
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 1
+  - id: read-2
+    chapter: p. 398 · NameNode
+    narration: ဒီမှာ စက်တစ်လုံးစီမှာ ကိုယ်ပိုင်ဓာတ်ပြား ရှိတယ်။ ဖိုင်အတုံး ဘယ်စက်မှာရှိသလဲ NameNode က မှတ်ထားပြီး တခြားစက်တွေမှာ မိတ္တူရှိလို့ တစ်လုံးပျက်လည်း ဖတ်နိုင်တယ်။ မိတ္တူညွှန်တဲ့နေရာနဲ့ ဖိုင်သိမ်းတဲ့နေရာ ခွဲကြည့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 10 · p. 398 · NameNode
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.72
+        y: 0.611
+  - id: read-3
+    chapter: p. 399 · MapReduce Job Execution
+    narration: အဆင့်လေးဆင့်မှာ နှစ်နဲ့လေးကို ကိုယ်တိုင် ရေးရတယ်။ အရင်နမူနာထဲက လိပ်စာထုတ်တာက map၊ တူရာကို ရေတာက reduce ပါ။ အလယ်မှာ လိပ်စာတူတာတွေ ကပ်အောင် စီပေးတဲ့အလုပ်ကို စနစ်က ယူထားတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 10 · p. 399 · MapReduce Job Execution
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0.038
+  - id: read-4
+    chapter: p. 400 · Distributed execution of MapReduce
+    narration: အောက်ဆုံးစာပိုဒ်က ဖိုင်အတုံးတစ်ခုကို map အလုပ်တစ်ခု ပေးပုံကို ကြည့်ပါ။ အဲဒီအတုံးရှိတဲ့ စက်မှာ အလုပ်လုပ်ဖို့ နေရာလွတ်ရင် အဲဒီမှာပဲ တွက်ခိုင်းတယ်။ ဖိုင်ကြီးကို ကွန်ရက်ပေါ် ကူးရတဲ့စရိတ် လျော့သွားမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 10 · p. 400 · Distributed execution of MapReduce
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.68
+        y: 0.348
+  - id: read-5
+    chapter: p. 401 · Figure 10-1
+    narration: ဘယ်ဘက် map သုံးခုထဲက ပထမတစ်ခုကို လိုက်ပါ။ အလယ်မှာ သုံးဖိုင်ခွဲပြီး ညာဘက် reduce တစ်ခုစီဆီ ရောက်တယ်။ အခု ညာဘက် ပထမတစ်ခုကနေ ပြန်လိုက်ရင် ဘယ်ဘက်သုံးခုလုံးက ပို့ထားတာကို merge မှာ စုပေါင်းနေတာ မြင်မယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 10 · p. 401 · Figure 10-1
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 2.16
+        y: 0.09
+  - id: read-6
+    chapter: p. 402 · shuffle
+    narration: အပေါ်ဆုံးစာပိုဒ်မှာ shuffle လို့ခေါ်ပေမယ့် ကျပန်းပို့တာ မဟုတ်ဘူး။ သော့တူတာတွေ တစ်နေရာတည်းရောက်မှ စီထားတဲ့ ဖိုင်တွေ ပေါင်းဖတ်မယ်။ အောက်က ဥပမာလို လူကြည့်အများဆုံးကို ထုတ်ဖို့ကျတော့ အကြိမ်ရေနဲ့ နောက်တစ်ခါ စီရဦးမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 10 · p. 402 · shuffle
+        url: https://dataintensive.net/
+    actions:
+      - id: book-6
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1.72
+        y: 0
+  - id: read-7
+    chapter: p. 403 · Airflow
+    narration: အပေါ်ပိုင်းက အကြံပြုစာရင်း ဆောက်တဲ့ ဥပမာမှာ အလုပ် ငါးဆယ်ကနေ တစ်ရာလောက်အထိ ဆက်နိုင်တယ်။ Airflow လို အလုပ်စီမံသူက သက်ဆိုင်ရာ ရှေ့အလုပ်တွေ အောင်မြင်မှ နောက်တစ်ခု စပေးလို့ ဖိုင်တစ်ဝက်နဲ့ အဖြေထုတ်မိတာ တားနိုင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 10 · p. 403 · Airflow
+        url: https://dataintensive.net/
+    actions:
+      - id: book-7
+        type: pdf.show
+        at:
+          scene: start
+        page: 7
+        zoom: 1.72
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: စက်အသီးသီးရဲ့ ကိုယ်ပိုင် disk တွေမှာ ဖိုင်ကို အတုံးလိုက် သိမ်းတဲ့ HDFS မှာ ဘယ်အတုံး ဘယ်မှာရှိသလဲ NameNode က သိတယ်။ မိတ္တူရှိတဲ့ စက်မှာပဲ ဖတ်ခိုင်းရင် ကွန်ရက်စရိတ် သက်သာတယ်။ [[mark:next]] မက်ပ်အဆင့်က ကော်ဖီ နှစ်ခွက်နဲ့ သုံးခွက်လို့ သော့နဲ့တန်ဖိုး တွဲထုတ်တယ်။ ရှပ်ဖဲလ်အဆင့်မှာ သော့ပေါ်မူတည်ပြီး ဘယ်အုပ်စုဆီပို့မလဲ ရွေးတယ်။ စီထားတဲ့ အပိုင်းတွေကို ဆွဲယူပေါင်းတယ်။ [[mark:last]] ရီဒျူးစ်အဆင့်က ကော်ဖီဆိုတဲ့ သော့အတွက် နှစ်နဲ့သုံးကို ပေါင်းပြီး ငါးခွက် ထုတ်တယ်။ လက်ဖက်ရည်ကို တခြားစက်မှာ တစ်ချိန်တည်း ပေါင်းလို့ရတယ်။
@@ -324,8 +426,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 397-403
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -365,8 +467,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ရွေးစရာထဲက အဖြေ က ကို ကြည့်ပါ။ ကုန်အမျိုးအစားကို သော့ချက်အဖြစ် ပို့ရင် ဆိုင်မတူလည်း ကော်ဖီစာရင်း အတူရောက်မယ်။ MapReduce မှာ အဝင်ဖိုင်ကို ခွဲဖတ်ပုံနဲ့ ကြားရလဒ်ကို ပြန်ခွဲပုံ မတူပါဘူး။ [[mark:notes]] ဖိုင်အတုံးကို စက်အများမှာ မိတ္တူပွားရင် တစ်လုံးပျက်လည်း ဖတ်နိုင်တယ်။ နေရာပိုသက်သာအောင် အပိုင်းအစတွေကနေ ပြန်ဆောက်နိုင်တဲ့နည်း သုံးရင် စက်အများဆီက ပြန်ယူရနိုင်တယ်။ အလုပ်တစ်ခုရဲ့ အထွက်ဖိုင်တွေကို နောက်အလုပ်ရဲ့ အဝင်လုပ်တဲ့အခါ စီမံပေးတဲ့ scheduler က ရှေ့အလုပ်တွေအားလုံး အောင်မြင်မှ နောက်တစ်ဆင့် စတင်ပေးပါတယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 397-403
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: တစ်ကြောင်းမှာ ဆိုင်၊ ကုန်အမည်နဲ့ အရေအတွက် ဆိုပြီး သုံးကွက်ပါတယ်။ ရွေးထားတဲ့အကွက်ကို သော့လုပ်ပြီး အရေအတွက်တွေကို သော့အလိုက် စာရင်းခွဲထည့်တယ်။ ဒီဇယားလေးက စက်အများကြား ခွဲပို့ပြီး ပြန်စုရမယ့် အလုပ်ကို ကိုယ်စားပြုပါတယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 397-403
         url: https://dataintensive.net/
@@ -376,27 +485,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: တစ်ကြောင်းမှာ ဆိုင်၊ ကုန်အမည်နဲ့ အရေအတွက် ဆိုပြီး သုံးကွက်ပါတယ်။ ရွေးထားတဲ့အကွက်ကို သော့လုပ်ပြီး အရေအတွက်တွေကို သော့အလိုက် စာရင်းခွဲထည့်တယ်။ ဒီဇယားလေးက စက်အများကြား ခွဲပို့ပြီး ပြန်စုရမယ့် အလုပ်ကို ကိုယ်စားပြုပါတယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 397-403
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -488,15 +576,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အဆင့်သုံးခုကို ပြန်ကြည့်ရင်း ဒီအချက်ကို မှတ်ထားပါ။ ဘာချင်းပေါင်းချင်သလဲဆိုတာက ကြားအဆင့်ရဲ့ သော့ကို ရွေးပေးပါတယ်။
@@ -504,10 +583,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 397-403
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

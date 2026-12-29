@@ -249,11 +249,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 406
-      - 410
+      - 322
+      - 324
 build:
   voiceProfile: pocket-alba-v1
   seed: 73082
@@ -313,6 +313,52 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 300 · The Truth Is Defined by the Majority
+    narration: အောက်ဆုံးမှာ အဝင်စာတွေ အကုန်ရပေမဲ့ အထွက်စာတွေ ပျောက်နေတဲ့စက်ကို စဉ်းစားပါ။ သူ့ဘက်က အလုပ်လုပ်နေမှန်း သိပေမဲ့ တခြားစက်တွေဆီ အဖြေမရောက်ဘူး။ စက်တစ်လုံးရဲ့ အမြင်နဲ့ အဖွဲ့ရဲ့အမြင် ဘယ်လိုကွဲသွားလဲ ကြည့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 300 · The Truth Is Defined by the Majority
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 1
+  - id: read-2
+    chapter: p. 301 · quorum
+    narration: အလယ်မှာ မဲအများစု ဥပမာနှစ်ခု ရှိတယ်။ သုံးလုံးမှာ တစ်လုံး၊ ငါးလုံးမှာ နှစ်လုံး ပျက်လို့ရတယ်။ နှစ်ဖက်လုံး ထက်ဝက်ကျော်ရဖို့ အနည်းဆုံး မဲပေးသူတစ်ယောက် ထပ်ရမယ်ဆိုတာ စက်ငါးလုံးနဲ့ စမ်းခွဲကြည့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 301 · quorum
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.72
+        y: 0.437
+  - id: read-3
+    chapter: p. 302 · Figure 8-4
+    narration: ပုံအပေါ်ဆုံး Lock service လိုင်းမှာ ခွင့်ပိုင်သူ ပြောင်းတဲ့နေရာကို ကြည့်ပါ။ အောက်က Client 1 ရဲ့ မီးခိုးရောင်တန်း မဆုံးခင် ဒုတိယလူ ရေးပြီးပြီ။ ပထမလူက အဟောင်းကို ဆက်ယုံလို့ ဖိုင်ထဲမှာ ပြဿနာဖြစ်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 302 · Figure 8-4
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 2.35
+        y: 0.684
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: ဆက်သွယ်မှုက တစ်ဖက်တည်း ပျက်နိုင်တယ်။ အေ့ဘက်က တခြားသူတွေ ပြောနေတာ ကြားရပေမဲ့ ဘီ့ဘက်က အေလုံးဝ တိတ်နေတယ်လို့ မြင်မယ်။ [[mark:next]] သတ်မှတ်ထားတဲ့ မဲအရေအတွက်ကို quorum လို့ ခေါ်တယ်။ ဒီမှာ ထက်ဝက်ကျော်လိုတယ်။ စက်ငါးလုံးမှာ သုံးလုံးရရင် နှစ်လုံးမပါလည်း ရှေ့ဆက်နိုင်တယ်။ [[mark:last]] သုံးလုံးစီ နှစ်ဖွဲ့ခွဲလည်း အနည်းဆုံး တစ်လုံး ထပ်မယ်။ ဒီမှာ စီပါ။ ရွေးကောက်ပွဲတစ်ကြိမ်မှာ တစ်မဲပဲ ပေးပြီး မဲကို မှတ်မိမှ နှစ်ဖွဲ့လုံး အနိုင်မရနိုင်တာပါ။
@@ -320,8 +366,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 300-302
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -361,8 +407,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: အဖြေ ခ က ဘာလို့ ကိုက်သလဲ ပြန်စစ်ရအောင်။ ခေါင်းဆောင်ဟောင်း ကိုယ့်ဘာသာ ဆက်ဆုံးဖြတ်ခွင့် မရှိပါဘူး။ စက်ပျက်ကြောင်း အတည်မပြုနိုင်ပေမဲ့ အဖွဲ့က ဘယ်သူ့ဆုံးဖြတ်ချက်ကို လက်ခံမလဲ သတ်မှတ်နိုင်တယ်။ [[mark:notes]] အများစု သတ်မှတ်တာဟာ တစ်လုံးတည်း အပေါ် မမှီခိုရအောင်ပါ။ ခေါင်းဆောင်တစ်လုံးသာ ရေးနိုင်ဖို့၊ ဖိုင်တစ်ခုကို တစ်ယောက်သာ ပြင်ဖို့၊ အမည်တစ်ခုကို တစ်ယောက်သာ ရဖို့ စတဲ့ကိစ္စတွေမှာ သီးသန့်ခွင့် လိုတယ်။ ခွင့်ပြောင်းသွားမှန်း စက်ဟောင်း မသိနိုင်သေးလို့ ရွေးကောက်ပြီးရုံနဲ့ သူ့ရေးချက်ကို မတားနိုင်သေးဘူး။ အလုပ်လက်ခံတဲ့ဘက်ကပါ ကာကွယ်ရမယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 300-302
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: ပထမကိန်းက မူလအဖွဲ့ဝင် အားလုံးရဲ့ အရေအတွက်ပါ။ အုပ်စုစာရင်းထဲက ကိန်းတစ်ခုစီက အချင်းချင်း ဆက်နိုင်သေးတဲ့ အဖွဲ့တစ်ဖွဲ့ရဲ့ အရွယ်ပါ။ မူလအရေအတွက် တစ်ဝက်ကို အောက်ကိန်းပြည့်ယူပြီး တစ်ပေါင်းကာ အနည်းဆုံး လိုမယ့်မဲ သတ်မှတ်တယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 300-302
         url: https://dataintensive.net/
@@ -372,27 +425,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: ပထမကိန်းက မူလအဖွဲ့ဝင် အားလုံးရဲ့ အရေအတွက်ပါ။ အုပ်စုစာရင်းထဲက ကိန်းတစ်ခုစီက အချင်းချင်း ဆက်နိုင်သေးတဲ့ အဖွဲ့တစ်ဖွဲ့ရဲ့ အရွယ်ပါ။ မူလအရေအတွက် တစ်ဝက်ကို အောက်ကိန်းပြည့်ယူပြီး တစ်ပေါင်းကာ အနည်းဆုံး လိုမယ့်မဲ သတ်မှတ်တယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 300-302
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -479,15 +511,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အစက မေးခွန်းကို နောက်တစ်ခါ ကြုံရင် ဒီလိုစဉ်းစားပါ။ ကိုယ့်ဘက်မှာ မြင်ရသလောက်နဲ့ မဲမတွက်ပါနဲ့။ သဘောတူထားတဲ့ အဖွဲ့ဝင်အားလုံးနဲ့ တွက်ပါ။
@@ -495,10 +518,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 300-302
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

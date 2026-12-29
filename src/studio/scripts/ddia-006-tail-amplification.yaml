@@ -248,11 +248,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 26
-      - 30
+      - 37
+      - 39
 build:
   voiceProfile: pocket-alba-v1
   seed: 73006
@@ -312,6 +312,66 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 15 · SLA
+    narration: စာချုပ်ဥပမာမှာ အလယ်တန်ဖိုးအတွက် မီလီစက္ကန့် နှစ်ရာနဲ့ ကိုးဆယ့်ကိုးရာခိုင်နှုန်းအတွက် တစ်စက္ကန့်ဆိုတဲ့ ကန့်သတ်ချက်နှစ်ခု ရှိတယ်။ တစ်ခုတည်း ပြည့်မီရင် ကတိတည်ပြီလား။ နှေးတဲ့အမြီးကို သီးခြားစစ်ကြည့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 1 · p. 15 · SLA
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.72
+        y: 1
+  - id: read-2
+    chapter: p. 16 · head-of-line blocking
+    narration: ရှေ့ကအလုပ် မပြီးလို့ နောက်က အလုပ်လေးတွေပါ စောင့်ရတဲ့အခါ server က လုပ်ပေးတဲ့အချိန်ပဲ တိုင်းရင် လွတ်သွားမယ်။ ဝန်စမ်းတဲ့အခါလည်း အဖြေပြန်လာမှ နောက်တစ်ခု ပို့နေရင် တကယ့်ထက် တန်းတိုနေတတ်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 1 · p. 16 · head-of-line blocking
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.72
+        y: 0
+  - id: read-3
+    chapter: p. 16 · histograms
+    narration: စက်နှစ်လုံးက ရတဲ့ percentile နှစ်ခုကို ပျမ်းမျှယူရင် အလုပ်အရေအတွက် မတူတာ ပျောက်သွားမယ်။ အချိန်ပိုင်းတူတဲ့ အကွက်တစ်ခုချင်းစီမှာ ဘယ်နှခုရှိသလဲ အရင်ပေါင်းပြီးမှ လိုတဲ့ ရာခိုင်နှုန်းနေရာကို ပြန်ရှာပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 1 · p. 16 · histograms
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.72
+        y: 1
+  - id: read-4
+    chapter: p. 17 · Figure 1-5
+    narration: ဘယ်ဘက် အချိန်ပြဘားတွေထဲမှာ အရှည်ဆုံးဟာ ဘယ်တစ်ခုလဲ။ Backend ခြောက်က မီလီစက္ကန့် လေးရာ့ရှစ်ဆယ့်ခုနစ် ကြာတယ်။ ကျန်တဲ့ ခြောက်ခုလုံး စောစောပြီးပေမဲ့ အားလုံးကို စောင့်ရရင် သုံးသူမြင်ရတဲ့ ကြာချိန်က အဲဒီထက် တိုနိုင်မလား။
+    sources:
+      - title: DDIA · 2017 · Ch. 1 · p. 17 · Figure 1-5
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 2.35
+        y: 0.019
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: နှေးတယ်လို့ ခွဲမယ့် အချိန်တစ်ခုကို အရင်သတ်မှတ်တယ်။ အဲဒီအချိန်အတွင်း တစ်ခုချင်း ပြန်ရနိုင်ခြေက တစ်ရာမှာ ကိုးဆယ့်ကိုးပါ။ [[mark:next]] ပြိုင်တူပို့ရင် ကြာချိန်တွေ ပေါင်းစရာမလိုပေမဲ့ အနှေးဆုံးတစ်ခုကို စောင့်ရတယ်။ အားလုံးမြန်နိုင်ခြေက ကိုးဆယ် ဒသမ လေးလေး ရာခိုင်နှုန်းလောက်ပဲ ရှိတော့တယ်။ [[mark:last]] တစ်ရာထဲက နုတ်ကြည့်တော့ ကိုး ဒသမ ငါးခြောက် ရာခိုင်နှုန်း ရတယ်။ အခုတွက်ချက်မှုက ခေါ်ဆိုမှုတွေ တစ်ခုနဲ့တစ်ခု မမှီခိုမှ မှန်မယ်။
@@ -319,8 +379,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 15-17
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -360,8 +420,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ရွေးစရာထဲက အဖြေ ခ ကို ကြည့်ပါ။ တစ်ခုမြန်ဖို့ သုညဒသမ ကိုးကိုးရှိတယ်။ ဆယ်ခု စလုံး မြန်ဖို့ အဲဒီကိန်းကို ဆယ်ကြိမ်မြှောက်ရင် ကိုးဆယ်ရာခိုင်နှုန်းကျော်ပဲ ကျန်မယ်။ ကျန်တဲ့အခါတွေမှာ အနည်းဆုံး တစ်ခုနှေးမယ်။ [[mark:notes]] စက်တစ်လုံးရဲ့ တန်းစီစာရင်းထိပ်မှာ အလုပ်ကြီးတစ်ခု ပိတ်နေရင် နောက်က အလုပ်ငယ်တွေပါ နှေးမယ်။ ဒါကို head of line blocking လို့ ခေါ်တယ်။ လက်တွေ့ဝန်ကို စမ်းတဲ့အခါ အဖြေပြန်လာမှ နောက်တစ်ခု ပို့ရင် နှေးချိန်မှာ အလိုလို ဝန်လျော့ပြီး တိုင်းတာချက် လှနေမယ်။ တကယ်ဝင်လာမယ့်နှုန်းနဲ့ ပို့ကြည့်ပြီး သုံးစွဲသူဘက်မှာ တိုင်းပါ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 15-17
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: အားလုံးမြန်မယ့် အချိုးကို ထပ်ကိန်းနဲ့ တွက်တယ်။ တစ်ထဲက နုတ်ပြီး တစ်ရာနဲ့ မြှောက်တာက ရာခိုင်နှုန်းနဲ့ ပြချင်လို့ပါ။ ကျပန်းစမ်းပြေးတာ မပါဘူး။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 15-17
         url: https://dataintensive.net/
@@ -371,27 +438,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: အားလုံးမြန်မယ့် အချိုးကို ထပ်ကိန်းနဲ့ တွက်တယ်။ တစ်ထဲက နုတ်ပြီး တစ်ရာနဲ့ မြှောက်တာက ရာခိုင်နှုန်းနဲ့ ပြချင်လို့ပါ။ ကျပန်းစမ်းပြေးတာ မပါဘူး။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 15-17
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -478,15 +524,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အဆင့်သုံးခုကို ပြန်ကြည့်ရင်း ဒီအချက်ကို မှတ်ထားပါ။ အဖြေအားလုံး လိုတဲ့အလုပ်မှာ အနှေးဆုံးအဖြေက အချိန်ကို ဆုံးဖြတ်တယ်။
@@ -494,10 +531,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 15-17
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

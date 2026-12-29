@@ -250,11 +250,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 246
-      - 250
+      - 197
+      - 199
 build:
   voiceProfile: pocket-alba-v1
   seed: 73050
@@ -316,6 +316,52 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 175 · Figure 5-8
+    narration: ပုံသုံးခုမှာ စက်လေးလုံးစီ ရှိတယ်။ ဘယ်ဘက်က တစ်ပတ်ပတ်ပို့တယ်၊ အလယ်မှာ ဗဟိုကို ဖြတ်ရတယ်၊ ညာဘက်မှာ စက်ချင်း တိုက်ရိုက်ပို့တယ်။ အလယ်ပုံရဲ့ ဗဟိုစက်ကို လက်နဲ့ဖုံးကြည့်ပါ။ ကျန်သုံးစက်ကြား စာပို့ဖို့ လမ်းကျန်သေးလား။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 175 · Figure 5-8
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 2.35
+        y: 0.422
+  - id: read-2
+    chapter: p. 176 · Figure 5-9
+    narration: အလယ်က ခေါင်းဆောင်နှစ်ရဲ့ လိုင်းပေါ်မှာ မီးခိုးရောင်အကွက်ကို ကြည့်ပါ။ ခေါင်းဆောင်သုံးက တန်ဖိုးနှစ် ပြောင်းပေးဖို့ ပို့တာ အရင်ရောက်တယ်။ ခေါင်းဆောင်တစ်က မူလတန်ဖိုးတစ်နဲ့ အသစ်ထည့်တဲ့စာ နောက်ကျနေတော့ ဘယ်အတန်းကို ပြင်ရမလဲ မသိသေးဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 176 · Figure 5-9
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 2.35
+        y: 0.512
+  - id: read-3
+    chapter: p. 177 · version vectors
+    narration: အပေါ်ဆုံးမှာ နာရီတွေ တိတိကျကျ မညီရင် ဖြစ်ရပ်အစဉ်ကို ဘာနဲ့စစ်မလဲ ဆက်ရှင်းထားတယ်။ version vector ကနေ မူလပြင်ချက်ကို မြင်ပြီးမှ ဆက်ရေးသလား ခွဲနိုင်တယ်။ ကိုယ်သုံးတဲ့စနစ်မှာ ဒီအစီအစဉ်ကို ထိန်းပေးမပေး လက်တွေ့စမ်းဖို့ လိုတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 177 · version vectors
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.72
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: အေက ခရီးစဉ်ဖွင့်ကြောင်း ဘီဆီ တိုက်ရိုက်ပို့တာ ကိုးစက္ကန့်မှာ ရောက်မယ်။ လမ်းကြောင်းက နှေးတယ်။ [[mark:next]] တစ်ချိန်တည်း စီဆီပို့တာက နှစ်စက္ကန့်မှာ ရောက်တယ်။ စီက ခရီးကို မြင်ပြီးမှ အချိန်ပြင်တယ်။ [[mark:last]] စီကနေ ဘီကို နောက်ထပ် သုံးစက္ကန့် ကြာတယ်။ ငါးစက္ကန့်မှာ ပြင်ဆင်ချက် ရောက်လို့ အရင်ထွက်တဲ့ ခရီးဖွင့်စာကို လေးစက္ကန့် ကျော်တက်သွားတယ်။
@@ -323,8 +369,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 175-177
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -364,8 +410,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ဒီတော့ အဖြေ ခ ပါ။ မူလမှတ်တမ်း ရောက်တဲ့အထိ သိမ်းစောင့်ရမယ်။ ပြင်လိုက်တာကို အတန်းမတွေ့လို့ ပယ်လိုက်ရင် နောက်မှ ရောက်တဲ့ ခရီးစဉ်မှာ အချိန်ဟောင်းပဲ ကျန်မယ်။ [[mark:notes]] စက်တိုင်း တစ်ခုနဲ့တစ်ခု ချိတ်ရင် ကြားစက်တစ်ခု ပျက်တာ ခံနိုင်ပေမဲ့ အခုလို လမ်းကြောင်းကွာတော့ အစဉ်လွဲနိုင်တယ်။ စက်ဝိုင်းနည်းမှာ နောက်တစ်လုံးကိုသာ လွှဲတယ်။ ကြယ်ပုံနည်းမှာ ဗဟိုက ဖြန့်တယ်။ ဖြတ်သွားတဲ့ စက်အမှတ်တွေ တွဲပေးရင် ပတ်လာတဲ့စာကို သိပြီး တားနိုင်တယ်။ ဒါပေမဲ့ အလယ်စက်ပျက်ရင် ကျန်စက်တွေကြား ကူးမရနိုင်ဘူး။ ဘယ်ပုံစံမှာမဆို နာရီချိန်လောက်နဲ့ မူတည်မှုကို မဆုံးဖြတ်ပါနဲ့။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 175-177
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: တစ်ဆင့်ခံပို့တဲ့ လမ်းအတွက် နှစ်ပိုင်းကြာချိန်ကို ပေါင်းပြီး ဘီဆီရောက်မယ့်အချိန် ရှာတယ်။ ကြားစက်မှာ အချိန်ပြင်ဖို့ ကြာတာကို ခဏဖယ်ထားတယ်။ အချိန်နဲ့ စာအမျိုးအစား တွဲထားလို့ အချိန်စီတဲ့အခါ ဘာစာလဲ တစ်ခါတည်း လိုက်ကြည့်လို့ရမယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 175-177
         url: https://dataintensive.net/
@@ -375,27 +428,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: တစ်ဆင့်ခံပို့တဲ့ လမ်းအတွက် နှစ်ပိုင်းကြာချိန်ကို ပေါင်းပြီး ဘီဆီရောက်မယ့်အချိန် ရှာတယ်။ ကြားစက်မှာ အချိန်ပြင်ဖို့ ကြာတာကို ခဏဖယ်ထားတယ်။ အချိန်နဲ့ စာအမျိုးအစား တွဲထားလို့ အချိန်စီတဲ့အခါ ဘာစာလဲ တစ်ခါတည်း လိုက်ကြည့်လို့ရမယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 175-177
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -492,15 +524,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: သင်ပုန်းပေါ်က အဆင့်တွေကို တစ်ခေါက် ပြန်လိုက်ကြည့်ပါ။ အရင်ရောက်တာနဲ့ အရင်ဖြစ်တာကို မရောပါနဲ့။
@@ -508,10 +531,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 175-177
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

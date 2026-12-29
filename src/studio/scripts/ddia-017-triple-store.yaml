@@ -249,11 +249,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 81
-      - 85
+      - 77
+      - 82
 build:
   voiceProfile: pocket-alba-v1
   seed: 73017
@@ -313,6 +313,94 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 55 · Triple-Stores
+    narration: အောက်ပိုင်းမှာ ဆက်စပ်မှုတစ်ခုကို အချက်သုံးခုနဲ့ မှတ်တဲ့နည်းဆီ ရောက်ပြီ။ ဘယ်သူ့အကြောင်းလဲ၊ ဘယ်လိုဆက်စပ်လဲ၊ ဘာနဲ့ ဆက်စပ်လဲဆိုပြီး Lucy ရဲ့ မွေးရပ်ကို သုံးပိုင်း ခွဲပြောကြည့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 2 · p. 55 · Triple-Stores
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 1
+  - id: read-2
+    chapter: p. 56 · Example 2-6
+    narration: Turtle ဥပမာထဲက Lucy ရဲ့ နာမည်နဲ့ မွေးရပ်ကို ယှဉ်ကြည့်ပါ။ နာမည်နေရာမှာ စာသားနဲ့ပဲ ဆုံးသွားတယ်။ Idaho ကို ညွှန်းတဲ့နေရာမှာတော့ အဲဒီကနေ နောက်တစ်ဆင့် ဆက်လိုက်နိုင်တယ်။ ပစ္စည်းတန်ဖိုးနဲ့ မြား ကွာတာ ဒီနေရာပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 2 · p. 56 · Example 2-6
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.52
+        y: 0.684
+  - id: read-3
+    chapter: p. 57 · Example 2-7
+    narration: စာကြောင်းအစမှာ Lucy ကို တစ်ခါပဲ ရေးထားပေမဲ့ နောက်က အချက်တွေက ဘယ်သူ့အကြောင်း ဆက်ပြောတာလဲ။ ပုဒ်ဖြတ်သင်္ကေတအလိုက် မူရင်း သုံးပိုင်းတွဲတွေ ပြန်ခွဲကြည့်ပါ။ စာတိုသွားပေမဲ့ ဆက်စပ်မှုတွေ မလျော့ပါဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 2 · p. 57 · Example 2-7
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.52
+        y: 0
+  - id: read-4
+    chapter: p. 58 · Example 2-8
+    narration: RDF ကို ဒီတစ်ခါ XML နဲ့ ရေးထားတယ်။ အရင်စာမျက်နှာမှာ တွေ့ခဲ့တဲ့ နာမည်နဲ့ နေရာကို ဒီထဲမှာ ပြန်ရှာပါ။ ဖိုင်နှစ်ခုရဲ့ စာလုံးတွေ မတူပေမဲ့ အစက်နဲ့ မြား ပြန်ဆွဲရင် တူမတူ ဘယ်လို စစ်ကြည့်နိုင်မလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 2 · p. 58 · Example 2-8
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.52
+        y: 0
+  - id: read-5
+    chapter: p. 59 · Example 2-9
+    narration: SPARQL ထဲက မေးခွန်းအမှတ်နဲ့ စတဲ့ တန်ဖိုးတွေကို တစ်ခုချင်း အစားထိုးကြည့်ပါ။ မွေးတဲ့နေရာနဲ့ နေတဲ့နေရာကို တစ်ယောက်တည်းဆီ ပြန်ချိတ်ရမယ်။ WITHIN လမ်းကို အကြိမ်ရေ မကန့်သတ်ထားတဲ့ Cypher နဲ့ ဘယ်နေရာမှာ တူသလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 2 · p. 59 · Example 2-9
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.52
+        y: 0.396
+  - id: read-6
+    chapter: p. 60 · Graph Databases Compared to the Network Model
+    narration: လမ်းကြောင်းတွေရှိလို့ ဟိုးအရင် network model ကိုပဲ ပြန်ရောက်သွားသလား။ ဘယ်ဆက်စပ်မှုကို လိုချင်တယ်ဆိုတာ ရေးပေးပြီး လိုက်ရမယ့်လမ်း ဘယ်က စမလဲဆိုတာ စနစ်က ရွေးပေးနိုင်တာကို အရင်နည်းနဲ့ ခွဲကြည့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 2 · p. 60 · Graph Databases Compared to the Network Model
+        url: https://dataintensive.net/
+    actions:
+      - id: book-6
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1.68
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: အကြောင်းပြောမယ့်အရာ၊ ဆက်နွှယ်မှု၊ တစ်ဖက်ကတန်ဖိုး ဆိုပြီး သုံးပိုင်းခွဲတယ်။ အမှတ်ရှစ်ရဲ့ ခေါင်းစဉ်က မိုးဆိုရင် နောက်ဆုံးက စာသားပါ။ [[mark:next]] လူခုနစ်က ရှစ်ကို ရေးတယ်ဆိုရင် နောက်ဆုံးက တခြားဆုံမှတ်ရဲ့ အမှတ်ဖြစ်တယ်။ ရှစ်ကနေတစ်ဆင့် ခေါင်းစဉ်ကို ဆက်ရှာနိုင်ပြီ။ [[mark:last]] SPARQL မှာ ခေါင်းစဉ်ကိုက်တဲ့ စာအုပ်နဲ့ ရေးခံရတဲ့စာအုပ်ကို ကိန်းရှင်တစ်ခုတည်း သုံးပြီး ဆက်မယ်။ ပြန်တောင်းတာက စာရေးသူပါ။
@@ -320,8 +408,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 55-60
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -361,8 +449,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ဒီတော့ အဖြေ က ပါ။ စာအုပ်အမှတ်နဲ့ လူအမှတ် ခွဲထားရမယ်။ အမည်အဖြစ် သုံးတဲ့ စာသားက တူနိုင်တယ်။ အရာတစ်ခုကို ညွှန်းတဲ့ အမှတ်နဲ့ စာသားတန်ဖိုးဟာ အလုပ်မတူဘူး။ [[mark:notes]] ဒီပုံစံကို RDF လို့ ခေါ်တယ်။ ဆိုင်နှစ်ခုက စကားလုံးတူပေမဲ့ အဓိပ္ပာယ်မတူတဲ့ ဆက်နွှယ်မှုတွေကို ကိုယ်ပိုင် နာမည်နယ်ပယ်နဲ့ ခွဲနိုင်တယ်။ Turtle နဲ့ XML က ဒီအချက်တွေကို ရေးပြတဲ့ ပုံစံတွေပါ။ ဝဘ်ဆိုက်တွေကြား စက်ဖတ်နိုင်တဲ့ အချက်တွေ မျှဝေဖို့ semantic web မှာ သုံးသလို အတွင်းသုံး စာရင်းမှာလည်း သုံးနိုင်တယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 55-60
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: ပထမမေးခွန်းရဲ့ အဖြေတွေကို အစုတစ်ခုထဲ အရင်ထည့်တယ်။ ဒုတိယမေးခွန်းက အဲဒီအစုထဲ ပါတဲ့အမှတ်နဲ့ပဲ တွဲပြတယ်။ SPARQL အင်ဂျင် မသုံးဘဲ တွဲပုံကို စမ်းတာပါ။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 55-60
         url: https://dataintensive.net/
@@ -372,27 +467,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: ပထမမေးခွန်းရဲ့ အဖြေတွေကို အစုတစ်ခုထဲ အရင်ထည့်တယ်။ ဒုတိယမေးခွန်းက အဲဒီအစုထဲ ပါတဲ့အမှတ်နဲ့ပဲ တွဲပြတယ်။ SPARQL အင်ဂျင် မသုံးဘဲ တွဲပုံကို စမ်းတာပါ။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 55-60
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -479,15 +553,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: သင်ပုန်းပေါ်က အဆင့်တွေကို တစ်ခေါက် ပြန်လိုက်ကြည့်ပါ။ သုံးပိုင်းတွဲရဲ့ နောက်ဆုံးအချက်ဟာ တန်ဖိုးလား နောက်ဆက်လိုက်ရမယ့် အရာလား စစ်ပါ။
@@ -495,10 +560,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 55-60
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

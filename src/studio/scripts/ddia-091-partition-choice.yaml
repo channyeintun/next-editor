@@ -250,11 +250,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 451
-      - 455
+      - 357
+      - 360
 build:
   voiceProfile: pocket-alba-v1
   seed: 73091
@@ -314,6 +314,66 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 335 · Figure 9-7
+    narration: ပုံမှာ ဒေတာစင်တာနှစ်ခုကြားက မိတ္တူကူးလမ်းကိုပဲ ဖြတ်ထားတယ်။ ကိုယ့်ဘက်က အသုံးပြုသူနဲ့ ကိုယ့်ဘက်က ဝန်ဆောင်မှုကြားတော့ ဆက်သွယ်လို့ ရနေသေးတယ်။ အဝေးမှာ ရေးလိုက်တာ မသိရတဲ့ ဘက်က ဘယ်လိုဖြေမလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 335 · Figure 9-7
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 2.35
+        y: 0.879
+  - id: read-2
+    chapter: p. 336 · The CAP theorem
+    narration: ခေါင်းဆောင် မရှိတဲ့ဘက်ကို အရင်ကြည့်ပါ။ ဖောက်သည်က ခေါင်းဆောင်ဆီ တိုက်ရိုက်ပြောင်းသွားလို့ရရင် အလုပ်ဆက်လုပ်နိုင်တယ်။ လမ်းအားလုံး ပြတ်သွားရင်တော့ ဟောင်းနေနိုင်တဲ့ အဖြေ ပေးမလား၊ ပြန်ချိတ်လို့ရတဲ့အထိ စောင့်မလား ရွေးရတော့မယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 336 · The CAP theorem
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0.79
+  - id: read-3
+    chapter: p. 337 · The Unhelpful CAP Theorem
+    narration: ဘောင်ထဲမှာ သုံးခုထဲက နှစ်ခုရွေးဆိုတဲ့ မှတ်နည်း ဘာလို့ လွဲစေသလဲ ဖတ်ပါ။ လမ်းပြတ်နေတဲ့ အခါမှ အဖြေပေးနိုင်မှုနဲ့ အားလုံး တစ်သံတည်းဖြစ်မှု ဘယ်ဟာ ဆက်ထိန်းမလဲ မေးတာပါ။ ဒီမှာ သုံးတဲ့ ရနိုင်မှုကို လစဉ် ဝန်ဆောင်မှုပေးနိုင်ချိန် ရာခိုင်နှုန်းနဲ့ မရောပါနဲ့။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 337 · The Unhelpful CAP Theorem
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0.421
+  - id: read-4
+    chapter: p. 338 · Linearizability and network delays
+    narration: စက်တစ်လုံးထဲက CPU အများကို ဥပမာပေးတဲ့ စာပိုဒ်ကို ဖတ်ပါ။ ကိုယ့်အနီးက မှတ်ဉာဏ်ထဲမှာ ပြောင်းလဲမှု ခဏနေပြီးမှ တခြားဘက်က သိနိုင်တယ်။ လမ်းမပြတ်ချိန်မှာပါ အမြန်နှုန်းအတွက် စောင့်ချိန်ကို လျှော့ရင်း ဘာကတိ လျှော့ပေးလိုက်သလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 338 · Linearizability and network delays
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.68
+        y: 0.064
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: ကွန်ရက်ပြတ်တာကို partition လို့ခေါ်တယ်။ ဒါက ဖြစ်မလာဖို့ ရွေးချယ်လို့ရတဲ့ လုပ်ဆောင်ချက်တစ်ခု မဟုတ်ဘူး။ [[mark:next]] မူတစ်ခုတည်းလို နောက်ဆုံးအဖြေ မှန်ဖို့ဆို ရေးခွင့်ရှိတဲ့ဘက်ကို မရောက်တဲ့အချိန် စောင့်မယ်။ မဖြေနိုင်ကြောင်း ပြန်တာက ခုံအဖြေရတာနဲ့ မတူဘူး။ [[mark:last]] လုပ်နေတဲ့ စက်တိုင်းဆီ ရောက်လာတဲ့ တောင်းဆိုချက်တိုင်း နောက်ဆုံး အဖြေရစေချင်ရင် ကိုယ့်ဆီရှိတာ ဖြေရမယ်။ အဟောင်း ဖြစ်နိုင်တယ်။
@@ -321,8 +381,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 335-338
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -362,8 +422,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: အဖြေ ခ က ဘာလို့ ကိုက်သလဲ ပြန်စစ်ရအောင်။ ရောင်းပြီးတာနဲ့ မရောင်းရသေးတာ ပြင်ဦးလွင်ဘက်မှာ တစ်ပုံတည်းပါ။ အဖြေတစ်ခုခု မဖြစ်မနေ ပေးရင် တစ်ဖက်မှာ မှားမယ်။ မှန်မှဖြေဖို့ စောင့်ရင် လိုင်းမဆက်မချင်း မဖြေနိုင်ဘူး။ [[mark:notes]] ကက်ပ် သီအိုရီက ကွန်ရက်ကွဲချိန်မှာ ဒီကတိနှစ်ခု တပြိုင်နက် မပေးနိုင်တာကို ပြောတယ်။ ပုံမှန်အချိန်မှာ နှစ်ခုလုံး ဖြစ်နိုင်တယ်။ ဒီထဲက အဖြေရခြင်းဟာ တစ်လမှာ ဘယ်နှရာခိုင်နှုန်း ဝန်ဆောင်မှုရသလဲဆိုတာနဲ့ ကွာတယ်။ ကွန်ရက် မပြတ်လည်း အချိန်ဘယ်လောက် ကြာမယ်မှန်း မသေချာရင် ညှိရတဲ့ စောင့်ချိန် ကုန်တယ်။ စက်တစ်လုံးထဲမှာတောင် အမြန်သိမ်းနေရာ အသီးသီး ပြန်ညှိတာ နောက်ကျနိုင်သလိုပါပဲ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 335-338
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: တကယ်ရောင်းပြီးကြောင်း မှတ်ထားတဲ့ ခေါင်းဆောင်နဲ့ မိတ္တူဟောင်းရဲ့ အဖြေကို ခွဲထားတယ်။ လိုင်းပြတ်နေချိန် မိတ္တူဘက်က ဘာလုပ်လို့ရသလဲ ရွေးစရာတွေကို ထုတ်ပြမယ်။ စောင့်တယ်ဆိုတဲ့ စာလုံးကို ခုံအဖြေအဖြစ် မရေတွက်ပါနဲ့။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 335-338
         url: https://dataintensive.net/
@@ -373,27 +440,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: တကယ်ရောင်းပြီးကြောင်း မှတ်ထားတဲ့ ခေါင်းဆောင်နဲ့ မိတ္တူဟောင်းရဲ့ အဖြေကို ခွဲထားတယ်။ လိုင်းပြတ်နေချိန် မိတ္တူဘက်က ဘာလုပ်လို့ရသလဲ ရွေးစရာတွေကို ထုတ်ပြမယ်။ စောင့်တယ်ဆိုတဲ့ စာလုံးကို ခုံအဖြေအဖြစ် မရေတွက်ပါနဲ့။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 335-338
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -480,15 +526,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အစက မေးခွန်းကို နောက်တစ်ခါ ကြုံရင် ဒီလိုစဉ်းစားပါ။ ကွန်ရက်ကွဲချိန် ဘယ်အလုပ်က စောင့်ရမလဲ၊ ဘယ်အလုပ်က မူဟောင်းနဲ့ ရမလဲ ရွေးပါ။
@@ -496,10 +533,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 335-338
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

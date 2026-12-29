@@ -249,11 +249,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 231
-      - 235
+      - 186
+      - 189
 build:
   voiceProfile: pocket-alba-v1
   seed: 73047
@@ -315,6 +315,66 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 164 · Monotonic Reads
+    narration: အောက်ဆုံးက ကိစ္စမှာ အခု စာဖတ်သူကို သတိထားပါ။ တခြားသူရဲ့ မှတ်ချက်ကို နှစ်ခါမေးတာပါ။ ဖတ်တိုင်း ကျပန်းစက်ရွေးရင် ဒုတိယအကြိမ်ကျမှ နောက်ကျတဲ့စက်ဆီ ရောက်သွားနိုင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 164 · Monotonic Reads
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 1
+  - id: read-2
+    chapter: p. 165 · Figure 5-4
+    narration: ပုံအောက်ဆုံးလိုင်းက ဖတ်သူ လွှတ်လိုက်တဲ့ မြားနှစ်စင်းကို ကြည့်ပါ။ ပထမက နောက်လိုက်တစ်ဆီတက်ပြီး အဖြေတစ်ခုရတယ်။ နောက်တစ်ခါ နောက်လိုက်နှစ်ဆီ သွားတော့ မရတော့ဘူး။ ဘယ်သူမှ မဖျက်ဘဲ ပျောက်သွားသလို မြင်ရတာပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 165 · Figure 5-4
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 2.35
+        y: 0.128
+  - id: read-3
+    chapter: p. 166 · Figure 5-5
+    narration: အောက်ဆုံး Observer ဆီ ရောက်တဲ့ မြားနှစ်စင်းကို ညာကနေ ဘယ်ပြန်လိုက်ကြည့်ပါ။ ပထမအပိုင်းက မေးခွန်းက လမ်းကြာလို့ နောက်ကျပြီး ဒုတိယအပိုင်းက ဆယ်စက္ကန့်ဆိုတဲ့ အဖြေ အရင်ရောက်တယ်။ ဖြေသူက မေးခွန်းကို အရင်မြင်ပြီးသား ဖြစ်နေတာကိုလည်း ပုံမှာ စစ်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 166 · Figure 5-5
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 2.23
+        y: 0.59
+  - id: read-4
+    chapter: p. 167 · Solutions for Replication Lag
+    narration: အပေါ်ဆုံးစာပိုဒ်မှာ အကြောင်းအကျိုး ဆက်နေတဲ့ စာတွေကို တစ်ပိုင်းတည်းထားဖို့ အကြံပေးတယ်။ မဖြစ်နိုင်ရင် ဘယ်စာကို မြင်ပြီးမှ ရေးခဲ့တာလဲ မှတ်ရမယ်။ ခေါင်းစဉ်အောက်မှာတော့ နောက်ကျချိန် နာရီချီသွားတဲ့အခါ ကိုယ့်လုပ်ငန်း လက်ခံနိုင်သေးလား မေးထားတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 167 · Solutions for Replication Lag
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.68
+        y: 0.201
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: တစ်ခါဖွင့်တုန်းက တစ်ဆယ့်နှစ်အထိ မြင်ပြီး နောက်တစ်ခါ ကိုးအထိပဲ မြင်ရင် နောက်ပြန်ဆုတ်သွားတယ်။ ဒါကို တားတာက monotonic reads ပါ။ [[mark:next]] မေးခွန်းကို ပထမအပိုင်းမှာ သိမ်းတယ်။ ဒီအပိုင်းရဲ့ မိတ္တူဆီ မေးခွန်း မရောက်သေးဘူး။ [[mark:last]] အဖြေက ဒုတိယအပိုင်းမှာ ရှိပြီး အရင်ရောက်တယ်။ အဖြေပြမယ့်အချိန် မေးခွန်း ရောက်ပြီးမပြီး စစ်မှ အစီအစဉ် မှန်မယ်။
@@ -322,8 +382,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 164-167
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -363,8 +423,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ဒီတော့ အဖြေ က ပါ။ အကြောင်းကို အရင်မြင်ဖို့ လိုတယ်။ မေးခွန်းကို ဖတ်ပြီးမှ ဖြေခဲ့တာမို့ အဖြေကို မြင်ရတဲ့သူက မေးခွန်းကိုပါ မြင်ထားရမယ်။ ဒါက consistent prefix ဖတ်ခြင်းပါ။ [[mark:notes]] တစ်ယောက်တည်းရဲ့ ဖတ်ချက်တွေ နောက်ပြန်မဆုတ်အောင် အမြဲရှေ့တိုးနေတဲ့ မိတ္တူတစ်ခုတည်းကို ပို့နိုင်တယ်။ အဲဒီစက်ပျက်လို့ ပြောင်းရင် နောက်ဆုံးမြင်တဲ့ နေရာနဲ့ တိုက်ရမယ်။ ဒီနည်းက အပိုင်းနှစ်ခုကြား မေးခွန်းနဲ့ အဖြေကို အလိုလို မစီပေးဘူး။ စကားဝိုင်းတစ်ခုလုံးကို အပိုင်းတစ်ခုထဲ ထည့်ပြီး အစဉ်လိုက် ကူးပါ။ ခွဲရမယ်ဆို ဘာကိုဖတ်ပြီးမှ ရေးခဲ့တာလဲ မှတ်ထားပါ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 164-167
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: မြင်ပြီးတဲ့ အမှတ်စာရင်းကို အငယ်ကနေ အကြီးပြန်စီရင် မူလအစဉ် ပျက်မပျက်နဲ့ နောက်ဆုတ်တာကို ဖမ်းမယ်။ မေးခွန်းနဲ့ အဖြေအတွက်တော့ တစ်ခုစီ ရောက်မရောက်ပဲ မှတ်ထားတယ်။ အဖြေရောက်မှ မေးခွန်းပါရှိရမယ့် စစ်ချက်ကို သီးခြားကြည့်ပါ။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 164-167
         url: https://dataintensive.net/
@@ -374,27 +441,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: မြင်ပြီးတဲ့ အမှတ်စာရင်းကို အငယ်ကနေ အကြီးပြန်စီရင် မူလအစဉ် ပျက်မပျက်နဲ့ နောက်ဆုတ်တာကို ဖမ်းမယ်။ မေးခွန်းနဲ့ အဖြေအတွက်တော့ တစ်ခုစီ ရောက်မရောက်ပဲ မှတ်ထားတယ်။ အဖြေရောက်မှ မေးခွန်းပါရှိရမယ့် စစ်ချက်ကို သီးခြားကြည့်ပါ။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 164-167
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -493,15 +539,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: သင်ပုန်းပေါ်က အဆင့်တွေကို တစ်ခေါက် ပြန်လိုက်ကြည့်ပါ။ ဖတ်ချက်အချင်းချင်းနဲ့ အကြောင်းအကျိုး အစဉ်ကို သီးခြားစစ်ပါ။
@@ -509,10 +546,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 164-167
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

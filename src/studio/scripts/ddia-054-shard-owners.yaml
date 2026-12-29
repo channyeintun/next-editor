@@ -250,11 +250,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 266
-      - 270
+      - 220
+      - 223
 build:
   voiceProfile: pocket-alba-v1
   seed: 73054
@@ -278,7 +278,7 @@ scenes:
     chapter: မှတ်တမ်းတစ်ခုက ဘယ်အပိုင်းပိုင်လဲ
     narration: ခရီးစဉ် တစ်ရာကို နှစ်ပိုင်းခွဲပြီး တစ်ပိုင်းစီအတွက် နောက်လိုက်တစ်လုံးစီ ထားတယ်။ [[mark:choice]]  ခရီးစဉ် ခုနစ်ဟာ ဘယ်နှပိုင်းရဲ့ အဓိကစာရင်းထဲမှာ ပါမလဲ။ [[mark:think]] တစ်ဖက်ကို ရွေးပြီး ကျန်တစ်ဖက် ဘာကြောင့် မကိုက်သလဲ စဉ်းစားကြည့်ပါ။ [[mark:clue]] စာရင်းပိုင်ရှင်နဲ့ သူ့စာရင်းကို မိတ္တူဆွဲထားတဲ့ နေရာကို ခွဲစဉ်းစားပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 199-201
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 198-201
         url: https://dataintensive.net/
     actions:
       - id: show-opening
@@ -314,15 +314,75 @@ scenes:
         target:
           x: 0.49
           y: 0.82
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
-    narration: တစ်ကနေ ငါးဆယ်အထိကို အေပိုင်း၊ ကျန်တာကို ဘီပိုင်းလို့ သတ်မှတ်မယ်။ ခရီးအမှတ်နဲ့ မေးရင် ဘယ်အပိုင်း သွားရမလဲ ချက်ချင်း သိတယ်။ [[mark:next]] အေပိုင်းအတွက် အိတ်စ်က ခေါင်းဆောင်၊ ဝိုင်က နောက်လိုက်။ ခုနစ်ရဲ့ ခုံပြင်ချင်ရင် အိတ်စ်ဆီ ပို့မယ်။ [[mark:last]] ဘီပိုင်းမှာတော့ ဝိုင်က ခေါင်းဆောင် ဖြစ်လာတယ်။ စက်တစ်လုံးတည်းပေမဲ့ အပိုင်းပေါ်လိုက်ပြီး တာဝန်ကွဲတယ်။
+  - id: read-1
+    chapter: p. 198 · Chapter 6 map
+    narration: ကျွန်းဝိုင်းပေါ်က Hash Partitioning နဲ့ Key Range Partitioning ကို ရှာပြီး Request Routing မီးပြတိုက်ဆီ လိုက်ကြည့်ပါ။ ပစ္စည်းနံပါတ်ကို အပိုင်းလိုက်ခွဲထားရင် နံပါတ်စဉ်တစ်ခုကနေ နောက်တစ်ခုအထိ ဘယ်စက်တွေမှာ ရှာရမလဲ ခန့်မှန်းနိုင်တယ်။ နံပါတ်ကို အရင် hash လုပ်ထားရင်ရော ဒီလို ရွေးလို့ရသေးလား။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 199-201
+      - title: DDIA · 2017 · Ch. 6 · p. 198 · Chapter 6 map
         url: https://dataintensive.net/
     actions:
       - id: hide-choice
         type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+        y: 0.5
+  - id: read-2
+    chapter: p. 199 · Terminological confusion
+    narration: အပေါ်က အကွက်မှာ shard၊ region၊ tablet ဆိုတဲ့ အမည်ကွဲတွေကို ကြည့်ပါ။ အောက်က စာပိုဒ်အရ မှတ်တမ်းတစ်ကြောင်းကို အပိုင်းတစ်ခုကပဲ ပိုင်မယ်။ အောက်ခြေမှတ်စုအရ ဒီလို ရည်ရွယ်ပြီး ခွဲထားတာနဲ့ ကွန်ရက်ပြတ်လို့ ကွဲနေတာကို ခွဲမှတ်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 6 · p. 199 · Terminological confusion
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0.864
+  - id: read-3
+    chapter: p. 200 · Partitioning and Replication
+    narration: အောက်ပိုင်းမှာ မှတ်တမ်းတစ်ခုကို အပိုင်းတစ်ခုတည်းက ပိုင်ပေမဲ့ စက်အများဆီ သိမ်းနိုင်ကြောင်း ရှင်းထားတယ်။ စက်တစ်လုံးကို နာမည်တပ်တဲ့အခါ ခေါင်းဆောင်လား နောက်လိုက်လားလို့ မေးရုံနဲ့ မပြီးဘူး။ ဘယ်အပိုင်းအတွက်လဲပါ မေးရမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 6 · p. 200 · Partitioning and Replication
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0.673
+  - id: read-4
+    chapter: p. 201 · Figure 6-1
+    narration: ညာအောက်က လူပုံကနေ အပိုင်းလေးရဲ့ ခေါင်းဆောင်ဆီ လိုက်ပါ။ စက်လေးက အဲဒီပြင်ချက်ကို စက်နှစ်နဲ့ စက်သုံးဆီ ကူးတယ်။ စက်လေးရဲ့ ဘယ်ဘက်အကွက်နှစ်ခုကို ပြန်ကြည့်ရင် အပိုင်းတစ်နဲ့ သုံးအတွက် သူကိုယ်တိုင် နောက်လိုက်ဖြစ်နေတာ တွေ့ရမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 6 · p. 201 · Figure 6-1
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 2.35
+        y: 0.05
+  - id: trace
+    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
+    narration: တစ်ကနေ ငါးဆယ်အထိကို အေပိုင်း၊ ကျန်တာကို ဘီပိုင်းလို့ သတ်မှတ်မယ်။ ခရီးအမှတ်နဲ့ မေးရင် ဘယ်အပိုင်း သွားရမလဲ ချက်ချင်း သိတယ်။ [[mark:next]] အေပိုင်းအတွက် အိတ်စ်က ခေါင်းဆောင်၊ ဝိုင်က နောက်လိုက်။ ခုနစ်ရဲ့ ခုံပြင်ချင်ရင် အိတ်စ်ဆီ ပို့မယ်။ [[mark:last]] ဘီပိုင်းမှာတော့ ဝိုင်က ခေါင်းဆောင် ဖြစ်လာတယ်။ စက်တစ်လုံးတည်းပေမဲ့ အပိုင်းပေါ်လိုက်ပြီး တာဝန်ကွဲတယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 198-201
+        url: https://dataintensive.net/
+    actions:
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -362,10 +422,17 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ရွေးစရာထဲက အဖြေ က ကို ကြည့်ပါ။ ခရီးစဉ် ခုနစ်က တစ်ပိုင်းတည်းရဲ့ မှတ်တမ်းပါ။ အဲဒီအပိုင်းကို နှစ်စက်မှာ သိမ်းထားလို့ နေရာနှစ်ခုမှာ မြင်ရတယ်။ ပိုင်တဲ့အပိုင်းက နှစ်ခု ဖြစ်မသွားဘူး။ [[mark:notes]] ဒီလို ခွဲသိမ်းတာကို sharding လို့လည်း ခေါ်တယ်။ ကွန်ရက်ပြတ်လို့ စက်တွေ အဆက်အသွယ် မလုပ်နိုင်တာနဲ့ ခွဲမှတ်ပါ။ အပိုင်းတစ်ခုဟာ ကိုယ်ပိုင်ဒေတာဘေ့စ် အသေးစားလို လုပ်လို့ရတယ်။ ဒါပေမဲ့ ဒီဥပမာမှာ မိတ္တူပါ ထားတဲ့အတွက် စက်တိုင်းမှာ တစ်ရာလုံး ဆံ့ရတုန်းပဲ။ တကယ်ဆံ့ဖို့ စက်တိုးပြီး အပိုင်းတွေ ဖြန့်ထားရမယ်။ အပိုင်းတိုင်း အရေအတွက် ညီလည်း လူမေးတဲ့အကြိမ် မညီရင် တစ်စက်တည်း အလုပ်ပိနိုင်တယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 199-201
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 198-201
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: ခရီးစဉ်အမှတ်ကို နယ်နိမိတ်နဲ့ နှိုင်းပြီး ထွက်လာတဲ့ အပိုင်းနာမည်ကို သုံးကာ စက်နှစ်လုံး ပြန်ရှာမယ်။ ပထမအလုံးက ခေါင်းဆောင်၊ ဒုတိယက မိတ္တူစက်လို့ နေရာသတ်မှတ်ထားတယ်။ လမ်းကြောင်း ရွေးနေတုန်း ပိုင်ရှင်မပြောင်းဘူးလို့ ယူထားတယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 198-201
         url: https://dataintensive.net/
     actions:
       - id: hide-board
@@ -373,27 +440,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: ခရီးစဉ်အမှတ်ကို နယ်နိမိတ်နဲ့ နှိုင်းပြီး ထွက်လာတဲ့ အပိုင်းနာမည်ကို သုံးကာ စက်နှစ်လုံး ပြန်ရှာမယ်။ ပထမအလုံးက ခေါင်းဆောင်၊ ဒုတိယက မိတ္တူစက်လို့ နေရာသတ်မှတ်ထားတယ်။ လမ်းကြောင်း ရွေးနေတုန်း ပိုင်ရှင်မပြောင်းဘူးလို့ ယူထားတယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 199-201
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -426,7 +472,7 @@ scenes:
     chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
     narration: ခရီးစဉ်ကို ငါးဆယ့်တစ် ပြောင်းပါ။ ပြင်ရမယ့်စက် ဘယ်လို ပြောင်းမလဲ။ [[mark:change]] ခဏရပ်ပြီး အရင် ကိုယ်တိုင် ပြင်ကြည့်ပါ။ [[mark:insert]] ပြင်ထားတဲ့ စာကြောင်းကို မူလနဲ့ ယှဉ်ကြည့်ပါ။ ပြန်မပြေးခင် အဖြေက ဘယ်လိုပြောင်းမလဲ ခန့်မှန်းကြည့်ပါ။ [[mark:rerun]] နောက်တစ်ခါ ပြန်တွက်ကြည့်ရအောင်။ [[mark:compare]] ခုနစ်ဆို အေကို အိတ်စ်က တာဝန်ယူတယ်။ ငါးဆယ့်တစ်ဆို ဘီကို ဝိုင်က တာဝန်ယူတယ်။ မိတ္တူထားတဲ့ဘက်ပါ ပြောင်းတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 199-201
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 198-201
         url: https://dataintensive.net/
     actions:
       - id: highlight
@@ -465,7 +511,7 @@ scenes:
     chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
     narration: အိတ်စ် ပျက်သွားရင် ဝိုင်မှာ ဘာကျန်ပြီး ဘာလုပ်ဖို့လိုသေးလဲ။ [[mark:pause]] ဒီမှာ ခဏရပ်ပြီး ကိုယ့်ဘာသာ ဖြေကြည့်ပါဦး။ [[mark:solution]] နှစ်ပိုင်းလုံး ရှိနိုင်တယ်။ အေ နောက်ဆုံးအထိ ရမရ စစ်ပြီး ခေါင်းဆောင်ပြောင်းမှ အဲဒီအပိုင်းကို ဆက်ရေးနိုင်မယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 199-201
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 198-201
         url: https://dataintensive.net/
     actions:
       - id: show-task
@@ -480,26 +526,13 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အဆင့်သုံးခုကို ပြန်ကြည့်ရင်း ဒီအချက်ကို မှတ်ထားပါ။ အရင် အပိုင်းရှာ၊ ပြီးမှ အဲဒီအပိုင်းရဲ့ စက်ကို ရှာပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 199-201
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 198-201
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

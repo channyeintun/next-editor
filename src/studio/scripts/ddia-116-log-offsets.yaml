@@ -251,11 +251,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 576
-      - 580
+      - 468
+      - 473
 build:
   voiceProfile: pocket-alba-v1
   seed: 73116
@@ -318,6 +318,94 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 446 · Partitioned Logs
+    narration: အောက်ဆုံးခေါင်းစဉ်မှာ ကွန်ရက်ပေါ် ပို့ပြီးတာနဲ့ စာအဟောင်း ချန်ထားလေ့မရှိပုံကို ဖော်ပြထားတယ်။ ဓာတ်ပြားပေါ် ရေးတဲ့ ကြားခံဖြစ်ရင်တောင် လက်ခံပြီးကြောင်း ရပြီးမှ ဖျက်လိုက်ရင် ဖတ်သူအသစ်က မနေ့ကစာ ဘယ်လိုပြန်ဖတ်မလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 446 · Partitioned Logs
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 1
+  - id: read-2
+    chapter: p. 447 · Using logs for message storage
+    narration: အလယ်က tail နမူနာလို ဖိုင်အဆုံး ရောက်ရင် နောက်ထပ်စာ စောင့်တယ်။ အောက်ဆုံးမှာ တစ်ပိုင်းစီအတွက် ကြီးသွားတဲ့ နံပါတ်ကို offset လို့ ခေါ်တယ်။ အပိုင်းမတူတဲ့ နံပါတ်နှစ်ခုကို တိုက်ရိုက်နှိုင်းပြီး ဘယ်စာအရင်လဲ မပြောနိုင်ဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 447 · Using logs for message storage
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0.72
+  - id: read-3
+    chapter: p. 448 · Figure 11-3
+    narration: ပုံထဲက Topic B ကို ကြည့်ပါ။ ဖတ်သူအပေါ်တစ်ယောက်က အပိုင်းသုညနဲ့ တစ်အတွက် လေးနဲ့ငါးကို သီးခြားမှတ်တယ်။ အောက်တစ်ယောက်က အပိုင်းနှစ်အတွက် ကိုးကို မှတ်တယ်။ အလုပ်ကို စာတစ်စောင်စီထက် အပိုင်းလိုက် ခွဲထားတာပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 448 · Figure 11-3
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 2.35
+        y: 0.055
+  - id: read-4
+    chapter: p. 449 · Consumer offsets
+    narration: အောက်ဆုံးက ဖတ်သူတစ်ယောက် ပျက်သွားတဲ့ ဥပမာမှာ နောက်လူက သိမ်းထားတဲ့ နေရာကနေ ဆက်တယ်။ အရင်လူ တကယ်လုပ်ပြီးတဲ့ နေရာက ဒီထက်ရှေ့ရောက်နေရင် ကြားထဲက စာတွေကို ထပ်လုပ်မိမယ်။ အပိုင်းတစ်ခုအတွင်း အစဉ်လိုက်ဖတ်တာကို အခြေခံထားတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 449 · Consumer offsets
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.68
+        y: 0.438
+  - id: read-5
+    chapter: p. 450 · Disk space usage
+    narration: အလယ်က ဓာတ်ပြား နေရာ ခြောက် TB နဲ့ တစ်စက္ကန့်ကို တစ်ရာ့ငါးဆယ် MB ဆိုတဲ့ ဥပမာကို ကြည့်ပါ။ အဲဒီနှုန်းအပြည့် ရေးနေရင် ဆယ့်တစ်နာရီလောက်နဲ့ ပြည့်မယ်။ ဖတ်သူ ဘယ်လောက် နောက်ကျနေပြီလဲ ဖိုင်ဟောင်း မဖျက်ခင် တိုင်းရမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 450 · Disk space usage
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.68
+        y: 0
+  - id: read-6
+    chapter: p. 451 · Replaying old messages
+    narration: ဒီမှာ မနေ့က ဖတ်လက်စနေရာကနေ ဖတ်သူမိတ္တူတစ်ခုနဲ့ ပြန်စပြီး အဖြေကို သပ်သပ်ထုတ်ခိုင်းတယ်။ မူရင်းမှတ်တမ်းကို ဖတ်တာနဲ့ မဖျက်တဲ့အတွက် နည်းသစ်နဲ့ အဟောင်းကို အဝင်တူတူပေါ်မှာ စမ်းနှိုင်းနိုင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 451 · Replaying old messages
+        url: https://dataintensive.net/
+    actions:
+      - id: book-6
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1.68
+        y: 0.299
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: ကာဖ်ကာလို စနစ်မှာ အပိုင်းတစ်ခုအတွင်း နံပါတ်က ကြီးသွားတယ်။ တခြားအပိုင်းက ဆယ်နဲ့ ဒီအပိုင်းက ဆယ့်သုံးကို ကြည့်ရုံနဲ့ ဘယ်ဟာအရင်လဲ မသိနိုင်ဘူး။ [[mark:next]] အုပ်စုတစ်ခုမှာ အပိုင်းတစ်ခုကို ဖတ်သူတစ်ယောက်စီ တာဝန်ယူတယ်ဆိုပါစို့။ ဒီလူရပ်သွားရင် နောက်တစ်ယောက်က သိမ်းထားတဲ့ ဆယ့်တစ်မှာ ပြန်စမယ်။ [[mark:last]] ဆယ့်တစ်ကို ထပ်လုပ်မိနိုင်တယ်။ တစ်ဖက်မှာလည်း ကုဒ်ပြင်ပြီး သီးခြားအုပ်စုနဲ့ နာရီအနည်းငယ် နောက်ပြန်ဖတ်၊ ရလဒ်ကို သပ်သပ်ထုတ်ပြီး နှိုင်းလို့ရတယ်။
@@ -325,8 +413,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 446-451
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -366,8 +454,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ဒီတော့ အဖြေ က ပါ။ အဆုံးမှာပဲ ထပ်ရေးတဲ့ log ကို ဖတ်ပြီးလည်း စာတွေ ကျန်နေတယ်။ ဘယ်က ပြန်စမလဲဆိုတာ သိမ်းထားတဲ့ offset က ဆုံးဖြတ်တယ်။ ဒီမှာ နောက်ဖတ်ရမယ့် နေရာကို သိမ်းတဲ့နည်း သုံးထားတယ်။ [[mark:notes]] တစ်အုပ်စုက အစဉ်လိုက် ဖတ်တယ်ဆိုရင် အပိုင်းအရေအတွက်ထက် ဖတ်သူပိုတိုးလည်း မထူးဘူး။ ကြာတဲ့စာက အဲဒီအပိုင်းရဲ့ နောက်စာတွေကို ပိတ်ထားမယ်။ သိမ်းနိုင်တဲ့ အချိန်နဲ့ နေရာ ကန့်သတ်ထားရင် မှတ်တမ်းဟောင်းတွေ အပိုင်းလိုက် ဖျက်ရတယ်။ ဖတ်လက်စနေရာ ဖျက်ခံရတဲ့အထိ နောက်ကျမသွားခင် သတိပေးဖို့ ကျန်တဲ့စာရေနဲ့ စောင့်နေရတဲ့အချိန်ကို တိုင်းပါ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 446-451
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: လုပ်ပြီးသား နံပါတ်တွေကို အစုတစ်ခုထဲ ထည့်ထားတာက ကိုယ်တိုင်အဖြေတိုက်ဖို့ပါ။ ပြန်ဖတ်သူက သိမ်းထားတဲ့ နေရာပဲ ကြည့်ပြီး အဲဒီနေရာက စဖတ်မယ်။ တစ်ပိုင်းတည်းမှာ နံပါတ်ကြီးသွားတဲ့ အစဉ်အတိုင်း စမ်းထားတယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 446-451
         url: https://dataintensive.net/
@@ -377,27 +472,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: လုပ်ပြီးသား နံပါတ်တွေကို အစုတစ်ခုထဲ ထည့်ထားတာက ကိုယ်တိုင်အဖြေတိုက်ဖို့ပါ။ ပြန်ဖတ်သူက သိမ်းထားတဲ့ နေရာပဲ ကြည့်ပြီး အဲဒီနေရာက စဖတ်မယ်။ တစ်ပိုင်းတည်းမှာ နံပါတ်ကြီးသွားတဲ့ အစဉ်အတိုင်း စမ်းထားတယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 446-451
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -499,15 +573,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: သင်ပုန်းပေါ်က အဆင့်တွေကို တစ်ခေါက် ပြန်လိုက်ကြည့်ပါ။ ဘယ်က ပြန်ဖတ်ရမလဲ၊ အဲဒီနေရာ ရှိသေးလား နှစ်ခုလုံး စစ်ပါ။
@@ -515,10 +580,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 446-451
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

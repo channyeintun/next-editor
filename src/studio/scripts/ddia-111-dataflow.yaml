@@ -253,11 +253,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 551
-      - 555
+      - 441
+      - 445
 build:
   voiceProfile: pocket-alba-v1
   seed: 73111
@@ -321,6 +321,80 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 419 · Materialization of Intermediate State
+    narration: အောက်ဆုံး ဥပမာမှာ ပထမအလုပ်ရဲ့ အထွက်ဖိုင်တွဲကို ဒုတိယအလုပ်အတွက် အဝင် သတ်မှတ်တယ်။ အဖွဲ့အများ ပြန်သုံးမယ်ဆို အဲဒီလို သီးခြားသိမ်းတာ တန်တယ်။ တစ်ခါတည်း လက်ဆင့်ကမ်းဖို့ဆိုရင်ရောလို့ ဆက်စဉ်းစားပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 10 · p. 419 · Materialization of Intermediate State
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 1
+  - id: read-2
+    chapter: p. 420 · straggler
+    narration: ကြားအဖြေ သိမ်းရတဲ့ အားနည်းချက် သုံးချက်ထဲက ပထမတစ်ချက်ကို ကြည့်ပါ။ ရှေ့အဆင့်မှာ တစ်စက်တည်း နောက်ကျနေလည်း နောက်အလုပ် မစနိုင်သေးဘူး။ နောက်ဆုံးအချက်မှာ ခဏသုံးမယ့် ဖိုင်ကိုတောင် စက်အများမှာ ပွားရတာ ထည့်တွက်ထားတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 10 · p. 420 · straggler
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.72
+        y: 0.835
+  - id: read-3
+    chapter: p. 421 · Dataflow engines
+    narration: အလယ်က ဆက်နည်းသုံးမျိုးကို နှိုင်းပါ။ သော့အလိုက် စီပို့နိုင်တယ်၊ အပိုင်းပဲ ခွဲပြီး မစီဘဲလည်း ပို့နိုင်တယ်၊ အားလုံးဆီ မိတ္တူပို့နိုင်တယ်။ hash ဇယားဆောက်မယ့် အလုပ်အတွက် ဘာကြောင့် ဒုတိယနည်းနဲ့ လုံလောက်သလဲ ပြန်စဉ်းစားပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 10 · p. 421 · Dataflow engines
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0
+  - id: read-4
+    chapter: p. 422 · Fault tolerance
+    narration: အောက်ဆုံးက Spark နဲ့ Flink ကို ယှဉ်ပါ။ Spark ရဲ့ RDD မှာ ဘယ်အပိုင်းကို ဘာနည်းနဲ့ တွက်ခဲ့လဲ လမ်းကြောင်းကျန်တယ်။ Flink ဥပမာမှာ တွက်လက်စ အခြေအနေကို သိမ်းထားလို့ အဲဒီမှတ်တိုင်က ပြန်ဆက်နိုင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 10 · p. 422 · Fault tolerance
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.68
+        y: 0.946
+  - id: read-5
+    chapter: p. 423 · deterministic
+    narration: အပေါ်မှာ ကျပန်းကိန်းနဲ့ စက်နာရီကြောင့် ပြန်တွက်တဲ့အဖြေ ပြောင်းနိုင်တာ ကြည့်ပါ။ အောက်မှာတော့ အရင်ဆုံးထုတ်ရမယ့် အသေးဆုံးကိန်းက နောက်ဆုံးမှ ရောက်လာနိုင်တဲ့ ဥပမာပါ။ လက်ဆင့်ကမ်းတာ မြန်ပေမယ့် စီရမယ့်နေရာမှာ အကုန်စောင့်ရတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 10 · p. 423 · deterministic
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.72
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: အပေါင်းဆို ဝယ်တာ၊ အနုတ်ဆို ပြန်အမ်းတာလို့ မှတ်မယ်။ သုံးကို ပထမဆုံး ဖတ်ပြီး နောက်အဆင့်ဆီ တန်းပို့တယ်။ ပိုက်နဲ့ ဆက်သလို ဆက်တွက်တာပါ။ [[mark:next]] အနုတ်တစ်ကို ဖယ်ပြီး နှစ်ကို ပို့တယ်။ ဒါပေမယ့် အနည်းဆုံးက စီပြီးထုတ်ခိုင်းရင် နှစ်က ရှေ့ရောက်ရမယ်။ နောက်ဆုံးကိန်း မဖတ်ရသေးဘဲ အငယ်ဆုံးကို အတည်မပြုနိုင်ဘူး။ [[mark:last]] အဖြေ ပျောက်သွားရင် ဘယ်အဝင်အပိုင်းကို ဘယ်လိုတွက်ခဲ့တယ်ဆိုတဲ့ မှတ်တမ်းကနေ ပြန်တွက်မယ်။ အဝင်တူတိုင်း အထွက်တူဖို့ တွက်ရင်း လက်ရှိအချိန်လို ပြောင်းတတ်တာ မသုံးပါနဲ့။
@@ -328,8 +402,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 419-423
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -369,8 +443,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ရွေးစရာထဲက အဖြေ ခ ကို ကြည့်ပါ။ သတ်မှတ်ချက်ကို တစ်ကြောင်းစီ စစ်လို့ရတယ်။ အကျုံးဝင်တာနဲ့ နောက်တစ်ဆင့်ကို တန်းပို့နိုင်တယ်။ ကြားရလဒ်ကို အကုန်တွက်ပြီး ဖိုင်အဖြစ် အရင်သိမ်းတာကို materialization လို့ ခေါ်ပါတယ်။ [[mark:notes]] ဒေတာစီးဆင်းပုံ တစ်ခုလုံးကို သိတဲ့ Spark နဲ့ Flink လို စနစ်တွေက လိုမှသာ စီတာ၊ နှစ်ဆင့်ကို စက်တစ်လုံးမှာ အတူထားတာ လုပ်နိုင်တယ်။ Spark ရဲ့ RDD က မူလတွက်ခဲ့တဲ့ လမ်းကြောင်းကို မှတ်နိုင်တယ်။ Flink မှာ တွက်နေတဲ့ အခြေအနေကို အချိန်ပိုင်းအလိုက် သိမ်းနိုင်တယ်။ ထပ်တွက်ရတာ ဈေးကြီးပြီး အဖြေသေးရင်၊ ဒါမှမဟုတ် တခြားအဖွဲ့တွေ ပြန်သုံးမယ်ဆိုရင် ကြားရလဒ် သိမ်းတာ တန်ပါတယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 419-423
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: ဖတ်တဲ့ ကိန်းတိုင်းကို အရင်ပြပြီး အပေါင်းကိန်းဆိုမှ နောက်အဆင့်ကို တစ်ခုချင်း ပေးတယ်။ နောက်ဆုံးစာကြောင်းက ပထမတန်ဖိုး တစ်ခုတည်းပဲ တောင်းထားလို့ အဲဒီအဖြေမတိုင်ခင် ဘယ်နှခု ဖတ်ခဲ့သလဲ မြင်နိုင်မယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 419-423
         url: https://dataintensive.net/
@@ -380,27 +461,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: ဖတ်တဲ့ ကိန်းတိုင်းကို အရင်ပြပြီး အပေါင်းကိန်းဆိုမှ နောက်အဆင့်ကို တစ်ခုချင်း ပေးတယ်။ နောက်ဆုံးစာကြောင်းက ပထမတန်ဖိုး တစ်ခုတည်းပဲ တောင်းထားလို့ အဲဒီအဖြေမတိုင်ခင် ဘယ်နှခု ဖတ်ခဲ့သလဲ မြင်နိုင်မယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 419-423
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -517,15 +577,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အဆင့်သုံးခုကို ပြန်ကြည့်ရင်း ဒီအချက်ကို မှတ်ထားပါ။ ဆက်ပို့လို့ရရင် ဆက်ပို့ပါ။ ပျက်ရင် ဘယ်က ပြန်စမလဲ ကြိုရွေးပါ။
@@ -533,10 +584,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 419-423
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

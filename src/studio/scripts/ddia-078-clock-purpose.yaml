@@ -249,11 +249,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 386
-      - 390
+      - 309
+      - 313
 build:
   voiceProfile: pocket-alba-v1
   seed: 73078
@@ -313,6 +313,80 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 287 · Unreliable Clocks
+    narration: မေးခွန်းရှစ်ခုကို လေးခုစီ ပိုင်းကြည့်ပါ။ စောင့်ချိန်လွန်ပြီလား၊ ဘယ်လောက်ကြာသုံးသလဲက ကြာချိန်လိုတယ်။ ဆောင်းပါးတင်ချိန်နဲ့ အကြောင်းကြားစာ ပို့မယ့်အချိန်တို့က ပြက္ခဒိန်ပေါ်က အချိန်တစ်ချက် လိုတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 287 · Unreliable Clocks
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 0.089
+  - id: read-2
+    chapter: p. 288 · Monotonic clocks
+    narration: စာမျက်နှာပေါ်က Linux နာရီအမည်နှစ်ခုကို ရှာပါ။ အပေါ်မှာပါတဲ့ REALTIME က ရက်စွဲနဲ့အချိန် ပြောပေးပေမဲ့ ပြန်ညှိရင် နောက်ဆုတ်နိုင်တယ်။ အောက်က MONOTONIC နဲ့သာ ကြာချိန်ကို တစ်စက်တည်းမှာ နှစ်ခါတိုင်းနုတ်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 288 · Monotonic clocks
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 1
+  - id: read-3
+    chapter: p. 289 · Clock Synchronization and Accuracy
+    narration: အောက်က ပထမအချက်မှာ တစ်သန်းပုံ နှစ်ရာ လွဲနိုင်တယ်လို့ ယူထားတယ်။ စက္ကန့်သုံးဆယ်ဆို ခြောက်မီလီစက္ကန့်လောက်ပဲ ကွာမယ်။ တစ်ရက်နေမှ ညှိရင် ဆယ့်ခုနစ်စက္ကန့်လောက် ကွာနိုင်ပြီဆိုတာ ပြောင်းတွက်ကြည့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 289 · Clock Synchronization and Accuracy
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0.858
+  - id: read-4
+    chapter: p. 290 · Leap seconds
+    narration: စာရင်းအလယ်မှာ တစ်မိနစ်က ငါးဆယ့်ကိုး ဒါမှမဟုတ် ခြောက်ဆယ့်တစ်စက္ကန့် ဖြစ်နိုင်တာ ဖတ်ပါ။ တချို့ အချိန်ပေးစက်တွေက ဒီအပြောင်းအလဲကို တစ်ရက်လုံး ဖြန့်ညှိတယ်။ အားလုံးနည်းတူတူ မသုံးရင် အဲဒီအချိန်မှာ နာရီတွေ ကွာနိုင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 290 · Leap seconds
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.68
+        y: 0.419
+  - id: read-5
+    chapter: p. 291 · Relying on Synchronized Clocks
+    narration: စာမျက်နှာအလယ်မှာ တွက်စက်ပျက်တာနဲ့ နာရီလွဲတာ ယှဉ်ပြထားတယ်။ နာရီမှားလည်း တခြားအလုပ်တွေ ဆက်လုပ်နေနိုင်လို့ အမှား သတိမထားမိဘူး။ ဒါကြောင့် စက်အချင်းချင်း ဘယ်လောက်ကွာလဲ သီးခြားတိုင်းထားရမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 291 · Relying on Synchronized Clocks
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.68
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: ဆောင်းပါး ဘယ်တော့တင်သလဲဆိုရင် ပြက္ခဒိန်နာရီ သုံးရမယ်။ ကမ္ဘာ့စံချိန်နဲ့ ကိုက်ဖို့ NTP ဆာဗာတွေဆီ မေးပြီး ပြန်ညှိတယ်။ [[mark:next]] နှစ်စက္ကန့်ကြာရင် တစ်ရာ့နှစ် ရောက်မယ်။ ငါးပြန်နုတ်လိုက်တော့ ကိုးဆယ့်ခုနစ်ပဲ ကျန်တယ်။ ဒီနာရီနဲ့ ကြာချိန်တွက်ရင် အနုတ်သုံးဖြစ်မယ်။ [[mark:last]] နောက်ပြန်မဆုတ်တဲ့နာရီမှာ လေးဆယ်က လေးဆယ့်နှစ် ရောက်ရင် နှစ်စက္ကန့် ကြာတယ်။ အစပြုရာ မတူလို့ တခြားစက်ရဲ့ တန်ဖိုးနဲ့ မနုတ်ပါနဲ့။
@@ -320,8 +394,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 287-291
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -361,8 +435,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ရွေးစရာထဲက အဖြေ ခ ကို ကြည့်ပါ။ နောက်ပြန်မဆုတ်တဲ့ monotonic clock နဲ့ တစ်စက်တည်းပေါ်မှာ နှစ်ခါတိုင်းပြီး နုတ်ရမယ်။ နေ့စွဲနဲ့အချိန် ပြတဲ့နာရီက အပြင်အချိန်နဲ့ ပြန်ညှိရင် နောက်ပြန် ခုန်သွားနိုင်တယ်။ [[mark:notes]] အပူချိန်ကြောင့် စက်နာရီ အမြန်နှုန်း နည်းနည်းစီ ကွာတတ်တယ်။ ပြန်ညှိတဲ့ ကွန်ရက်ပိတ်တာ၊ အသွားအပြန် မညီတာ၊ အချိန်ပေးတဲ့စက် မှားတာတွေ ရှိတယ်။ စက္ကန့်ပိုထည့်ရချိန်မှာ တချို့က တဖြည်းဖြည်း ဖြန့်ညှိတယ်။ အတုယူစက် ရပ်ထားပြီးမှ ပြန်စရင်လည်း အချိန်ခုန်သလို ဖြစ်နိုင်တယ်။ ကြာချိန်နာရီကိုပါ နှုန်းအနည်းငယ် ညှိနိုင်တာကြောင့် လုံးဝ အမှားကင်းတယ်လို့ မယူပါနဲ့။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 287-291
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: အပေါ်က အတွဲနှစ်ခုစလုံးက အလုပ်တစ်ခုတည်းရဲ့ အစနဲ့ အဆုံး မှတ်တမ်းတွေပါ။ ကွာတာက တိုင်းတဲ့ နာရီပါ။ အတွဲတစ်ခုထဲမှာပဲ အဆုံးကနေ အစကို နုတ်ရမယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 287-291
         url: https://dataintensive.net/
@@ -372,27 +453,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: အပေါ်က အတွဲနှစ်ခုစလုံးက အလုပ်တစ်ခုတည်းရဲ့ အစနဲ့ အဆုံး မှတ်တမ်းတွေပါ။ ကွာတာက တိုင်းတဲ့ နာရီပါ။ အတွဲတစ်ခုထဲမှာပဲ အဆုံးကနေ အစကို နုတ်ရမယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 287-291
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -479,15 +539,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အဆင့်သုံးခုကို ပြန်ကြည့်ရင်း ဒီအချက်ကို မှတ်ထားပါ။ ဘယ်အချိန်လဲနဲ့ ဘယ်လောက်ကြာလဲ အရင် ခွဲမေးပါ။
@@ -495,10 +546,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 287-291
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

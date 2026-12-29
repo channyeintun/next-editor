@@ -250,11 +250,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 461
-      - 465
+      - 365
+      - 369
 build:
   voiceProfile: pocket-alba-v1
   seed: 73093
@@ -314,6 +314,80 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 343 · Sequence Number Ordering
+    narration: အောက်ပိုင်းမှာ ဘယ်မှတ်တမ်းတွေကို အရင်ဖတ်ခဲ့လဲ တစ်ခုချင်း လိုက်သိမ်းရတဲ့ ကုန်ကျစရိတ်ကို ကြည့်ပါ။ အရင်ဖြစ်တာက အမှတ်ငယ်ရမယ်ဆိုတဲ့ စည်းကမ်းနဲ့ နံပါတ်တပ်နိုင်ရင် ဘယ်ဟာအရင်ထားရမလဲ နှိုင်းဖို့ လွယ်သွားတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 343 · Sequence Number Ordering
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 1
+  - id: read-2
+    chapter: p. 344 · Noncausal sequence number generators
+    narration: တစ်စက်က မဂဏန်း၊ နောက်တစ်စက်က စုံဂဏန်း ထုတ်ရင် အမှတ်မထပ်ဘူး။ ပထမစက်က ကိုးအထိ ရောက်နေချိန် ဒုတိယစက်က နှစ်ပဲ ရှိသေးရင် ကိုးကို ဖတ်ပြီးမှ ရေးတဲ့စာက လေး ဖြစ်သွားနိုင်တယ်။ အမှတ်အုပ်စု ကြိုခွဲပေးတဲ့နည်းကိုလည်း ဒီလို စမ်းကြည့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 344 · Noncausal sequence number generators
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0.604
+  - id: read-3
+    chapter: p. 345 · Lamport timestamps
+    narration: အမှတ်တစ်ခုမှာ ရေတွက်ထားတဲ့ ကိန်းနဲ့ စက်အမည် နှစ်ပိုင်း ပါတာကို ကြည့်ပါ။ သူများဆီက ပိုကြီးတဲ့ ကိန်းရရင် ကိုယ့်ကိန်းကို အဲဒီအထိ အရင်မြှင့်တယ်။ နှစ်စက်က ကိန်းတူ ထုတ်မိမှ စက်အမည်နဲ့ အစဉ်ခွဲတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 345 · Lamport timestamps
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 1
+  - id: read-4
+    chapter: p. 346 · Figure 9-8
+    narration: ဒုတိယစက်ဆီက ငါးရတဲ့ A က ပထမစက်ကို ငါး သယ်သွားတဲ့ မြားကိုကြည့်ပါ။ တစ်ပဲရှိသေးတဲ့ ပထမစက်က ခြောက်အထိ ခုန်တက်တယ်။ အောက်မှာ B ရတဲ့ ခြောက်နဲ့ ကိန်းတူပေမဲ့ စက်နံပါတ် တစ်နဲ့ နှစ်ကြောင့် အစဉ်ခွဲလို့ ရနေတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 346 · Figure 9-8
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 2.35
+        y: 0.087
+  - id: read-5
+    chapter: p. 347 · Timestamp ordering is not sufficient
+    narration: အမည်တူ လာတောင်းတဲ့အခါ ကိုယ်မြင်ထားသမျှထဲ အငယ်ဆုံးအမှတ်က နိုင်ပြီလို့ ပြောနိုင်မလား။ လမ်းမှာ ကျန်နေတဲ့ တောင်းဆိုချက်တစ်ခုမှာ ပိုငယ်တဲ့ အမှတ်ပါလာနိုင်တယ်။ နှိုင်းလို့ရတာနဲ့ အနိုင်ရသူ အတည်ပြုနိုင်တာ ဒီမှာ ကွာတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 347 · Timestamp ordering is not sufficient
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.68
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: ဌာနတစ်မှာ နှစ်ပဲ ရောက်သေးပေမဲ့ လာမေးသူက သူဖတ်ခဲ့တဲ့ အကြီးဆုံး နံပါတ် ရှစ်ကို သယ်လာတယ်။ [[mark:next]] နှစ်နဲ့ ရှစ်ထဲက ရှစ်ကြီးတယ်။ တစ်ပေါင်းပြီး ကိုးကို ဌာနတစ်နဲ့ တွဲလိုက်ရင် မူလစာထက် ကြီးပြီး သီးသန့် ခွဲသိနိုင်တယ်။ [[mark:last]] ဌာနနှစ်ကလည်း ကိုးရရင် ဌာနနံပါတ် ငယ်တာ အရင်ထားမယ်။ တူညီတဲ့ စည်းကမ်းနဲ့ မိတ္တူတိုင်း တူအောင် စီနိုင်တယ်။
@@ -321,8 +395,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 343-347
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -362,8 +436,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ရွေးစရာထဲက အဖြေ ခ ကို ကြည့်ပါ။ သုံးဆို အဖြေက အရင်ထွက်မယ်။ Lamport နာရီက ကိုယ့်အမှတ်နဲ့ ကြားခဲ့သမျှ အများဆုံးကို ယူပြီးမှ တစ်တိုးတယ်။ ဒီမှာ ကိုးဖြစ်ရမယ်။ [[mark:notes]] တစ်ဌာနက မကိန်း၊ တစ်ဌာနက စုံကိန်း၊ ဒါမှမဟုတ် အပိုင်းလိုက် ခွဲပေးတာက နံပါတ် မထပ်စေဘူး။ သို့ပေမဲ့ ကိုယ်ဖတ်ခဲ့တဲ့ အလုပ်ထက် ကြီးမယ်လို့ မဆိုနိုင်ဘူး။ နာရီတန်ဖိုးကလည်း လွဲနိုင်တယ်။ Lamport အမှတ်က အကြောင်းရှိရင် အကျိုးနံပါတ် ပိုကြီးမယ်။ ပြောင်းပြန်တော့ မပြောနိုင်ဘူး။ ကြီးတာတစ်ခုတည်းနဲ့ တကယ် ဖတ်ခဲ့သလား မသိရဘူး။ မူနံပါတ်တွဲလို တပြိုင်နက်ဖြစ်တာ ခွဲမပြနိုင်ပေမဲ့ နေရာပိုသက်သာတယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 343-347
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: ကိုယ့်ဌာနက ရောက်နေတဲ့ နံပါတ်နဲ့ လာမေးသူ သယ်လာတဲ့ နံပါတ်တို့ကို ပထမနှစ်ကြောင်းမှာ ပေးထားတယ်။ နောက်အမှတ် ထုတ်ပေးဖို့ ဘယ်ကိန်းကနေ စတိုးမလဲ ကြည့်မယ်။ ဒီမှာ ဌာနနှစ်ခုကြားက အကြောင်းနဲ့ အကျိုး တစ်တွဲပဲ စစ်ထားတယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 343-347
         url: https://dataintensive.net/
@@ -373,27 +454,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: ကိုယ့်ဌာနက ရောက်နေတဲ့ နံပါတ်နဲ့ လာမေးသူ သယ်လာတဲ့ နံပါတ်တို့ကို ပထမနှစ်ကြောင်းမှာ ပေးထားတယ်။ နောက်အမှတ် ထုတ်ပေးဖို့ ဘယ်ကိန်းကနေ စတိုးမလဲ ကြည့်မယ်။ ဒီမှာ ဌာနနှစ်ခုကြားက အကြောင်းနဲ့ အကျိုး တစ်တွဲပဲ စစ်ထားတယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 343-347
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -480,15 +540,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အဆင့်သုံးခုကို ပြန်ကြည့်ရင်း ဒီအချက်ကို မှတ်ထားပါ။ မြင်ဖူးသမျှအထဲက အကြီးဆုံးယူ၊ တစ်တိုးပြီး စက်နံပါတ်နဲ့ တွဲပါ။
@@ -496,10 +547,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 343-347
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

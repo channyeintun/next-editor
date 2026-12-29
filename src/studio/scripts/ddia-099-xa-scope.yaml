@@ -253,11 +253,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 491
-      - 495
+      - 382
+      - 386
 build:
   voiceProfile: pocket-alba-v1
   seed: 73099
@@ -317,6 +317,80 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 360 · Heterogeneous distributed transactions
+    narration: စနစ်တစ်မျိုးတည်းရဲ့ အတွင်းစက်တွေကြား ညှိတာနဲ့ databaseနဲ့ စာပို့စနစ်လို မတူတဲ့ ထုတ်ကုန်တွေကြား ညှိတာကို ခွဲဖတ်ပါ။ hard drive ပေါ် အတည်ပြုရေးရတဲ့ အကြိမ်နဲ့ စာအသွားအပြန် ထပ်တိုးပုံကိုပါ သတိပြုပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 360 · Heterogeneous distributed transactions
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 0.975
+  - id: read-2
+    chapter: p. 361 · XA transactions
+    narration: XA ဆိုတာ ကြိုးပေါ်က စာပုံစံလား၊ ပရိုဂရမ်က ခေါ်သုံးရတဲ့ လုပ်ဆောင်ချက်တွေလား ခွဲကြည့်ပါ။ စာရပြီးကြောင်း ပြန်ဖြေတာနဲ့ ဒေတာသိမ်းတာ နှစ်ခုလုံး ပါဝင်နိုင်တယ်။ ဒီနည်းကို မထောက်ပံ့တဲ့ emailပို့တာကိုပါ ပြန်ဖျက်ပေးမယ်လို့ ယူလို့ မရဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 361 · XA transactions
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0.767
+  - id: read-3
+    chapter: p. 362 · Holding locks while in doubt
+    narration: အဖြေစောင့်နေတုန်းမှာ ဘယ်သူတွေ အလုပ်ထပ်မလုပ်နိုင်လဲ ကြည့်ပါ။ အဲဒီအတန်းကို ပြင်ဖို့ လိုသူတွေပါ စောင့်ရတယ်။ ဆုံးဖြတ်ချက်ကို ကိုယ့်စက်ရဲ့ hard drive မှာ သိမ်းတဲ့ ညှိနှိုင်းသူကိုလည်း ဘာမှ မသိမ်းထားတဲ့ ဝန်ဆောင်မှုလို စက်သစ်နဲ့ တန်းလဲလို့ မရဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 362 · Holding locks while in doubt
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0.534
+  - id: read-4
+    chapter: p. 363 · heuristic decisions
+    narration: စက်ပြန်စလိုက်ရင် lock လွတ်မယ်လို့ ထင်တတ်တယ်။ ပြန်တက်လာချိန် အဆင်သင့်လို့ ကတိပေးထားတဲ့ မှတ်တမ်းကို ပြန်တွေ့ရင် ဆက်စောင့်ရဦးမယ်။ လူကဝင်ပြီး ဆုံးဖြတ်ခိုင်းလိုက်ရင် တခြားဘက်နဲ့ ပြောင်းပြန် ဖြစ်နိုင်ပုံကို ဖတ်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 363 · heuristic decisions
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.72
+        y: 0.509
+  - id: read-5
+    chapter: p. 364 · deadlocks
+    narration: စက်တစ်လုံးစီက သူ့ဆီမှာ ဘယ်သူ ဘယ်သူ့ကို စောင့်တယ်ဆိုတာပဲ မြင်တယ်။ နှစ်စက်ဖြတ်ပြီး အပြန်အလှန် စောင့်မိတာကို ဘယ်သူက အပြည့်မြင်မလဲ။ XA က အတည်ပြုချက်တူအောင် ညှိပေးနိုင်ပေမဲ့ အားလုံးပေါင်း မြင်မှရတဲ့ ကိစ္စတွေမှာ ဘာတွေ ကျန်နေသလဲ ကြည့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 364 · deadlocks
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.72
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: ပထမအကြိမ်မှာ လက်မှတ်ရေးဖို့ ပြင်ပြီး အီးမေးလ်လည်း ပို့တယ်။ အတည်မပြုခင် အလုပ်ပျက်တယ်။ အီးမေးလ်က ထွက်သွားပြီ။ [[mark:next]] လက်မှတ်နဲ့ စာပြီးကြောင်း မှတ်ချက် နှစ်ခုစလုံး ပြန်ဖျက်တယ်။ စာပို့တန်းက အဲဒီစာ ပြန်ပို့နိုင်တယ်။ [[mark:last]] ဒုတိယအကြိမ် အောင်မြင်တယ်။ လက်မှတ်တစ်စောင်ပဲ ကျန်ပေမဲ့ အီးမေးလ် နှစ်စောင် ဖြစ်သွားတယ်။
@@ -324,8 +398,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 360-364
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -365,8 +439,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ရွေးစရာထဲက အဖြေ ခ ကို ကြည့်ပါ။ အီးမေးလ်စနစ်က အတူအတည်ပြုတဲ့ နည်းမှာ မပါရင် ထပ်ပို့မိနိုင်တယ်။ ပြန်စမ်းပေမဲ့ အကျိုးသက်ရောက်မှု တစ်ခါပဲ ကျန်တယ်ဆိုတာ ပါဝင်ပြီးသား စနစ်တွေရဲ့ ဘောင်ထဲမှာပါ။ [[mark:notes]] တူညီတဲ့ ဒေတာဘေ့စ်အတွင်း ညှိတာနဲ့ မတူတဲ့စနစ်တွေကြား ညှိတာ ခွဲပါ။ XA က စနစ်မတူတဲ့ မောင်းနှင်ပေးသူတွေနဲ့ ညှိနှိုင်းသူ ဆက်သွယ်ဖို့ စံသတ်မှတ်ထားတဲ့ ခေါ်နည်းပါ။ ကွန်ရက်ပို့နည်း မဟုတ်ပါဘူး။ အက်ပ်ထဲမှာ ညှိနှိုင်းသူရှိရင် သူ့ disk မှတ်တမ်းကို ပစ်လို့မရဘူး။ ဆုံးဖြတ်ချက် ပျောက်ရင် သော့တွေ စက်ပြန်စလည်း ကျန်မယ်။ စနစ်အားလုံးက မှတ်တမ်းတွေ စစ်ရမယ်။ စနစ်ကျော် ပိတ်မိမှု ရှာတာ၊ ဖတ်ရေးဆက်စပ်မှု စစ်တာလည်း ခက်တယ်။ disk ရေးခနဲ့ အသွားအပြန်ချိန်ပါ ပိုကုန်တယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 360-364
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: လုပ်ကြည့်တဲ့ အကြိမ်တိုင်းကို စာရင်းထဲ တစ်ခုစီ ထည့်ထားတယ်။ တစ်ကြိမ်မှာ ပျက်ပြီး နောက်တစ်ကြိမ်မှာ အတည်ပြုမယ်။ လက်မှတ်ထွက်တဲ့ အရေအတွက်နဲ့ အီးမေးလ်ပို့တဲ့ အရေအတွက်ကို သီးခြားရေထားလို့ ဘယ်အဆင့်က ဘယ်အကြိမ်မှာ သက်ရောက်လဲ ကြည့်နိုင်တယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 360-364
         url: https://dataintensive.net/
@@ -376,27 +457,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: လုပ်ကြည့်တဲ့ အကြိမ်တိုင်းကို စာရင်းထဲ တစ်ခုစီ ထည့်ထားတယ်။ တစ်ကြိမ်မှာ ပျက်ပြီး နောက်တစ်ကြိမ်မှာ အတည်ပြုမယ်။ လက်မှတ်ထွက်တဲ့ အရေအတွက်နဲ့ အီးမေးလ်ပို့တဲ့ အရေအတွက်ကို သီးခြားရေထားလို့ ဘယ်အဆင့်က ဘယ်အကြိမ်မှာ သက်ရောက်လဲ ကြည့်နိုင်တယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 360-364
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -483,15 +543,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အဆင့်သုံးခုကို ပြန်ကြည့်ရင်း ဒီအချက်ကို မှတ်ထားပါ။ တစ်ကြိမ်ပဲ ဖြစ်မယ်ဆိုတိုင်း ဘယ်အကျိုးသက်ရောက်မှုအထိ ပါသလဲ စစ်ပါ။
@@ -499,10 +550,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 360-364
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

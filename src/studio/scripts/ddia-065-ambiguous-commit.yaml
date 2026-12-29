@@ -253,11 +253,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 321
-      - 325
+      - 250
+      - 254
 build:
   voiceProfile: pocket-alba-v1
   seed: 73065
@@ -317,6 +317,94 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 228 · Single-Object and Multi-Object Operations
+    narration: စာမျက်နှာအလယ်က COUNT စာကြောင်းမှာ လက်ခံသူနှစ်ရဲ့ မဖတ်ရသေးတဲ့စာတွေကို ရေတွက်တယ်။ ဖတ်တိုင်း မရေချင်လို့ စုစုပေါင်းကို သီးခြားသိမ်းရင် စာဝင်ချိန် တစ်တိုး၊ ဖတ်ချိန် တစ်လျှော့ပေးဖို့ တာဝန်တစ်ခု ထပ်လာတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 228 · Single-Object and Multi-Object Operations
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 0
+  - id: read-2
+    chapter: p. 229 · Figure 7-2
+    narration: အပေါ်ပုံမှာ User 2 ဆီ ပြန်လာတဲ့ မြားနှစ်စင်းကို ကြည့်ပါ။ ပထမမှာ Hello စာနဲ့ မဖတ်ရသေးတဲ့ အမှတ်ကို မြင်တယ်။ ဒုတိယမှာ မဖတ်ရသေးတာ သုညတဲ့။ စုစုပေါင်း မတိုးရသေးခင် စာကို မြင်သွားတာပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 229 · Figure 7-2
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 2.35
+        y: 0
+  - id: read-3
+    chapter: p. 229 · Figure 7-3
+    narration: အောက်ပုံမှာ စာထည့်တာ အောင်မြင်ပြီးမှ ပေါက်ကွဲပုံ နေရာမှာ စုစုပေါင်းပြင်တာ ပျက်တယ်။ အဲဒီနှစ်ဆင့်ကို အလုပ်တစ်ခုအဖြစ် စုထားရင် စောစောက ထည့်ခဲ့တဲ့ Hello ကိုပါ ပြန်ရုပ်သိမ်းရမယ်။ ဒါမှ ပြန်ပို့ရင် နှစ်စောင် မဖြစ်မှာပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 229 · Figure 7-3
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 2.35
+        y: 0.582
+  - id: read-4
+    chapter: p. 230 · Single-object writes
+    narration: ဘိုက်နှစ်သောင်းလောက်ရှိတဲ့ JSON ကို တစ်ဝက်ပို့ပြီး လမ်းပြတ်တဲ့ ဥပမာကို ဖတ်ပါ။ ဖတ်လို့မရတဲ့ တစ်ဝက်ကို မသိမ်းဖို့က တစ်ခုချင်းအတွက် ကတိပါ။ အပေါ်က multi-put နဲ့ သော့အများကြီး ပို့ခွင့်ရတာက အားလုံး အတူပြီးမယ်လို့ မဆိုလိုဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 230 · Single-object writes
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0.041
+  - id: read-5
+    chapter: p. 231 · secondary indexes
+    narration: ကျည်ဆန်အမှတ် တတိယချက်မှာ အညွှန်းနှစ်ခုကို စဉ်းစားပါ။ တစ်ဖက်မှာ ပြင်ပြီး နောက်တစ်ဖက်မှာ မပြီးသေးရင် မေးပုံပြောင်းရုံနဲ့ တူညီတဲ့မှတ်တမ်းကို တစ်ခါတွေ့ တစ်ခါပျောက် ဖြစ်နိုင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 231 · secondary indexes
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.72
+        y: 0.79
+  - id: read-6
+    chapter: p. 232 · exponential backoff
+    narration: စာရင်းထဲက ပထမနှစ်ချက်ကို ယှဉ်ပါ။ အတည်ပြုချက် အပြန်မှာ ပျောက်ရင် ထပ်မလုပ်မိအောင် အမှာအမှတ်စစ်မယ်။ ဝန်များလို့ ပျက်တာဆိုရင် စောင့်ချိန်တိုးပြီး အကြိမ်ကန့်သတ်ရမယ်။ ပို့ပြီးသား emailကိုလည်း ပြန်ဖျက်ပေးမယ့်သူ မရှိပါဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 232 · exponential backoff
+        url: https://dataintensive.net/
+    actions:
+      - id: book-6
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.72
+        y: 0.646
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: လျှောက်လွှာအမှတ် ခုနစ်ဆယ့်တစ်နဲ့ နာမည်လည်းသွင်း၊ လွတ်တဲ့နေရာလည်း တစ်ခုနုတ်ရမယ်။ တစ်ကြောင်းချင်းစီ အပြည့်ရေးနိုင်ရုံနဲ့ ဒီနှစ်ခု အတူပြီးဖို့ မသေချာဘူး။ [[mark:next]] စာရင်းနှစ်ခုနဲ့ လျှောက်လွှာအမှတ်ကို အတူသိမ်းပြီးမှ အကြောင်းပြန်တယ်။ အဖြေ လမ်းမှာပျောက်လို့ ဖုန်းက ဘာဖြစ်ခဲ့လဲ မသိတော့ဘူး။ [[mark:last]] အမှတ်ဟောင်းနဲ့ ပြန်လာရင် အမှတ်ကို တစ်ကြိမ်သာ လက်ခံတဲ့ စည်းကမ်းကြောင့် လက်ခံဖြတ်ပိုင်းဟောင်းပဲ ပြန်ပေးနိုင်တယ်။
@@ -324,8 +412,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 228-232
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -365,8 +453,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ဒီတော့ အဖြေ ခ ပါ။ ပထမအကြိမ်က အပ်ပြီးသား ဖြစ်နိုင်တယ်။ တစ်ကြိမ်စီ အပြည့်အဝ အလုပ်ပြီးတာနဲ့ လုပ်ခိုင်းတဲ့အကြိမ် မထပ်တာဟာ သီးခြားစီပါ။ [[mark:notes]] ဒေတာတစ်ခုကို အစအဆုံး ရေးနိုင်တာနဲ့ ဆက်စပ်တဲ့ အညွှန်းနဲ့ စာရင်းအားလုံးကို ပြန်ဖျက်ပေးနိုင်တာ ခွဲပါ။ ယာယီပိတ်ဆို့လို့ တကယ် abort ဖြစ်ရင် အစက ပြန်ဖတ်ပါ။ ဝန်များနေရင် စောင့်ချိန်တိုးပြီး အကြိမ်ရေ ကန့်သတ်ပါ။ အချက်အလက် မှားနေတာကို ဒီအတိုင်း ထပ်ပို့လည်း မရဘူး။ ပို့ပြီးသား အီးမေးလ်ကိုလည်း ဒေတာဘေ့စ်က ပြန်မရုပ်သိမ်းနိုင်ဘူး။ ဖုန်းပိတ်သွားရင်တောင် မူလအမှတ်ကို ပြန်သုံးနိုင်ဖို့ သိမ်းထားပါ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 228-232
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: လျှောက်လွှာနံပါတ်တွေကို ရောက်တဲ့အတိုင်း တစ်ခုစီ ဖတ်မယ်။ နေရာလျှော့မယ့်အဆင့်နားမှာ အဲဒီနံပါတ်နဲ့ ပြေစာထုတ်ပြီးသားလား အရင်ရှာတယ်။ နံပါတ်တစ်ခုက တောင်းဆိုချက်တစ်ခုတည်းကို ရည်ညွှန်းတယ်လို့ ယူထားတယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 228-232
         url: https://dataintensive.net/
@@ -376,27 +471,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: လျှောက်လွှာနံပါတ်တွေကို ရောက်တဲ့အတိုင်း တစ်ခုစီ ဖတ်မယ်။ နေရာလျှော့မယ့်အဆင့်နားမှာ အဲဒီနံပါတ်နဲ့ ပြေစာထုတ်ပြီးသားလား အရင်ရှာတယ်။ နံပါတ်တစ်ခုက တောင်းဆိုချက်တစ်ခုတည်းကို ရည်ညွှန်းတယ်လို့ ယူထားတယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 228-232
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -483,15 +557,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: သင်ပုန်းပေါ်က အဆင့်တွေကို တစ်ခေါက် ပြန်လိုက်ကြည့်ပါ။ အဖြေပျောက်တာနဲ့ အလုပ်ပျက်တာ ခွဲပြီး အလုပ်တစ်ခုကို အမှတ်တစ်ခု ပေးပါ။
@@ -499,10 +564,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 228-232
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

@@ -253,11 +253,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 336
-      - 340
+      - 264
+      - 268
 build:
   voiceProfile: pocket-alba-v1
   seed: 73068
@@ -317,6 +317,80 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 242 · Preventing Lost Updates
+    narration: အောက်ဆုံး ခေါင်းစဉ်မတိုင်ခင် repeatable read အမည်ကို စာအုပ်ထဲက စနစ်အမျိုးမျိုးမှာ ဘယ်လိုသုံးသလဲ ကြည့်ပါ။ အမည်တူလည်း ဖတ်တာကိုပဲ ကာပေးသလား၊ ရေးသူနှစ်ယောက်ရဲ့ ပြင်ချက်ကိုပါ ကာပေးသလား မေးရမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 242 · Preventing Lost Updates
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 1
+  - id: read-2
+    chapter: p. 243 · Atomic write operations
+    narration: အောက်က UPDATE စာကြောင်းမှာ တန်ဖိုးကို ဘယ်သူက တစ်ပေါင်းသလဲ ရှာပါ။ အက်ပ်က အဟောင်းကို ယူပြီး ပြန်ပို့စရာ မလိုတော့ဘူး။ အပေါ်က ဝီကီစာမျက်နှာ တစ်ခုလုံး ပြန်တင်တဲ့အလုပ်ကိုတော့ အဲဒီလို တစ်ဆင့်တည်း ပြောဖို့ ခက်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 243 · Atomic write operations
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0.78
+  - id: read-3
+    chapter: p. 244 · Example 7-1
+    narration: ဂိမ်းနံပါတ် နှစ်ရာ့နှစ်ဆယ့်နှစ်ထဲက robot ကို ရှာတဲ့စာကြောင်းနောက်မှာ FOR UPDATE ပါတယ်။ သော့ရပြီးမှ ရွှေ့လို့ရမရ စစ်ပြီး c4 ကို ပို့မယ်။ နှစ်ယောက်လုံး တစ်ရုပ်တည်း ဆွဲရွှေ့တဲ့ပြဿနာကို ဘယ်အဆင့်က တားထားသလဲ ကြည့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 244 · Example 7-1
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.52
+        y: 0.971
+  - id: read-4
+    chapter: p. 245 · Compare-and-set
+    narration: ဝီကီစာမျက်နှာ ပြင်တဲ့ကုဒ်မှာ အမှတ်ကိုက်ရုံနဲ့ မရေးသေးဘူး။ ဖတ်ခဲ့တဲ့ စာသားဟောင်းနဲ့ အခုရှိနေတာ ကိုက်ဖို့ပါ တောင်းထားတယ်။ အတန်းတစ်တန်းမှ မပြောင်းရင် မူသစ်ကို ပြန်ဖတ်ပြီးမှ ပြင်ချက် ထပ်တွက်ရမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 245 · Compare-and-set
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.68
+        y: 0.619
+  - id: read-5
+    chapter: p. 246 · Conflict resolution and replication
+    narration: စာမျက်နှာအလယ်က siblings ဆိုတဲ့ စကားလုံးကို ရှာပါ။ သီးခြားစက်တွေမှာ ရေးရင် မူကွဲတွေ ထွက်လာနိုင်တယ်။ ကောင်တာတိုးတာလို အစဉ်လဲလည်း အဖြေတူတဲ့ အလုပ်တွေကို ပေါင်းပေးနိုင်ပေမဲ့ နောက်ဆုံးမူတစ်ခုတည်း ယူရင် အတိုး ပျောက်နိုင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 246 · Conflict resolution and replication
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.68
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: ပထမလူ ဖတ်တုန်းက မူနံပါတ် သုံးပါ။ ဒုတိယလူလည်း ဒီမူကိုပဲ ဖတ်ထားတယ်။ [[mark:next]] ပထမလူက မူသုံး ဟုတ်သေးမှ ကိုးလို့ပြင်ပြီး မူလေး တင်တယ်။ စစ်တာနဲ့ ပြင်တာ တစ်ဆက်တည်း လုပ်ပါတယ်။ [[mark:last]] ဒုတိယလူက မူသုံး မဟုတ်တော့မှန်း သိတော့ မရေးဘဲ ပြန်ဖတ်တယ်။ ကိုးကို အခြေခံပြီး ဆယ် ရလာတယ်။
@@ -324,8 +398,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 242-246
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -365,8 +439,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ဒီတော့ အဖြေ က ပါ။ နှစ်ယောက်လုံးက ကိုးလို့ရေးမယ်။ ပထမလူ အတည်ပြုပြီးမှ ဒုတိယလူ ရေးပေမဲ့ ပထမလူရဲ့ အတိုးတစ်ခု ပျောက်သွားတယ်။ ဒါကို lost update လို့ ခေါ်တယ်။ [[mark:notes]] ဒီနည်းကို compare and set လို့ ခေါ်တယ်။ စစ်တဲ့နေရာမှာ နောက်ဆုံးမူကို စစ်မှရမယ်။ ရိုးရိုးအတိုးဆိုရင် ဒေတာဘေ့စ်ထဲမှာပဲ လက်ရှိတန်ဖိုးကို ပေါင်းခိုင်းပါ။ ရှုပ်ရင် အစကတည်းက ရေးဖို့ သော့ယူပြီး ဖတ်ပါ။ တချို့စနစ်က ထပ်ရေးတာတွေ့ရင် အလိုအလျောက် ပယ်ပေးတယ်။ နေရာစုံမှာ သီးခြားရေးရင်တော့ နောက်ဆုံးနာရီကြည့်ပြီး ရွေးတာက အတိုးတစ်ခု ပျောက်စေတယ်။ အတိုးတွေကို ခွဲမှတ်ပြီး တစ်ကြိမ်စီ ပေါင်းနိုင်ဖို့ လိုပါတယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 242-246
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: အေနဲ့ ဘီ ဖတ်သွားတဲ့ တန်ဖိုးတွေကို သီးခြားသိမ်းထားတယ်။ အေရဲ့ ပြင်ချက်ဝင်သွားလည်း ဘီလက်ထဲ ရောက်နေတဲ့ ကိန်းက သူ့ဘာသာ လိုက်မပြောင်းဘူး။ ဘီတွက်တဲ့အခါ ဘယ်ကိန်းကို အခြေခံသလဲ လိုက်ကြည့်ပါ။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 242-246
         url: https://dataintensive.net/
@@ -376,27 +457,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: အေနဲ့ ဘီ ဖတ်သွားတဲ့ တန်ဖိုးတွေကို သီးခြားသိမ်းထားတယ်။ အေရဲ့ ပြင်ချက်ဝင်သွားလည်း ဘီလက်ထဲ ရောက်နေတဲ့ ကိန်းက သူ့ဘာသာ လိုက်မပြောင်းဘူး။ ဘီတွက်တဲ့အခါ ဘယ်ကိန်းကို အခြေခံသလဲ လိုက်ကြည့်ပါ။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 242-246
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -489,15 +549,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: သင်ပုန်းပေါ်က အဆင့်တွေကို တစ်ခေါက် ပြန်လိုက်ကြည့်ပါ။ ရေးချိန်ပဲ တန်းစီလို့ မလုံလောက်ဘူး။ တွက်ရာမှာ သုံးတဲ့မူကိုပါ စစ်ပါ။
@@ -505,10 +556,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 242-246
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

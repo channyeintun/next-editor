@@ -250,11 +250,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 416
-      - 420
+      - 326
+      - 328
 build:
   voiceProfile: pocket-alba-v1
   seed: 73084
@@ -314,6 +314,52 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 304 · The Byzantine Generals Problem
+    narration: ဘောင်ထဲမှာ စစ်သူကြီးနှစ်ယောက်ကြား စာပို့သူပျောက်တာနဲ့ အဖွဲ့ထဲက တချို့ သတင်းမှားပေးတာကို ယှဉ်ပါ။ ပထမမှာ ပို့တဲ့လမ်းကို စိတ်မချရဘူး။ ဒုတိယမှာတော့ ဘယ်သူက သတင်းမှားပေးမလဲ ကြိုမသိတာပါ ထပ်တိုးလာတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 304 · The Byzantine Generals Problem
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 0.733
+  - id: read-2
+    chapter: p. 305 · four nodes
+    narration: အောက်ဆုံးစာပိုဒ်က စက်လေးလုံး ဥပမာမှာ တစ်လုံးပဲ မှားမယ်လို့ ယူထားတယ်။ လေးလုံးစလုံး ဆော့ဖ်ဝဲတူပြီး တူညီတဲ့ ချို့ယွင်းချက်ကို ထိမိရင် ဘာဖြစ်မလဲ။ စက်လေးလုံးရှိတာနဲ့ အမှားလွတ်လပ်တယ်လို့ မယူဆပါနဲ့။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 305 · four nodes
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.72
+        y: 1
+  - id: read-3
+    chapter: p. 306 · Weak forms of lying
+    narration: ဒီစာရင်းမှာ ပထမတစ်ခုက ကူးလာတဲ့စာ ပျက်မပျက် စစ်တယ်။ နောက်ဆုံးအချက်မှာ အချိန်ပေးသူ အများကြားက လွဲလွန်းတဲ့ နာရီကို ဖယ်တယ်။ မတော်တဆ မှားတာကို လျှော့ပေးပေမဲ့ တမင်လိမ်တာ အားလုံးကို ခံနိုင်ကြောင်း မပြသေးဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 306 · Weak forms of lying
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0.088
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: အေက စီ့ဆီက တနင်္လာ ကြားတယ်။ ကိုယ့်မဲနဲ့ ပေါင်းရင် နှစ်မဲရတယ်။ [[mark:next]] ဘီက အင်္ဂါ ကြားရတယ်။ သူလည်း နှစ်မဲရတယ်။ စီလုံးဝ မဖြေတာဆိုရင် ဒီလို နှစ်ဖက်လုံး အနိုင်မထင်နိုင်ဘူး။ [[mark:last]] ထပ်နေတဲ့စက်က နှစ်မျိုးပြောတဲ့အတွက် အများစုထပ်ရုံနဲ့ မလုံလောက်တော့ဘူး။ ဒေတာပျက်တာကြောင့်လည်း ဖြစ်နိုင်သလို တမင်လည်း ဖြစ်နိုင်တယ်။
@@ -321,8 +367,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 304-306
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -362,8 +408,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ရွေးစရာထဲက အဖြေ ခ ကို ကြည့်ပါ။ တစ်ဖက်က တနင်္လာ နှစ်မဲ၊ တစ်ဖက်က အင်္ဂါ နှစ်မဲလို့ ထင်နိုင်တယ်။ သတ်မှတ်ထားတဲ့နည်းကို မလိုက်ဘဲ ကြိုက်သလို မှားနိုင်တာကို Byzantine fault လို့ ခေါ်တယ်။ [[mark:notes]] ကြားခံစာပို့သူ ပျောက်နိုင်တဲ့ ပြဿနာအပြင် ပါဝင်သူထဲက ဘယ်သူ စိတ်ချရမလဲ မသိတဲ့ ပြဿနာပါ ထပ်တိုးတယ်။ အဖွဲ့အစည်းများကြား ယုံကြည်မှုမရှိရင် ဒီလို ခံနိုင်တဲ့ သီးခြား နည်းစနစ်လိုနိုင်တယ်။ စက်အားလုံး ကုဒ်တူပြီး တူညီတဲ့ ချို့ယွင်းချက် ရှိရင်တော့ မကယ်နိုင်ဘူး။ ရိုးရိုးစနစ်မှာ ပျက်စီးမှု စစ်တဲ့တန်ဖိုး၊ အရွယ်နဲ့ ဘောင်စစ်တာ၊ အချိန်ရင်းမြစ် အများထဲက ကွာလွန်းတာ ဖယ်တာတွေ သုံးနိုင်ပေမဲ့ တမင်မှားတာအားလုံး မတားနိုင်ဘူး။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 304-306
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: အေက တနင်္လာ၊ ဘီက အင်္ဂါကို မဲပေးပြီးသားလို့ ယူမယ်။ စီက အေ့ကို ပြောတာနဲ့ ဘီ့ကို ပြောတာ သီးခြား သိမ်းထားတယ်။ ကိုယ့်မဲကို စီက ထောက်ခံတယ်လို့ ယူဆတဲ့ဘက် ဘယ်နှဖက်ရှိသလဲ ရေတွက်မယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 304-306
         url: https://dataintensive.net/
@@ -373,27 +426,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: အေက တနင်္လာ၊ ဘီက အင်္ဂါကို မဲပေးပြီးသားလို့ ယူမယ်။ စီက အေ့ကို ပြောတာနဲ့ ဘီ့ကို ပြောတာ သီးခြား သိမ်းထားတယ်။ ကိုယ့်မဲကို စီက ထောက်ခံတယ်လို့ ယူဆတဲ့ဘက် ဘယ်နှဖက်ရှိသလဲ ရေတွက်မယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 304-306
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -480,15 +512,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အဆင့်သုံးခုကို ပြန်ကြည့်ရင်း ဒီအချက်ကို မှတ်ထားပါ။ မဖြေတာကို ခံနိုင်တဲ့နည်းက မှားဖြေတာကိုပါ ခံနိုင်မယ်လို့ မယူဆပါနဲ့။
@@ -496,10 +519,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 304-306
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

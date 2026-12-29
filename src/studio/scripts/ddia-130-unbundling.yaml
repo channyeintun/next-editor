@@ -252,11 +252,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 646
-      - 650
+      - 521
+      - 526
 build:
   voiceProfile: pocket-alba-v1
   seed: 73130
@@ -316,6 +316,94 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 499 · Unbundling Databases
+    narration: ဖိုင်အသေး ဆယ်သန်းနဲ့ ဇယားထဲက အတန်း ဆယ်သန်းကို နှိုင်းထားတာ ကြည့်ပါ။ နှစ်မျိုးလုံးမှာ အချက်တွေ သိမ်းပြီး ပြန်ထုတ်ရပေမယ့် ဒီပမာဏအတွက် လုပ်ရတဲ့အလုပ် မတူနိုင်ဘူး။ Unix က ဆက်သုံးဖို့ အခြေခံကိရိယာပေးပြီး SQL က အတွင်းသိမ်းပုံ ဖုံးပေးတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 12 · p. 499 · Unbundling Databases
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 0
+  - id: read-2
+    chapter: p. 500 · Creating an index
+    narration: အလယ်မှာ အညွှန်းဆောက်တုန်း အရေးမရပ်ရင် ဘာဖြစ်သလဲ ကြည့်ပါ။ ပထမ မိတ္တူတစ်ခု ဖတ်ပြီး စီထားမယ်။ ကြားထဲမှာ ဝင်တဲ့ အရေးတွေကို လိုက်ဖြည့်ပြီးမှ နောက်ထပ် ပြောင်းသမျှ ဆက်ပြင်မယ်။ အခန်းငါးက မိတ္တူအသစ် တပ်နည်းနဲ့ တူနေတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 12 · p. 500 · Creating an index
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0.554
+  - id: read-3
+    chapter: p. 501 · Federated databases
+    narration: အပေါ်က PostgreSQL ဥပမာမှာ မေးခွန်းတစ်ခုနဲ့ နောက်က စနစ်အမျိုးမျိုး ဖတ်လို့ရတယ်။ အောက်က Unbundled databases မှာတော့ မူရင်းကို ပြင်တိုင်း စနစ်တိုင်းဆီ ပြောင်းလဲမှု ရောက်ဖို့ လုပ်ရတယ်။ ဘယ်နည်းက အညွှန်းအသစ် တည်ဆောက်တာနဲ့ ပိုတူသလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 12 · p. 501 · Federated databases
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0.376
+  - id: read-4
+    chapter: p. 502 · loose coupling
+    narration: နံပါတ်တပ်ထားတဲ့ နှစ်ချက်ကို ကြည့်ပါ။ ပထမမှာ ဖတ်သူတစ်ယောက် နှေးလည်း မှတ်တမ်းက စာတွေကို ခဏထိန်းထားလို့ ကျန်သူတွေ ဆက်လုပ်နိုင်တယ်။ ဒုတိယမှာ အဖွဲ့တစ်ခုက အဝင်အထွက် သဘောတူချက်ကို ထိန်းထားရင် ကျန်အဖွဲ့တွေကို မစောင့်ဘဲ ပြင်နိုင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 12 · p. 502 · loose coupling
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.72
+        y: 0.449
+  - id: read-5
+    chapter: p. 503 · mysql
+    narration: အောက်ဆုံးက MySQL နဲ့ Elasticsearch ကို ပိုက်နဲ့ဆက်ထားသလို ရေးတဲ့ နမူနာကို ကြည့်ပါ။ ဒါဟာ စာရေးသူ ဖြစ်စေချင်တဲ့ ပုံစံပါ။ စာတစ်ကြောင်း ရေးရုံနဲ့ မူရင်းအားလုံးကို အညွှန်းဆောက်ပြီး နောက်ထပ် ပြင်သမျှကိုပါ အလိုလို ထည့်ပေးစေချင်တာပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 12 · p. 503 · mysql
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.72
+        y: 1
+  - id: read-6
+    chapter: p. 504 · differential dataflow
+    narration: အပေါ်က cache ကို ပြန်ကြည့်ပါ။ ဂရပ်ထဲမှာ အဆင့်ဆင့် လိုက်ရှာရတဲ့ မေးခွန်းမျိုးဆို အဝင်တစ်ခု ပြောင်းတိုင်း ဘယ်အဖြေတွေ ပြန်တွက်ရမလဲ ခက်တယ်။ လိုချင်တဲ့အမြင်ကို သတ်မှတ်ပေးရုံနဲ့ ဆက်ထိန်းပေးနိုင်မယ့် သုတေသနကို စာရေးသူ ညွှန်းထားတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 12 · p. 504 · differential dataflow
+        url: https://dataintensive.net/
+    actions:
+      - id: book-6
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1.72
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: ဇယားမိတ္တူကို ဖတ်ပြီး ထွက်ချိန်နဲ့ ခရီးစဉ်နံပါတ်ကို ယူစီတယ်။ အချိန်အလိုက် အမြန်ရှာနိုင်တဲ့ အညွှန်း ရလာတယ်။ [[mark:next]] ဆောက်နေတုန်း ရေးခွင့်ပေးထားရင် အဲဒီကြား ပြင်သမျှ နောက်က လိုက်ထည့်ရမယ်။ စက်အသစ်တစ်လုံးကို မိတ္တူပွားတုန်းကနဲ့ ဆင်တူတယ်။ [[mark:last]] လိုက်မီပြီးရင်လည်း အသစ်ရေးတိုင်း ဆက်ပြင်ရမယ်။ ဒီအလုပ်ကို သီးခြားစနစ်တစ်ခုဆီ အပြောင်းအလဲမှတ်တမ်းနဲ့ ပို့ပေးတာက unbundling ရဲ့ ဥပမာပါ။
@@ -323,8 +411,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 499-504
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -364,8 +452,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: အဖြေ ခ က ဘာလို့ ကိုက်သလဲ ပြန်စစ်ရအောင်။ မေးခွန်းတစ်ခုကနေ နောက်ခံစနစ်အမျိုးမျိုး ဖတ်ပေးတာ federation ပါ။ အညွှန်းကို ပြင်ဖို့က သီးခြားကိစ္စပါ။ ဒေတာဘေ့စ်တစ်ခုထဲမှာ အညွှန်းအသစ် ဆောက်ပုံကနေ စကြည့်ရအောင်။ [[mark:notes]] တစ်ခုတည်းနဲ့ လိုသမျှရရင် စနစ်ထပ်တိုးတိုင်း စောင့်ကြည့်ရတာ၊ သင်ယူရတာ ပိုများမယ်။ လုပ်ငန်းကွဲလွန်းလို့ ခွဲရရင် မှတ်တမ်းအပေါ် သဘောတူပြီး အဖွဲ့အလိုက် သီးခြား တိုးတက်အောင် လုပ်နိုင်တယ်။ လက်ခံသူတစ်ခု ပျက်လည်း ကျန်သူတွေ ဆက်ဖတ်နိုင်တယ်။ စာအုပ်မှာ ယူနစ်စ်ပိုက်ဆက်သလို ဘာကနေ ဘာထုတ်ချင်သလဲ ပြောရုံနဲ့ မိတ္တူကူးတာကနေ ဆက်ပြင်တာအထိ လုပ်ပေးနိုင်ဖို့ စိတ်ကူး တင်ပြထားတယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 499-504
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: မူရင်းကို တစ်ခါကူးပြီးမှ ထွက်ချိန် ပြင်ထားတယ်။ နောက်ဆုံးစာကြောင်းမှာ မူရင်းနဲ့ မိတ္တူကို တစ်ပြိုင်တည်း ဖတ်ပြမယ်။ မိတ္တူ လိုက်ပြင်ပေးတဲ့ အလုပ် ရှိမရှိကို အဖွင့်အပိတ်တစ်ခုနဲ့ ကိုယ်စားပြုထားတယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 499-504
         url: https://dataintensive.net/
@@ -375,27 +470,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: မူရင်းကို တစ်ခါကူးပြီးမှ ထွက်ချိန် ပြင်ထားတယ်။ နောက်ဆုံးစာကြောင်းမှာ မူရင်းနဲ့ မိတ္တူကို တစ်ပြိုင်တည်း ဖတ်ပြမယ်။ မိတ္တူ လိုက်ပြင်ပေးတဲ့ အလုပ် ရှိမရှိကို အဖွင့်အပိတ်တစ်ခုနဲ့ ကိုယ်စားပြုထားတယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 499-504
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -486,15 +560,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အစက မေးခွန်းကို နောက်တစ်ခါ ကြုံရင် ဒီလိုစဉ်းစားပါ။ ဖတ်ရတာ တစ်နေရာတည်း ဖြစ်လည်း ရေးသမျှ လိုက်ညှိမယ့် လမ်းကြောင်းကို စစ်ပါ။
@@ -502,10 +567,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 499-504
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

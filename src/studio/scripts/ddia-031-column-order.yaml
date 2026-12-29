@@ -250,11 +250,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 151
-      - 155
+      - 121
+      - 123
 build:
   voiceProfile: pocket-alba-v1
   seed: 73031
@@ -314,6 +314,52 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 99 · Sort Order in Column Storage
+    narration: အရောင်းမှတ်တမ်းတွေကို နေ့ရက်အလိုက် အရင်စီပြီးမှ ကော်လံတွေ ခွဲသိမ်းကြည့်ပါ။ တစ်လစာပဲ ရှာချင်ရင် တခြားလတွေရဲ့ အပိုင်းတွေ ကျော်နိုင်မယ်။ ဘယ်နေ့ကနေ ဘယ်နေ့ထိ ပါလဲဆိုတာတော့ သိဖို့ လိုမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 3 · p. 99 · Sort Order in Column Storage
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 1
+  - id: read-2
+    chapter: p. 100 · Several different sort orders
+    narration: ရက်အလိုက် ကြည့်တဲ့သူနဲ့ ပစ္စည်းအလိုက် ကြည့်တဲ့သူအတွက် အစဉ်တစ်ခုတည်းနဲ့ မလုံလောက်ရင် ဘာလုပ်မလဲ။ မိတ္တူတွေ သိမ်းမယ့်အတူတူ မိတ္တူတစ်ခုချင်းစီကို အစဉ်ကွဲအောင် စီထားတဲ့နည်းကို ကြည့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 3 · p. 100 · Several different sort orders
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 1
+  - id: read-3
+    chapter: p. 101 · Writing to Column-Oriented Storage
+    narration: အစဉ်လိုက် သိမ်းထားတဲ့ ဇယားအလယ်ကို အတန်းသစ်တစ်ခု ထည့်ချင်ရင် ကော်လံတိုင်းမှာ ရွှေ့ရမယ်။ အစောပိုင်းက LSM နည်းလို အသစ်တွေ သီးခြားစုထားရင် ဖတ်တဲ့သူက ဘယ်နေရာနှစ်ခုကို ပြန်ပေါင်းပေးဖို့ လိုမလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 3 · p. 101 · Writing to Column-Oriented Storage
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: အရင်ဆုံး ဘယ်တန်းကို ဘယ်နေရာပို့မလဲ မှတ်မယ်။ ပထမနဲ့ တတိယကို ရှေ့ပို့ပြီး ဒုတိယကို အဆုံးမှာ ထားမယ်။ [[mark:next]] ငွေတိုင်အပါအဝင် တိုင်တိုင်းကို အဲဒီအစဉ်နဲ့ ရွှေ့ရမယ်။ အခု အေထဲက သုံးရာနဲ့ နှစ်ရာပေါင်းတော့ ငါးရာပြန်ရတယ်။ [[mark:last]] စီထားလို့ အေ နှစ်ခုဆက်နေပြီ။ ရှေ့ဆုံးစီတဲ့တိုင်မှာ တူတာဆက်တိုက်ဖြစ်လို့ အရှည်နဲ့ မှတ်တဲ့နည်းက အထူးအသုံးဝင်တယ်။
@@ -321,8 +367,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 99-101
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -362,8 +408,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: အဖြေ ခ က ဘာလို့ ကိုက်သလဲ ပြန်စစ်ရအောင်။ တိုင်တစ်ခုတည်း စီရင် ဆိုင်အေက ပထမနဲ့ ဒုတိယနေရာကို ယူသွားမယ်။ ဒုတိယက တစ်ရာဟာ ဘီရဲ့ ရောင်းငွေဖြစ်နေတုန်းပဲ။ [[mark:notes]] ရက်အပိုင်းအခြား မေးတာများရင် ရက်ကို အရင်စီပြီး တစ်ရက်တည်းမှာ ကုန်ပစ္စည်းနဲ့ ထပ်စီနိုင်တယ်။ မိတ္တူတွေကို အစဉ်မတူ သိမ်းထားပြီး မေးခွန်းနဲ့ ကိုက်တာ ရွေးနိုင်တယ်။ အလယ်က အသစ်ထိုးထည့်တိုင်း တိုင်အားလုံး ပြန်ရေးရတာ သက်သာအောင် မှတ်ဉာဏ်မှာ အရင်စု၊ တစ်ခါတည်း ပေါင်းရေးမယ်။ မပေါင်းရသေးခင် မေးရင် ဖိုင်ဟောင်းနဲ့ အရေးသစ် နှစ်ဘက်လုံးကို ကြည့်ရမယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 99-101
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: အစဉ်သစ်ကို အရင်က နေရာနံပါတ်တွေနဲ့ ပြထားတယ်။ အေရောင်းအားဆိုပြီး ရှေ့ဆုံးနှစ်ခုကို ပေါင်းတော့ ငွေတိုင်ပါ လိုက်ရွှေ့ထားသလားဆိုတာ အရေးကြီးတယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 99-101
         url: https://dataintensive.net/
@@ -373,27 +426,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: အစဉ်သစ်ကို အရင်က နေရာနံပါတ်တွေနဲ့ ပြထားတယ်။ အေရောင်းအားဆိုပြီး ရှေ့ဆုံးနှစ်ခုကို ပေါင်းတော့ ငွေတိုင်ပါ လိုက်ရွှေ့ထားသလားဆိုတာ အရေးကြီးတယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 99-101
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -486,15 +518,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အစက မေးခွန်းကို နောက်တစ်ခါ ကြုံရင် ဒီလိုစဉ်းစားပါ။ တိုင်လိုက်သိမ်းပေမဲ့ အတန်းလိုက် ရွှေ့ပါ။
@@ -502,10 +525,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 99-101
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

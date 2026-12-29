@@ -1,4 +1,6 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { bookDigest, subscribeToBook } from "./localBook";
+import LocalBookPanel from "./LocalBookPanel";
 import { useSelector } from "@xstate/store-react";
 import { useSearchParams } from "react-router";
 import { ChevronDown, ChevronUp, Info, TriangleAlert } from "lucide-react";
@@ -1057,6 +1059,7 @@ export default function StudioController() {
   }, [autostart, autostartReady, renderLesson, planSlug]);
 
   const source = sources[planSlug];
+  const localBookDigest = useSyncExternalStore(subscribeToBook, bookDigest);
   // A completed run's bundle/report/draft are exposed only while the current
   // selection still matches the run that produced them and nothing is rendering.
   // This is what stops a run of lesson A being downloaded or drafted under the
@@ -1084,6 +1087,9 @@ export default function StudioController() {
   const startBlockedReasonOf = (slug: string) => {
     return (
       lessonErrorOf(slug) ??
+      (sources[slug]?.localPdf && sources[slug].localPdf !== localBookDigest
+        ? "Choose the original PDF in the Render tab."
+        : null) ??
       (narrationImportRunning ? NARRATION_IMPORT_RUNNING : null) ??
       (provider === "athanlab" && !athanLabReadiness.ready
         ? (athanLabReadiness.reason ?? ATHANLAB_NOT_REPORTED.reason)
@@ -1464,6 +1470,14 @@ export default function StudioController() {
             />
           </div>
 
+          {source?.localPdf && (
+            <LocalBookPanel
+              key={planSlug}
+              source={source}
+              ready={source.localPdf === localBookDigest}
+              disabled={busy}
+            />
+          )}
           <div className="mt-2">
             <select
               value={provider}

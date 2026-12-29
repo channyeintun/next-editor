@@ -251,11 +251,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 196
-      - 200
+      - 156
+      - 158
 build:
   voiceProfile: pocket-alba-v1
   seed: 73040
@@ -317,6 +317,52 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 134 · timeout
+    narration: အမှတ်စက်နဲ့ ရေးထားတဲ့ ဒုတိယအချက်ကို ကြည့်ပါ။ အချိန်ကုန်သွားရင် ဘယ်အဆင့်မှာ အဆက်ပြတ်သလဲ သိနိုင်မလား။ အဝင်မရောက်တာရော အထွက်ပဲ ပျောက်တာပါ ဖြစ်နိုင်လို့ နောက်အချက်မှာ ထပ်ပို့ရင် နှစ်ခါလုပ်မိနိုင်ကြောင်း သတိပေးထားတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 4 · p. 134 · timeout
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.72
+        y: 0.703
+  - id: read-2
+    chapter: p. 135 · Current directions for RPC
+    narration: အလယ်ပိုင်းက futures နဲ့ streams ကို သီးခြားဖတ်ပါ။ တစ်ခုက ဝန်ဆောင်မှုတွေကို ပြိုင်ခေါ်ပြီး အဖြေတွေ နောက်မှ စုပေးဖို့ အသုံးဝင်တယ်။ နောက်တစ်ခုမှာတော့ gRPC ကို တစ်ကြိမ်ခေါ်ထားရင်း တောင်းဆိုချက်နဲ့ အဖြေတွေ ဆက်တိုက် ပို့ယူနိုင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 4 · p. 135 · Current directions for RPC
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0.517
+  - id: read-3
+    chapter: p. 136 · Data encoding and evolution for RPC
+    narration: အပေါ်ဆုံးစာပိုဒ်ရဲ့ ယူဆချက်က ဆာဗာအားလုံး အရင်ပြောင်းမယ်ဆိုတာပါ။ ဒါဆို အဟောင်းကပို့တဲ့ အမှာကို ဆာဗာအသစ်က ဖတ်ပြီး သူပြန်ပေးတဲ့ အဖြေသစ်ကို အဟောင်းက ဖတ်နိုင်ရမယ်။ ဖုန်းတွေကိုပါ အရင်ပြောင်းခွင့်ပေးရင် နောက်ထပ် ဘယ်အတွဲ စမ်းရမလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 4 · p. 136 · Data encoding and evolution for RPC
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: အဝေးက လုပ်ဆောင်ချက်ကို ခေါ်တာက RPC ပါ။ ကိုယ့်စက်ထဲမှာ ခေါ်သလို ရေးထားပေမဲ့ အဝင်တန်ဖိုးတွေကို ဘိုက်ပြောင်းပြီး ပို့ရတယ်။ ဟိုဘက်က လက်မှတ်တစ် ထုတ်တယ်။ [[mark:next]] အဖြေ ပျောက်သွားတယ်။ ကိုယ့်ဘက်မှာ စောင့်ချိန်ကုန်တာပဲ သိရလို့ အမှာမရောက်တာနဲ့ မခွဲနိုင်ဘူး။ [[mark:last]] အေဆိုတဲ့ အမှတ်ကို လက်မှတ်နဲ့ တစ်ပြိုင်တည်း မှတ်ထားရင် ပြန်ရှာပြီး ရှိတဲ့တစ်စောင်ပဲ ပေးနိုင်တယ်။ ဒါက အကြိမ်ကြိမ် ထပ်လုပ်လည်း အကျိုးတစ်ခုတည်း ရစေတာပါ။
@@ -324,8 +370,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 134-136
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -365,8 +411,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: အဖြေ က က ဘာလို့ ကိုက်သလဲ ပြန်စစ်ရအောင်။ မူလအမှတ်ကိုပဲ ပြန်ပို့ပါ။ ဆာဗာကလည်း အဲဒီအမှတ်နဲ့ လုပ်ပြီးသား ရလဒ်ကို သိမ်းထားပြီး ထပ်ရောက်ရင် အဖြေဟောင်း ပြန်ပေးတတ်ရမယ်။ အမှတ်တူရုံနဲ့တော့ မလုံလောက်ဘူး။ [[mark:notes]] ကွန်ရက်ပေါ်မှာ ကြာချိန်ကွာလို့ အဖြေကို နောက်မှ ရယူနိုင်တဲ့ future သုံးပြီး အလုပ်တွေ ပြိုင်ခေါ်နိုင်တယ်။ gRPC လို နည်းမှာ ဆက်တိုက်ပို့ယူလို့လည်း ရတယ်။ ဆာဗာတွေကို အရင်အကုန်ပြင်မယ်ဆိုရင် တောင်းဆိုချက်ဟောင်းကို အသစ်က လက်ခံရပြီး အဖြေသစ်ကို ဖုန်းဟောင်းက ဖတ်နိုင်ရမယ်။ နှစ်ခုစလုံး မဖြစ်နိုင်ရင် လိပ်စာမှာဖြစ်စေ၊ တောင်းတဲ့ စာခေါင်းစီးမှာဖြစ်စေ ဗားရှင်းခွဲပြီး နှစ်မျိုးတွဲပေးပါ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 134-136
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: အဖြေမရလို့ ထပ်ပို့တာကို အမှာစာရင်းထဲက နှစ်ကြောင်းနဲ့ ပြထားတယ်။ အမှာအမှတ်နဲ့ အရင်ရှာပြီး မတွေ့မှ လက်ရှိအရေအတွက်ကို အခြေခံပြီး နံပါတ်ထုတ်မယ်။ ဒီမှာ အမှာတွေ တစ်ခုစီရောက်ပြီး စာရင်းထဲက ဘာမှမဖျက်ဘူးလို့ ယူထားတယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 134-136
         url: https://dataintensive.net/
@@ -376,27 +429,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: အဖြေမရလို့ ထပ်ပို့တာကို အမှာစာရင်းထဲက နှစ်ကြောင်းနဲ့ ပြထားတယ်။ အမှာအမှတ်နဲ့ အရင်ရှာပြီး မတွေ့မှ လက်ရှိအရေအတွက်ကို အခြေခံပြီး နံပါတ်ထုတ်မယ်။ ဒီမှာ အမှာတွေ တစ်ခုစီရောက်ပြီး စာရင်းထဲက ဘာမှမဖျက်ဘူးလို့ ယူထားတယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 134-136
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -488,15 +520,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အစက မေးခွန်းကို နောက်တစ်ခါ ကြုံရင် ဒီလိုစဉ်းစားပါ။ အဖြေမရတာနဲ့ အလုပ်မပြီးတာကို မရောပါနဲ့။
@@ -504,10 +527,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 134-136
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

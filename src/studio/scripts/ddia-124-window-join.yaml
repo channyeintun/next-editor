@@ -251,11 +251,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 616
-      - 620
+      - 494
+      - 496
 build:
   voiceProfile: pocket-alba-v1
   seed: 73124
@@ -315,6 +315,52 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 472 · Stream Joins
+    narration: စာမျက်နှာအောက်ခြေမှာ အခန်းဆယ်က သော့တူရာ တွဲနည်းကို ပြန်ခေါ်ထားတယ်။ အခုတစ်ခါ အဝင်ဖိုင်နှစ်ခုစလုံး အဆုံးမရှိတော့ဘူး။ တွဲဖက်စာ မရသေးတာနဲ့ လုံးဝ မလာတော့တာကို ဘယ်အချိန်မှာ ခွဲပြောနိုင်မလဲ စဉ်းစားပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 472 · Stream Joins
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 1
+  - id: read-2
+    chapter: p. 473 · Stream-stream join
+    narration: အပေါ်က ရှာပြီးနှိပ်တဲ့ ဥပမာမှာ ရှာတဲ့စာနဲ့ နှိပ်တဲ့စာ တစ်နာရီအတွင်း ကွာရင် တွဲမယ်။ နှိပ်စာ အရင်ရောက်လည်း ရှာဖို့ နှစ်ဖက်လုံးမှာ အမှတ်နဲ့ သိမ်းရတယ်။ ရှာပြီး မနှိပ်တဲ့သူတွေလည်း အချိုးတွက်ဖို့ လိုနေတာ သတိထားပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 473 · Stream-stream join
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0
+  - id: read-3
+    chapter: p. 474 · changelog
+    narration: ဒီမှာ တစ်နာရီစာပဲ ချန်တဲ့ နည်းနဲ့ လူတစ်ယောက်ရဲ့ လက်ရှိအချက်အလက်ကို သိမ်းထားတဲ့ နည်းကို ယှဉ်ကြည့်ပါ။ ကိုယ်ရေးအချက်ကို မနှစ်က နောက်ဆုံးပြင်ထားရင်လည်း ဒီနေ့ဖြစ်ရပ်နဲ့ တွဲဖို့ အဲဒီတန်ဖိုး လိုနေသေးတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 474 · changelog
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.72
+        y: 0.459
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: အေ ရှာဖွေမှုရဲ့ နှိပ်စာက အရင်ရောက်တယ်။ ကိုးမိနစ်မှာ နှိပ်ထားတာပါ။ ရှာတဲ့စာ မတွေ့လို့ ပယ်မပစ်ဘဲ နံပါတ်နဲ့ ခဏသိမ်းပါ။ [[mark:next]] နှစ်မိနစ်မှာ ရှာခဲ့တဲ့ စာက နောက်မှ ရောက်တယ်။ နံပါတ်ချင်းတူပြီး ရှာပြီး ခုနစ်မိနစ်မှာ နှိပ်တာမို့ ဆယ်မိနစ်အတွင်းဆိုတဲ့ စည်းကမ်း ပြည့်တယ်။ [[mark:last]] ဘီနဲ့ စီအတွက် သတ်မှတ်ချိန်နဲ့ နောက်ကျစာ စောင့်ချိန် ကျော်တဲ့အထိ နှိပ်စာမရှိရင် မနှိပ်ဘူးလို့ မှတ်မယ်။ အဖြေက သုံးပုံတစ်ပုံ ဖြစ်ပါတယ်။
@@ -322,8 +368,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 472-474
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -363,8 +409,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: အဖြေ ခ က ဘာလို့ ကိုက်သလဲ ပြန်စစ်ရအောင်။ ရှာတဲ့အကြိမ် စုစုပေါင်း သုံးကြိမ် သိဖို့လိုတယ်။ နှိပ်တဲ့စာတစ်ခုတည်းမှာ မနှိပ်ဘဲ ပြန်ထွက်သွားတဲ့ နှစ်ယောက် မပါဘူး။ စီးကြောင်းနှစ်ခုကို ရှာဖွေမှုနံပါတ်နဲ့ တွဲမယ်။ [[mark:notes]] စီးကြောင်းနှစ်ခုလုံးမှာ စာအသစ် ဆက်ဝင်နေလို့ ဖိုင်အဆုံးထိ စီဖတ်နည်း သုံးမရဘူး။ နှစ်ဖက်လုံးမှာ သော့နဲ့ အချိန်အလိုက် သိမ်းပြီး ဘယ်ဘက်က ဝင်ဝင် တစ်ဖက်မှာ လိုက်ရှာပါ။ အချိန်ရှည်ထားရင် နောက်ကျနှိပ်တာ ပိုမိပေမယ့် မှတ်ဉာဏ်နဲ့ မနှိပ်ကြောင်း အတည်ပြုချိန် ပိုကုန်တယ်။ လူတစ်ယောက်က အကြိမ်ကြိမ် နှိပ်ရင်လည်း ဒီမေးခွန်းအတွက် ရှာဖွေမှုတစ်ကြိမ်ကို တစ်မှတ်ပဲ ပေးပါ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 472-474
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: နှိပ်တဲ့အချိန်ကနေ သက်ဆိုင်ရာ ရှာချိန်ကို နုတ်ပြီး ခွင့်ပြုတဲ့ အကွာအဝေးထဲ ဝင်မဝင် စစ်မယ်။ ရှာဖွေမှုအမှတ်တွေကို အစုထဲထည့်တော့ အကြိမ်ကြိမ် နှိပ်လည်း ထပ်မရေမိတော့ဘူး။ စောင့်ချိန်ပြည့်ပြီး စာစုံပြီလို့ ယူထားတယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 472-474
         url: https://dataintensive.net/
@@ -374,27 +427,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: နှိပ်တဲ့အချိန်ကနေ သက်ဆိုင်ရာ ရှာချိန်ကို နုတ်ပြီး ခွင့်ပြုတဲ့ အကွာအဝေးထဲ ဝင်မဝင် စစ်မယ်။ ရှာဖွေမှုအမှတ်တွေကို အစုထဲထည့်တော့ အကြိမ်ကြိမ် နှိပ်လည်း ထပ်မရေမိတော့ဘူး။ စောင့်ချိန်ပြည့်ပြီး စာစုံပြီလို့ ယူထားတယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 472-474
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -483,15 +515,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အစက မေးခွန်းကို နောက်တစ်ခါ ကြုံရင် ဒီလိုစဉ်းစားပါ။ မဖြစ်ခဲ့တာကိုပါ ရေချင်ရင် နှစ်ဖက်စာနဲ့ ဘယ်အထိ စောင့်မလဲ လိုပါတယ်။
@@ -499,10 +522,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 472-474
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

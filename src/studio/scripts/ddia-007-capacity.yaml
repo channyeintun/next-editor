@@ -249,11 +249,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 31
-      - 35
+      - 39
+      - 40
 build:
   voiceProfile: pocket-alba-v1
   seed: 73007
@@ -313,6 +313,52 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 17 · Approaches for Coping with Load
+    narration: စက်ကြီးတစ်လုံး သုံးတာနဲ့ အသေးတွေ ခွဲသုံးတာကို နှိုင်းကြည့်ပါ။ တူညီတဲ့တွက်ချက်မှုကို နေရာအများကြီး ခွဲလုပ်လို့ရသလောက် အတူတူ ပြင်နေရတဲ့ ဒေတာကို ခွဲသိမ်းရင် ဘာအခက်အခဲတွေ ထပ်ပါမလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 1 · p. 17 · Approaches for Coping with Load
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 0.537
+  - id: read-2
+    chapter: p. 17 · elastic
+    narration: ဝန်တက်တာနဲ့ အလိုအလျောက် စက်တိုးပေးရင် ဘယ်အချိန် အကျိုးရှိမလဲ။ ပြောင်းလဲတာကို ကြိုခန့်မှန်းနိုင်ပြီး ပြင်ဆင်ရခက်တဲ့စနစ်မှာ လူက အချိန်ရွေးပြီး စက်တိုးတာက ပိုအဆင်ပြေနိုင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 1 · p. 17 · elastic
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.72
+        y: 1
+  - id: read-3
+    chapter: p. 18 · 100,000 requests
+    narration: တစ်စက္ကန့်မှာ တစ်ကီလိုဘိုက်စီ အကြိမ်တစ်သိန်းနဲ့ တစ်မိနစ်မှာ နှစ်ဂစ်ဂါဘိုက်စီ သုံးကြိမ်ကို တစ်မိနစ်စာ ပြောင်းတွက်ပါ။ နှစ်ခုလုံး ခြောက်ဂစ်ဂါဘိုက် ရတယ်။ ချိတ်ဆက်မှုတစ်ကြိမ်စီအတွက် အလုပ်ပိုရှိရင် ဘယ်ဘက်က ပိုကုန်မလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 1 · p. 18 · 100,000 requests
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.72
+        y: 0.406
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: အခြေအနေကို ကိုယ်တိုင် မသိမ်းတဲ့ ရှေ့စက်တွေဆို တောင်းဆိုချက်ကို ခွဲပို့လို့ရတယ်။ အလားတူ စက်ထပ်ပေါင်းတာ scale out ပါ။ [[mark:next]] တစ်နေရာတည်း အတည်ယူထားတဲ့ စာရင်းကို စက်အသစ်ပေါ် ဒီအတိုင်း ခွဲတင်လို့ မရသေးဘူး။ မူလစက်ကို အင်အားပိုကြီးတဲ့ စက်နဲ့ အစားထိုးတာ scale up ပါ။ [[mark:last]] တစ်စက္ကန့်ကြာတိုင်း သုံးဆယ်စီ စုရင် ဆယ်စက္ကန့်အကြာမှာ သုံးရာ စောင့်နေရပြီ။ အဝင်ကို ခဏလျှော့ပေးမလား၊ အနောက်ကို တိုးမလား ရွေးရမယ်။
@@ -320,8 +366,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 17-18
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -361,8 +407,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: အဖြေ က က ဘာလို့ ကိုက်သလဲ ပြန်စစ်ရအောင်။ အဝင်နှုန်းက တစ်ရာ့နှစ်ဆယ်ထိ ရပေမဲ့ စာရင်းရေးနှုန်းက ကိုးဆယ်ပါ။ အပြည့်လာရင် တစ်စက္ကန့်ကို သုံးဆယ်စီ နောက်မှာ ပုံလာမယ်။ [[mark:notes]] အရောင်းပွဲလို ဝန်အတက်အကျ မခန့်မှန်းနိုင်ရင် စက်အလိုအလျောက် တိုးလျှော့တာ အသုံးဝင်တယ်။ အသင့်ဖြစ်ဖို့ အချိန်ကြာရင် ကြိုတင်ပြင်ရမယ်။ သိမ်းထားတဲ့ ဒေတာကို စက်တွေကြား ခွဲမယ်ဆို ရွှေ့ပြောင်းချိန်နဲ့ ဘယ်မိတ္တူကို အတည်ယူမလဲ ထည့်စဉ်းစားပါ။ တစ်စက္ကန့် ပို့တဲ့ ဘိုက်ချင်းတူလည်း ဖိုင်ကြီးတစ်ခုနဲ့ အမှာအသေး တစ်သောင်းကို ကိုင်တွယ်ပုံ ခြားနားတယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 17-18
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: ရှေ့က လက်ခံနိုင်တာနဲ့ နောက်က သိမ်းနိုင်တာ နှစ်ခုထဲက ငယ်တဲ့ကိန်းကို ယူမယ်။ စောင့်ရတာကို အနုတ်မပြဖို့ သုညနဲ့ ထပ်ယှဉ်ထားတယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 17-18
         url: https://dataintensive.net/
@@ -372,27 +425,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: ရှေ့က လက်ခံနိုင်တာနဲ့ နောက်က သိမ်းနိုင်တာ နှစ်ခုထဲက ငယ်တဲ့ကိန်းကို ယူမယ်။ စောင့်ရတာကို အနုတ်မပြဖို့ သုညနဲ့ ထပ်ယှဉ်ထားတယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 17-18
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -479,15 +511,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အစက မေးခွန်းကို နောက်တစ်ခါ ကြုံရင် ဒီလိုစဉ်းစားပါ။ စက်ထပ်မဝယ်ခင် ဘယ်နေရာမှာ အလုပ်ပုံနေလဲ တိုင်းပါ။
@@ -495,10 +518,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 17-18
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

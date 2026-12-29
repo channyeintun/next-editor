@@ -254,11 +254,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 456
-      - 460
+      - 361
+      - 365
 build:
   voiceProfile: pocket-alba-v1
   seed: 73092
@@ -318,6 +318,80 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 339 · Ordering and Causality
+    narration: အရင်အခန်းတွေမှာ အစဉ်လိုက်ဖြစ်ဖို့ လိုခဲ့တဲ့ နေရာတွေကို ပြန်စုထားတယ်။ မေးခွန်းကို မြင်မှ အဖြေရေးလို့ရတဲ့ ဥပမာမှာ တခြားမိတ္တူဆီ အဖြေက အရင်ရောက်ရင် ဖတ်သူအတွက် ဘာကြောင့် အဓိပ္ပာယ် မရှိတော့သလဲ စဉ်းစားပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 339 · Ordering and Causality
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 1
+  - id: read-2
+    chapter: p. 340 · snapshot isolation
+    narration: ငွေလွှဲတဲ့ ဥပမာမှာ တစ်ဖက်က နုတ်ပြီး နောက်တစ်ဖက် မဝင်သေးတာကို မြင်ရင် ငွေပျောက်သလို ဖြစ်မယ်။ ဘောလုံးပွဲမှာတော့ Alice က Bob ကို အသံနဲ့ ပြောလိုက်တာက အဖြစ်နှစ်ခုကို ဆက်ပေးတယ်။ ဒေတာထဲက ဆက်နွှယ်မှုနဲ့ အပြင်က ဆက်နွှယ်မှုကို ခွဲကြည့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 340 · snapshot isolation
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.72
+        y: 0.15
+  - id: read-3
+    chapter: p. 341 · The causal order is not a total order
+    narration: ဆယ့်သုံးနဲ့ ငါးထဲမှာ ဘယ်ဟာ ပိုကြီးသလဲ ချက်ချင်းပြောနိုင်တယ်။ ဒါပေမဲ့ a နဲ့ b ပါတဲ့အစု၊ b နဲ့ c ပါတဲ့အစုကို တစ်စုထဲ နောက်တစ်စု အပြည့်ပါသလားဆိုပြီး ယှဉ်ရင် ဘယ်ဘက်ကမှ မနိုင်ဘူး။ အကြောင်းအကျိုး မဆက်တဲ့ အဖြစ်နှစ်ခုကို ဒီလို မြင်ကြည့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 341 · The causal order is not a total order
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0
+  - id: read-4
+    chapter: p. 342 · Git
+    narration: Git မှာ တစ်နေရာတည်းက ခွဲထွက်ပြီး လူနှစ်ယောက် ကိုယ့်ဘက်ကိုယ် ပြင်ထားတယ်လို့ မြင်ပါ။ နှစ်ဖက် ပြန်ပေါင်းတဲ့ မှတ်တမ်းက နှစ်ခုလုံးရဲ့ နောက်မှာရှိတယ်။ ခွဲပြင်နေတုန်းကတော့ ဘယ်သူအရင်လဲ တစ်ခုတည်း ရွေးပေးစရာ မလိုဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 342 · Git
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.72
+        y: 0
+  - id: read-5
+    chapter: p. 343 · Version vectors
+    narration: အခန်းငါးမှာ key တစ်ခုတည်းကို နှစ်ယောက်ပြိုင်ပြင်သလား စစ်ခဲ့တာနဲ့ ယှဉ်ပါ။ ဒီမှာ တခြား key ကို ဖတ်ပြီးမှ ကိုယ့်ဘက်က ပြန်ရေးတာပါ ဆက်စပ်နေတယ်။ အရင် ဖတ်ခဲ့သမျှကို ဘယ်လို မှတ်မလဲဆိုတာ ပြဿနာသစ်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 343 · Version vectors
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.68
+        y: 0.607
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: ထွန်းက မေးခွန်း ဖတ်ပြီးမှ အဖြေရေးတယ်။ သူ့အဖြေကို ဖတ်ပြီး ပြန်မျှသူအထိ မူလမေးခွန်းရဲ့ သက်ရောက်မှု ဆက်ပါသွားတယ်။ [[mark:next]] လှရဲ့စာကို မေတို့မမြင်သလို လှကလည်း သူတို့စာ မမြင်ခဲ့ဘူး။ နာရီအရ တစ်ချိန်တည်း မဖြစ်လည်း ဒီအဓိပ္ပာယ်အရ တပြိုင်နက်လို့ သတ်မှတ်တယ်။ [[mark:last]] အဖြေ အရင်ရောက်လာရင် မေးခွန်းပါ ရောက်မှ ထုတ်ပြမယ်။ မဆိုင်တဲ့ ရာသီဥတုစာက စောင့်စရာမလိုဘူး။
@@ -325,8 +399,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 339-343
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -366,8 +440,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ဒီတော့ အဖြေ က ပါ။ အဖြေက မေးခွန်းကို မှီတယ်။ လှရဲ့စာက သီးခြားဖြစ်လို့ ဘယ်ဘက်မှာမဆို ထားနိုင်တယ်။ ဒီလို တချို့အတွဲပဲ ရှေ့နောက် သတ်မှတ်လို့ရတာကို partial order လို့ ခေါ်တယ်။ [[mark:notes]] အတွဲတိုင်း ဘယ်သူအရင်လဲ သတ်မှတ်လို့ရတာကို total order လို့ ခေါ်တယ်။ မူတစ်ခုတည်းလို လတ်ဆတ်မှု အာမခံရင် အကြောင်းအကျိုးအစဉ်လည်း ထိန်းပေးတယ်။ အကြောင်းအကျိုးပဲ ထိန်းရင် သီးခြားစာနှစ်စောင်ကို မိတ္တူတိုင်း တူညီတဲ့အစဉ် ပြဖို့ မလိုဘူး။ ဘယ်မူတွေ ဖတ်ပြီးမှ ရေးခဲ့သလဲ မှတ်ဖို့ မူနံပါတ်တွဲကို သော့ချက်တစ်ခုတည်းထက် ကျော်ပြီး ချဲ့သုံးနိုင်တယ်။ ဖတ်တာများရင် မှတ်ရတဲ့စရိတ် တိုးလာမယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 339-343
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: မေးခွန်း၊ အဖြေနဲ့ ရာသီဥတုစာကို အက္ခရာတစ်လုံးစီ ပေးထားတယ်။ ဖတ်ပြီးတဲ့စာတွေကို အစုထဲ မှတ်ပြီး အဖြေနေရာ ရောက်တဲ့အခါ မေးခွန်းကို အဲဒီအစုထဲမှာ ရှာမယ်။ ပထမဆုံး စည်းကမ်းပျက်တဲ့နေရာမှာ စစ်တာ ရပ်မယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 339-343
         url: https://dataintensive.net/
@@ -377,27 +458,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: မေးခွန်း၊ အဖြေနဲ့ ရာသီဥတုစာကို အက္ခရာတစ်လုံးစီ ပေးထားတယ်။ ဖတ်ပြီးတဲ့စာတွေကို အစုထဲ မှတ်ပြီး အဖြေနေရာ ရောက်တဲ့အခါ မေးခွန်းကို အဲဒီအစုထဲမှာ ရှာမယ်။ ပထမဆုံး စည်းကမ်းပျက်တဲ့နေရာမှာ စစ်တာ ရပ်မယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 339-343
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -484,15 +544,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: သင်ပုန်းပေါ်က အဆင့်တွေကို တစ်ခေါက် ပြန်လိုက်ကြည့်ပါ။ အဖြေမတိုင်ခင် မေးခွန်းကို တွေ့ရမယ်။ သီးခြားစာအတွက် အစဉ်ထပ်မတောင်းပါနဲ့။
@@ -500,10 +551,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 339-343
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

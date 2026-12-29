@@ -249,11 +249,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 366
-      - 370
+      - 294
+      - 299
 build:
   voiceProfile: pocket-alba-v1
   seed: 73074
@@ -277,7 +277,7 @@ scenes:
     chapter: တစ်စက်ပျက်ရင် အားလုံးရပ်မလား
     narration: မြို့သုံးမြို့မှာ ဆိုင်ရှာပေးတဲ့ စက်တစ်လုံးစီ ရှိတယ်။ [[mark:choice]]  ပဲခူးစက် ပျက်သွားတယ်။ ရန်ကုန်က ဆိုင်ကို ရန်ကုန်စက်တစ်လုံးနဲ့ ရှာပေးနိုင်ရင် ရှာခွင့်ပိတ်ရမလား။ [[mark:think]] တစ်ဖက်ကို ရွေးပြီး ကျန်တစ်ဖက် ဘာကြောင့် မကိုက်သလဲ စဉ်းစားကြည့်ပါ။ [[mark:clue]] ရှာမယ့် မြို့နဲ့ ပျက်တဲ့မြို့ကြား ဘယ်ဒေတာ မဖြစ်မနေ လိုသလဲ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 273-277
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 272-277
         url: https://dataintensive.net/
     actions:
       - id: show-opening
@@ -313,15 +313,103 @@ scenes:
         target:
           x: 0.49
           y: 0.82
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
-    narration: မြို့နှစ်မြို့က ဖြေနိုင်တယ်။ နိုင်ငံတစ်ဝန်း ရှာရင် မပါသေးတဲ့မြို့ကို ပြောပြရမယ်။ ရလဒ်မရှိဘူးလို့ ပြောရင် မှားမယ်။ [[mark:next]] လက်ငင်းဝန်ဆောင်မှုမှာ ပြင်ပြီးမှ သုံးခိုင်းတာ စောင့်ရလွန်းတယ်။ တစ်စက်ချင်း ဗားရှင်းမြှင့်နေချိန်မှာပါ ကျန်စက်တွေ ဆက်ဖြေနိုင်အောင် လုပ်မယ်။ [[mark:last]] မြို့အားလုံးရဲ့ နေ့ချုပ်စာရင်းဆိုရင်တော့ အပြည့်အစုံမှ လက်ခံမယ်။ ပြီးသလောက် အခြေအနေ သိမ်းလိုက်ပြီး ပျက်တာ ပြင်ပြီးမှ အဲဒီနေရာက ပြန်စနိုင်တယ်။
+  - id: read-1
+    chapter: p. 272 · Chapter 8 map
+    narration: သင်္ဘောကို ရစ်ပတ်ထားတဲ့ ရေဘဝဲလက်တံတွေမှာ Clock Error၊ Process Pauses နဲ့ Unbounded Network Delay လို့ ရေးထားတယ်။ ကိုယ်က အချိန်စေ့ပြီလို့ တွက်ထားပေမယ့် တစ်ဖက်စက်က ခဏနားနေတာလား၊ သူပြန်ပို့တဲ့စာက လမ်းမှာ ကြန့်ကြာနေတာလား။ အဖြေမရသေးတာ တစ်ခုတည်းနဲ့တော့ ခွဲမသိနိုင်ဘူး။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 273-277
+      - title: DDIA · 2017 · Ch. 8 · p. 272 · Chapter 8 map
         url: https://dataintensive.net/
     actions:
       - id: hide-choice
         type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+        y: 0.5
+  - id: read-2
+    chapter: p. 273 · The Trouble with Distributed Systems
+    narration: အဖွင့်စာပိုဒ်မှာ မိတ္တူစက် အစားထိုးတာ၊ မိတ္တူနောက်ကျတာ၊ တပြိုင်နက် ရေးတာတွေကို အရင်အခန်းတွေဆီ ပြန်ညွှန်းထားတယ်။ အောက်က ခြွင်းချက်မှာ ဒီအခန်းက စက်တွေ မှားနိုင်ပေမဲ့ တမင် လိမ်မယ်လို့ မယူဆသေးတာ သတိပြုပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 273 · The Trouble with Distributed Systems
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0
+  - id: read-3
+    chapter: p. 274 · Faults and Partial Failures
+    narration: အလယ်စာပိုဒ်မှာ စက်တစ်လုံး အတွင်းပိုင်း မှားသွားရင် မှားတဲ့အဖြေ ဆက်ပေးတာထက် ရပ်သွားတာ ဘာလို့ ပိုကောင်းသလဲ စဉ်းစားပါ။ စက်စုံဖြစ်လာရင် တစ်လုံးပဲ ရပ်ပြီး ကျန်တာတွေ ဆက်လည်နေလို့ ရွေးချယ်ရတာ ပိုခက်လာတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 274 · Faults and Partial Failures
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0.394
+  - id: read-4
+    chapter: p. 275 · Cloud Computing and Supercomputing
+    narration: အောက်ပိုင်းက ရာသီဥတုခန့်မှန်းတဲ့ အလုပ်လိုမျိုးအတွက် checkpoint ကို ရှာပါ။ အခါအားလျော်စွာ ပြီးသလောက် သိမ်းထားရင် တစ်စက်ပျက်လို့ အလုပ်ကြီးတစ်ခုလုံး ရပ်ရလည်း နောက်ဆုံးသိမ်းရာက ပြန်စနိုင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 275 · Cloud Computing and Supercomputing
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.68
+        y: 0.543
+  - id: read-5
+    chapter: p. 276 · rolling upgrade
+    narration: စာရင်းမှာ rolling upgrade ဆိုတဲ့ နေရာကို ကြည့်ပါ။ တစ်လုံးစီ ခဏရပ်ထားလည်း ဝန်ဆောင်မှု ဆက်ပေးနိုင်တဲ့စွမ်းရည်က စက်ပျက်ချိန်အပြင် ပုံမှန် ပြင်ဆင်ထိန်းသိမ်းချိန်မှာပါ အသုံးဝင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 276 · rolling upgrade
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.72
+        y: 0.693
+  - id: read-6
+    chapter: p. 277 · Error-correcting codes
+    narration: ဘောင်ထဲက ဥပမာနှစ်ခုမှာ ဘယ်အမှားကို အပေါ်အဆင့်က ကာပေးသလဲ ကြည့်ပါ။ ပို့တဲ့အချက် နည်းနည်းလွဲရင် ပြန်ပြင်နိုင်သလို TCP က ပျောက်တဲ့စာကို ပြန်ပို့နိုင်တယ်။ လုံးဝ မဆက်နိုင်တဲ့ အချိန်ကြာတာကိုတော့ ဖျောက်ပေးလို့ မရဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 277 · Error-correcting codes
+        url: https://dataintensive.net/
+    actions:
+      - id: book-6
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1.68
+        y: 0.478
+  - id: trace
+    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
+    narration: မြို့နှစ်မြို့က ဖြေနိုင်တယ်။ နိုင်ငံတစ်ဝန်း ရှာရင် မပါသေးတဲ့မြို့ကို ပြောပြရမယ်။ ရလဒ်မရှိဘူးလို့ ပြောရင် မှားမယ်။ [[mark:next]] လက်ငင်းဝန်ဆောင်မှုမှာ ပြင်ပြီးမှ သုံးခိုင်းတာ စောင့်ရလွန်းတယ်။ တစ်စက်ချင်း ဗားရှင်းမြှင့်နေချိန်မှာပါ ကျန်စက်တွေ ဆက်ဖြေနိုင်အောင် လုပ်မယ်။ [[mark:last]] မြို့အားလုံးရဲ့ နေ့ချုပ်စာရင်းဆိုရင်တော့ အပြည့်အစုံမှ လက်ခံမယ်။ ပြီးသလောက် အခြေအနေ သိမ်းလိုက်ပြီး ပျက်တာ ပြင်ပြီးမှ အဲဒီနေရာက ပြန်စနိုင်တယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 272-277
+        url: https://dataintensive.net/
+    actions:
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -361,10 +449,17 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ဒီတော့ အဖြေ က ပါ။ ရန်ကုန်က မမှီခိုရင် ဆက်ရှာပေးနိုင်တယ်။ စနစ်တစ်ခုထဲမှာ တချို့အပိုင်း အလုပ်လုပ်ပြီး တချို့ ပျက်နေနိုင်တာကို partial failure လို့ ခေါ်တယ်။ ဘယ်အခါ ဘယ်အပိုင်းက ပျက်မလဲ ကြိုမသိနိုင်ပါဘူး။ [[mark:notes]] တွက်ချက်မှု အဆင့်တိုင်းမှာ အချင်းချင်း စောင့်ရတဲ့ စူပါကွန်ပျူတာအလုပ်တွေမှာ တစ်ဖွဲ့လုံး ရပ်ပြီး ပြန်စတာ အဆင်ပြေနိုင်တယ်။ Cloud ဝန်ဆောင်မှုမှာတော့ သာမန်စက်တွေ၊ အများသုံးကွန်ရက်တွေနဲ့ မြို့တွေကြား ဆက်ရတယ်။ စက်များလာရင် တစ်ခုခု ပျက်နေတာနဲ့ ကြုံဖို့ ပိုများတယ်။ မယုံရတဲ့ အစိတ်အပိုင်းတွေနဲ့ စိတ်ချရတဲ့ ရလဒ်ရဖို့ ပြန်ပို့တာ၊ စစ်ဆေးတာတွေ ဘယ်အဆင့်အထိ ကာပေးသလဲ သတ်မှတ်ရမယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 273-277
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 272-277
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: ဆိုင်ရှာပေးနိုင်သေးတဲ့ မြို့တွေကို အစုတစ်ခုထဲ ထည့်ထားတယ်။ မေးခွန်းတစ်ခုအတွက် လိုအပ်တဲ့အစုထဲက အဲဒီမြို့တွေကို နုတ်ကြည့်မယ်။ ဘာကျန်နေသလဲဆိုတာက မဖြေနိုင်သေးတဲ့ အပိုင်းကို ပြောပြမယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 272-277
         url: https://dataintensive.net/
     actions:
       - id: hide-board
@@ -372,27 +467,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: ဆိုင်ရှာပေးနိုင်သေးတဲ့ မြို့တွေကို အစုတစ်ခုထဲ ထည့်ထားတယ်။ မေးခွန်းတစ်ခုအတွက် လိုအပ်တဲ့အစုထဲက အဲဒီမြို့တွေကို နုတ်ကြည့်မယ်။ ဘာကျန်နေသလဲဆိုတာက မဖြေနိုင်သေးတဲ့ အပိုင်းကို ပြောပြမယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 273-277
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -425,7 +499,7 @@ scenes:
     chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
     narration: လိုအပ်တဲ့ မြို့စာရင်းထဲ ပဲခူးကို ထည့်လိုက်ပါ။ [[mark:change]] ကိုယ်တိုင် အရင်ပြင်ပြီးမှ ဆက်ကြည့်ပါ။ [[mark:insert]] မူလစာသားကို မှတ်ချက်ထဲမှာ တွေ့နိုင်ပါတယ်။ ပြန်မပြေးခင် အဖြေက ဘယ်လိုပြောင်းမလဲ ခန့်မှန်းကြည့်ပါ။ [[mark:rerun]] အခု အဖြေနှစ်ခုကို တိုက်ကြည့်မယ်။ [[mark:compare]] ရန်ကုန်တစ်မြို့တည်းဆို အဆင်သင့်ပါ။ ပဲခူးပါလာရင် မပြည့်စုံတော့ဘူး။ စက်ပျက်တာ တူပေမဲ့ ဖြေရမယ့် မေးခွန်း ကွာနေတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 273-277
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 272-277
         url: https://dataintensive.net/
     actions:
       - id: highlight
@@ -466,7 +540,7 @@ scenes:
     chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
     narration: ပဲခူးဆိုင် လုံးဝမရှိတာနဲ့ ပဲခူးစက် မဖြေနိုင်တာကို ဖန်သားပြင်မှာ ဘယ်လို ခွဲပြမလဲ။ [[mark:pause]] တွက်ထားတဲ့အဖြေကို ချရေးပြီးမှ ဆက်ကြည့်ပါ။ [[mark:solution]] ရှာပြီးမှ မတွေ့ရင် သုညဆိုင်လို့ ပြပါ။ ရှာမရသေးရင် ပဲခူးရလဒ် မပါသေးကြောင်း ပြပြီး ပြန်စမ်းခွင့်ပေးပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 273-277
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 272-277
         url: https://dataintensive.net/
     actions:
       - id: show-task
@@ -481,26 +555,13 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: သင်ပုန်းပေါ်က အဆင့်တွေကို တစ်ခေါက် ပြန်လိုက်ကြည့်ပါ။ ဘာပျက်တာလဲ၊ ဘာဆက်လုပ်နိုင်သေးလဲ သီးခြားမေးပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 273-277
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 272-277
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

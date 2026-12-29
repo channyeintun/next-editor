@@ -249,11 +249,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 146
-      - 150
+      - 117
+      - 121
 build:
   voiceProfile: pocket-alba-v1
   seed: 73030
@@ -313,6 +313,80 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 95 · Column-Oriented Storage
+    narration: အရောင်းဇယား တစ်တန်းမှာ ကော်လံအများကြီး ပါနေတယ်။ တစ်ခါ မေးရင် ဘယ်နှခုကို တကယ် သုံးမလဲ။ သုံးတဲ့ ကော်လံစာရင်း အရင်ချရေးပြီးမှ နောက်က SQL နဲ့ တိုက်ကြည့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 3 · p. 95 · Column-Oriented Storage
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 1
+  - id: read-2
+    chapter: p. 96 · fact_sales.quantity
+    narration: SQL ထဲမှာ fact_sales က ယူတဲ့ နေ့ရက်နံပါတ်၊ ပစ္စည်းနံပါတ်နဲ့ အရေအတွက် သုံးခုကို ဝိုင်းပါ။ ဖောက်သည်နံပါတ်နဲ့ ဈေးနှုန်းပါ ဖတ်ရင် ဒီမေးခွန်းရဲ့ အဖြေပြောင်းသလား။ မလိုတာတွေ မဖတ်ရအောင် ဘယ်လိုသိမ်းမလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 3 · p. 96 · fact_sales.quantity
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.72
+        y: 0
+  - id: read-3
+    chapter: p. 97 · Figure 3-10
+    narration: ပုံထဲက ကော်လံတစ်ခုစီကို သီးခြားဖတ်ကြည့်ပါ။ တတိယအရောင်းကို ပြန်ဆောက်ချင်ရင် လိုတဲ့ဖိုင်တိုင်းရဲ့ တတိယနေရာက တန်ဖိုးတွေ ယူရမယ်။ တစ်ဖိုင်တည်းကိုပဲ အစဉ်ပြောင်းလိုက်ရင် အရောင်းမှတ်တမ်းတွေ ဘာဖြစ်မလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 3 · p. 97 · Figure 3-10
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.97
+        y: 0.097
+  - id: read-4
+    chapter: p. 98 · Figure 3-11
+    narration: အပေါ်က ပစ္စည်းနံပါတ် သုံးဆယ့်တစ် ပေါ်တဲ့နေရာတိုင်းကို အောက်က သက်ဆိုင်ရာအတန်းမှာ တစ်လို့ မှတ်ထားတယ်။ ရှေ့ဆုံး သုညငါးခုနောက်က တစ်လေးခုကို တစ်လုံးချင်း မရေးဘဲ ဆက်တိုက် ဘယ်နှခုစီလဲဆိုတာနဲ့ သိမ်းလို့ရတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 3 · p. 98 · Figure 3-11
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 2
+        y: 0.096
+  - id: read-5
+    chapter: p. 99 · store_sk
+    narration: စာမျက်နှာထိပ်မှာ ပစ္စည်း သုံးဆယ့်တစ်နဲ့ ဆိုင် သုံး နှစ်ခုလုံး ကိုက်ရမယ်။ အဲဒီ bitmap နှစ်ခုမှာ တူညီတဲ့ အကွက်နှစ်ခုလုံး တစ်ဖြစ်မှ အဖြေထဲ ယူတယ်။ အရင်စာမျက်နှာက ပစ္စည်းသုံးမျိုးထဲ တစ်မျိုးမျိုးဆိုရင်ရော ဘာပြောင်းမလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 3 · p. 99 · store_sk
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.72
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: အတန်းလေးတန်းမှာ ဆိုင်အေဖြစ်တဲ့ နေရာကို တစ်၊ မဟုတ်တာကို သုညနဲ့ ခြစ်မယ်။ ဒါက ဆိုင်အေအတွက် bitmap ပါ။ [[mark:next]] စာအုပ်ခုနစ် ဖြစ်တဲ့ အတန်းတွေကိုလည်း သီးခြားခြစ်တယ်။ ပထမ၊ တတိယနဲ့ စတုတ္ထ နေရာမှာ တစ်ရမယ်။ [[mark:last]] နှစ်ခုလုံး တစ်ဖြစ်တဲ့ နေရာပဲယူတော့ ပထမနဲ့ နောက်ဆုံးပဲ ကျန်တယ်။ ငွေတစ်ရာနဲ့ လေးရာကို ပေါင်းရင် ငါးရာရပြီ။
@@ -320,8 +394,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 95-99
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -361,8 +435,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ရွေးစရာထဲက အဖြေ က ကို ကြည့်ပါ။ ဆိုင်နဲ့ စာအုပ်က အတန်းရွေးပေးပြီး ရောင်းငွေကို ပေါင်းပေးမယ်။ တိုင်လိုက် သီးခြားသိမ်းထားရင် ကျန်တိုင်တွေ မသယ်ရလို့ အများကြီး ဖတ်တဲ့အခါ သက်သာတယ်။ [[mark:notes]] အနည်းဆုံး တစ်ခုကိုက်ရင် ရတဲ့အခါ အော်နဲ့ ပေါင်းတယ်။ သုညရှည်ရှည် ဆက်နေရင် ဘယ်နှလုံးဆက်နေလဲပဲ မှတ်ပြီး ချုံ့နိုင်တယ်။ တန်ဖိုးအမျိုးအစားနဲ့ ထပ်နှုန်းကြည့်ပြီး ချုံ့နည်းရွေးပါ။ ကပ်နေတဲ့ တန်ဖိုးတွေပေါ် တစ်ကြိမ်မှာ အစုလိုက် တွက်တာကို vectorized processing လို့ခေါ်တယ်။ တိုင်မိသားစုအလိုက် စုထားပေမဲ့ အတွင်းမှာ အတန်းလိုက်သိမ်းတဲ့စနစ်နဲ့ ဒီတိုင်လိုက်ဖတ်နည်း မရောပါနဲ့။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 95-99
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: နေရာတူတာတွေကို သုံးတိုင်လုံးက တစ်ခါတည်း တွဲယူတယ်။ ပထမနှစ်တိုင်က စစ်ပေးပြီး သုံးတိုင်မြောက်က တန်ဖိုးကို ပေါင်းပေးမှာပါ။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 95-99
         url: https://dataintensive.net/
@@ -372,27 +453,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: နေရာတူတာတွေကို သုံးတိုင်လုံးက တစ်ခါတည်း တွဲယူတယ်။ ပထမနှစ်တိုင်က စစ်ပေးပြီး သုံးတိုင်မြောက်က တန်ဖိုးကို ပေါင်းပေးမှာပါ။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 95-99
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -446,7 +506,9 @@ scenes:
             b = [1,0,1,1]
 
             money = [100,200,300,400]\n"
-        text: "print(sum(v for x,y,v in zip(a,b,money) if x or y))\n# "
+        text: "print(sum(v for x,y,v in zip(a,b,money) if x or y))
+
+          # "
         cadence: block
       - id: rerun
         type: runtime.run
@@ -483,15 +545,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အဆင့်သုံးခုကို ပြန်ကြည့်ရင်း ဒီအချက်ကို မှတ်ထားပါ။ တစ်နေရာတည်းက ဘစ်တွေဟာ တစ်တန်းတည်းကို ညွှန်းရမယ်။
@@ -499,10 +552,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 95-99
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

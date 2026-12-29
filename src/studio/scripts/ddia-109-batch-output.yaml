@@ -251,11 +251,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 541
-      - 545
+      - 433
+      - 436
 build:
   voiceProfile: pocket-alba-v1
   seed: 73109
@@ -315,6 +315,66 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 411 · Building search indexes
+    narration: အောက်က Lucene မှာ စကားလုံးတစ်လုံး ရှာလိုက်ရင် ပါဝင်တဲ့ စာတမ်းအမှတ်တွေ ပြန်ရမယ်။ အဲဒီ postings list ကို အစုလိုက် အရင်ဆောက်ထားတာပါ။ ဒီအလုပ်ရဲ့ အထွက်ကို နောက်ထပ် ရှာဖွေမှုတိုင်းမှာ ပြန်သုံးရတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 10 · p. 411 · Building search indexes
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 0.776
+  - id: read-2
+    chapter: p. 412 · Key-value stores as batch process output
+    narration: လူအမှတ်ပေးရင် မိတ်ဆွေအကြံပြုစာရင်း ပြန်ပေးတဲ့ နမူနာကို ကြည့်ပါ။ တွက်တဲ့စက်တိုင်းက အဖြေတစ်ခုတိုင်းကို လက်ရှိသုံးနေတဲ့ စာရင်းဆီ လှမ်းရေးရင် အောက်က အချက်နှစ်ခု ဖြစ်လာမယ်။ ကူးရတာ နှေးမယ်၊ ဖတ်နေသူတွေလည်း ထိခိုက်မယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 10 · p. 412 · Key-value stores as batch process output
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0.416
+  - id: read-3
+    chapter: p. 413 · Voldemort
+    narration: ဒီဥပမာမှာ ဖိုင်အသစ် ကူးနေတုန်း အဟောင်းကိုပဲ ဆက်ဖတ်ပေးတယ်။ ဖိုင်အစုံရမှ မူအသစ်ကို တစ်ချက်တည်း ပြောင်းသုံးမယ်။ အဟောင်း မပြင်ထားလို့ အသစ်မှာ အမှားတွေ့ရင် ချက်ချင်း ပြန်ရွေးနိုင်တာ သတိထားပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 10 · p. 413 · Voldemort
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.72
+        y: 0.255
+  - id: read-4
+    chapter: p. 414 · human fault tolerance
+    narration: ပထမအချက်မှာ ကုဒ်အဟောင်း ပြန်တင်ရုံနဲ့ ရေးမှားပြီးသား စာရင်း မပြင်နိုင်တာကို ကြည့်ပါ။ အဝင်မူရင်း ကျန်သေးရင် အဖြေကို ပြန်ဆောက်လို့ရတယ်။ မနေ့က အထွက်နဲ့ ဒီနေ့ ကွာဟချက်ကို စစ်တဲ့ အလုပ်တစ်ခုလည်း သီးခြားထားနိုင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 10 · p. 414 · human fault tolerance
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.72
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: စာအုပ်နံပါတ်တွေနဲ့ စကားလုံးတွေကို ဖတ်ပြီး စကားလုံးတစ်လုံးစီကနေ ပါဝင်တဲ့ စာအုပ်နံပါတ်စာရင်းဆီ ပြန်ညွှန်းတဲ့ အညွှန်း ဆောက်မယ်။ [[mark:next]] အပိုင်းနှစ်ခုသာ ပြီးတယ်။ အလုပ်တစ်ခု ပျက်လို့ ပြန်လုပ်ရင် မအောင်မြင်တဲ့အကြိမ်ရဲ့ ဖိုင်တွေကို ဖယ်ပြီး အသစ် သပ်သပ်ထုတ်ပါ။ ဖတ်သူတွေက ပထမမူကို မြင်နေတုန်းပါ။ [[mark:last]] သုံးခုစလုံးရပြီး အရွယ်နဲ့ ရလဒ်နမူနာတွေ စစ်ပြီးရင် ဖတ်မယ့်မူကို တစ်ချက်တည်း ပြောင်းပေးပါ။ လွဲနေတာတွေ့ရင် အဟောင်းကို ပြန်ရွေးလို့ရတယ်။
@@ -322,8 +382,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 411-414
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -363,8 +423,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: အဖြေ က က ဘာလို့ ကိုက်သလဲ ပြန်စစ်ရအောင်။ မပြည့်တဲ့ အညွှန်းကို ဖွင့်ပေးရင် ရှိတဲ့စာအုပ်ကို မရှိဘူးလို့ မှားပြမယ်။ အဟောင်းကို ဆက်သုံးပြီး အသစ်ပြည့်စုံကြောင်း အရင်စစ်ပါ။ [[mark:notes]] အညွှန်းအပြင် ကုန်ပစ္စည်းအလိုက် အကြံပြုစာရင်းကိုလည်း သော့နဲ့တန်ဖိုး ဖိုင်တွေအဖြစ် ထုတ်ပြီး အစုလိုက် တင်နိုင်တယ်။ စက်အများကြီးကနေ ဝန်ဆောင်မှုပေးနေတဲ့ စာရင်းထဲ တစ်ကြောင်းစီ လှမ်းရေးရင် ဝန်ပိနိုင်သလို မအောင်မြင်တဲ့အကြိမ်က ရေးပြီးသားတွေကို အလိုလို ပြန်ဖျက်မပေးနိုင်ဘူး။ ပြင်တဲ့စာအုပ် နည်းရင် အညွှန်းတစ်ခုလုံး ပြန်ဆောက်တာနဲ့ အပိုင်းအသစ်လေးတွေ ထပ်ရေးပြီး နောက်မှ ပေါင်းတာ နှိုင်းကြည့်ပါ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 411-414
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: လိုအပ်တဲ့ ဖိုင်အမည်တွေနဲ့ ရောက်ပြီးသား ဖိုင်အမည်တွေကို အစုနှစ်ခု ခွဲထားတယ်။ နှစ်စု တူမတူ စစ်ပြီးမှ ဘယ်မူကို ဖတ်ခွင့်ပေးမလဲ ရွေးတယ်။ ဒီကုဒ်က ဖိုင်ကူးတဲ့အလုပ်ကို ချန်ထားပြီး မူရွေးတဲ့ ဆုံးဖြတ်ချက်ကိုပဲ ပြထားတယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 411-414
         url: https://dataintensive.net/
@@ -374,27 +441,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: လိုအပ်တဲ့ ဖိုင်အမည်တွေနဲ့ ရောက်ပြီးသား ဖိုင်အမည်တွေကို အစုနှစ်ခု ခွဲထားတယ်။ နှစ်စု တူမတူ စစ်ပြီးမှ ဘယ်မူကို ဖတ်ခွင့်ပေးမလဲ ရွေးတယ်။ ဒီကုဒ်က ဖိုင်ကူးတဲ့အလုပ်ကို ချန်ထားပြီး မူရွေးတဲ့ ဆုံးဖြတ်ချက်ကိုပဲ ပြထားတယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 411-414
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -481,15 +527,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အစက မေးခွန်းကို နောက်တစ်ခါ ကြုံရင် ဒီလိုစဉ်းစားပါ။ ဖိုင်အသစ်ကို သပ်သပ်ဆောက်၊ စစ်ပြီးမှ ဖတ်သူဆီ အပြည့်ပေးပါ။
@@ -497,10 +534,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 411-414
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

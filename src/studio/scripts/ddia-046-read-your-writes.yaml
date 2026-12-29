@@ -249,11 +249,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 226
-      - 230
+      - 183
+      - 186
 build:
   voiceProfile: pocket-alba-v1
   seed: 73046
@@ -313,6 +313,66 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 161 · Problems with Replication Lag
+    narration: အောက်ပိုင်းက ဖတ်အားခွဲတဲ့နည်းမှာ ခေါင်းဆောင်က ရေးချက်တွေကို ကိုင်ပြီး နောက်လိုက်တွေကို ဖတ်သူတွေ ခွဲပို့တယ်။ နောက်လိုက်များလာလေလေ အားလုံးကို စောင့်တဲ့ စည်းကမ်းကြောင့် တစ်လုံးပျက်ရင် ရေးမရနိုင်တာ ဘယ်လိုဖြစ်မလဲ စဉ်းစားပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 161 · Problems with Replication Lag
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 0.973
+  - id: read-2
+    chapter: p. 162 · Reading Your Own Writes
+    narration: ခေါင်းစဉ်အပေါ်မှာ ကူးယူမှု နောက်ကျချိန်က ပုံမှန် နည်းပေမဲ့ ကွန်ရက်မကောင်းရင် မိနစ်ချီနိုင်ကြောင်း ရှင်းထားတယ်။ အောက်က စာရေးသူနေရာမှာ ကိုယ်တိုင် ဝင်ကြည့်ပါ။ ရေးတာကို တစ်စက်က လက်ခံပြီး ချက်ချင်း ပြန်ကြည့်တာကို တခြားစက်က ဖြေရင် ဘာတွေ့မလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 162 · Reading Your Own Writes
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0.811
+  - id: read-3
+    chapter: p. 163 · Figure 5-3
+    narration: ပုံမှာ အပေါ်ဆုံးက လူတစ်ယောက်တည်းက မှတ်ချက်ရေးပြီး အဲဒီမှတ်ချက်ကို ပြန်မေးထားတယ်။ ဒုတိယနောက်လိုက်ဆီ အမေးရောက်တဲ့နေရာကို ရှာပါ။ ခေါင်းဆောင်က ကူးပို့လိုက်တဲ့ မြားက အဲဒီနောက်မှ ရောက်လို့ အဖြေထဲ မှတ်ချက် မပါလာဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 163 · Figure 5-3
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 2.35
+        y: 0
+  - id: read-4
+    chapter: p. 164 · cross-device
+    narration: အပေါ်ပိုင်းက ဖုန်းနဲ့ ကွန်ပျူတာ နှစ်ခုသုံးသူကို ကြည့်ပါ။ ဖုန်းက ကိုယ်ရေးထားတဲ့ မှတ်တမ်းနေရာကို သိပေမဲ့ ကွန်ပျူတာမှာ မသိနိုင်သေးဘူး။ အိမ်ကလိုင်းနဲ့ ဖုန်းလိုင်းကလည်း စက်စုတစ်ခုတည်းဆီ ရောက်ချင်မှ ရောက်မယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 164 · cross-device
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.72
+        y: 0.08
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: ခေါင်းဆောင်က ဝယ်ထားကြောင်း မှတ်တယ်။ အဖြေထဲ ပြန်ပါတဲ့ အမှတ် ငါးဆယ့်နှစ်ကို ကိုယ့်ဘက်မှာ မှတ်ထားမယ်။ [[mark:next]] အနီးဆုံးမိတ္တူက နှစ်ဆင့် နောက်ကျနေတယ်။ ဒီလို ကူးယူမှုနောက်ကျတာကို replication lag လို့ခေါ်တယ်။ အမီလိုက်တဲ့အထိ စောင့်နိုင်တယ်။ [[mark:last]] တခြားမိတ္တူက ငါးဆယ့်သုံးအထိ ပြီးပြီဆို အဲဒီကို ရွှေ့ဖတ်နိုင်တယ်။ မရှိရင် ခေါင်းဆောင်ဆီ တိုက်ရိုက်သွားမယ်။
@@ -320,8 +380,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 161-164
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -361,8 +421,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: အဖြေ ခ က ဘာလို့ ကိုက်သလဲ ပြန်စစ်ရအောင်။ ကိုယ်ရေးလိုက်တဲ့ နေရာအထိ လုပ်ပြီးတဲ့ မိတ္တူကို ရွေးပါ။ ဒါဆို ကိုယ်ရေးတာကို ကိုယ်ပြန်မြင်ရမယ်။ တခြားသူ နောက်မှ ဝယ်တဲ့ လက်မှတ်တွေပါ မြင်ရမယ်လို့ မဆိုလိုဘူး။ [[mark:notes]] အသစ်ထပ်မရေးတော့ဘဲ အပြောင်းအလဲတွေ အကုန်ရောက်တဲ့အခါ နောက်ဆုံးမှာ တူလာမယ်ဆိုတာ eventual consistency ပါ။ ဘယ်နှစက္ကန့်အတွင်း တူမယ်လို့ မပြောဘူး။ ရေးပြီး တစ်မိနစ်ပဲ ခေါင်းဆောင်ဆီ ပို့တဲ့နည်းမှာ နှစ်မိနစ် နောက်ကျရင် ပျက်မယ်။ ဖုန်းမှာ ရေးပြီး ကွန်ပျူတာမှာ ဖတ်ရင် အမှတ်ကို ဖုန်းတစ်လုံးထဲ မထားဘဲ အကောင့်အလိုက် မျှသုံးရမယ်။ နေရာဝေးတဲ့ စက်တွေဆီ ရောက်နိုင်တာပါ စီစဉ်ပါ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 161-164
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: နောက်လိုက်တစ်လုံးစီ ဘယ်နေရာအထိ လုပ်ပြီးပြီလဲဆိုတာ စာရင်းတစ်ခုနဲ့ ပြထားတယ်။ အစဉ်လိုက် လိုက်စစ်ပြီး လိုတဲ့နေရာကို ရောက်ပြီးသူ ပထမတစ်လုံးကို ရွေးတယ်။ ဒီနမူနာမှာ လိုအပ်ချက်မီသူ တစ်လုံးတော့ ရှိတယ်လို့ ယူထားတယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 161-164
         url: https://dataintensive.net/
@@ -372,27 +439,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: နောက်လိုက်တစ်လုံးစီ ဘယ်နေရာအထိ လုပ်ပြီးပြီလဲဆိုတာ စာရင်းတစ်ခုနဲ့ ပြထားတယ်။ အစဉ်လိုက် လိုက်စစ်ပြီး လိုတဲ့နေရာကို ရောက်ပြီးသူ ပထမတစ်လုံးကို ရွေးတယ်။ ဒီနမူနာမှာ လိုအပ်ချက်မီသူ တစ်လုံးတော့ ရှိတယ်လို့ ယူထားတယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 161-164
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -479,15 +525,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အစက မေးခွန်းကို နောက်တစ်ခါ ကြုံရင် ဒီလိုစဉ်းစားပါ။ ကိုယ်ရေးတဲ့ အမှတ်ကို မှတ်ပြီး အဲဒီအထိ ရောက်မှ ဖတ်ပါ။
@@ -495,10 +532,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 161-164
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

@@ -252,11 +252,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 556
-      - 560
+      - 446
+      - 448
 build:
   voiceProfile: pocket-alba-v1
   seed: 73112
@@ -316,6 +316,52 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 424 · Graphs and Iterative Processing
+    narration: PageRank ဥပမာမှာ စာမျက်နှာတစ်ခုဆီ ဘယ်စာမျက်နှာတွေက လင့်ခ်ပေးထားသလဲ ကြည့်တယ်။ အလယ်က မှတ်ချက်ကို ဖတ်ပါ။ ဒီမှာ ချိတ်ဆက်နေတဲ့အရာက ဒေတာကိုယ်တိုင်ပါ။ တွက်တဲ့အဆင့်တွေကို မြားနဲ့ဆက်ထားတဲ့ ပုံနဲ့ ခွဲမှတ်ရမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 10 · p. 424 · Graphs and Iterative Processing
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 0
+  - id: read-2
+    chapter: p. 425 · The Pregel processing model
+    narration: အမှတ်တစ်ခုက အိမ်နီးချင်းဆီ စာပို့ရင် ဒီအလှည့်ထဲမှာ ဆက်သုံးလို့ မရသေးဘူး။ အောက်က အလှည့်ကြား စောင့်ရတဲ့အချက်ကို ကြည့်ပါ။ ရှေ့အလှည့် စာအားလုံး ရောက်မှ နောက်အလှည့် စတာကြောင့် ဘယ်စက်က အရင်ပြီးသလဲအပေါ် မမှီတော့ဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 10 · p. 425 · The Pregel processing model
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0
+  - id: read-3
+    chapter: p. 426 · Parallel execution
+    narration: အပေါ်မှာ အလှည့်အဆုံးက မိတ္တူကို သုံးပြီး ပျက်ရင် အားလုံး နောက်ဆုတ်ပုံ ပါတယ်။ အောက်မှာတော့ အမှတ်နံပါတ်နဲ့ ခွဲလိုက်တဲ့အခါ စကားပြောများတဲ့ အိမ်နီးချင်းတွေ စက်ကွဲသွားနိုင်တယ်။ ကွန်ရက်စရိတ်ကြောင့် တစ်စက်တည်းနဲ့ ပိုမြန်နိုင်တာ အရင်တိုင်းပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 10 · p. 426 · Parallel execution
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0.135
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: အေမှာ သတင်းရှိလို့ ဘီဆီ ပို့တယ်။ ဘီဆီပို့ထားတာကို ဒီအလှည့်ထဲမှာ ချက်ချင်း ထပ်မပို့ဘဲ စက်အားလုံး ဒီအဆင့်ပြီးအောင် စောင့်မယ်။ [[mark:next]] ဘီက အသစ်ရတဲ့စာကို သုံးပြီး စီဆီ ပို့တယ်။ သတင်းရဖူးတဲ့ ရွာကို မှတ်ထားမယ်။ အသစ်မရတဲ့ နေရာမှာ ဒီတွက်နည်းအရ ဆက်လုပ်စရာ မရှိဘူး။ [[mark:last]] စီကနေ ဒီကို တတိယအလှည့်မှ ရောက်တယ်။ ဒီကနေ ဆက်သွားစရာ မရှိရင် ပို့စရာစာလည်း မကျန်၊ အမှတ်အားလုံး နားပြီဆိုတာနဲ့ ပြီးပါပြီ။
@@ -323,8 +369,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 424-426
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -364,8 +410,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: အဖြေ ခ က ဘာလို့ ကိုက်သလဲ ပြန်စစ်ရအောင်။ အလှည့်တစ်ခါမှာ လမ်းတစ်ခုသာ ကူးနိုင်တယ်။ အမှတ်တစ်ခုချင်း ကိုယ့်အခြေအနေကိုယ် မှတ်ပြီး အရင်အလှည့်က စာတွေကို ဖတ်ကာ နောက်အလှည့်အတွက် စာထုတ်ပေးတာက Pregel ပုံစံပါ။ [[mark:notes]] အဆင့်တိုင်းမှာ အမှတ်အားလုံးရဲ့ အခြေအနေကို ဖိုင်ပြန်ဖတ်၊ ပြန်ရေးရင် စရိတ်ကြီးတယ်။ အလှည့်အချို့ပြီးမှ အတူတူ သိမ်းပြီး ပျက်ရင် အဲဒီနေရာ ပြန်ဆုတ်နိုင်တယ်။ ဒီမှာ ဂရပ်ဆိုတာ ရွာနဲ့လမ်းတွေလို အချက်အလက်ကိုယ်တိုင် ဆက်နေတာပါ။ တွက်တဲ့အဆင့်တွေကို ဆက်ပြတဲ့ ပုံနဲ့ ခွဲမှတ်ပါ။ အချင်းချင်း ဆက်သွယ်ရများရင် ကွန်ရက်စရိတ်ကြောင့် စက်တစ်လုံးမှာ ဆံ့သမျှ အရင် စမ်းသင့်တယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 424-426
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: တစ်ရွာက တစ်နေရာပဲ ဆက်သွားနိုင်တဲ့ လမ်းပုံစံနဲ့ စထားတယ်။ အခုမှ သတင်းရတဲ့ရွာတွေဆီကနေ တစ်ဆင့်ဆက်သွားပြီး ရောက်ဖူးတာတွေ နုတ်မယ်။ လှည့်ပြီးမှ ရောက်ဖူးစာရင်းထဲ ထည့်လို့ တစ်လှည့်တည်းနဲ့ နှစ်ဆင့် မကူးနိုင်ဘူး။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 424-426
         url: https://dataintensive.net/
@@ -375,27 +428,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: တစ်ရွာက တစ်နေရာပဲ ဆက်သွားနိုင်တဲ့ လမ်းပုံစံနဲ့ စထားတယ်။ အခုမှ သတင်းရတဲ့ရွာတွေဆီကနေ တစ်ဆင့်ဆက်သွားပြီး ရောက်ဖူးတာတွေ နုတ်မယ်။ လှည့်ပြီးမှ ရောက်ဖူးစာရင်းထဲ ထည့်လို့ တစ်လှည့်တည်းနဲ့ နှစ်ဆင့် မကူးနိုင်ဘူး။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 424-426
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -482,15 +514,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အစက မေးခွန်းကို နောက်တစ်ခါ ကြုံရင် ဒီလိုစဉ်းစားပါ။ အလှည့်တစ်ခုအတွက် ရလာတဲ့စာကို နောက်အလှည့် စာနဲ့ မရောပါနဲ့။
@@ -498,10 +521,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 424-426
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

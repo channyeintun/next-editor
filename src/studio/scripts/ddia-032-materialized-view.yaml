@@ -247,11 +247,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 156
-      - 160
+      - 123
+      - 126
 build:
   voiceProfile: pocket-alba-v1
   seed: 73032
@@ -311,6 +311,66 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 101 · Data Cubes and Materialized Views
+    narration: တစ်နေ့စာ ရောင်းရငွေကို မေးတိုင်း ပြန်တွက်ပေးမလား၊ အဖြေကို တစ်ခါတည်း တွက်သိမ်းထားမလား။ ပုံမှန် view နဲ့ materialized view မှာ ဘာကို သိမ်းထားတာ ကွာသလဲ။ မနေ့က အရောင်းတစ်ခု ပြန်ဖျက်ရင် ဘာထပ်ပြင်ရမလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 3 · p. 101 · Data Cubes and Materialized Views
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 0.795
+  - id: read-2
+    chapter: p. 102 · Figure 3-12
+    narration: ပုံမှာ အလျားလိုက် တစ်တန်းသွားရင် တစ်ရက်တည်းက ပစ္စည်းမျိုးစုံရဲ့ ရောင်းရငွေ ဖြစ်တယ်။ ဒေါင်လိုက် တစ်ကော်လံဆင်းရင် ပစ္စည်းတစ်မျိုးတည်းရဲ့ ရက်အမျိုးမျိုးက ရငွေကို ရမယ်။ ညာအောက်ဆုံးက ဘာကိုပြမလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 3 · p. 102 · Figure 3-12
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 2.35
+        y: 0.311
+  - id: read-3
+    chapter: p. 103 · Summary
+    narration: ကြိုတွက်ထားတဲ့ ပုံမှာ ရက်နဲ့ ပစ္စည်းပဲ ရှိတယ်ဆိုရင် ဆိုင်တစ်ဆိုင်တည်းရဲ့ ရောင်းရငွေကို ခွဲထုတ်ပေးလို့ရဦးမလား။ ဘာတွေ မေးလာမယ်မှန်း ကြိုမသိတဲ့အခါ မူလအရောင်းတစ်ကြောင်းချင်းကိုပါ ဘာကြောင့် ထားသင့်လဲ ပြန်စဉ်းစားပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 3 · p. 103 · Summary
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.72
+        y: 0
+  - id: read-4
+    chapter: p. 104 · OLTP
+    narration: အခန်းအဆုံးမှာ ကိုယ့်ဝန်ကို အရင်ပြောပြီးမှ သိုလှောင်နည်းကို ရွေးကြည့်ပါ။ တစ်ယောက်ချင်းရဲ့ လက်ကျန်ပြင်တာ၊ အမည်အစဉ်လိုက် ရှာတာနဲ့ တစ်နှစ်စာ အရောင်းစုတာတို့အတွက် ဘယ်ဖိုင်တွေ ဖတ်ရမလဲ ပုံဆွဲပြီး နှိုင်းပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 3 · p. 104 · OLTP
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.72
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: ပြေစာတစ်စောင်ချင်း ရှိနေချိန်မှာ အမျိုးမျိုး စစ်ထုတ်မေးနိုင်တယ်။ နေ့တိုင်း ထပ်မေးတဲ့ မေးခွန်းကိုတော့ အစကနေ ပေါင်းနေရမယ်။ [[mark:next]] ဆိုင်နဲ့ရက် ဆုံတဲ့အကွက်မှာ ပေါင်းလဒ် သိမ်းထားမယ်။ တိုင်လိုက်ပေါင်းရင် ဆိုင်တစ်ဆိုင်ရဲ့ ရက်စုံ၊ တန်းလိုက်ပေါင်းရင် တစ်ရက်ရဲ့ ဆိုင်စုံ ရနိုင်တယ်။ [[mark:last]] ဈေးအလိုက် အတိုင်းအတာ မပါခဲ့လို့ ဈေးကြီးတဲ့ပြေစာကိုတော့ အကွက်ထဲကနေ ပြန်ခွဲမရတော့ဘူး။ မူလပြေစာကို ပြန်ဖတ်ရမယ်။
@@ -318,8 +378,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 101-104
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -359,8 +419,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ဒီတော့ အဖြေ က ပါ။ နှစ်မျိုးလုံး တစ်ထောင့်နှစ်ရာပါ။ ပထမအမျိုးမှာ တစ်ထောင်ကျော်တာ တစ်စောင်မှ မရှိပေမဲ့ ဒုတိယမှာ တစ်စောင်ရှိတယ်။ စုစုပေါင်းတူပြီး အဖြေကွဲနေလို့ ပြန်မတွက်နိုင်ဘူး။ [[mark:notes]] သာမန် view က မေးခွန်းကို နာမည်ပေးထားပြီး ဖတ်မှ တွက်တယ်။ materialized view က အဖြေကိုပါ တကယ်သိမ်းထားလို့ အမြန်ရတယ်။ မူရင်းပြောင်းရင် အဖြေကိုပါ ပြန်ညှိရတယ်။ အတိုင်းအတာအများကြီးနဲ့ အုပ်စုအလိုက် ကြိုပေါင်းထားတာ data cube ပါ။ နေရာနဲ့ ပြင်စရိတ်ကြောင့် အမြဲမေးတဲ့ ပုံစံအတွက်ပဲ ကြိုလုပ်ပြီး အသေးစိတ်ကိုတော့ မဖျက်ပါနဲ့။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 101-104
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: ပထမအဖြေမှာ ငွေပေါင်းပြမယ်။ ဒုတိယမှာ သတ်မှတ်ဈေး ကျော်မကျော် တစ်စောင်စီ စစ်ပြီး မှန်တဲ့ အကြိမ်ကို ရေမယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 101-104
         url: https://dataintensive.net/
@@ -370,27 +437,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: ပထမအဖြေမှာ ငွေပေါင်းပြမယ်။ ဒုတိယမှာ သတ်မှတ်ဈေး ကျော်မကျော် တစ်စောင်စီ စစ်ပြီး မှန်တဲ့ အကြိမ်ကို ရေမယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 101-104
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -477,15 +523,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: သင်ပုန်းပေါ်က အဆင့်တွေကို တစ်ခေါက် ပြန်လိုက်ကြည့်ပါ။ အကျဉ်းချုပ်မှာ ဘာတွေ ပျောက်သွားသလဲ မေးပြီး မူရင်းကို ထိန်းထားပါ။
@@ -493,10 +530,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 101-104
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

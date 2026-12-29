@@ -248,11 +248,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 51
-      - 55
+      - 58
+      - 61
 build:
   voiceProfile: pocket-alba-v1
   seed: 73011
@@ -312,6 +312,66 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 36 · The network model
+    narration: သစ်ပင်ထဲမှာ ကလေးတစ်ခုအတွက် မိဘတစ်ခုပဲ ရှိတဲ့ စည်းကမ်းကို ဖြုတ်ကြည့်ပါ။ မှတ်တမ်းတစ်ခုဆီ သွားဖို့ လမ်းအများကြီး ဖြစ်လာပြီ။ ဒီလမ်းတွေထဲက ဘယ်လမ်းကို လိုက်မလဲဆိုတာ ဘယ်သူ တာဝန်ယူရမလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 2 · p. 36 · The network model
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 0.958
+  - id: read-2
+    chapter: p. 37 · The relational model
+    narration: အပေါ်ပိုင်းက လမ်းကြောင်းလိုက်သွားရတဲ့နည်းနဲ့ အောက်ပိုင်းက ဇယားနည်းကို ယှဉ်ပါ။ ဆက်စပ်တဲ့ စာရင်းတွေကို ဘယ်အစဉ်နဲ့ ဖတ်မလဲဆိုတာ query optimizer ကို ရွေးခိုင်းရင် အညွှန်းအသစ် ထပ်ထည့်တဲ့နေ့မှာ မူရင်းမေးခွန်း ပြန်ရေးရသလား။
+    sources:
+      - title: DDIA · 2017 · Ch. 2 · p. 37 · The relational model
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 1
+  - id: read-3
+    chapter: p. 38 · Comparison to document databases
+    narration: လူတစ်ယောက်ရဲ့ အလုပ်တွေကို document ထဲမှာ အတူထည့်ထားပေမဲ့ ကျောင်းနဲ့ အဖွဲ့အစည်းလို အများသုံး အချက်အလက်တွေကို ဘယ်လိုညွှန်းသလဲ ကြည့်ပါ။ နံပါတ်နဲ့ ပြန်ချိတ်တဲ့နေရာမှာ relational နည်းနဲ့ ဘာတွေ တူသွားလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 2 · p. 38 · Comparison to document databases
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0.462
+  - id: read-4
+    chapter: p. 39 · joins
+    narration: ကိုယ်ရေးမှတ်တမ်းတစ်စောင်လုံးကို ဖတ်တာကနေ လူအများကြားက အဆက်အသွယ်ကို ရှာတာဆီ ပြောင်းကြည့်ပါ။ ဒေတာဘေ့စ်က ပေါင်းမပေးရင် ကိုယ်ရေးတဲ့ကုဒ်က အကြိမ်ကြိမ် လှမ်းယူပြီး ပေါင်းဖို့ လိုလာမယ်။ ဘယ်အလုပ်က ပိုများလဲ အရင်တွက်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 2 · p. 39 · joins
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.72
+        y: 0.025
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: သစ်ပင်ပုံစံ အဟောင်းမှာ မှတ်တမ်းတစ်ခုရဲ့ အပေါ်မှာ မိဘတစ်ခုပဲ ရှိတယ်။ ဆိုင်နှစ်ဆိုင်က စာအုပ်တစ်မျိုးကို တူတူသုံးချင်ရင် ကူးထားရမလား၊ အပြင်မှာ တွဲမလား ဆုံးဖြတ်ရတယ်။ [[mark:next]] နက်ဝပ်ပုံစံမှာ မိဘများများနဲ့ ချိတ်နိုင်ပြီ။ ဒါပေမဲ့ ရှိပြီးသား လင့်ခ်တွေကို အဆင့်ဆင့် ကိုယ်တိုင် လိုက်ရတယ်။ လမ်းပြောင်းရင် လိုက်တဲ့ကုဒ်ပါ လိုက်ပြင်ရတယ်။ [[mark:last]] ဇယားပုံစံမှာ ဘယ်ကစပြီး ဘာလိုက်ရမယ် သတ်မှတ်ဖို့မလိုဘဲ အတန်းတွေထဲက ကိုက်တဲ့ဆိုင်ကို ပြန်တောင်းမယ်။
@@ -319,8 +379,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 36-39
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -360,8 +420,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ဒီတော့ အဖြေ က ပါ။ ဆိုင်၊ စာအုပ်နဲ့ ရေးသူအတွဲတွေ သိမ်းထားရင် ရေးသူနဲ့ကိုက်တဲ့ ဆိုင်တွေ ရွေးခိုင်းနိုင်တယ်။ ဘယ်ဇယားက စဖတ်မလဲဆိုတာ စနစ်က ရွေးပေးနိုင်တယ်။ [[mark:notes]] မေးခွန်းတစ်ခုကို ဖြေဖို့ စာရင်းတစ်ခုလုံး ဖတ်လို့ရတယ်။ အညွှန်းရှိရင် အညွှန်းကနေ စလို့လည်း ရတယ်။ စရိတ်ခန့်မှန်းပြီး လမ်းရွေးတဲ့ query optimizer ကို တစ်ခါတည်ဆောက်ထားရင် မေးသူတိုင်း အကျိုးရတယ်။ လမ်းညွှန်ချက်ကို မထည့်တာဟာ လမ်းကြောင်းအရေးမကြီးလို့ မဟုတ်ဘူး။ လမ်းပြောင်းလည်း အဖြေမပြောင်းအောင် ခွဲထားတာပါ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 36-39
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: အတန်းတစ်ခုမှာ ဆိုင်၊ စာအုပ်နဲ့ ရေးသူ ပါတယ်။ ကိုက်တဲ့အတန်းက ဆိုင်ကိုပဲ အစုထဲ ထည့်ပြီး အက္ခရာစဉ်နဲ့ ပြန်ပြမယ်။ ဘယ်လမ်းရွေးမလဲ ခန့်မှန်းတဲ့ အဆင့်တော့ မပါသေးဘူး။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 36-39
         url: https://dataintensive.net/
@@ -371,27 +438,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: အတန်းတစ်ခုမှာ ဆိုင်၊ စာအုပ်နဲ့ ရေးသူ ပါတယ်။ ကိုက်တဲ့အတန်းက ဆိုင်ကိုပဲ အစုထဲ ထည့်ပြီး အက္ခရာစဉ်နဲ့ ပြန်ပြမယ်။ ဘယ်လမ်းရွေးမလဲ ခန့်မှန်းတဲ့ အဆင့်တော့ မပါသေးဘူး။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 36-39
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -478,15 +524,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: သင်ပုန်းပေါ်က အဆင့်တွေကို တစ်ခေါက် ပြန်လိုက်ကြည့်ပါ။ ရှာရမယ့် အဖြေကို တိတိကျကျ ပြောပြီး ရှာနည်းပြောင်းဖို့ လမ်းဖွင့်ထားပါ။
@@ -494,10 +531,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 36-39
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

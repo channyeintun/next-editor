@@ -252,11 +252,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 526
-      - 530
+      - 425
+      - 428
 build:
   voiceProfile: pocket-alba-v1
   seed: 73106
@@ -318,6 +318,66 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 403 · Reduce-Side Joins and Grouping
+    narration: အောက်က full table scan ဆိုတာကို ကြည့်ပါ။ ဖောက်သည်တစ်ယောက်ပဲ ရှာရင် အညွှန်းကနေ တန်းသွားတာ သက်သာတယ်။ လူတိုင်းရဲ့ အပြုအမူကို တွဲတွက်မယ်ဆိုရင်တော့ ဖိုင်အကုန် ခွဲဖတ်ရတာ တန်လာနိုင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 10 · p. 403 · Reduce-Side Joins and Grouping
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 0.318
+  - id: read-2
+    chapter: p. 404 · Figure 10-2
+    narration: ဘယ်ဘက် အပေါ်ဆုံးက လူနံပါတ် တစ်ရာ့ငါးကို ညာဘက်က မွေးရက်အထိ မြားလိုက်ပါ။ နောက်မြားက တစ်ရာ့တစ်ဆီ ရောက်တယ်။ ကြည့်ခဲ့တဲ့ စာမျက်နှာနဲ့ အသက်အုပ်စုကို တွဲဖို့ ဖြစ်ရပ်တိုင်းထဲ မွေးရက် ထပ်ရေးထားစရာ မလိုတော့ဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 10 · p. 404 · Figure 10-2
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 2.35
+        y: 0.434
+  - id: read-3
+    chapter: p. 405 · Figure 10-3
+    narration: အပေါ်က တစ်ရာ့လေးအတွက် လမ်းကြောင်း နှစ်ခုနဲ့ အောက်က မွေးနှစ် တစ်ထောင့်ကိုးရာ ရှစ်ဆယ့်ကိုးကို လိုက်ပါ။ စုံကိန်းအုပ်စုမှာ ဆုံတော့ လမ်းကြောင်းနှစ်ခုလုံးကို မွေးနှစ်နဲ့ တွဲထုတ်နိုင်တယ်။ တစ်ရာ့သုံးက မကိန်းအုပ်စုဆီ သွားတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 10 · p. 405 · Figure 10-3
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 2.35
+        y: 0.693
+  - id: read-4
+    chapter: p. 406 · secondary sort
+    narration: မွေးရက်ပါတဲ့ အတန်းကို အရင်ရစေပြီးမှ ဖြစ်ရပ်တွေကို အချိန်လိုက် ထုတ်ပေးပုံကို ကြည့်ပါ။ ဒီအစဉ်ကြောင့် လူတစ်ယောက်ရဲ့ မွေးရက်ပဲ မှတ်ထားရတယ်။ ဖြစ်ရပ်တစ်ခုဝင်တိုင်း တခြားစက်က မွေးရက် ပြန်မေးစရာ မလိုဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 10 · p. 406 · secondary sort
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.72
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: ဖောက်သည်စာရင်းက နံပါတ်ခုနစ်ကို သော့လုပ်ပြီး မန္တလေးဆိုတဲ့ မြို့နဲ့ ထုတ်တယ်။ ဒါက မြို့အချက်အလက်ဖြစ်ကြောင်း ခွဲသိဖို့ အမှတ် သုညပါ ထည့်တယ်။ [[mark:next]] အော်ဒါဘက်ကလည်း သော့တူတူထားပြီး တန်ဖိုး လေးနဲ့ ကိုးကို အသီးသီး ထုတ်ပို့တယ်။ အော်ဒါအမှတ်အသားကို တစ်လို့ ပေးထားမယ်။ [[mark:last]] ဖောက်သည်နံပါတ်တူရင် အမှတ်သုညကို အရင်စီတဲ့ secondary sort ကြောင့် မြို့အမည်ကို အရင်ဖတ်ရတယ်။ မြို့တစ်ခုကို မှတ်ထားရုံနဲ့ အော်ဒါလာသမျှ တွဲထုတ်နိုင်တယ်။
@@ -325,8 +385,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 403-406
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -366,8 +426,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: အဖြေ ခ က ဘာလို့ ကိုက်သလဲ ပြန်စစ်ရအောင်။ မနက်က မိတ္တူကို ယူမှ အချိန်တစ်ခုတည်းအတိုင်း တွဲနိုင်တယ်။ တစ်ကြောင်းစီ ကွန်ရက်ကနေ မေးရတဲ့ ကြာချိန်နဲ့ ဖောက်သည်စာရင်းဘက်က ဝန်လည်း သက်သာပါတယ်။ [[mark:notes]] နှစ်ဖက်စလုံးကို သော့အလိုက် ခွဲပို့၊ စီပြီး ပေါင်းဖတ်တာကို sort merge join လို့ခေါ်တယ်။ မူရင်းဖိုင်တွေ ကြိုစီထားဖို့ မလိုပေမယ့် ကွန်ရက်ကူးတာနဲ့ စီတာအတွက် ကုန်တယ်။ လူနည်းနည်းပဲ ရှာမယ်ဆိုရင် အကုန်ဖတ်မယ့်အစား အညွှန်းသုံးတာ သင့်တော်နိုင်တယ်။ မြို့အချက်အလက်မရှိရင် အော်ဒါကို ချန်မလား၊ မသိတဲ့အုပ်စု သပ်သပ်ထုတ်မလားပါ ဆုံးဖြတ်ပါ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 403-406
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: ဖောက်သည်တစ်ယောက်ရဲ့ စာကြောင်းတိုင်းမှာ အမှတ်အသားတစ်ခု ရှိတယ်။ စီဖတ်ရင်း သုညတွေ့ရင် မြို့ကို မှတ်ထားပြီး အော်ဒါတွေ့ရင် အဲဒီမြို့နဲ့ တွဲထုတ်တယ်။ တစ်ချိန်မှာ မြို့တစ်ခုပဲ မှတ်ထားလို့ ဖတ်ရတဲ့ အစဉ်က အရေးကြီးတယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 403-406
         url: https://dataintensive.net/
@@ -377,27 +444,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: ဖောက်သည်တစ်ယောက်ရဲ့ စာကြောင်းတိုင်းမှာ အမှတ်အသားတစ်ခု ရှိတယ်။ စီဖတ်ရင်း သုညတွေ့ရင် မြို့ကို မှတ်ထားပြီး အော်ဒါတွေ့ရင် အဲဒီမြို့နဲ့ တွဲထုတ်တယ်။ တစ်ချိန်မှာ မြို့တစ်ခုပဲ မှတ်ထားလို့ ဖတ်ရတဲ့ အစဉ်က အရေးကြီးတယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 403-406
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -496,15 +542,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အစက မေးခွန်းကို နောက်တစ်ခါ ကြုံရင် ဒီလိုစဉ်းစားပါ။ ဘယ်သူနဲ့ တွဲမလဲ သော့က ဆုံးဖြတ်တယ်။ ဘာအရင်ရမလဲ အစီအစဉ်က ဆုံးဖြတ်တယ်။
@@ -512,10 +549,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 403-406
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

@@ -251,11 +251,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 326
-      - 330
+      - 255
+      - 259
 build:
   voiceProfile: pocket-alba-v1
   seed: 73066
@@ -315,6 +315,80 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 233 · Weak Isolation Levels
+    narration: စာမျက်နှာအပေါ်မှာ တပြိုင်နက်လုပ်ပေမဲ့ ဒေတာ မတူတဲ့အခါနဲ့ တစ်ယောက်ဖတ်တာကို တစ်ယောက်ရေးတဲ့အခါ ခွဲကြည့်ပါ။ ဒုတိယဖြစ်ရပ်က အချိန်ကိုက်မှ ပေါ်တတ်လို့ စမ်းတာ အကြိမ်များများ အောင်ရုံနဲ့ စိတ်မချရသေးဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 233 · Weak Isolation Levels
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 0
+  - id: read-2
+    chapter: p. 234 · Figure 7-4
+    narration: ပုံအောက်တန်းက User 2 ရဲ့ ဖတ်ချက်သုံးကြိမ် လိုက်ရေပါ။ အဖြေက နှစ်၊ နှစ်၊ သုံးပါ။ အပေါ်တန်းမှာ သုံးလို့ ရေးပြီးတဲ့ကြားက ဒုတိယအကြိမ်မှာ ဘာလို့ နှစ်လဲဆိုတော့ commit မြားက သူ့နောက်မှာ ရှိနေသေးတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 234 · Figure 7-4
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 2.35
+        y: 0.801
+  - id: read-3
+    chapter: p. 235 · No dirty writes
+    narration: ခေါင်းစဉ်အောက်မှာ အရင်လူ အတည်မပြုရသေးတာကို နောက်တစ်ယောက် ထပ်ရေးရင် ဘာဖြစ်မလဲ ဖတ်ပါ။ အောက်ဆုံးက ကောင်တာအတိုး ပျောက်တဲ့ဥပမာမှာတော့ အရင်လူ အတည်ပြုပြီးမှ ထပ်ရေးလို့ ဒီစည်းကမ်းနဲ့ မတားနိုင်ဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 235 · No dirty writes
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0.366
+  - id: read-4
+    chapter: p. 236 · Figure 7-5
+    narration: ပုံညာဘက် Listings နဲ့ Invoices လိုင်းနှစ်ခုကို ကြည့်ပါ။ ကားကို Bob ရပြီး ငွေတောင်းခံလွှာက Alice ဆီ ရောက်တယ်။ ဝယ်သူပြင်တာနဲ့ ငွေတောင်းခံလွှာပြင်တာမှာ နောက်ဆုံးရေးသူ မတူသွားတဲ့ မြားတွေကို နောက်ပြန်လိုက်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 236 · Figure 7-5
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 2.35
+        y: 0.019
+  - id: read-5
+    chapter: p. 237 · prevent dirty reads
+    narration: အပေါ်ဆုံးစာပိုဒ်မှာ အတည်ပြုထားတဲ့ အဟောင်းနဲ့ ရေးနေဆဲ အသစ်ကို ဘာလို့ နှစ်ခုစလုံး ထားသလဲ ကြည့်ပါ။ အဟောင်းကို ဖတ်ခွင့်ပေးထားရင် ရေးသူပြီးတဲ့အထိ ဖတ်သူက သော့စောင့်စရာ မလိုတော့ဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 237 · prevent dirty reads
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.72
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: မုန့်ဈေးကို ပထမလူက ပြောင်းတယ်။ အဲဒီအတန်းကို ရေးခွင့် သော့ယူပြီး အဟောင်းကိုပါ ခဏထားတယ်။ [[mark:next]] မူဟောင်း သိမ်းပေးတဲ့စနစ်မှာ ဖတ်သူက အတည်ပြုပြီးသား ငါးရာကို ယူနိုင်တယ်။ ဒီနည်းနဲ့ ဖတ်သူတွေ စောင့်စရာ လျော့တယ်။ [[mark:last]] နောက်လူက ခြောက်ရာ ပြောင်းရေးမယ်ဆိုရင် ပထမလူ အတည်ပြုမလား ပြန်ဖျက်မလား စောင့်ရတယ်။ ပြီးမှ သော့ရမယ်။
@@ -322,8 +396,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 233-237
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -363,8 +437,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ရွေးစရာထဲက အဖြေ က ကို ကြည့်ပါ။ ရှစ်ရာ မမြင်ရသေးပါဘူး။ အတည်မပြုသေးတဲ့တန်ဖိုးကို ဖတ်မိတာက dirty read ပါ။ အဲဒီအပေါ် နောက်လူက ထပ်ရေးတာက dirty write ပါ။ နှစ်ခုလုံးကို ဒီအဆင့်က တားတယ်။ [[mark:notes]] စာရင်းနှစ်ခုစလုံးကို ပြင်တဲ့အခါ တစ်ခုစီမှာ နောက်ဆုံးရေးသူ မတူသွားတာမျိုးကို ညှိပေးဖို့ လိုတယ်။ သော့ကို အလုပ်ပြီးမှ လွှတ်တာက ဒီမှာ အသုံးဝင်တယ်။ ဒါပေမဲ့ ဒုတိယအကြိမ် ပြန်ဖတ်ချိန်မှာ အတည်ပြုပြီးသွားရင် ဈေးအသစ် မြင်နိုင်တယ်။ ဖတ်တုန်းက ဈေးကို အခြေခံပြီး ကိုယ်တိုင် ပေါင်းရေးရင် တခြားလူရဲ့ ပြင်ချက် ပျောက်နိုင်သေးတယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 233-237
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: ပထမစာကြောင်းမှာ သုံးနေတဲ့ဈေးနဲ့ ပြင်နေတဲ့ဈေးကို နှစ်နေရာ ခွဲထားတယ်။ ပထမလူ ကြားလိုက်ရတဲ့ ဈေးကို အရင်မှတ်မယ်။ နောက်တစ်ခါ ဖတ်တဲ့အခါ မူကြမ်း အတည်ဖြစ်သွားပြီလားဆိုတာက ဘယ်ဈေးကို ကြားရမလဲ ဆုံးဖြတ်ပေးတယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 233-237
         url: https://dataintensive.net/
@@ -374,27 +455,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: ပထမစာကြောင်းမှာ သုံးနေတဲ့ဈေးနဲ့ ပြင်နေတဲ့ဈေးကို နှစ်နေရာ ခွဲထားတယ်။ ပထမလူ ကြားလိုက်ရတဲ့ ဈေးကို အရင်မှတ်မယ်။ နောက်တစ်ခါ ဖတ်တဲ့အခါ မူကြမ်း အတည်ဖြစ်သွားပြီလားဆိုတာက ဘယ်ဈေးကို ကြားရမလဲ ဆုံးဖြတ်ပေးတယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 233-237
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -485,15 +545,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အဆင့်သုံးခုကို ပြန်ကြည့်ရင်း ဒီအချက်ကို မှတ်ထားပါ။ ဖတ်တိုင်း အတည်ပြုပြီးသား ဖြစ်ပေမဲ့ ဖတ်တိုင်း တန်ဖိုးတူမယ်လို့ ယူဆလို့မရဘူး။
@@ -501,10 +552,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 233-237
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

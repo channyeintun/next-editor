@@ -43,6 +43,7 @@ export interface StudioLessonSource {
   /** The runtime mode a render defaults to, or null when it is not known without loading the script. */
   runtimeMode: StudioRuntimeMode | null;
   imported: boolean;
+  localPdf?: string;
   /** The published script's id; null for an imported script. */
   id: string | null;
   /** Why the script cannot render, when that is known without loading it: an imported script that does not parse. */
@@ -105,6 +106,9 @@ function importedSourceOf(slug: string, yamlText: string): StudioLessonSource {
       locale: script.lesson.locale,
       runtimeMode: defaultRuntimeModeOf(script.runtime),
       imported: true,
+      ...(script.lesson.pdf && "local" in script.lesson.pdf
+        ? { localPdf: script.lesson.pdf.sha256 }
+        : {}),
       id: null,
       problem: null,
       load,
@@ -135,6 +139,7 @@ function publishedSourceOf(
     locale: entry.locale,
     runtimeMode: entry.runtimeMode,
     imported: false,
+    ...(entry.localPdf ? { localPdf: entry.localPdf } : {}),
     id: entry.id,
     problem: null,
     load: async ({ signal, latest = false } = {}) => {

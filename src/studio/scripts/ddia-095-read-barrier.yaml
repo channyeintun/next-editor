@@ -250,11 +250,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 471
-      - 475
+      - 372
+      - 374
 build:
   voiceProfile: pocket-alba-v1
   seed: 73095
@@ -314,6 +314,52 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 350 · compare-and-set
+    narration: အမည်တောင်းနည်း အဆင့်သုံးဆင့်မှာ ကိုယ့်စာကို အရင်တင်တယ်။ ကိုယ့်စာ အစဉ်တကျ ပြန်ရောက်လာတဲ့အထိ စောင့်ပြီးမှ အဲဒီအမည်ပါတဲ့ ပထမဆုံးစာ ဘယ်သူ့စာလဲ ကြည့်တယ်။ ကိုယ့်စာရောက်ရုံနဲ့ အမည်ရပြီလို့ မယူရသေးဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 350 · compare-and-set
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.72
+        y: 1
+  - id: read-2
+    chapter: p. 351 · sync()
+    narration: မိတ္တူတစ်ခုက အစဉ်မှန်ပေမဲ့ နောက်ကျနေနိုင်တယ်။ အမှတ်အသားစာ ထည့်ပြီး ကိုယ့်ဘက်မှာ အဲဒီအထိ ရောက်မှဖတ်နည်းနဲ့ လက်ရှိနောက်ဆုံးနေရာကို အရင်မေးပြီး အဲဒီအထိ စောင့်နည်း နှစ်ခုကို ယှဉ်ကြည့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 351 · sync()
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.72
+        y: 0.422
+  - id: read-3
+    chapter: p. 352 · Lamport timestamps
+    narration: တစ်ခုချင်း တိုးပြီး ပြန်ပေးတဲ့ ကိန်းစဉ်မှာ အလယ်တစ်နေရာ ပျောက်ရင် ဘာကို စောင့်ရမလဲ သိတယ်။ Lamport ကိန်းစဉ်မှာ ခုန်တက်လို့ရတာနဲ့ ယှဉ်ပါ။ စက်တစ်လုံးမှာ ကိန်းတိုးရတာ လွယ်ပေမဲ့ အဲဒီစက် ပျက်သွားချိန် အစဉ်မပျက် ဆက်ဖို့ ခက်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 352 · Lamport timestamps
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: အမည်တောင်းတဲ့စာကို အရင်တင်တယ်။ ကိုယ့်စာ မှတ်တမ်းက ပြန်ရောက်တဲ့အထိ စောင့်ပြီး ကိုယ့်ရှေ့မှာ တခြားသူ အဲဒီနာမည် တောင်းထားသလား စစ်ရတယ်။ [[mark:next]] ဖတ်သူဆီမှာ လေးအထိ ရှိတယ်။ ခြောက်အရင်ရောက်လည်း ငါးမရှိသေးရင် ကျော်လို့မရဘူး။ ငါးမှာ အရင်တောင်းထားတာ ပါနိုင်တယ်။ [[mark:last]] ငါးပြီးမှ ခြောက် လုပ်တယ်။ နာမည်ကို အရင်ဘယ်သူ ရခဲ့သလဲ မှတ်တမ်းက ပြန်တွက်ပြီးမှ အဖြေပေးမယ်။
@@ -321,8 +367,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 350-352
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -362,8 +408,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ဒီတော့ အဖြေ ခ ပါ။ နှစ်နေရာ ကျန်နေတယ်။ အစဉ်တူပေမဲ့ မိတ္တူ နောက်ကျနိုင်တယ်။ နောက်ဆုံးဖြစ်ကြောင်း ယုံကြည်ရတဲ့နေရာကို အရင်ယူပြီး အဲဒီအထိ လိုက်မီမှ ဖတ်ရမယ်။ [[mark:notes]] ဖတ်တဲ့စာကိုပါ မှတ်တမ်းတင်ပြီး ကိုယ့်အလှည့်မှာ ဖတ်နိုင်တယ်။ အတည်ပြုတိုင်း မီအောင်လုပ်ပေးတဲ့ မိတ္တူကနေလည်း ဖတ်နိုင်တယ်။ ပြောင်းပြန်အနေနဲ့ တစ်ခါတည်း တိုးပြီး အဖြေပေးနိုင်တဲ့ ယုံကြည်ရသော ကောင်တာရှိရင် ကွက်လပ်မရှိတဲ့ အမှတ်စဉ်နဲ့ စာတွေ ထုတ်ပေးနိုင်တယ်။ ပျောက်တဲ့စာကို ပြန်ဖြည့်ပေးဖို့လည်း လိုတယ်။ စက်ပျက်လည်း ဒီလို ညှိနိုင်တဲ့ ကောင်တာ၊ တစ်ဆက်တည်း စစ်ပြင်တာနဲ့ မှတ်တမ်းအစဉ် သဘောတူတာဟာ ဆက်စပ်တယ်။ ရိုးရိုး ဖတ်ရေးကတိပဲ ရှိရုံနဲ့ မလုံလောက်ဘူး။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 350-352
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: အရင်လုပ်ပြီးထားတဲ့ နောက်ဆုံးအမှတ်ကို မှတ်ထားတယ်။ ရောက်ပြီးသား စာတွေထဲမှာ သူ့နောက်က ကပ်လျက်အမှတ် ရှိသရွေ့ တစ်ဆင့်စီ ရှေ့တိုးမယ်။ ဖတ်ဖို့လိုတဲ့အမှတ်နဲ့ တကယ် လုပ်ပြီးတဲ့အမှတ်ကို နောက်ဆုံးမှာ ယှဉ်တယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 350-352
         url: https://dataintensive.net/
@@ -373,27 +426,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: အရင်လုပ်ပြီးထားတဲ့ နောက်ဆုံးအမှတ်ကို မှတ်ထားတယ်။ ရောက်ပြီးသား စာတွေထဲမှာ သူ့နောက်က ကပ်လျက်အမှတ် ရှိသရွေ့ တစ်ဆင့်စီ ရှေ့တိုးမယ်။ ဖတ်ဖို့လိုတဲ့အမှတ်နဲ့ တကယ် လုပ်ပြီးတဲ့အမှတ်ကို နောက်ဆုံးမှာ ယှဉ်တယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 350-352
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -480,15 +512,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: သင်ပုန်းပေါ်က အဆင့်တွေကို တစ်ခေါက် ပြန်လိုက်ကြည့်ပါ။ အစဉ်မှန်ဖို့ ကွက်လပ်စစ်၊ လတ်ဆတ်ဖို့ မီအောင်စောင့်ပါ။
@@ -496,10 +519,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 350-352
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

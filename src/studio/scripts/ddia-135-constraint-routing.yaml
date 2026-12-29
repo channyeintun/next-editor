@@ -253,11 +253,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 671
-      - 675
+      - 543
+      - 546
 build:
   voiceProfile: pocket-alba-v1
   seed: 73135
@@ -319,6 +319,66 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 521 · Uniqueness constraints require consensus
+    narration: နာမည်တူ တစ်ပြိုင်တည်း လျှောက်တဲ့သူတွေမှာ ဘယ်သူ့ကို လက်ခံမလဲ ကြည့်ပါ။ သုံးသူအမည် မထပ်ဖို့ နာမည်အလိုက် အပိုင်းခွဲပြီး တစ်နေရာမှာ ဆုံးဖြတ်နိုင်တယ်။ ဒေသနှစ်ခုက အရင်လက်ခံပြီး နောက်မှ ညှိမယ်ဆိုရင် အစကတည်းက မထပ်ကြောင်း ကတိမပေးနိုင်ဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 12 · p. 521 · Uniqueness constraints require consensus
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 0.588
+  - id: read-2
+    chapter: p. 522 · Uniqueness in log-based messaging
+    narration: နံပါတ်တစ်မှာ နာမည်တူရင် မှတ်တမ်းတစ်ပိုင်းတည်း ပို့တယ်။ နှစ်မှာ အစဉ်လိုက် စစ်ပြီး ယူထားသလား မှတ်တယ်။ သုံးမှာ ကိုယ့်တောင်းဆိုချက်ရဲ့ အဖြေကို စောင့်ရတယ်။ စာပို့ပြီးတာနဲ့ နာမည်ရပြီလို့ ဘာကြောင့် မပြောနိုင်သေးလဲ ပြန်ဖြေကြည့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 12 · p. 522 · Uniqueness in log-based messaging
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0
+  - id: read-3
+    chapter: p. 523 · request ID
+    narration: အပေါ်က အဆင့်တွေမှာ ငွေလွှဲမယ့်စာတစ်ခုကို အရင်မှတ်ပြီးမှ တစ်ဖက်နုတ်၊ တစ်ဖက်ပေါင်းဖို့ စာနှစ်စောင် ခွဲထုတ်တယ်။ နှစ်စောင်လုံးမှာ မူရင်းအမှတ် ပါတယ်။ ကြားမှာ ပျက်ပြီး ပြန်ထုတ်မိရင် လက်ခံသူတစ်ဖက်စီမှာ ထပ်တာ စစ်နိုင်မယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 12 · p. 523 · request ID
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.72
+        y: 0.109
+  - id: read-4
+    chapter: p. 524 · Timeliness and Integrity
+    narration: အပေါ်ပိုင်းမှာ ငွေလွှဲတာ စာရင်းနှစ်ဘက်လုံးမှာ အကျိုးသက်ရောက်တဲ့ အချိန်ကို ကြည့်ပါ။ အဆုံးမှာ မှန်သွားနိုင်ပေမယ့် ကြားမှာ တစ်ဖက်က အရင်ပေါ်နိုင်တယ်။ ကိုယ့်တောင်းဆိုချက်ရဲ့ အဖြေ ပြန်ရမှ ဆက်လုပ်တဲ့နည်းနဲ့ တွဲစဉ်းစားပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 12 · p. 524 · Timeliness and Integrity
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.68
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: ခုံခုနစ်တောင်းတဲ့ စာနှစ်စောင်ကို မှတ်တမ်းတစ်ပိုင်းတည်း ပို့တယ်။ အပိုင်းထဲမှာ ဘယ်စာအရင်လဲ သေချာဖို့ စက်ပျက်ရင်ပါ တူညီတဲ့ ဆုံးဖြတ်ချက် ထိန်းနိုင်ရမယ်။ [[mark:next]] အေရဲ့စာ အရင်အတည်ဖြစ်လို့ ခုံရတယ်။ ဘီရဲ့စာကို ခုံမလွတ်ကြောင်း ပြန်မယ်။ အဖြေရမှ ရောင်းပြီးပြီလို့ ပြောရမယ်။ [[mark:last]] အတည်ဖြစ်တဲ့ အရောင်းတစ်ခုကို မူရင်းအဖြစ် သိမ်းပြီး ခုံစာရင်းနဲ့ ဆိုင်ဝင်ငွေစာရင်းဆီ ခွဲပို့တယ်။ နှစ်ဆင့်လုံးမှာ တူတဲ့ အရောင်းနံပါတ် သယ်သွားမယ်။
@@ -326,8 +386,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 521-524
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -367,8 +427,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ရွေးစရာထဲက အဖြေ က ကို ကြည့်ပါ။ ဝယ်သူမတူလည်း ခရီးစဉ်နဲ့ ခုံတူရင် သော့တူပါစေ။ တူတဲ့အပိုင်းမှာ အစဉ်တူ လက်ခံပြီး တစ်ယောက်ချင်းစီ စစ်မှ ခုံတစ်ခုံကို တစ်ယောက်ပဲ ပေးနိုင်မယ်။ [[mark:notes]] သီးခြားစက်နှစ်လုံးက နှစ်ယောက်စလုံးကို လက်ခံပြီး နောက်မှ မိတ္တူညှိတဲ့နည်းနဲ့ ချက်ချင်း မထပ်ကြောင်း အာမမခံနိုင်ဘူး။ အပိုင်းအများဆီ ပို့ရင် မူရင်းကို အရင်ခိုင်ခိုင်မာမာ မှတ်၊ ပျက်ရင် ပြန်ပို့၊ လက်ခံသူတိုင်း ထပ်တာစစ်နိုင်တယ်။ ဒါက နှစ်နေရာလုံး ချက်ချင်း အတူမြင်ရမယ်လို့ မဆိုလိုဘူး။ ဝယ်သူတစ်ယောက်အတွက် ကန့်သတ်ချက်ပါ ရှိရင် ဝယ်သူအလိုက်ပါ သီးခြားညှိဖို့ လိုပါတယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 521-524
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: အပိုင်းတစ်ခုစီအတွက် ယူထားတဲ့ခုံအစု တစ်ခုစီ ရှိတယ်။ ရောက်တဲ့အပိုင်းမှာပဲ ခုံကို ရှာပြီး ယူခွင့်ရှိမရှိ အရင်ထုတ်ပြမယ်။ စက်တွေကြား စာပို့နည်း ချန်ထားပြီး ဘယ်အပိုင်းကို ရွေးသလဲပဲ လေ့လာကြမယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 521-524
         url: https://dataintensive.net/
@@ -378,27 +445,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: အပိုင်းတစ်ခုစီအတွက် ယူထားတဲ့ခုံအစု တစ်ခုစီ ရှိတယ်။ ရောက်တဲ့အပိုင်းမှာပဲ ခုံကို ရှာပြီး ယူခွင့်ရှိမရှိ အရင်ထုတ်ပြမယ်။ စက်တွေကြား စာပို့နည်း ချန်ထားပြီး ဘယ်အပိုင်းကို ရွေးသလဲပဲ လေ့လာကြမယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 521-524
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -495,15 +541,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အဆင့်သုံးခုကို ပြန်ကြည့်ရင်း ဒီအချက်ကို မှတ်ထားပါ။ အတူတိုက်စစ်ရမယ့် တောင်းဆိုချက်တွေ တစ်နေရာတည်းမှာ ဆုံးဖြတ်နိုင်အောင် ခွဲပါ။
@@ -511,10 +548,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 521-524
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vite-plus/test";
+import { publishedObjectIds } from "./publishedScripts";
 import {
   lessonFileNameProblem,
   lessonSlugOfFileName,
@@ -28,6 +29,20 @@ describe("publishedScriptFileOf", () => {
   it("takes the runtime mode a render uses when the URL names none", async () => {
     const { entry } = await publishedScriptFileOf(fixture("javascript-minimal"));
     expect(entry.runtimeMode).toBe("live");
+  });
+
+  it("advertises the local book digest without publishing the book as an object", async () => {
+    const digest = "a".repeat(64);
+    const yaml = new TextDecoder()
+      .decode(fixture("go-swap"))
+      .replace(
+        "lesson:\n",
+        `lesson:\n  pdf: { local: book.pdf, sha256: ${digest}, pages: [13, 15] }\n`,
+      );
+    const { entry } = await publishedScriptFileOf(new TextEncoder().encode(yaml));
+    expect(entry.localPdf).toBe(digest);
+    expect(entry).not.toHaveProperty("pdf");
+    expect(publishedObjectIds(entry)).toEqual([entry.id]);
   });
 
   it("refuses bytes that are not a LessonScript", async () => {

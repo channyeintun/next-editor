@@ -250,11 +250,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 261
-      - 265
+      - 206
+      - 215
 build:
   voiceProfile: pocket-alba-v1
   seed: 73053
@@ -314,6 +314,164 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 184 · Detecting Concurrent Writes
+    narration: အောက်ဆုံးက စာပိုဒ်မှာ ရေးသူနှစ်ယောက်တည်းကို စဉ်းစားရုံနဲ့ မလုံလောက်တာ တွေ့ရမယ်။ ဖတ်ရင်း ပြန်ဖြည့်တဲ့အချိန်နဲ့ ခဏအပ်ထားတာ ပြန်ပို့တဲ့အချိန်မှာလည်း မမြင်ဖူးတဲ့ ပြင်ချက်နှစ်ခု ဆုံနိုင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 184 · Detecting Concurrent Writes
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 1
+  - id: read-2
+    chapter: p. 185 · Figure 5-12
+    narration: ပုံအလယ်က စက်နှစ်နဲ့ စက်သုံးဆီ ဝင်တဲ့ မြားတွေကို သီးခြားလိုက်ပါ။ စက်နှစ်က အေပြီးမှ ဘီရတယ်။ စက်သုံးက ဘီပြီးမှ အေ ရတယ်။ ရောက်လာတိုင်း အစားထိုးရင် ညာဘက်က ပြန်ဖတ်တဲ့ အဖြေတွေ ဘာလို့ကွဲသလဲ မြင်ရမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 185 · Figure 5-12
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 2.35
+        y: 0.341
+  - id: read-3
+    chapter: p. 186 · Last write wins
+    narration: အပေါ်က နည်းမှာ အကြီးဆုံးအချိန်တစ်ခုကိုပဲ ယူလိုက်ရင် မိတ္တူတွေ အဖြေတူလာနိုင်တယ်။ ဒါပေမဲ့ အောင်မြင်ကြောင်း ပြန်ပြောပြီးသား အပြိုင်ရေးချက်တစ်ခု ပျောက်မယ်။ အောက်က UUID နမူနာမှာ တစ်ခါရေးတိုင်း အမှတ်သစ်ယူပြီး အဟောင်းကို ထပ်မပြင်တော့ဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 186 · Last write wins
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0
+  - id: read-4
+    chapter: p. 187 · Concurrency, Time, and Relativity
+    narration: အလယ်က ကွန်ရက်ပြတ်တဲ့ အခြေအနေကို ကြည့်ပါ။ အချိန်အတော်ကြာမှ ဒုတိယလူ ရေးပေမဲ့ ပထမလူ ဘာရေးခဲ့လဲ မမြင်ခဲ့ရင် အပြိုင်ဖြစ်နိုင်တယ်။ ဖြစ်ချိန်တွေ ထပ်မထပ်ထက် ဘယ်သူက ဘယ်သူ့အလုပ်ကို သိပြီးသားလဲ မေးပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 187 · Concurrency, Time, and Relativity
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.68
+        y: 0.599
+  - id: read-5
+    chapter: p. 188 · shopping cart
+    narration: နံပါတ်တစ်ကနေ သုံးအထိပဲ အရင်လိုက်ပါ။ ပထမလူက နို့ထည့်ပြီး နောက်တစ်ကြိမ် ဂျုံမှုန့်ပါ ထည့်တဲ့အခါ အမှတ်တစ်ကိုပဲ ပြန်ပို့တယ်။ ကြားက ကြက်ဥအမှတ်နှစ်ကို သူမမြင်သေးတော့ နို့အဟောင်းကို အစားထိုးနိုင်ပေမဲ့ ကြက်ဥက သီးခြားကျန်ရမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 188 · shopping cart
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.72
+        y: 0
+  - id: read-6
+    chapter: p. 189 · Figure 5-13
+    narration: အပေါ်ကပုံမှာ ဒေတာဘေ့စ်ရဲ့ အမှတ်သုံးကနေ ပထမလူဆီ ပြန်တက်တဲ့မြားကို ကြည့်ပါ။ နို့နဲ့ ဂျုံမှုန့်ပါတဲ့ တန်ဖိုးအပြင် ကြက်ဥပါတဲ့ တန်ဖိုးကိုလည်း ပြန်ပေးတယ်။ သူ နောက်တစ်ခါ ပြန်ရေးတဲ့အခါ အမှတ်သုံးနဲ့အတူ နှစ်မျိုးလုံး ထည့်ထားသလား စစ်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 189 · Figure 5-13
+        url: https://dataintensive.net/
+    actions:
+      - id: book-6
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 2.35
+        y: 0.071
+  - id: read-7
+    chapter: p. 189 · Figure 5-14
+    narration: အောက်ကပုံမှာ ကြက်ဥကနေ အပေါ်ဘက် ဝက်သားပြားဆီ တက်တဲ့မြား ရှိတယ်။ အောက်ဘက် ham ကနေ အပေါ်ကို တက်တဲ့မြားတော့ မရှိဘူး။ ဒါကြောင့် ညာဘက်ဆုံး စာရင်းနှစ်ခုမှာ ကြက်ဥ နှစ်ဖက်စလုံး ပါပေမဲ့ ham က တစ်ဖက်မှာပဲ ပါတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 189 · Figure 5-14
+        url: https://dataintensive.net/
+    actions:
+      - id: book-7
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 2.35
+        y: 0.794
+  - id: read-8
+    chapter: p. 190 · Merging concurrently written values
+    narration: အလယ်က siblings ဆိုတာ အပြိုင်ပြင်ခဲ့လို့ တစ်ခုကိုတစ်ခု ဖုံးမရေးဘဲ ချန်ထားတဲ့ တန်ဖိုးတွေပါ။ ခြင်းနှစ်ခု ပေါင်းရင် နို့နဲ့ ကြက်ဥကို တစ်ခါစီပဲ ရေမယ်။ အောက်ဆုံးစာပိုဒ်မှာ တစ်ဖက်က ဖယ်ပြီးသားကို ပြန်မထည့်မိဖို့ ဘာလိုမလဲ စဉ်းစားပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 190 · Merging concurrently written values
+        url: https://dataintensive.net/
+    actions:
+      - id: book-8
+        type: pdf.show
+        at:
+          scene: start
+        page: 7
+        zoom: 1.68
+        y: 0.75
+  - id: read-9
+    chapter: p. 191 · Version vectors
+    narration: အပေါ်ဆုံးက tombstone မှာ ဖယ်လိုက်ကြောင်းနဲ့ ဗားရှင်းကို တွဲမှတ်တယ်။ အလယ်က စက်အများ ရေးနိုင်တဲ့ အခြေအနေမှာတော့ အမှတ်တစ်ခုအစား စက်တစ်လုံးစီ သိထားသမျှ အမှတ်တွေ စုမှတ်တယ်။ ဖတ်တဲ့အခါ ရလာတဲ့ အဲဒီအတွဲကို ပြန်ရေးတဲ့အခါပါ ပေးရမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 191 · Version vectors
+        url: https://dataintensive.net/
+    actions:
+      - id: book-9
+        type: pdf.show
+        at:
+          scene: start
+        page: 8
+        zoom: 1.68
+        y: 0.299
+  - id: read-10
+    chapter: p. 192 · Leaderless replication
+    narration: အောက်ပိုင်းက နည်းသုံးမျိုးမှာ ရေးသူက ပထမဆုံး ဘယ်နှစက်ကို ဆက်သလဲ နှိုင်းပါ။ အလယ်နည်းမှာ ခေါင်းဆောင် အများကြီးရှိလည်း ရေးသူက တစ်လုံးရွေးပို့တယ်။ နောက်ဆုံးနည်းမှာ စက်အများကို ရေးသလို ပြန်ဖတ်တဲ့အခါလည်း အများဆီက တိုက်စစ်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 192 · Leaderless replication
+        url: https://dataintensive.net/
+    actions:
+      - id: book-10
+        type: pdf.show
+        at:
+          scene: start
+        page: 9
+        zoom: 1.68
+        y: 1
+  - id: read-11
+    chapter: p. 193 · Consistent prefix reads
+    narration: အလယ်က အာမခံချက်သုံးမျိုးကို မှတ်ချက်ရေးသူ၊ နှစ်ခါဖတ်သူနဲ့ မေးဖြေကို ကြားကကြည့်သူဆိုပြီး သုံးယောက်ခွဲကြည့်ပါ။ ကိုယ်ရေးတာ ပြန်မြင်ဖို့၊ အချိန်နောက်မဆုတ်ဖို့၊ အကြောင်းအကျိုး မပြောင်းပြန်ဖို့ဆိုတဲ့ ကတိတွေ ဘယ်သူ့အတွက်လဲ ပြန်ရွေးပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 193 · Consistent prefix reads
+        url: https://dataintensive.net/
+    actions:
+      - id: book-11
+        type: pdf.show
+        at:
+          scene: start
+        page: 10
+        zoom: 1.68
+        y: 0.638
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: တန်ဖိုးတစ်ခုအတွက် အေစက်ရဲ့ အပြောင်းအလဲနှစ်ခု၊ ဘီစက်ရဲ့ အပြောင်းအလဲ သုညအထိ သိထားတဲ့ မှတ်တမ်းကို နှစ်နဲ့ သုညလို့ ရေးမယ်။ [[mark:next]] ဘီမှာ အေတစ်ခုနဲ့ ဘီတစ်ခု သိတယ်။ ဘယ်မှတ်တမ်းမှ တစ်ဖက်က သိသမျှ မသိလို့ တစ်ခုကို တစ်ခု ဖုံးမရေးရဘူး။ နှစ်ခုလုံး သိမ်းထားမယ်။ [[mark:last]] အကြောင်းအရာနှစ်ခုကို ညှိတဲ့အခါ တစ်စက်ချင်းစီအတွက် သိပြီးတဲ့ အကြီးဆုံးအမှတ်ကို ယူတယ်။ ဒီအထိ သိတယ်လို့ တွဲပို့ရင် အသစ်ရေးပေးမယ့် စက်က သူ့အမှတ်ကို ထပ်တိုးမယ်။
@@ -321,8 +479,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 184-193
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -362,8 +520,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ဒီတော့ အဖြေ က ပါ။ နာရီကွာပေမဲ့ တစ်ဖက်နဲ့တစ်ဖက် မူတည်မှုမရှိရင် အပြိုင်ပါ။ အရင်အပြောင်းအလဲကို သိပြီးမှ နောက်တစ်ခုလုပ်ရင်တော့ အရင်ဟာက အကြောင်းအရ ရှေ့မှာရှိတယ်။ ဒါကို happens before လို့ ခေါ်တယ်။ [[mark:notes]] စက်တစ်လုံးတည်းမှာ အမှတ်တစ်ခုနဲ့ လုံလောက်တယ်။ ဗားရှင်းတစ်ကိုဖတ်ပြီး ပြန်ရေးသူက တစ်အထိကို အစားထိုးနိုင်တယ်။ သူမမြင်တဲ့ နှစ်ကို ချန်ထားရမယ်။ စက်များရင် တစ်စက်တစ်ကွက်ပါတဲ့ version vector ကို ဖတ်ချိန်ယူပြီး ပြန်ရေးချိန် တွဲပို့ရတယ်။ အပြိုင်တန်ဖိုးတွေကို ဘယ်လိုပေါင်းမလဲဆိုတာ သီးခြားဆုံးဖြတ်ပါ။ အချိန်အကြီးဆုံးကိုပဲ ယူရင် အတည်ပြုပြီးသား တန်ဖိုးတောင် ပျောက်နိုင်တယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 184-193
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: ပထမကိန်းချင်း၊ ဒုတိယကိန်းချင်း တစ်စုံစီ ယှဉ်မယ်။ တစ်ဖက်က အကွက်တိုင်းမှာ တစ်ဖက်ထက် မငယ်ဘူးလားဆိုတာ အပြန်အလှန် စစ်တယ်။ မူလတန်ဖိုးတွေ ဘယ်လိုပေါင်းမလဲကို ခဏချန်ပြီး နှစ်စက်ရဲ့ သိထားတဲ့ အမှတ်တွေပဲ ယူထားတယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 184-193
         url: https://dataintensive.net/
@@ -373,27 +538,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: ပထမကိန်းချင်း၊ ဒုတိယကိန်းချင်း တစ်စုံစီ ယှဉ်မယ်။ တစ်ဖက်က အကွက်တိုင်းမှာ တစ်ဖက်ထက် မငယ်ဘူးလားဆိုတာ အပြန်အလှန် စစ်တယ်။ မူလတန်ဖိုးတွေ ဘယ်လိုပေါင်းမလဲကို ခဏချန်ပြီး နှစ်စက်ရဲ့ သိထားတဲ့ အမှတ်တွေပဲ ယူထားတယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 184-193
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -480,15 +624,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: သင်ပုန်းပေါ်က အဆင့်တွေကို တစ်ခေါက် ပြန်လိုက်ကြည့်ပါ။ နာရီကိုမကြည့်ခင် ဘယ်သူက ဘာကို မြင်ခဲ့လဲ မေးပါ။
@@ -496,10 +631,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 184-193
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

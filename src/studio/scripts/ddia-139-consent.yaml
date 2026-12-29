@@ -249,11 +249,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 691
-      - 695
+      - 558
+      - 562
 build:
   voiceProfile: pocket-alba-v1
   seed: 73139
@@ -317,6 +317,80 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 536 · Privacy and Tracking
+    narration: အောက်ဆုံးခေါင်းစဉ်မှာ ဒေတာကောက်သူနဲ့ ဒေတာပေးသူတို့ရဲ့ ဆက်ဆံရေးကို မေးထားတယ်။ သုံးသူက သိမ်းခိုင်းထားတဲ့ ဖိုင်ကို သိမ်းပေးတာနဲ့ အဲဒီဖိုင် ဘယ်အချိန် ဖွင့်သလဲ အဖွဲ့အစည်းက ကိုယ့်အတွက် မှတ်ထားတာကို ရည်ရွယ်ချက်အလိုက် ခွဲကြည့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 12 · p. 536 · Privacy and Tracking
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 1
+  - id: read-2
+    chapter: p. 537 · Surveillance
+    narration: အပေါ်က ရှာဖွေရလဒ် ဘာကိုနှိပ်လဲ တိုင်းတာပြီး ရှာဖွေမှု ပိုကောင်းအောင် သုံးတဲ့နည်းကို ကြည့်ပါ။ အဲဒီမှတ်တမ်းကနေ လူတစ်ယောက်ချင်း ကြော်ငြာအတွက် သီးခြားပုံဖော်လာတဲ့အခါ ဘယ်သူ့အကျိုးကို ဦးစားပေးသလဲ ပြောင်းသွားနိုင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 12 · p. 537 · Surveillance
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0.685
+  - id: read-3
+    chapter: p. 538 · Consent and freedom of choice
+    narration: အောက်က စာပိုဒ်တွေမှာ သုံးသူတစ်ယောက် ပေးတဲ့စာထဲ တခြားလူအကြောင်းပါ ပါနိုင်ပုံကို ဖတ်ပါ။ အဲဒီလူက ဒီဝန်ဆောင်မှုကို မသုံးဖူးရင် စည်းကမ်းတောင် မမြင်ဖူးနိုင်ဘူး။ ဘယ်သူ့ အချက်ကို ဘယ်သူက ခွင့်ပြုနေတာလဲ သေချာခွဲရမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 12 · p. 538 · Consent and freedom of choice
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0.745
+  - id: read-4
+    chapter: p. 539 · Privacy and use of data
+    narration: အပေါ်ပိုင်းမှာ လူတိုင်းနီးပါး သုံးတဲ့စနစ်ကို မသုံးဘဲနေဖို့ လက်တွေ့ ဘယ်လောက်ခက်လဲ ကြည့်ပါ။ အောက်မှာ လူတစ်ယောက်က အကြောင်းတစ်ခုကို ကိုယ်တိုင် အများသိအောင် ပြောတာနဲ့ တခြားအကြောင်းပါ ထုတ်ပြလို့ရတာ မတူကြောင်း ခွဲရှင်းထားတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 12 · p. 539 · Privacy and use of data
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.68
+        y: 0.604
+  - id: read-5
+    chapter: p. 540 · privacy
+    narration: အပေါ်ဆုံးက ကြော်ငြာဥပမာမှာ အမည်ကို တိုက်ရိုက် မဖော်ပြဘဲ လူတစ်ယောက်ရဲ့ ကိုယ်ရေးအချက်အပေါ် မူတည်ပြီး သူ့ဆီ ကြော်ငြာပို့နိုင်တယ်။ အခြားသုံးသူ မမြင်အောင် ပိတ်ထားတဲ့အခါ ကုမ္ပဏီအတွင်း ဘယ်သူ ဘာသုံးနေသလဲပါ ထိန်းနိုင်ပြီလား စဉ်းစားပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 12 · p. 540 · privacy
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.72
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: သတ်မှတ်ထားတဲ့ ခရီးစဉ် နောက်ကျတာကို အသိပေးဖို့ လိုအပ်တဲ့အချက်ပဲ သုံးပါ။ နံပါတ်ကို အဖွဲ့တိုင်းဆီ မဖြန့်ပါနဲ့။ [[mark:next]] သီးခြားကြော်ငြာကို ရွေးယူမှ ပို့ဖို့ ဒီဇိုင်းလုပ်မယ်။ မယူလည်း မူလခရီးစဉ် ဝန်ဆောင်မှု ရနေဖို့နဲ့ နောက်မှ ပြန်ပိတ်နိုင်ဖို့ လိုတယ်။ [[mark:last]] သွားတဲ့နေရာနဲ့ အကြိမ်ရေ ပေါင်းလိုက်ရင် ခရီးသည် မပြောခဲ့တဲ့ ကိုယ်ရေးအချက်တောင် ခန့်မှန်းမိနိုင်တယ်။ မူရင်းရည်ရွယ်ချက်နဲ့ မဆိုင်ရင် မဆက်သုံးပါနဲ့။
@@ -324,8 +398,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 536-540
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -365,8 +439,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: အဖြေ က က ဘာလို့ ကိုက်သလဲ ပြန်စစ်ရအောင်။ ခရီးအကြောင်းကြားဖို့ ပေးတာက ကြော်ငြာပါ လိုချင်ကြောင်း မပြပါဘူး။ ကိုယ်ရေးအချက်အလက်ကို ဘယ်သူက ဘာအတွက် ဘယ်လိုသုံးမလဲဆိုတဲ့ ဆုံးဖြတ်ခွင့်နဲ့ privacy ကို တွဲစဉ်းစားပါ။ [[mark:notes]] စနစ်ကောင်းအောင် တိုင်းတာတာနဲ့ လူတစ်ယောက်ရဲ့ လှုပ်ရှားမှုတိုင်းကို စောင့်ကြည့်တာ ခွဲပါ။ အသုံးမပြုချင်ရင် အစားထိုးလမ်းမရှိတဲ့ ဝန်ဆောင်မှုမှာ စည်းကမ်းရှည်ကြီးတစ်ခု သဘောတူခိုင်းရုံနဲ့ လွတ်လပ်စွာ ရွေးချယ်ခွင့် မရနိုင်ဘူး။ အခြားသူက သူ့အစား လက်မှတ်ဝယ်ပေးထားရင် နံပါတ်ပိုင်ရှင်က စည်းကမ်းတောင် မမြင်ရသေးနိုင်တယ်။ အပြင်လူ မမြင်အောင် ပိတ်ထားပေမယ့် ကုမ္ပဏီအတွင်း အသုံးပြုပုံပါ ဆန်းစစ်ရမယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 536-540
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: သုံးချင်တဲ့ ရည်ရွယ်ချက်တစ်ခုစီအတွက် ခရီးသည် ဘာရွေးထားသလဲ ပြန်ရှာမယ်။ မရွေးဖူးတဲ့ ကိစ္စဆိုရင် ခွင့်မရှိသေးဘူးလို့ ယူမယ်။ ဒီဇယားက ခရီးသည်တစ်ယောက်ရဲ့ လက်ရှိ ရွေးချယ်မှုကိုပဲ ပြထားတယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 536-540
         url: https://dataintensive.net/
@@ -376,27 +457,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: သုံးချင်တဲ့ ရည်ရွယ်ချက်တစ်ခုစီအတွက် ခရီးသည် ဘာရွေးထားသလဲ ပြန်ရှာမယ်။ မရွေးဖူးတဲ့ ကိစ္စဆိုရင် ခွင့်မရှိသေးဘူးလို့ ယူမယ်။ ဒီဇယားက ခရီးသည်တစ်ယောက်ရဲ့ လက်ရှိ ရွေးချယ်မှုကိုပဲ ပြထားတယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 536-540
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -503,15 +563,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အစက မေးခွန်းကို နောက်တစ်ခါ ကြုံရင် ဒီလိုစဉ်းစားပါ။ အချက်တစ်ခုပေးထားတာနဲ့ ရည်ရွယ်ချက်တိုင်းအတွက် အသုံးပြုခွင့် ရမသွားပါဘူး။
@@ -519,10 +570,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 536-540
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

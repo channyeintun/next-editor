@@ -252,11 +252,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 446
-      - 450
+      - 354
+      - 357
 build:
   voiceProfile: pocket-alba-v1
   seed: 73090
@@ -316,6 +316,66 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 332 · Implementing Linearizable Systems
+    narration: ပုံအောက်မှာ မိတ္တူတစ်ခုပဲ တကယ်ထားလိုက်ရင် ဘယ်လိုလဲလို့ စမေးထားတယ်။ အဲဒီစက်ဆီ လမ်းပြတ်သွားရင် ဘယ်သူက ဖြေနိုင်မလဲ။ ဒီမေးခွန်းနဲ့ပဲ နောက်စာမျက်နှာက မိတ္တူကူးနည်းတွေကို ယှဉ်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 332 · Implementing Linearizable Systems
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 1
+  - id: read-2
+    chapter: p. 333 · Single-leader replication
+    narration: ခေါင်းဆောင်ဆီကပဲ ဖတ်မယ်ဆိုတဲ့ ပထမနည်းကို ကြည့်ပါ။ အဟောင်းက သူ့အစား တခြားစက်တက်နေတာ မသိရင် ဖတ်သူ မှားနိုင်တယ်။ ကူးပြီးတာ မစောင့်ဘဲ အောင်မြင်ကြောင်း ပြန်ခဲ့ရင် ခေါင်းဆောင်ပြောင်းချိန် အတည်ပြုပြီးသား စာပါ ပျောက်နိုင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 333 · Single-leader replication
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0
+  - id: read-3
+    chapter: p. 334 · Figure 9-6
+    narration: သုံးစက်လုံး ရေးပြီးမှ ပြန်ဖြေဖို့ စောင့်နေတုန်း တတိယစက်ဆီ တစ်က အရင်ရောက်တယ်။ A က ဒုတိယနဲ့ တတိယကို ဖတ်လို့ တစ်ကို ရွေးတယ်။ နောက်မှ ဖတ်တဲ့ B က ပထမနဲ့ ဒုတိယဆီက သုညချည်း ရနေပုံကို လိုက်ကြည့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 334 · Figure 9-6
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 2.35
+        y: 0.574
+  - id: read-4
+    chapter: p. 335 · read repair
+    narration: ပုံက အမှားကို ပြင်ဖို့ A က တစ်လို့ မဖြေခင် ဟောင်းနေတဲ့ မိတ္တူဆီ ပြန်ရေးပြီးတာ စောင့်ရမယ်။ ရေးသူဘက်ကလည်း နောက်ဆုံးတန်ဖိုးကို အရင်စစ်ရတယ်။ ဒီနည်းနဲ့ သာမန်အဖတ်အရေးကို ထိန်းနိုင်ပေမဲ့ အခြေအနေစစ်ပြီး တစ်ခါတည်း ပြောင်းပေးဖို့ ဘာထပ်လိုလဲ ဖတ်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 335 · read repair
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.72
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: သုညကနေ တစ်ပြောင်းတာ အေဆီပဲ ရောက်တယ်။ ဘီနဲ့ စီမှာ သုညကျန်တော့ ရေးပြီးပြီလို့ မပြောရသေးဘူး။ [[mark:next]] ပထမလူ အေ၊ ဘီ ဖတ်တယ်။ အသစ်ဆုံးမူ တစ်ကို မြင်ပြီး ချက်ချင်း ပြန်ပေးလိုက်တယ်။ [[mark:last]] သူပြီးမှ နောက်လူ ဘီ၊ စီ ဖတ်တယ်။ နှစ်ခုလုံး သုညပဲ။ ထပ်နေတဲ့ ဘီဟာ အသစ်မရသေးတဲ့ စက် ဖြစ်နေတယ်။
@@ -323,8 +383,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 332-335
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -364,8 +424,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ရွေးစရာထဲက အဖြေ က ကို ကြည့်ပါ။ ရေးပြီးသားအစုနဲ့ ဖတ်အစု ဆုံတာ မှန်ပေမဲ့ အခု ရေးတာ မပြီးသေးဘူး။ ဖတ်သူတစ်ယောက်ကို အသစ်ပေးပြီး နောက်တစ်ယောက်ကို အဟောင်းပေးနိုင်တယ်။ [[mark:notes]] စနစ်တကျ မူနံပါတ်ရွေးပြီး ဖတ်သူက အဖြေမပေးခင် အများစုဆီ အသစ်ပြန်ရေးတာ၊ ရေးသူက မူသစ်မရွေးခင် အများစု ဖတ်တာတွေနဲ့ ရိုးရိုးဖတ်ရေးကို အားကောင်းစေနိုင်တယ်။ နာရီကြည့်ရွေးတာ၊ ယာယီအစားထိုးစက်တွေ သုံးတာက အာမခံချက် ပျက်စေနိုင်တယ်။ စစ်ပြီးပြင်တဲ့ အလုပ်အတွက် သဘောတူညီချက်ပါ လိုတယ်။ ခေါင်းဆောင်တစ်စက်က ဖတ်ရင်လည်း ခေါင်းဆောင်ဟောင်း မဖြစ်ဖို့၊ လွှဲချိန် အတည်ပြုပြီးသား မပျောက်ဖို့ လိုတယ်။ ခေါင်းဆောင်စုံ သီးခြားရေးရင် ဒီအာမခံချက် မရတတ်ဘူး။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 332-335
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: စာရင်းရဲ့ ရှေ့နှစ်လုံးကို ပထမလူ မေးမယ်။ နောက်နှစ်လုံးကို ဒုတိယလူ မေးမယ်။ နောက်ဆုံးမူဆိုတာ ကိန်းကြီးတဲ့ဘက်လို့ ဒီမှာပဲ သတ်မှတ်ပြီး နှစ်ကြိမ်လုံးမှာ ပါတဲ့ အလယ်စက်ကို အာရုံစိုက်ပါ။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 332-335
         url: https://dataintensive.net/
@@ -375,27 +442,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: စာရင်းရဲ့ ရှေ့နှစ်လုံးကို ပထမလူ မေးမယ်။ နောက်နှစ်လုံးကို ဒုတိယလူ မေးမယ်။ နောက်ဆုံးမူဆိုတာ ကိန်းကြီးတဲ့ဘက်လို့ ဒီမှာပဲ သတ်မှတ်ပြီး နှစ်ကြိမ်လုံးမှာ ပါတဲ့ အလယ်စက်ကို အာရုံစိုက်ပါ။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 332-335
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -486,15 +532,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အဆင့်သုံးခုကို ပြန်ကြည့်ရင်း ဒီအချက်ကို မှတ်ထားပါ။ အစုထပ်တယ်ဆိုတာ ရေးပြီးတဲ့အချိန်လား ရေးနေဆဲလား အရင်ခွဲပါ။
@@ -502,10 +539,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 332-335
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

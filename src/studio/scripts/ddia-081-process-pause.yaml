@@ -250,11 +250,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 401
-      - 405
+      - 317
+      - 321
 build:
   voiceProfile: pocket-alba-v1
   seed: 73081
@@ -314,6 +314,80 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 295 · Process Pauses
+    narration: အောက်ဆုံးခေါင်းစဉ်မှာ အပိုင်းတစ်ခုကို ခေါင်းဆောင်တစ်ယောက်သာ ရေးခွင့်ရှိတဲ့ ဥပမာကို ယူထားတယ်။ အချိန်ကန့်သတ်ထားတဲ့ lease ကို မတိုးနိုင်ရင် အခြားစက် တာဝန်ယူလို့ရမယ်။ အဟောင်းက ဒါကို ဘယ်အချိန်မှာ သိမလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 295 · Process Pauses
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 0.974
+  - id: read-2
+    chapter: p. 296 · lease.isValid
+    narration: ကုဒ်ထဲမှာ သက်တမ်းဆယ်စက္ကန့်ထက် နည်းရင် အရင်တိုးတယ်။ ခွင့်မှန်မမှန် စစ်ပြီး တောင်းဆိုချက်ကို ကိုင်တွယ်မယ့် နှစ်ကြောင်းကြား ဆယ့်ငါးစက္ကန့် ရပ်သွားရင်ရော။ နာရီချင်း ညီနေရင်တောင် အဲဒီအဟောင်းကို အားမကိုးရတော့ဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 296 · lease.isValid
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.72
+        y: 0.042
+  - id: read-3
+    chapter: p. 297 · thrashing
+    narration: စာရင်းအောက်နားမှာ မှတ်ဉာဏ်ထဲ မဆံ့တာကို hard drive ကနေ အပြန်အလှန် အမြဲကူးနေရတဲ့ အခြေအနေကို ရှာပါ။ ကုဒ်မှာ ဖိုင်ဖတ်ခိုင်းထားတဲ့ စာကြောင်း မပါဘဲလည်း ဒီလို ရပ်စောင့်ရနိုင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 297 · thrashing
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.72
+        y: 1
+  - id: read-4
+    chapter: p. 298 · Response time guarantees
+    narration: အောက်က သတိပေးဘောင်မှာ ဝဘ်က ချက်ချင်းပြတယ်ဆိုတာနဲ့ သတ်မှတ်ချိန်အမီ မဖြစ်မနေ ပြီးရမယ်ဆိုတာ ခွဲပြထားတယ်။ ကားရဲ့ လေအိတ် ဥပမာလို ပျမ်းမျှအချိန် မြန်ရုံနဲ့ ဘာကြောင့် မလုံလောက်သလဲ စဉ်းစားပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 298 · Response time guarantees
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.68
+        y: 0.51
+  - id: read-5
+    chapter: p. 299 · Limiting the impact of garbage collection
+    narration: ဒီခေါင်းစဉ်အောက်မှာ မလိုတဲ့ မှတ်ဉာဏ် ရှင်းချိန်ကို ကြိုသိရင် ဘာလုပ်မလဲ ဖတ်ပါ။ တောင်းဆိုချက်သစ်ကို တခြားစက်ပို့၊ ကျန်တာပြီးအောင် စောင့်၊ ပြီးမှ ရှင်းမယ်။ ရပ်တာ ပျောက်သွားမလား၊ ဖောက်သည်အပေါ် သက်ရောက်မှု လျော့သွားမလား ခွဲပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 299 · Limiting the impact of garbage collection
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.68
+        y: 0.604
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: အချိန်စစ်တုန်းက နှစ်စက္ကန့် ကျန်သေးတယ်။ နာရီတွေ တစ်ထပ်တည်း မှန်တယ်လို့ ယူထားရင်တောင် ပြဿနာ ရှိတယ်။ [[mark:next]] မှတ်ဉာဏ်ထဲက မလိုတော့တာတွေ ရှင်းရင်း ရပ်သွားတယ်။ စက္ကန့်နှစ်ဆယ် ကျော်တာနဲ့ တခြားစက်က ခွင့်ရသွားနိုင်တယ်။ [[mark:last]] ပြန်လည်တဲ့အခါ ရပ်ခဲ့တဲ့ စာကြောင်းနောက်က ဆက်လုပ်တယ်။ အရင်စစ်ထားတာ ယုံပြီး ရေးရင် နောက်လူရဲ့ ဖိုင် ပျက်နိုင်တယ်။
@@ -321,8 +395,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 295-299
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -362,8 +436,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ရွေးစရာထဲက အဖြေ က ကို ကြည့်ပါ။ နှစ်ဆယ့်သုံးမှာမှ ဆက်လုပ်လို့ ကုန်သွားပြီ။ အချိန်ကန့်သတ်ထားတဲ့ လုပ်ပိုင်ခွင့်ကို lease လို့ခေါ်တယ်။ သက်တမ်းမတိုးနိုင်ရင် နောက်စက် တာဝန်ယူနိုင်တယ်။ [[mark:notes]] စက်အတု ရွှေ့တာ၊ အလှည့်ကျ တွက်ခွင့်စောင့်တာ၊ မှတ်ဉာဏ်စာမျက်နှာကို disk က ပြန်ယူရတာ၊ အတင်းရပ်ခိုင်းခံရတာလည်း ဖြစ်နိုင်တယ်။ တကယ် အချိန်ကန့်သတ်ချက် အာမခံတဲ့ စနစ်ဆိုရင် လည်ပတ်စနစ်ကစပြီး အဆင့်တိုင်း ကြာချိန် အကန့်အသတ် လိုတယ်။ ဝက်ဘ်မှာ ချက်ချင်းပြတယ်ဆိုတာနဲ့ မတူဘူး။ မှတ်ဉာဏ်ရှင်းချိန် ကြိုသိရင် အလုပ်သစ်ကို အခြားစက်ဆီ လွှဲ၊ ကျန်တာပြီးမှ တစ်လုံးစီ ရှင်းနိုင်တယ်။ အန္တရာယ် လုံးဝ ပျောက်မသွားပါဘူး။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 295-299
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: အချိန်တွေအားလုံးကို တူညီတဲ့နေရာက စရေထားတဲ့ စက္ကန့်တွေနဲ့ ပြထားတယ်။ စစ်ပြီးမှ ရပ်နေတဲ့ ကြာချိန်ပေါင်းပြီး တကယ် ရေးမယ့်အချိန် ရှာမယ်။ စစ်ချိန်နဲ့ ရေးချိန် နှစ်ခုလုံးကို သက်တမ်းကုန်ချိန်နဲ့ သီးခြားယှဉ်ထားတယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 295-299
         url: https://dataintensive.net/
@@ -373,27 +454,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: အချိန်တွေအားလုံးကို တူညီတဲ့နေရာက စရေထားတဲ့ စက္ကန့်တွေနဲ့ ပြထားတယ်။ စစ်ပြီးမှ ရပ်နေတဲ့ ကြာချိန်ပေါင်းပြီး တကယ် ရေးမယ့်အချိန် ရှာမယ်။ စစ်ချိန်နဲ့ ရေးချိန် နှစ်ခုလုံးကို သက်တမ်းကုန်ချိန်နဲ့ သီးခြားယှဉ်ထားတယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 295-299
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -480,15 +540,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အဆင့်သုံးခုကို ပြန်ကြည့်ရင်း ဒီအချက်ကို မှတ်ထားပါ။ စစ်ချိန်ရှိတဲ့ အခွင့်အရေး ရေးချိန်မှာ ရှိဦးမလား ကြည့်ပါ။
@@ -496,10 +547,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 295-299
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

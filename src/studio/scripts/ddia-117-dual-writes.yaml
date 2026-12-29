@@ -253,11 +253,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 581
-      - 585
+      - 473
+      - 476
 build:
   voiceProfile: pocket-alba-v1
   seed: 73117
@@ -317,6 +317,66 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 451 · Databases and Streams
+    narration: အောက်ဆုံးစာပိုဒ်မှာ စာမျက်နှာဖွင့်တာလိုပဲ ဒေတာဘေ့စ်ထဲ ရေးလိုက်တာကို ဖြစ်ရပ်တစ်ခုအဖြစ် ပြန်စဉ်းစားထားတယ်။ ဘယ်သူ ဘာနှိပ်သလဲဆိုတာအပြင် ဇယားထဲ ဘာပြောင်းသွားသလဲဆိုတဲ့ စာကိုပါ ဆင့်ပွားစနစ်တွေ သုံးနိုင်မယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 451 · Databases and Streams
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 1
+  - id: read-2
+    chapter: p. 452 · Keeping Systems in Sync
+    narration: အပေါ်မှာ မိတ္တူတွေက ခေါင်းဆောင်ဆီက ရေးစဉ်အတိုင်း လိုက်လုပ်ပုံကို ကြည့်ပါ။ အောက်က dual writes နည်းမှာတော့ မူရင်းဇယားနဲ့ အညွှန်းဆီကို အက်ပ်က သီးခြားရေးတယ်။ နှစ်နေရာလုံးအတွက် အစဉ်တစ်ခုတည်း ဘယ်သူပေးမလဲ စဉ်းစားပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 452 · Keeping Systems in Sync
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0.576
+  - id: read-3
+    chapter: p. 453 · Figure 11-4
+    narration: အပေါ်ဆုံးလူက အေ ရေးပြီး အဖြေရတဲ့မြားနဲ့ သူအညွှန်းဆီ ထပ်ရေးတဲ့မြားကြားကို ကြည့်ပါ။ အောက်ဆုံးလူက အဲဒီကြားမှာ ဘီကို နှစ်နေရာလုံး ရေးပြီးသွားတယ်။ ညာဘက်မှာ မူရင်းက ဘီ၊ အညွှန်းက အေ ကျန်တာ ဒါကြောင့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 453 · Figure 11-4
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 2.35
+        y: 0.24
+  - id: read-4
+    chapter: p. 454 · Figure 11-5
+    narration: အရင်ပုံနဲ့ ဘယ်မြားတွေ ကွာသွားလဲ ကြည့်ပါ။ လူနှစ်ယောက်စလုံး မူရင်းတစ်ခုဆီပဲ ရေးတော့တယ်။ အလယ်က မှတ်တမ်းမှာ အေပြီးမှ ဘီလို့ အစဉ်ရတော့ အညွှန်းနဲ့ သုံးသပ်ရေးစနစ် နှစ်ခုစလုံး အဲဒီအစဉ်အတိုင်း ဖတ်နိုင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 454 · Figure 11-5
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 2.35
+        y: 0.686
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: ဆိုင်ရှင်က အေ လို့ အရင်ရေးတယ်။ ရှာဖွေရေးအညွှန်းဘက်ကို ပို့ဖို့ နှောင့်နှေးနေတယ်။ [[mark:next]] မန်နေဂျာက မူရင်းကို ဘီ ပြောင်းပြီး ချက်ချင်းပဲ အညွှန်းကိုပါ ဘီလို့ ရေးပြီးတယ်။ ဒီအချိန်မှာ နှစ်ဘက် တူနေတယ်။ [[mark:last]] ဆိုင်ရှင်ရဲ့ နောက်ကျနေတဲ့ စာရောက်တော့ အညွှန်းက အေ ဖြစ်သွားတယ်။ မူရင်းမှာ ဘီပါ။ နောက်ထပ်ဘာမှ မရေးရင် စောင့်ရုံနဲ့ ပြန်တူလာမှာ မဟုတ်ပါဘူး။
@@ -324,8 +384,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 451-454
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -365,8 +425,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ရွေးစရာထဲက အဖြေ ခ ကို ကြည့်ပါ။ တစ်ယောက်ချင်းရဲ့ အစီအစဉ် မပျက်ပေမယ့် စနစ်နှစ်ခုက မြင်ရတဲ့ အစဉ် ကွာနိုင်တယ်။ ဒီလို သီးခြားနှစ်နေရာ ရေးတဲ့ dual writes မှာ အမှားစာ တစ်ခုမှ မပေါ်ဘဲ လွဲနိုင်ပါတယ်။ [[mark:notes]] တစ်ဖက်အောင်ပြီး တစ်ဖက်ပျက်တာက နောက်ပြဿနာတစ်မျိုးပါ။ နှစ်ခုလုံးဖြစ်မှ ဖြစ်စေတဲ့ အတည်ပြုနည်းနဲ့ ဘယ်အရေးကို နောက်ဆုံးယူမလဲ အစဉ်သတ်မှတ်ခြင်းကို ခွဲစဉ်းစားပါ။ မူရင်းတစ်ခုကပဲ အစဉ်ပေးပြီး အညွှန်းက တူတဲ့ အပြောင်းအလဲတွေကို အစဉ်တူ လိုက်သုံးရင် ပြန်တူနိုင်တယ်။ တူတဲ့အစကနေ တူတဲ့ဖြစ်ရပ်တွေကို တူတဲ့စည်းကမ်းနဲ့ လိုက်လုပ်ရမယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 451-454
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: မူရင်းစနစ်နဲ့ အညွှန်းစနစ်မှာ တကယ်ရောက်တဲ့ အစဉ်ကို စာရင်းနှစ်ခုနဲ့ ပြထားတယ်။ စက်တစ်ခုစီက ရောက်သမျှ တန်ဖိုးအသစ်နဲ့ အဟောင်းကို အစားထိုးတယ်။ အချိန်ယူရပုံကို မတုပဘဲ နောက်ဆုံးကျန်တဲ့ အမည်ချင်း တူမတူ စစ်မယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 451-454
         url: https://dataintensive.net/
@@ -376,27 +443,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: မူရင်းစနစ်နဲ့ အညွှန်းစနစ်မှာ တကယ်ရောက်တဲ့ အစဉ်ကို စာရင်းနှစ်ခုနဲ့ ပြထားတယ်။ စက်တစ်ခုစီက ရောက်သမျှ တန်ဖိုးအသစ်နဲ့ အဟောင်းကို အစားထိုးတယ်။ အချိန်ယူရပုံကို မတုပဘဲ နောက်ဆုံးကျန်တဲ့ အမည်ချင်း တူမတူ စစ်မယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 451-454
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -485,15 +531,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အဆင့်သုံးခုကို ပြန်ကြည့်ရင်း ဒီအချက်ကို မှတ်ထားပါ။ ရေးတိုင်း အောင်မြင်လည်း နောက်ဆုံးရောက်တဲ့တန်ဖိုးချင်း တူမတူ စစ်ပါ။
@@ -501,10 +538,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 451-454
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

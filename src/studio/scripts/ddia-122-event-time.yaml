@@ -250,11 +250,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 606
-      - 610
+      - 490
+      - 493
 build:
   voiceProfile: pocket-alba-v1
   seed: 73122
@@ -316,6 +316,66 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 468 · Reasoning About Time
+    narration: အောက်ပိုင်းက တစ်နှစ်စာကို မိနစ်အနည်းငယ်နဲ့ ပြန်တွက်တဲ့ ဥပမာပါ။ အခုတွက်နေတဲ့စက်ရဲ့ နာရီနဲ့သာ အုပ်စုခွဲရင် တစ်နှစ်အတွင်း လအလိုက် ဖြစ်ခဲ့တာ ဘယ်လိုမှ ပြန်မရဘူး။ ဖြစ်ရပ်ထဲမှာ ပါလာတဲ့ အချိန်ကို ကြည့်ရမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 468 · Reasoning About Time
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 1
+  - id: read-2
+    chapter: p. 469 · Event time versus processing time
+    narration: ဆာဗာ အေက အရင်လက်ခံပေမယ့် ဘီရဲ့ စာက ကြားခံဆီ အရင်ရောက်တဲ့ ဥပမာကို ကြည့်ပါ။ အောက်ပိုင်းမှာ ဇာတ်လမ်း အပိုင်းလေးက အပိုင်းတစ်ထက် အရင်ရုံတင်တာနဲ့ နှိုင်းထားတယ်။ ကိုယ်တွေ့ရတဲ့အစဉ်နဲ့ တကယ်ဖြစ်ခဲ့တဲ့ အစဉ် ကွာနိုင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 469 · Event time versus processing time
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0.205
+  - id: read-3
+    chapter: p. 470 · Figure 11-7
+    narration: အောက်ဆုံးမျဉ်းက ဆယ်မှာ တန်းနေတယ်။ အပေါ်က restarting အကွက်နဲ့ တည့်တည့်မှာ တိုင်းထားတဲ့နှုန်း သုညအထိ ကျသွားပြီး နောက်မှ တက်လာတယ်။ စက်ပြန်တက်တော့ စောင့်နေတဲ့စာတွေပါ စုပြီးတွက်ရတာကြောင့် အဝင်တကယ် မတိုးဘဲ များသလို မြင်ရတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 470 · Figure 11-7
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 2.35
+        y: 0.069
+  - id: read-4
+    chapter: p. 471 · device clock
+    narration: အောက်က အချိန်သုံးခုမှာ ပထမနှစ်ခုက ဖုန်းနာရီ၊ နောက်ဆုံးက ဆာဗာနာရီပါ။ လက်ခံချိန်ထဲက ပို့ချိန် နုတ်ပြီး ဖြစ်ချိန်ကို ပြင်ကြည့်နိုင်တယ်။ ကွန်ရက်ကြာချိန် နည်းပြီး ကြားမှာ ဖုန်းနာရီရဲ့ အလွဲ မပြောင်းမှ ယုံရပါမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 471 · device clock
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.72
+        y: 0.58
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: ဖုန်းပေါ်က ဖြစ်ရပ်အချိန်က ည ဆယ့်တစ်နာရီ ငါးဆယ့်ရှစ်မိနစ်ပါ။ အစဉ်မလိုက်ဘဲ နောက်ကျရောက်နိုင်တယ်။ [[mark:next]] တွက်ချိန်က နောက်နေ့ သုံးမိနစ်ပါ။ မနေ့က ရောင်းအား ထုတ်ပြန်ပြီးမှ ရောက်ရင် ပြန်ပြင်တဲ့ အဖြေကို ပို့မလား၊ နောက်ကျစာ ပယ်ပြီး ဘယ်နှစောင် လွတ်သလဲ တိုင်းမလား ရွေးရမယ်။ [[mark:last]] ဖုန်းနာရီက လေးမိနစ် နောက်ကျတယ်လို့ သိရင် ဖြစ်ချိန်ကို လေးမိနစ် ပေါင်းပြင်မယ်။ ဒီတစ်ခါတော့ တကယ်ရောင်းတဲ့အချိန်ကပါ နောက်နေ့ နှစ်မိနစ် ဖြစ်နိုင်ပါတယ်။
@@ -323,8 +383,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 468-471
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -364,8 +424,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ဒီတော့ အဖြေ ခ ပါ။ အရောင်းစာရင်းအတွက် ရောင်းတဲ့နေ့ကို ယူရမယ်။ တကယ်ဖြစ်တဲ့အချိန်ကို event time၊ လက်ခံတွက်တဲ့အချိန်ကို processing time လို့ ခေါ်တယ်။ ပြန်တက်ချိန်မှာ တွက်ချက်မှု များတာကို အရောင်းသွက်လာတယ်လို့ မမှားပါနဲ့။ [[mark:notes]] ဖုန်းက ပို့ချိန်နဲ့ ဆာဗာက လက်ခံချိန်ကို နုတ်ပြီး နာရီကွာဟချက် ခန့်မှန်းနိုင်တယ်။ ကွန်ရက်ကြာချိန် နည်းပြီး ဖုန်းနာရီ အလယ်မှာ မပြောင်းမှ သုံးလို့ကောင်းတယ်။ ထုတ်သူတိုင်းက ဒီအချိန်ထက် စောတဲ့စာ မလာတော့ဘူးလို့ အချက်ပေးနိုင်ရင် အားလုံးရဲ့ အနိမ့်ဆုံးကို ကြည့်ပါ။ ဒီလို နယ်နိမိတ်ကို watermark လို့ ခေါ်ကြတယ်။ ခန့်မှန်းထားတဲ့ နယ်နိမိတ်ဆိုရင် နောက်ကျစာအတွက် စည်းကမ်း ထားရပါမယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 468-471
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: ပထမနေ့ အစကနေ ကုန်သွားတဲ့ မိနစ်နဲ့ အချိန်နှစ်ခုကို ဖော်ပြထားတယ်။ တစ်ရက်မှာ မိနစ် တစ်ထောင့်လေးရာ့လေးဆယ် ရှိလို့ အဲဒီကိန်းနဲ့ စားရင် စားလဒ်အပြည့်က နေ့အမှတ်၊ အကြွင်းက အဲဒီနေ့ထဲက မိနစ် ဖြစ်မယ်။ ပထမနေ့ကို သုညက စပါတယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 468-471
         url: https://dataintensive.net/
@@ -375,27 +442,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: ပထမနေ့ အစကနေ ကုန်သွားတဲ့ မိနစ်နဲ့ အချိန်နှစ်ခုကို ဖော်ပြထားတယ်။ တစ်ရက်မှာ မိနစ် တစ်ထောင့်လေးရာ့လေးဆယ် ရှိလို့ အဲဒီကိန်းနဲ့ စားရင် စားလဒ်အပြည့်က နေ့အမှတ်၊ အကြွင်းက အဲဒီနေ့ထဲက မိနစ် ဖြစ်မယ်။ ပထမနေ့ကို သုညက စပါတယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 468-471
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -492,15 +538,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: သင်ပုန်းပေါ်က အဆင့်တွေကို တစ်ခေါက် ပြန်လိုက်ကြည့်ပါ။ ဖြစ်ချိန်၊ ပို့ချိန်၊ တွက်ချိန်ကို ခွဲပြီး နောက်ကျစာအတွက် ပြင်နည်းပါ သတ်မှတ်ပါ။
@@ -508,10 +545,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 468-471
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

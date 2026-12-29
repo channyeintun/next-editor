@@ -248,11 +248,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 11
-      - 15
+      - 30
+      - 32
 build:
   voiceProfile: pocket-alba-v1
   seed: 73003
@@ -312,6 +312,66 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 8 · Software Errors
+    narration: ဆော့ဖ်ဝဲအမှား ဥပမာထဲမှာ အချိန်တစ်စက္ကန့် ထပ်ထည့်တဲ့နေ့ကို ကြည့်ပါ။ စက်တိုင်းမှာ အမှားတစ်ခုတည်း ပါနေရင် အချိန်တူတူမှာ အတူပျက်နိုင်တယ်။ အပိုစက် ဆယ်လုံး ထပ်တပ်ရင် ဘာကြောင့် မကယ်နိုင်လဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 1 · p. 8 · Software Errors
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 0.741
+  - id: read-2
+    chapter: p. 9 · Human Errors
+    narration: လူက setting မှားပြင်နိုင်တယ်ဆိုရင် ပြင်မယ့်သူကို သတိထားခိုင်းတာအပြင် ဘာလုပ်လို့ရလဲ။ စမ်းတဲ့နေရာနဲ့ တကယ်သုံးနေတဲ့နေရာကို ခွဲထားပါ။ မှားဖို့ လွယ်နေတဲ့ အဆင့်ကို အရင်ရှာဖယ်ရမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 1 · p. 9 · Human Errors
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0.63
+  - id: read-3
+    chapter: p. 10 · telemetry
+    narration: ဒုံးပျံလွှတ်တဲ့ ဥပမာကို ကြည့်ပါ။ လက်လှမ်းမမီတော့တဲ့ စက်မှာ ဘာဖြစ်နေမှန်း တိုင်းထားတဲ့ ကိန်းတွေကတစ်ဆင့် သိရတယ်။ ပြောင်းပြီးနောက် error နှုန်းတက်လာတာ မြင်တာနဲ့ အရင်အတိုင်း မြန်မြန်ပြန်ထားနိုင်ဖို့ ဘာတွေ ကြိုပြင်ရမလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 1 · p. 10 · telemetry
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.72
+        y: 0
+  - id: read-4
+    chapter: p. 10 · How Important Is Reliability?
+    narration: မိဘတစ်ယောက်ရဲ့ ကလေးဓာတ်ပုံတွေ ပျောက်သွားတဲ့ ဥပမာနဲ့ ချိန်ကြည့်ပါ။ ဆယ်မိနစ်လောက် ကြည့်မရတာနဲ့ တစ်သက်လုံး ပြန်မရတော့တာက ကုန်ကျစရိတ်ချင်း မတူဘူး။ ဘာဆုံးရှုံးနိုင်လဲ သိမှ ဘယ်လောက် သုံးသင့်လဲ ဆုံးဖြတ်နိုင်မယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 1 · p. 10 · How Important Is Reliability?
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0.482
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: လက်ကျန် အနုတ်မဖြစ်ရဘူးဆိုတဲ့ စည်းကမ်းကို ရေးပြီး သုည၊ တစ်နဲ့ အနုတ်တစ်တို့မှာ စမ်းမယ်။ အရေအတွက်ကြီးတွေနဲ့ချည်း စမ်းရင် ဒီအမှား လွတ်သွားမယ်။ [[mark:next]] ပုံမှန်မှာ စက်တိုင်း ဝန်တူတူယူတယ်လို့ ယူဆမယ်။ အရင်တစ်လုံးပဲ ပြောင်းရင် စစ်ဆေးရမယ့် တောင်းဆိုမှု ဆယ်ပုံတစ်ပုံပဲ ဗားရှင်းသစ်ကို ရောက်မယ်။ [[mark:last]] သုညနဲ့ ရောင်းလိုက်တဲ့ အကြိမ်ရေကို သတိပေးချက်တပ်မယ်။ အမှားတွေ့ရင် အဟောင်းပြန်တင်ပြီး မှားလက်ခံမိတဲ့ အမှာစာကို သီးခြားပြန်စစ်မယ်။
@@ -319,8 +379,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 8-10
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -360,8 +420,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ရွေးစရာထဲက အဖြေ က ကို ကြည့်ပါ။ ဒီအမှားက ကျပန်းမဖြစ်ဘူး။ သုညရောက်မှပေါ်မယ့် ယူဆချက်အမှားပါ။ ပုံစံတူ စက်ပိုထည့်တာက မှားနေတဲ့ ဆုံးဖြတ်ချက်ကိုပဲ ပွားစေတယ်။ [[mark:notes]] ဆော့ဖ်ဝဲတစ်ခုက မှတ်ဉာဏ်အကုန် ယူထားလို့ တခြားဝန်ဆောင်မှုတွေ အဆင့်ဆင့် ရပ်သွားနိုင်တယ်။ သီးခြားခွဲထားပြီး အရင်းအမြစ်အသုံးကို ကန့်သတ်ပါ။ လူက မှားနှိပ်နိုင်တဲ့ ခလုတ်မှာ ထိခိုက်မယ့် အရေအတွက်ကို ကြိုပြပါ။ လက်တွေ့နဲ့တူတဲ့ သီးခြားနေရာမှာ လေ့ကျင့်ပါ။ ဆုံးရှုံးရင် ပြန်မရနိုင်တဲ့ အချက်အလက်အတွက် ပြန်လည်ရယူရေးကို ပိုပြီး ရင်းနှီးသင့်တယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 8-10
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: စက်တစ်လုံးစီက တောင်းဆိုချက် လေးဆယ်စီ လက်ခံတယ်။ ဗားရှင်းသစ်ရှိတဲ့ အလုံးရေနဲ့ မြှောက်မယ်။ စက်တိုင်း ဝန်တူတူ ရရှိတဲ့အချိန်ကိုသာ ပုံစံယူထားတယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 8-10
         url: https://dataintensive.net/
@@ -371,27 +438,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: စက်တစ်လုံးစီက တောင်းဆိုချက် လေးဆယ်စီ လက်ခံတယ်။ ဗားရှင်းသစ်ရှိတဲ့ အလုံးရေနဲ့ မြှောက်မယ်။ စက်တိုင်း ဝန်တူတူ ရရှိတဲ့အချိန်ကိုသာ ပုံစံယူထားတယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 8-10
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -478,15 +524,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အဆင့်သုံးခုကို ပြန်ကြည့်ရင်း ဒီအချက်ကို မှတ်ထားပါ။ အမှားတွေ့ချိန်၊ ထိခိုက်မှုနဲ့ ပြန်ပြင်ချိန် သုံးခုလုံးကို လျှော့ပါ။
@@ -494,10 +531,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 8-10
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

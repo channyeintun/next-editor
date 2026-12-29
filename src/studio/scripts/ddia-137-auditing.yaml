@@ -251,11 +251,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 681
-      - 685
+      - 550
+      - 555
 build:
   voiceProfile: pocket-alba-v1
   seed: 73137
@@ -317,6 +317,94 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 528 · Trust, but Verify
+    narration: အောက်ဆုံးက စက်အလုပ်လုပ်ပုံ ယူဆချက်တွေကို ကြည့်ပါ။ ကွန်ရက်က စာပျောက်နိုင်တယ်လို့ တွက်ထားပေမယ့် သိမ်းပြီးတဲ့စာ မပျောက်ဘူး၊ မှတ်ဉာဏ်ထဲက ကိန်းမပြောင်းဘူးလို့ ယူထားတတ်တယ်။ အဲဒီယူဆချက် ပျက်ရင် ဘယ်မှာ ဖမ်းမိမလဲ မေးပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 12 · p. 528 · Trust, but Verify
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 1
+  - id: read-2
+    chapter: p. 529 · Maintaining integrity in the face of software bugs
+    narration: အပေါ်မှာ မှတ်ဉာဏ်ထဲက ဘစ်တစ်ခု ပြောင်းနိုင်တဲ့အကြောင်း ဖတ်ပါ။ အောက်က ကုဒ်အမှားကတော့ တန်ဖိုးအမှားကို ကိုယ်တိုင်ရေးတာမို့ သိမ်းစဉ်နဲ့ ပြန်ဖတ်စဉ် တူမတူ စစ်ရုံနဲ့ မမိဘူး။ လုပ်ငန်းရဲ့ စည်းကမ်းလည်း အမှန်တကယ် ကိုက်မကိုက် စစ်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 12 · p. 529 · Maintaining integrity in the face of software bugs
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0.72
+  - id: read-3
+    chapter: p. 530 · A culture of verification
+    narration: အပေါ်က HDFS နဲ့ S3 ဥပမာမှာ ဖိုင်တွေကို နောက်ကွယ်မှာ တကယ်ပြန်ဖတ်ပြီး မိတ္တူတွေ တိုက်စစ်တယ်။ အရန်မိတ္တူ ဖန်တီးပြီးကြောင်း အစီရင်ခံစာ ရတာနဲ့ မရပ်ပါနဲ့။ ပြန်တင်စမ်းတဲ့အခါ ဘာတွေ ပြန်ရသလဲပါ တိုင်းဖို့ ဒီနမူနာက သတိပေးတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 12 · p. 530 · A culture of verification
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 1
+  - id: read-4
+    chapter: p. 531 · Designing for auditability
+    narration: အလယ်မှာ ဇယားအများထဲက ဖျက်တာ၊ ထည့်တာတွေကိုပဲ ကြည့်ရင် လူက ဘာလုပ်ချင်ခဲ့လဲ ပြန်သိရခက်ပုံ ပါတယ်။ မူရင်းတောင်းဆိုချက်ကို ဖြစ်ရပ်တစ်ခုအဖြစ် ထိန်းပြီး တွက်ခဲ့တဲ့ ကုဒ်မူနဲ့ ပြန်မောင်းရင် ဘယ်နေရာမှာ အဖြေလွဲသလဲ နောက်ကြောင်းလိုက်နိုင်မယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 12 · p. 531 · Designing for auditability
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.68
+        y: 0.088
+  - id: read-5
+    chapter: p. 532 · Merkle trees
+    narration: အောက်ဆုံးမှာ မှတ်တမ်းတစ်ခု အစုထဲ ပါကြောင်း စစ်ဖို့ Merkle tree သုံးပုံ ပါတယ်။ အပေါ်က လက်မှတ်ထိုးသိမ်းထားတဲ့ စာရင်းနဲ့ တွဲဖတ်ပါ။ ရေးပြီးနောက် ပြောင်းမသွားကြောင်း စစ်နိုင်တာက အစက အမှန်ကို ထည့်ခဲ့ကြောင်း အာမခံတာ မဟုတ်ဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 12 · p. 532 · Merkle trees
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.68
+        y: 1
+  - id: read-6
+    chapter: p. 533 · certificate
+    narration: ထိပ်က စာပိုဒ်မှာ certificate transparency နဲ့ အဖွဲ့အများက မိတ္တူတွေ အပြန်အလှန် စစ်တဲ့နည်းကို ကျယ်ကျယ်ပြန့်ပြန့် သုံးနိုင်ဖို့ စာရေးသူ အဆိုပြုတယ်။ စာရင်းကြီးလာရင် စစ်ဆေးချိန် ဘယ်လောက် ပိုကုန်မလဲဆိုတာ ဖြေရှင်းစရာ ကျန်သေးတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 12 · p. 533 · certificate
+        url: https://dataintensive.net/
+    actions:
+      - id: book-6
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1.72
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: အရောင်းအမှတ် အေမှာ တစ်ထောင် ပိုနေတယ်။ မူရင်းဘောင်ချာနဲ့ စာရင်းထဲ သွင်းတဲ့ဖြစ်ရပ်ကို နံပါတ်နဲ့ တွဲကြည့်မယ်။ [[mark:next]] ဘီမှာ တစ်ထောင် လျော့နေတယ်။ ဘယ်အဆင့်က စလွဲလဲ ရှာဖို့ သုံးခဲ့တဲ့ ကုဒ်မူနဲ့ အဝင်မှတ်တမ်း သိမ်းထားပြီး ပြန်တွက်ပါ။ [[mark:last]] ပေါင်းလဒ်စစ်တာက အမှားသုညလို့ ထင်စေတယ်။ နံပါတ်နဲ့ တန်ဖိုး တိုက်စစ်ရင် နှစ်ခုတွေ့မယ်။ တူညီတဲ့ ကုဒ်အမှား ပြန်မပါအောင် သီးခြားစစ်နည်းလည်း လိုတယ်။
@@ -324,8 +412,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 528-533
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -365,8 +453,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ဒီတော့ အဖြေ က ပါ။ စုစုပေါင်း တစ်သောင်းရှစ်ထောင် နှစ်ဖက်လုံး မှန်ပေမယ့် နှစ်စောင်လုံး လွဲနေတယ်။ မူရင်းကနေ အဆုံးအထိ ဘယ်အချက်တွေ အမြဲမှန်ရမလဲ သတ်မှတ်ပြီး ပုံမှန်ပြန်စစ်တာကို auditing လို့ ခေါ်တယ်။ [[mark:notes]] disk နဲ့ မှတ်ဉာဏ်ထဲမှာ ဒေတာပြောင်းသွားတာ၊ ကုဒ်မှားတာ ဖြစ်နိုင်လို့ သိမ်းထားတဲ့ဖိုင်တွေ ပြန်ဖတ်စစ်ပြီး အရန်မိတ္တူကိုလည်း သီးခြားစက်မှာ ပြန်တင်စမ်းပါ။ Merkle tree မှာ အပိုင်းလိုက် စစ်တန်ဖိုးတွေကို အဆင့်ဆင့် စုထားလို့ ယုံကြည်ရတဲ့ အမြစ်တန်ဖိုးနဲ့ မှတ်တမ်းတစ်ခု ပါကြောင်း စစ်နိုင်တယ်။ မတူတဲ့အဖွဲ့တွေ မိတ္တူစစ်ကြတဲ့ စာရင်းစနစ်တောင် မူလထည့်တဲ့ အချက် မှန်ကြောင်း သူ့ဘာသာ အာမမခံနိုင်ဘူး။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 528-533
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: ပထမစစ်ချက်က ငွေစုစုပေါင်းချင်း တိုက်တယ်။ နောက်စစ်ချက်မှာ နှစ်ဖက်စလုံးက လက်မှတ်အမှတ်တွေကို စုပြီး တစ်ခုချင်း ဈေးတိုက်တယ်။ တစ်ဖက်မှာပဲ ပါတဲ့ လက်မှတ်ကိုပါ စစ်မိဖို့ အမှတ်နှစ်စုလုံး ယူထားတာပါ။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 528-533
         url: https://dataintensive.net/
@@ -376,27 +471,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: ပထမစစ်ချက်က ငွေစုစုပေါင်းချင်း တိုက်တယ်။ နောက်စစ်ချက်မှာ နှစ်ဖက်စလုံးက လက်မှတ်အမှတ်တွေကို စုပြီး တစ်ခုချင်း ဈေးတိုက်တယ်။ တစ်ဖက်မှာပဲ ပါတဲ့ လက်မှတ်ကိုပါ စစ်မိဖို့ အမှတ်နှစ်စုလုံး ယူထားတာပါ။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 528-533
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -493,15 +567,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: သင်ပုန်းပေါ်က အဆင့်တွေကို တစ်ခေါက် ပြန်လိုက်ကြည့်ပါ။ ဘယ်ကစ မှားနိုင်သလဲ စဉ်းစားပြီး မူရင်းအထိ ပြန်စစ်နိုင်တဲ့ အထောက်အထား ချန်ပါ။
@@ -509,10 +574,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 528-533
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

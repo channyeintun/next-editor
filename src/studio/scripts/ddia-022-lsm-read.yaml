@@ -253,11 +253,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 106
-      - 110
+      - 100
+      - 101
 build:
   voiceProfile: pocket-alba-v1
   seed: 73022
@@ -317,6 +317,52 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 78 · memtable
+    narration: အခု key တစ်ခု ရှာကြမယ်။ အရင်ဆုံး memtable မှာ ရှာပြီး မတွေ့ရင် အသစ်ဆုံးဖိုင်က စရှာတယ်။ အဲဒီဇယားကို ဖိုင်မချရသေးခင် မီးပြတ်ရင် ဘယ်မှတ်တမ်းကို ပြန်ဖတ်ပြီး ပြန်တည်ဆောက်ရမလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 3 · p. 78 · memtable
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.72
+        y: 0.125
+  - id: read-2
+    chapter: p. 79 · Bloom filters
+    narration: မရှိတဲ့ key ကို ရှာရင် ဖိုင်အားလုံး လိုက်ဖတ်ရတာ စျေးကြီးတယ်။ Bloom filter က ဒီထဲမှာ မပါဘူးလို့ ပြောနိုင်တဲ့ဖိုင်ကို ကျော်သွားမယ်။ ပါနိုင်တယ်လို့ ပြတဲ့ဖိုင်မှာတော့ အမှန်တကယ် ရှိမရှိ ဆက်စစ်ဖို့ လိုသေးတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 3 · p. 79 · Bloom filters
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0.602
+  - id: read-3
+    chapter: p. 79 · leveled compaction
+    narration: ဖိုင်အရွယ်တူတွေ စုပေါင်းတဲ့နည်းနဲ့ key အပိုင်းအခြားအလိုက် အဆင့်ခွဲတဲ့နည်းကို နှိုင်းပါ။ ဖတ်တဲ့အခါ ဘယ်နှဖိုင်ထိ လိုက်ဖတ်ရသလဲ၊ ရေးတဲ့အခါ ဘယ်လောက် ပြန်ပေါင်းရသလဲဆိုတဲ့ ကုန်ကျစရိတ်နှစ်မျိုးကို ခွဲကြည့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 3 · p. 79 · leveled compaction
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.72
+        y: 0.625
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: ရေးတာကို ပြန်ဆယ်ဖို့ မှတ်တမ်းနဲ့ ကာပြီး မှတ်ဉာဏ်ထဲက စီထားတဲ့ သစ်ပင်မှာ ထည့်မယ်။ ဒီအစုက memtable ပါ။ အေကို ကိုးလို့ တွေ့ရင် ရပ်မယ်။ [[mark:next]] အရွယ်ပြည့်ရင် စီပြီးသားဖိုင်အဖြစ် ချရေးမယ်။ ဒီအချိန် အရေးသစ်ကို နောက်အစုမှာ လက်ခံမယ်။ ဖိုင်အသစ် ခိုင်မာမှ သက်ဆိုင်တဲ့ ပြန်ဆယ်မှတ်တမ်းကို ရှင်းနိုင်မယ်။ [[mark:last]] နောက်ကွယ်မှာ စီထားတဲ့အပိုင်းတွေ ပေါင်းပြီး ဖိုင်အရေအတွက် လျှော့ထားတယ်။ ဒီယူဆချက်တွေ ပေါင်းထားတာ LSM tree ပါ။
@@ -324,8 +370,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 78-79
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -365,8 +411,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: အဖြေ က က ဘာလို့ ကိုက်သလဲ ပြန်စစ်ရအောင်။ ရေးတာ အသစ်ဆုံးကို အရင်ကြည့်ရမယ်။ အဟောင်းမှာလည်း အဖြေရှိနိုင်တာကြောင့် အရင်တွေ့တာ ယူမယ်ဆိုရင် အစဉ်က အရေးကြီးတယ်။ [[mark:notes]] မရှိတဲ့ သော့ကို ရှာရင် ဖိုင်အားလုံး ဖတ်ရနိုင်တယ်။ Bloom filter က မပါဘူးဆိုရင် အဲဒီဖိုင်ကို ကျော်နိုင်တယ်။ ပါနိုင်တယ်ဆိုရင်တော့ ပြန်စစ်ရမယ်။ နေရာချွေတာဖို့ သော့တွေ အမှတ်နေရာ မျှသုံးလို့ မှားပြီး ရှိနိုင်တယ်လို့ ပြတတ်တယ်။ အရွယ်တူဖိုင်တွေကို အဆင့်ဆင့်ပေါင်းတဲ့နည်းနဲ့ သော့အပိုင်းခွဲပြီး အလွှာအလိုက် ရွှေ့တဲ့နည်းမှာ ယာယီနေရာနဲ့ ပြန်ရေးရတဲ့ပမာဏ ကွာတယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 78-79
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: စာရင်းကို အသစ်ဆုံးက အရင်စထားတယ်။ ပထမဆုံးတွေ့ချိန်မှာ ရပ်ပြီး လုံးဝမတွေ့ဘဲ ကုန်သွားမှသာ အောက်ဆုံးက အဖြေထုတ်မယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 78-79
         url: https://dataintensive.net/
@@ -376,27 +429,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: စာရင်းကို အသစ်ဆုံးက အရင်စထားတယ်။ ပထမဆုံးတွေ့ချိန်မှာ ရပ်ပြီး လုံးဝမတွေ့ဘဲ ကုန်သွားမှသာ အောက်ဆုံးက အဖြေထုတ်မယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 78-79
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -483,15 +515,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အစက မေးခွန်းကို နောက်တစ်ခါ ကြုံရင် ဒီလိုစဉ်းစားပါ။ အလွှာသစ်က စဖတ်ပြီး မပါကြောင်း သေချာတဲ့အလွှာကို ကျော်ပါ။
@@ -499,10 +522,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 78-79
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

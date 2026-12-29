@@ -248,11 +248,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 171
-      - 175
+      - 139
+      - 143
 build:
   voiceProfile: pocket-alba-v1
   seed: 73035
@@ -312,6 +312,80 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 117 · Thrift and Protocol Buffers
+    narration: ပုံအောက်က Person ကို သတ်မှတ်ထားတဲ့ ကုဒ်မှာ စာကြောင်းအစက တစ်၊ နှစ်၊ သုံးကို ကြည့်ပါ။ ပထမက နာမည်၊ ဒုတိယက ကြိုက်တဲ့ကိန်း၊ တတိယက စိတ်ဝင်စားတာတွေပါ။ ပို့တဲ့စာမှာ နာမည်အစား ဒီအမှတ်တွေ ထည့်ရင် ဘယ်နှဘိုက်ကုန်မလဲ လိုက်ကြည့်မယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 4 · p. 117 · Thrift and Protocol Buffers
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 1
+  - id: read-2
+    chapter: p. 118 · Figure 4-2
+    narration: အောက်က Thrift ပုံမှာ Martin ရှေ့က အကွက်သုံးခုက စာသားအမျိုးအစား၊ အကွက်အမှတ်တစ်နဲ့ အရှည်ခြောက်ကို ဆိုလိုတယ်။ နောက်တစ်ကြောင်းမှာ တစ်ထောင့်သုံးရာ့သုံးဆယ့်ခုနစ်ကို ရေးဖို့ ရှစ်ဘိုက်သုံးထားတယ်။ ရှေ့ဆုံးဘယ်နှဘိုက်က သုညတွေချည်းလဲ ကြည့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 4 · p. 118 · Figure 4-2
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.98
+        y: 0.673
+  - id: read-3
+    chapter: p. 119 · Figure 4-3
+    narration: အခု CompactProtocol ပုံမှာ အကွက်အမှတ် ဘယ်လောက်တိုးသွားလဲနဲ့ အမျိုးအစားကို တစ်ဘိုက်ထဲ ပေါင်းထားတယ်။ ညာဘက်က ကိန်းကို မြားအတိုင်း ပြန်လိုက်ရင် ရှစ်ဘိုက်သုံးခဲ့ရာက နှစ်ဘိုက်ပဲ ကျန်တယ်။ အကုန်ပေါင်း သုံးဆယ့်လေးဘိုက်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 4 · p. 119 · Figure 4-3
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 2.12
+        y: 0.761
+  - id: read-4
+    chapter: p. 120 · Figure 4-4
+    narration: ပုံအောက်ဆုံးက စိတ်ဝင်စားမှုနှစ်ခုရှေ့မှာ အကွက်အမှတ် သုံးကို နှစ်ခါ တွေ့ရမယ်။ Protocol Buffers က ဒီစာသားစာရင်းကို အမှတ်တူ ထပ်ပို့ထားတာပါ။ required ဖြစ်မဖြစ်ကိုတော့ ဒီဘိုက်တွေကြည့်ရုံနဲ့ မသိနိုင်ဘူး။ ဖတ်တဲ့ ကုဒ်ဘက်က စစ်ရတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 4 · p. 120 · Figure 4-4
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 2.29
+        y: 0.169
+  - id: read-5
+    chapter: p. 121 · Datatypes and schema evolution
+    narration: အလယ်က ကိန်းသိမ်းတဲ့နေရာ သုံးဆယ့်နှစ်ဘစ်ကနေ ခြောက်ဆယ့်လေးဘစ် တိုးတဲ့ ဥပမာကို နှစ်ဘက်လှည့် ဖတ်ပါ။ အဟောင်းက ပို့ခဲ့တာကို အသစ်က ဆံ့တယ်။ အသစ်က ပို့တဲ့ကိန်းကြီးကို အဟောင်းက ဖြတ်သိမ်းမိရင် အမှတ်တူနေလည်း တန်ဖိုးမှားနိုင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 4 · p. 121 · Datatypes and schema evolution
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.68
+        y: 0.698
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: အမျိုးအစားနဲ့ နံပါတ်ကို စာချုပ်မှာ ရေးထားပြီး ကုဒ်ထုတ်သုံးတယ်။ အိတ်ကို ခရီးဆောင်အိတ်လို့ နာမည်ပြင်လည်း နံပါတ်တူရင် ဘိုင်နရီကို ဖတ်လို့ရတယ်။ [[mark:next]] ဖတ်စက်ဟောင်းက ရှစ်ကို မသိလည်း ဘယ်လိုသိမ်းထားသလဲဆိုတဲ့ အမှတ်အသားအရ ဘယ်လောက်ကျော်ရမလဲ သိတယ်။ [[mark:last]] ဖတ်စက်အသစ်နဲ့ လက်မှတ်ဟောင်းတွေ ဖတ်ရင် ရှစ်မပါဘူး။ ဒါကြောင့် အသစ်ထည့်တာကို မဖြစ်မနေပါရမယ်လို့ မသတ်မှတ်ပါနဲ့။
@@ -319,8 +393,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 117-121
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -360,8 +434,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ဒီတော့ အဖြေ ခ ပါ။ နံပါတ်အသစ် ယူရမယ်။ Thrift နဲ့ Protocol Buffers ရဲ့ ဘိုင်နရီပုံစံမှာ အကွက်နာမည်အပြည့် မပါဘူး။ အဓိပ္ပာယ်ခွဲပေးတဲ့ tag နံပါတ်ကို ပြန်သုံးလိုက်ရင် အိတ်နှစ်လုံးကို လူနှစ်ယောက်လို့ ဖတ်မိမယ်။ [[mark:notes]] Thrift ရဲ့ ပုံမှန်ဘိုင်နရီမှာ အမျိုးအစားနဲ့ နံပါတ်ကို ခွဲရေးတယ်။ ကျစ်လျစ်တဲ့ပုံစံမှာ အချို့ကို တစ်ဘိုက်ထဲ ပေါင်းနိုင်တယ်။ အလျားပြောင်းကိန်းမှာ နောက်တစ်ဘိုက် ရှိသေးလားကို အမှတ်ပေးလို့ ကိန်းသေးရင် နေရာသက်သာတယ်။ အရွယ်ပိုကြီးတဲ့ ကိန်းကို ဖတ်စက်ဟောင်းက ဖြတ်ချနိုင်တယ်။ Protobuf မှာ စာသားတစ်ခုကို အကြိမ်ကြိမ်ပို့ရင် တစ်ခုတည်း လက်ခံတဲ့ဖတ်စက်က နောက်ဆုံးတစ်ခုပဲ ယူမယ်။ Thrift မှာ စာရင်းအတွက် သီးခြားအမျိုးအစား သုံးတယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 117-121
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: ဘိုက်တွေကို ဖြည်ပြီးတဲ့အဆင့်ကနေ စကြည့်မယ်။ အဘိဓာန်ထဲမှာ အကွက်နံပါတ်ကို သော့ချက်အဖြစ်ထားပြီး နံပါတ်နဲ့ပဲ တန်ဖိုးသွားရှာတယ်။ အဓိပ္ပာယ်ကို သတ်မှတ်တဲ့ နာမည်က ဖတ်သူဘက်မှာပဲ ရှိတယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 117-121
         url: https://dataintensive.net/
@@ -371,27 +452,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: ဘိုက်တွေကို ဖြည်ပြီးတဲ့အဆင့်ကနေ စကြည့်မယ်။ အဘိဓာန်ထဲမှာ အကွက်နံပါတ်ကို သော့ချက်အဖြစ်ထားပြီး နံပါတ်နဲ့ပဲ တန်ဖိုးသွားရှာတယ်။ အဓိပ္ပာယ်ကို သတ်မှတ်တဲ့ နာမည်က ဖတ်သူဘက်မှာပဲ ရှိတယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 117-121
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -478,15 +538,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: သင်ပုန်းပေါ်က အဆင့်တွေကို တစ်ခေါက် ပြန်လိုက်ကြည့်ပါ။ အမည်ပြင်လို့ရတယ်။ နံပါတ်ရဲ့ အဓိပ္ပာယ်ကို ထိန်းပါ။
@@ -494,10 +545,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 117-121
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

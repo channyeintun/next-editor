@@ -252,11 +252,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 476
-      - 480
+      - 374
+      - 376
 build:
   voiceProfile: pocket-alba-v1
   seed: 73096
@@ -316,6 +316,52 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 352 · Leader election
+    narration: ခေါင်းဆောင်ရွေးတာကို ဘာလို့ အားလုံးသဘောတူဖို့လိုတဲ့ အလုပ်အဖြစ် ထည့်ထားလဲ ကြည့်ပါ။ တစ်ဖက်တစ်ယောက်စီ နိုင်ပြီလို့ ထင်ရင် နှစ်ဖက်စလုံး ရေးခွင့်ပေးပြီး မတူတဲ့ မှတ်တမ်းနှစ်ခု ထွက်လာနိုင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 352 · Leader election
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 1
+  - id: read-2
+    chapter: p. 353 · The Impossibility of Consensus
+    narration: ဘောင်ထဲက FLP ရလဒ်မှာ အချိန်ဘယ်လောက်ကြာမယ် မသတ်မှတ်နိုင်တဲ့ အခြေအနေ၊ တူတဲ့အဝင်အတွက် အမြဲတူတူ ဆုံးဖြတ်တဲ့နည်းဆိုတာကို ရှာပါ။ စက်တစ်လုံးပဲ ပျက်နိုင်ရင်တောင် အမြဲ ပြီးမယ်လို့ အာမမခံနိုင်ဘူး။ လက်တွေ့မှာ ဘယ်ယူဆချက်တွေ ပြောင်းသလဲ ဆက်ဖတ်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 353 · The Impossibility of Consensus
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0.21
+  - id: read-3
+    chapter: p. 354 · secondary indexes
+    narration: မူရင်းဒေတာနဲ့ ရှာဖို့ထားတဲ့ အညွှန်းကို စက်မတူတဲ့ နေရာမှာ သိမ်းထားတဲ့ ဥပမာကို ကြည့်ပါ။ တစ်ဖက်ပဲ ပြင်ပြီး ကျန်တစ်ဖက် မပြင်ရင် ရှာလို့မတွေ့တော့ဘူး။ နှစ်ဖက်လုံး အတည်ပြုမလား နှစ်ဖက်လုံး ဖျက်မလားဆိုတဲ့ ဆုံးဖြတ်ချက် တူဖို့လိုတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 354 · secondary indexes
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.72
+        y: 0.036
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: အေနဲ့ ဘီ ဆက်သွယ်နိုင်တယ်။ စီဆီက စာ မရသေးဘူး။ စီပြန်မလာတော့ရင် အားလုံးစောင့်တဲ့နည်းက ဘယ်တော့မှ မပြီးတော့ဘူး။ [[mark:next]] တကယ်တော့ စီ့စာ နောက်ကျတာလည်း ဖြစ်နိုင်တယ်။ အခုအထိ တွေ့ရတဲ့ အခြေအနေ တူတယ်။ စောင့်ချိန် တစ်ခုထပ်ထားလည်း အဲဒါထက် နောက်ကျနိုင်တယ်။ [[mark:last]] လက်တွေ့မှာ အများစု ချိတ်ဆက်နိုင်ပြီး နောက်ဆုံး တည်ငြိမ်ချိန် ရှိလာမယ်လို့ ယူဆတယ်။ နှေးတာကို သံသယထားပြီး ရွေးကောက်မှု ပြန်စနိုင်တယ်။
@@ -323,8 +369,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 352-354
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -364,8 +410,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ရွေးစရာထဲက အဖြေ က ကို ကြည့်ပါ။ ဘယ်လောက်စောင့်ရင် သေချာမယ်ဆိုတာ မရှိဘူး။ FLP ရလဒ်အရ အချိန်ကို မမှီခိုနိုင်တဲ့စနစ်မှာ တစ်စက်တည်း ရပ်နိုင်ရင်တောင် ကျပန်းမသုံးတဲ့ နည်းနဲ့ အခြေအနေတိုင်း အမြဲဆုံးဖြတ်ပြီးမယ်လို့ အာမမခံနိုင်ဘူး။ [[mark:notes]] ဆုံးဖြတ်ချက် ဘယ်တော့မှ မရဘူးလို့ ဆိုတာ မဟုတ်ပါဘူး။ ဘယ်လို စာရောက်အစဉ်မျိုးမှာမဆို အမြဲပြီးမယ်ဆိုတဲ့ ကတိကို ကန့်သတ်တာပါ။ ကျပန်းသုံးတဲ့ နည်းလမ်းတွေမှာလည်း ပြီးနိုင်ခြေကို သီးခြား စဉ်းစားရတယ်။ ခေါင်းဆောင်နှစ်ဦး ရေးချက်ကွဲတာ ကာကွယ်ဖို့ သဘောတူညီမှု လိုသလို စက်စုံ အတည်ပြုရာမှာလည်း ဆုံးဖြတ်ချက် တူရမယ်။ နောက်ကိစ္စမှာတော့ တစ်ဦးက မရဘူးဆိုရင် အားလုံး ပယ်ရမယ့် အပိုစည်းကမ်း ရှိတယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 352-354
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: တစ်ဖက်မှာ စီ တကယ်ရပ်သွားပြီး နောက်တစ်ဖက်မှာ သူ့စာ နောက်ကျနေတယ်လို့ ယူမယ်။ ကြည့်နေတဲ့ အချိန်အတွင်း ရောက်လာတဲ့ စာပို့သူတွေကိုပဲ မှတ်ခွင့်ရှိတယ်။ အဲဒီစာရင်းနှစ်ခု ဘယ်အချိန်မှာ ခွဲသိရမလဲ စမ်းမယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 352-354
         url: https://dataintensive.net/
@@ -375,27 +428,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: တစ်ဖက်မှာ စီ တကယ်ရပ်သွားပြီး နောက်တစ်ဖက်မှာ သူ့စာ နောက်ကျနေတယ်လို့ ယူမယ်။ ကြည့်နေတဲ့ အချိန်အတွင်း ရောက်လာတဲ့ စာပို့သူတွေကိုပဲ မှတ်ခွင့်ရှိတယ်။ အဲဒီစာရင်းနှစ်ခု ဘယ်အချိန်မှာ ခွဲသိရမလဲ စမ်းမယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 352-354
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -482,15 +514,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အဆင့်သုံးခုကို ပြန်ကြည့်ရင်း ဒီအချက်ကို မှတ်ထားပါ။ ဆုံးဖြတ်ချက် မှန်ရမယ့်အချက်နဲ့ ပြီးဖို့လိုတဲ့ ယူဆချက် နှစ်ခုလုံး ပြောပါ။
@@ -498,10 +521,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 352-354
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

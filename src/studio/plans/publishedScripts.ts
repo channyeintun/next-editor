@@ -91,6 +91,8 @@ export interface PublishedScriptEntry {
   id: string;
   /** Content address of the shared PDF this script pins, if any. */
   pdf?: string;
+  /** Digest for a user-selected source. Never a published object. */
+  localPdf?: string;
   /** The size of the YAML in bytes. */
   bytes: number;
   /** `lesson.title`. */
@@ -126,8 +128,10 @@ function entryOf(slug: string, value: unknown): PublishedScriptEntry {
     throw new Error(`The lesson index is not valid: "${slug}" ${what}`);
   };
   if (!isRecord(value)) return fail("is not an entry");
-  const { id, bytes, title, locale, runtimeMode, pdf } = value;
+  const { id, bytes, title, locale, runtimeMode, pdf, localPdf } = value;
   if (pdf !== undefined && !isPublishedScriptId(pdf)) return fail("has an invalid PDF id");
+  if (localPdf !== undefined && (!isPublishedScriptId(localPdf) || pdf !== undefined))
+    return fail("has an invalid local PDF id");
   if (!isPublishedScriptId(id)) return fail("has no script id");
   if (typeof bytes !== "number" || !Number.isSafeInteger(bytes) || bytes < 0) {
     return fail("has no size");
@@ -135,7 +139,15 @@ function entryOf(slug: string, value: unknown): PublishedScriptEntry {
   if (typeof title !== "string" || title === "") return fail("has no title");
   if (typeof locale !== "string" || locale === "") return fail("has no locale");
   if (runtimeMode !== "live" && runtimeMode !== "fixture") return fail("has no runtime mode");
-  return { id, bytes, title, locale, runtimeMode, ...(pdf ? { pdf } : {}) };
+  return {
+    id,
+    bytes,
+    title,
+    locale,
+    runtimeMode,
+    ...(pdf ? { pdf } : {}),
+    ...(localPdf ? { localPdf } : {}),
+  };
 }
 
 /** Check a decoded index and rebuild it with a null-prototype `lessons` record. Throws on anything else. */
@@ -167,8 +179,8 @@ export function parsePublishedScriptIndex(value: unknown): PublishedScriptIndex 
 export function encodePublishedScriptIndex(index: PublishedScriptIndex): string {
   const lessons: Record<string, PublishedScriptEntry> = {};
   for (const slug of Object.keys(index.lessons).sort()) {
-    const { id, bytes, title, locale, runtimeMode, pdf } = index.lessons[slug];
-    lessons[slug] = { id, bytes, title, locale, runtimeMode, pdf };
+    const { id, bytes, title, locale, runtimeMode, pdf, localPdf } = index.lessons[slug];
+    lessons[slug] = { id, bytes, title, locale, runtimeMode, pdf, localPdf };
   }
   return `${JSON.stringify({ version: index.version, source: index.source, lessons })}\n`;
 }

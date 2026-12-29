@@ -251,11 +251,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 76
-      - 80
+      - 75
+      - 77
 build:
   voiceProfile: pocket-alba-v1
   seed: 73016
@@ -315,6 +315,52 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 53 · Graph Queries in SQL
+    narration: အပေါ်က ပုံစံကို SQL ပြောင်းမယ်ဆိုရင် နိုင်ငံဆီ ရောက်ဖို့ ဇယားကို ဘယ်နှခါ ချိတ်ရမလဲ။ မြို့နဲ့ နိုင်ငံကြားမှာ ဒေသတစ်ဆင့် ထပ်ပါလာတဲ့ ဥပမာကို ပုံထဲမှာ ပြန်ကြည့်ပါ။ အကြိမ်ရေ ကြိုသိဖို့ မလွယ်တာ ဒီနေရာပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 2 · p. 53 · Graph Queries in SQL
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 1
+  - id: read-2
+    chapter: p. 54 · Example 2-5
+    narration: WITH RECURSIVE အောက်မှာ အမေရိကန်ပြည်ထောင်စုကို အစမှတ်ထားတယ်။ ပြီးရင် အဲဒီအထဲမှာ ပါဝင်တဲ့ နေရာတွေကို မြားပြန်လိုက်ပြီး စုတယ်။ အသစ်တွေ့တဲ့ ပြည်နယ်အောက်မှာ မြို့တွေရှိသေးရင် အလားတူ ထပ်ရှာသွားမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 2 · p. 54 · Example 2-5
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.52
+        y: 0.84
+  - id: read-3
+    chapter: p. 55 · lives_in_europe
+    narration: နောက်ဆုံး SELECT ရဲ့ အောက်က JOIN နှစ်ကြောင်းကို ယှဉ်ပါ။ အမေရိကန်မှာ မွေးသူတွေနဲ့ ဥရောပမှာ နေသူတွေကို သီးခြားရှာပြီးမှ တူတဲ့ လူနံပါတ်ကို ထုတ်တာပါ။ တစ်ဖက်စီမှာ နာမည်တူသူ ရှိရင် ဘာကြောင့် နံပါတ်နဲ့ပဲ တိုက်သင့်သလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 2 · p. 55 · lives_in_europe
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.72
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: တိုင်းကို အစထားမယ်။ သူ့ထဲမှာ တိုက်ရိုက်ပါသမျှ ကလေးတွေ ယူတော့ မြို့ရတယ်။ ဇယားမှာ အစနဲ့ အဆုံးကို တိုင်နှစ်တိုင်နဲ့ ကိုယ်စားပြုနိုင်တယ်။ [[mark:next]] ခုနက ရတဲ့မြို့ကို မိဘအနေနဲ့ ပြန်သုံးပြီး သားသမီး ရှာမယ်။ ရပ်ကွက်နဲ့ ဆိုင်ဘီကို တွေ့တယ်။ ဒီမှာရပ်ရင် ဆိုင်အေ ကျန်မယ်။ [[mark:last]] ရပ်ကွက်အောက် ဆက်ရှာမှ အေရမယ်။ ထပ်မတွေ့တော့တဲ့အခါ ရပ်ပြီး ရထားသမျှထဲက ဆိုင်တွေကိုပဲ ရွေးမယ်။
@@ -322,8 +368,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 53-55
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -363,8 +409,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: အဖြေ ခ က ဘာလို့ ကိုက်သလဲ ပြန်စစ်ရအောင်။ နှစ်ဆင့်တိတိ လိုက်ရင် ဆိုင်တစ်ဆိုင်ပဲ တွေ့မယ်။ ဆက်နွှယ်မှု အရေအတွက် မသတ်မှတ်ထားတဲ့ ရှာဖွေမှု လိုလာတယ်။ [[mark:notes]] SQL မှာ ဒါကို with recursive နဲ့ ရေးနိုင်တယ်။ ပထမအဖြေကို အစထား၊ အဖြေသစ်ကို အရင်အဖြေနဲ့ တွဲရှာ၊ ထပ်မတိုးတော့မှ ရပ်မယ်။ အမှတ်တစ်ခုတည်းနဲ့ စုပြီး ထပ်တာဖယ်ရင် စက်ဝိုင်း ပါလာလည်း ကုန်ဆုံးနိုင်တယ်။ အဆင့်နံပါတ်ပါ တွဲထားရင် အမှတ်တူလည်း အတန်းအသစ်ဖြစ်နေဦးမယ်။ ဂရပ်ဘာသာစကားမှာ လမ်းအရှည်ကို အပြောင်းအလဲနဲ့ တောင်းတာ ပိုတိုနိုင်တယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 53-55
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: မိဘရဲ့အမှတ်ကို တစ်ခုစီ ညွှန်းထားတယ်။ ရှာတွေ့ပြီးသား အစုကနေ အဆင့်တိုင်းမှာ တိုက်ရိုက်ဆက်နေသူတွေကို ထပ်ဖြည့်တယ်။ ဒီမှာ အကြိမ်ရေကို ကိုယ်တိုင် ကန့်သတ်ထားတယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 53-55
         url: https://dataintensive.net/
@@ -374,27 +427,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: မိဘရဲ့အမှတ်ကို တစ်ခုစီ ညွှန်းထားတယ်။ ရှာတွေ့ပြီးသား အစုကနေ အဆင့်တိုင်းမှာ တိုက်ရိုက်ဆက်နေသူတွေကို ထပ်ဖြည့်တယ်။ ဒီမှာ အကြိမ်ရေကို ကိုယ်တိုင် ကန့်သတ်ထားတယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 53-55
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -483,15 +515,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အစက မေးခွန်းကို နောက်တစ်ခါ ကြုံရင် ဒီလိုစဉ်းစားပါ။ အနက်မသိတဲ့အခါ အစနဲ့ ထပ်သုံးမယ့်စည်းကမ်း၊ ရပ်ရမယ့်အချိန် သုံးခုရေးပါ။
@@ -499,10 +522,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 53-55
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

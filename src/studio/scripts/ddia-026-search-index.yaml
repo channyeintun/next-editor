@@ -248,11 +248,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 126
-      - 130
+      - 109
+      - 110
 build:
   voiceProfile: pocket-alba-v1
   seed: 73026
@@ -312,6 +312,38 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 87 · latitude
+    narration: မြေပုံက စတုဂံအတွင်းမှာ ရှိတဲ့နေရာတွေ လိုချင်တယ်။ လတ္တီတွဒ်ကို အရင်စီပြီး လောင်ဂျီတွဒ်နဲ့ ဆက်စီကြည့်ပါ။ နယ်နိမိတ်နှစ်ဖက်လုံး ကိုက်တဲ့အဖြေတွေ တစ်ဆက်တည်း ရှိမလား။ နေရာအလိုက် ရှာဖို့ သီးခြားနည်း လိုတဲ့အကြောင်းပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 3 · p. 87 · latitude
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.72
+        y: 0.489
+  - id: read-2
+    chapter: p. 88 · Full-text search and fuzzy indexes
+    narration: စာလုံးတစ်လုံး မှားရိုက်မိတဲ့အခါ အတိအကျ ရှာတဲ့ index နဲ့ မလုံလောက်တော့ဘူး။ Lucene ဥပမာမှာ အက္ခရာတွေကို တစ်လုံးချင်း လိုက်စစ်ပြီး အနည်းငယ်လွဲတဲ့ စကားလုံးတွေကိုပါ ရှာနိုင်ဖို့ ဘာတွေ ထပ်သုံးထားလဲ ကြည့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 3 · p. 88 · Full-text search and fuzzy indexes
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0.088
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: ဘယ်ညာအတိုင်းအတာအတွက် စီထားရင် သုံးမှာရှိတဲ့ ဆိုင်နှစ်ဆိုင်လုံးကို တွေ့မယ်။ နောက်တစ်ဆင့် စစ်ဖို့ လိုတယ်။ [[mark:next]] အမြင့်လေးမှာရှိတဲ့ ဆိုင်သာ ကျန်မယ်။ R-tree မှာ ဧရိယာငယ်လေးတွေကို စတုဂံအကြီးတွေထဲ ထပ်ဆင့်ထည့်ပြီး မထိစပ်တဲ့ အစုတွေကို ကျော်နိုင်တယ်။ [[mark:last]] နာမည်ဆင်တာက နေရာနီးတာနဲ့ မတူဘူး။ ဘွတ်ခ်နဲ့ ကွတ်ခ်က အစစာလုံးတစ်လုံး အစားထိုးရုံနဲ့ တူသွားတယ်။ ဒါကြောင့် ပြင်ရတဲ့ အကွာအဝေးက တစ်ပါ။
@@ -319,8 +351,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 87-88
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -360,8 +392,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ဒီတော့ အဖြေ က ပါ။ ဒီဆိုင်က ဘယ်ညာစည်းထဲမှာ ရှိပေမဲ့ အပေါ်ဘက် ကျော်နေတယ်။ ကိန်းနှစ်ခုကို ရှေ့နောက်ဆက်စီထားရုံနဲ့ နယ်နှစ်ခုကို တပြိုင်နက် ကျဉ်းဖို့ ခက်တယ်။ [[mark:notes]] စကားလုံးနဲ့ ရှာဖို့ စကားလုံးတစ်ခုချင်းအောက်မှာ ပါဝင်တဲ့ စာတမ်းအမှတ်တွေ သိမ်းမယ်။ ဒါကို inverted index လို့ ခေါ်တယ်။ သတ်ပုံအလွဲကိုပါ လက်ခံဖို့ စာလုံးထည့်၊ ဖျက်၊ လဲတဲ့ အကြိမ်ကန့်သတ်ပြီး အက္ခရာအစဉ်တွေ စစ်နိုင်တယ်။ Lucene မှာ စကားလုံးအဘိဓာန်ကို စီထားတဲ့ဖိုင်တွေနဲ့ ထိန်းပြီး စာလုံးတစ်လုံးချင်း ရွှေ့တဲ့ automaton နဲ့ ရှာနိုင်တယ်။ အဓိပ္ပာယ်တူတာက သတ်ပုံဆင်တာနဲ့ ထပ်ကွာတယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 87-88
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: ဆိုင်တစ်ဆိုင်ကို ကိန်းနှစ်ခုနဲ့ ကိုယ်စားပြုထားတယ်။ ဒီမှာ ဆိုင်အားလုံးကို တိုက်ရိုက်စစ်တယ်။ နယ်နိမိတ်ပေါ်က ဆိုင်တွေကိုပါ ထည့်ထားတာ သတိထားပါ။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 87-88
         url: https://dataintensive.net/
@@ -371,27 +410,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: ဆိုင်တစ်ဆိုင်ကို ကိန်းနှစ်ခုနဲ့ ကိုယ်စားပြုထားတယ်။ ဒီမှာ ဆိုင်အားလုံးကို တိုက်ရိုက်စစ်တယ်။ နယ်နိမိတ်ပေါ်က ဆိုင်တွေကိုပါ ထည့်ထားတာ သတိထားပါ။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 87-88
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -478,15 +496,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: သင်ပုန်းပေါ်က အဆင့်တွေကို တစ်ခေါက် ပြန်လိုက်ကြည့်ပါ။ အနီးစပ်ဆုံးလို့ မပြောခင် ဘာနဲ့ အကွာအဝေး တိုင်းမလဲ ဆုံးဖြတ်ပါ။
@@ -494,10 +503,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 87-88
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

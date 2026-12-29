@@ -250,11 +250,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 371
-      - 375
+      - 299
+      - 303
 build:
   voiceProfile: pocket-alba-v1
   seed: 73075
@@ -314,6 +314,80 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 277 · Unreliable Networks
+    narration: အောက်ဆုံးက shared-nothing ဆိုတဲ့ အသုံးကို ဖတ်ပါ။ တခြားစက်ရဲ့ မှတ်ဉာဏ်ကို ကိုယ်က တိုက်ရိုက်ကြည့်လို့ မရဘူး။ သူ့ဘက်မှာ ဘာဖြစ်သွားတယ်ဆိုတာ သိဖို့လည်း မယုံရတဲ့ ကွန်ရက်ကိုပဲ သုံးရမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 277 · Unreliable Networks
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 1
+  - id: read-2
+    chapter: p. 278 · Figure 8-1
+    narration: ပုံထဲက ကြက်ခြေခတ်သုံးခုကို ဘယ်ကနေ ညာဘက် လိုက်ပါ။ ပထမက အသွားမှာပျောက်၊ ဒုတိယက လက်ခံစက် မဖြေ၊ တတိယက အလုပ်ပြီးမှ အဖြေပျောက်တယ်။ အပေါ်ဆုံး Client လိုင်းမှာတော့ သုံးခုစလုံး မေးခွန်းအမှတ် တူနေတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 278 · Figure 8-1
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 2.35
+        y: 0.888
+  - id: read-3
+    chapter: p. 279 · Network Faults in Practice
+    narration: လေ့လာချက်တစ်ခုမှာ တစ်လ ပျမ်းမျှ ဆယ့်နှစ်ကြိမ်လောက် ကွန်ရက်ပျက်ခဲ့တယ်။ တစ်ဝက်က စက်တစ်လုံး၊ ကျန်တစ်ဝက်က စက်တင်စင် တစ်စင်လုံး ထိခိုက်တယ်။ ကိုယ့်စနစ်အတွက်လည်း ဒီနှုန်းအတိုင်းပဲလို့ မယူဘဲ ဘာတွေ အတူပျက်နိုင်သလဲ စစ်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 279 · Network Faults in Practice
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0.296
+  - id: read-4
+    chapter: p. 280 · Detecting Faults
+    narration: အောက်က အချက်တွေမှာ လက်ခံမယ့် ပရိုဂရမ်မရှိတော့လို့ ချိတ်ဆက်ခွင့် ငြင်းတာကို ကြည့်ပါ။ စက်က ပြတ်သွားကြောင်း အသိပေးနိုင်ပေမဲ့ မပြတ်ခင် ဘယ်အထိ အလုပ်လုပ်ပြီးပြီဆိုတာ အဲဒီအချက်တစ်ခုနဲ့ မသိရသေးဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 280 · Detecting Faults
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.68
+        y: 0.553
+  - id: read-5
+    chapter: p. 281 · TCP
+    narration: အပေါ်က TCP စာပိုဒ်မှာ ရောက်ပြီလို့ ဘယ်သူပြောသလဲ မေးပါ။ လက်ခံစက်ဆီ စာရောက်တာနဲ့ အက်ပ်က အလုပ်ပြီးတာကြားမှာ ပျက်နိုင်သေးတယ်။ အမှာအောင်မြင်ကြောင်း သိချင်ရင် အက်ပ်ရဲ့ အဖြေလိုတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 281 · TCP
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.72
+        y: 0.117
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: စာအပိုင်းလေးတွေကို ပက်ကက်လို့ ခေါ်တယ်။ လမ်းမှာ ပျောက်တာ၊ တန်းစီရတာ ကြုံရနိုင်တယ်။ ကြာသွားလို့ ကိုယ်လက်လျှော့ပြီးမှ ရောက်နိုင်တယ်။ [[mark:next]] လက်ခံစက်က ရပြီလို့ TCP က ပြန်ဖြေလည်း အက်ပ်က မဖတ်ရသေးဘဲ ရပ်နေနိုင်တယ်။ အလုပ်လုပ်ပြီးကြောင်း အက်ပ်ဆီကပဲ သိရမယ်။ [[mark:last]] အလုပ်ပြီးသွားတယ်။ အဖြေပြန်ပို့တော့ အပြန်လမ်းမှာ ပျောက်ရင် ဖုန်းဘက်က ပထမအခြေအနေနဲ့ အတူတူပဲ မြင်မယ်။
@@ -321,8 +395,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 277-281
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -362,8 +436,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ရွေးစရာထဲက အဖြေ ခ ကို ကြည့်ပါ။ အဖြေ မရသေးတာပဲ သေချာတယ်။ ကွန်ရက်က ကြိုက်သလောက် နှေးနိုင်တယ်။ အမှာစာကို သူလက်ခံပြီး အဖြေပဲ ပျောက်နေတာလည်း ဖြစ်နိုင်တယ်။ [[mark:notes]] စက်တစ်စုနဲ့ တစ်စုကြား အဆက်ပြတ်တာကို network partition လို့ ခေါ်တယ်။ ဒေတာကို အပိုင်းခွဲတာနဲ့ ခွဲမှတ်ပါ။ လမ်းညွှန်စက်ဆီက မရောက်နိုင်ကြောင်း၊ စက်ဆီက ဆက်သွယ်ခွင့် ငြင်းကြောင်း ချက်ချင်း ကြားရတတ်ပေမဲ့ အမြဲမရဘူး။ အရင်အမှာစာ ဘယ်အထိ ပြီးသလဲလည်း မသိရဘူး။ စမ်းသပ်စနစ်မှာ တစ်ဖက်လမ်းပဲ ဖြတ်ကြည့်ပြီး ပြန်ဆက်ချိန် ပုံမှန် ပြန်ဖြေနိုင်မနိုင်ပါ စစ်ပါ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 277-281
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: အသွားလမ်းနဲ့ အပြန်လမ်းကောင်းမကောင်းကို ခလုတ်နှစ်ခု ခွဲထားတယ်။ ဒီနမူနာမှာ အမှာစာ ရောက်တာနဲ့ ဆိုင်က ချက်ချင်းသိမ်းတယ်လို့ ယူပါ။ ဆိုင်ဘက်က သိမ်းထားတာနဲ့ ဖုန်းဘက်က အဖြေမြင်တာကို ယှဉ်ထုတ်ထားတယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 277-281
         url: https://dataintensive.net/
@@ -373,27 +454,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: အသွားလမ်းနဲ့ အပြန်လမ်းကောင်းမကောင်းကို ခလုတ်နှစ်ခု ခွဲထားတယ်။ ဒီနမူနာမှာ အမှာစာ ရောက်တာနဲ့ ဆိုင်က ချက်ချင်းသိမ်းတယ်လို့ ယူပါ။ ဆိုင်ဘက်က သိမ်းထားတာနဲ့ ဖုန်းဘက်က အဖြေမြင်တာကို ယှဉ်ထုတ်ထားတယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 277-281
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -480,15 +540,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အဆင့်သုံးခုကို ပြန်ကြည့်ရင်း ဒီအချက်ကို မှတ်ထားပါ။ မကြားရတာက တစ်ဖက်မှာ မလုပ်ခဲ့ကြောင်း သက်သေမဟုတ်ပါဘူး။
@@ -496,10 +547,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 277-281
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

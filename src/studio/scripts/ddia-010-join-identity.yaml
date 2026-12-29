@@ -248,11 +248,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 46
-      - 50
+      - 55
+      - 58
 build:
   voiceProfile: pocket-alba-v1
   seed: 73010
@@ -312,6 +312,80 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 33 · Many-to-One and Many-to-Many Relationships
+    narration: Philanthropy ဆိုတဲ့ စာလုံးကို လူတိုင်းရဲ့ ကိုယ်ရေးမှတ်တမ်းထဲ ထည့်တာနဲ့ အမှတ်တစ်ခု ထည့်တာ နှိုင်းယှဉ်ပါ။ တခြားဘာသာနဲ့ ပြချင်ရင် ဘယ်နေရာမှာ တစ်ခါတည်း ပြင်လို့ရမလဲ။ တူညီတဲ့အရာကို ID နဲ့ ညွှန်းတာရဲ့ အကျိုးကို ဒီမှာတွေ့ရတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 2 · p. 33 · Many-to-One and Many-to-Many Relationships
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 0
+  - id: read-2
+    chapter: p. 34 · Recommendations
+    narration: ထောက်ခံချက် ရေးသူရဲ့ ဓာတ်ပုံပါ ပြချင်လာရင် မူရင်းစာသားတစ်ခုတည်းနဲ့ ရပါ့မလား။ ရေးသူက ကိုယ်ရေးအချက်အလက် ပြင်လိုက်ရင် သူရေးခဲ့တဲ့ ထောက်ခံချက်အားလုံးမှာလည်း ပုံအသစ် ပေါ်ချင်တယ်။ ဒီတော့ ဘယ်မှတ်တမ်းဆီ ပြန်ညွှန်းရမလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 2 · p. 34 · Recommendations
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 1
+  - id: read-3
+    chapter: p. 35 · Figure 2-3
+    narration: ပထမပုံက ကုမ္ပဏီနာမည်ကို နှိပ်ကြည့်နိုင်တယ်လို့ တွေးပါ။ ကုမ္ပဏီရဲ့ ကိုယ်ပိုင်စာမျက်နှာဆီ ရောက်နိုင်မှ ဒီအမည်က ဘယ်အဖွဲ့အစည်းကို ရည်ညွှန်းတယ်ဆိုတာ တိကျလာမယ်။ နာမည်တူ ကုမ္ပဏီတွေကို ဘယ်လိုခွဲမလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 2 · p. 35 · Figure 2-3
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 2.35
+        y: 0.009
+  - id: read-4
+    chapter: p. 35 · Figure 2-4
+    narration: အောက်ပုံက လူတစ်ယောက်ဆီကနေ အဖွဲ့တစ်ခုဆီ လိုက်ပြီး အဲဒီအဖွဲ့နဲ့ ချိတ်ထားတဲ့ နောက်တစ်ယောက်ဆီ ပြန်သွားပါ။ အရင် သစ်ပင်ပုံမှာ ငြိမ်နေတဲ့ အကိုင်းတွေ အခု ဘာကြောင့် အပြန်အလှန် ယှက်လာသလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 2 · p. 35 · Figure 2-4
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 2.12
+        y: 0.827
+  - id: read-5
+    chapter: p. 36 · Are Document Databases Repeating History?
+    narration: အခု စာရေးသူက အရင်ခေတ် IMS ဆီ ပြန်ခေါ်သွားတယ်။ ပိုင်ရှင်တစ်ယောက်အောက်မှာ အလုပ်တွေ ထည့်လို့ရပေမဲ့ အလုပ်တစ်ခုကို မှတ်တမ်းအများကြီးနဲ့ တွဲရင် ဘယ်ဘက်အောက် ထည့်မလဲ။ ဒါကြောင့် အရင်ပြဿနာ ပြန်ပေါ်လာတာပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 2 · p. 36 · Are Document Databases Repeating History?
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.68
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: ပထမစာအုပ်က စာရေးသူ ခုနစ်ကို ညွှန်းတယ်။ ဒုတိယစာအုပ်လည်း ခုနစ်ကိုပဲ ညွှန်းရင် အများကနေ တစ်ခုကို ဆက်ထားတာပါ။ [[mark:next]] ဒုတိယစာအုပ်ကို နှစ်ယောက်တွဲရေးတော့ စာအုပ်တစ်အုပ်မှာလည်း ရေးသူအများ ရှိလာတယ်။ စာအုပ်နဲ့ စာရေးသူ အတွဲတစ်ခုကို တစ်တန်းစီ သိမ်းနိုင်တယ်။ [[mark:last]] ခုနစ်နဲ့ကိုက်တဲ့ အတန်းကို ရှာပြီး အမည်ကို ယူတယ်။ ဒီလို ကိုက်တဲ့အချက်နဲ့ ဇယားချင်း ပေါင်းဖတ်တာ join ပါ။
@@ -319,8 +393,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 33-36
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -360,8 +434,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: အဖြေ ခ က ဘာလို့ ကိုက်သလဲ ပြန်စစ်ရအောင်။ နံပါတ်က ဘယ်သူလဲ ခွဲပေးတယ်။ ကလောင်အမည်ကို စာရေးသူစာရင်းမှာပဲ ပြင်ပြီး စာအုပ်ဖတ်ချိန် အမှတ်နဲ့ တွဲရင် နှစ်အုပ်စလုံး မှန်သွားမယ်။ [[mark:notes]] တူညီတဲ့အချက်ကို နေရာတိုင်းမှာ ကူးထားရင် ပြင်ရင်း ကျန်ခဲ့တဲ့အခါ ဘယ်အမည်ကို ယုံရမှန်း မသိတော့ဘူး။ သက်ဆိုင်တဲ့အရာနဲ့သာ တွဲသိမ်းပြီး ထပ်နေတာ လျှော့တာ normalization ပါ။ တွဲဖတ်ဖို့ ဈေးကြီးတဲ့အခါ ရည်ရွယ်ပြီး ပြန်ပွားသိမ်းတာ denormalization ပါ။ ဒေတာဘေ့စ်က တွဲမပေးရင် အပလီကေးရှင်းက ထပ်ဖတ်ပေးရမယ်။ ဘာသာစကားအလိုက် အမည်ပြောင်းပြချင်ရင်လည်း တည်ငြိမ်တဲ့ နံပါတ်က အသုံးဝင်တယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 33-36
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: စာရေးသူအမှတ်နဲ့ နာမည်ကို အဘိဓာန်ပုံစံ ထားတယ်။ အတွဲတစ်ခုချင်း ဖတ်ရင်း အဲဒီအမှတ်နဲ့ နာမည်ကို သွားယူလိုက်တာဟာ ဇယားချင်း တွဲတဲ့သဘောပါ။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 33-36
         url: https://dataintensive.net/
@@ -371,27 +452,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: စာရေးသူအမှတ်နဲ့ နာမည်ကို အဘိဓာန်ပုံစံ ထားတယ်။ အတွဲတစ်ခုချင်း ဖတ်ရင်း အဲဒီအမှတ်နဲ့ နာမည်ကို သွားယူလိုက်တာဟာ ဇယားချင်း တွဲတဲ့သဘောပါ။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 33-36
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -478,15 +538,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အစက မေးခွန်းကို နောက်တစ်ခါ ကြုံရင် ဒီလိုစဉ်းစားပါ။ တစ်ယောက်တည်းကို ညွှန်းဖို့ အမှတ်သုံးပါ။ အဲဒီအချိန်ကို မှတ်ဖို့ အဲဒီတုန်းက တန်ဖိုးသိမ်းပါ။
@@ -494,10 +545,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 33-36
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

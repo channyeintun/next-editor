@@ -250,11 +250,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 621
-      - 625
+      - 495
+      - 498
 build:
   voiceProfile: pocket-alba-v1
   seed: 73125
@@ -316,6 +316,66 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 473 · Stream-table join
+    narration: အောက်ဆုံးခေါင်းစဉ်မှာ အခန်းဆယ်က လူအမှတ်နဲ့ ကိုယ်ရေးအချက် တွဲတဲ့ပုံကို ပြန်ညွှန်းထားတယ်။ ဒီတစ်ခါ အဝင်ဖြစ်ရပ်တွေ ဆက်လာနေတယ်။ မနက်က ကူးထားတဲ့ လူစာရင်းကိုပဲ ယူသုံးရင် ညနေမှာ ပြင်တာ ဘယ်လိုသိမလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 473 · Stream-table join
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 0
+  - id: read-2
+    chapter: p. 474 · Table-table join
+    narration: အောက်ပိုင်းက Twitter ဥပမာမှာ လူတစ်ယောက် ပို့စ်အသစ်တင်တာနဲ့ သူ့ကို စောင့်ကြည့်သူတိုင်းရဲ့ စာရင်းထဲ ထည့်ပေးတယ်။ ဖတ်ချိန်မှာ လူတစ်ယောက်ချင်းဆီ လိုက်ရှာစရာ မလိုတော့ဘူး။ စောင့်ကြည့်သူစာရင်း ပြောင်းရင်ရော ဘာလုပ်မလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 474 · Table-table join
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 1
+  - id: read-3
+    chapter: p. 475 · Time-dependence of joins
+    narration: အလယ်က SQL မှာ စာရေးသူအမှတ်နဲ့ ဘယ်သူ့ကို စောင့်ကြည့်လဲဆိုတာ တွဲထားတယ်။ စောင့်ကြည့်မှု ဖြုတ်ရင် သက်ဆိုင်ရာ ပို့စ်တွေပါ ဖယ်ရမယ်။ အောက်က မေးခွန်းကို ကြည့်ပါ။ စီးကြောင်းနှစ်ခုဆီက စာတွေ တစ်ပြိုင်နက်ရောက်ရင် ဘယ်မူနဲ့ တွဲမလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 475 · Time-dependence of joins
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0.79
+  - id: read-4
+    chapter: p. 476 · slowly changing dimension
+    narration: အပေါ်က အခွန်နှုန်း ဥပမာမှာ ရောင်းတဲ့နေ့က နှုန်းထားနဲ့ အခုပြန်တွက်တဲ့နေ့က နှုန်းထား မတူနိုင်ဘူး။ ပြေစာမှာ သက်ဆိုင်ရာမူရဲ့ နံပါတ် ထည့်ပါ။ အဲဒီနံပါတ်နဲ့ နောက်မှ ပြန်ရှာဖို့ နှုန်းထားဟောင်းတွေပါ ချန်ရမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 476 · slowly changing dimension
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.72
+        y: 0.186
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: လမ်းကြောင်းအလိုက် ဈေးနှုန်းဇယားကို စက်နားမှာ မိတ္တူထားမယ်။ ဝယ်တဲ့စာ ဝင်တိုင်း အချက် ထပ်ဖြည့်ဖို့ ဇယားနဲ့ တွဲတာကို stream table join လို့ ခေါ်ပါတယ်။ [[mark:next]] ဝယ်တဲ့စာမှာ ပထမမူလို့ ပါတယ်။ စက်နားက မိတ္တူကို အပြောင်းအလဲစီးကြောင်းနဲ့ ပြင်နေရင်တောင် ပထမမူ ရှစ်ထောင်ကို ပြန်ရှာနိုင်အောင် သိမ်းထားမယ်။ [[mark:last]] ဒုတိယမူက ကိုးထောင်ပါ။ အဟောင်းကို ဖျက်ပြီး နောက်ဆုံးတန်ဖိုးပဲ ထားရင် အရင်ပြေစာကို ပြန်တွက်မရတော့ဘူး။
@@ -323,8 +383,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 473-476
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -364,8 +424,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ဒီတော့ အဖြေ က ပါ။ လက်မှတ်ရောင်းချိန်မှာ သုံးခဲ့တဲ့ နှုန်းထားမူ နံပါတ်ကို မှတ်ထားရင် ဈေးသစ် ရောက်ပြီးမှ ပြန်တွက်လည်း မူဟောင်းနဲ့ တွဲနိုင်တယ်။ [[mark:notes]] နောက်တစ်မျိုးက ဇယားနှစ်ခု တွဲထားတဲ့ ရလဒ်ကို အမြဲပြင်ပေးတာပါ။ ဥပမာ ခရီးသည် စောင့်ကြည့်ထားတဲ့ လမ်းကြောင်းစာရင်းနဲ့ လက်ရှိဈေးဇယား တွဲထားမယ်။ ဈေးပြောင်းရင် အဲဒီလမ်းကို စောင့်ကြည့်သူတိုင်းရဲ့ မျက်နှာပြင် ပြင်မယ်။ လူတစ်ယောက် လမ်းကြောင်းထည့်ရင်လည်း လက်ရှိဈေးနဲ့ တန်းပြမယ်။ ဒီအမြင်မှာတော့ နောက်ဆုံးဈေး လိုတာပါ။ သမိုင်းအဖြေ လိုသလား၊ အခုအဖြေ လိုသလားပေါ် မူတည်ပါတယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 473-476
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: နှုန်းထားမူ တစ်ခုစီနဲ့ ဈေးတစ်ခုစီ တွဲထားတယ်။ ပြေစာအတွက် ဝယ်စဉ်မူကို ကြည့်ပြီး လက်ရှိဈေးအတွက်တော့ အကြီးဆုံးမူအမှတ်ကို ရှာမယ်။ ဒီဇယားက လမ်းကြောင်းတစ်ခုတည်းရဲ့ ဈေးသမိုင်းပါ။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 473-476
         url: https://dataintensive.net/
@@ -375,27 +442,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: နှုန်းထားမူ တစ်ခုစီနဲ့ ဈေးတစ်ခုစီ တွဲထားတယ်။ ပြေစာအတွက် ဝယ်စဉ်မူကို ကြည့်ပြီး လက်ရှိဈေးအတွက်တော့ အကြီးဆုံးမူအမှတ်ကို ရှာမယ်။ ဒီဇယားက လမ်းကြောင်းတစ်ခုတည်းရဲ့ ဈေးသမိုင်းပါ။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 473-476
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -494,15 +540,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: သင်ပုန်းပေါ်က အဆင့်တွေကို တစ်ခေါက် ပြန်လိုက်ကြည့်ပါ။ ဘာနဲ့ တွဲမလဲအပြင် ဘယ်အချိန်က မူနဲ့ တွဲမလဲပါ သတ်မှတ်ပါ။
@@ -510,10 +547,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 473-476
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

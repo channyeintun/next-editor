@@ -251,11 +251,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 286
-      - 290
+      - 228
+      - 231
 build:
   voiceProfile: pocket-alba-v1
   seed: 73058
@@ -315,6 +315,66 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 206 · Partitioning Secondary Indexes by Document
+    narration: အောက်က ကားဟောင်းရောင်းတဲ့ ဥပမာမှာ အမှတ် လေးရာ့ကိုးဆယ့်ကိုးအထိနဲ့ ငါးရာကစပြီး နှစ်ပိုင်းခွဲထားတယ်။ ကားအမှတ်ကို သိရင် တစ်ပိုင်းတည်း မေးရုံပါ။ အနီရောင်ကား လိုချင်တယ်လို့သာ ပြောရင် ဘယ်အပိုင်းမှာ ရှိမယ်ဆိုတာ သိနိုင်ဦးမလား။
+    sources:
+      - title: DDIA · 2017 · Ch. 6 · p. 206 · Partitioning Secondary Indexes by Document
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 0.814
+  - id: read-2
+    chapter: p. 207 · Figure 6-4
+    narration: ပုံအောက်က ဖတ်သူဆီက မြားနှစ်စင်းကို လိုက်ကြည့်ပါ။ အနီရောင်အောက်မှာ ဘယ်ဘက်က ကားနှစ်စီး၊ ညာဘက်က တစ်စီး ရတယ်။ သုံးစီးလုံး ရှာတွေ့ဖို့ နှစ်ဖက်လုံးက အဖြေလိုလို့ တစ်ဖက်နှေးရင် တစ်ဖက်က စောင့်ရတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 6 · p. 207 · Figure 6-4
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 2.35
+        y: 0.029
+  - id: read-3
+    chapter: p. 208 · Figure 6-5
+    narration: အခု အနီရောင်အတွက် ဘယ်ဘက်ဆီ မြားတစ်စင်းတည်း သွားတယ်။ ညာဘက်က Volvo အမှတ် ခုနစ်ရာ့ခြောက်ဆယ့်ရှစ်လည်း ဘယ်ဘက် အညွှန်းထဲ ပါတယ်။ ကားမှတ်တမ်းနဲ့ အရောင်အညွှန်း နေရာကွဲတော့ အရောင်ပြင်ရင် ဘယ်နှပိုင်းကို ထိမလဲ တွေးကြည့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 6 · p. 208 · Figure 6-5
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 2.35
+        y: 0.006
+  - id: read-4
+    chapter: p. 209 · global secondary indexes
+    narration: အပေါ်ပိုင်းက DynamoDB ဥပမာမှာ အညွှန်းလိုက်ပြင်ဖို့ ပုံမှန်ကြာချိန်နဲ့ စက်ချို့ယွင်းချိန်ကို ခွဲထားတယ်။ မူလစာရင်းမှာ ရေးပြီးပေမဲ့ အညွှန်းထဲ ချက်ချင်း မရောက်သေးနိုင်ဘူး။ ထည့်ပြီးစ ကားကို အရောင်နဲ့ ပြန်ရှာတဲ့သူ ဘာမြင်ရနိုင်မလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 6 · p. 209 · global secondary indexes
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.72
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: လက်မှတ်တစ်ကို ထည့်ရင် အေပိုင်းမှာပဲ သိမ်းပြီး အဲဒီအပိုင်းက ပုဂံအညွှန်းထဲ တစ်ကို ထည့်မယ်။ [[mark:next]] ဘီပိုင်းမှာ တစ်ရာ့တစ် ပါတယ်။ ဖြန့်မေးပြီး ပြန်ပေါင်းတာကို scatter gather လို့ခေါ်တယ်။ ပြိုင်မေးလည်း နှေးဆုံးစက်ကို စောင့်ရတယ်။ [[mark:last]] မြို့အလိုက် သီးခြားခွဲတဲ့ အညွှန်းမှာတော့ ပုဂံအတွက် တစ်နဲ့ တစ်ရာ့တစ်ကို အတူသိမ်းတယ်။ အမှတ်တွေကို တစ်နေရာတည်းက ရနိုင်တယ်။
@@ -322,8 +382,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 206-209
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -363,8 +423,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: အဖြေ က က ဘာလို့ ကိုက်သလဲ ပြန်စစ်ရအောင်။ သွားနိုင်တယ်။ အမှတ်နဲ့ ခွဲထားလို့ မြို့နာမည်တူတာတွေ အပိုင်းတိုင်းမှာ ရှိနိုင်တယ်။ အပိုင်းတစ်ခုချင်းစီရဲ့ ဒေသခံအညွှန်းကို မေးပြီးမှ အဖြေ ပေါင်းရမယ်။ [[mark:notes]] အပိုင်းအားလုံးကို လွှမ်းတဲ့ global index ကို တစ်စက်တည်းထားရင် အဲဒီမှာ အလုပ်ပြန်ပိမယ်။ မြို့နာမည်အစဉ်နဲ့ဖြစ်စေ ဟက်ရှ်နဲ့ဖြစ်စေ ထပ်ခွဲပါ။ လက်မှတ်တစ်စောင် ထည့်တိုင်း မူလစာရင်းနဲ့ အခြားနေရာက အညွှန်းတွေပါ ပြင်ရတယ်။ အတူတူအောင်မြင်ဖို့ ညှိရင် ကုန်ကျစရိတ်ရှိတယ်။ နောက်မှ ပြင်ရင် ခုဝယ်ထားတဲ့ လက်မှတ်ကို ရှာမတွေ့နိုင်သေးဘူး။ အမှတ်ကနေ လက်မှတ်အသေးစိတ်ယူဖို့ မူလအပိုင်းကို ပြန်မေးရနိုင်တယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 206-209
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: အပိုင်းတစ်ခုစီမှာ မြို့နာမည်နဲ့ လက်မှတ်အမှတ်တွေ တွဲထားတဲ့ အညွှန်းတစ်ခုစီ ရှိတယ်။ မေးခွင့်ပေးသလောက် အညွှန်းတွေကိုပဲ ဖွင့်ပြီး ပုဂံအောက်မှာ တွေ့တာကို တစ်စုတည်း ပေါင်းမယ်။ တကယ်ပြိုင်မေးရင် ကြာမယ့်အချိန်ကို ချန်ထားတယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 206-209
         url: https://dataintensive.net/
@@ -374,27 +441,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: အပိုင်းတစ်ခုစီမှာ မြို့နာမည်နဲ့ လက်မှတ်အမှတ်တွေ တွဲထားတဲ့ အညွှန်းတစ်ခုစီ ရှိတယ်။ မေးခွင့်ပေးသလောက် အညွှန်းတွေကိုပဲ ဖွင့်ပြီး ပုဂံအောက်မှာ တွေ့တာကို တစ်စုတည်း ပေါင်းမယ်။ တကယ်ပြိုင်မေးရင် ကြာမယ့်အချိန်ကို ချန်ထားတယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 206-209
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -481,15 +527,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အစက မေးခွန်းကို နောက်တစ်ခါ ကြုံရင် ဒီလိုစဉ်းစားပါ။ ဘာနဲ့ ခွဲထားသလဲ။ ဘာနဲ့ ရှာမလဲ။ မတူရင် အညွှန်းခကို တွက်ပါ။
@@ -497,10 +534,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 206-209
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

@@ -249,11 +249,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 481
-      - 485
+      - 376
+      - 380
 build:
   voiceProfile: pocket-alba-v1
   seed: 73097
@@ -315,6 +315,80 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 354 · commit record
+    narration: စက်တစ်လုံးတည်း သုံးတဲ့နည်းမှာ ပြင်ထားသမျှကို အရင်ရေးပြီး နောက်ဆုံးမှ အတည်ပြုမှတ်တမ်း ထည့်တဲ့ အဆင့်ကို ကြည့်ပါ။ မီးပျက်ပြီး ပြန်တက်လာချိန် အဲဒီမှတ်တမ်း ခိုင်ခိုင်မာမာ ကျန်သလားဆိုတာနဲ့ ဘယ်အလုပ်ကို ဆက်ထားမလဲ ဆုံးဖြတ်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 354 · commit record
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.72
+        y: 0.507
+  - id: read-2
+    chapter: p. 355 · compensating transaction
+    narration: အတည်ပြုပြီးတဲ့ ရလဒ်ကို တခြားလူက ဖတ်ပြီး အလုပ်ဆက်လုပ်ပြီးသား ဖြစ်နိုင်တယ်။ ဒါကြောင့် မဖြစ်ခဲ့သလို မူလအလုပ်ကို ဖျက်ပစ်လို့ မရတော့ဘူး။ ပြန်ညှိဖို့ အလုပ်အသစ်တစ်ခု ထပ်ရေးရတာကို စာထဲက ဘယ်စကားလုံးနဲ့ ခေါ်ထားလဲ ကြည့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 355 · compensating transaction
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.72
+        y: 0.72
+  - id: read-3
+    chapter: p. 356 · Figure 9-9
+    narration: ပုံအလယ်က ညှိနှိုင်းသူဆီ database နှစ်ခုလုံးက အဆင်သင့် ဖြစ်ကြောင်း ပြန်ဖြေတဲ့မြားတွေကို ရှာပါ။ နှစ်ခုလုံး သဘောတူမှ အတည်ပြုခိုင်းတဲ့ ဒုတိယပိုင်း စတာပါ။ ဘေးက မီးခိုးရောင်တန်းတွေ ဘယ်လောက်ကြာအောင် lock ကိုင်ထားရလဲ ကြည့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 356 · Figure 9-9
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 2.35
+        y: 0
+  - id: read-4
+    chapter: p. 357 · commit point
+    narration: အဆင့်ခြောက်ဆင့်ထဲက အဆင်သင့်လို့ ပြောတဲ့အဆင့်နဲ့ ညှိနှိုင်းသူရဲ့ ဆုံးဖြတ်ချက် သိမ်းတဲ့အဆင့်ကို ခွဲမှတ်ပါ။ ဆုံးဖြတ်ချက် အတည်ဖြစ်ပြီးမှ ပို့တဲ့စာ ပျောက်ရင် နောက်ပြန်လှည့်လို့ မရတော့ဘူး။ တစ်ဖက်က လက်ခံတဲ့အထိ ထပ်ပို့ရမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 357 · commit point
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.72
+        y: 1
+  - id: read-5
+    chapter: p. 358 · points of no return
+    narration: အပေါ်က နောက်ပြန်ဆုတ်ခွင့် ကုန်တဲ့နေရာနှစ်ခုကို ရှာပါ။ ပါဝင်သူက လုပ်နိုင်တယ်လို့ ကတိပေးပြီးရင် ကိုယ့်ဘာသာ မဖျက်ရတော့ဘူး။ ညှိနှိုင်းသူဘက်ကတော့ ဆုံးဖြတ်ချက် ခိုင်ခိုင်မာမာ ရေးပြီးရင် အဲဒီအတိုင်း ပြီးအောင်လုပ်ပေးရမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 358 · points of no return
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.72
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: ညှိနှိုင်းပေးတဲ့စက်က အမှာအမှတ် တစ်ခုတည်းနဲ့ ပါဝင်သူအားလုံးကို ပြင်ဆင်ခိုင်းတယ်။ သက်ဆိုင်ရာ အတန်းတွေ စစ်ပြီး အတည်ပြုပေးနိုင်အောင် မြဲမြံစွာ သိမ်းထားရမယ်။ [[mark:next]] ခုံဘက်က ရပါတယ်လို့ ဖြေပြီးရင် ကိုယ့်ဘာသာ ပြန်ပယ်ခွင့် မရှိတော့ဘူး။ ငွေဘက်က ငြင်းလို့ ညှိနှိုင်းသူက ပယ်ဖို့ ဆုံးဖြတ်တယ်။ [[mark:last]] ဆုံးဖြတ်ချက်ကို အရင် သိမ်းတယ်။ နောက်မှ နှစ်ဖက်စလုံးကို ပြန်ဖျက်ဖို့ ပို့တယ်။ စာပျောက်ရင် ဆုံးဖြတ်ချက်ဟောင်းကိုပဲ ထပ်ပို့ရမယ်။
@@ -322,8 +396,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 354-358
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -363,8 +437,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: အဖြေ ခ က ဘာလို့ ကိုက်သလဲ ပြန်စစ်ရအောင်။ နှစ်ဖက်စလုံး ပယ်ရမယ်။ စက်တစ်လုံးတည်းဆို ဒေတာကို မှတ်တမ်းရေးပြီးမှ အတည်ပြုချက်ကို disk ပေါ် ရေးနိုင်တယ်။ စက်နှစ်လုံးမှာ တစ်လုံးစီ သီးခြား အတည်ပြုရင် တစ်ဝက်ပဲ ပြီးသွားနိုင်တယ်။ [[mark:notes]] ပြင်ဆင်ခိုင်းတာနဲ့ ဆုံးဖြတ်ချက် လိုက်နာခိုင်းတာ နှစ်ဆင့်ရှိလို့ two phase commit လို့ ခေါ်တယ်။ အခန်းခုနစ်က သော့ယူပြီး လွှတ်တဲ့ နှစ်ဆင့်နဲ့ မတူဘူး။ အားလုံးရတယ်လို့ မဖြေခင် ပျက်ရင် ညှိနှိုင်းသူက ပယ်နိုင်တယ်။ အားလုံးရပြီး အတည်ပြုကြောင်း မှတ်တမ်းတင်ပြီးမှ ပျက်ရင် ပြန်ပယ်လို့ မရတော့ဘူး။ တခြားအလုပ်တွေက အဲဒီအပေါ် မှီပြီးသား ဖြစ်နိုင်တယ်။ နောက်မှ ငွေပြန်အမ်းတာက သီးခြားအလုပ်ပါ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 354-358
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: ခုံဘက်နဲ့ ငွေဘက်က ပြင်ဆင်ပြီးကြောင်း ပြန်ဖြေတဲ့ မဲတွေကို တစ်နေရာတည်း စုထားတယ်။ အားလုံး သဘောတူမတူ တစ်ခါပဲ စစ်ပြီး ဆုံးဖြတ်ချက်တစ်ခု ထုတ်မယ်။ ပြီးမှ မဲပေးသူ တစ်ယောက်စီကို ဘာပြန်ပြောမလဲ ပြထားတယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 354-358
         url: https://dataintensive.net/
@@ -374,27 +455,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: ခုံဘက်နဲ့ ငွေဘက်က ပြင်ဆင်ပြီးကြောင်း ပြန်ဖြေတဲ့ မဲတွေကို တစ်နေရာတည်း စုထားတယ်။ အားလုံး သဘောတူမတူ တစ်ခါပဲ စစ်ပြီး ဆုံးဖြတ်ချက်တစ်ခု ထုတ်မယ်။ ပြီးမှ မဲပေးသူ တစ်ယောက်စီကို ဘာပြန်ပြောမလဲ ပြထားတယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 354-358
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -491,15 +551,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အစက မေးခွန်းကို နောက်တစ်ခါ ကြုံရင် ဒီလိုစဉ်းစားပါ။ ပြင်ဆင်ပြီးကြောင်း ကတိအရင်ယူ၊ ဆုံးဖြတ်ချက်ကို သိမ်းပြီးမှ ဖြန့်ပါ။
@@ -507,10 +558,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 354-358
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

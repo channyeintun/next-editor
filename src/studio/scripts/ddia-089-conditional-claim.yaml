@@ -255,11 +255,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 441
-      - 445
+      - 352
+      - 354
 build:
   voiceProfile: pocket-alba-v1
   seed: 73089
@@ -319,6 +319,52 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 330 · Locking and leader election
+    narration: ခေါင်းဆောင်အဖြစ် တာဝန်ယူဖို့ စက်တွေက lock တစ်ခုတည်းကို လာတောင်းကြတယ်။ ဒီမှာ တစ်ချိန်တည်း လူနှစ်ယောက် အောင်မြင်တယ်လို့ မဖြေဖို့ လိုတာပါ။ အပေါ်က မှတ်ချက်မှာတော့ ဒီဝန်ဆောင်မှုတွေရဲ့ သာမန်အဖတ်မှာ ဘယ်လို ကန့်သတ်ချက်ရှိလဲ ကြည့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 330 · Locking and leader election
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 0.073
+  - id: read-2
+    chapter: p. 331 · username
+    narration: နာမည်တူတောင်းတဲ့ လူနှစ်ယောက်အတွက် အရင်ဆုံး လွတ်မလွတ် စစ်ပြီးမှ နောက်တစ်ခါ သိမ်းရင် နှစ်ယောက်လုံး လွတ်တယ်လို့ မြင်နိုင်တယ်။ စာရေးသူက တန်ဖိုးမရှိသေးမှ ကိုယ့်အမည်နဲ့ မှတ်တမ်းတင်တာကို ခွဲမရတဲ့ အလုပ်တစ်ခုအဖြစ် ဘယ်လို စဉ်းစားသလဲ ဖတ်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 331 · username
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.72
+        y: 0
+  - id: read-3
+    chapter: p. 332 · Figure 9-5
+    narration: မြားနံပါတ် နှစ်မှာ မူရင်းပုံကို အရင်သိမ်းတယ်။ သုံးနဲ့ လေးက ပုံသေးထုတ်ဖို့ အကြောင်းကြားစာ သွားတဲ့လမ်းပါ။ ငါးမှာ ဖတ်တဲ့ မိတ္တူဆီ မူရင်းပုံသစ် မရောက်သေးရင် ခြောက်မှာ ပုံဟောင်းနဲ့ လုပ်ထားတဲ့ ပုံသေးကိုပါ မှားသိမ်းမိမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 332 · Figure 9-5
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 2.35
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: အေအရင် ရောက်တော့ လွတ်နေတယ်။ စစ်ပြီး အေရဲ့အမည် တင်တဲ့ကြားမှာ တခြားလူ မဝင်နိုင်ဘူး။ [[mark:next]] ဘီကလည်း အလွတ်ပဲ မျှော်လင့်ထားတယ်။ လက်ရှိ အေ ဖြစ်နေလို့ မကိုက်တော့ဘူး။ ဘီ့အတွက် လက်မှတ် မထုတ်ရဘူး။ [[mark:last]] အောင်မြင်သူအတွက်ပဲ လက်မှတ်ဖန်တီးမယ်။ အနိုင်ရသူ သိမှ ဆက်လုပ်လို့ရတဲ့ ခေါင်းဆောင်ရွေးတာ၊ အမည်ဦးယူတာလည်း ဆင်တူတယ်။
@@ -326,8 +372,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 330-332
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -367,8 +413,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ဒီတော့ အဖြေ ခ ပါ။ မှန်တဲ့ အလွတ်ကို နှစ်ယောက်လုံး ဖတ်လို့ရတယ်။ လွတ်သေးမှ ကိုယ့်အမည်တင်ဆိုတဲ့ တစ်ဆက်တည်း အလုပ်လိုတယ်။ လက်ရှိတန်ဖိုး တူမတူစစ်ပြီးမှ ပြောင်းတာကို compare and set လို့ ခေါ်တယ်။ [[mark:notes]] တစ်ခုံတည်း နှစ်ယောက်မရစေချင်ရင် ခုံယူတဲ့အဆင့်မှာ အတိအကျ ညှိရတယ်။ သာမန်ရည်ညွှန်းချက် စစ်တိုင်း ဒီလောက်ပြင်းတဲ့ကတိ မလိုနိုင်ဘူး။ အခြားလမ်းက သတင်း အရင်ရောက်တာကိုပါ ကြည့်ပါ။ လက်မှတ်ဖိုင် သိမ်းပြီးမှ ပုံထုတ်ဖို့ သီးခြားစာပို့တယ်။ အဲဒီစာက ဖိုင်မိတ္တူထက် အရင်ရောက်ရင် ပုံထုတ်သူက ဖိုင်ရှာမတွေ့ဘူး။ နောက်ဆုံးမူ ဖတ်ခိုင်းနိုင်သလို ဖိုင်မူအမှတ်ပါ ပို့ပြီး မရောက်သေးရင် စောင့်ခိုင်းနိုင်တယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 330-332
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: အစတုန်းက ပိုင်ရှင်မရှိဘူးဆိုတဲ့ အဖြေကို နှစ်ယောက်စလုံး ရထားမယ်။ အလှည့်ရောက်တဲ့အခါ ယုံကြည်မယ့် အဖြေက ဘယ်အချိန်တုန်းက အဖြေလဲ ကြည့်ပါ။ နောက်ဆုံးပိုင်ရှင်တစ်ယောက်ပဲ ကြည့်ရင် ထုတ်ပြီးသား လက်မှတ်တွေ လွတ်သွားနိုင်လို့ သီးခြား စာရင်းမှတ်တယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 330-332
         url: https://dataintensive.net/
@@ -378,27 +431,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: အစတုန်းက ပိုင်ရှင်မရှိဘူးဆိုတဲ့ အဖြေကို နှစ်ယောက်စလုံး ရထားမယ်။ အလှည့်ရောက်တဲ့အခါ ယုံကြည်မယ့် အဖြေက ဘယ်အချိန်တုန်းက အဖြေလဲ ကြည့်ပါ။ နောက်ဆုံးပိုင်ရှင်တစ်ယောက်ပဲ ကြည့်ရင် ထုတ်ပြီးသား လက်မှတ်တွေ လွတ်သွားနိုင်လို့ သီးခြား စာရင်းမှတ်တယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 330-332
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -485,15 +517,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: သင်ပုန်းပေါ်က အဆင့်တွေကို တစ်ခေါက် ပြန်လိုက်ကြည့်ပါ။ ယူပိုင်ခွင့် မထပ်ဖို့ အလွတ်စစ်တာနဲ့ ယူတာကို ခွဲမထားပါနဲ့။
@@ -501,10 +524,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 330-332
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

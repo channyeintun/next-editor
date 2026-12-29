@@ -250,11 +250,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 596
-      - 600
+      - 481
+      - 486
 build:
   voiceProfile: pocket-alba-v1
   seed: 73120
@@ -316,6 +316,94 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 459 · State, Streams, and Immutability
+    narration: အောက်ဆုံးမေးခွန်းကို ဖတ်ပါ။ ဇယားထဲ လက်ရှိတန်ဖိုးက ပြင်လို့ရပေမယ့် အဲဒီတန်ဖိုး ဘယ်လိုဖြစ်လာသလဲဆိုတဲ့ မှတ်တမ်းကို မပြင်ဘဲ ထားနိုင်တယ်။ ပယ်ဖျက်တဲ့ လုပ်ရပ်တစ်ခုကတောင် မှတ်တမ်းအတွက် အသစ်ဝင်လာတဲ့ အချက်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 459 · State, Streams, and Immutability
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 1
+  - id: read-2
+    chapter: p. 460 · Figure 11-6
+    narration: ဘယ်ဘက် သင်္ချာပုံစံကို အစကနေ အခုထိ ဖြစ်ရပ်တွေ စုပြီး လက်ရှိလက်ကျန် ထုတ်တယ်လို့ ဖတ်ပါ။ ညာဘက်ကတော့ အချိန်လိုက် ပြောင်းသွားတာကို ပြန်ကြည့်တာပါ။ ဒီနှစ်ခု ဆက်နွှယ်ပုံကို ဥပမာပေးထားတာဖြစ်ပြီး လက်ကျန်တစ်ခုတည်းကနေ သမိုင်းပြန်မရဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 460 · Figure 11-6
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 2.35
+        y: 0.441
+  - id: read-3
+    chapter: p. 461 · append-only ledger
+    narration: အပေါ်က စာရင်းကိုင်နည်းမှာ မှားတာကို မဖျက်ဘဲ ပြန်အမ်းကြောင်း ထပ်ရေးတယ်။ အလယ်က ဈေးခြင်းဥပမာနဲ့ ယှဉ်ပါ။ ပစ္စည်းထည့်ပြီး ပြန်ထုတ်ရင် ခြင်းအလွတ်ပဲ ကျန်ပေမယ့် တစ်ခါ စိတ်ဝင်စားခဲ့ကြောင်းကို ဖြစ်ရပ်မှတ်တမ်းက သိမ်းထားနိုင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 461 · append-only ledger
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.72
+        y: 0
+  - id: read-4
+    chapter: p. 462 · CQRS
+    narration: အပေါ်မှာ ရေးတဲ့ပုံစံနဲ့ ဖတ်တဲ့ပုံစံ ခွဲပုံကို Twitter ရဲ့ ကိုယ်ပိုင်သတင်းစာရင်းနဲ့ ပြထားတယ်။ ပို့စ်တစ်ခုကို လူအများရဲ့ စာရင်းထဲ မိတ္တူထည့်ပေးတယ်။ အောက်က ပြဿနာက ကိုယ်တင်ပြီးခါစ ပို့စ်ကို ပြန်ဖတ်ချိန်မှာ မိတ္တူက နောက်ကျနေနိုင်တာပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 462 · CQRS
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.72
+        y: 0.043
+  - id: read-5
+    chapter: p. 463 · Limitations of immutability
+    narration: အောက်မှာ Git လို မူဟောင်းတွေ ထိန်းထားတာနဲ့ တကယ်ဖျက်ဖို့လိုတဲ့ အခြေအနေကို နှိုင်းကြည့်ပါ။ မှားပြီး ထွက်သွားတဲ့ ကိုယ်ရေးအချက်ကို ဖျက်ပြီးလို့ စာတစ်ကြောင်း ထပ်ရေးရုံနဲ့ မူဟောင်းနဲ့ အရန်မိတ္တူတွေထဲက ပျောက်မသွားဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 463 · Limitations of immutability
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.68
+        y: 0.393
+  - id: read-6
+    chapter: p. 464 · Processing Streams
+    narration: အချက်သုံးချက်ကို တစ်ခုချင်း ကြည့်ပါ။ ပထမက ပြန်မေးဖို့ သိမ်းမယ်၊ ဒုတိယက လူဆီ အကြောင်းကြားမယ်၊ တတိယက နောက်ထပ် စီးကြောင်းတစ်ခု ထုတ်မယ်။ မူရင်းကို ပြန်ဖတ်တဲ့အခါ ဘယ်အထွက်ကို အသစ်ဆောက်နိုင်ပြီး ဘယ်စာကို ထပ်မပို့သင့်လဲ ခွဲကြည့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 464 · Processing Streams
+        url: https://dataintensive.net/
+    actions:
+      - id: book-6
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1.68
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: အဝင်ဆယ်ခုလို့ မှတ်တာတစ်ခုပဲ ရေးတယ်။ အဝင်စုစုပေါင်းနဲ့ လက်ကျန်ဆိုတဲ့ ဖတ်ဖို့ဇယား နှစ်ခုက ဆယ်စီ ဖြစ်လာတယ်။ [[mark:next]] အထွက် လေးခုကြောင့် လက်ကျန်ခြောက်ခု ဖြစ်သွားတယ်။ စုစုပေါင်းအဝင် ဇယားကတော့ ဆယ်မှာပဲ ရှိတယ်။ [[mark:last]] နောက်ဆုံး နှစ်ခုဝင်တော့ အမြင်နှစ်မျိုးမှာ ရှစ်နဲ့ ဆယ့်နှစ် ရတယ်။ အတူတူ သိမ်းထားဖို့ မလိုသလို အသစ်တစ်မျိုးလိုရင် မူရင်းက ပြန်တွက်နိုင်တယ်။
@@ -323,8 +411,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 459-464
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -364,8 +452,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ရွေးစရာထဲက အဖြေ ခ ကို ကြည့်ပါ။ အဝင်က ဆယ်နဲ့ နှစ် ပေါင်း ဆယ့်နှစ်ပါ။ လက်ကျန်က ရှစ်ပါ။ ဖြစ်ရပ်တစ်စုတည်းကို ဖတ်သူလိုတဲ့ပုံစံအလိုက် ဇယားအမျိုးမျိုး ထုတ်ထားနိုင်တယ်။ [[mark:notes]] ရေးတဲ့တာဝန်နဲ့ မေးခွန်းဖြေတဲ့တာဝန် ခွဲတာကို CQRS လို့ ခေါ်ပါတယ်။ အပိုင်းတစ်ခုတည်းမှာ တစ်ခါတစ်ခုစီ အစဉ်လိုက် လုပ်ရင် တစ်ပြိုင်တည်း ပြင်မိတာ သက်သာတယ်။ ဖတ်ဖို့ဇယားက နောက်ကျရင် ကိုယ်ရေးထားတာ မမြင်ရသေးလို့ သက်ဆိုင်ရာ နေရာအထိ စောင့်နိုင်တယ်။ မူရင်းမဖျက်တာက အမှားစစ်ဖို့ ကောင်းပေမယ့် ပြင်တာများရင် နေရာကုန်တယ်။ ကိုယ်ရေးအချက်အလက် တကယ်ဖျက်ဖို့ လိုရင် ပယ်ကြောင်း စာတိုးရုံနဲ့ မရဘူး။ မိတ္တူတွေပါ လိုက်စစ်ပါ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 459-464
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: ဖတ်ပြီးသလောက်စာကို မှတ်တမ်းအစကနေ ဖြတ်ယူတယ်။ လက်ကျန်အတွက် အပေါင်းအနုတ် အကုန်ပေါင်းပြီး အဝင်အတွက် အပေါင်းတွေကိုပဲ ယူတယ်။ တကယ့်စနစ်မှာ ပြောင်းသမျှ လိုက်ပြင်နိုင်ပေမယ့် ဒီမှာ အစက ပြန်ပေါင်းပြထားတယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 459-464
         url: https://dataintensive.net/
@@ -375,27 +470,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: ဖတ်ပြီးသလောက်စာကို မှတ်တမ်းအစကနေ ဖြတ်ယူတယ်။ လက်ကျန်အတွက် အပေါင်းအနုတ် အကုန်ပေါင်းပြီး အဝင်အတွက် အပေါင်းတွေကိုပဲ ယူတယ်။ တကယ့်စနစ်မှာ ပြောင်းသမျှ လိုက်ပြင်နိုင်ပေမယ့် ဒီမှာ အစက ပြန်ပေါင်းပြထားတယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 459-464
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -492,15 +566,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အဆင့်သုံးခုကို ပြန်ကြည့်ရင်း ဒီအချက်ကို မှတ်ထားပါ။ စီးဆင်းလာတဲ့ မှတ်တမ်းတစ်စုံကနေ မေးခွန်းတစ်မျိုးစီအတွက် အဖြေသပ်သပ် ထုတ်ပါ။
@@ -508,10 +573,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 459-464
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

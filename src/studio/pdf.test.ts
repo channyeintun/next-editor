@@ -92,3 +92,25 @@ it("pins shared PDFs by digest with a local filename and ordered, one-based rang
     expect(() => parse({ ...shared, ...invalid })).toThrow(/lesson[.]pdf/);
   }
 });
+
+it("requires an explicit page range and digest for an instructor's local book", () => {
+  const local = { local: "book.pdf", sha256: "b".repeat(64), pages: [13, 15] };
+  const parse = (pdf: unknown) =>
+    parseLessonScript({ ...source, lesson: { ...source.lesson, pdf } });
+  const script = parse(local);
+  expect(compileWithEstimatedNarration(script, estimateByCharacters(70)).plan.pdf).toEqual(local);
+  for (const invalid of [
+    { pages: undefined },
+    { pages: [12] },
+    { pages: [0, 1] },
+    { pages: [15, 13] },
+    { sha256: undefined },
+    { sha256: "wrong" },
+    { local: "../book.pdf" },
+    { local: "https://example.org/book.pdf" },
+    { asset: "shared.pdf" },
+    { base64: source.lesson.pdf.base64 },
+  ]) {
+    expect(() => parse({ ...local, ...invalid })).toThrow(/lesson[.]pdf/);
+  }
+});

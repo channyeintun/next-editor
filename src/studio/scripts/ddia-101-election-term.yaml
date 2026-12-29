@@ -249,11 +249,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 501
-      - 505
+      - 389
+      - 391
 build:
   voiceProfile: pocket-alba-v1
   seed: 73101
@@ -313,6 +313,52 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 367 · Single-leader replication and consensus
+    narration: ခေါင်းဆောင် တစ်လုံးပဲ ရေးခွင့်ရှိတဲ့နည်းက အစဉ်သတ်မှတ်ရ လွယ်တယ်။ ဒါပေမဲ့ အဲဒီစက်ပျက်လို့ လူလာလဲပေးမှ ဆက်လို့ရရင် ဆုံးဖြတ်နိုင်ဖို့ ဘယ်သူ့ကို အားကိုးနေရသလဲ။ ကိုယ်တိုင် ရွေးမယ်ဆိုရင် ပြန်ပေါ်လာတဲ့ မေးခွန်းကို ကြည့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 367 · Single-leader replication and consensus
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 0.326
+  - id: read-2
+    chapter: p. 368 · Epoch numbering and quorums
+    narration: Paxos ရဲ့ ballot၊ VSR ရဲ့ view နဲ့ Raft ရဲ့ term မှာ တူတဲ့ အလုပ်ကိုရှာပါ။ အသစ်ရွေးတဲ့ မဲအများစုနဲ့ အဟောင်းက ဆုံးဖြတ်ချက် ထပ်ချဖို့ လိုတဲ့ အများစုမှာ အနည်းဆုံး တစ်လုံး ထပ်နေတယ်။ အဲဒီစက်က သက်တမ်းသစ်ကို သိပြီးရင် အဟောင်းကို ထပ်မဲမပေးတော့ဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 368 · Epoch numbering and quorums
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0
+  - id: read-3
+    chapter: p. 369 · Limitations of consensus
+    narration: သုံးလုံးမှာ နှစ်လုံး၊ ငါးလုံးမှာ သုံးလုံးလိုတာကို အရင်တွက်ပါ။ ပျက်နိုင်တဲ့ အရေအတွက် တစ်လုံး တိုးဖို့ စက်နှစ်လုံး ထပ်လိုတယ်။ စောင့်ချိန်တိုလွန်းလို့ ခေါင်းဆောင် ထပ်ထပ်ရွေးရတာနဲ့ အဖွဲ့ဝင် ပြောင်းရတာတွေမှာ ဘယ်ကုန်ကျစရိတ် ကျန်သေးလဲ ကြည့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 369 · Limitations of consensus
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: အေက အလှည့်လေးမှာ ခေါင်းဆောင်ဖြစ်တယ်။ လမ်းပြတ်တော့ သူ့ကိုယ်သူ ခေါင်းဆောင်လို့ ထင်နေနိုင်တယ်။ [[mark:next]] ဘီ၊ စီ၊ ဒီက အလှည့်ငါးအတွက် ရွေးပြီး မဲပေးထားတာ မမေ့အောင် မှတ်တယ်။ အရင်အတည်ပြုထားတဲ့ မှတ်တမ်းတွေကိုလည်း ဆက်ထိန်းနိုင်အောင် ရွေးရတယ်။ [[mark:last]] အေက အဆိုသစ် ပို့တယ်။ ဘီ၊ စီ၊ ဒီက အဟောင်းကို သိလို့ ငြင်းမယ်။ အေကိုယ်တိုင်နဲ့ အီးပေါင်းလည်း နှစ်မဲပဲ ရနိုင်တယ်။
@@ -320,8 +366,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 367-369
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -361,8 +407,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ဒီတော့ အဖြေ ခ ပါ။ နှစ်လုံးပဲ ကျန်မယ်။ အဆိုအသစ်အတွက် အနည်းဆုံး သုံးမဲလိုတယ်။ အလှည့်တစ်ခုထဲမှာ ခေါင်းဆောင်တစ်ယောက်ပဲ ရှိစေပြီး အလှည့်ဟောင်းကို ထပ်မထောက်ခံတဲ့ စည်းကမ်းက ကာပေးတယ်။ [[mark:notes]] ခေါင်းဆောင်ရွေးတဲ့ မဲနဲ့ အဆိုတစ်ခု အတည်ပြုတဲ့ မဲက သီးခြားပါ။ နှစ်စု မဖြစ်မနေ ဆုံရမယ်။ မဲအရေအတွက်တစ်ခုတည်းနဲ့ အဟောင်းမပျောက်ဖို့ မလုံလောက်ဘူး။ အရင် အတည်ဖြစ်ထားတာ ပြန်ယူတဲ့ စည်းကမ်းပါ လိုတယ်။ မဲပေးစက် ထည့်ဖြုတ်ရင်လည်း အစုတွေ ဆုံအောင် စနစ်တကျ ပြောင်းရမယ်။ အများစု အဖြေကို စောင့်ရတာ၊ ခဏခဏ အလှည့်သစ် ရွေးရတာကြောင့် ကြာချိန်တိုးနိုင်တယ်။ သုံးလုံးမှာ တစ်လုံး၊ ငါးလုံးမှာ နှစ်လုံးထိ ပျက်လည်း အများစု ကျန်မယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 367-369
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: မဲပေးသူ တစ်ယောက်ချင်း သိထားတဲ့ အမြင့်ဆုံးအလှည့်ကို စာရင်းမှာ ထည့်ထားတယ်။ အဆိုရှင်ထက် ပိုမြင့်တဲ့ အလှည့်ကို သိပြီးသားသူတွေ ဖယ်ကြည့်မယ်။ ကျန်တဲ့အရေအတွက်ဟာ မျှော်လင့်လို့ရတဲ့ အများဆုံးမဲပါ။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 367-369
         url: https://dataintensive.net/
@@ -372,27 +425,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: မဲပေးသူ တစ်ယောက်ချင်း သိထားတဲ့ အမြင့်ဆုံးအလှည့်ကို စာရင်းမှာ ထည့်ထားတယ်။ အဆိုရှင်ထက် ပိုမြင့်တဲ့ အလှည့်ကို သိပြီးသားသူတွေ ဖယ်ကြည့်မယ်။ ကျန်တဲ့အရေအတွက်ဟာ မျှော်လင့်လို့ရတဲ့ အများဆုံးမဲပါ။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 367-369
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -479,15 +511,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: သင်ပုန်းပေါ်က အဆင့်တွေကို တစ်ခေါက် ပြန်လိုက်ကြည့်ပါ။ ရွေးခံရဖူးတာနဲ့ မလုံလောက်ဘူး။ အလှည့်သစ်ကို အများစု သိပြီးပြီလား စစ်ပါ။
@@ -495,10 +518,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 367-369
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

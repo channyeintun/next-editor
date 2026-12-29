@@ -250,11 +250,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 661
-      - 665
+      - 535
+      - 537
 build:
   voiceProfile: pocket-alba-v1
   seed: 73133
@@ -316,6 +316,52 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 513 · Reads are events too
+    narration: အောက်ဆုံးခေါင်းစဉ်မှာ ဖတ်ဖို့မေးတဲ့ စာကိုယ်တိုင်ကို ဖြစ်ရပ်တစ်ခုအဖြစ် စဉ်းစားခိုင်းတယ်။ ဘာပြောင်းသွားသလဲဆိုတာသာ မှတ်ထားရင် မဝယ်ခင် သုံးသူ မြင်လိုက်တဲ့ ဈေးနဲ့ ပစ္စည်းလက်ကျန်ကို သေချာ ပြန်ပြောနိုင်မလား။
+    sources:
+      - title: DDIA · 2017 · Ch. 12 · p. 513 · Reads are events too
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 1
+  - id: read-2
+    chapter: p. 514 · Multi-partition data processing
+    narration: အောက်ဆုံးက Twitter ဥပမာမှာ လင့်ခ်တစ်ခုကို မျှဝေသူတိုင်းရဲ့ နောက်လိုက်စာရင်းတွေကို အပိုင်းအများဆီက ယူတယ်။ လူတစ်ယောက်က နှစ်ယောက်စလုံးကို စောင့်ကြည့်ထားနိုင်လို့ အရေအတွက်ချည်း ပေါင်းလို့မရဘူး။ အစုတွေ ပေါင်းပြီးမှ လူရေတွက်ရမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 12 · p. 514 · Multi-partition data processing
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 1
+  - id: read-3
+    chapter: p. 515 · fraud prevention
+    narration: ထိပ်က ဥပမာမှာ ဝယ်ယူမှုတစ်ခုအတွက် ကွန်ရက်လိပ်စာ၊ အီးမေးလ်နဲ့ ပို့ရမယ့်လိပ်စာအလိုက် အချက်တွေ ရှာရတယ်။ အားလုံးက သော့မတူလို့ အပိုင်းမတူတာတွေ ဆက်တွဲရမယ်။ ရှိပြီးသားဒေတာဘေ့စ်က တွဲပေးနိုင်ရင် အဲဒီနည်းကို အရင်စဉ်းစားပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 12 · p. 515 · fraud prevention
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.72
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: မနက်ကားကို မေးတဲ့စာကို မနက်ကားစာရင်းရှိရာ အပိုင်းဆီ ပို့မယ်။ မေးတဲ့ဖြစ်ရပ် ဝင်လာချိန်မှာ လက်ရှိဇယားနဲ့ တွဲပြီး အေ၊ ဘီလို့ ပြန်ထုတ်တယ်။ [[mark:next]] ညကားဘက်မှာလည်း အလားတူပါပဲ။ အခုလက်ရှိသာ သိချင်ရင် ဖြေပြီး ပြီးတယ်။ နောက်ထပ် ပြောင်းတိုင်း သိချင်ရင် စာရင်းသွင်းပြီး နောင်ဖြစ်ရပ်တွေနဲ့ပါ ဆက်တွဲရမယ်။ [[mark:last]] နှစ်ဖက်ကရတာကို လူအမှတ်နဲ့ ပြန်စုပြီး ထပ်သူကို ဖယ်မယ်။ အပိုင်းတစ်ခုက အဖြေမပို့သေးရင် အဖြေပြည့်သလို မသုံးပါနဲ့။
@@ -323,8 +369,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 513-515
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -364,8 +410,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: အဖြေ က က ဘာလို့ ကိုက်သလဲ ပြန်စစ်ရအောင်။ ဘီကို တစ်ခါပဲ ထည့်တော့ သုံးယောက်ပါ။ ခရီးစဉ်အလိုက် ခွဲသိမ်းထားရင် စက်တစ်ခုစီက လူရေကို ပေါင်းရုံနဲ့ ထပ်နေသူ မသိနိုင်ပါဘူး။ [[mark:notes]] ဖတ်ဖို့မေးတဲ့စာကို ဖြစ်ရပ်အဖြစ် သတ်မှတ်ရင် အပိုင်းခွဲပို့တာ၊ တွဲတာ၊ ပြန်စုတာတွေကို ရှိပြီးသားစနစ်နဲ့ သုံးနိုင်တယ်။ ပုံမှန် မေးခွန်းအတွက် ဒေတာဘေ့စ်မှာ ရှိပြီးသားနည်းက ပိုလွယ်နိုင်တယ်။ ခရီးသည်ဆုံးဖြတ်တုန်းက ဘယ်ထွက်ချိန်မြင်ခဲ့လဲ သိချင်ရင် ပြန်ဖြေခဲ့တဲ့မူကို လိုသလောက် မှတ်ထားနိုင်တယ်။ ဒါပေမယ့် ဖတ်သမျှ ထပ်သိမ်းရင် စရိတ်တက်ပြီး လူတစ်ဦးရဲ့ လှုပ်ရှားမှုကို နောက်ကြောင်းလိုက်နိုင်တဲ့ အန္တရာယ် ရှိပါတယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 513-515
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: မနက်ကားနဲ့ ညကားဆီက အဖြေကို လူအမှတ်အစု နှစ်ခုနဲ့ ပြထားတယ်။ တူတာကို တစ်ခါပဲ ထည့်ပြီး ပေါင်းစည်းတဲ့နည်းနဲ့ တစ်ဖက်စီက အရေအတွက်ချင်း ပေါင်းတဲ့နည်းကို ယှဉ်မယ်။ နှစ်ဖက်လုံးက အဖြေ ရပြီးပြီလို့ ယူထားပါတယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 513-515
         url: https://dataintensive.net/
@@ -375,27 +428,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: မနက်ကားနဲ့ ညကားဆီက အဖြေကို လူအမှတ်အစု နှစ်ခုနဲ့ ပြထားတယ်။ တူတာကို တစ်ခါပဲ ထည့်ပြီး ပေါင်းစည်းတဲ့နည်းနဲ့ တစ်ဖက်စီက အရေအတွက်ချင်း ပေါင်းတဲ့နည်းကို ယှဉ်မယ်။ နှစ်ဖက်လုံးက အဖြေ ရပြီးပြီလို့ ယူထားပါတယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 513-515
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -492,15 +524,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အစက မေးခွန်းကို နောက်တစ်ခါ ကြုံရင် ဒီလိုစဉ်းစားပါ။ အပိုင်းလိုက် အဖြေတွေ ပေါင်းချိန်မှာ ဘာထပ်သလဲ၊ ဘာမရသေးသလဲ စစ်ပါ။
@@ -508,10 +531,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 513-515
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

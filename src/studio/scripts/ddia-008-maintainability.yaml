@@ -249,11 +249,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 36
       - 40
+      - 45
 build:
   voiceProfile: pocket-alba-v1
   seed: 73008
@@ -313,6 +313,94 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 18 · Maintainability
+    narration: ဆော့ဖ်ဝဲအတွက် အများဆုံး ကုန်ကျတာ ဘယ်အချိန်လဲဆိုတဲ့ စာပိုဒ်ကို ဖတ်ပါ။ တည်ဆောက်ပြီးမှ လုပ်ရတဲ့ ပြုပြင်မှု၊ အမှားရှာမှုနဲ့ လိုအပ်ချက်အသစ် ထည့်ရတာတွေထဲ သင်ကြုံဖူးတာ တစ်ခုစီကို မှတ်ကြည့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 1 · p. 18 · Maintainability
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 0.263
+  - id: read-2
+    chapter: p. 19 · Operability
+    narration: စာရေးသူက ဒီမှာ စနစ်ကို မပြတ်လည်ပတ်အောင် ထိန်းပေးရတဲ့သူဘက်က ကြည့်တယ်။ ညဘက် စက်တစ်လုံး ချို့ယွင်းရင် ဘယ်လိုသိမလဲ။ ပုံမှန် ပြုပြင်ချိန်မှာ သုံးသူကို မထိခိုက်အောင် တစ်လုံးချင်း ဖယ်လို့ရသလား။
+    sources:
+      - title: DDIA · 2017 · Ch. 1 · p. 19 · Operability
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.72
+        y: 0
+  - id: read-3
+    chapter: p. 20 · automation
+    narration: စာရင်းထဲက အလိုအလျောက်လုပ်ပေးဖို့ အချက်နဲ့ လူကိုယ်တိုင် ဝင်ထိန်းနိုင်ဖို့ အချက်ကို တွဲဖတ်ပါ။ စက်တစ်လုံးကို အစားထိုးပေးတဲ့ ကုဒ်က အမှားလုပ်တိုင်း နောက်တစ်လုံးပါ ပိတ်မိရင် ဘယ်နေရာက ရပ်ခိုင်းမလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 1 · p. 20 · automation
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.72
+        y: 0.462
+  - id: read-4
+    chapter: p. 21 · accidental complexity
+    narration: စာရေးသူပေးတဲ့ SQL ဥပမာကို ကြည့်ပါ။ အချက်အလက် ဘယ်လိုသိမ်းထားသလဲဆိုတာ မေးခွန်းရေးတဲ့သူ သိစရာမလိုအောင် ဖုံးပေးထားတယ်။ ကိုယ်သုံးတဲ့ စနစ်မှာလည်း ပြဿနာကိုယ်တိုင်ကြောင့် လိုတဲ့အဆင့်နဲ့ ကိုယ်ဆောက်ထားပုံကြောင့် ပိုလာတဲ့အဆင့်ကို ခွဲကြည့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 1 · p. 21 · accidental complexity
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.72
+        y: 0.164
+  - id: read-5
+    chapter: p. 22 · refactor
+    narration: စာမျက်နှာ ဆယ့်နှစ်က Twitter ပုံနှစ်ပုံဆီ ပြန်ချိတ်ကြည့်ပါ။ ဖတ်ချိန်မှာ စုတဲ့နည်းကနေ ရေးချိန်မှာ ဖြန့်တဲ့နည်းကို သုံးသူ မသိလိုက်ဘဲ ပြောင်းချင်ရင် စာရင်းဟောင်းတွေ ဘယ်လိုဖြည့်မလဲ။ ရလဒ်ကို နှစ်နည်းလုံးနဲ့ ယှဉ်စစ်နိုင်မလား။
+    sources:
+      - title: DDIA · 2017 · Ch. 1 · p. 22 · refactor
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.72
+        y: 0
+  - id: read-6
+    chapter: p. 23 · Maintainability
+    narration: အခန်းအဆုံးမှာ ဒီစနစ်ကို ဘယ်သူတွေ ဆက်လက်သုံးစွဲပြီး ပြင်ဆင်မလဲ မေးကြည့်ပါ။ နေ့စဉ်ထိန်းတဲ့အဖွဲ့၊ ကုဒ်ကို ပထမဆုံး ဖတ်တဲ့သူနဲ့ နောက်တစ်နှစ်မှာ လုပ်ဆောင်ချက်သစ် ထည့်မယ့်သူအတွက် တစ်ချက်စီ ရွေးပြောကြည့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 1 · p. 23 · Maintainability
+        url: https://dataintensive.net/
+    actions:
+      - id: book-6
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1.68
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: စနစ်ကို နေ့တိုင်း ကိုင်တွယ်ရသူက ပို့ခကွဲတဲ့ အမှာဘယ်နှခုရှိတယ် သိနိုင်ရမယ်။ ဘယ်ဗားရှင်းကစပြီး လွဲတာလဲ ပြန်လိုက်နိုင်ရမယ်။ ဒါက operability ပါ။ [[mark:next]] မြို့နယ်အလိုက် ပို့ခကွဲတာက လုပ်ငန်းမှာ တကယ်ရှိတဲ့ ရှုပ်ထွေးမှုပါ။ တွက်နည်းနှစ်စုံ ကူးထားလို့ ညှိနေရတာက ဖယ်လို့ရတဲ့ အပိုအလုပ်ပါ။ အဲဒါကို ဖယ်တာ simplicity ပါ။ [[mark:last]] အသစ်အတွက် ပို့ခပြောင်းမယ်။ အရင်ပြေစာ မပြောင်းဘူးဆိုတဲ့ စမ်းသပ်ချက်နဲ့ ကာထားမယ်။ ဒီလိုအပြောင်းအလဲကို ယုံယုံကြည်ကြည် လုပ်နိုင်တာ evolvability ပါ။
@@ -320,8 +408,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 18-23
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -361,8 +449,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ဒီတော့ အဖြေ ခ ပါ။ နှစ်ခုလုံးက အမှာတစ်ခုတည်းအတွက် ပို့ခတစ်ခုတည်း ဖြစ်ရမယ်။ လက်ခံစဉ် စည်းကမ်းတစ်ခုနဲ့ တွက်ပြီး အတည်ပြုထားတဲ့ တန်ဖိုးကို ပြေစာက သုံးရင် မနက်ဖြန် ဈေးပြောင်းလည်း ဒီပြေစာ မပြောင်းဘူး။ [[mark:notes]] အတွင်းကတွက်နည်းကို ဖုံးပေးပြီး ဘယ်အချိန်မှာ ဈေးအတည်ဖြစ်လဲ ရှင်းရှင်းပြောတဲ့ ကြားခံလုပ်ဆောင်ချက်ဟာ abstraction ကောင်းတစ်ခုပါ။ အပြင်ကမြင်ရတဲ့ အဖြေမပြောင်းဘဲ အတွင်းကို ပြန်ဖွဲ့တာ refactoring ပါ။ စနစ်အကြီးမှာ လမ်းဟောင်းနဲ့ လမ်းသစ်ကို တွဲပြေး၊ အဖြေတိုက်၊ နည်းနည်းချင်း ပြောင်းပေးနိုင်အောင် ပြင်ဆင်ထားရတယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 18-23
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: သဘောတူဈေးနဲ့ လက်ရှိဈေးကို နာမည်ခွဲထားပါတယ်။ ပြေစာက ယူသုံးတဲ့ တန်ဖိုးကို ထုတ်ပြပြီး သဘောတူထားတာနဲ့ ကိုက်မကိုက် စစ်ထားတယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 18-23
         url: https://dataintensive.net/
@@ -372,27 +467,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: သဘောတူဈေးနဲ့ လက်ရှိဈေးကို နာမည်ခွဲထားပါတယ်။ ပြေစာက ယူသုံးတဲ့ တန်ဖိုးကို ထုတ်ပြပြီး သဘောတူထားတာနဲ့ ကိုက်မကိုက် စစ်ထားတယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 18-23
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -479,15 +553,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: သင်ပုန်းပေါ်က အဆင့်တွေကို တစ်ခေါက် ပြန်လိုက်ကြည့်ပါ။ နောက်တစ်ယောက် ပြင်တဲ့အခါ အမှားကို တွေ့နိုင်၊ နားလည်နိုင်၊ ပြန်ပြင်နိုင်အောင် ရေးပါ။
@@ -495,10 +560,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 18-23
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

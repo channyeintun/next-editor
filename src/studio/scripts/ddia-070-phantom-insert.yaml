@@ -253,11 +253,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 346
-      - 350
+      - 271
+      - 273
 build:
   voiceProfile: pocket-alba-v1
   seed: 73070
@@ -317,6 +317,52 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 249 · Example 7-2
+    narration: အခန်းတစ်ရာ့နှစ်ဆယ့်သုံးကို မွန်းတည့်ကနေ တစ်နာရီထိ ငှားမယ်။ ရှိပြီးသားပွဲရဲ့ အဆုံးက မွန်းတည့်ကျော်သလား၊ အစက တစ်နာရီမတိုင်ခင်လား နှစ်ချက်လုံး စစ်တယ်။ မွန်းတည့်တိတိမှာ ပြီးတဲ့ပွဲကို ဘာလို့ မရေတွက်လဲ ကြည့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 249 · Example 7-2
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.52
+        y: 0.455
+  - id: read-2
+    chapter: p. 250 · Phantoms causing write skew
+    narration: အဆင့်သုံးဆင့်ကို အပေါ်ကနေ လိုက်ပါ။ အရင်ရှာ၊ ရလဒ်ပေါ် မူတည်ပြီး ဆုံးဖြတ်၊ ပြီးရင် ရေးတယ်။ အခုရေးချက် ဝင်သွားရင် သူများစစ်ခဲ့တဲ့ ပထမမေးခွန်းရဲ့ အဖြေ ပြောင်းနိုင်သလား ပြန်မေးပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 250 · Phantoms causing write skew
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0.491
+  - id: read-3
+    chapter: p. 251 · Materializing conflicts
+    narration: အခန်းလွတ်နေရင် သော့ခတ်ဖို့ ကြိုတင်စာရင်း မရှိသေးဘူး။ စာအုပ်ထဲမှာ ဆယ့်ငါးမိနစ်စီ အချိန်ကွက်ကို ခြောက်လစာ ကြိုဆောက်တယ်။ တစ်နာရီစာ ငှားချင်ရင် လိုတဲ့ လေးကွက်စလုံး သော့ယူပြီးမှ ပြန်စစ်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 251 · Materializing conflicts
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0.303
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: ခုံရှစ်နဲ့ ခရီးစဉ် တွဲရှာရင် အလွတ်ရတယ်။ နောက်လူလည်း အတူတူပဲ။ အတန်းကိုပဲ သော့ခတ်တဲ့ စနစ်မှာ ဘယ်သူမှ မစောင့်ရဘူး။ [[mark:next]] လက်မှတ်နံပါတ် မတူဘဲ ခုံတူ လက်မှတ်နှစ်စောင် ဖြစ်သွားနိုင်တယ်။ မူဟောင်းအတိုင်း ပြန်ဖတ်လို့ အလွတ်ပဲမြင်လည်း ဒီပြဿနာ ရှိနေတုန်းပါ။ [[mark:last]] ခရီးစဉ်နဲ့ ခုံ အတွဲကို မထပ်ရလို့ ဒေတာဘေ့စ်မှာ ကန့်သတ်လိုက်ရင် ဒုတိယတစ်စောင် အတည်ပြုလို့ မရတော့ဘူး။
@@ -324,8 +370,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 249-251
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -365,8 +411,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: အဖြေ က က ဘာလို့ ကိုက်သလဲ ပြန်စစ်ရအောင်။ အတန်းမရှိလို့ နှစ်ယောက်လုံး ထည့်မိနိုင်တယ်။ တခြားလူ ထည့်လိုက်တဲ့ အတန်းက ကိုယ့်ရှာဖွေချက်ရဲ့ အဖြေကို ပြောင်းသွားစေတာကို phantom လို့ ခေါ်တယ်။ [[mark:notes]] အသုံးပြုသူအမည် မထပ်ဖို့လည်း ဒီလို ကန့်သတ်နိုင်တယ်။ အခန်းငှားချိန် ထပ်နေတာက ပိုခက်တယ်။ စချိန် မတူလည်း အချိန်ချင်း ထပ်နိုင်တယ်။ အခန်းနဲ့ အချိန်ကွက်အလိုက် ကြိုဆောက်ထားတဲ့ အတန်းတွေကို သော့ခတ်ပြီးမှ ပြန်စစ်တာက ပြိုင်ဆိုင်မှုကို ကိုင်တွယ်လို့ရအောင် ပုံဖော်တဲ့နည်းပါ။ အချိန်ကွက် ကျန်ခဲ့ရင် မှားမှာမို့ သင့်တော်တဲ့ ကန့်သတ်ချက် ဒါမှမဟုတ် အစဉ်လိုက်ရလဒ် အာမခံချက်ကို ဦးစားပေးပါ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 249-251
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: နှစ်ယောက်လုံး အလွတ်တွေ့ပြီးတဲ့အချိန်က စပါမယ်။ လက်မှတ်ပေါ်မှာ ခရီးစဉ်နဲ့ ခုံနံပါတ်ကို တစ်တွဲတည်း မှတ်တယ်။ ထပ်ထည့်ချိန်မှာ အတွဲတူ ရှိမရှိ စစ်တဲ့အဆင့်က ဘယ်လျှောက်လွှာကို ကျော်သွားမလဲ ကြည့်ပါ။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 249-251
         url: https://dataintensive.net/
@@ -376,27 +429,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: နှစ်ယောက်လုံး အလွတ်တွေ့ပြီးတဲ့အချိန်က စပါမယ်။ လက်မှတ်ပေါ်မှာ ခရီးစဉ်နဲ့ ခုံနံပါတ်ကို တစ်တွဲတည်း မှတ်တယ်။ ထပ်ထည့်ချိန်မှာ အတွဲတူ ရှိမရှိ စစ်တဲ့အဆင့်က ဘယ်လျှောက်လွှာကို ကျော်သွားမလဲ ကြည့်ပါ။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 249-251
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -483,15 +515,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အစက မေးခွန်းကို နောက်တစ်ခါ ကြုံရင် ဒီလိုစဉ်းစားပါ။ မရှိတာကို အားကိုးပြီး ရေးရင် အသစ်ဝင်လာမယ့် အတန်းကိုပါ ကာကွယ်ပါ။
@@ -499,10 +522,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 249-251
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

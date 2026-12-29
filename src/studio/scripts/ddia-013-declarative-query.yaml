@@ -251,11 +251,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 61
-      - 65
+      - 64
+      - 68
 build:
   voiceProfile: pocket-alba-v1
   seed: 73013
@@ -315,6 +315,66 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 42 · Query Languages for Data
+    narration: ငါးမန်းတွေကို ရွေးထုတ်တဲ့ ကုဒ်မှာ ကွက်လပ်စာရင်းတစ်ခု စလုပ်တယ်။ အကောင်တိုင်းကို စစ်ပြီး ကိုက်ညီမှ ထည့်တယ်။ ဒီမှာ လိုချင်တဲ့အဖြေအပြင် ရှာရမယ့်အဆင့်တွေကိုပါ ရေးပေးထားတာ သတိထားပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 2 · p. 42 · Query Languages for Data
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 0.579
+  - id: read-2
+    chapter: p. 43 · SELECT
+    narration: ဒီတစ်ခါ SQL မှာ Sharks ဆိုတဲ့ အုပ်စုနဲ့ ကိုက်ရမယ်လို့ပဲ ပြောထားတယ်။ အစကနေ အဆုံး စစ်သလား၊ ရှိပြီးသား index သုံးသလား မပြောထားဘူး။ တစ်ပြိုင်နက် အပိုင်းလိုက် ခွဲရှာချင်ရင် ဘယ်နည်းက ပိုလွတ်လပ်မလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 2 · p. 43 · SELECT
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.72
+        y: 0
+  - id: read-3
+    chapter: p. 44 · Declarative Queries on the Web
+    narration: HTML ထဲမှာ selected လို့ အမှတ်ပေးထားတဲ့ စာရင်းကို ရှာပါ။ CSS စည်းမျဉ်းနဲ့ ကိုက်တဲ့ စာပိုဒ်က ဘယ်တစ်ခုလဲ။ အဲဒီအမှတ်ကို ငါးမန်းကနေ ဝေလငါးဆီ ပြောင်းလိုက်ရင် ဘယ်စာလုံးရဲ့ အရောင် ပြောင်းမလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 2 · p. 44 · Declarative Queries on the Web
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0
+  - id: read-4
+    chapter: p. 45 · liElements
+    narration: ဒီ JavaScript ကုဒ်မှာ သားသမီးစာရင်းကို ကိုယ်တိုင်လှည့်ပြီး အရောင်ထည့်ထားတယ်။ အရင်ရွေးထားတဲ့ အမှတ်ကို ဖြုတ်တဲ့အခါ အရောင်ဟောင်း ဘယ်လိုပြန်ဖျက်မလဲ။ အခြေအနေပြောင်းတိုင်း လုပ်ပေးရတဲ့အလုပ်ကို CSS နဲ့ ပြန်ယှဉ်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 2 · p. 45 · liElements
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.72
+        y: 0.161
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: လက်ကျန်သုညကို လိုက်ရှာပြီး အမှတ်တပ်ထားတယ်။ ပထမအကြိမ် မှန်နေတော့ အမှားကို မမြင်ရသေးဘူး။ [[mark:next]] သုံးအုပ်ရောက်လာတော့ သုညနဲ့ မကိုက်တော့လို့ ဘာမှ ထပ်မလုပ်ဘူး။ အရင်က တပ်ခဲ့တဲ့ အမှတ် ကျန်နေတယ်။ [[mark:last]] လက်ရှိ အရေအတွက် သုညနဲ့ကိုက်သူတွေပဲ ရွေးပေးပါလို့ မေးရင် ဒီအုပ် မပါတော့ဘူး။ လိုတဲ့အဖြေပုံစံကိုပဲ ဖော်ပြတာ declarative နည်းပါ။
@@ -322,8 +382,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 42-46
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -363,8 +423,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: အဖြေ က က ဘာလို့ ကိုက်သလဲ ပြန်စစ်ရအောင်။ အဟောင်းကို ပြန်မဖျက်ရင် အနီပဲကျန်မယ်။ ဘယ်အဆင့်မှာ ဘာပြင်မလဲ ရေးတဲ့ imperative နည်းမှာ အပြန်လမ်းကိုပါ ထည့်စဉ်းစားရတယ်။ [[mark:notes]] ဆက်စပ်အက္ခရာသင်္ချာမှာ အခြေအနေနဲ့ အတန်းရွေးတာကို selection၊ လိုတဲ့တိုင်တွေပဲထုတ်တာကို projection လို့ခေါ်တယ်။ SQL မှာ ဒီနှစ်ခု တွဲသုံးနိုင်တယ်။ ဝဘ်စာမျက်နှာမှာလည်း CSS က ကိုက်တဲ့အရာကို ရွေးတယ်။ XPath နဲ့ ရွေးပြီး XSL နဲ့ ပုံဖော်နိုင်တယ်။ အဆင့်အစဉ် မသတ်မှတ်ထားရင် စနစ်က အချို့အလုပ်ကို ခွဲပြီး ပြိုင်တူလုပ်နိုင်တယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 42-46
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: လက်ကျန်ပြောင်းလဲမှုကို တစ်ကြိမ်စီ လိုက်ပြီး အနီဖြစ်မဖြစ် မှတ်တယ်။ နောက်ဆုံးလိုင်းက အဲဒီမှတ်ထားတာနဲ့ လက်ရှိအချက်ပေါ် မူတည်ပြီး အသစ်စစ်တာကို ယှဉ်ပြမယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 42-46
         url: https://dataintensive.net/
@@ -374,27 +441,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: လက်ကျန်ပြောင်းလဲမှုကို တစ်ကြိမ်စီ လိုက်ပြီး အနီဖြစ်မဖြစ် မှတ်တယ်။ နောက်ဆုံးလိုင်းက အဲဒီမှတ်ထားတာနဲ့ လက်ရှိအချက်ပေါ် မူတည်ပြီး အသစ်စစ်တာကို ယှဉ်ပြမယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 42-46
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -481,15 +527,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အစက မေးခွန်းကို နောက်တစ်ခါ ကြုံရင် ဒီလိုစဉ်းစားပါ။ စည်းကမ်းတစ်ခုကို အမှန်ကနေ အမှားပြောင်းတဲ့အချိန်မှာပါ စစ်ပါ။
@@ -497,10 +534,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 42-46
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

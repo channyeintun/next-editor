@@ -250,11 +250,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 276
-      - 280
+      - 225
+      - 227
 build:
   voiceProfile: pocket-alba-v1
   seed: 73056
@@ -316,6 +316,52 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 203 · Partitioning by Hash of Key
+    narration: အောက်ပိုင်းမှာ သုံးဆယ့်နှစ်ဘစ် ဟက်ရှ်ကိန်း ထုတ်တဲ့ ဥပမာကို ကြည့်ပါ။ ဆင်တဲ့အဝင်တွေကို ပြန့်သွားအောင် လုပ်ပေးနိုင်သလို တူတဲ့အဝင်ကိုတော့ စက်တိုင်းက ကိန်းတူထုတ်ပေးဖို့ လိုတယ်။ ကိုယ်ရေးတဲ့ဘာသာစကားရဲ့ မူလလုပ်ဆောင်ချက်ကို ဘာကြောင့် သတိထားရမလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 6 · p. 203 · Partitioning by Hash of Key
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 0.437
+  - id: read-2
+    chapter: p. 204 · Figure 6-3
+    narration: ပုံအပေါ်ဆုံးက အချိန်ခြောက်ခုဟာ တစ်စက္ကန့်စီသာ ကွာတယ်။ ပထမမြားက အပိုင်းသုည၊ ဒုတိယက နှစ်၊ တတိယက ခြောက်ဆီ ရောက်တယ်။ ရေးတာတွေ ပြန့်သွားပေမဲ့ ခြောက်စက္ကန့်စာ တစ်ခါတည်း ပြန်ဖတ်ရင် တစ်နေရာတည်း ရှာလို့မရတော့ဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 6 · p. 204 · Figure 6-3
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 2.35
+        y: 0
+  - id: read-3
+    chapter: p. 205 · user_id
+    narration: အပေါ်ဆုံးက လူတစ်ယောက် တင်ထားတဲ့ စာတွေရဲ့ သော့ချက်မှာ လူအမှတ်နဲ့ အချိန် တွဲထားတယ်။ လူအမှတ်နဲ့ အပိုင်းရွေးပြီး အထဲမှာ အချိန်နဲ့ စီတယ်။ အဲဒီလူရဲ့ တစ်လစာကို ဖတ်ချင်ရင် တခြားသူတွေရှိတဲ့ အပိုင်းတွေဆီ မေးစရာ မလိုတော့ဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 6 · p. 205 · user_id
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.72
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: အေနဲ့ ကိုး တွဲမိတယ်ဆိုပါစို့။ ဟက်ရှ်လုပ်တာက မူလအမှတ်ကို ပြန့်ကျဲတဲ့ ကိန်းတစ်ခုဆီ ပို့တာပါ။ စက်တိုင်းမှာ အမှတ်တူရင် ကိန်းတူရမယ်။ [[mark:next]] ရှစ်ကနေ ဆယ့်ငါးအထိကို ဘီပိုင်း တာဝန်ယူတယ်။ ကိုးက အဲဒီထဲမှာ ကျလို့ အေရဲ့ လက်မှတ်တိုင်း ဘီပေါ် ရောက်မယ်။ [[mark:last]] သုံးရက်၊ ငါးရက်၊ ရှစ်ရက်မှာ ဝယ်ထားတယ်။ သုံးရက်ကနေ ငါးရက်အထိ ရှာရင် အစဉ်လိုက်ထဲက ပထမနှစ်ခုကို ယူရုံပါ။
@@ -323,8 +369,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 203-205
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -364,8 +410,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ဒီတော့ အဖြေ က ပါ။ ခရီးသည်အမှတ်ကို ကိန်းတစ်ခုအဖြစ် ပြောင်းပြီး အဲဒီကိန်းကျတဲ့ အပိုင်းမှာ ထားမယ်။ ရက်စွဲကို အတွင်းမှာ စီဖို့ သုံးမယ်။ ရက်ပါ တွဲပြောင်းရင် တစ်ယောက်တည်းရဲ့ မှတ်တမ်းတွေ ကွဲသွားနိုင်တယ်။ [[mark:notes]] တစ်စက်နဲ့ တစ်စက် အဖြေမတူနိုင်တဲ့ ဘာသာစကားထဲက ဟက်ရှ်ကို တန်းမသုံးပါနဲ့။ ခွဲနည်းနဲ့ အဝင်စာသားကို ဘိုက်ပြောင်းနည်း တူရမယ်။ နီးတဲ့လူအမှတ်တွေ ကွဲသွားလို့ လူအမှတ်တစ်ရာကနေ နှစ်ရာအထိ ရှာချင်ရင် အပိုင်းစုံကို မေးရနိုင်တယ်။ Consistent hashing ဆိုတာ စက်အဝင်အထွက်မှာ နယ်နိမိတ်နဲ့ တာဝန်ခွဲနည်းတစ်မျိုးပါ။ မိတ္တူတွေ အကြောင်းအရာ တူနေတယ်ဆိုတဲ့ အာမခံချက် မဟုတ်ဘူး။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 203-205
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: ဥပမာတွက်ရလွယ်အောင် ဟက်ရှ်ကိန်းကို ကိုးလို့ ကြိုပေးထားတယ်။ ဆယ့်ခြောက်နဲ့စားပြီး အကြွင်းယူတာက နေရာသုညကနေ ဆယ့်ငါးကြားပဲ ကျစေဖို့ပါ။ ရှစ်နေရာစီ အုပ်စုဖွဲ့လိုက်ရင် တကယ်သွားမယ့် အပိုင်းအမှတ် ရမယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 203-205
         url: https://dataintensive.net/
@@ -375,27 +428,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: ဥပမာတွက်ရလွယ်အောင် ဟက်ရှ်ကိန်းကို ကိုးလို့ ကြိုပေးထားတယ်။ ဆယ့်ခြောက်နဲ့စားပြီး အကြွင်းယူတာက နေရာသုညကနေ ဆယ့်ငါးကြားပဲ ကျစေဖို့ပါ။ ရှစ်နေရာစီ အုပ်စုဖွဲ့လိုက်ရင် တကယ်သွားမယ့် အပိုင်းအမှတ် ရမယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 203-205
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -492,15 +524,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: သင်ပုန်းပေါ်က အဆင့်တွေကို တစ်ခေါက် ပြန်လိုက်ကြည့်ပါ။ စုချင်တဲ့အမှတ်နဲ့ ခွဲ၊ အတွင်းမှာ ရှာချင်တဲ့အတိုင်း စီပါ။
@@ -508,10 +531,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 203-205
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

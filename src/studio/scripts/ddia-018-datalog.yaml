@@ -252,11 +252,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
+      - 82
       - 86
-      - 90
 build:
   voiceProfile: pocket-alba-v1
   seed: 73018
@@ -316,6 +316,94 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 60 · Datalog
+    narration: အခုပြောမယ့်နည်းမှာ မေးခွန်းတစ်ခုတည်းအတွက် လမ်းကြောင်းတစ်ခု ချရေးစရာ မလိုတော့ဘူး။ ရှိပြီးသား အချက်တွေကနေ အချက်သစ် ဘယ်လိုရမလဲဆိုတာ စည်းမျဉ်းနဲ့ သတ်မှတ်ကြည့်ရအောင်။
+    sources:
+      - title: DDIA · 2017 · Ch. 2 · p. 60 · Datalog
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.72
+        y: 1
+  - id: read-2
+    chapter: p. 61 · Example 2-10
+    narration: Idaho ဟာ အမေရိကန်ပြည်ထောင်စုထဲမှာ ပါတယ်ဆိုတဲ့အချက်ကို within နဲ့ ရေးထားတယ်။ နောက်အတန်းတွေထဲက Lucy မွေးတဲ့နေရာကို ရှာပါ။ ဒီနှစ်ချက်က ပေးထားတဲ့အချက်တွေပါ။ Lucy ဘယ်တိုက်မှာ မွေးသလဲဆိုတာတော့ မရေးထားသေးဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 2 · p. 61 · Example 2-10
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.52
+        y: 0.072
+  - id: read-3
+    chapter: p. 61 · Example 2-11
+    narration: ဒုတိယစည်းမျဉ်းရဲ့ ညာဘက်မှာ ကိုယ့်စည်းမျဉ်းနာမည်ကို ပြန်သုံးထားတယ်။ ပထမစည်းမျဉ်းက အစပေးပြီးမှ ဒုတိယစည်းမျဉ်းကို အကြိမ်ကြိမ် သုံးကြည့်ပါ။ ဘယ်လိုဆက်လာမလဲ နောက်ပုံမှာ စစ်မယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 2 · p. 61 · Example 2-11
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.52
+        y: 0.851
+  - id: read-4
+    chapter: p. 62 · Figure 2-6
+    narration: အောက်က ဇယားသုံးခုကို ဘယ်ကနေ ညာကို ဖတ်ပါ။ ပထမဆုံး မြောက်အမေရိက ကိုယ်တိုင် ပါတယ်။ တစ်ကြိမ် ထပ်သုံးတော့ အမေရိကန်ပြည်ထောင်စု ထပ်ပါလာပြီး နောက်တစ်ကြိမ်မှာ Idaho ပါလာတယ်။ နေရာအသစ် မတိုးတော့ရင် ဘယ်လို သိမလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 2 · p. 62 · Figure 2-6
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 2.35
+        y: 0.73
+  - id: read-5
+    chapter: p. 63 · Summary
+    narration: ဒီအခန်းတစ်လျှောက် လိုက်ခဲ့တဲ့ လူတစ်ယောက်ရဲ့ အချက်အလက်ကို ပြန်သုံးပါ။ ကိုယ်ရေးအကျဉ်း ပြချင်တဲ့အခါ၊ အလုပ်တူသူ ရှာချင်တဲ့အခါနဲ့ နေရာအဆင့်တွေ လိုက်ချင်တဲ့အခါ တစ်မျိုးစီ ဘယ်ပုံစံကို ရွေးမလဲ။ ရွေးရတဲ့ အကြောင်းကို မေးခွန်းနဲ့ တွဲပြောပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 2 · p. 63 · Summary
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.72
+        y: 0
+  - id: read-6
+    chapter: p. 64 · Full-text search
+    narration: အခန်းအဆုံးက စာသားအပြည့် ရှာတဲ့နည်းကို သတိထားပါ။ နာမည်တူ အတိအကျ ရှာတာနဲ့ စာလုံးပေါင်း အနည်းငယ် လွဲပေမဲ့ ဆိုင်တဲ့စာကို ရှာတာ မတူဘူး။ နောက်အခန်းမှာ ဒီလိုရှာဖို့ ဘယ်လို အညွှန်းမျိုး ထပ်လိုလဲ ကြည့်ကြမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 2 · p. 64 · Full-text search
+        url: https://dataintensive.net/
+    actions:
+      - id: book-6
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.68
+        y: 0.169
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: တိုက်ရိုက်လိုအပ်ချက် နှစ်ခုက သိထားပြီးသား အချက်တွေပါ။ ပထမစည်းကမ်းက တိုက်ရိုက်လိုတိုင်း ကြိုဖတ်စာရင်းထဲ ထည့်ခိုင်းမယ်။ [[mark:next]] ပထမနဲ့ ဒုတိယအတွဲရဲ့ အလယ်မှာ ဘီတူတယ်။ တူတဲ့တန်ဖိုးကို တွဲဖက်ပြီး အေနဲ့ စီဆိုတဲ့ အဖြေအသစ်ကို ထုတ်မယ်။ [[mark:last]] ဒီအဖြေသစ်ပါ ထည့်ပြီး စည်းကမ်းကို ပြန်သုံးမယ်။ ထပ်မတိုးတော့တဲ့အခါ အဖြေအစု တည်ငြိမ်ပြီ။ အေအတွက် ဘီနဲ့ စီ ရမယ်။
@@ -323,8 +411,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 60-64
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -364,8 +452,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ရွေးစရာထဲက အဖြေ ခ ကို ကြည့်ပါ။ ကြိုဖတ်ဖို့ လိုတယ်ဆိုတဲ့ ဆက်နွှယ်မှုကို အဆင့်ဆင့် လက်ဆင့်ကမ်းလို့ ရတယ်လို့ သတ်မှတ်ထားတယ်။ ဒါကြောင့် အေဖတ်ဖို့ စီပါ လိုတယ်ဆိုတာ ထပ်ထုတ်ယူနိုင်မယ်။ [[mark:notes]] Datalog မှာ သိပြီးသား အချက်၊ အချက်တွေကို တွဲပေးတဲ့ စည်းကမ်းနဲ့ သိချင်တဲ့ မေးခွန်းကို ခွဲရေးတယ်။ စည်းကမ်းတစ်ခုရဲ့ လိုအပ်ချက်အားလုံး ကိုက်မှ ကိန်းရှင်တွေနေရာ တန်ဖိုးအစားသွင်းပြီး အဖြေအသစ်ထုတ်တယ်။ ဒီနည်းကို မေးခွန်းအမျိုးမျိုးအတွက် ပြန်သုံးနိုင်တယ်။ အစုလိုက်တွဲဖို့ ဇယား၊ အတူဖတ်ဖို့ စာတမ်း၊ လမ်းအမျိုးမျိုး လိုက်ဖို့ ဂရပ်ဆိုပြီး ကိုယ့်မေးခွန်းနဲ့ ချိန်ရွေးပါ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 60-64
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: အတွဲနှစ်ခုကို အလယ်မှတ်တူမတူ စစ်ပြီး အတွဲသစ်တွေ ထုတ်တယ်။ အသစ်အားလုံးက အရင်အစုထဲမှာ ရှိပြီးသား ဖြစ်သွားရင် ရပ်တဲ့အဆင့်ကို သတိထားပါ။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 60-64
         url: https://dataintensive.net/
@@ -375,27 +470,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: အတွဲနှစ်ခုကို အလယ်မှတ်တူမတူ စစ်ပြီး အတွဲသစ်တွေ ထုတ်တယ်။ အသစ်အားလုံးက အရင်အစုထဲမှာ ရှိပြီးသား ဖြစ်သွားရင် ရပ်တဲ့အဆင့်ကို သတိထားပါ။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 60-64
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -482,15 +556,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အဆင့်သုံးခုကို ပြန်ကြည့်ရင်း ဒီအချက်ကို မှတ်ထားပါ။ အတွဲတွေ ဆက်လို့ရတာနဲ့ အဓိပ္ပာယ် ဆက်လို့ရတာ ခွဲစစ်ပါ။
@@ -498,10 +563,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 60-64
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

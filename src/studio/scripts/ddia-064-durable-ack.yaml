@@ -250,11 +250,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 316
-      - 320
+      - 248
+      - 249
 build:
   voiceProfile: pocket-alba-v1
   seed: 73064
@@ -314,6 +314,38 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 226 · Durability
+    narration: ပုံအောက်က Durability ခေါင်းစဉ်မှာ စက်တစ်လုံးနဲ့ မိတ္တူစက်စုံကို ယှဉ်ဖတ်ပါ။ တစ်လုံးတည်းဆို hard drive ပေါ်က မှတ်တမ်း ခိုင်မာဖို့လိုတယ်။ စက်စုံဆို ဘယ်နှလုံးဆီ ရောက်ပြီးမှ အောင်မြင်ကြောင်း ဖြေမလဲဆိုတာပါ စစ်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 226 · Durability
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.72
+        y: 0.385
+  - id: read-2
+    chapter: p. 227 · Replication and Durability
+    narration: ဘောင်ထဲမှာ စက်ပျက်ပေမဲ့ hard drive ကောင်းနေတဲ့အချက်နဲ့ တပြိုင်နက် မီးပြတ်တဲ့အချက်ကို ယှဉ်ပါ။ ပထမမှာ ဒေတာကျန်ပေမဲ့ လက်လှမ်းမမီဘူး။ ဒုတိယမှာ မှတ်ဉာဏ်ထဲသာရှိတဲ့ မိတ္တူအားလုံး တစ်ခါတည်း ပျောက်နိုင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 227 · Replication and Durability
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: စက်တစ်လုံးတည်း ပျက်ရင် တခြားစက်က ဆက်ဖြေနိုင်တယ်။ ဒါက လုပ်ငန်းဆက်လည်ဖို့ ကူညီတာပါ။ [[mark:next]] ပြင်မယ့်အကြောင်းကို အရင်ရေးတဲ့ မှတ်တမ်းနဲ့ အတည်ပြုချက်ကို disk ပေါ်အထိ ရောက်အောင် စောင့်မယ်။ စက်ပြန်နိုးရင် အဲဒီမှတ်တမ်းကနေ ပြန်ဆောက်နိုင်တယ်။ [[mark:last]] မှားဖျက်တာကိုပါ မိတ္တူကူးမိရင် လက်ရှိစက်နှစ်လုံးစလုံးမှာ မရှိတော့ဘူး။ မဖျက်ခင်က အရန်မိတ္တူကို ပြန်ဖတ်နိုင်ဖို့ လိုတယ်။
@@ -321,8 +353,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 226-227
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -362,8 +394,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: အဖြေ ခ က ဘာလို့ ကိုက်သလဲ ပြန်စစ်ရအောင်။ လျှပ်စစ်အားနဲ့ပဲ ထိန်းထားနိုင်တဲ့ မှတ်ဉာဏ်ဆိုရင် နှစ်စောင်လုံး ပျောက်မယ်။ ဘယ်ပျက်ကွက်မှုအထိ ခံနိုင်မလဲဆိုတာ မသတ်မှတ်ဘဲ သိမ်းပြီးပြီလို့ ပြောလို့ မရသေးဘူး။ [[mark:notes]] disk ကောင်းနေပြီး စက်ပျက်ရင် ဒေတာရှိပေမဲ့ ချက်ချင်း ထုတ်မပေးနိုင်ဘူး။ အဝေးစက်ကို မိတ္တူပို့ပြီး ရောက်ကြောင်း မစောင့်ဘဲ ဖြေလိုက်ရင် နောက်ဆုံးအမှာစာ ပျောက်နိုင်တယ်။ disk ထိန်းတဲ့ ဆော့ဖ်ဝဲလည်း မှားနိုင်သလို ပျက်နေတဲ့ဒေတာကို သတိမထားခင် အရန်ကူးပြီးသား ဖြစ်နိုင်တယ်။ အရန်မှတ်တမ်း အဟောင်းတွေ ထိန်းပြီး ပြန်တင်လို့ရမရ စမ်းပါ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 226-227
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: စာရင်းထဲက တစ်ခုစီဟာ အမှာတူကို သိမ်းထားတဲ့ နေရာတစ်ခုပါ။ မီးပြတ်တဲ့အဖြစ်နဲ့ အဲဒီနေရာရဲ့ သဘောသဘာဝကို တွဲစစ်ပြီး ပြန်ဖတ်လို့ရတာတွေကိုပဲ ရွေးရေမယ်။ စက်ဘယ်လောက်ကြာမှ ပြန်တက်မယ်ဆိုတာ ဒီမှာ မတွက်ပါဘူး။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 226-227
         url: https://dataintensive.net/
@@ -373,27 +412,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: စာရင်းထဲက တစ်ခုစီဟာ အမှာတူကို သိမ်းထားတဲ့ နေရာတစ်ခုပါ။ မီးပြတ်တဲ့အဖြစ်နဲ့ အဲဒီနေရာရဲ့ သဘောသဘာဝကို တွဲစစ်ပြီး ပြန်ဖတ်လို့ရတာတွေကိုပဲ ရွေးရေမယ်။ စက်ဘယ်လောက်ကြာမှ ပြန်တက်မယ်ဆိုတာ ဒီမှာ မတွက်ပါဘူး။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 226-227
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -480,15 +498,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အစက မေးခွန်းကို နောက်တစ်ခါ ကြုံရင် ဒီလိုစဉ်းစားပါ။ သိမ်းပြီးပြီဆိုတိုင်း ဘာပျက်ရင်တောင် ကျန်မလဲလို့ မေးပါ။
@@ -496,10 +505,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 226-227
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

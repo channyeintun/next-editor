@@ -250,11 +250,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 431
-      - 435
+      - 342
+      - 346
 build:
   voiceProfile: pocket-alba-v1
   seed: 73087
@@ -278,7 +278,7 @@ scenes:
     chapter: တင်ပြီးတဲ့စာ ကိုယ်တိုင် မတွေ့တော့ဘူး
     narration: ကားထွက်ချိန်ကို ကိုးနာရီကနေ ဆယ်နာရီ ပြင်ပြီး အောင်မြင်ကြောင်း တွေ့တယ်။ [[mark:choice]]  ချက်ချင်း ပြန်ဖတ်တော့ ကိုးနာရီပဲ ပေါ်တယ်။ စက်အားလုံး နောက်ဆုံး တူလာမယ်လို့ပဲ ကတိပေးထားရင် စည်းကမ်း ပျက်ပြီလား။ [[mark:think]] အဖြေမကြည့်ခင် ကိုယ်ထင်တာ ရေးကြည့်ပါဦး။ [[mark:clue]] ပြင်တဲ့နေရာနဲ့ ပြန်ဖတ်မိတဲ့နေရာ တူရဲ့လား။ ဘယ်အချိန်မှာ တူရမယ်လို့ ပြောထားသလဲ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 321-324
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 320-324
         url: https://dataintensive.net/
     actions:
       - id: show-opening
@@ -314,15 +314,89 @@ scenes:
         target:
           x: 0.49
           y: 0.82
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
-    narration: အေမှာ ဆယ်နာရီလို့ သိမ်းပြီးပြီ။ မိတ္တူကူးဖို့ စာပို့တယ်။ လက်ခံပြီးတဲ့အထိ မစောင့်ဘဲ ကိုယ့်ကို အောင်မြင်ကြောင်း ဖြေတယ်။ [[mark:next]] ဘီဆီက ဖတ်မိတယ်။ စာမရောက်သေးလို့ ကိုးနာရီလိုပဲ တွေ့တယ်။ ကိုယ်ရေးတာ ကိုယ်ချက်ချင်း မြင်ရမယ်ဆိုတဲ့ အပိုကတိ မပါသေးဘူး။ [[mark:last]] ဘီလည်း စာရောက်တော့ ဆယ်နာရီ ဖြစ်သွားတယ်။ တခြား ဘာမှ မရေးရင် အခု မိတ္တူနှစ်ခု တူနေပြီ။
+  - id: read-1
+    chapter: p. 320 · Chapter 9 map
+    narration: မီးတောင်ကြီး Mount Consensus ကနေ Total Order Broadcast ဘက်ကို လိုက်ကြည့်ပါ။ စက်တိုင်းက သတင်းတွေကို အစဉ်တူ လက်ခံကြရင် ပထမဆုံးသတင်းကို အဖြေအဖြစ် အားလုံး ရွေးနိုင်တယ်။ ကိုယ်တိုင်တီထွင်ထားတဲ့ နည်းတွေ ဘယ်လောက် အမှားလွယ်သလဲဆိုတာ ကမ်းနားက သင်္ဘောပျက်တွေနဲ့ သရုပ်ပြထားတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 321-324
+      - title: DDIA · 2017 · Ch. 9 · p. 320 · Chapter 9 map
         url: https://dataintensive.net/
     actions:
       - id: hide-choice
         type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+        y: 0.5
+  - id: read-2
+    chapter: p. 321 · Consistency and Consensus
+    narration: အခန်းအစမှာ အခန်းခုနစ်က transaction ကို ဘာလို့ ပြန်ခေါ်သလဲ ကြည့်ပါ။ ရေးတာတစ်ဝက်မှာ စက်ရပ်သွားရင် ဘာလုပ်မလဲဆိုတာကို တစ်ခါတည်း ဖြေရှင်းထားသလို စက်အများကြား ဘယ်အဖြေ ယူမလဲဆိုတာလည်း ဝန်ဆောင်မှုတစ်ခုအဖြစ် သီးသန့်ထုတ်နိုင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 321 · Consistency and Consensus
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0
+  - id: read-3
+    chapter: p. 322 · Consistency Guarantees
+    narration: မိတ္တူတွေအကြောင်း စာပိုဒ်ထဲက နောက်ထပ်စာ မရေးတော့ရင်ဆိုတဲ့ အခြေအနေကို ရှာပါ။ ပြတ်နေတဲ့ လမ်းတွေလည်း ပြန်ကောင်းလာမှ အချိန်တစ်ခုကြာရင် မိတ္တူအားလုံး တူလာမယ်လို့ ပြောနိုင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 322 · Consistency Guarantees
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 1
+  - id: read-4
+    chapter: p. 323 · eventual consistency
+    narration: ကိုယ်ရေးပြီးစ အချက်ကို ချက်ချင်း ပြန်ဖတ်တဲ့ ဥပမာကို ရပ်ကြည့်ပါ။ မတွေ့ရင် ဘယ်လောက်ကြာကြာ ထပ်စောင့်ရမလဲဆိုတာ eventual ဆိုတဲ့ စကားလုံးထဲမှာ မပါဘူး။ တစ်ပြိုင်တည်း လုပ်နေတဲ့ transaction တွေ အချင်းချင်း မြင်ပုံကို ကန့်သတ်တာနဲ့ ဒီကတိကို ခွဲမှတ်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 323 · eventual consistency
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.72
+        y: 0
+  - id: read-5
+    chapter: p. 324 · Figure 9-1
+    narration: ပုံမှာ ဒိုင်က ဂျာမနီ တစ်ဂိုး၊ အာဂျင်တီးနား ဂိုးမရှိနဲ့ ပွဲပြီးကြောင်း ရေးလိုက်တယ်။ Alice က ပထမမိတ္တူမှာ ရလဒ်မြင်လို့ Bob ကို ပြောတယ်။ အဲဒီနောက်မှ ဝင်ကြည့်တဲ့ Bob ရဲ့ ဒုတိယမိတ္တူမှာ ကစားနေတုန်း ဖြစ်နေပုံကို လိုက်ကြည့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 324 · Figure 9-1
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 2.04
+        y: 0.855
+  - id: trace
+    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
+    narration: အေမှာ ဆယ်နာရီလို့ သိမ်းပြီးပြီ။ မိတ္တူကူးဖို့ စာပို့တယ်။ လက်ခံပြီးတဲ့အထိ မစောင့်ဘဲ ကိုယ့်ကို အောင်မြင်ကြောင်း ဖြေတယ်။ [[mark:next]] ဘီဆီက ဖတ်မိတယ်။ စာမရောက်သေးလို့ ကိုးနာရီလိုပဲ တွေ့တယ်။ ကိုယ်ရေးတာ ကိုယ်ချက်ချင်း မြင်ရမယ်ဆိုတဲ့ အပိုကတိ မပါသေးဘူး။ [[mark:last]] ဘီလည်း စာရောက်တော့ ဆယ်နာရီ ဖြစ်သွားတယ်။ တခြား ဘာမှ မရေးရင် အခု မိတ္တူနှစ်ခု တူနေပြီ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 320-324
+        url: https://dataintensive.net/
+    actions:
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -362,10 +436,17 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ရွေးစရာထဲက အဖြေ ခ ကို ကြည့်ပါ။ မပြောနိုင်သေးပါဘူး။ ရေးတာရပ်ပြီး မိတ္တူတွေ အပြန်အလှန် အချက်အလက် ပြန်ရနိုင်ရင် နောက်ဆုံးမှာ တူလာမယ်ဆိုတာ eventual consistency ပါ။ ဘယ်လောက်ကြာမှ တူမယ်လို့ မသတ်မှတ်ဘူး။ [[mark:notes]] အခန်းခုနစ်မှာ အလုပ်တွေ တပြိုင်နက်လုပ်လို့ အချင်းချင်း ဘယ်လိုသက်ရောက်နိုင်လဲ ကြည့်ခဲ့တယ်။ ဒီမှာတော့ တစ်ယောက်တည်း သုံးနေလည်း မိတ္တူတွေ နှေးလို့ မှားမြင်နိုင်တယ်။ ပြင်ပြီးသားမူ မရောက်သေးရင် စောင့်ခိုင်းမလား၊ သိမ်းခဲ့တဲ့စက်ကို ပြန်ပို့မလား၊ မူဟောင်းကို အချိန်တပ်ပြီး ပြမလားဆိုတာ အသုံးအလိုက် ရွေးပါ။ အခြေအနေတိုင်းမှာ အဖြေသစ် အာမခံရင် ညှိရတဲ့ စောင့်ချိန် ပိုကုန်နိုင်တယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 321-324
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 320-324
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: အေနဲ့ ဘီက မှတ်ထားတဲ့ ထွက်ချိန်တွေကို စက်နာမည်နဲ့ တွဲထားတယ်။ မိတ္တူ ပြန်မညှိခင် တစ်ကြိမ်၊ ညှိပြီးမှ တစ်ကြိမ် တူညီတဲ့နေရာမှာ ဖတ်မယ်။ ဘယ်စက်ကို မေးခဲ့သလဲကြောင့် ကွာတာကို ခွဲကြည့်ချင်တာပါ။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 320-324
         url: https://dataintensive.net/
     actions:
       - id: hide-board
@@ -373,27 +454,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: အေနဲ့ ဘီက မှတ်ထားတဲ့ ထွက်ချိန်တွေကို စက်နာမည်နဲ့ တွဲထားတယ်။ မိတ္တူ ပြန်မညှိခင် တစ်ကြိမ်၊ ညှိပြီးမှ တစ်ကြိမ် တူညီတဲ့နေရာမှာ ဖတ်မယ်။ ဘယ်စက်ကို မေးခဲ့သလဲကြောင့် ကွာတာကို ခွဲကြည့်ချင်တာပါ။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 321-324
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -426,7 +486,7 @@ scenes:
     chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
     narration: ဖတ်မယ့်နေရာကို အေဆီ ပြန်ညွှန်းပါ။ ပထမဆုံးဖတ်တဲ့ အဖြေ ပြောင်းမလား။ [[mark:change]] ခဏရပ်ပြီး အရင် ကိုယ်တိုင် ပြင်ကြည့်ပါ။ [[mark:insert]] ပြင်ထားတဲ့ စာကြောင်းကို မူလနဲ့ ယှဉ်ကြည့်ပါ။ ပြန်မပြေးခင် အဖြေက ဘယ်လိုပြောင်းမလဲ ခန့်မှန်းကြည့်ပါ။ [[mark:rerun]] နောက်တစ်ခါ ပြန်တွက်ကြည့်ရအောင်။ [[mark:compare]] ဘီဆို ကိုးပြီးမှ ဆယ်၊ အေဆို ဆယ်ချည်းပဲ။ ဒီနမူနာမှာ အေ မပျက်ဘဲ ပြင်ချက်အားလုံး အေမှာပဲ ရှိနေတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 321-324
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 320-324
         url: https://dataintensive.net/
     actions:
       - id: highlight
@@ -465,7 +525,7 @@ scenes:
     chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
     narration: ကိုယ်ပြင်တဲ့အချိန် ချက်ချင်း ကိုယ်မြင်ရပေမဲ့ ခရီးသည်တွေကိုလည်း အာမခံပြီးပြီလား။ [[mark:pause]] ဒီမှာ ခဏရပ်ပြီး ကိုယ့်ဘာသာ ဖြေကြည့်ပါဦး။ [[mark:solution]] မပြီးသေးပါဘူး။ ခရီးသည်က တခြားမိတ္တူကို သွားဖတ်နိုင်တယ်။ ကိုယ့်စာကိုယ် ပြန်မြင်ရတဲ့ကတိက တခြားလူအထိ မပါဘူး။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 321-324
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 320-324
         url: https://dataintensive.net/
     actions:
       - id: show-task
@@ -480,26 +540,13 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အဆင့်သုံးခုကို ပြန်ကြည့်ရင်း ဒီအချက်ကို မှတ်ထားပါ။ မိတ္တူတူမယ်ဆိုရင် ဘယ်သူဖတ်ချိန် ဘယ်မူကို အာမခံသလဲ မေးပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 321-324
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 320-324
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

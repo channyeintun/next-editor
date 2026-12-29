@@ -251,11 +251,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 631
-      - 635
+      - 510
+      - 514
 build:
   voiceProfile: pocket-alba-v1
   seed: 73127
@@ -279,7 +279,7 @@ scenes:
     chapter: ရှာဖွေရေးစက် ပိတ်ရင် အရောင်းပါ ရပ်ရမလား
     narration: ရန်ကုန်ကနေ မန္တလေးသွားမယ့် ကားပေါ်မှာ ခုံရှိတယ်။ [[mark:choice]]  ခုံအတည်ပြုစနစ် အလုပ်လုပ်ပေမယ့် ခရီးစဉ်ရှာတဲ့စက် ရပ်နေတယ်။ ခရီးစဉ်သိပြီးသား ဂိတ်ဝန်ထမ်းက လက်မှတ် ဆက်ရောင်းနိုင်အောင် ဘာလုပ်မလဲ။ [[mark:think]] အဖြေမကြည့်ခင် ကိုယ်ထင်တာ ရေးကြည့်ပါဦး။ [[mark:clue]] ခုံတစ်ခုံကို လူနှစ်ယောက်မရဖို့ ဘယ်စနစ်က နောက်ဆုံး ဆုံးဖြတ်ပေးသလဲ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 489-492
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 488-492
         url: https://dataintensive.net/
     actions:
       - id: show-opening
@@ -315,15 +315,89 @@ scenes:
         target:
           x: 0.49
           y: 0.82
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
-    narration: ခရီးစဉ်နဲ့ ခုံအမှတ်ကို စစ်ပြီး တစ်နေရာတည်းမှာ အရောင်း မှတ်တယ်။ ဖြစ်ရပ်မှတ်တမ်းပါ တစ်ခါတည်း အတည်ဖြစ်ရမယ်။ [[mark:next]] ရှာဖွေရေးစက် ရပ်နေတော့ စာတစ်စောင် ကျန်တယ်။ အဟောင်းကို မြင်ပြီး လာမေးရင် မူရင်းမှာ ပြန်စစ်ပြီးမှ ရောင်းရပါမယ်။ [[mark:last]] စက်ပြန်တက်ရင် မူရင်းက အစဉ်အတိုင်း လိုက်ဖတ်ပါ။ တစ်စောင်ကို ပြန်ဖတ်မိလည်း တစ်ခါပဲ သက်ရောက်အောင် အရောင်းနံပါတ် သုံးနိုင်တယ်။
+  - id: read-1
+    chapter: p. 488 · Chapter 12 map
+    narration: သင်္ဘောနှစ်စင်းဆီ သွားတဲ့ မျဉ်းပြတ်တွေကို နောက်ပြန်လိုက်ရင် Data Harbor မှာ ဆုံမယ်။ တစ်ခါတည်း အစုလိုက်တွက်တာနဲ့ အသစ်ဝင်တိုင်း လိုက်တွက်တာကို ဒီနေရာမှာ ပြန်ပေါင်းမယ်။ ကုန်းပေါ်က လမ်းဘေးမှာ Privacy နဲ့ Security နဂါးနှစ်ကောင် ရှိတယ်။ မူရင်းက အချက်တစ်ခု ဖျက်ပေးလိုက်ရင် ဆင့်ပွားမိတ္တူတွေမှာရော ကျန်နေဦးမလား။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 489-492
+      - title: DDIA · 2017 · Ch. 12 · p. 488 · Chapter 12 map
         url: https://dataintensive.net/
     actions:
       - id: hide-choice
         type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+        y: 0.5
+  - id: read-2
+    chapter: p. 489 · The Future of Data Systems
+    narration: အဖွင့်က သင်္ဘောဥပမာကို ကြည့်ပါ။ သင်္ဘောမပျက်ဖို့ပဲ စဉ်းစားရင် ဆိပ်ကမ်းက မထွက်တာ အကောင်းဆုံးပါ။ စနစ်ကို ခိုင်ခံ့အောင် တည်ဆောက်တဲ့အခါ ဘာအတွက် သုံးမလဲ မမေ့ဖို့ပါ။ ဒီအခန်းမှာ စာရေးသူရဲ့ အဆိုတွေကိုလည်း ဝေဖန်ဖတ်ရမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 12 · p. 489 · The Future of Data Systems
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0
+  - id: read-3
+    chapter: p. 490 · Data Integration
+    narration: ပထမစာပိုဒ်မှာ သိမ်းနည်း၊ မိတ္တူပွားနည်းနဲ့ အပိုင်းခွဲနည်း တစ်ခုစီအတွက် ရွေးစရာတွေ ပြန်စီထားတယ်။ ရေးတာများတဲ့ အလုပ်အတွက် ရွေးထားတဲ့ နည်းက တိုင်အနည်းငယ်ပဲ စုပေါင်းဖတ်ချင်သူအတွက်လည်း အကောင်းဆုံးလား မေးကြည့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 12 · p. 490 · Data Integration
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0
+  - id: read-4
+    chapter: p. 491 · Reasoning about dataflows
+    narration: အပေါ်က ရှာဖွေရေးအညွှန်းနဲ့ အကြံပြုစနစ်ကို အတူကြည့်ပါ။ အောက်က မေးခွန်းတွေအတိုင်း ပထမဆုံး ဘယ်မှာ ရေးသလဲ၊ ဘယ်နေရာက ဘာကိုယူပြီး ပြောင်းသလဲ လိုက်ဆွဲပါ။ နှစ်နေရာတန်ဖိုးကွဲချိန်မှာ မူရင်း ဘယ်မှာလဲ သိလာမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 12 · p. 491 · Reasoning about dataflows
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.68
+        y: 0.487
+  - id: read-5
+    chapter: p. 492 · Derived data versus distributed transactions
+    narration: အလယ်က နှိုင်းယှဉ်ချက်မှာ တစ်ဖက်က lock နဲ့ ရေးစဉ်ကို ညှိတယ်။ နောက်တစ်ဖက်က မှတ်တမ်းထဲက အစဉ်ကို ယူပြီး ထပ်လုပ်လည်း အဖြေတူအောင် ရေးတယ်။ ဒုတိယနည်းမှာ ကိုယ်ရေးတာ ချက်ချင်း ပြန်မြင်ရမယ်ဆိုတဲ့ ကတိကို သီးခြားစီစဉ်ရမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 12 · p. 492 · Derived data versus distributed transactions
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.68
+        y: 0
+  - id: trace
+    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
+    narration: ခရီးစဉ်နဲ့ ခုံအမှတ်ကို စစ်ပြီး တစ်နေရာတည်းမှာ အရောင်း မှတ်တယ်။ ဖြစ်ရပ်မှတ်တမ်းပါ တစ်ခါတည်း အတည်ဖြစ်ရမယ်။ [[mark:next]] ရှာဖွေရေးစက် ရပ်နေတော့ စာတစ်စောင် ကျန်တယ်။ အဟောင်းကို မြင်ပြီး လာမေးရင် မူရင်းမှာ ပြန်စစ်ပြီးမှ ရောင်းရပါမယ်။ [[mark:last]] စက်ပြန်တက်ရင် မူရင်းက အစဉ်အတိုင်း လိုက်ဖတ်ပါ။ တစ်စောင်ကို ပြန်ဖတ်မိလည်း တစ်ခါပဲ သက်ရောက်အောင် အရောင်းနံပါတ် သုံးနိုင်တယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 488-492
+        url: https://dataintensive.net/
+    actions:
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -363,10 +437,17 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: အဖြေ ခ က ဘာလို့ ကိုက်သလဲ ပြန်စစ်ရအောင်။ ခုံမထပ်ဖို့ မူရင်းက အတည်ပြုပေးမယ်။ ရှာဖွေရေးစက် ပြန်တက်မှ အပြောင်းအလဲတွေ လိုက်ထည့်နိုင်တယ်။ ဒီအခန်းက အကြံပြုဒီဇိုင်းတွေကို ကိုယ့်လုပ်ငန်းရဲ့ စည်းကမ်းတွေနဲ့ တိုက်ကြည့်ရပါမယ်။ [[mark:notes]] စနစ်နှစ်ခုလုံး တစ်ပြိုင်တည်း အတည်ဖြစ်ရမယ်ဆိုရင် ဖြန့်ထားတဲ့ transaction နဲ့ သင့်တော်တဲ့ ခွဲခြားမှုအဆင့် သုံးနိုင်တယ်။ တစ်ဖက်ပျက်တဲ့အခါ အခြားဖက်ပါ စောင့်ရနိုင်တယ်။ မှတ်တမ်းကနေ ဆင့်ပွားရင် ရှာဖွေမှု၊ စာရင်းချုပ်၊ အကြံပြုစနစ်တို့ ကိုယ့်နှုန်းနဲ့ကိုယ် ဖတ်နိုင်ပေမယ့် အခုပဲ ဝယ်တာ ချက်ချင်း ပေါ်ချင်ရင် အဲဒီအရောင်းအထိ လိုက်မီကြောင်း စစ်ဖို့လိုပါတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 489-492
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 488-492
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: အရောင်းအမှတ်စာရင်းနဲ့ ရှာဖွေစက် ရထားပြီးသားအမှတ်တွေကို သပ်သပ်ထားတယ်။ အရောင်းအစုထဲက ရှာဖွေစက်ရပြီးတာတွေ နုတ်လိုက်ရင် ထပ်ပို့ဖို့ လိုတာ သိနိုင်မယ်။ အရောင်းအသစ်ပဲ ဝင်ပြီး ပြန်ပယ်တာ မရှိသေးတဲ့ အခြေအနေပါ။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 488-492
         url: https://dataintensive.net/
     actions:
       - id: hide-board
@@ -374,27 +455,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: အရောင်းအမှတ်စာရင်းနဲ့ ရှာဖွေစက် ရထားပြီးသားအမှတ်တွေကို သပ်သပ်ထားတယ်။ အရောင်းအစုထဲက ရှာဖွေစက်ရပြီးတာတွေ နုတ်လိုက်ရင် ထပ်ပို့ဖို့ လိုတာ သိနိုင်မယ်။ အရောင်းအသစ်ပဲ ဝင်ပြီး ပြန်ပယ်တာ မရှိသေးတဲ့ အခြေအနေပါ။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 489-492
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -427,7 +487,7 @@ scenes:
     chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
     narration: အညွှန်းစက် ပြန်ဖွင့်ပြီး ထပ်တွက်ပါ။ အရောင်းအရေအတွက်ပါ ပြောင်းသွားမလား။ [[mark:change]] ခဏရပ်ပြီး ကိုယ့်အဖြေနဲ့ စမ်းကြည့်ပါ။ [[mark:insert]] အသစ်ကို ထည့်ပြီး အဟောင်းကို မှတ်ချက်အဖြစ် ချန်ခဲ့မယ်။ ပြန်မပြေးခင် အဖြေက ဘယ်လိုပြောင်းမလဲ ခန့်မှန်းကြည့်ပါ။ [[mark:rerun]] ပြင်ထားတာနဲ့ ပြန်ပြေးကြည့်မယ်။ [[mark:compare]] အရောင်းတစ်ခုပဲ ရှိတယ်။ ပြောင်းသွားတာက လိုက်ထည့်ဖို့ ကျန်တဲ့ ပမာဏပါ။ တစ်ကနေ သုည ဖြစ်သွားတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 489-492
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 488-492
         url: https://dataintensive.net/
     actions:
       - id: highlight
@@ -466,7 +526,7 @@ scenes:
     chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
     narration: စာရင်းချုပ်က ငါးမိနစ် နောက်ကျလို့ရတယ်။ ထိုင်ခုံရပြီလို့ ခရီးသည်ကို ပြောဖို့ရော ဒီစာရင်းကို သုံးမလား။ [[mark:pause]] ဘာကြောင့်လဲဆိုတာပါ ကိုယ့်စကားနဲ့ ရေးပါ။ [[mark:solution]] မသုံးပါဘူး။ လက်ရှိခုံလွတ်မလွတ်ကို မူရင်းမှာ စစ်ပြီး ကိုယ့်အရောင်း အတည်ဖြစ်မှ ပြောပါ။ ချုပ်စာရင်းကို ငါးမိနစ်အတွင်း လိုက်မီသလား သီးခြားတိုင်းပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 489-492
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 488-492
         url: https://dataintensive.net/
     actions:
       - id: show-task
@@ -481,26 +541,13 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အစက မေးခွန်းကို နောက်တစ်ခါ ကြုံရင် ဒီလိုစဉ်းစားပါ။ ဘယ်အချက်ကို ဘယ်မှာ အတည်ယူမလဲ၊ ဘယ်နေရာက နောက်ကျခံမလဲ ရွေးပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 489-492
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 488-492
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

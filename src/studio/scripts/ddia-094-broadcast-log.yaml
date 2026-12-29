@@ -249,11 +249,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 466
-      - 470
+      - 369
+      - 371
 build:
   voiceProfile: pocket-alba-v1
   seed: 73094
@@ -313,6 +313,52 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 347 · username
+    narration: အမည်ရသွားပြီလို့ မပြောခင် ကိုယ့်ထက် အမှတ်ငယ်တဲ့ တောင်းဆိုချက် တခြားစက်မှာ ကျန်သေးလား လိုက်မေးမယ်လို့ ယူပါ။ တစ်စက်ဆီ မေးလို့ မရတာနဲ့ ဒီအတည်ပြုချက်ကို ဘာလို့ ဆက်မပေးနိုင်တော့သလဲ ကြည့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 347 · username
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.72
+        y: 0
+  - id: read-2
+    chapter: p. 348 · Total Order Broadcast
+    narration: ခေါင်းစဉ်အောက်က ကတိနှစ်ခုကို ခွဲဖတ်ပါ။ တစ်စက်က လက်ခံပေးပြီးတဲ့ စာကို ကျန်အလုပ်လုပ်နေတဲ့ စက်တွေလည်း ရမယ်။ စာနှစ်စောင်လုံး ရတဲ့စက်တွေမှာ ရှေ့နောက်အစဉ် တူရမယ်။ အပိုင်းတစ်ခုချင်းစီရဲ့ အစဉ်နဲ့ အားလုံးအတွက် အစဉ်ကို ခွဲပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 348 · Total Order Broadcast
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0
+  - id: read-3
+    chapter: p. 349 · state machine replication
+    narration: ပုံတူစက်အားလုံး တန်ဖိုးတူနဲ့ စပြီး တူညီတဲ့ အမိန့်တွေကို တူညီတဲ့ အစဉ်နဲ့ လုပ်ကြည့်ပါ။ အမိန့်တစ်ခုစီရဲ့ ရလဒ် အမြဲတူရင် နောက်ဆုံးလည်း တူမယ်။ အောက်က lock ဥပမာမှာ စာရင်းထဲက နေရာအမှတ်ကို အရင်လူ ပြန်ရေးတာ တားဖို့ပါ သုံးထားတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 9 · p. 349 · state machine replication
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.72
+        y: 0.113
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: ပထမလူရဲ့ လျှောက်လွှာ ရောက်တယ်။ ဒီအဆင့်မှာ လက်ခံရရှိကြောင်းပဲ မှတ်တယ်။ အနိုင် မပေးသေးဘူး။ [[mark:next]] အတည်ပြုထားတဲ့ မှတ်တမ်းရဲ့ ပထမနေရာမှာ ဘယ်သူ့တောင်းဆိုချက် ဝင်မလဲ ညှိတယ်။ အစဉ် အတည်ဖြစ်ပြီးမှ ပထမလူကို နာမည်ပေးမယ်။ [[mark:last]] နောက်မှ ထပ်ဝင်လာတာကို အရင်နေရာမှာ ကြားထိုးခွင့် မရှိတော့ဘူး။ မိတ္တူတိုင်းမှာ အရင်ဦးသူ တူတယ်။
@@ -320,8 +366,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 347-349
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -361,8 +407,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: အဖြေ က က ဘာလို့ ကိုက်သလဲ ပြန်စစ်ရအောင်။ မှားနိုင်တယ်။ အမှတ်နဲ့ စီနိုင်ပေမဲ့ အစဉ် အတည်မဖြစ်သေးဘူး။ စက်အားလုံးက ကြိုစစ်ပြီးမှ ဆုံးဖြတ်မယ်ဆိုရင် တစ်လုံး မဖြေရုံနဲ့ ရပ်မယ်။ [[mark:notes]] Total order broadcast မှာ တစ်နေရာ ထုတ်ပေးပြီးတဲ့စာကို နောက်ဆုံးမှာ လည်ပတ်နေတဲ့ ကျန်သူတွေလည်း ရရမယ်။ ထုတ်ပေးတဲ့အစဉ်လည်း တူရမယ်။ တစ်ချိန်တည်း ရဖို့တော့ မလိုဘူး။ အစတူပြီး တူညီတဲ့အလုပ်ကို တူညီတဲ့အစဉ်နဲ့ လုပ်ရင် မိတ္တူတွေ တူလာမှာကို state machine replication လို့ ခေါ်တယ်။ မှတ်တမ်းနေရာကို ရေးခွင့်အမှတ်အဖြစ်ပါ သုံးနိုင်တယ်။ အပိုင်းတစ်ခုစီမှာပဲ အစဉ်ရှိရင် အပိုင်းကျော် အစဉ်အတွက် ထပ်ညှိရမယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 347-349
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: ရှေ့က ကိန်းဟာ လျှောက်လွှာမှာပါတဲ့ နံပါတ်၊ နောက်က အက္ခရာဟာ တောင်းတဲ့သူပါ။ စာရင်းထဲက ပထမနေရာ ယူတာနဲ့ အငယ်ဆုံး နံပါတ် ရှာတာကို ယှဉ်ကြည့်မယ်။ ဒီစာရင်းကို စက်အားလုံး ဘယ်လို သဘောတူခဲ့သလဲဆိုတာတော့ ဒီနေရာမှာ မတွက်သေးဘူး။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 347-349
         url: https://dataintensive.net/
@@ -372,27 +425,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: ရှေ့က ကိန်းဟာ လျှောက်လွှာမှာပါတဲ့ နံပါတ်၊ နောက်က အက္ခရာဟာ တောင်းတဲ့သူပါ။ စာရင်းထဲက ပထမနေရာ ယူတာနဲ့ အငယ်ဆုံး နံပါတ် ရှာတာကို ယှဉ်ကြည့်မယ်။ ဒီစာရင်းကို စက်အားလုံး ဘယ်လို သဘောတူခဲ့သလဲဆိုတာတော့ ဒီနေရာမှာ မတွက်သေးဘူး။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 347-349
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -481,15 +513,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အစက မေးခွန်းကို နောက်တစ်ခါ ကြုံရင် ဒီလိုစဉ်းစားပါ။ စီလို့ရတာနဲ့ အစဉ်အတည်ဖြစ်တာ ခွဲပါ။
@@ -497,10 +520,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 347-349
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

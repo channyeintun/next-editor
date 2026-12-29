@@ -252,11 +252,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 351
-      - 355
+      - 273
+      - 278
 build:
   voiceProfile: pocket-alba-v1
   seed: 73071
@@ -316,6 +316,94 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 251 · Serializability
+    narration: အောက်ဆုံးခေါင်းစဉ်မှာ ပြဿနာတွေကို ပြန်စုထားတယ်။ အခန်းစာရင်းကို အရင်ဖတ်ပြီးမှ ရေးတဲ့ ဥပမာကို ယူပါ။ တူညီတဲ့ အစဉ်နဲ့ တစ်ယောက်ပြီးမှ တစ်ယောက်လုပ်ကြည့်ရင် နှစ်ယောက်စလုံး အလွတ်တွေ့ဖို့ ဖြစ်နိုင်မလား။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 251 · Serializability
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 1
+  - id: read-2
+    chapter: p. 252 · Actual Serial Execution
+    narration: အလယ်မှာ နည်းသုံးခုကို ရေးထားတယ်။ ပထမက တကယ် တစ်ခုချင်းလုပ်တာ၊ ဒုတိယက သော့ယူတာ၊ တတိယက တိုက်မတိုက် နောက်မှ စစ်တာပါ။ အဖြေက တစ်ခုချင်းလုပ်သလို တူရမယ်ဆိုတာ သုံးနည်းလုံးရဲ့ ပန်းတိုင်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 252 · Actual Serial Execution
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0.884
+  - id: read-3
+    chapter: p. 253 · airline ticket
+    narration: လေယာဉ်လက်မှတ် ဥပမာမှာ ခရီးစဉ် ရွေးတာကနေ ငွေချေတာအထိ စာရင်းလုပ်ထားတယ်။ လူက ခုံရွေးနေတာကိုပါ ထည့်စောင့်ရင် အချိန်ဘယ်လောက်ကြာမလဲ မသိတော့ဘူး။ အပေါ်က အလုပ်တိုတိုနဲ့ မှတ်ဉာဏ်ထဲ ဆံ့ဖို့ဆိုတဲ့ အချက်နှစ်ခုဆီ ပြန်ကြည့်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 253 · airline ticket
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.72
+        y: 0.791
+  - id: read-4
+    chapter: p. 254 · Figure 7-9
+    narration: ပုံအပေါ်ခြမ်းမှာ Bob နားလို့ရမရ လူရေအရင်မေး၊ အဖြေနှစ်ရမှ ပြန်ပြင်လို့ ကွန်ရက်နှစ်ခါ ဖြတ်ရတယ်။ အောက်ခြမ်းမှာ stored procedure ထဲကို ရေတွက်တာနဲ့ ပြင်တာ ထည့်လိုက်တော့ ကြားက အဖြေကို အက်ပ်ဆီ ပြန်သယ်စရာ မလိုတော့ဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 254 · Figure 7-9
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 2.35
+        y: 0.687
+  - id: read-5
+    chapter: p. 255 · VoltDB
+    narration: စာမျက်နှာအလယ်က VoltDB ဥပမာမှာ စက်တိုင်းက တူညီတဲ့ လုပ်ထုံးကို ထပ်ပြေးတယ်။ လက်ရှိအချိန်ကို စက်တိုင်း ကိုယ့်ဘာသာယူရင် ဘာလို့ အဖြေကွဲနိုင်သလဲ။ မိတ္တူတူချင်ရင် အချိန်ကိုပါ တူအောင် ပေးရမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 255 · VoltDB
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.72
+        y: 0.593
+  - id: read-6
+    chapter: p. 256 · Summary of serial execution
+    narration: အောက်ပိုင်း အချက်လေးချက်ကို စစ်ပါ။ တစ်ပိုင်းစီက ကိုယ့်အလုပ် ကိုယ်ပြီးနိုင်ရင် တွက်စက်အရေအတွက် တိုးလို့ရတယ်။ အပိုင်းကျော်ရတဲ့ အလုပ်များလာရင် အားလုံး တစ်လှမ်းစီ ညှိပေးရလို့ စက်ထပ်ပေါင်းရုံနဲ့ မရတော့ဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 7 · p. 256 · Summary of serial execution
+        url: https://dataintensive.net/
+    actions:
+      - id: book-6
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1.68
+        y: 0.767
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: အက်ပ်နဲ့ ဒေတာဘေ့စ်ကြား အပြန်အလှန် မေးပြီးမှ နောက်တစ်ဆင့် လုပ်ရင် စောင့်ချိန် အားလုံးက တန်းစီသူတိုင်းအပေါ် သက်ရောက်တယ်။ [[mark:next]] လိုအပ်တာ အရင်စု၊ တွက်နည်းကို ဒေတာဘေ့စ်မှာ stored procedure အဖြစ် ထည့်ထားမယ်။ လိုတဲ့ဒေတာ မှတ်ဉာဏ်ထဲမှာ ရှိပြီးသားဆို အလုပ်တစ်ခု နှစ်မီလီစက္ကန့်နဲ့ ပြီးနိုင်တယ်။ [[mark:last]] အပြင်ကို ခေါ်စရာ မလိုတော့ရင် ဒီနမူနာမှာ ခြောက်နဲ့ ပြီးတယ်။ တစ်ခုချင်း လုပ်လို့ တပြိုင်နက် ပြင်တာကို ညှိရတဲ့စရိတ်လည်း သက်သာတယ်။
@@ -323,8 +411,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 251-256
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -364,8 +452,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ဒီတော့ အဖြေ ခ ပါ။ တစ်ခုလုံးပြီးမှ နောက်တစ်ခု စခွင့်ရှိလို့ ကိုးဆယ့်ခြောက်မှ ပြီးမယ်။ Serial execution နည်းက တစ်ခုချင်း တကယ်လုပ်တယ်။ Serializable ဆိုတာက အစဉ်တစ်ခုအတိုင်း လုပ်သလို ရလဒ်ထွက်ရင် လုံလောက်တယ်။ [[mark:notes]] တစ်ချိန်တည်းမှာ အလုပ်တစ်ခုပဲ လုပ်တဲ့စက်ကို မြန်စေဖို့ အလုပ်တိုဖို့ လိုတယ်။ ဆိုင်တစ်ဆိုင်စီကို အပိုင်းတစ်ခုစီ ခွဲပေးရင် သီးသန့် လုပ်နိုင်တယ်။ ဆိုင်ချင်း လွှဲပြောင်းရင် ပြန်ညှိရတယ်။ လုပ်ထုံးကို မိတ္တူစက်တွေမှာပါ ပြန်သုံးမယ်ဆိုရင် တူညီတဲ့အဖြေရအောင် နာရီတန်ဖိုးကိုပါ တူအောင်ပို့ပါ။ ဒီကုဒ်ကို စမ်းသပ်ဖို့နဲ့ ထုတ်သုံးဖို့ ခက်နိုင်သလို အလုပ်တစ်ခု နှေးတာနဲ့ အားလုံးထိတယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 251-256
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: သုံးယောက်စလုံး အစကတည်းက တန်းစီနေပြီလို့ ယူမယ်။ ကောင်တာတစ်ခုတည်းဆိုတော့ အရင်လူ ပြီးချိန်ဟာ နောက်လူ စချိန်ပါ။ အချိန်ကို စုပေါင်းသွားပြီး တစ်ယောက်ပြီးတိုင်း နာရီဘယ်လောက် ရောက်ပြီလဲ မှတ်ထားတယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 251-256
         url: https://dataintensive.net/
@@ -375,27 +470,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: သုံးယောက်စလုံး အစကတည်းက တန်းစီနေပြီလို့ ယူမယ်။ ကောင်တာတစ်ခုတည်းဆိုတော့ အရင်လူ ပြီးချိန်ဟာ နောက်လူ စချိန်ပါ။ အချိန်ကို စုပေါင်းသွားပြီး တစ်ယောက်ပြီးတိုင်း နာရီဘယ်လောက် ရောက်ပြီလဲ မှတ်ထားတယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 251-256
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -482,15 +556,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: သင်ပုန်းပေါ်က အဆင့်တွေကို တစ်ခေါက် ပြန်လိုက်ကြည့်ပါ။ အစဉ်လိုက်လုပ်ချင်ရင် စောင့်ရမယ့်အလုပ်ကို တန်းစီရာက ဖယ်ပါ။
@@ -498,10 +563,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 251-256
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

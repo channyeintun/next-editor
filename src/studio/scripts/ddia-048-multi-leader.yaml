@@ -249,11 +249,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 236
-      - 240
+      - 190
+      - 194
 build:
   voiceProfile: pocket-alba-v1
   seed: 73048
@@ -315,6 +315,80 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 168 · Multi-datacenter operation
+    narration: အောက်ပိုင်းက ဒေသနှစ်ခုအကြောင်းကို ဖတ်ပါ။ ခေါင်းဆောင်တစ်လုံးတည်းဆို ဝေးတဲ့ဒေသက ပြင်ချင်တိုင်း အဲဒီစက်ဆီ ရောက်ရမယ်။ ဒေသတိုင်းမှာ ခေါင်းဆောင်ရှိရင် နီးရာမှာ လက်ခံပြီးမှ တခြားဒေသတွေဆီ ဘာတွေ ပြန်ပို့ရမလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 168 · Multi-datacenter operation
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 0.772
+  - id: read-2
+    chapter: p. 169 · Figure 5-6
+    narration: ဘယ်ညာ အစက်ပြတ်ဘောင်ထဲမှာ ခေါင်းဆောင်ကနေ နောက်လိုက်ဆီ သွားတဲ့ မြားတိုတွေကို ကြည့်ပါ။ အလယ်မှာ ကြက်ခြေခတ်နေတဲ့ မြားရှည်တွေက တခြားဒေသဆီ သွားတယ်။ ခေါင်းဆောင်မရောက်မီ ဘာကြောင့် ပဋိပက္ခ ဖြေရှင်းတဲ့ အကွက်တစ်ခုစီ ခံထားရတာလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 169 · Figure 5-6
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 2.35
+        y: 0.035
+  - id: read-3
+    chapter: p. 170 · Clients with offline operation
+    narration: အလယ်က ပြက္ခဒိန်ဥပမာမှာ ဖုန်းတစ်လုံးကို သီးခြားဒေသတစ်ခုလို ယူကြည့်ပါ။ လိုင်းမရှိလည်း ချိန်းဆိုချိန် ပြောင်းလို့ရတယ်။ ကွန်ပျူတာမှာလည်း အဲဒီချိန်းဆိုမှုကို တစ်မျိုးပြောင်းထားရင် ဖုန်းလိုင်းပြန်ရချိန် ဘယ်ဘက်ကို ယူမလဲ ဆုံးဖြတ်ရမယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 170 · Clients with offline operation
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0.415
+  - id: read-4
+    chapter: p. 171 · Figure 5-7
+    narration: အောက်ကပုံမှာ မူလခေါင်းစဉ် အေကို တစ်ယောက်က ဘီ၊ တစ်ယောက်က စီ ပြောင်းတယ်။ နှစ်ယောက်လုံးဆီ အောင်မြင်ကြောင်း အရင်ပြန်ရောက်တယ်။ အလယ်က မြားနှစ်စင်း တစ်ဖက်စီ ရောက်တဲ့အခါမှ မူလ အေကို ရှာလို့ မရတော့တာ သတိပြုပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 171 · Figure 5-7
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 2.35
+        y: 0.876
+  - id: read-5
+    chapter: p. 172 · Conflict avoidance
+    narration: အလယ်က ဥပမာမှာ လူတစ်ယောက်ရဲ့ ပြင်ချက်အားလုံးကို သူ့အတွက် သတ်မှတ်ထားတဲ့ ဒေသဆီပဲ ပို့မယ်။ ဒီနည်းနဲ့ မှတ်တမ်းတစ်ခုအတွက် ရေးသူဘက်မှာ ခေါင်းဆောင်တစ်လုံးပဲ ကျန်တယ်။ ဒေသပျက်လို့ နေရာပြောင်းတဲ့အချိန် ဘာကြောင့် သတိထားရမလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 5 · p. 172 · Conflict avoidance
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.68
+        y: 0.361
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: ရန်ကုန်မှာ ခေါင်းဆောင်စက်ရှိလို့ မန္တလေးက အဖြေကို မစောင့်ဘဲ ခုနစ်ကို ရောင်းတယ်။ အဲဒီဂိတ်အတွင်းမှာလည်း နောက်လိုက်စက်တွေ ထားနိုင်တယ်။ [[mark:next]] မန္တလေးမှာလည်း ကိုယ်ပိုင်ခေါင်းဆောင် ရှိတယ်။ ရှစ်ကို သူပဲရောင်းရင် တစ်ဂိတ်နဲ့ တစ်ဂိတ် လိုင်းပြတ်နေလည်း အလုပ်ဆက်လုပ်နိုင်တယ်။ [[mark:last]] လိုင်းပြန်ရရင် ကိုယ်လုပ်ထားတာကို တခြားခေါင်းဆောင်ဆီ ပို့ပြီး တစ်ဖက်က အပြောင်းအလဲကို ကိုယ်က နောက်လိုက်လို ပြန်လက်ခံမယ်။
@@ -322,8 +396,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 168-172
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -363,8 +437,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ရွေးစရာထဲက အဖြေ ခ ကို ကြည့်ပါ။ ခုနစ်ကို ဘယ်ဂိတ်ပဲ အတည်ပြုလို့ရမလဲ ကြိုခွဲထားပါ။ ခုံတိုင်းကို နှစ်ဖက်လုံး ရောင်းပြီးမှ ညှိရင် အတည်ပြုပြီးသား ခရီးသည်နှစ်ယောက်ထဲက တစ်ယောက်ကို နေရာမပေးနိုင်တော့ဘူး။ [[mark:notes]] ခေါင်းဆောင်အများကြီးထားတဲ့နည်းက အဝေးကစက်ကို မစောင့်ရလို့ မြန်တယ်။ လိုင်းမမိချိန်တည်းက ပြင်ထားတဲ့ ဖုန်းပြက္ခဒိန်တွေ၊ စာတစ်ပုဒ်ကို အတူရေးတဲ့ စက်တွေမှာလည်း ဒီသဘောပါ။ တစ်စက်စီ အလိုအလျောက် အမှတ်စဉ် ထုတ်ရင် အမှတ်ချင်း ထပ်နိုင်တယ်။ ဂိတ်အလိုက် ခွဲပေးလည်း ရောင်းခွင့်ကို တစ်ဖက်ဆီ လွှဲချိန်မှာ အရင်ဂိတ်က ဆက်မရောင်းတော့ကြောင်း သေချာမှ အသစ်ကို ခွင့်ပြုပါ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 168-172
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: ဂိတ်တစ်ခုစီရဲ့ ရောင်းခွင့်ကို ခုံအမှတ်အစုနဲ့ ရေးပြထားတယ်။ နှစ်ဖက်လုံးမှာပါတဲ့ ခုံကိုရှာပြီး တစ်ဖက်ဖက်မှာပါတဲ့ ခုံအားလုံးကိုလည်း ထပ်မရေအောင် ပေါင်းမယ်။ ဒီမှာ ရောင်းခွင့်ခွဲပြီးတဲ့ အခြေအနေပဲ စစ်တယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 168-172
         url: https://dataintensive.net/
@@ -374,27 +455,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: ဂိတ်တစ်ခုစီရဲ့ ရောင်းခွင့်ကို ခုံအမှတ်အစုနဲ့ ရေးပြထားတယ်။ နှစ်ဖက်လုံးမှာပါတဲ့ ခုံကိုရှာပြီး တစ်ဖက်ဖက်မှာပါတဲ့ ခုံအားလုံးကိုလည်း ထပ်မရေအောင် ပေါင်းမယ်။ ဒီမှာ ရောင်းခွင့်ခွဲပြီးတဲ့ အခြေအနေပဲ စစ်တယ်။ [[mark:select]] ဒီတန်ဖိုးအတိုင်းဆို ဘယ်လိုအဖြေ ထွက်မလဲ။ [[mark:run]] တွက်ထားတာနဲ့ တူမတူ စစ်ကြည့်ရအောင်။ [[mark:baseline]] ဒီအဖြေကို မှတ်ထားပါ။ တစ်နေရာ ပြင်ပြီး နှိုင်းယှဉ်ကြည့်မယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 168-172
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -491,15 +551,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အဆင့်သုံးခုကို ပြန်ကြည့်ရင်း ဒီအချက်ကို မှတ်ထားပါ။ စက်အများက လက်ခံမယ်ဆို တူတဲ့အရာကို ဘယ်သူပြင်ခွင့်ရှိလဲ အရင်ခွဲပါ။
@@ -507,10 +558,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 168-172
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

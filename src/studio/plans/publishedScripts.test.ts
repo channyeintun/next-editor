@@ -47,6 +47,14 @@ describe("parsePublishedScriptIndex", () => {
     );
   });
 
+  it("rejects malformed or ambiguous local PDF pins", () => {
+    for (const pin of [{ localPdf: "book.pdf" }, { localPdf: ID, pdf: ID }]) {
+      expect(() =>
+        parsePublishedScriptIndex(indexText(JSON.stringify({ lesson: entry(pin) }))),
+      ).toThrow(/invalid local PDF id/);
+    }
+  });
+
   it("refuses an entry without the facts the studio shows", () => {
     expect(() =>
       parsePublishedScriptIndex(indexText(JSON.stringify({ a: entry({ runtimeMode: "x" }) }))),
@@ -71,11 +79,15 @@ describe("parsePublishedScriptIndex", () => {
   });
 
   it("reads back what it encodes", () => {
-    const index = parsePublishedScriptIndex(
-      indexText(JSON.stringify({ b: entry(), a: entry({ title: "A" }) })),
-    );
+    const lessons = {
+      b: entry({ pdf: ID }),
+      a: entry({ title: "A", localPdf: "a".repeat(64) }),
+      c: entry(),
+    };
+    const index = parsePublishedScriptIndex(indexText(JSON.stringify(lessons)));
+    expect(index.lessons).toEqual(lessons);
     const text = encodePublishedScriptIndex(index);
-    expect(Object.keys(JSON.parse(text).lessons)).toEqual(["a", "b"]);
+    expect(Object.keys(JSON.parse(text).lessons)).toEqual(["a", "b", "c"]);
     expect(parsePublishedScriptIndex(JSON.parse(text))).toEqual(index);
   });
 });

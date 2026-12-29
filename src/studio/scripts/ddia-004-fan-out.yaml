@@ -249,11 +249,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 16
-      - 20
+      - 32
+      - 35
 build:
   voiceProfile: pocket-alba-v1
   seed: 73004
@@ -313,6 +313,80 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 10 · Scalability
+    narration: စာမျက်နှာအောက်နားမှာ လက်ရှိဝန်ကို ကောင်းကောင်း ခံနိုင်နေတာနဲ့ စထားတယ်။ ဝန်နှစ်ဆတိုးတယ်လို့ ပြောလိုက်ရင် ဘယ်အလုပ်က နှစ်ဆတိုးတာလဲ။ ဒီတစ်ချက် မသိသေးရင် ဘယ်စက်ကို တိုးရမလဲ မဆုံးဖြတ်နိုင်သေးဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 1 · p. 10 · Scalability
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.72
+        y: 1
+  - id: read-2
+    chapter: p. 11 · Describing Load
+    narration: ဒီမှာပါတဲ့ Twitter ကိန်းတွေက ၂၀၁၂ ခုနှစ်က ဥပမာပါ။ တစ်စက္ကန့်ကို ပျမ်းမျှ စာအသစ် လေးထောင်ခြောက်ရာ ဝင်ပေမဲ့ timeline ဖတ်တာ သုံးသိန်းရှိတယ်။ ဒါဆို ဖတ်တိုင်း စုပေးမလား၊ ရေးကတည်းက ကြိုစုပေးမလား။
+    sources:
+      - title: DDIA · 2017 · Ch. 1 · p. 11 · Describing Load
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0
+  - id: read-3
+    chapter: p. 12 · Figure 1-2
+    narration: အပေါ်ပုံက follows ဇယားမှာ ညာဘက်က နံပါတ် ဆယ့်နှစ်ကို လိုက်ကြည့်ပါ။ အဲဒီနံပါတ်နဲ့ ကိုက်တဲ့သူရဲ့ စာတွေကို tweets ဇယားမှာ ရှာမယ်။ ကိုယ်စောင့်ကြည့်သူ များလာရင် ဖတ်တဲ့အခါတိုင်း ဘာအလုပ်တွေ ထပ်လုပ်ရမလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 1 · p. 12 · Figure 1-2
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 2.35
+        y: 0.169
+  - id: read-4
+    chapter: p. 12 · Figure 1-3
+    narration: အောက်ပုံမှာ စာတစ်စောင်ကို ဖတ်မယ့်သူတွေရဲ့ စာရင်းတွေထဲ ကြိုခွဲထည့်လိုက်တယ်။ တစ်စောင်ကို ပျမ်းမျှ ခုနစ်ဆယ့်ငါးယောက်ဆီ ပို့ရရင် လေးထောင်ခြောက်ရာနဲ့ မြှောက်ကြည့်ပါ။ ပုံအလယ်က တစ်စက္ကန့် သုံးသိန်းလေးသောင်းငါးထောင် ဘယ်လိုရလာလဲ တွေ့ပြီ။
+    sources:
+      - title: DDIA · 2017 · Ch. 1 · p. 12 · Figure 1-3
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 2.35
+        y: 0.6
+  - id: read-5
+    chapter: p. 13 · hybrid
+    narration: နာမည်ကြီးသူတစ်ယောက်ကို လူသန်းသုံးဆယ် စောင့်ဖတ်နေတယ်ဆိုရင် ပျမ်းမျှနဲ့ တွက်လို့ မရတော့ဘူး။ လူများစုအတွက် ကြိုခွဲပို့ပြီး ဒီလိုလူမျိုးရဲ့ စာကိုတော့ ဖတ်ချိန်မှာမှ သီးခြားဆွဲယူပြီး ပေါင်းတဲ့နည်းကို စာရေးသူက ဖော်ပြထားတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 1 · p. 13 · hybrid
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.72
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: ဆိုင်ရဲ့စာကို တစ်ခါပဲ သိမ်းထားပြီး ဝယ်သူဖွင့်မှ သူလိုက်ကြည့်တဲ့ ဆိုင်အားလုံးရဲ့ စာတွေကို ရက်စွဲနဲ့ ရောစီလို့ရတယ်။ မကြည့်တဲ့လူအတွက် အလကား ကူးစရာမလိုဘူး။ [[mark:next]] ဖတ်တဲ့အကြိမ် အလွန်များရင် ကြိုစုထားတဲ့ စာပုံးက မြန်တယ်။ အခုကျတော့ စာနှစ်စောင်အတွက် စာပုံးထဲ ထပ်ရေးရတာ နှစ်သိန်းနဲ့နှစ်ဆယ် ဖြစ်သွားတယ်။ [[mark:last]] ဆိုင်ငယ်က စာကိုသာ ကြိုပို့မယ်။ ပရိသတ်များတဲ့ ဆိုင်ရဲ့စာကို ဖတ်ချိန်မှ ပေါင်းမယ်။ အဖတ်နဲ့ အရေးကြား ကုန်ကျစရိတ် ခွဲခံလိုက်တာပါ။
@@ -320,8 +394,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 10-13
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -361,8 +435,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: အဖြေ ခ က ဘာလို့ ကိုက်သလဲ ပြန်စစ်ရအောင်။ တင်တာ တစ်ကြိမ်စီပေမဲ့ ပထမတစ်စောင်ကို အခါနှစ်ဆယ်၊ နောက်တစ်စောင်ကို အခါနှစ်သိန်း ကူးပေးရတယ်။ တစ်ခုကနေ ဘယ်နှနေရာ ဆက်ပြန့်မလဲ ဆိုတာ fan out ပါ။ [[mark:notes]] စာအုပ်ထဲက တွစ်တာဥပမာမှာလည်း ပျမ်းမျှအစား ပရိသတ် အနည်းအများ ဘယ်လိုဖြန့်နေသလဲ၊ ဘယ်သူတွေ ပိုရေးသလဲဆိုတာ အရေးကြီးတယ်။ ဝန်တိုးလာရင် စက်အင်အားကို ထိန်းထားပြီး တုံ့ပြန်ချိန် ဘယ်လောက်ကျသွားလဲ တိုင်းနိုင်တယ်။ ဒါမှမဟုတ် သတ်မှတ်ချိန်မကျော်စေဖို့ အင်အားဘယ်လောက် တိုးရမလဲ ပြန်မေးလို့ရတယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 10-13
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: စာရင်းထဲက ကိန်းတစ်ခုစီဟာ ဆိုင်တစ်ဆိုင်ရဲ့ ပရိသတ်ဦးရေပါ။ စည်းအောက်မှာ ရှိသူနဲ့ စည်းပေါ်တည့်တည့် ကျသူကိုသာ ပေါင်းတယ်။ လူတစ်ယောက် တစ်ကြိမ်စီ ကူးရတယ်လို့ ယူထားတယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 10-13
         url: https://dataintensive.net/
@@ -372,27 +453,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: စာရင်းထဲက ကိန်းတစ်ခုစီဟာ ဆိုင်တစ်ဆိုင်ရဲ့ ပရိသတ်ဦးရေပါ။ စည်းအောက်မှာ ရှိသူနဲ့ စည်းပေါ်တည့်တည့် ကျသူကိုသာ ပေါင်းတယ်။ လူတစ်ယောက် တစ်ကြိမ်စီ ကူးရတယ်လို့ ယူထားတယ်။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 10-13
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -479,15 +539,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အစက မေးခွန်းကို နောက်တစ်ခါ ကြုံရင် ဒီလိုစဉ်းစားပါ။ ဝန်ကို ဖော်ပြတဲ့ ကိန်းဟာ တကယ်ထပ်လုပ်ရတဲ့ အလုပ်ကို ဖော်ပြနိုင်ရမယ်။
@@ -495,10 +546,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 10-13
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

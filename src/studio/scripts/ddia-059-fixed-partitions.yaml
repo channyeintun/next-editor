@@ -250,11 +250,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 291
-      - 295
+      - 231
+      - 233
 build:
   voiceProfile: pocket-alba-v1
   seed: 73059
@@ -316,6 +316,52 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 209 · Rebalancing Partitions
+    narration: ခေါင်းစဉ်အောက်က ပထမသုံးချက်က ဘာကြောင့် ရွှေ့ရသလဲ ဆိုတာပါ။ နောက်သုံးချက်က ရွှေ့ပြီးတာနဲ့ ရွှေ့နေစဉ် ဘာတွေ ထိန်းရမလဲဆိုတာပါ။ အလုပ်မျှဖို့၊ ဆက်ဖတ်ရေးနိုင်ဖို့နဲ့ မလိုဘဲ ဒေတာမရွှေ့ဖို့ သုံးချက်စလုံး စစ်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 6 · p. 209 · Rebalancing Partitions
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 0.626
+  - id: read-2
+    chapter: p. 210 · Fixed number of partitions
+    narration: အပေါ်ပိုင်းက တစ်သိန်းနှစ်သောင်းသုံးထောင့်လေးရာ့ငါးဆယ့်ခြောက်ကို စက်ဆယ်လုံးနဲ့ စရင် အကြွင်းခြောက်ရတယ်။ ဆယ့်တစ်လုံးဆို သုံး၊ ဆယ့်နှစ်လုံးဆို သုည ဖြစ်သွားတယ်။ အောက်က နည်းမှာ အပိုင်းတစ်ထောင် အရင်ခွဲပြီး စက်တစ်လုံးကို အပိုင်းတစ်ရာစီ ပေးထားတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 6 · p. 210 · Fixed number of partitions
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0.912
+  - id: read-3
+    chapter: p. 211 · Figure 6-6
+    narration: ပုံမှာ မျဉ်းပြတ်တွေကို ခဏချန်ပြီး မြားအထူ လေးစင်းပဲ လိုက်ပါ။ အပိုင်း လေး၊ ကိုး၊ ဆယ့်လေး၊ ဆယ့်ကိုးက အသစ်ဝင်လာတဲ့ စက်ဆီ ရွှေ့တယ်။ နှစ်ဆယ်ပိုင်းထဲက လေးပိုင်းပဲ ရွှေ့ပြီး စက်ငါးလုံးစလုံး လေးပိုင်းစီ ရလာတယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 6 · p. 211 · Figure 6-6
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 2.35
+        y: 0.059
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: အစကတည်းက စက်အရေအတွက်ထက် ပိုများတဲ့ အပိုင်း ဆယ့်နှစ်ခု သတ်မှတ်မယ်။ သုံးစက်ဆို တစ်စက် လေးပိုင်းစီ တာဝန်ယူတယ်။ [[mark:next]] စက်အသစ်ဆီ စက်ဟောင်းတစ်လုံးစီက တစ်ပိုင်းစီ ပေးမယ်။ အခု လေးစက်လုံးမှာ သုံးပိုင်းစီ ရှိလာတယ်။ [[mark:last]] ဆယ့်နှစ်ပိုင်းထဲက သုံးပိုင်းပဲ ရွှေ့ရတယ်။ မှတ်တမ်းတစ်ခုချင်း ဘယ်အပိုင်းမှာ ကျလဲဆိုတာ မပြောင်းဘူး။ ပိုင်တဲ့စက်စာရင်းပဲ ပြောင်းတယ်။
@@ -323,8 +369,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 209-211
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -364,8 +410,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ဒီတော့ အဖြေ ခ ပါ။ အကြွင်းနှစ်ကနေ တစ် ဖြစ်သွားတယ်။ အသစ်ဝင်လာတဲ့ စက်ဆီ ရွှေ့စရာမလိုတဲ့ မှတ်တမ်းတောင် စက်ဟောင်းအချင်းချင်း ပြန်ရွှေ့ရမယ်။ [[mark:notes]] အလုပ်ပမာဏ တိုးလာတာ၊ disk မဆံ့တာ၊ စက်ပျက်တာတွေကြောင့် ဝန်ပြန်ခွဲရတယ်။ ကူးနေချိန် မူလနေရာကနေ ဆက်ဖတ်ရေးနိုင်ရမယ်။ ပြောင်းလဲမှု အကုန်အမီ လိုက်ပြီးမှ နေရာသစ်ကို လွှဲပါ။ စွမ်းရည်ကြီးတဲ့စက်ကို ပိုပေးနိုင်တယ်။ အပိုင်းငယ်လွန်းရင် စီမံရတာများမယ်။ အပိုင်းနည်းလွန်းရင် တစ်ပိုင်းချင်း ကြီးလာလို့ ကူးချိန်နဲ့ ပျက်ပြီးပြန်ထူချိန် ကြာမယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 209-211
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: ကိန်းသုညကနေ ဆယ့်တစ်အထိ တစ်ခုစီအတွက် မူလစက်ရေနဲ့ စားတဲ့အကြွင်း၊ အသစ်နဲ့ စားတဲ့အကြွင်း ယှဉ်ကြည့်မယ်။ မတူတာက ရွှေ့ရမယ့်အရာပါ။ တစ်ခုချင်း အရွယ်တူတယ်လို့ယူပြီး အရေအတွက်နဲ့ပဲ ပြောင်းရွှေ့ခကို ခန့်မှန်းမယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 209-211
         url: https://dataintensive.net/
@@ -375,27 +428,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: ကိန်းသုညကနေ ဆယ့်တစ်အထိ တစ်ခုစီအတွက် မူလစက်ရေနဲ့ စားတဲ့အကြွင်း၊ အသစ်နဲ့ စားတဲ့အကြွင်း ယှဉ်ကြည့်မယ်။ မတူတာက ရွှေ့ရမယ့်အရာပါ။ တစ်ခုချင်း အရွယ်တူတယ်လို့ယူပြီး အရေအတွက်နဲ့ပဲ ပြောင်းရွှေ့ခကို ခန့်မှန်းမယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 209-211
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -492,15 +524,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: သင်ပုန်းပေါ်က အဆင့်တွေကို တစ်ခေါက် ပြန်လိုက်ကြည့်ပါ။ မှတ်တမ်းပိုင်တဲ့ အပိုင်းကို ထိန်းပြီး အပိုင်းပိုင်တဲ့ စက်ကို ပြောင်းပါ။
@@ -508,10 +531,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 209-211
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

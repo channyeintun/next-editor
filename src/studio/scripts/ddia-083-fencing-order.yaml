@@ -251,11 +251,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 411
-      - 415
+      - 324
+      - 326
 build:
   voiceProfile: pocket-alba-v1
   seed: 73083
@@ -317,6 +317,52 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 302 · Figure 8-4
+    narration: ဒီတစ်ခါ ပုံအောက်ဆုံး Storage လိုင်းကနေ အပေါ်ကို ပြန်လိုက်ပါ။ ဒုတိယလူ ရေးပြီး အောင်မြင်ကြောင်း ပြန်ရတယ်။ နောက်ဆုံးမှာ ပထမလူ ပို့တဲ့ မြားကို ဘယ်အချက်နဲ့ ပယ်ရမလဲဆိုတာ ပုံထဲမှာ မပါသေးဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 302 · Figure 8-4
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 2.35
+        y: 0.684
+  - id: read-2
+    chapter: p. 303 · Figure 8-5
+    narration: အခု မြားတွေပေါ်မှာ အမှတ်တွဲပါလာပြီ။ သုံးဆယ့်လေးကို လက်ခံပြီးတဲ့ နောက်မှ သုံးဆယ့်သုံး ရောက်လာလို့ Storage က ပယ်တယ်။ အရင်ပုံနဲ့ ကွာတာက ပို့သူရဲ့နာရီထက် လက်ခံသူ မှတ်ထားတဲ့ အမှတ်ပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 303 · Figure 8-5
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 2.35
+        y: 0.173
+  - id: read-3
+    chapter: p. 304 · Byzantine Faults
+    narration: ခေါင်းစဉ်အောက်က ပထမစာပိုဒ်မှာ အဟောင်းဖြစ်မှန်း မသိဘဲ ဆက်ရေးတဲ့စက်ကို ပြန်ညွှန်းထားတယ်။ သူက အမှတ်မှန်ကိုပဲ ပို့လို့ စစ်ရလွယ်တယ်။ စည်းမျဉ်းကို တမင်မလိုက်တဲ့စက် ဖြစ်လာရင် အမှတ်တိုးတဲ့နည်းတစ်ခုတည်း မလုံလောက်တော့ဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 304 · Byzantine Faults
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0.038
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: အေ ရေးခွင့်ရတော့ ခုနစ် ထုတ်ပေးတယ်။ ရေးချက်တိုင်းမှာ ဒီအမှတ်ပါရမယ်။ စာပို့ပြီး ကြာနေတုန်း ရေးခွင့် ကုန်သွားပြီ။ [[mark:next]] ဘီက ခွင့်သစ်ရပြီး ရှစ်နဲ့ ရေးတယ်။ သိမ်းတဲ့စက်က ဖိုင်ပြင်တာနဲ့ အမှတ်မှတ်တာကို အတူလုပ်ပြီး စက်ပိတ်လည်း မမေ့စေရဘူး။ [[mark:last]] အေရဲ့စာ ရောက်လာတော့ ခုနစ်က ရှစ်ထက်ငယ်လို့ ပယ်တယ်။ အေ့စက် နာရီမှန်မမှန် မေးစရာ မလိုတော့ဘူး။
@@ -324,8 +370,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 302-304
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -365,8 +411,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ဒီတော့ အဖြေ က ပါ။ လက်ခံသူက ပယ်ရမယ်။ ခွင့်အသစ် ပေးတိုင်း အမြဲကြီးလာတဲ့ အမှတ်ကို fencing token လို့ ခေါ်တယ်။ ဖိုင်သိမ်းပေးသူက အရင် လက်ခံထားတဲ့ အကြီးဆုံးအမှတ်ထက် ငယ်တာကို လက်မခံတော့ဘူး။ [[mark:notes]] ကျပန်း ထုတ်ထားတဲ့ မထပ်တဲ့အမှတ်နဲ့ မလုံလောက်ဘူး။ ဘယ်ခွင့်က ပိုသစ်သလဲ သိဖို့ အစဉ်ရှိရမယ်။ ZooKeeper မှာ အစဉ်တိုးတဲ့ အပြောင်းအလဲအမှတ်ကို သုံးနိုင်တယ်။ တူညီတဲ့ သက်တမ်းအတွင်း ထပ်ရေးခွင့် ရှိရင် အမှတ်တူတာကို လက်ခံနိုင်ပေမဲ့ အလုပ်ထပ်တာကို သီးခြား စစ်ရမယ်။ ဒီနည်းက ခွင့်သစ်နဲ့ ရေးချက်ကို တွေ့ပြီးမှ ခွင့်ဟောင်းကို တားပေးတာပါ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 302-304
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: ပိုင်ရှင် ဘယ်သူလဲဆိုတာထက် သူပို့လာတဲ့ ရေးခွင့်အမှတ်ကို လိုက်ကြည့်မယ်။ စာတစ်စောင် ရောက်တိုင်း အရင် လက်ခံဖူးတဲ့ အကြီးဆုံးနဲ့ အရင်စစ်တယ်။ နောက်စာအတွက် မှတ်ထားမယ့် အမှတ်ကိုလည်း ကြီးတဲ့ဘက်ပဲ ယူတယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 302-304
         url: https://dataintensive.net/
@@ -376,27 +429,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: ပိုင်ရှင် ဘယ်သူလဲဆိုတာထက် သူပို့လာတဲ့ ရေးခွင့်အမှတ်ကို လိုက်ကြည့်မယ်။ စာတစ်စောင် ရောက်တိုင်း အရင် လက်ခံဖူးတဲ့ အကြီးဆုံးနဲ့ အရင်စစ်တယ်။ နောက်စာအတွက် မှတ်ထားမယ့် အမှတ်ကိုလည်း ကြီးတဲ့ဘက်ပဲ ယူတယ်။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 302-304
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -493,15 +525,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: သင်ပုန်းပေါ်က အဆင့်တွေကို တစ်ခေါက် ပြန်လိုက်ကြည့်ပါ။ ပိုင်ရှင်ပြောင်းတိုင်း အမှတ်တိုး၊ ဖိုင်လက်ခံရာမှာ အမှတ်ဟောင်းကို ပယ်ပါ။
@@ -509,10 +532,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 302-304
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

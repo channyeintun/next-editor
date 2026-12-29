@@ -253,11 +253,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 601
-      - 605
+      - 486
+      - 490
 build:
   voiceProfile: pocket-alba-v1
   seed: 73121
@@ -317,6 +317,80 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 464 · operator
+    narration: အောက်က operator က အဝင်စီးကြောင်းကို ဖတ်ပြီး အဖြေကို တခြားနေရာမှာ ထပ်ရေးတယ်။ အဆုံးမရှိသေးတဲ့ အဝင်အပေါ်မှာ အစဉ်လိုက်စီပြီးမှ ထုတ်ဖို့ မဖြစ်နိုင်ဘူး။ ဘယ်အချက်တွေ မှတ်ထားရင် နောက်စာရောက်တာနဲ့ ဆုံးဖြတ်နိုင်မလဲ စဉ်းစားပါ။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 464 · operator
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.72
+        y: 0.925
+  - id: read-2
+    chapter: p. 465 · Complex event processing
+    narration: အောက်ဆုံးမှာ ပုံမှန်ဒေတာဘေ့စ်မေးခွန်းနဲ့ ပြောင်းပြန်စဉ်းစားထားတယ်။ အမြဲစောင့်ကြည့်မယ့် စည်းကမ်းကို သိမ်းထားပြီး ဝင်လာတဲ့ ဖြစ်ရပ်တွေကို တိုက်စစ်တယ်။ စက်ရုံက အချက်ပြပုံစံတစ်ခု ပြည့်သွားမှ ဖြစ်ရပ်အသစ် ထုတ်နိုင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 465 · Complex event processing
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0.848
+  - id: read-3
+    chapter: p. 466 · Stream analytics
+    narration: အလယ်က ငါးမိနစ်အတွင်း ပျမ်းမျှအမေးနှုန်းနဲ့ တုံ့ပြန်ချိန်ရဲ့ ကိုးဆယ့်ကိုးရာခိုင်နှုန်းအဆင့်ကို ခွဲကြည့်ပါ။ အောက်က HyperLogLog လို နည်းက မတူတဲ့အရေအတွက်ကို နေရာသက်သာအောင် ခန့်မှန်းတာပါ။ ဆက်တိုက်တွက်တာတိုင်း အနီးစပ်ဆုံးပဲ ရတာ မဟုတ်ဘူး။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 466 · Stream analytics
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.68
+        y: 0
+  - id: read-4
+    chapter: p. 467 · Search on streams
+    narration: အောက်က အိမ်ခြံမြေဥပမာမှာ လူက ဘယ်လိုအိမ် လိုချင်သလဲ အရင်သိမ်းထားတယ်။ ကြော်ငြာသစ် တစ်စောင်ဝင်မှ ကိုက်မယ့်သူ ရှာပေးတယ်။ မေးခွန်းများလာရင် ကြော်ငြာနဲ့ အကုန်လိုက်တိုက်မယ့်အစား မေးခွန်းတွေကိုယ်တိုင် အညွှန်းဆောက်ထားနိုင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 467 · Search on streams
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.68
+        y: 0.807
+  - id: read-5
+    chapter: p. 468 · Message passing and RPC
+    narration: ထိပ်က actor တွေဟာ တစ်ယောက်နဲ့တစ်ယောက် မေးပြီး ပြန်ဖြေတဲ့ စက်ဝိုင်းပုံ ဆက်သွယ်နိုင်တယ်။ အောက်က စီးကြောင်းမှာတော့ ဘယ်အဖြေက ဘယ်အဝင်တွေကို မှီသလဲ ထင်ရှားအောင် ဆက်တယ်။ စာပို့လို့ရရုံနဲ့ ပျက်သွားရင် အဟောင်းပြန်ဖတ်လို့ရပြီလို့ မယူဆပါနဲ့။
+    sources:
+      - title: DDIA · 2017 · Ch. 11 · p. 468 · Message passing and RPC
+        url: https://dataintensive.net/
+    actions:
+      - id: book-5
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.68
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: အဝါလင်းရင် တစ်လို့ မှတ်တယ်။ ဘာဖြစ်ရင် အချက်ပေးမလဲဆိုတဲ့ မေးခွန်းက အမြဲရှိနေပြီး စာအသစ်တိုင်းကို မေးခွန်းနဲ့ တိုက်ကြည့်တယ်။ [[mark:next]] အစိမ်းလင်းရင် ဆက်တိုက်အရေအတွက်ကို သုည ပြန်ချတယ်။ တစ်မိနစ်အတွင်း စုစုပေါင်း အဝါဘယ်နှခါလဲဆိုတဲ့ စာရင်းကတော့ မလျှော့ဘူး။ [[mark:last]] ဒုတိယအဝါ ရောက်တော့ ဆက်တိုက်က တစ်ခါပဲ။ စုစုပေါင်းက နှစ်ခါပါ။ အချက်ပေးဖြစ်ရပ် ထုတ်တာနဲ့ ပျမ်းမျှတွေ အကြိမ်နှုန်းတွေ ရေတွက်တာ ရည်ရွယ်ချက် ကွာတယ်။
@@ -324,8 +398,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 464-468
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -365,8 +439,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: အဖြေ က က ဘာလို့ ကိုက်သလဲ ပြန်စစ်ရအောင်။ ကြားမှာ အစိမ်းလင်းလို့ ဆက်တိုက် မဖြစ်ဘူး။ ဖြစ်ရပ်တွေရဲ့ ပုံစံကို လိုက်ရှာတဲ့ complex event processing မှာ လာပြီးသားတွေထဲက ဘာကို မှတ်ထားမလဲ အရေးကြီးပါတယ်။ [[mark:notes]] သတင်းသစ်တစ်ပုဒ်ဝင်တိုင်း စာရင်းသွင်းထားတဲ့ ရှာဖွေချက်တွေထဲ ဘယ်သူ့ကို အကြောင်းကြားမလဲ ရွေးနိုင်တယ်။ အမြန်ပြန်ဖတ်ဖို့ ကြိုတွက်ထားတဲ့ ဇယားဆိုရင် ပိုဟောင်းတဲ့အချက်ပါ လိုနိုင်တယ်။ မတူတဲ့လူရေကို နေရာသက်သာအောင် ခန့်မှန်းတွက်နိုင်ပေမယ့် စီးဆင်းလာသလို တွက်တိုင်း အဖြေက ခန့်မှန်းချက် ဖြစ်စရာမလိုပါဘူး။ တစ်ဖက်ကို တိုက်ရိုက် မေးပြီး အဖြေစောင့်တဲ့ RPC ထက် ဖြစ်ရပ်မှတ်တမ်းတစ်ခုကို အဖွဲ့အများက သီးခြားပြန်ဖတ်နိုင်တာ ကွာပါတယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 464-468
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: စက်တစ်လုံးရဲ့ မီးရောင်တွေကို အစဉ်အတိုင်း အက္ခရာတစ်လုံးစီ ရေးထားတယ်။ အဝါလင်းတိုင်း ဆက်တိုက်အရေအတွက် တိုးပြီး နှစ်ကြိမ်တိတိ ပြည့်တဲ့အခါမှ သတိပေးမယ်။ ဒီတော့ ဆက်တိုက်လင်းနေသမျှ အကြိမ်တိုင်း သတိမပေးတော့ဘူး။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 464-468
         url: https://dataintensive.net/
@@ -376,27 +457,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: စက်တစ်လုံးရဲ့ မီးရောင်တွေကို အစဉ်အတိုင်း အက္ခရာတစ်လုံးစီ ရေးထားတယ်။ အဝါလင်းတိုင်း ဆက်တိုက်အရေအတွက် တိုးပြီး နှစ်ကြိမ်တိတိ ပြည့်တဲ့အခါမှ သတိပေးမယ်။ ဒီတော့ ဆက်တိုက်လင်းနေသမျှ အကြိမ်တိုင်း သတိမပေးတော့ဘူး။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 464-468
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -483,15 +543,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အစက မေးခွန်းကို နောက်တစ်ခါ ကြုံရင် ဒီလိုစဉ်းစားပါ။ စုစုပေါင်းကို ရေချင်တာလား၊ အစဉ်တစ်ခုကို ရှာချင်တာလား အရင်ခွဲပါ။
@@ -499,10 +550,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 464-468
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

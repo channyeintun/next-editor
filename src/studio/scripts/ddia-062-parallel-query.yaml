@@ -250,11 +250,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 306
-      - 310
+      - 238
+      - 240
 build:
   voiceProfile: pocket-alba-v1
   seed: 73062
@@ -316,6 +316,52 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 216 · Parallel Query Execution
+    narration: ဒီခေါင်းစဉ်အောက်က ဒေတာသိုလှောင်ရုံရဲ့ အမေးတစ်ခုထဲမှာ ဇယားတွဲတာ၊ စစ်ထုတ်တာ၊ အုပ်စုခွဲတာ၊ ပေါင်းတာ ပါတယ်။ အဆင့်တွေ ခွဲလိုက်ရင် ဒေသအလိုက် ကိုယ့်အပိုင်းကိုယ် ပြိုင်ဖတ်နိုင်တယ်။ ဘယ်အဆင့်မှာ တစ်ဖက်ရဲ့ အဖြေကို ပြန်စောင့်ရမလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 6 · p. 216 · Parallel Query Execution
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 0.623
+  - id: read-2
+    chapter: p. 217 · Hybrid approaches
+    narration: အလယ်မှာ သော့ချက်တစ်စိတ်နဲ့ အပိုင်းခွဲပြီး ကျန်တစ်စိတ်နဲ့ စီတဲ့နည်းကို ပြန်ဖော်ပြတယ်။ အောက်က local နဲ့ global အညွှန်းနှစ်မျိုးကိုပါ တွဲဖတ်ပါ။ အမေးတစ်ခု ဖြေဖို့ အပိုင်းစုံက အဖြေတွေ ပြန်ပေါင်းရမလားဆိုတာ ခွဲထားပုံပေါ် မူတည်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 6 · p. 217 · Hybrid approaches
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0.751
+  - id: read-3
+    chapter: p. 218 · several partitions
+    narration: ကိုးကားစာရင်း မစခင် အပေါ်ဆုံး မေးခွန်းမှာ တစ်ပိုင်းအောင်မြင်ပြီး နောက်တစ်ပိုင်းကျမှ ပျက်ရင် ဘာလုပ်မလဲလို့ မေးတယ်။ ဖတ်ပြီး အဖြေပြန်ပေါင်းချိန်မှာတော့ ပျက်တဲ့အပိုင်းကို ပြန်မေးလို့ရနိုင်တယ်။ နှစ်နေရာ ပြင်ပြီး တစ်ခုတည်းပဲ ကျန်ခဲ့ရင် ဘယ်လိုညှိမလဲ။
+    sources:
+      - title: DDIA · 2017 · Ch. 6 · p. 218 · several partitions
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.72
+        y: 0
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: ဈေးကို ထောင်နဲ့ ပြောမယ်။ ပထမဂိတ်မှာ လေးသောင်းတန် တစ်စောင် ရောင်းလို့ ပေါင်းလဒ် လေးဆယ်၊ အရေအတွက် တစ် ရတယ်။ [[mark:next]] တစ်ချိန်တည်း ဒုတိယဂိတ်မှာ နှစ်သောင်းတန် သုံးစောင် ရောင်းလို့ ခြောက်ဆယ်နဲ့ သုံးရတယ်။ [[mark:last]] လေးဆယ်နဲ့ ခြောက်ဆယ် ပေါင်းတော့ တစ်ရာ၊ တစ်နဲ့ သုံးပေါင်းတော့ လေး။ စားလိုက်ရင် နှစ်သောင်းငါးထောင် ရတယ်။ ဂိတ်ပျမ်းမျှနှစ်ခုယူရင် သုံးသောင်းဖြစ်လို့ ပိုနေမယ်။
@@ -323,8 +369,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 216-218
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -364,8 +410,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: ဒီတော့ အဖြေ က ပါ။ တစ်စောင်ချင်း အလေးတူဖို့ ရောင်းရေနဲ့ ချိန်ရမယ်။ အပိုင်းတစ်ခုစီမှာ ရောင်းငွေနဲ့ ရောင်းရေ အရင်တွက်ပါ။ နောက်ဆုံးမှာ စုစုပေါင်းငွေကို စုစုပေါင်းအရေအတွက်နဲ့ စားပါ။ [[mark:notes]] သုံးသပ်မေးခွန်းကြီးကို အဆင့်တွေ ခွဲပြီး စက်အများမှာ ပြိုင်တွက်တာကို MPP လို့ ခေါ်တယ်။ ဖျက်ပြီးသား အမှာကို အရင်စစ်ထုတ်တာ၊ ဒေသလိုက် ရောင်းငွေပေါင်းတာကို တစ်နေရာစီမှာ လုပ်နိုင်တယ်။ ခရီးစဉ်အလိုက် ခွဲပေါင်းဖို့တော့ တူတဲ့အမှတ်တွေကို စုပို့ရနိုင်တယ်။ တခြားဇယားနဲ့ တွဲဖတ်ရင်လည်း ဘာတွေ ရွှေ့ရမလဲ စဉ်းစားပါ။ ပေါင်းလဒ်နဲ့ အရေအတွက်ပဲ ပို့ရင် လက်မှတ်တစ်စောင်ချင်း ကူးရတာထက် သက်သာတယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 216-218
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: တစ်ဂိတ်စီရဲ့ ဈေးတွေကို စာရင်းတစ်ခုစီ ထည့်ပြီး ပေါင်းလဒ်နဲ့ အရေအတွက်ကို ဂိတ်အစဉ်တူတူ ထုတ်ထားတယ်။ တစ်နေရာတည်းမှာ တွက်ထားပေမဲ့ ဂိတ်တစ်ခုက တခြားဂိတ်ရဲ့ အဝင်ကို သုံးဖို့ မလိုဘူး။ နောက်ဆုံးနှစ်ကြောင်းမှာ ဘာနဲ့ ဘာကို အရင်စားလဲ ယှဉ်ကြည့်ပါ။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 216-218
         url: https://dataintensive.net/
@@ -375,27 +428,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: တစ်ဂိတ်စီရဲ့ ဈေးတွေကို စာရင်းတစ်ခုစီ ထည့်ပြီး ပေါင်းလဒ်နဲ့ အရေအတွက်ကို ဂိတ်အစဉ်တူတူ ထုတ်ထားတယ်။ တစ်နေရာတည်းမှာ တွက်ထားပေမဲ့ ဂိတ်တစ်ခုက တခြားဂိတ်ရဲ့ အဝင်ကို သုံးဖို့ မလိုဘူး။ နောက်ဆုံးနှစ်ကြောင်းမှာ ဘာနဲ့ ဘာကို အရင်စားလဲ ယှဉ်ကြည့်ပါ။ [[mark:select]] ပထမအကြိမ်မှာ ဘာထွက်မယ်လို့ ထင်သလဲ။ [[mark:run]] အခု Run နှိပ်ပြီး အဖြေကို ကြည့်မယ်။ [[mark:baseline]] ဒီရလဒ်ကို မူလအဖြေအဖြစ် ချရေးထားပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 216-218
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -492,15 +524,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: သင်ပုန်းပေါ်က အဆင့်တွေကို တစ်ခေါက် ပြန်လိုက်ကြည့်ပါ။ ခွဲတွက်မယ်ဆို နောက်ဆုံး ပြန်ပေါင်းလို့ရတဲ့ တန်ဖိုးကို ပို့ပါ။
@@ -508,10 +531,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 216-218
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:

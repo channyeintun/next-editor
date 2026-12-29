@@ -248,11 +248,11 @@ lesson:
       strokeColor: "#2f9e44"
       stroke: double-underline
   pdf:
-    asset: ddia-workbook.pdf
-    sha256: 51648cc2c19f83d588165bd8d3eb78357459930121ff0007e0910e485f7bfa85
+    local: Designing-data-intensive-applications.pdf
+    sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 376
-      - 380
+      - 303
+      - 306
 build:
   voiceProfile: pocket-alba-v1
   seed: 73076
@@ -312,6 +312,66 @@ scenes:
         target:
           x: 0.49
           y: 0.82
+  - id: read-1
+    chapter: p. 281 · Timeouts and Unbounded Delays
+    narration: အောက်ဆုံးစာပိုဒ်မှာ နှေးနေတဲ့စက်ကို မှားပြီး ဖယ်လိုက်ရင် အလုပ်တွေ ဘယ်ရောက်မလဲ လိုက်ကြည့်ပါ။ ကျန်စက်တွေဆီ ဝန်ထပ်ရောက်တော့ သူတို့ပါ အဖြေနောက်ကျပြီး တစ်လုံးပြီးတစ်လုံး မှားဖယ်မိနိုင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 281 · Timeouts and Unbounded Delays
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-choice
+        type: slide.close
+        at:
+          scene: start
+      - id: book-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.68
+        y: 0.771
+  - id: read-2
+    chapter: p. 282 · Network congestion and queueing
+    narration: အပေါ်ဆုံး တွက်ချက်မှုမှာ လမ်းတစ်ဖက်ရဲ့ အများဆုံး ကြာချိန်ကို နှစ်ကြိမ်ယူပြီး အလုပ်ချိန် ထပ်ပေါင်းထားတယ်။ အောက်က အချက်တွေမှာ လမ်းဆုံမှာ စောင့်ရတာ၊ ရောက်ပြီးမှ တွက်ခွင့် စောင့်ရတာတွေ ပါလာလို့ အများဆုံးကို အတိအကျ သတ်မှတ်ဖို့ ခက်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 282 · Network congestion and queueing
+        url: https://dataintensive.net/
+    actions:
+      - id: book-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.68
+        y: 0.581
+  - id: read-3
+    chapter: p. 283 · Figure 8-2
+    narration: ပုံဘယ်ဘက်က အဝင်ပေါက် တစ်၊ နှစ်၊ လေးက ပို့တာတွေ ညာဘက်အထွက် သုံးမှာ ဆုံနေတယ်။ အလယ်က Output queues ထဲမှာ အရောင်စုံ တန်းစီနေတာကို ကြည့်ပါ။ ကြိုးမပျက်လည်း ဒီမှာ စောင့်ရလို့ နောက်ကျနိုင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 283 · Figure 8-2
+        url: https://dataintensive.net/
+    actions:
+      - id: book-3
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 2.35
+        y: 0.077
+  - id: read-4
+    chapter: p. 284 · Phi Accrual
+    narration: အပေါ်ပိုင်းက noisy neighbor နဲ့ အဖြေချိန် အတက်အကျကို ဆက်ဖတ်ပါ။ ကိုယ့်အလုပ် မတိုးဘဲ အတူသုံးသူ ဝန်များလို့လည်း နှေးနိုင်တယ်။ အမြဲတမ်း တစ်ကိန်းထားတာထက် လတ်တလောကြာချိန်တွေကို တိုင်းပြီး သံသယအဆင့် ချိန်နိုင်တယ်။
+    sources:
+      - title: DDIA · 2017 · Ch. 8 · p. 284 · Phi Accrual
+        url: https://dataintensive.net/
+    actions:
+      - id: book-4
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.72
+        y: 0.406
   - id: trace
     chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
     narration: အသွား ဆယ်၊ တွက်ချိန် ဆယ်၊ အပြန် ဆယ်ဆိုရင် သုံးဆယ်ပါ။ ဒီသုံးခုရဲ့ တကယ့်အများဆုံးကို သိမှ စုစုပေါင်း အများဆုံးကို ပြောနိုင်မယ်။ [[mark:next]] ကွန်ရက်ခလုတ်စက်မှာ စာတွေဆုံနေလို့ နှစ်ဆယ့်ငါး ထပ်စောင့်ရင် ငါးဆယ့်ငါး ဖြစ်သွားမယ်။ လက်ခံစက်ရဲ့ အလှည့်စောင့်စာရင်းမှာလည်း ကြာနိုင်တယ်။ [[mark:last]] နှေးတဲ့စက်ကို ပယ်လိုက်ရင် သူ့အလုပ်ကို ကျန်စက်တွေ ပိုယူရမယ်။ ကျန်စက်တွေပါ စောင့်ချိန်ကျော်ပြီး ဆက်တိုက် ပျက်သလို ဖြစ်နိုင်တယ်။
@@ -319,8 +379,8 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 281-284
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
-        type: slide.close
+      - id: close-notes
+        type: pdf.close
         at:
           scene: start
       - id: draw-1
@@ -360,8 +420,15 @@ scenes:
           - step-3-6
         drawMs: 2190
   - id: reason
-    chapter: လေ့ကျင့်ခန်းစာအုပ်နဲ့ အဖြေတိုက်မယ်
+    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
     narration: အဖြေ က က ဘာလို့ ကိုက်သလဲ ပြန်စစ်ရအောင်။ တန်းစီနေရတဲ့အချိန် မပါသေးဘူး။ သတ်မှတ်ချိန် ကျော်လို့ ရပ်စောင့်တာကို timeout လို့ခေါ်တယ်။ အဲဒါကို ပျက်ကြောင်း သက်သေအဖြစ် ယူရင် ဝန်များချိန်မှာ မှားနိုင်တယ်။ [[mark:notes]] အခြားသူနဲ့ တွဲသုံးရတဲ့ စက်ပေါ်မှာ တွက်ခွင့် အလှည့်ကျဖို့ စောင့်ရတယ်။ ပက်ကက် ပျောက်ရင် TCP က ပြန်ပို့ရသလို ဝန်ကျပ်ရင် ပို့နှုန်းပါ လျှော့တယ်။ ရှည်ရှည်စောင့်ရင် တကယ်ပျက်တာ သိဖို့နှေးမယ်။ စက်များများမှာ အချိန်ကြာကြာ တိုင်းပြီး နှေးတတ်တဲ့ အမြီးပိုင်းပါ ကြည့်ပါ။ Phi accrual နည်းက မကြာခင်က အချက်ပြချိန်တွေကြည့်ပြီး အခုလို နောက်ကျတာ ဘယ်လောက် ထူးခြားသလဲ ခန့်မှန်းပေးတယ်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 281-284
+        url: https://dataintensive.net/
+    actions: []
+  - id: experiment
+    chapter: Python နဲ့ စမ်းကြည့်မယ်
+    narration: စာရင်းထဲမှာ တကယ် ပြန်ဖြေခဲ့တဲ့ အကြိမ်တစ်ခုစီရဲ့ ကြာချိန်ကို မီလီစက္ကန့်နဲ့ ထည့်ထားတယ်။ သတ်မှတ်ချိန် ကျော်တဲ့အခါ တစ်ကြိမ်စီ ရေမယ်။ ပြန်ဖြေတဲ့စက်ကို မှားပြီး ပျက်ပြီထင်နိုင်တဲ့ အကြိမ်တွေကို ရှာချင်လို့ပါ။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 281-284
         url: https://dataintensive.net/
@@ -371,27 +438,6 @@ scenes:
         at:
           scene: start
         open: false
-      - id: worked
-        type: pdf.show
-        at:
-          scene: start
-        page: 2
-      - id: read
-        type: pdf.show
-        at:
-          mark: notes
-        page: 3
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: စာရင်းထဲမှာ တကယ် ပြန်ဖြေခဲ့တဲ့ အကြိမ်တစ်ခုစီရဲ့ ကြာချိန်ကို မီလီစက္ကန့်နဲ့ ထည့်ထားတယ်။ သတ်မှတ်ချိန် ကျော်တဲ့အခါ တစ်ကြိမ်စီ ရေမယ်။ ပြန်ဖြေတဲ့စက်ကို မှားပြီး ပျက်ပြီထင်နိုင်တဲ့ အကြိမ်တွေကို ရှာချင်လို့ပါ။ [[mark:select]] အခု ရွေးပြထားတဲ့ နေရာကို ကြည့်ပြီး ရလဒ်ကို ခန့်မှန်းကြည့်ပါ။ [[mark:run]] ပထမတစ်ကြိမ် စမ်းပြေးကြည့်မယ်။ [[mark:baseline]] ပထမအဖြေနဲ့ ကိုယ့်ခန့်မှန်းချက် ကိုက်သလား ကြည့်ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 281-284
-        url: https://dataintensive.net/
-    actions:
-      - id: close-notes
-        type: pdf.close
-        at:
-          scene: start
       - id: file
         type: workspace.openFile
         at:
@@ -478,15 +524,6 @@ scenes:
         target:
           x: 0.12
           y: 0.755
-      - id: hide-task
-        type: slide.close
-        at:
-          mark: solution
-      - id: answer
-        type: pdf.show
-        at:
-          mark: solution
-        page: 5
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: အစက မေးခွန်းကို နောက်တစ်ခါ ကြုံရင် ဒီလိုစဉ်းစားပါ။ သတ်မှတ်ချိန်ကို အမြန်သိချင်တဲ့စရိတ်နဲ့ မှားဖယ်မိတဲ့စရိတ် ချိန်ပြီးရွေးပါ။
@@ -494,10 +531,6 @@ scenes:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 281-284
         url: https://dataintensive.net/
     actions:
-      - id: hide-answer
-        type: pdf.close
-        at:
-          scene: start
       - id: show-takeaway
         type: slide.show
         at:
