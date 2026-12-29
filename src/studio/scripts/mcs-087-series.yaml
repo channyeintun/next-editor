@@ -38,10 +38,22 @@ lesson:
       contentType: html
       name: အဖြေတိုက်ကြည့်ပါ
       content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#291d48;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#d4b4ff">MCS &nbsp; / &nbsp; 087 &nbsp; &nbsp; <span style="color:#d6ddea">FORMAL POWER SERIES</span></div><div style="position:absolute;top:22%;width:100%;text-align:center;font-weight:700;color:#d4b4ff;font-size:2.16vw">အဖြေတိုက်ကြည့်ပါ</div><div data-fit class="math" style="position:absolute;left:8%;top:31%;width:84%;height:40%;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.8;text-wrap:balance;font-size:6.6vw;font-weight:400">aₙ + 1 = 2(aₙ₋₁ + 1)</div><div style="position:absolute;display:flex;gap:1vw;top:78%;left:45%;width:10%"><i style="height:.4vw;flex:1;background:#d4b4ff"></i><i style="height:.4vw;flex:1;background:#d4b4ff"></i></div></main>
+    - id: choose
+      contentType: html
+      name: ဘယ်အဖြေကို ရွေးမလဲ
+      content: |-
+        <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#291d48;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#d4b4ff">MCS &nbsp; / &nbsp; 087 &nbsp; &nbsp; <span style="color:#d6ddea">FORMAL POWER SERIES</span></div>
+         <div style="position:absolute;right:8%;top:9%;font-weight:700;color:#d4b4ff;font-size:1.93vw">တစ်ခုရွေးပြီး အကြောင်းပြပါ</div>
+         <div data-fit style="position:absolute;left:8%;width:84%;top:19%;height:38%;display:flex;align-items:center;font-size:3.04vw;font-weight:700;line-height:1.8;text-wrap:balance;overflow-wrap:anywhere">၁ ကနေစပြီး နှစ်ဆယူ၊ ၃ ပေါင်းမယ်။ အဖြေတိုင်းကို ဘယ်လောက် ထပ်ပေါင်းထားရင် နှစ်ဆစီ ကွက်တိ တိုးမလဲ။</div>
+         <div style="position:absolute;left:8%;width:84%;top:62%;height:21%;display:flex;gap:3vw"><div style="background:#ffffff0d;border:0.18vw solid #ffffff4d;border-radius:1vw;display:flex;align-items:center;gap:1.5vw;width:40.5vw;padding:0 1.8vw;font-weight:700;font-size:2.56vw"><b style="color:#ffc55d">က</b><span data-fit style="overflow-wrap:anywhere;line-height:1.8">၁</span></div><div style="background:#ffffff0d;border:0.18vw solid #ffffff4d;border-radius:1vw;display:flex;align-items:center;gap:1.5vw;width:40.5vw;padding:0 1.8vw;font-weight:700;font-size:2.56vw"><b style="color:#ffc55d">ခ</b><span data-fit style="overflow-wrap:anywhere;line-height:1.8">၃</span></div></div></main>
     - id: recall
       contentType: html
-      name: အစဉ်ကို အပိုင်းကိန်း ပြောင်းမယ်
-      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#291d48;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#d4b4ff">MCS &nbsp; / &nbsp; 087 &nbsp; &nbsp; <span style="color:#d6ddea">FORMAL POWER SERIES</span></div><div style="position:absolute;top:10%;right:8%;font:600 1.58vw Arial;letter-spacing:.04em;color:#d6ddea">Problem 15.14 &nbsp; · &nbsp; p. 653</div><div style="position:absolute;left:0;width:100%;text-align:center;top:29%;color:#ffc55d;font-weight:700;font-size:2.4vw">ပြန်စဉ်းစားကြည့်ပါ</div><div style="position:absolute;left:0;top:40%;height:23%;width:100%;display:flex;justify-content:center;align-items:center;font-size:7.7vw" class="math">aₙ = 2·2ⁿ − 1</div><div style="position:absolute;top:69%;height:.5vw;left:43%;width:14%;background:#ffc55d"></div><div style="position:absolute;bottom:8%;width:100%;text-align:center;color:#c6cfdf;font:1.43vw Arial">Mathematics for Computer Science · Lehman, Leighton &amp; Meyer · 2015 · p. 638 · CC BY-NC-SA 3.0</div></main>
+      name: အဖြေနဲ့ မှတ်နည်း
+      content: |-
+        <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#291d48;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#d4b4ff">MCS &nbsp; / &nbsp; 087 &nbsp; &nbsp; <span style="color:#d6ddea">FORMAL POWER SERIES</span></div><div style="position:absolute;top:10%;right:8%;font:600 1.58vw Arial;letter-spacing:.04em;color:#d6ddea">Problem 15.14 &nbsp; · &nbsp; p. 653</div>
+         <div style="position:absolute;top:20%;height:20%;left:8%;width:84%;display:flex;align-items:center;gap:2vw;color:#ffc55d;font-size:3.3vw;font-weight:bold"><b style="color:#d4b4ff">✓ ခ</b>၃</div>
+         <div style="position:absolute;left:8%;top:42%;height:8%;width:84%;font:3.65vw Georgia,serif;color:#e4ebf6;white-space:nowrap">aₙ = 2aₙ₋₁+c ⇒ aₙ+c = 2ⁿ(a₀+c)</div>
+         <div data-fit style="position:absolute;top:56%;left:8%;height:23%;width:84%;display:flex;align-items:center;padding-left:2.5vw;border-left:.52vw solid #d4b4ff;font-size:2.68vw;line-height:1.85;text-wrap:balance;font-weight:700;overflow-wrap:anywhere">နှစ်ဆယူပြီး ကိန်းသေတစ်ခု ပေါင်းနေရင် အစဉ်ကို အဲဒီကိန်း ထပ်ပေါင်းပါ။</div><div style="position:absolute;bottom:8%;width:100%;text-align:center;color:#c6cfdf;font:1.43vw Arial">Mathematics for Computer Science · Lehman, Leighton &amp; Meyer · 2015 · p. 638 · CC BY-NC-SA 3.0</div></main>
   whiteboardAssets:
     - id: step-0
       kind: text
@@ -342,7 +354,7 @@ scenes:
           y: 0.62
   - id: experiment
     chapter: Python နဲ့ စစ်ကြည့်မယ်
-    narration: ဒီမှာ စက္ကူပေါ်က တွက်ချက်မှုနဲ့ စက်က တွက်ပေးတဲ့အဖြေ တူမတူ စစ်ကြမယ်။ [[mark:focus]] အစကိန်းကို သုညမြောက်လို့ မှတ်ထားပါ။ သုံးဆင့်ရွှေ့ပြီးရင် တိုက်ရိုက်နည်းနဲ့ ၁၅ ပဲ ရမလား။ [[mark:execute]] အဖြေတွေကို တစ်ကြောင်းစီ ထုတ်ကြည့်မယ်။ [[mark:compare]] ဒီနှစ်ကြောင်းမှာ ထည့်တဲ့ကိန်းနဲ့ ထွက်တဲ့အဖြေကို ယှဉ်ပါ။
+    narration: ဒီမှာ စက္ကူပေါ်က တွက်ချက်မှုနဲ့ စက်က တွက်ပေးတဲ့အဖြေ တူမတူ စစ်ကြမယ်။ [[mark:focus]] အစကိန်းကို သုညမြောက်လို့ မှတ်ထားပါ။ သုံးဆင့်ရွှေ့ပြီးရင် တိုက်ရိုက်နည်းနဲ့ ၁၅ ပဲ ရမလား။ [[mark:execute]] အဖြေတွေကို တစ်ကြောင်းစီ ထုတ်ကြည့်မယ်။ [[mark:compare]] ၁ ကနေ ၃၊ ၇၊ ၁၅ လို့ တိုးတယ်။ တစ်လုံးစီကို ၁ ပေါင်းကြည့်ပါ။ ၂၊ ၄၊ ၈၊ ၁၆ ဆိုတော့ နှစ်ဆစီ ဖြစ်သွားပြီ။
     sources:
       - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 15.4   ·   p. 638
         url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
@@ -362,7 +374,7 @@ scenes:
           mark: focus
         target:
           file: main.py
-          text: cases = [0, 3]
+          text: a=2*a+1
       - id: run
         type: runtime.run
         at:
@@ -413,7 +425,7 @@ scenes:
           text: 7 => (255, 255)
   - id: exercise
     chapter: ကိုယ်တိုင် ဖြေကြည့်မယ်
-    narration: အစတန်ဖိုးကို ၂ ပြောင်းပြီး နှစ်ဆယူ တစ်ပေါင်းတဲ့ စည်းကမ်း ဆက်သုံးရင်ရော။ [[mark:attempt]] ကိုယ့်အဖြေနဲ့ ကိုယ့်အကြောင်းပြချက်ကို အခု ချရေးပါ။ တစ်ဆင့်ကနေ နောက်တစ်ဆင့်ကို ခုန်ကျော်ထားတာ ရှိမရှိ ပြန်စစ်ပါ။ [[mark:solution]] တစ်ပေါင်းထားတဲ့ အစဉ်အသစ်ကို ကြည့်ပါ။ ပထမကိန်း ၃ ဖြစ်ပြီး နောက်တစ်လုံးတိုင်း နှစ်ဆတိုးမယ်။ အန်ဆင့်ရောက်တော့ ၃ မြှောက် ၂ ရဲ့ အန်ထပ်ထဲက ၁ ပြန်နုတ်ပါ။
+    narration: အစတန်ဖိုးကို ၂ ပြောင်းပြီး နှစ်ဆယူ တစ်ပေါင်းတဲ့ စည်းကမ်း ဆက်သုံးရင်ရော။ [[mark:attempt]] ခဏရပ်ပြီး စမ်းကြည့်ပါဦး။ အစအသစ် ၂ ကနေ နောက်နှစ်လုံး ဆက်တွက်ပါ။ ရေးထားတဲ့ ကိန်းသုံးလုံးစလုံးကို ၁ စီပေါင်းကြည့်ရင်ရော။ [[mark:solution]] တစ်ပေါင်းထားတဲ့ အစဉ်အသစ်ကို ကြည့်ပါ။ ပထမကိန်း ၃ ဖြစ်ပြီး နောက်တစ်လုံးတိုင်း နှစ်ဆတိုးမယ်။ အန်ဆင့်ရောက်တော့ ၃ မြှောက် ၂ ရဲ့ အန်ထပ်ထဲက ၁ ပြန်နုတ်ပါ။
     sources:
       - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 15.4   ·   p. 638
         url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
@@ -444,32 +456,46 @@ scenes:
           x: 0.5
           y: 0.62
   - id: recap
-    narration: မူရင်းစာအုပ် စာမျက်နှာ ၆၅၃ မှာရှိတဲ့ အခန်း ၁၅ ရဲ့ ပုစ္ဆာနံပါတ် ၁၄ ကို ဆက်ဖြေကြည့်ပါ။ [[mark:result]] ဒီအချက်ကို အခြားနည်းနဲ့ပါ စစ်နိုင်မလား စဉ်းစားပါ။ [[mark:takeaway]] တစ်ခုချင်းနုတ်ရင် လိုချင်တဲ့ တိုက်ရိုက်အဖြေ ရတယ်။
+    narration: ၁ ကနေစပြီး နှစ်ဆယူ၊ ၃ ပေါင်းမယ်။ အဖြေတိုင်းကို ဘယ်လောက် ထပ်ပေါင်းထားရင် နှစ်ဆစီ ကွက်တိ တိုးမလဲ။ [[mark:result]] နှစ်ခုထဲက တစ်ခုကို ရွေးပြီးမှ ဆက်ကြည့်ရအောင်။ ဘာကြောင့်လဲဆိုတာလည်း ရေးထားပါဦး။ [[mark:clue]] မူလအစဉ်ရဲ့ ပထမသုံးလုံးကို ရေးပြီး ရွေးစရာနှစ်ခုလုံး စမ်းထည့်ကြည့်ပါ။ [[mark:answer]] ၃ စီ ပေါင်းရမှာပါ။ ၁၊ ၅၊ ၁၃ ကနေ ၄၊ ၈၊ ၁၆ ဖြစ်သွားတယ်။ ၁ ပေါင်းရင်တော့ ၂ ကနေ ၆ ကို ခုန်သွားလို့ နှစ်ဆစီ မဟုတ်တော့ဘူးနော်။ [[mark:takeaway]] နှစ်ဆယူပြီး ကိန်းသေတစ်ခု ပေါင်းနေရင် အစဉ်ကို အဲဒီကိန်း ထပ်ပေါင်းပါ။
     sources:
       - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 15.4   ·   p. 638
         url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
       - title: Mathematics for Computer Science · Problem 15.14 · p. 653
         url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
     actions:
-      - id: show-recall
+      - id: show-options
         type: slide.show
         at:
           scene: start
-        slideId: recall
+        slideId: choose
       - id: result
         type: slide.point
         at:
           mark: result
         target:
           x: 0.5
-          y: 0.4
+          y: 0.78
+      - id: show-recall
+        type: slide.show
+        at:
+          mark: answer
+        slideId: recall
+      - id: decision
+        type: slide.point
+        at:
+          mark: answer
+          offsetMs: 500
+        target:
+          x: 0.17
+          y: 0.386
       - id: takeaway
         type: slide.point
         at:
           mark: takeaway
         target:
-          x: 0.48
-          y: 0.62
+          x: 0.19
+          y: 0.804
+    chapter: ကိုယ်တိုင် ရွေးကြည့်မယ်
 checks:
   - type: timing.p95Ms
     max: 300

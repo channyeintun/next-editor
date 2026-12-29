@@ -37,10 +37,22 @@ lesson:
       contentType: html
       name: အဖြေတိုက်ကြည့်ပါ
       content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#122a4b;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#8adaff">MCS &nbsp; / &nbsp; 103 &nbsp; &nbsp; <span style="color:#d6ddea">TAIL-SUM FORMULA</span></div><div style="position:absolute;top:22%;width:100%;text-align:center;font-weight:700;color:#8adaff;font-size:2.16vw">အဖြေတိုက်ကြည့်ပါ</div><div data-fit class="math" style="position:absolute;left:8%;top:31%;width:84%;height:40%;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.8;text-wrap:balance;font-size:5.5vw;font-weight:400">1 + 4/5 + (4/5)² + … = 5</div><div style="position:absolute;display:flex;gap:1vw;top:78%;left:45%;width:10%"><i style="height:.4vw;flex:1;background:#8adaff"></i><i style="height:.4vw;flex:1;background:#8adaff"></i></div></main>
+    - id: choose
+      contentType: html
+      name: ဘယ်အဖြေကို ရွေးမလဲ
+      content: |-
+        <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#122a4b;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#8adaff">MCS &nbsp; / &nbsp; 103 &nbsp; &nbsp; <span style="color:#d6ddea">TAIL-SUM FORMULA</span></div>
+         <div style="position:absolute;right:8%;top:9%;font-weight:700;color:#8adaff;font-size:1.93vw">တစ်ခုရွေးပြီး အကြောင်းပြပါ</div>
+         <div data-fit style="position:absolute;left:8%;width:84%;top:19%;height:38%;display:flex;align-items:center;font-size:3.04vw;font-weight:700;line-height:1.8;text-wrap:balance;overflow-wrap:anywhere">ဆုတံဆိပ် ၂ ခုအထိ ရမယ်။ အနည်းဆုံး ၁ ခုရနိုင်ခြေ တစ်ဝက်၊ ၂ ခုရနိုင်ခြေ လေးပုံတစ်ပုံဆို ပျမ်းမျှ ဘယ်နှခုရလဲ။</div>
+         <div style="position:absolute;left:8%;width:84%;top:62%;height:21%;display:flex;gap:3vw"><div style="background:#ffffff0d;border:0.18vw solid #ffffff4d;border-radius:1vw;display:flex;align-items:center;gap:1.5vw;width:40.5vw;padding:0 1.8vw;font-weight:700;font-size:2.56vw"><b style="color:#ffcd65">က</b><span data-fit style="overflow-wrap:anywhere;line-height:1.8">၁ ခု</span></div><div style="background:#ffffff0d;border:0.18vw solid #ffffff4d;border-radius:1vw;display:flex;align-items:center;gap:1.5vw;width:40.5vw;padding:0 1.8vw;font-weight:700;font-size:2.56vw"><b style="color:#ffcd65">ခ</b><span data-fit style="overflow-wrap:anywhere;line-height:1.8">၃/၄ ခု</span></div></div></main>
     - id: recall
       contentType: html
-      name: အမြီးတွေ ပေါင်းရင် ဘာရသလဲ
-      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#122a4b;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#8adaff">MCS &nbsp; / &nbsp; 103 &nbsp; &nbsp; <span style="color:#d6ddea">TAIL-SUM FORMULA</span></div><div style="position:absolute;top:10%;right:8%;font:600 1.58vw Arial;letter-spacing:.04em;color:#d6ddea">Problem 18.10 &nbsp; · &nbsp; p. 777</div><div style="position:absolute;left:0;width:100%;text-align:center;top:29%;color:#ffcd65;font-weight:700;font-size:2.4vw">ပြန်စဉ်းစားကြည့်ပါ</div><div style="position:absolute;left:0;top:40%;height:23%;width:100%;display:flex;justify-content:center;align-items:center;font-size:5.5vw" class="math">E[T] = 1 + (1−p) + … = 1/p</div><div style="position:absolute;top:69%;height:.5vw;left:43%;width:14%;background:#ffcd65"></div><div style="position:absolute;bottom:8%;width:100%;text-align:center;color:#c6cfdf;font:1.43vw Arial">Mathematics for Computer Science · Lehman, Leighton &amp; Meyer · 2015 · pp. 764–765 · CC BY-NC-SA 3.0</div></main>
+      name: အဖြေနဲ့ မှတ်နည်း
+      content: |-
+        <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#122a4b;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#8adaff">MCS &nbsp; / &nbsp; 103 &nbsp; &nbsp; <span style="color:#d6ddea">TAIL-SUM FORMULA</span></div><div style="position:absolute;top:10%;right:8%;font:600 1.58vw Arial;letter-spacing:.04em;color:#d6ddea">Problem 18.10 &nbsp; · &nbsp; p. 777</div>
+         <div style="position:absolute;top:20%;height:20%;left:8%;width:84%;display:flex;align-items:center;gap:2vw;color:#ffcd65;font-size:3.3vw;font-weight:bold"><b style="color:#8adaff">✓ ခ</b>၃/၄ ခု</div>
+         <div style="position:absolute;left:8%;top:42%;height:8%;width:84%;font:3.65vw Georgia,serif;color:#e4ebf6;white-space:nowrap">X ∈ {0,1,…} → E[X] = Σₖ≥₁ P(X≥k)</div>
+         <div data-fit style="position:absolute;top:56%;left:8%;height:23%;width:84%;display:flex;align-items:center;padding-left:2.5vw;border-left:.52vw solid #8adaff;font-size:2.68vw;line-height:1.85;text-wrap:balance;font-weight:700;overflow-wrap:anywhere">သုညနဲ့အထက် ကိန်းပြည့်တွေမှာ ၁ ကစပြီး အလွှာမီနိုင်ခြေ ပေါင်းပါ။</div><div style="position:absolute;bottom:8%;width:100%;text-align:center;color:#c6cfdf;font:1.43vw Arial">Mathematics for Computer Science · Lehman, Leighton &amp; Meyer · 2015 · pp. 764–765 · CC BY-NC-SA 3.0</div></main>
   whiteboardAssets:
     - id: step-0
       kind: text
@@ -283,7 +295,7 @@ scenes:
           y: 0.62
   - id: experiment
     chapter: Python နဲ့ စစ်ကြည့်မယ်
-    narration: ပထမတစ်ခုကို လက်နဲ့တွက်ပါ။ ဒုတိယတစ်ခုမှာ ဘာပြောင်းသွားလဲ ကြည့်ပါ။ [[mark:focus]] မျက်နှာအရေအတွက် ပြောင်းရင် အလွှာအားလုံး ပေါင်းထားတာက အလယ်တန်ဖိုးနဲ့ ကိုက်မလား။ [[mark:execute]] အခု Run နှိပ်ပြီး ခန့်မှန်းချက်ကို တိုက်ကြည့်ရအောင်။ [[mark:compare]] အပေါ်က နှစ်ကြောင်းကို အရင်တိုက်ကြည့်ပါ။
+    narration: ပထမတစ်ခုကို လက်နဲ့တွက်ပါ။ ဒုတိယတစ်ခုမှာ ဘာပြောင်းသွားလဲ ကြည့်ပါ။ [[mark:focus]] မျက်နှာအရေအတွက် ပြောင်းရင် အလွှာအားလုံး ပေါင်းထားတာက အလယ်တန်ဖိုးနဲ့ ကိုက်မလား။ [[mark:execute]] အခု Run နှိပ်ပြီး ခန့်မှန်းချက်ကို တိုက်ကြည့်ရအောင်။ [[mark:compare]] မျက်နှာ ၄ ခုဆို လေးပုံလေးပုံကနေ တစ်ပုံစီ လျော့သွားတယ်။ ပေါင်းရင် လေးပုံဆယ်ပုံ၊ ၂ ခွဲဆိုတော့ ၁ နဲ့ ၄ ရဲ့ အလယ်တည့်တည့်ပါ။
     sources:
       - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 18.4   ·   p. 751
         url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
@@ -303,7 +315,7 @@ scenes:
           mark: focus
         target:
           file: main.py
-          text: cases = [2, 4]
+          text: Fraction(n-k+1,n)
       - id: run
         type: runtime.run
         at:
@@ -354,7 +366,7 @@ scenes:
           text: 6 => 7/2
   - id: exercise
     chapter: ကိုယ်တိုင် ဖြေကြည့်မယ်
-    narration: ဖြစ်နိုင်ခြေ ငါးပုံတစ်ပုံနဲ့ လွတ်လပ်စွာ ထပ်စမ်းရင် ပျမ်းမျှ ဘယ်နှကြိမ်ကြာမလဲ။ [[mark:attempt]] အဖြေမကြည့်ခင် ကိုယ့်နည်းနဲ့ တစ်ခါတွက်ကြည့်ပါ။ စာရွက်ပေါ်မှာ ကိုယ့်အဖြေ မှန်ကြောင်း သူငယ်ချင်းတစ်ယောက်ကို ရှင်းပြသလို ရေးကြည့်ပါ။ [[mark:solution]] ပထမအကြိမ်ကို မဖြစ်မနေ စမ်းရတယ်။ နောက်တစ်ကြိမ် လိုလာနိုင်ခြေက ရှေ့တစ်ကြိမ်ရဲ့ ငါးပုံလေးပုံ။ စုလိုက်ရင် ငါးကြိမ်ပါ။
+    narration: ဖြစ်နိုင်ခြေ ငါးပုံတစ်ပုံနဲ့ လွတ်လပ်စွာ ထပ်စမ်းရင် ပျမ်းမျှ ဘယ်နှကြိမ်ကြာမလဲ။ [[mark:attempt]] ခဏရပ်ပြီး စမ်းကြည့်ပါဦး။ ပထမအကြိမ်ကို လူတိုင်း စမ်းရတယ်။ ဒုတိယအကြိမ်နဲ့ တတိယအကြိမ်အထိ ဆက်စမ်းရနိုင်ခြေတွေကို ရေးကြည့်ပါ။ [[mark:solution]] ပထမအကြိမ်ကို မဖြစ်မနေ စမ်းရတယ်။ နောက်တစ်ကြိမ် လိုလာနိုင်ခြေက ရှေ့တစ်ကြိမ်ရဲ့ ငါးပုံလေးပုံ။ စုလိုက်ရင် ငါးကြိမ်ပါ။
     sources:
       - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 18.4   ·   p. 751
         url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
@@ -385,32 +397,46 @@ scenes:
           x: 0.5
           y: 0.62
   - id: recap
-    narration: မူရင်းစာအုပ် စာမျက်နှာ ၇၇၇ မှာရှိတဲ့ အခန်း ၁၈ ရဲ့ ပုစ္ဆာနံပါတ် ၁၀ ကို ဆက်ဖြေကြည့်ပါ။ [[mark:result]] ဘုတ်ပေါ်ကနေ ဒီအချက်အထိ ရောက်ဖို့ အရေးကြီးဆုံး ခြေလှမ်းတစ်လှမ်းကို ကိုယ့်စကားနဲ့ ပြောကြည့်ပါ။ [[mark:takeaway]] အောင်မြင်နိုင်ခြေ သုညထက်ကြီးရင် အဲဒီဂျီဩမေတြီပေါင်းလဒ်က ပီရဲ့ ပြောင်းပြန်ပါ။
+    narration: ဆုတံဆိပ် ၂ ခုအထိ ရမယ်။ အနည်းဆုံး ၁ ခုရနိုင်ခြေ တစ်ဝက်၊ ၂ ခုရနိုင်ခြေ လေးပုံတစ်ပုံဆို ပျမ်းမျှ ဘယ်နှခုရလဲ။ [[mark:result]] နှစ်ခုထဲက တစ်ခုကို ရွေးပြီးမှ ဆက်ကြည့်ရအောင်။ ဘာကြောင့်လဲဆိုတာလည်း ရေးထားပါဦး။ [[mark:clue]] နှစ်ခုရသူရဲ့ ပထမဆုကို အနည်းဆုံးတစ်ခု ဆိုတဲ့အထဲမှာ ရေပြီးပြီလား။ [[mark:answer]] လေးပုံသုံးပုံပါ။ ပထမဆုအတွက် တစ်ဝက်၊ ဒုတိယဆုအတွက် လေးပုံတစ်ပုံ ပေါင်းပါ။ ဒုတိယဆုရနိုင်ခြေကို နှစ်ဆယူရင် အဲဒီလူရဲ့ ပထမဆုကို ထပ်ရေမိမယ်။ [[mark:takeaway]] သုညနဲ့အထက် ကိန်းပြည့်တွေမှာ ၁ ကစပြီး အလွှာမီနိုင်ခြေ ပေါင်းပါ။
     sources:
       - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 18.4   ·   p. 751
         url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
       - title: Mathematics for Computer Science · Problem 18.10 · p. 777
         url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
     actions:
-      - id: show-recall
+      - id: show-options
         type: slide.show
         at:
           scene: start
-        slideId: recall
+        slideId: choose
       - id: result
         type: slide.point
         at:
           mark: result
         target:
           x: 0.5
-          y: 0.4
+          y: 0.78
+      - id: show-recall
+        type: slide.show
+        at:
+          mark: answer
+        slideId: recall
+      - id: decision
+        type: slide.point
+        at:
+          mark: answer
+          offsetMs: 500
+        target:
+          x: 0.17
+          y: 0.386
       - id: takeaway
         type: slide.point
         at:
           mark: takeaway
         target:
-          x: 0.48
-          y: 0.62
+          x: 0.19
+          y: 0.804
+    chapter: ကိုယ်တိုင် ရွေးကြည့်မယ်
 checks:
   - type: timing.p95Ms
     max: 300

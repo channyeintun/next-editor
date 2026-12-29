@@ -38,10 +38,22 @@ lesson:
       contentType: html
       name: အဖြေတိုက်ကြည့်ပါ
       content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#122a4b;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#8adaff">MCS &nbsp; / &nbsp; 116 &nbsp; &nbsp; <span style="color:#d6ddea">HITTING TIMES</span></div><div style="position:absolute;top:22%;width:100%;text-align:center;font-weight:700;color:#8adaff;font-size:2.16vw">အဖြေတိုက်ကြည့်ပါ</div><div data-fit class="math" style="position:absolute;left:8%;top:31%;width:84%;height:40%;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.8;text-wrap:balance;font-size:6.947368421052632vw;font-weight:400">h = 1 + h/2 ⇒ h = 2</div><div style="position:absolute;display:flex;gap:1vw;top:78%;left:45%;width:10%"><i style="height:.4vw;flex:1;background:#8adaff"></i><i style="height:.4vw;flex:1;background:#8adaff"></i></div></main>
+    - id: choose
+      contentType: html
+      name: ဘယ်အဖြေကို ရွေးမလဲ
+      content: |-
+        <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#122a4b;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#8adaff">MCS &nbsp; / &nbsp; 116 &nbsp; &nbsp; <span style="color:#d6ddea">HITTING TIMES</span></div>
+         <div style="position:absolute;right:8%;top:9%;font-weight:700;color:#8adaff;font-size:1.93vw">တစ်ခုရွေးပြီး အကြောင်းပြပါ</div>
+         <div data-fit style="position:absolute;left:8%;width:84%;top:19%;height:38%;display:flex;align-items:center;font-size:3.04vw;font-weight:700;line-height:1.8;text-wrap:balance;overflow-wrap:anywhere">အလယ်ကနေ အစွန်း ၃ ခုဆီ အခွင့်တူလှမ်းမယ်။ အစွန်းက အလယ်ပြန်တယ်။ အလယ်ကနေ လိုတဲ့အစွန်းထိ ပျမ်းမျှ ဘယ်နှလှမ်းလဲ။</div>
+         <div style="position:absolute;left:8%;width:84%;top:62%;height:21%;display:flex;gap:3vw"><div style="background:#ffffff0d;border:0.18vw solid #ffffff4d;border-radius:1vw;display:flex;align-items:center;gap:1.5vw;width:40.5vw;padding:0 1.8vw;font-weight:700;font-size:2.56vw"><b style="color:#ffcd65">က</b><span data-fit style="overflow-wrap:anywhere;line-height:1.8">၃ လှမ်း</span></div><div style="background:#ffffff0d;border:0.18vw solid #ffffff4d;border-radius:1vw;display:flex;align-items:center;gap:1.5vw;width:40.5vw;padding:0 1.8vw;font-weight:700;font-size:2.56vw"><b style="color:#ffcd65">ခ</b><span data-fit style="overflow-wrap:anywhere;line-height:1.8">၅ လှမ်း</span></div></div></main>
     - id: recall
       contentType: html
-      name: ပထမဆုံး ရောက်မယ့်အချိန်
-      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#122a4b;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#8adaff">MCS &nbsp; / &nbsp; 116 &nbsp; &nbsp; <span style="color:#d6ddea">HITTING TIMES</span></div><div style="position:absolute;top:10%;right:8%;font:600 1.58vw Arial;letter-spacing:.04em;color:#d6ddea">Problem 20.6 &nbsp; · &nbsp; p. 857</div><div style="position:absolute;left:0;width:100%;text-align:center;top:29%;color:#ffcd65;font-weight:700;font-size:2.4vw">ပြန်စဉ်းစားကြည့်ပါ</div><div style="position:absolute;left:0;top:40%;height:23%;width:100%;display:flex;justify-content:center;align-items:center;font-size:3.6666666666666665vw" class="math">h(v) = 1 + mean(h(neighbors)), v ≠ goal</div><div style="position:absolute;top:69%;height:.5vw;left:43%;width:14%;background:#ffcd65"></div><div style="position:absolute;bottom:8%;width:100%;text-align:center;color:#c6cfdf;font:1.43vw Arial">Mathematics for Computer Science · Lehman, Leighton &amp; Meyer · 2015 · pp. 849–851 · CC BY-NC-SA 3.0</div></main>
+      name: အဖြေနဲ့ မှတ်နည်း
+      content: |-
+        <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#122a4b;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#8adaff">MCS &nbsp; / &nbsp; 116 &nbsp; &nbsp; <span style="color:#d6ddea">HITTING TIMES</span></div><div style="position:absolute;top:10%;right:8%;font:600 1.58vw Arial;letter-spacing:.04em;color:#d6ddea">Problem 20.6 &nbsp; · &nbsp; p. 857</div>
+         <div style="position:absolute;top:20%;height:20%;left:8%;width:84%;display:flex;align-items:center;gap:2vw;color:#ffcd65;font-size:3.3vw;font-weight:bold"><b style="color:#8adaff">✓ ခ</b>၅ လှမ်း</div>
+         <div style="position:absolute;left:8%;top:42%;height:8%;width:84%;font:3.63vw Georgia,serif;color:#e4ebf6;white-space:nowrap">Off goal → h(v) = 1 + avg h(neighbors)</div>
+         <div data-fit style="position:absolute;top:56%;left:8%;height:23%;width:84%;display:flex;align-items:center;padding-left:2.5vw;border-left:.52vw solid #8adaff;font-size:2.68vw;line-height:1.85;text-wrap:balance;font-weight:700;overflow-wrap:anywhere">အခွင့်တူရွေးရင် ပန်းတိုင်မှာ သုည၊ ကျန်မှာ ဘေးမှတ်ပျမ်းမျှကို ၁ ပေါင်း။</div><div style="position:absolute;bottom:8%;width:100%;text-align:center;color:#c6cfdf;font:1.43vw Arial">Mathematics for Computer Science · Lehman, Leighton &amp; Meyer · 2015 · pp. 849–851 · CC BY-NC-SA 3.0</div></main>
   whiteboardAssets:
     - id: step-0
       kind: text
@@ -319,7 +331,7 @@ scenes:
           y: 0.62
   - id: experiment
     chapter: Python နဲ့ စစ်ကြည့်မယ်
-    narration: အဖြေမကြည့်ခင် ဂဏန်းတွေကို ကိုယ်တိုင် အစားထိုးကြည့်ရအောင်။ [[mark:focus]] အများဆုံး နှစ်လှမ်းစီ အခွင့်အရေး တိုးပေးရင် ဖြတ်ထားတဲ့ ပျမ်းမျှက ၄ နား ကပ်လာမလား။ [[mark:execute]] တွက်ထားတာနဲ့ တိုက်ကြည့်ဖို့ Run နှိပ်မယ်။ [[mark:compare]] ဒုတိယရလဒ်ကို စာရွက်ပေါ်မှာ မှတ်ထားပါ။
+    narration: အဖြေမကြည့်ခင် ဂဏန်းတွေကို ကိုယ်တိုင် အစားထိုးကြည့်ရအောင်။ [[mark:focus]] အများဆုံး နှစ်လှမ်းစီ အခွင့်အရေး တိုးပေးရင် ဖြတ်ထားတဲ့ ပျမ်းမျှက ၄ နား ကပ်လာမလား။ [[mark:execute]] တွက်ထားတာနဲ့ တိုက်ကြည့်ဖို့ Run နှိပ်မယ်။ [[mark:compare]] ပထမအကြိမ် ၂၊ နောက်တစ်ကြိမ် ၃၊ ပြီးတော့ ၃ ခွဲ။ ၄ ပြည့်ဖို့ လိုတဲ့ ပမာဏက တစ်ဝက်စီ ကျန်တယ်။
     sources:
       - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 20.2   ·   p. 849
         url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
@@ -339,7 +351,7 @@ scenes:
           mark: focus
         target:
           file: main.py
-          text: cases = [1, 3]
+          text: a=2+a/2
       - id: run
         type: runtime.run
         at:
@@ -390,7 +402,7 @@ scenes:
           text: 8 => 3.984375
   - id: exercise
     chapter: ကိုယ်တိုင် ဖြေကြည့်မယ်
-    narration: အေနဲ့ စီကို တိုက်ရိုက်ဆက်ပြီး တြိဂံဖြစ်သွားရင် ဘယ်လောက် ကြာမလဲ။ [[mark:attempt]] ဒီမှာ ခဏရပ်ထားပြီး အရင်ဆုံး ပေးထားချက်ကို ရေးချပါ။ ဘယ်အဆင့်မှာ ခုနက သဘောတရားကို သုံးမလဲ။ [[mark:solution]] အေနဲ့ ဘီက ပန်းတိုင်အပေါ် အခြေအနေတူတယ်။ တစ်လှမ်းသွားတိုင်း ထက်ဝက်က ရောက်ပြီး ကျန်ထက်ဝက်က ပုံစံတူနေရာ ပြန်ရလို့ ပျမ်းမျှနှစ်လှမ်းပါ။
+    narration: အေနဲ့ စီကို တိုက်ရိုက်ဆက်ပြီး တြိဂံဖြစ်သွားရင် ဘယ်လောက် ကြာမလဲ။ [[mark:attempt]] ခဏရပ်ပြီး စမ်းကြည့်ပါဦး။ တြိဂံမှာ အေကနေရော ဘီကနေပါ စီကို တစ်လှမ်းနဲ့ ရောက်နိုင်ခြေ ယှဉ်ပါ။ မရောက်သေးရင် ဘယ်လိုနေရာကို ပြန်ရလဲ။ [[mark:solution]] အေနဲ့ ဘီက ပန်းတိုင်အပေါ် အခြေအနေတူတယ်။ တစ်လှမ်းသွားတိုင်း ထက်ဝက်က ရောက်ပြီး ကျန်ထက်ဝက်က ပုံစံတူနေရာ ပြန်ရလို့ ပျမ်းမျှနှစ်လှမ်းပါ။
     sources:
       - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 20.2   ·   p. 849
         url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
@@ -421,32 +433,46 @@ scenes:
           x: 0.5
           y: 0.62
   - id: recap
-    narration: မူရင်းစာအုပ် စာမျက်နှာ ၈၅၇ မှာရှိတဲ့ အခန်း ၂၀ ရဲ့ ပုစ္ဆာနံပါတ် ၆ ကို ဆက်ဖြေကြည့်ပါ။ [[mark:result]] ပေးထားချက်တစ်ခု ပြောင်းလိုက်ရင် ဘယ်အဆင့်ကစပြီး ပြန်တွက်ရမလဲ စဉ်းစားပါ။ [[mark:takeaway]] အချင်းချင်းရောက်နိုင်ပြီး ဆုံမှတ်အရေအတွက် ကန့်သတ်ထားတဲ့ လမ်းနှစ်ဖက်သွားဂရပ်မှာ သုံးနေပါတယ်။
+    narration: အလယ်ကနေ အစွန်း ၃ ခုဆီ အခွင့်တူလှမ်းမယ်။ အစွန်းက အလယ်ပြန်တယ်။ အလယ်ကနေ လိုတဲ့အစွန်းထိ ပျမ်းမျှ ဘယ်နှလှမ်းလဲ။ [[mark:result]] ဒီမှာ ခဏရပ်ပါ။ ကိုယ့်အဖြေကို သူငယ်ချင်းကို ရှင်းပြသလို ပြောကြည့်ပါ။ [[mark:clue]] တခြားအစွန်း ရောက်သွားရင် အစအတိုင်း ပြန်စဖို့ စုစုပေါင်း ဘယ်နှလှမ်း ကုန်လဲ။ [[mark:answer]] ၅ လှမ်းပါ။ သုံးပုံတစ်ပုံမှာ တစ်လှမ်းနဲ့ပြီးတယ်။ ကျန်သုံးပုံနှစ်ပုံမှာ နှစ်လှမ်းကုန်ပြီး ပြန်စရတယ်။ ပျမ်းမျှ ၃ ခါ ရွေးရတဲ့အပြင် အပြန် ၂ လှမ်းပါ ထည့်ရမယ်နော်။ [[mark:takeaway]] အခွင့်တူရွေးရင် ပန်းတိုင်မှာ သုည၊ ကျန်မှာ ဘေးမှတ်ပျမ်းမျှကို ၁ ပေါင်း။
     sources:
       - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 20.2   ·   p. 849
         url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
       - title: Mathematics for Computer Science · Problem 20.6 · p. 857
         url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
     actions:
-      - id: show-recall
+      - id: show-options
         type: slide.show
         at:
           scene: start
-        slideId: recall
+        slideId: choose
       - id: result
         type: slide.point
         at:
           mark: result
         target:
           x: 0.5
-          y: 0.4
+          y: 0.78
+      - id: show-recall
+        type: slide.show
+        at:
+          mark: answer
+        slideId: recall
+      - id: decision
+        type: slide.point
+        at:
+          mark: answer
+          offsetMs: 500
+        target:
+          x: 0.17
+          y: 0.386
       - id: takeaway
         type: slide.point
         at:
           mark: takeaway
         target:
-          x: 0.48
-          y: 0.62
+          x: 0.19
+          y: 0.804
+    chapter: ကိုယ်တိုင် ရွေးကြည့်မယ်
 checks:
   - type: timing.p95Ms
     max: 300

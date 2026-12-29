@@ -35,10 +35,22 @@ lesson:
       contentType: html
       name: အဖြေတိုက်ကြည့်ပါ
       content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#342138;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#ffae9c">MCS &nbsp; / &nbsp; 122 &nbsp; &nbsp; <span style="color:#d6ddea">DIVIDE AND CONQUER</span></div><div style="position:absolute;top:22%;width:100%;text-align:center;font-weight:700;color:#ffae9c;font-size:2.16vw">အဖြေတိုက်ကြည့်ပါ</div><div data-fit class="math" style="position:absolute;left:8%;top:31%;width:84%;height:40%;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.8;text-wrap:balance;font-size:7.8vw;font-weight:400">2(n/2)² / n² = ½</div><div style="position:absolute;display:flex;gap:1vw;top:78%;left:45%;width:10%"><i style="height:.4vw;flex:1;background:#ffae9c"></i><i style="height:.4vw;flex:1;background:#ffae9c"></i></div></main>
+    - id: choose
+      contentType: html
+      name: ဘယ်အဖြေကို ရွေးမလဲ
+      content: |-
+        <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#342138;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#ffae9c">MCS &nbsp; / &nbsp; 122 &nbsp; &nbsp; <span style="color:#d6ddea">DIVIDE AND CONQUER</span></div>
+         <div style="position:absolute;right:8%;top:9%;font-weight:700;color:#ffae9c;font-size:1.93vw">တစ်ခုရွေးပြီး အကြောင်းပြပါ</div>
+         <div data-fit style="position:absolute;left:8%;width:84%;top:19%;height:38%;display:flex;align-items:center;font-size:3.04vw;font-weight:700;line-height:1.8;text-wrap:balance;overflow-wrap:anywhere">တစ်ဆင့်ဆင်းတိုင်း အရွယ်တစ်ဝက်စီနဲ့ ၃ ကိုင်းခွဲတယ်။ ကိုယ်စီအလုပ်က အရွယ်နဲ့တူရင် နောက်တစ်လွှာစာ ဘယ်နှဆလဲ။</div>
+         <div style="position:absolute;left:8%;width:84%;top:62%;height:21%;display:flex;gap:3vw"><div style="background:#ffffff0d;border:0.18vw solid #ffffff4d;border-radius:1vw;display:flex;align-items:center;gap:1.5vw;width:40.5vw;padding:0 1.8vw;font-weight:700;font-size:2.56vw"><b style="color:#fee26d">က</b><span data-fit style="overflow-wrap:anywhere;line-height:1.8">တစ်ဆခွဲ</span></div><div style="background:#ffffff0d;border:0.18vw solid #ffffff4d;border-radius:1vw;display:flex;align-items:center;gap:1.5vw;width:40.5vw;padding:0 1.8vw;font-weight:700;font-size:2.56vw"><b style="color:#fee26d">ခ</b><span data-fit style="overflow-wrap:anywhere;line-height:1.8">တစ်ဝက်</span></div></div></main>
     - id: recall
       contentType: html
-      name: ဘယ်အလွှာက အလုပ်အများဆုံးလဲ
-      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#342138;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#ffae9c">MCS &nbsp; / &nbsp; 122 &nbsp; &nbsp; <span style="color:#d6ddea">DIVIDE AND CONQUER</span></div><div style="position:absolute;top:10%;right:8%;font:600 1.58vw Arial;letter-spacing:.04em;color:#d6ddea">Problem 21.1 &nbsp; · &nbsp; p. 889</div><div style="position:absolute;left:0;width:100%;text-align:center;top:29%;color:#fee26d;font-weight:700;font-size:2.4vw">ပြန်စဉ်းစားကြည့်ပါ</div><div style="position:absolute;left:0;top:40%;height:23%;width:100%;display:flex;justify-content:center;align-items:center;font-size:4.333333333333333vw" class="math">Θ(n)   /   Θ(n log n)   /   Θ(n²)</div><div style="position:absolute;top:69%;height:.5vw;left:43%;width:14%;background:#fee26d"></div><div style="position:absolute;bottom:8%;width:100%;text-align:center;color:#c6cfdf;font:1.43vw Arial">Mathematics for Computer Science · Lehman, Leighton &amp; Meyer · 2015 · p. 883 · CC BY-NC-SA 3.0</div></main>
+      name: အဖြေနဲ့ မှတ်နည်း
+      content: |-
+        <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#342138;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#ffae9c">MCS &nbsp; / &nbsp; 122 &nbsp; &nbsp; <span style="color:#d6ddea">DIVIDE AND CONQUER</span></div><div style="position:absolute;top:10%;right:8%;font:600 1.58vw Arial;letter-spacing:.04em;color:#d6ddea">Problem 21.1 &nbsp; · &nbsp; p. 889</div>
+         <div style="position:absolute;top:20%;height:20%;left:8%;width:84%;display:flex;align-items:center;gap:2vw;color:#fee26d;font-size:3.3vw;font-weight:bold"><b style="color:#ffae9c">✓ က</b>တစ်ဆခွဲ</div>
+         <div style="position:absolute;left:8%;top:42%;height:8%;width:84%;font:3.65vw Georgia,serif;color:#e4ebf6;white-space:nowrap">a calls on n/2, cost nᵈ → ratio a/2ᵈ</div>
+         <div data-fit style="position:absolute;top:56%;left:8%;height:23%;width:84%;display:flex;align-items:center;padding-left:2.5vw;border-left:.52vw solid #ffae9c;font-size:2.68vw;line-height:1.85;text-wrap:balance;font-weight:700;overflow-wrap:anywhere">အလုပ်အားလုံးကို အလွှာလိုက်ပေါင်းပြီး တိုးလား လျော့လား ကြည့်ပါ။</div><div style="position:absolute;bottom:8%;width:100%;text-align:center;color:#c6cfdf;font:1.43vw Arial">Mathematics for Computer Science · Lehman, Leighton &amp; Meyer · 2015 · p. 883 · CC BY-NC-SA 3.0</div></main>
   whiteboardAssets:
     - id: step-0
       kind: text
@@ -281,7 +293,7 @@ scenes:
           y: 0.62
   - id: experiment
     chapter: Python နဲ့ စစ်ကြည့်မယ်
-    narration: အဖြေမကြည့်ခင် ဂဏန်းတွေကို ကိုယ်တိုင် အစားထိုးကြည့်ရအောင်။ [[mark:focus]] အရွယ် ၈ က စမယ်။ ခွဲတဲ့ အကိုင်း ၁၊ ၂၊ ၄ အတွက် လွှာတိုင်းရဲ့ ကိန်းတွေကို ဖတ်ပါ။ ဘယ်စာရင်းက တစ်လျှောက်လုံး ညီနေသလဲ။ [[mark:execute]] တွက်ထားတာနဲ့ တိုက်ကြည့်ဖို့ Run နှိပ်မယ်။ [[mark:compare]] ဒုတိယရလဒ်ကို စာရွက်ပေါ်မှာ မှတ်ထားပါ။
+    narration: အဖြေမကြည့်ခင် ဂဏန်းတွေကို ကိုယ်တိုင် အစားထိုးကြည့်ရအောင်။ [[mark:focus]] အရွယ် ၈ က စမယ်။ ခွဲတဲ့ အကိုင်း ၁၊ ၂၊ ၄ အတွက် လွှာတိုင်းရဲ့ ကိန်းတွေကို ဖတ်ပါ။ ဘယ်စာရင်းက တစ်လျှောက်လုံး ညီနေသလဲ။ [[mark:execute]] တွက်ထားတာနဲ့ တိုက်ကြည့်ဖို့ Run နှိပ်မယ်။ [[mark:compare]] နှစ်ကိုင်းစီ ခွဲတော့ အရေအတွက် နှစ်ဆနဲ့ အရွယ်တစ်ဝက် အချင်းချင်း ကျေသွားတယ်။ အလွှာတိုင်းမှာ ၈ ယူနစ်စီပဲ။
     sources:
       - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 21.4–21.5   ·   p. 881
         url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
@@ -301,7 +313,7 @@ scenes:
           mark: focus
         target:
           file: main.py
-          text: cases = [1, 2]
+          text: 8*(n/2)**i
       - id: run
         type: runtime.run
         at:
@@ -352,7 +364,7 @@ scenes:
           text: 4 => [8.0, 16.0, 32.0, 64.0]
   - id: exercise
     chapter: ကိုယ်တိုင် ဖြေကြည့်မယ်
-    narration: နှစ်ကိုင်းစီ ခွဲပေမဲ့ ကိုယ်ပိုင်အလုပ်က အရွယ်အစားရဲ့ နှစ်ထပ်ဖြစ်ရင် ဘယ်အလွှာ အဓိကလဲ။ [[mark:attempt]] ဒီမှာ ခဏရပ်ထားပြီး အရင်ဆုံး ပေးထားချက်ကို ရေးချပါ။ ဘယ်အဆင့်မှာ ခုနက သဘောတရားကို သုံးမလဲ။ [[mark:solution]] နောက်အလွှာ အလုပ်စုစုပေါင်း တစ်ဝက်ပဲ ကျန်တယ်။ ပထမအလွှာက အန်နှစ်ထပ်၊ အားလုံးပေါင်းက အန်နှစ်ထပ် နှစ်ဆထက် မပိုဘူး။ နယ်နိမိတ် နှစ်ဖက်နဲ့ သက်သေပြထားတာကြောင့် နှစ်ထပ်နှုန်းပဲ ရတယ်။
+    narration: နှစ်ကိုင်းစီ ခွဲပေမဲ့ ကိုယ်ပိုင်အလုပ်က အရွယ်အစားရဲ့ နှစ်ထပ်ဖြစ်ရင် ဘယ်အလွှာ အဓိကလဲ။ [[mark:attempt]] ခဏရပ်ပြီး စမ်းကြည့်ပါဦး။ တစ်ကိုင်းရဲ့ အရွယ် တစ်ဝက်ဖြစ်ရင် နှစ်ထပ်တင်ထားတဲ့ အလုပ် ဘယ်လောက်ကျန်လဲ။ ပြီးမှ နှစ်ကိုင်းပေါင်းကြည့်ပါ။ [[mark:solution]] နောက်အလွှာ အလုပ်စုစုပေါင်း တစ်ဝက်ပဲ ကျန်တယ်။ ပထမအလွှာက အန်နှစ်ထပ်၊ အားလုံးပေါင်းက အန်နှစ်ထပ် နှစ်ဆထက် မပိုဘူး။ နယ်နိမိတ် နှစ်ဖက်နဲ့ သက်သေပြထားတာကြောင့် နှစ်ထပ်နှုန်းပဲ ရတယ်။
     sources:
       - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 21.4–21.5   ·   p. 881
         url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
@@ -383,32 +395,46 @@ scenes:
           x: 0.5
           y: 0.62
   - id: recap
-    narration: မူရင်းစာအုပ် စာမျက်နှာ ၈၈၉ မှာရှိတဲ့ အခန်း ၂၁ ရဲ့ ပုစ္ဆာနံပါတ် ၁ ကို ဆက်ဖြေကြည့်ပါ။ [[mark:result]] ပေးထားချက်တစ်ခု ပြောင်းလိုက်ရင် ဘယ်အဆင့်ကစပြီး ပြန်တွက်ရမလဲ စဉ်းစားပါ။ [[mark:takeaway]] လျော့ရင် အပေါ်လွှာ၊ တူရင် အလွှာအရေအတွက်၊ တိုးရင် နောက်ဆုံးလွှာက အဖြေကို ဆုံးဖြတ်ပေးတယ်။
+    narration: တစ်ဆင့်ဆင်းတိုင်း အရွယ်တစ်ဝက်စီနဲ့ ၃ ကိုင်းခွဲတယ်။ ကိုယ်စီအလုပ်က အရွယ်နဲ့တူရင် နောက်တစ်လွှာစာ ဘယ်နှဆလဲ။ [[mark:result]] ဘယ်အဖြေကို ရွေးမလဲ။ ခဏရပ်ပြီး အကြောင်းပြချက်ပါ ပြောကြည့်ပါ။ [[mark:clue]] မူလအရွယ်ကို ၈ ထားပြီး အောက်က အကိုင်းတိုင်းမှာ ကုန်မယ့်အလုပ်ကို ရေးပါ။ [[mark:answer]] တစ်ဆခွဲပါ။ ၈ ကနေ ၄ လုံးစီ ၃ ကိုင်း ခွဲတော့ အောက်တစ်လွှာမှာ ၁၂ လုံးစာ လုပ်ရတယ်။ တစ်ဝက်ပဲ ကျန်တာက တစ်ကိုင်းချင်းရဲ့ အရွယ်ပါ။ [[mark:takeaway]] အလုပ်အားလုံးကို အလွှာလိုက်ပေါင်းပြီး တိုးလား လျော့လား ကြည့်ပါ။
     sources:
       - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 21.4–21.5   ·   p. 881
         url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
       - title: Mathematics for Computer Science · Problem 21.1 · p. 889
         url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
     actions:
-      - id: show-recall
+      - id: show-options
         type: slide.show
         at:
           scene: start
-        slideId: recall
+        slideId: choose
       - id: result
         type: slide.point
         at:
           mark: result
         target:
           x: 0.5
-          y: 0.4
+          y: 0.78
+      - id: show-recall
+        type: slide.show
+        at:
+          mark: answer
+        slideId: recall
+      - id: decision
+        type: slide.point
+        at:
+          mark: answer
+          offsetMs: 500
+        target:
+          x: 0.17
+          y: 0.386
       - id: takeaway
         type: slide.point
         at:
           mark: takeaway
         target:
-          x: 0.48
-          y: 0.62
+          x: 0.19
+          y: 0.804
+    chapter: ကိုယ်တိုင် ရွေးကြည့်မယ်
 checks:
   - type: timing.p95Ms
     max: 300

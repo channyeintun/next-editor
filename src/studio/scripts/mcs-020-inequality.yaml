@@ -30,15 +30,27 @@ lesson:
     - id: practice
       contentType: html
       name: အရင် ကိုယ်တိုင်ဖြေပါ
-      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#112444;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#61e6cc">MCS &nbsp; / &nbsp; 020 &nbsp; &nbsp; <span style="color:#d6ddea">INDUCTIVE INEQUALITIES</span></div><div style="position:absolute;top:22%;width:100%;text-align:center;font-weight:700;color:#61e6cc;font-size:2.16vw">အရင် ကိုယ်တိုင်ဖြေပါ</div><div data-fit  style="position:absolute;left:8%;top:31%;width:84%;height:40%;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.8;text-wrap:balance;font-size:3.68vw;font-weight:700">နှစ်ထပ်ကိန်းကိုပါ ကျော်စေချင်ရင် အန် ၄ မှစပြီး ဘယ်လိုပြမလဲ။</div><div style="position:absolute;display:flex;gap:1vw;top:78%;left:45%;width:10%"><i style="height:.4vw;flex:1;background:#61e6cc"></i><i style="height:.4vw;flex:1;background:#ffffff3d"></i></div></main>
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#112444;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#61e6cc">MCS &nbsp; / &nbsp; 020 &nbsp; &nbsp; <span style="color:#d6ddea">INDUCTIVE INEQUALITIES</span></div><div style="position:absolute;top:22%;width:100%;text-align:center;font-weight:700;color:#61e6cc;font-size:2.16vw">အရင် ကိုယ်တိုင်ဖြေပါ</div><div data-fit  style="position:absolute;left:8%;top:31%;width:84%;height:40%;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.8;text-wrap:balance;font-size:3.68vw;font-weight:700">အန် ၄ ကစပြီး ၂ ရဲ့ အန်ထပ်ဟာ အန်နှစ်ထပ်ထက် မငယ်ကြောင်း ဘယ်လိုပြမလဲ။</div><div style="position:absolute;display:flex;gap:1vw;top:78%;left:45%;width:10%"><i style="height:.4vw;flex:1;background:#61e6cc"></i><i style="height:.4vw;flex:1;background:#ffffff3d"></i></div></main>
     - id: worked
       contentType: html
       name: အဖြေတိုက်ကြည့်ပါ
       content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#112444;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#61e6cc">MCS &nbsp; / &nbsp; 020 &nbsp; &nbsp; <span style="color:#d6ddea">INDUCTIVE INEQUALITIES</span></div><div style="position:absolute;top:22%;width:100%;text-align:center;font-weight:700;color:#61e6cc;font-size:2.16vw">အဖြေတိုက်ကြည့်ပါ</div><div data-fit class="math" style="position:absolute;left:8%;top:31%;width:84%;height:40%;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.8;text-wrap:balance;font-size:5.28vw;font-weight:400">2k² − (k+1)² = (k−1)² − 2</div><div style="position:absolute;display:flex;gap:1vw;top:78%;left:45%;width:10%"><i style="height:.4vw;flex:1;background:#61e6cc"></i><i style="height:.4vw;flex:1;background:#61e6cc"></i></div></main>
+    - id: choose
+      contentType: html
+      name: ဘယ်အဖြေကို ရွေးမလဲ
+      content: |-
+        <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#112444;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#61e6cc">MCS &nbsp; / &nbsp; 020 &nbsp; &nbsp; <span style="color:#d6ddea">INDUCTIVE INEQUALITIES</span></div>
+         <div style="position:absolute;right:8%;top:9%;font-weight:700;color:#61e6cc;font-size:1.93vw">တစ်ခုရွေးပြီး အကြောင်းပြပါ</div>
+         <div data-fit style="position:absolute;left:8%;width:84%;top:19%;height:38%;display:flex;align-items:center;font-size:3.04vw;font-weight:700;line-height:1.8;text-wrap:balance;overflow-wrap:anywhere">မေက အနည်းဆုံး ဆယ်မှတ်ရတယ်။ မိုးလည်း အနည်းဆုံး ဆယ်မှတ်ရတယ်။ မေ့အမှတ်က မိုးထက် မနည်းဘူးလို့ ပြောလို့ရလား။</div>
+         <div style="position:absolute;left:8%;width:84%;top:62%;height:21%;display:flex;gap:3vw"><div style="background:#ffffff0d;border:0.18vw solid #ffffff4d;border-radius:1vw;display:flex;align-items:center;gap:1.5vw;width:40.5vw;padding:0 1.8vw;font-weight:700;font-size:2.56vw"><b style="color:#ffd378">က</b><span data-fit style="overflow-wrap:anywhere;line-height:1.8">ပြောလို့ရတယ်</span></div><div style="background:#ffffff0d;border:0.18vw solid #ffffff4d;border-radius:1vw;display:flex;align-items:center;gap:1.5vw;width:40.5vw;padding:0 1.8vw;font-weight:700;font-size:2.56vw"><b style="color:#ffd378">ခ</b><span data-fit style="overflow-wrap:anywhere;line-height:1.8">မသေချာသေးဘူး</span></div></div></main>
     - id: recall
       contentType: html
-      name: မညီမျှခြင်းကို တစ်ဆင့်တိုးမယ်
-      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#112444;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#61e6cc">MCS &nbsp; / &nbsp; 020 &nbsp; &nbsp; <span style="color:#d6ddea">INDUCTIVE INEQUALITIES</span></div><div style="position:absolute;top:10%;right:8%;font:600 1.58vw Arial;letter-spacing:.04em;color:#d6ddea">Problem 5.2 &nbsp; · &nbsp; p. 144</div><div style="position:absolute;left:0;width:100%;text-align:center;top:29%;color:#ffd378;font-weight:700;font-size:2.4vw">ပြန်စဉ်းစားကြည့်ပါ</div><div style="position:absolute;left:0;top:40%;height:23%;width:100%;display:flex;justify-content:center;align-items:center;font-size:7.7vw" class="math">A ≥ B ≥ C ⇒ A ≥ C</div><div style="position:absolute;top:69%;height:.5vw;left:43%;width:14%;background:#ffd378"></div><div style="position:absolute;bottom:8%;width:100%;text-align:center;color:#c6cfdf;font:1.43vw Arial">Mathematics for Computer Science · Lehman, Leighton &amp; Meyer · 2015 · p. 118 · CC BY-NC-SA 3.0</div></main>
+      name: အဖြေနဲ့ မှတ်နည်း
+      content: |-
+        <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#112444;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#61e6cc">MCS &nbsp; / &nbsp; 020 &nbsp; &nbsp; <span style="color:#d6ddea">INDUCTIVE INEQUALITIES</span></div><div style="position:absolute;top:10%;right:8%;font:600 1.58vw Arial;letter-spacing:.04em;color:#d6ddea">Problem 5.2 &nbsp; · &nbsp; p. 144</div>
+         <div style="position:absolute;top:20%;height:20%;left:8%;width:84%;display:flex;align-items:center;gap:2vw;color:#ffd378;font-size:3.3vw;font-weight:bold"><b style="color:#61e6cc">✓ ခ</b>မသေချာသေးဘူး</div>
+         <div style="position:absolute;left:8%;top:42%;height:8%;width:84%;font:3.65vw Georgia,serif;color:#e4ebf6;white-space:nowrap">A ≥ B ≥ C ⇒ A ≥ C</div>
+         <div data-fit style="position:absolute;top:56%;left:8%;height:23%;width:84%;display:flex;align-items:center;padding-left:2.5vw;border-left:.52vw solid #61e6cc;font-size:2.68vw;line-height:1.85;text-wrap:balance;font-weight:700;overflow-wrap:anywhere">ကြားကိန်း ခံနှိုင်းရင် မညီမျှခြင်း နှစ်ခုလုံး တစ်ဖက်တည်း လှည့်ရမယ်။</div><div style="position:absolute;bottom:8%;width:100%;text-align:center;color:#c6cfdf;font:1.43vw Arial">Mathematics for Computer Science · Lehman, Leighton &amp; Meyer · 2015 · p. 118 · CC BY-NC-SA 3.0</div></main>
   whiteboardAssets:
     - id: step-0
       kind: text
@@ -281,7 +293,7 @@ scenes:
           y: 0.62
   - id: experiment
     chapter: Python နဲ့ စစ်ကြည့်မယ်
-    narration: အဖြေမကြည့်ခင် ဂဏန်းတွေကို ကိုယ်တိုင် အစားထိုးကြည့်ရအောင်။ [[mark:focus]] ကွာခြားချက်ကိုပဲ ထုတ်မယ်။ ဘယ်နှကြိမ် သုညရမလဲ။ [[mark:execute]] တွက်ထားတာနဲ့ တိုက်ကြည့်ဖို့ Run နှိပ်မယ်။ [[mark:compare]] ဒုတိယရလဒ်ကို စာရွက်ပေါ်မှာ မှတ်ထားပါ။
+    narration: အဖြေမကြည့်ခင် ဂဏန်းတွေကို ကိုယ်တိုင် အစားထိုးကြည့်ရအောင်။ [[mark:focus]] ကွာခြားချက်ကိုပဲ ထုတ်မယ်။ ဘယ်နှကြိမ် သုညရမလဲ။ [[mark:execute]] တွက်ထားတာနဲ့ တိုက်ကြည့်ဖို့ Run နှိပ်မယ်။ [[mark:compare]] အဖြေနှစ်ခုလုံး သုညဆိုတော့ ဘယ်ဘက်က ညာဘက်နဲ့ တူနေသေးတယ်။ မငယ်ဘူးဆိုတဲ့ အဆိုမှာ တူတာကိုလည်း လက်ခံပါတယ်။
     sources:
       - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 5.1   ·   p. 115
         url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
@@ -301,7 +313,7 @@ scenes:
           mark: focus
         target:
           file: main.py
-          text: cases = [0, 1]
+          text: 2**n-(n+1)
       - id: run
         type: runtime.run
         at:
@@ -352,7 +364,7 @@ scenes:
           text: 5 => 26
   - id: exercise
     chapter: ကိုယ်တိုင် ဖြေကြည့်မယ်
-    narration: နှစ်ထပ်ကိန်းကိုပါ ကျော်စေချင်ရင် အန် ၄ မှစပြီး ဘယ်လိုပြမလဲ။ [[mark:attempt]] ဒီမှာ ခဏရပ်ထားပြီး အရင်ဆုံး ပေးထားချက်ကို ရေးချပါ။ ဘယ်အဆင့်မှာ ခုနက သဘောတရားကို သုံးမလဲ။ [[mark:solution]] ၄ မှာ နှစ်ဖက်လုံး ၁၆ ပါ။ နောက်တစ်ဆင့်အတွက် ကေနှစ်ထပ်ရဲ့ နှစ်ဆနဲ့ နောက်ကိန်းရဲ့ နှစ်ထပ် ကွာခြားချက်ကို ကြည့်ပါ။ ကေက ၄ နဲ့အထက်ဆို ၉ ထဲက ၂ နုတ်တာထက် မငယ်လို့ လုံလောက်ပါတယ်။
+    narration: အန် ၄ ကစပြီး ၂ ရဲ့ အန်ထပ်ဟာ အန်နှစ်ထပ်ထက် မငယ်ကြောင်း ဘယ်လိုပြမလဲ။ [[mark:attempt]] ခဏရပ်ပြီး စမ်းကြည့်ပါဦး။ လေးမှာ အရင်စစ်ပါ။ နောက်တစ်ဆင့်မှာ လက်ရှိ နှစ်ထပ်ကိန်းရဲ့ နှစ်ဆထဲက နောက်ကိန်းရဲ့ နှစ်ထပ်ကို နုတ်ကြည့်ပါ။ [[mark:solution]] ၄ မှာ နှစ်ဖက်လုံး ၁၆ ပါ။ နောက်တစ်ဆင့်အတွက် ကေနှစ်ထပ်ရဲ့ နှစ်ဆနဲ့ နောက်ကိန်းရဲ့ နှစ်ထပ် ကွာခြားချက်ကို ကြည့်ပါ။ ကေက ၄ နဲ့အထက်ဆို ၉ ထဲက ၂ နုတ်တာထက် မငယ်လို့ လုံလောက်ပါတယ်။
     sources:
       - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 5.1   ·   p. 115
         url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
@@ -383,32 +395,46 @@ scenes:
           x: 0.5
           y: 0.62
   - id: recap
-    narration: မူရင်းစာအုပ် စာမျက်နှာ ၁၄၄ မှာရှိတဲ့ အခန်း ၅ ရဲ့ ပုစ္ဆာနံပါတ် ၂ ကို ဆက်ဖြေကြည့်ပါ။ [[mark:result]] ပေးထားချက်တစ်ခု ပြောင်းလိုက်ရင် ဘယ်အဆင့်ကစပြီး ပြန်တွက်ရမလဲ စဉ်းစားပါ။ [[mark:takeaway]] ကြားက မညီမျှခြင်းနှစ်ခု ဦးတည်ချက် တူရပါမယ်။
+    narration: မေက အနည်းဆုံး ဆယ်မှတ်ရတယ်။ မိုးလည်း အနည်းဆုံး ဆယ်မှတ်ရတယ်။ မေ့အမှတ်က မိုးထက် မနည်းဘူးလို့ ပြောလို့ရလား။ [[mark:result]] ဒီမှာ ခဏရပ်ပါ။ ကိုယ့်အဖြေကို သူငယ်ချင်းကို ရှင်းပြသလို ပြောကြည့်ပါ။ [[mark:clue]] မေ့ကို ဆယ်မှတ် အတိပေးထားပါ။ မိုးက ဆယ်မှတ်ကျော်လို့ ရသေးလား။ [[mark:answer]] မသေချာသေးပါဘူး။ မေ ဆယ်မှတ်၊ မိုး ဆယ့်တစ်မှတ်ဆိုရင် ပေးထားတာ နှစ်ချက်လုံးမှန်ပြီး မေက နည်းနေပြီလေ။ အောက်ကန့်သတ်ချက်တူတာနဲ့ အချင်းချင်း နှိုင်းလို့ မရသေးဘူး။ [[mark:takeaway]] ကြားကိန်း ခံနှိုင်းရင် မညီမျှခြင်း နှစ်ခုလုံး တစ်ဖက်တည်း လှည့်ရမယ်။
     sources:
       - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 5.1   ·   p. 115
         url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
       - title: Mathematics for Computer Science · Problem 5.2 · p. 144
         url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
     actions:
-      - id: show-recall
+      - id: show-options
         type: slide.show
         at:
           scene: start
-        slideId: recall
+        slideId: choose
       - id: result
         type: slide.point
         at:
           mark: result
         target:
           x: 0.5
-          y: 0.4
+          y: 0.78
+      - id: show-recall
+        type: slide.show
+        at:
+          mark: answer
+        slideId: recall
+      - id: decision
+        type: slide.point
+        at:
+          mark: answer
+          offsetMs: 500
+        target:
+          x: 0.17
+          y: 0.386
       - id: takeaway
         type: slide.point
         at:
           mark: takeaway
         target:
-          x: 0.48
-          y: 0.62
+          x: 0.19
+          y: 0.804
+    chapter: ကိုယ်တိုင် ရွေးကြည့်မယ်
 checks:
   - type: timing.p95Ms
     max: 300

@@ -37,10 +37,22 @@ lesson:
       contentType: html
       name: အဖြေတိုက်ကြည့်ပါ
       content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#291d48;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#d4b4ff">MCS &nbsp; / &nbsp; 079 &nbsp; &nbsp; <span style="color:#d6ddea">DIVISION RULE</span></div><div style="position:absolute;top:22%;width:100%;text-align:center;font-weight:700;color:#d4b4ff;font-size:2.16vw">အဖြေတိုက်ကြည့်ပါ</div><div data-fit class="math" style="position:absolute;left:8%;top:31%;width:84%;height:40%;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.8;text-wrap:balance;font-size:7.8vw;font-weight:400">3! / 2! = 3</div><div style="position:absolute;display:flex;gap:1vw;top:78%;left:45%;width:10%"><i style="height:.4vw;flex:1;background:#d4b4ff"></i><i style="height:.4vw;flex:1;background:#d4b4ff"></i></div></main>
+    - id: choose
+      contentType: html
+      name: ဘယ်အဖြေကို ရွေးမလဲ
+      content: |-
+        <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#291d48;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#d4b4ff">MCS &nbsp; / &nbsp; 079 &nbsp; &nbsp; <span style="color:#d6ddea">DIVISION RULE</span></div>
+         <div style="position:absolute;right:8%;top:9%;font-weight:700;color:#d4b4ff;font-size:1.93vw">တစ်ခုရွေးပြီး အကြောင်းပြပါ</div>
+         <div data-fit style="position:absolute;left:8%;width:84%;top:19%;height:38%;display:flex;align-items:center;font-size:3.04vw;font-weight:700;line-height:1.8;text-wrap:balance;overflow-wrap:anywhere">လူလေးယောက်ထဲက ဥက္ကဋ္ဌနဲ့ အတွင်းရေးမှူး တစ်ယောက်စီ ရွေးမယ်။ လူမထပ်ရင် ဘယ်နှနည်း ရမလဲ။</div>
+         <div style="position:absolute;left:8%;width:84%;top:62%;height:21%;display:flex;gap:3vw"><div style="background:#ffffff0d;border:0.18vw solid #ffffff4d;border-radius:1vw;display:flex;align-items:center;gap:1.5vw;width:40.5vw;padding:0 1.8vw;font-weight:700;font-size:2.56vw"><b style="color:#ffc55d">က</b><span data-fit style="overflow-wrap:anywhere;line-height:1.8">ခြောက်နည်း</span></div><div style="background:#ffffff0d;border:0.18vw solid #ffffff4d;border-radius:1vw;display:flex;align-items:center;gap:1.5vw;width:40.5vw;padding:0 1.8vw;font-weight:700;font-size:2.56vw"><b style="color:#ffc55d">ခ</b><span data-fit style="overflow-wrap:anywhere;line-height:1.8">ဆယ့်နှစ်နည်း</span></div></div></main>
     - id: recall
       contentType: html
-      name: အစဉ်ကို မေ့လိုက်ရင်
-      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#291d48;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#d4b4ff">MCS &nbsp; / &nbsp; 079 &nbsp; &nbsp; <span style="color:#d6ddea">DIVISION RULE</span></div><div style="position:absolute;top:10%;right:8%;font:600 1.58vw Arial;letter-spacing:.04em;color:#d6ddea">Problem 14.10 &nbsp; · &nbsp; p. 595</div><div style="position:absolute;left:0;width:100%;text-align:center;top:29%;color:#ffc55d;font-weight:700;font-size:2.4vw">ပြန်စဉ်းစားကြည့်ပါ</div><div style="position:absolute;left:0;top:40%;height:23%;width:100%;display:flex;justify-content:center;align-items:center;font-size:5.958333333333333vw" class="math">C(n,k) = n! / (k!(n−k)!)</div><div style="position:absolute;top:69%;height:.5vw;left:43%;width:14%;background:#ffc55d"></div><div style="position:absolute;bottom:8%;width:100%;text-align:center;color:#c6cfdf;font:1.43vw Arial">Mathematics for Computer Science · Lehman, Leighton &amp; Meyer · 2015 · pp. 562–563 · CC BY-NC-SA 3.0</div></main>
+      name: အဖြေနဲ့ မှတ်နည်း
+      content: |-
+        <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#291d48;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#d4b4ff">MCS &nbsp; / &nbsp; 079 &nbsp; &nbsp; <span style="color:#d6ddea">DIVISION RULE</span></div><div style="position:absolute;top:10%;right:8%;font:600 1.58vw Arial;letter-spacing:.04em;color:#d6ddea">Problem 14.10 &nbsp; · &nbsp; p. 595</div>
+         <div style="position:absolute;top:20%;height:20%;left:8%;width:84%;display:flex;align-items:center;gap:2vw;color:#ffc55d;font-size:3.3vw;font-weight:bold"><b style="color:#d4b4ff">✓ ခ</b>ဆယ့်နှစ်နည်း</div>
+         <div style="position:absolute;left:8%;top:42%;height:8%;width:84%;font:3.54vw Georgia,serif;color:#e4ebf6;white-space:nowrap">Unordered sets ⇒ C(n,k) = n!/[k!(n−k)!]</div>
+         <div data-fit style="position:absolute;top:56%;left:8%;height:23%;width:84%;display:flex;align-items:center;padding-left:2.5vw;border-left:.52vw solid #d4b4ff;font-size:2.68vw;line-height:1.85;text-wrap:balance;font-weight:700;overflow-wrap:anywhere">အစဉ်ပယ်ချင်ရင် အဖြေတိုင်း ထပ်ရေမိတဲ့ အကြိမ်ရေတူမှ အဲဒီကိန်းနဲ့ စားပါ။</div><div style="position:absolute;bottom:8%;width:100%;text-align:center;color:#c6cfdf;font:1.43vw Arial">Mathematics for Computer Science · Lehman, Leighton &amp; Meyer · 2015 · pp. 562–563 · CC BY-NC-SA 3.0</div></main>
   whiteboardAssets:
     - id: step-0
       kind: text
@@ -337,7 +349,7 @@ scenes:
           y: 0.62
   - id: experiment
     chapter: Python နဲ့ စစ်ကြည့်မယ်
-    narration: ပထမတစ်ခုကို လက်နဲ့တွက်ပါ။ ဒုတိယတစ်ခုမှာ ဘာပြောင်းသွားလဲ ကြည့်ပါ။ [[mark:focus]] ၅ ယောက်ထဲက ၂ ယောက် ရွေးတဲ့စာရင်းနဲ့ ပုံသေနည်း အဖြေကို တိုက်စစ်မယ်။ လူတစ်ယောက်တိုးရင် ဘယ်နှတွဲ တိုးမလဲ။ [[mark:execute]] အခု Run နှိပ်ပြီး ခန့်မှန်းချက်ကို တိုက်ကြည့်ရအောင်။ [[mark:compare]] အပေါ်က နှစ်ကြောင်းကို အရင်တိုက်ကြည့်ပါ။
+    narration: ပထမတစ်ခုကို လက်နဲ့တွက်ပါ။ ဒုတိယတစ်ခုမှာ ဘာပြောင်းသွားလဲ ကြည့်ပါ။ [[mark:focus]] ၅ ယောက်ထဲက ၂ ယောက် ရွေးတဲ့စာရင်းနဲ့ ပုံသေနည်း အဖြေကို တိုက်စစ်မယ်။ လူတစ်ယောက်တိုးရင် ဘယ်နှတွဲ တိုးမလဲ။ [[mark:execute]] အခု Run နှိပ်ပြီး ခန့်မှန်းချက်ကို တိုက်ကြည့်ရအောင်။ [[mark:compare]] ၅ ယောက်ထဲက အစဉ်လိုက် နှစ်ယောက်ရွေးရင် အတွဲ ၂၀ ရတယ်။ နေရာလဲလည်း တစ်တွဲတည်းလို့ ယူတော့ ၁၀ တွဲပဲ ကျန်တယ်။
     sources:
       - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 14.4–14.5   ·   p. 559
         url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
@@ -357,7 +369,7 @@ scenes:
           mark: focus
         target:
           file: main.py
-          text: cases = [4, 5]
+          text: n*(n-1)//2
       - id: run
         type: runtime.run
         at:
@@ -408,7 +420,7 @@ scenes:
           text: 6 => (15, 15)
   - id: exercise
     chapter: ကိုယ်တိုင် ဖြေကြည့်မယ်
-    narration: A နှစ်လုံးနဲ့ B တစ်လုံးကို စီလို့ရတဲ့ စာကြောင်း ဘယ်နှမျိုးရှိသလဲ။ [[mark:attempt]] အဖြေမကြည့်ခင် ကိုယ့်နည်းနဲ့ တစ်ခါတွက်ကြည့်ပါ။ စာရွက်ပေါ်မှာ ကိုယ့်အဖြေ မှန်ကြောင်း သူငယ်ချင်းတစ်ယောက်ကို ရှင်းပြသလို ရေးကြည့်ပါ။ [[mark:solution]] အေနှစ်လုံးကို နံပါတ်တပ်ထားရင် ၆ မျိုးရတယ်။ နံပါတ်ဖျက်လိုက်ရင် အေနှစ်လုံး နေရာလဲထားတဲ့ အတွဲတိုင်း တူသွားမယ်။ ဘီထားစရာ ၃ နေရာနဲ့လည်း စစ်နိုင်တယ်။
+    narration: A နှစ်လုံးနဲ့ B တစ်လုံးကို စီလို့ရတဲ့ စာကြောင်း ဘယ်နှမျိုးရှိသလဲ။ [[mark:attempt]] ခဏရပ်ပြီး စမ်းကြည့်ပါဦး။ အေနှစ်လုံးကို ခဏ နံပါတ်တပ်ပြီး စီကြည့်ပါ။ နံပါတ်ဖျက်လိုက်ရင် ဘယ်နှနည်းစီက တစ်နည်းတည်း ဖြစ်သွားမလဲ။ [[mark:solution]] အေနှစ်လုံးကို နံပါတ်တပ်ထားရင် ၆ မျိုးရတယ်။ နံပါတ်ဖျက်လိုက်ရင် အေနှစ်လုံး နေရာလဲထားတဲ့ အတွဲတိုင်း တူသွားမယ်။ ဘီထားစရာ ၃ နေရာနဲ့လည်း စစ်နိုင်တယ်။
     sources:
       - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 14.4–14.5   ·   p. 559
         url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
@@ -439,32 +451,46 @@ scenes:
           x: 0.5
           y: 0.62
   - id: recap
-    narration: မူရင်းစာအုပ် စာမျက်နှာ ၅၉၅ မှာရှိတဲ့ အခန်း ၁၄ ရဲ့ ပုစ္ဆာနံပါတ် ၁၀ ကို ဆက်ဖြေကြည့်ပါ။ [[mark:result]] ဘုတ်ပေါ်ကနေ ဒီအချက်အထိ ရောက်ဖို့ အရေးကြီးဆုံး ခြေလှမ်းတစ်လှမ်းကို ကိုယ့်စကားနဲ့ ပြောကြည့်ပါ။ [[mark:takeaway]] အဖြေတိုင်းအတွက် အဲဒီကိန်း အတူတူ ဖြစ်ရမယ်။
+    narration: လူလေးယောက်ထဲက ဥက္ကဋ္ဌနဲ့ အတွင်းရေးမှူး တစ်ယောက်စီ ရွေးမယ်။ လူမထပ်ရင် ဘယ်နှနည်း ရမလဲ။ [[mark:result]] နှစ်ခုထဲက တစ်ခုကို ရွေးပြီးမှ ဆက်ကြည့်ရအောင်။ ဘာကြောင့်လဲဆိုတာလည်း ရေးထားပါဦး။ [[mark:clue]] မေက ဥက္ကဋ္ဌ၊ မိုးက အတွင်းရေးမှူး ဖြစ်တယ်။ သူတို့နှစ်ယောက် ရာထူးပြောင်းယူရင် အဖြေတူသေးလား။ [[mark:answer]] ဆယ့်နှစ်နည်းပါ။ ဥက္ကဋ္ဌအတွက် လေးယောက်၊ ပြီးရင် အတွင်းရေးမှူးအတွက် သုံးယောက် ကျန်တယ်။ နှစ်နဲ့ စားလိုက်ရင် လူတူပေမဲ့ တာဝန်ချင်း လဲထားတဲ့ နည်းတစ်ဝက် ပျောက်သွားမယ်။ [[mark:takeaway]] အစဉ်ပယ်ချင်ရင် အဖြေတိုင်း ထပ်ရေမိတဲ့ အကြိမ်ရေတူမှ အဲဒီကိန်းနဲ့ စားပါ။
     sources:
       - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 14.4–14.5   ·   p. 559
         url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
       - title: Mathematics for Computer Science · Problem 14.10 · p. 595
         url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
     actions:
-      - id: show-recall
+      - id: show-options
         type: slide.show
         at:
           scene: start
-        slideId: recall
+        slideId: choose
       - id: result
         type: slide.point
         at:
           mark: result
         target:
           x: 0.5
-          y: 0.4
+          y: 0.78
+      - id: show-recall
+        type: slide.show
+        at:
+          mark: answer
+        slideId: recall
+      - id: decision
+        type: slide.point
+        at:
+          mark: answer
+          offsetMs: 500
+        target:
+          x: 0.17
+          y: 0.386
       - id: takeaway
         type: slide.point
         at:
           mark: takeaway
         target:
-          x: 0.48
-          y: 0.62
+          x: 0.19
+          y: 0.804
+    chapter: ကိုယ်တိုင် ရွေးကြည့်မယ်
 checks:
   - type: timing.p95Ms
     max: 300

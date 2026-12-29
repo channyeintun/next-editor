@@ -14,8 +14,15 @@ lesson:
 
         from fractions import Fraction
 
+        ratio = Fraction(1, 2)
+
         def test(n):
-            return sum(Fraction(8,2**k) for k in range(n))
+            total = sum(8 * ratio**k for k in range(n))
+            if ratio == 1:
+                return 8 * n
+            formula = 8 * (1 - ratio**n) / (1 - ratio)
+            assert total == formula
+            return total
 
         cases = [3, 4]
         for n in cases:
@@ -28,7 +35,7 @@ lesson:
     - id: idea
       contentType: html
       name: တစ်ဝက်စီ လျော့သွားတဲ့ ပေါင်းလဒ်
-      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#291d48;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#d4b4ff">MCS &nbsp; / &nbsp; 065 &nbsp; &nbsp; <span style="color:#d6ddea">GEOMETRIC SUMS</span></div><div style="position:absolute;left:0;width:100%;text-align:center;top:29%;color:#d4b4ff;font-weight:700;font-size:2.4vw">မှတ်ထားရမယ့်အချက်</div><div style="position:absolute;left:0;top:40%;height:23%;width:100%;display:flex;justify-content:center;align-items:center;font-size:5.958333333333333vw" class="math">S = (1−rⁿ)/(1−r),  r ≠ 1</div><div style="position:absolute;top:69%;height:.5vw;left:43%;width:14%;background:#d4b4ff"></div><div style="position:absolute;bottom:9%;width:100%;text-align:center;color:#c6cfdf;font:1.55vw Arial">MIT 6.042J &nbsp; / &nbsp; pp. 505–506</div></main>
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#291d48;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#d4b4ff">MCS &nbsp; / &nbsp; 065 &nbsp; &nbsp; <span style="color:#d6ddea">GEOMETRIC SUMS</span></div><div style="position:absolute;left:0;width:100%;text-align:center;top:29%;color:#d4b4ff;font-weight:700;font-size:2.4vw">မှတ်ထားရမယ့်အချက်</div><div style="position:absolute;left:0;top:40%;height:23%;width:100%;display:flex;justify-content:center;align-items:center;font-size:5.88vw" class="math">r ≠ 1 → S = (1−rⁿ)/(1−r)</div><div style="position:absolute;top:69%;height:.5vw;left:43%;width:14%;background:#d4b4ff"></div><div style="position:absolute;bottom:9%;width:100%;text-align:center;color:#c6cfdf;font:1.55vw Arial">MIT 6.042J &nbsp; / &nbsp; pp. 505–506</div></main>
     - id: practice
       contentType: html
       name: အရင် ကိုယ်တိုင်ဖြေပါ
@@ -37,10 +44,22 @@ lesson:
       contentType: html
       name: အဖြေတိုက်ကြည့်ပါ
       content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#291d48;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#d4b4ff">MCS &nbsp; / &nbsp; 065 &nbsp; &nbsp; <span style="color:#d6ddea">GEOMETRIC SUMS</span></div><div style="position:absolute;top:22%;width:100%;text-align:center;font-weight:700;color:#d4b4ff;font-size:2.16vw">အဖြေတိုက်ကြည့်ပါ</div><div data-fit class="math" style="position:absolute;left:8%;top:31%;width:84%;height:40%;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.8;text-wrap:balance;font-size:5.5vw;font-weight:400">110/1.1 + 121/1.1² = 200</div><div style="position:absolute;display:flex;gap:1vw;top:78%;left:45%;width:10%"><i style="height:.4vw;flex:1;background:#d4b4ff"></i><i style="height:.4vw;flex:1;background:#d4b4ff"></i></div></main>
+    - id: choose
+      contentType: html
+      name: ဘယ်အဖြေကို ရွေးမလဲ
+      content: |-
+        <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#291d48;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#d4b4ff">MCS &nbsp; / &nbsp; 065 &nbsp; &nbsp; <span style="color:#d6ddea">GEOMETRIC SUMS</span></div>
+         <div style="position:absolute;right:8%;top:9%;font-weight:700;color:#d4b4ff;font-size:1.93vw">တစ်ခုရွေးပြီး အကြောင်းပြပါ</div>
+         <div data-fit style="position:absolute;left:8%;width:84%;top:19%;height:38%;display:flex;align-items:center;font-size:3.04vw;font-weight:700;line-height:1.8;text-wrap:balance;overflow-wrap:anywhere">ပထမပုဒ်က သုံး၊ နောက်တစ်ပုဒ်တိုင်း ရှေ့ပုဒ်ရဲ့ တစ်ဆပါ။ လေးပုဒ်ပေါင်းရင် ဘယ်လောက်ရမလဲ။</div>
+         <div style="position:absolute;left:8%;width:84%;top:62%;height:21%;display:flex;gap:3vw"><div style="background:#ffffff0d;border:0.18vw solid #ffffff4d;border-radius:1vw;display:flex;align-items:center;gap:1.5vw;width:40.5vw;padding:0 1.8vw;font-weight:700;font-size:2.56vw"><b style="color:#ffc55d">က</b><span data-fit style="overflow-wrap:anywhere;line-height:1.8">တွက်မရဘူး</span></div><div style="background:#ffffff0d;border:0.18vw solid #ffffff4d;border-radius:1vw;display:flex;align-items:center;gap:1.5vw;width:40.5vw;padding:0 1.8vw;font-weight:700;font-size:2.56vw"><b style="color:#ffc55d">ခ</b><span data-fit style="overflow-wrap:anywhere;line-height:1.8">ဆယ့်နှစ်</span></div></div></main>
     - id: recall
       contentType: html
-      name: တစ်ဝက်စီ လျော့သွားတဲ့ ပေါင်းလဒ်
-      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#291d48;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#d4b4ff">MCS &nbsp; / &nbsp; 065 &nbsp; &nbsp; <span style="color:#d6ddea">GEOMETRIC SUMS</span></div><div style="position:absolute;top:10%;right:8%;font:600 1.58vw Arial;letter-spacing:.04em;color:#d6ddea">Problem 13.1 &nbsp; · &nbsp; p. 534</div><div style="position:absolute;left:0;width:100%;text-align:center;top:29%;color:#ffc55d;font-weight:700;font-size:2.4vw">ပြန်စဉ်းစားကြည့်ပါ</div><div style="position:absolute;left:0;top:40%;height:23%;width:100%;display:flex;justify-content:center;align-items:center;font-size:5.958333333333333vw" class="math">S = (1−rⁿ)/(1−r),  r ≠ 1</div><div style="position:absolute;top:69%;height:.5vw;left:43%;width:14%;background:#ffc55d"></div><div style="position:absolute;bottom:8%;width:100%;text-align:center;color:#c6cfdf;font:1.43vw Arial">Mathematics for Computer Science · Lehman, Leighton &amp; Meyer · 2015 · pp. 505–506 · CC BY-NC-SA 3.0</div></main>
+      name: အဖြေနဲ့ မှတ်နည်း
+      content: |-
+        <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#291d48;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#d4b4ff">MCS &nbsp; / &nbsp; 065 &nbsp; &nbsp; <span style="color:#d6ddea">GEOMETRIC SUMS</span></div><div style="position:absolute;top:10%;right:8%;font:600 1.58vw Arial;letter-spacing:.04em;color:#d6ddea">Problem 13.1 &nbsp; · &nbsp; p. 534</div>
+         <div style="position:absolute;top:20%;height:20%;left:8%;width:84%;display:flex;align-items:center;gap:2vw;color:#ffc55d;font-size:3.3vw;font-weight:bold"><b style="color:#d4b4ff">✓ ခ</b>ဆယ့်နှစ်</div>
+         <div style="position:absolute;left:8%;top:42%;height:8%;width:84%;font:3.65vw Georgia,serif;color:#e4ebf6;white-space:nowrap">S = a(1−rⁿ)/(1−r),  r ≠ 1</div>
+         <div data-fit style="position:absolute;top:56%;left:8%;height:23%;width:84%;display:flex;align-items:center;padding-left:2.5vw;border-left:.52vw solid #d4b4ff;font-size:2.68vw;line-height:1.85;text-wrap:balance;font-weight:700;overflow-wrap:anywhere">အချိုး တစ်ဆိုရင် အပုဒ်တိုင်း တူလို့ ပထမပုဒ်နဲ့ အပုဒ်ရေ မြှောက်ပါ။</div><div style="position:absolute;bottom:8%;width:100%;text-align:center;color:#c6cfdf;font:1.43vw Arial">Mathematics for Computer Science · Lehman, Leighton &amp; Meyer · 2015 · pp. 505–506 · CC BY-NC-SA 3.0</div></main>
   whiteboardAssets:
     - id: step-0
       kind: text
@@ -283,7 +302,7 @@ scenes:
           y: 0.62
   - id: experiment
     chapter: Python နဲ့ စစ်ကြည့်မယ်
-    narration: အဖြေမကြည့်ခင် ဂဏန်းတွေကို ကိုယ်တိုင် အစားထိုးကြည့်ရအောင်။ [[mark:focus]] ပထမ ၄ ရက်ပေါင်းကို ကြည့်ပြီး ၈ ရက်စာက ၁၆ မိနစ် ကျော်မကျော် မှန်းပါ။ [[mark:execute]] တွက်ထားတာနဲ့ တိုက်ကြည့်ဖို့ Run နှိပ်မယ်။ [[mark:compare]] ဒုတိယရလဒ်ကို စာရွက်ပေါ်မှာ မှတ်ထားပါ။
+    narration: ဘုံအချိုးကို ၁ ထားကြည့်ရင် ပုဒ်တိုင်း ၈ မိနစ်စီ ဖြစ်သွားမယ်။ အဲဒါကြောင့် အဲဒီအခါ သီးခြားခွဲတွက်ထားတယ်။ [[mark:focus]] အခုတော့ တစ်ဝက်စီ လျော့ကြည့်မယ်။ ၄ ရက်စာအတွက် ပထမအချိန် ၈ ကို ဘယ်နှခါ ထည့်ရမလဲ။ [[mark:execute]] တစ်ပုဒ်ချင်း ပေါင်းတာနဲ့ ပုံသေနည်းသုံးတာ တူမတူ စစ်ကြည့်မယ်။ [[mark:compare]] ၈၊ ၄၊ ၂ ဆိုရင် ၁၄။ နောက်တစ်ရက်အတွက် ၁ ပေါင်းရင် ၁၅။ ၁၆ ပြည့်ဖို့ လိုနေတဲ့ ပမာဏက တစ်ဝက်စီ လျော့နေတာ သတိထားမိလား။
     sources:
       - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 13.1   ·   p. 504
         url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
@@ -303,7 +322,7 @@ scenes:
           mark: focus
         target:
           file: main.py
-          text: cases = [3, 4]
+          text: sum(8 * ratio**k for k in range(n))
       - id: run
         type: runtime.run
         at:
@@ -320,7 +339,7 @@ scenes:
         target:
           text: 4 => 15
   - id: prediction
-    narration: သင်ခန်းစာကို ခဏရပ်ပြီး စာရင်းအဆုံးမှာ ကော်မာခံ၊ ၈ ကို ထပ်ထည့်ပြီး ကိုယ်တိုင် တွက်ကြည့်ပါ။ [[mark:edit]] တတိယအကြိမ်အတွက် ၈ ကို ရွေးလိုက်မယ်။ အရင်အဖြေတွေနဲ့ ဘာကွာမလဲ။ [[mark:again]] အဖြေတွေကို တစ်ကြောင်းစီ ထုတ်ကြည့်မယ်။ [[mark:explain]] လေးပုဒ်မှာ ၁၅၊ ရှစ်ပုဒ်မှာ ၁၆ ပုံ ၂၅၅ ပုံ ရတယ်။ ၁၆ ကို ပြည့်ဖို့ တစ်ဆယ့်ခြောက်ပုံတစ်ပုံပဲ လိုတော့တယ်။
+    narration: သင်ခန်းစာကို ခဏရပ်ပြီး စာရင်းအဆုံးမှာ ကော်မာခံ၊ ၈ ကို ထပ်ထည့်ပြီး ကိုယ်တိုင် တွက်ကြည့်ပါ။ [[mark:edit]] တတိယအကြိမ်အတွက် ၈ ကို ရွေးလိုက်မယ်။ အရင်အဖြေတွေနဲ့ ဘာကွာမလဲ။ [[mark:again]] အဖြေတွေကို တစ်ကြောင်းစီ ထုတ်ကြည့်မယ်။ [[mark:explain]] လေးပုဒ်မှာ ၁၅၊ ရှစ်ပုဒ်မှာ ဆယ့်ခြောက်ပုံ နှစ်ရာ့ငါးဆယ့်ငါးပုံ ရတယ်။ ၁၆ ကို ပြည့်ဖို့ တစ်ဆယ့်ခြောက်ပုံတစ်ပုံပဲ လိုတော့တယ်။ ခဏရပ်ပြီး ဘုံအချိုးကို ၁ ပြောင်းကြည့်ပါ။ ၈ ရက်လုံး တစ်နေ့ ၈ မိနစ်စီဆို အဖြေ ဘယ်လောက် ပြောင်းသွားမလဲ။
     sources:
       - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 13.1   ·   p. 504
         url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
@@ -354,7 +373,7 @@ scenes:
           text: 8 => 255/16
   - id: exercise
     chapter: ကိုယ်တိုင် ဖြေကြည့်မယ်
-    narration: တစ်နှစ် ၁၀ ရာခိုင်နှုန်း တိုးရင် နောက်နှစ်ကုန် ၁၁၀ နဲ့ နှစ်နှစ်အကြာ ၁၂၁ ကို ဒီနေ့တန်ဖိုး ဘယ်လိုပေါင်းမလဲ။ [[mark:attempt]] ဒီမှာ ခဏရပ်ထားပြီး အရင်ဆုံး ပေးထားချက်ကို ရေးချပါ။ ဘယ်အဆင့်မှာ ခုနက သဘောတရားကို သုံးမလဲ။ [[mark:solution]] တစ်နှစ်စာကို တိုးပွားနှုန်းနဲ့ တစ်ခါစားပြီး နှစ်နှစ်စာကို နှစ်ခါစားရမယ်။ အချိန်တူအောင် ပြန်ရွှေ့လိုက်တော့ တစ်ခု ၁၀၀ စီ ရတယ်။
+    narration: တစ်နှစ် ၁၀ ရာခိုင်နှုန်း တိုးရင် နောက်နှစ်ကုန် ၁၁၀ နဲ့ နှစ်နှစ်အကြာ ၁၂၁ ကို ဒီနေ့တန်ဖိုး ဘယ်လိုပေါင်းမလဲ။ [[mark:attempt]] ခဏရပ်ပြီး စမ်းကြည့်ပါဦး။ တစ်နှစ်တိုးရင် တစ်ဒသမတစ်နဲ့ မြှောက်တယ်။ ဒီနေ့ဆီ ပြန်လာရင်ရော၊ တစ်ရာ့နှစ်ဆယ့်တစ်ကို ဘယ်နှခါ ပြန်ရွှေ့မလဲ။ [[mark:solution]] တစ်နှစ်စာကို တိုးပွားနှုန်းနဲ့ တစ်ခါစားပြီး နှစ်နှစ်စာကို နှစ်ခါစားရမယ်။ အချိန်တူအောင် ပြန်ရွှေ့လိုက်တော့ တစ်ခု ၁၀၀ စီ ရတယ်။
     sources:
       - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 13.1   ·   p. 504
         url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
@@ -385,32 +404,46 @@ scenes:
           x: 0.5
           y: 0.62
   - id: recap
-    narration: မူရင်းစာအုပ် စာမျက်နှာ ၅၃၄ မှာရှိတဲ့ အခန်း ၁၃ ရဲ့ ပုစ္ဆာနံပါတ် ၁ ကို ဆက်ဖြေကြည့်ပါ။ [[mark:result]] ပေးထားချက်တစ်ခု ပြောင်းလိုက်ရင် ဘယ်အဆင့်ကစပြီး ပြန်တွက်ရမလဲ စဉ်းစားပါ။ [[mark:takeaway]] တန်ဖိုးတူ အန်လုံးပဲ ပေါင်းပါ။
+    narration: ပထမပုဒ်က သုံး၊ နောက်တစ်ပုဒ်တိုင်း ရှေ့ပုဒ်ရဲ့ တစ်ဆပါ။ လေးပုဒ်ပေါင်းရင် ဘယ်လောက်ရမလဲ။ [[mark:result]] ခဏရပ်ပြီး တစ်ခုရွေးပါ။ နောက်တစ်ခုကို ဘာလို့ မရွေးတာလဲ။ [[mark:clue]] ပုံသေနည်းကို ခဏထားပါဦး။ သုံးကို တစ်နဲ့ မြှောက်တိုင်း ဘာရလဲ။ လေးပုဒ် ချရေးကြည့်ပါ။ [[mark:answer]] ဆယ့်နှစ်ပါ။ သုံးကို လေးခါ ပေါင်းရတာပေါ့။ ပုံသေနည်းထဲမှာ သုညနဲ့ စားမိလို့ အဲဒီနည်းက သုံးမရတာပါ။ ပေါင်းလဒ်ကတော့ ရှိပါတယ်။ [[mark:takeaway]] အချိုး တစ်ဆိုရင် အပုဒ်တိုင်း တူလို့ ပထမပုဒ်နဲ့ အပုဒ်ရေ မြှောက်ပါ။
     sources:
       - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 13.1   ·   p. 504
         url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
       - title: Mathematics for Computer Science · Problem 13.1 · p. 534
         url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
     actions:
-      - id: show-recall
+      - id: show-options
         type: slide.show
         at:
           scene: start
-        slideId: recall
+        slideId: choose
       - id: result
         type: slide.point
         at:
           mark: result
         target:
           x: 0.5
-          y: 0.4
+          y: 0.78
+      - id: show-recall
+        type: slide.show
+        at:
+          mark: answer
+        slideId: recall
+      - id: decision
+        type: slide.point
+        at:
+          mark: answer
+          offsetMs: 500
+        target:
+          x: 0.17
+          y: 0.386
       - id: takeaway
         type: slide.point
         at:
           mark: takeaway
         target:
-          x: 0.48
-          y: 0.62
+          x: 0.19
+          y: 0.804
+    chapter: ကိုယ်တိုင် ရွေးကြည့်မယ်
 checks:
   - type: timing.p95Ms
     max: 300

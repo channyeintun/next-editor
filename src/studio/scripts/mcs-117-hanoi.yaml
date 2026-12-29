@@ -38,10 +38,22 @@ lesson:
       contentType: html
       name: အဖြေတိုက်ကြည့်ပါ
       content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#342138;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#ffae9c">MCS &nbsp; / &nbsp; 117 &nbsp; &nbsp; <span style="color:#d6ddea">TOWERS OF HANOI</span></div><div style="position:absolute;top:22%;width:100%;text-align:center;font-weight:700;color:#ffae9c;font-size:2.16vw">အဖြေတိုက်ကြည့်ပါ</div><div data-fit class="math" style="position:absolute;left:8%;top:31%;width:84%;height:40%;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.8;text-wrap:balance;font-size:7.8vw;font-weight:400">7 + 2 + 7 = 16</div><div style="position:absolute;display:flex;gap:1vw;top:78%;left:45%;width:10%"><i style="height:.4vw;flex:1;background:#ffae9c"></i><i style="height:.4vw;flex:1;background:#ffae9c"></i></div></main>
+    - id: choose
+      contentType: html
+      name: ဘယ်အဖြေကို ရွေးမလဲ
+      content: |-
+        <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#342138;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#ffae9c">MCS &nbsp; / &nbsp; 117 &nbsp; &nbsp; <span style="color:#d6ddea">TOWERS OF HANOI</span></div>
+         <div style="position:absolute;right:8%;top:9%;font-weight:700;color:#ffae9c;font-size:1.93vw">တစ်ခုရွေးပြီး အကြောင်းပြပါ</div>
+         <div data-fit style="position:absolute;left:8%;width:84%;top:19%;height:38%;display:flex;align-items:center;font-size:3.04vw;font-weight:700;line-height:1.8;text-wrap:balance;overflow-wrap:anywhere">တိုင် ၃ တိုင်နဲ့ ဟနွိုင်း ၃ ပြားကို အနည်းဆုံးအကြိမ်နဲ့ ရွှေ့ရင် အသေးဆုံးပြားကို ဘယ်နှခါ ကိုင်ရမလဲ။</div>
+         <div style="position:absolute;left:8%;width:84%;top:62%;height:21%;display:flex;gap:3vw"><div style="background:#ffffff0d;border:0.18vw solid #ffffff4d;border-radius:1vw;display:flex;align-items:center;gap:1.5vw;width:40.5vw;padding:0 1.8vw;font-weight:700;font-size:2.56vw"><b style="color:#fee26d">က</b><span data-fit style="overflow-wrap:anywhere;line-height:1.8">၄ ခါ</span></div><div style="background:#ffffff0d;border:0.18vw solid #ffffff4d;border-radius:1vw;display:flex;align-items:center;gap:1.5vw;width:40.5vw;padding:0 1.8vw;font-weight:700;font-size:2.56vw"><b style="color:#fee26d">ခ</b><span data-fit style="overflow-wrap:anywhere;line-height:1.8">၂ ခါ</span></div></div></main>
     - id: recall
       contentType: html
-      name: အကြီးဆုံးပြား ဘယ်တော့ရွှေ့မလဲ
-      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#342138;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#ffae9c">MCS &nbsp; / &nbsp; 117 &nbsp; &nbsp; <span style="color:#d6ddea">TOWERS OF HANOI</span></div><div style="position:absolute;left:0;width:100%;text-align:center;top:29%;color:#fee26d;font-weight:700;font-size:2.4vw">ပြန်စဉ်းစားကြည့်ပါ</div><div style="position:absolute;left:0;top:40%;height:23%;width:100%;display:flex;justify-content:center;align-items:center;font-size:7.7vw" class="math">T(n) = 2ⁿ − 1</div><div style="position:absolute;top:69%;height:.5vw;left:43%;width:14%;background:#fee26d"></div><div style="position:absolute;bottom:8%;width:100%;text-align:center;color:#c6cfdf;font:1.43vw Arial">Mathematics for Computer Science · Lehman, Leighton &amp; Meyer · 2015 · pp. 867–868 · CC BY-NC-SA 3.0</div></main>
+      name: အဖြေနဲ့ မှတ်နည်း
+      content: |-
+        <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#342138;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#ffae9c">MCS &nbsp; / &nbsp; 117 &nbsp; &nbsp; <span style="color:#d6ddea">TOWERS OF HANOI</span></div>
+         <div style="position:absolute;top:20%;height:20%;left:8%;width:84%;display:flex;align-items:center;gap:2vw;color:#fee26d;font-size:3.3vw;font-weight:bold"><b style="color:#ffae9c">✓ က</b>၄ ခါ</div>
+         <div style="position:absolute;left:8%;top:42%;height:8%;width:84%;font:3.65vw Georgia,serif;color:#e4ebf6;white-space:nowrap">3 pegs → Tₙ = 2Tₙ₋₁+1 = 2ⁿ−1</div>
+         <div data-fit style="position:absolute;top:56%;left:8%;height:23%;width:84%;display:flex;align-items:center;padding-left:2.5vw;border-left:.52vw solid #ffae9c;font-size:2.68vw;line-height:1.85;text-wrap:balance;font-weight:700;overflow-wrap:anywhere">တိုင် ၃ တိုင်မှာ အကြီးဆုံးရွှေ့ဖို့ အပေါ်ပုံကို ဖယ်ပြီး ပြန်တင်ရတယ်။</div><div style="position:absolute;bottom:8%;width:100%;text-align:center;color:#c6cfdf;font:1.43vw Arial">Mathematics for Computer Science · Lehman, Leighton &amp; Meyer · 2015 · pp. 867–868 · CC BY-NC-SA 3.0</div></main>
   whiteboardAssets:
     - id: step-0
       kind: text
@@ -454,7 +466,7 @@ scenes:
           y: 0.62
   - id: experiment
     chapter: Python နဲ့ စစ်ကြည့်မယ်
-    narration: ဒီမှာ စက္ကူပေါ်က တွက်ချက်မှုနဲ့ စက်က တွက်ပေးတဲ့အဖြေ တူမတူ စစ်ကြမယ်။ [[mark:focus]] ၃ ပြားအတွက် အလယ်တစ်ကြိမ်ကို ရှေ့နောက် ဘယ်နှကြိမ်စီ ဝိုင်းထားမလဲ။ [[mark:execute]] အဖြေတွေကို တစ်ကြောင်းစီ ထုတ်ကြည့်မယ်။ [[mark:compare]] ဒီနှစ်ကြောင်းမှာ ထည့်တဲ့ကိန်းနဲ့ ထွက်တဲ့အဖြေကို ယှဉ်ပါ။
+    narration: ဒီမှာ စက္ကူပေါ်က တွက်ချက်မှုနဲ့ စက်က တွက်ပေးတဲ့အဖြေ တူမတူ စစ်ကြမယ်။ [[mark:focus]] ၃ ပြားအတွက် အလယ်တစ်ကြိမ်ကို ရှေ့နောက် ဘယ်နှကြိမ်စီ ဝိုင်းထားမလဲ။ [[mark:execute]] အဖြေတွေကို တစ်ကြောင်းစီ ထုတ်ကြည့်မယ်။ [[mark:compare]] ပြားငယ်နှစ်ခု ရွှေ့ဖို့ ၃ ခါ။ အဲဒါကို နှစ်ခါလုပ်ပြီး ကြားမှာ အကြီးဆုံးပြားကို တစ်ခါရွှေ့လို့ ၇ ခါပါ။
     sources:
       - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 21.1   ·   p. 867
         url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
@@ -474,7 +486,7 @@ scenes:
           mark: focus
         target:
           file: main.py
-          text: cases = [2, 3]
+          text: 2*steps(k-1)+1
       - id: run
         type: runtime.run
         at:
@@ -525,7 +537,7 @@ scenes:
           text: 5 => (31, 31)
   - id: exercise
     chapter: ကိုယ်တိုင် ဖြေကြည့်မယ်
-    narration: အကြီးဆုံးပြားတစ်ခါရွှေ့တိုင်း ၂ ယူနစ်ကုန်ပြီး အငယ်တွေကို မူလအတိုင်း ရွှေ့ရင် ၄ ပြားစာ ဘယ်လောက်လဲ။ [[mark:attempt]] ကိုယ့်အဖြေနဲ့ ကိုယ့်အကြောင်းပြချက်ကို အခု ချရေးပါ။ တစ်ဆင့်ကနေ နောက်တစ်ဆင့်ကို ခုန်ကျော်ထားတာ ရှိမရှိ ပြန်စစ်ပါ။ [[mark:solution]] ကုန်ကျစရိတ် ပြောင်းတာ အကြီးဆုံးတစ်ပြားအတွက်ပဲ။ ၃ ပြားအုပ်စုကို နှစ်ခါရွှေ့တဲ့ စရိတ်က ၁၄ ပဲ ရှိသေးတယ်။ အလယ်က ၂ ထည့်ရင် ၁၆ ပါ။
+    narration: အကြီးဆုံးပြားတစ်ခါရွှေ့တိုင်း ၂ ယူနစ်ကုန်ပြီး အငယ်တွေကို မူလအတိုင်း ရွှေ့ရင် ၄ ပြားစာ ဘယ်လောက်လဲ။ [[mark:attempt]] ခဏရပ်ပြီး စမ်းကြည့်ပါဦး။ အကြီးဆုံးပြား မရွှေ့ခင်နဲ့ ရွှေ့ပြီးချိန်မှာ ၃ ပြားပုံ ရွှေ့စရိတ် ပြောင်းသလား။ ဘယ်အဆင့်မှာပဲ ပိုကုန်မလဲ။ [[mark:solution]] ကုန်ကျစရိတ် ပြောင်းတာ အကြီးဆုံးတစ်ပြားအတွက်ပဲ။ ၃ ပြားအုပ်စုကို နှစ်ခါရွှေ့တဲ့ စရိတ်က ၁၄ ပဲ ရှိသေးတယ်။ အလယ်က ၂ ထည့်ရင် ၁၆ ပါ။
     sources:
       - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 21.1   ·   p. 867
         url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
@@ -556,30 +568,44 @@ scenes:
           x: 0.5
           y: 0.62
   - id: recap
-    narration: စာအုပ် စာမျက်နှာ ၈၆၇ ကနေ ပြန်ဖတ်ရင်း ကိုယ်ပိုင်နမူနာတစ်ခု တည်ဆောက်ကြည့်ပါ။ [[mark:result]] ဒီအချက်ကို အခြားနည်းနဲ့ပါ စစ်နိုင်မလား စဉ်းစားပါ။ [[mark:takeaway]] ဒီနည်းမှာ အဆင့်အရေအတွက်က လုပ်ပြနိုင်တဲ့နည်းနဲ့ ရှောင်မရတဲ့ အနည်းဆုံး နှစ်ခု အတူတူရလို့ အကောင်းဆုံးဖြစ်ကြောင်းပါ သိရတယ်။
+    narration: တိုင် ၃ တိုင်နဲ့ ဟနွိုင်း ၃ ပြားကို အနည်းဆုံးအကြိမ်နဲ့ ရွှေ့ရင် အသေးဆုံးပြားကို ဘယ်နှခါ ကိုင်ရမလဲ။ [[mark:result]] ခဏရပ်ပြီး တစ်ခုရွေးပါ။ နောက်တစ်ခုကို ဘာလို့ မရွေးတာလဲ။ [[mark:clue]] ၂ ပြားပုံ ရွှေ့တဲ့အခါ အသေးဆုံးကို ဘယ်နှခါ ကိုင်ရသလဲ။ အဲဒီအပုံကိုရော ဘယ်နှခါ ရွှေ့ရမလဲ။ [[mark:answer]] ၄ ခါပါ။ ၂ ပြားပုံ တစ်ခါရွှေ့တိုင်း အသေးဆုံးကို နှစ်ခါ ကိုင်ရတယ်။ အကြီးဆုံးကို မရွှေ့ခင်ရော ရွှေ့ပြီးမှပါ အဲဒီပုံ ရွှေ့ရတော့ နှစ်ခါနဲ့ မပြီးသေးဘူးနော်။ [[mark:takeaway]] တိုင် ၃ တိုင်မှာ အကြီးဆုံးရွှေ့ဖို့ အပေါ်ပုံကို ဖယ်ပြီး ပြန်တင်ရတယ်။
     sources:
       - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 21.1   ·   p. 867
         url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
     actions:
-      - id: show-recall
+      - id: show-options
         type: slide.show
         at:
           scene: start
-        slideId: recall
+        slideId: choose
       - id: result
         type: slide.point
         at:
           mark: result
         target:
           x: 0.5
-          y: 0.4
+          y: 0.78
+      - id: show-recall
+        type: slide.show
+        at:
+          mark: answer
+        slideId: recall
+      - id: decision
+        type: slide.point
+        at:
+          mark: answer
+          offsetMs: 500
+        target:
+          x: 0.17
+          y: 0.386
       - id: takeaway
         type: slide.point
         at:
           mark: takeaway
         target:
-          x: 0.48
-          y: 0.62
+          x: 0.19
+          y: 0.804
+    chapter: ကိုယ်တိုင် ရွေးကြည့်မယ်
 checks:
   - type: timing.p95Ms
     max: 300

@@ -37,10 +37,22 @@ lesson:
       contentType: html
       name: အဖြေတိုက်ကြည့်ပါ
       content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#112444;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#61e6cc">MCS &nbsp; / &nbsp; 016 &nbsp; &nbsp; <span style="color:#d6ddea">POWER SETS</span></div><div style="position:absolute;top:22%;width:100%;text-align:center;font-weight:700;color:#61e6cc;font-size:2.16vw">အဖြေတိုက်ကြည့်ပါ</div><div data-fit class="math" style="position:absolute;left:8%;top:31%;width:84%;height:40%;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.8;text-wrap:balance;font-size:7.8vw;font-weight:400">1 × 2 × 2 = 4</div><div style="position:absolute;display:flex;gap:1vw;top:78%;left:45%;width:10%"><i style="height:.4vw;flex:1;background:#61e6cc"></i><i style="height:.4vw;flex:1;background:#61e6cc"></i></div></main>
+    - id: choose
+      contentType: html
+      name: ဘယ်အဖြေကို ရွေးမလဲ
+      content: |-
+        <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#112444;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#61e6cc">MCS &nbsp; / &nbsp; 016 &nbsp; &nbsp; <span style="color:#d6ddea">POWER SETS</span></div>
+         <div style="position:absolute;right:8%;top:9%;font-weight:700;color:#61e6cc;font-size:1.93vw">တစ်ခုရွေးပြီး အကြောင်းပြပါ</div>
+         <div data-fit style="position:absolute;left:8%;width:84%;top:19%;height:38%;display:flex;align-items:center;font-size:3.04vw;font-weight:700;line-height:1.8;text-wrap:balance;overflow-wrap:anywhere">ဟင်းလေးမျိုးမှာ တစ်မျိုးစီကို ယူမလား ချန်မလား ရွေးလို့ရတယ်။ ဘာမှ မယူတာပါ ထည့်ရင် ဘယ်နှနည်းလဲ။</div>
+         <div style="position:absolute;left:8%;width:84%;top:62%;height:21%;display:flex;gap:3vw"><div style="background:#ffffff0d;border:0.18vw solid #ffffff4d;border-radius:1vw;display:flex;align-items:center;gap:1.5vw;width:40.5vw;padding:0 1.8vw;font-weight:700;font-size:2.56vw"><b style="color:#ffd378">က</b><span data-fit style="overflow-wrap:anywhere;line-height:1.8">၁၆ နည်း</span></div><div style="background:#ffffff0d;border:0.18vw solid #ffffff4d;border-radius:1vw;display:flex;align-items:center;gap:1.5vw;width:40.5vw;padding:0 1.8vw;font-weight:700;font-size:2.56vw"><b style="color:#ffd378">ခ</b><span data-fit style="overflow-wrap:anywhere;line-height:1.8">၁၅ နည်း</span></div></div></main>
     - id: recall
       contentType: html
-      name: အလွတ်အစုကို မမေ့ပါနဲ့
-      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#112444;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#61e6cc">MCS &nbsp; / &nbsp; 016 &nbsp; &nbsp; <span style="color:#d6ddea">POWER SETS</span></div><div style="position:absolute;top:10%;right:8%;font:600 1.58vw Arial;letter-spacing:.04em;color:#d6ddea">Problem 4.2 &nbsp; · &nbsp; p. 96</div><div style="position:absolute;left:0;width:100%;text-align:center;top:29%;color:#ffd378;font-weight:700;font-size:2.4vw">ပြန်စဉ်းစားကြည့်ပါ</div><div style="position:absolute;left:0;top:40%;height:23%;width:100%;display:flex;justify-content:center;align-items:center;font-size:7.7vw" class="math">card(P(S)) = 2ⁿ</div><div style="position:absolute;top:69%;height:.5vw;left:43%;width:14%;background:#ffd378"></div><div style="position:absolute;bottom:8%;width:100%;text-align:center;color:#c6cfdf;font:1.43vw Arial">Mathematics for Computer Science · Lehman, Leighton &amp; Meyer · 2015 · p. 83 · CC BY-NC-SA 3.0</div></main>
+      name: အဖြေနဲ့ မှတ်နည်း
+      content: |-
+        <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#112444;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#61e6cc">MCS &nbsp; / &nbsp; 016 &nbsp; &nbsp; <span style="color:#d6ddea">POWER SETS</span></div><div style="position:absolute;top:10%;right:8%;font:600 1.58vw Arial;letter-spacing:.04em;color:#d6ddea">Problem 4.2 &nbsp; · &nbsp; p. 96</div>
+         <div style="position:absolute;top:20%;height:20%;left:8%;width:84%;display:flex;align-items:center;gap:2vw;color:#ffd378;font-size:3.3vw;font-weight:bold"><b style="color:#61e6cc">✓ က</b>၁၆ နည်း</div>
+         <div style="position:absolute;left:8%;top:42%;height:8%;width:84%;font:3.65vw Georgia,serif;color:#e4ebf6;white-space:nowrap">#S = n ⇒ #P(S) = 2ⁿ</div>
+         <div data-fit style="position:absolute;top:56%;left:8%;height:23%;width:84%;display:flex;align-items:center;padding-left:2.5vw;border-left:.52vw solid #61e6cc;font-size:2.68vw;line-height:1.85;text-wrap:balance;font-weight:700;overflow-wrap:anywhere">အစုခွဲ ရေတွက်ရင် လွတ်လပ်စွာ ရွေးလို့ရတဲ့ တစ်ခုတိုးတိုင်း နှစ်ဆပါ။</div><div style="position:absolute;bottom:8%;width:100%;text-align:center;color:#c6cfdf;font:1.43vw Arial">Mathematics for Computer Science · Lehman, Leighton &amp; Meyer · 2015 · p. 83 · CC BY-NC-SA 3.0</div></main>
   whiteboardAssets:
     - id: step-0
       kind: text
@@ -273,7 +285,7 @@ scenes:
           - ink-12
         drawMs: 1760
   - id: rule
-    narration: အဖွဲ့ဝင် အန်ခုအတွက် ရွေးချယ်မှု နှစ်မျိုးစီ ရှိတယ်။ [[mark:read]] ထွက်လာတဲ့ အစုခွဲ အားလုံးကို ပြန်စုထားတာကို ပါဝါအက်စ် အေ တီလို့ ခေါ်တယ်။
+    narration: အဖွဲ့ဝင် အန်ခုအတွက် ရွေးချယ်မှု နှစ်မျိုးစီ ရှိတယ်။ [[mark:read]] ထွက်လာတဲ့ အစုခွဲ အားလုံးကို ပြန်စုထားတာကို power set လို့ ခေါ်တယ်။
     sources:
       - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 4.1   ·   p. 81
         url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
@@ -297,7 +309,7 @@ scenes:
           y: 0.62
   - id: experiment
     chapter: Python နဲ့ စစ်ကြည့်မယ်
-    narration: ပထမတစ်ခုကို လက်နဲ့တွက်ပါ။ ဒုတိယတစ်ခုမှာ ဘာပြောင်းသွားလဲ ကြည့်ပါ။ [[mark:focus]] မူလအစုမှာ အဖွဲ့ဝင် လုံးဝမရှိရင် အစုခွဲ ဘယ်နှခု ထွက်မလဲ။ [[mark:execute]] အခု Run နှိပ်ပြီး ခန့်မှန်းချက်ကို တိုက်ကြည့်ရအောင်။ [[mark:compare]] အပေါ်က နှစ်ကြောင်းကို အရင်တိုက်ကြည့်ပါ။
+    narration: ပထမတစ်ခုကို လက်နဲ့တွက်ပါ။ ဒုတိယတစ်ခုမှာ ဘာပြောင်းသွားလဲ ကြည့်ပါ။ [[mark:focus]] မူလအစုမှာ အဖွဲ့ဝင် လုံးဝမရှိရင် အစုခွဲ ဘယ်နှခု ထွက်မလဲ။ [[mark:execute]] အခု Run နှိပ်ပြီး ခန့်မှန်းချက်ကို တိုက်ကြည့်ရအောင်။ [[mark:compare]] ပထမကြောင်းက ၁ ဆိုတာ အလွတ်အစုမှာ အစုခွဲတစ်ခုပဲ ရှိလို့ပါ။ အဲဒါက သူကိုယ်တိုင်ပါ။ ဒုတိယကြောင်းမှာတော့ ထည့်မလား၊ ချန်မလား နှစ်ခါရွေးလို့ ၄ မျိုး ရတယ်။
     sources:
       - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 4.1   ·   p. 81
         url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
@@ -317,7 +329,7 @@ scenes:
           mark: focus
         target:
           file: main.py
-          text: cases = [0, 2]
+          text: product([0,1],repeat=n)
       - id: run
         type: runtime.run
         at:
@@ -368,7 +380,7 @@ scenes:
           text: 3 => 8
   - id: exercise
     chapter: ကိုယ်တိုင် ဖြေကြည့်မယ်
-    narration: အေ မဖြစ်မနေ ပါရမယ်ဆိုရင် အစုခွဲ ဘယ်နှခု ကျန်မလဲ။ [[mark:attempt]] အဖြေမကြည့်ခင် ကိုယ့်နည်းနဲ့ တစ်ခါတွက်ကြည့်ပါ။ စာရွက်ပေါ်မှာ ကိုယ့်အဖြေ မှန်ကြောင်း သူငယ်ချင်းတစ်ယောက်ကို ရှင်းပြသလို ရေးကြည့်ပါ။ [[mark:solution]] ပထမနေရာမှာ ၁ လို့ သတ်မှတ်ထားရင် ရွေးစရာ တစ်မျိုးပဲ ကျန်မယ်။ နောက်နှစ်နေရာကို လွတ်လပ်စွာ ရွေးလို့ လေးမျိုးရပါတယ်။
+    narration: အေ မဖြစ်မနေ ပါရမယ်ဆိုရင် အစုခွဲ ဘယ်နှခု ကျန်မလဲ။ [[mark:attempt]] ခဏရပ်ပြီး စမ်းကြည့်ပါဦး။ အေ ရှေ့မှာ အမှန်ခြစ်ပြီးသားလို့ ထားပါ။ ကိုယ်တိုင် ခြစ်ချင်မှ ခြစ်လို့ရတဲ့ နေရာ ဘယ်နှခု ကျန်လဲ။ [[mark:solution]] ပထမနေရာမှာ ၁ လို့ သတ်မှတ်ထားရင် ရွေးစရာ တစ်မျိုးပဲ ကျန်မယ်။ နောက်နှစ်နေရာကို လွတ်လပ်စွာ ရွေးလို့ လေးမျိုးရပါတယ်။
     sources:
       - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 4.1   ·   p. 81
         url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
@@ -399,32 +411,46 @@ scenes:
           x: 0.5
           y: 0.62
   - id: recap
-    narration: မူရင်းစာအုပ် စာမျက်နှာ ၉၆ မှာရှိတဲ့ အခန်း ၄ ရဲ့ ပုစ္ဆာနံပါတ် ၂ ကို ဆက်ဖြေကြည့်ပါ။ [[mark:result]] ဘုတ်ပေါ်ကနေ ဒီအချက်အထိ ရောက်ဖို့ အရေးကြီးဆုံး ခြေလှမ်းတစ်လှမ်းကို ကိုယ့်စကားနဲ့ ပြောကြည့်ပါ။ [[mark:takeaway]] ထွက်လာတဲ့ အစုခွဲ အားလုံးကို ပြန်စုထားတာကို ပါဝါအက်စ် အေ တီလို့ ခေါ်တယ်။
+    narration: ဟင်းလေးမျိုးမှာ တစ်မျိုးစီကို ယူမလား ချန်မလား ရွေးလို့ရတယ်။ ဘာမှ မယူတာပါ ထည့်ရင် ဘယ်နှနည်းလဲ။ [[mark:result]] ဒီမှာ ခဏရပ်ပါ။ ကိုယ့်အဖြေကို သူငယ်ချင်းကို ရှင်းပြသလို ပြောကြည့်ပါ။ [[mark:clue]] ဟင်းတစ်မျိုးစီရဲ့ ဘေးမှာ ယူမယ်၊ ချန်မယ် ဆိုပြီး အမှန်ခြစ်ဖို့ အကွက်နှစ်ကွက်စီ ဆွဲကြည့်ပါ။ [[mark:answer]] ဆယ့်ခြောက်နည်းပါ။ လေးနေရာစလုံးမှာ နှစ်မျိုးစီ ရွေးခွင့်ရှိတယ်။ ဆယ့်ငါးလို့ ရရင် အားလုံးကို ချန်ခဲ့တဲ့ တစ်နည်း ပျောက်သွားပြီနော်။ [[mark:takeaway]] အစုခွဲ ရေတွက်ရင် လွတ်လပ်စွာ ရွေးလို့ရတဲ့ တစ်ခုတိုးတိုင်း နှစ်ဆပါ။
     sources:
       - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 4.1   ·   p. 81
         url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
       - title: Mathematics for Computer Science · Problem 4.2 · p. 96
         url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
     actions:
-      - id: show-recall
+      - id: show-options
         type: slide.show
         at:
           scene: start
-        slideId: recall
+        slideId: choose
       - id: result
         type: slide.point
         at:
           mark: result
         target:
           x: 0.5
-          y: 0.4
+          y: 0.78
+      - id: show-recall
+        type: slide.show
+        at:
+          mark: answer
+        slideId: recall
+      - id: decision
+        type: slide.point
+        at:
+          mark: answer
+          offsetMs: 500
+        target:
+          x: 0.17
+          y: 0.386
       - id: takeaway
         type: slide.point
         at:
           mark: takeaway
         target:
-          x: 0.48
-          y: 0.62
+          x: 0.19
+          y: 0.804
+    chapter: ကိုယ်တိုင် ရွေးကြည့်မယ်
 checks:
   - type: timing.p95Ms
     max: 300

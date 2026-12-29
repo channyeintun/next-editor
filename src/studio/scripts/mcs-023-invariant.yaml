@@ -38,10 +38,22 @@ lesson:
       contentType: html
       name: အဖြေတိုက်ကြည့်ပါ
       content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#112444;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#61e6cc">MCS &nbsp; / &nbsp; 023 &nbsp; &nbsp; <span style="color:#d6ddea">STATE INVARIANTS</span></div><div style="position:absolute;top:22%;width:100%;text-align:center;font-weight:700;color:#61e6cc;font-size:2.16vw">အဖြေတိုက်ကြည့်ပါ</div><div data-fit class="math" style="position:absolute;left:8%;top:31%;width:84%;height:40%;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.8;text-wrap:balance;font-size:7.8vw;font-weight:400">12 = 3·3 + 3</div><div style="position:absolute;display:flex;gap:1vw;top:78%;left:45%;width:10%"><i style="height:.4vw;flex:1;background:#61e6cc"></i><i style="height:.4vw;flex:1;background:#61e6cc"></i></div></main>
+    - id: choose
+      contentType: html
+      name: ဘယ်အဖြေကို ရွေးမလဲ
+      content: |-
+        <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#112444;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#61e6cc">MCS &nbsp; / &nbsp; 023 &nbsp; &nbsp; <span style="color:#d6ddea">STATE INVARIANTS</span></div>
+         <div style="position:absolute;right:8%;top:9%;font-weight:700;color:#61e6cc;font-size:1.93vw">တစ်ခုရွေးပြီး အကြောင်းပြပါ</div>
+         <div data-fit style="position:absolute;left:8%;width:84%;top:19%;height:38%;display:flex;align-items:center;font-size:3.04vw;font-weight:700;line-height:1.8;text-wrap:balance;overflow-wrap:anywhere">ခြင်းနှစ်လုံးထဲက ဘယ်တစ်လုံးကမဆို ပန်းသီးနှစ်လုံးစီ တခြားခြင်းထဲ ရွှေ့တယ်။ ဘာမပြောင်းဘူးလဲ။</div>
+         <div style="position:absolute;left:8%;width:84%;top:62%;height:21%;display:flex;gap:3vw"><div style="background:#ffffff0d;border:0.18vw solid #ffffff4d;border-radius:1vw;display:flex;align-items:center;gap:1.5vw;width:40.5vw;padding:0 1.8vw;font-weight:700;font-size:2.56vw"><b style="color:#ffd378">က</b><span data-fit style="overflow-wrap:anywhere;line-height:1.8">တစ်ခြင်းစီက အရေအတွက်</span></div><div style="background:#ffffff0d;border:0.18vw solid #ffffff4d;border-radius:1vw;display:flex;align-items:center;gap:1.5vw;width:40.5vw;padding:0 1.8vw;font-weight:700;font-size:2.56vw"><b style="color:#ffd378">ခ</b><span data-fit style="overflow-wrap:anywhere;line-height:1.8">နှစ်ခြင်းပေါင်း အရေအတွက်</span></div></div></main>
     - id: recall
       contentType: html
-      name: အခြေအနေပြောင်းလည်း ဘာမပြောင်းသလဲ
-      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#112444;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#61e6cc">MCS &nbsp; / &nbsp; 023 &nbsp; &nbsp; <span style="color:#d6ddea">STATE INVARIANTS</span></div><div style="position:absolute;top:10%;right:8%;font:600 1.58vw Arial;letter-spacing:.04em;color:#d6ddea">Problem 5.30 &nbsp; · &nbsp; p. 159</div><div style="position:absolute;left:0;width:100%;text-align:center;top:29%;color:#ffd378;font-weight:700;font-size:2.4vw">ပြန်စဉ်းစားကြည့်ပါ</div><div style="position:absolute;left:0;top:40%;height:23%;width:100%;display:flex;justify-content:center;align-items:center;font-size:6.217391304347826vw" class="math">n = 3q + r,   0 ≤ r &lt; 3</div><div style="position:absolute;top:69%;height:.5vw;left:43%;width:14%;background:#ffd378"></div><div style="position:absolute;bottom:8%;width:100%;text-align:center;color:#c6cfdf;font:1.43vw Arial">Mathematics for Computer Science · Lehman, Leighton &amp; Meyer · 2015 · pp. 132–134 · CC BY-NC-SA 3.0</div></main>
+      name: အဖြေနဲ့ မှတ်နည်း
+      content: |-
+        <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#112444;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#61e6cc">MCS &nbsp; / &nbsp; 023 &nbsp; &nbsp; <span style="color:#d6ddea">STATE INVARIANTS</span></div><div style="position:absolute;top:10%;right:8%;font:600 1.58vw Arial;letter-spacing:.04em;color:#d6ddea">Problem 5.30 &nbsp; · &nbsp; p. 159</div>
+         <div style="position:absolute;top:20%;height:20%;left:8%;width:84%;display:flex;align-items:center;gap:2vw;color:#ffd378;font-size:3.3vw;font-weight:bold"><b style="color:#61e6cc">✓ ခ</b>နှစ်ခြင်းပေါင်း အရေအတွက်</div>
+         <div style="position:absolute;left:8%;top:42%;height:8%;width:84%;font:3.65vw Georgia,serif;color:#e4ebf6;white-space:nowrap">r ≥ 3 ⇒ (r−3) + 3(q+1) = r + 3q</div>
+         <div data-fit style="position:absolute;top:56%;left:8%;height:23%;width:84%;display:flex;align-items:center;padding-left:2.5vw;border-left:.52vw solid #61e6cc;font-size:2.68vw;line-height:1.85;text-wrap:balance;font-weight:700;overflow-wrap:anywhere">မပြောင်းတဲ့အချက်ကို အစမှာစစ်၊ တစ်လှမ်း ရွှေ့ပြီးလည်း ပြန်စစ်ပါ။</div><div style="position:absolute;bottom:8%;width:100%;text-align:center;color:#c6cfdf;font:1.43vw Arial">Mathematics for Computer Science · Lehman, Leighton &amp; Meyer · 2015 · pp. 132–134 · CC BY-NC-SA 3.0</div></main>
   whiteboardAssets:
     - id: step-0
       kind: text
@@ -342,7 +354,7 @@ scenes:
           y: 0.62
   - id: experiment
     chapter: Python နဲ့ စစ်ကြည့်မယ်
-    narration: အဖြေမကြည့်ခင် ဂဏန်းတွေကို ကိုယ်တိုင် အစားထိုးကြည့်ရအောင်။ [[mark:focus]] လက်ကျန် အတိအကျ ၃ ရှိနေရင် ဆက်ထုပ်ရမယ်။ ၁၂ ကို ထည့်ကြည့်တဲ့အခါ အကြွင်း ဘယ်လောက်ရမလဲ။ [[mark:execute]] တွက်ထားတာနဲ့ တိုက်ကြည့်ဖို့ Run နှိပ်မယ်။ [[mark:compare]] ဒုတိယရလဒ်ကို စာရွက်ပေါ်မှာ မှတ်ထားပါ။
+    narration: အဖြေမကြည့်ခင် ဂဏန်းတွေကို ကိုယ်တိုင် အစားထိုးကြည့်ရအောင်။ [[mark:focus]] လက်ကျန် အတိအကျ ၃ ရှိနေရင် ဆက်ထုပ်ရမယ်။ ၁၂ ကို ထည့်ကြည့်တဲ့အခါ အကြွင်း ဘယ်လောက်ရမလဲ။ [[mark:execute]] တွက်ထားတာနဲ့ တိုက်ကြည့်ဖို့ Run နှိပ်မယ်။ [[mark:compare]] ၁၂ ထဲက ၃ ကို ၄ ကြိမ် နုတ်ပြီး အကြွင်း သုညရတယ်။ စားလဒ် ၄ ကို ၃ နဲ့ ပြန်မြှောက်ရင် မူလ ၁၂ ကို ပြန်ရတယ်။
     sources:
       - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 5.4   ·   p. 130
         url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
@@ -362,7 +374,7 @@ scenes:
           mark: focus
         target:
           file: main.py
-          text: cases = [10, 12]
+          text: r-3,q+1
       - id: run
         type: runtime.run
         at:
@@ -413,7 +425,7 @@ scenes:
           text: 2 => (0, 2)
   - id: exercise
     chapter: ကိုယ်တိုင် ဖြေကြည့်မယ်
-    narration: လက်ကျန် ၃ ထက် ကြီးမှသာ ဆက်ထုပ်ရင် ဘာမှားမလဲ။ [[mark:attempt]] ဒီမှာ ခဏရပ်ထားပြီး အရင်ဆုံး ပေးထားချက်ကို ရေးချပါ။ ဘယ်အဆင့်မှာ ခုနက သဘောတရားကို သုံးမလဲ။ [[mark:solution]] ၁၂ ကနေ ၉၊ ၆၊ ၃ အထိ လျော့ပြီး ရပ်သွားတယ်။ စုစုပေါင်းတော့ မှန်နေသေးတယ်။ အကြွင်း ၃ ထက်ငယ်ရမယ့် စည်းကမ်းပဲ ပျက်တာပါ။
+    narration: လက်ကျန် ၃ ထက် ကြီးမှသာ ဆက်ထုပ်ရင် ဘာမှားမလဲ။ [[mark:attempt]] ခဏရပ်ပြီး စမ်းကြည့်ပါဦး။ တစ်ဆယ့်နှစ်ခုကို သုံးခုစီ ထုပ်ကြည့်ပါ။ နောက်ဆုံး သုံးခုတိတိ ကျန်ရင် စည်းကမ်းအသစ်က ထုပ်ခွင့်ပေးသေးလား။ [[mark:solution]] ၁၂ ကနေ ၉၊ ၆၊ ၃ အထိ လျော့ပြီး ရပ်သွားတယ်။ စုစုပေါင်းတော့ မှန်နေသေးတယ်။ အကြွင်း ၃ ထက်ငယ်ရမယ့် စည်းကမ်းပဲ ပျက်တာပါ။
     sources:
       - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 5.4   ·   p. 130
         url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
@@ -444,32 +456,46 @@ scenes:
           x: 0.5
           y: 0.62
   - id: recap
-    narration: မူရင်းစာအုပ် စာမျက်နှာ ၁၅၉ မှာရှိတဲ့ အခန်း ၅ ရဲ့ ပုစ္ဆာနံပါတ် ၃၀ ကို ဆက်ဖြေကြည့်ပါ။ [[mark:result]] ပေးထားချက်တစ်ခု ပြောင်းလိုက်ရင် ဘယ်အဆင့်ကစပြီး ပြန်တွက်ရမလဲ စဉ်းစားပါ။ [[mark:takeaway]] လျော့သွားတဲ့ အနုတ်မဟုတ်သော ကိန်းပြည့်က ရပ်မယ်ဆိုတာ သီးခြားအာမခံပေးတယ်။
+    narration: ခြင်းနှစ်လုံးထဲက ဘယ်တစ်လုံးကမဆို ပန်းသီးနှစ်လုံးစီ တခြားခြင်းထဲ ရွှေ့တယ်။ ဘာမပြောင်းဘူးလဲ။ [[mark:result]] နှစ်ခုထဲက တစ်ခုကို ရွေးပြီးမှ ဆက်ကြည့်ရအောင်။ ဘာကြောင့်လဲဆိုတာလည်း ရေးထားပါဦး။ [[mark:clue]] တစ်ခြင်းက လျော့သွားသလောက် နောက်တစ်ခြင်းမှာ ဘယ်လောက် တိုးလာလဲ။ [[mark:answer]] နှစ်ခြင်းပေါင်း အရေအတွက်ပါ။ တစ်ဖက်က နှစ်လုံး လျော့ချိန်မှာ တစ်ဖက်က နှစ်လုံး တိုးလာလို့ပါ။ တစ်ခြင်းစီကိုပဲ ကြည့်ရင်တော့ နှစ်လုံးစီ ပြောင်းနေတယ်နော်။ [[mark:takeaway]] မပြောင်းတဲ့အချက်ကို အစမှာစစ်၊ တစ်လှမ်း ရွှေ့ပြီးလည်း ပြန်စစ်ပါ။
     sources:
       - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 5.4   ·   p. 130
         url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
       - title: Mathematics for Computer Science · Problem 5.30 · p. 159
         url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
     actions:
-      - id: show-recall
+      - id: show-options
         type: slide.show
         at:
           scene: start
-        slideId: recall
+        slideId: choose
       - id: result
         type: slide.point
         at:
           mark: result
         target:
           x: 0.5
-          y: 0.4
+          y: 0.78
+      - id: show-recall
+        type: slide.show
+        at:
+          mark: answer
+        slideId: recall
+      - id: decision
+        type: slide.point
+        at:
+          mark: answer
+          offsetMs: 500
+        target:
+          x: 0.17
+          y: 0.386
       - id: takeaway
         type: slide.point
         at:
           mark: takeaway
         target:
-          x: 0.48
-          y: 0.62
+          x: 0.19
+          y: 0.804
+    chapter: ကိုယ်တိုင် ရွေးကြည့်မယ်
 checks:
   - type: timing.p95Ms
     max: 300

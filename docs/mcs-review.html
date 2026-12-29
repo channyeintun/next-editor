@@ -1,0 +1,1079 @@
+<!doctype html>
+<html lang="my">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ကွန်ပျူတာသိပ္ပံအတွက် သင်္ချာ · ကိုယ်တိုင် လေ့ကျင့်မယ်</title>
+  <style>
+    :root {
+      --ink: #152d45;
+      --teal: #05665e;
+      --muted: #496277;
+      --line: #cfdad8;
+      --tint: #e8f4ee;
+      --rust: #a8421a;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #f5f6f0;
+      font:
+        17px/1.95 Arial,
+        "Myanmar Sangam MN",
+        "Noto Sans Myanmar",
+        sans-serif;
+    }
+    header {
+      background: var(--ink);
+      color: white;
+    }
+    header > div,
+    main,
+    footer {
+      max-width: 980px;
+      margin: auto;
+      padding: 0 24px;
+    }
+    header > div,
+    .row,
+    nav,
+    .controls,
+    .choices,
+    .pairs,
+    .switch {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header > div,
+    .row,
+    .controls {
+      justify-content: space-between;
+    }
+    header > div {
+      padding-block: 16px;
+    }
+    .logo,
+    .eyebrow {
+      font: 700 12px/1.4 Arial;
+      letter-spacing: 0.13em;
+    }
+    .logo {
+      color: #9bead6;
+      font-size: 20px;
+      letter-spacing: 0.07em;
+    }
+    .logo span {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      color: white;
+      border-left: 1px solid #ffffff60;
+      margin-left: 12px;
+      padding-left: 14px;
+    }
+    button,
+    input,
+    select {
+      font: inherit;
+      color: inherit;
+      max-width: 100%;
+    }
+    button,
+    select {
+      background: white;
+      border: 1px solid #b8cac8;
+      border-radius: 9px;
+      cursor: pointer;
+      padding: 7px 16px;
+    }
+    button:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+    button:focus-visible,
+    select:focus-visible,
+    input:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #e39520;
+      outline-offset: 4px;
+    }
+    button:disabled {
+      opacity: 0.62;
+      cursor: default;
+    }
+    a,
+    .eyebrow {
+      color: var(--teal);
+    }
+    nav {
+      gap: 20px;
+    }
+    nav a {
+      color: #eef7f6;
+      text-decoration: none;
+      font-size: 16px;
+      padding: 6px 0;
+      border-bottom: 2px solid transparent;
+    }
+    nav a[aria-current] {
+      border-bottom-color: #82d9be;
+      color: #9bead6;
+    }
+    h1 {
+      text-wrap: balance;
+      font-size: clamp(21px, 3vw, 28px);
+      line-height: 1.9;
+      margin: 18px 0;
+    }
+    h2 {
+      font-size: 1.25em;
+      margin: 12px 0;
+    }
+    p {
+      margin: 6px 0;
+    }
+    .controls {
+      margin: 28px auto 18px;
+      font-size: 16px;
+    }
+    .controls select {
+      flex: 1 1 215px;
+      max-width: 100%;
+      min-width: 0;
+    }
+    .panel {
+      padding: clamp(20px, 4vw, 42px);
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 5px 0 #18314508;
+    }
+    .panel .row {
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .choices {
+      margin: 26px 0;
+      align-items: stretch;
+    }
+    .choices button {
+      flex: 1 1 235px;
+      padding: 17px 20px;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-weight: 700;
+      font-size: 19px;
+    }
+    .choices b {
+      display: block;
+      min-width: 36px;
+      line-height: 36px;
+      text-align: center;
+      color: var(--teal);
+      background: var(--tint);
+      border-radius: 50%;
+    }
+    .choices button.right,
+    .primary {
+      color: white;
+      background: var(--teal);
+      border-color: transparent;
+      opacity: 1;
+    }
+    .primary:hover {
+      color: white;
+      background: #164d48;
+    }
+    .choices button.miss {
+      color: #89300b;
+      background: #fff1e8;
+      border-color: #b55327;
+      opacity: 1;
+    }
+    .response:not(:empty),
+    .note {
+      margin: 18px 0;
+      padding: 16px 20px;
+      background: var(--tint);
+      border-left: 4px solid var(--teal);
+    }
+    .response.retry {
+      border-color: var(--rust);
+      background: #fff4e9;
+    }
+    .response b {
+      display: block;
+    }
+    .response p {
+      margin: 6px 0;
+    }
+    .math,
+    .equation,
+    .demo {
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.45;
+    }
+    .math {
+      font-size: 22px;
+      overflow-wrap: anywhere;
+    }
+    .muted,
+    footer {
+      color: var(--muted);
+      font-size: 15px;
+    }
+    footer {
+      padding-block: 30px;
+    }
+    .book {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+      gap: 18px;
+    }
+    .card {
+      padding: 22px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      break-inside: avoid;
+    }
+    .number {
+      color: var(--teal);
+      font-variant-numeric: tabular-nums;
+      padding-right: 10px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font: 700 18px/1.4 Arial;
+    }
+    .equation,
+    .demo {
+      overflow-wrap: anywhere;
+      font-size: 20px;
+    }
+    .equation {
+      color: var(--teal);
+      border-block: 1px solid var(--line);
+      padding-block: 8px;
+    }
+    .demo {
+      font-size: 18px;
+      margin-top: 12px;
+    }
+    .card p {
+      font-size: 16px;
+    }
+    .card a {
+      font-size: 15px;
+    }
+    #lab {
+      margin-top: 28px;
+    }
+    #lab .pairs {
+      justify-content: center;
+      padding: 24px 0;
+    }
+    .matrix {
+      padding: 8px;
+      border-inline: 2px solid;
+      border-radius: 6px;
+      display: grid;
+      gap: 8px;
+    }
+    .matrix button,
+    .matrix input {
+      font: 700 21px/1.2 Georgia;
+      text-align: center;
+      color: var(--ink);
+      padding: 10px 8px;
+      min-width: 0;
+    }
+    .matrix button {
+      display: flex;
+      justify-content: space-around;
+      width: 180px;
+    }
+    .matrix button[aria-pressed="true"] {
+      background: #ffe8bf;
+      border-color: #ab6017;
+      color: #743807;
+    }
+    .matrix input {
+      width: 62px;
+      background: var(--tint);
+      border: 1px solid #98c4b2;
+      border-radius: 6px;
+    }
+    .factor {
+      text-align: center;
+    }
+    .factor small {
+      font: bold 18px/2 Arial;
+    }
+    .switch {
+      justify-content: center;
+    }
+    .switch input {
+      border: 1px solid #95a7af;
+      border-radius: 7px;
+      line-height: 2;
+      width: 110px;
+      padding-inline: 10px;
+    }
+    #paper {
+      display: none;
+    }
+    @media (max-width: 600px) {
+      main,
+      header > div,
+      footer {
+        padding-inline: 14px;
+      }
+      nav {
+        gap: 14px;
+      }
+      nav a,
+      .controls,
+      .row {
+        font-size: 14px;
+      }
+      .logo span {
+        font-size: 10px;
+      }
+      .matrix {
+        padding: 5px;
+      }
+      .matrix button {
+        width: 105px;
+      }
+      .matrix input {
+        width: 52px;
+      }
+      .matrix button,
+      .matrix input {
+        font-size: 17px;
+      }
+      .panel .row {
+        gap: 8px;
+      }
+      .controls select {
+        flex-basis: 100%;
+        width: 100%;
+      }
+      #lab .pairs {
+        gap: 7px;
+      }
+      .math {
+        font-size: 19px;
+      }
+    }
+    @page {
+      size: A4;
+      margin: 0;
+    }
+    @media print {
+      body {
+        background: white;
+        font-size: 10pt;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+      header,
+      main,
+      footer {
+        display: none;
+      }
+      #paper {
+        display: block;
+      }
+      .sheet {
+        width: 210mm;
+        height: 296.8mm;
+        padding: 12mm 12mm 9mm;
+        break-after: page;
+        display: flex;
+        flex-direction: column;
+      }
+      .sheet:last-child {
+        break-after: auto;
+      }
+      .sheet h1 {
+        margin: 1.5mm 0 4mm;
+        font-size: 16pt;
+        line-height: 1.8;
+      }
+      .sheet .eyebrow {
+        font-size: 8.2pt;
+      }
+      .sheet .row {
+        border-top: 1.3pt solid var(--ink);
+        padding-top: 3mm;
+      }
+      .sheet .pageNo {
+        color: var(--teal);
+        font: bold 12pt Arial;
+      }
+      .sheet .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4mm 5mm;
+        grid-template-rows: repeat(4, 1fr);
+        flex: 1;
+        min-height: 0;
+      }
+      .card {
+        border: 0;
+        border-top: 1pt solid #68a196;
+        border-radius: 0;
+        padding: 3.1mm 0 0;
+        display: flex;
+        flex-direction: column;
+        gap: 2.1mm;
+      }
+      .card h2 {
+        font-size: 11pt;
+        margin: 0;
+      }
+      .card p {
+        font-size: 11pt;
+        line-height: 1.85;
+        margin: 0;
+        min-height: 3.7em;
+        text-wrap: balance;
+      }
+      .equation,
+      .demo {
+        font-size: 11pt;
+        line-height: 1.36;
+        margin: 0;
+      }
+      .equation {
+        background: #edf6f1;
+        padding: 1.8mm;
+        border: 0;
+        color: #005449;
+      }
+      .demo {
+        color: #743807;
+        font-size: 10.6pt;
+      }
+      .sheet .base {
+        border-top: 1px solid var(--line);
+        padding-top: 2.6mm;
+        margin-top: 3.5mm;
+        font: 8.1pt Arial;
+        color: var(--muted);
+      }
+      .plate {
+        grid-column: 1/3;
+        grid-row: 1/3;
+        padding: 6mm;
+        border: 1pt solid #7aaea3;
+        border-radius: 3mm;
+      }
+      .plate h2 {
+        font-size: 14pt;
+        margin: 0;
+      }
+      .plate p {
+        font-size: 11pt;
+        line-height: 1.9;
+      }
+      .plate svg {
+        width: 100%;
+        height: 58mm;
+        margin-top: 2mm;
+      }
+    }
+  </style>
+  <header>
+    <div>
+      <div class="logo">MCS<span>MATH FOR COMPUTER SCIENCE</span></div>
+      <nav aria-label="လေ့ကျင့်နည်း">
+        <a href="#practice">လေ့ကျင့်မယ်</a><a href="#matrix">မက်ထရစ်</a><a href="#notes">မှတ်စုတို</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section id="practice">
+      <div class="controls">
+        <select id="lesson" aria-label="သင်ခန်းစာ ရွေးပါ"></select>
+        <select id="chapter" aria-label="ပြီးထားတဲ့ အခန်း ရွေးပါ"></select>
+        <button id="mix">ရောပြီး ဖြေမယ်</button>
+      </div>
+      <article class="panel">
+        <div class="row"><span class="eyebrow" id="topic"></span><span id="position"></span></div>
+        <h1 id="question" tabindex="-1"></h1>
+        <p class="muted">အဖြေတစ်ခု ရွေးပြီး ဘာကြောင့်လဲ ကိုယ့်စကားနဲ့ ပြောကြည့်ပါ။</p>
+        <div id="options" class="choices"></div>
+        <div id="response" role="status" class="response"></div>
+        <div class="row">
+          <button id="hint">သဲလွန်စ ကြည့်မယ်</button
+          ><button class="primary" id="next" hidden>နောက်တစ်ပုဒ် →</button>
+        </div>
+      </article>
+      <p class="muted" id="guide">ပြီးထားတဲ့ အခန်းကို ရွေးပြီး ရောဖြေကြည့်ပါ။ အရင်အခန်းတွေက မေးခွန်းတွေပါ ပါမယ်။</p>
+    </section>
+    <section id="lab" class="panel" hidden>
+      <div class="eyebrow">041 &nbsp; / &nbsp; MATRIX MULTIPLICATION</div>
+      <h1>အတွင်းကိုစစ်၊ အပြင်ကိုယူ</h1>
+      <p>
+        ကားသုံးစီးက ရပ်ကွက်နှစ်ခုကို လူပို့တယ်။ ဘယ်ဘက်က အတန်းတစ်တန်းကို ရွေးပါ။ တစ်ခေါက်မှာ ပို့နိုင်တဲ့ လူဦးရေကို အစဉ်လိုက် ရေးထားတယ်။ ညာဘက်က
+        ခေါက်ရေကို ပြောင်းပြီး စမ်းကြည့်ပါ။
+      </p>
+      <div class="pairs" id="product">
+        <div class="factor">
+          <small>2 × 3</small>
+          <div class="matrix" id="rows"></div>
+        </div>
+        <span aria-hidden="true">×</span>
+        <div class="factor">
+          <small>3 × 1</small>
+          <div class="matrix" id="trips"></div>
+        </div>
+      </div>
+      <div class="switch">
+        <button id="reverse">နေရာ လဲမယ်</button><button id="reset">အစက ပြန်စမယ်</button>
+      </div>
+      <div id="shape" class="note" role="status"></div>
+      <form id="calculate">
+        <div class="switch">
+          <label for="total" id="dot" class="math"></label
+          ><input
+            id="total"
+            inputmode="numeric"
+            autocomplete="off"
+            required
+            placeholder="?"
+            aria-label="လူဦးရေ"
+          /><button class="primary">စစ်မယ်</button>
+        </div>
+        <div id="result" class="response" role="status"></div>
+      </form>
+      <p class="muted">တတိယကားကို တစ်ခေါက် ထွက်ခိုင်းရင် ဘယ်ရပ်ကွက်က လူဘယ်နှယောက် ပိုရောက်မလဲ။</p>
+    </section>
+    <section id="notes" hidden>
+      <div class="controls">
+        <input
+          style="
+            max-width: 100%;
+            padding: 7px 12px;
+            flex: 1;
+            min-width: 145px;
+            border: 1px solid #b8cac8;
+            border-radius: 8px;
+          "
+          type="search"
+          id="search"
+          placeholder="နံပါတ်၊ မှတ်နည်း၊ English"
+          aria-label="မှတ်စု ရှာရန်"
+        />
+        <button id="print">၁၆ မျက်နှာ ပုံနှိပ်မယ်</button>
+      </div>
+      <div id="cards" class="book"></div>
+    </section>
+  </main>
+  <footer>
+    MIT 6.042J ·
+    <a
+      href="https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/"
+      >Mathematics for Computer Science</a
+    >
+    · Lehman, Leighton &amp; Meyer (2015) · Adapted practice and notes ·
+    <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>
+  </footer>
+  <div id="paper"></div>
+  <template id="matrix-example">
+    <section class="plate">
+      <h2><span class="number">041</span> အတွင်းကိုစစ်၊ အပြင်ကိုယူ</h2>
+      <p>
+        ဘယ်ဘက် တိုင်ရေနဲ့ ညာဘက် အတန်းရေ ညီမှ မြှောက်လို့ရတယ်။ အဖြေရဲ့ အရွယ်အစားကို အပြင်က ကိန်းနှစ်ခုနဲ့ ရေးပါ။ အတန်းတစ်တန်းနဲ့ တိုင်တစ်တိုင်ကို
+        တွဲမြှောက်ပြီး ပေါင်းပါ။
+      </p>
+      <svg
+        viewBox="0 0 640 208"
+        xmlns="http://www.w3.org/2000/svg"
+        fill="#122847"
+        font-size="22"
+        font-family="Georgia,serif"
+        aria-label="2 by 3 times 3 by 1 gives 2 by 1"
+      >
+        <rect x="25" y="72" width="151" height="38" rx="8" fill="#fcebd3" />
+        <rect x="25" y="118" width="151" height="38" rx="8" fill="#e8edf9" />
+        <rect x="219" y="52" width="50" height="125" rx="8" fill="#e5f3ec" />
+        <path
+          d="M31 62H18V166H31 M170 62H183V166H170 M224 44H212V185H224 M264 44H276V185H264"
+          fill="none"
+          stroke="#152d45"
+          stroke-width="2"
+        />
+        <g text-anchor="middle" font-weight="bold">
+          <text x="100" y="25">2 × <tspan fill="#007166">3</tspan></text>
+          <text x="244" y="25"><tspan fill="#007166">3</tspan> × 1</text>
+          <text x="460" y="25">→ 2 × 1</text>
+          <text y="99" fill="#8d3a16">
+            <tspan x="52">2</tspan><tspan x="100">0</tspan><tspan x="150">3</tspan>
+          </text>
+          <text y="145" fill="#254e92">
+            <tspan x="52">5</tspan><tspan x="100">6</tspan><tspan x="150">8</tspan>
+          </text>
+          <text fill="#006458">
+            <tspan x="244" y="81">3</tspan><tspan x="244" y="122">2</tspan
+            ><tspan x="244" y="163">0</tspan>
+          </text>
+        </g>
+        <text x="310" y="99" fill="#8d3a16">2 × 3 + 0 × 2 + 3 × 0 = 6</text>
+        <text x="310" y="145" fill="#254e92">5 × 3 + 6 × 2 + 8 × 0 = 27</text>
+        <text x="310" y="190" font-size="19">Reverse (3 × 1)(2 × 3) → 1 ≠ 2</text>
+      </svg>
+      <p>အလယ်လမ်းဆုံ တစ်ခုချင်းအတွက် အသွားလမ်းနဲ့ အဆက်လမ်းကို တွဲရေပါ။ လမ်းတစ်ပိုင်း ပြတ်ရင် အဲဒီအတွဲက သုညပဲ ပေးတယ်။</p>
+    </section>
+  </template>
+  <script>
+    // prettier-ignore
+    const lessons = [
+  {"n":1,"topic":"Propositions","cue":"အားလုံးမှန်တယ်ဆိုတာကို ငြင်းဖို့ ဘောင်ထဲက ခြွင်းချက်တစ်ခုနဲ့ ရပြီ။","formula":"¬∀n P(n) ⇔ ∃n ¬P(n)","example":"n = 4 → 4² + 4 + 5 = 25 = 5²","question":"တစ်ထက်ကြီးတဲ့ မကိန်းတိုင်း သုဒ္ဓကိန်းတဲ့။ ဘယ်ကိန်းပြရင် ဒီအဆို ပျက်မလဲ။","options":["၇","၉"],"answer":1,"hint":"တစ်နဲ့ သူကိုယ်တိုင်ကြားမှာ စားလို့ပြတ်တဲ့ ကိန်းလေး ရှာကြည့်ပါ။","why":"ကိုးပါ။ သုံးသုံးလီ ကိုးဆိုတော့ သုံးနဲ့ စားပြတ်နေပြီလေ။ ခုနစ်ကတော့ အဆိုနဲ့ ကိုက်နေတော့ ခြွင်းချက်အဖြစ် သုံးလို့ မရဘူးနော်။"},
+  {"n":2,"topic":"Axioms and inference","cue":"ရလဒ်တူတိုင်း မူလကိန်းပါ တူမလား။ နောက်ပြန်တွက်လို့ ရမရ စစ်ပါ။","formula":"a = b ⇒ f(a) = f(b)","example":"7·0 = 8·0, yet 7 ≠ 8","question":"ကိန်းပြည့်နှစ်ခုကို နှစ်ထပ်တင်လိုက်တော့ နှစ်ခုလုံး ကိုးရတယ်။ မူလကိန်းချင်း တူရမလား။","options":["ကွဲလို့ရတယ်","တူရမယ်"],"answer":0,"hint":"သုံးကို နှစ်ထပ်တင်ကြည့်ပြီး ရှေ့က အပေါင်းကို အနုတ် ပြောင်းကြည့်ပါဦး။","why":"ကွဲလို့ရပါတယ်။ သုံးရော အနုတ်သုံးပါ နှစ်ထပ်တင်ရင် ကိုးရတယ်။ ကိုးကနေ သုံးလို့ပဲ ပြန်ယူမိရင် အနုတ်ဘက်က အဖြေတစ်ခု ကျန်ခဲ့ပြီပေါ့။"},
+  {"n":3,"topic":"Implication","cue":"မြားကို နောက်ပြန်လှည့်ချင်ရင် အပြန်ဘက်ကို သီးသန့် စစ်ပါ။","formula":"4 ∣ n ⇒ 2 ∣ n","example":"Converse fails at 6 · 2 ∣ 6 but 4 ∤ 6","question":"မိုးရွာရင် ကွင်းပိတ်မယ်တဲ့။ ဒီနေ့ ကွင်းပိတ်ထားတာ တွေ့ရင် မိုးရွာလို့ ပိတ်တာပဲလို့ ပြောနိုင်လား။","options":["ပြောနိုင်တယ်","မသေချာသေးဘူး"],"answer":1,"hint":"ကွင်းထဲ မြက်ပြန်စိုက်ဖို့ ပိတ်ထားရင်ရော မူလစည်းကမ်း ပျက်သလား။","why":"မသေချာသေးပါဘူး။ မိုးရွာတဲ့နေ့တိုင်း ပိတ်ပေမဲ့ နေသာတဲ့နေ့လည်း ကွင်းပြင်ဖို့ ပိတ်နိုင်တာပဲလေ။ ပိတ်တိုင်း မိုးရွာတယ်လို့ အပြန်ဘက်ကို ယူမိရင် လွန်သွားပြီ။"},
+  {"n":4,"topic":"Proof by cases","cue":"အခြေအနေတွေ ခွဲစစ်ရင် ထပ်လို့ရတယ်။ လွတ်ကျန်လို့တော့ မရဘူး။","formula":"P ∨ Q, P ⇒ R, Q ⇒ R ⊢ R","example":"n or n+1 is even ⇒ 2 ∣ n(n+1)","question":"ကိန်းပြည့်တွေကို အပေါင်းနဲ့ အနုတ်ဆိုပြီး နှစ်စုခွဲစစ်ရင် စုံပြီလား။","options":["တစ်လုံး ကျန်သေးတယ်","စုံပြီ"],"answer":0,"hint":"ကိန်းမျဉ်းပေါ်မှာ ဘယ်ဘက်ရယ် ညာဘက်ရယ် ခြားပေးတဲ့ နေရာကို ကြည့်ပါဦး။","why":"သုညတစ်လုံး ကျန်သေးတယ်နော်။ ဘယ်ဘက်က အနုတ်၊ ညာဘက်က အပေါင်းဆိုတော့ အလယ်က သုညကို ဘယ်အစုထဲမှာမှ မစစ်ရသေးဘူး။"},
+  {"n":5,"topic":"Biconditionals","cue":"ညီမျှကြောင်းပြဖို့ အသွားရော အပြန်ပါ မှန်ရမယ်။","formula":"(P ⇔ Q) ≡ (P ⇒ Q) ∧ (Q ⇒ P)","example":"n odd ⇒ n² odd · n even ⇒ n² even","question":"ဆယ်နဲ့ စားပြတ်ရင် ငါးနဲ့ စားပြတ်တာ ပြပြီးပြီ။ နှစ်ချက် ညီမျှတယ်ဆိုဖို့ ဘာလိုသေးလဲ။","options":["၅ နဲ့ပြတ်တိုင်း ၁၀ နဲ့ပြတ်ရမယ်","ဆယ်ရဲ့ဆတွေ ထပ်စစ်ရမယ်"],"answer":0,"hint":"အခု သက်သေပြပြီးတဲ့ဘက်မှာ ဘယ်ကိန်းနဲ့ စားပြတ်တာကို အရင် ပေးထားသလဲ။","why":"ငါးနဲ့ပြတ်တိုင်း ဆယ်နဲ့ပြတ်ဖို့ လိုတာပါ။ ဆယ့်ငါးဆိုရင် ငါးနဲ့ပဲ ပြတ်တော့ ညီမျှမနေဘူး။ ဆယ်ရဲ့ဆတွေ ထပ်စစ်တာက အသွားဘက်မှာပဲ ရှိသေးတယ်လေ။"},
+  {"n":6,"topic":"Contradiction","cue":"ဆန့်ကျင်ချက် ရလာရင် ဘယ်ယူဆချက်နဲ့ ငြိသလဲ ပြန်ထောက်ပါ။","formula":"√2 = a/b in lowest terms ⇒ ⊥","example":"a² = 2b² ⇒ a,b even ⇒ gcd(a,b) ≥ 2","question":"အကုန်ချုံ့ပြီးသား အပိုင်းကိန်းတစ်ခုမှာ ဘာတွေ့ရင် အစက ယူဆထားတာနဲ့ ဆန့်ကျင်သွားမလဲ။","options":["ပိုင်းဝေပဲ စုံတယ်","ပိုင်းဝေရော ပိုင်းခြေပါ စုံတယ်"],"answer":1,"hint":"အပိုင်းကိန်းတစ်ခုကို ချုံ့တဲ့အခါ ဘယ်သူတွေကို ကိန်းတစ်ခုတည်းနဲ့ စားရသလဲ။","why":"ပိုင်းဝေရော ပိုင်းခြေပါ စုံမှ နှစ်နဲ့ ထပ်ချုံ့လို့ရပြီး အစက ယူဆချက်နဲ့ ငြိသွားတာပါ။ ပိုင်းဝေပဲ စုံရင်တော့ သုံးပုံနှစ်ပုံလို အချုံ့ဆုံး ဖြစ်နိုင်သေးတယ်။"},
+  {"n":7,"topic":"Well ordering","cue":"အပေါင်းကိန်းပြည့်တွေထဲ ခြွင်းချက်ရှိရင် အငယ်ဆုံးကနေ စစဉ်းစားပါ။","formula":"∅ ≠ B ⊆ ℕ ⇒ min B exists","example":"B = {6, 9, 12, …} ⇒ min B = 6","question":"အပေါင်းကိန်းပြည့်တွေ ထည့်စမ်းတော့ အဖြေမှားစေတဲ့ အငယ်ဆုံးကိန်းက ရှစ်တဲ့။ ခြောက်မှာရော မှားနိုင်သေးလား။","options":["မမှားနိုင်ဘူး","မှားနိုင်သေးတယ်"],"answer":0,"hint":"တစ်ကနေ ငယ်စဉ်ကြီးလိုက် စစ်လာရင် ခြောက်နဲ့ ရှစ် ဘယ်သူ့ကို အရင်တွေ့မလဲ။","why":"ခြောက်မှာ မမှားနိုင်တော့ဘူးပေါ့။ ခြောက်မှာသာ မှားခဲ့ရင် ရှစ်ကို အငယ်ဆုံးလို့ ခေါ်လို့ ဘယ်ရတော့မလဲ။ ရှစ်မှာ မှားတယ်ဆိုတာထက် အငယ်ဆုံးဆိုတဲ့ စကားက ပိုပြောထားတာပါ။"},
+  {"n":8,"topic":"Well-ordered sets","cue":"အစဉ်ကောင်းဆိုရင် အလွတ်မဟုတ်တဲ့ အစုခွဲတိုင်းမှာ အငယ်ဆုံး ရှိတယ်။","formula":"S well ordered, ∅ ≠ B ⊆ S ⇒ min B ∈ B","example":"{1, 1/2, 1/3, …} has no minimum","question":"သုံးထက်ကြီးတဲ့ အပိုင်းကိန်းတွေထဲ အငယ်ဆုံးက သုံးပဲလား။","options":["သုံးပါ","အငယ်ဆုံး မရှိဘူး"],"answer":1,"hint":"သုံးထက်ကြီးတဲ့ အပိုင်းကိန်းတစ်ခု ရွေးပါ။ သူနဲ့ သုံးကြားက အလယ်တည့်တည့်မှာ ဘာရှိမလဲ။","why":"အငယ်ဆုံး မရှိပါဘူး။ သုံးက ဘောင်မှာပဲ ရှိပြီး အစုထဲ မပါဘူးနော်။ ကိုယ်ရွေးတဲ့ကိန်းနဲ့ သုံးကို ပေါင်းပြီး နှစ်နဲ့စားတိုင်း ပိုငယ်တဲ့ အစုဝင်တစ်ခု ရနေဦးမှာပါ။"},
+  {"n":9,"topic":"Truth tables","cue":"နှစ်ခုလုံး မှန်တဲ့အတန်းမှာပဲ OR နဲ့ XOR ကွာတယ်။","formula":"P ⊕ Q ≡ (P ∨ Q) ∧ ¬(P ∧ Q)","example":"1 ∨ 1 = 1 but 1 ⊕ 1 = 0","question":"ဆိုင်က ထီးနဲ့ ဦးထုပ်ထဲက တစ်မျိုးတည်း လက်ဆောင် ရွေးခိုင်းတယ်။ ဘယ်စည်းကမ်း သုံးမလဲ။","options":["OR","XOR"],"answer":1,"hint":"လူတစ်ယောက်က ထီးရော ဦးထုပ်ပါ ယူမယ်ဆို ခွင့်ပြုမှာလား စဉ်းစားကြည့်ပါ။","why":"XOR ကို သုံးပါမယ်။ ထီးပဲဖြစ်ဖြစ် ဦးထုပ်ပဲဖြစ်ဖြစ် တစ်မျိုးဆို ရတယ်။ OR နဲ့ဆို နှစ်မျိုးလုံး ယူတဲ့သူပါ လက်ဆောင်ရသွားမှာပေါ့။"},
+  {"n":10,"topic":"Short-circuit logic","cue":"Python ရဲ့ and နဲ့ or မှာ ရှေ့ကတင် အဖြေသိရင် နောက်က မစစ်တော့ဘူး။","formula":"False and Q ⇒ skip Q in Python","example":"n = 0 → n ≠ 0 fails → skip 12/n","question":"စာရင်းအလွတ် ရနိုင်တယ်။ ပထမဆုံးနာမည် မေ ဟုတ်မဟုတ် စစ်ဖို့ ဘာအရင်လုပ်မလဲ။","options":["စာရင်း မလွတ်တာ စစ်မယ်","ပထမနာမည် ဖတ်မယ်"],"answer":0,"hint":"စာရင်းအလွတ် တကယ်ရောက်လာတဲ့အခါ အရင်ဆုံး လုပ်ခိုင်းတာကို လုပ်လို့ ရပါ့မလား။","why":"စာရင်း မလွတ်တာ အရင်စစ်ပြီး မှန်မှ ပထမနာမည် ဖတ်ပါမယ်။ အလွတ်ဆိုရင် အဲဒီမှာတင် ရပ်ပြီ။ ဖတ်တာကို ရှေ့တင်ရင်တော့ မရှိတဲ့နာမည် သွားယူမိလို့ အမှားတက်မယ်။"},
+  {"n":11,"topic":"Equivalence and SAT","cue":"တစ်ခုခု မှန်တယ်ဆိုတာကို ငြင်းဖို့ နှစ်ခုစလုံး မှားကြောင်း ပြပါ။","formula":"¬(P ∨ Q) ≡ ¬P ∧ ¬Q","example":"P = 1, Q = 0 → both sides give 0","question":"လက်ဖက်ရည်ထဲ သကြားဖြစ်ဖြစ် နို့ဖြစ်ဖြစ် ပါရင် မသောက်ဘူးတဲ့။ နို့ပဲ ပါရင်ရော သောက်မလား။","options":["မသောက်ဘူး","သောက်မယ်"],"answer":0,"hint":"နို့တစ်မျိုးတည်း ပါရင် မသောက်ဘူးလို့ ပြောထားတဲ့ အကြောင်းရင်းထဲ ဝင်သလား။","why":"မသောက်ပါဘူး။ နို့တစ်မျိုးတည်းနဲ့တင် ငြင်းဖို့ လုံလောက်ပြီလေ။ သောက်မယ်လို့ တွေးမိရင် သကြားနဲ့နို့ နှစ်မျိုးလုံး ပါမှပဲ ငြင်းတာလို့ ယူမိတာပါ။"},
+  {"n":12,"topic":"Satisfiability","cue":"အဖြေရှိမရှိ စစ်ရင် ရွေးစရာ တစ်ခုပဲရှိတဲ့ အချက်က စပါ။","formula":"SAT ⇔ some input makes F true","example":"(1,0,0) → (1 ∨ 0) ∧ (1 ∨ 0) ∧ 1 = 1","question":"မေနဲ့ မိုးထဲက အနည်းဆုံး တစ်ယောက် လာရမယ်။ မေ လာရင် မိုးလည်း လာရမယ်။ မိုးတစ်ယောက်တည်း လာလို့ရလား။","options":["မေလည်း လာရမယ်","မိုးတစ်ယောက်တည်း လာလည်း ရတယ်"],"answer":1,"hint":"နောက်တစ်ချက်မှာ ဘယ်သူလာမှ နောက်တစ်ယောက်ကို လာခိုင်းထားသလဲ။","why":"မိုးတစ်ယောက်တည်း လာလည်း ရတယ်နော်။ တစ်ယောက်တော့ လာပြီ။ မေပါလာရင် မိုးလည်း လိုက်လာရမယ်လို့ပဲ ဆိုထားတာ။ မိုးလာလို့ မေလိုက်လာရမယ်ဆိုတဲ့ အချက် မပါဘူးလေ။"},
+  {"n":13,"topic":"Quantifiers","cue":"တစ်ယောက်ချင်း ရွေးလို့ရတာနဲ့ အားလုံးအတွက် တစ်ခုတည်း ရွေးတာ ကွာတယ်။","formula":"∀x ∃y R(x,y) ⇏ ∃y ∀x R(x,y)","example":"x,y ∈ ℤ · y = x+1 varies with x","question":"မေက ပဲမုန့်ပဲ ကြိုက်တယ်။ ကိုကိုက ကိတ်ပဲ ကြိုက်တယ်။ ဘယ်စကား မှန်မလဲ။","options":["တစ်ယောက်စီမှာ အကြိုက်ရှိတယ်","အကြိုက်ချင်း တူတယ်"],"answer":0,"hint":"မုန့်တစ်မျိုးတည်း ဝယ်ရင် နှစ်ယောက်စလုံး စိတ်ကြိုက်ဖြစ်ပါ့မလား။","why":"တစ်ယောက်စီမှာ အကြိုက်ရှိတာပါ။ မေ့အတွက် ပဲမုန့်၊ ကိုကို့အတွက် ကိတ် ရွေးလို့ ရတယ်။ နှစ်ယောက်လုံး ကြိုက်မယ့် တစ်မျိုးတည်းကို အရင်ရွေးခိုင်းရင်တော့ ခက်ပြီလေ။"},
+  {"n":14,"topic":"Negating quantifiers","cue":"နေရာတိုင်းမှာ ရှိတယ်ဆိုတာကို ငြင်းဖို့ တစ်နေရာမှာ မရှိကြောင်း ပြပါ။","formula":"¬∀x ∃y R(x,y) ⇔ ∃x ∀y ¬R(x,y)","example":"¬∀x ∃y (x \u003c y) on {1,2} · take x = 2","question":"အခန်းတိုင်းမှာ ပန်ကာတစ်လုံးတော့ ရှိတယ်ဆိုတာကို ငြင်းဖို့ ဘာတွေ့ရင် လုံလောက်မလဲ။","options":["ပန်ကာပျက်တဲ့ အခန်း","ပန်ကာမရှိတဲ့ အခန်း"],"answer":1,"hint":"ပန်ကာ ရှိတာနဲ့ ပန်ကာ အလုပ်လုပ်တာကို ခွဲကြည့်ပါ။ ဘာကိုပဲ မေးထားတာလဲ။","why":"ပန်ကာ တစ်လုံးမှ မရှိတဲ့ အခန်းတစ်ခန်းနဲ့ ရပြီ။ ပျက်နေတဲ့ ပန်ကာလည်း အခန်းထဲမှာ ရှိနေသေးတယ်လေ။ ဒီမှာ ရှိမရှိပဲ မေးထားတာပါ။"},
+  {"n":15,"topic":"Sets and sequences","cue":"အစုနှစ်စု ပေါင်းရေတဲ့အခါ နှစ်ဖက်စလုံးပါတာကို တစ်ခါ ပြန်နုတ်ပါ။","formula":"#(A ∪ B) = #A + #B − #(A ∩ B)","example":"{a,b} ∪ {b,c} → 2 + 2 − 1 = 3","question":"ဘောလုံးကန်သူ ငါးယောက်၊ ကြက်တောင်ရိုက်သူ လေးယောက်။ နှစ်မျိုးလုံး ကစားသူ နှစ်ယောက်ဆို လူဘယ်နှယောက်လဲ။","options":["၉ ယောက်","၇ ယောက်"],"answer":1,"hint":"နှစ်မျိုးလုံး ကစားတဲ့သူ တစ်ယောက်ကို စာရင်းနှစ်ခုမှာ လိုက်ဝိုင်းကြည့်ပါ။ ဘယ်နှခါ ရေမိလဲ။","why":"ခုနစ်ယောက်ပါ။ ငါးနဲ့ လေး ပေါင်းရင် ကိုးရတယ်။ နှစ်မျိုးလုံး ကစားတဲ့ နှစ်ယောက်ကို နှစ်ခါစီ ရေမိတာမို့ အပိုနှစ်ခါ ပြန်နုတ်လိုက်တာပါ။"},
+  {"n":16,"topic":"Power sets","cue":"အစုခွဲ ရေတွက်ရင် လွတ်လပ်စွာ ရွေးလို့ရတဲ့ တစ်ခုတိုးတိုင်း နှစ်ဆပါ။","formula":"#S = n ⇒ #P(S) = 2ⁿ","example":"{a,b,c} → 2 × 2 × 2 = 8 subsets","question":"ဟင်းလေးမျိုးမှာ တစ်မျိုးစီကို ယူမလား ချန်မလား ရွေးလို့ရတယ်။ ဘာမှ မယူတာပါ ထည့်ရင် ဘယ်နှနည်းလဲ။","options":["၁၆ နည်း","၁၅ နည်း"],"answer":0,"hint":"ဟင်းတစ်မျိုးစီရဲ့ ဘေးမှာ ယူမယ်၊ ချန်မယ် ဆိုပြီး အမှန်ခြစ်ဖို့ အကွက်နှစ်ကွက်စီ ဆွဲကြည့်ပါ။","why":"ဆယ့်ခြောက်နည်းပါ။ လေးနေရာစလုံးမှာ နှစ်မျိုးစီ ရွေးခွင့်ရှိတယ်။ ဆယ့်ငါးလို့ ရရင် အားလုံးကို ချန်ခဲ့တဲ့ တစ်နည်း ပျောက်သွားပြီနော်။"},
+  {"n":17,"topic":"Functions and relations","cue":"ပြန်လှန်လို့ရဖို့ အဆုံးတစ်ခုစီကနေ အစတစ်ခုစီ အတိအကျ ပြန်ရရမယ်။","formula":"f is bijective ⇔ f has an inverse","example":"On ℤ, (−2)² = 2² → no unique input","question":"လူသုံးယောက်ကို ကုလားထိုင် လေးလုံးမှာ တစ်ယောက်တစ်လုံး ထိုင်ခိုင်းတယ်။ ထိုင်ခုံတိုင်းကနေ လူပြန်ရှာလို့ ရလား။","options":["တစ်လုံးမှာ လူမရှိဘူး","လူချင်းမထပ်လို့ ရတယ်"],"answer":0,"hint":"ထိုင်ခုံလေးလုံး ဆွဲပြီး တစ်လုံးစီမှာ ထိုင်သူရဲ့ နာမည် ရေးကြည့်ပါ။","why":"တစ်လုံးမှာ လူမရှိဘူးနော်။ လူချင်းမထပ်တော့ တစ်ခုံမှာ နှစ်ယောက် ထိုင်နေမှာ မပူရဘူး။ ဒါပေမဲ့ အလွတ်တစ်ခုံကနေ ဘယ်သူ့ကို ပြန်ပြမလဲ။"},
+  {"n":18,"topic":"Relation composition","cue":"ဆက်စပ်အတွဲ ရေတွက်ရင် ကြားခံကွဲလည်း အစနဲ့အဆုံး တူရင် တစ်တွဲပါ။","formula":"x(S ∘ R)z ⇔ ∃y (xRy ∧ ySz)","example":"A → m → Z, A → t → Z ⇒ one pair (A,Z)","question":"အိမ်ကနေ ဈေးကို လမ်းသုံးသွယ်နဲ့ သွားလို့ရတယ်။ အစနဲ့အဆုံး နေရာတွဲ ဘယ်နှမျိုး ရသလဲ။","options":["၃ တွဲ","၁ တွဲ"],"answer":1,"hint":"လမ်းနာမည်တွေ ဖျက်ပြီး ထွက်တဲ့နေရာနဲ့ ရောက်တဲ့နေရာပဲ ဘေးချင်းယှဉ် ရေးကြည့်ပါ။","why":"တစ်တွဲပါ။ သုံးဆိုတာ သွားလို့ရတဲ့ လမ်းအရေအတွက်ပါ။ ဘယ်လမ်းက သွားသွား အိမ်က ထွက်ပြီး ဈေးပဲ ရောက်တာမို့ အိမ်နဲ့ဈေး တစ်တွဲပဲ ရပါတယ်။"},
+  {"n":19,"topic":"Induction","cue":"ပထမအဆင့် မှန်ရမယ်။ အဆင့်တိုင်းကနေ နောက်တစ်ဆင့် ဆက်လို့ရရမယ်။","formula":"P(1) ∧ ∀k ≥ 1 [P(k) ⇒ P(k+1)]","example":"1 = 1² · k² + (2k+1) = (k+1)²","question":"လှေကားပထမထစ်ပေါ် ရောက်နေပြီ။ တစ်ခါတက်ရင် နှစ်ထစ်တိတိပဲ တက်လို့ရတယ်။ ထစ်တိုင်း ရောက်မလား။","options":["မရောက်ဘူး","ရောက်မယ်"],"answer":0,"hint":"ပထမထစ်ကနေ နောက်ထပ် နှစ်ခါ တက်ကြည့်ပါ။ ခြေချတဲ့ ထစ်နံပါတ်တွေ ရေးချပါ။","why":"မရောက်ဘူးနော်။ တစ်၊ သုံး၊ ငါးနဲ့ မကိန်းထစ်တွေပဲ ရောက်တယ်။ အမြဲတမ်း ဆက်တက်လို့ရပေမဲ့ နှစ်ထစ်စီ ခုန်တော့ ကြားက စုံကိန်းထစ်တွေ လွတ်ကုန်တာပေါ့။"},
+  {"n":20,"topic":"Inductive inequalities","cue":"ကြားကိန်း ခံနှိုင်းရင် မညီမျှခြင်း နှစ်ခုလုံး တစ်ဖက်တည်း လှည့်ရမယ်။","formula":"A ≥ B ≥ C ⇒ A ≥ C","example":"k ≥ 0, 2ᵏ ≥ k+1 ⇒ 2ᵏ⁺¹ ≥ 2(k+1) ≥ k+2","question":"မေက အနည်းဆုံး ဆယ်မှတ်ရတယ်။ မိုးလည်း အနည်းဆုံး ဆယ်မှတ်ရတယ်။ မေ့အမှတ်က မိုးထက် မနည်းဘူးလို့ ပြောလို့ရလား။","options":["ပြောလို့ရတယ်","မသေချာသေးဘူး"],"answer":1,"hint":"မေ့ကို ဆယ်မှတ် အတိပေးထားပါ။ မိုးက ဆယ်မှတ်ကျော်လို့ ရသေးလား။","why":"မသေချာသေးပါဘူး။ မေ ဆယ်မှတ်၊ မိုး ဆယ့်တစ်မှတ်ဆိုရင် ပေးထားတာ နှစ်ချက်လုံးမှန်ပြီး မေက နည်းနေပြီလေ။ အောက်ကန့်သတ်ချက်တူတာနဲ့ အချင်းချင်း နှိုင်းလို့ မရသေးဘူး။"},
+  {"n":21,"topic":"Faulty induction","cue":"ဆင့်ကဲသက်သေမှာ အစမှန်ပြီဆိုရင် ပထမဆုံးအကူးကို တကယ် လုပ်ကြည့်ပါ။","formula":"Test P(1) ⇒ P(2) before generalizing","example":"k = 1 → {1} ∩ {2} = ∅","question":"ကလေးနှစ်ယောက်ကို တစ်ဖွဲ့တစ်ယောက်စီ ခွဲတယ်။ နှစ်ဖွဲ့လုံးမှာ ပါတဲ့သူကနေ ချိတ်လို့ရမလား။","options":["တစ်ယောက်ရှိလို့ ရတယ်","ချိတ်လို့ မရဘူး"],"answer":1,"hint":"ကလေးနှစ်ယောက်ကို မေနဲ့ မိုးလို့ နာမည်ပေးပါ။ တစ်ဖွဲ့စီမှာ ဘယ်သူပါလဲ ရေးကြည့်ပါ။","why":"ချိတ်လို့ မရဘူး။ တစ်ဖွဲ့မှာ မေ၊ နောက်တစ်ဖွဲ့မှာ မိုးပဲ ပါတယ်။ တစ်ဖွဲ့ကို တစ်ယောက်စီ ရှိတာနဲ့ နှစ်ဖွဲ့စလုံးမှာပါတဲ့ တစ်ယောက် ရှိတယ်လို့ ယူလို့မရဘူးနော်။"},
+  {"n":22,"topic":"Strong induction","cue":"ဘယ်နှဆင့် နောက်ပြန်ဆုတ်သလဲ ကြည့်ပြီး အစကိန်းတွေ လုံလောက်အောင် စစ်ပါ။","formula":"Base 6, 7, 8 · n ≥ 9 ⇒ 6 ≤ n−3 \u003c n","example":"9 = 6+3 · 10 = 7+3 · 11 = 8+3","question":"ငါးကစပြီး ကိန်းပြည့်တိုင်းအတွက် ပြချင်တယ်။ နှစ်နုတ်ပြီး ရှေ့အဖြေကိုပဲ သုံးမယ်ဆို ဘယ်ကိန်းတွေ အရင်စစ်မလဲ။","options":["ငါးနဲ့ ခြောက်","ငါးတစ်လုံးတည်း"],"answer":0,"hint":"ခြောက်ကနေ နှစ်နုတ်ကြည့်ပါ။ အရင်ဆုံး သက်သေပြမယ့် ကိန်းဘောင်ထဲ ပြန်ရောက်လား။","why":"ငါးနဲ့ ခြောက် နှစ်လုံးစလုံး စစ်ရတယ်။ ငါးကနေ နှစ်စီ တိုးရင် မကိန်းတွေပဲ ရတယ်လေ။ ခြောက်ပါ ရမှ စုံကိန်းတွေအတွက် အစရှိသွားတာပါ။"},
+  {"n":23,"topic":"State invariants","cue":"မပြောင်းတဲ့အချက်ကို အစမှာစစ်၊ တစ်လှမ်း ရွှေ့ပြီးလည်း ပြန်စစ်ပါ။","formula":"r ≥ 3 ⇒ (r−3) + 3(q+1) = r + 3q","example":"10 = 7 + 3·1 = 4 + 3·2 = 1 + 3·3","question":"ခြင်းနှစ်လုံးထဲက ဘယ်တစ်လုံးကမဆို ပန်းသီးနှစ်လုံးစီ တခြားခြင်းထဲ ရွှေ့တယ်။ ဘာမပြောင်းဘူးလဲ။","options":["တစ်ခြင်းစီက အရေအတွက်","နှစ်ခြင်းပေါင်း အရေအတွက်"],"answer":1,"hint":"တစ်ခြင်းက လျော့သွားသလောက် နောက်တစ်ခြင်းမှာ ဘယ်လောက် တိုးလာလဲ။","why":"နှစ်ခြင်းပေါင်း အရေအတွက်ပါ။ တစ်ဖက်က နှစ်လုံး လျော့ချိန်မှာ တစ်ဖက်က နှစ်လုံး တိုးလာလို့ပါ။ တစ်ခြင်းစီကိုပဲ ကြည့်ရင်တော့ နှစ်လုံးစီ ပြောင်းနေတယ်နော်။"},
+  {"n":24,"topic":"Termination","cue":"သုညအောက် မကျတဲ့ ကိန်းပြည့်တစ်ခု အကြိမ်တိုင်း လျော့ရင် ရပ်ကိုရပ်တယ်။","formula":"V ∈ ℕ₀, V(next) \u003c V(now) at each step","example":"n → ⌊n/2⌋ gives 13 → 6 → 3 → 1 → 0","question":"ရေတစ်လီတာကနေ ကျန်သမျှရဲ့ တစ်ဝက်စီ သောက်မယ်။ သင်္ချာအရ တစ်ချိန်မှာ အတိအကျ ကုန်မလား။","options":["ဘယ်တော့မှ မကုန်ဘူး","တဖြည်းဖြည်း ကုန်မယ်"],"answer":0,"hint":"ရေဘယ်လောက်ပဲ နည်းနည်း ရှိနေသေးရင် တစ်ဝက် သောက်ပြီးတဲ့အခါ ဘယ်လောက် ကျန်မလဲ။","why":"အကြိမ် ဘယ်လောက်များများ အတိအကျ မကုန်ဘူးနော်။ တစ်ဝက်၊ လေးပုံတစ်ပုံနဲ့ သုညနား ကပ်လာတယ်။ အပိုင်းကိန်းတွေဆိုတော့ လျော့တိုင်း တစ်လုံးစီ ဆင်းတဲ့ ကိန်းပြည့်လို ယူလို့ မရဘူး။"},
+  {"n":25,"topic":"Recursive definitions","cue":"ကွင်းဖွင့်ရင် တစ်တိုး၊ ပိတ်ရင် တစ်လျှော့။ အနုတ်မကျဘဲ သုညနဲ့ဆုံးရမယ်။","formula":"All prefix depths ≥ 0, final depth = 0","example":"(()) → 0, 1, 2, 1, 0","question":"ကွင်းဖွင့် သုံးခု၊ ကွင်းပိတ် သုံးခုစီ ပါတယ်။ ဘယ်စာကြောင်းမှာ ကွင်းတွေ မှန်အောင် ပိတ်ထားလဲ။","options":["())(()","()(())"],"answer":1,"hint":"ဘယ်က ညာကို ဖတ်သွားပါ။ တတိယနေရာမှာ ပိတ်လို့ရတဲ့ ကွင်း ကျန်သေးလား။","why":"တစ်စုံပိတ်ပြီး နောက်နှစ်စုံကို ထပ်ဆင့်ခတ်တာ မှန်ပါတယ်။ တခြားတစ်ကြောင်းမှာ တတိယနေရာက ကွင်းပိတ်အတွက် အဖွင့် မရှိတော့ဘူး။ စုစုပေါင်း တူနေတာက အဲဒီအမှားကို ဖုံးနေတယ်။"},
+  {"n":26,"topic":"Recursive functions","cue":"ကိုယ့်ကိုယ်ကို ပြန်ခေါ်တိုင်း အခြေခံအဖြေဆီ တကယ်နီးလာဖို့ လိုတယ်။","formula":"B(0)=0 · n>0 ⇒ B(n)=B(⌊n/2⌋)+(n mod 2)","example":"13 = 1101₂ → B(13) = 1 + 1 + 0 + 1 = 3","question":"သုညမှာပဲ ရပ်မယ်။ ငါးကစပြီး နှစ်စီနုတ်ရင်း ကိုယ့်ကိုယ်ကို ပြန်ခေါ်ရင် ရပ်မလား။","options":["ရပ်မယ်","မရပ်ဘူး"],"answer":1,"hint":"တစ်ကို ရောက်တဲ့အခါ နောက်ထပ် နှစ်နုတ်ကြည့်ပါ။ ရပ်ခိုင်းတဲ့ ကိန်းဆီ ရောက်ရဲ့လား။","why":"မရပ်ဘူးနော်။ ငါး၊ သုံး၊ တစ်၊ ပြီးတော့ အနုတ်တစ်ဆိုပြီး သုညကို ကျော်သွားပြီ။ ကိန်းငယ်သွားတိုင်း ရပ်ရမယ့်နေရာကို ရောက်မယ်လို့ ယူမိတာပါ။"},
+  {"n":27,"topic":"Expression trees","cue":"အကိုင်းတိုင်း နှစ်ခုပဲ ခွဲရင် အရွက်က ခွဆုံထက် တစ်ခု ပိုတယ်။","formula":"Full binary tree · leaves = forks + 1","example":"2 × 3 + 4 → 2 forks, 3 leaves","question":"လုပ်ဆောင်ချက်တိုင်း ကိန်းနှစ်ခုစီ ပေါင်းပေးတဲ့ အပင်မှာ အပေါင်းလက္ခဏာ လေးခုရှိရင် အရွက် ဘယ်နှရွက်လဲ။","options":["၅ ရွက်","၈ ရွက်"],"answer":0,"hint":"နှစ်နဲ့ သုံး ပေါင်းပြီး လေးနဲ့ ထပ်ပေါင်းပါ။ ဒုတိယအပေါင်းအတွက် ကိန်းအသစ် ဘယ်နှလုံး လိုလဲ။","why":"ငါးရွက်ပါ။ ကိန်းနှစ်ခုကို ပေါင်းတိုင်း နှစ်ခုကနေ တစ်ခုဖြစ်လို့ တစ်ခုစီ လျော့တယ်။ လေးခါပေါင်းပြီး တစ်ခုကျန်ဖို့ အစမှာ ငါးခု လိုပါတယ်။ ရှစ်လို့ ယူရင် ကြားအဖြေတွေပါ ရေမိတာပါ။"},
+  {"n":28,"topic":"Countability","cue":"ပေါင်းလဒ်တူရာ ထောင့်ဖြတ်စီရင် အကွက်တိုင်း အလှည့်ရတယ်။","formula":"x,y ∈ ℕ₀ · s=x+y · ID=s(s+1)/2 + x","example":"(2,1) → s = 3 → 3·4/2 + 2 = 8","question":"သုညကစတဲ့ ကိန်းပြည့်အတွဲတွေထဲ ပေါင်းလဒ် လေးဖြစ်တဲ့ ထောင့်ဖြတ်တန်းမှာ ဘယ်နှတွဲ ရှိမလဲ။","options":["၄ တွဲ","၅ တွဲ"],"answer":1,"hint":"ပထမနေရာမှာ အငယ်ဆုံး ဘာထည့်လို့ရလဲ။ အကြီးဆုံးရော ဘာထည့်လို့ရလဲ။","why":"ငါးတွဲပါ။ ပထမကိန်းက သုည၊ တစ်၊ နှစ်၊ သုံး၊ လေး ဖြစ်နိုင်ပြီး ဒုတိယကိန်းက လေးပြည့်အောင် ဖြည့်ပေးရုံပဲ။ လေးတွဲဆိုရင် သုညနဲ့ စတဲ့အတွဲ ကျန်ခဲ့သလား ကြည့်ပါဦး။"},
+  {"n":29,"topic":"Infinite sets","cue":"ထောင့်ဖြတ်က တစ်လုံးစီ လှန်လိုက်ရင် ဘယ်အတန်းနဲ့မှ မတူတော့ဘူး။","formula":"Binary rows · d(i) = 1 − b(i,i)","example":"b(4,4) = 0 → d(4) = 1 → d ≠ row 4","question":"အဆုံးမရှိတဲ့ သုညနဲ့တစ် စာကြောင်းစာရင်းမှာ ထောင့်ဖြတ်ကို လှန်ရေးရင် စတုတ္ထကြောင်းနဲ့ ဘယ်နေရာမှာ သေချာကွဲမလဲ။","options":["စတုတ္ထနေရာ","ပထမနေရာ"],"answer":0,"hint":"စာကြောင်းအသစ်ရဲ့ စတုတ္ထဂဏန်းကို ဘယ်အတန်းကနေ ကူးပြီး ပြောင်းထားသလဲ။","why":"စတုတ္ထနေရာမှာ သေချာကွဲပါတယ်။ စတုတ္ထကြောင်းရဲ့ စတုတ္ထဂဏန်းကို လှန်ထားတာလေ။ ပထမနေရာကိုတော့ ပထမကြောင်းက ယူထားလို့ စတုတ္ထကြောင်းနဲ့ တူချင်တူနိုင်တယ်။"},
+  {"n":30,"topic":"Cantor’s theorem","cue":"ကိုယ့်စာရင်းမှာ ကိုယ်မပါသူတွေကို စုရင် ဘယ်စာရင်းနဲ့မှ မတူတော့ဘူး။","formula":"f:S → P(S) · D = {x ∈ S ∣ x ∉ f(x)}","example":"f(d) = D ⇒ (d ∈ D ⇔ d ∉ D)","question":"မေ့စာရင်းမှာ မိုးပဲ ပါတယ်။ မိုးရဲ့စာရင်းမှာလည်း မိုးပဲ။ ကိုယ့်စာရင်းမှာ ကိုယ်မပါတာ ဘယ်သူလဲ။","options":["မေ","မိုး"],"answer":0,"hint":"မေ့စာရင်းမှာ မေ့နာမည်၊ မိုးရဲ့စာရင်းမှာ မိုးနာမည်ကိုပဲ သီးသန့် ရှာကြည့်ပါ။","why":"မေပါ။ မေ့စာရင်းထဲမှာ မေ မပါဘူး။ မိုးကတော့ သူ့စာရင်းထဲမှာ သူကိုယ်တိုင် ပါနေလို့ ချန်ခဲ့ရမယ်။ စာရင်းနှစ်ခုစလုံးမှာ မိုးကို တွေ့ရလို့ မိုးကို ရွေးမိတတ်တယ်နော်။"},
+  {"n":31,"topic":"The halting problem","cue":"ပရိုဂရမ်တိုင်း ရပ်မရပ် အမြဲမှန်အောင် ဖြေပေးနိုင်တဲ့ နည်း မရှိဘူး။","formula":"No algorithm decides all halting cases","example":"D reverses H → D(D) halts ⇔ D(D) loops","question":"ကိုးကစပြီး သုညရောက်တဲ့အထိ တစ်စီ နုတ်တဲ့ ပရိုဂရမ် ရပ်မရပ်ကိုရော ကြိုပြောလို့ ရသလား။","options":["ဘယ်လိုမှ မသိနိုင်ဘူး","ရပ်မယ်လို့ ကြိုပြောနိုင်တယ်"],"answer":1,"hint":"ကိုးကနေ သုညထိ ဘယ်နှကြိမ် နုတ်ရမလဲ တွက်ကြည့်ပါ။ ဒီတစ်ပုဒ်အတွက်ပဲ ဖြေရမှာနော်။","why":"ရပ်မယ်လို့ ကြိုပြောနိုင်ပါတယ်။ ကိုးကြိမ် နုတ်လိုက်ရင် သုည ရောက်ပြီလေ။ ပရိုဂရမ်တိုင်းအတွက် မှန်မယ့်နည်း မရှိတာကို တစ်ပုဒ်မှ မဖြေနိုင်ဘူးလို့ မယူမိဖို့ပါ။"},
+  {"n":32,"topic":"Euclidean algorithm","cue":"စားကိန်းနဲ့ အကြွင်းကို ဆက်ယူရင် ဘုံစားကိန်းတွေ မပြောင်းဘူး။","formula":"b > 0 ⇒ gcd(a,b) = gcd(b, a mod b)","example":"gcd(84,30) = gcd(30,24) = gcd(24,6) = 6","question":"ကြိုးနှစ်ချောင်းက နှစ်ဆယ့်သုံးပေနဲ့ ခုနစ်ပေ။ ဘုံစားကိန်း ရှာဖို့ ပထမတစ်ဆင့်မှာ ဘယ်အတွဲကို ဆက်ယူမလဲ။","options":["၇ နဲ့ ၂","၇ နဲ့ ၃"],"answer":0,"hint":"အရှည်ထဲက ခုနစ်ပေစီ ဖြတ်ကြည့်ပါ။ ဖြတ်ရတဲ့ အကြိမ်နဲ့ ကျန်တဲ့အရှည်ကို ခွဲမှတ်ပါ။","why":"ခုနစ်နဲ့ နှစ်ကို ယူပါမယ်။ ခုနစ်ပေစီ သုံးခါ ဖြတ်လိုက်တော့ နှစ်ပေ ကျန်တယ်။ သုံးက ဖြတ်ရတဲ့ အကြိမ်ရေပါ။ ခုနစ်ပေနဲ့ ယှဉ်ရမှာက ကျန်တဲ့ နှစ်ပေပါ။"},
+  {"n":33,"topic":"Bézout identity","cue":"နောက်ဆုံး သုညမဟုတ်တဲ့ အကြွင်းကနေ မူလကိန်းနှစ်ခုဆီ ပြန်လိုက်ပါ။","formula":"∃x,y ∈ ℤ · ax + by = gcd(a,b)","example":"1 = 12 − (35 − 2·12) = 3·12 − 35","question":"သုညကနေ ခြောက်လှမ်းစီ၊ ဆယ်လှမ်းစီ ရှေ့တိုး နောက်ဆုတ်လို့ရတယ်။ ရှေ့နှစ်လှမ်းစာ ရောက်လို့ရမလား။","options":["ရတယ်","မရဘူး"],"answer":0,"hint":"ခြောက်လှမ်းစီ နှစ်ခါ ရှေ့တိုးကြည့်ပါ။ ပစ်မှတ်နဲ့ ဘယ်နှလှမ်း ကွာနေသေးလဲ။","why":"ရပါတယ်။ ခြောက်လှမ်းစီ နှစ်ခါ ရှေ့တိုးပြီး ဆယ်လှမ်း နောက်ဆုတ်ရင် နှစ်လှမ်း ကျန်တယ်။ ခြောက်ထက် ငယ်လို့ မရဘူးထင်ရင် နောက်ဆုတ်ခွင့်ကို ထည့်တွက်ဖို့ ကျန်ခဲ့တာပါ။"},
+  {"n":34,"topic":"Prime factorization","cue":"စာရင်းထဲက သုဒ္ဓကိန်းတွေ မြှောက်ပြီး တစ်ပေါင်းရင် သုဒ္ဓဆခွဲသစ် ရမယ်။","formula":"N = p₁⋯pₖ + 1 ⇒ pᵢ ∤ N for primes pᵢ","example":"2·3·5·7·11·13 + 1 = 30031 = 59·509","question":"စာရင်းမှာ နှစ်နဲ့ ခုနစ်ပဲ ပါတယ်။ သူတို့ကို မြှောက်ပြီး တစ်ပေါင်းတော့ ဆယ့်ငါးရတယ်။ ဘာသေချာသလဲ။","options":["ဆယ့်ငါးက သုဒ္ဓကိန်း","စာရင်းပြင်ပ သုဒ္ဓဆခွဲ ရတယ်"],"answer":1,"hint":"ဆယ့်ငါးကို နှစ်ကိန်း မြှောက်ထားတဲ့ပုံ ရေးကြည့်ပါ။ အဲဒီကိန်းတွေက မူလစာရင်းထဲ ပါသလား။","why":"စာရင်းထဲ မပါတဲ့ သုဒ္ဓဆခွဲ ရတာပါ။ ဆယ့်ငါးကိုယ်တိုင်က သုံးနဲ့ ငါး မြှောက်ထားတာလေ။ သူကိုယ်တိုင် သုဒ္ဓကိန်း ဖြစ်စရာမလိုဘဲ သုံးနဲ့ ငါး နှစ်လုံးတောင် အသစ်ရတယ်။"},
+  {"n":35,"topic":"Euclid’s lemma","cue":"သုဒ္ဓကိန်းနဲ့ မြှောက်လဒ်ကို စားပြတ်ရင် တစ်ဖက်ဖက်ကိုလည်း စားပြတ်တယ်။","formula":"p prime, p ∣ ab, p ∤ a ⇒ p ∣ b","example":"7 ∣ 4·21 and 7 ∤ 4 ⇒ 7 ∣ 21","question":"လေးနဲ့ ကိန်းပြည့်တစ်ခု မြှောက်ထားတာကို ခုနစ်နဲ့ စားပြတ်တယ်။ အဲဒီကိန်းကိုလည်း ခုနစ်နဲ့ စားပြတ်မလား။","options":["စားပြတ်ရမယ်","မသေချာဘူး"],"answer":0,"hint":"ခုနစ်ရဲ့ အပေါင်းစားကိန်းတွေ ရေးချပါ။ လေးထဲမှာ ဘယ်တစ်လုံးပဲ ဝင်သလဲ။","why":"စားပြတ်ရမယ်။ ခုနစ်က သုဒ္ဓကိန်းဖြစ်ပြီး လေးထဲမှာလည်း ခုနစ် မပါဘူး။ ဒါကြောင့် ကျန်တစ်ဖက်မှာ ခုနစ် ပါရမယ်။ ခုနစ်ကို ခွဲပြီး ဟိုဘက်ဒီဘက် ဝေထားလို့ မရဘူးလေ။"},
+  {"n":36,"topic":"Modular arithmetic","cue":"အကြွင်းတွက်ရာမှာ မြှောက်ပြီး တစ်ကြွင်းစေတဲ့ အဖော်ရှိမှ ပြန်ဖျက်ပါ။","formula":"m > 1 · gcd(a,m) = 1 ⇔ a⁻¹ exists mod m","example":"5·5 = 25 ≡ 1 (mod 12)","question":"သုံးဆလုပ်ပြီး ခုနစ်နဲ့စားတဲ့ အကြွင်းကို ယူတယ်။ ဘာနဲ့ ထပ်မြှောက်ရင် မူလအကြွင်း အမြဲပြန်ရမလဲ။","options":["၄","၅"],"answer":1,"hint":"သုံးကို ရွေးစရာတစ်ခုစီနဲ့ မြှောက်ပါ။ ခုနစ်ရဲ့ဆထက် တစ်ပိုတာ ဘယ်တစ်ခုလဲ။","why":"ငါးပါ။ သုံးငါးလီ ဆယ့်ငါးကို ခုနစ်နဲ့စားရင် တစ်ကြွင်းတယ်။ လေးက သုံးနဲ့ပေါင်းရင် ခုနစ်ပြည့်ပေမဲ့ မြှောက်လိုက်ရင် ဆယ့်နှစ်ဖြစ်ပြီး ငါးကြွင်းသွားမယ်။"},
+  {"n":37,"topic":"Modular cancellation","cue":"မြှောက်ဖော်ကို ဖြတ်ရင် စားတဲ့ကိန်းကိုပါ အကြီးဆုံးဘုံစားကိန်းနဲ့ စားပါ။","formula":"ax ≡ ay mod m ⇔ x ≡ y mod (m/gcd(a,m))","example":"3x ≡ 3 (mod 12) ⇔ x ≡ 1 (mod 4)","question":"ကိန်းနှစ်ခုကို နှစ်ဆစီလုပ်ပြီး ဆယ်နဲ့စားတော့ အကြွင်းတူတယ်။ မူလကိန်းနှစ်ခု ဘာနဲ့စားရင် သေချာတူမလဲ။","options":["၁၀","၅"],"answer":1,"hint":"တစ်နဲ့ ခြောက်ကို နှစ်ဆစီ လုပ်ကြည့်ပါ။ အကြွင်းတူဖို့ မူလကိန်းနှစ်ခု ဘယ်လောက် ကွာရင် ရပြီလဲ။","why":"ငါးနဲ့စားရင် သေချာတူပါတယ်။ နှစ်ဆချင်း ကွာတာက ဆယ်ရဲ့ဆဆိုတော့ မူလကွာချက်က ငါးရဲ့ဆပါ။ တစ်နဲ့ ခြောက်ဆိုရင် ဆယ်နဲ့စားတဲ့ အကြွင်း မတူဘူးနော်။"},
+  {"n":38,"topic":"Euler’s totient","cue":"သုဒ္ဓဆခွဲ တစ်ခုစီရဲ့ ဆတွေကို ဖယ်ပါ။ ထပ်နေတဲ့ကိန်းကို တစ်ခါပဲ ဖယ်ပါ။","formula":"Distinct primes p,q · φ(pq) = (p−1)(q−1)","example":"φ(15) = 15 − 5 − 3 + 1 = 8","question":"တစ်ကနေ ဆယ်အထိ ဆယ်နဲ့ အကြီးဆုံး ဘုံစားကိန်း တစ်ဖြစ်တဲ့ ကိန်း ဘယ်နှလုံးရှိလဲ။","options":["၄ လုံး","၃ လုံး"],"answer":0,"hint":"နှစ်နဲ့ ပြတ်တာတွေ မျဉ်းသားပါ။ ငါးနဲ့ ပြတ်တာတွေ ဝိုင်းပါ။ ဘယ်ကိန်းမှာ နှစ်မျိုးလုံး ပါလဲ။","why":"လေးလုံးပါ။ တစ်၊ သုံး၊ ခုနစ်၊ ကိုး ကျန်တယ်။ သုံးလုံးပဲ ရတယ်ဆိုရင် ဆယ်ကို နှစ်ရဲ့ဆထဲမှာ တစ်ခါ၊ ငါးရဲ့ဆထဲမှာ တစ်ခါ နုတ်မိသလား ပြန်ကြည့်ပါဦး။"},
+  {"n":39,"topic":"Euler’s theorem","cue":"အွိုင်လာနည်း မသုံးခင် အကြီးဆုံးဘုံစားကိန်း တစ်လား စစ်ပါ။","formula":"gcd(a,m) = 1 ⇒ a^φ(m) ≡ 1 (mod m)","example":"φ(8) = 4 → 3⁴ = 81 ≡ 1 (mod 8)","question":"တစ်နဲ့ ငါးကို ငါးဆစီ လုပ်ပြီး ခြောက်နဲ့စားရင် အကြွင်းတွေ ဘယ်လိုဖြစ်မလဲ။","options":["နေရာပဲ လဲသွားမယ်","နှစ်ခုလုံး ငါးကြွင်းမယ်"],"answer":0,"hint":"တစ်ကို ငါးဆလုပ်ရင် ငါးရတယ်။ ငါးကို ငါးဆလုပ်ပြီး ခြောက်ရဲ့ဆတွေ ဖယ်ကြည့်ပါဦး။","why":"နေရာပဲ လဲသွားတယ်။ တစ်က ငါးဖြစ်ပြီး ငါးက နှစ်ဆယ့်ငါး ဖြစ်တယ်။ နှစ်ဆယ့်ငါးထဲက နှစ်ဆယ့်လေးကို နုတ်ရင် တစ်ကျန်လို့ အကြွင်းနှစ်ခု ထပ်မနေဘူးနော်။"},
+  {"n":40,"topic":"RSA correctness","cue":"နှစ်ဆင့်နဲ့ မူလကိန်းပြန်ရဖို့ ပထမတစ်ဆင့်မှာတင် တူစရာ မလိုဘူး။","formula":"0 ≤ m \u003c 15 ⇒ (m³ mod 15)³ mod 15 = m","example":"2³ mod 15 = 8 → 8³ mod 15 = 2","question":"စက်က တစ်ကို လေး၊ လေးကို တစ် ပြောင်းပေးတယ်။ တစ်ကို ထည့်ပြီး ထွက်လာတာ ပြန်ထည့်ရင် မူလကိန်း ပြန်ရလား။","options":["တစ်ခါနဲ့ မတူလို့ မရဘူး","နှစ်ခါဆို ပြန်ရတယ်"],"answer":1,"hint":"ပထမအကြိမ် ထွက်လာတဲ့ ကိန်းကိုပဲ ဒုတိယအကြိမ် ပြန်ထည့်ကြည့်ပါ။","why":"နှစ်ခါဆို ပြန်ရပါတယ်။ တစ်ကနေ လေး၊ လေးကနေ တစ် ပြန်ဖြစ်တယ်။ ပထမအကြိမ် ထွက်လာတဲ့ လေးကို မူလကိန်းနဲ့ တန်းယှဉ်ရင် အပြန်ခရီးတစ်ဆင့် ကျန်နေသေးတယ်လေ။"},
+  {"n":41,"topic":"Directed walks","cue":"နှစ်ဆင့်တိတိဆို အလယ်မှတ်အလိုက် အသွားနဲ့ အဆက်ကို မြှောက်ပြီး ပေါင်းပါ။","formula":"(Mᵏ)ᵢⱼ = # k-step walks i → j","example":"A → B → C, A → D → C give 2","question":"အိမ်ကနေ ဈေးနဲ့ ကျောင်းကို တစ်လမ်းစီ ရှိတယ်။ ဈေးကပဲ ပြန်လာလို့ရရင် နှစ်ဆင့်နဲ့ အိမ်ပြန်ရောက်တာ ဘယ်နှနည်းလဲ။","options":["နှစ်နည်း","တစ်နည်း"],"answer":1,"hint":"အိမ်ကနေ ထွက်တဲ့မြားတိုင်းအတွက် အိမ်ဘက် ပြန်လှည့်တဲ့မြား ရှိမရှိ ကြည့်ပါဦး။","why":"တစ်နည်းပါ။ ဈေးသွားပြီး အိမ်ပြန်လာလို့ရတယ်။ ကျောင်းသွားလို့ရတာနဲ့ ကျောင်းကနေ ပြန်လာလို့ရမယ်လို့ ယူဆလိုက်ရင် တစ်နည်း ပိုရေမိမယ်နော်။"},
+  {"n":42,"topic":"Reachability","cue":"သုညဆင့်ပါရင် အစမှတ်ကို အရင်မှတ်၊ အသစ်ရောက်တဲ့နေရာတွေကိုပဲ ဆက်ဖြန့်ပါ။","formula":"R* = I ∪ R ∪ R² ∪ …","example":"A → B → C only ⇒ R*(A) = {A,B,C}","question":"ဆိပ်ကမ်းသုံးခုကို ကူးတို့က တစ်ဖက်တည်း ပတ်ပြေးတယ်။ အကြိမ်ကြိမ် စီးလို့ရရင် ရောက်နိုင်တဲ့ ဆိပ်ကမ်း ဘယ်နှခုလဲ။","options":["သုံးခု","အကန့်အသတ်မရှိ"],"answer":0,"hint":"ရောက်တဲ့ဆိပ်ကမ်းကို အမှန်ခြစ်ထားပါ။ နောက်တစ်ပတ် ထပ်စီးရင် ဘယ်မှာ အသစ်ခြစ်ရမလဲ။","why":"သုံးခုပါပဲ။ အခေါက်ရေကတော့ ကိုယ်စီးသလောက် တိုးနေမှာပေါ့။ တစ်ပတ်ပြည့်တာနဲ့ ရောက်ဖူးတဲ့ ဆိပ်ကမ်းတွေဆီပဲ ပြန်ရောက်တာပါ။"},
+  {"n":43,"topic":"DAG scheduling","cue":"ပြိုင်တူလုပ်ရင် အရင်ပြီးရမယ့်အလုပ်တွေထဲက နောက်အကျဆုံးကို စောင့်ပါ။","formula":"DAG earliest start = max(pred finishes)","example":"3 h, 5 h in parallel, then 2 h ⇒ 7 h","question":"ထမင်းချက်တာ မိနစ်နှစ်ဆယ်၊ ဟင်းနွှေးတာ ငါးမိနစ်။ ပြိုင်တူစပြီး နှစ်မျိုးလုံးရမှ နှစ်မိနစ်ပြင်ရင် ဘယ်လောက်ကြာလဲ။","options":["၂၇ မိနစ်","၂၂ မိနစ်"],"answer":1,"hint":"ဟင်းနွှေးပြီးတဲ့ ငါးမိနစ်မှာ ထမင်းအိုးတည်ထားတာ ဘယ်နှမိနစ်ရှိပြီလဲ။","why":"နှစ်ဆယ့်နှစ်မိနစ်ပါ။ ထမင်းကျက်တဲ့အချိန်မှာ ဟင်းက အဆင်သင့်ဖြစ်နေပြီလေ။ ငါးမိနစ်ကို ထပ်ပေါင်းရင် ပြိုင်တူလုပ်ခဲ့တဲ့အချိန်ကို နှစ်ခါ ရေမိမယ်။"},
+  {"n":44,"topic":"Processor limits","cue":"စက်အရေအတွက်နဲ့ စားလို့ရတဲ့အချိန်မှာ တကယ်ပြီးမပြီး ဇယားဆွဲစစ်ပါ။","formula":"Unit jobs, p cores ⇒ T ≥ ⌈work/p⌉","example":"5 independent jobs, 2 cores ⇒ 3 steps","question":"တစ်နာရီစာ အလုပ်ငါးခုကို စက်နှစ်လုံးနဲ့ လုပ်မယ်။ တစ်ခုကို နှစ်ခြမ်းခွဲမရရင် အမြန်ဆုံး ဘယ်လောက်ကြာမလဲ။","options":["သုံးနာရီ","နှစ်နာရီခွဲ"],"answer":0,"hint":"စက်နှစ်လုံးကို နှစ်ကြောင်းဆွဲပြီး တစ်ကြောင်းစီမှာ တစ်နာရီစာ အကွက်တွေ ဖြည့်ကြည့်ပါ။","why":"သုံးနာရီပါ။ နှစ်နာရီမှာ လေးခုပြီးတယ်။ ကျန်တဲ့တစ်ခုကို စက်နှစ်လုံး ခွဲလုပ်လို့မှ မရတာ။ နောက်ထပ် တစ်နာရီအပြည့် လိုသေးတယ်နော်။"},
+  {"n":45,"topic":"Partial orders","cue":"စားပြတ်မှုနဲ့ စီရင် ငယ်တဲ့ကိန်းဟာ ကြီးတဲ့ကိန်းရဲ့ ဆခွဲကိန်းလား စစ်ပါ။","formula":"a,b > 0 integers, a ∣ b ∣ a ⇒ a = b","example":"6 ∣ 12, but 6 ∤ 8 and 8 ∤ 6","question":"စားပြတ်မှုနဲ့ စီမယ်။ ခြောက်နဲ့ တစ်တန်းတည်း ထားလို့ရတာ ရှစ်လား၊ ဆယ့်နှစ်လား။","options":["၈","၁၂"],"answer":1,"hint":"ခြောက်ရဲ့ ဆတွေကို ခြောက်ကနေစပြီး အသံထွက် ရေကြည့်ပါဦး။","why":"ဆယ့်နှစ်ပါ။ ခြောက်ကို နှစ်နဲ့ မြှောက်ရင် ဆယ့်နှစ်ရတယ်။ ရှစ်က ပိုနီးပေမဲ့ ခြောက်နဲ့ စားကြည့်ရင် နှစ်ကြွင်းနေတယ်လေ။"},
+  {"n":46,"topic":"Product orders","cue":"တစ်ချက်စီနှိုင်းလို့ တစ်ဖက်တစ်ချက်စီ သာနေရင် အနိုင်မပေးပါနဲ့။","formula":"Product order ≤ means ≤ in each slot","example":"(2,8) and (3,5) are incomparable","question":"ဘူးနီက ပိုပေါ့တယ်၊ ဘူးပြာက ပိုဆံ့တယ်။ ပေါ့တာနဲ့ ဆံ့တာ နှစ်ချက်လုံးနဲ့နှိုင်းရင် အနိုင်ရတဲ့ဘူး ရှိလား။","options":["ဘူးနီ နိုင်တယ်","အနိုင်မပေးနိုင်သေးဘူး"],"answer":1,"hint":"အလေးချိန်နဲ့ ဆံ့တဲ့ပမာဏကို တစ်ကော်လံစီရေးပြီး သာတဲ့ဘူးမှာ ကြယ်တပ်ကြည့်ရအောင်။","why":"အနိုင်မပေးနိုင်သေးဘူးနော်။ ကြယ်တစ်လုံးစီ ရသွားတယ်။ အလေးချိန်ကို ဦးစားပေးမယ်လို့ စည်းကမ်းထပ်သတ်မှတ်မှ ဘူးနီကို ရွေးလို့ရမယ်။"},
+  {"n":47,"topic":"Equivalence classes","cue":"မေနဲ့ မိုး အုပ်စုတူ၊ မိုးနဲ့ လှ အုပ်စုတူရင် မေနဲ့ လှလည်း တူရမယ်။","formula":"Equivalence classes overlap ⇒ equal","example":"[1] = [4] = [7] (mod 3)","question":"မွေးလတူသူချင်း အုပ်စုခွဲမယ်။ အုပ်စုနှစ်ခုမှာ လူတစ်ယောက်ပဲ တူပြီး ကျန်တဲ့လူတွေ ကွဲနေလို့ရလား။","options":["မရဘူး","ရတယ်"],"answer":0,"hint":"အဲဒီလူက မေလဖွားဆိုပါစို့။ နှစ်အုပ်စုလုံးက ကျန်တဲ့လူတွေ ဘယ်လမှာ မွေးကြမလဲ။","why":"မရပါဘူး။ မေလဖွားတစ်ယောက် တူရင် နှစ်ဖက်လုံးက မေလဖွားတွေချည်း ဖြစ်သွားပြီ။ နာမည်နှစ်ခု တပ်ထားလည်း မေလဖွားအုပ်စုက တစ်စုပဲလေ။"},
+  {"n":48,"topic":"Network congestion","cue":"တစ်ချိန် တစ်ထုပ်ပဲ ဖြတ်ရင် အစည်ဆုံးဂိတ်မှာ ဖြတ်ရမယ့်အထုပ်ကို ရေပါ။","formula":"1 packet/node/step ⇒ T ≥ max load","example":"8 packets at one hub ⇒ ≥ 8 steps","question":"လမ်းက နှစ်ဆင့်ပါ။ ဂိတ်မှာ တစ်မိနစ် တစ်ထုပ်ပဲ ဖြတ်လို့ရရင် ငါးထုပ်လုံး နှစ်မိနစ်နဲ့ ဖြတ်နိုင်လား။","options":["မဖြတ်နိုင်ဘူး","ဖြတ်နိုင်တယ်"],"answer":0,"hint":"အဲဒီဂိတ်မှာ တစ်မိနစ်တိုင်း လက်မှတ်တစ်စောင်ပဲ ထုတ်ပေးရတယ်ဆိုရင်ရော။","why":"မဖြတ်နိုင်ဘူး။ နှစ်မိနစ်ဆို နှစ်ထုပ်ပဲ ဂိတ်ကျော်နိုင်သေးတယ်လေ။ လမ်းက တိုပေမဲ့ တူညီတဲ့ဂိတ်ကို ငါးထုပ်လုံး စောင့်ဖြတ်ရတာပါ။"},
+  {"n":49,"topic":"Grid routing","cue":"အတိုဆုံးလမ်းကို ရေဖို့ ဆင်းရမယ့်အဆင့်တွေ ရွေး၊ ကျန်တာ ဘေးရွှေ့ပါ။","formula":"Grid paths (R,D only) = C(R+D,D)","example":"3 right, 2 down ⇒ C(5,2) = 10","question":"အတိုဆုံးလမ်းအတွက် ညာကို သုံးခါ၊ အောက်ကို တစ်ခါ သွားရမယ်။ အောက်ဆင်းမယ့်အချိန် ပြောင်းရင် လမ်းဘယ်နှခု ရမလဲ။","options":["သုံးခု","လေးခု"],"answer":1,"hint":"ညာဘက် မရွှေ့ခင်ကတည်းက အောက်ကို အရင်ဆင်းလို့ရတာ သတိရပါဦး။","why":"လေးခုပါ။ အစမှာ ဆင်းမလား၊ ညာကို တစ်ခါ၊ နှစ်ခါ၊ သုံးခါ ရွှေ့ပြီးမှ ဆင်းမလား။ ညာရွှေ့တဲ့ သုံးခါကိုပဲ ရေရင် အစကနေ ဆင်းတဲ့လမ်း လွတ်သွားမယ်။"},
+  {"n":50,"topic":"Butterfly routing","cue":"ဘယ်ဘက်က စပြင်ရင် ဖြတ်ပြီးတဲ့ပိုင်းက ပန်းတိုင်၊ ကျန်တာက မူလလိပ်စာပါ။","formula":"Butterfly stage k sets bit k to target","example":"010 → 110 → 100 → 101","question":"မူလက တစ်တစ်သုည၊ ပန်းတိုင်က သုညသုညတစ်။ ဘယ်ဘက်က စပြင်ရင် နှစ်လွှာအပြီး ဘယ်လိပ်စာ ရမလဲ။","options":["၀၀၀","၀၀၁"],"answer":0,"hint":"နေရာသုံးခုဆွဲပြီး ပထမနှစ်နေရာကို ပန်းတိုင်က ကူးပါ။ နောက်ဆုံးတစ်နေရာကို ဘယ်က ယူမလဲ။","why":"သုညသုညသုညပါ။ ရှေ့နှစ်လုံးပဲ ပြင်ပြီးသေးတော့ နောက်ဆုံးလုံးက မူလသုညပဲ ရှိသေးတယ်။ နောက်တစ်လွှာ ဖြတ်ပြီးမှ တစ် ဖြစ်မှာနော်။"},
+  {"n":51,"topic":"Beneš networks","cue":"အဝင်အထွက် လှည့်စီတဲ့ ကွင်းမှာ မျဉ်းတစ်ကြောင်းခြား အပေါ်လမ်း ပို့ပါ။","formula":"Beneš split ⇒ alternate on even cycles","example":"6 edges ⇒ ↑ ↓ ↑ ↓ ↑ ↓","question":"အဝင်နဲ့ အထွက်အတွဲတွေ ဆက်ထားတဲ့ ခြောက်ကြောင်းကွင်းမှာ ပထမကို အပေါ်ပို့ရင် ဆဋ္ဌမကို ဘယ်လမ်းပို့မလဲ။","options":["အပေါ်လမ်း","အောက်လမ်း"],"answer":1,"hint":"နောက်ဆုံးနဲ့ ပထမကြောင်း ဘယ်နေရာမှာ ပြန်ဆုံသလဲ။ အဲဒီဆုံမှတ်မှာ နှစ်စောင်ကို ဘယ်လိုခွဲရမလဲ။","why":"အောက်လမ်းပါ။ အပေါ်၊ အောက် တစ်လှည့်စီဆို ပဉ္စမက အပေါ်၊ ဆဋ္ဌမက အောက်ပေါ့။ ကွင်းပိတ်တဲ့နေရာမှာ ပထမနဲ့ ဆဋ္ဌမ တစ်လမ်းတည်း မကျရဘူးနော်။"},
+  {"n":52,"topic":"The degree sum","cue":"လမ်းတစ်လမ်းမှာ အစွန်းနှစ်ဖက် ရှိလို့ ဒီဂရီပေါင်းကို နှစ်နဲ့စားပါ။","formula":"Undirected ⇒ Σ deg(v) = 2E","example":"3 + 2 + 2 + 1 = 8 ⇒ E = 4","question":"ရွာလေးရွာမှာ ရွာချင်းဆက်လမ်းကို ရွာအလိုက် ရေတော့ သုံး၊ နှစ်၊ နှစ်၊ တစ် ရတယ်။ စုစုပေါင်း ဘယ်နှလမ်းလဲ။","options":["ရှစ်လမ်း","လေးလမ်း"],"answer":1,"hint":"ရွာနှစ်ရွာကြား တစ်လမ်းဖောက်လိုက်ရင် ဘယ်ရွာတွေရဲ့ စာရင်းထဲ ဝင်မလဲ။","why":"လေးလမ်းပါ။ ရှစ်ဆိုတာ လမ်းအစွန်းတွေကို ရေထားတဲ့ကိန်းပါ။ ကိုယ်ထွက်လာတဲ့ရွာကလည်း တစ်ခါ၊ ကိုယ်သွားတဲ့ရွာကလည်း တစ်ခါ ရေထားတယ်လေ။"},
+  {"n":53,"topic":"Graph isomorphism","cue":"နာမည်ပြောင်းလည်း မပြောင်းတဲ့ အချက်တစ်ခု ကွာတာနဲ့ ပုံနှစ်ခု မတူတော့ဘူး။","formula":"G ≅ H ⇒ same degrees & component count","example":"C₆ vs two C₃ ⇒ 1 vs 2 components","question":"မြို့လေးမြို့ကို တန်းစီဆက်တာနဲ့ တစ်မြို့ကနေ ကျန်သုံးမြို့ဆီ ဆက်တာ မြို့နာမည် ပြောင်းရုံနဲ့ တူနိုင်လား။","options":["မတူနိုင်ဘူး","တူနိုင်တယ်"],"answer":0,"hint":"လမ်းအများဆုံး ဆုံတဲ့မြို့ကို ပုံတစ်ပုံစီမှာ ဝိုင်းကြည့်ပါ။","why":"မတူနိုင်ဘူး။ နှစ်ပုံလုံး လမ်းသုံးလမ်းစီဆိုတော့ တူမလိုပဲနော်။ တန်းစီဆက်ထားတဲ့ပုံမှာ သုံးလမ်းဆုံ တစ်ခုမှ မရှိတာက အဖြေပေးသွားတယ်။"},
+  {"n":54,"topic":"Bipartite matching","cue":"လူအုပ်စုတိုင်းမှာ ရွေးလို့ရတဲ့ အလုပ်အရေအတွက်က လူဦးရေထက် မနည်းရဘူး။","formula":"Hall (finite) ∀S ⊆ L, #N(S) ≥ #S","example":"2 workers, 1 shared option ⇒ 1 \u003c 2","question":"မေက ထမင်းပဲ ချက်တတ်တယ်။ မိုးက ထမင်းရော ဟင်းပါ ချက်တတ်တယ်။ တစ်ယောက် တစ်မျိုးစီ ခွဲပေးလို့ရလား။","options":["မရဘူး","ရတယ်"],"answer":1,"hint":"ရွေးစရာ တစ်ခုပဲရှိတဲ့သူကို အရင်နေရာချပေးလိုက်ရင်ရော။","why":"ရပါတယ်။ မေ့ကို ထမင်းချက်ခိုင်း၊ မိုးကို ဟင်းချက်ခိုင်းလိုက်ရုံပဲ။ မိုးက ထမင်းချက်တာ အရင်ယူထားလို့ မေ နေရာမရရင် မိုးရဲ့အလုပ်ကို ပြောင်းပေးကြည့်ပါ။"},
+  {"n":55,"topic":"Stable matching","cue":"အတွဲမတည်ငြိမ်ဖို့ လက်ရှိအဖော်ထက် တစ်ယောက်ကိုတစ်ယောက် ပိုကြိုက်ရမယ်။","formula":"Blocking pair ⇔ mutual improvement","example":"A wants X, X prefers B ⇒ no AX block","question":"မေက လက်ရှိအဖော်ထက် မိုးနဲ့ ပိုတွဲချင်တယ်။ မိုးက လက်ရှိအဖော်ကို ပိုကြိုက်တယ်။ ဒီနှစ်ယောက်ကြောင့် အတွဲပျက်မလား။","options":["မပျက်ဘူး","ပျက်မယ်"],"answer":0,"hint":"မေက ပြောင်းတွဲရအောင်လို့ ဖိတ်လိုက်ရင် မိုးဘက်က ဘာပြန်ဖြေမလဲ။","why":"မပျက်ဘူးနော်။ မေဘက်ကပဲ ပြောင်းချင်တာပါ။ မိုးဘက်က လက်ရှိအဖော်နဲ့ပဲ ဆက်တွဲချင်တော့ နှစ်ယောက်လုံး သဘောတူမယ့် အပြောင်းအလဲ မဖြစ်သေးဘူး။"},
+  {"n":56,"topic":"Graph coloring","cue":"နှစ်ရောင်နဲ့ ခြယ်ချင်ရင် မကိန်းအရှည်ရှိတဲ့ အဝိုင်း ပါလို့မရဘူး။","formula":"2-colorable ⇔ no odd cycle","example":"Square + diagonal ⇒ triangle ⇒ ≥ 3","question":"စတုရန်းထောင့်တွေကို နှစ်ရောင်နဲ့ တစ်လှည့်စီ ခြယ်တယ်။ ထောင့်ဖြတ်တစ်ကြောင်း ထပ်ဆွဲရင် နှစ်ရောင် လောက်သေးလား။","options":["လောက်တယ်","မလောက်ဘူး"],"answer":1,"hint":"အသစ်ဆွဲတဲ့မျဉ်းနဲ့ မူလဘေးနှစ်ဘက် ပေါင်းကြည့်ပါ။ ဘယ်ပုံ ရလာလဲ။","why":"မလောက်တော့ဘူး။ ထောင့်ဖြတ်က အရောင်တူတဲ့ နှစ်မှတ်ကို ဆက်လိုက်ပြီလေ။ ပြန်ခြယ်ရင်ရော ဆိုတော့ တြိဂံတစ်ခုတည်းနဲ့တင် သုံးရောင် လိုနေပြီ။"},
+  {"n":57,"topic":"Greedy coloring","cue":"ကပ်လျက်အမှတ်တွေမှာ သုံးပြီးတဲ့ အရောင်တွေကိုပဲ ရှောင်ပါ။","formula":"Greedy colors used ≤ Δ + 1","example":"5-leaf star ⇒ bound 6, optimum 2","question":"အနီ၊ အပြာ၊ အဝါဆိုတဲ့ အစဉ်နဲ့ ပထမဆုံး လွတ်တာကို ယူမယ်။ ဘေးသုံးမှတ်လုံး အနီဆို ကိုယ်က ဘာရောင်ရမလဲ။","options":["အဝါ","အပြာ"],"answer":1,"hint":"အနီသုံးခါ သုံးထားရင် ကိုယ့်စာရင်းက ဘယ်နှရောင် ဖျက်ရမလဲ။","why":"အပြာ ရပါတယ်။ အနီကို သုံးနေတဲ့အမှတ် သုံးခုရှိပေမဲ့ ဖယ်ရတာ အနီတစ်ရောင်တည်းပါ။ အပြာ လွတ်နေပြီဆိုတော့ အဝါအထိ ရှာဖို့ မလိုတော့ဘူးပေါ့။"},
+  {"n":58,"topic":"Bridges and spanning trees","cue":"လမ်းပိတ်ပြီး အစနဲ့အဆုံးကို တခြားလမ်းက သွားလို့ရရင် ဖြုတ်လို့ရတယ်။","formula":"Bridge ⇔ edge lies on no cycle","example":"Triangle + tail edge ⇒ 1 bridge","question":"ပတ်လမ်းမှာ လမ်းတစ်ပိုင်း ပိတ်ထားပြီ။ ဖြတ်လမ်းမရှိရင် နောက်တစ်ပိုင်း ထပ်ပိတ်လည်း နေရာတိုင်း သွားလို့ရဦးမလား။","options":["မရတော့ဘူး","ရသေးတယ်"],"answer":0,"hint":"ပထမတစ်ပိုင်းကို ဖျက်ပြီးမှ ပုံကို ပြန်ကြည့်ပါ။ အဝိုင်းကျန်သေးလား။","why":"မရတော့ပါဘူး။ ပထမတစ်ခါ ပိတ်တော့ ပတ်လမ်းက အစနဲ့ အဆုံးရှိတဲ့ လမ်းတစ်ကြောင်း ဖြစ်သွားတယ်။ အရင်က ပတ်သွားလို့ရတဲ့ဘက်က အခု ပိတ်နေပြီလေ။"},
+  {"n":59,"topic":"Trees and forests","cue":"ကွင်းမရှိရင် အမှတ်အရေအတွက်ထဲက မျဉ်းအရေအတွက် နုတ်တာနဲ့ အပင်ရေ ရတယ်။","formula":"Forest ⇒ E = V − #trees","example":"12 vertices, 3 trees ⇒ 9 edges","question":"ရွာခုနစ်ရွာကို လမ်းလေးလမ်းနဲ့ ဆက်ထားတယ်။ ကွင်းပတ်လမ်း မရှိရင် သီးခြားရွာပါ ထည့်ရေပြီး ဘယ်နှစုရမလဲ။","options":["သုံးစု","လေးစု"],"answer":0,"hint":"လမ်းမဖောက်ခင် ရွာတစ်ရွာ တစ်စုပါ။ လမ်းတစ်လမ်း ဖောက်တိုင်း ဘယ်နှစု လျော့မလဲ။","why":"သုံးစုပါ။ ခုနစ်စုကစပြီး လေးကြိမ်ပေါင်းတော့ သုံးစုပဲ ကျန်တယ်။ လမ်းလေးလမ်းဆိုတာ လျော့သွားတဲ့ အစုရေကို ပြောတာနော်။"},
+  {"n":60,"topic":"Euler’s formula","cue":"အားလုံးဆက်ပြီး မျဉ်းချင်းမဖြတ်ရင် အပြင်ကိုပါ တစ်မျက်နှာ ထည့်ရေပါ။","formula":"Plane graph ⇒ V − E + F = 1 + #parts","example":"2 disjoint triangles ⇒ 6 − 6 + 3 = 3","question":"စတုရန်းရဲ့ ထောင့်တစ်ခုကနေ အပြင်ဘက်ကို မျဉ်းတိုတစ်ကြောင်း ဆွဲထုတ်ရင် မျက်နှာ ဘယ်နှခု ရှိမလဲ။","options":["သုံးခု","နှစ်ခု"],"answer":1,"hint":"မျဉ်းတိုရဲ့ တစ်ဖက်ကနေ တစ်ဖက်ကို မျဉ်းမဖြတ်ဘဲ ထိပ်က ပတ်သွားလို့ ရသလား။","why":"နှစ်ခုပါ။ အတွင်းတစ်ခုနဲ့ အပြင်တစ်ခုပေါ့။ အသစ်ဆွဲတဲ့မျဉ်းက နောက်ထပ် နေရာတစ်ခုကို ပိတ်မထားတော့ မျက်နှာတစ်ခု ထပ်မတိုးဘူးနော်။"},
+  {"n":61,"topic":"Planar edge bounds","cue":"မျဉ်းရေ ကန့်သတ်ချက် ကျော်ရင် မဖြတ်အောင် မဆွဲနိုင်၊ မကျော်ရင် ဆက်စစ်ပါ။","formula":"Simple planar, V ≥ 3 ⇒ E ≤ 3V − 6","example":"K₅ needs 10 edges, but 3·5 − 6 = 9","question":"ရိုးရိုးဂရပ်မှာ အမှတ်ခုနစ်ခု၊ မျဉ်းဆယ့်တစ်ကြောင်း၊ တြိဂံမရှိဘူး။ မျဉ်းချင်း မဖြတ်အောင် ဆွဲလို့ရမလား။","options":["ရတယ်","မရဘူး"],"answer":1,"hint":"တြိဂံမရှိရင် မျက်နှာတစ်ခုစီမှာ အနည်းဆုံး ဘယ်နှဘက် လိုမလဲ။ အမှတ်ရေ နှစ်ဆထဲက လေးနုတ်ကြည့်ပါ။","why":"မရပါဘူး။ အမှတ်ခုနစ်ခုရဲ့ နှစ်ဆကနေ လေးနုတ်ရင် ဆယ်ပဲ ရတယ်။ ဆယ့်တစ်ကြောင်းက တစ်ကြောင်း ပိုနေတယ်လေ။ တြိဂံပါတဲ့အခါ သုံးတဲ့ ပိုကျယ်တဲ့ဘောင်နဲ့ စစ်ရင် ဒီအချက် လွတ်သွားမယ်။"},
+  {"n":62,"topic":"Six-color theorem","cue":"ပျမ်းမျှဒီဂရီ ခြောက်အောက်ဆို ငါးကြောင်းထက် ပိုမဆုံတဲ့ တစ်မှတ် ရှာပါ။","formula":"Simple planar, V > 0 ⇒ min degree ≤ 5","example":"5 neighbor colors ⇒ 6 − 5 = 1 free","question":"ပျမ်းမျှဒီဂရီက နှစ်ပါ။ အမှတ်တစ်ခုမှာတော့ မျဉ်းသုံးကြောင်း ဆုံနေလို့ ရနိုင်လား။","options":["မရဘူး","ရနိုင်တယ်"],"answer":1,"hint":"ပျမ်းမျှ နှစ်နဲ့ အများဆုံး နှစ် ကွာသလား။ တစ်မှတ်မှာ တစ်ကြောင်း ပိုရင် ဘယ်လို ပြန်ညှိမလဲ။","why":"ရပါတယ်။ တြိဂံရဲ့ ထောင့်တစ်ခုကနေ အပြင်ကို မျဉ်းတိုတစ်ကြောင်း ဆွဲထုတ်ရင် ဒီဂရီတွေက သုံး၊ နှစ်၊ နှစ်၊ တစ်ပါ။ ပျမ်းမျှက နှစ်ပေမဲ့ အများဆုံးက သုံး ဖြစ်နေတာပေါ့။"},
+  {"n":63,"topic":"Regular polyhedra","cue":"အစွန်းတိုင်းကို မျက်နှာနှစ်ခုစီ မျှသုံးရင် ဘက်ရေပေါင်းကို ထက်ဝက်ယူပါ။","formula":"Convex {p,q} ⇒ 1/E = 1/p + 1/q − ½","example":"Cube {4,3} ⇒ 1/4 + 1/3 − 1/2 = 1/12","question":"တြိဂံမျက်နှာ ရှစ်ခုနဲ့ ပိတ်ထားတဲ့ ထုတစ်ခုမှာ အစွန်း ဘယ်နှခု ရှိလဲ။","options":["ဆယ့်နှစ်ခု","နှစ်ဆယ့်လေးခု"],"answer":0,"hint":"မျက်နှာနှစ်ခု ဆုံတဲ့နေရာက အစွန်းတစ်ခုကို မျက်နှာတစ်ခုစီဘက်က ရေကြည့်ပါ။","why":"ဆယ့်နှစ်ခုပါ။ သုံးနဲ့ ရှစ်မြှောက်တော့ နှစ်ဆယ့်လေး ရတာ မှန်ပါတယ်။ ဒါပေမဲ့ အစွန်းတိုင်းကို နှစ်ခါစီ ရေထားတော့ နှစ်နဲ့ စားပေးရဦးမယ်နော်။"},
+  {"n":64,"topic":"Subdivisions","cue":"လမ်းတစ်ကြောင်းကိုပဲ ခွဲရင် အမှတ်အသစ်မှာ နှစ်ကြောင်းပဲ ဆုံရမယ်။","formula":"Subdivide one edge ⇒ ΔV = ΔE = 1","example":"AB → AXB ⇒ deg(X) = 2","question":"တစ်လမ်းတည်းပေါ်မှာ မှတ်တိုင်အသစ် သုံးခု ထည့်လိုက်ရင် လမ်းပိုင်း အရေအတွက် ဘယ်လောက် တိုးမလဲ။","options":["သုံးပိုင်း တိုးမယ်","လေးပိုင်း တိုးမယ်"],"answer":0,"hint":"အသစ်ရတဲ့ လမ်းပိုင်းအားလုံးကို ရေပြီးရင် မူလက ဘယ်နှပိုင်း ရှိပြီးသားလဲ ပြန်ကြည့်ပါ။","why":"သုံးပိုင်း တိုးတာပါ။ မှတ်တိုင်သုံးခု ခြားလိုက်တော့ လမ်းပိုင်းလေးခု ရတယ်။ အရင်က တစ်ပိုင်း ရှိပြီးသားလေ။ လေးဆိုတာ အခုရှိတဲ့ စုစုပေါင်းပါ။"},
+  {"n":65,"topic":"Geometric sums","cue":"အချိုး တစ်ဆိုရင် အပုဒ်တိုင်း တူလို့ ပထမပုဒ်နဲ့ အပုဒ်ရေ မြှောက်ပါ။","formula":"S = a(1−rⁿ)/(1−r),  r ≠ 1","example":"r = 1 → S = na → 4 × 3 = 12","question":"ပထမပုဒ်က သုံး၊ နောက်တစ်ပုဒ်တိုင်း ရှေ့ပုဒ်ရဲ့ တစ်ဆပါ။ လေးပုဒ်ပေါင်းရင် ဘယ်လောက်ရမလဲ။","options":["တွက်မရဘူး","ဆယ့်နှစ်"],"answer":1,"hint":"ပုံသေနည်းကို ခဏထားပါဦး။ သုံးကို တစ်နဲ့ မြှောက်တိုင်း ဘာရလဲ။ လေးပုဒ် ချရေးကြည့်ပါ။","why":"ဆယ့်နှစ်ပါ။ သုံးကို လေးခါ ပေါင်းရတာပေါ့။ ပုံသေနည်းထဲမှာ သုညနဲ့ စားမိလို့ အဲဒီနည်းက သုံးမရတာပါ။ ပေါင်းလဒ်ကတော့ ရှိပါတယ်။"},
+  {"n":66,"topic":"Annuities","cue":"အခုရတာကို အပြည့်ယူ၊ နောက်မှရတာကို ဒီနေ့တန်ဖိုး ပြန်တွက်ပြီး ပေါင်းပါ။","formula":"End payments ⇒ PV = C(r + … + rⁿ)","example":"C = 8, r = ½, n = 3 ⇒ 4 + 2 + 1 = 7","question":"တစ်ပတ်နောက်ကျတိုင်း ယနေ့တန်ဖိုး ထက်ဝက်ကျမယ်။ အခု ဆယ်မှတ်နဲ့ နှစ်ပတ်အကြာ နှစ်ဆယ်မှတ် ဘယ်ဟာ ပိုတန်မလဲ။","options":["အခု ဆယ်မှတ်","နောက်မှ နှစ်ဆယ်မှတ်"],"answer":0,"hint":"နှစ်ဆယ်မှတ်ကို တစ်ပတ်ချင်း နောက်ပြန်ရွှေ့ပါ။ ရှေ့တစ်ပတ်မှာ တစ်ဝက်ယူပြီးရင် နောက်တစ်ပတ်ရော။","why":"အခု ဆယ်မှတ်က ပိုတန်ပါတယ်။ နှစ်ဆယ်ကို တစ်ခါ ထက်ဝက်ချရင် ဆယ်၊ နောက်တစ်ခါ ထက်ဝက်ချရင် ငါးပဲ ကျန်တယ်။ ရမယ့်အချိန် ကွာတော့ အမှတ်ပေါ်က ကိန်းကြီးတာနဲ့ ရွေးလို့မရဘူးနော်။"},
+  {"n":67,"topic":"Sums of powers","cue":"အကွာအဝေးတူရင် အစနဲ့အဆုံးရဲ့ ပျမ်းမျှကို အပုဒ်ရေနဲ့ မြှောက်ပါ။","formula":"Equal steps ⇒ sum = n(first + last)/2","example":"3 + 5 + 7 + 9 + 11 = 5·7 = 35","question":"ခုံငါးတန်းမှာ ပထမတန်းက သုံးခုံ၊ နောက်တစ်တန်းတိုင်း နှစ်ခုံစီ ပိုတယ်။ စုစုပေါင်း ဘယ်နှခုံလဲ။","options":["၃၅ ခုံ","၂၈ ခုံ"],"answer":0,"hint":"ပထမနဲ့ နောက်ဆုံးတန်းကို တွဲ၊ ဒုတိယနဲ့ စတုတ္ထတန်းကို တွဲကြည့်ပါ။ အလယ်မှာ ဘာကျန်သလဲ။","why":"သုံးဆယ့်ငါးခုံပါ။ သုံးနဲ့ ဆယ့်တစ်၊ ငါးနဲ့ ကိုး တွဲလိုက်တော့ ဆယ့်လေးစီ ရတယ်။ နှစ်တွဲပေါင်း နှစ်ဆယ့်ရှစ်မှာ အလယ်တန်းက ခုနစ်ခုံ ကျန်နေသေးတယ်လေ။"},
+  {"n":68,"topic":"Telescoping sums","cue":"ကြားကပုဒ်တွေ ပယ်သွားရင် အစနဲ့အဆုံးရဲ့ အပေါင်း၊ အနုတ်ကို စစ်ပါ။","formula":"Σₖ₌₁ⁿ (bₖ − bₖ₊₁) = b₁ − bₙ₊₁","example":"(½ − ⅓) + (⅓ − ¼) = ½ − ¼ = ¼","question":"ရေကန်မှာ ကိုးပေကနေ ခုနစ်ပေ၊ ပြီးတော့ ရှစ်ပေ၊ နောက်ဆုံး ခြောက်ပေ ဖြစ်သွားတယ်။ အစနဲ့စာရင် ဘယ်နှပေ ကျသလဲ။","options":["သုံးပေ","ငါးပေ"],"answer":0,"hint":"တစ်ပေ ပြန်တက်တဲ့အချိန်မှာ ရေကျစာရင်းထဲ ပေါင်းရမလား၊ နုတ်ရမလား။","why":"သုံးပေ ကျပါတယ်။ ကိုးထဲက ခုနစ်နုတ်၊ ခုနစ်ထဲက ရှစ်နုတ်၊ ရှစ်ထဲက ခြောက်နုတ်ပြီး ပေါင်းရင် ကြားက ကိန်းတွေ ပယ်သွားတယ်။ ငါးပေက တက်တာရော ကျတာပါ အကုန်ပေါင်းထားတာပါ။"},
+  {"n":69,"topic":"Sum of squares","cue":"နှစ်ထပ်ပေါင်းနှစ်ခု ဆက်တိုက် နုတ်ကြည့်ရင် နောက်ဆုံးနှစ်ထပ် ကျန်ရမယ်။","formula":"1² + … + n² = n(n+1)(2n+1)/6","example":"n = 5 ⇒ 5·6·11/6 = 55","question":"တစ်ကနေ ခြောက်အထိ နှစ်ထပ်ပေါင်းနဲ့ တစ်ကနေ လေးအထိ နှစ်ထပ်ပေါင်း ဘယ်လောက် ကွာသလဲ။","options":["၄","၆၁"],"answer":1,"hint":"အစကနေ ပေါင်းမနေပါနဲ့ဦး။ စာရင်းနှစ်ခုမှာ တူတဲ့အပုဒ်တွေကို ခြစ်လိုက်ရင် ဘာတွေ ကျန်သလဲ။","why":"ခြောက်ဆယ့်တစ်ပါ။ ငါးနှစ်ထပ်နဲ့ ခြောက်နှစ်ထပ် ကျန်တော့ နှစ်ဆယ့်ငါးနဲ့ သုံးဆယ့်ခြောက် ပေါင်းရတာပေါ့။ ခြောက်နဲ့ လေးရဲ့ ကွာခြားချက်ကို နှစ်ထပ်တင်တာနဲ့ အဖြေ မတူဘူးနော်။"},
+  {"n":70,"topic":"Harmonic sums","cue":"ဟာမိုနစ်ပေါင်းမှာ ပုဒ်ရေ နှစ်ဆတိုးတိုင်း အနည်းဆုံး တစ်ဝက် တိုးတယ်။","formula":"H(2n) − H(n) ≥ ½ for n ≥ 1","example":"H(8) − H(4) ≥ 4/8 = ½","question":"ကိုးပုံတစ်ပုံကနေ ဆယ့်ခြောက်ပုံတစ်ပုံအထိ ပိုင်းခြေ တစ်စီတိုးပြီး ပေါင်းမယ်။ တစ်ဝက်ထက် များလား၊ နည်းလား။","options":["နည်းတယ်","များတယ်"],"answer":1,"hint":"အငယ်ဆုံးပုဒ်ကို အရင်ရွေးပါ။ အပုဒ်တိုင်းကို အဲဒီတန်ဖိုးနဲ့ အစားထိုးရင် ဘယ်လောက် ရမလဲ။","why":"တစ်ဝက်ထက် များပါတယ်။ ဆယ့်ခြောက်ပုံတစ်ပုံကို ရှစ်ခါ ပေါင်းတာနဲ့တင် တစ်ဝက်ပြည့်နေပြီ။ ရှေ့ခုနစ်ပုဒ်က အဲဒီထက် ကြီးတယ်လေ။ တစ်ပုဒ်စီ ငယ်လာတာကိုပဲ ကြည့်ရင် လွဲတတ်တယ်။"},
+  {"n":71,"topic":"Integral bounds","cue":"မျဉ်းကွေး ဆင်းရင် ဘယ်ဘက်အစွန်းက ပိုတွက်ပြီး ညာဘက်က လျော့တွက်တယ်။","formula":"ln(n+1) ≤ Hₙ ≤ 1 + ln n, n ≥ 1","example":"ln 3 ≤ H₂ = 1.5 ≤ 1 + ln 2","question":"ရေစီးနှုန်း တဖြည်းဖြည်း လျော့နေတယ်။ မိနစ်တိုင်းရဲ့ အဆုံးမှာ ဖတ်တဲ့နှုန်းနဲ့ အဲဒီမိနစ်စာ တွက်ရင် ဘယ်လိုဖြစ်မလဲ။","options":["လျော့တွက်မိမယ်","ပိုတွက်မိမယ်"],"answer":0,"hint":"တစ်မိနစ်မပြည့်ခင် ရေစီးနှုန်းနဲ့ အဆုံးမှာ ဖတ်တဲ့နှုန်း ဘယ်ဟာ ပိုများမလဲ။","why":"လျော့တွက်မိမယ်နော်။ တစ်မိနစ်လုံးအတွက် အနှေးဆုံးအချိန်က နှုန်းကို ယူလိုက်တာလေ။ အစမှာ ဖတ်တဲ့ နှုန်းအတိုင်း တစ်မိနစ်လုံး စီးတယ်လို့ ယူမှ ပိုတွက်မိမှာပါ။"},
+  {"n":72,"topic":"Block overhang","cue":"အများဆုံးထုတ်ဖို့ အပေါ်တစ်စုလုံးရဲ့ ဗဟိုကို အောက်တုံးစွန်းနဲ့ ချိန်ပါ။","formula":"One stack, unit blocks ⇒ Dₙ = Hₙ/2","example":"D₃ = ½ + ¼ + 1/6 = 11/12","question":"အလျား တစ်ယူနစ်စီ တုံးတူနှစ်တုံးကို အစွမ်းကုန် ထုတ်ထားတယ်။ အောက်မှာ တစ်တုံး ထပ်ခံရင် ဘယ်လောက် ပိုထွက်နိုင်လဲ။","options":["ခြောက်ပုံတစ်ပုံ","နှစ်ပုံတစ်ပုံ"],"answer":0,"hint":"သုံးတုံးပေါင်းရဲ့ အလေးချိန်ဗဟိုကို ရှာပါ။ အပေါ်နှစ်တုံးက အောက်တစ်တုံးရဲ့ ဘယ်နှဆ လေးလဲ။","why":"ခြောက်ပုံတစ်ပုံပါ။ အပေါ်နှစ်တုံးရဲ့ ဗဟိုက အစွန်းမှာ၊ အောက်တုံးရဲ့ ဗဟိုက အတွင်းဘက် တစ်ဝက်မှာပါ။ သုံးတုံးပေါင်းအတွက် တစ်ဝက်ကို သုံးနဲ့ စားရမယ်လေ။"},
+  {"n":73,"topic":"Factorial bounds","cue":"ဘစ်ရေရှာရင် ပုံစံအရေအတွက်ကို မီတဲ့ အငယ်ဆုံး နှစ်ရဲ့ထပ်ကိန်းကို ရှာပါ။","formula":"n! orders need ⌈log₂(n!)⌉ bits","example":"2⁴ \u003c 4! = 24 ≤ 2⁵ ⇒ 5 bits","question":"မတူတဲ့စာအုပ် သုံးအုပ် စီထားပုံကို မှတ်မယ်။ ဟုတ်၊ မဟုတ်ပဲ ဖြေလို့ရတဲ့ မေးခွန်း နှစ်ခုနဲ့ ပုံတိုင်း ခွဲနိုင်လား။","options":["ခွဲနိုင်တယ်","မခွဲနိုင်ဘူး"],"answer":1,"hint":"မေးခွန်းနှစ်ခုရဲ့ အဖြေအတွဲတွေကို ချရေးပါ။ ပြီးမှ စာအုပ်စီနည်းတွေ ရေကြည့်ပါ။","why":"မခွဲနိုင်ပါဘူး။ ပထမနေရာ သုံးမျိုးနဲ့ ဒုတိယနေရာ နှစ်မျိုးဆို ခြောက်နည်း ရနေပြီ။ မေးခွန်းနှစ်ခုမှာ အဖြေက နှစ်မျိုးစီမို့ လေးတွဲပဲ ခွဲနိုင်မယ်။"},
+  {"n":74,"topic":"Double sums","cue":"အတန်းနဲ့ ကော်လံ လဲပေါင်းရင် မူလအကွက်တိုင်း တစ်ခါစီ ပါမပါ စစ်ပါ။","formula":"1 ≤ j ≤ i ≤ n ⇒ column j has n−j+1","example":"j = 3, n = 6 ⇒ i = 3,4,5,6","question":"ပထမတန်းမှာ တစ်ကွက်၊ ဒုတိယမှာ နှစ်ကွက်နဲ့ ခြောက်တန်းအထိ ဘယ်ဘက်ညှိထားတယ်။ တတိယကော်လံမှာ ဘယ်နှကွက် ပါလဲ။","options":["လေးကွက်","သုံးကွက်"],"answer":0,"hint":"တတိယကော်လံကို ပထမဆုံး ရောက်တဲ့ အတန်းက ဘယ်အတန်းလဲ။ အဲဒီကနေ အောက်အထိ ရေပါ။","why":"လေးကွက်ပါ။ အတန်းသုံး၊ လေး၊ ငါး၊ ခြောက်မှာ တစ်ကွက်စီ ရှိတယ်။ ခြောက်ထဲက သုံးကိုပဲ နုတ်လိုက်ရင် စရေတဲ့ အတန်းသုံးကို ချန်ခဲ့မိမယ်။"},
+  {"n":75,"topic":"Asymptotic bounds","cue":"အန်ကြီးရင် အချိုးကို အပေါင်းကိန်းသေနှစ်ခုကြား ညှပ်နိုင်မှ နှုန်းတူတယ်။","formula":"f = Θ(g) iff 0 \u003c cg ≤ f ≤ Cg eventually","example":"n ≥ 1 ⇒ 3 ≤ (3n² + 7n + 4)/n² ≤ 14","question":"တစ်နည်းက အချက်တိုင်းကို တစ်ခါစီ၊ နောက်တစ်နည်းက ဆယ်ခါစီ ဖတ်တယ်။ ဖတ်ရေ တိုးနှုန်း အတန်းတူလား။","options":["တူတယ်","မတူဘူး"],"answer":0,"hint":"အချက်အရေအတွက်ကို နှစ်ဆတိုးလိုက်ပါ။ တစ်ခုနဲ့တစ်ခု ဖတ်ရေအချိုး ဘာပြောင်းသွားလဲ။","why":"တူပါတယ်။ အချက်တွေ ဘယ်လောက် တိုးတိုး ဖတ်ရေအချိုးက ဆယ်ဆပဲလေ။ ဆယ်ခါဖတ်ရတဲ့ အလုပ်က ပိုများတာ မှန်ပေမဲ့ နှစ်ခုစလုံး အချက်အရေအတွက်နဲ့ အချိုးကျ တိုးပါတယ်။"},
+  {"n":76,"topic":"Little o and big O","cue":"အိုအသေးဆို အချိုးက ငယ်နေရုံနဲ့ မပြီးဘူး၊ သုညဆီ ချဉ်းကပ်ရမယ်။","formula":"For g > 0, f = o(g) iff f/g → 0","example":"100n/n² = 100/n → 0","question":"အန်ခုကို နှစ်ခုတစ်တွဲစီ စစ်တယ်။ အန်က စုံကိန်းဆို စစ်ရတဲ့အကြိမ်ရေက အန်ရဲ့ အိုအသေး ဖြစ်မလား။","options":["ဖြစ်တယ်","မဖြစ်ဘူး"],"answer":1,"hint":"အန် တစ်ရာမှာ ဘယ်နှတွဲလဲ။ တစ်သောင်းကျရင်ရော။ နှစ်ခါလုံးမှာ အတွဲရေကို အန်နဲ့ စားကြည့်ပါ။","why":"မဖြစ်ပါဘူး။ အန်ဘယ်လောက် ကြီးကြီး နှစ်ခုကို တစ်တွဲဆိုတော့ အချိုးက တစ်ဝက်ပါပဲ။ အလုပ်တစ်ဝက် သက်သာပေမဲ့ အချိုးက သုညနား ပိုနီးမလာဘူးနော်။"},
+  {"n":77,"topic":"Product rule","cue":"ရှေ့က ဘာရွေးရွေး နောက်အဆင့် ရွေးစရာအရေအတွက် တူမှ တန်းမြှောက်ပါ။","formula":"a choices, b per choice ⇒ a·b ways","example":"Pick 2 in order from 3 ⇒ 3·2 = 6","question":"ရေခဲမုန့် အရသာ သုံးမျိုးထဲက တစ်မျိုးစီ နှစ်ဆင့် ထပ်မယ်။ အရသာ မထပ်ရဘူး။ အပေါ်အောက် ခွဲရင် ဘယ်နှနည်းလဲ။","options":["ခြောက်နည်း","ကိုးနည်း"],"answer":0,"hint":"အောက်မှာ ချောကလက် ထည့်ပြီးရင် အပေါ်က ဘယ်နှမျိုး ရွေးလို့ရသေးလဲ။ တခြားအရသာ ထည့်ရင်ရော။","why":"ခြောက်နည်းပါ။ အောက်က သုံးမျိုးထဲ ဘာပဲ ရွေးရွေး အပေါ်မှာ နှစ်မျိုးစီ ရွေးလို့ရတယ်။ ကိုးနည်းထဲမှာ အရသာတူ နှစ်ဆင့် ထပ်ထားတာ သုံးနည်း ပါသွားမယ်နော်။"},
+  {"n":78,"topic":"Bijection principle","cue":"သုညပါ ခွဲပေးလို့ရရင် ခြားမျဉ်းချင်း ကပ်လို့ရတယ်၊ အစွန်းမှာလည်း ရတယ်။","formula":"n alike, k named bins ⇒ C(n+k−1,k−1)","example":"4 items, 3 bins, zeros OK ⇒ C(6,2) = 15","question":"မုန့်တူ နှစ်ခုကို လူသုံးယောက် ခွဲယူမယ်။ ပထမလူက နှစ်ခုလုံး ယူရင် ခြားမျဉ်းနှစ်ကြောင်းကို ဘယ်မှာ ထားမလဲ။","options":["● │ ● │","● ● │ │"],"answer":1,"hint":"ပထမမျဉ်းရှေ့က အစက်အားလုံး ပထမလူအတွက်ပါ။ ဒုတိယလူ မရရင် မျဉ်းနှစ်ကြောင်းကြား ဘာရှိမလဲ။","why":"အစက်နှစ်စက် ပြီးမှ မျဉ်းနှစ်ကြောင်း ဆက်ဆွဲပါ။ မျဉ်းကြားနဲ့ နောက်ဆုံးမှာ အစက်မရှိတော့ ကျန်နှစ်ယောက်က သုညစီပေါ့။ အစက်ကြားမှာ မျဉ်းထည့်ရင် ပထမလူ တစ်ခုပဲရမယ်။"},
+  {"n":79,"topic":"Division rule","cue":"အစဉ်ပယ်ချင်ရင် အဖြေတိုင်း ထပ်ရေမိတဲ့ အကြိမ်ရေတူမှ အဲဒီကိန်းနဲ့ စားပါ။","formula":"Unordered sets ⇒ C(n,k) = n!/[k!(n−k)!]","example":"5 choose 2 ⇒ 5·4/2 = 10","question":"လူလေးယောက်ထဲက ဥက္ကဋ္ဌနဲ့ အတွင်းရေးမှူး တစ်ယောက်စီ ရွေးမယ်။ လူမထပ်ရင် ဘယ်နှနည်း ရမလဲ။","options":["ခြောက်နည်း","ဆယ့်နှစ်နည်း"],"answer":1,"hint":"မေက ဥက္ကဋ္ဌ၊ မိုးက အတွင်းရေးမှူး ဖြစ်တယ်။ သူတို့နှစ်ယောက် ရာထူးပြောင်းယူရင် အဖြေတူသေးလား။","why":"ဆယ့်နှစ်နည်းပါ။ ဥက္ကဋ္ဌအတွက် လေးယောက်၊ ပြီးရင် အတွင်းရေးမှူးအတွက် သုံးယောက် ကျန်တယ်။ နှစ်နဲ့ စားလိုက်ရင် လူတူပေမဲ့ တာဝန်ချင်း လဲထားတဲ့ နည်းတစ်ဝက် ပျောက်သွားမယ်။"},
+  {"n":80,"topic":"Multisets","cue":"ထပ်နေတဲ့ အမျိုးတိုင်းအတွက် အချင်းချင်း လဲစီနည်းနဲ့ တစ်ခါစီ ပြန်စားပါ။","formula":"n = Σ nᵢ ⇒ orders = n!/(n₁!…nₖ!)","example":"BANANA ⇒ 6!/(3!·2!·1!) = 60","question":"အနီသုံးလုံးနဲ့ အပြာတစ်လုံးကို တန်းစီမယ်။ အနီသုံးလုံးက တစ်ပုံစံတည်းဆိုရင် မြင်ရတဲ့ပုံ ဘယ်နှမျိုး ရှိမလဲ။","options":["လေးမျိုး","ရှစ်မျိုး"],"answer":0,"hint":"အပြာကို တစ်နေရာ ရွေးထားပြီး အနီသုံးလုံးချင်း လဲကြည့်ပါ။ မြင်ရတဲ့ပုံ ပြောင်းသွားလား။","why":"လေးမျိုးပါ။ အပြာထားမယ့် လေးနေရာ ရွေးရုံပဲလေ။ အနီသုံးလုံးကို လဲစီလို့ရတာ သုံးမျိုးလို့ ယူပြီး နှစ်ဆယ့်လေးကို သုံးနဲ့ စားမိရင် ရှစ်ထွက်မယ်။ တကယ်က ခြောက်မျိုးစီ ထပ်နေတာပါ။"},
+  {"n":81,"topic":"Counting card hands","cue":"တစ်တွဲတိတိဆို ကျန်သုံးချပ်က အတွဲနဲ့ရော အချင်းချင်းပါ အဆင့် မတူရဘူး။","formula":"5 of 52, one pair → 13·C(4,2)·C(12,3)·4³","example":"78·220·64 = 1,098,240 hands","question":"ဖဲငါးချပ်မှာ ခုနစ်ဖဲနှစ်ချပ်၊ ကိုးဖဲနှစ်ချပ်နဲ့ ဘုရင်တစ်ချပ် ပါတယ်။ တစ်တွဲတိတိဆိုတဲ့ စာရင်းထဲ ထည့်မလား။","options":["ထည့်မယ်","မထည့်ဘူး"],"answer":1,"hint":"ခုနစ်ဖဲနှစ်ချပ်ကို ဘေးမှာ ဖယ်ထားပါ။ ကျန်သုံးချပ်ကို အဆင့်အလိုက် ထပ်ခွဲကြည့်ပါဦး။","why":"မထည့်ပါဘူး။ ခုနစ်တစ်တွဲ တွေ့တော့ ထည့်ချင်စရာပဲနော်။ ကိုးကလည်း နှစ်ချပ်ဆိုတော့ နောက်တစ်တွဲ ထပ်ပါနေတယ်။ အနည်းဆုံးတစ်တွဲဆိုမှ ဒီလက် ပါမယ်။"},
+  {"n":82,"topic":"Pigeonhole principle","cue":"အနည်းဆုံး တစ်အုပ်စုမှာ ရှိရမယ့်အရေအတွက်ကို ပျမ်းမျှကနေ အပေါ်တင်ယူပါ။","formula":"n items, k > 0 bins ⇒ max load ≥ ⌈n/k⌉","example":"10 items, 3 bins ⇒ ⌈10/3⌉ = 4","question":"ခြင်းသုံးလုံးထဲ သရက်သီး ဆယ်လုံး ခွဲမယ်။ ဘယ်လိုခွဲခွဲ တစ်ခြင်းမှာ အနည်းဆုံး ဘယ်နှလုံး ရှိမယ်လို့ ပြောနိုင်လဲ။","options":["လေးလုံး","ငါးလုံး"],"answer":0,"hint":"အညီဆုံးဖြစ်အောင် တစ်လုံးစီ အလှည့်ကျ ထည့်ကြည့်ပါ။ နောက်ဆုံးတစ်လုံး ဘယ်ခြင်းထဲ ရောက်မလဲ။","why":"လေးလုံးပါ။ သုံးလုံးစီ ထည့်ရင် ကိုးလုံးပဲ ဝင်တယ်။ ကျန်တစ်လုံး ထည့်လိုက်တဲ့ခြင်းက လေးလုံး ဖြစ်ပြီ။ လေး၊ သုံး၊ သုံးလို့ ခွဲလို့ရတော့ ငါးလုံးအထိတော့ အာမမခံနိုင်ဘူးပေါ့။"},
+  {"n":83,"topic":"Inclusion–exclusion","cue":"အုပ်စုနှစ်စု ပေါင်းရင် နှစ်စုလုံးမှာ ပါသူတွေကို တစ်ကြိမ် ပြန်နုတ်ပါ။","formula":"#(A ∪ B) = #A + #B − #(A ∩ B)","example":"6 tea, 5 coffee, 2 both ⇒ 6 + 5 − 2 = 9","question":"လက်ဖက်ရည် မှာသူ ခြောက်ယောက်၊ ကော်ဖီ မှာသူ ငါးယောက်၊ နှစ်မျိုးလုံး မှာသူ နှစ်ယောက်ဆို မှာတဲ့လူ ဘယ်နှယောက်လဲ။","options":["ကိုးယောက်","ဆယ့်တစ်ယောက်"],"answer":0,"hint":"နှစ်မျိုးလုံး မှာတဲ့သူတစ်ယောက်ရဲ့ နာမည်ကို စာရင်းနှစ်ခုမှာ လိုက်ဝိုင်းကြည့်ပါ။","why":"ကိုးယောက်ပါ။ ခြောက်နဲ့ ငါးပေါင်းပြီး ဆယ့်တစ်လို့ ဖြေရင် နှစ်မျိုးလုံး မှာသူနှစ်ယောက်ကို နှစ်ခါစီ ရေမိမယ်။ တစ်ခါစီ ပြန်နုတ်တော့ ကိုးယောက် ကျန်တယ်။"},
+  {"n":84,"topic":"Combinatorial proofs","cue":"တစ်ယောက်ကို ရွေးပြီး ပါတဲ့နည်းနဲ့ မပါတဲ့နည်း ခွဲရေ၊ ပြီးမှ ပေါင်းပါ။","formula":"C(n,k) = C(n−1,k) + C(n−1,k−1)","example":"C(5,2) = C(4,2) + C(4,1) = 6 + 4 = 10","question":"သီချင်းလေးပုဒ်ထဲက နှစ်ပုဒ် ရွေးမယ်။ ပထမပုဒ် ပါတဲ့နည်း သုံးနည်းရှိရင် မပါတဲ့နည်းက ဘယ်နှနည်းလဲ။","options":["တစ်နည်း","သုံးနည်း"],"answer":1,"hint":"ပထမပုဒ်ကို ဖျက်ပါ။ ကျန်သုံးပုဒ်ထဲက နှစ်ပုဒ် ရွေးမယ့်အစား ချန်ခဲ့မယ့်တစ်ပုဒ်ကို ရွေးကြည့်ပါ။","why":"သုံးနည်းပါ။ ပထမပုဒ် မပါရင် ကျန်သုံးပုဒ်ထဲက တစ်ပုဒ်စီ ချန်ခဲ့လို့ရတယ်။ စုစုပေါင်း သီချင်းလေးပုဒ်ထဲက ရွေးနည်းသုံးနည်းကို နုတ်လို့တော့ မရဘူးနော်။"},
+  {"n":85,"topic":"Generating functions","cue":"ထပ်ညွှန်းပေါင်းလို့ လိုသလောက်ရတဲ့ အတွဲတိုင်းကို မြှောက်ပေါင်းပါ။","formula":"[xⁿ](AB) = Σᵢ₌₀ⁿ aᵢ bₙ₋ᵢ","example":"[x²](1+x+x²)(1+x²) = 1+1 = 2","question":"တစ်မှတ်တန် ကတ်အနီ ၂ မျိုး၊ အပြာ ၃ မျိုး ရှိတယ်။ တစ်ရောင်တစ်ချပ်စီ ယူရင် နှစ်ထပ်ပုဒ်ရဲ့ ရှေ့ကိန်းကရော။","options":["၅ နည်း","၆ နည်း"],"answer":1,"hint":"ကတ်အနီတစ်မျိုး ရွေးပြီးတိုင်း ကတ်အပြာ ဘယ်နှမျိုးနဲ့ တွဲလို့ရသလဲ။","why":"ရှေ့ကိန်းက ၆ ပါ။ ထပ်ညွှန်း ၁ နှစ်ခုပေါင်းတော့ ၂ မှတ်ရတယ်။ အနီ ၂ မျိုးကို အပြာ ၃ မျိုးစီနဲ့ တွဲရင် ၆ နည်းရှိတယ်။ ၅ က ကတ်အမျိုးအစားပေါင်းပါ။"},
+  {"n":86,"topic":"Partial fractions","cue":"အပိုင်းကိန်း ခွဲပြီးရင် ထပ်ညွှန်းတူတဲ့ ပုဒ်ချင်းပဲ စုပေါင်းပါ။","formula":"[xⁿ] 1/(1−rx) = rⁿ","example":"[x⁴](2/(1−2x)−1/(1−x)) = 32−1 = 31","question":"ပထမရဲ့ ရှေ့ကိန်းတွေက ၁ ကနေ လေးဆစီတိုးတယ်။ ဒုတိယက ၁ ချည်းပါ။ ပထမထဲက ဒုတိယနုတ်ရင် နှစ်ထပ်နေရာမှာ ဘာရမလဲ။","options":["၁၅","၃"],"answer":0,"hint":"အစက ၁ ကို သုညထပ်နေရာမှာ ရေးပြီး နှစ်ထပ်အထိ နှစ်ကြောင်းယှဉ်ရေးပါ။","why":"၁၅ ပါ။ ပထမစီးရီးမှာ ၁၊ ၄၊ ၁၆ ဆိုတော့ နှစ်ထပ်နေရာက ၁၆ ထဲက ၁ နုတ်ရတယ်။ ၃ လို့ရထားရင် တစ်ထပ်နေရာမှာ ရပ်မိတာပါ။"},
+  {"n":87,"topic":"Formal power series","cue":"နှစ်ဆယူပြီး ကိန်းသေတစ်ခု ပေါင်းနေရင် အစဉ်ကို အဲဒီကိန်း ထပ်ပေါင်းပါ။","formula":"aₙ = 2aₙ₋₁+c ⇒ aₙ+c = 2ⁿ(a₀+c)","example":"a₀ = c = 1 ⇒ a₃ = 8·2−1 = 15","question":"၁ ကနေစပြီး နှစ်ဆယူ၊ ၃ ပေါင်းမယ်။ အဖြေတိုင်းကို ဘယ်လောက် ထပ်ပေါင်းထားရင် နှစ်ဆစီ ကွက်တိ တိုးမလဲ။","options":["၁","၃"],"answer":1,"hint":"မူလအစဉ်ရဲ့ ပထမသုံးလုံးကို ရေးပြီး ရွေးစရာနှစ်ခုလုံး စမ်းထည့်ကြည့်ပါ။","why":"၃ စီ ပေါင်းရမှာပါ။ ၁၊ ၅၊ ၁၃ ကနေ ၄၊ ၈၊ ၁၆ ဖြစ်သွားတယ်။ ၁ ပေါင်းရင်တော့ ၂ ကနေ ၆ ကို ခုန်သွားလို့ နှစ်ဆစီ မဟုတ်တော့ဘူးနော်။"},
+  {"n":88,"topic":"Formal series","cue":"ထပ်ညွှန်း အနုတ်မပါရင် လိုတဲ့အထပ်အထိပဲ ဖြတ်ပြီး မြှောက်လို့ရတယ်။","formula":"F = 1+x+x²+… ⇒ (1−x)F = 1","example":"(1−x)(1+x+x²+x³) = 1−x⁴","question":"သုညထပ်ကနေစတဲ့ စီးရီးနှစ်ခု မြှောက်မယ်။ သုံးထပ်ပုဒ်ကိုပဲ လိုရင် ခုနစ်ထပ်ပုဒ်ကို ချန်လို့ရမလား။","options":["ရတယ်","မရဘူး"],"answer":0,"hint":"၇ နဲ့ ဘယ်ထပ်ညွှန်းကို ပေါင်းမှ ၃ ရမလဲ။ အဲဒီထပ်ညွှန်း ပါသလား။","why":"ချန်လို့ရပါတယ်။ ၇ နဲ့ အနုတ် ၄ ပေါင်းမှ ၃ ရမှာလေ။ စီးရီးက ဆုံးမသွားပေမဲ့ အနုတ်ထပ် မပါလို့ ခုနစ်ထပ်ပုဒ်က သုံးထပ်နေရာကို မရောက်နိုင်ပါဘူး။"},
+  {"n":89,"topic":"Monty Hall","cue":"ဒိုင်က အလွတ်ပဲဖွင့်ပြီး ၁ ချပ်ချန်ရင် အစမှားတိုင်း ပြောင်းရင်နိုင်တယ်။","formula":"Reveal 1 blank of 3 → switch wins iff wrong","example":"3 equal doors → P(switch wins) = 1−⅓ = ⅔","question":"ဆုရှိရာ သိတဲ့ဒိုင်က ကိုယ်ဆုရွေးမိမှပဲ ပြောင်းခွင့်ပေးတယ်။ အခု ပြောင်းခွင့်ရပြီ။ ဘာလုပ်မလဲ။","options":["ပြောင်းမယ်","မပြောင်းဘူး"],"answer":1,"hint":"တံခါးမကြည့်ခင် ဒိုင်က အခုလို ကမ်းလှမ်းဖို့ ဘာဖြစ်ထားရမလဲ စဉ်းစားပါ။","why":"မပြောင်းဘူးနော်။ ပြောင်းခွင့်ရတာနဲ့ ကိုယ်ရွေးထားတဲ့ တံခါးနောက်မှာ ဆုရှိနေပြီလို့ သိရတယ်။ ပုံမှန်ဂိမ်းမှာလို အကြိမ်တိုင်း ပြောင်းခွင့်ပေးတာမှ မဟုတ်တာ။"},
+  {"n":90,"topic":"Sample spaces","cue":"အခွင့်အရေး တူတဲ့ ရလဒ်တွေ ခွဲပြီးမှ အရေအတွက်ချင်း စားပါ။","formula":"Uniform Ω ⇒ P(E) = #E / #Ω","example":"2 fair iid dice → P(sum 7) = 6/36 = 1/6","question":"မျှတဲ့ဒင်္ဂါး ၂ ပြားကို သီးခြား ပစ်မယ်။ ခေါင်း တစ်ကြိမ်တိတိ ကျနိုင်ခြေ ဘယ်လောက်လဲ။","options":["တစ်ဝက်","သုံးပုံတစ်ပုံ"],"answer":0,"hint":"ဒင်္ဂါးနှစ်ပြားကို အနီနဲ့ အပြာ ခွဲမှတ်ပြီး ဘယ်တစ်ပြား ခေါင်းကျလဲ ကြည့်ပါ။","why":"တစ်ဝက်ပါ။ အနီပဲ ခေါင်းကျတာနဲ့ အပြာပဲ ခေါင်းကျတာ နှစ်မျိုး ရှိတယ်။ အတွဲ ၄ တွဲမှာ ၂ တွဲပေါ့။ ခေါင်း ၀၊ ၁၊ ၂ ကြိမ်ဆိုတဲ့ သုံးမျိုးက အခွင့်အရေးချင်း မတူဘူး။"},
+  {"n":91,"topic":"Nontransitive dice","cue":"အခွင့်အရေးတူရင် ဘယ်နှမှတ်သာလဲထက် ဘယ်နှခါသာလဲ ရေပါ။","formula":"A beats B, B beats C ⇏ A beats C","example":"P(A>B) = P(B>C) = P(C>A) = 5/9","question":"ကစားပွဲမှာ ကိုယ်က အမြဲ ၄ မှတ်ရတယ်။ ပြိုင်ဘက်က ၁၊ ၂၊ ၁၅ ကို အခွင့်အရေးတူ ရတယ်။ ဘယ်သူ ပိုနိုင်မလဲ။","options":["ကိုယ်","ပြိုင်ဘက်"],"answer":0,"hint":"ပြိုင်ဘက်ရနိုင်တဲ့ အမှတ်တစ်ခုစီရဲ့ ဘေးမှာ ကိုယ်နိုင်လား၊ ရှုံးလား ရေးကြည့်ပါ။","why":"ကိုယ်က သုံးပုံနှစ်ပုံ နိုင်ပါတယ်။ ၁ နဲ့ ၂ ကို နိုင်တယ်လေ။ သူ့ပျမ်းမျှက ၆ မှတ်ဆိုပေမဲ့ ၁၅ မှတ်နဲ့ အပြတ်နိုင်လည်း တစ်ပွဲပဲ နိုင်တာပါ။"},
+  {"n":92,"topic":"Birthday principle","cue":"ထပ်တာရှိလား မေးရင် တစ်ခုမှ မထပ်နိုင်ခြေကို အရင်တွက်ပါ။","formula":"P(match) = 1−P(all distinct)","example":"3 iid uniform birthdays → 1−364·363/365²","question":"လူ ၃ ယောက်က အရောင် ၃ ရောင်ထဲက တစ်ရောင်စီ သီးခြား အညီအမျှ ကျပန်းရွေးမယ်။ အရောင်တူသူ ပါနိုင်ခြေကရော။","options":["၂/၉","၇/၉"],"answer":1,"hint":"ပထမလူ ရွေးပြီးရင် နောက်နှစ်ယောက်အတွက် မထပ်သေးတဲ့ အရောင် ဘယ်နှရောင်စီ ကျန်မလဲ။","why":"ကိုးပုံခုနစ်ပုံပါ။ မထပ်ဖို့ ဒုတိယလူမှာ ၂ ရောင်၊ တတိယလူမှာ ၁ ရောင်ကျန်တယ်။ ကိုးပုံနှစ်ပုံက သုံးယောက်လုံး အရောင်ကွဲဖို့ပါ။ ကျန်တာက တူသူပါတဲ့အခါပေါ့။"},
+  {"n":93,"topic":"Union bound","cue":"တစ်ခုခုဖြစ်နိုင်ခြေကို ကန့်သတ်ဖို့ တစ်ခုစီပေါင်းပါ။ ၁ မှာ ရပ်ပါ။","formula":"P(⋃ Aᵢ) ≤ min(1, Σ P(Aᵢ))","example":"4% + 3% − 1% overlap = 6% ≤ 7%","question":"ကားနောက်ကျနိုင်ခြေ ၇၀ ရာခိုင်နှုန်း၊ မိုးရွာနိုင်ခြေ ၆၀ ရာခိုင်နှုန်းပါ။ တစ်ခုခု ဖြစ်နိုင်ခြေ အများဆုံးကရော။","options":["၁၀၀ ရာခိုင်နှုန်း","၁၃၀ ရာခိုင်နှုန်း"],"answer":0,"hint":"ရက် ၁၀၀ မှာ ကားနောက်ကျတဲ့ရက် ၇၀ နဲ့ မိုးရွာတဲ့ရက် ၆၀ ကို မထပ်အောင် စီလို့ရလား။","why":"အများဆုံး ၁၀၀ ရာခိုင်နှုန်းပါ။ ရက် ၁၀၀ မှာ ၃၀ ရက် ထပ်ရင် တစ်ရက်မကျန် ဖုံးမိတယ်။ ၁၃၀ ဆိုတာ အဲဒီရက်တွေကို နှစ်ခါစီ ရေထားလို့ပါ။"},
+  {"n":94,"topic":"Conditional probability","cue":"သိပြီးသားဖြစ်ရပ်ရဲ့ ဖြစ်နိုင်ခြေ သုညထက်ကြီးမှ အဲဒါနဲ့ စားပါ။","formula":"P(A∣B) = P(A∩B)/P(B), P(B) > 0","example":"Fair die → P(even ∣ >3) = 2/3","question":"၁ ကနေ ၈ အထိ ကတ်တွေထဲက တစ်ချပ် ကျပန်းယူထားတယ်။ ၅ ထက်ငယ်မှန်း သိရင် စုံကိန်း ဖြစ်နိုင်ခြေကရော။","options":["လေးပုံတစ်ပုံ","တစ်ဝက်"],"answer":1,"hint":"သိထားတာနဲ့ မကိုက်တဲ့ ကတ်တွေကို မှောက်လိုက်ပါ။ ဘယ်နှချပ် ပက်လက်ကျန်သလဲ။","why":"တစ်ဝက်ပါ။ ကျန်တဲ့ ၁၊ ၂၊ ၃၊ ၄ ထဲမှာ ၂ နဲ့ ၄ က စုံတယ်။ လေးပုံတစ်ပုံလို့ရရင် မှောက်ထားပြီးသား ကတ်တွေပါ ထည့်ပြီး ၈ နဲ့ စားမိတာပါ။"},
+  {"n":95,"topic":"Bayes’ rule","cue":"တွေ့ထားတဲ့ အချက်ကနေ ပြန်လိုက်ရင် မူလရွေးချယ်နိုင်ခြေပါ ထည့်မြှောက်ပါ။","formula":"P(A∣R) = P(R∣A)P(A)/P(R), P(R)>0","example":"20 red from A, 15 from B → 20/35 = 4/7","question":"စက်ငယ်ချုပ်တဲ့ ၁၀ ထည်မှာ တစ်ဝက်၊ စက်ကြီးရဲ့ ၉၀ ထည်မှာ ဆယ်ပုံတစ်ပုံပျက်တယ်။ အပျက်ကျပန်းနှိုက်ရင် ဘယ်စက်က ပိုများလဲ။","options":["စက်ငယ်","စက်ကြီး"],"answer":1,"hint":"နှုန်းတွေကို ခဏထားပြီး တစ်စက်စီက အထည်ပျက် ဘယ်နှထည် ထွက်သလဲ တွက်ပါ။","why":"စက်ကြီးပါ။ အထည်ပျက် ၁၄ ထည်မှာ စက်ကြီးက ၉ ထည်၊ စက်ငယ်က ၅ ထည်ပဲပါတယ်။ စက်ငယ်က ပျက်တဲ့နှုန်း မြင့်ပေမဲ့ ချုပ်ထားတဲ့ အထည်ရေက နည်းတယ်လေ။"},
+  {"n":96,"topic":"Simpson’s paradox","cue":"မထပ်ဘဲ အားလုံးပါရင် အုပ်စုအရွယ်နဲ့ ချိန်ပြီး နှုန်းတွေ ပေါင်းပါ။","formula":"Partition, P(Bᵢ)>0 → Σ P(A∣Bᵢ)P(Bᵢ)=P(A)","example":"¼·90% + ¾·30% = 45%","question":"မနက်တန်း ၁၀ ယောက်လုံး အောင်တယ်။ ညတန်း ၄၀ မှာ တစ်ယောက်မှ မအောင်ဘူး။ နှစ်တန်းပေါင်း အောင်ချက် ဘယ်လောက်လဲ။","options":["၂၀ ရာခိုင်နှုန်း","၅၀ ရာခိုင်နှုန်း"],"answer":0,"hint":"မနက်တန်းနဲ့ ညတန်းကို တစ်ခန်းတည်း စုထိုင်ခိုင်းရင် လူဘယ်နှယောက် ရှိမလဲ။","why":"၂၀ ရာခိုင်နှုန်းပါ။ လူ ၅၀ မှာ ၁၀ ယောက် အောင်တာလေ။ နှုန်းနှစ်ခုကို ပေါင်းပြီး ၂ နဲ့စားရင် နှစ်တန်းလုံး လူဦးရေ တူသလို ဖြစ်သွားမယ်။"},
+  {"n":97,"topic":"Independence","cue":"နှစ်ခုစီ လွတ်လပ်ရုံနဲ့ မပြီးသေးဘူး။ အစုတိုင်းမှာ မြှောက်လဒ်ကို စစ်ပါ။","formula":"A ⟂ B ⇔ P(A∩B) = P(A)P(B)","example":"Fair die → P(even ∩ >4) = 1/6 = ½·⅓","question":"မျှတဲ့အန်စာတုံး တစ်တုံး လှိမ့်မယ်။ စုံကိန်းကျတာနဲ့ ၄ ထက်ကြီးတာ လွတ်လပ်ကြလား။","options":["လွတ်လပ်တယ်","မလွတ်လပ်ဘူး"],"answer":0,"hint":"မူလ စုံကိန်းအချိုးနဲ့ ၄ ထက်ကြီးတာတွေထဲက စုံကိန်းအချိုးကို ယှဉ်ပါ။","why":"လွတ်လပ်တယ်နော်။ ၄ ထက်ကြီးရင် ၅ နဲ့ ၆ ပဲ ကျန်တယ်။ စုံကိန်းဖြစ်နိုင်ခြေက အရင်လို တစ်ဝက်ပဲ။ ၆ ကျရင် နှစ်ချက်လုံးနဲ့ ကိုက်တာက လွတ်လပ်မှုကို မဖျက်ပါဘူး။"},
+  {"n":98,"topic":"Conditional independence","cue":"အခြေအနေ ပြောင်းသွားရင် ကျန်တဲ့ရလဒ်တွေထဲမှာ လွတ်လပ်သေးလား ပြန်စစ်ပါ။","formula":"P(E)>0 → test P(A∩B∣E) = P(A∣E)P(B∣E)","example":"2 fair flips, ≥1 H → P(HH∣E) = ⅓ ≠ ⅔·⅔","question":"မျှတဲ့ အန်စာနှစ်တုံးကို သီးခြားလှိမ့်တယ်။ ပေါင်းလဒ် စုံမှန်းသိရင် တစ်တုံးစီ စုံမစုံက လွတ်လပ်သေးလား။","options":["လွတ်လပ်တယ်","မလွတ်လပ်တော့ဘူး"],"answer":1,"hint":"ပထမတုံးက မ ဆိုပါစို့။ ဒုတိယတုံးမှာ စုံကိန်း ကျလို့ရသေးလား။","why":"မလွတ်လပ်တော့ဘူး။ ပေါင်းလဒ်စုံဖို့ နှစ်တုံးလုံး စုံကိန်းချင်း၊ မကိန်းချင်း တူရမယ်။ သီးခြားလှိမ့်ခဲ့ပေမဲ့ အခုတော့ ပထမတုံး စုံမစုံ သိတာနဲ့ ဒုတိယတုံးပါ သိပြီလေ။"},
+  {"n":99,"topic":"Random variables","cue":"ကိန်းပြည့်မှာ တစ်နေရာတည်းရဲ့ ဖြစ်နိုင်ခြေက စုစုပေါင်း တိုးလာသလောက်ပါ။","formula":"Integer X → P(X=k) = F(k)−F(k−1)","example":"2 fair flips → P(1 H) = ¾−¼ = ½","question":"ဂိုး ၁ ဂိုးအထိ သွင်းနိုင်ခြေက ၄၀ ရာခိုင်နှုန်း၊ ၂ ဂိုးအထိက ၇၀ ရာခိုင်နှုန်းပါ။ ၂ ဂိုးတိတိဆိုရင်ရော။","options":["၇၀ ရာခိုင်နှုန်း","၃၀ ရာခိုင်နှုန်း"],"answer":1,"hint":"၂ ဂိုးအထိဆိုတဲ့ အစုထဲမှာ ဘယ်နှဂိုးသွင်းတဲ့ ပွဲတွေ ပါနေသလဲ။","why":"၃၀ ရာခိုင်နှုန်းပါ။ ၇၀ ထဲမှာ ဂိုးမရတဲ့ပွဲနဲ့ ၁ ဂိုးရတဲ့ပွဲတွေရဲ့ ၄၀ လည်း ပါပြီးသား။ အဲဒါ နုတ်လိုက်မှ ၂ ဂိုးတိတိပဲ ကျန်မယ်။"},
+  {"n":100,"topic":"Binomial distribution","cue":"ကြိမ်ရေ ကြိုသတ်မှတ်၊ နိုင်ခြေတူပြီး လွတ်လပ်မှ ဘိုင်နိုမီယယ် သုံးပါ။","formula":"Bin(n,p) → P(X=k) = C(n,k)pᵏ(1−p)ⁿ⁻ᵏ","example":"4 fair flips → P(2 H) = 6/16 = 3/8","question":"အနီ ၂ လုံး၊ အပြာ ၂ လုံးထဲက ပြန်မထည့်ဘဲ ကျပန်း ၂ လုံးနှိုက်မယ်။ အနီရေတွက်ဖို့ ဘိုင်နိုမီယယ် သုံးလို့ရလား။","options":["ရတယ်","မရဘူး"],"answer":1,"hint":"ပထမအကြိမ် အနီရပြီးရင် နောက်တစ်ခါ အနီရနိုင်ခြေကို ပြန်တွက်ကြည့်ပါ။","why":"မရပါဘူး။ အနီတစ်လုံး ပါသွားရင် ကျန် ၃ လုံးမှာ အနီတစ်လုံးပဲ ရှိတော့တယ်။ နှစ်ကြိမ်လို့ ကြိုသတ်မှတ်ထားပေမဲ့ ပထမအဖြေက ဒုတိယအကြိမ်ရဲ့ အခွင့်အရေးကို ပြောင်းလိုက်ပြီ။"},
+  {"n":101,"topic":"Geometric distribution","cue":"ပွဲတိုင်း လွတ်လပ်ပြီး နိုင်ခြေတူရင် ရှုံးလည်း နိုင်ခြေမပြောင်းဘူး။","formula":"T ∼ Geom(p), T≥1 → P(T>k) = (1−p)ᵏ","example":"p = ⅓ → P(T>3) = (⅔)³ = 8/27","question":"တစ်ပွဲနိုင်ခြေ လေးပုံတစ်ပုံနဲ့ သီးခြားကစားမယ်။ ဒုတိယပွဲမှာ ပထမဆုံးအနိုင် ရနိုင်ခြေကရော။","options":["၃/၁၆","၉/၁၆"],"answer":0,"hint":"ပထမပွဲမှာ ဘာဖြစ်ရမလဲ။ နောက်တစ်ပွဲမှာရော အဲဒီလိုပဲလား။","why":"ဆယ့်ခြောက်ပုံသုံးပုံပါ။ ပထမပွဲ ရှုံးဖို့ လေးပုံသုံးပုံ၊ နောက်ပွဲ နိုင်ဖို့ လေးပုံတစ်ပုံကို မြှောက်ပါ။ ဆယ့်ခြောက်ပုံကိုးပုံက နှစ်ပွဲလုံး ရှုံးနေတာပါ။"},
+  {"n":102,"topic":"Linearity of expectation","cue":"မှီခိုလည်း တစ်ခုချင်း ဖြစ်နိုင်ခြေ ပေါင်းရင် ပျမ်းမျှအရေအတွက် ရတယ်။","formula":"E[Σ Iᵢ] = Σ P(Iᵢ=1) for indicators","example":"4 shuffled letters → 4·¼ = 1 match on avg","question":"မီးလုံး ၃ လုံးက ခလုတ်တစ်ခုတည်းနဲ့ လင်းတယ်။ ခလုတ်ဖွင့်ထားနိုင်ခြေ တစ်ဝက်ဆို ပျမ်းမျှ ဘယ်နှလုံးလင်းမလဲ။","options":["၁ ဒသမ ၅ လုံး","တွက်မရဘူး"],"answer":0,"hint":"မီးလုံးတစ်လုံးချင်းစီကို လင်းရင် ၁၊ မလင်းရင် သုညလို့ မှတ်ကြည့်ပါ။","why":"ပျမ်းမျှ ၁ လုံးခွဲပါ။ တစ်လုံးစီ လင်းနိုင်ခြေ တစ်ဝက်ကို ၃ ခါ ပေါင်းတာလေ။ အတူလင်း၊ အတူငြိမ်းလို့ သီးခြား မဖြစ်ပေမဲ့ ပျမ်းမျှတွေ ပေါင်းလို့ရပါတယ်။"},
+  {"n":103,"topic":"Tail-sum formula","cue":"သုညနဲ့အထက် ကိန်းပြည့်တွေမှာ ၁ ကစပြီး အလွှာမီနိုင်ခြေ ပေါင်းပါ။","formula":"X ∈ {0,1,…} → E[X] = Σₖ≥₁ P(X≥k)","example":"Fair die → (6+5+4+3+2+1)/6 = 3.5","question":"ဆုတံဆိပ် ၂ ခုအထိ ရမယ်။ အနည်းဆုံး ၁ ခုရနိုင်ခြေ တစ်ဝက်၊ ၂ ခုရနိုင်ခြေ လေးပုံတစ်ပုံဆို ပျမ်းမျှ ဘယ်နှခုရလဲ။","options":["၁ ခု","၃/၄ ခု"],"answer":1,"hint":"နှစ်ခုရသူရဲ့ ပထမဆုကို အနည်းဆုံးတစ်ခု ဆိုတဲ့အထဲမှာ ရေပြီးပြီလား။","why":"လေးပုံသုံးပုံပါ။ ပထမဆုအတွက် တစ်ဝက်၊ ဒုတိယဆုအတွက် လေးပုံတစ်ပုံ ပေါင်းပါ။ ဒုတိယဆုရနိုင်ခြေကို နှစ်ဆယူရင် အဲဒီလူရဲ့ ပထမဆုကို ထပ်ရေမိမယ်။"},
+  {"n":104,"topic":"Coupon collector","cue":"ပုံသစ်ရနိုင်ခြေတူပြီး လွတ်လပ်ရင် သူ့ပြောင်းပြန်က ပျမ်းမျှထုပ်ရေပါ။","formula":"iid uniform draws, n types → E[T] = nHₙ","example":"4 types → 1 + 4/3 + 2 + 4 = 25/3","question":"အထုပ်တိုင်းမှာ အနီပါနိုင်ခြေ ဆယ်ပုံတစ်ပုံ၊ ကျန်တာ အပြာပါ။ ထုပ်ချင်းလွတ်လပ်ရင် အနီရဖို့ ပျမ်းမျှ ဘယ်နှထုပ်လဲ။","options":["၂ ထုပ်","၁၀ ထုပ်"],"answer":1,"hint":"တံဆိပ်အမျိုးအစား ဘယ်နှမျိုးရှိလဲထက် တစ်ထုပ်ဖောက်တိုင်း အနီပါနိုင်ခြေကို ကြည့်ပါ။","why":"၁၀ ထုပ်ပါ။ အနီရနိုင်ခြေ ဆယ်ပုံတစ်ပုံရဲ့ ပြောင်းပြန်ကို ယူတာပါ။ နှစ်မျိုးရှိလို့ ၂ ထုပ်လို့ တွက်ချင်ရင် အနီနဲ့အပြာ အခွင့်အရေး တူမှ ရမယ်နော်။"},
+  {"n":105,"topic":"Markov’s inequality","cue":"မာကော့သုံးဖို့ တန်ဖိုးတွေ အနုတ်မဖြစ်ရဘူး။ ဖြတ်မှတ်က သုညထက် ကြီးရမယ်။","formula":"X ≥ 0, a > 0 ⇒ P(X≥a) ≤ E[X]/a","example":"E[X] = 2 ⇒ P(X≥10) ≤ 2/10 = 20%","question":"ရမှတ်က အပေါင်း ၅ နဲ့ အနုတ် ၅ တစ်ဝက်စီပါ။ ပျမ်းမျှ သုညမို့ မာကော့သုံးပြီး ၅ ရနိုင်ခြေ သုညလို့ ပြောလို့ရလား။","options":["ရတယ်","မရဘူး"],"answer":1,"hint":"၅ မှတ်မရတဲ့အခါ ရမှတ်က သုညအောက် ရောက်သွားသလား။","why":"မရဘူးနော်။ ၅ မှတ်ရနိုင်ခြေက တစ်ဝက်ပါ။ အနုတ် ၅ က အပေါင်း ၅ ကို ချေလိုက်လို့ ပျမ်းမျှသာ သုညဖြစ်တာ။ မာကော့သုံးဖို့ လိုတဲ့ အနုတ်မပါရဆိုတဲ့ အချက် ပျက်နေတယ်။"},
+  {"n":106,"topic":"Variance and Chebyshev","cue":"ဗေရီယန့်စ်တွက်ဖို့ ပျမ်းမျှနဲ့ ကွာချက်ကို နှစ်ထပ်တင်ပြီး ပျမ်းမျှယူပါ။","formula":"P(∣X−μ∣≥kσ) ≤ 1/k² for k,σ > 0","example":"σ = 2 → P(∣X−μ∣≥6) ≤ 1/3² = 1/9","question":"စံသွေဖည်မှု ၂ မှတ်ပါ။ ပျမ်းမျှနဲ့ ၆ မှတ်နဲ့အထက် ကွာနိုင်ခြေကို ချေဘီရှက်ပုံသေနည်းက ဘယ်လို ကန့်သတ်ပေးလဲ။","options":["အများဆုံး ၁/၉","အများဆုံး ၁/၃"],"answer":0,"hint":"၆ မှတ်က စံသွေဖည်မှုရဲ့ ဘယ်နှဆလဲ။ ကွာချက်ကို ဘယ်နှထပ် တင်ခဲ့သလဲ။","why":"အများဆုံး ကိုးပုံတစ်ပုံပါ။ ၆ မှတ်က စံသွေဖည်မှု ၃ ဆပါ။ သုံးပုံတစ်ပုံမှာ ရပ်လိုက်ရင် ကွာချက်ကို နှစ်ထပ်တင်ထားတာ ကျန်ခဲ့မယ်။"},
+  {"n":107,"topic":"Covariance","cue":"ပေါင်းလဒ်ရဲ့ ဗေရီယန့်စ်မှာ ကိုဗေရီယန့်စ်ကို နှစ်ခါထည့်ပါ။","formula":"Var(X+Y) = Var X + Var Y + 2 Cov(X,Y)","example":"Y = X ⇒ Var(2X) = 4 Var(X)","question":"ဗေရီယန့်စ် ၄ စီရှိတဲ့ ကိန်းနှစ်ခုရဲ့ ကိုဗေရီယန့်စ်က ၁ ပါ။ ပေါင်းလဒ်ရဲ့ ဗေရီယန့်စ် ဘယ်လောက်လဲ။","options":["၁၀","၉"],"answer":0,"hint":"နှစ်ပုဒ်ပေါင်းကို နှစ်ထပ်ဖြန့်ရင် ကြားပုဒ်က ဘယ်နှခါ ပါသလဲ။","why":"၁၀ ရပါတယ်။ ၄ နဲ့ ၄ ပေါင်းပြီး ကြားပုဒ် ၁ ကို နှစ်ခါ ထပ်ပေါင်းရတယ်။ ၉ ရထားရင် အစဉ်ပြောင်းမြှောက်တဲ့ နောက်တစ်ပုဒ် ကျန်ခဲ့တာပါ။"},
+  {"n":108,"topic":"Sampling and confidence","cue":"ဘက်လိုက်ပြီး ကောက်ထားတဲ့ နမူနာကို အရေအတွက်တိုးရုံနဲ့ ပြင်မရဘူး။","formula":"iid 0/1 → P(∣X̄−p∣≥ε) ≤ 1/(4nε²), ε>0","example":"n=2000, ε=0.05 → bound = 1/20 = 5%","question":"တစ်မြို့လုံး ဘတ်စ်ကားစီးတဲ့နှုန်း သိချင်တယ်။ ကားပေါ်မှာ မေးတဲ့ ခရီးသည်ဦးရေ လေးဆတိုးရင် ဘက်လိုက်တာ ပြေလား။","options":["ပြေတယ်","မပြေဘူး"],"answer":1,"hint":"နေ့တိုင်း စက်ဘီးပဲစီးတဲ့လူတစ်ယောက်ကို ဒီနည်းနဲ့ မေးမိနိုင်ပါ့မလား။","why":"မပြေဘူးနော်။ ကားမစီးသူတွေက အစကတည်းက မပါနိုင်ဘူးလေ။ နမူနာလေးဆယူရင် အမှားအကွာအဝေး တစ်ဝက်ကျမယ်ဆိုတာ ကိုယ်စားပြုတဲ့ ကျပန်းနမူနာအတွက်ပါ။"},
+  {"n":109,"topic":"Confidence intervals","cue":"ယုံကြည်မှုက နမူနာထပ်ယူတိုင်း ရတဲ့ ကြားပိုင်းတွေရဲ့ ဖမ်းမိနှုန်းပါ။","formula":"Coverage at p = Pₚ(p ∈ I(X))","example":"p=½, n=4, ±¼ → (4+6+4)/16 = 87.5%","question":"အမှန်ကို ၉၀ ရာခိုင်နှုန်း ဖမ်းမိတဲ့နည်းနဲ့ နမူနာ ၁၀ စု သီးခြားယူမယ်။ အမှန်ကို ၉ ခါတိတိ ဖမ်းမိမှာ သေချာလား။","options":["မသေချာဘူး","သေချာတယ်"],"answer":0,"hint":"နမူနာအသစ်တစ်စုက အရင် ၉ စုမှာ ဘယ်နှခါ လွတ်ခဲ့လဲဆိုတာ သိနိုင်မလား။","why":"မသေချာပါဘူး။ ၁၀ ခါလုံး အမှန်ကို ဖမ်းမိတာလည်း ဖြစ်နိုင်တယ်။ ၉၀ ရာခိုင်နှုန်းဆိုတာ ရေရှည်ဖမ်းမိနှုန်းပါ။ ဆယ်ခါတိုင်း တစ်ခါ လွတ်ရမယ်လို့ မဆိုလိုဘူး။"},
+  {"n":110,"topic":"Exponential bounds","cue":"အပေါ်ကန့်သတ်ချက်မှာ ၁ ထက်ကြီးတဲ့ အခြေတွေစမ်းပြီး အငယ်ဆုံးအဖြေယူပါ။","formula":"b > 1 ⇒ P(X≥t) ≤ E[bˣ]/bᵗ","example":"10 fair flips → P(X≥8) ≤ 1.5¹⁰/2⁸","question":"ခေါင်းရေ များလေ တန်ဖိုး ကြီးလေ ဖြစ်ချင်တယ်။ ခေါင်းရေကို ထပ်ညွှန်းတင်ရင် အခြေ ဘာရွေးမလဲ။","options":["တစ်ဝက်","၂"],"answer":1,"hint":"ခေါင်း တစ်ခါနဲ့ နှစ်ခါအတွက် အခြေနှစ်ခုလုံးကို ထပ်ညွှန်းတင်ပြီး ယှဉ်ပါ။","why":"အခြေ ၂ ကို ရွေးပါ။ ခေါင်းတစ်ခါကနေ နှစ်ခါ ဖြစ်ရင် ၂ ကနေ ၄ ကို တက်တယ်။ တစ်ဝက်ကို အခြေထားရင်တော့ လေးပုံတစ်ပုံအထိ ပြန်ကျပြီး နှိုင်းယှဉ်တဲ့ဘက် ပြောင်းသွားမယ်။"},
+  {"n":111,"topic":"Expected maximum","cue":"အားလုံးပြီးဖို့ စောင့်ရင် ကျန်နိုင်ခြေတွေ ပေါင်းပြီး ကန့်သတ်ပါ။","formula":"Fair flips → E[max Tᵢ] ≤ ⌈log₂ n⌉ + 2","example":"16 first-head waits → E[max] ≤ 4+2 = 6","question":"အလုပ် ၅ ခု တစ်ပြိုင်နက် စတယ်။ တစ်ခုစီ ညနေအထိ မပြီးနိုင်ခြေ ဆယ်ပုံတစ်ပုံဆို တစ်ခုခုကျန်နိုင်ခြေ အများဆုံးကရော။","options":["တစ်ဝက်","ဆယ်ပုံတစ်ပုံ"],"answer":0,"hint":"ညနေမှာ မပြီးသေးတဲ့အလုပ်ဆိုတာ ၅ ခုထဲက ဘယ်တစ်ခု ဖြစ်လို့ရသလဲ။","why":"အများဆုံး တစ်ဝက်ပါ။ ဆယ်ပုံတစ်ပုံက အလုပ်တစ်ခုတည်းအတွက်ပါ။ ဘယ်အလုပ်မဆို ကျန်နိုင်တော့ ၅ ခုစာ ပေါင်းပါ။ အတူတူ နောက်ကျတာရှိရင် တကယ့်နှုန်းက ပိုနည်းမယ်။"},
+  {"n":112,"topic":"Gambler’s ruin","cue":"မျှတဲ့လမ်းမှာ ညာစွန်းမီနိုင်ခြေက ဘယ်စွန်းကအကွာကို အလျားနဲ့ စားတာပါ။","formula":"Fair ±1 walk → Pᵢ(N before 0) = i/N","example":"i = 1, N = 3 → 1/3","question":"၂ နဲ့ ၈ မှာ ရပ်မယ်။ ၄ ကစပြီး ဘယ်ညာ တစ်ကွက်စီ အခွင့်အရေးတူ သွားရင် ၈ ကို အရင်ရောက်နိုင်ခြေကရော။","options":["တစ်ဝက်","သုံးပုံတစ်ပုံ"],"answer":1,"hint":"ဘယ်ဘက်အစွန်းကို သုညဖြစ်အောင် နေရာသုံးခုလုံးက ၂ စီ နုတ်ကြည့်ပါ။","why":"သုံးပုံတစ်ပုံပါ။ လမ်းအရှည် ၆ ကွက်မှာ ဘယ်စွန်းကနေ ၂ ကွက် ကွာနေတယ်။ ၄ ကို ၈ နဲ့ တန်းစားရင် လမ်းက သုညမှာ စတယ်လို့ မှားယူမိမယ်။"},
+  {"n":113,"topic":"Biased random walk","cue":"ဘယ်ညာ မမျှရင် တစ်ဖက်စီရဲ့ အနိုင်ခြေကို သွားနိုင်ခြေနဲ့ ချိန်ပါ။","formula":"uᵢ=p uᵢ₊₁+(1−p)uᵢ₋₁ for 0 \u003c i \u003c N","example":"u₀=0, u₃=1, p=⅔ → u₁=⅔·(6/7)=4/7","question":"သုညနဲ့ ၃ မှာ ရပ်မယ်။ ၂ ကစပြီး ညာလှမ်းနိုင်ခြေ သုံးပုံနှစ်ပုံဆို ၃ ရောက်နိုင်ခြေက ဒါထက် ပိုမလား။","options":["ပိုမယ်","တူမယ်"],"answer":0,"hint":"ပထမအလှမ်း ဘယ်ကိုရောက်ရင် ချက်ချင်း ရှုံးပြီလား။ ညာဘက်ပြန်သွားလို့ရသေးလား။","why":"ပိုပါတယ်။ ချက်ချင်း ညာလှမ်းပြီး နိုင်တာတင် သုံးပုံနှစ်ပုံ ရှိပြီ။ ဘယ်တစ်လှမ်း၊ ညာနှစ်လှမ်းနဲ့လည်း နိုင်သေးတယ်။ အဲဒီလို လမ်းတွေ ကျန်နေလို့ တူမနေဘူးနော်။"},
+  {"n":114,"topic":"Expected duration","cue":"မျှတဲ့လမ်းမှာ အစွန်းနှစ်ဖက်ဆီ အကွာတွေ မြှောက်ရင် ပျမ်းမျှလှမ်းရေရတယ်။","formula":"Fair ±1 to 0 or N → Eᵢ[T] = i(N−i)","example":"N = 10 → E₅[T] = 5·5 = 25","question":"သုညနဲ့ ၆ မှာ ရပ်မယ်။ ၁ ကစပြီး ဘယ်ညာ တစ်ကွက်စီ အခွင့်အရေးတူလှမ်းရင် ပျမ်းမျှ ဘယ်နှလှမ်းကြာမလဲ။","options":["၁ လှမ်း","၅ လှမ်း"],"answer":1,"hint":"စမှတ်ကနေ နီးတဲ့အစွန်းရော ဝေးတဲ့အစွန်းပါ ဘယ်နှကွက်စီ ကွာသလဲ။","why":"ပျမ်းမျှ ၅ လှမ်းပါ။ ဘယ်ဘက်က ၁ ကွက်၊ ညာဘက်က ၅ ကွက်ဆိုတော့ ၁ နဲ့ ၅ မြှောက်ပါတယ်။ ၁ လှမ်းက ချက်ချင်း ဘယ်လှမ်းမိတဲ့အခါ ရနိုင်တဲ့ အတိုဆုံးခရီးပါ။"},
+  {"n":115,"topic":"Random walks on graphs","cue":"နှစ်ဖက်သွားဂရပ်မှာ တည်ငြိမ်တဲ့အချိုးကို ဆက်ထားတဲ့ လမ်းရေနဲ့ ချိန်ပါ။","formula":"Undirected, m > 0 → π(v) = deg(v)/(2m)","example":"Path of 3 → π(middle) = 2/4 = ½","question":"အလယ်နဲ့ အစွန်း ၃ ခု ဆက်ထားတယ်။ အကြာကြီး ကျပန်းလှမ်းရင် ခြေလှမ်းအားလုံးရဲ့ ဘယ်လောက်က အလယ်မှာဆုံးလဲ။","options":["လေးပုံတစ်ပုံ","တစ်ဝက်"],"answer":1,"hint":"အစွန်းတစ်ခု ရောက်သွားရင် နောက်တစ်လှမ်းကို ဘယ်ကိုပဲ သွားလို့ရသလဲ။","why":"တစ်ဝက်ပါ။ အစွန်းရောက်တိုင်း အလယ်ကို ပြန်လာရတော့ နှစ်လှမ်းမှာ တစ်လှမ်းက အလယ်ပဲ။ နေရာ ၄ ခုရှိပေမဲ့ အလယ်ကို ဆက်ထားတဲ့လမ်းက ၃ ကြောင်းတောင် ရှိတယ်။"},
+  {"n":116,"topic":"Hitting times","cue":"အခွင့်တူရွေးရင် ပန်းတိုင်မှာ သုည၊ ကျန်မှာ ဘေးမှတ်ပျမ်းမျှကို ၁ ပေါင်း။","formula":"Off goal → h(v) = 1 + avg h(neighbors)","example":"Triangle → h = 1+h/2 ⇒ h = 2","question":"အလယ်ကနေ အစွန်း ၃ ခုဆီ အခွင့်တူလှမ်းမယ်။ အစွန်းက အလယ်ပြန်တယ်။ အလယ်ကနေ လိုတဲ့အစွန်းထိ ပျမ်းမျှ ဘယ်နှလှမ်းလဲ။","options":["၃ လှမ်း","၅ လှမ်း"],"answer":1,"hint":"တခြားအစွန်း ရောက်သွားရင် အစအတိုင်း ပြန်စဖို့ စုစုပေါင်း ဘယ်နှလှမ်း ကုန်လဲ။","why":"၅ လှမ်းပါ။ သုံးပုံတစ်ပုံမှာ တစ်လှမ်းနဲ့ပြီးတယ်။ ကျန်သုံးပုံနှစ်ပုံမှာ နှစ်လှမ်းကုန်ပြီး ပြန်စရတယ်။ ပျမ်းမျှ ၃ ခါ ရွေးရတဲ့အပြင် အပြန် ၂ လှမ်းပါ ထည့်ရမယ်နော်။"},
+  {"n":117,"topic":"Towers of Hanoi","cue":"တိုင် ၃ တိုင်မှာ အကြီးဆုံးရွှေ့ဖို့ အပေါ်ပုံကို ဖယ်ပြီး ပြန်တင်ရတယ်။","formula":"3 pegs → Tₙ = 2Tₙ₋₁+1 = 2ⁿ−1","example":"T₄ = 2·7+1 = 15 moves","question":"တိုင် ၃ တိုင်နဲ့ ဟနွိုင်း ၃ ပြားကို အနည်းဆုံးအကြိမ်နဲ့ ရွှေ့ရင် အသေးဆုံးပြားကို ဘယ်နှခါ ကိုင်ရမလဲ။","options":["၄ ခါ","၂ ခါ"],"answer":0,"hint":"၂ ပြားပုံ ရွှေ့တဲ့အခါ အသေးဆုံးကို ဘယ်နှခါ ကိုင်ရသလဲ။ အဲဒီအပုံကိုရော ဘယ်နှခါ ရွှေ့ရမလဲ။","why":"၄ ခါပါ။ ၂ ပြားပုံ တစ်ခါရွှေ့တိုင်း အသေးဆုံးကို နှစ်ခါ ကိုင်ရတယ်။ အကြီးဆုံးကို မရွှေ့ခင်ရော ရွှေ့ပြီးမှပါ အဲဒီပုံ ရွှေ့ရတော့ နှစ်ခါနဲ့ မပြီးသေးဘူးနော်။"},
+  {"n":118,"topic":"Merge sort","cue":"တစ်ဝက်စီ အညီခွဲရင် တစ်လွှာစာနဲ့ ပေါင်းစီရတဲ့ အလွှာရေကို မြှောက်ပါ။","formula":"n = 2ᵏ → merge writes = n log₂ n","example":"8 items → 3 levels × 8 writes = 24","question":"၄ လုံးစီ စီပြီးသား စာရင်းနှစ်ခုကို တစ်ခါပဲ ပေါင်းစီမယ်။ စာရင်းသစ်ထဲ အလုံးရေ ဘယ်လောက် ရေးရမလဲ။","options":["၈ လုံး","၂၄ လုံး"],"answer":0,"hint":"အောက်ကအဆင့်တွေ လုပ်ပြီးသားနော်။ စာရင်းသစ်မှာ မူလကိန်းတစ်လုံးစီ ဘယ်နှခါ ပါရမလဲ။","why":"၈ လုံးပါ။ စီပြီးသား ၄ လုံးစီကို တစ်ခါပဲ ပေါင်းရေးရတယ်။ ၂၄ လုံးဆိုတာ ၈ လုံးကို အစကနေ ခွဲပြီး သုံးလွှာလုံး ပြန်ပေါင်းစီတဲ့အခါမှပါ။"},
+  {"n":119,"topic":"Characteristic roots","cue":"အမြစ်နှစ်ခု မတူရင် အစကိန်းနှစ်ခုနဲ့ မြှောက်ဖော်နှစ်ခုကို ညှိပါ။","formula":"Roots r ≠ s → aₙ = Arⁿ + Bsⁿ","example":"Roots 3,2 and a₀=0, a₁=1 → aₙ = 3ⁿ−2ⁿ","question":"အမြစ်တွေက ၂ နဲ့ ၃ ပါ။ သုညမြောက်က ၁၊ ပထမက ၂ ဆိုရင် တတိယမြောက်ကို တွက်ဖို့ အမြစ် ၃ ကို သုံးရဦးမလား။","options":["သုံးရမယ်","မလိုဘူး"],"answer":1,"hint":"၂ ရဲ့ သုညထပ်နဲ့ တစ်ထပ်ကို တွက်ပါ။ အစကိန်းနှစ်ခုနဲ့ ကိုက်ပြီးပြီလား။","why":"မလိုပါဘူး။ ၂ ရဲ့ ထပ်ကိန်းတွေချည်းနဲ့ ၁၊ ၂၊ ၄၊ ၈ လို့ ရပြီ။ အမြစ်နှစ်ခုရှိတိုင်း နှစ်ခုလုံး ပါရမယ်လို့ ထင်တတ်တယ်။ ဒီမှာ ၃ ရဲ့ ထပ်ကိန်းရှေ့က မြှောက်ဖော်က သုညပါ။"},
+  {"n":120,"topic":"Repeated roots","cue":"သုညမဟုတ်တဲ့ အမြစ်နှစ်ထပ်ဆို ထပ်ကိန်းကို အညွှန်းနဲ့ပါ မြှောက်သုံးပါ။","formula":"Double root r ≠ 0 → aₙ = (A+Bn)rⁿ","example":"r = 2, a₀=0, a₁=2 → a₃ = 3·2³ = 24","question":"အမြစ်နှစ်ထပ်က ၃ ပါ။ သုညမြောက်က သုည၊ ပထမက ၃ ဆိုရင် ဒုတိယမြောက်က ဘယ်လောက်လဲ။","options":["၁၈","၉"],"answer":0,"hint":"ပထမနှစ်လုံးကို ၃ ရဲ့ သုညထပ်၊ တစ်ထပ်တို့နဲ့ အသီးသီးစားပါ။ ရလာတဲ့ အစဉ် ဘယ်လောက်စီ တိုးသလဲ။","why":"၁၈ ပါ။ စားပြီးရင် သုည၊ ၁ ဆိုတော့ နောက်တစ်လုံးက ၂ ပါ။ ဒါကို ၃ ရဲ့ နှစ်ထပ်နဲ့ ပြန်မြှောက်ပါ။ ၉ နဲ့ ရပ်မိရင် အညွှန်း ၂ ကို မြှောက်ဖို့ ကျန်ခဲ့တာပါ။"},
+  {"n":121,"topic":"Inhomogeneous recurrences","cue":"စရိတ်မတူရင် တစ်ပြားစီရဲ့ ရွှေ့ရေကို သူ့စရိတ်နဲ့ မြှောက်ပေါင်းပါ။","formula":"T₀ = 0, Tₙ = 2Tₙ₋₁+n ⇒ Tₙ = 2ⁿ⁺¹−n−2","example":"T₄ = 2·11+4 = 26","question":"ဟနွိုင်း ၂ ပြားမှာ အသေးရွှေ့ရင် ၃ ယူနစ်၊ အကြီးရွှေ့ရင် ၁ ယူနစ်ပါ။ တိုင် ၃ တိုင်နဲ့ အနည်းဆုံး ဘယ်လောက်ကုန်မလဲ။","options":["၅ ယူနစ်","၇ ယူနစ်"],"answer":1,"hint":"အကြီးရွှေ့ဖို့ အသေးကို အရင်ဖယ်ရတယ်။ အကြီးရောက်သွားရင် အသေးက ဘယ်မှာရှိနေသေးလဲ။","why":"၇ ယူနစ်ပါ။ အသေးဖယ်ဖို့ ၃၊ အကြီးရွှေ့ဖို့ ၁၊ အသေးပြန်တင်ဖို့ ၃ ပါ။ ၅ လို့ရထားရင် အသေးနဲ့ အကြီးရဲ့ ရွှေ့ရတဲ့ အကြိမ်ရေကို လဲထားမိလား ကြည့်ပါဦး။"},
+  {"n":122,"topic":"Divide and conquer","cue":"အလုပ်အားလုံးကို အလွှာလိုက်ပေါင်းပြီး တိုးလား လျော့လား ကြည့်ပါ။","formula":"a calls on n/2, cost nᵈ → ratio a/2ᵈ","example":"a = d = 2 → 2(n/2)²/n² = ½","question":"တစ်ဆင့်ဆင်းတိုင်း အရွယ်တစ်ဝက်စီနဲ့ ၃ ကိုင်းခွဲတယ်။ ကိုယ်စီအလုပ်က အရွယ်နဲ့တူရင် နောက်တစ်လွှာစာ ဘယ်နှဆလဲ။","options":["တစ်ဆခွဲ","တစ်ဝက်"],"answer":0,"hint":"မူလအရွယ်ကို ၈ ထားပြီး အောက်က အကိုင်းတိုင်းမှာ ကုန်မယ့်အလုပ်ကို ရေးပါ။","why":"တစ်ဆခွဲပါ။ ၈ ကနေ ၄ လုံးစီ ၃ ကိုင်း ခွဲတော့ အောက်တစ်လွှာမှာ ၁၂ လုံးစာ လုပ်ရတယ်။ တစ်ဝက်ပဲ ကျန်တာက တစ်ကိုင်းချင်းရဲ့ အရွယ်ပါ။"},
+  {"n":123,"topic":"Akra–Bazzi formula","cue":"ခွဲတဲ့အချိုးတွေ ကိန်းသေဆို ထပ်ညွှန်းတင်ပေါင်းလို့ ၁ ရအောင်ရှာပါ။","formula":"Σ aᵢ bᵢᵖ = 1 for aᵢ > 0, 0 \u003c bᵢ \u003c 1","example":"(⅓)ᵖ+(⅔)ᵖ = 1 → p = 1","question":"အရွယ် ၁၀၀ ကို ၂၅ နဲ့ ၇၅ ခွဲတယ်။ နောက်တိုင်းလည်း ဒီအချိုးပဲ။ အပြင်အလုပ်က အရွယ်နဲ့တူရင် တိုးနှုန်းကရော။","options":["n²","n log n"],"answer":1,"hint":"လေးပုံတစ်ပုံနဲ့ လေးပုံသုံးပုံကို ဘယ်နှထပ်စီ တင်ပြီး ပေါင်းရင် ၁ ရမလဲ။","why":"အန် လော့ဂ်အန် နှုန်းပါ။ နှစ်ဖက်ပေါင်းရင် မူလအရွယ် ပြန်ရလို့ ထပ်ညွှန်း ၁ ပါ။ တစ်ဖက်ပိုကြီးပေမဲ့ အမြဲ လေးပုံသုံးပုံပဲ ကျန်တော့ တစ်ခုစီ လျော့သလို နှစ်ထပ်နှုန်း မဖြစ်ပါဘူး။"},
+  {"n":124,"topic":"Quicksort capstone","cue":"ကျပန်းခွဲစီရင် အတွဲကြားက ကိန်းတွေထက် အစွန်းတစ်ခု အရင်ရွေးမှ ယှဉ်ရမယ်။","formula":"Uniform pivots, i \u003c j → P(i↔j)=2/(j−i+1)","example":"Distinct ranks 2,5 → P(2↔5) = 2/4 = ½","question":"၁ ကနေ ၆ အထိ ကိန်းတွေကို ကျပန်းခွဲစီမယ်။ ၃ နဲ့ ၄ ကို တစ်ခါဖြစ်ဖြစ် တိုက်ရိုက် ယှဉ်ရနိုင်ခြေ ဘယ်လောက်လဲ။","options":["သေချာတယ်","သုံးပုံတစ်ပုံ"],"answer":0,"hint":"၃ နဲ့ ၄ နှစ်ခုလုံး မရွေးရသေးခင် သူတို့နှစ်ခုကို တစ်ဖက်စီ ခွဲပစ်နိုင်တဲ့ ကိန်း ရှိလား။","why":"ယှဉ်ရမှာ သေချာတယ်။ ၃ နဲ့ ၄ ကြားမှာ တခြားကိန်း မရှိလို့ တစ်ခုခုကို ရွေးမိတဲ့အထိ အတူရှိနေမယ်။ သုံးပုံတစ်ပုံက ပထမဆုံးအကြိမ်မှာပဲ ၃ ဒါမှမဟုတ် ၄ ကို ရွေးနိုင်ခြေပါ။"}
+];
+    const ends = [
+      6, 8, 14, 18, 24, 27, 31, 40, 47, 51, 59, 64, 76, 84, 88, 93, 98, 104, 111, 116, 124,
+    ];
+    const $ = (id) => document.getElementById(id);
+    const serial = (n) => String(n).padStart(3, "0");
+    const el = (tag, text, cls) => {
+      const item = document.createElement(tag);
+      item.className = cls || "";
+      item.textContent = text;
+      return item;
+    };
+    const label = (entry) => serial(entry.n) + "  ·  " + entry.topic;
+    const mixedLabel = new Option("ရောပြီး ဖြေမယ်", "");
+    mixedLabel.hidden = true;
+    $("lesson").add(mixedLabel);
+    for (const entry of lessons) $("lesson").add(new Option(label(entry), entry.n));
+    ends.forEach((end, i) =>
+      $("chapter").add(new Option("အခန်း " + (i + 1) + " အထိ  ·  " + serial(end), i)),
+    );
+    let round = [],
+      cursor = 0,
+      missed = new Set(),
+      assisted = false;
+    function ask(n) {
+      const entry = lessons[n - 1];
+      $("lesson").value = round.length ? "" : n;
+      $("topic").textContent = round.length ? "MIXED PRACTICE" : label(entry);
+      $("position").textContent = round.length
+        ? cursor + 1 + " / " + round.length
+        : serial(n) + " / 124";
+      $("question").textContent = entry.question;
+      $("response").replaceChildren();
+      $("options").replaceChildren();
+      $("next").hidden = true;
+      $("hint").hidden = false;
+      assisted = false;
+      function clue(retry) {
+        assisted = true;
+        $("response").className = "response retry";
+        $("response").replaceChildren(
+          el("b", retry ? "နောက်တစ်ခါ စဉ်းစားကြည့်ပါ။" : "သဲလွန်စ"),
+          el("p", entry.hint),
+        );
+        $("hint").hidden = true;
+      }
+      $("hint").onclick = () => clue(false);
+      entry.options.forEach((value, i) => {
+        const button = el("button", "");
+        button.append(el("b", ["က", "ခ"][i]), el("span", value));
+        button.onclick = () => {
+          if (i !== entry.answer) {
+            button.className = "miss";
+            clue(true);
+            return;
+          }
+          for (const b of $("options").children) b.disabled = true;
+          button.className = "right";
+          if (assisted) missed.add(n);
+          $("response").className = "response";
+          $("response").replaceChildren(
+            el("b", "မှန်ပါတယ်။"),
+            el("p", entry.why),
+            el("p", entry.formula, "math"),
+            el("p", entry.cue),
+          );
+          $("lesson").value = n;
+          $("topic").textContent = label(entry);
+          $("hint").hidden = true;
+          $("next").hidden = false;
+          const last = cursor === round.length - 1;
+          $("next").textContent = last
+            ? missed.size
+              ? "သဲလွန်စယူခဲ့တဲ့ အပုဒ်တွေ ပြန်ဖြေမယ်"
+              : "နောက်တစ်ကျော့ ရောဖြေမယ်"
+            : n === 124 && !round.length
+              ? "အစက ပြန်စမယ်"
+              : "နောက်တစ်ပုဒ် →";
+        };
+        $("options").append(button);
+      });
+    }
+    function begin(numbers) {
+      round = numbers;
+      cursor = 0;
+      missed.clear();
+      ask(numbers[0]);
+    }
+    function mix() {
+      const i = Number($("chapter").value);
+      const current = ends[i],
+        before = ends[i - 1] || 0;
+      const pick = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1));
+      const chosen = new Set([pick(before + 1, current)]);
+      if (before) chosen.add(pick(1, before));
+      while (chosen.size < 5) chosen.add(pick(1, current));
+      const list = [...chosen];
+      for (let j = list.length - 1; j > 0; j--) {
+        const k = pick(0, j);
+        [list[j], list[k]] = [list[k], list[j]];
+      }
+      begin(list);
+    }
+    function go(n) {
+      const hash = "#practice-" + serial(n);
+      if (location.hash === hash) navigate();
+      else location.hash = hash;
+    }
+    $("mix").onclick = mix;
+    $("lesson").onchange = (e) => go(Number(e.target.value));
+    $("next").onclick = () => {
+      if (!round.length) go((Number($("lesson").value) % lessons.length) + 1);
+      else if (++cursor < round.length) ask(round[cursor]);
+      else if (missed.size) begin([...missed]);
+      else mix();
+      $("question").focus();
+    };
+
+    // In the lab the vector is shared by the two rows.
+    const seats = [
+      [2, 0, 3],
+      [5, 6, 8],
+    ];
+    let selected = 0,
+      reversed = false;
+    function digits(text) {
+      return text.trim().replace(/[၀-၉]/g, (c) => String(c.charCodeAt(0) - "၀".charCodeAt(0)));
+    }
+    function counts() {
+      return [...$("trips").children].map((input) => {
+        const value = digits(input.value);
+        return /^[0-9]+$/.test(value) ? Number(value) : NaN;
+      });
+    }
+    function update() {
+      $("calculate").hidden = reversed;
+      $("product").style.flexDirection = reversed ? "row-reverse" : "row";
+      $("shape").textContent = reversed
+        ? "(3 × 1)(2 × 3)   ·   ၁ တိုင်နဲ့ ၂ တန်းကို အတွဲမဖွဲ့နိုင်ဘူး။ နေရာပြန်လဲပြီး စမ်းကြည့်ပါ။"
+        : "(2 × 3)(3 × 1)  →  2 × 1   ·   အတွင်းက ၃ နဲ့ ၃ ညီတယ်။ ရပ်ကွက်တစ်ခုစီအတွက် အဖြေတစ်ခုစီ ရမယ်။";
+      Array.from($("rows").children).forEach((b, i) =>
+        b.setAttribute("aria-pressed", i === selected),
+      );
+      $("total").value = "";
+      $("result").replaceChildren();
+      const v = counts();
+      const valid = v.every((x) => Number.isInteger(x) && x >= 0 && x <= 99);
+      $("dot").textContent = valid
+        ? seats[selected].map((a, i) => a + " × " + v[i]).join(" + ") + " ="
+        : "ခေါက်ရေကို 0 မှ 99 အထိ ကိန်းပြည့် ထည့်ပါ။";
+      $("total").disabled = !valid;
+      $("calculate").querySelector("button").disabled = !valid;
+    }
+    seats.forEach((row, i) => {
+      const button = el("button", "");
+      button.setAttribute("aria-label", "ရပ်ကွက် " + (i + 1) + " · " + row.join(", "));
+      button.append(...row.map((x) => el("span", x)));
+      button.onclick = () => {
+        selected = i;
+        update();
+      };
+      $("rows").append(button);
+    });
+    const trips = [3, 2, 0];
+    trips.forEach((value, i) => {
+      const input = el("input", "");
+      Object.assign(input, { inputMode: "numeric", value, autocomplete: "off" });
+      input.setAttribute("aria-label", "ကား " + (i + 1) + " ခေါက်ရေ");
+      input.oninput = update;
+      $("trips").append(input);
+    });
+    $("reverse").onclick = () => {
+      reversed = !reversed;
+      update();
+    };
+    $("reset").onclick = () => {
+      selected = 0;
+      reversed = false;
+      trips.forEach((value, i) => ($("trips").children[i].value = value));
+      update();
+    };
+    $("calculate").onsubmit = (event) => {
+      event.preventDefault();
+      const typed = digits($("total").value);
+      const v = counts();
+      const terms = seats[selected].map((a, i) => a * v[i]);
+      const total = terms.reduce((a, b) => a + b, 0);
+      const ok = /^[0-9]+$/.test(typed) && Number(typed) === total;
+      $("result").className = "response" + (ok ? "" : " retry");
+      $("result").textContent = ok
+        ? "မှန်ပါတယ်။ " + terms.join(" + ") + " = " + total + " ။ နောက်တစ်တန်းကို ရွေးပြီး တွက်ကြည့်ပါ။"
+        : terms.join(" + ") + " = ?   တစ်စီးချင်းစီအတွက် မြှောက်ထားတဲ့ အဖြေတွေကို ပေါင်းကြည့်ပါ။";
+    };
+    update();
+
+    function card(entry, printing = false) {
+      const item = el("article", "", "card");
+      const title = el("h2", "");
+      title.append(el("span", serial(entry.n), "number"), entry.topic);
+      item.append(
+        title,
+        el("p", entry.cue),
+        el("div", entry.formula, "equation"),
+        el("div", entry.example, "demo"),
+      );
+      if (!printing) {
+        const link = el("a", "လေ့ကျင့်မယ် →");
+        link.href = "#practice-" + serial(entry.n);
+        item.append(link);
+        if (entry.n === 41) {
+          const lab = el("a", "မက်ထရစ် မြှောက်မယ် →");
+          lab.href = "#matrix";
+          item.append("  ·  ", lab);
+        }
+      }
+      return item;
+    }
+    function search() {
+      const query = digits($("search").value).toLowerCase();
+      const matches = lessons.filter((entry) =>
+        /^\d{3}$/.test(query)
+          ? serial(entry.n) === query
+          : digits([label(entry), entry.formula, entry.cue, entry.example].join(" "))
+              .toLowerCase()
+              .includes(query),
+      );
+      $("cards").replaceChildren(...matches.map((entry) => card(entry)));
+      if (!matches.length)
+        $("cards").textContent = "ရှာမတွေ့ပါ။ နံပါတ် ဒါမှမဟုတ် စကားလုံး တစ်မျိုး ပြောင်းရှာကြည့်ပါ။";
+    }
+    $("search").oninput = search;
+    function navigate() {
+      const n = Number(location.hash.match(/^#practice-([0-9]{1,3})$/)?.[1]) || 1;
+      const tab = ["#matrix", "#notes"].includes(location.hash) ? location.hash : "#practice";
+      for (const link of document.querySelectorAll("nav a")) {
+        if (link.hash === tab) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      }
+      $("practice").hidden = tab !== "#practice";
+      $("notes").hidden = tab !== "#notes";
+      $("lab").hidden = tab !== "#matrix";
+      if (tab === "#practice") {
+        round = [];
+        const id = n <= 124 ? n : 1;
+        $("chapter").value = ends.findIndex((end) => end >= id);
+        ask(id);
+      }
+      if (tab === "#notes") search();
+      window.scrollTo(0, 0);
+    }
+    addEventListener("hashchange", navigate);
+    navigate();
+
+    // Eight notes per sheet. The matrix diagram takes the first four slots on page 6.
+    function makeBook() {
+      if ($("paper").children.length) return;
+      const titles = [
+        "Proofs",
+        "Logic & sets",
+        "Functions & induction",
+        "Recursion, infinity & gcd",
+        "Number theory",
+        "Matrices & walks",
+        "Orders & networks",
+        "Graphs",
+        "Planar graphs & sums",
+        "Sums & bounds",
+        "Counting",
+        "Series & probability",
+        "Conditional probability",
+        "Expectation & variance",
+        "Bounds & walks",
+        "Recurrences",
+      ];
+      let first = 0;
+      titles.forEach((title, i) => {
+        const page = el("section", "", "sheet");
+        const entries = lessons.slice(first, first + (i === 5 ? 4 : 8));
+        const top = el("div", "", "row");
+        top.append(
+          el(
+            "div",
+            "MCS     /     " +
+              serial(first + 1) +
+              " – " +
+              serial(first + entries.length) +
+              "     ·     " +
+              title.toUpperCase(),
+            "eyebrow",
+          ),
+          el("div", String(i + 1).padStart(2, "0") + " / 16", "pageNo"),
+        );
+        const grid = el("div", "", "grid");
+        if (i === 5) grid.append($("matrix-example").content.cloneNode(true));
+        grid.append(...entries.map((entry) => card(entry, true)));
+        page.append(
+          top,
+          el("h1", "ကွန်ပျူတာသိပ္ပံအတွက် သင်္ချာ  ·  မှတ်စုတို"),
+          grid,
+          el(
+            "div",
+            "Adapted from Mathematics for Computer Science · Lehman, Leighton & Meyer · MIT 6.042J (2015) · CC BY-NC-SA 3.0",
+            "base",
+          ),
+        );
+        $("paper").append(page);
+        first += entries.length;
+      });
+    }
+    addEventListener("beforeprint", makeBook);
+    $("print").onclick = () => window.print();
+  </script>
+</html>

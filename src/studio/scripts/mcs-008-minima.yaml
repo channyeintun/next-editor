@@ -28,7 +28,7 @@ lesson:
     - id: idea
       contentType: html
       name: အောက်ကန့်သတ်ချက်နဲ့ အငယ်ဆုံး
-      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#112444;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#61e6cc">MCS &nbsp; / &nbsp; 008 &nbsp; &nbsp; <span style="color:#d6ddea">WELL-ORDERED SETS</span></div><div style="position:absolute;left:0;width:100%;text-align:center;top:29%;color:#61e6cc;font-weight:700;font-size:2.4vw">မှတ်ထားရမယ့်အချက်</div><div style="position:absolute;left:0;top:40%;height:23%;width:100%;display:flex;justify-content:center;align-items:center;font-size:7.7vw" class="math">min S ∈ S</div><div style="position:absolute;top:69%;height:.5vw;left:43%;width:14%;background:#61e6cc"></div><div style="position:absolute;bottom:9%;width:100%;text-align:center;color:#c6cfdf;font:1.55vw Arial">MIT 6.042J &nbsp; / &nbsp; p. 31</div></main>
+      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#112444;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#61e6cc">MCS &nbsp; / &nbsp; 008 &nbsp; &nbsp; <span style="color:#d6ddea">WELL-ORDERED SETS</span></div><div style="position:absolute;left:0;width:100%;text-align:center;top:29%;color:#61e6cc;font-weight:700;font-size:2.4vw">မှတ်ထားရမယ့်အချက်</div><div style="position:absolute;left:0;top:40%;height:23%;width:100%;display:flex;justify-content:center;align-items:center;font-size:4.27vw" class="math">S ≠ ∅, S well ordered ⇒ min S ∈ S</div><div style="position:absolute;top:69%;height:.5vw;left:43%;width:14%;background:#61e6cc"></div><div style="position:absolute;bottom:9%;width:100%;text-align:center;color:#c6cfdf;font:1.55vw Arial">MIT 6.042J &nbsp; / &nbsp; p. 31</div></main>
     - id: practice
       contentType: html
       name: အရင် ကိုယ်တိုင်ဖြေပါ
@@ -37,10 +37,22 @@ lesson:
       contentType: html
       name: အဖြေတိုက်ကြည့်ပါ
       content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#112444;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#61e6cc">MCS &nbsp; / &nbsp; 008 &nbsp; &nbsp; <span style="color:#d6ddea">WELL-ORDERED SETS</span></div><div style="position:absolute;top:22%;width:100%;text-align:center;font-weight:700;color:#61e6cc;font-size:2.16vw">အဖြေတိုက်ကြည့်ပါ</div><div data-fit class="math" style="position:absolute;left:8%;top:31%;width:84%;height:40%;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.8;text-wrap:balance;font-size:7.8vw;font-weight:400">T = S ∪ {0}</div><div style="position:absolute;display:flex;gap:1vw;top:78%;left:45%;width:10%"><i style="height:.4vw;flex:1;background:#61e6cc"></i><i style="height:.4vw;flex:1;background:#61e6cc"></i></div></main>
+    - id: choose
+      contentType: html
+      name: ဘယ်အဖြေကို ရွေးမလဲ
+      content: |-
+        <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#112444;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#61e6cc">MCS &nbsp; / &nbsp; 008 &nbsp; &nbsp; <span style="color:#d6ddea">WELL-ORDERED SETS</span></div>
+         <div style="position:absolute;right:8%;top:9%;font-weight:700;color:#61e6cc;font-size:1.93vw">တစ်ခုရွေးပြီး အကြောင်းပြပါ</div>
+         <div data-fit style="position:absolute;left:8%;width:84%;top:19%;height:38%;display:flex;align-items:center;font-size:3.04vw;font-weight:700;line-height:1.8;text-wrap:balance;overflow-wrap:anywhere">သုံးထက်ကြီးတဲ့ အပိုင်းကိန်းတွေထဲ အငယ်ဆုံးက သုံးပဲလား။</div>
+         <div style="position:absolute;left:8%;width:84%;top:62%;height:21%;display:flex;gap:3vw"><div style="background:#ffffff0d;border:0.18vw solid #ffffff4d;border-radius:1vw;display:flex;align-items:center;gap:1.5vw;width:40.5vw;padding:0 1.8vw;font-weight:700;font-size:2.56vw"><b style="color:#ffd378">က</b><span data-fit style="overflow-wrap:anywhere;line-height:1.8">သုံးပါ</span></div><div style="background:#ffffff0d;border:0.18vw solid #ffffff4d;border-radius:1vw;display:flex;align-items:center;gap:1.5vw;width:40.5vw;padding:0 1.8vw;font-weight:700;font-size:2.56vw"><b style="color:#ffd378">ခ</b><span data-fit style="overflow-wrap:anywhere;line-height:1.8">အငယ်ဆုံး မရှိဘူး</span></div></div></main>
     - id: recall
       contentType: html
-      name: အောက်ကန့်သတ်ချက်နဲ့ အငယ်ဆုံး
-      content: <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#112444;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#61e6cc">MCS &nbsp; / &nbsp; 008 &nbsp; &nbsp; <span style="color:#d6ddea">WELL-ORDERED SETS</span></div><div style="position:absolute;top:10%;right:8%;font:600 1.58vw Arial;letter-spacing:.04em;color:#d6ddea">Problem 2.14 &nbsp; · &nbsp; p. 39</div><div style="position:absolute;left:0;width:100%;text-align:center;top:29%;color:#ffd378;font-weight:700;font-size:2.4vw">ပြန်စဉ်းစားကြည့်ပါ</div><div style="position:absolute;left:0;top:40%;height:23%;width:100%;display:flex;justify-content:center;align-items:center;font-size:7.7vw" class="math">min S ∈ S</div><div style="position:absolute;top:69%;height:.5vw;left:43%;width:14%;background:#ffd378"></div><div style="position:absolute;bottom:8%;width:100%;text-align:center;color:#c6cfdf;font:1.43vw Arial">Mathematics for Computer Science · Lehman, Leighton &amp; Meyer · 2015 · p. 31 · CC BY-NC-SA 3.0</div></main>
+      name: အဖြေနဲ့ မှတ်နည်း
+      content: |-
+        <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#112444;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#61e6cc">MCS &nbsp; / &nbsp; 008 &nbsp; &nbsp; <span style="color:#d6ddea">WELL-ORDERED SETS</span></div><div style="position:absolute;top:10%;right:8%;font:600 1.58vw Arial;letter-spacing:.04em;color:#d6ddea">Problem 2.14 &nbsp; · &nbsp; p. 39</div>
+         <div style="position:absolute;top:20%;height:20%;left:8%;width:84%;display:flex;align-items:center;gap:2vw;color:#ffd378;font-size:3.3vw;font-weight:bold"><b style="color:#61e6cc">✓ ခ</b>အငယ်ဆုံး မရှိဘူး</div>
+         <div style="position:absolute;left:8%;top:42%;height:8%;width:84%;font:3.65vw Georgia,serif;color:#e4ebf6;white-space:nowrap">S well ordered, ∅ ≠ B ⊆ S ⇒ min B ∈ B</div>
+         <div data-fit style="position:absolute;top:56%;left:8%;height:23%;width:84%;display:flex;align-items:center;padding-left:2.5vw;border-left:.52vw solid #61e6cc;font-size:2.68vw;line-height:1.85;text-wrap:balance;font-weight:700;overflow-wrap:anywhere">အစဉ်ကောင်းဆိုရင် အလွတ်မဟုတ်တဲ့ အစုခွဲတိုင်းမှာ အငယ်ဆုံး ရှိတယ်။</div><div style="position:absolute;bottom:8%;width:100%;text-align:center;color:#c6cfdf;font:1.43vw Arial">Mathematics for Computer Science · Lehman, Leighton &amp; Meyer · 2015 · p. 31 · CC BY-NC-SA 3.0</div></main>
   whiteboardAssets:
     - id: step-0
       kind: text
@@ -341,7 +353,7 @@ scenes:
           y: 0.62
   - id: experiment
     chapter: Python နဲ့ စစ်ကြည့်မယ်
-    narration: အဖြေမကြည့်ခင် ဂဏန်းတွေကို ကိုယ်တိုင် အစားထိုးကြည့်ရအောင်။ [[mark:focus]] ပထမ အန်ခုကိုပဲ ကွန်ပျူတာနဲ့ စစ်ရင် ဘာကြောင့် အငယ်ဆုံးတစ်ခု အမြဲပြနိုင်နေသလဲ။ [[mark:execute]] တွက်ထားတာနဲ့ တိုက်ကြည့်ဖို့ Run နှိပ်မယ်။ [[mark:compare]] ဒုတိယရလဒ်ကို စာရွက်ပေါ်မှာ မှတ်ထားပါ။
+    narration: အဖြေမကြည့်ခင် ဂဏန်းတွေကို ကိုယ်တိုင် အစားထိုးကြည့်ရအောင်။ [[mark:focus]] ပထမ အန်ခုကိုပဲ ကွန်ပျူတာနဲ့ စစ်ရင် ဘာကြောင့် အငယ်ဆုံးတစ်ခု အမြဲပြနိုင်နေသလဲ။ [[mark:execute]] တွက်ထားတာနဲ့ တိုက်ကြည့်ဖို့ Run နှိပ်မယ်။ [[mark:compare]] ၈ မှာ ရပ်လိုက်လို့ ရှစ်ပုံတစ်ပုံကို အငယ်ဆုံးလို့ ပြတာပါ။ ၉ အထိ ကြည့်ခွင့်ပေးရင် အဲဒီအဖြေ တည်ဦးမလား။
     sources:
       - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 2.4   ·   p. 31
         url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
@@ -361,7 +373,7 @@ scenes:
           mark: focus
         target:
           file: main.py
-          text: cases = [2, 8]
+          text: min(Fraction(1,i) for i in range(1,n+1))
       - id: run
         type: runtime.run
         at:
@@ -412,7 +424,7 @@ scenes:
           text: 100 => 1/100
   - id: exercise
     chapter: ကိုယ်တိုင် ဖြေကြည့်မယ်
-    narration: သုညကိုပါ ထည့်လိုက်ရင် အစုသစ်က အစဉ်ကောင်း ဖြစ်ပြီလား။ [[mark:attempt]] ဒီမှာ ခဏရပ်ထားပြီး အရင်ဆုံး ပေးထားချက်ကို ရေးချပါ။ ဘယ်အဆင့်မှာ ခုနက သဘောတရားကို သုံးမလဲ။ [[mark:solution]] အစုသစ်ရဲ့ အငယ်ဆုံးက သုညပါ။ ဒါပေမဲ့ မူလအစုက အစုခွဲတစ်ခုအဖြစ် ရှိနေသေးပြီး အငယ်ဆုံး မရှိလို့ အစဉ်ကောင်း မဖြစ်သေးဘူး။
+    narration: သုညကိုပါ ထည့်လိုက်ရင် အစုသစ်က အစဉ်ကောင်း ဖြစ်ပြီလား။ [[mark:attempt]] ခဏရပ်ပြီး စမ်းကြည့်ပါဦး။ သုညပါလာတဲ့ အစုကြီးထဲကနေ သုညကို ချန်ပြီး ကျန်တာအားလုံး ယူကြည့်ပါ။ အဲဒီအစုခွဲမှာ အငယ်ဆုံး ရှိရဲ့လား။ [[mark:solution]] အစုသစ်ရဲ့ အငယ်ဆုံးက သုညပါ။ ဒါပေမဲ့ မူလအစုက အစုခွဲတစ်ခုအဖြစ် ရှိနေသေးပြီး အငယ်ဆုံး မရှိလို့ အစဉ်ကောင်း မဖြစ်သေးဘူး။
     sources:
       - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 2.4   ·   p. 31
         url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
@@ -443,32 +455,46 @@ scenes:
           x: 0.5
           y: 0.62
   - id: recap
-    narration: မူရင်းစာအုပ် စာမျက်နှာ ၃၉ မှာရှိတဲ့ အခန်း ၂ ရဲ့ ပုစ္ဆာနံပါတ် ၁၄ ကို ဆက်ဖြေကြည့်ပါ။ [[mark:result]] ပေးထားချက်တစ်ခု ပြောင်းလိုက်ရင် ဘယ်အဆင့်ကစပြီး ပြန်တွက်ရမလဲ စဉ်းစားပါ။ [[mark:takeaway]] အစုကြီးကိုယ်တိုင်မှာပဲ အငယ်ဆုံးရှိရုံနဲ့ မလုံလောက်ဘူး။
+    narration: သုံးထက်ကြီးတဲ့ အပိုင်းကိန်းတွေထဲ အငယ်ဆုံးက သုံးပဲလား။ [[mark:result]] ဒီမှာ ခဏရပ်ပါ။ ကိုယ့်အဖြေကို သူငယ်ချင်းကို ရှင်းပြသလို ပြောကြည့်ပါ။ [[mark:clue]] သုံးထက်ကြီးတဲ့ အပိုင်းကိန်းတစ်ခု ရွေးပါ။ သူနဲ့ သုံးကြားက အလယ်တည့်တည့်မှာ ဘာရှိမလဲ။ [[mark:answer]] အငယ်ဆုံး မရှိပါဘူး။ သုံးက ဘောင်မှာပဲ ရှိပြီး အစုထဲ မပါဘူးနော်။ ကိုယ်ရွေးတဲ့ကိန်းနဲ့ သုံးကို ပေါင်းပြီး နှစ်နဲ့စားတိုင်း ပိုငယ်တဲ့ အစုဝင်တစ်ခု ရနေဦးမှာပါ။ [[mark:takeaway]] အစဉ်ကောင်းဆိုရင် အလွတ်မဟုတ်တဲ့ အစုခွဲတိုင်းမှာ အငယ်ဆုံး ရှိတယ်။
     sources:
       - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 2.4   ·   p. 31
         url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
       - title: Mathematics for Computer Science · Problem 2.14 · p. 39
         url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
     actions:
-      - id: show-recall
+      - id: show-options
         type: slide.show
         at:
           scene: start
-        slideId: recall
+        slideId: choose
       - id: result
         type: slide.point
         at:
           mark: result
         target:
           x: 0.5
-          y: 0.4
+          y: 0.78
+      - id: show-recall
+        type: slide.show
+        at:
+          mark: answer
+        slideId: recall
+      - id: decision
+        type: slide.point
+        at:
+          mark: answer
+          offsetMs: 500
+        target:
+          x: 0.17
+          y: 0.386
       - id: takeaway
         type: slide.point
         at:
           mark: takeaway
         target:
-          x: 0.48
-          y: 0.62
+          x: 0.19
+          y: 0.804
+    chapter: ကိုယ်တိုင် ရွေးကြည့်မယ်
 checks:
   - type: timing.p95Ms
     max: 300
