@@ -26,7 +26,7 @@ export default function PlaylistsSection({ playlists }: { playlists: OwnedPlayli
   const managingPlaylist = playlists.find((p) => p.id === managingPlaylistId) ?? null;
 
   return (
-    <div className="mb-8 space-y-3 border-b border-white/10 pb-8">
+    <div className="mb-8 flex flex-col gap-3 border-b border-white/10 pb-8">
       <div className="flex items-center justify-between">
         <h2 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.06em] text-slate-300">
           <ListMusic className="size-4" />
