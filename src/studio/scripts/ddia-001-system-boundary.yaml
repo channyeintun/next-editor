@@ -17,6 +17,65 @@ lesson:
             index[db[17]] = 17
         print(db[17], index.get("Rain"))
   slides:
+    - id: why-ddia
+      name: အဖြေမရရင် ထပ်ဝယ်လို့ ရမလား
+      contentType: html
+      content: |-
+        <style>
+        *{box-sizing:border-box}body{margin:0}
+        main{width:100vw;height:100vh;display:grid;grid-template-rows:auto auto 1fr auto;gap:3vh;padding:6.5vh 6vw;background:#0c2130;color:#f6f3e9;font:500 min(2.1vw,3.74vh)/1.72 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+        header{display:flex;justify-content:space-between;align-items:center;padding-bottom:1.8vh;border-bottom:1px solid #335260;color:#8ce5cb;font:700 min(1.42vw,2.53vh)/1.35 Arial;letter-spacing:.08em}
+        header span:last-child{color:#ffbf76}
+        h1{margin:0;font-size:min(3.35vw,5.95vh);line-height:1.6}
+        section{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:2vw;min-height:0}
+        article{border:1px solid #4c9d91;border-radius:1.15vw;padding:4vh 2.1vw;background:#153344}
+        article:last-child{border-color:#d98f57}
+        article b{display:block;font-size:.81em;color:#8ce5cb;margin-bottom:1.4vh}
+        article:last-child b{color:#ffbf76}
+        i{color:#ffbf76;display:block;font:700 min(2.35vw,4.18vh)/1 Arial}
+        aside{border-left:.38vw solid #ffbf76;padding:.9vh 0 .9vh 1.25vw}
+        @keyframes appear{from{opacity:0;transform:translateY(.8vh)}}
+        @media(prefers-reduced-motion:no-preference){article,i,aside{animation:appear .5s ease both}i{animation-delay:.28s}article:last-child{animation-delay:.5s}aside{animation-delay:.8s}}
+        </style>
+        <main lang="my">
+          <header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>DDIA · 001</span></header>
+          <h1>အဖြေမရရင် ထပ်ဝယ်လို့ ရမလား</h1>
+          <section aria-label="လက်မှတ်ဝယ်တဲ့အခါ ဆိုင်နဲ့ ဖုန်းဘက်က မြင်ရပုံ">
+            <article><b>လက်မှတ်စနစ်</b>ခုံ ၇ ကို အတည်ပြုပြီးပြီ</article>
+            <i aria-hidden="true">— × —</i>
+            <article><b>ခရီးသည်ရဲ့ဖုန်း</b>အဖြေ မရသေးဘူး</article>
+          </section>
+          <aside>ထပ်နှိပ်ရင် လက်မှတ်တစ်စောင်ပဲ ထွက်မယ်လို့ ဘယ်လို အာမခံမလဲ။</aside>
+        </main>
+    - id: course-payoff
+      name: ဒီသင်တန်းပြီးရင် ဘာလုပ်နိုင်မလဲ
+      contentType: html
+      content: |-
+        <style>
+        *{box-sizing:border-box}body{margin:0}
+        main{width:100vw;height:100vh;display:grid;grid-template-rows:auto auto 1fr auto;gap:3vh;padding:6.5vh 6vw;background:#0c2130;color:#f6f3e9;font:500 min(1.77vw,3.15vh)/1.73 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+        header{padding-bottom:1.8vh;border-bottom:1px solid #335260;color:#8ce5cb;font:700 min(1.42vw,2.53vh)/1.35 Arial;letter-spacing:.08em}
+        h1{margin:0;font-size:min(3.35vw,5.95vh);line-height:1.6}
+        section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:1.5vw;min-height:0}
+        article{display:flex;flex-direction:column;justify-content:center;padding:2.4vh 1.45vw;border:1px solid #335260;border-top:.36vw solid #8ce5cb;border-radius:1vw;background:#153344}
+        article:nth-child(2){border-top-color:#ffbf76}
+        article:nth-child(3){border-top-color:#a3c8ee}
+        article b{display:block;margin-bottom:1.4vh;color:#f6f3e9;font-size:1.17em}
+        footer{display:flex;align-items:center;gap:1.45vw;padding:1.65vh 1.3vw;background:#153344;border-radius:.65vw;color:#bdeedc}
+        footer b{font-family:Arial;color:#ffbf76;font-size:.85em;letter-spacing:.06em}
+        @keyframes appear{from{opacity:0;transform:translateY(.8vh)}}
+        @media(prefers-reduced-motion:no-preference){article,footer{animation:appear .5s ease both}article:nth-child(2){animation-delay:.16s}article:nth-child(3){animation-delay:.32s}footer{animation-delay:.58s}}
+        </style>
+        <main lang="my">
+          <header>DESIGNING DATA-INTENSIVE APPLICATIONS</header>
+          <h1>ဒီသင်တန်းပြီးရင် ဘာလုပ်နိုင်မလဲ</h1>
+          <section>
+            <article><b>စည်းကမ်း သတ်မှတ်မယ်</b>ခုံတစ်ခုံကို တစ်ယောက်ပဲ အတည်ပြုမယ်</article>
+            <article><b>ပြဿနာကို စမ်းမယ်</b>အဖြေပျောက်ရင် request ပြန်ပို့ကြည့်မယ်</article>
+            <article><b>ရွေးတဲ့နည်းကို ရှင်းပြမယ်</b>ရှာတာမြန်ဖို့ ဒေတာ ဘယ်လောက်နောက်ကျခံမလဲ</article>
+          </section>
+          <footer><b>CAPSTONE</b>ခရီးသည်တင်ကား လက်မှတ်စနစ်</footer>
+        </main>
     - id: opening
       name: စာအုပ်ရှိလျက်နဲ့ ဘာလို့ ရှာမတွေ့တာလဲ
       contentType: html
@@ -275,13 +334,79 @@ runtime:
         output: |
           Rain 17
 scenes:
+  - id: why-learn
+    chapter: ဒီသင်တန်းကို ဘာကြောင့် လေ့လာသင့်လဲ
+    narration: |-
+      ခရီးသည်တစ်ယောက် ကားလက်မှတ် ဝယ်လိုက်တယ် ဆိုပါစို့။ စနစ်က ခုံနံပါတ် ၇ ကို အတည်ပြုပြီးပြီ။ ခရီးသည်ရဲ့ ဖုန်းဆီ အဖြေပြန်မရောက်ခင်မှာမှ လိုင်းပြတ်သွားတယ်။
+      [[mark:retry-question]] ဖုန်းမှာတော့ ဘာမှ အတည်ပြုမလာဘူးဆိုတော့ သူက ဝယ်တဲ့ခလုတ်ကို ထပ်နှိပ်မှာပေါ့။ အဲဒီအခါ စနစ်က အသစ်ဝယ်တာလား၊ ခုနက အမှာကိုပဲ ပြန်မေးတာလား ဘယ်လို သိမလဲ။ တခြားတစ်ယောက်က အဲဒီခုံကို တစ်ချိန်တည်း လာဝယ်ရင်ရော။
+      [[mark:why-study]] API ရေးပြီး database ထဲ သိမ်းတတ်ရင် သာမန်အချိန်မှာ ဒီ feature အလုပ်လုပ်ပါပြီ။ ခက်လာတာက တောင်းဆိုမှုတွေ ထပ်ဝင်တဲ့အခါ၊ စက်တွေ အဖြေမပြန်တဲ့အခါမှာပါ။ အဲဒီအချိန်မှာ ဘာကို အာမခံနိုင်မလဲဆိုတာ ဆုံးဖြတ်ပြီး တကယ်အလုပ်လုပ်ကြောင်း စမ်းနိုင်ဖို့ ဒီသင်တန်းကို လေ့လာတာပါ။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · reliability, transactions, and the end-to-end argument
+        url: https://dataintensive.net/
+    actions:
+      - id: show-why-ddia
+        type: slide.show
+        at:
+          scene: start
+        slideId: why-ddia
+      - id: point-uncertain-reply
+        type: slide.point
+        at:
+          mark: retry-question
+        target:
+          x: 0.77
+          y: 0.59
+      - id: point-booking-guarantee
+        type: slide.point
+        at:
+          mark: why-study
+        target:
+          x: 0.17
+          y: 0.89
+  - id: course-outcomes
+    chapter: ဒီသင်တန်းပြီးရင် ဘာလုပ်နိုင်မလဲ
+    narration: |-
+      ဒီသင်တန်းပြီးရင် ဒီလိုစနစ်တစ်ခုအတွက် စည်းကမ်းကို ကိုယ်တိုင် သတ်မှတ်နိုင်ပါမယ်။ ဥပမာ ခုံတစ်ခုံကို လူနှစ်ယောက် ဝယ်လာရင် တစ်ယောက်ကိုပဲ အတည်ပြုရမယ်လို့ စပြီး ပြောနိုင်မယ်။
+      [[mark:testing-payoff]] ပြီးတော့ အမှာ သိမ်းပြီးမှ အဖြေပျောက်သွားတဲ့ ပုံစံမျိုး တမင် ဖန်တီးပြီး request ပြန်ပို့ကြည့်မယ်။ အစက လက်မှတ်ပဲ ပြန်ရသလား၊ အသစ်တစ်စောင် ထပ်ထွက်သွားသလား စစ်ကြမယ်။
+      [[mark:design-payoff]] ရှာတာမြန်ဖို့ search index သီးသန့်ထားရင် သိမ်းပြီးတာနဲ့ ချက်ချင်း မပေါ်နိုင်တဲ့ အချိန်လေး ရှိလာတတ်ပါတယ်။ ဘယ်နေရာမှာ နောက်ကျတာ ခံလို့ရလဲ၊ ခုံ အတည်ပြုတဲ့နေရာမှာရော ဘာကို မဖြစ်မနေ စစ်ပေးရမလဲဆိုတာ ကိုယ့်အဖွဲ့ကို အကြောင်းပြပြီး ရှင်းနိုင်လာမှာပါ။
+      [[mark:capstone-payoff]] အဲဒီဆုံးဖြတ်ချက်တွေကို အခန်းလိုက် မူရင်းစာအုပ်နဲ့ တွဲလေ့ကျင့်ပြီး နောက်ဆုံးမှာ ခရီးသည်တင်ကား လက်မှတ်စနစ်တစ်ခု ဒီဇိုင်းဆွဲကြမယ်။ အခုတော့ သိမ်းပြီးသား data ကို သုံးသူက မမြင်ရသေးတဲ့ ပိုသေးတဲ့ ဥပမာကနေ စလိုက်ရအောင်။
+    sources:
+      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · data systems, transactions, and derived data
+        url: https://dataintensive.net/
+    actions:
+      - id: show-course-payoff
+        type: slide.show
+        at:
+          scene: start
+        slideId: course-payoff
+      - id: point-testing-payoff
+        type: slide.point
+        at:
+          mark: testing-payoff
+        target:
+          x: 0.51
+          y: 0.59
+      - id: point-design-payoff
+        type: slide.point
+        at:
+          mark: design-payoff
+        target:
+          x: 0.81
+          y: 0.59
+      - id: point-capstone-payoff
+        type: slide.point
+        at:
+          mark: capstone-payoff
+        target:
+          x: 0.4
+          y: 0.884
   - id: predict
     chapter: စာအုပ်ရှိလျက်နဲ့ ဘာလို့ ရှာမတွေ့တာလဲ
     narration: |-
-      စာအုပ်ဆိုင်ရဲ့ system မှာ စာအုပ်အသစ် တစ်အုပ် ထည့်လိုက်တယ် ဆိုပါစို့။ နံပါတ်နဲ့ ဖွင့်ကြည့်တော့ စာအုပ်ရဲ့ ဈေးနှုန်းရော ခေါင်းစဉ်ရော ပေါ်လာပြီ။
-      [[mark:choice]] တစ်ခါတည်းပဲ ရှာတဲ့အကွက်မှာ ခေါင်းစဉ် ရိုက်ကြည့်လိုက်တော့ မပေါ်တော့ဘူး။ အဲဒီတော့ သိမ်းတုန်းက တစ်ခုခု လွဲခဲ့သလား။
-      [[mark:think]] ဘယ်အဖြေက အဲဒီအခြေအနေနဲ့ ပိုကိုက်လဲ၊ ခဏလောက် စဉ်းစားကြည့်ပါ။
-      [[mark:clue]] နံပါတ်နဲ့ ဖွင့်တာ၊ နာမည်နဲ့ ရှာတာ၊ နှစ်ခုလုံးက တစ်နေရာတည်း သွားတယ်လို့ ယူဆထားမိသလား။ အဲဒီနှစ်ခု ဘယ်လို ခွဲသွားနိုင်လဲ ပုံနဲ့ ကြည့်ကြရအောင်။
+      ကိုယ်ရေးထားတဲ့ စာအုပ်ဆိုင် app ကို သုံးနေတဲ့ ဝန်ထမ်းက လှမ်းမေးတယ်။ ခုနက ထည့်လိုက်တဲ့ စာအုပ်ကို ရှာမတွေ့ဘူး၊ နောက်တစ်ခါ ထပ်ထည့်လိုက်ရမလားတဲ့။ ကိုယ်ဆိုရင် ဘာပြန်ပြောမလဲ။
+      [[mark:choice]] သူပေးတဲ့ စာအုပ်နံပါတ် ၁၇ နဲ့ ဖွင့်ကြည့်တော့ ခေါင်းစဉ်ရော ဈေးနှုန်းရော ပေါ်တယ်။ အဲဒီခေါင်းစဉ်ကိုပဲ ကူးပြီး ရှာကြည့်လိုက်တော့ တကယ် မတွေ့ဘူးနော်။
+      [[mark:think]] အခု မြင်ထားတဲ့ အချက်နဲ့ မသိမ်းမိဘူးလို့ ဆုံးဖြတ်လို့ ရပြီလား။ အဖြေတစ်ခု ရွေးထားကြည့်ပါ။
+      [[mark:clue]] ဒီသင်ခန်းစာ အဆုံးမှာ စာအုပ် မသိမ်းမိတာလား၊ ရှာတဲ့ဘက်က နောက်ကျနေတာလား ခွဲနိုင်ဖို့ ဘယ်နေရာတွေကို စစ်ရမလဲ ပြောနိုင်ပါလိမ့်မယ်။ နံပါတ်နဲ့ ဖွင့်တာ၊ နာမည်နဲ့ ရှာတာ ဘယ်လို လမ်းခွဲသွားနိုင်လဲ မူရင်းပုံနဲ့ ကြည့်ကြမယ်။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 1-5
         url: https://dataintensive.net/
@@ -589,7 +714,7 @@ scenes:
   - id: recall
     chapter: ပြန်မှတ်မယ်
     narration: |-
-      နံပါတ်နဲ့ရပေမဲ့ နာမည်နဲ့ မရတဲ့ကိစ္စကနေ စခဲ့တာနော်။ နောက်တစ်ခါ အဲဒီလို နှစ်နေရာက အဖြေမတူရင် ဘယ်နေရာကို အတည်ယူရလဲ၊ မိတ္တူတွေကို ဘာက ပြန်ညှိပေးလဲဆိုတဲ့ မေးခွန်းနှစ်ခုကနေ စပါ။ ပြီးရင် တစ်နေရာ ပျက်သွားခဲ့ရင် ဘာလုပ်မလဲဆိုတာ ဆက်ကြည့်ကြမယ်။
+      ဒါဆို ဆိုင်က ထပ်ထည့်ရမလား မေးလာရင် နံပါတ် ၁၇ နဲ့ မူရင်းစာရင်းမှာ ရှိပြီးပြီလား၊ ရှာတဲ့ဘက်က အဲဒီစာအုပ်အထိ လိုက်မီပြီလား အရင်စစ်မယ်လို့ ပြောနိုင်ပြီနော်။ နောက်သင်ခန်းစာမှာ ဒေတာသိမ်းတဲ့ drive တစ်လုံး ပျက်သွားတဲ့အခါ အမှာကို ဘယ်အခြေအနေမှာ ဆက်လက်ခံနိုင်မလဲ ဆက်ကြည့်ကြမယ်။
     sources:
       - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 1-5
         url: https://dataintensive.net/
