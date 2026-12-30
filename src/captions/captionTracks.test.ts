@@ -54,10 +54,14 @@ describe("captionTrackLabel", () => {
     cues: [],
   });
 
-  it("names a track labelled with a bare language tag", () => {
-    expect(captionTrackLabel(track("my-MM", "my"))).toMatch(/^Burmese \(Myanmar/);
-    expect(captionTrackLabel(track("en-US"))).toBe("American English");
-    expect(captionTrackLabel(track("EN"))).toBe("English");
+  it.each([
+    ["my-MM", "my", "Burmese"],
+    ["vi-VN", "vi", "Vietnamese"],
+    ["th-TH", "th", "Thai"],
+    ["en-US", "en", "English"],
+    ["EN", "en", "English"],
+  ])("shows only the language name for %s", (label, language, name) => {
+    expect(captionTrackLabel(track(label, language))).toBe(name);
   });
 
   it("keeps the (auto) of a generated track", () => {
@@ -65,7 +69,7 @@ describe("captionTrackLabel", () => {
   });
 
   it("goes by the language when there is no label", () => {
-    expect(captionTrackLabel(track(undefined, "fr"))).toBe("French");
+    expect(captionTrackLabel(track(undefined, "fr-CA"))).toBe("French");
   });
 
   it("leaves a written label, or a tag it cannot name, as it is", () => {
