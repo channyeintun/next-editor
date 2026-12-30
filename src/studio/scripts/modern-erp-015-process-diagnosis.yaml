@@ -32,7 +32,7 @@ runtime:
 scenes:
   - id: reading-1-1
     chapter: PDF 103–104 · Business processes
-    narration: Process တစ်ခုကို ကြည့်တဲ့အခါ ဘာကို input အဖြစ် လက်ခံပြီး ဘယ်သူသုံးမယ့် product သို့မဟုတ် service ထုတ်ပေးသလဲ အရင်မေးပါ။ လူတွေ၊ လုပ်ထုံးလုပ်နည်းတွေ၊ နည်းပညာနဲ့ အခြေခံပစ္စည်းတွေကို တွဲသုံးပြီး ရလဒ်ထွက်အောင် လုပ်ကြတာပါ။ အဓိက operation နဲ့ စာရင်း၊ HR လို ပံ့ပိုးပေးတဲ့ process တွေ နှစ်မျိုးလုံး ရှိတယ်။ စာအုပ်ထဲက credit ခွင့်ပြုတာနဲ့ sourcing မှာ သတ်မှတ်အဆင့်တွေ ရေးထားနိုင်တယ်။
+    narration: Process တစ်ခုကို ကြည့်တဲ့အခါ ဘာကို input အဖြစ် လက်ခံပြီး ဘယ်သူသုံးမယ့် product ဒါမှမဟုတ် service ထုတ်ပေးသလဲ အရင်မေးကြည့်ရအောင်။ လူတွေ၊ လုပ်ထုံးလုပ်နည်းတွေ၊ နည်းပညာနဲ့ အခြေခံပစ္စည်းတွေကို တွဲသုံးပြီး ရလဒ်ထုတ်ကြတာပါ။ အဓိက operation နဲ့ စာရင်း၊ HR လို ပံ့ပိုးပေးတဲ့ process နှစ်မျိုးလုံး ရှိပါတယ်။ Credit ခွင့်ပြုတာနဲ့ sourcing လိုမျိုးမှာဆို သတ်မှတ်အဆင့်တွေ ရေးထားနိုင်တာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 103–104 · Business processes
         url: urn:isbn:9781312665989
@@ -45,7 +45,7 @@ scenes:
         zoom: 1
   - id: reading-1-2
     chapter: PDF 103–104 · Business processes · ဆက်ဖတ်ရန်
-    narration: တစ်ဖက်မှာ ဝန်ထမ်းတွေ အလုပ်လုပ်ရင်း သဘောတူဖြစ်လာတဲ့ informal process လည်း ရှိတတ်တယ်။ Formal လုပ်ထားရင် တာဝန်နဲ့ လုပ်ရမယ့်အဆင့် ရှင်းလာပေမဲ့ အဲဒီအဆင့်တွေ တကယ် အကျိုးရှိမရှိ ထပ်စစ်ရတယ်။
+    narration: တစ်ဖက်မှာတော့ ဝန်ထမ်းတွေ အလုပ်လုပ်ရင်း အချင်းချင်း သဘောတူ ဖြစ်လာတဲ့ informal process တွေလည်း ရှိတတ်ပါတယ်။ Formal လုပ်ထားရင် တာဝန်နဲ့ လုပ်ရမယ့်အဆင့်တွေ ရှင်းလာတာ မှန်ပေမဲ့၊ အဲဒီအဆင့်တွေ တကယ် အကျိုးရှိမရှိတော့ အမြဲ ထပ်စစ်ကြည့်ရတာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 103–104 · Business processes
         url: urn:isbn:9781312665989
@@ -58,7 +58,7 @@ scenes:
         zoom: 1
   - id: reading-2-1
     chapter: PDF 105–106 · Process goals and value
-    narration: Process က စရိတ်လျှော့ပေးတာ၊ ဝယ်သူစိတ်ကျေနပ်စေတာ၊ ပြိုင်ဘက်နဲ့ ကွာခြားစေတာတို့ကို အထောက်အကူ ပေးရမယ်။ Standardization လုပ်လိုက်ရင် လုပ်ထုံးလုပ်နည်း သင်ရလွယ်လာပြီး finance၊ HR နဲ့ IT ကို ဌာနအများအတွက် တစ်ဖွဲ့က လုပ်ပေးတဲ့ shared services ဖွဲ့နိုင်တယ်။ Value ရှိတဲ့ အဆင့်ကို စစ်ဖို့ customer က အဲဒီရလဒ်ကို တန်ဖိုးထားသလား၊ input ပြောင်းပြီး output ရလာသလား၊ ပထမတစ်ကြိမ်တည်း မှန်ဖို့လိုသလား ဆိုတာ မေးပါ။
+    narration: Process တစ်ခုက စရိတ်လျှော့ပေးတာ၊ ဝယ်သူစိတ်ကျေနပ်စေတာနဲ့ ပြိုင်ဘက်နဲ့ ကွာခြားစေတာကို ကူညီရမှာပါ။ Standardization လုပ်ရင် လုပ်ထုံးလုပ်နည်း သင်ရလွယ်လာပြီး၊ finance၊ HR နဲ့ IT ကို ဌာနအများအတွက် တစ်ဖွဲ့က လုပ်ပေးတဲ့ shared services ဖွဲ့နိုင်ပါတယ်။ Value ရှိမရှိ စစ်ဖို့က customer တန်ဖိုးထားသလား၊ input က output ပြောင်းသလား၊ ပထမတစ်ကြိမ်တည်း မှန်ဖို့လိုသလား မေးကြည့်ရမှာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 105–106 · Process goals and value
         url: urn:isbn:9781312665989
@@ -71,7 +71,7 @@ scenes:
         zoom: 1
   - id: reading-2-2
     chapter: PDF 105–106 · Process goals and value · ဆက်ဖတ်ရန်
-    narration: အပြောင်းအလဲကို မြန်မြန် တုံ့ပြန်နိုင်တာကလည်း process ကောင်းတစ်ခုရဲ့ ရည်မှန်းချက်ပါ။
+    narration: ဒါ့အပြင် နောက်တစ်ချက်အနေနဲ့ အပြောင်းအလဲတွေကို မြန်မြန် တုံ့ပြန်နိုင်တာကလည်း process ကောင်းတစ်ခုရဲ့ အရေးကြီးတဲ့ ရည်မှန်းချက်ပါပဲ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 105–106 · Process goals and value
         url: urn:isbn:9781312665989
@@ -84,7 +84,7 @@ scenes:
         zoom: 1
   - id: reading-3-1
     chapter: PDF 107 · Figure 3-1 · Delays and weak handoffs
-    narration: Figure 3-1 ရဲ့ bottleneck မှာ လုပ်ငန်းစီးကြောင်းတွေ တစ်နေရာတည်း ပုံလာပြီး အဲဒီနေရာမှာ ဆက်လုပ်နိုင်မယ့် လူနဲ့ ကိရိယာ မလောက်တာကို တွေ့ရတယ်။ Cycle time ကို လက်ရှိအဆင့်တစ်ခုတည်းနဲ့ မတွက်ဘဲ အစမှအဆုံး ကြာချိန်နဲ့ ကြည့်ပါ။ Handoff ဖြစ်တဲ့နေရာမှာ လူတစ်ယောက်ကနေ နောက်တစ်ယောက်ဆီ တာဝန်ပြောင်းသွားလို့ အချက်ပျောက်တာနဲ့ ကြန့်ကြာတာ ဖြစ်နိုင်တယ်။ Authority ambiguity မှာ ဘယ်သူ အတည်ပြုရမလဲ မရှင်းဘဲ လူများသွားတယ်။
+    narration: Figure 3-1 ကို ကြည့်ရအောင်။ Bottleneck မှာ လုပ်ငန်းစီးကြောင်းတွေ တစ်နေရာတည်း ပုံလာပြီး၊ ဆက်လုပ်မယ့် လူနဲ့ ကိရိယာ မလောက်တာ တွေ့ရမှာပါ။ Cycle time ကို တစ်ဆင့်တည်း မတွက်ဘဲ အစအဆုံး ကြာချိန်နဲ့ ကြည့်ပါမယ်။ Handoff မှာ တစ်ယောက်ကနေ နောက်တစ်ယောက်ဆီ တာဝန်ပြောင်းရင်း အချက်ပျောက်တာနဲ့ ကြန့်ကြာတာ ဖြစ်တတ်တယ်။ Authority ambiguity မှာကျ ဘယ်သူ အတည်ပြုရမလဲ မရှင်းဘဲ လူများသွားတာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 107 · Figure 3-1 · Delays and weak handoffs
         url: urn:isbn:9781312665989
@@ -97,7 +97,7 @@ scenes:
         zoom: 1
   - id: reading-3-2
     chapter: PDF 107 · Figure 3-1 · Delays and weak handoffs · ဆက်ဖတ်ရန်
-    narration: Role ambiguity မှာတော့ လုပ်ရမယ့်တာဝန်ကို ဘယ်သူ့ဆီ အပ်ထားလဲ မရှင်းဘူး။
+    narration: အဲဒါနဲ့ တွဲတွေ့ရတတ်တဲ့ role ambiguity မှာကျတော့ လုပ်ရမယ့်တာဝန်ကို ဘယ်သူ့ဆီ အပ်ထားလဲ မရှင်းတာ ဖြစ်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 107 · Figure 3-1 · Delays and weak handoffs
         url: urn:isbn:9781312665989
@@ -111,7 +111,7 @@ scenes:
         y: 0.67
   - id: reading-4-1
     chapter: PDF 107 · Figure 3-1 · Duplication, defects and controls
-    narration: Paper records နဲ့ ဌာနလိုက် ထပ်သိမ်းထားတဲ့ data က နောက်လူ ဆက်သုံးတဲ့အခါ အချိန်နဲ့ အမှား ပိုဖြစ်စေတယ်။ Manual step ကို system နဲ့ ကူနိုင်မနိုင်၊ intermediary ထပ်ဖြတ်ဖို့ တကယ်လိုမလို၊ ဝန်ထမ်းတွေက အရင်နည်းဆီ ဘာကြောင့် ပြန်သွားသလဲ မေးပါ။ Rework ထပ်နေတဲ့နေရာမှာ အမှားကို ဘယ်လို ဖမ်းမလဲနဲ့ အစကတည်းက ဘယ်လို လျော့မလဲ ခွဲစဉ်းစားပါ။
+    narration: ဆက်ကြည့်ရင် paper records နဲ့ ဌာနလိုက် ထပ်သိမ်းတဲ့ data တွေက နောက်လူ ဆက်သုံးတဲ့အခါ အချိန်နဲ့ အမှား ပိုဖြစ်စေပါတယ်။ Manual step ကို system နဲ့ ကူနိုင်မနိုင်၊ intermediary ထပ်ဖြတ်ဖို့ လိုမလိုနဲ့ ဝန်ထမ်းတွေ အရင်နည်းဆီ ဘာကြောင့် ပြန်သွားသလဲ မေးကြည့်ရမှာပါ။ Rework ထပ်နေရင်တော့ အမှားကို ဘယ်လို ဖမ်းမလဲနဲ့ အစကတည်းက ဘယ်လို လျှော့မလဲ ခွဲစဉ်းစားကြည့်ရအောင်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 107 · Figure 3-1 · Duplication, defects and controls
         url: urn:isbn:9781312665989
@@ -124,7 +124,7 @@ scenes:
         zoom: 1
   - id: reading-4-2
     chapter: PDF 107 · Figure 3-1 · Duplication, defects and controls · ဆက်ဖတ်ရန်
-    narration: Segregation of duties မှာ asset ကို ကိုင်တွယ်တာ၊ transaction အတည်ပြုတာနဲ့ စာရင်းမှတ်တာတို့ကို ခွဲပေးတယ်။ လုပ်ငန်းကြာချိန် လျှော့ချနေရင်း လိုအပ်တဲ့ control ကို ဖယ်မိမှာ မဖြစ်အောင် ဒီကွာခြားချက်ကို သတိထားပါ။
+    narration: နောက်ဆုံးတစ်ချက်အနေနဲ့ segregation of duties မှာ asset ကို ကိုင်တွယ်တာ၊ transaction အတည်ပြုတာနဲ့ စာရင်းမှတ်တာတွေကို ခွဲထားပေးပါတယ်။ ဒါကြောင့် လုပ်ငန်းကြာချိန် လျှော့ချနေရင်း လိုအပ်တဲ့ control ကို မတော်တဆ ဖယ်မိမသွားအောင် ဒီကွာခြားချက်လေးကို သေချာ သတိထားရမယ်နော်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 107 · Figure 3-1 · Duplication, defects and controls
         url: urn:isbn:9781312665989

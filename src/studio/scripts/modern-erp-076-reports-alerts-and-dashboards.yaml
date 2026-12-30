@@ -32,7 +32,7 @@ runtime:
 scenes:
   - id: reading-1-1
     chapter: PDF 489 · Reports
-    narration: Report က ဖတ်ရမယ့်လုပ်ငန်းလိုအပ်ချက်အတိုင်း data ကို စု၊ စီပြီး တင်ပြတယ်။ ကာလတစ်ခုမှာ ဘာဖြစ်ခဲ့သလဲ ပြန်ဖတ်လို့ရတဲ့ snapshot ပါ။ စာမျက်နှာအများကြီးနဲ့ အသေးစိတ်ပါနိုင်သလို ဇယားနဲ့ graph လည်း ထည့်တတ်ပါတယ်။ စာအုပ်မှာ sort နဲ့ filter လုပ်နိုင်သလို ချုပ်ထားတာကနေ အသေးစိတ်ကို drill down လုပ်ကြည့်လို့ ရတတ်ပါတယ်။
+    narration: အခု report ကနေ စပြီး အသေးစိတ် လေ့လာကြည့်ရအောင်။ Report ဆိုတာ လုပ်ငန်းလိုအပ်ချက်အတိုင်း data ကို စုစည်းပြီး တင်ပြပေးတာဖြစ်လို့၊ ကာလတစ်ခုမှာ ဘာဖြစ်ခဲ့သလဲ ပြန်ဖတ်လို့ရတဲ့ snapshot လေးပါ။ စာမျက်နှာအများကြီးနဲ့ အသေးစိတ် ပါနိုင်သလို၊ ဇယားနဲ့ graph တွေလည်း ထည့်တတ်ပါတယ်။ ဒါ့အပြင် sort နဲ့ filter လုပ်လို့ရသလို၊ ချုပ်ထားတဲ့ ကိန်းဂဏန်းကနေ အသေးစိတ်ဆီ drill down လုပ်ကြည့်နိုင်တာကိုလည်း ဒီစာမျက်နှာမှာ တွေ့ရမှာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 489 · Reports
         url: urn:isbn:9781312665989
@@ -45,7 +45,7 @@ scenes:
         zoom: 1
   - id: reading-1-2
     chapter: PDF 489 · Reports · ဆက်ဖတ်ရန်
-    narration: အဲဒါကြောင့် report တစ်စောင်ထဲမှာ စုစုပေါင်းပမာဏ မြင်ရတာနဲ့ အဲဒီပမာဏ ဘယ် record တွေကနေ ဖြစ်လာလဲ ကြည့်ရတာကို ခွဲထားနိုင်ပါတယ်။
+    narration: အဲဒီ drill down လုပ်နိုင်တာကြောင့်ပဲ၊ report တစ်စောင်ထဲမှာ စုစုပေါင်းပမာဏကို ခြုံငုံကြည့်တာနဲ့ အဲဒီပမာဏ ဘယ် record တွေကနေ ဖြစ်လာလဲဆိုတာ ခွဲကြည့်နိုင်တာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 489 · Reports
         url: urn:isbn:9781312665989
@@ -59,7 +59,7 @@ scenes:
         y: 0.67
   - id: reading-2-1
     chapter: PDF 490 · Queries and exception alerts
-    narration: Query က database ကို သတ်မှတ်ထားတဲ့ ပုံစံနဲ့ မေးတာပါ။ Query by Example သုံးတဲ့အခါ SQL အပြည့်အစုံ ရေးမယ့်အစား field တွေမှာ ဖြည့်တာ ဒါမှမဟုတ် ရွေးတာနဲ့ customer၊ project၊ business unit အလိုက် record တွေ ရှာနိုင်ပါတယ်။ Alert ကတော့ သတ်မှတ်ထားတဲ့ အခြေအနေ ဖြစ်လာတာနဲ့ လုပ်ရမယ့်သူဆီ သတင်းပို့ပေးတယ်။
+    narration: နောက်တစ်မျက်နှာမှာတော့ query နဲ့ alert ဘက်ကို ဆက်ကြည့်ရအောင်။ Query ဆိုတာ database ကို သတ်မှတ်ထားတဲ့ ပုံစံနဲ့ မေးတာပါ။ Query by Example သုံးရင် SQL အပြည့်အစုံ ရေးနေစရာမလိုဘဲ၊ field တွေမှာ ဖြည့်တာ ဒါမှမဟုတ် ရွေးလိုက်တာနဲ့ customer၊ project၊ business unit အလိုက် record တွေကို ရှာနိုင်ပါတယ်။ Alert ကတော့ သတ်မှတ်ထားတဲ့ အခြေအနေ ဖြစ်လာတာနဲ့ တာဝန်ရှိသူဆီ ချက်ချင်း သတင်းပို့ပေးတာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 490 · Queries and exception alerts
         url: urn:isbn:9781312665989
@@ -72,7 +72,7 @@ scenes:
         zoom: 1
   - id: reading-2-2
     chapter: PDF 490 · Queries and exception alerts · ဆက်ဖတ်ရန်
-    narration: စာအုပ်ထဲက စတိုးမန်နေဂျာကို အရေးပါတဲ့ item ရဲ့ stock သတ်မှတ်ချက်အောက် ကျတဲ့အခါ ဆိုင်ရာ report ဒါမှမဟုတ် dashboard link နဲ့ အသိပေးတာကို ကြည့်ပါ။ အဲဒီလို exception ဖြစ်တဲ့အခါမှ လိုက်ကြည့်တာကို management by exception လို့ ခေါ်ပါတယ်။
+    narration: ဥပမာအနေနဲ့ ဒီအပိုဒ်က စတိုးမန်နေဂျာကို တစ်ချက် ကြည့်ကြည့်ပါ။ အရေးပါတဲ့ item တစ်ခုရဲ့ stock က သတ်မှတ်ချက်အောက် ကျသွားတဲ့အခါ၊ ဆိုင်ရာ report ဒါမှမဟုတ် dashboard link နဲ့ အသိပေးလိုက်တယ်လေ။ အဲဒီလို ပုံမှန်မဟုတ်တဲ့ exception ဖြစ်လာမှ လိုက်ကြည့်ကိုင်တွယ်တာကို management by exception လို့ ခေါ်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 490 · Queries and exception alerts
         url: urn:isbn:9781312665989
@@ -86,7 +86,7 @@ scenes:
         y: 0.67
   - id: reading-3-1
     chapter: PDF 492 · Figure 12-3 · Dashboard
-    narration: SAS dashboard ပုံရဲ့ ထိပ်တန်းမှာ net profit margin၊ budget နဲ့ တကယ်ကုန်တဲ့စရိတ်၊ customer turnover နဲ့ response time ကို တစ်နေရာတည်း မြင်နိုင်ပါတယ်။ အောက်တန်းမှာ product အလိုက် အမြတ်နှုန်းနဲ့ ဒေသအလိုက် အရောင်းကို မတူတဲ့ ပုံစံတွေနဲ့ ပြထားတယ်။ ကိန်းဂဏန်းတစ်ခုချင်းစီ အကုန်လိုက်မဖတ်ဘဲ ဘာပြောင်းသွားလဲ မြန်မြန်မြင်ဖို့ gauge၊ bar နဲ့ trend line ကို သုံးတာပါ။
+    narration: အခု Figure 12-3 ထဲက SAS dashboard ပုံကို အတူတူ ကြည့်ကြည့်ရအောင်။ ထိပ်တန်းမှာ net profit margin၊ budget နဲ့ တကယ်ကုန်တဲ့စရိတ်၊ customer turnover နဲ့ response time တွေကို တစ်နေရာတည်း မြင်ရမှာပါ။ အောက်တန်းမှာတော့ product အလိုက် အမြတ်နှုန်းနဲ့ ဒေသအလိုက် အရောင်းကို မတူတဲ့ပုံစံတွေနဲ့ ပြထားပါတယ်။ ကိန်းဂဏန်းတွေ အကုန်လိုက်မဖတ်ဘဲ ဘာပြောင်းသွားလဲ မြန်မြန်မြင်ဖို့ gauge၊ bar နဲ့ trend line ကို သုံးထားတာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 492 · Figure 12-3 · Dashboard
         url: urn:isbn:9781312665989
@@ -100,7 +100,7 @@ scenes:
         y: 0.21
   - id: reading-3-2
     chapter: PDF 492 · Figure 12-3 · Dashboard · ဆက်ဖတ်ရန်
-    narration: Dashboard တစ်ခုက အရင်းအမြစ် အများကြီးက data ကို ပြနိုင်ပေမဲ့ user တစ်ယောက် မြင်ရတဲ့ chart နဲ့ data ကိုတော့ သူ့တာဝန်အလိုက် ခွင့်ပြုရပါတယ်။
+    narration: တစ်ခု သတိထားရမှာက dashboard တစ်ခုဟာ အရင်းအမြစ် အများကြီးက data ကို စုပြနိုင်ပေမဲ့၊ user တစ်ယောက်ချင်း မြင်ခွင့်ရှိတဲ့ chart နဲ့ data ကိုတော့ သူ့တာဝန်အလိုက် ကန့်သတ်ခွင့်ပြုပေးရပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 492 · Figure 12-3 · Dashboard
         url: urn:isbn:9781312665989
@@ -114,7 +114,7 @@ scenes:
         y: 0.21
   - id: reading-4-1
     chapter: PDF 492 · Scorecards
-    narration: Scorecard လည်း အခြေအနေကို မြန်မြန်မြင်အောင် ပြပေးတယ်။ အဓိက အသုံးက ရည်မှန်းချက် နဲ့ တကယ်ရတဲ့ စွမ်းဆောင်ရည်ကို ယှဉ်တာ၊ ကိန်းဂဏန်း အချင်းချင်း ဆက်နေပုံကို ကြည့်တာပါ။ စာအုပ်မှာ research and development ဘက်က စွမ်းဆောင်ရည်က အရောင်းရလဒ်အပေါ် ဘယ်လို သက်ရောက်လဲဆိုတာကို ဥပမာပေးထားပါတယ်။ အနီက ပြဿနာ၊ အဝါက သတိထားရမယ့် အခြေအနေ၊ အစိမ်းက target ပြည့်မီတာကို ညွှန်ပြတဲ့ ပုံစံလည်း ရှိပါတယ်။
+    narration: ဒီစာမျက်နှာ အောက်ပိုင်းက scorecard ကိုလည်း ဆက်ကြည့်ရအောင်။ Scorecard က ရည်မှန်းချက်နဲ့ တကယ်ရတဲ့ စွမ်းဆောင်ရည်ကို ယှဉ်ပြပြီး၊ ကိန်းဂဏန်းအချင်းချင်း ဘယ်လိုဆက်နေလဲ မြန်မြန်မြင်အောင် ကူညီပါတယ်။ ဥပမာ research and development စွမ်းဆောင်ရည်က အရောင်းရလဒ်ပေါ် ဘယ်လိုသက်ရောက်လဲ ပြထားတာမျိုးပေါ့။ အနီက ပြဿနာ၊ အဝါက သတိထားရမယ့် အခြေအနေ၊ အစိမ်းက target ပြည့်မီတာကို ညွှန်ပြတဲ့ပုံစံလည်း ရှိပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 492 · Scorecards
         url: urn:isbn:9781312665989
@@ -128,7 +128,7 @@ scenes:
         y: 0.82
   - id: reading-4-2
     chapter: PDF 492 · Scorecards · ဆက်ဖတ်ရန်
-    narration: အရောင်တစ်ခုကို အဓိပ္ပာယ်ဖော်ဖို့ မူလ target နဲ့ တိုင်းတာပုံကို သိထားဖို့ လိုပါတယ်။
+    narration: ဒါပေမဲ့ အဲဒီအရောင်တစ်ခုချင်းစီကို မှန်မှန်ကန်ကန် အဓိပ္ပာယ်ဖော်နိုင်ဖို့ဆိုရင်တော့၊ မူလ target နဲ့ ဘယ်လိုတိုင်းတာထားသလဲဆိုတာကို အရင်သိထားဖို့ လိုပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 492 · Scorecards
         url: urn:isbn:9781312665989

@@ -32,7 +32,7 @@ runtime:
 scenes:
   - id: reading-1-1
     chapter: PDF 509 · Governance roles and procedures
-    narration: Data governance ရဲ့ အလုပ်က အဖွဲ့အစည်းရဲ့ data ကို ဘယ်သူ သတ်မှတ်မလဲ၊ ဘယ်လုပ်ထုံးလုပ်နည်းနဲ့ ထိန်းမလဲ၊ အရည်အသွေးကို ဘယ်လို စစ်မလဲဆိုတာ စနစ်တကျ လုပ်ပေးတာပါ။ စာအုပ်က အကြီးတန်း အုပ်ချုပ်သူတွေရဲ့ လုပ်ပိုင်ခွင့် ရထားတဲ့ ဌာနစုံ committee ကို ဖော်ပြထားပါတယ်။ Committee က လိုက်နာရမယ့် data quality လုပ်ထုံးလုပ်နည်းတွေ သတ်မှတ်ပြီး တကယ် အကောင်အထည်ဖော်မယ့် အစီအစဉ် ရှိရပါတယ်။
+    narration: အခု data governance ဘက်ကို လေ့လာကြည့်ရအောင်။ Data governance က အဖွဲ့အစည်းရဲ့ data ကို ဘယ်သူ သတ်မှတ်မလဲ၊ ဘယ်လုပ်ထုံးလုပ်နည်းနဲ့ ထိန်းမလဲ၊ အရည်အသွေး ဘယ်လို စစ်မလဲဆိုတာ စနစ်တကျ စီမံပေးတာပါ။ ဒီအတွက် အကြီးတန်းအုပ်ချုပ်သူတွေရဲ့ လုပ်ပိုင်ခွင့် ရထားတဲ့ ဌာနစုံ committee ရှိပြီး၊ လိုက်နာရမယ့် data quality လုပ်ထုံးလုပ်နည်းတွေနဲ့ တကယ် အကောင်အထည်ဖော်မယ့် အစီအစဉ်ကို ချထားရပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 509 · Governance roles and procedures
         url: urn:isbn:9781312665989
@@ -45,7 +45,7 @@ scenes:
         zoom: 1
   - id: reading-1-2
     chapter: PDF 509 · Governance roles and procedures · ဆက်ဖတ်ရန်
-    narration: တစ်ကြိမ် data သန့်စင်လိုက်တာက ETL အလုပ်တစ်ခု ဖြစ်နိုင်တယ်။ ဘယ်သူက အမှားကို ဆက်ရှာပြီး ပြင်မလဲဆိုတာ သတ်မှတ်တာက governance အလုပ်ပါ။
+    narration: ဒီနှစ်ခုကို ခွဲမြင်ကြည့်ရင်၊ data ကို တစ်ကြိမ်တစ်ခါ သန့်စင်လိုက်တာက ETL အလုပ်တစ်ခု ဖြစ်နိုင်ပါတယ်။ ဒါပေမဲ့ နောက်ပိုင်း အမှားတွေကို ဘယ်သူက ဆက်ရှာပြီး ပြင်သွားမလဲဆိုတာ သတ်မှတ်ပေးတာကတော့ governance အလုပ်ပါပဲ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 509 · Governance roles and procedures
         url: urn:isbn:9781312665989
@@ -59,7 +59,7 @@ scenes:
         y: 0.67
   - id: reading-2-1
     chapter: PDF 510–511 · Data life cycle and trade-offs
-    narration: Warehouse နဲ့ mart ထဲမှာ သမိုင်း data ထားရလို့ storage လိုအပ်ချက် တက်လာပါတယ်။ သိမ်းထားတဲ့ data ပိုများလာရင် တုံ့ပြန်ချိန်၊ hardware စရိတ်နဲ့ backup ပြန်တင်ရတဲ့အချိန်ကိုလည်း တွက်ရတယ်။ ထိန်းသိမ်းရမယ့် ကာလ သတ်မှတ်ထားတဲ့ data လည်း ရှိနိုင်ပါတယ်။ Committee က data စပေါ်လာတာ၊ ပထမဆုံး သိမ်းတာ၊ archive လုပ်တာနဲ့ မလိုတော့ချိန် ဖျက်တာအထိ တစ်လျှောက်လုံး ဘယ်လို စီမံမလဲ သတ်မှတ်ပေးပါတယ်။
+    narration: Warehouse နဲ့ mart ထဲမှာ သမိုင်း data တွေ ထားရလို့ storage လိုအပ်ချက် တက်လာပါတယ်။ Data ပိုများလာရင် တုံ့ပြန်ချိန်၊ hardware စရိတ်နဲ့ backup ပြန်တင်ရတဲ့အချိန်ကိုပါ တွက်ရသလို၊ ထိန်းသိမ်းကာလ သတ်မှတ်ထားတဲ့ data လည်း ရှိနိုင်တယ်လေ။ ဒါကြောင့် committee က data စပေါ်လာတာ၊ ပထမဆုံး သိမ်းတာ၊ archive လုပ်တာနဲ့ မလိုတော့ချိန် ဖျက်တာအထိ တစ်လျှောက်လုံး ဘယ်လိုစီမံမလဲ သတ်မှတ်ပေးပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 510–511 · Data life cycle and trade-offs
         url: urn:isbn:9781312665989
@@ -72,7 +72,7 @@ scenes:
         zoom: 1
   - id: reading-2-2
     chapter: PDF 510–511 · Data life cycle and trade-offs · ဆက်ဖတ်ရန်
-    narration: အချက်အလက် ပြည့်စုံ၊ မှန်ကန်၊ အချိန်မီ သုံးလို့ရမှ report၊ model နဲ့ scorecard တို့က ဆုံးဖြတ်ချက်ကို အထောက်အကူပေးနိုင်ပါတယ်။
+    narration: အဲဒီလို စီမံထားလို့ အချက်အလက်တွေ ပြည့်စုံ၊ မှန်ကန်ပြီး အချိန်မီ သုံးလို့ရမှသာ၊ report၊ model နဲ့ scorecard တွေက ဆုံးဖြတ်ချက်အတွက် တကယ် အထောက်အကူ ပေးနိုင်မှာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 510–511 · Data life cycle and trade-offs
         url: urn:isbn:9781312665989
@@ -85,7 +85,7 @@ scenes:
         zoom: 1
   - id: reading-3-1
     chapter: PDF 512–513 · Review · From data to analysis
-    narration: Quick Review မှာ warehouse နဲ့ mart ဘယ်ဟာက အဖွဲ့အစည်းအနှံ့ ပိုကျယ်ပြန့်သလဲဆိုတာ အရင် ခွဲပါ။ Warehouse က ဌာနပေါင်းစုံက data စုထားပြီး mart က သတ်မှတ်ထားတဲ့ အသုံးပြုသူအဖွဲ့ကို ဦးတည်ပါတယ်။ Raw data က analytics ရဲ့ အခြေခံဖြစ်ပြီး data visualization က တန်ဖိုးတွေကို မြန်မြန်ဖတ်ပြီး ဆက်စပ်ပုံ မြင်အောင် ကူညီပါတယ်။
+    narration: အခု Quick Review ဘက်ကို ပြန်နွှေးကြည့်ရအောင်။ ပထမဆုံး warehouse နဲ့ mart ဘယ်ဟာက အဖွဲ့အစည်းအနှံ့ ပိုကျယ်ပြန့်သလဲ ခွဲကြည့်မယ်နော်။ Warehouse က ဌာနပေါင်းစုံက data တွေ စုထားတာဖြစ်ပြီး၊ mart ကတော့ သတ်မှတ်ထားတဲ့ အသုံးပြုသူအဖွဲ့ကို ဦးတည်ပါတယ်။ ပြီးတော့ raw data ဟာ analytics ရဲ့ အခြေခံဖြစ်သလို၊ data visualization ကတော့ တန်ဖိုးတွေကို မြန်မြန်ဖတ်ပြီး ဆက်စပ်ပုံ မြင်အောင် ကူညီပေးတာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 512–513 · Review · From data to analysis
         url: urn:isbn:9781312665989
@@ -98,7 +98,7 @@ scenes:
         zoom: 1
   - id: reading-3-2
     chapter: PDF 512–513 · Review · From data to analysis · ဆက်ဖတ်ရန်
-    narration: မတွေ့ရသေးတဲ့ pattern တွေကို ရှာတာက data mining၊ မဖြစ်သေးတဲ့ရလဒ်ကို ဖြစ်နိုင်ခြေနဲ့ ခန့်မှန်းတာက predictive analytics ပါ။ လေ့လာခဲ့တဲ့ SAS dashboard နဲ့ CRM ခန့်မှန်းချက်တို့ထဲမှာ တစ်ခုစီက ဘယ်မေးခွန်းကို ဖြေပေးနိုင်လဲ ပြန်ပြောကြည့်ပါ။
+    narration: ဆက်ပြီး ပြန်တွဲကြည့်ရင်၊ မတွေ့ရသေးတဲ့ pattern တွေ ရှာတာက data mining ဖြစ်ပြီး၊ မဖြစ်သေးတဲ့ ရလဒ်ကို ဖြစ်နိုင်ခြေနဲ့ ခန့်မှန်းတာက predictive analytics ပါ။ ဒီအခန်းထဲမှာ လေ့လာခဲ့တဲ့ SAS dashboard နဲ့ CRM ခန့်မှန်းချက်တို့ထဲက တစ်ခုစီဟာ ဘယ်မေးခွန်းကို ဖြေပေးနိုင်သလဲ၊ ကိုယ့်ဘာသာ ပြန်ပြောကြည့်ရအောင်နော်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 512–513 · Review · From data to analysis
         url: urn:isbn:9781312665989
@@ -111,7 +111,7 @@ scenes:
         zoom: 1
   - id: reading-4-1
     chapter: PDF 514 · Chapter 12 review
-    narration: Questions to Consider နဲ့ ပိတ်ကြည့်ရအောင်။ Figure ဆယ့်နှစ် ငါး က warehouse လက္ခဏာ လေးမျိုးကို ပြန်ယူပြီး ERP transaction database နဲ့ warehouse ကို ကွာစေတဲ့ အချက်တစ်ခု ရှင်းပါ။ Figure ဆယ့်နှစ် လေး နဲ့ ပမာဏ၊ ဝင်နှုန်း၊ အမျိုးအစား၊ ဝင်နှုန်း အတက်အကျနဲ့ ပေါင်းရခက်တဲ့ အချက်တွေကို ခွဲပါ။
+    narration: နောက်ဆုံးအနေနဲ့ Questions to Consider လေးတွေနဲ့ အခန်းကို ပိတ်ကြည့်ရအောင်။ အရင်ဆုံး Figure 12-5 ထဲက warehouse လက္ခဏာ လေးမျိုးကို ပြန်ယူပြီး၊ ERP transaction database နဲ့ warehouse ကို ကွာခြားစေတဲ့ အချက်တစ်ခုကို ရှင်းကြည့်ပါ။ ပြီးရင် Figure 12-4 နဲ့ ပမာဏ၊ ဝင်နှုန်း၊ အမျိုးအစား၊ ဝင်နှုန်း အတက်အကျနဲ့ ပေါင်းရခက်တဲ့ အချက်တွေကို ပြန်ခွဲကြည့်ရအောင်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 514 · Chapter 12 review
         url: urn:isbn:9781312665989
@@ -124,7 +124,7 @@ scenes:
         zoom: 1
   - id: reading-4-2
     chapter: PDF 514 · Chapter 12 review · ဆက်ဖတ်ရန်
-    narration: ပြီးရင် Figure ဆယ့်နှစ် တစ်ဆယ် ရဲ့ CRM training days၊ order-to-cash cycle time၊ customer return rate နဲ့ ဝင်ငွေပြောင်းလဲမှုကို scorecard ရဲ့ သက်ဆိုင်ရာ အလွှာမှာ ပြန်ထားပါ။ အဲဒီထဲမှာ အရင်ဖြစ်ပြီးသား ဘဏ္ဍာရေးရလဒ်ကို ပြတဲ့ အတိုင်းအတာနဲ့ နောက်ရလဒ်ကို ကြိုကြည့်ဖို့ သုံးနိုင်တဲ့ အတိုင်းအတာတို့ကို ကိုယ့်စကားနဲ့ ခွဲရှင်းပါ။
+    narration: အဲဒီကနေ ဆက်ပြီး Figure 12-10 ထဲက CRM training days၊ order-to-cash cycle time၊ customer return rate နဲ့ ဝင်ငွေပြောင်းလဲမှုတို့ကို scorecard ရဲ့ သက်ဆိုင်ရာ အလွှာတွေမှာ ပြန်နေရာချကြည့်ပါ။ အဲဒီထဲက ဘယ်ဟာက အရင်ဖြစ်ပြီးသား ဘဏ္ဍာရေးရလဒ်ကို ပြတဲ့ အတိုင်းအတာလဲ၊ ဘယ်ဟာက နောက်ရလဒ်ကို ကြိုကြည့်ဖို့ သုံးနိုင်တဲ့ အတိုင်းအတာလဲဆိုတာ ကိုယ့်စကားနဲ့ ခွဲရှင်းကြည့်ရအောင်နော်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 514 · Chapter 12 review
         url: urn:isbn:9781312665989

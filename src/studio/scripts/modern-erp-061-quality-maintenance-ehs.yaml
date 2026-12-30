@@ -32,7 +32,7 @@ runtime:
 scenes:
   - id: reading-1-1
     chapter: PDF 380–381 · Quality assurance and inspection lot
-    narration: ဝယ်လာတဲ့ပစ္စည်း၊ ကိုယ်ထုတ်ထားတာနဲ့ ရောင်းမယ့်ပစ္စည်းမှာ သတ်မှတ်ချက် ပြည့်ဖို့ QA module က ပံ့ပိုးတယ်။ ဘာပစ္စည်းကို ဘယ်အချိန်စစ်မလဲ အရင် သတ်မှတ်တယ်။ Sampling plan အလိုက် တစ်ကြိမ်ရောက်ပစ္စည်း တစ်ခုလုံး ဒါမှမဟုတ် တစ်ပိုင်းကို inspection lot အဖြစ် ထုတ်တယ်။ ကိုယ်ထုတ်တဲ့ပစ္စည်းကို နမူနာယူရင် ကုန်ကြမ်း၊ လူနဲ့ နည်းလမ်းအားဖြင့် တူညီတဲ့ ထုတ်လုပ်မှုထဲက ဖြစ်ဖို့လိုတယ်။
+    narration: အရည်အသွေးစစ်တဲ့ QA module ကို ကြည့်ရအောင်။ ဝယ်လာတဲ့ပစ္စည်း၊ ကိုယ်ထုတ်ထားတာနဲ့ ရောင်းမယ့်ပစ္စည်းတွေ သတ်မှတ်ချက်ပြည့်ဖို့ QA module က ပံ့ပိုးပေးပါတယ်။ ဘာပစ္စည်း ဘယ်အချိန်စစ်မလဲ အရင်သတ်မှတ်ပြီး၊ sampling plan အလိုက် တစ်ကြိမ်ရောက်ပစ္စည်း တစ်ခုလုံး ဒါမှမဟုတ် တစ်ပိုင်းကို inspection lot အဖြစ် ထုတ်တာပါ။ ကိုယ်ထုတ်တဲ့ပစ္စည်း နမူနာယူရင် ကုန်ကြမ်း၊ လူနဲ့ နည်းလမ်း တူညီတဲ့ ထုတ်လုပ်မှုထဲက ဖြစ်ဖို့ လိုပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 380–381 · Quality assurance and inspection lot
         url: urn:isbn:9781312665989
@@ -46,7 +46,7 @@ scenes:
         y: 0.9
   - id: reading-1-2
     chapter: PDF 380–381 · Quality assurance and inspection lot · ဆက်ဖတ်ရန်
-    narration: စစ်နေချိန်မှာ restricted stock ဖြစ်လို့ စာရင်းတန်ဖိုးရှိပေမဲ့ သုံးလို့၊ ရောင်းလို့ မရသေးဘူး။
+    narration: တစ်ခုသတိထားရမှာက စစ်ဆေးနေတုန်းမှာတော့ restricted stock ဖြစ်နေတာကြောင့် စာရင်းတန်ဖိုး ရှိပေမဲ့ သုံးလို့၊ ရောင်းလို့ မရသေးပါဘူး။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 380–381 · Quality assurance and inspection lot
         url: urn:isbn:9781312665989
@@ -60,7 +60,7 @@ scenes:
         y: 0.9
   - id: reading-2-1
     chapter: PDF 382–383 · Figure 9-7 · Accept or block inventory
-    narration: Figure 9-7 မှာ test result ကို မှတ်ပြီး စံနှုန်းနဲ့ လက်ခံနိုင်တဲ့ ကွာဟချက်အတွင်းရှိမရှိ ကြည့်တယ်။ လက်ခံရင် unrestricted stock ဆီ ရွှေ့ပြီး ထုတ်လုပ်တာ၊ ရောင်းတာ သို့မဟုတ် supplier ဆီက လက်ခံတာမှာ သုံးနိုင်တယ်။ ပယ်ရင် blocked stock ဖြစ်ပြီး စာအုပ်ရဲ့ လုပ်ငန်းစဉ်အရ အသုံးမပြုသလို balance sheet ပေါ် တန်ဖိုးမထားဘူး။ ပယ်တဲ့ပစ္စည်းကို ပြန်ပို့လို့ရလား၊ ပြန်ပြင်လို့ရလား ကြည့်တယ်။
+    narration: Figure 9-7 ကို ကြည့်ရအောင်။ Test result ကို မှတ်ပြီး စံနှုန်းနဲ့ လက်ခံနိုင်တဲ့ ကွာဟချက်အတွင်း ရှိမရှိ စစ်ပါတယ်။ လက်ခံရင် unrestricted stock ဆီ ရွှေ့ပြီး ထုတ်လုပ်တာ၊ ရောင်းတာ ဒါမှမဟုတ် supplier ဆီက လက်ခံတာမှာ သုံးနိုင်တာပါ။ ပယ်လိုက်ရင်တော့ blocked stock ဖြစ်သွားပြီး ဒီလုပ်ငန်းစဉ်အရ အသုံးမပြုသလို balance sheet ပေါ်မှာလည်း တန်ဖိုးမထားပါဘူး။ ပြီးရင် ပယ်တဲ့ပစ္စည်းကို ပြန်ပို့လို့ရမလား၊ ပြန်ပြင်လို့ရမလား စစ်ကြည့်တာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 382–383 · Figure 9-7 · Accept or block inventory
         url: urn:isbn:9781312665989
@@ -73,7 +73,7 @@ scenes:
         zoom: 1
   - id: reading-2-2
     chapter: PDF 382–383 · Figure 9-7 · Accept or block inventory · ဆက်ဖတ်ရန်
-    narration: နှစ်ခုလုံး မရရင် inventory write-off လုပ်နိုင်တယ်။ ချို့ယွင်းမှုကို စောစောတွေ့ရင် rework၊ scrap နဲ့ ဖောက်သည်ထံက ပြန်သိမ်းရတဲ့ စရိတ်ကို လျှော့နိုင်တယ်။
+    narration: တကယ်လို့ နှစ်ခုလုံး မရရင်တော့ inventory write-off လုပ်နိုင်ပါတယ်။ ချို့ယွင်းမှုကို စောစောတွေ့ရင် rework၊ scrap နဲ့ ဖောက်သည်ဆီက ပြန်သိမ်းရတဲ့ စရိတ်တွေကို လျှော့နိုင်တာလေ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 382–383 · Figure 9-7 · Accept or block inventory
         url: urn:isbn:9781312665989
@@ -86,7 +86,7 @@ scenes:
         zoom: 1
   - id: reading-3-1
     chapter: PDF 384–385 · Figure 9-8 · Plant maintenance work order
-    narration: စက်မပျက်မီ ကြိုစီစဉ်တဲ့ maintenance schedule ထည့်ထားရင် လုပ်ရမယ့်အချိန် စနစ်က အသိပေးတယ်။ Figure 9-8 မှာ maintenance work order ဖွင့်ပြီး spare part လိုရင် requisition တင်တယ်။ Purchasing က PO ပို့၊ receiving က အစိတ်အပိုင်း လက်ခံပြီး work order ဆီ ထုတ်ပေးတယ်။ Manager က အလုပ်အစီအစဉ်ကို အတည်ပြု၊ အချိန်ချိန်ပြီး release လုပ်တယ်။ ပြင်ပြီးသွားရင် စရိတ်ကို သက်ဆိုင်ရာ cost center ကို တင်တယ်။
+    narration: စက်မပျက်ခင် ကြိုစီစဉ်တဲ့ maintenance schedule ထည့်ထားရင် လုပ်ရမယ့်အချိန် စနစ်က အသိပေးပါတယ်။ Figure 9-8 မှာ maintenance work order ဖွင့်ပြီး spare part လိုရင် requisition တင်တာ တွေ့ရပါမယ်။ Purchasing က PO ပို့၊ receiving က အစိတ်အပိုင်း လက်ခံပြီး work order ဆီ ထုတ်ပေးတယ်။ Manager က အလုပ်အစီအစဉ်ကို အတည်ပြု၊ အချိန်ချိန်ပြီး release လုပ်ပြီး၊ ပြင်ပြီးသွားရင် စရိတ်ကို သက်ဆိုင်ရာ cost center ဆီ တင်တာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 384–385 · Figure 9-8 · Plant maintenance work order
         url: urn:isbn:9781312665989
@@ -100,7 +100,7 @@ scenes:
         y: 0.48
   - id: reading-3-2
     chapter: PDF 384–385 · Figure 9-8 · Plant maintenance work order · ဆက်ဖတ်ရန်
-    narration: Asset Management က စက်နံပါတ်နဲ့ နေရာကို ပေးပြီး Plant Maintenance က အဲဒီစက် လည်နိုင်အောင် အလုပ်နဲ့ အစိတ်အပိုင်းကို စီပေးတာပါ။
+    narration: ဒီနေရာမှာ တွဲမြင်ထားရမှာက Asset Management က စက်နံပါတ်နဲ့ နေရာကို ပေးပြီး၊ Plant Maintenance ကတော့ အဲဒီစက် ဆက်လည်နိုင်အောင် အလုပ်နဲ့ အစိတ်အပိုင်းတွေကို စီမံပေးတာ ဖြစ်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 384–385 · Figure 9-8 · Plant maintenance work order
         url: urn:isbn:9781312665989
@@ -114,7 +114,7 @@ scenes:
         y: 0.48
   - id: reading-4-1
     chapter: PDF 386–387 · Uptime and EHS reporting
-    narration: Plant Maintenance ရဲ့ ရည်ရွယ်ချက်တွေက ပစ္စည်းသက်တမ်း ပိုရှည်ဖို့၊ ပျက်နားချိန် နည်းဖို့နဲ့ ထုတ်လုပ်ရေးဘက်နဲ့ ပြုပြင်ရေးဘက် အလုပ်ညှိလို့ရဖို့ ဖြစ်တယ်။ စက်အသုံးချမှုကို တိုင်းပြီး လုပ်အား၊ ပြင်ဆင်စရိတ်နဲ့ ထုတ်လုပ်မှုစရိတ် ထိန်းနိုင်တယ်။ EHS ဘက်မှာ ပတ်ဝန်းကျင်၊ ဝန်ထမ်းကျန်းမာရေးနဲ့ ထုတ်ကုန်လုံခြုံရေးဆိုင်ရာ ဒေတာကို စုတယ်။
+    narration: Plant Maintenance ရဲ့ အဓိက ရည်ရွယ်ချက်တွေက ပစ္စည်းသက်တမ်း ပိုရှည်ဖို့၊ ပျက်နားချိန် နည်းဖို့နဲ့ ထုတ်လုပ်ရေးဘက်နဲ့ ပြုပြင်ရေးဘက် အလုပ်ညှိလို့ရဖို့ ဖြစ်ပါတယ်။ စက်အသုံးချမှုကို တိုင်းတာပြီး လုပ်အား၊ ပြင်ဆင်စရိတ်နဲ့ ထုတ်လုပ်မှုစရိတ်တွေကို ထိန်းနိုင်တာပေါ့။ နောက်တစ်ပိုင်းဖြစ်တဲ့ EHS ဘက်မှာတော့ ပတ်ဝန်းကျင်၊ ဝန်ထမ်းကျန်းမာရေးနဲ့ ထုတ်ကုန်လုံခြုံရေးဆိုင်ရာ data တွေကို စုဆောင်းပေးပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 386–387 · Uptime and EHS reporting
         url: urn:isbn:9781312665989
@@ -127,7 +127,7 @@ scenes:
         zoom: 1
   - id: reading-4-2
     chapter: PDF 386–387 · Uptime and EHS reporting · ဆက်ဖတ်ရန်
-    narration: စာအုပ်က အလုပ်ခွင်နဲ့ supplier ဆီမှာပါ မတော်တဆမှုနဲ့ စည်းမျဉ်းမကိုက်မှုကြောင့် အန္တရာယ်ရှိနိုင်ကြောင်း ရှင်းထားတယ်။ တိုင်းတာချက်တွေ ဒေသနဲ့ ဌာနအနှံ့ ပြန့်နေလို့ SCM၊ Manufacturing နဲ့ HCM ထဲက ဒေတာကို အတူဆွဲယူတာ အသုံးဝင်တယ်။
+    narration: ဘာကြောင့်လဲဆိုတော့ အလုပ်ခွင်မှာတင်မက supplier ဆီမှာပါ မတော်တဆမှုနဲ့ စည်းမျဉ်းမကိုက်မှုကြောင့် အန္တရာယ်ရှိနိုင်လို့ပါ။ ဒီတိုင်းတာချက်တွေက ဒေသနဲ့ ဌာနအနှံ့ ပြန့်နေတာကြောင့် SCM၊ Manufacturing နဲ့ HCM ထဲက data တွေကို အတူဆွဲယူသုံးနိုင်တာ တကယ် အသုံးဝင်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 386–387 · Uptime and EHS reporting
         url: urn:isbn:9781312665989
@@ -140,7 +140,7 @@ scenes:
         zoom: 1
   - id: reading-5-1
     chapter: PDF 388 · Figure 9-9 · CSR activities
-    narration: Figure 9-9 က ပတ်ဝန်းကျင်အပိုင်းမှာ ထုတ်လွှတ်မှု၊ စွမ်းအင်၊ သုံးရေနဲ့ စွန့်ရေသန့်စင်တာကို ပြတယ်။ ထုတ်ကုန်ဘက်မှာ အန္တရာယ်ကို ထုတ်ဖော်ပြောတာနဲ့ ပတ်ဝန်းကျင်ထိခိုက်မှု နည်းတဲ့ ပစ္စည်းထုတ်တာ ပါတယ်။ အလုပ်ခွင်ဘက်မှာ အန္တရာယ်ရှိပစ္စည်း ကိုင်တွယ်ပုံ သင်ကြားတာ၊ မတော်တဆမှုနဲ့ ဆုံးရှုံးရက် နည်းအောင်လုပ်တာ ရှိတယ်။ ဒီအုပ်စုသုံးခုက CSR report အတွက် တစ်မျိုးစီ အချက်အလက်လိုတယ်။
+    narration: နောက်ဆုံး Figure 9-9 ကို ကြည့်ရအောင်။ ပတ်ဝန်းကျင်အပိုင်းမှာ ထုတ်လွှတ်မှု၊ စွမ်းအင်၊ သုံးရေနဲ့ စွန့်ရေသန့်စင်တာတွေကို တွေ့ရပါမယ်။ ထုတ်ကုန်ဘက်မှာ အန္တရာယ်ကို ထုတ်ဖော်ပြောတာနဲ့ ပတ်ဝန်းကျင်ထိခိုက်မှု နည်းတဲ့ ပစ္စည်းထုတ်တာ ပါပါတယ်။ အလုပ်ခွင်ဘက်မှာတော့ အန္တရာယ်ရှိပစ္စည်း ကိုင်တွယ်ပုံ သင်ကြားတာ၊ မတော်တဆမှုနဲ့ ဆုံးရှုံးရက် နည်းအောင်လုပ်တာတွေ ရှိတာပါ။ ဒီအုပ်စုသုံးခုက CSR report အတွက် တစ်မျိုးစီ အချက်အလက် လိုအပ်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 388 · Figure 9-9 · CSR activities
         url: urn:isbn:9781312665989
@@ -154,7 +154,7 @@ scenes:
         y: 0.15
   - id: reading-5-2
     chapter: PDF 388 · Figure 9-9 · CSR activities · ဆက်ဖတ်ရန်
-    narration: စက်ပျက်ချိန်ကို လျှော့တဲ့ Plant Maintenance ရလဒ်နဲ့ အလုပ်ခွင်၊ ထုတ်ကုန်၊ ပတ်ဝန်းကျင်အချက်အလက်ကို စုတဲ့ EHS ရလဒ်ကို ခွဲကြည့်ပါ။
+    narration: ကဲ၊ စက်ပျက်ချိန်ကို လျှော့ပေးတဲ့ Plant Maintenance ရလဒ်နဲ့၊ အလုပ်ခွင်၊ ထုတ်ကုန်၊ ပတ်ဝန်းကျင် အချက်အလက်တွေကို စုပေးတဲ့ EHS ရလဒ် ဘယ်လိုကွာသလဲ ပြန်ခွဲကြည့်ရအောင်နော်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 388 · Figure 9-9 · CSR activities
         url: urn:isbn:9781312665989

@@ -32,7 +32,7 @@ runtime:
 scenes:
   - id: reading-1-1
     chapter: PDF 128–129 · Customers, employees, IT and sponsors
-    narration: Customer က ဘာလိုချင်သလဲ အဖွဲ့ထဲကနေ ခန့်မှန်းရုံနဲ့ မလုံလောက်လို့ အပြောင်းအလဲလုပ်ရာမှာ သူတို့ဆီက အမြင် တိုက်ရိုက်ယူရတယ်။ ဝန်ထမ်းတွေမှာ အချိန်လွတ်သွားရင် အဲဒီအချိန်ကို ပိုတန်ဖိုးရှိတဲ့ အလုပ်ဆီ လွှဲပေးနိုင်ဖို့ စဉ်းစားရမယ်။ IT staff က go-live နောက်ပိုင်း system ကို တာဝန်ယူရမှာ ဖြစ်သလို ဘယ်နည်းပညာက process ကို အထောက်အကူ ပေးမလဲဆိုတာ အစကတည်းက ဆွေးနွေးနိုင်တယ်။
+    narration: Customer ဘာလိုချင်သလဲ အဖွဲ့ထဲကနေ ခန့်မှန်းရုံနဲ့ မလုံလောက်လို့၊ အပြောင်းအလဲလုပ်တဲ့အခါ သူတို့ဆီက အမြင်ကို တိုက်ရိုက်ယူရပါတယ်။ ဝန်ထမ်းတွေ အချိန်လွတ်သွားရင်လည်း အဲဒီအချိန်ကို ပိုတန်ဖိုးရှိတဲ့ အလုပ်ဆီ လွှဲပေးနိုင်ဖို့ စဉ်းစားရမှာပါ။ IT staff က go-live နောက်ပိုင်း system ကို တာဝန်ယူရမှာ ဖြစ်သလို၊ ဘယ်နည်းပညာက process ကို အထောက်အကူ ပေးမလဲ အစကတည်းက ဆွေးနွေးနိုင်တာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 128–129 · Customers, employees, IT and sponsors
         url: urn:isbn:9781312665989
@@ -45,7 +45,7 @@ scenes:
         zoom: 1
   - id: reading-1-2
     chapter: PDF 128–129 · Customers, employees, IT and sponsors · ဆက်ဖတ်ရန်
-    narration: Executive sponsor က project ရဲ့ အရေးပါတာကို အဖွဲ့ထဲ ပြသပြီး သဘောထားပဋိပက္ခတွေ ရှင်းဖို့ ကူညီရတယ်။
+    narration: နောက်တစ်မျက်နှာမှာတော့ executive sponsor ရဲ့ အခန်းကဏ္ဍ ပါလာပါတယ်။ Sponsor က project ရဲ့ အရေးပါမှုကို အဖွဲ့ထဲ ပြသပေးပြီး၊ သဘောထားပဋိပက္ခတွေ ရှင်းလင်းဖို့ ကူညီပေးရတာ ဖြစ်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 128–129 · Customers, employees, IT and sponsors
         url: urn:isbn:9781312665989
@@ -58,7 +58,7 @@ scenes:
         zoom: 1
   - id: reading-2-1
     chapter: PDF 130 · Partners, suppliers and other stakeholders
-    narration: ကိုယ့် process ပြောင်းလဲမှုက partner နဲ့ supplier ကိုပါ လုပ်နည်း ပြောင်းစေနိုင်တယ်။ ဘာပြောင်းမလဲ ကြိုပြောပြီး သူတို့အလုပ်မှာ ပိတ်မယ့်နေရာကို ဆွေးနွေးရတယ်။ Supplier ဆီ demand အချက်အလက် ပိုတိကျစွာ ပေးနိုင်ရင် ခန့်မှန်းတွက်ချက်မှု ပိုကောင်းလာနိုင်တယ်။ Investor၊ creditor နဲ့ regulator တို့အတွက်တော့ စာအုပ်က internal control၊ data privacy နဲ့ မှတ်တမ်းမှန်ကန်မှုကို ပြန်ချိတ်ထားတယ်။
+    narration: ကိုယ့် process ပြောင်းလဲမှုက partner နဲ့ supplier ကိုပါ လုပ်နည်း ပြောင်းစေနိုင်ပါတယ်။ ဘာပြောင်းမလဲ ကြိုပြောပြီး သူတို့အလုပ်မှာ ပိတ်မယ့်နေရာကို ဆွေးနွေးရမှာပါ။ Supplier ဆီ demand အချက်အလက် ပိုတိတိကျကျ ပေးနိုင်ရင် ခန့်မှန်းတွက်ချက်မှု ပိုကောင်းလာနိုင်တာပေါ့။ Investor၊ creditor နဲ့ regulator တွေအတွက်တော့ internal control၊ data privacy နဲ့ မှတ်တမ်းမှန်ကန်မှုကို ပြန်ချိတ်ထားတာ တွေ့ရပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 130 · Partners, suppliers and other stakeholders
         url: urn:isbn:9781312665989
@@ -71,7 +71,7 @@ scenes:
         zoom: 1
   - id: reading-2-2
     chapter: PDF 130 · Partners, suppliers and other stakeholders · ဆက်ဖတ်ရန်
-    narration: အပြောင်းအလဲက customer အကျိုးတစ်ခုတည်းထက် ပိုကျယ်တဲ့ သက်ရောက်မှု ရှိတာကို ဒီစာမျက်နှာပေါ်က စာရင်းနဲ့ ပြန်စစ်ပါ။
+    narration: ဒါကြောင့် အပြောင်းအလဲတစ်ခုက customer အကျိုးတစ်ခုတည်းထက် ပိုကျယ်တဲ့ သက်ရောက်မှု ရှိတယ်ဆိုတာကို ဒီစာမျက်နှာပေါ်က စာရင်းလေးနဲ့ ပြန်စစ်ကြည့်ရအောင်နော်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 130 · Partners, suppliers and other stakeholders
         url: urn:isbn:9781312665989
@@ -85,7 +85,7 @@ scenes:
         y: 0.67
   - id: reading-3-1
     chapter: PDF 131–134 · Summary, Quick Review and Questions to Consider
-    narration: Gradual change လို့ တွေ့ရင် BPI နဲ့ ဘယ်လိုကိုက်လဲ ပြောပါ။ Clean slate မှာ system ကို ဘယ်အချိန် ရွေးသလဲ၊ technology-enabled နည်းမှာ configuration ကို ဘယ်အချိန် စမ်းသလဲ Figure 3-3 နဲ့ ထောက်ပြပါ။ As-is ကို လက်ရှိအလုပ်ပုံအဖြစ်၊ to-be ကို ပြုပြင်ချင်တဲ့ အလုပ်ပုံအဖြစ် ခွဲပြီး self-service က တာဝန်ကို ဘယ်သူ့ဆီ လွှဲပေးလဲ ပြန်ဖြေပါ။
+    narration: အခု အနှစ်ချုပ်နဲ့ မေးခွန်းလေးတွေ ပြန်နွှေးကြည့်ရအောင်။ Gradual change လို့ တွေ့ရင် BPI နဲ့ ဘယ်လိုကိုက်လဲ ပြောကြည့်ပါနော်။ Clean slate မှာ system ကို ဘယ်အချိန် ရွေးသလဲ၊ technology-enabled နည်းမှာ configuration ကို ဘယ်အချိန် စမ်းသလဲ Figure 3-3 နဲ့ ထောက်ပြကြည့်မယ်။ As-is ကို လက်ရှိအလုပ်ပုံ၊ to-be ကို ပြုပြင်ချင်တဲ့ အလုပ်ပုံအဖြစ် ခွဲပြီး self-service က တာဝန်ကို ဘယ်သူ့ဆီ လွှဲပေးလဲ ပြန်ဖြေကြည့်ပါဦး။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 131–134 · Summary, Quick Review and Questions to Consider
         url: urn:isbn:9781312665989
@@ -98,7 +98,7 @@ scenes:
         zoom: 1
   - id: reading-3-2
     chapter: PDF 131–134 · Summary, Quick Review and Questions to Consider · ဆက်ဖတ်ရန်
-    narration: နောက်ဆုံး မေးခွန်းတွေအတွက် Figure 3-1 ထဲက process ပြဿနာတွေကို ယူပြီး Figure 3-5 ရဲ့ တိုင်းတာမှု၊ pilot နဲ့ ပြန်စစ်မှု အဆင့်တွေနဲ့ ဆက်စပ်ပြောကြည့်ပါ။
+    narration: နောက်ဆုံး မေးခွန်းတွေအတွက်ကတော့ Figure 3-1 ထဲက process ပြဿနာတွေကို ယူပြီး၊ Figure 3-5 ရဲ့ တိုင်းတာမှု၊ pilot နဲ့ ပြန်စစ်မှု အဆင့်တွေနဲ့ ဆက်စပ်ပြီး ပြောကြည့်ကြရအောင်နော်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 131–134 · Summary, Quick Review and Questions to Consider
         url: urn:isbn:9781312665989

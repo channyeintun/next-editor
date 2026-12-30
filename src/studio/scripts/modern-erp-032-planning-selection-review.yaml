@@ -32,7 +32,7 @@ runtime:
 scenes:
   - id: reading-1-1
     chapter: PDF 207–209 · Summary and Quick Review
-    narration: ဒီအခန်းက အစီအစဉ်နဲ့ package ရွေးချယ်မှုကို အလုပ်နှစ်ခုအဖြစ် ခွဲစဉ်းစားစေပါတယ်။ စတင်ခွင့်၊ scope နဲ့ business case သဘောတူပြီးမှ ဝယ်မယ့်စနစ်ကို စစ်တယ်။ အခု project manager က ဘယ်သူ့ကို report တင်လဲ၊ project team မှာ ဘယ်သူတွေပါသင့်လဲ ကိုယ်တိုင်ဖြေကြည့်ပါ။ Program manager က ERP project အများအပြားကို အပေါ်က ကြီးကြပ်ပြီး project team မှာ process owner၊ end user၊ manager နဲ့ IT staff တွေ လုပ်ငန်းအနှံ့က ပါရပါတယ်။
+    narration: အခု အခန်းငါးကို ပြန်နွှေးကြည့်ရအောင်။ ဒီအခန်းက အစီအစဉ်နဲ့ package ရွေးချယ်မှုကို အလုပ်နှစ်ခု ခွဲထားပြီး၊ စတင်ခွင့်၊ scope နဲ့ business case သဘောတူမှ ဝယ်မယ့်စနစ်ကို စစ်ရတာပါ။ ကဲ project manager က ဘယ်သူ့ဆီ report တင်လဲ၊ project team မှာ ဘယ်သူတွေ ပါသင့်လဲ ဖြေကြည့်ပါဦး။ Program manager က ERP project အများအပြားကို အပေါ်က ကြီးကြပ်ပြီး project team မှာ process owner၊ end user၊ manager နဲ့ IT staff တွေ လုပ်ငန်းအနှံ့က ပါရပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 207–209 · Summary and Quick Review
         url: urn:isbn:9781312665989
@@ -45,7 +45,7 @@ scenes:
         zoom: 1
   - id: reading-1-2
     chapter: PDF 207–209 · Summary and Quick Review · ဆက်ဖတ်ရန်
-    narration: TCO မှာ license အပြင် implementation နဲ့ ဆက်လက်အသုံးစရိတ် ပါတာကြောင့် စာအုပ်က license စရိတ်ကို စုစုပေါင်းရဲ့ အကြီးဆုံးအပိုင်းလို့ မသတ်မှတ်ပါဘူး။
+    narration: နောက်တစ်ချက် မှတ်မိကြမယ်ထင်တယ်နော်။ TCO ထဲမှာ license အပြင် implementation နဲ့ ဆက်လက်အသုံးစရိတ်တွေပါ ပါနေတာကြောင့်၊ license စရိတ်ကို စုစုပေါင်းစရိတ်ရဲ့ အကြီးဆုံးအပိုင်းလို့ မသတ်မှတ်ထားပါဘူး။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 207–209 · Summary and Quick Review
         url: urn:isbn:9781312665989
@@ -58,7 +58,7 @@ scenes:
         zoom: 1
   - id: reading-2-1
     chapter: PDF 209 · Quick Review · Requirements and fit/gap
-    narration: ဘာတွေ လုပ်ပေးနိုင်ရမလဲဆိုတာ အသေးစိတ် ထုတ်တာကို requirements analysis လို့ ခေါ်တယ်။ စာရင်း ရပြီးမှ package တစ်ခုစီနဲ့ တိုက်ကြည့်ပြီး fit နဲ့ gap ကို ဖော်ထုတ်ပါတယ်။ ဘယ်စနစ်က ပိုသင့်တော်လဲ နံပါတ်နဲ့ ယှဉ်ဖို့ Figure 5-6 မှာ weighted score sheet သုံးထားတယ်။ အမှတ်ပေးနည်းနဲ့ gap ဆန်းစစ်နည်းကို တွဲသုံးရင် package တစ်ခု အမှတ်ကောင်းရတဲ့ အကြောင်းရင်းနဲ့ နောက်မှ အလုပ်ထပ်လိုမယ့်နေရာတွေကို သီးသန့် ရှင်းပြနိုင်မယ်။
+    narration: ဆက်ပြီး requirements နဲ့ fit/gap ပြန်ကြည့်ရအောင်။ ဘာတွေ လုပ်ပေးနိုင်ရမလဲ အသေးစိတ်ထုတ်တာကို requirements analysis ခေါ်ပါတယ်။ စာရင်းရမှ package တစ်ခုစီနဲ့ တိုက်ပြီး fit နဲ့ gap ဖော်ထုတ်ရတာပေါ့။ ဘယ်စနစ် ပိုသင့်တော်လဲ နံပါတ်နဲ့ ယှဉ်ဖို့ Figure 5-6 မှာ weighted score sheet သုံးထားတယ်။ အမှတ်ပေးနည်းနဲ့ gap ဆန်းစစ်နည်း တွဲသုံးရင် package တစ်ခု အမှတ်ကောင်းရတဲ့ အကြောင်းရင်းနဲ့ နောက်မှ အလုပ်ထပ်လိုမယ့်နေရာတွေကို သီးသန့် ရှင်းပြနိုင်မှာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 209 · Quick Review · Requirements and fit/gap
         url: urn:isbn:9781312665989
@@ -71,7 +71,7 @@ scenes:
         zoom: 1
   - id: reading-3-1
     chapter: PDF 209–210 · Questions to Consider · Life cycle, rationale and governance
-    narration: Life cycle ကို ကိုယ်တိုင် အစဉ်ပြန်ပြောကြည့်ပါ။ Planning နဲ့ package selection ပြီးမှ implementation ဝင်ပြီး go-live နောက်ပိုင်း operation and maintenance ဆက်ပါတယ်။ Technology၊ competitive၊ strategy နဲ့ business process rationale လေးမျိုးထဲက စာအုပ်ဖော်ပြတဲ့ Y2K နဲ့ လုပ်ငန်းပေါင်းစည်းမှုဟာ ဘယ်အမျိုးအစားထဲ ကျလဲ။ Y2K က technology၊ လုပ်ငန်းပေါင်းစည်းမှုက strategy ပါ။
+    narration: အခု Questions to Consider ဘက်ကို သွားကြည့်ရအောင်။ Life cycle အဆင့်တွေကို ကိုယ်တိုင် အစဉ်လိုက် ပြန်ပြောကြည့်ပါဦး။ Planning နဲ့ package selection ပြီးမှ implementation ဝင်ပြီး go-live နောက်ပိုင်း operation and maintenance ဆက်သွားတာပေါ့။ ဒါဆို technology၊ competitive၊ strategy နဲ့ business process rationale လေးမျိုးထဲက Y2K နဲ့ လုပ်ငန်းပေါင်းစည်းမှုက ဘယ်အမျိုးအစားထဲ ကျသလဲ။ ဟုတ်ပါတယ်၊ Y2K က technology ဖြစ်ပြီး လုပ်ငန်းပေါင်းစည်းမှုက strategy ပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 209–210 · Questions to Consider · Life cycle, rationale and governance
         url: urn:isbn:9781312665989
@@ -84,7 +84,7 @@ scenes:
         zoom: 1
   - id: reading-3-2
     chapter: PDF 209–210 · Questions to Consider · Life cycle, rationale and governance · ဆက်ဖတ်ရန်
-    narration: Steering committee ဆုံးဖြတ်ချက်တွေကို ပြန်ရှာရင် ရွေးချယ်နည်း၊ scope၊ vendor shortlist နဲ့ finalist၊ scope ပြောင်းလဲမှုကို စစ်တာတွေကို တွေ့မယ်။
+    narration: နောက်ပြီး steering committee ရဲ့ ဆုံးဖြတ်ချက်တွေကို ပြန်ရှာကြည့်ရင်၊ ရွေးချယ်နည်း၊ scope၊ vendor shortlist နဲ့ finalist တွေအပြင် scope ပြောင်းလဲမှုကို စစ်ဆေးတာတွေပါ တွေ့ရမှာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 209–210 · Questions to Consider · Life cycle, rationale and governance
         url: urn:isbn:9781312665989
@@ -97,7 +97,7 @@ scenes:
         zoom: 1
   - id: reading-4-1
     chapter: PDF 210 · Questions to Consider · Practice explaining selection
-    narration: ရွေးချယ်မှု အစဉ်ကို requirements analysis ကနေ စပြီး market survey၊ shortlist၊ RFP၊ demo၊ fit/gap၊ reference visit နဲ့ negotiation အထိ ပြန်ဆက်ပါ။ Demo အဆင်ပြေဖို့ script နဲ့ agenda ကြိုပေးတာ၊ လူတူတူ တက်တာ၊ ကုမ္ပဏီ data နဲ့ must-have လမ်းကြောင်းကို ပြတာ၊ မေးဖြေဖို့ အချိန်ထားတာတွေကို Figure 5-5 မှာ ပြန်စစ်လို့ရတယ်။
+    narration: နောက်ဆုံးလေ့ကျင့်ခန်းအနေနဲ့ ရွေးချယ်မှု အဆင့်ဆင့်ကို requirements analysis ကနေ စပြီး market survey၊ shortlist၊ RFP၊ demo၊ fit/gap၊ reference visit နဲ့ negotiation အထိ ပြန်ဆက်ကြည့်ရအောင်။ Demo အဆင်ပြေဖို့ script နဲ့ agenda ကြိုပေးတာ၊ လူတူတူ တက်တာ၊ ကုမ္ပဏီ data နဲ့ must-have လမ်းကြောင်း ပြခိုင်းတာ၊ မေးဖြေဖို့ အချိန်ထားတာတွေကိုတော့ Figure 5-5 မှာ ပြန်စစ်ကြည့်လို့ ရပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 210 · Questions to Consider · Practice explaining selection
         url: urn:isbn:9781312665989
@@ -110,7 +110,7 @@ scenes:
         zoom: 1
   - id: reading-4-2
     chapter: PDF 210 · Questions to Consider · Practice explaining selection · ဆက်ဖတ်ရန်
-    narration: ပြီးရင် Figure 5-6 ကို ဖွင့်ပြီး security နဲ့ implementation cost အတန်းနှစ်ခုရဲ့ weight ဘာကြောင့် ကွာသလဲ ရှင်းကြည့်ပါ။ အဖြေမှာ ကိုယ့်အမှတ်ပေးစံနဲ့ တကယ်စမ်းထားတဲ့ လုပ်ဆောင်ချက် အထောက်အထား နှစ်မျိုးစလုံး ပါရမယ်။
+    narration: အဲဒီနောက် Figure 5-6 ကို ဖွင့်ပြီး security နဲ့ implementation cost အတန်းနှစ်ခုရဲ့ weight ဘာကြောင့် ကွာသလဲ ကိုယ်တိုင် ရှင်းပြကြည့်ပါဦး။ ကိုယ့်အဖြေထဲမှာ အမှတ်ပေးစံနဲ့ တကယ်စမ်းထားတဲ့ လုပ်ဆောင်ချက် အထောက်အထား နှစ်မျိုးစလုံး ပါအောင် ထည့်ပြောနိုင်ရင် အခန်းငါးကို တကယ်ပိုင်နိုင်ပြီပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 210 · Questions to Consider · Practice explaining selection
         url: urn:isbn:9781312665989

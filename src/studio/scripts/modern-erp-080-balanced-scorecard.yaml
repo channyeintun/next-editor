@@ -32,7 +32,7 @@ runtime:
 scenes:
   - id: reading-1-1
     chapter: PDF 504–505 · Figure 12-9 · Four perspectives
-    narration: Balanced scorecard က လုပ်ငန်းဆောင်ရွက်ပုံဟာ မဟာဗျူဟာနဲ့ ကိုက်သလားဆိုတာကို မြင်ကွင်း လေးမျိုးနဲ့ တိုင်းပါတယ်။ Financial ဘက်မှာ အမြတ်၊ ကြီးထွားမှုနဲ့ ရှယ်ယာရှင်တန်ဖိုးကို ကြည့်တယ်။ Customer ဘက်မှာ အချိန်၊ အရည်အသွေး၊ ဝန်ဆောင်မှုနဲ့ စရိတ်အပေါ် ဖောက်သည်တွေ ဘယ်လိုမြင်သလဲ ကြည့်တယ်။
+    narration: အခု balanced scorecard အကြောင်း Figure 12-9 နဲ့ တွဲပြီး လေ့လာကြည့်ရအောင်။ Balanced scorecard က လုပ်ငန်းလည်ပတ်ပုံဟာ မဟာဗျူဟာနဲ့ ကိုက်ညီရဲ့လားဆိုတာကို မြင်ကွင်း လေးမျိုးနဲ့ တိုင်းတာပေးတာပါ။ Financial ဘက်မှာ အမြတ်၊ ကြီးထွားမှုနဲ့ ရှယ်ယာရှင်တန်ဖိုးကို ကြည့်သလို၊ customer ဘက်မှာတော့ အချိန်၊ အရည်အသွေး၊ ဝန်ဆောင်မှုနဲ့ စရိတ်အပေါ် ဖောက်သည်တွေ ဘယ်လိုမြင်သလဲ ကြည့်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 504–505 · Figure 12-9 · Four perspectives
         url: urn:isbn:9781312665989
@@ -45,7 +45,7 @@ scenes:
         zoom: 1
   - id: reading-1-2
     chapter: PDF 504–505 · Figure 12-9 · Four perspectives · ဆက်ဖတ်ရန်
-    narration: Internal process ဘက်မှာ ကိုယ့်အားသာချက် ဖြစ်ရမယ့် လုပ်ငန်းစဉ်တွေ ဘယ်လောက် ကောင်းလဲ ကြည့်ပြီး learning and growth ဘက်မှာ ဆက်လက်တိုးတက်နိုင်ဖို့ ဉာဏ်ပညာနဲ့ ကျွမ်းကျင်မှု တိုးလာသလား ကြည့်ပါတယ်။
+    narration: ကျန်တဲ့ မြင်ကွင်းနှစ်ခုကို ဆက်ကြည့်ရင်တော့၊ internal process ဘက်မှာ ကိုယ့်အားသာချက် ဖြစ်ရမယ့် လုပ်ငန်းစဉ်တွေ ဘယ်လောက်ကောင်းလဲ တိုင်းတာပြီး၊ learning and growth ဘက်မှာ ဆက်လက်တိုးတက်နိုင်ဖို့ ဉာဏ်ပညာနဲ့ ကျွမ်းကျင်မှုတွေ တိုးလာသလား ကြည့်တာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 504–505 · Figure 12-9 · Four perspectives
         url: urn:isbn:9781312665989
@@ -58,7 +58,7 @@ scenes:
         zoom: 1
   - id: reading-2-1
     chapter: PDF 504 · Leading and lagging measures
-    narration: ငွေစာရင်းရလဒ်က ဖြစ်ပြီးသား လုပ်ဆောင်ချက်တွေကို ပြန်ပြတဲ့ lagging indicator ဖြစ်ပါတယ်။ လာမယ့်ကာလအတွက် ရလဒ်ကောင်းမကောင်းကို အစောပိုင်းမှာ သိချင်ရင် အဲဒီရလဒ်ဆီ ဦးတည်စေမယ့် အလုပ်တွေကို leading indicator နဲ့ တိုင်းပါတယ်။ စာအုပ်မှာ လက်ရှိ financial KPI ကောင်းနေချိန်မှာတောင် customer၊ လုပ်ငန်းစဉ်နဲ့ သင်ယူဖွံ့ဖြိုးမှုဘက် အားနည်းနေရင် နောင်ရလဒ် ကျနိုင်တယ်လို့ ရှင်းထားပါတယ်။
+    narration: နောက်တစ်ခု အရေးကြီးတာက lagging နဲ့ leading indicator ခွဲသိဖို့ပါ။ ငွေစာရင်းရလဒ်က ဖြစ်ပြီးသား လုပ်ဆောင်ချက်တွေကို ပြန်ပြတဲ့ lagging indicator ဖြစ်ပါတယ်။ လာမယ့်ကာလ ရလဒ်ကောင်းမကောင်း ကြိုသိချင်ရင်တော့၊ အဲဒီရလဒ်ဆီ ဦးတည်စေမယ့် အလုပ်တွေကို leading indicator နဲ့ တိုင်းရတာပေါ့။ လက်ရှိ financial KPI ကောင်းနေချိန်မှာတောင် customer၊ လုပ်ငန်းစဉ်နဲ့ သင်ယူဖွံ့ဖြိုးမှုဘက် အားနည်းနေရင် နောင်ရလဒ် ကျသွားနိုင်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 504 · Leading and lagging measures
         url: urn:isbn:9781312665989
@@ -71,7 +71,7 @@ scenes:
         zoom: 1
   - id: reading-2-2
     chapter: PDF 504 · Leading and lagging measures · ဆက်ဖတ်ရန်
-    narration: အရင်က ဘာရခဲ့ပြီလဲနဲ့ နောင် ဘာရနိုင်လဲကို အတူကြည့်တာက scorecard ကို balanced ဖြစ်စေပါတယ်။
+    narration: အဲဒီလို အရင်က ဘာရခဲ့ပြီလဲဆိုတာနဲ့ နောင် ဘာရနိုင်မလဲဆိုတာ နှစ်ခုလုံးကို အတူတွဲကြည့်တာကပဲ၊ ဒီ scorecard ကို balanced ဖြစ်သွားစေတာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 504 · Leading and lagging measures
         url: urn:isbn:9781312665989
@@ -85,7 +85,7 @@ scenes:
         y: 0.67
   - id: reading-3-1
     chapter: PDF 506 · Figure 12-10 · Financial and customer objectives
-    narration: Strategy map က မြင်ကွင်းတွေ အချင်းချင်း အကြောင်းအကျိုး ဆက်နေပုံကို ရှင်းဖို့ သုံးပါတယ်။ Figure ဆယ့်နှစ် တစ်ဆယ် ရဲ့ အပေါ်မှာ ဝင်ငွေတိုးနှုန်းနဲ့ အသားတင်ဝင်ငွေတိုးနှုန်းကို တွေ့ရပါတယ်။ Customer ဘက်မှာ စစ်တမ်းရလဒ်နဲ့ ထပ်ပြန်လာတဲ့ customer နှုန်းကို တိုင်းပါတယ်။ ရည်မှန်းချက်က customer loyalty ပိုကောင်းဖို့ဆိုရင် ပြန်လာတဲ့ customer အချိုးက အဲဒီအချက်ဆီ ဦးတည်တိုင်းတာပေးတယ်။
+    narration: အခု Figure 12-10 ထဲက strategy map ကို ကြည့်ကြည့်ရအောင်။ Strategy map က မြင်ကွင်းတွေ အချင်းချင်း အကြောင်းအကျိုး ဆက်နေပုံကို ပြပေးတာပါ။ အပေါ်ပိုင်းမှာ ဝင်ငွေတိုးနှုန်းနဲ့ အသားတင်ဝင်ငွေတိုးနှုန်းကို တွေ့ရပြီး၊ customer ဘက်မှာ စစ်တမ်းရလဒ်နဲ့ ထပ်ပြန်လာတဲ့ customer နှုန်းကို တိုင်းထားပါတယ်။ ရည်မှန်းချက်က customer loyalty ပိုကောင်းဖို့ဆိုရင်၊ ပြန်လာတဲ့ customer အချိုးက အဲဒီအချက်ကို တိုင်းပေးတာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 506 · Figure 12-10 · Financial and customer objectives
         url: urn:isbn:9781312665989
@@ -99,7 +99,7 @@ scenes:
         y: 0.75
   - id: reading-3-2
     chapter: PDF 506 · Figure 12-10 · Financial and customer objectives · ဆက်ဖတ်ရန်
-    narration: ရည်မှန်းချက် ဘာလဲဆိုတာ သိပြီးမှ KPI ထဲက နံပါတ် ဘာကြောင့် သက်ဆိုင်လဲ ဆိုတာ ရှင်းလာပါတယ်။
+    narration: ဒီလို ရည်မှန်းချက် ဘာလဲဆိုတာ အရင်သိထားမှပဲ၊ KPI ထဲက နံပါတ်တစ်ခုချင်းစီ ဘာကြောင့် သက်ဆိုင်နေသလဲဆိုတာ ရှင်းရှင်းလင်းလင်း မြင်လာမှာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 506 · Figure 12-10 · Financial and customer objectives
         url: urn:isbn:9781312665989
@@ -113,7 +113,7 @@ scenes:
         y: 0.75
   - id: reading-4-1
     chapter: PDF 507 · Figure 12-10 · Internal process and growth
-    narration: ပုံရဲ့ အောက်ပိုင်းမှာ order-to-cash process အတွက် cycle time၊ marketing အတွက် Facebook lead အသစ်တွေကို ထည့်ပြထားပါတယ်။ Learning and growth ဘက်မှာ R and D အတွက် patent လျှောက်ထားမှုနဲ့ CRM ကျွမ်းကျင်မှု တိုးဖို့ training days ကို ဖော်ပြထားတယ်။ အောက်က လေ့လာဖွံ့ဖြိုးမှု ရည်မှန်းချက်တွေ ကောင်းရင် အတွင်းလုပ်ငန်းစဉ် ပိုကောင်းလာပြီး customer နဲ့ ဘဏ္ဍာရေးဘက်ကို ပံ့ပိုးမယ်ဆိုတဲ့ အယူအဆကို ပုံက အဆင့်လိုက်ပြပါတယ်။
+    narration: ပုံရဲ့ အောက်ပိုင်းကို ဆက်ကြည့်ရင် order-to-cash process အတွက် cycle time နဲ့ marketing အတွက် Facebook lead အသစ်တွေကို တွေ့ရမှာပါ။ Learning and growth ဘက်မှာတော့ R and D အတွက် patent လျှောက်ထားမှုနဲ့ CRM ကျွမ်းကျင်မှု တိုးဖို့ training days ကို ပြထားပါတယ်။ အောက်က လေ့လာဖွံ့ဖြိုးမှု ကောင်းလာရင် အတွင်းလုပ်ငန်းစဉ် ပိုကောင်းပြီး၊ customer နဲ့ ဘဏ္ဍာရေးဘက်ကို အဆင့်လိုက် ပံ့ပိုးမယ်ဆိုတဲ့ အယူအဆပါပဲ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 507 · Figure 12-10 · Internal process and growth
         url: urn:isbn:9781312665989
@@ -127,7 +127,7 @@ scenes:
         y: 0.15
   - id: reading-4-2
     chapter: PDF 507 · Figure 12-10 · Internal process and growth · ဆက်ဖတ်ရန်
-    narration: ဘယ် KPI က အလုပ်ဆောင်ရွက်ပုံကို ကြည့်တာလဲ၊ ဘယ် KPI က နောက်ဆုံးရလဒ်ကို ကြည့်တာလဲ၊ ပုံရဲ့ နှစ်မျက်နှာကို ယှဉ်ပြီး ခွဲပါ။
+    narration: ဒီတော့ ပုံရဲ့ နှစ်မျက်နှာကို အတူယှဉ်ကြည့်ပြီး၊ ဘယ် KPI က အလုပ်လုပ်ပုံကို ကြည့်တာလဲ၊ ဘယ် KPI က နောက်ဆုံးရလဒ်ကို ကြည့်တာလဲဆိုတာ ခွဲကြည့်ရအောင်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 507 · Figure 12-10 · Internal process and growth
         url: urn:isbn:9781312665989
@@ -141,7 +141,7 @@ scenes:
         y: 0.15
   - id: reading-5-1
     chapter: PDF 508 · Benefits and limitations
-    narration: Balanced scorecard က mission ကို လုပ်ရမယ့် အလုပ်နဲ့ တိုင်းလို့ရတဲ့ ရည်မှန်းချက်အဖြစ် ခွဲပေးနိုင်ပါတယ်။ ဒါပေမဲ့ ပြင်ဆင်ရတဲ့ အချိန်၊ စရိတ်၊ သင်တန်းနဲ့ အဖွဲ့အတွင်း ဆက်သွယ်ညှိနှိုင်းမှု လိုပါတယ်။ စာအုပ်ထဲက သင်တန်းဥပမာမှာ လူဘယ်နှယောက် သင်တန်းတက်သွားတယ်ဆိုတာထက် သူတို့ ဘယ်လိုသင်တန်း တက်ခဲ့သလဲက လုပ်ငန်းရည်မှန်းချက်အတွက် ပိုသက်ဆိုင်နိုင်ပါတယ်။
+    narration: နောက်ဆုံးအနေနဲ့ balanced scorecard ရဲ့ အကျိုးကျေးဇူးနဲ့ ကန့်သတ်ချက်တွေကို ကြည့်ရအောင်။ Mission ကို လုပ်ရမယ့်အလုပ်နဲ့ တိုင်းလို့ရတဲ့ ရည်မှန်းချက်အဖြစ် ခွဲပေးနိုင်ပေမဲ့၊ ပြင်ဆင်ချိန်၊ စရိတ်၊ သင်တန်းနဲ့ အဖွဲ့အတွင်း ဆက်သွယ်ညှိနှိုင်းမှုတွေ လိုအပ်ပါတယ်။ ဥပမာ သင်တန်းတက်တဲ့ လူဘယ်နှယောက် ရှိသလဲဆိုတာထက်၊ သူတို့ ဘယ်လိုသင်တန်း တက်ခဲ့သလဲဆိုတာက လုပ်ငန်းရည်မှန်းချက်အတွက် ပိုသက်ဆိုင်နိုင်တာမျိုးပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 508 · Benefits and limitations
         url: urn:isbn:9781312665989
@@ -154,7 +154,7 @@ scenes:
         zoom: 1
   - id: reading-5-2
     chapter: PDF 508 · Benefits and limitations · ဆက်ဖတ်ရန်
-    narration: KPI က ကြည့်ရလွယ်တဲ့ နံပါတ်တစ်ခု ဖြစ်နေသေးရင် ရည်ရွယ်ထားတဲ့ အလုပ်ကို တိုင်းပေးသလား ပြန်စစ်ပါ။ ကုမ္ပဏီ strategy ကိုယ်တိုင် အလုပ်ဖြစ်ဖို့နဲ့ KPI ထဲက အချက်အပေါ် မန်နေဂျာတွေ ဆောင်ရွက်ဖို့လည်း လိုပါတယ်။
+    narration: ဒါကြောင့် KPI တစ်ခုဟာ ကြည့်ရလွယ်တဲ့ နံပါတ်တစ်ခု ဖြစ်နေရုံနဲ့ မပြီးဘဲ၊ ကိုယ်ရည်ရွယ်ထားတဲ့ အလုပ်ကို တကယ် တိုင်းပေးရဲ့လား ပြန်စစ်ဖို့ လိုပါတယ်။ ပြီးတော့ ကုမ္ပဏီ strategy ကိုယ်တိုင် အလုပ်ဖြစ်ဖို့နဲ့ KPI က ပြတဲ့အချက်အပေါ် မန်နေဂျာတွေ တကယ် လက်တွေ့လုပ်ဆောင်ဖို့လည်း အရေးကြီးပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 508 · Benefits and limitations
         url: urn:isbn:9781312665989

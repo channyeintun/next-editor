@@ -32,7 +32,7 @@ runtime:
 scenes:
   - id: reading-1-1
     chapter: PDF 184–185 · Total Cost of Ownership
-    narration: Vendor နှစ်ခုရဲ့ ဈေးနှုန်းကို ယှဉ်တဲ့အခါ software license တစ်ခုတည်း ကြည့်လိုက်ရင် စုစုပေါင်းစရိတ် အဖြေမထွက်ဘူး။ Total cost of ownership ထဲမှာ implementation ကုန်ကျစရိတ်ရော go-live ပြီးသုံးမယ့် နှစ်တွေမှာ ပြန်ပြန်ပေးရတဲ့ maintenance စရိတ်ပါ ထည့်မယ်။ User အရေအတွက်နဲ့ license အမျိုးအစား၊ vendor tier၊ သုံးမယ့် module နဲ့ business unit အရေအတွက်တွေက ဈေးကို သက်ရောက်တယ်။
+    narration: Vendor နှစ်ခုရဲ့ ဈေးနှုန်းကို ယှဉ်တဲ့အခါ software license တစ်ခုတည်း ကြည့်လိုက်ရင် စုစုပေါင်းစရိတ် အမှန်ကို မမြင်နိုင်ပါဘူး။ Total cost of ownership ထဲမှာ implementation စရိတ်ရော go-live ပြီး သုံးမယ့်နှစ်တွေမှာ ပြန်ပြန်ပေးရတဲ့ maintenance စရိတ်ပါ ထည့်တွက်ရမှာပါ။ User အရေအတွက်နဲ့ license အမျိုးအစား၊ vendor tier၊ သုံးမယ့် module နဲ့ business unit အရေအတွက်တွေက ဈေးနှုန်းအပေါ် သက်ရောက်မှု ရှိပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 184–185 · Total Cost of Ownership
         url: urn:isbn:9781312665989
@@ -46,7 +46,7 @@ scenes:
         y: 0.62
   - id: reading-1-2
     chapter: PDF 184–185 · Total Cost of Ownership · ဆက်ဖတ်ရန်
-    narration: Database နဲ့ အခြား software၊ hardware နဲ့ network၊ ဝန်ဆောင်မှုနဲ့ internal resource စရိတ်တွေပါ ချတွက်မှ proposal တွေကို တူညီတဲ့အခြေခံပေါ်မှာ ယှဉ်နိုင်ပါတယ်။
+    narration: အဲဒီအပြင် database နဲ့ တခြား software၊ hardware နဲ့ network၊ ဝန်ဆောင်မှုနဲ့ internal resource စရိတ်တွေကိုပါ စုံအောင် ချတွက်မှ၊ proposal တွေကို တူညီတဲ့အခြေခံပေါ်မှာ မှန်မှန်ကန်ကန် ယှဉ်နိုင်မှာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 184–185 · Total Cost of Ownership
         url: urn:isbn:9781312665989
@@ -60,7 +60,7 @@ scenes:
         y: 0.62
   - id: reading-2-1
     chapter: PDF 186 · Named and concurrent licenses
-    narration: Named user licensing မှာ စနစ်သုံးမယ့်သူ တစ်ယောက်စီအတွက် license သတ်မှတ်တယ်။ လုပ်ငန်း feature အများကြီး သုံးတဲ့ heavy user နဲ့ report ကြည့်တာလို အလုပ်အနည်းငယ်သာ လုပ်တဲ့ casual user ကို ဈေးကွာနိုင်တယ်။ SAP ဥပမာမှာ Professional၊ Developer နဲ့ Employee access တွေ ဘာအလုပ်အတွက် သုံးလဲ ခွဲထားပါတယ်။ Concurrent license မှာတော့ တစ်ချိန်တည်း ဝင်သုံးနိုင်တဲ့ လူအရေအတွက်ကို ကန့်သတ်တယ်။
+    narration: အခု licensing ပုံစံတွေကို ကြည့်ရအောင်။ Named user licensing မှာ စနစ်သုံးမယ့်သူ တစ်ယောက်စီအတွက် license သတ်မှတ်ပေးပါတယ်။ Feature အများကြီးသုံးတဲ့ heavy user နဲ့ report ကြည့်တာလို အလုပ်အနည်းငယ်ပဲ လုပ်တဲ့ casual user ကြားမှာ ဈေးကွာနိုင်တာပေါ့။ SAP ဥပမာမှာဆို Professional၊ Developer နဲ့ Employee access တွေကို အလုပ်အလိုက် ခွဲထားပါတယ်။ Concurrent license ကတော့ တစ်ချိန်တည်း ဝင်သုံးနိုင်တဲ့ လူအရေအတွက်ကို ကန့်သတ်ထားတာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 186 · Named and concurrent licenses
         url: urn:isbn:9781312665989
@@ -73,7 +73,7 @@ scenes:
         zoom: 1
   - id: reading-2-2
     chapter: PDF 186 · Named and concurrent licenses · ဆက်ဖတ်ရန်
-    narration: စာအုပ်ထဲမှာ heavy user လေးယောက်၊ casual user သုံးယောက် ရှိပေမဲ့ တစ်ချိန်တည်း အားလုံး မသုံးရင် license ငါးခု လုံလောက်နိုင်တယ်လို့ ပြထားတယ်။ တစ်ပြိုင်နက် သုံးမယ့်ပမာဏကို လျှော့တွက်မိရင် လိုတဲ့အချိန်မှာ ဝန်ထမ်း ဝင်မရနိုင်ပါဘူး။
+    narration: ဥပမာ ဒီစာမျက်နှာမှာ heavy user လေးယောက်နဲ့ casual user သုံးယောက် ရှိပေမဲ့၊ တစ်ချိန်တည်း အားလုံး မသုံးရင် license ငါးခုနဲ့ လုံလောက်နိုင်တယ်လို့ ပြထားပါတယ်။ ဒါပေမဲ့ တစ်ပြိုင်နက် သုံးမယ့်ပမာဏကို လျှော့တွက်မိရင်တော့၊ တကယ်လိုတဲ့အချိန် ဝန်ထမ်းတွေ ဝင်မရ ဖြစ်သွားနိုင်တာကို သတိထားရမယ်နော်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 186 · Named and concurrent licenses
         url: urn:isbn:9781312665989
@@ -87,7 +87,7 @@ scenes:
         y: 0.67
   - id: reading-3-1
     chapter: PDF 186–187 · Perpetual, subscription and shelfware
-    narration: Perpetual license က ဝယ်ထားတဲ့ software သုံးခွင့်ကို အချိန်အကန့်အသတ် မထားတဲ့ပုံစံပါ။ Hosted ERP subscription မှာ သတ်မှတ်ထားတဲ့ ကာလအလိုက် သုံးခွင့်ယူပြီး provider က software installation၊ maintenance နဲ့ upgrade ကို ကိုင်တွယ်တယ်။ စာအုပ်ဖော်ပြတဲ့ cloud ဈေးပုံစံတစ်မျိုးက user တစ်ယောက်၊ တစ်လစာအလိုက် ပြန်ကောက်တယ်။ On-premise နဲ့ cloud ကို ယှဉ်ရင် တူညီတဲ့ကာလမှာ အစပိုင်းနဲ့ ဆက်လက်ကုန်ကျစရိတ်တွေ ပေါင်းတွက်ပါ။
+    narration: နောက်တစ်မျိုးက perpetual နဲ့ subscription ကွာခြားချက်ပါ။ Perpetual license မှာ ဝယ်ထားတဲ့ software သုံးခွင့်ကို အချိန်မကန့်သတ်ပါဘူး။ Hosted ERP subscription မှာတော့ သတ်မှတ်ကာလအလိုက် သုံးခွင့်ယူပြီး provider က software installation၊ maintenance နဲ့ upgrade ကို ကိုင်တွယ်ပေးတယ်။ Cloud ဈေးပုံစံတစ်မျိုးက user တစ်ယောက် တစ်လစာအလိုက် ကောက်တာပါ။ On-premise နဲ့ cloud ယှဉ်ရင် တူညီတဲ့ကာလမှာ အစပိုင်းနဲ့ ဆက်လက်စရိတ်တွေ ပေါင်းတွက်ရပါမယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 186–187 · Perpetual, subscription and shelfware
         url: urn:isbn:9781312665989
@@ -101,7 +101,7 @@ scenes:
         y: 0.78
   - id: reading-3-2
     chapter: PDF 186–187 · Perpetual, subscription and shelfware · ဆက်ဖတ်ရန်
-    narration: လိုမှာ မသေချာတဲ့ module ကို အစကတည်းက ဝယ်ထားရင် shelfware ဖြစ်နိုင်တယ်။ နောင် တကယ်လိုလာနိုင်တဲ့ module အတွက် ဈေးကို ကြိုညှိထားလို့ရပါတယ်။
+    narration: နောက်ပြီး သတိထားစရာတစ်ခုက၊ လိုမှာ မသေချာတဲ့ module တွေကို အစကတည်းက ဝယ်ထားမိရင် မသုံးဖြစ်ဘဲ shelfware ဖြစ်သွားနိုင်ပါတယ်။ အဲဒီအစား နောင် တကယ်လိုလာနိုင်တဲ့ module တွေအတွက် ဈေးနှုန်းကို ကြိုညှိထားလို့ ရတာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 186–187 · Perpetual, subscription and shelfware
         url: urn:isbn:9781312665989
@@ -115,7 +115,7 @@ scenes:
         y: 0.78
   - id: reading-4-1
     chapter: PDF 188 · Databases and infrastructure
-    narration: Vendor ဆီက လိုအပ်တဲ့ database နဲ့ server specification ကို မေးပါ။ Database license ကို တစ်ပြိုင်နက်သုံးသူအရေအတွက် ဒါမှမဟုတ် server အမျိုးအစားပေါ် တွက်နိုင်ပြီး ERP license နဲ့ တွဲရောင်းတာလည်း ရှိတယ်။ Operating system နဲ့ access အခွင့်အရေး စီမံပေးတဲ့ IAM software လိုလာနိုင်တယ်။ Servers၊ storage၊ network၊ ကြိုးသွယ်မှု၊ အအေးပေးစက်၊ လျှပ်စစ်နဲ့ redundancy စရိတ်ကိုလည်း ထည့်တွက်ရတယ်။
+    narration: အခု database နဲ့ infrastructure စရိတ်တွေ ကြည့်ရအောင်။ Vendor ဆီက လိုအပ်တဲ့ database နဲ့ server specification ကို မေးထားပါ။ Database license ကို တစ်ပြိုင်နက်သုံးသူအရေအတွက် ဒါမှမဟုတ် server အမျိုးအစားပေါ် တွက်နိုင်သလို၊ ERP license နဲ့ တွဲရောင်းတာလည်း ရှိပါတယ်။ Operating system နဲ့ access အခွင့်အရေး စီမံပေးတဲ့ IAM software လိုလာနိုင်ပြီး servers၊ storage၊ network၊ ကြိုးသွယ်မှု၊ အအေးပေးစက်၊ လျှပ်စစ်နဲ့ redundancy စရိတ်ပါ ထည့်တွက်ရမှာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 188 · Databases and infrastructure
         url: urn:isbn:9781312665989
@@ -128,7 +128,7 @@ scenes:
         zoom: 1
   - id: reading-4-2
     chapter: PDF 188 · Databases and infrastructure · ဆက်ဖတ်ရန်
-    narration: အဟောင်း ရှိပြီးသားဆိုရင် သက်တမ်းကုန်ခါနီးလား စစ်ပါ။ Cloud မှာ service provider ရဲ့ server ပေါ် run တာကြောင့် ကိုယ့်ဘက် hardware ကုန်ကျမှု အများကြီး လျော့နိုင်တယ်။
+    narration: စက်အဟောင်း ရှိပြီးသားဆိုရင်လည်း သက်တမ်းကုန်ခါနီးနေပြီလား စစ်ထားသင့်ပါတယ်။ Cloud သုံးမယ်ဆိုရင်တော့ service provider ရဲ့ server ပေါ် run တာမို့၊ ကိုယ့်ဘက်က hardware ကုန်ကျမှု အများကြီး လျော့သွားနိုင်တာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 188 · Databases and infrastructure
         url: urn:isbn:9781312665989
@@ -142,7 +142,7 @@ scenes:
         y: 0.67
   - id: reading-5-1
     chapter: PDF 188–190 · Implementation cost and FTE
-    narration: စာအုပ်မှာ implementation services စရိတ်ကို software စရိတ်နဲ့ အချိုးချပြီး အကြမ်းဖျင်း ခန့်မှန်းထားပါတယ်။ Consultant နည်းရင် သုံးဆဝန်းကျင်၊ များရင် ဆယ်ဆအထိ ရောက်နိုင်တယ်လို့ ဖော်ပြထားပေမဲ့ အနိမ့်၊ အမြင့်နဲ့ မျှော်မှန်းတန်ဖိုးကို သီးခြားတွက်ဖို့ ပြောထားတယ်။ Implementation စရိတ်က ပြောင်းမယ့် process အရေအတွက်နဲ့ ရှုပ်ထွေးမှုအပေါ် အများကြီး မူတည်ပါတယ်။
+    narration: အခု implementation စရိတ် တွက်ပုံကို ဆက်ကြည့်ရအောင်။ Implementation services စရိတ်ကို software စရိတ်နဲ့ အချိုးချပြီး အကြမ်းဖျင်း ခန့်မှန်းတတ်ပါတယ်။ Consultant နည်းရင် သုံးဆဝန်းကျင်၊ များရင် ဆယ်ဆအထိ ရောက်နိုင်ပေမဲ့၊ အနိမ့်၊ အမြင့်နဲ့ မျှော်မှန်းတန်ဖိုးကို သီးခြားတွက်ကြည့်ဖို့ လိုပါတယ်။ ဘာကြောင့်လဲဆိုတော့ implementation စရိတ်က ပြောင်းမယ့် process အရေအတွက်နဲ့ ရှုပ်ထွေးမှုအပေါ် အများကြီး မူတည်နေလို့ပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 188–190 · Implementation cost and FTE
         url: urn:isbn:9781312665989
@@ -156,7 +156,7 @@ scenes:
         y: 0.83
   - id: reading-5-2
     chapter: PDF 188–190 · Implementation cost and FTE · ဆက်ဖတ်ရန်
-    narration: Internal staff က မူလအလုပ်ကနေ ခွဲလာတာရဲ့ စရိတ်ကို FTE နဲ့ တွက်လို့ရတယ်။ စာအုပ်ထဲက full-time ဆယ့်သုံးယောက်ရဲ့ ရှစ်နာရီစီနဲ့ half-time ငါးယောက်ရဲ့ လေးနာရီစီ ပေါင်းရင် တစ်ရက် လူအလုပ်ချိန် တစ်ရာနှစ်ဆယ့်လေးနာရီ ရတယ်။ ရှစ်နာရီနဲ့စားရင် တစ်ရက် FTE ဆယ့်ငါးဒသမငါးရပြီး တစ်ရက်စာ ပျမ်းမျှလစာနဲ့ benefit ကို မြှောက်လို့ ရပါတယ်။
+    narration: ဒါ့အပြင် internal staff တွေ မူလအလုပ်ကနေ ခွဲထွက်လာရတဲ့ စရိတ်ကိုလည်း FTE နဲ့ တွက်လို့ ရပါတယ်။ ဒီစာမျက်နှာက ဥပမာအတိုင်း full-time ဆယ့်သုံးယောက်ရဲ့ ရှစ်နာရီစီနဲ့ half-time ငါးယောက်ရဲ့ လေးနာရီစီ ပေါင်းလိုက်ရင်၊ တစ်ရက် လူအလုပ်ချိန် တစ်ရာနှစ်ဆယ့်လေးနာရီ ရတာပေါ့။ အဲဒါကို ရှစ်နာရီနဲ့ စားလိုက်ရင် တစ်ရက် FTE ဆယ့်ငါးဒသမငါး ရပြီး၊ တစ်ရက်စာ ပျမ်းမျှလစာနဲ့ benefit ကို မြှောက်တွက်လို့ ရပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 188–190 · Implementation cost and FTE
         url: urn:isbn:9781312665989
@@ -170,7 +170,7 @@ scenes:
         y: 0.83
   - id: reading-6-1
     chapter: PDF 190 · Maintenance and support costs
-    narration: Go-live နောက်ပိုင်းမှာ နှစ်စဉ် maintenance စရိတ် ရှိနေပါတယ်။ ဒီစာအုပ်မှာ လျှော့ဈေးနုတ်ပြီး software contract value ရဲ့ ဆယ့်ရှစ်ရာခိုင်နှုန်းကနေ နှစ်ဆယ့်ငါးရာခိုင်နှုန်းဝန်းကျင်လို့ ၂၀၁၅ ထုတ်ဝေမှုက ဥပမာနှုန်း ဖော်ပြထားတယ်။ Contract အပေါ် မူတည်ပြီး fixes၊ patches၊ new releases နဲ့ update ရနိုင်တယ်။ Support portal၊ documentation နဲ့ နည်းပညာဆိုင်ရာ မေးမြန်းခွင့် ပါမပါကို သီးခြားကြည့်ပါ။
+    narration: နောက်ဆုံးအနေနဲ့ go-live ပြီးရင် ပေးရမယ့် နှစ်စဉ် maintenance စရိတ်ကို ကြည့်ရအောင်။ ၂၀၁၅ ထုတ်ဝေမှုမှာ လျှော့ဈေးနုတ်ပြီး software contract value ရဲ့ ဆယ့်ရှစ်ရာခိုင်နှုန်းကနေ နှစ်ဆယ့်ငါးရာခိုင်နှုန်းဝန်းကျင်လို့ ဥပမာပြထားပါတယ်။ Contract ပေါ် မူတည်ပြီး fixes၊ patches၊ new releases နဲ့ update တွေ ရနိုင်တာပေါ့။ Support portal၊ documentation နဲ့ နည်းပညာမေးမြန်းခွင့် ပါမပါကိုတော့ သီးခြားစစ်ကြည့်ရပါမယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 190 · Maintenance and support costs
         url: urn:isbn:9781312665989
@@ -184,7 +184,7 @@ scenes:
         y: 0.73
   - id: reading-6-2
     chapter: PDF 190 · Maintenance and support costs · ဆက်ဖတ်ရန်
-    narration: Premium support မှာ ဝန်ထမ်း onsite လာပေးတာနဲ့ version တစ်ခုရဲ့ ပုံမှန် maintenance သက်တမ်းထက် ဆက်ပံ့ပိုးတာတို့ ပါနိုင်ပါတယ်။
+    narration: ပိုမြင့်တဲ့ premium support ယူမယ်ဆိုရင်တော့ ဝန်ထမ်း onsite လာပေးတာနဲ့၊ version တစ်ခုရဲ့ ပုံမှန် maintenance သက်တမ်းထက် ပိုပြီး ဆက်ပံ့ပိုးပေးတာမျိုးတွေပါ ပါဝင်နိုင်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 190 · Maintenance and support costs
         url: urn:isbn:9781312665989

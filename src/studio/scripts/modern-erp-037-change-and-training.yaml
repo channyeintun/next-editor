@@ -32,7 +32,7 @@ runtime:
 scenes:
   - id: reading-1-1
     chapter: PDF 234–235 · Why change management matters
-    narration: ERP ကြောင့် role တစ်ခုက လုပ်ရတဲ့အလုပ် လျော့သွားနိုင်သလို လုံးဝအခြားဌာနဆီ ရွှေ့ရနိုင်တယ်။ ဌာနတစ်ခုချင်းအလိုက်သာ လုပ်ခဲ့တာကနေ အစအဆုံး process အတိုင်း ပူးပေါင်းရတဲ့ပုံ ပြောင်းပါတယ်။ အဲဒီအခါ ဝန်ထမ်းအချင်းချင်း ဆက်ဆံရပုံနဲ့ သတင်းပို့ရမယ့်သူလည်း ပြောင်းနိုင်တယ်။ ဘာကြောင့် ပြောင်းရတာလဲ မရှင်းရင် user က workaround ဟောင်းကို ဆက်သုံးတာ၊ သင်ယူဖို့ တွန့်ဆုတ်တာ ဖြစ်နိုင်တယ်။
+    narration: ERP စနစ်ဝင်လာတဲ့အခါ role တစ်ခုရဲ့ အလုပ်တွေ လျော့သွားနိုင်သလို၊ တခြားဌာနဆီ လုံးဝရွှေ့သွားတာမျိုးလည်း ဖြစ်နိုင်ပါတယ်။ ဌာနတစ်ခုချင်း သီးသန့်လုပ်ခဲ့ရာကနေ အစအဆုံး process အတိုင်း ပူးပေါင်းရတဲ့ပုံ ပြောင်းသွားတာပါ။ အဲဒီအခါ ဝန်ထမ်းချင်း ဆက်ဆံရပုံနဲ့ သတင်းပို့ရမယ့်သူပါ ပြောင်းနိုင်ပါတယ်။ ဘာကြောင့် ပြောင်းရလဲ မရှင်းပြရင် user တွေက workaround ဟောင်း ဆက်သုံးတာ၊ သင်ယူဖို့ တွန့်ဆုတ်တာတွေ ဖြစ်လာနိုင်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 234–235 · Why change management matters
         url: urn:isbn:9781312665989
@@ -45,7 +45,7 @@ scenes:
         zoom: 1
   - id: reading-1-2
     chapter: PDF 234–235 · Why change management matters · ဆက်ဖတ်ရန်
-    narration: Change management မှာ training၊ communication နဲ့ education ကို တွဲပြီး ဝန်ထမ်းတွေ အကြံပေးနိုင်တဲ့ လမ်းလည်း ဖွင့်ပေးပါတယ်။
+    narration: အဲဒါကြောင့် change management မှာ training၊ communication နဲ့ education ကို တွဲသုံးပြီး၊ ဝန်ထမ်းတွေဘက်က အကြံပေးနိုင်မယ့် လမ်းကြောင်းကိုပါ ဖွင့်ပေးထားရတာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 234–235 · Why change management matters
         url: urn:isbn:9781312665989
@@ -58,7 +58,7 @@ scenes:
         zoom: 1
   - id: reading-2-1
     chapter: PDF 236 · Figure 6-1 · Leadership and ownership
-    narration: ဇယားရဲ့ အပေါ်ပိုင်းမှာ ဝန်ထမ်းတွေရဲ့ စိုးရိမ်ချက်ကို နားထောင်ဖို့နဲ့ sponsor တို့က ပြောတဲ့အတိုင်း ကိုယ်တိုင် အပြုအမူနဲ့ ဦးဆောင်ဖို့ ပါပါတယ်။ အဖွဲ့အစည်း အဆင့်တိုင်းမှာ ပြောင်းလဲမှုကို ဆက်သယ်မယ့် ခေါင်းဆောင်တွေ ထားသင့်တယ်။ Business case ကို ဝန်ထမ်းတွေ နားလည်အောင် ရှင်းပြီး ပြဿနာရှာတာနဲ့ ဖြေရှင်းနည်း ရွေးတာတွေမှာ ဝင်ပါစေပါ။
+    narration: အခု Figure 6-1 ဇယားရဲ့ အပေါ်ပိုင်းကို ကြည့်ကြည့်ရအောင်။ ဝန်ထမ်းတွေရဲ့ စိုးရိမ်ချက်ကို နားထောင်ပေးဖို့နဲ့ sponsor တွေက ပြောတဲ့အတိုင်း ကိုယ်တိုင် အပြုအမူနဲ့ ဦးဆောင်ဖို့ ပါဝင်ပါတယ်။ အဖွဲ့အစည်း အဆင့်တိုင်းမှာလည်း ပြောင်းလဲမှုကို ဆက်သယ်ပေးမယ့် ခေါင်းဆောင်တွေ ထားသင့်ပါတယ်။ Business case ကို ဝန်ထမ်းတွေ နားလည်အောင် ရှင်းပြပြီး၊ ပြဿနာရှာတာနဲ့ ဖြေရှင်းနည်း ရွေးတာတွေမှာ သူတို့ကိုယ်တိုင် ဝင်ပါစေရမှာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 236 · Figure 6-1 · Leadership and ownership
         url: urn:isbn:9781312665989
@@ -71,7 +71,7 @@ scenes:
         zoom: 1
   - id: reading-2-2
     chapter: PDF 236 · Figure 6-1 · Leadership and ownership · ဆက်ဖတ်ရန်
-    narration: အဲဒီပါဝင်မှုနဲ့ ရလာဒ်အတွက် အသိအမှတ်ပြုမှု ပေါင်းလိုက်ရင် process အသစ်ကို တာဝန်ယူစိတ် ပိုဖြစ်လာပါတယ်။
+    narration: အဲဒီလို ကိုယ်တိုင် ပါဝင်ခွင့်ရတာနဲ့ ရလဒ်အတွက် အသိအမှတ်ပြုပေးတာကို ပေါင်းလိုက်ရင်၊ process အသစ်အပေါ် တာဝန်ယူစိတ် ပိုဖြစ်လာပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 236 · Figure 6-1 · Leadership and ownership
         url: urn:isbn:9781312665989
@@ -85,7 +85,7 @@ scenes:
         y: 0.67
   - id: reading-3-1
     chapter: PDF 236–238 · Culture, communication and change agents
-    narration: စနစ်အသစ် ရောက်တော့မယ်လို့ အကြောင်းကြားတဲ့အပြင် လူတစ်ယောက်ချင်း အလုပ် ဘယ်လိုပြောင်းမလဲ၊ ဘာမျှော်လင့်ထားလဲ ခွဲပြောရပါတယ်။ Culture အဆင်သင့်ဖြစ်မဖြစ် စစ်ပြီး အထောက်အပံ့ပေးနိုင်သူနဲ့ ခုခံမှုဖြစ်နိုင်တဲ့ နေရာကို ကြိုသိထားပါ။ ပြောင်းလဲမှု သက်ရောက်ပုံကို အစီအစဉ်တစ်လျှောက် ပြန်စစ်ပြီး မမျှော်လင့်ထားတာ ပေါ်ရင် ညှိပါ။
+    narration: ဆက်ပြောရရင် စနစ်အသစ် ရောက်တော့မယ်လို့ အသိပေးရုံတင် မဟုတ်ပါဘူး။ လူတစ်ယောက်ချင်းရဲ့ အလုပ် ဘယ်လိုပြောင်းမလဲ၊ ဘာတွေ မျှော်လင့်ထားလဲဆိုတာ ခွဲပြောပြရပါတယ်။ Culture အဆင်သင့်ဖြစ်မဖြစ် စစ်ပြီး အထောက်အပံ့ပေးနိုင်သူနဲ့ ခုခံမှုဖြစ်နိုင်တဲ့ နေရာကို ကြိုသိထားဖို့ လိုပါတယ်။ ပြောင်းလဲမှု သက်ရောက်ပုံကိုလည်း အစီအစဉ်တစ်လျှောက် ပြန်စစ်ပြီး၊ မမျှော်လင့်ထားတာ ပေါ်လာရင် ညှိပေးရပါမယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 236–238 · Culture, communication and change agents
         url: urn:isbn:9781312665989
@@ -99,7 +99,7 @@ scenes:
         y: 0.76
   - id: reading-3-2
     chapter: PDF 236–238 · Culture, communication and change agents · ဆက်ဖတ်ရန်
-    narration: Change agent က အဖွဲ့ကို လမ်းညွှန်ပြီး အတွင်းဆက်ဆံရေး၊ လုပ်ငန်းစဉ် ပြန်ဖွဲ့နိုင်ပုံနဲ့ ငွေကြေးသက်ရောက်မှုကို နားလည်ရတယ်။ Intranet မှာ အခြေအနေတင်တာနဲ့ မိမိအဖွဲ့မှာ ယုံကြည်မှုရထားတဲ့ ဝန်ထမ်းတွေ ပါဝင်စေတာကို စာအုပ်က နည်းလမ်းအဖြစ် ဖော်ပြထားပါတယ်။
+    narration: ဒီနေရာမှာ change agent က အဖွဲ့ကို လမ်းညွှန်ပေးပြီး အတွင်းဆက်ဆံရေး၊ လုပ်ငန်းစဉ် ပြန်ဖွဲ့နိုင်ပုံနဲ့ ငွေကြေးသက်ရောက်မှုတွေကို နားလည်ထားရပါတယ်။ လက်တွေ့နည်းလမ်းတွေအနေနဲ့ intranet မှာ အခြေအနေတင်ပေးတာနဲ့ ကိုယ့်အဖွဲ့ထဲ ယုံကြည်မှုရထားတဲ့ ဝန်ထမ်းတွေ ပါဝင်စေတာကို ဒီစာမျက်နှာမှာ ဖော်ပြထားပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 236–238 · Culture, communication and change agents
         url: urn:isbn:9781312665989
@@ -113,7 +113,7 @@ scenes:
         y: 0.76
   - id: reading-4-1
     chapter: PDF 238–240 · Training and Figure 6-2
-    narration: End user တွေကို ခလုတ်နှိပ်နည်းနဲ့ transaction ရိုက်နည်းအပြင် အလုပ်လမ်းကြောင်းအသစ်ကိုပါ သင်ပေးရပါတယ်။ ပြင်ပသင်တန်းက vanilla workflow ကို သင်တာ များနိုင်လို့ ကိုယ့် configuration နဲ့ customization နဲ့ တကယ်လုပ်ရမယ့်အလုပ် ကွာနေတတ်တယ်။ Train-the-trainer မှာ vendor၊ integrator ဒါမှမဟုတ် project team က functional area တစ်ခုစီရဲ့ super user တွေကို အရင် နက်နက်ရှိုင်းရှိုင်း သင်ပေးတယ်။
+    narration: အခု training အပိုင်းကို ဆက်ကြည့်ရအောင်။ End user တွေကို ခလုတ်နှိပ်နည်းနဲ့ transaction ရိုက်နည်းအပြင် အလုပ်လမ်းကြောင်းအသစ်ကိုပါ သင်ပေးရပါတယ်။ ပြင်ပသင်တန်းတွေက vanilla workflow ကိုပဲ သင်တာများလို့၊ ကိုယ့် configuration နဲ့ customization အတိုင်း တကယ်လုပ်ရမယ့်အလုပ်နဲ့ ကွာနေတတ်ပါတယ်။ Train-the-trainer မှာတော့ vendor၊ integrator ဒါမှမဟုတ် project team က functional area တစ်ခုစီရဲ့ super user တွေကို အရင် နက်နက်ရှိုင်းရှိုင်း သင်ပေးပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 238–240 · Training and Figure 6-2
         url: urn:isbn:9781312665989
@@ -127,7 +127,7 @@ scenes:
         y: 0.87
   - id: reading-4-2
     chapter: PDF 238–240 · Training and Figure 6-2 · ဆက်ဖတ်ရန်
-    narration: သူတို့က နောက်မှ ကိုယ့်ဌာနထဲမှာ လုပ်ငန်းအတိုင်း ပြန်သင်ပေးတယ်။ Figure 6-2 က go-live မတိုင်ခင် အနည်းဆုံး ရက်ခြောက်ဆယ် ကြိုစဖို့နဲ့ classroom၊ web tutorial၊ hands-on simulation ကို လိုက်ဖက်သလို သုံးဖို့ ဖော်ပြထားတယ်။ Go-live ပြီးရင် refresher training လည်း ဆက်လိုပါတယ်။
+    narration: အဲဒီ super user တွေကနေမှ နောက်ပိုင်း ကိုယ့်ဌာနထဲမှာ လုပ်ငန်းအတိုင်း ပြန်သင်ပေးတာပါ။ Figure 6-2 မှာတော့ go-live မတိုင်ခင် အနည်းဆုံး ရက်ခြောက်ဆယ် ကြိုစဖို့နဲ့ classroom၊ web tutorial၊ hands-on simulation တွေကို လိုက်ဖက်သလို ရောသုံးဖို့ ပြထားပါတယ်။ Go-live ပြီးသွားရင်လည်း refresher training ဆက်လိုနေဦးမှာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 238–240 · Training and Figure 6-2
         url: urn:isbn:9781312665989
@@ -141,7 +141,7 @@ scenes:
         y: 0.87
   - id: reading-5-1
     chapter: PDF 240 · Super Users
-    narration: Super user ကို power user လို့လည်း ခေါ်တယ်။ သူက ERP နည်းပညာနဲ့ ဌာနထဲက process နှစ်ခုစလုံး နားလည်လို့ transaction အခက်အခဲ၊ အမှားအရင်းအမြစ်နဲ့ ဌာနခြား ချိတ်ထားတဲ့အဆင့်တွေမှာ ပထမဆုံး ကူညီပေးနိုင်တယ်။ End user၊ IT နဲ့ consultant ကြား အကြောင်းအရာကို ဘာသာပြန်ပေးရသလို functional specification ရေးတာလည်း ပါနိုင်တယ်။
+    narration: နောက်ဆုံးအနေနဲ့ super user အကြောင်း ကြည့်ရအောင်။ Super user ကို power user လို့လည်း ခေါ်ပါတယ်။ သူက ERP နည်းပညာနဲ့ ဌာနတွင်း process နှစ်ခုစလုံး နားလည်လို့၊ transaction အခက်အခဲ၊ အမှားအရင်းအမြစ်နဲ့ ဌာနခြား ချိတ်ထားတဲ့ အဆင့်တွေမှာ ပထမဆုံး ကူညီပေးနိုင်တာပါ။ End user၊ IT နဲ့ consultant ကြား ဘာသာပြန်ပေးရသလို၊ functional specification ရေးတဲ့နေရာမှာလည်း ပါဝင်နိုင်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 240 · Super Users
         url: urn:isbn:9781312665989
@@ -155,7 +155,7 @@ scenes:
         y: 0.57
   - id: reading-5-2
     chapter: PDF 240 · Super Users · ဆက်ဖတ်ရန်
-    narration: Programmer ရေးပြီးတဲ့နောက် customization ကို စမ်းသပ်ပြီး တခြား process နဲ့ data ကို ထိခိုက်သွားသလား ကြည့်တယ်။ ဒါကြောင့် စနစ်ကို ကောင်းကောင်းသိရုံအပြင် စိတ်ရှည်ပြီး ရှင်းပြတတ်ဖို့လည်း လိုပါတယ်။
+    narration: ဒါ့အပြင် programmer ရေးပြီးတဲ့နောက် customization ကို စမ်းသပ်ပြီး၊ တခြား process နဲ့ data တွေကို ထိခိုက်သွားသလား စစ်ကြည့်ပေးရပါတယ်။ အဲဒါကြောင့် စနစ်ကို ကောင်းကောင်းသိရုံတင်မကဘဲ၊ စိတ်ရှည်ပြီး ရှင်းပြတတ်ဖို့လည်း လိုအပ်တာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 240 · Super Users
         url: urn:isbn:9781312665989

@@ -32,7 +32,7 @@ runtime:
 scenes:
   - id: reading-1-1
     chapter: PDF 230 · Testing process
-    narration: စနစ်ကို ရုံးတစ်ခုလုံး မသုံးခင် မျှော်မှန်းထားတဲ့အတိုင်း အလုပ်လုပ်သလားနဲ့ ထည့်ထားတဲ့ data ကို သုံးနိုင်သလား စစ်ရပါတယ်။ ERP software အပြင် server၊ network နဲ့ infrastructure ကိုပါ test plan ထဲ ထည့်ပါ။ Configuration လုပ်သူနဲ့ custom code ရေးသူတွေဆီက သီးခြားဖြစ်တဲ့ QA အဖွဲ့နဲ့ စစ်တာက အရေးကြီးပါတယ်။ အမှား တွေ့ရင် မှတ်တမ်းတင်၊ ပြင်၊ ထပ်စမ်းပြီးမှ ပိတ်ပါ။
+    narration: စနစ်ကို ရုံးတစ်ခုလုံး မသုံးခင် မျှော်မှန်းထားတဲ့အတိုင်း အလုပ်လုပ်သလား၊ ထည့်ထားတဲ့ data ကို သုံးနိုင်သလား သေချာစစ်ဆေးရပါမယ်။ Test plan ထဲမှာ ERP software အပြင် server၊ network နဲ့ infrastructure ကိုပါ ထည့်ထားရပါတယ်။ Configuration လုပ်သူနဲ့ custom code ရေးသူတွေဆီက သီးခြားဖြစ်တဲ့ QA အဖွဲ့နဲ့ စစ်တာ အရေးကြီးပြီး၊ အမှားတွေ့ရင် မှတ်တမ်းတင်၊ ပြင်၊ ထပ်စမ်းပြီးမှ ပိတ်ရတာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 230 · Testing process
         url: urn:isbn:9781312665989
@@ -46,7 +46,7 @@ scenes:
         y: 0.45
   - id: reading-1-2
     chapter: PDF 230 · Testing process · ဆက်ဖတ်ရန်
-    narration: တည်ငြိမ်သွားတဲ့ functionality ကို စမ်းသပ်ပြီး cycle တစ်ကြိမ်စီမှာ sign-off ရယူတာက audit အတွက် သက်သေဖြစ်တယ်။
+    narration: အဲဒီလို တည်ငြိမ်သွားတဲ့ functionality တွေကို စမ်းသပ်ပြီး cycle တစ်ကြိမ်စီမှာ sign-off ရယူထားတာက၊ နောက်ပိုင်း audit အတွက် ခိုင်မာတဲ့ သက်သေဖြစ်စေပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 230 · Testing process
         url: urn:isbn:9781312665989
@@ -60,7 +60,7 @@ scenes:
         y: 0.45
   - id: reading-2-1
     chapter: PDF 230–232 · Data migration, mapping and unit tests
-    narration: Data migration testing မှာ စနစ်ဟောင်းက ယူလာတဲ့ data ကို ERP အသစ်က သင့်တော်စွာ သုံးနိုင်သလား စစ်တယ်။ Data mapping test မှာ interface နဲ့ ချိတ်ထားတဲ့ စနစ်တစ်ခုရဲ့ field က တခြားစနစ်မှာ ဘယ်နေရာရောက်သလဲ စစ်ပါတယ်။ Platform၊ language၊ transport နဲ့ source data အမှားတို့ကြောင့် mapping စမ်းတာ ခက်နိုင်တယ်။ Unit test မှာတော့ အဆင့်ငယ်တစ်ခု ဒါမှမဟုတ် customization တစ်ခုကို spec နဲ့ တိုက်တယ်။
+    narration: အခု test အမျိုးအစားတွေကို ကြည့်ရအောင်။ Data migration testing မှာ စနစ်ဟောင်းက data ကို ERP အသစ်က မှန်မှန်ကန်ကန် သုံးနိုင်သလား စစ်ပါတယ်။ Data mapping test က interface ချိတ်ထားတဲ့ စနစ်တစ်ခုရဲ့ field တခြားစနစ်မှာ ဘယ်နေရာရောက်လဲ စစ်တာပါ။ Platform၊ language၊ transport နဲ့ source data အမှားတွေကြောင့် mapping စမ်းတာ ခက်နိုင်ပါတယ်။ Unit test ကတော့ အဆင့်ငယ်တစ်ခု ဒါမှမဟုတ် customization တစ်ခုကို spec နဲ့ တိုက်စစ်တာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 230–232 · Data migration, mapping and unit tests
         url: urn:isbn:9781312665989
@@ -74,7 +74,7 @@ scenes:
         y: 0.91
   - id: reading-2-2
     chapter: PDF 230–232 · Data migration, mapping and unit tests · ဆက်ဖတ်ရန်
-    narration: စာအုပ်ထဲက purchase order ရိုက်ပြီး save လုပ်တဲ့ အဆင့်တစ်ခုကို စစ်တာက unit testing ဖြစ်ပါတယ်။
+    narration: ဥပမာ ဒီစာမျက်နှာမှာ ပြထားသလို၊ purchase order ရိုက်ပြီး save လုပ်တဲ့ အဆင့်တစ်ခုတည်းကို သီးသန့်စစ်တာက unit testing ဖြစ်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 230–232 · Data migration, mapping and unit tests
         url: urn:isbn:9781312665989
@@ -88,7 +88,7 @@ scenes:
         y: 0.91
   - id: reading-3-1
     chapter: PDF 232 · Integration and user acceptance
-    narration: Integration test မှာ အဆင့်တစ်ခုတည်းကို ကြည့်တာထက် purchase-to-pay လုပ်ငန်းစဉ်တစ်ခုလုံးကို လိုက်စမ်းပြီး ဘယ်အဆင့်မှာ မျှော်မှန်းရလဒ်နဲ့ အမှန်ထွက်ရလဒ် ကွာလဲ စစ်တယ်။ အဲဒီအထဲမှာ custom code နဲ့ ပြင်ပ system ချိတ်ထားတာလည်း ပါပါတယ်။ User acceptance testing က go-live မတိုင်ခင် end user တွေ ပါဝင်တဲ့ နောက်ဆုံး integration round ပါ။
+    narration: အခု integration test နဲ့ user acceptance testing ဘက်ကို ဆက်ကြည့်မယ်နော်။ Integration test မှာ အဆင့်တစ်ခုတည်းထက် purchase-to-pay လုပ်ငန်းစဉ်တစ်ခုလုံးကို လိုက်စမ်းပြီး၊ ဘယ်အဆင့်မှာ မျှော်မှန်းရလဒ်နဲ့ အမှန်ထွက်ရလဒ် ကွာနေလဲ စစ်ပါတယ်။ အဲဒီထဲမှာ custom code နဲ့ ပြင်ပ system ချိတ်ဆက်မှုတွေလည်း ပါဝင်ပါတယ်။ User acceptance testing ကတော့ go-live မတိုင်ခင် end user တွေ ပါဝင်စမ်းသပ်တဲ့ နောက်ဆုံး integration round ဖြစ်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 232 · Integration and user acceptance
         url: urn:isbn:9781312665989
@@ -101,7 +101,7 @@ scenes:
         zoom: 1
   - id: reading-3-2
     chapter: PDF 232 · Integration and user acceptance · ဆက်ဖတ်ရန်
-    narration: သူတို့ တကယ်လုပ်ရမယ့် အလုပ်နဲ့ စမ်းပြီး စနစ်ကို production သို့ ရွှေ့လို့ သင့်တော်ကြောင်း အတည်ပြုပါတယ်။
+    narration: အဲဒီအဆင့်မှာ end user တွေက သူတို့ တကယ်လုပ်ရမယ့် အလုပ်တွေနဲ့ စမ်းသပ်ပြီး၊ စနစ်ကို production ဘက် ရွှေ့ဖို့ သင့်တော်ပြီဆိုတာ အတည်ပြုပေးရတာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 232 · Integration and user acceptance
         url: urn:isbn:9781312665989
@@ -115,7 +115,7 @@ scenes:
         y: 0.67
   - id: reading-4-1
     chapter: PDF 232 · Authorization and load tests
-    narration: Authorization testing မှာ role တစ်ခုကို သတ်မှတ်ပေးထားတဲ့ အလုပ်တွေ လုပ်လို့ရမရ positive test လုပ်ပါ။ အဲဒီ role က ခွင့်မပေးထားတဲ့ အလုပ်ကို လုပ်ဖို့ ကြိုးစားတဲ့အခါ တားထားသလားဆိုတာ negative test နဲ့ အတည်ပြုတယ်။ Performance load test မှာ သုံးသူတွေ တစ်ချိန်တည်း များလာရင် အရေးကြီးတဲ့ transaction တွေရဲ့ response time ကို စစ်တယ်။ စာအုပ်ထဲက LoadRunner က peak traffic ကို တုပစမ်းတဲ့ ကိရိယာ ဥပမာပါ။
+    narration: နောက်ထပ် အရေးကြီးတာက authorization နဲ့ performance load test ပါ။ Authorization testing မှာ role တစ်ခုကို သတ်မှတ်ပေးထားတဲ့ အလုပ်တွေ လုပ်လို့ရမရ positive test လုပ်ပြီး၊ ခွင့်မပေးထားတဲ့ အလုပ်ကို တားထားသလားဆိုတာ negative test နဲ့ စစ်ပါတယ်။ Performance load test မှာတော့ သုံးသူတွေ တစ်ပြိုင်တည်း များလာရင် အရေးကြီး transaction တွေရဲ့ response time ကို စစ်ပါတယ်။ ဥပမာ LoadRunner က peak traffic ကို တုပစမ်းတဲ့ ကိရိယာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 232 · Authorization and load tests
         url: urn:isbn:9781312665989
@@ -129,7 +129,7 @@ scenes:
         y: 0.61
   - id: reading-4-2
     chapter: PDF 232 · Authorization and load tests · ဆက်ဖတ်ရန်
-    narration: လက်ခံနိုင်တဲ့ threshold ကို ကြိုသတ်မှတ်မှ test အောင်မအောင် ဆုံးဖြတ်လို့ရတယ်။
+    narration: ဒီလို load test စမ်းတဲ့အခါ လက်ခံနိုင်တဲ့ threshold ကို ကြိုတင်သတ်မှတ်ထားမှ၊ test အောင်သလား မအောင်ဘူးလားဆိုတာ တိတိကျကျ ဆုံးဖြတ်လို့ ရမှာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 232 · Authorization and load tests
         url: urn:isbn:9781312665989
@@ -143,7 +143,7 @@ scenes:
         y: 0.61
   - id: reading-5-1
     chapter: PDF 232–234 · Progress, coverage and defects
-    narration: စမ်းသပ်မှု တိုးတက်နေသလားဆိုတာ သုံးမျိုးခွဲကြည့်ပါ။ Progress က ဘယ်လောက်ပြီးပြီလဲ၊ ဘယ်လောက်ကျန်လဲ၊ ဘယ်အချိန်ပြီးမလဲကို ပြတယ်။ Coverage က application နဲ့ function တစ်ခုချင်း ဘယ်လောက်အထိ စမ်းပြီးပြီလဲ ပြတယ်။ Defects မှာ တွေ့ထားတဲ့ အမှား၊ ပြင်ထားတာ၊ vendor ဆီ တင်ထားတာနဲ့ severity ကို ကြည့်တယ်။ စမ်းတဲ့နည်းနဲ့ ရလဒ်ကို ရေးထားမှ audit နဲ့ နောင်ပြဿနာစစ်ရာမှာ အသုံးဝင်တယ်။
+    narration: စမ်းသပ်မှု ဘယ်လောက် တိုးတက်နေပြီလဲဆိုတာ သုံးမျိုးခွဲကြည့်နိုင်ပါတယ်။ Progress က ဘယ်လောက်ပြီးပြီလဲ၊ ဘယ်လောက်ကျန်လဲ၊ ဘယ်အချိန်ပြီးမလဲ ပြပေးပြီး၊ coverage က application နဲ့ function တစ်ခုချင်း ဘယ်လောက် စမ်းပြီးပြီလဲ ပြပါတယ်။ Defects မှာ တွေ့ထားတဲ့ အမှား၊ ပြင်ထားတာ၊ vendor ဆီ တင်ထားတာနဲ့ severity ကို ကြည့်ပါတယ်။ စမ်းနည်းနဲ့ ရလဒ်ကို မှတ်တမ်းရေးထားမှ audit နဲ့ နောင်ပြဿနာစစ်ဖို့ အသုံးဝင်မှာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 232–234 · Progress, coverage and defects
         url: urn:isbn:9781312665989
@@ -157,7 +157,7 @@ scenes:
         y: 0.88
   - id: reading-5-2
     chapter: PDF 232–234 · Progress, coverage and defects · ဆက်ဖတ်ရန်
-    narration: Go-live နောက်မှာ patch နဲ့ defect အသစ်တွေ ပေါ်လာနိုင်လို့ testing ကို life cycle တစ်လျှောက် ဆက်လုပ်ရပါတယ်။
+    narration: ပြီးတော့ go-live ဖြစ်သွားတာနဲ့ testing က ရပ်သွားတာ မဟုတ်ပါဘူး။ Go-live နောက်ပိုင်းမှာလည်း patch နဲ့ defect အသစ်တွေ ပေါ်လာနိုင်လို့၊ testing ကို life cycle တစ်လျှောက် ဆက်လုပ်သွားရပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 232–234 · Progress, coverage and defects
         url: urn:isbn:9781312665989

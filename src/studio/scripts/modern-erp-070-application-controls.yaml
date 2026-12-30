@@ -32,7 +32,7 @@ runtime:
 scenes:
   - id: reading-1-1
     chapter: PDF 446–447 · Figure 11-1 · Input, processing and output
-    narration: Figure ဆယ့်တစ် တစ် မှာ input၊ processing နဲ့ output ဆိုပြီး control တွေကို ခွဲထားပါတယ်။ Input မှာ လက်ခံထားတဲ့ စာရင်းထဲက item ပဲ ရွေးလို့ရအောင်လုပ်တာ၊ စာရွက်နံပါတ် ပျောက်တာ စစ်တာနဲ့ ထပ်သွင်းတာ စစ်တာတို့ ရှိပါတယ်။ Processing မှာ စနစ်တစ်ခုကနေ တစ်ခုဆီ ရောက်လာတဲ့ data ကို interface control နဲ့ စစ်တယ်။ ပြောင်းလဲမှုနဲ့ override တွေကိုလည်း သက်ဆိုင်ရာ user နဲ့ တွဲမှတ်တယ်။
+    narration: Figure 11-1 မှာ control တွေကို input၊ processing နဲ့ output ဆိုပြီး ခွဲပြထားတာ တွေ့ရမှာပါ။ Input မှာ လက်ခံထားတဲ့ စာရင်းထဲက item ပဲ ရွေးခွင့်ပေးတာ၊ စာရွက်နံပါတ် ပျောက်တာ စစ်တာနဲ့ ထပ်သွင်းတာ စစ်တာတွေ ပါပါတယ်။ Processing မှာတော့ စနစ်တစ်ခုကနေ တစ်ခုဆီ ရောက်လာတဲ့ data ကို interface control နဲ့ စစ်ပြီး၊ ပြောင်းလဲမှုနဲ့ override တွေကို သက်ဆိုင်ရာ user နဲ့ တွဲမှတ်ထားတာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 446–447 · Figure 11-1 · Input, processing and output
         url: urn:isbn:9781312665989
@@ -46,7 +46,7 @@ scenes:
         y: 0.7
   - id: reading-1-2
     chapter: PDF 446–447 · Figure 11-1 · Input, processing and output · ဆက်ဖတ်ရန်
-    narration: Output မှာ ထွက်လာတဲ့ error report ကို စစ်ပြီး ဖြေရှင်းတာ၊ လျှို့ဝှက် report ကို လိုအပ်တဲ့သူဆီပဲ ပို့တာ၊ မှန်ကန်တဲ့ transaction တွေ subsidiary ledger ကနေ general ledger ဆီ ရောက်လား စစ်တာတွေ ပါပါတယ်။
+    narration: နောက်ဆုံးအပိုင်းဖြစ်တဲ့ output ဘက်ကို ဆက်ကြည့်ရင်တော့ ထွက်လာတဲ့ error report တွေကို စစ်ပြီး ဖြေရှင်းတာ၊ လျှို့ဝှက် report တွေကို လိုအပ်တဲ့သူဆီပဲ ပို့ပေးတာနဲ့ မှန်ကန်တဲ့ transaction တွေ subsidiary ledger ကနေ general ledger ဆီ ရောက်မရောက် စစ်တာတွေ ပါဝင်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 446–447 · Figure 11-1 · Input, processing and output
         url: urn:isbn:9781312665989
@@ -60,7 +60,7 @@ scenes:
         y: 0.7
   - id: reading-2-1
     chapter: PDF 448 · Figure 11-2 · Segregation of duties
-    narration: စာအုပ်က purchase-to-pay ပုံမှာ Vendor ဆီ ငွေပေးတာကို Employee A က အတည်ပြုပြီး Employee B က ချက်ထုတ်ပေးတာ ပြထားပါတယ်။ Vendor invoice ကို စနစ်ထဲ သွင်းတာက တတိယလူ လုပ်ရမယ့် စာရင်းဘက် တာဝန်ပါ။ အတည်ပြုတာ၊ စာရင်းသွင်းပြီး စာရင်းညှိတာနဲ့ ပစ္စည်း ဒါမှမဟုတ် ငွေ ကိုင်တွယ်တာဆိုတဲ့ သုံးမျိုးကို ခွဲထားတာက segregation of duties ပါ။
+    narration: အခု purchase-to-pay ပုံလေးကို ကြည့်ကြည့်ရအောင်။ Vendor ဆီ ငွေပေးတာကို Employee A က အတည်ပြုပြီး Employee B က ချက်ထုတ်ပေးတာကို ပြထားပါတယ်။ Vendor invoice ကို စနစ်ထဲ သွင်းတာကတော့ တတိယလူ လုပ်ရမယ့် စာရင်းဘက် တာဝန်ပါ။ ဒီလို အတည်ပြုတာ၊ စာရင်းသွင်းပြီး စာရင်းညှိတာနဲ့ ပစ္စည်း ဒါမှမဟုတ် ငွေ ကိုင်တွယ်တာဆိုတဲ့ တာဝန်သုံးမျိုးကို ခွဲထားတာကို segregation of duties လို့ ခေါ်တာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 448 · Figure 11-2 · Segregation of duties
         url: urn:isbn:9781312665989
@@ -74,7 +74,7 @@ scenes:
         y: 0.67
   - id: reading-2-2
     chapter: PDF 448 · Figure 11-2 · Segregation of duties · ဆက်ဖတ်ရန်
-    narration: အဖွဲ့သေးလို့ အဲဒီတာဝန်တွေကို လူသီးသန့် မခွဲနိုင်တဲ့အခါ လွတ်နေတဲ့ အန္တရာယ်ကို တခြား control နဲ့ ဖြည့်ကာရပါတယ်။ ပုံထဲက Employee A နဲ့ Employee B တို့ ဘယ်အလုပ်ကို တာဝန်ယူထားလဲ အရင်ခွဲကြည့်ပါ။
+    narration: ဒါဆို အဖွဲ့သေးလို့ ဒီတာဝန်တွေကို လူသီးသန့် မခွဲနိုင်ရင် ဘယ်လိုလုပ်မလဲ။ အဲဒီအခါ လွတ်နေတဲ့ အန္တရာယ်ကို တခြား control တွေနဲ့ ပြန်ဖြည့်ကာပေးရပါတယ်။ အခု ပုံထဲက Employee A နဲ့ Employee B တို့ ဘယ်အလုပ်ကို တာဝန်ယူထားလဲ တစ်ချက် ခွဲကြည့်ရအောင်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 448 · Figure 11-2 · Segregation of duties
         url: urn:isbn:9781312665989
@@ -88,7 +88,7 @@ scenes:
         y: 0.67
   - id: reading-3-1
     chapter: PDF 449–450 · Role-based access and the accountant example
-    narration: Role-based access control မှာ user တစ်ယောက်ချင်းစီအတွက် အစကနေ permission စာရင်း ပြန်ဆောက်စရာမလိုဘဲ လုပ်ငန်းတာဝန်အလိုက် role တွေ သတ်မှတ်ပါတယ်။ စာအုပ်ထဲက accountant ဟာ ParentCompany A အောက်မှာ Company X အတွက် စာရင်းကိုင် role ရထားတယ်။ အဲဒီ role က ခွင့်ပြုထားတဲ့ company၊ accounting module နဲ့ transaction အတိုင်းအတာအတွင်း create၊ read၊ update၊ delete လုပ်ပိုင်ခွင့်တွေ ရှိနိုင်ပါတယ်။
+    narration: အခု role-based access control ကို ကြည့်ရအောင်။ User တစ်ယောက်ချင်းစီ permission စာရင်း အစကနေ မဆောက်ဘဲ လုပ်ငန်းတာဝန်အလိုက် role သတ်မှတ်ပေးတာပါ။ ဒီက accountant ဟာ ParentCompany A အောက်က Company X အတွက် စာရင်းကိုင် role ရထားပါတယ်။ အဲဒီ role မှာ ခွင့်ပြုထားတဲ့ company၊ accounting module နဲ့ transaction အတိုင်းအတာအတွင်း create၊ read၊ update၊ delete လုပ်ပိုင်ခွင့်တွေ ရှိနိုင်တာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 449–450 · Role-based access and the accountant example
         url: urn:isbn:9781312665989
@@ -101,7 +101,7 @@ scenes:
         zoom: 1
   - id: reading-3-2
     chapter: PDF 449–450 · Role-based access and the accountant example · ဆက်ဖတ်ရန်
-    narration: Accountant ဆိုတဲ့ အမည်တူရုံနဲ့ အခြား company ထဲက စာရင်းကို အလိုအလျောက် ဖတ်ခွင့်မရပါဘူး။ လုပ်ငန်းမှာ တာဝန်ခွဲထားတဲ့အတိုင်း system role တွေ ပြင်ဆင်ထားရင် segregation of duties ကို လိုက်နာစေပါတယ်။
+    narration: ဒါပေမဲ့ accountant ဆိုတဲ့ အမည်တူရုံနဲ့ တခြား company ထဲက စာရင်းကို အလိုအလျောက် ဖတ်ခွင့်မရပါဘူးနော်။ လုပ်ငန်းမှာ တာဝန်ခွဲထားတဲ့အတိုင်း system role တွေကို ပြင်ဆင်ထားရင် segregation of duties ကို လိုက်နာစေပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 449–450 · Role-based access and the accountant example
         url: urn:isbn:9781312665989
@@ -114,7 +114,7 @@ scenes:
         zoom: 1
   - id: reading-4-1
     chapter: PDF 450 · Auditing an application control
-    narration: Auditor က module ဘာလုပ်လဲဆိုတာ process map၊ လုပ်ထုံးလုပ်နည်းနဲ့ တာဝန်ရှိသူတွေဆီကနေ အရင် နားလည်အောင်လုပ်ပါတယ်။ ပြီးမှ ဘာလွဲနိုင်လဲ၊ အဲဒီအန္တရာယ်ကို ဘယ် control က ထိန်းထားလဲ မေးပါတယ်။ စာအုပ်ရဲ့ Purchasing ဥပမာမှာ quantity နဲ့ price ကို three-way match က တကယ်စစ်သလားဆိုတာ configuration ထဲ ဝင်ကြည့်နိုင်ပါတယ်။
+    narration: ဒါဆို application control တစ်ခုကို auditor က ဘယ်လို စစ်ဆေးသလဲ ဆက်ကြည့်ရအောင်။ အရင်ဆုံး process map၊ လုပ်ထုံးလုပ်နည်းနဲ့ တာဝန်ရှိသူတွေဆီကနေ module ဘာလုပ်လဲဆိုတာ နားလည်အောင် လုပ်ပါတယ်။ ပြီးမှ ဘာတွေ လွဲနိုင်လဲ၊ အဲဒီအန္တရာယ်ကို ဘယ် control က ထိန်းထားလဲ မေးတာပါ။ Purchasing ဥပမာမှာဆိုရင် quantity နဲ့ price ကို three-way match က တကယ်စစ်မစစ် configuration ထဲ ဝင်ကြည့်လို့ ရပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 450 · Auditing an application control
         url: urn:isbn:9781312665989
@@ -127,7 +127,7 @@ scenes:
         zoom: 1
   - id: reading-4-2
     chapter: PDF 450 · Auditing an application control · ဆက်ဖတ်ရန်
-    narration: Vendor နဲ့ invoice ထပ်တာကို စစ်ပေးသလား၊ လစာ data သုံးခွင့်ရသူစာရင်းမှာ တကယ်လိုအပ်တဲ့သူတွေပဲ ပါသလား၊ transaction ကို ရေးသွင်းခဲ့သူဆီ ပြန်လိုက်လို့ရလား ဆိုတာလည်း စစ်နိုင်ပါတယ်။ Control ရှိကြောင်း ပြောထားတာနဲ့ အလုပ်လုပ်ကြောင်း အထောက်အထားရတာက အဆင့်မတူပါဘူး။
+    narration: ဒါ့အပြင် vendor နဲ့ invoice ထပ်တာကို စစ်ပေးသလား၊ လစာ data သုံးခွင့်ရသူစာရင်းမှာ တကယ်လိုအပ်တဲ့သူတွေပဲ ပါရဲ့လား၊ transaction ကို ရေးသွင်းခဲ့သူဆီ ပြန်လိုက်လို့ ရသလားဆိုတာတွေလည်း စစ်နိုင်ပါတယ်။ Control ရှိတယ်လို့ ပြောထားရုံနဲ့ တကယ် အလုပ်လုပ်ကြောင်း အထောက်အထားရတာက အဆင့်ချင်း မတူပါဘူးနော်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 450 · Auditing an application control
         url: urn:isbn:9781312665989

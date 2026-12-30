@@ -32,7 +32,7 @@ runtime:
 scenes:
   - id: reading-1-1
     chapter: PDF 455–457 · Identity and access management
-    narration: Data center တံခါး ဝင်ခွင့်က physical access ပါ။ Server ထဲက ERP data သုံးခွင့်က logical access ပါ။ Identity and access management မှာ identification က ကိုယ်ဟာ ဘယ် user လဲဆိုတာ unique ID နဲ့ ဖော်ပြတဲ့အဆင့် ဖြစ်ပါတယ်။ Authentication က အဲဒီ user တကယ် ဟုတ်သလား စစ်ပါတယ်။ Authorization က စစ်ပြီးသားသူကို ဘယ် resource ပေါ် ဘာလုပ်ပိုင်ခွင့်ရှိလဲ ဆုံးဖြတ်ပေးတာပါ။
+    narration: Data center တံခါး ဝင်ခွင့်က physical access ဖြစ်ပြီး၊ server ထဲက ERP data သုံးခွင့်က logical access ပါ။ Identity and access management မှာ identification ဆိုတာ ကိုယ်ဟာ ဘယ် user လဲ unique ID နဲ့ ဖော်ပြတဲ့အဆင့်ပါ။ Authentication က အဲဒီ user တကယ် ဟုတ်မဟုတ် စစ်ပေးပါတယ်။ Authorization ကတော့ စစ်ပြီးသားသူကို ဘယ် resource ပေါ် ဘာလုပ်ပိုင်ခွင့်ရှိလဲ ဆုံးဖြတ်ပေးတာ ဖြစ်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 455–457 · Identity and access management
         url: urn:isbn:9781312665989
@@ -45,7 +45,7 @@ scenes:
         zoom: 1
   - id: reading-1-2
     chapter: PDF 455–457 · Identity and access management · ဆက်ဖတ်ရန်
-    narration: ဝင်ခွင့်ရပြီးတာနဲ့ record တိုင်းကို ပြင်ခွင့် ရသွားတာမျိုး မဖြစ်အောင် role ကို နောက်ဆုံးအဆင့်မှာ စစ်ပေးပါတယ်။
+    narration: ဒီတော့ စနစ်ထဲ ဝင်ခွင့်ရပြီးတာနဲ့ record တိုင်းကို ပြင်ခွင့် ရသွားတာမျိုး မဖြစ်အောင်၊ နောက်ဆုံးအဆင့်မှာ role ကို သေချာ စစ်ပေးထားတာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 455–457 · Identity and access management
         url: urn:isbn:9781312665989
@@ -58,7 +58,7 @@ scenes:
         zoom: 1
   - id: reading-2-1
     chapter: PDF 457–458 · Figure 11-6 · Authentication and lifecycle controls
-    narration: Password က user သိတဲ့အရာ၊ security token က user ဆီမှာရှိတဲ့အရာ၊ လက်ဗွေက user ရဲ့ ကိုယ်ပိုင်လက္ခဏာပါ။ အထောက်အထား အမျိုးအစား မတူတာတွေ တွဲစစ်ပေးရင် ဝင်ခွင့်ကို ပိုထိန်းနိုင်ပါတယ်။ Figure ဆယ့်တစ် ခြောက် မှာ access ပေးခဲ့တဲ့ approval ကို မှတ်ဖို့၊ privileged account ကို လိုအပ်တဲ့သူတွေဆီ ကန့်သတ်ဖို့နဲ့ တာဝန်ပြောင်းတာ ဒါမှမဟုတ် အလုပ်ထွက်တာနဲ့ အခွင့်အရေးကို ပြန်ညှိဖို့ ပြထားပါတယ်။
+    narration: Password က user သိတဲ့အရာ၊ security token က user ဆီမှာရှိတဲ့အရာ၊ လက်ဗွေက ကိုယ်ပိုင်လက္ခဏာ ဖြစ်ပါတယ်။ မတူတဲ့ အထောက်အထားတွေ တွဲစစ်ပေးရင် ဝင်ခွင့်ကို ပိုထိန်းနိုင်တာပေါ့။ Figure 11-6 မှာ access ပေးခဲ့တဲ့ approval မှတ်ဖို့၊ privileged account ကို လိုအပ်သူတွေဆီ ကန့်သတ်ဖို့နဲ့ တာဝန်ပြောင်းတာ ဒါမှမဟုတ် အလုပ်ထွက်တာနဲ့ အခွင့်အရေး ပြန်ညှိဖို့ ပြထားတာ တွေ့ရမှာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 457–458 · Figure 11-6 · Authentication and lifecycle controls
         url: urn:isbn:9781312665989
@@ -71,7 +71,7 @@ scenes:
         zoom: 1
   - id: reading-2-2
     chapter: PDF 457–458 · Figure 11-6 · Authentication and lifecycle controls · ဆက်ဖတ်ရန်
-    narration: Network ကို အပိုင်းခွဲတာနဲ့ ERP database ဆီ တိုက်ရိုက်ဝင်ခွင့် ပိတ်ထားတာတို့ကလည်း သတင်းအချက်အလက် ကာကွယ်မှုအလွှာတွေ ဖြစ်ပါတယ်။ စာအုပ်ထဲက ဒီဇယားကို ဝင်ခွင့် အတည်ပြုတဲ့အချိန်ကနေ ရပ်ဆိုင်းတဲ့အချိန်အထိ လိုက်ဖတ်ကြည့်ပါ။
+    narration: ဒါ့အပြင် network ကို အပိုင်းခွဲထားတာနဲ့ ERP database ဆီ တိုက်ရိုက်ဝင်ခွင့် ပိတ်ထားတာတွေကလည်း သတင်းအချက်အလက် ကာကွယ်မှုအလွှာတွေ ဖြစ်ပါတယ်။ ဒီစာမျက်နှာက ဇယားလေးကို ဝင်ခွင့် အတည်ပြုချိန်ကနေ ရပ်ဆိုင်းချိန်အထိ အဆင့်ဆင့် လိုက်ဖတ်ကြည့်ရအောင်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 457–458 · Figure 11-6 · Authentication and lifecycle controls
         url: urn:isbn:9781312665989
@@ -84,7 +84,7 @@ scenes:
         zoom: 1
   - id: reading-3-1
     chapter: PDF 459 · Figure 11-7 · Data center controls
-    narration: Data center မှာ တံခါးဝင်ခွင့်၊ စောင့်ကြည့်ကင်မရာနဲ့ ဝင်ခွင့်ရှိသူစာရင်းတို့က နေရာကို ကာကွယ်ပေးတယ်။ Backup မိတ္တူတွေကို နေရာခွဲထားတာ၊ မီးဘေးကာကွယ်တာနဲ့ အသုံးမပြုတော့တဲ့ drive တွေကို စနစ်တကျ ဖျက်သိမ်းတာက data ကို ကာကွယ်ပေးပါတယ်။ မီးပျက်ချိန် သုံးဖို့ UPS နဲ့ မီးစက်၊ ပျက်သွားရင် ပြန်တင်ဖို့ recovery plan လည်း လိုပါတယ်။ Reliability က သတ်မှတ်ထားတဲ့ အခြေအနေ၊ အချိန်အတွင်း လုပ်ရမယ့်အလုပ်ကို ဆက်လုပ်နိုင်စွမ်းပါ။
+    narration: Data center မှာ တံခါးဝင်ခွင့်၊ စောင့်ကြည့်ကင်မရာနဲ့ ဝင်ခွင့်ရှိသူစာရင်းက နေရာကို ကာကွယ်ပေးပါတယ်။ Backup မိတ္တူ နေရာခွဲထားတာ၊ မီးဘေးကာကွယ်တာနဲ့ မသုံးတော့တဲ့ drive တွေ စနစ်တကျ ဖျက်သိမ်းတာက data ကို ကာကွယ်ပေးတာပါ။ မီးပျက်ချိန် UPS နဲ့ မီးစက်၊ ပျက်ရင် ပြန်တင်ဖို့ recovery plan လည်း လိုပါတယ်။ Reliability ဆိုတာ သတ်မှတ်အခြေအနေ၊ အချိန်အတွင်း အလုပ်ဆက်လုပ်နိုင်စွမ်း ဖြစ်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 459 · Figure 11-7 · Data center controls
         url: urn:isbn:9781312665989
@@ -97,7 +97,7 @@ scenes:
         zoom: 1
   - id: reading-3-2
     chapter: PDF 459 · Figure 11-7 · Data center controls · ဆက်ဖတ်ရန်
-    narration: Availability ကိုတော့ လိုတဲ့အချိန် စနစ်ကို သုံးနိုင်သလားဆိုတာနဲ့ ကြည့်ပါတယ်။ ပျက်သွားရင် ပြန်တင်ရတဲ့အချိန်က availability ကို သက်ရောက်ပါတယ်။
+    narration: အဲဒါနဲ့ တွဲမှတ်ရမယ့် availability ကိုတော့ လိုတဲ့အချိန် စနစ်ကို သုံးနိုင်ရဲ့လားဆိုတာနဲ့ ကြည့်ပါတယ်။ စနစ်ပျက်သွားရင် ပြန်တင်ရတဲ့အချိန်က availability ကို သက်ရောက်သွားတာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 459 · Figure 11-7 · Data center controls
         url: urn:isbn:9781312665989

@@ -32,7 +32,7 @@ runtime:
 scenes:
   - id: reading-1-1
     chapter: PDF 311–312 · Figure 8-1 · Contact to contract to cash
-    narration: ဝင်ငွေ ရဖို့ အော်ဒါကို စာရင်းသွင်းပြီး ပို့ပေးရသလို customer ပြန်လာချင်အောင် သူ့လိုအပ်ချက်ကိုလည်း သိထားရတယ်။ အခန်းရဲ့ ရှေ့ပိုင်းမှာ sales transaction တွေကို ERP ထဲ ဘယ်လို လိုက်နိုင်လဲ ကြည့်မယ်။ ပြီးရင် CRM က customer နဲ့ ဆက်ဆံရေးတစ်လျှောက် ဌာနတွေကို ဘယ်လိုချိတ်ပေးလဲ ဆက်ကြည့်မယ်။ Figure 8-1 မှာ စတင်ဆက်သွယ်ချိန်ကနေ order ရပြီး ငွေဝင်ချိန်အထိ လမ်းကြောင်းတစ်ခုလုံး ရှိတယ်။
+    narration: လုပ်ငန်းတစ်ခု ဝင်ငွေရဖို့ အော်ဒါစာရင်းသွင်းပြီး ပို့ပေးရသလို customer ပြန်လာချင်အောင် သူ့လိုအပ်ချက်ကိုလည်း သိထားရပါတယ်။ အခန်းရဲ့ ရှေ့ပိုင်းမှာ sales transaction တွေကို ERP ထဲ ဘယ်လိုလိုက်နိုင်လဲ ကြည့်ကြမယ်။ ပြီးရင် CRM က customer ဆက်ဆံရေးတစ်လျှောက် ဌာနတွေကို ဘယ်လိုချိတ်ပေးလဲ ဆက်ကြည့်ပါမယ်။ Figure 8-1 ထဲမှာ စတင်ဆက်သွယ်ချိန်ကနေ order ရပြီး ငွေဝင်ချိန်အထိ လမ်းကြောင်းတစ်ခုလုံးကို တွေ့ရမှာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 311–312 · Figure 8-1 · Contact to contract to cash
         url: urn:isbn:9781312665989
@@ -46,7 +46,7 @@ scenes:
         y: 0.8
   - id: reading-1-2
     chapter: PDF 311–312 · Figure 8-1 · Contact to contract to cash · ဆက်ဖတ်ရန်
-    narration: Quotation ကစပြီး ကြည့်ရင် quote-to-cash၊ အတည်ပြုအော်ဒါကစပြီး ကြည့်ရင် order-to-cash လို့ ခေါ်တယ်။
+    narration: အဲဒီလမ်းကြောင်းကိုပဲ quotation ကနေ စပြီး ကြည့်ရင် quote-to-cash၊ အတည်ပြုအော်ဒါကနေ စပြီး ကြည့်ရင်တော့ order-to-cash လို့ ခေါ်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 311–312 · Figure 8-1 · Contact to contract to cash
         url: urn:isbn:9781312665989
@@ -60,7 +60,7 @@ scenes:
         y: 0.8
   - id: reading-2-1
     chapter: PDF 313–314 · Qualifying a lead
-    narration: Lead ထဲမှာ ဝယ်နိုင်ခြေရှိသူ သိလာပေမဲ့ သူ့လိုအပ်ချက်နဲ့ ဝယ်နိုင်ခြေကို မသိရသေးဘူး။ ကုမ္ပဏီက marketing list၊ တွေ့ဆုံမှု ဒါမှမဟုတ် web form ကနေ lead ရနိုင်တယ်။ Qualify လုပ်တဲ့အခါ အနီးကပ် လိုအပ်ချက် ရှိသလား၊ တကယ်ဆုံးဖြတ်မယ့်သူနဲ့ စကားပြောနေတာလား၊ သုံးနိုင်တဲ့ ငွေရှိသလား စစ်ပါ။ ကိုက်ညီရင် prospect ဖြစ်လာပြီး ဝယ်ဖို့အလားအလာကုန်ရင် lead ပိတ်တယ်။
+    narration: Lead မှာ ဝယ်နိုင်ခြေရှိသူကို သိလာပေမဲ့ သူ့လိုအပ်ချက်နဲ့ ဝယ်နိုင်ခြေကို မသိရသေးပါဘူး။ ကုမ္ပဏီက marketing list၊ တွေ့ဆုံမှု ဒါမှမဟုတ် web form ကနေ lead ရနိုင်တယ်။ Qualify လုပ်တဲ့အခါ အနီးကပ် လိုအပ်ချက် ရှိသလား၊ တကယ်ဆုံးဖြတ်မယ့်သူနဲ့ ပြောနေတာလား၊ သုံးနိုင်တဲ့ ငွေရှိသလား စစ်ရပါတယ်။ ကိုက်ညီရင် prospect ဖြစ်လာပြီး ဝယ်ဖို့အလားအလာ ကုန်ရင်တော့ lead ပိတ်လိုက်တာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 313–314 · Qualifying a lead
         url: urn:isbn:9781312665989
@@ -73,7 +73,7 @@ scenes:
         zoom: 1
   - id: reading-2-2
     chapter: PDF 313–314 · Qualifying a lead · ဆက်ဖတ်ရန်
-    narration: စာအုပ်ထဲက hardware ရောင်းသူက IT မန်နေဂျာနဲ့ ပြောလို့ server အသစ်တွေ ဝယ်ဖို့ လိုတယ်ဆိုတာ သိမှ သီးခြားရောင်းချခွင့် opportunity တစ်ခုကို စနစ်ထဲ မှတ်နိုင်တာပါ။
+    narration: ဥပမာ ဒီစာမျက်နှာထဲက hardware ရောင်းသူကို ကြည့်ကြည့်ရအောင်။ IT မန်နေဂျာနဲ့ စကားပြောကြည့်လို့ server အသစ်တွေ ဝယ်ဖို့ လိုနေမှန်း သိရမှပဲ သီးခြားရောင်းချခွင့် opportunity တစ်ခုကို စနစ်ထဲ မှတ်နိုင်တာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 313–314 · Qualifying a lead
         url: urn:isbn:9781312665989
@@ -86,7 +86,7 @@ scenes:
         zoom: 1
   - id: reading-3-1
     chapter: PDF 314–315 · Quotation and available to promise
-    narration: Quotation က ဘယ်ဈေးနဲ့ ဘယ်အချိန်အတွင်း ပို့မယ်ဆိုတဲ့ ကမ်းလှမ်းချက်ပါ။ Prospect က လက်ခံရင် credit နဲ့ ဝယ်တဲ့သူအတွက် credit check ဖြတ်ပြီး quotation ကို sales order ပြောင်းတယ်။ Order ထဲမှာ ပစ္စည်း၊ ဈေး၊ ပို့ဆောင်မယ့်အသေးစိတ်၊ ပေးချေမှုစည်းကမ်းနဲ့ လိုတဲ့ပို့ရက်ကို မှတ်တယ်။ Available to promise က တောင်းထားတဲ့ရက်အတွက် အရေအတွက်ပြည့်အောင် ပို့နိုင်မလား စစ်တယ်။
+    narration: နောက်တစ်ဆင့်ဖြစ်တဲ့ quotation ကတော့ ဘယ်ဈေးနဲ့ ဘယ်အချိန်အတွင်း ပို့ပေးမယ်ဆိုတဲ့ ကမ်းလှမ်းချက်ပါ။ Prospect က လက်ခံရင် credit နဲ့ ဝယ်သူအတွက် credit check ဖြတ်ပြီး quotation ကို sales order ပြောင်းပါတယ်။ Order ထဲမှာ ပစ္စည်း၊ ဈေး၊ ပို့ဆောင်မယ့်အသေးစိတ်၊ ပေးချေမှုစည်းကမ်းနဲ့ လိုတဲ့ပို့ရက်တွေ မှတ်ထားတာပေါ့။ Available to promise ကတော့ တောင်းထားတဲ့ရက်အတွက် အရေအတွက်ပြည့်အောင် ပို့နိုင်မလား စစ်ပေးတာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 314–315 · Quotation and available to promise
         url: urn:isbn:9781312665989
@@ -100,7 +100,7 @@ scenes:
         y: 0.75
   - id: reading-3-2
     chapter: PDF 314–315 · Quotation and available to promise · ဆက်ဖတ်ရန်
-    narration: အရောင်း၊ သိုလှောင်မှုနဲ့ ထုတ်လုပ်ရေး ဒေတာ ဆုံမှ အဲဒီရက်ကို သေချာပြန်ကတိပေးနိုင်တယ်။
+    narration: ဘာကြောင့်လဲဆိုတော့ အရောင်း၊ သိုလှောင်မှုနဲ့ ထုတ်လုပ်ရေး data တွေ ဆုံမှပဲ အဲဒီပို့ရက်ကို သေချာပြန်ကတိပေးနိုင်တာမို့ပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 314–315 · Quotation and available to promise
         url: urn:isbn:9781312665989
@@ -114,7 +114,7 @@ scenes:
         y: 0.75
   - id: reading-4-1
     chapter: PDF 316 · Figure 8-2 · Philly Bikes sales order
-    narration: Figure 8-2 မှာ Philly Bikes အတွက် ပစ္စည်းသုံးမျိုးရဲ့ စုစုပေါင်း ဒေါ်လာ ၁၁,၇၅၀ ဖြစ်တာကို ရှာပါ။ ပို့မယ့် စက်ရုံက Miami ဖြစ်ပြီး သယ်ယူပို့ဆောင်ရေးစည်းကမ်းမှာ free on board၊ ပေးချေမှုမှာ ချက်ချင်းပေးရမယ်လို့ ပါတယ်။ တူညီတဲ့စာရွက်ပေါ်မှာပဲ ဘယ်သူရမယ်၊ ဘာရမယ်၊ ဘယ်ကပို့မယ်နဲ့ ဘယ်အချိန်ပေးရမယ်ဆိုတာ တစ်နေရာတည်း တွေ့ရတယ်။ အော်ဒါတင်ပြီးတာကို customer သိဖို့ order acknowledgement ပို့တယ်။
+    narration: Figure 8-2 ထဲမှာ Philly Bikes အတွက် ပစ္စည်းသုံးမျိုး စုစုပေါင်း ဒေါ်လာ ၁၁,၇၅၀ ဖြစ်နေတာကို ရှာကြည့်ရအောင်။ ပို့မယ့်စက်ရုံက Miami ဖြစ်ပြီး သယ်ယူပို့ဆောင်ရေးစည်းကမ်းမှာ free on board၊ ပေးချေမှုမှာ ချက်ချင်းပေးရမယ်လို့ ပါပါတယ်။ ဒီစာရွက်တစ်ရွက်တည်းမှာပဲ ဘယ်သူရမယ်၊ ဘာရမယ်၊ ဘယ်ကပို့မယ်နဲ့ ဘယ်အချိန်ပေးရမယ်ဆိုတာ အစုံတွေ့ရမှာပါ။ အော်ဒါတင်ပြီးတာကို customer သိဖို့ order acknowledgement ပို့ပေးပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 316 · Figure 8-2 · Philly Bikes sales order
         url: urn:isbn:9781312665989
@@ -128,7 +128,7 @@ scenes:
         y: 0.12
   - id: reading-4-2
     chapter: PDF 316 · Figure 8-2 · Philly Bikes sales order · ဆက်ဖတ်ရန်
-    narration: ဒီအဆင့်ရောက်ရင် prospect က ပစ္စည်းလက်ခံပြီး ငွေပေးဖို့ တာဝန်ရှိတဲ့ account ဖြစ်လာပြီ။
+    narration: ဒီအဆင့်ရောက်ရင်တော့ prospect က ပစ္စည်းလက်ခံပြီး ငွေပေးဖို့ တာဝန်ရှိတဲ့ account တစ်ခု ဖြစ်လာပါပြီ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 316 · Figure 8-2 · Philly Bikes sales order
         url: urn:isbn:9781312665989

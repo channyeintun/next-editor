@@ -32,7 +32,7 @@ runtime:
 scenes:
   - id: reading-1-1
     chapter: PDF 108–109 · Reengineering and process vision
-    narration: BPR မှာ စရိတ်၊ အရည်အသွေး၊ ဝန်ဆောင်မှုနဲ့ အမြန်နှုန်းလို ရလဒ်တွေ သိသိသာသာ ပြောင်းလဲအောင် process ကို အခြေခံကနေ ပြန်ဒီဇိုင်းချတယ်။ Hammer လေ့လာခဲ့တဲ့ company တွေက ကိုယ့်ရဲ့ core competency ကို ဖျက်ပစ်တာထက် အဲဒီအလုပ် လုပ်ပုံကို ထိရောက်အောင် ပြောင်းခဲ့တယ်။ စာအုပ်ထဲက ရာခိုင်နှုန်းတန်းတွေကို သုတေသနတစ်ခုရဲ့ ခန့်မှန်းခွဲခြားနည်းအဖြစ် ဖတ်ပါ။
+    narration: BPR မှာ စရိတ်၊ အရည်အသွေး၊ ဝန်ဆောင်မှုနဲ့ အမြန်နှုန်းလို ရလဒ်တွေ သိသိသာသာ ပြောင်းလဲအောင် process ကို အခြေခံကနေ ပြန်ဒီဇိုင်းချတာပါ။ Hammer လေ့လာခဲ့တဲ့ company တွေက ကိုယ့် core competency ကို ဖျက်ပစ်တာထက်၊ အဲဒီအလုပ် လုပ်ပုံကို ထိရောက်အောင် ပြောင်းခဲ့ကြပါတယ်။ ဒီစာမျက်နှာက ရာခိုင်နှုန်းတန်းတွေကိုတော့ သုတေသနတစ်ခုရဲ့ ခန့်မှန်းခွဲခြားနည်းအဖြစ် ဖတ်ကြည့်ပါနော်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 108–109 · Reengineering and process vision
         url: urn:isbn:9781312665989
@@ -45,7 +45,7 @@ scenes:
         zoom: 1
   - id: reading-1-2
     chapter: PDF 108–109 · Reengineering and process vision · ဆက်ဖတ်ရန်
-    narration: Clean slate နည်းမှာ လက်ရှိ as-is process ကို နားလည်ပြီး ဘာနဲ့မှ မကန့်သတ်သေးဘဲ ဘယ်လို to-be process ရချင်လဲ အရင် တည်ဆောက်တယ်။
+    narration: နောက်တစ်မျက်နှာက clean slate နည်းမှာဆိုရင်တော့ လက်ရှိ as-is process ကို အရင် နားလည်အောင် လုပ်ပြီး၊ ဘာနဲ့မှ မကန့်သတ်သေးဘဲ ဘယ်လို to-be process မျိုး ရချင်လဲ အရင် တည်ဆောက်ကြတာ ဖြစ်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 108–109 · Reengineering and process vision
         url: urn:isbn:9781312665989
@@ -58,7 +58,7 @@ scenes:
         zoom: 1
   - id: reading-2-1
     chapter: PDF 110 · Figure 3-2 · Handoffs, data and coordination
-    narration: Hammer ရဲ့ ပထမအုပ်စုအဖြစ် အလုပ်ရလဒ် သုံးမယ့်သူကို အလုပ်မှာ ပါဝင်စေတာ၊ ဆုံးဖြတ်ဖို့လိုတဲ့ data ကို ဝန်ထမ်းဆီ ပေးတာ၊ နေရာကွဲတဲ့ resource တွေအတွက် database အတူသုံးတာနဲ့ အပြိုင်လုပ်နေတဲ့ အဆင့်တွေကို ရလဒ်ပြီးမှ စုပေါင်းတာထက် လုပ်နေတုန်း ချိတ်ပေးတာကို ကြည့်ပါ။ တစ်ချက်စီမှာ စောင့်ရတဲ့အဆင့်နဲ့ ထပ်လွှဲရတဲ့အဆင့်ကို ဘယ်လို လျှော့သလဲ မေးပါ။
+    narration: Figure 3-2 ထဲက Hammer ရဲ့ ပထမအုပ်စုကို လိုက်ကြည့်ကြမယ်။ အလုပ်ရလဒ် သုံးမယ့်သူကို အလုပ်မှာ ပါဝင်စေတာ၊ ဆုံးဖြတ်ဖို့လိုတဲ့ data ကို ဝန်ထမ်းဆီ ပေးတာ၊ နေရာကွဲ resource တွေအတွက် database အတူသုံးတာနဲ့ အပြိုင်အဆင့်တွေကို ရလဒ်ပြီးမှ ပေါင်းတာထက် လုပ်နေတုန်း ချိတ်ပေးတာတွေ ပါပါတယ်။ တစ်ချက်စီက စောင့်ရတဲ့အဆင့်နဲ့ ထပ်လွှဲရတဲ့အဆင့်ကို ဘယ်လို လျှော့ပေးသလဲ တွေးကြည့်ရအောင်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 110 · Figure 3-2 · Handoffs, data and coordination
         url: urn:isbn:9781312665989
@@ -71,7 +71,7 @@ scenes:
         zoom: 1
   - id: reading-2-2
     chapter: PDF 110 · Figure 3-2 · Handoffs, data and coordination · ဆက်ဖတ်ရန်
-    narration: အလုပ်တစ်ခုကို ဘယ်ဌာနပိုင်လဲဆိုတာထက် အစအဆုံး process ပေါ်မှာ ဖွဲ့တာက အဲဒီလမ်းကြောင်းကို မြင်ရစေတယ်။
+    narration: ဒီတော့ အလုပ်တစ်ခုကို ဘယ်ဌာနပိုင်လဲဆိုတာထက် အစအဆုံး process ပေါ်မှာ အခြေခံပြီး ဖွဲ့လိုက်မှပဲ၊ အဲဒီလမ်းကြောင်းတစ်ခုလုံးကို ရှင်းရှင်းလင်းလင်း မြင်ရတာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 110 · Figure 3-2 · Handoffs, data and coordination
         url: urn:isbn:9781312665989
@@ -85,7 +85,7 @@ scenes:
         y: 0.67
   - id: reading-3-1
     chapter: PDF 110 · Figure 3-2 · Decisions, self-service and capture
-    narration: ကုမ္ပဏီ ကိုယ်စားလှယ်ဆီ အမြဲ သွားစရာမလိုအောင် routine task ကို အကျိုးခံစားမယ့်သူဆီ self-service အဖြစ် ပေးနိုင်တယ်။ ဆုံးဖြတ်ချက်ကို အလုပ်ဖြစ်တဲ့နေရာမှာ ချပြီး လိုအပ်တဲ့ control ကို process ထဲက အဆင့်မှာပဲ ထည့်ပေးရတယ်။ Data ကို ဖြစ်တဲ့နေရာမှာ တစ်ခါပဲ ဖမ်းပြီး လိုသူတွေဆီ ဖြန့်ပေးတဲ့အခါ နောက်အဆင့်မှာ ထပ်ဖြည့်ရမယ့် အလုပ် လျော့တယ်။ To-be ပုံစံ ရပြီဆိုရင် as-is နဲ့ ကြားက gap ကို ရှာပြီး ဖြည့်မယ့် အစီအစဉ် ချရတယ်။
+    narration: ကုမ္ပဏီ ကိုယ်စားလှယ်ဆီ အမြဲ သွားမနေရအောင် routine task ကို အကျိုးခံစားမယ့်သူဆီ self-service ပေးနိုင်ပါတယ်။ ဆုံးဖြတ်ချက်ကို အလုပ်ဖြစ်တဲ့နေရာမှာ ချပြီး၊ လိုအပ်တဲ့ control ကို process အဆင့်ထဲမှာပဲ ထည့်ပေးရတာပါ။ Data ကို ဖြစ်တဲ့နေရာမှာ တစ်ခါပဲ ဖမ်းပြီး လိုသူတွေဆီ ဖြန့်ပေးရင် နောက်အဆင့် ထပ်ဖြည့်ရတာ လျော့သွားမယ်လေ။ To-be ပုံစံ ရပြီဆိုမှ as-is နဲ့ gap ကို ရှာပြီး ဖြည့်မယ့် အစီအစဉ် ချရတာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 110 · Figure 3-2 · Decisions, self-service and capture
         url: urn:isbn:9781312665989
@@ -98,7 +98,7 @@ scenes:
         zoom: 1
   - id: reading-4-1
     chapter: PDF 110 · Harley-Davidson purchasing case
-    narration: Harley-Davidson က ဝယ်ယူရေးအဖွဲ့ရဲ့ အချိန် ၈၅ ရာခိုင်နှုန်းလောက်ကို inventory စစ်တာ၊ order အမြန်ရအောင် လိုက်တာနဲ့ data သွင်းတာတွေမှာ သုံးနေကြောင်း တွေ့တယ်။ Supplier relationship တည်ဆောက်တာ၊ supplier performance၊ quality၊ cost နဲ့ timing တိုးတက်အောင်လုပ်တာတွေမှာ အချိန် ၇၀ ရာခိုင်နှုန်း သုံးနိုင်ဖို့ ရည်ရွယ်ခဲ့တယ်။ လက်ရှိ process ကို တစ်နှစ်ခွဲနီးပါး လေ့လာပြီးမှ process အသစ် ချတယ်။
+    narration: Harley-Davidson မှာ ဝယ်ယူရေးအဖွဲ့ အချိန် ၈၅ ရာခိုင်နှုန်းလောက်ကို inventory စစ်တာ၊ order အမြန်ရအောင် လိုက်တာနဲ့ data သွင်းတာမှာ သုံးနေတာ တွေ့ခဲ့ပါတယ်။ Supplier relationship တည်ဆောက်တာနဲ့ supplier performance၊ quality၊ cost၊ timing တိုးတက်ဖို့ အချိန် ၇၀ ရာခိုင်နှုန်း သုံးနိုင်အောင် ရည်ရွယ်ခဲ့တာပါ။ လက်ရှိ process ကို တစ်နှစ်ခွဲနီးပါး လေ့လာပြီးမှ process အသစ် ချခဲ့ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 110 · Harley-Davidson purchasing case
         url: urn:isbn:9781312665989
@@ -111,7 +111,7 @@ scenes:
         zoom: 1
   - id: reading-4-2
     chapter: PDF 110 · Harley-Davidson purchasing case · ဆက်ဖတ်ရန်
-    narration: အဲဒီနောက်မှ ကိုယ်လိုချင်တဲ့ နည်းလမ်းကို ပံ့ပိုးနိုင်မယ့် ERP ရှာတာက ဒီဖြစ်ရပ်ရဲ့ အစဉ်ပါ။
+    narration: အဲဒီလို process အသစ် ချပြီးမှပဲ ကိုယ်လိုချင်တဲ့ နည်းလမ်းကို ပံ့ပိုးပေးနိုင်မယ့် ERP ကို ရှာခဲ့တာက ဒီဖြစ်ရပ်ရဲ့ အဓိက အစဉ်လိုက်ပါပဲ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 110 · Harley-Davidson purchasing case
         url: urn:isbn:9781312665989

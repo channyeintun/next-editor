@@ -32,7 +32,7 @@ runtime:
 scenes:
   - id: reading-1-1
     chapter: PDF 366 · SRM collaboration and sourcing
-    narration: Purchasing က order၊ receipt နဲ့ invoice လုပ်တာကို စနစ်တကျ ဆောင်ရွက်ပေးတယ်။ Supplier Relationship Management ကတော့ နှစ်ဦးဘက် လိုအပ်ချက်၊ ပြန်ဖြည့်မယ့် မူဝါဒနဲ့ နှစ်ရှည်စာချုပ်ကို ညှိဖို့ သုံးတယ်။ RFQ၊ အပြိုင်လေလံနဲ့ စာချုပ်ညှိနှိုင်းရေးရှိတော့ ကုမ္ပဏီအနှံ့ လိုနေတဲ့ ပမာဏကို စုပြီး အဓိက supplier နဲ့ ဆွေးနွေးနိုင်တယ်။
+    narration: Purchasing က order၊ receipt နဲ့ invoice တွေကို စနစ်တကျ လုပ်ဆောင်ပေးပါတယ်။ ဒါဆို Supplier Relationship Management က ဘာအတွက် သုံးသလဲ။ နှစ်ဖက် လိုအပ်ချက်၊ ပြန်ဖြည့်မယ့် မူဝါဒနဲ့ နှစ်ရှည်စာချုပ်တွေကို ညှိနှိုင်းဖို့ သုံးတာပါ။ RFQ၊ အပြိုင်လေလံနဲ့ စာချုပ်ညှိနှိုင်းရေးတွေ ပါလာတော့၊ ကုမ္ပဏီအနှံ့ လိုနေတဲ့ ပမာဏကို စုစည်းပြီး အဓိက supplier နဲ့ ဆွေးနွေးနိုင်တာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 366 · SRM collaboration and sourcing
         url: urn:isbn:9781312665989
@@ -46,7 +46,7 @@ scenes:
         y: 0.7
   - id: reading-1-2
     chapter: PDF 366 · SRM collaboration and sourcing · ဆက်ဖတ်ရန်
-    narration: Portal မှာ buyer က ပို့ဆောင်မှုအဆင့်ကို မြင်ပြီး supplier က buyer ရဲ့ လက်ကျန်နဲ့ forecast ကို ဖတ်နိုင်တယ်။ အချိန်မီ ဖြည့်မယ့် အစီအစဉ်ကို နှစ်ဦးလုံး အကျိုးရှိအောင် ညှိဖို့ ဒီအချက်အလက်က အရေးပါတယ်။
+    narration: အဲဒီအပြင် portal ပေါ်မှာ buyer က ပို့ဆောင်မှုအဆင့်ကို မြင်နိုင်ပြီး၊ supplier ကလည်း buyer ရဲ့ လက်ကျန်နဲ့ forecast ကို ဖတ်နိုင်ပါတယ်။ အချိန်မီ ပြန်ဖြည့်မယ့် အစီအစဉ်ကို နှစ်ဦးလုံး အကျိုးရှိအောင် ညှိဖို့ ဒီအချက်အလက်တွေက တကယ် အရေးပါတာလေ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 366 · SRM collaboration and sourcing
         url: urn:isbn:9781312665989
@@ -60,7 +60,7 @@ scenes:
         y: 0.7
   - id: reading-2-1
     chapter: PDF 366–367 · Supplier performance and spend analysis
-    narration: Supplier performance management မှာ အရည်အသွေး၊ ပို့ဆောင်ချိန်၊ စရိတ်နဲ့ တုံ့ပြန်မှုကို တိုင်းတယ်။ စာအုပ်က ပတ်ဝန်းကျင်ဆိုင်ရာ လုပ်ဆောင်ချက်တွေကိုပါ အသုံးပြုနိုင်တဲ့အချက်အဖြစ် ထည့်ပြထားတယ်။ Spend analysis မှာ ကုမ္ပဏီဝယ်ယူငွေတွေကို အမျိုးအစားခွဲပြီး မလိုအပ်တဲ့ သုံးငွေရှိလား၊ တစ်မျိုးတည်းကို supplier အရမ်းများနေလား၊ စာချုပ်မရှိဘဲ ဝယ်နေတာလား ကြည့်တယ်။
+    narration: ဆက်ကြည့်ရအောင်။ Supplier performance management မှာ အရည်အသွေး၊ ပို့ဆောင်ချိန်၊ စရိတ်နဲ့ တုံ့ပြန်မှုတွေကို တိုင်းတာပါတယ်။ ဒီစာမျက်နှာမှာ ပတ်ဝန်းကျင်ဆိုင်ရာ လုပ်ဆောင်ချက်တွေကိုပါ ထည့်သွင်းအသုံးပြုနိုင်တဲ့အချက်အဖြစ် တွေ့ရပါမယ်။ Spend analysis မှာတော့ ကုမ္ပဏီဝယ်ယူငွေတွေကို အမျိုးအစားခွဲပြီး မလိုအပ်တဲ့ သုံးငွေ ရှိသလား၊ တစ်မျိုးတည်းကို supplier အရမ်းများနေသလား၊ စာချုပ်မရှိဘဲ ဝယ်နေတာလား စစ်ကြည့်တာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 366–367 · Supplier performance and spend analysis
         url: urn:isbn:9781312665989
@@ -74,7 +74,7 @@ scenes:
         y: 0.95
   - id: reading-2-2
     chapter: PDF 366–367 · Supplier performance and spend analysis · ဆက်ဖတ်ရန်
-    narration: Contract management မှာ ဌာနအနှံ့ သုံးငွေကိုစုပြီး သင့်တော်တဲ့ supplier နဲ့ ဗဟိုစာချုပ် ချုပ်နိုင်တယ်။ တိုင်းတာမှုရလဒ်က ဘာစာချုပ်ကို ပြန်ညှိသင့်လဲ ဆုံးဖြတ်ဖို့ အသုံးဝင်တယ်။
+    narration: အဲဒီကနေ contract management ဘက် ဆက်ကြည့်ရင်၊ ဌာနအနှံ့ သုံးငွေတွေကို စုပြီး သင့်တော်တဲ့ supplier နဲ့ ဗဟိုစာချုပ် ချုပ်နိုင်ပါတယ်။ အရင်တိုင်းတာထားတဲ့ ရလဒ်တွေကပဲ ဘယ်စာချုပ်ကို ပြန်ညှိသင့်လဲ ဆုံးဖြတ်ဖို့ အသုံးဝင်တာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 366–367 · Supplier performance and spend analysis
         url: urn:isbn:9781312665989
@@ -88,7 +88,7 @@ scenes:
         y: 0.95
   - id: reading-3-1
     chapter: PDF 368 · Figure 9-4 · SRM functionality
-    narration: Figure 9-4 မှာ sourcing၊ supplier performance၊ spend analysis၊ contract နဲ့ catalog တို့ကို SRM အောက်မှာ တွဲထားတယ်။ Catalog က အတည်ပြု supplier တွေရဲ့ ပစ္စည်းနဲ့ ဝန်ဆောင်မှုကို ဌာနတွေ ကိုယ်တိုင် ရှာဝယ်နိုင်စေတယ်။ Shopping cart လို အသုံးပြုနိုင်ပြီး ဘာဝယ်လို့ရမလဲ၊ ဘယ်လောက်ဝယ်လို့ရမလဲဆိုတာ business rule က ထိန်းတယ်။
+    narration: အခု Figure 9-4 ကို ကြည့်ကြည့်ရအောင်။ Sourcing၊ supplier performance၊ spend analysis၊ contract နဲ့ catalog တို့ကို SRM အောက်မှာ စုတွဲပြထားတာ တွေ့ရပါမယ်။ Catalog က အတည်ပြုထားတဲ့ supplier တွေရဲ့ ပစ္စည်းနဲ့ ဝန်ဆောင်မှုကို ဌာနတွေ ကိုယ်တိုင် ရှာဝယ်နိုင်အောင် ကူညီပေးတာပါ။ Shopping cart လို သုံးလို့ရပြီး၊ ဘာဝယ်လို့ရမလဲ၊ ဘယ်လောက်ဝယ်လို့ရမလဲဆိုတာကိုတော့ business rule က ထိန်းပေးထားပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 368 · Figure 9-4 · SRM functionality
         url: urn:isbn:9781312665989
@@ -101,7 +101,7 @@ scenes:
         zoom: 1
   - id: reading-3-2
     chapter: PDF 368 · Figure 9-4 · SRM functionality · ဆက်ဖတ်ရန်
-    narration: Supplier ရဲ့ ပို့ဆောင်ရလဒ်ကို စစ်မယ့် function နဲ့ ဝန်ထမ်းအတွက် အသုံးပြုလို့ရတဲ့ ပစ္စည်းစာရင်းပြမယ့် function ကို ခွဲပြောပါ။
+    narration: ကဲ၊ ဒီပုံထဲကနေ supplier ရဲ့ ပို့ဆောင်ရလဒ်ကို စစ်မယ့် function နဲ့၊ ဝန်ထမ်းအတွက် အသုံးပြုလို့ရတဲ့ ပစ္စည်းစာရင်း ပြပေးမယ့် function ကို ခွဲပြောကြည့်ရအောင်နော်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 368 · Figure 9-4 · SRM functionality
         url: urn:isbn:9781312665989

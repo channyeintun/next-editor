@@ -32,7 +32,7 @@ runtime:
 scenes:
   - id: reading-1-1
     chapter: PDF 316–317 · Figure 8-3 · Pick, pack, ship
-    narration: အော်ဒါကို fulfillment ဆီ လွှတ်လိုက်တာနဲ့ ရှိတဲ့ကုန်အတွက် picking date ထွက်လာတယ်။ ဂိုဒေါင်ဝန်ထမ်းက sales နဲ့ တူညီတဲ့ အရေအတွက်ကို မြင်ပြီး ထုတ်၊ ရလဒ်မှတ်၊ အတည်ပြုတယ်။ Packing လုပ်တဲ့အခါ ထုပ်ပိုးပစ္စည်း၊ အလေးချိန်နဲ့ ထုထည် ကန့်သတ်ချက်၊ ပို့မယ့်ယာဉ်ကို စီစဉ်တယ်။ Packing slip ကို လက်ခံသူက ပစ္စည်းနဲ့ အရေအတွက် စစ်ဖို့ သုံးပြီး bill of lading က သယ်သူနဲ့ ပို့သူကြား သယ်ယူရေးစာချုပ် ဖြစ်တယ်။
+    narration: အော်ဒါကို fulfillment ဆီ လွှတ်လိုက်တာနဲ့ ရှိတဲ့ကုန်အတွက် picking date ထွက်လာပါတယ်။ ဂိုဒေါင်ဝန်ထမ်းက sales နဲ့ တူညီတဲ့ အရေအတွက်ကို မြင်ပြီး ကုန်ထုတ်၊ ရလဒ်မှတ်၊ အတည်ပြုရတာပေါ့။ Packing မှာတော့ ထုပ်ပိုးပစ္စည်း၊ အလေးချိန်နဲ့ ထုထည် ကန့်သတ်ချက်၊ ပို့မယ့်ယာဉ်တွေကို စီစဉ်ပါတယ်။ Packing slip ကို လက်ခံသူက ပစ္စည်းနဲ့ အရေအတွက် စစ်ဖို့ သုံးပြီး bill of lading ကတော့ သယ်သူနဲ့ ပို့သူကြား သယ်ယူရေးစာချုပ် ဖြစ်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 316–317 · Figure 8-3 · Pick, pack, ship
         url: urn:isbn:9781312665989
@@ -46,7 +46,7 @@ scenes:
         y: 0.1
   - id: reading-1-2
     chapter: PDF 316–317 · Figure 8-3 · Pick, pack, ship · ဆက်ဖတ်ရန်
-    narration: ပုံထဲက ship ဆိုတဲ့အဆင့်မှာ ဂိုဒေါင် stock လျော့သလို စာရင်းထဲက inventory လျော့ပြီး cost of goods sold တက်တယ်။
+    narration: Figure 8-3 ထဲက ship ဆိုတဲ့ အဆင့်ရောက်ရင်တော့ ဂိုဒေါင် stock လျော့သွားသလို စာရင်းထဲက inventory လျော့ပြီး cost of goods sold တက်လာပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 316–317 · Figure 8-3 · Pick, pack, ship
         url: urn:isbn:9781312665989
@@ -60,7 +60,7 @@ scenes:
         y: 0.1
   - id: reading-2-1
     chapter: PDF 317 · Invoice and collection
-    narration: ပစ္စည်းထွက်တာ၊ invoice တင်တာနဲ့ ငွေဝင်တာကို သီးခြားစစ်ပါ။ Invoice တင်တဲ့အခါ GL ထဲမှာ ရရန်ငွေနဲ့ sales revenue တက်ပြီး customer အသေးစိတ်စာရင်းထဲမှာလည်း ရရန်ကျန်ငွေ တက်တယ်။ အကြွေးရောင်းထားရင် ငွေပေးသူပို့တဲ့ remittance advice ကို အခြေခံပြီး ဘယ် invoice ကို ရှင်းတာလဲ တိုက်တယ်။ ရသင့်တာနဲ့ ရောက်တာ ကွာနေရင် AR ဌာနက ပြန်ညှိတယ်။ ငွေသွင်းစာရင်း မှတ်ပြီးရင် ရရန်ငွေ ရှင်းသွားပြီး GL cash တိုးတယ်။
+    narration: အခု ပစ္စည်းထွက်တာ၊ invoice တင်တာနဲ့ ငွေဝင်တာကို သီးခြားခွဲကြည့်ရအောင်။ Invoice တင်လိုက်ရင် GL ထဲမှာ ရရန်ငွေနဲ့ sales revenue တက်ပြီး customer အသေးစိတ်စာရင်းမှာလည်း ရရန်ကျန်ငွေ တက်ပါတယ်။ အကြွေးရောင်းထားရင် ငွေပေးသူပို့တဲ့ remittance advice နဲ့ ဘယ် invoice ရှင်းတာလဲ တိုက်ရတာပေါ့။ ရသင့်တာနဲ့ ရောက်တာ ကွာနေရင် AR ဌာနက ပြန်ညှိပေးတယ်။ ငွေသွင်းစာရင်း မှတ်ပြီးရင်တော့ ရရန်ငွေ ရှင်းသွားပြီး GL cash တိုးလာပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 317 · Invoice and collection
         url: urn:isbn:9781312665989
@@ -74,7 +74,7 @@ scenes:
         y: 0.76
   - id: reading-3-1
     chapter: PDF 318–319 · Figure 8-4 · ERP and POS data flow
-    narration: လက်လီဆိုင်မှာ POS က ငွေရှင်းသလို credit card စစ်တာ၊ ကုန်စာရင်း၊ အလုပ်ချိန်နဲ့ စာရင်းအလုပ်တွေ ချိတ်နိုင်တယ်။ Figure 8-4 မှာ မြားနှစ်ဖက်ကို သီးခြားလိုက်ကြည့်ပါ။ ERP က POS ကို item master data၊ ဈေး၊ promotion သက်တမ်းနဲ့ bonus buy စည်းကမ်း ပို့တယ်။ POS က ERP ကို ရောင်းရငွေ၊ ပေးချေငွေ၊ အပြန်အလဲ၊ ကုန်ပြန်အပ်တာနဲ့ gift card transaction တွေ ပို့တယ်။
+    narration: လက်လီဆိုင်ဘက် ဆက်ကြည့်ရင် POS က ငွေရှင်းပေးသလို credit card စစ်တာ၊ ကုန်စာရင်း၊ အလုပ်ချိန်နဲ့ စာရင်းအလုပ်တွေကိုပါ ချိတ်နိုင်ပါတယ်။ Figure 8-4 ထဲက မြားနှစ်ဖက်ကို သီးခြားလိုက်ကြည့်ရအောင်။ ERP က POS ဆီ item master data၊ ဈေး၊ promotion သက်တမ်းနဲ့ bonus buy စည်းကမ်းတွေ ပို့ပေးတယ်။ တစ်ဖန် POS က ERP ဆီ ရောင်းရငွေ၊ ပေးချေငွေ၊ အပြန်အလဲ၊ ကုန်ပြန်အပ်တာနဲ့ gift card transaction တွေ ပြန်ပို့ပေးတာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 318–319 · Figure 8-4 · ERP and POS data flow
         url: urn:isbn:9781312665989
@@ -88,7 +88,7 @@ scenes:
         y: 0.08
   - id: reading-3-2
     chapter: PDF 318–319 · Figure 8-4 · ERP and POS data flow · ဆက်ဖတ်ရန်
-    narration: ပရိုမိုးရှင်းစည်းကမ်းကို စာအုပ်ထဲက နှစ်ခုဝယ် တစ်ခုလက်ဆောင်နဲ့ တွဲကြည့်ပါ။ အဲဒီစည်းကမ်း အရင်ပို့ထားမှ POS က အရောင်းဖြစ်ရပ်မှန်နဲ့ အလျှော့ကို ပြန်ပို့နိုင်တယ်။
+    narration: ဒီနေရာမှာ ပရိုမိုးရှင်းစည်းကမ်းကို နှစ်ခုဝယ် တစ်ခုလက်ဆောင် နမူနာနဲ့ တွဲကြည့်ရအောင်။ အဲဒီစည်းကမ်းကို အရင်ပို့ထားမှပဲ POS က အရောင်းဖြစ်ရပ်မှန်နဲ့ အလျှော့တွေကို ပြန်ပို့နိုင်မှာလေ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 318–319 · Figure 8-4 · ERP and POS data flow
         url: urn:isbn:9781312665989
@@ -102,7 +102,7 @@ scenes:
         y: 0.08
   - id: reading-4-1
     chapter: PDF 348–349 · Questions to Consider · Order-to-cash
-    narration: စာအုပ်အဆုံးမှာ မေးထားတဲ့ order-to-cash အဆင့်တွေကို ကိုယ်တိုင် ပြန်ခေါ်ကြည့်ပါ။ Order အတည်ပြုတာကနေ ဂိုဒေါင်မှာ ဘာသုံးဆင့် ဖြတ်သလဲ ပြောပါ။ ပြီးရင် inventory၊ ရရန်ငွေနဲ့ cash တစ်ခုချင်း ဘယ်ဖြစ်ရပ်မှာ ပြောင်းတယ်ဆိုတာ ခွဲပါ။ စစ်ဖို့ Figure 8-3 နဲ့ invoice နောက်က remittance advice စာပိုဒ်ကို ပြန်ကြည့်နိုင်တယ်။
+    narration: အခု အခန်းအဆုံးမှာ မေးထားတဲ့ order-to-cash အဆင့်တွေကို ကိုယ်တိုင် ပြန်စဉ်းစားကြည့်ရအောင်။ Order အတည်ပြုပြီးတာနဲ့ ဂိုဒေါင်မှာ ဘယ်သုံးဆင့် ဖြတ်သလဲ မှတ်မိသေးလား။ ပြီးရင် inventory၊ ရရန်ငွေနဲ့ cash တစ်ခုချင်းစီ ဘယ်ဖြစ်ရပ်မှာ ပြောင်းသွားသလဲ ခွဲကြည့်ပါနော်။ ပြန်စစ်ချင်ရင် Figure 8-3 နဲ့ invoice နောက်က remittance advice စာပိုဒ်ကို ပြန်ကြည့်နိုင်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 348–349 · Questions to Consider · Order-to-cash
         url: urn:isbn:9781312665989
@@ -116,7 +116,7 @@ scenes:
         y: 0.85
   - id: reading-4-2
     chapter: PDF 348–349 · Questions to Consider · Order-to-cash · ဆက်ဖတ်ရန်
-    narration: ပစ္စည်းကို သယ်သူလက်ထဲပေးတဲ့အချိန်နဲ့ ဖောက်သည်အကြွေးဆပ်တဲ့အချိန်ကို ဇယားမှာ တစ်ကြောင်းတည်း ဒါမှမဟုတ် နှစ်ကြောင်း ထားရမလား ပြန်ဆုံးဖြတ်ကြည့်ပါ။
+    narration: နောက်တစ်ချက်အနေနဲ့ ပစ္စည်းကို သယ်သူလက်ထဲ ပေးလိုက်တဲ့အချိန်နဲ့ ဖောက်သည် အကြွေးဆပ်တဲ့အချိန်ကို ဇယားမှာ တစ်ကြောင်းတည်း ထားရမလား၊ ဒါမှမဟုတ် နှစ်ကြောင်းခွဲ ထားရမလားဆိုတာပါ ပြန်ဆုံးဖြတ်ကြည့်ရအောင်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 348–349 · Questions to Consider · Order-to-cash
         url: urn:isbn:9781312665989

@@ -32,7 +32,7 @@ runtime:
 scenes:
   - id: reading-1-1
     chapter: PDF 451 · What IT general controls cover
-    narration: Application control တစ်ခုက transaction ဝင်လာချိန်၊ အလုပ်လုပ်ချိန်နဲ့ ရလဒ်ထွက်ချိန်မှာ စစ်တယ်။ ဒီစာမျက်နှာက IT general control ကို ပိုကျယ်တဲ့ အဆင့်မှာ သတ်မှတ်ထားတယ်။ Application နဲ့ database ပြင်ဆင်တာ၊ operating system ပြောင်းတာနဲ့ network သို့မဟုတ် application ကို ဘယ်သူ ဝင်နိုင်သလဲ ဆိုတာတွေကို စနစ်တစ်ခုလုံးအတွက် ထိန်းပေးတာပါ။
+    narration: Application control တစ်ခုက transaction ဝင်လာချိန်၊ အလုပ်လုပ်ချိန်နဲ့ ရလဒ်ထွက်ချိန်တွေမှာ စစ်ပေးတာပါ။ ဒီစာမျက်နှာမှာတော့ IT general control ကို ပိုကျယ်တဲ့ အဆင့်ကနေ ကြည့်ကြည့်ရအောင်။ Application နဲ့ database ပြင်ဆင်တာ၊ operating system ပြောင်းတာနဲ့ network ဒါမှမဟုတ် application ကို ဘယ်သူ ဝင်နိုင်သလဲဆိုတာတွေကို စနစ်တစ်ခုလုံးအတွက် ထိန်းပေးတာ ဖြစ်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 451 · What IT general controls cover
         url: urn:isbn:9781312665989
@@ -45,7 +45,7 @@ scenes:
         zoom: 1
   - id: reading-1-2
     chapter: PDF 451 · What IT general controls cover · ဆက်ဖတ်ရန်
-    narration: ဘဏ္ဍာရေး transaction data မှန်ကန်မယ်ဆိုတဲ့ ယုံကြည်ချက်ရဖို့ အဲဒီ data ကို လက်ခံတဲ့ application ပတ်ဝန်းကျင်ကိုပါ စစ်ရတယ်။
+    narration: ဘာကြောင့်လဲဆိုတော့ ဘဏ္ဍာရေး transaction data တွေ မှန်ကန်မယ်လို့ ယုံကြည်နိုင်ဖို့၊ အဲဒီ data ကို လက်ခံထားတဲ့ application ပတ်ဝန်းကျင်တစ်ခုလုံးကိုပါ စစ်ဆေးဖို့ လိုအပ်လို့ပါပဲ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 451 · What IT general controls cover
         url: urn:isbn:9781312665989
@@ -59,7 +59,7 @@ scenes:
         y: 0.67
   - id: reading-2-1
     chapter: PDF 452 · Figure 11-3 · The three pillars
-    narration: IT general control က application တစ်ခုရဲ့ field တစ်ခုတည်းကို ထိန်းတာထက် ပိုကျယ်ပါတယ်။ Application နဲ့ database ပြောင်းလဲမှု၊ network နဲ့ စနစ်ထဲ ဝင်ခွင့်၊ data center ထိန်းသိမ်းမှုတို့အပေါ် အကျုံးဝင်ပါတယ်။ Figure ဆယ့်တစ် သုံး မှာ ဒီသုံးမျိုးကို business process အများကြီးရဲ့ application control တွေ အောက်က တိုင်တွေအဖြစ် ပြထားတယ်။
+    narration: IT general control ဟာ application တစ်ခုရဲ့ field တစ်ခုတည်းကို ထိန်းတာထက် ပိုကျယ်ပါတယ်။ Application နဲ့ database ပြောင်းလဲမှု၊ network နဲ့ စနစ်ထဲ ဝင်ခွင့်၊ ပြီးတော့ data center ထိန်းသိမ်းမှုတွေအပေါ် အကျုံးဝင်တာပါ။ ဒီစာမျက်နှာက Figure 11-3 မှာ ဒီသုံးမျိုးကို business process အများကြီးရဲ့ application control တွေ အောက်က တိုင်တွေအဖြစ် ပြထားတာ တွေ့ရမှာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 452 · Figure 11-3 · The three pillars
         url: urn:isbn:9781312665989
@@ -73,7 +73,7 @@ scenes:
         y: 0.41
   - id: reading-2-2
     chapter: PDF 452 · Figure 11-3 · The three pillars · ဆက်ဖတ်ရန်
-    narration: App ထဲက စစ်ဆေးချက် မှန်ကန်ကြောင်း မှတ်တမ်းရှိပေမဲ့ production change တွေကို ထိန်းမထားရင် အဲဒီစစ်ဆေးချက် မပြောင်းသွားကြောင်း ယုံကြည်ရခက်ပါတယ်။ ဒါကြောင့် စာရင်းစစ်က general control တွေ အလုပ်လုပ်သလား အစောပိုင်းမှာ ကြည့်ပါတယ်။
+    narration: စဉ်းစားကြည့်ရင် App ထဲက စစ်ဆေးချက် မှန်ကန်ကြောင်း မှတ်တမ်းရှိနေရင်တောင်၊ production change တွေကို သေချာ ထိန်းမထားရင် အဲဒီစစ်ဆေးချက် မပြောင်းသွားဘူးလို့ ယုံကြည်ရ ခက်ပါတယ်။ ဒါကြောင့်ပဲ စာရင်းစစ်တွေက general control တွေ တကယ် အလုပ်လုပ်မလုပ် အစောပိုင်းကတည်းက ကြည့်ကြတာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 452 · Figure 11-3 · The three pillars
         url: urn:isbn:9781312665989
@@ -87,7 +87,7 @@ scenes:
         y: 0.41
   - id: reading-3-1
     chapter: PDF 453–454 · Figure 11-4 · DEV, QA and PRD
-    narration: ပုံထဲက DEV၊ QA နဲ့ PRD instance သုံးခုကို လိုက်ကြည့်ပါ။ Programmer က DEV ထဲမှာ patch နဲ့ ပြင်ဆင်ချက်တွေ ရေးတယ်။ QA မှာ သက်ဆိုင်ရာ user နဲ့ စမ်းသပ်သူတွေက ပြောင်းပြီးနောက် အလုပ်မှန်သလား စစ်ပါတယ်။ အတည်ပြုချက် ရပြီဆိုမှ လုပ်ငန်းသုံး PRD ဆီ ရွှေ့ပါတယ်။ Financial Accounting ကို ပြင်တဲ့သူကိုယ်တိုင် အတည်ပြုပြီး production ဆီ ပို့ခွင့်ပါရရင် စာအုပ်အရ တာဝန်မခွဲထားတဲ့ သတိပေးချက် ဖြစ်လာတယ်။
+    narration: ပုံထဲက DEV၊ QA နဲ့ PRD instance သုံးခုကို လိုက်ကြည့်ရအောင်။ Programmer က DEV မှာ patch နဲ့ ပြင်ဆင်ချက်တွေ ရေးပါတယ်။ QA မှာ သက်ဆိုင်ရာ user နဲ့ စမ်းသပ်သူတွေက ပြောင်းပြီးနောက် အလုပ်မှန်မမှန် စစ်ကြတာပါ။ အတည်ပြုချက် ရမှ လုပ်ငန်းသုံး PRD ဆီ ရွှေ့ပါတယ်။ Financial Accounting ပြင်တဲ့သူကိုယ်တိုင် အတည်ပြုပြီး production ပို့ခွင့်ပါ ရနေရင်တော့ တာဝန်မခွဲထားတဲ့ သတိပေးချက် ဖြစ်လာတာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 453–454 · Figure 11-4 · DEV, QA and PRD
         url: urn:isbn:9781312665989
@@ -101,7 +101,7 @@ scenes:
         y: 0.66
   - id: reading-3-2
     chapter: PDF 453–454 · Figure 11-4 · DEV, QA and PRD · ဆက်ဖတ်ရန်
-    narration: အမှားတစ်ခု မတွေ့သေးရင်တောင် ဒီအစီအစဉ်ကို စစ်ပြီး ပြင်ဆင်ရပါတယ်။
+    narration: အဲဒါကြောင့် လက်တွေ့မှာ အမှားတစ်ခု မတွေ့သေးရင်တောင်၊ ဒီလို အစီအစဉ်မျိုးကို စစ်ဆေးပြီး ပြင်ဆင်ထားရပါမယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 453–454 · Figure 11-4 · DEV, QA and PRD
         url: urn:isbn:9781312665989
@@ -115,7 +115,7 @@ scenes:
         y: 0.66
   - id: reading-4-1
     chapter: PDF 455 · Figure 11-5 · Approval, testing and deployment
-    narration: Figure ဆယ့်တစ် ငါး ထဲက change control ကို ဆုံးဖြတ်ချက်တစ်ဆင့်စီနဲ့ ဖတ်ပါ။ ဘာကြောင့် ပြင်ရမလဲဆိုတာ ရေးပြီး DEV မစခင် approval ယူတယ်။ QA မှာ ရေးတဲ့သူနဲ့ ခွဲပြီး စမ်းသပ်တယ်။ Production မတင်ခင် impact analysis လုပ်ပြီး တခြား system၊ module နဲ့ user တွေအပေါ် ဘယ်လိုသက်ရောက်နိုင်လဲ ကြည့်တယ်။ User တွေကို ကြိုအသိပေးပြီး စမ်းသပ်ချက် အတည်ပြုပြီးမှ ပြင်ထားတဲ့သူနဲ့ သီးခြားသူက ဖြန့်တယ်။
+    narration: အခု Figure 11-5 ထဲက change control ကို ဆုံးဖြတ်ချက် တစ်ဆင့်စီ လိုက်ကြည့်ရအောင်။ ဘာကြောင့် ပြင်ရမလဲ ရေးပြီး DEV မစခင် approval ယူပါတယ်။ QA မှာ ရေးတဲ့သူနဲ့ ခွဲပြီး စမ်းသပ်တာပါ။ Production မတင်ခင် impact analysis လုပ်ပြီး တခြား system၊ module နဲ့ user တွေအပေါ် သက်ရောက်မှု ကြည့်ပါတယ်။ User တွေကို ကြိုအသိပေး၊ စမ်းသပ်ချက် အတည်ပြုပြီးမှ ပြင်တဲ့သူနဲ့ သီးခြားသူက ဖြန့်ပေးတာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 455 · Figure 11-5 · Approval, testing and deployment
         url: urn:isbn:9781312665989
@@ -128,7 +128,7 @@ scenes:
         zoom: 1
   - id: reading-4-2
     chapter: PDF 455 · Figure 11-5 · Approval, testing and deployment · ဆက်ဖတ်ရန်
-    narration: အရေးပေါ် firefighter role သုံးရင်တောင် ယာယီ လုပ်ပိုင်ခွင့်ကို မှတ်တမ်းတင်ပြီး နောက်က ပြန်စစ်ပါတယ်။
+    narration: တစ်ခါတလေ အရေးပေါ်အခြေအနေကြောင့် firefighter role သုံးရရင်တောင်၊ အဲဒီ ယာယီ လုပ်ပိုင်ခွင့်ကို သေချာ မှတ်တမ်းတင်ပြီး နောက်ကနေ ပြန်စစ်ဆေးရပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 455 · Figure 11-5 · Approval, testing and deployment
         url: urn:isbn:9781312665989

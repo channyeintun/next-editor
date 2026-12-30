@@ -32,7 +32,7 @@ runtime:
 scenes:
   - id: reading-1-1
     chapter: PDF 47–48 · Summary and keywords
-    narration: Single source of truth က ဘာကို ဖြေရှင်းသလဲဆိုတာ legacy system နဲ့ ERP ကို ယှဉ်ပြီး ပြန်ဖြေကြည့်ပါ။ Module၊ cross-functional နဲ့ process-centered ကို တစ်ခုစီ ခွဲပြောပါ။ Module က software ရဲ့ အလုပ်အစုကို ရည်ညွှန်းတယ်။ ကျန်နှစ်ခုက အဲဒီစနစ်ဟာ ဌာနတွေကို ဘယ်လို ဖြတ်သန်းသလဲ၊ လုပ်ငန်းအဆင့်တွေကို ဘယ်လို မြင်စေသလဲ ဆိုတာကို ရည်ညွှန်းတယ်။
+    narration: ဒီအခန်းရဲ့ အခြေခံတွေကို အတူတူ ပြန်နွှေးကြည့်ရအောင်။ Single source of truth က ဘာကို ဖြေရှင်းပေးသလဲဆိုတာ legacy system နဲ့ ERP ကို ယှဉ်ပြီး ပြန်ဖြေကြည့်ပါနော်။ Module၊ cross-functional နဲ့ process-centered ကိုလည်း တစ်ခုစီ ခွဲပြောကြည့်ပါ။ Module က software ရဲ့ အလုပ်အစုကို ရည်ညွှန်းတာဖြစ်ပြီး၊ ကျန်နှစ်ခုကတော့ အဲဒီစနစ် ဌာနတွေကို ဘယ်လို ဖြတ်သန်းသလဲ၊ လုပ်ငန်းအဆင့်တွေကို ဘယ်လို မြင်စေသလဲဆိုတာကို ရည်ညွှန်းပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 47–48 · Summary and keywords
         url: urn:isbn:9781312665989
@@ -45,7 +45,7 @@ scenes:
         zoom: 1
   - id: reading-1-2
     chapter: PDF 47–48 · Summary and keywords · ဆက်ဖတ်ရန်
-    narration: စာအုပ်ရဲ့ keyword စာရင်းမှာ technology၊ လူနဲ့ ဈေးကွက်ဆိုတဲ့ မေးခွန်းအမျိုးမျိုးအတွက် သုံးမယ့် စကားလုံးတွေကို တွေ့ရမယ်။
+    narration: နောက်တစ်မျက်နှာက keyword စာရင်းကို ဆက်ကြည့်ရင်တော့၊ technology၊ လူနဲ့ ဈေးကွက်ဆိုတဲ့ မေးခွန်းအမျိုးမျိုးအတွက် အသုံးဝင်မယ့် အဓိက စကားလုံးတွေကို တစ်စုတည်း တွေ့ရမှာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 47–48 · Summary and keywords
         url: urn:isbn:9781312665989
@@ -58,7 +58,7 @@ scenes:
         zoom: 1
   - id: reading-2-1
     chapter: PDF 49–50 · Quick Review and Questions to Consider
-    narration: Quick Review ကို ခဏရပ်ပြီး ကိုယ်တိုင်ဖြေပါ။ ERP ရဲ့ မူလလမ်းကြောင်းကို CRM ကနေ စတယ်လို့ ရွေးခဲ့ရင် Figure 1-4 မှာ MRP နဲ့ MRP II ကို ပြန်ရှာပါ။ သီးခြားဝယ်လို့ရတဲ့ အလုပ်အစုနဲ့ လုပ်ငန်းကဏ္ဍတစ်ခုအတွက် ပြင်ဆင်ထားတဲ့ solution တို့ကို အမည်ခွဲပေးပါ။
+    narration: အခု Quick Review ကို ခဏရပ်ပြီး ကိုယ်တိုင် ဖြေကြည့်ကြရအောင်။ တကယ်လို့ ERP ရဲ့ မူလလမ်းကြောင်းကို CRM ကနေ စတယ်လို့ ရွေးမိခဲ့ရင်၊ Figure 1-4 မှာ MRP နဲ့ MRP II ကို ပြန်ရှာကြည့်ပါနော်။ ပြီးတော့ သီးခြားဝယ်လို့ရတဲ့ အလုပ်အစုနဲ့ လုပ်ငန်းကဏ္ဍတစ်ခုအတွက် ပြင်ဆင်ထားတဲ့ solution နှစ်ခုကိုလည်း အမည်ခွဲပေးကြည့်ပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 49–50 · Quick Review and Questions to Consider
         url: urn:isbn:9781312665989
@@ -71,7 +71,7 @@ scenes:
         zoom: 1
   - id: reading-2-2
     chapter: PDF 49–50 · Quick Review and Questions to Consider · ဆက်ဖတ်ရန်
-    narration: နောက်ဆုံး မေးခွန်းတွေဖြေတဲ့အခါ data ပေါင်းစည်းခြင်းရဲ့ အကျိုးကို purchase order ဥပမာနဲ့၊ လူဘက်က အခက်အခဲကို FoxMeyer ဖြစ်ရပ်နဲ့၊ vendor tier ကွာခြားချက်ကို Figure 1-5 နဲ့ ထောက်ပြနိုင်မလား စစ်ကြည့်ပါ။
+    narration: နောက်တစ်မျက်နှာက မေးခွန်းတွေ ဆက်ဖြေတဲ့အခါမှာတော့၊ data ပေါင်းစည်းတာရဲ့ အကျိုးကို purchase order ဥပမာနဲ့၊ လူဘက်က အခက်အခဲကို FoxMeyer ဖြစ်ရပ်နဲ့၊ ပြီးတော့ vendor tier ကွာခြားချက်ကို Figure 1-5 နဲ့ ထောက်ပြနိုင်မလား ကိုယ်တိုင် ပြန်စစ်ကြည့်ပါနော်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 49–50 · Quick Review and Questions to Consider
         url: urn:isbn:9781312665989

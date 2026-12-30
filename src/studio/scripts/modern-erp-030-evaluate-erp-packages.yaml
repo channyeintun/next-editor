@@ -32,7 +32,7 @@ runtime:
 scenes:
   - id: reading-1-1
     chapter: PDF 196–198 · Demo days and Figure 5-5
-    narration: Demo မှာ ရွေးချယ်ရေးအဖွဲ့မေးမယ့် workflow တွေကို script လုပ်ပြီး vendor တွေဆီ ကြိုပို့ပါ။ ကုမ္ပဏီရဲ့ ကိုယ်ပိုင် data နဲ့ vanilla software သုံးပြီး မဖြစ်မနေ လိုတဲ့လုပ်ဆောင်ချက်ကို အရင်ပြခိုင်းတယ်။ အခု သုံးလို့ရတာနဲ့ နောက်မှ ပေးမယ်လို့ ကတိပေးတာကို သီးခြား စာရင်းလုပ်ပါ။ Menu နဲ့ navigation၊ reporting၊ configuration နဲ့ customization၊ support တို့ကိုပါ စစ်ရပါတယ်။
+    narration: အခု vendor demo နေ့တွေကို ဘယ်လို ပြင်ဆင်ကြမလဲ ကြည့်ရအောင်။ ရွေးချယ်ရေးအဖွဲ့ စစ်ချင်တဲ့ workflow တွေကို script လုပ်ပြီး vendor တွေဆီ ကြိုပို့ထားရပါတယ်။ ကုမ္ပဏီရဲ့ ကိုယ်ပိုင် data နဲ့ vanilla software ကိုသုံးပြီး မဖြစ်မနေ လိုတဲ့လုပ်ဆောင်ချက်ကို အရင်ပြခိုင်းပါ။ အခုချက်ချင်း သုံးလို့ရတာနဲ့ နောက်မှ ပေးမယ်လို့ ကတိပေးတာကို သီးခြားစာရင်းမှတ်ထားပြီး၊ menu နဲ့ navigation၊ reporting၊ configuration နဲ့ customization၊ support တို့ကိုပါ စစ်ရမှာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 196–198 · Demo days and Figure 5-5
         url: urn:isbn:9781312665989
@@ -46,7 +46,7 @@ scenes:
         y: 0.71
   - id: reading-1-2
     chapter: PDF 196–198 · Demo days and Figure 5-5 · ဆက်ဖတ်ရန်
-    narration: နည်းပညာဘက်မှာ နောက်ထပ် လုပ်ငန်းကြီးလာချိန် ခံနိုင်သလား၊ အခြား system နဲ့ ချိတ်နိုင်သလား ကြည့်ပါ။ Figure 5-5 မှာ အဖွဲ့ဝင်တူတူ တက်စေဖို့၊ အချိန်ထိန်းသူထားဖို့နဲ့ မေးဖြေဖို့ အချိန်ချန်ထားဖို့လည်း ပါပါတယ်။
+    narration: နည်းပညာဘက်မှာတော့ နောက်ထပ် လုပ်ငန်းကြီးလာတဲ့အခါ ခံနိုင်ရည်ရှိသလား၊ တခြား system တွေနဲ့ ချိတ်နိုင်သလားဆိုတာ စစ်ကြည့်ရပါမယ်။ Figure 5-5 ထဲမှာလည်း demo တိုင်း အဖွဲ့ဝင်တူတူ တက်စေဖို့၊ အချိန်ထိန်းသူ ထားဖို့နဲ့ မေးဖြေဖို့ အချိန်ချန်ထားဖို့တွေ အကြံပြုထားတာ တွေ့ရမှာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 196–198 · Demo days and Figure 5-5
         url: urn:isbn:9781312665989
@@ -60,7 +60,7 @@ scenes:
         y: 0.71
   - id: reading-2-1
     chapter: PDF 198–199 · Weighted Score Sheet
-    narration: Vendor တစ်ယောက်ရဲ့ presentation က ပိုလှလို့ အမှတ်ပိုပေးမိတာကို ရှောင်ဖို့ စံတူ weighted score sheet သုံးပါတယ်။ Figure 5-6 ရဲ့ ဘယ်ဘက်မှာ functional၊ technical နဲ့ commercial criterion တွေ ရှိပါတယ်။ အရေးကြီးမှုကို တစ်ကနေ သုံးအထိ weight တပ်ပြီး vendor ရဲ့ လုပ်ဆောင်နိုင်မှုကို တစ်ကနေ ဆယ်အထိ rating ပေးတယ်။ Weight နဲ့ rating နှစ်ခု မြှောက်လိုက်ရင် ဒီအချက်အတွက် weighted rating ရပါတယ်။
+    narration: Vendor တစ်ယောက်ရဲ့ presentation က ပိုလှလို့ အမှတ်ပိုပေးမိတာမျိုး မဖြစ်အောင်၊ စံတူ weighted score sheet ကို သုံးရပါတယ်။ Figure 5-6 ရဲ့ ဘယ်ဘက်ကော်လံမှာ functional၊ technical နဲ့ commercial criterion တွေကို တွေ့ရမှာပါ။ အရေးကြီးမှုကို တစ်ကနေ သုံးအထိ weight တပ်ပြီး၊ vendor ရဲ့ လုပ်ဆောင်နိုင်မှုကို တစ်ကနေ ဆယ်အထိ rating ပေးပါတယ်။ အဲဒီ weight နဲ့ rating နှစ်ခု မြှောက်လိုက်ရင် weighted rating ထွက်လာတာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 198–199 · Weighted Score Sheet
         url: urn:isbn:9781312665989
@@ -74,7 +74,7 @@ scenes:
         y: 0.89
   - id: reading-2-2
     chapter: PDF 198–199 · Weighted Score Sheet · ဆက်ဖတ်ရန်
-    narration: Scalability က တိုးလာမယ့် ပမာဏကို ခံနိုင်ပုံ၊ R&D က နောင် version တွေ တိုးတက်နိုင်ပုံကို သုံးသပ်ဖို့ဖြစ်ပြီး အောက်ဆုံးအတန်းတွေမှာ integrator ကိုပါ အကဲဖြတ်ထားပါတယ်။
+    narration: ဇယားထဲ ဆက်ကြည့်ရင် scalability က တိုးလာမယ့် ပမာဏကို ခံနိုင်ပုံ၊ R&D က နောင် version တွေ တိုးတက်နိုင်ပုံကို သုံးသပ်ဖို့ ဖြစ်ပြီး၊ အောက်ဆုံးအတန်းတွေမှာ integrator ကိုပါ ထည့်သွင်းအကဲဖြတ်ထားတာ တွေ့ရပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 198–199 · Weighted Score Sheet
         url: urn:isbn:9781312665989
@@ -88,7 +88,7 @@ scenes:
         y: 0.89
   - id: reading-3-1
     chapter: PDF 199 · Figure 5-6 · Work the scores
-    narration: ဇယားရဲ့ Manufacturing functionality အတန်းကို လိုက်ဖတ်ပါ။ Importance သုံးနဲ့ Vendor A rating ရှစ်ကို မြှောက်ရင် နှစ်ဆယ့်လေး ရတယ်။ Vendor B က rating ဆယ်ဆိုတော့ အဲဒီအတန်းမှာ သုံးဆယ်၊ Vendor C က rating ခုနစ်ဆိုတော့ နှစ်ဆယ့်တစ် ရတယ်။ Security မှာလည်း weight သုံး ဖြစ်ပေမဲ့ A ရဲ့ rating နှစ်ကြောင့် ခြောက်ပဲ ရတယ်။ C က Ease of use မှာ ဆယ်ရပေမဲ့ အဲဒီအတန်းရဲ့ weight တစ်ပဲ ဖြစ်ပါတယ်။
+    narration: အခု ဇယားထဲက ကိန်းဂဏန်းတွေကို အတူလိုက်တွက်ကြည့်ရအောင်။ Manufacturing functionality အတန်းမှာ importance သုံးနဲ့ Vendor A ရဲ့ rating ရှစ်ကို မြှောက်ရင် နှစ်ဆယ့်လေး ရပါတယ်။ Vendor B က rating ဆယ်မို့ သုံးဆယ်၊ Vendor C က rating ခုနစ်မို့ နှစ်ဆယ့်တစ် ရတာပေါ့။ Security မှာလည်း weight သုံး ဖြစ်ပေမဲ့ A ရဲ့ rating နှစ်ကြောင့် ခြောက်ပဲ ရတယ်။ C က Ease of use မှာ ဆယ်ရပေမဲ့ အဲဒီအတန်းရဲ့ weight က တစ်ပဲ ရှိတာလေ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 199 · Figure 5-6 · Work the scores
         url: urn:isbn:9781312665989
@@ -101,7 +101,7 @@ scenes:
         zoom: 1
   - id: reading-3-2
     chapter: PDF 199 · Figure 5-6 · Work the scores · ဆက်ဖတ်ရန်
-    narration: အတန်းအားလုံး ပေါင်းထားတဲ့အခါ A က နှစ်ရာသုံးဆယ့်သုံး၊ B က သုံးရာနှစ်ဆယ့်တစ်၊ C က နှစ်ရာခြောက်ဆယ့်လေး ရထားတယ်။ ဘယ်လိုအချက်တွေက ရွေးချယ်မှုကို ဆွဲတင်လိုက်သလဲဆိုတာ စုစုပေါင်းအောက်က အတန်းတွေ ပြန်လိုက်ကြည့်မှ သိရပါတယ်။
+    narration: ဒီလို အတန်းအားလုံး ပေါင်းလိုက်တဲ့အခါ A က နှစ်ရာသုံးဆယ့်သုံး၊ B က သုံးရာနှစ်ဆယ့်တစ်၊ C က နှစ်ရာခြောက်ဆယ့်လေး ရထားတာ တွေ့ရမှာပါ။ ဘယ်အချက်တွေက အမှတ်ကို ဆွဲတင်လိုက်သလဲဆိုတာကတော့ စုစုပေါင်းတန်ဖိုးတင်မကဘဲ အတန်းတစ်ခုချင်းစီ ပြန်လိုက်ကြည့်မှ ရှင်းရှင်းလင်းလင်း သိရပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 199 · Figure 5-6 · Work the scores
         url: urn:isbn:9781312665989
@@ -115,7 +115,7 @@ scenes:
         y: 0.67
   - id: reading-4-1
     chapter: PDF 199–200 · Fit/Gap Analysis
-    narration: Demo ပြီးရင် shortlist ထဲက package တစ်ခုစီကို requirement စာရင်းနဲ့ ပြန်တိုက်ပါ။ လိုတဲ့လုပ်ဆောင်ချက်ကို ဖြည့်ပေးနိုင်ရင် fit၊ မဖြည့်ပေးနိုင်ရင် gap လို့ မှတ်တယ်။ စာအုပ်က Package A မှာ gap ငါးဆယ်နဲ့ B မှာ ဆယ့်ငါးခု ရှိတဲ့ ဥပမာကို သုံးထားပါတယ်။ Gap ပိုများရင် customization နဲ့ bolt-on ကြောင့် အချိန်နဲ့ စရိတ် ပိုတက်နိုင်တယ်။ Process gap တိုင်းကို code ထည့်ပြီး ဖြည့်ဖို့ မလိုပါဘူး။
+    narration: အခု fit/gap analysis ဘက်ကို ဆက်ကြည့်ရအောင်။ Demo ပြီးရင် shortlist ထဲက package တစ်ခုစီကို requirement စာရင်းနဲ့ ပြန်တိုက်စစ်ရပါတယ်။ လိုတဲ့လုပ်ဆောင်ချက်ကို ဖြည့်ပေးနိုင်ရင် fit၊ မဖြည့်ပေးနိုင်ရင် gap လို့ မှတ်တာပေါ့။ ဥပမာ Package A မှာ gap ငါးဆယ် ရှိပြီး B မှာ ဆယ့်ငါးခုပဲ ရှိတယ်ဆိုပါစို့။ Gap ပိုများလေ customization နဲ့ bolt-on ကြောင့် အချိန်နဲ့ စရိတ် ပိုတက်နိုင်လေပါ။ ဒါပေမဲ့ process gap တိုင်းကို code ထည့်ပြီး ဖြည့်ဖို့တော့ မလိုပါဘူး။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 199–200 · Fit/Gap Analysis
         url: urn:isbn:9781312665989
@@ -129,7 +129,7 @@ scenes:
         y: 0.94
   - id: reading-4-2
     chapter: PDF 199–200 · Fit/Gap Analysis · ဆက်ဖတ်ရန်
-    narration: ERP ထဲက best practice အတိုင်း ကိုယ့်လုပ်ငန်းစဉ် ပြောင်းလို့ရသလားဆိုတာလည်း စစ်ရပါတယ်။
+    narration: အဲဒီအစား ERP ထဲမှာ ပါပြီးသား best practice အတိုင်း ကိုယ့်လုပ်ငန်းစဉ်ကို ပြောင်းလဲလို့ ရမရဆိုတာကိုပါ ထည့်စစ်ကြည့်ရမှာ ဖြစ်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 199–200 · Fit/Gap Analysis
         url: urn:isbn:9781312665989
@@ -143,7 +143,7 @@ scenes:
         y: 0.94
   - id: reading-5-1
     chapter: PDF 200–201 · Reference Visits
-    narration: Demo မှာ vendor ပြတဲ့အရာကို လက်တွေ့ ကုမ္ပဏီတစ်ခုမှာ တကယ်သုံးနေတဲ့ data နဲ့ user တွေကြား ဘယ်လို အလုပ်လုပ်သလဲ reference visit မှာ မြင်နိုင်တယ်။ Vendor ရွေးပေးတဲ့ reference တွေအပြင် ကိုယ်တိုင်စုံစမ်းတွေ့တဲ့ သုံးစွဲသူတွေဆီလည်း မေးပါ။ အရွယ်အစား၊ industry၊ ဒေသ၊ software version နဲ့ database တူလေလေ ပိုအသုံးဝင်လေလေပါ။
+    narration: နောက်တစ်ဆင့်ကတော့ reference visit ပါ။ Demo မှာ vendor ပြသွားတာတွေဟာ လက်တွေ့ ကုမ္ပဏီတစ်ခုရဲ့ တကယ့် data နဲ့ user တွေကြားမှာ ဘယ်လို အလုပ်လုပ်နေလဲဆိုတာ မျက်မြင်ကြည့်နိုင်တာပေါ့။ Vendor ရွေးပေးတဲ့ reference တွေအပြင် ကိုယ်တိုင်စုံစမ်းတွေ့တဲ့ သုံးစွဲသူတွေဆီလည်း မေးကြည့်သင့်ပါတယ်။ အရွယ်အစား၊ industry၊ ဒေသ၊ software version နဲ့ database တူလေလေ ကိုယ့်အတွက် ပိုအသုံးဝင်လေလေ ဖြစ်မှာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 200–201 · Reference Visits
         url: urn:isbn:9781312665989
@@ -156,7 +156,7 @@ scenes:
         zoom: 1
   - id: reading-5-2
     chapter: PDF 200–201 · Reference Visits · ဆက်ဖတ်ရန်
-    narration: အခု implementation လုပ်နေသူ၊ သုံးပြီး တစ်နှစ်ကနေ သုံးနှစ်ကြားသူနဲ့ လေးနှစ်ကနေ ခြောက်နှစ်ကြားသူတွေကို ခွဲမေးရင် မတူတဲ့ကာလက အတွေ့အကြုံ ရမယ်။ ဘတ်ဂျက်နဲ့ schedule ကိုက်မကိုက်၊ ဒေသတွင်း support ရမရနဲ့ စကတည်းက မမျှော်မှန်းထားတဲ့ ဘာပြဿနာတွေ ပေါ်ခဲ့လဲ မေးနိုင်ပါတယ်။
+    narration: အဲဒီလို မေးတဲ့အခါ အခု implementation လုပ်နေသူ၊ သုံးပြီး တစ်နှစ်ကနေ သုံးနှစ်ကြားရှိသူနဲ့ လေးနှစ်ကနေ ခြောက်နှစ်ကြားရှိသူတွေကို ခွဲမေးရင် မတူတဲ့ကာလအလိုက် အတွေ့အကြုံတွေ ရနိုင်ပါတယ်။ ဘတ်ဂျက်နဲ့ schedule ကိုက်မကိုက်၊ ဒေသတွင်း support ရမရနဲ့ အစက မမျှော်မှန်းထားတဲ့ ဘာပြဿနာတွေ ပေါ်ခဲ့လဲဆိုတာတွေ သေချာမေးကြည့်လို့ ရတာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 200–201 · Reference Visits
         url: urn:isbn:9781312665989

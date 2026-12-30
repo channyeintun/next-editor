@@ -32,7 +32,7 @@ runtime:
 scenes:
   - id: reading-1-1
     chapter: PDF 331–332 · Social CRM applications
-    narration: Social CRM မှာ customer က ဖောင်ထည့်ထားတဲ့ ဒေတာအပြင် forum၊ social network နဲ့ wiki ပေါ်မှာ ပြောဆိုနေတဲ့ အချက်တွေကိုပါ စုစည်းတယ်။ Monitoring က စကားလုံး၊ brand ဒါမှမဟုတ် ထုတ်ကုန်အကြောင်း ဘာပြောနေသလဲ နားထောင်ပြီး မဆိုင်တာတွေကို ခွဲထုတ်ဖို့ ကူညီတယ်။ စာအုပ်ထဲက Facebook စာမျက်နှာမှာ စိတ်ဝင်စားသူတွေထဲက lead ကို ရွေးပြီး sales ဆီ ပို့ပုံကို ကြည့်ပါ။
+    narration: Social CRM မှာ customer က ဖောင်ဖြည့်ထားတဲ့ data အပြင် forum၊ social network နဲ့ wiki ပေါ်မှာ ပြောဆိုနေတာတွေကိုပါ စုစည်းပေးပါတယ်။ Monitoring က စကားလုံး၊ brand ဒါမှမဟုတ် ထုတ်ကုန်အကြောင်း ဘာပြောနေကြသလဲ နားထောင်ပြီး မဆိုင်တာတွေကို ခွဲထုတ်ဖို့ ကူညီတာပေါ့။ ဒီအပိုင်းထဲက Facebook စာမျက်နှာမှာ စိတ်ဝင်စားသူတွေထဲက lead ရွေးပြီး sales ဆီ ပို့ပုံကို ကြည့်ကြည့်ရအောင်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 331–332 · Social CRM applications
         url: urn:isbn:9781312665989
@@ -45,7 +45,7 @@ scenes:
         zoom: 1
   - id: reading-1-2
     chapter: PDF 331–332 · Social CRM applications · ဆက်ဖတ်ရန်
-    narration: တိုင်ကြားချက်ကို စုရင် reputation နဲ့ လုပ်ငန်းစဉ် ပြင်ဆင်မှုအတွက် သုံးနိုင်တယ်။ Customer ရဲ့ social profile ကို ရှိပြီးသား record နဲ့ ဆက်ရင် marketing ကို ကူညီသလို လူမှုကွန်ရက်ပေါ် ဖြေရှင်းချက်ကောင်းကို ပြန်ထုတ်ဝေရင် နောက်လူပါ သုံးနိုင်တယ်။
+    narration: တစ်ဖက်မှာလည်း တိုင်ကြားချက်တွေကို စုထားနိုင်ရင် reputation နဲ့ လုပ်ငန်းစဉ် ပြင်ဆင်မှုအတွက် ပြန်သုံးနိုင်ပါတယ်။ Customer ရဲ့ social profile ကို ရှိပြီးသား record နဲ့ ချိတ်ပေးရင် marketing ကို ကူညီသလို လူမှုကွန်ရက်ပေါ် ဖြေရှင်းချက်ကောင်းတွေ ပြန်ထုတ်ဝေပေးရင် နောက်လူတွေပါ သုံးနိုင်တာလေ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 331–332 · Social CRM applications
         url: urn:isbn:9781312665989
@@ -58,7 +58,7 @@ scenes:
         zoom: 1
   - id: reading-2-1
     chapter: PDF 333–334 · Figure 8-7 · People, process, technology
-    narration: ပုံထဲက people၊ process နဲ့ technology ကို အတူကြည့်ပါ။ အရောင်းအဖွဲ့က စနစ်အသစ်ထဲ ဒေတာတင်ရတာ ပိုများလို့ ကာလတိုမှာ ကိုယ်ရမယ့် commission အလုပ်အချိန် လျော့နိုင်တယ်။ သင်တန်းနဲ့ အပြောင်းအလဲ စီမံမှုက ထည့်သုံးလာအောင် ကူညီတယ်။ Process ဘက်မှာ marketing၊ sales နဲ့ service လုပ်ပုံကို customer အမြင်ကနေ ပြန်စစ်ပြီး လုပ်ငန်းလိုအပ်ချက်နဲ့ ကိုက်အောင် ပြင်တယ်။ Technology ဘက်မှာ သုံးရလွယ်ပြီး ဒေတာပြည့်စုံတဲ့ CRM လိုတယ်။
+    narration: Figure 8-7 ထဲက people၊ process နဲ့ technology ကို အတူကြည့်ရအောင်။ အရောင်းအဖွဲ့က စနစ်အသစ်ထဲ data တင်ရတာ ပိုများလို့ ကာလတိုမှာ commission အလုပ်အချိန် လျော့နိုင်ပါတယ်။ သင်တန်းနဲ့ အပြောင်းအလဲ စီမံမှုက စနစ်သုံးလာအောင် ကူညီတာပေါ့။ Process မှာ marketing၊ sales နဲ့ service လုပ်ပုံကို customer အမြင်ကနေ ပြန်စစ်ပြီး လုပ်ငန်းလိုအပ်ချက်နဲ့ ကိုက်အောင် ပြင်ရတယ်။ Technology ဘက်မှာတော့ သုံးရလွယ်ပြီး data ပြည့်စုံတဲ့ CRM လိုပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 333–334 · Figure 8-7 · People, process, technology
         url: urn:isbn:9781312665989
@@ -71,7 +71,7 @@ scenes:
         zoom: 1
   - id: reading-2-2
     chapter: PDF 333–334 · Figure 8-7 · People, process, technology · ဆက်ဖတ်ရန်
-    narration: စာအုပ်မှာ on-premise ERP နဲ့ cloud CRM တွဲသုံးတဲ့ ရွေးချယ်မှုအတွက် process နဲ့ data ချိတ်ဆက်နိုင်မှုကို အရင်စစ်ခိုင်းထားတယ်။
+    narration: ဒါ့အပြင် on-premise ERP နဲ့ cloud CRM တွဲသုံးဖို့ ရွေးချယ်တဲ့အခါ process နဲ့ data ချိတ်ဆက်နိုင်မှုကို အရင်စစ်ထားဖို့လည်း ဒီစာမျက်နှာမှာ သတိပေးထားပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 333–334 · Figure 8-7 · People, process, technology
         url: urn:isbn:9781312665989
@@ -84,7 +84,7 @@ scenes:
         zoom: 1
   - id: reading-3-1
     chapter: PDF 335 · Figure 8-8 · CRM metrics
-    narration: စနစ် မတင်သေးခင်ကတည်းက ဘာကို အောင်မြင်မှုလို့ ယူမလဲ တိုင်းတာချက် သတ်မှတ်ပါ။ Figure 8-8 မှာ marketing အတွက် campaign တုံ့ပြန်ချက်၊ အဲဒီ campaign ကြောင့်ရတဲ့ ဝင်ငွေနဲ့ customer အသစ်တွေ ပါတယ်။ Sales မှာ prospect၊ ဖွင့်ထားတဲ့ opportunity၊ ဝင်ငွေအသစ်နဲ့ ရောင်းဖို့ ကြာချိန်ကို ကြည့်တယ်။
+    narration: CRM မတင်ခင်ကတည်းက ဘာကို အောင်မြင်မှုလို့ ယူမလဲဆိုတဲ့ တိုင်းတာချက်တွေ သတ်မှတ်ထားရပါတယ်။ Figure 8-8 ထဲကို ကြည့်ကြည့်ရအောင်။ Marketing အတွက် campaign တုံ့ပြန်ချက်၊ အဲဒီ campaign ကြောင့်ရတဲ့ ဝင်ငွေနဲ့ customer အသစ်တွေ ပါပါတယ်။ Sales ဘက်မှာတော့ prospect၊ ဖွင့်ထားတဲ့ opportunity၊ ဝင်ငွေအသစ်နဲ့ ရောင်းဖို့ ကြာချိန်တွေကို ကြည့်တာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 335 · Figure 8-8 · CRM metrics
         url: urn:isbn:9781312665989
@@ -97,7 +97,7 @@ scenes:
         zoom: 1
   - id: reading-3-2
     chapter: PDF 335 · Figure 8-8 · CRM metrics · ဆက်ဖတ်ရန်
-    narration: Service မှာ တစ်နေ့တည်း ဖြေရှင်းလိုက်တဲ့ case၊ agent တစ်ယောက်စီ လုပ်ရတဲ့ case၊ တိုင်ကြားချက် ပြီးဖို့ ကြာချိန်နဲ့ satisfaction တို့ ပါတယ်။ Total cost of ownership နဲ့ မျှော်မှန်းအကျိုးအမြတ်ကို တွဲပြီး business case ထဲသွင်းနိုင်ဖို့ တိုင်းတာချက်ကို CRM ရည်ရွယ်ချက်နဲ့ ချိတ်ထားပါ။
+    narration: Service ဘက်မှာကျတော့ တစ်နေ့တည်း ဖြေရှင်းလိုက်တဲ့ case၊ agent တစ်ယောက်စီ ကိုင်ရတဲ့ case၊ တိုင်ကြားချက် ပြီးဖို့ ကြာချိန်နဲ့ satisfaction တွေ ပါဝင်ပါတယ်။ Total cost of ownership နဲ့ မျှော်မှန်းအကျိုးအမြတ်ကို တွဲပြီး business case ထဲ သွင်းနိုင်အောင် တိုင်းတာချက်တွေကို CRM ရည်ရွယ်ချက်နဲ့ ချိတ်ထားဖို့ လိုတာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 335 · Figure 8-8 · CRM metrics
         url: urn:isbn:9781312665989

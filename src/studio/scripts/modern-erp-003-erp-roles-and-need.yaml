@@ -32,7 +32,7 @@ runtime:
 scenes:
   - id: reading-1-1
     chapter: PDF 30 · Who needs knowledge of ERP?
-    narration: Shipping ဝန်ထမ်းက logistics အချက်အလက်ကို ကြည့်တယ်။ Purchasing က supplier data ကို ထိန်းတယ်။ စာရင်းဌာနက လကုန်စာရင်းပိတ်ပြီး HR က ဝန်ထမ်းမှတ်တမ်းကို ထိန်းပေးတယ်။ နေ့တိုင်း ကိုင်ရတဲ့ အလုပ်မရှိသူတောင် အလုပ်ချိန်တင်တာ၊ ခွင့်တောင်းတာနဲ့ သင်တန်းစာရင်းသွင်းတာကို self-service ကနေ လုပ်နိုင်တယ်။ ERP ကို ဘယ်သူတွေ သုံးသလဲ ပြန်ဖြေရင် ဘယ် module သုံးသလဲနဲ့ ဘာရလဒ်အတွက် သုံးသလဲ နှစ်ချက်လုံး ပြောကြည့်ပါ။
+    narration: ERP ကို ဘယ်သူတွေ သုံးကြသလဲ ကြည့်ရအောင်။ Shipping ဝန်ထမ်းက logistics အချက်အလက် ကြည့်သလို purchasing က supplier data ကို ထိန်းပါတယ်။ စာရင်းဌာနက လကုန်စာရင်းပိတ်ပြီး HR က ဝန်ထမ်းမှတ်တမ်း ထိန်းပေးတာပါ။ နေ့တိုင်း မကိုင်ရသူတောင် အလုပ်ချိန်တင်တာ၊ ခွင့်တောင်းတာနဲ့ သင်တန်းစာရင်းသွင်းတာကို self-service ကနေ လုပ်နိုင်ပါတယ်။ ပြန်ဖြေရင် ဘယ် module နဲ့ ဘာရလဒ်အတွက် သုံးလဲ နှစ်ချက်လုံး ပြောကြည့်ပါနော်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 30 · Who needs knowledge of ERP?
         url: urn:isbn:9781312665989
@@ -45,7 +45,7 @@ scenes:
         zoom: 1
   - id: reading-2-1
     chapter: PDF 30–31 · Audit and integration partners
-    narration: Financial statement auditor က trial balance၊ general ledger နဲ့ customer account balance တွေကို ရယူပြီး စာရင်းနဲ့ တိုက်စစ်တယ်။ Internal auditor ကတော့ project အစကတည်းက ပါဝင်ပြီး internal control နဲ့ compliance လိုအပ်ချက်တွေ ထည့်စဉ်းစားပေးနိုင်တယ်။ IT auditor ကြည့်တဲ့ three-way match မှာ purchase order၊ goods receipt နဲ့ supplier invoice တို့ တစ်ခုနဲ့တစ်ခု ကိုက်ရမယ်။
+    narration: အခု auditor တွေဘက်ကို ဆက်ကြည့်ရအောင်။ Financial statement auditor က trial balance၊ general ledger နဲ့ customer account balance တွေကို ယူပြီး စာရင်းနဲ့ တိုက်စစ်ပါတယ်။ Internal auditor ကတော့ project အစကတည်းက ပါဝင်ပြီး၊ internal control နဲ့ compliance လိုအပ်ချက်တွေ ထည့်စဉ်းစားပေးနိုင်တာပါ။ IT auditor ကြည့်တဲ့ three-way match မှာဆိုရင် purchase order၊ goods receipt နဲ့ supplier invoice သုံးခုလုံး ကိုက်ညီနေရပါမယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 30–31 · Audit and integration partners
         url: urn:isbn:9781312665989
@@ -58,7 +58,7 @@ scenes:
         zoom: 1
   - id: reading-2-2
     chapter: PDF 30–31 · Audit and integration partners · ဆက်ဖတ်ရန်
-    narration: Integration partner ရဲ့ အလုပ်က business case နဲ့ package ရွေးခြင်းကနေ testing နဲ့ training အထိ ရောက်တယ်။ ရွေးထားတဲ့ package ကို ကျွမ်းကျင်ရုံနဲ့ လုပ်ငန်းရဲ့ process ဘယ်လို လည်နေသလဲ ဆုံးဖြတ်လို့ မရတာကို ဒီနေရာမှာ မှတ်ပါ။
+    narration: နောက်တစ်မျက်နှာမှာတော့ integration partner အကြောင်း ဆက်ကြည့်မယ်။ သူတို့ရဲ့ အလုပ်က business case နဲ့ package ရွေးတာကနေ testing နဲ့ training အထိ ကျယ်ပြန့်ပါတယ်။ ဒါပေမဲ့ ရွေးထားတဲ့ package ကို ကျွမ်းကျင်ရုံနဲ့တော့ လုပ်ငန်းရဲ့ process ဘယ်လို လည်ပတ်နေသလဲ ဆုံးဖြတ်လို့ မရဘူးဆိုတာ သတိထားမှတ်ထားပါနော်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 30–31 · Audit and integration partners
         url: urn:isbn:9781312665989
@@ -71,7 +71,7 @@ scenes:
         zoom: 1
   - id: reading-3-1
     chapter: PDF 32 · Business pain points
-    narration: Inventory ဘယ်လောက်ထားရမလဲ၊ ထုတ်ကုန်တစ်ခု စရိတ်ဘယ်လောက်ကျသလဲ၊ ကတိပေးထားတဲ့ delivery date ကို ဘာကြောင့် မမီသလဲဆိုတဲ့ မေးခွန်းတွေက business case ရဲ့ အစဖြစ်နိုင်တယ်။ လုပ်ငန်းပုံစံ ပြောင်းတာ၊ နိုင်ငံခြားဈေးကွက် ဝင်တာနဲ့ merger ကြောင့် user နဲ့ transaction ပိုများလာတာကိုလည်း လက်ရှိစနစ်က ကိုင်တွယ်နိုင်မနိုင် ကြည့်ရမယ်။
+    narration: ဒါဆို လုပ်ငန်းတစ်ခုမှာ ERP ဘယ်အချိန် လိုလာသလဲ ကြည့်ရအောင်။ Inventory ဘယ်လောက်ထားရမလဲ၊ ထုတ်ကုန်တစ်ခု စရိတ်ဘယ်လောက်ကျသလဲ၊ ကတိပေးထားတဲ့ delivery date ကို ဘာကြောင့် မမီသလဲဆိုတဲ့ မေးခွန်းတွေက business case ရဲ့ အစဖြစ်နိုင်ပါတယ်။ ဒါ့အပြင် လုပ်ငန်းပုံစံ ပြောင်းတာ၊ နိုင်ငံခြားဈေးကွက် ဝင်တာနဲ့ merger ကြောင့် user နဲ့ transaction တွေ ပိုများလာတဲ့အခါ လက်ရှိစနစ်က ကိုင်တွယ်နိုင်မနိုင် ထည့်ကြည့်ရပါမယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 32 · Business pain points
         url: urn:isbn:9781312665989
@@ -84,7 +84,7 @@ scenes:
         zoom: 1
   - id: reading-3-2
     chapter: PDF 32 · Business pain points · ဆက်ဖတ်ရန်
-    narration: အရင် software မလုပ်နိုင်တဲ့ လုပ်ဆောင်ချက်အသစ်နဲ့ ဝယ်ယူထည့်ထားတဲ့ စနစ်အများကြီးကို ပြုပြင်ထိန်းသိမ်းရတဲ့ အလုပ်ကို သီးခြား ခွဲကြည့်ပါ။ အချက်တစ်ချက် ရှိတာနဲ့ ERP ဝယ်ရမယ်လို့ မဆုံးဖြတ်သေးဘဲ မဖြေနိုင်သေးတဲ့ လုပ်ငန်းမေးခွန်းက ဘာလဲ အရင်စာရင်းချရမယ်။
+    narration: အဲဒီကနေ ဆက်ကြည့်ရင်၊ အရင် software မလုပ်နိုင်တဲ့ လုပ်ဆောင်ချက်အသစ် လိုတာနဲ့ ဝယ်ထည့်ထားတဲ့ စနစ်အများကြီးကို ပြုပြင်ထိန်းသိမ်းရတဲ့ အလုပ်ကို သီးခြား ခွဲမြင်ဖို့ လိုပါတယ်။ အချက်တစ်ခု ရှိရုံနဲ့ ERP ဝယ်ရမယ်လို့ ချက်ချင်း မဆုံးဖြတ်သေးဘဲ၊ လက်ရှိ မဖြေနိုင်သေးတဲ့ လုပ်ငန်းမေးခွန်းက ဘာလဲဆိုတာ အရင်စာရင်းချကြည့်ရမှာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 32 · Business pain points
         url: urn:isbn:9781312665989
@@ -98,7 +98,7 @@ scenes:
         y: 0.67
   - id: reading-4-1
     chapter: PDF 33 · Compliance and system maintenance
-    narration: System တစ်ခုစီအတွက် patch တင်တာ၊ upgrade လုပ်တာနဲ့ ကိုယ်ပိုင်ပြင်ထားတဲ့ အပိုင်းတွေ ဆက်အလုပ်လုပ်မလုပ် စစ်တာက IT အချိန်ကို ယူတယ်။ စာအုပ်က နောက်ထပ် pain point အဖြစ် compliance ကို ဖော်ပြထားတယ်။ IFRS၊ စာအုပ်ရေးချိန်က NAFTA နဲ့ SOX တို့ကို ဥပမာပေးထားတဲ့ ပုံစံကို ကြည့်ပါ။ သုံးမျိုးစလုံးကို accounting standard တစ်မျိုးတည်းလို့ မဖတ်ပါနဲ့။
+    narration: နောက်တစ်မျက်နှာမှာ compliance နဲ့ system maintenance ကို ကြည့်ရအောင်။ System တစ်ခုစီ patch တင်တာ၊ upgrade လုပ်တာနဲ့ ကိုယ်ပိုင်ပြင်ထားတဲ့ အပိုင်းတွေ ဆက်အလုပ်လုပ်မလုပ် စစ်တာက IT အချိန်ကို ယူပါတယ်။ နောက် pain point တစ်ခုက compliance ပါ။ IFRS၊ စာအုပ်ရေးချိန်က NAFTA နဲ့ SOX တို့ကို ဥပမာပေးထားတာ တွေ့ရမှာပါ။ သုံးမျိုးလုံးကို accounting standard တစ်မျိုးတည်းလို့ မဖတ်လိုက်ပါနဲ့နော်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 33 · Compliance and system maintenance
         url: urn:isbn:9781312665989
@@ -111,7 +111,7 @@ scenes:
         zoom: 1
   - id: reading-4-2
     chapter: PDF 33 · Compliance and system maintenance · ဆက်ဖတ်ရန်
-    narration: စာရင်းဖော်ပြမှု၊ ကုန်သွယ်ရေးနဲ့ internal control မှတ်တမ်းတို့အတွက် လိုအပ်ချက် အမျိုးမျိုး ရှိလာနိုင်တာကို ထောက်ပြထားတာပါ။
+    narration: ဘာကြောင့်လဲဆိုတော့ စာရင်းဖော်ပြမှု၊ ကုန်သွယ်ရေးနဲ့ internal control မှတ်တမ်းတွေအတွက် လိုအပ်ချက်တွေက တစ်ခုနဲ့တစ်ခု မတူဘဲ အမျိုးမျိုး ရှိလာနိုင်တယ်ဆိုတာကို ဒီနေရာမှာ ထောက်ပြထားတာပဲ ဖြစ်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 33 · Compliance and system maintenance
         url: urn:isbn:9781312665989

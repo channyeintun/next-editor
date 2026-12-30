@@ -32,7 +32,7 @@ runtime:
 scenes:
   - id: reading-1-1
     chapter: PDF 483–484 · Transactions and business decisions
-    narration: ERP က အရောင်း၊ ဝယ်ယူမှုနဲ့ စာရင်းဘက်က transaction တွေကို အသေးစိတ် မှတ်ထားပါတယ်။ ဒါကြောင့် လုပ်ငန်းတစ်ခု ဘယ်လိုဖြစ်ခဲ့လဲဆိုတာ နောက်ကြောင်းပြန်လိုက်လို့ရတယ်။ ဒါပေမဲ့ အဲဒီအသေးစိတ် record အများကြီးထဲကနေ စီးပွားရေးအရ ဘယ်အန္တရာယ်ကို အရင်ကိုင်တွယ်ရမလဲဆိုတာ တိုက်ရိုက် မထွက်လာတတ်ပါဘူး။ Business analytics က data နဲ့ ပမာဏအပေါ် အခြေခံတဲ့ ဆန်းစစ်ချက်ကို လက်တွေ့ ဆုံးဖြတ်ချက်နဲ့ ချိတ်ပေးပါတယ်။
+    narration: ERP က အရောင်း၊ ဝယ်ယူမှုနဲ့ စာရင်းဘက်က transaction တွေကို အသေးစိတ် မှတ်ပေးထားပါတယ်။ ဒါကြောင့် လုပ်ငန်း ဘယ်လိုဖြစ်ခဲ့သလဲဆိုတာ နောက်ကြောင်းပြန်လိုက်လို့ ရတာပေါ့။ ဒါပေမဲ့ အဲဒီ record အများကြီးထဲကနေ စီးပွားရေးအရ ဘယ်အန္တရာယ်ကို အရင်ကိုင်တွယ်ရမလဲဆိုတာ တိုက်ရိုက် ထွက်မလာတတ်ပါဘူး။ အဲဒီနေရာမှာ data နဲ့ ပမာဏအပေါ် အခြေခံတဲ့ ဆန်းစစ်ချက်ကို လက်တွေ့ ဆုံးဖြတ်ချက်နဲ့ ချိတ်ပေးတာက business analytics ပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 483–484 · Transactions and business decisions
         url: urn:isbn:9781312665989
@@ -45,7 +45,7 @@ scenes:
         zoom: 1
   - id: reading-1-2
     chapter: PDF 483–484 · Transactions and business decisions · ဆက်ဖတ်ရန်
-    narration: Report ထုတ်တာကနေ နောက်ဖြစ်နိုင်တာကို model နဲ့ ခန့်မှန်းတာအထိ ဘယ်အလုပ်က ဘယ်မေးခွန်းကို ဖြေနိုင်လဲဆိုတာ ဒီအခန်းမှာ ခွဲကြည့်ပါမယ်။
+    narration: ဒီတော့ ဒီအခန်းထဲမှာ ရိုးရိုး report ထုတ်တာကနေ နောက်ဘာဖြစ်နိုင်မလဲ model နဲ့ ခန့်မှန်းတာအထိ၊ ဘယ်နည်းလမ်းက ဘယ်လိုမေးခွန်းမျိုးကို ဖြေပေးနိုင်သလဲဆိုတာ တစ်ဆင့်ချင်း ခွဲကြည့်သွားကြမယ်နော်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 483–484 · Transactions and business decisions
         url: urn:isbn:9781312665989
@@ -58,7 +58,7 @@ scenes:
         zoom: 1
   - id: reading-2-1
     chapter: PDF 485–486 · Figure 12-1 · Signs that reporting falls short
-    narration: Analytics လုပ်တဲ့အခါ ERP က transaction နဲ့ master data ကို အခြေခံပြီး တခြား system နဲ့ ပြင်ပ data တွေပါ ပေါင်းနိုင်တယ်။ ဘယ်အခါ ဒါလိုမလဲဆိုတာ Figure ဆယ့်နှစ် တစ် က အစည်းအဝေးဥပမာနဲ့ ကြည့်ပါ။ အကြောင်းအရာတစ်ခုတည်းကို ဌာနအလိုက် နံပါတ်အမျိုးမျိုး ယူလာပြီး ဘယ်ဟာမှန်မှန်း မသိရင် ပထမဆုံး ဖြေရှင်းရမှာ နံပါတ်ရဲ့ အဓိပ္ပာယ်နဲ့ အရင်းအမြစ်ပါ။
+    narration: အခု analytics ဘယ်အချိန်မှာ တကယ်လိုအပ်လာသလဲ ဆက်ကြည့်ရအောင်။ Analytics လုပ်တဲ့အခါ ERP က transaction နဲ့ master data ကို အခြေခံပြီး၊ တခြား system နဲ့ ပြင်ပ data တွေကိုပါ ပေါင်းသုံးနိုင်ပါတယ်။ Figure 12-1 ထဲက အစည်းအဝေးဥပမာကို တစ်ချက် ကြည့်ကြည့်ပါ။ အကြောင်းအရာတစ်ခုတည်းကို ဌာနအလိုက် နံပါတ်အမျိုးမျိုး ယူလာပြီး ဘယ်ဟာမှန်မှန်း မသိဖြစ်နေရင်၊ ပထမဆုံး ဖြေရှင်းရမှာက အဲဒီနံပါတ်ရဲ့ အဓိပ္ပာယ်နဲ့ အရင်းအမြစ်ပါပဲ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 485–486 · Figure 12-1 · Signs that reporting falls short
         url: urn:isbn:9781312665989
@@ -71,7 +71,7 @@ scenes:
         zoom: 1
   - id: reading-2-2
     chapter: PDF 485–486 · Figure 12-1 · Signs that reporting falls short · ဆက်ဖတ်ရန်
-    narration: Report ပြောင်းဖို့ ရက်ချီစောင့်ရတာ၊ တောင်းဆိုချက်တွေ ပုံနေတတ်တာနဲ့ အဓိကကိန်းတွေကို လူကိုယ်တိုင် အမြဲ ပြန်စစ်နေရတာတို့လည်း ပုံထဲက လက္ခဏာတွေပါ။
+    narration: ဒါတင်မကသေးပါဘူး။ Report တစ်ခု ပြောင်းချင်ရင် ရက်ချီစောင့်နေရတာ၊ တောင်းဆိုချက်တွေ ပုံနေတတ်တာနဲ့ အဓိကကိန်းဂဏန်းတွေကို လူကိုယ်တိုင် အမြဲ ပြန်စစ်နေရတာတွေဟာလည်း၊ ပုံထဲမှာ ပြထားတဲ့ reporting မလုံလောက်တော့တဲ့ လက္ခဏာတွေပါပဲ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 485–486 · Figure 12-1 · Signs that reporting falls short
         url: urn:isbn:9781312665989
@@ -84,7 +84,7 @@ scenes:
         zoom: 1
   - id: reading-3-1
     chapter: PDF 486 · Structured and unstructured data
-    narration: Database record ရဲ့ column ထဲမှာ စည်းကမ်းတကျ သတ်မှတ်ထားတဲ့ အချက်အလက်က structured data ပါ။ Email၊ စာရွက်စာတမ်း၊ video နဲ့ social media post လို row နဲ့ column အတိုင်း မသိမ်းထားတာတွေကို unstructured data အဖြစ် ဖော်ပြထားပါတယ်။ စာအုပ်ထဲမှာ စက်ပစ္စည်းက sensor တွေကိုပါ data ရင်းမြစ်အဖြစ် ပြထားတယ်။
+    narration: နောက်တစ်ခုက data အမျိုးအစား နှစ်ခုကို ခွဲကြည့်ရအောင်။ Database record ရဲ့ column ထဲမှာ စည်းကမ်းတကျ သတ်မှတ်သိမ်းထားတဲ့ အချက်အလက်တွေကို structured data လို့ ခေါ်ပါတယ်။ Email၊ စာရွက်စာတမ်း၊ video နဲ့ social media post လို row နဲ့ column ပုံစံအတိုင်း မသိမ်းထားတာတွေကတော့ unstructured data ပေါ့။ ဒီစာမျက်နှာမှာ စက်ပစ္စည်းတွေကနေ ရတဲ့ sensor တွေကိုပါ data ရင်းမြစ်အဖြစ် ထည့်ပြထားတာ တွေ့ရမှာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 486 · Structured and unstructured data
         url: urn:isbn:9781312665989
@@ -97,7 +97,7 @@ scenes:
         zoom: 1
   - id: reading-3-2
     chapter: PDF 486 · Structured and unstructured data · ဆက်ဖတ်ရန်
-    narration: သုံးစွဲသူရဲ့ဝယ်ယူမှုစာရင်းနဲ့ အပြင်ဘက် data တွေကို တစ်ခါတည်း လေ့လာချင်ရင် အရင်းအမြစ်အလိုက် ပုံစံမတူတာနဲ့ ဆက်စပ်မှုကို ကိုင်တွယ်ရပါတယ်။ စာအုပ်က BI မှာ အတွင်းက အရင်ကာလ structured data ကို အလေးထားပြီး BA မှာ အဲဒီအခြေခံပေါ် ခန့်မှန်းမှုနဲ့ data ပုံစံတွေ ပိုကျယ်လာပုံကို ရှင်းထားပါတယ်။
+    narration: ဒီတော့ သုံးစွဲသူရဲ့ ဝယ်ယူမှုစာရင်းနဲ့ အပြင်ဘက် data တွေကို အတူတူ လေ့လာချင်ရင်၊ အရင်းအမြစ်အလိုက် ပုံစံမတူတာနဲ့ ဆက်စပ်မှုတွေကို ကိုင်တွယ်ပေးရပါတယ်။ BI က အတွင်းပိုင်းက အရင်ကာလ structured data ကို အဓိက အလေးထားပြီး၊ BA ကျတော့ အဲဒီအခြေခံပေါ်မှာ ခန့်မှန်းမှုတွေနဲ့ data ပုံစံတွေ ပိုကျယ်ပြန့်လာပုံကို ဒီအပိုဒ်မှာ ရှင်းပြထားပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 486 · Structured and unstructured data
         url: urn:isbn:9781312665989
@@ -111,7 +111,7 @@ scenes:
         y: 0.67
   - id: reading-4-1
     chapter: PDF 488–489 · Figure 12-2 · Questions across the analytics spectrum
-    narration: Figure ဆယ့်နှစ် နှစ် ကို report ကနေ စဖတ်ကြည့်ပါ။ ဖြစ်ခဲ့တာကို report ပြတယ်။ Query က ပြဿနာ ဘယ်နေရာမှာလဲဆိုတာ database ထဲကနေ ဆွဲထုတ်တယ်။ Alert က အခု ဘာကို ကိုင်တွယ်ဖို့လိုလဲ အသိပေးပြီး dashboard က အခု ဘာဖြစ်နေသလဲ ပြပါတယ်။ နောက်တစ်ဆင့်မှာ data mining က မမြင်ရသေးတဲ့ ဆက်စပ်မှုကို ရှာတယ်။ Predictive analysis က အရင် data ကို အခြေခံပြီး ဘာဆက်ဖြစ်နိုင်လဲ ခန့်မှန်းတယ်။
+    narration: အခု Figure 12-2 ကို report ကနေ စပြီး လိုက်ကြည့်ရအောင်။ Report က ဘာဖြစ်ခဲ့သလဲ ပြပြီး၊ query က ပြဿနာ ဘယ်မှာလဲ database ထဲက ဆွဲထုတ်ပေးပါတယ်။ Alert က အခု ဘာကိုင်တွယ်ရမလဲ အသိပေးသလို၊ dashboard က အခု ဘာဖြစ်နေလဲ ပြပေးတာပါ။ နောက်တစ်ဆင့်မှာ data mining က မမြင်ရသေးတဲ့ ဆက်စပ်မှုကို ရှာပြီး၊ predictive analysis က အရင် data နဲ့ ဘာဆက်ဖြစ်နိုင်လဲ ခန့်မှန်းပေးပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 488–489 · Figure 12-2 · Questions across the analytics spectrum
         url: urn:isbn:9781312665989
@@ -124,7 +124,7 @@ scenes:
         zoom: 1
   - id: reading-4-2
     chapter: PDF 488–489 · Figure 12-2 · Questions across the analytics spectrum · ဆက်ဖတ်ရန်
-    narration: ပုံရဲ့ ရည်ရွယ်ချက်က report ရှိပြီးသားကို ထပ်ဆွဲဖို့ထက် ဆုံးဖြတ်ရမယ့် မေးခွန်းကို ကြည့်ပြီး သင့်တော်တဲ့နည်းကို ရွေးဖို့ပါ။ ဒီထုတ်ဝေမှုမှာ Oracle၊ Infor နဲ့ SAP တို့ ERP နဲ့ တွဲသုံးနိုင်တဲ့ BA tool တွေ ပေးတာကို ဥပမာပြထားပြီး Tableau၊ SAS နဲ့ MicroStrategy တို့ကို analytics အထူးပြုရွေးချယ်စရာတွေအဖြစ် ဖော်ပြထားပါတယ်။
+    narration: ဆိုလိုတာက ရှိပြီးသား report ကိုပဲ ထပ်တလဲလဲ ဆွဲနေမယ့်အစား၊ ကိုယ်ဆုံးဖြတ်ရမယ့် မေးခွန်းကို ကြည့်ပြီး သင့်တော်တဲ့နည်းကို ရွေးတတ်ဖို့ပါ။ ဒီစာမျက်နှာမှာ Oracle၊ Infor နဲ့ SAP တို့လို ERP နဲ့ တွဲသုံးနိုင်တဲ့ BA tool တွေကို ဥပမာပြထားသလို၊ Tableau၊ SAS နဲ့ MicroStrategy တို့ကိုလည်း analytics အထူးပြု ရွေးချယ်စရာတွေအဖြစ် တွေ့ရမှာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 488–489 · Figure 12-2 · Questions across the analytics spectrum
         url: urn:isbn:9781312665989

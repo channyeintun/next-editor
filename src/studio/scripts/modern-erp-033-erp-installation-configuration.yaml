@@ -32,7 +32,7 @@ runtime:
 scenes:
   - id: reading-1-1
     chapter: PDF 217–218 · Implementation in the ERP life cycle
-    narration: Package ကို ရွေးပြီးမှ ERP စနစ်နဲ့ လက်တွေ့အလုပ်ကို တွဲပေးရတဲ့ implementation အဆင့် ရောက်ပါတယ်။ Scope၊ customization အတိုင်းအတာ၊ ရနိုင်တဲ့ လူအားနဲ့ ကုမ္ပဏီရဲ့ ရှုပ်ထွေးမှုပေါ်မူတည်ပြီး လအနည်းငယ်ကနေ နှစ်နဲ့ချီအထိ ကြာနိုင်တယ်။ Software installation က စက်ပေါ် software တင်တာကို ဆိုလိုတယ်။
+    narration: Package ကို ရွေးချယ်ပြီးသွားရင်တော့ ERP စနစ်နဲ့ လက်တွေ့အလုပ်ကို ချိတ်ဆက်ပေးရတဲ့ implementation အဆင့်ကို ရောက်လာပါပြီ။ ဒီအဆင့်ဟာ scope၊ customization အတိုင်းအတာ၊ ရနိုင်တဲ့ လူအားနဲ့ ကုမ္ပဏီရဲ့ ရှုပ်ထွေးမှုအပေါ် မူတည်ပြီး လအနည်းငယ်ကနေ နှစ်နဲ့ချီအထိ ကြာနိုင်ပါတယ်။ ဒီနေရာမှာ software installation ဆိုတာကတော့ စက်ပေါ် software တင်လိုက်ရုံကိုပဲ ဆိုလိုတာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 217–218 · Implementation in the ERP life cycle
         url: urn:isbn:9781312665989
@@ -45,7 +45,7 @@ scenes:
         zoom: 1
   - id: reading-1-2
     chapter: PDF 217–218 · Implementation in the ERP life cycle · ဆက်ဖတ်ရန်
-    narration: Implementation ကတော့ installation အပါအဝင် data၊ setting၊ အလုပ်လုပ်ပုံ၊ testing နဲ့ training ကို စနစ်တကျ ချိတ်ဆက်တဲ့ အလုပ်ပါ။ အဲဒီအတွက် project sponsor နဲ့ ရှင်းလင်းတဲ့ရည်ရွယ်ချက်က consultant မရောက်ခင်ကတည်းက လိုနေပါတယ်။
+    narration: Implementation ကတော့ အဲဒီထက် အများကြီး ပိုကျယ်ပြန့်ပါတယ်။ Installation အပါအဝင် data၊ setting၊ အလုပ်လုပ်ပုံ၊ testing နဲ့ training အားလုံးကို စနစ်တကျ ချိတ်ဆက်ပေးရတဲ့ အလုပ်ပါ။ ဒါကြောင့် consultant တွေ မရောက်ခင်ကတည်းက project sponsor နဲ့ ရှင်းလင်းတဲ့ ရည်ရွယ်ချက်ကို ကြိုတင်သတ်မှတ်ထားဖို့ လိုအပ်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 217–218 · Implementation in the ERP life cycle
         url: urn:isbn:9781312665989
@@ -58,7 +58,7 @@ scenes:
         zoom: 1
   - id: reading-2-1
     chapter: PDF 218 · Installation environments
-    narration: ERP application တင်ရုံနဲ့ စနစ်မလည်နိုင်သေးဘူး။ Database နဲ့ operating system ကိုပါ server ပေါ်မှာ တပ်ဆင်ပြီး အဆင့်အလိုက် သီးခြား environment တွေ ထားပါတယ်။ DEV မှာ configuration ပြင်တာနဲ့ customization ဖန်တီးတာကို လုပ်တယ်။ QA မှာ စမ်းသပ်ပြီး go-live ရောက်မှ PRD ပေါ်က version ကို လက်တွေ့ အလုပ်အတွက် သုံးတယ်။ Training ကိုလည်း သီးခြား environment မှာ လုပ်နိုင်တယ်။
+    narration: အခု installation environment တွေအကြောင်း ဆက်ကြည့်ရအောင်။ ERP application တင်ရုံနဲ့ စနစ်က မလည်ပတ်နိုင်သေးပါဘူး။ Server ပေါ်မှာ database နဲ့ operating system ကိုပါ တပ်ဆင်ပြီး၊ အဆင့်အလိုက် သီးခြား environment တွေ ခွဲထားရပါတယ်။ DEV မှာ configuration ပြင်တာနဲ့ customization ဖန်တီးတာကို လုပ်ပြီး၊ QA မှာ စမ်းသပ်ပါတယ်။ Go-live ရောက်မှ PRD ပေါ်က version ကို လက်တွေ့အလုပ်အတွက် သုံးပြီး၊ training ကိုလည်း သီးခြား environment မှာ လုပ်နိုင်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 218 · Installation environments
         url: urn:isbn:9781312665989
@@ -72,7 +72,7 @@ scenes:
         y: 0.82
   - id: reading-2-2
     chapter: PDF 218 · Installation environments · ဆက်ဖတ်ရန်
-    narration: ဒီလိုခွဲထားရင် လက်တွေ့သုံးနေတဲ့စနစ်ထဲမှာ အစမ်းပြင်တာမလုပ်ဘဲ ပြင်ထားတဲ့ version ကို ကြိုတင်စစ်နိုင်မယ်။
+    narration: ဘာကြောင့် ဒီလို ခွဲထားရတာလဲဆိုတော့ လက်တွေ့သုံးနေတဲ့ စနစ်ထဲ ဝင်ပြီး အစမ်းပြင်တာမျိုး မဖြစ်စေဘဲ၊ ပြင်ထားတဲ့ version ကို ဘေးကင်းကင်းနဲ့ ကြိုတင်စစ်ဆေးနိုင်အောင်လို့ပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 218 · Installation environments
         url: urn:isbn:9781312665989
@@ -86,7 +86,7 @@ scenes:
         y: 0.82
   - id: reading-3-1
     chapter: PDF 219–220 · On-premise and hosted installation
-    narration: On-premise တပ်ဆင်ရင် ဝယ်ယူရေးညှိနှိုင်းစဉ်က vendor ပေးခဲ့တဲ့ infrastructure specification ကို ပြန်ယူကြည့်ပါ။ Hardware အသစ်၊ OS update၊ network capacity နဲ့ အခြားအစိတ်အပိုင်းတွေ အစားထိုးဖို့ လိုနိုင်ပါတယ်။ Hosted ERP မှာ စာချုပ်သတ်မှတ်ချက်အတိုင်း provider က system အသုံးပြုလို့ရအောင် တပ်ဆင်ပေးတယ်။
+    narration: နောက်တစ်မျက်နှာမှာတော့ on-premise နဲ့ hosted တပ်ဆင်ပုံကို နှိုင်းယှဉ်ကြည့်ရအောင်။ On-premise တပ်ဆင်မယ်ဆိုရင် ဝယ်ယူရေး ညှိနှိုင်းတုန်းက vendor ပေးခဲ့တဲ့ infrastructure specification ကို ပြန်ယူကြည့်ရပါမယ်။ Hardware အသစ်၊ OS update၊ network capacity နဲ့ တခြားအစိတ်အပိုင်းတွေ အစားထိုးဖို့ လိုနိုင်လို့ပါ။ Hosted ERP မှာတော့ စာချုပ်သတ်မှတ်ချက်အတိုင်း provider က စနစ် အသုံးပြုလို့ရအောင် တပ်ဆင်ပေးပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 219–220 · On-premise and hosted installation
         url: urn:isbn:9781312665989
@@ -99,7 +99,7 @@ scenes:
         zoom: 1
   - id: reading-3-2
     chapter: PDF 219–220 · On-premise and hosted installation · ဆက်ဖတ်ရန်
-    narration: ဘယ်ပုံစံပဲ ရွေးရွေး development၊ testing နဲ့ live use တစ်ခုချင်းရဲ့ တာဝန်နဲ့ အကူးအပြောင်းကို သိထားမှ implementation ကို စနစ်တကျ လုပ်နိုင်မယ်။
+    narration: ဒါပေမဲ့ ဘယ်ပုံစံကိုပဲ ရွေးရွေး၊ development၊ testing နဲ့ live use တစ်ခုချင်းစီရဲ့ တာဝန်နဲ့ အကူးအပြောင်းကို သေချာသိထားမှ implementation ကို စနစ်တကျ လုပ်သွားနိုင်မှာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 219–220 · On-premise and hosted installation
         url: urn:isbn:9781312665989
@@ -112,7 +112,7 @@ scenes:
         zoom: 1
   - id: reading-4-1
     chapter: PDF 220 · Configuration tables
-    narration: Configuration မှာ vendor ရဲ့ software က ပေးထားတဲ့ ရွေးချယ်စရာတွေထဲက ကိုယ့်လုပ်ငန်းနဲ့ ကိုက်တာကို ရွေးပြီး configuration table ထဲ သိမ်းပါတယ်။ Customer master data နဲ့ ရောင်းဝယ်မှု transaction က ရည်ရွယ်ချက်တစ်မျိုးစီရှိသလို configuration table က စနစ် ဘယ်လိုပြုမူမလဲ ထိန်းတဲ့ setting တွေပါ။
+    narration: အခု configuration table တွေဘက်ကို ဆက်ကြည့်မယ်နော်။ Configuration လုပ်တယ်ဆိုတာ vendor ရဲ့ software ထဲမှာ ပါပြီးသား ရွေးချယ်စရာတွေထဲက ကိုယ့်လုပ်ငန်းနဲ့ ကိုက်တာကို ရွေးပြီး၊ configuration table ထဲ သိမ်းထားတာပါ။ Customer master data နဲ့ ရောင်းဝယ်မှု transaction တွေမှာ ကိုယ်စီ ရည်ရွယ်ချက် ရှိသလို၊ configuration table ကတော့ စနစ် ဘယ်လိုပြုမူမလဲဆိုတာ ထိန်းချုပ်တဲ့ setting တွေ ဖြစ်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 220 · Configuration tables
         url: urn:isbn:9781312665989
@@ -125,7 +125,7 @@ scenes:
         zoom: 1
   - id: reading-4-2
     chapter: PDF 220 · Configuration tables · ဆက်ဖတ်ရန်
-    narration: Legal entity ဘယ်နှခု၊ default currency နဲ့ ဘာသာစကား၊ fiscal year အဆုံးရက်၊ material unit ဘာသုံးမလဲဆိုတာ စာအုပ်မှာ ဖော်ပြထားပါတယ်။ Credit ကို ဘယ် role အတည်ပြုမလဲ၊ transaction ပမာဏ ဘယ်လောက်ကျော်ရင် ဒုတိယ approval လိုမလဲလည်း configuration ဆုံးဖြတ်ချက်ပါ။ ရှိပြီးသား code က အဲဒီ setting ကို ဖတ်ပြီး လုပ်ဆောင်ပါတယ်။
+    narration: ဥပမာ ဒီစာမျက်နှာမှာ legal entity ဘယ်နှခု ထားမလဲ၊ default currency နဲ့ ဘာသာစကား၊ fiscal year အဆုံးရက်နဲ့ material unit ဘာသုံးမလဲဆိုတာတွေကို ပြထားပါတယ်။ Credit ကို ဘယ် role က အတည်ပြုမလဲ၊ transaction ပမာဏ ဘယ်လောက်ကျော်ရင် ဒုတိယ approval လိုမလဲဆိုတာလည်း configuration ဆုံးဖြတ်ချက်တွေပါပဲ။ Software ထဲက ရှိပြီးသား code တွေက အဲဒီ setting တွေကို ဖတ်ပြီး အလုပ်လုပ်သွားတာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 220 · Configuration tables
         url: urn:isbn:9781312665989
@@ -139,7 +139,7 @@ scenes:
         y: 0.67
   - id: reading-5-1
     chapter: PDF 221–222 · Vanilla implementation and customization
-    narration: SAP ကို သုံးခဲ့တဲ့ Dell ဥပမာမှာ configuration ဆုံးဖြတ်ချက်တွေ ချဖို့ တစ်နှစ်ကျော် ကြာခဲ့တယ်လို့ စာအုပ်က ဆိုပါတယ်။ Software က သတ်မှတ်ပေးပြီးသား ရွေးချယ်စရာတွေကိုပဲ အသုံးချတဲ့အခါ vanilla implementation လို့ ခေါ်တယ်။ အဲဒီလိုသုံးရင် ကိုယ့်လုပ်ငန်းနဲ့ ကွာတဲ့ ရွေးချယ်စရာတွေ လျော့ပေမဲ့ အချိန်နဲ့ ဘတ်ဂျက် ခန့်မှန်းထားတဲ့အတိုင်း ရောက်ဖို့ ပိုအခွင့်အလမ်းရှိပါတယ်။
+    narration: Configuration ဆုံးဖြတ်ချက်တွေက ဘယ်လောက်အထိ အချိန်ယူနိုင်သလဲ။ SAP ကို သုံးခဲ့တဲ့ Dell ဥပမာမှာဆိုရင် အဲဒီဆုံးဖြတ်ချက်တွေ ချဖို့ တစ်နှစ်ကျော် ကြာခဲ့ပါတယ်။ ဒီလို software မှာ ပါပြီးသား ရွေးချယ်စရာတွေကိုပဲ သုံးတာကို vanilla implementation လို့ ခေါ်ပါတယ်။ ကိုယ့်လုပ်ငန်းနဲ့ ကွာတဲ့ ရွေးချယ်စရာတွေ လျော့သွားပေမဲ့၊ အချိန်နဲ့ ဘတ်ဂျက်ကို ခန့်မှန်းထားတဲ့အတိုင်း ရောက်ဖို့ အခွင့်အလမ်း ပိုများပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 221–222 · Vanilla implementation and customization
         url: urn:isbn:9781312665989
@@ -152,7 +152,7 @@ scenes:
         zoom: 1
   - id: reading-5-2
     chapter: PDF 221–222 · Vanilla implementation and customization · ဆက်ဖတ်ရန်
-    narration: လိုအပ်ချက်ကို configuration မဖြည့်ပေးနိုင်ရင် to-be process ပြောင်းနိုင်မလား အရင်ပြန်ကြည့်ပါ။ ထူးခြားတဲ့လုပ်ငန်း လိုအပ်ချက် ကျန်နေမှ code ထည့်တဲ့ customization ကို တန်ဖိုးနဲ့စရိတ် တွဲတွက်ရပါတယ်။
+    narration: ဒါဆို ကိုယ့်လိုအပ်ချက်ကို configuration နဲ့ မဖြည့်ပေးနိုင်ရင် ဘာလုပ်မလဲ။ To-be process ကို ပြောင်းနိုင်မလား အရင်ပြန်ကြည့်ရပါမယ်။ တကယ် ထူးခြားတဲ့ လုပ်ငန်းလိုအပ်ချက် ကျန်နေတော့မှပဲ code ထည့်တဲ့ customization ကို တန်ဖိုးနဲ့ စရိတ် တွဲတွက်ပြီး စဉ်းစားရတာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 221–222 · Vanilla implementation and customization
         url: urn:isbn:9781312665989

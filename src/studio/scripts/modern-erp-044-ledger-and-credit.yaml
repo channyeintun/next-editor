@@ -32,7 +32,7 @@ runtime:
 scenes:
   - id: reading-1-1
     chapter: PDF 279–280 · Figure 7-3 · Accounting cycle
-    narration: ပုံထဲမှာ လုပ်ငန်းဖြစ်ရပ်ကနေ ရှင်းတမ်းအထိ ခြေလှမ်းငါးခုကို လိုက်ပါ။ ဝယ်သူဆီပို့တဲ့ invoice ထဲမှာ ရက်စွဲ၊ ဘယ်သူနဲ့ လုပ်တဲ့ကိစ္စလဲ၊ ပစ္စည်း၊ ယူနစ်၊ ငွေကြေးနဲ့ ပမာဏတို့ပါပြီး source document ဖြစ်တယ်။ အရောင်း module မှာ transaction သွင်းလိုက်တဲ့အခါ ERP က accounting document ထုတ်ပြီး general ledger ဆီ post လုပ်တယ်။ GL က chart of accounts အလိုက် လက်ကျန်တွေ စုပေးတယ်။
+    narration: Figure 7-3 ထဲမှာ လုပ်ငန်းဖြစ်ရပ်ကနေ ရှင်းတမ်းထွက်တဲ့အထိ ခြေလှမ်းငါးခုကို အတူတူ လိုက်ကြည့်ရအောင်။ ဝယ်သူဆီပို့တဲ့ invoice ထဲမှာ ရက်စွဲ၊ ဘယ်သူနဲ့ လုပ်တဲ့ကိစ္စလဲ၊ ပစ္စည်း၊ ယူနစ်၊ ငွေကြေးနဲ့ ပမာဏတို့ ပါဝင်ပြီး ဒါကို source document လို့ ခေါ်ပါတယ်။ အရောင်း module မှာ transaction သွင်းလိုက်တာနဲ့ ERP က accounting document ထုတ်ပြီး general ledger ဆီ post လုပ်ပေးတာပါ။ GL ကတော့ chart of accounts အလိုက် လက်ကျန်တွေကို စုပေးပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 279–280 · Figure 7-3 · Accounting cycle
         url: urn:isbn:9781312665989
@@ -45,7 +45,7 @@ scenes:
         zoom: 1
   - id: reading-1-2
     chapter: PDF 279–280 · Figure 7-3 · Accounting cycle · ဆက်ဖတ်ရန်
-    narration: ကာလကုန်ရင် အဲဒီလက်ကျန်တွေကနေ trial balance ထုတ်ပြီး debit နဲ့ credit စုစုပေါင်းကို စစ်တယ်။ Trial balance က ဘဏ္ဍာရေးရှင်းတမ်းတွေ ပြုစုဖို့ အစဖြစ်တယ်။
+    narration: အဲဒီကနေ ကာလကုန်သွားရင်တော့ GL လက်ကျန်တွေကနေ trial balance ထုတ်ပြီး debit နဲ့ credit စုစုပေါင်း ကိုက်မကိုက် စစ်ဆေးပါတယ်။ ဒီ trial balance ကပဲ ဘဏ္ဍာရေးရှင်းတမ်းတွေ ပြုစုဖို့ အစဖြစ်လာတာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 279–280 · Figure 7-3 · Accounting cycle
         url: urn:isbn:9781312665989
@@ -58,7 +58,7 @@ scenes:
         zoom: 1
   - id: reading-2-1
     chapter: PDF 281 · Parallel accounting and consolidation
-    narration: GL က အရောင်း၊ ဝယ်ယူရေးတို့လို module အသီးသီးရဲ့ ငွေစာရင်းသက်ရောက်မှု ဆုံတဲ့နေရာပါ။ နိုင်ငံအများကြီးမှာ အလုပ်လုပ်ရင် စာရင်းကို ငွေကြေးအမျိုးမျိုးနဲ့ ထိန်းတာ၊ အခွန်နဲ့ ပေးချေမှုဆိုင်ရာ သတ်မှတ်ချက်အလိုက် ပြတာ လိုတယ်။ Parallel accounting က မူဝါဒနဲ့ နိုင်ငံစည်းမျဉ်း မတူတဲ့အခါ GL တွေ တစ်ပြိုင်နက်ထားနိုင်စေတယ်။
+    narration: နောက်တစ်မျက်နှာမှာ GL ရဲ့ အခန်းကဏ္ဍကို ဆက်ကြည့်ရအောင်။ GL ဆိုတာ အရောင်း၊ ဝယ်ယူရေးတို့လို module အသီးသီးရဲ့ ငွေစာရင်းသက်ရောက်မှုတွေ လာဆုံတဲ့ နေရာပါ။ နိုင်ငံအများကြီးမှာ လုပ်ကိုင်ရင် ငွေကြေးအမျိုးမျိုးနဲ့ စာရင်းထိန်းတာ၊ အခွန်နဲ့ ပေးချေမှု သတ်မှတ်ချက်အလိုက် ပြတာတွေ လိုလာပါတယ်။ အဲဒီလို မူဝါဒနဲ့ နိုင်ငံစည်းမျဉ်း မတူတဲ့အခါ parallel accounting က GL တွေကို တစ်ပြိုင်နက်တည်း ထားနိုင်အောင် ကူညီပေးတာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 281 · Parallel accounting and consolidation
         url: urn:isbn:9781312665989
@@ -71,7 +71,7 @@ scenes:
         zoom: 1
   - id: reading-2-2
     chapter: PDF 281 · Parallel accounting and consolidation · ဆက်ဖတ်ရန်
-    narration: Consolidation ကတော့ မိခင်ကုမ္ပဏီနဲ့ လက်အောက်ခံကုမ္ပဏီတွေကို အုပ်စုတစ်ခုအဖြစ် မြင်နိုင်ဖို့ ရှင်းတမ်းပေါင်းတာပါ။ သီးခြားစံနှုန်းအလိုက် စာရင်းထားတာနဲ့ တစ်စုလုံးရဲ့ ရလဒ်ကို ပေါင်းတာကို ဒီနေရာမှာ ခွဲပါ။
+    narration: ဒါဆို consolidation နဲ့ ဘယ်လို ကွာသလဲ။ Consolidation ကတော့ မိခင်ကုမ္ပဏီနဲ့ လက်အောက်ခံကုမ္ပဏီတွေကို အုပ်စုတစ်ခုတည်းအဖြစ် မြင်နိုင်အောင် ရှင်းတမ်းပေါင်းတာပါ။ သီးခြားစံနှုန်းအလိုက် စာရင်းထားတာနဲ့ တစ်စုလုံးရဲ့ ရလဒ်ကို ပေါင်းတာကို ဒီနေရာမှာ ရှင်းရှင်းလင်းလင်း ခွဲမှတ်ထားပါနော်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 281 · Parallel accounting and consolidation
         url: urn:isbn:9781312665989
@@ -85,7 +85,7 @@ scenes:
         y: 0.67
   - id: reading-3-1
     chapter: PDF 281–282 · Figure 7-4 · Accounts receivable
-    narration: အကြွေးရောင်းပြီး စာတောင်းခံလွှာထုတ်တဲ့အခါ ဝယ်သူထံက ရရန် AR စာရင်းဖြစ်တယ်။ ကုမ္ပဏီဘက်က မကြာခင် ရမယ့်ငွေမို့ balance sheet မှာ current asset ပါ။ Figure 7-4 မှာ GL ရဲ့ စုစုပေါင်းရရန်ငွေက ဒေါ်လာ ၃,၁၄၅ ဖြစ်တယ်။ အဲဒီငွေကို ဘယ်သူတွေ ပေးရမလဲ သိချင်ရင် customer အလိုက် invoice နဲ့ payment ရာဇဝင်ပါတဲ့ subsidiary ledger ကို ကြည့်ပါ။
+    narration: အခု ရရန်ငွေ AR ဘက်ကို ဆက်ကြည့်ရအောင်။ အကြွေးရောင်းပြီး ငွေတောင်းခံလွှာ ထုတ်လိုက်တဲ့အခါ ဝယ်သူဆီက ရရန် AR စာရင်း ဖြစ်လာပါတယ်။ မကြာခင် ရမယ့်ငွေမို့ balance sheet မှာ current asset ဖြစ်တာပေါ့။ Figure 7-4 မှာ GL ရဲ့ စုစုပေါင်းရရန်ငွေက ဒေါ်လာ ၃,၁၄၅ ပါ။ အဲဒီငွေ ဘယ်သူတွေ ပေးရမလဲ သိချင်ရင်တော့ customer အလိုက် invoice နဲ့ payment ရာဇဝင်ပါတဲ့ subsidiary ledger ကို ကြည့်ရမှာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 281–282 · Figure 7-4 · Accounts receivable
         url: urn:isbn:9781312665989
@@ -99,7 +99,7 @@ scenes:
         y: 0.1
   - id: reading-3-2
     chapter: PDF 281–282 · Figure 7-4 · Accounts receivable · ဆက်ဖတ်ရန်
-    narration: အရောင်း invoice၊ ငွေကောက်ခံတာ၊ ကုန်ပြန်ပို့တာနဲ့ debit သို့မဟုတ် credit memo တွေကြောင့် လက်ကျန် ပြောင်းနိုင်တယ်။ အသေးစိတ်စာရင်း ပေါင်းလဒ်နဲ့ GL control account တူရတယ်။
+    narration: အဲဒီလက်ကျန်တွေက အရောင်း invoice၊ ငွေကောက်ခံတာ၊ ကုန်ပြန်ပို့တာနဲ့ debit ဒါမှမဟုတ် credit memo တွေကြောင့် အပြောင်းအလဲ ရှိနိုင်ပါတယ်။ ဘယ်လိုပဲ ပြောင်းပြောင်း အသေးစိတ်စာရင်း ပေါင်းလဒ်နဲ့ GL control account ကတော့ အမြဲ တူညီနေရမှာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 281–282 · Figure 7-4 · Accounts receivable
         url: urn:isbn:9781312665989
@@ -113,7 +113,7 @@ scenes:
         y: 0.1
   - id: reading-4-1
     chapter: PDF 283 · Credit management
-    narration: Order တင်လာတာနဲ့ အကြွေးခွင့်ပြုသင့်သလားဆိုတာ credit management က စစ်တယ်။ Customer တစ်ယောက်စီရဲ့ အကြွေးကန့်သတ်ချက်နဲ့ risk rating သတ်မှတ်ထားတော့ လက်ရှိ အကြွေးထိတွေ့မှုကို မြင်ရတယ်။ အကန့်အသတ်ကျော်ရင်၊ အရင်ငွေ နောက်ကျရင် ဒါမှမဟုတ် မပေးထားရင် အော်ဒါကို ခေတ္တထိန်းတာ၊ ပယ်တာ configuration မှာ ချိန်နိုင်တယ်။
+    narration: ဒီတစ်ခါ credit management ဘက် ဆက်ကြည့်ရအောင်။ Order တင်လာတာနဲ့ အကြွေးခွင့်ပြုသင့်သလားဆိုတာ သူက စစ်ပေးပါတယ်။ Customer တစ်ယောက်စီရဲ့ အကြွေးကန့်သတ်ချက်နဲ့ risk rating သတ်မှတ်ထားတော့ လက်ရှိ အကြွေးထိတွေ့မှုကို တန်းမြင်ရတာပေါ့။ ကန့်သတ်ချက်ကျော်ရင်၊ အရင်ငွေ နောက်ကျရင် ဒါမှမဟုတ် မပေးထားရင် အော်ဒါကို ခဏ ထိန်းထားဖို့၊ ပယ်ဖို့ configuration မှာ ချိန်ထားနိုင်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 283 · Credit management
         url: urn:isbn:9781312665989
@@ -127,7 +127,7 @@ scenes:
         y: 0
   - id: reading-4-2
     chapter: PDF 283 · Credit management · ဆက်ဖတ်ရန်
-    narration: ပစ္စည်းထွက်ပြီးမှ အကြွေးအခြေအနေ သိတာထက် sales document လုပ်ချိန်မှာ စစ်တာက ဘာကြောင့် အရေးပါလဲဆိုတာ ဒီနေရာက ပြတယ်။
+    narration: ဒီတော့ ပစ္စည်းထွက်သွားပြီးမှ အကြွေးအခြေအနေ သိရတာထက်၊ sales document လုပ်တဲ့အချိန်မှာ ကြိုစစ်ထားတာက ဘာကြောင့် ဒီလောက် အရေးပါသလဲဆိုတာ ဒီနေရာမှာ ရှင်းရှင်းလင်းလင်း မြင်ရမှာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 283 · Credit management
         url: urn:isbn:9781312665989
@@ -141,7 +141,7 @@ scenes:
         y: 0
   - id: reading-5-1
     chapter: PDF 283 · Figure 7-5 · Accounts payable
-    narration: ပေးရန် AP မှာတော့ credit နဲ့ ဝယ်ထားလို့ ပေးရမယ့်သူက ကိုယ့်ကုမ္ပဏီ ဖြစ်သွားတယ်။ ပေးရန်ငွေက balance sheet မှာ current liability ဖြစ်တယ်။ Figure 7-5 ထဲမှာ GL က ဒေါ်လာ ၂,၇၀၀ ဆိုတဲ့ စုစုပေါင်းကို ပြတယ်။ ဘယ် supplier ကို ဘယ်လောက်ပေးရလဲ သိဖို့ supplier အသေးစိတ်စာရင်းကို ဖွင့်ရတယ်။ ကုန်ဝယ်စာရင်း၊ ငွေပေးချေမှု၊ ကုန်ပြန်ပို့မှုနဲ့ memo တွေကြောင့် ရွေ့သွားတဲ့ AP လက်ကျန်က GL ထဲက စုစုပေါင်းနဲ့ အချိန်တိုင်း ကိုက်ရမယ်။
+    narration: နောက်ဆုံး ပေးရန်ငွေ AP ဘက်ကို ကြည့်ရအောင်။ Credit နဲ့ ဝယ်ထားလို့ ဒီတစ်ခါ ငွေပေးရမယ့်သူက ကိုယ့်ကုမ္ပဏီ ဖြစ်သွားပြီး balance sheet မှာ current liability ဖြစ်ပါတယ်။ Figure 7-5 မှာ GL စုစုပေါင်းက ဒေါ်လာ ၂,၇၀၀ ပါ။ ဘယ် supplier ကို ဘယ်လောက်ပေးရမလဲ သိဖို့ supplier အသေးစိတ်စာရင်းကို ဖွင့်ကြည့်ရပါတယ်။ ကုန်ဝယ်စာရင်း၊ ငွေပေးချေမှု၊ ကုန်ပြန်ပို့မှုနဲ့ memo တွေကြောင့် ပြောင်းသွားတဲ့ AP လက်ကျန်က GL စုစုပေါင်းနဲ့ အမြဲ ကိုက်နေရမယ်နော်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 283 · Figure 7-5 · Accounts payable
         url: urn:isbn:9781312665989

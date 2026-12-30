@@ -32,7 +32,7 @@ runtime:
 scenes:
   - id: reading-1-1
     chapter: PDF 260–262 · Summary · The two later stages
-    narration: Implementation အစမှာ environments တည်ဆောက်ပြီး configuration၊ ထူးခြားတဲ့ လိုအပ်ချက်အတွက် customization၊ data migration နဲ့ စမ်းသပ်မှုတွေ ကိုက်ညီအောင် ဆက်ရပါတယ်။ User ဘက်မှာ လေ့ကျင့်ရေး၊ ဆက်သွယ်ရေးနဲ့ အလုပ်ပြောင်းတာကို ထောက်ပံ့ရမယ်။ Deployment နည်းရွေးတဲ့အခါ company အရွယ်၊ လူအားနဲ့ risk ခံနိုင်မှုကို ဆက်စပ်စဉ်းစားပါ။
+    narration: အခု နောက်ပိုင်း အဆင့်နှစ်ခုကို ပြန်စုစည်းကြည့်ရအောင်။ Implementation အစမှာ environments တည်ဆောက်ပြီး configuration၊ ထူးခြားတဲ့ လိုအပ်ချက်အတွက် customization၊ data migration နဲ့ စမ်းသပ်မှုတွေ ကိုက်ညီအောင် ဆက်ရပါတယ်။ User ဘက်မှာ လေ့ကျင့်ရေး၊ ဆက်သွယ်ရေးနဲ့ အလုပ်ပြောင်းတာကို ထောက်ပံ့ရမှာပေါ့။ Deployment နည်း ရွေးတဲ့အခါ company အရွယ်၊ လူအားနဲ့ risk ခံနိုင်မှုကို ဆက်စပ်စဉ်းစားရမယ်နော်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 260–262 · Summary · The two later stages
         url: urn:isbn:9781312665989
@@ -46,7 +46,7 @@ scenes:
         y: 0.82
   - id: reading-1-2
     chapter: PDF 260–262 · Summary · The two later stages · ဆက်ဖတ်ရန်
-    narration: Operation and maintenance ရောက်သွားရင် metrics ပြန်တိုင်းတာ၊ COE က စနစ်နဲ့ process ကို ဆက်တိုးတက်စေတာ၊ နောက်ပိုင်း update နဲ့ upgrade ကို စီမံတာတွေ ဆက်လုပ်ပါတယ်။ အဲဒီအလုပ်တွေက implementation ပြီးကတည်းက ရည်မှန်းခဲ့တဲ့ ရလဒ်ကို ရေရှည် ထိန်းပေးတယ်။
+    narration: အဲဒီကနေ operation and maintenance အဆင့် ရောက်သွားရင်တော့ metrics ပြန်တိုင်းတာ၊ COE က စနစ်နဲ့ process ကို ဆက်တိုးတက်အောင် လုပ်တာ၊ နောက်ပိုင်း update နဲ့ upgrade တွေ စီမံတာ ဆက်လုပ်သွားရပါတယ်။ အဲဒီအလုပ်တွေက implementation ပြီးကတည်းက ရည်မှန်းခဲ့တဲ့ ရလဒ်ကို ရေရှည် ထိန်းပေးသွားတာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 260–262 · Summary · The two later stages
         url: urn:isbn:9781312665989
@@ -60,7 +60,7 @@ scenes:
         y: 0.82
   - id: reading-2-1
     chapter: PDF 262–264 · Keywords and Quick Review
-    narration: စာအုပ်ရဲ့ keywords နဲ့ Quick Review ကို ကြည့်ပြီး configuration နဲ့ vanilla implementation ကို ဆက်စပ်ရှင်းကြည့်ပါ။ နှစ်ခုစလုံးမှာ software ပေးထားတဲ့ option တွေသုံးပါတယ်။ Vanilla မှာ အဲဒီ option တွေပဲ သုံးပြီး custom code မထည့်ဘူး။ Data scrubbing နဲ့ harmonization ကတော့ အမှားရှင်းတာနဲ့ source အမျိုးမျိုးက data ကို ကုမ္ပဏီတစ်ခုလုံးအတွက် တစ်ပုံစံတည်း ဖြစ်အောင်ညှိတာဆိုပြီး အလုပ်ကွာပါတယ်။
+    narration: အခု keywords နဲ့ Quick Review ကို ကြည့်ရအောင်။ Configuration နဲ့ vanilla implementation နှစ်ခုစလုံးမှာ software ပေးထားတဲ့ option တွေ သုံးပါတယ်။ Vanilla မှာ အဲဒီ option တွေပဲ သုံးပြီး custom code မထည့်တာပါ။ Data scrubbing နဲ့ harmonization ကတော့ ကွာတယ်နော်။ Scrubbing က အမှားရှင်းတာဖြစ်ပြီး၊ harmonization က source အမျိုးမျိုးက data ကို ကုမ္ပဏီတစ်ခုလုံးအတွက် တစ်ပုံစံတည်း ညှိတာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 262–264 · Keywords and Quick Review
         url: urn:isbn:9781312665989
@@ -73,7 +73,7 @@ scenes:
         zoom: 1
   - id: reading-2-2
     chapter: PDF 262–264 · Keywords and Quick Review · ဆက်ဖတ်ရန်
-    narration: Transaction အစကနေ အဆုံးထိ customization နဲ့ interface အပါအဝင် စမ်းတဲ့ test ကို integration testing လို့ ခေါ်တယ်။ Company နဲ့ consultant အလုပ်မျှဝေတာက Figure 6-3 ထဲက balanced approach ပါ။
+    narration: ဆက်ပြီး ပြန်နွှေးရရင် transaction အစကနေ အဆုံးထိ customization နဲ့ interface တွေ အပါအဝင် စမ်းတဲ့ test ကို integration testing လို့ ခေါ်ပါတယ်။ ပြီးတော့ company နဲ့ consultant အလုပ် မျှဝေယူတာက Figure 6-3 ထဲက balanced approach ပါပဲ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 262–264 · Keywords and Quick Review
         url: urn:isbn:9781312665989
@@ -86,7 +86,7 @@ scenes:
         zoom: 1
   - id: reading-3-1
     chapter: PDF 265 · Questions to Consider · Testing, rollout and RICEF
-    narration: အခန်းအဆုံး မေးခွန်းတွေထဲက testing အပိုင်းကို ပြန်ဖြေတဲ့အခါ data migration နဲ့ data mapping၊ unit နဲ့ integration၊ user acceptance၊ authorization နဲ့ load ကို တစ်ခုစီ ဘာစစ်သလဲ ပြောကြည့်ပါ။ Rollout သုံးမျိုးက ဘယ်လို အချိန်နဲ့ risk လဲလှယ်ထားသလဲ Figure 6-3 ထဲက consultant သုံးစွဲမှုနဲ့ သီးသန့် စဉ်းစားပါ။ ဒီပုံက လူအားဘက်ကို ပြတာဖြစ်ပြီး phased၊ big bang နဲ့ parallel က go-live ပုံစံကို ပြတာပါ။
+    narration: အခန်းအဆုံး မေးခွန်းတွေ ပြန်စစ်ကြည့်ရအောင်။ Testing အပိုင်းမှာ data migration နဲ့ data mapping၊ unit နဲ့ integration၊ user acceptance၊ authorization နဲ့ load တစ်ခုစီ ဘာစစ်သလဲ ပြောကြည့်ပါနော်။ Rollout သုံးမျိုးရဲ့ အချိန်နဲ့ risk အလဲအလှယ်ကို Figure 6-3 က consultant သုံးစွဲမှုနဲ့ သီးသန့် စဉ်းစားပါ။ ဒီပုံက လူအားဘက်ကို ပြပြီး၊ phased၊ big bang နဲ့ parallel က go-live ပုံစံကို ပြတာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 265 · Questions to Consider · Testing, rollout and RICEF
         url: urn:isbn:9781312665989
@@ -99,7 +99,7 @@ scenes:
         zoom: 1
   - id: reading-3-2
     chapter: PDF 265 · Questions to Consider · Testing, rollout and RICEF · ဆက်ဖတ်ရန်
-    narration: RICEF ကို ပြန်ဖတ်ပြီး နေ့စဉ် report ထပ်ရေးတာ၊ စနစ်တွေကြား data လွှဲတာနဲ့ data အဟောင်း format ပြောင်းတင်တာကို သီးခြားဖော်ပြနိုင်အောင် လေ့ကျင့်ပါ။
+    narration: နောက်တစ်ခုအနေနဲ့ RICEF ကိုလည်း ပြန်ဖတ်ကြည့်ပါဦး။ နေ့စဉ် report ထပ်ရေးတာ၊ စနစ်တွေကြား data လွှဲတာနဲ့ data အဟောင်း format ပြောင်းတင်တာတွေကို သီးခြား ခွဲပြောနိုင်အောင် လေ့ကျင့်ထားရအောင်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 265 · Questions to Consider · Testing, rollout and RICEF
         url: urn:isbn:9781312665989
@@ -113,7 +113,7 @@ scenes:
         y: 0.67
   - id: reading-4-1
     chapter: PDF 265 · Questions to Consider · People and success
-    narration: နောက်ဆုံးမေးခွန်းမှာ implementation အောင်မြင်စေမယ့် အချက်တွေကို စုစည်းရှင်းကြည့်ပါ။ စောစောက business case ကို Figure 6-1 ထဲက communication နဲ့ ချိတ်ပြီး လူတိုင်းက ဘာပြောင်းမလဲ သိအောင် ပြောဖို့ လိုပါတယ်။ အဲဒီနောက် training ကို ကိုယ့် workflow နဲ့ အချိန်မီ သင်ရမယ်။ Figure 6-5 က failures ကို တစ်ခုချင်း ပြန်မြင်ပြီး risk ကို ကိုင်မယ့်တာဝန်ရှိသူ သတ်မှတ်ပါ။
+    narration: နောက်ဆုံးမေးခွန်းမှာ implementation အောင်မြင်စေမယ့် အချက်တွေကို စုစည်းကြည့်ရအောင်။ စောစောက business case ကို Figure 6-1 က communication နဲ့ ချိတ်ပြီး လူတိုင်း ဘာပြောင်းမလဲ သိအောင် ပြောရပါမယ်။ ပြီးရင် training ကို ကိုယ့် workflow နဲ့ အချိန်မီ သင်ပေးရမှာပေါ့။ Figure 6-5 က failures တွေကိုလည်း တစ်ခုချင်း ပြန်မြင်ပြီး risk ကိုင်မယ့် တာဝန်ရှိသူ သတ်မှတ်ထားရမယ်နော်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 265 · Questions to Consider · People and success
         url: urn:isbn:9781312665989
@@ -127,7 +127,7 @@ scenes:
         y: 0.85
   - id: reading-4-2
     chapter: PDF 265 · Questions to Consider · People and success · ဆက်ဖတ်ရန်
-    narration: Go-live အောင်ပြီးနောက် COE နဲ့ support ရှိမှ စနစ်တည်ငြိမ်မှု၊ user လက်ခံမှုနဲ့ ရလာဒ်ကောင်းလာမှုကို ဆက်စစ်နိုင်တယ်။ ဒီနည်းနဲ့ စနစ်တပ်ဆင်ပြီးပြီဆိုတဲ့ အချက်က လုပ်ငန်းရည်မှန်းချက် ပြည့်ပြီလားဆိုတဲ့ အကဲဖြတ်ချက်အထိ ဆက်သွားပါတယ်။
+    narration: နောက်ဆုံးအနေနဲ့ go-live အောင်မြင်ပြီးနောက် COE နဲ့ support ရှိထားမှ စနစ်တည်ငြိမ်မှု၊ user လက်ခံမှုနဲ့ ရလဒ်ကောင်းလာမှုတွေကို ဆက်စစ်နိုင်မှာပါ။ ဒီနည်းနဲ့ စနစ်တပ်ဆင်ပြီးပြီဆိုတဲ့ အဆင့်ကနေ လုပ်ငန်းရည်မှန်းချက် တကယ် ပြည့်ပြီလားဆိုတဲ့ အကဲဖြတ်ချက်အထိ ဆက်သွားနိုင်တာ ဖြစ်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 265 · Questions to Consider · People and success
         url: urn:isbn:9781312665989

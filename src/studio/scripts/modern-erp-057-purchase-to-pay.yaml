@@ -32,7 +32,7 @@ runtime:
 scenes:
   - id: reading-1-1
     chapter: PDF 362–363 · Figure 9-2 · Requisition, sourcing, purchase order
-    narration: ဝယ်ဖို့လိုတာ သိရင် အတွင်းပိုင်း purchase requisition နဲ့ စတယ်။ ဝန်ထမ်းတစ်ယောက် တောင်းလို့ရသလို ထုတ်လုပ်ရေးအစီအစဉ်အရ MRP ကလည်း ထုတ်ပေးနိုင်တယ်။ ဘတ်ဂျက်နဲ့ ခွင့်ပြုချက် စစ်ပြီးနောက် sourcing မှာ လိုအပ်ချက်၊ ဈေးကွက်နဲ့ supplier တွေကို ကြည့်တယ်။ Supplier အသစ်ရှာရင် မည်မျှကို မည်သည့်ဈေးနဲ့ ဘယ်ချိန်ပို့နိုင်မလဲဆိုပြီး request for quote ပို့နိုင်တယ်။
+    narration: ဝယ်ယူမှု ဘယ်ကစသလဲ ကြည့်ရအောင်။ ဝယ်ဖို့လိုတာ သိတာနဲ့ အတွင်းပိုင်း purchase requisition နဲ့ စပါတယ်။ ဝန်ထမ်းတစ်ယောက် တောင်းလို့ရသလို ထုတ်လုပ်ရေးအစီအစဉ်အရ MRP ကလည်း ထုတ်ပေးနိုင်တာပါ။ ဘတ်ဂျက်နဲ့ ခွင့်ပြုချက် စစ်ပြီးရင် sourcing မှာ လိုအပ်ချက်၊ ဈေးကွက်နဲ့ supplier တွေကို ကြည့်တယ်။ Supplier အသစ်ရှာရင် ဘယ်လောက်ကို ဘယ်ဈေးနဲ့ ဘယ်ချိန်ပို့နိုင်မလဲဆိုပြီး request for quote ပို့နိုင်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 362–363 · Figure 9-2 · Requisition, sourcing, purchase order
         url: urn:isbn:9781312665989
@@ -45,7 +45,7 @@ scenes:
         zoom: 1
   - id: reading-1-2
     chapter: PDF 362–363 · Figure 9-2 · Requisition, sourcing, purchase order · ဆက်ဖတ်ရန်
-    narration: တုံ့ပြန်လာတဲ့ quote တွေကို ဈေး၊ အရည်အသွေးနဲ့ ဝန်ဆောင်မှုအရ ယှဉ်ပြီး လက်ခံတဲ့ quotation က purchase order ဖြစ်လာတယ်။
+    narration: အဲဒီကနေ ပြန်တုံ့ပြန်လာတဲ့ quote တွေကို ဈေး၊ အရည်အသွေးနဲ့ ဝန်ဆောင်မှုအရ ယှဉ်ကြည့်ပြီး၊ နောက်ဆုံး လက်ခံလိုက်တဲ့ quotation ကပဲ purchase order ဖြစ်လာတာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 362–363 · Figure 9-2 · Requisition, sourcing, purchase order
         url: urn:isbn:9781312665989
@@ -58,7 +58,7 @@ scenes:
         zoom: 1
   - id: reading-2-1
     chapter: PDF 364–365 · Figure 9-3 · Olympic Protective Gear order
-    narration: Figure 9-3 အကြောင်း ရှင်းတဲ့ စာပိုဒ်မှာ Olympic Protective Gear ဆီ off road bike helmet ၆၀ နဲ့ road bike helmet ၁၅၀ မှာထားတယ်။ နှစ်မျိုးလုံး တစ်လုံး ဒေါ်လာ ၂၅ ဖြစ်တော့ စုစုပေါင်း ဒေါ်လာ ၅,၂၅၀ ပါ။ Order ထဲမှာ ပမာဏနဲ့ ဈေးအပြင် ငွေပေးချေမှု၊ ပို့ရမယ့်ရက်နဲ့ သဘောတူချက်တွေကို ချည်နှောင်ထားတယ်။ Supplier က လက်ခံရရှိကြောင်း acknowledgement ပြန်ပို့နိုင်တယ်။
+    narration: Figure 9-3 ရှင်းလင်းချက်မှာ Olympic Protective Gear ဆီ off road bike helmet ၆၀ နဲ့ road bike helmet ၁၅၀ မှာထားတာ တွေ့ရပါမယ်။ နှစ်မျိုးလုံး တစ်လုံး ဒေါ်လာ ၂၅ မို့ စုစုပေါင်း ဒေါ်လာ ၅,၂၅၀ ပါ။ Order ထဲမှာ ပမာဏနဲ့ ဈေးအပြင် ငွေပေးချေမှု၊ ပို့ရမယ့်ရက်နဲ့ သဘောတူချက်တွေ ချည်နှောင်ထားတယ်။ Supplier က လက်ခံရရှိကြောင်း acknowledgement ပြန်ပို့နိုင်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 364–365 · Figure 9-3 · Olympic Protective Gear order
         url: urn:isbn:9781312665989
@@ -72,7 +72,7 @@ scenes:
         y: 0.12
   - id: reading-2-2
     chapter: PDF 364–365 · Figure 9-3 · Olympic Protective Gear order · ဆက်ဖတ်ရန်
-    narration: နောက်ပိုင်း ပစ္စည်းနဲ့ invoice ရောက်ရင် ဒီ PO က တိုက်စစ်မယ့် အထောက်အထားတစ်ခု ဖြစ်သွားတယ်။
+    narration: ဒါ့အပြင် နောက်ပိုင်း ပစ္စည်းနဲ့ invoice ရောက်လာတဲ့အခါကျရင်၊ ဒီ PO ကပဲ ပြန်တိုက်စစ်ရမယ့် အထောက်အထားတစ်ခု ဖြစ်သွားမှာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 364–365 · Figure 9-3 · Olympic Protective Gear order
         url: urn:isbn:9781312665989
@@ -86,7 +86,7 @@ scenes:
         y: 0.12
   - id: reading-3-1
     chapter: PDF 364 · Goods or services receipt
-    narration: တောင်းဆိုတာနဲ့ PO ပို့တာအထိ စာအုပ်က journal entry မရှိသေးတဲ့ event အဖြစ် ခွဲပြထားတယ်။ ပစ္စည်း ရောက်လာတာကို မှတ်တဲ့အခါမှ GL ကို ပြောင်းတဲ့ transaction ဖြစ်တယ်။ ပစ္စည်းအမျိုးအစားပေါ် မူတည်ပြီး asset သို့မဟုတ် expense တက်ပြီး receipt ဘက်က liability ထည့်တယ်။ Inventory management က အခုမှ ပစ္စည်းအဝင်အထွက်၊ အရေအတွက်နဲ့ ငွေတန်ဖိုးကို လိုက်မှတ်နိုင်တယ်။
+    narration: ဒီစာမျက်နှာမှာ အရေးကြီးတဲ့ ခွဲခြားမှုတစ်ခု တွေ့ရပါမယ်။ ပစ္စည်းတောင်းတာနဲ့ PO ပို့တာအထိက journal entry မရှိသေးတဲ့ event တွေပါ။ ပစ္စည်း ရောက်လာတာကို မှတ်တဲ့အခါမှသာ GL ကို ပြောင်းတဲ့ transaction ဖြစ်လာတာလေ။ ပစ္စည်းအမျိုးအစားအလိုက် asset ဒါမှမဟုတ် expense တက်ပြီး၊ receipt ဘက်က liability ထည့်ပေးပါတယ်။ Inventory management ကလည်း အခုအဆင့်မှ ပစ္စည်းအဝင်အထွက်၊ အရေအတွက်နဲ့ ငွေတန်ဖိုးကို လိုက်မှတ်နိုင်တာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 364 · Goods or services receipt
         url: urn:isbn:9781312665989
@@ -100,7 +100,7 @@ scenes:
         y: 0.87
   - id: reading-3-2
     chapter: PDF 364 · Goods or services receipt · ဆက်ဖတ်ရန်
-    narration: PO တင်ထားသမျှကို လက်ထဲရောက်တဲ့ stock လို့ ယူလို့မရတာ ဒီအဆင့်ကိုကြည့်ရင် သိသာတယ်။
+    narration: ဒါကြောင့် PO တင်ထားသမျှကို လက်ထဲရောက်ပြီးသား stock လို့ ယူဆလို့ မရတာ ဒီအဆင့်ကို ကြည့်လိုက်ရင် သိသာပါတယ်နော်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 364 · Goods or services receipt
         url: urn:isbn:9781312665989
@@ -114,7 +114,7 @@ scenes:
         y: 0.87
   - id: reading-4-1
     chapter: PDF 365 · Three-way match
-    narration: Supplier invoice ရောက်တဲ့အခါ AP တင်ပြီး receipt တုန်းက လုပ်ထားတဲ့ liability ကို ပြန်ညှိပေးတယ်။ ERP ရဲ့ three-way match မှာ မှာထားတဲ့ PO၊ အမှန်ရတဲ့ receipt နဲ့ တောင်းခံလာတဲ့ invoice သုံးခုကို ယှဉ်တယ်။ PO ဈေးနှုန်းက invoice နဲ့ကိုက်သလား၊ receipt အရေအတွက်နဲ့ အခြေအနေက တောင်းခံချက်အတိုင်းလား စစ်ထားမှ မှန်ကန်တဲ့ ငွေပေးရန်တာဝန်ကို အသိအမှတ်ပြုတယ်။
+    narration: နောက်တစ်ဆင့်ဖြစ်တဲ့ three-way match ကို ကြည့်ရအောင်။ Supplier invoice ရောက်လာတဲ့အခါ AP တင်ပြီး၊ receipt တုန်းက ထည့်ထားတဲ့ liability ကို ပြန်ညှိပေးပါတယ်။ ERP ရဲ့ three-way match မှာ မှာထားတဲ့ PO၊ အမှန်ရတဲ့ receipt နဲ့ တောင်းခံလာတဲ့ invoice သုံးခုကို ယှဉ်စစ်တာပါ။ PO ဈေးက invoice နဲ့ ကိုက်သလား၊ receipt အရေအတွက်နဲ့ အခြေအနေက တောင်းခံချက်အတိုင်းလား စစ်ပြီးမှ မှန်ကန်တဲ့ ငွေပေးရန်တာဝန်ကို အသိအမှတ်ပြုပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 365 · Three-way match
         url: urn:isbn:9781312665989
@@ -128,7 +128,7 @@ scenes:
         y: 0.85
   - id: reading-4-2
     chapter: PDF 365 · Three-way match · ဆက်ဖတ်ရန်
-    narration: အသေးစား ကွာဟချက်ကို ဘယ်အထိ လက်ခံမလဲဆိုတဲ့ tolerance ကို configuration မှာ သတ်မှတ်လို့ရပြီး ကွာငွေကို quantity သို့မဟုတ် price variance စာရင်းဆီ ပို့တယ်။ ကြီးတဲ့ကွာဟချက်နဲ့ သေးငယ်တဲ့ကွာဟချက်ကို တူတူကိုင်တွယ်စရာ မလိုတော့ဘူး။
+    narration: ဒါ့အပြင် အသေးစား ကွာဟချက်ကို ဘယ်အထိ လက်ခံမလဲဆိုတဲ့ tolerance ကို configuration မှာ သတ်မှတ်လို့ ရပါတယ်။ ကွာငွေကို quantity ဒါမှမဟုတ် price variance စာရင်းဆီ ပို့ပေးလိုက်တော့၊ ကြီးတဲ့ကွာဟချက်နဲ့ သေးငယ်တဲ့ကွာဟချက်ကို တူတူ ကိုင်တွယ်စရာ မလိုတော့ဘူးပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 365 · Three-way match
         url: urn:isbn:9781312665989
@@ -142,7 +142,7 @@ scenes:
         y: 0.85
   - id: reading-5-1
     chapter: PDF 366 · Payment and financial posting
-    narration: ယှဉ်စစ်ပြီးမှ PO ရဲ့ သဘောတူထားတဲ့ စည်းကမ်းနဲ့ ငွေရှင်းတယ်။ စာအုပ်မှာ EFT နဲ့ ရှင်းရင် supplier ကို ပေးရန် AP ကျန်တာ ရှင်းပြီး bank account လျော့သွားတယ်လို့ ပြထားတယ်။ အစဉ်ကို ပြန်ကြည့်ရင် requisition၊ sourcing နဲ့ PO တို့မှာ စာရင်းတင်ငွေ မပြောင်းသေးဘူး။ ပစ္စည်းလက်ခံတာ၊ invoice လက်ခံတာနဲ့ ငွေပေးတာမှာတော့ စာရင်းပြောင်းတယ်။
+    narration: နောက်ဆုံး ငွေရှင်းတဲ့အဆင့်ကို ရောက်ပါပြီ။ ယှဉ်စစ်ပြီးမှ PO မှာ သဘောတူထားတဲ့ စည်းကမ်းအတိုင်း ငွေရှင်းတာပါ။ ဥပမာ EFT နဲ့ ရှင်းလိုက်ရင် supplier ကို ပေးရန် AP ကျန်တာ ရှင်းသွားပြီး bank account လျော့သွားတာ တွေ့ရပါမယ်။ အစအဆုံး ပြန်ကြည့်ရင် requisition၊ sourcing နဲ့ PO မှာ စာရင်းတင်ငွေ မပြောင်းသေးပေမဲ့၊ ပစ္စည်းလက်ခံတာ၊ invoice လက်ခံတာနဲ့ ငွေပေးတာမှာတော့ စာရင်းပြောင်းသွားပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 366 · Payment and financial posting
         url: urn:isbn:9781312665989
@@ -156,7 +156,7 @@ scenes:
         y: 0.04
   - id: reading-5-2
     chapter: PDF 366 · Payment and financial posting · ဆက်ဖတ်ရန်
-    narration: ဘယ် transaction က ပစ္စည်းတန်ဖိုးကို အရင်တင်သလဲ၊ ဘယ် transaction က ဘဏ်ငွေကို လျှော့သလဲ ပြန်ခွဲဖြေကြည့်ပါ။
+    narration: ကဲ၊ ဒီအဆင့်တွေထဲက ဘယ် transaction က ပစ္စည်းတန်ဖိုးကို အရင်တင်ပေးပြီး၊ ဘယ် transaction က ဘဏ်ငွေကို လျှော့ပေးသလဲ ကိုယ်တိုင် ပြန်ခွဲဖြေကြည့်ရအောင်နော်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 366 · Payment and financial posting
         url: urn:isbn:9781312665989

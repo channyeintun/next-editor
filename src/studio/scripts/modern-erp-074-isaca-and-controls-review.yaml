@@ -32,7 +32,7 @@ runtime:
 scenes:
   - id: reading-1-1
     chapter: PDF 465–468 · ISACA · CISA and CISM
-    narration: စာအုပ်မှာ ISACA ကို information systems audit၊ control၊ security နဲ့ governance အတွက် ပညာရပ်ဆိုင်ရာ အဖွဲ့အဖြစ် ဖော်ပြပါတယ်။ အသိအမှတ်ပြုလက်မှတ်တွေမှာ စာမေးပွဲအပြင် သတ်မှတ်အတွေ့အကြုံ၊ ဆက်လက်လေ့လာမှုနဲ့ ကျင့်ဝတ်ပါ ဆိုင်တယ်လို့ ရှင်းထားပါတယ်။ CISA ဘက်မှာ စနစ်ဝယ်ယူ၊ တည်ဆောက်၊ လည်ပတ်၊ ထိန်းသိမ်းတဲ့အဆင့်တွေနဲ့ ပိုင်ဆိုင်တဲ့အချက်အလက်တွေ ကာကွယ်ထားပုံကို audit ရှုထောင့်ကနေ ကြည့်ပါတယ်။
+    narration: ဒီစာမျက်နှာမှာ ISACA ကို information systems audit၊ control၊ security နဲ့ governance အတွက် ပညာရပ်အဖွဲ့အဖြစ် တွေ့ရမှာပါ။ အသိအမှတ်ပြုလက်မှတ်တွေမှာ စာမေးပွဲအပြင် သတ်မှတ်အတွေ့အကြုံ၊ ဆက်လက်လေ့လာမှုနဲ့ ကျင့်ဝတ်ပါ ဆိုင်ပါတယ်။ CISA ဘက်မှာတော့ စနစ်ဝယ်ယူ၊ တည်ဆောက်၊ လည်ပတ်၊ ထိန်းသိမ်းတဲ့အဆင့်တွေနဲ့ ပိုင်ဆိုင်တဲ့အချက်အလက်တွေ ကာကွယ်ထားပုံကို audit ရှုထောင့်ကနေ ကြည့်တာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 465–468 · ISACA · CISA and CISM
         url: urn:isbn:9781312665989
@@ -45,7 +45,7 @@ scenes:
         zoom: 1
   - id: reading-1-2
     chapter: PDF 465–468 · ISACA · CISA and CISM · ဆက်ဖတ်ရန်
-    narration: CISM က လုပ်ငန်းရည်မှန်းချက်နဲ့ ကိုက်ညီတဲ့ သတင်းအချက်အလက် လုံခြုံရေးအစီအစဉ်ကို ဘယ်လို ဒီဇိုင်းဆွဲ၊ စီမံ၊ အကဲဖြတ်မလဲဆိုတဲ့ ဘက်ကို အလေးထားပါတယ်။
+    narration: နောက်တစ်ခုဖြစ်တဲ့ CISM ကတော့ လုပ်ငန်းရည်မှန်းချက်နဲ့ ကိုက်ညီတဲ့ သတင်းအချက်အလက် လုံခြုံရေးအစီအစဉ်ကို ဘယ်လို ဒီဇိုင်းဆွဲ၊ စီမံပြီး အကဲဖြတ်မလဲဆိုတဲ့ ဘက်ကို အလေးထားပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 465–468 · ISACA · CISA and CISM
         url: urn:isbn:9781312665989
@@ -58,7 +58,7 @@ scenes:
         zoom: 1
   - id: reading-2-1
     chapter: PDF 469–471 · ISACA · CRISC and CGEIT
-    narration: CRISC မှာ IT အန္တရာယ်ကို ဖော်ထုတ်၊ အကဲဖြတ်၊ တုံ့ပြန်၊ ထိန်းချုပ်ပြီး ဆက်စောင့်ကြည့် အစီရင်ခံတာကို အလေးထားပါတယ်။ ရှိပြီးသား control တစ်ခုက အန္တရာယ် လျှော့ချရာမှာ ဘယ်လောက်အလုပ်လုပ်လဲဆိုတာ သိရဖို့ လိုပါတယ်။ CGEIT က အဖွဲ့အစည်းအဆင့် IT governance ကို ဦးတည်တယ်။ ရင်းနှီးမြှုပ်နှံမှုက strategy ကို ပံ့ပိုးသလား၊ ပြောထားတဲ့အကျိုး ရသလား၊ အန္တရာယ်နဲ့ ရင်းမြစ်သုံးစွဲမှုကို ဘယ်လို ထိန်းမလဲဆိုတာပါ ကြည့်ပါတယ်။
+    narration: CRISC မှာတော့ IT အန္တရာယ် ဖော်ထုတ်၊ အကဲဖြတ်၊ တုံ့ပြန်၊ ထိန်းချုပ်ပြီး ဆက်စောင့်ကြည့် အစီရင်ခံတာကို အလေးထားပါတယ်။ ရှိပြီးသား control က အန္တရာယ် လျှော့ချရာမှာ ဘယ်လောက် အလုပ်လုပ်လဲ သိဖို့ လိုတာပေါ့။ CGEIT က အဖွဲ့အစည်းအဆင့် IT governance ကို ဦးတည်ပြီး၊ ရင်းနှီးမြှုပ်နှံမှုက strategy ပံ့ပိုးလား၊ ပြောထားတဲ့အကျိုး ရလား၊ အန္တရာယ်နဲ့ ရင်းမြစ်သုံးစွဲမှု ဘယ်လိုထိန်းမလဲ ကြည့်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 469–471 · ISACA · CRISC and CGEIT
         url: urn:isbn:9781312665989
@@ -71,7 +71,7 @@ scenes:
         zoom: 1
   - id: reading-2-2
     chapter: PDF 469–471 · ISACA · CRISC and CGEIT · ဆက်ဖတ်ရန်
-    narration: ERP business case နဲ့ တကယ်ရတဲ့အကျိုးကို ယှဉ်စစ်တာက အဲဒီရှုထောင့်နဲ့ ဆိုင်ပါတယ်။
+    narration: ဒါကြောင့် ERP business case နဲ့ တကယ်ရလာတဲ့အကျိုးကို ယှဉ်စစ်တာက အဲဒီရှုထောင့်နဲ့ ဆိုင်နေတာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 469–471 · ISACA · CRISC and CGEIT
         url: urn:isbn:9781312665989
@@ -84,7 +84,7 @@ scenes:
         zoom: 1
   - id: reading-3-1
     chapter: PDF 471–474 · Connect the terms
-    narration: စာမျက်နှာပေါ်က control အမျိုးအစားတွေကို ကိုယ်တိုင် ပြန်ခွဲကြည့်ပါ။ Input၊ processing၊ output တစ်နေရာစီမှာ သတ်မှတ်ထားတဲ့ စစ်ဆေးမှုတွေက IT application control ပါ။ Program change၊ logical access နဲ့ data center တို့ကို ထိန်းတာက အဲဒီ application control တွေအတွက် အခြေခံပေးတဲ့ IT general control ပါ။ Audit trail က ဘယ် user က ဘယ်အလုပ်ကို ဘယ်အချိန်လုပ်ခဲ့လဲ ပြန်လိုက်နိုင်အောင် ကူညီတယ်။
+    narration: အခု စာမျက်နှာပေါ်က control အမျိုးအစားတွေ ပြန်ခွဲကြည့်ရအောင်။ Input၊ processing၊ output တစ်နေရာစီက စစ်ဆေးမှုတွေက IT application control ဖြစ်ပါတယ်။ Program change၊ logical access နဲ့ data center ကို ထိန်းတာက အဲဒီ application control တွေအတွက် အခြေခံပေးတဲ့ IT general control ပါ။ Audit trail ကတော့ ဘယ် user ဘယ်အလုပ်ကို ဘယ်အချိန် လုပ်ခဲ့လဲ ပြန်လိုက်နိုင်အောင် ကူညီပေးတာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 471–474 · Connect the terms
         url: urn:isbn:9781312665989
@@ -97,7 +97,7 @@ scenes:
         zoom: 1
   - id: reading-3-2
     chapter: PDF 471–474 · Connect the terms · ဆက်ဖတ်ရန်
-    narration: Implementation assurance မှာတော့ control တစ်ခုစီကို ကြည့်ရုံနဲ့ မပြီးသေးဘဲ စီမံကိန်းရဲ့ readiness နဲ့ လုပ်ငန်းအကျိုးပါ အတူ ကြည့်ပါတယ်။
+    narration: ဒါ့အပြင် implementation assurance ဘက်ရောက်ရင်တော့ control တစ်ခုစီကို ကြည့်ရုံနဲ့ မပြီးသေးဘဲ၊ စီမံကိန်းရဲ့ readiness နဲ့ လုပ်ငန်းအကျိုးကိုပါ အတူတူ ကြည့်ရတာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 471–474 · Connect the terms
         url: urn:isbn:9781312665989
@@ -110,7 +110,7 @@ scenes:
         zoom: 1
   - id: reading-4-1
     chapter: PDF 475 · Chapter 11 review
-    narration: Questions to Consider ကို Figure ဆယ့်တစ် ငါး နဲ့ တွဲပြီး စပါ။ DEV မှာ ပြင်တာ၊ QA မှာ သီးခြားလူက စမ်းတာနဲ့ production ဆီ သီးခြားလူက ရွှေ့တာ ဘာကြောင့် ခွဲထားသလဲ ရှင်းပါ။ ပြီးရင် user ID၊ identity စစ်ခြင်းနဲ့ role အရ access ချမှတ်ခြင်းတို့ထဲမှာ RBAC ဘယ်အဆင့်ကို ဖြည့်ပေးလဲ ပြောပါ။
+    narration: နောက်ဆုံးအနေနဲ့ Questions to Consider ကို Figure 11-5 နဲ့ တွဲပြီး ပြန်နွှေးကြည့်ရအောင်။ DEV မှာ ပြင်တာ၊ QA မှာ သီးခြားလူက စမ်းတာနဲ့ production ဆီ သီးခြားလူက ရွှေ့တာ ဘာကြောင့် ခွဲထားသလဲ ရှင်းပြကြည့်ပါ။ ပြီးရင် user ID၊ identity စစ်တာနဲ့ role အရ access ချမှတ်တာတွေထဲမှာ RBAC က ဘယ်အဆင့်ကို ဖြည့်ပေးလဲ ပြောကြည့်ပါနော်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 475 · Chapter 11 review
         url: urn:isbn:9781312665989
@@ -123,7 +123,7 @@ scenes:
         zoom: 1
   - id: reading-4-2
     chapter: PDF 475 · Chapter 11 review · ဆက်ဖတ်ရန်
-    narration: SIA အန္တရာယ် သုံးမျိုးအတွက် စာအုပ်ထဲက data migration အရည်အသွေး၊ business KPI မတိုင်းရသေးတာနဲ့ defect ကျန်တဲ့အခြေအနေတို့ကို အမျိုးအစား ခွဲကြည့်ပါ။ Data center ပုံထဲ ပြန်သွားပြီး ကန့်သတ်ဝင်ခွင့်၊ backup နဲ့ UPS တစ်ခုစီက ဘာကို ကာကွယ်ပေးလဲ ပြန်ဖြေပါ။
+    narration: ဆက်ပြီး SIA အန္တရာယ် သုံးမျိုးအတွက် စာအုပ်ထဲက data migration အရည်အသွေး၊ business KPI မတိုင်းရသေးတာနဲ့ defect ကျန်တဲ့အခြေအနေတွေကို အမျိုးအစား ခွဲကြည့်ရအောင်။ ပြီးရင် data center ပုံထဲ ပြန်သွားပြီး ကန့်သတ်ဝင်ခွင့်၊ backup နဲ့ UPS တစ်ခုစီက ဘာကို ကာကွယ်ပေးလဲ ပြန်ဖြေကြည့်ပါနော်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 475 · Chapter 11 review
         url: urn:isbn:9781312665989

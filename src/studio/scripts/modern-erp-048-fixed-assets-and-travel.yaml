@@ -32,7 +32,7 @@ runtime:
 scenes:
   - id: reading-1-1
     chapter: PDF 295–296 · Asset management as a subsidiary ledger
-    narration: စက်ကိရိယာ၊ အဆောက်အအုံနဲ့ ယာဉ်တွေကို စာအုပ်က fixed asset၊ capital asset ဒါမှမဟုတ် PP&E လို့ ခေါ်ထားတယ်။ GL မှာ ရေရှည်ပိုင်ဆိုင်မှု စုစုပေါင်းရှိပြီး Asset Management module မှာ ပစ္စည်းတစ်ခုချင်းရဲ့ အသေးစိတ်ရှိတယ်။ အဲဒီနှစ်ခုက လက်ကျန်တူရမယ်။ သီးခြားစာရင်းမှာ ပစ္စည်းကို ဘယ်နေ့ဝယ်၊ ဘယ်မှာထား၊ ဘယ်သူတာဝန်ယူ၊ တန်ဖိုးနဲ့ တန်ဖိုးလျော့ငွေ ဘယ်လောက်ရှိသလဲ ခြေရာခံနိုင်တယ်။
+    narration: ဒီသင်ခန်းစာမှာ စက်ကိရိယာ၊ အဆောက်အအုံနဲ့ ယာဉ်တွေကို fixed asset၊ capital asset ဒါမှမဟုတ် PP&E လို့ ခေါ်ပါတယ်။ GL မှာ ရေရှည်ပိုင်ဆိုင်မှု စုစုပေါင်း ရှိပြီး Asset Management module မှာ ပစ္စည်းတစ်ခုချင်းရဲ့ အသေးစိတ် ရှိတာမို့၊ နှစ်ခုလုံး လက်ကျန်တူနေရမှာပါ။ အဲဒီသီးခြားစာရင်းမှာ ဘယ်နေ့ဝယ်၊ ဘယ်မှာထား၊ ဘယ်သူတာဝန်ယူ၊ တန်ဖိုးနဲ့ တန်ဖိုးလျော့ငွေ ဘယ်လောက်ရှိလဲ အတိအကျ ခြေရာခံနိုင်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 295–296 · Asset management as a subsidiary ledger
         url: urn:isbn:9781312665989
@@ -46,7 +46,7 @@ scenes:
         y: 1
   - id: reading-1-2
     chapter: PDF 295–296 · Asset management as a subsidiary ledger · ဆက်ဖတ်ရန်
-    narration: အခွန်နဲ့ ရှင်းတမ်းတွက်တဲ့နည်း၊ အာမခံနဲ့ တန်ဖိုးသတ်မှတ်မှု အချက်အလက်တွေကိုလည်း မူရင်းက ဖော်ပြထားတယ်။
+    narration: ဒါ့အပြင် အခွန်နဲ့ ရှင်းတမ်းတွက်တဲ့နည်း၊ အာမခံနဲ့ တန်ဖိုးသတ်မှတ်မှု အချက်အလက်တွေကိုပါ ထည့်မှတ်ထားနိုင်တာ ဒီစာမျက်နှာမှာ တွေ့ရမှာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 295–296 · Asset management as a subsidiary ledger
         url: urn:isbn:9781312665989
@@ -60,7 +60,7 @@ scenes:
         y: 1
   - id: reading-2-1
     chapter: PDF 297–298 · Figure 7-7 · Fixed asset life cycle
-    narration: ပုံထဲမှာ ရေရှည်သုံးပစ္စည်းက ဝယ်တုန်းတစ်ကြိမ်တည်း မှတ်ပြီး ပြီးသွားတာမျိုး မဟုတ်တာ တွေ့ရတယ်။ မဝယ်မီ လိုအပ်ချက်နဲ့ ကုန်ကျငွေ ရှင်းပြီး ခွင့်ပြုချက်ယူတယ်။ ဝယ်ပြီး အသုံးချချိန်မှာ နံပါတ်၊ တည်နေရာ၊ မျှော်မှန်းသုံးစွဲသက်တမ်း၊ အသုံးဝင်ချိန်ကုန်လို့ ကျန်မယ့်တန်ဖိုး၊ အာမခံနဲ့ တာဝန်ခံဌာန ထည့်ထားတယ်။ သုံးနေချိန်မှာ တန်ဖိုးလျှော့တွက်ပြီး ပြုပြင်တာနဲ့ အဆင့်မြှင့်တာကို ဆက်မှတ်တယ်။
+    narration: အခု Figure 7-7 ကို ကြည့်ရအောင်။ ရေရှည်သုံးပစ္စည်းဟာ ဝယ်တုန်းတစ်ကြိမ်တည်း မှတ်ပြီး ပြီးသွားတာ မဟုတ်ပါဘူး။ မဝယ်ခင် လိုအပ်ချက်နဲ့ ကုန်ကျငွေ ရှင်းပြပြီး ခွင့်ပြုချက် ယူရပါတယ်။ ဝယ်ပြီး အသုံးချချိန်မှာ နံပါတ်၊ တည်နေရာ၊ မျှော်မှန်းသုံးစွဲသက်တမ်း၊ သက်တမ်းကုန်လို့ ကျန်မယ့်တန်ဖိုး၊ အာမခံနဲ့ တာဝန်ခံဌာန ထည့်ထားရတာပါ။ သုံးနေချိန်မှာလည်း တန်ဖိုးလျှော့တွက်ရင်း ပြုပြင်တာနဲ့ အဆင့်မြှင့်တာတွေကို ဆက်မှတ်သွားပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 297–298 · Figure 7-7 · Fixed asset life cycle
         url: urn:isbn:9781312665989
@@ -73,7 +73,7 @@ scenes:
         zoom: 1
   - id: reading-2-2
     chapter: PDF 297–298 · Figure 7-7 · Fixed asset life cycle · ဆက်ဖတ်ရန်
-    narration: အသုံးမပြုတော့တဲ့အခါ အငြိမ်းပေးတာ၊ လဲလှယ်တာ၊ ရောင်းတာက လည်ပတ်မှုရဲ့ နောက်ဆုံး ဖြစ်တယ်။
+    narration: နောက်ဆုံး အသုံးမပြုတော့တဲ့ အချိန်ရောက်ရင်တော့ စာရင်းကနေ အနားပေးတာ၊ လဲလှယ်တာ ဒါမှမဟုတ် ရောင်းချတာက ဒီလည်ပတ်မှုရဲ့ နောက်ဆုံးအဆင့် ဖြစ်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 297–298 · Figure 7-7 · Fixed asset life cycle
         url: urn:isbn:9781312665989
@@ -86,7 +86,7 @@ scenes:
         zoom: 1
   - id: reading-3-1
     chapter: PDF 299 · Asset use, overhaul, and disposal
-    narration: စက်ရဲ့ ပုံမှန် ပြုပြင်ထိန်းသိမ်းမှုမှာ preventive maintenance နဲ့ ပျက်မှပြင်တာ နှစ်မျိုး ပါတယ်။ အကြီးစား overhaul ဒါမှမဟုတ် upgrade လုပ်ရင် နောင်သုံးလို့ရမယ့် သက်တမ်း၊ တန်ဖိုး၊ လည်ပတ်စရိတ် ဒါမှမဟုတ် စွမ်းဆောင်ရည် ပြောင်းနိုင်လို့ asset record မှာ ပြန်ထည့်ရတယ်။ စာရင်းက ထုတ်တဲ့အခါ ဝယ်စဉ်တန်ဖိုး၊ စုထားတဲ့ တန်ဖိုးလျော့ငွေနဲ့ salvage value လိုတယ်။
+    narration: နောက်တစ်မျက်နှာမှာ သုံးစွဲချိန်နဲ့ စာရင်းက ထုတ်ချိန်ကို ကြည့်ရအောင်။ စက်ရဲ့ ပုံမှန် ပြုပြင်ထိန်းသိမ်းမှုမှာ preventive maintenance နဲ့ ပျက်မှပြင်တာ နှစ်မျိုး ပါပါတယ်။ အကြီးစား overhaul ဒါမှမဟုတ် upgrade လုပ်ရင် နောင်သုံးနိုင်မယ့် သက်တမ်း၊ တန်ဖိုး၊ လည်ပတ်စရိတ် ဒါမှမဟုတ် စွမ်းဆောင်ရည် ပြောင်းနိုင်လို့ asset record မှာ ပြန်ထည့်ရတာပါ။ စာရင်းက ထုတ်တဲ့အခါ ဝယ်တုန်းက တန်ဖိုး၊ စုထားတဲ့ တန်ဖိုးလျော့ငွေနဲ့ salvage value လိုပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 299 · Asset use, overhaul, and disposal
         url: urn:isbn:9781312665989
@@ -99,7 +99,7 @@ scenes:
         zoom: 1
   - id: reading-3-2
     chapter: PDF 299 · Asset use, overhaul, and disposal · ဆက်ဖတ်ရန်
-    narration: ဝယ်ယူရေးက ပစ္စည်းရဖို့ ကူညီတယ်၊ ပြုပြင်ရေးက လည်ပတ်စေတယ်၊ Asset Management ကတော့ အဲဒီဖြစ်ရပ်တွေကြောင့် စာရင်းတန်ဖိုး ဘယ်လိုပြောင်းသလဲ ခြေရာလိုက်ပေးတယ်။
+    narration: ဒီလိုနဲ့ ဝယ်ယူရေးက ပစ္စည်းရအောင် ကူညီပေးတယ်၊ ပြုပြင်ရေးက ဆက်လည်ပတ်စေတယ်၊ Asset Management ကတော့ အဲဒီဖြစ်ရပ်တွေကြောင့် စာရင်းတန်ဖိုး ဘယ်လိုပြောင်းသွားလဲ ခြေရာလိုက်ပေးတာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 299 · Asset use, overhaul, and disposal
         url: urn:isbn:9781312665989
@@ -113,7 +113,7 @@ scenes:
         y: 0.67
   - id: reading-4-1
     chapter: PDF 300–301 · Planned trip-to-payment
-    narration: ခရီးစဉ်တောင်းတာကနေ ကြိုတင်ဘွတ်ကင်၊ သုံးစရိတ်တင်၊ အတည်ပြုပြီး ပြန်ပေးတဲ့အထိ Travel and Expense Management မှာ ချိတ်ထားတယ်။ ဝန်ထမ်းက self-service သုံးနိုင်သလို မန်နေဂျာနဲ့ expense administrator တို့က သူတို့တာဝန်အလိုက် စစ်နိုင်တယ်။ ဗဟိုက စုပြီး စီစဉ်တဲ့အခါ အစုလိုက်ဝယ်ယူမှုရဲ့ သက်သာမှုကို ရနိုင်ပြီး ကုမ္ပဏီခရီးစည်းမျဉ်းလည်း ကိုက်ညီစေနိုင်တယ်။
+    narration: အခု ခရီးစရိတ် စီမံပုံဘက် ကူးကြည့်ရအောင်။ ခရီးစဉ်တောင်းတာကနေ ကြိုတင်ဘွတ်ကင်၊ သုံးစရိတ်တင်၊ အတည်ပြုပြီး ငွေပြန်အမ်းတဲ့အထိ Travel and Expense Management ထဲမှာ တစ်ဆက်တည်း ချိတ်ထားပါတယ်။ ဝန်ထမ်းက self-service သုံးနိုင်သလို၊ မန်နေဂျာနဲ့ expense administrator တွေကလည်း ကိုယ့်တာဝန်အလိုက် စစ်ဆေးနိုင်တာပါ။ ဗဟိုက စုစီစဉ်တဲ့အခါ အစုလိုက်ဝယ်ယူမှုရဲ့ သက်သာမှု ရနိုင်ပြီး ကုမ္ပဏီခရီးစည်းမျဉ်းနဲ့လည်း ကိုက်ညီစေပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 300–301 · Planned trip-to-payment
         url: urn:isbn:9781312665989
@@ -126,7 +126,7 @@ scenes:
         zoom: 1
   - id: reading-4-2
     chapter: PDF 300–301 · Planned trip-to-payment · ဆက်ဖတ်ရန်
-    narration: ပြန်အမ်းငွေက Financial Accounting ဒါမှမဟုတ် HCM ရဲ့ payroll နဲ့ ချိတ်တယ်။ ပြေစာတွေကို အီလက်ထရောနစ်နည်းနဲ့ သိမ်းပြီး စရိတ်ကို သက်ဆိုင်ရာ cost၊ profit ဒါမှမဟုတ် investment center ဘက် ပို့နိုင်တယ်။
+    narration: ပြီးတော့ ငွေပြန်အမ်းတဲ့အပိုင်းက Financial Accounting ဒါမှမဟုတ် HCM ရဲ့ payroll နဲ့ တိုက်ရိုက်ချိတ်ဆက်ပေးတာပါ။ ပြေစာတွေကို အီလက်ထရောနစ်နည်းနဲ့ သိမ်းထားပြီး၊ စရိတ်ကို သက်ဆိုင်ရာ cost၊ profit ဒါမှမဟုတ် investment center ဘက် ပို့လို့ရပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 300–301 · Planned trip-to-payment
         url: urn:isbn:9781312665989
@@ -139,7 +139,7 @@ scenes:
         zoom: 1
   - id: reading-5-1
     chapter: PDF 301–305 · Quick Review and Questions to Consider
-    narration: အခန်းပြန်စစ်ဖို့ chart of accounts နဲ့ supplier subsidiary ledger ကို ယှဉ်ပါ။ ပထမဟာ စာရင်းအမျိုးအစားနဲ့ နံပါတ်စာရင်း၊ ဒုတိယဟာ အကြွေးကျန်ငွေ ဖြစ်ပေါ်ပုံကို supplier အလိုက် ပြတဲ့ မှတ်တမ်းပါ။ Overhead က direct cost လားဆိုတာ စက်ရုံငှားခကို ပြန်စဉ်းစားပြီး ဖြေပါ။
+    narration: အခု ဒီအခန်းတစ်ခုလုံးကို ပြန်စစ်ကြည့်ရအောင်နော်။ အရင်ဆုံး chart of accounts နဲ့ supplier subsidiary ledger ကို ယှဉ်ကြည့်ပါ။ ပထမတစ်ခုက စာရင်းအမျိုးအစားနဲ့ နံပါတ်စာရင်းဖြစ်ပြီး၊ ဒုတိယတစ်ခုကတော့ အကြွေးကျန်ငွေ ဖြစ်ပေါ်ပုံကို supplier အလိုက် ပြတဲ့ မှတ်တမ်းပါ။ ပြီးရင် overhead က direct cost ဟုတ်ရဲ့လားဆိုတာ စက်ရုံငှားခကို ပြန်စဉ်းစားပြီး ဖြေကြည့်ပါနော်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 301–305 · Quick Review and Questions to Consider
         url: urn:isbn:9781312665989
@@ -152,7 +152,7 @@ scenes:
         zoom: 1
   - id: reading-5-2
     chapter: PDF 301–305 · Quick Review and Questions to Consider · ဆက်ဖတ်ရန်
-    narration: ပြီးရင် စာရင်းရှင်းတမ်းတစ်ခုထုတ်ဖို့ source document၊ posting နဲ့ trial balance တို့ကို ဘယ်အစဉ်နဲ့ သုံးသလဲ၊ စာရင်းကို တစ်နေရာတည်း ပေါင်းထားလို့ ပိုလွယ်သွားတဲ့ အလုပ်သုံးခုက ဘာတွေလဲ ပြောကြည့်ပါ။ နောက်ဆုံး ပိုင်ဆိုင်ပစ္စည်းသက်တမ်းစက်ဝန်းကို Figure 7-7 မကြည့်ဘဲ အစဉ်လိုက် ချရေးပြီး ပုံနဲ့တိုက်စစ်ပါ။
+    narration: ဆက်ပြီးတော့ စာရင်းရှင်းတမ်းတစ်ခု ထုတ်ဖို့ source document၊ posting နဲ့ trial balance တွေကို ဘယ်အစဉ်အတိုင်း သုံးသလဲ၊ စာရင်းကို တစ်နေရာတည်း ပေါင်းထားလို့ ပိုလွယ်သွားတဲ့ အလုပ်သုံးခုက ဘာတွေလဲ ကိုယ့်ဘာသာ ပြန်ပြောကြည့်ပါဦး။ နောက်ဆုံးအနေနဲ့ ပိုင်ဆိုင်ပစ္စည်း သက်တမ်းစက်ဝန်းကို Figure 7-7 မကြည့်ဘဲ အစဉ်လိုက် ချရေးပြီး ပုံနဲ့ ပြန်တိုက်စစ်ကြည့်လိုက်ပါနော်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 301–305 · Quick Review and Questions to Consider
         url: urn:isbn:9781312665989

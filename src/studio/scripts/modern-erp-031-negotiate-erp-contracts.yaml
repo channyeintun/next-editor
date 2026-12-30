@@ -32,7 +32,7 @@ runtime:
 scenes:
   - id: reading-1-1
     chapter: PDF 202 · Vendor Negotiations
-    narration: စာချုပ်ညှိမယ့်အချိန်ရောက်ရင် demo ရလဒ်၊ reference visit နဲ့ fit/gap တွေက ကိုယ့်လိုအပ်ချက်ကို သက်သေပြတဲ့ အချက်အလက်တွေ ဖြစ်နေပါပြီ။ Steering committee နဲ့ legal department က ဆော့ဖ်ဝဲနဲ့ implementation service ဝယ်ယူမှုကို အဓိက ညှိနှိုင်းပါတယ်။ Proposal မှာ scope အတွက် သက်ဆိုင်ရာ module၊ ဈေးနှုန်း၊ နှစ်စဉ် maintenance နဲ့ support၊ future release ရခွင့်တို့ကို စစ်ပါ။
+    narration: အခု စာချုပ်ညှိနှိုင်းတဲ့ အဆင့်ကို ရောက်လာပါပြီ။ ဒီအချိန်မှာ demo ရလဒ်၊ reference visit နဲ့ fit/gap တွေက ကိုယ့်လိုအပ်ချက်ကို သက်သေပြနိုင်တဲ့ အချက်အလက်တွေ ဖြစ်နေပြီပေါ့။ Steering committee နဲ့ legal department က software နဲ့ implementation service ဝယ်ယူမှုကို အဓိက ညှိနှိုင်းရပါတယ်။ Proposal ထဲမှာ scope အတွက် သက်ဆိုင်ရာ module၊ ဈေးနှုန်း၊ နှစ်စဉ် maintenance နဲ့ support၊ future release ရခွင့်တွေ ပါမပါ သေချာစစ်ရမှာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 202 · Vendor Negotiations
         url: urn:isbn:9781312665989
@@ -45,7 +45,7 @@ scenes:
         zoom: 1
   - id: reading-1-2
     chapter: PDF 202 · Vendor Negotiations · ဆက်ဖတ်ရန်
-    narration: Hardware၊ network၊ database capacity နဲ့ ချိတ်ဆက်မှု လိုအပ်ချက်တွေကိုလည်း vendor ကို ဖော်ပြခိုင်းပါ။ နောင်နှစ်တွေမှာ ပေးရမယ့်စရိတ်ကို ထည့်စဉ်းစားမှ ပထမဈေးနဲ့ တကယ်ကုန်မယ့်ဈေးကို ခွဲဖတ်နိုင်မယ်။
+    narration: ဒါ့အပြင် hardware၊ network၊ database capacity နဲ့ ချိတ်ဆက်မှု လိုအပ်ချက်တွေကိုပါ vendor ဘက်က ရှင်းရှင်းလင်းလင်း ဖော်ပြခိုင်းရပါမယ်။ နောင်နှစ်တွေမှာ ဆက်ပေးရမယ့် စရိတ်ကို ထည့်တွက်ထားမှ ပထမဈေးနဲ့ တကယ်ကုန်မယ့်ဈေးကို ခွဲခြားသိနိုင်မှာလေ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 202 · Vendor Negotiations
         url: urn:isbn:9781312665989
@@ -59,7 +59,7 @@ scenes:
         y: 0.67
   - id: reading-2-1
     chapter: PDF 202–204 · Discounts and Figure 5-7
-    narration: စာအုပ်ထဲက ညှိနှိုင်းနည်းတွေမှာ quote အများကြီး ယှဉ်တာ၊ reference ကုမ္ပဏီတွေ ပေးခဲ့တဲ့ဈေးမေးတာနဲ့ မသုံးမယ့် module တွေ မဝယ်မိအောင် requirements စာရင်း ပြန်စစ်တာ ပါပါတယ်။ Suite discount နဲ့ ကြိုပေးတဲ့ maintenance စရိတ်လျှော့ဈေးကိုလည်း လိုအပ်ချက်နဲ့ တကယ်ရမယ့် တန်ဖိုးအပေါ် ယှဉ်ကြည့်ရတယ်။ Deal လက်မှတ်ထိုးပြီးရင် စနစ်ပြောင်းစရိတ် မြင့်လာလို့ အဲဒီမတိုင်ခင် ညှိနိုင်တဲ့ အချက်တွေ ရှင်းထားပါ။
+    narration: ဈေးညှိတဲ့အခါ ဘယ်နည်းလမ်းတွေ သုံးနိုင်လဲ ကြည့်ရအောင်။ Quote အများကြီး ယှဉ်တာ၊ reference ကုမ္ပဏီတွေ ပေးခဲ့တဲ့ဈေး မေးတာနဲ့ မသုံးမယ့် module မဝယ်မိအောင် requirements စာရင်း ပြန်စစ်တာတွေ လုပ်နိုင်ပါတယ်။ Suite discount နဲ့ ကြိုပေး maintenance စရိတ်လျှော့ဈေးကိုလည်း လိုအပ်ချက်နဲ့ တကယ်ရမယ့် တန်ဖိုးအပေါ် ယှဉ်ကြည့်ရတာပေါ့။ Deal လက်မှတ်ထိုးပြီးရင် စနစ်ပြောင်းစရိတ် မြင့်သွားမှာမို့ မထိုးခင် ညှိနိုင်တဲ့ အချက်တွေ ရှင်းထားရမှာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 202–204 · Discounts and Figure 5-7
         url: urn:isbn:9781312665989
@@ -73,7 +73,7 @@ scenes:
         y: 0.84
   - id: reading-2-2
     chapter: PDF 202–204 · Discounts and Figure 5-7 · ဆက်ဖတ်ရန်
-    narration: Figure 5-7 မှာ ပေါင်းစည်းတာ၊ လုပ်ငန်းခွဲထုတ်တာ၊ ဒေသနဲ့ လုပ်ငန်းပမာဏ တိုးတာတွေကို စာချုပ်က ဘယ်လို ထောက်ပံ့မလဲ တွက်ထားဖို့လည်း ဖော်ပြပါတယ်။ ရေရှည်တွဲလုပ်မယ့် vendor ဆီမှာ ငွေပမာဏအပြင် လိုအပ်ချက်နဲ့ လက်ရှိကန့်သတ်ချက်တွေကို ရှင်းပြထားတာ အရေးကြီးတယ်။
+    narration: ဆက်ပြီး Figure 5-7 ကို ကြည့်ကြည့်ရအောင်။ ပေါင်းစည်းတာ၊ လုပ်ငန်းခွဲထုတ်တာ၊ ဒေသနဲ့ လုပ်ငန်းပမာဏ တိုးချဲ့တာတွေကို စာချုပ်က ဘယ်လို ထောက်ပံ့မလဲ ကြိုတွက်ထားဖို့ ဖော်ပြထားပါတယ်။ ရေရှည်တွဲလုပ်မယ့် vendor ဆီမှာ ငွေပမာဏအပြင် ကိုယ့်လိုအပ်ချက်နဲ့ လက်ရှိကန့်သတ်ချက်တွေကို ပွင့်ပွင့်လင်းလင်း ရှင်းပြထားဖို့ အရေးကြီးတာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 202–204 · Discounts and Figure 5-7
         url: urn:isbn:9781312665989
@@ -87,7 +87,7 @@ scenes:
         y: 0.84
   - id: reading-3-1
     chapter: PDF 204 · Technology, commercial terms and services
-    narration: CIO က vendor နည်းပညာနဲ့ လက်ရှိ infrastructure ကိုက်မကိုက် ကြည့်တယ်။ CFO က စနစ်စရိတ်နဲ့ vendor ရဲ့ ငွေကြေးတည်တံ့မှုကို စစ်တယ်။ Legal team နဲ့ အတူ စံစာချုပ်ထဲက နားမလည်သေးတဲ့ စည်းကမ်းချက်တွေကို ရှင်းခိုင်းပါ။ Vendor ကိုပဲ integration partner လုပ်မယ်ဆိုရင် ကျွမ်းကျင်သူ အကန့်အသတ်ရှိတာကြောင့် services အပိုင်းက ဈေးကြီးပြီး ညှိရခက်နိုင်တယ်။
+    narration: စာချုပ်စစ်တဲ့အခါ ဌာနအလိုက် တာဝန်ခွဲကြည့်ရပါတယ်။ CIO က vendor နည်းပညာနဲ့ လက်ရှိ infrastructure ကိုက်မကိုက် ကြည့်ပြီး၊ CFO က စနစ်စရိတ်နဲ့ vendor ရဲ့ ငွေကြေးတည်တံ့မှုကို စစ်တာပေါ့။ Legal team နဲ့ တွဲပြီး စံစာချုပ်ထဲက နားမလည်သေးတဲ့ စည်းကမ်းချက်တွေကို သေချာရှင်းခိုင်းပါ။ Vendor ကိုပဲ integration partner လုပ်မယ်ဆိုရင်တော့ ကျွမ်းကျင်သူ အကန့်အသတ် ရှိတာမို့၊ services အပိုင်းက ဈေးကြီးပြီး ညှိရခက်နိုင်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 204 · Technology, commercial terms and services
         url: urn:isbn:9781312665989
@@ -100,7 +100,7 @@ scenes:
         zoom: 1
   - id: reading-3-2
     chapter: PDF 204 · Technology, commercial terms and services · ဆက်ဖတ်ရန်
-    narration: Schedule ထဲမှာ အချိန်မီ ရလဒ်ပေးတာနဲ့ ဆက်စပ်တဲ့ incentive နဲ့ penalty ထည့်မလားဆိုတာလည်း ညှိနှိုင်းချက်ထဲ ပါနိုင်ပါတယ်။
+    narration: ဒါ့အပြင် schedule ထဲမှာ အချိန်မီ ရလဒ်ပေးနိုင်မှုနဲ့ ချိတ်ဆက်တဲ့ incentive နဲ့ penalty ထည့်မလားဆိုတာလည်း ညှိနှိုင်းချက်ထဲ ထည့်စဉ်းစားနိုင်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 204 · Technology, commercial terms and services
         url: urn:isbn:9781312665989
@@ -114,7 +114,7 @@ scenes:
         y: 0.67
   - id: reading-4-1
     chapter: PDF 205–206 · Integration partner selection
-    narration: Integration partner ကို vendor ကိုယ်တိုင်၊ third-party integrator ဒါမှမဟုတ် value-added reseller ဆီက ရွေးနိုင်ပါတယ်။ Package ကို ကောင်းကောင်းသိတဲ့အပြင် ကိုယ့် industry ရဲ့ လုပ်ထုံးလုပ်နည်းကို နားလည်ပြီး သုံးမယ့် implementation methodology မှာ အတွေ့အကြုံရှိမရှိ ကြည့်ရတယ်။ စီမံကိန်းက နှစ်နဲ့ချီ လုပ်ရနိုင်လို့ အဖွဲ့နှစ်ဖွဲ့ ပူးပေါင်းလုပ်နိုင်ပုံလည်း အရေးကြီးတယ်။
+    narration: အခု integration partner ရွေးတဲ့အပိုင်းကို ဆက်ကြည့်ရအောင်။ Vendor ကိုယ်တိုင်၊ third-party integrator ဒါမှမဟုတ် value-added reseller ဆီကနေ ရွေးချယ်နိုင်ပါတယ်။ Package ကို ကျွမ်းကျင်တဲ့အပြင် ကိုယ့် industry ရဲ့ လုပ်ထုံးလုပ်နည်းကို နားလည်ပြီး၊ သုံးမယ့် implementation methodology မှာ အတွေ့အကြုံ ရှိမရှိ စစ်ရမှာပါ။ စီမံကိန်းက နှစ်နဲ့ချီ လုပ်ရနိုင်တာမို့ အဖွဲ့နှစ်ဖွဲ့ တွဲဖက်လုပ်နိုင်ပုံကလည်း အရမ်းအရေးကြီးပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 205–206 · Integration partner selection
         url: urn:isbn:9781312665989
@@ -127,7 +127,7 @@ scenes:
         zoom: 1
   - id: reading-4-2
     chapter: PDF 205–206 · Integration partner selection · ဆက်ဖတ်ရန်
-    narration: စာအုပ်ရဲ့ ဥပမာမှာ data ကို legacy system က ထုတ်ပြီး မှန်ကန်အောင် ပြင်တာက customer တာဝန်၊ ERP ထဲ load တာက consultant တာဝန် ဖြစ်နိုင်တယ်။ Testing နဲ့ customization ကို ဘယ်သူ တာဝန်ယူမလဲ proposal ထဲ ကြိုရေးထားမှ အလုပ်ပျက်တဲ့အခါ တာဝန်အငြင်းပွားမှု နည်းမယ်။
+    narration: တာဝန်ခွဲဝေပုံကိုလည်း ကြိုရှင်းထားရပါမယ်။ ဥပမာ data ကို legacy system က ထုတ်ပြီး မှန်ကန်အောင် ပြင်တာက customer တာဝန်၊ ERP ထဲ load တာက consultant တာဝန် ဖြစ်နိုင်တာပေါ့။ Testing နဲ့ customization ကို ဘယ်သူ တာဝန်ယူမလဲ proposal ထဲ ကြိုရေးထားမှ၊ အလုပ်ပျက်တဲ့အခါ တာဝန်အငြင်းပွားမှု နည်းသွားမှာ ဖြစ်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 205–206 · Integration partner selection
         url: urn:isbn:9781312665989
@@ -140,7 +140,7 @@ scenes:
         zoom: 1
   - id: reading-5-1
     chapter: PDF 206–207 · Governance and Statement of Work
-    narration: Integration စာချုပ်မှာ issue အရေးကြီးလာရင် ဘယ်သူဆီ တင်ရမလဲ၊ ဘယ်သူ ဆုံးဖြတ်မလဲ၊ scope နဲ့ risk ကို ဘယ်လိုထိန်းမလဲ ရေးထားရပါတယ်။ အဲဒါတွေက project governance ရဲ့ လက်တွေ့ အစိတ်အပိုင်းတွေပါ။ ရောင်းချချိန်မှာ ပြခဲ့တဲ့ ကျွမ်းကျင်အဖွဲ့နဲ့ တကယ်လာလုပ်မယ့်အဖွဲ့ မကွာအောင် staffing ကို သဘောတူထားပါ။ Training၊ communication၊ change management နဲ့ ခရီးစရိတ် ကန့်သတ်ချက်ကိုလည်း အရင်ညှိထားနိုင်တယ်။
+    narration: နောက်ဆုံး governance နဲ့ statement of work ကို ကြည့်ရအောင်။ Integration စာချုပ်မှာ issue ကြီးလာရင် ဘယ်သူဆီ တင်မလဲ၊ ဘယ်သူ ဆုံးဖြတ်မလဲ၊ scope နဲ့ risk ဘယ်လိုထိန်းမလဲ ရေးထားရပါတယ်။ ဒါတွေက project governance ရဲ့ လက်တွေ့အပိုင်းတွေပါ။ ရောင်းတုန်းက ပြတဲ့ ကျွမ်းကျင်အဖွဲ့နဲ့ တကယ်လာလုပ်မယ့်အဖွဲ့ မကွာအောင် staffing သဘောတူပြီး၊ training၊ communication၊ change management နဲ့ ခရီးစရိတ် ကန့်သတ်ချက်ပါ ကြိုညှိထားနိုင်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 206–207 · Governance and Statement of Work
         url: urn:isbn:9781312665989
@@ -154,7 +154,7 @@ scenes:
         y: 0.48
   - id: reading-5-2
     chapter: PDF 206–207 · Governance and Statement of Work · ဆက်ဖတ်ရန်
-    narration: Statement of work မှာ ပေးမယ့်ဝန်ဆောင်မှုနဲ့ vendor၊ integrator၊ customer တို့ တာဝန်ကို သဘောတူပြီးမှ ရွေးချယ်မှု အပြီးသတ်ပါတယ်။
+    narration: ဒီလိုနဲ့ statement of work ထဲမှာ ပေးမယ့်ဝန်ဆောင်မှုနဲ့ vendor၊ integrator၊ customer တို့ရဲ့ တာဝန်တွေကို သေချာသဘောတူပြီးမှပဲ၊ ရွေးချယ်မှုအဆင့် အပြီးသတ်သွားတာ ဖြစ်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 206–207 · Governance and Statement of Work
         url: urn:isbn:9781312665989

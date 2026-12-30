@@ -32,7 +32,7 @@ runtime:
 scenes:
   - id: reading-1-1
     chapter: PDF 122–123 · Three Cs, customer and core competency
-    narration: Customer၊ core နဲ့ competition ကို စာအုပ်က Three Cs လို့ စုခေါ်တယ်။ Customer-facing process ကို ရွေးတဲ့အခါ ဘယ်သူလဲ၊ ဘာရလဒ် ရသလဲ၊ ရလဒ်အတွက် ဘာကို တန်ဖိုးထားသလဲ မေးရတယ်။ Focus group နဲ့ survey ကနေ customer service မြန်သလား၊ မှန်ကန်သလား၊ အသုံးပြုသူက ယုံကြည်သလားကို သိနိုင်တယ်။ Core competency အတွက် ထူးခြားတဲ့ အသိပညာ၊ အရွယ်အစားကြောင့် ရတဲ့ အားသာချက်နဲ့ brand တန်ဖိုးတို့ကို ကြည့်တယ်။
+    narration: Customer၊ core နဲ့ competition ကို Three Cs လို့ စုခေါ်ပါတယ်။ Customer-facing process ရွေးတဲ့အခါ ဘယ်သူလဲ၊ ဘာရလဒ် ရသလဲ၊ ဘာကို တန်ဖိုးထားသလဲ မေးရမှာပါ။ Focus group နဲ့ survey ကနေ customer service မြန်သလား၊ မှန်ကန်သလား၊ အသုံးပြုသူက ယုံကြည်သလား သိနိုင်ပါတယ်။ Core competency အတွက်ကတော့ ထူးခြားတဲ့ အသိပညာ၊ အရွယ်အစားကြောင့် ရတဲ့ အားသာချက်နဲ့ brand တန်ဖိုးကို ကြည့်ရတာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 122–123 · Three Cs, customer and core competency
         url: urn:isbn:9781312665989
@@ -45,7 +45,7 @@ scenes:
         zoom: 1
   - id: reading-1-2
     chapter: PDF 122–123 · Three Cs, customer and core competency · ဆက်ဖတ်ရန်
-    narration: Benchmarking လုပ်ရင် sales volume၊ churn၊ asset utilization နဲ့ service quality လို တိုင်းတာချက်ကို ကိုက်ညီတဲ့ ပြိုင်ဘက် သို့မဟုတ် industry average နဲ့ ယှဉ်နိုင်တယ်။
+    narration: အဲဒီကနေ ဆက်ကြည့်ရင် benchmarking လုပ်တဲ့အခါ sales volume၊ churn၊ asset utilization နဲ့ service quality လို တိုင်းတာချက်တွေကို ကိုက်ညီတဲ့ ပြိုင်ဘက် ဒါမှမဟုတ် industry average နဲ့ ယှဉ်ကြည့်နိုင်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 122–123 · Three Cs, customer and core competency
         url: urn:isbn:9781312665989
@@ -58,7 +58,7 @@ scenes:
         zoom: 1
   - id: reading-2-1
     chapter: PDF 124–125 · Volume, margin and defects
-    narration: ရောင်းအားများပြီး margin နည်းတဲ့ လုပ်ငန်းမှာ revenue ကြီးတာနဲ့ profit ကြီးတာ တူမနေပါဘူး။ ဝယ်ယူမှုနဲ့ ထုတ်လုပ်မှု မညှိထားရင် inventory စရိတ် ပိုတက်ပြီး ပစ္စည်းအနည်းငယ် မှားတာတောင် အလုပ်ပမာဏ များလို့ အကျိုးသက်ရောက်မှု ကြီးတယ်။ Defect များတဲ့ process မှာ rework က လူနဲ့ ပစ္စည်းကို ထပ်စားပြီး reputation ပါ ထိခိုက်နိုင်တယ်။ Quality control က ပြီးလာတဲ့ output မှာ ချို့ယွင်းချက် ရှာတယ်။
+    narration: ရောင်းအားများပြီး margin နည်းတဲ့ လုပ်ငန်းမှာ revenue ကြီးတာနဲ့ profit ကြီးတာ တူမနေပါဘူး။ ဝယ်ယူမှုနဲ့ ထုတ်လုပ်မှု မညှိထားရင် inventory စရိတ် ပိုတက်ပြီး၊ ပစ္စည်းအနည်းငယ် မှားတာတောင် အလုပ်ပမာဏ များလို့ အကျိုးသက်ရောက်မှု ကြီးတာပါ။ Defect များတဲ့ process မှာ rework က လူနဲ့ ပစ္စည်း ထပ်စားပြီး reputation ပါ ထိခိုက်နိုင်ပါတယ်။ Quality control ကတော့ ပြီးလာတဲ့ output မှာ ချို့ယွင်းချက် ရှာပေးတာလေ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 124–125 · Volume, margin and defects
         url: urn:isbn:9781312665989
@@ -71,7 +71,7 @@ scenes:
         zoom: 1
   - id: reading-2-2
     chapter: PDF 124–125 · Volume, margin and defects · ဆက်ဖတ်ရန်
-    narration: Quality assurance က အဲဒီချို့ယွင်းချက် အစကတည်းက လျော့အောင် process ကို တည်ငြိမ်အောင် လုပ်တယ်။
+    narration: Quality assurance ကကျတော့ အဲဒီချို့ယွင်းချက်တွေ အစကတည်းက လျော့သွားအောင် process ကို တည်ငြိမ်အောင် လုပ်ပေးတာ ဖြစ်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 124–125 · Volume, margin and defects
         url: urn:isbn:9781312665989
@@ -84,7 +84,7 @@ scenes:
         zoom: 1
   - id: reading-3-1
     chapter: PDF 125–127 · Skills, complexity and obsolete technology
-    narration: ကျွမ်းကျင်သူ အချိန်အများကြီး ယူတဲ့အလုပ်မှာ လုပ်နည်းကို လွယ်ကူစေတာ သို့မဟုတ် technology နဲ့ ကူတာက တူညီတဲ့ လူအင်အားနဲ့ output တိုးစေနိုင်တယ်။ ဖြေရှင်းချက် ပိုရှုပ်လေလေ အထူးကျွမ်းကျင်သူ ပိုလိုပြီး အလုပ်အရွယ်အစား ချဲ့ရခက်လာနိုင်တယ်။ မလိုတဲ့ feature တွေ ထပ်ထည့်တာက defect တိုးစေနိုင်လို့ process ကို ရိုးရှင်းစေနိုင်မယ့် နေရာရှာပါ။ Legacy system ကို ဆက်ထားတာက လုပ်ငန်းကို နည်းဟောင်းနဲ့ အချည်ခံထားရနိုင်တယ်။
+    narration: ကျွမ်းကျင်သူ အချိန်အများကြီး ယူတဲ့အလုပ်မှာ လုပ်နည်း လွယ်ကူစေတာ ဒါမှမဟုတ် technology နဲ့ ကူတာက တူညီတဲ့ လူအင်အားနဲ့ output တိုးစေနိုင်ပါတယ်။ ဖြေရှင်းချက် ပိုရှုပ်လေ အထူးကျွမ်းကျင်သူ ပိုလိုပြီး အလုပ်အရွယ်အစား ချဲ့ရခက်လာနိုင်တာပေါ့။ မလိုတဲ့ feature ထပ်ထည့်တာက defect တိုးစေနိုင်လို့ process ရိုးရှင်းစေမယ့် နေရာ ရှာကြည့်ရအောင်။ Legacy system ဆက်ထားတာက လုပ်ငန်းကို နည်းဟောင်းနဲ့ အချည်ခံထားရနိုင်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 125–127 · Skills, complexity and obsolete technology
         url: urn:isbn:9781312665989
@@ -97,7 +97,7 @@ scenes:
         zoom: 1
   - id: reading-3-2
     chapter: PDF 125–127 · Skills, complexity and obsolete technology · ဆက်ဖတ်ရန်
-    narration: ရည်ရွယ်တဲ့ business model ကို ရှင်းပြီးမှ process အသစ်ကို ဘယ် technology က ကောင်းကောင်း ထောက်ပံ့ပေးနိုင်လဲ ကြည့်ရမယ်။
+    narration: ဒီတော့ ရည်ရွယ်ထားတဲ့ business model ကို အရင် ရှင်းရှင်းလင်းလင်း သိပြီးမှပဲ၊ process အသစ်ကို ဘယ် technology က ကောင်းကောင်း ထောက်ပံ့ပေးနိုင်မလဲ ကြည့်ရမှာ ဖြစ်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 125–127 · Skills, complexity and obsolete technology
         url: urn:isbn:9781312665989

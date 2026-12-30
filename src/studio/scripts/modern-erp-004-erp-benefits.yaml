@@ -32,7 +32,7 @@ runtime:
 scenes:
   - id: reading-1-1
     chapter: PDF 34 · Integration and real-time access
-    narration: Data ကို အစက တစ်ကြိမ်ဖမ်းပြီး စနစ်တစ်ခုထဲကနေ မျှဝေလိုက်ရင် ဌာနတွေက တူညီတဲ့ record ကို အခြေခံပြီး အလုပ်လုပ်နိုင်တယ်။ မှားနေတဲ့ record တစ်ခုကို ပြင်တဲ့အခါ မိတ္တူ အများကြီး လိုက်ရှာပြင်ရတဲ့ အလုပ် လျော့သွားတယ်။ စာအုပ်ထဲမှာ purchasing က raw material အတွက် purchase order ကို system ထဲ အတည်ပြုတယ်။ အဲဒီ event ကို production planning ဘက်က ချက်ချင်း မြင်နိုင်တော့ ပစ္စည်း ဘယ်တော့ရနိုင်လဲ သိပြီး အစီအစဉ် ဆွဲနိုင်တယ်။
+    narration: Data ကို တစ်ကြိမ်ဖမ်းပြီး စနစ်တစ်ခုထဲက မျှဝေလိုက်ရင် ဘာကောင်းလာသလဲ ကြည့်ရအောင်။ ဌာနတွေ တူညီတဲ့ record ပေါ် အလုပ်လုပ်နိုင်ပြီး၊ အမှားပြင်ရင် မိတ္တူအများကြီး လိုက်ပြင်ရတာ လျော့သွားပါတယ်။ ဥပမာ purchasing က raw material အတွက် purchase order ကို system ထဲ အတည်ပြုတာနဲ့၊ production planning က အဲဒီ event ကို ချက်ချင်း မြင်ရတော့ ပစ္စည်း ဘယ်တော့ရမလဲ သိပြီး အစီအစဉ် ဆွဲနိုင်တာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 34 · Integration and real-time access
         url: urn:isbn:9781312665989
@@ -45,7 +45,7 @@ scenes:
         zoom: 1
   - id: reading-1-2
     chapter: PDF 34 · Integration and real-time access · ဆက်ဖတ်ရန်
-    narration: Real-time access ဆိုတာ အဲဒီ data ကို သုံးခွင့်ရှိတဲ့သူကို စောင့်စရာမလိုဘဲ ပေးနိုင်တာပါ။
+    narration: ဒီလိုမျိုး သုံးခွင့်ရှိတဲ့သူတွေဆီ အဲဒီ data ကို စောင့်စရာမလိုဘဲ ချက်ချင်း ပေးနိုင်တာကိုပဲ real-time access လို့ ခေါ်တာ ဖြစ်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 34 · Integration and real-time access
         url: urn:isbn:9781312665989
@@ -59,7 +59,7 @@ scenes:
         y: 0.67
   - id: reading-2-1
     chapter: PDF 35 · Common process and data models
-    narration: Customer service က order အခြေအနေကို ဖြေနိုင်ဖို့ ဌာနတစ်ခုက ထုတ်ပေးတဲ့ စာရွက် နောက်ဌာနဆီ ရောက်လာမှ ပြန်ရိုက်သွင်းရတာမျိုး လျော့သွားတယ်။ အချက်အလက် မြန်လာတာအပြင် manufacturing နဲ့ supply chain လို အစအဆုံး ချိတ်ရတဲ့ အလုပ်တွေမှာ data ကို တူညီတဲ့ အဓိပ္ပါယ်နဲ့ သုံးရတယ်။ သဘောတူထားတဲ့ process နဲ့ data model ရှိလာရင် အတွင်းဌာနတွေ၊ ပြင်ပ stakeholder တွေနဲ့ ညှိနှိုင်းရ ပိုလွယ်တယ်။
+    narration: နောက်တစ်မျက်နှာကို ဆက်ကြည့်ရအောင်။ Customer service က order အခြေအနေ ဖြေဖို့ တစ်ဌာနထုတ်တဲ့ စာရွက် နောက်ဌာနရောက်မှ ပြန်ရိုက်သွင်းရတာ လျော့သွားပါတယ်။ အချက်အလက် မြန်လာတဲ့အပြင် manufacturing နဲ့ supply chain လို အစအဆုံး ချိတ်ရတဲ့ အလုပ်တွေမှာ data ကို တူညီတဲ့ အဓိပ္ပာယ်နဲ့ သုံးရတာပါ။ သဘောတူထားတဲ့ process နဲ့ data model ရှိလာရင် အတွင်းဌာနတွေ၊ ပြင်ပ stakeholder တွေနဲ့ ညှိနှိုင်းရ ပိုလွယ်လာပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 35 · Common process and data models
         url: urn:isbn:9781312665989
@@ -72,7 +72,7 @@ scenes:
         zoom: 1
   - id: reading-2-2
     chapter: PDF 35 · Common process and data models · ဆက်ဖတ်ရန်
-    narration: Vendor တစ်ဦးက အသုံးများတဲ့ best practice တွေကို package ထဲ ထည့်ပေးထားလို့ အဲဒီနည်းလမ်း ကိုယ့်လုပ်ငန်းနဲ့ ကိုက်မကိုက် package ရွေးတုန်း စစ်ရမယ်။
+    narration: နောက်တစ်ချက်အနေနဲ့ vendor တွေက အသုံးများတဲ့ best practice တွေကို package ထဲ ထည့်ပေးထားတတ်ပါတယ်။ ဒါကြောင့် အဲဒီနည်းလမ်းတွေ ကိုယ့်လုပ်ငန်းနဲ့ တကယ် ကိုက်မကိုက်ကို package ရွေးတဲ့အချိန်မှာ သေချာ စစ်ကြည့်ရမှာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 35 · Common process and data models
         url: urn:isbn:9781312665989
@@ -86,7 +86,7 @@ scenes:
         y: 0.67
   - id: reading-3-1
     chapter: PDF 36 · Figure 1-3 · Industry solutions
-    narration: Figure 1-3 က Oracle E-Business Suite မှာ စာအုပ်ရေးချိန်က ရှိခဲ့တဲ့ vertical solution စာရင်းပါ။ Retail နဲ့ utilities ကို ရှာကြည့်ပါ။ စံပြုထားတဲ့ အခြေခံပေါ်မှာပဲ သက်ဆိုင်ရာ industry အလုပ်တွေ ထပ်ပံ့ပိုးနိုင်တဲ့ သဘောကို ဒီစာရင်းက ပြတယ်။ Vendor တစ်ဦးရဲ့ module တွေကို သုံးတဲ့အခါ interface နဲ့ navigation ဆင်တူတာက အလုပ်ပြောင်းလုပ်ဖို့ ကူညီတယ်။
+    narration: အခု Figure 1-3 ကို ကြည့်ကြည့်ရအောင်။ ဒါက စာအုပ်ရေးချိန်က Oracle E-Business Suite မှာ ရှိခဲ့တဲ့ vertical solution စာရင်းပါ။ အဲဒီထဲမှာ retail နဲ့ utilities ကို ရှာကြည့်ပါနော်။ စံပြုထားတဲ့ အခြေခံပေါ်မှာပဲ သက်ဆိုင်ရာ industry အလုပ်တွေ ထပ်ပံ့ပိုးနိုင်တဲ့ သဘောကို ပြထားတာပါ။ Vendor တစ်ဦးရဲ့ module တွေ သုံးတဲ့အခါ interface နဲ့ navigation ဆင်တူတာက အလုပ်ပြောင်းလုပ်ဖို့ ကူညီပေးပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 36 · Figure 1-3 · Industry solutions
         url: urn:isbn:9781312665989
@@ -99,7 +99,7 @@ scenes:
         zoom: 1
   - id: reading-3-2
     chapter: PDF 36 · Figure 1-3 · Industry solutions · ဆက်ဖတ်ရန်
-    narration: Inventory၊ production နဲ့ purchasing စရိတ်လျှော့ခြင်း၊ ဈေးကွက်ထဲ ပိုမြန်မြန်ရောက်ခြင်းနဲ့ customer service ကောင်းခြင်းကတော့ ထို process တွေ တကယ် ကောင်းလာမှ ရနိုင်တဲ့ ရလဒ်တွေပါ။
+    narration: ဒါပေမဲ့ သတိထားရမှာက inventory၊ production နဲ့ purchasing စရိတ်တွေ လျှော့ချနိုင်တာ၊ ဈေးကွက်ထဲ ပိုမြန်မြန်ရောက်နိုင်တာနဲ့ customer service ကောင်းလာတာတွေဟာ အဲဒီ process တွေ တကယ် ကောင်းလာမှ ရနိုင်မယ့် ရလဒ်တွေပဲ ဖြစ်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 36 · Figure 1-3 · Industry solutions
         url: urn:isbn:9781312665989

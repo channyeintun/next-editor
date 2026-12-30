@@ -32,7 +32,7 @@ runtime:
 scenes:
   - id: reading-1-1
     chapter: PDF 37–38 · Management support and user participation
-    narration: Software ဝယ်ပြီး install တင်တာနဲ့ အလုပ်မပြီးသေးဘူး။ အုပ်ချုပ်သူတွေက project ကို ဦးစားပေးကြောင်း ပြသပြီး လိုအပ်တဲ့ လူနဲ့ ဘတ်ဂျက် ချထားရတယ်။ ဝန်ထမ်းတွေက ဘာအတွက် ပြောင်းရသလဲ မသိရင်၊ သူတို့ အလုပ်မှာ ကြုံနေရတဲ့အရာကို ပြောခွင့်မရရင် system ဟောင်းဆီ ပြန်သွားတဲ့ workaround ဖြစ်လာနိုင်တယ်။ FoxMeyer Drug ဖြစ်ရပ်ကို ကြည့်ပါ။
+    narration: ERP ဆိုတာ software ဝယ်ပြီး install တင်လိုက်ရုံနဲ့ အလုပ်မပြီးသေးပါဘူး။ အုပ်ချုပ်သူတွေက project ကို ဦးစားပေးကြောင်း ပြသပြီး လိုအပ်တဲ့ လူနဲ့ ဘတ်ဂျက် ချထားပေးရပါတယ်။ ဝန်ထမ်းတွေက ဘာအတွက် ပြောင်းရသလဲ မသိရင်၊ ကိုယ့်အလုပ်မှာ ကြုံနေရတာတွေကို ပြောခွင့်မရရင် system ဟောင်းဆီ ပြန်သွားတဲ့ workaround တွေ ဖြစ်လာနိုင်တာပေါ့။ ဒီစာမျက်နှာက FoxMeyer Drug ဖြစ်ရပ်ကို တစ်ချက် ကြည့်ကြည့်ရအောင်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 37–38 · Management support and user participation
         url: urn:isbn:9781312665989
@@ -45,7 +45,7 @@ scenes:
         zoom: 1
   - id: reading-1-2
     chapter: PDF 37–38 · Management support and user participation · ဆက်ဖတ်ရန်
-    narration: စာအုပ်က warehouse တွေ ပိတ်မယ့်အပေါ် ဝန်ထမ်းတွေ စိုးရိမ်နေစဉ် ပစ္စည်းရွှေ့ရာမှာ ဆုံးရှုံးမှု ကြုံခဲ့တာကို လူနဲ့ အဖွဲ့အစည်းပြောင်းလဲမှုရဲ့ သက်ရောက်မှုအဖြစ် သုံးထားတယ်။ ပိုကောင်းတဲ့ အကူးအပြောင်းအတွက် ဘာကြောင့် ပြောင်းလဲသလဲ ရှင်းပြတာနဲ့ ဘယ်လို သုံးရလဲ လေ့ကျင့်ပေးတာ နှစ်ခုလုံး လိုတယ်။
+    narration: နောက်တစ်မျက်နှာမှာ ဆက်ကြည့်ရင်၊ warehouse တွေ ပိတ်မယ့်အပေါ် ဝန်ထမ်းတွေ စိုးရိမ်နေတုန်း ပစ္စည်းရွှေ့ရာမှာ ဆုံးရှုံးမှု ကြုံခဲ့ရတာကို လူနဲ့ အဖွဲ့အစည်းပြောင်းလဲမှုရဲ့ သက်ရောက်မှု ဥပမာအဖြစ် တွေ့ရမှာပါ။ ဒါကြောင့် အကူးအပြောင်း ပိုချောမွေ့ဖို့ဆိုရင် ဘာကြောင့် ပြောင်းလဲသလဲ ရှင်းပြတာနဲ့ ဘယ်လို သုံးရလဲ လေ့ကျင့်ပေးတာ နှစ်ခုလုံး လိုအပ်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 37–38 · Management support and user participation
         url: urn:isbn:9781312665989
@@ -58,7 +58,7 @@ scenes:
         zoom: 1
   - id: reading-2-1
     chapter: PDF 39 · Maintenance costs
-    narration: Project စရိတ်ကို ဆော့ဖ်ဝဲလိုင်စင်နဲ့ တပ်ဆင်စရိတ်မှာ ရပ်တွက်လို့ မရပါဘူး။ အခြား application တွေ ပြောင်းတာ၊ hardware ပြောင်းတာနဲ့အမျှ ERP ဆက်အလုပ်လုပ်ဖို့ maintenance လုပ်ရတယ်။ သက်ဆိုင်ရာ support နဲ့ upgrade စရိတ်က နှစ်တိုင်း ပြန်ဖြစ်ပြီး ကနဦးစရိတ်ထက်တောင် စုစုပေါင်း ပိုကျနိုင်တယ်။ စာအုပ်က change agent ကိုလည်း မိတ်ဆက်ထားတယ်။ သူ့တာဝန်က အသုံးပြုသူတွေ အပြောင်းအလဲမှာ ပါဝင်လာအောင် ကူညီဖို့ပါ။
+    narration: Maintenance စရိတ်ဘက် ဆက်ကြည့်ရအောင်။ Project စရိတ်ကို software လိုင်စင်နဲ့ တပ်ဆင်စရိတ်မှာ ရပ်တွက်လို့ မရပါဘူး။ တခြား application နဲ့ hardware ပြောင်းတာနဲ့အမျှ ERP ဆက်အလုပ်လုပ်ဖို့ maintenance လုပ်ရတာပါ။ Support နဲ့ upgrade စရိတ်က နှစ်တိုင်း ပြန်ကျပြီး ကနဦးစရိတ်ထက်တောင် စုစုပေါင်း ပိုနိုင်ပါတယ်။ ဒီစာမျက်နှာက change agent ရဲ့ တာဝန်ကတော့ အသုံးပြုသူတွေ အပြောင်းအလဲမှာ ပါဝင်လာအောင် ကူညီဖို့ပါပဲ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 39 · Maintenance costs
         url: urn:isbn:9781312665989
@@ -71,7 +71,7 @@ scenes:
         zoom: 1
   - id: reading-3-1
     chapter: PDF 40 · Standardization and differentiation
-    narration: ရှုပ်ထွေးတဲ့ option တွေနဲ့ setup တွေကြောင့် consultant လိုလာနိုင်တယ်။ Standard process တွေကို အတူသုံးတာက coordination အတွက် ကောင်းပေမဲ့ ကုမ္ပဏီရဲ့ ယဉ်ကျေးမှုနဲ့ မကိုက်တာ၊ ပြိုင်ဘက်ထက် သာစေတဲ့ ကိုယ်ပိုင်နည်းကို ဆုံးရှုံးတာမျိုး ရှိနိုင်တယ်။ စာအုပ်က ဒီလိုအခြေအနေမှာ process ကို software နဲ့ညှိမလား၊ software ကို customize လုပ်ရကျိုးနပ်မလား စစ်ခိုင်းတယ်။ နည်းပညာက core competency ကို ပံ့ပိုးပေးနိုင်တယ်။
+    narration: အခု standardization ဘက်ကို ကြည့်ရအောင်။ ရှုပ်ထွေးတဲ့ option နဲ့ setup တွေကြောင့် consultant လိုလာနိုင်ပါတယ်။ Standard process အတူသုံးတာက coordination အတွက် ကောင်းပေမဲ့၊ ကုမ္ပဏီယဉ်ကျေးမှုနဲ့ မကိုက်တာ၊ ပြိုင်ဘက်ထက် သာစေတဲ့ ကိုယ်ပိုင်နည်း ဆုံးရှုံးတာမျိုး ရှိနိုင်တာပါ။ ဒီတော့ process ကို software နဲ့ ညှိမလား၊ software ကို customize လုပ်ရကျိုးနပ်မလား စစ်ရပါမယ်။ နည်းပညာက core competency ကို ပံ့ပိုးပေးနိုင်တာလေ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 40 · Standardization and differentiation
         url: urn:isbn:9781312665989
@@ -84,7 +84,7 @@ scenes:
         zoom: 1
   - id: reading-3-2
     chapter: PDF 40 · Standardization and differentiation · ဆက်ဖတ်ရန်
-    narration: ကိုယ့်ရဲ့ အားသာချက်က ဘာလဲဆိုတာ နားလည်ပြီးမှ due diligence လုပ်ရတဲ့ အကြောင်းကို ဒီကနေ မြင်နိုင်တယ်။
+    narration: ဒါကြောင့် ကိုယ့်လုပ်ငန်းရဲ့ အားသာချက်က ဘာလဲဆိုတာ အရင် သေချာနားလည်ပြီးမှ due diligence လုပ်ရတာ ဖြစ်ကြောင်း ဒီအပိုင်းကနေ ရှင်းရှင်းလင်းလင်း မြင်နိုင်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 40 · Standardization and differentiation
         url: urn:isbn:9781312665989

@@ -32,7 +32,7 @@ runtime:
 scenes:
   - id: reading-1-1
     chapter: PDF 91–93 · Summary and keywords
-    narration: Architecture မေးခွန်းကို ဖြေတဲ့အခါ ဘယ်အလွှာက input လက်ခံသလဲ၊ business rule ကို ဘယ်မှာ run သလဲ၊ database ကို ဘယ်နေရာက ဆက်သွယ်သလဲဆိုပြီး ခွဲဖြေပါ။ အဲဒီအလွှာတွေကို DEV၊ QA နဲ့ PRD ဆိုတဲ့ environment သုံးခုနဲ့ မရောပါနဲ့။ Environment တစ်ခုစီမှာ သက်ဆိုင်ရာ ERP application နဲ့ database ပါရှိတယ်။
+    narration: ဒီအခန်းရဲ့ ERP နည်းပညာအပိုင်းကို ပြန်စစ်ကြည့်ရအောင်။ Architecture မေးခွန်းကို ဖြေတဲ့အခါ ဘယ်အလွှာက input လက်ခံသလဲ၊ business rule ကို ဘယ်မှာ run သလဲ၊ database ကို ဘယ်နေရာက ဆက်သွယ်သလဲဆိုပြီး ခွဲဖြေကြည့်ပါ။ အဲဒီအလွှာတွေကို DEV၊ QA နဲ့ PRD ဆိုတဲ့ environment သုံးခုနဲ့ မရောမိပါစေနဲ့နော်။ Environment တစ်ခုစီမှာ သက်ဆိုင်ရာ ERP application နဲ့ database ပါနေတာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 91–93 · Summary and keywords
         url: urn:isbn:9781312665989
@@ -45,7 +45,7 @@ scenes:
         zoom: 1
   - id: reading-1-2
     chapter: PDF 91–93 · Summary and keywords · ဆက်ဖတ်ရန်
-    narration: Keyword စာရင်းမှာ normalization ဆိုင်ရာ determinant နဲ့ deployment ဆိုင်ရာ SLA လို စကားလုံးတွေ ဘယ်အပိုင်းမှာ သုံးခဲ့လဲ ပြန်ရှာပါ။
+    narration: ပြီးရင် keyword စာရင်းထဲမှာ normalization နဲ့ ဆိုင်တဲ့ determinant တို့၊ deployment နဲ့ ဆိုင်တဲ့ SLA တို့လို စကားလုံးတွေကို ဘယ်အပိုင်းမှာ သုံးခဲ့သလဲ ပြန်ရှာကြည့်ရအောင်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 91–93 · Summary and keywords
         url: urn:isbn:9781312665989
@@ -58,7 +58,7 @@ scenes:
         zoom: 1
   - id: reading-2-1
     chapter: PDF 94–95 · Quick Review and Questions to Consider
-    narration: ဝယ်ယူအမှာစာက ဘယ် data အမျိုးအစားလဲ၊ လိုင်စင်အစုကို vendor တစ်ခုထက်ပိုပြီး ယူတဲ့နည်းက ဘာလဲ၊ option ရွေးတာကနေ code ပြင်တဲ့အဆင့် ဘယ်မှာရောက်သလဲ အရင်ဖြေပါ။ ဆက်ပြီး Figure 2-5၊ 2-6 နဲ့ 2-7 ထဲက ဆက်နွှယ်မှု သုံးမျိုးကို row တွေ ညွှန်းပြီး ရှင်းပါ။ Cloud ရွေးမယ့်အကြောင်း ပြောတဲ့အခါ provider က ဘာတာဝန်ယူသလဲနဲ့ နှစ်အလိုက် စရိတ်တွက်ချက်မှုကို ဆက်စပ်ပေးပါ။
+    narration: ဝယ်ယူအမှာစာက ဘယ် data အမျိုးအစားလဲ၊ လိုင်စင်အစုကို vendor တစ်ခုထက်ပိုပြီး ယူတဲ့နည်းက ဘာလဲ၊ option ရွေးတာကနေ code ပြင်တဲ့အဆင့် ဘယ်မှာ ရောက်သွားသလဲ အရင်ဖြေကြည့်ရအောင်။ ဆက်ပြီး Figure 2-5၊ 2-6 နဲ့ 2-7 ထဲက ဆက်နွှယ်မှု သုံးမျိုးကို row တွေ ညွှန်းပြီး ရှင်းကြည့်ပါနော်။ Cloud ရွေးမယ့်အကြောင်း ပြောတဲ့အခါမှာလည်း provider က ဘာတာဝန်ယူသလဲနဲ့ နှစ်အလိုက် စရိတ်တွက်ချက်မှုကို ဆက်စပ်ပြောပေးပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 94–95 · Quick Review and Questions to Consider
         url: urn:isbn:9781312665989
@@ -71,7 +71,7 @@ scenes:
         zoom: 1
   - id: reading-2-2
     chapter: PDF 94–95 · Quick Review and Questions to Consider · ဆက်ဖတ်ရန်
-    narration: ဒီလို ဖြေပြီးရင် အဘိဓာန်လို ဝေါဟာရ သိတာကနေ စနစ်ရွေးချယ်ရာမှာ အသုံးချနိုင်တဲ့ အဆင့်ဆီ ရောက်လာမယ်။
+    narration: ဒီမေးခွန်းတွေကို ကိုယ်တိုင် ဖြေကြည့်ပြီးသွားရင်တော့၊ အဘိဓာန်လို ဝေါဟာရ သိရုံအဆင့်ကနေ တကယ့် စနစ်ရွေးချယ်ရာမှာ လက်တွေ့ အသုံးချနိုင်တဲ့ အဆင့်ဆီ ရောက်လာမှာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 94–95 · Quick Review and Questions to Consider
         url: urn:isbn:9781312665989

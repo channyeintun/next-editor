@@ -32,7 +32,7 @@ runtime:
 scenes:
   - id: reading-1-1
     chapter: PDF 117–118 · Figure 3-4 · BPI and organizational roles
-    narration: လုပ်ငန်းစဉ်က မျှော်လင့်ထားတဲ့ ရလဒ်နဲ့ နီးနေပြီး ပြင်လို့ရမယ့် အဆင့်တွေ ရှိရင် BPI နဲ့ တဖြည်းဖြည်း တိုးတက်စေနိုင်တယ်။ Six Sigma၊ Lean Thinking နဲ့ Total Quality Management တို့ထဲက ဘာသုံးသုံး ရည်မှန်းချက်နဲ့ မျှော်လင့်ချက်ကို ရေးပြီး ပါဝင်သူတွေ သိအောင် လုပ်ရမယ်။ Figure 3-4 မှာ sponsor က ခွင့်ပြုပြီး stakeholder တွေကို ညှိပေးတယ်။
+    narration: လုပ်ငန်းစဉ်က မျှော်လင့်တဲ့ ရလဒ်နဲ့ နီးနေပြီး ပြင်လို့ရမယ့် အဆင့်တွေ ရှိရင် BPI နဲ့ တဖြည်းဖြည်း တိုးတက်စေနိုင်ပါတယ်။ Six Sigma၊ Lean Thinking နဲ့ Total Quality Management ထဲက ဘာပဲသုံးသုံး ရည်မှန်းချက်နဲ့ မျှော်လင့်ချက်ကို ရေးပြီး ပါဝင်သူတွေ သိအောင် လုပ်ရမှာပါ။ Figure 3-4 မှာတော့ sponsor က ခွင့်ပြုပြီး stakeholder တွေကို ညှိပေးတာ တွေ့ရမယ်နော်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 117–118 · Figure 3-4 · BPI and organizational roles
         url: urn:isbn:9781312665989
@@ -45,7 +45,7 @@ scenes:
         zoom: 1
   - id: reading-1-2
     chapter: PDF 117–118 · Figure 3-4 · BPI and organizational roles · ဆက်ဖတ်ရန်
-    narration: Change agent နဲ့ project leader က ပြောင်းလဲမှုကို လုပ်ဆောင်နိုင်အောင် ပံ့ပိုးတယ်။ Champion က အဖွဲ့ထဲမှာ အပြောင်းအလဲကို ထောက်ခံပြပြီး သဘောမတူသေးတဲ့သူတွေနဲ့ ဆွေးနွေးပေးတယ်။
+    narration: အဲဒီအခန်းကဏ္ဍတွေထဲက ဆက်ကြည့်ရင်၊ change agent နဲ့ project leader က ပြောင်းလဲမှုကို လုပ်ဆောင်နိုင်အောင် ပံ့ပိုးပေးပါတယ်။ Champion ကတော့ အဖွဲ့ထဲမှာ အပြောင်းအလဲကို ထောက်ခံပြပြီး သဘောမတူသေးတဲ့သူတွေနဲ့ ဆွေးနွေးပေးတာ ဖြစ်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 117–118 · Figure 3-4 · BPI and organizational roles
         url: urn:isbn:9781312665989
@@ -58,7 +58,7 @@ scenes:
         zoom: 1
   - id: reading-2-1
     chapter: PDF 119–120 · Figure 3-5 · Inventory and define
-    narration: Figure 3-5 ရဲ့ ပထမအဆင့်က ရည်မှန်းချက် သတ်မှတ်ပြီး team ဖွဲ့တာပါ။ Process inventory လုပ်တဲ့အခါ department အလုပ်၊ job description နဲ့ တာဝန်ရှိသူတွေကို ကြည့်ပြီး process နဲ့ sub-process တွေ စာရင်းယူတယ်။ Customer နဲ့ တိုက်ရိုက်ထိတွေ့တာ၊ core competency ကို ပံ့ပိုးတာ၊ ပြင်ရင် အကျိုးများတာနဲ့ တကယ်လုပ်နိုင်မှုကို ချိန်ပြီး တစ်ခုရွေးပါ။
+    narration: အခု Figure 3-5 ကို လိုက်ကြည့်ရအောင်။ ပထမအဆင့်က ရည်မှန်းချက် သတ်မှတ်ပြီး team ဖွဲ့တာပါ။ Process inventory လုပ်တဲ့အခါ department အလုပ်၊ job description နဲ့ တာဝန်ရှိသူတွေကို ကြည့်ပြီး process နဲ့ sub-process တွေ စာရင်းယူပါတယ်။ ပြီးမှ customer နဲ့ တိုက်ရိုက်ထိတွေ့တာ၊ core competency ပံ့ပိုးတာ၊ ပြင်ရင် အကျိုးများတာနဲ့ တကယ်လုပ်နိုင်မှုကို ချိန်ပြီး တစ်ခု ရွေးကြည့်ရမှာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 119–120 · Figure 3-5 · Inventory and define
         url: urn:isbn:9781312665989
@@ -71,7 +71,7 @@ scenes:
         zoom: 1
   - id: reading-2-2
     chapter: PDF 119–120 · Figure 3-5 · Inventory and define · ဆက်ဖတ်ရန်
-    narration: ပြီးရင် department အများက process owner နဲ့ expert ကို မေးပြီး activity၊ decision နဲ့ resource ပါတဲ့ as-is ကို ရေးတယ်။ Stakeholder တွေက လက်ရှိအလုပ်နဲ့ ကိုက်မကိုက် အတည်ပြုရတယ်။
+    narration: အဲဒီလို ရွေးပြီးပြီဆိုရင်တော့ department အများက process owner နဲ့ expert တွေကို မေးပြီး၊ activity၊ decision နဲ့ resource ပါတဲ့ as-is ပုံစံကို ရေးရပါတယ်။ Stakeholder တွေကလည်း လက်ရှိအလုပ်နဲ့ ကိုက်မကိုက် ပြန်အတည်ပြုပေးရတာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 119–120 · Figure 3-5 · Inventory and define
         url: urn:isbn:9781312665989
@@ -84,7 +84,7 @@ scenes:
         zoom: 1
   - id: reading-3-1
     chapter: PDF 121 · Analyze, measure and improve
-    narration: လက်ရှိ process ရဲ့ cycle time နဲ့ အခက်အခဲတွေကို တိုင်းတာပြီး user ပြောတဲ့ အတွေ့အကြုံနဲ့ တိုက်ပါ။ အဲဒီ baseline က ပြင်ပြီးနောက် တိုးတက်သလား သိဖို့ လိုတယ်။ Brainstorm လုပ်ပြီး လမ်းကြောင်းအသစ်၊ policy၊ reporting နဲ့ အမှားကာကွယ်မယ့် control တွေကို prototype ဆွဲပါ။ ပြောင်းလဲမယ့် process ကို manager၊ ဝန်ထမ်းနဲ့ လိုအပ်သလို customer သို့မဟုတ် supplier ကို ရှင်းပြပြီး walkthrough လုပ်ပါ။
+    narration: လက်ရှိ process ရဲ့ cycle time နဲ့ အခက်အခဲတွေကို တိုင်းတာပြီး user အတွေ့အကြုံနဲ့ တိုက်ကြည့်ပါမယ်။ ပြင်ပြီးနောက် တိုးတက်သလား သိဖို့ ဒီ baseline က လိုအပ်တာလေ။ Brainstorm လုပ်ပြီး လမ်းကြောင်းအသစ်၊ policy၊ reporting နဲ့ အမှားကာကွယ်မယ့် control တွေကို prototype ဆွဲရမှာပါ။ ပြောင်းမယ့် process ကို manager၊ ဝန်ထမ်းနဲ့ လိုအပ်သလို customer ဒါမှမဟုတ် supplier ကို ရှင်းပြပြီး walkthrough လုပ်ရပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 121 · Analyze, measure and improve
         url: urn:isbn:9781312665989
@@ -97,7 +97,7 @@ scenes:
         zoom: 1
   - id: reading-3-2
     chapter: PDF 121 · Analyze, measure and improve · ဆက်ဖတ်ရန်
-    narration: အခက်အခဲမျှော်လင့်ရင် နေရာတစ်ခု သို့မဟုတ် customer အုပ်စုတစ်ခုမှာ pilot စမ်းနိုင်တယ်။
+    narration: တကယ်လို့ အခက်အခဲ ရှိနိုင်မယ်လို့ မျှော်လင့်ရင်တော့၊ နေရာတစ်ခု ဒါမှမဟုတ် customer အုပ်စုတစ်ခုမှာ အရင် pilot စမ်းကြည့်နိုင်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 121 · Analyze, measure and improve
         url: urn:isbn:9781312665989
@@ -111,7 +111,7 @@ scenes:
         y: 0.67
   - id: reading-4-1
     chapter: PDF 121 · Continuous improvement and escalation
-    narration: Process အသစ် လည်ပတ်ပြီးမှ performance data ကို ကြားကာလအလိုက် စုတယ်။ အလုပ်ပြီးသွားပြီလို့ ရပ်မထားဘဲ တိုင်းတာပြင်ဆင်မှုကို ဆက်လုပ်တာကို BPM နဲ့ ဆက်စပ်ထားတယ်။ Figure 3-5 ထဲမှာ process ကို အဓိပ္ပါယ်ဖော်စဉ် ကတည်းက အခြေခံ ပျက်နေတာ တွေ့ရင် BPR ဘက် ပြောင်းနိုင်တယ်။ နည်းနည်းစီ ပြင်ကြည့်ပြီးမှ အဓိကပြဿနာ ဆက်ရှိနေရင်လည်း reengineering ပြန်စဉ်းစားရမယ်။ ဒီအမှတ်နှစ်ခုက ပြုပြင်မယ့်နည်းကို အချိန်မီ ပြောင်းဖို့ သုံးရတာပါ။
+    narration: Process အသစ် လည်ပတ်ပြီးမှ performance data ကို ကြားကာလအလိုက် စုရပါတယ်။ ပြီးသွားပြီလို့ ရပ်မထားဘဲ ဆက်တိုင်းတာ ပြင်ဆင်နေတာကို BPM နဲ့ ချိတ်ဆက်ထားတာပါ။ Figure 3-5 မှာ process ကို အဓိပ္ပာယ်ဖော်ကတည်းက အခြေခံ ပျက်နေတာ တွေ့ရင် BPR ဘက် ပြောင်းနိုင်ပါတယ်။ နည်းနည်းစီ ပြင်ကြည့်ပြီးမှ အဓိကပြဿနာ ကျန်နေရင်လည်း reengineering ပြန်စဉ်းစားရမယ်နော်။ ဒီအမှတ်နှစ်ခုက နည်းလမ်းကို အချိန်မီ ပြောင်းဖို့ သုံးရတာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 121 · Continuous improvement and escalation
         url: urn:isbn:9781312665989

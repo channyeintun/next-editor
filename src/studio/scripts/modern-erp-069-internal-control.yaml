@@ -32,7 +32,7 @@ runtime:
 scenes:
   - id: reading-1-1
     chapter: PDF 439–440 · Financial reporting and objectives
-    narration: ERP မှာ transaction တစ်ခု ရေးလိုက်ရင် journal entry တွေက general ledger ဆီ ရောက်တယ်။ အဲဒီ ledger ကနေ ရင်းနှီးမြှုပ်နှံသူနဲ့ တခြားသက်ဆိုင်သူတွေ ဖတ်မယ့် ဘဏ္ဍာရေးရှင်းတမ်း ထုတ်တာပါ။ Internal control ဆိုတာ ဒီလိုလုပ်ငန်းမှာ ရည်မှန်းချက်တွေ ပြည့်မီဖို့ အဖွဲ့အစည်းက ချထားတဲ့ မူဝါဒနဲ့ လုပ်ထုံးလုပ်နည်းတွေပါ။ ရှာရမယ့် ရလဒ် သုံးမျိုးရှိတယ်။
+    narration: ERP ထဲမှာ transaction တစ်ခု ရေးသွင်းလိုက်ရင် journal entry တွေက general ledger ဆီ ရောက်သွားပါတယ်။ အဲဒီ ledger ကနေမှ ရင်းနှီးမြှုပ်နှံသူနဲ့ တခြားသက်ဆိုင်သူတွေ ဖတ်မယ့် ဘဏ္ဍာရေးရှင်းတမ်း ထုတ်ပေးတာပါ။ ဒီလိုလုပ်ငန်း ရည်မှန်းချက်တွေ ပြည့်မီဖို့ အဖွဲ့အစည်းက ချထားတဲ့ မူဝါဒနဲ့ လုပ်ထုံးလုပ်နည်းတွေကို internal control လို့ ခေါ်တာပေါ့။ အခု ရှာကြည့်ရမယ့် ရလဒ် သုံးမျိုး ရှိနေပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 439–440 · Financial reporting and objectives
         url: urn:isbn:9781312665989
@@ -45,7 +45,7 @@ scenes:
         zoom: 1
   - id: reading-1-2
     chapter: PDF 439–440 · Financial reporting and objectives · ဆက်ဖတ်ရန်
-    narration: လုပ်ငန်းက ထိရောက်ရမယ်၊ ဘဏ္ဍာရေးအစီရင်ခံစာ ယုံကြည်လို့ရရမယ်၊ သက်ဆိုင်ရာ စည်းမျဉ်းတွေကို လိုက်နာရမယ်။
+    narration: အဲဒီ သုံးမျိုးက ဘာတွေလဲဆိုတော့ လုပ်ငန်းလည်ပတ်မှု ထိရောက်ရမယ်၊ ဘဏ္ဍာရေးအစီရင်ခံစာတွေ ယုံကြည်စိတ်ချလို့ ရရမယ်၊ ပြီးတော့ သက်ဆိုင်ရာ စည်းမျဉ်းတွေကိုလည်း လိုက်နာရမယ်ဆိုတဲ့ အချက်တွေပါပဲ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 439–440 · Financial reporting and objectives
         url: urn:isbn:9781312665989
@@ -58,7 +58,7 @@ scenes:
         zoom: 1
   - id: reading-2-1
     chapter: PDF 441 · Manual controls and reasonable assurance
-    narration: စာအုပ်ထဲက ဘဏ်စာရင်း ဥပမာကို ကြည့်ပါ။ ချက်လက်မှတ်ထိုးတဲ့သူနဲ့ ဘဏ်စာရင်းညှိတဲ့သူကို ခွဲထားတယ်။ အဲဒါက လူကိုယ်တိုင် ကျင့်သုံးတဲ့ manual control ပါ။ IT control ကတော့ စနစ်က ရည်ရွယ်ထားတဲ့အတိုင်း အလုပ်လုပ်ပြီး data ကို ယုံကြည်လို့ရအောင် ထိန်းပေးတဲ့ လုပ်ထုံးလုပ်နည်းပါ။ Control ကို ဒီဇိုင်းဆွဲထားတာနဲ့ လက်တွေ့ အလုပ်လုပ်တာကို သီးခြားစစ်ရပါတယ်။
+    narration: နောက်တစ်မျက်နှာက ဘဏ်စာရင်း ဥပမာလေးကို ကြည့်ရအောင်။ ချက်လက်မှတ်ထိုးတဲ့သူနဲ့ ဘဏ်စာရင်းညှိတဲ့သူကို ခွဲထားတာ တွေ့ရမှာပါ။ အဲဒါက လူကိုယ်တိုင် ကျင့်သုံးတဲ့ manual control ပေါ့။ IT control ကတော့ စနစ်က ရည်ရွယ်ထားတဲ့အတိုင်း အလုပ်လုပ်ပြီး data ယုံကြည်လို့ရအောင် ထိန်းပေးတဲ့ လုပ်ထုံးလုပ်နည်းပါ။ Control ကို ဒီဇိုင်းဆွဲထားတာနဲ့ လက်တွေ့ အလုပ်လုပ်တာကို သီးခြားစစ်ရပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 441 · Manual controls and reasonable assurance
         url: urn:isbn:9781312665989
@@ -71,7 +71,7 @@ scenes:
         zoom: 1
   - id: reading-2-2
     chapter: PDF 441 · Manual controls and reasonable assurance · ဆက်ဖတ်ရန်
-    narration: Reasonable assurance ဆိုတာ အရေးပါတဲ့ အန္တရာယ်တွေကို အထောက်အထားနဲ့ အကဲဖြတ်လို့ရတဲ့ အဆင့်ပါ။ မမြင်နိုင်တဲ့ အန္တရာယ်အပါအဝင် အားလုံး ပျောက်သွားမယ်လို့ အာမခံလို့ မရပါဘူး။
+    narration: ဒီနေရာမှာ reasonable assurance ဆိုတဲ့ သဘောလေးကိုလည်း မှတ်ထားရမယ်နော်။ အဲဒါက အရေးပါတဲ့ အန္တရာယ်တွေကို အထောက်အထားနဲ့ အကဲဖြတ်လို့ရတဲ့ အဆင့်ကို ပြောတာပါ။ မမြင်နိုင်တဲ့ အန္တရာယ်အပါအဝင် အရာအားလုံး လုံးဝပျောက်သွားမယ်လို့တော့ အာမခံလို့ မရပါဘူး။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 441 · Manual controls and reasonable assurance
         url: urn:isbn:9781312665989
@@ -85,7 +85,7 @@ scenes:
         y: 0.67
   - id: reading-3-1
     chapter: PDF 442–443 · Financial reporting controls and audit
-    narration: စာအုပ်က အမေရိကန် SOX Section လေးရာ့လေး ကို financial reporting control နဲ့ audit တို့ ချိတ်ပြဖို့ သုံးထားပါတယ်။ ထုတ်ဝေချိန်က ရှင်းပြပုံအရ စီမံခန့်ခွဲသူတွေက ဘဏ္ဍာရေးရှင်းတမ်း ထုတ်ဖို့ သုံးတဲ့ control တွေကို ချမှတ်၊ မှတ်တမ်းတင်၊ စမ်းသပ်ပြီး ဆက်ထိန်းရပါတယ်။
+    narration: အခု financial reporting control နဲ့ audit ဘယ်လို ချိတ်ဆက်နေလဲ ဆက်ကြည့်ရအောင်။ ဒီစာမျက်နှာမှာ အမေရိကန် SOX Section 404 ကို ဥပမာယူပြီး ရှင်းပြထားပါတယ်။ စာအုပ် ထုတ်ဝေချိန်က ရှင်းပြပုံအရဆိုရင် စီမံခန့်ခွဲသူတွေဟာ ဘဏ္ဍာရေးရှင်းတမ်း ထုတ်ဖို့ သုံးတဲ့ control တွေကို ချမှတ်၊ မှတ်တမ်းတင်၊ စမ်းသပ်ပြီး ဆက်ထိန်းသိမ်းသွားရတာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 442–443 · Financial reporting controls and audit
         url: urn:isbn:9781312665989
@@ -98,7 +98,7 @@ scenes:
         zoom: 1
   - id: reading-3-2
     chapter: PDF 442–443 · Financial reporting controls and audit · ဆက်ဖတ်ရန်
-    narration: PCAOB စံကို ကိုးကားထားတဲ့ အပိုဒ်မှာ auditor ရဲ့ အလုပ်က ဘဏ္ဍာရေးရှင်းတမ်းအပေါ် အရေးပါတဲ့ အားနည်းချက် ရှိမရှိ လုံလောက်တဲ့ အထောက်အထား ရှာပြီး control အလုပ်လုပ်မှုအပေါ် သဘောထားပေးတာလို့ ရှင်းထားတယ်။ ERP က transaction တွေကို လက်ခံပြီး ရှင်းတမ်းထံ ပို့ပေးလို့ သူ့ရဲ့ IT control တွေကိုပါ ဒီစစ်ဆေးမှုမှာ ထည့်ကြည့်ပါတယ်။
+    narration: နောက်တစ်မျက်နှာမှာတော့ PCAOB စံကို ကိုးကားထားတဲ့ အပိုဒ်ကို တွေ့ရမှာပါ။ Auditor ရဲ့ အလုပ်က ဘဏ္ဍာရေးရှင်းတမ်းအပေါ် အရေးပါတဲ့ အားနည်းချက် ရှိမရှိ လုံလောက်တဲ့ အထောက်အထား ရှာပြီး၊ control တွေ တကယ် အလုပ်လုပ်မလုပ် သဘောထားပေးရတာလေ။ ERP က transaction တွေကို လက်ခံပြီး ဘဏ္ဍာရေးရှင်းတမ်းဆီ ပို့ပေးနေတာမို့ သူ့ရဲ့ IT control တွေကိုပါ ဒီစစ်ဆေးမှုထဲ ထည့်ကြည့်ရပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 442–443 · Financial reporting controls and audit
         url: urn:isbn:9781312665989
@@ -111,7 +111,7 @@ scenes:
         zoom: 1
   - id: reading-4-1
     chapter: PDF 444–446 · Controls across the three tiers
-    narration: Presentation tier မှာ ဘယ်သူ ဘာထည့်ခွင့်ရှိလဲ၊ ရက်စွဲ မှန်သလား၊ ဖြည့်ဖို့လိုတဲ့ field ကျန်သေးလား စစ်ပါတယ်။ Application tier မှာ အစောပိုင်းက ဝင်ထားတဲ့ data ကို နောက်အဆင့်တွေ ဆက်ယူပြီး posting လုပ်တယ်။ ဒါကြောင့် configuration မှားရင် အမှား တစ်ဆင့်ပြီးတစ်ဆင့် လိုက်သွားနိုင်ပါတယ်။
+    narration: အခု ERP အလွှာသုံးလွှာက control တွေကို လိုက်ကြည့်ရအောင်။ Presentation tier မှာ ဘယ်သူ ဘာထည့်ခွင့်ရှိလဲ၊ ရက်စွဲ မှန်သလား၊ ဖြည့်ဖို့လိုတဲ့ field ကျန်သေးလား စစ်ပေးပါတယ်။ Application tier မှာတော့ အစောပိုင်း ဝင်ထားတဲ့ data ကို နောက်အဆင့်တွေက ဆက်ယူပြီး posting လုပ်တာပါ။ ဒါကြောင့် configuration မှားရင် အမှားက တစ်ဆင့်ပြီးတစ်ဆင့် လိုက်သွားနိုင်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 444–446 · Controls across the three tiers
         url: urn:isbn:9781312665989
@@ -124,7 +124,7 @@ scenes:
         zoom: 1
   - id: reading-4-2
     chapter: PDF 444–446 · Controls across the three tiers · ဆက်ဖတ်ရန်
-    narration: Database tier မှာတော့ ဝန်ထမ်း၊ customer နဲ့ ဘဏ္ဍာရေးအချက်အလက်တွေ အတူတူရှိနေလို့ လုပ်ပိုင်ခွင့်ကို ထိန်းပြီး ဘယ်သူ ဘယ်အချိန်မှာ ပြင်ခဲ့လဲဆိုတာ audit trail ကနေ ပြန်ကြည့်နိုင်ဖို့ လိုပါတယ်။ စာအုပ်ထဲက three-way match လို control တချို့က သက်ဆိုင်ရာ configuration ထည့်ပေးမှ အသက်ဝင်ပါတယ်။
+    narration: နောက်ဆုံးအလွှာဖြစ်တဲ့ database tier ဘက်ကို ဆက်ကြည့်ရင်တော့ ဝန်ထမ်း၊ customer နဲ့ ဘဏ္ဍာရေးအချက်အလက်တွေ အတူတူ ရှိနေတာပါ။ ဒါကြောင့် လုပ်ပိုင်ခွင့်ကို သေချာထိန်းထားဖို့နဲ့ ဘယ်သူ ဘယ်အချိန်မှာ ပြင်ခဲ့လဲဆိုတာ audit trail ကနေ ပြန်ကြည့်နိုင်ဖို့ လိုပါတယ်။ ပြီးတော့ three-way match လို control တချို့ဟာ သက်ဆိုင်ရာ configuration ထည့်ပေးမှ တကယ် အသက်ဝင်လာတာပါနော်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 444–446 · Controls across the three tiers
         url: urn:isbn:9781312665989

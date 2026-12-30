@@ -32,7 +32,7 @@ runtime:
 scenes:
   - id: reading-1-1
     chapter: PDF 87–88 · Cloud delivery, SaaS and SLAs
-    narration: Web-based ERP မှာ browser ကနေ data center မှာ ရှိတဲ့ application ကို သုံးတယ်။ Cloud delivery မှာ ERP vendor သို့မဟုတ် provider က system နဲ့ data ကို စီမံပြီး customer က လိုသလို ရယူသုံးတယ်။ SaaS ပုံစံနဲ့ သုံးရင် software၊ infrastructure နဲ့ maintenance အတွက် အချိန်ပိုင်းအလိုက် ပေးချေရတယ်။
+    narration: အခု cloud နဲ့ ERP သုံးပုံကို ကြည့်ကြည့်ရအောင်။ Web-based ERP မှာ browser ကနေ data center ထဲ ရှိတဲ့ application ကို ဝင်သုံးပါတယ်။ Cloud delivery မှာတော့ ERP vendor ဒါမှမဟုတ် provider က system နဲ့ data ကို စီမံပေးပြီး၊ customer က လိုသလို ယူသုံးတာပေါ့။ SaaS ပုံစံနဲ့ သုံးမယ်ဆိုရင် software၊ infrastructure နဲ့ maintenance အတွက် အချိန်ပိုင်းအလိုက် ပေးချေသွားရမှာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 87–88 · Cloud delivery, SaaS and SLAs
         url: urn:isbn:9781312665989
@@ -45,7 +45,7 @@ scenes:
         zoom: 1
   - id: reading-1-2
     chapter: PDF 87–88 · Cloud delivery, SaaS and SLAs · ဆက်ဖတ်ရန်
-    narration: စာအုပ်က SLA ထဲမှာ ဝန်ဆောင်မှု ဘာပေးရမလဲ၊ uptime ကို ဘယ်သူ ဘယ်လိုတိုင်းမလဲ၊ မမီရင် ဘာဖြစ်မလဲ တိတိကျကျ ပါရမယ်လို့ ရှင်းထားတယ်။ ကိုယ်ပိုင် server မစီမံရတဲ့ အကျိုးကို သုံးသူအတွက် တကယ်ရမယ့် ဝန်ဆောင်မှုနဲ့ တွဲဖတ်ပါ။
+    narration: အဲဒီလို provider ကို အားကိုးရတဲ့အတွက် SLA က အရေးကြီးလာပါတယ်။ SLA ထဲမှာ ဝန်ဆောင်မှု ဘာပေးရမလဲ၊ uptime ကို ဘယ်သူ ဘယ်လို တိုင်းမလဲ၊ မမီရင် ဘာဖြစ်မလဲဆိုတာ တိတိကျကျ ပါရမယ်လို့ ရှင်းပြထားတာပါ။ ကိုယ်ပိုင် server မစီမံရတဲ့ အကျိုးကို သုံးသူအတွက် တကယ်ရမယ့် ဝန်ဆောင်မှုနဲ့ တွဲပြီး ဖတ်ကြည့်ပါနော်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 87–88 · Cloud delivery, SaaS and SLAs
         url: urn:isbn:9781312665989
@@ -58,7 +58,7 @@ scenes:
         zoom: 1
   - id: reading-2-1
     chapter: PDF 89 · Figure 2-11 · Cloud versus on-premise
-    narration: Figure 2-11 မှာ အချိန်တိုအတွင်း စတင်ချင်တာ၊ ငွေပေးချေမှု ခန့်မှန်းနိုင်ဖို့ လိုတာနဲ့ user တိုးလာတဲ့အခါ ချဲ့ရလွယ်တာကို cloud ဘက်မှာ ကြည့်ပါ။ ရှိပြီးသား infrastructure၊ အတွင်း IT အဖွဲ့၊ စိတ်ကြိုက်ပြင်ဆင်စရာ များတာနဲ့ data ကို ကိုယ်တိုင် ထိန်းချုပ်ချင်တာက on-premise ဘက်မှာ အလေးပေးရမယ့် အချက်တွေပါ။ နေရာများစွာမှာ သုံးမယ်ဆိုရင် မည်သည့်ပုံစံဖြစ်ဖြစ် ကွန်ရက်နဲ့ ပံ့ပိုးရေးကို စဉ်းစားရမယ်။
+    narration: Figure 2-11 မှာ အချိန်တိုအတွင်း စတင်ချင်တာ၊ ငွေပေးချေမှု ခန့်မှန်းနိုင်ဖို့ လိုတာနဲ့ user တိုးရင် ချဲ့ရလွယ်တာကို cloud ဘက်မှာ ကြည့်ကြည့်ရအောင်။ ရှိပြီးသား infrastructure၊ အတွင်း IT အဖွဲ့၊ စိတ်ကြိုက်ပြင်ဆင်စရာ များတာနဲ့ data ကို ကိုယ်တိုင် ထိန်းချုပ်ချင်တာက on-premise ဘက်မှာ အလေးပေးရမယ့် အချက်တွေပါ။ နေရာများစွာမှာ သုံးမယ်ဆိုရင် ဘယ်ပုံစံဖြစ်ဖြစ် ကွန်ရက်နဲ့ ပံ့ပိုးရေးကို ထည့်စဉ်းစားရပါမယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 89 · Figure 2-11 · Cloud versus on-premise
         url: urn:isbn:9781312665989
@@ -71,7 +71,7 @@ scenes:
         zoom: 1
   - id: reading-2-2
     chapter: PDF 89 · Figure 2-11 · Cloud versus on-premise · ဆက်ဖတ်ရန်
-    narration: စာအုပ်က သုံးစရိတ်ကို နှစ်အတော်ကြာ ခန့်မှန်းပြီးမှ နှစ်မျိုး ယှဉ်ဖို့ အလေးပေးထားတယ်။
+    narration: နောက်ပြီး ကုန်ကျစရိတ်ကို နှစ်အတော်ကြာအထိ ကြိုခန့်မှန်းတွက်ချက်ပြီးမှ ဒီနှစ်မျိုးကို ယှဉ်ကြည့်ဖို့ ဒီစာမျက်နှာမှာ အလေးပေး ထောက်ပြထားပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 89 · Figure 2-11 · Cloud versus on-premise
         url: urn:isbn:9781312665989
@@ -85,7 +85,7 @@ scenes:
         y: 0.67
   - id: reading-3-1
     chapter: PDF 90–91 · Mobile tasks and safeguards
-    narration: Time နဲ့ expense တင်တာ၊ sales contact ကြည့်တာ၊ order ထည့်တာတို့က ဖုန်းနဲ့ သွားရင်းလာရင်း လုပ်ဖို့ သင့်တော်တဲ့ နမူနာတွေပါ။ Mobile သုံးလိုက်ရင် ဝန်ထမ်း၊ vendor နဲ့ customer ထဲက ဘယ်သူ့အလုပ် မြန်လာမလဲ၊ ဘယ်လောက် data ထည့်ရမလဲ အရင်ကြည့်ပါ။ Customer self-service ကို ချဲ့တဲ့အခါ တခြား ERP process တွေနဲ့ ဆက်နေဖို့ လိုတယ်။
+    narration: အခု mobile ERP ဘက်ကို ဆက်ကြည့်ရအောင်။ Time နဲ့ expense တင်တာ၊ sales contact ကြည့်တာ၊ order ထည့်တာတွေက ဖုန်းနဲ့ သွားရင်းလာရင်း လုပ်ဖို့ သင့်တော်တဲ့ နမူနာတွေပါ။ Mobile သုံးလိုက်ရင် ဝန်ထမ်း၊ vendor နဲ့ customer ထဲက ဘယ်သူ့အလုပ် ပိုမြန်လာမလဲ၊ data ဘယ်လောက် ထည့်ရမလဲ အရင် စဉ်းစားကြည့်ပါနော်။ Customer self-service ကို ချဲ့တဲ့အခါမှာလည်း တခြား ERP process တွေနဲ့ ချိတ်ဆက်နေဖို့ လိုပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 90–91 · Mobile tasks and safeguards
         url: urn:isbn:9781312665989
@@ -98,7 +98,7 @@ scenes:
         zoom: 1
   - id: reading-3-2
     chapter: PDF 90–91 · Mobile tasks and safeguards · ဆက်ဖတ်ရန်
-    narration: ဖုန်းပျောက်သွားရင် data တွေ မျက်စိအောက်ရောက်နိုင်တာ၊ ပို့နေတဲ့ data အတွက် ကာကွယ်မှုလိုတာ၊ ဖုန်း software အပ်ဒိတ်ရှိဖို့ လိုတာတို့ကို စာအုပ်က အတူတူ ထောက်ပြထားတယ်။
+    narration: တစ်ဖက်မှာတော့ လုံခြုံရေးကိုပါ သတိထားရပါမယ်။ ဖုန်းပျောက်သွားရင် data တွေ ပေါက်ကြားနိုင်တာ၊ ပို့နေတဲ့ data အတွက် ကာကွယ်မှု လိုတာ၊ ဖုန်း software အပ်ဒိတ်ရှိနေဖို့ လိုတာတွေကို ဒီစာမျက်နှာမှာ တွဲပြီး ထောက်ပြထားပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 90–91 · Mobile tasks and safeguards
         url: urn:isbn:9781312665989

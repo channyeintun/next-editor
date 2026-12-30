@@ -32,7 +32,7 @@ runtime:
 scenes:
   - id: reading-1-1
     chapter: PDF 228 · Data migration and scope
-    narration: Legacy စနစ်တွေထဲက ဘယ်စနစ်တွေကို ရပ်မလဲဆိုတာ စောစောသတ်မှတ်မှ migration အစီအစဉ် ဆွဲလို့ရတယ်။ Master data လွဲသွားရင် နောက်ပိုင်း အဲဒါကို သုံးတဲ့ transaction အများကြီး လိုက်ထိမယ်။ ဒါကြောင့် source data ကို ကူးမတင်ခင် အရည်အသွေး စစ်ပါ။ လွှဲမယ့် data မှာ နှစ်အရေအတွက် ဘယ်လောက်ပါမလဲ၊ detail သို့ summary ဘယ်အဆင့်နဲ့ သွားမလဲ ဆုံးဖြတ်ရတယ်။ ယခင်က digital မဖြစ်သေးတဲ့အလုပ်ကနေ data စုဖို့လည်း လိုနိုင်ပါတယ်။
+    narration: Data migration အစီအစဉ် ဆွဲဖို့ဆိုရင် legacy စနစ်တွေထဲက ဘယ်စနစ်တွေ ရပ်မလဲ စောစောသတ်မှတ်ထားရပါမယ်။ Master data လွဲသွားရင် အဲဒါကို သုံးမယ့် transaction အများကြီး လိုက်ထိနိုင်လို့၊ source data ကို ကူးမတင်ခင် အရည်အသွေး အရင်စစ်ရပါတယ်။ လွှဲမယ့် data မှာ ဘယ်နှနှစ်စာ ထည့်မလဲ၊ detail ဒါမှမဟုတ် summary ဘယ်အဆင့် သွားမလဲ ဆုံးဖြတ်ပြီး၊ အရင်က digital မဖြစ်သေးတဲ့ အလုပ်တွေကနေလည်း data စုဖို့ လိုနိုင်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 228 · Data migration and scope
         url: urn:isbn:9781312665989
@@ -45,7 +45,7 @@ scenes:
         zoom: 1
   - id: reading-2-1
     chapter: PDF 228 · Extract and collect
-    narration: ETL ကို extract၊ transform၊ load ဆိုပြီး လိုက်ကြည့်ပါ။ Extract မှာ စနစ်ဟောင်းနဲ့ database အထဲ ရှိပြီးသားအချက်အလက်ကို vendor utility ဒါမှမဟုတ် third-party utility နဲ့ ထုတ်ယူတယ်။ Data collection မှာတော့ digital format နဲ့ မရှိသေးတဲ့ အချက်အလက်ကို စုစည်းပါတယ်။ လိုတဲ့ကွက်လပ်တွေကို spreadsheet ထဲ ဖြည့်ပြီး ERP ထည့်ဖို့ ပြင်ဆင်ရနိုင်တယ်။
+    narration: အခု ETL ဖြစ်တဲ့ extract၊ transform၊ load အဆင့်တွေကို လိုက်ကြည့်ရအောင်။ ပထမဆုံး extract မှာ စနစ်ဟောင်းနဲ့ database ထဲ ရှိပြီးသား အချက်အလက်တွေကို vendor utility ဒါမှမဟုတ် third-party utility နဲ့ ထုတ်ယူပါတယ်။ Data collection မှာတော့ digital format နဲ့ မရှိသေးတဲ့ အချက်အလက်တွေကို စုစည်းရတာပါ။ လိုနေတဲ့ ကွက်လပ်တွေကို spreadsheet ထဲ ဖြည့်ပြီး ERP ထဲ ထည့်ဖို့ ပြင်ဆင်ရနိုင်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 228 · Extract and collect
         url: urn:isbn:9781312665989
@@ -59,7 +59,7 @@ scenes:
         y: 0.43
   - id: reading-2-2
     chapter: PDF 228 · Extract and collect · ဆက်ဖတ်ရန်
-    narration: ဘယ်အချက်က စနစ်ဟောင်းက ထုတ်ယူတာ၊ ဘယ်အချက်က အသစ်စုတာလဲ ခွဲထားမှ source ကို ပြန်ရှာပြီး စစ်ဆေးလို့ရမယ်။
+    narration: ဒီနေရာမှာ ဘယ်အချက်က စနစ်ဟောင်းက ထုတ်ယူထားတာ၊ ဘယ်အချက်က အသစ်စုထားတာလဲဆိုတာ သေချာခွဲထားဖို့ လိုပါတယ်။ အဲဒီလို ခွဲထားမှ source ကို ပြန်ရှာပြီး စစ်ဆေးလို့ ရမှာလေ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 228 · Extract and collect
         url: urn:isbn:9781312665989
@@ -73,7 +73,7 @@ scenes:
         y: 0.43
   - id: reading-3-1
     chapter: PDF 228 · Cleanse, harmonize and load
-    narration: Data cleansing ဒါမှမဟုတ် scrubbing မှာ code လွဲတာ၊ အဟောင်းဖြစ်သွားတာ၊ ထပ်နေတဲ့ record နဲ့ စာလုံးပေါင်းမှားတာတွေ ပြင်ပြီး စနစ်အသစ် လိုတဲ့ပုံစံ ပြောင်းပါတယ်။ Harmonization က ဌာနနဲ့ source မတူတာတွေကို ကုမ္ပဏီတစ်ခုလုံး တူညီတဲ့ စံသို့ ပြောင်းတာပါ။ စာအုပ်မှာ material number နဲ့ customer number ကို စံတူဖြစ်အောင် ညှိတာ ပြထားတယ်။ ပြီးရင် data loading လုပ်ပြီး စနစ်ထဲ တင်ပါတယ်။
+    narration: Data ထုတ်ပြီးရင်တော့ cleansing နဲ့ harmonization အဆင့် ရောက်ပါပြီ။ Data cleansing ဒါမှမဟုတ် scrubbing မှာ code လွဲတာ၊ အဟောင်းဖြစ်သွားတာ၊ ထပ်နေတဲ့ record နဲ့ စာလုံးပေါင်းမှားတာတွေကို ပြင်ပြီး စနစ်အသစ် လိုတဲ့ပုံစံ ပြောင်းပါတယ်။ Harmonization ကတော့ မတူတဲ့ ဌာနနဲ့ source တွေကို ကုမ္ပဏီတစ်ခုလုံး တူညီတဲ့ စံဖြစ်အောင် ညှိတာပါ။ ဥပမာ material number နဲ့ customer number ကို စံတူညှိပြီးမှ data loading နဲ့ စနစ်ထဲ တင်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 228 · Cleanse, harmonize and load
         url: urn:isbn:9781312665989
@@ -87,7 +87,7 @@ scenes:
         y: 0.74
   - id: reading-3-2
     chapter: PDF 228 · Cleanse, harmonize and load · ဆက်ဖတ်ရန်
-    narration: တင်မတိုင်ခင်ရော တင်ပြီးနောက်ရော အကြိမ်ကြိမ် စမ်းသပ်ဖို့ လိုပါတယ်။
+    narration: ဒါပေမဲ့ တစ်ခါတည်း တင်ပြီး ပြီးသွားတာတော့ မဟုတ်ပါဘူး။ Data မတင်ခင်ရော၊ တင်ပြီးနောက်မှာပါ အကြိမ်ကြိမ် စမ်းသပ်စစ်ဆေးဖို့ လိုပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 228 · Cleanse, harmonize and load
         url: urn:isbn:9781312665989
@@ -101,7 +101,7 @@ scenes:
         y: 0.74
   - id: reading-4-1
     chapter: PDF 228–229 · Breadth and depth of migration
-    narration: Master data မှာ ဘယ်သူနဲ့ ဘယ်ပစ္စည်းကို ဆက်သယ်မလဲဆိုတဲ့ breadth ကို ကြည့်ပါ။ စာအုပ်က နောက်ဆုံးငါးနှစ်အတွင်း ဝယ်ခဲ့တဲ့ supplier တွေ ဒါမှမဟုတ် active employee တွေကိုပဲ ကူးတဲ့ နည်းကို ပြထားပါတယ်။ Transaction data မှာ ဘယ်လောက်နောက်ကြောင်းအထိ ယူမလဲဆိုတဲ့ depth ကို ကြည့်တယ်။
+    narration: အခု migration ရဲ့ breadth နဲ့ depth ကို ဆက်ကြည့်ရအောင်။ Master data မှာဆိုရင် ဘယ်သူနဲ့ ဘယ်ပစ္စည်းတွေကို ဆက်သယ်မလဲဆိုတဲ့ breadth ကို ကြည့်ရပါတယ်။ ဥပမာ နောက်ဆုံးငါးနှစ်အတွင်း ဝယ်ခဲ့တဲ့ supplier တွေ၊ ဒါမှမဟုတ် active employee တွေကိုပဲ ကူးယူတာမျိုးပေါ့။ Transaction data မှာတော့ ဘယ်လောက် နောက်ကြောင်းအထိ ယူမလဲဆိုတဲ့ depth ကို ကြည့်ရပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 228–229 · Breadth and depth of migration
         url: urn:isbn:9781312665989
@@ -115,7 +115,7 @@ scenes:
         y: 0.96
   - id: reading-4-2
     chapter: PDF 228–229 · Breadth and depth of migration · ဆက်ဖတ်ရန်
-    narration: Open purchase order တွေလို လုပ်နေဆဲ transaction ပဲ တင်ရင် စရိတ်နဲ့အချိန် လျော့နိုင်ပေမဲ့ ERP ထဲကနေ အတိတ် report ထုတ်လို့ရတဲ့ အကန့်အသတ် ရှိသွားမယ်။ Data အဟောင်းကို data warehouse ထဲ သီးခြားသိမ်းပြီး analysis လုပ်နိုင်မလား စဉ်းစားလို့ရတယ်။
+    narration: ဥပမာ open purchase order တွေလို လုပ်နေဆဲ transaction တွေပဲ တင်မယ်ဆိုရင် စရိတ်နဲ့ အချိန် သက်သာနိုင်ပါတယ်။ ဒါပေမဲ့ ERP ထဲကနေ အတိတ် report ထုတ်ဖို့တော့ အကန့်အသတ် ရှိသွားမှာပေါ့။ အဲဒီအတွက် data အဟောင်းတွေကို data warehouse ထဲ သီးခြားသိမ်းပြီး analysis လုပ်နိုင်မလား စဉ်းစားကြည့်လို့ ရပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 228–229 · Breadth and depth of migration
         url: urn:isbn:9781312665989
@@ -129,7 +129,7 @@ scenes:
         y: 0.96
   - id: reading-5-1
     chapter: PDF 230 · Data owners and migration team
-    narration: Data owner က ဘယ်သူ ဒီ data ကို အသုံးပြုခွင့်ရမလဲ အတည်ပြုပြီး မှန်ကန်မှု၊ integrity နဲ့ အချိန်မီမှုကို တာဝန်ယူတယ်။ Owner ကို စောစောရှာထားမှ အချက်အလက် ဘယ်နေရာမှာရှိလဲနဲ့ ဘာသန့်ရှင်းရမလဲ သိနိုင်မယ်။ Migration team မှာ project manager၊ stakeholder၊ business analyst၊ programmer နဲ့ data owner ပါနိုင်ပါတယ်။ Data owner က source နဲ့ cleansing လိုတဲ့နေရာကို ပြတယ်။
+    narration: နောက်ဆုံးအနေနဲ့ data owner နဲ့ migration team အကြောင်း ကြည့်ရအောင်။ Data owner က ဒီ data ကို ဘယ်သူ သုံးခွင့်ရမလဲ အတည်ပြုပြီး မှန်ကန်မှု၊ integrity နဲ့ အချိန်မီမှုကို တာဝန်ယူပါတယ်။ Owner ကို စောစောရှာထားမှ data ဘယ်မှာရှိလဲ၊ ဘာသန့်ရှင်းရမလဲ သိနိုင်မှာပါ။ Migration team မှာ project manager၊ stakeholder၊ business analyst၊ programmer နဲ့ data owner ပါနိုင်ပြီး၊ data owner က source နဲ့ cleansing လိုတဲ့နေရာကို ပြပေးပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 230 · Data owners and migration team
         url: urn:isbn:9781312665989
@@ -142,7 +142,7 @@ scenes:
         zoom: 1
   - id: reading-5-2
     chapter: PDF 230 · Data owners and migration team · ဆက်ဖတ်ရန်
-    narration: Business analyst က field အဓိပ္ပာယ်ကို မှန်အောင် သတ်မှတ်ပြီး stakeholder က migration အဆင့်တစ်ခုချင်း ပြီးစီးမှုကို အတည်ပြုတယ်။
+    narration: တစ်ဖက်မှာတော့ business analyst က field တစ်ခုချင်းရဲ့ အဓိပ္ပာယ်ကို မှန်အောင် သတ်မှတ်ပေးပြီး၊ stakeholder က migration အဆင့်တစ်ခုချင်း ပြီးစီးမှုကို အတည်ပြုပေးရပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 230 · Data owners and migration team
         url: urn:isbn:9781312665989

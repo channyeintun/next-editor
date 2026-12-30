@@ -32,7 +32,7 @@ runtime:
 scenes:
   - id: reading-1-1
     chapter: PDF 407 · Legacy HR and HCM
-    narration: အရင်က HR application တစ်ခုက ဝန်ထမ်းအချက်အလက်ကို ထိန်းတယ်။ တစ်ခုက လူခေါ်တယ်။ နောက်တစ်ခုက လစာတွက်ပါတယ်။ နာမည်နဲ့ လိပ်စာတွေကို စနစ်တစ်ခုစီမှာ သီးသန့် သိမ်းထားရင် ပြောင်းလဲတဲ့အခါ တစ်နေရာစီကို လိုက်ပြင်ရပါတယ်။ ERP ထဲက HCM module တွေကတော့ ဝန်ထမ်း record တစ်ခုကို ချိတ်ဆက်သုံးပြီး ဝန်ထမ်း၊ ကန်ထရိုက်တာနဲ့ ယာယီလုပ်သားတွေနဲ့ ဆိုင်တဲ့အလုပ်တွေကို ပေါင်းစည်းပေးပါတယ်။
+    narration: အရင်ကဆို HR application တစ်ခုက ဝန်ထမ်းအချက်အလက် ထိန်း၊ တစ်ခုက လူခေါ်၊ နောက်တစ်ခုက လစာတွက်ပြီး သီးသန့်စီ ခွဲနေတတ်ပါတယ်။ နာမည်နဲ့ လိပ်စာတွေကို စနစ်တိုင်းမှာ ခွဲသိမ်းထားရင်၊ အပြောင်းအလဲဖြစ်တဲ့အခါ တစ်နေရာစီ လိုက်ပြင်နေရမှာပေါ့။ ERP ထဲက HCM module တွေကတော့ ဝန်ထမ်း record တစ်ခုတည်းကို ချိတ်ဆက်သုံးပြီး၊ ဝန်ထမ်း၊ ကန်ထရိုက်တာနဲ့ ယာယီလုပ်သားတွေနဲ့ ဆိုင်တဲ့ အလုပ်တွေကို ပေါင်းစည်းပေးတာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 407 · Legacy HR and HCM
         url: urn:isbn:9781312665989
@@ -45,7 +45,7 @@ scenes:
         zoom: 1
   - id: reading-1-2
     chapter: PDF 407 · Legacy HR and HCM · ဆက်ဖတ်ရန်
-    narration: ဘယ် module က ဘယ်အချက်အလက်ကို ထည့်ပြီး တခြား module တွေ ဘယ်လိုသုံးသလဲ ဆိုတာကို တစ်ဆင့်ချင်း ကြည့်ရအောင်။
+    narration: ဒီတော့ ဒီသင်ခန်းစာမှာ ဘယ် module က ဘယ်အချက်အလက်ကို ထည့်ပေးပြီး၊ တခြား module တွေက ဘယ်လို ပြန်ယူသုံးသလဲဆိုတာ တစ်ဆင့်ချင်း လိုက်ကြည့်ကြရအောင်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 407 · Legacy HR and HCM
         url: urn:isbn:9781312665989
@@ -59,7 +59,7 @@ scenes:
         y: 0.67
   - id: reading-2-1
     chapter: PDF 408–409 · Figure 10-1 · Employee life cycle
-    narration: လေ့ကျင့်ရင်း အလုပ်လုပ်ရင်း ရလာတဲ့ ကျွမ်းကျင်မှု၊ အသိပညာနဲ့ အဖွဲ့အစည်းကို တန်ဖိုးတိုးစေတဲ့ စွမ်းဆောင်ရည်တွေကို human capital လို့ ခေါ်ပါတယ်။ အဲဒီတန်ဖိုး တိုးလာအောင် လုပ်ပေးတဲ့ မူဝါဒနဲ့ လုပ်ငန်းစဉ်တွေက human capital management ပါ။ Figure ဆယ် တစ် မှာ recruit-to-retire ကို လိုက်ကြည့်ပါ။ လူခေါ်ပြီး အလုပ်ခွင်ဝင်လာတဲ့အခါ လစာနဲ့ ခံစားခွင့်တွေ စီမံပေးရတယ်။
+    narration: လေ့ကျင့်ရင်း အလုပ်လုပ်ရင်း ရလာတဲ့ ကျွမ်းကျင်မှု၊ အသိပညာနဲ့ အဖွဲ့အစည်းကို တန်ဖိုးတိုးစေတဲ့ စွမ်းဆောင်ရည်တွေကို human capital လို့ ခေါ်ပါတယ်။ အဲဒီတန်ဖိုး တိုးလာအောင် ပံ့ပိုးပေးတဲ့ မူဝါဒနဲ့ လုပ်ငန်းစဉ်တွေကတော့ human capital management ပေါ့။ အခု Figure 10-1 ထဲက recruit-to-retire လမ်းကြောင်းကို တစ်ချက် လိုက်ကြည့်ရအောင်။ လူခေါ်ပြီး အလုပ်ခွင် ဝင်လာတဲ့အခါ လစာနဲ့ ခံစားခွင့်တွေ စီမံပေးရပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 408–409 · Figure 10-1 · Employee life cycle
         url: urn:isbn:9781312665989
@@ -72,7 +72,7 @@ scenes:
         zoom: 1
   - id: reading-2-2
     chapter: PDF 408–409 · Figure 10-1 · Employee life cycle · ဆက်ဖတ်ရန်
-    narration: လေ့ကျင့်ပေးတာ၊ စွမ်းဆောင်ရည် အကဲဖြတ်တာ၊ အရေးပါတဲ့ ရာထူးအတွက် အစားထိုးမယ့်သူ ပြင်ဆင်တာတွေ ဆက်လုပ်ရတယ်။ အလုပ်ထွက်တာနဲ့ အငြိမ်းစားယူတာလည်း ဒီသံသရာထဲမှာ ပါပါတယ်။
+    narration: အဲဒီနောက်မှာတော့ လေ့ကျင့်ပေးတာ၊ စွမ်းဆောင်ရည် အကဲဖြတ်တာနဲ့ အရေးပါတဲ့ ရာထူးအတွက် အစားထိုးမယ့်သူ ကြိုပြင်ဆင်တာတွေ ဆက်လုပ်ရတာပေါ့။ နောက်ဆုံး အလုပ်ထွက်တာနဲ့ အငြိမ်းစားယူတာအထိလည်း ဒီသံသရာထဲမှာ အားလုံး ပါဝင်နေပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 408–409 · Figure 10-1 · Employee life cycle
         url: urn:isbn:9781312665989
@@ -85,7 +85,7 @@ scenes:
         zoom: 1
   - id: reading-3-1
     chapter: PDF 409 · Figure 10-1 · Employee life cycle continued
-    narration: မူရင်း PDF မှာ ဒီပုံက စာမျက်နှာ နှစ်မျက်နှာ ခွဲနေပါတယ်။ အရင်စာမျက်နှာမှာ recruitment နဲ့ transition ကို တွေ့ရတယ်။ ဒီဘက်မှာ onboarding၊ compensation and benefits၊ coaching and training၊ performance management နဲ့ succession planning ဆိုတဲ့ အလယ်အဆင့်တွေ ဆက်ပါပါတယ်။ အဆင့်တစ်ခုစီက data အသစ် ဘာရသလဲဆိုတာကို ကြည့်ပါ။
+    narration: မူရင်း PDF ထဲမှာ ဒီပုံက စာမျက်နှာ နှစ်မျက်နှာ ခွဲနေတာ တွေ့ရမှာပါ။ အရင်စာမျက်နှာမှာ recruitment နဲ့ transition ကို တွေ့ခဲ့ပြီးပြီနော်။ ဒီဘက်မှာတော့ onboarding၊ compensation and benefits၊ coaching and training၊ performance management နဲ့ succession planning ဆိုတဲ့ အလယ်အဆင့်တွေ ဆက်ပါလာပါတယ်။ အဆင့်တစ်ခုစီကနေ data အသစ် ဘာတွေ ထွက်လာသလဲဆိုတာ သတိထား ကြည့်ကြည့်ရအောင်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 409 · Figure 10-1 · Employee life cycle continued
         url: urn:isbn:9781312665989
@@ -99,7 +99,7 @@ scenes:
         y: 0.21
   - id: reading-3-2
     chapter: PDF 409 · Figure 10-1 · Employee life cycle continued · ဆက်ဖတ်ရန်
-    narration: သင်တန်းတက်ထားတဲ့ အချက်နဲ့ performance အကဲဖြတ်ချက်တွေက နောက်ပိုင်း အရေးပါတဲ့ တာဝန်အတွက် ဝန်ထမ်းကို ပြင်ဆင်တဲ့အခါ အတူသုံးလို့ရပါတယ်။
+    narration: ဥပမာပြောရရင်၊ သင်တန်းတက်ထားတဲ့ မှတ်တမ်းနဲ့ performance အကဲဖြတ်ချက်တွေကို နောက်ပိုင်း အရေးပါတဲ့ တာဝန်အတွက် ဝန်ထမ်းကို ပြင်ဆင်တဲ့အခါ အတူတွဲသုံးလို့ ရသွားတာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 409 · Figure 10-1 · Employee life cycle continued
         url: urn:isbn:9781312665989
@@ -113,7 +113,7 @@ scenes:
         y: 0.21
   - id: reading-4-1
     chapter: PDF 410 · Employee master data
-    narration: ဝန်ထမ်း master data ထဲမှာ ဘယ်သူလဲဆိုတာအပြင် ဘယ်ဌာနမှာလဲ၊ ဘာကျွမ်းကျင်လဲ၊ ဘယ်သူ့ကို အစီရင်ခံရလဲ၊ ဘာလုပ်ပိုင်ခွင့်ရှိလဲဆိုတာပါ ပါတယ်။ Project မှာ လူခွဲပေးဖို့၊ အရောင်းကို သက်ဆိုင်တဲ့ ဝန်ထမ်းနဲ့ ချိတ်ဖို့၊ database ထဲ ရေးသွင်းတဲ့ transaction ရဲ့ တာဝန်ရှိသူကို audit trail မှာ ပြန်ရှာဖို့ ဒီ data ကို HR အပြင် တခြားဌာနတွေကပါ သုံးပါတယ်။
+    narration: အခု ဝန်ထမ်း master data အကြောင်း ဆက်ကြည့်ရအောင်။ ဒီထဲမှာ ဘယ်သူလဲဆိုတာအပြင် ဘယ်ဌာနမှာလဲ၊ ဘာကျွမ်းကျင်လဲ၊ ဘယ်သူ့ကို အစီရင်ခံရလဲ၊ ဘာလုပ်ပိုင်ခွင့်ရှိလဲဆိုတာပါ ပါတယ်။ ဒီ data ကို HR အပြင် တခြားဌာနတွေကပါ project မှာ လူခွဲပေးဖို့၊ အရောင်းကို သက်ဆိုင်တဲ့ ဝန်ထမ်းနဲ့ ချိတ်ဖို့နဲ့ database ထဲ ရေးသွင်းတဲ့ transaction ရဲ့ တာဝန်ရှိသူကို audit trail မှာ ပြန်ရှာဖို့ သုံးကြတာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 410 · Employee master data
         url: urn:isbn:9781312665989
@@ -126,7 +126,7 @@ scenes:
         zoom: 1
   - id: reading-4-2
     chapter: PDF 410 · Employee master data · ဆက်ဖတ်ရန်
-    narration: ဘယ်သူတွေ သုံးခွင့်ရမလဲ၊ အချက်အလက်က အချိန်မီ မှန်မှန်ကန်ကန် ရှိသလားဆိုတာ HR က data owner အနေနဲ့ တာဝန်ယူပါတယ်။ စနစ်အချင်းချင်း data မျှဝေတာနဲ့ အားလုံးကို data ဖွင့်ပေးတာ ကွာပါတယ်။ ဝန်ထမ်း record မှာ ကိုယ်ရေးကိုယ်တာနဲ့ လစာအချက်အလက် ပါလို့ ထိန်းသိမ်းရမယ့် စည်းကမ်းတွေကိုလည်း ထည့်တွက်ရပါတယ်။
+    narration: ဒါပေမဲ့ ဘယ်သူတွေ သုံးခွင့်ရမလဲ၊ အချက်အလက်က အချိန်မီ မှန်မှန်ကန်ကန် ရှိရဲ့လားဆိုတာကိုတော့ HR က data owner အနေနဲ့ တာဝန်ယူရပါတယ်။ စနစ်အချင်းချင်း data မျှဝေတာနဲ့ လူတိုင်းကို ဖွင့်ပေးလိုက်တာက မတူဘူးနော်။ ဝန်ထမ်း record ထဲမှာ ကိုယ်ရေးကိုယ်တာနဲ့ လစာအချက်အလက်တွေ ပါနေတာကြောင့်၊ ထိန်းသိမ်းရမယ့် စည်းကမ်းတွေကိုလည်း သေချာ ထည့်တွက်ရတာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 410 · Employee master data
         url: urn:isbn:9781312665989
@@ -140,7 +140,7 @@ scenes:
         y: 0.67
   - id: reading-5-1
     chapter: PDF 412 · Personnel and benefits
-    narration: Personnel Administration က ဝန်ထမ်း master data ကို ထိန်းပေးတဲ့ module ပါ။ နာမည်၊ လိပ်စာ၊ ဌာန၊ လစာနဲ့ ဘဏ်အချက်အလက်တွေကို unique employee number တစ်ခုနဲ့ ချိတ်ထားပါတယ်။ အလုပ်ခန့်တာ၊ ဌာနပြောင်းတာ၊ ရာထူးတိုးတာ၊ ခွင့်ယူတာနဲ့ အလုပ်ရပ်စဲတာတို့ကို ဒီ record ဆီ လိုက်မှတ်ပါတယ်။ Benefits Administration ကတော့ ကျန်းမာရေးအာမခံ၊ အငြိမ်းစားအစီအစဉ်နဲ့ ခွင့်ရက်လို ခံစားခွင့်တွေကို စီမံပေးတယ်။
+    narration: Personnel Administration ကတော့ ဝန်ထမ်း master data ကို ထိန်းပေးတဲ့ module ပါ။ နာမည်၊ လိပ်စာ၊ ဌာန၊ လစာနဲ့ ဘဏ်အချက်အလက်တွေကို unique employee number တစ်ခုနဲ့ ချိတ်ထားပြီး၊ အလုပ်ခန့်တာ၊ ဌာနပြောင်းတာ၊ ရာထူးတိုးတာ၊ ခွင့်ယူတာနဲ့ အလုပ်ရပ်စဲတာတွေကို ဒီ record ဆီ လိုက်မှတ်ပါတယ်။ Benefits Administration ကတော့ ကျန်းမာရေးအာမခံ၊ အငြိမ်းစားအစီအစဉ်နဲ့ ခွင့်ရက်လို ခံစားခွင့်တွေကို စီမံပေးတာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 412 · Personnel and benefits
         url: urn:isbn:9781312665989
@@ -153,7 +153,7 @@ scenes:
         zoom: 1
   - id: reading-5-2
     chapter: PDF 412 · Personnel and benefits · ဆက်ဖတ်ရန်
-    narration: Employee number တူတဲ့ enrollment profile မှာ အလုပ်စဝင်တဲ့ရက်၊ မှီခိုသူ၊ အလုပ်ချိန်နဲ့ full-time ဖြစ်မဖြစ်တို့ကို ကြည့်ပြီး ဘယ်အစီအစဉ် ဝင်ခွင့်ရှိလဲ ဆုံးဖြတ်ပါတယ်။
+    narration: အဲဒီအခါ employee number တူတဲ့ enrollment profile ထဲက အလုပ်စဝင်တဲ့ရက်၊ မှီခိုသူ၊ အလုပ်ချိန်နဲ့ full-time ဖြစ်မဖြစ်တွေကို ကြည့်ပြီး၊ ဘယ်အစီအစဉ် ဝင်ခွင့်ရှိလဲ ဆုံးဖြတ်ပေးတာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 412 · Personnel and benefits
         url: urn:isbn:9781312665989
@@ -167,7 +167,7 @@ scenes:
         y: 0.67
   - id: reading-6-1
     chapter: PDF 413 · Figure 10-2 · SAP HCM menu
-    narration: Figure ဆယ် နှစ် ရဲ့ SAP menu မှာ Human Resources ကို ဖွင့်ထားပါတယ်။ Personnel Management အောက်က Administration နဲ့ Benefits ကို ရှာပါ။ ဝန်ထမ်းအချက်အလက်ကို အုပ်ချုပ်တဲ့နေရာနဲ့ ခံစားခွင့် စီမံတဲ့နေရာတို့ကို ဒီ menu မှာ သီးသန့်တွေ့ရပါတယ်။ Payroll နဲ့ Time Management ကလည်း ကိုယ့်တာဝန်အလိုက် ဝင်ရမယ့် သီးသန့်နေရာ ရှိတယ်။
+    narration: နောက်ဆုံးအနေနဲ့ Figure 10-2 ထဲက SAP menu ကို တစ်ချက် ကြည့်ရအောင်။ Human Resources ကို ဖွင့်ထားတဲ့အထဲမှာ Personnel Management အောက်က Administration နဲ့ Benefits ကို ရှာကြည့်ပါ။ ဝန်ထမ်းအချက်အလက် အုပ်ချုပ်တဲ့နေရာနဲ့ ခံစားခွင့် စီမံတဲ့နေရာကို ဒီ menu မှာ သီးသန့် တွေ့ရမှာပါ။ Payroll နဲ့ Time Management မှာလည်း ကိုယ့်တာဝန်အလိုက် ဝင်ရမယ့် သီးသန့်နေရာစီ ရှိပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 413 · Figure 10-2 · SAP HCM menu
         url: urn:isbn:9781312665989
@@ -181,7 +181,7 @@ scenes:
         y: 0.17
   - id: reading-6-2
     chapter: PDF 413 · Figure 10-2 · SAP HCM menu · ဆက်ဖတ်ရန်
-    narration: မျက်နှာပြင်ပေါ်မှာ module ခွဲထားပေမဲ့ တွက်ချက်တဲ့အခါ employee number တူတဲ့ data ကို ပြန်ယူသုံးပါတယ်။
+    narration: ဒီလို screen ပေါ်မှာ module တွေ ခွဲပြထားပေမဲ့၊ တကယ်တမ်း တွက်ချက်တဲ့အခါကျတော့ employee number တူတဲ့ data ကိုပဲ အတူ ပြန်ယူသုံးသွားတာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 413 · Figure 10-2 · SAP HCM menu
         url: urn:isbn:9781312665989

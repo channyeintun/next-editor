@@ -32,7 +32,7 @@ runtime:
 scenes:
   - id: reading-1-1
     chapter: PDF 25 · Introduction
-    narration: စာရင်းဌာနနဲ့ အရောင်းဌာနမှာ ကိုယ့်အလုပ်အတွက် ကိုယ်ပိုင်စနစ် ရှိခဲ့ရင် နှစ်ဌာနလုံး သုံးတဲ့ အချက်အလက်ကို နှစ်နေရာမှာ ထည့်ထားရတတ်တယ်။ တစ်ဖက်က ပြင်လိုက်တဲ့ အချက်ကို နောက်တစ်ဖက် မရသေးရင် တူညီတဲ့ အလုပ်အတွက် ဆုံးဖြတ်ချက် မတူသွားနိုင်တယ်။ ဒီအခန်းက ၁၉၈၀ ပြည့်နှစ်တွေမှာ personal computer ဝင်လာပြီး ဌာနအလိုက် ကွဲနေတဲ့ စနစ်တွေ ဘာကြောင့် ပေါ်ခဲ့လဲဆိုတာကနေ စထားတယ်။
+    narration: စာရင်းဌာနနဲ့ အရောင်းဌာနမှာ ကိုယ့်အလုပ်အတွက် ကိုယ်ပိုင်စနစ် သီးသန့်စီ ရှိနေတယ် ဆိုပါစို့။ နှစ်ဌာနလုံး သုံးတဲ့ အချက်အလက်ကို နှစ်နေရာမှာ ထပ်ထည့်ထားရတတ်တယ်လေ။ တစ်ဖက်က ပြင်လိုက်တဲ့ အချက်ကို နောက်တစ်ဖက်က မရသေးရင်၊ အလုပ်တစ်ခုတည်းအတွက် ဆုံးဖြတ်ချက်တွေ လွဲသွားနိုင်ပါတယ်။ ဒီအခန်းကို ၁၉၈၀ ပြည့်နှစ်တွေမှာ personal computer တွေ ဝင်လာပြီး ဌာနအလိုက် ကွဲနေတဲ့ စနစ်တွေ ဘာကြောင့် ပေါ်လာခဲ့လဲဆိုတာကနေ စထားပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 25 · Introduction
         url: urn:isbn:9781312665989
@@ -45,7 +45,7 @@ scenes:
         zoom: 1
   - id: reading-1-2
     chapter: PDF 25 · Introduction · ဆက်ဖတ်ရန်
-    narration: ၁၉၉၀ ပြည့်နှစ် နှောင်းပိုင်းက ERP အသုံးချမှုမှာ အလုပ်တွေကို အလိုအလျောက်လုပ်ဖို့၊ စံတူလုပ်ဖို့နဲ့ ဆက်စပ်လုပ်ဖို့ စုပေါင်းကြိုးစားခဲ့ကြတယ်။ အဲဒီအတွက် ဌာနတွေက ယုံယူကိုးကားမယ့် data ကို database တစ်ခုထဲမှာ အတူတူ အသုံးပြုနိုင်ဖို့ အရေးကြီးတယ်။
+    narration: အဲဒီကနေ ၁၉၉၀ ပြည့်နှစ် နှောင်းပိုင်း ERP အသုံးချမှုဘက် ရောက်လာတဲ့အခါ၊ အလုပ်တွေကို အလိုအလျောက်လုပ်ဖို့၊ စံတူဖြစ်အောင်နဲ့ ဆက်စပ်လုပ်နိုင်အောင် စုပေါင်း ကြိုးစားလာကြပါတယ်။ အဲဒီအတွက် ဌာနအားလုံး ယုံကြည်ကိုးကားနိုင်မယ့် data ကို database တစ်ခုတည်းမှာ အတူတူ သုံးနိုင်ဖို့ အရေးကြီးလာတာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 25 · Introduction
         url: urn:isbn:9781312665989
@@ -59,7 +59,7 @@ scenes:
         y: 0.67
   - id: reading-2-1
     chapter: PDF 26 · Figure 1-1 · ERP-supported business processes
-    narration: ERP က ဌာနတစ်ခုချင်းရဲ့ စာရင်းသွင်းရမယ့် အပိုင်းကိုသာ စီမံတာထက် ဝယ်ယူတာ၊ ထုတ်လုပ်တာ၊ ရောင်းတာနဲ့ စာရင်းကိုင်တာကို data နဲ့ ဆက်ပေးတယ်။ Cross-functional ဆိုတာ ဒီအလုပ်တွေကို ဌာနတစ်ခုထက်ပိုပြီး ပံ့ပိုးလို့ သုံးတဲ့ စကားလုံးပါ။ Process-centered ဆိုတာက အလုပ် ဘယ်ဌာနမှာ ရှိသလဲထက် အစကနေ ရလဒ်ထွက်တဲ့အထိ ဘယ်လို စီးသွားလဲကို မြင်နိုင်တဲ့ သဘောပါ။ Figure 1-1 မှာ order management နဲ့ procurement ကို ရှာပါ။
+    narration: ERP က ဌာနတစ်ခုချင်းရဲ့ စာရင်းသွင်းတဲ့ အပိုင်းလောက်ကိုပဲ စီမံတာ မဟုတ်ပါဘူး။ ဝယ်ယူတာ၊ ထုတ်လုပ်တာ၊ ရောင်းတာနဲ့ စာရင်းကိုင်တာတွေကို data နဲ့ ချိတ်ဆက်ပေးတာပါ။ ဒီလို ဌာနတစ်ခုထက်ပိုပြီး ပံ့ပိုးပေးလို့ cross-functional လို့ ခေါ်ပါတယ်။ Process-centered ဆိုတာကတော့ အလုပ် ဘယ်ဌာနမှာ ရှိသလဲထက် အစကနေ ရလဒ်ထွက်တဲ့အထိ ဘယ်လို စီးသွားလဲ မြင်နိုင်တဲ့ သဘောပါ။ Figure 1-1 ထဲမှာ order management နဲ့ procurement ကို ရှာကြည့်ရအောင်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 26 · Figure 1-1 · ERP-supported business processes
         url: urn:isbn:9781312665989
@@ -72,7 +72,7 @@ scenes:
         zoom: 1
   - id: reading-2-2
     chapter: PDF 26 · Figure 1-1 · ERP-supported business processes · ဆက်ဖတ်ရန်
-    narration: လုပ်ငန်းတစ်ခုက ပေးသွင်းသူနဲ့ ဝယ်သူတို့ဆီအထိ သတင်းအချက်အလက် ဆက်သွားရနိုင်တာကြောင့် process ရဲ့ နယ်နိမိတ်ကို ဌာနနာမည်နဲ့ ဖြတ်လို့မရပါဘူး။
+    narration: ဘာကြောင့်လဲဆိုတော့ လုပ်ငန်းတစ်ခုရဲ့ သတင်းအချက်အလက်တွေက ပေးသွင်းသူနဲ့ ဝယ်သူတွေဆီအထိ ဆက်သွားနေနိုင်တာလေ။ ဒါကြောင့် process ရဲ့ နယ်နိမိတ်ကို ဌာနနာမည်နဲ့ ဖြတ်တောက်လို့ မရပါဘူး။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 26 · Figure 1-1 · ERP-supported business processes
         url: urn:isbn:9781312665989
@@ -86,7 +86,7 @@ scenes:
         y: 0.67
   - id: reading-3-1
     chapter: PDF 27 · ERP modules · Distribution example
-    narration: Module တစ်ခုက accounting သို့မဟုတ် manufacturing လို အဓိက လုပ်ငန်းတစ်ပိုင်းကို တာဝန်ယူတဲ့ program အစုပါ။ စာအုပ်ထဲက distribution company မှာ စက်ရုံထုတ်လုပ်မှု မလုပ်ရသေးတော့ finance၊ purchasing၊ sales နဲ့ inventory ကိုပဲ ရွေးလိုင်စင်ယူနိုင်တယ်။ နောက်မှ manufacturing အလုပ် ထည့်လာတဲ့အခါ အဲဒီ module ကို ထပ်ယူနိုင်တယ်။
+    narration: အခု module ဆိုတာ ဘာလဲ ဆက်ကြည့်ရအောင်။ Module တစ်ခုဆိုတာ accounting ဒါမှမဟုတ် manufacturing လို အဓိက လုပ်ငန်းတစ်ပိုင်းကို တာဝန်ယူတဲ့ program အစုလေးပါ။ ဥပမာ ဒီစာမျက်နှာက distribution company မှာ စက်ရုံထုတ်လုပ်မှု မလုပ်ရသေးတော့ finance၊ purchasing၊ sales နဲ့ inventory ကိုပဲ ရွေးပြီး လိုင်စင်ယူလို့ ရပါတယ်။ နောက်မှ manufacturing အလုပ် တိုးလာတဲ့အခါကျမှ အဲဒီ module ကို ထပ်ယူနိုင်တာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 27 · ERP modules · Distribution example
         url: urn:isbn:9781312665989
@@ -99,7 +99,7 @@ scenes:
         zoom: 1
   - id: reading-3-2
     chapter: PDF 27 · ERP modules · Distribution example · ဆက်ဖတ်ရန်
-    narration: Vendor ဘက်ကလည်း ဒီလို ခွဲဖွဲ့နိုင်လို့ food safety နဲ့ quality management ထည့်ပြီး စားသောက်ကုန်လုပ်ငန်းအတွက် ထုတ်ကုန် ဖွဲ့နိုင်တယ်။
+    narration: Vendor ဘက်ကလည်း ဒီလို ခွဲဖွဲ့လို့ ရနေတဲ့အတွက်၊ food safety နဲ့ quality management တွေ ထည့်ပေါင်းပြီး စားသောက်ကုန်လုပ်ငန်းအတွက် သီးသန့် ထုတ်ကုန်တစ်ခု ဖွဲ့ပေးနိုင်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 27 · ERP modules · Distribution example
         url: urn:isbn:9781312665989
@@ -113,7 +113,7 @@ scenes:
         y: 0.67
   - id: reading-4-1
     chapter: PDF 28–29 · Figure 1-2 · Core and extended ERP
-    narration: Figure 1-2 က ထုတ်လုပ်ရေးကုမ္ပဏီမှာ module တွေ ဘယ်လိုစုထားလဲ ပြတယ်။ Financial accounting အောက်မှာ general ledger၊ receivables နဲ့ payables ကို ရှာပါ။ HCM စာရင်းက နောက် PDF စာမျက်နှာမှာ ဆက်ပြီး personnel၊ payroll၊ အကျိုးခံစားခွင့်နဲ့ လေ့ကျင့်ရေး ပါတယ်။ Financials၊ HCM နဲ့ logistics ကို core ERP လို့ ဒီအခန်းမှာ စုခေါ်တယ်။
+    narration: နောက်တစ်မျက်နှာက Figure 1-2 မှာတော့ ထုတ်လုပ်ရေးကုမ္ပဏီတစ်ခုမှာ module တွေကို ဘယ်လို စုစည်းထားလဲ ပြထားပါတယ်။ Financial accounting အောက်မှာ general ledger၊ receivables နဲ့ payables ကို တစ်ချက် ရှာကြည့်ပါ။ HCM စာရင်းကတော့ နောက် PDF စာမျက်နှာမှာ ဆက်ပြီး personnel၊ payroll၊ အကျိုးခံစားခွင့်နဲ့ လေ့ကျင့်ရေးတွေ ပါပါတယ်။ Financials၊ HCM နဲ့ logistics တို့ကို ဒီအခန်းမှာ core ERP လို့ စုခေါ်ထားတာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 28–29 · Figure 1-2 · Core and extended ERP
         url: urn:isbn:9781312665989
@@ -126,7 +126,7 @@ scenes:
         zoom: 1
   - id: reading-4-2
     chapter: PDF 28–29 · Figure 1-2 · Core and extended ERP · ဆက်ဖတ်ရန်
-    narration: CRM၊ SCM၊ analytics နဲ့ product life cycle management လို အပြင်ဘက်အထိ ချိတ်ပေးတဲ့ module တွေကို extended ERP ထဲမှာ တွေ့ရမယ်။ Module ထပ်ထည့်တာက integration ပိုရနိုင်ပေမဲ့ လိုင်စင်ကြေး၊ လုပ်သားအချိန်နဲ့ တပ်ဆင်စရိတ်ကိုပါ ယှဉ်ရမယ်။
+    narration: CRM၊ SCM၊ analytics နဲ့ product life cycle management လို အပြင်ဘက်အထိ ချိတ်ပေးတဲ့ module တွေကိုတော့ extended ERP ထဲမှာ တွေ့ရပါမယ်။ Module တွေ ထပ်ထည့်လိုက်ရင် integration ပိုကောင်းလာနိုင်ပေမဲ့၊ လိုင်စင်ကြေး၊ လုပ်သားအချိန်နဲ့ တပ်ဆင်စရိတ်တွေကိုပါ တွဲပြီး ချိန်ဆရမှာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 28–29 · Figure 1-2 · Core and extended ERP
         url: urn:isbn:9781312665989

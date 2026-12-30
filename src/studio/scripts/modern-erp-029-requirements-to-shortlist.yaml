@@ -32,7 +32,7 @@ runtime:
 scenes:
   - id: reading-1-1
     chapter: PDF 191–192 · Package selection and team
-    narration: ERP ရွေးတဲ့အလုပ်မှာ functionality၊ တတ်နိုင်တဲ့ဈေး၊ သုံးရလွယ်မှု၊ ပြင်ဆင်လို့ရမှုနဲ့ vendor ပံ့ပိုးမှုတို့ကို ယှဉ်ပါတယ်။ ဘယ်အချက်က ပိုအလေးသာမယ်ဆိုတာ ကုမ္ပဏီအလိုက် ပြောင်းပေမဲ့ လုပ်ငန်းကို ဆောင်ရွက်နိုင်မယ့် functionality ကို ဦးစားပေးရမယ်။ ရွေးချယ်ရေးအဖွဲ့မှာ management၊ functional expert နဲ့ end user တွေကို ဌာနစုံက ထည့်တယ်။ တစ်ခါတလေ project team နဲ့ အတူတူ ဖြစ်ပြီး တစ်ခါတလေ သီးသန့်အဖွဲ့ ဖွဲ့ပါတယ်။
+    narration: အခု package selection အဆင့်ကို စကြည့်ရအောင်။ ERP ရွေးတဲ့အခါ functionality၊ တတ်နိုင်တဲ့ဈေး၊ သုံးရလွယ်မှု၊ ပြင်ဆင်လို့ရမှုနဲ့ vendor ပံ့ပိုးမှုတွေကို ယှဉ်ရပါတယ်။ ဘယ်အချက် အလေးသာမလဲဆိုတာ ကုမ္ပဏီအလိုက် ပြောင်းပေမဲ့၊ လုပ်ငန်းလုပ်ဆောင်နိုင်မယ့် functionality ကို ဦးစားပေးရမှာပါ။ ရွေးချယ်ရေးအဖွဲ့မှာ management၊ functional expert နဲ့ end user တွေကို ဌာနစုံက ထည့်ပြီး၊ တစ်ခါတလေ project team နဲ့ တူသလို တစ်ခါတလေ သီးသန့်ဖွဲ့တာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 191–192 · Package selection and team
         url: urn:isbn:9781312665989
@@ -45,7 +45,7 @@ scenes:
         zoom: 1
   - id: reading-1-2
     chapter: PDF 191–192 · Package selection and team · ဆက်ဖတ်ရန်
-    narration: အဖွဲ့ဝင်တွေ လိုအပ်ချက်နဲ့ ရွေးချယ်စံအပေါ် သဘောတူမှ နောက်ဆုံးရွေးတဲ့စနစ်ကို လုပ်ငန်းတစ်ခုလုံး လက်ခံရလွယ်တယ်။
+    narration: ဒီလို အဖွဲ့ဝင်အားလုံး လိုအပ်ချက်နဲ့ ရွေးချယ်စံတွေအပေါ် သဘောတူညီထားမှပဲ၊ နောက်ဆုံးရွေးလိုက်တဲ့ စနစ်ကို လုပ်ငန်းတစ်ခုလုံးက လက်ခံရ ပိုလွယ်သွားမှာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 191–192 · Package selection and team
         url: urn:isbn:9781312665989
@@ -58,7 +58,7 @@ scenes:
         zoom: 1
   - id: reading-2-1
     chapter: PDF 192 · Requirements Analysis
-    narration: Requirements analysis မှာ စနစ်အတွက် လိုတာနဲ့ လိုချင်တာကို အချက်အလက်ရှာပြီး စာရင်းသွင်းပါ။ Security၊ သုံးရလွယ်တာ၊ နဂို OS နဲ့ database နဲ့ ကိုက်တာတွေက technical requirements ဖြစ်တယ်။ Purchase-to-pay scope ထဲမှာဆိုရင် requisition တင်တာ၊ purchase order ထုတ်တာ၊ ကုန်လက်ခံတာ၊ invoice သွင်းအတည်ပြုတာနဲ့ ငွေပေးတာတွေက functional requirements ပါ။ Industry နဲ့ နိုင်ငံအလိုက် သီးသန့်လိုအပ်ချက်တွေ ရှိနိုင်ပါတယ်။
+    narration: နောက်တစ်ဆင့် requirements analysis ကို ကြည့်ရအောင်။ ဒီမှာ စနစ်အတွက် လိုတာနဲ့ လိုချင်တာတွေကို ရှာဖွေစာရင်းသွင်းရပါတယ်။ Security၊ သုံးရလွယ်တာ၊ နဂို OS နဲ့ database နဲ့ ကိုက်တာတွေက technical requirements ပါ။ Purchase-to-pay scope ထဲမှာဆို requisition တင်တာ၊ purchase order ထုတ်တာ၊ ကုန်လက်ခံတာ၊ invoice သွင်းအတည်ပြုတာနဲ့ ငွေပေးတာတွေက functional requirements ဖြစ်ပြီး၊ industry နဲ့ နိုင်ငံအလိုက် သီးသန့်လိုအပ်ချက်တွေလည်း ရှိနိုင်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 192 · Requirements Analysis
         url: urn:isbn:9781312665989
@@ -71,7 +71,7 @@ scenes:
         zoom: 1
   - id: reading-2-2
     chapter: PDF 192 · Requirements Analysis · ဆက်ဖတ်ရန်
-    narration: Advanced planning၊ analytics နဲ့ governance feature လို အရင်မစဉ်းစားမိတာတွေလည်း requirements ဆွေးနွေးချိန် ဒါမှမဟုတ် vendor demo မှာ ပေါ်လာနိုင်တယ်။
+    narration: ဒါ့အပြင် advanced planning၊ analytics နဲ့ governance feature တွေလို အရင်က မစဉ်းစားမိသေးတဲ့ အချက်တွေလည်း၊ requirements ဆွေးနွေးချိန် ဒါမှမဟုတ် vendor demo ကြည့်တဲ့အခါ ထပ်ပေါ်လာနိုင်တာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 192 · Requirements Analysis
         url: urn:isbn:9781312665989
@@ -85,7 +85,7 @@ scenes:
         y: 0.67
   - id: reading-3-1
     chapter: PDF 192–194 · Workshops and Figure 5-4
-    narration: Process owner နဲ့ SME တွေက လက်တွေ့ လုပ်ငန်းလိုအပ်ချက်ကို အကောင်းဆုံး သိသူတွေပါ။ Workshop၊ questionnaire၊ brainstorming နဲ့ as-is map တွေ သုံးပြီး spreadsheet နဲ့ လက်လုပ်ဖြည့်နေတဲ့ system gap တွေကို ရှာပါ။ ရွေးချယ်မှုအတွက် မလိုတဲ့ အသေးစိတ်တွေ အလွန်တောင်းလိုက်ရင် ဝန်ထမ်းအချိန်နဲ့ စရိတ် ပိုကုန်မယ်။ လက်ရှိလုပ်လို့ရတာနဲ့ နောက်ပိုင်း ပိုကောင်းဖို့ လိုတဲ့အချက်တွေကို requirements document ထဲ ထည့်ပါတယ်။
+    narration: ဒီလိုအပ်ချက်တွေကို ဘယ်လို စုဆောင်းမလဲ။ Process owner နဲ့ SME တွေက လက်တွေ့ လုပ်ငန်းလိုအပ်ချက်ကို အသိဆုံးပါ။ Workshop၊ questionnaire၊ brainstorming နဲ့ as-is map တွေသုံးပြီး spreadsheet နဲ့ လက်လုပ်ဖြည့်နေရတဲ့ system gap တွေကို ရှာရပါမယ်။ ရွေးချယ်ဖို့ မလိုတဲ့ အသေးစိတ်တွေ အလွန်တောင်းရင် ဝန်ထမ်းအချိန်နဲ့ စရိတ် ပိုကုန်မယ်လေ။ ဒါကြောင့် လက်ရှိလုပ်နိုင်တာနဲ့ နောက်ပိုင်း ပိုကောင်းဖို့ လိုတာတွေကို requirements document ထဲ ထည့်ထားရပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 192–194 · Workshops and Figure 5-4
         url: urn:isbn:9781312665989
@@ -99,7 +99,7 @@ scenes:
         y: 0.66
   - id: reading-3-2
     chapter: PDF 192–194 · Workshops and Figure 5-4 · ဆက်ဖတ်ရန်
-    narration: Figure 5-4 မှာ requisition၊ purchase order နဲ့ receiving report ကို ဘယ်လို ပြင်၊ ပိတ်၊ ပယ်နိုင်ရမလဲဆိုတဲ့ core operations ကို security၊ approval routing၊ commitment control တို့နဲ့ သီးခြားဖော်ပြထားတယ်။
+    narration: ဥပမာ Figure 5-4 ကို ကြည့်ကြည့်ရအောင်။ Requisition၊ purchase order နဲ့ receiving report တွေကို ဘယ်လို ပြင်၊ ပိတ်၊ ပယ်နိုင်ရမလဲဆိုတဲ့ core operations တွေကို security၊ approval routing နဲ့ commitment control တို့နဲ့ ခွဲခြားဖော်ပြထားတာ တွေ့ရမှာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 192–194 · Workshops and Figure 5-4
         url: urn:isbn:9781312665989
@@ -113,7 +113,7 @@ scenes:
         y: 0.66
   - id: reading-4-1
     chapter: PDF 194–195 · Market survey and short listing
-    narration: Market survey မှာ trade exhibit၊ စက်မှုလုပ်ငန်း မဂ္ဂဇင်း၊ website နဲ့ ကုန်သွယ်ဖက်တွေဆီကနေ vendor တွေ ရှာနိုင်ပါတယ်။ ကိုယ့်လုပ်ငန်း အရွယ်အစားနဲ့ သင့်တော်တဲ့ tier၊ industry၊ စရိတ်နဲ့ requirements ကို သုံးပြီး လက်တွေ့စဉ်းစားစရာ vendor ခြောက်ယောက်ကနေ ရှစ်ယောက်လောက်ကို long list လုပ်တယ်။
+    narration: လိုအပ်ချက်စာရင်း ရပြီဆိုရင် market survey ဘက်ကို ဆက်သွားရအောင်။ Trade exhibit၊ စက်မှုလုပ်ငန်း မဂ္ဂဇင်း၊ website နဲ့ ကုန်သွယ်ဖက်တွေဆီကနေ vendor တွေ ရှာနိုင်ပါတယ်။ ပြီးမှ ကိုယ့်လုပ်ငန်း အရွယ်အစားနဲ့ သင့်တော်တဲ့ tier၊ industry၊ စရိတ်နဲ့ requirements တွေကို အခြေခံပြီး၊ လက်တွေ့စဉ်းစားစရာ vendor ခြောက်ယောက်ကနေ ရှစ်ယောက်လောက်ကို long list ထုတ်ရတာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 194–195 · Market survey and short listing
         url: urn:isbn:9781312665989
@@ -127,7 +127,7 @@ scenes:
         y: 0.65
   - id: reading-4-2
     chapter: PDF 194–195 · Market survey and short listing · ဆက်ဖတ်ရန်
-    narration: အားလုံးကို အပြည့်အစုံ demo ခိုင်းရင် အချိန်ကုန်လို့ product expert နဲ့ မေးမြန်းတာ၊ discovery call၊ overview demo နဲ့ consultant သိမြင်ချက်တွေကနေ သုံးယောက် လေးယောက်ဝန်းကျင်အထိ ချုံ့ပါတယ်။ မဖြစ်မနေ လိုတဲ့ requirement တစ်ခုကို ပြည့်မီမထားရင် အဲဒါကို deal breaker အဖြစ် ဒီအဆင့်မှာပဲ သတ်မှတ်ပါတယ်။
+    narration: အဲဒီအားလုံးကို အပြည့်အစုံ demo ခိုင်းရင် အချိန်အရမ်းကုန်မှာမို့၊ product expert တွေနဲ့ မေးမြန်းတာ၊ discovery call၊ overview demo နဲ့ consultant သိမြင်ချက်တွေကနေ သုံးယောက် လေးယောက်ဝန်းကျင်အထိ ချုံ့လိုက်ပါတယ်။ မဖြစ်မနေ လိုတဲ့ requirement တစ်ခုခု မပြည့်မီရင်တော့၊ ဒီအဆင့်မှာတင် deal breaker အဖြစ် သတ်မှတ်ပြီး ဖယ်ထုတ်ရမှာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 194–195 · Market survey and short listing
         url: urn:isbn:9781312665989
@@ -141,7 +141,7 @@ scenes:
         y: 0.65
   - id: reading-5-1
     chapter: PDF 196 · Request for Proposal
-    narration: Requirements document ကို အခြေခံပြီး shortlist ထဲက vendor တွေဆီ request for proposal ပို့တယ်။ Feature ကို ဘယ်လို ဆောင်ရွက်နိုင်လဲ မေးသလို ဈေးနှုန်း၊ reference sites၊ vendor ရဲ့ ငွေကြေး တည်တံ့မှုနဲ့ ဒေသတွင်း support ရှိမရှိကိုပါ တောင်းတယ်။ Proposal တင်ရက်၊ ဆုံးဖြတ်နည်းနဲ့ ရွေးမယ့် ခန့်မှန်းရက်ကို ရှင်းထားပါ။
+    narration: Shortlist ရပြီးရင်တော့ request for proposal ပို့တဲ့အဆင့်ကို ရောက်ပါပြီ။ Requirements document ကို အခြေခံပြီး shortlist ထဲက vendor တွေဆီ RFP ပို့ရတာပါ။ Feature တွေကို ဘယ်လို လုပ်ဆောင်ပေးနိုင်လဲ မေးသလို၊ ဈေးနှုန်း၊ reference sites၊ vendor ရဲ့ ငွေကြေးတည်တံ့မှုနဲ့ ဒေသတွင်း support ရှိမရှိကိုပါ တောင်းရပါတယ်။ Proposal တင်ရမယ့်ရက်၊ ဆုံးဖြတ်နည်းနဲ့ ရွေးမယ့် ခန့်မှန်းရက်ကိုလည်း ရှင်းရှင်းလင်းလင်း ထည့်ပေးရမှာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 196 · Request for Proposal
         url: urn:isbn:9781312665989
@@ -155,7 +155,7 @@ scenes:
         y: 0.29
   - id: reading-5-2
     chapter: PDF 196 · Request for Proposal · ဆက်ဖတ်ရန်
-    narration: Integration partner ကိုတော့ သီးသန့် RFP နဲ့ မေးနိုင်ပြီး industry နဲ့ package အတွေ့အကြုံ၊ methodology၊ vendor နဲ့ လက်တွဲခဲ့တဲ့ကာလနဲ့ reference တွေ အဓိက စစ်တယ်။ Vendor ရဲ့ ကိုယ်တိုင်ဖြေထားတဲ့အဖြေကို နောက် demo မှာ အလုပ်လုပ်ပုံနဲ့ အတည်ပြုရပါမယ်။
+    narration: Integration partner အတွက်ဆိုရင်တော့ သီးသန့် RFP နဲ့ မေးနိုင်ပြီး၊ industry နဲ့ package အတွေ့အကြုံ၊ methodology၊ vendor နဲ့ လက်တွဲခဲ့တဲ့ကာလနဲ့ reference တွေကို အဓိက စစ်ရပါတယ်။ Vendor ဘက်က ကိုယ်တိုင်ဖြေထားတဲ့ အဖြေတွေကိုလည်း နောက် demo မှာ တကယ်အလုပ်လုပ်ပုံနဲ့ ပြန်အတည်ပြုရမှာ ဖြစ်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 196 · Request for Proposal
         url: urn:isbn:9781312665989

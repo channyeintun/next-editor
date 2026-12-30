@@ -32,7 +32,7 @@ runtime:
 scenes:
   - id: reading-1-1
     chapter: PDF 501–502 · Corporate performance management
-    narration: Corporate performance management ကို enterprise performance management လို့လည်း ခေါ်ပါတယ်။ အရင်းအမြစ် အများကြီးက data ကို စုပြီး ဘဏ္ဍာရေးဘက်က revenue၊ return on investment၊ overhead နဲ့ လုပ်ငန်းစရိတ်တို့ကို strategy နဲ့ ဆက်ပြီး ကြည့်ပါတယ်။ Dashboard နဲ့ scorecard တို့က အဲဒီအလုပ်ကို လွယ်စေပါတယ်။
+    narration: အခု corporate performance management အကြောင်း ဆက်လေ့လာကြည့်ရအောင်။ ဒါကို enterprise performance management လို့လည်း ခေါ်ကြပါတယ်။ အရင်းအမြစ် အများကြီးက data တွေကို စုပြီး၊ ဘဏ္ဍာရေးဘက်က revenue၊ return on investment၊ overhead နဲ့ လုပ်ငန်းစရိတ်တွေကို strategy နဲ့ ချိတ်ဆက်ကြည့်တာပါ။ Dashboard နဲ့ scorecard တွေက အဲဒီလို စောင့်ကြည့်တဲ့အလုပ်ကို ပိုပြီး အဆင်ပြေလွယ်ကူစေပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 501–502 · Corporate performance management
         url: urn:isbn:9781312665989
@@ -45,7 +45,7 @@ scenes:
         zoom: 1
   - id: reading-1-2
     chapter: PDF 501–502 · Corporate performance management · ဆက်ဖတ်ရန်
-    narration: ကုမ္ပဏီအဆင့် ရည်မှန်းချက်နဲ့ နေ့စဉ်အလုပ် ဆက်နေဖို့ management က အောင်မြင်မှုအတွက် အရေးပါတဲ့ အကြောင်းရင်းတွေကို သတ်မှတ်ပြီး ဝန်ထမ်းနဲ့ အဖွဲ့တွေ လိုက်ကြည့်နိုင်တဲ့ အတိုင်းအတာအဖြစ် ချထားရပါတယ်။
+    narration: ဒါ့အပြင် ကုမ္ပဏီအဆင့် ရည်မှန်းချက်နဲ့ နေ့စဉ်လုပ်နေတဲ့ အလုပ်တွေ ချိတ်ဆက်နေဖို့ဆိုရင်၊ management က အောင်မြင်မှုအတွက် အရေးပါတဲ့ အကြောင်းရင်းတွေကို သတ်မှတ်ပြီး၊ ဝန်ထမ်းနဲ့ အဖွဲ့တွေ လိုက်ကြည့်နိုင်တဲ့ အတိုင်းအတာတွေအဖြစ် ချပေးထားရပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 501–502 · Corporate performance management
         url: urn:isbn:9781312665989
@@ -58,7 +58,7 @@ scenes:
         zoom: 1
   - id: reading-2-1
     chapter: PDF 503 · Figure 12-8 · Defining and cascading KPIs
-    narration: တိုင်းထားတဲ့ အရေအတွက်တိုင်းကို business metric လို့ ခေါ်နိုင်တယ်။ အဲဒီထဲက strategy အရာရောက်ဖို့ လိုတဲ့ value driver ကို တိုင်းပေးတာက KPI ဖြစ်ပါတယ်။ Figure ဆယ့်နှစ် ရှစ် မှာ အုပ်ချုပ်သူတွေက သတ်မှတ်ပြီး ဌာန၊ အဖွဲ့နဲ့ ဝန်ထမ်းဆီ ခွဲချထားတဲ့ KPI တွေကို အထက်အဆင့်မှာ ပြန်ချုပ်နိုင်ရမယ်လို့ ပြထားပါတယ်။ ဌာနတစ်ခုစီက တူညီတဲ့ metric ကို သတ်မှတ်ပုံ မတူရင် ပြန်ပေါင်းတဲ့အခါ အဓိပ္ပာယ်လွဲတယ်။
+    narration: ဒါဆို business metric နဲ့ KPI ဘယ်လိုကွာသလဲ။ တိုင်းထားတဲ့ အရေအတွက်တိုင်းကို business metric လို့ ခေါ်နိုင်ပြီး၊ အဲဒီထဲက strategy အရာရောက်ဖို့ အရေးပါတဲ့ value driver ကို တိုင်းပေးတာက KPI ပါ။ Figure 12-8 မှာ အုပ်ချုပ်သူတွေ သတ်မှတ်ပြီး ဌာန၊ အဖွဲ့နဲ့ ဝန်ထမ်းဆီ ခွဲချထားတဲ့ KPI တွေကို အထက်မှာ ပြန်ချုပ်နိုင်ရမယ်လို့ ပြထားပါတယ်။ ဌာနအလိုက် metric သတ်မှတ်ပုံ မတူရင် ပြန်ပေါင်းတဲ့အခါ အဓိပ္ပာယ် လွဲသွားတတ်တယ်လေ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 503 · Figure 12-8 · Defining and cascading KPIs
         url: urn:isbn:9781312665989
@@ -71,7 +71,7 @@ scenes:
         zoom: 1
   - id: reading-2-2
     chapter: PDF 503 · Figure 12-8 · Defining and cascading KPIs · ဆက်ဖတ်ရန်
-    narration: ဒါကြောင့် စံနှုန်းတူဖို့၊ တွက်မယ့် အချက်အလက် ရှိဖို့၊ ဝန်ထမ်းက တွက်ပုံ နားလည်ဖို့ လိုပါတယ်။
+    narration: အဲဒါကြောင့်ပဲ တစ်ဖွဲ့လုံး စံနှုန်းတူဖို့၊ တွက်ချက်မယ့် အချက်အလက် အပြည့်အစုံ ရှိနေဖို့နဲ့ ဝန်ထမ်းတွေကိုယ်တိုင် တွက်ပုံကို သေချာနားလည်ဖို့ လိုအပ်တာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 503 · Figure 12-8 · Defining and cascading KPIs
         url: urn:isbn:9781312665989
@@ -85,7 +85,7 @@ scenes:
         y: 0.67
   - id: reading-3-1
     chapter: PDF 503 · Figure 12-8 · Context and action
-    narration: Figure ထဲက ကျန်တဲ့အချက်တွေက KPI တစ်ခု မြင်ပြီး ဘာလုပ်ရမလဲဆိုတာနဲ့ ဆိုင်ပါတယ်။ တန်ဖိုးတစ်ခုကို မြင်ရုံနဲ့ မလုံလောက်ဘူး။ သတ်မှတ်ထားတဲ့ target နဲ့ ယှဉ်ပြီး ဘယ်ဘက် ရောက်နေလဲ သိရမယ်။ အဲဒီအခြေအနေကို ဖြေရှင်းနိုင်ဖို့ ဝန်ထမ်းကို လုပ်ပိုင်ခွင့်ပေးပြီး လုပ်ငန်းစဉ်နဲ့ တွဲထားရပါတယ်။ ဌာနတွေ သီးသန့် KPI သတ်မှတ်ကြတဲ့အခါ တစ်ဖက်က အောင်မြင်ဖို့ လုပ်လိုက်တာက တခြားဌာနရဲ့ ရလဒ်ကို ထိခိုက်နိုင်ပါတယ်။
+    narration: Figure 12-8 ထဲက ကျန်တဲ့အချက်တွေကတော့ KPI မြင်ပြီး ဘာဆက်လုပ်ရမလဲဆိုတာနဲ့ ဆိုင်ပါတယ်။ တန်ဖိုးတစ်ခု မြင်ရုံနဲ့ မလုံလောက်ဘဲ၊ သတ်မှတ် target နဲ့ ယှဉ်ပြီး ဘယ်အခြေအနေ ရောက်နေလဲ သိဖို့လိုတာပါ။ ပြီးတော့ ဖြေရှင်းနိုင်အောင် ဝန်ထမ်းကို လုပ်ပိုင်ခွင့်ပေးပြီး လုပ်ငန်းစဉ်နဲ့ တွဲထားရပါတယ်။ ဌာနတွေ သီးသန့် KPI သတ်မှတ်ရင် တစ်ဖက် အောင်မြင်ဖို့ လုပ်လိုက်တာက တခြားဌာနရလဒ်ကို ထိခိုက်နိုင်တာကိုလည်း သတိထားရမယ်နော်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 503 · Figure 12-8 · Context and action
         url: urn:isbn:9781312665989
@@ -98,7 +98,7 @@ scenes:
         zoom: 1
   - id: reading-3-2
     chapter: PDF 503 · Figure 12-8 · Context and action · ဆက်ဖတ်ရန်
-    narration: မသုံးတော့တဲ့ အတိုင်းအတာနဲ့ ရည်မှန်းချက်ကို လမ်းလွဲစေတဲ့ အတိုင်းအတာတွေကို ပုံမှန် ပြန်စစ်ရပါတယ်။
+    narration: အဲဒီအပြင် မသုံးတော့တဲ့ အတိုင်းအတာတွေနဲ့ ရည်မှန်းချက်ကို လမ်းလွဲစေမယ့် အတိုင်းအတာတွေ မကျန်နေအောင်လည်း ပုံမှန် ပြန်စစ်ဆေးနေဖို့ လိုပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 503 · Figure 12-8 · Context and action
         url: urn:isbn:9781312665989

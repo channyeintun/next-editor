@@ -32,7 +32,7 @@ runtime:
 scenes:
   - id: reading-1-1
     chapter: PDF 222 · Customization and fit/gap
-    narration: Customization က လိုအပ်တဲ့ လုပ်ဆောင်ချက်ရဖို့ ရှိပြီးသား code ပြင်တာ ဒါမှမဟုတ် code အသစ်ထည့်တာပါ။ စာအုပ်မှာ ရွေးချယ်စဉ် အကြမ်းဖျင်းလုပ်ထားတဲ့ fit/gap ကို implementation မှာ အသေးစိတ် ပြန်လုပ်ဖို့ ဖော်ပြထားတယ်။ ပြိုင်ဘက်ထက် သီးသန့် အားသာချက်ပေးတဲ့ လုပ်ငန်းစဉ်၊ ဒါမှမဟုတ် စနစ်က မဖြည့်နိုင်တဲ့ compliance နဲ့ reporting လိုအပ်ချက် ရှိမှ အကျိုးတန်နိုင်ပါတယ်။
+    narration: Customization ဆိုတာ လိုအပ်တဲ့ လုပ်ဆောင်ချက် ရဖို့ ရှိပြီးသား code ကို ပြင်တာ၊ ဒါမှမဟုတ် code အသစ် ထည့်တာကို ပြောတာပါ။ Package ရွေးတုန်းက အကြမ်းဖျင်း လုပ်ထားတဲ့ fit/gap ကို implementation အဆင့်မှာ အသေးစိတ် ပြန်လုပ်ရပါမယ်။ ပြိုင်ဘက်ထက် သီးသန့် အားသာချက်ပေးတဲ့ လုပ်ငန်းစဉ် ရှိမှ၊ ဒါမှမဟုတ် စနစ်က မဖြည့်နိုင်တဲ့ compliance နဲ့ reporting လိုအပ်ချက် ရှိမှသာ customization က အကျိုးတန်နိုင်တာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 222 · Customization and fit/gap
         url: urn:isbn:9781312665989
@@ -45,7 +45,7 @@ scenes:
         zoom: 1
   - id: reading-1-2
     chapter: PDF 222 · Customization and fit/gap · ဆက်ဖတ်ရန်
-    narration: Functional specification က ဘာအလုပ်လုပ်ရမလဲ သတ်မှတ်ပြီး technical specification က ဘယ်လို တည်ဆောက်မလဲ ဆိုတာ ချပြတယ်။ အဲဒီနောက် code ဖန်တီး၊ စမ်းသပ်ရလို့ စရိတ်နဲ့အချိန်ကိုပါ ခန့်မှန်းထားဖို့ လိုပါတယ်။
+    narration: Customization လုပ်တော့မယ်ဆိုရင် specification နှစ်မျိုး ရေးရပါတယ်။ Functional specification က ဘာအလုပ်လုပ်ရမလဲ သတ်မှတ်ပေးပြီး၊ technical specification က ဘယ်လို တည်ဆောက်မလဲဆိုတာ ချပြတာပါ။ အဲဒီနောက် code ဖန်တီးပြီး စမ်းသပ်ရဦးမှာ ဖြစ်လို့၊ စရိတ်နဲ့ အချိန်ကိုပါ ကြိုတင်ခန့်မှန်းထားဖို့ လိုပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 222 · Customization and fit/gap
         url: urn:isbn:9781312665989
@@ -59,7 +59,7 @@ scenes:
         y: 0.67
   - id: reading-2-1
     chapter: PDF 222–223 · RICEF · Reports, interfaces and conversions
-    narration: RICEF ရဲ့ ပထမအပိုင်းမှာ reports၊ interfaces နဲ့ conversions ပါပါတယ်။ Standard report ထဲမှာ မရတဲ့၊ စနစ်ဟောင်းကနေ ဆက်လိုတဲ့ ကုမ္ပဏီသီးသန့် report ကို ထပ်ရေးနိုင်တယ်။ Interface က ကျန်မယ့် legacy system ဒါမှမဟုတ် အခြား vendor module နဲ့ ERP ကြား data လွှဲပေးတဲ့ ချိတ်ဆက်မှုပါ။ Database သီးသန့်နှစ်ခုကြား ထုတ်၊ လွှဲ၊ တင်ရတာဖြစ်လို့ စနစ်တစ်ခုထဲက realtime update လို မဖြစ်နိုင်ပါဘူး။
+    narration: အခု RICEF ရဲ့ ပထမအပိုင်းဖြစ်တဲ့ reports၊ interfaces နဲ့ conversions ကို ကြည့်ရအောင်။ Standard report မှာ မပါတဲ့၊ စနစ်ဟောင်းက ဆက်လိုတဲ့ ကုမ္ပဏီသီးသန့် report ကို ထပ်ရေးနိုင်ပါတယ်။ Interface က ကျန်မယ့် legacy system ဒါမှမဟုတ် တခြား vendor module နဲ့ ERP ကြား data လွှဲပေးတာပါ။ Database နှစ်ခုကြား ထုတ်၊ လွှဲ၊ တင်ရတာမို့ စနစ်တစ်ခုတည်းက realtime update လိုတော့ မဖြစ်နိုင်ပါဘူး။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 222–223 · RICEF · Reports, interfaces and conversions
         url: urn:isbn:9781312665989
@@ -73,7 +73,7 @@ scenes:
         y: 0.83
   - id: reading-2-2
     chapter: PDF 222–223 · RICEF · Reports, interfaces and conversions · ဆက်ဖတ်ရန်
-    narration: Conversion က စနစ်ဟောင်းကို အစားထိုးတဲ့အခါ အဲဒီထဲက data ကို ထုတ်ယူပြီး ERP နားလည်မယ့် format ပြောင်းတင်နိုင်အောင် ဖန်တီးတဲ့ program ပါ။
+    narration: နောက်တစ်ခုဖြစ်တဲ့ conversion ကတော့ စနစ်ဟောင်းကို အစားထိုးတဲ့အခါ၊ အဲဒီထဲက data တွေကို ထုတ်ယူပြီး ERP နားလည်မယ့် format ပြောင်းတင်နိုင်အောင် ဖန်တီးပေးတဲ့ program ဖြစ်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 222–223 · RICEF · Reports, interfaces and conversions
         url: urn:isbn:9781312665989
@@ -87,7 +87,7 @@ scenes:
         y: 0.83
   - id: reading-3-1
     chapter: PDF 224 · RICEF · Enhancements, forms and modifications
-    narration: Enhancement ကို vendor က ချန်ပေးထားတဲ့ customer exit နေရာမှာ code ထည့်ပြီး standard အလုပ်အပေါ် အစွမ်းထပ်ဖြည့်လို့ရပါတယ်။ Form က ERP data ကို ယူပြီး ကုမ္ပဏီ စိတ်ကြိုက် output document ထုတ်ပုံကို တည်ဆောက်တာပါ။ Core code ကို တိုက်ရိုက်ပြောင်းတဲ့ modification က သီးခြား customization အမျိုးအစားဖြစ်ပြီး စာအုပ်မှာ အသုံးနည်းတယ်လို့ ဖော်ပြထားတယ်။
+    narration: ဆက်ပြီး RICEF ရဲ့ ကျန်တဲ့အပိုင်းနဲ့ modification ကို ကြည့်ရအောင်။ Enhancement မှာ vendor ချန်ပေးထားတဲ့ customer exit နေရာမှာ code ထည့်ပြီး standard အလုပ်အပေါ် အစွမ်းထပ်ဖြည့်နိုင်ပါတယ်။ Form က ERP data ကို ယူပြီး ကုမ္ပဏီစိတ်ကြိုက် output document ထုတ်ပုံကို တည်ဆောက်တာပါ။ Core code ကို တိုက်ရိုက်ပြင်တဲ့ modification ကတော့ သီးခြား customization အမျိုးအစားဖြစ်ပြီး၊ ဒီစာမျက်နှာမှာ ဖော်ပြထားသလို အသုံးနည်းပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 224 · RICEF · Enhancements, forms and modifications
         url: urn:isbn:9781312665989
@@ -100,7 +100,7 @@ scenes:
         zoom: 1
   - id: reading-3-2
     chapter: PDF 224 · RICEF · Enhancements, forms and modifications · ဆက်ဖတ်ရန်
-    narration: Core ကို ပြောင်းရလို့ steering committee အတည်ပြုချက်နဲ့ vendor မှတ်တမ်း လိုပါတယ်။ Upgrade က အဲဒီ code ကို ဖုံးသွားနိုင်လို့ ပြောင်းထားတာတွေ ပြန်လုပ်ဖို့ အချိန်နဲ့ငွေ လိုလာနိုင်တယ်။
+    narration: ဘာကြောင့် အသုံးနည်းရတာလဲဆိုတော့ core ကို တိုက်ရိုက်ပြောင်းရလို့ steering committee အတည်ပြုချက်နဲ့ vendor မှတ်တမ်း လိုအပ်ပါတယ်။ ဒါ့အပြင် upgrade လုပ်တဲ့အခါ အဲဒီ code ကို ဖုံးသွားနိုင်လို့၊ ပြောင်းထားတာတွေ ပြန်လုပ်ဖို့ အချိန်နဲ့ ငွေ ထပ်ကုန်လာနိုင်တာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 224 · RICEF · Enhancements, forms and modifications
         url: urn:isbn:9781312665989
@@ -114,7 +114,7 @@ scenes:
         y: 0.67
   - id: reading-4-1
     chapter: PDF 224–226 · Customization risks and retro-fit
-    narration: Custom code တိုးလာရင် specification ရေးတာ၊ programming နဲ့ testing စရိတ်တွေ တက်တယ်။ စာအုပ်မှာ SAP customization အတွက် ABAP ကျွမ်းကျင်သူ ငှားရနိုင်တာကို ဥပမာပေးထားတယ်။ Deadline မီဖို့ testing လျှော့မိရင် စနစ်မတည်ငြိမ်တော့ဘဲ training နဲ့ change management အတွက် သုံးရမယ့် အာရုံလည်း လျော့နိုင်တယ်။ Version အသစ်ပေါ်မှာ အရင် customization ပြန်လုပ်ရတာကို retro-fit လို့ ခေါ်ပါတယ်။
+    narration: အခု customization ရဲ့ အန္တရာယ်တွေကို ကြည့်မယ်နော်။ Custom code များလာရင် specification၊ programming နဲ့ testing စရိတ်တွေ တက်လာပါတယ်။ ဥပမာ SAP customization အတွက် ABAP ကျွမ်းကျင်သူ ငှားရတာမျိုးပေါ့။ Deadline မီဖို့ testing လျှော့မိရင် စနစ်မတည်ငြိမ်ဘဲ training နဲ့ change management ဘက် အာရုံလျော့နိုင်ပါတယ်။ Version အသစ်ပေါ်မှာ အရင် customization ပြန်လုပ်ရတာကိုတော့ retro-fit လို့ ခေါ်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 224–226 · Customization risks and retro-fit
         url: urn:isbn:9781312665989
@@ -128,7 +128,7 @@ scenes:
         y: 0.78
   - id: reading-4-2
     chapter: PDF 224–226 · Customization risks and retro-fit · ဆက်ဖတ်ရန်
-    narration: Vendor က ကိုယ်မရေးထားတဲ့ code ကို support ပေးမပေးလည်း စစ်ရတယ်။ အဲဒီလိုအပ်ချက်ကို vendor က နောင် configuration option အဖြစ် ထည့်ပေးနိုင်မလား မေးကြည့်ခြင်းက စာအုပ်ထဲက တခြားနည်းတစ်ခုပါ။
+    narration: ဒါ့အပြင် vendor က သူတို့မရေးထားတဲ့ code ကို support ပေးမပေးလည်း သေချာစစ်ရပါမယ်။ တခြားနည်းတစ်ခုအနေနဲ့တော့ အဲဒီလိုအပ်ချက်ကို vendor က နောက်ပိုင်း configuration option အဖြစ် ထည့်ပေးနိုင်မလား မေးကြည့်လို့ ရပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 224–226 · Customization risks and retro-fit
         url: urn:isbn:9781312665989
@@ -142,7 +142,7 @@ scenes:
         y: 0.78
   - id: reading-5-1
     chapter: PDF 226 · Bolt-on technology
-    narration: Bolt-on ဆိုတာ ERP မှာ မရှိသေးတဲ့ လုပ်ဆောင်ချက်ကို ဖြည့်ပေးမယ့် ပြင်ပ software ပါ။ စာအုပ်က supply chain အခန်းထဲမှာ ဆက်သင်မယ့် RFID နဲ့ EDI ကို ဥပမာပေးထားတယ်။ Vendor က fully integrated လို့ ပြောရင် data တစ်ခါပဲ သိမ်းပြီး စနစ်အားလုံး ချက်ချင်းပြောင်းသလား၊ သီးခြား database တွေကြား interface နဲ့ ထုတ်သွင်းနေရသလား မေးရပါတယ်။
+    narration: နောက်တစ်ခုက bolt-on နည်းပညာပါ။ Bolt-on ဆိုတာ ERP မှာ မရှိသေးတဲ့ လုပ်ဆောင်ချက်ကို ဖြည့်ပေးတဲ့ ပြင်ပ software ဖြစ်ပါတယ်။ ဥပမာ supply chain အခန်းမှာ ဆက်လေ့လာရမယ့် RFID နဲ့ EDI တို့လိုမျိုးပေါ့။ Vendor က fully integrated လို့ ပြောလာရင်၊ data တစ်ခါပဲ သိမ်းပြီး စနစ်အားလုံး ချက်ချင်းပြောင်းသလား၊ ဒါမှမဟုတ် သီးခြား database တွေကြား interface နဲ့ ထုတ်သွင်းနေရသလားဆိုတာ သေချာမေးကြည့်ရပါမယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 226 · Bolt-on technology
         url: urn:isbn:9781312665989
@@ -156,7 +156,7 @@ scenes:
         y: 0.49
   - id: reading-5-2
     chapter: PDF 226 · Bolt-on technology · ဆက်ဖတ်ရန်
-    narration: စနစ်နှစ်ခုက သီးခြားဆိုရင် interface လုပ်ပေးရမယ့်အလုပ်နဲ့ နောက်ပိုင်း ထိန်းရမယ့်စရိတ် အပိုရှိနိုင်တယ်။
+    narration: ဘာကြောင့်လဲဆိုတော့ စနစ်နှစ်ခုက သီးခြားစီ ဖြစ်နေရင်၊ interface ချိတ်ပေးရမယ့် အလုပ်နဲ့ နောက်ပိုင်း ထိန်းသိမ်းရမယ့် စရိတ်တွေ အပိုတက်လာနိုင်လို့ပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 226 · Bolt-on technology
         url: urn:isbn:9781312665989
@@ -170,7 +170,7 @@ scenes:
         y: 0.49
   - id: reading-6-1
     chapter: PDF 226–227 · Conference Room Pilots
-    narration: Conference room pilot မှာ လက်တွေ့ လုပ်ငန်းအဆင့်တွေကို ERP ပေါ် အစအဆုံး စမ်းကြပါတယ်။ Package ရွေးစဉ်မှာ fit နဲ့ gap ကို စစ်ဖို့ သုံးနိုင်သလို implementation တစ်လျှောက် to-be workflow ကို မှတ်တမ်းတင်ဖို့၊ configuration ဆုံးဖြတ်ဖို့နဲ့ လိုအပ်တဲ့ customization ကို ရှာဖို့ သုံးနိုင်တယ်။ လုပ်ငန်းစဉ်အသစ်ကြောင့် ဘယ်ဌာနနဲ့ ဘယ်လူတွေရဲ့ အလုပ်ပြောင်းမလဲ စမ်းသပ်ရာမှာ တွေ့လာမယ်။
+    narration: နောက်ဆုံးအနေနဲ့ conference room pilot အကြောင်း ကြည့်ရအောင်။ ဒီမှာ လက်တွေ့ လုပ်ငန်းအဆင့်တွေကို ERP ပေါ် အစအဆုံး စမ်းသပ်ကြပါတယ်။ Package ရွေးတုန်းက fit နဲ့ gap စစ်ဖို့ သုံးနိုင်သလို၊ implementation တစ်လျှောက် to-be workflow မှတ်တမ်းတင်ဖို့၊ configuration ဆုံးဖြတ်ဖို့နဲ့ လိုအပ်တဲ့ customization ရှာဖို့လည်း သုံးနိုင်ပါတယ်။ စမ်းသပ်ရင်း လုပ်ငန်းစဉ်အသစ်ကြောင့် ဘယ်ဌာနနဲ့ ဘယ်သူတွေရဲ့ အလုပ်ပြောင်းမလဲ မြင်လာမှာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 226–227 · Conference Room Pilots
         url: urn:isbn:9781312665989
@@ -184,7 +184,7 @@ scenes:
         y: 0.88
   - id: reading-6-2
     chapter: PDF 226–227 · Conference Room Pilots · ဆက်ဖတ်ရန်
-    narration: အဲဒါက training နဲ့ change-management effort ကို ခန့်မှန်းရာမှာ အသုံးဝင်ပြီး go-live မတိုင်ခင် စနစ်ကို နောက်ထပ် စစ်ဆေးခွင့်လည်း ရပါတယ်။
+    narration: အဲဒီလို ကြိုမြင်ထားနိုင်တာက training နဲ့ change-management effort ကို ခန့်မှန်းဖို့ အများကြီး အသုံးဝင်ပါတယ်။ ဒါ့အပြင် go-live မတိုင်ခင် စနစ်ကို နောက်တစ်ကြိမ် ထပ်စစ်ဆေးခွင့်လည်း ရလိုက်တာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 226–227 · Conference Room Pilots
         url: urn:isbn:9781312665989

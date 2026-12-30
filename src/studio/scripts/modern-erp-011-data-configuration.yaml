@@ -32,7 +32,7 @@ runtime:
 scenes:
   - id: reading-1-1
     chapter: PDF 79–80 · Master, transaction and configuration data
-    narration: Supplier နဲ့ inventory item ကို ဖော်ပြတဲ့ master data က အခြေခံမှတ်တမ်းဖြစ်လို့ အတော်လေး တည်ငြိမ်တယ်။ Purchase order၊ invoice နဲ့ payroll disbursement က အလုပ်တစ်ခု ဖြစ်သွားတိုင်း ထွက်လာတဲ့ transaction data ပါ။ Purchase order တစ်စောင် မှတ်တဲ့အခါ ဘယ် supplier နဲ့ ဘယ်ပစ္စည်းလဲဆိုတာ သိဖို့ master data ကို ပြန်ကိုးကားတယ်။
+    narration: ERP ထဲက data အမျိုးအစားတွေကို ခွဲကြည့်ရအောင်။ Supplier နဲ့ inventory item ကို ဖော်ပြတဲ့ master data က အခြေခံမှတ်တမ်း ဖြစ်လို့ အတော်လေး တည်ငြိမ်ပါတယ်။ Purchase order၊ invoice နဲ့ payroll disbursement တို့ကတော့ အလုပ်တစ်ခု ဖြစ်သွားတိုင်း ထွက်လာတဲ့ transaction data ပါ။ Purchase order တစ်စောင် မှတ်တဲ့အခါ ဘယ် supplier နဲ့ ဘယ်ပစ္စည်းလဲ သိဖို့ master data ကို ပြန်ကိုးကားရတာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 79–80 · Master, transaction and configuration data
         url: urn:isbn:9781312665989
@@ -45,7 +45,7 @@ scenes:
         zoom: 1
   - id: reading-1-2
     chapter: PDF 79–80 · Master, transaction and configuration data · ဆက်ဖတ်ရန်
-    narration: Fiscal year end၊ currency၊ default language၊ plant နဲ့ warehouse ဖွဲ့စည်းပုံလို ရွေးထားတဲ့ တန်ဖိုးတွေက configuration data ပါ။ Project team ရွေးထားတဲ့ parameter တွေကို configuration table တွေထဲမှာ သိမ်းတယ်။
+    narration: တတိယတစ်မျိုးကတော့ configuration data ပါ။ Fiscal year end၊ currency၊ default language၊ plant နဲ့ warehouse ဖွဲ့စည်းပုံလို ရွေးချယ်သတ်မှတ်ထားတဲ့ တန်ဖိုးတွေ ဖြစ်ပါတယ်။ Project team ရွေးထားတဲ့ အဲဒီ parameter တွေကို configuration table တွေထဲမှာ သိမ်းထားတာလေ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 79–80 · Master, transaction and configuration data
         url: urn:isbn:9781312665989
@@ -58,7 +58,7 @@ scenes:
         zoom: 1
   - id: reading-2-1
     chapter: PDF 81 · Figure 2-8 · NetSuite Accounting Preferences
-    narration: Customer ရဲ့ credit limit ကျော်တော့မယ်ဆိုရင် NetSuite preference မှာ warn လုပ်ပေးရုံနဲ့ hold လုပ်ထားပြီး အရောင်းကို တားတာ ရွေးလို့ရတယ်။ Figure 2-8 မှာ closed period ထဲ journal entry ဝင်ခွင့်နဲ့ audit trail အတွက် reversing entry သုံးတာကိုပါ ရှာပါ။ လုပ်ငန်းစည်းမျဉ်း ပြောင်းသွားတဲ့အခါ software code ထဲကို တိုက်ရိုက်ဝင်ပြင်စရာ မလိုဘဲ vendor ပေးထားတဲ့ option ထဲက ရွေးထားလို့ configuration လို့ ခေါ်တာပါ။
+    narration: Customer ရဲ့ credit limit ကျော်တော့မယ်ဆိုရင် NetSuite preference မှာ warn လုပ်ပေးရုံလား၊ hold လုပ်ပြီး အရောင်းကို တားမလား ရွေးလို့ရပါတယ်။ Figure 2-8 ထဲမှာ closed period ထဲ journal entry ဝင်ခွင့်နဲ့ audit trail အတွက် reversing entry သုံးတာကိုပါ ရှာကြည့်ရအောင်။ လုပ်ငန်းစည်းမျဉ်း ပြောင်းတဲ့အခါ software code ထဲ တိုက်ရိုက် မပြင်ဘဲ vendor ပေးထားတဲ့ option ထဲက ရွေးနိုင်လို့ configuration လို့ ခေါ်တာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 81 · Figure 2-8 · NetSuite Accounting Preferences
         url: urn:isbn:9781312665989
@@ -71,7 +71,7 @@ scenes:
         zoom: 1
   - id: reading-3-1
     chapter: PDF 82 · Customization
-    narration: လိုတဲ့ form၊ field၊ table ဆက်နွှယ်မှု သို့မဟုတ် workflow အဆင့် တကယ် မပါလာဘူးဆိုရင် configuration နဲ့ ဖြေရှင်းလို့ ရမရ အရင် စစ်တယ်။ ရှိပြီးသား option တွေနဲ့ လုပ်မရတော့မှ code ထည့်ပြီး လုပ်ငန်းနဲ့ ကိုက်အောင် ပြင်တာကို customization လို့ ခေါ်တယ်။ စာအုပ်က SAP မှာ ဒီအလုပ်အတွက် ABAP ကျွမ်းကျင်သူ လိုနိုင်တာကို ဥပမာပေးထားတယ်။
+    narration: ဒါဆို လိုအပ်တဲ့ form၊ field၊ table ဆက်နွှယ်မှု ဒါမှမဟုတ် workflow အဆင့် တကယ် မပါလာဘူးဆိုရင် ဘယ်လို လုပ်မလဲ။ Configuration နဲ့ ဖြေရှင်းလို့ ရမရ အရင် စစ်ကြည့်ရပါတယ်။ ရှိပြီးသား option တွေနဲ့ လုပ်မရတော့မှ code ထည့်ပြီး လုပ်ငန်းနဲ့ ကိုက်အောင် ပြင်တာကို customization လို့ ခေါ်တာပါ။ ဥပမာ SAP မှာဆို ဒီအလုပ်အတွက် ABAP ကျွမ်းကျင်သူ လိုအပ်နိုင်တာကို ဒီစာမျက်နှာမှာ ပြထားပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 82 · Customization
         url: urn:isbn:9781312665989
@@ -84,7 +84,7 @@ scenes:
         zoom: 1
   - id: reading-3-2
     chapter: PDF 82 · Customization · ဆက်ဖတ်ရန်
-    narration: အဲဒီပြင်ဆင်ချက်ကို လုပ်ချိန်နဲ့ စရိတ်အပြင် နောက်ပိုင်း ထိန်းသိမ်းနိုင်မယ့် လူရှိမရှိ စဉ်းစားရသေးတယ်။
+    narration: ဒါ့အပြင် အဲဒီပြင်ဆင်ချက်အတွက် ကြာမယ့်အချိန်နဲ့ ကုန်ကျစရိတ်တင် မကဘဲ၊ နောက်ပိုင်း ဆက်ထိန်းသိမ်းပေးနိုင်မယ့် လူ ရှိမရှိကိုပါ ထည့်စဉ်းစားရပါသေးတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 82 · Customization
         url: urn:isbn:9781312665989

@@ -32,7 +32,7 @@ runtime:
 scenes:
   - id: reading-1-1
     chapter: PDF 41 · Inventory control and MRP
-    narration: ၁၉၆၀ ပြည့်နှစ်တွေက inventory control package တွေက လက်ကျန် raw material ကို စောင့်ကြည့်ပြီး ဘယ်ပစ္စည်းကို ဘယ်တော့ ပြန်မှာရမလဲ ကူညီတယ်။ ၁၉၇၀ ပြည့်နှစ်တွေက MRP မှာ ထုတ်လုပ်ဖို့လိုတဲ့ finished goods အရေအတွက်ကနေ လိုမယ့် raw material ရဲ့ ပမာဏနဲ့ အချိန်ကို ပြန်တွက်တယ်။ ဝယ်ယူရမယ့် schedule နဲ့ ထုတ်လုပ်ရေး schedule ကို ထုတ်ပေးနိုင်လာတယ်။
+    narration: ERP ဘယ်လို ဖြစ်လာသလဲ ကြည့်ရအောင်။ ၁၉၆၀ ပြည့်နှစ်တွေက inventory control package တွေက လက်ကျန် raw material စောင့်ကြည့်ပြီး ဘယ်ပစ္စည်း ဘယ်တော့ ပြန်မှာရမလဲ ကူညီပေးတာပါ။ ၁၉၇၀ ပြည့်နှစ်တွေက MRP မှာတော့ ထုတ်လုပ်မယ့် finished goods အရေအတွက်ကနေ လိုမယ့် raw material ပမာဏနဲ့ အချိန်ကို ပြန်တွက်ပြီး၊ ဝယ်ယူရေး schedule နဲ့ ထုတ်လုပ်ရေး schedule ကို ထုတ်ပေးနိုင်လာပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 41 · Inventory control and MRP
         url: urn:isbn:9781312665989
@@ -45,7 +45,7 @@ scenes:
         zoom: 1
   - id: reading-1-2
     chapter: PDF 41 · Inventory control and MRP · ဆက်ဖတ်ရန်
-    narration: Inventory လက်ကျန်ကြည့်တာကနေ လိုအပ်ချက်ကို စီစဉ်တွက်ချက်တဲ့အထိ တိုးလာတာကို မှတ်ပါ။
+    narration: ဒီတော့ inventory လက်ကျန် ကြည့်ရုံကနေ လိုအပ်ချက်ကို စီစဉ်တွက်ချက်တဲ့အထိ တိုးတက်လာတာကို မှတ်ထားပါနော်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 41 · Inventory control and MRP
         url: urn:isbn:9781312665989
@@ -59,7 +59,7 @@ scenes:
         y: 0.67
   - id: reading-2-1
     chapter: PDF 42–43 · Figure 1-4 · From MRP II to extended ERP
-    narration: ၁၉၈၀ ပြည့်နှစ်တွေက MRP II မှာ ပစ္စည်းလက်ခံတဲ့နေရာကနေ ထုတ်လုပ်ပြီး customer ဆီ ပို့တဲ့အထိ စီစဉ်လာတယ်။ Capacity၊ demand forecast၊ quality နဲ့ ထုတ်လုပ်ရေးကို ဘဏ္ဍာရေးစီမံချက်နဲ့ ချိတ်ပေးတယ်။ ERP ရောက်တဲ့အခါ စက်ရုံဘက်အပြင် လုပ်ငန်းတစ်ခုလုံးရဲ့ resource တွေပါ ဝင်လာတယ်။ စာအုပ်က Y2K နဲ့ client-server ဆီ ပြောင်းလိုမှုကို အစောပိုင်း ERP အားပေးခဲ့တဲ့ အကြောင်းရင်းတွေထဲမှာ ထည့်ထားတယ်။
+    narration: ၁၉၈၀ ပြည့်နှစ်တွေက MRP II မှာ ပစ္စည်းလက်ခံချိန်ကနေ ထုတ်လုပ်ပြီး customer ဆီ ပို့တဲ့အထိ စီစဉ်လာပါတယ်။ Capacity၊ demand forecast၊ quality နဲ့ ထုတ်လုပ်ရေးကို ဘဏ္ဍာရေးစီမံချက်နဲ့ ချိတ်ပေးတာပါ။ ERP ရောက်တော့ စက်ရုံအပြင် လုပ်ငန်းတစ်ခုလုံးရဲ့ resource တွေ ဝင်လာတာပေါ့။ အစောပိုင်း ERP ကို အားပေးခဲ့တဲ့ အကြောင်းရင်းတွေထဲမှာ Y2K နဲ့ client-server ဆီ ပြောင်းချင်တာလည်း ပါဝင်တာ တွေ့ရမှာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 42–43 · Figure 1-4 · From MRP II to extended ERP
         url: urn:isbn:9781312665989
@@ -72,7 +72,7 @@ scenes:
         zoom: 1
   - id: reading-2-2
     chapter: PDF 42–43 · Figure 1-4 · From MRP II to extended ERP · ဆက်ဖတ်ရန်
-    narration: နောက် PDF စာမျက်နှာမှာ ဆက်ထားတဲ့ Figure 1-4 ကို ဖတ်ရင် web ပေါ်က extended ERP က CRM၊ SCM နဲ့ PLM အထိ ချဲ့လာတဲ့ အဆင့်ကို မြင်ရမယ်။
+    narration: အဲဒီကနေ နောက်စာမျက်နှာက Figure 1-4 ကို ဆက်ကြည့်ရင်တော့၊ web ပေါ်က extended ERP ဟာ CRM၊ SCM နဲ့ PLM အထိ ချဲ့ထွင်လာတဲ့ အဆင့်ကို မြင်ရမှာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 42–43 · Figure 1-4 · From MRP II to extended ERP
         url: urn:isbn:9781312665989
@@ -85,7 +85,7 @@ scenes:
         zoom: 1
   - id: reading-3-1
     chapter: PDF 44–45 · Figure 1-5 · Tier characteristics
-    narration: Figure 1-5 မှာ complexity၊ ownership cost၊ industry solution အရေအတွက်နဲ့ လုပ်ငန်းအရွယ်တို့ကို တန်းညှိကြည့်ပါ။ Tier 1 က ကမ္ဘာအနှံ့ subsidiary တွေရှိတဲ့ အုပ်စုကြီးကို ကိုင်နိုင်ဖို့ ရည်ရွယ်တယ်။ Tier 2 က mid-market နဲ့ site တစ်ခု သို့မဟုတ် အများအပြားအတွက် ပိုကျစ်လျစ်တဲ့ solution ပေးတယ်။
+    narration: အခု vendor tier တွေဘက်ကို ဆက်ကြည့်ရအောင်။ Figure 1-5 ထဲမှာ complexity၊ ownership cost၊ industry solution အရေအတွက်နဲ့ လုပ်ငန်းအရွယ်တွေကို ယှဉ်ကြည့်ကြည့်ပါနော်။ Tier 1 က ကမ္ဘာအနှံ့ subsidiary တွေရှိတဲ့ အုပ်စုကြီးတွေကို ကိုင်တွယ်နိုင်ဖို့ ရည်ရွယ်ထားတာပါ။ Tier 2 ကတော့ mid-market နဲ့ site တစ်ခု ဒါမှမဟုတ် အများအပြားအတွက် ပိုကျစ်လျစ်တဲ့ solution ပေးပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 44–45 · Figure 1-5 · Tier characteristics
         url: urn:isbn:9781312665989
@@ -98,7 +98,7 @@ scenes:
         zoom: 1
   - id: reading-3-2
     chapter: PDF 44–45 · Figure 1-5 · Tier characteristics · ဆက်ဖတ်ရန်
-    narration: Tier 1 vendor တွေက mid-market ဆီ ပုံစံချုံ့ပြီး ဆင်းလာသလို Tier 2 vendor တွေကလည်း ပိုကြီးတဲ့ company တွေကို ကိုင်နိုင်အောင် ချဲ့လာကြတယ်။ နောက်စာမျက်နှာက Tier 3 ရဲ့ ဈေးကွက်အရွယ်နဲ့ လုပ်ငန်းတစ်မျိုးထဲ နက်ရှိုင်းစွာ ကိုင်နည်းကို ဆက်ဖတ်ပါ။
+    narration: စိတ်ဝင်စားစရာက Tier 1 vendor တွေက mid-market ဆီ ပုံစံချုံ့ပြီး ဆင်းလာသလို၊ Tier 2 vendor တွေကလည်း ပိုကြီးတဲ့ company တွေကို ကိုင်တွယ်နိုင်အောင် ချဲ့လာကြတာပါပဲ။ နောက်စာမျက်နှာက Tier 3 ရဲ့ ဈေးကွက်အရွယ်နဲ့ လုပ်ငန်းတစ်မျိုးထဲ နက်နက်ရှိုင်းရှိုင်း ကိုင်တွယ်ပုံကို ဆက်ကြည့်ရအောင်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 44–45 · Figure 1-5 · Tier characteristics
         url: urn:isbn:9781312665989
@@ -111,7 +111,7 @@ scenes:
         zoom: 1
   - id: reading-4-1
     chapter: PDF 46 · Figure 1-6 · Sample vendors
-    narration: Tier 3 package တွေက လုပ်ငန်းအမျိုးမျိုး လွှမ်းခြုံမှုနည်းပေမဲ့ ကိုယ်ရည်ရွယ်တဲ့ industry မှာ လိုအပ်တဲ့ function ကို နက်နက်ရှိုင်းရှိုင်း ပေးနိုင်တယ်။ Ownership cost နည်းပြီး site နည်းတဲ့ company တွေကို ရည်ရွယ်တယ်။ Figure 1-6 က ၂၀၁၅ စာအုပ်ထဲက vendor နမူနာစာရင်းပါ။ SAP နဲ့ Oracle တို့ရဲ့ Tier 1 အနေအထားကို Oracle ရဲ့ PeopleSoft၊ JD Edwards နဲ့ Fusion အကြောင်း ဖော်ပြချက်နဲ့ တွဲကြည့်ပါ။
+    narration: Tier 3 package တွေက လုပ်ငန်းအမျိုးမျိုး လွှမ်းခြုံမှုနည်းပေမဲ့၊ ရည်ရွယ်တဲ့ industry မှာ လိုတဲ့ function ကို နက်နက်ရှိုင်းရှိုင်း ပေးနိုင်ပါတယ်။ Ownership cost နည်းပြီး site နည်းတဲ့ company တွေကို ရည်ရွယ်တာပါ။ Figure 1-6 က ၂၀၁၅ စာအုပ်ထဲက vendor နမူနာစာရင်းပါ။ SAP နဲ့ Oracle ရဲ့ Tier 1 အနေအထားကို Oracle ရဲ့ PeopleSoft၊ JD Edwards နဲ့ Fusion ဖော်ပြချက်နဲ့ တွဲကြည့်ကြည့်ပါနော်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 46 · Figure 1-6 · Sample vendors
         url: urn:isbn:9781312665989
@@ -124,7 +124,7 @@ scenes:
         zoom: 1
   - id: reading-4-2
     chapter: PDF 46 · Figure 1-6 · Sample vendors · ဆက်ဖတ်ရန်
-    narration: ကိုယ် package ရွေးချယ်ရမယ့်အခါ vendor နာမည်ထက် ကိုယ့်လုပ်ငန်းအရွယ်၊ industry နဲ့ လိုအပ်တဲ့ function ကို အခြေခံပြီး ကိုက်မကိုက် စစ်ရမယ်။
+    narration: ဒါကြောင့် ကိုယ်တိုင် package ရွေးချယ်ရမယ့်အခါ vendor နာမည်တစ်ခုတည်းကို မကြည့်ဘဲ၊ ကိုယ့်လုပ်ငန်းအရွယ်၊ industry နဲ့ လိုအပ်တဲ့ function တွေကို အခြေခံပြီး ကိုက်မကိုက် သေချာ စစ်ဆေးရမှာ ဖြစ်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 46 · Figure 1-6 · Sample vendors
         url: urn:isbn:9781312665989

@@ -32,7 +32,7 @@ runtime:
 scenes:
   - id: reading-1-1
     chapter: PDF 293 · Cost center accounting
-    narration: စာရင်းဌာန၊ ပြုပြင်ထိန်းသိမ်းရေး ဒါမှမဟုတ် HR တို့ကို ကုန်ကျစရိတ် ဖြစ်ပေါ်ရာနေရာအဖြစ် သတ်မှတ်လို့ရတယ်။ Cost center ရဲ့ တာဝန်က ကုန်ကျစရိတ် ထိန်းဖို့ဖြစ်ပြီး ကိုယ်တိုင်ရောင်းပြီး ဝင်ငွေထုတ်ဖို့ မလိုဘူး။ ကာလအလိုက် အမှန်ကုန်တာကို ဘတ်ဂျက်နဲ့ ယှဉ်ရင် ကွာဟချက် မြင်ရတယ်။ စာအုပ်ထဲမှာ IT help desk ကို ဌာနအများသုံးကြလို့ ဝန်ထမ်းဦးရေအလိုက် အဲဒီစရိတ်ကို ပြန်ခွဲပေးနိုင်တယ်။
+    narration: ဒီသင်ခန်းစာမှာ cost center ကနေ စ ကြည့်ရအောင်။ စာရင်းဌာန၊ ပြုပြင်ထိန်းသိမ်းရေး ဒါမှမဟုတ် HR တို့ကို ကုန်ကျစရိတ် ဖြစ်ပေါ်ရာနေရာအဖြစ် သတ်မှတ်လို့ ရပါတယ်။ Cost center ရဲ့ တာဝန်က စရိတ်ထိန်းဖို့ဖြစ်ပြီး ကိုယ်တိုင်ရောင်းပြီး ဝင်ငွေရှာဖို့ မလိုပါဘူး။ ကာလအလိုက် တကယ်ကုန်တာကို ဘတ်ဂျက်နဲ့ ယှဉ်လိုက်ရင် ကွာဟချက် မြင်ရတာပေါ့။ ဥပမာ ဒီစာမျက်နှာက IT help desk ကို ဌာနအများကြီး သုံးကြလို့ ဝန်ထမ်းဦးရေအလိုက် အဲဒီစရိတ်ကို ပြန်ခွဲပေးနိုင်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 293 · Cost center accounting
         url: urn:isbn:9781312665989
@@ -45,7 +45,7 @@ scenes:
         zoom: 1
   - id: reading-1-2
     chapter: PDF 293 · Cost center accounting · ဆက်ဖတ်ရန်
-    narration: စက်နာရီနဲ့ အဆောက်အအုံအကျယ်တို့လို စရိတ်တစ်မျိုးစီအတွက် အကြောင်းရင်းမတူလို့ driver ရွေးပုံ ကွာပါတယ်။
+    narration: အဲဒီလို ခွဲပေးတဲ့အခါ စက်နာရီနဲ့ အဆောက်အအုံအကျယ်တို့လို စရိတ်တစ်မျိုးစီအတွက် ဖြစ်စေတဲ့ အကြောင်းရင်း မတူတာမို့ driver ရွေးပုံချင်းလည်း ကွာသွားပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 293 · Cost center accounting
         url: urn:isbn:9781312665989
@@ -59,7 +59,7 @@ scenes:
         y: 0.67
   - id: reading-2-1
     chapter: PDF 293–294 · Figure 7-6 · Rent allocation
-    narration: Figure 7-6 မှာ အုပ်ချုပ်ရေးဌာနဆီ တင်ထားတဲ့ အိမ်ငှားခ ဒေါ်လာ ၁၅,၀၀၀ ကို ကြည့်ပါ။ အဆောက်အအုံ ဧရိယာ ၁၀,၀၀၀ စတုရန်းပေ နဲ့စားရင် တစ်စတုရန်းပေ ဒေါ်လာ ၁ ဒသမ ၅၀ ရတယ်။ စာရင်းဌာန သုံးတဲ့ ၈၀၀ စတုရန်းပေအတွက် ဒေါ်လာ ၁,၂၀၀ ကျတယ်။ Accounting department က cost center ဖြစ်ပြီး square footage က driver ပါ။ ငှားခအားလုံးကို အစက ဘယ်ဌာနဆီ တင်ခဲ့လဲနဲ့ နောက်ဆုံး ဘယ်သူက ဘယ်လောက်ခံရသလဲ ခွဲကြည့်ပါ။
+    narration: အခု Figure 7-6 ထဲက အုပ်ချုပ်ရေးဌာနဆီ တင်ထားတဲ့ အိမ်ငှားခ ဒေါ်လာ ၁၅,၀၀၀ ကို ကြည့်ရအောင်။ အဆောက်အအုံ ၁၀,၀၀၀ စတုရန်းပေနဲ့ စားရင် တစ်စတုရန်းပေ ဒေါ်လာ ၁ ဒသမ ၅၀ ရပါတယ်။ ဒီတော့ စာရင်းဌာန သုံးတဲ့ ၈၀၀ စတုရန်းပေအတွက် ဒေါ်လာ ၁,၂၀၀ ကျတာပေါ့။ Accounting department က cost center ဖြစ်ပြီး square footage က driver ပါ။ အစက ငှားခအားလုံး ဘယ်ဌာနဆီ တင်ခဲ့လဲနဲ့၊ နောက်ဆုံး ဘယ်သူ ဘယ်လောက်ခံရလဲ ခွဲကြည့်ပါနော်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 293–294 · Figure 7-6 · Rent allocation
         url: urn:isbn:9781312665989
@@ -73,7 +73,7 @@ scenes:
         y: 0.08
   - id: reading-3-1
     chapter: PDF 295 · Profit and investment centers
-    narration: Profit center မန်နေဂျာဆီမှာ စရိတ်တင်မက ဝင်ငွေထုတ်ဖို့ပါ တာဝန်ရှိတယ်။ ပစ္စည်းဈေးသတ်မှတ်တာနဲ့ လုပ်ငန်းသုံးစရိတ်ကို ဆုံးဖြတ်ခွင့် ရလာတယ်။ စာအုပ်က hardware ဆိုင်မှာ lawn and garden ဌာနနဲ့ tools ဌာနကို အပိုင်းခွဲပြထားတယ်။ Fixed asset တွေကို ထိရောက်စွာ သုံးဖို့လည်း တာဝန်ယူပြီး လုပ်ငန်းစဉ်အစအဆုံးကို ကြီးကြပ်ရရင် investment center ဖြစ်တယ်။ ဒီအဆင့်မှာ return on investment နဲ့ residual income ကိုပါ ကြည့်နိုင်တယ်။
+    narration: နောက်တစ်ဆင့်ဖြစ်တဲ့ profit center မှာ မန်နေဂျာဟာ စရိတ်တင်မက ဝင်ငွေရှာဖို့ပါ တာဝန်ရှိပြီး ပစ္စည်းဈေးနဲ့ လုပ်ငန်းသုံးစရိတ် ဆုံးဖြတ်ခွင့် ရလာပါတယ်။ ဒီစာမျက်နှာက hardware ဆိုင်ဥပမာမှာ lawn and garden ဌာနနဲ့ tools ဌာနကို ခွဲပြထားတာ တွေ့ရမှာပါ။ Fixed asset တွေကိုပါ ထိထိရောက်ရောက် သုံးဖို့ တာဝန်ယူပြီး လုပ်ငန်းစဉ်အစအဆုံး ကြီးကြပ်ရရင် investment center ဖြစ်သွားပါတယ်။ ဒီအဆင့်မှာ return on investment နဲ့ residual income ကိုပါ ကြည့်နိုင်တာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 295 · Profit and investment centers
         url: urn:isbn:9781312665989
@@ -87,7 +87,7 @@ scenes:
         y: 0
   - id: reading-3-2
     chapter: PDF 295 · Profit and investment centers · ဆက်ဖတ်ရန်
-    narration: ERP မှာဆို profit center ဆီ fixed asset တွေ ချိတ်ထားတဲ့ပုံစံနဲ့ ဖော်ပြတယ်။
+    narration: ERP စနစ်ထဲမှာဆိုရင်တော့ အဲဒီ investment center ကို profit center ဆီ fixed asset တွေ ချိတ်ဆက်ထားတဲ့ ပုံစံမျိုးနဲ့ ဖော်ပြပေးတာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 295 · Profit and investment centers
         url: urn:isbn:9781312665989
@@ -101,7 +101,7 @@ scenes:
         y: 0
   - id: reading-4-1
     chapter: PDF 305 · Questions to Consider · Centers and modules
-    narration: အခန်းအဆုံးက cost၊ profit နဲ့ investment center ခွဲခိုင်းတဲ့ မေးခွန်းကို ဖြေကြည့်ပါ။ စရိတ် ဘယ်သူကြောင့်ဖြစ်လဲ၊ ဝင်ငွေကို ဘယ်သူ တာဝန်ယူလဲ၊ ပိုင်ဆိုင်ပစ္စည်း သုံးစွဲမှုအတွက် ဘယ်သူ တာဝန်ရှိလဲဆိုပြီး တစ်ဆင့်စီ စစ်ပါ။ ပြီးရင် management accounting component သုံးခုကို ရွေးပြီး လုပ်ပေးတဲ့အလုပ်ကို တစ်ခုချင်း ပြောကြည့်ပါ။ Product costing က ထုတ်ကုန်တစ်ခုအတွက် စရိတ်တည်ဆောက်ပေးတယ်။
+    narration: အခု အခန်းအဆုံးက မေးခွန်းတွေနဲ့ ပြန်စစ်ကြည့်ရအောင်။ Cost၊ profit နဲ့ investment center ခွဲခိုင်းတဲ့ မေးခွန်းကို ဖြေတဲ့အခါ စရိတ် ဘယ်သူကြောင့်ဖြစ်လဲ၊ ဝင်ငွေကို ဘယ်သူ တာဝန်ယူလဲ၊ ပိုင်ဆိုင်ပစ္စည်း သုံးစွဲမှုကို ဘယ်သူ တာဝန်ရှိလဲဆိုပြီး တစ်ဆင့်စီ စစ်ကြည့်ပါနော်။ ပြီးရင် management accounting component သုံးခုကို ရွေးပြီး တစ်ခုချင်း ဘာလုပ်ပေးလဲ ပြောကြည့်ပါ။ ဥပမာ product costing က ထုတ်ကုန်တစ်ခုအတွက် စရိတ်တည်ဆောက်ပေးတာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 305 · Questions to Consider · Centers and modules
         url: urn:isbn:9781312665989
@@ -115,7 +115,7 @@ scenes:
         y: 0
   - id: reading-4-2
     chapter: PDF 305 · Questions to Consider · Centers and modules · ဆက်ဖတ်ရန်
-    narration: Activity-based costing က overhead ကို အသုံးပြုမှုနဲ့ ချိတ်ပေးပြီး profitability analysis က ဘယ် segment က အမြတ်ရလဲ ခွဲပေးတယ်။
+    narration: နောက်နှစ်ခုအနေနဲ့ကတော့ activity-based costing က overhead ကို အသုံးပြုမှုနဲ့ ချိတ်ဆက်ပေးပြီး၊ profitability analysis က ဘယ် segment က အမြတ်ထုတ်ပေးလဲဆိုတာ ခွဲပြပေးတာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 305 · Questions to Consider · Centers and modules
         url: urn:isbn:9781312665989

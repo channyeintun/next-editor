@@ -32,7 +32,7 @@ runtime:
 scenes:
   - id: reading-1-1
     chapter: PDF 393 · Vendor managed inventory
-    narration: သာမန် ဝယ်ယူမှုမှာ buyer က stock ကြည့်ပြီး ဘယ်အချိန် PO ထုတ်မလဲ ဆုံးဖြတ်တယ်။ VMI မှာ buyer က ရောင်းရတဲ့ ဒေတာနဲ့ stock ကို supplier ဆီ ပို့ပြီး supplier က ပြန်ဖြည့်မယ့် order ကို စီတယ်။ ဘယ်လောက် stock ထား၊ လိုအပ်ချက် ဘယ်နှရာခိုင်နှုန်း ဖြည့်၊ စရိတ်ကို ဘယ်လို ခွဲဆိုတာ နှစ်ဦးသဘောတူထားတယ်။ SRM က လုပ်ငန်းနည်းလမ်းနဲ့ ဆက်ဆံရေးကို တည်ဆောက်ပေးပြီး EDI က အချက်အလက် ဖလှယ်ပေးတယ်။
+    narration: သာမန် ဝယ်ယူမှုမှာ buyer က stock ကြည့်ပြီး ဘယ်အချိန် PO ထုတ်မလဲ ဆုံးဖြတ်ပါတယ်။ VMI မှာတော့ buyer က ရောင်းရတဲ့ data နဲ့ stock ကို supplier ဆီ ပို့ပြီး၊ supplier က ပြန်ဖြည့်မယ့် order ကို စီပေးတာပါ။ ဘယ်လောက် stock ထားမလဲ၊ လိုအပ်ချက် ဘယ်နှရာခိုင်နှုန်း ဖြည့်မလဲ၊ စရိတ်ဘယ်လိုခွဲမလဲ နှစ်ဦးသဘောတူထားတယ်။ SRM က လုပ်ငန်းနည်းလမ်းနဲ့ ဆက်ဆံရေး တည်ဆောက်ပေးပြီး၊ EDI က အချက်အလက် ဖလှယ်ပေးတာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 393 · Vendor managed inventory
         url: urn:isbn:9781312665989
@@ -46,7 +46,7 @@ scenes:
         y: 0.6
   - id: reading-1-2
     chapter: PDF 393 · Vendor managed inventory · ဆက်ဖတ်ရန်
-    narration: ဒီတော့ EDI သုံးတာနဲ့ supplier က စီမံပြီလို့ မဆုံးဖြတ်သေးဘဲ ပြန်ဖြည့်ဖို့ ဆုံးဖြတ်ချက် ဘယ်ဘက်မှာ ရှိလဲ စစ်ပါ။
+    narration: ဒီတော့ EDI သုံးရုံနဲ့ supplier က စီမံနေပြီလို့ တန်းမယူဆသေးဘဲ၊ ပြန်ဖြည့်ဖို့ ဆုံးဖြတ်ချက် ဘယ်ဘက်မှာ ရှိသလဲဆိုတာ သေချာ စစ်ကြည့်ရမှာပါနော်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 393 · Vendor managed inventory
         url: urn:isbn:9781312665989
@@ -60,7 +60,7 @@ scenes:
         y: 0.6
   - id: reading-2-1
     chapter: PDF 394 · EDI 852, 855, and 856
-    narration: VMI မှာ ၈၅၂ စာက buyer ဆီက supplier ဆီ သွားတယ်။ ရောင်းရပမာဏ၊ လက်ကျန်နဲ့ forecast ကို ပြလို့ supplier က ပြန်ဖြည့်ချိန် ဆုံးဖြတ်နိုင်တယ်။ ၈၅၅ က ပုံမှန်အားဖြင့် PO acknowledgement ဖြစ်ပေမဲ့ ဒီနေရာမှာ supplier က ကိုယ်တိုင် စီထားတဲ့ order ကို အသိပေးတာပါ။ Buyer ERP ထဲမှာ အဲဒီအချက်အလက်က purchase order ဖြစ်သွားတယ်။ ၈၅၆ က တကယ်ပို့တဲ့အခါ supplier ပြန်ပို့မယ့် advance shipping notice ပါ။
+    narration: VMI မှာ ၈၅၂ စာက buyer ဆီက supplier ဆီ သွားပါတယ်။ ရောင်းရပမာဏ၊ လက်ကျန်နဲ့ forecast ပြပေးလို့ supplier က ပြန်ဖြည့်ချိန် ဆုံးဖြတ်နိုင်တာပါ။ ၈၅၅ က ပုံမှန်ဆို PO acknowledgement ဖြစ်ပေမဲ့၊ ဒီမှာတော့ supplier က ကိုယ်တိုင် စီထားတဲ့ order ကို အသိပေးတာလေ။ Buyer ERP ထဲမှာ အဲဒီအချက်အလက်က purchase order ဖြစ်သွားတယ်။ ၈၅၆ ကတော့ တကယ်ပို့တဲ့အခါ supplier ပြန်ပို့မယ့် advance shipping notice ပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 394 · EDI 852, 855, and 856
         url: urn:isbn:9781312665989
@@ -74,7 +74,7 @@ scenes:
         y: 0.2
   - id: reading-2-2
     chapter: PDF 394 · EDI 852, 855, and 856 · ဆက်ဖတ်ရန်
-    narration: နံပါတ်မှတ်ရုံထက် စာတစ်စောင်ချင်း ဘယ်ဘက်က ပို့ပြီး နောက်ဘယ်လုပ်ရပ် ဖြစ်လာလဲ တွဲမှတ်ပါ။
+    narration: ဒါကြောင့် နံပါတ်တွေချည်း အလွတ်မှတ်နေတာထက်၊ စာတစ်စောင်ချင်းစီ ဘယ်ဘက်က ပို့ပြီး နောက်ဘယ်လုပ်ရပ် ဖြစ်လာသလဲဆိုတာ တွဲမှတ်ထားရအောင်နော်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 394 · EDI 852, 855, and 856
         url: urn:isbn:9781312665989
@@ -88,7 +88,7 @@ scenes:
         y: 0.2
   - id: reading-3-1
     chapter: PDF 394–395 · Figure 9-11 · VMI process map
-    narration: ပုံထဲမှာ buyer က stock နဲ့ sales ပို့၊ vendor က ဖြည့်မယ့်ပမာဏကို စီပြီး PO acknowledgement ပြန်ပို့တာကို လိုက်ပါ။ Buyer က အဲဒီစာကနေ PO ဖွင့်ပြီး PO နံပါတ် အတည်ပြု ပြန်ပေးတယ်။ Vendor က နံပါတ်ကို သူ့ sales order မှာ ထည့်ပြီး shipment ဖြစ်တဲ့အခါ ASN ပို့တယ်။ အော်ဒါကို supplier က စီတာဖြစ်လို့ နှစ်ဦး အချက်အလက် အချိန်မီရဖို့နဲ့ ဘယ်သူ ဘာတာဝန်ယူမလဲ ရှင်းဖို့ လိုတယ်။
+    narration: အခု VMI လုပ်ငန်းစဉ်ပုံကို လိုက်ကြည့်ရအောင်။ Buyer က stock နဲ့ sales ပို့၊ vendor က ဖြည့်မယ့်ပမာဏ စီပြီး PO acknowledgement ပြန်ပို့တာ တွေ့ရပါမယ်။ Buyer က အဲဒီစာကနေ PO ဖွင့်ပြီး PO နံပါတ် အတည်ပြု ပြန်ပေးတယ်။ Vendor က အဲဒီနံပါတ်ကို သူ့ sales order မှာ ထည့်ပြီး shipment ဖြစ်တဲ့အခါ ASN ပို့ပေးတာပါ။ အော်ဒါကို supplier က စီတာမို့ နှစ်ဦးလုံး အချက်အလက် အချိန်မီရဖို့နဲ့ ဘယ်သူ ဘာတာဝန်ယူမလဲ ရှင်းဖို့ လိုပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 394–395 · Figure 9-11 · VMI process map
         url: urn:isbn:9781312665989
@@ -102,7 +102,7 @@ scenes:
         y: 0.83
   - id: reading-3-2
     chapter: PDF 394–395 · Figure 9-11 · VMI process map · ဆက်ဖတ်ရန်
-    narration: မရှင်းတဲ့ တာဝန်နဲ့ အပြောင်းအလဲကို လက်မခံနိုင်တာက နည်းပညာရှိလည်း အလုပ် မချောစေနိုင်ဘူး။
+    narration: ဘာကြောင့်လဲဆိုတော့ တာဝန်တွေ မရှင်းတာနဲ့ အပြောင်းအလဲကို လက်မခံနိုင်တာ ရှိနေရင်၊ နည်းပညာ ဘယ်လောက်ရှိရှိ အလုပ် မချောစေနိုင်လို့ပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 394–395 · Figure 9-11 · VMI process map
         url: urn:isbn:9781312665989
@@ -116,7 +116,7 @@ scenes:
         y: 0.83
   - id: reading-4-1
     chapter: PDF 396 · Figure 9-12 · VMI benefits
-    narration: Vendor က buyer ရဲ့ point-of-sale data နဲ့ လက်ကျန်မြင်ရလို့ promotion ကာလ အပါအဝင် ဝယ်လိုအား ခန့်မှန်းနိုင်တယ်။ Stock ကုန်မယ့်နေရာကို ဦးစားပေးဖို့လည်း လွယ်လာတယ်။ Buyer က planning နဲ့ မှာတဲ့စရိတ်သက်သာပြီး safety stock လျှော့နိုင်တယ်။ နှစ်ဦးစလုံးအတွက် ပြန်ကူးသွင်းမှု နည်းသွားတော့ မှားတာနည်း၊ ပို့တာမြန်၊ customer လိုချိန် ပစ္စည်းရှိနိုင်ခြေ ပိုကောင်းလာတယ်။
+    narration: နောက်တစ်မျက်နှာမှာ VMI ရဲ့ အကျိုးကျေးဇူးတွေ ကြည့်ရအောင်။ Vendor က buyer ရဲ့ point-of-sale data နဲ့ လက်ကျန် မြင်ရလို့ promotion ကာလ အပါအဝင် ဝယ်လိုအား ခန့်မှန်းနိုင်ပြီး၊ stock ကုန်မယ့်နေရာကို ဦးစားပေးဖို့ လွယ်လာပါတယ်။ Buyer ကတော့ planning နဲ့ မှာတဲ့စရိတ် သက်သာပြီး safety stock လျှော့နိုင်တာပါ။ နှစ်ဦးစလုံးအတွက် ပြန်ကူးသွင်းမှု နည်းသွားတော့ မှားတာနည်း၊ ပို့တာမြန်ပြီး customer လိုချိန် ပစ္စည်းရှိနိုင်ခြေ ပိုကောင်းလာတာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 396 · Figure 9-12 · VMI benefits
         url: urn:isbn:9781312665989
@@ -129,7 +129,7 @@ scenes:
         zoom: 1
   - id: reading-4-2
     chapter: PDF 396 · Figure 9-12 · VMI benefits · ဆက်ဖတ်ရန်
-    narration: ပုံရဲ့ ကော်လံသုံးခုကြည့်ပြီး vendor တစ်ဦးတည်းရတဲ့ အကျိုး၊ buyer တစ်ဦးတည်းရတဲ့ အကျိုးနဲ့ နှစ်ဦးစလုံးရတဲ့ အကျိုးကို တစ်ခုစီ ထုတ်ပြောပါ။
+    narration: ကဲ၊ ပုံရဲ့ ကော်လံသုံးခုကို ကြည့်ပြီး vendor တစ်ဦးတည်းရတဲ့ အကျိုး၊ buyer တစ်ဦးတည်းရတဲ့ အကျိုးနဲ့ နှစ်ဦးစလုံးရတဲ့ အကျိုးကို တစ်ခုစီ ထုတ်ပြောကြည့်ရအောင်နော်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 396 · Figure 9-12 · VMI benefits
         url: urn:isbn:9781312665989
@@ -143,7 +143,7 @@ scenes:
         y: 0.67
   - id: reading-5-1
     chapter: PDF 397–398 · Keywords · Follow the records
-    narration: ဝေါဟာရစာရင်းကို အလွတ်ကျက်မယ့်အစား ပစ္စည်းနဲ့ စာရွက် ဘယ်လမ်းက သွားသလဲဆိုတာနဲ့ တွဲမှတ်ပါ။ ပစ္စည်းလိုလို့ requisition စတင်တာ၊ supplier ရွေးဖို့ RFQ သုံးတာနဲ့ ဝယ်ဖို့ PO ထုတ်တာက အခြေအနေ သုံးခုပါ။ ပစ္စည်းရောက်ရင် bin လိပ်စာအလိုက် နေရာချတယ်။ QA စစ်နေတုန်း restricted ဖြစ်ပြီး တန်ဖိုးစာရင်းရှိသေးတယ်။ စစ်ပြီးမှ သုံးခွင့်ရတဲ့ unrestricted stock နဲ့ ပယ်ထားတဲ့ blocked stock တစ်ခုခုဆီ ရွှေ့တယ်။
+    narration: ဝေါဟာရစာရင်းကို အလွတ်ကျက်မယ့်အစား၊ ပစ္စည်းနဲ့ စာရွက် ဘယ်လမ်းက သွားသလဲဆိုတာနဲ့ တွဲမှတ်ကြည့်ရအောင်။ ပစ္စည်းလိုလို့ requisition စတင်တာ၊ supplier ရွေးဖို့ RFQ သုံးတာနဲ့ ဝယ်ဖို့ PO ထုတ်တာက အခြေအနေ သုံးခုပါ။ ပစ္စည်းရောက်ရင် bin လိပ်စာအလိုက် နေရာချပါတယ်။ QA စစ်နေတုန်း restricted ဖြစ်ပြီး တန်ဖိုးစာရင်း ရှိနေသေးပေမဲ့၊ စစ်ပြီးမှ သုံးခွင့်ရတဲ့ unrestricted stock နဲ့ ပယ်ထားတဲ့ blocked stock တစ်ခုခုဆီ ရွှေ့သွားတာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 397–398 · Keywords · Follow the records
         url: urn:isbn:9781312665989
@@ -156,7 +156,7 @@ scenes:
         zoom: 1
   - id: reading-5-2
     chapter: PDF 397–398 · Keywords · Follow the records · ဆက်ဖတ်ရန်
-    narration: နောက်ဆုံး vendor ကို လက်ကျန်ပြန်ဖြည့်ခိုင်းတဲ့ VMI နဲ့ အဲဒီသတင်းပို့ပေးတဲ့ EDI တို့ကို တာဝန်နဲ့ နည်းပညာအဖြစ် သီးခြား ပြန်ခေါ်ပါ။
+    narration: ပြီးတော့ နောက်ဆုံးမှာ vendor ကို လက်ကျန်ပြန်ဖြည့်ခိုင်းတဲ့ VMI နဲ့၊ အဲဒီသတင်းပို့ပေးတဲ့ EDI တို့ကို တာဝန်နဲ့ နည်းပညာအဖြစ် သီးခြားစီ ပြန်ခေါ်ကြည့်ပါနော်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 397–398 · Keywords · Follow the records
         url: urn:isbn:9781312665989
@@ -169,7 +169,7 @@ scenes:
         zoom: 1
   - id: reading-6-1
     chapter: PDF 399 · Quick Review and Questions to Consider
-    narration: MRP အတွက် MPS၊ BOM နဲ့ inventory status သုံးခုကို ပြန်ခေါ်ပြီး တစ်ခုချင်းက ဘာမေးခွန်းဖြေသလဲ ပြောပါ။ Purchase-to-pay အဆင့်တွေထဲက GL ပြောင်းတဲ့ သုံးဆင့်ကို ခွဲပါ။ Restricted stock ကို သုံးခွင့် မရှိသေးတာနဲ့ blocked stock ဖြစ်တာ ဘာကွာလဲဆိုတာ Figure 9-7 နဲ့ ပြန်စစ်ပါ။
+    narration: ကဲ၊ အခန်းတစ်ခုလုံးကို ပြန်နွှေးကြည့်ရအောင်။ ပထမဆုံး MRP အတွက် MPS၊ BOM နဲ့ inventory status သုံးခုကို ပြန်ခေါ်ပြီး တစ်ခုချင်းက ဘာမေးခွန်းဖြေသလဲ ပြောကြည့်ပါ။ Purchase-to-pay အဆင့်တွေထဲက GL ပြောင်းတဲ့ သုံးဆင့်ကိုလည်း ခွဲကြည့်ရအောင်။ ပြီးရင် restricted stock သုံးခွင့် မရှိသေးတာနဲ့ blocked stock ဖြစ်တာ ဘာကွာသလဲဆိုတာ Figure 9-7 နဲ့ ပြန်စစ်ကြည့်ပါနော်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 399 · Quick Review and Questions to Consider
         url: urn:isbn:9781312665989
@@ -182,7 +182,7 @@ scenes:
         zoom: 1
   - id: reading-6-2
     chapter: PDF 399 · Quick Review and Questions to Consider · ဆက်ဖတ်ရန်
-    narration: ပြီးရင် WMS က ဂိုဒေါင်ဝန်ထမ်းကို ဘာလုပ်ပေးလဲ၊ Plant Maintenance က ထုတ်လုပ်မှုရပ်ချိန်ကို ဘယ်ပုံစံနဲ့ လျှော့လဲ၊ EDI သုံးတာက buyer နဲ့ supplier နှစ်ဖက်အလုပ် ဘယ်လို သက်သာစေလဲ အစဉ်လိုက်ရှင်းပါ။ စာအုပ်ထဲက လုပ်ငန်းစဉ်ပုံတွေကို ပြန်ကြည့်ပြီး စနစ်တစ်ခုစီရဲ့ တာဝန်အကန့်အသတ်ကို စစ်ပါ။
+    narration: အဲဒီနောက် WMS က ဂိုဒေါင်ဝန်ထမ်းကို ဘာလုပ်ပေးသလဲ၊ Plant Maintenance က ထုတ်လုပ်မှုရပ်ချိန်ကို ဘယ်ပုံစံနဲ့ လျှော့ပေးသလဲ၊ EDI သုံးတာက buyer နဲ့ supplier နှစ်ဖက်အလုပ် ဘယ်လို သက်သာစေသလဲ အစဉ်လိုက် ရှင်းကြည့်ပါ။ ပြီးတော့ စာအုပ်ထဲက လုပ်ငန်းစဉ်ပုံတွေကို ပြန်ကြည့်ပြီး စနစ်တစ်ခုစီရဲ့ တာဝန်အကန့်အသတ်ကို စစ်ကြည့်လိုက်ရအောင်နော်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 399 · Quick Review and Questions to Consider
         url: urn:isbn:9781312665989

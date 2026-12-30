@@ -32,7 +32,7 @@ runtime:
 scenes:
   - id: reading-1-1
     chapter: PDF 64–66 · RDBMS and Figure 2-4 · Supplier table
-    narration: စနစ်သီးသန့်တွေထဲမှာ customer လိပ်စာ ပြင်လိုက်ရင် နေရာတိုင်း လိုက်ပြင်ရပြီး ကျန်ခဲ့တာနဲ့ data ကွာသွားနိုင်တယ်။ RDBMS သုံးတဲ့ ERP မှာ transaction နဲ့ data access အခွင့်အရေးတွေကို စနစ်က ထိန်းနိုင်တယ်။ Supplier ဇယားထဲမှာ column တစ်ခုက field ဖြစ်ပြီး row တစ်ခုက supplier တစ်ဦးအတွက် record ဖြစ်တယ်။ Supplier_No ကို primary key သတ်မှတ်ထားလို့ အတန်းတစ်ကြောင်းကို တိတိကျကျ ရှာနိုင်တယ်။
+    narration: စနစ်သီးသန့်တွေမှာ customer လိပ်စာ ပြင်လိုက်ရင် နေရာတိုင်း လိုက်ပြင်ရပြီး ကျန်ခဲ့တာနဲ့ data ကွာသွားနိုင်ပါတယ်။ RDBMS သုံးတဲ့ ERP မှာတော့ transaction နဲ့ data access အခွင့်အရေးတွေကို စနစ်က ထိန်းပေးနိုင်တာပေါ့။ Supplier ဇယားထဲမှာ column တစ်ခုက field ဖြစ်ပြီး row တစ်ခုက supplier တစ်ဦးအတွက် record ပါ။ Supplier_No ကို primary key သတ်မှတ်ထားလို့ အတန်းတစ်ကြောင်းကို တိတိကျကျ ရှာနိုင်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 64–66 · RDBMS and Figure 2-4 · Supplier table
         url: urn:isbn:9781312665989
@@ -45,7 +45,7 @@ scenes:
         zoom: 1
   - id: reading-1-2
     chapter: PDF 64–66 · RDBMS and Figure 2-4 · Supplier table · ဆက်ဖတ်ရန်
-    narration: တန်ဖိုး ထပ်လို့မရသလို အလွတ်လည်း မဖြစ်ရဘူးဆိုတာ entity integrity ပါ။ Database ကို ရွေးတဲ့အခါ လိုင်စင်၊ maintenance၊ လုပ်ငန်းအရွယ်နဲ့ IT အတွေ့အကြုံကိုပါ ထည့်တွက်တယ်။
+    narration: အဲဒီ primary key မှာ တန်ဖိုး ထပ်လို့ မရသလို အလွတ်လည်း မဖြစ်ရဘူးဆိုတဲ့ စည်းကမ်းကို entity integrity လို့ ခေါ်ပါတယ်။ ဒါ့အပြင် database ကို ရွေးချယ်တဲ့အခါ လိုင်စင်၊ maintenance၊ လုပ်ငန်းအရွယ်အစားနဲ့ IT အတွေ့အကြုံတွေကိုပါ ထည့်တွက်ကြရတာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 64–66 · RDBMS and Figure 2-4 · Supplier table
         url: urn:isbn:9781312665989
@@ -58,7 +58,7 @@ scenes:
         zoom: 1
   - id: reading-2-1
     chapter: PDF 68–69 · Figure 2-5 · One-to-many
-    narration: Figure 2-5 မှာ supplier ၁၀၁၀၂၃ ကို supplier ဇယားမှာ တစ်ခါပဲ တွေ့ပေမဲ့ order ၁၀၀ နဲ့ ၁၀၁ နှစ်ကြောင်းမှာ အတူတူ တွေ့ရတယ်။ Purchase order ဘက်က Supplier_No က supplier ဇယားရဲ့ primary key ကို ညွှန်းတဲ့ foreign key ပါ။ Order တစ်စောင်မှာ supplier တစ်ဦးလိုတယ်။ Supplier တစ်ဦးမှာ အမှာစာမရှိသေးတာကနေ အများကြီးရှိတာအထိ ဖြစ်နိုင်တယ်။
+    narration: အခု Figure 2-5 ကို ကြည့်ကြည့်ရအောင်။ Supplier ၁၀၁၀၂၃ ကို supplier ဇယားမှာ တစ်ခါပဲ တွေ့ရပေမဲ့၊ order ၁၀၀ နဲ့ ၁၀၁ နှစ်ကြောင်းလုံးမှာ တွေ့ရမှာပါ။ Purchase order ဘက်က Supplier_No က supplier ဇယားရဲ့ primary key ကို ညွှန်းတဲ့ foreign key ဖြစ်ပါတယ်။ Order တစ်စောင်မှာ supplier တစ်ဦး လိုအပ်ပြီး၊ supplier တစ်ဦးမှာတော့ အမှာစာ မရှိသေးတာကနေ အများကြီး ရှိတာအထိ ဖြစ်နိုင်တာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 68–69 · Figure 2-5 · One-to-many
         url: urn:isbn:9781312665989
@@ -71,7 +71,7 @@ scenes:
         zoom: 1
   - id: reading-2-2
     chapter: PDF 68–69 · Figure 2-5 · One-to-many · ဆက်ဖတ်ရန်
-    narration: ERD မှာ စက်ဝိုင်းက သုညဖြစ်နိုင်တာ၊ ခြေခွပုံက အများဖြစ်နိုင်တာ၊ မျဉ်းတွေက တစ်ခုကို ကန့်သတ်ထားတာကို ပြတယ်။
+    narration: အဲဒီဆက်နွှယ်မှုကို ERD ပုံထဲမှာ သင်္ကေတတွေနဲ့ ပြထားပါတယ်။ စက်ဝိုင်းက သုညဖြစ်နိုင်တာ၊ ခြေခွပုံက အများဖြစ်နိုင်တာ၊ မျဉ်းတွေကတော့ တစ်ခုလို့ ကန့်သတ်ထားတာကို ဖော်ပြနေတာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 68–69 · Figure 2-5 · One-to-many
         url: urn:isbn:9781312665989
@@ -84,7 +84,7 @@ scenes:
         zoom: 1
   - id: reading-3-1
     chapter: PDF 70 · Figure 2-6 · One-to-one
-    narration: Parking permit က employee တစ်ဦးနဲ့ ချိတ်တယ်။ Employee တစ်ဦးမှာ အများဆုံး permit တစ်ခုပဲ ရှိနိုင်တယ်။ ဇယားထဲမှာ Florence Henderson ရဲ့ Employee_No ကို ကြည့်ပြီး permit စာရင်းမှာ မပါတာကို စစ်ပါ။ ဝန်ထမ်းတိုင်း permit လိုတဲ့အလုပ် မဟုတ်လို့ Employee_No foreign key ကို PARKING_PERMIT ဘက်မှာ ထားတာကို တွေ့ရမယ်။ နှစ်ဘက်စလုံးမှာ အများဆုံး တစ်ခုဖြစ်ပြီး employee ဘက်မှာ permit သုညလည်း ဖြစ်နိုင်တာက ဒီပုံရဲ့ အဓိကပါ။
+    narration: Parking permit တစ်ခုက employee တစ်ဦးနဲ့ ချိတ်ပြီး employee တစ်ဦးမှာ အများဆုံး permit တစ်ခုပဲ ရှိနိုင်ပါတယ်။ ဇယားထဲက Florence Henderson ရဲ့ Employee_No ကို ကြည့်ပြီး permit စာရင်းမှာ မပါတာ စစ်ကြည့်ရအောင်။ ဝန်ထမ်းတိုင်း permit မလိုလို့ Employee_No foreign key ကို PARKING_PERMIT ဘက်မှာ ထားတာ တွေ့ရမှာပါ။ နှစ်ဘက်လုံး အများဆုံး တစ်ခုဖြစ်ပြီး employee ဘက်မှာ permit သုည ဖြစ်နိုင်တာက ဒီပုံရဲ့ အဓိကပါပဲ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 70 · Figure 2-6 · One-to-one
         url: urn:isbn:9781312665989
@@ -97,7 +97,7 @@ scenes:
         zoom: 1
   - id: reading-4-1
     chapter: PDF 71 · Figure 2-7 · Many-to-many
-    narration: Order ၁၀၀ မှာ inventory item နှစ်မျိုး ပါတယ်။ Office chair ၇၇၈၈၉ က order ၁၀၀ နဲ့ ၁၀၂ နှစ်စောင်မှာ ပါတယ်။ ဒီနှစ်ဖက်ကြားမှာ LINE_ITEM ဇယား ထည့်ထားလို့ order တစ်စောင်က line item များစွာကို၊ inventory item တစ်မျိုးကလည်း line item များစွာကို ချိတ်နိုင်တယ်။ Purchase_Order_No နဲ့ Inventory_No ကို တွဲမှ စာအုပ်ထဲက line တစ်ကြောင်းကို ခွဲနိုင်လို့ composite key ဖြစ်တယ်။
+    narration: Many-to-many ကို ကြည့်ကြည့်ရအောင်။ Order ၁၀၀ မှာ inventory item နှစ်မျိုး ပါပြီး၊ office chair ၇၇၈၈၉ က order ၁၀၀ နဲ့ ၁၀၂ နှစ်စောင်လုံးမှာ ပါနေပါတယ်။ ဒီနှစ်ဖက်ကြားမှာ LINE_ITEM ဇယား ထည့်ထားလို့ order တစ်စောင်ကရော၊ inventory item တစ်မျိုးကပါ line item များစွာနဲ့ ချိတ်နိုင်တာပေါ့။ Purchase_Order_No နဲ့ Inventory_No နှစ်ခုတွဲမှ line တစ်ကြောင်းကို ခွဲနိုင်လို့ composite key ဖြစ်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 71 · Figure 2-7 · Many-to-many
         url: urn:isbn:9781312665989
@@ -110,7 +110,7 @@ scenes:
         zoom: 1
   - id: reading-4-2
     chapter: PDF 71 · Figure 2-7 · Many-to-many · ဆက်ဖတ်ရန်
-    narration: Quantity_Ordered ကို ဘယ်ဇယားမှာ ထားသလဲ ကြည့်ပါ။ ပစ္စည်းတစ်မျိုးအတွက် အရေအတွက်က အမှာစာပေါ် မူတည်လို့ LINE_ITEM နဲ့ တွဲထားတယ်။
+    narration: ဒီနေရာမှာ Quantity_Ordered ကို ဘယ်ဇယားထဲ ထားထားသလဲ တစ်ချက် ကြည့်ကြည့်ရအောင်။ ပစ္စည်းတစ်မျိုးအတွက် မှာတဲ့အရေအတွက်က အမှာစာတစ်စောင်ချင်းပေါ် မူတည်နေတာမို့ LINE_ITEM ဇယားနဲ့ တွဲထားတာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 71 · Figure 2-7 · Many-to-many
         url: urn:isbn:9781312665989
@@ -124,7 +124,7 @@ scenes:
         y: 0.67
   - id: reading-5-1
     chapter: PDF 72–73 · Referential integrity
-    narration: PURCHASE_ORDER ထဲမှာ ထည့်မယ့် Supplier_No က SUPPLIER ထဲမှာ ရှိရမယ်။ မရှိတဲ့ ID ကို ညွှန်းခွင့်ပေးလိုက်ရင် အမှာစာကို ဘယ် supplier ဆီ ပို့ရမလဲ သိဖို့ link ပျက်သွားမယ်။ ဒီဥပမာမှာ အမှာစာက သုံးနေတဲ့ supplier ID ကို ဖျက်ချင်ရင် ဆက်နွှယ်နေတဲ့ order ကို အရင် ကိုင်တွယ်ရတယ်။ Entity integrity ကို ဇယားတစ်ခုထဲက row ခွဲလို့ရမရနဲ့ စစ်ပြီး referential integrity ကို ဇယားနှစ်ခုကြား ညွှန်းထားတာ တကယ်ရှိမရှိနဲ့ စစ်ပါ။
+    narration: PURCHASE_ORDER ထဲ ထည့်မယ့် Supplier_No က SUPPLIER ထဲမှာ ရှိနေရပါမယ်။ မရှိတဲ့ ID ကို ညွှန်းခွင့်ပေးရင် အမှာစာ ဘယ် supplier ဆီ ပို့ရမလဲ link ပျက်သွားမှာလေ။ ဒီဥပမာမှာ အမှာစာ သုံးနေတဲ့ supplier ID ကို ဖျက်ချင်ရင် ဆက်နွှယ်နေတဲ့ order ကို အရင် ကိုင်တွယ်ရပါတယ်။ Entity integrity ကို ဇယားတစ်ခုထဲက row ခွဲလို့ရမရ စစ်ပြီး၊ referential integrity ကိုတော့ ဇယားနှစ်ခုကြား ညွှန်းထားတာ တကယ်ရှိမရှိ စစ်ကြည့်ရအောင်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 72–73 · Referential integrity
         url: urn:isbn:9781312665989

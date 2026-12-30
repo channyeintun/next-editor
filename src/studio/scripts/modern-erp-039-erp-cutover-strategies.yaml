@@ -32,7 +32,7 @@ runtime:
 scenes:
   - id: reading-1-1
     chapter: PDF 244–246 · Selecting the rollout approach
-    narration: Go-live ပုံစံကို implementation နောက်ဆုံးရက်မှာမှ စဉ်းစားရင် လူအားနဲ့ လက်ကျန်စနစ်တွေကို ထိန်းဖို့ နောက်ကျသွားနိုင်တယ်။ Planning နဲ့ package selection ကတည်းက company အရွယ်အစား၊ အရေးပေါ်မှု၊ risk ခံနိုင်ရည်၊ လူအားနဲ့ project scope ကို တွဲကြည့်ပြီး vendor၊ integrator တွေနဲ့ ဆွေးနွေးပါ။ စာအုပ်က phased၊ big bang နဲ့ parallel သုံးမျိုး သင်ပေးမယ်။ ခွဲဖတ်ဖို့ အရင်မေးကြည့်ပါ။
+    narration: Go-live ပုံစံကို implementation နောက်ဆုံးရက်ကျမှ စဉ်းစားရင် လူအားနဲ့ လက်ကျန်စနစ်တွေကို ထိန်းဖို့ နောက်ကျသွားနိုင်ပါတယ်။ Planning နဲ့ package selection ကတည်းက company အရွယ်အစား၊ အရေးပေါ်မှု၊ risk ခံနိုင်ရည်၊ လူအားနဲ့ project scope ကို တွဲကြည့်ပြီး vendor၊ integrator တွေနဲ့ ဆွေးနွေးရမယ်နော်။ ဒီမှာ phased၊ big bang နဲ့ parallel သုံးမျိုး ရှိပါတယ်။ ခွဲကြည့်ဖို့ အရင် မေးခွန်းထုတ်ကြည့်ရအောင်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 244–246 · Selecting the rollout approach
         url: urn:isbn:9781312665989
@@ -45,7 +45,7 @@ scenes:
         zoom: 1
   - id: reading-1-2
     chapter: PDF 244–246 · Selecting the rollout approach · ဆက်ဖတ်ရန်
-    narration: Go-live ဘယ်နှရက် ရှိမလဲ၊ စနစ်ဟောင်းနဲ့ အသစ် တစ်ချိန်တည်း လည်မလားဆိုတဲ့ မေးခွန်းနှစ်ခုပါ။
+    narration: အဲဒါကတော့ go-live ရက် ဘယ်နှရက် ရှိမလဲ၊ ပြီးတော့ စနစ်ဟောင်းနဲ့ စနစ်အသစ် တစ်ချိန်တည်း တွဲလည်မလားဆိုတဲ့ မေးခွန်းနှစ်ခုပါပဲ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 244–246 · Selecting the rollout approach
         url: urn:isbn:9781312665989
@@ -58,7 +58,7 @@ scenes:
         zoom: 1
   - id: reading-2-1
     chapter: PDF 246 · Phased rollout
-    narration: Phased strategy ကို waved ဒါမှမဟုတ် incremental လို့လည်း ခေါ်တယ်။ Module၊ business unit ဒါမှမဟုတ် ပထဝီဒေသအလိုက် ခွဲသွားတော့ go-live ရက် အများကြီး ရှိနိုင်ပါတယ်။ တစ်ခါမှာ အပိုင်းငယ်တစ်ခုပဲ ပြောင်းလို့ အန္တရာယ် လျော့ပြီး တစ်ဆင့်စီက ရလဒ်ကို နောက်တစ်ဆင့်အတွက် သုံးနိုင်တယ်။ ဆက်တိုက် အပြောင်းအလဲ ကြာနေရင် ဝန်ထမ်းတွေ ပင်ပန်းလာနိုင်တယ်။
+    narration: ပထမဆုံး phased strategy ကို ကြည့်ရအောင်။ သူ့ကို waved ဒါမှမဟုတ် incremental လို့လည်း ခေါ်ပါတယ်။ Module၊ business unit ဒါမှမဟုတ် ပထဝီဒေသအလိုက် ခွဲသွားလို့ go-live ရက် အများကြီး ရှိနိုင်တာပေါ့။ တစ်ခါမှာ အပိုင်းငယ်တစ်ခုပဲ ပြောင်းတော့ အန္တရာယ် လျော့ပြီး၊ တစ်ဆင့်စီက ရလဒ်ကို နောက်တစ်ဆင့်အတွက် သုံးနိုင်ပါတယ်။ ဒါပေမဲ့ အပြောင်းအလဲ ဆက်တိုက် ကြာနေရင် ဝန်ထမ်းတွေ ပင်ပန်းလာနိုင်တယ်နော်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 246 · Phased rollout
         url: urn:isbn:9781312665989
@@ -71,7 +71,7 @@ scenes:
         zoom: 1
   - id: reading-2-2
     chapter: PDF 246 · Phased rollout · ဆက်ဖတ်ရန်
-    narration: Module အလိုက် ခွဲရင် ERP အသစ်နဲ့ မအစားထိုးရသေးတဲ့စနစ်အဟောင်းကြား temporary interface လိုလာတတ်တယ်။ Business unit အလိုက် ခွဲရင် အလွန်ထူးခြားမနေဘဲ ကိုင်တွယ်ရ အတော်လွယ်တဲ့ unit ကနေ စနိုင်တယ်။
+    narration: နောက်တစ်ချက်အနေနဲ့ module အလိုက် ခွဲရင် ERP အသစ်နဲ့ အစားမထိုးရသေးတဲ့ စနစ်အဟောင်းကြား temporary interface တွေ လိုလာတတ်ပါတယ်။ Business unit အလိုက် ခွဲမယ်ဆိုရင်တော့ အရမ်း ထူးခြားမနေဘဲ ကိုင်တွယ်ရ အတော်လွယ်တဲ့ unit ကနေ အရင် စတင်နိုင်တာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 246 · Phased rollout
         url: urn:isbn:9781312665989
@@ -85,7 +85,7 @@ scenes:
         y: 0.67
   - id: reading-3-1
     chapter: PDF 246–247 · Big bang or direct cutover
-    narration: Big bang မှာ module တွေအားလုံး တူညီတဲ့ go-live ရက်တစ်ရက်မှာ စပြောင်းပါတယ်။ အချိန်တိုပေမဲ့ အဲဒီကာလအတွင်း လူအားနဲ့ အလုပ်ထု ပိုများတယ်။ အဆင့်ခွဲတဲ့အခါ လိုလာမယ့် temporary interface နည်းသွားလို့ ဘတ်ဂျက်နဲ့ အချိန်လျော့ပြီး ROI ကို စောစောရနိုင်ပါတယ်။ အသေးစိတ် အရေးကြီးချက်လွတ်သွားရင် စနစ်အပိုင်းများစွာ တစ်ခါတည်း သက်ရောက်နိုင်တယ်။
+    narration: ဒုတိယတစ်မျိုးက big bang ပါ။ Module တွေအားလုံးကို တူညီတဲ့ go-live ရက်တစ်ရက်တည်းမှာ စပြောင်းလိုက်တာပေါ့။ အချိန်တိုပေမဲ့ အဲဒီကာလထဲမှာ လူအားနဲ့ အလုပ်ထု ပိုများပါတယ်။ အဆင့်ခွဲရင် လိုလာမယ့် temporary interface တွေ နည်းသွားလို့ ဘတ်ဂျက်နဲ့ အချိန် လျော့ပြီး၊ ROI ကို စောစော ရနိုင်တာလေ။ ဒါပေမဲ့ အရေးကြီးတဲ့ အသေးစိတ်တစ်ခု လွတ်သွားရင် စနစ်အပိုင်းများစွာ တစ်ခါတည်း သက်ရောက်သွားနိုင်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 246–247 · Big bang or direct cutover
         url: urn:isbn:9781312665989
@@ -99,7 +99,7 @@ scenes:
         y: 0.74
   - id: reading-3-2
     chapter: PDF 246–247 · Big bang or direct cutover · ဆက်ဖတ်ရန်
-    narration: စာအုပ်က Y2K အရေးပေါ်မှုအောက်မှာ ဒီနည်းကို သုံးခဲ့ကြောင်း ဖော်ပြပြီး ရှုပ်ထွေးမှုနည်းတဲ့ ကုမ္ပဏီမှာ ပိုကိုက်နိုင်ကြောင်း ဆွေးနွေးထားတယ်။
+    narration: ဒီစာမျက်နှာမှာဆိုရင် Y2K အရေးပေါ်ကာလအောက်မှာ ဒီနည်းကို သုံးခဲ့ကြတဲ့အကြောင်း တွေ့ရမှာပါ။ ပြီးတော့ ရှုပ်ထွေးမှုနည်းတဲ့ ကုမ္ပဏီတွေအတွက် big bang က ပိုပြီး ကိုက်ညီနိုင်တယ်လို့လည်း ဆွေးနွေးထားပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 246–247 · Big bang or direct cutover
         url: urn:isbn:9781312665989
@@ -113,7 +113,7 @@ scenes:
         y: 0.74
   - id: reading-4-1
     chapter: PDF 248 · Parallel rollout
-    narration: Parallel strategy မှာ go-live ပြီးတာတောင် ကာလတစ်ခုအထိ legacy နဲ့ ERP အသစ်ကို တစ်ပြိုင်နက် run ပါတယ်။ ERP အသစ်မှာ ပြဿနာ ဖြစ်လာရင် စနစ်ဟောင်းဆီ ပြန်သွားနိုင်တာက အဓိကအားသာချက်ပါ။ ဒါပေမဲ့ နေ့စဉ် transaction နှစ်ကြိမ်သွင်းရပြီး ပုံမှန်အချိန်ခြား reconcile လုပ်ရတယ်။ ဘယ် production system က တရားဝင်မှတ်တမ်းလဲ ရောထွေးလာနိုင်ပြီး အသစ် သင်ဖို့ အရေးတကြီး မခံစားရတော့ဘူး။
+    narration: တတိယနည်းက parallel strategy ပါ။ Go-live ပြီးတာတောင် ကာလတစ်ခုအထိ legacy နဲ့ ERP အသစ်ကို တစ်ပြိုင်နက် run ထားတာပေါ့။ အသစ်မှာ ပြဿနာဖြစ်ရင် စနစ်ဟောင်းဆီ ပြန်သွားနိုင်တာက အဓိက အားသာချက်ပါ။ ဒါပေမဲ့ နေ့စဉ် transaction နှစ်ကြိမ် သွင်းပြီး ပုံမှန် reconcile လုပ်ရပါတယ်။ ဘယ် production system က တရားဝင်မှတ်တမ်းလဲ ရောထွေးလာနိုင်ပြီး၊ အသစ်သင်ဖို့ အရေးတကြီး မခံစားရတော့ဘူးလေ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 248 · Parallel rollout
         url: urn:isbn:9781312665989
@@ -126,7 +126,7 @@ scenes:
         zoom: 1
   - id: reading-4-2
     chapter: PDF 248 · Parallel rollout · ဆက်ဖတ်ရန်
-    narration: စာအုပ်က production နှစ်ခုပြိုင်လည်တာကို အစားထိုးပြီး go-live မတိုင်ခင် test mode မှာ စနစ်နှစ်ခုရဲ့ output ကို ယှဉ်စစ်တဲ့ နည်းကို တင်ပြထားပါတယ်။
+    narration: ဒါကြောင့် production စနစ်နှစ်ခု ပြိုင်လည်မယ့်အစား၊ go-live မတိုင်ခင် test mode ထဲမှာပဲ စနစ်နှစ်ခုရဲ့ output ကို ယှဉ်စစ်ကြည့်တဲ့ နည်းကို ဒီအပိုင်းမှာ အစားထိုး တင်ပြထားပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 248 · Parallel rollout
         url: urn:isbn:9781312665989
@@ -140,7 +140,7 @@ scenes:
         y: 0.67
   - id: reading-5-1
     chapter: PDF 248 · Which strategy fits?
-    narration: နည်းလမ်းရွေးရာမှာ စာအုပ်က executive support၊ change management ကျွမ်းကျင်မှုနဲ့ လုပ်ငန်းကို တစ်နေရာက ထိန်းသလား၊ ပြန့်နေသလားဆိုတာကို တွဲစဉ်းစားစေပါတယ်။ ခေါင်းဆောင်မှု အားနည်းပြီး ဌာနခွဲတွေ သီးခြားလည်နေတဲ့အခါ တစ်ရက်တည်း ပြောင်းဖို့ ပိုခက်တယ်။ Global enterprise မှာ business model၊ ဘာသာစကား၊ ငွေကြေးနဲ့ စည်းမျဉ်း မတူတာတွေက အဲဒီအလုပ်ကို ထပ်ရှုပ်စေတယ်။ သုံးနည်းကို ပြန်ယှဉ်ကြည့်ပါ။
+    narration: ဒါဆို ဘယ်နည်း အကိုက်ဆုံးလဲ ဘယ်လို ရွေးမလဲ။ Executive support၊ change management ကျွမ်းကျင်မှုနဲ့ လုပ်ငန်းကို တစ်နေရာက ထိန်းသလား၊ ပြန့်နေသလား တွဲစဉ်းစားရပါမယ်။ ခေါင်းဆောင်မှု အားနည်းပြီး ဌာနခွဲတွေ သီးခြားလည်နေရင် တစ်ရက်တည်း ပြောင်းဖို့ ပိုခက်တာပေါ့။ Global enterprise မှာ business model၊ ဘာသာစကား၊ ငွေကြေးနဲ့ စည်းမျဉ်း မတူတာတွေက ပိုရှုပ်စေပါတယ်။ သုံးနည်းကို ပြန်ယှဉ်ကြည့်ရအောင်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 248 · Which strategy fits?
         url: urn:isbn:9781312665989
@@ -154,7 +154,7 @@ scenes:
         y: 0.74
   - id: reading-5-2
     chapter: PDF 248 · Which strategy fits? · ဆက်ဖတ်ရန်
-    narration: အဆင့်လိုက်လျှော့တဲ့ risk၊ တစ်ခါတည်းပြောင်းလို့ ရလာတဲ့အရှိန်နဲ့ နှစ်စနစ်ထိန်းရတဲ့ ဝန်တွေထဲက ဘာကို ကုမ္ပဏီဘက်က တာဝန်ယူနိုင်လဲဆိုတာက ရွေးချယ်မှုကို ဦးတည်စေတယ်။
+    narration: အဆင့်လိုက် လျှော့ချနိုင်တဲ့ risk၊ တစ်ခါတည်း ပြောင်းလို့ ရလာတဲ့ အရှိန်နဲ့ နှစ်စနစ် တွဲထိန်းရတဲ့ ဝန်တွေထဲက ကိုယ့်ကုမ္ပဏီဘက်က ဘယ်ဟာကို တကယ် တာဝန်ယူနိုင်သလဲဆိုတာကပဲ နောက်ဆုံး ရွေးချယ်မှုကို လမ်းညွှန်ပေးသွားမှာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 248 · Which strategy fits?
         url: urn:isbn:9781312665989

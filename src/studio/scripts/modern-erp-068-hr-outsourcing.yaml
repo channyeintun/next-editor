@@ -32,7 +32,7 @@ runtime:
 scenes:
   - id: reading-1-1
     chapter: PDF 424–425 · Why outsource
-    narration: နိုင်ငံနဲ့ ဒေသအလိုက် အခွန်နှုန်းနဲ့ အလုပ်သမားဆိုင်ရာ သတ်မှတ်ချက် မတူလို့ ကမ္ဘာအနှံ့ ဝန်ထမ်းရှိတဲ့ အဖွဲ့အစည်းမှာ payroll နဲ့ compliance စီမံရခက်ပါတယ်။ အရင်က အတွင်းမှာလုပ်ခဲ့တဲ့ အလုပ်ကို စာချုပ်နဲ့ ပြင်ပ service provider ဆီ အပ်တာကို outsourcing လို့ ခေါ်ပါတယ်။ စာအုပ်မှာ ADP နဲ့ Paychex ကို အဲဒီလို provider တွေအဖြစ် ဖော်ပြထားတယ်။
+    narration: နိုင်ငံနဲ့ ဒေသအလိုက် အခွန်နှုန်းနဲ့ အလုပ်သမားဆိုင်ရာ သတ်မှတ်ချက်တွေ မတူကြတော့၊ ကမ္ဘာအနှံ့ ဝန်ထမ်းရှိတဲ့ အဖွဲ့အစည်းမှာ payroll နဲ့ compliance စီမံရတာ ခက်တတ်ပါတယ်။ ဒီလို အရင်က အတွင်းမှာ လုပ်ခဲ့တဲ့ အလုပ်ကို စာချုပ်နဲ့ ပြင်ပ service provider ဆီ အပ်တာကို outsourcing လို့ ခေါ်တာပါ။ ဒီစာမျက်နှာမှာ ADP နဲ့ Paychex ကို အဲဒီလို provider တွေအဖြစ် ဖော်ပြထားတာ တွေ့ရပါမယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 424–425 · Why outsource
         url: urn:isbn:9781312665989
@@ -45,7 +45,7 @@ scenes:
         zoom: 1
   - id: reading-1-2
     chapter: PDF 424–425 · Why outsource · ဆက်ဖတ်ရန်
-    narration: ပိုကျွမ်းကျင်တဲ့သူဆီ အလုပ်အပ်လို့ အမှားလျော့နိုင်ပြီး HR က အဖွဲ့အစည်းအတွက် မဟာဗျူဟာပိုင်းကို ပိုအချိန်ပေးနိုင်ပါတယ်။ အလုပ်အားလုံး တစ်နေရာတည်း အပ်မလား၊ အလုပ်အလိုက် provider ခွဲမလားလည်း ရွေးရပါတယ်။
+    narration: ဘာအကျိုးရှိလဲဆိုတော့၊ ပိုကျွမ်းကျင်တဲ့သူဆီ အလုပ်အပ်လိုက်လို့ အမှားလျော့သွားနိုင်ပြီး HR ကလည်း အဖွဲ့အစည်းအတွက် မဟာဗျူဟာပိုင်းကို ပိုအချိန်ပေးနိုင်တာပေါ့။ အလုပ်အားလုံး တစ်နေရာတည်း အပ်မလား၊ အလုပ်အလိုက် provider ခွဲမလားဆိုတာကိုလည်း ရွေးချယ်ရပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 424–425 · Why outsource
         url: urn:isbn:9781312665989
@@ -58,7 +58,7 @@ scenes:
         zoom: 1
   - id: reading-2-1
     chapter: PDF 426 · Provider vetting and internal controls
-    narration: Provider ကို စစ်တဲ့အခါ လုပ်ငန်းဂုဏ်သတင်း၊ ကျွမ်းကျင်မှုနဲ့ တာဝန်ယူနိုင်မယ့် အာမခံကို ကြည့်ပါ။ သူ့ဆီမှာ လစာ၊ အခွန်နဲ့ ဝန်ထမ်းအချက်အလက်တွေ ရှိလာမယ်ဆိုတော့ data မှန်ကန်မှုနဲ့ လုံခြုံမှုကို ကာကွယ်ထားတဲ့ control တွေကိုပါ စစ်ရပါတယ်။ စာအုပ်က ghost employee၊ commission မမှန်တာနဲ့ အလုပ်ချိန် မမှန်တာတို့ကို ကာကွယ်ရမယ့် အန္တရာယ်တွေ အဖြစ် ထောက်ပြထားပါတယ်။
+    narration: နောက်တစ်မျက်နှာမှာ provider ရွေးတဲ့အခါ ဘာတွေ စစ်ရမလဲ ကြည့်ကြည့်ရအောင်။ လုပ်ငန်းဂုဏ်သတင်း၊ ကျွမ်းကျင်မှုနဲ့ တာဝန်ယူနိုင်မယ့် အာမခံကို အရင် ကြည့်ရပါမယ်။ သူ့ဆီမှာ လစာ၊ အခွန်နဲ့ ဝန်ထမ်းအချက်အလက်တွေ ရှိလာမှာမို့ data မှန်ကန်မှုနဲ့ လုံခြုံမှုကို ကာကွယ်ထားတဲ့ control တွေကိုပါ စစ်ရတာပေါ့။ Ghost employee၊ commission မမှန်တာနဲ့ အလုပ်ချိန် မမှန်တာတွေကို ကာကွယ်ရမယ့် အန္တရာယ်တွေအဖြစ် ထောက်ပြထားပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 426 · Provider vetting and internal controls
         url: urn:isbn:9781312665989
@@ -71,7 +71,7 @@ scenes:
         zoom: 1
   - id: reading-2-2
     chapter: PDF 426 · Provider vetting and internal controls · ဆက်ဖတ်ရန်
-    narration: ဝန်ထမ်း master data ပြင်ခွင့်နဲ့ လစာပေးခွင့်ကို သီးခြားထားခြင်းက ဝန်ထမ်းအတုဆီ လစာမရောက်အောင် ဘာကြောင့် ကူညီလဲ စဉ်းစားကြည့်ပါ။ စာချုပ်မချုပ်ခင် လွတ်လပ်တဲ့ စာရင်းစစ်အဖွဲ့က control တွေကို ဘယ်လို စမ်းသပ်ထားလဲဆိုတဲ့ အစီရင်ခံစာ တောင်းကြည့်နိုင်ပါတယ်။
+    narration: ဒီနေရာမှာ တစ်ချက် စဉ်းစားကြည့်ရအောင်။ ဝန်ထမ်း master data ပြင်ခွင့်နဲ့ လစာပေးခွင့်ကို သီးခြား ခွဲထားတာက ဝန်ထမ်းအတုဆီ လစာမရောက်အောင် ဘာကြောင့် ကူညီပေးနိုင်သလဲ။ ပြီးတော့ စာချုပ် မချုပ်ခင်မှာ လွတ်လပ်တဲ့ စာရင်းစစ်အဖွဲ့က control တွေကို ဘယ်လို စမ်းသပ်ထားလဲဆိုတဲ့ အစီရင်ခံစာကိုလည်း တောင်းကြည့်နိုင်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 426 · Provider vetting and internal controls
         url: urn:isbn:9781312665989
@@ -85,7 +85,7 @@ scenes:
         y: 0.67
   - id: reading-3-1
     chapter: PDF 427–428 · Figure 10-4 · Functions to outsource
-    narration: Figure ဆယ် လေး မှာ payroll၊ စည်းမျဉ်းလိုက်နာမှု၊ benefit စီမံမှု၊ လျှောက်ထားသူ နောက်ခံစစ်ဆေးမှုနဲ့ workforce analytics တို့ကို ယှဉ်ပြထားပါတယ်။ Payroll မှာ အခွန်ပြောင်းလဲမှုတွေ အချိန်မီ ကိုင်တွယ်ရတာက အဓိကဖြစ်ပြီး workforce analytics မှာတော့ အလုပ်ချိန်၊ လူဆက်နေတာနဲ့ စွမ်းဆောင်ရည် data တွေကို ဆန်းစစ်နိုင်တဲ့ ကျွမ်းကျင်မှုက တန်ဖိုးရှိပါတယ်။
+    narration: အခု Figure 10-4 ကို တစ်ချက် ကြည့်ရအောင်။ ဒီထဲမှာ payroll၊ စည်းမျဉ်းလိုက်နာမှု၊ benefit စီမံမှု၊ လျှောက်ထားသူ နောက်ခံစစ်ဆေးမှုနဲ့ workforce analytics တို့ကို ယှဉ်ပြထားပါတယ်။ Payroll မှာ အခွန်ပြောင်းလဲမှုတွေ အချိန်မီ ကိုင်တွယ်ရတာက အဓိကဖြစ်ပြီး၊ workforce analytics မှာတော့ အလုပ်ချိန်၊ လူဆက်နေတာနဲ့ စွမ်းဆောင်ရည် data တွေကို ဆန်းစစ်နိုင်တဲ့ ကျွမ်းကျင်မှုက တန်ဖိုးရှိတာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 427–428 · Figure 10-4 · Functions to outsource
         url: urn:isbn:9781312665989
@@ -98,7 +98,7 @@ scenes:
         zoom: 1
   - id: reading-3-2
     chapter: PDF 427–428 · Figure 10-4 · Functions to outsource · ဆက်ဖတ်ရန်
-    narration: Provider က ကိုယ့်လုပ်ထုံးလုပ်နည်းကို နားမလည်ရင် ဝန်ဆောင်မှုအရည်အသွေး ကျသွားနိုင်တယ်။ အတွင်းအဖွဲ့နဲ့ ပြင်ပအဖွဲ့ ကျွမ်းကျင်မှုကို ယှဉ်၊ စာချုပ်ရလဒ်ကို ပုံမှန် ပြန်စစ်ပြီး ဒေသဆိုင်ရာ အသိပညာနဲ့ HR strategy ကို ကိုယ့်ဘက်မှာ တာဝန်ယူထားပါ။
+    narration: တစ်ဖက်မှာတော့ provider က ကိုယ့်လုပ်ထုံးလုပ်နည်းကို နားမလည်ရင် ဝန်ဆောင်မှုအရည်အသွေး ကျသွားနိုင်တယ်နော်။ ဒါကြောင့် အတွင်းအဖွဲ့နဲ့ ပြင်ပအဖွဲ့ ကျွမ်းကျင်မှုကို ယှဉ်ကြည့်၊ စာချုပ်ရလဒ်ကို ပုံမှန် ပြန်စစ်ပြီး၊ ဒေသဆိုင်ရာ အသိပညာနဲ့ HR strategy ကိုတော့ ကိုယ့်ဘက်မှာပဲ တာဝန်ယူထားသင့်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 427–428 · Figure 10-4 · Functions to outsource
         url: urn:isbn:9781312665989
@@ -111,7 +111,7 @@ scenes:
         zoom: 1
   - id: reading-4-1
     chapter: PDF 430–432 · Chapter 10 review
-    narration: Quick Review မှာ အလုပ်လျှောက်သူကို job description နဲ့ ယှဉ်တဲ့အလုပ်က ဘယ် module ထဲပါလဲ ကြည့်ပါ။ လျှောက်ထားသူကို ရွေးနေတာမို့ recruitment ဖြစ်ပါတယ်။ အရေးပါတဲ့ ရာထူးအတွက် ရှိပြီးသားဝန်ထမ်းကို ကြိုပြင်ဆင်တာက succession planning ပါ။ Questions to Consider ကို ဖြေတဲ့အခါ Figure ဆယ် တစ် က ဝန်ထမ်းသံသရာကို အစဉ်လိုက် ပြန်ပြောပါ။ ပြီးရင် self-service အကျိုးတစ်ခုကို travel request workflow နဲ့ ရှင်းပါ။
+    narration: နောက်ဆုံး အခန်းပြန်လှန်ကြည့်ရအောင်။ Quick Review မှာ အလုပ်လျှောက်သူကို job description နဲ့ ယှဉ်တဲ့အလုပ်က ဘယ် module ထဲ ပါလဲ ကြည့်ပါ။ လျှောက်ထားသူကို ရွေးနေတာမို့ recruitment ဖြစ်ပြီး၊ အရေးပါတဲ့ ရာထူးအတွက် ရှိပြီးသားဝန်ထမ်းကို ကြိုပြင်ဆင်တာက succession planning ပါ။ Questions to Consider ဖြေတဲ့အခါ Figure 10-1 က ဝန်ထမ်းသံသရာကို အစဉ်လိုက် ပြန်ပြောပြီး၊ self-service အကျိုးတစ်ခုကို travel request workflow နဲ့ ရှင်းပြကြည့်ပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 430–432 · Chapter 10 review
         url: urn:isbn:9781312665989
@@ -124,7 +124,7 @@ scenes:
         zoom: 1
   - id: reading-4-2
     chapter: PDF 430–432 · Chapter 10 review · ဆက်ဖတ်ရန်
-    narration: Payroll အပြင်ဘက် အပ်တာကို ရွေးမယ်ဆိုရင် Figure ဆယ် လေး က အကျိုးနဲ့ စာအုပ်က ဖော်ပြတဲ့ internal control အန္တရာယ်ကို တွဲပြီး အကြောင်းပြပါ။
+    narration: ပြီးတော့ payroll ကို အပြင်ဘက် အပ်ဖို့ ရွေးမယ်ဆိုရင်လည်း၊ Figure 10-4 ထဲက အကျိုးကျေးဇူးနဲ့ ဒီအခန်းမှာ ဖော်ပြခဲ့တဲ့ internal control အန္တရာယ်တွေကို တွဲပြီး အကြောင်းပြကြည့်ပါနော်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 430–432 · Chapter 10 review
         url: urn:isbn:9781312665989

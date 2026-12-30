@@ -32,7 +32,7 @@ runtime:
 scenes:
   - id: reading-1-1
     chapter: PDF 496 · ETL, cleansing and harmonization
-    narration: Warehouse ဆောက်ဖို့ ERP၊ POS နဲ့ legacy system က data တွေကို source ကနေ ထုတ်ယူပြီး target ထဲ သွင်းရပါတယ်။ Extract၊ transform၊ load ရဲ့ transform အဆင့်မှာ format ပြင်တာ၊ duplicate ရှာတာနဲ့ မမှန်တဲ့ record ပြင်တာတွေ ပါပါတယ်။ စာအုပ်ထဲက category တစ်မျိုးကို source တစ်ခုက F လို့၊ တစ်ခုက female လို့၊ တစ်ခုက သုညလို့ မှတ်ထားတဲ့ အပိုဒ်ကို ကြည့်ပါ။
+    narration: Data warehouse တစ်ခု ဆောက်ဖို့ဆိုရင် ERP၊ POS နဲ့ legacy system တွေက data ကို source ကနေ ထုတ်ယူပြီး target ထဲ သွင်းပေးရပါတယ်။ Extract၊ transform၊ load ဆိုတဲ့ ETL ရဲ့ transform အဆင့်မှာ format ပြင်တာ၊ duplicate ရှာတာနဲ့ မမှန်တဲ့ record တွေ ပြင်တာ ပါဝင်ပါတယ်။ ဒီစာမျက်နှာမှာ category တစ်မျိုးတည်းကို source တစ်ခုက F၊ တစ်ခုက female၊ နောက်တစ်ခုက သုညလို့ မှတ်ထားတဲ့ ဥပမာလေးကို တစ်ချက် ကြည့်ကြည့်ပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 496 · ETL, cleansing and harmonization
         url: urn:isbn:9781312665989
@@ -45,7 +45,7 @@ scenes:
         zoom: 1
   - id: reading-1-2
     chapter: PDF 496 · ETL, cleansing and harmonization · ဆက်ဖတ်ရန်
-    narration: အဲဒီ code တွေ ဘာကို ကိုယ်စားပြုလဲ သေချာပြီးမှ target မှာ တူညီတဲ့ တန်ဖိုးဖြစ်အောင် ပြောင်းတာကို harmonization လို့ ခေါ်ပါတယ်။ Source အများကြီးမှာ ထပ်နေတဲ့ customer record တွေကို သေချာဆက်စပ်ပြီး record တစ်ခုအဖြစ် ပေါင်းတာက consolidation ပါ။
+    narration: အဲဒီလို မတူတဲ့ code တွေ ဘာကို ကိုယ်စားပြုလဲ သေချာစစ်ပြီးမှ၊ target ထဲမှာ တူညီတဲ့ တန်ဖိုးတစ်ခုတည်းဖြစ်အောင် ပြောင်းပေးတာကို harmonization လို့ ခေါ်ပါတယ်။ ပြီးတော့ source အများကြီးမှာ ထပ်နေတဲ့ customer record တွေကို သေချာဆက်စပ်ပြီး record တစ်ခုတည်းအဖြစ် ပေါင်းလိုက်တာကတော့ consolidation ပါပဲ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 496 · ETL, cleansing and harmonization
         url: urn:isbn:9781312665989
@@ -59,7 +59,7 @@ scenes:
         y: 0.67
   - id: reading-2-1
     chapter: PDF 498 · Figure 12-5 · Warehouse characteristics
-    narration: Data warehouse က လုပ်ငန်းတစ်ခုလုံးအတွက် လက်ရှိနဲ့ သမိုင်း data ကို ခွဲခြမ်းဖတ်ရှုနိုင်တဲ့ အစုအဝေးပါ။ Figure ဆယ့်နှစ် ငါး ရဲ့ subject oriented ဆိုတာ supplier၊ customer၊ sales နဲ့ inventory လို အကြောင်းအရာလိုက် စုတာကို ပြောတာပါ။ Stable နဲ့ nonvolatile ဆိုတာ transaction system လို စက္ကန့်တိုင်း record ဝင်ပြီး အမြဲပြောင်းတာမျိုးမဟုတ်ဘဲ သတ်မှတ်ကာလအလိုက် update လုပ်တာပါ။
+    narration: အခု data warehouse ရဲ့ လက္ခဏာတွေကို Figure 12-5 မှာ ကြည့်ရအောင်။ Data warehouse က လုပ်ငန်းတစ်ခုလုံးရဲ့ လက်ရှိနဲ့ သမိုင်း data ကို ခွဲခြမ်းဖတ်ရှုနိုင်တဲ့ အစုအဝေးပါ။ Subject oriented ဆိုတာ supplier၊ customer၊ sales နဲ့ inventory လို အကြောင်းအရာအလိုက် စုတာဖြစ်ပြီး၊ stable နဲ့ nonvolatile ကတော့ transaction system လို စက္ကန့်တိုင်း ပြောင်းမနေဘဲ သတ်မှတ်ကာလအလိုက် update လုပ်တာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 498 · Figure 12-5 · Warehouse characteristics
         url: urn:isbn:9781312665989
@@ -72,7 +72,7 @@ scenes:
         zoom: 1
   - id: reading-2-2
     chapter: PDF 498 · Figure 12-5 · Warehouse characteristics · ဆက်ဖတ်ရန်
-    narration: Time variant ကြောင့် ကာလအလိုက် ယှဉ်ဖတ်နိုင်ပါတယ်။ Integrated ဆိုတာ ERP၊ CRM၊ POS နဲ့ အပြင်က data တွေကို အတူတူ အသုံးချလို့ရအောင် ပေါင်းထားတာပါ။
+    narration: ကျန်တဲ့ လက္ခဏာနှစ်ခုကို ဆက်ကြည့်ရင်၊ time variant ဖြစ်တာကြောင့် ကာလအလိုက် နှိုင်းယှဉ်ဖတ်လို့ ရပါတယ်။ Integrated ဆိုတာကတော့ ERP၊ CRM၊ POS နဲ့ အပြင်ဘက် data တွေကို အတူတူ အသုံးချလို့ရအောင် ပေါင်းစည်းထားတာကို ဆိုလိုတာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 498 · Figure 12-5 · Warehouse characteristics
         url: urn:isbn:9781312665989
@@ -86,7 +86,7 @@ scenes:
         y: 0.67
   - id: reading-3-1
     chapter: PDF 499 · Data marts and Figure 12-6
-    narration: Data mart က အဖွဲ့အစည်းတစ်ခုလုံးသုံးမယ့် data warehouse ထက် သတ်မှတ်ထားတဲ့ အသုံးပြုသူအဖွဲ့အတွက် ပိုကျဉ်းပါတယ်။ Retail buyer နဲ့ logistics manager တို့ လိုတဲ့ data၊ presentation နဲ့ analysis မတူလို့ သီးခြားနယ်ပယ်ပေါ် အာရုံစိုက်ပေးနိုင်ပါတယ်။ Figure ဆယ့်နှစ် ခြောက် မှာ ERP၊ CRM၊ POS နဲ့ email၊ sensor၊ social media ဘက်က data တွေကို ETL ကနေ warehouse ဆီ ပို့ထားတယ်။
+    narration: နောက်တစ်မျက်နှာက data mart ကို ဆက်ကြည့်ရအောင်။ Data mart က အဖွဲ့အစည်းတစ်ခုလုံးသုံးတဲ့ data warehouse ထက် သတ်မှတ်အသုံးပြုသူအဖွဲ့အတွက် ပိုကျဉ်းပါတယ်။ Retail buyer နဲ့ logistics manager တို့ လိုတဲ့ data၊ presentation နဲ့ analysis မတူလို့ သီးခြားနယ်ပယ်ပေါ် အာရုံစိုက်ပေးနိုင်တာပေါ့။ Figure 12-6 မှာ ERP၊ CRM၊ POS နဲ့ email၊ sensor၊ social media က data တွေကို ETL ကနေ warehouse ဆီ ပို့ထားတာ တွေ့ရမှာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 499 · Data marts and Figure 12-6
         url: urn:isbn:9781312665989
@@ -100,7 +100,7 @@ scenes:
         y: 0.42
   - id: reading-3-2
     chapter: PDF 499 · Data marts and Figure 12-6 · ဆက်ဖတ်ရန်
-    narration: အဲဒီကနေ marketing နဲ့ operations mart တွေ၊ နောက်ပြီး report၊ dashboard နဲ့ predictive modeling တွေဆီ လမ်းကြောင်း ဆက်ပြထားပါတယ်။ ဘယ်အဆင့်က data ပြင်ဆင်တာလဲ၊ ဘယ်အဆင့်က သိမ်းတာလဲ၊ ဘယ်အဆင့်မှာ မေးခွန်း မေးတာလဲ ခွဲပြီး ပုံကိုလိုက်ပါ။
+    narration: အဲဒီ warehouse ကနေမှ marketing နဲ့ operations mart တွေ၊ ပြီးတော့ report၊ dashboard နဲ့ predictive modeling တွေဆီ လမ်းကြောင်း ဆက်သွားတာကို ပုံထဲမှာ တွေ့ရပါမယ်။ ဘယ်အဆင့်က data ပြင်ဆင်တာလဲ၊ ဘယ်အဆင့်က သိမ်းတာလဲ၊ ဘယ်အဆင့်မှာ မေးခွန်းမေးတာလဲဆိုတာ ခွဲပြီး ပုံကို လိုက်ကြည့်ရအောင်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 499 · Data marts and Figure 12-6
         url: urn:isbn:9781312665989
@@ -114,7 +114,7 @@ scenes:
         y: 0.42
   - id: reading-4-1
     chapter: PDF 500 · Analytics implementation obstacles
-    narration: BA အစီအစဉ် စတော့မယ်ဆိုရင် tool ရွေးတာတင်မကဘဲ ဘယ်လုပ်ငန်းမေးခွန်းကို ဖြေချင်လဲ၊ လိုတဲ့ data က ရှိပြီလားဆိုတာ သတ်မှတ်ရပါတယ်။ စာအုပ်မှာ အစီအစဉ်နဲ့ requirement မရှင်းတာ၊ လုပ်ငန်းနဲ့ IT ဘက် ကျွမ်းကျင်မှု လိုတာတို့ကို အခက်အခဲအဖြစ် ဖော်ပြတယ်။ Data သန့်စင်ဖို့နဲ့ သမိုင်း data ဆက်သိမ်းဖို့ လိုလာရင် storage နဲ့ data center အလုပ်ပမာဏပါ တိုးနိုင်ပါတယ်။
+    narration: အခု BA အစီအစဉ်တစ်ခု စတင်တဲ့အခါ ကြုံရတတ်တဲ့ အခက်အခဲတွေကို ဆက်လေ့လာရအောင်။ Tool ရွေးတာတင်မကဘဲ ဘယ်လုပ်ငန်းမေးခွန်းကို ဖြေချင်လဲ၊ လိုတဲ့ data ရှိပြီလားဆိုတာ အရင်သတ်မှတ်ရပါတယ်။ အစီအစဉ်နဲ့ requirement မရှင်းတာ၊ လုပ်ငန်းနဲ့ IT ဘက် ကျွမ်းကျင်မှု လိုအပ်တာတွေဟာ အဓိက အခက်အခဲတွေပါ။ ဒါ့အပြင် data သန့်စင်ဖို့နဲ့ သမိုင်း data ဆက်သိမ်းဖို့ လိုလာရင် storage နဲ့ data center အလုပ်ပမာဏပါ တိုးလာနိုင်ပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 500 · Analytics implementation obstacles
         url: urn:isbn:9781312665989
@@ -128,7 +128,7 @@ scenes:
         y: 0.04
   - id: reading-4-2
     chapter: PDF 500 · Analytics implementation obstacles · ဆက်ဖတ်ရန်
-    narration: နောက်စာမျက်နှာက ဇယားမှာ အဲဒီအခက်အခဲတွေကို စီမံဖို့ ဘာပြင်ဆင်ထားရမလဲ ကြည့်ပါမယ်။
+    narration: ဒါဆို အဲဒီအခက်အခဲတွေကို ဘယ်လို ကြိုတင်စီမံပြင်ဆင်ထားရမလဲဆိုတာ၊ နောက်စာမျက်နှာက ဇယားထဲမှာ ဆက်ကြည့်ရအောင်နော်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 500 · Analytics implementation obstacles
         url: urn:isbn:9781312665989
@@ -142,7 +142,7 @@ scenes:
         y: 0.04
   - id: reading-5-1
     chapter: PDF 501 · Figure 12-7 · Analytics implementation
-    narration: Figure ဆယ့်နှစ် ခုနစ် ထဲမှာ ဖြေရခက်တဲ့ လုပ်ငန်းမေးခွန်းတွေကို ဌာနစုံ ပါဝင်တဲ့အဖွဲ့က စုစည်းဖို့ အရင်ပြထားပါတယ်။ Report အဟောင်းတွေကို tool အသစ်ဆီ ရွှေ့ရုံနဲ့ ဒေတာအသစ်က ပေးနိုင်တဲ့ ဆုံးဖြတ်ချက်တွေ မရသေးပါဘူး။ အရည်အသွေးမကောင်းတဲ့ data ကို မဆန်းစစ်ခင် သန့်စင်ပြီး real-time analysis က data center အပေါ် တိုးလာမယ့် အလုပ်ကိုပါ စီမံပါ။ Consultant က စပေးထားရင် ကိုယ့်ဌာနက ဆက်လည်ပတ်နိုင်ဖို့ လွှဲယူရမယ့်ပုံစံ ရှိပါစေ။
+    narration: Figure 12-7 မှာ ဖြေရခက်တဲ့ လုပ်ငန်းမေးခွန်းတွေကို ဌာနစုံပါဝင်တဲ့ အဖွဲ့က စုစည်းဖို့ အရင်ပြထားပါတယ်။ Report အဟောင်းတွေကို tool အသစ်ဆီ ရွှေ့ရုံနဲ့ data အသစ်က ပေးနိုင်တဲ့ ဆုံးဖြတ်ချက်တွေ မရသေးပါဘူး။ အရည်အသွေးမကောင်းတဲ့ data ကို မဆန်းစစ်ခင် သန့်စင်ပြီး၊ real-time analysis ကြောင့် data center ပေါ် တိုးလာမယ့် အလုပ်ကိုပါ စီမံရမှာပါ။ Consultant က စပေးထားရင်လည်း ကိုယ့်အဖွဲ့ ဆက်လည်ပတ်နိုင်အောင် လွှဲယူမယ့်ပုံစံ ရှိထားဖို့ လိုပါတယ်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 501 · Figure 12-7 · Analytics implementation
         url: urn:isbn:9781312665989
@@ -156,7 +156,7 @@ scenes:
         y: 0.87
   - id: reading-5-2
     chapter: PDF 501 · Figure 12-7 · Analytics implementation · ဆက်ဖတ်ရန်
-    narration: အထက်ပိုင်းအတွက် ချုပ်ကြည့်လို့ရပြီး လက်တွေ့တာဝန်ရှိသူက အသေးစိတ်ဆီ drill down လုပ်နိုင်ရင် အဆင့်နှစ်ခုလုံး သုံးလို့ရပါတယ်။
+    narration: နောက်တစ်ချက်ကတော့ အထက်ပိုင်းအတွက် ခြုံငုံချုပ်ကြည့်လို့ရပြီး၊ လက်တွေ့တာဝန်ရှိသူက အသေးစိတ်ဆီ drill down လုပ်နိုင်အောင် စီစဉ်ထားရင်၊ အဆင့်နှစ်ခုလုံးအတွက် အသုံးဝင်သွားမှာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 501 · Figure 12-7 · Analytics implementation
         url: urn:isbn:9781312665989

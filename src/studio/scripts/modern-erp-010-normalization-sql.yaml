@@ -32,7 +32,7 @@ runtime:
 scenes:
   - id: reading-1-1
     chapter: PDF 73–74 · First normal form
-    narration: ပထမ STUDENT ဇယားမှာ Bradford နဲ့ Keller တို့အတွက် ဘာသာရပ် တစ်ခုထက်ပို တွေ့ရတယ်။ ဘာသာရပ်အုပ်စု ထပ်နေတဲ့ ပုံစံက 1NF မပြည့်သေးဘူး။ 1NF ပြောင်းတဲ့အခါ field တစ်ခုမှာ value တစ်ခုပဲ ထားပြီး ကျောင်းသားနဲ့ ဘာသာရပ် တွဲဖက်မှုတစ်ခုစီအတွက် row ခွဲတယ်။ ဒီဇယားမှာ Student_No တစ်ခုတည်းက row တစ်ကြောင်းကို မသတ်မှတ်နိုင်တော့ပါဘူး။ Student_No နဲ့ Subject ကို တွဲယူမှ ဘယ် row လဲ သိနိုင်တယ်။
+    narration: ပထမ STUDENT ဇယားကို ကြည့်ရင် Bradford နဲ့ Keller တို့အတွက် ဘာသာရပ် တစ်ခုထက်ပို ပါနေတာ တွေ့ရမှာပါ။ ဒီလို ဘာသာရပ်အုပ်စု ထပ်နေတဲ့ပုံစံက 1NF မပြည့်သေးပါဘူး။ 1NF ပြောင်းတဲ့အခါ field တစ်ခုမှာ value တစ်ခုပဲ ထားပြီး၊ ကျောင်းသားနဲ့ ဘာသာရပ် တွဲဖက်မှုတစ်ခုစီအတွက် row ခွဲလိုက်ရတယ်။ ဒီတော့ Student_No တစ်ခုတည်းက row တစ်ကြောင်းကို မသတ်မှတ်နိုင်တော့ဘဲ၊ Student_No နဲ့ Subject တွဲယူမှ ဘယ် row လဲ သိနိုင်တာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 73–74 · First normal form
         url: urn:isbn:9781312665989
@@ -45,7 +45,7 @@ scenes:
         zoom: 1
   - id: reading-2-1
     chapter: PDF 75 · Second normal form
-    narration: စာမျက်နှာပေါ်က 1NF ဇယားမှာ Bradford ရဲ့ အသက်နဲ့ လိပ်စာ ဘယ်နှကြောင်း ထပ်နေလဲ ကြည့်ပါ။ အဲဒီ non-key fields တွေကို သိဖို့ Student_No တစ်ခုတည်း လုံလောက်ပြီး Subject ကို တွဲသိဖို့ မလိုပါဘူး။ Composite key တစ်ပိုင်းပေါ်ပဲ မူတည်တဲ့ partial dependency ကို ဖယ်ဖို့ ကျောင်းသားအချက်အလက်ကို STUDENT ထဲမှာ တစ်ကြောင်းစီထားပြီး ဘာသာရပ်တွဲဖက်မှုကို SUBJECT မှာ သီးသန့် ထားတယ်။
+    narration: ဒီစာမျက်နှာပေါ်က 1NF ဇယားမှာ Bradford ရဲ့ အသက်နဲ့ လိပ်စာ ဘယ်နှကြောင်း ထပ်နေလဲ ကြည့်ကြည့်ရအောင်။ အဲဒီ non-key fields တွေကို သိဖို့ Student_No တစ်ခုတည်း လုံလောက်ပြီး Subject ကို တွဲသိဖို့ မလိုပါဘူး။ ဒီလို composite key တစ်ပိုင်းပေါ်ပဲ မူတည်တဲ့ partial dependency ကို ဖယ်ဖို့၊ ကျောင်းသားအချက်အလက်ကို STUDENT ထဲ တစ်ကြောင်းစီထားပြီး ဘာသာရပ်တွဲဖက်မှုကို SUBJECT မှာ သီးသန့် ခွဲထားတာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 75 · Second normal form
         url: urn:isbn:9781312665989
@@ -58,7 +58,7 @@ scenes:
         zoom: 1
   - id: reading-2-2
     chapter: PDF 75 · Second normal form · ဆက်ဖတ်ရန်
-    narration: အဲဒီ SUBJECT ဇယားရဲ့ row ကိုတော့ Student_No နဲ့ Subject နှစ်ခု တွဲဖော်ထုတ်ရတယ်။
+    narration: အဲဒီခွဲထုတ်လိုက်တဲ့ SUBJECT ဇယားရဲ့ row တစ်ကြောင်းချင်းစီကိုတော့ Student_No နဲ့ Subject နှစ်ခုတွဲပြီး ဖော်ထုတ်ရတာပေါ့။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 75 · Second normal form
         url: urn:isbn:9781312665989
@@ -72,7 +72,7 @@ scenes:
         y: 0.67
   - id: reading-3-1
     chapter: PDF 76–77 · Third normal form
-    narration: STUDENT ဇယား 2NF ရောက်ပြီဆိုပေမဲ့ စာအုပ်နမူနာမှာ City နဲ့ State ကို Student_No က တိုက်ရိုက် သတ်မှတ်တာ မဟုတ်ဘဲ Zip_Code က သတ်မှတ်တယ်။ Intermediate field ကို အားကိုးတဲ့ ဒီဆက်နွှယ်မှုကို transitive dependency လို့ ခေါ်တယ်။ ဒါကြောင့် ZIP_CODE ဇယားထဲမှာ Zip_Code ကို primary key ထားပြီး City နဲ့ State ယူထားတယ်။ STUDENT ထဲမှာ Zip_Code က foreign key အဖြစ် ကျန်တယ်။
+    narration: STUDENT ဇယား 2NF ရောက်ပြီဆိုပေမဲ့ နောက်တစ်ဆင့် စစ်စရာ ရှိပါသေးတယ်။ ဒီနမူနာမှာ City နဲ့ State ကို Student_No က တိုက်ရိုက် သတ်မှတ်တာ မဟုတ်ဘဲ Zip_Code က သတ်မှတ်နေတာလေ။ Intermediate field ကို အားကိုးတဲ့ ဒီဆက်နွှယ်မှုကို transitive dependency လို့ ခေါ်ပါတယ်။ ဒါကြောင့် ZIP_CODE ဇယားမှာ Zip_Code ကို primary key ထားပြီး City နဲ့ State ကို ခွဲယူထားတယ်။ STUDENT ထဲမှာတော့ Zip_Code က foreign key အဖြစ် ကျန်နေမှာပါ။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 76–77 · Third normal form
         url: urn:isbn:9781312665989
@@ -85,7 +85,7 @@ scenes:
         zoom: 1
   - id: reading-3-2
     chapter: PDF 76–77 · Third normal form · ဆက်ဖတ်ရန်
-    narration: နောက် PDF စာမျက်နှာက ဇယားနှစ်ခုကို ကြည့်ပြီး Bradford ရဲ့ မြို့ကို ဘယ် field လိုက်ပြီး သိရလဲ ပြန်ဖြေပါ။
+    narration: ဒါဆို နောက် PDF စာမျက်နှာက ဇယားနှစ်ခုကို ကြည့်ပြီး၊ Bradford ရဲ့ မြို့ကို ဘယ် field ကနေ လိုက်ရှာရင် သိနိုင်မလဲ တစ်ချက် ဖြေကြည့်ရအောင်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 76–77 · Third normal form
         url: urn:isbn:9781312665989
@@ -98,7 +98,7 @@ scenes:
         zoom: 1
   - id: reading-4-1
     chapter: PDF 78–79 · SELECT from INVENTORY
-    narration: ERP သုံးသူက GUI ပေါ်မှာပဲ မြင်ရပေမဲ့ database ကို မေးတဲ့ query ကို SQL နဲ့ ရေးနိုင်တယ်။ စာအုပ်ထဲက query မှာ FROM က INVENTORY ကို ရွေးတယ်။ WHERE က Unit_Cost တစ်ရာထက် ကြီးတဲ့ row ပဲ ယူတယ်။ SELECT က ရလာတဲ့ row ထဲက Inventory_No နဲ့ Quantity_on_Hand နှစ်ခုကိုပဲ ပြပေးတယ်။ Figure 2-7 မှာ ဘယ်ပစ္စည်း ကျန်မလဲ ခန့်မှန်းပြီး နောက် PDF စာမျက်နှာက ၇၇၈၈၉ နဲ့ ၁၄ ဆိုတဲ့ result နဲ့ တိုက်ကြည့်ပါ။
+    narration: ERP သုံးသူက GUI ပေါ်မှာပဲ မြင်ရပေမဲ့၊ database ကို မေးတဲ့ query ကို SQL နဲ့ ရေးနိုင်ပါတယ်။ ဒီ query မှာ FROM က INVENTORY ကို ရွေးပြီး၊ WHERE က Unit_Cost တစ်ရာထက် ကြီးတဲ့ row ပဲ ယူပါတယ်။ SELECT ကတော့ ရလာတဲ့ row ထဲက Inventory_No နဲ့ Quantity_on_Hand နှစ်ခုကိုပဲ ပြပေးတာပါ။ Figure 2-7 မှာ ဘယ်ပစ္စည်း ကျန်မလဲ ခန့်မှန်းပြီး၊ နောက် PDF စာမျက်နှာက ၇၇၈၈၉ နဲ့ ၁၄ ဆိုတဲ့ result နဲ့ တိုက်ကြည့်ရအောင်။
     sources:
       - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 78–79 · SELECT from INVENTORY
         url: urn:isbn:9781312665989
