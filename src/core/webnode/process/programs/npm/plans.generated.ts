@@ -18,6 +18,9 @@ export const DEPENDENCY_PLANS: Readonly<Record<string, string>> = {
   // starter:svelte
   "5866cd8d05bdbf2a4fcb340a1510c0786984c8afefffab0c177495b080197abd":
     "f40ff81d52fd48519827d449a46c8399661e1475779e548216b043dc176c0305",
+  // @tanstack/react-query 5 + @tanstack/react-virtual 3 + axios 1 + react 19 + react-dom 19 + @typescript/native-preview 7 + @types/react 19 + @types/react-dom 19 + @vitejs/plugin-react 5 + typescript 6 + vite 7
+  "67b8fd52f700b85073ab7be7b1909ce561efa4495d3dcc43e5435d3a3e19cc90":
+    "fcb4a540fef215b4732c9a86c325d9694c10b4547ed75995c9182a806053f1a4",
   // react 19 + react-dom 19 + @types/react 19 + @types/react-dom 19 + typescript 6 + vite 5
   "756f0e4a9eff5088307e579a59e2c2d535631ae0e541cef72680ae7481889234":
     "404031795294b8c17bbd71391d16b5e9f2d26ee2b315bd42065b4275a3123de6",

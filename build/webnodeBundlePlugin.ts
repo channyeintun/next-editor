@@ -1,6 +1,7 @@
 import { mkdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import type { Plugin } from "vite";
+import { readDepsStoreObject } from "../scripts/webnode-deps-store";
 import { BUILD_PARAMETER } from "../src/core/webnode/buildId";
 import { DEPS_OBJECT_REFUSAL_HEADERS } from "../src/core/webnode/depsObjects";
 import {
@@ -93,14 +94,21 @@ export function webnodeBundlePlugin(): Plugin {
 
         const url = new URL(request.url ?? "/", "http://internal");
         const pathname = url.pathname;
-        // A dev server has no prepared installs: every object is missing, so
-        // the installer takes each package from the registry.
+        // Use locally prepared installs when present. A missing object still falls back to npm.
         const objectRequest = depsObjectRequest(
           { method: request.method ?? "GET", hostname, pathname, search: url.search },
           "localhost",
         );
+        if (objectRequest?.status === 200) {
+          void readDepsStoreObject(objectRequest.id).then((object) => {
+            if (object) response.writeHead(200, object.headers);
+            else response.writeHead(404, DEPS_OBJECT_REFUSAL_HEADERS);
+            response.end(object?.body);
+          });
+          return;
+        }
         if (objectRequest) {
-          response.writeHead(objectRequest.status === 405 ? 405 : 404, DEPS_OBJECT_REFUSAL_HEADERS);
+          response.writeHead(objectRequest.status, DEPS_OBJECT_REFUSAL_HEADERS);
           response.end();
           return;
         }

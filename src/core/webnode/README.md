@@ -25,10 +25,12 @@ before a change ([MEASUREMENTS.md](MEASUREMENTS.md)).
 command, then its run command, and shows a preview or a program's output.
 Nothing else is typed into a lesson's runtime.
 
-- **Package manager:** `pnpm install` and `pnpm dev` (a package script), from
-  the npm registry, without a lockfile. An install whose manifest has a
-  prepared plan comes from that plan instead (under "How it is built").
-- **Lessons** (284, in 18 dependency setups):
+- **Package manager:** `pnpm install` and `pnpm dev` (a package script).
+  The installer uses a prepared plan when available and falls back to the
+  npm registry. It ignores project lockfiles, including those in recordings.
+- **Lessons** (403, in 19 dependency setups):
+  - the bundled `introduction.ne` demo with Vite 7, React 19, TanStack Query
+    and Virtual, and Axios
   - the Vite 5.4 dev server, alone or with TypeScript 6, esbuild, React 19,
     Tailwind 4 (`@tailwindcss/vite`), `dom-accessibility-api`, `tabbable`,
     `axe-core`, `ms` or `zod`;
@@ -224,6 +226,11 @@ preview iframe                on a PREVIEW ORIGIN, <session>-<port>.<host>. Its
   the decoded bytes. depsObjects.ts owns the path, the bucket key, how an id
   is spelled and the headers; process/programs/npm/prepared.ts owns the Cache
   Storage cache and the id of a given set of bytes.
+  The plan builder and the benchmark read bundled recordings from
+  `tube/data/lessons.json`, using the initial workspace in each recording's
+  header. `bun run dev` serves locally built objects from
+  `node_modules/.cache/webnode-deps` on the runtime host. Production needs
+  the objects uploaded before the build containing the new index is deployed.
   An object's id is the SHA-256 of its decoded bytes, and the process checks
   every object against its id, from the network or from Cache Storage
   (`webnode-deps-objects-v1`, where a lesson's code could plant one). A plan's

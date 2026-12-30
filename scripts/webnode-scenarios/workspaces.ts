@@ -1,10 +1,16 @@
 // The workspaces webnode is asked to install and run: every runtime lesson's
-// (a studio script whose runtime is webnode's) and every starter's. The
+// (studio scripts and bundled recordings) and every starter's. The
 // measurements (measure.ts) and the prepared installs (scripts/webnode-deps.ts)
 // both start from this one listing.
 import { readFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
+import { DEFAULT_RUNNER_CONFIG, resolveRuntimeRunCommand } from "../../src/runtime/node/commands";
+import { parseHeader } from "../../src/storage/streamingRecordingCodec/format";
 import type { ScriptAction } from "../../src/studio/script/schema";
+import { isWorkspaceTextFile, type WorkspaceProject } from "../../src/types/workspace";
+import { lessons } from "../../tube/data/lessons.json";
 import { lessonScriptPath, lessonScriptSlugs } from "../lessonScriptsDir";
 import { STARTERS, STARTERS_ROOT } from "./starters";
 import type { Shows } from "./starters";
@@ -22,7 +28,15 @@ export interface LessonScript {
   scenes?: { actions?: ScriptAction[] }[];
 }
 
-/** Every runtime lesson by slug, in the order of the scripts' file names. */
+function textFiles(project: WorkspaceProject): Record<string, string> {
+  const files: Record<string, string> = {};
+  for (const [path, file] of Object.entries(project.files)) {
+    if (isWorkspaceTextFile(file)) files[path] = file.content;
+  }
+  return files;
+}
+
+/** Every runtime lesson by slug, studio scripts first and then the gallery's bundled recordings. */
 export function runtimeLessons(): Map<string, LessonScript> {
   const scripts = new Map<string, LessonScript>();
   for (const slug of lessonScriptSlugs()) {
@@ -31,6 +45,23 @@ export function runtimeLessons(): Map<string, LessonScript> {
       continue;
     }
     scripts.set(slug, script);
+  }
+  // A .ne has no studio script. Its header holds the workspace the runner mounts at startup.
+  const publicDir = resolve(dirname(fileURLToPath(import.meta.url)), "../../public");
+  for (const { slug, ne } of lessons) {
+    const { meta } = parseHeader(readFileSync(resolve(publicDir, ne)));
+    const project = meta.workspaceSnapshot?.project;
+    if (!project || meta.runtimeSnapshot?.mode !== "webcontainer") continue;
+    if (scripts.has(slug)) throw new Error(`Duplicate runtime lesson: ${slug}`);
+    scripts.set(slug, {
+      lesson: { workspace: { files: textFiles(project) } },
+      runtime: {
+        kind: meta.runtimeSnapshot.mode,
+        initCommand: DEFAULT_RUNNER_CONFIG.initCommand,
+        runCommand: resolveRuntimeRunCommand(project, DEFAULT_RUNNER_CONFIG.runCommand),
+        expectedPort: meta.runtimeSnapshot.previewPort ?? undefined,
+      },
+    });
   }
   return scripts;
 }
@@ -47,15 +78,7 @@ export async function starterWorkspaces(): Promise<StarterWorkspace[]> {
   const workspaces: StarterWorkspace[] = [];
   for (const [name, starter] of Object.entries(STARTERS)) {
     const project = (await import(STARTERS_ROOT + starter.file))[starter.factory]();
-    const files: Record<string, string> = {};
-    for (const [path, file] of Object.entries(
-      project.files as Record<string, { content?: string }>,
-    )) {
-      if (typeof file.content === "string") {
-        files[path] = file.content;
-      }
-    }
-    workspaces.push({ name, files, shows: starter.shows });
+    workspaces.push({ name, files: textFiles(project), shows: starter.shows });
   }
   return workspaces;
 }

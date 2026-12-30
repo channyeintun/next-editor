@@ -33,7 +33,6 @@
 // runtime and preview hosts live under>). The harness page is put on the
 // editor origin by request interception; the hosts are the real ones.
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
 import { createServer } from "node:http";
@@ -44,7 +43,7 @@ import { build } from "rolldown";
 import { chromium } from "playwright-core";
 import type { Page } from "playwright-core";
 import { buildWebnodeBundles } from "../build/webnodeBundle";
-import { DEPS_OBJECT_HEADERS, DEPS_OBJECT_REFUSAL_HEADERS } from "../src/core/webnode/depsObjects";
+import { DEPS_OBJECT_REFUSAL_HEADERS } from "../src/core/webnode/depsObjects";
 import { DEPS_SWITCH_VARIABLE } from "../src/core/webnode/process/programs/npm/prepared";
 import {
   depsObjectRequest,
@@ -53,7 +52,7 @@ import {
 } from "../src/core/webnode/preview/hostResponses";
 import { ScenarioFailure, failureMessage, scenarioTools } from "../src/core/webnode/test/scenario";
 import type { PreviewFrame, ScenarioTools } from "../src/core/webnode/test/scenario";
-import { depsStoreObjectFile } from "./webnode-deps-store";
+import { readDepsStoreObject } from "./webnode-deps-store";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 // A second harness run at the same time needs its own port and build directory.
@@ -104,8 +103,8 @@ const depsLink = DEPS_SETTINGS.bytesPerSecond ? sharedLink(DEPS_SETTINGS.bytesPe
 
 /** Answers for object `id` as the deployment does: its stored Brotli bytes, or a 404. */
 async function sendDepsObject(id: string, response: ServerResponse): Promise<void> {
-  const body = DEPS_SETTINGS.on ? await readFile(depsStoreObjectFile(id)).catch(() => null) : null;
-  if (!body) {
+  const object = DEPS_SETTINGS.on ? await readDepsStoreObject(id) : null;
+  if (!object) {
     response.writeHead(404, DEPS_OBJECT_REFUSAL_HEADERS);
     response.end();
     return;
@@ -118,7 +117,8 @@ async function sendDepsObject(id: string, response: ServerResponse): Promise<voi
   }
   // The object's own headers only: the harness's `no-store` would hide what
   // the deployment tells the browser it may keep.
-  response.writeHead(200, { ...DEPS_OBJECT_HEADERS, "content-length": String(body.length) });
+  const { body, headers } = object;
+  response.writeHead(200, headers);
   if (!depsLink) {
     response.end(body);
     return;
