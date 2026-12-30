@@ -1,0 +1,198 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-027-charter-and-business-case
+  title: Modern ERP 027 · Project အတည်ပြုချက်၊ scope နဲ့ ERP ရဲ့တန်ဖိုးကို သတ်မှတ်မယ်
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 178–184.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 178
+      - 184
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82027
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 178–179 · Project Charter
+    narration: Project charter ကို ဖတ်လိုက်ရင် ဘာအတွက် စီမံကိန်းစမလဲ၊ ဘယ်သူတွေ ပါမလဲ၊ ဘယ်လိုဖွဲ့စည်း လုပ်ဆောင်မလဲ သိရပါတယ်။ စတင်မယ့်အချိန်၊ အပြီးသတ်မယ့်အချိန်၊ ဘတ်ဂျက်နဲ့ ပေးရမယ့်ရလဒ်တွေကိုလည်း အကျဉ်းချထားတယ်။ Project manager က အလုပ်စီမံပုံဆိုင်ရာ အချက်တွေ ပေးနိုင်ပြီး executive sponsor က business case ကို ပေးတယ်။ Sponsor လက်မှတ်က project နဲ့ funding စခွင့်ပြုပြီး project manager က စာထဲက သဘောတူချက်ကို တွဲထိုးတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 178–179 · Project Charter
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.45
+        y: 0.46
+  - id: reading-1-2
+    chapter: PDF 178–179 · Project Charter · ဆက်ဖတ်ရန်
+    narration: နောက်ပိုင်း ဦးတည်ချက်လွဲလာတဲ့အခါ ဒီ charter ကို ပြန်ကိုးကားနိုင်ပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 178–179 · Project Charter
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.45
+        y: 0.46
+  - id: reading-2-1
+    chapter: PDF 179–180 · Scope Statement · PeopleSoft example
+    narration: Charter ပြီးရင် scope statement ထဲမှာ ဘာတွေ ပါမလဲ၊ ဘာတွေ scope ပြင်ပမှာ ရှိမလဲ အသေးစိတ်ရေးတယ်။ Product version၊ ပြန်ဒီဇိုင်းဆွဲမယ့် process၊ site၊ technical architecture နဲ့ milestone တွေကို သတ်မှတ်ရတယ်။ စာအုပ်က PeopleSoft Financial Management ကို ဥပမာပေးထားပါတယ်။ အဲဒီ module အမည်တစ်ခုပဲ ရေးထားရင် management accounting ပါမပါနဲ့ ဘယ်ရုံးတွေမှာ သုံးမလဲ မသိနိုင်သေးဘူး။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 179–180 · Scope Statement · PeopleSoft example
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1
+  - id: reading-2-2
+    chapter: PDF 179–180 · Scope Statement · PeopleSoft example · ဆက်ဖတ်ရန်
+    narration: ဘယ် function နဲ့ ဘယ်နေရာအထိ ရောက်မလဲ ရှင်းထားမှ အပြီးသတ်ရလဒ်ကို နှစ်ဖက်သဘောတူ စစ်လို့ရတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 179–180 · Scope Statement · PeopleSoft example
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1
+  - id: reading-3-1
+    chapter: PDF 180 · Scope creep and change requests
+    narration: Project လည်ပတ်နေတုန်း သေးငယ်တဲ့ အပို feature တွေ ထည့်ရင်း စုသွားတဲ့အခါ အချိန်နဲ့ ဘတ်ဂျက် မူလခန့်မှန်းချက်ထက် တက်လာနိုင်တယ်။ အဲဒါ scope creep ပါ။ စစချင်း လိုအပ်ချက် မရှင်းတာ၊ အဖွဲ့ အဆင်သင့်မဖြစ်တာ၊ ဈေးကွက်ပြောင်းတာနဲ့ အတွင်းဌာနတွေရဲ့ ဦးစားပေးချက် မတူတာတို့က ပြောင်းခိုင်းလာနိုင်တဲ့ အကြောင်းရင်းတွေပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 180 · Scope creep and change requests
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1
+  - id: reading-3-2
+    chapter: PDF 180 · Scope creep and change requests · ဆက်ဖတ်ရန်
+    narration: Scope ပြောင်းဖို့ တကယ်လိုလာရင် steering committee ဆီ change request တင်ပြီး ထိန်းချုပ်မှု လုပ်ငန်းစဉ်အတိုင်း စစ်ရတယ်။ ဒါမှ အပိုအလုပ်တစ်ခု လက်ခံတိုင်း အချိန်၊ ငွေ၊ လိုအပ်ချက်အပေါ် သက်ရောက်မှုကို အတူဆုံးဖြတ်နိုင်မယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 180 · Scope creep and change requests
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0.67
+  - id: reading-4-1
+    chapter: PDF 180–182 · Four business case rationales
+    narration: Business case က ERP ဘာကြောင့် လိုသလဲနဲ့ ဘာရလဒ် မျှော်မှန်းထားသလဲ ရေးထားတာပါ။ Technology rationale ကို စာအုပ်မှာ နှစ်ထောင်ပြည့်နှစ် ပြောင်းချိန်မှာ စနစ်ဟောင်းတွေ မှားနိုင်တဲ့ Y2K ပြဿနာနဲ့ ပြထားပါတယ်။ Data ကို ဌာနအနှံ့ မြင်နိုင်ဖို့နဲ့ ပေါင်းစည်းဖို့လည်း နည်းပညာဆိုင်ရာ အကြောင်းပြချက်ဖြစ်နိုင်တယ်။ ပြိုင်ဘက်မှာ တိုးတက်တဲ့စနစ် ရှိလာလို့ အသာမခံချင်တာက competitive rationale ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 180–182 · Four business case rationales
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0.92
+  - id: reading-4-2
+    chapter: PDF 180–182 · Four business case rationales · ဆက်ဖတ်ရန်
+    narration: ချဲ့ထွင်တာ၊ ပေါင်းစည်းဝယ်ယူတာနဲ့ နိုင်ငံတကာ သွားတာတွေက strategy rationale ဖြစ်တယ်။ Inventory လျှော့တာ၊ ထုတ်လုပ်မှု ပိုကောင်းလာတာနဲ့ အော်ဒါပိုမြန်လာတာလို တိုင်းလို့ရတဲ့ တိုးတက်မှုတွေက business process rationale ဖြစ်ပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 180–182 · Four business case rationales
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.45
+        y: 0.92
+  - id: reading-5-1
+    chapter: PDF 182–183 · ERP Benefits and Figure 5-3
+    narration: Benefit ရမယ်လို့ ကြေညာရုံနဲ့ တိုင်းတာလို့ မရသေးပါဘူး။ Planning အစမှာ inventory turnover ဒါမှမဟုတ် order-to-cash cycle time ရဲ့ လက်ရှိတန်ဖိုးကို baseline အဖြစ် မှတ်ပါ။ မျှော်မှန်းထားတဲ့တန်ဖိုးနဲ့ ယှဉ်ပြီး တိုးတက်မယ့်ပမာဏကို business case ထဲ ထည့်ပါ။ Go-live ပြီးရင်လည်း အဲဒီ metric ကို လအနည်းငယ်ခြား ပြန်တိုင်းမှ ခန့်မှန်းအကျိုးအမြတ်ကို တကယ်ရနေလား သိရတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 182–183 · ERP Benefits and Figure 5-3
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-5-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.45
+        y: 0.75
+  - id: reading-5-2
+    chapter: PDF 182–183 · ERP Benefits and Figure 5-3 · ဆက်ဖတ်ရန်
+    narration: Figure 5-3 က ကောင်းတဲ့ metric ဟာ တိုင်းလို့ရ၊ တွက်ရလွယ်၊ အချိန်မီ၊ ထပ်တိုင်းလို့ရ၊ အသုံးဝင်တဲ့ သိမြင်ချက်ပေးပြီး သက်ဆိုင်သူက ထိန်းချုပ်နိုင်ရမယ်လို့ စုစည်းထားပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 182–183 · ERP Benefits and Figure 5-3
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-5-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1.45
+        y: 0.75
+  - id: reading-6-1
+    chapter: PDF 183–184 · Benefits depend on scope
+    narration: Purchase နဲ့ inventory module ထည့်ရင် ဝယ်ယူရာကနေ ပစ္စည်းလက်ခံတဲ့အထိ cycle time နဲ့ stock ပမာဏကို ကြည့်နိုင်တယ်။ Production ဘက်မှာ quality၊ throughput၊ rework၊ ထုတ်လုပ်စရိတ်နဲ့ schedule လိုက်နိုင်မှုကို ကြည့်တယ်။ Financial accounting ဘက်မှာ ဌာနခွဲတွေရဲ့ စာရင်းဒေတာ ပေါင်းလာတာကြောင့် period-end close မြန်မမြန် စစ်နိုင်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 183–184 · Benefits depend on scope
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-6-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1
+  - id: reading-6-2
+    chapter: PDF 183–184 · Benefits depend on scope · ဆက်ဖတ်ရန်
+    narration: Manual လုပ်ရတာ ပျောက်သွားတာ၊ data ပိုမြင်ရတာ၊ supplier နဲ့ customer အကြား လုပ်ရပိုအဆင်ပြေတာနဲ့ analytics ကပေးတဲ့ အမြင်တို့ကို ကိန်းဂဏန်းနဲ့ တိုင်းဖို့ ပိုခက်နိုင်ပါတယ်။ အကျိုးရလဒ်ကို module နဲ့ လုပ်ငန်းစဉ် ပြောင်းလဲမယ့်အတိုင်းအတာနဲ့ ချိတ်ထားပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 183–184 · Benefits depend on scope
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-6-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 7
+        zoom: 1
+checks:
+  - type: timing.p95Ms
+    max: 300

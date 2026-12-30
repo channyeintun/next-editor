@@ -1,0 +1,198 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-021-process-map-basics
+  title: Modern ERP 021 · လက်ရှိလုပ်ငန်းနဲ့ ပြောင်းမယ့်လုပ်ငန်းကို ပုံနဲ့ ခွဲကြည့်မယ်
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 141–147.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 141
+      - 147
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82021
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 141 · Chapter objectives
+    narration: ဌာနတစ်ခုစီက ကိုယ့်တာဝန်ကို သိကြပေမဲ့ အစကနေ အဆုံးအထိ အလုပ်ဘယ်လိုရောက်သွားလဲ အားလုံး တူတူမြင်ကြဖို့ လိုပါတယ်။ အဖွဲ့အစည်းကြီးလာတာနဲ့ အဆင့်တွေ ပိုရှုပ်လာပြီး ယခင်လုပ်ထုံးလုပ်နည်းက ထိရောက်မှု လျော့လာနိုင်တယ်။ Process map မှာ ပုံမှန်လမ်းကြောင်းရော အခြေအနေပြောင်းရင် သွားမယ့်လမ်းကြောင်းရော မြင်ရတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 141 · Chapter objectives
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+  - id: reading-1-2
+    chapter: PDF 141 · Chapter objectives · ဆက်ဖတ်ရန်
+    narration: ERP စနစ်ပြောင်းတာ၊ လုပ်ငန်းစဉ် ပြန်တည်ဆောက်တာနဲ့ တဖြည်းဖြည်း တိုးတက်အောင်ပြင်တာ သုံးမျိုးလုံးမှာ ဒီပုံက ဆွေးနွေးဖို့ အခြေခံဖြစ်ပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 141 · Chapter objectives
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.45
+        y: 0.67
+  - id: reading-2-1
+    chapter: PDF 142–143 · Systems Diagrams and The Process Map
+    narration: System ဆိုတာ အချင်းချင်း ဆက်ပြီး အလုပ်လုပ်တဲ့ အစိတ်အပိုင်းအစုပါ။ Systems diagram က အဲဒီဆက်နွှယ်မှုကို ပုံဖော်တာမို့ လုပ်ငန်းစဉ် ရှင်းပြတာ၊ internal control စစ်တာ၊ information system ဒီဇိုင်းဆွဲတာတွေမှာ သုံးနိုင်ပါတယ်။ ဒီအခန်းမှာတော့ process chart ကနေ ဖွံ့ဖြိုးလာတဲ့ process map ကို သုံးမယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 142–143 · Systems Diagrams and The Process Map
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1
+  - id: reading-2-2
+    chapter: PDF 142–143 · Systems Diagrams and The Process Map · ဆက်ဖတ်ရန်
+    narration: စာအုပ်က စက်မှုအင်ဂျင်နီယာတွေ အလုပ်လမ်းကြောင်း တိုင်းတာရာမှာ သုံးခဲ့ပြီး General Electric က ထုတ်လုပ်မှု တိုးတက်ရေးအတွက် ပြောင်းလဲသုံးခဲ့ပုံ ထောက်ပြထားပါတယ်။ Map တစ်ခုဖတ်ရင် input ဘာဝင်လဲ၊ ဘယ်သူ ဘာလုပ်လဲ၊ ဘယ်နေရာမှာ ရွေးချယ်ချက်ရှိလဲ၊ output အဖြစ် ဘာထွက်လဲဆိုပြီး လိုက်ကြည့်ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 142–143 · Systems Diagrams and The Process Map
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1
+  - id: reading-3-1
+    chapter: PDF 143 · Cross-functional flowcharts
+    narration: Cross-functional flowchart နဲ့ swim lane diagram လို့လည်း ခေါ်ပါတယ်။ Rectangle တစ်ခုချင်းက အလုပ်တစ်ဆင့်ကို ဖော်ပြပြီး အဲဒီ rectangle ရှိတဲ့ lane က တာဝန်ရှိသူကို ပြတယ်။ တာဝန်ရှိသူဟာ ဝယ်ယူရေးမန်နေဂျာလို အတွင်းက role ဖြစ်နိုင်သလို customer ဒါမှမဟုတ် supplier လို အပြင်က role လည်း ဖြစ်နိုင်ပါတယ်။ အဆင့်ကြီးတွေကိုပဲ မြင်ချင်ရင် macro ပုံဆွဲမယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 143 · Cross-functional flowcharts
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0.32
+  - id: reading-3-2
+    chapter: PDF 143 · Cross-functional flowcharts · ဆက်ဖတ်ရန်
+    narration: လက်တွေ့အလုပ်တစ်ခုမှာ ပြဿနာ ဘယ်နေရာကလာလဲ ရှာချင်ရင် အဲဒီအဆင့်ထဲကို micro အဆင့်အထိ ဆင်းကြည့်မယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 143 · Cross-functional flowcharts
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0.32
+  - id: reading-4-1
+    chapter: PDF 144 · As-is and to-be maps
+    narration: As-is map မှာ အခုတကယ် လုပ်နေတဲ့အတိုင်း မှတ်တမ်းတင်ပါတယ်။ ပုံကို အဖွဲ့နဲ့ စစ်ကြည့်တဲ့အခါ မဖတ်ဖြစ်တော့တဲ့ report၊ တစ်နေရာနဲ့ တစ်နေရာ မတူတဲ့လုပ်နည်းတွေကို တွေ့နိုင်တယ်။ ERP အတွက် အဲဒီပုံက လိုအပ်ချက်တွေ စုဖို့နဲ့ လက်ရှိလုပ်ငန်းစဉ်ကို configuration နဲ့ ဘယ်လို ချိတ်မလဲ စဉ်းစားဖို့ အစပြုရာပါ။ To-be map က ပြောင်းပြီးနောက် လုပ်မယ့်ပုံကို ပြတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 144 · As-is and to-be maps
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1
+  - id: reading-4-2
+    chapter: PDF 144 · As-is and to-be maps · ဆက်ဖတ်ရန်
+    narration: Vendor ဖော်ပြထားတဲ့ best practice လမ်းကြောင်းနဲ့ လက်ရှိပုံကို ယှဉ်ရင် ဘာပြောင်းရမလဲ သိလာမယ်။ ပြိုင်ဘက်ထက် အားသာချက်ရစေတဲ့ ကိုယ့်သီးသန့် လုပ်ငန်းစဉ်တွေကိုလည်း အမှတ်အသားလုပ်ထားမှ ERP အသစ်ထဲ ဆက်ထောက်ပံ့နိုင်မယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 144 · As-is and to-be maps
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.45
+        y: 0.67
+  - id: reading-5-1
+    chapter: PDF 145 · Figure 4-1 · Activities, decisions and connections
+    narration: Figure 4-1 ရဲ့ ဇယားမှာ သင်္ကေတတချို့ ပုံမပေါ်တော့ပေမဲ့ ဘယ်ပုံကို ဘာအတွက် သုံးရမလဲဆိုတဲ့ ရှင်းလင်းချက်တွေကို ဖတ်လို့ရပါတယ်။ Rectangle က လုပ်ဆောင်ချက်တစ်ခုကို ပြတယ်။ Diamond က မေးခွန်းတစ်ခုရဲ့ အဖြေပေါ်မူတည်ပြီး လမ်းခွဲမယ်လို့ ပြတယ်။ မြားက data၊ အချက်အလက် ဒါမှမဟုတ် ပစ္စည်းရဲ့ စီးဆင်းရာ ဦးတည်ချက်ပါ။ Oval ကို အစနဲ့ အဆုံးမှာ သုံးပြီး လမ်းခွဲတွေရှိရင် အဆုံး တစ်နေရာထက်ပို ရှိနိုင်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 145 · Figure 4-1 · Activities, decisions and connections
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-5-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1
+  - id: reading-5-2
+    chapter: PDF 145 · Figure 4-1 · Activities, decisions and connections · ဆက်ဖတ်ရန်
+    narration: Phase အမှတ်အသားက လုပ်ငန်းစဉ်ထဲက အပိုင်းတွေ ခွဲပေးပါတယ်။ စာမျက်နှာတစ်ခုထဲမှာ ရှုပ်နေတဲ့ မြားအရှည်အစား အက္ခရာတူတဲ့ စက်ဝိုင်းနှစ်ခုကို တွဲဖတ်ပါ။ စာမျက်နှာကူးရင် off-page connector မှာ ရည်ညွှန်းထားတဲ့ စာမျက်နှာကို ဆက်လိုက်ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 145 · Figure 4-1 · Activities, decisions and connections
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-5-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.45
+        y: 0.67
+  - id: reading-6-1
+    chapter: PDF 145–147 · Benefits of Process Mapping
+    narration: အဆင့်တွေကို ပုံပေါ်တင်ပြီးမှ ဘယ်အလုပ်တွေ စုပြုံစောင့်နေရလဲ၊ ဘယ်နေရာမှာ တာဝန်လွှဲတာ များနေလဲ၊ ဘယ်အလုပ်ကို ထပ်လုပ်နေရလဲ ရှာရ ပိုလွယ်လာတယ်။ Role တစ်ခုရဲ့ output က နောက် role ဆီ ဘယ်လို သက်ရောက်လဲကို မြင်နိုင်ပါတယ်။ လက်ရှိ performance measure ကို ဆက်သုံးသင့်လား၊ လုပ်ငန်းစဉ်အသစ်ကို တိုင်းဖို့ အခြား measure လိုမလား ဆွေးနွေးနိုင်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 145–147 · Benefits of Process Mapping
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-6-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.45
+        y: 0.96
+  - id: reading-6-2
+    chapter: PDF 145–147 · Benefits of Process Mapping · ဆက်ဖတ်ရန်
+    narration: Approval နဲ့ review လို control တွေ ရှိတဲ့နေရာနဲ့ လိုနေတဲ့နေရာကိုလည်း စစ်နိုင်ပါတယ်။ အတည်ပြုပြီးတဲ့ map ကို လုပ်ထုံးလုပ်နည်းထဲ ထည့်ထားရင် အသစ်ဝင်သူတွေကို အလုပ်သင်ပေးရာမှာ အသုံးချနိုင်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 145–147 · Benefits of Process Mapping
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-6-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 7
+        zoom: 1.45
+        y: 0.96
+checks:
+  - type: timing.p95Ms
+    max: 300

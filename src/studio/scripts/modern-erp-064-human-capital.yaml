@@ -1,0 +1,198 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-064-human-capital
+  title: Modern ERP 064 · ဝန်ထမ်းနဲ့ ဆိုင်တဲ့အလုပ်တွေ ဘယ်လို ဆက်နေသလဲ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 407–413.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 407
+      - 413
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82064
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 407 · Legacy HR and HCM
+    narration: အရင်က HR application တစ်ခုက ဝန်ထမ်းအချက်အလက်ကို ထိန်းတယ်။ တစ်ခုက လူခေါ်တယ်။ နောက်တစ်ခုက လစာတွက်ပါတယ်။ နာမည်နဲ့ လိပ်စာတွေကို စနစ်တစ်ခုစီမှာ သီးသန့် သိမ်းထားရင် ပြောင်းလဲတဲ့အခါ တစ်နေရာစီကို လိုက်ပြင်ရပါတယ်။ ERP ထဲက HCM module တွေကတော့ ဝန်ထမ်း record တစ်ခုကို ချိတ်ဆက်သုံးပြီး ဝန်ထမ်း၊ ကန်ထရိုက်တာနဲ့ ယာယီလုပ်သားတွေနဲ့ ဆိုင်တဲ့အလုပ်တွေကို ပေါင်းစည်းပေးပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 407 · Legacy HR and HCM
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+  - id: reading-1-2
+    chapter: PDF 407 · Legacy HR and HCM · ဆက်ဖတ်ရန်
+    narration: ဘယ် module က ဘယ်အချက်အလက်ကို ထည့်ပြီး တခြား module တွေ ဘယ်လိုသုံးသလဲ ဆိုတာကို တစ်ဆင့်ချင်း ကြည့်ရအောင်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 407 · Legacy HR and HCM
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.45
+        y: 0.67
+  - id: reading-2-1
+    chapter: PDF 408–409 · Figure 10-1 · Employee life cycle
+    narration: လေ့ကျင့်ရင်း အလုပ်လုပ်ရင်း ရလာတဲ့ ကျွမ်းကျင်မှု၊ အသိပညာနဲ့ အဖွဲ့အစည်းကို တန်ဖိုးတိုးစေတဲ့ စွမ်းဆောင်ရည်တွေကို human capital လို့ ခေါ်ပါတယ်။ အဲဒီတန်ဖိုး တိုးလာအောင် လုပ်ပေးတဲ့ မူဝါဒနဲ့ လုပ်ငန်းစဉ်တွေက human capital management ပါ။ Figure ဆယ် တစ် မှာ recruit-to-retire ကို လိုက်ကြည့်ပါ။ လူခေါ်ပြီး အလုပ်ခွင်ဝင်လာတဲ့အခါ လစာနဲ့ ခံစားခွင့်တွေ စီမံပေးရတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 408–409 · Figure 10-1 · Employee life cycle
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1
+  - id: reading-2-2
+    chapter: PDF 408–409 · Figure 10-1 · Employee life cycle · ဆက်ဖတ်ရန်
+    narration: လေ့ကျင့်ပေးတာ၊ စွမ်းဆောင်ရည် အကဲဖြတ်တာ၊ အရေးပါတဲ့ ရာထူးအတွက် အစားထိုးမယ့်သူ ပြင်ဆင်တာတွေ ဆက်လုပ်ရတယ်။ အလုပ်ထွက်တာနဲ့ အငြိမ်းစားယူတာလည်း ဒီသံသရာထဲမှာ ပါပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 408–409 · Figure 10-1 · Employee life cycle
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1
+  - id: reading-3-1
+    chapter: PDF 409 · Figure 10-1 · Employee life cycle continued
+    narration: မူရင်း PDF မှာ ဒီပုံက စာမျက်နှာ နှစ်မျက်နှာ ခွဲနေပါတယ်။ အရင်စာမျက်နှာမှာ recruitment နဲ့ transition ကို တွေ့ရတယ်။ ဒီဘက်မှာ onboarding၊ compensation and benefits၊ coaching and training၊ performance management နဲ့ succession planning ဆိုတဲ့ အလယ်အဆင့်တွေ ဆက်ပါပါတယ်။ အဆင့်တစ်ခုစီက data အသစ် ဘာရသလဲဆိုတာကို ကြည့်ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 409 · Figure 10-1 · Employee life cycle continued
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0.21
+  - id: reading-3-2
+    chapter: PDF 409 · Figure 10-1 · Employee life cycle continued · ဆက်ဖတ်ရန်
+    narration: သင်တန်းတက်ထားတဲ့ အချက်နဲ့ performance အကဲဖြတ်ချက်တွေက နောက်ပိုင်း အရေးပါတဲ့ တာဝန်အတွက် ဝန်ထမ်းကို ပြင်ဆင်တဲ့အခါ အတူသုံးလို့ရပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 409 · Figure 10-1 · Employee life cycle continued
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0.21
+  - id: reading-4-1
+    chapter: PDF 410 · Employee master data
+    narration: ဝန်ထမ်း master data ထဲမှာ ဘယ်သူလဲဆိုတာအပြင် ဘယ်ဌာနမှာလဲ၊ ဘာကျွမ်းကျင်လဲ၊ ဘယ်သူ့ကို အစီရင်ခံရလဲ၊ ဘာလုပ်ပိုင်ခွင့်ရှိလဲဆိုတာပါ ပါတယ်။ Project မှာ လူခွဲပေးဖို့၊ အရောင်းကို သက်ဆိုင်တဲ့ ဝန်ထမ်းနဲ့ ချိတ်ဖို့၊ database ထဲ ရေးသွင်းတဲ့ transaction ရဲ့ တာဝန်ရှိသူကို audit trail မှာ ပြန်ရှာဖို့ ဒီ data ကို HR အပြင် တခြားဌာနတွေကပါ သုံးပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 410 · Employee master data
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1
+  - id: reading-4-2
+    chapter: PDF 410 · Employee master data · ဆက်ဖတ်ရန်
+    narration: ဘယ်သူတွေ သုံးခွင့်ရမလဲ၊ အချက်အလက်က အချိန်မီ မှန်မှန်ကန်ကန် ရှိသလားဆိုတာ HR က data owner အနေနဲ့ တာဝန်ယူပါတယ်။ စနစ်အချင်းချင်း data မျှဝေတာနဲ့ အားလုံးကို data ဖွင့်ပေးတာ ကွာပါတယ်။ ဝန်ထမ်း record မှာ ကိုယ်ရေးကိုယ်တာနဲ့ လစာအချက်အလက် ပါလို့ ထိန်းသိမ်းရမယ့် စည်းကမ်းတွေကိုလည်း ထည့်တွက်ရပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 410 · Employee master data
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.45
+        y: 0.67
+  - id: reading-5-1
+    chapter: PDF 412 · Personnel and benefits
+    narration: Personnel Administration က ဝန်ထမ်း master data ကို ထိန်းပေးတဲ့ module ပါ။ နာမည်၊ လိပ်စာ၊ ဌာန၊ လစာနဲ့ ဘဏ်အချက်အလက်တွေကို unique employee number တစ်ခုနဲ့ ချိတ်ထားပါတယ်။ အလုပ်ခန့်တာ၊ ဌာနပြောင်းတာ၊ ရာထူးတိုးတာ၊ ခွင့်ယူတာနဲ့ အလုပ်ရပ်စဲတာတို့ကို ဒီ record ဆီ လိုက်မှတ်ပါတယ်။ Benefits Administration ကတော့ ကျန်းမာရေးအာမခံ၊ အငြိမ်းစားအစီအစဉ်နဲ့ ခွင့်ရက်လို ခံစားခွင့်တွေကို စီမံပေးတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 412 · Personnel and benefits
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-5-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1
+  - id: reading-5-2
+    chapter: PDF 412 · Personnel and benefits · ဆက်ဖတ်ရန်
+    narration: Employee number တူတဲ့ enrollment profile မှာ အလုပ်စဝင်တဲ့ရက်၊ မှီခိုသူ၊ အလုပ်ချိန်နဲ့ full-time ဖြစ်မဖြစ်တို့ကို ကြည့်ပြီး ဘယ်အစီအစဉ် ဝင်ခွင့်ရှိလဲ ဆုံးဖြတ်ပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 412 · Personnel and benefits
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-5-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1.45
+        y: 0.67
+  - id: reading-6-1
+    chapter: PDF 413 · Figure 10-2 · SAP HCM menu
+    narration: Figure ဆယ် နှစ် ရဲ့ SAP menu မှာ Human Resources ကို ဖွင့်ထားပါတယ်။ Personnel Management အောက်က Administration နဲ့ Benefits ကို ရှာပါ။ ဝန်ထမ်းအချက်အလက်ကို အုပ်ချုပ်တဲ့နေရာနဲ့ ခံစားခွင့် စီမံတဲ့နေရာတို့ကို ဒီ menu မှာ သီးသန့်တွေ့ရပါတယ်။ Payroll နဲ့ Time Management ကလည်း ကိုယ့်တာဝန်အလိုက် ဝင်ရမယ့် သီးသန့်နေရာ ရှိတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 413 · Figure 10-2 · SAP HCM menu
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-6-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 7
+        zoom: 1.45
+        y: 0.17
+  - id: reading-6-2
+    chapter: PDF 413 · Figure 10-2 · SAP HCM menu · ဆက်ဖတ်ရန်
+    narration: မျက်နှာပြင်ပေါ်မှာ module ခွဲထားပေမဲ့ တွက်ချက်တဲ့အခါ employee number တူတဲ့ data ကို ပြန်ယူသုံးပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 413 · Figure 10-2 · SAP HCM menu
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-6-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 7
+        zoom: 1.45
+        y: 0.17
+checks:
+  - type: timing.p95Ms
+    max: 300

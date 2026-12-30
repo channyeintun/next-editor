@@ -1,0 +1,201 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-023-electric-city-order-flow
+  title: Modern ERP 023 · Electric City ရဲ့ အော်ဒါကနေ ငွေလက်ခံတဲ့အထိ လိုက်ကြည့်မယ်
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 151–156.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 151
+      - 156
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82023
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 151–152 · Electric City · Scope and roles
+    narration: Electric City မှာ ပစ္စည်းမှာတဲ့အချိန်ကနေ ဝယ်သူကို ငွေလက်ခံဖြတ်ပိုင်းပေးတဲ့အထိကို order-to-cash လို့ နယ်ပယ်သတ်မှတ်ထားတယ်။ Customer၊ sales clerk နဲ့ warehouse employee ဆိုပြီး lane သုံးခု သတ်မှတ်ထားကြောင်း ပုံဆွဲနည်းအပိုဒ်မှာ ဖတ်လို့ရပါတယ်။ Figure 4-3 မှာ စာတန်းတချို့ပဲ မြင်ရလို့ ဒီစာမျက်နှာက မူရင်းလုပ်ငန်းဖော်ပြချက်အတိုင်း လိုက်ကြည့်ပါမယ်။ ဝယ်သူရဲ့ order information ကို clerk က MTS 900 ထဲ သွင်းတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 151–152 · Electric City · Scope and roles
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.45
+        y: 0.9
+  - id: reading-1-2
+    chapter: PDF 151–152 · Electric City · Scope and roles · ဆက်ဖတ်ရန်
+    narration: Clerk ထုတ်တဲ့ picking ticket က ဂိုဒေါင်ဝန်ထမ်းဆီ ဆက်သွားပါတယ်။ ဒီလို role သုံးခုကို အလုပ်လွှဲပုံအတိုင်း ဖတ်မှ အစအဆုံး ဖြစ်စဉ်ကို မြင်ရမယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 151–152 · Electric City · Scope and roles
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.45
+        y: 0.9
+  - id: reading-2-1
+    chapter: PDF 153 · Electric City · Identifying the trigger
+    narration: ဝယ်သူက ဆိုင်ထဲမှာ ပစ္စည်းတွေ အရင်ကြည့်တယ်။ ဒါပေမဲ့ order-to-cash စတာကို ဒီစာမျက်နှာ အပေါ်ဆုံး ရှင်းလင်းချက်မှာ ဘယ်အဆင့်လို့ ပြထားလဲ ကြည့်ပါ။ ဝယ်သူက order form ဖြည့်ပြီး ဒီလုပ်ငန်းစဉ်ထဲ ပထမဆုံး ဝင်လာမှ အော်ဒါအချက်အလက် clerk ဆီ ရောက်တယ်။ အဲဒီ trigger ကြောင့် clerk က MTS 900 ထဲ အော်ဒါသွင်းနိုင်ပြီး picking ticket ထုတ်နိုင်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 153 · Electric City · Identifying the trigger
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0.12
+  - id: reading-2-2
+    chapter: PDF 153 · Electric City · Identifying the trigger · ဆက်ဖတ်ရန်
+    narration: အော်ဒါတင်ပြီးမှ ဂိုဒေါင်ကို လိုအပ်တဲ့ပစ္စည်း ရှာခိုင်းနိုင်တာကြောင့် trigger ရွေးပုံက နောက်အလုပ်တွေကို ဘယ်ဖြစ်ရပ်က စလဲ သတ်မှတ်ပေးတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 153 · Electric City · Identifying the trigger
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0.12
+  - id: reading-3-1
+    chapter: PDF 151–154 · Electric City · Stock and purchase decisions
+    narration: မူရင်းအပိုဒ် အောက်ပိုင်းမှာ ပစ္စည်း ရှိတဲ့လမ်းနဲ့ မရှိတဲ့လမ်းကို ခွဲရေးထားတယ်။ Warehouse employee က stock မရှိတာကို တွေ့ရင် လုပ်ငန်းစဉ် အဲဒီမှာ ရပ်တယ်။ ရှိရင် ဂိုဒေါင်ဝန်ထမ်းက ပစ္စည်းကို conveyor ပေါ်တင်ပြီး clerk က ဝယ်သူဆီ လွှဲပေးမယ်။ ဝယ်သူက စစ်ကြည့်ပြီး ဝယ်မလား ဆုံးဖြတ်တယ်။ မဝယ်ရင် ငွေလက်ခံတဲ့အဆင့် မရောက်ဘူး။ ဝယ်ရင် ငွေပေးတဲ့အလုပ်က clerk ဆီ ဆက်သွားမယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 151–154 · Electric City · Stock and purchase decisions
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.45
+        y: 0.92
+  - id: reading-3-2
+    chapter: PDF 151–154 · Electric City · Stock and purchase decisions · ဆက်ဖတ်ရန်
+    narration: ဘယ်အဖြစ်အပျက်မှာ ဘယ် role က ဆုံးဖြတ်ခွင့်ရှိလဲ ဆိုင်ရာအပိုဒ်ကို လိုက်ဖတ်ပြီး ကိုယ်တိုင် ခွဲကြည့်ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 151–154 · Electric City · Stock and purchase decisions
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.45
+        y: 0.92
+  - id: reading-4-1
+    chapter: PDF 151–154 · Electric City · Payment and receipt
+    narration: မူရင်းလုပ်ငန်းဖော်ပြချက်ရဲ့ နောက်ဆုံးစာကြောင်းတွေကို ကြည့်ပါ။ ဝယ်သူ ငွေပေးလိုက်တဲ့နောက် clerk က ရောင်းချမှုနဲ့ ငွေလက်ခံမှုကို MTS 900 ထဲ စာရင်းသွင်းပြီး ဖြတ်ပိုင်းပြန်ပေးတယ်။ Order information၊ merchandise၊ payment နဲ့ receipt ဆိုပြီး တစ်ဆင့်တစ်ဆင့် လွှဲတဲ့အရာ မတူပါဘူး။ Process map မှာ activity အမည်က လူလုပ်တဲ့အလုပ်ကို ပြပြီး မြားပေါ်က အမည်က တစ်ဖက်ဆီ ရောက်သွားတဲ့အရာကို ပြတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 151–154 · Electric City · Payment and receipt
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.45
+        y: 0.99
+  - id: reading-4-2
+    chapter: PDF 151–154 · Electric City · Payment and receipt · ဆက်ဖတ်ရန်
+    narration: အခု ဝယ်သူက မဝယ်တဲ့လမ်းကြောင်းကို စာအုပ်ထဲမှာ ပြန်ဖတ်ပြီး ငွေလက်ခံတာနဲ့ ဖြတ်ပိုင်းထုတ်တာ ဘာကြောင့် အဲဒီအဆုံးသတ်မှာ မပါသလဲ ရှင်းကြည့်ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 151–154 · Electric City · Payment and receipt
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.45
+        y: 0.99
+  - id: reading-5-1
+    chapter: PDF 154–155 · Extensions to the Electric City Process Map
+    narration: ပိုအသေးစိတ်တဲ့ ပုံက စောင့်ရတဲ့နေရာ၊ ပစ္စည်းစစ်တဲ့နေရာ၊ ပယ်တဲ့နေရာနဲ့ သိမ်းတဲ့နေရာတွေကို ထပ်ပြနိုင်ပါတယ်။ လက်ခံကုန်တင်ဆိပ်ကနေ ထုတ်လုပ်မှုနဲ့ သိုလှောင်မှုဆီ တကယ်လျှောက်ရတဲ့လမ်းကို လိုက်ပြရင် ပစ္စည်း ပိုသယ်နေရတဲ့နေရာနဲ့ စောင့်နေရတဲ့အချိန်ကို ခွဲတွေ့နိုင်တယ်။ စာအုပ်မှာ ထုတ်လုပ်သူရဲ့ macro အဆင့်တွေကို inbound logistics၊ internal operations၊ outbound logistics ဆိုပြီး ခွဲထားတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 154–155 · Extensions to the Electric City Process Map
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-5-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1
+  - id: reading-5-2
+    chapter: PDF 154–155 · Extensions to the Electric City Process Map · ဆက်ဖတ်ရန်
+    narration: အဲဒီအဆင့်ကြီး သုံးခုက ပုံတစ်ခုလုံးကို မြင်စေပေမဲ့ အချိန်ကုန်ရတဲ့ အကြောင်းရင်းကို ရှာဖို့ အတွင်းက လုပ်ဆောင်ချက်တွေကို ထပ်ချဲ့ရပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 154–155 · Extensions to the Electric City Process Map
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-5-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1
+  - id: reading-6-1
+    chapter: PDF 155–156 · Figure 4-4 · Deliver Item to Sales Counter
+    narration: ဒီဇယားက Figure 4-3 ထဲက ပစ္စည်း counter ဆီ ပို့တဲ့ box တစ်ခုကို ချဲ့ပြထားတာပါ။ Warehouse supervisor က process owner ဖြစ်ပြီး ဒီအဆင့်က ပေးရမယ့် output ကို sales clerk က လက်ခံမယ်။ Input ဖြစ်တဲ့ picking ticket ကို လက်ခံပြီး item number နဲ့ stock ရှိမရှိ စစ်မယ်။ မရှိရင် clerk ကို အကြောင်းကြားမယ်။ ရှိရင် warehouse system မှာ bin location ကြည့်ပြီး ပစ္စည်း ယူမယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 155–156 · Figure 4-4 · Deliver Item to Sales Counter
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-6-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.45
+        y: 0.81
+  - id: reading-6-2
+    chapter: PDF 155–156 · Figure 4-4 · Deliver Item to Sales Counter · ဆက်ဖတ်ရန်
+    narration: Picking ticket ကို ပစ္စည်းနဲ့ တွဲထားပြီး ပစ္စည်းအလေးနဲ့ အပေါ့ပေါ် မူတည်ပြီး carousel ကို ခွဲသုံးထားတယ်။ ဒီအသေးစိတ်ကို map ရဲ့ box ထဲ အကုန်ထည့်မယ့်အစား တွဲဖတ်ရတဲ့ task instructions အဖြစ် ထားလို့ရပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 155–156 · Figure 4-4 · Deliver Item to Sales Counter
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-6-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1.45
+        y: 0.81
+checks:
+  - type: timing.p95Ms
+    max: 300

@@ -1,0 +1,132 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-047-responsibility-centers
+  title: Modern ERP 047 · Cost center ကနေ Investment center အထိ တာဝန် ခွဲကြည့်မယ်
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 293–305.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 293
+      - 305
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82047
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 293 · Cost center accounting
+    narration: စာရင်းဌာန၊ ပြုပြင်ထိန်းသိမ်းရေး ဒါမှမဟုတ် HR တို့ကို ကုန်ကျစရိတ် ဖြစ်ပေါ်ရာနေရာအဖြစ် သတ်မှတ်လို့ရတယ်။ Cost center ရဲ့ တာဝန်က ကုန်ကျစရိတ် ထိန်းဖို့ဖြစ်ပြီး ကိုယ်တိုင်ရောင်းပြီး ဝင်ငွေထုတ်ဖို့ မလိုဘူး။ ကာလအလိုက် အမှန်ကုန်တာကို ဘတ်ဂျက်နဲ့ ယှဉ်ရင် ကွာဟချက် မြင်ရတယ်။ စာအုပ်ထဲမှာ IT help desk ကို ဌာနအများသုံးကြလို့ ဝန်ထမ်းဦးရေအလိုက် အဲဒီစရိတ်ကို ပြန်ခွဲပေးနိုင်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 293 · Cost center accounting
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+  - id: reading-1-2
+    chapter: PDF 293 · Cost center accounting · ဆက်ဖတ်ရန်
+    narration: စက်နာရီနဲ့ အဆောက်အအုံအကျယ်တို့လို စရိတ်တစ်မျိုးစီအတွက် အကြောင်းရင်းမတူလို့ driver ရွေးပုံ ကွာပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 293 · Cost center accounting
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.45
+        y: 0.67
+  - id: reading-2-1
+    chapter: PDF 293–294 · Figure 7-6 · Rent allocation
+    narration: Figure 7-6 မှာ အုပ်ချုပ်ရေးဌာနဆီ တင်ထားတဲ့ အိမ်ငှားခ ဒေါ်လာ ၁၅,၀၀၀ ကို ကြည့်ပါ။ အဆောက်အအုံ ဧရိယာ ၁၀,၀၀၀ စတုရန်းပေ နဲ့စားရင် တစ်စတုရန်းပေ ဒေါ်လာ ၁ ဒသမ ၅၀ ရတယ်။ စာရင်းဌာန သုံးတဲ့ ၈၀၀ စတုရန်းပေအတွက် ဒေါ်လာ ၁,၂၀၀ ကျတယ်။ Accounting department က cost center ဖြစ်ပြီး square footage က driver ပါ။ ငှားခအားလုံးကို အစက ဘယ်ဌာနဆီ တင်ခဲ့လဲနဲ့ နောက်ဆုံး ဘယ်သူက ဘယ်လောက်ခံရသလဲ ခွဲကြည့်ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 293–294 · Figure 7-6 · Rent allocation
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.45
+        y: 0.08
+  - id: reading-3-1
+    chapter: PDF 295 · Profit and investment centers
+    narration: Profit center မန်နေဂျာဆီမှာ စရိတ်တင်မက ဝင်ငွေထုတ်ဖို့ပါ တာဝန်ရှိတယ်။ ပစ္စည်းဈေးသတ်မှတ်တာနဲ့ လုပ်ငန်းသုံးစရိတ်ကို ဆုံးဖြတ်ခွင့် ရလာတယ်။ စာအုပ်က hardware ဆိုင်မှာ lawn and garden ဌာနနဲ့ tools ဌာနကို အပိုင်းခွဲပြထားတယ်။ Fixed asset တွေကို ထိရောက်စွာ သုံးဖို့လည်း တာဝန်ယူပြီး လုပ်ငန်းစဉ်အစအဆုံးကို ကြီးကြပ်ရရင် investment center ဖြစ်တယ်။ ဒီအဆင့်မှာ return on investment နဲ့ residual income ကိုပါ ကြည့်နိုင်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 295 · Profit and investment centers
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0
+  - id: reading-3-2
+    chapter: PDF 295 · Profit and investment centers · ဆက်ဖတ်ရန်
+    narration: ERP မှာဆို profit center ဆီ fixed asset တွေ ချိတ်ထားတဲ့ပုံစံနဲ့ ဖော်ပြတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 295 · Profit and investment centers
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0
+  - id: reading-4-1
+    chapter: PDF 305 · Questions to Consider · Centers and modules
+    narration: အခန်းအဆုံးက cost၊ profit နဲ့ investment center ခွဲခိုင်းတဲ့ မေးခွန်းကို ဖြေကြည့်ပါ။ စရိတ် ဘယ်သူကြောင့်ဖြစ်လဲ၊ ဝင်ငွေကို ဘယ်သူ တာဝန်ယူလဲ၊ ပိုင်ဆိုင်ပစ္စည်း သုံးစွဲမှုအတွက် ဘယ်သူ တာဝန်ရှိလဲဆိုပြီး တစ်ဆင့်စီ စစ်ပါ။ ပြီးရင် management accounting component သုံးခုကို ရွေးပြီး လုပ်ပေးတဲ့အလုပ်ကို တစ်ခုချင်း ပြောကြည့်ပါ။ Product costing က ထုတ်ကုန်တစ်ခုအတွက် စရိတ်တည်ဆောက်ပေးတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 305 · Questions to Consider · Centers and modules
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 13
+        zoom: 1.45
+        y: 0
+  - id: reading-4-2
+    chapter: PDF 305 · Questions to Consider · Centers and modules · ဆက်ဖတ်ရန်
+    narration: Activity-based costing က overhead ကို အသုံးပြုမှုနဲ့ ချိတ်ပေးပြီး profitability analysis က ဘယ် segment က အမြတ်ရလဲ ခွဲပေးတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 305 · Questions to Consider · Centers and modules
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 13
+        zoom: 1.45
+        y: 0
+checks:
+  - type: timing.p95Ms
+    max: 300

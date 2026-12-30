@@ -1,0 +1,141 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-006-erp-evolution-market
+  title: Modern ERP 006 · MRP ကနေ ERP ဖြစ်လာပုံနဲ့ vendor tier များ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 41–46.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 41
+      - 46
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82006
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 41 · Inventory control and MRP
+    narration: ၁၉၆၀ ပြည့်နှစ်တွေက inventory control package တွေက လက်ကျန် raw material ကို စောင့်ကြည့်ပြီး ဘယ်ပစ္စည်းကို ဘယ်တော့ ပြန်မှာရမလဲ ကူညီတယ်။ ၁၉၇၀ ပြည့်နှစ်တွေက MRP မှာ ထုတ်လုပ်ဖို့လိုတဲ့ finished goods အရေအတွက်ကနေ လိုမယ့် raw material ရဲ့ ပမာဏနဲ့ အချိန်ကို ပြန်တွက်တယ်။ ဝယ်ယူရမယ့် schedule နဲ့ ထုတ်လုပ်ရေး schedule ကို ထုတ်ပေးနိုင်လာတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 41 · Inventory control and MRP
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+  - id: reading-1-2
+    chapter: PDF 41 · Inventory control and MRP · ဆက်ဖတ်ရန်
+    narration: Inventory လက်ကျန်ကြည့်တာကနေ လိုအပ်ချက်ကို စီစဉ်တွက်ချက်တဲ့အထိ တိုးလာတာကို မှတ်ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 41 · Inventory control and MRP
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.45
+        y: 0.67
+  - id: reading-2-1
+    chapter: PDF 42–43 · Figure 1-4 · From MRP II to extended ERP
+    narration: ၁၉၈၀ ပြည့်နှစ်တွေက MRP II မှာ ပစ္စည်းလက်ခံတဲ့နေရာကနေ ထုတ်လုပ်ပြီး customer ဆီ ပို့တဲ့အထိ စီစဉ်လာတယ်။ Capacity၊ demand forecast၊ quality နဲ့ ထုတ်လုပ်ရေးကို ဘဏ္ဍာရေးစီမံချက်နဲ့ ချိတ်ပေးတယ်။ ERP ရောက်တဲ့အခါ စက်ရုံဘက်အပြင် လုပ်ငန်းတစ်ခုလုံးရဲ့ resource တွေပါ ဝင်လာတယ်။ စာအုပ်က Y2K နဲ့ client-server ဆီ ပြောင်းလိုမှုကို အစောပိုင်း ERP အားပေးခဲ့တဲ့ အကြောင်းရင်းတွေထဲမှာ ထည့်ထားတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 42–43 · Figure 1-4 · From MRP II to extended ERP
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1
+  - id: reading-2-2
+    chapter: PDF 42–43 · Figure 1-4 · From MRP II to extended ERP · ဆက်ဖတ်ရန်
+    narration: နောက် PDF စာမျက်နှာမှာ ဆက်ထားတဲ့ Figure 1-4 ကို ဖတ်ရင် web ပေါ်က extended ERP က CRM၊ SCM နဲ့ PLM အထိ ချဲ့လာတဲ့ အဆင့်ကို မြင်ရမယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 42–43 · Figure 1-4 · From MRP II to extended ERP
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1
+  - id: reading-3-1
+    chapter: PDF 44–45 · Figure 1-5 · Tier characteristics
+    narration: Figure 1-5 မှာ complexity၊ ownership cost၊ industry solution အရေအတွက်နဲ့ လုပ်ငန်းအရွယ်တို့ကို တန်းညှိကြည့်ပါ။ Tier 1 က ကမ္ဘာအနှံ့ subsidiary တွေရှိတဲ့ အုပ်စုကြီးကို ကိုင်နိုင်ဖို့ ရည်ရွယ်တယ်။ Tier 2 က mid-market နဲ့ site တစ်ခု သို့မဟုတ် အများအပြားအတွက် ပိုကျစ်လျစ်တဲ့ solution ပေးတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 44–45 · Figure 1-5 · Tier characteristics
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1
+  - id: reading-3-2
+    chapter: PDF 44–45 · Figure 1-5 · Tier characteristics · ဆက်ဖတ်ရန်
+    narration: Tier 1 vendor တွေက mid-market ဆီ ပုံစံချုံ့ပြီး ဆင်းလာသလို Tier 2 vendor တွေကလည်း ပိုကြီးတဲ့ company တွေကို ကိုင်နိုင်အောင် ချဲ့လာကြတယ်။ နောက်စာမျက်နှာက Tier 3 ရဲ့ ဈေးကွက်အရွယ်နဲ့ လုပ်ငန်းတစ်မျိုးထဲ နက်ရှိုင်းစွာ ကိုင်နည်းကို ဆက်ဖတ်ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 44–45 · Figure 1-5 · Tier characteristics
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1
+  - id: reading-4-1
+    chapter: PDF 46 · Figure 1-6 · Sample vendors
+    narration: Tier 3 package တွေက လုပ်ငန်းအမျိုးမျိုး လွှမ်းခြုံမှုနည်းပေမဲ့ ကိုယ်ရည်ရွယ်တဲ့ industry မှာ လိုအပ်တဲ့ function ကို နက်နက်ရှိုင်းရှိုင်း ပေးနိုင်တယ်။ Ownership cost နည်းပြီး site နည်းတဲ့ company တွေကို ရည်ရွယ်တယ်။ Figure 1-6 က ၂၀၁၅ စာအုပ်ထဲက vendor နမူနာစာရင်းပါ။ SAP နဲ့ Oracle တို့ရဲ့ Tier 1 အနေအထားကို Oracle ရဲ့ PeopleSoft၊ JD Edwards နဲ့ Fusion အကြောင်း ဖော်ပြချက်နဲ့ တွဲကြည့်ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 46 · Figure 1-6 · Sample vendors
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1
+  - id: reading-4-2
+    chapter: PDF 46 · Figure 1-6 · Sample vendors · ဆက်ဖတ်ရန်
+    narration: ကိုယ် package ရွေးချယ်ရမယ့်အခါ vendor နာမည်ထက် ကိုယ့်လုပ်ငန်းအရွယ်၊ industry နဲ့ လိုအပ်တဲ့ function ကို အခြေခံပြီး ကိုက်မကိုက် စစ်ရမယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 46 · Figure 1-6 · Sample vendors
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1.45
+        y: 0.67
+checks:
+  - type: timing.p95Ms
+    max: 300

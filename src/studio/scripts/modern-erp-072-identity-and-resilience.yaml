@@ -1,0 +1,114 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-072-identity-and-resilience
+  title: Modern ERP 072 · ဘယ်သူ ဝင်ခွင့်ရသလဲ၊ စနစ်ကို ဘယ်လို ဆက်လည်စေသလဲ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 455–459.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 455
+      - 459
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82072
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 455–457 · Identity and access management
+    narration: Data center တံခါး ဝင်ခွင့်က physical access ပါ။ Server ထဲက ERP data သုံးခွင့်က logical access ပါ။ Identity and access management မှာ identification က ကိုယ်ဟာ ဘယ် user လဲဆိုတာ unique ID နဲ့ ဖော်ပြတဲ့အဆင့် ဖြစ်ပါတယ်။ Authentication က အဲဒီ user တကယ် ဟုတ်သလား စစ်ပါတယ်။ Authorization က စစ်ပြီးသားသူကို ဘယ် resource ပေါ် ဘာလုပ်ပိုင်ခွင့်ရှိလဲ ဆုံးဖြတ်ပေးတာပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 455–457 · Identity and access management
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+  - id: reading-1-2
+    chapter: PDF 455–457 · Identity and access management · ဆက်ဖတ်ရန်
+    narration: ဝင်ခွင့်ရပြီးတာနဲ့ record တိုင်းကို ပြင်ခွင့် ရသွားတာမျိုး မဖြစ်အောင် role ကို နောက်ဆုံးအဆင့်မှာ စစ်ပေးပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 455–457 · Identity and access management
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1
+  - id: reading-2-1
+    chapter: PDF 457–458 · Figure 11-6 · Authentication and lifecycle controls
+    narration: Password က user သိတဲ့အရာ၊ security token က user ဆီမှာရှိတဲ့အရာ၊ လက်ဗွေက user ရဲ့ ကိုယ်ပိုင်လက္ခဏာပါ။ အထောက်အထား အမျိုးအစား မတူတာတွေ တွဲစစ်ပေးရင် ဝင်ခွင့်ကို ပိုထိန်းနိုင်ပါတယ်။ Figure ဆယ့်တစ် ခြောက် မှာ access ပေးခဲ့တဲ့ approval ကို မှတ်ဖို့၊ privileged account ကို လိုအပ်တဲ့သူတွေဆီ ကန့်သတ်ဖို့နဲ့ တာဝန်ပြောင်းတာ ဒါမှမဟုတ် အလုပ်ထွက်တာနဲ့ အခွင့်အရေးကို ပြန်ညှိဖို့ ပြထားပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 457–458 · Figure 11-6 · Authentication and lifecycle controls
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1
+  - id: reading-2-2
+    chapter: PDF 457–458 · Figure 11-6 · Authentication and lifecycle controls · ဆက်ဖတ်ရန်
+    narration: Network ကို အပိုင်းခွဲတာနဲ့ ERP database ဆီ တိုက်ရိုက်ဝင်ခွင့် ပိတ်ထားတာတို့ကလည်း သတင်းအချက်အလက် ကာကွယ်မှုအလွှာတွေ ဖြစ်ပါတယ်။ စာအုပ်ထဲက ဒီဇယားကို ဝင်ခွင့် အတည်ပြုတဲ့အချိန်ကနေ ရပ်ဆိုင်းတဲ့အချိန်အထိ လိုက်ဖတ်ကြည့်ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 457–458 · Figure 11-6 · Authentication and lifecycle controls
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1
+  - id: reading-3-1
+    chapter: PDF 459 · Figure 11-7 · Data center controls
+    narration: Data center မှာ တံခါးဝင်ခွင့်၊ စောင့်ကြည့်ကင်မရာနဲ့ ဝင်ခွင့်ရှိသူစာရင်းတို့က နေရာကို ကာကွယ်ပေးတယ်။ Backup မိတ္တူတွေကို နေရာခွဲထားတာ၊ မီးဘေးကာကွယ်တာနဲ့ အသုံးမပြုတော့တဲ့ drive တွေကို စနစ်တကျ ဖျက်သိမ်းတာက data ကို ကာကွယ်ပေးပါတယ်။ မီးပျက်ချိန် သုံးဖို့ UPS နဲ့ မီးစက်၊ ပျက်သွားရင် ပြန်တင်ဖို့ recovery plan လည်း လိုပါတယ်။ Reliability က သတ်မှတ်ထားတဲ့ အခြေအနေ၊ အချိန်အတွင်း လုပ်ရမယ့်အလုပ်ကို ဆက်လုပ်နိုင်စွမ်းပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 459 · Figure 11-7 · Data center controls
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1
+  - id: reading-3-2
+    chapter: PDF 459 · Figure 11-7 · Data center controls · ဆက်ဖတ်ရန်
+    narration: Availability ကိုတော့ လိုတဲ့အချိန် စနစ်ကို သုံးနိုင်သလားဆိုတာနဲ့ ကြည့်ပါတယ်။ ပျက်သွားရင် ပြန်တင်ရတဲ့အချိန်က availability ကို သက်ရောက်ပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 459 · Figure 11-7 · Data center controls
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.45
+        y: 0.67
+checks:
+  - type: timing.p95Ms
+    max: 300

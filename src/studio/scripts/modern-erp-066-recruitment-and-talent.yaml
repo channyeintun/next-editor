@@ -1,0 +1,144 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-066-recruitment-and-talent
+  title: Modern ERP 066 · လူခေါ်တာကနေ အရေးပါတဲ့ရာထူးအတွက် ပြင်ဆင်တာအထိ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 416–420.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 416
+      - 420
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82066
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 416–417 · Figure 10-3 · Attraction and tracking
+    narration: Recruitment management ပုံမှာ candidate attraction နဲ့ tracking ကို အရင်ကြည့်ပါ။ Attraction က သင့်တော်တဲ့ အဖွဲ့အတွင်းလူနဲ့ ပြင်ပလူတွေထံ လစ်လပ်ရာထူးအကြောင်း ရောက်အောင်လုပ်တာပါ။ စာအုပ်ထဲက LinkedIn ဥပမာမှာ လုပ်ငန်းအဆက်အသွယ်တွေဆီ recommendation တောင်းလို့ရတာကို ပြထားပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 416–417 · Figure 10-3 · Attraction and tracking
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.45
+        y: 0.75
+  - id: reading-1-2
+    chapter: PDF 416–417 · Figure 10-3 · Attraction and tracking · ဆက်ဖတ်ရန်
+    narration: Tracking ကတော့ ဝင်လာတဲ့ လျှောက်လွှာတွေကို စာရင်းနဲ့ လိုက်ပြီး job service၊ ပြင်ပ provider နဲ့ လျှောက်ထားသူကိုယ်တိုင် ထည့်တဲ့ data တွေကို အတူ စီမံတာပါ။ လူဘယ်ကလာလဲနဲ့ ဘယ်အဆင့်ရောက်နေပြီလဲဆိုတဲ့ မေးခွန်းနှစ်ခုကို ခွဲပြီး မှတ်ထားပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 416–417 · Figure 10-3 · Attraction and tracking
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.45
+        y: 0.75
+  - id: reading-2-1
+    chapter: PDF 418 · Selection, onboarding and management information
+    narration: Candidate selection မှာ လျှောက်ထားသူရဲ့ အတွေ့အကြုံ၊ ပညာအရည်အချင်းနဲ့ ကျွမ်းကျင်မှုကို job description မှာ တောင်းထားတာနဲ့ ယှဉ်တယ်။ Offer လက်ခံပြီးသွားရင် onboarding စပါတယ်။ Orientation ပေးတာက အစပိုင်းတစ်ဆင့်ပါ။ စာအုပ်မှာ အလုပ်ခွင်ဝင်လာပြီး ခြောက်လကနေ တစ်နှစ်လောက်အထိ လိုလာတဲ့ သတင်းအချက်အလက်၊ သင်တန်း၊ လမ်းညွှန်မှုနဲ့ coaching တွေ ဆက်ပေးတာကိုပါ ထည့်ဖော်ပြပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 418 · Selection, onboarding and management information
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1
+  - id: reading-2-2
+    chapter: PDF 418 · Selection, onboarding and management information · ဆက်ဖတ်ရန်
+    narration: Management information က ဒီလိုခေါ်ယူထားတဲ့ ရလဒ်တွေဟာ အဖွဲ့အစည်းရဲ့ talent strategy နဲ့ ကိုက်သလားဆိုတာ ပြန်ကြည့်ဖို့ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 418 · Selection, onboarding and management information
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0.67
+  - id: reading-3-1
+    chapter: PDF 419 · Succession planning and bench strength
+    narration: အဖွဲ့အစည်း ကြီးလာလို့၊ ဖွဲ့စည်းပုံပြောင်းလို့၊ ရှိနေတဲ့ မန်နေဂျာ ထွက်သွားလို့ အရေးပါတဲ့ရာထူး လစ်လပ်နိုင်ပါတယ်။ အဲဒီအခါ တာဝန်ယူနိုင်ဖို့ အရည်အချင်းလည်းရှိ၊ အသင့်လည်းဖြစ်နေတဲ့သူတွေ ရှိတာကို bench strength နဲ့ ဖော်ပြပါတယ်။ အသင့်ဖြစ်လာနိုင်မယ့် ဝန်ထမ်းတွေကို ကြိုရှာပြီး ဘာတွေ လေ့ကျင့်ပေးမလဲ ဆုံးဖြတ်တာက succession planning ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 419 · Succession planning and bench strength
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1
+  - id: reading-3-2
+    chapter: PDF 419 · Succession planning and bench strength · ဆက်ဖတ်ရန်
+    narration: Career module မှာ ဝန်ထမ်းကလည်း အတွင်းက အလုပ်အခွင့်အလမ်းတွေ ကြည့်ပြီး ကိုယ့်ကျွမ်းကျင်မှုနဲ့ ဘာတွေ ကိုက်လဲဆိုတာ မန်နေဂျာနဲ့ ဆွေးနွေးနိုင်ပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 419 · Succession planning and bench strength
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.45
+        y: 0.67
+  - id: reading-4-1
+    chapter: PDF 420 · Talent profile and learning
+    narration: Talent profile မှာ အလုပ်အတွေ့အကြုံနဲ့ နေရာပြောင်းလုပ်နိုင်မှုကို ဝန်ထမ်းက ဖြည့်တယ်။ မန်နေဂျာ ဒါမှမဟုတ် talent specialist က စွမ်းဆောင်ရည် အကဲဖြတ်ချက်နဲ့ အလားအလာကို ထည့်ပါတယ်။ ဒီအချက်တွေကို ရာထူးတိုးဖို့ စဉ်းစားထားတဲ့သူတွေ ယှဉ်ကြည့်ရာမှာ သုံးတယ်။ Learning and Event Management က ဝန်ထမ်းယူရမယ့်သင်တန်း၊ တက်ပြီးတဲ့အဆင့်နဲ့ စစ်ဆေးမှုရလဒ်တွေကို လိုက်မှတ်ပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 420 · Talent profile and learning
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1
+  - id: reading-4-2
+    chapter: PDF 420 · Talent profile and learning · ဆက်ဖတ်ရန်
+    narration: သင်တန်းနဲ့ conference စီစဉ်တဲ့အခါ ဘယ်သူတက်မယ်၊ ဘယ်သူဖျက်မယ်၊ ကုန်ကျစရိတ်ကို တက်ရောက်သူဆီ ဘယ်လိုတောင်းမယ် ဒါမှမဟုတ် ဘယ် cost center အောက် ထည့်မယ်ဆိုတာပါ ချိတ်ထားပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 420 · Talent profile and learning
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.45
+        y: 0.67
+checks:
+  - type: timing.p95Ms
+    max: 300

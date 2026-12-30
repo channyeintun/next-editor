@@ -1,0 +1,101 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-005-implementation-tradeoffs
+  title: Modern ERP 005 · ERP အကောင်အထည်ဖော်ရာမှာ ဘာကြောင့် ခက်သလဲ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 37–40.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 37
+      - 40
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82005
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 37–38 · Management support and user participation
+    narration: Software ဝယ်ပြီး install တင်တာနဲ့ အလုပ်မပြီးသေးဘူး။ အုပ်ချုပ်သူတွေက project ကို ဦးစားပေးကြောင်း ပြသပြီး လိုအပ်တဲ့ လူနဲ့ ဘတ်ဂျက် ချထားရတယ်။ ဝန်ထမ်းတွေက ဘာအတွက် ပြောင်းရသလဲ မသိရင်၊ သူတို့ အလုပ်မှာ ကြုံနေရတဲ့အရာကို ပြောခွင့်မရရင် system ဟောင်းဆီ ပြန်သွားတဲ့ workaround ဖြစ်လာနိုင်တယ်။ FoxMeyer Drug ဖြစ်ရပ်ကို ကြည့်ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 37–38 · Management support and user participation
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+  - id: reading-1-2
+    chapter: PDF 37–38 · Management support and user participation · ဆက်ဖတ်ရန်
+    narration: စာအုပ်က warehouse တွေ ပိတ်မယ့်အပေါ် ဝန်ထမ်းတွေ စိုးရိမ်နေစဉ် ပစ္စည်းရွှေ့ရာမှာ ဆုံးရှုံးမှု ကြုံခဲ့တာကို လူနဲ့ အဖွဲ့အစည်းပြောင်းလဲမှုရဲ့ သက်ရောက်မှုအဖြစ် သုံးထားတယ်။ ပိုကောင်းတဲ့ အကူးအပြောင်းအတွက် ဘာကြောင့် ပြောင်းလဲသလဲ ရှင်းပြတာနဲ့ ဘယ်လို သုံးရလဲ လေ့ကျင့်ပေးတာ နှစ်ခုလုံး လိုတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 37–38 · Management support and user participation
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1
+  - id: reading-2-1
+    chapter: PDF 39 · Maintenance costs
+    narration: Project စရိတ်ကို ဆော့ဖ်ဝဲလိုင်စင်နဲ့ တပ်ဆင်စရိတ်မှာ ရပ်တွက်လို့ မရပါဘူး။ အခြား application တွေ ပြောင်းတာ၊ hardware ပြောင်းတာနဲ့အမျှ ERP ဆက်အလုပ်လုပ်ဖို့ maintenance လုပ်ရတယ်။ သက်ဆိုင်ရာ support နဲ့ upgrade စရိတ်က နှစ်တိုင်း ပြန်ဖြစ်ပြီး ကနဦးစရိတ်ထက်တောင် စုစုပေါင်း ပိုကျနိုင်တယ်။ စာအုပ်က change agent ကိုလည်း မိတ်ဆက်ထားတယ်။ သူ့တာဝန်က အသုံးပြုသူတွေ အပြောင်းအလဲမှာ ပါဝင်လာအောင် ကူညီဖို့ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 39 · Maintenance costs
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1
+  - id: reading-3-1
+    chapter: PDF 40 · Standardization and differentiation
+    narration: ရှုပ်ထွေးတဲ့ option တွေနဲ့ setup တွေကြောင့် consultant လိုလာနိုင်တယ်။ Standard process တွေကို အတူသုံးတာက coordination အတွက် ကောင်းပေမဲ့ ကုမ္ပဏီရဲ့ ယဉ်ကျေးမှုနဲ့ မကိုက်တာ၊ ပြိုင်ဘက်ထက် သာစေတဲ့ ကိုယ်ပိုင်နည်းကို ဆုံးရှုံးတာမျိုး ရှိနိုင်တယ်။ စာအုပ်က ဒီလိုအခြေအနေမှာ process ကို software နဲ့ညှိမလား၊ software ကို customize လုပ်ရကျိုးနပ်မလား စစ်ခိုင်းတယ်။ နည်းပညာက core competency ကို ပံ့ပိုးပေးနိုင်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 40 · Standardization and differentiation
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1
+  - id: reading-3-2
+    chapter: PDF 40 · Standardization and differentiation · ဆက်ဖတ်ရန်
+    narration: ကိုယ့်ရဲ့ အားသာချက်က ဘာလဲဆိုတာ နားလည်ပြီးမှ due diligence လုပ်ရတဲ့ အကြောင်းကို ဒီကနေ မြင်နိုင်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 40 · Standardization and differentiation
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.45
+        y: 0.67
+checks:
+  - type: timing.p95Ms
+    max: 300

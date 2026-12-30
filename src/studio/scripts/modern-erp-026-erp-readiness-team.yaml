@@ -1,0 +1,198 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-026-erp-readiness-team
+  title: Modern ERP 026 · ERP စီမံကိန်းစဖို့ အဖွဲ့အစည်း အဆင်သင့်ဖြစ်ပြီလား
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 171–178.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 171
+      - 178
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82026
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 171–172 · The ERP life cycle
+    narration: ERP ရွေးဝယ်လိုက်တဲ့နေ့မှာ စီမံကိန်းတစ်ခုလုံး ပြီးတာလားဆိုပြီး life cycle ကနေ စဉ်းစားကြည့်ပါ။ စာအုပ်က ပုံမှန်သုံးစွဲကာလကို ဆယ်နှစ်ကနေ ဆယ့်သုံးနှစ်ဝန်းကျင်လို့ ဖော်ပြပြီး အဆင့်လေးဆင့် ခွဲထားပါတယ်။ Planning မှာ ဘာကြောင့် လိုအပ်သလဲနဲ့ စဖို့အဆင်သင့် ဖြစ်မဖြစ် ဆုံးဖြတ်မယ်။ Package selection မှာ လိုအပ်ချက်နဲ့ ကိုက်တဲ့စနစ် ရှာမယ်။ Implementation မှာ စနစ်ကို လုပ်ငန်းစဉ်ထဲ တကယ်ထည့်မယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 171–172 · The ERP life cycle
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+  - id: reading-1-2
+    chapter: PDF 171–172 · The ERP life cycle · ဆက်ဖတ်ရန်
+    narration: Operation and maintenance မှာ သုံးနေတဲ့ကာလတစ်လျှောက် စနစ် တည်ငြိမ်ပြီး တန်ဖိုးထွက်နေဖို့ ထိန်းတယ်။ အစားထိုးချိန်ရောက်ရင် planning ဆီ ပြန်ရောက်ပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 171–172 · The ERP life cycle
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1
+  - id: reading-2-1
+    chapter: PDF 172–174 · Organizational Readiness for ERP
+    narration: ERP ကို စလို့ရမရ စစ်တဲ့အခါ အဖွဲ့အစည်းဘက်က ပြောင်းလဲနိုင်စွမ်းကို အရင်ကြည့်ပါ။ ဝန်ထမ်းလျှော့တာ၊ စီမံခန့်ခွဲသူ အပြောင်းအလဲတွေ မကြာခင်က ကြုံထားရင် အခုလို အပြောင်းအလဲကြီးအတွက် အချိန်ကိုက်မကိုက် စဉ်းစားရမယ်။ Site နဲ့ business unit တစ်ခုစီက ကိုယ့်လုပ်နည်းနဲ့ကိုယ် သွားနေရင် ERP မထည့်ခင် စံသတ်မှတ်ဖို့ BPR ပိုလိုပြီး ကြာချိန်နဲ့ risk တက်မယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 172–174 · Organizational Readiness for ERP
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.45
+        y: 0.88
+  - id: reading-2-2
+    chapter: PDF 172–174 · Organizational Readiness for ERP · ဆက်ဖတ်ရန်
+    narration: Executive တွေက ဒီအလုပ်ကို တကယ် ဦးစားပေးသလား၊ project ကို ပံ့ပိုးပေးမလား စစ်ပါ။ Stakeholder တွေကို သဘောတူလာအောင် ဘယ်လောက် အလုပ်လုပ်ရမလဲဆိုတာကလည်း readiness ရဲ့ အစိတ်အပိုင်းပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 172–174 · Organizational Readiness for ERP
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.45
+        y: 0.88
+  - id: reading-3-1
+    chapter: PDF 174–175 · Project Team
+    narration: နေ့စဉ်ဆုံးဖြတ်ချက်တွေကို အချိန်မီ ချနိုင်ဖို့ project team ကို စောစောဖွဲ့ပြီး ဆုံးဖြတ်ခွင့်ပေးရပါတယ်။ Process owner၊ end user၊ manager နဲ့ IT staff ကို ဌာန၊ နေရာနဲ့ ရာထူးအဆင့် မျိုးစုံကနေ ထည့်ပါ။ အဲဒီလို ရွေးထားမှ စနစ်က သက်ရောက်မယ့်အလုပ်တွေကို ကိုယ်စားပြုနိုင်တယ်။ Consultant ဆီက နည်းပညာနဲ့ လုပ်ငန်းဗဟုသုတ ရနိုင်ပြီး အတွင်းအဖွဲ့နဲ့ အနီးကပ်အလုပ်လုပ်ရင် အသိပညာ ကူးပြောင်းလွယ်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 174–175 · Project Team
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.45
+        y: 0.52
+  - id: reading-3-2
+    chapter: PDF 174–175 · Project Team · ဆက်ဖတ်ရန်
+    narration: အဖွဲ့ဝင်တစ်ယောက်ရွေးရာမှာ ကိုယ့်ဌာနအပြင် အခြားဌာန ဘယ်လိုလုပ်လဲ သိသလား၊ အပြောင်းအလဲကို လက်ခံနိုင်သလား၊ တခြားသူတွေနဲ့ ပူးပေါင်းလုပ်နိုင်သလား စစ်ပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 174–175 · Project Team
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.45
+        y: 0.52
+  - id: reading-4-1
+    chapter: PDF 175–176 · Staffing and planning sign-off
+    narration: စာအုပ်က functional area တစ်ခုကို full-time လူနှစ်ယောက်နဲ့ business unit တစ်ခုစီက အနည်းဆုံး အဖွဲ့ဝင်နှစ်ယောက် ပါဝင်ဖို့ အကြမ်းဖျင်းစဉ်းစားထားပါတယ်။ အဖွဲ့ကြီးရင် အတွေ့အကြုံ ပိုစုံပေမဲ့ သဘောတူဖို့ ကြာပြီး တာဝန်ပျောက်လွယ်တယ်။ အဖွဲ့သေးရင် လျင်မြန်ပေမဲ့ လိုအပ်တဲ့ဌာန သို့မဟုတ် ကျွမ်းကျင်မှု ကျန်နိုင်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 175–176 · Staffing and planning sign-off
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1
+  - id: reading-4-2
+    chapter: PDF 175–176 · Staffing and planning sign-off · ဆက်ဖတ်ရန်
+    narration: အထူးသဖြင့် implementation နောက်ပိုင်းမှာ လက်ရှိအလုပ်နဲ့ ERP project နှစ်ခုကြား အချိန်တစ်ဝက်စီ ခွဲတာက နှစ်ခုလုံးကို ထိခိုက်နိုင်တယ်။ Software မရွေးခင် အဖွဲ့က planning ပြီးဆုံးမှုကို လက်မှတ်ထိုးပြီး ဘာကို သဘောတူထားကြောင်း အတည်ပြုပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 175–176 · Staffing and planning sign-off
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1
+  - id: reading-5-1
+    chapter: PDF 176–177 · Project manager, program manager and Figure 5-1
+    narration: Project manager က ERP project တစ်ခုရဲ့ နေ့စဉ်အလုပ်ကို ကြီးကြပ်တယ်။ ရည်ရွယ်ချက်၊ risk၊ ဘတ်ဂျက်နဲ့ အချိန်သတ်မှတ်ချက်အပြင် user ရဲ့ အလုပ် ဘယ်လိုပြောင်းမလဲဆိုတာ ရှင်းပြရပါတယ်။ လုပ်ငန်းလိုအပ်ချက်ကို IT ဖြေရှင်းပုံနဲ့ ချိတ်နိုင်မှ as-is ကနေ to-be ဆီ ပြောင်းတာကို စီမံနိုင်တယ်။ Figure 5-1 မှာ စည်းကမ်းရှိတာ၊ ခက်တဲ့ဆုံးဖြတ်ချက် ချနိုင်တာ၊ တာဝန်ခွဲပေးတတ်တာ၊ အဖွဲ့ကို သင်ပေးတတ်တာနဲ့ လုပ်ငန်းကို သိတာတွေ ပါပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 176–177 · Project manager, program manager and Figure 5-1
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-5-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1.45
+        y: 0.7
+  - id: reading-5-2
+    chapter: PDF 176–177 · Project manager, program manager and Figure 5-1 · ဆက်ဖတ်ရန်
+    narration: Program manager ကတော့ ERP project အများအပြားအပေါ် စုစုပေါင်း governance ကို တာဝန်ယူပြီး vendor၊ အပြောင်းအလဲနဲ့ steering committee ဆီ ဆက်သွယ်မှုတွေကို စီမံပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 176–177 · Project manager, program manager and Figure 5-1
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-5-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 7
+        zoom: 1.45
+        y: 0.7
+  - id: reading-6-1
+    chapter: PDF 178 · Executive sponsor and Figure 5-2
+    narration: Executive sponsor က အပေါ်ဆုံးကနေ အသံထွက်ပြီး project ရဲ့ တန်ဖိုးကို ရှင်းပြတယ်။ လိုအပ်တဲ့ လူအားနဲ့ ငွေအား ခွဲပေးပြီး လုပ်ဆောင်မှုကို သက်ဆိုင်ရာအဖွဲ့ဆီ အပ်တယ်။ Steering committee မှာ ထိပ်ပိုင်းစီမံခန့်ခွဲသူ၊ အကြီးတန်း consultant၊ project manager နဲ့ program manager တို့ ပါနိုင်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 178 · Executive sponsor and Figure 5-2
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-6-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 8
+        zoom: 1
+  - id: reading-6-2
+    chapter: PDF 178 · Executive sponsor and Figure 5-2 · ဆက်ဖတ်ရန်
+    narration: သူတို့က scope၊ အချိန်၊ အဓိကလိုအပ်ချက်နဲ့ vendor ရွေးနည်းကို အတည်ပြုပြီး လမ်းလွဲလာတဲ့အခါ ပြန်ညှိရတဲ့ အမြင့်ဆုံး ဆုံးဖြတ်ရေးအဖွဲ့ပါ။ နေ့စဉ်အလုပ်ကို လုပ်တဲ့ project team ကို အဲဒီဆုံးဖြတ်ပိုင်ခွင့်နဲ့ ချိတ်ထားတာက governance အတွက် အရေးကြီးပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 178 · Executive sponsor and Figure 5-2
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-6-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 8
+        zoom: 1.45
+        y: 0.67
+checks:
+  - type: timing.p95Ms
+    max: 300

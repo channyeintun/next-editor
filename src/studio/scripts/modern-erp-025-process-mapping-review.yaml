@@ -1,0 +1,130 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-025-process-mapping-review
+  title: Modern ERP 025 · လုပ်ငန်းပုံတစ်ပုံကို ကိုယ်တိုင်ဖတ်စစ်မယ်
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 162–165.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 162
+      - 165
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82025
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 162 · Summary · What the map reveals
+    narration: ဒီအခန်းရဲ့ နည်းကို Fit Gear ရဲ့ မူရင်းရှင်းလင်းချက်နဲ့ ပြန်စမ်းကြည့်ပါ။ Payroll အချိန်ကို စုတဲ့နေရာကနေ TEMS ထဲ ဝင်တဲ့အထိ ဘယ်နှကြိမ် ပြန်ကူးရသလဲ။ ဂိုဒေါင်မှာ ပစ္စည်းမရှိတော့ရင် Electric City လုပ်ငန်းစဉ်က ဘယ် role မှာ ရပ်သလဲ။ မေးခွန်းနှစ်ခုစလုံးကို မူရင်းအပိုဒ်တွေမှာ အလုပ်အစီအစဉ်၊ role နဲ့ လွှဲပေးတဲ့ output တွေ လိုက်ဖတ်ပြီး ဖြေလို့ရတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 162 · Summary · What the map reveals
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.45
+        y: 0.91
+  - id: reading-1-2
+    chapter: PDF 162 · Summary · What the map reveals · ဆက်ဖတ်ရန်
+    narration: လက်ရှိအဆင့်တွေ ရှင်းသွားရင် to-be လုပ်နည်းကို ပြောတဲ့အခါ ဘာတွေ ပြောင်းထားသလဲ တိတိကျကျ ပြနိုင်ပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 162 · Summary · What the map reveals
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.45
+        y: 0.91
+  - id: reading-2-1
+    chapter: PDF 163–164 · Quick Review · Concepts
+    narration: Quick Review အစမှာ process map က ဘာကို model လုပ်တာလဲ စစ်ထားတယ်။ အဖြေရှာဖို့ Electric City ရဲ့ မူရင်းရှင်းလင်းချက်ကို သတိရပါ။ အဲဒီမှာ role တွေကြား အော်ဒါနဲ့ ပစ္စည်း လွှဲပုံကို ဖတ်ရတယ်။ အချက်အလက်စုမယ်ဆိုရင် group interview မှာ role တွေရဲ့ လုပ်ပုံကို တစ်ခါတည်း ယှဉ်နိုင်ပြီး one-on-one မှာ တစ်ယောက်ချင်းစီ ပြောတာကို နောက်မှ စုစည်းရမယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 163–164 · Quick Review · Concepts
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1
+  - id: reading-2-2
+    chapter: PDF 163–164 · Quick Review · Concepts · ဆက်ဖတ်ရန်
+    narration: ဒါကြောင့် စာအုပ်က group နည်းကို ပုံမှန်အားဖြင့် ပိုထိရောက်တယ်လို့ ရှင်းထားပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 163–164 · Quick Review · Concepts
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1
+  - id: reading-3-1
+    chapter: PDF 164 · Quick Review · Trigger and owner
+    narration: Trigger ကို စတွေ့ရင် process ထဲကို သက်ဆိုင်သူ ဘယ်အချိန် ပထမဆုံး ဝင်လာလဲ မေးပါ။ Electric City မှာ order form ဖြည့်တာက အော်ဒါလုပ်ငန်းစဉ်ထဲ စဝင်လာတဲ့ အဖြစ်အပျက်ပါ။ Process owner ကို ရှာရင်လည်း facilitator နဲ့ မရောပါနဲ့။ Facilitator က ပုံဆွဲဆွေးနွေးမှုကို ဦးဆောင်တယ်။ Process owner က ပြထားတဲ့အဆင့်တွေ ပြီးစီးဖို့ တာဝန်ရှိပြီး process နဲ့ ဆက်စပ်နေရာတွေကို ပြောင်းလဲဖို့ ဆုံးဖြတ်ခွင့် ရှိပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 164 · Quick Review · Trigger and owner
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1
+  - id: reading-4-1
+    chapter: PDF 165 · Questions to Consider
+    narration: စာအုပ်က အဆုံးမှာ ပုံဆွဲရတဲ့ အကျိုး၊ ပုံဆွဲမယ့်အဆင့်၊ သင်္ကေတ၊ role နဲ့ ပုံဖတ်ရလွယ်အောင် စီနည်းကို ပြန်မေးထားတယ်။ သင်္ကေတဇယားက စာသားကို ပြန်ကြည့်ပြီး phase separator တစ်ခု၊ decision တစ်ခုနဲ့ off-page connector တစ်ခု ဘာလုပ်ပေးသလဲ ရှင်းကြည့်ပါ။ အဲဒီနောက် Fit Gear ဖော်ပြချက်ထဲက receptionist ဆီကနေ payroll clerk ဆီ Excel သွားတဲ့နေရာကို ရှာပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 165 · Questions to Consider
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.45
+        y: 0.13
+  - id: reading-4-2
+    chapter: PDF 165 · Questions to Consider · ဆက်ဖတ်ရန်
+    narration: အဲဒီလွှဲပြောင်းမှုကို ပြောင်းလိုက်ရင် ဘယ်သူ့တာဝန်နဲ့ ဘယ်နေရာက control ကို ထပ်စဉ်းစားရမလဲဆိုတာပါ ပြောနိုင်ရင် လုပ်ငန်းပုံကို ဘယ်လို အသုံးချရမလဲ နားလည်လာပြီ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 165 · Questions to Consider
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.45
+        y: 0.13
+checks:
+  - type: timing.p95Ms
+    max: 300

@@ -1,0 +1,200 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-041-erp-stabilization-maintenance
+  title: Modern ERP 041 · Go-live ပြီးနောက် စနစ်ကို တည်ငြိမ်အောင် ဘယ်လိုထိန်းမလဲ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 254–260.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 254
+      - 260
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82041
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 254–256 · Go-live and stabilization
+    narration: Go-live အပြီးမှာ စနစ်တည်ငြိမ်လာအောင် အချိန်ယူရတယ်။ စာအုပ်က Deloitte ရဲ့ လေ့လာချက်အရ stabilization သုံးလကနေ ကိုးလဝန်းကျင် ကြာနိုင်တယ်လို့ ဖော်ပြပါတယ်။ အဲဒီကာလမှာ user သင်တန်းလိုနေသေးတာ၊ to-be process တွေ ညှိနေရတာနဲ့ လက်ကျန် issue တွေကြောင့် performance ကျနိုင်ပါတယ်။ Project team နဲ့ super user တို့က အလုပ်အခက်အခဲကို မြန်မြန် ကူညီဖြေရှင်းပေးဖို့ လိုတယ်။ စနစ်တည်ငြိမ်ပြီးမှ performance တိုးအောင် ဆက်လုပ်ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 254–256 · Go-live and stabilization
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.45
+        y: 0.8
+  - id: reading-1-2
+    chapter: PDF 254–256 · Go-live and stabilization · ဆက်ဖတ်ရန်
+    narration: အတွေ့အကြုံရှိတဲ့ project အဖွဲ့ဝင်တွေကိုလည်း training၊ certification နဲ့ အခြားအသိအမှတ်ပြုမှုတွေ ပေးပြီး အသိပညာ ဆက်ထိန်းနိုင်ဖို့ စာအုပ်က ထောက်ပြထားပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 254–256 · Go-live and stabilization
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0.8
+  - id: reading-2-1
+    chapter: PDF 256 · Center of Excellence
+    narration: Center of Excellence အဖွဲ့မှာ မူလ project team က လူတွေ ဆက်ပါနိုင်ပါတယ်။ အဖွဲ့က စနစ်လည်နေအောင် ကူညီရုံအပြင် business case မှာ ရည်မှန်းခဲ့တဲ့ တန်ဖိုးကို ဆက်တိုင်းပါတယ်။ စာအုပ်က တစ်လ၊ သုံးလနဲ့ ခြောက်လလို ကာလခြား post-go-live audit လုပ်ဖို့ ဥပမာပေးထားတယ်။ စနစ်တည်ငြိမ်ပြီးမှ baseline metric နဲ့ ရလဒ်ကို ယှဉ်ပြီး ROI တိုင်းပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 256 · Center of Excellence
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1
+  - id: reading-2-2
+    chapter: PDF 256 · Center of Excellence · ဆက်ဖတ်ရန်
+    narration: သင်ကြားမှု မလုံလောက်တဲ့ဌာနတွေကို ထပ်သင်ပေးပြီး update ဝင်လာတိုင်း refresher training လုပ်ပါ။ To-be process ကို လက်တွေ့သုံးနေတဲ့အခါ ထပ်တွေ့ရတဲ့ တိုးတက်စရာတွေလည်း COE က ဆက်ရှာပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 256 · Center of Excellence
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0.67
+  - id: reading-3-1
+    chapter: PDF 256–258 · Preventive and emergency maintenance
+    narration: Preventive maintenance မှာ စနစ် မပြတ်စေဖို့ ပုံမှန်အစီအစဉ်နဲ့ လုပ်ရမယ့်အလုပ်တွေ ပါတယ်။ ပြင်ဆင်မှုကို DEV မှာလုပ်ပြီး QA မှာစမ်းမှ live operations ပေါ် သက်ရောက်မှု နည်းမယ်။ Vendor update မှာ bug fix နဲ့ best practice အသစ် ပါနိုင်ပေမဲ့ customer တစ်ယောက်ချင်းရဲ့ module version၊ customization၊ operating system နဲ့ database အတွဲအားလုံးကို vendor က အပြည့်အစုံ မစမ်းနိုင်ဘူး။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 256–258 · Preventive and emergency maintenance
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0.93
+  - id: reading-3-2
+    chapter: PDF 256–258 · Preventive and emergency maintenance · ဆက်ဖတ်ရန်
+    narration: ဒါကြောင့် ဘယ် update ကို ဘယ်အချိန်တင်မလဲ COE က ဆုံးဖြတ်ရပါတယ်။ Emergency maintenance မှာ အချိန်ဆွဲရင် ထိခိုက်နိုင်တဲ့ ပြဿနာကို မြန်မြန်ပြင်ရမယ်။ ဘယ်လောက် အရေးပေါ်လဲ၊ ပုံမှန်အလုပ်ကို ရပ်ရင် ဘာဖြစ်မလဲ နှစ်ဖက် ချိန်ဆပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 256–258 · Preventive and emergency maintenance
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.45
+        y: 0.93
+  - id: reading-4-1
+    chapter: PDF 258 · Figure 6-6 · Maintenance and support costs
+    narration: ဒီဇယားက maintenance နဲ့ support စရိတ် လျှော့နိုင်မယ့် အချက်တွေကို ခွဲပြထားတယ်။ Maintenance fee ကို contract value ပေါ်တွက်တဲ့အခါ license ဈေး လျှော့နိုင်ရင် နှစ်စဉ်ပေးရတဲ့ငွေပါ လျော့နိုင်တယ်။ Customization များရင် version အသစ်တိုင်း ပြန်စစ်ပြင်ဖို့ လိုလို့ ရေရှည်စရိတ် တက်တယ်။ Third-party support အပါအဝင် ရွေးစရာတွေကို စစ်ပြီး နောက်ပိုင်း လိုမယ့် professional services ဈေးကို ကြိုညှိနိုင်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 258 · Figure 6-6 · Maintenance and support costs
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1
+  - id: reading-4-2
+    chapter: PDF 258 · Figure 6-6 · Maintenance and support costs · ဆက်ဖတ်ရန်
+    narration: Vendor ကို တိုက်ရိုက်ပေးတဲ့ငွေတင် မကဘဲ internal staff နဲ့ third-party consultant စရိတ်ကိုပါ တွက်မှ support အတွက် တကယ်ဘယ်လောက် ပေးနေသလဲ သိရပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 258 · Figure 6-6 · Maintenance and support costs
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.45
+        y: 0.67
+  - id: reading-5-1
+    chapter: PDF 258–259 · Value from maintenance
+    narration: စာအုပ်က support အတွက် ငွေပေးထားပြီး ရနိုင်တဲ့ ဝန်ဆောင်မှုကို အပြည့်အဝ မသုံးဖြစ်ပုံကို SAP survey နဲ့ ပြထားပါတယ်။ Update မှာ သတင်းအချက်အလက် စီးဆင်းပုံ၊ reporting၊ documentation နဲ့ hardware compatibility ပိုကောင်းလာတာ ပါနိုင်ပါတယ်။ Maintenance plan မရှိတဲ့အခါ upgrade ရခွင့် မရှိတော့နိုင်ဘဲ လုပ်ငန်းအခြေအနေ ပြောင်းသလို စနစ် မပြောင်းနိုင်တော့ဘူး။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 258–259 · Value from maintenance
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-5-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.45
+        y: 0.87
+  - id: reading-5-2
+    chapter: PDF 258–259 · Value from maintenance · ဆက်ဖတ်ရန်
+    narration: User က အလုပ်လုပ်လို့ မရတဲ့အပိုင်းကို ERP အပြင်မှာ workaround ဆောက်လာရင် လုပ်ငန်းစဉ် ပေါင်းစည်းမှုကနေ ရမယ့် တန်ဖိုးပျက်နိုင်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 258–259 · Value from maintenance
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-5-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1.45
+        y: 0.87
+  - id: reading-6-1
+    chapter: PDF 260 · Upgrades
+    narration: Upgrade လုပ်ရင် vendor ရဲ့ နည်းပညာနဲ့ functionality အသစ်ကို သုံးလာနိုင်ပေမဲ့ စနစ်တစ်ခု ပြန်ထည့်သလို ပြောင်းလဲမှုနဲ့ လေ့ကျင့်ရေး အလုပ်များနိုင်တယ်။ စာအုပ်မှာ Oracle ရဲ့ upgrade cycle ငါးနှစ်ကနေ ခုနစ်နှစ်နဲ့ မူလ implementation စရိတ်ရဲ့ လေးပုံတစ်ပုံကနေ သုံးပုံတစ်ပုံခန့်အထိ ကုန်နိုင်တယ်ဆိုတဲ့ ခန့်မှန်းချက်ကို ဖော်ပြထားတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 260 · Upgrades
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-6-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 7
+        zoom: 1
+  - id: reading-6-2
+    chapter: PDF 260 · Upgrades · ဆက်ဖတ်ရန်
+    narration: ထပ်ကုန်မယ့်ငွေကို ထပ်ရမယ့် efficiency၊ sales၊ margin နဲ့ စရိတ်လျော့မှုတို့နဲ့ business case လုပ်ပြီး ယှဉ်ရမယ်။ နှောင့်နှေးဖို့ လက်တွေ့ကျတဲ့ အကြောင်းရှိနိုင်ပေမဲ့ သုံးနေတဲ့ release ကို support ဆက်ပေးမယ့် သက်တမ်းကုန်လာတဲ့အခါ တိုးမြှင့်ဖို့ ဖိအား ရှိလာနိုင်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 260 · Upgrades
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-6-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 7
+        zoom: 1.45
+        y: 0.67
+checks:
+  - type: timing.p95Ms
+    max: 300

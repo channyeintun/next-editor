@@ -1,0 +1,145 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-076-reports-alerts-and-dashboards
+  title: Modern ERP 076 · Report၊ Query၊ Alert နဲ့ Dashboard ကို ဘယ်အခါသုံးမလဲ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 489–492.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 489
+      - 492
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82076
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 489 · Reports
+    narration: Report က ဖတ်ရမယ့်လုပ်ငန်းလိုအပ်ချက်အတိုင်း data ကို စု၊ စီပြီး တင်ပြတယ်။ ကာလတစ်ခုမှာ ဘာဖြစ်ခဲ့သလဲ ပြန်ဖတ်လို့ရတဲ့ snapshot ပါ။ စာမျက်နှာအများကြီးနဲ့ အသေးစိတ်ပါနိုင်သလို ဇယားနဲ့ graph လည်း ထည့်တတ်ပါတယ်။ စာအုပ်မှာ sort နဲ့ filter လုပ်နိုင်သလို ချုပ်ထားတာကနေ အသေးစိတ်ကို drill down လုပ်ကြည့်လို့ ရတတ်ပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 489 · Reports
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+  - id: reading-1-2
+    chapter: PDF 489 · Reports · ဆက်ဖတ်ရန်
+    narration: အဲဒါကြောင့် report တစ်စောင်ထဲမှာ စုစုပေါင်းပမာဏ မြင်ရတာနဲ့ အဲဒီပမာဏ ဘယ် record တွေကနေ ဖြစ်လာလဲ ကြည့်ရတာကို ခွဲထားနိုင်ပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 489 · Reports
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.45
+        y: 0.67
+  - id: reading-2-1
+    chapter: PDF 490 · Queries and exception alerts
+    narration: Query က database ကို သတ်မှတ်ထားတဲ့ ပုံစံနဲ့ မေးတာပါ။ Query by Example သုံးတဲ့အခါ SQL အပြည့်အစုံ ရေးမယ့်အစား field တွေမှာ ဖြည့်တာ ဒါမှမဟုတ် ရွေးတာနဲ့ customer၊ project၊ business unit အလိုက် record တွေ ရှာနိုင်ပါတယ်။ Alert ကတော့ သတ်မှတ်ထားတဲ့ အခြေအနေ ဖြစ်လာတာနဲ့ လုပ်ရမယ့်သူဆီ သတင်းပို့ပေးတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 490 · Queries and exception alerts
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1
+  - id: reading-2-2
+    chapter: PDF 490 · Queries and exception alerts · ဆက်ဖတ်ရန်
+    narration: စာအုပ်ထဲက စတိုးမန်နေဂျာကို အရေးပါတဲ့ item ရဲ့ stock သတ်မှတ်ချက်အောက် ကျတဲ့အခါ ဆိုင်ရာ report ဒါမှမဟုတ် dashboard link နဲ့ အသိပေးတာကို ကြည့်ပါ။ အဲဒီလို exception ဖြစ်တဲ့အခါမှ လိုက်ကြည့်တာကို management by exception လို့ ခေါ်ပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 490 · Queries and exception alerts
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.45
+        y: 0.67
+  - id: reading-3-1
+    chapter: PDF 492 · Figure 12-3 · Dashboard
+    narration: SAS dashboard ပုံရဲ့ ထိပ်တန်းမှာ net profit margin၊ budget နဲ့ တကယ်ကုန်တဲ့စရိတ်၊ customer turnover နဲ့ response time ကို တစ်နေရာတည်း မြင်နိုင်ပါတယ်။ အောက်တန်းမှာ product အလိုက် အမြတ်နှုန်းနဲ့ ဒေသအလိုက် အရောင်းကို မတူတဲ့ ပုံစံတွေနဲ့ ပြထားတယ်။ ကိန်းဂဏန်းတစ်ခုချင်းစီ အကုန်လိုက်မဖတ်ဘဲ ဘာပြောင်းသွားလဲ မြန်မြန်မြင်ဖို့ gauge၊ bar နဲ့ trend line ကို သုံးတာပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 492 · Figure 12-3 · Dashboard
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.45
+        y: 0.21
+  - id: reading-3-2
+    chapter: PDF 492 · Figure 12-3 · Dashboard · ဆက်ဖတ်ရန်
+    narration: Dashboard တစ်ခုက အရင်းအမြစ် အများကြီးက data ကို ပြနိုင်ပေမဲ့ user တစ်ယောက် မြင်ရတဲ့ chart နဲ့ data ကိုတော့ သူ့တာဝန်အလိုက် ခွင့်ပြုရပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 492 · Figure 12-3 · Dashboard
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.45
+        y: 0.21
+  - id: reading-4-1
+    chapter: PDF 492 · Scorecards
+    narration: Scorecard လည်း အခြေအနေကို မြန်မြန်မြင်အောင် ပြပေးတယ်။ အဓိက အသုံးက ရည်မှန်းချက် နဲ့ တကယ်ရတဲ့ စွမ်းဆောင်ရည်ကို ယှဉ်တာ၊ ကိန်းဂဏန်း အချင်းချင်း ဆက်နေပုံကို ကြည့်တာပါ။ စာအုပ်မှာ research and development ဘက်က စွမ်းဆောင်ရည်က အရောင်းရလဒ်အပေါ် ဘယ်လို သက်ရောက်လဲဆိုတာကို ဥပမာပေးထားပါတယ်။ အနီက ပြဿနာ၊ အဝါက သတိထားရမယ့် အခြေအနေ၊ အစိမ်းက target ပြည့်မီတာကို ညွှန်ပြတဲ့ ပုံစံလည်း ရှိပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 492 · Scorecards
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.45
+        y: 0.82
+  - id: reading-4-2
+    chapter: PDF 492 · Scorecards · ဆက်ဖတ်ရန်
+    narration: အရောင်တစ်ခုကို အဓိပ္ပာယ်ဖော်ဖို့ မူလ target နဲ့ တိုင်းတာပုံကို သိထားဖို့ လိုပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 492 · Scorecards
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.45
+        y: 0.82
+checks:
+  - type: timing.p95Ms
+    max: 300

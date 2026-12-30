@@ -1,0 +1,198 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-060-manufacturing-mrp
+  title: Modern ERP 060 · MRP နဲ့ လိုသလောက် ထုတ်ဖို့၊ လိုသလောက် ဝယ်ဖို့ စီမံမယ်
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 373–380.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 373
+      - 380
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82060
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 373–374 · Manufacturing and dependent demand
+    narration: ထုတ်လုပ်ရေးစနစ်မှာ ဘာထုတ်မလဲ၊ ဘယ်ချိန်ထုတ်မလဲ၊ ဘာလိုမလဲ၊ ရှိတာ ဘာလဲ၊ ထပ်လိုတာ ဘာလဲဆိုပြီး မေးတယ်။ MRP က နောက်ဆုံးထုတ်ကုန် မည်မျှလိုသလဲပေါ် မူတည်တဲ့ ကုန်ကြမ်း၊ အစိတ်အပိုင်းနဲ့ subassembly demand ကို အချိန်ပိုင်းအလိုက် စီစဉ်တယ်။ Time bucket ထဲမှာ လက်ရှိ stock၊ အော်ဒါ၊ forecast နဲ့ ထုတ်လုပ်နိုင်မှုကို အတူထည့်တွက်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 373–374 · Manufacturing and dependent demand
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+  - id: reading-1-2
+    chapter: PDF 373–374 · Manufacturing and dependent demand · ဆက်ဖတ်ရန်
+    narration: ရည်ရွယ်ချက်က ကုန်ကြမ်း ထုတ်ချိန်မီရဖို့၊ ထုတ်ကုန် ပို့ချိန်မီရဖို့နဲ့ ကြားကာလ အပို stock နည်းဖို့ပါ။ ပစ္စည်း မရောက်သေးတာကို သိရင် ဝယ်မယ့်အချိန်နဲ့ ထုတ်မယ့်အချိန်ကို ပြန်ညှိနိုင်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 373–374 · Manufacturing and dependent demand
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1
+  - id: reading-2-1
+    chapter: PDF 375–376 · Figure 9-5 · Manufacturing inputs and outputs
+    narration: Figure 9-5 ရဲ့ အပေါ်မှာ sales forecast၊ sales histories နဲ့ အမှန်ဝင်လာတဲ့ customer order တွေက master production schedule ဆီ ပေါင်းဝင်တယ်။ MRP က အဲဒီ MPS ကို bill of material နဲ့ inventory status တို့နဲ့ တွဲဖတ်တယ်။ အထွက်မှာ purchasing plan က sourcing နဲ့ purchase-to-pay ဘက် ရောက်ပြီး capacity plan က ထုတ်လုပ်၊ စစ်ဆေးတဲ့ဘက် ရောက်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 375–376 · Figure 9-5 · Manufacturing inputs and outputs
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1
+  - id: reading-2-2
+    chapter: PDF 375–376 · Figure 9-5 · Manufacturing inputs and outputs · ဆက်ဖတ်ရန်
+    narration: ထုတ်လုပ်ပြီးရင် ဂိုဒေါင်က order-to-cash ဘက် ပို့ရမယ့် finished goods ကို ထောက်ပံ့တယ်။ ပုံကို demand က စကြည့်ပြီး ထုတ်ဖို့နဲ့ ဝယ်ဖို့ အစီအစဉ်က ဘယ်နေရာမှာ ခွဲထွက်သလဲ လိုက်ရှာပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 375–376 · Figure 9-5 · Manufacturing inputs and outputs
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1
+  - id: reading-3-1
+    chapter: PDF 377 · MPS · Independent and dependent requirements
+    narration: MPS က စုစုပေါင်း sales and operations plan ကို ထုတ်ကုန်တစ်မျိုးချင်းအလိုက် မည်မျှ၊ ဘယ်အပတ် ထုတ်မလဲ ခွဲလိုက်တဲ့ ပုံစံပါ။ အမှန်ဝင်လာတဲ့ customer order က customer independent requirement၊ forecast က planned independent requirement ဖြစ်တယ်။ စာအုပ်ထဲက ၂၀၁၆ ဇန်နဝါရီ စက်ဘီး ၂၀၀ စီး ခန့်မှန်းရောင်းချမှုကို ကြည့်ပါ။ စက်ဘီးတစ်စီး pedal နှစ်ခုလိုတော့ pedal ၄၀၀ က dependent requirement ဖြစ်လာတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 377 · MPS · Independent and dependent requirements
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.45
+        y: 0.2
+  - id: reading-3-2
+    chapter: PDF 377 · MPS · Independent and dependent requirements · ဆက်ဖတ်ရန်
+    narration: ၄၀၀ ကို တန်းဝယ်ရမယ်လို့ မဆိုနိုင်သေးဘူး။ လက်ထဲမှာ ရှိပြီးသားပစ္စည်းနဲ့ လာမယ့်ပစ္စည်းကို နောက်တစ်ဆင့်မှာ ထည့်တွက်ရမယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 377 · MPS · Independent and dependent requirements
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.45
+        y: 0.2
+  - id: reading-4-1
+    chapter: PDF 377–378 · BOM explosion and release dates
+    narration: BOM မှာ ပစ္စည်းနံပါတ်၊ အမည်၊ ဖော်ပြချက်၊ ဘာယူနစ်နဲ့ယူမလဲနဲ့ အရေအတွက် ပါတယ်။ Finished goods စီမံပမာဏကနေ အစိတ်အပိုင်းနဲ့ ကုန်ကြမ်း အဆင့်ဆင့် လိုအပ်မှုကို ပြန်ဖြန့်တွက်တာ BOM explosion ပါ။ MPS နဲ့ BOM က ဝယ်ရမယ့်ပစ္စည်းကို ပြပြီး ထုတ်လုပ်ကြာချိန်နဲ့ supplier lead time က ဘယ်အချိန် PO ထုတ်ရမလဲ ဆုံးဖြတ်ဖို့ ကူညီတယ်။ လုပ်ငန်းအဆင့် မပြောင်းလဲသရွေ့ BOM ကို master data အဖြစ် ပြန်သုံးတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 377–378 · BOM explosion and release dates
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.45
+        y: 0.9
+  - id: reading-4-2
+    chapter: PDF 377–378 · BOM explosion and release dates · ဆက်ဖတ်ရန်
+    narration: Figure 9-6 မှာ ပြထားတဲ့ အနီရောင် Deluxe Touring Bike BOM ကို ရှာပြီး ပစ္စည်းနဲ့ ပမာဏ တွဲဖော်ပြထားပုံ ကြည့်ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 377–378 · BOM explosion and release dates
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1.45
+        y: 0.9
+  - id: reading-5-1
+    chapter: PDF 379 · Figure 9-6 · Inventory status and MRP outputs
+    narration: ပုံရဲ့ အပေါ်ဘက်မှာ အနီရောင် Deluxe Touring Bike ရဲ့ BOM ကို မြင်ရတယ်။ အောက်က inventory status report ရှင်းလင်းချက်နဲ့ တွဲဖတ်ပါ။ Inventory status report မှာ stock လက်ကျန်အပြင် မှာထားပြီး မရောက်သေးတာနဲ့ ရောက်ဖို့ကြာချိန် ပါတယ်။ အဲဒါကြောင့် စက်ဘီးအတွက် လိုသမျှပမာဏကနေ လက်ထဲရှိတာနဲ့ အသုံးမီရောက်မယ့် stock ကို တွက်ပြီး net requirement သိရတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 379 · Figure 9-6 · Inventory status and MRP outputs
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-5-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 7
+        zoom: 1
+  - id: reading-5-2
+    chapter: PDF 379 · Figure 9-6 · Inventory status and MRP outputs · ဆက်ဖတ်ရန်
+    narration: Purchasing plan က လိုတဲ့ပစ္စည်း ထုတ်ချိန်မီရောက်ဖို့ PO ဘယ်အချိန် လွှတ်မလဲ ပြတယ်။ Capacity plan က စက်နဲ့ လုပ်သား ရနိုင်တဲ့အချိန်အရ planned order ကို ဘယ်နေ့စ၊ ဘယ်နေ့ပြီးမလဲ စီတယ်။ Factory order လွှတ်လိုက်တော့ shop floor မှာ အလုပ်စခွင့်ရပြီး raw material က work in process၊ နောက်ဆုံး finished goods အဖြစ် ပြောင်းတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 379 · Figure 9-6 · Inventory status and MRP outputs
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-5-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 7
+        zoom: 1.45
+        y: 0.67
+  - id: reading-6-1
+    chapter: PDF 379–380 · Material, work center, routing, and cost
+    narration: ကုန်ကြမ်းကနေ အချောထည်အထိ ရွေ့ပုံနဲ့အတူ စရိတ်ကို cost accounting က လိုက်တယ်။ ကုန်ကြမ်း၊ လုပ်အားခနဲ့ စက်ရုံ overhead က သတ်မှတ်စရိတ်နဲ့ ဘယ်လောက်ကွာလဲ စစ်နိုင်တယ်။ Material master ထဲ အချက်အလက်မှားရင် ဝယ်၊ သိုလှောင်၊ ပို့၊ အရည်အသွေးစစ်နဲ့ တန်ဖိုးတွက်တာအထိ လိုက်မှားနိုင်တယ်။ Work center မှာ စက်နာရီ၊ လူနာရီ၊ ပြင်ဆင်သိမ်းဆည်းချိန်နဲ့ စရိတ်တွက်နည်းကို သတ်မှတ်ပြီး cost center ဆီ ချိတ်ထားတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 379–380 · Material, work center, routing, and cost
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-6-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 7
+        zoom: 1.45
+        y: 0.85
+  - id: reading-6-2
+    chapter: PDF 379–380 · Material, work center, routing, and cost · ဆက်ဖတ်ရန်
+    narration: Routing မှာ ထုတ်လုပ်မယ့် အဆင့်အစဉ် ရှိပြီး operation တစ်ခုစီကို work center ဆီ ပေးထားတယ်။ BOM က ဘာပစ္စည်းလိုတယ်၊ routing က ဘယ်အစဉ်နဲ့လုပ်မယ်၊ work center က ဘယ်မှာလုပ်မယ်ဆိုတဲ့ အဖြေ သုံးခုပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 379–380 · Material, work center, routing, and cost
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-6-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 8
+        zoom: 1.45
+        y: 0.85
+checks:
+  - type: timing.p95Ms
+    max: 300

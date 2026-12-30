@@ -1,0 +1,140 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-069-internal-control
+  title: Modern ERP 069 · ERP စာရင်းတွေကို ယုံကြည်နိုင်ဖို့ ဘာတွေ ထိန်းရလဲ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 439–446.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 439
+      - 446
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82069
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 439–440 · Financial reporting and objectives
+    narration: ERP မှာ transaction တစ်ခု ရေးလိုက်ရင် journal entry တွေက general ledger ဆီ ရောက်တယ်။ အဲဒီ ledger ကနေ ရင်းနှီးမြှုပ်နှံသူနဲ့ တခြားသက်ဆိုင်သူတွေ ဖတ်မယ့် ဘဏ္ဍာရေးရှင်းတမ်း ထုတ်တာပါ။ Internal control ဆိုတာ ဒီလိုလုပ်ငန်းမှာ ရည်မှန်းချက်တွေ ပြည့်မီဖို့ အဖွဲ့အစည်းက ချထားတဲ့ မူဝါဒနဲ့ လုပ်ထုံးလုပ်နည်းတွေပါ။ ရှာရမယ့် ရလဒ် သုံးမျိုးရှိတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 439–440 · Financial reporting and objectives
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+  - id: reading-1-2
+    chapter: PDF 439–440 · Financial reporting and objectives · ဆက်ဖတ်ရန်
+    narration: လုပ်ငန်းက ထိရောက်ရမယ်၊ ဘဏ္ဍာရေးအစီရင်ခံစာ ယုံကြည်လို့ရရမယ်၊ သက်ဆိုင်ရာ စည်းမျဉ်းတွေကို လိုက်နာရမယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 439–440 · Financial reporting and objectives
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1
+  - id: reading-2-1
+    chapter: PDF 441 · Manual controls and reasonable assurance
+    narration: စာအုပ်ထဲက ဘဏ်စာရင်း ဥပမာကို ကြည့်ပါ။ ချက်လက်မှတ်ထိုးတဲ့သူနဲ့ ဘဏ်စာရင်းညှိတဲ့သူကို ခွဲထားတယ်။ အဲဒါက လူကိုယ်တိုင် ကျင့်သုံးတဲ့ manual control ပါ။ IT control ကတော့ စနစ်က ရည်ရွယ်ထားတဲ့အတိုင်း အလုပ်လုပ်ပြီး data ကို ယုံကြည်လို့ရအောင် ထိန်းပေးတဲ့ လုပ်ထုံးလုပ်နည်းပါ။ Control ကို ဒီဇိုင်းဆွဲထားတာနဲ့ လက်တွေ့ အလုပ်လုပ်တာကို သီးခြားစစ်ရပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 441 · Manual controls and reasonable assurance
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1
+  - id: reading-2-2
+    chapter: PDF 441 · Manual controls and reasonable assurance · ဆက်ဖတ်ရန်
+    narration: Reasonable assurance ဆိုတာ အရေးပါတဲ့ အန္တရာယ်တွေကို အထောက်အထားနဲ့ အကဲဖြတ်လို့ရတဲ့ အဆင့်ပါ။ မမြင်နိုင်တဲ့ အန္တရာယ်အပါအဝင် အားလုံး ပျောက်သွားမယ်လို့ အာမခံလို့ မရပါဘူး။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 441 · Manual controls and reasonable assurance
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0.67
+  - id: reading-3-1
+    chapter: PDF 442–443 · Financial reporting controls and audit
+    narration: စာအုပ်က အမေရိကန် SOX Section လေးရာ့လေး ကို financial reporting control နဲ့ audit တို့ ချိတ်ပြဖို့ သုံးထားပါတယ်။ ထုတ်ဝေချိန်က ရှင်းပြပုံအရ စီမံခန့်ခွဲသူတွေက ဘဏ္ဍာရေးရှင်းတမ်း ထုတ်ဖို့ သုံးတဲ့ control တွေကို ချမှတ်၊ မှတ်တမ်းတင်၊ စမ်းသပ်ပြီး ဆက်ထိန်းရပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 442–443 · Financial reporting controls and audit
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1
+  - id: reading-3-2
+    chapter: PDF 442–443 · Financial reporting controls and audit · ဆက်ဖတ်ရန်
+    narration: PCAOB စံကို ကိုးကားထားတဲ့ အပိုဒ်မှာ auditor ရဲ့ အလုပ်က ဘဏ္ဍာရေးရှင်းတမ်းအပေါ် အရေးပါတဲ့ အားနည်းချက် ရှိမရှိ လုံလောက်တဲ့ အထောက်အထား ရှာပြီး control အလုပ်လုပ်မှုအပေါ် သဘောထားပေးတာလို့ ရှင်းထားတယ်။ ERP က transaction တွေကို လက်ခံပြီး ရှင်းတမ်းထံ ပို့ပေးလို့ သူ့ရဲ့ IT control တွေကိုပါ ဒီစစ်ဆေးမှုမှာ ထည့်ကြည့်ပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 442–443 · Financial reporting controls and audit
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1
+  - id: reading-4-1
+    chapter: PDF 444–446 · Controls across the three tiers
+    narration: Presentation tier မှာ ဘယ်သူ ဘာထည့်ခွင့်ရှိလဲ၊ ရက်စွဲ မှန်သလား၊ ဖြည့်ဖို့လိုတဲ့ field ကျန်သေးလား စစ်ပါတယ်။ Application tier မှာ အစောပိုင်းက ဝင်ထားတဲ့ data ကို နောက်အဆင့်တွေ ဆက်ယူပြီး posting လုပ်တယ်။ ဒါကြောင့် configuration မှားရင် အမှား တစ်ဆင့်ပြီးတစ်ဆင့် လိုက်သွားနိုင်ပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 444–446 · Controls across the three tiers
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1
+  - id: reading-4-2
+    chapter: PDF 444–446 · Controls across the three tiers · ဆက်ဖတ်ရန်
+    narration: Database tier မှာတော့ ဝန်ထမ်း၊ customer နဲ့ ဘဏ္ဍာရေးအချက်အလက်တွေ အတူတူရှိနေလို့ လုပ်ပိုင်ခွင့်ကို ထိန်းပြီး ဘယ်သူ ဘယ်အချိန်မှာ ပြင်ခဲ့လဲဆိုတာ audit trail ကနေ ပြန်ကြည့်နိုင်ဖို့ လိုပါတယ်။ စာအုပ်ထဲက three-way match လို control တချို့က သက်ဆိုင်ရာ configuration ထည့်ပေးမှ အသက်ဝင်ပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 444–446 · Controls across the three tiers
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 8
+        zoom: 1
+checks:
+  - type: timing.p95Ms
+    max: 300

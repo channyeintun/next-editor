@@ -1,0 +1,196 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-022-draw-process-maps
+  title: Modern ERP 022 · ပုံဆွဲမယ့်အဖွဲ့က လုပ်နေတဲ့အတိုင်း ဘယ်လိုသိမလဲ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 147–151.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 147
+      - 151
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82022
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 147 · Gathering Information for the Process Map
+    narration: လုပ်ငန်းစဉ်ကို ကိုယ်တိုင်သိတဲ့ analyst ဆိုရင် self-generate နည်းနဲ့ ပုံကြမ်းစဆွဲနိုင်တယ်။ လူအနည်းငယ်နဲ့ စလို့ မြန်ပေမဲ့ ကိုယ်မမြင်တဲ့ handoff တွေ ကျန်နိုင်တယ်။ ဒါကြောင့် အလားတူအလုပ်ကို သိသူတွေကို ပုံပြပြီး ပြည့်စုံမှုနဲ့ မှန်ကန်မှု စစ်ခိုင်းရပါတယ်။ လုပ်နေသူတိုင်းကို တစ်ယောက်ချင်းစီ မေးတဲ့ one-on-one interview နည်းမှာ သူတို့ ပြောထားတဲ့အတိုင်း ဆွဲပြီး အဲဒီလူတွေဆီ ပြန်ပို့စစ်ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 147 · Gathering Information for the Process Map
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+  - id: reading-1-2
+    chapter: PDF 147 · Gathering Information for the Process Map · ဆက်ဖတ်ရန်
+    narration: မေးခွန်း မေးတတ်ဖို့၊ အဖြေ နားထောင်တတ်ဖို့နဲ့ လုပ်ငန်းစဉ် နောက်ခံအခြေအနေ သိထားဖို့ လိုပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 147 · Gathering Information for the Process Map
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.45
+        y: 0.67
+  - id: reading-2-1
+    chapter: PDF 147–148 · Group interviews and team size
+    narration: Group interview မှာ role တွေ အတူထိုင်ပြီး ဘယ်အဆင့်က ဘယ်နောက်အဆင့်ဆီ ပစ္စည်း ဒါမှမဟုတ် data လွှဲသလဲ ညှိကြတယ်။ တစ်ဌာနပြောတဲ့ပုံနဲ့ တစ်ဌာန လက်ခံရရှိတဲ့ပုံ ကွာနေရင် အဲဒီနေရာမှာပဲ ဖော်ထုတ်နိုင်တယ်။ အားလုံး သဘောတူအောင် ပြန်စစ်ရလို့ ပုံက ပိုတိကျလာပြီး အဖွဲ့က အဲဒီလုပ်ငန်းစဉ်အပေါ် တာဝန်ယူစိတ် ပိုရှိလာတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 147–148 · Group interviews and team size
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+  - id: reading-2-2
+    chapter: PDF 147–148 · Group interviews and team size · ဆက်ဖတ်ရန်
+    narration: စာအုပ်က ပုံဆွဲအဖွဲ့ကို လူငါးယောက် ခြောက်ယောက်ထက် မကျော်စေဘဲ လက်တွေ့အလုပ်လုပ်သူတွေနဲ့ mapping နဲ့ ERP သိသူတွေ ထည့်ဖို့ အကြံပြုထားပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 147–148 · Group interviews and team size
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1
+  - id: reading-3-1
+    chapter: PDF 148–149 · Process Mapping Roles
+    narration: Facilitator က ဆွေးနွေးပွဲ လမ်းမလွဲအောင် ထိန်းပြီး ပြောထားတဲ့အဆင့်ဟာ ယူဆချက်ပဲလား၊ တကယ်လုပ်နေသလား ပြန်မေးပါတယ်။ Process owner က အလုပ်အဆင့်တွေ မှန်မှန်ပြီးစီးဖို့ တာဝန်ယူပြီး လုပ်ငန်းစဉ်၊ ဆက်စပ်နေရာနဲ့ ပြောင်းလဲမှုအပေါ် ဆုံးဖြတ်ပိုင်ခွင့် ရှိတယ်။ Subject matter expert က အသေးစိတ်လုပ်ပုံကို သိတဲ့အတွက် ပုံထဲမှာကျန်နေတဲ့ အချက်တွေ ဖြည့်ပေးတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 148–149 · Process Mapping Roles
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1
+  - id: reading-3-2
+    chapter: PDF 148–149 · Process Mapping Roles · ဆက်ဖတ်ရန်
+    narration: Implementer က အကြံပြုချက်ကို လုပ်ထုံးလုပ်နည်းနဲ့ စနစ်ထဲ အကောင်အထည်ဖော်တယ်။ Evaluator က to-be process ကို စမ်းသပ်ပြီး ဘာတိုင်းတာမလဲ ဆုံးဖြတ်ဖို့ ပါဝင်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 148–149 · Process Mapping Roles
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1
+  - id: reading-4-1
+    chapter: PDF 149 · Steps for Drawing Process Maps
+    narration: အရင်ဆုံး ဘာကြောင့် ပုံဆွဲတာလဲ အဖွဲ့ကို ရှင်းပြပြီး အစနဲ့အဆုံးပါဝင်တဲ့ scope သတ်မှတ်ပါ။ Scope ကျယ်လွန်းရင် ပုံတစ်ခုတည်းထဲမှာ အလုပ်အဆင့်နဲ့ ဆွေးနွေးရမယ့်အချက်တွေ ရောသွားနိုင်ပါတယ်။ ပြီးရင် ဘယ်လောက်အထိ အသေးစိတ်ပြမယ်ဆိုတာ သဘောတူပြီး တာဝန်ရှိတဲ့ role တစ်ခုစီအတွက် lane ခွဲပါ။ လုပ်ငန်းစဉ်ကို စေတဲ့ trigger ကိုလည်း သတ်မှတ်ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 149 · Steps for Drawing Process Maps
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0.66
+  - id: reading-4-2
+    chapter: PDF 149 · Steps for Drawing Process Maps · ဆက်ဖတ်ရန်
+    narration: ရေပြင်ညီပုံမှာ အချိန်က ဘယ်ကနေ ညာကို ရွေ့ပြီး trigger oval ကို ထိပ်ဆုံး lane ရဲ့ ဘယ်ဘက်ဆုံးမှာ ထားပါတယ်။ ဒေါင်လိုက်ပုံမှာ အချိန်က အပေါ်ကနေ အောက်ကို ဆင်းတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 149 · Steps for Drawing Process Maps
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0.66
+  - id: reading-5-1
+    chapter: PDF 150–151 · Flow and decisions
+    narration: ရေပြင်ညီပုံမှာ အလုပ်က ညာဘက်၊ အပေါ်ဘက် ဒါမှမဟုတ် အောက်ဘက် ဆက်သွားနိုင်တယ်။ ဘယ်ဘက်ပြန်သွားတဲ့ မြားတွေကို နည်းနိုင်သမျှ နည်းအောင်ထားပါ။ Activity box မှာ ဘာလုပ်ရလဲ သိသာမယ့် ကြိယာ ရွေးပါ။ လွှဲတာနဲ့ လက်ခံတာကို မြားနဲ့ ဖော်ပြပြီးသား နေရာမှာ မြားပေါ်က သယ်သွားတဲ့ data ဒါမှမဟုတ် ပစ္စည်းကိုပဲ အမည်တပ်ပါ။ သီးခြားအလုပ်တွေကို box တစ်ခုထဲ မစုပါနဲ့။ Diamond မှာ မေးခွန်းရေးပြီး လမ်းခွဲမြားတိုင်းကို Yes၊ No စသဖြင့် တပ်ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 150–151 · Flow and decisions
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-5-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1
+  - id: reading-5-2
+    chapter: PDF 150–151 · Flow and decisions · ဆက်ဖတ်ရန်
+    narration: ဆုံးဖြတ်သူရဲ့ lane ထဲမှာ diamond ထားပြီး သုံးရတဲ့ system ဒါမှမဟုတ် module ကို သက်ဆိုင်ရာ box မှာ ထည့်နိုင်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 150–151 · Flow and decisions
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-5-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1
+  - id: reading-6-1
+    chapter: PDF 151 · Figure 4-2 · Layout and readability
+    narration: တစ်ပုံလုံးမှာ အသေးစိတ်အဆင့် အနီးစပ်ဆုံးတူအောင် ညှိပါ။ တူတဲ့သင်္ကေတ အရွယ်တူအောင်ထားပြီး အကွာအဝေး ညီအောင် စီပါ။ အလုပ်အများဆုံး အပြန်အလှန် လွှဲကြတဲ့ role နှစ်ခုကို နီးနီးထားရင် မြားရှုပ်တာ လျော့ပါတယ်။ လူနာမည်အစား role အမည်သုံးပြီး စာမျက်နှာကူးလည်း lane တစ်ခုရဲ့ role ကို တစ်သမတ်တည်းထားပါ။ အဆုံးသတ်တဲ့ role ရဲ့ lane ထဲမှာ အဆုံး oval ထားပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 151 · Figure 4-2 · Layout and readability
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-6-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.45
+        y: 0.34
+  - id: reading-6-2
+    chapter: PDF 151 · Figure 4-2 · Layout and readability · ဆက်ဖတ်ရန်
+    narration: ဆွေးနွေးရင်း ပေါ်လာတဲ့ အသေးစိတ်ကို မှတ်စုယူပြီး အတိုကောက်တွေအတွက် glossary ထားရင် ပုံပြန်ဖတ်ချိန်မှာ အဓိပ္ပာယ် မရောတော့ဘူး။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 151 · Figure 4-2 · Layout and readability
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-6-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.45
+        y: 0.34
+checks:
+  - type: timing.p95Ms
+    max: 300

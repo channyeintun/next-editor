@@ -1,0 +1,114 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-012-integration-landscape
+  title: Modern ERP 012 · Vendor မတူတဲ့ module တွေနဲ့ DEV၊ QA၊ PRD
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 82–86.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 82
+      - 86
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82012
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 82–83 · Best of breed and middleware
+    narration: စာအုပ်ထဲက retail နဲ့ distribution ပုံစံကို ဖတ်ပါ။ HR ကို PeopleSoft၊ core module အများစုကို SAP၊ warehouse ကို သီးသန့် vendor၊ CRM ကို cloud solution နဲ့ တွဲသုံးထားတယ်။ နယ်ပယ်တစ်ခုမှာ ကိုယ့်လုပ်ငန်းနဲ့ ပိုကိုက်တဲ့ function ကို ရဖို့ စနစ်အမျိုးမျိုး ရွေးနိုင်တဲ့နည်းကို best of breed လို့ ခေါ်တယ်။ စနစ်တွေကို တစ်ခုချင်းရွေးပြီးတာနဲ့ အလုပ်မပြီးသေးဘူး။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 82–83 · Best of breed and middleware
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+  - id: reading-1-2
+    chapter: PDF 82–83 · Best of breed and middleware · ဆက်ဖတ်ရန်
+    narration: Data နဲ့ business logic ဖလှယ်ဖို့ middleware တင်ရရင် ထိန်းသိမ်းရေးနဲ့ support အတွက်ပါ စရိတ်ထပ်ကျတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 82–83 · Best of breed and middleware
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1
+  - id: reading-2-1
+    chapter: PDF 84 · Figure 2-9 · Pros and cons
+    narration: Figure 2-9 မှာ တချို့ function အတွက် အားကောင်းတာ၊ ကွဲပြားတဲ့ ဝန်ဆောင်မှု ပေးနိုင်တာနဲ့ စရိတ် သက်သာနိုင်တာတွေကို တစ်ဖက်မှာ ရေးထားတယ်။ နောက်တစ်ဖက်က department တွေ data မကိုက်တာ၊ စနစ်ချိတ်ရတာနဲ့ upgrade စီစဉ်ရတာတို့ပါ။ System strategy ချတဲ့အခါ ရှိပြီးသား စနစ်တွေ၊ လုပ်ငန်းရဲ့ ရည်ရွယ်ချက်၊ integration risk နဲ့ မျှော်လင့်တဲ့ အကျိုးကို အတူ ယှဉ်တွက်ရတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 84 · Figure 2-9 · Pros and cons
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1
+  - id: reading-2-2
+    chapter: PDF 84 · Figure 2-9 · Pros and cons · ဆက်ဖတ်ရန်
+    narration: Function ပိုကောင်းတယ်လို့ ရွေးနိုင်ပေမဲ့ အဲဒီအကျိုးကို ရဖို့ စနစ်တိုင်း တကယ် အချင်းချင်း အလုပ်လုပ်နိုင်ဖို့ လိုတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 84 · Figure 2-9 · Pros and cons
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0.67
+  - id: reading-3-1
+    chapter: PDF 85–86 · Figure 2-10 · Development, QA and production
+    narration: DEV instance မှာ configuration နဲ့ customization လုပ်တယ်။ ပြင်ထားတာကို QA ဆီ transport လုပ်ပြီး user နဲ့ project team က စမ်းသပ်တယ်။ အတည်ပြုချက်ရမှ user တွေ တကယ်အလုပ်လုပ်နေတဲ့ PRD ကို ပို့တယ်။ Figure 2-10 မှာ environment တစ်ခုချင်းကို ဘယ်သူတွေ သုံးသလဲ ကြည့်ပါ။ Training၊ disaster recovery၊ data conversion နဲ့ sandbox အတွက် ထပ်ခွဲထားနိုင်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 85–86 · Figure 2-10 · Development, QA and production
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1
+  - id: reading-3-2
+    chapter: PDF 85–86 · Figure 2-10 · Development, QA and production · ဆက်ဖတ်ရန်
+    narration: ကမ္ဘာအနှံ့ လုပ်ငန်းရှိရင် production ကို နိုင်ငံအလိုက် ခွဲနိုင်ပေမဲ့ စာအုပ်က အဲဒီအခါ data နဲ့ process ပြန်ကွဲနိုင်တာ၊ ထိန်းသိမ်းစရိတ် တက်နိုင်တာကို မေးခိုင်းတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 85–86 · Figure 2-10 · Development, QA and production
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1
+checks:
+  - type: timing.p95Ms
+    max: 300

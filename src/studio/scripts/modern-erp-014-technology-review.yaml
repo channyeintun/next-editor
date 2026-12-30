@@ -1,0 +1,87 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-014-technology-review
+  title: Modern ERP 014 · ERP နည်းပညာကို ဇယားနဲ့ ပုံတွေ ပြန်ဖတ်ပြီး စစ်မယ်
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 91–95.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 91
+      - 95
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82014
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 91–93 · Summary and keywords
+    narration: Architecture မေးခွန်းကို ဖြေတဲ့အခါ ဘယ်အလွှာက input လက်ခံသလဲ၊ business rule ကို ဘယ်မှာ run သလဲ၊ database ကို ဘယ်နေရာက ဆက်သွယ်သလဲဆိုပြီး ခွဲဖြေပါ။ အဲဒီအလွှာတွေကို DEV၊ QA နဲ့ PRD ဆိုတဲ့ environment သုံးခုနဲ့ မရောပါနဲ့။ Environment တစ်ခုစီမှာ သက်ဆိုင်ရာ ERP application နဲ့ database ပါရှိတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 91–93 · Summary and keywords
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+  - id: reading-1-2
+    chapter: PDF 91–93 · Summary and keywords · ဆက်ဖတ်ရန်
+    narration: Keyword စာရင်းမှာ normalization ဆိုင်ရာ determinant နဲ့ deployment ဆိုင်ရာ SLA လို စကားလုံးတွေ ဘယ်အပိုင်းမှာ သုံးခဲ့လဲ ပြန်ရှာပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 91–93 · Summary and keywords
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1
+  - id: reading-2-1
+    chapter: PDF 94–95 · Quick Review and Questions to Consider
+    narration: ဝယ်ယူအမှာစာက ဘယ် data အမျိုးအစားလဲ၊ လိုင်စင်အစုကို vendor တစ်ခုထက်ပိုပြီး ယူတဲ့နည်းက ဘာလဲ၊ option ရွေးတာကနေ code ပြင်တဲ့အဆင့် ဘယ်မှာရောက်သလဲ အရင်ဖြေပါ။ ဆက်ပြီး Figure 2-5၊ 2-6 နဲ့ 2-7 ထဲက ဆက်နွှယ်မှု သုံးမျိုးကို row တွေ ညွှန်းပြီး ရှင်းပါ။ Cloud ရွေးမယ့်အကြောင်း ပြောတဲ့အခါ provider က ဘာတာဝန်ယူသလဲနဲ့ နှစ်အလိုက် စရိတ်တွက်ချက်မှုကို ဆက်စပ်ပေးပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 94–95 · Quick Review and Questions to Consider
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1
+  - id: reading-2-2
+    chapter: PDF 94–95 · Quick Review and Questions to Consider · ဆက်ဖတ်ရန်
+    narration: ဒီလို ဖြေပြီးရင် အဘိဓာန်လို ဝေါဟာရ သိတာကနေ စနစ်ရွေးချယ်ရာမှာ အသုံးချနိုင်တဲ့ အဆင့်ဆီ ရောက်လာမယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 94–95 · Quick Review and Questions to Consider
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1
+checks:
+  - type: timing.p95Ms
+    max: 300

@@ -1,0 +1,128 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-003-erp-roles-and-need
+  title: Modern ERP 003 · ERP ကို ဘယ်သူတွေ သုံးလဲ၊ ဘယ်အချိန် လိုလာလဲ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 30–33.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 30
+      - 33
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82003
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 30 · Who needs knowledge of ERP?
+    narration: Shipping ဝန်ထမ်းက logistics အချက်အလက်ကို ကြည့်တယ်။ Purchasing က supplier data ကို ထိန်းတယ်။ စာရင်းဌာနက လကုန်စာရင်းပိတ်ပြီး HR က ဝန်ထမ်းမှတ်တမ်းကို ထိန်းပေးတယ်။ နေ့တိုင်း ကိုင်ရတဲ့ အလုပ်မရှိသူတောင် အလုပ်ချိန်တင်တာ၊ ခွင့်တောင်းတာနဲ့ သင်တန်းစာရင်းသွင်းတာကို self-service ကနေ လုပ်နိုင်တယ်။ ERP ကို ဘယ်သူတွေ သုံးသလဲ ပြန်ဖြေရင် ဘယ် module သုံးသလဲနဲ့ ဘာရလဒ်အတွက် သုံးသလဲ နှစ်ချက်လုံး ပြောကြည့်ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 30 · Who needs knowledge of ERP?
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+  - id: reading-2-1
+    chapter: PDF 30–31 · Audit and integration partners
+    narration: Financial statement auditor က trial balance၊ general ledger နဲ့ customer account balance တွေကို ရယူပြီး စာရင်းနဲ့ တိုက်စစ်တယ်။ Internal auditor ကတော့ project အစကတည်းက ပါဝင်ပြီး internal control နဲ့ compliance လိုအပ်ချက်တွေ ထည့်စဉ်းစားပေးနိုင်တယ်။ IT auditor ကြည့်တဲ့ three-way match မှာ purchase order၊ goods receipt နဲ့ supplier invoice တို့ တစ်ခုနဲ့တစ်ခု ကိုက်ရမယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 30–31 · Audit and integration partners
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+  - id: reading-2-2
+    chapter: PDF 30–31 · Audit and integration partners · ဆက်ဖတ်ရန်
+    narration: Integration partner ရဲ့ အလုပ်က business case နဲ့ package ရွေးခြင်းကနေ testing နဲ့ training အထိ ရောက်တယ်။ ရွေးထားတဲ့ package ကို ကျွမ်းကျင်ရုံနဲ့ လုပ်ငန်းရဲ့ process ဘယ်လို လည်နေသလဲ ဆုံးဖြတ်လို့ မရတာကို ဒီနေရာမှာ မှတ်ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 30–31 · Audit and integration partners
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1
+  - id: reading-3-1
+    chapter: PDF 32 · Business pain points
+    narration: Inventory ဘယ်လောက်ထားရမလဲ၊ ထုတ်ကုန်တစ်ခု စရိတ်ဘယ်လောက်ကျသလဲ၊ ကတိပေးထားတဲ့ delivery date ကို ဘာကြောင့် မမီသလဲဆိုတဲ့ မေးခွန်းတွေက business case ရဲ့ အစဖြစ်နိုင်တယ်။ လုပ်ငန်းပုံစံ ပြောင်းတာ၊ နိုင်ငံခြားဈေးကွက် ဝင်တာနဲ့ merger ကြောင့် user နဲ့ transaction ပိုများလာတာကိုလည်း လက်ရှိစနစ်က ကိုင်တွယ်နိုင်မနိုင် ကြည့်ရမယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 32 · Business pain points
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1
+  - id: reading-3-2
+    chapter: PDF 32 · Business pain points · ဆက်ဖတ်ရန်
+    narration: အရင် software မလုပ်နိုင်တဲ့ လုပ်ဆောင်ချက်အသစ်နဲ့ ဝယ်ယူထည့်ထားတဲ့ စနစ်အများကြီးကို ပြုပြင်ထိန်းသိမ်းရတဲ့ အလုပ်ကို သီးခြား ခွဲကြည့်ပါ။ အချက်တစ်ချက် ရှိတာနဲ့ ERP ဝယ်ရမယ်လို့ မဆုံးဖြတ်သေးဘဲ မဖြေနိုင်သေးတဲ့ လုပ်ငန်းမေးခွန်းက ဘာလဲ အရင်စာရင်းချရမယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 32 · Business pain points
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0.67
+  - id: reading-4-1
+    chapter: PDF 33 · Compliance and system maintenance
+    narration: System တစ်ခုစီအတွက် patch တင်တာ၊ upgrade လုပ်တာနဲ့ ကိုယ်ပိုင်ပြင်ထားတဲ့ အပိုင်းတွေ ဆက်အလုပ်လုပ်မလုပ် စစ်တာက IT အချိန်ကို ယူတယ်။ စာအုပ်က နောက်ထပ် pain point အဖြစ် compliance ကို ဖော်ပြထားတယ်။ IFRS၊ စာအုပ်ရေးချိန်က NAFTA နဲ့ SOX တို့ကို ဥပမာပေးထားတဲ့ ပုံစံကို ကြည့်ပါ။ သုံးမျိုးစလုံးကို accounting standard တစ်မျိုးတည်းလို့ မဖတ်ပါနဲ့။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 33 · Compliance and system maintenance
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1
+  - id: reading-4-2
+    chapter: PDF 33 · Compliance and system maintenance · ဆက်ဖတ်ရန်
+    narration: စာရင်းဖော်ပြမှု၊ ကုန်သွယ်ရေးနဲ့ internal control မှတ်တမ်းတို့အတွက် လိုအပ်ချက် အမျိုးမျိုး ရှိလာနိုင်တာကို ထောက်ပြထားတာပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 33 · Compliance and system maintenance
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.45
+        y: 0.67
+checks:
+  - type: timing.p95Ms
+    max: 300

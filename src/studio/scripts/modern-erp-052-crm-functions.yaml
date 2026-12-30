@@ -1,0 +1,159 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-052-crm-functions
+  title: Modern ERP 052 · Marketing၊ Sales နဲ့ Service ကို CRM မှာ အတူလုပ်မယ်
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 325–330.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 325
+      - 330
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82052
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 325 · Marketing functionality
+    narration: CRM ရဲ့ marketing အပိုင်းမှာ လိုချင်စိတ် ဖြစ်လာဖို့၊ အမှတ်တံဆိပ်သိလာဖို့နဲ့ ဆက်ဆံရေး ကြာရှည်ဖို့ အလုပ်လုပ်တယ်။ Audience ကို အုပ်စုခွဲပြီး သင့်လျော်တဲ့မက်ဆေ့ချ်ကို web၊ email၊ social media နဲ့ ဝန်ဆောင်မှုနေရာတွေက ပို့တယ်။ Campaign တစ်ခု စီစဉ်တာကနေ ဖွင့်၊ စောင့်ကြည့်၊ ရလဒ်ကောင်းအောင် ပြင်တာအထိ CRM က ဆက်ပေးတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 325 · Marketing functionality
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.45
+        y: 0
+  - id: reading-1-2
+    chapter: PDF 325 · Marketing functionality · ဆက်ဖတ်ရန်
+    narration: ရလာတဲ့ lead တွေကို qualify လုပ်ပြီး ဘယ် campaign၊ ဘယ် message နဲ့ ဘယ် channel က အရောင်းအဖြစ် အများဆုံး ပြောင်းသွားလဲ ပြန်ကြည့်နိုင်တယ်။ ဒီတော့ campaign လုပ်ခဲ့တယ်ဆိုတဲ့ အရေအတွက်နဲ့ တကယ်ရတဲ့ ရလဒ်ကို ခွဲသိရတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 325 · Marketing functionality
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.45
+        y: 0
+  - id: reading-2-1
+    chapter: PDF 325–326 · Sales functionality
+    narration: အရောင်းအပိုင်းမှာ လက်ရှိ customer ရဲ့ လိုအပ်ချက်ကို အခြေခံပြီး တွဲသုံးတဲ့ပစ္စည်း ကမ်းလှမ်းတာနဲ့ ပိုသင့်တဲ့ အဆင့်မြင့်ပစ္စည်း ကမ်းလှမ်းတာကို ပံ့ပိုးတယ်။ ဝင်ငွေနဲ့ ပစ္စည်းအရေအတွက် ခန့်မှန်းတာ၊ ရောင်းချခွင့်တွေကို ကျွမ်းကျင်မှု သို့မဟုတ် ဒေသအလိုက် အရောင်းဝန်ထမ်းတွေထံ ပေးတာလည်း ပါတယ်။ ပေးပြီးရင် ဝန်ထမ်း ဆောင်ရွက်ချက်၊ နှစ်ရှည်သဘောတူညီချက်နဲ့ incentive သို့မဟုတ် commission အချက်အလက်ကို ဆက်လိုက်နိုင်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 325–326 · Sales functionality
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.45
+        y: 0.85
+  - id: reading-2-2
+    chapter: PDF 325–326 · Sales functionality · ဆက်ဖတ်ရန်
+    narration: စနစ်ကြောင့် အရင်ရထားတဲ့ opportunity ကို လွတ်မသွားခင် ဘယ်အဆင့် ရောက်နေပြီလဲ သိနိုင်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 325–326 · Sales functionality
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.45
+        y: 0.85
+  - id: reading-3-1
+    chapter: PDF 327 · Sales pipeline · Weighted revenue
+    narration: Sales pipeline က လာမယ့်လတွေမှာ ရနိုင်တဲ့ဝင်ငွေကို ခန့်မှန်းတာပါ။ စာအုပ်ထဲက ဒေါ်လာ ၁၀,၀၀၀ အရောင်းအခွင့်အလမ်းကို ကြည့်ပါ။ အောင်မြင်နိုင်ခြေ ၂၅ ရာခိုင်နှုန်းထားရင် pipeline အတွင်း စာရင်းဝင် ပမာဏ ဒေါ်လာ ၂,၅၀၀ ဖြစ်တယ်။ ဝယ်သူနဲ့ သဘောတူဖို့ နီးလာရင် ဖြစ်နိုင်ခြေတန်ဖိုး ပြန်မြင့်နိုင်တယ်။ အခုပဲ ငွေဝင်နေတယ်လို့ မမှတ်ဘဲ အရောင်းအဆင့်အလိုက် ခန့်မှန်းတန်ဖိုး ရွေ့နေပုံလို့ ဖတ်ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 327 · Sales pipeline · Weighted revenue
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0
+  - id: reading-4-1
+    chapter: PDF 327–328 · Service and field support
+    narration: Support case တစ်ခု ဝင်လာရင် သက်ဆိုင်သူဆီ ခွဲဝေ၊ တန်းစီ၊ မပြီးသေးရင် တာဝန်ပိုရှိသူဆီ တင်လို့ရတယ်။ စနစ်က ထပ်ဖြစ်တဲ့ပြဿနာ၊ လုပ်ဆောင်ချိန်နဲ့ customer အရေးပါမှုအလိုက် စီမံနိုင်ဖို့ ရောင်းချမှုနဲ့ support ဒေတာကို ချိတ်ပေးတယ်။ Field service ဘက်မှာ ရောင်းခဲ့တဲ့ပစ္စည်းကို တပ်ဆင်တာ၊ ပျက်ရင်ပြင်တာ၊ ကြိုတင်ထိန်းသိမ်းတာနဲ့ မီတာဖတ်တာ ပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 327–328 · Service and field support
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0.78
+  - id: reading-4-2
+    chapter: PDF 327–328 · Service and field support · ဆက်ဖတ်ရန်
+    narration: ဘယ် technician သွားမလဲဆိုတာ ကျွမ်းကျင်မှု၊ အချိန်၊ ပစ္စည်းကိရိယာနဲ့ ရောက်ရမယ့်အချိန်ပြတင်းကို ထည့်စဉ်းစားတယ်။ အသုံးဝင်တဲ့ အလုပ်ချိန် ပိုလာပြီး overtime နဲ့ လိုမယ့် spare parts ကို ထိန်းနိုင်ဖို့ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 327–328 · Service and field support
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.45
+        y: 0.78
+  - id: reading-5-1
+    chapter: PDF 329–330 · Interaction channels
+    narration: Call center မှာ ဖုန်းဝင်လာရင် customer case၊ အဆက်အသွယ်၊ ဝယ်ထားတာ၊ ဘေလ်၊ ရနိုင်တဲ့ service နဲ့ ဖြေရှင်းနည်းကို တစ်နေရာတည်း မြင်ရတယ်။ Mobile မှာ customer ကို ကမ်းလှမ်းချက်နဲ့ နေရာလမ်းညွှန်ပေးနိုင်သလို အပြင်ထွက် service team က ticket ကိုလည်း ချက်ချင်း ပြင်နိုင်တယ်။ E-commerce မှာ စာအုပ်ပြထားတဲ့ login ဝင်ဆိုင်နဲ့ အသုံးပြုသူအလိုက် marketing ပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 329–330 · Interaction channels
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-5-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1
+  - id: reading-5-2
+    chapter: PDF 329–330 · Interaction channels · ဆက်ဖတ်ရန်
+    narration: Social media က အချိန်နဲ့တစ်ပြေးညီ တုံ့ပြန်ဖို့နဲ့ customer အကြောင်းအချက်အလက် ရဖို့ နောက်ထပ် channel ပါ။ B2B မှာ လက်တွဲရောင်းသူတွေနဲ့ ချိတ်တဲ့လုပ်ငန်းကို partner channel management လို့ တွေ့မယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 329–330 · Interaction channels
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-5-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1
+checks:
+  - type: timing.p95Ms
+    max: 300

@@ -1,0 +1,145 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-046-activity-costing
+  title: Modern ERP 046 · Overhead ကို လှုပ်ရှားမှုအလိုက် ဘယ်လို ခွဲတွက်မလဲ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 288–292.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 288
+      - 292
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82046
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 288–289 · Overhead costing and cost object
+    narration: သီးခြားကုန်ကျစရိတ် သိချင်တဲ့ ထုတ်ကုန်၊ ဝန်ဆောင်မှု၊ project ဒါမှမဟုတ် work center ကို cost object လို့ခေါ်တယ်။ Overhead က အဲဒီတစ်ခုတည်းနဲ့ တိုက်ရိုက် မချိတ်နိုင်တော့ ဘယ်လောက် သုံးယူလဲအလိုက် ခွဲပေးရတယ်။ စာအုပ်ရဲ့ စက်နာရီဥပမာမှာ တစ်လ ဒေါ်လာ ၁၀၅,၀၀၀ ကုန်ပြီး နာရီ ၁,၅၀၀ လည်တယ်။ တစ်နာရီ ဒေါ်လာ ၇၀ ဖြစ်လို့ ၁၅ နာရီ သုံးတဲ့ job ကို ဒေါ်လာ ၁,၀၅၀ ခွဲတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 288–289 · Overhead costing and cost object
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+  - id: reading-1-2
+    chapter: PDF 288–289 · Overhead costing and cost object · ဆက်ဖတ်ရန်
+    narration: နာရီအစား setup ကြိမ်နှုန်း ဒါမှမဟုတ် စစ်ဆေးမှုကြိမ်နှုန်းက ကုန်ကျစရိတ်ကို ပိုရှင်းပြနိုင်တဲ့အခါ စက်နာရီတစ်မျိုးတည်း သုံးရင် တိကျမှု လျော့မယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 288–289 · Overhead costing and cost object
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1
+  - id: reading-2-1
+    chapter: PDF 289–290 · Activity-based costing · Inspection example
+    narration: Activity-based costing မှာ ပထမဆုံး စရိတ်ဖြစ်စေတဲ့ activity ကို ဖော်ထုတ်တယ်။ ပြီးတော့ activity တစ်ခုစီ ဘယ်လောက်လုပ်ခဲ့သလဲ ဖော်ပြနိုင်မယ့် driver ကို ရွေးတယ်။ စစ်ဆေးမှုအတွက် စက်လည်ချိန်ထက် စစ်ဆေးခဲ့တဲ့ အရေအတွက်က သက်ဆိုင်တယ်။ စစ်ဆေးမှု ၂၂၇ ကြိမ်အတွက် ဒေါ်လာ ၈၀၀၀ ကုန်တယ်။ စစ်ဆေးမှု ၅ ကြိမ်ယူတဲ့ အလုပ်အတွက် စရိတ်က ၂၂၇ ပုံ ၅ ပုံ၊ ဒေါ်လာ ၁၇၆ ဝန်းကျင်ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 289–290 · Activity-based costing · Inspection example
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.45
+        y: 0.85
+  - id: reading-2-2
+    chapter: PDF 289–290 · Activity-based costing · Inspection example · ဆက်ဖတ်ရန်
+    narration: ပစ္စည်းက activity ကို သုံးတယ်၊ activity က အရင်းအမြစ်ကို စားတယ်ဆိုတဲ့ အစဉ်က ဒီနည်းရဲ့ အခြေခံပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 289–290 · Activity-based costing · Inspection example
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0.85
+  - id: reading-3-1
+    chapter: PDF 291 · ABC decisions
+    narration: စရိတ်မြင့်တာကို တွေ့ရင် ဈေးတိုးရမလား၊ အကျိုးမဖြစ်တဲ့အဆင့် လျှော့ရမလား စဉ်းစားနိုင်ဖို့ ABC က အကြောင်းရင်းကို ခွဲပေးတယ်။ အာမခံတောင်းဆိုမှုကို ကိုင်တွယ်တာ၊ အင်ဂျင်နီယာဒီဇိုင်းကို ကူတာနဲ့ customer service တို့လို ဝန်ဆောင်မှုမှာလည်း ဒီနည်းသုံးလို့ရတယ်။ အလုပ်တစ်ခုက အချိန်နဲ့စရိတ် ထိုက်တန်သလား၊ ဘယ်ဌာနက ပိုထိရောက်သလဲ၊ ဘယ်ကိရိယာက ကူညီသလဲဆိုတဲ့ မေးခွန်းတွေအတွက် အသုံးဝင်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 291 · ABC decisions
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.45
+        y: 0
+  - id: reading-3-2
+    chapter: PDF 291 · ABC decisions · ဆက်ဖတ်ရန်
+    narration: ပိုအသေးစိတ်ရလဒ်ရဖို့ activity နဲ့ resource ကို ဖော်ထုတ်ပြီး ထိန်းရတဲ့ အချိန်လည်း ကုန်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 291 · ABC decisions
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.45
+        y: 0
+  - id: reading-4-1
+    chapter: PDF 291–292 · Profitability analysis
+    narration: Profitability analysis မှာ ကုမ္ပဏီတစ်ခုလုံး အမြတ်ရမရဆိုတဲ့ အဆင့်ကနေ ဘယ်ရောင်းချရေးလမ်းကြောင်း၊ ဘယ်ကုန်ပစ္စည်းနဲ့ ဘယ်ဖောက်သည်အုပ်စုက အမြတ်ထုတ်ပေးလဲ ခွဲကြည့်တယ်။ Profitability segment တစ်ခုက တိုင်းဒေသ၊ ဖောက်သည် ဒါမှမဟုတ် ထုတ်ကုန် ဖြစ်နိုင်သလို အဲဒီအုပ်စုတွေ ဆုံတဲ့အပိုင်းလည်း ဖြစ်နိုင်တယ်။ Unit price၊ ရောင်းရတဲ့အရေအတွက်၊ စရိတ်နဲ့ margin တို့ကို အတူကြည့်ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 291–292 · Profitability analysis
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.45
+        y: 0.9
+  - id: reading-4-2
+    chapter: PDF 291–292 · Profitability analysis · ဆက်ဖတ်ရန်
+    narration: စာအုပ်ထဲမှာ လက်ကားနဲ့ လက်လီ margin ယှဉ်တာ၊ အနောက်တောင်ပိုင်းက အမြတ်အများဆုံး customer ကို ရှာတာနဲ့ အမြတ်ပိုကောင်းအောင် product mix ပြောင်းတာကို မေးထားတယ်။ ရောင်းရငွေများတာနဲ့ အမြတ်များတာ မတူနိုင်လို့ ဒီအပိုင်းခွဲမှု လိုပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 291–292 · Profitability analysis
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.45
+        y: 0.9
+checks:
+  - type: timing.p95Ms
+    max: 300

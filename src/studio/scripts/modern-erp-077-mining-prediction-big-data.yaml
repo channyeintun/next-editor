@@ -1,0 +1,115 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-077-mining-prediction-big-data
+  title: Modern ERP 077 · Data ထဲက ပုံစံတွေ ရှာပြီး ရလဒ်ကို ခန့်မှန်းမယ်
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 493–495.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 493
+      - 495
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82077
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 493 · Data mining
+    narration: Data mining မှာ record များများထဲက မမြင်ရသေးတဲ့ တွဲဖက်ပုံနဲ့ အလားအလာကို ကိန်းဂဏန်းနည်းနဲ့ ရှာပါတယ်။ မေးခွန်းတစ်ခု အရင်သတ်မှတ်ပြီး ရှာနိုင်သလို ရှိနေတဲ့ data ထဲမှာ ထင်ရှားလာတဲ့ pattern ကိုလည်း လိုက်ကြည့်နိုင်ပါတယ်။ စာအုပ်ထဲက CRM အသုံးမှာ customer တွေ ဘယ်လို ဝယ်တတ်လဲ လေ့လာပြီး marketing ကို ပိုတိတိကျကျ ဦးတည်ပေးတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 493 · Data mining
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+  - id: reading-1-2
+    chapter: PDF 493 · Data mining · ဆက်ဖတ်ရန်
+    narration: ဘဏ္ဍာရေးလုပ်ငန်းဘက်မှာတော့ ပုံမှန်အပြုအမူနဲ့ ကွာနေတဲ့ record ကို ဆက်စစ်ဖို့ ဖော်ထုတ်နိုင်ပါတယ်။ ဆက်စပ်မှုတွေ့တာက နောက်ဘာကို စုံစမ်းရမလဲ ပြပေးတဲ့ အချက်အလက်ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 493 · Data mining
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.45
+        y: 0.67
+  - id: reading-2-1
+    chapter: PDF 493–494 · Predictors, models and validation
+    narration: Predictive model က အရင်က ဖြစ်ခဲ့တာတွေကို လေ့လာပြီး နောက်မှ ဖြစ်နိုင်ခြေကို ခန့်မှန်းပေးတယ်။ စာအုပ်ရဲ့ CRM ဥပမာမှာ အရင်က customer ဝယ်ခဲ့တဲ့ အပြုအမူကနေ နောက်ဘာ ဝယ်နိုင်လဲ စဉ်းစားပါတယ်။ ခန့်မှန်းရာမှာ အသုံးပြုတဲ့ တိုင်းတာနိုင်သော variable ကို predictor လို့ ခေါ်ပြီး အချက်အလက် အများကြီးကို model တစ်ခုထဲ ပေါင်းသုံးပါတယ်။ Model ဆောက်ပြီးရင် ရလာတဲ့ prediction နဲ့ နောက်တကယ်ဖြစ်တာ ယှဉ်ကြည့်ရတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 493–494 · Predictors, models and validation
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+  - id: reading-2-2
+    chapter: PDF 493–494 · Predictors, models and validation · ဆက်ဖတ်ရန်
+    narration: Data အသစ်နဲ့ အဖြေ မကိုက်ရင် model ကို ပြန်စစ်ပြီး ပြင်ရပါတယ်။ စာအုပ်မှာ လုပ်ငန်းသဘော မသိဘဲ အဖြေကို အဓိပ္ပာယ်ဖော်ရင် လွဲနိုင်ကြောင်း သတိပေးထားပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 493–494 · Predictors, models and validation
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1
+  - id: reading-3-1
+    chapter: PDF 495 · Figure 12-4 · Big data characteristics
+    narration: Big data ကို ပမာဏတစ်ခုတည်းနဲ့ မဆုံးဖြတ်ဘဲ Figure ဆယ့်နှစ် လေး ထဲက စိန်ခေါ်မှုတွေကို ခွဲကြည့်ပါ။ Volume က data ဘယ်လောက်များလဲ၊ velocity က ဘယ်လောက်မြန်မြန် ဝင်လာလဲ၊ variety က ပုံစံ ဘယ်နှမျိုး ရှိလဲ ဆိုတာပါ။ SAS က ထည့်ထားတဲ့ variability က အချိန်အလိုက် ဝင်နှုန်း တက်လိုက်ကျလိုက် ဖြစ်တာကို ညွှန်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 495 · Figure 12-4 · Big data characteristics
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1
+  - id: reading-3-2
+    chapter: PDF 495 · Figure 12-4 · Big data characteristics · ဆက်ဖတ်ရန်
+    narration: Complexity ကတော့ source အများကြီးကနေ ရောက်လာတာတွေကို တိုက်ဆိုင်၊ သန့်စင်၊ ပုံစံပြောင်းပြီး အတူသုံးလို့ရအောင် လုပ်ရတာပါ။ Data ပိုရလာတဲ့အခါ ဆန်းစစ်ချက်က အလုပ်ပိုထိရောက်စေမလား၊ ဆုံးဖြတ်ချက်အတွက် အသုံးဝင်မလားဆိုတာကို စာအုပ်က ပြန်မေးထားပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 495 · Figure 12-4 · Big data characteristics
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0.67
+checks:
+  - type: timing.p95Ms
+    max: 300

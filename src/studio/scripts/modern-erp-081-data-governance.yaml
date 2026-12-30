@@ -1,0 +1,141 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-081-data-governance
+  title: Modern ERP 081 · Analytics Data ကို ယုံကြည်လို့ရအောင် ဘယ်သူ တာဝန်ယူမလဲ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 509–514.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 509
+      - 514
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82081
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 509 · Governance roles and procedures
+    narration: Data governance ရဲ့ အလုပ်က အဖွဲ့အစည်းရဲ့ data ကို ဘယ်သူ သတ်မှတ်မလဲ၊ ဘယ်လုပ်ထုံးလုပ်နည်းနဲ့ ထိန်းမလဲ၊ အရည်အသွေးကို ဘယ်လို စစ်မလဲဆိုတာ စနစ်တကျ လုပ်ပေးတာပါ။ စာအုပ်က အကြီးတန်း အုပ်ချုပ်သူတွေရဲ့ လုပ်ပိုင်ခွင့် ရထားတဲ့ ဌာနစုံ committee ကို ဖော်ပြထားပါတယ်။ Committee က လိုက်နာရမယ့် data quality လုပ်ထုံးလုပ်နည်းတွေ သတ်မှတ်ပြီး တကယ် အကောင်အထည်ဖော်မယ့် အစီအစဉ် ရှိရပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 509 · Governance roles and procedures
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+  - id: reading-1-2
+    chapter: PDF 509 · Governance roles and procedures · ဆက်ဖတ်ရန်
+    narration: တစ်ကြိမ် data သန့်စင်လိုက်တာက ETL အလုပ်တစ်ခု ဖြစ်နိုင်တယ်။ ဘယ်သူက အမှားကို ဆက်ရှာပြီး ပြင်မလဲဆိုတာ သတ်မှတ်တာက governance အလုပ်ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 509 · Governance roles and procedures
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.45
+        y: 0.67
+  - id: reading-2-1
+    chapter: PDF 510–511 · Data life cycle and trade-offs
+    narration: Warehouse နဲ့ mart ထဲမှာ သမိုင်း data ထားရလို့ storage လိုအပ်ချက် တက်လာပါတယ်။ သိမ်းထားတဲ့ data ပိုများလာရင် တုံ့ပြန်ချိန်၊ hardware စရိတ်နဲ့ backup ပြန်တင်ရတဲ့အချိန်ကိုလည်း တွက်ရတယ်။ ထိန်းသိမ်းရမယ့် ကာလ သတ်မှတ်ထားတဲ့ data လည်း ရှိနိုင်ပါတယ်။ Committee က data စပေါ်လာတာ၊ ပထမဆုံး သိမ်းတာ၊ archive လုပ်တာနဲ့ မလိုတော့ချိန် ဖျက်တာအထိ တစ်လျှောက်လုံး ဘယ်လို စီမံမလဲ သတ်မှတ်ပေးပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 510–511 · Data life cycle and trade-offs
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1
+  - id: reading-2-2
+    chapter: PDF 510–511 · Data life cycle and trade-offs · ဆက်ဖတ်ရန်
+    narration: အချက်အလက် ပြည့်စုံ၊ မှန်ကန်၊ အချိန်မီ သုံးလို့ရမှ report၊ model နဲ့ scorecard တို့က ဆုံးဖြတ်ချက်ကို အထောက်အကူပေးနိုင်ပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 510–511 · Data life cycle and trade-offs
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1
+  - id: reading-3-1
+    chapter: PDF 512–513 · Review · From data to analysis
+    narration: Quick Review မှာ warehouse နဲ့ mart ဘယ်ဟာက အဖွဲ့အစည်းအနှံ့ ပိုကျယ်ပြန့်သလဲဆိုတာ အရင် ခွဲပါ။ Warehouse က ဌာနပေါင်းစုံက data စုထားပြီး mart က သတ်မှတ်ထားတဲ့ အသုံးပြုသူအဖွဲ့ကို ဦးတည်ပါတယ်။ Raw data က analytics ရဲ့ အခြေခံဖြစ်ပြီး data visualization က တန်ဖိုးတွေကို မြန်မြန်ဖတ်ပြီး ဆက်စပ်ပုံ မြင်အောင် ကူညီပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 512–513 · Review · From data to analysis
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1
+  - id: reading-3-2
+    chapter: PDF 512–513 · Review · From data to analysis · ဆက်ဖတ်ရန်
+    narration: မတွေ့ရသေးတဲ့ pattern တွေကို ရှာတာက data mining၊ မဖြစ်သေးတဲ့ရလဒ်ကို ဖြစ်နိုင်ခြေနဲ့ ခန့်မှန်းတာက predictive analytics ပါ။ လေ့လာခဲ့တဲ့ SAS dashboard နဲ့ CRM ခန့်မှန်းချက်တို့ထဲမှာ တစ်ခုစီက ဘယ်မေးခွန်းကို ဖြေပေးနိုင်လဲ ပြန်ပြောကြည့်ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 512–513 · Review · From data to analysis
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1
+  - id: reading-4-1
+    chapter: PDF 514 · Chapter 12 review
+    narration: Questions to Consider နဲ့ ပိတ်ကြည့်ရအောင်။ Figure ဆယ့်နှစ် ငါး က warehouse လက္ခဏာ လေးမျိုးကို ပြန်ယူပြီး ERP transaction database နဲ့ warehouse ကို ကွာစေတဲ့ အချက်တစ်ခု ရှင်းပါ။ Figure ဆယ့်နှစ် လေး နဲ့ ပမာဏ၊ ဝင်နှုန်း၊ အမျိုးအစား၊ ဝင်နှုန်း အတက်အကျနဲ့ ပေါင်းရခက်တဲ့ အချက်တွေကို ခွဲပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 514 · Chapter 12 review
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1
+  - id: reading-4-2
+    chapter: PDF 514 · Chapter 12 review · ဆက်ဖတ်ရန်
+    narration: ပြီးရင် Figure ဆယ့်နှစ် တစ်ဆယ် ရဲ့ CRM training days၊ order-to-cash cycle time၊ customer return rate နဲ့ ဝင်ငွေပြောင်းလဲမှုကို scorecard ရဲ့ သက်ဆိုင်ရာ အလွှာမှာ ပြန်ထားပါ။ အဲဒီထဲမှာ အရင်ဖြစ်ပြီးသား ဘဏ္ဍာရေးရလဒ်ကို ပြတဲ့ အတိုင်းအတာနဲ့ နောက်ရလဒ်ကို ကြိုကြည့်ဖို့ သုံးနိုင်တဲ့ အတိုင်းအတာတို့ကို ကိုယ့်စကားနဲ့ ခွဲရှင်းပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 514 · Chapter 12 review
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1.45
+        y: 0.67
+checks:
+  - type: timing.p95Ms
+    max: 300

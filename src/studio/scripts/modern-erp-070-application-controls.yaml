@@ -1,0 +1,144 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-070-application-controls
+  title: Modern ERP 070 · ဝင်လာတဲ့ Data ကနေ ထွက်လာတဲ့ Report အထိ စစ်ဆေးပုံ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 446–450.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 446
+      - 450
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82070
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 446–447 · Figure 11-1 · Input, processing and output
+    narration: Figure ဆယ့်တစ် တစ် မှာ input၊ processing နဲ့ output ဆိုပြီး control တွေကို ခွဲထားပါတယ်။ Input မှာ လက်ခံထားတဲ့ စာရင်းထဲက item ပဲ ရွေးလို့ရအောင်လုပ်တာ၊ စာရွက်နံပါတ် ပျောက်တာ စစ်တာနဲ့ ထပ်သွင်းတာ စစ်တာတို့ ရှိပါတယ်။ Processing မှာ စနစ်တစ်ခုကနေ တစ်ခုဆီ ရောက်လာတဲ့ data ကို interface control နဲ့ စစ်တယ်။ ပြောင်းလဲမှုနဲ့ override တွေကိုလည်း သက်ဆိုင်ရာ user နဲ့ တွဲမှတ်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 446–447 · Figure 11-1 · Input, processing and output
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.45
+        y: 0.7
+  - id: reading-1-2
+    chapter: PDF 446–447 · Figure 11-1 · Input, processing and output · ဆက်ဖတ်ရန်
+    narration: Output မှာ ထွက်လာတဲ့ error report ကို စစ်ပြီး ဖြေရှင်းတာ၊ လျှို့ဝှက် report ကို လိုအပ်တဲ့သူဆီပဲ ပို့တာ၊ မှန်ကန်တဲ့ transaction တွေ subsidiary ledger ကနေ general ledger ဆီ ရောက်လား စစ်တာတွေ ပါပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 446–447 · Figure 11-1 · Input, processing and output
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.45
+        y: 0.7
+  - id: reading-2-1
+    chapter: PDF 448 · Figure 11-2 · Segregation of duties
+    narration: စာအုပ်က purchase-to-pay ပုံမှာ Vendor ဆီ ငွေပေးတာကို Employee A က အတည်ပြုပြီး Employee B က ချက်ထုတ်ပေးတာ ပြထားပါတယ်။ Vendor invoice ကို စနစ်ထဲ သွင်းတာက တတိယလူ လုပ်ရမယ့် စာရင်းဘက် တာဝန်ပါ။ အတည်ပြုတာ၊ စာရင်းသွင်းပြီး စာရင်းညှိတာနဲ့ ပစ္စည်း ဒါမှမဟုတ် ငွေ ကိုင်တွယ်တာဆိုတဲ့ သုံးမျိုးကို ခွဲထားတာက segregation of duties ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 448 · Figure 11-2 · Segregation of duties
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0.67
+  - id: reading-2-2
+    chapter: PDF 448 · Figure 11-2 · Segregation of duties · ဆက်ဖတ်ရန်
+    narration: အဖွဲ့သေးလို့ အဲဒီတာဝန်တွေကို လူသီးသန့် မခွဲနိုင်တဲ့အခါ လွတ်နေတဲ့ အန္တရာယ်ကို တခြား control နဲ့ ဖြည့်ကာရပါတယ်။ ပုံထဲက Employee A နဲ့ Employee B တို့ ဘယ်အလုပ်ကို တာဝန်ယူထားလဲ အရင်ခွဲကြည့်ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 448 · Figure 11-2 · Segregation of duties
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0.67
+  - id: reading-3-1
+    chapter: PDF 449–450 · Role-based access and the accountant example
+    narration: Role-based access control မှာ user တစ်ယောက်ချင်းစီအတွက် အစကနေ permission စာရင်း ပြန်ဆောက်စရာမလိုဘဲ လုပ်ငန်းတာဝန်အလိုက် role တွေ သတ်မှတ်ပါတယ်။ စာအုပ်ထဲက accountant ဟာ ParentCompany A အောက်မှာ Company X အတွက် စာရင်းကိုင် role ရထားတယ်။ အဲဒီ role က ခွင့်ပြုထားတဲ့ company၊ accounting module နဲ့ transaction အတိုင်းအတာအတွင်း create၊ read၊ update၊ delete လုပ်ပိုင်ခွင့်တွေ ရှိနိုင်ပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 449–450 · Role-based access and the accountant example
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1
+  - id: reading-3-2
+    chapter: PDF 449–450 · Role-based access and the accountant example · ဆက်ဖတ်ရန်
+    narration: Accountant ဆိုတဲ့ အမည်တူရုံနဲ့ အခြား company ထဲက စာရင်းကို အလိုအလျောက် ဖတ်ခွင့်မရပါဘူး။ လုပ်ငန်းမှာ တာဝန်ခွဲထားတဲ့အတိုင်း system role တွေ ပြင်ဆင်ထားရင် segregation of duties ကို လိုက်နာစေပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 449–450 · Role-based access and the accountant example
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1
+  - id: reading-4-1
+    chapter: PDF 450 · Auditing an application control
+    narration: Auditor က module ဘာလုပ်လဲဆိုတာ process map၊ လုပ်ထုံးလုပ်နည်းနဲ့ တာဝန်ရှိသူတွေဆီကနေ အရင် နားလည်အောင်လုပ်ပါတယ်။ ပြီးမှ ဘာလွဲနိုင်လဲ၊ အဲဒီအန္တရာယ်ကို ဘယ် control က ထိန်းထားလဲ မေးပါတယ်။ စာအုပ်ရဲ့ Purchasing ဥပမာမှာ quantity နဲ့ price ကို three-way match က တကယ်စစ်သလားဆိုတာ configuration ထဲ ဝင်ကြည့်နိုင်ပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 450 · Auditing an application control
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1
+  - id: reading-4-2
+    chapter: PDF 450 · Auditing an application control · ဆက်ဖတ်ရန်
+    narration: Vendor နဲ့ invoice ထပ်တာကို စစ်ပေးသလား၊ လစာ data သုံးခွင့်ရသူစာရင်းမှာ တကယ်လိုအပ်တဲ့သူတွေပဲ ပါသလား၊ transaction ကို ရေးသွင်းခဲ့သူဆီ ပြန်လိုက်လို့ရလား ဆိုတာလည်း စစ်နိုင်ပါတယ်။ Control ရှိကြောင်း ပြောထားတာနဲ့ အလုပ်လုပ်ကြောင်း အထောက်အထားရတာက အဆင့်မတူပါဘူး။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 450 · Auditing an application control
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.45
+        y: 0.67
+checks:
+  - type: timing.p95Ms
+    max: 300

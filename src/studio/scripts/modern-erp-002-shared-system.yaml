@@ -1,0 +1,142 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-002-shared-system
+  title: Modern ERP 002 · ဌာနအလိုက် သီးသန့်စနစ်တွေကနေ ERP ဆီ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 25–29.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 25
+      - 29
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82002
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 25 · Introduction
+    narration: စာရင်းဌာနနဲ့ အရောင်းဌာနမှာ ကိုယ့်အလုပ်အတွက် ကိုယ်ပိုင်စနစ် ရှိခဲ့ရင် နှစ်ဌာနလုံး သုံးတဲ့ အချက်အလက်ကို နှစ်နေရာမှာ ထည့်ထားရတတ်တယ်။ တစ်ဖက်က ပြင်လိုက်တဲ့ အချက်ကို နောက်တစ်ဖက် မရသေးရင် တူညီတဲ့ အလုပ်အတွက် ဆုံးဖြတ်ချက် မတူသွားနိုင်တယ်။ ဒီအခန်းက ၁၉၈၀ ပြည့်နှစ်တွေမှာ personal computer ဝင်လာပြီး ဌာနအလိုက် ကွဲနေတဲ့ စနစ်တွေ ဘာကြောင့် ပေါ်ခဲ့လဲဆိုတာကနေ စထားတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 25 · Introduction
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+  - id: reading-1-2
+    chapter: PDF 25 · Introduction · ဆက်ဖတ်ရန်
+    narration: ၁၉၉၀ ပြည့်နှစ် နှောင်းပိုင်းက ERP အသုံးချမှုမှာ အလုပ်တွေကို အလိုအလျောက်လုပ်ဖို့၊ စံတူလုပ်ဖို့နဲ့ ဆက်စပ်လုပ်ဖို့ စုပေါင်းကြိုးစားခဲ့ကြတယ်။ အဲဒီအတွက် ဌာနတွေက ယုံယူကိုးကားမယ့် data ကို database တစ်ခုထဲမှာ အတူတူ အသုံးပြုနိုင်ဖို့ အရေးကြီးတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 25 · Introduction
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.45
+        y: 0.67
+  - id: reading-2-1
+    chapter: PDF 26 · Figure 1-1 · ERP-supported business processes
+    narration: ERP က ဌာနတစ်ခုချင်းရဲ့ စာရင်းသွင်းရမယ့် အပိုင်းကိုသာ စီမံတာထက် ဝယ်ယူတာ၊ ထုတ်လုပ်တာ၊ ရောင်းတာနဲ့ စာရင်းကိုင်တာကို data နဲ့ ဆက်ပေးတယ်။ Cross-functional ဆိုတာ ဒီအလုပ်တွေကို ဌာနတစ်ခုထက်ပိုပြီး ပံ့ပိုးလို့ သုံးတဲ့ စကားလုံးပါ။ Process-centered ဆိုတာက အလုပ် ဘယ်ဌာနမှာ ရှိသလဲထက် အစကနေ ရလဒ်ထွက်တဲ့အထိ ဘယ်လို စီးသွားလဲကို မြင်နိုင်တဲ့ သဘောပါ။ Figure 1-1 မှာ order management နဲ့ procurement ကို ရှာပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 26 · Figure 1-1 · ERP-supported business processes
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1
+  - id: reading-2-2
+    chapter: PDF 26 · Figure 1-1 · ERP-supported business processes · ဆက်ဖတ်ရန်
+    narration: လုပ်ငန်းတစ်ခုက ပေးသွင်းသူနဲ့ ဝယ်သူတို့ဆီအထိ သတင်းအချက်အလက် ဆက်သွားရနိုင်တာကြောင့် process ရဲ့ နယ်နိမိတ်ကို ဌာနနာမည်နဲ့ ဖြတ်လို့မရပါဘူး။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 26 · Figure 1-1 · ERP-supported business processes
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.45
+        y: 0.67
+  - id: reading-3-1
+    chapter: PDF 27 · ERP modules · Distribution example
+    narration: Module တစ်ခုက accounting သို့မဟုတ် manufacturing လို အဓိက လုပ်ငန်းတစ်ပိုင်းကို တာဝန်ယူတဲ့ program အစုပါ။ စာအုပ်ထဲက distribution company မှာ စက်ရုံထုတ်လုပ်မှု မလုပ်ရသေးတော့ finance၊ purchasing၊ sales နဲ့ inventory ကိုပဲ ရွေးလိုင်စင်ယူနိုင်တယ်။ နောက်မှ manufacturing အလုပ် ထည့်လာတဲ့အခါ အဲဒီ module ကို ထပ်ယူနိုင်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 27 · ERP modules · Distribution example
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1
+  - id: reading-3-2
+    chapter: PDF 27 · ERP modules · Distribution example · ဆက်ဖတ်ရန်
+    narration: Vendor ဘက်ကလည်း ဒီလို ခွဲဖွဲ့နိုင်လို့ food safety နဲ့ quality management ထည့်ပြီး စားသောက်ကုန်လုပ်ငန်းအတွက် ထုတ်ကုန် ဖွဲ့နိုင်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 27 · ERP modules · Distribution example
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0.67
+  - id: reading-4-1
+    chapter: PDF 28–29 · Figure 1-2 · Core and extended ERP
+    narration: Figure 1-2 က ထုတ်လုပ်ရေးကုမ္ပဏီမှာ module တွေ ဘယ်လိုစုထားလဲ ပြတယ်။ Financial accounting အောက်မှာ general ledger၊ receivables နဲ့ payables ကို ရှာပါ။ HCM စာရင်းက နောက် PDF စာမျက်နှာမှာ ဆက်ပြီး personnel၊ payroll၊ အကျိုးခံစားခွင့်နဲ့ လေ့ကျင့်ရေး ပါတယ်။ Financials၊ HCM နဲ့ logistics ကို core ERP လို့ ဒီအခန်းမှာ စုခေါ်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 28–29 · Figure 1-2 · Core and extended ERP
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1
+  - id: reading-4-2
+    chapter: PDF 28–29 · Figure 1-2 · Core and extended ERP · ဆက်ဖတ်ရန်
+    narration: CRM၊ SCM၊ analytics နဲ့ product life cycle management လို အပြင်ဘက်အထိ ချိတ်ပေးတဲ့ module တွေကို extended ERP ထဲမှာ တွေ့ရမယ်။ Module ထပ်ထည့်တာက integration ပိုရနိုင်ပေမဲ့ လိုင်စင်ကြေး၊ လုပ်သားအချိန်နဲ့ တပ်ဆင်စရိတ်ကိုပါ ယှဉ်ရမယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 28–29 · Figure 1-2 · Core and extended ERP
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1
+checks:
+  - type: timing.p95Ms
+    max: 300

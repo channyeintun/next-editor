@@ -1,0 +1,114 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-020-stakeholders-review
+  title: Modern ERP 020 · Process ပြောင်းလဲမှုကို ဘယ်သူတွေနဲ့ ညှိရမလဲ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 128–134.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 128
+      - 134
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82020
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 128–129 · Customers, employees, IT and sponsors
+    narration: Customer က ဘာလိုချင်သလဲ အဖွဲ့ထဲကနေ ခန့်မှန်းရုံနဲ့ မလုံလောက်လို့ အပြောင်းအလဲလုပ်ရာမှာ သူတို့ဆီက အမြင် တိုက်ရိုက်ယူရတယ်။ ဝန်ထမ်းတွေမှာ အချိန်လွတ်သွားရင် အဲဒီအချိန်ကို ပိုတန်ဖိုးရှိတဲ့ အလုပ်ဆီ လွှဲပေးနိုင်ဖို့ စဉ်းစားရမယ်။ IT staff က go-live နောက်ပိုင်း system ကို တာဝန်ယူရမှာ ဖြစ်သလို ဘယ်နည်းပညာက process ကို အထောက်အကူ ပေးမလဲဆိုတာ အစကတည်းက ဆွေးနွေးနိုင်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 128–129 · Customers, employees, IT and sponsors
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+  - id: reading-1-2
+    chapter: PDF 128–129 · Customers, employees, IT and sponsors · ဆက်ဖတ်ရန်
+    narration: Executive sponsor က project ရဲ့ အရေးပါတာကို အဖွဲ့ထဲ ပြသပြီး သဘောထားပဋိပက္ခတွေ ရှင်းဖို့ ကူညီရတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 128–129 · Customers, employees, IT and sponsors
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1
+  - id: reading-2-1
+    chapter: PDF 130 · Partners, suppliers and other stakeholders
+    narration: ကိုယ့် process ပြောင်းလဲမှုက partner နဲ့ supplier ကိုပါ လုပ်နည်း ပြောင်းစေနိုင်တယ်။ ဘာပြောင်းမလဲ ကြိုပြောပြီး သူတို့အလုပ်မှာ ပိတ်မယ့်နေရာကို ဆွေးနွေးရတယ်။ Supplier ဆီ demand အချက်အလက် ပိုတိကျစွာ ပေးနိုင်ရင် ခန့်မှန်းတွက်ချက်မှု ပိုကောင်းလာနိုင်တယ်။ Investor၊ creditor နဲ့ regulator တို့အတွက်တော့ စာအုပ်က internal control၊ data privacy နဲ့ မှတ်တမ်းမှန်ကန်မှုကို ပြန်ချိတ်ထားတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 130 · Partners, suppliers and other stakeholders
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1
+  - id: reading-2-2
+    chapter: PDF 130 · Partners, suppliers and other stakeholders · ဆက်ဖတ်ရန်
+    narration: အပြောင်းအလဲက customer အကျိုးတစ်ခုတည်းထက် ပိုကျယ်တဲ့ သက်ရောက်မှု ရှိတာကို ဒီစာမျက်နှာပေါ်က စာရင်းနဲ့ ပြန်စစ်ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 130 · Partners, suppliers and other stakeholders
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0.67
+  - id: reading-3-1
+    chapter: PDF 131–134 · Summary, Quick Review and Questions to Consider
+    narration: Gradual change လို့ တွေ့ရင် BPI နဲ့ ဘယ်လိုကိုက်လဲ ပြောပါ။ Clean slate မှာ system ကို ဘယ်အချိန် ရွေးသလဲ၊ technology-enabled နည်းမှာ configuration ကို ဘယ်အချိန် စမ်းသလဲ Figure 3-3 နဲ့ ထောက်ပြပါ။ As-is ကို လက်ရှိအလုပ်ပုံအဖြစ်၊ to-be ကို ပြုပြင်ချင်တဲ့ အလုပ်ပုံအဖြစ် ခွဲပြီး self-service က တာဝန်ကို ဘယ်သူ့ဆီ လွှဲပေးလဲ ပြန်ဖြေပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 131–134 · Summary, Quick Review and Questions to Consider
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1
+  - id: reading-3-2
+    chapter: PDF 131–134 · Summary, Quick Review and Questions to Consider · ဆက်ဖတ်ရန်
+    narration: နောက်ဆုံး မေးခွန်းတွေအတွက် Figure 3-1 ထဲက process ပြဿနာတွေကို ယူပြီး Figure 3-5 ရဲ့ တိုင်းတာမှု၊ pilot နဲ့ ပြန်စစ်မှု အဆင့်တွေနဲ့ ဆက်စပ်ပြောကြည့်ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 131–134 · Summary, Quick Review and Questions to Consider
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 7
+        zoom: 1
+checks:
+  - type: timing.p95Ms
+    max: 300

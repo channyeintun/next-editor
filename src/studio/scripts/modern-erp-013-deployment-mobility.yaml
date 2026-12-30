@@ -1,0 +1,114 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-013-deployment-mobility
+  title: Modern ERP 013 · Cloud၊ ကိုယ်ပိုင် server နဲ့ Mobile ERP
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 87–91.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 87
+      - 91
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82013
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 87–88 · Cloud delivery, SaaS and SLAs
+    narration: Web-based ERP မှာ browser ကနေ data center မှာ ရှိတဲ့ application ကို သုံးတယ်။ Cloud delivery မှာ ERP vendor သို့မဟုတ် provider က system နဲ့ data ကို စီမံပြီး customer က လိုသလို ရယူသုံးတယ်။ SaaS ပုံစံနဲ့ သုံးရင် software၊ infrastructure နဲ့ maintenance အတွက် အချိန်ပိုင်းအလိုက် ပေးချေရတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 87–88 · Cloud delivery, SaaS and SLAs
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+  - id: reading-1-2
+    chapter: PDF 87–88 · Cloud delivery, SaaS and SLAs · ဆက်ဖတ်ရန်
+    narration: စာအုပ်က SLA ထဲမှာ ဝန်ဆောင်မှု ဘာပေးရမလဲ၊ uptime ကို ဘယ်သူ ဘယ်လိုတိုင်းမလဲ၊ မမီရင် ဘာဖြစ်မလဲ တိတိကျကျ ပါရမယ်လို့ ရှင်းထားတယ်။ ကိုယ်ပိုင် server မစီမံရတဲ့ အကျိုးကို သုံးသူအတွက် တကယ်ရမယ့် ဝန်ဆောင်မှုနဲ့ တွဲဖတ်ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 87–88 · Cloud delivery, SaaS and SLAs
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1
+  - id: reading-2-1
+    chapter: PDF 89 · Figure 2-11 · Cloud versus on-premise
+    narration: Figure 2-11 မှာ အချိန်တိုအတွင်း စတင်ချင်တာ၊ ငွေပေးချေမှု ခန့်မှန်းနိုင်ဖို့ လိုတာနဲ့ user တိုးလာတဲ့အခါ ချဲ့ရလွယ်တာကို cloud ဘက်မှာ ကြည့်ပါ။ ရှိပြီးသား infrastructure၊ အတွင်း IT အဖွဲ့၊ စိတ်ကြိုက်ပြင်ဆင်စရာ များတာနဲ့ data ကို ကိုယ်တိုင် ထိန်းချုပ်ချင်တာက on-premise ဘက်မှာ အလေးပေးရမယ့် အချက်တွေပါ။ နေရာများစွာမှာ သုံးမယ်ဆိုရင် မည်သည့်ပုံစံဖြစ်ဖြစ် ကွန်ရက်နဲ့ ပံ့ပိုးရေးကို စဉ်းစားရမယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 89 · Figure 2-11 · Cloud versus on-premise
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1
+  - id: reading-2-2
+    chapter: PDF 89 · Figure 2-11 · Cloud versus on-premise · ဆက်ဖတ်ရန်
+    narration: စာအုပ်က သုံးစရိတ်ကို နှစ်အတော်ကြာ ခန့်မှန်းပြီးမှ နှစ်မျိုး ယှဉ်ဖို့ အလေးပေးထားတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 89 · Figure 2-11 · Cloud versus on-premise
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0.67
+  - id: reading-3-1
+    chapter: PDF 90–91 · Mobile tasks and safeguards
+    narration: Time နဲ့ expense တင်တာ၊ sales contact ကြည့်တာ၊ order ထည့်တာတို့က ဖုန်းနဲ့ သွားရင်းလာရင်း လုပ်ဖို့ သင့်တော်တဲ့ နမူနာတွေပါ။ Mobile သုံးလိုက်ရင် ဝန်ထမ်း၊ vendor နဲ့ customer ထဲက ဘယ်သူ့အလုပ် မြန်လာမလဲ၊ ဘယ်လောက် data ထည့်ရမလဲ အရင်ကြည့်ပါ။ Customer self-service ကို ချဲ့တဲ့အခါ တခြား ERP process တွေနဲ့ ဆက်နေဖို့ လိုတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 90–91 · Mobile tasks and safeguards
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1
+  - id: reading-3-2
+    chapter: PDF 90–91 · Mobile tasks and safeguards · ဆက်ဖတ်ရန်
+    narration: ဖုန်းပျောက်သွားရင် data တွေ မျက်စိအောက်ရောက်နိုင်တာ၊ ပို့နေတဲ့ data အတွက် ကာကွယ်မှုလိုတာ၊ ဖုန်း software အပ်ဒိတ်ရှိဖို့ လိုတာတို့ကို စာအုပ်က အတူတူ ထောက်ပြထားတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 90–91 · Mobile tasks and safeguards
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1
+checks:
+  - type: timing.p95Ms
+    max: 300

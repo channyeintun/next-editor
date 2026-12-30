@@ -1,0 +1,144 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-042-implementation-operations-review
+  title: Modern ERP 042 · ERP စတင်အသုံးပြုမှုနဲ့ ရေရှည်လည်ပတ်မှုကို ပြန်စစ်မယ်
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 260–265.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 260
+      - 265
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82042
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 260–262 · Summary · The two later stages
+    narration: Implementation အစမှာ environments တည်ဆောက်ပြီး configuration၊ ထူးခြားတဲ့ လိုအပ်ချက်အတွက် customization၊ data migration နဲ့ စမ်းသပ်မှုတွေ ကိုက်ညီအောင် ဆက်ရပါတယ်။ User ဘက်မှာ လေ့ကျင့်ရေး၊ ဆက်သွယ်ရေးနဲ့ အလုပ်ပြောင်းတာကို ထောက်ပံ့ရမယ်။ Deployment နည်းရွေးတဲ့အခါ company အရွယ်၊ လူအားနဲ့ risk ခံနိုင်မှုကို ဆက်စပ်စဉ်းစားပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 260–262 · Summary · The two later stages
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.45
+        y: 0.82
+  - id: reading-1-2
+    chapter: PDF 260–262 · Summary · The two later stages · ဆက်ဖတ်ရန်
+    narration: Operation and maintenance ရောက်သွားရင် metrics ပြန်တိုင်းတာ၊ COE က စနစ်နဲ့ process ကို ဆက်တိုးတက်စေတာ၊ နောက်ပိုင်း update နဲ့ upgrade ကို စီမံတာတွေ ဆက်လုပ်ပါတယ်။ အဲဒီအလုပ်တွေက implementation ပြီးကတည်းက ရည်မှန်းခဲ့တဲ့ ရလဒ်ကို ရေရှည် ထိန်းပေးတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 260–262 · Summary · The two later stages
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0.82
+  - id: reading-2-1
+    chapter: PDF 262–264 · Keywords and Quick Review
+    narration: စာအုပ်ရဲ့ keywords နဲ့ Quick Review ကို ကြည့်ပြီး configuration နဲ့ vanilla implementation ကို ဆက်စပ်ရှင်းကြည့်ပါ။ နှစ်ခုစလုံးမှာ software ပေးထားတဲ့ option တွေသုံးပါတယ်။ Vanilla မှာ အဲဒီ option တွေပဲ သုံးပြီး custom code မထည့်ဘူး။ Data scrubbing နဲ့ harmonization ကတော့ အမှားရှင်းတာနဲ့ source အမျိုးမျိုးက data ကို ကုမ္ပဏီတစ်ခုလုံးအတွက် တစ်ပုံစံတည်း ဖြစ်အောင်ညှိတာဆိုပြီး အလုပ်ကွာပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 262–264 · Keywords and Quick Review
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1
+  - id: reading-2-2
+    chapter: PDF 262–264 · Keywords and Quick Review · ဆက်ဖတ်ရန်
+    narration: Transaction အစကနေ အဆုံးထိ customization နဲ့ interface အပါအဝင် စမ်းတဲ့ test ကို integration testing လို့ ခေါ်တယ်။ Company နဲ့ consultant အလုပ်မျှဝေတာက Figure 6-3 ထဲက balanced approach ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 262–264 · Keywords and Quick Review
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1
+  - id: reading-3-1
+    chapter: PDF 265 · Questions to Consider · Testing, rollout and RICEF
+    narration: အခန်းအဆုံး မေးခွန်းတွေထဲက testing အပိုင်းကို ပြန်ဖြေတဲ့အခါ data migration နဲ့ data mapping၊ unit နဲ့ integration၊ user acceptance၊ authorization နဲ့ load ကို တစ်ခုစီ ဘာစစ်သလဲ ပြောကြည့်ပါ။ Rollout သုံးမျိုးက ဘယ်လို အချိန်နဲ့ risk လဲလှယ်ထားသလဲ Figure 6-3 ထဲက consultant သုံးစွဲမှုနဲ့ သီးသန့် စဉ်းစားပါ။ ဒီပုံက လူအားဘက်ကို ပြတာဖြစ်ပြီး phased၊ big bang နဲ့ parallel က go-live ပုံစံကို ပြတာပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 265 · Questions to Consider · Testing, rollout and RICEF
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1
+  - id: reading-3-2
+    chapter: PDF 265 · Questions to Consider · Testing, rollout and RICEF · ဆက်ဖတ်ရန်
+    narration: RICEF ကို ပြန်ဖတ်ပြီး နေ့စဉ် report ထပ်ရေးတာ၊ စနစ်တွေကြား data လွှဲတာနဲ့ data အဟောင်း format ပြောင်းတင်တာကို သီးခြားဖော်ပြနိုင်အောင် လေ့ကျင့်ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 265 · Questions to Consider · Testing, rollout and RICEF
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1.45
+        y: 0.67
+  - id: reading-4-1
+    chapter: PDF 265 · Questions to Consider · People and success
+    narration: နောက်ဆုံးမေးခွန်းမှာ implementation အောင်မြင်စေမယ့် အချက်တွေကို စုစည်းရှင်းကြည့်ပါ။ စောစောက business case ကို Figure 6-1 ထဲက communication နဲ့ ချိတ်ပြီး လူတိုင်းက ဘာပြောင်းမလဲ သိအောင် ပြောဖို့ လိုပါတယ်။ အဲဒီနောက် training ကို ကိုယ့် workflow နဲ့ အချိန်မီ သင်ရမယ်။ Figure 6-5 က failures ကို တစ်ခုချင်း ပြန်မြင်ပြီး risk ကို ကိုင်မယ့်တာဝန်ရှိသူ သတ်မှတ်ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 265 · Questions to Consider · People and success
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1.45
+        y: 0.85
+  - id: reading-4-2
+    chapter: PDF 265 · Questions to Consider · People and success · ဆက်ဖတ်ရန်
+    narration: Go-live အောင်ပြီးနောက် COE နဲ့ support ရှိမှ စနစ်တည်ငြိမ်မှု၊ user လက်ခံမှုနဲ့ ရလာဒ်ကောင်းလာမှုကို ဆက်စစ်နိုင်တယ်။ ဒီနည်းနဲ့ စနစ်တပ်ဆင်ပြီးပြီဆိုတဲ့ အချက်က လုပ်ငန်းရည်မှန်းချက် ပြည့်ပြီလားဆိုတဲ့ အကဲဖြတ်ချက်အထိ ဆက်သွားပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 265 · Questions to Consider · People and success
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1.45
+        y: 0.85
+checks:
+  - type: timing.p95Ms
+    max: 300

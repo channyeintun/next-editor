@@ -1,0 +1,156 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-043-finance-statements
+  title: Modern ERP 043 · ERP စာရင်းကနေ ဘဏ္ဍာရေးရှင်းတမ်း ဘယ်လိုထုတ်လဲ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 274–278.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 274
+      - 278
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82043
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 274 · Financial and management accounting
+    narration: ဒေတာတစ်စုတည်းကို အပြင်က ရင်းနှီးမြှုပ်နှံသူနဲ့ အတွင်းက မန်နေဂျာ သုံးပုံချင်း ဘာကွာသလဲ။ ဘဏ္ဍာရေးစာရင်းက အဖွဲ့အစည်းရဲ့ အခြေအနေနဲ့ ရလဒ်ကို စာရင်းကာလအလိုက် ပေါင်းထုတ်ပြီး ရှယ်ယာရှင်၊ အခွန်ဌာနနဲ့ ကြွေးရှင်တို့ကို ပြတယ်။ Management accounting မှာတော့ မန်နေဂျာက သုံးထားတဲ့ အရင်းအမြစ်ကို ပြန်စစ်နိုင်ဖို့၊ နောက်ကာလအတွက် စီမံနိုင်ဖို့ ဒေတာကို အပိုင်းခွဲကြည့်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 274 · Financial and management accounting
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+  - id: reading-1-2
+    chapter: PDF 274 · Financial and management accounting · ဆက်ဖတ်ရန်
+    narration: ဒီအခန်းမှာ အရောင်းနဲ့ ဝယ်ယူရေးက စာရင်းတွေ၊ ကုန်ကျစရိတ်တွက်တာ၊ ရေရှည်သုံးပစ္စည်းနဲ့ ခရီးစရိတ်တွေ ERP ထဲမှာ ဘယ်လိုဆုံလဲ လိုက်ကြည့်မယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 274 · Financial and management accounting
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.45
+        y: 0.67
+  - id: reading-2-1
+    chapter: PDF 275 · Figure 7-1 · Benefits of ERP Financial Management
+    narration: Figure 7-1 မှာ ကုမ္ပဏီတွေ၊ chart of accounts တွေနဲ့ ငွေကြေးအမျိုးမျိုးက စာရင်းကို စုပေါင်းတဲ့အခါ ဘာလို့ ရှင်းတမ်းစောစော ထွက်နိုင်လဲ တွေ့ရတယ်။ စာရင်းကူးထည့်တာကို ထပ်မလုပ်ရတာက အချိန်သက်သာစေသလို လုပ်ငန်းဌာနအလိုက် စွမ်းဆောင်ရည်နဲ့ လက်ရှိငွေအနေအထားကို တစ်နေရာတည်းက ကြည့်လို့ရတယ်။ ရရန်ငွေမှာ credit နဲ့ collection ကို စနစ်က ထိန်းပေးတဲ့အခါ အကြွေးကျန်နေတာကို ပိုမြန်မြန်သိတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 275 · Figure 7-1 · Benefits of ERP Financial Management
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1
+  - id: reading-2-2
+    chapter: PDF 275 · Figure 7-1 · Benefits of ERP Financial Management · ဆက်ဖတ်ရန်
+    narration: စာအုပ်က အမေရိကန်ဘက်မှာ GAAP၊ နိုင်ငံတကာအစီရင်ခံမှုဘက်မှာ IFRS ဆိုပြီး မူဘောင်နှစ်ခုကို ခွဲမိတ်ဆက်ထားတယ်။ ရှင်းတမ်းတင်တဲ့ ကာလနဲ့ စံနှုန်းက အဲဒီရှင်းတမ်းကို ဖတ်မယ့်သူရဲ့ လိုအပ်ချက်နဲ့ သက်ဆိုင်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 275 · Figure 7-1 · Benefits of ERP Financial Management
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.45
+        y: 0.67
+  - id: reading-3-1
+    chapter: PDF 276–277 · Four financial statements
+    narration: အရင်ဆုံး income statement ထဲမှာ ကာလတစ်ခုရဲ့ ဝင်ငွေနဲ့ ကုန်ကျစရိတ်ကို ယှဉ်ပြီး အသားတင်အမြတ် ဒါမှမဟုတ် အရှုံးကို ထုတ်တယ်။ ဒီရလဒ်က အမြတ်လက်ကျန် ပြောင်းလဲမှုကို ရှင်းတဲ့ နောက်ရှင်းတမ်းထဲ ရောက်တယ်။ ကာလအစ လက်ကျန်ကနေ အမြတ်တိုး၊ အရှုံးနဲ့ ခွဲဝေငွေ လျော့သွားပုံကို ကြည့်ပါ။ Balance sheet က ကာလအဆုံး တစ်ချိန်မှာ ပိုင်ဆိုင်မှု၊ ပေးရန်တာဝန်နဲ့ ပိုင်ရှင်ရင်းနှီးငွေကို ပြတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 276–277 · Four financial statements
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1
+  - id: reading-3-2
+    chapter: PDF 276–277 · Four financial statements · ဆက်ဖတ်ရန်
+    narration: Cash flow statement ကတော့ ကာလအတွင်း ငွေသား အဝင်အထွက်ကို ပြတယ်။ ဒီတော့ အမြတ်က ဘယ်လောက်လဲနဲ့ ငွေသား ဘယ်လောက် ဝင်ထွက်ခဲ့သလဲက မေးခွန်းနှစ်ခုပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 276–277 · Four financial statements
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1
+  - id: reading-4-1
+    chapter: PDF 277 · Chart of accounts
+    narration: Chart of accounts ကို စာရင်းအမည်တွေနဲ့ အမျိုးအစား သတ်မှတ်ထားတဲ့ master data လို့ မှတ်ပါ။ Transaction မသွင်းမီ account number၊ အမည်နဲ့ ရှင်းတမ်းအမျိုးအစားကို သတ်မှတ်ပေးထားရတယ်။ အဖွဲ့ဝင်ကုမ္ပဏီတွေ တူညီတဲ့ စာရင်းခွဲပုံ သုံးရင် အပြန်အလှန် နားလည်ရလွယ်တယ်။ စုပေါင်းအစီရင်ခံဖို့ သီးခြား chart လိုနိုင်သလို နိုင်ငံသတ်မှတ်ချက်အရ ဒေသခံစာရင်းအမျိုးအစား ထပ်ထည့်ရနိုင်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 277 · Chart of accounts
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1
+  - id: reading-4-2
+    chapter: PDF 277 · Chart of accounts · ဆက်ဖတ်ရန်
+    narration: ဒီစာရင်းအမည်ညွှန်းက နောက်မှာ တွေ့မယ့် ပေးရန်ငွေ အတိအကျကို မှတ်တဲ့ အသေးစိတ်စာရင်းနဲ့ ဘယ်နေရာမှာ ကွာလဲဆိုတာ စဉ်းစားထားပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 277 · Chart of accounts
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.45
+        y: 0.67
+  - id: reading-5-1
+    chapter: PDF 277–278 · Figure 7-2 · SAP accounting menu
+    narration: Figure 7-2 ကို မိတ်ဆက်တဲ့ စာပိုဒ်မှာ SAP က ဘဏ္ဍာရေးစာရင်းဘက်နဲ့ စီမံခန့်ခွဲမှုစာရင်းဘက်ကို component အလိုက် ခွဲပေးထားတယ်လို့ ဖော်ပြတယ်။ ERP ထဲမှာ မီနူးခွဲထားလည်း လုပ်ငန်းဖြစ်ရပ်တစ်ခုတည်းကနေ အစီရင်ခံဖို့နဲ့ ကုန်ကျစရိတ် လေ့လာဖို့ ဒေတာရနိုင်တယ်။ ဘယ်ဘက်ကို သုံးမယ်ဆိုတာက ကိုယ့်မေးခွန်းပေါ် မူတည်တယ်။ ယခုနှစ်ရှင်းတမ်းမှာ ကုမ္ပဏီတစ်စုလုံးရဲ့ အခြေအနေကို သိချင်တာနဲ့ ဘယ်ထုတ်ကုန်က ပိုကုန်နေလဲ သိချင်တာကို ခွဲတတ်ရမယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 277–278 · Figure 7-2 · SAP accounting menu
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-5-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.45
+        y: 0.9
+checks:
+  - type: timing.p95Ms
+    max: 300

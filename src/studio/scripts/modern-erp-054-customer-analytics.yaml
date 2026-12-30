@@ -1,0 +1,119 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-054-customer-analytics
+  title: Modern ERP 054 · Customer data နဲ့ အုပ်စုဖွဲ့မှု၊ ခန့်မှန်းမှု သီးခြားလုပ်မယ်
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 336–337.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 336
+      - 337
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82054
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 336–337 · Event monitoring and profiling
+    narration: စုထားတဲ့ customer ရာဇဝင်ကနေ ဒေသ၊ campaign၊ customer၊ product နဲ့ အရောင်းဝန်ထမ်းအလိုက် ရလဒ်တွေ ခွဲကြည့်နိုင်တယ်။ Analytic တစ်မျိုးဖြစ်တဲ့ event monitoring က သတ်မှတ်ထားတဲ့ဖြစ်ရပ်ဖြစ်ရင် လုပ်ဆောင်မယ့်သူကို အသိပေးတယ်။ စာအုပ်က ဝယ်ယူငွေ သတ်မှတ်ပမာဏ ပြည့်သွားရင် gift card ပို့တဲ့ကိစ္စကို ပြထားတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 336–337 · Event monitoring and profiling
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.45
+        y: 0.1
+  - id: reading-1-2
+    chapter: PDF 336–337 · Event monitoring and profiling · ဆက်ဖတ်ရန်
+    narration: Profiling ကတော့ လုပ်ဆောင်ချက်တစ်ခါ စောင့်တာထက် ပုံမှန် customer ရဲ့ အသက်၊ နေရာ၊ ဝင်ငွေအပိုင်းနဲ့ ဘဝနေထိုင်ပုံကို ဖော်ပြပေးတယ်။ ဒါကို အုပ်စုနဲ့ ကမ်းလှမ်းချက် လိုက်ဖက်အောင် ပြင်ရာမှာ သုံးတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 336–337 · Event monitoring and profiling
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.45
+        y: 0.1
+  - id: reading-2-1
+    chapter: PDF 337 · Segmentation and personalization
+    narration: Profiling မှာ သိလာတဲ့ လက္ခဏာတွေ ဘယ်လိုဆုံလဲ ရှာပြီး လိုအပ်ချက်တူသူတွေကို အုပ်စုဖွဲ့တာ segmentation ပါ။ အသက်တစ်ချက်တည်းနဲ့ ဖွဲ့လို့ရတဲ့အခါရှိသလို လက္ခဏာ အများကြီးတွဲမှ မြင်ရတဲ့ အုပ်စုလည်း ရှိတယ်။ Personalization ကတော့ လူတစ်ယောက်စီအလိုက် ကမ်းလှမ်းချက် ချိန်တယ်။ စာအုပ်က Amazon ဝင်တဲ့သူအလိုက် စိတ်ဝင်စားနိုင်တဲ့ ပစ္စည်းပေါ်လာပုံကို ပြထားတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 337 · Segmentation and personalization
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.45
+        y: 0.43
+  - id: reading-2-2
+    chapter: PDF 337 · Segmentation and personalization · ဆက်ဖတ်ရန်
+    narration: ကိုယ်တွေ့တူသူ တစ်စုကို ခွဲတာနဲ့ သုံးသူတစ်ဦးစီရဲ့ စာမျက်နှာ ချိန်ပေးတာ ကွာပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 337 · Segmentation and personalization
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.45
+        y: 0.43
+  - id: reading-3-1
+    chapter: PDF 337 · Pricing, predictive modeling, association
+    narration: Pricing မှာ ပစ္စည်းရရှိပုံ၊ လုပ်အားခနဲ့ ကုန်ကြမ်းစရိတ်တွေကို ထည့်တွက်နိုင်ပြီး ကနဦးဈေးကနေ ပစ္စည်း ဒါမှမဟုတ် customer အလိုက် discount ချိန်နိုင်တယ်။ Predictive modeling က အရင်နဲ့ အခုဒေတာကို သုံးပြီး ရှေ့မှာ ဖြစ်နိုင်မယ့် ရလဒ်ကို မော်ဒယ်နဲ့ ခန့်မှန်းတယ်။ Association က မကြာခဏ အတူဖြစ်တာကို ရှာတာပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 337 · Pricing, predictive modeling, association
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.45
+        y: 0.85
+  - id: reading-3-2
+    chapter: PDF 337 · Pricing, predictive modeling, association · ဆက်ဖတ်ရန်
+    narration: စာအုပ်ထဲမှာ Cheerios ဒါမှမဟုတ် Wheaties နဲ့ ငှက်ပျောသီးကို အတူဝယ်တတ်လို့ ငှက်ပျောသီးကို cereal အနားထားတာ တွေ့ရတယ်။ ကုန်အသစ်အစီအစဉ် ဘယ်လောက်အောင်မြင်နိုင်မလဲ မေးတာနဲ့ ဘာပစ္စည်းတွေ အတူဝယ်လဲ မေးတာ ခွဲဖြေကြည့်ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 337 · Pricing, predictive modeling, association
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.45
+        y: 0.85
+checks:
+  - type: timing.p95Ms
+    max: 300

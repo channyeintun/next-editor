@@ -1,0 +1,140 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-009-relational-relationships
+  title: Modern ERP 009 · Supplier၊ Purchase Order နဲ့ Inventory ဇယားတွေ ဘယ်လို ဆက်သလဲ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 64–73.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 64
+      - 73
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82009
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 64–66 · RDBMS and Figure 2-4 · Supplier table
+    narration: စနစ်သီးသန့်တွေထဲမှာ customer လိပ်စာ ပြင်လိုက်ရင် နေရာတိုင်း လိုက်ပြင်ရပြီး ကျန်ခဲ့တာနဲ့ data ကွာသွားနိုင်တယ်။ RDBMS သုံးတဲ့ ERP မှာ transaction နဲ့ data access အခွင့်အရေးတွေကို စနစ်က ထိန်းနိုင်တယ်။ Supplier ဇယားထဲမှာ column တစ်ခုက field ဖြစ်ပြီး row တစ်ခုက supplier တစ်ဦးအတွက် record ဖြစ်တယ်။ Supplier_No ကို primary key သတ်မှတ်ထားလို့ အတန်းတစ်ကြောင်းကို တိတိကျကျ ရှာနိုင်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 64–66 · RDBMS and Figure 2-4 · Supplier table
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+  - id: reading-1-2
+    chapter: PDF 64–66 · RDBMS and Figure 2-4 · Supplier table · ဆက်ဖတ်ရန်
+    narration: တန်ဖိုး ထပ်လို့မရသလို အလွတ်လည်း မဖြစ်ရဘူးဆိုတာ entity integrity ပါ။ Database ကို ရွေးတဲ့အခါ လိုင်စင်၊ maintenance၊ လုပ်ငန်းအရွယ်နဲ့ IT အတွေ့အကြုံကိုပါ ထည့်တွက်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 64–66 · RDBMS and Figure 2-4 · Supplier table
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1
+  - id: reading-2-1
+    chapter: PDF 68–69 · Figure 2-5 · One-to-many
+    narration: Figure 2-5 မှာ supplier ၁၀၁၀၂၃ ကို supplier ဇယားမှာ တစ်ခါပဲ တွေ့ပေမဲ့ order ၁၀၀ နဲ့ ၁၀၁ နှစ်ကြောင်းမှာ အတူတူ တွေ့ရတယ်။ Purchase order ဘက်က Supplier_No က supplier ဇယားရဲ့ primary key ကို ညွှန်းတဲ့ foreign key ပါ။ Order တစ်စောင်မှာ supplier တစ်ဦးလိုတယ်။ Supplier တစ်ဦးမှာ အမှာစာမရှိသေးတာကနေ အများကြီးရှိတာအထိ ဖြစ်နိုင်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 68–69 · Figure 2-5 · One-to-many
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1
+  - id: reading-2-2
+    chapter: PDF 68–69 · Figure 2-5 · One-to-many · ဆက်ဖတ်ရန်
+    narration: ERD မှာ စက်ဝိုင်းက သုညဖြစ်နိုင်တာ၊ ခြေခွပုံက အများဖြစ်နိုင်တာ၊ မျဉ်းတွေက တစ်ခုကို ကန့်သတ်ထားတာကို ပြတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 68–69 · Figure 2-5 · One-to-many
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1
+  - id: reading-3-1
+    chapter: PDF 70 · Figure 2-6 · One-to-one
+    narration: Parking permit က employee တစ်ဦးနဲ့ ချိတ်တယ်။ Employee တစ်ဦးမှာ အများဆုံး permit တစ်ခုပဲ ရှိနိုင်တယ်။ ဇယားထဲမှာ Florence Henderson ရဲ့ Employee_No ကို ကြည့်ပြီး permit စာရင်းမှာ မပါတာကို စစ်ပါ။ ဝန်ထမ်းတိုင်း permit လိုတဲ့အလုပ် မဟုတ်လို့ Employee_No foreign key ကို PARKING_PERMIT ဘက်မှာ ထားတာကို တွေ့ရမယ်။ နှစ်ဘက်စလုံးမှာ အများဆုံး တစ်ခုဖြစ်ပြီး employee ဘက်မှာ permit သုညလည်း ဖြစ်နိုင်တာက ဒီပုံရဲ့ အဓိကပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 70 · Figure 2-6 · One-to-one
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 7
+        zoom: 1
+  - id: reading-4-1
+    chapter: PDF 71 · Figure 2-7 · Many-to-many
+    narration: Order ၁၀၀ မှာ inventory item နှစ်မျိုး ပါတယ်။ Office chair ၇၇၈၈၉ က order ၁၀၀ နဲ့ ၁၀၂ နှစ်စောင်မှာ ပါတယ်။ ဒီနှစ်ဖက်ကြားမှာ LINE_ITEM ဇယား ထည့်ထားလို့ order တစ်စောင်က line item များစွာကို၊ inventory item တစ်မျိုးကလည်း line item များစွာကို ချိတ်နိုင်တယ်။ Purchase_Order_No နဲ့ Inventory_No ကို တွဲမှ စာအုပ်ထဲက line တစ်ကြောင်းကို ခွဲနိုင်လို့ composite key ဖြစ်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 71 · Figure 2-7 · Many-to-many
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 8
+        zoom: 1
+  - id: reading-4-2
+    chapter: PDF 71 · Figure 2-7 · Many-to-many · ဆက်ဖတ်ရန်
+    narration: Quantity_Ordered ကို ဘယ်ဇယားမှာ ထားသလဲ ကြည့်ပါ။ ပစ္စည်းတစ်မျိုးအတွက် အရေအတွက်က အမှာစာပေါ် မူတည်လို့ LINE_ITEM နဲ့ တွဲထားတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 71 · Figure 2-7 · Many-to-many
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 8
+        zoom: 1.45
+        y: 0.67
+  - id: reading-5-1
+    chapter: PDF 72–73 · Referential integrity
+    narration: PURCHASE_ORDER ထဲမှာ ထည့်မယ့် Supplier_No က SUPPLIER ထဲမှာ ရှိရမယ်။ မရှိတဲ့ ID ကို ညွှန်းခွင့်ပေးလိုက်ရင် အမှာစာကို ဘယ် supplier ဆီ ပို့ရမလဲ သိဖို့ link ပျက်သွားမယ်။ ဒီဥပမာမှာ အမှာစာက သုံးနေတဲ့ supplier ID ကို ဖျက်ချင်ရင် ဆက်နွှယ်နေတဲ့ order ကို အရင် ကိုင်တွယ်ရတယ်။ Entity integrity ကို ဇယားတစ်ခုထဲက row ခွဲလို့ရမရနဲ့ စစ်ပြီး referential integrity ကို ဇယားနှစ်ခုကြား ညွှန်းထားတာ တကယ်ရှိမရှိနဲ့ စစ်ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 72–73 · Referential integrity
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-5-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 9
+        zoom: 1
+checks:
+  - type: timing.p95Ms
+    max: 300

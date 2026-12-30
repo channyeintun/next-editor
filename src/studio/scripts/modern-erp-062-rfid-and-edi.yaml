@@ -1,0 +1,171 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-062-rfid-and-edi
+  title: Modern ERP 062 · ပစ္စည်းကို RFID နဲ့ ခြေရာခံပြီး လုပ်ငန်းစာရွက်ကို EDI နဲ့ ဖလှယ်မယ်
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 388–393.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 388
+      - 393
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82062
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 388–389 · RFID and adoption barriers
+    narration: SCM နည်းပညာအသစ်သုံးဖို့ လက်တွဲလုပ်သူတွေ ယုံကြည်ပြီး ဒေတာမျှရမယ်။ ဖုန်းနဲ့ အီးမေးလ် အလေ့အထကနေ ပြောင်းဖို့ အချိန်လိုသလို ERP နဲ့ ပထမဆုံး တွဲသုံးတဲ့အခါ စည်းမျဉ်းကို ထပ်ညှိရတတ်တယ်။ RFID မှာ ပစ္စည်း ဒါမှမဟုတ် ထုပ်ပိုးမှုထဲက tag ကို reader က ရေဒီယိုလှိုင်းနဲ့ ဖတ်ပြီး ERP ဆီ ပို့တယ်။ Barcode ကိုမြင်အောင် ချိန်ဖတ်ရတာမျိုး မလိုဘဲ ရွေ့နေတဲ့ပစ္စည်းကို ခွဲသိပြီး လိုက်နိုင်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 388–389 · RFID and adoption barriers
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.45
+        y: 0.85
+  - id: reading-1-2
+    chapter: PDF 388–389 · RFID and adoption barriers · ဆက်ဖတ်ရန်
+    narration: ဒါကြောင့် ဝင်ထွက်တာကို မှတ်ဖို့ လက်ဖြင့် ပြန်မသွင်းရတာပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 388–389 · RFID and adoption barriers
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.45
+        y: 0.85
+  - id: reading-2-1
+    chapter: PDF 389–390 · Active and passive tags
+    narration: Active tag မှာ သူ့အတွင်း ဘက်ထရီရှိလို့ ကိုယ်တိုင် အချက်ပြနိုင်တယ်။ Passive tag မှာ ဘက်ထရီမပါဘဲ reader နားရောက်မှ တုံ့ပြန်တယ်။ စာအုပ်မှာ active က ပိုဝေးက ဖတ်လို့ရပြီး စရိတ်ပိုပေမဲ့ အသုံးချနိုင်တဲ့ အလုပ် ပိုများတယ်လို့ ယှဉ်ထားတယ်။ ကုန်ပစ္စည်းကို ထုတ်လုပ်တုန်းကနေ ပို့ဆောင်၊ customer လက်ခံချိန်အထိ လိုက်တာ၊ စက်ပိုင်ဆိုင်မှုနဲ့ ထုတ်လုပ်လိုင်းက အစိတ်အပိုင်း လိုက်တာတို့မှာ သုံးနိုင်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 389–390 · Active and passive tags
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1
+  - id: reading-2-2
+    chapter: PDF 389–390 · Active and passive tags · ဆက်ဖတ်ရန်
+    narration: နည်းပညာနှစ်မျိုးရဲ့ ကွာခြားချက်ကို စာအုပ်ရဲ့ tag နဲ့ transceiver ပုံစံနဲ့ ဆက်ပြီး ပြန်ရှင်းကြည့်ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 389–390 · Active and passive tags
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1
+  - id: reading-3-1
+    chapter: PDF 390 · RFID processing rules
+    narration: Reader ဖတ်လိုက်တဲ့ ID တစ်ခုက ERP မှာ ဘာ event ဖြစ်တယ်ဆိုတာ စည်းမျဉ်းက ဆုံးဖြတ်ပေးတယ်။ စာအုပ်ထဲမှာ တံခါးတစ်ပေါက်က ဖြတ်ရင် receipt၊ တခြားတံခါးက ဖြတ်ရင် shipment လို့ configuration လုပ်ပုံ ပါတယ်။ ပစ္စည်းတစ်ခုချင်းစီ ခွဲမှတ်နိုင်တော့ ကုဒ်၊ ထုတ်လုပ်ရက်၊ ထားခဲ့တဲ့ကြာချိန်နဲ့ တန်ဖိုးလို အသေးစိတ်ကို လိုက်ကြည့်လို့ရတယ်။ WMS နဲ့ ချိတ်ပြီး ပစ္စည်းကိုင်တွယ်မှု မြန်စေသလို လူမှားတာ နည်းစေတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 390 · RFID processing rules
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0.35
+  - id: reading-3-2
+    chapter: PDF 390 · RFID processing rules · ဆက်ဖတ်ရန်
+    narration: RFID က ပစ္စည်းတစ်ခုချင်းရဲ့ ခြေရာကို ပေးပြီး ကိုယ့်စာရင်းလုပ်ရပ် ဘာဖြစ်မလဲဆိုတာကို ERP rule က ခွဲပေးတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 390 · RFID processing rules
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0.35
+  - id: reading-4-1
+    chapter: PDF 390–391 · EDI formats and translation
+    narration: EDI က ကုမ္ပဏီနှစ်ဖက် စနစ်တွေကြား အော်ဒါ၊ ဈေးတောင်းစာ၊ invoice နဲ့ ပစ္စည်းပို့မယ့်ကြိုတင်အသိပေးချက်ကို စနစ်တကျ ဖလှယ်ပေးတယ်။ အများကြီးကို batch နဲ့ ပို့နိုင်သလို အချိန်မီချက်ချင်း သတင်းလိုတဲ့အခါလည်း သုံးနိုင်တယ်။ စနစ်က ဖတ်နိုင်ဖို့ field တစ်ခုကို ရက်စွဲလား၊ ကိန်းဂဏန်းလားဆိုတာ စံပုံစံမှာ သတ်မှတ်ထားတယ်။ လက်တွဲလုပ်သူတွေက ANSI လို စံနှုန်းနဲ့ သူ့ version ကို အရင်သဘောတူဖို့လိုတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 390–391 · EDI formats and translation
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0.92
+  - id: reading-4-2
+    chapter: PDF 390–391 · EDI formats and translation · ဆက်ဖတ်ရန်
+    narration: EDI translator က သဘောတူထားတဲ့ စာပုံစံကို ကိုယ့် ERP သုံးလို့ရတဲ့ အချက်အလက်ပုံစံနဲ့ ပြန်ဖလှယ်ပေးတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 390–391 · EDI formats and translation
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.45
+        y: 0.92
+  - id: reading-5-1
+    chapter: PDF 392–393 · Figure 9-10 · EDI and value-added networks
+    narration: Figure 9-10 မှာ trading partners ဆီက business document တွေ EDI စနစ်ဖြတ်ပြီး ERP ဆီရောက်တာ၊ ERP ကနေ ပြန်ထွက်တာကို ကြည့်ပါ။ ကိုယ်တိုင် ဆက်သွယ်ရေးပတ်ဝန်းကျင် တည်ဆောက်မယ့်အစား value-added network သုံးနိုင်တယ်။ VAN က သက်ဆိုင်တဲ့ လက်တွဲလုပ်သူဆီ routing လုပ်၊ ဖော်မတ်ကိုက်ညီမှုစစ်၊ ဆက်သွယ်ရေးနဲ့ အချက်အလက်ကာကွယ်မှု ပံ့ပိုးတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 392–393 · Figure 9-10 · EDI and value-added networks
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-5-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1
+  - id: reading-5-2
+    chapter: PDF 392–393 · Figure 9-10 · EDI and value-added networks · ဆက်ဖတ်ရန်
+    narration: စာပြန်ကူးသွင်းတာ လျော့လို့ နှစ်ဦးလုံး အမှားနည်း၊ အော်ဒါမြန်၊ stock-out နဲ့ ပယ်အော်ဒါ နည်းနိုင်တယ်။ စံစာပုံစံသုံးတာကြောင့် partner အသစ်ချိတ်ရတာ လွယ်လာပြီး စာရွက်သုံးမှုလည်း လျော့တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 392–393 · Figure 9-10 · EDI and value-added networks
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-5-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1
+checks:
+  - type: timing.p95Ms
+    max: 300

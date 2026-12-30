@@ -1,0 +1,159 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-035-erp-data-migration
+  title: Modern ERP 035 · ERP အသစ်ထဲ ဘယ်ဒေတာကို ဘယ်လို ပြောင်းထည့်မလဲ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 228–230.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 228
+      - 230
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82035
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 228 · Data migration and scope
+    narration: Legacy စနစ်တွေထဲက ဘယ်စနစ်တွေကို ရပ်မလဲဆိုတာ စောစောသတ်မှတ်မှ migration အစီအစဉ် ဆွဲလို့ရတယ်။ Master data လွဲသွားရင် နောက်ပိုင်း အဲဒါကို သုံးတဲ့ transaction အများကြီး လိုက်ထိမယ်။ ဒါကြောင့် source data ကို ကူးမတင်ခင် အရည်အသွေး စစ်ပါ။ လွှဲမယ့် data မှာ နှစ်အရေအတွက် ဘယ်လောက်ပါမလဲ၊ detail သို့ summary ဘယ်အဆင့်နဲ့ သွားမလဲ ဆုံးဖြတ်ရတယ်။ ယခင်က digital မဖြစ်သေးတဲ့အလုပ်ကနေ data စုဖို့လည်း လိုနိုင်ပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 228 · Data migration and scope
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+  - id: reading-2-1
+    chapter: PDF 228 · Extract and collect
+    narration: ETL ကို extract၊ transform၊ load ဆိုပြီး လိုက်ကြည့်ပါ။ Extract မှာ စနစ်ဟောင်းနဲ့ database အထဲ ရှိပြီးသားအချက်အလက်ကို vendor utility ဒါမှမဟုတ် third-party utility နဲ့ ထုတ်ယူတယ်။ Data collection မှာတော့ digital format နဲ့ မရှိသေးတဲ့ အချက်အလက်ကို စုစည်းပါတယ်။ လိုတဲ့ကွက်လပ်တွေကို spreadsheet ထဲ ဖြည့်ပြီး ERP ထည့်ဖို့ ပြင်ဆင်ရနိုင်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 228 · Extract and collect
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.45
+        y: 0.43
+  - id: reading-2-2
+    chapter: PDF 228 · Extract and collect · ဆက်ဖတ်ရန်
+    narration: ဘယ်အချက်က စနစ်ဟောင်းက ထုတ်ယူတာ၊ ဘယ်အချက်က အသစ်စုတာလဲ ခွဲထားမှ source ကို ပြန်ရှာပြီး စစ်ဆေးလို့ရမယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 228 · Extract and collect
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.45
+        y: 0.43
+  - id: reading-3-1
+    chapter: PDF 228 · Cleanse, harmonize and load
+    narration: Data cleansing ဒါမှမဟုတ် scrubbing မှာ code လွဲတာ၊ အဟောင်းဖြစ်သွားတာ၊ ထပ်နေတဲ့ record နဲ့ စာလုံးပေါင်းမှားတာတွေ ပြင်ပြီး စနစ်အသစ် လိုတဲ့ပုံစံ ပြောင်းပါတယ်။ Harmonization က ဌာနနဲ့ source မတူတာတွေကို ကုမ္ပဏီတစ်ခုလုံး တူညီတဲ့ စံသို့ ပြောင်းတာပါ။ စာအုပ်မှာ material number နဲ့ customer number ကို စံတူဖြစ်အောင် ညှိတာ ပြထားတယ်။ ပြီးရင် data loading လုပ်ပြီး စနစ်ထဲ တင်ပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 228 · Cleanse, harmonize and load
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.45
+        y: 0.74
+  - id: reading-3-2
+    chapter: PDF 228 · Cleanse, harmonize and load · ဆက်ဖတ်ရန်
+    narration: တင်မတိုင်ခင်ရော တင်ပြီးနောက်ရော အကြိမ်ကြိမ် စမ်းသပ်ဖို့ လိုပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 228 · Cleanse, harmonize and load
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.45
+        y: 0.74
+  - id: reading-4-1
+    chapter: PDF 228–229 · Breadth and depth of migration
+    narration: Master data မှာ ဘယ်သူနဲ့ ဘယ်ပစ္စည်းကို ဆက်သယ်မလဲဆိုတဲ့ breadth ကို ကြည့်ပါ။ စာအုပ်က နောက်ဆုံးငါးနှစ်အတွင်း ဝယ်ခဲ့တဲ့ supplier တွေ ဒါမှမဟုတ် active employee တွေကိုပဲ ကူးတဲ့ နည်းကို ပြထားပါတယ်။ Transaction data မှာ ဘယ်လောက်နောက်ကြောင်းအထိ ယူမလဲဆိုတဲ့ depth ကို ကြည့်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 228–229 · Breadth and depth of migration
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.45
+        y: 0.96
+  - id: reading-4-2
+    chapter: PDF 228–229 · Breadth and depth of migration · ဆက်ဖတ်ရန်
+    narration: Open purchase order တွေလို လုပ်နေဆဲ transaction ပဲ တင်ရင် စရိတ်နဲ့အချိန် လျော့နိုင်ပေမဲ့ ERP ထဲကနေ အတိတ် report ထုတ်လို့ရတဲ့ အကန့်အသတ် ရှိသွားမယ်။ Data အဟောင်းကို data warehouse ထဲ သီးခြားသိမ်းပြီး analysis လုပ်နိုင်မလား စဉ်းစားလို့ရတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 228–229 · Breadth and depth of migration
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.45
+        y: 0.96
+  - id: reading-5-1
+    chapter: PDF 230 · Data owners and migration team
+    narration: Data owner က ဘယ်သူ ဒီ data ကို အသုံးပြုခွင့်ရမလဲ အတည်ပြုပြီး မှန်ကန်မှု၊ integrity နဲ့ အချိန်မီမှုကို တာဝန်ယူတယ်။ Owner ကို စောစောရှာထားမှ အချက်အလက် ဘယ်နေရာမှာရှိလဲနဲ့ ဘာသန့်ရှင်းရမလဲ သိနိုင်မယ်။ Migration team မှာ project manager၊ stakeholder၊ business analyst၊ programmer နဲ့ data owner ပါနိုင်ပါတယ်။ Data owner က source နဲ့ cleansing လိုတဲ့နေရာကို ပြတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 230 · Data owners and migration team
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-5-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1
+  - id: reading-5-2
+    chapter: PDF 230 · Data owners and migration team · ဆက်ဖတ်ရန်
+    narration: Business analyst က field အဓိပ္ပာယ်ကို မှန်အောင် သတ်မှတ်ပြီး stakeholder က migration အဆင့်တစ်ခုချင်း ပြီးစီးမှုကို အတည်ပြုတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 230 · Data owners and migration team
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-5-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0.67
+checks:
+  - type: timing.p95Ms
+    max: 300

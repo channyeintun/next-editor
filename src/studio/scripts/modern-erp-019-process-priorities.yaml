@@ -1,0 +1,113 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-019-process-priorities
+  title: Modern ERP 019 · ဘယ် Process ကို အရင်ပြင်သင့်သလဲ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 122–127.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 122
+      - 127
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82019
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 122–123 · Three Cs, customer and core competency
+    narration: Customer၊ core နဲ့ competition ကို စာအုပ်က Three Cs လို့ စုခေါ်တယ်။ Customer-facing process ကို ရွေးတဲ့အခါ ဘယ်သူလဲ၊ ဘာရလဒ် ရသလဲ၊ ရလဒ်အတွက် ဘာကို တန်ဖိုးထားသလဲ မေးရတယ်။ Focus group နဲ့ survey ကနေ customer service မြန်သလား၊ မှန်ကန်သလား၊ အသုံးပြုသူက ယုံကြည်သလားကို သိနိုင်တယ်။ Core competency အတွက် ထူးခြားတဲ့ အသိပညာ၊ အရွယ်အစားကြောင့် ရတဲ့ အားသာချက်နဲ့ brand တန်ဖိုးတို့ကို ကြည့်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 122–123 · Three Cs, customer and core competency
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+  - id: reading-1-2
+    chapter: PDF 122–123 · Three Cs, customer and core competency · ဆက်ဖတ်ရန်
+    narration: Benchmarking လုပ်ရင် sales volume၊ churn၊ asset utilization နဲ့ service quality လို တိုင်းတာချက်ကို ကိုက်ညီတဲ့ ပြိုင်ဘက် သို့မဟုတ် industry average နဲ့ ယှဉ်နိုင်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 122–123 · Three Cs, customer and core competency
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1
+  - id: reading-2-1
+    chapter: PDF 124–125 · Volume, margin and defects
+    narration: ရောင်းအားများပြီး margin နည်းတဲ့ လုပ်ငန်းမှာ revenue ကြီးတာနဲ့ profit ကြီးတာ တူမနေပါဘူး။ ဝယ်ယူမှုနဲ့ ထုတ်လုပ်မှု မညှိထားရင် inventory စရိတ် ပိုတက်ပြီး ပစ္စည်းအနည်းငယ် မှားတာတောင် အလုပ်ပမာဏ များလို့ အကျိုးသက်ရောက်မှု ကြီးတယ်။ Defect များတဲ့ process မှာ rework က လူနဲ့ ပစ္စည်းကို ထပ်စားပြီး reputation ပါ ထိခိုက်နိုင်တယ်။ Quality control က ပြီးလာတဲ့ output မှာ ချို့ယွင်းချက် ရှာတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 124–125 · Volume, margin and defects
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1
+  - id: reading-2-2
+    chapter: PDF 124–125 · Volume, margin and defects · ဆက်ဖတ်ရန်
+    narration: Quality assurance က အဲဒီချို့ယွင်းချက် အစကတည်းက လျော့အောင် process ကို တည်ငြိမ်အောင် လုပ်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 124–125 · Volume, margin and defects
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1
+  - id: reading-3-1
+    chapter: PDF 125–127 · Skills, complexity and obsolete technology
+    narration: ကျွမ်းကျင်သူ အချိန်အများကြီး ယူတဲ့အလုပ်မှာ လုပ်နည်းကို လွယ်ကူစေတာ သို့မဟုတ် technology နဲ့ ကူတာက တူညီတဲ့ လူအင်အားနဲ့ output တိုးစေနိုင်တယ်။ ဖြေရှင်းချက် ပိုရှုပ်လေလေ အထူးကျွမ်းကျင်သူ ပိုလိုပြီး အလုပ်အရွယ်အစား ချဲ့ရခက်လာနိုင်တယ်။ မလိုတဲ့ feature တွေ ထပ်ထည့်တာက defect တိုးစေနိုင်လို့ process ကို ရိုးရှင်းစေနိုင်မယ့် နေရာရှာပါ။ Legacy system ကို ဆက်ထားတာက လုပ်ငန်းကို နည်းဟောင်းနဲ့ အချည်ခံထားရနိုင်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 125–127 · Skills, complexity and obsolete technology
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1
+  - id: reading-3-2
+    chapter: PDF 125–127 · Skills, complexity and obsolete technology · ဆက်ဖတ်ရန်
+    narration: ရည်ရွယ်တဲ့ business model ကို ရှင်းပြီးမှ process အသစ်ကို ဘယ် technology က ကောင်းကောင်း ထောက်ပံ့ပေးနိုင်လဲ ကြည့်ရမယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 125–127 · Skills, complexity and obsolete technology
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1
+checks:
+  - type: timing.p95Ms
+    max: 300

@@ -1,0 +1,199 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-063-vendor-managed-inventory
+  title: Modern ERP 063 · VMI မှာ လက်ကျန် ပြန်ဖြည့်မယ့်သူ ဘယ်လို ပြောင်းသွားလဲ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 393–399.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 393
+      - 399
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82063
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 393 · Vendor managed inventory
+    narration: သာမန် ဝယ်ယူမှုမှာ buyer က stock ကြည့်ပြီး ဘယ်အချိန် PO ထုတ်မလဲ ဆုံးဖြတ်တယ်။ VMI မှာ buyer က ရောင်းရတဲ့ ဒေတာနဲ့ stock ကို supplier ဆီ ပို့ပြီး supplier က ပြန်ဖြည့်မယ့် order ကို စီတယ်။ ဘယ်လောက် stock ထား၊ လိုအပ်ချက် ဘယ်နှရာခိုင်နှုန်း ဖြည့်၊ စရိတ်ကို ဘယ်လို ခွဲဆိုတာ နှစ်ဦးသဘောတူထားတယ်။ SRM က လုပ်ငန်းနည်းလမ်းနဲ့ ဆက်ဆံရေးကို တည်ဆောက်ပေးပြီး EDI က အချက်အလက် ဖလှယ်ပေးတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 393 · Vendor managed inventory
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.45
+        y: 0.6
+  - id: reading-1-2
+    chapter: PDF 393 · Vendor managed inventory · ဆက်ဖတ်ရန်
+    narration: ဒီတော့ EDI သုံးတာနဲ့ supplier က စီမံပြီလို့ မဆုံးဖြတ်သေးဘဲ ပြန်ဖြည့်ဖို့ ဆုံးဖြတ်ချက် ဘယ်ဘက်မှာ ရှိလဲ စစ်ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 393 · Vendor managed inventory
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.45
+        y: 0.6
+  - id: reading-2-1
+    chapter: PDF 394 · EDI 852, 855, and 856
+    narration: VMI မှာ ၈၅၂ စာက buyer ဆီက supplier ဆီ သွားတယ်။ ရောင်းရပမာဏ၊ လက်ကျန်နဲ့ forecast ကို ပြလို့ supplier က ပြန်ဖြည့်ချိန် ဆုံးဖြတ်နိုင်တယ်။ ၈၅၅ က ပုံမှန်အားဖြင့် PO acknowledgement ဖြစ်ပေမဲ့ ဒီနေရာမှာ supplier က ကိုယ်တိုင် စီထားတဲ့ order ကို အသိပေးတာပါ။ Buyer ERP ထဲမှာ အဲဒီအချက်အလက်က purchase order ဖြစ်သွားတယ်။ ၈၅၆ က တကယ်ပို့တဲ့အခါ supplier ပြန်ပို့မယ့် advance shipping notice ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 394 · EDI 852, 855, and 856
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.45
+        y: 0.2
+  - id: reading-2-2
+    chapter: PDF 394 · EDI 852, 855, and 856 · ဆက်ဖတ်ရန်
+    narration: နံပါတ်မှတ်ရုံထက် စာတစ်စောင်ချင်း ဘယ်ဘက်က ပို့ပြီး နောက်ဘယ်လုပ်ရပ် ဖြစ်လာလဲ တွဲမှတ်ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 394 · EDI 852, 855, and 856
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.45
+        y: 0.2
+  - id: reading-3-1
+    chapter: PDF 394–395 · Figure 9-11 · VMI process map
+    narration: ပုံထဲမှာ buyer က stock နဲ့ sales ပို့၊ vendor က ဖြည့်မယ့်ပမာဏကို စီပြီး PO acknowledgement ပြန်ပို့တာကို လိုက်ပါ။ Buyer က အဲဒီစာကနေ PO ဖွင့်ပြီး PO နံပါတ် အတည်ပြု ပြန်ပေးတယ်။ Vendor က နံပါတ်ကို သူ့ sales order မှာ ထည့်ပြီး shipment ဖြစ်တဲ့အခါ ASN ပို့တယ်။ အော်ဒါကို supplier က စီတာဖြစ်လို့ နှစ်ဦး အချက်အလက် အချိန်မီရဖို့နဲ့ ဘယ်သူ ဘာတာဝန်ယူမလဲ ရှင်းဖို့ လိုတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 394–395 · Figure 9-11 · VMI process map
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.45
+        y: 0.83
+  - id: reading-3-2
+    chapter: PDF 394–395 · Figure 9-11 · VMI process map · ဆက်ဖတ်ရန်
+    narration: မရှင်းတဲ့ တာဝန်နဲ့ အပြောင်းအလဲကို လက်မခံနိုင်တာက နည်းပညာရှိလည်း အလုပ် မချောစေနိုင်ဘူး။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 394–395 · Figure 9-11 · VMI process map
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0.83
+  - id: reading-4-1
+    chapter: PDF 396 · Figure 9-12 · VMI benefits
+    narration: Vendor က buyer ရဲ့ point-of-sale data နဲ့ လက်ကျန်မြင်ရလို့ promotion ကာလ အပါအဝင် ဝယ်လိုအား ခန့်မှန်းနိုင်တယ်။ Stock ကုန်မယ့်နေရာကို ဦးစားပေးဖို့လည်း လွယ်လာတယ်။ Buyer က planning နဲ့ မှာတဲ့စရိတ်သက်သာပြီး safety stock လျှော့နိုင်တယ်။ နှစ်ဦးစလုံးအတွက် ပြန်ကူးသွင်းမှု နည်းသွားတော့ မှားတာနည်း၊ ပို့တာမြန်၊ customer လိုချိန် ပစ္စည်းရှိနိုင်ခြေ ပိုကောင်းလာတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 396 · Figure 9-12 · VMI benefits
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1
+  - id: reading-4-2
+    chapter: PDF 396 · Figure 9-12 · VMI benefits · ဆက်ဖတ်ရန်
+    narration: ပုံရဲ့ ကော်လံသုံးခုကြည့်ပြီး vendor တစ်ဦးတည်းရတဲ့ အကျိုး၊ buyer တစ်ဦးတည်းရတဲ့ အကျိုးနဲ့ နှစ်ဦးစလုံးရတဲ့ အကျိုးကို တစ်ခုစီ ထုတ်ပြောပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 396 · Figure 9-12 · VMI benefits
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.45
+        y: 0.67
+  - id: reading-5-1
+    chapter: PDF 397–398 · Keywords · Follow the records
+    narration: ဝေါဟာရစာရင်းကို အလွတ်ကျက်မယ့်အစား ပစ္စည်းနဲ့ စာရွက် ဘယ်လမ်းက သွားသလဲဆိုတာနဲ့ တွဲမှတ်ပါ။ ပစ္စည်းလိုလို့ requisition စတင်တာ၊ supplier ရွေးဖို့ RFQ သုံးတာနဲ့ ဝယ်ဖို့ PO ထုတ်တာက အခြေအနေ သုံးခုပါ။ ပစ္စည်းရောက်ရင် bin လိပ်စာအလိုက် နေရာချတယ်။ QA စစ်နေတုန်း restricted ဖြစ်ပြီး တန်ဖိုးစာရင်းရှိသေးတယ်။ စစ်ပြီးမှ သုံးခွင့်ရတဲ့ unrestricted stock နဲ့ ပယ်ထားတဲ့ blocked stock တစ်ခုခုဆီ ရွှေ့တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 397–398 · Keywords · Follow the records
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-5-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1
+  - id: reading-5-2
+    chapter: PDF 397–398 · Keywords · Follow the records · ဆက်ဖတ်ရန်
+    narration: နောက်ဆုံး vendor ကို လက်ကျန်ပြန်ဖြည့်ခိုင်းတဲ့ VMI နဲ့ အဲဒီသတင်းပို့ပေးတဲ့ EDI တို့ကို တာဝန်နဲ့ နည်းပညာအဖြစ် သီးခြား ပြန်ခေါ်ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 397–398 · Keywords · Follow the records
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-5-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1
+  - id: reading-6-1
+    chapter: PDF 399 · Quick Review and Questions to Consider
+    narration: MRP အတွက် MPS၊ BOM နဲ့ inventory status သုံးခုကို ပြန်ခေါ်ပြီး တစ်ခုချင်းက ဘာမေးခွန်းဖြေသလဲ ပြောပါ။ Purchase-to-pay အဆင့်တွေထဲက GL ပြောင်းတဲ့ သုံးဆင့်ကို ခွဲပါ။ Restricted stock ကို သုံးခွင့် မရှိသေးတာနဲ့ blocked stock ဖြစ်တာ ဘာကွာလဲဆိုတာ Figure 9-7 နဲ့ ပြန်စစ်ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 399 · Quick Review and Questions to Consider
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-6-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 7
+        zoom: 1
+  - id: reading-6-2
+    chapter: PDF 399 · Quick Review and Questions to Consider · ဆက်ဖတ်ရန်
+    narration: ပြီးရင် WMS က ဂိုဒေါင်ဝန်ထမ်းကို ဘာလုပ်ပေးလဲ၊ Plant Maintenance က ထုတ်လုပ်မှုရပ်ချိန်ကို ဘယ်ပုံစံနဲ့ လျှော့လဲ၊ EDI သုံးတာက buyer နဲ့ supplier နှစ်ဖက်အလုပ် ဘယ်လို သက်သာစေလဲ အစဉ်လိုက်ရှင်းပါ။ စာအုပ်ထဲက လုပ်ငန်းစဉ်ပုံတွေကို ပြန်ကြည့်ပြီး စနစ်တစ်ခုစီရဲ့ တာဝန်အကန့်အသတ်ကို စစ်ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 399 · Quick Review and Questions to Consider
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-6-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 7
+        zoom: 1.45
+        y: 0.67
+checks:
+  - type: timing.p95Ms
+    max: 300

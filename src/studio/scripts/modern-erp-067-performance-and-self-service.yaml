@@ -1,0 +1,115 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-067-performance-and-self-service
+  title: Modern ERP 067 · စွမ်းဆောင်ရည်နဲ့ ကိုယ်တိုင် ဆောင်ရွက်နိုင်တဲ့ HR အလုပ်များ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 420–424.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 420
+      - 424
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82067
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 420–422 · Employee performance management
+    narration: Employee performance management မှာ အဖွဲ့အစည်းရဲ့ ရည်မှန်းချက်ကို ဝန်ထမ်းရဲ့ တာဝန်၊ လိုအပ်တဲ့ကျွမ်းကျင်မှုနဲ့ သဘောတူထားတဲ့ တိုင်းတာချက်တွေဆီ ချိတ်ပါတယ်။ Goal နဲ့ plan သတ်မှတ်ပြီး အလုပ်လုပ်နေချိန် feedback ပေးတယ်။ သတ်မှတ်ချိန်ရောက်ရင် အကဲဖြတ်ပြီး ဆုချတာ၊ ပြဿနာကို ပြင်တာ၊ ဖွံ့ဖြိုးရေးအစီအစဉ် ဆွဲတာ ဆက်လုပ်ပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 420–422 · Employee performance management
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+  - id: reading-1-2
+    chapter: PDF 420–422 · Employee performance management · ဆက်ဖတ်ရန်
+    narration: Performance အချက်အလက်က compensation planning ဆီ ရောက်သလို training လိုတဲ့နေရာနဲ့ နောင် အရေးပါတဲ့တာဝန်အတွက် ပြင်ဆင်နိုင်မယ့်သူကိုလည်း ဖော်ထုတ်ပေးပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 420–422 · Employee performance management
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1
+  - id: reading-2-1
+    chapter: PDF 423 · Employee self-service and workflow
+    narration: ဝန်ထမ်းရဲ့ လိပ်စာ၊ ကြီးကြပ်သူ၊ လုပ်ငန်းတာဝန်နဲ့ ခံစားခွင့် ရွေးချယ်မှုတွေ မကြာခဏ ပြောင်းပါတယ်။ အားလုံးကို HR ကိုယ်တိုင် လိုက်ပြင်ရရင် benefit provider တွေကို သုံးသပ်တာလို အလုပ်အတွက် အချိန်လျော့သွားပါတယ်။ Employee self-service မှာ ဝန်ထမ်းက လုပ်ခွင့်ပေးထားတဲ့ ကိုယ်ပိုင် data ကို ဖြည့်နိုင်ပြီး ကိုယ့်အတွက် လိုတဲ့ တောင်းဆိုချက်ကို စတင်နိုင်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 423 · Employee self-service and workflow
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1
+  - id: reading-2-2
+    chapter: PDF 423 · Employee self-service and workflow · ဆက်ဖတ်ရန်
+    narration: စာအုပ်ထဲက travel request မှာ တောင်းဆိုချက် စနစ်ထဲ ဝင်လာပြီးနောက် workflow က သက်ဆိုင်ရာ မန်နေဂျာဆီ notification နဲ့ email reminder ပို့ပေးပါတယ်။ Request တင်တဲ့ အခွင့်အရေးနဲ့ အတည်ပြုတဲ့ အခွင့်အရေးက သီးခြားရှိပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 423 · Employee self-service and workflow
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.45
+        y: 0.67
+  - id: reading-3-1
+    chapter: PDF 424 · Manager self-service
+    narration: ဝန်ထမ်းက ကိုယ်သိတဲ့ အချက်အလက်ကို တိုက်ရိုက် ပြင်နိုင်လို့ လွဲတာ လျော့လာနိုင်တယ်။ ဒါကို အသုံးဝင်စေဖို့ HR အကူအညီ မခေါ်ရဘဲ သုံးလို့ရတဲ့ portal ဖြစ်ရပါတယ်။ မန်နေဂျာဘက်မှာလည်း လစ်လပ်နေရာအတွက် လူစခေါ်တာ၊ နှစ်ကုန် performance review ပြီးအောင်လုပ်တာ၊ ခွင့် အတည်ပြုတာနဲ့ project အသုံးစရိတ်ကို စစ်တာတွေ လုပ်နိုင်ပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 424 · Manager self-service
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1
+  - id: reading-3-2
+    chapter: PDF 424 · Manager self-service · ဆက်ဖတ်ရန်
+    narration: တစ်ခါ ထည့်ထားတဲ့ အချက်အလက်ကို ပြန်ယူသုံးရတာနဲ့ workflow က တာဝန်ရှိသူဆီ ပို့ပေးတာတို့ကြောင့် စာရင်းလိုက်ပြင်ရတဲ့ စရိတ် သက်သာပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 424 · Manager self-service
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.45
+        y: 0.67
+checks:
+  - type: timing.p95Ms
+    max: 300

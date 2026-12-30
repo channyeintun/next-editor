@@ -1,0 +1,116 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-004-erp-benefits
+  title: Modern ERP 004 · Data ပေါင်းလိုက်ရင် အလုပ်အတွက် ဘာပြောင်းလဲလဲ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 34–36.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 34
+      - 36
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82004
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 34 · Integration and real-time access
+    narration: Data ကို အစက တစ်ကြိမ်ဖမ်းပြီး စနစ်တစ်ခုထဲကနေ မျှဝေလိုက်ရင် ဌာနတွေက တူညီတဲ့ record ကို အခြေခံပြီး အလုပ်လုပ်နိုင်တယ်။ မှားနေတဲ့ record တစ်ခုကို ပြင်တဲ့အခါ မိတ္တူ အများကြီး လိုက်ရှာပြင်ရတဲ့ အလုပ် လျော့သွားတယ်။ စာအုပ်ထဲမှာ purchasing က raw material အတွက် purchase order ကို system ထဲ အတည်ပြုတယ်။ အဲဒီ event ကို production planning ဘက်က ချက်ချင်း မြင်နိုင်တော့ ပစ္စည်း ဘယ်တော့ရနိုင်လဲ သိပြီး အစီအစဉ် ဆွဲနိုင်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 34 · Integration and real-time access
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+  - id: reading-1-2
+    chapter: PDF 34 · Integration and real-time access · ဆက်ဖတ်ရန်
+    narration: Real-time access ဆိုတာ အဲဒီ data ကို သုံးခွင့်ရှိတဲ့သူကို စောင့်စရာမလိုဘဲ ပေးနိုင်တာပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 34 · Integration and real-time access
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.45
+        y: 0.67
+  - id: reading-2-1
+    chapter: PDF 35 · Common process and data models
+    narration: Customer service က order အခြေအနေကို ဖြေနိုင်ဖို့ ဌာနတစ်ခုက ထုတ်ပေးတဲ့ စာရွက် နောက်ဌာနဆီ ရောက်လာမှ ပြန်ရိုက်သွင်းရတာမျိုး လျော့သွားတယ်။ အချက်အလက် မြန်လာတာအပြင် manufacturing နဲ့ supply chain လို အစအဆုံး ချိတ်ရတဲ့ အလုပ်တွေမှာ data ကို တူညီတဲ့ အဓိပ္ပါယ်နဲ့ သုံးရတယ်။ သဘောတူထားတဲ့ process နဲ့ data model ရှိလာရင် အတွင်းဌာနတွေ၊ ပြင်ပ stakeholder တွေနဲ့ ညှိနှိုင်းရ ပိုလွယ်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 35 · Common process and data models
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1
+  - id: reading-2-2
+    chapter: PDF 35 · Common process and data models · ဆက်ဖတ်ရန်
+    narration: Vendor တစ်ဦးက အသုံးများတဲ့ best practice တွေကို package ထဲ ထည့်ပေးထားလို့ အဲဒီနည်းလမ်း ကိုယ့်လုပ်ငန်းနဲ့ ကိုက်မကိုက် package ရွေးတုန်း စစ်ရမယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 35 · Common process and data models
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.45
+        y: 0.67
+  - id: reading-3-1
+    chapter: PDF 36 · Figure 1-3 · Industry solutions
+    narration: Figure 1-3 က Oracle E-Business Suite မှာ စာအုပ်ရေးချိန်က ရှိခဲ့တဲ့ vertical solution စာရင်းပါ။ Retail နဲ့ utilities ကို ရှာကြည့်ပါ။ စံပြုထားတဲ့ အခြေခံပေါ်မှာပဲ သက်ဆိုင်ရာ industry အလုပ်တွေ ထပ်ပံ့ပိုးနိုင်တဲ့ သဘောကို ဒီစာရင်းက ပြတယ်။ Vendor တစ်ဦးရဲ့ module တွေကို သုံးတဲ့အခါ interface နဲ့ navigation ဆင်တူတာက အလုပ်ပြောင်းလုပ်ဖို့ ကူညီတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 36 · Figure 1-3 · Industry solutions
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1
+  - id: reading-3-2
+    chapter: PDF 36 · Figure 1-3 · Industry solutions · ဆက်ဖတ်ရန်
+    narration: Inventory၊ production နဲ့ purchasing စရိတ်လျှော့ခြင်း၊ ဈေးကွက်ထဲ ပိုမြန်မြန်ရောက်ခြင်းနဲ့ customer service ကောင်းခြင်းကတော့ ထို process တွေ တကယ် ကောင်းလာမှ ရနိုင်တဲ့ ရလဒ်တွေပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 36 · Figure 1-3 · Industry solutions
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0.67
+checks:
+  - type: timing.p95Ms
+    max: 300

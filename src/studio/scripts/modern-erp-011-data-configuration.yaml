@@ -1,0 +1,101 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-011-data-configuration
+  title: Modern ERP 011 · ERP data သုံးမျိုးနဲ့ software ပြင်နည်း
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 79–82.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 79
+      - 82
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82011
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 79–80 · Master, transaction and configuration data
+    narration: Supplier နဲ့ inventory item ကို ဖော်ပြတဲ့ master data က အခြေခံမှတ်တမ်းဖြစ်လို့ အတော်လေး တည်ငြိမ်တယ်။ Purchase order၊ invoice နဲ့ payroll disbursement က အလုပ်တစ်ခု ဖြစ်သွားတိုင်း ထွက်လာတဲ့ transaction data ပါ။ Purchase order တစ်စောင် မှတ်တဲ့အခါ ဘယ် supplier နဲ့ ဘယ်ပစ္စည်းလဲဆိုတာ သိဖို့ master data ကို ပြန်ကိုးကားတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 79–80 · Master, transaction and configuration data
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+  - id: reading-1-2
+    chapter: PDF 79–80 · Master, transaction and configuration data · ဆက်ဖတ်ရန်
+    narration: Fiscal year end၊ currency၊ default language၊ plant နဲ့ warehouse ဖွဲ့စည်းပုံလို ရွေးထားတဲ့ တန်ဖိုးတွေက configuration data ပါ။ Project team ရွေးထားတဲ့ parameter တွေကို configuration table တွေထဲမှာ သိမ်းတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 79–80 · Master, transaction and configuration data
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1
+  - id: reading-2-1
+    chapter: PDF 81 · Figure 2-8 · NetSuite Accounting Preferences
+    narration: Customer ရဲ့ credit limit ကျော်တော့မယ်ဆိုရင် NetSuite preference မှာ warn လုပ်ပေးရုံနဲ့ hold လုပ်ထားပြီး အရောင်းကို တားတာ ရွေးလို့ရတယ်။ Figure 2-8 မှာ closed period ထဲ journal entry ဝင်ခွင့်နဲ့ audit trail အတွက် reversing entry သုံးတာကိုပါ ရှာပါ။ လုပ်ငန်းစည်းမျဉ်း ပြောင်းသွားတဲ့အခါ software code ထဲကို တိုက်ရိုက်ဝင်ပြင်စရာ မလိုဘဲ vendor ပေးထားတဲ့ option ထဲက ရွေးထားလို့ configuration လို့ ခေါ်တာပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 81 · Figure 2-8 · NetSuite Accounting Preferences
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1
+  - id: reading-3-1
+    chapter: PDF 82 · Customization
+    narration: လိုတဲ့ form၊ field၊ table ဆက်နွှယ်မှု သို့မဟုတ် workflow အဆင့် တကယ် မပါလာဘူးဆိုရင် configuration နဲ့ ဖြေရှင်းလို့ ရမရ အရင် စစ်တယ်။ ရှိပြီးသား option တွေနဲ့ လုပ်မရတော့မှ code ထည့်ပြီး လုပ်ငန်းနဲ့ ကိုက်အောင် ပြင်တာကို customization လို့ ခေါ်တယ်။ စာအုပ်က SAP မှာ ဒီအလုပ်အတွက် ABAP ကျွမ်းကျင်သူ လိုနိုင်တာကို ဥပမာပေးထားတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 82 · Customization
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1
+  - id: reading-3-2
+    chapter: PDF 82 · Customization · ဆက်ဖတ်ရန်
+    narration: အဲဒီပြင်ဆင်ချက်ကို လုပ်ချိန်နဲ့ စရိတ်အပြင် နောက်ပိုင်း ထိန်းသိမ်းနိုင်မယ့် လူရှိမရှိ စဉ်းစားရသေးတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 82 · Customization
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.45
+        y: 0.67
+checks:
+  - type: timing.p95Ms
+    max: 300

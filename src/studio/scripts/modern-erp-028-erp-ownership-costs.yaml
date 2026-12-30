@@ -1,0 +1,201 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-028-erp-ownership-costs
+  title: Modern ERP 028 · License ဈေးကနေ ERP ပိုင်ဆိုင်မှုစရိတ်အထိ တွက်မယ်
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 184–190.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 184
+      - 190
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82028
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 184–185 · Total Cost of Ownership
+    narration: Vendor နှစ်ခုရဲ့ ဈေးနှုန်းကို ယှဉ်တဲ့အခါ software license တစ်ခုတည်း ကြည့်လိုက်ရင် စုစုပေါင်းစရိတ် အဖြေမထွက်ဘူး။ Total cost of ownership ထဲမှာ implementation ကုန်ကျစရိတ်ရော go-live ပြီးသုံးမယ့် နှစ်တွေမှာ ပြန်ပြန်ပေးရတဲ့ maintenance စရိတ်ပါ ထည့်မယ်။ User အရေအတွက်နဲ့ license အမျိုးအစား၊ vendor tier၊ သုံးမယ့် module နဲ့ business unit အရေအတွက်တွေက ဈေးကို သက်ရောက်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 184–185 · Total Cost of Ownership
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.45
+        y: 0.62
+  - id: reading-1-2
+    chapter: PDF 184–185 · Total Cost of Ownership · ဆက်ဖတ်ရန်
+    narration: Database နဲ့ အခြား software၊ hardware နဲ့ network၊ ဝန်ဆောင်မှုနဲ့ internal resource စရိတ်တွေပါ ချတွက်မှ proposal တွေကို တူညီတဲ့အခြေခံပေါ်မှာ ယှဉ်နိုင်ပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 184–185 · Total Cost of Ownership
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.45
+        y: 0.62
+  - id: reading-2-1
+    chapter: PDF 186 · Named and concurrent licenses
+    narration: Named user licensing မှာ စနစ်သုံးမယ့်သူ တစ်ယောက်စီအတွက် license သတ်မှတ်တယ်။ လုပ်ငန်း feature အများကြီး သုံးတဲ့ heavy user နဲ့ report ကြည့်တာလို အလုပ်အနည်းငယ်သာ လုပ်တဲ့ casual user ကို ဈေးကွာနိုင်တယ်။ SAP ဥပမာမှာ Professional၊ Developer နဲ့ Employee access တွေ ဘာအလုပ်အတွက် သုံးလဲ ခွဲထားပါတယ်။ Concurrent license မှာတော့ တစ်ချိန်တည်း ဝင်သုံးနိုင်တဲ့ လူအရေအတွက်ကို ကန့်သတ်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 186 · Named and concurrent licenses
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1
+  - id: reading-2-2
+    chapter: PDF 186 · Named and concurrent licenses · ဆက်ဖတ်ရန်
+    narration: စာအုပ်ထဲမှာ heavy user လေးယောက်၊ casual user သုံးယောက် ရှိပေမဲ့ တစ်ချိန်တည်း အားလုံး မသုံးရင် license ငါးခု လုံလောက်နိုင်တယ်လို့ ပြထားတယ်။ တစ်ပြိုင်နက် သုံးမယ့်ပမာဏကို လျှော့တွက်မိရင် လိုတဲ့အချိန်မှာ ဝန်ထမ်း ဝင်မရနိုင်ပါဘူး။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 186 · Named and concurrent licenses
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0.67
+  - id: reading-3-1
+    chapter: PDF 186–187 · Perpetual, subscription and shelfware
+    narration: Perpetual license က ဝယ်ထားတဲ့ software သုံးခွင့်ကို အချိန်အကန့်အသတ် မထားတဲ့ပုံစံပါ။ Hosted ERP subscription မှာ သတ်မှတ်ထားတဲ့ ကာလအလိုက် သုံးခွင့်ယူပြီး provider က software installation၊ maintenance နဲ့ upgrade ကို ကိုင်တွယ်တယ်။ စာအုပ်ဖော်ပြတဲ့ cloud ဈေးပုံစံတစ်မျိုးက user တစ်ယောက်၊ တစ်လစာအလိုက် ပြန်ကောက်တယ်။ On-premise နဲ့ cloud ကို ယှဉ်ရင် တူညီတဲ့ကာလမှာ အစပိုင်းနဲ့ ဆက်လက်ကုန်ကျစရိတ်တွေ ပေါင်းတွက်ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 186–187 · Perpetual, subscription and shelfware
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0.78
+  - id: reading-3-2
+    chapter: PDF 186–187 · Perpetual, subscription and shelfware · ဆက်ဖတ်ရန်
+    narration: လိုမှာ မသေချာတဲ့ module ကို အစကတည်းက ဝယ်ထားရင် shelfware ဖြစ်နိုင်တယ်။ နောင် တကယ်လိုလာနိုင်တဲ့ module အတွက် ဈေးကို ကြိုညှိထားလို့ရပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 186–187 · Perpetual, subscription and shelfware
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.45
+        y: 0.78
+  - id: reading-4-1
+    chapter: PDF 188 · Databases and infrastructure
+    narration: Vendor ဆီက လိုအပ်တဲ့ database နဲ့ server specification ကို မေးပါ။ Database license ကို တစ်ပြိုင်နက်သုံးသူအရေအတွက် ဒါမှမဟုတ် server အမျိုးအစားပေါ် တွက်နိုင်ပြီး ERP license နဲ့ တွဲရောင်းတာလည်း ရှိတယ်။ Operating system နဲ့ access အခွင့်အရေး စီမံပေးတဲ့ IAM software လိုလာနိုင်တယ်။ Servers၊ storage၊ network၊ ကြိုးသွယ်မှု၊ အအေးပေးစက်၊ လျှပ်စစ်နဲ့ redundancy စရိတ်ကိုလည်း ထည့်တွက်ရတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 188 · Databases and infrastructure
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1
+  - id: reading-4-2
+    chapter: PDF 188 · Databases and infrastructure · ဆက်ဖတ်ရန်
+    narration: အဟောင်း ရှိပြီးသားဆိုရင် သက်တမ်းကုန်ခါနီးလား စစ်ပါ။ Cloud မှာ service provider ရဲ့ server ပေါ် run တာကြောင့် ကိုယ့်ဘက် hardware ကုန်ကျမှု အများကြီး လျော့နိုင်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 188 · Databases and infrastructure
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.45
+        y: 0.67
+  - id: reading-5-1
+    chapter: PDF 188–190 · Implementation cost and FTE
+    narration: စာအုပ်မှာ implementation services စရိတ်ကို software စရိတ်နဲ့ အချိုးချပြီး အကြမ်းဖျင်း ခန့်မှန်းထားပါတယ်။ Consultant နည်းရင် သုံးဆဝန်းကျင်၊ များရင် ဆယ်ဆအထိ ရောက်နိုင်တယ်လို့ ဖော်ပြထားပေမဲ့ အနိမ့်၊ အမြင့်နဲ့ မျှော်မှန်းတန်ဖိုးကို သီးခြားတွက်ဖို့ ပြောထားတယ်။ Implementation စရိတ်က ပြောင်းမယ့် process အရေအတွက်နဲ့ ရှုပ်ထွေးမှုအပေါ် အများကြီး မူတည်ပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 188–190 · Implementation cost and FTE
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-5-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.45
+        y: 0.83
+  - id: reading-5-2
+    chapter: PDF 188–190 · Implementation cost and FTE · ဆက်ဖတ်ရန်
+    narration: Internal staff က မူလအလုပ်ကနေ ခွဲလာတာရဲ့ စရိတ်ကို FTE နဲ့ တွက်လို့ရတယ်။ စာအုပ်ထဲက full-time ဆယ့်သုံးယောက်ရဲ့ ရှစ်နာရီစီနဲ့ half-time ငါးယောက်ရဲ့ လေးနာရီစီ ပေါင်းရင် တစ်ရက် လူအလုပ်ချိန် တစ်ရာနှစ်ဆယ့်လေးနာရီ ရတယ်။ ရှစ်နာရီနဲ့စားရင် တစ်ရက် FTE ဆယ့်ငါးဒသမငါးရပြီး တစ်ရက်စာ ပျမ်းမျှလစာနဲ့ benefit ကို မြှောက်လို့ ရပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 188–190 · Implementation cost and FTE
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-5-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 7
+        zoom: 1.45
+        y: 0.83
+  - id: reading-6-1
+    chapter: PDF 190 · Maintenance and support costs
+    narration: Go-live နောက်ပိုင်းမှာ နှစ်စဉ် maintenance စရိတ် ရှိနေပါတယ်။ ဒီစာအုပ်မှာ လျှော့ဈေးနုတ်ပြီး software contract value ရဲ့ ဆယ့်ရှစ်ရာခိုင်နှုန်းကနေ နှစ်ဆယ့်ငါးရာခိုင်နှုန်းဝန်းကျင်လို့ ၂၀၁၅ ထုတ်ဝေမှုက ဥပမာနှုန်း ဖော်ပြထားတယ်။ Contract အပေါ် မူတည်ပြီး fixes၊ patches၊ new releases နဲ့ update ရနိုင်တယ်။ Support portal၊ documentation နဲ့ နည်းပညာဆိုင်ရာ မေးမြန်းခွင့် ပါမပါကို သီးခြားကြည့်ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 190 · Maintenance and support costs
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-6-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 7
+        zoom: 1.45
+        y: 0.73
+  - id: reading-6-2
+    chapter: PDF 190 · Maintenance and support costs · ဆက်ဖတ်ရန်
+    narration: Premium support မှာ ဝန်ထမ်း onsite လာပေးတာနဲ့ version တစ်ခုရဲ့ ပုံမှန် maintenance သက်တမ်းထက် ဆက်ပံ့ပိုးတာတို့ ပါနိုင်ပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 190 · Maintenance and support costs
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-6-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 7
+        zoom: 1.45
+        y: 0.73
+checks:
+  - type: timing.p95Ms
+    max: 300

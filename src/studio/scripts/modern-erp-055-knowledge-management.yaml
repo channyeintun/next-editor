@@ -1,0 +1,197 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-055-knowledge-management
+  title: Modern ERP 055 · Customer ပြဿနာဖြေရှင်းနည်းကို အဖွဲ့အစည်းတစ်ခုလုံး ပြန်သုံးမယ်
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 338–349.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 338
+      - 349
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82055
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 338 · Explicit and tacit knowledge
+    narration: ကုမ္ပဏီအတွင်းမှာ ရေးထားပြီးသား စာချုပ်၊ လုပ်ငန်းစဉ်နဲ့ သုတေသနရလဒ်တို့က explicit knowledge ပါ။ နှစ်ပေါင်းများစွာ လုပ်ခဲ့လို့ လူတစ်ယောက်ကိုယ်တိုင် သိထားတဲ့ နည်းလမ်းက tacit knowledge ဖြစ်တယ်။ နှစ်မျိုးလုံးကို သိမ်းပြီး လိုတဲ့သူ ပြန်ရနိုင်မှ အဖွဲ့အစည်းပိုင် အသိပညာ ဖြစ်လာတယ်။ KM က ဘယ်အသိပညာကို ဘယ်သူသုံးလို့ရမလဲ ဖော်ထုတ်တဲ့လုပ်ငန်းဖြစ်ပြီး knowledge base က ရှာဖွေလို့ရတဲ့ ပြောင်းလဲနေသော သိုလှောင်ရာ နေရာပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 338 · Explicit and tacit knowledge
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+  - id: reading-1-2
+    chapter: PDF 338 · Explicit and tacit knowledge · ဆက်ဖတ်ရန်
+    narration: လူသိတဲ့အကြောင်းအရာ အားလုံးကို ရေးထားနိုင်လားဆိုတာ tacit knowledge နဲ့ တွဲစဉ်းစားပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 338 · Explicit and tacit knowledge
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.45
+        y: 0.67
+  - id: reading-2-1
+    chapter: PDF 339–340 · Figure 8-9 · Why connect CRM and KM?
+    narration: CRM မှာ customer case နဲ့ ရာဇဝင် ရှိပြီး KM မှာ စစ်ပြီးသား အဖြေ ရှိတယ်။ နှစ်ခု ချိတ်ရင် service ဝန်ထမ်းတွေက တူညီတဲ့ အဖြေကို လျင်မြန်စွာ ရှာပြီး customer ကို ပေးနိုင်တယ်။ Customer ကိုယ်တိုင် web မှာ ရှာနိုင်ရင် ဖုန်းခေါ်၊ အီးမေးလ်ပို့တဲ့အလုပ်နည်းပြီး ကုန်ကျစရိတ် သက်သာတယ်။ ရောင်းသူကလည်း သင့်လျော်တဲ့ ဆုံးဖြတ်ချက်၊ ဈေးနဲ့ ရောင်းနည်းကို ရှာနိုင်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 339–340 · Figure 8-9 · Why connect CRM and KM?
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1
+  - id: reading-2-2
+    chapter: PDF 339–340 · Figure 8-9 · Why connect CRM and KM? · ဆက်ဖတ်ရန်
+    narration: Figure 8-9 က နည်းလမ်းကောင်း မျှဝေနိုင်တာ၊ ဝန်ထမ်းထွက်သွားလည်း သိထားတဲ့အရာ မပျောက်တာ၊ အပြိုင်အဆိုင်နဲ့ ဆန်းသစ်မှုမှာ အသုံးချနိုင်တာကို အကြောင်းရင်းအဖြစ် ပြထားတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 339–340 · Figure 8-9 · Why connect CRM and KM?
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1
+  - id: reading-3-1
+    chapter: PDF 340–342 · Implementing a knowledge management system
+    narration: KM project စရင် အခု ဘာမျှဝေနေသလဲနဲ့ ဘာပျောက်နေလဲ သိအောင်လုပ်ပြီး ရည်ရွယ်ချက် သတ်မှတ်တယ်။ Sales နဲ့ customer service အတွက်ဆို သက်ဆိုင်ရာဝန်ထမ်းတွေကို အဖွဲ့ထဲ ထည့်ပြီး အဖွဲ့အစည်းအနှံ့ဆိုရင် chief knowledge officer က အကြောင်းအရာ၊ ဖွဲ့စည်းပုံနဲ့ မူဝါဒကို ကြီးကြပ်နိုင်တယ်။ ပြီးရင် best practice၊ ကျွမ်းကျင်သူညွှန်းနဲ့ ဈေးကွက်အချက်အလက်ပါတဲ့ knowledge base ဆောက်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 340–342 · Implementing a knowledge management system
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0.8
+  - id: reading-3-2
+    chapter: PDF 340–342 · Implementing a knowledge management system · ဆက်ဖတ်ရန်
+    narration: တစ်ဆင့်မှာ အပြောင်းအလဲ လုပ်ထုံးလုပ်နည်း သတ်မှတ်ပြီး နောက်တစ်ဆင့်မှာ FAQ၊ email၊ live chat ဒါမှမဟုတ် wiki နဲ့ ကျွမ်းကျင်သူဆီက အဖြေကို agent နဲ့ customer ဆီ ရောက်အောင် လမ်းကြောင်းဖွင့်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 340–342 · Implementing a knowledge management system
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.45
+        y: 0.8
+  - id: reading-4-1
+    chapter: PDF 342–343 · Figure 8-10 · KM obstacles
+    narration: Figure 8-10 မှာ အကြီးကြီးစတာ၊ နည်းပညာရှိရုံနဲ့ ပြီးတယ်လို့ ယူတာ၊ မန်နေဂျာကိုယ်တိုင် မမျှဝေတာနဲ့ တစ်ခါသုံး project လို့ ထင်တာတွေကို အတားအဆီးအဖြစ် တွေ့ရတယ်။ သေးသေးစမ်းပြီး အကျိုးရှိတဲ့ အသိပညာကိုပဲ သိမ်းတာက စတင်ရတဲ့ ဝန်ကို လျှော့တယ်။ မန်နေဂျာကိုယ်တိုင် မျှဝေပြခြင်း၊ ပါဝင်သူကို အသိအမှတ်ပြုခြင်းနဲ့ မျှဝေတဲ့အလေ့အထကို အလုပ်ရလဒ်နဲ့ ချိတ်တာက လူတွေ ဆက်လုပ်လာဖို့ ကူညီတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 342–343 · Figure 8-10 · KM obstacles
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.45
+        y: 0.85
+  - id: reading-4-2
+    chapter: PDF 342–343 · Figure 8-10 · KM obstacles · ဆက်ဖတ်ရန်
+    narration: Knowledge base ထဲက အကြောင်းအရာတွေ အချိန်နဲ့အမျှ ပြောင်းလို့ ခေတ်မမီတာကို ဖယ်၊ မှားတာ ပြင်၊ အသစ်ထည့်ဖို့ လိုတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 342–343 · Figure 8-10 · KM obstacles
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1.45
+        y: 0.85
+  - id: reading-5-1
+    chapter: PDF 344 · Knowledge management metrics
+    narration: KM ကို အချိန်နဲ့စရိတ် သက်သာသလား၊ ဖြေချက် မှန်ပြီး အကျိုးရှိသလားဆိုတဲ့ အပိုင်းနှစ်ခုနဲ့ တိုင်းတာတယ်။ ပထမဘက်မှာ ရှိပြီးသား diagnostic resource ဘယ်လောက်သုံးသလဲနဲ့ ဖုန်းပြောချိန် ဘယ်လောက်ကြာလဲ ကြည့်လို့ရတယ်။ ဒုတိယဘက်မှာ လိုတဲ့အကြောင်းအရာ ရှိမှု၊ အသုံးဝင်တဲ့အဖြေ တွေ့မှုနဲ့ ဖြေရှင်းချက် တကယ်သုံးမှုကို ကြည့်တယ်။ Search log က ဘာရှာလဲ ပြသပေမဲ့ စနစ်အပြင်မှာ တကယ်လုပ်ခဲ့တာကို ဝန်ထမ်းရဲ့ ပြန်တင်ချက်နဲ့ ရတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 344 · Knowledge management metrics
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-5-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 7
+        zoom: 1
+  - id: reading-5-2
+    chapter: PDF 344 · Knowledge management metrics · ဆက်ဖတ်ရန်
+    narration: စီမံတဲ့အဆင့်မှာ တိုင်းတာချက် သတ်မှတ်ပြီး go-live ပြီးမှ ရလဒ်ကို ဆက်တိုင်းရတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 344 · Knowledge management metrics
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-5-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 7
+        zoom: 1.45
+        y: 0.67
+  - id: reading-6-1
+    chapter: PDF 345–349 · Quick Review and Questions to Consider
+    narration: အခန်းအဆုံးမှာ CRM ရဲ့ အစောပိုင်း database marketing နဲ့ နောက်ပိုင်း social CRM ကို ယှဉ်ပြီး ပြောင်းသွားတာ ပြန်ရှင်းပါ။ Sales pipeline က ခန့်မှန်းရောင်းရငွေလား၊ ရပြီးသားငွေလားဆိုတာ ဒေါ်လာ ၁၀,၀၀၀ နဲ့ ၂၅ ရာခိုင်နှုန်း နမူနာကို ပြန်သုံးပြီး ဖြေပါ။ Customer တစ်ယောက်ချင်းကို ကမ်းလှမ်းချက်ပြင်တာ၊ social မှာ brand အကြောင်းနားထောင်တာနဲ့ အတွေ့အကြုံထဲက မရေးရသေးတဲ့ အသိပညာတို့အတွက် နာမည်တွေ ပြန်ခေါ်ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 345–349 · Quick Review and Questions to Consider
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-6-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 8
+        zoom: 1
+  - id: reading-6-2
+    chapter: PDF 345–349 · Quick Review and Questions to Consider · ဆက်ဖတ်ရန်
+    narration: နောက်ဆုံး KM လုပ်မယ့် အဆင့်ငါးခုကို ပြန်စီကြည့်ပါ။ အဆင့်တစ်ခုစီကို ဘယ်သူက ဘာအတွက် လုပ်သလဲဆိုတာပါ ဖြေနိုင်ရင် စာမျက်နှာကို အလွတ်ကျက်တာထက် လုပ်ငန်းအစဉ်ကို သိလာပြီ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 345–349 · Quick Review and Questions to Consider
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-6-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 12
+        zoom: 1
+checks:
+  - type: timing.p95Ms
+    max: 300

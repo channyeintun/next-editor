@@ -1,0 +1,172 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-029-requirements-to-shortlist
+  title: Modern ERP 029 · လုပ်ငန်းလိုအပ်ချက်ကနေ ကိုက်ညီတဲ့ vendor စာရင်းထုတ်မယ်
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 191–196.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 191
+      - 196
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82029
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 191–192 · Package selection and team
+    narration: ERP ရွေးတဲ့အလုပ်မှာ functionality၊ တတ်နိုင်တဲ့ဈေး၊ သုံးရလွယ်မှု၊ ပြင်ဆင်လို့ရမှုနဲ့ vendor ပံ့ပိုးမှုတို့ကို ယှဉ်ပါတယ်။ ဘယ်အချက်က ပိုအလေးသာမယ်ဆိုတာ ကုမ္ပဏီအလိုက် ပြောင်းပေမဲ့ လုပ်ငန်းကို ဆောင်ရွက်နိုင်မယ့် functionality ကို ဦးစားပေးရမယ်။ ရွေးချယ်ရေးအဖွဲ့မှာ management၊ functional expert နဲ့ end user တွေကို ဌာနစုံက ထည့်တယ်။ တစ်ခါတလေ project team နဲ့ အတူတူ ဖြစ်ပြီး တစ်ခါတလေ သီးသန့်အဖွဲ့ ဖွဲ့ပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 191–192 · Package selection and team
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+  - id: reading-1-2
+    chapter: PDF 191–192 · Package selection and team · ဆက်ဖတ်ရန်
+    narration: အဖွဲ့ဝင်တွေ လိုအပ်ချက်နဲ့ ရွေးချယ်စံအပေါ် သဘောတူမှ နောက်ဆုံးရွေးတဲ့စနစ်ကို လုပ်ငန်းတစ်ခုလုံး လက်ခံရလွယ်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 191–192 · Package selection and team
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1
+  - id: reading-2-1
+    chapter: PDF 192 · Requirements Analysis
+    narration: Requirements analysis မှာ စနစ်အတွက် လိုတာနဲ့ လိုချင်တာကို အချက်အလက်ရှာပြီး စာရင်းသွင်းပါ။ Security၊ သုံးရလွယ်တာ၊ နဂို OS နဲ့ database နဲ့ ကိုက်တာတွေက technical requirements ဖြစ်တယ်။ Purchase-to-pay scope ထဲမှာဆိုရင် requisition တင်တာ၊ purchase order ထုတ်တာ၊ ကုန်လက်ခံတာ၊ invoice သွင်းအတည်ပြုတာနဲ့ ငွေပေးတာတွေက functional requirements ပါ။ Industry နဲ့ နိုင်ငံအလိုက် သီးသန့်လိုအပ်ချက်တွေ ရှိနိုင်ပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 192 · Requirements Analysis
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1
+  - id: reading-2-2
+    chapter: PDF 192 · Requirements Analysis · ဆက်ဖတ်ရန်
+    narration: Advanced planning၊ analytics နဲ့ governance feature လို အရင်မစဉ်းစားမိတာတွေလည်း requirements ဆွေးနွေးချိန် ဒါမှမဟုတ် vendor demo မှာ ပေါ်လာနိုင်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 192 · Requirements Analysis
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.45
+        y: 0.67
+  - id: reading-3-1
+    chapter: PDF 192–194 · Workshops and Figure 5-4
+    narration: Process owner နဲ့ SME တွေက လက်တွေ့ လုပ်ငန်းလိုအပ်ချက်ကို အကောင်းဆုံး သိသူတွေပါ။ Workshop၊ questionnaire၊ brainstorming နဲ့ as-is map တွေ သုံးပြီး spreadsheet နဲ့ လက်လုပ်ဖြည့်နေတဲ့ system gap တွေကို ရှာပါ။ ရွေးချယ်မှုအတွက် မလိုတဲ့ အသေးစိတ်တွေ အလွန်တောင်းလိုက်ရင် ဝန်ထမ်းအချိန်နဲ့ စရိတ် ပိုကုန်မယ်။ လက်ရှိလုပ်လို့ရတာနဲ့ နောက်ပိုင်း ပိုကောင်းဖို့ လိုတဲ့အချက်တွေကို requirements document ထဲ ထည့်ပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 192–194 · Workshops and Figure 5-4
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.45
+        y: 0.66
+  - id: reading-3-2
+    chapter: PDF 192–194 · Workshops and Figure 5-4 · ဆက်ဖတ်ရန်
+    narration: Figure 5-4 မှာ requisition၊ purchase order နဲ့ receiving report ကို ဘယ်လို ပြင်၊ ပိတ်၊ ပယ်နိုင်ရမလဲဆိုတဲ့ core operations ကို security၊ approval routing၊ commitment control တို့နဲ့ သီးခြားဖော်ပြထားတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 192–194 · Workshops and Figure 5-4
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.45
+        y: 0.66
+  - id: reading-4-1
+    chapter: PDF 194–195 · Market survey and short listing
+    narration: Market survey မှာ trade exhibit၊ စက်မှုလုပ်ငန်း မဂ္ဂဇင်း၊ website နဲ့ ကုန်သွယ်ဖက်တွေဆီကနေ vendor တွေ ရှာနိုင်ပါတယ်။ ကိုယ့်လုပ်ငန်း အရွယ်အစားနဲ့ သင့်တော်တဲ့ tier၊ industry၊ စရိတ်နဲ့ requirements ကို သုံးပြီး လက်တွေ့စဉ်းစားစရာ vendor ခြောက်ယောက်ကနေ ရှစ်ယောက်လောက်ကို long list လုပ်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 194–195 · Market survey and short listing
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.45
+        y: 0.65
+  - id: reading-4-2
+    chapter: PDF 194–195 · Market survey and short listing · ဆက်ဖတ်ရန်
+    narration: အားလုံးကို အပြည့်အစုံ demo ခိုင်းရင် အချိန်ကုန်လို့ product expert နဲ့ မေးမြန်းတာ၊ discovery call၊ overview demo နဲ့ consultant သိမြင်ချက်တွေကနေ သုံးယောက် လေးယောက်ဝန်းကျင်အထိ ချုံ့ပါတယ်။ မဖြစ်မနေ လိုတဲ့ requirement တစ်ခုကို ပြည့်မီမထားရင် အဲဒါကို deal breaker အဖြစ် ဒီအဆင့်မှာပဲ သတ်မှတ်ပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 194–195 · Market survey and short listing
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.45
+        y: 0.65
+  - id: reading-5-1
+    chapter: PDF 196 · Request for Proposal
+    narration: Requirements document ကို အခြေခံပြီး shortlist ထဲက vendor တွေဆီ request for proposal ပို့တယ်။ Feature ကို ဘယ်လို ဆောင်ရွက်နိုင်လဲ မေးသလို ဈေးနှုန်း၊ reference sites၊ vendor ရဲ့ ငွေကြေး တည်တံ့မှုနဲ့ ဒေသတွင်း support ရှိမရှိကိုပါ တောင်းတယ်။ Proposal တင်ရက်၊ ဆုံးဖြတ်နည်းနဲ့ ရွေးမယ့် ခန့်မှန်းရက်ကို ရှင်းထားပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 196 · Request for Proposal
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-5-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1.45
+        y: 0.29
+  - id: reading-5-2
+    chapter: PDF 196 · Request for Proposal · ဆက်ဖတ်ရန်
+    narration: Integration partner ကိုတော့ သီးသန့် RFP နဲ့ မေးနိုင်ပြီး industry နဲ့ package အတွေ့အကြုံ၊ methodology၊ vendor နဲ့ လက်တွဲခဲ့တဲ့ကာလနဲ့ reference တွေ အဓိက စစ်တယ်။ Vendor ရဲ့ ကိုယ်တိုင်ဖြေထားတဲ့အဖြေကို နောက် demo မှာ အလုပ်လုပ်ပုံနဲ့ အတည်ပြုရပါမယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 196 · Request for Proposal
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-5-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1.45
+        y: 0.29
+checks:
+  - type: timing.p95Ms
+    max: 300

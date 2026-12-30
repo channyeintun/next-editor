@@ -1,0 +1,172 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-040-erp-implementation-risk
+  title: Modern ERP 040 · ERP အကောင်အထည်ဖော်မှု ပျက်ကွက်နိုင်တဲ့အကြောင်းကို ခွဲမယ်
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 248–254.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 248
+      - 254
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82040
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 248–250 · ERP litigation examples
+    narration: စာအုပ်က implementation ရက်ကျော်တာနဲ့ ဘတ်ဂျက်ကျော်တာတွေ ဖြစ်ဖူးတဲ့ လေ့လာချက်နဲ့ စတင်ပြီး customer၊ vendor နဲ့ integrator ကြား တရားရေးအငြင်းပွားမှုတွေကို ပြထားပါတယ်။ Waste Management ဘက်က SAP demo ကြောင့် ကိုက်ညီမှုကို မှားသဘောပေါက်ခဲ့တယ်လို့ စွပ်စွဲပါတယ်။ SAP ဘက်ကလည်း requirements နဲ့ customer resource မပြည့်မီခဲ့ဘူးလို့ တုံ့ပြန်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 248–250 · ERP litigation examples
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.45
+        y: 0.94
+  - id: reading-1-2
+    chapter: PDF 248–250 · ERP litigation examples · ဆက်ဖတ်ရန်
+    narration: Marin County က Deloitte ရဲ့ consultant အတွေ့အကြုံကို အငြင်းပွားခဲ့ပြီး Deloitte က အဖွဲ့အစည်း governance နဲ့ ပြောင်းလဲမှုကို လက်ခံနိုင်စွမ်းကို ပြန်ထောက်ပြတယ်။ Major Brands က Epicor မှာ implementation၊ training နဲ့ performance ပြဿနာတွေ ရှိခဲ့တယ်လို့ တင်ပြပြီး နှစ်ဖက်ညှိနှိုင်းပြီး အမှုအဆုံးသတ်ခဲ့တာကို စာအုပ်က ဖော်ပြပါတယ်။ အမှုတစ်ခုစီမှာ ပြောဆိုမှုနဲ့ သက်သေအမျိုးအစားကို ခွဲဖတ်ကြည့်ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 248–250 · ERP litigation examples
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0.94
+  - id: reading-2-1
+    chapter: PDF 250–251 · Risk management process
+    narration: Risk management က မျှော်မထားတဲ့ ပြဿနာ ဖြစ်တဲ့နေ့မှ တုံ့ပြန်တာထက် ဖြစ်နိုင်တဲ့ အဖြစ်အပျက်တွေကို စောစောရှာပြီး ရည်မှန်းချက် ထိခိုက်မှုကို စီမံတဲ့ အလုပ်ပါ။ ဘယ်အန္တရာယ်ကို ဘယ်လောက်အထိ ကုမ္ပဏီ ခံနိုင်မလဲဆိုတဲ့ risk appetite နဲ့ ချိန်ညှိရပါတယ်။ Project team နဲ့ steering committee တို့က ဖြစ်နိုင်တဲ့ risk တွေကို စာရင်းချ၊ ဆွေးနွေးပြီး implementation တစ်လျှောက် ထိန်းချုပ်ရမယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 250–251 · Risk management process
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0.74
+  - id: reading-2-2
+    chapter: PDF 250–251 · Risk management process · ဆက်ဖတ်ရန်
+    narration: စနစ်ရွေးချယ်မှုနဲ့ အကောင်အထည်ဖော်မှုကို သီးခြားသူက အကဲဖြတ်ပေးတဲ့ implementation assurance က risk ကို အမှန်တကယ် ကိုင်တွယ်ထားသလား စစ်နိုင်တဲ့ နည်းတစ်ခုပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 250–251 · Risk management process
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.45
+        y: 0.74
+  - id: reading-3-1
+    chapter: PDF 251–252 · Figure 6-5 · Goals, resources and user contact
+    narration: စာအုပ်က လူတွေရဲ့ ပါဝင်မှုနဲ့ ဆက်သွယ်မှု မရတာက technical ပြဿနာတွေလိုပဲ အရေးကြီးတယ်လို့ ထောက်ပြတယ်။ User ကို စောစောမပါဝင်စေရင် လုပ်နည်းဟောင်းကို ဆက်ကိုင်ထားနိုင်ပြီး စနစ်အသစ် လက်ခံချိန် နောက်ကျနိုင်တယ်။ Figure 6-5 မှာ resource failure ဆိုတာ လူနဲ့ငွေ လျော့ခန့်မှန်းတာ၊ requirements failure ဆိုတာ လုပ်ငန်းလိုအပ်ချက် မပြည့်စုံလို့ နောက်ပိုင်း code အများကြီး ထပ်ရေးရတာပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 251–252 · Figure 6-5 · Goals, resources and user contact
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1
+  - id: reading-3-2
+    chapter: PDF 251–252 · Figure 6-5 · Goals, resources and user contact · ဆက်ဖတ်ရန်
+    narration: Goal failure မှာ အောင်မြင်မှုကို တိုင်းလို့ရတဲ့ ရည်မှန်းချက် မသတ်မှတ်ထားဘူး။ User contact failure မှာ ဆက်သွယ်ရေးနဲ့ သင်ကြားရေး မလုံလောက်ဘူး။ ကိုယ်တွေ့တဲ့ လက္ခဏာကို အရင်းအမြစ်နဲ့ ချိတ်နိုင်ဖို့ ဒီအမျိုးအစားတွေက ကူညီတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 251–252 · Figure 6-5 · Goals, resources and user contact
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1
+  - id: reading-4-1
+    chapter: PDF 252–253 · Governance, methodology and the three parties
+    narration: Governance failure မှာ ခေါင်းဆောင်မှုနဲ့ steering committee ပံ့ပိုးမှု လိုနေတယ်။ Project management failure မှာ မှန်ကန်တဲ့လူ မရွေးမိတာ၊ plan က မဖြစ်နိုင်တာနဲ့ မပြည့်စုံတာတို့ ပါတယ်။ Size failure မှာ scope က အဖွဲ့အစည်း ခံနိုင်တာထက် ကြီးပြီး people management failure မှာ ပူးပေါင်းမှု ပျက်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 252–253 · Governance, methodology and the three parties
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.45
+        y: 0.72
+  - id: reading-4-2
+    chapter: PDF 252–253 · Governance, methodology and the three parties · ဆက်ဖတ်ရန်
+    narration: Methodology failure မှာ လိုတဲ့အလုပ် ကျန်ခဲ့ပြီး consultant failure မှာ အကြံပေးမှု ဒါမှမဟုတ် သူတို့တာဝန်တစ်ပိုင်း ပျက်တယ်။ စာအုပ်က customer က စီမံပြီး ပြောင်းလဲဖို့၊ vendor က အလုပ်လုပ်တဲ့ software နဲ့ support ပေးဖို့၊ integrator က လက်တွေ့ကျတဲ့ မျှော်မှန်းချက်နဲ့ milestone ပြည့်ဖို့ ဆိုပြီး တာဝန်သုံးဖက်ကို တွဲပြထားပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 252–253 · Governance, methodology and the three parties
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1.45
+        y: 0.72
+  - id: reading-5-1
+    chapter: PDF 254 · Degrees of failure
+    narration: ပျက်ကွက်မှု အားလုံး တူညီတဲ့ အဆင့်မဟုတ်ပါဘူး။ စာအုပ်မှာ လုံးဝမအောင်မြင်ဘဲ စနစ်ဟောင်းဆီ ပြန်သွားရတာကို အဆိုးဆုံးအမျိုးအစားလို့ သတ်မှတ်တယ်။ Big failure မှာ ဘတ်ဂျက်နဲ့ အချိန် အများကြီး ကျော်ပြီး ကတိထားတဲ့ functionality အများကြီး မရဘူး။ Mild failure မှာ ကျော်တဲ့ပမာဏနဲ့ လျော့တဲ့ရလဒ် နည်းပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 254 · Degrees of failure
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-5-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 7
+        zoom: 1
+  - id: reading-5-2
+    chapter: PDF 254 · Degrees of failure · ဆက်ဖတ်ရန်
+    narration: Forthcoming failure က အပြင်က ကြည့်ရင် go-live အောင်မြင်သလို မြင်ရပေမဲ့ knowledge transfer၊ security ဒါမှမဟုတ် documentation မပြည့်လို့ နောက်မှ ပျက်နိုင်တဲ့ အမျိုးအစားပါ။ ပြန်ကြည့်ရမှာ go-live ရက်မီမမီတင် မကဘဲ အဖွဲ့က စနစ်ကို ရေရှည် ထိန်းနိုင်ပြီလားဆိုတာပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 254 · Degrees of failure
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-5-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 7
+        zoom: 1.45
+        y: 0.67
+checks:
+  - type: timing.p95Ms
+    max: 300

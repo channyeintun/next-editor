@@ -1,0 +1,172 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-037-change-and-training
+  title: Modern ERP 037 · လူတွေရဲ့ အလုပ်ပြောင်းလဲမှုကို ဘယ်လို ပံ့ပိုးမလဲ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 234–240.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 234
+      - 240
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82037
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 234–235 · Why change management matters
+    narration: ERP ကြောင့် role တစ်ခုက လုပ်ရတဲ့အလုပ် လျော့သွားနိုင်သလို လုံးဝအခြားဌာနဆီ ရွှေ့ရနိုင်တယ်။ ဌာနတစ်ခုချင်းအလိုက်သာ လုပ်ခဲ့တာကနေ အစအဆုံး process အတိုင်း ပူးပေါင်းရတဲ့ပုံ ပြောင်းပါတယ်။ အဲဒီအခါ ဝန်ထမ်းအချင်းချင်း ဆက်ဆံရပုံနဲ့ သတင်းပို့ရမယ့်သူလည်း ပြောင်းနိုင်တယ်။ ဘာကြောင့် ပြောင်းရတာလဲ မရှင်းရင် user က workaround ဟောင်းကို ဆက်သုံးတာ၊ သင်ယူဖို့ တွန့်ဆုတ်တာ ဖြစ်နိုင်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 234–235 · Why change management matters
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+  - id: reading-1-2
+    chapter: PDF 234–235 · Why change management matters · ဆက်ဖတ်ရန်
+    narration: Change management မှာ training၊ communication နဲ့ education ကို တွဲပြီး ဝန်ထမ်းတွေ အကြံပေးနိုင်တဲ့ လမ်းလည်း ဖွင့်ပေးပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 234–235 · Why change management matters
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1
+  - id: reading-2-1
+    chapter: PDF 236 · Figure 6-1 · Leadership and ownership
+    narration: ဇယားရဲ့ အပေါ်ပိုင်းမှာ ဝန်ထမ်းတွေရဲ့ စိုးရိမ်ချက်ကို နားထောင်ဖို့နဲ့ sponsor တို့က ပြောတဲ့အတိုင်း ကိုယ်တိုင် အပြုအမူနဲ့ ဦးဆောင်ဖို့ ပါပါတယ်။ အဖွဲ့အစည်း အဆင့်တိုင်းမှာ ပြောင်းလဲမှုကို ဆက်သယ်မယ့် ခေါင်းဆောင်တွေ ထားသင့်တယ်။ Business case ကို ဝန်ထမ်းတွေ နားလည်အောင် ရှင်းပြီး ပြဿနာရှာတာနဲ့ ဖြေရှင်းနည်း ရွေးတာတွေမှာ ဝင်ပါစေပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 236 · Figure 6-1 · Leadership and ownership
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1
+  - id: reading-2-2
+    chapter: PDF 236 · Figure 6-1 · Leadership and ownership · ဆက်ဖတ်ရန်
+    narration: အဲဒီပါဝင်မှုနဲ့ ရလာဒ်အတွက် အသိအမှတ်ပြုမှု ပေါင်းလိုက်ရင် process အသစ်ကို တာဝန်ယူစိတ် ပိုဖြစ်လာပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 236 · Figure 6-1 · Leadership and ownership
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0.67
+  - id: reading-3-1
+    chapter: PDF 236–238 · Culture, communication and change agents
+    narration: စနစ်အသစ် ရောက်တော့မယ်လို့ အကြောင်းကြားတဲ့အပြင် လူတစ်ယောက်ချင်း အလုပ် ဘယ်လိုပြောင်းမလဲ၊ ဘာမျှော်လင့်ထားလဲ ခွဲပြောရပါတယ်။ Culture အဆင်သင့်ဖြစ်မဖြစ် စစ်ပြီး အထောက်အပံ့ပေးနိုင်သူနဲ့ ခုခံမှုဖြစ်နိုင်တဲ့ နေရာကို ကြိုသိထားပါ။ ပြောင်းလဲမှု သက်ရောက်ပုံကို အစီအစဉ်တစ်လျှောက် ပြန်စစ်ပြီး မမျှော်လင့်ထားတာ ပေါ်ရင် ညှိပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 236–238 · Culture, communication and change agents
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0.76
+  - id: reading-3-2
+    chapter: PDF 236–238 · Culture, communication and change agents · ဆက်ဖတ်ရန်
+    narration: Change agent က အဖွဲ့ကို လမ်းညွှန်ပြီး အတွင်းဆက်ဆံရေး၊ လုပ်ငန်းစဉ် ပြန်ဖွဲ့နိုင်ပုံနဲ့ ငွေကြေးသက်ရောက်မှုကို နားလည်ရတယ်။ Intranet မှာ အခြေအနေတင်တာနဲ့ မိမိအဖွဲ့မှာ ယုံကြည်မှုရထားတဲ့ ဝန်ထမ်းတွေ ပါဝင်စေတာကို စာအုပ်က နည်းလမ်းအဖြစ် ဖော်ပြထားပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 236–238 · Culture, communication and change agents
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.45
+        y: 0.76
+  - id: reading-4-1
+    chapter: PDF 238–240 · Training and Figure 6-2
+    narration: End user တွေကို ခလုတ်နှိပ်နည်းနဲ့ transaction ရိုက်နည်းအပြင် အလုပ်လမ်းကြောင်းအသစ်ကိုပါ သင်ပေးရပါတယ်။ ပြင်ပသင်တန်းက vanilla workflow ကို သင်တာ များနိုင်လို့ ကိုယ့် configuration နဲ့ customization နဲ့ တကယ်လုပ်ရမယ့်အလုပ် ကွာနေတတ်တယ်။ Train-the-trainer မှာ vendor၊ integrator ဒါမှမဟုတ် project team က functional area တစ်ခုစီရဲ့ super user တွေကို အရင် နက်နက်ရှိုင်းရှိုင်း သင်ပေးတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 238–240 · Training and Figure 6-2
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.45
+        y: 0.87
+  - id: reading-4-2
+    chapter: PDF 238–240 · Training and Figure 6-2 · ဆက်ဖတ်ရန်
+    narration: သူတို့က နောက်မှ ကိုယ့်ဌာနထဲမှာ လုပ်ငန်းအတိုင်း ပြန်သင်ပေးတယ်။ Figure 6-2 က go-live မတိုင်ခင် အနည်းဆုံး ရက်ခြောက်ဆယ် ကြိုစဖို့နဲ့ classroom၊ web tutorial၊ hands-on simulation ကို လိုက်ဖက်သလို သုံးဖို့ ဖော်ပြထားတယ်။ Go-live ပြီးရင် refresher training လည်း ဆက်လိုပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 238–240 · Training and Figure 6-2
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 7
+        zoom: 1.45
+        y: 0.87
+  - id: reading-5-1
+    chapter: PDF 240 · Super Users
+    narration: Super user ကို power user လို့လည်း ခေါ်တယ်။ သူက ERP နည်းပညာနဲ့ ဌာနထဲက process နှစ်ခုစလုံး နားလည်လို့ transaction အခက်အခဲ၊ အမှားအရင်းအမြစ်နဲ့ ဌာနခြား ချိတ်ထားတဲ့အဆင့်တွေမှာ ပထမဆုံး ကူညီပေးနိုင်တယ်။ End user၊ IT နဲ့ consultant ကြား အကြောင်းအရာကို ဘာသာပြန်ပေးရသလို functional specification ရေးတာလည်း ပါနိုင်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 240 · Super Users
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-5-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 7
+        zoom: 1.45
+        y: 0.57
+  - id: reading-5-2
+    chapter: PDF 240 · Super Users · ဆက်ဖတ်ရန်
+    narration: Programmer ရေးပြီးတဲ့နောက် customization ကို စမ်းသပ်ပြီး တခြား process နဲ့ data ကို ထိခိုက်သွားသလား ကြည့်တယ်။ ဒါကြောင့် စနစ်ကို ကောင်းကောင်းသိရုံအပြင် စိတ်ရှည်ပြီး ရှင်းပြတတ်ဖို့လည်း လိုပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 240 · Super Users
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-5-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 7
+        zoom: 1.45
+        y: 0.57
+checks:
+  - type: timing.p95Ms
+    max: 300

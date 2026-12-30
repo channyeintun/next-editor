@@ -1,0 +1,143 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-059-warehouse-and-transport
+  title: Modern ERP 059 · ဂိုဒေါင်မှာ နေရာချ၊ ရေတွက်ပြီး သယ်ယူရေး ချိတ်မယ်
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 369–372.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 369
+      - 372
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82059
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 369–370 · WMS movement and master data
+    narration: WMS မှာ ပစ္စည်းလက်ခံ၊ နေရာချ၊ အော်ဒါအလိုက်ထုတ်၊ တင်ပို့တဲ့အလုပ်တွေကို စီတယ်။ စာအုပ်ထဲမှာ လက်ကိုင်ကိရိယာက ညွှန်ကြားလို့ ဝန်ထမ်းတစ်ယောက် အသစ်ရောက်တဲ့ပစ္စည်း နေရာချပြီး အနီးက ပစ္စည်းကို ရေတွက်၊ နောက်တစ်ဆင့် ပို့စရာကို ထုတ်ပေးပုံ ပြထားတယ်။ မကြာခဏရွေ့တဲ့ ပစ္စည်းကို ရှေ့နား၊ ဖြည်းဖြည်းရွေ့တာကို နောက်နားထားလို့ သွားရတဲ့အချိန် လျော့နိုင်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 369–370 · WMS movement and master data
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+  - id: reading-1-2
+    chapter: PDF 369–370 · WMS movement and master data · ဆက်ဖတ်ရန်
+    narration: Bin တစ်ခုစီရဲ့ သီးခြားလိပ်စာနဲ့ အရွယ်အစား၊ သိုလှောင်နိုင်မှုကို သိဖို့လိုတယ်။ ပစ္စည်း master data မှာ အလေးချိန်၊ အတိုင်းအတာ၊ အန္တရာယ်ရှိမှုနဲ့ ပုပ်သိုးနိုင်မှု ပါမှ လုံခြုံပြီး သက်တမ်းမကျော်ခင် ထုတ်နိုင်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 369–370 · WMS movement and master data
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1
+  - id: reading-2-1
+    chapter: PDF 370–371 · Putaway and picking strategies
+    narration: အသစ်ရောက်လာတဲ့ပစ္စည်းကို အလွတ် bin ထဲထားမလား၊ ရှိပြီးသား stock နဲ့ပေါင်းမလား၊ အဝင်အထွက်နှုန်းအလိုက် ခွဲထားမလားဆိုတာ putaway strategy ပါ။ ပြန်ထုတ်ဖို့ FIFO၊ LIFO ဒါမှမဟုတ် သက်တမ်းအရင်ကုန်မယ့် batch ကို ဦးစားပေးတဲ့ ရွေးချယ်မှုတွေ ရှိတယ်။ Two-step picking က အော်ဒါအများကြီးအတွက် အစုလိုက်ထုတ်ပြီး staging area မှာ တစ်အော်ဒါချင်း ပြန်ခွဲတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 370–371 · Putaway and picking strategies
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.45
+        y: 0.8
+  - id: reading-2-2
+    chapter: PDF 370–371 · Putaway and picking strategies · ဆက်ဖတ်ရန်
+    narration: Wave picking က သယ်ယာဉ်၊ လမ်းကြောင်းနဲ့ ထွက်မယ့်အချိန် တူတာတွေကို တစ်လှိုင်းတည်း စုထုတ်တယ်။ Serpentine picking က လမ်းကြားတစ်ခုကို တစ်ဖက်ကသွားပြီး နောက်တစ်ခုကို ပြန်ဆင်းလို့ မလိုတဲ့ လမ်းလျှောက်ချိန် လျှော့တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 370–371 · Putaway and picking strategies
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0.8
+  - id: reading-3-1
+    chapter: PDF 371–372 · Inventory counting
+    narration: ဂိုဒေါင်တစ်လုံးစာ ပိတ်ပြီး ရေတွက်တာက လက်ကျန်ကို ပြန်စစ်နိုင်ပေမဲ့ လည်ပတ်မှု ရပ်ရတယ်။ Cycle counting က သတ်မှတ်ထားတဲ့နေရာက ပစ္စည်းအုပ်စု အနည်းငယ်စီကို အချိန်ခွဲပြီး ရေတွက်တယ်။ စာအုပ်ထဲက ဥပမာမှာ လစဉ် ပစ္စည်းစုစုပေါင်းရဲ့ ဆယ့်နှစ်ပုံတစ်ပုံ စစ်တယ်။ သာမန် cycle counting မှာ စစ်နေတဲ့ bin ကို ယာယီမသုံးနိုင်သလို dynamic cycle counting ပံ့ပိုးရင် လည်ပတ်မှု ဆက်ထားနိုင်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 371–372 · Inventory counting
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1
+  - id: reading-3-2
+    chapter: PDF 371–372 · Inventory counting · ဆက်ဖတ်ရန်
+    narration: စနစ်တကျ ရေတွက်တာက တိကျမှုတိုးစေပေမဲ့ နှစ်ပတ်လည် အပြည့်စစ်ဆေးဖို့ လိုမလိုကို သီးခြားဆုံးဖြတ်ရတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 371–372 · Inventory counting
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1
+  - id: reading-4-1
+    chapter: PDF 372 · Transportation management
+    narration: TMS မှာ supplier ဆီက စက်ရုံအဝင်၊ စက်ရုံက customer အထွက်နဲ့ စက်ရုံအချင်းချင်း ရွှေ့တာကို စီမံတယ်။ အော်ဒါတွေကို shipment အဖြစ် ပေါင်းပြီး ကား၊ ရထား၊ သင်္ဘော ဒါမှမဟုတ် လေယာဉ်၊ carrier နဲ့ route ကို ရွေးတယ်။ ရည်ရွယ်ချက်က customer မျှော်လင့်တဲ့အချိန်ကို ထိန်းပြီး ပို့စရိတ် သက်သာစေဖို့ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 372 · Transportation management
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.45
+        y: 0.72
+  - id: reading-4-2
+    chapter: PDF 372 · Transportation management · ဆက်ဖတ်ရန်
+    narration: သတ်မှတ်ချိန်၊ dispatch နဲ့ လမ်းမှာဖြစ်တဲ့ exception တွေကို လိုက်ကြည့်နိုင်ပြီး freight charges တွက်တာနဲ့ စာရင်းရှင်းတာပါ ချိတ်နိုင်တယ်။ WMS ရဲ့ bin လိပ်စာနဲ့ TMS ရဲ့ ခရီးလမ်းကြောင်းကို သီးခြား မြင်ထားပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 372 · Transportation management
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.45
+        y: 0.72
+checks:
+  - type: timing.p95Ms
+    max: 300

@@ -1,0 +1,167 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-001-course-roadmap
+  title: Modern ERP 001 · Modern ERP စာအုပ်မှာ ဘာတွေ သင်ရမလဲ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 10–18.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 10
+      - 18
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82001
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 10–11 · Contents · Foundations
+    narration: ဒီသင်တန်းမှာ Marianne Bradford ရဲ့ Modern ERP တတိယအကြိမ်ထုတ်ကို အစဉ်လိုက် ဖတ်သွားမယ်။ စာအုပ်ခေါင်းစဉ်ထဲက Select၊ Implement နဲ့ Use ဆိုတဲ့ စကားလုံးသုံးလုံးကို မှတ်ထားပါ။ ဘယ် ERP ကို ရွေးမလဲ၊ ရွေးပြီးရင် ဘယ်လို တပ်ဆင်အကောင်အထည်ဖော်မလဲ၊ အလုပ်ထဲမှာ ဘယ်လို သုံးမလဲဆိုတာကို စာအုပ်က အဆင့်ဆင့် သင်ပေးတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 10–11 · Contents · Foundations
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+  - id: reading-1-2
+    chapter: PDF 10–11 · Contents · Foundations · ဆက်ဖတ်ရန်
+    narration: အဲဒီဆုံးဖြတ်ချက်တွေ မချခင် ပထမအခန်းမှာ ERP က ဘာကို ပေါင်းစည်းပေးသလဲ၊ ကုမ္ပဏီတစ်ခုက ဘယ်အချိန် လိုလာသလဲ၊ ရလာမယ့် အကျိုးနဲ့ ကုန်ကျစရိတ် ဘယ်လို ယှဉ်မလဲဆိုတာ သင်မယ်။ ဒုတိယအခန်းမှာ client နဲ့ server၊ relational database၊ SQL၊ configuration၊ cloud နဲ့ mobile သုံးပုံကို ဆက်ဖတ်မယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 10–11 · Contents · Foundations
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1
+  - id: reading-2-1
+    chapter: PDF 11 · Contents · Process redesign and mapping
+    narration: နည်းပညာကို သိပြီဆိုရင် အဲဒီစနစ်ပေါ် တင်မယ့် အလုပ်ကို ကြည့်ရမယ်။ အခန်း ၃ မှာ လက်ရှိ process ထဲက ပိတ်ဆို့နေတဲ့နေရာတွေကို ရှာပြီး အစအဆုံး ပြန်ဒီဇိုင်းချမလား၊ အဆင့်လိုက် ပြုပြင်မလား ခွဲသင်မယ်။ အခန်း ၄ မှာတော့ အလုပ်တစ်ခုကို ဘယ်သူစလဲ၊ ဘယ်အဆင့်မှာ ဆုံးဖြတ်ရလဲ၊ တာဝန် ဘယ်သူ့ဆီ လွှဲသွားလဲဆိုတာ process map နဲ့ ပြမယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 11 · Contents · Process redesign and mapping
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1
+  - id: reading-2-2
+    chapter: PDF 11 · Contents · Process redesign and mapping · ဆက်ဖတ်ရန်
+    narration: နားလည်မှုကို စစ်ဖို့ စာအုပ်ထဲက Electric City နဲ့ Fit Gear ပုံတွေပေါ်မှာ အလုပ်လမ်းကြောင်းကို ကိုယ်တိုင် လိုက်ဖတ်ရမယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 11 · Contents · Process redesign and mapping
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.45
+        y: 0.67
+  - id: reading-3-1
+    chapter: PDF 11–13 · Contents · Planning through support
+    narration: အခန်း ၅ က ERP project အတွက် လိုအပ်ချက် ချမှတ်တာ၊ business case တည်ဆောက်တာနဲ့ package ရွေးချယ်တာကို သင်ပေးမယ်။ စနစ်ရွေးပြီးမှ အခက်အခဲတွေ ပြေလည်သွားတာ မဟုတ်ပါဘူး။ အခန်း ၆ မှာ project ကို စီမံတာ၊ စနစ်ပြင်ဆင်တာ၊ data ဟောင်း ပြောင်းရွှေ့တာ၊ စမ်းသပ်တာနဲ့ အသုံးပြုသူကို လေ့ကျင့်ပေးတာတွေ ပါတယ်။ Go-live ပြီးတဲ့အခါ စနစ်ဆက်လည်ပတ်ဖို့ ပံ့ပိုးထိန်းသိမ်းတဲ့အလုပ်ကိုလည်း အဲဒီအခန်းမှာ ဆက်သင်မယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 11–13 · Contents · Planning through support
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1
+  - id: reading-4-1
+    chapter: PDF 13–14 · Contents · Finance, sales and CRM
+    narration: အခန်း ၇ က စာရင်းပိတ်တာ၊ ပေးရန်နဲ့ ရရန်ရှိငွေကို မှတ်တာ၊ အတွင်းပိုင်း စရိတ်တွက်တာနဲ့ ပိုင်ဆိုင်မှု စီမံတာတို့ကို ခွဲပြတယ်။ အခန်း ၈ မှာ အရောင်းအမှာစာ ဘယ်လို စတင်ပြီး ငွေတောင်းခံတဲ့အဆင့်ဆီ ရောက်သလဲ လိုက်ကြည့်မယ်။ ဝယ်သူနဲ့ အဆက်အသွယ် စီမံတဲ့ CRM နဲ့ အဖွဲ့ထဲက အသိပညာကို သိမ်းပြီး ပြန်သုံးနိုင်အောင် လုပ်တဲ့ knowledge management ကိုလည်း သင်မယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 13–14 · Contents · Finance, sales and CRM
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1
+  - id: reading-5-1
+    chapter: PDF 15 · Contents · Supply chain, HCM and controls
+    narration: အခန်း ၉ မှာ ဝယ်ယူခြင်း၊ ကုန်သိုလှောင်ခြင်း၊ သယ်ယူခြင်း၊ ထုတ်လုပ်ခြင်းနဲ့ အရည်အသွေးစစ်ခြင်းတို့ supply chain ထဲမှာ ဘယ်လို ချိတ်ဆက်သလဲ ကြည့်မယ်။ အခန်း ၁၀ မှာ ဝန်ထမ်းခန့်တာကနေ payroll၊ benefits နဲ့ employee self-service အထိ သင်မယ်။ အခန်း ၁၁ မှာတော့ အချက်အလက် မှန်ကန်ဖို့၊ ဝင်ရောက်ခွင့်ကို ထိန်းဖို့နဲ့ ERP project ကို စစ်ဆေးအကဲဖြတ်ဖို့ ဘာတွေလိုလဲ ဆိုတာ လေ့လာမယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 15 · Contents · Supply chain, HCM and controls
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-5-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1
+  - id: reading-6-1
+    chapter: PDF 17 · Contents · Analytics
+    narration: နောက်ဆုံးအခန်းမှာ ERP ထဲမှာ စုလာတဲ့ data ကနေ ဘာကို သိနိုင်သလဲ မေးမယ်။ ဖြစ်ခဲ့တာကို ဖော်ပြတာ၊ နောင်ဖြစ်နိုင်တာကို ခန့်မှန်းတာနဲ့ ဘာလုပ်သင့်သလဲ ဆုံးဖြတ်ရာမှာ ကူညီတာတို့ကို ခွဲကြည့်မယ်။ Data warehouse၊ balanced scorecard နဲ့ data governance ကိုလည်း ဆက်သင်မယ်။ ဒီအခန်းရောက်တဲ့အခါ ရှေ့အခန်းတွေမှာ ဖတ်ခဲ့တဲ့ transaction နဲ့ အခု ဆုံးဖြတ်ချက်ချရာမှာ သုံးတဲ့ data ကို ဆက်စပ်မြင်နိုင်မယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 17 · Contents · Analytics
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-6-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 8
+        zoom: 1
+  - id: reading-7-1
+    chapter: PDF 18 · Preface · Reading the third edition
+    narration: Preface မှာ စာရေးသူက vendor တစ်ဦးရဲ့ software သုံးနည်းကို အဓိက မထားဘဲ ERP အခြေခံတွေကို သင်ပေးမယ်လို့ ရှင်းထားတယ်။ ပုံတွေ၊ screen တွေနဲ့ ဈေးကွက်ဆိုင်ရာ ဖော်ပြချက်တွေကို ၂၀၁၅ ထုတ် စာအုပ်ရဲ့ အခြေအနေအတိုင်း ဖတ်ပါမယ်။ သင်ခန်းစာတစ်ခုစီမှာ ပြထားတဲ့ PDF စာမျက်နှာကို ဖတ်ပြီး ပုံထဲက ဆက်နွှယ်မှု၊ ဆုံးဖြတ်ချက်နဲ့ အကျိုးဆက်ကို ကိုယ့်စကားနဲ့ ပြန်ရှင်းကြည့်ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 18 · Preface · Reading the third edition
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-7-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 9
+        zoom: 1
+  - id: reading-7-2
+    chapter: PDF 18 · Preface · Reading the third edition · ဆက်ဖတ်ရန်
+    narration: အခန်းအဆုံးရောက်တိုင်း စာအုပ်ထဲက Review နဲ့ Questions to Consider ကို ပြန်ကိုင်ပြီး ကိုယ်ဖတ်ခဲ့တဲ့နေရာနဲ့ ချိတ်ဆက်သွားမယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 18 · Preface · Reading the third edition
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-7-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 9
+        zoom: 1.45
+        y: 0.67
+checks:
+  - type: timing.p95Ms
+    max: 300

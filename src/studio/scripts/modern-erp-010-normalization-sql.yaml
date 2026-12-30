@@ -1,0 +1,114 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-010-normalization-sql
+  title: Modern ERP 010 · STUDENT ဇယားကို ခွဲပြီး INVENTORY ကို SQL နဲ့ ဖတ်မယ်
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 73–79.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 73
+      - 79
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82010
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 73–74 · First normal form
+    narration: ပထမ STUDENT ဇယားမှာ Bradford နဲ့ Keller တို့အတွက် ဘာသာရပ် တစ်ခုထက်ပို တွေ့ရတယ်။ ဘာသာရပ်အုပ်စု ထပ်နေတဲ့ ပုံစံက 1NF မပြည့်သေးဘူး။ 1NF ပြောင်းတဲ့အခါ field တစ်ခုမှာ value တစ်ခုပဲ ထားပြီး ကျောင်းသားနဲ့ ဘာသာရပ် တွဲဖက်မှုတစ်ခုစီအတွက် row ခွဲတယ်။ ဒီဇယားမှာ Student_No တစ်ခုတည်းက row တစ်ကြောင်းကို မသတ်မှတ်နိုင်တော့ပါဘူး။ Student_No နဲ့ Subject ကို တွဲယူမှ ဘယ် row လဲ သိနိုင်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 73–74 · First normal form
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+  - id: reading-2-1
+    chapter: PDF 75 · Second normal form
+    narration: စာမျက်နှာပေါ်က 1NF ဇယားမှာ Bradford ရဲ့ အသက်နဲ့ လိပ်စာ ဘယ်နှကြောင်း ထပ်နေလဲ ကြည့်ပါ။ အဲဒီ non-key fields တွေကို သိဖို့ Student_No တစ်ခုတည်း လုံလောက်ပြီး Subject ကို တွဲသိဖို့ မလိုပါဘူး။ Composite key တစ်ပိုင်းပေါ်ပဲ မူတည်တဲ့ partial dependency ကို ဖယ်ဖို့ ကျောင်းသားအချက်အလက်ကို STUDENT ထဲမှာ တစ်ကြောင်းစီထားပြီး ဘာသာရပ်တွဲဖက်မှုကို SUBJECT မှာ သီးသန့် ထားတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 75 · Second normal form
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1
+  - id: reading-2-2
+    chapter: PDF 75 · Second normal form · ဆက်ဖတ်ရန်
+    narration: အဲဒီ SUBJECT ဇယားရဲ့ row ကိုတော့ Student_No နဲ့ Subject နှစ်ခု တွဲဖော်ထုတ်ရတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 75 · Second normal form
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0.67
+  - id: reading-3-1
+    chapter: PDF 76–77 · Third normal form
+    narration: STUDENT ဇယား 2NF ရောက်ပြီဆိုပေမဲ့ စာအုပ်နမူနာမှာ City နဲ့ State ကို Student_No က တိုက်ရိုက် သတ်မှတ်တာ မဟုတ်ဘဲ Zip_Code က သတ်မှတ်တယ်။ Intermediate field ကို အားကိုးတဲ့ ဒီဆက်နွှယ်မှုကို transitive dependency လို့ ခေါ်တယ်။ ဒါကြောင့် ZIP_CODE ဇယားထဲမှာ Zip_Code ကို primary key ထားပြီး City နဲ့ State ယူထားတယ်။ STUDENT ထဲမှာ Zip_Code က foreign key အဖြစ် ကျန်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 76–77 · Third normal form
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1
+  - id: reading-3-2
+    chapter: PDF 76–77 · Third normal form · ဆက်ဖတ်ရန်
+    narration: နောက် PDF စာမျက်နှာက ဇယားနှစ်ခုကို ကြည့်ပြီး Bradford ရဲ့ မြို့ကို ဘယ် field လိုက်ပြီး သိရလဲ ပြန်ဖြေပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 76–77 · Third normal form
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1
+  - id: reading-4-1
+    chapter: PDF 78–79 · SELECT from INVENTORY
+    narration: ERP သုံးသူက GUI ပေါ်မှာပဲ မြင်ရပေမဲ့ database ကို မေးတဲ့ query ကို SQL နဲ့ ရေးနိုင်တယ်။ စာအုပ်ထဲက query မှာ FROM က INVENTORY ကို ရွေးတယ်။ WHERE က Unit_Cost တစ်ရာထက် ကြီးတဲ့ row ပဲ ယူတယ်။ SELECT က ရလာတဲ့ row ထဲက Inventory_No နဲ့ Quantity_on_Hand နှစ်ခုကိုပဲ ပြပေးတယ်။ Figure 2-7 မှာ ဘယ်ပစ္စည်း ကျန်မလဲ ခန့်မှန်းပြီး နောက် PDF စာမျက်နှာက ၇၇၈၈၉ နဲ့ ၁၄ ဆိုတဲ့ result နဲ့ တိုက်ကြည့်ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 78–79 · SELECT from INVENTORY
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1
+checks:
+  - type: timing.p95Ms
+    max: 300

@@ -1,0 +1,141 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-008-erp-architecture
+  title: Modern ERP 008 · Mainframe ကနေ three-tier အထိ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 57–64.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 57
+      - 64
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82008
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 57–59 · Availability and the mainframe
+    narration: ERP အလုပ်မလုပ်တော့ရင် ဝန်ထမ်းတွေသာ မကဘဲ ဝယ်သူ၊ supplier နဲ့ လုပ်ဖော်ကိုင်ဖက်တွေပါ လိုအပ်တဲ့ data ရယူလို့ မရတော့နိုင်တယ်။ စနစ်ကို လည်ပတ်နေစဉ် patch၊ configuration နဲ့ interface တွေကိုပါ ဆက်ထိန်းရတာကြောင့် ဘယ်အစိတ်အပိုင်းက ဘာလုပ်သလဲ သိဖို့လိုတယ်။ Mainframe ပုံစံမှာ တွက်ချက်မှုကို ဗဟို host က လုပ်ပြီး terminal က keystroke ပို့တာနဲ့ result ပြတာကို တာဝန်ယူတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 57–59 · Availability and the mainframe
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+  - id: reading-1-2
+    chapter: PDF 57–59 · Availability and the mainframe · ဆက်ဖတ်ရန်
+    narration: ဒီပုံစံနဲ့ သုံးခဲ့တဲ့ legacy application တွေမှာ အရောင်းစနစ်နဲ့ စာရင်းစနစ် သတင်းမဖလှယ်နိုင်ရင် order-to-cash ကွဲသွားပြီး customer data ကို နှစ်ခါသွင်းရတတ်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 57–59 · Availability and the mainframe
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1
+  - id: reading-2-1
+    chapter: PDF 60–61 · Figure 2-2 · Two tiers
+    narration: Client က request ပို့ပြီး server က ကွန်ရက်ပေါ်ကနေ response ပြန်ပေးပုံကို ရှေ့ PDF စာမျက်နှာရဲ့ Figure 2-1 အကြောင်း စာပိုဒ်မှာ ဖတ်နိုင်တယ်။ Figure 2-2 ရဲ့ ပထမ option မှာ fat client က user ကို ပြတာ၊ input လက်ခံတာနဲ့ credit check လို business rule ကို တာဝန်ယူတယ်။ Database ရဲ့ storage နဲ့ retrieval ကို ဆက်သွယ်ပေးတဲ့ data access logic ကတော့ server ဘက်မှာ ရှိတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 60–61 · Figure 2-2 · Two tiers
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1
+  - id: reading-2-2
+    chapter: PDF 60–61 · Figure 2-2 · Two tiers · ဆက်ဖတ်ရန်
+    narration: နောက် PDF စာမျက်နှာက ဒုတိယ option မှာ thin client ဆီမှာ presentation ပဲ ကျန်တယ်။ Business rule နဲ့ data access နှစ်ခုလုံး server ပေါ် ရောက်သွားတာကြောင့် server နဲ့ ပိုအကြိမ်ကြိမ် ဆက်သွယ်ရတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 60–61 · Figure 2-2 · Two tiers
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1
+  - id: reading-3-1
+    chapter: PDF 62 · Two-tier constraints
+    narration: Client အများအပြားက server ပေါ်က data ကို တစ်ပြိုင်နက် ကိုင်နိုင်ပြီး ပြင်ခွင့်ရှိသူကို စနစ်က ကန့်သတ်ပေးတယ်။ ဒါပေမဲ့ server နဲ့ client အားလုံးကြားက connection ထိန်းရတဲ့ အလုပ်က ဆက်နိုင်တဲ့ user အရေအတွက်ကို ကန့်သတ်နိုင်တယ်။ Application code ကို client တစ်လုံးချင်း တင်ထားရင် version အားလုံး တူနေဖို့လည်း ထိန်းရမယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 62 · Two-tier constraints
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1
+  - id: reading-3-2
+    chapter: PDF 62 · Two-tier constraints · ဆက်ဖတ်ရန်
+    narration: Two-tier တည်ဆောက်ရ တိုတောင်းပေမဲ့ အင်တာနက်ပေါ်က network မြန်နှုန်းနဲ့ လွှဲရမယ့် data ပမာဏက အသုံးပြုရတဲ့ အမြန်နှုန်းကို သက်ရောက်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 62 · Two-tier constraints
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1.45
+        y: 0.67
+  - id: reading-4-1
+    chapter: PDF 64 · Figure 2-3 · Three tiers
+    narration: Figure 2-3 မှာ အလွှာနာမည်တွေ ကျန်နေတာကို အပေါ်ကနေ အောက်ကို ဖတ်ပါ။ Client tier မှာ presentation၊ application tier မှာ business logic၊ database tier မှာ data access ရှိတယ်။ Application tier ကို အလယ်တင်လိုက်တော့ business rule ပြင်တာနဲ့ client စက်တိုင်းမှာ code သွားတင်ရမယ့် အလုပ်ကို သက်သာစေတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 64 · Figure 2-3 · Three tiers
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 8
+        zoom: 1
+  - id: reading-4-2
+    chapter: PDF 64 · Figure 2-3 · Three tiers · ဆက်ဖတ်ရန်
+    narration: အလွှာတွေရဲ့ တာဝန်ကွဲတော့ တစ်လွှာစီအတွက် access control သတ်မှတ်နိုင်သလို စနစ်ကြီးလာတဲ့အခါ server ထပ်ထည့်ဖို့လည်း လွယ်လာတယ်။ အခန်းထဲက SAP R/3 အမည်မှာ R က real-time ကို၊ ၃ က tier သုံးလွှာကို ရည်ညွှန်းတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 64 · Figure 2-3 · Three tiers
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 8
+        zoom: 1.45
+        y: 0.67
+checks:
+  - type: timing.p95Ms
+    max: 300

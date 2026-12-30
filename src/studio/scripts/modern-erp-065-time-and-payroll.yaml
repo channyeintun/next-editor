@@ -1,0 +1,143 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-065-time-and-payroll
+  title: Modern ERP 065 · အလုပ်ချိန်ကနေ လစာစာရင်းအထိ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 413–416.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 413
+      - 416
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82065
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 413 · Time and attendance
+    narration: နယ်မြေအများကြီးနဲ့ အချိန်ဇုန်အမျိုးမျိုးမှာ ဝန်ထမ်းတွေ အလုပ်လုပ်ရင် ဘယ်နှနာရီ လုပ်ခဲ့လဲဆိုတာ စာရင်းတစ်ခုမှာ စုရခက်ပါတယ်။ ဝန်ထမ်းက shared kiosk၊ time clock၊ ကွန်ပျူတာ ဒါမှမဟုတ် ဖုန်းကနေ ကိုယ့်အချိန်ကို ထည့်ပြီး ပြန်ကြည့်နိုင်ပါတယ်။ မန်နေဂျာကတော့ အလုပ်ချိန်၊ ပျက်ကွက်တာနဲ့ ခွင့်ရက်တို့ကို အတည်ပြုပေးတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 413 · Time and attendance
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+  - id: reading-1-2
+    chapter: PDF 413 · Time and attendance · ဆက်ဖတ်ရန်
+    narration: Schedule ဆွဲတဲ့အခါ ဘယ်သူ အားလဲဆိုတာအပြင် ကျွမ်းကျင်မှု၊ လက်မှတ်၊ လုပ်ပြီးသားနာရီနဲ့ အချိန်ပိုပါ ကြည့်နိုင်လို့ လိုတဲ့လူအရေအတွက်ကို ညှိရတာ ပိုလွယ်ပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 413 · Time and attendance
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.45
+        y: 0.67
+  - id: reading-2-1
+    chapter: PDF 414 · Time data as evidence
+    narration: စာအုပ်ထဲမှာ Smith နဲ့ Jones ကို အလုပ်တစ်မျိုးတည်း လုပ်ချိန်နဲ့ ယှဉ်ပြထားပါတယ်။ အရည်အသွေးတူတဲ့အလုပ်ကို Smith က ခြောက်နာရီနဲ့ ပြီးတယ်။ Jones က ငါးနာရီနဲ့ ပြီးပါတယ်။ အရည်အသွေးတူတယ်ဆိုတဲ့ အချက်ပါမှ အဲဒီအလုပ်ပေါ် နှိုင်းယှဉ်လို့ ရမှာပါ။ မှတ်ထားတဲ့ အချိန်ကို customer ဆီ အလုပ်ချိန်အလိုက် ငွေတောင်းဖို့၊ job cost တွက်ဖို့၊ performance အကဲဖြတ်ဖို့ သုံးပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 414 · Time data as evidence
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1
+  - id: reading-2-2
+    chapter: PDF 414 · Time data as evidence · ဆက်ဖတ်ရန်
+    narration: တစ်ယောက်အစား တစ်ယောက် clock in လုပ်တာကို စစ်ဖို့ လက်ဗွေအခြေပြု စနစ်သုံးတာကို စာအုပ်က control ဥပမာအနေနဲ့ ပြထားပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 414 · Time data as evidence
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.45
+        y: 0.67
+  - id: reading-3-1
+    chapter: PDF 415 · Job pricing and payroll inputs
+    narration: Job pricing လုပ်တဲ့အခါ ရာထူးတစ်ခုရဲ့ လုပ်ပိုင်ခွင့်နဲ့ တာဝန်အပေါ် အမှတ်ပေးပြီး သက်ဆိုင်ရာဒေသနဲ့ လုပ်ငန်းမှာ အလားတူအလုပ်ကို ဘယ်လောက်ပေးသလဲပါ ထည့်ကြည့်တယ်။ အဲဒီကနေ ရာထူးအတွက် pay scale ဆုံးဖြတ်ပါတယ်။ သတ်မှတ်လစာအပြင် ထုတ်လုပ်မှု၊ အမြတ်၊ အဖွဲ့လိုက်ပူးပေါင်းမှုတို့ကို ဆုချတဲ့ variable pay လည်း ရှိနိုင်ပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 415 · Job pricing and payroll inputs
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1
+  - id: reading-3-2
+    chapter: PDF 415 · Job pricing and payroll inputs · ဆက်ဖတ်ရန်
+    narration: Payroll မှာ စုစုပေါင်းလစာ၊ အခွန်ဖြတ်ငွေနဲ့ ခံစားခွင့်တွေ တွက်ဖို့ ဝန်ထမ်း master data၊ အတည်ပြုပြီးသား အလုပ်ချိန်၊ benefit ရွေးချယ်မှုနဲ့ ပြန်အမ်းရမယ့် ခရီးစရိတ်တွေကို သက်ဆိုင်ရာ module တွေကနေ ယူပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 415 · Job pricing and payroll inputs
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0.67
+  - id: reading-4-1
+    chapter: PDF 416 · Payroll posting
+    narration: လစာတွက်ပြီးရင် ERP မှာ ငွေထုတ်ပေးတဲ့အဆင့်နဲ့ စာရင်းသွင်းတဲ့အဆင့် နှစ်ခုလုံး ဆက်လုပ်ပါတယ်။ Payroll ရလဒ်နဲ့ အလုပ်ရှင်ဘက်က ကျသင့်တဲ့ payroll tax တွေကို general ledger မှာ expense နဲ့ liability အနေနဲ့ တင်ပါတယ်။ ဝန်ထမ်းရမယ့်ငွေကိုတော့ direct deposit နဲ့ ပို့နိုင်ပါတယ်။ စာအုပ်မှာ payroll သီးသန့် ဘဏ်အကောင့်သုံးပြီး ထိန်းတဲ့နည်းကို ပြထားတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 416 · Payroll posting
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1
+  - id: reading-4-2
+    chapter: PDF 416 · Payroll posting · ဆက်ဖတ်ရန်
+    narration: ပေးရမယ့်လစာ စုစုပေါင်းလောက်ပဲ ထည့်ထားပြီး ဝန်ထမ်းအားလုံး ငွေလက်ခံပြီးချိန်မှာ ကျန်ငွေ သုည ဖြစ်မဖြစ် စစ်နိုင်ပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 416 · Payroll posting
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.45
+        y: 0.67
+checks:
+  - type: timing.p95Ms
+    max: 300

@@ -1,0 +1,139 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-017-technology-enabled-redesign
+  title: Modern ERP 017 · ERP ရဲ့ စံလုပ်ငန်းပုံစံနဲ့ Process ပြန်ဒီဇိုင်း
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 111–117.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 111
+      - 117
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82017
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 111–112 · Clean slate costs and ERP constraints
+    narration: Clean slate နည်းက ပြိုင်ဘက်လိုက်တုဖို့ ခက်တဲ့ လုပ်ငန်းပုံစံ ထွက်လာနိုင်ပေမဲ့ expert အချိန်၊ ဘတ်ဂျက်နဲ့ လေ့လာမှု အများကြီး လိုတယ်။ Process ပြီးမှ အသုံးချမယ့် နည်းပညာကို တည်ဆောက်ရတာက နောက်ထပ် project ပါ။ ERP နဲ့ ပြောင်းတဲ့အခါ package ထဲက သုံးပြီးသား practice တွေကို အခြေခံလို့ စဉ်းစားရမယ့် လမ်းကြောင်း ပိုရှင်းလာတယ်။ နည်းပညာရှိသမျှနဲ့ ဒီဇိုင်းအတွက် ကန့်သတ်ချက်လည်း ပါလာတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 111–112 · Clean slate costs and ERP constraints
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+  - id: reading-1-2
+    chapter: PDF 111–112 · Clean slate costs and ERP constraints · ဆက်ဖတ်ရန်
+    narration: အရင် process ကိုပဲ software အသစ်နဲ့ ထပ်လုပ်ရင် စရိတ်တက်ပြီး အလုပ်ပုံစံ မကောင်းတာ ဆက်ကျန်နိုင်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 111–112 · Clean slate costs and ERP constraints
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1
+  - id: reading-2-1
+    chapter: PDF 113–114 · Figure 3-3 · Ordering the decisions
+    narration: Figure 3-3 ရဲ့ မြားတွေ မပေါ်တဲ့အတွက် clean slate လမ်းကြောင်းကို ပုံထဲက label တွေနဲ့ ရှေ့စာပိုဒ်က လုပ်ပုံအတိုင်း တွဲဖတ်ပါ။ လက်ရှိ process ကို နားလည်၊ တခြားလုပ်ငန်းနဲ့ ယှဉ်ကြည့်၊ to-be ပုံစံ ဒီဇိုင်းချပြီးမှ အဲဒီ process ကို ပံ့ပိုးမယ့် စနစ် တည်ဆောက်တာ သို့မဟုတ် ရွေးတာ ဖြစ်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 113–114 · Figure 3-3 · Ordering the decisions
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1
+  - id: reading-2-2
+    chapter: PDF 113–114 · Figure 3-3 · Ordering the decisions · ဆက်ဖတ်ရန်
+    narration: နောက် PDF စာမျက်နှာက technology-enabled လမ်းကြောင်းမှာ လိုအပ်ချက် ချမှတ်ပြီး ERP ကို ရွေး၊ configuration နဲ့ customization ကို စမ်းကြည့်ပြီးမှ to-be အကောင်အထည်ဖော်တယ်။ Package ရွေးတဲ့ အချိန် ဘယ်နေရာပြောင်းသွားသလဲ လက်ညှိုးထိုးပြပါ။ ကိုယ့်လုပ်ငန်းရဲ့ ပြိုင်ဘက်ထက် အားသာချက် ပေးနေတဲ့ process ရှိရင် standard package သုံးတဲ့အခါ ထိန်းထားနိုင်မယ့် နည်း စဉ်းစားရတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 113–114 · Figure 3-3 · Ordering the decisions
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1
+  - id: reading-3-1
+    chapter: PDF 114–115 · Reengineering success and scale
+    narration: စီမံခန့်ခွဲသူတွေက အစပိုင်းမှာပဲ ခွင့်ပြုပေးတာထက် project တစ်လျှောက် လိုက်ပံ့ပိုးရတယ်။ Scope နဲ့ မျှော်လင့်ချက်ကို သတ်မှတ်ပြီး လူတွေကို process အသစ်နဲ့ကိုက်တဲ့ ရလဒ်အတွက် အသိအမှတ်ပြုရမယ်။ Division ကြီးမှာ အသုံးဝင်တဲ့နည်းကို အငယ်မှာ သုံးရင် လိုင်စင်နဲ့ support စရိတ်ကြောင့် အကျိုးမရနိုင်တာကို စာအုပ်က ထောက်ပြတယ်။ တစ်နိုင်ငံစီက လိုအပ်ချက်တွေကိုလည်း ဖြည့်ရတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 114–115 · Reengineering success and scale
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1
+  - id: reading-3-2
+    chapter: PDF 114–115 · Reengineering success and scale · ဆက်ဖတ်ရန်
+    narration: ဌာနတစ်ခုတည်း အဆင်ပြေသွားတာနဲ့ နောက်အဆင့် အလုပ်ပိုရှုပ်သွားမလား စစ်ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 114–115 · Reengineering success and scale
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1
+  - id: reading-4-1
+    chapter: PDF 115–117 · Competition, momentum and employee impact
+    narration: တခြားကုမ္ပဏီတွေက အလားတူ process ကို ဘယ်လို ကိုင်တွယ်သလဲ လေ့လာရင် အချိန်နဲ့ စရိတ် ခန့်မှန်းရာမှာ ကူညီတယ်။ ကိုယ့်ဝန်ထမ်း ကျွမ်းကျင်မှု၊ ဈေးကွက်နဲ့ customer မျှော်လင့်ချက်က ရလဒ်ကို ပြောင်းစေနိုင်တယ်။ အပိုင်းလိုက် ရလဒ် အရင်ထုတ်ပေးတာက feedback မြန်မြန်ရစေပြီး project အပေါ် ယုံကြည်မှု တည်ဆောက်ပေးတယ်။ ပြိုင်ဘက်က ဘယ်လောက်မြန်မြန် လိုက်လုပ်နိုင်မလဲလည်း ထည့်စဉ်းစားရမယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 115–117 · Competition, momentum and employee impact
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1
+  - id: reading-4-2
+    chapter: PDF 115–117 · Competition, momentum and employee impact · ဆက်ဖတ်ရန်
+    narration: ဝန်ထမ်းအလုပ် ပြောင်းတဲ့အခါ အခြားတာဝန် ပေးနိုင်မနိုင်နဲ့ အတွေ့အကြုံ ဆုံးရှုံးမယ့် အန္တရာယ်ကို စာအုပ်က အလေးထားတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 115–117 · Competition, momentum and employee impact
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 7
+        zoom: 1
+checks:
+  - type: timing.p95Ms
+    max: 300

@@ -1,0 +1,143 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-045-cash-and-product-cost
+  title: Modern ERP 045 · ငွေသားကို ခန့်မှန်းပြီး ထုတ်ကုန်စရိတ်ကို တွက်မယ်
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 284–287.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 284
+      - 287
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82045
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 284–285 · Treasury and liquidity forecast
+    narration: ဘဏ်ထဲ ဘယ်လောက်ရှိလဲဆိုတဲ့ cash position နဲ့ ရက်အနည်းငယ်အကြာ ဘယ်လောက်ရှိမလဲဆိုတဲ့ liquidity forecast ကို ခွဲကြည့်ပါ။ ERP ထဲမှာ အပ်ငွေ၊ ထုတ်ငွေ၊ ဘဏ်အခ၊ အတိုးနဲ့ အကောင့်အချင်းချင်း လွှဲတာတွေ ထည့်ပြီး ဘဏ်ရှင်းတမ်းက cleared transaction နဲ့ တိုက်စစ်နိုင်တယ်။ လာမယ့်ငွေကို ခန့်မှန်းရင် AR အသေးစိတ်စာရင်းက အဝင်၊ AP အသေးစိတ်စာရင်းက အထွက်ကို ဆွဲယူတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 284–285 · Treasury and liquidity forecast
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+  - id: reading-1-2
+    chapter: PDF 284–285 · Treasury and liquidity forecast · ဆက်ဖတ်ရန်
+    narration: စာအုပ်ထဲမှာ ငွေပေးရက် နောက်ဆုတ်လို့ရတဲ့ကိစ္စနဲ့ စောပေးလို့ လျှော့ဈေးရတဲ့ကိစ္စကို ယှဉ်ထားတယ်။ စောပေးရင် သက်သာမယ့်ငွေကို ကြည့်သလို နောက်ထပ် ပေးရမယ့်ကိစ္စတွေအတွက် ငွေလုံလောက်မလားပါ တွက်ရတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 284–285 · Treasury and liquidity forecast
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1
+  - id: reading-2-1
+    chapter: PDF 285 · Cash audit trail
+    narration: ငွေစာရင်း post လုပ်ပြီး ဖြစ်ရပ်မှားနေမှန်း သိရင် မူရင်းစာရင်းကို ဖျက်လိုက်တာမျိုး မလုပ်နိုင်ဘူး။ ပြင်ဆင်တဲ့ transaction တင်ပြီး မူရင်းရဲ့ သက်ရောက်မှုကို ပြန်လှန်ပေးတယ်။ မူရင်းနဲ့ ပြင်ချက် နှစ်ခုစလုံး သမိုင်းမှာကျန်တော့ မည်သူက သွင်း၊ မည်သူက ပြင်တယ်ဆိုတာ နောက်ကနေ လိုက်နိုင်တယ်။ အီလက်ထရောနစ် အထောက်အထားကို transaction နဲ့ တိုက်ရိုက်ချိတ်ထားရင် မှတ်တမ်းနဲ့ သက်သေကို အတူပြန်ကြည့်နိုင်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 285 · Cash audit trail
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.45
+        y: 0.8
+  - id: reading-2-2
+    chapter: PDF 285 · Cash audit trail · ဆက်ဖတ်ရန်
+    narration: ပိုက်ဆံလက်ရှိနဲ့ ရေရှည်လိုမယ့် ငွေတွေကို စီမံပေးတာအပြင် စစ်ဆေးလို့ရအောင် ခြေရာပါ ထိန်းပေးတာပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 285 · Cash audit trail
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.45
+        y: 0.8
+  - id: reading-3-1
+    chapter: PDF 286–287 · Management accounting and cost accounting
+    narration: စီမံခန့်ခွဲမှုစာရင်းက မန်နေဂျာ ဆုံးဖြတ်ရမယ့် ဘတ်ဂျက်၊ လုပ်ငန်းစွမ်းဆောင်ရည်၊ လုပ်ငန်းစဉ်နဲ့ အတွင်းပိုင်းထိန်းချုပ်မှုအတွက် အချက်အလက် ခွဲပေးတယ်။ သတ်မှတ်ထားတဲ့ ကာလရလဒ်ကို တင်ပြရတာအပြင် အနာဂတ်အတွက် ခန့်မှန်းချက်လည်း ပါတယ်။ ကုန်ကျစရိတ်စာရင်းက ဌာန၊ လုပ်ငန်းစဉ်နဲ့ ထုတ်ကုန်တို့ရဲ့ ဘတ်ဂျက်နဲ့ အမှန်တကယ်ကုန်သွားတဲ့ ပမာဏကို သတ်မှတ်တယ်။ ယှဉ်ရင် ဘယ်ကွာဟချက်ကို ဆက်စစ်သင့်လဲ မြင်ရတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 286–287 · Management accounting and cost accounting
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1
+  - id: reading-3-2
+    chapter: PDF 286–287 · Management accounting and cost accounting · ဆက်ဖတ်ရန်
+    narration: ဒါကြောင့် တစ်ခုလုံး ဘယ်လောက်ကုန်တယ်ဆိုတဲ့ ကိန်းတစ်လုံးနဲ့ ဘယ်အလုပ်က ဘယ်လောက်သုံးတယ်ဆိုတဲ့ မေးခွန်းက ကွာသွားတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 286–287 · Management accounting and cost accounting
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1
+  - id: reading-4-1
+    chapter: PDF 287 · Product costing · BOM and routing
+    narration: ထုတ်ကုန်တစ်ခုအတွက် လိုတဲ့ ကုန်ကြမ်းနဲ့ အစိတ်အပိုင်း ပမာဏကို bill of material မှာ ဖတ်ပါ။ အစိတ်အပိုင်းတစ်ခုချင်းရဲ့ ကုန်ကျငွေကို ပေါင်းတက်ပြီး ကုန်ကြမ်းစရိတ် ဖြစ်လာတယ်။ Routing ကတော့ ဘယ်လုပ်ငန်းအဆင့်တွေ ဖြတ်ရလဲနဲ့ သက်ဆိုင်တဲ့ လုပ်ငန်းစရိတ်ကို ဆက်ပေးတယ်။ စက်ရုံအလုပ်သမားခနဲ့ ပစ္စည်းလို ခြေရာလိုက်လို့ရတာကို direct cost လို့ခေါ်တယ်။ စက်ရုံအိမ်ငှားခနဲ့ supervisor လစာလို မျှဝေသုံးတာကို overhead အဖြစ် ခွဲဝေရမယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 287 · Product costing · BOM and routing
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.45
+        y: 0.7
+  - id: reading-4-2
+    chapter: PDF 287 · Product costing · BOM and routing · ဆက်ဖတ်ရန်
+    narration: Standard cost ကို ထုတ်ကုန် master data ထဲထားပြီး ဈေးနှုန်း၊ သုံးစွဲပမာဏနဲ့ အလေအလွင့် ကွာခြားမှုတွေကို ပြန်ခွဲစစ်နိုင်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 287 · Product costing · BOM and routing
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.45
+        y: 0.7
+checks:
+  - type: timing.p95Ms
+    max: 300

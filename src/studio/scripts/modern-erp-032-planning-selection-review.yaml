@@ -1,0 +1,127 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-032-planning-selection-review
+  title: Modern ERP 032 · ERP ရွေးချယ်တဲ့ဆုံးဖြတ်ချက်ကို ပြန်ရှင်းပြမယ်
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 207–210.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 207
+      - 210
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82032
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 207–209 · Summary and Quick Review
+    narration: ဒီအခန်းက အစီအစဉ်နဲ့ package ရွေးချယ်မှုကို အလုပ်နှစ်ခုအဖြစ် ခွဲစဉ်းစားစေပါတယ်။ စတင်ခွင့်၊ scope နဲ့ business case သဘောတူပြီးမှ ဝယ်မယ့်စနစ်ကို စစ်တယ်။ အခု project manager က ဘယ်သူ့ကို report တင်လဲ၊ project team မှာ ဘယ်သူတွေပါသင့်လဲ ကိုယ်တိုင်ဖြေကြည့်ပါ။ Program manager က ERP project အများအပြားကို အပေါ်က ကြီးကြပ်ပြီး project team မှာ process owner၊ end user၊ manager နဲ့ IT staff တွေ လုပ်ငန်းအနှံ့က ပါရပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 207–209 · Summary and Quick Review
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+  - id: reading-1-2
+    chapter: PDF 207–209 · Summary and Quick Review · ဆက်ဖတ်ရန်
+    narration: TCO မှာ license အပြင် implementation နဲ့ ဆက်လက်အသုံးစရိတ် ပါတာကြောင့် စာအုပ်က license စရိတ်ကို စုစုပေါင်းရဲ့ အကြီးဆုံးအပိုင်းလို့ မသတ်မှတ်ပါဘူး။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 207–209 · Summary and Quick Review
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1
+  - id: reading-2-1
+    chapter: PDF 209 · Quick Review · Requirements and fit/gap
+    narration: ဘာတွေ လုပ်ပေးနိုင်ရမလဲဆိုတာ အသေးစိတ် ထုတ်တာကို requirements analysis လို့ ခေါ်တယ်။ စာရင်း ရပြီးမှ package တစ်ခုစီနဲ့ တိုက်ကြည့်ပြီး fit နဲ့ gap ကို ဖော်ထုတ်ပါတယ်။ ဘယ်စနစ်က ပိုသင့်တော်လဲ နံပါတ်နဲ့ ယှဉ်ဖို့ Figure 5-6 မှာ weighted score sheet သုံးထားတယ်။ အမှတ်ပေးနည်းနဲ့ gap ဆန်းစစ်နည်းကို တွဲသုံးရင် package တစ်ခု အမှတ်ကောင်းရတဲ့ အကြောင်းရင်းနဲ့ နောက်မှ အလုပ်ထပ်လိုမယ့်နေရာတွေကို သီးသန့် ရှင်းပြနိုင်မယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 209 · Quick Review · Requirements and fit/gap
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1
+  - id: reading-3-1
+    chapter: PDF 209–210 · Questions to Consider · Life cycle, rationale and governance
+    narration: Life cycle ကို ကိုယ်တိုင် အစဉ်ပြန်ပြောကြည့်ပါ။ Planning နဲ့ package selection ပြီးမှ implementation ဝင်ပြီး go-live နောက်ပိုင်း operation and maintenance ဆက်ပါတယ်။ Technology၊ competitive၊ strategy နဲ့ business process rationale လေးမျိုးထဲက စာအုပ်ဖော်ပြတဲ့ Y2K နဲ့ လုပ်ငန်းပေါင်းစည်းမှုဟာ ဘယ်အမျိုးအစားထဲ ကျလဲ။ Y2K က technology၊ လုပ်ငန်းပေါင်းစည်းမှုက strategy ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 209–210 · Questions to Consider · Life cycle, rationale and governance
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1
+  - id: reading-3-2
+    chapter: PDF 209–210 · Questions to Consider · Life cycle, rationale and governance · ဆက်ဖတ်ရန်
+    narration: Steering committee ဆုံးဖြတ်ချက်တွေကို ပြန်ရှာရင် ရွေးချယ်နည်း၊ scope၊ vendor shortlist နဲ့ finalist၊ scope ပြောင်းလဲမှုကို စစ်တာတွေကို တွေ့မယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 209–210 · Questions to Consider · Life cycle, rationale and governance
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1
+  - id: reading-4-1
+    chapter: PDF 210 · Questions to Consider · Practice explaining selection
+    narration: ရွေးချယ်မှု အစဉ်ကို requirements analysis ကနေ စပြီး market survey၊ shortlist၊ RFP၊ demo၊ fit/gap၊ reference visit နဲ့ negotiation အထိ ပြန်ဆက်ပါ။ Demo အဆင်ပြေဖို့ script နဲ့ agenda ကြိုပေးတာ၊ လူတူတူ တက်တာ၊ ကုမ္ပဏီ data နဲ့ must-have လမ်းကြောင်းကို ပြတာ၊ မေးဖြေဖို့ အချိန်ထားတာတွေကို Figure 5-5 မှာ ပြန်စစ်လို့ရတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 210 · Questions to Consider · Practice explaining selection
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1
+  - id: reading-4-2
+    chapter: PDF 210 · Questions to Consider · Practice explaining selection · ဆက်ဖတ်ရန်
+    narration: ပြီးရင် Figure 5-6 ကို ဖွင့်ပြီး security နဲ့ implementation cost အတန်းနှစ်ခုရဲ့ weight ဘာကြောင့် ကွာသလဲ ရှင်းကြည့်ပါ။ အဖြေမှာ ကိုယ့်အမှတ်ပေးစံနဲ့ တကယ်စမ်းထားတဲ့ လုပ်ဆောင်ချက် အထောက်အထား နှစ်မျိုးစလုံး ပါရမယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 210 · Questions to Consider · Practice explaining selection
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.45
+        y: 0.67
+checks:
+  - type: timing.p95Ms
+    max: 300

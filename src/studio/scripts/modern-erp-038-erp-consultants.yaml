@@ -1,0 +1,174 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-038-erp-consultants
+  title: Modern ERP 038 · Consultant အားကို သုံးပြီး ဆုံးဖြတ်ပိုင်ခွင့်ကို ထိန်းမယ်
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 240–245.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 240
+      - 245
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82038
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 240–242 · Consultants · Where expertise helps
+    narration: Consultant တွေကို implementation၊ training နဲ့ change management မှာ အများဆုံး သုံးကြတယ်လို့ စာအုပ်က လေ့လာချက် ဖော်ပြထားပါတယ်။ Process documentation၊ package selection နဲ့ implementation assurance အတွက်လည်း ကျွမ်းကျင်မှု လိုနိုင်တယ်။ ကုမ္ပဏီထဲ မရှိတဲ့ အတွေ့အကြုံကို ရလာပေမဲ့ ငှားတဲ့အင်အား များသလောက် external cost တက်မယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 240–242 · Consultants · Where expertise helps
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.45
+        y: 0.95
+  - id: reading-1-2
+    chapter: PDF 240–242 · Consultants · Where expertise helps · ဆက်ဖတ်ရန်
+    narration: ဘယ်အလုပ်မှာ အတွင်းအဖွဲ့ သိထားဖို့လိုသလဲ၊ ဘယ်အလုပ်ကို အပြင် ကျွမ်းကျင်သူနဲ့ ဖြည့်မလဲ ခွဲလိုက်မှ စရိတ်နဲ့ အသိပညာလွှဲပြောင်းမှုကို စီမံနိုင်ပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 240–242 · Consultants · Where expertise helps
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0.95
+  - id: reading-2-1
+    chapter: PDF 242 · Figure 6-3 · Balanced and turnkey
+    narration: Figure 6-3 မှာ consultant သုံးနည်းကို implementation time၊ internal cost နဲ့ external cost သုံးခုနဲ့ ယှဉ်ထားတယ်။ Balanced မှာ customer နဲ့ consultant အလုပ်ခွဲယူတဲ့အတွက် သုံးမျိုးလုံးကို အလယ်အလတ်အဖြစ် ပြထားပြီး လိုအပ်တဲ့ internal လူအား မရနိုင်တဲ့ risk ရှိတယ်။ Turnkey မှာ consultant က အလုပ်အများကြီးယူတဲ့အတွက် လုပ်ချိန်နဲ့ internal effort နည်းတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 242 · Figure 6-3 · Balanced and turnkey
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1
+  - id: reading-2-2
+    chapter: PDF 242 · Figure 6-3 · Balanced and turnkey · ဆက်ဖတ်ရန်
+    narration: External cost က မြင့်လာပြီး company ထဲမှာ အသိပညာ မကျန်တာ၊ user လက်မခံတာနဲ့ change management အားနည်းတာတို့ အဓိက စစ်ရပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 242 · Figure 6-3 · Balanced and turnkey
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0.67
+  - id: reading-3-1
+    chapter: PDF 242 · Figure 6-3 · Customer-driven and a la carte
+    narration: Customer-driven နည်းမှာ ကုမ္ပဏီက ပိုလုပ်ပြီး consultant က နည်းနည်းပဲ ဝင်တယ်။ အဲဒီကြောင့် external စရိတ်နည်းပေမဲ့ internal cost မြင့်ပြီး အချိန်က အလယ်အလတ်ကနေ အမြင့်အထိ ရောက်နိုင်တယ်။ A la carte မှာ customer က အလုပ်တစ်ခုလုံး တာဝန်ယူပြီး လိုတဲ့အခါမှ consultant ခေါ်တယ်။ ဇယားမှာ အချိန်နဲ့ internal cost နှစ်မျိုးလုံး မြင့်တယ်လို့ ပြထားပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 242 · Figure 6-3 · Customer-driven and a la carte
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0.68
+  - id: reading-3-2
+    chapter: PDF 242 · Figure 6-3 · Customer-driven and a la carte · ဆက်ဖတ်ရန်
+    narration: နှစ်မျိုးစလုံးမှာ အဖွဲ့အားမလုံလောက်တာ၊ အရှိန်မထိန်းနိုင်တာနဲ့ သင့်တော်တဲ့ အခွင့်အရေး လွတ်သွားတာကို ကြည့်ရပြီး a la carte မှာ လမ်းညွှန်သူမရှိတဲ့ risk ပါ ပိုထင်ရှားတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 242 · Figure 6-3 · Customer-driven and a la carte
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0.68
+  - id: reading-4-1
+    chapter: PDF 242–244 · Decision ownership and Figure 6-4
+    narration: Consultant က အရေးကြီးတဲ့ ဆုံးဖြတ်ချက်အတွက် ရွေးစရာတွေ၊ သက်သေနဲ့ အကျိုးဆက်ကို ရှင်းပေးနိုင်ပါတယ်။ ဆုံးဖြတ်ပိုင်ခွင့်နဲ့ တာဝန်ကို steering committee နဲ့ project team က ဆက်ယူထားတယ်။ Figure 6-4 မှာ အပြင်လူဖြစ်လို့ လွတ်လပ်စွာ သုံးသပ်နိုင်မှု၊ ယခင် implementations အတွေ့အကြုံနဲ့ မလိုတဲ့ feature ဝယ်မိတာ လျှော့ပေးနိုင်မှုတွေကို ပြထားတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 242–244 · Decision ownership and Figure 6-4
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0.94
+  - id: reading-4-2
+    chapter: PDF 242–244 · Decision ownership and Figure 6-4 · ဆက်ဖတ်ရန်
+    narration: Vendor နဲ့ ချိတ်ထားလို့ ဘက်လိုက်နိုင်တာ၊ လုပ်ငန်းအကြောင်း သင်ပေးနေရတာ၊ အင်အားကောင်းတဲ့သူ ဈေးကြီးတာနဲ့ ညံ့တဲ့စာချုပ်ထဲ ပိတ်မိနိုင်တာတွေက တစ်ဖက်မှာ ရှိပါတယ်။ Project ပြီးတဲ့အခါ အသိပညာ အတွင်းအဖွဲ့ဆီ ရောက်ထားမထားက အဓိက စစ်ရမယ့်အချက်ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 242–244 · Decision ownership and Figure 6-4
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.45
+        y: 0.94
+  - id: reading-5-1
+    chapter: PDF 244–245 · Questions before choosing consultants
+    narration: Consultant ရွေးတဲ့အခါ ERP လုပ်ဖူးသလား တစ်ခုပဲ မေးလို့ မလုံလောက်သေးပါဘူး။ ကိုယ့် industry မှာ လုပ်ဖူးတဲ့ project၊ အောင်မြင်ခဲ့တဲ့ implementation အရေအတွက်၊ ထိုကုမ္ပဏီတွေရဲ့ အရွယ်အစားနဲ့ ဆင်တူတဲ့ reference ရှိမရှိ ခွဲမေးပါ။ ERP ကို ယေဘုယျ ဘယ်နှစ်နှစ် လုပ်ခဲ့လဲဆိုတာအပြင် ကိုယ်ရွေးထားတဲ့ package ကို ဘယ်လောက် ကြာကြာ လုပ်ခဲ့လဲပါ မေးရပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 244–245 · Questions before choosing consultants
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-5-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.45
+        y: 0.83
+  - id: reading-5-2
+    chapter: PDF 244–245 · Questions before choosing consultants · ဆက်ဖတ်ရန်
+    narration: အဲဒီအဖြေက ဘယ်အလုပ်ကို ကုမ္ပဏီဘက်က ထိန်းထားမလဲနဲ့ ဘယ် deployment strategy ကို ကိုင်တွယ်နိုင်မလဲ ဆုံးဖြတ်ရာမှာ အထောက်အကူဖြစ်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 244–245 · Questions before choosing consultants
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-5-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1.45
+        y: 0.83
+checks:
+  - type: timing.p95Ms
+    max: 300

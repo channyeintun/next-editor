@@ -1,0 +1,154 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-073-implementation-assurance
+  title: Modern ERP 073 · ERP စီမံကိန်းမှာ ဘာတွေ စောစောစစ်သင့်လဲ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 460–465.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 460
+      - 465
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82073
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 460 · Why the assessment is independent
+    narration: ERP project team နဲ့ consultant တို့က ကိုယ်တိုင် ရေးဆွဲထားတဲ့ အစီအစဉ်အတိုင်း လုပ်နေကြတယ်။ Project ဘယ်လောက် ရှေ့ရောက်ပြီလဲ၊ မျှော်လင့်ထားတဲ့ ရလဒ်ကို ရနိုင်မလားဆိုတာကို သီးခြားအဖွဲ့က သုံးသပ်ပေးတာကို systems implementation assurance လို့ ခေါ်တယ်။ ဒီအမြင်က ERP စနစ်တပ်ဆင်တဲ့ အလုပ်အပြင် အဖွဲ့အစည်းဘက်က ပြောင်းလဲရမယ့် အလုပ်ကိုပါ စစ်ပေးတယ်။ နောက်စာမျက်နှာက Figure 11-8 မှာ သုံးသပ်ရမယ့် risk တွေကို လိုက်ကြည့်ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 460 · Why the assessment is independent
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+  - id: reading-2-1
+    chapter: PDF 461 · Figure 11-8 · Independent assurance
+    narration: Systems implementation assurance ဆိုတာ ERP စီမံကိန်း ဘယ်လောက် အဆင်သင့်ဖြစ်နေပြီလဲနဲ့ ဘာတွေ လွဲနိုင်သလဲကို လွတ်လပ်တဲ့အဖွဲ့က အကဲဖြတ်ပေးတာပါ။ System integrator က တည်ဆောက်တယ်။ Internal auditor ဒါမှမဟုတ် ပြင်ပ auditor က သီးခြား အထောက်အထားတွေနဲ့ အကဲဖြတ်ပြီး sponsor နဲ့ steering committee ဆီ ပြုပြင်စရာတွေ တင်ပြနိုင်ပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 461 · Figure 11-8 · Independent assurance
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.45
+        y: 0.51
+  - id: reading-2-2
+    chapter: PDF 461 · Figure 11-8 · Independent assurance · ဆက်ဖတ်ရန်
+    narration: Figure ဆယ့်တစ် ရှစ် မှာ planning အစ၊ configuration နဲ့ testing ကနေ go-live ပြီး ထိန်းသိမ်းတဲ့အထိ လိုက်ကြည့်ပါ။ စစ်တာကို စနစ်စပြီးသုံးတဲ့နေ့တစ်ရက်တည်းမှာ စုပုံမထားဘဲ အန္တရာယ်တွေ ပေါ်လာတတ်တဲ့ အဆင့်တွေမှာ ခွဲပြီး လုပ်ပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 461 · Figure 11-8 · Independent assurance
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.45
+        y: 0.51
+  - id: reading-3-1
+    chapter: PDF 462–463 · Control risks and testing
+    narration: Control risk ကို စစ်တဲ့အခါ လုပ်ငန်း process ပုံစံ ဆွဲနေတုန်းမှာ configurable controls ကိုပါ သတ်မှတ်ထားသလား အရင်ကြည့်ပါတယ်။ Manual control နဲ့ automatic control ဘယ်လို တွဲထားလဲ၊ IT infrastructure က ERP အသစ်ကို ပံ့ပိုးပေးနိုင်လား၊ ပြောင်းယူလာတဲ့ data မှန်ပြီး သုံးလို့ရလား၊ interface က data ပြည့်ပြည့်စုံစုံ သယ်နိုင်လား ဆက်စစ်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 462–463 · Control risks and testing
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1
+  - id: reading-3-2
+    chapter: PDF 462–463 · Control risks and testing · ဆက်ဖတ်ရန်
+    narration: ပုံမှန် flow တစ်ခု ပြီးဆုံးနိုင်တာကို စမ်းတဲ့အပြင် system က လက်မခံရမယ့် input ကို အမှန်တကယ် ပယ်သလားဆိုတာ စမ်းတဲ့ negative test ပါ လိုပါတယ်။ စာအုပ်မှာ QA အတွင်း password rule က သတ်မှတ်ချက်နဲ့ မကိုက်တဲ့ input ကို တားပေးလား စစ်တာကို အဲဒီ test အမျိုးအစား ဥပမာအနေနဲ့ ပြထားပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 462–463 · Control risks and testing
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1
+  - id: reading-4-1
+    chapter: PDF 463–464 · Business risks and benefits
+    narration: Business risk ကို စစ်တဲ့အခါ ဒီရင်းနှီးမြှုပ်နှံမှုက ကုမ္ပဏီ strategy နဲ့ ကိုက်လား၊ အကျိုးရလဒ် တိုင်းဖို့ KPI ရှိလား၊ အပြောင်းအလဲကို ဦးဆောင်မယ့် sponsor နဲ့ steering committee ရှိလား ဆိုတာ မေးပါတယ်။ အရေးပါတဲ့ ဌာနတွေ မပါဘဲ IT အဖွဲ့တစ်ခုတည်း ဦးဆောင်နေတာနဲ့ အများစုကို consultant လက်ထဲ အပ်ထားတာတို့က စာအုပ်မှာ ဖော်ပြထားတဲ့ တွေ့ရှိချက်တွေပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 463–464 · Business risks and benefits
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1
+  - id: reading-4-2
+    chapter: PDF 463–464 · Business risks and benefits · ဆက်ဖတ်ရန်
+    narration: Go-live ပြီးတဲ့အခါ အစောပိုင်းက ကတိပေးထားတဲ့ လုပ်ငန်းအကျိုးကို တကယ်တိုင်းသလား ဆိုတာ ပြန်စစ်ရပါတယ်။ အချိန်မီ စနစ်ဖွင့်နိုင်တာနဲ့ အကျိုးရလဒ် ရတာက မေးခွန်းသီးခြား ဖြစ်ပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 463–464 · Business risks and benefits
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1
+  - id: reading-5-1
+    chapter: PDF 464–465 · Project risk and readiness
+    narration: Project risk ကို စစ်တာက ဘတ်ဂျက်နဲ့ အချိန် ထိန်းနိုင်သလားဆိုတာကနေ စပါတယ်။ လုပ်ငန်းလိုအပ်ချက်ကို ရှင်းရှင်းလင်းလင်း စုထားသလား၊ configuration နဲ့ customization နဲ့ ဖြည့်နိုင်လား၊ ဝန်ထမ်းတွေ လုပ်ငန်းစဉ်အသစ်ကို နားလည်အောင် သင်ပေးထားလားဆိုတာပါ ကြည့်ပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 464–465 · Project risk and readiness
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-5-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1
+  - id: reading-5-2
+    chapter: PDF 464–465 · Project risk and readiness · ဆက်ဖတ်ရန်
+    narration: စာအုပ်မှာ migration မပြီးခင် စမ်းထားတာ၊ လက်တွေ့လုပ်ငန်းနဲ့ မကိုက်တဲ့ စမ်းသပ် script သုံးတာနဲ့ defect ကျန်ရက်နဲ့ go-live လုပ်တာကို အားနည်းချက်အဖြစ် ဖော်ပြထားတယ်။ လုပ်ငန်းအတွက် အသင့်ဖြစ်ကြောင်း ပြောဖို့ မှန်ကန်တဲ့ data၊ မှန်ကန်တဲ့ လုပ်ငန်းအခြေအနေနဲ့ ပြီးပြည့်စုံတဲ့ စမ်းသပ်မှုရလဒ်တို့ လိုပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 464–465 · Project risk and readiness
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-5-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1
+checks:
+  - type: timing.p95Ms
+    max: 300

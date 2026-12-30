@@ -1,0 +1,186 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-024-fit-gear-payroll-mapping
+  title: Modern ERP 024 · Fit Gear လစာပုံကနေ ထပ်သွင်းရတဲ့အလုပ်ကို ရှာမယ်
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 157–162.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 157
+      - 162
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82024
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 157 · Fit Gear · Payroll scope
+    narration: Fit Gear ရဲ့ မူရင်းဖော်ပြချက်က စက်ရုံဝန်ထမ်းတွေကို နှစ်ပတ်တစ်ကြိမ် လစာပေးတဲ့ လုပ်ငန်းစဉ်ပါ။ လစာအချက်အလက် စုသွင်းတာ၊ အမှားပြင်တာနဲ့ လစာချက်လက်မှတ် ဖြန့်တာကို phase ခွဲထားပါတယ်။ Figures 4-5 နဲ့ 4-6 မှာ စာတန်းတချို့ မြင်ရပြီး အဆင့်တွေကြား ချိတ်ထားတဲ့ ပုံလိုင်းတွေ မပြည့်စုံပါဘူး။ အလုပ်အစဉ်ကို ဒီစာမျက်နှာက ရှင်းလင်းချက်အတိုင်း လိုက်ကြည့်ပါမယ်။ ဝန်ထမ်းတွေက နှစ်ပတ်အတွင်း ဝင်ချိန် ထွက်ချိန် မှတ်ထားတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 157 · Fit Gear · Payroll scope
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.45
+        y: 0.2
+  - id: reading-1-2
+    chapter: PDF 157 · Fit Gear · Payroll scope · ဆက်ဖတ်ရန်
+    narration: ကာလပြီးရင် receptionist က ဝန်ထမ်း ခုနစ်ဆယ့်ငါးယောက်အတွက် ကတ် ခုနစ်ဆယ့်ငါးခု ပြည့်မပြည့်နဲ့ တစ်ကတ်စီမှာ အချိန်တွေ စုံမစုံ စစ်ပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 157 · Fit Gear · Payroll scope
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.45
+        y: 0.2
+  - id: reading-2-1
+    chapter: PDF 157–158 · Fit Gear · Timecard exceptions
+    narration: မူရင်းဖော်ပြချက်မှာ ကတ်အချက်အလက် မစုံတဲ့အခါ ဘယ်သူ ဘာလုပ်သလဲ ဆက်ဖတ်ပါ။ Receptionist က ဝန်ထမ်းနဲ့ ဆွေးနွေးပြီး timecard ကို ပြင်တယ်။ အချိန်တွေ စုံတဲ့ကတ်နဲ့ ပြင်ပြီးသားကတ် နှစ်မျိုးလုံး plant supervisor ဆီ ဆက်သွားပါတယ်။ Supervisor က အလုပ်ချိန်ကို အတည်ပြုပြီးမှ receptionist ဆီ ပြန်ပေးတယ်။ အဲဒီအဆင့်တွေကို ခွဲဖတ်ရင် ကတ်စစ်တာ၊ အချက်အလက် ပြင်တာနဲ့ အတည်ပြုတာ ဘယ်သူ့တာဝန်လဲ သိနိုင်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 157–158 · Fit Gear · Timecard exceptions
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.45
+        y: 0.52
+  - id: reading-3-1
+    chapter: PDF 157–159 · Fit Gear · Excel to TEMS
+    narration: Supervisor အတည်ပြုထားတဲ့ အချိန်တွေကို receptionist က Excel ထဲ ရိုက်ပြီး payroll clerk ဆီ email ပို့တယ်။ Payroll clerk အကြောင်းရေးထားတဲ့ အပိုဒ်မှာ clerk က အဲဒီအချိန်တွေ၊ ဖျားနာခွင့်၊ အားလပ်ရက်နဲ့ အခြားခွင့်ရက်တွေကို TEMS Payroll System ထဲ ထပ်သွင်းတာ ဖတ်လို့ရပါတယ်။ လိပ်စာနဲ့ အခွန်ကင်းလွတ်ခွင့်လို HR master data ကိုလည်း clerk က ပြင်နေတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 157–159 · Fit Gear · Excel to TEMS
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.45
+        y: 0.75
+  - id: reading-3-2
+    chapter: PDF 157–159 · Fit Gear · Excel to TEMS · ဆက်ဖတ်ရန်
+    narration: Figure 4-5 ရဲ့ လက်ကျန်စာတန်းတွေထဲမှာ Excel၊ TEMS နဲ့ payroll register ကို ဆက်တွေ့ရမယ်။ ဒီအဆင့်မှာ Excel ဟာ မူရင်းအချက်အလက်ရဲ့ တစ်ဆင့်ခံဖြစ်နေပြီး လက်ထပ်သွင်းမှုတိုင်းမှာ အချိန်ကုန်တာနဲ့ အမှား ပါလာနိုင်ပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 157–159 · Fit Gear · Excel to TEMS
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.45
+        y: 0.75
+  - id: reading-4-1
+    chapter: PDF 157–160 · Fit Gear · Error correction and paychecks
+    narration: မူရင်းဖော်ပြချက် နောက်ဆုံးအပိုဒ်မှာ ထုတ်ထားတဲ့ Payroll Register ကို payroll clerk အရင်စစ်တယ်။ အမှားတွေ့ရင် TEMS ထဲမှာ ပြန်ပြင်ပါတယ်။ HR manager က ထပ်စစ်ပြီး အမှားတွေ့ရင် clerk က ပြန်ပြင်ရတယ်။ Figure 4-6 က ဒီအလုပ်တွေကို error correction နဲ့ paycheck distribution ဆိုပြီး အပိုင်းခွဲထားပါတယ်။ Register စစ်ပြီးမှ clerk က paycheck ထုတ်ပြီး receptionist က စက်ရုံဝန်ထမ်းတွေကို ဖြန့်ပေးတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 157–160 · Fit Gear · Error correction and paychecks
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.45
+        y: 0.92
+  - id: reading-4-2
+    chapter: PDF 157–160 · Fit Gear · Error correction and paychecks · ဆက်ဖတ်ရန်
+    narration: လစာထုတ်တာကို ဘယ် approval နဲ့ correction အဆင့်တွေက ရှေ့မှာ စောင့်စေသလဲ စာအပိုဒ်နဲ့ တိုက်ကြည့်ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 157–160 · Fit Gear · Error correction and paychecks
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.45
+        y: 0.92
+  - id: reading-5-1
+    chapter: PDF 161–162 · Fit Gear · Source entry and ownership
+    narration: စာအုပ်က လက်ရှိပုံထဲမှာ အချိန်အချက်အလက်ကို ကတ်၊ Excel နဲ့ TEMS စသဖြင့် အဆင့်ဆင့် ပြန်သွင်းရတာကို ထောက်ပြထားတယ်။ ဝန်ထမ်းက time and attendance interface ဒါမှမဟုတ် electronic time clock နဲ့ အရင်းအမြစ်မှာ တစ်ကြိမ်သာ မှတ်ရင် ပြန်ကူးရတဲ့အလုပ် လျော့နိုင်တယ်။ ဝန်ထမ်းကို ထိန်းချုပ်ထားတဲ့ self-service ပေးပြီး လိပ်စာလို HR master data ကို ကိုယ်တိုင် ပြင်ခွင့်ပေးရင် cycle time လျော့နိုင်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 161–162 · Fit Gear · Source entry and ownership
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-5-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1
+  - id: reading-5-2
+    chapter: PDF 161–162 · Fit Gear · Source entry and ownership · ဆက်ဖတ်ရန်
+    narration: အဲဒီအလုပ်ကို ဝန်ထမ်း ဒါမှမဟုတ် HR manager ဆီ ရွှေ့ခြင်းက payroll clerk ကို HR master data ပြင်တဲ့တာဝန်နဲ့ ခွဲပေးတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 161–162 · Fit Gear · Source entry and ownership
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-5-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1
+  - id: reading-6-1
+    chapter: PDF 162 · Fit Gear · Handoffs, controls and redesign
+    narration: Receptionist ကြားခံနေတဲ့ အဆင့်တွေကို ကြည့်ရင် ကတ်ပြန်ပြင်တာရော supervisor နဲ့ clerk ဆီ အကြိမ်ကြိမ် လွှဲတာရော ရှိပါတယ်။ စာအုပ်က စာရွက် paycheck ကို လူနဲ့ ဖြန့်တာအစား direct deposit သုံးဖို့နဲ့ payroll၊ HR လုပ်ငန်းကို outsourcing လုပ်လို့ သင့်မသင့် စဉ်းစားဖို့ တင်ပြထားတယ်။ Payroll clerk စစ်ပြီးသား register ကို HR manager ထပ်စစ်တဲ့အဆင့်ကိုလည်း အပို quality-control step အဖြစ် မေးခွန်းထုတ်ထားပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 162 · Fit Gear · Handoffs, controls and redesign
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-6-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1
+  - id: reading-6-2
+    chapter: PDF 162 · Fit Gear · Handoffs, controls and redesign · ဆက်ဖတ်ရန်
+    narration: ဒီအချက်တွေက စာအုပ်က အကြံပြုတဲ့ to-be ပြောင်းလဲမှုတွေပါ။ ဘယ်အလုပ်ကို ဖြုတ်မယ်ဆိုတာ မဆုံးဖြတ်ခင် ပုံပေါ်မှာ control တစ်ခုချင်းရဲ့ ရည်ရွယ်ချက်၊ ပိုင်ရှင်နဲ့ downstream သက်ရောက်မှုကို ခွဲစဉ်းစားရပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 162 · Fit Gear · Handoffs, controls and redesign
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-6-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1.45
+        y: 0.67
+checks:
+  - type: timing.p95Ms
+    max: 300

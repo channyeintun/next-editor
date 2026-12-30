@@ -1,0 +1,145 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-071-change-management
+  title: Modern ERP 071 · စနစ်ပြောင်းလဲမှုကို Production အထိ ဘယ်လို စစ်ဆေးလဲ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 451–455.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 451
+      - 455
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82071
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 451 · What IT general controls cover
+    narration: Application control တစ်ခုက transaction ဝင်လာချိန်၊ အလုပ်လုပ်ချိန်နဲ့ ရလဒ်ထွက်ချိန်မှာ စစ်တယ်။ ဒီစာမျက်နှာက IT general control ကို ပိုကျယ်တဲ့ အဆင့်မှာ သတ်မှတ်ထားတယ်။ Application နဲ့ database ပြင်ဆင်တာ၊ operating system ပြောင်းတာနဲ့ network သို့မဟုတ် application ကို ဘယ်သူ ဝင်နိုင်သလဲ ဆိုတာတွေကို စနစ်တစ်ခုလုံးအတွက် ထိန်းပေးတာပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 451 · What IT general controls cover
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+  - id: reading-1-2
+    chapter: PDF 451 · What IT general controls cover · ဆက်ဖတ်ရန်
+    narration: ဘဏ္ဍာရေး transaction data မှန်ကန်မယ်ဆိုတဲ့ ယုံကြည်ချက်ရဖို့ အဲဒီ data ကို လက်ခံတဲ့ application ပတ်ဝန်းကျင်ကိုပါ စစ်ရတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 451 · What IT general controls cover
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.45
+        y: 0.67
+  - id: reading-2-1
+    chapter: PDF 452 · Figure 11-3 · The three pillars
+    narration: IT general control က application တစ်ခုရဲ့ field တစ်ခုတည်းကို ထိန်းတာထက် ပိုကျယ်ပါတယ်။ Application နဲ့ database ပြောင်းလဲမှု၊ network နဲ့ စနစ်ထဲ ဝင်ခွင့်၊ data center ထိန်းသိမ်းမှုတို့အပေါ် အကျုံးဝင်ပါတယ်။ Figure ဆယ့်တစ် သုံး မှာ ဒီသုံးမျိုးကို business process အများကြီးရဲ့ application control တွေ အောက်က တိုင်တွေအဖြစ် ပြထားတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 452 · Figure 11-3 · The three pillars
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.45
+        y: 0.41
+  - id: reading-2-2
+    chapter: PDF 452 · Figure 11-3 · The three pillars · ဆက်ဖတ်ရန်
+    narration: App ထဲက စစ်ဆေးချက် မှန်ကန်ကြောင်း မှတ်တမ်းရှိပေမဲ့ production change တွေကို ထိန်းမထားရင် အဲဒီစစ်ဆေးချက် မပြောင်းသွားကြောင်း ယုံကြည်ရခက်ပါတယ်။ ဒါကြောင့် စာရင်းစစ်က general control တွေ အလုပ်လုပ်သလား အစောပိုင်းမှာ ကြည့်ပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 452 · Figure 11-3 · The three pillars
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.45
+        y: 0.41
+  - id: reading-3-1
+    chapter: PDF 453–454 · Figure 11-4 · DEV, QA and PRD
+    narration: ပုံထဲက DEV၊ QA နဲ့ PRD instance သုံးခုကို လိုက်ကြည့်ပါ။ Programmer က DEV ထဲမှာ patch နဲ့ ပြင်ဆင်ချက်တွေ ရေးတယ်။ QA မှာ သက်ဆိုင်ရာ user နဲ့ စမ်းသပ်သူတွေက ပြောင်းပြီးနောက် အလုပ်မှန်သလား စစ်ပါတယ်။ အတည်ပြုချက် ရပြီဆိုမှ လုပ်ငန်းသုံး PRD ဆီ ရွှေ့ပါတယ်။ Financial Accounting ကို ပြင်တဲ့သူကိုယ်တိုင် အတည်ပြုပြီး production ဆီ ပို့ခွင့်ပါရရင် စာအုပ်အရ တာဝန်မခွဲထားတဲ့ သတိပေးချက် ဖြစ်လာတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 453–454 · Figure 11-4 · DEV, QA and PRD
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0.66
+  - id: reading-3-2
+    chapter: PDF 453–454 · Figure 11-4 · DEV, QA and PRD · ဆက်ဖတ်ရန်
+    narration: အမှားတစ်ခု မတွေ့သေးရင်တောင် ဒီအစီအစဉ်ကို စစ်ပြီး ပြင်ဆင်ရပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 453–454 · Figure 11-4 · DEV, QA and PRD
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.45
+        y: 0.66
+  - id: reading-4-1
+    chapter: PDF 455 · Figure 11-5 · Approval, testing and deployment
+    narration: Figure ဆယ့်တစ် ငါး ထဲက change control ကို ဆုံးဖြတ်ချက်တစ်ဆင့်စီနဲ့ ဖတ်ပါ။ ဘာကြောင့် ပြင်ရမလဲဆိုတာ ရေးပြီး DEV မစခင် approval ယူတယ်။ QA မှာ ရေးတဲ့သူနဲ့ ခွဲပြီး စမ်းသပ်တယ်။ Production မတင်ခင် impact analysis လုပ်ပြီး တခြား system၊ module နဲ့ user တွေအပေါ် ဘယ်လိုသက်ရောက်နိုင်လဲ ကြည့်တယ်။ User တွေကို ကြိုအသိပေးပြီး စမ်းသပ်ချက် အတည်ပြုပြီးမှ ပြင်ထားတဲ့သူနဲ့ သီးခြားသူက ဖြန့်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 455 · Figure 11-5 · Approval, testing and deployment
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1
+  - id: reading-4-2
+    chapter: PDF 455 · Figure 11-5 · Approval, testing and deployment · ဆက်ဖတ်ရန်
+    narration: အရေးပေါ် firefighter role သုံးရင်တောင် ယာယီ လုပ်ပိုင်ခွင့်ကို မှတ်တမ်းတင်ပြီး နောက်က ပြန်စစ်ပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 455 · Figure 11-5 · Approval, testing and deployment
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.45
+        y: 0.67
+checks:
+  - type: timing.p95Ms
+    max: 300

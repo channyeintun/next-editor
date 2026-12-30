@@ -1,0 +1,117 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-051-crm-and-erp
+  title: Modern ERP 051 · CRM နဲ့ ERP မှာ Customer အချက်အလက် ဘယ်မှာ ဆုံလဲ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 319–324.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 319
+      - 324
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82051
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 319–320 · Figure 8-5 · Why implement CRM?
+    narration: Customer ကို နားလည်ဖို့ marketing၊ sales နဲ့ service တို့က အရင်ဆက်သွယ်ထားတာတွေကို ဖတ်နိုင်ဖို့ လိုတယ်။ CRM က အဲဒီ customer-facing အလုပ်တွေမှာ ဒေတာပေါင်းပေးလို့ customer တစ်ဦးရဲ့ ပုံရိပ်တစ်ခုလုံး မြင်နိုင်တယ်။ Figure 8-5 မှာ ဖောက်သည်အသစ်ရဖို့၊ ရှိပြီးသားသူ ဆက်ရှိဖို့၊ အရောင်းမြန်ဖို့နဲ့ ဝန်ဆောင်မှုပိုကောင်းဖို့ဆိုတဲ့ ရည်ရွယ်ချက်တွေကို တွဲကြည့်ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 319–320 · Figure 8-5 · Why implement CRM?
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.45
+        y: 0.48
+  - id: reading-1-2
+    chapter: PDF 319–320 · Figure 8-5 · Why implement CRM? · ဆက်ဖတ်ရန်
+    narration: ဌာနတစ်ခုက ရသွားတဲ့ အချက်အလက်ကို နောက်ဌာနက ချက်ချင်း သုံးနိုင်တဲ့အခါ အရောင်းကမ်းလှမ်းချက်နဲ့ support ဆုံးဖြတ်မှုကို ပိုကိုက်ညီအောင် ပြင်နိုင်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 319–320 · Figure 8-5 · Why implement CRM?
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.45
+        y: 0.48
+  - id: reading-2-1
+    chapter: PDF 321–322 · CRM history
+    narration: အစောပိုင်း customer အချက်အလက်တွေကို spreadsheet၊ စာရွက်၊ အီးမေးလ်နဲ့ မှတ်စုအနှံ့ သိမ်းကြတယ်။ ၁၉၈၀ ပြည့်နှစ်တွေမှာ database marketing က survey နဲ့ focus group ဖြေချက်ကို စုနိုင်လာပေမဲ့ ကိုယ်တိုင် ခွဲခြမ်းရတယ်။ ၁၉၉၀ ပြည့်နှစ် အလယ်ပိုင်းက CRM ဆိုတဲ့အသုံးအနှုန်းနဲ့ ဌာနသုံးခု အတူလုပ်ပြီး ရေရှည်ဆက်ဆံရေး တည်ဆောက်လာတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 321–322 · CRM history
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1
+  - id: reading-2-2
+    chapter: PDF 321–322 · CRM history · ဆက်ဖတ်ရန်
+    narration: စာအုပ်ထဲက credit card point နဲ့ လေကြောင်း frequent flyer mile တွေက customer သတင်းအချက်အလက်နဲ့ loyalty ဘယ်လို ချိတ်ကြလဲ ပြတယ်။ ၂၀၀၀ ပြည့်နှစ် အလယ်ပိုင်းနောက်ပိုင်းမှာ အင်တာနက်၊ cloud နဲ့ မိုဘိုင်းက CRM ရယူသုံးစွဲပုံကို ပြောင်းပေးတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 321–322 · CRM history
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1
+  - id: reading-3-1
+    chapter: PDF 323–324 · Figure 8-6 · CRM and ERP overlap
+    narration: ERP ကို back office လို့ ခေါ်တဲ့အခါ ဝယ်ယူရေး၊ ထုတ်လုပ်ရေးအစီအစဉ်နဲ့ ကုန်စာရင်းလို နောက်ကွယ်က လုပ်ငန်းကို အာရုံစိုက်ထားတာကို ဆိုလိုတယ်။ CRM ကို front office လို့ ခေါ်တဲ့အခါ customer နဲ့ ဆက်သွယ်တဲ့ အလုပ်တွေကို ဆိုလိုတယ်။ Figure 8-6 မှာ pre-sales contact ကို စနစ်နှစ်ဖက်ထဲက တစ်ခုခုမှာ ထည့်နိုင်တဲ့နေရာကို ကြည့်ပါ။ ERP က ငွေတောင်းခံမယ့်လိပ်စာနဲ့ ပို့မယ့်လိပ်စာ လိုတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 323–324 · Figure 8-6 · CRM and ERP overlap
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1.45
+        y: 0.08
+  - id: reading-3-2
+    chapter: PDF 323–324 · Figure 8-6 · CRM and ERP overlap · ဆက်ဖတ်ရန်
+    narration: CRM က lead၊ prospect၊ sales နဲ့ support ရာဇဝင် လိုတယ်။ Catalog နဲ့ အော်ဒါအခြေအနေကို စနစ်နှစ်ခု ချိတ်ပေးရင် ဖောက်သည်အချက်အလက် ထပ်ထည့်တာ သက်သာပြီး ဝန်ဆောင်မှုပေးသူက အပြောင်းအလဲကိုပါ လိုက်နိုင်တယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 323–324 · Figure 8-6 · CRM and ERP overlap
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1.45
+        y: 0.08
+checks:
+  - type: timing.p95Ms
+    max: 300

@@ -1,0 +1,173 @@
+schemaVersion: 1
+lesson:
+  slug: modern-erp-078-data-warehouses-and-marts
+  title: Modern ERP 078 · Data ကို ဆန်းစစ်လို့ရအောင် ဘယ်မှာ ဘယ်လို စုထားမလဲ
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Modern ERP
+    entryFilePath: reading.py
+    sidebarStartsCollapsed: true
+    files:
+      reading.py: |
+        # Modern ERP · Marianne Bradford · Third edition (2015)
+        # Follow the original book using Studio’s Read with lesson.
+        # PDF pages 496–501.
+  pdf:
+    local: modern-erp-third-edition.pdf
+    sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
+    pages:
+      - 496
+      - 501
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 82078
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: reading-1-1
+    chapter: PDF 496 · ETL, cleansing and harmonization
+    narration: Warehouse ဆောက်ဖို့ ERP၊ POS နဲ့ legacy system က data တွေကို source ကနေ ထုတ်ယူပြီး target ထဲ သွင်းရပါတယ်။ Extract၊ transform၊ load ရဲ့ transform အဆင့်မှာ format ပြင်တာ၊ duplicate ရှာတာနဲ့ မမှန်တဲ့ record ပြင်တာတွေ ပါပါတယ်။ စာအုပ်ထဲက category တစ်မျိုးကို source တစ်ခုက F လို့၊ တစ်ခုက female လို့၊ တစ်ခုက သုညလို့ မှတ်ထားတဲ့ အပိုဒ်ကို ကြည့်ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 496 · ETL, cleansing and harmonization
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1
+  - id: reading-1-2
+    chapter: PDF 496 · ETL, cleansing and harmonization · ဆက်ဖတ်ရန်
+    narration: အဲဒီ code တွေ ဘာကို ကိုယ်စားပြုလဲ သေချာပြီးမှ target မှာ တူညီတဲ့ တန်ဖိုးဖြစ်အောင် ပြောင်းတာကို harmonization လို့ ခေါ်ပါတယ်။ Source အများကြီးမှာ ထပ်နေတဲ့ customer record တွေကို သေချာဆက်စပ်ပြီး record တစ်ခုအဖြစ် ပေါင်းတာက consolidation ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 496 · ETL, cleansing and harmonization
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-1-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.45
+        y: 0.67
+  - id: reading-2-1
+    chapter: PDF 498 · Figure 12-5 · Warehouse characteristics
+    narration: Data warehouse က လုပ်ငန်းတစ်ခုလုံးအတွက် လက်ရှိနဲ့ သမိုင်း data ကို ခွဲခြမ်းဖတ်ရှုနိုင်တဲ့ အစုအဝေးပါ။ Figure ဆယ့်နှစ် ငါး ရဲ့ subject oriented ဆိုတာ supplier၊ customer၊ sales နဲ့ inventory လို အကြောင်းအရာလိုက် စုတာကို ပြောတာပါ။ Stable နဲ့ nonvolatile ဆိုတာ transaction system လို စက္ကန့်တိုင်း record ဝင်ပြီး အမြဲပြောင်းတာမျိုးမဟုတ်ဘဲ သတ်မှတ်ကာလအလိုက် update လုပ်တာပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 498 · Figure 12-5 · Warehouse characteristics
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1
+  - id: reading-2-2
+    chapter: PDF 498 · Figure 12-5 · Warehouse characteristics · ဆက်ဖတ်ရန်
+    narration: Time variant ကြောင့် ကာလအလိုက် ယှဉ်ဖတ်နိုင်ပါတယ်။ Integrated ဆိုတာ ERP၊ CRM၊ POS နဲ့ အပြင်က data တွေကို အတူတူ အသုံးချလို့ရအောင် ပေါင်းထားတာပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 498 · Figure 12-5 · Warehouse characteristics
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-2-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.45
+        y: 0.67
+  - id: reading-3-1
+    chapter: PDF 499 · Data marts and Figure 12-6
+    narration: Data mart က အဖွဲ့အစည်းတစ်ခုလုံးသုံးမယ့် data warehouse ထက် သတ်မှတ်ထားတဲ့ အသုံးပြုသူအဖွဲ့အတွက် ပိုကျဉ်းပါတယ်။ Retail buyer နဲ့ logistics manager တို့ လိုတဲ့ data၊ presentation နဲ့ analysis မတူလို့ သီးခြားနယ်ပယ်ပေါ် အာရုံစိုက်ပေးနိုင်ပါတယ်။ Figure ဆယ့်နှစ် ခြောက် မှာ ERP၊ CRM၊ POS နဲ့ email၊ sensor၊ social media ဘက်က data တွေကို ETL ကနေ warehouse ဆီ ပို့ထားတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 499 · Data marts and Figure 12-6
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.45
+        y: 0.42
+  - id: reading-3-2
+    chapter: PDF 499 · Data marts and Figure 12-6 · ဆက်ဖတ်ရန်
+    narration: အဲဒီကနေ marketing နဲ့ operations mart တွေ၊ နောက်ပြီး report၊ dashboard နဲ့ predictive modeling တွေဆီ လမ်းကြောင်း ဆက်ပြထားပါတယ်။ ဘယ်အဆင့်က data ပြင်ဆင်တာလဲ၊ ဘယ်အဆင့်က သိမ်းတာလဲ၊ ဘယ်အဆင့်မှာ မေးခွန်း မေးတာလဲ ခွဲပြီး ပုံကိုလိုက်ပါ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 499 · Data marts and Figure 12-6
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-3-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.45
+        y: 0.42
+  - id: reading-4-1
+    chapter: PDF 500 · Analytics implementation obstacles
+    narration: BA အစီအစဉ် စတော့မယ်ဆိုရင် tool ရွေးတာတင်မကဘဲ ဘယ်လုပ်ငန်းမေးခွန်းကို ဖြေချင်လဲ၊ လိုတဲ့ data က ရှိပြီလားဆိုတာ သတ်မှတ်ရပါတယ်။ စာအုပ်မှာ အစီအစဉ်နဲ့ requirement မရှင်းတာ၊ လုပ်ငန်းနဲ့ IT ဘက် ကျွမ်းကျင်မှု လိုတာတို့ကို အခက်အခဲအဖြစ် ဖော်ပြတယ်။ Data သန့်စင်ဖို့နဲ့ သမိုင်း data ဆက်သိမ်းဖို့ လိုလာရင် storage နဲ့ data center အလုပ်ပမာဏပါ တိုးနိုင်ပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 500 · Analytics implementation obstacles
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.45
+        y: 0.04
+  - id: reading-4-2
+    chapter: PDF 500 · Analytics implementation obstacles · ဆက်ဖတ်ရန်
+    narration: နောက်စာမျက်နှာက ဇယားမှာ အဲဒီအခက်အခဲတွေကို စီမံဖို့ ဘာပြင်ဆင်ထားရမလဲ ကြည့်ပါမယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 500 · Analytics implementation obstacles
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-4-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 5
+        zoom: 1.45
+        y: 0.04
+  - id: reading-5-1
+    chapter: PDF 501 · Figure 12-7 · Analytics implementation
+    narration: Figure ဆယ့်နှစ် ခုနစ် ထဲမှာ ဖြေရခက်တဲ့ လုပ်ငန်းမေးခွန်းတွေကို ဌာနစုံ ပါဝင်တဲ့အဖွဲ့က စုစည်းဖို့ အရင်ပြထားပါတယ်။ Report အဟောင်းတွေကို tool အသစ်ဆီ ရွှေ့ရုံနဲ့ ဒေတာအသစ်က ပေးနိုင်တဲ့ ဆုံးဖြတ်ချက်တွေ မရသေးပါဘူး။ အရည်အသွေးမကောင်းတဲ့ data ကို မဆန်းစစ်ခင် သန့်စင်ပြီး real-time analysis က data center အပေါ် တိုးလာမယ့် အလုပ်ကိုပါ စီမံပါ။ Consultant က စပေးထားရင် ကိုယ့်ဌာနက ဆက်လည်ပတ်နိုင်ဖို့ လွှဲယူရမယ့်ပုံစံ ရှိပါစေ။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 501 · Figure 12-7 · Analytics implementation
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-5-1
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1.45
+        y: 0.87
+  - id: reading-5-2
+    chapter: PDF 501 · Figure 12-7 · Analytics implementation · ဆက်ဖတ်ရန်
+    narration: အထက်ပိုင်းအတွက် ချုပ်ကြည့်လို့ရပြီး လက်တွေ့တာဝန်ရှိသူက အသေးစိတ်ဆီ drill down လုပ်နိုင်ရင် အဆင့်နှစ်ခုလုံး သုံးလို့ရပါတယ်။
+    sources:
+      - title: Marianne Bradford · Modern ERP, 3rd ed. (2015) · PDF 501 · Figure 12-7 · Analytics implementation
+        url: urn:isbn:9781312665989
+    actions:
+      - id: show-reading-5-2
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1.45
+        y: 0.87
+checks:
+  - type: timing.p95Ms
+    max: 300
